@@ -3,22 +3,48 @@
 #include "mc/_HeaderOutputPredefine.h"
 
 // auto generated inclusion list
+#if !defined(LL_PLAT_A)
+#include "mc/deps/core/math/Vec3.h"
+#include "mc/deps/core/string/HashedString.h"
+#endif
 #include "mc/deps/shared_types/legacy/actor/ActorLocation.h"
+#if !defined(LL_PLAT_A)
+#include "mc/server/commands/BlockStateCommandParam.h"
+#endif
 #include "mc/server/commands/Command.h"
 #include "mc/server/commands/CommandBlockName.h"
 #include "mc/server/commands/CommandChainedSubcommand.h"
 #include "mc/server/commands/CommandCompareOperator.h"
+#if !defined(LL_PLAT_A)
+#include "mc/server/commands/CommandFlag.h"
+#endif
 #include "mc/server/commands/CommandIntegerRange.h"
+#if !defined(LL_PLAT_A)
+#include "mc/server/commands/CommandPermissionLevel.h"
+#endif
 #include "mc/server/commands/CommandPosition.h"
 #include "mc/server/commands/CommandPositionFloat.h"
+#if !defined(LL_PLAT_A)
+#include "mc/server/commands/CommandSelectionOrder.h"
+#include "mc/server/commands/CommandSelectionType.h"
+#endif
 #include "mc/server/commands/CommandSelector.h"
+#if !defined(LL_PLAT_A)
+#include "mc/server/commands/CommandSelectorBase.h"
+#endif
 #include "mc/server/commands/RelativeFloat.h"
+#if !defined(LL_PLAT_A)
+#include "mc/world/actor/ActorDefinitionIdentifier.h"
+#include "mc/world/actor/selectors/InvertableFilter.h"
+#endif
 #include "mc/world/level/dimension/DimensionType.h"
 
 // auto generated forward declare list
 // clang-format off
 class Actor;
+#if defined(LL_PLAT_A)
 class BlockStateCommandParam;
+#endif
 class CommandOrigin;
 class CommandOutput;
 class CommandRegistry;
@@ -39,42 +65,44 @@ public:
         // ExecuteChainedSubcommand inner types define
         enum class ConditionSubcommand : int {
             None   = 0,
-            Block  = 1,
-            Blocks = 2,
-            Entity = 3,
-            Score  = 4,
+            block  = 1,
+            blocks = 2,
+            entity = 3,
+            score  = 4,
         };
 
         enum class ScanMode : int {
-            All    = 0,
-            Masked = 1,
+            all    = 0,
+            masked = 1,
         };
 
         enum class ScoreRangeMode : int {
-            Off = 0,
-            On  = 1,
+            off = 0,
+            on  = 1,
         };
 
         enum class Subcommand : int {
             None       = 0,
-            As         = 1,
-            At         = 2,
-            In         = 3,
-            Positioned = 4,
-            Rotated    = 5,
-            Facing     = 6,
-            Entity     = 7,
-            Align      = 8,
-            Anchored   = 9,
-            If         = 10,
-            Unless     = 11,
-            Run        = 12,
+            as         = 1,
+            at         = 2,
+            in         = 3,
+            positioned = 4,
+            rotated    = 5,
+            facing     = 6,
+            entity     = 7,
+            align      = 8,
+            anchored   = 9,
+            _if        = 10,
+            unless     = 11,
+            run        = 12,
         };
 
     public:
         // virtual functions
         // NOLINTBEGIN
         virtual ::std::string getCommandName() const /*override*/;
+
+        virtual ~ExecuteChainedSubcommand() /*override*/ = default;
         // NOLINTEND
 
     public:
@@ -86,6 +114,7 @@ public:
     public:
         // static variables
         // NOLINTBEGIN
+#if !defined(LL_PLAT_A)
         MCNAPI static char const*& SUBCOMMAND_ALIGN();
 
         MCNAPI static char const*& SUBCOMMAND_ANCHORED();
@@ -127,57 +156,66 @@ public:
         MCNAPI static char const*& SUBCOMMAND_RUN();
 
         MCNAPI static char const*& SUBCOMMAND_UNLESS();
+#endif
         // NOLINTEND
 
     public:
         // virtual function thunks
         // NOLINTBEGIN
         MCNAPI ::std::string $getCommandName() const;
+        // NOLINTEND
 
-
+    public:
+        // vftables
+        // NOLINTBEGIN
+#if defined(LL_PLAT_A)
+        MCNAPI static void** $vftable();
+#endif
         // NOLINTEND
     };
 
 public:
     // member variables
     // NOLINTBEGIN
-    ::ll::TypedStorage<4, 4, ::NewExecuteCommand::ExecuteChainedSubcommand::Subcommand> mSubcommandOption;
-    ::ll::TypedStorage<4, 4, ::NewExecuteCommand::ExecuteChainedSubcommand::Subcommand> mSecondarySubcommandOption;
-    ::ll::TypedStorage<4, 4, ::NewExecuteCommand::ExecuteChainedSubcommand::ConditionSubcommand>
-                                                                                            mConditionSubcommandOption;
-    ::ll::TypedStorage<8, 200, ::CommandSelector<::Actor>>                                  mTargets;
-    ::ll::TypedStorage<8, 200, ::CommandSelector<::Actor>>                                  mSources;
-    ::ll::TypedStorage<8, 32, ::std::string>                                                mAxesAlignment;
-    ::ll::TypedStorage<4, 4, ::SharedTypes::Legacy::ActorLocation>                          mActorLocation;
-    ::ll::TypedStorage<4, 16, ::CommandPositionFloat>                                       mPosition;
-    ::ll::TypedStorage<4, 16, ::CommandPosition>                                            mBlockPosition;
-    ::ll::TypedStorage<4, 16, ::CommandPosition>                                            mEndPosition;
-    ::ll::TypedStorage<4, 16, ::CommandPosition>                                            mDestination;
-    ::ll::TypedStorage<4, 8, ::RelativeFloat>                                               mRotationX;
-    ::ll::TypedStorage<4, 8, ::RelativeFloat>                                               mRotationY;
-    ::ll::TypedStorage<4, 4, ::DimensionType>                                               mTargetDimension;
-    ::ll::TypedStorage<8, 8, ::CommandBlockName>                                            mBlock;
-    ::ll::TypedStorage<8, 24, ::std::vector<::BlockStateCommandParam>>                      mBlockStates;
-    ::ll::TypedStorage<4, 4, int>                                                           mBlockData;
-    ::ll::TypedStorage<4, 4, ::NewExecuteCommand::ExecuteChainedSubcommand::ScanMode>       mScanMode;
-    ::ll::TypedStorage<8, 32, ::std::string>                                                mTargetScoreObjective;
-    ::ll::TypedStorage<8, 32, ::std::string>                                                mSourceScoreObjective;
-    ::ll::TypedStorage<1, 1, ::CommandCompareOperator>                                      mCompareOperator;
-    ::ll::TypedStorage<4, 4, ::NewExecuteCommand::ExecuteChainedSubcommand::ScoreRangeMode> mRangeMode;
-    ::ll::TypedStorage<4, 12, ::CommandIntegerRange>                                        mRange;
-    ::ll::TypedStorage<8, 8, ::std::unique_ptr<::Command>>                                  mCommand;
-    ::ll::TypedStorage<8, 16, ::NewExecuteCommand::ExecuteChainedSubcommand>                mChainedCommand;
+    ::NewExecuteCommand::ExecuteChainedSubcommand::Subcommand          mSubcommandOption;
+    ::NewExecuteCommand::ExecuteChainedSubcommand::Subcommand          mSecondarySubcommandOption;
+    ::NewExecuteCommand::ExecuteChainedSubcommand::ConditionSubcommand mConditionSubcommandOption;
+    ::CommandSelector<::Actor>                                         mTargets;
+    ::CommandSelector<::Actor>                                         mSources;
+    ::std::string                                                      mAxesAlignment;
+    ::SharedTypes::Legacy::ActorLocation                               mActorLocation;
+    ::CommandPositionFloat                                             mPosition;
+    ::CommandPosition                                                  mBlockPosition;
+    ::CommandPosition                                                  mEndPosition;
+    ::CommandPosition                                                  mDestination;
+    ::RelativeFloat                                                    mRotationX;
+    ::RelativeFloat                                                    mRotationY;
+    ::DimensionType                                                    mTargetDimension;
+    ::CommandBlockName                                                 mBlock;
+    ::std::vector<::BlockStateCommandParam>                            mBlockStates;
+    int                                                                mBlockData;
+    ::NewExecuteCommand::ExecuteChainedSubcommand::ScanMode            mScanMode;
+    ::std::string                                                      mTargetScoreObjective;
+    ::std::string                                                      mSourceScoreObjective;
+    ::CommandCompareOperator                                           mCompareOperator;
+    ::NewExecuteCommand::ExecuteChainedSubcommand::ScoreRangeMode      mRangeMode;
+    ::CommandIntegerRange                                              mRange;
+    ::std::unique_ptr<::Command>                                       mCommand;
+    ::NewExecuteCommand::ExecuteChainedSubcommand                      mChainedCommand;
     // NOLINTEND
 
 public:
     // virtual functions
     // NOLINTBEGIN
     virtual void execute(::CommandOrigin const& origin, ::CommandOutput& output) const /*override*/;
+
+    virtual ~NewExecuteCommand() /*override*/ = default;
     // NOLINTEND
 
 public:
     // member functions
     // NOLINTBEGIN
+#if defined(LL_PLAT_A)
     MCNAPI ::std::optional<::ScoreInfo> _getScoreFromSelectorOnObjective(
         ::Scoreboard const&               scoreboard,
         ::CommandSelector<::Actor> const& selector,
@@ -185,19 +223,50 @@ public:
         ::CommandOrigin const&            origin,
         ::CommandOutput&                  output
     ) const;
+#endif
+    // NOLINTEND
+
+public:
+    // special member functions without symbols
+    // NOLINTBEGIN
+    NewExecuteCommand() = default;
     // NOLINTEND
 
 public:
     // static functions
     // NOLINTBEGIN
-    MCAPI static void setup(::CommandRegistry& registry, int newExecuteStartVersion);
+#if !defined(LL_PLAT_A)
+    MCNAPI static ::std::optional<::ScoreInfo> _getScoreFromSelectorOnObjective(
+        ::Scoreboard const&               scoreboard,
+        ::CommandSelector<::Actor> const& selector,
+        ::std::string const&              objectiveName,
+        ::CommandOrigin const&            origin,
+        ::CommandOutput&                  output
+    );
+#endif
+
+    LL_PLATVAL_CA(MCAPI, MCNAPI) static void setup(::CommandRegistry& registry, int newExecuteStartVersion);
+    // NOLINTEND
+
+public:
+    // destructor thunk
+    // NOLINTBEGIN
+#if defined(LL_PLAT_A)
+    MCNAPI void $destructor();
+#endif
     // NOLINTEND
 
 public:
     // virtual function thunks
     // NOLINTBEGIN
     MCNAPI void $execute(::CommandOrigin const& origin, ::CommandOutput& output) const;
+    // NOLINTEND
 
-
+public:
+    // vftables
+    // NOLINTBEGIN
+#if defined(LL_PLAT_A)
+    MCNAPI static void** $vftable();
+#endif
     // NOLINTEND
 };

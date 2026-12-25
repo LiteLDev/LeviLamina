@@ -8,8 +8,8 @@ struct CraftCreativeActionData {
 public:
     // member variables
     // NOLINTBEGIN
-    ::ll::TypedStorage<4, 4, uint>  mCreativeItemNetId;
-    ::ll::TypedStorage<1, 1, uchar> mNumCrafts;
+    uint  mCreativeItemNetId;
+    uchar mNumCrafts;
     // NOLINTEND
 };
 

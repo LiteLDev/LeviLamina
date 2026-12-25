@@ -4,6 +4,11 @@
 
 // auto generated inclusion list
 #include "mc/client/gui/EmptyProgressHandler.h"
+#if defined(LL_PLAT_C)
+#include "mc/client/gui/ProgressAnimation.h"
+#include "mc/client/gui/ProgressHandler.h"
+#include "mc/client/gui/ProgressHandlerType.h"
+#endif
 #include "mc/world/actor/player/LoadingState.h"
 
 // auto generated forward declare list
@@ -15,8 +20,8 @@ class LeaveLevelProgressHandler : public ::EmptyProgressHandler {
 public:
     // member variables
     // NOLINTBEGIN
-    ::ll::TypedStorage<8, 32, ::std::string> mProgressMessage;
-    ::ll::TypedStorage<4, 4, ::LoadingState> mLoadingState;
+    ::std::string  mProgressMessage;
+    ::LoadingState mLoadingState;
     // NOLINTEND
 
 public:
@@ -35,6 +40,40 @@ public:
     virtual ::std::string getTitleText() const /*override*/;
 
     virtual ::std::string getName() const /*override*/;
+
+    virtual ~LeaveLevelProgressHandler() /*override*/ = default;
+    // NOLINTEND
+
+public:
+    // member functions
+    // NOLINTBEGIN
+#if defined(LL_PLAT_A)
+    MCNAPI LeaveLevelProgressHandler();
+#endif
+    // NOLINTEND
+
+public:
+    // special member functions without symbols
+    // NOLINTBEGIN
+#if defined(LL_PLAT_C)
+    LeaveLevelProgressHandler() = default;
+#endif
+    // NOLINTEND
+
+public:
+    // constructor thunks
+    // NOLINTBEGIN
+#if defined(LL_PLAT_A)
+    MCNAPI void* $constructor();
+#endif
+    // NOLINTEND
+
+public:
+    // destructor thunk
+    // NOLINTBEGIN
+#if defined(LL_PLAT_A)
+    MCNAPI void $destructor();
+#endif
     // NOLINTEND
 
 public:

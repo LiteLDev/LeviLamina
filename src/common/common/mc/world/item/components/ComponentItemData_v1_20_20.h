@@ -15,13 +15,25 @@ struct ComponentItemData_v1_20_20 {
 public:
     // member variables
     // NOLINTBEGIN
-    ::ll::TypedStorage<8, 96, ::SharedTypes::v1_20_20::ItemDescription>      mDescription;
-    ::ll::TypedStorage<8, 16, ::IItemComponentLegacyFactoryData::Components> mItemComponents;
+    ::SharedTypes::v1_20_20::ItemDescription      mDescription;
+    ::IItemComponentLegacyFactoryData::Components mItemComponents;
+    // NOLINTEND
+
+public:
+    // member functions
+    // NOLINTBEGIN
+    MCNAPI ~ComponentItemData_v1_20_20();
     // NOLINTEND
 
 public:
     // static variables
     // NOLINTBEGIN
     MCNAPI static ::SemVersionConstant const& VERSION();
+    // NOLINTEND
+
+public:
+    // destructor thunk
+    // NOLINTBEGIN
+    MCNAPI void $destructor();
     // NOLINTEND
 };

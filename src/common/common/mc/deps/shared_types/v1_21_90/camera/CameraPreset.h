@@ -28,45 +28,52 @@ public:
 public:
     // member variables
     // NOLINTBEGIN
-    ::ll::TypedStorage<8, 32, ::SharedTypes::Identifier<7>> mName;
-    ::ll::TypedStorage<8, 32, ::SharedTypes::Reference<7>>  mInheritFrom;
-    ::ll::TypedStorage<4, 8, ::std::optional<float>>        mPosX;
-    ::ll::TypedStorage<4, 8, ::std::optional<float>>        mPosY;
-    ::ll::TypedStorage<4, 8, ::std::optional<float>>        mPosZ;
-    ::ll::TypedStorage<4, 8, ::std::optional<float>>        mRotX;
-    ::ll::TypedStorage<4, 8, ::std::optional<float>>        mRotY;
-    ::ll::TypedStorage<4, 8, ::std::optional<float>>        mCameraRotationSpeed;
-    ::ll::TypedStorage<1, 2, ::std::optional<bool>>         mSnapToTarget;
-    ::ll::TypedStorage<4, 12, ::std::optional<::Vec2>>      mHorizontalRotationLimit;
-    ::ll::TypedStorage<4, 12, ::std::optional<::Vec2>>      mVerticalRotationLimit;
-    ::ll::TypedStorage<1, 2, ::std::optional<bool>>         mContinueTargeting;
-    ::ll::TypedStorage<4, 8, ::std::optional<float>>        mTrackingRadius;
-    ::ll::TypedStorage<4, 12, ::std::optional<::Vec2>>      mViewOffset;
-    ::ll::TypedStorage<4, 16, ::std::optional<::Vec3>>      mEntityOffset;
-    ::ll::TypedStorage<4, 8, ::std::optional<float>>        mRadius;
-    ::ll::TypedStorage<4, 8, ::std::optional<float>>        mYawLimitMin;
-    ::ll::TypedStorage<4, 8, ::std::optional<float>>        mYawLimitMax;
-    ::ll::TypedStorage<1, 2, ::std::optional<::SharedTypes::v1_21_90::CameraPreset::AudioListener>> mListener;
-    ::ll::TypedStorage<1, 2, ::std::optional<bool>>                                                 mPlayerEffects;
-    ::ll::TypedStorage<8, 72, ::std::optional<::SharedTypes::v1_21_50::CameraAimAssistCommandPresetDefinition>>
-                                                                       mAimAssist;
-    ::ll::TypedStorage<1, 2, ::std::optional<::ControlScheme::Scheme>> mControlScheme;
+    ::SharedTypes::Identifier<(::SharedTypes::AssetType)7>                           mName;
+    ::SharedTypes::Reference<(::SharedTypes::AssetType)7>                            mInheritFrom;
+    ::std::optional<float>                                                           mPosX;
+    ::std::optional<float>                                                           mPosY;
+    ::std::optional<float>                                                           mPosZ;
+    ::std::optional<float>                                                           mRotX;
+    ::std::optional<float>                                                           mRotY;
+    ::std::optional<float>                                                           mCameraRotationSpeed;
+    ::std::optional<bool>                                                            mSnapToTarget;
+    ::std::optional<::Vec2>                                                          mHorizontalRotationLimit;
+    ::std::optional<::Vec2>                                                          mVerticalRotationLimit;
+    ::std::optional<bool>                                                            mContinueTargeting;
+    ::std::optional<float>                                                           mTrackingRadius;
+    ::std::optional<::Vec2>                                                          mViewOffset;
+    ::std::optional<::Vec3>                                                          mEntityOffset;
+    ::std::optional<float>                                                           mRadius;
+    ::std::optional<float>                                                           mYawLimitMin;
+    ::std::optional<float>                                                           mYawLimitMax;
+    ::std::optional<::SharedTypes::v1_21_90::CameraPreset::AudioListener>            mListener;
+    ::std::optional<bool>                                                            mPlayerEffects;
+    ::std::optional<::SharedTypes::v1_21_50::CameraAimAssistCommandPresetDefinition> mAimAssist;
+    ::std::optional<::ControlScheme::Scheme>                                         mControlScheme;
     // NOLINTEND
-
-public:
-    // prevent constructor by default
-    CameraPreset();
 
 public:
     // member functions
     // NOLINTBEGIN
     MCNAPI CameraPreset(::SharedTypes::v1_21_90::CameraPreset const&);
 
-    MCNAPI ::SharedTypes::v1_21_90::CameraPreset& operator=(::SharedTypes::v1_21_90::CameraPreset&&);
+    MCNAPI ~CameraPreset();
 
     MCNAPI ::SharedTypes::v1_21_90::CameraPreset& operator=(::SharedTypes::v1_21_90::CameraPreset const&);
 
-    MCNAPI ~CameraPreset();
+    MCNAPI ::SharedTypes::v1_21_90::CameraPreset& operator=(::SharedTypes::v1_21_90::CameraPreset&&);
+
+#if defined(LL_PLAT_A)
+    MCNAPI CameraPreset(::SharedTypes::v1_21_90::CameraPreset&&);
+#endif
+    // NOLINTEND
+
+public:
+    // special member functions without symbols
+    // NOLINTBEGIN
+#if defined(LL_PLAT_A)
+    CameraPreset();
+#endif
     // NOLINTEND
 
 public:
@@ -78,13 +85,17 @@ public:
 public:
     // constructor thunks
     // NOLINTBEGIN
-    MCNAPI void* $ctor(::SharedTypes::v1_21_90::CameraPreset const&);
+    MCNAPI void* $constructor(::SharedTypes::v1_21_90::CameraPreset const&);
+
+#if defined(LL_PLAT_A)
+    MCNAPI void* $constructor(::SharedTypes::v1_21_90::CameraPreset&&);
+#endif
     // NOLINTEND
 
 public:
     // destructor thunk
     // NOLINTBEGIN
-    MCNAPI void $dtor();
+    MCNAPI void $destructor();
     // NOLINTEND
 };
 

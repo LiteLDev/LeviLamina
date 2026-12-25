@@ -4,11 +4,11 @@
 
 // auto generated inclusion list
 #include "mc/deps/core/checked_resource_service/ClientResourcePointer.h"
-#include "mc/deps/renderer/hal/interface/Texture.h"
 
 // auto generated forward declare list
 // clang-format off
 namespace dragon { class ResolvedTextureResource; }
+namespace mce { class Texture; }
 // clang-format on
 
 namespace mce {
@@ -24,10 +24,6 @@ public:
             variant<::std::monostate, ::mce::Texture, ::mce::ClientResourcePointer<::dragon::ResolvedTextureResource>>>;
 
 public:
-    // prevent constructor by default
-    ClientTexture();
-
-public:
     // member functions
     // NOLINTBEGIN
     MCNAPI explicit ClientTexture(
@@ -39,9 +35,15 @@ public:
     // NOLINTEND
 
 public:
+    // prevent constructor by default
+    // NOLINTBEGIN
+    ClientTexture();
+    // NOLINTEND
+
+public:
     // constructor thunks
     // NOLINTBEGIN
-    MCNAPI void* $ctor(
+    MCNAPI void* $constructor(
         ::mce::ClientResourcePointer<::std::variant<
             ::std::monostate,
             ::mce::Texture,

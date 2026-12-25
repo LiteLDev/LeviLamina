@@ -9,27 +9,85 @@
 
 // auto generated forward declare list
 // clang-format off
+#if defined(LL_PLAT_A)
+class BlockActor;
+#endif
 class IBlockSource;
+#if defined(LL_PLAT_A)
+class ILevel;
+#endif
 class ItemStack;
+#if defined(LL_PLAT_A)
+class Random;
+#endif
 // clang-format on
 
 struct ResourceDropsContext {
 public:
     // member variables
     // NOLINTBEGIN
-    ::ll::TypedStorage<4, 4, ::ResourceDropsCause>  mCause;
-    ::ll::TypedStorage<4, 4, float>                 mExplosionRadius;
-    ::ll::TypedStorage<8, 8, ::ItemStack const&>    mUsedItem;
-    ::ll::TypedStorage<4, 12, ::BlockPos const>     mBlockPos;
-    ::ll::TypedStorage<4, 4, ::DimensionType const> mDimensionType;
-    ::ll::TypedStorage<8, 8, ::IBlockSource const&> mBlockSource;
+    ::ResourceDropsCause  mCause;
+    float                 mExplosionRadius;
+    ::ItemStack const&    mUsedItem;
+    ::BlockPos const      mBlockPos;
+    ::DimensionType const mDimensionType;
+    ::IBlockSource const& mBlockSource;
     // NOLINTEND
 
 public:
     // member functions
     // NOLINTBEGIN
-    MCAPI int getMiningLootBonusLevel() const;
+#if defined(LL_PLAT_A)
+    MCNAPI ::BlockActor const* getBlockActor() const;
 
-    MCAPI bool isUsingSilkTouch() const;
+    MCNAPI ::ILevel& getLevel() const;
+#endif
+
+    LL_PLATVAL_CA(MCAPI, MCNAPI) int getMiningLootBonusLevel() const;
+
+#if defined(LL_PLAT_A)
+    MCNAPI ::Random& getRandom() const;
+#endif
+
+    LL_PLATVAL_CA(MCAPI, MCNAPI) bool isUsingSilkTouch() const;
+    // NOLINTEND
+
+public:
+    // special member functions without symbols
+    // NOLINTBEGIN
+    ResourceDropsContext(
+        ::ResourceDropsCause,
+        float,
+        ::ItemStack const&,
+        ::IBlockSource const&,
+        ::BlockPos const&,
+        ::DimensionType
+    );
+    // NOLINTEND
+
+public:
+    // prevent constructor by default
+    // NOLINTBEGIN
+    ResourceDropsContext& operator=(ResourceDropsContext const&);
+    ResourceDropsContext();
+    // NOLINTEND
+
+public:
+    // static functions
+    // NOLINTBEGIN
+#if defined(LL_PLAT_A)
+    MCNAPI static ::ResourceDropsContext
+    fromExplosion(::IBlockSource const& region, float explosionRadius, ::BlockPos const& position);
+
+    MCNAPI static ::ResourceDropsContext
+    fromLootResolver(::IBlockSource const& region, ::BlockPos const& position, ::ItemStack const& usedItem);
+
+    MCNAPI static ::ResourceDropsContext fromOtherCause(::IBlockSource const& region, ::BlockPos const& position);
+
+    MCNAPI static ::ResourceDropsContext
+    fromPlayerMining(::IBlockSource const& region, ::BlockPos const& position, ::ItemStack const& usedItem);
+
+    MCNAPI static ::ResourceDropsContext fromProjectileHit(::IBlockSource const& region, ::BlockPos const& position);
+#endif
     // NOLINTEND
 };

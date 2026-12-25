@@ -5,9 +5,9 @@
 namespace npc::_ActionMode {
 
 enum class Enum : uchar {
-    Button  = 0,
-    OnClose = 1,
-    OnOpen  = 2,
+    BUTTON   = 0,
+    ON_CLOSE = 1,
+    ON_OPEN  = 2,
 };
 
 }

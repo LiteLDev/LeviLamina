@@ -10,37 +10,85 @@ class VersionedActorDamageCause {
 public:
     // member variables
     // NOLINTBEGIN
-    ::ll::TypedStorage<8, 32, ::std::string const>                          mName;
-    ::ll::TypedStorage<4, 4, ::SharedTypes::Legacy::ActorDamageCause const> mCause;
-    ::ll::TypedStorage<8, 40, ::Scripting::Version const>                   mVersion;
-    ::ll::TypedStorage<1, 2, ::std::optional<uchar> const>                  mDeprecatedMajorVersion;
+    ::std::string const                           mName;
+    ::SharedTypes::Legacy::ActorDamageCause const mCause;
+    ::Scripting::Version const                    mVersion;
+    ::std::optional<uchar> const                  mDeprecatedMajorVersion;
     // NOLINTEND
-
-public:
-    // prevent constructor by default
-    VersionedActorDamageCause();
 
 public:
     // member functions
     // NOLINTBEGIN
+#if !defined(LL_PLAT_A)
+    MCNAPI VersionedActorDamageCause(::VersionedActorDamageCause const&);
+
+    MCNAPI VersionedActorDamageCause(::VersionedActorDamageCause&&);
+
     MCNAPI VersionedActorDamageCause(
         ::std::string                           name,
         ::SharedTypes::Legacy::ActorDamageCause cause,
         ::Scripting::Version                    version,
         ::std::optional<uchar>                  deprecatedMajorVersion
     );
+#endif
+
+    MCNAPI ~VersionedActorDamageCause();
+
+#if defined(LL_PLAT_A)
+    MCNAPI ::SharedTypes::Legacy::ActorDamageCause getCause() const;
+
+    MCNAPI ::std::optional<uchar> getDeprecatedMajorVersion() const;
+#endif
 
     MCNAPI ::Scripting::Version getVersion() const;
     // NOLINTEND
 
 public:
-    // constructor thunks
+    // special member functions without symbols
     // NOLINTBEGIN
-    MCNAPI void* $ctor(
+#if defined(LL_PLAT_A)
+    VersionedActorDamageCause(
         ::std::string                           name,
         ::SharedTypes::Legacy::ActorDamageCause cause,
         ::Scripting::Version                    version,
         ::std::optional<uchar>                  deprecatedMajorVersion
     );
+#endif
+    // NOLINTEND
+
+public:
+    // prevent constructor by default
+    // NOLINTBEGIN
+#if !defined(LL_PLAT_A)
+    VersionedActorDamageCause& operator=(VersionedActorDamageCause const&);
+    VersionedActorDamageCause();
+#endif
+
+#if defined(LL_PLAT_A)
+    VersionedActorDamageCause();
+#endif
+    // NOLINTEND
+
+public:
+    // constructor thunks
+    // NOLINTBEGIN
+#if !defined(LL_PLAT_A)
+    MCNAPI void* $constructor(::VersionedActorDamageCause const&);
+
+    MCNAPI void* $constructor(::VersionedActorDamageCause&&);
+
+    MCNAPI void* $constructor(
+        ::std::string                           name,
+        ::SharedTypes::Legacy::ActorDamageCause cause,
+        ::Scripting::Version                    version,
+        ::std::optional<uchar>                  deprecatedMajorVersion
+    );
+#endif
+    // NOLINTEND
+
+public:
+    // destructor thunk
+    // NOLINTBEGIN
+    MCNAPI void $destructor();
     // NOLINTEND
 };

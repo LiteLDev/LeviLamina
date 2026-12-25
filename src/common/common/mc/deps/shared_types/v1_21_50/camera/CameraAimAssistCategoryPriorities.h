@@ -16,30 +16,50 @@ struct CameraAimAssistCategoryPriorities {
 public:
     // member variables
     // NOLINTBEGIN
-    ::ll::TypedStorage<8, 64, ::std::unordered_map<::SharedTypes::Reference<1>, int>> mEntities;
-    ::ll::TypedStorage<8, 64, ::std::unordered_map<::SharedTypes::Reference<0>, int>> mBlocks;
-    ::ll::TypedStorage<8, 64, ::std::unordered_map<::std::string, int>>               mBlockTags;
-    ::ll::TypedStorage<8, 64, ::std::unordered_map<::std::string, int>>               mEntityTypeFamilies;
-    ::ll::TypedStorage<4, 8, ::std::optional<int>>                                    mEntityDefault;
-    ::ll::TypedStorage<4, 8, ::std::optional<int>>                                    mBlockDefault;
+    ::std::unordered_map<::SharedTypes::Reference<(::SharedTypes::AssetType)1>, int> mEntities;
+    ::std::unordered_map<::SharedTypes::Reference<(::SharedTypes::AssetType)0>, int> mBlocks;
+    ::std::unordered_map<::std::string, int>                                         mBlockTags;
+    ::std::unordered_map<::std::string, int>                                         mEntityTypeFamilies;
+    ::std::optional<int>                                                             mEntityDefault;
+    ::std::optional<int>                                                             mBlockDefault;
     // NOLINTEND
-
-public:
-    // prevent constructor by default
-    CameraAimAssistCategoryPriorities(CameraAimAssistCategoryPriorities const&);
 
 public:
     // member functions
     // NOLINTBEGIN
+#if !defined(LL_PLAT_A)
     MCNAPI CameraAimAssistCategoryPriorities();
+#endif
 
-    MCNAPI ::SharedTypes::v1_21_50::CameraAimAssistCategoryPriorities&
-    operator=(::SharedTypes::v1_21_50::CameraAimAssistCategoryPriorities&&);
+    MCNAPI ~CameraAimAssistCategoryPriorities();
 
+#if !defined(LL_PLAT_A)
     MCNAPI ::SharedTypes::v1_21_50::CameraAimAssistCategoryPriorities&
     operator=(::SharedTypes::v1_21_50::CameraAimAssistCategoryPriorities const&);
 
-    MCNAPI ~CameraAimAssistCategoryPriorities();
+    MCNAPI ::SharedTypes::v1_21_50::CameraAimAssistCategoryPriorities&
+    operator=(::SharedTypes::v1_21_50::CameraAimAssistCategoryPriorities&&);
+#endif
+
+#if defined(LL_PLAT_A)
+    MCNAPI bool operator==(::SharedTypes::v1_21_50::CameraAimAssistCategoryPriorities const& rhs) const;
+
+    MCNAPI CameraAimAssistCategoryPriorities(::SharedTypes::v1_21_50::CameraAimAssistCategoryPriorities&&);
+#endif
+    // NOLINTEND
+
+public:
+    // prevent constructor by default
+    // NOLINTBEGIN
+#if !defined(LL_PLAT_A)
+    CameraAimAssistCategoryPriorities(CameraAimAssistCategoryPriorities const&);
+#endif
+
+#if defined(LL_PLAT_A)
+    CameraAimAssistCategoryPriorities& operator=(CameraAimAssistCategoryPriorities const&);
+    CameraAimAssistCategoryPriorities();
+    CameraAimAssistCategoryPriorities(CameraAimAssistCategoryPriorities const&);
+#endif
     // NOLINTEND
 
 public:
@@ -51,13 +71,19 @@ public:
 public:
     // constructor thunks
     // NOLINTBEGIN
-    MCNAPI void* $ctor();
+#if !defined(LL_PLAT_A)
+    MCNAPI void* $constructor();
+#endif
+
+#if defined(LL_PLAT_A)
+    MCNAPI void* $constructor(::SharedTypes::v1_21_50::CameraAimAssistCategoryPriorities&&);
+#endif
     // NOLINTEND
 
 public:
     // destructor thunk
     // NOLINTBEGIN
-    MCNAPI void $dtor();
+    MCNAPI void $destructor();
     // NOLINTEND
 };
 

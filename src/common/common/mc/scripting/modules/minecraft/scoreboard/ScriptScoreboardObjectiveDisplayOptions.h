@@ -18,9 +18,19 @@ class ScriptScoreboardObjectiveDisplayOptions {
 public:
     // member variables
     // NOLINTBEGIN
-    ::ll::TypedStorage<8, 32, ::Scripting::StrongTypedObjectHandle<::ScriptModuleMinecraft::ScriptScoreboardObjective>>
-                                                                                                     mObjective;
-    ::ll::TypedStorage<4, 8, ::std::optional<::ScriptModuleMinecraft::ScriptObjectiveSortOrderType>> mSortOrder;
+    ::Scripting::StrongTypedObjectHandle<::ScriptModuleMinecraft::ScriptScoreboardObjective> mObjective;
+    ::std::optional<::ScriptModuleMinecraft::ScriptObjectiveSortOrderType>                   mSortOrder;
+    // NOLINTEND
+
+public:
+    // special member functions without symbols
+    // NOLINTBEGIN
+    ScriptScoreboardObjectiveDisplayOptions() = default;
+
+    ScriptScoreboardObjectiveDisplayOptions(
+        ::Scripting::StrongTypedObjectHandle<::ScriptModuleMinecraft::ScriptScoreboardObjective>,
+        ::ScriptModuleMinecraft::ScriptObjectiveSortOrderType
+    );
     // NOLINTEND
 
 public:

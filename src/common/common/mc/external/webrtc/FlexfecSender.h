@@ -3,7 +3,6 @@
 #include "mc/_HeaderOutputPredefine.h"
 
 // auto generated inclusion list
-#include "mc/external/webrtc/ArrayView.h"
 #include "mc/external/webrtc/VideoFecGenerator.h"
 
 // auto generated forward declare list
@@ -15,6 +14,7 @@ namespace webrtc { struct FecProtectionParams; }
 namespace webrtc { struct RtpExtension; }
 namespace webrtc { struct RtpExtensionSize; }
 namespace webrtc { struct RtpState; }
+namespace webrtc { template <typename T0, ::std::ptrdiff_t T1> class ArrayView; }
 // clang-format on
 
 namespace webrtc {
@@ -23,32 +23,26 @@ class FlexfecSender : public ::webrtc::VideoFecGenerator {
 public:
     // member variables
     // NOLINTBEGIN
-    ::ll::UntypedStorage<8, 40>  mUnk603fba;
-    ::ll::UntypedStorage<8, 8>   mUnkdd9463;
-    ::ll::UntypedStorage<8, 8>   mUnk497eb3;
-    ::ll::UntypedStorage<4, 4>   mUnkd773cf;
-    ::ll::UntypedStorage<4, 4>   mUnk4b5838;
-    ::ll::UntypedStorage<4, 4>   mUnkd01beb;
-    ::ll::UntypedStorage<4, 4>   mUnkfa1014;
-    ::ll::UntypedStorage<8, 32>  mUnkd5ce75;
-    ::ll::UntypedStorage<2, 2>   mUnkbd4a8d;
-    ::ll::UntypedStorage<8, 520> mUnkb35b4f;
-    ::ll::UntypedStorage<1, 23>  mUnkc2a9cc;
-    ::ll::UntypedStorage<8, 8>   mUnk4f4ea2;
-    ::ll::UntypedStorage<8, 40>  mUnk4174f7;
-    ::ll::UntypedStorage<8, 88>  mUnk942aa7;
+    ::ll::UntypedStorage<8, 40>                      mUnkdf5143;
+    ::ll::UntypedStorage<8, 8>                       mUnk5de262;
+    ::ll::UntypedStorage<8, 8>                       mUnk3390da;
+    ::ll::UntypedStorage<4, 4>                       mUnk1abe0e;
+    ::ll::UntypedStorage<4, 4>                       mUnkd3cbcf;
+    ::ll::UntypedStorage<4, 4>                       mUnkea9d7a;
+    ::ll::UntypedStorage<4, 4>                       mUnk8473f4;
+    ::ll::UntypedStorage<8, LL_PLATVAL_CA(32, 24)>   mUnkca7493;
+    ::ll::UntypedStorage<2, 2>                       mUnk18de3a;
+    ::ll::UntypedStorage<8, LL_PLATVAL_CA(520, 544)> mUnkdf32e2;
+    ::ll::UntypedStorage<1, 23>                      mUnk2347c7;
+    ::ll::UntypedStorage<8, 8>                       mUnk4f4ea2;
+    ::ll::UntypedStorage<LL_PLATVAL_CA(8, 4), 40>    mUnk288f64;
+    ::ll::UntypedStorage<8, LL_PLATVAL_CA(88, 96)>   mUnk339ebd;
     // NOLINTEND
-
-public:
-    // prevent constructor by default
-    FlexfecSender& operator=(FlexfecSender const&);
-    FlexfecSender(FlexfecSender const&);
-    FlexfecSender();
 
 public:
     // virtual functions
     // NOLINTBEGIN
-    virtual ~FlexfecSender() /*override*/ = default;
+    virtual ~FlexfecSender() /*override*/;
 
     virtual ::webrtc::VideoFecGenerator::FecType GetFecType() const /*override*/;
 
@@ -86,9 +80,17 @@ public:
     // NOLINTEND
 
 public:
+    // prevent constructor by default
+    // NOLINTBEGIN
+    FlexfecSender& operator=(FlexfecSender const&);
+    FlexfecSender();
+    FlexfecSender(FlexfecSender const&);
+    // NOLINTEND
+
+public:
     // constructor thunks
     // NOLINTBEGIN
-    MCNAPI void* $ctor(
+    MCNAPI void* $constructor(
         ::webrtc::Environment const&                          env,
         int                                                   payload_type,
         uint                                                  ssrc,
@@ -98,6 +100,14 @@ public:
         ::webrtc::ArrayView<::webrtc::RtpExtensionSize const> extension_sizes,
         ::webrtc::RtpState const*                             rtp_state
     );
+    // NOLINTEND
+
+public:
+    // destructor thunk
+    // NOLINTBEGIN
+#if defined(LL_PLAT_A)
+    MCNAPI void $destructor();
+#endif
     // NOLINTEND
 
 public:
@@ -121,8 +131,6 @@ public:
     MCNAPI ::webrtc::DataRate $CurrentFecRate() const;
 
     MCNAPI ::std::optional<::webrtc::RtpState> $GetRtpState();
-
-
     // NOLINTEND
 
 public:

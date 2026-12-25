@@ -9,8 +9,34 @@ struct PlayerHotbarPacketPayload {
 public:
     // member variables
     // NOLINTBEGIN
-    ::ll::TypedStorage<4, 4, uint>          mSelectedSlot;
-    ::ll::TypedStorage<1, 1, bool>          mShouldSelectSlot;
-    ::ll::TypedStorage<1, 1, ::ContainerID> mContainerId;
+    uint          mSelectedSlot;
+    bool          mShouldSelectSlot;
+    ::ContainerID mContainerId;
+    // NOLINTEND
+
+public:
+    // member functions
+    // NOLINTBEGIN
+#if defined(LL_PLAT_A)
+    MCNAPI PlayerHotbarPacketPayload(uint selectedSlot, ::ContainerID containerID, bool shouldSelectSlot);
+#endif
+    // NOLINTEND
+
+public:
+    // special member functions without symbols
+    // NOLINTBEGIN
+    PlayerHotbarPacketPayload() = default;
+
+#if !defined(LL_PLAT_A)
+    PlayerHotbarPacketPayload(uint selectedSlot, ::ContainerID containerID, bool shouldSelectSlot);
+#endif
+    // NOLINTEND
+
+public:
+    // constructor thunks
+    // NOLINTBEGIN
+#if defined(LL_PLAT_A)
+    MCNAPI void* $constructor(uint selectedSlot, ::ContainerID containerID, bool shouldSelectSlot);
+#endif
     // NOLINTEND
 };

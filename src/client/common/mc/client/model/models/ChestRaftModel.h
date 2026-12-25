@@ -18,14 +18,10 @@ class ChestRaftModel : public ::ChestBoatModel {
 public:
     // member variables
     // NOLINTBEGIN
-    ::ll::TypedStorage<8, 16, ::mce::MaterialPtr> mDefaultMaterial;
-    ::ll::TypedStorage<8, 576, ::ModelPart>       mBottomBelow;
-    ::ll::TypedStorage<8, 576, ::ModelPart>       mBottomAbove;
+    ::mce::MaterialPtr mDefaultMaterial;
+    ::ModelPart        mBottomBelow;
+    ::ModelPart        mBottomAbove;
     // NOLINTEND
-
-public:
-    // prevent constructor by default
-    ChestRaftModel();
 
 public:
     // virtual functions
@@ -47,19 +43,37 @@ public:
 public:
     // member functions
     // NOLINTBEGIN
+#if defined(LL_PLAT_C)
     MCNAPI explicit ChestRaftModel(::GeometryPtr source);
+#endif
+
+#if defined(LL_PLAT_A)
+    MCNAPI explicit ChestRaftModel(::GeometryPtr const source);
+#endif
+    // NOLINTEND
+
+public:
+    // prevent constructor by default
+    // NOLINTBEGIN
+    ChestRaftModel();
     // NOLINTEND
 
 public:
     // constructor thunks
     // NOLINTBEGIN
-    MCNAPI void* $ctor(::GeometryPtr source);
+#if defined(LL_PLAT_C)
+    MCNAPI void* $constructor(::GeometryPtr source);
+#endif
+
+#if defined(LL_PLAT_A)
+    MCNAPI void* $constructor(::GeometryPtr const source);
+#endif
     // NOLINTEND
 
 public:
     // destructor thunk
     // NOLINTBEGIN
-    MCNAPI void $dtor();
+    MCNAPI void $destructor();
     // NOLINTEND
 
 public:

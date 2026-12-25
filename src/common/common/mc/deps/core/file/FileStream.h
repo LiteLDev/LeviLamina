@@ -10,43 +10,87 @@ namespace Core { class PathView; }
 
 namespace Core {
 
-class FileStream : public virtual ::std::ios, public ::std::iostream {
+class FileStream : public ::std::iostream {
 public:
     // member variables
     // NOLINTBEGIN
-    ::ll::UntypedStorage<8, 160> mUnk7e5019;
-    ::ll::UntypedStorage<1, 112> mUnkfd47eb;
+    ::ll::UntypedStorage<8, LL_PLATVAL_CA(160, 120)> mUnk5bfaf2;
+    ::ll::UntypedStorage<1, 1>                       mUnkfd47eb;
     // NOLINTEND
 
 public:
-    // prevent constructor by default
-    FileStream& operator=(FileStream const&);
-    FileStream(FileStream const&);
+    // virtual functions
+    // NOLINTBEGIN
+    virtual ~FileStream() = default;
+    // NOLINTEND
 
 public:
     // member functions
     // NOLINTBEGIN
     MCNAPI FileStream();
 
+#if !defined(LL_PLAT_A)
     MCNAPI FileStream(::Core::PathView filename, int openMode);
+#endif
 
-#ifdef LL_PLAT_C
+#if defined(LL_PLAT_C)
     MCNAPI FileStream(uint64 bufferSize, ::Core::PathView filename, int openMode);
 #endif
 
     MCNAPI void open(::Core::PathView filename, ::Core::FileOpenMode openMode);
+
+#if defined(LL_PLAT_A)
+    MCNAPI void setLoggingEnabled(bool enabled);
+
+    MCNAPI FileStream(::Core::PathView filename, uint openMode);
+
+    MCNAPI FileStream(uint64 bufferSize, ::Core::PathView filename, uint openMode);
+
+    MCNAPI void open(::Core::PathView filename, uint om);
+#endif
+    // NOLINTEND
+
+public:
+    // special member functions without symbols
+    // NOLINTBEGIN
+    explicit FileStream(uint64);
+
+#if defined(LL_PLAT_S)
+    FileStream(uint64 bufferSize, ::Core::PathView filename, int openMode);
+#endif
+    // NOLINTEND
+
+public:
+    // prevent constructor by default
+    // NOLINTBEGIN
+    FileStream& operator=(FileStream const&);
+    FileStream(FileStream const&);
     // NOLINTEND
 
 public:
     // constructor thunks
     // NOLINTBEGIN
-    MCNAPI void* $ctor();
+    MCNAPI void* $constructor();
 
-    MCNAPI void* $ctor(::Core::PathView filename, int openMode);
-
-#ifdef LL_PLAT_C
-    MCNAPI void* $ctor(uint64 bufferSize, ::Core::PathView filename, int openMode);
+#if !defined(LL_PLAT_A)
+    MCNAPI void* $constructor(::Core::PathView filename, int openMode);
 #endif
+
+#if defined(LL_PLAT_C)
+    MCNAPI void* $constructor(uint64 bufferSize, ::Core::PathView filename, int openMode);
+#endif
+
+#if defined(LL_PLAT_A)
+    MCNAPI void* $constructor(::Core::PathView filename, uint openMode);
+
+    MCNAPI void* $constructor(uint64 bufferSize, ::Core::PathView filename, uint openMode);
+#endif
+    // NOLINTEND
+
+public:
+    // destructor thunk
+    // NOLINTBEGIN
+    MCNAPI void $destructor();
     // NOLINTEND
 
 public:

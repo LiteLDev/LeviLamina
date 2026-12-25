@@ -10,7 +10,7 @@ struct PrecompCache {
 public:
     // member variables
     // NOLINTBEGIN
-    ::ll::TypedStorage<4, 432, ::CacheCoordinates[12]> mCacheCoordinates;
-    ::ll::TypedStorage<4, 312, ::BlockPos[26]>         mBlockPos;
+    ::CacheCoordinates mCacheCoordinates[12];
+    ::BlockPos         mBlockPos[26];
     // NOLINTEND
 };

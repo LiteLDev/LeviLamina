@@ -4,8 +4,13 @@
 
 // auto generated forward declare list
 // clang-format off
+#if defined(LL_PLAT_A)
+class PrivateKeyManager;
+#endif
+#if !defined(LL_PLAT_S)
 struct PlayerAuthenticationInfo;
 struct RawGameServerToken;
+#endif
 // clang-format on
 
 class LocalAuthentication {
@@ -19,22 +24,24 @@ public:
 public:
     // member variables
     // NOLINTBEGIN
-    ::ll::UntypedStorage<8, 80> mUnk6bd560;
-    ::ll::UntypedStorage<8, 32> mUnk96bd31;
+    ::ll::UntypedStorage<8, LL_PLATVAL_CA(80, 64)> mUnk746d49;
+    ::ll::UntypedStorage<8, LL_PLATVAL_CA(32, 24)> mUnk45e1cf;
     // NOLINTEND
-
-public:
-    // prevent constructor by default
-    LocalAuthentication& operator=(LocalAuthentication const&);
-    LocalAuthentication(LocalAuthentication const&);
-    LocalAuthentication();
 
 public:
     // member functions
     // NOLINTBEGIN
-#ifdef LL_PLAT_C
+#if !defined(LL_PLAT_S)
     MCNAPI explicit LocalAuthentication(::std::string const& selfSignedId);
 
+    MCNAPI ~LocalAuthentication();
+#endif
+
+#if defined(LL_PLAT_A)
+    MCNAPI ::std::string const& getSelfSignedId() const;
+#endif
+
+#if !defined(LL_PLAT_S)
     MCNAPI ::RawGameServerToken makeToken(
         ::LocalAuthentication::Signer signer,
         ::PlayerAuthenticationInfo    authInfo,
@@ -43,24 +50,51 @@ public:
         bool                          isPrimary,
         int64                         timeCorrectionSeconds
     );
+#endif
 
-    MCNAPI ~LocalAuthentication();
+#if defined(LL_PLAT_A)
+    MCNAPI void overrideLocalKeys(::PrivateKeyManager const& newKeys);
+#endif
+    // NOLINTEND
+
+public:
+    // special member functions without symbols
+    // NOLINTBEGIN
+#if defined(LL_PLAT_S)
+    explicit LocalAuthentication(::std::string const& selfSignedId);
+
+    ~LocalAuthentication() = default;
+#endif
+    // NOLINTEND
+
+public:
+    // prevent constructor by default
+    // NOLINTBEGIN
+#if defined(LL_PLAT_S)
+    LocalAuthentication& operator=(LocalAuthentication const&);
+    LocalAuthentication();
+#endif
+
+#if !defined(LL_PLAT_S)
+    LocalAuthentication& operator=(LocalAuthentication const&);
+    LocalAuthentication();
+    LocalAuthentication(LocalAuthentication const&);
 #endif
     // NOLINTEND
 
 public:
     // constructor thunks
     // NOLINTBEGIN
-#ifdef LL_PLAT_C
-    MCNAPI void* $ctor(::std::string const& selfSignedId);
+#if !defined(LL_PLAT_S)
+    MCNAPI void* $constructor(::std::string const& selfSignedId);
 #endif
     // NOLINTEND
 
 public:
     // destructor thunk
     // NOLINTBEGIN
-#ifdef LL_PLAT_C
-    MCNAPI void $dtor();
+#if !defined(LL_PLAT_S)
+    MCNAPI void $destructor();
 #endif
     // NOLINTEND
 };

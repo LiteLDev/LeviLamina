@@ -3,11 +3,13 @@
 #include "mc/_HeaderOutputPredefine.h"
 
 // auto generated inclusion list
+#if !defined(LL_PLAT_A)
 #include "mc/external/webrtc/MediaType.h"
-#include "mc/external/webrtc/scoped_refptr.h"
+#endif
 
 // auto generated forward declare list
 // clang-format off
+#if !defined(LL_PLAT_A)
 namespace webrtc { class FrameDecryptorInterface; }
 namespace webrtc { class FrameTransformerInterface; }
 namespace webrtc { class MediaChannelNetworkInterface; }
@@ -15,6 +17,8 @@ namespace webrtc { class RtpPacketReceived; }
 namespace webrtc { class VideoMediaReceiveChannelInterface; }
 namespace webrtc { class VoiceMediaReceiveChannelInterface; }
 namespace webrtc { struct StreamParams; }
+namespace webrtc { template <typename T0> class scoped_refptr; }
+#endif
 // clang-format on
 
 namespace webrtc {
@@ -23,6 +27,7 @@ class MediaReceiveChannelInterface {
 public:
     // virtual functions
     // NOLINTBEGIN
+#if !defined(LL_PLAT_A)
     virtual ~MediaReceiveChannelInterface() = default;
 
     virtual ::webrtc::VideoMediaReceiveChannelInterface* AsVideoReceiveChannel() = 0;
@@ -59,6 +64,7 @@ public:
     virtual bool SetBaseMinimumPlayoutDelayMs(uint, int) = 0;
 
     virtual ::std::optional<int> GetBaseMinimumPlayoutDelayMs(uint) const = 0;
+#endif
     // NOLINTEND
 };
 

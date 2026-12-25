@@ -6,7 +6,7 @@ struct BakedRenderControllerMetaData {
 public:
     // member variables
     // NOLINTBEGIN
-    ::ll::TypedStorage<4, 4, uint>   mResourceExpressionCount;
-    ::ll::TypedStorage<2, 2, ushort> mMaximumDrawCount;
+    uint   mResourceExpressionCount;
+    ushort mMaximumDrawCount;
     // NOLINTEND
 };

@@ -8,7 +8,7 @@ struct ScriptItemCustomComponentClosureFlags {
 public:
     // member variables
     // NOLINTBEGIN
-    ::ll::TypedStorage<2, 2, ushort> mValue;
+    ushort mValue;
     // NOLINTEND
 };
 

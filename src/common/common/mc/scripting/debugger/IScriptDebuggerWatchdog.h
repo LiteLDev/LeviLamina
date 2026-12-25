@@ -14,4 +14,10 @@ public:
 
     virtual bool listenTimeoutExpired() const = 0;
     // NOLINTEND
+
+public:
+    // special member functions without symbols
+    // NOLINTBEGIN
+    IScriptDebuggerWatchdog() = default;
+    // NOLINTEND
 };

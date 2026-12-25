@@ -16,8 +16,20 @@ struct ModuleBindingBundle {
 public:
     // member variables
     // NOLINTBEGIN
-    ::ll::TypedStorage<8, 24, ::std::vector<::Scripting::ModuleBinding>> modules;
-    ::ll::TypedStorage<8, 144, ::Scripting::GlobalBinding>               globals;
+    ::std::vector<::Scripting::ModuleBinding> modules;
+    ::Scripting::GlobalBinding                globals;
+    // NOLINTEND
+
+public:
+    // member functions
+    // NOLINTBEGIN
+    MCNAPI ~ModuleBindingBundle();
+    // NOLINTEND
+
+public:
+    // destructor thunk
+    // NOLINTBEGIN
+    MCNAPI void $destructor();
     // NOLINTEND
 };
 

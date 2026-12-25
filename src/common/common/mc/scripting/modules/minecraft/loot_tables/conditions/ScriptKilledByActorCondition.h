@@ -17,14 +17,21 @@ class ScriptKilledByActorCondition : public ::ScriptModuleMinecraft::ScriptLootI
 public:
     // member variables
     // NOLINTBEGIN
-    ::ll::TypedStorage<8, 8, ::LootItemKilledByActorCondition const&> mCondition;
+    ::LootItemKilledByActorCondition const& mCondition;
+    // NOLINTEND
+
+public:
+    // special member functions without symbols
+    // NOLINTBEGIN
+    explicit ScriptKilledByActorCondition(::LootItemKilledByActorCondition&);
     // NOLINTEND
 
 public:
     // prevent constructor by default
+    // NOLINTBEGIN
     ScriptKilledByActorCondition& operator=(ScriptKilledByActorCondition const&);
-    ScriptKilledByActorCondition(ScriptKilledByActorCondition const&);
     ScriptKilledByActorCondition();
+    // NOLINTEND
 
 public:
     // static functions

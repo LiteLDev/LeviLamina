@@ -6,16 +6,22 @@ class TraceState {
 public:
     // member variables
     // NOLINTBEGIN
-    ::ll::UntypedStorage<8, 80> mUnk623dd3;
-    ::ll::UntypedStorage<4, 4>  mUnk100517;
-    ::ll::UntypedStorage<8, 8>  mUnkaca574;
-    ::ll::UntypedStorage<1, 1>  mUnk3ff743;
-    ::ll::UntypedStorage<1, 1>  mUnk659843;
+    ::ll::UntypedStorage<8, 80> mUnk4fa6b5;
+    ::ll::UntypedStorage<4, 4>  mUnk39ac18;
+    ::ll::UntypedStorage<8, 8>  mUnkf79198;
+    ::ll::UntypedStorage<1, 1>  mUnk49db6b;
+    ::ll::UntypedStorage<1, 1>  mUnk529d8f;
+    // NOLINTEND
+
+public:
+    // special member functions without symbols
+    // NOLINTBEGIN
+    TraceState() = default;
     // NOLINTEND
 
 public:
     // prevent constructor by default
+    // NOLINTBEGIN
     TraceState& operator=(TraceState const&);
-    TraceState(TraceState const&);
-    TraceState();
+    // NOLINTEND
 };

@@ -3,7 +3,6 @@
 #include "mc/_HeaderOutputPredefine.h"
 
 // auto generated inclusion list
-#include "mc/external/webrtc/ArrayView.h"
 #include "mc/external/webrtc/TransformableFrameInterface.h"
 #include "mc/external/webrtc/TransformableVideoFrameInterface.h"
 #include "mc/external/webrtc/VideoCodecType.h"
@@ -15,6 +14,7 @@ namespace webrtc { class TimeDelta; }
 namespace webrtc { class Timestamp; }
 namespace webrtc { class VideoFrameMetadata; }
 namespace webrtc { struct RTPVideoHeader; }
+namespace webrtc { template <typename T0, ::std::ptrdiff_t T1> class ArrayView; }
 // clang-format on
 
 namespace webrtc {
@@ -23,30 +23,24 @@ class TransformableVideoSenderFrame : public ::webrtc::TransformableVideoFrameIn
 public:
     // member variables
     // NOLINTBEGIN
-    ::ll::UntypedStorage<8, 8>    mUnk93a870;
+    ::ll::UntypedStorage<8, 8>    mUnk9f7f70;
     ::ll::UntypedStorage<8, 8>    mUnkf67935;
-    ::ll::UntypedStorage<8, 2032> mUnk9b5844;
-    ::ll::UntypedStorage<4, 4>    mUnk54cc76;
-    ::ll::UntypedStorage<1, 1>    mUnkdc649c;
-    ::ll::UntypedStorage<4, 8>    mUnk428102;
-    ::ll::UntypedStorage<4, 4>    mUnk682ac3;
-    ::ll::UntypedStorage<8, 8>    mUnk3b233b;
-    ::ll::UntypedStorage<8, 16>   mUnk8e882c;
-    ::ll::UntypedStorage<8, 8>    mUnkffbf2c;
-    ::ll::UntypedStorage<4, 4>    mUnkdbbc06;
-    ::ll::UntypedStorage<8, 24>   mUnk417d28;
+    ::ll::UntypedStorage<8, 2032> mUnkcd2c2e;
+    ::ll::UntypedStorage<4, 4>    mUnk8baf97;
+    ::ll::UntypedStorage<1, 1>    mUnk8c1e8a;
+    ::ll::UntypedStorage<4, 8>    mUnk6a2580;
+    ::ll::UntypedStorage<4, 4>    mUnk1bce5b;
+    ::ll::UntypedStorage<8, 8>    mUnk490974;
+    ::ll::UntypedStorage<8, 16>   mUnk5b588a;
+    ::ll::UntypedStorage<8, 8>    mUnk54ba19;
+    ::ll::UntypedStorage<4, 4>    mUnk6cc8ed;
+    ::ll::UntypedStorage<8, 24>   mUnkacb224;
     // NOLINTEND
-
-public:
-    // prevent constructor by default
-    TransformableVideoSenderFrame& operator=(TransformableVideoSenderFrame const&);
-    TransformableVideoSenderFrame(TransformableVideoSenderFrame const&);
-    TransformableVideoSenderFrame();
 
 public:
     // virtual functions
     // NOLINTBEGIN
-    virtual ~TransformableVideoSenderFrame() /*override*/ = default;
+    virtual ~TransformableVideoSenderFrame() /*override*/;
 
     virtual ::webrtc::ArrayView<uchar const> GetData() const /*override*/;
 
@@ -97,9 +91,17 @@ public:
     // NOLINTEND
 
 public:
+    // prevent constructor by default
+    // NOLINTBEGIN
+    TransformableVideoSenderFrame& operator=(TransformableVideoSenderFrame const&);
+    TransformableVideoSenderFrame();
+    TransformableVideoSenderFrame(TransformableVideoSenderFrame const&);
+    // NOLINTEND
+
+public:
     // constructor thunks
     // NOLINTBEGIN
-    MCNAPI void* $ctor(
+    MCNAPI void* $constructor(
         ::webrtc::EncodedImage const&             encoded_image,
         ::webrtc::RTPVideoHeader const&           video_header,
         int                                       payload_type,
@@ -109,6 +111,14 @@ public:
         uint                                      ssrc,
         ::std::vector<uint>                       csrcs
     );
+    // NOLINTEND
+
+public:
+    // destructor thunk
+    // NOLINTBEGIN
+#if defined(LL_PLAT_A)
+    MCNAPI void $destructor();
+#endif
     // NOLINTEND
 
 public:
@@ -145,8 +155,6 @@ public:
     MCNAPI ::std::optional<::webrtc::Timestamp> $CaptureTime() const;
 
     MCNAPI ::std::optional<::webrtc::TimeDelta> $SenderCaptureTimeOffset() const;
-
-
     // NOLINTEND
 
 public:

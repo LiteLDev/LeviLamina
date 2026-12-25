@@ -9,6 +9,6 @@ class SurfaceBuilderData {
 public:
     // member variables
     // NOLINTBEGIN
-    ::ll::TypedStorage<8, 32, ::BiomeComponentStorage> mComponentStorage;
+    ::BiomeComponentStorage mComponentStorage;
     // NOLINTEND
 };

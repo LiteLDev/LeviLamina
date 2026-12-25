@@ -13,24 +13,24 @@ public:
     // member variables
     // NOLINTBEGIN
     ::ll::UntypedStorage<1, 1> mUnkd4b697;
-    ::ll::UntypedStorage<4, 4> mUnk49eb35;
-    ::ll::UntypedStorage<4, 4> mUnke8d6a7;
+    ::ll::UntypedStorage<4, 4> mUnke87f88;
+    ::ll::UntypedStorage<4, 4> mUnk5ad656;
     // NOLINTEND
-
-public:
-    // prevent constructor by default
-    SctpDataContentDescription& operator=(SctpDataContentDescription const&);
-    SctpDataContentDescription(SctpDataContentDescription const&);
-    SctpDataContentDescription();
 
 public:
     // virtual functions
     // NOLINTBEGIN
     virtual ::webrtc::MediaType type() const /*override*/;
 
+#if defined(LL_PLAT_A)
+    virtual ::webrtc::SctpDataContentDescription* as_sctp() /*override*/;
+#endif
+
     virtual ::webrtc::SctpDataContentDescription const* as_sctp() const /*override*/;
 
+#if !defined(LL_PLAT_A)
     virtual ::webrtc::SctpDataContentDescription* as_sctp() /*override*/;
+#endif
 
     virtual bool has_codecs() const /*override*/;
 
@@ -42,21 +42,39 @@ public:
     // NOLINTEND
 
 public:
+    // special member functions without symbols
+    // NOLINTBEGIN
+    SctpDataContentDescription() = default;
+
+    SctpDataContentDescription(::webrtc::SctpDataContentDescription const&) = default;
+    // NOLINTEND
+
+public:
+    // prevent constructor by default
+    // NOLINTBEGIN
+    SctpDataContentDescription& operator=(SctpDataContentDescription const&);
+    // NOLINTEND
+
+public:
     // virtual function thunks
     // NOLINTBEGIN
     MCNAPI ::webrtc::MediaType $type() const;
 
+#if defined(LL_PLAT_A)
+    MCNAPI ::webrtc::SctpDataContentDescription* $as_sctp();
+#endif
+
     MCNAPI ::webrtc::SctpDataContentDescription const* $as_sctp() const;
 
+#if !defined(LL_PLAT_A)
     MCNAPI ::webrtc::SctpDataContentDescription* $as_sctp();
+#endif
 
     MCNAPI bool $has_codecs() const;
 
     MCNAPI void $set_protocol(::std::string_view protocol);
 
     MCNAPI ::webrtc::SctpDataContentDescription* $CloneInternal() const;
-
-
     // NOLINTEND
 
 public:

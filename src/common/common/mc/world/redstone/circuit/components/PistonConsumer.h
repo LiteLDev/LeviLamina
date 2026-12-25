@@ -16,14 +16,14 @@ class PistonConsumer : public ::ConsumerComponent {
 public:
     // member variables
     // NOLINTBEGIN
-    ::ll::TypedStorage<1, 1, uchar>                        mBlockedFace;
-    ::ll::TypedStorage<8, 8, ::CircuitComponentType const> mCircuitComponentType;
+    uchar                        mBlockedFace;
+    ::CircuitComponentType const mCircuitComponentType;
     // NOLINTEND
 
 public:
     // virtual functions
     // NOLINTBEGIN
-    virtual ~PistonConsumer() /*override*/ = default;
+    virtual ~PistonConsumer() /*override*/;
 
     virtual bool canConsumePowerAnyDirection() const /*override*/;
 
@@ -44,12 +44,24 @@ public:
     // member functions
     // NOLINTBEGIN
     MCNAPI PistonConsumer();
+
+#if defined(LL_PLAT_A)
+    MCNAPI void setBlockPowerFace(uchar blockFace);
+#endif
     // NOLINTEND
 
 public:
     // constructor thunks
     // NOLINTBEGIN
-    MCNAPI void* $ctor();
+    MCNAPI void* $constructor();
+    // NOLINTEND
+
+public:
+    // destructor thunk
+    // NOLINTBEGIN
+#if defined(LL_PLAT_A)
+    MCNAPI void $destructor();
+#endif
     // NOLINTEND
 
 public:
@@ -63,8 +75,6 @@ public:
     $addSource(::CircuitSceneGraph& graph, ::CircuitTrackingInfo const& info, int& dampening, bool& bDirectlyPowered);
 
     MCNAPI ::CircuitComponentType $getCircuitComponentType() const;
-
-
     // NOLINTEND
 
 public:

@@ -10,6 +10,7 @@ namespace ScriptModuleMinecraft { struct ScriptMusicOptions; }
 // clang-format on
 
 namespace ScriptModuleMinecraft::ScriptSoundUtils {
+
 // functions
 // NOLINTBEGIN
 MCNAPI ::std::unique_ptr<::LevelEventGenericPacket> createPlayMusicPacket(

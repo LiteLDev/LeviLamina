@@ -2,5 +2,8 @@
 
 #include "mc/_HeaderOutputPredefine.h"
 
-template <int T0>
+// auto generated inclusion list
+#include "mc/world/inventory/network/ItemStackRequestActionType.h"
+
+template <::ItemStackRequestActionType T0>
 class ItemStackRequestActionDataless {};

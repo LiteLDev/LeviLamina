@@ -6,7 +6,7 @@ struct BatchVisualState {
 public:
     // member variables
     // NOLINTBEGIN
-    ::ll::TypedStorage<4, 4, float> mAlpha;
-    ::ll::TypedStorage<4, 4, float> mPropagatedAlpha;
+    float mAlpha;
+    float mPropagatedAlpha;
     // NOLINTEND
 };

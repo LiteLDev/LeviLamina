@@ -4,12 +4,17 @@
 
 // auto generated inclusion list
 #include "mc/deps/core/utility/pub_sub/Subscription.h"
+#include "mc/deps/script_core/lifetime_registry/scripting/ObjectHandle.h"
+#include "mc/deps/script_core/lifetime_registry/scripting/ObjectHandleValue.h"
+#include "mc/deps/script_core/lifetime_registry/scripting/TypedObjectHandle.h"
 #include "mc/deps/script_core/lifetime_registry/scripting/WeakHandleFromThis.h"
 #include "mc/deps/script_core/lifetime_registry/scripting/WeakLifetimeScope.h"
+#include "mc/deps/script_core/runtime/scripting/ContextId.h"
 #include "mc/deps/script_core/scripting/Version.h"
 #include "mc/legacy/ActorUniqueID.h"
 #include "mc/scripting/modules/minecraft/events/IScriptScriptDeferredEventListener.h"
 #include "mc/scripting/modules/minecraft/events/IScriptWorldAfterEvents.h"
+#include "mc/world/events/ScriptDeferredEventListener.h"
 
 // auto generated forward declare list
 // clang-format off
@@ -33,6 +38,9 @@ namespace ScriptModuleMinecraft { struct ScriptActorSneakingStateAfterEventInter
 namespace ScriptModuleMinecraft { struct ScriptActorSpawnAfterEventIntermediateData; }
 namespace ScriptModuleMinecraft { struct ScriptActorTamedAfterEventIntermediateData; }
 namespace ScriptModuleMinecraft { struct ScriptActorUpgradeAfterEventIntermediateData; }
+#if defined(LL_PLAT_A)
+namespace ScriptModuleMinecraft { struct ScriptAfterEventMetadata; }
+#endif
 namespace ScriptModuleMinecraft { struct ScriptBlockContainerAccessAfterEventIntermediateData; }
 namespace ScriptModuleMinecraft { struct ScriptBlockExplodedAfterEventIntermediateData; }
 namespace ScriptModuleMinecraft { struct ScriptButtonPushAfterEventIntermediateData; }
@@ -109,14 +117,37 @@ public:
         // virtual functions
         // NOLINTBEGIN
         virtual void onFlushWorldAfterEvents(::ScriptDeferredFlushTracker& deferredTracker) /*override*/;
+
+        virtual ~ScriptWorldAfterEventsDeferredEventListener() /*override*/ = default;
+        // NOLINTEND
+
+    public:
+        // special member functions without symbols
+        // NOLINTBEGIN
+        ScriptWorldAfterEventsDeferredEventListener(
+            ::Scripting::WeakLifetimeScope const&,
+            ::Scripting::TypedObjectHandle<::ScriptModuleMinecraft::ScriptWorldAfterEvents>
+        );
+        // NOLINTEND
+
+    public:
+        // prevent constructor by default
+        // NOLINTBEGIN
+        ScriptWorldAfterEventsDeferredEventListener();
         // NOLINTEND
 
     public:
         // virtual function thunks
         // NOLINTBEGIN
         MCNAPI void $onFlushWorldAfterEvents(::ScriptDeferredFlushTracker& deferredTracker);
+        // NOLINTEND
 
-
+    public:
+        // vftables
+        // NOLINTBEGIN
+#if defined(LL_PLAT_A)
+        MCNAPI static void** $vftable();
+#endif
         // NOLINTEND
     };
 
@@ -124,51 +155,54 @@ public:
     public:
         // member variables
         // NOLINTBEGIN
-        ::ll::TypedStorage<8, 32, ::std::string> name;
-        ::ll::TypedStorage<8, 8, uint64>         count;
+        ::std::string name;
+        uint64        count;
+        // NOLINTEND
+
+    public:
+        // member functions
+        // NOLINTBEGIN
+#if !defined(LL_PLAT_A)
+        MCNAPI ~SignalNameSubscriberCount();
+#endif
+        // NOLINTEND
+
+    public:
+        // destructor thunk
+        // NOLINTBEGIN
+#if !defined(LL_PLAT_A)
+        MCNAPI void $destructor();
+#endif
         // NOLINTEND
     };
 
 public:
     // member variables
     // NOLINTBEGIN
-    ::ll::TypedStorage<8, 16, ::Scripting::WeakLifetimeScope>                                  mScope;
-    ::ll::TypedStorage<8, 40, ::Scripting::Version>                                            mServerModuleVersion;
-    ::ll::TypedStorage<8, 8, ::gsl::not_null<::Level*>>                                        mLevel;
-    ::ll::TypedStorage<8, 8, ::ScriptModuleMinecraft::ScriptGlobalEventListeners*>             mGlobalEventListeners;
-    ::ll::TypedStorage<8, 16, ::Bedrock::PubSub::Subscription>                                 mOnActorEntityAdded;
-    ::ll::TypedStorage<8, 16, ::Bedrock::PubSub::Subscription>                                 mOnPackSettingChange;
-    ::ll::TypedStorage<8, 16, ::Bedrock::PubSub::Subscription>                                 mOnTrackedSoundCompleted;
-    ::ll::TypedStorage<8, 8, ::std::unique_ptr<::ScriptModuleMinecraft::ScriptAfterEventList>> mEvents;
-    ::ll::TypedStorage<
-        8,
-        64,
-        ::std::unordered_map<
-            ::ActorUniqueID,
-            ::std::shared_ptr<::ScriptModuleMinecraft::ScriptActorItemDropAfterEventIntermediateData>>>
+    ::Scripting::WeakLifetimeScope                                   mScope;
+    ::Scripting::Version                                             mServerModuleVersion;
+    ::gsl::not_null<::Level*>                                        mLevel;
+    ::ScriptModuleMinecraft::ScriptGlobalEventListeners*             mGlobalEventListeners;
+    ::Bedrock::PubSub::Subscription                                  mOnActorEntityAdded;
+    ::Bedrock::PubSub::Subscription                                  mOnPackSettingChange;
+    ::Bedrock::PubSub::Subscription                                  mOnTrackedSoundCompleted;
+    ::std::unique_ptr<::ScriptModuleMinecraft::ScriptAfterEventList> mEvents;
+    ::std::unordered_map<
+        ::ActorUniqueID,
+        ::std::shared_ptr<::ScriptModuleMinecraft::ScriptActorItemDropAfterEventIntermediateData>>
         mActorItemDropEventDataMap;
-    ::ll::TypedStorage<
-        8,
-        64,
-        ::std::unordered_map<
-            ::ActorUniqueID,
-            ::std::shared_ptr<::ScriptModuleMinecraft::ScriptActorItemPickupAfterEventIntermediateData>>>
+    ::std::unordered_map<
+        ::ActorUniqueID,
+        ::std::shared_ptr<::ScriptModuleMinecraft::ScriptActorItemPickupAfterEventIntermediateData>>
         mActorItemPickupEventDataMap;
-    ::ll::TypedStorage<
-        8,
-        8,
-        ::std::unique_ptr<::ScriptModuleMinecraft::ScriptWorldAfterEvents::ScriptWorldAfterEventsDeferredEventListener>>
+    ::std::unique_ptr<::ScriptModuleMinecraft::ScriptWorldAfterEvents::ScriptWorldAfterEventsDeferredEventListener>
         mScriptDeferredEventListener;
     // NOLINTEND
 
 public:
-    // prevent constructor by default
-    ScriptWorldAfterEvents();
-
-public:
     // virtual functions
     // NOLINTBEGIN
-    virtual ~ScriptWorldAfterEvents() /*override*/ = default;
+    virtual ~ScriptWorldAfterEvents() /*override*/;
 
     virtual ::Level& getLevel() const /*override*/;
 
@@ -482,6 +516,26 @@ public:
     // NOLINTEND
 
 public:
+    // special member functions without symbols
+    // NOLINTBEGIN
+    ScriptWorldAfterEvents(::ScriptModuleMinecraft::ScriptWorldAfterEvents const&) = default;
+
+    ScriptWorldAfterEvents(::ScriptModuleMinecraft::ScriptWorldAfterEvents&&) = default;
+
+    ::ScriptModuleMinecraft::ScriptWorldAfterEvents&
+    operator=(::ScriptModuleMinecraft::ScriptWorldAfterEvents const&) = default;
+
+    ::ScriptModuleMinecraft::ScriptWorldAfterEvents&
+    operator=(::ScriptModuleMinecraft::ScriptWorldAfterEvents&&) = default;
+    // NOLINTEND
+
+public:
+    // prevent constructor by default
+    // NOLINTBEGIN
+    ScriptWorldAfterEvents();
+    // NOLINTEND
+
+public:
     // static functions
     // NOLINTBEGIN
     MCNAPI static void bind(::Scripting::ModuleBindingBuilder& moduleBuilder);
@@ -490,18 +544,30 @@ public:
         ::Scripting::ModuleDescriptor const& moduleToDocumentFor,
         ::Json::Value&                       eventOrderArray
     );
+
+#if defined(LL_PLAT_A)
+    MCNAPI static ::ScriptModuleMinecraft::ScriptAfterEventMetadata const& getMetadata();
+#endif
     // NOLINTEND
 
 public:
     // constructor thunks
     // NOLINTBEGIN
-    MCNAPI void* $ctor(
+    MCNAPI void* $constructor(
         ::Scripting::WeakLifetimeScope const& scope,
         ::gsl::not_null<::Level*>             level,
         ::Scripting::DependencyLocator&       locator,
         ::Scripting::ContextConfig const&     config,
         ::Scripting::Version                  serverModuleVersion
     );
+    // NOLINTEND
+
+public:
+    // destructor thunk
+    // NOLINTBEGIN
+#if defined(LL_PLAT_A)
+    MCNAPI void $destructor();
+#endif
     // NOLINTEND
 
 public:
@@ -775,8 +841,14 @@ public:
         ::std::shared_ptr<::ScriptModuleMinecraft::ScriptWorldClockTimeMarkerAfterEventIntermediateData>&
             clockTimeMarkerEvent
     );
+    // NOLINTEND
 
-
+public:
+    // vftables
+    // NOLINTBEGIN
+#if defined(LL_PLAT_A)
+    MCNAPI static void** $vftable();
+#endif
     // NOLINTEND
 };
 

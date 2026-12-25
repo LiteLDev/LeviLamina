@@ -4,20 +4,21 @@
 
 // auto generated inclusion list
 #include "mc/util/random/XoroshiroPositionalRandomFactory.h"
-#include "mc/world/level/levelgen/synth/MultiOctaveNoiseImpl.h"
 #include "mc/world/level/levelgen/synth/NormalNoiseImpl.h"
+
+// auto generated forward declare list
+// clang-format off
+template <bool T0, typename T1> class MultiOctaveNoiseImpl;
+// clang-format on
 
 class FrozenOceanBuilderNoises {
 public:
     // member variables
     // NOLINTBEGIN
-    ::ll::TypedStorage<8, 56, ::NormalNoiseImpl<0, ::MultiOctaveNoiseImpl<0, ::ParityImprovedNoiseImpl<0>>> const>
-        mIcebergPillarNoise;
-    ::ll::TypedStorage<8, 56, ::NormalNoiseImpl<0, ::MultiOctaveNoiseImpl<0, ::ParityImprovedNoiseImpl<0>>> const>
-        mIcebergSurfaceNoise;
-    ::ll::TypedStorage<8, 56, ::NormalNoiseImpl<0, ::MultiOctaveNoiseImpl<0, ::ParityImprovedNoiseImpl<0>>> const>
-                                                                        mIcebergPillarRoofNoise;
-    ::ll::TypedStorage<8, 24, ::XoroshiroPositionalRandomFactory const> mRandomFactory;
+    ::NormalNoiseImpl<0, ::MultiOctaveNoiseImpl<0, ::ParityImprovedNoiseImpl<0>>> const mIcebergPillarNoise;
+    ::NormalNoiseImpl<0, ::MultiOctaveNoiseImpl<0, ::ParityImprovedNoiseImpl<0>>> const mIcebergSurfaceNoise;
+    ::NormalNoiseImpl<0, ::MultiOctaveNoiseImpl<0, ::ParityImprovedNoiseImpl<0>>> const mIcebergPillarRoofNoise;
+    ::XoroshiroPositionalRandomFactory const                                            mRandomFactory;
     // NOLINTEND
 
 public:
@@ -27,8 +28,25 @@ public:
     // NOLINTEND
 
 public:
+    // special member functions without symbols
+    // NOLINTBEGIN
+    FrozenOceanBuilderNoises(
+        ::XoroshiroPositionalRandomFactory,
+        ::NormalNoiseImpl<0, ::MultiOctaveNoiseImpl<0, ::ParityImprovedNoiseImpl<0>>>,
+        ::NormalNoiseImpl<0, ::MultiOctaveNoiseImpl<0, ::ParityImprovedNoiseImpl<0>>>,
+        ::NormalNoiseImpl<0, ::MultiOctaveNoiseImpl<0, ::ParityImprovedNoiseImpl<0>>>
+    );
+    // NOLINTEND
+
+public:
+    // prevent constructor by default
+    // NOLINTBEGIN
+    FrozenOceanBuilderNoises();
+    // NOLINTEND
+
+public:
     // destructor thunk
     // NOLINTBEGIN
-    MCNAPI void $dtor();
+    MCNAPI void $destructor();
     // NOLINTEND
 };

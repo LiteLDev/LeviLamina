@@ -19,32 +19,28 @@ class RealmsWorldContextQueriesFacet : public ::OreUI::FacetBase_DEPRECATED<::Or
 public:
     // member variables
     // NOLINTBEGIN
-    ::ll::TypedStorage<8, 16, ::std::shared_ptr<::Realms::RealmsWorldContext>> mRealmsWorldContext;
-    ::ll::TypedStorage<8, 16, ::Bedrock::PubSub::Subscription>                 mStateChangedSubscription;
-    ::ll::TypedStorage<1, 1, bool>                                             mIsDirty;
-    ::ll::TypedStorage<4, 4, ::Realms::RealmsWorldContextState>                mState;
-    ::ll::TypedStorage<8, 32, ::std::string>                                   mRealmName;
-    ::ll::TypedStorage<8, 32, ::std::string>                                   mRealmId;
-    ::ll::TypedStorage<8, 32, ::std::string>                                   mRealmOwnerId;
-    ::ll::TypedStorage<8, 32, ::std::string>                                   mFriendlyId;
-    ::ll::TypedStorage<4, 4, int>                                              mActiveSlotIndex;
-    ::ll::TypedStorage<4, 4, int>                                              mMaxPlayers;
-    ::ll::TypedStorage<4, 4, int>                                              mDaysLeft;
-    ::ll::TypedStorage<4, 4, int>                                              mOnlinePlayerCount;
-    ::ll::TypedStorage<1, 1, bool>                                             mClosed;
-    ::ll::TypedStorage<1, 1, bool>                                             mExpired;
-    ::ll::TypedStorage<1, 1, bool>                                             mFull;
-    ::ll::TypedStorage<4, 4, ::Realms::PlayerPermission>                       mDefaultPermission;
+    ::std::shared_ptr<::Realms::RealmsWorldContext> mRealmsWorldContext;
+    ::Bedrock::PubSub::Subscription                 mStateChangedSubscription;
+    bool                                            mIsDirty;
+    ::Realms::RealmsWorldContextState               mState;
+    ::std::string                                   mRealmName;
+    ::std::string                                   mRealmId;
+    ::std::string                                   mRealmOwnerId;
+    ::std::string                                   mFriendlyId;
+    int                                             mActiveSlotIndex;
+    int                                             mMaxPlayers;
+    int                                             mDaysLeft;
+    int                                             mOnlinePlayerCount;
+    bool                                            mClosed;
+    bool                                            mExpired;
+    bool                                            mFull;
+    ::Realms::PlayerPermission                      mDefaultPermission;
     // NOLINTEND
-
-public:
-    // prevent constructor by default
-    RealmsWorldContextQueriesFacet();
 
 public:
     // virtual functions
     // NOLINTBEGIN
-    virtual ~RealmsWorldContextQueriesFacet() /*override*/ = default;
+    virtual ~RealmsWorldContextQueriesFacet() /*override*/;
 
     virtual bool update() /*override*/;
     // NOLINTEND
@@ -84,21 +80,43 @@ public:
     // NOLINTEND
 
 public:
+    // prevent constructor by default
+    // NOLINTBEGIN
+    RealmsWorldContextQueriesFacet();
+    // NOLINTEND
+
+public:
     // static variables
     // NOLINTBEGIN
-    MCNAPI static ::std::add_lvalue_reference_t<char const[]> NAME();
+    MCNAPI static ::std::add_lvalue_reference_t<char const[34]> NAME();
     // NOLINTEND
 
 public:
     // constructor thunks
     // NOLINTBEGIN
-    MCNAPI void* $ctor(::std::shared_ptr<::Realms::RealmsWorldContext> realmsWorldContext);
+    MCNAPI void* $constructor(::std::shared_ptr<::Realms::RealmsWorldContext> realmsWorldContext);
+    // NOLINTEND
+
+public:
+    // destructor thunk
+    // NOLINTBEGIN
+#if defined(LL_PLAT_A)
+    MCNAPI void $destructor();
+#endif
     // NOLINTEND
 
 public:
     // virtual function thunks
     // NOLINTBEGIN
     MCNAPI bool $update();
+    // NOLINTEND
+
+public:
+    // vftables
+    // NOLINTBEGIN
+#if defined(LL_PLAT_A)
+    MCNAPI static void** $vftable();
+#endif
     // NOLINTEND
 };
 

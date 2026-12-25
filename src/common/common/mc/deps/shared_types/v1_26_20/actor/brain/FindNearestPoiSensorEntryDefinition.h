@@ -20,25 +20,34 @@ struct FindNearestPoiSensorEntryDefinition
 public:
     // member variables
     // NOLINTBEGIN
-    ::ll::TypedStorage<8, 48, ::SharedTypes::v1_21_130::Brain::MemoryIdentifierDefinition<::SharedTypes::Brain::PoiRef>>
-                                             mFoundPoiMemory;
-    ::ll::TypedStorage<8, 32, ::std::string> mPoiName;
-    ::ll::TypedStorage<4, 4, int>            mSearchRadius;
+    ::SharedTypes::v1_21_130::Brain::MemoryIdentifierDefinition<::SharedTypes::Brain::PoiRef> mFoundPoiMemory;
+    ::std::string                                                                             mPoiName;
+    int                                                                                       mSearchRadius;
     // NOLINTEND
-
-public:
-    // prevent constructor by default
-    FindNearestPoiSensorEntryDefinition& operator=(FindNearestPoiSensorEntryDefinition const&);
-    FindNearestPoiSensorEntryDefinition();
 
 public:
     // member functions
     // NOLINTBEGIN
+#if !defined(LL_PLAT_A)
     MCNAPI FindNearestPoiSensorEntryDefinition(
         ::SharedTypes::v1_26_20::Brain::MemorySensors::FindNearestPoiSensorEntryDefinition const&
     );
+#endif
 
     MCNAPI ~FindNearestPoiSensorEntryDefinition();
+
+#if defined(LL_PLAT_A)
+    MCNAPI bool
+    operator==(::SharedTypes::v1_26_20::Brain::MemorySensors::FindNearestPoiSensorEntryDefinition const&) const;
+#endif
+    // NOLINTEND
+
+public:
+    // prevent constructor by default
+    // NOLINTBEGIN
+#if !defined(LL_PLAT_A)
+    FindNearestPoiSensorEntryDefinition& operator=(FindNearestPoiSensorEntryDefinition const&);
+#endif
     // NOLINTEND
 
 public:
@@ -50,19 +59,24 @@ public:
 public:
     // static variables
     // NOLINTBEGIN
+#if !defined(LL_PLAT_A)
     MCNAPI static ::std::string_view const& TYPE_NAME();
+#endif
     // NOLINTEND
 
 public:
     // constructor thunks
     // NOLINTBEGIN
-    MCNAPI void* $ctor(::SharedTypes::v1_26_20::Brain::MemorySensors::FindNearestPoiSensorEntryDefinition const&);
+#if !defined(LL_PLAT_A)
+    MCNAPI void*
+    $constructor(::SharedTypes::v1_26_20::Brain::MemorySensors::FindNearestPoiSensorEntryDefinition const&);
+#endif
     // NOLINTEND
 
 public:
     // destructor thunk
     // NOLINTBEGIN
-    MCNAPI void $dtor();
+    MCNAPI void $destructor();
     // NOLINTEND
 };
 

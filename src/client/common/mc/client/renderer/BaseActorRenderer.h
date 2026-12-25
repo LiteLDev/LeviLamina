@@ -11,9 +11,9 @@
 class Quaternion;
 class Tessellator;
 class Vec3;
-struct NameTagRenderObject;
 namespace mce { class Color; }
 namespace mce { class Mesh; }
+struct NameTagRenderObject;
 // clang-format on
 
 class BaseActorRenderer : public ::ActorShaderManager {
@@ -24,14 +24,14 @@ public:
 public:
     // member variables
     // NOLINTBEGIN
-    ::ll::TypedStorage<8, 16, ::mce::MaterialPtr> mNameTagBackgroundMat;
-    ::ll::TypedStorage<8, 16, ::mce::MaterialPtr> mNameTagBackgroundWithBackfaceMat;
-    ::ll::TypedStorage<8, 16, ::mce::MaterialPtr> mNameTagTextMat;
-    ::ll::TypedStorage<8, 16, ::mce::MaterialPtr> mNameTagTextWithBackfaceMat;
-    ::ll::TypedStorage<8, 16, ::mce::MaterialPtr> mDepthTestedNameTagMat;
-    ::ll::TypedStorage<8, 16, ::mce::MaterialPtr> mDepthTestedNameTagWithBackfaceMat;
-    ::ll::TypedStorage<8, 16, ::mce::MaterialPtr> mDepthTestedNameTextMat;
-    ::ll::TypedStorage<8, 16, ::mce::MaterialPtr> mDepthTestedNameTextWithBackfaceMat;
+    ::mce::MaterialPtr mNameTagBackgroundMat;
+    ::mce::MaterialPtr mNameTagBackgroundWithBackfaceMat;
+    ::mce::MaterialPtr mNameTagTextMat;
+    ::mce::MaterialPtr mNameTagTextWithBackfaceMat;
+    ::mce::MaterialPtr mDepthTestedNameTagMat;
+    ::mce::MaterialPtr mDepthTestedNameTagWithBackfaceMat;
+    ::mce::MaterialPtr mDepthTestedNameTextMat;
+    ::mce::MaterialPtr mDepthTestedNameTextWithBackfaceMat;
     // NOLINTEND
 
 public:
@@ -45,7 +45,7 @@ public:
     // NOLINTBEGIN
     MCNAPI BaseActorRenderer();
 
-    MCAPI ::std::vector<::NameTagRenderObject> extractRenderTextObjects(
+    LL_PLATVAL_SC(MCNAPI, MCAPI)::std::vector<::NameTagRenderObject> extractRenderTextObjects(
         ::Tessellator&                       tessellator,
         ::std::string const&                 str,
         ::std::vector<int> const&            widths,
@@ -59,6 +59,12 @@ public:
         bool                                 showTextBackface,
         float                                lineGapHeight
     ) const;
+
+#if defined(LL_PLAT_A)
+    MCNAPI ::mce::MaterialPtr& getDepthTestedNameTagMat();
+
+    MCNAPI ::mce::MaterialPtr& getDepthTestedNameTextMat();
+#endif
     // NOLINTEND
 
 public:
@@ -82,20 +88,30 @@ public:
 public:
     // static variables
     // NOLINTBEGIN
-    MCAPI static ::mce::Color const& NAME_TAG_BACKGROUND_COLOR();
+    LL_PLATVAL_SC(MCNAPI, MCAPI) static ::mce::Color const& NAME_TAG_BACKGROUND_COLOR();
 
+#if defined(LL_PLAT_C)
     MCNAPI static ::mce::Color const& NAME_TAG_BACKGROUND_COLOR_EDU();
+#endif
     // NOLINTEND
 
 public:
     // constructor thunks
     // NOLINTBEGIN
-    MCNAPI void* $ctor();
+    MCNAPI void* $constructor();
     // NOLINTEND
 
 public:
     // destructor thunk
     // NOLINTBEGIN
-    MCNAPI void $dtor();
+    MCNAPI void $destructor();
+    // NOLINTEND
+
+public:
+    // vftables
+    // NOLINTBEGIN
+#if defined(LL_PLAT_A)
+    MCNAPI static void** $vftable();
+#endif
     // NOLINTEND
 };

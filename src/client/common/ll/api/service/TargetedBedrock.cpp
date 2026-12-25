@@ -33,7 +33,7 @@ LL_TYPE_INSTANCE_HOOK(
     ServerInstanceConstructor,
     HookPriority::High,
     ServerInstance,
-    &ServerInstance::$ctor,
+    &ServerInstance::$constructor,
     void*,
     ServerInstanceArguments&& args
 ) {
@@ -54,7 +54,7 @@ LL_TYPE_INSTANCE_HOOK(
     ClientInstanceConstructor,
     HookPriority::High,
     ClientInstance,
-    &ClientInstance::$ctor,
+    &ClientInstance::$constructor,
     void*,
     ClientInstanceArguments&& args
 ) {

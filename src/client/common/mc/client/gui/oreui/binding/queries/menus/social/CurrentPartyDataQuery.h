@@ -22,18 +22,18 @@ class CurrentPartyDataQuery : public ::OreUI::QueryBase<::OreUI::CurrentPartyDat
 public:
     // member variables
     // NOLINTBEGIN
-    ::ll::TypedStorage<8, 176, ::OreUI::Property<bool, bool>>                                       mIsInParty;
-    ::ll::TypedStorage<8, 200, ::OreUI::Property<::std::string, ::std::string>>                     mPartyId;
-    ::ll::TypedStorage<8, 176, ::OreUI::Property<::Parties::PartyPrivacy, ::Parties::PartyPrivacy>> mPrivacy;
-    ::ll::TypedStorage<8, 176, ::OreUI::Property<bool, bool>> mRestrictInvitesToLeader;
-    ::ll::TypedStorage<8, 8, ::IOptionRegistry&>              mOptions;
+    ::OreUI::Property<bool, bool>                                       mIsInParty;
+    ::OreUI::Property<::std::string, ::std::string>                     mPartyId;
+    ::OreUI::Property<::Parties::PartyPrivacy, ::Parties::PartyPrivacy> mPrivacy;
+    ::OreUI::Property<bool, bool>                                       mRestrictInvitesToLeader;
+    ::IOptionRegistry&                                                  mOptions;
     // NOLINTEND
 
 public:
-    // prevent constructor by default
-    CurrentPartyDataQuery& operator=(CurrentPartyDataQuery const&);
-    CurrentPartyDataQuery(CurrentPartyDataQuery const&);
-    CurrentPartyDataQuery();
+    // virtual functions
+    // NOLINTBEGIN
+    virtual ~CurrentPartyDataQuery() /*override*/ = default;
+    // NOLINTEND
 
 public:
     // member functions
@@ -44,9 +44,35 @@ public:
     // NOLINTEND
 
 public:
+    // prevent constructor by default
+    // NOLINTBEGIN
+    CurrentPartyDataQuery& operator=(CurrentPartyDataQuery const&);
+    CurrentPartyDataQuery();
+    CurrentPartyDataQuery(CurrentPartyDataQuery const&);
+    // NOLINTEND
+
+public:
     // constructor thunks
     // NOLINTBEGIN
-    MCNAPI void* $ctor(::OreUI::GameDependencies const& game, ::OreUI::ClientDependencies const& client);
+    MCNAPI void* $constructor(::OreUI::GameDependencies const& game, ::OreUI::ClientDependencies const& client);
+    // NOLINTEND
+
+public:
+    // destructor thunk
+    // NOLINTBEGIN
+#if defined(LL_PLAT_A)
+    MCNAPI void $destructor();
+#endif
+    // NOLINTEND
+
+public:
+    // vftables
+    // NOLINTBEGIN
+#if defined(LL_PLAT_A)
+    MCNAPI static void** $vftable();
+
+    MCNAPI static void** $vftableForPropertyObject();
+#endif
     // NOLINTEND
 };
 

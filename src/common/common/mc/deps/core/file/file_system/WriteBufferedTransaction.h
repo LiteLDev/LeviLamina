@@ -4,6 +4,7 @@
 
 // auto generated inclusion list
 #include "mc/deps/core/file/DirectoryIterationFlags.h"
+#include "mc/deps/core/file/FileAccessType.h"
 #include "mc/deps/core/file/FileBufferingMode.h"
 #include "mc/deps/core/file/FileType.h"
 #include "mc/deps/core/file/file_system/CrossStorageCopyMode.h"
@@ -14,8 +15,10 @@
 // clang-format off
 namespace Core { class FileImpl; }
 namespace Core { class FileOpenMode; }
+namespace Core { class MemoryFileSystem; }
 namespace Core { class PathView; }
 namespace Core { class Result; }
+namespace Core { class WriteBufferedFileStorageArea; }
 namespace Core { struct DirectoryIterationItem; }
 // clang-format on
 
@@ -33,33 +36,30 @@ public:
     public:
         // member variables
         // NOLINTBEGIN
-        ::ll::UntypedStorage<8, 1032> mUnk57ae0e;
+        ::ll::UntypedStorage<8, 1032> mUnkc0ceec;
         ::ll::UntypedStorage<8, 8>    mUnk4e123c;
-        ::ll::UntypedStorage<4, 4>    mUnk79eb3b;
-        ::ll::UntypedStorage<8, 1032> mUnkae7371;
+        ::ll::UntypedStorage<4, 4>    mUnk5dae89;
+        ::ll::UntypedStorage<8, 1032> mUnk9d74f3;
         // NOLINTEND
 
     public:
         // prevent constructor by default
+        // NOLINTBEGIN
+#if !defined(LL_PLAT_A)
         DirectoryItem& operator=(DirectoryItem const&);
-        DirectoryItem(DirectoryItem const&);
         DirectoryItem();
+#endif
+        // NOLINTEND
     };
 
 public:
     // member variables
     // NOLINTBEGIN
-    ::ll::UntypedStorage<8, 16> mUnk322229;
-    ::ll::UntypedStorage<8, 8>  mUnk77f55c;
-    ::ll::UntypedStorage<8, 24> mUnk714ccc;
-    ::ll::UntypedStorage<8, 16> mUnkf9ece4;
+    ::ll::UntypedStorage<8, 16> mUnk9ce1fc;
+    ::ll::UntypedStorage<8, 8>  mUnkd62188;
+    ::ll::UntypedStorage<8, 24> mUnkb3cea9;
+    ::ll::UntypedStorage<8, 16> mUnkf4a6c4;
     // NOLINTEND
-
-public:
-    // prevent constructor by default
-    WriteBufferedTransaction& operator=(WriteBufferedTransaction const&);
-    WriteBufferedTransaction(WriteBufferedTransaction const&);
-    WriteBufferedTransaction();
 
 public:
     // virtual functions
@@ -108,6 +108,25 @@ public:
     virtual ::Core::Result _copyTimeAndAccessRights(::Core::PathView, ::Core::PathView) /*override*/;
 
     virtual ::Core::Result _endTransaction() /*override*/;
+    // NOLINTEND
+
+public:
+    // special member functions without symbols
+    // NOLINTBEGIN
+    WriteBufferedTransaction(
+        ::Core::FileAccessType,
+        ::std::shared_ptr<::Core::WriteBufferedFileStorageArea>,
+        ::std::shared_ptr<::Core::MemoryFileSystem>,
+        ::std::unique_ptr<::Core::FileSystemImpl>
+    );
+    // NOLINTEND
+
+public:
+    // prevent constructor by default
+    // NOLINTBEGIN
+    WriteBufferedTransaction& operator=(WriteBufferedTransaction const&);
+    WriteBufferedTransaction();
+    WriteBufferedTransaction(WriteBufferedTransaction const&);
     // NOLINTEND
 };
 

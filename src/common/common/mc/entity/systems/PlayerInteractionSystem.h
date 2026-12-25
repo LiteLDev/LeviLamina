@@ -17,7 +17,6 @@ public:
     // PlayerInteractionSystem inner types declare
     // clang-format off
     struct InteractionMappingBase;
-    template<typename T0> struct InteractionMapping;
     // clang-format on
 
     // PlayerInteractionSystem inner types define
@@ -25,9 +24,23 @@ public:
     public:
         // virtual functions
         // NOLINTBEGIN
+#if !defined(LL_PLAT_A)
         virtual ~InteractionMappingBase() = default;
+#endif
 
-        virtual ::Interaction getInteraction(::Actor&, ::Player&, ::HandSlot) const = 0;
+#if defined(LL_PLAT_A)
+        virtual ~InteractionMappingBase();
+#endif
+
+        virtual ::Interaction getInteraction(::Actor& actor, ::Player& player, ::HandSlot handSlot) const = 0;
+        // NOLINTEND
+
+    public:
+        // destructor thunk
+        // NOLINTBEGIN
+#if defined(LL_PLAT_A)
+        MCNAPI void $destructor();
+#endif
         // NOLINTEND
     };
 
@@ -37,7 +50,14 @@ public:
 public:
     // member variables
     // NOLINTBEGIN
-    ::ll::TypedStorage<8, 24, ::std::vector<::std::unique_ptr<::PlayerInteractionSystem::InteractionMappingBase>>>
-        mInteractionMappings;
+    ::std::vector<::std::unique_ptr<::PlayerInteractionSystem::InteractionMappingBase>> mInteractionMappings;
+    // NOLINTEND
+
+public:
+    // member functions
+    // NOLINTBEGIN
+#if defined(LL_PLAT_A)
+    MCNAPI ::Interaction getInteraction(::Actor& actor, ::Player& player, ::HandSlot handSlot) const;
+#endif
     // NOLINTEND
 };

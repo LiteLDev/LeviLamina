@@ -11,8 +11,16 @@ struct UpdatePlayerGameTypePacketPayload {
 public:
     // member variables
     // NOLINTBEGIN
-    ::ll::TypedStorage<4, 4, ::GameType>        mPlayerGameType;
-    ::ll::TypedStorage<8, 8, ::ActorUniqueID>   mTargetPlayer;
-    ::ll::TypedStorage<8, 8, ::PlayerInputTick> mTick;
+    ::GameType        mPlayerGameType;
+    ::ActorUniqueID   mTargetPlayer;
+    ::PlayerInputTick mTick;
+    // NOLINTEND
+
+public:
+    // special member functions without symbols
+    // NOLINTBEGIN
+    UpdatePlayerGameTypePacketPayload() = default;
+
+    UpdatePlayerGameTypePacketPayload(::GameType, ::ActorUniqueID const&, uint64);
     // NOLINTEND
 };

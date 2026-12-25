@@ -20,26 +20,21 @@ struct BlockActorRenderData {
 public:
     // member variables
     // NOLINTBEGIN
-    ::ll::TypedStorage<8, 8, ::BlockSource&>                       renderSource;
-    ::ll::TypedStorage<8, 8, ::IVanillaRenderBlockActorComponent&> entity;
-    ::ll::TypedStorage<8, 8, ::Block const&>                       block;
-    ::ll::TypedStorage<8, 8, ::Vec3 const&>                        renderPosition;
-    ::ll::TypedStorage<4, 12, ::BlockPos const>                    worldPosition;
-    ::ll::TypedStorage<8, 8, ::mce::MaterialPtr const&>            forcedMat;
-    ::ll::TypedStorage<8, 16, ::mce::ClientTexture const>          forcedTex;
-    ::ll::TypedStorage<4, 4, int>                                  breakingAmount;
-    ::ll::TypedStorage<8, 56, ::dragon::RenderMetadata const>      actorRenderMetadata;
+    ::BlockSource&                       renderSource;
+    ::IVanillaRenderBlockActorComponent& entity;
+    ::Block const&                       block;
+    ::Vec3 const&                        renderPosition;
+    ::BlockPos const                     worldPosition;
+    ::mce::MaterialPtr const&            forcedMat;
+    ::mce::ClientTexture const           forcedTex;
+    int                                  breakingAmount;
+    ::dragon::RenderMetadata const       actorRenderMetadata;
     // NOLINTEND
-
-public:
-    // prevent constructor by default
-    BlockActorRenderData& operator=(BlockActorRenderData const&);
-    BlockActorRenderData(BlockActorRenderData const&);
-    BlockActorRenderData();
 
 public:
     // member functions
     // NOLINTBEGIN
+#if defined(LL_PLAT_C)
     MCAPI BlockActorRenderData(
         ::BlockSource&                       _renderSource,
         ::IVanillaRenderBlockActorComponent& _renderComponent,
@@ -51,14 +46,38 @@ public:
         int                                  _breakingAmount,
         ::dragon::RenderMetadata             _actorRenderMetadata
     );
+#endif
 
-    MCAPI ~BlockActorRenderData();
+#if defined(LL_PLAT_A)
+    MCNAPI BlockActorRenderData(
+        ::BlockSource&                       _renderSource,
+        ::IVanillaRenderBlockActorComponent& _renderComponent,
+        ::Block const&                       _block,
+        ::Vec3 const&                        _renderPosition,
+        ::BlockPos const&                    _worldPosition,
+        ::mce::MaterialPtr const&            _forcedMat,
+        ::mce::ClientTexture const           _forcedTex,
+        int                                  _breakingAmount,
+        ::dragon::RenderMetadata const       _actorRenderMetadata
+    );
+#endif
+
+    LL_PLATVAL_SC(MCNAPI, MCAPI) ~BlockActorRenderData();
+    // NOLINTEND
+
+public:
+    // prevent constructor by default
+    // NOLINTBEGIN
+    BlockActorRenderData& operator=(BlockActorRenderData const&);
+    BlockActorRenderData();
+    BlockActorRenderData(BlockActorRenderData const&);
     // NOLINTEND
 
 public:
     // constructor thunks
     // NOLINTBEGIN
-    MCAPI void* $ctor(
+#if defined(LL_PLAT_C)
+    MCAPI void* $constructor(
         ::BlockSource&                       _renderSource,
         ::IVanillaRenderBlockActorComponent& _renderComponent,
         ::Block const&                       _block,
@@ -69,11 +88,26 @@ public:
         int                                  _breakingAmount,
         ::dragon::RenderMetadata             _actorRenderMetadata
     );
+#endif
+
+#if defined(LL_PLAT_A)
+    MCNAPI void* $constructor(
+        ::BlockSource&                       _renderSource,
+        ::IVanillaRenderBlockActorComponent& _renderComponent,
+        ::Block const&                       _block,
+        ::Vec3 const&                        _renderPosition,
+        ::BlockPos const&                    _worldPosition,
+        ::mce::MaterialPtr const&            _forcedMat,
+        ::mce::ClientTexture const           _forcedTex,
+        int                                  _breakingAmount,
+        ::dragon::RenderMetadata const       _actorRenderMetadata
+    );
+#endif
     // NOLINTEND
 
 public:
     // destructor thunk
     // NOLINTBEGIN
-    MCAPI void $dtor();
+    LL_PLATVAL_SC(MCNAPI, MCAPI) void $destructor();
     // NOLINTEND
 };

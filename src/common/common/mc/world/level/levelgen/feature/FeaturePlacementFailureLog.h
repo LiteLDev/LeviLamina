@@ -13,26 +13,34 @@ public:
     // clang-format on
 
     // FeaturePlacementFailureLog inner types define
+    using Log = ::std::vector<::FeaturePlacementFailureLog::SourceMessagePair>;
+
     struct SourceMessagePair {
     public:
         // member variables
         // NOLINTBEGIN
-        ::ll::TypedStorage<8, 8, ::Bedrock::StaticOptimizedString> source;
-        ::ll::TypedStorage<8, 8, ::Bedrock::StaticOptimizedString> message;
+        ::Bedrock::StaticOptimizedString source;
+        ::Bedrock::StaticOptimizedString message;
         // NOLINTEND
     };
-
-    using Log = ::std::vector<::FeaturePlacementFailureLog::SourceMessagePair>;
 
 public:
     // member variables
     // NOLINTBEGIN
-    ::ll::TypedStorage<8, 24, ::std::vector<::FeaturePlacementFailureLog::SourceMessagePair>> mFailureLog;
+    ::std::vector<::FeaturePlacementFailureLog::SourceMessagePair> mFailureLog;
     // NOLINTEND
 
 public:
     // member functions
     // NOLINTBEGIN
+    MCNAPI ~FeaturePlacementFailureLog();
+
     MCNAPI void logFailure(::Bedrock::StaticOptimizedString source, ::Bedrock::StaticOptimizedString message);
+    // NOLINTEND
+
+public:
+    // destructor thunk
+    // NOLINTBEGIN
+    MCNAPI void $destructor();
     // NOLINTEND
 };

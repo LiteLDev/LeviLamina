@@ -11,31 +11,43 @@ class SpawnGroupData {
 public:
     // member variables
     // NOLINTBEGIN
-    ::ll::TypedStorage<8, 32, ::std::string>                  mIdentifier;
-    ::ll::TypedStorage<8, 24, ::std::vector<::MobSpawnRules>> mSpawnRules;
+    ::std::string                  mIdentifier;
+    ::std::vector<::MobSpawnRules> mSpawnRules;
     // NOLINTEND
-
-public:
-    // prevent constructor by default
-    SpawnGroupData();
 
 public:
     // member functions
     // NOLINTBEGIN
-    MCNAPI SpawnGroupData(::std::string const& identifier, ::MobSpawnRules& spawnRules);
+    LL_PLATVAL_CA(MCAPI, MCNAPI) SpawnGroupData(::std::string const& identifier, ::MobSpawnRules& spawnRules);
 
-    MCNAPI ~SpawnGroupData();
+#if !defined(LL_PLAT_A)
+    MCAPI ~SpawnGroupData();
+#endif
+
+#if defined(LL_PLAT_A)
+    MCNAPI void addSpawnRules(::MobSpawnRules& spawnRules);
+
+    MCNAPI ::std::vector<::MobSpawnRules> const& getSpawnRules() const;
+#endif
+    // NOLINTEND
+
+public:
+    // prevent constructor by default
+    // NOLINTBEGIN
+    SpawnGroupData();
     // NOLINTEND
 
 public:
     // constructor thunks
     // NOLINTBEGIN
-    MCNAPI void* $ctor(::std::string const& identifier, ::MobSpawnRules& spawnRules);
+    LL_PLATVAL_CA(MCAPI, MCNAPI) void* $constructor(::std::string const& identifier, ::MobSpawnRules& spawnRules);
     // NOLINTEND
 
 public:
     // destructor thunk
     // NOLINTBEGIN
-    MCNAPI void $dtor();
+#if !defined(LL_PLAT_A)
+    MCAPI void $destructor();
+#endif
     // NOLINTEND
 };

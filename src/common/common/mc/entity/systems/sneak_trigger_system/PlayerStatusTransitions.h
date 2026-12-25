@@ -8,9 +8,9 @@ struct PlayerStatusTransitions {
 public:
     // member variables
     // NOLINTBEGIN
-    ::ll::TypedStorage<1, 2, ::std::optional<bool>> mNewSneakStatus;
-    ::ll::TypedStorage<1, 2, ::std::optional<bool>> mNewCrawlStatus;
-    ::ll::TypedStorage<1, 2, ::std::optional<bool>> mNewSwimStatus;
+    ::std::optional<bool> mNewSneakStatus;
+    ::std::optional<bool> mNewCrawlStatus;
+    ::std::optional<bool> mNewSwimStatus;
     // NOLINTEND
 };
 

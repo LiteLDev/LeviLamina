@@ -16,13 +16,19 @@ class TextToIconMapper : public ::Bedrock::EnableNonOwnerReferences {
 public:
     // member variables
     // NOLINTBEGIN
-    ::ll::TypedStorage<8, 64, ::std::unordered_map<int, ::std::string>>           mGamepadIconMap;
-    ::ll::TypedStorage<8, 64, ::std::unordered_map<int, ::std::string>>           mGamepadTipsIconMap;
-    ::ll::TypedStorage<8, 64, ::std::unordered_map<::std::string, ::std::string>> mTouchIconMap;
-    ::ll::TypedStorage<8, 64, ::std::unordered_map<::std::string, ::std::string>> mTouchCrossairIconMap;
-    ::ll::TypedStorage<8, 64, ::std::unordered_map<::std::string, ::std::string>> mTouchClassicIconMap;
-    ::ll::TypedStorage<8, 32, ::std::string>                                      mGamepadPrefix;
-    ::ll::TypedStorage<8, 32, ::std::string>                                      mGamepadTipsPrefix;
+    ::std::unordered_map<int, ::std::string>           mGamepadIconMap;
+    ::std::unordered_map<int, ::std::string>           mGamepadTipsIconMap;
+    ::std::unordered_map<::std::string, ::std::string> mTouchIconMap;
+    ::std::unordered_map<::std::string, ::std::string> mTouchCrossairIconMap;
+    ::std::unordered_map<::std::string, ::std::string> mTouchClassicIconMap;
+    ::std::string                                      mGamepadPrefix;
+    ::std::string                                      mGamepadTipsPrefix;
+    // NOLINTEND
+
+public:
+    // virtual functions
+    // NOLINTBEGIN
+    virtual ~TextToIconMapper() /*override*/ = default;
     // NOLINTEND
 
 public:
@@ -35,7 +41,8 @@ public:
     MCNAPI bool
     _trySwapGamepadButtonInPlace(::std::string& button, int gamepadButton1, int gamepadButton2, bool isGameTip) const;
 
-    MCNAPI void preprocessText(
+#if defined(LL_PLAT_C)
+    MCAPI void preprocessText(
         ::std::string&        text,
         ::RemappingLayout*    layout,
         ::InputMode           mode,
@@ -44,6 +51,19 @@ public:
         ::NewInteractionModel interactionModel,
         bool                  isGameTip
     );
+#endif
+
+#if defined(LL_PLAT_A)
+    MCNAPI void preprocessText(
+        ::std::string&              text,
+        ::RemappingLayout*          layout,
+        ::InputMode                 mode,
+        bool const                  swapGamepadButtonsAB,
+        bool const                  swapGamepadButtonsXY,
+        ::NewInteractionModel const interactionModel,
+        bool                        isGameTip
+    );
+#endif
 
     MCNAPI ::std::string remapGamepadIcon(int key, bool isGameTip) const;
     // NOLINTEND
@@ -51,7 +71,15 @@ public:
 public:
     // constructor thunks
     // NOLINTBEGIN
-    MCNAPI void* $ctor();
+    MCNAPI void* $constructor();
+    // NOLINTEND
+
+public:
+    // destructor thunk
+    // NOLINTBEGIN
+#if defined(LL_PLAT_A)
+    MCNAPI void $destructor();
+#endif
     // NOLINTEND
 
 public:

@@ -9,6 +9,7 @@
 // clang-format off
 class LootItemFunction;
 class SetBookContentsFunction;
+namespace Scripting { class WeakLifetimeScope; }
 namespace Scripting { struct ClassBinding; }
 // clang-format on
 
@@ -18,19 +19,39 @@ class ScriptSetBookContentsFunction : public ::ScriptModuleMinecraft::ScriptLoot
 public:
     // member variables
     // NOLINTBEGIN
-    ::ll::TypedStorage<8, 8, ::SetBookContentsFunction const&> mFunction;
+    ::SetBookContentsFunction const& mFunction;
     // NOLINTEND
-
-public:
-    // prevent constructor by default
-    ScriptSetBookContentsFunction& operator=(ScriptSetBookContentsFunction const&);
-    ScriptSetBookContentsFunction(ScriptSetBookContentsFunction const&);
-    ScriptSetBookContentsFunction();
 
 public:
     // virtual functions
     // NOLINTBEGIN
     virtual ::LootItemFunction const& _getFunction() const /*override*/;
+
+    virtual ~ScriptSetBookContentsFunction() /*override*/ = default;
+    // NOLINTEND
+
+public:
+    // member functions
+    // NOLINTBEGIN
+#if defined(LL_PLAT_A)
+    MCNAPI ::std::string const& getAuthor() const;
+
+    MCNAPI ::std::string const& getTitle() const;
+#endif
+    // NOLINTEND
+
+public:
+    // special member functions without symbols
+    // NOLINTBEGIN
+    ScriptSetBookContentsFunction(::Scripting::WeakLifetimeScope const&, ::SetBookContentsFunction&);
+    // NOLINTEND
+
+public:
+    // prevent constructor by default
+    // NOLINTBEGIN
+    ScriptSetBookContentsFunction& operator=(ScriptSetBookContentsFunction const&);
+    ScriptSetBookContentsFunction();
+    ScriptSetBookContentsFunction(ScriptSetBookContentsFunction const&);
     // NOLINTEND
 
 public:
@@ -43,8 +64,6 @@ public:
     // virtual function thunks
     // NOLINTBEGIN
     MCNAPI ::LootItemFunction const& $_getFunction() const;
-
-
     // NOLINTEND
 
 public:

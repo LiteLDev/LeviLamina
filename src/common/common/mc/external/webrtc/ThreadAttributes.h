@@ -8,14 +8,8 @@ struct ThreadAttributes {
 public:
     // member variables
     // NOLINTBEGIN
-    ::ll::UntypedStorage<4, 4> mUnk7c4cc2;
+    ::ll::UntypedStorage<4, 4> mUnk3b4d32;
     // NOLINTEND
-
-public:
-    // prevent constructor by default
-    ThreadAttributes& operator=(ThreadAttributes const&);
-    ThreadAttributes(ThreadAttributes const&);
-    ThreadAttributes();
 };
 
 } // namespace webrtc

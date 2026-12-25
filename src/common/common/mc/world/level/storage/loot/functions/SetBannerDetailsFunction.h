@@ -19,14 +19,16 @@ namespace Json { class Value; }
 class SetBannerDetailsFunction : public ::LootItemFunction {
 public:
     // SetBannerDetailsFunction inner types define
+#if !defined(LL_PLAT_A)
     using Pattern = ::std::pair<uchar, ::ItemColor>;
+#endif
 
 public:
     // member variables
     // NOLINTBEGIN
-    ::ll::TypedStorage<4, 4, ::BannerBlockType>                               mBannerType;
-    ::ll::TypedStorage<1, 1, ::ItemColor>                                     mBaseColor;
-    ::ll::TypedStorage<8, 24, ::std::vector<::std::pair<uchar, ::ItemColor>>> mBannerPatterns;
+    ::BannerBlockType                              mBannerType;
+    ::ItemColor                                    mBaseColor;
+    ::std::vector<::std::pair<uchar, ::ItemColor>> mBannerPatterns;
     // NOLINTEND
 
 public:
@@ -35,6 +37,37 @@ public:
     virtual ::LootItemFunction::FunctionType getFunctionType() const /*override*/;
 
     virtual void applyPreVersion(::ItemStackBase& item, ::Random&, ::LootTableContext&) /*override*/;
+
+    virtual ~SetBannerDetailsFunction() /*override*/ = default;
+    // NOLINTEND
+
+public:
+    // member functions
+    // NOLINTBEGIN
+#if defined(LL_PLAT_A)
+    MCNAPI ::BannerBlockType getBannerType() const;
+
+    MCNAPI ::ItemColor getBaseColor() const;
+
+    MCNAPI ::std::vector<::std::pair<uchar, ::ItemColor>> const& getPatterns() const;
+#endif
+    // NOLINTEND
+
+public:
+    // special member functions without symbols
+    // NOLINTBEGIN
+    SetBannerDetailsFunction(
+        ::std::vector<::std::unique_ptr<::LootItemCondition>>&,
+        ::BannerBlockType,
+        ::ItemColor,
+        ::std::vector<::std::pair<uchar, ::ItemColor>>&&
+    );
+    // NOLINTEND
+
+public:
+    // prevent constructor by default
+    // NOLINTBEGIN
+    SetBannerDetailsFunction();
     // NOLINTEND
 
 public:
@@ -43,9 +76,17 @@ public:
     MCNAPI static void
     _parseBannerPattern(::std::vector<::std::pair<uchar, ::ItemColor>>& patternVec, ::Json::Value const& object);
 
-#ifdef LL_PLAT_C
+#if defined(LL_PLAT_C)
     MCNAPI static ::std::unique_ptr<::LootItemFunction>
     deserialize(::Json::Value object, ::std::vector<::std::unique_ptr<::LootItemCondition>>& predicates);
+#endif
+    // NOLINTEND
+
+public:
+    // destructor thunk
+    // NOLINTBEGIN
+#if defined(LL_PLAT_A)
+    MCNAPI void $destructor();
 #endif
     // NOLINTEND
 
@@ -55,7 +96,13 @@ public:
     MCNAPI ::LootItemFunction::FunctionType $getFunctionType() const;
 
     MCNAPI void $applyPreVersion(::ItemStackBase& item, ::Random&, ::LootTableContext&);
+    // NOLINTEND
 
-
+public:
+    // vftables
+    // NOLINTBEGIN
+#if defined(LL_PLAT_A)
+    MCNAPI static void** $vftable();
+#endif
     // NOLINTEND
 };

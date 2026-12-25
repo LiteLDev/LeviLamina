@@ -11,9 +11,9 @@ struct UserPermissions {
 public:
     // member variables
     // NOLINTBEGIN
-    ::ll::TypedStorage<4, 4, ::Social::PermissionCheckResult> multiplayer;
-    ::ll::TypedStorage<4, 4, ::Social::PermissionCheckResult> addFriends;
-    ::ll::TypedStorage<4, 4, ::Social::PermissionCheckResult> viewProfiles;
+    ::Social::PermissionCheckResult multiplayer;
+    ::Social::PermissionCheckResult addFriends;
+    ::Social::PermissionCheckResult viewProfiles;
     // NOLINTEND
 };
 

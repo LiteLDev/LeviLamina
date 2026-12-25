@@ -13,7 +13,7 @@ struct ScriptBlockCustomComponentPlayerBreakAfterEventIntermediateStorage
 public:
     // member variables
     // NOLINTBEGIN
-    ::ll::TypedStorage<8, 24, ::WeakEntityRef const> mPlayer;
+    ::WeakEntityRef const mPlayer;
     // NOLINTEND
 };
 

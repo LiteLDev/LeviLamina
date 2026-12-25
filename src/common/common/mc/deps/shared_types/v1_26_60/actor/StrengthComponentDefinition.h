@@ -13,8 +13,8 @@ struct StrengthComponentDefinition {
 public:
     // member variables
     // NOLINTBEGIN
-    ::ll::TypedStorage<4, 4, int> mStrength;
-    ::ll::TypedStorage<4, 4, int> mMaxStrength;
+    int mStrength;
+    int mMaxStrength;
     // NOLINTEND
 
 public:
@@ -26,7 +26,15 @@ public:
 public:
     // static variables
     // NOLINTBEGIN
-    MCNAPI static ::std::string_view const& NAME();
+#if defined(LL_PLAT_A)
+    MCNAPI static int const& DEFAULT_MAX_STRENGTH();
+
+    MCNAPI static int const& DEFAULT_STRENGTH();
+#endif
+
+#if !defined(LL_PLAT_A)
+    MCAPI static ::std::string_view const& NAME();
+#endif
     // NOLINTEND
 };
 

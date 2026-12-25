@@ -18,13 +18,19 @@ public:
 public:
     // member variables
     // NOLINTBEGIN
-    ::ll::TypedStorage<8, 32, ::std::string> mClockName;
+    ::std::string mClockName;
     // NOLINTEND
 
 public:
     // member functions
     // NOLINTBEGIN
+#if !defined(LL_PLAT_A)
     MCNAPI ~ScriptWorldClockEventFilter();
+#endif
+
+#if defined(LL_PLAT_A)
+    MCNAPI bool shouldAllow(::ScriptModuleMinecraft::EventFilters::ScriptWorldClockEventFilterData const& filterData);
+#endif
     // NOLINTEND
 
 public:
@@ -36,7 +42,9 @@ public:
 public:
     // destructor thunk
     // NOLINTBEGIN
-    MCNAPI void $dtor();
+#if !defined(LL_PLAT_A)
+    MCNAPI void $destructor();
+#endif
     // NOLINTEND
 };
 

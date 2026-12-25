@@ -14,10 +14,24 @@ struct AABBBucket {
 public:
     // member variables
     // NOLINTBEGIN
-    ::ll::TypedStorage<4, 24, ::AABB>                    mBucketBounds;
-    ::ll::TypedStorage<4, 4, int>                        mCachedTicks;
-    ::ll::TypedStorage<8, 24, ::std::vector<::RopeAABB>> mBBs;
-    ::ll::TypedStorage<1, 1, bool>                       mDirty;
-    ::ll::TypedStorage<1, 1, bool>                       mNeedsFinalize;
+    ::AABB                    mBucketBounds;
+    int                       mCachedTicks;
+    ::std::vector<::RopeAABB> mBBs;
+    bool                      mDirty;
+    bool                      mNeedsFinalize;
+    // NOLINTEND
+
+public:
+    // member functions
+    // NOLINTBEGIN
+#if defined(LL_PLAT_A)
+    MCNAPI void mergeAABBs();
+#endif
+    // NOLINTEND
+
+public:
+    // special member functions without symbols
+    // NOLINTBEGIN
+    AABBBucket() = default;
     // NOLINTEND
 };

@@ -12,19 +12,33 @@ struct DigGoalDefinition : public ::SharedTypes::BaseGoalDefinition {
 public:
     // member variables
     // NOLINTBEGIN
-    ::ll::TypedStorage<4, 4, float>                                              mDuration;
-    ::ll::TypedStorage<4, 4, float>                                              mIdleTimeSeconds;
-    ::ll::TypedStorage<1, 1, bool>                                               mAllowDigWhenNamed;
-    ::ll::TypedStorage<1, 1, bool>                                               mVibrationIsDisturbance;
-    ::ll::TypedStorage<1, 1, bool>                                               mSuspicionIsDisturbance;
-    ::ll::TypedStorage<1, 1, bool>                                               mDigsInDaylight;
-    ::ll::TypedStorage<8, 272, ::SharedTypes::v1_21_120::ActorDefinitionTrigger> mOnStartEvent;
+    float                                            mDuration;
+    float                                            mIdleTimeSeconds;
+    bool                                             mAllowDigWhenNamed;
+    bool                                             mVibrationIsDisturbance;
+    bool                                             mSuspicionIsDisturbance;
+    bool                                             mDigsInDaylight;
+    ::SharedTypes::v1_21_120::ActorDefinitionTrigger mOnStartEvent;
+    // NOLINTEND
+
+public:
+    // member functions
+    // NOLINTBEGIN
+    MCNAPI ~DigGoalDefinition();
     // NOLINTEND
 
 public:
     // static variables
     // NOLINTBEGIN
-    MCNAPI static ::std::string_view const& NAME();
+#if !defined(LL_PLAT_A)
+    MCAPI static ::std::string_view const& NAME();
+#endif
+    // NOLINTEND
+
+public:
+    // destructor thunk
+    // NOLINTBEGIN
+    MCNAPI void $destructor();
     // NOLINTEND
 };
 

@@ -18,55 +18,75 @@ class PlayerListEntry {
 public:
     // member variables
     // NOLINTBEGIN
-    ::ll::TypedStorage<8, 8, ::ActorUniqueID>      mId;
-    ::ll::TypedStorage<8, 16, ::mce::UUID>         mUUID;
-    ::ll::TypedStorage<8, 32, ::std::string>       mName;
-    ::ll::TypedStorage<8, 32, ::std::string>       mXUID;
-    ::ll::TypedStorage<8, 32, ::std::string>       mPlayFabId;
-    ::ll::TypedStorage<8, 32, ::std::string>       mPlatformOnlineId;
-    ::ll::TypedStorage<4, 4, ::BuildPlatform>      mBuildPlatform;
-    ::ll::TypedStorage<8, 16, ::SerializedSkinRef> mSkin;
-    ::ll::TypedStorage<4, 16, ::mce::Color>        mColor;
-    ::ll::TypedStorage<1, 1, bool>                 mIsTeacher;
-    ::ll::TypedStorage<1, 1, bool>                 mIsHost;
-    ::ll::TypedStorage<1, 1, bool>                 mIsSubClient;
+    ::ActorUniqueID     mId;
+    ::mce::UUID         mUUID;
+    ::std::string       mName;
+    ::std::string       mXUID;
+    ::std::string       mPlayFabId;
+    ::std::string       mPlatformOnlineId;
+    ::BuildPlatform     mBuildPlatform;
+    ::SerializedSkinRef mSkin;
+    ::mce::Color        mColor;
+    bool                mIsTeacher;
+    bool                mIsHost;
+    bool                mIsSubClient;
     // NOLINTEND
-
-public:
-    // prevent constructor by default
-    PlayerListEntry& operator=(PlayerListEntry const&);
 
 public:
     // member functions
     // NOLINTBEGIN
-    MCAPI PlayerListEntry();
+    LL_PLATVAL_CA(MCAPI, MCNAPI) PlayerListEntry();
 
-    MCAPI PlayerListEntry(::PlayerListEntry const&);
+    LL_PLATVAL_CA(MCAPI, MCNAPI) explicit PlayerListEntry(::Player const& player);
 
-    MCAPI explicit PlayerListEntry(::Player const& player);
+    LL_PLATVAL_CA(MCAPI, MCNAPI) PlayerListEntry(::PlayerListEntry const&);
 
-#ifdef LL_PLAT_C
-    MCNAPI ::PlayerListEntry cloneExceptSkin() const;
+    LL_PLATVAL_CA(MCAPI, MCNAPI) ~PlayerListEntry();
 
-    MCNAPI ::PlayerListEntry& operator=(::PlayerListEntry&&);
+#if defined(LL_PLAT_A)
+    MCNAPI ::PlayerListEntry clone() const;
 #endif
 
-    MCAPI ~PlayerListEntry();
+#if !defined(LL_PLAT_S)
+    MCNAPI ::PlayerListEntry cloneExceptSkin() const;
+#endif
+
+#if defined(LL_PLAT_C)
+    MCNAPI ::PlayerListEntry& operator=(::PlayerListEntry&&);
+#endif
+    // NOLINTEND
+
+public:
+    // special member functions without symbols
+    // NOLINTBEGIN
+    PlayerListEntry(::PlayerListEntry&&) = default;
+
+    explicit PlayerListEntry(::mce::UUID);
+
+#if !defined(LL_PLAT_C)
+    ::PlayerListEntry& operator=(::PlayerListEntry&&) = default;
+#endif
+    // NOLINTEND
+
+public:
+    // prevent constructor by default
+    // NOLINTBEGIN
+    PlayerListEntry& operator=(PlayerListEntry const&);
     // NOLINTEND
 
 public:
     // constructor thunks
     // NOLINTBEGIN
-    MCAPI void* $ctor();
+    LL_PLATVAL_CA(MCAPI, MCNAPI) void* $constructor();
 
-    MCAPI void* $ctor(::PlayerListEntry const&);
+    LL_PLATVAL_CA(MCAPI, MCNAPI) void* $constructor(::Player const& player);
 
-    MCAPI void* $ctor(::Player const& player);
+    LL_PLATVAL_CA(MCAPI, MCNAPI) void* $constructor(::PlayerListEntry const&);
     // NOLINTEND
 
 public:
     // destructor thunk
     // NOLINTBEGIN
-    MCAPI void $dtor();
+    LL_PLATVAL_CA(MCAPI, MCNAPI) void $destructor();
     // NOLINTEND
 };

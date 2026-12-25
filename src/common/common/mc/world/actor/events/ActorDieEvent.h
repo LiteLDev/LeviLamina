@@ -8,13 +8,26 @@
 // auto generated forward declare list
 // clang-format off
 class ActorDamageSource;
+class EntityContext;
 // clang-format on
 
 struct ActorDieEvent {
 public:
     // member variables
     // NOLINTBEGIN
-    ::ll::TypedStorage<8, 24, ::WeakEntityRef>                       mEntity;
-    ::ll::TypedStorage<8, 8, ::std::unique_ptr<::ActorDamageSource>> mDamageSource;
+    ::WeakEntityRef                        mEntity;
+    ::std::unique_ptr<::ActorDamageSource> mDamageSource;
+    // NOLINTEND
+
+public:
+    // special member functions without symbols
+    // NOLINTBEGIN
+    ActorDieEvent(::EntityContext&, ::ActorDamageSource const&);
+    // NOLINTEND
+
+public:
+    // prevent constructor by default
+    // NOLINTBEGIN
+    ActorDieEvent();
     // NOLINTEND
 };

@@ -10,14 +10,17 @@
 #include "mc/deps/core/file/file_system/CrossStorageCopyMode.h"
 #include "mc/deps/core/file/file_system/FileSystemImpl.h"
 #include "mc/platform/brstd/function_ref.h"
-#include "mc/platform/threading/UniqueLock.h"
 
 // auto generated forward declare list
 // clang-format off
+namespace Bedrock::Threading { template <typename T0> class UniqueLock; }
 namespace Core { class FileImpl; }
 namespace Core { class FileOpenMode; }
+namespace Core { class FileStorageArea; }
+namespace Core { class FlatFileManifestTracker; }
 namespace Core { class PathView; }
 namespace Core { class Result; }
+namespace Core { class ThrottledFileSystemData; }
 namespace Core { struct DirectoryIterationItem; }
 // clang-format on
 
@@ -25,18 +28,19 @@ namespace Core {
 
 class ThrottledFileSystem : public ::Core::FileSystemImpl {
 public:
-    // member variables
-    // NOLINTBEGIN
-    ::ll::UntypedStorage<8, 64> mUnk51168a;
-    ::ll::UntypedStorage<8, 8>  mUnk32da3f;
-    ::ll::UntypedStorage<8, 16> mUnke52853;
-    // NOLINTEND
+    // ThrottledFileSystem inner types define
+    using CreateBaseFileSystemTransactionFunc =
+        ::std::function<::std::unique_ptr<::Core::FileSystemImpl>(::Core::FileAccessType)>;
+
+    using DataLock = ::Bedrock::Threading::UniqueLock<LL_PLATVAL_CA(::std::shared_mutex, ::std::shared_timed_mutex)>;
 
 public:
-    // prevent constructor by default
-    ThrottledFileSystem& operator=(ThrottledFileSystem const&);
-    ThrottledFileSystem(ThrottledFileSystem const&);
-    ThrottledFileSystem();
+    // member variables
+    // NOLINTBEGIN
+    ::ll::UntypedStorage<LL_PLATVAL_CA(8, 16), LL_PLATVAL_CA(64, 48)> mUnkfcb13c;
+    ::ll::UntypedStorage<8, 8>                                        mUnkeed62c;
+    ::ll::UntypedStorage<8, 16>                                       mUnka47c57;
+    // NOLINTEND
 
 public:
     // virtual functions
@@ -97,6 +101,41 @@ public:
     virtual ::Core::Result _deleteFilePriority(::Core::PathView filePath) /*override*/;
 
     virtual void _initializeInternal() /*override*/;
+    // NOLINTEND
+
+public:
+    // special member functions without symbols
+    // NOLINTBEGIN
+    ThrottledFileSystem(
+        ::Core::FileAccessType,
+        ::std::shared_ptr<::Core::FileStorageArea> const&,
+        ::std::shared_ptr<::Core::FlatFileManifestTracker> const&
+    );
+
+    ThrottledFileSystem(
+        ::Core::FileAccessType,
+        ::std::shared_ptr<::Core::FileStorageArea> const&,
+        ::std::shared_ptr<::Core::FlatFileManifestTracker> const&,
+        ::std::unique_ptr<::Core::FileSystemImpl>,
+        ::std::shared_ptr<::Core::ThrottledFileSystemData> const&
+    );
+
+    ThrottledFileSystem(
+        ::Core::FileAccessType,
+        ::std::shared_ptr<::Core::FileStorageArea> const&,
+        ::std::shared_ptr<::Core::FlatFileManifestTracker> const&,
+        ::std::unique_ptr<::Core::FileSystemImpl>,
+        ::std::shared_ptr<::Core::ThrottledFileSystemData> const&,
+        ::std::function<::std::unique_ptr<::Core::FileSystemImpl>(::Core::FileAccessType)> const&
+    );
+    // NOLINTEND
+
+public:
+    // prevent constructor by default
+    // NOLINTBEGIN
+    ThrottledFileSystem& operator=(ThrottledFileSystem const&);
+    ThrottledFileSystem();
+    ThrottledFileSystem(ThrottledFileSystem const&);
     // NOLINTEND
 };
 

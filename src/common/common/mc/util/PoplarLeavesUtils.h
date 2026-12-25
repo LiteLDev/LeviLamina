@@ -9,6 +9,7 @@ class BlockSource;
 // clang-format on
 
 namespace PoplarLeavesUtils {
+
 // functions
 // NOLINTBEGIN
 MCNAPI bool canPlayAmbientSound(::BlockSource const& region, ::BlockPos const& pos);

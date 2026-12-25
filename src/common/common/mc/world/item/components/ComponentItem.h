@@ -39,41 +39,42 @@ class Mob;
 class Player;
 class SemVersion;
 class Vec3;
-struct ItemIconInfo;
-struct LegacyEventItemComponentData;
-struct ResolvedItemIconInfo;
-struct SoundEventIdentifier;
+#if defined(LL_PLAT_A)
+namespace Bedrock::PubSub { template <typename T0> class Connector; }
+#endif
 namespace Bedrock::Safety { class RedactableString; }
 namespace SharedTypes::v1_26_50 { struct ItemDocument; }
 namespace cereal { struct ReflectionCtx; }
 namespace mce { class Color; }
+struct ItemIconInfo;
+#if defined(LL_PLAT_A)
+struct ItemOnUseResult;
+#endif
+struct LegacyEventItemComponentData;
+struct ResolvedItemIconInfo;
+struct SoundEventIdentifier;
 // clang-format on
 
 class ComponentItem : public ::Item {
 public:
     // member variables
     // NOLINTBEGIN
-    bool                                                    mExcludeUserDataDiffCheck : 1;
-    bool                                                    mCanDestroyInCreative     : 1;
-    bool                                                    mRequiresInteract         : 1;
-    bool                                                    mIsLiquidClipped          : 1;
-    ::ll::TypedStorage<4, 4, float>                         mSpeed;
-    ::ll::TypedStorage<4, 4, int>                           mDamage;
-    ::ll::TypedStorage<4, 4, ::SharedTypes::EnchantSlot>    mEnchantSlot;
-    ::ll::TypedStorage<4, 4, int>                           mEnchantValue;
-    ::ll::TypedStorage<8, 24, ::std::vector<::std::string>> mAlias;
-    ::ll::TypedStorage<1, 1, bool>                          mIsAttachable;
-    ::ll::TypedStorage<8, 16, ::std::map<::HashedString, ::std::shared_ptr<::ItemComponent>>> mItemComponents;
-    ::ll::TypedStorage<8, 16, ::std::shared_ptr<::IconItemComponent>>                         mIcon;
-    ::ll::TypedStorage<8, 8, ::BlockType const*>                                              mBlockTypeForRendering;
-    ::ll::TypedStorage<8, 16, ::std::map<::std::string, ::std::shared_ptr<::ItemComponent>>>
-                                                                                            mRegisteredCerealComponents;
-    ::ll::TypedStorage<8, 24, ::Bedrock::NotNullNonOwnerPtr<::cereal::ReflectionCtx const>> mCtx;
+    bool                                                           mExcludeUserDataDiffCheck : 1;
+    bool                                                           mCanDestroyInCreative     : 1;
+    bool                                                           mRequiresInteract         : 1;
+    bool                                                           mIsLiquidClipped          : 1;
+    float                                                          mSpeed;
+    int                                                            mDamage;
+    ::SharedTypes::EnchantSlot                                     mEnchantSlot;
+    int                                                            mEnchantValue;
+    ::std::vector<::std::string>                                   mAlias;
+    bool                                                           mIsAttachable;
+    ::std::map<::HashedString, ::std::shared_ptr<::ItemComponent>> mItemComponents;
+    ::std::shared_ptr<::IconItemComponent>                         mIcon;
+    ::BlockType const*                                             mBlockTypeForRendering;
+    ::std::map<::std::string, ::std::shared_ptr<::ItemComponent>>  mRegisteredCerealComponents;
+    ::Bedrock::NotNullNonOwnerPtr<::cereal::ReflectionCtx const>   mCtx;
     // NOLINTEND
-
-public:
-    // prevent constructor by default
-    ComponentItem();
 
 public:
     // virtual functions
@@ -141,12 +142,23 @@ public:
 
     virtual bool requiresInteract() const /*override*/;
 
+#if !defined(LL_PLAT_A)
+    virtual void appendFormattedHovertext(
+        ::ItemStackBase const&               stack,
+        ::Level&                             level,
+        ::Bedrock::Safety::RedactableString& hovertext,
+        bool                                 showCategory
+    ) const /*override*/;
+#endif
+
+#if defined(LL_PLAT_A)
     virtual void appendFormattedHovertext(
         ::ItemStackBase const&               stack,
         ::Level&                             level,
         ::Bedrock::Safety::RedactableString& hovertext,
         bool const                           showCategory
-    ) const /*override*/;
+    ) const;
+#endif
 
     virtual bool
     isValidRepairItem(::ItemStackBase const&, ::ItemStackBase const& repairItem, ::BaseGameVersion const&) const
@@ -287,7 +299,7 @@ public:
 public:
     // member functions
     // NOLINTBEGIN
-    MCAPI ComponentItem(::std::string const& nameId, short id, ::cereal::ReflectionCtx const& ctx);
+    LL_PLATVAL_CA(MCAPI, MCNAPI) ComponentItem(::std::string const& nameId, short id, ::cereal::ReflectionCtx const& ctx);
 
     MCNAPI void _initializeLoadedComponents(
         ::std::optional<::SemVersion>  documentVersion,
@@ -296,21 +308,81 @@ public:
 
     MCNAPI ::std::unique_ptr<::CompoundTag> buildNetworkTag(::cereal::ReflectionCtx const& ctx) const;
 
+#if defined(LL_PLAT_A)
+    MCNAPI bool checkComponentDataForContentErrors() const;
+
+    MCNAPI ::IconItemComponent const* getIconComponent() const;
+#endif
+
     MCNAPI float getMovementModifier() const;
 
-    MCAPI void init(
+    LL_PLATVAL_CA(MCAPI, MCNAPI)
+    void init(
         ::SharedTypes::v1_26_50::ItemDocument&&         data,
         ::SemVersion const&                             documentVersion,
         ::std::optional<::LegacyEventItemComponentData> legacyEventData,
         ::Experiments const&                            experiments
     );
+
+#if defined(LL_PLAT_A)
+    MCNAPI ::Bedrock::PubSub::Connector<void(int&, ::ItemStack&, ::Actor&, ::Mob&)>& onBeforeDurabilityDamage();
+
+    MCNAPI ::Bedrock::PubSub::Connector<void(::ItemStack&, ::Actor&, ::Mob&)>& onHitActor();
+
+    MCNAPI ::Bedrock::PubSub::Connector<void(::ItemStack&, ::Block const&, ::BlockPos const&, ::Mob&)>& onHitBlock();
+
+    MCNAPI ::Bedrock::PubSub::Connector<void(::ItemStack&, ::Actor&, ::Mob&)>& onHurtActor();
+
+    MCNAPI ::Bedrock::PubSub::Connector<void(bool&, ::ItemStack&, ::Block const&, int, int, int, ::Actor&)>&
+    onMiningBlock();
+
+    MCNAPI ::Bedrock::PubSub::Connector<void(::ItemOnUseResult&, ::ItemStack&, ::Player&, ::HandSlot)>& onUse();
+
+    MCNAPI ::Bedrock::PubSub::Connector<void(::ItemStack&, ::Player&, ::Vec3 const&, ::HandSlot)>& onUseAsAttack();
+
+    MCNAPI ::Bedrock::PubSub::Connector<
+        void(bool&, ::ItemStack const&, ::ItemStack&, ::Actor&, ::BlockPos, uchar, ::Vec3 const&, ::HandSlot)>&
+    onUseOn();
+
+    MCNAPI ::Bedrock::PubSub::Connector<void(::ItemUseMethod&, ::ItemStack const&, ::ItemStack&, ::Player&, ::Level&)>&
+    onUseTimeDepleted();
+
+    MCNAPI void setBlockTypeForRendering(::BlockType const* block);
+
+    MCNAPI void setCanDestroyInCreative(bool const canDestroyInCreative);
+
+    MCNAPI void setIsAttachable(bool value);
+
+    MCNAPI void setIsLiquidClipped(bool const isLiquidClipped);
+
+    MCNAPI void setRequiresInteract(bool const requiresInteract);
+#endif
+    // NOLINTEND
+
+public:
+    // special member functions without symbols
+    // NOLINTBEGIN
+    ComponentItem(::ComponentItem const&) = default;
+
+    ComponentItem(::ComponentItem&&) = default;
+
+    ::ComponentItem& operator=(::ComponentItem const&) = default;
+
+    ::ComponentItem& operator=(::ComponentItem&&) = default;
+    // NOLINTEND
+
+public:
+    // prevent constructor by default
+    // NOLINTBEGIN
+    ComponentItem();
     // NOLINTEND
 
 public:
     // static functions
     // NOLINTBEGIN
-    MCNAPI static void registerItemComponentTypes(::cereal::ReflectionCtx& ctx);
+    LL_PLATVAL_CA(MCAPI, MCNAPI) static void registerItemComponentTypes(::cereal::ReflectionCtx& ctx);
 
+#if !defined(LL_PLAT_A)
     MCNAPI static ::std::tuple<
         ::SemVersion,
         ::rapidjson::GenericDocument<
@@ -324,210 +396,271 @@ public:
         bool                           betaApis,
         ::std::optional<::SemVersion>  minVersion
     );
+#endif
+
+#if defined(LL_PLAT_A)
+    MCNAPI static ::std::tuple<
+        ::SemVersion,
+        ::rapidjson::GenericDocument<
+            ::rapidjson::UTF8<char>,
+            ::rapidjson::MemoryPoolAllocator<::rapidjson::CrtAllocator>,
+            ::rapidjson::CrtAllocator>,
+        bool>
+    upgradeJson(
+        ::cereal::ReflectionCtx const& ctx,
+        ::std::string_view const       document,
+        bool const                     betaApis,
+        ::std::optional<::SemVersion>  minVersion
+    );
+#endif
     // NOLINTEND
 
 public:
     // constructor thunks
     // NOLINTBEGIN
-    MCAPI void* $ctor(::std::string const& nameId, short id, ::cereal::ReflectionCtx const& ctx);
+    LL_PLATVAL_CA(MCAPI, MCNAPI)
+    void* $constructor(::std::string const& nameId, short id, ::cereal::ReflectionCtx const& ctx);
     // NOLINTEND
 
 public:
     // destructor thunk
     // NOLINTBEGIN
-    MCAPI void $dtor();
+    LL_PLATVAL_CA(MCAPI, MCNAPI) void $destructor();
     // NOLINTEND
 
 public:
     // virtual function thunks
     // NOLINTBEGIN
-    MCAPI void $initServer(
+    LL_PLATVAL_CA(MCAPI, MCNAPI)
+    void $initServer(
         ::SharedTypes::v1_26_50::ItemDocument&&         data,
         ::SemVersion const&                             documentVersion,
         ::Experiments const&                            experiments,
         ::std::optional<::LegacyEventItemComponentData> legacyEventData
     );
 
-    MCFOLD void $tearDown();
+    LL_PLATVAL_CA(MCFOLD, MCNAPI) void $tearDown();
 
-    MCFOLD bool $isComponentBased() const;
+    LL_PLATVAL_CA(MCFOLD, MCNAPI) bool $isComponentBased() const;
 
-    MCAPI bool $isHumanoidArmor() const;
+    LL_PLATVAL_CA(MCAPI, MCNAPI) bool $isHumanoidArmor() const;
 
-    MCAPI bool $isBlockPlanterItem() const;
+    LL_PLATVAL_CA(MCAPI, MCNAPI) bool $isBlockPlanterItem() const;
 
-    MCAPI bool $isDamageable() const;
+    LL_PLATVAL_CA(MCAPI, MCNAPI) bool $isDamageable() const;
 
-    MCAPI bool $isDyeable() const;
+    LL_PLATVAL_CA(MCAPI, MCNAPI) bool $isDyeable() const;
 
-    MCFOLD bool $isFood() const;
+    LL_PLATVAL_CA(MCFOLD, MCNAPI) bool $isFood() const;
 
-    MCAPI bool $isThrowable() const;
+    LL_PLATVAL_CA(MCAPI, MCNAPI) bool $isThrowable() const;
 
-    MCAPI bool $isUseable() const;
+    LL_PLATVAL_CA(MCAPI, MCNAPI) bool $isUseable() const;
 
-    MCAPI bool $isMusicDisk() const;
+    LL_PLATVAL_CA(MCAPI, MCNAPI) bool $isMusicDisk() const;
 
-    MCAPI bool $isTrimAllowed() const;
+    LL_PLATVAL_CA(MCAPI, MCNAPI) bool $isTrimAllowed() const;
 
-    MCAPI ::BlockType const* $getBlockTypeForRendering() const;
+    LL_PLATVAL_CA(MCAPI, MCNAPI)::BlockType const* $getBlockTypeForRendering() const;
 
-    MCAPI ::ItemComponent* $getComponent(::HashedString const& id) const;
+    LL_PLATVAL_CA(MCAPI, MCNAPI)::ItemComponent* $getComponent(::HashedString const& id) const;
 
-    MCAPI ::IFoodItemComponent* $getFood() const;
+    LL_PLATVAL_CA(MCAPI, MCNAPI)::IFoodItemComponent* $getFood() const;
 
-    MCAPI ::Item& $setMaxDamage(int maxDamage);
+    LL_PLATVAL_CA(MCAPI, MCNAPI)::Item& $setMaxDamage(int maxDamage);
 
-    MCAPI ::std::string const& $getDescriptionId() const;
+    LL_PLATVAL_CA(MCAPI, MCNAPI)::std::string const& $getDescriptionId() const;
 
-    MCFOLD ::BlockShape $getBlockShape() const;
+    LL_PLATVAL_CA(MCFOLD, MCNAPI)::BlockShape $getBlockShape() const;
 
-    MCAPI bool $canBeDepleted() const;
+    LL_PLATVAL_CA(MCAPI, MCNAPI) bool $canBeDepleted() const;
 
-    MCAPI bool $canDestroySpecial(::Block const& block) const;
+    LL_PLATVAL_CA(MCAPI, MCNAPI) bool $canDestroySpecial(::Block const& block) const;
 
-    MCFOLD int $getLevelDataForAuxValue(int) const;
+    LL_PLATVAL_CA(MCFOLD, MCNAPI) int $getLevelDataForAuxValue(int) const;
 
-    MCAPI short $getMaxDamage() const;
+    LL_PLATVAL_CA(MCAPI, MCNAPI) short $getMaxDamage() const;
 
-    MCAPI int $getAttackDamage() const;
+    LL_PLATVAL_CA(LL_PLATVAL_SC(MCAPI, MCFOLD), MCNAPI) int $getAttackDamage() const;
 
-    MCFOLD bool $isGlint(::ItemStackBase const& stack) const;
+    LL_PLATVAL_CA(MCFOLD, MCNAPI) bool $isGlint(::ItemStackBase const& stack) const;
 
-    MCAPI bool $canDestroyInCreative() const;
+    LL_PLATVAL_CA(MCAPI, MCNAPI) bool $canDestroyInCreative() const;
 
-    MCFOLD bool $isDestructive(int) const;
+    LL_PLATVAL_CA(MCFOLD, MCNAPI) bool $isDestructive(int) const;
 
-    MCAPI bool $isLiquidClipItem() const;
+    LL_PLATVAL_CA(MCAPI, MCNAPI) bool $isLiquidClipItem() const;
 
-    MCAPI bool $requiresInteract() const;
+    LL_PLATVAL_CA(MCAPI, MCNAPI) bool $requiresInteract() const;
 
+#if !defined(LL_PLAT_A)
     MCAPI void $appendFormattedHovertext(
+        ::ItemStackBase const&               stack,
+        ::Level&                             level,
+        ::Bedrock::Safety::RedactableString& hovertext,
+        bool                                 showCategory
+    ) const;
+#endif
+
+#if defined(LL_PLAT_A)
+    MCNAPI void $appendFormattedHovertext(
         ::ItemStackBase const&               stack,
         ::Level&                             level,
         ::Bedrock::Safety::RedactableString& hovertext,
         bool const                           showCategory
     ) const;
+#endif
 
-    MCAPI bool
-    $isValidRepairItem(::ItemStackBase const&, ::ItemStackBase const& repairItem, ::BaseGameVersion const&) const;
+    LL_PLATVAL_CA(MCAPI, MCNAPI)
+    bool $isValidRepairItem(::ItemStackBase const&, ::ItemStackBase const& repairItem, ::BaseGameVersion const&) const;
 
-    MCAPI int $getEnchantSlot() const;
+    LL_PLATVAL_CA(MCAPI, MCNAPI) int $getEnchantSlot() const;
 
-    MCFOLD int $getEnchantValue() const;
+    LL_PLATVAL_CA(MCFOLD, MCNAPI) int $getEnchantValue() const;
 
-    MCAPI int $getArmorValue() const;
+    LL_PLATVAL_CA(MCAPI, MCNAPI) int $getArmorValue() const;
 
-    MCAPI int $getDamageChance(int unbreaking) const;
+    LL_PLATVAL_CA(MCAPI, MCNAPI) int $getDamageChance(int unbreaking) const;
 
-    MCAPI uint $getSwingDuration() const;
+    LL_PLATVAL_CA(MCAPI, MCNAPI) uint $getSwingDuration() const;
 
-    MCAPI bool $shouldEmitInUseGameEvents() const;
+    LL_PLATVAL_CA(MCAPI, MCNAPI) bool $shouldEmitInUseGameEvents() const;
 
-    MCAPI ::mce::Color $getColor(::CompoundTag const* userData, ::ItemDescriptor const& instance) const;
+    LL_PLATVAL_CA(MCAPI, MCNAPI)::mce::Color $getColor(
+        ::CompoundTag const*    userData,
+        ::ItemDescriptor const& instance
+    ) const;
 
-    MCAPI bool $hasCustomColor(::ItemStackBase const& instance) const;
+    LL_PLATVAL_CA(MCAPI, MCNAPI) bool $hasCustomColor(::ItemStackBase const& instance) const;
 
-    MCAPI void $clearColor(::ItemStackBase& instance) const;
+    LL_PLATVAL_CA(MCAPI, MCNAPI) void $clearColor(::ItemStackBase& instance) const;
 
-    MCAPI void $setColor(::ItemStackBase& instance, ::mce::Color const& color) const;
+    LL_PLATVAL_CA(MCAPI, MCNAPI) void $setColor(::ItemStackBase& instance, ::mce::Color const& color) const;
 
-    MCAPI ::std::optional<::SoundEventIdentifier> $getAttackMissSound() const;
+    LL_PLATVAL_CA(MCAPI, MCNAPI)::std::optional<::SoundEventIdentifier> $getAttackMissSound() const;
 
-    MCAPI ::std::optional<::SoundEventIdentifier> $getAttackHitSound() const;
+    LL_PLATVAL_CA(MCAPI, MCNAPI)::std::optional<::SoundEventIdentifier> $getAttackHitSound() const;
 
-    MCAPI ::std::optional<::SoundEventIdentifier> $getAttackCriticalHitSound() const;
+    LL_PLATVAL_CA(MCAPI, MCNAPI)::std::optional<::SoundEventIdentifier> $getAttackCriticalHitSound() const;
 
-    MCAPI ::SharedTypes::Legacy::LevelSoundEvent $getEquipSound() const;
+    LL_PLATVAL_CA(MCAPI, MCNAPI)::SharedTypes::Legacy::LevelSoundEvent $getEquipSound() const;
 
-    MCAPI ::ItemStack& $use(::ItemStack& item, ::Player& player, ::HandSlot handSlot) const;
+    LL_PLATVAL_CA(MCAPI, MCNAPI)::ItemStack& $use(::ItemStack& item, ::Player& player, ::HandSlot handSlot) const;
 
-    MCAPI bool $canUseAsAttack() const;
+    LL_PLATVAL_CA(MCAPI, MCNAPI) bool $canUseAsAttack() const;
 
-    MCAPI ::ItemStack&
-    $useAsAttack(::ItemStack& item, ::Player& player, ::Vec3 const& aimDirection, ::HandSlot handSlot) const;
+    LL_PLATVAL_CA(MCAPI, MCNAPI)::ItemStack& $useAsAttack(
+        ::ItemStack&  item,
+        ::Player&     player,
+        ::Vec3 const& aimDirection,
+        ::HandSlot    handSlot
+    ) const;
 
-    MCAPI ::Actor* $createProjectileActor(
+    LL_PLATVAL_CA(MCAPI, MCNAPI)::Actor* $createProjectileActor(
         ::BlockSource&     region,
         ::ItemStack const& stack,
         ::Vec3 const&      pos,
         ::Vec3 const&      aimDirection
     ) const;
 
-    MCAPI bool $dispense(::BlockSource& region, ::Container& container, int slot, ::Vec3 const& pos, uchar face) const;
+    LL_PLATVAL_CA(MCAPI, MCNAPI)
+    bool $dispense(::BlockSource& region, ::Container& container, int slot, ::Vec3 const& pos, uchar face) const;
 
-    MCAPI ::ItemUseMethod $useTimeDepleted(::ItemStack& inoutInstance, ::Level* level, ::Player* player) const;
+    LL_PLATVAL_CA(
+        MCAPI,
+        MCNAPI
+    )::ItemUseMethod $useTimeDepleted(::ItemStack& inoutInstance, ::Level* level, ::Player* player) const;
 
-    MCAPI void $releaseUsing(::ItemStack& item, ::Player* player, int durationLeft) const;
+    LL_PLATVAL_CA(MCAPI, MCNAPI) void $releaseUsing(::ItemStack& item, ::Player* player, int durationLeft) const;
 
-    MCAPI float $getDestroySpeed(::ItemStackBase const& item, ::Block const& block) const;
+    LL_PLATVAL_CA(MCAPI, MCNAPI) float $getDestroySpeed(::ItemStackBase const& item, ::Block const& block) const;
 
-    MCAPI void $hurtActor(::ItemStack& item, ::Actor& actor, ::Mob& attacker) const;
+    LL_PLATVAL_CA(MCAPI, MCNAPI) void $hurtActor(::ItemStack& item, ::Actor& actor, ::Mob& attacker) const;
 
-    MCAPI void $hitActor(::ItemStack& item, ::Actor& actor, ::Mob& attacker) const;
+    LL_PLATVAL_CA(MCAPI, MCNAPI) void $hitActor(::ItemStack& item, ::Actor& actor, ::Mob& attacker) const;
 
-    MCAPI void $hitBlock(::ItemStack& item, ::Block const& block, ::BlockPos const& blockPos, ::Mob& attacker) const;
+    LL_PLATVAL_CA(MCAPI, MCNAPI)
+    void $hitBlock(::ItemStack& item, ::Block const& block, ::BlockPos const& blockPos, ::Mob& attacker) const;
 
-    MCAPI ::std::string
-    $buildDescriptionId(::ItemDescriptor const& itemDescriptor, ::CompoundTag const* userData) const;
+    LL_PLATVAL_CA(MCAPI, MCNAPI)::std::string $buildDescriptionId(
+        ::ItemDescriptor const& itemDescriptor,
+        ::CompoundTag const*    userData
+    ) const;
 
-    MCAPI ::std::string $buildEffectDescriptionName(::ItemStackBase const& stack, bool playerIsCreative) const;
+    LL_PLATVAL_CA(MCAPI, MCNAPI)::std::string $buildEffectDescriptionName(
+        ::ItemStackBase const& stack,
+        bool                   playerIsCreative
+    ) const;
 
-    MCFOLD uchar $getMaxStackSize(::ItemDescriptor const&) const;
+    LL_PLATVAL_CA(MCFOLD, MCNAPI) uchar $getMaxStackSize(::ItemDescriptor const&) const;
 
-    MCAPI ::HashedString const& $getCooldownCategory() const;
+    LL_PLATVAL_CA(MCAPI, MCNAPI)::HashedString const& $getCooldownCategory() const;
 
-    MCAPI int $getCooldownDuration() const;
+    LL_PLATVAL_CA(MCAPI, MCNAPI) int $getCooldownDuration() const;
 
-    MCAPI ::SharedTypes::ItemCooldownType $getCooldownType() const;
+    LL_PLATVAL_CA(MCAPI, MCNAPI)::SharedTypes::ItemCooldownType $getCooldownType() const;
 
-    MCAPI ::SharedTypes::Legacy::ActorLocation $getEquipLocation() const;
+    LL_PLATVAL_CA(MCAPI, MCNAPI)::SharedTypes::Legacy::ActorLocation $getEquipLocation() const;
 
-    MCFOLD bool $useVariant(int, int, bool) const;
+    LL_PLATVAL_CA(MCFOLD, MCNAPI) bool $useVariant(int, int, bool) const;
 
-    MCFOLD int $getVariant(int, int, bool) const;
+    LL_PLATVAL_CA(MCFOLD, MCNAPI) int $getVariant(int, int, bool) const;
 
-    MCAPI ::Matrix $getItemTransform(::ItemTransformType type, float normalizedUnitScale) const;
+    LL_PLATVAL_CA(MCAPI, MCNAPI)::Matrix $getItemTransform(::ItemTransformType type, float normalizedUnitScale) const;
 
-    MCAPI void $initClient(
+    LL_PLATVAL_CA(MCAPI, MCNAPI)
+    void $initClient(
         ::SharedTypes::v1_26_50::ItemDocument&& data,
         ::SemVersion const&                     documentVersion,
         ::Experiments const&                    experiments,
         ::std::optional<::ItemIconInfo> (*)(::std::string const&, int)
     );
 
-    MCAPI ::std::string $getInteractText(::Player const& player) const;
+    LL_PLATVAL_CA(MCAPI, MCNAPI)::std::string $getInteractText(::Player const& player) const;
 
-    MCFOLD int $getAnimationFrameFor(::Mob*, bool, ::ItemStack const*, bool) const;
+    LL_PLATVAL_CA(MCFOLD, MCNAPI) int $getAnimationFrameFor(::Mob*, bool, ::ItemStack const*, bool) const;
 
-    MCFOLD bool $isEmissive(int auxValue) const;
+    LL_PLATVAL_CA(MCFOLD, MCNAPI) bool $isEmissive(int auxValue) const;
 
-    MCAPI ::ResolvedItemIconInfo
-    $getIconInfo(::ItemStackBase const& item, int newAnimationFrame, bool inInventoryPane) const;
+    LL_PLATVAL_CA(MCAPI, MCNAPI)::ResolvedItemIconInfo $getIconInfo(
+        ::ItemStackBase const& item,
+        int                    newAnimationFrame,
+        bool                   inInventoryPane
+    ) const;
 
-    MCAPI ::Item& $setIconInfo(::std::string const& name, int frame);
+    LL_PLATVAL_CA(MCAPI, MCNAPI)::Item& $setIconInfo(::std::string const& name, int frame);
 
-    MCAPI bool $canBeCharged() const;
+    LL_PLATVAL_CA(MCAPI, MCNAPI) bool $canBeCharged() const;
 
-    MCAPI ::ComponentItem& $setDescriptionId(::std::string const& descriptionId);
+    LL_PLATVAL_CA(MCAPI, MCNAPI)::ComponentItem& $setDescriptionId(::std::string const& descriptionId);
 
-    MCAPI bool $shouldUseJsonForRenderMatrix() const;
+    LL_PLATVAL_CA(MCAPI, MCNAPI) bool $shouldUseJsonForRenderMatrix() const;
 
-    MCAPI ::std::unique_ptr<::CompoundTag> $buildNetworkTag() const;
+    LL_PLATVAL_CA(MCAPI, MCNAPI)::std::unique_ptr<::CompoundTag> $buildNetworkTag() const;
 
-    MCAPI void $initializeFromNetwork(::CompoundTag const& tag);
+    LL_PLATVAL_CA(MCAPI, MCNAPI) void $initializeFromNetwork(::CompoundTag const& tag);
 
-    MCAPI ::std::vector<::std::string> $validateFromNetwork(::CompoundTag const& tag);
+    LL_PLATVAL_CA(MCAPI, MCNAPI)::std::vector<::std::string> $validateFromNetwork(::CompoundTag const& tag);
 
-    MCNAPI bool
-    $_checkUseOnPermissions(::Actor& entity, ::ItemStackBase& item, uchar const& face, ::BlockPos const& pos) const;
+    LL_PLATVAL_CA(MCFOLD, MCNAPI)
+    bool $_checkUseOnPermissions(
+        ::Actor&          entity,
+        ::ItemStackBase&  item,
+        uchar const&      face,
+        ::BlockPos const& pos
+    ) const;
 
-    MCNAPI bool
-    $_calculatePlacePos(::ItemStackBase const& instance, ::Actor const& entity, uchar& face, ::BlockPos& pos) const;
+    LL_PLATVAL_CA(MCAPI, MCNAPI)
+    bool $_calculatePlacePos(
+        ::ItemStackBase const& instance,
+        ::Actor const&         entity,
+        uchar&                 face,
+        ::BlockPos&            pos
+    ) const;
 
-    MCNAPI bool $_shouldAutoCalculatePlacePos() const;
+    LL_PLATVAL_CA(MCAPI, MCNAPI) bool $_shouldAutoCalculatePlacePos() const;
 
-    MCNAPI ::InteractionResult $_useOn(
+    LL_PLATVAL_CA(MCAPI, MCNAPI)::InteractionResult $_useOn(
         ::ItemStack&  instance,
         ::Actor&      entity,
         ::BlockPos    pos,
@@ -535,8 +668,6 @@ public:
         ::HandSlot    handSlot,
         ::Vec3 const& clickPos
     ) const;
-
-
     // NOLINTEND
 
 public:

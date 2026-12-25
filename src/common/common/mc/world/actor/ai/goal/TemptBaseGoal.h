@@ -24,34 +24,28 @@ class TemptBaseGoal : public ::BaseGoal {
 public:
     // member variables
     // NOLINTBEGIN
-    ::ll::TypedStorage<8, 8, ::Mob&>                                 mMob;
-    ::ll::TypedStorage<8, 40, ::TempEPtr<::Player>>                  mPlayer;
-    ::ll::TypedStorage<4, 4, float>                                  mSpeed;
-    ::ll::TypedStorage<1, 1, bool>                                   mOldAvoidWater;
-    ::ll::TypedStorage<1, 1, bool>                                   mCanTemptVertically;
-    ::ll::TypedStorage<4, 12, ::Vec3>                                mMobPlayerDelta;
-    ::ll::TypedStorage<4, 4, ::SharedTypes::Legacy::LevelSoundEvent> mSoundEvent;
-    ::ll::TypedStorage<4, 8, ::FloatRange>                           mSoundIntervalRange;
-    ::ll::TypedStorage<8, 8, ::Tick>                                 mNextSoundEventTick;
-    ::ll::TypedStorage<8, 104, ::ActorDefinitionTrigger>             mOnStartEvent;
-    ::ll::TypedStorage<8, 104, ::ActorDefinitionTrigger>             mOnEndEvent;
-    ::ll::TypedStorage<4, 4, int const>                              COOLDOWN_TICKS;
-    ::ll::TypedStorage<1, 1, bool>                                   mCanGetScared;
-    ::ll::TypedStorage<4, 4, int>                                    mCooldown;
-    ::ll::TypedStorage<1, 1, bool>                                   mCanMove;
-    ::ll::TypedStorage<4, 4, float>                                  mTemptDistance;
-    ::ll::TypedStorage<4, 4, float>                                  mStopDistance;
-    ::ll::TypedStorage<4, 12, ::Vec3>                                mOldPlayerPosition;
-    ::ll::TypedStorage<4, 8, ::Vec2>                                 mOldPlayerRotation;
-    ::ll::TypedStorage<1, 1, bool>                                   mCanTemptWhileRidden;
-    ::ll::TypedStorage<8, 24, ::std::vector<::ItemDescriptor>>       mItems;
+    ::Mob&                                 mMob;
+    ::TempEPtr<::Player>                   mPlayer;
+    float                                  mSpeed;
+    bool                                   mOldAvoidWater;
+    bool                                   mCanTemptVertically;
+    ::Vec3                                 mMobPlayerDelta;
+    ::SharedTypes::Legacy::LevelSoundEvent mSoundEvent;
+    ::FloatRange                           mSoundIntervalRange;
+    ::Tick                                 mNextSoundEventTick;
+    ::ActorDefinitionTrigger               mOnStartEvent;
+    ::ActorDefinitionTrigger               mOnEndEvent;
+    int const                              COOLDOWN_TICKS;
+    bool                                   mCanGetScared;
+    int                                    mCooldown;
+    bool                                   mCanMove;
+    float                                  mTemptDistance;
+    float                                  mStopDistance;
+    ::Vec3                                 mOldPlayerPosition;
+    ::Vec2                                 mOldPlayerRotation;
+    bool                                   mCanTemptWhileRidden;
+    ::std::vector<::ItemDescriptor>        mItems;
     // NOLINTEND
-
-public:
-    // prevent constructor by default
-    TemptBaseGoal& operator=(TemptBaseGoal const&);
-    TemptBaseGoal(TemptBaseGoal const&);
-    TemptBaseGoal();
 
 public:
     // virtual functions
@@ -70,7 +64,7 @@ public:
 
     virtual void stopMovement() = 0;
 
-    virtual ~TemptBaseGoal() /*override*/;
+    virtual ~TemptBaseGoal() /*override*/ = default;
     // NOLINTEND
 
 public:
@@ -80,15 +74,59 @@ public:
     // NOLINTEND
 
 public:
+    // special member functions without symbols
+    // NOLINTBEGIN
+    TemptBaseGoal(
+        ::Mob&,
+        ::std::string,
+        ::GoalId const&,
+        float,
+        ::std::vector<::ItemDescriptor> const&,
+        ::SharedTypes::Legacy::LevelSoundEvent,
+        ::FloatRange,
+        bool,
+        float,
+        float,
+        bool,
+        bool,
+        ::ActorDefinitionTrigger const&,
+        ::ActorDefinitionTrigger const&
+    );
+
+    TemptBaseGoal(
+        ::Mob&,
+        float,
+        ::std::vector<::ItemDescriptor> const&,
+        ::SharedTypes::Legacy::LevelSoundEvent,
+        ::FloatRange,
+        bool,
+        float,
+        float,
+        bool,
+        bool,
+        ::ActorDefinitionTrigger const&,
+        ::ActorDefinitionTrigger const&
+    );
+    // NOLINTEND
+
+public:
+    // prevent constructor by default
+    // NOLINTBEGIN
+    TemptBaseGoal& operator=(TemptBaseGoal const&);
+    TemptBaseGoal();
+    TemptBaseGoal(TemptBaseGoal const&);
+    // NOLINTEND
+
+public:
     // constructor thunks
     // NOLINTBEGIN
-    MCNAPI void* $ctor(::Mob& mob, ::std::string name, ::GoalId const& goalId);
+    MCNAPI void* $constructor(::Mob& mob, ::std::string name, ::GoalId const& goalId);
     // NOLINTEND
 
 public:
     // destructor thunk
     // NOLINTBEGIN
-    MCNAPI void $dtor();
+    MCNAPI void $destructor();
     // NOLINTEND
 
 public:
@@ -103,8 +141,6 @@ public:
     MCNAPI void $stop();
 
     MCNAPI void $tick();
-
-
     // NOLINTEND
 
 public:

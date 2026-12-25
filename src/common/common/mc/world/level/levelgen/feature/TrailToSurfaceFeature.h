@@ -23,29 +23,25 @@ public:
 public:
     // member variables
     // NOLINTBEGIN
-    ::ll::TypedStorage<8, 32, ::std::string const>                                                 mFeature;
-    ::ll::TypedStorage<8, 8, ::HashedString const&>                                                mHangingBlock;
-    ::ll::TypedStorage<8, 8, ::HashedString const&>                                                mTrailBlock;
-    ::ll::TypedStorage<8, 8, ::std::vector<::std::reference_wrapper<::HashedString const>> const&> mReplaceableBlocks;
-    ::ll::TypedStorage<8, 16, ::brstd::function_ref<bool(::IBlockWorldGenAPI const&, ::BlockPos const&)> const>
-        mIsValidFeaturePos;
+    ::std::string const                                                              mFeature;
+    ::HashedString const&                                                            mHangingBlock;
+    ::HashedString const&                                                            mTrailBlock;
+    ::std::vector<::std::reference_wrapper<::HashedString const>> const&             mReplaceableBlocks;
+    ::brstd::function_ref<bool(::IBlockWorldGenAPI const&, ::BlockPos const&)> const mIsValidFeaturePos;
     // NOLINTEND
-
-public:
-    // prevent constructor by default
-    TrailToSurfaceFeature& operator=(TrailToSurfaceFeature const&);
-    TrailToSurfaceFeature(TrailToSurfaceFeature const&);
-    TrailToSurfaceFeature();
 
 public:
     // virtual functions
     // NOLINTBEGIN
     virtual bool place(::BlockSource& region, ::BlockPos const& pos, ::Random& random) const /*override*/;
+
+    virtual ~TrailToSurfaceFeature() /*override*/ = default;
     // NOLINTEND
 
 public:
     // member functions
     // NOLINTBEGIN
+#if !defined(LL_PLAT_A)
     MCNAPI TrailToSurfaceFeature(
         ::std::string const&                                                       feature,
         ::HashedString const&                                                      hangingBlock,
@@ -53,25 +49,64 @@ public:
         ::std::vector<::std::reference_wrapper<::HashedString const>> const&       replaceableBlocks,
         ::brstd::function_ref<bool(::IBlockWorldGenAPI const&, ::BlockPos const&)> isValidFeaturePos
     );
+#endif
     // NOLINTEND
 
 public:
-    // constructor thunks
+    // special member functions without symbols
     // NOLINTBEGIN
-    MCNAPI void* $ctor(
+#if defined(LL_PLAT_A)
+    TrailToSurfaceFeature(
         ::std::string const&                                                       feature,
         ::HashedString const&                                                      hangingBlock,
         ::HashedString const&                                                      trailBlock,
         ::std::vector<::std::reference_wrapper<::HashedString const>> const&       replaceableBlocks,
         ::brstd::function_ref<bool(::IBlockWorldGenAPI const&, ::BlockPos const&)> isValidFeaturePos
     );
+#endif
+    // NOLINTEND
+
+public:
+    // prevent constructor by default
+    // NOLINTBEGIN
+    TrailToSurfaceFeature& operator=(TrailToSurfaceFeature const&);
+    TrailToSurfaceFeature();
+    TrailToSurfaceFeature(TrailToSurfaceFeature const&);
+    // NOLINTEND
+
+public:
+    // constructor thunks
+    // NOLINTBEGIN
+#if !defined(LL_PLAT_A)
+    MCNAPI void* $constructor(
+        ::std::string const&                                                       feature,
+        ::HashedString const&                                                      hangingBlock,
+        ::HashedString const&                                                      trailBlock,
+        ::std::vector<::std::reference_wrapper<::HashedString const>> const&       replaceableBlocks,
+        ::brstd::function_ref<bool(::IBlockWorldGenAPI const&, ::BlockPos const&)> isValidFeaturePos
+    );
+#endif
+    // NOLINTEND
+
+public:
+    // destructor thunk
+    // NOLINTBEGIN
+#if defined(LL_PLAT_A)
+    MCNAPI void $destructor();
+#endif
     // NOLINTEND
 
 public:
     // virtual function thunks
     // NOLINTBEGIN
     MCNAPI bool $place(::BlockSource& region, ::BlockPos const& pos, ::Random& random) const;
+    // NOLINTEND
 
-
+public:
+    // vftables
+    // NOLINTBEGIN
+#if defined(LL_PLAT_A)
+    MCNAPI static void** $vftable();
+#endif
     // NOLINTEND
 };

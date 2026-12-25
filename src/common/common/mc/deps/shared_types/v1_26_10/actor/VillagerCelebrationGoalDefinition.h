@@ -18,9 +18,15 @@ struct VillagerCelebrationGoalDefinition : public ::SharedTypes::BaseGoalDefinit
 public:
     // member variables
     // NOLINTBEGIN
-    ::ll::TypedStorage<4, 4, float>                                              mDuration;
-    ::ll::TypedStorage<4, 8, ::SharedTypes::FloatRange>                          mFireworksInterval;
-    ::ll::TypedStorage<8, 272, ::SharedTypes::v1_21_120::ActorDefinitionTrigger> mCelebrationEndEvent;
+    float                                            mDuration;
+    ::SharedTypes::FloatRange                        mFireworksInterval;
+    ::SharedTypes::v1_21_120::ActorDefinitionTrigger mCelebrationEndEvent;
+    // NOLINTEND
+
+public:
+    // member functions
+    // NOLINTBEGIN
+    MCNAPI ~VillagerCelebrationGoalDefinition();
     // NOLINTEND
 
 public:
@@ -32,7 +38,15 @@ public:
 public:
     // static variables
     // NOLINTBEGIN
-    MCNAPI static ::std::string_view const& NAME();
+#if !defined(LL_PLAT_A)
+    MCAPI static ::std::string_view const& NAME();
+#endif
+    // NOLINTEND
+
+public:
+    // destructor thunk
+    // NOLINTBEGIN
+    MCNAPI void $destructor();
     // NOLINTEND
 };
 

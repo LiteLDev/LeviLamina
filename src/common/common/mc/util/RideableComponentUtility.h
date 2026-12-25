@@ -8,6 +8,7 @@ class EntityContext;
 // clang-format on
 
 namespace RideableComponentUtility {
+
 // functions
 // NOLINTBEGIN
 MCNAPI void updateFromActorFlags(::EntityContext& context);

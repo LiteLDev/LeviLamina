@@ -9,9 +9,21 @@ struct TeleportData {
 public:
     // member variables
     // NOLINTBEGIN
-    ::ll::TypedStorage<4, 12, ::Vec3> mDestination;
-    ::ll::TypedStorage<1, 1, bool>    mShouldStopRiding;
-    ::ll::TypedStorage<4, 4, int>     mCause;
-    ::ll::TypedStorage<4, 4, int>     mEntityType;
+    ::Vec3 mDestination;
+    bool   mShouldStopRiding;
+    int    mCause;
+    int    mEntityType;
+    // NOLINTEND
+
+public:
+    // special member functions without symbols
+    // NOLINTBEGIN
+    TeleportData(::Vec3 const&, bool, int, int);
+    // NOLINTEND
+
+public:
+    // prevent constructor by default
+    // NOLINTBEGIN
+    TeleportData();
     // NOLINTEND
 };

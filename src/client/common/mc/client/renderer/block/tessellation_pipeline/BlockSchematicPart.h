@@ -16,28 +16,47 @@ struct BlockSchematicPart {
 public:
     // member variables
     // NOLINTBEGIN
-    ::ll::TypedStorage<8, 24, ::std::vector<::ClientBlockPipeline::BoxSchematic>>         mBoxes;
-    ::ll::TypedStorage<8, 32, ::std::string>                                              mName;
-    ::ll::TypedStorage<1, 1, uchar>                                                       mCullPart;
-    ::ll::TypedStorage<1, 2, ::std::optional<::BlockCullingData::CullingRule::Condition>> mCullCondition;
-    ::ll::TypedStorage<1, 1, bool>                                                        mCullAgainstFullAndOpaque;
+    ::std::vector<::ClientBlockPipeline::BoxSchematic>          mBoxes;
+    ::std::string                                               mName;
+    uchar                                                       mCullPart;
+    ::std::optional<::BlockCullingData::CullingRule::Condition> mCullCondition;
+    bool                                                        mCullAgainstFullAndOpaque;
     // NOLINTEND
-
-public:
-    // prevent constructor by default
-    BlockSchematicPart& operator=(BlockSchematicPart const&);
-    BlockSchematicPart();
 
 public:
     // member functions
     // NOLINTBEGIN
+#if defined(LL_PLAT_C)
     MCNAPI BlockSchematicPart(::ClientBlockPipeline::BlockSchematicPart const&);
+#endif
+
+    MCNAPI ~BlockSchematicPart();
+
+#if defined(LL_PLAT_C)
+    MCNAPI ::ClientBlockPipeline::BlockSchematicPart& operator=(::ClientBlockPipeline::BlockSchematicPart&&);
+#endif
+    // NOLINTEND
+
+public:
+    // prevent constructor by default
+    // NOLINTBEGIN
+#if defined(LL_PLAT_C)
+    BlockSchematicPart& operator=(BlockSchematicPart const&);
+#endif
     // NOLINTEND
 
 public:
     // constructor thunks
     // NOLINTBEGIN
-    MCNAPI void* $ctor(::ClientBlockPipeline::BlockSchematicPart const&);
+#if defined(LL_PLAT_C)
+    MCNAPI void* $constructor(::ClientBlockPipeline::BlockSchematicPart const&);
+#endif
+    // NOLINTEND
+
+public:
+    // destructor thunk
+    // NOLINTBEGIN
+    MCNAPI void $destructor();
     // NOLINTEND
 };
 

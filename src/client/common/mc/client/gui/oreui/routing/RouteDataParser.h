@@ -12,6 +12,10 @@ class IFileAccess;
 class ResourcePackManager;
 namespace Core { class FileSystem; }
 namespace Core { class Path; }
+#if defined(LL_PLAT_A)
+namespace OreUI { struct RouteData; }
+struct PackIdVersion;
+#endif
 // clang-format on
 
 namespace OreUI {
@@ -20,21 +24,19 @@ class RouteDataParser {
 public:
     // member variables
     // NOLINTBEGIN
-    ::ll::TypedStorage<8, 8, ::ResourcePackManager const&>                    mPackManager;
-    ::ll::TypedStorage<8, 24, ::Bedrock::NonOwnerPointer<::IFileAccess>>      mFileAccess;
-    ::ll::TypedStorage<8, 24, ::Bedrock::NonOwnerPointer<::Core::FileSystem>> mFileSystem;
-    ::ll::TypedStorage<8, 32, ::Core::PathBuffer<::std::string>>              mDataPath;
+    ::ResourcePackManager const&                   mPackManager;
+    ::Bedrock::NonOwnerPointer<::IFileAccess>      mFileAccess;
+    ::Bedrock::NonOwnerPointer<::Core::FileSystem> mFileSystem;
+    ::Core::PathBuffer<::std::string>              mDataPath;
     // NOLINTEND
-
-public:
-    // prevent constructor by default
-    RouteDataParser& operator=(RouteDataParser const&);
-    RouteDataParser(RouteDataParser const&);
-    RouteDataParser();
 
 public:
     // member functions
     // NOLINTBEGIN
+#if defined(LL_PLAT_C)
+    MCNAPI RouteDataParser(::OreUI::RouteDataParser const&);
+#endif
+
     MCNAPI RouteDataParser(
         ::ResourcePackManager const&                             packManager,
         ::Bedrock::NotNullNonOwnerPtr<::IFileAccess> const&      fileAccess,
@@ -43,12 +45,39 @@ public:
     );
 
     MCNAPI ~RouteDataParser();
+
+#if defined(LL_PLAT_A)
+    MCNAPI void loadAndParse(
+        ::std::string const&               routesJsonFile,
+        ::std::vector<::OreUI::RouteData>& outRouteData,
+        ::std::vector<::PackIdVersion>&    outRouteMetadata
+    ) const;
+#endif
+    // NOLINTEND
+
+public:
+    // prevent constructor by default
+    // NOLINTBEGIN
+#if defined(LL_PLAT_C)
+    RouteDataParser& operator=(RouteDataParser const&);
+    RouteDataParser();
+#endif
+
+#if defined(LL_PLAT_A)
+    RouteDataParser& operator=(RouteDataParser const&);
+    RouteDataParser();
+    RouteDataParser(RouteDataParser const&);
+#endif
     // NOLINTEND
 
 public:
     // constructor thunks
     // NOLINTBEGIN
-    MCNAPI void* $ctor(
+#if defined(LL_PLAT_C)
+    MCNAPI void* $constructor(::OreUI::RouteDataParser const&);
+#endif
+
+    MCNAPI void* $constructor(
         ::ResourcePackManager const&                             packManager,
         ::Bedrock::NotNullNonOwnerPtr<::IFileAccess> const&      fileAccess,
         ::Bedrock::NotNullNonOwnerPtr<::Core::FileSystem> const& fileSystem,
@@ -59,7 +88,7 @@ public:
 public:
     // destructor thunk
     // NOLINTBEGIN
-    MCNAPI void $dtor();
+    MCNAPI void $destructor();
     // NOLINTEND
 };
 

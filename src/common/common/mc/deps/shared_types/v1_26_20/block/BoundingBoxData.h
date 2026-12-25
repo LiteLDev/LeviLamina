@@ -11,16 +11,26 @@ struct BoundingBoxData {
 public:
     // member variables
     // NOLINTBEGIN
-    ::ll::TypedStorage<4, 12, ::Vec3> mOrigin;
-    ::ll::TypedStorage<4, 12, ::Vec3> mSize;
+    ::Vec3 mOrigin;
+    ::Vec3 mSize;
+    // NOLINTEND
+
+public:
+    // special member functions without symbols
+    // NOLINTBEGIN
+    BoundingBoxData() = default;
+
+    BoundingBoxData(::Vec3, ::Vec3);
     // NOLINTEND
 
 public:
     // static variables
     // NOLINTBEGIN
+#if !defined(LL_PLAT_A)
     MCNAPI static ::std::string_view const& OriginId();
 
     MCNAPI static ::std::string_view const& SizeId();
+#endif
     // NOLINTEND
 };
 

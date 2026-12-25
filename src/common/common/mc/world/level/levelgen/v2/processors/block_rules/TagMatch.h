@@ -20,7 +20,7 @@ struct TagMatch : public ::br::worldgen::processors::BlockRules::TestType {
 public:
     // member variables
     // NOLINTBEGIN
-    ::ll::TypedStorage<8, 48, ::HashedString> mTag;
+    ::HashedString mTag;
     // NOLINTEND
 
 public:
@@ -30,7 +30,7 @@ public:
 
     virtual void appendMetadataKey(::Util::XXHash& hash) const /*override*/;
 
-    virtual ~TagMatch() /*override*/;
+    virtual ~TagMatch() /*override*/ = default;
     // NOLINTEND
 
 public:
@@ -42,7 +42,7 @@ public:
 public:
     // destructor thunk
     // NOLINTBEGIN
-    MCNAPI void $dtor();
+    MCNAPI void $destructor();
     // NOLINTEND
 
 public:
@@ -51,8 +51,6 @@ public:
     MCNAPI bool $test(::Block const& block, ::IRandom&) const;
 
     MCNAPI void $appendMetadataKey(::Util::XXHash& hash) const;
-
-
     // NOLINTEND
 
 public:

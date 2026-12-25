@@ -13,12 +13,12 @@
 
 // auto generated forward declare list
 // clang-format off
-struct PrimitiveShapeDataPayload;
 namespace ScriptModuleMinecraft { class ScriptActor; }
 namespace ScriptModuleMinecraft { class ScriptDimension; }
 namespace ScriptModuleMinecraft { class ScriptPlayer; }
 namespace ScriptModuleMinecraft { struct ScriptDimensionLocation; }
 namespace Scripting { struct ClassBinding; }
+struct PrimitiveShapeDataPayload;
 // clang-format on
 
 namespace ScriptModuleMinecraft {
@@ -54,41 +54,30 @@ public:
 public:
     // member variables
     // NOLINTBEGIN
-    ::ll::TypedStorage<1, 1, ::ScriptModuleMinecraft::ScriptPrimitiveShapeType> mShapeType;
-    ::ll::TypedStorage<8, 32, ::Scripting::StrongTypedObjectHandle<::ScriptModuleMinecraft::ScriptDimension>>
-                                                                   mDimension;
-    ::ll::TypedStorage<4, 4, ::DimensionType>                      mDimensionId;
-    ::ll::TypedStorage<4, 12, ::Vec3>                              mLocation;
-    ::ll::TypedStorage<4, 12, ::Vec3>                              mRotationDegrees;
-    ::ll::TypedStorage<4, 4, float>                                mScale;
-    ::ll::TypedStorage<8, 24, ::ScriptModuleMinecraft::ScriptRGBA> mColor;
-    ::ll::TypedStorage<4, 8, ::std::optional<float>>               mTimeLeftSec;
-    ::ll::TypedStorage<4, 8, ::std::optional<float>>               mTimeLeftTotalSec;
-    ::ll::TypedStorage<4, 8, ::std::optional<float>>               mMaxRenderDistance;
-    ::ll::
-        TypedStorage<8, 24, ::std::vector<::Scripting::StrongTypedObjectHandle<::ScriptModuleMinecraft::ScriptPlayer>>>
-                                                                        mVisibleTo;
-    ::ll::TypedStorage<8, 16, ::std::set<::NetworkIdentifierWithSubId>> mVisibleToClients;
-    ::ll::
-        TypedStorage<8, 24, ::std::vector<::Scripting::StrongTypedObjectHandle<::ScriptModuleMinecraft::ScriptPlayer>>>
-                                                                        mHiddenFrom;
-    ::ll::TypedStorage<8, 16, ::std::set<::NetworkIdentifierWithSubId>> mHiddenFromClients;
-    ::ll::TypedStorage<1, 1, bool>                                      mDefaultVisibleToAll;
-    ::ll::TypedStorage<8, 16, ::std::set<::NetworkIdentifierWithSubId>> mSentToClients;
-    ::ll::TypedStorage<8, 8, uint64>                                    mNetworkId;
-    ::ll::TypedStorage<4, 4, uint>                                      mFlags;
-    ::ll::TypedStorage<1, 1, bool>                                      mExistsInWorld;
-    ::ll::
-        TypedStorage<8, 40, ::std::optional<::Scripting::StrongTypedObjectHandle<::ScriptModuleMinecraft::ScriptActor>>>
-                                              mAttachedTo;
-    ::ll::TypedStorage<8, 8, ::ActorUniqueID> mAttachedToId;
-    ::ll::TypedStorage<1, 1, bool>            mAttachedEntityWasUnloaded;
-    ::ll::TypedStorage<1, 1, bool>            mIsDebugShape;
+    ::ScriptModuleMinecraft::ScriptPrimitiveShapeType                                           mShapeType;
+    ::Scripting::StrongTypedObjectHandle<::ScriptModuleMinecraft::ScriptDimension>              mDimension;
+    ::DimensionType                                                                             mDimensionId;
+    ::Vec3                                                                                      mLocation;
+    ::Vec3                                                                                      mRotationDegrees;
+    float                                                                                       mScale;
+    ::ScriptModuleMinecraft::ScriptRGBA                                                         mColor;
+    ::std::optional<float>                                                                      mTimeLeftSec;
+    ::std::optional<float>                                                                      mTimeLeftTotalSec;
+    ::std::optional<float>                                                                      mMaxRenderDistance;
+    ::std::vector<::Scripting::StrongTypedObjectHandle<::ScriptModuleMinecraft::ScriptPlayer>>  mVisibleTo;
+    ::std::set<::NetworkIdentifierWithSubId>                                                    mVisibleToClients;
+    ::std::vector<::Scripting::StrongTypedObjectHandle<::ScriptModuleMinecraft::ScriptPlayer>>  mHiddenFrom;
+    ::std::set<::NetworkIdentifierWithSubId>                                                    mHiddenFromClients;
+    bool                                                                                        mDefaultVisibleToAll;
+    ::std::set<::NetworkIdentifierWithSubId>                                                    mSentToClients;
+    uint64                                                                                      mNetworkId;
+    uint                                                                                        mFlags;
+    bool                                                                                        mExistsInWorld;
+    ::std::optional<::Scripting::StrongTypedObjectHandle<::ScriptModuleMinecraft::ScriptActor>> mAttachedTo;
+    ::ActorUniqueID                                                                             mAttachedToId;
+    bool mAttachedEntityWasUnloaded;
+    bool mIsDebugShape;
     // NOLINTEND
-
-public:
-    // prevent constructor by default
-    ScriptPrimitiveShape();
 
 public:
     // virtual functions
@@ -105,7 +94,9 @@ public:
     // NOLINTBEGIN
     MCNAPI ScriptPrimitiveShape(::ScriptModuleMinecraft::ScriptPrimitiveShape const&);
 
+#if !defined(LL_PLAT_A)
     MCNAPI ScriptPrimitiveShape(::ScriptModuleMinecraft::ScriptPrimitiveShapeType shapeType, bool isDebugShape);
+#endif
 
     MCNAPI ScriptPrimitiveShape(
         ::ScriptModuleMinecraft::ScriptPrimitiveShapeType                               shapeType,
@@ -113,18 +104,91 @@ public:
         bool                                                                            isDebugShape
     );
 
+#if defined(LL_PLAT_A)
+    MCNAPI bool IsDebugShape() const;
+
+    MCNAPI void addToWorld();
+
+    MCNAPI bool existsInWorld() const;
+
+    MCNAPI ::std::optional<::Scripting::StrongTypedObjectHandle<::ScriptModuleMinecraft::ScriptActor>> const&
+    getAttachedTo() const;
+
+    MCNAPI ::ActorUniqueID getAttachedToId() const;
+
+    MCNAPI ::ScriptModuleMinecraft::ScriptRGBA const& getColor() const;
+
+    MCNAPI bool getDefaultVisibleToAll() const;
+
+    MCNAPI ::Scripting::StrongTypedObjectHandle<::ScriptModuleMinecraft::ScriptDimension> getDimension() const;
+
+    MCNAPI ::DimensionType getDimensionId() const;
+
+    MCNAPI uint getFlags() const;
+#endif
+
     MCNAPI ::std::vector<::Scripting::StrongTypedObjectHandle<::ScriptModuleMinecraft::ScriptPlayer>> const&
     getHiddenFrom() const;
+
+#if defined(LL_PLAT_A)
+    MCNAPI ::std::set<::NetworkIdentifierWithSubId> const& getHiddenFromClients() const;
+
+    MCNAPI ::Vec3 getLocation() const;
+
+    MCNAPI ::std::optional<float> getMaxRenderDistance() const;
+
+    MCNAPI uint64 getNetworkId() const;
+
+    MCNAPI ::Vec3 const& getRotation() const;
+
+    MCNAPI float getScale() const;
+
+    MCNAPI ::std::set<::NetworkIdentifierWithSubId>& getSentToClients();
+
+    MCNAPI ::ScriptModuleMinecraft::ScriptPrimitiveShapeType getShapeType() const;
+
+    MCNAPI ::std::optional<float> getTimeLeftSec() const;
+
+    MCNAPI ::std::optional<float> getTotalTimeLeftSec() const;
+#endif
 
     MCNAPI ::std::vector<::Scripting::StrongTypedObjectHandle<::ScriptModuleMinecraft::ScriptPlayer>> const&
     getVisibleTo() const;
 
+#if defined(LL_PLAT_A)
+    MCNAPI ::std::set<::NetworkIdentifierWithSubId> const& getVisibleToClients() const;
+
+    MCNAPI bool hasDuration() const;
+
+    MCNAPI bool isDirty() const;
+
+    MCNAPI bool isFlaggedToRemove() const;
+
+    MCNAPI bool isNewShape() const;
+
+    MCNAPI void markAttachedEntityReloaded();
+#endif
+
     MCNAPI ::ScriptModuleMinecraft::ScriptPrimitiveShape&
     operator=(::ScriptModuleMinecraft::ScriptPrimitiveShape const&);
+
+#if defined(LL_PLAT_A)
+    MCNAPI void remove();
+
+    MCNAPI void setAttachedEntityWasUnloaded(bool unloaded);
+#endif
 
     MCNAPI void setAttachedTo(
         ::std::optional<::Scripting::StrongTypedObjectHandle<::ScriptModuleMinecraft::ScriptActor>> const& attachedTo
     );
+
+#if defined(LL_PLAT_A)
+    MCNAPI void setColor(::ScriptModuleMinecraft::ScriptRGBA const& color);
+
+    MCNAPI void setDefaultVisibleToAll(bool defaultVisibleToAll);
+
+    MCNAPI void setFlags(uint flags);
+#endif
 
     MCNAPI void setHiddenFrom(
         ::std::vector<::Scripting::StrongTypedObjectHandle<::ScriptModuleMinecraft::ScriptPlayer>> const& hiddenFrom
@@ -134,11 +198,41 @@ public:
 
     MCNAPI void setMaxRenderDistance(::std::optional<float> dist);
 
+#if defined(LL_PLAT_A)
+    MCNAPI void setNetworkId(uint64 networkId);
+
+    MCNAPI void setRotation(::Vec3 const& rotationDegrees);
+
+    MCNAPI void setScale(float scale);
+#endif
+
     MCNAPI void setTotalTimeLeft(::std::optional<float> timeSec);
 
     MCNAPI void setVisibleTo(
         ::std::vector<::Scripting::StrongTypedObjectHandle<::ScriptModuleMinecraft::ScriptPlayer>> const& visibleTo
     );
+
+#if defined(LL_PLAT_A)
+    MCNAPI void tickTimeLeft(float dt);
+
+    MCNAPI void unDirty();
+
+    MCNAPI bool wasAttachedEntityUnloaded() const;
+#endif
+    // NOLINTEND
+
+public:
+    // special member functions without symbols
+    // NOLINTBEGIN
+#if defined(LL_PLAT_A)
+    ScriptPrimitiveShape(::ScriptModuleMinecraft::ScriptPrimitiveShapeType shapeType, bool isDebugShape);
+#endif
+    // NOLINTEND
+
+public:
+    // prevent constructor by default
+    // NOLINTBEGIN
+    ScriptPrimitiveShape();
     // NOLINTEND
 
 public:
@@ -150,11 +244,13 @@ public:
 public:
     // constructor thunks
     // NOLINTBEGIN
-    MCNAPI void* $ctor(::ScriptModuleMinecraft::ScriptPrimitiveShape const&);
+    MCNAPI void* $constructor(::ScriptModuleMinecraft::ScriptPrimitiveShape const&);
 
-    MCNAPI void* $ctor(::ScriptModuleMinecraft::ScriptPrimitiveShapeType shapeType, bool isDebugShape);
+#if !defined(LL_PLAT_A)
+    MCNAPI void* $constructor(::ScriptModuleMinecraft::ScriptPrimitiveShapeType shapeType, bool isDebugShape);
+#endif
 
-    MCNAPI void* $ctor(
+    MCNAPI void* $constructor(
         ::ScriptModuleMinecraft::ScriptPrimitiveShapeType                               shapeType,
         ::std::variant<::ScriptModuleMinecraft::ScriptDimensionLocation, ::Vec3> const& location,
         bool                                                                            isDebugShape
@@ -164,7 +260,7 @@ public:
 public:
     // destructor thunk
     // NOLINTBEGIN
-    MCNAPI void $dtor();
+    MCNAPI void $destructor();
     // NOLINTEND
 
 public:
@@ -173,8 +269,6 @@ public:
     MCNAPI void $populatePacketData(::PrimitiveShapeDataPayload& packet) const;
 
     MCNAPI void $applyUpdatedData(::PrimitiveShapeDataPayload const& packet);
-
-
     // NOLINTEND
 
 public:

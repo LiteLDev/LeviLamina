@@ -14,7 +14,10 @@ public:
 
 public:
     // prevent constructor by default
+    // NOLINTBEGIN
+#if !defined(LL_PLAT_A)
     JSSharedArrayBufferFunctions& operator=(JSSharedArrayBufferFunctions const&);
-    JSSharedArrayBufferFunctions(JSSharedArrayBufferFunctions const&);
     JSSharedArrayBufferFunctions();
+#endif
+    // NOLINTEND
 };

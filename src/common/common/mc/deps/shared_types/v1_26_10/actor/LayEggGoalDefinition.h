@@ -13,57 +13,75 @@ struct LayEggGoalDefinition : public ::SharedTypes::BaseMoveToBlockGoalDefinitio
 public:
     // member variables
     // NOLINTBEGIN
-    ::ll::TypedStorage<8, 24, ::std::vector<::std::string>>                      mTargetBlocks;
-    ::ll::TypedStorage<8, 24, ::std::vector<::std::string>>                      mTargetMaterialsAboveBlockStrings;
-    ::ll::TypedStorage<1, 1, bool>                                               mAllowLayingFromBelow;
-    ::ll::TypedStorage<1, 1, bool>                                               mUseDefaultAnimation;
-    ::ll::TypedStorage<4, 4, float>                                              mLaySeconds;
-    ::ll::TypedStorage<8, 32, ::std::string>                                     mEggType;
-    ::ll::TypedStorage<4, 4, ::SharedTypes::Legacy::LevelSoundEvent>             mLayEggSound;
-    ::ll::TypedStorage<8, 272, ::SharedTypes::v1_21_120::ActorDefinitionTrigger> mOnLayEvent;
+    ::std::vector<::std::string>                     mTargetBlocks;
+    ::std::vector<::std::string>                     mTargetMaterialsAboveBlockStrings;
+    bool                                             mAllowLayingFromBelow;
+    bool                                             mUseDefaultAnimation;
+    float                                            mLaySeconds;
+    ::std::string                                    mEggType;
+    ::SharedTypes::Legacy::LevelSoundEvent           mLayEggSound;
+    ::SharedTypes::v1_21_120::ActorDefinitionTrigger mOnLayEvent;
     // NOLINTEND
-
-public:
-    // prevent constructor by default
-    LayEggGoalDefinition& operator=(LayEggGoalDefinition const&);
-    LayEggGoalDefinition(LayEggGoalDefinition const&);
 
 public:
     // member functions
     // NOLINTBEGIN
+#if !defined(LL_PLAT_A)
     MCNAPI LayEggGoalDefinition();
 
     MCNAPI LayEggGoalDefinition(::SharedTypes::v1_26_10::LayEggGoalDefinition&&);
-
-    MCNAPI ::SharedTypes::v1_26_10::LayEggGoalDefinition& operator=(::SharedTypes::v1_26_10::LayEggGoalDefinition&&);
+#endif
 
     MCNAPI ~LayEggGoalDefinition();
+
+    MCNAPI ::SharedTypes::v1_26_10::LayEggGoalDefinition& operator=(::SharedTypes::v1_26_10::LayEggGoalDefinition&&);
+    // NOLINTEND
+
+public:
+    // prevent constructor by default
+    // NOLINTBEGIN
+#if !defined(LL_PLAT_A)
+    LayEggGoalDefinition& operator=(LayEggGoalDefinition const&);
+    LayEggGoalDefinition(LayEggGoalDefinition const&);
+#endif
+
+#if defined(LL_PLAT_A)
+    LayEggGoalDefinition& operator=(LayEggGoalDefinition const&);
+    LayEggGoalDefinition();
+    LayEggGoalDefinition(LayEggGoalDefinition const&);
+#endif
     // NOLINTEND
 
 public:
     // static variables
     // NOLINTBEGIN
+#if !defined(LL_PLAT_A)
     MCNAPI static ::std::string_view const& DEFAULT_EGG_TYPE();
+#endif
 
     MCNAPI static ::std::vector<::std::string> const& DEFAULT_TARGET_BLOCKS();
 
     MCNAPI static ::std::vector<::std::string> const& DEFAULT_TARGET_MATERIALS_ABOVE_BLOCK_STRINGS();
 
-    MCNAPI static ::std::string_view const& NAME();
+#if !defined(LL_PLAT_A)
+    MCAPI static ::std::string_view const& NAME();
+#endif
     // NOLINTEND
 
 public:
     // constructor thunks
     // NOLINTBEGIN
-    MCNAPI void* $ctor();
+#if !defined(LL_PLAT_A)
+    MCNAPI void* $constructor();
 
-    MCNAPI void* $ctor(::SharedTypes::v1_26_10::LayEggGoalDefinition&&);
+    MCNAPI void* $constructor(::SharedTypes::v1_26_10::LayEggGoalDefinition&&);
+#endif
     // NOLINTEND
 
 public:
     // destructor thunk
     // NOLINTBEGIN
-    MCNAPI void $dtor();
+    MCNAPI void $destructor();
     // NOLINTEND
 };
 

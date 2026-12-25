@@ -20,15 +20,15 @@ class FancyTreeCanopy : public ::ITreeCanopy {
 public:
     // member variables
     // NOLINTBEGIN
-    ::ll::TypedStorage<4, 4, int>                 mHeight;
-    ::ll::TypedStorage<4, 4, int>                 mRadius;
-    ::ll::TypedStorage<8, 176, ::BlockDescriptor> mLeavesBlockDescriptor;
+    int               mHeight;
+    int               mRadius;
+    ::BlockDescriptor mLeavesBlockDescriptor;
     // NOLINTEND
 
 public:
     // virtual functions
     // NOLINTBEGIN
-    virtual ~FancyTreeCanopy() /*override*/ = default;
+    virtual ~FancyTreeCanopy() /*override*/;
 
     virtual ::std::optional<::BlockPos> placeCanopy(
         ::IBlockWorldGenAPI&             target,
@@ -45,6 +45,7 @@ public:
 public:
     // member functions
     // NOLINTBEGIN
+#if defined(LL_PLAT_A)
     MCNAPI ::std::optional<::BlockPos> _fillLayer(
         ::IBlockWorldGenAPI&            target,
         ::BlockPos const&               pos,
@@ -52,6 +53,29 @@ public:
         int                             radius,
         ::TreeHelper::TreeParams const& treeParams
     ) const;
+#endif
+    // NOLINTEND
+
+public:
+    // static functions
+    // NOLINTBEGIN
+#if !defined(LL_PLAT_A)
+    MCNAPI static ::std::optional<::BlockPos> _fillLayer(
+        ::IBlockWorldGenAPI&            target,
+        ::BlockPos const&               pos,
+        ::Block const&                  leavesBlock,
+        int                             radius,
+        ::TreeHelper::TreeParams const& treeParams
+    );
+#endif
+    // NOLINTEND
+
+public:
+    // destructor thunk
+    // NOLINTBEGIN
+#if defined(LL_PLAT_A)
+    MCNAPI void $destructor();
+#endif
     // NOLINTEND
 
 public:
@@ -67,7 +91,13 @@ public:
         int,
         ::std::vector<::ITreeCanopy::AttachmentInfo> const&
     ) const;
+    // NOLINTEND
 
-
+public:
+    // vftables
+    // NOLINTBEGIN
+#if defined(LL_PLAT_A)
+    MCNAPI static void** $vftable();
+#endif
     // NOLINTEND
 };

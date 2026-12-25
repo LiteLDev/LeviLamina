@@ -20,7 +20,13 @@ public:
 public:
     // member variables
     // NOLINTBEGIN
-    ::ll::TypedStorage<1, 1, ::JsonRpc::JsonRpcPing::Params> mParams;
+    ::JsonRpc::JsonRpcPing::Params mParams;
+    // NOLINTEND
+
+public:
+    // special member functions without symbols
+    // NOLINTBEGIN
+    JsonRpcPing() = default;
     // NOLINTEND
 };
 

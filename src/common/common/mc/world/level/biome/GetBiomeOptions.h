@@ -9,7 +9,17 @@ struct GetBiomeOptions {
 public:
     // member variables
     // NOLINTBEGIN
-    ::ll::TypedStorage<4, 12, ::BlockPos const> mBlockPos;
-    ::ll::TypedStorage<1, 1, bool const>        mUseBlendingAttenuation;
+    ::BlockPos const mBlockPos;
+    bool const       mUseBlendingAttenuation;
+    // NOLINTEND
+
+public:
+    // special member functions without symbols
+    // NOLINTBEGIN
+    GetBiomeOptions() = default;
+
+    explicit GetBiomeOptions(::BlockPos const&);
+
+    GetBiomeOptions(::BlockPos const&, bool);
     // NOLINTEND
 };

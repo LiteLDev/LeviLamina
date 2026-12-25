@@ -4,6 +4,9 @@
 
 namespace mce {
 
-enum class ResourceServiceState : uchar {};
+enum class ResourceServiceState : uchar {
+    Enabled  = 0,
+    Disabled = 1,
+};
 
 }

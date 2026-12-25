@@ -22,26 +22,20 @@ class ScriptDedicatedServerUtils : public ::IScriptDedicatedServerUtils {
 public:
     // member variables
     // NOLINTBEGIN
-    ::ll::TypedStorage<8, 8, ::DedicatedServer&>   mServer;
-    ::ll::TypedStorage<8, 8, ::AllowListFile&>     mAllowListFile;
-    ::ll::TypedStorage<8, 8, ::PermissionsFile&>   mPermissionsFile;
-    ::ll::TypedStorage<8, 8, ::CDNConfig&>         mCDNConfig;
-    ::ll::TypedStorage<8, 8, ::Level*>             mLevel;
-    ::ll::TypedStorage<8, 8, ::ScriptSettings*>    mScriptSettings;
-    ::ll::TypedStorage<8, 8, ::MinecraftCommands*> mCommands;
-    ::ll::TypedStorage<8, 8, ::std::string const&> mSessionID;
+    ::DedicatedServer&   mServer;
+    ::AllowListFile&     mAllowListFile;
+    ::PermissionsFile&   mPermissionsFile;
+    ::CDNConfig&         mCDNConfig;
+    ::Level*             mLevel;
+    ::ScriptSettings*    mScriptSettings;
+    ::MinecraftCommands* mCommands;
+    ::std::string const& mSessionID;
     // NOLINTEND
-
-public:
-    // prevent constructor by default
-    ScriptDedicatedServerUtils& operator=(ScriptDedicatedServerUtils const&);
-    ScriptDedicatedServerUtils(ScriptDedicatedServerUtils const&);
-    ScriptDedicatedServerUtils();
 
 public:
     // virtual functions
     // NOLINTBEGIN
-    virtual ~ScriptDedicatedServerUtils() /*override*/ = default;
+    virtual ~ScriptDedicatedServerUtils() /*override*/;
 
     virtual void saveHold(::std::function<void(bool)>&& callback) /*override*/;
 
@@ -81,6 +75,26 @@ public:
     virtual ::std::string const& getSessionID() const /*override*/;
 
     virtual void stopServer() /*override*/;
+    // NOLINTEND
+
+public:
+    // special member functions without symbols
+    // NOLINTBEGIN
+    ScriptDedicatedServerUtils(
+        ::AllowListFile&,
+        ::DedicatedServer&,
+        ::PermissionsFile&,
+        ::CDNConfig&,
+        ::std::string const&
+    );
+    // NOLINTEND
+
+public:
+    // prevent constructor by default
+    // NOLINTBEGIN
+    ScriptDedicatedServerUtils& operator=(ScriptDedicatedServerUtils const&);
+    ScriptDedicatedServerUtils();
+    ScriptDedicatedServerUtils(ScriptDedicatedServerUtils const&);
     // NOLINTEND
 
 public:

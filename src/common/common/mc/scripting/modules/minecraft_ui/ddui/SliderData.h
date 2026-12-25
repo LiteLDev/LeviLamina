@@ -8,24 +8,46 @@ struct SliderData {
 public:
     // member variables
     // NOLINTBEGIN
-    ::ll::UntypedStorage<8, 216> mUnkac8b8d;
-    ::ll::UntypedStorage<8, 32>  mUnk7a9a7b;
-    ::ll::UntypedStorage<8, 40>  mUnkb26da5;
-    ::ll::UntypedStorage<8, 40>  mUnk7282df;
-    ::ll::UntypedStorage<8, 40>  mUnk9ae687;
-    ::ll::UntypedStorage<8, 224> mUnkc1af50;
-    ::ll::UntypedStorage<8, 48>  mUnk7bce90;
-    ::ll::UntypedStorage<8, 40>  mUnka13f8b;
-    ::ll::UntypedStorage<8, 48>  mUnk5d66ba;
-    ::ll::UntypedStorage<8, 224> mUnk470040;
-    ::ll::UntypedStorage<8, 48>  mUnkda7ff3;
+    ::ll::UntypedStorage<8, LL_PLATVAL_CA(216, 192)> mUnk8e724a;
+    ::ll::UntypedStorage<8, 32>                      mUnk317732;
+    ::ll::UntypedStorage<8, 40>                      mUnkf374dd;
+    ::ll::UntypedStorage<8, 40>                      mUnk250ecc;
+    ::ll::UntypedStorage<8, 40>                      mUnk1414e7;
+    ::ll::UntypedStorage<8, LL_PLATVAL_CA(224, 200)> mUnka7f5ac;
+    ::ll::UntypedStorage<8, 48>                      mUnka80ded;
+    ::ll::UntypedStorage<8, 40>                      mUnk48941d;
+    ::ll::UntypedStorage<8, 48>                      mUnke31970;
+    ::ll::UntypedStorage<8, LL_PLATVAL_CA(224, 200)> mUnkd2d40e;
+    ::ll::UntypedStorage<8, 48>                      mUnka8b322;
+    // NOLINTEND
+
+public:
+    // member functions
+    // NOLINTBEGIN
+    MCNAPI SliderData(::ScriptModuleMinecraftServerUI::SliderData&&);
+
+    MCNAPI ~SliderData();
     // NOLINTEND
 
 public:
     // prevent constructor by default
+    // NOLINTBEGIN
     SliderData& operator=(SliderData const&);
-    SliderData(SliderData const&);
     SliderData();
+    SliderData(SliderData const&);
+    // NOLINTEND
+
+public:
+    // constructor thunks
+    // NOLINTBEGIN
+    MCNAPI void* $constructor(::ScriptModuleMinecraftServerUI::SliderData&&);
+    // NOLINTEND
+
+public:
+    // destructor thunk
+    // NOLINTBEGIN
+    MCNAPI void $destructor();
+    // NOLINTEND
 };
 
 } // namespace ScriptModuleMinecraftServerUI

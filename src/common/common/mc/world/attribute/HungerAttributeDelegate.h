@@ -8,6 +8,7 @@
 // auto generated forward declare list
 // clang-format off
 class AttributeInstance;
+class AttributeInstanceConstRef;
 class Player;
 struct AttributeModificationContext;
 // clang-format on
@@ -16,10 +17,10 @@ class HungerAttributeDelegate : public ::AttributeInstanceDelegate {
 public:
     // member variables
     // NOLINTBEGIN
-    ::ll::TypedStorage<4, 4, int>       mActionTickTimer;
-    ::ll::TypedStorage<4, 4, int>       mTickCounter;
-    ::ll::TypedStorage<4, 4, float>     mLastFoodLevel;
-    ::ll::TypedStorage<8, 8, ::Player*> mPlayer;
+    int       mActionTickTimer;
+    int       mTickCounter;
+    float     mLastFoodLevel;
+    ::Player* mPlayer;
     // NOLINTEND
 
 public:
@@ -28,16 +29,47 @@ public:
     virtual void tick(::AttributeInstance& mutableInstance, ::AttributeModificationContext& context) /*override*/;
 
     virtual void notify(int64 type, ::AttributeModificationContext& context) /*override*/;
+
+    virtual ~HungerAttributeDelegate() /*override*/ = default;
+    // NOLINTEND
+
+public:
+    // member functions
+    // NOLINTBEGIN
+#if defined(LL_PLAT_A)
+    MCNAPI HungerAttributeDelegate(::AttributeInstanceConstRef attribute, ::Player* player);
+#endif
+    // NOLINTEND
+
+public:
+    // special member functions without symbols
+    // NOLINTBEGIN
+#if !defined(LL_PLAT_A)
+    HungerAttributeDelegate(::AttributeInstanceConstRef attribute, ::Player* player);
+#endif
+    // NOLINTEND
+
+public:
+    // prevent constructor by default
+    // NOLINTBEGIN
+    HungerAttributeDelegate();
+    // NOLINTEND
+
+public:
+    // constructor thunks
+    // NOLINTBEGIN
+#if defined(LL_PLAT_A)
+    MCNAPI void* $constructor(::AttributeInstanceConstRef attribute, ::Player* player);
+#endif
     // NOLINTEND
 
 public:
     // virtual function thunks
     // NOLINTBEGIN
-    MCAPI void $tick(::AttributeInstance& mutableInstance, ::AttributeModificationContext& context);
+    LL_PLATVAL_CA(MCAPI, MCNAPI)
+    void $tick(::AttributeInstance& mutableInstance, ::AttributeModificationContext& context);
 
     MCNAPI void $notify(int64 type, ::AttributeModificationContext& context);
-
-
     // NOLINTEND
 
 public:

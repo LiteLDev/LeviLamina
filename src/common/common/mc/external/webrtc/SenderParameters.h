@@ -11,15 +11,9 @@ struct SenderParameters : public ::webrtc::MediaChannelParameters {
 public:
     // member variables
     // NOLINTBEGIN
-    ::ll::UntypedStorage<4, 4> mUnkd975b8;
+    ::ll::UntypedStorage<4, 4> mUnk12d044;
     ::ll::UntypedStorage<1, 1> mUnk298d44;
     // NOLINTEND
-
-public:
-    // prevent constructor by default
-    SenderParameters& operator=(SenderParameters const&);
-    SenderParameters(SenderParameters const&);
-    SenderParameters();
 
 public:
     // virtual functions
@@ -30,17 +24,25 @@ public:
     // NOLINTEND
 
 public:
+    // prevent constructor by default
+    // NOLINTBEGIN
+    SenderParameters& operator=(SenderParameters const&);
+    SenderParameters();
+    SenderParameters(SenderParameters const&);
+    // NOLINTEND
+
+public:
     // destructor thunk
     // NOLINTBEGIN
-    MCNAPI void $dtor();
+#if !defined(LL_PLAT_A)
+    MCNAPI void $destructor();
+#endif
     // NOLINTEND
 
 public:
     // virtual function thunks
     // NOLINTBEGIN
     MCNAPI ::std::map<::std::string, ::std::string> $ToStringMap() const;
-
-
     // NOLINTEND
 
 public:

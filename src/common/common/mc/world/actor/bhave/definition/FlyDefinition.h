@@ -15,23 +15,39 @@ class FlyDefinition : public ::BehaviorDefinition {
 public:
     // member variables
     // NOLINTBEGIN
-    ::ll::TypedStorage<1, 1, bool>           mShouldBeFlying;
-    ::ll::TypedStorage<8, 32, ::std::string> mShouldBeFlyingId;
-    ::ll::TypedStorage<1, 1, bool>           mShouldThrowEventIfNoStateChangeNecessary;
-    ::ll::TypedStorage<8, 32, ::std::string> mShouldThrowEventIfNoStateChangeNecessaryId;
+    bool          mShouldBeFlying;
+    ::std::string mShouldBeFlyingId;
+    bool          mShouldThrowEventIfNoStateChangeNecessary;
+    ::std::string mShouldThrowEventIfNoStateChangeNecessaryId;
     // NOLINTEND
 
 public:
     // virtual functions
     // NOLINTBEGIN
     virtual void load(::Json::Value value, ::BehaviorFactory const& factory) /*override*/;
+
+    virtual ~FlyDefinition() /*override*/ = default;
+    // NOLINTEND
+
+public:
+    // destructor thunk
+    // NOLINTBEGIN
+#if defined(LL_PLAT_A)
+    MCNAPI void $destructor();
+#endif
     // NOLINTEND
 
 public:
     // virtual function thunks
     // NOLINTBEGIN
     MCNAPI void $load(::Json::Value value, ::BehaviorFactory const& factory);
+    // NOLINTEND
 
-
+public:
+    // vftables
+    // NOLINTBEGIN
+#if defined(LL_PLAT_A)
+    MCNAPI static void** $vftable();
+#endif
     // NOLINTEND
 };

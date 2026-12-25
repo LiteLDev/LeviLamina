@@ -22,25 +22,29 @@ class InputQuery : public ::OreUI::QueryBase<::OreUI::InputQuery> {
 public:
     // member variables
     // NOLINTBEGIN
-    ::ll::TypedStorage<8, 8, ::std::reference_wrapper<::IClientInstance>> mClientInstance;
-    ::ll::TypedStorage<8, 16, ::Bedrock::PubSub::Subscription>            mEnableTooltipsOptionSubscription;
-    ::ll::TypedStorage<8, 16, ::Bedrock::PubSub::Subscription>            mKeyboardTypeOptionSubscription;
-    ::ll::TypedStorage<8, 120, ::OreUI::OptionProperty<bool>>             mSwapABButtons;
-    ::ll::TypedStorage<8, 120, ::OreUI::OptionProperty<bool>>             mSwapXYButtons;
-    ::ll::TypedStorage<8, 176, ::OreUI::Property<::OreUI::InputMethod, ::OreUI::InputMethod>> mCurrentInputType;
-    ::ll::TypedStorage<8, 176, ::OreUI::Property<bool, bool>>                                 mEnableControllerHints;
-    ::ll::TypedStorage<8, 176, ::OreUI::Property<::KeyboardType, ::KeyboardType>>             mKeyboardType;
-    ::ll::TypedStorage<8, 176, ::OreUI::Property<bool, bool>>                                 mInteractionModelLocked;
+    ::std::reference_wrapper<::IClientInstance>                   mClientInstance;
+    ::Bedrock::PubSub::Subscription                               mEnableTooltipsOptionSubscription;
+    ::Bedrock::PubSub::Subscription                               mKeyboardTypeOptionSubscription;
+    ::OreUI::OptionProperty<bool>                                 mSwapABButtons;
+    ::OreUI::OptionProperty<bool>                                 mSwapXYButtons;
+    ::OreUI::Property<::OreUI::InputMethod, ::OreUI::InputMethod> mCurrentInputType;
+    ::OreUI::Property<bool, bool>                                 mEnableControllerHints;
+    ::OreUI::Property<::KeyboardType, ::KeyboardType>             mKeyboardType;
+    ::OreUI::Property<bool, bool>                                 mInteractionModelLocked;
     // NOLINTEND
-
-public:
-    // prevent constructor by default
-    InputQuery();
 
 public:
     // virtual functions
     // NOLINTBEGIN
+#if defined(LL_PLAT_C)
+    virtual void update(double time) /*override*/;
+#endif
+
+#if defined(LL_PLAT_A)
     virtual void update(double const time) /*override*/;
+#endif
+
+    virtual ~InputQuery() /*override*/ = default;
     // NOLINTEND
 
 public:
@@ -50,15 +54,45 @@ public:
     // NOLINTEND
 
 public:
+    // prevent constructor by default
+    // NOLINTBEGIN
+    InputQuery();
+    // NOLINTEND
+
+public:
     // constructor thunks
     // NOLINTBEGIN
-    MCNAPI void* $ctor(::OreUI::ClientDependencies const& client);
+    MCNAPI void* $constructor(::OreUI::ClientDependencies const& client);
+    // NOLINTEND
+
+public:
+    // destructor thunk
+    // NOLINTBEGIN
+#if defined(LL_PLAT_A)
+    MCNAPI void $destructor();
+#endif
     // NOLINTEND
 
 public:
     // virtual function thunks
     // NOLINTBEGIN
+#if defined(LL_PLAT_C)
+    MCNAPI void $update(double time);
+#endif
+
+#if defined(LL_PLAT_A)
     MCNAPI void $update(double const time);
+#endif
+    // NOLINTEND
+
+public:
+    // vftables
+    // NOLINTBEGIN
+#if defined(LL_PLAT_A)
+    MCNAPI static void** $vftable();
+
+    MCNAPI static void** $vftableForPropertyObject();
+#endif
     // NOLINTEND
 };
 

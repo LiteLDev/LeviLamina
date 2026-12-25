@@ -19,19 +19,15 @@ class BedRenderer : public ::BlockActorRenderer {
 public:
     // member variables
     // NOLINTBEGIN
-    ::ll::TypedStorage<8, 32, ::mce::TexturePtr>        mBookTex;
-    ::ll::TypedStorage<8, 3216, ::BedModel>             mBed;
-    ::ll::TypedStorage<8, 5120, ::ActorTextureInfo[16]> mTextures;
+    ::mce::TexturePtr  mBookTex;
+    ::BedModel         mBed;
+    ::ActorTextureInfo mTextures[16];
     // NOLINTEND
-
-public:
-    // prevent constructor by default
-    BedRenderer();
 
 public:
     // virtual functions
     // NOLINTBEGIN
-    virtual ~BedRenderer() /*override*/ = default;
+    virtual ~BedRenderer() /*override*/;
 
     virtual void
     render(::BaseActorRenderContext& renderContext, ::BlockActorRenderData& blockEntityRenderData) /*override*/;
@@ -40,18 +36,52 @@ public:
 public:
     // member functions
     // NOLINTBEGIN
+#if defined(LL_PLAT_C)
     MCNAPI explicit BedRenderer(::std::shared_ptr<::ActorResourceDefinition> definition);
+#endif
+    // NOLINTEND
+
+public:
+    // special member functions without symbols
+    // NOLINTBEGIN
+#if defined(LL_PLAT_A)
+    explicit BedRenderer(::std::shared_ptr<::ActorResourceDefinition> const definition);
+#endif
+    // NOLINTEND
+
+public:
+    // prevent constructor by default
+    // NOLINTBEGIN
+    BedRenderer();
     // NOLINTEND
 
 public:
     // constructor thunks
     // NOLINTBEGIN
-    MCNAPI void* $ctor(::std::shared_ptr<::ActorResourceDefinition> definition);
+#if defined(LL_PLAT_C)
+    MCNAPI void* $constructor(::std::shared_ptr<::ActorResourceDefinition> definition);
+#endif
+    // NOLINTEND
+
+public:
+    // destructor thunk
+    // NOLINTBEGIN
+#if defined(LL_PLAT_A)
+    MCNAPI void $destructor();
+#endif
     // NOLINTEND
 
 public:
     // virtual function thunks
     // NOLINTBEGIN
     MCNAPI void $render(::BaseActorRenderContext& renderContext, ::BlockActorRenderData& blockEntityRenderData);
+    // NOLINTEND
+
+public:
+    // vftables
+    // NOLINTBEGIN
+#if defined(LL_PLAT_A)
+    MCNAPI static void** $vftable();
+#endif
     // NOLINTEND
 };

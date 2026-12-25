@@ -14,6 +14,14 @@ namespace SharedTypes::v1_26_40 {
 
 struct MeleeAttackBaseGoalDefinition : public ::SharedTypes::v1_21_120::MeleeAttackBaseGoalDefinition {
 public:
+    // special member functions without symbols
+    // NOLINTBEGIN
+#if defined(LL_PLAT_A)
+    MeleeAttackBaseGoalDefinition();
+#endif
+    // NOLINTEND
+
+public:
     // static functions
     // NOLINTBEGIN
     MCNAPI static void bindType(::cereal::ReflectionCtx& ctx);

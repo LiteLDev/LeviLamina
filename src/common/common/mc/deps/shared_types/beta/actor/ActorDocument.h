@@ -9,6 +9,9 @@
 // auto generated forward declare list
 // clang-format off
 class SemVersionConstant;
+#if defined(LL_PLAT_A)
+namespace cereal { struct ReflectionCtx; }
+#endif
 // clang-format on
 
 namespace SharedTypes::Beta {
@@ -17,21 +20,32 @@ struct ActorDocument : public ::SharedTypes::v1_26_60::ActorDocument {
 public:
     // member variables
     // NOLINTBEGIN
-    ::ll::TypedStorage<8, 48, ::SharedTypes::Beta::ActorDefinitions> mDefinitions;
-    ::ll::TypedStorage<8, 64, ::std::unordered_map<::std::string, ::SharedTypes::Beta::ActorDefinitions>>
-        mDefinitionGroups;
+    ::SharedTypes::Beta::ActorDefinitions                                      mDefinitions;
+    ::std::unordered_map<::std::string, ::SharedTypes::Beta::ActorDefinitions> mDefinitionGroups;
     // NOLINTEND
 
 public:
     // member functions
     // NOLINTBEGIN
+#if !defined(LL_PLAT_A)
     MCNAPI ActorDocument();
 
     MCNAPI ActorDocument(::SharedTypes::Beta::ActorDocument const&);
-
-    MCNAPI ::SharedTypes::Beta::ActorDocument& operator=(::SharedTypes::Beta::ActorDocument const&);
+#endif
 
     MCNAPI ~ActorDocument();
+
+#if !defined(LL_PLAT_A)
+    MCNAPI ::SharedTypes::Beta::ActorDocument& operator=(::SharedTypes::Beta::ActorDocument const&);
+#endif
+    // NOLINTEND
+
+public:
+    // static functions
+    // NOLINTBEGIN
+#if defined(LL_PLAT_A)
+    MCNAPI static void bindType(::cereal::ReflectionCtx& ctx, ::std::set<::std::string> const& activeExperiments);
+#endif
     // NOLINTEND
 
 public:
@@ -43,15 +57,17 @@ public:
 public:
     // constructor thunks
     // NOLINTBEGIN
-    MCNAPI void* $ctor();
+#if !defined(LL_PLAT_A)
+    MCNAPI void* $constructor();
 
-    MCNAPI void* $ctor(::SharedTypes::Beta::ActorDocument const&);
+    MCNAPI void* $constructor(::SharedTypes::Beta::ActorDocument const&);
+#endif
     // NOLINTEND
 
 public:
     // destructor thunk
     // NOLINTBEGIN
-    MCNAPI void $dtor();
+    MCNAPI void $destructor();
     // NOLINTEND
 };
 

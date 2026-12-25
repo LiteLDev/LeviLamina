@@ -19,32 +19,39 @@ class WorldSettings {
 public:
     // member variables
     // NOLINTBEGIN
-    ::ll::TypedStorage<8, 1712, ::LevelDataWrapper>            mLevelDataWrapper;
-    ::ll::TypedStorage<8, 16, ::Bedrock::PubSub::Subscription> mLevelChangedSubscription;
-    ::ll::TypedStorage<
-        8,
-        48,
-        ::Bedrock::PubSub::Publisher<void(::LevelDataWrapper&), ::Bedrock::PubSub::ThreadModel::SingleThreaded, 0>>
+    ::LevelDataWrapper              mLevelDataWrapper;
+    ::Bedrock::PubSub::Subscription mLevelChangedSubscription;
+    ::Bedrock::PubSub::Publisher<void(::LevelDataWrapper&), ::Bedrock::PubSub::ThreadModel::SingleThreaded, 0>
         mLevelChangedPublisher;
     // NOLINTEND
-
-public:
-    // prevent constructor by default
-    WorldSettings();
 
 public:
     // member functions
     // NOLINTBEGIN
     MCNAPI explicit WorldSettings(::Minecraft& serverData);
 
+    MCNAPI ~WorldSettings();
+
     MCNAPI ::Bedrock::PubSub::Subscription
     registerLevelChangedListener(::std::function<void(::LevelDataWrapper&)> callback);
     // NOLINTEND
 
 public:
+    // prevent constructor by default
+    // NOLINTBEGIN
+    WorldSettings();
+    // NOLINTEND
+
+public:
     // constructor thunks
     // NOLINTBEGIN
-    MCNAPI void* $ctor(::Minecraft& serverData);
+    MCNAPI void* $constructor(::Minecraft& serverData);
+    // NOLINTEND
+
+public:
+    // destructor thunk
+    // NOLINTBEGIN
+    MCNAPI void $destructor();
     // NOLINTEND
 };
 

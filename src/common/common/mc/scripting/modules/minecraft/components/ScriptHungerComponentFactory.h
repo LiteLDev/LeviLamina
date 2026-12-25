@@ -3,7 +3,6 @@
 #include "mc/_HeaderOutputPredefine.h"
 
 // auto generated inclusion list
-#include "mc/deps/script_core/lifetime_registry/scripting/StrongTypedObjectHandle.h"
 #include "mc/scripting/modules/minecraft/components/GenericScriptActorComponentFactory.h"
 
 // auto generated forward declare list
@@ -12,6 +11,7 @@ class WeakEntityRef;
 namespace ScriptModuleMinecraft { class ScriptActorComponent; }
 namespace ScriptModuleMinecraft { class ScriptHungerComponent; }
 namespace Scripting { class WeakLifetimeScope; }
+namespace Scripting { template <typename T0> class StrongTypedObjectHandle; }
 // clang-format on
 
 namespace ScriptModuleMinecraft {
@@ -21,7 +21,7 @@ class ScriptHungerComponentFactory
 public:
     // virtual functions
     // NOLINTBEGIN
-    virtual ~ScriptHungerComponentFactory() /*override*/ = default;
+    virtual ~ScriptHungerComponentFactory() /*override*/;
 
     virtual ::Scripting::StrongTypedObjectHandle<::ScriptModuleMinecraft::ScriptActorComponent> createComponent(
         ::WeakEntityRef                       entity,
@@ -39,8 +39,14 @@ public:
     $createComponent(::WeakEntityRef entity, ::Scripting::WeakLifetimeScope const& scope, ::std::string const& id);
 
     MCNAPI bool $hasComponent(::WeakEntityRef entity) const;
+    // NOLINTEND
 
-
+public:
+    // vftables
+    // NOLINTBEGIN
+#if defined(LL_PLAT_A)
+    MCNAPI static void** $vftable();
+#endif
     // NOLINTEND
 };
 

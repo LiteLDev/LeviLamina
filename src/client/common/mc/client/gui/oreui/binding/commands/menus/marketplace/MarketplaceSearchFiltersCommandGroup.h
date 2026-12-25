@@ -20,19 +20,20 @@ class MarketplaceSearchFiltersCommandGroup
 public:
     // member variables
     // NOLINTBEGIN
-    ::ll::TypedStorage<8, 24, ::Bedrock::NotNullNonOwnerPtr<::MarketplaceSearchState>> mSearchState;
-    ::ll::TypedStorage<8, 168, ::OreUI::Detail::CallableImpl<void, int>>               mSetSort;
-    ::ll::TypedStorage<8, 168, ::OreUI::Detail::CallableImpl<void, ::std::string, ::std::string, bool>>
-                                                                                   mSetFilterToggle;
-    ::ll::TypedStorage<8, 168, ::OreUI::Detail::CallableImpl<void, ::std::string>> mClearFilterCollection;
-    ::ll::TypedStorage<8, 168, ::OreUI::Detail::CallableImpl<void>>                mClearFilters;
-    ::ll::TypedStorage<8, 168, ::OreUI::Detail::CallableImpl<void>>                mApplyFilters;
-    ::ll::TypedStorage<8, 168, ::OreUI::Detail::CallableImpl<void, int>>           mSetExpandedDropdown;
+    ::Bedrock::NotNullNonOwnerPtr<::MarketplaceSearchState>                 mSearchState;
+    ::OreUI::Detail::CallableImpl<void, int>                                mSetSort;
+    ::OreUI::Detail::CallableImpl<void, ::std::string, ::std::string, bool> mSetFilterToggle;
+    ::OreUI::Detail::CallableImpl<void, ::std::string>                      mClearFilterCollection;
+    ::OreUI::Detail::CallableImpl<void>                                     mClearFilters;
+    ::OreUI::Detail::CallableImpl<void>                                     mApplyFilters;
+    ::OreUI::Detail::CallableImpl<void, int>                                mSetExpandedDropdown;
     // NOLINTEND
 
 public:
-    // prevent constructor by default
-    MarketplaceSearchFiltersCommandGroup();
+    // virtual functions
+    // NOLINTBEGIN
+    virtual ~MarketplaceSearchFiltersCommandGroup() /*override*/ = default;
+    // NOLINTEND
 
 public:
     // member functions
@@ -41,15 +42,37 @@ public:
     // NOLINTEND
 
 public:
+    // prevent constructor by default
+    // NOLINTBEGIN
+    MarketplaceSearchFiltersCommandGroup();
+    // NOLINTEND
+
+public:
     // static variables
     // NOLINTBEGIN
-    MCNAPI static ::std::add_lvalue_reference_t<char const[]> NAME();
+    MCNAPI static ::std::add_lvalue_reference_t<char const[49]> NAME();
     // NOLINTEND
 
 public:
     // constructor thunks
     // NOLINTBEGIN
-    MCNAPI void* $ctor(::OreUI::GameDependencies const& game);
+    MCNAPI void* $constructor(::OreUI::GameDependencies const& game);
+    // NOLINTEND
+
+public:
+    // destructor thunk
+    // NOLINTBEGIN
+#if defined(LL_PLAT_A)
+    MCNAPI void $destructor();
+#endif
+    // NOLINTEND
+
+public:
+    // vftables
+    // NOLINTBEGIN
+#if defined(LL_PLAT_A)
+    MCNAPI static void** $vftable();
+#endif
     // NOLINTEND
 };
 

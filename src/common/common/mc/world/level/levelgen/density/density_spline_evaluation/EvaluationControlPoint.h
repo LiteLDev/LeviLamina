@@ -8,9 +8,9 @@ struct EvaluationControlPoint {
 public:
     // member variables
     // NOLINTBEGIN
-    ::ll::TypedStorage<4, 4, float>                         mInput;
-    ::ll::TypedStorage<4, 8, ::std::variant<float, ushort>> mValue;
-    ::ll::TypedStorage<4, 4, float>                         mDerivative;
+    float                         mInput;
+    ::std::variant<float, ushort> mValue;
+    float                         mDerivative;
     // NOLINTEND
 };
 

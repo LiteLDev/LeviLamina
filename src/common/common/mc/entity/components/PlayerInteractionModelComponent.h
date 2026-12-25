@@ -9,7 +9,7 @@ struct PlayerInteractionModelComponent {
 public:
     // member variables
     // NOLINTBEGIN
-    ::ll::TypedStorage<4, 4, ::NewInteractionModel> mModel;
-    ::ll::TypedStorage<1, 1, bool>                  mShouldApplyBlockBreakingDelay;
+    ::NewInteractionModel mModel;
+    bool                  mShouldApplyBlockBreakingDelay;
     // NOLINTEND
 };

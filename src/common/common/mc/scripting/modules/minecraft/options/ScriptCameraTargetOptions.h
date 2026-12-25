@@ -18,8 +18,16 @@ struct ScriptCameraTargetOptions {
 public:
     // member variables
     // NOLINTBEGIN
-    ::ll::TypedStorage<4, 16, ::std::optional<::Vec3>> mOffsetFromTargetCenter;
-    ::ll::TypedStorage<8, 32, ::Scripting::StrongTypedObjectHandle<::ScriptModuleMinecraft::ScriptActor>> mTargetEntity;
+    ::std::optional<::Vec3>                                                    mOffsetFromTargetCenter;
+    ::Scripting::StrongTypedObjectHandle<::ScriptModuleMinecraft::ScriptActor> mTargetEntity;
+    // NOLINTEND
+
+public:
+    // member functions
+    // NOLINTBEGIN
+#if defined(LL_PLAT_A)
+    MCNAPI bool operator==(::ScriptModuleMinecraft::ScriptCameraTargetOptions const& other) const;
+#endif
     // NOLINTEND
 
 public:

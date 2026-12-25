@@ -18,17 +18,13 @@ class BeaconScreenController : public ::ContainerScreenController {
 public:
     // member variables
     // NOLINTBEGIN
-    ::ll::TypedStorage<8, 16, ::std::shared_ptr<::BeaconContainerManagerController>> mBeaconContainerManagerController;
+    ::std::shared_ptr<::BeaconContainerManagerController> mBeaconContainerManagerController;
     // NOLINTEND
-
-public:
-    // prevent constructor by default
-    BeaconScreenController();
 
 public:
     // virtual functions
     // NOLINTBEGIN
-    virtual ~BeaconScreenController() /*override*/ = default;
+    virtual ~BeaconScreenController() /*override*/;
 
     virtual bool _isStillValid() const /*override*/;
 
@@ -40,23 +36,59 @@ public:
 public:
     // member functions
     // NOLINTBEGIN
+#if defined(LL_PLAT_C)
     MCNAPI BeaconScreenController(
         ::std::shared_ptr<::ClientInstanceScreenModel> ptrModel,
         ::Player&                                      player,
         ::BlockPos const&                              pos,
         ::ActorUniqueID                                uniqueId
     );
+#endif
+
+#if defined(LL_PLAT_A)
+    MCNAPI BeaconScreenController(
+        ::std::shared_ptr<::ClientInstanceScreenModel> ptrModel,
+        ::Player&                                      player,
+        ::BlockPos const&                              pos,
+        ::ActorUniqueID const                          uniqueId
+    );
+#endif
+    // NOLINTEND
+
+public:
+    // prevent constructor by default
+    // NOLINTBEGIN
+    BeaconScreenController();
     // NOLINTEND
 
 public:
     // constructor thunks
     // NOLINTBEGIN
-    MCNAPI void* $ctor(
+#if defined(LL_PLAT_C)
+    MCNAPI void* $constructor(
         ::std::shared_ptr<::ClientInstanceScreenModel> ptrModel,
         ::Player&                                      player,
         ::BlockPos const&                              pos,
         ::ActorUniqueID                                uniqueId
     );
+#endif
+
+#if defined(LL_PLAT_A)
+    MCNAPI void* $constructor(
+        ::std::shared_ptr<::ClientInstanceScreenModel> ptrModel,
+        ::Player&                                      player,
+        ::BlockPos const&                              pos,
+        ::ActorUniqueID const                          uniqueId
+    );
+#endif
+    // NOLINTEND
+
+public:
+    // destructor thunk
+    // NOLINTBEGIN
+#if defined(LL_PLAT_A)
+    MCNAPI void $destructor();
+#endif
     // NOLINTEND
 
 public:
@@ -67,5 +99,15 @@ public:
     MCNAPI void $_registerCoalesceOrder();
 
     MCNAPI void $_registerAutoPlaceOrder();
+    // NOLINTEND
+
+public:
+    // vftables
+    // NOLINTBEGIN
+#if defined(LL_PLAT_A)
+    MCNAPI static void** $vftable();
+
+    MCNAPI static void** $vftableForEnableNonOwnerReferences();
+#endif
     // NOLINTEND
 };

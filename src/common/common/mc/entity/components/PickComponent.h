@@ -6,6 +6,6 @@ struct PickComponent {
 public:
     // member variables
     // NOLINTBEGIN
-    ::ll::TypedStorage<4, 4, float> mRayPickRadius;
+    float mRayPickRadius;
     // NOLINTEND
 };

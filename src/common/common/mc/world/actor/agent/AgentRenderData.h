@@ -6,7 +6,13 @@ struct AgentRenderData {
 public:
     // member variables
     // NOLINTBEGIN
-    ::ll::TypedStorage<4, 4, float> mEaseIn;
-    ::ll::TypedStorage<8, 8, int64> mOldTime;
+    float mEaseIn;
+    int64 mOldTime;
+    // NOLINTEND
+
+public:
+    // special member functions without symbols
+    // NOLINTBEGIN
+    AgentRenderData() = default;
     // NOLINTEND
 };

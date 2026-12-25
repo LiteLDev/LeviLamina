@@ -15,9 +15,45 @@ class JigsawBlockInfo {
 public:
     // member variables
     // NOLINTBEGIN
-    ::ll::TypedStorage<4, 12, ::BlockPos>          mPos;
-    ::ll::TypedStorage<8, 8, ::Block const*>       mBlock;
-    ::ll::TypedStorage<8, 8, ::Block const*>       mFinalBlock;
-    ::ll::TypedStorage<8, 144, ::JigsawEditorData> mEditorData;
+    ::BlockPos         mPos;
+    ::Block const*     mBlock;
+    ::Block const*     mFinalBlock;
+    ::JigsawEditorData mEditorData;
+    // NOLINTEND
+
+public:
+    // member functions
+    // NOLINTBEGIN
+#if defined(LL_PLAT_A)
+    MCNAPI ~JigsawBlockInfo();
+#endif
+    // NOLINTEND
+
+public:
+    // special member functions without symbols
+    // NOLINTBEGIN
+    JigsawBlockInfo(::BlockPos const&, ::Block const*, ::Block const*, ::JigsawEditorData);
+
+    JigsawBlockInfo(::JigsawBlockInfo const&) = default;
+
+    JigsawBlockInfo(::JigsawBlockInfo&&) = default;
+
+    ::JigsawBlockInfo& operator=(::JigsawBlockInfo const&) = default;
+
+    ::JigsawBlockInfo& operator=(::JigsawBlockInfo&&) = default;
+    // NOLINTEND
+
+public:
+    // prevent constructor by default
+    // NOLINTBEGIN
+    JigsawBlockInfo();
+    // NOLINTEND
+
+public:
+    // destructor thunk
+    // NOLINTBEGIN
+#if defined(LL_PLAT_A)
+    MCNAPI void $destructor();
+#endif
     // NOLINTEND
 };

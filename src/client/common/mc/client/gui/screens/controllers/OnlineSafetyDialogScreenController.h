@@ -15,19 +15,13 @@ class OnlineSafetyDialogScreenController : public ::SafetyDialogScreenController
 public:
     // member variables
     // NOLINTBEGIN
-    ::ll::TypedStorage<8, 8, ::OnlineSafetyProgressHandler&> mOnlineSafetyProgressHandler;
+    ::OnlineSafetyProgressHandler& mOnlineSafetyProgressHandler;
     // NOLINTEND
-
-public:
-    // prevent constructor by default
-    OnlineSafetyDialogScreenController& operator=(OnlineSafetyDialogScreenController const&);
-    OnlineSafetyDialogScreenController(OnlineSafetyDialogScreenController const&);
-    OnlineSafetyDialogScreenController();
 
 public:
     // virtual functions
     // NOLINTBEGIN
-    virtual ~OnlineSafetyDialogScreenController() /*override*/ = default;
+    virtual ~OnlineSafetyDialogScreenController() /*override*/;
 
     virtual void onOpen() /*override*/;
 
@@ -44,9 +38,25 @@ public:
     // NOLINTEND
 
 public:
+    // prevent constructor by default
+    // NOLINTBEGIN
+    OnlineSafetyDialogScreenController& operator=(OnlineSafetyDialogScreenController const&);
+    OnlineSafetyDialogScreenController();
+    OnlineSafetyDialogScreenController(OnlineSafetyDialogScreenController const&);
+    // NOLINTEND
+
+public:
     // constructor thunks
     // NOLINTBEGIN
-    MCNAPI void* $ctor(::std::shared_ptr<::MinecraftScreenModel> model, ::OnlineSafetyProgressHandler& handler);
+    MCNAPI void* $constructor(::std::shared_ptr<::MinecraftScreenModel> model, ::OnlineSafetyProgressHandler& handler);
+    // NOLINTEND
+
+public:
+    // destructor thunk
+    // NOLINTBEGIN
+#if defined(LL_PLAT_A)
+    MCNAPI void $destructor();
+#endif
     // NOLINTEND
 
 public:
@@ -62,6 +72,12 @@ public:
     // NOLINTBEGIN
     MCNAPI static void** $vftableForEnableNonOwnerReferences();
 
+#if defined(LL_PLAT_C)
     MCNAPI static void** $vftableForScreenController();
+#endif
+
+#if defined(LL_PLAT_A)
+    MCNAPI static void** $vftable();
+#endif
     // NOLINTEND
 };

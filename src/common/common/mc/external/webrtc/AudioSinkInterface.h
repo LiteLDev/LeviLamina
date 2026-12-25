@@ -16,38 +16,65 @@ public:
     public:
         // member variables
         // NOLINTBEGIN
-        ::ll::UntypedStorage<8, 8> mUnkae8bc6;
+#if !defined(LL_PLAT_A)
+        ::ll::UntypedStorage<8, 8> mUnkc95b54;
         ::ll::UntypedStorage<8, 8> mUnk602eb6;
-        ::ll::UntypedStorage<4, 4> mUnk862087;
+        ::ll::UntypedStorage<4, 4> mUnk268638;
         ::ll::UntypedStorage<8, 8> mUnk46c8af;
-        ::ll::UntypedStorage<4, 4> mUnkea96b4;
+        ::ll::UntypedStorage<4, 4> mUnke8aba5;
+#endif
+        // NOLINTEND
+
+    public:
+        // special member functions without symbols
+        // NOLINTBEGIN
+#if !defined(LL_PLAT_A)
+        Data(short const*, uint64, int, uint64, uint);
+#endif
         // NOLINTEND
 
     public:
         // prevent constructor by default
+        // NOLINTBEGIN
+#if !defined(LL_PLAT_A)
         Data& operator=(Data const&);
-        Data(Data const&);
         Data();
+#endif
+
+#if defined(LL_PLAT_A)
+        Data();
+#endif
+        // NOLINTEND
     };
 
 public:
     // virtual functions
     // NOLINTBEGIN
+#if !defined(LL_PLAT_A)
     virtual ~AudioSinkInterface();
+#endif
 
-    virtual void OnData(::webrtc::AudioSinkInterface::Data const& audio) = 0;
+#if defined(LL_PLAT_A)
+    virtual ~AudioSinkInterface() = default;
+#endif
+
+    virtual void OnData(::webrtc::AudioSinkInterface::Data const&) = 0;
     // NOLINTEND
 
 public:
     // destructor thunk
     // NOLINTBEGIN
-    MCNAPI void $dtor();
+#if !defined(LL_PLAT_A)
+    MCNAPI void $destructor();
+#endif
     // NOLINTEND
 
 public:
     // vftables
     // NOLINTBEGIN
+#if !defined(LL_PLAT_A)
     MCNAPI static void** $vftable();
+#endif
     // NOLINTEND
 };
 

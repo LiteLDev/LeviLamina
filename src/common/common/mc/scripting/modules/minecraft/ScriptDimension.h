@@ -5,9 +5,6 @@
 // auto generated inclusion list
 #include "mc/deps/script_core/lifetime_registry/scripting/StrongTypedObjectHandle.h"
 #include "mc/deps/script_core/lifetime_registry/scripting/WeakLifetimeScope.h"
-#include "mc/deps/script_core/runtime/scripting/Result.h"
-#include "mc/deps/script_core/runtime/scripting/Result_deprecated.h"
-#include "mc/deps/script_core/script_engine/scripting/Promise.h"
 #include "mc/world/level/dimension/DimensionType.h"
 
 // auto generated forward declare list
@@ -45,6 +42,9 @@ namespace Scripting { struct EnumBinding; }
 namespace Scripting { struct Error; }
 namespace Scripting { struct InvalidArgumentError; }
 namespace Scripting { struct PropertyOutOfBoundsError; }
+namespace Scripting { template <typename T0, typename... T1> class Promise; }
+namespace Scripting { template <typename T0, typename... T1> class Result; }
+namespace Scripting { template <typename T0> class Result_deprecated; }
 // clang-format on
 
 namespace ScriptModuleMinecraft {
@@ -57,14 +57,6 @@ public:
     // clang-format on
 
     // ScriptDimension inner types define
-    struct Key {
-    public:
-        // member variables
-        // NOLINTBEGIN
-        ::ll::TypedStorage<4, 4, ::DimensionType> mId;
-        // NOLINTEND
-    };
-
     using GetBlocksResult = ::Scripting::Result<
         ::Scripting::StrongTypedObjectHandle<::ScriptModuleMinecraft::ScriptListBlockVolume>,
         ::ScriptModuleMinecraft::ScriptUnloadedChunksError,
@@ -86,33 +78,35 @@ public:
         ::Scripting::InvalidArgumentError,
         ::ScriptModuleMinecraft::ScriptActorSpawnError>;
 
+    struct Key {
+    public:
+        // member variables
+        // NOLINTBEGIN
+        ::DimensionType mId;
+        // NOLINTEND
+    };
+
 public:
     // member variables
     // NOLINTBEGIN
-    ::ll::TypedStorage<8, 16, ::Scripting::WeakLifetimeScope> mScope;
-    ::ll::TypedStorage<
-        8,
-        40,
-        ::std::optional<::Scripting::StrongTypedObjectHandle<::ScriptModuleMinecraft::Poi::ScriptManager>>>
-                                                            mPoiManager;
-    ::ll::TypedStorage<8, 8, ::gsl::not_null<::Dimension*>> mDimension;
+    ::Scripting::WeakLifetimeScope                                                                     mScope;
+    ::std::optional<::Scripting::StrongTypedObjectHandle<::ScriptModuleMinecraft::Poi::ScriptManager>> mPoiManager;
+    ::gsl::not_null<::Dimension*>                                                                      mDimension;
     // NOLINTEND
-
-public:
-    // prevent constructor by default
-    ScriptDimension& operator=(ScriptDimension const&);
-    ScriptDimension(ScriptDimension const&);
-    ScriptDimension();
 
 public:
     // virtual functions
     // NOLINTBEGIN
-    virtual ~ScriptDimension() = default;
+    virtual ~ScriptDimension();
     // NOLINTEND
 
 public:
     // member functions
     // NOLINTBEGIN
+#if defined(LL_PLAT_A)
+    MCNAPI ScriptDimension(::ScriptModuleMinecraft::ScriptDimension const& rhs);
+#endif
+
     MCNAPI ::nonstd::expected<
         ::std::vector<::Vec3>,
         ::std::variant<::ScriptModuleMinecraft::ScriptUnloadedChunksError, ::Scripting::Error>>
@@ -157,6 +151,12 @@ public:
         ::Vec3 const&                                                              pos,
         ::std::optional<::ScriptModuleMinecraft::ScriptBlockRaycastOptions> const& options
     ) const;
+
+#if defined(LL_PLAT_A)
+    MCNAPI ::Dimension& getDimension() const;
+
+    MCNAPI ::DimensionType getDimensionId() const;
+#endif
 
     MCNAPI ::std::vector<::Scripting::StrongTypedObjectHandle<::ScriptModuleMinecraft::ScriptActor>>
     getEntitiesAtBlockLocation_V010(::BlockPos const& pos) const;
@@ -204,14 +204,54 @@ public:
     // NOLINTEND
 
 public:
+    // special member functions without symbols
+    // NOLINTBEGIN
+    ScriptDimension(::Dimension&, ::Scripting::WeakLifetimeScope const&);
+
+#if !defined(LL_PLAT_A)
+    ScriptDimension(::ScriptModuleMinecraft::ScriptDimension const& rhs) = default;
+#endif
+
+    ScriptDimension(::ScriptModuleMinecraft::ScriptDimension&&) = default;
+    // NOLINTEND
+
+public:
+    // prevent constructor by default
+    // NOLINTBEGIN
+    ScriptDimension& operator=(ScriptDimension const&);
+    ScriptDimension();
+    // NOLINTEND
+
+public:
     // static functions
     // NOLINTBEGIN
     MCNAPI static ::Scripting::ClassBinding bind();
 
     MCNAPI static ::Scripting::EnumBinding bindScriptWeatherType();
 
+#if defined(LL_PLAT_A)
+    MCNAPI static ::Scripting::StrongTypedObjectHandle<::ScriptModuleMinecraft::ScriptDimension>
+    getOrCreateHandle(::Dimension& dimension, ::Scripting::WeakLifetimeScope const& scope);
+#endif
+
     MCNAPI static ::Scripting::StrongTypedObjectHandle<::ScriptModuleMinecraft::ScriptDimension>
     getOrCreateHandle(::DimensionType id, ::Level& level, ::Scripting::WeakLifetimeScope const& scope);
+    // NOLINTEND
+
+public:
+    // constructor thunks
+    // NOLINTBEGIN
+#if defined(LL_PLAT_A)
+    MCNAPI void* $constructor(::ScriptModuleMinecraft::ScriptDimension const& rhs);
+#endif
+    // NOLINTEND
+
+public:
+    // destructor thunk
+    // NOLINTBEGIN
+#if defined(LL_PLAT_A)
+    MCNAPI void $destructor();
+#endif
     // NOLINTEND
 
 public:

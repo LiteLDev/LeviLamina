@@ -17,21 +17,18 @@ class IceEventLog {
 public:
     // member variables
     // NOLINTBEGIN
-    ::ll::UntypedStorage<8, 8>  mUnkf90fb9;
-    ::ll::UntypedStorage<8, 64> mUnkc90218;
+    ::ll::UntypedStorage<8, 8>                     mUnk4f06ce;
+    ::ll::UntypedStorage<8, LL_PLATVAL_CA(64, 40)> mUnk9f917e;
     // NOLINTEND
-
-public:
-    // prevent constructor by default
-    IceEventLog& operator=(IceEventLog const&);
-    IceEventLog(IceEventLog const&);
 
 public:
     // member functions
     // NOLINTBEGIN
-    MCNAPI void DumpCandidatePairDescriptionToMemoryAsConfigEvents() const;
-
     MCNAPI IceEventLog();
+
+    MCNAPI ~IceEventLog();
+
+    MCNAPI void DumpCandidatePairDescriptionToMemoryAsConfigEvents() const;
 
     MCNAPI void LogCandidatePairConfig(
         ::webrtc::IceCandidatePairConfigType         type,
@@ -41,20 +38,25 @@ public:
 
     MCNAPI void
     LogCandidatePairEvent(::webrtc::IceCandidatePairEventType type, uint candidate_pair_id, uint transaction_id);
+    // NOLINTEND
 
-    MCNAPI ~IceEventLog();
+public:
+    // prevent constructor by default
+    // NOLINTBEGIN
+    IceEventLog& operator=(IceEventLog const&);
+    IceEventLog(IceEventLog const&);
     // NOLINTEND
 
 public:
     // constructor thunks
     // NOLINTBEGIN
-    MCNAPI void* $ctor();
+    MCNAPI void* $constructor();
     // NOLINTEND
 
 public:
     // destructor thunk
     // NOLINTBEGIN
-    MCNAPI void $dtor();
+    MCNAPI void $destructor();
     // NOLINTEND
 };
 

@@ -2,4 +2,7 @@
 
 #include "mc/_HeaderOutputPredefine.h"
 
-class RenderChunkCascadedShadowsSorter {};
+// auto generated inclusion list
+#include "mc/client/renderer/chunks/RenderChunkSorter.h"
+
+class RenderChunkCascadedShadowsSorter : public ::RenderChunkSorter {};

@@ -4,6 +4,8 @@
 
 // auto generated inclusion list
 #include "mc/client/gui/oreui/binding/FacetBase_DEPRECATED.h"
+#include "mc/client/gui/oreui/interface/IFacet.h"
+#include "mc/deps/core/utility/EnableNonOwnerReferences.h"
 
 // auto generated forward declare list
 // clang-format off
@@ -16,17 +18,15 @@ class RealmsListActionsFacet : public ::OreUI::FacetBase_DEPRECATED<::OreUI::Rea
 public:
     // member variables
     // NOLINTBEGIN
-    ::ll::TypedStorage<8, 16, ::std::shared_ptr<::Realms::RealmsList>> mRealmsList;
+    ::std::shared_ptr<::Realms::RealmsList> mRealmsList;
     // NOLINTEND
-
-public:
-    // prevent constructor by default
-    RealmsListActionsFacet();
 
 public:
     // virtual functions
     // NOLINTBEGIN
     virtual bool update() /*override*/;
+
+    virtual ~RealmsListActionsFacet() /*override*/ = default;
     // NOLINTEND
 
 public:
@@ -40,15 +40,29 @@ public:
     // NOLINTEND
 
 public:
+    // prevent constructor by default
+    // NOLINTBEGIN
+    RealmsListActionsFacet();
+    // NOLINTEND
+
+public:
     // static variables
     // NOLINTBEGIN
-    MCNAPI static ::std::add_lvalue_reference_t<char const[]> NAME();
+    MCNAPI static ::std::add_lvalue_reference_t<char const[31]> NAME();
     // NOLINTEND
 
 public:
     // constructor thunks
     // NOLINTBEGIN
-    MCNAPI void* $ctor(::std::shared_ptr<::Realms::RealmsList> realmsList);
+    MCNAPI void* $constructor(::std::shared_ptr<::Realms::RealmsList> realmsList);
+    // NOLINTEND
+
+public:
+    // destructor thunk
+    // NOLINTBEGIN
+#if defined(LL_PLAT_A)
+    MCNAPI void $destructor();
+#endif
     // NOLINTEND
 
 public:

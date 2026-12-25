@@ -6,17 +6,20 @@ struct JSONStringifyContext {
 public:
     // member variables
     // NOLINTBEGIN
-    ::ll::UntypedStorage<8, 16> mUnkd37147;
-    ::ll::UntypedStorage<8, 16> mUnk24d2cd;
-    ::ll::UntypedStorage<8, 16> mUnk8fb0bc;
-    ::ll::UntypedStorage<8, 16> mUnk8b8125;
-    ::ll::UntypedStorage<8, 16> mUnk580fb5;
-    ::ll::UntypedStorage<8, 8>  mUnk4aead9;
+    ::ll::UntypedStorage<8, 16> mUnk478a7f;
+    ::ll::UntypedStorage<8, 16> mUnk675e27;
+    ::ll::UntypedStorage<8, 16> mUnkf45668;
+    ::ll::UntypedStorage<8, 16> mUnkce60d0;
+    ::ll::UntypedStorage<8, 16> mUnk6a8ad5;
+    ::ll::UntypedStorage<8, 8>  mUnkea8262;
     // NOLINTEND
 
 public:
     // prevent constructor by default
+    // NOLINTBEGIN
+#if !defined(LL_PLAT_A)
     JSONStringifyContext& operator=(JSONStringifyContext const&);
-    JSONStringifyContext(JSONStringifyContext const&);
     JSONStringifyContext();
+#endif
+    // NOLINTEND
 };

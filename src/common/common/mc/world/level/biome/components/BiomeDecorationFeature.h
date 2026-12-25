@@ -6,6 +6,7 @@
 #include "mc/deps/core/string/HashedString.h"
 #include "mc/deps/game_refs/WeakRef.h"
 #include "mc/world/level/ScatterParams.h"
+#include "mc/world/level/levelgen/feature/gamerefs_feature/GameRefsFeature.h"
 
 // auto generated forward declare list
 // clang-format off
@@ -16,35 +17,42 @@ struct BiomeDecorationFeature {
 public:
     // member variables
     // NOLINTBEGIN
-    ::ll::TypedStorage<8, 216, ::ScatterParams>      mScatter;
-    ::ll::TypedStorage<8, 24, ::WeakRef<::IFeature>> mFeature;
-    ::ll::TypedStorage<8, 48, ::HashedString>        mIdentifier;
-    ::ll::TypedStorage<8, 32, ::std::string>         mPass;
-    ::ll::TypedStorage<1, 1, bool>                   mCanUseInternalFeature;
+    ::ScatterParams       mScatter;
+    ::WeakRef<::IFeature> mFeature;
+    ::HashedString        mIdentifier;
+    ::std::string         mPass;
+    bool                  mCanUseInternalFeature;
     // NOLINTEND
-
-public:
-    // prevent constructor by default
-    BiomeDecorationFeature& operator=(BiomeDecorationFeature const&);
-    BiomeDecorationFeature();
 
 public:
     // member functions
     // NOLINTBEGIN
+#if !defined(LL_PLAT_A)
     MCNAPI BiomeDecorationFeature(::BiomeDecorationFeature const&);
+#endif
 
     MCNAPI ~BiomeDecorationFeature();
     // NOLINTEND
 
 public:
+    // prevent constructor by default
+    // NOLINTBEGIN
+#if !defined(LL_PLAT_A)
+    BiomeDecorationFeature& operator=(BiomeDecorationFeature const&);
+#endif
+    // NOLINTEND
+
+public:
     // constructor thunks
     // NOLINTBEGIN
-    MCNAPI void* $ctor(::BiomeDecorationFeature const&);
+#if !defined(LL_PLAT_A)
+    MCNAPI void* $constructor(::BiomeDecorationFeature const&);
+#endif
     // NOLINTEND
 
 public:
     // destructor thunk
     // NOLINTBEGIN
-    MCNAPI void $dtor();
+    MCNAPI void $destructor();
     // NOLINTEND
 };

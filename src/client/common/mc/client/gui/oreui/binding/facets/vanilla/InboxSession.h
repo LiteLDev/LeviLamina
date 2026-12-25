@@ -27,37 +27,30 @@ class InboxSession : public ::std::enable_shared_from_this<::OreUI::InboxSession
 public:
     // member variables
     // NOLINTBEGIN
-    ::ll::TypedStorage<8, 8, ::IClientInstance&>                                          mClient;
-    ::ll::TypedStorage<8, 24, ::std::vector<::OreUI::InboxFacet::InboxMessageData>>       mPrevData;
-    ::ll::TypedStorage<8, 24, ::std::vector<::OreUI::InboxFacet::InboxMessageData>>       mData;
-    ::ll::TypedStorage<1, 5, ::OreUI::InboxFacet::InboxSettings>                          mSettings;
-    ::ll::TypedStorage<8, 16, ::std::weak_ptr<::RealmsAPI>>                               mRealmsApi;
-    ::ll::TypedStorage<8, 16, ::std::shared_ptr<::Realms::RealmsList>>                    mRealmsList;
-    ::ll::TypedStorage<8, 24, ::Bedrock::NotNullNonOwnerPtr<::OreUI::IResourceAllowList>> mResourceAllowList;
-    ::ll::TypedStorage<8, 24, ::Bedrock::NotNullNonOwnerPtr<::Realms::InvitesService>>    mInvitesService;
-    ::ll::TypedStorage<8, 24, ::Bedrock::NonOwnerPointer<::DateManager const>>            mDateManager;
-    ::ll::TypedStorage<8, 8, ::PlayerMessagingService&>                                   mPlayerMessagingService;
-    ::ll::TypedStorage<8, 24, ::Bedrock::NonOwnerPointer<::InboxSurface>>                 mInboxSurface;
-    ::ll::TypedStorage<8, 24, ::std::vector<::OreUI::InboxFacet::FacetInboxCategoryData>> mCategoryData;
-    ::ll::TypedStorage<8, 16, ::Bedrock::PubSub::Subscription>                            mAllInviteListSubscriber;
-    ::ll::TypedStorage<8, 16, ::Bedrock::PubSub::Subscription>                            mInboxUpdatedSubscription;
-    ::ll::TypedStorage<8, 16, ::Bedrock::PubSub::Subscription> mMessageImageLoadedSubscription;
-    ::ll::TypedStorage<8, 16, ::Bedrock::PubSub::Subscription> mCategoryImageLoadedSubscription;
-    ::ll::TypedStorage<1, 1, bool>                             mDirty;
-    ::ll::TypedStorage<1, 1, bool>                             mCategoryDataDirty;
-    ::ll::TypedStorage<1, 1, bool>                             mLoadedPlayerData;
-    ::ll::TypedStorage<1, 1, bool>                             mMessagingServiceFailed;
-    ::ll::TypedStorage<1, 1, bool>                             mRealmsSubscriber;
-    ::ll::TypedStorage<8, 16, ::std::multimap<::std::string, ::std::tuple<::std::string, ::Core::Path, ::Core::Path>>>
-                                                               mUpdatedImages;
-    ::ll::TypedStorage<8, 16, ::Bedrock::PubSub::Subscription> mInboxMessageChangeSubscriber;
+    ::IClientInstance&                                         mClient;
+    ::std::vector<::OreUI::InboxFacet::InboxMessageData>       mPrevData;
+    ::std::vector<::OreUI::InboxFacet::InboxMessageData>       mData;
+    ::OreUI::InboxFacet::InboxSettings                         mSettings;
+    ::std::weak_ptr<::RealmsAPI>                               mRealmsApi;
+    ::std::shared_ptr<::Realms::RealmsList>                    mRealmsList;
+    ::Bedrock::NotNullNonOwnerPtr<::OreUI::IResourceAllowList> mResourceAllowList;
+    ::Bedrock::NotNullNonOwnerPtr<::Realms::InvitesService>    mInvitesService;
+    ::Bedrock::NonOwnerPointer<::DateManager const>            mDateManager;
+    ::PlayerMessagingService&                                  mPlayerMessagingService;
+    ::Bedrock::NonOwnerPointer<::InboxSurface>                 mInboxSurface;
+    ::std::vector<::OreUI::InboxFacet::FacetInboxCategoryData> mCategoryData;
+    ::Bedrock::PubSub::Subscription                            mAllInviteListSubscriber;
+    ::Bedrock::PubSub::Subscription                            mInboxUpdatedSubscription;
+    ::Bedrock::PubSub::Subscription                            mMessageImageLoadedSubscription;
+    ::Bedrock::PubSub::Subscription                            mCategoryImageLoadedSubscription;
+    bool                                                       mDirty;
+    bool                                                       mCategoryDataDirty;
+    bool                                                       mLoadedPlayerData;
+    bool                                                       mMessagingServiceFailed;
+    bool                                                       mRealmsSubscriber;
+    ::std::multimap<::std::string, ::std::tuple<::std::string, ::Core::Path, ::Core::Path>> mUpdatedImages;
+    ::Bedrock::PubSub::Subscription mInboxMessageChangeSubscriber;
     // NOLINTEND
-
-public:
-    // prevent constructor by default
-    InboxSession& operator=(InboxSession const&);
-    InboxSession(InboxSession const&);
-    InboxSession();
 
 public:
     // member functions
@@ -68,6 +61,28 @@ public:
         ::OreUI::InboxFacet::InboxMessageData const& inMessage,
         ::Invites::Invite::InvitationStatus const&   status
     );
+    // NOLINTEND
+
+public:
+    // special member functions without symbols
+    // NOLINTBEGIN
+    InboxSession(
+        ::IClientInstance&,
+        ::std::weak_ptr<::RealmsAPI>,
+        ::std::shared_ptr<::Realms::RealmsList>,
+        ::PlayerMessagingService&,
+        ::Bedrock::NotNullNonOwnerPtr<::OreUI::IResourceAllowList>,
+        ::Bedrock::NotNullNonOwnerPtr<::Realms::InvitesService>
+    );
+
+    ~InboxSession() = default;
+    // NOLINTEND
+
+public:
+    // prevent constructor by default
+    // NOLINTBEGIN
+    InboxSession& operator=(InboxSession const&);
+    InboxSession();
     // NOLINTEND
 };
 

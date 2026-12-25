@@ -11,9 +11,9 @@
 // clang-format off
 class NetworkIdentifier;
 class PacketSender;
+namespace Json { class Value; }
 struct FileChunkInfo;
 struct FileInfo;
-namespace Json { class Value; }
 // clang-format on
 
 class ServerFileChunkUploader : public ::IFileChunkUploader,
@@ -21,24 +21,18 @@ class ServerFileChunkUploader : public ::IFileChunkUploader,
 public:
     // member variables
     // NOLINTBEGIN
-    ::ll::TypedStorage<8, 8, ::PacketSender&>            mPacketSender;
-    ::ll::TypedStorage<8, 8, ::NetworkIdentifier const&> mSource;
-    ::ll::TypedStorage<1, 1, bool>                       mInitialized;
-    ::ll::TypedStorage<8, 32, ::std::string>             mName;
-    ::ll::TypedStorage<8, 32, ::std::string>             mFileHash;
-    ::ll::TypedStorage<8, 96, ::FileChunkManager>        mChunkManager;
+    ::PacketSender&            mPacketSender;
+    ::NetworkIdentifier const& mSource;
+    bool                       mInitialized;
+    ::std::string              mName;
+    ::std::string              mFileHash;
+    ::FileChunkManager         mChunkManager;
     // NOLINTEND
-
-public:
-    // prevent constructor by default
-    ServerFileChunkUploader& operator=(ServerFileChunkUploader const&);
-    ServerFileChunkUploader(ServerFileChunkUploader const&);
-    ServerFileChunkUploader();
 
 public:
     // virtual functions
     // NOLINTBEGIN
-    virtual ~ServerFileChunkUploader() /*override*/ = default;
+    virtual ~ServerFileChunkUploader() /*override*/;
 
     virtual void initFileUploader(
         ::std::string const&        uploadId,
@@ -52,11 +46,7 @@ public:
     getServerMissingChunks(::FileInfo const& file, ::std::function<void(::std::vector<::FileChunkInfo>)> callback) const
         /*override*/;
 
-#ifdef LL_PLAT_S
-    virtual void confirmChunkReceived(::FileInfo const&, ::FileChunkInfo const&) /*override*/;
-#else // LL_PLAT_C
     virtual void confirmChunkReceived(::FileInfo const& file, ::FileChunkInfo const& chunk) /*override*/;
-#endif
 
     virtual void uploadChunk(
         ::FileInfo const&           file,
@@ -77,6 +67,46 @@ public:
     // NOLINTEND
 
 public:
+    // member functions
+    // NOLINTBEGIN
+#if defined(LL_PLAT_A)
+    MCNAPI ServerFileChunkUploader(::PacketSender& packetSender, ::NetworkIdentifier const& source);
+#endif
+    // NOLINTEND
+
+public:
+    // special member functions without symbols
+    // NOLINTBEGIN
+#if !defined(LL_PLAT_A)
+    ServerFileChunkUploader(::PacketSender& packetSender, ::NetworkIdentifier const& source);
+#endif
+    // NOLINTEND
+
+public:
+    // prevent constructor by default
+    // NOLINTBEGIN
+    ServerFileChunkUploader& operator=(ServerFileChunkUploader const&);
+    ServerFileChunkUploader();
+    ServerFileChunkUploader(ServerFileChunkUploader const&);
+    // NOLINTEND
+
+public:
+    // constructor thunks
+    // NOLINTBEGIN
+#if defined(LL_PLAT_A)
+    MCNAPI void* $constructor(::PacketSender& packetSender, ::NetworkIdentifier const& source);
+#endif
+    // NOLINTEND
+
+public:
+    // destructor thunk
+    // NOLINTBEGIN
+#if defined(LL_PLAT_A)
+    MCNAPI void $destructor();
+#endif
+    // NOLINTEND
+
+public:
     // virtual function thunks
     // NOLINTBEGIN
     MCNAPI void $initFileUploader(
@@ -92,11 +122,7 @@ public:
         ::std::function<void(::std::vector<::FileChunkInfo>)> callback
     ) const;
 
-#ifdef LL_PLAT_S
-    MCNAPI void $confirmChunkReceived(::FileInfo const&, ::FileChunkInfo const&);
-#else // LL_PLAT_C
     MCNAPI void $confirmChunkReceived(::FileInfo const& file, ::FileChunkInfo const& chunk);
-#endif
 
     MCNAPI void $uploadChunk(
         ::FileInfo const&           file,
@@ -114,8 +140,6 @@ public:
     MCNAPI float $getUploadProgress(::FileInfo const& file) const;
 
     MCNAPI ::FileChunkInfo $getChunkInfo(::FileInfo const& file, int chunkID) const;
-
-
     // NOLINTEND
 
 public:

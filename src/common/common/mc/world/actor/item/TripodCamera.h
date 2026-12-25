@@ -26,14 +26,10 @@ class TripodCamera : public ::Mob {
 public:
     // member variables
     // NOLINTBEGIN
-    ::ll::TypedStorage<8, 24, ::WeakEntityRef> mPlayer;
-    ::ll::TypedStorage<1, 1, bool>             mActivated;
-    ::ll::TypedStorage<4, 4, int>              mCountdown;
+    ::WeakEntityRef mPlayer;
+    bool            mActivated;
+    int             mCountdown;
     // NOLINTEND
-
-public:
-    // prevent constructor by default
-    TripodCamera();
 
 public:
     // virtual functions
@@ -52,6 +48,8 @@ public:
 
     virtual ::ActorHurtResult
     _hurt(::ActorDamageSource const& source, float damage, ::HurtParameters const& hurtParameters) /*override*/;
+
+    virtual ~TripodCamera() /*override*/ = default;
     // NOLINTEND
 
 public:
@@ -63,17 +61,37 @@ public:
         ::EntityContext&                   entityContext
     );
 
+#if defined(LL_PLAT_A)
+    MCNAPI int getCountdown() const;
+
+    MCNAPI bool isActivated() const;
+#endif
+
     MCNAPI void startTakingPicture(::Player& player);
+    // NOLINTEND
+
+public:
+    // prevent constructor by default
+    // NOLINTBEGIN
+    TripodCamera();
     // NOLINTEND
 
 public:
     // constructor thunks
     // NOLINTBEGIN
-    MCNAPI void* $ctor(
+    MCNAPI void* $constructor(
         ::ActorDefinitionGroup*            definitions,
         ::ActorDefinitionIdentifier const& definitionName,
         ::EntityContext&                   entityContext
     );
+    // NOLINTEND
+
+public:
+    // destructor thunk
+    // NOLINTBEGIN
+#if defined(LL_PLAT_A)
+    MCNAPI void $destructor();
+#endif
     // NOLINTEND
 
 public:
@@ -93,7 +111,13 @@ public:
 
     MCNAPI ::ActorHurtResult
     $_hurt(::ActorDamageSource const& source, float damage, ::HurtParameters const& hurtParameters);
+    // NOLINTEND
 
-
+public:
+    // vftables
+    // NOLINTBEGIN
+#if defined(LL_PLAT_A)
+    MCNAPI static void** $vftable();
+#endif
     // NOLINTEND
 };

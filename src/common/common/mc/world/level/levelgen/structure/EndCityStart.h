@@ -9,23 +9,32 @@
 // clang-format off
 class ChunkPos;
 class Dimension;
+class Random;
 // clang-format on
 
 class EndCityStart : public ::StructureStart {
 public:
     // member variables
     // NOLINTBEGIN
-    ::ll::TypedStorage<1, 1, bool> mIsValid;
+    bool mIsValid;
     // NOLINTEND
 
 public:
     // virtual functions
     // NOLINTBEGIN
-    virtual ~EndCityStart() /*override*/ = default;
+    virtual ~EndCityStart() /*override*/;
 
     virtual bool isValid() const /*override*/;
 
     virtual ::std::string_view getStructureName() const /*override*/;
+    // NOLINTEND
+
+public:
+    // special member functions without symbols
+    // NOLINTBEGIN
+    EndCityStart() = default;
+
+    EndCityStart(::Dimension&, ::Random&, ::ChunkPos const&);
     // NOLINTEND
 
 public:
@@ -40,7 +49,13 @@ public:
     MCNAPI bool $isValid() const;
 
     MCNAPI ::std::string_view $getStructureName() const;
+    // NOLINTEND
 
-
+public:
+    // vftables
+    // NOLINTBEGIN
+#if defined(LL_PLAT_A)
+    MCNAPI static void** $vftable();
+#endif
     // NOLINTEND
 };

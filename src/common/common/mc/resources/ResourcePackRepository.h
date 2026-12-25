@@ -8,8 +8,10 @@
 #include "mc/deps/core/resource/ContentIdentity.h"
 #include "mc/deps/core/resource/PackOrigin.h"
 #include "mc/deps/core/resource/PackType.h"
-#include "mc/deps/core/threading/Async.h"
 #include "mc/deps/core/utility/NonOwnerPointer.h"
+#if defined(LL_PLAT_A)
+#include "mc/platform/brstd/function_ref.h"
+#endif
 #include "mc/resources/IContentSourceRepository.h"
 #include "mc/resources/IResourcePackRepository.h"
 #include "mc/resources/ResourcePackSelectionPolicy.h"
@@ -34,10 +36,7 @@ class ResourcePack;
 class ResourcePackRepositoryRefreshQueue;
 class ResourcePackStack;
 class TaskGroup;
-struct InvalidPack;
-struct InvalidPacksFilterGroup;
-struct PackIdVersion;
-struct PackInstanceId;
+namespace Bedrock::Threading { template <typename T0> class Async; }
 namespace Core { class FilePathManager; }
 namespace Core { class Path; }
 namespace PackCommand { class IPackCommandPipeline; }
@@ -45,6 +44,10 @@ namespace RepositoryLoading { struct AllRefreshTaskData; }
 namespace RepositoryLoading { struct BuildTaskDataOptions; }
 namespace RepositoryLoading { struct VanillaPacks; }
 namespace mce { class UUID; }
+struct InvalidPack;
+struct InvalidPacksFilterGroup;
+struct PackIdVersion;
+struct PackInstanceId;
 // clang-format on
 
 class ResourcePackRepository : public ::IResourcePackRepository, public ::IContentSourceRepository {
@@ -59,14 +62,8 @@ public:
     public:
         // member variables
         // NOLINTBEGIN
-        ::ll::TypedStorage<8, 8, ::ResourcePackRepository&> mRepository;
+        ::ResourcePackRepository& mRepository;
         // NOLINTEND
-
-    public:
-        // prevent constructor by default
-        RepositoryLoaderImpl& operator=(RepositoryLoaderImpl const&);
-        RepositoryLoaderImpl(RepositoryLoaderImpl const&);
-        RepositoryLoaderImpl();
 
     public:
         // virtual functions
@@ -77,6 +74,22 @@ public:
         virtual void applyTaskResults(::RepositoryLoading::AllRefreshTaskData&& taskData) /*override*/;
 
         virtual ::std::shared_ptr<::RepositoryPacks const> getPacks() const /*override*/;
+
+        virtual ~RepositoryLoaderImpl() /*override*/ = default;
+        // NOLINTEND
+
+    public:
+        // special member functions without symbols
+        // NOLINTBEGIN
+        explicit RepositoryLoaderImpl(::ResourcePackRepository&);
+        // NOLINTEND
+
+    public:
+        // prevent constructor by default
+        // NOLINTBEGIN
+        RepositoryLoaderImpl& operator=(RepositoryLoaderImpl const&);
+        RepositoryLoaderImpl();
+        RepositoryLoaderImpl(RepositoryLoaderImpl const&);
         // NOLINTEND
 
     public:
@@ -88,53 +101,49 @@ public:
         MCNAPI void $applyTaskResults(::RepositoryLoading::AllRefreshTaskData&& taskData);
 
         MCNAPI ::std::shared_ptr<::RepositoryPacks const> $getPacks() const;
+        // NOLINTEND
 
-
+    public:
+        // vftables
+        // NOLINTBEGIN
+#if defined(LL_PLAT_A)
+        MCNAPI static void** $vftable();
+#endif
         // NOLINTEND
     };
 
 public:
     // member variables
     // NOLINTBEGIN
-    ::ll::TypedStorage<8, 24, ::Bedrock::NotNullNonOwnerPtr<::Core::FilePathManager>>               mFilePathManager;
-    ::ll::TypedStorage<8, 16, ::gsl::not_null<::std::shared_ptr<::RepositoryPacks>>>                mAllResourcePacks;
-    ::ll::TypedStorage<8, 8, ::gsl::not_null<::std::unique_ptr<::InvalidPacks>>>                    mInvalidPacks;
-    ::ll::TypedStorage<8, 8, ::gsl::not_null<::std::unique_ptr<::IRepositoryFactory>>>              mFactory;
-    ::ll::TypedStorage<8, 16, ::gsl::not_null<::std::shared_ptr<::RepositorySources>>>              mSources;
-    ::ll::TypedStorage<8, 8, ::std::unique_ptr<::PackSourceReport>>                                 mPackSourceReport;
-    ::ll::TypedStorage<8, 8, ::gsl::not_null<::std::unique_ptr<::RepositoryLoading::VanillaPacks>>> mVanillaPacks;
-    ::ll::TypedStorage<8, 24, ::std::vector<::PackIdVersion>>                                       mServicePacks;
-    ::ll::TypedStorage<8, 8, ::PackManifestFactory&>                                                mManifestFactory;
-    ::ll::TypedStorage<8, 24, ::Bedrock::NotNullNonOwnerPtr<::IContentAccessibilityProvider>> mContentAccessibility;
-    ::ll::TypedStorage<8, 24, ::Bedrock::NonOwnerPointer<::IMinecraftEventing>>               mMinecraftEventing;
-    ::ll::TypedStorage<8, 32, ::Core::PathBuffer<::std::string>>                              mCurrentWorldPath;
-    ::ll::TypedStorage<8, 32, ::Core::PathBuffer<::std::string>>                      mCurrentPremiumWorldTemplatePath;
-    ::ll::TypedStorage<8, 64, ::std::unordered_map<::ContentIdentity, ::std::string>> mTempCacheContentKeys;
-    ::ll::TypedStorage<8, 8, ::std::unique_ptr<::PackSettingsFactory>>                mPackSettingsFactory;
-    ::ll::TypedStorage<8, 8, ::PackSourceFactory&>                                    mPackSourceFactory;
-    ::ll::TypedStorage<8, 24, ::Bedrock::NonOwnerPointer<::PackCommand::IPackCommandPipeline>> mCommands;
-    ::ll::TypedStorage<8, 8, ::gsl::not_null<::std::unique_ptr<::TaskGroup>>>                  mTaskGroup;
-    ::ll::TypedStorage<8, 24, ::ContentIdentity> mCurrentPremiumWorldTemplateIdentity;
-    ::ll::TypedStorage<8, 8, ::gsl::not_null<::std::unique_ptr<::ResourcePackRepositoryRefreshQueue>>> mRefresher;
+    ::Bedrock::NotNullNonOwnerPtr<::Core::FilePathManager>                   mFilePathManager;
+    ::gsl::not_null<::std::shared_ptr<::RepositoryPacks>>                    mAllResourcePacks;
+    ::gsl::not_null<::std::unique_ptr<::InvalidPacks>>                       mInvalidPacks;
+    ::gsl::not_null<::std::unique_ptr<::IRepositoryFactory>>                 mFactory;
+    ::gsl::not_null<::std::shared_ptr<::RepositorySources>>                  mSources;
+    ::std::unique_ptr<::PackSourceReport>                                    mPackSourceReport;
+    ::gsl::not_null<::std::unique_ptr<::RepositoryLoading::VanillaPacks>>    mVanillaPacks;
+    ::std::vector<::PackIdVersion>                                           mServicePacks;
+    ::PackManifestFactory&                                                   mManifestFactory;
+    ::Bedrock::NotNullNonOwnerPtr<::IContentAccessibilityProvider>           mContentAccessibility;
+    ::Bedrock::NonOwnerPointer<::IMinecraftEventing>                         mMinecraftEventing;
+    ::Core::PathBuffer<::std::string>                                        mCurrentWorldPath;
+    ::Core::PathBuffer<::std::string>                                        mCurrentPremiumWorldTemplatePath;
+    ::std::unordered_map<::ContentIdentity, ::std::string>                   mTempCacheContentKeys;
+    ::std::unique_ptr<::PackSettingsFactory>                                 mPackSettingsFactory;
+    ::PackSourceFactory&                                                     mPackSourceFactory;
+    ::Bedrock::NonOwnerPointer<::PackCommand::IPackCommandPipeline>          mCommands;
+    ::gsl::not_null<::std::unique_ptr<::TaskGroup>>                          mTaskGroup;
+    ::ContentIdentity                                                        mCurrentPremiumWorldTemplateIdentity;
+    ::gsl::not_null<::std::unique_ptr<::ResourcePackRepositoryRefreshQueue>> mRefresher;
     // NOLINTEND
 
 public:
     LLAPI void addCustomResourcePackPath(std::filesystem::path const& path, PackType type);
 
 public:
-    // prevent constructor by default
-    ResourcePackRepository& operator=(ResourcePackRepository const&);
-    ResourcePackRepository(ResourcePackRepository const&);
-    ResourcePackRepository();
-
-public:
     // virtual functions
     // NOLINTBEGIN
-#ifdef LL_PLAT_S
     virtual ~ResourcePackRepository() /*override*/;
-#else // LL_PLAT_C
-    virtual ~ResourcePackRepository() /*override*/ = default;
-#endif
 
     virtual void getResourcePacksByPackId(
         ::std::vector<::PackInstanceId> const& packInstanceIds,
@@ -255,8 +264,15 @@ public:
 
     virtual ::std::vector<::InvalidPack> getInvalidPacks(::PackOrigin origin) const /*override*/;
 
+#if !defined(LL_PLAT_A)
     virtual void
     deletePacks(::gsl::span<::ResourceLocation const> packLocations, ::std::string_view deletionReason) /*override*/;
+#endif
+
+#if defined(LL_PLAT_A)
+    virtual void
+    deletePacks(::gsl::span<::ResourceLocation const> packLocations, ::std::string_view deletionReason) /*override*/;
+#endif
 
     virtual void deletePack(::ResourceLocation const& packLocation, ::std::string_view deletionReason) /*override*/;
 
@@ -277,25 +293,53 @@ public:
 public:
     // member functions
     // NOLINTBEGIN
-    MCAPI ResourcePackRepository(
-        ::gsl::not_null<::std::shared_ptr<::RepositoryPacks>>                 repositoryPacks,
-        ::PackManifestFactory&                                                manifestFactory,
-        ::Bedrock::NotNullNonOwnerPtr<::IContentAccessibilityProvider> const& contentAccessibility,
-        ::Bedrock::NotNullNonOwnerPtr<::Core::FilePathManager> const&         pathManager,
-        ::Bedrock::NonOwnerPointer<::PackCommand::IPackCommandPipeline>       commands,
-        ::PackSourceFactory&                                                  packSourceFactory,
-        ::Bedrock::NonOwnerPointer<::IMinecraftEventing>                      minecraftEventing,
-        bool                                                                  initAsync,
-        ::std::unique_ptr<::IRepositoryFactory>                               factory
-    );
+    LL_PLATVAL_CA(MCAPI, MCNAPI) ResourcePackRepository(::gsl::not_null<::std::shared_ptr<::RepositoryPacks>> repositoryPacks, ::PackManifestFactory& manifestFactory, ::Bedrock::NotNullNonOwnerPtr<::IContentAccessibilityProvider> const& contentAccessibility, ::Bedrock::NotNullNonOwnerPtr<::Core::FilePathManager> const& pathManager, ::Bedrock::NonOwnerPointer<::PackCommand::IPackCommandPipeline> commands, ::PackSourceFactory& packSourceFactory, ::Bedrock::NonOwnerPointer<::IMinecraftEventing> minecraftEventing, bool initAsync, ::std::unique_ptr<::IRepositoryFactory> factory);
+
+#if !defined(LL_PLAT_A)
+    MCNAPI void _postDeletePacks(::gsl::span<::ResourceLocation const> packLocations);
+#endif
+
+#if defined(LL_PLAT_A)
+    MCNAPI void _removePacksIf(::brstd::function_ref<bool(::ResourcePack const&)> callback);
+
+    MCNAPI void cancelInitialization();
 
     MCNAPI void _postDeletePacks(::gsl::span<::ResourceLocation const> packLocations);
+#endif
+    // NOLINTEND
+
+public:
+    // prevent constructor by default
+    // NOLINTBEGIN
+    ResourcePackRepository& operator=(ResourcePackRepository const&);
+    ResourcePackRepository();
+    ResourcePackRepository(ResourcePackRepository const&);
+    // NOLINTEND
+
+public:
+    // static functions
+    // NOLINTBEGIN
+#if defined(LL_PLAT_A)
+    MCNAPI static ::Core::PathBuffer<::std::string> getBehaviorPacksPath(::Core::FilePathManager const& paths);
+
+    MCNAPI static ::Core::PathBuffer<::std::string>
+    getDevelopmentBehaviorPacksPath(::Core::FilePathManager const& paths);
+
+    MCNAPI static ::Core::PathBuffer<::std::string>
+    getDevelopmentPersonaPacksPath(::Core::FilePathManager const& paths);
+
+    MCNAPI static ::Core::PathBuffer<::std::string>
+    getDevelopmentResourcePacksPath(::Core::FilePathManager const& paths);
+
+    MCNAPI static ::Core::PathBuffer<::std::string> getResourcePacksPath(::Core::FilePathManager const& paths);
+#endif
     // NOLINTEND
 
 public:
     // constructor thunks
     // NOLINTBEGIN
-    MCAPI void* $ctor(
+    LL_PLATVAL_CA(MCAPI, MCNAPI)
+    void* $constructor(
         ::gsl::not_null<::std::shared_ptr<::RepositoryPacks>>                 repositoryPacks,
         ::PackManifestFactory&                                                manifestFactory,
         ::Bedrock::NotNullNonOwnerPtr<::IContentAccessibilityProvider> const& contentAccessibility,
@@ -311,8 +355,8 @@ public:
 public:
     // destructor thunk
     // NOLINTBEGIN
-#ifdef LL_PLAT_S
-    MCAPI void $dtor();
+#if !defined(LL_PLAT_C)
+    LL_PLATVAL_CA(MCAPI, MCNAPI) void $destructor();
 #endif
     // NOLINTEND
 
@@ -433,7 +477,13 @@ public:
 
     MCNAPI ::std::vector<::InvalidPack> $getInvalidPacks(::PackOrigin origin) const;
 
+#if !defined(LL_PLAT_A)
     MCNAPI void $deletePacks(::gsl::span<::ResourceLocation const> packLocations, ::std::string_view deletionReason);
+#endif
+
+#if defined(LL_PLAT_A)
+    MCNAPI void $deletePacks(::gsl::span<::ResourceLocation const> packLocations, ::std::string_view deletionReason);
+#endif
 
     MCNAPI void $deletePack(::ResourceLocation const& packLocation, ::std::string_view deletionReason);
 
@@ -448,7 +498,15 @@ public:
     MCNAPI ::ResourcePackStack $createStack(::std::vector<::PackInstanceId> const& identities);
 
     MCNAPI ::Bedrock::NotNullNonOwnerPtr<::IContentSourceRepository> $getContentSourceRepository();
+    // NOLINTEND
 
+public:
+    // vftables
+    // NOLINTBEGIN
+#if defined(LL_PLAT_A)
+    MCNAPI static void** $vftable();
 
+    MCNAPI static void** $vftableForIContentSourceRepository();
+#endif
     // NOLINTEND
 };

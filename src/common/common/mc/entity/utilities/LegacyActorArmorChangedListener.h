@@ -15,21 +15,30 @@ class LegacyActorArmorChangedListener : public ::ContainerContentChangeListener 
 public:
     // member variables
     // NOLINTBEGIN
-    ::ll::UntypedStorage<8, 24> mUnka51d7e;
+    ::ll::UntypedStorage<8, 24> mUnkca8218;
     // NOLINTEND
-
-public:
-    // prevent constructor by default
-    LegacyActorArmorChangedListener& operator=(LegacyActorArmorChangedListener const&);
-    LegacyActorArmorChangedListener(LegacyActorArmorChangedListener const&);
-    LegacyActorArmorChangedListener();
 
 public:
     // virtual functions
     // NOLINTBEGIN
     virtual void containerContentChanged(int) /*override*/;
 
-    virtual ~LegacyActorArmorChangedListener() /*override*/ = default;
+    virtual ~LegacyActorArmorChangedListener() /*override*/;
+    // NOLINTEND
+
+public:
+    // special member functions without symbols
+    // NOLINTBEGIN
+    LegacyActorArmorChangedListener() = default;
+
+    explicit LegacyActorArmorChangedListener(::Actor&);
+    // NOLINTEND
+
+public:
+    // prevent constructor by default
+    // NOLINTBEGIN
+    LegacyActorArmorChangedListener& operator=(LegacyActorArmorChangedListener const&);
+    LegacyActorArmorChangedListener(LegacyActorArmorChangedListener const&);
     // NOLINTEND
 
 public:
@@ -41,10 +50,24 @@ public:
     // NOLINTEND
 
 public:
+    // destructor thunk
+    // NOLINTBEGIN
+#if defined(LL_PLAT_A)
+    MCNAPI void $destructor();
+#endif
+    // NOLINTEND
+
+public:
     // virtual function thunks
     // NOLINTBEGIN
     MCNAPI void $containerContentChanged(int);
+    // NOLINTEND
 
-
+public:
+    // vftables
+    // NOLINTBEGIN
+#if defined(LL_PLAT_A)
+    MCNAPI static void** $vftable();
+#endif
     // NOLINTEND
 };

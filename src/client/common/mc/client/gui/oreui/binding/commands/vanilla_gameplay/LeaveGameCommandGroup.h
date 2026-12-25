@@ -9,9 +9,9 @@
 // auto generated forward declare list
 // clang-format off
 class IClientInstance;
-struct IGameServerShutdown;
 namespace OreUI { class ClientDependencies; }
 namespace OreUI { class GameDependencies; }
+struct IGameServerShutdown;
 // clang-format on
 
 namespace OreUI {
@@ -20,15 +20,17 @@ class LeaveGameCommandGroup : public ::OreUI::CommandGroupBase<::OreUI::LeaveGam
 public:
     // member variables
     // NOLINTBEGIN
-    ::ll::TypedStorage<8, 8, ::std::reference_wrapper<::IClientInstance>>          mClient;
-    ::ll::TypedStorage<8, 8, ::std::reference_wrapper<::IGameServerShutdown>>      mGameServerShutdown;
-    ::ll::TypedStorage<8, 168, ::OreUI::Detail::CallableImpl<void>>                mLeaveGame;
-    ::ll::TypedStorage<8, 168, ::OreUI::Detail::CallableImpl<void, ::std::string>> mLeaveGameThenJoinFriendsWorld;
+    ::std::reference_wrapper<::IClientInstance>        mClient;
+    ::std::reference_wrapper<::IGameServerShutdown>    mGameServerShutdown;
+    ::OreUI::Detail::CallableImpl<void>                mLeaveGame;
+    ::OreUI::Detail::CallableImpl<void, ::std::string> mLeaveGameThenJoinFriendsWorld;
     // NOLINTEND
 
 public:
-    // prevent constructor by default
-    LeaveGameCommandGroup();
+    // virtual functions
+    // NOLINTBEGIN
+    virtual ~LeaveGameCommandGroup() /*override*/ = default;
+    // NOLINTEND
 
 public:
     // member functions
@@ -41,9 +43,23 @@ public:
     // NOLINTEND
 
 public:
+    // prevent constructor by default
+    // NOLINTBEGIN
+    LeaveGameCommandGroup();
+    // NOLINTEND
+
+public:
     // constructor thunks
     // NOLINTBEGIN
-    MCNAPI void* $ctor(::OreUI::GameDependencies const& game, ::OreUI::ClientDependencies const& client);
+    MCNAPI void* $constructor(::OreUI::GameDependencies const& game, ::OreUI::ClientDependencies const& client);
+    // NOLINTEND
+
+public:
+    // destructor thunk
+    // NOLINTBEGIN
+#if defined(LL_PLAT_A)
+    MCNAPI void $destructor();
+#endif
     // NOLINTEND
 
 public:

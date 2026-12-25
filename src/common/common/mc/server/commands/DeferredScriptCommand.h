@@ -3,7 +3,6 @@
 #include "mc/_HeaderOutputPredefine.h"
 
 // auto generated inclusion list
-#include "mc/deps/script_core/lifetime_registry/scripting/StrongTypedObjectHandle.h"
 #include "mc/deps/script_core/lifetime_registry/scripting/WeakLifetimeScope.h"
 #include "mc/deps/script_core/script_engine/scripting/Promise.h"
 #include "mc/server/commands/DeferredCommandBase.h"
@@ -15,32 +14,26 @@ class MinecraftCommands;
 class ScriptCommandOutput;
 namespace ScriptModuleMinecraft { struct ScriptCommandError; }
 namespace ScriptModuleMinecraft { struct ScriptCommandResult; }
+namespace Scripting { template <typename T0> class StrongTypedObjectHandle; }
 // clang-format on
 
 class DeferredScriptCommand : public ::DeferredCommandBase {
 public:
     // member variables
     // NOLINTBEGIN
-    ::ll::TypedStorage<8, 8, ::std::unique_ptr<::ScriptCommandOutput>> mScriptCommandOutput;
-    ::ll::TypedStorage<8, 8, ::std::unique_ptr<::CommandContext>>      mCommandContext;
-    ::ll::TypedStorage<8, 16, ::Scripting::WeakLifetimeScope>          mScope;
-    ::ll::TypedStorage<
-        8,
-        80,
-        ::Scripting::Promise<
-            ::Scripting::StrongTypedObjectHandle<::ScriptModuleMinecraft::ScriptCommandResult>,
-            ::ScriptModuleMinecraft::ScriptCommandError>>
+    ::std::unique_ptr<::ScriptCommandOutput> mScriptCommandOutput;
+    ::std::unique_ptr<::CommandContext>      mCommandContext;
+    ::Scripting::WeakLifetimeScope           mScope;
+    ::Scripting::Promise<
+        ::Scripting::StrongTypedObjectHandle<::ScriptModuleMinecraft::ScriptCommandResult>,
+        ::ScriptModuleMinecraft::ScriptCommandError>
         mPromise;
     // NOLINTEND
 
 public:
-    // prevent constructor by default
-    DeferredScriptCommand();
-
-public:
     // virtual functions
     // NOLINTBEGIN
-    virtual ~DeferredScriptCommand() /*override*/ = default;
+    virtual ~DeferredScriptCommand() /*override*/;
 
     virtual void execute(::MinecraftCommands& commands) /*override*/;
     // NOLINTEND
@@ -59,9 +52,15 @@ public:
     // NOLINTEND
 
 public:
+    // prevent constructor by default
+    // NOLINTBEGIN
+    DeferredScriptCommand();
+    // NOLINTEND
+
+public:
     // constructor thunks
     // NOLINTBEGIN
-    MCNAPI void* $ctor(
+    MCNAPI void* $constructor(
         ::std::unique_ptr<::ScriptCommandOutput> scriptCommandOutput,
         ::std::unique_ptr<::CommandContext>      commandContext,
         ::Scripting::WeakLifetimeScope           scope,
@@ -72,11 +71,17 @@ public:
     // NOLINTEND
 
 public:
+    // destructor thunk
+    // NOLINTBEGIN
+#if defined(LL_PLAT_A)
+    MCNAPI void $destructor();
+#endif
+    // NOLINTEND
+
+public:
     // virtual function thunks
     // NOLINTBEGIN
     MCNAPI void $execute(::MinecraftCommands& commands);
-
-
     // NOLINTEND
 
 public:

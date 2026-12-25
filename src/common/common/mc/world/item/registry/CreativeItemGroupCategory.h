@@ -18,39 +18,61 @@ class CreativeItemGroupCategory : public ::Bedrock::EnableNonOwnerReferences {
 public:
     // member variables
     // NOLINTBEGIN
-    ::ll::TypedStorage<8, 32, ::std::string>                              mName;
-    ::ll::TypedStorage<1, 1, ::SharedTypes::CreativeItemCategory>         mCategory;
-    ::ll::TypedStorage<8, 8, ::CreativeItemRegistry*>                     mRegistry;
-    ::ll::TypedStorage<8, 64, ::std::unordered_map<::HashedString, uint>> mNamedGroupIndex;
-    ::ll::TypedStorage<8, 24, ::std::vector<uint>>                        mGroupIndexes;
+    ::std::string                              mName;
+    ::SharedTypes::CreativeItemCategory        mCategory;
+    ::CreativeItemRegistry*                    mRegistry;
+    ::std::unordered_map<::HashedString, uint> mNamedGroupIndex;
+    ::std::vector<uint>                        mGroupIndexes;
     // NOLINTEND
 
 public:
     // virtual functions
     // NOLINTBEGIN
-#ifdef LL_PLAT_S
-    virtual ~CreativeItemGroupCategory() /*override*/ = default;
-#else // LL_PLAT_C
     virtual ~CreativeItemGroupCategory() /*override*/;
-#endif
-
     // NOLINTEND
 
 public:
     // member functions
     // NOLINTBEGIN
-    MCNAPI ::CreativeGroupInfo* addAnonymousGroup();
+    LL_PLATVAL_CA(MCAPI, MCNAPI)::CreativeGroupInfo* addAnonymousGroup();
 
-    MCAPI ::CreativeGroupInfo* addChildGroup(::HashedString const& name, ::ItemInstance const& icon);
+    LL_PLATVAL_CA(MCAPI, MCNAPI)::CreativeGroupInfo* addChildGroup(
+        ::HashedString const& name,
+        ::ItemInstance const& icon
+    );
 
-    MCAPI ::CreativeGroupInfo* getChildGroup(::HashedString const& name);
+    LL_PLATVAL_CA(MCAPI, MCNAPI)::CreativeGroupInfo* getChildGroup(::HashedString const& name);
+
+#if defined(LL_PLAT_A)
+    MCNAPI uint getGroupIndex(uint64 i) const;
+
+    MCNAPI uint64 getGroupIndexCount() const;
+
+    MCNAPI ::CreativeGroupInfo* getOrAddTailAnonymousGroup();
+
+    MCNAPI uint64 getTotalNumberChildItems();
+#endif
+    // NOLINTEND
+
+public:
+    // special member functions without symbols
+    // NOLINTBEGIN
+    CreativeItemGroupCategory() = default;
+
+    CreativeItemGroupCategory(::CreativeItemRegistry*, ::std::string const&, ::SharedTypes::CreativeItemCategory);
     // NOLINTEND
 
 public:
     // destructor thunk
     // NOLINTBEGIN
-#ifdef LL_PLAT_C
-    MCNAPI void $dtor();
+    LL_PLATVAL_SC(MCNAPI, MCAPI) void $destructor();
+    // NOLINTEND
+
+public:
+    // vftables
+    // NOLINTBEGIN
+#if defined(LL_PLAT_A)
+    MCNAPI static void** $vftable();
 #endif
     // NOLINTEND
 };

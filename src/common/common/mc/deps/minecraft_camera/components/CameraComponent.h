@@ -12,47 +12,52 @@ struct CameraComponent {
 public:
     // member variables
     // NOLINTBEGIN
-    ::ll::TypedStorage<8, 48, ::HashedString>    mId;
-    ::ll::TypedStorage<4, 16, ::glm::qua<float>> mOrientation;
-    ::ll::TypedStorage<4, 12, ::glm::vec3>       mPosition;
-    ::ll::TypedStorage<4, 4, float>              mAspectRatio;
-    ::ll::TypedStorage<4, 4, float>              mFieldOfView;
-    ::ll::TypedStorage<4, 4, float>              mNearPlane;
-    ::ll::TypedStorage<4, 4, float>              mFarPlane;
-    ::ll::TypedStorage<4, 64, ::Matrix>          mPostViewTransform;
-    ::ll::TypedStorage<4, 64, ::Matrix>          mSavedProjection;
-    ::ll::TypedStorage<4, 64, ::Matrix>          mSavedModelView;
+    ::HashedString    mId;
+    ::glm::qua<float> mOrientation;
+    ::glm::vec3       mPosition;
+    float             mAspectRatio;
+    float             mFieldOfView;
+    float             mNearPlane;
+    float             mFarPlane;
+    ::Matrix          mPostViewTransform;
+    ::Matrix          mSavedProjection;
+    ::Matrix          mSavedModelView;
     // NOLINTEND
-
-public:
-    // prevent constructor by default
-    CameraComponent& operator=(CameraComponent const&);
-    CameraComponent();
 
 public:
     // member functions
     // NOLINTBEGIN
-    MCNAPI CameraComponent(::MinecraftCamera::CameraComponent&&);
-
     MCNAPI CameraComponent(::MinecraftCamera::CameraComponent const&);
 
-    MCNAPI ::MinecraftCamera::CameraComponent& operator=(::MinecraftCamera::CameraComponent&&);
+    MCNAPI CameraComponent(::MinecraftCamera::CameraComponent&&);
 
+#if !defined(LL_PLAT_A)
     MCNAPI ~CameraComponent();
+#endif
+
+    MCNAPI ::MinecraftCamera::CameraComponent& operator=(::MinecraftCamera::CameraComponent&&);
+    // NOLINTEND
+
+public:
+    // prevent constructor by default
+    // NOLINTBEGIN
+    CameraComponent& operator=(CameraComponent const&);
     // NOLINTEND
 
 public:
     // constructor thunks
     // NOLINTBEGIN
-    MCNAPI void* $ctor(::MinecraftCamera::CameraComponent&&);
+    MCNAPI void* $constructor(::MinecraftCamera::CameraComponent const&);
 
-    MCNAPI void* $ctor(::MinecraftCamera::CameraComponent const&);
+    MCNAPI void* $constructor(::MinecraftCamera::CameraComponent&&);
     // NOLINTEND
 
 public:
     // destructor thunk
     // NOLINTBEGIN
-    MCNAPI void $dtor();
+#if !defined(LL_PLAT_A)
+    MCNAPI void $destructor();
+#endif
     // NOLINTEND
 };
 

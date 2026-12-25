@@ -8,9 +8,10 @@ namespace Scripting { struct Version; }
 // clang-format on
 
 namespace ScriptModuleCommon::Releases {
+
 // static variables
 // NOLINTBEGIN
-MCNAPI ::std::add_lvalue_reference_t<::Scripting::Version const[]> ALL_V1_RELEASES();
+MCNAPI ::std::add_lvalue_reference_t<::Scripting::Version const[4]> ALL_V1_RELEASES();
 
 MCNAPI ::Scripting::Version const& LATEST();
 

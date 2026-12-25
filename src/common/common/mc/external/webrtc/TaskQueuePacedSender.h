@@ -33,42 +33,44 @@ public:
     public:
         // member variables
         // NOLINTBEGIN
-        ::ll::UntypedStorage<8, 8>  mUnkf4e8aa;
-        ::ll::UntypedStorage<8, 8>  mUnk544df4;
-        ::ll::UntypedStorage<8, 8>  mUnkdcd43d;
-        ::ll::UntypedStorage<8, 16> mUnk374f8b;
+        ::ll::UntypedStorage<8, 8>  mUnk378078;
+        ::ll::UntypedStorage<8, 8>  mUnke7b029;
+        ::ll::UntypedStorage<8, 8>  mUnkc17e95;
+        ::ll::UntypedStorage<8, 16> mUnk42728e;
+        // NOLINTEND
+
+    public:
+        // special member functions without symbols
+        // NOLINTBEGIN
+        Stats() = default;
         // NOLINTEND
 
     public:
         // prevent constructor by default
+        // NOLINTBEGIN
+#if !defined(LL_PLAT_A)
         Stats& operator=(Stats const&);
-        Stats(Stats const&);
-        Stats();
+#endif
+        // NOLINTEND
     };
 
 public:
     // member variables
     // NOLINTBEGIN
-    ::ll::UntypedStorage<8, 8>   mUnka3b2d9;
-    ::ll::UntypedStorage<8, 8>   mUnkad9e35;
-    ::ll::UntypedStorage<4, 4>   mUnka0bc4e;
-    ::ll::UntypedStorage<8, 816> mUnk3a4ad2;
-    ::ll::UntypedStorage<8, 8>   mUnka95a72;
-    ::ll::UntypedStorage<1, 1>   mUnk5d7aa4;
-    ::ll::UntypedStorage<1, 1>   mUnka92525;
-    ::ll::UntypedStorage<4, 12>  mUnk6f4d7c;
-    ::ll::UntypedStorage<1, 1>   mUnke2a810;
-    ::ll::UntypedStorage<8, 40>  mUnk432df5;
-    ::ll::UntypedStorage<1, 1>   mUnk9930b7;
-    ::ll::UntypedStorage<8, 8>   mUnkfc2346;
-    ::ll::UntypedStorage<8, 8>   mUnkdf4e98;
+    ::ll::UntypedStorage<8, 8>                       mUnk17fbca;
+    ::ll::UntypedStorage<8, 8>                       mUnk8d5a5f;
+    ::ll::UntypedStorage<4, 4>                       mUnk72ec56;
+    ::ll::UntypedStorage<8, LL_PLATVAL_CA(816, 832)> mUnk5adfc4;
+    ::ll::UntypedStorage<8, 8>                       mUnkfdb0c0;
+    ::ll::UntypedStorage<1, 1>                       mUnk5d7aa4;
+    ::ll::UntypedStorage<1, 1>                       mUnka92525;
+    ::ll::UntypedStorage<4, 12>                      mUnk9a5982;
+    ::ll::UntypedStorage<1, 1>                       mUnke2a810;
+    ::ll::UntypedStorage<8, 40>                      mUnk2bb251;
+    ::ll::UntypedStorage<1, 1>                       mUnk9930b7;
+    ::ll::UntypedStorage<8, 8>                       mUnk492934;
+    ::ll::UntypedStorage<8, 8>                       mUnk274e89;
     // NOLINTEND
-
-public:
-    // prevent constructor by default
-    TaskQueuePacedSender& operator=(TaskQueuePacedSender const&);
-    TaskQueuePacedSender(TaskQueuePacedSender const&);
-    TaskQueuePacedSender();
 
 public:
     // virtual functions
@@ -109,16 +111,6 @@ public:
 public:
     // member functions
     // NOLINTBEGIN
-    MCNAPI void EnsureStarted();
-
-    MCNAPI void MaybeProcessPackets(::webrtc::Timestamp scheduled_process_time);
-
-    MCNAPI void PostMaybeProcessPackets();
-
-    MCNAPI void SetAllowProbeWithoutMediaPacket(bool allow);
-
-    MCNAPI void SetSendBurstInterval(::webrtc::TimeDelta burst_interval);
-
     MCNAPI TaskQueuePacedSender(
         ::webrtc::Clock*                          clock,
         ::webrtc::PacingController::PacketSender* packet_sender,
@@ -126,6 +118,36 @@ public:
         ::webrtc::TimeDelta                       max_hold_back_window,
         int                                       max_hold_back_window_in_packets
     );
+
+    MCNAPI void EnsureStarted();
+
+#if defined(LL_PLAT_A)
+    MCNAPI ::webrtc::TaskQueuePacedSender::Stats GetStats() const;
+#endif
+
+    MCNAPI void MaybeProcessPackets(::webrtc::Timestamp scheduled_process_time);
+
+#if defined(LL_PLAT_A)
+    MCNAPI void OnStatsUpdated(::webrtc::TaskQueuePacedSender::Stats const& stats);
+#endif
+
+    MCNAPI void PostMaybeProcessPackets();
+
+    MCNAPI void SetAllowProbeWithoutMediaPacket(bool allow);
+
+    MCNAPI void SetSendBurstInterval(::webrtc::TimeDelta burst_interval);
+
+#if defined(LL_PLAT_A)
+    MCNAPI void UpdateStats();
+#endif
+    // NOLINTEND
+
+public:
+    // prevent constructor by default
+    // NOLINTBEGIN
+    TaskQueuePacedSender& operator=(TaskQueuePacedSender const&);
+    TaskQueuePacedSender();
+    TaskQueuePacedSender(TaskQueuePacedSender const&);
     // NOLINTEND
 
 public:
@@ -137,7 +159,7 @@ public:
 public:
     // constructor thunks
     // NOLINTBEGIN
-    MCNAPI void* $ctor(
+    MCNAPI void* $constructor(
         ::webrtc::Clock*                          clock,
         ::webrtc::PacingController::PacketSender* packet_sender,
         ::webrtc::FieldTrialsView const&          field_trials,
@@ -149,7 +171,7 @@ public:
 public:
     // destructor thunk
     // NOLINTBEGIN
-    MCNAPI void $dtor();
+    MCNAPI void $destructor();
     // NOLINTEND
 
 public:
@@ -184,16 +206,20 @@ public:
     MCNAPI ::webrtc::TimeDelta $ExpectedQueueTime() const;
 
     MCNAPI void $SetQueueTimeLimit(::webrtc::TimeDelta limit);
-
-
     // NOLINTEND
 
 public:
     // vftables
     // NOLINTBEGIN
+#if !defined(LL_PLAT_A)
+    MCNAPI static void** $vftableForRtpPacketPacer();
+#endif
+
     MCNAPI static void** $vftableForRtpPacketSender();
 
-    MCNAPI static void** $vftableForRtpPacketPacer();
+#if defined(LL_PLAT_A)
+    MCNAPI static void** $vftable();
+#endif
     // NOLINTEND
 };
 

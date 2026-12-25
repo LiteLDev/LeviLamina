@@ -9,8 +9,8 @@ struct DirectionEventData {
 public:
     // member variables
     // NOLINTBEGIN
-    ::ll::TypedStorage<1, 1, ::DirectionId> id;
-    ::ll::TypedStorage<4, 4, float>         x;
-    ::ll::TypedStorage<4, 4, float>         y;
+    ::DirectionId id;
+    float         x;
+    float         y;
     // NOLINTEND
 };

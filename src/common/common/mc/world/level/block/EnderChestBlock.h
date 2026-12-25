@@ -3,7 +3,10 @@
 #include "mc/_HeaderOutputPredefine.h"
 
 // auto generated inclusion list
+#include "mc/world/level/block/ActorBlockBase.h"
+#include "mc/world/level/block/BlockType.h"
 #include "mc/world/level/block/ChestBlock.h"
+#include "mc/world/level/block/ChestType.h"
 
 // auto generated forward declare list
 // clang-format off
@@ -12,13 +15,11 @@ struct BlockAnimateTickData;
 
 class EnderChestBlock : public ::ChestBlock {
 public:
-    // prevent constructor by default
-    EnderChestBlock();
-
-public:
     // virtual functions
     // NOLINTBEGIN
     virtual void animateTickBedrockLegacy(::BlockAnimateTickData const& tickData) const /*override*/;
+
+    virtual ~EnderChestBlock() /*override*/ = default;
     // NOLINTEND
 
 public:
@@ -28,17 +29,21 @@ public:
     // NOLINTEND
 
 public:
+    // prevent constructor by default
+    // NOLINTBEGIN
+    EnderChestBlock();
+    // NOLINTEND
+
+public:
     // constructor thunks
     // NOLINTBEGIN
-    MCNAPI void* $ctor(::std::string const& nameId, int id);
+    MCNAPI void* $constructor(::std::string const& nameId, int id);
     // NOLINTEND
 
 public:
     // virtual function thunks
     // NOLINTBEGIN
     MCNAPI void $animateTickBedrockLegacy(::BlockAnimateTickData const& tickData) const;
-
-
     // NOLINTEND
 
 public:

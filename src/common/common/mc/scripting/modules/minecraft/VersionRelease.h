@@ -11,8 +11,20 @@ struct VersionRelease {
 public:
     // member variables
     // NOLINTBEGIN
-    ::ll::TypedStorage<8, 40, ::Scripting::Version> version;
-    ::ll::TypedStorage<8, 40, ::Scripting::Version> commonDependencyVersion;
+    ::Scripting::Version version;
+    ::Scripting::Version commonDependencyVersion;
+    // NOLINTEND
+
+public:
+    // member functions
+    // NOLINTBEGIN
+    MCNAPI ~VersionRelease();
+    // NOLINTEND
+
+public:
+    // destructor thunk
+    // NOLINTBEGIN
+    MCNAPI void $destructor();
     // NOLINTEND
 };
 

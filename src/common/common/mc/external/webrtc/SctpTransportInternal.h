@@ -19,24 +19,29 @@ class SctpTransportInternal {
 public:
     // virtual functions
     // NOLINTBEGIN
+#if !defined(LL_PLAT_A)
     virtual ~SctpTransportInternal();
+#endif
 
-    virtual void SetOnConnectedCallback(::std::function<void()> callback) = 0;
+#if defined(LL_PLAT_A)
+    virtual ~SctpTransportInternal() = default;
+#endif
 
-    virtual void SetDataChannelSink(::webrtc::DataChannelSink* sink) = 0;
+    virtual void SetOnConnectedCallback(::std::function<void()>) = 0;
 
-    virtual void SetDtlsTransport(::webrtc::DtlsTransportInternal* transport) = 0;
+    virtual void SetDataChannelSink(::webrtc::DataChannelSink*) = 0;
 
-    virtual bool Start(::webrtc::SctpOptions const& options) = 0;
+    virtual void SetDtlsTransport(::webrtc::DtlsTransportInternal*) = 0;
+
+    virtual bool Start(::webrtc::SctpOptions const&) = 0;
 
     virtual bool Start(int local_sctp_port, int remote_sctp_port, int max_message_size);
 
-    virtual bool OpenStream(int sid, ::webrtc::PriorityValue priority) = 0;
+    virtual bool OpenStream(int, ::webrtc::PriorityValue) = 0;
 
-    virtual bool ResetStream(int sid) = 0;
+    virtual bool ResetStream(int) = 0;
 
-    virtual ::webrtc::RTCError
-    SendData(int sid, ::webrtc::SendDataParams const& params, ::webrtc::CopyOnWriteBuffer const& payload) = 0;
+    virtual ::webrtc::RTCError SendData(int, ::webrtc::SendDataParams const&, ::webrtc::CopyOnWriteBuffer const&) = 0;
 
     virtual bool ReadyToSendData() = 0;
 
@@ -46,33 +51,35 @@ public:
 
     virtual ::std::optional<int> max_inbound_streams() const = 0;
 
-    virtual uint64 buffered_amount(int sid) const = 0;
+    virtual uint64 buffered_amount(int) const = 0;
 
-    virtual uint64 buffered_amount_low_threshold(int sid) const = 0;
+    virtual uint64 buffered_amount_low_threshold(int) const = 0;
 
-    virtual void SetBufferedAmountLowThreshold(int sid, uint64 bytes) = 0;
+    virtual void SetBufferedAmountLowThreshold(int, uint64) = 0;
 
-    virtual void set_debug_name_for_testing(char const* debug_name) = 0;
+    virtual void set_debug_name_for_testing(char const*) = 0;
     // NOLINTEND
 
 public:
     // destructor thunk
     // NOLINTBEGIN
-    MCNAPI void $dtor();
+#if !defined(LL_PLAT_A)
+    MCNAPI void $destructor();
+#endif
     // NOLINTEND
 
 public:
     // virtual function thunks
     // NOLINTBEGIN
     MCNAPI bool $Start(int local_sctp_port, int remote_sctp_port, int max_message_size);
-
-
     // NOLINTEND
 
 public:
     // vftables
     // NOLINTBEGIN
+#if !defined(LL_PLAT_A)
     MCNAPI static void** $vftable();
+#endif
     // NOLINTEND
 };
 

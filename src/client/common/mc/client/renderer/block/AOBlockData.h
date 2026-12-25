@@ -14,10 +14,10 @@ struct AOBlockData {
 public:
     // member variables
     // NOLINTBEGIN
-    ::ll::TypedStorage<8, 8, ::Block const*>   mBlock;
-    ::ll::TypedStorage<1, 2, ::BrightnessPair> mLightColor;
-    ::ll::TypedStorage<4, 4, float>            mBrightness;
-    ::ll::TypedStorage<1, 1, bool>             mIsOpaqueFullBlock;
-    ::ll::TypedStorage<1, 1, bool>             mIsFilled;
+    ::Block const*   mBlock;
+    ::BrightnessPair mLightColor;
+    float            mBrightness;
+    bool             mIsOpaqueFullBlock;
+    bool             mIsFilled;
     // NOLINTEND
 };

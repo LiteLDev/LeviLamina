@@ -10,9 +10,9 @@
 
 // auto generated forward declare list
 // clang-format off
-struct SplitScreenInfo;
 namespace OreUI { class ClientDependencies; }
 namespace OreUI { class GameDependencies; }
+struct SplitScreenInfo;
 // clang-format on
 
 namespace OreUI {
@@ -21,16 +21,18 @@ class SplitScreenQuery : public ::OreUI::QueryBase<::OreUI::SplitScreenQuery> {
 public:
     // member variables
     // NOLINTBEGIN
-    ::ll::TypedStorage<8, 176, ::OreUI::Property<bool, bool>>                                     mIsPrimaryUser;
-    ::ll::TypedStorage<8, 176, ::OreUI::Property<int, int>>                                       mSplitScreenPosition;
-    ::ll::TypedStorage<8, 176, ::OreUI::Property<int, int>>                                       mActivePlayers;
-    ::ll::TypedStorage<8, 176, ::OreUI::Property<::SplitScreenDirection, ::SplitScreenDirection>> mSplitScreenDirection;
-    ::ll::TypedStorage<8, 16, ::Bedrock::PubSub::Subscription>                                    mChangeToken;
+    ::OreUI::Property<bool, bool>                                     mIsPrimaryUser;
+    ::OreUI::Property<int, int>                                       mSplitScreenPosition;
+    ::OreUI::Property<int, int>                                       mActivePlayers;
+    ::OreUI::Property<::SplitScreenDirection, ::SplitScreenDirection> mSplitScreenDirection;
+    ::Bedrock::PubSub::Subscription                                   mChangeToken;
     // NOLINTEND
 
 public:
-    // prevent constructor by default
-    SplitScreenQuery();
+    // virtual functions
+    // NOLINTBEGIN
+    virtual ~SplitScreenQuery() /*override*/ = default;
+    // NOLINTEND
 
 public:
     // member functions
@@ -41,9 +43,33 @@ public:
     // NOLINTEND
 
 public:
+    // prevent constructor by default
+    // NOLINTBEGIN
+    SplitScreenQuery();
+    // NOLINTEND
+
+public:
     // constructor thunks
     // NOLINTBEGIN
-    MCNAPI void* $ctor(::OreUI::GameDependencies const& game, ::OreUI::ClientDependencies const& client);
+    MCNAPI void* $constructor(::OreUI::GameDependencies const& game, ::OreUI::ClientDependencies const& client);
+    // NOLINTEND
+
+public:
+    // destructor thunk
+    // NOLINTBEGIN
+#if defined(LL_PLAT_A)
+    MCNAPI void $destructor();
+#endif
+    // NOLINTEND
+
+public:
+    // vftables
+    // NOLINTBEGIN
+#if defined(LL_PLAT_A)
+    MCNAPI static void** $vftable();
+
+    MCNAPI static void** $vftableForPropertyObject();
+#endif
     // NOLINTEND
 };
 

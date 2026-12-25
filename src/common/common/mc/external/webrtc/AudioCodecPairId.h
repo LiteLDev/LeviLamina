@@ -4,7 +4,7 @@
 
 namespace webrtc {
 
-class AudioCodecPairId {
+class AudioCodecPairId : public ::ll::IndirectReturn<AudioCodecPairId> {
 public:
     // member variables
     // NOLINTBEGIN
@@ -12,10 +12,31 @@ public:
     // NOLINTEND
 
 public:
+    // special member functions without symbols
+    // NOLINTBEGIN
+    AudioCodecPairId() = default;
+
+    AudioCodecPairId(::webrtc::AudioCodecPairId&&) = default;
+
+    explicit AudioCodecPairId(uint64);
+
+#if defined(LL_PLAT_A)
+    AudioCodecPairId(::webrtc::AudioCodecPairId const&) = default;
+
+    ::webrtc::AudioCodecPairId& operator=(::webrtc::AudioCodecPairId const&) = default;
+
+    ::webrtc::AudioCodecPairId& operator=(::webrtc::AudioCodecPairId&&) = default;
+#endif
+    // NOLINTEND
+
+public:
     // prevent constructor by default
+    // NOLINTBEGIN
+#if !defined(LL_PLAT_A)
     AudioCodecPairId& operator=(AudioCodecPairId const&);
     AudioCodecPairId(AudioCodecPairId const&);
-    AudioCodecPairId();
+#endif
+    // NOLINTEND
 
 public:
     // static functions

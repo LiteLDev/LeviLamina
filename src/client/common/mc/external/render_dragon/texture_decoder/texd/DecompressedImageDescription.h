@@ -11,10 +11,10 @@ struct DecompressedImageDescription {
 public:
     // member variables
     // NOLINTBEGIN
-    ::ll::TypedStorage<4, 4, ::texd::PixelFormat> pixelFormat;
-    ::ll::TypedStorage<1, 1, bool>                isLinear;
-    ::ll::TypedStorage<4, 4, uint>                width;
-    ::ll::TypedStorage<4, 4, uint>                height;
+    ::texd::PixelFormat pixelFormat;
+    bool                isLinear;
+    uint                width;
+    uint                height;
     // NOLINTEND
 };
 

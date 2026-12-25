@@ -3,7 +3,6 @@
 #include "mc/_HeaderOutputPredefine.h"
 
 enum class ContentFlags : uint64 {
-    // bitfield representation
     None         = 0,
     Cached       = 1ull << 0,
     Invalid      = 1ull << 1,

@@ -19,9 +19,27 @@ public:
 public:
     // member variables
     // NOLINTBEGIN
-    ::ll::TypedStorage<4, 8, ::Vec2>                             pos;
-    ::ll::TypedStorage<4, 4, uint>                               id;
-    ::ll::TypedStorage<4, 4, ::OreUI::TouchEventData::EventType> type;
+    ::Vec2                             pos;
+    uint                               id;
+    ::OreUI::TouchEventData::EventType type;
+    // NOLINTEND
+
+public:
+    // special member functions without symbols
+    // NOLINTBEGIN
+#if defined(LL_PLAT_C)
+    TouchEventData(::Vec2, uint, ::OreUI::TouchEventData::EventType);
+#endif
+
+#if defined(LL_PLAT_A)
+    TouchEventData(::Vec2 const, uint const, ::OreUI::TouchEventData::EventType const);
+#endif
+    // NOLINTEND
+
+public:
+    // prevent constructor by default
+    // NOLINTBEGIN
+    TouchEventData();
     // NOLINTEND
 };
 

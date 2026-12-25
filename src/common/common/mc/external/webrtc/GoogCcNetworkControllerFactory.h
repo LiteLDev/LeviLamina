@@ -19,14 +19,8 @@ class GoogCcNetworkControllerFactory : public ::webrtc::NetworkControllerFactory
 public:
     // member variables
     // NOLINTBEGIN
-    ::ll::UntypedStorage<8, 16> mUnk8703af;
+    ::ll::UntypedStorage<8, 16> mUnk4d1b19;
     // NOLINTEND
-
-public:
-    // prevent constructor by default
-    GoogCcNetworkControllerFactory& operator=(GoogCcNetworkControllerFactory const&);
-    GoogCcNetworkControllerFactory(GoogCcNetworkControllerFactory const&);
-    GoogCcNetworkControllerFactory();
 
 public:
     // virtual functions
@@ -46,9 +40,30 @@ public:
     // NOLINTEND
 
 public:
+    // special member functions without symbols
+    // NOLINTBEGIN
+    GoogCcNetworkControllerFactory() = default;
+    // NOLINTEND
+
+public:
+    // prevent constructor by default
+    // NOLINTBEGIN
+    GoogCcNetworkControllerFactory& operator=(GoogCcNetworkControllerFactory const&);
+    GoogCcNetworkControllerFactory(GoogCcNetworkControllerFactory const&);
+    // NOLINTEND
+
+public:
     // constructor thunks
     // NOLINTBEGIN
-    MCNAPI void* $ctor(::webrtc::GoogCcFactoryConfig config);
+    MCNAPI void* $constructor(::webrtc::GoogCcFactoryConfig config);
+    // NOLINTEND
+
+public:
+    // destructor thunk
+    // NOLINTBEGIN
+#if defined(LL_PLAT_A)
+    MCNAPI void $destructor();
+#endif
     // NOLINTEND
 
 public:
@@ -57,8 +72,6 @@ public:
     MCNAPI ::std::unique_ptr<::webrtc::NetworkControllerInterface> $Create(::webrtc::NetworkControllerConfig config);
 
     MCNAPI ::webrtc::TimeDelta $GetProcessInterval() const;
-
-
     // NOLINTEND
 
 public:

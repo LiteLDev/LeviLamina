@@ -7,20 +7,21 @@
 #include "mc/network/Packet.h"
 #include "mc/network/packet/DimensionDataPacketPayload.h"
 #include "mc/network/packet/cerealize/core/SerializationMode.h"
-#include "mc/platform/Result.h"
 
 // auto generated forward declare list
 // clang-format off
 class BinaryStream;
 class ReadOnlyBinaryStream;
+namespace Bedrock { template <typename T0, typename T1> class Result; }
 namespace cereal { struct ReflectionCtx; }
 // clang-format on
 
-class DimensionDataPacket : public ::ll::PayloadPacket<::DimensionDataPacketPayload> {
+class DimensionDataPacket : public ::Packet {
 public:
     // member variables
     // NOLINTBEGIN
-    ::ll::TypedStorage<4, 4, ::SerializationMode> mSerializationMode;
+    ::DimensionDataPacketPayload mPayload;
+    ::SerializationMode          mSerializationMode;
     // NOLINTEND
 
 public:
@@ -42,10 +43,17 @@ public:
 
     virtual void write(::BinaryStream& stream, ::cereal::ReflectionCtx const& reflectionCtx) const /*override*/;
 
-    virtual void write(::BinaryStream& stream) const /*override*/;
-
+#if defined(LL_PLAT_A)
     virtual ::Bedrock::Result<void>
     read(::ReadOnlyBinaryStream& bitStream, ::cereal::ReflectionCtx const& reflectionCtx) /*override*/;
+#endif
+
+    virtual void write(::BinaryStream& stream) const /*override*/;
+
+#if !defined(LL_PLAT_A)
+    virtual ::Bedrock::Result<void>
+    read(::ReadOnlyBinaryStream& bitStream, ::cereal::ReflectionCtx const& reflectionCtx) /*override*/;
+#endif
 
     virtual bool disallowBatching() const /*override*/;
 
@@ -60,7 +68,7 @@ public:
     virtual ::Bedrock::Result<void>
     _read(::ReadOnlyBinaryStream& stream, ::cereal::ReflectionCtx const& reflectionCtx) /*override*/;
 
-    virtual ~DimensionDataPacket() /*override*/;
+    virtual ~DimensionDataPacket() /*override*/ = default;
     // NOLINTEND
 
 public:
@@ -74,15 +82,15 @@ public:
 public:
     // constructor thunks
     // NOLINTBEGIN
-    MCNAPI void* $ctor();
+    MCNAPI void* $constructor();
 
-    MCNAPI void* $ctor(::DimensionDataPacketPayload payload);
+    MCNAPI void* $constructor(::DimensionDataPacketPayload payload);
     // NOLINTEND
 
 public:
     // destructor thunk
     // NOLINTBEGIN
-    MCNAPI void $dtor();
+    MCNAPI void $destructor();
     // NOLINTEND
 
 public:
@@ -104,10 +112,17 @@ public:
 
     MCNAPI void $write(::BinaryStream& stream, ::cereal::ReflectionCtx const& reflectionCtx) const;
 
-    MCAPI void $write(::BinaryStream& stream) const;
-
+#if defined(LL_PLAT_A)
     MCNAPI ::Bedrock::Result<void>
     $read(::ReadOnlyBinaryStream& bitStream, ::cereal::ReflectionCtx const& reflectionCtx);
+#endif
+
+    LL_PLATVAL_CA(MCAPI, MCNAPI) void $write(::BinaryStream& stream) const;
+
+#if !defined(LL_PLAT_A)
+    MCNAPI ::Bedrock::Result<void>
+    $read(::ReadOnlyBinaryStream& bitStream, ::cereal::ReflectionCtx const& reflectionCtx);
+#endif
 
     MCNAPI bool $disallowBatching() const;
 
@@ -120,8 +135,6 @@ public:
     MCNAPI ::Bedrock::Result<void> $_read(::ReadOnlyBinaryStream& stream);
 
     MCNAPI ::Bedrock::Result<void> $_read(::ReadOnlyBinaryStream& stream, ::cereal::ReflectionCtx const& reflectionCtx);
-
-
     // NOLINTEND
 
 public:

@@ -21,15 +21,39 @@ public:
 public:
     // member variables
     // NOLINTBEGIN
-    ::ll::TypedStorage<4, 4, ::ScriptModuleDebugUtilities::ScriptDiagnosticsViewTableOptions::DisplayType> mDisplayType;
-    ::ll::TypedStorage<8, 40, ::std::optional<::std::string>>                                              mKeyLabel;
-    ::ll::TypedStorage<8, 32, ::std::optional<::std::vector<::std::string>>>                               mValueLabels;
+    ::ScriptModuleDebugUtilities::ScriptDiagnosticsViewTableOptions::DisplayType mDisplayType;
+    ::std::optional<::std::string>                                               mKeyLabel;
+    ::std::optional<::std::vector<::std::string>>                                mValueLabels;
     // NOLINTEND
 
 public:
     // member functions
     // NOLINTBEGIN
+    MCNAPI ~ScriptDiagnosticsViewTableOptions();
+
+#if !defined(LL_PLAT_A)
+    MCNAPI ::ScriptModuleDebugUtilities::ScriptDiagnosticsViewTableOptions&
+    operator=(::ScriptModuleDebugUtilities::ScriptDiagnosticsViewTableOptions const&);
+#endif
+
     MCNAPI bool operator==(::ScriptModuleDebugUtilities::ScriptDiagnosticsViewTableOptions const& other) const;
+
+#if defined(LL_PLAT_A)
+    MCNAPI ScriptDiagnosticsViewTableOptions(::ScriptModuleDebugUtilities::ScriptDiagnosticsViewTableOptions const&);
+#endif
+    // NOLINTEND
+
+public:
+    // prevent constructor by default
+    // NOLINTBEGIN
+#if !defined(LL_PLAT_A)
+    ScriptDiagnosticsViewTableOptions();
+    ScriptDiagnosticsViewTableOptions(ScriptDiagnosticsViewTableOptions const&);
+#endif
+
+#if defined(LL_PLAT_A)
+    ScriptDiagnosticsViewTableOptions& operator=(ScriptDiagnosticsViewTableOptions const&);
+#endif
     // NOLINTEND
 
 public:
@@ -38,6 +62,20 @@ public:
     MCNAPI static ::Scripting::InterfaceBinding bind();
 
     MCNAPI static ::Scripting::EnumBinding bindTypeEnum();
+    // NOLINTEND
+
+public:
+    // constructor thunks
+    // NOLINTBEGIN
+#if defined(LL_PLAT_A)
+    MCNAPI void* $constructor(::ScriptModuleDebugUtilities::ScriptDiagnosticsViewTableOptions const&);
+#endif
+    // NOLINTEND
+
+public:
+    // destructor thunk
+    // NOLINTBEGIN
+    MCNAPI void $destructor();
     // NOLINTEND
 };
 

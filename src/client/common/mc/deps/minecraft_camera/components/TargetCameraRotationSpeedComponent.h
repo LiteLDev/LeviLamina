@@ -8,7 +8,7 @@ struct TargetCameraRotationSpeedComponent {
 public:
     // member variables
     // NOLINTBEGIN
-    ::ll::TypedStorage<4, 4, float> mCameraRotationSpeed;
+    float mCameraRotationSpeed;
     // NOLINTEND
 };
 

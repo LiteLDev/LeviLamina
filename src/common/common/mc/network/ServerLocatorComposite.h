@@ -4,10 +4,12 @@
 
 // auto generated inclusion list
 #include "mc/deps/core/utility/NonOwnerPointer.h"
+#if !defined(LL_PLAT_S)
 #include "mc/network/PermissionIPv6.h"
 #include "mc/network/PermissionLAN.h"
 #include "mc/network/RakNetServerLANVisibility.h"
 #include "mc/network/RakPeerHelper.h"
+#endif
 #include "mc/network/ServerConnectivityTestResult.h"
 #include "mc/network/StubServerLocator.h"
 #include "mc/platform/brstd/copyable_function.h"
@@ -15,39 +17,47 @@
 
 // auto generated forward declare list
 // clang-format off
+#if !defined(LL_PLAT_S)
 class AppPlatform;
+#endif
 class AsynchronousIPResolver;
 class NetworkSessionOwner;
+#if !defined(LL_PLAT_S)
 class RakNetConnector;
+#endif
 class TransportEndpointCache;
+#if !defined(LL_PLAT_S)
+namespace Bedrock::Http { class DispatcherInterface; }
+#endif
+namespace Bedrock::PubSub { class Subscription; }
+namespace Social { struct Nonce; }
+#if !defined(LL_PLAT_S)
 struct NetherNetConnector;
+#endif
 struct PingedCompatibleServer;
 struct PortPair;
 struct ServerSupportedAuthenticationTypes;
-namespace Bedrock::Http { class DispatcherInterface; }
-namespace Bedrock::PubSub { class Subscription; }
-namespace Social { struct Nonce; }
 // clang-format on
 
 class ServerLocatorComposite : public ::StubServerLocator {
 public:
     // member variables
     // NOLINTBEGIN
-    ::ll::UntypedStorage<8, 24> mUnkff7b44;
-    ::ll::UntypedStorage<8, 8>  mUnk46d7e3;
-    ::ll::UntypedStorage<8, 8>  mUnk53642b;
+    ::ll::UntypedStorage<8, 24> mUnk98a3d1;
+    ::ll::UntypedStorage<8, 8>  mUnk55e1db;
+    ::ll::UntypedStorage<8, 8>  mUnk2808e2;
     // NOLINTEND
-
-public:
-    // prevent constructor by default
-    ServerLocatorComposite& operator=(ServerLocatorComposite const&);
-    ServerLocatorComposite(ServerLocatorComposite const&);
-    ServerLocatorComposite();
 
 public:
     // virtual functions
     // NOLINTBEGIN
+#if defined(LL_PLAT_S)
     virtual ~ServerLocatorComposite() /*override*/ = default;
+#endif
+
+#if !defined(LL_PLAT_S)
+    virtual ~ServerLocatorComposite() /*override*/;
+#endif
 
     virtual void startAnnouncingServer(
         ::std::string const&                 playerName,
@@ -94,12 +104,14 @@ public:
 public:
     // member functions
     // NOLINTBEGIN
-#ifdef LL_PLAT_C
+#if defined(LL_PLAT_C)
     MCNAPI ServerLocatorComposite(
         ::Bedrock::NotNullNonOwnerPtr<::NetworkSessionOwner> networkSessionOwner,
         ::brstd::copyable_function<bool() const>             isNetworkAllowed
     );
+#endif
 
+#if !defined(LL_PLAT_S)
     MCNAPI void initializeNetherNetServerLocator(
         ::Bedrock::NotNullNonOwnerPtr<::NetherNetConnector>&&               connector,
         ::Bedrock::NonOwnerPointer<::AppPlatform> const&                    appPlatform,
@@ -117,13 +129,9 @@ public:
         ::Bedrock::NonOwnerPointer<::AppPlatform> const& appPlatform
     );
 #endif
-    // NOLINTEND
 
-public:
-    // constructor thunks
-    // NOLINTBEGIN
-#ifdef LL_PLAT_C
-    MCNAPI void* $ctor(
+#if defined(LL_PLAT_A)
+    MCNAPI ServerLocatorComposite(
         ::Bedrock::NotNullNonOwnerPtr<::NetworkSessionOwner> networkSessionOwner,
         ::brstd::copyable_function<bool() const>             isNetworkAllowed
     );
@@ -131,9 +139,54 @@ public:
     // NOLINTEND
 
 public:
+    // special member functions without symbols
+    // NOLINTBEGIN
+#if defined(LL_PLAT_S)
+    ServerLocatorComposite(
+        ::Bedrock::NotNullNonOwnerPtr<::NetworkSessionOwner> networkSessionOwner,
+        ::brstd::copyable_function<bool() const>             isNetworkAllowed
+    );
+#endif
+    // NOLINTEND
+
+public:
+    // prevent constructor by default
+    // NOLINTBEGIN
+    ServerLocatorComposite& operator=(ServerLocatorComposite const&);
+    ServerLocatorComposite();
+    ServerLocatorComposite(ServerLocatorComposite const&);
+    // NOLINTEND
+
+public:
+    // constructor thunks
+    // NOLINTBEGIN
+#if defined(LL_PLAT_C)
+    MCNAPI void* $constructor(
+        ::Bedrock::NotNullNonOwnerPtr<::NetworkSessionOwner> networkSessionOwner,
+        ::brstd::copyable_function<bool() const>             isNetworkAllowed
+    );
+#endif
+
+#if defined(LL_PLAT_A)
+    MCNAPI void* $constructor(
+        ::Bedrock::NotNullNonOwnerPtr<::NetworkSessionOwner> networkSessionOwner,
+        ::brstd::copyable_function<bool() const>             isNetworkAllowed
+    );
+#endif
+    // NOLINTEND
+
+public:
+    // destructor thunk
+    // NOLINTBEGIN
+#if defined(LL_PLAT_A)
+    MCNAPI void $destructor();
+#endif
+    // NOLINTEND
+
+public:
     // virtual function thunks
     // NOLINTBEGIN
-#ifdef LL_PLAT_C
+#if !defined(LL_PLAT_S)
     MCNAPI void $startAnnouncingServer(
         ::std::string const&                 playerName,
         ::std::string const&                 worldName,
@@ -175,7 +228,13 @@ public:
 
     MCNAPI void $_onEnable();
 #endif
+    // NOLINTEND
 
-
+public:
+    // vftables
+    // NOLINTBEGIN
+#if defined(LL_PLAT_A)
+    MCNAPI static void** $vftable();
+#endif
     // NOLINTEND
 };

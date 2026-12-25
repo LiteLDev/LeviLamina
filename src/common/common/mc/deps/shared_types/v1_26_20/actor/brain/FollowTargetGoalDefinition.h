@@ -18,24 +18,25 @@ struct FollowTargetGoalDefinition : public ::SharedTypes::v1_26_10::Brain::BaseG
 public:
     // member variables
     // NOLINTBEGIN
-    ::ll::TypedStorage<4, 4, float> mSpeedModifier;
-    ::ll::TypedStorage<4, 4, float> mMinRange;
-    ::ll::TypedStorage<
-        8,
-        48,
-        ::SharedTypes::v1_21_130::Brain::MemoryIdentifierDefinition<::SharedTypes::Brain::EntityRef>>
-        mTargetMemory;
+    float                                                                                        mSpeedModifier;
+    float                                                                                        mMinRange;
+    ::SharedTypes::v1_21_130::Brain::MemoryIdentifierDefinition<::SharedTypes::Brain::EntityRef> mTargetMemory;
     // NOLINTEND
-
-public:
-    // prevent constructor by default
-    FollowTargetGoalDefinition& operator=(FollowTargetGoalDefinition const&);
-    FollowTargetGoalDefinition();
 
 public:
     // member functions
     // NOLINTBEGIN
+#if !defined(LL_PLAT_A)
     MCNAPI FollowTargetGoalDefinition(::SharedTypes::v1_26_20::Brain::MemoryGoals::FollowTargetGoalDefinition const&);
+#endif
+    // NOLINTEND
+
+public:
+    // prevent constructor by default
+    // NOLINTBEGIN
+#if !defined(LL_PLAT_A)
+    FollowTargetGoalDefinition& operator=(FollowTargetGoalDefinition const&);
+#endif
     // NOLINTEND
 
 public:
@@ -47,13 +48,17 @@ public:
 public:
     // static variables
     // NOLINTBEGIN
-    MCNAPI static ::std::string_view const& NAME();
+#if !defined(LL_PLAT_A)
+    MCAPI static ::std::string_view const& NAME();
+#endif
     // NOLINTEND
 
 public:
     // constructor thunks
     // NOLINTBEGIN
-    MCNAPI void* $ctor(::SharedTypes::v1_26_20::Brain::MemoryGoals::FollowTargetGoalDefinition const&);
+#if !defined(LL_PLAT_A)
+    MCNAPI void* $constructor(::SharedTypes::v1_26_20::Brain::MemoryGoals::FollowTargetGoalDefinition const&);
+#endif
     // NOLINTEND
 };
 

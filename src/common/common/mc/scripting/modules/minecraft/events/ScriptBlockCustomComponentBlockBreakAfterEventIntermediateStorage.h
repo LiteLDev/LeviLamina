@@ -22,20 +22,37 @@ public:
     public:
         // member variables
         // NOLINTBEGIN
-        ::ll::TypedStorage<4, 12, ::BlockPos const> mPos;
+        ::BlockPos const mPos;
+        // NOLINTEND
+
+    public:
+        // special member functions without symbols
+        // NOLINTBEGIN
+        BlockCause() = default;
+
+        explicit BlockCause(::BlockPos);
         // NOLINTEND
     };
 
 public:
     // member variables
     // NOLINTBEGIN
-    ::ll::TypedStorage<8, 104, ::std::optional<::ScriptModuleMinecraft::ScriptActorData> const> mEntity;
-    ::ll::TypedStorage<
-        4,
-        16,
-        ::std::optional<::ScriptModuleMinecraft::ScriptBlockCustomComponentBlockBreakAfterEventIntermediateStorage::
-                            BlockCause> const>
+    ::std::optional<::ScriptModuleMinecraft::ScriptActorData> const mEntity;
+    ::std::optional<
+        ::ScriptModuleMinecraft::ScriptBlockCustomComponentBlockBreakAfterEventIntermediateStorage::BlockCause> const
         mDestructionCauseBlock;
+    // NOLINTEND
+
+public:
+    // member functions
+    // NOLINTBEGIN
+    MCNAPI ~ScriptBlockCustomComponentBlockBreakAfterEventIntermediateStorage();
+    // NOLINTEND
+
+public:
+    // destructor thunk
+    // NOLINTBEGIN
+    MCNAPI void $destructor();
     // NOLINTEND
 };
 

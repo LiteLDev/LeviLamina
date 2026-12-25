@@ -18,22 +18,16 @@ class LanWorldListFacet : public ::OreUI::FacetBase_DEPRECATED<::OreUI::LanWorld
 public:
     // member variables
     // NOLINTBEGIN
-    ::ll::TypedStorage<1, 1, bool>                              mIsDirty;
-    ::ll::TypedStorage<8, 24, ::std::vector<::OreUI::LanWorld>> mLanWorlds;
-    ::ll::TypedStorage<8, 8, ::World::LanServerWorldList&>      mLanServerWorldList;
-    ::ll::TypedStorage<8, 16, ::Bedrock::PubSub::Subscription>  mOnChangeSubscriber;
+    bool                             mIsDirty;
+    ::std::vector<::OreUI::LanWorld> mLanWorlds;
+    ::World::LanServerWorldList&     mLanServerWorldList;
+    ::Bedrock::PubSub::Subscription  mOnChangeSubscriber;
     // NOLINTEND
-
-public:
-    // prevent constructor by default
-    LanWorldListFacet& operator=(LanWorldListFacet const&);
-    LanWorldListFacet(LanWorldListFacet const&);
-    LanWorldListFacet();
 
 public:
     // virtual functions
     // NOLINTBEGIN
-    virtual ~LanWorldListFacet() /*override*/ = default;
+    virtual ~LanWorldListFacet() /*override*/;
 
     virtual bool update() /*override*/;
     // NOLINTEND
@@ -47,15 +41,31 @@ public:
     // NOLINTEND
 
 public:
+    // prevent constructor by default
+    // NOLINTBEGIN
+    LanWorldListFacet& operator=(LanWorldListFacet const&);
+    LanWorldListFacet();
+    LanWorldListFacet(LanWorldListFacet const&);
+    // NOLINTEND
+
+public:
     // static variables
     // NOLINTBEGIN
-    MCNAPI static ::std::add_lvalue_reference_t<char const[]> NAME();
+    MCNAPI static ::std::add_lvalue_reference_t<char const[21]> NAME();
     // NOLINTEND
 
 public:
     // constructor thunks
     // NOLINTBEGIN
-    MCNAPI void* $ctor(::World::LanServerWorldList& lanServerWorldList);
+    MCNAPI void* $constructor(::World::LanServerWorldList& lanServerWorldList);
+    // NOLINTEND
+
+public:
+    // destructor thunk
+    // NOLINTBEGIN
+#if defined(LL_PLAT_A)
+    MCNAPI void $destructor();
+#endif
     // NOLINTEND
 
 public:

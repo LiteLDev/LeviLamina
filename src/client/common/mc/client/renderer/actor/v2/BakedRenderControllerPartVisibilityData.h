@@ -6,7 +6,7 @@ struct BakedRenderControllerPartVisibilityData {
 public:
     // member variables
     // NOLINTBEGIN
-    ::ll::TypedStorage<4, 4, uint> mExpressionOffset;
-    ::ll::TypedStorage<4, 4, uint> mExpressionCount;
+    uint mExpressionOffset;
+    uint mExpressionCount;
     // NOLINTEND
 };

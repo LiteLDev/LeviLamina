@@ -10,10 +10,10 @@
 // clang-format off
 class HashedString;
 class RenderParams;
-struct MolangScriptArg;
 namespace Json { class Value; }
 namespace Molang::details { class ExpressionNode; }
 namespace Molang::details { class SourceTree; }
+struct MolangScriptArg;
 // clang-format on
 
 namespace Molang::details {

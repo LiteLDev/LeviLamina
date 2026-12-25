@@ -11,8 +11,20 @@ struct CodeBuilderSourcePacketPayload {
 public:
     // member variables
     // NOLINTBEGIN
-    ::ll::TypedStorage<1, 1, ::CodeBuilderStorageQueryOptions::Operation> mOperation;
-    ::ll::TypedStorage<1, 1, ::CodeBuilderStorageQueryOptions::Category>  mCategory;
-    ::ll::TypedStorage<1, 1, ::CodeBuilderExecutionState::CodeStatus>     mCodeStatus;
+    ::CodeBuilderStorageQueryOptions::Operation mOperation;
+    ::CodeBuilderStorageQueryOptions::Category  mCategory;
+    ::CodeBuilderExecutionState::CodeStatus     mCodeStatus;
+    // NOLINTEND
+
+public:
+    // special member functions without symbols
+    // NOLINTBEGIN
+    CodeBuilderSourcePacketPayload() = default;
+
+    CodeBuilderSourcePacketPayload(
+        ::CodeBuilderStorageQueryOptions::Operation,
+        ::CodeBuilderStorageQueryOptions::Category,
+        ::CodeBuilderExecutionState::CodeStatus
+    );
     // NOLINTEND
 };

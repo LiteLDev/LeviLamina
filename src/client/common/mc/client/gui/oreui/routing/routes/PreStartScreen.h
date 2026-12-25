@@ -20,14 +20,8 @@ class PreStartScreen : public ::OreUI::IEntryPoint {
 public:
     // member variables
     // NOLINTBEGIN
-    ::ll::TypedStorage<8, 8, ::ui::ScreenTechStackSelector const&> mScreenTechStackSelector;
+    ::ui::ScreenTechStackSelector const& mScreenTechStackSelector;
     // NOLINTEND
-
-public:
-    // prevent constructor by default
-    PreStartScreen& operator=(PreStartScreen const&);
-    PreStartScreen(PreStartScreen const&);
-    PreStartScreen();
 
 public:
     // virtual functions
@@ -39,12 +33,38 @@ public:
         ::SceneFactory&                                     sceneFactory,
         ::Bedrock::NotNullNonOwnerPtr<::ISceneStack> const& sceneStack
     ) const /*override*/;
+
+    virtual ~PreStartScreen() /*override*/ = default;
+    // NOLINTEND
+
+public:
+    // member functions
+    // NOLINTBEGIN
+#if defined(LL_PLAT_A)
+    MCNAPI explicit PreStartScreen(::ui::ScreenTechStackSelector const& screenTechStackSelector);
+#endif
+    // NOLINTEND
+
+public:
+    // special member functions without symbols
+    // NOLINTBEGIN
+#if defined(LL_PLAT_C)
+    explicit PreStartScreen(::ui::ScreenTechStackSelector const& screenTechStackSelector);
+#endif
+    // NOLINTEND
+
+public:
+    // prevent constructor by default
+    // NOLINTBEGIN
+    PreStartScreen& operator=(PreStartScreen const&);
+    PreStartScreen();
+    PreStartScreen(PreStartScreen const&);
     // NOLINTEND
 
 public:
     // static variables
     // NOLINTBEGIN
-    MCNAPI static ::std::add_lvalue_reference_t<char const[]> ACCESSIBILITY_SETTINGS_ROUTE();
+    MCNAPI static ::std::add_lvalue_reference_t<char const[34]> ACCESSIBILITY_SETTINGS_ROUTE();
 
     MCNAPI static ::std::add_lvalue_reference_t<char const[21]> AUTO_SAVE_WARNING_ROUTE();
 
@@ -52,9 +72,17 @@ public:
 
     MCNAPI static ::std::add_lvalue_reference_t<char const[23]> MSA_PROFILE_ROUTE();
 
-    MCNAPI static ::std::add_lvalue_reference_t<char const[]> ROUTE();
+    MCNAPI static ::std::add_lvalue_reference_t<char const[11]> ROUTE();
 
     MCNAPI static ::std::add_lvalue_reference_t<char const[23]> SAFE_AREA_WARNING_ROUTE();
+    // NOLINTEND
+
+public:
+    // constructor thunks
+    // NOLINTBEGIN
+#if defined(LL_PLAT_A)
+    MCNAPI void* $constructor(::ui::ScreenTechStackSelector const& screenTechStackSelector);
+#endif
     // NOLINTEND
 
 public:

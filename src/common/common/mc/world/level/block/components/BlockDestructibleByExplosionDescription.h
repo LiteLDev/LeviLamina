@@ -14,7 +14,7 @@ struct BlockDestructibleByExplosionDescription : public ::BlockComponentDescript
 public:
     // member variables
     // NOLINTBEGIN
-    ::ll::TypedStorage<4, 4, float> mExplosionResistance;
+    float mExplosionResistance;
     // NOLINTEND
 
 public:
@@ -31,24 +31,53 @@ public:
     virtual void initializeComponent(::BlockComponentStorage& blockComponentStorage) const /*override*/;
 
     virtual void initializeComponentFromCode(::BlockComponentStorage& blockComponentStorage) const /*override*/;
+
+    virtual ~BlockDestructibleByExplosionDescription() /*override*/ = default;
+    // NOLINTEND
+
+public:
+    // member functions
+    // NOLINTBEGIN
+#if defined(LL_PLAT_A)
+    MCNAPI explicit BlockDestructibleByExplosionDescription(float explosionResistance);
+#endif
+    // NOLINTEND
+
+public:
+    // special member functions without symbols
+    // NOLINTBEGIN
+    BlockDestructibleByExplosionDescription() = default;
+
+#if !defined(LL_PLAT_A)
+    explicit BlockDestructibleByExplosionDescription(float explosionResistance);
+#endif
     // NOLINTEND
 
 public:
     // static variables
     // NOLINTBEGIN
+#if !defined(LL_PLAT_A)
     MCNAPI static ::std::string const& NameID();
+#endif
+    // NOLINTEND
+
+public:
+    // constructor thunks
+    // NOLINTBEGIN
+#if defined(LL_PLAT_A)
+    MCNAPI void* $constructor(float explosionResistance);
+#endif
     // NOLINTEND
 
 public:
     // virtual function thunks
     // NOLINTBEGIN
-    MCAPI ::std::string const& $getName() const;
+    LL_PLATVAL_CA(MCAPI, MCNAPI)::std::string const& $getName() const;
 
-    MCAPI void $initializeComponent(::BlockComponentStorage& blockComponentStorage) const;
+    LL_PLATVAL_CA(MCAPI, MCNAPI) void $initializeComponent(::BlockComponentStorage& blockComponentStorage) const;
 
-    MCFOLD void $initializeComponentFromCode(::BlockComponentStorage& blockComponentStorage) const;
-
-
+    LL_PLATVAL_CA(MCFOLD, MCNAPI)
+    void $initializeComponentFromCode(::BlockComponentStorage& blockComponentStorage) const;
     // NOLINTEND
 
 public:

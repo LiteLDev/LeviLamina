@@ -3,7 +3,6 @@
 #include "mc/_HeaderOutputPredefine.h"
 
 // auto generated inclusion list
-#include "mc/deps/core/utility/pub_sub/Connector.h"
 #include "mc/deps/core/utility/pub_sub/Publisher.h"
 #include "mc/world/level/chunk/ILevelChunkEventManagerConnector.h"
 
@@ -12,6 +11,7 @@
 class ChunkSource;
 class ILevelChunkEventManagerProxy;
 class LevelChunk;
+namespace Bedrock::PubSub { template <typename T0> class Connector; }
 namespace Bedrock::PubSub::ThreadModel { struct MultiThreaded; }
 // clang-format on
 
@@ -19,35 +19,20 @@ class LevelChunkEventManager : public ::ILevelChunkEventManagerConnector {
 public:
     // member variables
     // NOLINTBEGIN
-    ::ll::TypedStorage<
-        8,
-        128,
-        ::Bedrock::PubSub::
-            Publisher<void(::ChunkSource&, ::LevelChunk&, int), ::Bedrock::PubSub::ThreadModel::MultiThreaded, 0>>
-        mOnChunkLoadedPublisher;
-    ::ll::TypedStorage<
-        8,
-        128,
-        ::Bedrock::PubSub::
-            Publisher<void(::ChunkSource&, ::LevelChunk&), ::Bedrock::PubSub::ThreadModel::MultiThreaded, 0>>
+    ::Bedrock::PubSub::
+        Publisher<void(::ChunkSource&, ::LevelChunk&, int), ::Bedrock::PubSub::ThreadModel::MultiThreaded, 0>
+            mOnChunkLoadedPublisher;
+    ::Bedrock::PubSub::Publisher<void(::ChunkSource&, ::LevelChunk&), ::Bedrock::PubSub::ThreadModel::MultiThreaded, 0>
         mOnChunkReloadedPublisher;
-    ::ll::TypedStorage<
-        8,
-        128,
-        ::Bedrock::PubSub::Publisher<void(::LevelChunk&), ::Bedrock::PubSub::ThreadModel::MultiThreaded, 0>>
-        mOnChunkDiscardedPublisher;
-    ::ll::TypedStorage<8, 8, ::gsl::not_null<::std::unique_ptr<::ILevelChunkEventManagerProxy>> const>
-        mLevelChunkEventManagerProxy;
+    ::Bedrock::PubSub::Publisher<void(::LevelChunk&), ::Bedrock::PubSub::ThreadModel::MultiThreaded, 0>
+                                                                             mOnChunkDiscardedPublisher;
+    ::gsl::not_null<::std::unique_ptr<::ILevelChunkEventManagerProxy>> const mLevelChunkEventManagerProxy;
     // NOLINTEND
-
-public:
-    // prevent constructor by default
-    LevelChunkEventManager();
 
 public:
     // virtual functions
     // NOLINTBEGIN
-    virtual ~LevelChunkEventManager() /*override*/ = default;
+    virtual ~LevelChunkEventManager() /*override*/;
 
     virtual ::Bedrock::PubSub::Connector<void(::ChunkSource&, ::LevelChunk&, int)>&
     getOnChunkLoadedConnector() /*override*/;
@@ -64,12 +49,34 @@ public:
     MCNAPI explicit LevelChunkEventManager(
         ::std::unique_ptr<::ILevelChunkEventManagerProxy> levelChunkEventManagerProxy
     );
+
+#if defined(LL_PLAT_A)
+    MCNAPI void onChunkDiscarded(::LevelChunk& levelChunk);
+
+    MCNAPI void onChunkLoaded(::ChunkSource& chunkSource, ::LevelChunk& levelChunk);
+
+    MCNAPI void onChunkReloaded(::ChunkSource& chunkSource, ::LevelChunk& levelChunk);
+#endif
+    // NOLINTEND
+
+public:
+    // prevent constructor by default
+    // NOLINTBEGIN
+    LevelChunkEventManager();
     // NOLINTEND
 
 public:
     // constructor thunks
     // NOLINTBEGIN
-    MCNAPI void* $ctor(::std::unique_ptr<::ILevelChunkEventManagerProxy> levelChunkEventManagerProxy);
+    MCNAPI void* $constructor(::std::unique_ptr<::ILevelChunkEventManagerProxy> levelChunkEventManagerProxy);
+    // NOLINTEND
+
+public:
+    // destructor thunk
+    // NOLINTBEGIN
+#if defined(LL_PLAT_A)
+    MCNAPI void $destructor();
+#endif
     // NOLINTEND
 
 public:
@@ -80,8 +87,6 @@ public:
     MCNAPI ::Bedrock::PubSub::Connector<void(::ChunkSource&, ::LevelChunk&)>& $getOnChunkReloadedConnector();
 
     MCNAPI ::Bedrock::PubSub::Connector<void(::LevelChunk&)>& $getOnChunkDiscardedConnector();
-
-
     // NOLINTEND
 
 public:

@@ -8,6 +8,7 @@ class BlockRandomOffsetComponent;
 // clang-format on
 
 namespace BlockRandomOffsetDefaults {
+
 // static variables
 // NOLINTBEGIN
 MCNAPI ::BlockRandomOffsetComponent const& XYZ();

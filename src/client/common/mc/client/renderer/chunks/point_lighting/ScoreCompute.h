@@ -3,7 +3,6 @@
 #include "mc/_HeaderOutputPredefine.h"
 
 // auto generated inclusion list
-#include "mc/client/renderer/culling/FrustumCuller.h"
 #include "mc/world/level/BlockPos.h"
 
 namespace PointLighting::UpdatePhases {
@@ -12,10 +11,38 @@ struct ScoreCompute {
 public:
     // member variables
     // NOLINTBEGIN
-    ::ll::TypedStorage<4, 12, ::glm::vec3>                             mCameraPos;
-    ::ll::TypedStorage<4, 12, ::glm::vec3>                             mCameraForward;
-    ::ll::TypedStorage<4, 204, ::FrustumCuller>                        mFrustumCuller;
-    ::ll::TypedStorage<8, 64, ::std::unordered_map<::BlockPos, float>> mCurrentScores;
+    ::glm::vec3                             mCameraPos;
+    ::glm::vec3                             mCameraForward;
+    ::ll::UntypedStorage<4, 204>            mFrustumCuller;
+    ::std::unordered_map<::BlockPos, float> mCurrentScores;
+    // NOLINTEND
+
+public:
+    // member functions
+    // NOLINTBEGIN
+    MCNAPI ScoreCompute(::PointLighting::UpdatePhases::ScoreCompute&&);
+
+    MCNAPI ~ScoreCompute();
+    // NOLINTEND
+
+public:
+    // prevent constructor by default
+    // NOLINTBEGIN
+    ScoreCompute& operator=(ScoreCompute const&);
+    ScoreCompute();
+    ScoreCompute(ScoreCompute const&);
+    // NOLINTEND
+
+public:
+    // constructor thunks
+    // NOLINTBEGIN
+    MCNAPI void* $constructor(::PointLighting::UpdatePhases::ScoreCompute&&);
+    // NOLINTEND
+
+public:
+    // destructor thunk
+    // NOLINTBEGIN
+    MCNAPI void $destructor();
     // NOLINTEND
 };
 

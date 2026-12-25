@@ -8,10 +8,10 @@ struct AlignedAllocationFunctions {
 public:
     // member variables
     // NOLINTBEGIN
-    ::ll::TypedStorage<8, 8, void* (*)(uint64, uint64)>        allocate;
-    ::ll::TypedStorage<8, 8, void (*)(void*)>                  deallocate;
-    ::ll::TypedStorage<8, 8, void* (*)(void*, uint64, uint64)> reallocate;
-    ::ll::TypedStorage<8, 8, uint64 (*)(void*, uint64)>        getSize;
+    void* (*allocate)(uint64, uint64);
+    void (*deallocate)(void*);
+    void* (*reallocate)(void*, uint64, uint64);
+    uint64 (*getSize)(void*, uint64);
     // NOLINTEND
 };
 

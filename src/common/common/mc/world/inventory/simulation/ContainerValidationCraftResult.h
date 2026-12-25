@@ -15,22 +15,22 @@ struct ContainerValidationCraftResult {
 public:
     // member variables
     // NOLINTBEGIN
-    ::ll::TypedStorage<8, 24, ::std::vector<::ItemInstance>>            mResults;
-    ::ll::TypedStorage<8, 24, ::std::vector<::ExpectedSlotConsume>>     mExpectedSlotConsumes;
-    ::ll::TypedStorage<8, 24, ::std::vector<::ExpectedAnywhereConsume>> mExpectedAnywhereConsumes;
-    ::ll::TypedStorage<8, 24, ::std::vector<::AllowedAnywhereConsume>>  mAllowedAnywhereConsumes;
-    ::ll::TypedStorage<8, 24, ::std::vector<::std::shared_ptr<::ContainerValidationCommitObject>>> mCommitObjects;
+    ::std::vector<::ItemInstance>                                       mResults;
+    ::std::vector<::ExpectedSlotConsume>                                mExpectedSlotConsumes;
+    ::std::vector<::ExpectedAnywhereConsume>                            mExpectedAnywhereConsumes;
+    ::std::vector<::AllowedAnywhereConsume>                             mAllowedAnywhereConsumes;
+    ::std::vector<::std::shared_ptr<::ContainerValidationCommitObject>> mCommitObjects;
     // NOLINTEND
 
 public:
     // member functions
     // NOLINTBEGIN
-    MCAPI ~ContainerValidationCraftResult();
+    LL_PLATVAL_SC(MCNAPI, MCAPI) ~ContainerValidationCraftResult();
     // NOLINTEND
 
 public:
     // destructor thunk
     // NOLINTBEGIN
-    MCAPI void $dtor();
+    LL_PLATVAL_SC(MCNAPI, MCAPI) void $destructor();
     // NOLINTEND
 };

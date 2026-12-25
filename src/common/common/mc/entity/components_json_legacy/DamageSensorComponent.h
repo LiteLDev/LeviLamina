@@ -19,16 +19,20 @@ class DamageSensorComponent {
 public:
     // member variables
     // NOLINTBEGIN
-    ::ll::TypedStorage<4, 4, int>                                   mDamageAmount;
-    ::ll::TypedStorage<1, 1, bool>                                  mDamageIsFatal;
-    ::ll::TypedStorage<4, 4, int>                                   mDamageCause;
-    ::ll::TypedStorage<8, 24, ::std::vector<::DamageSensorTrigger>> mTriggers;
+    int                                  mDamageAmount;
+    bool                                 mDamageIsFatal;
+    int                                  mDamageCause;
+    ::std::vector<::DamageSensorTrigger> mTriggers;
     // NOLINTEND
 
 public:
     // member functions
     // NOLINTBEGIN
-    MCAPI ::SharedTypes::Legacy::DealsDamage _recordDamageAndCheckIfDealt(
+#if defined(LL_PLAT_A)
+    MCNAPI DamageSensorComponent();
+#endif
+
+    LL_PLATVAL_CA(MCAPI, MCNAPI)::SharedTypes::Legacy::DealsDamage _recordDamageAndCheckIfDealt(
         ::Actor&                                       owner,
         ::Actor*                                       sender,
         ::SharedTypes::Legacy::ActorDamageCause const& cause,
@@ -41,6 +45,12 @@ public:
 
     MCNAPI float getAdjustedDamage(::Actor& owner, ::ActorDamageSource const& source, float amount) const;
 
+#if defined(LL_PLAT_A)
+    MCNAPI ::SharedTypes::Legacy::ActorDamageCause getCause() const;
+
+    MCNAPI bool isFatal() const;
+#endif
+
     MCNAPI ::SharedTypes::Legacy::DealsDamage recordBlockDamageAndCheckIfDealt(
         ::Actor&                                owner,
         ::SharedTypes::Legacy::ActorDamageCause cause,
@@ -48,7 +58,17 @@ public:
         ::BlockPos                              standingOnPos
     );
 
-    MCAPI ::SharedTypes::Legacy::DealsDamage recordGenericDamageAndCheckIfDealt(
+#if defined(LL_PLAT_A)
+    MCNAPI ::SharedTypes::Legacy::DealsDamage recordGenericDamageAndCheckIfDealt(
+        ::Actor&                                owner,
+        ::Actor*                                sender,
+        ::SharedTypes::Legacy::ActorDamageCause cause,
+        float                                   amount,
+        ::VariantParameterList                  parameters
+    );
+#endif
+
+    LL_PLATVAL_CA(MCAPI, MCNAPI)::SharedTypes::Legacy::DealsDamage recordGenericDamageAndCheckIfDealt(
         ::Actor&                   owner,
         ::ActorDamageSource const& source,
         float                      amount,
@@ -59,9 +79,25 @@ public:
     // NOLINTEND
 
 public:
+    // special member functions without symbols
+    // NOLINTBEGIN
+#if !defined(LL_PLAT_A)
+    DamageSensorComponent() = default;
+#endif
+    // NOLINTEND
+
+public:
     // static functions
     // NOLINTBEGIN
     MCNAPI static void
     _fillParameters(::VariantParameterList& inOutParameters, ::Actor& owner, ::Actor* sender, ::Actor* damager);
+    // NOLINTEND
+
+public:
+    // constructor thunks
+    // NOLINTBEGIN
+#if defined(LL_PLAT_A)
+    MCNAPI void* $constructor();
+#endif
     // NOLINTEND
 };

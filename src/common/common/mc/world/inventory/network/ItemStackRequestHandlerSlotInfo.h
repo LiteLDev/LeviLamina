@@ -17,17 +17,45 @@ struct ItemStackRequestHandlerSlotInfo {
 public:
     // member variables
     // NOLINTBEGIN
-    ::ll::TypedStorage<4, 12, ::FullContainerName const> mOpenContainerNetId;
-    ::ll::TypedStorage<1, 1, uchar const>                mRequestSlot;
-    ::ll::TypedStorage<1, 1, uchar const>                mSlot;
-    ::ll::TypedStorage<8, 8, ::ItemStack const&>         mOldItem;
-    ::ll::TypedStorage<4, 4, ::ItemStackNetId const>     mOldServerNetId;
-    ::ll::TypedStorage<8, 8, ::SimpleSparseContainer*>   mSparseContainer;
+    ::FullContainerName const mOpenContainerNetId;
+    uchar const               mRequestSlot;
+    uchar const               mSlot;
+    ::ItemStack const&        mOldItem;
+    ::ItemStackNetId const    mOldServerNetId;
+    ::SimpleSparseContainer*  mSparseContainer;
+    // NOLINTEND
+
+public:
+    // special member functions without symbols
+    // NOLINTBEGIN
+    ItemStackRequestHandlerSlotInfo() = default;
+
+#if !defined(LL_PLAT_A)
+    ItemStackRequestHandlerSlotInfo(
+        ::FullContainerName const&,
+        uchar,
+        uchar,
+        ::ItemStack const&,
+        ::ItemStackNetId const&,
+        ::SimpleSparseContainer&
+    );
+#endif
+
+#if defined(LL_PLAT_A)
+    ItemStackRequestHandlerSlotInfo(
+        ::FullContainerName const&,
+        uchar const,
+        uchar const,
+        ::ItemStack const&,
+        ::ItemStackNetId const&,
+        ::SimpleSparseContainer&
+    );
+#endif
     // NOLINTEND
 
 public:
     // prevent constructor by default
+    // NOLINTBEGIN
     ItemStackRequestHandlerSlotInfo& operator=(ItemStackRequestHandlerSlotInfo const&);
-    ItemStackRequestHandlerSlotInfo(ItemStackRequestHandlerSlotInfo const&);
-    ItemStackRequestHandlerSlotInfo();
+    // NOLINTEND
 };

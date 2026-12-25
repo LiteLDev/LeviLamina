@@ -33,39 +33,43 @@ public:
     public:
         // member variables
         // NOLINTBEGIN
-        ::ll::TypedStorage<4, 16, ::OreUI::TouchEventData> touchEventData;
-        ::ll::TypedStorage<4, 8, ::Vec2>                   currentPos;
+        ::OreUI::TouchEventData touchEventData;
+        ::Vec2                  currentPos;
+        // NOLINTEND
+
+    public:
+        // special member functions without symbols
+        // NOLINTBEGIN
+        explicit TouchEventDataWithCurrentPos(::OreUI::TouchEventData const&);
+        // NOLINTEND
+
+    public:
+        // prevent constructor by default
+        // NOLINTBEGIN
+        TouchEventDataWithCurrentPos();
         // NOLINTEND
     };
 
 public:
     // member variables
     // NOLINTBEGIN
-    ::ll::TypedStorage<8, 8, ::OreUI::IGestureListener&> mGestureListener;
-    ::ll::TypedStorage<8, 24, ::std::vector<::OreUI::GestureRecognizerBase::TouchEventDataWithCurrentPos>>
-        mTrackingTouches;
-    ::ll::TypedStorage<8, 24, ::std::vector<::OreUI::GestureRecognizerBase::TouchEventDataWithCurrentPos>>
-                                                                              mTrackedTouchesWithinTouchesToRecognize;
-    ::ll::TypedStorage<4, 4, float>                                           mPixelsPerCm;
-    ::ll::TypedStorage<8, 64, ::std::function<::std::chrono::milliseconds()>> mGetTime;
-    ::ll::TypedStorage<4, 4, ::OreUI::GestureRecognizerBase::GestureRecognizerState> mState;
-    ::ll::TypedStorage<1, 1, bool>                                                   mEnabled;
-    ::ll::TypedStorage<1, 1, bool>                                                   mSentTouchesBegan;
-    ::ll::TypedStorage<1, 1, bool>                                                   mSentTouchesMoved;
-    ::ll::TypedStorage<1, 1, bool>                                                   mSentTouchesEnded;
-    ::ll::TypedStorage<4, 4, int>                                                    mPriority;
+    ::OreUI::IGestureListener&                                                  mGestureListener;
+    ::std::vector<::OreUI::GestureRecognizerBase::TouchEventDataWithCurrentPos> mTrackingTouches;
+    ::std::vector<::OreUI::GestureRecognizerBase::TouchEventDataWithCurrentPos> mTrackedTouchesWithinTouchesToRecognize;
+    float                                                                       mPixelsPerCm;
+    ::std::function<::std::chrono::milliseconds()>                              mGetTime;
+    ::OreUI::GestureRecognizerBase::GestureRecognizerState                      mState;
+    bool                                                                        mEnabled;
+    bool                                                                        mSentTouchesBegan;
+    bool                                                                        mSentTouchesMoved;
+    bool                                                                        mSentTouchesEnded;
+    int                                                                         mPriority;
     // NOLINTEND
-
-public:
-    // prevent constructor by default
-    GestureRecognizerBase& operator=(GestureRecognizerBase const&);
-    GestureRecognizerBase(GestureRecognizerBase const&);
-    GestureRecognizerBase();
 
 public:
     // virtual functions
     // NOLINTBEGIN
-    virtual ~GestureRecognizerBase() = default;
+    virtual ~GestureRecognizerBase();
 
     virtual void onTouchesBegan(::std::vector<::OreUI::TouchEventData> const& touches);
 
@@ -85,6 +89,33 @@ public:
     // NOLINTEND
 
 public:
+    // special member functions without symbols
+    // NOLINTBEGIN
+    GestureRecognizerBase(::OreUI::GestureRecognizerBase const&) = default;
+
+    GestureRecognizerBase(
+        ::OreUI::IGestureListener&,
+        int,
+        float,
+        ::std::function<::std::chrono::milliseconds()> const&
+    );
+
+    ::OreUI::GestureRecognizerBase& operator=(::OreUI::GestureRecognizerBase const&) = default;
+    // NOLINTEND
+
+public:
+    // prevent constructor by default
+    // NOLINTBEGIN
+    GestureRecognizerBase();
+    // NOLINTEND
+
+public:
+    // destructor thunk
+    // NOLINTBEGIN
+    MCNAPI void $destructor();
+    // NOLINTEND
+
+public:
     // virtual function thunks
     // NOLINTBEGIN
     MCNAPI void $onTouchesBegan(::std::vector<::OreUI::TouchEventData> const& touches);
@@ -96,6 +127,14 @@ public:
     $onTouchesEnded(::std::vector<::OreUI::GestureRecognizerBase::TouchEventDataWithCurrentPos> const& touches);
 
     MCNAPI void $onGestureRecognized();
+    // NOLINTEND
+
+public:
+    // vftables
+    // NOLINTBEGIN
+#if defined(LL_PLAT_A)
+    MCNAPI static void** $vftable();
+#endif
     // NOLINTEND
 };
 

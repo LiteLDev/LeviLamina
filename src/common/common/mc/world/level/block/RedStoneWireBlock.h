@@ -3,7 +3,6 @@
 #include "mc/_HeaderOutputPredefine.h"
 
 // auto generated inclusion list
-#include "mc/deps/core/utility/optional_ref.h"
 #include "mc/world/Direction.h"
 #include "mc/world/level/block/BlockType.h"
 #include "mc/world/level/block/RedstoneSide.h"
@@ -20,10 +19,11 @@ class GetCollisionShapeInterface;
 class IConstBlockSource;
 class ItemInstance;
 class Vec3;
-struct BlockAnimateTickData;
 namespace BlockEvents { class BlockPlaceEvent; }
 namespace BlockEvents { class BlockQueuedTickEvent; }
 namespace BlockEvents { class BlockRedstoneUpdateEvent; }
+struct BlockAnimateTickData;
+template <typename T0> class optional_ref;
 // clang-format on
 
 class RedStoneWireBlock : public ::BlockType {
@@ -38,22 +38,18 @@ public:
     public:
         // member variables
         // NOLINTBEGIN
-        ::ll::TypedStorage<4, 4, ::RedstoneSide> north;
-        ::ll::TypedStorage<4, 4, ::RedstoneSide> east;
-        ::ll::TypedStorage<4, 4, ::RedstoneSide> south;
-        ::ll::TypedStorage<4, 4, ::RedstoneSide> west;
+        ::RedstoneSide north;
+        ::RedstoneSide east;
+        ::RedstoneSide south;
+        ::RedstoneSide west;
         // NOLINTEND
     };
 
 public:
     // member variables
     // NOLINTBEGIN
-    ::ll::TypedStorage<4, 4, int const> mConnectionUpdateFlags;
+    int const mConnectionUpdateFlags;
     // NOLINTEND
-
-public:
-    // prevent constructor by default
-    RedStoneWireBlock();
 
 public:
     // virtual functions
@@ -93,6 +89,8 @@ public:
     virtual bool canSpawnOn(::Actor*) const /*override*/;
 
     virtual void onRemove(::BlockSource& region, ::BlockPos const& pos) const /*override*/;
+
+    virtual ~RedStoneWireBlock() /*override*/ = default;
     // NOLINTEND
 
 public:
@@ -100,22 +98,37 @@ public:
     // NOLINTBEGIN
     MCNAPI RedStoneWireBlock(::std::string const& nameId, int id, int connectionUpdateFlags);
 
-    MCAPI void _onRedstoneUpdate(::BlockEvents::BlockRedstoneUpdateEvent& blockEvent) const;
-
-    MCNAPI void
-    _updateIndirectConnectionShapes(::BlockSource& region, ::BlockPos const& pos, bool isBeingRemoved) const;
+    LL_PLATVAL_CA(MCAPI, MCNAPI) void _onRedstoneUpdate(::BlockEvents::BlockRedstoneUpdateEvent& blockEvent) const;
 
     MCNAPI void onPlace(::BlockEvents::BlockPlaceEvent& eventData) const;
 
-    MCAPI void tick(::BlockEvents::BlockQueuedTickEvent& eventData) const;
+    LL_PLATVAL_CA(MCAPI, MCNAPI) void tick(::BlockEvents::BlockQueuedTickEvent& eventData) const;
 
-    MCAPI void updateConnectionShape(::BlockSource& region, ::BlockPos const& pos) const;
+    LL_PLATVAL_CA(MCAPI, MCNAPI) void updateConnectionShape(::BlockSource& region, ::BlockPos const& pos) const;
+
+#if defined(LL_PLAT_A)
+    MCNAPI bool _shouldUpdateConnectionShapes(::BlockSource& region, ::BlockPos const& pos) const;
+
+    MCNAPI void
+    _updateIndirectConnectionShapes(::BlockSource& region, ::BlockPos const& pos, bool isBeingRemoved) const;
+#endif
+    // NOLINTEND
+
+public:
+    // prevent constructor by default
+    // NOLINTBEGIN
+    RedStoneWireBlock();
     // NOLINTEND
 
 public:
     // static functions
     // NOLINTBEGIN
+#if !defined(LL_PLAT_A)
     MCNAPI static bool _shouldUpdateConnectionShapes(::BlockSource& region, ::BlockPos const& pos);
+
+    MCNAPI static void
+    _updateIndirectConnectionShapes(::BlockSource& region, ::BlockPos const& pos, bool isBeingRemoved);
+#endif
 
     MCNAPI static ::RedstoneSide
     computeWireSideShape(::BlockSource& region, ::BlockPos const& pos, ::Direction::Type direction);
@@ -124,7 +137,7 @@ public:
 public:
     // constructor thunks
     // NOLINTBEGIN
-    MCNAPI void* $ctor(::std::string const& nameId, int id, int connectionUpdateFlags);
+    MCNAPI void* $constructor(::std::string const& nameId, int id, int connectionUpdateFlags);
     // NOLINTEND
 
 public:
@@ -151,11 +164,12 @@ public:
         int               itemValue
     ) const;
 
-    MCAPI void $setupRedstoneComponent(::BlockSource& region, ::BlockPos const& pos) const;
+    LL_PLATVAL_CA(MCAPI, MCNAPI) void $setupRedstoneComponent(::BlockSource& region, ::BlockPos const& pos) const;
 
     MCNAPI bool $requiresLegacyRedstoneSetup() const;
 
-    MCAPI void $neighborChanged(::BlockSource& region, ::BlockPos const& pos, ::BlockPos const& neighborPos) const;
+    LL_PLATVAL_CA(MCAPI, MCNAPI)
+    void $neighborChanged(::BlockSource& region, ::BlockPos const& pos, ::BlockPos const& neighborPos) const;
 
     MCNAPI ::ItemInstance $asItemInstance(::Block const&, ::BlockActor const*) const;
 
@@ -167,8 +181,6 @@ public:
     MCNAPI bool $canSpawnOn(::Actor*) const;
 
     MCNAPI void $onRemove(::BlockSource& region, ::BlockPos const& pos) const;
-
-
     // NOLINTEND
 
 public:

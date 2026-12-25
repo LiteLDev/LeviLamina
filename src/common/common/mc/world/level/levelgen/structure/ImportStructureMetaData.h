@@ -12,12 +12,20 @@ class StructureTemplate;
 
 struct ImportStructureMetaData : public ::Bedrock::EnableNonOwnerReferences {
 public:
-// member variables
-// NOLINTBEGIN
-#ifdef LL_PLAT_C
-    ::ll::TypedStorage<1, 1, bool>                                                             mIsDirty;
-    ::ll::TypedStorage<8, 64, ::std::unordered_map<::std::string, bool>>                       mNewStructuresDirty;
-    ::ll::TypedStorage<8, 64, ::std::unordered_map<::std::string, ::StructureTemplate const*>> mNewStructureTemplates;
+    // member variables
+    // NOLINTBEGIN
+#if !defined(LL_PLAT_S)
+    bool                                                            mIsDirty;
+    ::std::unordered_map<::std::string, bool>                       mNewStructuresDirty;
+    ::std::unordered_map<::std::string, ::StructureTemplate const*> mNewStructureTemplates;
+#endif
+    // NOLINTEND
+
+public:
+    // virtual functions
+    // NOLINTBEGIN
+#if !defined(LL_PLAT_S)
+    virtual ~ImportStructureMetaData() /*override*/ = default;
 #endif
     // NOLINTEND
 
@@ -27,5 +35,27 @@ public:
     MCNAPI ::StructureTemplate const* getStructure(::std::string const& name);
 
     MCNAPI bool const isSpecificStructureDirty(::std::string const& name);
+
+#if defined(LL_PLAT_A)
+    MCNAPI void insertStructure(::std::string const& name, ::StructureTemplate const& temp);
+
+    MCNAPI void setSpecificStructureDirty(::std::string const& name, bool dirty);
+#endif
+    // NOLINTEND
+
+public:
+    // destructor thunk
+    // NOLINTBEGIN
+#if defined(LL_PLAT_A)
+    MCNAPI void $destructor();
+#endif
+    // NOLINTEND
+
+public:
+    // vftables
+    // NOLINTBEGIN
+#if defined(LL_PLAT_A)
+    MCNAPI static void** $vftable();
+#endif
     // NOLINTEND
 };

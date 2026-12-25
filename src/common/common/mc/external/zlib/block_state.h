@@ -2,9 +2,9 @@
 
 #include "mc/_HeaderOutputPredefine.h"
 
-enum class block_state : int {
-    NeedMore      = 0,
-    BlockDone     = 1,
-    FinishStarted = 2,
-    FinishDone    = 3,
+enum class block_state : LL_PLATVAL_CA(int, uint){
+    need_more      = 0,
+    block_done     = 1,
+    finish_started = 2,
+    finish_done    = 3,
 };

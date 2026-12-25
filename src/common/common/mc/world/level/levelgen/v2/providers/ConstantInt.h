@@ -8,13 +8,16 @@
 // auto generated forward declare list
 // clang-format off
 class IRandom;
+#if defined(LL_PLAT_A)
+struct IntProvider;
+#endif
 // clang-format on
 
 struct ConstantInt : public ::IntProviderType {
 public:
     // member variables
     // NOLINTBEGIN
-    ::ll::TypedStorage<4, 4, int> mConstant;
+    int mConstant;
     // NOLINTEND
 
 public:
@@ -25,6 +28,16 @@ public:
     virtual int maxValue() const /*override*/;
 
     virtual int minValue() const /*override*/;
+
+    virtual ~ConstantInt() /*override*/ = default;
+    // NOLINTEND
+
+public:
+    // static functions
+    // NOLINTBEGIN
+#if defined(LL_PLAT_A)
+    MCNAPI static ::IntProvider of(int value);
+#endif
     // NOLINTEND
 
 public:
@@ -35,8 +48,6 @@ public:
     MCNAPI int $maxValue() const;
 
     MCNAPI int $minValue() const;
-
-
     // NOLINTEND
 
 public:

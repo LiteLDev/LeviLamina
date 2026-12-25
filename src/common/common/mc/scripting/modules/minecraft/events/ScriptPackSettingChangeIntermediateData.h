@@ -8,13 +8,9 @@ struct ScriptPackSettingChangeIntermediateData {
 public:
     // member variables
     // NOLINTBEGIN
-    ::ll::TypedStorage<8, 32, ::std::string>                                                            mSettingName;
-    ::ll::TypedStorage<8, 40, ::std::variant<float, bool, ::std::string, ::std::vector<::std::string>>> mSettingValue;
+    ::std::string                                                            mSettingName;
+    ::std::variant<float, bool, ::std::string, ::std::vector<::std::string>> mSettingValue;
     // NOLINTEND
-
-public:
-    // prevent constructor by default
-    ScriptPackSettingChangeIntermediateData();
 
 public:
     // member functions
@@ -26,9 +22,15 @@ public:
     // NOLINTEND
 
 public:
+    // prevent constructor by default
+    // NOLINTBEGIN
+    ScriptPackSettingChangeIntermediateData();
+    // NOLINTEND
+
+public:
     // constructor thunks
     // NOLINTBEGIN
-    MCNAPI void* $ctor(
+    MCNAPI void* $constructor(
         ::std::string const&                                                     settingName,
         ::std::variant<float, bool, ::std::string, ::std::vector<::std::string>> settingValue
     );

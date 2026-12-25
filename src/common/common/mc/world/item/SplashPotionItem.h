@@ -4,6 +4,7 @@
 
 // auto generated inclusion list
 #include "mc/world/item/HandSlot.h"
+#include "mc/world/item/Item.h"
 #include "mc/world/item/PotionItem.h"
 #include "mc/world/item/alchemy/PotionType.h"
 
@@ -12,14 +13,13 @@
 class Actor;
 class BlockSource;
 class Container;
-class Item;
 class ItemStack;
 class ItemStackBase;
 class Level;
 class Player;
 class Vec3;
-struct ResolvedItemIconInfo;
 namespace Bedrock::Safety { class RedactableString; }
+struct ResolvedItemIconInfo;
 // clang-format on
 
 class SplashPotionItem : public ::PotionItem {
@@ -52,6 +52,20 @@ public:
 
     virtual bool dispense(::BlockSource& region, ::Container& container, int slot, ::Vec3 const& pos, uchar face) const
         /*override*/;
+
+    virtual ~SplashPotionItem() /*override*/ = default;
+    // NOLINTEND
+
+public:
+    // special member functions without symbols
+    // NOLINTBEGIN
+    SplashPotionItem(::std::string const&, int);
+    // NOLINTEND
+
+public:
+    // prevent constructor by default
+    // NOLINTBEGIN
+    SplashPotionItem();
     // NOLINTEND
 
 public:
@@ -61,7 +75,8 @@ public:
 
     MCNAPI ::Item& $setIconInfo(::std::string const& name, int id);
 
-    MCAPI void $appendFormattedHovertext(
+    LL_PLATVAL_CA(MCAPI, MCNAPI)
+    void $appendFormattedHovertext(
         ::ItemStackBase const&               stack,
         ::Level&                             level,
         ::Bedrock::Safety::RedactableString& hovertext,
@@ -74,16 +89,15 @@ public:
 
     MCNAPI bool $isThrowable() const;
 
-    MCAPI ::Actor* $createProjectileActor(
+    LL_PLATVAL_CA(MCAPI, MCNAPI)::Actor* $createProjectileActor(
         ::BlockSource&     region,
         ::ItemStack const& stack,
         ::Vec3 const&      pos,
         ::Vec3 const&      direction
     ) const;
 
-    MCAPI bool $dispense(::BlockSource& region, ::Container& container, int slot, ::Vec3 const& pos, uchar face) const;
-
-
+    LL_PLATVAL_CA(MCAPI, MCNAPI)
+    bool $dispense(::BlockSource& region, ::Container& container, int slot, ::Vec3 const& pos, uchar face) const;
     // NOLINTEND
 
 public:

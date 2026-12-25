@@ -18,16 +18,29 @@ public:
     public:
         // member variables
         // NOLINTBEGIN
-        ::ll::TypedStorage<1, 1, ::BiomeTemperatureCategory> mTemperature;
-        ::ll::TypedStorage<4, 4, uint>                       mWeight;
+        ::BiomeTemperatureCategory mTemperature;
+        uint                       mWeight;
         // NOLINTEND
     };
 
 public:
     // member variables
     // NOLINTBEGIN
-    ::ll::TypedStorage<8, 24, ::std::vector<::WorldGenClimateMappingAttributes::WeightedTemperatureCategory>>
-        mClimateMappings;
+    ::std::vector<::WorldGenClimateMappingAttributes::WeightedTemperatureCategory> mClimateMappings;
+    // NOLINTEND
+
+public:
+    // virtual functions
+    // NOLINTBEGIN
+    virtual ~WorldGenClimateMappingAttributes() /*override*/ = default;
+    // NOLINTEND
+
+public:
+    // destructor thunk
+    // NOLINTBEGIN
+#if defined(LL_PLAT_A)
+    MCNAPI void $destructor();
+#endif
     // NOLINTEND
 
 public:

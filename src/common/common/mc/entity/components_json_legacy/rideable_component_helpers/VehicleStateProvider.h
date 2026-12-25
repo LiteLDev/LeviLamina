@@ -7,9 +7,12 @@
 
 // auto generated forward declare list
 // clang-format off
+namespace RideableComponentHelpers { class IRideableActor; }
+#if defined(LL_PLAT_A)
+struct ActorUniqueID;
+#endif
 struct RideableComponentData;
 struct StrictActorIDEntityContextPair;
-namespace RideableComponentHelpers { class IRideableActor; }
 // clang-format on
 
 namespace RideableComponentHelpers {
@@ -27,6 +30,17 @@ public:
     // NOLINTEND
 
 public:
+    // static functions
+    // NOLINTBEGIN
+#if defined(LL_PLAT_A)
+    MCNAPI static bool isPassenger(
+        ::std::vector<::StrictActorIDEntityContextPair> const& vehiclePassengers,
+        ::ActorUniqueID const&                                 passengerID
+    );
+#endif
+    // NOLINTEND
+
+public:
     // virtual function thunks
     // NOLINTBEGIN
     MCNAPI bool $canAddPassenger(
@@ -35,8 +49,6 @@ public:
         ::RideableComponentHelpers::IRideableActor const&      vehicleActor,
         ::RideableComponentHelpers::IRideableActor const&      passengerActor
     ) const;
-
-
     // NOLINTEND
 };
 

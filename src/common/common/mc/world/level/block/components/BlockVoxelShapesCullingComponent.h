@@ -10,14 +10,23 @@
 struct BlockVoxelShapesCullingComponent {
 public:
     // BlockVoxelShapesCullingComponent inner types define
-    using FaceShapeHandles = ::Bedrock::DenseEnumMap<::SharedTypes::Facing, ::VoxelShapes::RegistryHandle, 6>;
+    using FaceShapeHandles =
+        ::Bedrock::DenseEnumMap<::SharedTypes::Facing, ::VoxelShapes::RegistryHandle, (::SharedTypes::Facing)6>;
 
 public:
     // member variables
     // NOLINTBEGIN
-    ::ll::TypedStorage<2, 2, ::VoxelShapes::RegistryHandle> mOcclusionShapeHandlePreFinalize;
-    ::ll::TypedStorage<2, 2, ::VoxelShapes::RegistryHandle> mOcclusionShapeHandle;
-    ::ll::TypedStorage<2, 12, ::Bedrock::DenseEnumMap<::SharedTypes::Facing, ::VoxelShapes::RegistryHandle, 6>>
+    ::VoxelShapes::RegistryHandle mOcclusionShapeHandlePreFinalize;
+    ::VoxelShapes::RegistryHandle mOcclusionShapeHandle;
+    ::Bedrock::DenseEnumMap<::SharedTypes::Facing, ::VoxelShapes::RegistryHandle, (::SharedTypes::Facing)6>
         mOcclusionShapeHandlesByFace;
+    // NOLINTEND
+
+public:
+    // special member functions without symbols
+    // NOLINTBEGIN
+    BlockVoxelShapesCullingComponent() = default;
+
+    explicit BlockVoxelShapesCullingComponent(::VoxelShapes::RegistryHandle);
     // NOLINTEND
 };

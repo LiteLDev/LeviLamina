@@ -17,8 +17,8 @@ struct MovableComponent {
 public:
     // member variables
     // NOLINTBEGIN
-    ::ll::TypedStorage<1, 1, ::SharedTypes::v1_26_20::MovementType> mMovementType;
-    ::ll::TypedStorage<1, 1, ::SharedTypes::v1_26_20::StickyType>   mStickyType;
+    ::SharedTypes::v1_26_20::MovementType mMovementType;
+    ::SharedTypes::v1_26_20::StickyType   mStickyType;
     // NOLINTEND
 
 public:
@@ -30,11 +30,15 @@ public:
 public:
     // static variables
     // NOLINTBEGIN
+#if !defined(LL_PLAT_A)
     MCNAPI static ::std::string_view const& MovementTypeId();
+#endif
 
-    MCNAPI static ::std::string_view const& NameId();
+    LL_PLATVAL_CA(MCAPI, MCNAPI) static ::std::string_view const& NameId();
 
+#if !defined(LL_PLAT_A)
     MCNAPI static ::std::string_view const& StickyTypeId();
+#endif
     // NOLINTEND
 };
 

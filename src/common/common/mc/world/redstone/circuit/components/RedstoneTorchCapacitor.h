@@ -28,26 +28,26 @@ public:
     public:
         // member variables
         // NOLINTBEGIN
-        ::ll::TypedStorage<1, 1, bool> mOn;
-        ::ll::TypedStorage<1, 1, bool> mHalfFrame;
-        ::ll::TypedStorage<1, 1, bool> mChanged;
+        bool mOn;
+        bool mHalfFrame;
+        bool mChanged;
         // NOLINTEND
     };
 
 public:
     // member variables
     // NOLINTBEGIN
-    ::ll::TypedStorage<8, 8, ::RedstoneTorchCapacitor*>          mNextOrder;
-    ::ll::TypedStorage<4, 4, int>                                mSelfPowerCount;
-    ::ll::TypedStorage<1, 6, ::RedstoneTorchCapacitor::State[2]> mState;
-    ::ll::TypedStorage<1, 1, bool>                               mCanReigniteFromBurnout;
-    ::ll::TypedStorage<8, 8, ::CircuitComponentType const>       mCircuitComponentType;
+    ::RedstoneTorchCapacitor*       mNextOrder;
+    int                             mSelfPowerCount;
+    ::RedstoneTorchCapacitor::State mState[2];
+    bool                            mCanReigniteFromBurnout;
+    ::CircuitComponentType const    mCircuitComponentType;
     // NOLINTEND
 
 public:
     // virtual functions
     // NOLINTBEGIN
-    virtual ~RedstoneTorchCapacitor() /*override*/ = default;
+    virtual ~RedstoneTorchCapacitor() /*override*/;
 
     virtual uchar getPoweroutDirection() const /*override*/;
 
@@ -82,12 +82,26 @@ public:
     // member functions
     // NOLINTBEGIN
     MCNAPI RedstoneTorchCapacitor();
+
+#if defined(LL_PLAT_A)
+    MCNAPI void resetBurnOutCount();
+
+    MCNAPI void setOn(bool bOn);
+#endif
     // NOLINTEND
 
 public:
     // constructor thunks
     // NOLINTBEGIN
-    MCNAPI void* $ctor();
+    MCNAPI void* $constructor();
+    // NOLINTEND
+
+public:
+    // destructor thunk
+    // NOLINTBEGIN
+#if defined(LL_PLAT_A)
+    MCNAPI void $destructor();
+#endif
     // NOLINTEND
 
 public:
@@ -115,8 +129,6 @@ public:
     MCNAPI ::RedstoneLogicExecutionFlags $getLogicExecutionFlags() const;
 
     MCNAPI void $updateDependencies(::CircuitSceneGraph& system, ::BlockPos const& pos);
-
-
     // NOLINTEND
 
 public:

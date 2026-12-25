@@ -10,8 +10,8 @@ struct ActorHealEvent {
 public:
     // member variables
     // NOLINTBEGIN
-    ::ll::TypedStorage<8, 24, ::WeakEntityRef> mEntity;
-    ::ll::TypedStorage<1, 1, ::ActorHealCause> mCause;
-    ::ll::TypedStorage<4, 4, float>            mHealing;
+    ::WeakEntityRef  mEntity;
+    ::ActorHealCause mCause;
+    float            mHealing;
     // NOLINTEND
 };

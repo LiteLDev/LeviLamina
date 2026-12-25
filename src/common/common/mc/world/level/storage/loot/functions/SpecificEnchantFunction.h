@@ -28,15 +28,15 @@ public:
     public:
         // member variables
         // NOLINTBEGIN
-        ::ll::TypedStorage<1, 1, ::Enchant::Type> enchantment;
-        ::ll::TypedStorage<4, 8, ::IntRange>      levelRange;
+        ::Enchant::Type enchantment;
+        ::IntRange      levelRange;
         // NOLINTEND
     };
 
 public:
     // member variables
     // NOLINTBEGIN
-    ::ll::TypedStorage<8, 24, ::std::vector<::SpecificEnchantFunction::EnchantInfo>> mEnchantments;
+    ::std::vector<::SpecificEnchantFunction::EnchantInfo> mEnchantments;
     // NOLINTEND
 
 public:
@@ -45,6 +45,31 @@ public:
     virtual ::LootItemFunction::FunctionType getFunctionType() const /*override*/;
 
     virtual void applyPreVersion(::ItemStackBase& item, ::Random& random, ::LootTableContext&) /*override*/;
+
+    virtual ~SpecificEnchantFunction() /*override*/ = default;
+    // NOLINTEND
+
+public:
+    // member functions
+    // NOLINTBEGIN
+#if defined(LL_PLAT_A)
+    MCNAPI ::std::vector<::SpecificEnchantFunction::EnchantInfo> const& getEnchantments() const;
+#endif
+    // NOLINTEND
+
+public:
+    // special member functions without symbols
+    // NOLINTBEGIN
+    SpecificEnchantFunction(
+        ::std::vector<::std::unique_ptr<::LootItemCondition>>&,
+        ::std::vector<::SpecificEnchantFunction::EnchantInfo> const&
+    );
+    // NOLINTEND
+
+public:
+    // prevent constructor by default
+    // NOLINTBEGIN
+    SpecificEnchantFunction();
     // NOLINTEND
 
 public:
@@ -55,12 +80,26 @@ public:
     // NOLINTEND
 
 public:
+    // destructor thunk
+    // NOLINTBEGIN
+#if defined(LL_PLAT_A)
+    MCNAPI void $destructor();
+#endif
+    // NOLINTEND
+
+public:
     // virtual function thunks
     // NOLINTBEGIN
     MCNAPI ::LootItemFunction::FunctionType $getFunctionType() const;
 
     MCNAPI void $applyPreVersion(::ItemStackBase& item, ::Random& random, ::LootTableContext&);
+    // NOLINTEND
 
-
+public:
+    // vftables
+    // NOLINTBEGIN
+#if defined(LL_PLAT_A)
+    MCNAPI static void** $vftable();
+#endif
     // NOLINTEND
 };

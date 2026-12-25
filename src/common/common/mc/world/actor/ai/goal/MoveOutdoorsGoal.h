@@ -3,12 +3,15 @@
 #include "mc/_HeaderOutputPredefine.h"
 
 // auto generated inclusion list
+#include "mc/deps/core/math/Vec3.h"
+#include "mc/world/actor/ai/goal/BaseGoal.h"
 #include "mc/world/actor/ai/goal/BaseMoveToBlockGoal.h"
+#include "mc/world/actor/ai/goal/BaseMoveToGoal.h"
+#include "mc/world/level/BlockPos.h"
 #include "mc/world/level/Tick.h"
 
 // auto generated forward declare list
 // clang-format off
-class BlockPos;
 class BlockSource;
 class Mob;
 struct GoalId;
@@ -18,12 +21,8 @@ class MoveOutdoorsGoal : public ::BaseMoveToBlockGoal {
 public:
     // member variables
     // NOLINTBEGIN
-    ::ll::TypedStorage<8, 8, ::Tick> mNextTargetTick;
+    ::Tick mNextTargetTick;
     // NOLINTEND
-
-public:
-    // prevent constructor by default
-    MoveOutdoorsGoal();
 
 public:
     // virtual functions
@@ -37,12 +36,26 @@ public:
     virtual void tick() /*override*/;
 
     virtual void appendDebugInfo(::std::string& str) const /*override*/;
+
+    virtual ~MoveOutdoorsGoal() /*override*/ = default;
     // NOLINTEND
 
 public:
     // member functions
     // NOLINTBEGIN
     MCNAPI MoveOutdoorsGoal(::Mob& mob, ::std::string name, ::GoalId const& goalId);
+    // NOLINTEND
+
+public:
+    // special member functions without symbols
+    // NOLINTBEGIN
+    explicit MoveOutdoorsGoal(::Mob&);
+    // NOLINTEND
+
+public:
+    // prevent constructor by default
+    // NOLINTBEGIN
+    MoveOutdoorsGoal();
     // NOLINTEND
 
 public:
@@ -54,7 +67,7 @@ public:
 public:
     // constructor thunks
     // NOLINTBEGIN
-    MCNAPI void* $ctor(::Mob& mob, ::std::string name, ::GoalId const& goalId);
+    MCNAPI void* $constructor(::Mob& mob, ::std::string name, ::GoalId const& goalId);
     // NOLINTEND
 
 public:
@@ -69,8 +82,6 @@ public:
     MCNAPI void $tick();
 
     MCNAPI void $appendDebugInfo(::std::string& str) const;
-
-
     // NOLINTEND
 
 public:

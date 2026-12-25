@@ -15,23 +15,47 @@ class ConsumeItemNode : public ::BehaviorNode {
 public:
     // member variables
     // NOLINTBEGIN
-    ::ll::TypedStorage<1, 1, bool> mRightMouseDown;
-    ::ll::TypedStorage<4, 4, int>  mDelayTicks;
-    ::ll::TypedStorage<4, 4, int>  mDelayCounter;
+    bool mRightMouseDown;
+    int  mDelayTicks;
+    int  mDelayCounter;
     // NOLINTEND
 
 public:
     // virtual functions
     // NOLINTBEGIN
     virtual ::BehaviorStatus tick(::Actor& owner) /*override*/;
+
+    virtual ~ConsumeItemNode() /*override*/ = default;
+    // NOLINTEND
+
+public:
+    // member functions
+    // NOLINTBEGIN
+#if defined(LL_PLAT_A)
+    MCNAPI ConsumeItemNode();
+#endif
+    // NOLINTEND
+
+public:
+    // special member functions without symbols
+    // NOLINTBEGIN
+#if !defined(LL_PLAT_A)
+    ConsumeItemNode() = default;
+#endif
+    // NOLINTEND
+
+public:
+    // constructor thunks
+    // NOLINTBEGIN
+#if defined(LL_PLAT_A)
+    MCNAPI void* $constructor();
+#endif
     // NOLINTEND
 
 public:
     // virtual function thunks
     // NOLINTBEGIN
     MCNAPI ::BehaviorStatus $tick(::Actor& owner);
-
-
     // NOLINTEND
 
 public:

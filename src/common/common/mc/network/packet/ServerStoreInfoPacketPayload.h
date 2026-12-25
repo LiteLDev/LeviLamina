@@ -9,7 +9,14 @@ struct ServerStoreInfoPacketPayload {
 public:
     // member variables
     // NOLINTBEGIN
-    ::ll::TypedStorage<8, 72, ::std::optional<::ServerConfiguration::ClientStoreEntryPointConfiguration>>
-        mClientStoreEntryPointConfiguration;
+    ::std::optional<::ServerConfiguration::ClientStoreEntryPointConfiguration> mClientStoreEntryPointConfiguration;
+    // NOLINTEND
+
+public:
+    // special member functions without symbols
+    // NOLINTBEGIN
+    ServerStoreInfoPacketPayload() = default;
+
+    explicit ServerStoreInfoPacketPayload(::std::optional<::ServerConfiguration::ClientStoreEntryPointConfiguration>);
     // NOLINTEND
 };

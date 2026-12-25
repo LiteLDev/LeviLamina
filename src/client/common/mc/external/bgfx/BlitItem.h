@@ -4,6 +4,6 @@
 
 namespace bgfx {
 
-struct BlitItem {};
+struct alignas(64) BlitItem {};
 
 } // namespace bgfx

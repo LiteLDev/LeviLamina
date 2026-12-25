@@ -16,7 +16,9 @@
 // auto generated forward declare list
 // clang-format off
 class IIdentityAssertionVerifier;
+#if !defined(LL_PLAT_S)
 namespace Json { class Value; }
+#endif
 // clang-format on
 
 namespace Social {
@@ -25,91 +27,140 @@ class GameConnectionInfo {
 public:
     // member variables
     // NOLINTBEGIN
-    ::ll::TypedStorage<2, 2, ::Social::ConnectionType>                                          mType;
-    ::ll::TypedStorage<4, 4, ::TransportLayer>                                                  mTransportType;
-    ::ll::TypedStorage<8, 32, ::std::string>                                                    mHostIpAddress;
-    ::ll::TypedStorage<8, 32, ::std::string>                                                    mUnresolvedUrl;
-    ::ll::TypedStorage<8, 32, ::std::string>                                                    mServerRegion;
-    ::ll::TypedStorage<8, 32, ::std::string>                                                    mExternalServerName;
-    ::ll::TypedStorage<4, 4, int>                                                               mServiceQuality;
-    ::ll::TypedStorage<4, 4, int>                                                               mPort;
-    ::ll::TypedStorage<8, 16, ::RakNet::RakNetGUID>                                             mRakNetGUID;
-    ::ll::TypedStorage<8, 24, ::NetherNet::NetworkID>                                           mNetherNetId;
-    ::ll::TypedStorage<8, 16, ::PlayerMessaging::NetworkID>                                     mPlayerMessagingId;
-    ::ll::TypedStorage<1, 2, ::ServerSupportedAuthenticationTypes>                              mSupportedAuth;
-    ::ll::TypedStorage<8, 168, ::ThirdPartyInfo>                                                mThirdPartyServerInfo;
-    ::ll::TypedStorage<8, 312, ::std::optional<::Social::ResolvedExperienceInfo>>               mResolvedExperienceInfo;
-    ::ll::TypedStorage<1, 1, bool>                                                              mAllowSmallDownloads;
-    ::ll::TypedStorage<1, 1, bool>                                                              mDisableTrickleIce;
-    ::ll::TypedStorage<8, 40, ::std::optional<::Social::Nonce>>                                 mNonce;
-    ::ll::TypedStorage<8, 16, ::gsl::not_null<::std::shared_ptr<::IIdentityAssertionVerifier>>> mServerIdentityVerifier;
+    ::Social::ConnectionType                                         mType;
+    ::TransportLayer                                                 mTransportType;
+    ::std::string                                                    mHostIpAddress;
+    ::std::string                                                    mUnresolvedUrl;
+    ::std::string                                                    mServerRegion;
+    ::std::string                                                    mExternalServerName;
+    int                                                              mServiceQuality;
+    int                                                              mPort;
+    ::RakNet::RakNetGUID                                             mRakNetGUID;
+    ::NetherNet::NetworkID                                           mNetherNetId;
+    ::PlayerMessaging::NetworkID                                     mPlayerMessagingId;
+    ::ServerSupportedAuthenticationTypes                             mSupportedAuth;
+    ::ThirdPartyInfo                                                 mThirdPartyServerInfo;
+    ::std::optional<::Social::ResolvedExperienceInfo>                mResolvedExperienceInfo;
+    bool                                                             mAllowSmallDownloads;
+    bool                                                             mDisableTrickleIce;
+    ::std::optional<::Social::Nonce>                                 mNonce;
+    ::gsl::not_null<::std::shared_ptr<::IIdentityAssertionVerifier>> mServerIdentityVerifier;
     // NOLINTEND
 
-#ifdef LL_PLAT_S
-public:
-    // prevent constructor by default
-    GameConnectionInfo(GameConnectionInfo const&);
-
-#else // LL_PLAT_C
-#endif
 public:
     // member functions
     // NOLINTBEGIN
-    MCAPI GameConnectionInfo();
+    LL_PLATVAL_CA(MCAPI, MCNAPI) GameConnectionInfo();
 
-#ifdef LL_PLAT_C
-    MCAPI GameConnectionInfo(::Social::GameConnectionInfo&&);
+    LL_PLATVAL_CA(MCAPI, MCNAPI) GameConnectionInfo(::Social::ConnectionType connectionType, ::TransportLayer transportType, ::std::string const& ipAddress, int port);
 
-    MCAPI GameConnectionInfo(::Social::GameConnectionInfo const&);
+    LL_PLATVAL_CA(MCAPI, MCNAPI) GameConnectionInfo(::Social::ConnectionType connectionType, ::TransportLayer transportType, ::std::string const& ipAddress, int port, ::ThirdPartyInfo const& serverInfo);
+
+#if !defined(LL_PLAT_S)
+    LL_PLATVAL_CA(MCAPI, MCNAPI) GameConnectionInfo(::Social::ConnectionType connectionType, ::TransportLayer transportType, ::std::string const& ipAddress, int port, ::ThirdPartyInfo const& serverInfo, ::std::string const& externalServerName);
+
+    LL_PLATVAL_CA(MCAPI, MCNAPI) GameConnectionInfo(::Social::ConnectionType connectionType, ::TransportLayer transportType, ::std::string const& ipAddress, int port, ::std::string& serverRegion, int serviceQuality);
 #endif
 
-    MCAPI GameConnectionInfo(::Social::ConnectionType connectionType, ::NetherNet::NetworkID const& netherNetId);
+    LL_PLATVAL_CA(MCAPI, MCNAPI) GameConnectionInfo(::Social::ConnectionType connectionType, ::NetherNet::NetworkID const& netherNetId);
 
-#ifdef LL_PLAT_C
-    MCAPI GameConnectionInfo(
-        ::Social::ConnectionType            connectionType,
-        ::NetherNet::NetworkID const&       netherNetId,
-        ::PlayerMessaging::NetworkID const& playerMessagingId
-    );
+#if !defined(LL_PLAT_S)
+    LL_PLATVAL_CA(MCAPI, MCNAPI) GameConnectionInfo(::Social::ConnectionType connectionType, ::NetherNet::NetworkID const& netherNetId, ::ThirdPartyInfo const& serverInfo);
 
-    MCAPI GameConnectionInfo(
-        ::Social::ConnectionType      connectionType,
-        ::NetherNet::NetworkID const& netherNetId,
-        ::ThirdPartyInfo const&       serverInfo
-    );
+    LL_PLATVAL_CA(MCAPI, MCNAPI) GameConnectionInfo(::Social::ConnectionType connectionType, ::NetherNet::NetworkID const& netherNetId, ::std::string& serverRegion, int serviceQuality);
 
-    MCAPI GameConnectionInfo(
-        ::Social::ConnectionType            connectionType,
-        ::NetherNet::NetworkID const&       netherNetId,
-        ::PlayerMessaging::NetworkID const& playerMessagingId,
-        ::ThirdPartyInfo const&             thirdPartyInfo
-    );
+    LL_PLATVAL_CA(MCAPI, MCNAPI) GameConnectionInfo(::Social::ConnectionType connectionType, ::NetherNet::NetworkID const& netherNetId, ::PlayerMessaging::NetworkID const& playerMessagingId);
 
-    MCAPI GameConnectionInfo(
-        ::Social::ConnectionType      connectionType,
-        ::NetherNet::NetworkID const& netherNetId,
-        ::std::string&                serverRegion,
-        int                           serviceQuality
-    );
+    LL_PLATVAL_CA(MCAPI, MCNAPI) GameConnectionInfo(::Social::ConnectionType connectionType, ::NetherNet::NetworkID const& netherNetId, ::PlayerMessaging::NetworkID const& playerMessagingId, ::ThirdPartyInfo const& thirdPartyInfo);
 #endif
 
-    MCAPI GameConnectionInfo(
-        ::Social::ConnectionType connectionType,
-        ::TransportLayer         transportType,
-        ::std::string const&     ipAddress,
-        int                      port
-    );
+    LL_PLATVAL_CA(MCAPI, MCNAPI) ~GameConnectionInfo();
 
-    MCAPI GameConnectionInfo(
-        ::Social::ConnectionType connectionType,
-        ::TransportLayer         transportType,
-        ::std::string const&     ipAddress,
-        int                      port,
-        ::ThirdPartyInfo const&  serverInfo
-    );
+#if defined(LL_PLAT_A)
+    MCNAPI bool getAllowSmallDownloads() const;
 
-#ifdef LL_PLAT_C
-    MCAPI GameConnectionInfo(
+    MCNAPI ::std::string getCorrelationId() const;
+
+    MCNAPI bool getDisableTrickleIce() const;
+
+    MCNAPI ::std::string const& getExternalServerName() const;
+
+    MCNAPI ::std::string const& getHostIpAddress() const;
+
+    MCNAPI ::gsl::not_null<::std::shared_ptr<::IIdentityAssertionVerifier>> getIdentityAssertionVerifier() const;
+
+    MCNAPI ::NetherNet::NetworkID const& getNetherNetId() const;
+
+    MCNAPI ::std::optional<::Social::Nonce> const& getNonce() const;
+
+    MCNAPI int getPort() const;
+
+    MCNAPI ::std::string const getRakNetGUID() const;
+
+    MCNAPI ::std::optional<::Social::ResolvedExperienceInfo> const& getResolvedExperienceInfo() const;
+#endif
+
+#if !defined(LL_PLAT_S)
+    MCNAPI ::std::string const getServerRegionName() const;
+#endif
+
+#if defined(LL_PLAT_A)
+    MCNAPI int getServerServiceQuality() const;
+
+    MCNAPI ::ServerSupportedAuthenticationTypes getSupportedAuth() const;
+
+    MCNAPI ::ThirdPartyInfo& getThirdPartyServerInfo();
+
+    MCNAPI ::ThirdPartyInfo const& getThirdPartyServerInfo() const;
+
+    MCNAPI ::TransportLayer getTransportType() const;
+
+    MCNAPI ::Social::ConnectionType getType() const;
+
+    MCNAPI ::std::string const& getUnresolvedUrl() const;
+
+    MCNAPI bool isExternalConnection() const;
+#endif
+
+    MCNAPI ::Social::GameConnectionInfo& operator=(::Social::GameConnectionInfo const&);
+
+#if defined(LL_PLAT_A)
+    MCNAPI void setAllowSmallDownloads(bool allow);
+
+    MCNAPI void setDisableTrickleIce(bool value);
+
+    MCNAPI void setIdentityAssertionVerifier(::gsl::not_null<::std::shared_ptr<::IIdentityAssertionVerifier>> verifier);
+
+    MCNAPI void setNonce(::Social::Nonce const& nonce);
+
+    MCNAPI void setRakNetGUID(::std::string const& rakNetGUIDStr);
+
+    MCNAPI void
+    setResolvedExperienceInfo(::std::optional<::Social::ResolvedExperienceInfo> const& resolvedExperienceInfo);
+
+    MCNAPI void setSupportedAuth(::ServerSupportedAuthenticationTypes supportedAuth);
+
+    MCNAPI void setTransportType(::TransportLayer type);
+
+    MCNAPI void setUnresolvedUrl(::std::string const& url);
+#endif
+
+#if !defined(LL_PLAT_S)
+    LL_PLATVAL_CA(MCAPI, MCNAPI) void toJson(::Json::Value& connectionJson) const;
+
+    LL_PLATVAL_CA(MCAPI, MCNAPI) GameConnectionInfo(::Social::GameConnectionInfo const&);
+
+    LL_PLATVAL_CA(MCAPI, MCNAPI) GameConnectionInfo(::Social::GameConnectionInfo&&);
+
+    MCNAPI ::Social::GameConnectionInfo& operator=(::Social::GameConnectionInfo&&);
+#endif
+    // NOLINTEND
+
+public:
+    // special member functions without symbols
+    // NOLINTBEGIN
+#if defined(LL_PLAT_S)
+    GameConnectionInfo(
         ::Social::ConnectionType connectionType,
         ::TransportLayer         transportType,
         ::std::string const&     ipAddress,
@@ -118,7 +169,7 @@ public:
         ::std::string const&     externalServerName
     );
 
-    MCAPI GameConnectionInfo(
+    GameConnectionInfo(
         ::Social::ConnectionType connectionType,
         ::TransportLayer         transportType,
         ::std::string const&     ipAddress,
@@ -126,78 +177,78 @@ public:
         ::std::string&           serverRegion,
         int                      serviceQuality
     );
-
-    MCNAPI ::std::string const getServerRegionName() const;
-
-    MCNAPI ::Social::GameConnectionInfo& operator=(::Social::GameConnectionInfo&&);
 #endif
 
-    MCNAPI ::Social::GameConnectionInfo& operator=(::Social::GameConnectionInfo const&);
+    GameConnectionInfo(
+        ::Social::ConnectionType,
+        ::TransportLayer,
+        ::std::string const&,
+        int,
+        ::RakNet::RakNetGUID const&,
+        ::NetherNet::NetworkID const&,
+        ::PlayerMessaging::NetworkID const&
+    );
 
-#ifdef LL_PLAT_C
-    MCAPI void toJson(::Json::Value& connectionJson) const;
+#if defined(LL_PLAT_S)
+    GameConnectionInfo(
+        ::Social::ConnectionType      connectionType,
+        ::NetherNet::NetworkID const& netherNetId,
+        ::ThirdPartyInfo const&       serverInfo
+    );
+
+    GameConnectionInfo(
+        ::Social::ConnectionType      connectionType,
+        ::NetherNet::NetworkID const& netherNetId,
+        ::std::string&                serverRegion,
+        int                           serviceQuality
+    );
+
+    GameConnectionInfo(
+        ::Social::ConnectionType            connectionType,
+        ::NetherNet::NetworkID const&       netherNetId,
+        ::PlayerMessaging::NetworkID const& playerMessagingId
+    );
+
+    GameConnectionInfo(
+        ::Social::ConnectionType            connectionType,
+        ::NetherNet::NetworkID const&       netherNetId,
+        ::PlayerMessaging::NetworkID const& playerMessagingId,
+        ::ThirdPartyInfo const&             thirdPartyInfo
+    );
 #endif
+    // NOLINTEND
 
-    MCAPI ~GameConnectionInfo();
+public:
+    // prevent constructor by default
+    // NOLINTBEGIN
+#if defined(LL_PLAT_S)
+    GameConnectionInfo(GameConnectionInfo const&);
+#endif
     // NOLINTEND
 
 public:
     // static functions
     // NOLINTBEGIN
-#ifdef LL_PLAT_C
-    MCAPI static ::Social::GameConnectionInfo fromJson(::Json::Value const& properties);
+#if !defined(LL_PLAT_S)
+    LL_PLATVAL_CA(MCAPI, MCNAPI) static ::Social::GameConnectionInfo fromJson(::Json::Value const& properties);
 #endif
     // NOLINTEND
 
 public:
     // constructor thunks
     // NOLINTBEGIN
-    MCAPI void* $ctor();
+    LL_PLATVAL_CA(MCAPI, MCNAPI) void* $constructor();
 
-#ifdef LL_PLAT_C
-    MCAPI void* $ctor(::Social::GameConnectionInfo&&);
-
-    MCAPI void* $ctor(::Social::GameConnectionInfo const&);
-#endif
-
-    MCAPI void* $ctor(::Social::ConnectionType connectionType, ::NetherNet::NetworkID const& netherNetId);
-
-#ifdef LL_PLAT_C
-    MCAPI void* $ctor(
-        ::Social::ConnectionType            connectionType,
-        ::NetherNet::NetworkID const&       netherNetId,
-        ::PlayerMessaging::NetworkID const& playerMessagingId
-    );
-
-    MCAPI void* $ctor(
-        ::Social::ConnectionType      connectionType,
-        ::NetherNet::NetworkID const& netherNetId,
-        ::ThirdPartyInfo const&       serverInfo
-    );
-
-    MCAPI void* $ctor(
-        ::Social::ConnectionType            connectionType,
-        ::NetherNet::NetworkID const&       netherNetId,
-        ::PlayerMessaging::NetworkID const& playerMessagingId,
-        ::ThirdPartyInfo const&             thirdPartyInfo
-    );
-
-    MCAPI void* $ctor(
-        ::Social::ConnectionType      connectionType,
-        ::NetherNet::NetworkID const& netherNetId,
-        ::std::string&                serverRegion,
-        int                           serviceQuality
-    );
-#endif
-
-    MCAPI void* $ctor(
+    LL_PLATVAL_CA(MCAPI, MCNAPI)
+    void* $constructor(
         ::Social::ConnectionType connectionType,
         ::TransportLayer         transportType,
         ::std::string const&     ipAddress,
         int                      port
     );
 
-    MCAPI void* $ctor(
+    LL_PLATVAL_CA(MCAPI, MCNAPI)
+    void* $constructor(
         ::Social::ConnectionType connectionType,
         ::TransportLayer         transportType,
         ::std::string const&     ipAddress,
@@ -205,8 +256,9 @@ public:
         ::ThirdPartyInfo const&  serverInfo
     );
 
-#ifdef LL_PLAT_C
-    MCAPI void* $ctor(
+#if !defined(LL_PLAT_S)
+    LL_PLATVAL_CA(MCAPI, MCNAPI)
+    void* $constructor(
         ::Social::ConnectionType connectionType,
         ::TransportLayer         transportType,
         ::std::string const&     ipAddress,
@@ -215,7 +267,8 @@ public:
         ::std::string const&     externalServerName
     );
 
-    MCAPI void* $ctor(
+    LL_PLATVAL_CA(MCAPI, MCNAPI)
+    void* $constructor(
         ::Social::ConnectionType connectionType,
         ::TransportLayer         transportType,
         ::std::string const&     ipAddress,
@@ -224,12 +277,51 @@ public:
         int                      serviceQuality
     );
 #endif
+
+    LL_PLATVAL_CA(MCAPI, MCNAPI)
+    void* $constructor(::Social::ConnectionType connectionType, ::NetherNet::NetworkID const& netherNetId);
+
+#if !defined(LL_PLAT_S)
+    LL_PLATVAL_CA(MCAPI, MCNAPI)
+    void* $constructor(
+        ::Social::ConnectionType      connectionType,
+        ::NetherNet::NetworkID const& netherNetId,
+        ::ThirdPartyInfo const&       serverInfo
+    );
+
+    LL_PLATVAL_CA(MCAPI, MCNAPI)
+    void* $constructor(
+        ::Social::ConnectionType      connectionType,
+        ::NetherNet::NetworkID const& netherNetId,
+        ::std::string&                serverRegion,
+        int                           serviceQuality
+    );
+
+    LL_PLATVAL_CA(MCAPI, MCNAPI)
+    void* $constructor(
+        ::Social::ConnectionType            connectionType,
+        ::NetherNet::NetworkID const&       netherNetId,
+        ::PlayerMessaging::NetworkID const& playerMessagingId
+    );
+
+    LL_PLATVAL_CA(MCAPI, MCNAPI)
+    void* $constructor(
+        ::Social::ConnectionType            connectionType,
+        ::NetherNet::NetworkID const&       netherNetId,
+        ::PlayerMessaging::NetworkID const& playerMessagingId,
+        ::ThirdPartyInfo const&             thirdPartyInfo
+    );
+
+    LL_PLATVAL_CA(MCAPI, MCNAPI) void* $constructor(::Social::GameConnectionInfo const&);
+
+    LL_PLATVAL_CA(MCAPI, MCNAPI) void* $constructor(::Social::GameConnectionInfo&&);
+#endif
     // NOLINTEND
 
 public:
     // destructor thunk
     // NOLINTBEGIN
-    MCAPI void $dtor();
+    LL_PLATVAL_CA(MCAPI, MCNAPI) void $destructor();
     // NOLINTEND
 };
 

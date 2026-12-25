@@ -17,9 +17,9 @@ class OpaqueConstraint : public ::cereal::ConstraintHandle<::cereal::OpaqueConst
 public:
     // member variables
     // NOLINTBEGIN
-    ::ll::TypedStorage<8, 32, ::std::string> mFunc;
-    ::ll::TypedStorage<8, 32, ::std::string> mDoc;
-    ::ll::TypedStorage<4, 4, uint>           mFuncId;
+    ::std::string mFunc;
+    ::std::string mDoc;
+    uint          mFuncId;
     // NOLINTEND
 
 public:

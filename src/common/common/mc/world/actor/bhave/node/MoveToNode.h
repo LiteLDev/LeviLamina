@@ -16,9 +16,9 @@ class MoveToNode : public ::BehaviorNode {
 public:
     // member variables
     // NOLINTBEGIN
-    ::ll::TypedStorage<4, 12, ::Vec3> mPosToMoveTo;
-    ::ll::TypedStorage<1, 1, bool>    mJumping;
-    ::ll::TypedStorage<4, 4, float>   mDistanceEpsilon;
+    ::Vec3 mPosToMoveTo;
+    bool   mJumping;
+    float  mDistanceEpsilon;
     // NOLINTEND
 
 public:
@@ -27,6 +27,32 @@ public:
     virtual ::BehaviorStatus tick(::Actor& owner) /*override*/;
 
     virtual void initializeFromDefinition(::Actor& owner) /*override*/;
+
+    virtual ~MoveToNode() /*override*/ = default;
+    // NOLINTEND
+
+public:
+    // member functions
+    // NOLINTBEGIN
+#if defined(LL_PLAT_A)
+    MCNAPI MoveToNode();
+#endif
+    // NOLINTEND
+
+public:
+    // special member functions without symbols
+    // NOLINTBEGIN
+#if !defined(LL_PLAT_A)
+    MoveToNode() = default;
+#endif
+    // NOLINTEND
+
+public:
+    // constructor thunks
+    // NOLINTBEGIN
+#if defined(LL_PLAT_A)
+    MCNAPI void* $constructor();
+#endif
     // NOLINTEND
 
 public:
@@ -35,8 +61,6 @@ public:
     MCNAPI ::BehaviorStatus $tick(::Actor& owner);
 
     MCNAPI void $initializeFromDefinition(::Actor& owner);
-
-
     // NOLINTEND
 
 public:

@@ -21,20 +21,28 @@ class RenderChunkBuilder;
 class RenderChunkSorter;
 class TerrainTextures;
 class TextureAtlas;
+#if defined(LL_PLAT_C)
 class Vec3;
+#endif
+namespace RenderChunkVertexStreaming { class RenderChunkVertexStreamPlanRegistry; }
+namespace dragon { struct RenderMetadata; }
+namespace mce { class Mesh; }
+namespace mce { class TextureGroup; }
+#if defined(LL_PLAT_A)
+namespace mce { class TexturePtr; }
+#endif
+namespace mce { struct BufferResourceService; }
+namespace mce { struct ServerTexture; }
+namespace mce::framebuilder { struct FrameLightingModelCapabilities; }
 struct BlockQueueEntry;
 struct RenderChunkDirectIndexData;
 struct RenderChunkDirectVertexData;
 struct RenderChunkLayerGroupIndexData;
 struct RenderChunkLayerGroupVertexData;
 struct RenderChunkQuadInfo;
-namespace RenderChunkVertexStreaming { class RenderChunkVertexStreamPlanRegistry; }
-namespace dragon { struct RenderMetadata; }
-namespace mce { class Mesh; }
-namespace mce { class TextureGroup; }
-namespace mce { struct BufferResourceService; }
-namespace mce { struct ServerTexture; }
-namespace mce::framebuilder { struct FrameLightingModelCapabilities; }
+#if defined(LL_PLAT_A)
+struct TerrainLayer;
+#endif
 // clang-format on
 
 class RenderChunkGeometry {
@@ -54,42 +62,36 @@ public:
 public:
     // member variables
     // NOLINTBEGIN
-    ::ll::TypedStorage<8, 8, ::Tick> mLastChangeTick;
-    ::ll::TypedStorage<8, 8, ::Tick> mFirstChangeTick;
-    ::ll::TypedStorage<
-        8,
-        24,
-        ::std::variant<
-            ::std::monostate,
-            ::std::shared_ptr<::mce::Mesh>,
-            ::std::shared_ptr<::RenderChunkDirectVertexData>,
-            ::std::shared_ptr<::RenderChunkLayerGroupVertexData>>>
-                                                                                              mMeshData;
-    ::ll::TypedStorage<4, 4, ::std::bitset<7>>                                                mFlags;
-    ::ll::TypedStorage<4, 4, float>                                                           mReadyTime;
-    ::ll::TypedStorage<4, 4, int>                                                             mBuildIterationCount;
-    ::ll::TypedStorage<4, 12, ::BlockPos>                                                     mPosition;
-    ::ll::TypedStorage<4, 12, ::BlockPos>                                                     mCenter;
-    ::ll::TypedStorage<4, 48, ::Bounds>                                                       mDataBounds;
-    ::ll::TypedStorage<4, 4, ::EntityId>                                                      mEntityId;
-    ::ll::TypedStorage<8, 112, ::std::array<::std::shared_ptr<::FaceSortingMetaDataBase>, 7>> mFaceSortingMetaData;
-    ::ll::TypedStorage<4, 176, ::std::array<::RangeIndices, 22>>                              mRenderLayerIndexRanges;
-    ::ll::TypedStorage<4, 176, ::std::array<::RangeIndices, 22>>      mWholeChunkSortSourceIndexRanges;
-    ::ll::TypedStorage<4, 4, float>                                   mAverageSkyLight;
-    ::ll::TypedStorage<4, 4, ::std::bitset<6>>                        mInterlockBitField;
-    ::ll::TypedStorage<1, 6, ::std::array<uchar, 6>>                  mInterlockNeighborVersionNumbers;
-    ::ll::TypedStorage<1, 1, uchar>                                   mBuildVersionNumber;
-    ::ll::TypedStorage<8, 24, ::std::vector<::BlockQueueEntry>>       mPointLightCandidates;
-    ::ll::TypedStorage<8, 16, ::std::weak_ptr<::IRenderChunkGarbage>> mRenderChunkGarbage;
+    ::Tick mLastChangeTick;
+    ::Tick mFirstChangeTick;
+    ::std::variant<
+        ::std::monostate,
+        ::std::shared_ptr<::mce::Mesh>,
+        ::std::shared_ptr<::RenderChunkDirectVertexData>,
+        ::std::shared_ptr<::RenderChunkLayerGroupVertexData>>
+                                                                  mMeshData;
+    ::std::bitset<7>                                              mFlags;
+    float                                                         mReadyTime;
+    int                                                           mBuildIterationCount;
+    ::BlockPos                                                    mPosition;
+    ::BlockPos                                                    mCenter;
+    ::Bounds                                                      mDataBounds;
+    ::EntityId                                                    mEntityId;
+    ::std::array<::std::shared_ptr<::FaceSortingMetaDataBase>, 7> mFaceSortingMetaData;
+    ::std::array<::RangeIndices, 22>                              mRenderLayerIndexRanges;
+    ::std::array<::RangeIndices, 22>                              mWholeChunkSortSourceIndexRanges;
+    float                                                         mAverageSkyLight;
+    ::std::bitset<6>                                              mInterlockBitField;
+    ::std::array<uchar, 6>                                        mInterlockNeighborVersionNumbers;
+    uchar                                                         mBuildVersionNumber;
+    ::std::vector<::BlockQueueEntry>                              mPointLightCandidates;
+    ::std::weak_ptr<::IRenderChunkGarbage>                        mRenderChunkGarbage;
     // NOLINTEND
-
-public:
-    // prevent constructor by default
-    RenderChunkGeometry();
 
 public:
     // member functions
     // NOLINTBEGIN
+#if defined(LL_PLAT_C)
     MCNAPI RenderChunkGeometry(
         ::BlockPos                             p,
         bool                                   immediateChangeRequested,
@@ -100,12 +102,21 @@ public:
         ::EntityId                             entityId
     );
 
+    MCNAPI ~RenderChunkGeometry();
+#endif
+
     MCNAPI void _convertFaceMetaDataToFaceSortingMetaData(
         ::std::array<::std::vector<::RenderChunkQuadInfo>, 7> const& faceMetadata,
         bool                                                         hasSortedLayers
     );
 
     MCNAPI void _resetFaceMetadata();
+
+#if defined(LL_PLAT_A)
+    MCNAPI bool canBlendRenderAsOpaque() const;
+
+    MCNAPI bool didRayTracingModeChangeDuringBuild() const;
+#endif
 
     MCNAPI uint64 endFaceSortOnly(
         ::mce::BufferResourceService& bufferResourceService,
@@ -118,7 +129,8 @@ public:
         ::dragon::RenderMetadata const&                           renderMetadata
     );
 
-    MCAPI void endRebuild(
+    LL_PLATVAL_SC(MCNAPI, MCAPI)
+    void endRebuild(
         ::RenderChunkBuilder&                                                    builder,
         ::mce::BufferResourceService&                                            bufferResourceService,
         ::RenderChunkVertexStreaming::RenderChunkVertexStreamPlanRegistry const& renderChunkVertexStreamPlanRegistry,
@@ -128,7 +140,29 @@ public:
         bool                                                                     useSplitStream
     );
 
-    MCAPI void rebuild(
+#if defined(LL_PLAT_A)
+    MCNAPI ::mce::TexturePtr const& getDiffuseTexture(::TerrainLayer const& layer) const;
+
+    MCNAPI ::std::variant<
+        ::std::monostate,
+        ::std::shared_ptr<::mce::Mesh>,
+        ::std::shared_ptr<::RenderChunkDirectVertexData>,
+        ::std::shared_ptr<::RenderChunkLayerGroupVertexData>> const&
+    getMeshData() const;
+
+    MCNAPI ::std::vector<::BlockQueueEntry> const& getPointLightCandidates() const;
+
+    MCNAPI bool isEmpty() const;
+
+    MCNAPI bool isMeshValid() const;
+
+    MCNAPI bool isReady() const;
+
+    MCNAPI void prefetchMeshPtr() const;
+#endif
+
+    LL_PLATVAL_SC(MCNAPI, MCAPI)
+    void rebuild(
         ::RenderChunkBuilder&                                      builder,
         bool                                                       transparentLeaves,
         ::BakedBlockLightType                                      lightingType,
@@ -136,17 +170,49 @@ public:
         ::mce::framebuilder::FrameLightingModelCapabilities const& lightingModelCapabilities
     );
 
-    MCAPI void reset();
+    LL_PLATVAL_SC(MCNAPI, MCAPI) void reset();
 
+#if defined(LL_PLAT_C)
     MCNAPI void startRebuild(::RenderChunkBuilder& builder, ::Vec3 const& currentCameraPosition);
+#endif
+    // NOLINTEND
 
-    MCNAPI ~RenderChunkGeometry();
+public:
+    // special member functions without symbols
+    // NOLINTBEGIN
+#if defined(LL_PLAT_A)
+    RenderChunkGeometry(
+        ::BlockPos                             p,
+        bool                                   immediateChangeRequested,
+        int                                    buildIterationCount,
+        double                                 overrideReadyTime,
+        uchar                                  versionNum,
+        ::std::weak_ptr<::IRenderChunkGarbage> garbage,
+        ::EntityId                             entityId
+    );
+
+    ~RenderChunkGeometry() = default;
+#endif
+    // NOLINTEND
+
+public:
+    // prevent constructor by default
+    // NOLINTBEGIN
+    RenderChunkGeometry();
     // NOLINTEND
 
 public:
     // static functions
     // NOLINTBEGIN
+#if defined(LL_PLAT_C)
     MCAPI static ::std::vector<::mce::ServerTexture> createTerrainTextureList(::SubClientId player);
+#endif
+
+#if defined(LL_PLAT_A)
+    MCNAPI static ::std::vector<::mce::ServerTexture> createTerrainTextureList(::SubClientId const player);
+
+    MCNAPI static void deinitTextures();
+#endif
 
     MCNAPI static void initTextures(
         ::Bedrock::NotNullNonOwnerPtr<::MinecraftGraphics> const&  minecraftGraphics,
@@ -164,7 +230,8 @@ public:
 public:
     // constructor thunks
     // NOLINTBEGIN
-    MCNAPI void* $ctor(
+#if defined(LL_PLAT_C)
+    MCNAPI void* $constructor(
         ::BlockPos                             p,
         bool                                   immediateChangeRequested,
         int                                    buildIterationCount,
@@ -173,11 +240,14 @@ public:
         ::std::weak_ptr<::IRenderChunkGarbage> garbage,
         ::EntityId                             entityId
     );
+#endif
     // NOLINTEND
 
 public:
     // destructor thunk
     // NOLINTBEGIN
-    MCNAPI void $dtor();
+#if defined(LL_PLAT_C)
+    MCNAPI void $destructor();
+#endif
     // NOLINTEND
 };

@@ -22,18 +22,12 @@ public:
 public:
     // member variables
     // NOLINTBEGIN
-    ::ll::TypedStorage<
-        8,
-        40,
-        ::std::variant<
-            ::SharedTypes::v1_21_20::JigsawStructure::Processors::BlockRules,
-            ::SharedTypes::v1_21_20::JigsawStructure::Processors::BlockIgnore,
-            ::SharedTypes::v1_21_20::JigsawStructure::Processors::ProtectedBlock>>
+    ::std::variant<
+        ::SharedTypes::v1_21_20::JigsawStructure::Processors::BlockRules,
+        ::SharedTypes::v1_21_20::JigsawStructure::Processors::BlockIgnore,
+        ::SharedTypes::v1_21_20::JigsawStructure::Processors::ProtectedBlock>
         mDelegate;
-    ::ll::TypedStorage<
-        4,
-        12,
-        ::std::variant<int, ::SharedTypes::v1_21_20::ConstantIntProvider, ::SharedTypes::v1_21_20::UniformIntProvider>>
+    ::std::variant<int, ::SharedTypes::v1_21_20::ConstantIntProvider, ::SharedTypes::v1_21_20::UniformIntProvider>
         mLimit;
     // NOLINTEND
 };

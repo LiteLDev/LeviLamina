@@ -24,37 +24,45 @@ public:
     public:
         // member variables
         // NOLINTBEGIN
-        ::ll::TypedStorage<8, 32, ::std::string> realmID;
-        ::ll::TypedStorage<8, 32, ::std::string> realmName;
-        ::ll::TypedStorage<8, 32, ::std::string> realmVersion;
-        ::ll::TypedStorage<8, 32, ::std::string> realmVersionName;
-        ::ll::TypedStorage<8, 32, ::std::string> currentUserXuid;
-        ::ll::TypedStorage<4, 4, int>            slotIndex;
+        ::std::string realmID;
+        ::std::string realmName;
+        ::std::string realmVersion;
+        ::std::string realmVersionName;
+        ::std::string currentUserXuid;
+        int           slotIndex;
+        // NOLINTEND
+
+    public:
+        // member functions
+        // NOLINTBEGIN
+        MCNAPI ~RealmData();
+        // NOLINTEND
+
+    public:
+        // destructor thunk
+        // NOLINTBEGIN
+        MCNAPI void $destructor();
         // NOLINTEND
     };
 
 public:
     // member variables
     // NOLINTBEGIN
-    ::ll::TypedStorage<8, 168, ::FileDownloadScreenController::RealmData> mRealmData;
-    ::ll::TypedStorage<4, 4, float>                                       mDownloadProgress;
-    ::ll::TypedStorage<1, 1, bool>                                        mContinueOnWifi;
-    ::ll::TypedStorage<8, 32, ::std::string const>                        mCorrelationId;
-    ::ll::TypedStorage<1, 1, bool>                                        mWifiWarningDisplaying;
-    ::ll::TypedStorage<1, 1, bool>                                        mDownloadStarted;
-    ::ll::TypedStorage<1, 1, bool>                                        mIsWaitingForCancel;
-    ::ll::TypedStorage<4, 4, ::DownloadState>                             mDownloadState;
-    ::ll::TypedStorage<8, 64, ::std::function<void(bool)>>                mCallback;
+    ::FileDownloadScreenController::RealmData mRealmData;
+    float                                     mDownloadProgress;
+    bool                                      mContinueOnWifi;
+    ::std::string const                       mCorrelationId;
+    bool                                      mWifiWarningDisplaying;
+    bool                                      mDownloadStarted;
+    bool                                      mIsWaitingForCancel;
+    ::DownloadState                           mDownloadState;
+    ::std::function<void(bool)>               mCallback;
     // NOLINTEND
-
-public:
-    // prevent constructor by default
-    FileDownloadScreenController();
 
 public:
     // virtual functions
     // NOLINTBEGIN
-    virtual ~FileDownloadScreenController() /*override*/ = default;
+    virtual ~FileDownloadScreenController() /*override*/;
 
     virtual ::ui::DirtyFlag tick() /*override*/;
 
@@ -64,6 +72,7 @@ public:
 public:
     // member functions
     // NOLINTBEGIN
+#if defined(LL_PLAT_C)
     MCNAPI FileDownloadScreenController(
         ::std::shared_ptr<::MainMenuScreenModel> model,
         ::std::string const&                     realmID,
@@ -73,14 +82,34 @@ public:
         ::std::string const&                     realmVersionName,
         ::std::function<void(bool)>              callback
     );
+#endif
+
+#if defined(LL_PLAT_A)
+    MCNAPI FileDownloadScreenController(
+        ::std::shared_ptr<::MainMenuScreenModel> model,
+        ::std::string const&                     realmID,
+        int const                                slotIndex,
+        ::std::string const&                     realmName,
+        ::std::string const&                     realmVersion,
+        ::std::string const&                     realmVersionName,
+        ::std::function<void(bool)>              callback
+    );
+#endif
 
     MCNAPI void _startDownload();
     // NOLINTEND
 
 public:
+    // prevent constructor by default
+    // NOLINTBEGIN
+    FileDownloadScreenController();
+    // NOLINTEND
+
+public:
     // constructor thunks
     // NOLINTBEGIN
-    MCNAPI void* $ctor(
+#if defined(LL_PLAT_C)
+    MCNAPI void* $constructor(
         ::std::shared_ptr<::MainMenuScreenModel> model,
         ::std::string const&                     realmID,
         int                                      slotIndex,
@@ -89,6 +118,27 @@ public:
         ::std::string const&                     realmVersionName,
         ::std::function<void(bool)>              callback
     );
+#endif
+
+#if defined(LL_PLAT_A)
+    MCNAPI void* $constructor(
+        ::std::shared_ptr<::MainMenuScreenModel> model,
+        ::std::string const&                     realmID,
+        int const                                slotIndex,
+        ::std::string const&                     realmName,
+        ::std::string const&                     realmVersion,
+        ::std::string const&                     realmVersionName,
+        ::std::function<void(bool)>              callback
+    );
+#endif
+    // NOLINTEND
+
+public:
+    // destructor thunk
+    // NOLINTBEGIN
+#if defined(LL_PLAT_A)
+    MCNAPI void $destructor();
+#endif
     // NOLINTEND
 
 public:
@@ -97,5 +147,15 @@ public:
     MCNAPI ::ui::DirtyFlag $tick();
 
     MCNAPI ::std::string $getAdditionalScreenInfo() const;
+    // NOLINTEND
+
+public:
+    // vftables
+    // NOLINTBEGIN
+#if defined(LL_PLAT_A)
+    MCNAPI static void** $vftable();
+
+    MCNAPI static void** $vftableForEnableNonOwnerReferences();
+#endif
     // NOLINTEND
 };

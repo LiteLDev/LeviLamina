@@ -13,7 +13,7 @@ namespace Scripting { struct ClassBinding; }
 
 namespace ScriptModuleMinecraft {
 
-class ScriptItemType {
+class ScriptItemType : public ::ll::IndirectReturn<ScriptItemType> {
 public:
     // ScriptItemType inner types define
     using Key = ::std::string;
@@ -21,15 +21,41 @@ public:
 public:
     // member variables
     // NOLINTBEGIN
-    ::ll::TypedStorage<8, 8, ::WeakPtr<::Item const>> mItem;
+    ::WeakPtr<::Item const> mItem;
     // NOLINTEND
 
 public:
     // member functions
     // NOLINTBEGIN
+#if defined(LL_PLAT_A)
+    MCNAPI ::Item const& getItem() const;
+#endif
+
     MCNAPI ::std::string getLocalizationKey() const;
 
     MCNAPI ::std::string getName() const;
+    // NOLINTEND
+
+public:
+    // special member functions without symbols
+    // NOLINTBEGIN
+    ScriptItemType(::ScriptModuleMinecraft::ScriptItemType const&) = default;
+
+    ScriptItemType(::ScriptModuleMinecraft::ScriptItemType&&) = default;
+
+    explicit ScriptItemType(::WeakPtr<::Item const>);
+
+    ~ScriptItemType() = default;
+
+    ::ScriptModuleMinecraft::ScriptItemType& operator=(::ScriptModuleMinecraft::ScriptItemType const&) = default;
+
+    ::ScriptModuleMinecraft::ScriptItemType& operator=(::ScriptModuleMinecraft::ScriptItemType&&) = default;
+    // NOLINTEND
+
+public:
+    // prevent constructor by default
+    // NOLINTBEGIN
+    ScriptItemType();
     // NOLINTEND
 
 public:

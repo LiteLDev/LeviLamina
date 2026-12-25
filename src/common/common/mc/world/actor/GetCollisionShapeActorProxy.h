@@ -16,14 +16,8 @@ class GetCollisionShapeActorProxy : public ::GetCollisionShapeInterface {
 public:
     // member variables
     // NOLINTBEGIN
-    ::ll::TypedStorage<8, 8, ::Actor const&> mActor;
+    ::Actor const& mActor;
     // NOLINTEND
-
-public:
-    // prevent constructor by default
-    GetCollisionShapeActorProxy& operator=(GetCollisionShapeActorProxy const&);
-    GetCollisionShapeActorProxy(GetCollisionShapeActorProxy const&);
-    GetCollisionShapeActorProxy();
 
 public:
     // virtual functions
@@ -47,6 +41,40 @@ public:
     virtual bool isRiding() const /*override*/;
 
     virtual bool hasPassenger() const /*override*/;
+
+    virtual ~GetCollisionShapeActorProxy() /*override*/ = default;
+    // NOLINTEND
+
+public:
+    // member functions
+    // NOLINTBEGIN
+#if defined(LL_PLAT_A)
+    MCNAPI explicit GetCollisionShapeActorProxy(::Actor const& actor);
+#endif
+    // NOLINTEND
+
+public:
+    // special member functions without symbols
+    // NOLINTBEGIN
+#if !defined(LL_PLAT_A)
+    explicit GetCollisionShapeActorProxy(::Actor const& actor);
+#endif
+    // NOLINTEND
+
+public:
+    // prevent constructor by default
+    // NOLINTBEGIN
+    GetCollisionShapeActorProxy& operator=(GetCollisionShapeActorProxy const&);
+    GetCollisionShapeActorProxy();
+    GetCollisionShapeActorProxy(GetCollisionShapeActorProxy const&);
+    // NOLINTEND
+
+public:
+    // constructor thunks
+    // NOLINTBEGIN
+#if defined(LL_PLAT_A)
+    MCNAPI void* $constructor(::Actor const& actor);
+#endif
     // NOLINTEND
 
 public:
@@ -71,13 +99,11 @@ public:
     MCNAPI bool $isRiding() const;
 
     MCNAPI bool $hasPassenger() const;
-
-
     // NOLINTEND
 
 public:
     // vftables
     // NOLINTBEGIN
-    MCAPI static void** $vftable();
+    LL_PLATVAL_CA(MCAPI, MCNAPI) static void** $vftable();
     // NOLINTEND
 };

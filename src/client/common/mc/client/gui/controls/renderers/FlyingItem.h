@@ -11,16 +11,28 @@ struct FlyingItem {
 public:
     // member variables
     // NOLINTBEGIN
-    ::ll::TypedStorage<8, 152, ::ItemStack> item;
-    ::ll::TypedStorage<8, 8, double>        startTime;
-    ::ll::TypedStorage<4, 4, float>         animationTime;
-    ::ll::TypedStorage<4, 4, float>         sourcex;
-    ::ll::TypedStorage<4, 4, float>         sourcey;
-    ::ll::TypedStorage<4, 4, float>         destx;
-    ::ll::TypedStorage<4, 4, float>         desty;
-    ::ll::TypedStorage<4, 4, float>         sourceScale;
-    ::ll::TypedStorage<4, 4, float>         destScale;
-    ::ll::TypedStorage<1, 1, bool>          forceFoil;
+    ::ItemStack item;
+    double      startTime;
+    float       animationTime;
+    float       sourcex;
+    float       sourcey;
+    float       destx;
+    float       desty;
+    float       sourceScale;
+    float       destScale;
+    bool        forceFoil;
+    // NOLINTEND
+
+public:
+    // member functions
+    // NOLINTBEGIN
+    MCNAPI ~FlyingItem();
+    // NOLINTEND
+
+public:
+    // destructor thunk
+    // NOLINTBEGIN
+    MCNAPI void $destructor();
     // NOLINTEND
 };
 

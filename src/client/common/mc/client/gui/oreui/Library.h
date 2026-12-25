@@ -3,32 +3,44 @@
 #include "mc/_HeaderOutputPredefine.h"
 
 // auto generated inclusion list
+#if defined(LL_PLAT_C)
 #include "mc/client/gui/oreui/ViewCacheMode.h"
+#endif
 #include "mc/deps/core/utility/NonOwnerPointer.h"
 #include "mc/deps/core/utility/UniqueOwnerPointer.h"
 
 // auto generated forward declare list
 // clang-format off
+#if defined(LL_PLAT_C)
 class IClientInstance;
+#endif
 class TaskGroup;
 namespace Core { class Path; }
 namespace Gameface { class ResourceHandlerBroker; }
 namespace Gameface { class TemporaryTextureHolder; }
 namespace Input::Debug { class ISplitscreenRedirect; }
+#if defined(LL_PLAT_C)
 namespace OreUI { class IFacetRegistry; }
+#endif
 namespace OreUI { class ILiveViewCollectionConsumer; }
 namespace OreUI { class IRenderingBackend; }
 namespace OreUI { class InternationalizationManager; }
 namespace OreUI { class LayoutScheduler; }
+#if defined(LL_PLAT_C)
 namespace OreUI { class Router; }
+#endif
 namespace OreUI { class ViewsCoordinator; }
 namespace OreUI { struct DebugData; }
+#if defined(LL_PLAT_C)
 namespace OreUI { struct ViewId; }
 namespace OreUI::Detail { class BindingRegistryFactory; }
+#endif
 namespace cohtml { class IAllocator; }
 namespace cohtml { class IFileSystemReader; }
 namespace cohtml { class ITimeZoneProvider; }
+#if defined(LL_PLAT_C)
 namespace cohtml { class IVirtualAllocator; }
+#endif
 namespace cohtml { class Library; }
 namespace cohtml { class System; }
 namespace cohtml { class SystemRenderer; }
@@ -54,42 +66,35 @@ public:
 public:
     // member variables
     // NOLINTBEGIN
-    ::ll::TypedStorage<8, 8, ::gsl::not_null<::std::unique_ptr<::OreUI::Library::Impl>>> mImpl;
-    ::ll::TypedStorage<8, 8, ::cohtml::System*>                                          mSystem;
-    ::ll::TypedStorage<8, 8, ::cohtml::SystemRenderer*>                                  mSystemRenderer;
-    ::ll::TypedStorage<8, 8, ::cohtml::Library*>                                         mLibrary;
-    ::ll::TypedStorage<8, 8, ::std::unique_ptr<::cohtml::IAllocator>>                    mAllocator;
-    ::ll::TypedStorage<8, 8, ::std::unique_ptr<::cohtml::IFileSystemReader>>             mFileSystemReader;
-    ::ll::TypedStorage<8, 8, ::std::unique_ptr<::Gameface::ResourceHandlerBroker>>       mResourceHandler;
-    ::ll::TypedStorage<8, 8, ::std::unique_ptr<::OreUI::InternationalizationManager>>    mInternationalizationManager;
-    ::ll::TypedStorage<8, 8, ::std::unique_ptr<::OreUI::IRenderingBackend>>              mRenderingBackend;
-    ::ll::TypedStorage<8, 8, ::std::unique_ptr<::cohtml::Logging::ILogHandler>>          mLogHandler;
-    ::ll::TypedStorage<8, 8, ::std::unique_ptr<::cohtml::Profile::IPerformanceHandler>>  mPerformanceHandler;
-    ::ll::TypedStorage<8, 8, ::std::unique_ptr<::cohtml::ITimeZoneProvider>>             mTimeZoneProvider;
-    ::ll::TypedStorage<8, 8, ::std::unique_ptr<::OreUI::LayoutScheduler>>                mLayoutScheduler;
-    ::ll::TypedStorage<8, 16, ::Bedrock::UniqueOwnerPointer<::OreUI::ViewsCoordinator>>  mViews;
-    ::ll::TypedStorage<8, 8, ::Gameface::TemporaryTextureHolder&>                        mTemporaryTextureHolder;
-    ::ll::TypedStorage<8, 8, ::gsl::not_null<::std::unique_ptr<::OreUI::ILiveViewCollectionConsumer>>>
-                                                            mLiveViewConsumer;
-    ::ll::TypedStorage<8, 24, ::std::vector<::std::string>> mRegisteredFonts;
-    ::ll::TypedStorage<1, 1, bool>                          mDoCompleteUninitialization;
-    ::ll::TypedStorage<1, 1, bool>                          mSuspended;
-    ::ll::TypedStorage<1, 1, bool>                          mICUDataInitialized;
-    ::ll::TypedStorage<8, 16, ::std::thread>                mResourceThread;
-    ::ll::TypedStorage<8, 8, ::OreUI::DebugData&>           mDebugData;
-    ::ll::TypedStorage<8, 24, ::Bedrock::NotNullNonOwnerPtr<::Input::Debug::ISplitscreenRedirect>>
-        mDebugSplitscreenInputRedirect;
+    ::gsl::not_null<::std::unique_ptr<::OreUI::Library::Impl>>               mImpl;
+    ::cohtml::System*                                                        mSystem;
+    ::cohtml::SystemRenderer*                                                mSystemRenderer;
+    ::cohtml::Library*                                                       mLibrary;
+    ::std::unique_ptr<::cohtml::IAllocator>                                  mAllocator;
+    ::std::unique_ptr<::cohtml::IFileSystemReader>                           mFileSystemReader;
+    ::std::unique_ptr<::Gameface::ResourceHandlerBroker>                     mResourceHandler;
+    ::std::unique_ptr<::OreUI::InternationalizationManager>                  mInternationalizationManager;
+    ::std::unique_ptr<::OreUI::IRenderingBackend>                            mRenderingBackend;
+    ::std::unique_ptr<::cohtml::Logging::ILogHandler>                        mLogHandler;
+    ::std::unique_ptr<::cohtml::Profile::IPerformanceHandler>                mPerformanceHandler;
+    ::std::unique_ptr<::cohtml::ITimeZoneProvider>                           mTimeZoneProvider;
+    ::std::unique_ptr<::OreUI::LayoutScheduler>                              mLayoutScheduler;
+    ::Bedrock::UniqueOwnerPointer<::OreUI::ViewsCoordinator>                 mViews;
+    ::Gameface::TemporaryTextureHolder&                                      mTemporaryTextureHolder;
+    ::gsl::not_null<::std::unique_ptr<::OreUI::ILiveViewCollectionConsumer>> mLiveViewConsumer;
+    ::std::vector<::std::string>                                             mRegisteredFonts;
+    bool                                                                     mDoCompleteUninitialization;
+    bool                                                                     mSuspended;
+    bool                                                                     mICUDataInitialized;
+    ::std::thread                                                            mResourceThread;
+    ::OreUI::DebugData&                                                      mDebugData;
+    ::Bedrock::NotNullNonOwnerPtr<::Input::Debug::ISplitscreenRedirect>      mDebugSplitscreenInputRedirect;
     // NOLINTEND
-
-public:
-    // prevent constructor by default
-    Library& operator=(Library const&);
-    Library(Library const&);
-    Library();
 
 public:
     // member functions
     // NOLINTBEGIN
+#if defined(LL_PLAT_C)
     MCNAPI Library(
         ::cohtml::PlatformSpecificParams const&                                    platformParams,
         ::std::unique_ptr<::cohtml::IAllocator>                                    allocator,
@@ -106,9 +111,13 @@ public:
         ::OreUI::DebugData&                                                        debugData,
         ::Bedrock::NotNullNonOwnerPtr<::Input::Debug::ISplitscreenRedirect> const& debugSplitscreenInputRedirect
     );
+#endif
+
+    MCNAPI ~Library();
 
     MCNAPI void _loadICUData(::TaskGroup& taskGroup, ::Core::Path const& packagePath);
 
+#if defined(LL_PLAT_C)
     MCNAPI ::OreUI::ViewId createView(
         ::OreUI::Detail::BindingRegistryFactory&   bindingRegistryFactory,
         ::OreUI::Router&                           router,
@@ -117,22 +126,16 @@ public:
         ::IClientInstance&                         clientInstance,
         ::OreUI::ViewCacheMode                     viewCacheMode
     );
+#endif
 
     MCNAPI void update(double time);
-
-    MCNAPI ~Library();
     // NOLINTEND
 
 public:
-    // static variables
+    // special member functions without symbols
     // NOLINTBEGIN
-    MCNAPI static ::std::unique_ptr<::cohtml::IVirtualAllocator>& mVirtualAllocator();
-    // NOLINTEND
-
-public:
-    // constructor thunks
-    // NOLINTBEGIN
-    MCNAPI void* $ctor(
+#if defined(LL_PLAT_A)
+    Library(
         ::cohtml::PlatformSpecificParams const&                                    platformParams,
         ::std::unique_ptr<::cohtml::IAllocator>                                    allocator,
         ::std::unique_ptr<::cohtml::IFileSystemReader>                             fileSystemReader,
@@ -148,12 +151,52 @@ public:
         ::OreUI::DebugData&                                                        debugData,
         ::Bedrock::NotNullNonOwnerPtr<::Input::Debug::ISplitscreenRedirect> const& debugSplitscreenInputRedirect
     );
+#endif
+    // NOLINTEND
+
+public:
+    // prevent constructor by default
+    // NOLINTBEGIN
+    Library& operator=(Library const&);
+    Library();
+    Library(Library const&);
+    // NOLINTEND
+
+public:
+    // static variables
+    // NOLINTBEGIN
+#if defined(LL_PLAT_C)
+    MCNAPI static ::std::unique_ptr<::cohtml::IVirtualAllocator>& mVirtualAllocator();
+#endif
+    // NOLINTEND
+
+public:
+    // constructor thunks
+    // NOLINTBEGIN
+#if defined(LL_PLAT_C)
+    MCNAPI void* $constructor(
+        ::cohtml::PlatformSpecificParams const&                                    platformParams,
+        ::std::unique_ptr<::cohtml::IAllocator>                                    allocator,
+        ::std::unique_ptr<::cohtml::IFileSystemReader>                             fileSystemReader,
+        ::Core::Path const&                                                        packagePath,
+        ::std::unique_ptr<::Gameface::ResourceHandlerBroker>                       resourceHandler,
+        ::std::unique_ptr<::cohtml::Logging::ILogHandler>                          logHandler,
+        ::std::unique_ptr<::cohtml::Profile::IPerformanceHandler>                  performanceHandler,
+        ::Gameface::TemporaryTextureHolder&                                        temporaryTextureHolder,
+        ::std::unique_ptr<::OreUI::ILiveViewCollectionConsumer>                    liveViewConsumer,
+        ::Bedrock::NonOwnerPointer<::mce::ShaderGroup>                             shaderGroup,
+        ::mce::RenderContext&                                                      renderContext,
+        ::std::function<void(::std::string_view)>                                  showDebugToast,
+        ::OreUI::DebugData&                                                        debugData,
+        ::Bedrock::NotNullNonOwnerPtr<::Input::Debug::ISplitscreenRedirect> const& debugSplitscreenInputRedirect
+    );
+#endif
     // NOLINTEND
 
 public:
     // destructor thunk
     // NOLINTBEGIN
-    MCNAPI void $dtor();
+    MCNAPI void $destructor();
     // NOLINTEND
 };
 

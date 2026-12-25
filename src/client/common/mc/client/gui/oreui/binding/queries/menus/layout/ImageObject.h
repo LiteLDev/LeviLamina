@@ -17,12 +17,14 @@ class ImageObject : public ::OreUI::PropertyObject<::OreUI::ImageObject> {
 public:
     // member variables
     // NOLINTBEGIN
-    ::ll::TypedStorage<8, 200, ::OreUI::Property<::std::string, ::std::string>> mUrl;
+    ::OreUI::Property<::std::string, ::std::string> mUrl;
     // NOLINTEND
 
 public:
-    // prevent constructor by default
-    ImageObject();
+    // virtual functions
+    // NOLINTBEGIN
+    virtual ~ImageObject() /*override*/ = default;
+    // NOLINTEND
 
 public:
     // member functions
@@ -31,9 +33,31 @@ public:
     // NOLINTEND
 
 public:
+    // prevent constructor by default
+    // NOLINTBEGIN
+    ImageObject();
+    // NOLINTEND
+
+public:
     // constructor thunks
     // NOLINTBEGIN
-    MCNAPI void* $ctor(::std::string const& name, ::OreUI::Detail::IPropertyObject* parent, ::std::string url);
+    MCNAPI void* $constructor(::std::string const& name, ::OreUI::Detail::IPropertyObject* parent, ::std::string url);
+    // NOLINTEND
+
+public:
+    // destructor thunk
+    // NOLINTBEGIN
+#if defined(LL_PLAT_A)
+    MCNAPI void $destructor();
+#endif
+    // NOLINTEND
+
+public:
+    // vftables
+    // NOLINTBEGIN
+#if defined(LL_PLAT_A)
+    MCNAPI static void** $vftable();
+#endif
     // NOLINTEND
 };
 

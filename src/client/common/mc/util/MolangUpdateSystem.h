@@ -2,4 +2,7 @@
 
 #include "mc/_HeaderOutputPredefine.h"
 
-class MolangUpdateSystem {};
+// auto generated inclusion list
+#include "mc/deps/ecs/systems/ITickingSystem.h"
+
+class MolangUpdateSystem : public ::ITickingSystem {};

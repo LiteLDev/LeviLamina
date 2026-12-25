@@ -16,6 +16,14 @@ class ScriptItemCustomComponentInterface : public ::ScriptModuleMinecraft::Scrip
 public:
     // ScriptItemCustomComponentInterface inner types define
     using Flags = ::ScriptModuleMinecraft::ScriptItemCustomComponentClosureFlags;
+
+public:
+    // member functions
+    // NOLINTBEGIN
+#if defined(LL_PLAT_A)
+    MCNAPI ::ScriptModuleMinecraft::ScriptItemCustomComponentClosureFlags toFlags() const;
+#endif
+    // NOLINTEND
 };
 
 } // namespace ScriptModuleMinecraft

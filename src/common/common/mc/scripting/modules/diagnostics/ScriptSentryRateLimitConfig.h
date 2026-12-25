@@ -8,16 +8,19 @@ struct ScriptSentryRateLimitConfig {
 public:
     // member variables
     // NOLINTBEGIN
-    ::ll::UntypedStorage<4, 4> mUnk2e79a4;
-    ::ll::UntypedStorage<8, 8> mUnk5d5ea0;
-    ::ll::UntypedStorage<4, 4> mUnkb1d559;
+    ::ll::UntypedStorage<4, 4> mUnk4102ab;
+    ::ll::UntypedStorage<8, 8> mUnk1a44a7;
+    ::ll::UntypedStorage<4, 4> mUnk2c5ff2;
     // NOLINTEND
 
 public:
     // prevent constructor by default
+    // NOLINTBEGIN
+#if !defined(LL_PLAT_A)
     ScriptSentryRateLimitConfig& operator=(ScriptSentryRateLimitConfig const&);
-    ScriptSentryRateLimitConfig(ScriptSentryRateLimitConfig const&);
     ScriptSentryRateLimitConfig();
+#endif
+    // NOLINTEND
 };
 
 } // namespace ScriptModuleDiagnostics

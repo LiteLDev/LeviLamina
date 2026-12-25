@@ -3,6 +3,8 @@
 #include "mc/_HeaderOutputPredefine.h"
 
 // auto generated inclusion list
+#include "mc/legacy/ActorUniqueID.h"
+#include "mc/world/actor/Mob.h"
 #include "mc/world/actor/monster/Monster.h"
 
 // auto generated forward declare list
@@ -14,15 +16,13 @@ struct ActorDefinitionIdentifier;
 
 class Phantom : public ::Monster {
 public:
-    // prevent constructor by default
-    Phantom();
-
-public:
     // virtual functions
     // NOLINTBEGIN
     virtual void normalTick() /*override*/;
 
     virtual bool checkSpawnRules(bool fromSpawner) /*override*/;
+
+    virtual ~Phantom() /*override*/ = default;
     // NOLINTEND
 
 public:
@@ -36,9 +36,15 @@ public:
     // NOLINTEND
 
 public:
+    // prevent constructor by default
+    // NOLINTBEGIN
+    Phantom();
+    // NOLINTEND
+
+public:
     // constructor thunks
     // NOLINTBEGIN
-    MCNAPI void* $ctor(
+    MCNAPI void* $constructor(
         ::ActorDefinitionGroup*            definitions,
         ::ActorDefinitionIdentifier const& definitionName,
         ::EntityContext&                   entityContext
@@ -50,9 +56,7 @@ public:
     // NOLINTBEGIN
     MCNAPI void $normalTick();
 
-    MCNAPI bool $checkSpawnRules(bool fromSpawner);
-
-
+    LL_PLATVAL_CA(MCAPI, MCNAPI) bool $checkSpawnRules(bool fromSpawner);
     // NOLINTEND
 
 public:

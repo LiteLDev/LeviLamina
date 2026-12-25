@@ -20,22 +20,22 @@ class BaseCircuitComponent {
 public:
     // member variables
     // NOLINTBEGIN
-    ::ll::TypedStorage<8, 24, ::CircuitComponentList>                         mSources;
-    ::ll::TypedStorage<8, 16, ::Core::RefCountedSet<::BaseCircuitComponent*>> mDestinations;
-    ::ll::TypedStorage<1, 1, bool>                                            mIgnoreFirstUpdate;
-    ::ll::TypedStorage<1, 1, bool>                                            mIsFirstTime;
-    ::ll::TypedStorage<1, 1, bool>                                            mNeedsUpdate;
-    ::ll::TypedStorage<4, 12, ::BlockPos>                                     mPos;
-    ::ll::TypedStorage<4, 12, ::BlockPos>                                     mChunkPosition;
-    ::ll::TypedStorage<1, 1, bool>                                            mShouldEvaluate;
-    ::ll::TypedStorage<2, 2, short>                                           mStrength;
-    ::ll::TypedStorage<2, 2, short>                                           mOldStrength;
-    ::ll::TypedStorage<1, 1, uchar>                                           mDirection;
-    ::ll::TypedStorage<1, 1, bool>                                            mAllowPowerUp;
-    ::ll::TypedStorage<1, 1, bool>                                            mAllowPowerDown;
-    ::ll::TypedStorage<1, 1, bool>                                            mRemoved;
-    ::ll::TypedStorage<1, 1, bool>                                            mConsumePowerAnyDirection;
-    ::ll::TypedStorage<8, 8, ::CircuitComponentType>                          mCircuitComponentType;
+    ::CircuitComponentList                         mSources;
+    ::Core::RefCountedSet<::BaseCircuitComponent*> mDestinations;
+    bool                                           mIgnoreFirstUpdate;
+    bool                                           mIsFirstTime;
+    bool                                           mNeedsUpdate;
+    ::BlockPos                                     mPos;
+    ::BlockPos                                     mChunkPosition;
+    bool                                           mShouldEvaluate;
+    short                                          mStrength;
+    short                                          mOldStrength;
+    uchar                                          mDirection;
+    bool                                           mAllowPowerUp;
+    bool                                           mAllowPowerDown;
+    bool                                           mRemoved;
+    bool                                           mConsumePowerAnyDirection;
+    ::CircuitComponentType                         mCircuitComponentType;
     // NOLINTEND
 
 public:
@@ -102,11 +102,15 @@ public:
 public:
     // member functions
     // NOLINTBEGIN
-#ifdef LL_PLAT_C
+#if !defined(LL_PLAT_S)
     MCNAPI BaseCircuitComponent();
 #endif
 
     MCNAPI void addSourceItem(::CircuitComponentList::Item const& item);
+
+#if defined(LL_PLAT_A)
+    MCNAPI short getOldStrength() const;
+#endif
 
     MCNAPI bool trackPowerSource(
         ::CircuitTrackingInfo const& info,
@@ -115,20 +119,33 @@ public:
         int                          data,
         bool                         isDirectional
     );
+
+#if defined(LL_PLAT_A)
+    MCNAPI ::std::__wrap_iter<::CircuitComponentList::Item*>
+    removeFromSourceAndDestinationList(::std::__wrap_iter<::CircuitComponentList::Item*> iter);
+#endif
+    // NOLINTEND
+
+public:
+    // special member functions without symbols
+    // NOLINTBEGIN
+#if defined(LL_PLAT_S)
+    BaseCircuitComponent() = default;
+#endif
     // NOLINTEND
 
 public:
     // constructor thunks
     // NOLINTBEGIN
-#ifdef LL_PLAT_C
-    MCNAPI void* $ctor();
+#if !defined(LL_PLAT_S)
+    MCNAPI void* $constructor();
 #endif
     // NOLINTEND
 
 public:
     // destructor thunk
     // NOLINTBEGIN
-    MCNAPI void $dtor();
+    MCNAPI void $destructor();
     // NOLINTEND
 
 public:
@@ -188,8 +205,6 @@ public:
     MCNAPI ::CircuitComponentType $getCircuitComponentType() const;
 
     MCNAPI ::CircuitComponentType $getCircuitComponentGroupType() const;
-
-
     // NOLINTEND
 
 public:

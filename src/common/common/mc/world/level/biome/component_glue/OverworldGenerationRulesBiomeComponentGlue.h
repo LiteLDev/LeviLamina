@@ -15,10 +15,10 @@ struct OverworldGenerationRulesBiomeComponentGlue : public ::IBiomeComponentGlue
 public:
     // member variables
     // NOLINTBEGIN
-    ::ll::TypedStorage<8, 24, ::std::vector<::gsl::not_null<::Biome const*>>> mHillsTransformationBiomes;
-    ::ll::TypedStorage<8, 24, ::std::vector<::gsl::not_null<::Biome const*>>> mMutateTransformationBiomes;
-    ::ll::TypedStorage<8, 24, ::std::vector<::gsl::not_null<::Biome const*>>> mRiverTransformationBiomes;
-    ::ll::TypedStorage<8, 24, ::std::vector<::gsl::not_null<::Biome const*>>> mShoreTransformationBiomes;
+    ::std::vector<::gsl::not_null<::Biome const*>> mHillsTransformationBiomes;
+    ::std::vector<::gsl::not_null<::Biome const*>> mMutateTransformationBiomes;
+    ::std::vector<::gsl::not_null<::Biome const*>> mRiverTransformationBiomes;
+    ::std::vector<::gsl::not_null<::Biome const*>> mShoreTransformationBiomes;
     // NOLINTEND
 
 public:
@@ -28,6 +28,16 @@ public:
     resolveAndValidate(::entt::meta_any const& biomeJsonComponent, ::BiomeRegistry const& biomeRegistry) /*override*/;
 
     virtual void applyToBiome(::Biome& biome, ::entt::meta_any const& biomeJsonComponent) const /*override*/;
+
+    virtual ~OverworldGenerationRulesBiomeComponentGlue() /*override*/ = default;
+    // NOLINTEND
+
+public:
+    // destructor thunk
+    // NOLINTBEGIN
+#if defined(LL_PLAT_A)
+    MCNAPI void $destructor();
+#endif
     // NOLINTEND
 
 public:
@@ -36,7 +46,13 @@ public:
     MCNAPI bool $resolveAndValidate(::entt::meta_any const& biomeJsonComponent, ::BiomeRegistry const& biomeRegistry);
 
     MCNAPI void $applyToBiome(::Biome& biome, ::entt::meta_any const& biomeJsonComponent) const;
+    // NOLINTEND
 
-
+public:
+    // vftables
+    // NOLINTBEGIN
+#if defined(LL_PLAT_A)
+    MCNAPI static void** $vftable();
+#endif
     // NOLINTEND
 };

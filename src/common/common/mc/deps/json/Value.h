@@ -68,21 +68,21 @@ public:
     public:
         // constructor thunks
         // NOLINTBEGIN
-        MCNAPI void* $ctor();
+        MCNAPI void* $constructor();
 
-        MCNAPI void* $ctor(char const* cstr);
+        MCNAPI void* $constructor(char const* cstr);
 
-        MCNAPI void* $ctor(::Json::Value::CZString&& other);
+        MCNAPI void* $constructor(::Json::Value::CZString&& other);
 
-        MCNAPI void* $ctor(::Json::Value::CZString const& other);
+        MCNAPI void* $constructor(::Json::Value::CZString const& other);
 
-        MCNAPI void* $ctor(char* cstr, bool duplicate);
+        MCNAPI void* $constructor(char* cstr, bool duplicate);
         // NOLINTEND
 
     public:
         // destructor thunk
         // NOLINTBEGIN
-        MCNAPI void $dtor();
+        MCNAPI void $destructor();
         // NOLINTEND
     };
 
@@ -428,35 +428,35 @@ public:
 public:
     // constructor thunks
     // NOLINTBEGIN
-    MCAPI void* $ctor(::Json::Value&& other);
+    MCAPI void* $constructor(::Json::Value&& other);
 
-    MCAPI void* $ctor(::Json::Value const& other);
+    MCAPI void* $constructor(::Json::Value const& other);
 
-    MCNAPI void* $ctor(::Json::Value::CZString* str);
+    MCNAPI void* $constructor(::Json::Value::CZString* str);
 
-    MCAPI void* $ctor(::Json::ValueType type);
+    MCAPI void* $constructor(::Json::ValueType type);
 
-    MCAPI void* $ctor(::std::string const& value);
+    MCAPI void* $constructor(::std::string const& value);
 
-    MCNAPI void* $ctor(int value);
+    MCNAPI void* $constructor(int value);
 
-    MCNAPI void* $ctor(uint value);
+    MCNAPI void* $constructor(uint value);
 
-    MCNAPI void* $ctor(double value);
+    MCNAPI void* $constructor(double value);
 
-    MCAPI void* $ctor(char const* value);
+    MCAPI void* $constructor(char const* value);
 
-    MCNAPI void* $ctor(int64 value);
+    MCNAPI void* $constructor(int64 value);
 
-    MCNAPI void* $ctor(uint64 value);
+    MCNAPI void* $constructor(uint64 value);
 
-    MCNAPI void* $ctor(bool value);
+    MCNAPI void* $constructor(bool value);
     // NOLINTEND
 
 public:
     // destructor thunk
     // NOLINTBEGIN
-    MCAPI void $dtor();
+    MCAPI void $destructor();
     // NOLINTEND
 };
 

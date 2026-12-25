@@ -9,6 +9,12 @@ struct AgentVariableIndexComponent {
 public:
     // member variables
     // NOLINTBEGIN
-    ::ll::TypedStorage<2, 2, ::MolangVariableIndex> mAgent;
+    ::MolangVariableIndex mAgent;
+    // NOLINTEND
+
+public:
+    // special member functions without symbols
+    // NOLINTBEGIN
+    AgentVariableIndexComponent() = default;
     // NOLINTEND
 };

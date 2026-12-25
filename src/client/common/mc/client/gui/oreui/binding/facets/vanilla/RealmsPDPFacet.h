@@ -4,6 +4,8 @@
 
 // auto generated inclusion list
 #include "mc/client/gui/oreui/binding/FacetBase_DEPRECATED.h"
+#include "mc/client/gui/oreui/interface/IFacet.h"
+#include "mc/deps/core/utility/EnableNonOwnerReferences.h"
 
 namespace OreUI {
 
@@ -11,18 +13,16 @@ class RealmsPDPFacet : public ::OreUI::FacetBase_DEPRECATED<::OreUI::RealmsPDPFa
 public:
     // member variables
     // NOLINTBEGIN
-    ::ll::TypedStorage<8, 64, ::std::function<bool()>> mCheckRealmsTrialAvailable;
-    ::ll::TypedStorage<1, 1, bool>                     mIsRealmsTrialAvailable;
+    ::std::function<bool()> mCheckRealmsTrialAvailable;
+    bool                    mIsRealmsTrialAvailable;
     // NOLINTEND
-
-public:
-    // prevent constructor by default
-    RealmsPDPFacet();
 
 public:
     // virtual functions
     // NOLINTBEGIN
     virtual bool update() /*override*/;
+
+    virtual ~RealmsPDPFacet() /*override*/ = default;
     // NOLINTEND
 
 public:
@@ -37,22 +37,44 @@ public:
     // NOLINTEND
 
 public:
+    // prevent constructor by default
+    // NOLINTBEGIN
+    RealmsPDPFacet();
+    // NOLINTEND
+
+public:
     // static variables
     // NOLINTBEGIN
-    MCNAPI static ::std::add_lvalue_reference_t<char const[]> NAME();
+    MCNAPI static ::std::add_lvalue_reference_t<char const[23]> NAME();
     // NOLINTEND
 
 public:
     // constructor thunks
     // NOLINTBEGIN
     MCNAPI void*
-    $ctor(::std::function<void()> updateRealmsTrialAvailable, ::std::function<bool()> checkRealmsTrialAvailable);
+    $constructor(::std::function<void()> updateRealmsTrialAvailable, ::std::function<bool()> checkRealmsTrialAvailable);
+    // NOLINTEND
+
+public:
+    // destructor thunk
+    // NOLINTBEGIN
+#if defined(LL_PLAT_A)
+    MCNAPI void $destructor();
+#endif
     // NOLINTEND
 
 public:
     // virtual function thunks
     // NOLINTBEGIN
     MCNAPI bool $update();
+    // NOLINTEND
+
+public:
+    // vftables
+    // NOLINTBEGIN
+#if defined(LL_PLAT_A)
+    MCNAPI static void** $vftable();
+#endif
     // NOLINTEND
 };
 

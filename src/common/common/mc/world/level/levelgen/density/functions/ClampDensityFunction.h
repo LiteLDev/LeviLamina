@@ -3,29 +3,51 @@
 #include "mc/_HeaderOutputPredefine.h"
 
 // auto generated inclusion list
+#if !defined(LL_PLAT_A)
 #include "mc/world/level/levelgen/density/DensityFunctionPtr.h"
+#endif
 #include "mc/world/level/levelgen/density/IDensityFunction.h"
 
 // auto generated forward declare list
 // clang-format off
+#if !defined(LL_PLAT_A)
 class DensityCalculators;
 class DensityFunctionRegistry;
+#endif
 // clang-format on
 
 class ClampDensityFunction : public ::IDensityFunction {
 public:
     // member variables
     // NOLINTBEGIN
-    ::ll::TypedStorage<8, 16, ::DensityFunctionPtr const> mInput;
-    ::ll::TypedStorage<4, 4, float const>                 mMin;
-    ::ll::TypedStorage<4, 4, float const>                 mMax;
+#if !defined(LL_PLAT_A)
+    ::DensityFunctionPtr const mInput;
+    float const                mMin;
+    float const                mMax;
+#endif
     // NOLINTEND
 
 public:
     // virtual functions
     // NOLINTBEGIN
+#if !defined(LL_PLAT_A)
     virtual ~ClampDensityFunction() /*override*/ = default;
 
     virtual ushort addToCalculators(::DensityCalculators&, ::DensityFunctionRegistry const&) const /*override*/;
+#endif
+    // NOLINTEND
+
+public:
+    // special member functions without symbols
+    // NOLINTBEGIN
+#if !defined(LL_PLAT_A)
+    ClampDensityFunction(::DensityFunctionPtr, float, float);
+#endif
+    // NOLINTEND
+
+public:
+    // prevent constructor by default
+    // NOLINTBEGIN
+    ClampDensityFunction();
     // NOLINTEND
 };

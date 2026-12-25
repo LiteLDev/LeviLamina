@@ -6,21 +6,18 @@ struct MeasureResult {
 public:
     // member variables
     // NOLINTBEGIN
-    ::ll::TypedStorage<8, 32, ::std::string>      mFormattedText;
-    ::ll::TypedStorage<4, 8, ::glm::vec2>         mSize;
-    ::ll::TypedStorage<8, 24, ::std::vector<int>> mCaretOffsets;
-    ::ll::TypedStorage<4, 4, float>               mCaretHeightOffset;
-    ::ll::TypedStorage<4, 4, float>               mLineHeight;
-    ::ll::TypedStorage<1, 1, bool>                mUsingEllipses;
+    ::std::string      mFormattedText;
+    ::glm::vec2        mSize;
+    ::std::vector<int> mCaretOffsets;
+    float              mCaretHeightOffset;
+    float              mLineHeight;
+    bool               mUsingEllipses;
     // NOLINTEND
-
-public:
-    // prevent constructor by default
-    MeasureResult();
 
 public:
     // member functions
     // NOLINTBEGIN
+#if defined(LL_PLAT_C)
     MCNAPI MeasureResult(
         ::std::string      formattedText,
         ::glm::vec2 const& size,
@@ -29,14 +26,18 @@ public:
         bool               usingEllipses,
         float              lineHeight
     );
+#endif
 
-    MCAPI ~MeasureResult();
+    LL_PLATVAL_SC(MCNAPI, MCAPI) ~MeasureResult();
     // NOLINTEND
 
 public:
-    // constructor thunks
+    // special member functions without symbols
     // NOLINTBEGIN
-    MCNAPI void* $ctor(
+    MeasureResult() = default;
+
+#if defined(LL_PLAT_A)
+    MeasureResult(
         ::std::string      formattedText,
         ::glm::vec2 const& size,
         ::std::vector<int> caretOffsets,
@@ -44,11 +45,27 @@ public:
         bool               usingEllipses,
         float              lineHeight
     );
+#endif
+    // NOLINTEND
+
+public:
+    // constructor thunks
+    // NOLINTBEGIN
+#if defined(LL_PLAT_C)
+    MCNAPI void* $constructor(
+        ::std::string      formattedText,
+        ::glm::vec2 const& size,
+        ::std::vector<int> caretOffsets,
+        float              caretHeightOffset,
+        bool               usingEllipses,
+        float              lineHeight
+    );
+#endif
     // NOLINTEND
 
 public:
     // destructor thunk
     // NOLINTBEGIN
-    MCFOLD void $dtor();
+    LL_PLATVAL_SC(MCNAPI, MCFOLD) void $destructor();
     // NOLINTEND
 };

@@ -3,7 +3,6 @@
 #include "mc/_HeaderOutputPredefine.h"
 
 // auto generated inclusion list
-#include "mc/external/webrtc/ArrayView.h"
 #include "mc/external/webrtc/RtpPacketMediaType.h"
 #include "mc/external/webrtc/RtpPacketSender.h"
 #include "mc/external/webrtc/RtpRtcpInterface.h"
@@ -20,8 +19,12 @@ namespace webrtc { class TaskQueueBase; }
 namespace webrtc { class Timestamp; }
 namespace webrtc { struct FecProtectionParams; }
 namespace webrtc { struct PacedPacketInfo; }
+#if defined(LL_PLAT_A)
+namespace webrtc { struct PacketOptions; }
+#endif
 namespace webrtc { struct RtpPacketCounter; }
 namespace webrtc { struct StreamDataCounters; }
+namespace webrtc { template <typename T0, ::std::ptrdiff_t T1> class ArrayView; }
 // clang-format on
 
 namespace webrtc {
@@ -39,18 +42,12 @@ public:
     public:
         // member variables
         // NOLINTBEGIN
-        ::ll::UntypedStorage<8, 8> mUnk5abf6f;
-        ::ll::UntypedStorage<2, 2> mUnk6ab334;
-        ::ll::UntypedStorage<8, 8> mUnk588a5b;
-        ::ll::UntypedStorage<8, 8> mUnk4fe98e;
-        ::ll::UntypedStorage<8, 8> mUnk88e56d;
+        ::ll::UntypedStorage<8, 8> mUnk3a8ace;
+        ::ll::UntypedStorage<2, 2> mUnk7b0037;
+        ::ll::UntypedStorage<8, 8> mUnka1a63f;
+        ::ll::UntypedStorage<8, 8> mUnkf2928f;
+        ::ll::UntypedStorage<8, 8> mUnk27f6bf;
         // NOLINTEND
-
-    public:
-        // prevent constructor by default
-        NonPacedPacketSender& operator=(NonPacedPacketSender const&);
-        NonPacedPacketSender(NonPacedPacketSender const&);
-        NonPacedPacketSender();
 
     public:
         // virtual functions
@@ -70,12 +67,24 @@ public:
             ::webrtc::RtpSenderEgress* sender,
             ::webrtc::PacketSequencer* sequencer
         );
+
+#if defined(LL_PLAT_A)
+        MCNAPI void PrepareForSend(::webrtc::RtpPacketToSend* packet);
+#endif
+        // NOLINTEND
+
+    public:
+        // prevent constructor by default
+        // NOLINTBEGIN
+        NonPacedPacketSender& operator=(NonPacedPacketSender const&);
+        NonPacedPacketSender();
+        NonPacedPacketSender(NonPacedPacketSender const&);
         // NOLINTEND
 
     public:
         // constructor thunks
         // NOLINTBEGIN
-        MCNAPI void* $ctor(
+        MCNAPI void* $constructor(
             ::webrtc::TaskQueueBase&   worker_queue,
             ::webrtc::RtpSenderEgress* sender,
             ::webrtc::PacketSequencer* sequencer
@@ -85,7 +94,7 @@ public:
     public:
         // destructor thunk
         // NOLINTBEGIN
-        MCNAPI void $dtor();
+        MCNAPI void $destructor();
         // NOLINTEND
 
     public:
@@ -94,8 +103,6 @@ public:
         MCNAPI void $EnqueuePackets(::std::vector<::std::unique_ptr<::webrtc::RtpPacketToSend>> packets);
 
         MCNAPI void $RemovePacketsForSsrc(uint);
-
-
         // NOLINTEND
 
     public:
@@ -109,16 +116,10 @@ public:
     public:
         // member variables
         // NOLINTBEGIN
-        ::ll::UntypedStorage<8, 8>  mUnkdd66dc;
-        ::ll::UntypedStorage<8, 24> mUnk47cf02;
-        ::ll::UntypedStorage<8, 8>  mUnk15f329;
+        ::ll::UntypedStorage<8, 8>  mUnk36ceeb;
+        ::ll::UntypedStorage<8, 24> mUnk51a07f;
+        ::ll::UntypedStorage<8, 8>  mUnkcac20a;
         // NOLINTEND
-
-    public:
-        // prevent constructor by default
-        Packet& operator=(Packet const&);
-        Packet(Packet const&);
-        Packet();
 
     public:
         // member functions
@@ -127,55 +128,65 @@ public:
         // NOLINTEND
 
     public:
+        // prevent constructor by default
+        // NOLINTBEGIN
+        Packet& operator=(Packet const&);
+        Packet();
+        Packet(Packet const&);
+        // NOLINTEND
+
+    public:
         // destructor thunk
         // NOLINTBEGIN
-        MCNAPI void $dtor();
+        MCNAPI void $destructor();
         // NOLINTEND
     };
 
 public:
     // member variables
     // NOLINTBEGIN
-    ::ll::UntypedStorage<8, 40>  mUnk652b53;
+    ::ll::UntypedStorage<8, 40>  mUnkfc7d10;
     ::ll::UntypedStorage<1, 1>   mUnk5c68c4;
-    ::ll::UntypedStorage<8, 8>   mUnk9df36d;
-    ::ll::UntypedStorage<4, 4>   mUnk5aef67;
-    ::ll::UntypedStorage<4, 8>   mUnkb3891a;
-    ::ll::UntypedStorage<4, 8>   mUnk11779b;
+    ::ll::UntypedStorage<8, 8>   mUnk62da94;
+    ::ll::UntypedStorage<4, 4>   mUnkd008a9;
+    ::ll::UntypedStorage<4, 8>   mUnk3e4702;
+    ::ll::UntypedStorage<4, 8>   mUnkc927f4;
     ::ll::UntypedStorage<1, 1>   mUnk632dc1;
-    ::ll::UntypedStorage<8, 8>   mUnkca0132;
-    ::ll::UntypedStorage<8, 8>   mUnkc6be60;
+    ::ll::UntypedStorage<8, 8>   mUnke72311;
+    ::ll::UntypedStorage<8, 8>   mUnk904f74;
     ::ll::UntypedStorage<1, 1>   mUnk8778e3;
     ::ll::UntypedStorage<1, 1>   mUnk4491d9;
-    ::ll::UntypedStorage<8, 8>   mUnka7b9c1;
-    ::ll::UntypedStorage<2, 4>   mUnkc84bcd;
-    ::ll::UntypedStorage<2, 4>   mUnk795ea1;
-    ::ll::UntypedStorage<8, 8>   mUnkd598db;
-    ::ll::UntypedStorage<8, 8>   mUnk569cf8;
-    ::ll::UntypedStorage<8, 8>   mUnk169296;
+    ::ll::UntypedStorage<8, 8>   mUnk4a0b95;
+    ::ll::UntypedStorage<2, 4>   mUnk19afc8;
+    ::ll::UntypedStorage<2, 4>   mUnk9aa0a4;
+    ::ll::UntypedStorage<8, 8>   mUnk336f25;
+    ::ll::UntypedStorage<8, 8>   mUnk8baecc;
+    ::ll::UntypedStorage<8, 8>   mUnkf46b7a;
     ::ll::UntypedStorage<1, 1>   mUnkbff572;
     ::ll::UntypedStorage<1, 1>   mUnkb47510;
-    ::ll::UntypedStorage<4, 4>   mUnk817561;
-    ::ll::UntypedStorage<8, 176> mUnk2bbc84;
-    ::ll::UntypedStorage<8, 176> mUnkdafc53;
-    ::ll::UntypedStorage<8, 24>  mUnk9e607c;
-    ::ll::UntypedStorage<4, 28>  mUnk55caf4;
-    ::ll::UntypedStorage<8, 8>   mUnk1e85f6;
-    ::ll::UntypedStorage<8, 8>   mUnkfc9b58;
-    ::ll::UntypedStorage<8, 24>  mUnke36a42;
-    ::ll::UntypedStorage<8, 8>   mUnk9d7b13;
+    ::ll::UntypedStorage<4, 4>   mUnk889377;
+    ::ll::UntypedStorage<8, 176> mUnk163f92;
+    ::ll::UntypedStorage<8, 176> mUnk1bd9d0;
+    ::ll::UntypedStorage<8, 24>  mUnk7cf3c4;
+    ::ll::UntypedStorage<4, 28>  mUnkefe109;
+    ::ll::UntypedStorage<8, 8>   mUnk1700e0;
+    ::ll::UntypedStorage<8, 8>   mUnkd1bdc9;
+    ::ll::UntypedStorage<8, 24>  mUnk8c6663;
+    ::ll::UntypedStorage<8, 8>   mUnka8dd15;
     ::ll::UntypedStorage<1, 1>   mUnk5e3bb4;
     // NOLINTEND
 
 public:
-    // prevent constructor by default
-    RtpSenderEgress& operator=(RtpSenderEgress const&);
-    RtpSenderEgress(RtpSenderEgress const&);
-    RtpSenderEgress();
-
-public:
     // member functions
     // NOLINTBEGIN
+    MCNAPI RtpSenderEgress(
+        ::webrtc::Environment const&                     env,
+        ::webrtc::RtpRtcpInterface::Configuration const& config,
+        ::webrtc::RtpPacketHistory*                      packet_history
+    );
+
+    MCNAPI ~RtpSenderEgress();
+
     MCNAPI void CompleteSendPacket(::webrtc::RtpSenderEgress::Packet const& compound_packet, bool last_in_batch);
 
     MCNAPI ::std::vector<::std::unique_ptr<::webrtc::RtpPacketToSend>> FetchFecPackets();
@@ -189,25 +200,39 @@ public:
     MCNAPI ::std::vector<::webrtc::RtpSequenceNumberMap::Info>
     GetSentRtpPacketInfos(::webrtc::ArrayView<ushort const> sequence_numbers) const;
 
+#if defined(LL_PLAT_A)
+    MCNAPI bool HasCorrectSsrc(::webrtc::RtpPacketToSend const& packet) const;
+#endif
+
     MCNAPI bool MediaHasBeenSent() const;
 
     MCNAPI void OnAbortedRetransmissions(::webrtc::ArrayView<ushort const> sequence_numbers);
 
     MCNAPI void OnBatchComplete();
 
-    MCNAPI RtpSenderEgress(
-        ::webrtc::Environment const&                     env,
-        ::webrtc::RtpRtcpInterface::Configuration const& config,
-        ::webrtc::RtpPacketHistory*                      packet_history
-    );
+#if defined(LL_PLAT_A)
+    MCNAPI void PeriodicUpdate();
+#endif
 
     MCNAPI void
     SendPacket(::std::unique_ptr<::webrtc::RtpPacketToSend> packet, ::webrtc::PacedPacketInfo const& pacing_info);
+
+#if defined(LL_PLAT_A)
+    MCNAPI bool SendPacketToNetwork(
+        ::webrtc::RtpPacketToSend const& packet,
+        ::webrtc::PacketOptions const&   options,
+        ::webrtc::PacedPacketInfo const& pacing_info
+    );
+#endif
 
     MCNAPI void SetFecProtectionParameters(
         ::webrtc::FecProtectionParams const& delta_params,
         ::webrtc::FecProtectionParams const& key_params
     );
+
+#if defined(LL_PLAT_A)
+    MCNAPI void SetMediaHasBeenSent(bool media_sent);
+#endif
 
     MCNAPI void SetTimestampOffset(uint timestamp);
 
@@ -218,14 +243,20 @@ public:
         ::webrtc::RtpPacketCounter   counter,
         uint64                       packet_size
     );
+    // NOLINTEND
 
-    MCNAPI ~RtpSenderEgress();
+public:
+    // prevent constructor by default
+    // NOLINTBEGIN
+    RtpSenderEgress& operator=(RtpSenderEgress const&);
+    RtpSenderEgress();
+    RtpSenderEgress(RtpSenderEgress const&);
     // NOLINTEND
 
 public:
     // constructor thunks
     // NOLINTBEGIN
-    MCNAPI void* $ctor(
+    MCNAPI void* $constructor(
         ::webrtc::Environment const&                     env,
         ::webrtc::RtpRtcpInterface::Configuration const& config,
         ::webrtc::RtpPacketHistory*                      packet_history
@@ -235,7 +266,7 @@ public:
 public:
     // destructor thunk
     // NOLINTBEGIN
-    MCNAPI void $dtor();
+    MCNAPI void $destructor();
     // NOLINTEND
 };
 

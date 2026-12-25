@@ -9,16 +9,44 @@
 #include "mc/client/realms/PlayerRole.h"
 #include "mc/client/realms/PlayerRoleActions.h"
 
+// auto generated forward declare list
+// clang-format off
+namespace Realms { struct PlayerRoleWithActionsList; }
+// clang-format on
+
 namespace OreUI {
 
 class PlayerRoleWithActionsListData : public ::OreUI::PropertyObject<::OreUI::PlayerRoleWithActionsListData> {
 public:
     // member variables
     // NOLINTBEGIN
-    ::ll::TypedStorage<8, 200, ::OreUI::Property<::std::string, ::std::string>>               mRealmId;
-    ::ll::TypedStorage<8, 176, ::OreUI::Property<::Realms::PlayerRole, ::Realms::PlayerRole>> mRole;
-    ::ll::TypedStorage<8, 120, ::OreUI::PropertyVector<::Realms::PlayerRoleActions, ::Realms::PlayerRoleActions>>
-        mActions;
+    ::OreUI::Property<::std::string, ::std::string>                                   mRealmId;
+    ::OreUI::Property<::Realms::PlayerRole, ::Realms::PlayerRole>                     mRole;
+    ::OreUI::PropertyVector<::Realms::PlayerRoleActions, ::Realms::PlayerRoleActions> mActions;
+    // NOLINTEND
+
+public:
+    // virtual functions
+    // NOLINTBEGIN
+    virtual ~PlayerRoleWithActionsListData() /*override*/ = default;
+    // NOLINTEND
+
+public:
+    // special member functions without symbols
+    // NOLINTBEGIN
+    explicit PlayerRoleWithActionsListData(::Realms::PlayerRoleWithActionsList const&);
+    // NOLINTEND
+
+public:
+    // prevent constructor by default
+    // NOLINTBEGIN
+    PlayerRoleWithActionsListData();
+    // NOLINTEND
+
+public:
+    // destructor thunk
+    // NOLINTBEGIN
+    MCNAPI void $destructor();
     // NOLINTEND
 
 public:

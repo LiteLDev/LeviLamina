@@ -22,14 +22,20 @@ struct MarketplaceWorldTemplateDataBindings {
 public:
     // member variables
     // NOLINTBEGIN
-    ::ll::TypedStorage<8, 328, ::World::MarketplaceWorldTemplateData> mTemplateData;
-    ::ll::TypedStorage<8, 96, ::OreUI::AllowListPath>                 mThumbnailPath;
-    ::ll::TypedStorage<8, 40, ::OreUI::RatingDataBindings>            mRatingDataBindings;
+    ::World::MarketplaceWorldTemplateData mTemplateData;
+    ::OreUI::AllowListPath                mThumbnailPath;
+    ::OreUI::RatingDataBindings           mRatingDataBindings;
     // NOLINTEND
 
 public:
     // member functions
     // NOLINTBEGIN
+#if defined(LL_PLAT_C)
+    MCNAPI MarketplaceWorldTemplateDataBindings(::OreUI::MarketplaceWorldTemplateDataBindings const&);
+#endif
+
+    MCNAPI ~MarketplaceWorldTemplateDataBindings();
+
     MCNAPI ::std::string const& getCreator() const;
 
     MCNAPI ::std::string const& getDiscountText() const;
@@ -60,7 +66,28 @@ public:
 
     MCNAPI ::OreUI::AllowListPath const& getThumbnailPath() const;
 
-    MCNAPI ~MarketplaceWorldTemplateDataBindings();
+#if defined(LL_PLAT_A)
+    MCNAPI ::OreUI::MarketplaceWorldTemplateDataBindings&
+    operator=(::OreUI::MarketplaceWorldTemplateDataBindings const&);
+#endif
+    // NOLINTEND
+
+public:
+    // special member functions without symbols
+    // NOLINTBEGIN
+    MarketplaceWorldTemplateDataBindings() = default;
+    // NOLINTEND
+
+public:
+    // prevent constructor by default
+    // NOLINTBEGIN
+#if defined(LL_PLAT_C)
+    MarketplaceWorldTemplateDataBindings& operator=(MarketplaceWorldTemplateDataBindings const&);
+#endif
+
+#if defined(LL_PLAT_A)
+    MarketplaceWorldTemplateDataBindings(MarketplaceWorldTemplateDataBindings const&);
+#endif
     // NOLINTEND
 
 public:
@@ -75,9 +102,17 @@ public:
     // NOLINTEND
 
 public:
+    // constructor thunks
+    // NOLINTBEGIN
+#if defined(LL_PLAT_C)
+    MCNAPI void* $constructor(::OreUI::MarketplaceWorldTemplateDataBindings const&);
+#endif
+    // NOLINTEND
+
+public:
     // destructor thunk
     // NOLINTBEGIN
-    MCNAPI void $dtor();
+    MCNAPI void $destructor();
     // NOLINTEND
 };
 

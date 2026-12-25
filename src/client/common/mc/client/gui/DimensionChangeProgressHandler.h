@@ -15,11 +15,41 @@ class DimensionChangeProgressHandler : public ::WorldGenerationProgressHandler {
 public:
     // virtual functions
     // NOLINTBEGIN
-    virtual ~DimensionChangeProgressHandler() /*override*/ = default;
+    virtual ~DimensionChangeProgressHandler() /*override*/;
 
     virtual ::LoadingState getLoadingState(::MinecraftScreenModel& minecraftScreenModel) const /*override*/;
 
     virtual ::std::string getName() const /*override*/;
+    // NOLINTEND
+
+public:
+    // member functions
+    // NOLINTBEGIN
+#if defined(LL_PLAT_A)
+    MCNAPI DimensionChangeProgressHandler(bool localServer, ::std::function<void()> const& startCallback);
+#endif
+    // NOLINTEND
+
+public:
+    // special member functions without symbols
+    // NOLINTBEGIN
+#if defined(LL_PLAT_C)
+    DimensionChangeProgressHandler(bool localServer, ::std::function<void()> const& startCallback);
+#endif
+    // NOLINTEND
+
+public:
+    // prevent constructor by default
+    // NOLINTBEGIN
+    DimensionChangeProgressHandler();
+    // NOLINTEND
+
+public:
+    // constructor thunks
+    // NOLINTBEGIN
+#if defined(LL_PLAT_A)
+    MCNAPI void* $constructor(bool localServer, ::std::function<void()> const& startCallback);
+#endif
     // NOLINTEND
 
 public:

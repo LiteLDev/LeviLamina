@@ -21,6 +21,12 @@ public:
 
     virtual ::RakNet::RNS2RecvStruct* AllocRNS2RecvStruct(char const* file, uint line) = 0;
     // NOLINTEND
+
+public:
+    // special member functions without symbols
+    // NOLINTBEGIN
+    RNS2EventHandler() = default;
+    // NOLINTEND
 };
 
 } // namespace RakNet

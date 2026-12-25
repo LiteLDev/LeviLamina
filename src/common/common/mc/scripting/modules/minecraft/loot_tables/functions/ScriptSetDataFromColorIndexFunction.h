@@ -9,6 +9,7 @@
 // clang-format off
 class LootItemFunction;
 class SetDataFromColorIndexFunction;
+namespace Scripting { class WeakLifetimeScope; }
 namespace Scripting { struct ClassBinding; }
 // clang-format on
 
@@ -18,19 +19,29 @@ class ScriptSetDataFromColorIndexFunction : public ::ScriptModuleMinecraft::Scri
 public:
     // member variables
     // NOLINTBEGIN
-    ::ll::TypedStorage<8, 8, ::SetDataFromColorIndexFunction const&> mFunction;
+    ::SetDataFromColorIndexFunction const& mFunction;
     // NOLINTEND
-
-public:
-    // prevent constructor by default
-    ScriptSetDataFromColorIndexFunction& operator=(ScriptSetDataFromColorIndexFunction const&);
-    ScriptSetDataFromColorIndexFunction(ScriptSetDataFromColorIndexFunction const&);
-    ScriptSetDataFromColorIndexFunction();
 
 public:
     // virtual functions
     // NOLINTBEGIN
     virtual ::LootItemFunction const& _getFunction() const /*override*/;
+
+    virtual ~ScriptSetDataFromColorIndexFunction() /*override*/ = default;
+    // NOLINTEND
+
+public:
+    // special member functions without symbols
+    // NOLINTBEGIN
+    ScriptSetDataFromColorIndexFunction(::Scripting::WeakLifetimeScope const&, ::SetDataFromColorIndexFunction&);
+    // NOLINTEND
+
+public:
+    // prevent constructor by default
+    // NOLINTBEGIN
+    ScriptSetDataFromColorIndexFunction& operator=(ScriptSetDataFromColorIndexFunction const&);
+    ScriptSetDataFromColorIndexFunction();
+    ScriptSetDataFromColorIndexFunction(ScriptSetDataFromColorIndexFunction const&);
     // NOLINTEND
 
 public:
@@ -43,8 +54,6 @@ public:
     // virtual function thunks
     // NOLINTBEGIN
     MCNAPI ::LootItemFunction const& $_getFunction() const;
-
-
     // NOLINTEND
 
 public:

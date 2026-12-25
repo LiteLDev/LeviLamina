@@ -10,7 +10,7 @@ struct RecordStartedPacketPayload {
 public:
     // member variables
     // NOLINTBEGIN
-    ::ll::TypedStorage<4, 12, ::BlockPos>         mBlockPos;
-    ::ll::TypedStorage<8, 8, ::ServerSoundHandle> mServerSoundHandle;
+    ::BlockPos          mBlockPos;
+    ::ServerSoundHandle mServerSoundHandle;
     // NOLINTEND
 };

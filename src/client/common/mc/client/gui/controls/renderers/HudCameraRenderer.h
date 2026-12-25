@@ -33,18 +33,18 @@ public:
 public:
     // member variables
     // NOLINTBEGIN
-    ::ll::TypedStorage<4, 4, ::HudCameraRenderer::State> mState;
-    ::ll::TypedStorage<4, 4, float>                      mShowTime;
-    ::ll::TypedStorage<8, 32, ::mce::TexturePtr>         mPhotoTexture;
-    ::ll::TypedStorage<8, 16, ::mce::MaterialPtr>        mColorMaterial;
-    ::ll::TypedStorage<8, 16, ::mce::MaterialPtr>        mTexMaterial;
-    ::ll::TypedStorage<1, 1, bool>                       mImmediatePicture;
+    ::HudCameraRenderer::State mState;
+    float                      mShowTime;
+    ::mce::TexturePtr          mPhotoTexture;
+    ::mce::MaterialPtr         mColorMaterial;
+    ::mce::MaterialPtr         mTexMaterial;
+    bool                       mImmediatePicture;
     // NOLINTEND
 
 public:
     // virtual functions
     // NOLINTBEGIN
-    virtual ~HudCameraRenderer() /*override*/ = default;
+    virtual ~HudCameraRenderer() /*override*/;
 
     virtual ::std::shared_ptr<::UICustomRenderer> clone() const /*override*/;
 
@@ -75,7 +75,15 @@ public:
 public:
     // constructor thunks
     // NOLINTBEGIN
-    MCNAPI void* $ctor();
+    MCNAPI void* $constructor();
+    // NOLINTEND
+
+public:
+    // destructor thunk
+    // NOLINTBEGIN
+#if defined(LL_PLAT_A)
+    MCNAPI void $destructor();
+#endif
     // NOLINTEND
 
 public:
@@ -97,8 +105,14 @@ public:
 public:
     // vftables
     // NOLINTBEGIN
-    MCNAPI static void** $vftableForMinecraftUICustomRenderer();
-
     MCNAPI static void** $vftableForCameraCallbacks();
+
+#if defined(LL_PLAT_C)
+    MCNAPI static void** $vftableForMinecraftUICustomRenderer();
+#endif
+
+#if defined(LL_PLAT_A)
+    MCNAPI static void** $vftable();
+#endif
     // NOLINTEND
 };

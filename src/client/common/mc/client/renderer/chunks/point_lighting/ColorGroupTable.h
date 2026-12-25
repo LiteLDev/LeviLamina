@@ -4,6 +4,9 @@
 
 // auto generated forward declare list
 // clang-format off
+#if defined(LL_PLAT_A)
+class RuntimeLocalLightingConfig;
+#endif
 namespace PointLighting::Detail { struct ColorGroup; }
 // clang-format on
 
@@ -13,8 +16,16 @@ class ColorGroupTable {
 public:
     // member variables
     // NOLINTBEGIN
-    ::ll::TypedStorage<8, 24, ::std::vector<::PointLighting::Detail::ColorGroup>> mGroups;
-    ::ll::TypedStorage<8, 64, ::std::unordered_map<int, short>>                   mColorToGroup;
+    ::std::vector<::PointLighting::Detail::ColorGroup> mGroups;
+    ::std::unordered_map<int, short>                   mColorToGroup;
+    // NOLINTEND
+
+public:
+    // member functions
+    // NOLINTBEGIN
+#if defined(LL_PLAT_A)
+    MCNAPI void rebuild(::RuntimeLocalLightingConfig const& config);
+#endif
     // NOLINTEND
 };
 

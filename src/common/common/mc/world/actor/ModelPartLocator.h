@@ -12,24 +12,67 @@ class ModelPartLocator {
 public:
     // member variables
     // NOLINTBEGIN
-    ::ll::TypedStorage<4, 4, ::SkeletalHierarchyIndex> mSkeletalHierarchyIndex;
-    ::ll::TypedStorage<4, 4, int>                      mBoneMapping;
-    ::ll::TypedStorage<8, 48, ::HashedString>          mBoneName;
-    ::ll::TypedStorage<8, 48, ::HashedString>          mName;
-    ::ll::TypedStorage<4, 12, ::Vec3>                  mOffset;
-    ::ll::TypedStorage<4, 12, ::Vec3>                  mPosition;
-    ::ll::TypedStorage<4, 12, ::Vec3>                  mRotation;
-    ::ll::TypedStorage<1, 1, bool>                     mIgnoreInheritedScale;
-    ::ll::TypedStorage<4, 64, ::Matrix>                mWorldAbsoluteTransform;
+    ::SkeletalHierarchyIndex mSkeletalHierarchyIndex;
+    int                      mBoneMapping;
+    ::HashedString           mBoneName;
+    ::HashedString           mName;
+    ::Vec3                   mOffset;
+    ::Vec3                   mPosition;
+    ::Vec3                   mRotation;
+    bool                     mIgnoreInheritedScale;
+    ::Matrix                 mWorldAbsoluteTransform;
     // NOLINTEND
 
 public:
     // member functions
     // NOLINTBEGIN
-#ifdef LL_PLAT_C
-    MCNAPI bool compare(::ModelPartLocator const& rhs, bool compareSkeletalHierarchyIndexAndBoneMapping) const;
+#if defined(LL_PLAT_A)
+    MCNAPI ModelPartLocator(
+        ::std::string const& name,
+        ::std::string const& boneName,
+        ::Vec3 const&        localOffset,
+        bool                 ignoreInheritedScale
+    );
+#endif
 
+#if !defined(LL_PLAT_S)
+    MCNAPI bool compare(::ModelPartLocator const& rhs, bool compareSkeletalHierarchyIndexAndBoneMapping) const;
+#endif
+
+#if defined(LL_PLAT_A)
+    MCNAPI ::Matrix const& getWorldAbsoluteTransform() const;
+#endif
+
+#if !defined(LL_PLAT_S)
     MCNAPI void setWorldAbsoluteTransform(::Matrix const& transform);
+#endif
+    // NOLINTEND
+
+public:
+    // special member functions without symbols
+    // NOLINTBEGIN
+    ModelPartLocator() = default;
+
+#if !defined(LL_PLAT_A)
+    ModelPartLocator(
+        ::std::string const& name,
+        ::std::string const& boneName,
+        ::Vec3 const&        localOffset,
+        bool                 ignoreInheritedScale
+    );
+#endif
+    // NOLINTEND
+
+public:
+    // constructor thunks
+    // NOLINTBEGIN
+#if defined(LL_PLAT_A)
+    MCNAPI void* $constructor(
+        ::std::string const& name,
+        ::std::string const& boneName,
+        ::Vec3 const&        localOffset,
+        bool                 ignoreInheritedScale
+    );
 #endif
     // NOLINTEND
 };

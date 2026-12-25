@@ -4,6 +4,9 @@
 
 namespace Safety {
 
-enum class SafetyClientId : int {};
+enum class SafetyClientId : int {
+    Bedrock = 0,
+    Java    = 1,
+};
 
 }

@@ -5,6 +5,7 @@
 // auto generated inclusion list
 #include "mc/world/item/ChemistryItem.h"
 #include "mc/world/item/HandSlot.h"
+#include "mc/world/item/Item.h"
 
 // auto generated forward declare list
 // clang-format off
@@ -35,12 +36,46 @@ public:
     virtual ::HashedString const& getCooldownCategory() const /*override*/;
 
     virtual int getCooldownDuration() const /*override*/;
+
+    virtual ~IceBombItem() /*override*/ = default;
+    // NOLINTEND
+
+public:
+    // member functions
+    // NOLINTBEGIN
+#if defined(LL_PLAT_A)
+    MCNAPI IceBombItem(::std::string const& nameId, int id, bool isChemistryEnabled);
+#endif
+    // NOLINTEND
+
+public:
+    // special member functions without symbols
+    // NOLINTBEGIN
+#if !defined(LL_PLAT_A)
+    IceBombItem(::std::string const& nameId, int id, bool isChemistryEnabled);
+#endif
+    // NOLINTEND
+
+public:
+    // prevent constructor by default
+    // NOLINTBEGIN
+    IceBombItem();
     // NOLINTEND
 
 public:
     // static variables
     // NOLINTBEGIN
+#if !defined(LL_PLAT_A)
     MCNAPI static ::HashedString const& COOLDOWN_CATEGORY();
+#endif
+    // NOLINTEND
+
+public:
+    // constructor thunks
+    // NOLINTBEGIN
+#if defined(LL_PLAT_A)
+    MCNAPI void* $constructor(::std::string const& nameId, int id, bool isChemistryEnabled);
+#endif
     // NOLINTEND
 
 public:
@@ -50,16 +85,19 @@ public:
 
     MCNAPI bool $isThrowable() const;
 
-    MCAPI ::Actor*
-    $createProjectileActor(::BlockSource& region, ::ItemStack const&, ::Vec3 const& pos, ::Vec3 const& direction) const;
+    LL_PLATVAL_CA(MCAPI, MCNAPI)::Actor* $createProjectileActor(
+        ::BlockSource& region,
+        ::ItemStack const&,
+        ::Vec3 const& pos,
+        ::Vec3 const& direction
+    ) const;
 
-    MCAPI bool $dispense(::BlockSource& region, ::Container& container, int slot, ::Vec3 const& pos, uchar face) const;
+    LL_PLATVAL_CA(MCAPI, MCNAPI)
+    bool $dispense(::BlockSource& region, ::Container& container, int slot, ::Vec3 const& pos, uchar face) const;
 
-    MCAPI ::HashedString const& $getCooldownCategory() const;
+    LL_PLATVAL_CA(MCAPI, MCNAPI)::HashedString const& $getCooldownCategory() const;
 
     MCNAPI int $getCooldownDuration() const;
-
-
     // NOLINTEND
 
 public:

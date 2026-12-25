@@ -18,6 +18,12 @@ public:
 
     virtual bool isEnabled() const = 0;
     // NOLINTEND
+
+public:
+    // special member functions without symbols
+    // NOLINTBEGIN
+    LogEndPoint() = default;
+    // NOLINTEND
 };
 
 } // namespace Bedrock

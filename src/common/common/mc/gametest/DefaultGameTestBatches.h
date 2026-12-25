@@ -3,6 +3,7 @@
 #include "mc/_HeaderOutputPredefine.h"
 
 namespace DefaultGameTestBatches {
+
 // static variables
 // NOLINTBEGIN
 MCNAPI ::std::string const& Day();

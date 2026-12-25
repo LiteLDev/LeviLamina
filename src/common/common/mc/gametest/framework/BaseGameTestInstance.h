@@ -2,17 +2,28 @@
 
 #include "mc/_HeaderOutputPredefine.h"
 
+// auto generated inclusion list
+#if defined(LL_PLAT_A)
+#include "mc/util/Rotation.h"
+#endif
+
 // auto generated forward declare list
 // clang-format off
 class AABB;
+#if defined(LL_PLAT_A)
+class BlockPos;
+#endif
 class BoundingBox;
 class Vec3;
-struct DimensionType;
+#if defined(LL_PLAT_A)
+class WeakEntityRef;
+#endif
 namespace gametest { class BaseGameTestFunction; }
 namespace gametest { class GameTestSequence; }
 namespace gametest { class IGameTestHelperProvider; }
 namespace gametest { class IGameTestListener; }
 namespace gametest { struct GameTestError; }
+struct DimensionType;
 // clang-format on
 
 namespace gametest {
@@ -21,43 +32,37 @@ class BaseGameTestInstance {
 public:
     // member variables
     // NOLINTBEGIN
-    ::ll::UntypedStorage<4, 12>  mUnk350d5f;
-    ::ll::UntypedStorage<1, 1>   mUnkf470ba;
-    ::ll::UntypedStorage<8, 8>   mUnk64e3e4;
-    ::ll::UntypedStorage<8, 8>   mUnke0721c;
-    ::ll::UntypedStorage<8, 8>   mUnk2c3b38;
-    ::ll::UntypedStorage<8, 24>  mUnk26b223;
-    ::ll::UntypedStorage<8, 24>  mUnk14f77f;
-    ::ll::UntypedStorage<8, 64>  mUnke88ce8;
-    ::ll::UntypedStorage<8, 24>  mUnk5e0720;
-    ::ll::UntypedStorage<8, 24>  mUnk6d9112;
-    ::ll::UntypedStorage<8, 8>   mUnkf2a8a9;
-    ::ll::UntypedStorage<8, 288> mUnkfdc9e5;
-    ::ll::UntypedStorage<4, 4>   mUnk7a1201;
-    ::ll::UntypedStorage<4, 4>   mUnk7f9ce6;
-    ::ll::UntypedStorage<4, 4>   mUnkc50f09;
-    ::ll::UntypedStorage<4, 4>   mUnk21460e;
-    ::ll::UntypedStorage<4, 4>   mUnkd39f83;
-    ::ll::UntypedStorage<4, 4>   mUnkc056c2;
-    ::ll::UntypedStorage<4, 4>   mUnkcde0ac;
-    ::ll::UntypedStorage<1, 1>   mUnkfe8a57;
-    ::ll::UntypedStorage<1, 1>   mUnk5cc272;
-    ::ll::UntypedStorage<8, 8>   mUnkb0ad63;
-    ::ll::UntypedStorage<4, 4>   mUnk4faa9d;
-    ::ll::UntypedStorage<4, 4>   mUnkc02b5e;
-    ::ll::UntypedStorage<4, 4>   mUnkc036b5;
-    ::ll::UntypedStorage<4, 4>   mUnk89f975;
-    ::ll::UntypedStorage<1, 1>   mUnkc98fbc;
-    ::ll::UntypedStorage<1, 1>   mUnkcfef79;
-    ::ll::UntypedStorage<1, 1>   mUnk673bc3;
-    ::ll::UntypedStorage<1, 1>   mUnk9b8cd1;
+    ::ll::UntypedStorage<4, 12>                      mUnk9bd024;
+    ::ll::UntypedStorage<1, 1>                       mUnk72d7b7;
+    ::ll::UntypedStorage<8, 8>                       mUnkf2bf22;
+    ::ll::UntypedStorage<8, 8>                       mUnk21c78e;
+    ::ll::UntypedStorage<8, 8>                       mUnk11c35f;
+    ::ll::UntypedStorage<8, 24>                      mUnk5ba71e;
+    ::ll::UntypedStorage<8, 24>                      mUnk5f6cea;
+    ::ll::UntypedStorage<8, LL_PLATVAL_CA(64, 40)>   mUnk318b15;
+    ::ll::UntypedStorage<8, 24>                      mUnkfa1f0d;
+    ::ll::UntypedStorage<8, 24>                      mUnk8739b7;
+    ::ll::UntypedStorage<8, 8>                       mUnk38eada;
+    ::ll::UntypedStorage<8, LL_PLATVAL_CA(288, 240)> mUnkfd182b;
+    ::ll::UntypedStorage<4, 4>                       mUnk5fbc5f;
+    ::ll::UntypedStorage<4, 4>                       mUnk927fe9;
+    ::ll::UntypedStorage<4, 4>                       mUnkf45522;
+    ::ll::UntypedStorage<4, 4>                       mUnk2d77e0;
+    ::ll::UntypedStorage<4, 4>                       mUnk3eff9f;
+    ::ll::UntypedStorage<4, 4>                       mUnkb6c9bf;
+    ::ll::UntypedStorage<4, 4>                       mUnk7819bf;
+    ::ll::UntypedStorage<1, 1>                       mUnkfe8a57;
+    ::ll::UntypedStorage<1, 1>                       mUnk5cc272;
+    ::ll::UntypedStorage<8, 8>                       mUnk8ba6ae;
+    ::ll::UntypedStorage<4, 4>                       mUnk2ed01c;
+    ::ll::UntypedStorage<4, 4>                       mUnk7dcc98;
+    ::ll::UntypedStorage<4, 4>                       mUnkd8a0e4;
+    ::ll::UntypedStorage<4, 4>                       mUnk54fb01;
+    ::ll::UntypedStorage<1, 1>                       mUnkc98fbc;
+    ::ll::UntypedStorage<1, 1>                       mUnkcfef79;
+    ::ll::UntypedStorage<1, 1>                       mUnk673bc3;
+    ::ll::UntypedStorage<1, 1>                       mUnk9b8cd1;
     // NOLINTEND
-
-public:
-    // prevent constructor by default
-    BaseGameTestInstance& operator=(BaseGameTestInstance const&);
-    BaseGameTestInstance(BaseGameTestInstance const&);
-    BaseGameTestInstance();
 
 public:
     // virtual functions
@@ -99,25 +104,85 @@ public:
         ::std::unique_ptr<::gametest::IGameTestHelperProvider> helper
     );
 
+#if defined(LL_PLAT_A)
+    MCNAPI void addListener(::std::shared_ptr<::gametest::IGameTestListener> listener);
+
+    MCNAPI void addSimulatedPlayer(::WeakEntityRef simulatedPlayer);
+#endif
+
     MCNAPI ::gametest::GameTestSequence& createSequence();
 
     MCNAPI void fail(::gametest::GameTestError error, bool canRetry);
+
+#if defined(LL_PLAT_A)
+    MCNAPI void finish(bool canRetry);
+
+    MCNAPI void forceStop();
+
+    MCNAPI int getAttempts() const;
+
+    MCNAPI ::std::optional<::gametest::GameTestError> const& getError() const;
+
+    MCNAPI int getMaxAttempts() const;
+
+    MCNAPI int getPadding() const;
+
+    MCNAPI int getRequiredSuccesses() const;
+
+    MCNAPI ::BlockPos getStructureBlockPos() const;
+
+    MCNAPI int getSuccesses() const;
+
+    MCNAPI ::gametest::BaseGameTestFunction const& getTestFunction() const;
+
+    MCNAPI ::std::string const& getTestName() const;
+
+    MCNAPI int getTick() const;
+
+    MCNAPI bool isFlaky() const;
+
+    MCNAPI bool isRequired() const;
+#endif
 
     MCNAPI void removeListener(::std::shared_ptr<::gametest::IGameTestListener> listener);
 
     MCNAPI void runCallbacksOnFinish();
 
+#if defined(LL_PLAT_A)
+    MCNAPI void setMaxRunCount(int repeatCount);
+
+    MCNAPI void setRotation(::Rotation rotation);
+#endif
+
+#if !defined(LL_PLAT_A)
     MCNAPI void setRunAtTickTime(int tickTime, ::std::function<::std::optional<::gametest::GameTestError>()> fn);
 
     MCNAPI void setRunOnFinish(::std::function<::std::optional<::gametest::GameTestError>()> fn);
+#endif
+
+#if defined(LL_PLAT_A)
+    MCNAPI void setStopOnFailure(bool stopOnFailure);
+
+    MCNAPI void setStopOtherTestsOnFailure(bool stopOnFailure);
+
+    MCNAPI void setStructureBlockPos(::BlockPos const& structureBlockPos);
+#endif
 
     MCNAPI void succeed();
     // NOLINTEND
 
 public:
+    // prevent constructor by default
+    // NOLINTBEGIN
+    BaseGameTestInstance& operator=(BaseGameTestInstance const&);
+    BaseGameTestInstance();
+    BaseGameTestInstance(BaseGameTestInstance const&);
+    // NOLINTEND
+
+public:
     // constructor thunks
     // NOLINTBEGIN
-    MCNAPI void* $ctor(
+    MCNAPI void* $constructor(
         ::gametest::BaseGameTestFunction const&                testFunction,
         ::std::unique_ptr<::gametest::IGameTestHelperProvider> helper
     );
@@ -126,7 +191,7 @@ public:
 public:
     // destructor thunk
     // NOLINTBEGIN
-    MCNAPI void $dtor();
+    MCNAPI void $destructor();
     // NOLINTEND
 
 public:
@@ -139,8 +204,6 @@ public:
     MCNAPI void $_rerun();
 
     MCNAPI void $_removeSimulatedPlayers();
-
-
     // NOLINTEND
 
 public:

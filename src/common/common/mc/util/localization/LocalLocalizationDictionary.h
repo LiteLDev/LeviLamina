@@ -3,37 +3,42 @@
 #include "mc/_HeaderOutputPredefine.h"
 
 // auto generated inclusion list
+#if defined(LL_PLAT_S)
+#include "mc/deps/core/file/Path.h"
+#include "mc/deps/core/file/PathBuffer.h"
+#include "mc/deps/core/utility/Observer.h"
+#endif
 #include "mc/locale/I18nObserver.h"
 #include "mc/util/localization/ILocalizationDictionary.h"
 
 // auto generated forward declare list
 // clang-format off
+#if !defined(LL_PLAT_S)
 class Localization;
+#endif
 class PackManifest;
+#if !defined(LL_PLAT_S)
 namespace Core { class Path; }
+#endif
 // clang-format on
 
 class LocalLocalizationDictionary : public ::ILocalizationDictionary, public ::I18nObserver {
 public:
     // member variables
     // NOLINTBEGIN
-    ::ll::UntypedStorage<8, 8> mUnk41ef73;
-    ::ll::UntypedStorage<8, 8> mUnk488622;
+    ::ll::UntypedStorage<8, 8> mUnk1c92fc;
+    ::ll::UntypedStorage<8, 8> mUnkf4e9be;
     ::ll::UntypedStorage<1, 1> mUnkdac6be;
     // NOLINTEND
 
 public:
-    // prevent constructor by default
-    LocalLocalizationDictionary& operator=(LocalLocalizationDictionary const&);
-    LocalLocalizationDictionary(LocalLocalizationDictionary const&);
-    LocalLocalizationDictionary();
-
-public:
     // virtual functions
     // NOLINTBEGIN
-#ifdef LL_PLAT_S
+#if defined(LL_PLAT_S)
     virtual ~LocalLocalizationDictionary() /*override*/ = default;
-#else // LL_PLAT_C
+#endif
+
+#if !defined(LL_PLAT_S)
     virtual ~LocalLocalizationDictionary() /*override*/;
 #endif
 
@@ -41,11 +46,7 @@ public:
 
     virtual bool isLocalizationReady() const /*override*/;
 
-#ifdef LL_PLAT_S
-    virtual void onLanguageChanged(::std::string const&, bool) /*override*/;
-#else // LL_PLAT_C
     virtual void onLanguageChanged(::std::string const& locCode, bool) /*override*/;
-#endif
 
     virtual void onLanguageKeywordsLoadedFromPack(::PackManifest const&) /*override*/;
 
@@ -57,7 +58,7 @@ public:
 public:
     // member functions
     // NOLINTBEGIN
-#ifdef LL_PLAT_C
+#if !defined(LL_PLAT_S)
     MCNAPI explicit LocalLocalizationDictionary(::Core::Path const& locFilePath);
 
     MCNAPI bool _appendLoc(::std::string const& locCode, ::Localization& localizationObjToAppendLoc);
@@ -67,25 +68,41 @@ public:
     // NOLINTEND
 
 public:
+    // special member functions without symbols
+    // NOLINTBEGIN
+#if defined(LL_PLAT_S)
+    explicit LocalLocalizationDictionary(::Core::Path const& locFilePath);
+#endif
+    // NOLINTEND
+
+public:
+    // prevent constructor by default
+    // NOLINTBEGIN
+    LocalLocalizationDictionary& operator=(LocalLocalizationDictionary const&);
+    LocalLocalizationDictionary();
+    LocalLocalizationDictionary(LocalLocalizationDictionary const&);
+    // NOLINTEND
+
+public:
     // constructor thunks
     // NOLINTBEGIN
-#ifdef LL_PLAT_C
-    MCNAPI void* $ctor(::Core::Path const& locFilePath);
+#if !defined(LL_PLAT_S)
+    MCNAPI void* $constructor(::Core::Path const& locFilePath);
 #endif
     // NOLINTEND
 
 public:
     // destructor thunk
     // NOLINTBEGIN
-#ifdef LL_PLAT_C
-    MCNAPI void $dtor();
+#if !defined(LL_PLAT_S)
+    MCNAPI void $destructor();
 #endif
     // NOLINTEND
 
 public:
     // virtual function thunks
     // NOLINTBEGIN
-#ifdef LL_PLAT_C
+#if !defined(LL_PLAT_S)
     MCNAPI ::std::string $getLocString(::std::string const& locKey) const;
 
     MCNAPI bool $isLocalizationReady() const;
@@ -98,15 +115,21 @@ public:
 
     MCNAPI void $_updateLoc();
 #endif
-
-
     // NOLINTEND
 
 public:
     // vftables
     // NOLINTBEGIN
-    MCNAPI static void** $vftableForILocalizationDictionary();
-
+#if !defined(LL_PLAT_S)
     MCNAPI static void** $vftableForI18nObserver();
+#endif
+
+#if defined(LL_PLAT_C)
+    MCNAPI static void** $vftableForILocalizationDictionary();
+#endif
+
+#if defined(LL_PLAT_A)
+    MCNAPI static void** $vftable();
+#endif
     // NOLINTEND
 };

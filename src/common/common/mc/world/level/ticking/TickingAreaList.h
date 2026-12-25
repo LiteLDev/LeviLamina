@@ -21,6 +21,8 @@ public:
         ::std::function<void(::ITickingArea const&)> requeue,
         ::LevelStorage&                              levelStorage
     ) /*override*/;
+
+    virtual ~TickingAreaList() /*override*/ = default;
     // NOLINTEND
 
 public:
@@ -31,8 +33,6 @@ public:
         ::std::function<void(::ITickingArea const&)> requeue,
         ::LevelStorage&                              levelStorage
     );
-
-
     // NOLINTEND
 
 public:

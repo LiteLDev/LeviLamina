@@ -45,15 +45,57 @@ public:
     virtual bool canBeFertilized(::BlockSource& region, ::BlockPos const& pos, ::Block const& aboveBlock) const
         /*override*/;
 
+#if !defined(LL_PLAT_A)
+    virtual bool breaksFallingBlocks(::Block const& block, ::BaseGameVersion version) const /*override*/;
+#endif
+
+#if defined(LL_PLAT_A)
     virtual bool breaksFallingBlocks(::Block const& block, ::BaseGameVersion const version) const /*override*/;
+#endif
+
+    virtual ~CocoaBlock() /*override*/ = default;
     // NOLINTEND
 
 public:
     // member functions
     // NOLINTBEGIN
+#if defined(LL_PLAT_A)
+    MCNAPI CocoaBlock(::std::string const& nameId, int id);
+#endif
+
     MCNAPI void randomTick(::BlockEvents::BlockRandomTickEvent& eventData) const;
 
     MCNAPI void tick(::BlockEvents::BlockQueuedTickEvent& eventData) const;
+    // NOLINTEND
+
+public:
+    // special member functions without symbols
+    // NOLINTBEGIN
+#if !defined(LL_PLAT_A)
+    CocoaBlock(::std::string const& nameId, int id);
+#endif
+    // NOLINTEND
+
+public:
+    // prevent constructor by default
+    // NOLINTBEGIN
+    CocoaBlock();
+    // NOLINTEND
+
+public:
+    // static functions
+    // NOLINTBEGIN
+#if defined(LL_PLAT_A)
+    MCNAPI static bool isSupportedBy(::Block const& block);
+#endif
+    // NOLINTEND
+
+public:
+    // constructor thunks
+    // NOLINTBEGIN
+#if defined(LL_PLAT_A)
+    MCNAPI void* $constructor(::std::string const& nameId, int id);
+#endif
     // NOLINTEND
 
 public:
@@ -80,9 +122,13 @@ public:
 
     MCNAPI bool $canBeFertilized(::BlockSource& region, ::BlockPos const& pos, ::Block const& aboveBlock) const;
 
+#if !defined(LL_PLAT_A)
+    MCNAPI bool $breaksFallingBlocks(::Block const& block, ::BaseGameVersion version) const;
+#endif
+
+#if defined(LL_PLAT_A)
     MCNAPI bool $breaksFallingBlocks(::Block const& block, ::BaseGameVersion const version) const;
-
-
+#endif
     // NOLINTEND
 
 public:

@@ -4,6 +4,11 @@
 
 namespace mce {
 
-enum class MaterialType : uchar {};
+enum class MaterialType : uchar {
+    Actor   = 0,
+    Banner  = 1,
+    Pattern = 2,
+    Other   = 3,
+};
 
 }

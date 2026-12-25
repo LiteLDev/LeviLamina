@@ -10,8 +10,8 @@
 // auto generated forward declare list
 // clang-format off
 class IClientInstance;
-struct ImageData;
 namespace OreUI { class IResourceAllowList; }
+struct ImageData;
 // clang-format on
 
 namespace OreUI {
@@ -20,57 +20,91 @@ struct MessageImage {
 public:
     // member variables
     // NOLINTBEGIN
-    ::ll::TypedStorage<8, 32, ::std::string>                                              mId;
-    ::ll::TypedStorage<8, 96, ::OreUI::AllowListPath>                                     mAnimatedUrl;
-    ::ll::TypedStorage<8, 96, ::OreUI::AllowListPath>                                     mNonAnimatedUrl;
-    ::ll::TypedStorage<1, 1, bool>                                                        mIsLoaded;
-    ::ll::TypedStorage<8, 24, ::Bedrock::NotNullNonOwnerPtr<::OreUI::IResourceAllowList>> mResourceAllowList;
-    ::ll::TypedStorage<4, 12, ::std::optional<::OreUI::ImageDimensions>>                  mImageSize;
+    ::std::string                                              mId;
+    ::OreUI::AllowListPath                                     mAnimatedUrl;
+    ::OreUI::AllowListPath                                     mNonAnimatedUrl;
+    bool                                                       mIsLoaded;
+    ::Bedrock::NotNullNonOwnerPtr<::OreUI::IResourceAllowList> mResourceAllowList;
+    ::std::optional<::OreUI::ImageDimensions>                  mImageSize;
     // NOLINTEND
-
-public:
-    // prevent constructor by default
-    MessageImage& operator=(MessageImage const&);
-    MessageImage();
 
 public:
     // member functions
     // NOLINTBEGIN
-    MCNAPI MessageImage(::OreUI::MessageImage const&);
-
     MCNAPI MessageImage(
         ::ImageData const&                                         image,
         ::Bedrock::NotNullNonOwnerPtr<::OreUI::IResourceAllowList> resourceAllowList
     );
 
+#if defined(LL_PLAT_C)
     MCNAPI MessageImage(
         ::ImageData const&                                         image,
         ::Bedrock::NotNullNonOwnerPtr<::OreUI::IResourceAllowList> resourceAllowList,
         ::Bedrock::NotNullNonOwnerPtr<::IClientInstance>
     );
+#endif
+
+#if defined(LL_PLAT_A)
+    MCNAPI MessageImage(
+        ::ImageData const&                                         image,
+        ::Bedrock::NotNullNonOwnerPtr<::OreUI::IResourceAllowList> resourceAllowList,
+        ::Bedrock::NotNullNonOwnerPtr<::IClientInstance> const
+    );
+#endif
+
+#if defined(LL_PLAT_C)
+    MCNAPI MessageImage(::OreUI::MessageImage const&);
+#endif
 
     MCNAPI ~MessageImage();
     // NOLINTEND
 
 public:
+    // prevent constructor by default
+    // NOLINTBEGIN
+#if defined(LL_PLAT_C)
+    MessageImage& operator=(MessageImage const&);
+    MessageImage();
+#endif
+
+#if defined(LL_PLAT_A)
+    MessageImage();
+#endif
+    // NOLINTEND
+
+public:
     // constructor thunks
     // NOLINTBEGIN
-    MCNAPI void* $ctor(::OreUI::MessageImage const&);
+    MCNAPI void* $constructor(
+        ::ImageData const&                                         image,
+        ::Bedrock::NotNullNonOwnerPtr<::OreUI::IResourceAllowList> resourceAllowList
+    );
 
-    MCNAPI void*
-    $ctor(::ImageData const& image, ::Bedrock::NotNullNonOwnerPtr<::OreUI::IResourceAllowList> resourceAllowList);
-
-    MCNAPI void* $ctor(
+#if defined(LL_PLAT_C)
+    MCNAPI void* $constructor(
         ::ImageData const&                                         image,
         ::Bedrock::NotNullNonOwnerPtr<::OreUI::IResourceAllowList> resourceAllowList,
         ::Bedrock::NotNullNonOwnerPtr<::IClientInstance>
     );
+#endif
+
+#if defined(LL_PLAT_A)
+    MCNAPI void* $constructor(
+        ::ImageData const&                                         image,
+        ::Bedrock::NotNullNonOwnerPtr<::OreUI::IResourceAllowList> resourceAllowList,
+        ::Bedrock::NotNullNonOwnerPtr<::IClientInstance> const
+    );
+#endif
+
+#if defined(LL_PLAT_C)
+    MCNAPI void* $constructor(::OreUI::MessageImage const&);
+#endif
     // NOLINTEND
 
 public:
     // destructor thunk
     // NOLINTBEGIN
-    MCNAPI void $dtor();
+    MCNAPI void $destructor();
     // NOLINTEND
 };
 

@@ -29,23 +29,19 @@ public:
 public:
     // member variables
     // NOLINTBEGIN
-    ::ll::TypedStorage<8, 32, ::std::string>                                                          mTitle;
-    ::ll::TypedStorage<8, 32, ::std::string>                                                          mSubtitle;
-    ::ll::TypedStorage<8, 64, ::std::function<void(bool, bool)>>                                      mCallback;
-    ::ll::TypedStorage<1, 1, ::AcceptDeclineInvitationScreenController::AcceptDeclineInvitationState> mState;
-    ::ll::TypedStorage<1, 1, bool>                                                 mAcceptDeclineModalAccepted;
-    ::ll::TypedStorage<1, 1, bool>                                                 mAcceptDeclineModalCancelled;
-    ::ll::TypedStorage<8, 8, ::std::unique_ptr<::PlatformMultiplayerRestrictions>> mPlatformMultiplayerRestrictions;
+    ::std::string                                                           mTitle;
+    ::std::string                                                           mSubtitle;
+    ::std::function<void(bool, bool)>                                       mCallback;
+    ::AcceptDeclineInvitationScreenController::AcceptDeclineInvitationState mState;
+    bool                                                                    mAcceptDeclineModalAccepted;
+    bool                                                                    mAcceptDeclineModalCancelled;
+    ::std::unique_ptr<::PlatformMultiplayerRestrictions>                    mPlatformMultiplayerRestrictions;
     // NOLINTEND
-
-public:
-    // prevent constructor by default
-    AcceptDeclineInvitationScreenController();
 
 public:
     // virtual functions
     // NOLINTBEGIN
-    virtual ~AcceptDeclineInvitationScreenController() /*override*/ = default;
+    virtual ~AcceptDeclineInvitationScreenController() /*override*/;
 
     virtual ::ui::DirtyFlag tick() /*override*/;
 
@@ -69,14 +65,28 @@ public:
     // NOLINTEND
 
 public:
+    // prevent constructor by default
+    // NOLINTBEGIN
+    AcceptDeclineInvitationScreenController();
+    // NOLINTEND
+
+public:
     // constructor thunks
     // NOLINTBEGIN
-    MCNAPI void* $ctor(
+    MCNAPI void* $constructor(
         ::std::shared_ptr<::MinecraftScreenModel> model,
         ::std::string const&                      title,
         ::std::string const&                      subtitle,
         ::std::function<void(bool, bool)>         callback
     );
+    // NOLINTEND
+
+public:
+    // destructor thunk
+    // NOLINTBEGIN
+#if defined(LL_PLAT_A)
+    MCNAPI void $destructor();
+#endif
     // NOLINTEND
 
 public:
@@ -89,5 +99,15 @@ public:
     MCNAPI ::std::string $getAdditionalScreenInfo() const;
 
     MCNAPI ::std::string $getTelemetryOverride() const;
+    // NOLINTEND
+
+public:
+    // vftables
+    // NOLINTBEGIN
+#if defined(LL_PLAT_A)
+    MCNAPI static void** $vftable();
+
+    MCNAPI static void** $vftableForEnableNonOwnerReferences();
+#endif
     // NOLINTEND
 };

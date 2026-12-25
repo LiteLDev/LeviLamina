@@ -16,6 +16,17 @@ class CrafterContainerValidation : public ::ContainerValidationBase {
 public:
     // virtual functions
     // NOLINTBEGIN
+#if !defined(LL_PLAT_A)
+    virtual bool isItemAllowedInSlot(
+        ::ContainerScreenContext const& screenContext,
+        int                             slot,
+        ::ItemStackBase const&,
+        int,
+        bool
+    ) const /*override*/;
+#endif
+
+#if defined(LL_PLAT_A)
     virtual bool isItemAllowedInSlot(
         ::ContainerScreenContext const& screenContext,
         int const                       slot,
@@ -23,14 +34,28 @@ public:
         int const,
         bool
     ) const /*override*/;
+#endif
 
     virtual int getContainerSize(::ContainerScreenContext const& screenContext, ::Container const& container) const
         /*override*/;
+
+    virtual ~CrafterContainerValidation() /*override*/ = default;
     // NOLINTEND
 
 public:
     // virtual function thunks
     // NOLINTBEGIN
+#if !defined(LL_PLAT_A)
+    MCNAPI bool $isItemAllowedInSlot(
+        ::ContainerScreenContext const& screenContext,
+        int                             slot,
+        ::ItemStackBase const&,
+        int,
+        bool
+    ) const;
+#endif
+
+#if defined(LL_PLAT_A)
     MCNAPI bool $isItemAllowedInSlot(
         ::ContainerScreenContext const& screenContext,
         int const                       slot,
@@ -38,9 +63,16 @@ public:
         int const,
         bool
     ) const;
+#endif
 
     MCNAPI int $getContainerSize(::ContainerScreenContext const& screenContext, ::Container const& container) const;
+    // NOLINTEND
 
-
+public:
+    // vftables
+    // NOLINTBEGIN
+#if defined(LL_PLAT_A)
+    MCNAPI static void** $vftable();
+#endif
     // NOLINTEND
 };

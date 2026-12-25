@@ -10,7 +10,19 @@ struct CursorDragDeferredSlot {
 public:
     // member variables
     // NOLINTBEGIN
-    ::ll::TypedStorage<4, 16, ::ContainerValidationSlotData> mSlotData;
-    ::ll::TypedStorage<8, 152, ::ItemStack>                  mItem;
+    ::ContainerValidationSlotData mSlotData;
+    ::ItemStack                   mItem;
+    // NOLINTEND
+
+public:
+    // member functions
+    // NOLINTBEGIN
+    MCNAPI ~CursorDragDeferredSlot();
+    // NOLINTEND
+
+public:
+    // destructor thunk
+    // NOLINTBEGIN
+    MCNAPI void $destructor();
     // NOLINTEND
 };

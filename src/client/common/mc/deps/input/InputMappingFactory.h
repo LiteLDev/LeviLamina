@@ -15,4 +15,18 @@ public:
 
     virtual ::InputMapping const* getMapping(::std::string const& mappingName) = 0;
     // NOLINTEND
+
+public:
+    // special member functions without symbols
+    // NOLINTBEGIN
+    InputMappingFactory() = default;
+
+    InputMappingFactory(::InputMappingFactory const&) = default;
+
+    InputMappingFactory(::InputMappingFactory&&) = default;
+
+    ::InputMappingFactory& operator=(::InputMappingFactory const&) = default;
+
+    ::InputMappingFactory& operator=(::InputMappingFactory&&) = default;
+    // NOLINTEND
 };

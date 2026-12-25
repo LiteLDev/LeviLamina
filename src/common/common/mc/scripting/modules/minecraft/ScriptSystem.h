@@ -5,9 +5,6 @@
 // auto generated inclusion list
 #include "mc/deps/script_core/lifetime_registry/scripting/StrongTypedObjectHandle.h"
 #include "mc/deps/script_core/lifetime_registry/scripting/WeakLifetimeScope.h"
-#include "mc/deps/script_core/runtime/scripting/Result.h"
-#include "mc/deps/script_core/script_engine/scripting/Closure.h"
-#include "mc/deps/script_core/script_engine/scripting/Promise.h"
 
 // auto generated forward declare list
 // clang-format off
@@ -20,6 +17,9 @@ namespace Scripting { class ScriptObjectFactory; }
 namespace Scripting { struct ClassBinding; }
 namespace Scripting { struct EngineError; }
 namespace Scripting { struct Error; }
+namespace Scripting { template <typename T0, typename... T1> class Closure; }
+namespace Scripting { template <typename T0, typename... T1> class Promise; }
+namespace Scripting { template <typename T0, typename... T1> class Result; }
 // clang-format on
 
 namespace ScriptModuleMinecraft {
@@ -32,32 +32,31 @@ public:
 public:
     // member variables
     // NOLINTBEGIN
-    ::ll::TypedStorage<8, 16, ::Scripting::WeakLifetimeScope> mScope;
-    ::ll::TypedStorage<8, 8, ::gsl::not_null<::ServerLevel*>> mLevel;
-    ::ll::TypedStorage<8, 32, ::Scripting::StrongTypedObjectHandle<::ScriptModuleMinecraft::ScriptSystemAfterEvents>>
-        mSystemAfterEventsHandle;
-    ::ll::TypedStorage<8, 32, ::Scripting::StrongTypedObjectHandle<::ScriptModuleMinecraft::ScriptSystemBeforeEvents>>
-        mSystemBeforeEventsHandle;
-    ::ll::TypedStorage<8, 8, ::gsl::not_null<::ScriptModuleMinecraft::ScriptGlobalEventListeners*>>
-        mGlobalEventListeners;
-    ::ll::TypedStorage<
-        8,
-        40,
-        ::std::optional<::Scripting::StrongTypedObjectHandle<::ScriptModuleMinecraft::ScriptSystemInfo>>>
-        mSystemInfo;
+    ::Scripting::WeakLifetimeScope                                                          mScope;
+    ::gsl::not_null<::ServerLevel*>                                                         mLevel;
+    ::Scripting::StrongTypedObjectHandle<::ScriptModuleMinecraft::ScriptSystemAfterEvents>  mSystemAfterEventsHandle;
+    ::Scripting::StrongTypedObjectHandle<::ScriptModuleMinecraft::ScriptSystemBeforeEvents> mSystemBeforeEventsHandle;
+    ::gsl::not_null<::ScriptModuleMinecraft::ScriptGlobalEventListeners*>                   mGlobalEventListeners;
+    ::std::optional<::Scripting::StrongTypedObjectHandle<::ScriptModuleMinecraft::ScriptSystemInfo>> mSystemInfo;
     // NOLINTEND
-
-public:
-    // prevent constructor by default
-    ScriptSystem& operator=(ScriptSystem const&);
-    ScriptSystem(ScriptSystem const&);
-    ScriptSystem();
 
 public:
     // member functions
     // NOLINTBEGIN
+#if defined(LL_PLAT_A)
+    MCNAPI ScriptSystem(::ScriptModuleMinecraft::ScriptSystem&&);
+#endif
+
     MCNAPI ::Scripting::Result<::Scripting::Promise<void, ::Scripting::Error>, ::Scripting::EngineError>
     _waitTicks(::Scripting::ScriptObjectFactory& factory, uint numberOfTicks);
+
+#if defined(LL_PLAT_A)
+    MCNAPI ::Scripting::StrongTypedObjectHandle<::ScriptModuleMinecraft::ScriptSystemAfterEvents>
+    getSystemAfterEvents();
+
+    MCNAPI ::Scripting::StrongTypedObjectHandle<::ScriptModuleMinecraft::ScriptSystemBeforeEvents>
+    getSystemBeforeEvents();
+#endif
 
     MCNAPI ::ScriptModuleMinecraft::ScriptSystem& operator=(::ScriptModuleMinecraft::ScriptSystem&&);
 
@@ -73,9 +72,39 @@ public:
     // NOLINTEND
 
 public:
+    // special member functions without symbols
+    // NOLINTBEGIN
+#if !defined(LL_PLAT_A)
+    ScriptSystem(::ScriptModuleMinecraft::ScriptSystem&&) = default;
+#endif
+
+    ScriptSystem(
+        ::Scripting::WeakLifetimeScope const&,
+        ::ScriptModuleMinecraft::ScriptGlobalEventListeners&,
+        ::gsl::not_null<::ServerLevel*>
+    );
+    // NOLINTEND
+
+public:
+    // prevent constructor by default
+    // NOLINTBEGIN
+    ScriptSystem& operator=(ScriptSystem const&);
+    ScriptSystem();
+    ScriptSystem(ScriptSystem const&);
+    // NOLINTEND
+
+public:
     // static functions
     // NOLINTBEGIN
     MCNAPI static ::Scripting::ClassBinding bind();
+    // NOLINTEND
+
+public:
+    // constructor thunks
+    // NOLINTBEGIN
+#if defined(LL_PLAT_A)
+    MCNAPI void* $constructor(::ScriptModuleMinecraft::ScriptSystem&&);
+#endif
     // NOLINTEND
 };
 

@@ -10,26 +10,38 @@ struct SeatDescription {
 public:
     // member variables
     // NOLINTBEGIN
-    ::ll::TypedStorage<4, 12, ::Vec3>                mPosition;
-    ::ll::TypedStorage<4, 4, int>                    mMinSeatCount;
-    ::ll::TypedStorage<4, 4, int>                    mMaxSeatCount;
-    ::ll::TypedStorage<1, 1, bool>                   mHasSeatRotation;
-    ::ll::TypedStorage<8, 16, ::ExpressionNode>      mSeatRotation;
-    ::ll::TypedStorage<1, 1, bool>                   mLockPassengerRotation;
-    ::ll::TypedStorage<4, 4, float>                  mLockPassengerRotationDegrees;
-    ::ll::TypedStorage<4, 8, ::std::optional<float>> mThirdPersonCameraRadiusOverride;
-    ::ll::TypedStorage<4, 8, ::std::optional<float>> mCameraRelaxDistanceSmoothing;
+    ::Vec3                 mPosition;
+    int                    mMinSeatCount;
+    int                    mMaxSeatCount;
+    bool                   mHasSeatRotation;
+    ::ExpressionNode       mSeatRotation;
+    bool                   mLockPassengerRotation;
+    float                  mLockPassengerRotationDegrees;
+    ::std::optional<float> mThirdPersonCameraRadiusOverride;
+    ::std::optional<float> mCameraRelaxDistanceSmoothing;
     // NOLINTEND
 
 public:
     // member functions
     // NOLINTBEGIN
     MCNAPI bool operator==(::SeatDescription const& seat) const;
+
+#if defined(LL_PLAT_A)
+    MCNAPI ~SeatDescription();
+#endif
     // NOLINTEND
 
 public:
     // static variables
     // NOLINTBEGIN
     MCNAPI static ::SeatDescription const& EMPTY();
+    // NOLINTEND
+
+public:
+    // destructor thunk
+    // NOLINTBEGIN
+#if defined(LL_PLAT_A)
+    MCNAPI void $destructor();
+#endif
     // NOLINTEND
 };

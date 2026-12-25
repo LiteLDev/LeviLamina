@@ -11,16 +11,19 @@ struct InventoryItemRenderOwnerData {
 public:
     // member variables
     // NOLINTBEGIN
-    ::ll::TypedStorage<8, 8, ::PropertyBag const&> mPropertyBag;
-    ::ll::TypedStorage<4, 4, float>                mScreenAlignedX;
-    ::ll::TypedStorage<4, 4, float>                mScreenAlignedY;
-    ::ll::TypedStorage<4, 4, float>                mScale;
-    ::ll::TypedStorage<4, 4, int>                  mZOrder;
+    ::PropertyBag const& mPropertyBag;
+    float                mScreenAlignedX;
+    float                mScreenAlignedY;
+    float                mScale;
+    int                  mZOrder;
     // NOLINTEND
 
 public:
     // prevent constructor by default
+    // NOLINTBEGIN
+#if defined(LL_PLAT_C)
     InventoryItemRenderOwnerData& operator=(InventoryItemRenderOwnerData const&);
-    InventoryItemRenderOwnerData(InventoryItemRenderOwnerData const&);
     InventoryItemRenderOwnerData();
+#endif
+    // NOLINTEND
 };

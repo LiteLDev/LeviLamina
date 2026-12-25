@@ -8,9 +8,25 @@ struct BiomeData {
 public:
     // member variables
     // NOLINTBEGIN
-    ::ll::TypedStorage<8, 32, ::std::string> label;
-    ::ll::TypedStorage<4, 4, int>            id;
-    ::ll::TypedStorage<4, 4, int>            dimension;
+    ::std::string label;
+    int           id;
+    int           dimension;
+    // NOLINTEND
+
+public:
+    // member functions
+    // NOLINTBEGIN
+#if defined(LL_PLAT_C)
+    MCNAPI ~BiomeData();
+#endif
+    // NOLINTEND
+
+public:
+    // destructor thunk
+    // NOLINTBEGIN
+#if defined(LL_PLAT_C)
+    MCNAPI void $destructor();
+#endif
     // NOLINTEND
 };
 

@@ -5,6 +5,10 @@
 // auto generated inclusion list
 #include "mc/client/gui/EmptyProgressHandler.h"
 #include "mc/client/gui/ProgressAnimation.h"
+#if defined(LL_PLAT_C)
+#include "mc/client/gui/ProgressHandler.h"
+#include "mc/client/gui/ProgressHandlerType.h"
+#endif
 #include "mc/deps/core/file/StorageResult.h"
 #include "mc/world/actor/player/LoadingState.h"
 
@@ -17,14 +21,14 @@ class CloudCommitProgressHandler : public ::EmptyProgressHandler {
 public:
     // member variables
     // NOLINTBEGIN
-    ::ll::TypedStorage<8, 8, ::std::chrono::steady_clock::time_point> mStartTime;
-    ::ll::TypedStorage<8, 32, ::std::string>                          mProgressMessage;
-    ::ll::TypedStorage<4, 4, ::LoadingState>                          mLoadingState;
-    ::ll::TypedStorage<4, 4, float>                                   mTimeProgress;
-    ::ll::TypedStorage<8, 32, ::std::string>                          mLevelId;
-    ::ll::TypedStorage<4, 4, float>                                   mProgress;
-    ::ll::TypedStorage<4, 4, ::Core::StorageResult>                   mStorageResult;
-    ::ll::TypedStorage<1, 1, bool>                                    mCanceled;
+    ::std::chrono::steady_clock::time_point mStartTime;
+    ::std::string                           mProgressMessage;
+    ::LoadingState                          mLoadingState;
+    float                                   mTimeProgress;
+    ::std::string                           mLevelId;
+    float                                   mProgress;
+    ::Core::StorageResult                   mStorageResult;
+    bool                                    mCanceled;
     // NOLINTEND
 
 public:
@@ -51,5 +55,17 @@ public:
     virtual ::std::string getTitleText() const /*override*/;
 
     virtual ::std::string getName() const /*override*/;
+    // NOLINTEND
+
+public:
+    // special member functions without symbols
+    // NOLINTBEGIN
+    explicit CloudCommitProgressHandler(::std::string const&);
+    // NOLINTEND
+
+public:
+    // prevent constructor by default
+    // NOLINTBEGIN
+    CloudCommitProgressHandler();
     // NOLINTEND
 };

@@ -5,6 +5,7 @@
 // auto generated forward declare list
 // clang-format off
 namespace Scripting { struct InterfaceBinding; }
+namespace Scripting { struct RuntimeStats; }
 // clang-format on
 
 namespace ScriptModuleDebugUtilities {
@@ -13,26 +14,34 @@ struct ScriptRuntimeStats {
 public:
     // member variables
     // NOLINTBEGIN
-    ::ll::TypedStorage<8, 8, int64> mMemoryAllocatedLimit;
-    ::ll::TypedStorage<8, 8, int64> mMemoryAllocatedCount;
-    ::ll::TypedStorage<8, 8, int64> mMemoryAllocatedSize;
-    ::ll::TypedStorage<8, 8, int64> mMemoryUsedCount;
-    ::ll::TypedStorage<8, 8, int64> mMemoryUsedSize;
-    ::ll::TypedStorage<8, 8, int64> mAtomCount;
-    ::ll::TypedStorage<8, 8, int64> mAtomSize;
-    ::ll::TypedStorage<8, 8, int64> mStringCount;
-    ::ll::TypedStorage<8, 8, int64> mStringSize;
-    ::ll::TypedStorage<8, 8, int64> mObjectCount;
-    ::ll::TypedStorage<8, 8, int64> mObjectSize;
-    ::ll::TypedStorage<8, 8, int64> mPropertyCount;
-    ::ll::TypedStorage<8, 8, int64> mPropertySize;
-    ::ll::TypedStorage<8, 8, int64> mFunctionCount;
-    ::ll::TypedStorage<8, 8, int64> mFunctionSize;
-    ::ll::TypedStorage<8, 8, int64> mFunctionCodeSize;
-    ::ll::TypedStorage<8, 8, int64> mFunctionLineCount;
-    ::ll::TypedStorage<8, 8, int64> mArrayCount;
-    ::ll::TypedStorage<8, 8, int64> mFastArrayCount;
-    ::ll::TypedStorage<8, 8, int64> mFastArrayElementCount;
+    int64 mMemoryAllocatedLimit;
+    int64 mMemoryAllocatedCount;
+    int64 mMemoryAllocatedSize;
+    int64 mMemoryUsedCount;
+    int64 mMemoryUsedSize;
+    int64 mAtomCount;
+    int64 mAtomSize;
+    int64 mStringCount;
+    int64 mStringSize;
+    int64 mObjectCount;
+    int64 mObjectSize;
+    int64 mPropertyCount;
+    int64 mPropertySize;
+    int64 mFunctionCount;
+    int64 mFunctionSize;
+    int64 mFunctionCodeSize;
+    int64 mFunctionLineCount;
+    int64 mArrayCount;
+    int64 mFastArrayCount;
+    int64 mFastArrayElementCount;
+    // NOLINTEND
+
+public:
+    // special member functions without symbols
+    // NOLINTBEGIN
+    ScriptRuntimeStats() = default;
+
+    explicit ScriptRuntimeStats(::Scripting::RuntimeStats&);
     // NOLINTEND
 
 public:

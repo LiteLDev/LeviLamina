@@ -15,14 +15,10 @@ class CreditsScreenController : public ::MinecraftScreenController {
 public:
     // member variables
     // NOLINTBEGIN
-    ::ll::TypedStorage<4, 4, ::CreditsType>            mContentType;
-    ::ll::TypedStorage<8, 64, ::std::function<void()>> mFinishedCallback;
-    ::ll::TypedStorage<1, 1, bool>                     mScrollFaster;
+    ::CreditsType           mContentType;
+    ::std::function<void()> mFinishedCallback;
+    bool                    mScrollFaster;
     // NOLINTEND
-
-public:
-    // prevent constructor by default
-    CreditsScreenController();
 
 public:
     // virtual functions
@@ -30,6 +26,8 @@ public:
     virtual void onOpen() /*override*/;
 
     virtual void onTerminate() /*override*/;
+
+    virtual ~CreditsScreenController() /*override*/ = default;
     // NOLINTEND
 
 public:
@@ -40,16 +38,36 @@ public:
         ::CreditsType                             contentType,
         ::std::function<void()>                   finishedCallback
     );
+
+#if defined(LL_PLAT_A)
+    MCNAPI void _registerBindings();
+
+    MCNAPI void _registerEventHandlers();
+#endif
+    // NOLINTEND
+
+public:
+    // prevent constructor by default
+    // NOLINTBEGIN
+    CreditsScreenController();
     // NOLINTEND
 
 public:
     // constructor thunks
     // NOLINTBEGIN
-    MCNAPI void* $ctor(
+    MCNAPI void* $constructor(
         ::std::shared_ptr<::MinecraftScreenModel> model,
         ::CreditsType                             contentType,
         ::std::function<void()>                   finishedCallback
     );
+    // NOLINTEND
+
+public:
+    // destructor thunk
+    // NOLINTBEGIN
+#if defined(LL_PLAT_A)
+    MCNAPI void $destructor();
+#endif
     // NOLINTEND
 
 public:
@@ -58,5 +76,15 @@ public:
     MCNAPI void $onOpen();
 
     MCNAPI void $onTerminate();
+    // NOLINTEND
+
+public:
+    // vftables
+    // NOLINTBEGIN
+#if defined(LL_PLAT_A)
+    MCNAPI static void** $vftable();
+
+    MCNAPI static void** $vftableForEnableNonOwnerReferences();
+#endif
     // NOLINTEND
 };

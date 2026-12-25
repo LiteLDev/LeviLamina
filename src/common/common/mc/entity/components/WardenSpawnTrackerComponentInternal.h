@@ -6,6 +6,7 @@
 #include "mc/deps/shared_types/legacy/LevelSoundEvent.h"
 
 namespace WardenSpawnTrackerComponentInternal {
+
 // static variables
 // NOLINTBEGIN
 MCNAPI ::std::string const& THREAT_LEVEL_DECREASE_TIMER_KEY();

@@ -3,19 +3,23 @@
 #include "mc/_HeaderOutputPredefine.h"
 
 // auto generated inclusion list
+#include "mc/client/particlesystem/particle/components/EffectComponentBase.h"
 #include "mc/client/particlesystem/particle/components/ParticleMotionComponentBase.h"
 #include "mc/deps/core/math/Vec3.h"
 #include "mc/deps/core/string/HashedString.h"
 #include "mc/util/molang/ExpressionNode.h"
+#if defined(LL_PLAT_C)
+#include "mc/util/molang/IComplexExpression.h"
+#endif
 
 // auto generated forward declare list
 // clang-format off
 class RenderParams;
-struct ConstDeserializeDataParams;
 namespace Json { class Value; }
 namespace ParticleSystem { class ComponentAccessParticleEmitter; }
 namespace ParticleSystem { struct CommonParticle; }
 namespace SharedTypes::v1_20_80 { struct ParticleEffectComponent; }
+struct ConstDeserializeDataParams;
 // clang-format on
 
 namespace ParticleSystem {
@@ -32,23 +36,23 @@ public:
     public:
         // member variables
         // NOLINTBEGIN
-        ::ll::TypedStorage<4, 12, ::Vec3> mFrom;
-        ::ll::TypedStorage<4, 12, ::Vec3> mTo;
-        ::ll::TypedStorage<4, 12, ::Vec3> mVelocity;
-        ::ll::TypedStorage<4, 12, ::Vec3> mIntersectionNorm;
-        ::ll::TypedStorage<1, 1, bool>    mHit;
+        ::Vec3 mFrom;
+        ::Vec3 mTo;
+        ::Vec3 mVelocity;
+        ::Vec3 mIntersectionNorm;
+        bool   mHit;
         // NOLINTEND
     };
 
 public:
     // member variables
     // NOLINTBEGIN
-    ::ll::TypedStorage<8, 16, ::ExpressionNode>                                  mCollisionEnabledExpr;
-    ::ll::TypedStorage<4, 4, float>                                              mCollisionDrag;
-    ::ll::TypedStorage<4, 4, float>                                              mCoefficientOfRestitution;
-    ::ll::TypedStorage<4, 12, ::Vec3>                                            mCollisionRadius;
-    ::ll::TypedStorage<1, 1, bool>                                               mExpireOnContact;
-    ::ll::TypedStorage<8, 24, ::std::vector<::std::pair<float, ::HashedString>>> mCollisionEvents;
+    ::ExpressionNode                                  mCollisionEnabledExpr;
+    float                                             mCollisionDrag;
+    float                                             mCoefficientOfRestitution;
+    ::Vec3                                            mCollisionRadius;
+    bool                                              mExpireOnContact;
+    ::std::vector<::std::pair<float, ::HashedString>> mCollisionEvents;
     // NOLINTEND
 
 public:
@@ -68,6 +72,8 @@ public:
     ) /*override*/;
 
     virtual int getSortOrderNumber() const /*override*/;
+
+    virtual ~ParticleMotionCollisionComponent() /*override*/ = default;
     // NOLINTEND
 
 public:
@@ -81,6 +87,14 @@ public:
         ::Vec3 const&                                                          collisionRadius,
         uint                                                                   iteration
     );
+    // NOLINTEND
+
+public:
+    // destructor thunk
+    // NOLINTBEGIN
+#if defined(LL_PLAT_A)
+    MCNAPI void $destructor();
+#endif
     // NOLINTEND
 
 public:
@@ -100,6 +114,14 @@ public:
     );
 
     MCNAPI int $getSortOrderNumber() const;
+    // NOLINTEND
+
+public:
+    // vftables
+    // NOLINTBEGIN
+#if defined(LL_PLAT_A)
+    MCNAPI static void** $vftable();
+#endif
     // NOLINTEND
 };
 

@@ -6,14 +6,17 @@ struct JSPromiseReactionData {
 public:
     // member variables
     // NOLINTBEGIN
-    ::ll::UntypedStorage<8, 16> mUnkafd0a9;
-    ::ll::UntypedStorage<8, 32> mUnke930cc;
-    ::ll::UntypedStorage<8, 16> mUnkca4ac8;
+    ::ll::UntypedStorage<8, 16> mUnk511e05;
+    ::ll::UntypedStorage<8, 32> mUnked4923;
+    ::ll::UntypedStorage<8, 16> mUnkfcfdbc;
     // NOLINTEND
 
 public:
     // prevent constructor by default
+    // NOLINTBEGIN
+#if !defined(LL_PLAT_A)
     JSPromiseReactionData& operator=(JSPromiseReactionData const&);
-    JSPromiseReactionData(JSPromiseReactionData const&);
     JSPromiseReactionData();
+#endif
+    // NOLINTEND
 };

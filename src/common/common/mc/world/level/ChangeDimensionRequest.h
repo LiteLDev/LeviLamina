@@ -23,13 +23,93 @@ public:
 public:
     // member variables
     // NOLINTBEGIN
-    ::ll::TypedStorage<4, 4, ::ChangeDimensionRequest::State>  mState;
-    ::ll::TypedStorage<4, 4, ::DimensionType>                  mFromDimensionId;
-    ::ll::TypedStorage<4, 4, ::DimensionType>                  mToDimensionId;
-    ::ll::TypedStorage<4, 12, ::Vec3>                          mFromLocation;
-    ::ll::TypedStorage<4, 12, ::Vec3>                          mToLocation;
-    ::ll::TypedStorage<1, 1, bool>                             mUsePortal;
-    ::ll::TypedStorage<1, 1, bool>                             mRespawn;
-    ::ll::TypedStorage<8, 8, ::std::unique_ptr<::CompoundTag>> mAgentTag;
+    ::ChangeDimensionRequest::State  mState;
+    ::DimensionType                  mFromDimensionId;
+    ::DimensionType                  mToDimensionId;
+    ::Vec3                           mFromLocation;
+    ::Vec3                           mToLocation;
+    bool                             mUsePortal;
+    bool                             mRespawn;
+    ::std::unique_ptr<::CompoundTag> mAgentTag;
+    // NOLINTEND
+
+public:
+    // member functions
+    // NOLINTBEGIN
+#if defined(LL_PLAT_A)
+    MCNAPI ChangeDimensionRequest();
+
+    MCNAPI ChangeDimensionRequest(::ChangeDimensionRequest&& other);
+
+    MCNAPI ChangeDimensionRequest(
+        ::DimensionType fromId,
+        ::DimensionType toId,
+        ::Vec3          fromLocation,
+        ::Vec3          toLocation,
+        bool            usePortal,
+        bool            respawn
+    );
+
+    MCNAPI ~ChangeDimensionRequest();
+
+    MCNAPI ::ChangeDimensionRequest& operator=(::ChangeDimensionRequest&& other);
+#endif
+    // NOLINTEND
+
+public:
+    // special member functions without symbols
+    // NOLINTBEGIN
+#if !defined(LL_PLAT_A)
+    ChangeDimensionRequest() = default;
+
+    ChangeDimensionRequest(::ChangeDimensionRequest&& other) = default;
+
+    ChangeDimensionRequest(
+        ::DimensionType fromId,
+        ::DimensionType toId,
+        ::Vec3          fromLocation,
+        ::Vec3          toLocation,
+        bool            usePortal,
+        bool            respawn
+    );
+
+    ~ChangeDimensionRequest() = default;
+
+    ::ChangeDimensionRequest& operator=(::ChangeDimensionRequest&& other) = default;
+#endif
+    // NOLINTEND
+
+public:
+    // prevent constructor by default
+    // NOLINTBEGIN
+    ChangeDimensionRequest& operator=(ChangeDimensionRequest const&);
+    ChangeDimensionRequest(ChangeDimensionRequest const&);
+    // NOLINTEND
+
+public:
+    // constructor thunks
+    // NOLINTBEGIN
+#if defined(LL_PLAT_A)
+    MCNAPI void* $constructor();
+
+    MCNAPI void* $constructor(::ChangeDimensionRequest&& other);
+
+    MCNAPI void* $constructor(
+        ::DimensionType fromId,
+        ::DimensionType toId,
+        ::Vec3          fromLocation,
+        ::Vec3          toLocation,
+        bool            usePortal,
+        bool            respawn
+    );
+#endif
+    // NOLINTEND
+
+public:
+    // destructor thunk
+    // NOLINTBEGIN
+#if defined(LL_PLAT_A)
+    MCNAPI void $destructor();
+#endif
     // NOLINTEND
 };

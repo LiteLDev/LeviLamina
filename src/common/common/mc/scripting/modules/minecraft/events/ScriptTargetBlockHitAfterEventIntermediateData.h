@@ -9,7 +9,9 @@
 
 // auto generated forward declare list
 // clang-format off
+class Actor;
 class Dimension;
+struct TargetBlockHitEvent;
 // clang-format on
 
 namespace ScriptModuleMinecraft {
@@ -18,19 +20,26 @@ struct ScriptTargetBlockHitAfterEventIntermediateData {
 public:
     // member variables
     // NOLINTBEGIN
-    ::ll::TypedStorage<8, 8, ::Dimension&>                                                mDimension;
-    ::ll::TypedStorage<4, 12, ::BlockPos const>                                           mPos;
-    ::ll::TypedStorage<4, 4, int>                                                         mPreviousRedstonePower;
-    ::ll::TypedStorage<4, 4, int>                                                         mRedstonePower;
-    ::ll::TypedStorage<4, 12, ::Vec3>                                                     mHitVector;
-    ::ll::TypedStorage<8, 104, ::std::optional<::ScriptModuleMinecraft::ScriptActorData>> mSource;
+    ::Dimension&                                              mDimension;
+    ::BlockPos const                                          mPos;
+    int                                                       mPreviousRedstonePower;
+    int                                                       mRedstonePower;
+    ::Vec3                                                    mHitVector;
+    ::std::optional<::ScriptModuleMinecraft::ScriptActorData> mSource;
+    // NOLINTEND
+
+public:
+    // special member functions without symbols
+    // NOLINTBEGIN
+    ScriptTargetBlockHitAfterEventIntermediateData(::TargetBlockHitEvent const&, ::Actor const*);
     // NOLINTEND
 
 public:
     // prevent constructor by default
+    // NOLINTBEGIN
     ScriptTargetBlockHitAfterEventIntermediateData& operator=(ScriptTargetBlockHitAfterEventIntermediateData const&);
-    ScriptTargetBlockHitAfterEventIntermediateData(ScriptTargetBlockHitAfterEventIntermediateData const&);
     ScriptTargetBlockHitAfterEventIntermediateData();
+    // NOLINTEND
 };
 
 } // namespace ScriptModuleMinecraft

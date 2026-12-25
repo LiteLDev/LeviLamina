@@ -25,12 +25,18 @@ public:
     // clang-format on
 
     // KeyboardMapper inner types define
+    using KeyToButtonDetailsMap = ::std::multimap<int, ::KeyboardMapper::KeyboardKeyButtonDetails>;
+
+#if defined(LL_PLAT_C)
+    using KeyboardKeyId = int;
+#endif
+
     struct KeyboardKeyButtonDetails {
     public:
         // member variables
         // NOLINTBEGIN
-        ::ll::TypedStorage<4, 4, uint>          nameId;
-        ::ll::TypedStorage<1, 1, ::FocusImpact> focusImpact;
+        uint          nameId;
+        ::FocusImpact focusImpact;
         // NOLINTEND
     };
 
@@ -38,19 +44,14 @@ public:
     public:
         // member variables
         // NOLINTBEGIN
-        ::ll::TypedStorage<8, 16, ::std::multimap<int, ::KeyboardMapper::KeyboardKeyButtonDetails>>
-            mKeyboardKeyToButtonDetailsMap;
+        ::std::multimap<int, ::KeyboardMapper::KeyboardKeyButtonDetails> mKeyboardKeyToButtonDetailsMap;
         // NOLINTEND
     };
-
-    using KeyboardKeyId = int;
-
-    using KeyToButtonDetailsMap = ::std::multimap<int, ::KeyboardMapper::KeyboardKeyButtonDetails>;
 
 public:
     // member variables
     // NOLINTBEGIN
-    ::ll::TypedStorage<8, 64, ::std::unordered_map<int, ::KeyboardMapper::KeyboardMappingData>> mPerIdMappings;
+    ::std::unordered_map<int, ::KeyboardMapper::KeyboardMappingData> mPerIdMappings;
     // NOLINTEND
 
 public:
@@ -75,6 +76,40 @@ public:
     virtual ::InputMode getInputMode() const /*override*/;
 
     virtual void changeControllerId(int oldId, int newId) /*override*/;
+
+    virtual ~KeyboardMapper() /*override*/ = default;
+    // NOLINTEND
+
+public:
+    // member functions
+    // NOLINTBEGIN
+#if defined(LL_PLAT_A)
+    MCNAPI KeyboardMapper();
+#endif
+    // NOLINTEND
+
+public:
+    // special member functions without symbols
+    // NOLINTBEGIN
+#if defined(LL_PLAT_C)
+    KeyboardMapper() = default;
+#endif
+    // NOLINTEND
+
+public:
+    // constructor thunks
+    // NOLINTBEGIN
+#if defined(LL_PLAT_A)
+    MCNAPI void* $constructor();
+#endif
+    // NOLINTEND
+
+public:
+    // destructor thunk
+    // NOLINTBEGIN
+#if defined(LL_PLAT_A)
+    MCNAPI void $destructor();
+#endif
     // NOLINTEND
 
 public:

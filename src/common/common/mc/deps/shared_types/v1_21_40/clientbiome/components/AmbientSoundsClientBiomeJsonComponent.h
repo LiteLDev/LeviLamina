@@ -18,21 +18,17 @@ struct AmbientSoundsClientBiomeJsonComponent : public ::SharedTypes::v1_21_40::I
 public:
     // member variables
     // NOLINTBEGIN
-    ::ll::TypedStorage<8, 32, ::SharedTypes::Reference<20>> mAddition;
-    ::ll::TypedStorage<8, 32, ::SharedTypes::Reference<20>> mLoop;
-    ::ll::TypedStorage<8, 32, ::SharedTypes::Reference<20>> mMood;
+    ::SharedTypes::Reference<(::SharedTypes::AssetType)20> mAddition;
+    ::SharedTypes::Reference<(::SharedTypes::AssetType)20> mLoop;
+    ::SharedTypes::Reference<(::SharedTypes::AssetType)20> mMood;
     // NOLINTEND
-
-public:
-    // prevent constructor by default
-    AmbientSoundsClientBiomeJsonComponent();
 
 public:
     // virtual functions
     // NOLINTBEGIN
     virtual ::ClientBiomeComponentVersion getType() const /*override*/;
 
-    virtual ~AmbientSoundsClientBiomeJsonComponent() /*override*/;
+    virtual ~AmbientSoundsClientBiomeJsonComponent() /*override*/ = default;
     // NOLINTEND
 
 public:
@@ -40,11 +36,21 @@ public:
     // NOLINTBEGIN
     MCNAPI AmbientSoundsClientBiomeJsonComponent(::SharedTypes::v1_21_40::AmbientSoundsClientBiomeJsonComponent const&);
 
-    MCNAPI ::SharedTypes::v1_21_40::AmbientSoundsClientBiomeJsonComponent&
-    operator=(::SharedTypes::v1_21_40::AmbientSoundsClientBiomeJsonComponent&&);
-
+#if !defined(LL_PLAT_A)
     MCNAPI ::SharedTypes::v1_21_40::AmbientSoundsClientBiomeJsonComponent&
     operator=(::SharedTypes::v1_21_40::AmbientSoundsClientBiomeJsonComponent const&);
+
+    MCNAPI ::SharedTypes::v1_21_40::AmbientSoundsClientBiomeJsonComponent&
+    operator=(::SharedTypes::v1_21_40::AmbientSoundsClientBiomeJsonComponent&&);
+#endif
+    // NOLINTEND
+
+public:
+    // prevent constructor by default
+    // NOLINTBEGIN
+#if defined(LL_PLAT_A)
+    AmbientSoundsClientBiomeJsonComponent& operator=(AmbientSoundsClientBiomeJsonComponent const&);
+#endif
     // NOLINTEND
 
 public:
@@ -62,21 +68,19 @@ public:
 public:
     // constructor thunks
     // NOLINTBEGIN
-    MCNAPI void* $ctor(::SharedTypes::v1_21_40::AmbientSoundsClientBiomeJsonComponent const&);
+    MCNAPI void* $constructor(::SharedTypes::v1_21_40::AmbientSoundsClientBiomeJsonComponent const&);
     // NOLINTEND
 
 public:
     // destructor thunk
     // NOLINTBEGIN
-    MCNAPI void $dtor();
+    MCNAPI void $destructor();
     // NOLINTEND
 
 public:
     // virtual function thunks
     // NOLINTBEGIN
     MCNAPI ::ClientBiomeComponentVersion $getType() const;
-
-
     // NOLINTEND
 
 public:

@@ -6,6 +6,6 @@ struct ScrollRequestScreenEventData {
 public:
     // member variables
     // NOLINTBEGIN
-    ::ll::TypedStorage<4, 8, float[2]> delta;
+    float delta[2];
     // NOLINTEND
 };

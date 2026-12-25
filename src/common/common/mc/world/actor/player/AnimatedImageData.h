@@ -16,45 +16,61 @@ class AnimatedImageData {
 public:
     // member variables
     // NOLINTBEGIN
-    ::ll::TypedStorage<4, 4, ::persona::AnimatedTextureType> mType;
-    ::ll::TypedStorage<4, 4, ::persona::AnimationExpression> mAnimationExpression;
-    ::ll::TypedStorage<8, 48, ::SkinImage>                   mImage;
-    ::ll::TypedStorage<4, 4, float>                          mFrames;
+    ::persona::AnimatedTextureType mType;
+    ::persona::AnimationExpression mAnimationExpression;
+    ::SkinImage                    mImage;
+    float                          mFrames;
     // NOLINTEND
-
-public:
-    // prevent constructor by default
-    AnimatedImageData();
 
 public:
     // member functions
     // NOLINTBEGIN
-#ifdef LL_PLAT_S
-    MCAPI AnimatedImageData(::AnimatedImageData const& rhs);
+#if !defined(LL_PLAT_C)
+    LL_PLATVAL_CA(MCAPI, MCNAPI) AnimatedImageData(::AnimatedImageData const& rhs);
 #endif
 
-    MCAPI AnimatedImageData(
-        ::persona::AnimatedTextureType type,
-        ::persona::AnimationExpression animationExpression,
-        ::mce::Image const&            animatedImage,
-        float                          frames
-    );
+    LL_PLATVAL_CA(MCAPI, MCNAPI) AnimatedImageData(::persona::AnimatedTextureType type, ::persona::AnimationExpression animationExpression, ::mce::Image const& animatedImage, float frames);
 
-#ifdef LL_PLAT_S
+#if defined(LL_PLAT_A)
+    MCNAPI ::SkinImage const& getSkinImage() const;
+#endif
+
+#if !defined(LL_PLAT_C)
     MCNAPI ::AnimatedImageData& operator=(::AnimatedImageData const& rhs);
 #endif
 
-    MCAPI void setSkinImage(::SkinImage const& image);
+    LL_PLATVAL_CA(MCAPI, MCNAPI) void setSkinImage(::SkinImage const& image);
+    // NOLINTEND
+
+public:
+    // special member functions without symbols
+    // NOLINTBEGIN
+    AnimatedImageData() = default;
+
+#if defined(LL_PLAT_C)
+    AnimatedImageData(::AnimatedImageData const& rhs) = default;
+#endif
+
+    AnimatedImageData(::AnimatedImageData&&) = default;
+
+    AnimatedImageData(::persona::AnimatedTextureType, ::persona::AnimationExpression, ::SkinImage const&, float);
+
+#if defined(LL_PLAT_C)
+    ::AnimatedImageData& operator=(::AnimatedImageData const& rhs) = default;
+#endif
+
+    ::AnimatedImageData& operator=(::AnimatedImageData&&) = default;
     // NOLINTEND
 
 public:
     // constructor thunks
     // NOLINTBEGIN
-#ifdef LL_PLAT_S
-    MCAPI void* $ctor(::AnimatedImageData const& rhs);
+#if !defined(LL_PLAT_C)
+    LL_PLATVAL_CA(MCAPI, MCNAPI) void* $constructor(::AnimatedImageData const& rhs);
 #endif
 
-    MCAPI void* $ctor(
+    LL_PLATVAL_CA(MCAPI, MCNAPI)
+    void* $constructor(
         ::persona::AnimatedTextureType type,
         ::persona::AnimationExpression animationExpression,
         ::mce::Image const&            animatedImage,

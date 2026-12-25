@@ -3,13 +3,13 @@
 #include "mc/_HeaderOutputPredefine.h"
 
 // auto generated inclusion list
-#include "mc/deps/core/utility/pub_sub/Connector.h"
 #include "mc/deps/shared_types/legacy/LevelEvent.h"
 
 // auto generated forward declare list
 // clang-format off
 class CompoundTag;
 class Vec3;
+namespace Bedrock::PubSub { template <typename T0> class Connector; }
 // clang-format on
 
 class ILevelEventManagerCoordinator {

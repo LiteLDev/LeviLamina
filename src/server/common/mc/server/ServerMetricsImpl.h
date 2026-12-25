@@ -7,6 +7,7 @@
 
 // auto generated forward declare list
 // clang-format off
+class ServerCommunicationInterface;
 class ServerInstance;
 // clang-format on
 
@@ -28,37 +29,46 @@ public:
 
     public:
         // prevent constructor by default
+        // NOLINTBEGIN
         DataTransferred& operator=(DataTransferred const&);
-        DataTransferred(DataTransferred const&);
         DataTransferred();
+        // NOLINTEND
     };
 
 public:
     // member variables
     // NOLINTBEGIN
-    ::ll::UntypedStorage<8, 8>   mUnke1d394;
-    ::ll::UntypedStorage<8, 64>  mUnka9d3a6;
-    ::ll::UntypedStorage<8, 8>   mUnk6262f1;
+    ::ll::UntypedStorage<8, 8>   mUnk28c8f4;
+    ::ll::UntypedStorage<8, 64>  mUnkdb6d5a;
+    ::ll::UntypedStorage<8, 8>   mUnk93958d;
     ::ll::UntypedStorage<1, 1>   mUnk2cff8a;
-    ::ll::UntypedStorage<8, 616> mUnk41ed68;
+    ::ll::UntypedStorage<8, 616> mUnk644f4c;
     // NOLINTEND
-
-public:
-    // prevent constructor by default
-    ServerMetricsImpl& operator=(ServerMetricsImpl const&);
-    ServerMetricsImpl(ServerMetricsImpl const&);
-    ServerMetricsImpl();
 
 public:
     // virtual functions
     // NOLINTBEGIN
-    virtual ~ServerMetricsImpl() /*override*/ = default;
+    virtual ~ServerMetricsImpl() /*override*/;
 
     virtual void sendPeriodicMetrics(::ServerInstance& serverInstance) /*override*/;
 
     virtual void sendServerTickTime(::std::chrono::nanoseconds const& timepoint) /*override*/;
 
     virtual void sendChunkLoadTelemetryData() /*override*/;
+    // NOLINTEND
+
+public:
+    // special member functions without symbols
+    // NOLINTBEGIN
+    explicit ServerMetricsImpl(::ServerCommunicationInterface*);
+    // NOLINTEND
+
+public:
+    // prevent constructor by default
+    // NOLINTBEGIN
+    ServerMetricsImpl& operator=(ServerMetricsImpl const&);
+    ServerMetricsImpl();
+    ServerMetricsImpl(ServerMetricsImpl const&);
     // NOLINTEND
 
 public:

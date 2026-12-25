@@ -10,7 +10,23 @@ struct BlockActorDataPacketPayload {
 public:
     // member variables
     // NOLINTBEGIN
-    ::ll::TypedStorage<4, 12, ::BlockPos>    mPos;
-    ::ll::TypedStorage<8, 24, ::CompoundTag> mData;
+    ::BlockPos    mPos;
+    ::CompoundTag mData;
+    // NOLINTEND
+
+public:
+    // special member functions without symbols
+    // NOLINTBEGIN
+    BlockActorDataPacketPayload() = default;
+
+    BlockActorDataPacketPayload(::BlockPos const&, ::CompoundTag);
+
+    BlockActorDataPacketPayload(::BlockActorDataPacketPayload const&) = default;
+
+    BlockActorDataPacketPayload(::BlockActorDataPacketPayload&&) = default;
+
+    ::BlockActorDataPacketPayload& operator=(::BlockActorDataPacketPayload const&) = default;
+
+    ::BlockActorDataPacketPayload& operator=(::BlockActorDataPacketPayload&&) = default;
     // NOLINTEND
 };

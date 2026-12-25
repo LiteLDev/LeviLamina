@@ -4,7 +4,11 @@
 
 // auto generated inclusion list
 #include "mc/client/gui/controls/ImageInfo.h"
-#include "mc/deps/core/container/small_vector.h"
+
+// auto generated forward declare list
+// clang-format off
+namespace Bedrock { template <typename T0, uint T1> class small_vector; }
+// clang-format on
 
 struct NinesliceInfo {
 public:
@@ -14,15 +18,27 @@ public:
 public:
     // member variables
     // NOLINTBEGIN
-    ::ll::TypedStorage<4, 32, ::ImageInfo>                             mTopLeft;
-    ::ll::TypedStorage<4, 32, ::ImageInfo>                             mTopRight;
-    ::ll::TypedStorage<4, 32, ::ImageInfo>                             mBottomLeft;
-    ::ll::TypedStorage<4, 32, ::ImageInfo>                             mBottomRight;
-    ::ll::TypedStorage<4, 8, ::glm::vec2>                              mUVScale;
-    ::ll::TypedStorage<8, 48, ::Bedrock::small_vector<::ImageInfo, 1>> mLeft;
-    ::ll::TypedStorage<8, 48, ::Bedrock::small_vector<::ImageInfo, 1>> mTop;
-    ::ll::TypedStorage<8, 48, ::Bedrock::small_vector<::ImageInfo, 1>> mRight;
-    ::ll::TypedStorage<8, 48, ::Bedrock::small_vector<::ImageInfo, 1>> mBottom;
-    ::ll::TypedStorage<8, 48, ::Bedrock::small_vector<::ImageInfo, 1>> mMiddle;
+    ::ImageInfo                 mTopLeft;
+    ::ImageInfo                 mTopRight;
+    ::ImageInfo                 mBottomLeft;
+    ::ImageInfo                 mBottomRight;
+    ::glm::vec2                 mUVScale;
+    ::ll::UntypedStorage<8, 48> mLeft;
+    ::ll::UntypedStorage<8, 48> mTop;
+    ::ll::UntypedStorage<8, 48> mRight;
+    ::ll::UntypedStorage<8, 48> mBottom;
+    ::ll::UntypedStorage<8, 48> mMiddle;
+    // NOLINTEND
+
+public:
+    // member functions
+    // NOLINTBEGIN
+    MCNAPI ~NinesliceInfo();
+    // NOLINTEND
+
+public:
+    // destructor thunk
+    // NOLINTBEGIN
+    MCNAPI void $destructor();
     // NOLINTEND
 };

@@ -4,14 +4,18 @@
 
 // auto generated inclusion list
 #include "mc/deps/core/string/HashedString.h"
-#include "mc/deps/script_core/lifetime_registry/scripting/StrongTypedObjectHandle.h"
 #include "mc/scripting/modules/minecraft/sound/ScriptSoundDefinitionDurationInfo.h"
 #include "mc/scripting/modules/minecraft/sound/ScriptSoundDefinitionMusicInfo.h"
 
 // auto generated forward declare list
 // clang-format off
+#if !defined(LL_PLAT_A)
 namespace Scripting { class WeakLifetimeScope; }
+#endif
 namespace Scripting { struct ClassBinding; }
+#if !defined(LL_PLAT_A)
+namespace Scripting { template <typename T0> class StrongTypedObjectHandle; }
+#endif
 namespace ServerSoundRuntime { struct Definition; }
 // clang-format on
 
@@ -29,42 +33,69 @@ public:
     public:
         // member variables
         // NOLINTBEGIN
-        ::ll::TypedStorage<8, 48, ::HashedString> mId;
+        ::HashedString mId;
         // NOLINTEND
 
     public:
         // member functions
         // NOLINTBEGIN
+#if !defined(LL_PLAT_A)
         MCNAPI ~Key();
+#endif
         // NOLINTEND
 
     public:
         // destructor thunk
         // NOLINTBEGIN
-        MCNAPI void $dtor();
+#if !defined(LL_PLAT_A)
+        MCNAPI void $destructor();
+#endif
         // NOLINTEND
     };
 
 public:
     // member variables
     // NOLINTBEGIN
-    ::ll::TypedStorage<8, 32, ::std::string>                                                              mSoundEventId;
-    ::ll::TypedStorage<4, 8, ::std::optional<::ScriptModuleMinecraft::ScriptSoundDefinitionDurationInfo>> mDurationInfo;
-    ::ll::TypedStorage<8, 152, ::std::optional<::ScriptModuleMinecraft::ScriptSoundDefinitionMusicInfo>>  mMusicInfo;
-    ::ll::TypedStorage<8, 72, ::std::optional<::std::unordered_map<::std::string, ::std::vector<::std::string>>>> mTags;
+    ::std::string                                                                      mSoundEventId;
+    ::std::optional<::ScriptModuleMinecraft::ScriptSoundDefinitionDurationInfo>        mDurationInfo;
+    ::std::optional<::ScriptModuleMinecraft::ScriptSoundDefinitionMusicInfo>           mMusicInfo;
+    ::std::optional<::std::unordered_map<::std::string, ::std::vector<::std::string>>> mTags;
     // NOLINTEND
-
-public:
-    // prevent constructor by default
-    ScriptSoundDefinition& operator=(ScriptSoundDefinition const&);
-    ScriptSoundDefinition();
 
 public:
     // member functions
     // NOLINTBEGIN
     MCNAPI ScriptSoundDefinition(::ScriptModuleMinecraft::ScriptSoundDefinition const&);
 
+#if !defined(LL_PLAT_A)
+    MCNAPI ScriptSoundDefinition(::ScriptModuleMinecraft::ScriptSoundDefinition&&);
+
     MCNAPI ~ScriptSoundDefinition();
+#endif
+
+#if defined(LL_PLAT_A)
+    MCNAPI ::ScriptModuleMinecraft::ScriptSoundDefinition&
+    operator=(::ScriptModuleMinecraft::ScriptSoundDefinition const&);
+#endif
+    // NOLINTEND
+
+public:
+    // special member functions without symbols
+    // NOLINTBEGIN
+    explicit ScriptSoundDefinition(::ServerSoundRuntime::Definition const&);
+    // NOLINTEND
+
+public:
+    // prevent constructor by default
+    // NOLINTBEGIN
+#if !defined(LL_PLAT_A)
+    ScriptSoundDefinition& operator=(ScriptSoundDefinition const&);
+    ScriptSoundDefinition();
+#endif
+
+#if defined(LL_PLAT_A)
+    ScriptSoundDefinition();
+#endif
     // NOLINTEND
 
 public:
@@ -72,20 +103,28 @@ public:
     // NOLINTBEGIN
     MCNAPI static ::Scripting::ClassBinding bind();
 
+#if !defined(LL_PLAT_A)
     MCNAPI static ::Scripting::StrongTypedObjectHandle<::ScriptModuleMinecraft::ScriptSoundDefinition>
     getOrCreateHandle(::Scripting::WeakLifetimeScope const& scope, ::ServerSoundRuntime::Definition const& definition);
+#endif
     // NOLINTEND
 
 public:
     // constructor thunks
     // NOLINTBEGIN
-    MCNAPI void* $ctor(::ScriptModuleMinecraft::ScriptSoundDefinition const&);
+    MCNAPI void* $constructor(::ScriptModuleMinecraft::ScriptSoundDefinition const&);
+
+#if !defined(LL_PLAT_A)
+    MCNAPI void* $constructor(::ScriptModuleMinecraft::ScriptSoundDefinition&&);
+#endif
     // NOLINTEND
 
 public:
     // destructor thunk
     // NOLINTBEGIN
-    MCNAPI void $dtor();
+#if !defined(LL_PLAT_A)
+    MCNAPI void $destructor();
+#endif
     // NOLINTEND
 };
 

@@ -6,6 +6,14 @@ struct SetTimePacketPayload {
 public:
     // member variables
     // NOLINTBEGIN
-    ::ll::TypedStorage<4, 4, int> mTime;
+    int mTime;
+    // NOLINTEND
+
+public:
+    // special member functions without symbols
+    // NOLINTBEGIN
+    SetTimePacketPayload() = default;
+
+    explicit SetTimePacketPayload(int);
     // NOLINTEND
 };

@@ -3,12 +3,12 @@
 #include "mc/_HeaderOutputPredefine.h"
 
 // auto generated inclusion list
-#include "mc/external/webrtc/ArrayView.h"
-#include "mc/external/webrtc/FunctionView.h"
 #include "mc/external/webrtc/Psfb.h"
 
 // auto generated forward declare list
 // clang-format off
+namespace webrtc { template <typename T0, ::std::ptrdiff_t T1> class ArrayView; }
+namespace webrtc { template <typename T0> class FunctionView; }
 namespace webrtc::rtcp { class CommonHeader; }
 // clang-format on
 
@@ -26,27 +26,30 @@ public:
     public:
         // member variables
         // NOLINTBEGIN
-        ::ll::UntypedStorage<4, 4> mUnk4013c3;
-        ::ll::UntypedStorage<1, 1> mUnka5f37f;
+        ::ll::UntypedStorage<4, 4> mUnk8b95fa;
+        ::ll::UntypedStorage<1, 1> mUnk878307;
+        // NOLINTEND
+
+    public:
+        // special member functions without symbols
+        // NOLINTBEGIN
+        Request() = default;
+
+        Request(uint, uchar);
         // NOLINTEND
 
     public:
         // prevent constructor by default
+        // NOLINTBEGIN
         Request& operator=(Request const&);
-        Request(Request const&);
-        Request();
+        // NOLINTEND
     };
 
 public:
     // member variables
     // NOLINTBEGIN
-    ::ll::UntypedStorage<8, 24> mUnke6f1b9;
+    ::ll::UntypedStorage<8, 24> mUnk14ced3;
     // NOLINTEND
-
-public:
-    // prevent constructor by default
-    Fir& operator=(Fir const&);
-    Fir(Fir const&);
 
 public:
     // virtual functions
@@ -68,19 +71,41 @@ public:
     // NOLINTBEGIN
     MCNAPI Fir();
 
+#if defined(LL_PLAT_A)
+    MCNAPI Fir(::webrtc::rtcp::Fir const& fir);
+#endif
+
     MCNAPI bool Parse(::webrtc::rtcp::CommonHeader const& packet);
+    // NOLINTEND
+
+public:
+    // special member functions without symbols
+    // NOLINTBEGIN
+#if !defined(LL_PLAT_A)
+    Fir(::webrtc::rtcp::Fir const& fir) = default;
+#endif
+    // NOLINTEND
+
+public:
+    // prevent constructor by default
+    // NOLINTBEGIN
+    Fir& operator=(Fir const&);
     // NOLINTEND
 
 public:
     // constructor thunks
     // NOLINTBEGIN
-    MCNAPI void* $ctor();
+    MCNAPI void* $constructor();
+
+#if defined(LL_PLAT_A)
+    MCNAPI void* $constructor(::webrtc::rtcp::Fir const& fir);
+#endif
     // NOLINTEND
 
 public:
     // destructor thunk
     // NOLINTBEGIN
-    MCNAPI void $dtor();
+    MCNAPI void $destructor();
     // NOLINTEND
 
 public:
@@ -94,8 +119,6 @@ public:
         uint64                                                         max_length,
         ::webrtc::FunctionView<void(::webrtc::ArrayView<uchar const>)> callback
     ) const;
-
-
     // NOLINTEND
 
 public:

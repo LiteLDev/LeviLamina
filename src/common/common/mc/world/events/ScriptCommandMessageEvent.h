@@ -15,23 +15,18 @@ struct ScriptCommandMessageEvent {
 public:
     // member variables
     // NOLINTBEGIN
-    ::ll::TypedStorage<8, 32, ::std::string>                    mMessageId;
-    ::ll::TypedStorage<8, 32, ::std::string>                    mMessageValue;
-    ::ll::TypedStorage<8, 8, ::Level const&>                    mLevel;
-    ::ll::TypedStorage<8, 16, ::std::optional<::ActorUniqueID>> mSourceActor;
-    ::ll::TypedStorage<8, 32, ::std::optional<::BlockObject>>   mBlockObject;
-    ::ll::TypedStorage<8, 16, ::std::optional<::ActorUniqueID>> mInitiator;
+    ::std::string                    mMessageId;
+    ::std::string                    mMessageValue;
+    ::Level const&                   mLevel;
+    ::std::optional<::ActorUniqueID> mSourceActor;
+    ::std::optional<::BlockObject>   mBlockObject;
+    ::std::optional<::ActorUniqueID> mInitiator;
     // NOLINTEND
-
-public:
-    // prevent constructor by default
-    ScriptCommandMessageEvent& operator=(ScriptCommandMessageEvent const&);
-    ScriptCommandMessageEvent(ScriptCommandMessageEvent const&);
-    ScriptCommandMessageEvent();
 
 public:
     // member functions
     // NOLINTBEGIN
+#if !defined(LL_PLAT_A)
     MCNAPI ScriptCommandMessageEvent(
         ::std::string const&             messageId,
         ::std::string const&             messageValue,
@@ -41,13 +36,17 @@ public:
         ::std::optional<::ActorUniqueID> initiatorId
     );
 
+    MCNAPI ScriptCommandMessageEvent(::ScriptCommandMessageEvent const&);
+#endif
+
     MCNAPI ~ScriptCommandMessageEvent();
     // NOLINTEND
 
 public:
-    // constructor thunks
+    // special member functions without symbols
     // NOLINTBEGIN
-    MCNAPI void* $ctor(
+#if defined(LL_PLAT_A)
+    ScriptCommandMessageEvent(
         ::std::string const&             messageId,
         ::std::string const&             messageValue,
         ::Level const&                   level,
@@ -55,11 +54,44 @@ public:
         ::std::optional<::BlockObject>   blockObject,
         ::std::optional<::ActorUniqueID> initiatorId
     );
+#endif
+    // NOLINTEND
+
+public:
+    // prevent constructor by default
+    // NOLINTBEGIN
+#if !defined(LL_PLAT_A)
+    ScriptCommandMessageEvent& operator=(ScriptCommandMessageEvent const&);
+    ScriptCommandMessageEvent();
+#endif
+
+#if defined(LL_PLAT_A)
+    ScriptCommandMessageEvent& operator=(ScriptCommandMessageEvent const&);
+    ScriptCommandMessageEvent();
+    ScriptCommandMessageEvent(ScriptCommandMessageEvent const&);
+#endif
+    // NOLINTEND
+
+public:
+    // constructor thunks
+    // NOLINTBEGIN
+#if !defined(LL_PLAT_A)
+    MCNAPI void* $constructor(
+        ::std::string const&             messageId,
+        ::std::string const&             messageValue,
+        ::Level const&                   level,
+        ::std::optional<::ActorUniqueID> sourceActor,
+        ::std::optional<::BlockObject>   blockObject,
+        ::std::optional<::ActorUniqueID> initiatorId
+    );
+
+    MCNAPI void* $constructor(::ScriptCommandMessageEvent const&);
+#endif
     // NOLINTEND
 
 public:
     // destructor thunk
     // NOLINTBEGIN
-    MCNAPI void $dtor();
+    MCNAPI void $destructor();
     // NOLINTEND
 };

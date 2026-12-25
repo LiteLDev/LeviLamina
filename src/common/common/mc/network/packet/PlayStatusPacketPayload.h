@@ -9,6 +9,6 @@ struct PlayStatusPacketPayload {
 public:
     // member variables
     // NOLINTBEGIN
-    ::ll::TypedStorage<4, 4, ::PlayStatus> mStatus;
+    ::PlayStatus mStatus;
     // NOLINTEND
 };

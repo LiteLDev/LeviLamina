@@ -42,24 +42,20 @@ public:
 public:
     // member variables
     // NOLINTBEGIN
-    ::ll::TypedStorage<8, 24, ::std::optional<::ExpiringTick>> mBrushReset;
-    ::ll::TypedStorage<8, 24, ::std::optional<::ExpiringTick>> mBrushCooldown;
-    ::ll::TypedStorage<8, 24, ::WeakEntityRef>                 mDisplayEntity;
-    ::ll::TypedStorage<8, 24, ::std::vector<::ItemStack>>      mItems;
-    ::ll::TypedStorage<8, 48, ::HashedString>                  mBlockId;
-    ::ll::TypedStorage<4, 4, uint>                             mBrushCount;
-    ::ll::TypedStorage<1, 1, uchar>                            mBrushDirection;
-    ::ll::TypedStorage<1, 1, bool>                             mLootTableUnpacked;
+    ::std::optional<::ExpiringTick> mBrushReset;
+    ::std::optional<::ExpiringTick> mBrushCooldown;
+    ::WeakEntityRef                 mDisplayEntity;
+    ::std::vector<::ItemStack>      mItems;
+    ::HashedString                  mBlockId;
+    uint                            mBrushCount;
+    uchar                           mBrushDirection;
+    bool                            mLootTableUnpacked;
     // NOLINTEND
-
-public:
-    // prevent constructor by default
-    BrushableBlockActor();
 
 public:
     // virtual functions
     // NOLINTBEGIN
-    virtual ~BrushableBlockActor() /*override*/ = default;
+    virtual ~BrushableBlockActor() /*override*/;
 
     virtual void serverInitItemStackIds(
         int                                            containerSlot,
@@ -100,9 +96,19 @@ public:
 
     MCNAPI void _removeDisplayEntity(::BlockSource& region);
 
+#if !defined(LL_PLAT_A)
     MCNAPI ::BrushableBlockActor::BrushingState brush(::BlockSource& region, ::BlockPos const& pos, uchar face);
+#endif
 
-#ifdef LL_PLAT_C
+#if defined(LL_PLAT_A)
+    MCNAPI ::BrushableBlockActor::BrushingState brush(::BlockSource& region, ::BlockPos const& pos, uchar const face);
+
+    MCNAPI int getBrushCount() const;
+
+    MCNAPI uchar getBrushDirection() const;
+#endif
+
+#if !defined(LL_PLAT_S)
     MCNAPI ::Actor* tryGetOrCreateDisplayEntity(::BlockSource& region);
 #endif
 
@@ -110,15 +116,38 @@ public:
     // NOLINTEND
 
 public:
+    // prevent constructor by default
+    // NOLINTBEGIN
+    BrushableBlockActor();
+    // NOLINTEND
+
+public:
     // static functions
     // NOLINTBEGIN
+#if !defined(LL_PLAT_A)
     MCNAPI static ::std::string getLootTableFromVariant(::BrushableBlockActor::Placement state);
+#endif
+
+#if defined(LL_PLAT_A)
+    MCNAPI static ::std::string getLootTableFromVariant(::BrushableBlockActor::Placement const state);
+
+    MCNAPI static ::BrushableBlockActor* tryGet(::BlockSource& region, ::BlockPos const& pos);
+#endif
     // NOLINTEND
 
 public:
     // constructor thunks
     // NOLINTBEGIN
-    MCNAPI void* $ctor(::HashedString const& name, ::BlockPos const& pos, ::BrushableBlockActor::Placement placement);
+    MCNAPI void*
+    $constructor(::HashedString const& name, ::BlockPos const& pos, ::BrushableBlockActor::Placement placement);
+    // NOLINTEND
+
+public:
+    // destructor thunk
+    // NOLINTBEGIN
+#if defined(LL_PLAT_A)
+    MCNAPI void $destructor();
+#endif
     // NOLINTEND
 
 public:
@@ -151,7 +180,21 @@ public:
     MCNAPI ::std::unique_ptr<::BlockActorDataPacket> $_getUpdatePacket(::BlockSource&);
 
     MCNAPI void $_onUpdatePacket(::CompoundTag const& data, ::BlockSource& region);
+    // NOLINTEND
 
+public:
+    // vftables
+    // NOLINTBEGIN
+#if defined(LL_PLAT_A)
+    MCNAPI static void** $vftable();
 
+    MCNAPI static void** $vftableForContainer();
+
+    MCNAPI static void** $vftableForIVanillaMainBlockActorComponent();
+
+    MCNAPI static void** $vftableForIVanillaRenderBlockActorComponent();
+
+    MCNAPI static void** $vftableForIVanillaTickBlockActorComponent();
+#endif
     // NOLINTEND
 };

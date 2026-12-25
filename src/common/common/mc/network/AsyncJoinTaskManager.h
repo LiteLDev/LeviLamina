@@ -5,7 +5,6 @@
 // auto generated inclusion list
 #include "mc/common/SubClientId.h"
 #include "mc/deps/core/threading/Async.h"
-#include "mc/deps/core/threading/SharedAsync.h"
 #include "mc/deps/core/utility/EnableNonOwnerReferences.h"
 #include "mc/network/AsyncJoinAllow.h"
 #include "mc/network/AsyncJoinDeny.h"
@@ -17,6 +16,7 @@
 class AsyncVerdictPromise;
 class NetworkIdentifier;
 class TaskGroup;
+namespace Bedrock::Threading { template <typename T0> class SharedAsync; }
 struct PlayerAuthenticationInfo;
 // clang-format on
 
@@ -32,50 +32,55 @@ public:
     public:
         // member variables
         // NOLINTBEGIN
-        ::ll::TypedStorage<
-            8,
-            16,
-            ::Bedrock::Threading::Async<::std::vector<::Bedrock::Threading::SharedAsync<
-                ::std::variant<::std::monostate, ::AsyncJoinAllow, ::AsyncJoinDeny>>>>>
-                                                     pendingVerdict;
-        ::ll::TypedStorage<1, 1, bool>               disconnected;
-        ::ll::TypedStorage<8, 8, ::SourceClientHash> sourceClientHash;
+        ::Bedrock::Threading::Async<::std::vector<
+            ::Bedrock::Threading::SharedAsync<::std::variant<::std::monostate, ::AsyncJoinAllow, ::AsyncJoinDeny>>>>
+                           pendingVerdict;
+        bool               disconnected;
+        ::SourceClientHash sourceClientHash;
+        // NOLINTEND
+
+    public:
+        // member functions
+        // NOLINTBEGIN
+#if !defined(LL_PLAT_A)
+        MCNAPI ~PendingVerdictEntry();
+#endif
+        // NOLINTEND
+
+    public:
+        // destructor thunk
+        // NOLINTBEGIN
+#if !defined(LL_PLAT_A)
+        MCNAPI void $destructor();
+#endif
         // NOLINTEND
     };
 
 public:
     // member variables
     // NOLINTBEGIN
-    ::ll::TypedStorage<
-        8,
-        16,
-        ::std::map<
-            uint64,
-            ::brstd::move_only_function<void(
-                ::NetworkIdentifier const&,
-                ::PlayerAuthenticationInfo const&,
-                ::SubClientId,
-                ::std::shared_ptr<::AsyncVerdictPromise>
-            )>>>
-                                                  mAsyncJoinCallbacks;
-    ::ll::TypedStorage<8, 8, uint64>              mNextAsyncJoinCallbackId;
-    ::ll::TypedStorage<8, 8, ::std::shared_mutex> mAsyncJoinCallbacksMutex;
-    ::ll::TypedStorage<8, 64, ::std::unordered_map<uint64, ::AsyncJoinTaskManager::PendingVerdictEntry>>
-                                                                                     mPendingVerdicts;
-    ::ll::TypedStorage<8, 8, uint64>                                                 mNextVerdictID;
-    ::ll::TypedStorage<8, 8, ::gsl::not_null<::std::unique_ptr<::TaskGroup>>>        mAsyncJoinTaskGroup;
-    ::ll::TypedStorage<8, 8, ::std::chrono::nanoseconds>                             mVerdictTimeout;
-    ::ll::TypedStorage<8, 56, ::nonstd::expected<::AsyncJoinAllow, ::AsyncJoinDeny>> mDefaultVerdict;
+    ::std::map<
+        uint64,
+        ::brstd::move_only_function<void(
+            ::NetworkIdentifier const&,
+            ::PlayerAuthenticationInfo const&,
+            ::SubClientId,
+            ::std::shared_ptr<::AsyncVerdictPromise>
+        )>>
+           mAsyncJoinCallbacks;
+    uint64 mNextAsyncJoinCallbackId;
+    LL_PLATVAL_CA(::std::shared_mutex, ::std::shared_timed_mutex) mAsyncJoinCallbacksMutex;
+    ::std::unordered_map<uint64, ::AsyncJoinTaskManager::PendingVerdictEntry> mPendingVerdicts;
+    uint64                                                                    mNextVerdictID;
+    ::gsl::not_null<::std::unique_ptr<::TaskGroup>>                           mAsyncJoinTaskGroup;
+    ::std::chrono::nanoseconds                                                mVerdictTimeout;
+    ::nonstd::expected<::AsyncJoinAllow, ::AsyncJoinDeny>                     mDefaultVerdict;
     // NOLINTEND
-
-public:
-    // prevent constructor by default
-    AsyncJoinTaskManager();
 
 public:
     // virtual functions
     // NOLINTBEGIN
-    virtual ~AsyncJoinTaskManager() /*override*/ = default;
+    virtual ~AsyncJoinTaskManager() /*override*/;
     // NOLINTEND
 
 public:
@@ -100,14 +105,40 @@ public:
             ::std::shared_ptr<::AsyncVerdictPromise>
         )> callback
     );
+
+#if defined(LL_PLAT_A)
+    MCNAPI void removeExistingPendingVerdictIfPresent(::SourceClientHash sourceClientHash);
+#endif
+    // NOLINTEND
+
+public:
+    // prevent constructor by default
+    // NOLINTBEGIN
+    AsyncJoinTaskManager();
     // NOLINTEND
 
 public:
     // constructor thunks
     // NOLINTBEGIN
-    MCNAPI void* $ctor(
+    MCNAPI void* $constructor(
         ::std::unique_ptr<::TaskGroup>                        taskGroup,
         ::nonstd::expected<::AsyncJoinAllow, ::AsyncJoinDeny> defaultJoinVerdict
     );
+    // NOLINTEND
+
+public:
+    // destructor thunk
+    // NOLINTBEGIN
+#if defined(LL_PLAT_A)
+    MCNAPI void $destructor();
+#endif
+    // NOLINTEND
+
+public:
+    // vftables
+    // NOLINTBEGIN
+#if defined(LL_PLAT_A)
+    MCNAPI static void** $vftable();
+#endif
     // NOLINTEND
 };

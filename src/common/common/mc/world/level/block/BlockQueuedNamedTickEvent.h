@@ -25,24 +25,78 @@ public:
 public:
     // member variables
     // NOLINTBEGIN
-    ::ll::TypedStorage<2, 4, ::ChunkBlockPos>                               mChunkBlockPos;
-    ::ll::TypedStorage<4, 4, uint>                                          mNamespaceHash;
-    ::ll::TypedStorage<8, 8, ::BlockType const&>                            mBlockType;
-    ::ll::TypedStorage<1, 32, ::std::array<char, 32>>                       mEventName;
-    ::ll::TypedStorage<8, 8, ::Tick>                                        mCreationTime;
-    ::ll::TypedStorage<8, 8, ::Tick>                                        mTriggerTime;
-    ::ll::TypedStorage<4, 4, ::BlockQueuedNamedTickEvent::ValidationResult> mValidationResult;
+    ::ChunkBlockPos                               mChunkBlockPos;
+    uint                                          mNamespaceHash;
+    ::BlockType const&                            mBlockType;
+    ::std::array<char, 32>                        mEventName;
+    ::Tick                                        mCreationTime;
+    ::Tick                                        mTriggerTime;
+    ::BlockQueuedNamedTickEvent::ValidationResult mValidationResult;
     // NOLINTEND
-
-public:
-    // prevent constructor by default
-    BlockQueuedNamedTickEvent& operator=(BlockQueuedNamedTickEvent const&);
-    BlockQueuedNamedTickEvent(BlockQueuedNamedTickEvent const&);
-    BlockQueuedNamedTickEvent();
 
 public:
     // member functions
     // NOLINTBEGIN
+#if defined(LL_PLAT_A)
+    MCNAPI BlockQueuedNamedTickEvent(
+        ::ChunkBlockPos      chunkBlockPos,
+        ::BlockType const&   blockType,
+        uint                 namespaceHash,
+        ::std::string const& eventName,
+        ::Tick               creationTime,
+        ::Tick               triggerTime
+    );
+
+    MCNAPI ::BlockType const& getBlockType() const;
+
+    MCNAPI ::Tick getCreationTime() const;
+
+    MCNAPI ::std::string_view getEventName() const;
+
+    MCNAPI uint getNamespaceHash() const;
+
+    MCNAPI ::Tick getTriggerTime() const;
+
+    MCNAPI ::BlockQueuedNamedTickEvent::ValidationResult getValidationResult() const;
+#endif
+
     MCNAPI ::CompoundTag serialize() const;
+    // NOLINTEND
+
+public:
+    // special member functions without symbols
+    // NOLINTBEGIN
+#if !defined(LL_PLAT_A)
+    BlockQueuedNamedTickEvent(
+        ::ChunkBlockPos      chunkBlockPos,
+        ::BlockType const&   blockType,
+        uint                 namespaceHash,
+        ::std::string const& eventName,
+        ::Tick               creationTime,
+        ::Tick               triggerTime
+    );
+#endif
+    // NOLINTEND
+
+public:
+    // prevent constructor by default
+    // NOLINTBEGIN
+    BlockQueuedNamedTickEvent& operator=(BlockQueuedNamedTickEvent const&);
+    BlockQueuedNamedTickEvent();
+    // NOLINTEND
+
+public:
+    // constructor thunks
+    // NOLINTBEGIN
+#if defined(LL_PLAT_A)
+    MCNAPI void* $constructor(
+        ::ChunkBlockPos      chunkBlockPos,
+        ::BlockType const&   blockType,
+        uint                 namespaceHash,
+        ::std::string const& eventName,
+        ::Tick               creationTime,
+        ::Tick               triggerTime
+    );
+#endif
     // NOLINTEND
 };

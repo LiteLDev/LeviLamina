@@ -8,7 +8,7 @@ struct PaperDollSetBodyRotationPayload {
 public:
     // member variables
     // NOLINTBEGIN
-    ::ll::TypedStorage<4, 4, float> mRotationDegrees;
+    float mRotationDegrees;
     // NOLINTEND
 };
 

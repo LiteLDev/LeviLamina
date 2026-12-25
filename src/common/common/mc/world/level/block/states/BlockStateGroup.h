@@ -9,37 +9,44 @@
 // clang-format off
 class BlockState;
 class BlockStateMeta;
+#if defined(LL_PLAT_A)
+class BlockType;
+#endif
 class CustomBlockStateVariant;
-struct BlockStateDefinition;
 namespace Json { class Value; }
+struct BlockStateDefinition;
 // clang-format on
 
 class BlockStateGroup {
 public:
     // member variables
     // NOLINTBEGIN
-    ::ll::TypedStorage<8, 24, ::std::vector<::std::unique_ptr<::CustomBlockStateVariant>>> mRegisteredBlockStates;
-    ::ll::TypedStorage<8, 128, ::BidirectionalUnorderedMap<uint64, ::std::string>>         mHashNames;
-    ::ll::TypedStorage<8, 128, ::BidirectionalUnorderedMap<int, uint64>>                   mIdNames;
-    ::ll::TypedStorage<8, 16, ::std::map<int, ::std::unique_ptr<::BlockStateMeta>>>        mBlockStates;
-    ::ll::TypedStorage<8, 16, ::std::map<int, ::std::unique_ptr<::BlockStateMeta>>>        mJsonBlockStates;
-    ::ll::TypedStorage<8, 8, uint64>                                                       lastStateID;
+    ::std::vector<::std::unique_ptr<::CustomBlockStateVariant>> mRegisteredBlockStates;
+    ::BidirectionalUnorderedMap<uint64, ::std::string>          mHashNames;
+    ::BidirectionalUnorderedMap<int, uint64>                    mIdNames;
+    ::std::map<int, ::std::unique_ptr<::BlockStateMeta>>        mBlockStates;
+    ::std::map<int, ::std::unique_ptr<::BlockStateMeta>>        mJsonBlockStates;
+    uint64                                                      lastStateID;
     // NOLINTEND
 
 public:
     // member functions
     // NOLINTBEGIN
-    MCAPI BlockStateGroup();
+    LL_PLATVAL_CA(MCAPI, MCNAPI) BlockStateGroup();
+
+    LL_PLATVAL_CA(MCAPI, MCNAPI) ~BlockStateGroup();
 
     MCNAPI ::BlockStateMeta const* getBlockStateFromHash(uint64 const& h) const;
 
     MCNAPI ::BlockStateMeta const* getBlockStateFromName(::std::string const& name) const;
 
-    MCAPI void registerBlockStateDefinition(::BlockStateDefinition const& def);
+    LL_PLATVAL_CA(MCAPI, MCNAPI) void registerBlockStateDefinition(::BlockStateDefinition const& def);
 
-    MCAPI void registerExistingBlockState(::BlockState const& state);
+    LL_PLATVAL_CA(MCAPI, MCNAPI) void registerExistingBlockState(::BlockState const& state);
 
-    MCAPI ~BlockStateGroup();
+#if defined(LL_PLAT_A)
+    MCNAPI void registerToBlock(::BlockType& block);
+#endif
     // NOLINTEND
 
 public:
@@ -52,12 +59,12 @@ public:
 public:
     // constructor thunks
     // NOLINTBEGIN
-    MCAPI void* $ctor();
+    LL_PLATVAL_CA(MCAPI, MCNAPI) void* $constructor();
     // NOLINTEND
 
 public:
     // destructor thunk
     // NOLINTBEGIN
-    MCAPI void $dtor();
+    LL_PLATVAL_CA(MCAPI, MCNAPI) void $destructor();
     // NOLINTEND
 };

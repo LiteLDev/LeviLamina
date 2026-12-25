@@ -12,36 +12,58 @@ struct NapGoalDefinition : public ::SharedTypes::BaseGoalDefinition {
 public:
     // member variables
     // NOLINTBEGIN
-    ::ll::TypedStorage<4, 4, float>                                      mCooldownMin;
-    ::ll::TypedStorage<4, 4, float>                                      mCooldownMax;
-    ::ll::TypedStorage<4, 4, float>                                      mMobDetectDist;
-    ::ll::TypedStorage<4, 4, float>                                      mMobDetectHeight;
-    ::ll::TypedStorage<8, 232, ::SharedTypes::v1_21_20::FilterGroupData> mCanNapFilters;
-    ::ll::TypedStorage<8, 232, ::SharedTypes::v1_21_20::FilterGroupData> mWakeMobExceptions;
+    float                                    mCooldownMin;
+    float                                    mCooldownMax;
+    float                                    mMobDetectDist;
+    float                                    mMobDetectHeight;
+    ::SharedTypes::v1_21_20::FilterGroupData mCanNapFilters;
+    ::SharedTypes::v1_21_20::FilterGroupData mWakeMobExceptions;
     // NOLINTEND
-
-public:
-    // prevent constructor by default
-    NapGoalDefinition& operator=(NapGoalDefinition const&);
-    NapGoalDefinition(NapGoalDefinition const&);
-    NapGoalDefinition();
 
 public:
     // member functions
     // NOLINTBEGIN
+#if !defined(LL_PLAT_A)
     MCNAPI NapGoalDefinition(::SharedTypes::v1_26_40::NapGoalDefinition&&);
+#endif
+
+#if defined(LL_PLAT_A)
+    MCNAPI ~NapGoalDefinition();
+
+    MCNAPI ::SharedTypes::v1_26_40::NapGoalDefinition& operator=(::SharedTypes::v1_26_40::NapGoalDefinition&&);
+#endif
+    // NOLINTEND
+
+public:
+    // prevent constructor by default
+    // NOLINTBEGIN
+    NapGoalDefinition& operator=(NapGoalDefinition const&);
+    NapGoalDefinition();
+    NapGoalDefinition(NapGoalDefinition const&);
     // NOLINTEND
 
 public:
     // static variables
     // NOLINTBEGIN
-    MCNAPI static ::std::string_view const& NAME();
+#if !defined(LL_PLAT_A)
+    MCAPI static ::std::string_view const& NAME();
+#endif
     // NOLINTEND
 
 public:
     // constructor thunks
     // NOLINTBEGIN
-    MCNAPI void* $ctor(::SharedTypes::v1_26_40::NapGoalDefinition&&);
+#if !defined(LL_PLAT_A)
+    MCNAPI void* $constructor(::SharedTypes::v1_26_40::NapGoalDefinition&&);
+#endif
+    // NOLINTEND
+
+public:
+    // destructor thunk
+    // NOLINTBEGIN
+#if defined(LL_PLAT_A)
+    MCNAPI void $destructor();
+#endif
     // NOLINTEND
 };
 

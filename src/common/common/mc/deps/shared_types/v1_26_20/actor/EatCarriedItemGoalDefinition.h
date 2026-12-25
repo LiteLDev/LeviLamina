@@ -11,7 +11,7 @@ struct EatCarriedItemGoalDefinition : public ::SharedTypes::BaseGoalDefinition {
 public:
     // member variables
     // NOLINTBEGIN
-    ::ll::TypedStorage<4, 4, float> mDelayBeforeEating;
+    float mDelayBeforeEating;
     // NOLINTEND
 };
 

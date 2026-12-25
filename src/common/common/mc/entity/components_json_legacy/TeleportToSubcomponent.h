@@ -24,6 +24,8 @@ public:
     virtual void doOnHitEffect(::Actor& owner, ::ProjectileComponent& component) /*override*/;
 
     virtual char const* getName() const /*override*/;
+
+    virtual ~TeleportToSubcomponent() /*override*/ = default;
     // NOLINTEND
 
 public:
@@ -36,7 +38,13 @@ public:
     MCNAPI void $doOnHitEffect(::Actor& owner, ::ProjectileComponent& component);
 
     MCNAPI char const* $getName() const;
+    // NOLINTEND
 
-
+public:
+    // vftables
+    // NOLINTBEGIN
+#if defined(LL_PLAT_A)
+    MCNAPI static void** $vftable();
+#endif
     // NOLINTEND
 };

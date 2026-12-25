@@ -16,20 +16,32 @@ struct OnEquipmentChangedSlotEntryDescriptor {
 public:
     // member variables
     // NOLINTBEGIN
-    ::ll::TypedStorage<4, 4, ::SharedTypes::Legacy::EquipmentSlot> mSlot;
-    ::ll::TypedStorage<8, 32, ::std::string>                       mOnEquip;
-    ::ll::TypedStorage<8, 32, ::std::string>                       mOnUnequip;
+    ::SharedTypes::Legacy::EquipmentSlot mSlot;
+    ::std::string                        mOnEquip;
+    ::std::string                        mOnUnequip;
     // NOLINTEND
-
-public:
-    // prevent constructor by default
-    OnEquipmentChangedSlotEntryDescriptor& operator=(OnEquipmentChangedSlotEntryDescriptor const&);
-    OnEquipmentChangedSlotEntryDescriptor();
 
 public:
     // member functions
     // NOLINTBEGIN
+#if !defined(LL_PLAT_A)
     MCNAPI OnEquipmentChangedSlotEntryDescriptor(::SharedTypes::v1_26_20::OnEquipmentChangedSlotEntryDescriptor const&);
+
+    MCNAPI ::SharedTypes::v1_26_20::OnEquipmentChangedSlotEntryDescriptor&
+    operator=(::SharedTypes::v1_26_20::OnEquipmentChangedSlotEntryDescriptor&&);
+#endif
+
+#if defined(LL_PLAT_A)
+    MCNAPI bool operator==(::SharedTypes::v1_26_20::OnEquipmentChangedSlotEntryDescriptor const&) const;
+#endif
+    // NOLINTEND
+
+public:
+    // prevent constructor by default
+    // NOLINTBEGIN
+#if !defined(LL_PLAT_A)
+    OnEquipmentChangedSlotEntryDescriptor& operator=(OnEquipmentChangedSlotEntryDescriptor const&);
+#endif
     // NOLINTEND
 
 public:
@@ -41,7 +53,9 @@ public:
 public:
     // constructor thunks
     // NOLINTBEGIN
-    MCNAPI void* $ctor(::SharedTypes::v1_26_20::OnEquipmentChangedSlotEntryDescriptor const&);
+#if !defined(LL_PLAT_A)
+    MCNAPI void* $constructor(::SharedTypes::v1_26_20::OnEquipmentChangedSlotEntryDescriptor const&);
+#endif
     // NOLINTEND
 };
 

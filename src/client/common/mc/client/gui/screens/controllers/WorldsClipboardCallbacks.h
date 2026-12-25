@@ -14,37 +14,38 @@ struct WorldsClipboardCallbacks {
 public:
     // member variables
     // NOLINTBEGIN
-    ::ll::TypedStorage<8, 64, ::std::function<::std::string const&()>> mGetLevelId;
-    ::ll::TypedStorage<8, 64, ::std::function<::std::string const&()>> mGetLevelName;
-    ::ll::TypedStorage<8, 64, ::std::function<::std::string const&()>> mGetEduCloudFileName;
-    ::ll::TypedStorage<8, 64, ::std::function<bool(::std::shared_ptr<::Core::FileStorageArea>)>>
-                                                                                 mHasAvailableSpaceForLevel;
-    ::ll::TypedStorage<8, 64, ::std::function<bool()>>                           mIsEduCloudWorld;
-    ::ll::TypedStorage<8, 64, ::std::function<bool()>>                           mCanCopy;
-    ::ll::TypedStorage<8, 64, ::std::function<void()>>                           mPreCopyCallback;
-    ::ll::TypedStorage<8, 64, ::std::function<void()>>                           mCopySuccess;
-    ::ll::TypedStorage<8, 64, ::std::function<void(::FileArchiver::ExportType)>> mExportWorld;
-    ::ll::TypedStorage<8, 64, ::std::function<bool()>>                           mShouldShowDeleteWarning;
-    ::ll::TypedStorage<8, 64, ::std::function<void()>>                           mDeleteCallback;
+    ::std::function<::std::string const&()>                           mGetLevelId;
+    ::std::function<::std::string const&()>                           mGetLevelName;
+    ::std::function<::std::string const&()>                           mGetEduCloudFileName;
+    ::std::function<bool(::std::shared_ptr<::Core::FileStorageArea>)> mHasAvailableSpaceForLevel;
+    ::std::function<bool()>                                           mIsEduCloudWorld;
+    ::std::function<bool()>                                           mCanCopy;
+    ::std::function<void()>                                           mPreCopyCallback;
+    ::std::function<void()>                                           mCopySuccess;
+    ::std::function<void(::FileArchiver::ExportType)>                 mExportWorld;
+    ::std::function<bool()>                                           mShouldShowDeleteWarning;
+    ::std::function<void()>                                           mDeleteCallback;
     // NOLINTEND
-
-public:
-    // prevent constructor by default
-    WorldsClipboardCallbacks& operator=(WorldsClipboardCallbacks const&);
-    WorldsClipboardCallbacks(WorldsClipboardCallbacks const&);
-    WorldsClipboardCallbacks();
 
 public:
     // member functions
     // NOLINTBEGIN
-    MCNAPI ::WorldsClipboardCallbacks& operator=(::WorldsClipboardCallbacks&&);
-
     MCNAPI ~WorldsClipboardCallbacks();
+
+    MCNAPI ::WorldsClipboardCallbacks& operator=(::WorldsClipboardCallbacks&&);
+    // NOLINTEND
+
+public:
+    // prevent constructor by default
+    // NOLINTBEGIN
+    WorldsClipboardCallbacks& operator=(WorldsClipboardCallbacks const&);
+    WorldsClipboardCallbacks();
+    WorldsClipboardCallbacks(WorldsClipboardCallbacks const&);
     // NOLINTEND
 
 public:
     // destructor thunk
     // NOLINTBEGIN
-    MCNAPI void $dtor();
+    MCNAPI void $destructor();
     // NOLINTEND
 };

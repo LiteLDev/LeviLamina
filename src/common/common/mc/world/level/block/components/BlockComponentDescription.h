@@ -2,9 +2,6 @@
 
 #include "mc/_HeaderOutputPredefine.h"
 
-// auto generated inclusion list
-#include "mc/util/json_util/JsonSchemaObjectNode.h"
-
 // auto generated forward declare list
 // clang-format off
 class BlockComponentFactory;
@@ -12,9 +9,10 @@ class BlockComponentStorage;
 class BlockType;
 class CompoundTag;
 class SemVersion;
-struct BlockComponentGroupDescription;
 namespace JsonUtil { class EmptyClass; }
+namespace JsonUtil { template <typename T0, typename T1> class JsonSchemaObjectNode; }
 namespace cereal { struct ReflectionCtx; }
+struct BlockComponentGroupDescription;
 // clang-format on
 
 struct BlockComponentDescription {
@@ -29,27 +27,30 @@ public:
     public:
         // member variables
         // NOLINTBEGIN
-        ::ll::TypedStorage<8, 8, ::BlockComponentStorage&> mBlockComponentStorage;
-        ::ll::TypedStorage<8, 8, ::BlockType&>             mBlockType;
+        ::BlockComponentStorage& mBlockComponentStorage;
+        ::BlockType&             mBlockType;
         // NOLINTEND
 
     public:
         // prevent constructor by default
+        // NOLINTBEGIN
+#if !defined(LL_PLAT_A)
         InitializationContext& operator=(InitializationContext const&);
-        InitializationContext(InitializationContext const&);
         InitializationContext();
+#endif
+        // NOLINTEND
     };
 
 public:
     // member variables
     // NOLINTBEGIN
-    ::ll::TypedStorage<1, 1, bool> mInitializedFromCode;
+    bool mInitializedFromCode;
     // NOLINTEND
 
 public:
     // virtual functions
     // NOLINTBEGIN
-    virtual ~BlockComponentDescription() = default;
+    virtual ~BlockComponentDescription();
 
     virtual ::std::string const& getName() const;
 
@@ -77,38 +78,53 @@ public:
     // NOLINTEND
 
 public:
+    // destructor thunk
+    // NOLINTBEGIN
+#if defined(LL_PLAT_A)
+    MCNAPI void $destructor();
+#endif
+    // NOLINTEND
+
+public:
     // virtual function thunks
     // NOLINTBEGIN
-    MCFOLD ::std::string const& $getName() const;
+    LL_PLATVAL_CA(MCFOLD, MCNAPI)::std::string const& $getName() const;
 
-    MCAPI void $initializeComponent(::BlockComponentDescription::InitializationContext& context) const;
+    LL_PLATVAL_CA(MCAPI, MCNAPI)
+    void $initializeComponent(::BlockComponentDescription::InitializationContext& context) const;
 
-    MCFOLD void $initializeComponent(::BlockComponentStorage& blockComponentStorage) const;
+    LL_PLATVAL_CA(MCFOLD, MCNAPI) void $initializeComponent(::BlockComponentStorage& blockComponentStorage) const;
 
-    MCAPI void $initializeComponentFromCode(::BlockComponentDescription::InitializationContext& context) const;
+    LL_PLATVAL_CA(MCAPI, MCNAPI)
+    void $initializeComponentFromCode(::BlockComponentDescription::InitializationContext& context) const;
 
-    MCFOLD void $initializeComponentFromCode(::BlockComponentStorage& blockComponentStorage) const;
+    LL_PLATVAL_CA(MCFOLD, MCNAPI)
+    void $initializeComponentFromCode(::BlockComponentStorage& blockComponentStorage) const;
 
-    MCFOLD void $buildSchema(
+    LL_PLATVAL_CA(MCFOLD, MCNAPI)
+    void $buildSchema(
         ::std::shared_ptr<::JsonUtil::JsonSchemaObjectNode<::JsonUtil::EmptyClass, ::BlockComponentGroupDescription>>&
                                        componentSchema,
         ::BlockComponentFactory const& factory
     ) const;
 
-    MCFOLD bool $isNetworkComponent() const;
+    LL_PLATVAL_CA(MCFOLD, MCNAPI) bool $isNetworkComponent() const;
 
-    MCFOLD ::std::unique_ptr<::CompoundTag> $buildNetworkTag(::cereal::ReflectionCtx const& ctx) const;
+    LL_PLATVAL_CA(MCFOLD, MCNAPI)::std::unique_ptr<::CompoundTag> $buildNetworkTag(
+        ::cereal::ReflectionCtx const& ctx
+    ) const;
 
-    MCFOLD void $initializeFromNetwork(::CompoundTag const& tag, ::cereal::ReflectionCtx const& ctx);
+    LL_PLATVAL_CA(MCFOLD, MCNAPI)
+    void $initializeFromNetwork(::CompoundTag const& tag, ::cereal::ReflectionCtx const& ctx);
 
-    MCFOLD void $handleVersionBasedInitialization(::SemVersion const& originalJsonVersion);
-
-
+    LL_PLATVAL_CA(MCFOLD, MCNAPI) void $handleVersionBasedInitialization(::SemVersion const& originalJsonVersion);
     // NOLINTEND
 
 public:
     // vftables
     // NOLINTBEGIN
+#if !defined(LL_PLAT_A)
     MCNAPI static void** $vftable();
+#endif
     // NOLINTEND
 };

@@ -18,7 +18,7 @@ struct MolangDescriptor : public ::ItemDescriptor::BaseDescriptor {
 public:
     // member variables
     // NOLINTBEGIN
-    ::ll::TypedStorage<8, 16, ::std::shared_ptr<::ExpressionNode>> mExpressionTags;
+    ::std::shared_ptr<::ExpressionNode> mExpressionTags;
     // NOLINTEND
 
 public:
@@ -43,13 +43,42 @@ public:
     virtual ::ItemDescriptor::InternalType getType() const /*override*/;
 
     virtual uint64 getHash() const /*override*/;
+
+    virtual ~MolangDescriptor() /*override*/ = default;
+    // NOLINTEND
+
+public:
+    // special member functions without symbols
+    // NOLINTBEGIN
+    explicit MolangDescriptor(::std::shared_ptr<::ExpressionNode>&&);
+    // NOLINTEND
+
+public:
+    // prevent constructor by default
+    // NOLINTBEGIN
+    MolangDescriptor();
     // NOLINTEND
 
 public:
     // static functions
     // NOLINTBEGIN
+#if !defined(LL_PLAT_A)
     MCNAPI static ::std::unique_ptr<::MolangDescriptor>
     fromExpressionTag(::std::string const& tagExpression, ::MolangVersion molangVersion);
+#endif
+
+#if defined(LL_PLAT_A)
+    MCNAPI static ::std::unique_ptr<::MolangDescriptor>
+    fromExpressionTag(::std::string const& tagExpression, ::MolangVersion const molangVersion);
+#endif
+    // NOLINTEND
+
+public:
+    // destructor thunk
+    // NOLINTBEGIN
+#if defined(LL_PLAT_A)
+    MCNAPI void $destructor();
+#endif
     // NOLINTEND
 
 public:
@@ -74,7 +103,13 @@ public:
     MCNAPI ::ItemDescriptor::InternalType $getType() const;
 
     MCNAPI uint64 $getHash() const;
+    // NOLINTEND
 
-
+public:
+    // vftables
+    // NOLINTBEGIN
+#if defined(LL_PLAT_A)
+    MCNAPI static void** $vftable();
+#endif
     // NOLINTEND
 };

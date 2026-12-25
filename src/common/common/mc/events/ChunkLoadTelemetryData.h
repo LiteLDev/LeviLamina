@@ -5,7 +5,9 @@
 // auto generated forward declare list
 // clang-format off
 class LevelChunk;
+#if defined(LL_PLAT_S)
 namespace Json { class Value; }
+#endif
 // clang-format on
 
 struct ChunkLoadTelemetryData {
@@ -21,22 +23,25 @@ public:
     public:
         // member variables
         // NOLINTBEGIN
-        ::ll::UntypedStorage<4, 4> mUnkfa962e;
-        ::ll::UntypedStorage<4, 4> mUnk84bbfb;
-        ::ll::UntypedStorage<4, 4> mUnk507fa8;
+        ::ll::UntypedStorage<4, 4> mUnkbacdbf;
+        ::ll::UntypedStorage<4, 4> mUnk1feaba;
+        ::ll::UntypedStorage<4, 4> mUnkf7902d;
         // NOLINTEND
-
-    public:
-        // prevent constructor by default
-        ClientSubChunkCache& operator=(ClientSubChunkCache const&);
-        ClientSubChunkCache(ClientSubChunkCache const&);
-        ClientSubChunkCache();
 
     public:
         // member functions
         // NOLINTBEGIN
-#ifdef LL_PLAT_S
+#if defined(LL_PLAT_S)
         MCNAPI ::Json::Value toJson() const;
+#endif
+        // NOLINTEND
+
+    public:
+        // prevent constructor by default
+        // NOLINTBEGIN
+#if !defined(LL_PLAT_A)
+        ClientSubChunkCache& operator=(ClientSubChunkCache const&);
+        ClientSubChunkCache();
 #endif
         // NOLINTEND
     };
@@ -45,22 +50,25 @@ public:
     public:
         // member variables
         // NOLINTBEGIN
-        ::ll::UntypedStorage<4, 4> mUnkcfd81b;
-        ::ll::UntypedStorage<4, 4> mUnk233b11;
-        ::ll::UntypedStorage<4, 4> mUnkf2b37c;
+        ::ll::UntypedStorage<4, 4> mUnk46fa10;
+        ::ll::UntypedStorage<4, 4> mUnk899a39;
+        ::ll::UntypedStorage<4, 4> mUnka302df;
         // NOLINTEND
-
-    public:
-        // prevent constructor by default
-        ServerChunkLoading& operator=(ServerChunkLoading const&);
-        ServerChunkLoading(ServerChunkLoading const&);
-        ServerChunkLoading();
 
     public:
         // member functions
         // NOLINTBEGIN
-#ifdef LL_PLAT_S
+#if defined(LL_PLAT_S)
         MCNAPI ::Json::Value toJson() const;
+#endif
+        // NOLINTEND
+
+    public:
+        // prevent constructor by default
+        // NOLINTBEGIN
+#if !defined(LL_PLAT_A)
+        ServerChunkLoading& operator=(ServerChunkLoading const&);
+        ServerChunkLoading();
 #endif
         // NOLINTEND
     };
@@ -68,15 +76,13 @@ public:
 public:
     // member variables
     // NOLINTBEGIN
-    ::ll::TypedStorage<4, 4, uint>                                          mServerSimDistance;
-    ::ll::TypedStorage<4, 12, ::ChunkLoadTelemetryData::ServerChunkLoading> mServerChunkLoading;
-    ::ll::TypedStorage<4, 12, ::ChunkLoadTelemetryData::ServerChunkLoading> mServerChunkLoadingInsideTickRange;
-    ::ll::TypedStorage<4, 12, ::ChunkLoadTelemetryData::ServerChunkLoading> mServerChunkLoadingOutsideTickRange;
-    ::ll::TypedStorage<4, 12, ::ChunkLoadTelemetryData::ServerChunkLoading>
-        mServerChunkLoadingRequestedInsideTickRangeLoadedOutsideTickRange;
-    ::ll::TypedStorage<4, 12, ::ChunkLoadTelemetryData::ServerChunkLoading>
-        mServerChunkLoadingRequestedOutsideTickRangeLoadedInsideTickRange;
-    ::ll::TypedStorage<4, 12, ::ChunkLoadTelemetryData::ClientSubChunkCache> mClientSubChunkCache;
+    uint                                          mServerSimDistance;
+    ::ChunkLoadTelemetryData::ServerChunkLoading  mServerChunkLoading;
+    ::ChunkLoadTelemetryData::ServerChunkLoading  mServerChunkLoadingInsideTickRange;
+    ::ChunkLoadTelemetryData::ServerChunkLoading  mServerChunkLoadingOutsideTickRange;
+    ::ChunkLoadTelemetryData::ServerChunkLoading  mServerChunkLoadingRequestedInsideTickRangeLoadedOutsideTickRange;
+    ::ChunkLoadTelemetryData::ServerChunkLoading  mServerChunkLoadingRequestedOutsideTickRangeLoadedInsideTickRange;
+    ::ChunkLoadTelemetryData::ClientSubChunkCache mClientSubChunkCache;
     // NOLINTEND
 
 public:
@@ -84,7 +90,7 @@ public:
     // NOLINTBEGIN
     MCNAPI void recordLoadedChunk(::LevelChunk const& chunk);
 
-#ifdef LL_PLAT_S
+#if defined(LL_PLAT_S)
     MCNAPI ::Json::Value toJson() const;
 #endif
     // NOLINTEND

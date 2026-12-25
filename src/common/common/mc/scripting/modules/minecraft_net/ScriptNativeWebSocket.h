@@ -3,7 +3,9 @@
 #include "mc/_HeaderOutputPredefine.h"
 
 // auto generated inclusion list
+#if !defined(LL_PLAT_A)
 #include "mc/deps/core/http/StatusCode.h"
+#endif
 #include "mc/deps/core/http/WebSocket.h"
 
 namespace ScriptModuleMinecraftNet {
@@ -17,25 +19,29 @@ public:
         Closed     = 2,
     };
 
+#if !defined(LL_PLAT_A)
+    using ConnectionResult = ::nonstd::expected<::Bedrock::Http::StatusCode, ::std::error_code>;
+#endif
+
 public:
     // member variables
     // NOLINTBEGIN
-    ::ll::UntypedStorage<8, 80> mUnkff5ccb;
-    ::ll::UntypedStorage<8, 24> mUnkc5aca1;
-    ::ll::UntypedStorage<1, 1>  mUnkc75957;
-    ::ll::UntypedStorage<4, 4>  mUnkc3a64c;
+    ::ll::UntypedStorage<LL_PLATVAL_CA(8, 4), LL_PLATVAL_CA(80, 40)> mUnk4d4724;
+    ::ll::UntypedStorage<8, 24>                                      mUnk3d4101;
+    ::ll::UntypedStorage<1, 1>                                       mUnked29d1;
+    ::ll::UntypedStorage<4, 4>                                       mUnk56544a;
     // NOLINTEND
-
-public:
-    // prevent constructor by default
-    ScriptNativeWebSocket& operator=(ScriptNativeWebSocket const&);
-    ScriptNativeWebSocket(ScriptNativeWebSocket const&);
-    ScriptNativeWebSocket();
 
 public:
     // virtual functions
     // NOLINTBEGIN
+#if !defined(LL_PLAT_A)
+    virtual ~ScriptNativeWebSocket() /*override*/;
+#endif
+
+#if defined(LL_PLAT_A)
     virtual ~ScriptNativeWebSocket() /*override*/ = default;
+#endif
 
     virtual void onMessage(::std::string_view message) /*override*/;
 
@@ -43,13 +49,26 @@ public:
     // NOLINTEND
 
 public:
+    // special member functions without symbols
+    // NOLINTBEGIN
+    ScriptNativeWebSocket() = default;
+    // NOLINTEND
+
+public:
+    // prevent constructor by default
+    // NOLINTBEGIN
+    ScriptNativeWebSocket& operator=(ScriptNativeWebSocket const&);
+    ScriptNativeWebSocket(ScriptNativeWebSocket const&);
+    // NOLINTEND
+
+public:
     // virtual function thunks
     // NOLINTBEGIN
+#if !defined(LL_PLAT_A)
     MCNAPI void $onMessage(::std::string_view message);
 
     MCNAPI void $onClose(uint);
-
-
+#endif
     // NOLINTEND
 };
 

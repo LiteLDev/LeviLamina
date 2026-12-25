@@ -13,30 +13,26 @@ class Actor;
 class BlockPos;
 class Dimension;
 class Level;
+class ServerLevel;
 class Vec2;
 class Vec3;
+struct DimensionType;
 // clang-format on
 
 class ScriptDebuggerCommandOrigin : public ::CommandOrigin {
 public:
     // member variables
     // NOLINTBEGIN
-    ::ll::UntypedStorage<8, 8>  mUnk2a0cc2;
-    ::ll::UntypedStorage<1, 1>  mUnkb047b6;
-    ::ll::UntypedStorage<4, 4>  mUnkfef23a;
-    ::ll::UntypedStorage<8, 64> mUnk494336;
+    ::ll::UntypedStorage<8, 8>                                        mUnk80ba8c;
+    ::ll::UntypedStorage<1, 1>                                        mUnk3a086f;
+    ::ll::UntypedStorage<4, 4>                                        mUnk449dad;
+    ::ll::UntypedStorage<LL_PLATVAL_CA(8, 16), LL_PLATVAL_CA(64, 48)> mUnk448b26;
     // NOLINTEND
-
-public:
-    // prevent constructor by default
-    ScriptDebuggerCommandOrigin& operator=(ScriptDebuggerCommandOrigin const&);
-    ScriptDebuggerCommandOrigin(ScriptDebuggerCommandOrigin const&);
-    ScriptDebuggerCommandOrigin();
 
 public:
     // virtual functions
     // NOLINTBEGIN
-    virtual ~ScriptDebuggerCommandOrigin() /*override*/ = default;
+    virtual ~ScriptDebuggerCommandOrigin() /*override*/;
 
     virtual ::std::string const& getRequestId() const /*override*/;
 
@@ -67,6 +63,33 @@ public:
     virtual void handleCommandOutputCallback(int successCount, ::std::string&& messages) const /*override*/;
 
     virtual bool isValid() const /*override*/;
+    // NOLINTEND
+
+public:
+    // special member functions without symbols
+    // NOLINTBEGIN
+    ScriptDebuggerCommandOrigin(
+        ::ServerLevel&,
+        ::CommandPermissionLevel,
+        ::DimensionType,
+        ::std::function<void(int, ::std::string&&)>
+    );
+    // NOLINTEND
+
+public:
+    // prevent constructor by default
+    // NOLINTBEGIN
+    ScriptDebuggerCommandOrigin& operator=(ScriptDebuggerCommandOrigin const&);
+    ScriptDebuggerCommandOrigin();
+    ScriptDebuggerCommandOrigin(ScriptDebuggerCommandOrigin const&);
+    // NOLINTEND
+
+public:
+    // destructor thunk
+    // NOLINTBEGIN
+#if defined(LL_PLAT_A)
+    MCNAPI void $destructor();
+#endif
     // NOLINTEND
 
 public:
@@ -101,8 +124,6 @@ public:
     MCNAPI void $handleCommandOutputCallback(int successCount, ::std::string&& messages) const;
 
     MCNAPI bool $isValid() const;
-
-
     // NOLINTEND
 
 public:

@@ -20,7 +20,7 @@ class IceBlock : public ::BlockType {
 public:
     // member variables
     // NOLINTBEGIN
-    ::ll::TypedStorage<1, 1, bool> mPacked;
+    bool mPacked;
     // NOLINTEND
 
 public:
@@ -29,23 +29,61 @@ public:
     virtual ::Block const* playerWillDestroy(::Player& player, ::BlockPos const& pos, ::Block const& block) const
         /*override*/;
 
+#if !defined(LL_PLAT_A)
+    virtual bool breaksFallingBlocks(::Block const& block, ::BaseGameVersion version) const /*override*/;
+#endif
+
+#if defined(LL_PLAT_A)
     virtual bool breaksFallingBlocks(::Block const& block, ::BaseGameVersion const version) const /*override*/;
+#endif
 
     virtual void _addHardCodedBlockComponents(::Experiments const& experiments) /*override*/;
 
     virtual bool canBeOriginalSurface(bool aboveSeaLevel) const /*override*/;
+
+    virtual ~IceBlock() /*override*/ = default;
     // NOLINTEND
 
 public:
     // member functions
     // NOLINTBEGIN
+#if defined(LL_PLAT_A)
+    MCNAPI IceBlock(::std::string const& nameId, int id, bool packed);
+#endif
+
     MCNAPI void randomTick(::BlockEvents::BlockRandomTickEvent& eventData) const;
+    // NOLINTEND
+
+public:
+    // special member functions without symbols
+    // NOLINTBEGIN
+#if !defined(LL_PLAT_A)
+    IceBlock(::std::string const& nameId, int id, bool packed);
+#endif
+    // NOLINTEND
+
+public:
+    // prevent constructor by default
+    // NOLINTBEGIN
+    IceBlock();
     // NOLINTEND
 
 public:
     // static functions
     // NOLINTBEGIN
     MCNAPI static ::Block const& _getMeltedBlockAndSendEvents(::BlockSource& region, ::BlockPos const& pos);
+
+#if defined(LL_PLAT_A)
+    MCNAPI static void melt(::BlockSource& region, ::BlockPos const& pos);
+#endif
+    // NOLINTEND
+
+public:
+    // constructor thunks
+    // NOLINTBEGIN
+#if defined(LL_PLAT_A)
+    MCNAPI void* $constructor(::std::string const& nameId, int id, bool packed);
+#endif
     // NOLINTEND
 
 public:
@@ -53,13 +91,17 @@ public:
     // NOLINTBEGIN
     MCNAPI ::Block const* $playerWillDestroy(::Player& player, ::BlockPos const& pos, ::Block const& block) const;
 
+#if !defined(LL_PLAT_A)
+    MCNAPI bool $breaksFallingBlocks(::Block const& block, ::BaseGameVersion version) const;
+#endif
+
+#if defined(LL_PLAT_A)
     MCNAPI bool $breaksFallingBlocks(::Block const& block, ::BaseGameVersion const version) const;
+#endif
 
     MCNAPI void $_addHardCodedBlockComponents(::Experiments const& experiments);
 
     MCNAPI bool $canBeOriginalSurface(bool aboveSeaLevel) const;
-
-
     // NOLINTEND
 
 public:

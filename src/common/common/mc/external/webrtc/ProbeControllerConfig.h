@@ -13,58 +13,76 @@ struct ProbeControllerConfig {
 public:
     // member variables
     // NOLINTBEGIN
-    ::ll::UntypedStorage<8, 80> mUnkff4877;
-    ::ll::UntypedStorage<8, 88> mUnkab6984;
-    ::ll::UntypedStorage<8, 80> mUnk53a2ec;
-    ::ll::UntypedStorage<8, 80> mUnk6e0278;
-    ::ll::UntypedStorage<8, 80> mUnkb19782;
-    ::ll::UntypedStorage<8, 80> mUnk14ea0c;
-    ::ll::UntypedStorage<8, 80> mUnkd48820;
-    ::ll::UntypedStorage<8, 80> mUnk4e6e8e;
-    ::ll::UntypedStorage<8, 80> mUnk84caf7;
-    ::ll::UntypedStorage<8, 80> mUnk1233e1;
-    ::ll::UntypedStorage<8, 80> mUnkb49030;
-    ::ll::UntypedStorage<8, 80> mUnk38cd3e;
-    ::ll::UntypedStorage<8, 80> mUnkc64635;
-    ::ll::UntypedStorage<8, 80> mUnke13f22;
-    ::ll::UntypedStorage<8, 80> mUnkf48ce0;
-    ::ll::UntypedStorage<8, 80> mUnk2e4949;
-    ::ll::UntypedStorage<8, 80> mUnkd05ad5;
-    ::ll::UntypedStorage<8, 88> mUnkd1e689;
-    ::ll::UntypedStorage<8, 88> mUnk7d0dab;
-    ::ll::UntypedStorage<8, 80> mUnkb80d76;
-    ::ll::UntypedStorage<8, 80> mUnk7160a8;
-    ::ll::UntypedStorage<8, 80> mUnk9e9563;
-    ::ll::UntypedStorage<8, 80> mUnk33f703;
-    ::ll::UntypedStorage<8, 80> mUnk5174b8;
-    ::ll::UntypedStorage<8, 80> mUnk587fb1;
-    ::ll::UntypedStorage<8, 80> mUnkc72a27;
+    ::ll::UntypedStorage<8, LL_PLATVAL_CA(80, 72)> mUnkebe12c;
+    ::ll::UntypedStorage<8, LL_PLATVAL_CA(88, 80)> mUnk99a5bf;
+    ::ll::UntypedStorage<8, LL_PLATVAL_CA(80, 72)> mUnkbd0bc2;
+    ::ll::UntypedStorage<8, LL_PLATVAL_CA(80, 72)> mUnkf736f6;
+    ::ll::UntypedStorage<8, LL_PLATVAL_CA(80, 64)> mUnk603a13;
+    ::ll::UntypedStorage<8, LL_PLATVAL_CA(80, 72)> mUnk572690;
+    ::ll::UntypedStorage<8, LL_PLATVAL_CA(80, 72)> mUnkec4ca2;
+    ::ll::UntypedStorage<8, LL_PLATVAL_CA(80, 72)> mUnk93ae76;
+    ::ll::UntypedStorage<8, LL_PLATVAL_CA(80, 72)> mUnk8b600d;
+    ::ll::UntypedStorage<8, LL_PLATVAL_CA(80, 72)> mUnkd3991d;
+    ::ll::UntypedStorage<8, LL_PLATVAL_CA(80, 72)> mUnke0525a;
+    ::ll::UntypedStorage<8, LL_PLATVAL_CA(80, 72)> mUnkb60d04;
+    ::ll::UntypedStorage<8, LL_PLATVAL_CA(80, 72)> mUnk9142dd;
+    ::ll::UntypedStorage<8, LL_PLATVAL_CA(80, 72)> mUnk78986a;
+    ::ll::UntypedStorage<8, LL_PLATVAL_CA(80, 72)> mUnkd5e041;
+    ::ll::UntypedStorage<8, LL_PLATVAL_CA(80, 72)> mUnk49e77e;
+    ::ll::UntypedStorage<8, LL_PLATVAL_CA(80, 64)> mUnk364123;
+    ::ll::UntypedStorage<8, LL_PLATVAL_CA(88, 80)> mUnke12f0a;
+    ::ll::UntypedStorage<8, LL_PLATVAL_CA(88, 80)> mUnk655d57;
+    ::ll::UntypedStorage<8, LL_PLATVAL_CA(80, 72)> mUnk9fe8a8;
+    ::ll::UntypedStorage<8, LL_PLATVAL_CA(80, 64)> mUnk2f38f7;
+    ::ll::UntypedStorage<8, LL_PLATVAL_CA(80, 72)> mUnk929cd6;
+    ::ll::UntypedStorage<8, LL_PLATVAL_CA(80, 72)> mUnk4b2c14;
+    ::ll::UntypedStorage<8, LL_PLATVAL_CA(80, 72)> mUnkf501d0;
+    ::ll::UntypedStorage<8, LL_PLATVAL_CA(80, 72)> mUnkcd13e0;
+    ::ll::UntypedStorage<8, LL_PLATVAL_CA(80, 72)> mUnkcf630e;
     // NOLINTEND
-
-public:
-    // prevent constructor by default
-    ProbeControllerConfig& operator=(ProbeControllerConfig const&);
-    ProbeControllerConfig(ProbeControllerConfig const&);
-    ProbeControllerConfig();
 
 public:
     // member functions
     // NOLINTBEGIN
     MCNAPI explicit ProbeControllerConfig(::webrtc::FieldTrialsView const* key_value_config);
 
+#if defined(LL_PLAT_A)
+    MCNAPI ProbeControllerConfig(::webrtc::ProbeControllerConfig const&);
+#endif
+
     MCNAPI ~ProbeControllerConfig();
+    // NOLINTEND
+
+public:
+    // special member functions without symbols
+    // NOLINTBEGIN
+#if !defined(LL_PLAT_A)
+    ProbeControllerConfig(::webrtc::ProbeControllerConfig const&) = default;
+#endif
+
+    ::webrtc::ProbeControllerConfig& operator=(::webrtc::ProbeControllerConfig const&) = default;
+    // NOLINTEND
+
+public:
+    // prevent constructor by default
+    // NOLINTBEGIN
+    ProbeControllerConfig();
     // NOLINTEND
 
 public:
     // constructor thunks
     // NOLINTBEGIN
-    MCNAPI void* $ctor(::webrtc::FieldTrialsView const* key_value_config);
+    MCNAPI void* $constructor(::webrtc::FieldTrialsView const* key_value_config);
+
+#if defined(LL_PLAT_A)
+    MCNAPI void* $constructor(::webrtc::ProbeControllerConfig const&);
+#endif
     // NOLINTEND
 
 public:
     // destructor thunk
     // NOLINTBEGIN
-    MCNAPI void $dtor();
+    MCNAPI void $destructor();
     // NOLINTEND
 };
 

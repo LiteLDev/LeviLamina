@@ -4,7 +4,7 @@
 
 namespace ranges {
 
-template <typename T0, typename T1, int T2>
+template <typename T0, typename T1, auto T2>
 struct subrange {};
 
 } // namespace ranges

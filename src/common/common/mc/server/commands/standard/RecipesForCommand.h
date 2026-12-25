@@ -5,7 +5,13 @@
 // auto generated inclusion list
 #include "mc/deps/core/string/HashedString.h"
 #include "mc/server/commands/Command.h"
+#if !defined(LL_PLAT_A)
+#include "mc/server/commands/CommandFlag.h"
+#endif
 #include "mc/server/commands/CommandItem.h"
+#if !defined(LL_PLAT_A)
+#include "mc/server/commands/CommandPermissionLevel.h"
+#endif
 #include "mc/world/item/ItemInstance.h"
 
 // auto generated forward declare list
@@ -26,21 +32,27 @@ public:
     public:
         // member variables
         // NOLINTBEGIN
-        ::ll::TypedStorage<8, 48, ::HashedString const>  mFurnaceTag;
-        ::ll::TypedStorage<8, 128, ::ItemInstance const> mIngredient;
-        ::ll::TypedStorage<8, 128, ::ItemInstance const> mOutput;
+        ::HashedString const mFurnaceTag;
+        ::ItemInstance const mIngredient;
+        ::ItemInstance const mOutput;
         // NOLINTEND
     };
 
 public:
     // member variables
     // NOLINTBEGIN
-    ::ll::TypedStorage<8, 8, ::CommandItem> mItem;
+    ::CommandItem mItem;
     // NOLINTEND
 
 public:
     // virtual functions
     // NOLINTBEGIN
     virtual void execute(::CommandOrigin const&, ::CommandOutput&) const /*override*/;
+    // NOLINTEND
+
+public:
+    // special member functions without symbols
+    // NOLINTBEGIN
+    RecipesForCommand() = default;
     // NOLINTEND
 };

@@ -9,6 +9,6 @@ struct BaseGameVersionComponent {
 public:
     // member variables
     // NOLINTBEGIN
-    ::ll::TypedStorage<8, 32, ::BaseGameVersion> mBaseGameVersion;
+    ::BaseGameVersion mBaseGameVersion;
     // NOLINTEND
 };

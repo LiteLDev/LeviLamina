@@ -21,5 +21,5 @@ enum class ItemUseMethod : int {
     Traded            = 14,
     BrushingCompleted = 15,
     OpenedVault       = 16,
-    Count             = 17,
+    _Count            = 17,
 };

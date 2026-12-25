@@ -10,7 +10,7 @@ public:
 public:
     // member variables
     // NOLINTBEGIN
-    ::ll::TypedStorage<8, 8, ::std::chrono::steady_clock::time_point> mStartTime;
-    ::ll::TypedStorage<8, 8, ::std::chrono::seconds>                  mDuration;
+    ::std::chrono::steady_clock::time_point mStartTime;
+    ::std::chrono::seconds                  mDuration;
     // NOLINTEND
 };

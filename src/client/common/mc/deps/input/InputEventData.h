@@ -24,21 +24,21 @@ union InputEventData {
 public:
     // member variables
     // NOLINTBEGIN
-    ::ll::TypedStorage<4, 44, ::ButtonEventData>                        button;
-    ::ll::TypedStorage<4, 44, ::PointerLocationEventData>               pointerLocation;
-    ::ll::TypedStorage<1, 44, ::TextCharEventData>                      textChar;
-    ::ll::TypedStorage<4, 44, ::DirectionEventData>                     direction;
-    ::ll::TypedStorage<4, 44, ::TurnEventData>                          turn;
-    ::ll::TypedStorage<4, 44, ::VectorEventData>                        vector;
-    ::ll::TypedStorage<4, 44, ::RawInputEventData>                      rawInput;
-    ::ll::TypedStorage<1, 44, ::ConnectionStateData>                    newConnectionState;
-    ::ll::TypedStorage<1, 44, ::AddClientData>                          addClient;
-    ::ll::TypedStorage<1, 44, ::ChangeUserData>                         changeUser;
-    ::ll::TypedStorage<4, 44, ::PointerLocationWithIdEventData>         pointerLocationWithId;
-    ::ll::TypedStorage<4, 44, ::ClearPointerLocationWithIdEventData>    clearPointerLocationWithId;
-    ::ll::TypedStorage<4, 44, ::TouchPadTouchEventData>                 touch;
-    ::ll::TypedStorage<4, 44, ::ControlOptionEventData>                 controlOption;
-    ::ll::TypedStorage<4, 44, ::NumberOfEnabledControlOptionsEventData> numberOfEnabledControlOptions;
-    ::ll::TypedStorage<1, 44, ::OverlappingControlsEventData>           overlappingControls;
+    ::ButtonEventData                        button;
+    ::PointerLocationEventData               pointerLocation;
+    ::TextCharEventData                      textChar;
+    ::DirectionEventData                     direction;
+    ::TurnEventData                          turn;
+    ::VectorEventData                        vector;
+    ::RawInputEventData                      rawInput;
+    ::ConnectionStateData                    newConnectionState;
+    ::AddClientData                          addClient;
+    ::ChangeUserData                         changeUser;
+    ::PointerLocationWithIdEventData         pointerLocationWithId;
+    ::ClearPointerLocationWithIdEventData    clearPointerLocationWithId;
+    ::TouchPadTouchEventData                 touch;
+    ::ControlOptionEventData                 controlOption;
+    ::NumberOfEnabledControlOptionsEventData numberOfEnabledControlOptions;
+    ::OverlappingControlsEventData           overlappingControls;
     // NOLINTEND
 };

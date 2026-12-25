@@ -3,7 +3,6 @@
 #include "mc/_HeaderOutputPredefine.h"
 
 // auto generated inclusion list
-#include "mc/deps/core/threading/Async.h"
 #include "mc/deps/core/threading/TaskGroup.h"
 #include "mc/deps/core/utility/EnableNonOwnerReferences.h"
 #include "mc/deps/core/utility/NonOwnerPointer.h"
@@ -11,9 +10,10 @@
 #include "mc/deps/core/utility/pub_sub/Subscription.h"
 #include "mc/network/IGameConnectionInfoProvider.h"
 #include "mc/network/NetworkSystem.h"
-#include "mc/platform/Result.h"
 #include "mc/platform/brstd/function_ref.h"
+#if !defined(LL_PLAT_S)
 #include "mc/platform/brstd/move_only_function.h"
+#endif
 
 // auto generated forward declare list
 // clang-format off
@@ -24,21 +24,35 @@ class NetworkIdentifier;
 class NetworkSessionOwner;
 class NetworkStatistics;
 class NetworkSummary;
+#if !defined(LL_PLAT_S)
 class PrivateKeyManager;
+#endif
 class Scheduler;
 class SecureStorage;
 class SignalingService;
+#if !defined(LL_PLAT_S)
 class SignalingServiceSignInJob;
+#endif
 class TrustStore;
-struct ClientNetworkSystemOptions;
-struct NetworkSystemToggles;
-struct RawGameServerToken;
+#if !defined(LL_PLAT_S)
+namespace Bedrock { template <typename T0, typename T1> class Result; }
+#endif
 namespace Bedrock::Http { class DispatcherInterface; }
+#if !defined(LL_PLAT_S)
+namespace Bedrock::Threading { template <typename T0> class Async; }
 namespace Json { class Value; }
 namespace NetherNet { class IIdentityAssertionGenerator; }
 namespace PlayerMessaging { struct NetworkID; }
+#endif
 namespace Social { class GameConnectionInfo; }
 namespace flighting { class IFlightReader; }
+#if !defined(LL_PLAT_S)
+struct ClientNetworkSystemOptions;
+#endif
+struct NetworkSystemToggles;
+#if !defined(LL_PLAT_S)
+struct RawGameServerToken;
+#endif
 // clang-format on
 
 class ClientNetworkSystem : public ::Social::IGameConnectionInfoProvider,
@@ -53,26 +67,25 @@ public:
 public:
     // member variables
     // NOLINTBEGIN
-    ::ll::TypedStorage<8, 336, ::TaskGroup>                                     mTaskGroup;
-    ::ll::TypedStorage<8, 16, ::std::weak_ptr<::SignalingService>>              mSignalingService;
-    ::ll::TypedStorage<8, 16, ::Bedrock::PubSub::Subscription>                  mUserLoggingSub;
-    ::ll::TypedStorage<8, 16, ::Bedrock::PubSub::Subscription>                  mUserConnectionQualitySub;
-    ::ll::TypedStorage<8, 16, ::Bedrock::PubSub::Subscription>                  mDisableLanSignalingSub;
-    ::ll::TypedStorage<8, 16, ::Bedrock::UniqueOwnerPointer<::NetworkSummary>>  mNetworkSummary;
-    ::ll::TypedStorage<8, 16, ::gsl::not_null<::std::shared_ptr<::TrustStore>>> mServerTrustStore;
+    ::TaskGroup                                      mTaskGroup;
+    ::std::weak_ptr<::SignalingService>              mSignalingService;
+    ::Bedrock::PubSub::Subscription                  mUserLoggingSub;
+    ::Bedrock::PubSub::Subscription                  mUserConnectionQualitySub;
+    ::Bedrock::PubSub::Subscription                  mDisableLanSignalingSub;
+    ::Bedrock::UniqueOwnerPointer<::NetworkSummary>  mNetworkSummary;
+    ::gsl::not_null<::std::shared_ptr<::TrustStore>> mServerTrustStore;
     // NOLINTEND
 
-#ifdef LL_PLAT_S
-#else // LL_PLAT_C
-public:
-    // prevent constructor by default
-    ClientNetworkSystem();
-
-#endif
 public:
     // virtual functions
     // NOLINTBEGIN
+#if defined(LL_PLAT_S)
     virtual ~ClientNetworkSystem() /*override*/ = default;
+#endif
+
+#if !defined(LL_PLAT_S)
+    virtual ~ClientNetworkSystem() /*override*/;
+#endif
 
     virtual ::Social::GameConnectionInfo const& getConnectionInfo() const /*override*/;
 
@@ -82,7 +95,7 @@ public:
 public:
     // member functions
     // NOLINTBEGIN
-#ifdef LL_PLAT_C
+#if !defined(LL_PLAT_S)
     MCNAPI ClientNetworkSystem(
         ::Scheduler&                                                        receiveThread,
         ::std::vector<::std::string> const&                                 overrideBroadcastAddresses,
@@ -96,27 +109,35 @@ public:
         ::Bedrock::NonOwnerPointer<::flighting::IFlightReader const>        controlTower,
         ::std::shared_ptr<void>                                             httpLibraryToken
     );
+#endif
 
-    MCNAPI bool _connectLan(::Social::GameConnectionInfo const& primary, ::Social::GameConnectionInfo const& backup);
+#if defined(LL_PLAT_A)
+    MCNAPI ClientNetworkSystem(
+        ::brstd::function_ref<::NetworkSystem::Dependencies()>          dependencies,
+        ::brstd::function_ref<::std::unique_ptr<::NetworkStatistics>()> stats,
+        ::std::unique_ptr<::SecureStorage>                              serverTrustStoreStorage
+    );
+#endif
+
+#if !defined(LL_PLAT_S)
+    LL_PLATVAL_CA(MCAPI, MCNAPI)
+    bool _connectLan(::Social::GameConnectionInfo const& primary, ::Social::GameConnectionInfo const& backup);
 
     MCNAPI bool _connectLocal();
 
-    MCNAPI bool _connectRemote(
+    LL_PLATVAL_CA(MCAPI, MCNAPI)
+    bool _connectRemote(
         ::Social::GameConnectionInfo const&                         primary,
         ::Social::GameConnectionInfo const&                         backup,
         ::std::shared_ptr<::NetherNet::IIdentityAssertionGenerator> identity
     );
 
-    MCAPI bool connect(
+    LL_PLATVAL_CA(MCAPI, MCNAPI)
+    bool connect(
         ::Social::GameConnectionInfo const& primary,
         ::Social::GameConnectionInfo const& backup,
         ::PrivateKeyManager const&          signingKey,
         ::RawGameServerToken                token
-    );
-
-    MCNAPI ::std::shared_ptr<::SignalingServiceSignInJob> createSignalingServiceSigninJobIfNeeded(
-        ::std::shared_ptr<::SignalingService>                                        signalingService,
-        ::Bedrock::Threading::Async<::std::optional<::PlayerMessaging::NetworkID>>&& playerMessagingId
     );
 
     MCNAPI ::std::pair<::Json::Value, ::Json::Value> getPacketTraces() const;
@@ -125,8 +146,14 @@ public:
         ::Social::GameConnectionInfo const&                            connection,
         ::brstd::move_only_function<void(::std::chrono::milliseconds)> pingTimeCallback
     );
+#endif
 
-    MCAPI ::Bedrock::Threading::Async<::Bedrock::Result<::std::string>> probeTransportLayer(
+#if defined(LL_PLAT_A)
+    MCNAPI ::gsl::not_null<::std::shared_ptr<::TrustStore>> getServerTrustStore() const;
+#endif
+
+#if !defined(LL_PLAT_S)
+    LL_PLATVAL_CA(MCAPI, MCNAPI)::Bedrock::Threading::Async<::Bedrock::Result<::std::string>> probeTransportLayer(
         ::std::string const&                                                host,
         int                                                                 port,
         ::Bedrock::NotNullNonOwnerPtr<::Bedrock::Http::DispatcherInterface> dispatcher
@@ -141,14 +168,27 @@ public:
     );
 #endif
 
-    MCAPI ::std::optional<::NetworkIdentifier> tryGetLocalNetworkId() const;
+    LL_PLATVAL_CA(MCAPI, MCNAPI)::std::optional<::NetworkIdentifier> tryGetLocalNetworkId() const;
+
+#if defined(LL_PLAT_A)
+    MCNAPI ::std::optional<::NetworkIdentifier> tryGetPrimaryNetworkId() const;
+
+    MCNAPI ::std::optional<::NetworkIdentifier> tryGetServerId() const;
+#endif
+
+#if !defined(LL_PLAT_S)
+    MCNAPI ::std::shared_ptr<::SignalingServiceSignInJob> createSignalingServiceSigninJobIfNeeded(
+        ::std::shared_ptr<::SignalingService>                                        signalingService,
+        ::Bedrock::Threading::Async<::std::optional<::PlayerMessaging::NetworkID>>&& playerMessagingId
+    );
+#endif
     // NOLINTEND
 
 public:
-    // constructor thunks
+    // special member functions without symbols
     // NOLINTBEGIN
-#ifdef LL_PLAT_C
-    MCNAPI void* $ctor(
+#if defined(LL_PLAT_S)
+    ClientNetworkSystem(
         ::Scheduler&                                                        receiveThread,
         ::std::vector<::std::string> const&                                 overrideBroadcastAddresses,
         ::NetworkSystemToggles const&                                       networkToggles,
@@ -162,17 +202,81 @@ public:
         ::std::shared_ptr<void>                                             httpLibraryToken
     );
 #endif
+
+#if !defined(LL_PLAT_A)
+    ClientNetworkSystem(
+        ::brstd::function_ref<::NetworkSystem::Dependencies()>          dependencies,
+        ::brstd::function_ref<::std::unique_ptr<::NetworkStatistics>()> stats,
+        ::std::unique_ptr<::SecureStorage>                              serverTrustStoreStorage
+    );
+#endif
+    // NOLINTEND
+
+public:
+    // prevent constructor by default
+    // NOLINTBEGIN
+    ClientNetworkSystem();
+    // NOLINTEND
+
+public:
+    // constructor thunks
+    // NOLINTBEGIN
+#if !defined(LL_PLAT_S)
+    MCNAPI void* $constructor(
+        ::Scheduler&                                                        receiveThread,
+        ::std::vector<::std::string> const&                                 overrideBroadcastAddresses,
+        ::NetworkSystemToggles const&                                       networkToggles,
+        ::Bedrock::NonOwnerPointer<::NetworkDebugManager>                   networkDebugManager,
+        ::Bedrock::NonOwnerPointer<::AppPlatform>                           appPlatform,
+        ::Bedrock::NotNullNonOwnerPtr<::Bedrock::Http::DispatcherInterface> httpDispatcher,
+        ::Bedrock::NotNullNonOwnerPtr<::NetworkSessionOwner>                networkSessionOwner,
+        ::std::unique_ptr<::IPacketSerializationController>                 packetController,
+        ::std::unique_ptr<::SecureStorage>                                  serverTrustStoreStorage,
+        ::Bedrock::NonOwnerPointer<::flighting::IFlightReader const>        controlTower,
+        ::std::shared_ptr<void>                                             httpLibraryToken
+    );
+#endif
+
+#if defined(LL_PLAT_A)
+    MCNAPI void* $constructor(
+        ::brstd::function_ref<::NetworkSystem::Dependencies()>          dependencies,
+        ::brstd::function_ref<::std::unique_ptr<::NetworkStatistics>()> stats,
+        ::std::unique_ptr<::SecureStorage>                              serverTrustStoreStorage
+    );
+#endif
+    // NOLINTEND
+
+public:
+    // destructor thunk
+    // NOLINTBEGIN
+#if defined(LL_PLAT_A)
+    MCNAPI void $destructor();
+#endif
     // NOLINTEND
 
 public:
     // virtual function thunks
     // NOLINTBEGIN
-#ifdef LL_PLAT_C
+#if !defined(LL_PLAT_S)
     MCNAPI ::Social::GameConnectionInfo const& $getConnectionInfo() const;
 
     MCNAPI ::std::optional<::std::string> $getNetworkInfoString() const;
 #endif
+    // NOLINTEND
 
+public:
+    // vftables
+    // NOLINTBEGIN
+#if defined(LL_PLAT_A)
+    MCNAPI static void** $vftable();
 
+    MCNAPI static void** $vftableForEnableNonOwnerReferences();
+
+    MCNAPI static void** $vftableForNetworkEnableDisableListener();
+
+    MCNAPI static void** $vftableForNetworkSystem();
+
+    MCNAPI static void** $vftableForIPSupportInterface();
+#endif
     // NOLINTEND
 };

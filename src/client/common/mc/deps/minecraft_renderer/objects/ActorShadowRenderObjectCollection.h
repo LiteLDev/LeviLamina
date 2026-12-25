@@ -9,23 +9,53 @@
 
 // auto generated forward declare list
 // clang-format off
-struct ActorShadowRenderObject;
 namespace mce { class MaterialPtr; }
 namespace mce { class Mesh; }
+struct ActorShadowRenderObject;
+struct FrameRenderObject;
 // clang-format on
 
 struct ActorShadowRenderObjectCollection {
 public:
     // member variables
     // NOLINTBEGIN
-    ::ll::TypedStorage<8, 40, ::std::vector<::ActorShadowRenderObject, ::LinearAllocator<::ActorShadowRenderObject>>>
-                                                              mEntityShadows;
-    ::ll::TypedStorage<8, 16, ::std::shared_ptr<::mce::Mesh>> mShadowCylinder;
-    ::ll::TypedStorage<8, 16, ::std::shared_ptr<::mce::Mesh>> mShadowOverlayCube;
-    ::ll::TypedStorage<8, 16, ::std::shared_ptr<::mce::Mesh>> mShadowDisc;
-    ::ll::TypedStorage<8, 8, ::mce::MaterialPtr const*>       mShadowVolumeFront;
-    ::ll::TypedStorage<8, 8, ::mce::MaterialPtr const*>       mShadowVolumeBack;
-    ::ll::TypedStorage<8, 8, ::mce::MaterialPtr const*>       mShadowOverlayMat;
-    ::ll::TypedStorage<4, 16, ::mce::Color>                   mShadowColor;
+    ::std::vector<::ActorShadowRenderObject, ::LinearAllocator<::ActorShadowRenderObject>> mEntityShadows;
+    ::std::shared_ptr<::mce::Mesh>                                                         mShadowCylinder;
+    ::std::shared_ptr<::mce::Mesh>                                                         mShadowOverlayCube;
+    ::std::shared_ptr<::mce::Mesh>                                                         mShadowDisc;
+    ::mce::MaterialPtr const*                                                              mShadowVolumeFront;
+    ::mce::MaterialPtr const*                                                              mShadowVolumeBack;
+    ::mce::MaterialPtr const*                                                              mShadowOverlayMat;
+    ::mce::Color                                                                           mShadowColor;
+    // NOLINTEND
+
+public:
+    // member functions
+    // NOLINTBEGIN
+    MCNAPI ~ActorShadowRenderObjectCollection();
+    // NOLINTEND
+
+public:
+    // special member functions without symbols
+    // NOLINTBEGIN
+    explicit ActorShadowRenderObjectCollection(::LinearAllocator<::FrameRenderObject>&);
+
+    ActorShadowRenderObjectCollection(::ActorShadowRenderObjectCollection&);
+
+    ActorShadowRenderObjectCollection(::ActorShadowRenderObjectCollection&&) = default;
+    // NOLINTEND
+
+public:
+    // prevent constructor by default
+    // NOLINTBEGIN
+    ActorShadowRenderObjectCollection& operator=(ActorShadowRenderObjectCollection const&);
+    ActorShadowRenderObjectCollection();
+    ActorShadowRenderObjectCollection(ActorShadowRenderObjectCollection const&);
+    // NOLINTEND
+
+public:
+    // destructor thunk
+    // NOLINTBEGIN
+    MCNAPI void $destructor();
     // NOLINTEND
 };

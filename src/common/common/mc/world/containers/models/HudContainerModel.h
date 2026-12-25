@@ -3,6 +3,7 @@
 #include "mc/_HeaderOutputPredefine.h"
 
 // auto generated inclusion list
+#include "mc/world/containers/ContainerEnumName.h"
 #include "mc/world/containers/models/ContainerModel.h"
 
 // auto generated forward declare list
@@ -16,19 +17,13 @@ class HudContainerModel : public ::ContainerModel {
 public:
     // member variables
     // NOLINTBEGIN
-    ::ll::TypedStorage<8, 8, ::Player&> mPlayer;
+    ::Player& mPlayer;
     // NOLINTEND
-
-public:
-    // prevent constructor by default
-    HudContainerModel& operator=(HudContainerModel const&);
-    HudContainerModel(HudContainerModel const&);
-    HudContainerModel();
 
 public:
     // virtual functions
     // NOLINTBEGIN
-    virtual ~HudContainerModel() /*override*/ = default;
+    virtual ~HudContainerModel() /*override*/;
 
     virtual void containerContentChanged(int slot) /*override*/;
 
@@ -39,6 +34,46 @@ public:
     virtual ::Container* _getContainer() const /*override*/;
 
     virtual void _init() /*override*/;
+    // NOLINTEND
+
+public:
+    // member functions
+    // NOLINTBEGIN
+#if defined(LL_PLAT_A)
+    MCNAPI HudContainerModel(::ContainerEnumName containerName, ::Player& player);
+#endif
+    // NOLINTEND
+
+public:
+    // special member functions without symbols
+    // NOLINTBEGIN
+#if !defined(LL_PLAT_A)
+    HudContainerModel(::ContainerEnumName containerName, ::Player& player);
+#endif
+    // NOLINTEND
+
+public:
+    // prevent constructor by default
+    // NOLINTBEGIN
+    HudContainerModel& operator=(HudContainerModel const&);
+    HudContainerModel();
+    HudContainerModel(HudContainerModel const&);
+    // NOLINTEND
+
+public:
+    // constructor thunks
+    // NOLINTBEGIN
+#if defined(LL_PLAT_A)
+    MCNAPI void* $constructor(::ContainerEnumName containerName, ::Player& player);
+#endif
+    // NOLINTEND
+
+public:
+    // destructor thunk
+    // NOLINTBEGIN
+#if defined(LL_PLAT_A)
+    MCNAPI void $destructor();
+#endif
     // NOLINTEND
 
 public:
@@ -53,7 +88,13 @@ public:
     MCNAPI ::Container* $_getContainer() const;
 
     MCNAPI void $_init();
+    // NOLINTEND
 
-
+public:
+    // vftables
+    // NOLINTBEGIN
+#if defined(LL_PLAT_A)
+    MCNAPI static void** $vftable();
+#endif
     // NOLINTEND
 };

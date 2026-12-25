@@ -10,9 +10,45 @@ struct StructureBlockUpdatePacketPayload {
 public:
     // member variables
     // NOLINTBEGIN
-    ::ll::TypedStorage<4, 12, ::BlockPos>             mBlockPos;
-    ::ll::TypedStorage<8, 216, ::StructureEditorData> mData;
-    ::ll::TypedStorage<1, 1, bool>                    mTrigger;
-    ::ll::TypedStorage<1, 1, bool>                    mIsWaterlogged;
+    ::BlockPos            mBlockPos;
+    ::StructureEditorData mData;
+    bool                  mTrigger;
+    bool                  mIsWaterlogged;
+    // NOLINTEND
+
+public:
+    // member functions
+    // NOLINTBEGIN
+#if defined(LL_PLAT_A)
+    MCNAPI StructureBlockUpdatePacketPayload(::BlockPos blockPos, ::StructureEditorData const& data, bool trigger);
+
+    MCNAPI ~StructureBlockUpdatePacketPayload();
+#endif
+    // NOLINTEND
+
+public:
+    // special member functions without symbols
+    // NOLINTBEGIN
+    StructureBlockUpdatePacketPayload() = default;
+
+#if !defined(LL_PLAT_A)
+    StructureBlockUpdatePacketPayload(::BlockPos blockPos, ::StructureEditorData const& data, bool trigger);
+#endif
+    // NOLINTEND
+
+public:
+    // constructor thunks
+    // NOLINTBEGIN
+#if defined(LL_PLAT_A)
+    MCNAPI void* $constructor(::BlockPos blockPos, ::StructureEditorData const& data, bool trigger);
+#endif
+    // NOLINTEND
+
+public:
+    // destructor thunk
+    // NOLINTBEGIN
+#if defined(LL_PLAT_A)
+    MCNAPI void $destructor();
+#endif
     // NOLINTEND
 };

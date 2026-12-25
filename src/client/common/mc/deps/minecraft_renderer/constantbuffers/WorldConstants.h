@@ -16,16 +16,42 @@ class WorldConstants : public ::mce::ConstantBufferConstantsBase {
 public:
     // member variables
     // NOLINTBEGIN
-    ::ll::TypedStorage<8, 8, ::mce::ShaderConstantMatrix4x4*> WORLDVIEWPROJ;
-    ::ll::TypedStorage<8, 8, ::mce::ShaderConstantMatrix4x4*> WORLD;
-    ::ll::TypedStorage<8, 8, ::mce::ShaderConstantMatrix4x4*> WORLDVIEW;
-    ::ll::TypedStorage<8, 8, ::mce::ShaderConstantMatrix4x4*> PROJ;
+    ::mce::ShaderConstantMatrix4x4* WORLDVIEWPROJ;
+    ::mce::ShaderConstantMatrix4x4* WORLD;
+    ::mce::ShaderConstantMatrix4x4* WORLDVIEW;
+    ::mce::ShaderConstantMatrix4x4* PROJ;
     // NOLINTEND
 
 public:
     // virtual functions
     // NOLINTBEGIN
     virtual void init() /*override*/;
+
+    virtual ~WorldConstants() /*override*/ = default;
+    // NOLINTEND
+
+public:
+    // member functions
+    // NOLINTBEGIN
+#if defined(LL_PLAT_A)
+    MCNAPI WorldConstants();
+#endif
+    // NOLINTEND
+
+public:
+    // special member functions without symbols
+    // NOLINTBEGIN
+#if defined(LL_PLAT_C)
+    WorldConstants() = default;
+#endif
+    // NOLINTEND
+
+public:
+    // constructor thunks
+    // NOLINTBEGIN
+#if defined(LL_PLAT_A)
+    MCNAPI void* $constructor();
+#endif
     // NOLINTEND
 
 public:

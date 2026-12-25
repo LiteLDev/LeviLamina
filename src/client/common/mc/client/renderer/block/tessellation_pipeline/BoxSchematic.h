@@ -12,10 +12,10 @@ struct BoxSchematic {
 public:
     // member variables
     // NOLINTBEGIN
-    ::ll::TypedStorage<4, 64, ::Matrix>                                                  mLocalToModelTransform;
-    ::ll::TypedStorage<4, 264, ::std::array<::ClientBlockPipeline::BoxFaceSchematic, 6>> mFaces;
-    ::ll::TypedStorage<1, 1, bool>                                                       mUsesFaceUVs;
-    ::ll::TypedStorage<1, 1, bool>                                                       mFacesHaveCull;
+    ::Matrix                                                 mLocalToModelTransform;
+    ::std::array<::ClientBlockPipeline::BoxFaceSchematic, 6> mFaces;
+    bool                                                     mUsesFaceUVs;
+    bool                                                     mFacesHaveCull;
     // NOLINTEND
 };
 

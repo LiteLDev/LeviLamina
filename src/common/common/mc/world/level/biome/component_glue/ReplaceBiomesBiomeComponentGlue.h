@@ -15,7 +15,7 @@ struct ReplaceBiomesBiomeComponentGlue : public ::IBiomeComponentGlue {
 public:
     // member variables
     // NOLINTBEGIN
-    ::ll::TypedStorage<8, 24, ::std::vector<::std::vector<::gsl::not_null<::Biome const*>>>> mTargetBiomes;
+    ::std::vector<::std::vector<::gsl::not_null<::Biome const*>>> mTargetBiomes;
     // NOLINTEND
 
 public:
@@ -25,6 +25,16 @@ public:
     resolveAndValidate(::entt::meta_any const& biomeJsonComponent, ::BiomeRegistry const& registry) /*override*/;
 
     virtual void applyToBiome(::Biome& biome, ::entt::meta_any const& biomeJsonComponent) const /*override*/;
+
+    virtual ~ReplaceBiomesBiomeComponentGlue() /*override*/ = default;
+    // NOLINTEND
+
+public:
+    // destructor thunk
+    // NOLINTBEGIN
+#if defined(LL_PLAT_A)
+    MCNAPI void $destructor();
+#endif
     // NOLINTEND
 
 public:
@@ -33,7 +43,13 @@ public:
     MCNAPI bool $resolveAndValidate(::entt::meta_any const& biomeJsonComponent, ::BiomeRegistry const& registry);
 
     MCNAPI void $applyToBiome(::Biome& biome, ::entt::meta_any const& biomeJsonComponent) const;
+    // NOLINTEND
 
-
+public:
+    // vftables
+    // NOLINTBEGIN
+#if defined(LL_PLAT_A)
+    MCNAPI static void** $vftable();
+#endif
     // NOLINTEND
 };

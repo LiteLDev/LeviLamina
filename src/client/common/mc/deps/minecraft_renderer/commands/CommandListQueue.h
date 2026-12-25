@@ -3,12 +3,9 @@
 #include "mc/_HeaderOutputPredefine.h"
 
 // auto generated inclusion list
-#include "mc/deps/core/threading/InstancedThreadLocal.h"
-#include "mc/deps/core_graphics/tasks/LambdaExecutor.h"
-#include "mc/deps/core_graphics/tasks/SpecializedScopedFrame.h"
+#if defined(LL_PLAT_A)
 #include "mc/deps/core_graphics/tasks/TaskDispatcher.h"
-#include "mc/deps/core_graphics/tasks/TaskPoolGroupExecutionPolicy.h"
-#include "mc/deps/core_graphics/tasks/TaskScheduler.h"
+#endif
 #include "mc/deps/minecraft_renderer/commands/CommandListTaskContext.h"
 
 // auto generated forward declare list
@@ -16,8 +13,13 @@
 class CommandListFuture;
 class Scheduler;
 class WorkerPool;
-struct ThreadedFrameConstantsContainer;
+#if defined(LL_PLAT_A)
 namespace cg { struct GroupPoolDescription; }
+namespace cg { template <typename T0, int T1> class TaskPoolGroupExecutionPolicy; }
+namespace cg { template <typename T0, typename T1, typename T2, typename T3, typename T4> class LambdaExecutor; }
+namespace cg { template <typename T0> class TaskScheduler; }
+namespace cg::details { template <typename T0, typename T1> class SpecializedScopedFrame; }
+#endif
 namespace mce { class RenderDevice; }
 // clang-format on
 
@@ -25,52 +27,43 @@ class CommandListQueue {
 public:
     // member variables
     // NOLINTBEGIN
-    ::ll::TypedStorage<8, 32, ::CommandListTaskContext> mGlobalContext;
-    ::ll::TypedStorage<1, 1, bool>                      mIsAsync;
-    ::ll::TypedStorage<
-        8,
-        16,
+    ::CommandListTaskContext    mGlobalContext;
+    bool                        mIsAsync;
+    ::ll::UntypedStorage<8, 16> mDragonDispatcher;
+#if defined(LL_PLAT_C)
+    ::ll::UntypedStorage<8, 8> mDragonDispatcherScope;
+#endif
+#if defined(LL_PLAT_A)
+    ::std::unique_ptr<::cg::details::SpecializedScopedFrame<
         ::cg::TaskDispatcher<::cg::TaskScheduler<::cg::LambdaExecutor<
-            nullptr_t,
-            ::cg::TaskPoolGroupExecutionPolicy<nullptr_t, 1>,
+            ::std::nullptr_t,
+            ::cg::TaskPoolGroupExecutionPolicy<::std::nullptr_t, 1>,
             ::std::string const&,
             ::std::vector<::cg::GroupPoolDescription> const&,
-            ::std::vector<::std::thread::id> const&>>>>
-        mDragonDispatcher;
-    ::ll::TypedStorage<
-        8,
-        8,
-        ::std::unique_ptr<::cg::details::SpecializedScopedFrame<
-            ::cg::TaskDispatcher<::cg::TaskScheduler<::cg::LambdaExecutor<
-                nullptr_t,
-                ::cg::TaskPoolGroupExecutionPolicy<nullptr_t, 1>,
-                ::std::string const&,
-                ::std::vector<::cg::GroupPoolDescription> const&,
-                ::std::vector<::std::thread::id> const&>>>::TaskDispatcherExecution,
-            void>>>
+            ::std::vector<::std::__thread_id> const&>>>::TaskDispatcherExecution,
+        void>>
         mDragonDispatcherScope;
-    ::ll::TypedStorage<
-        8,
-        168,
-        ::Bedrock::Threading::InstancedThreadLocal<
-            ::ThreadedFrameConstantsContainer,
-            ::std::allocator<::ThreadedFrameConstantsContainer>>>
-        mPerThreadContextConstants;
+#endif
+    ::ll::UntypedStorage<LL_PLATVAL_SC(16, 8), LL_PLATVAL_SC(112, 168)> mPerThreadContextConstants;
     // NOLINTEND
-
-public:
-    // prevent constructor by default
-    CommandListQueue();
 
 public:
     // member functions
     // NOLINTBEGIN
+#if defined(LL_PLAT_C)
     MCNAPI CommandListQueue(
         ::mce::RenderDevice&,
         ::Scheduler&                                        renderingScheduler,
         ::WorkerPool*                                       renderingPool,
         ::gsl::span<::std::reference_wrapper<::WorkerPool>> helperPools
     );
+#endif
+
+    MCNAPI ~CommandListQueue();
+
+#if defined(LL_PLAT_A)
+    MCNAPI void generateAndQueue(::std::function<void(::CommandListTaskContext&)> func);
+#endif
 
     MCNAPI ::CommandListFuture generateAsync(::std::function<void(::CommandListTaskContext&)> func);
 
@@ -79,16 +72,50 @@ public:
     MCNAPI void processCommandLists();
 
     MCNAPI void queue(::buffer_span_mut<::CommandListFuture> futures);
+
+#if defined(LL_PLAT_A)
+    MCNAPI void setAsync(bool const newValue);
+
+    MCNAPI CommandListQueue(
+        ::mce::RenderDevice&,
+        ::Scheduler&                                              renderingScheduler,
+        ::WorkerPool*                                             renderingPool,
+        ::gsl::span<::std::reference_wrapper<::WorkerPool>> const helperPools
+    );
+#endif
+    // NOLINTEND
+
+public:
+    // prevent constructor by default
+    // NOLINTBEGIN
+    CommandListQueue();
     // NOLINTEND
 
 public:
     // constructor thunks
     // NOLINTBEGIN
-    MCNAPI void* $ctor(
+#if defined(LL_PLAT_C)
+    MCNAPI void* $constructor(
         ::mce::RenderDevice&,
         ::Scheduler&                                        renderingScheduler,
         ::WorkerPool*                                       renderingPool,
         ::gsl::span<::std::reference_wrapper<::WorkerPool>> helperPools
     );
+#endif
+
+#if defined(LL_PLAT_A)
+    MCNAPI void* $constructor(
+        ::mce::RenderDevice&,
+        ::Scheduler&                                              renderingScheduler,
+        ::WorkerPool*                                             renderingPool,
+        ::gsl::span<::std::reference_wrapper<::WorkerPool>> const helperPools
+    );
+#endif
+    // NOLINTEND
+
+public:
+    // destructor thunk
+    // NOLINTBEGIN
+    MCNAPI void $destructor();
     // NOLINTEND
 };

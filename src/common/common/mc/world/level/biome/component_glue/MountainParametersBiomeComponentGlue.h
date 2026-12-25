@@ -16,7 +16,7 @@ struct MountainParametersBiomeComponentGlue : public ::IBiomeComponentGlue {
 public:
     // member variables
     // NOLINTBEGIN
-    ::ll::TypedStorage<8, 8, ::Block const*> mSteepMaterialAdjustmentBlock;
+    ::Block const* mSteepMaterialAdjustmentBlock;
     // NOLINTEND
 
 public:
@@ -25,6 +25,8 @@ public:
     virtual bool resolveAndValidate(::entt::meta_any const& biomeJsonComponent, ::BiomeRegistry const&) /*override*/;
 
     virtual void applyToBiome(::Biome& biome, ::entt::meta_any const& biomeJsonComponent) const /*override*/;
+
+    virtual ~MountainParametersBiomeComponentGlue() /*override*/ = default;
     // NOLINTEND
 
 public:
@@ -33,7 +35,13 @@ public:
     MCNAPI bool $resolveAndValidate(::entt::meta_any const& biomeJsonComponent, ::BiomeRegistry const&);
 
     MCNAPI void $applyToBiome(::Biome& biome, ::entt::meta_any const& biomeJsonComponent) const;
+    // NOLINTEND
 
-
+public:
+    // vftables
+    // NOLINTBEGIN
+#if defined(LL_PLAT_A)
+    MCNAPI static void** $vftable();
+#endif
     // NOLINTEND
 };

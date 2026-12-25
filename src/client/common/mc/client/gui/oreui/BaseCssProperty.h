@@ -13,18 +13,30 @@ struct BaseCssProperty {
 public:
     // member variables
     // NOLINTBEGIN
-    ::ll::TypedStorage<8, 32, ::std::string> mPropertyName;
+    ::std::string mPropertyName;
     // NOLINTEND
 
 public:
     // virtual functions
     // NOLINTBEGIN
-    virtual ~BaseCssProperty() = default;
+    virtual ~BaseCssProperty();
 
     virtual ::std::string convertToCss(
         ::OreUI::Styling::CssParsingOptions const& options,
         ::std::unordered_set<::std::string>&       addedProperties
     ) = 0;
+    // NOLINTEND
+
+public:
+    // special member functions without symbols
+    // NOLINTBEGIN
+    explicit BaseCssProperty(::std::string const&);
+    // NOLINTEND
+
+public:
+    // prevent constructor by default
+    // NOLINTBEGIN
+    BaseCssProperty();
     // NOLINTEND
 
 public:
@@ -43,6 +55,20 @@ public:
         ::OreUI::Styling::CssParsingOptions const& options,
         ::std::unordered_set<::std::string>&       addedProperties
     );
+    // NOLINTEND
+
+public:
+    // destructor thunk
+    // NOLINTBEGIN
+    MCNAPI void $destructor();
+    // NOLINTEND
+
+public:
+    // vftables
+    // NOLINTBEGIN
+#if defined(LL_PLAT_A)
+    MCNAPI static void** $vftable();
+#endif
     // NOLINTEND
 };
 

@@ -11,13 +11,20 @@ class BlendingBiomeProvider2D {
 public:
     // member variables
     // NOLINTBEGIN
-    ::ll::TypedStorage<8, 8, ::std::array<::BiomeIdType, 256>&> mBiomes;
-    ::ll::TypedStorage<1, 1, uchar>                             mSubChunkBlockIndex;
+    ::std::array<::BiomeIdType, 256>& mBiomes;
+    uchar                             mSubChunkBlockIndex;
+    // NOLINTEND
+
+public:
+    // special member functions without symbols
+    // NOLINTBEGIN
+    explicit BlendingBiomeProvider2D(::std::array<::BiomeIdType, 256>&);
     // NOLINTEND
 
 public:
     // prevent constructor by default
+    // NOLINTBEGIN
     BlendingBiomeProvider2D& operator=(BlendingBiomeProvider2D const&);
-    BlendingBiomeProvider2D(BlendingBiomeProvider2D const&);
     BlendingBiomeProvider2D();
+    // NOLINTEND
 };

@@ -11,8 +11,20 @@ struct ActorEquippedArmorEvent {
 public:
     // member variables
     // NOLINTBEGIN
-    ::ll::TypedStorage<8, 24, ::WeakEntityRef>                 mEntity;
-    ::ll::TypedStorage<8, 128, ::ItemInstance const>           mArmor;
-    ::ll::TypedStorage<4, 4, ::SharedTypes::Legacy::ArmorSlot> mSlot;
+    ::WeakEntityRef                  mEntity;
+    ::ItemInstance const             mArmor;
+    ::SharedTypes::Legacy::ArmorSlot mSlot;
+    // NOLINTEND
+
+public:
+    // member functions
+    // NOLINTBEGIN
+    MCNAPI ~ActorEquippedArmorEvent();
+    // NOLINTEND
+
+public:
+    // destructor thunk
+    // NOLINTBEGIN
+    MCNAPI void $destructor();
     // NOLINTEND
 };

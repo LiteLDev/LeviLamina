@@ -11,20 +11,15 @@ struct AnvilScreenControllerProxyCallbacks {
 public:
     // member variables
     // NOLINTBEGIN
-    ::ll::TypedStorage<8, 64, ::std::function<void(int)>>                            mAddItemFirstSlot;
-    ::ll::TypedStorage<8, 64, ::std::function<void(int)>>                            mAddItemSecondSlot;
-    ::ll::TypedStorage<8, 64, ::std::function<void(::std::string const&)>>           mSetName;
-    ::ll::TypedStorage<8, 64, ::std::function<::ItemStackBase const&()>>             mGetResultItem;
-    ::ll::TypedStorage<8, 64, ::std::function<::std::string const()>>                mGetFilteredResultName;
-    ::ll::TypedStorage<8, 64, ::std::function<void(int, ::std::string const&, int)>> mAutoPlace;
-    ::ll::TypedStorage<8, 64, ::std::function<bool()>>                               mCanBeClosedByServer;
-    ::ll::TypedStorage<8, 64, ::std::function<void()>>                               mLeaveScreen;
+    ::std::function<void(int)>                            mAddItemFirstSlot;
+    ::std::function<void(int)>                            mAddItemSecondSlot;
+    ::std::function<void(::std::string const&)>           mSetName;
+    ::std::function<::ItemStackBase const&()>             mGetResultItem;
+    ::std::function<::std::string const()>                mGetFilteredResultName;
+    ::std::function<void(int, ::std::string const&, int)> mAutoPlace;
+    ::std::function<bool()>                               mCanBeClosedByServer;
+    ::std::function<void()>                               mLeaveScreen;
     // NOLINTEND
-
-public:
-    // prevent constructor by default
-    AnvilScreenControllerProxyCallbacks& operator=(AnvilScreenControllerProxyCallbacks const&);
-    AnvilScreenControllerProxyCallbacks();
 
 public:
     // member functions
@@ -35,14 +30,20 @@ public:
     // NOLINTEND
 
 public:
+    // prevent constructor by default
+    // NOLINTBEGIN
+    AnvilScreenControllerProxyCallbacks& operator=(AnvilScreenControllerProxyCallbacks const&);
+    // NOLINTEND
+
+public:
     // constructor thunks
     // NOLINTBEGIN
-    MCNAPI void* $ctor(::AnvilScreenControllerProxyCallbacks const&);
+    MCNAPI void* $constructor(::AnvilScreenControllerProxyCallbacks const&);
     // NOLINTEND
 
 public:
     // destructor thunk
     // NOLINTBEGIN
-    MCNAPI void $dtor();
+    MCNAPI void $destructor();
     // NOLINTEND
 };

@@ -15,23 +15,31 @@ class SubChunkInterlocker {
 public:
     // member variables
     // NOLINTBEGIN
-    ::ll::TypedStorage<8, 24, ::SpinLockImpl>               mSpinLock;
-    ::ll::TypedStorage<8, 24, ::std::vector<::SubChunkPos>> mLocked3x3x3SubChunks;
+    ::SpinLockImpl               mSpinLock;
+    ::std::vector<::SubChunkPos> mLocked3x3x3SubChunks;
     // NOLINTEND
 
 public:
     // member functions
     // NOLINTBEGIN
-#ifdef LL_PLAT_C
+#if !defined(LL_PLAT_S)
     MCNAPI bool tryLock3x3x3(::SubChunkPos const& center);
 #endif
 
     MCNAPI bool tryLock3x3xN(::SubChunkPos const& bottom, int top);
 
-#ifdef LL_PLAT_C
+#if !defined(LL_PLAT_S)
     MCNAPI void unlock3x3x3(::SubChunkPos const& center);
 #endif
 
     MCNAPI void unlock3x3xN(::SubChunkPos const& bottom, int top);
+    // NOLINTEND
+
+public:
+    // special member functions without symbols
+    // NOLINTBEGIN
+    SubChunkInterlocker() = default;
+
+    ~SubChunkInterlocker() = default;
     // NOLINTEND
 };

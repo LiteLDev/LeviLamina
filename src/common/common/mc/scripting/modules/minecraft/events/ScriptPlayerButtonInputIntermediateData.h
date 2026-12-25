@@ -7,15 +7,32 @@
 #include "mc/input/ScriptingInputButtonState.h"
 #include "mc/scripting/modules/minecraft/actor/ScriptActorData.h"
 
+// auto generated forward declare list
+// clang-format off
+class Player;
+// clang-format on
+
 namespace ScriptModuleMinecraft {
 
 struct ScriptPlayerButtonInputIntermediateData {
 public:
     // member variables
     // NOLINTBEGIN
-    ::ll::TypedStorage<8, 96, ::ScriptModuleMinecraft::ScriptActorData> mPlayer;
-    ::ll::TypedStorage<4, 4, ::ScriptingInputButton>                    mButton;
-    ::ll::TypedStorage<4, 4, ::ScriptingInputButtonState>               mNewState;
+    ::ScriptModuleMinecraft::ScriptActorData mPlayer;
+    ::ScriptingInputButton                   mButton;
+    ::ScriptingInputButtonState              mNewState;
+    // NOLINTEND
+
+public:
+    // special member functions without symbols
+    // NOLINTBEGIN
+    ScriptPlayerButtonInputIntermediateData(::Player const&, ::ScriptingInputButton, ::ScriptingInputButtonState);
+    // NOLINTEND
+
+public:
+    // prevent constructor by default
+    // NOLINTBEGIN
+    ScriptPlayerButtonInputIntermediateData();
     // NOLINTEND
 };
 

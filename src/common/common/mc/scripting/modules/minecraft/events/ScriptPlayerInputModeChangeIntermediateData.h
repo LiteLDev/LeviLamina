@@ -6,15 +6,32 @@
 #include "mc/deps/input/InputMode.h"
 #include "mc/scripting/modules/minecraft/actor/ScriptActorData.h"
 
+// auto generated forward declare list
+// clang-format off
+class Player;
+// clang-format on
+
 namespace ScriptModuleMinecraft {
 
 struct ScriptPlayerInputModeChangeIntermediateData {
 public:
     // member variables
     // NOLINTBEGIN
-    ::ll::TypedStorage<8, 96, ::ScriptModuleMinecraft::ScriptActorData> mPlayer;
-    ::ll::TypedStorage<4, 4, ::InputMode>                               mNewInputModeUsed;
-    ::ll::TypedStorage<4, 4, ::InputMode>                               mPreviousInputModeUsed;
+    ::ScriptModuleMinecraft::ScriptActorData mPlayer;
+    ::InputMode                              mNewInputModeUsed;
+    ::InputMode                              mPreviousInputModeUsed;
+    // NOLINTEND
+
+public:
+    // special member functions without symbols
+    // NOLINTBEGIN
+    ScriptPlayerInputModeChangeIntermediateData(::Player const&, ::InputMode, ::InputMode);
+    // NOLINTEND
+
+public:
+    // prevent constructor by default
+    // NOLINTBEGIN
+    ScriptPlayerInputModeChangeIntermediateData();
     // NOLINTEND
 };
 

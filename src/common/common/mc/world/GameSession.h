@@ -5,13 +5,14 @@
 // auto generated inclusion list
 #include "mc/common/SubClientId.h"
 #include "mc/deps/core/utility/NonOwnerPointer.h"
-#include "mc/deps/ecs/gamerefs_entity/EntityContext.h"
+#include "mc/deps/ecs/gamerefs_entity/GameRefsEntity.h"
 #include "mc/deps/game_refs/OwnerPtr.h"
 #include "mc/network/ClientOrServerNetworkSystemRef.h"
 
 // auto generated forward declare list
 // clang-format off
 class ClientNetworkSystem;
+class EntityContext;
 class Level;
 class LoopbackPacketSender;
 class NetEventCallback;
@@ -23,25 +24,19 @@ class GameSession {
 public:
     // member variables
     // NOLINTBEGIN
-    ::ll::TypedStorage<8, 16, ::ClientOrServerNetworkSystemRef>         mNetwork;
-    ::ll::TypedStorage<8, 32, ::OwnerPtr<::EntityContext>>              mLevelEntity;
-    ::ll::TypedStorage<8, 24, ::Bedrock::NonOwnerPointer<::Level>>      mLevel;
-    ::ll::TypedStorage<8, 8, ::std::unique_ptr<::ServerNetworkHandler>> mServerNetworkHandler;
-    ::ll::TypedStorage<8, 8, ::std::unique_ptr<::NetEventCallback>>     mLegacyClientNetworkHandler;
-    ::ll::TypedStorage<8, 8, ::LoopbackPacketSender&>                   mLoopbackPacketSender;
-    ::ll::TypedStorage<1, 1, ::SubClientId>                             mClientSubId;
+    ::ClientOrServerNetworkSystemRef          mNetwork;
+    ::OwnerPtr<::EntityContext>               mLevelEntity;
+    ::Bedrock::NonOwnerPointer<::Level>       mLevel;
+    ::std::unique_ptr<::ServerNetworkHandler> mServerNetworkHandler;
+    ::std::unique_ptr<::NetEventCallback>     mLegacyClientNetworkHandler;
+    ::LoopbackPacketSender&                   mLoopbackPacketSender;
+    ::SubClientId                             mClientSubId;
     // NOLINTEND
-
-public:
-    // prevent constructor by default
-    GameSession& operator=(GameSession const&);
-    GameSession(GameSession const&);
-    GameSession();
 
 public:
     // member functions
     // NOLINTBEGIN
-#ifdef LL_PLAT_C
+#if defined(LL_PLAT_C)
     MCNAPI GameSession(
         ::ClientNetworkSystem&                network,
         ::std::unique_ptr<::NetEventCallback> legacyClientNetworkHandler,
@@ -50,7 +45,7 @@ public:
     );
 #endif
 
-#ifdef LL_PLAT_S
+#if defined(LL_PLAT_S)
     MCNAPI GameSession(
         ::ServerNetworkSystem&                                               network,
         ::std::unique_ptr<::ServerNetworkHandler>                            serverNetworkHandler,
@@ -60,20 +55,20 @@ public:
     );
 #endif
 
-#ifdef LL_PLAT_C
+    MCNAPI ~GameSession();
+
+#if defined(LL_PLAT_C)
     MCNAPI ::Bedrock::NonOwnerPointer<::NetEventCallback> getNetEventCallback();
 #endif
 
     MCNAPI void setLevel(::std::pair<::std::unique_ptr<::Level>, ::OwnerPtr<::EntityContext>> levelEntity);
-
-    MCNAPI ~GameSession();
     // NOLINTEND
 
 public:
-    // constructor thunks
+    // special member functions without symbols
     // NOLINTBEGIN
-#ifdef LL_PLAT_C
-    MCNAPI void* $ctor(
+#if !defined(LL_PLAT_C)
+    GameSession(
         ::ClientNetworkSystem&                network,
         ::std::unique_ptr<::NetEventCallback> legacyClientNetworkHandler,
         ::LoopbackPacketSender&               loopbackPacketSender,
@@ -81,8 +76,39 @@ public:
     );
 #endif
 
-#ifdef LL_PLAT_S
-    MCNAPI void* $ctor(
+#if !defined(LL_PLAT_S)
+    GameSession(
+        ::ServerNetworkSystem&                                               network,
+        ::std::unique_ptr<::ServerNetworkHandler>                            serverNetworkHandler,
+        ::LoopbackPacketSender&                                              loopbackPacketSender,
+        ::std::pair<::std::unique_ptr<::Level>, ::OwnerPtr<::EntityContext>> levelEntity,
+        ::SubClientId                                                        subid
+    );
+#endif
+    // NOLINTEND
+
+public:
+    // prevent constructor by default
+    // NOLINTBEGIN
+    GameSession& operator=(GameSession const&);
+    GameSession();
+    GameSession(GameSession const&);
+    // NOLINTEND
+
+public:
+    // constructor thunks
+    // NOLINTBEGIN
+#if defined(LL_PLAT_C)
+    MCNAPI void* $constructor(
+        ::ClientNetworkSystem&                network,
+        ::std::unique_ptr<::NetEventCallback> legacyClientNetworkHandler,
+        ::LoopbackPacketSender&               loopbackPacketSender,
+        ::SubClientId                         subid
+    );
+#endif
+
+#if defined(LL_PLAT_S)
+    MCNAPI void* $constructor(
         ::ServerNetworkSystem&                                               network,
         ::std::unique_ptr<::ServerNetworkHandler>                            serverNetworkHandler,
         ::LoopbackPacketSender&                                              loopbackPacketSender,
@@ -95,6 +121,6 @@ public:
 public:
     // destructor thunk
     // NOLINTBEGIN
-    MCNAPI void $dtor();
+    MCNAPI void $destructor();
     // NOLINTEND
 };

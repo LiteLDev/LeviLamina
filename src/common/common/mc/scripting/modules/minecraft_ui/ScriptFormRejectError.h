@@ -17,19 +17,20 @@ class ScriptFormRejectError : public ::Scripting::BaseError {
 public:
     // member variables
     // NOLINTBEGIN
-    ::ll::UntypedStorage<4, 4> mUnk6a5531;
+    ::ll::UntypedStorage<4, 4> mUnk2d3db5;
     // NOLINTEND
-
-public:
-    // prevent constructor by default
-    ScriptFormRejectError& operator=(ScriptFormRejectError const&);
-    ScriptFormRejectError(ScriptFormRejectError const&);
-    ScriptFormRejectError();
 
 public:
     // member functions
     // NOLINTBEGIN
     MCNAPI explicit ScriptFormRejectError(::ScriptModuleMinecraftServerUI::ScriptFormRejectReason reason);
+    // NOLINTEND
+
+public:
+    // prevent constructor by default
+    // NOLINTBEGIN
+    ScriptFormRejectError& operator=(ScriptFormRejectError const&);
+    ScriptFormRejectError();
     // NOLINTEND
 
 public:
@@ -41,7 +42,7 @@ public:
 public:
     // constructor thunks
     // NOLINTBEGIN
-    MCNAPI void* $ctor(::ScriptModuleMinecraftServerUI::ScriptFormRejectReason reason);
+    MCNAPI void* $constructor(::ScriptModuleMinecraftServerUI::ScriptFormRejectReason reason);
     // NOLINTEND
 };
 

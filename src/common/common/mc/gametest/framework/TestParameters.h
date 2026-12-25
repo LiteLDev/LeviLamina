@@ -17,14 +17,14 @@ struct TestParameters {
 public:
     // member variables
     // NOLINTBEGIN
-    ::ll::TypedStorage<4, 12, ::BlockPos> mTestPos;
-    ::ll::TypedStorage<1, 1, bool>        mStopOnFailure;
-    ::ll::TypedStorage<1, 1, bool>        mStopOtherTestsOnFailure;
-    ::ll::TypedStorage<4, 4, int>         mRepeatCount;
-    ::ll::TypedStorage<4, 4, int>         mTestsPerRow;
-    ::ll::TypedStorage<4, 4, int>         mMaxTestsPerBatch;
-    ::ll::TypedStorage<8, 24, ::std::vector<::std::shared_ptr<::gametest::BaseGameTestFunction>>> mtestFunctions;
-    ::ll::TypedStorage<1, 1, ::Rotation>                                                          mRotation;
+    ::BlockPos                                                         mTestPos;
+    bool                                                               mStopOnFailure;
+    bool                                                               mStopOtherTestsOnFailure;
+    int                                                                mRepeatCount;
+    int                                                                mTestsPerRow;
+    int                                                                mMaxTestsPerBatch;
+    ::std::vector<::std::shared_ptr<::gametest::BaseGameTestFunction>> mtestFunctions;
+    ::Rotation                                                         mRotation;
     // NOLINTEND
 
 public:
@@ -36,7 +36,7 @@ public:
 public:
     // destructor thunk
     // NOLINTBEGIN
-    MCNAPI void $dtor();
+    MCNAPI void $destructor();
     // NOLINTEND
 };
 

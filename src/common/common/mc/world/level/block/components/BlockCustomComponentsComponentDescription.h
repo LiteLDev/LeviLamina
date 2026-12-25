@@ -9,9 +9,12 @@
 // clang-format off
 class BlockComponentStorage;
 class CompoundTag;
-struct BlockCustomComponentData;
+#if defined(LL_PLAT_A)
+class SemVersion;
+#endif
 namespace cereal { class DynamicValue; }
 namespace cereal { struct ReflectionCtx; }
+struct BlockCustomComponentData;
 // clang-format on
 
 class BlockCustomComponentsComponentDescription : public ::BlockComponentDescription {
@@ -26,23 +29,20 @@ public:
     public:
         // member variables
         // NOLINTBEGIN
-        ::ll::TypedStorage<1, 1, bool> overridePlayerInteract;
-        ::ll::TypedStorage<1, 1, bool> overridePlayerPlacing;
+        bool overridePlayerInteract;
+        bool overridePlayerPlacing;
         // NOLINTEND
     };
 
 public:
     // member variables
     // NOLINTBEGIN
-    ::ll::TypedStorage<8, 24, ::std::vector<::BlockCustomComponentData>> mCustomComponentData;
-    ::ll::TypedStorage<
-        8,
-        64,
-        ::std::unordered_map<::std::string, ::BlockCustomComponentsComponentDescription::ComponentOverrides>>
-                                   mComponentOverrides;
-    ::ll::TypedStorage<1, 1, bool> mIsCustomComponentsV1;
-    ::ll::TypedStorage<1, 1, bool> mHasPlayerInteractEvent;
-    ::ll::TypedStorage<1, 1, bool> mHasPlayerPlacingEvent;
+    ::std::vector<::BlockCustomComponentData> mCustomComponentData;
+    ::std::unordered_map<::std::string, ::BlockCustomComponentsComponentDescription::ComponentOverrides>
+         mComponentOverrides;
+    bool mIsCustomComponentsV1;
+    bool mHasPlayerInteractEvent;
+    bool mHasPlayerPlacingEvent;
     // NOLINTEND
 
 public:
@@ -57,6 +57,8 @@ public:
     virtual ::std::unique_ptr<::CompoundTag> buildNetworkTag(::cereal::ReflectionCtx const& ctx) const /*override*/;
 
     virtual void initializeFromNetwork(::CompoundTag const& tag, ::cereal::ReflectionCtx const& ctx) /*override*/;
+
+    virtual ~BlockCustomComponentsComponentDescription() /*override*/ = default;
     // NOLINTEND
 
 public:
@@ -71,9 +73,25 @@ public:
     // NOLINTEND
 
 public:
+    // static functions
+    // NOLINTBEGIN
+#if defined(LL_PLAT_A)
+    MCNAPI static ::SemVersion getV2ReleaseVersion();
+#endif
+    // NOLINTEND
+
+public:
     // static variables
     // NOLINTBEGIN
     MCNAPI static ::std::string const& NameID();
+    // NOLINTEND
+
+public:
+    // destructor thunk
+    // NOLINTBEGIN
+#if defined(LL_PLAT_A)
+    MCNAPI void $destructor();
+#endif
     // NOLINTEND
 
 public:
@@ -88,8 +106,6 @@ public:
     MCNAPI ::std::unique_ptr<::CompoundTag> $buildNetworkTag(::cereal::ReflectionCtx const& ctx) const;
 
     MCNAPI void $initializeFromNetwork(::CompoundTag const& tag, ::cereal::ReflectionCtx const& ctx);
-
-
     // NOLINTEND
 
 public:

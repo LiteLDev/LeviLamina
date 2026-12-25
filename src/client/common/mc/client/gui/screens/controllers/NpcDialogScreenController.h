@@ -9,10 +9,11 @@
 
 // auto generated forward declare list
 // clang-format off
+class ClientInstanceScreenModel;
 class Player;
+namespace Json { class Value; }
 struct ActorUniqueID;
 struct INpcDialogueData;
-namespace Json { class Value; }
 // clang-format on
 
 class NpcDialogScreenController : public ::ClientInstanceScreenController, public ::NpcEventListener {
@@ -28,21 +29,15 @@ public:
 public:
     // member variables
     // NOLINTBEGIN
-    ::ll::TypedStorage<8, 8, ::Player&>                                     mPlayer;
-    ::ll::TypedStorage<8, 16, ::std::shared_ptr<::INpcDialogueData>>        mDialogueData;
-    ::ll::TypedStorage<1, 1, ::NpcDialogScreenController::InteractionState> mState;
+    ::Player&                                     mPlayer;
+    ::std::shared_ptr<::INpcDialogueData>         mDialogueData;
+    ::NpcDialogScreenController::InteractionState mState;
     // NOLINTEND
-
-public:
-    // prevent constructor by default
-    NpcDialogScreenController& operator=(NpcDialogScreenController const&);
-    NpcDialogScreenController(NpcDialogScreenController const&);
-    NpcDialogScreenController();
 
 public:
     // virtual functions
     // NOLINTBEGIN
-    virtual ~NpcDialogScreenController() /*override*/ = default;
+    virtual ~NpcDialogScreenController() /*override*/;
 
     virtual void onCreation() /*override*/;
 
@@ -56,7 +51,41 @@ public:
 public:
     // member functions
     // NOLINTBEGIN
+#if defined(LL_PLAT_C)
     MCNAPI void _leaveScreen(bool performClosingActions);
+#endif
+
+#if defined(LL_PLAT_A)
+    MCNAPI void _runCloseActions();
+
+    MCNAPI void _runOpenActions();
+#endif
+    // NOLINTEND
+
+public:
+    // special member functions without symbols
+    // NOLINTBEGIN
+    NpcDialogScreenController(
+        ::std::shared_ptr<::ClientInstanceScreenModel>,
+        ::Player&,
+        ::std::shared_ptr<::INpcDialogueData>
+    );
+    // NOLINTEND
+
+public:
+    // prevent constructor by default
+    // NOLINTBEGIN
+    NpcDialogScreenController& operator=(NpcDialogScreenController const&);
+    NpcDialogScreenController();
+    NpcDialogScreenController(NpcDialogScreenController const&);
+    // NOLINTEND
+
+public:
+    // destructor thunk
+    // NOLINTBEGIN
+#if defined(LL_PLAT_A)
+    MCNAPI void $destructor();
+#endif
     // NOLINTEND
 
 public:
@@ -69,5 +98,17 @@ public:
     MCNAPI ::EventResult $onNpcDialogueDataChange(::std::shared_ptr<::INpcDialogueData> data);
 
     MCNAPI ::EventResult $onNpcInteractScreenClose(::ActorUniqueID npcId, bool performClosingActions);
+    // NOLINTEND
+
+public:
+    // vftables
+    // NOLINTBEGIN
+#if defined(LL_PLAT_A)
+    MCNAPI static void** $vftable();
+
+    MCNAPI static void** $vftableForEnableNonOwnerReferences();
+
+    MCNAPI static void** $vftableForNpcEventListener();
+#endif
     // NOLINTEND
 };

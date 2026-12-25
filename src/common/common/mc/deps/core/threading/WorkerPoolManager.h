@@ -8,8 +8,8 @@
 
 // auto generated forward declare list
 // clang-format off
-struct WorkerPoolConfig;
 namespace Bedrock { class WorkerPoolHandleInterface; }
+struct WorkerPoolConfig;
 // clang-format on
 
 namespace Bedrock {
@@ -28,6 +28,10 @@ public:
     ) = 0;
 
     virtual void tick() = 0;
+
+#if defined(LL_PLAT_A)
+    virtual ~WorkerPoolManager() /*override*/ = default;
+#endif
     // NOLINTEND
 };
 

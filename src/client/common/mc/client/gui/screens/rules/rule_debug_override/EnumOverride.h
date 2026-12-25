@@ -4,12 +4,12 @@
 
 namespace RuleDebugOverride {
 
-class EnumOverride {
+class EnumOverride : public ::ll::IndirectReturn<EnumOverride> {
 public:
     // member variables
     // NOLINTBEGIN
-    ::ll::TypedStorage<1, 1, bool> mIsOverriden;
-    ::ll::TypedStorage<4, 4, int>  mValue;
+    bool mIsOverriden;
+    int  mValue;
     // NOLINTEND
 };
 

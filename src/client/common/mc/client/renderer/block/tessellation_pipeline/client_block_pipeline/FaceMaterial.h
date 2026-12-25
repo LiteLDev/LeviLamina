@@ -13,8 +13,8 @@ struct FaceMaterial {
 public:
     // member variables
     // NOLINTBEGIN
-    ::ll::TypedStorage<8, 8, ::ClientBlockPipeline::Material const*> mMaterial;
-    ::ll::TypedStorage<1, 1, uchar>                                  mTextureIndex;
+    ::ClientBlockPipeline::Material const* mMaterial;
+    uchar                                  mTextureIndex;
     // NOLINTEND
 };
 

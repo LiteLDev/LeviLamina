@@ -21,6 +21,8 @@ public:
     virtual bool test(::BlockPos, ::BlockPos, ::BlockPos, ::IRandom&) const /*override*/;
 
     virtual void appendMetadataKey(::Util::XXHash& hash) const /*override*/;
+
+    virtual ~AlwaysTrue() /*override*/ = default;
     // NOLINTEND
 
 public:
@@ -29,8 +31,6 @@ public:
     MCNAPI bool $test(::BlockPos, ::BlockPos, ::BlockPos, ::IRandom&) const;
 
     MCNAPI void $appendMetadataKey(::Util::XXHash& hash) const;
-
-
     // NOLINTEND
 
 public:

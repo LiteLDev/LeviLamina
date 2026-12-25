@@ -21,6 +21,9 @@ class BoneOrientation;
 class Cube;
 class DataDrivenGeometry;
 class GeometryPtr;
+#if defined(LL_PLAT_A)
+class MaterialVariants;
+#endif
 class Matrix;
 class MinecraftGameplayGraphicsResources;
 class Model;
@@ -44,81 +47,94 @@ public:
     public:
         // member variables
         // NOLINTBEGIN
-        ::ll::UntypedStorage<8, 32> mUnk6a7c78;
-        ::ll::UntypedStorage<8, 56> mUnkddeb87;
-        ::ll::UntypedStorage<4, 12> mUnk202e6d;
-        ::ll::UntypedStorage<4, 12> mUnkb2c2b2;
-        ::ll::UntypedStorage<4, 12> mUnka0bfb0;
-        ::ll::UntypedStorage<4, 12> mUnkc2fbc4;
-        ::ll::UntypedStorage<1, 1>  mUnka93767;
+        ::ll::UntypedStorage<8, LL_PLATVAL_SC(24, 32)> mUnkab2649;
+        ::ll::UntypedStorage<8, LL_PLATVAL_SC(48, 56)> mUnk9ecfa5;
+        ::ll::UntypedStorage<4, 12>                    mUnkf9b879;
+        ::ll::UntypedStorage<4, 12>                    mUnkfd76aa;
+        ::ll::UntypedStorage<4, 12>                    mUnk734730;
+        ::ll::UntypedStorage<4, 12>                    mUnkd1e644;
+        ::ll::UntypedStorage<1, 1>                     mUnka93767;
+        // NOLINTEND
+
+    public:
+        // member functions
+        // NOLINTBEGIN
+#if defined(LL_PLAT_C)
+        MCNAPI TextureMesh(::ModelPart::TextureMesh const&);
+#endif
         // NOLINTEND
 
     public:
         // prevent constructor by default
+        // NOLINTBEGIN
+#if defined(LL_PLAT_C)
         TextureMesh& operator=(TextureMesh const&);
-        TextureMesh(TextureMesh const&);
         TextureMesh();
+#endif
+        // NOLINTEND
+
+    public:
+        // constructor thunks
+        // NOLINTBEGIN
+#if defined(LL_PLAT_C)
+        MCNAPI void* $constructor(::ModelPart::TextureMesh const&);
+#endif
+        // NOLINTEND
     };
 
 public:
     // member variables
     // NOLINTBEGIN
-    ::ll::TypedStorage<8, 48, ::HashedString>                          mName;
-    ::ll::TypedStorage<4, 12, ::Vec3>                                  mPos;
-    ::ll::TypedStorage<4, 12, ::Vec3>                                  mOffset;
-    ::ll::TypedStorage<4, 12, ::Vec3>                                  mRot;
-    ::ll::TypedStorage<4, 12, ::Vec3>                                  mScale;
-    ::ll::TypedStorage<4, 12, ::Vec3>                                  mWorldPos;
-    ::ll::TypedStorage<4, 24, ::AABB>                                  mAABB;
-    ::ll::TypedStorage<4, 4, int>                                      mGroupIndex;
-    ::ll::TypedStorage<4, 4, int>                                      mPartIndex;
-    ::ll::TypedStorage<4, 4, int>                                      mMeshIndex;
-    ::ll::TypedStorage<4, 4, int>                                      mBoneOrientationIndex;
-    ::ll::TypedStorage<8, 24, ::std::vector<::ModelPartLocator>>       mLocators;
-    ::ll::TypedStorage<8, 16, ::ExpressionNode>                        mBinding;
-    ::ll::TypedStorage<1, 1, ::BoneAnimationRelativeMode>              mRotationRelativeMode;
-    ::ll::TypedStorage<1, 1, bool>                                     mDebug;
-    ::ll::TypedStorage<4, 4, int const>                                IndexNotSet;
-    ::ll::TypedStorage<1, 1, bool>                                     mMirror;
-    ::ll::TypedStorage<1, 1, bool>                                     mVisible;
-    ::ll::TypedStorage<4, 4, int>                                      mSkinnedMeshGroupIdentifier;
-    ::ll::TypedStorage<8, 24, ::std::vector<::Cube>>                   mCubes;
-    ::ll::TypedStorage<8, 24, ::std::vector<::ModelPart::TextureMesh>> mTextureMeshes;
-    ::ll::TypedStorage<8, 128, ::Geometry::NodePolyMesh>               mPolyMesh;
-    ::ll::TypedStorage<8, 8, ::ModelPart*>                             mParent;
-    ::ll::TypedStorage<8, 24, ::std::vector<::ModelPart*>>             mChildren;
-    ::ll::TypedStorage<4, 8, ::Vec2>                                   mTexSize;
-    ::ll::TypedStorage<8, 16, ::TextureOffset>                         mTexOffs;
-    ::ll::TypedStorage<1, 1, bool>                                     mNeverRender;
-    ::ll::TypedStorage<4, 12, ::Vec3>                                  mOriginPos;
-    ::ll::TypedStorage<1, 1, bool>                                     mHasColor;
-    ::ll::TypedStorage<1, 1, bool>                                     mMaterialExpressionsNeedColorVertexFormatField;
-    ::ll::TypedStorage<
-        8,
-        48,
-        ::brstd::flat_map<
-            ::RenderController const*,
-            ::ExpressionNode,
-            ::std::less<::RenderController const*>,
-            ::std::vector<::RenderController const*>,
-            ::std::vector<::ExpressionNode>>>
-                                                                                                 mIsVisibleMap;
-    ::ll::TypedStorage<8, 64, ::std::unordered_map<::RenderController const*, ::ExpressionNode>> mMaterialExpressionMap;
+    ::HashedString                          mName;
+    ::Vec3                                  mPos;
+    ::Vec3                                  mOffset;
+    ::Vec3                                  mRot;
+    ::Vec3                                  mScale;
+    ::Vec3                                  mWorldPos;
+    ::AABB                                  mAABB;
+    int                                     mGroupIndex;
+    int                                     mPartIndex;
+    int                                     mMeshIndex;
+    int                                     mBoneOrientationIndex;
+    ::std::vector<::ModelPartLocator>       mLocators;
+    ::ExpressionNode                        mBinding;
+    ::BoneAnimationRelativeMode             mRotationRelativeMode;
+    bool                                    mDebug;
+    int const                               IndexNotSet;
+    bool                                    mMirror;
+    bool                                    mVisible;
+    int                                     mSkinnedMeshGroupIdentifier;
+    ::std::vector<::Cube>                   mCubes;
+    ::std::vector<::ModelPart::TextureMesh> mTextureMeshes;
+    ::Geometry::NodePolyMesh                mPolyMesh;
+    ::ModelPart*                            mParent;
+    ::std::vector<::ModelPart*>             mChildren;
+    ::Vec2                                  mTexSize;
+    ::TextureOffset                         mTexOffs;
+    bool                                    mNeverRender;
+    ::Vec3                                  mOriginPos;
+    bool                                    mHasColor;
+    bool                                    mMaterialExpressionsNeedColorVertexFormatField;
+    ::brstd::flat_map<
+        ::RenderController const*,
+        ::ExpressionNode,
+        ::std::less<::RenderController const*>,
+        ::std::vector<::RenderController const*>,
+        ::std::vector<::ExpressionNode>>
+                                                                      mIsVisibleMap;
+    ::std::unordered_map<::RenderController const*, ::ExpressionNode> mMaterialExpressionMap;
     // NOLINTEND
-
-public:
-    // prevent constructor by default
-    ModelPart& operator=(ModelPart const&);
-    ModelPart(ModelPart const&);
-    ModelPart();
 
 public:
     // member functions
     // NOLINTBEGIN
     MCNAPI ModelPart(::ModelPart&& rhs);
 
-    MCAPI ModelPart(int xTexOffs, int yTexOffs, int texWidth, int texHeight);
+    LL_PLATVAL_SC(MCNAPI, MCAPI) ModelPart(int xTexOffs, int yTexOffs, int texWidth, int texHeight);
 
+    LL_PLATVAL_SC(MCNAPI, MCAPI) ~ModelPart();
+
+#if defined(LL_PLAT_C)
     MCNAPI void _copyBoneMatricesToSkinnedMeshes(
         ::RenderParams&                      renderParams,
         ::gsl::span<::BoneOrientation const> boneOrientations,
@@ -126,17 +142,29 @@ public:
         ::DataDrivenGeometry&                geo,
         bool                                 deferred
     );
+#endif
 
-    MCAPI void addBox(::Vec3 const& point0, ::Vec3 const& extents, bool mirror, float g, ::mce::Color const& color);
+    LL_PLATVAL_SC(MCNAPI, MCAPI)
+    void addBox(::Vec3 const& point0, ::Vec3 const& extents, bool mirror, float g, ::mce::Color const& color);
+
+#if defined(LL_PLAT_A)
+    MCNAPI ::ModelPart&
+    addBoxMapTex(::Vec3 const& point0, ::Vec3 const& extents, ::TextureOffset const& inTexOffset, bool mirror, float g);
+
+    MCNAPI void addChild(::ModelPart* child);
+
+    MCNAPI void assignPartToGroup(::Model& model, bool forceToUniqueGroup);
+#endif
 
     MCNAPI void assignPartToGroup(::Model& model, bool forceToUniqueGroup, ::DataDrivenGeometry* owningGeometry);
 
-    MCAPI void compileCubes(::Tessellator& tessellator);
+    LL_PLATVAL_SC(MCNAPI, MCAPI) void compileCubes(::Tessellator& tessellator);
 
     MCNAPI void compileQuads(::MinecraftGameplayGraphicsResources& gameplayResources, ::Tessellator& tessellator);
 
     MCNAPI void compileTris(::Tessellator& tessellator);
 
+#if defined(LL_PLAT_C)
     MCNAPI void copyBoneMatricesToActor(
         ::RenderParams&                      renderParams,
         ::gsl::span<::BoneOrientation const> boneOrientations,
@@ -150,24 +178,53 @@ public:
         ::RenderController const*            renderControllerId,
         ::DataDrivenGeometry&                geo
     );
+#endif
 
     MCNAPI void expandAABB(::AABB& bb) const;
 
-    MCNAPI void LL_CC_V generateBoneTransformMatrices(
-        ::gsl::span<::BoneOrientation> boneOrientations,
-        ::DirectX::XMMATRIX const      boneToEntitySpaceMatrix
-    ) const;
+#if defined(LL_PLAT_A)
+    MCNAPI void expandAABBWithCompiledGeometry(::AABB& bb) const;
+
+    MCNAPI bool getNeverRender() const;
+
+    MCNAPI ::Vec3 const& getOrigin() const;
+
+    MCNAPI ::ModelPart* getParent() const;
+
+    MCNAPI void getPolyCounts(int& triVertexCount, int& quadVertexCount);
+
+    MCNAPI void getTotalPolyCounts(uint64& triVertexCount, uint64& quadVertexCount) const;
+
+    MCNAPI bool hasGeometry() const;
+#endif
 
     MCNAPI bool isVisible(::RenderParams& renderParams, ::RenderController const* renderControllerId) const;
 
+#if defined(LL_PLAT_C)
     MCAPI bool load(::GeometryPtr source, ::std::string_view nodeName, ::ModelPart* parentPart);
+#endif
 
+#if defined(LL_PLAT_A)
+    MCNAPI bool load(::GeometryPtr const source, ::std::string_view nodeName, ::ModelPart* parentPart);
+#endif
+
+#if defined(LL_PLAT_C)
+    MCNAPI bool load(
+        ::std::shared_ptr<::ActorResourceDefinition> resourceDefinition,
+        ::GeometryPtr                                source,
+        ::std::string_view                           nodeName,
+        ::ModelPart*                                 parentPart
+    );
+#endif
+
+#if defined(LL_PLAT_A)
     MCNAPI bool load(
         ::std::shared_ptr<::ActorResourceDefinition> const resourceDefinition,
         ::GeometryPtr const                                source,
         ::std::string_view                                 nodeName,
         ::ModelPart*                                       parentPart
     );
+#endif
 
     MCNAPI void loadBoxes(
         ::Vec3 const&                         newPivot,
@@ -176,9 +233,29 @@ public:
         ::Vec3 const&                         bindPoseRotation
     );
 
-    MCAPI void
-    loadPolyMesh(::Vec3 const& newPivot, ::Vec3 const& bindPoseRotation, ::Geometry::NodePolyMesh const& sourceMesh);
+    LL_PLATVAL_SC(MCNAPI, MCAPI)
+    void loadPolyMesh(
+        ::Vec3 const&                   newPivot,
+        ::Vec3 const&                   bindPoseRotation,
+        ::Geometry::NodePolyMesh const& sourceMesh
+    );
 
+#if defined(LL_PLAT_A)
+    MCNAPI void loadPos(::Vec3 const& newPivot, ::ModelPart* parentPart, bool pivotSubtractsParentPivot);
+#endif
+
+#if defined(LL_PLAT_C)
+    MCNAPI bool loadWithOrientation(
+        ::std::shared_ptr<::ActorResourceDefinition> resourceDefinition,
+        ::GeometryPtr                                source,
+        ::std::string_view                           nodeName,
+        ::Vec3 const&                                basePos,
+        ::Vec3 const&                                pivot,
+        ::ModelPart*                                 parentPart
+    );
+#endif
+
+#if defined(LL_PLAT_A)
     MCNAPI bool loadWithOrientation(
         ::std::shared_ptr<::ActorResourceDefinition> const resourceDefinition,
         ::GeometryPtr const                                source,
@@ -187,7 +264,19 @@ public:
         ::Vec3 const&                                      pivot,
         ::ModelPart*                                       parentPart
     );
+#endif
 
+#if defined(LL_PLAT_C)
+    MCNAPI bool loadWithOrientation_(
+        ::GeometryPtr      source,
+        ::std::string_view nodeName,
+        ::Vec3 const&      basePos,
+        ::Vec3 const&      pivot,
+        ::ModelPart*       parentPart
+    );
+#endif
+
+#if defined(LL_PLAT_A)
     MCNAPI bool loadWithOrientation_(
         ::GeometryPtr const source,
         ::std::string_view  nodeName,
@@ -195,6 +284,9 @@ public:
         ::Vec3 const&       pivot,
         ::ModelPart*        parentPart
     );
+
+    MCNAPI bool needsColourVertexFormatField(::MaterialVariants const& defaultMaterialVariants) const;
+#endif
 
     MCNAPI uint64 numCubes() const;
 
@@ -221,24 +313,76 @@ public:
 
     MCNAPI void reset();
 
+#if defined(LL_PLAT_A)
+    MCNAPI void setModelPartMaterial(
+        ::ExpressionNode const&   materialExpression,
+        ::RenderController const* renderControllerId,
+        bool                      needsColor
+    );
+#endif
+
     MCNAPI void setModelPartMaterial(::mce::MaterialPtr const& mat, ::RenderController const* renderControllerId);
 
-    MCAPI void translateTo(::Matrix& mv, float scale);
+#if defined(LL_PLAT_A)
+    MCNAPI void setOffset(::Vec3 const& offset);
 
-    MCAPI ~ModelPart();
+    MCNAPI void setOrigin(::Vec3 const& origin);
+
+    MCNAPI void setPos(::Vec3 const& inPos);
+
+    MCNAPI ::ModelPart& setTexSize(int xs, int ys);
+
+    MCNAPI void setVisibility(::ExpressionNode const& visibility, ::RenderController const* renderControllerId);
+
+    MCNAPI void setVisible(bool isVisible);
+#endif
+
+    LL_PLATVAL_SC(MCNAPI, MCAPI) void translateTo(::Matrix& mv, float scale);
+
+#if defined(LL_PLAT_A)
+    MCNAPI void _copyBoneMatricesToSkinnedMeshes(
+        ::RenderParams&                      renderParams,
+        ::gsl::span<::BoneOrientation const> boneOrientations,
+        ::RenderController const*            renderControllerId,
+        ::DataDrivenGeometry&                geo,
+        bool                                 deferred
+    );
+
+    MCNAPI void copyBoneMatricesToActor(
+        ::RenderParams&                      renderParams,
+        ::gsl::span<::BoneOrientation const> boneOrientations,
+        ::RenderController const*            renderControllerId,
+        ::DataDrivenGeometry&                geo
+    );
+
+    MCNAPI void copyBoneMatricesToSkinnedMeshes(
+        ::RenderParams&                      renderParams,
+        ::gsl::span<::BoneOrientation const> boneOrientations,
+        ::RenderController const*            renderControllerId,
+        ::DataDrivenGeometry&                geo
+    );
+#endif
+    // NOLINTEND
+
+public:
+    // prevent constructor by default
+    // NOLINTBEGIN
+    ModelPart& operator=(ModelPart const&);
+    ModelPart();
+    ModelPart(ModelPart const&);
     // NOLINTEND
 
 public:
     // constructor thunks
     // NOLINTBEGIN
-    MCNAPI void* $ctor(::ModelPart&& rhs);
+    MCNAPI void* $constructor(::ModelPart&& rhs);
 
-    MCAPI void* $ctor(int xTexOffs, int yTexOffs, int texWidth, int texHeight);
+    LL_PLATVAL_SC(MCNAPI, MCAPI) void* $constructor(int xTexOffs, int yTexOffs, int texWidth, int texHeight);
     // NOLINTEND
 
 public:
     // destructor thunk
     // NOLINTBEGIN
-    MCAPI void $dtor();
+    LL_PLATVAL_SC(MCNAPI, MCAPI) void $destructor();
     // NOLINTEND
 };

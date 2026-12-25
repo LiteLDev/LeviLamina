@@ -9,6 +9,7 @@ namespace SharedTypes::v1_26_60 { struct ActorDefinitions; }
 // clang-format on
 
 namespace ResourceProcessing {
+
 // functions
 // NOLINTBEGIN
 MCNAPI void

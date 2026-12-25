@@ -11,10 +11,10 @@ struct CachedData {
 public:
     // member variables
     // NOLINTBEGIN
-    ::ll::TypedStorage<4, 4, uint>                  solidBits;
-    ::ll::TypedStorage<4, 4, uint>                  blockedGrid;
-    ::ll::TypedStorage<1, 54, ::BrightnessPair[27]> brightness;
-    ::ll::TypedStorage<4, 108, float[27]>           ao;
+    uint             solidBits;
+    uint             blockedGrid;
+    ::BrightnessPair brightness[27];
+    float            ao[27];
     // NOLINTEND
 };
 

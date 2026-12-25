@@ -34,24 +34,19 @@ public:
     public:
         // member variables
         // NOLINTBEGIN
-        ::ll::TypedStorage<1, 1, bool> mIsShareLinkEnabled;
+        bool mIsShareLinkEnabled;
         // NOLINTEND
     };
 
 public:
     // member variables
     // NOLINTBEGIN
-    ::ll::TypedStorage<1, 1, ::ClassroomSettingsScreenController::Capabilities> mCapabilities;
-    ::ll::TypedStorage<8, 128, ::ClassroomSettingsScreenControllerCallbacks>    mScreenCallbacks;
-    ::ll::TypedStorage<4, 4, ::ClassroomSettingsScreenController::UriResourceValidationStatus>
-                                                      mUriResourceValidationStatus;
-    ::ll::TypedStorage<8, 64, ::EduSharedUriResource> mSharedUriResource;
-    ::ll::TypedStorage<8, 64, ::EduSharedUriResource> mSharedUriResourceLastTick;
+    ::ClassroomSettingsScreenController::Capabilities                mCapabilities;
+    ::ClassroomSettingsScreenControllerCallbacks                     mScreenCallbacks;
+    ::ClassroomSettingsScreenController::UriResourceValidationStatus mUriResourceValidationStatus;
+    ::EduSharedUriResource                                           mSharedUriResource;
+    ::EduSharedUriResource                                           mSharedUriResourceLastTick;
     // NOLINTEND
-
-public:
-    // prevent constructor by default
-    ClassroomSettingsScreenController();
 
 public:
     // virtual functions
@@ -59,6 +54,8 @@ public:
     virtual void addStaticScreenVars(::Json::Value& globalVars) /*override*/;
 
     virtual ::ui::DirtyFlag handleGameEventNotification(::ui::GameEventNotification notification) /*override*/;
+
+    virtual ~ClassroomSettingsScreenController() /*override*/ = default;
     // NOLINTEND
 
 public:
@@ -73,12 +70,26 @@ public:
     // NOLINTEND
 
 public:
+    // prevent constructor by default
+    // NOLINTBEGIN
+    ClassroomSettingsScreenController();
+    // NOLINTEND
+
+public:
     // constructor thunks
     // NOLINTBEGIN
-    MCNAPI void* $ctor(
+    MCNAPI void* $constructor(
         ::std::shared_ptr<::MainMenuScreenModel>            model,
         ::ClassroomSettingsScreenControllerCallbacks const& screenCallbacks
     );
+    // NOLINTEND
+
+public:
+    // destructor thunk
+    // NOLINTBEGIN
+#if defined(LL_PLAT_A)
+    MCNAPI void $destructor();
+#endif
     // NOLINTEND
 
 public:
@@ -87,5 +98,15 @@ public:
     MCNAPI void $addStaticScreenVars(::Json::Value& globalVars);
 
     MCNAPI ::ui::DirtyFlag $handleGameEventNotification(::ui::GameEventNotification notification);
+    // NOLINTEND
+
+public:
+    // vftables
+    // NOLINTBEGIN
+#if defined(LL_PLAT_A)
+    MCNAPI static void** $vftable();
+
+    MCNAPI static void** $vftableForEnableNonOwnerReferences();
+#endif
     // NOLINTEND
 };

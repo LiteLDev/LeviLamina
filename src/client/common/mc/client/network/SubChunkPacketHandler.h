@@ -20,61 +20,85 @@ class SubChunkPacketHandler {
 public:
     // member variables
     // NOLINTBEGIN
-    ::ll::TypedStorage<8, 8, ::ChunkPos>                                          mChunkPos;
-    ::ll::TypedStorage<4, 12, ::SubChunkPos>                                      mSubChunkPos;
-    ::ll::TypedStorage<4, 4, ::DimensionType>                                     mDimensionType;
-    ::ll::TypedStorage<8, 584, ::SubChunkPacketPayload::SubChunkPacketData const> mPacketData;
-    ::ll::TypedStorage<1, 1, bool>                                                mHasSetRequestTime;
-    ::ll::TypedStorage<1, 1, bool>                                                mHasDoneInsertionTask;
-    ::ll::TypedStorage<8, 184, ::LevelChunkBlockActorStorage>                     mBlockEntitiesMap;
-    ::ll::TypedStorage<4, 4, float>                                               mCacheRequestAbortTime;
-    ::ll::TypedStorage<1, 1, bool const>                                          mCacheEnabled;
-    ::ll::TypedStorage<1, 1, bool>                                                mHasSetAbortTimer;
-    ::ll::TypedStorage<8, 8, ::std::chrono::steady_clock::time_point>             mStartCacheRequestTime;
-    ::ll::TypedStorage<8, 8, ::std::chrono::nanoseconds>                          mCacheCheckAccumulatedTime;
-    ::ll::TypedStorage<8, 16, ::std::shared_ptr<::ClientBlobCache::Cache> const>  mCache;
-    ::ll::TypedStorage<8, 32, ::std::string>                                      mCacheBuffer;
-    ::ll::TypedStorage<8, 8, ::std::chrono::steady_clock::time_point>             mStartTime;
-    ::ll::TypedStorage<1, 1, bool>                                                mSubChunkCheckSumMismatch;
-    ::ll::TypedStorage<8, 88, ::DeserializationChanges>                           mDeserializationChanges;
+    ::ChunkPos                                        mChunkPos;
+    ::SubChunkPos                                     mSubChunkPos;
+    ::DimensionType                                   mDimensionType;
+    ::SubChunkPacketPayload::SubChunkPacketData const mPacketData;
+    bool                                              mHasSetRequestTime;
+    bool                                              mHasDoneInsertionTask;
+    ::LevelChunkBlockActorStorage                     mBlockEntitiesMap;
+    float                                             mCacheRequestAbortTime;
+    bool const                                        mCacheEnabled;
+    bool                                              mHasSetAbortTimer;
+    ::std::chrono::steady_clock::time_point           mStartCacheRequestTime;
+    ::std::chrono::nanoseconds                        mCacheCheckAccumulatedTime;
+    ::std::shared_ptr<::ClientBlobCache::Cache> const mCache;
+    ::std::string                                     mCacheBuffer;
+    ::std::chrono::steady_clock::time_point           mStartTime;
+    bool                                              mSubChunkCheckSumMismatch;
+    ::DeserializationChanges                          mDeserializationChanges;
     // NOLINTEND
-
-public:
-    // prevent constructor by default
-    SubChunkPacketHandler();
 
 public:
     // member functions
     // NOLINTBEGIN
+#if defined(LL_PLAT_C)
     MCAPI SubChunkPacketHandler(
         ::SubChunkPacketPayload::SubChunkPacketData const& packetData,
         ::std::shared_ptr<::ClientBlobCache::Cache>        cache,
         ::DimensionType                                    dimension,
         ::SubChunkPos const&                               packetCenter
     );
+#endif
+
+#if defined(LL_PLAT_A)
+    MCNAPI SubChunkPacketHandler(
+        ::SubChunkPacketPayload::SubChunkPacketData const& packetData,
+        ::std::shared_ptr<::ClientBlobCache::Cache>        cache,
+        ::DimensionType const                              dimension,
+        ::SubChunkPos const&                               packetCenter
+    );
+#endif
+
+    LL_PLATVAL_SC(MCNAPI, MCAPI) ~SubChunkPacketHandler();
 
     MCNAPI void _compareHeightMapsForLightingFixup(
         ::std::array<::ChunkLocalHeight, 256>& oldHeights,
         ::std::array<::ChunkLocalHeight, 256>& newHeights
     );
+    // NOLINTEND
 
-    MCAPI ~SubChunkPacketHandler();
+public:
+    // prevent constructor by default
+    // NOLINTBEGIN
+    SubChunkPacketHandler();
     // NOLINTEND
 
 public:
     // constructor thunks
     // NOLINTBEGIN
-    MCAPI void* $ctor(
+#if defined(LL_PLAT_C)
+    MCAPI void* $constructor(
         ::SubChunkPacketPayload::SubChunkPacketData const& packetData,
         ::std::shared_ptr<::ClientBlobCache::Cache>        cache,
         ::DimensionType                                    dimension,
         ::SubChunkPos const&                               packetCenter
     );
+#endif
+
+#if defined(LL_PLAT_A)
+    MCNAPI void* $constructor(
+        ::SubChunkPacketPayload::SubChunkPacketData const& packetData,
+        ::std::shared_ptr<::ClientBlobCache::Cache>        cache,
+        ::DimensionType const                              dimension,
+        ::SubChunkPos const&                               packetCenter
+    );
+#endif
     // NOLINTEND
 
 public:
     // destructor thunk
     // NOLINTBEGIN
-    MCAPI void $dtor();
+    LL_PLATVAL_SC(MCNAPI, MCAPI) void $destructor();
     // NOLINTEND
 };

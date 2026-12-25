@@ -8,6 +8,7 @@ namespace Social::Events::AchievementEventingIdUtils::ComplexAliasBlockAchieveme
 // clang-format on
 
 namespace Social::Events::AchievementEventingIdUtils::ComplexAliasBlockAchievementEventHelper {
+
 // functions
 // NOLINTBEGIN
 MCNAPI ::std::optional<

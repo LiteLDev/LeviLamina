@@ -6,6 +6,6 @@ struct GlidingCollisionDamageComponent {
 public:
     // member variables
     // NOLINTBEGIN
-    ::ll::TypedStorage<4, 4, float> mDamage;
+    float mDamage;
     // NOLINTEND
 };

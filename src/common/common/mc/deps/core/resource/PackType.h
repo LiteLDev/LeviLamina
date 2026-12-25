@@ -2,7 +2,7 @@
 
 #include "mc/_HeaderOutputPredefine.h"
 
-enum class PackType : schar {
+enum class PackType : char {
     Invalid       = 0,
     Addon         = 1,
     Cached        = 2,

@@ -6,6 +6,18 @@ struct BiomeChunkState {
 public:
     // member variables
     // NOLINTBEGIN
-    ::ll::TypedStorage<1, 1, uchar> snowLevel;
+    uchar snowLevel;
+    // NOLINTEND
+
+public:
+    // special member functions without symbols
+    // NOLINTBEGIN
+    explicit BiomeChunkState(uchar);
+    // NOLINTEND
+
+public:
+    // prevent constructor by default
+    // NOLINTBEGIN
+    BiomeChunkState();
     // NOLINTEND
 };

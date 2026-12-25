@@ -11,6 +11,7 @@ class SemVersion;
 // clang-format on
 
 namespace ItemComponentHelpers {
+
 // functions
 // NOLINTBEGIN
 MCNAPI ::std::string const getHelpTextWithTogglesAndVersion(

@@ -2,6 +2,13 @@
 
 #include "mc/_HeaderOutputPredefine.h"
 
+// auto generated forward declare list
+// clang-format off
+#if defined(LL_PLAT_A)
+namespace cereal { struct ReflectionCtx; }
+#endif
+// clang-format on
+
 namespace SharedTypes::v1_21_130::Brain {
 
 struct MemoryType {
@@ -27,13 +34,14 @@ public:
         Countdown   = 11,
         WorldPos    = 12,
         Vec3        = 13,
-        Count       = 14,
+        _count      = 14,
     };
 
     struct Names {
     public:
         // static variables
         // NOLINTBEGIN
+#if !defined(LL_PLAT_A)
         MCNAPI static ::std::string_view const& BLOCK_POS();
 
         MCNAPI static ::std::string_view const& BLOCK_POS_VEC();
@@ -59,8 +67,17 @@ public:
         MCNAPI static ::std::string_view const& VEC3();
 
         MCNAPI static ::std::string_view const& WORLD_POS();
+#endif
         // NOLINTEND
     };
+
+public:
+    // static functions
+    // NOLINTBEGIN
+#if defined(LL_PLAT_A)
+    MCNAPI static void bindType(::cereal::ReflectionCtx& ctx);
+#endif
+    // NOLINTEND
 };
 
 } // namespace SharedTypes::v1_21_130::Brain

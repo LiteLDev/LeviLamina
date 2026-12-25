@@ -10,12 +10,12 @@
 // auto generated forward declare list
 // clang-format off
 class Player;
-struct ItemUseOnEvent;
 namespace ScriptModuleMinecraft { class ScriptItemStack; }
 namespace ScriptModuleMinecraft { class ScriptPlayer; }
 namespace ScriptModuleMinecraft { struct ScriptItemUseOnIntermediateData; }
 namespace Scripting { class WeakLifetimeScope; }
 namespace Scripting { struct ClassBinding; }
+struct ItemUseOnEvent;
 // clang-format on
 
 namespace ScriptModuleMinecraft {
@@ -23,19 +23,17 @@ namespace ScriptModuleMinecraft {
 struct ScriptItemUseOnAfterEvent : public ::ScriptModuleMinecraft::ScriptItemUseOnEvent {
 public:
     // ScriptItemUseOnAfterEvent inner types define
+#if !defined(LL_PLAT_A)
     using QueueType = ::ScriptModuleMinecraft::ScriptItemUseOnIntermediateData;
+#endif
 
 public:
     // member variables
     // NOLINTBEGIN
-    ::ll::TypedStorage<8, 32, ::Scripting::StrongTypedObjectHandle<::ScriptModuleMinecraft::ScriptPlayer>> mSource;
-    ::ll::TypedStorage<1, 1, bool>    mIsFirstEvent;
-    ::ll::TypedStorage<4, 12, ::Vec3> mBlockPositionV010;
+    ::Scripting::StrongTypedObjectHandle<::ScriptModuleMinecraft::ScriptPlayer> mSource;
+    bool                                                                        mIsFirstEvent;
+    ::Vec3                                                                      mBlockPositionV010;
     // NOLINTEND
-
-public:
-    // prevent constructor by default
-    ScriptItemUseOnAfterEvent();
 
 public:
     // member functions
@@ -54,6 +52,12 @@ public:
     // NOLINTEND
 
 public:
+    // prevent constructor by default
+    // NOLINTBEGIN
+    ScriptItemUseOnAfterEvent();
+    // NOLINTEND
+
+public:
     // static functions
     // NOLINTBEGIN
     MCNAPI static ::Scripting::ClassBinding bind();
@@ -64,12 +68,12 @@ public:
 public:
     // constructor thunks
     // NOLINTBEGIN
-    MCNAPI void* $ctor(
+    MCNAPI void* $constructor(
         ::std::shared_ptr<::ScriptModuleMinecraft::ScriptItemUseOnIntermediateData> const& evtData,
         ::Scripting::WeakLifetimeScope const&                                              scope
     );
 
-    MCNAPI void* $ctor(
+    MCNAPI void* $constructor(
         ::ItemUseOnEvent const&                                                        itemEvent,
         ::Scripting::StrongTypedObjectHandle<::ScriptModuleMinecraft::ScriptItemStack> item,
         ::Player const&                                                                player,

@@ -17,14 +17,21 @@ class ScriptActorHasVariantCondition : public ::ScriptModuleMinecraft::ScriptLoo
 public:
     // member variables
     // NOLINTBEGIN
-    ::ll::TypedStorage<8, 8, ::LootItemActorHasVariantCondition const&> mCondition;
+    ::LootItemActorHasVariantCondition const& mCondition;
+    // NOLINTEND
+
+public:
+    // special member functions without symbols
+    // NOLINTBEGIN
+    explicit ScriptActorHasVariantCondition(::LootItemActorHasVariantCondition&);
     // NOLINTEND
 
 public:
     // prevent constructor by default
+    // NOLINTBEGIN
     ScriptActorHasVariantCondition& operator=(ScriptActorHasVariantCondition const&);
-    ScriptActorHasVariantCondition(ScriptActorHasVariantCondition const&);
     ScriptActorHasVariantCondition();
+    // NOLINTEND
 
 public:
     // static functions

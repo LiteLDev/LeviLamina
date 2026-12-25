@@ -15,15 +15,15 @@ class PrimaryUserAppearanceProgressHandler : public ::EmptyProgressHandler {
 public:
     // member variables
     // NOLINTBEGIN
-    ::ll::TypedStorage<8, 8, ::std::chrono::steady_clock::time_point> mLastTickTime;
-    ::ll::TypedStorage<8, 8, ::std::chrono::steady_clock::time_point> mLoadingWaitTime;
-    ::ll::TypedStorage<8, 8, ::std::chrono::steady_clock::time_point> mShouldProceedTime;
+    ::std::chrono::steady_clock::time_point mLastTickTime;
+    ::std::chrono::steady_clock::time_point mLoadingWaitTime;
+    ::std::chrono::steady_clock::time_point mShouldProceedTime;
     // NOLINTEND
 
 public:
     // virtual functions
     // NOLINTBEGIN
-    virtual ~PrimaryUserAppearanceProgressHandler() /*override*/ = default;
+    virtual ~PrimaryUserAppearanceProgressHandler() /*override*/;
 
     virtual void onStart(::MinecraftScreenModel& minecraftScreenModel) /*override*/;
 
@@ -36,6 +36,30 @@ public:
     virtual ::std::string getTitleText() const /*override*/;
 
     virtual ::std::string getName() const /*override*/;
+    // NOLINTEND
+
+public:
+    // member functions
+    // NOLINTBEGIN
+#if defined(LL_PLAT_A)
+    MCNAPI PrimaryUserAppearanceProgressHandler();
+#endif
+    // NOLINTEND
+
+public:
+    // special member functions without symbols
+    // NOLINTBEGIN
+#if defined(LL_PLAT_C)
+    PrimaryUserAppearanceProgressHandler() = default;
+#endif
+    // NOLINTEND
+
+public:
+    // constructor thunks
+    // NOLINTBEGIN
+#if defined(LL_PLAT_A)
+    MCNAPI void* $constructor();
+#endif
     // NOLINTEND
 
 public:

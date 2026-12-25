@@ -34,14 +34,16 @@ public:
         SuccessAllAir         = 6,
     };
 
+    using HeightMapArray = ::std::array<::std::array<schar, 16>, 16>;
+
     struct HeightmapData {
     public:
         // member variables
         // NOLINTBEGIN
-        ::ll::TypedStorage<1, 1, ::SubChunkPacketPayload::HeightMapDataType>                   mHeightMapType;
-        ::ll::TypedStorage<1, 257, ::std::optional<::std::array<::std::array<schar, 16>, 16>>> mSubchunkHeightMap;
-        ::ll::TypedStorage<1, 1, ::SubChunkPacketPayload::HeightMapDataType>                   mRenderHeightMapType;
-        ::ll::TypedStorage<1, 257, ::std::optional<::std::array<::std::array<schar, 16>, 16>>> mSubchunkRenderHeightMap;
+        ::SubChunkPacketPayload::HeightMapDataType                 mHeightMapType;
+        ::std::optional<::std::array<::std::array<schar, 16>, 16>> mSubchunkHeightMap;
+        ::SubChunkPacketPayload::HeightMapDataType                 mRenderHeightMapType;
+        ::std::optional<::std::array<::std::array<schar, 16>, 16>> mSubchunkRenderHeightMap;
         // NOLINTEND
 
     public:
@@ -55,9 +57,17 @@ public:
     public:
         // member variables
         // NOLINTBEGIN
-        ::ll::TypedStorage<1, 1, schar> mX;
-        ::ll::TypedStorage<1, 1, schar> mY;
-        ::ll::TypedStorage<1, 1, schar> mZ;
+        schar mX;
+        schar mY;
+        schar mZ;
+        // NOLINTEND
+
+    public:
+        // special member functions without symbols
+        // NOLINTBEGIN
+        SubChunkPosOffset() = default;
+
+        SubChunkPosOffset(::SubChunkPos const&, ::SubChunkPos const&);
         // NOLINTEND
     };
 
@@ -65,11 +75,11 @@ public:
     public:
         // member variables
         // NOLINTBEGIN
-        ::ll::TypedStorage<1, 3, ::SubChunkPacketPayload::SubChunkPosOffset>     mSubChunkPosOffset;
-        ::ll::TypedStorage<1, 1, ::SubChunkPacketPayload::SubChunkRequestResult> mResult;
-        ::ll::TypedStorage<8, 40, ::std::optional<::std::string>>                mSerializedSubChunk;
-        ::ll::TypedStorage<1, 516, ::SubChunkPacketPayload::HeightmapData>       mHeightMapData;
-        ::ll::TypedStorage<8, 16, ::std::optional<uint64>>                       mBlobId;
+        ::SubChunkPacketPayload::SubChunkPosOffset     mSubChunkPosOffset;
+        ::SubChunkPacketPayload::SubChunkRequestResult mResult;
+        ::std::optional<::std::string>                 mSerializedSubChunk;
+        ::SubChunkPacketPayload::HeightmapData         mHeightMapData;
+        ::std::optional<uint64>                        mBlobId;
         // NOLINTEND
 
     public:
@@ -108,30 +118,58 @@ public:
     public:
         // member functions
         // NOLINTBEGIN
-        MCNAPI bool operator==(::SubChunkPacketPayload::SubChunkPacketData const&) const;
+#if !defined(LL_PLAT_A)
+        LL_PLATVAL_AS(MCAPI, MCNAPI) ~SubChunkPacketData();
+#endif
 
-#ifdef LL_PLAT_C
-        MCAPI ~SubChunkPacketData();
+        MCNAPI bool operator==(::SubChunkPacketPayload::SubChunkPacketData const&) const;
+        // NOLINTEND
+
+    public:
+        // special member functions without symbols
+        // NOLINTBEGIN
+        SubChunkPacketData() = default;
+
+        explicit SubChunkPacketData(::SubChunkPacketPayload::SubChunkPosOffset const&);
+
+#if !defined(LL_PLAT_A)
+        SubChunkPacketData(
+            ::SubChunkPacketPayload::SubChunkPosOffset const&,
+            ::SubChunkPacketPayload::SubChunkRequestResult
+        );
+#endif
+
+#if defined(LL_PLAT_A)
+        SubChunkPacketData(
+            ::SubChunkPacketPayload::SubChunkPosOffset const&,
+            ::SubChunkPacketPayload::SubChunkRequestResult const
+        );
 #endif
         // NOLINTEND
 
     public:
         // destructor thunk
         // NOLINTBEGIN
-#ifdef LL_PLAT_C
-        MCFOLD void $dtor();
+#if !defined(LL_PLAT_A)
+        LL_PLATVAL_AS(MCFOLD, MCNAPI) void $destructor();
 #endif
         // NOLINTEND
     };
 
-    using HeightMapArray = ::std::array<::std::array<schar, 16>, 16>;
-
 public:
     // member variables
     // NOLINTBEGIN
-    ::ll::TypedStorage<1, 1, bool>                                                        mCacheEnabled;
-    ::ll::TypedStorage<4, 4, ::DimensionType>                                             mDimensionType;
-    ::ll::TypedStorage<8, 24, ::std::vector<::SubChunkPacketPayload::SubChunkPacketData>> mSubChunkData;
-    ::ll::TypedStorage<4, 12, ::SubChunkPos>                                              mCenterPos;
+    bool                                                       mCacheEnabled;
+    ::DimensionType                                            mDimensionType;
+    ::std::vector<::SubChunkPacketPayload::SubChunkPacketData> mSubChunkData;
+    ::SubChunkPos                                              mCenterPos;
+    // NOLINTEND
+
+public:
+    // special member functions without symbols
+    // NOLINTBEGIN
+    SubChunkPacketPayload() = default;
+
+    SubChunkPacketPayload(::DimensionType const&, ::SubChunkPos const&, bool);
     // NOLINTEND
 };

@@ -5,7 +5,6 @@
 // auto generated inclusion list
 #include "mc/world/Direction.h"
 #include "mc/world/level/block/ActorBlockBase.h"
-#include "mc/world/level/block/BlockType.h"
 
 // auto generated forward declare list
 // clang-format off
@@ -14,6 +13,7 @@ class Actor;
 class Block;
 class BlockPos;
 class BlockSource;
+class BlockType;
 class Vec3;
 namespace BlockEvents { class BlockPlayerInteractEvent; }
 namespace BlockEvents { class BlockQueuedTickEvent; }
@@ -49,24 +49,60 @@ public:
 
     virtual void _onHitByActivatingAttack(::BlockSource& region, ::BlockPos const& pos, ::Actor* sourceActor) const
         /*override*/;
+
+    virtual ~BellBlock() /*override*/ = default;
     // NOLINTEND
 
 public:
     // member functions
     // NOLINTBEGIN
-    MCNAPI short _getItemId(::BlockSource const& region, ::std::string_view const itemName) const;
+#if defined(LL_PLAT_A)
+    MCNAPI BellBlock(::std::string const& nameId, int id);
+#endif
 
     MCNAPI bool hasValidAttachment(::Block const& block, ::BlockSource& region, ::BlockPos const& pos) const;
 
     MCNAPI void tick(::BlockEvents::BlockQueuedTickEvent& eventData) const;
 
     MCNAPI void use(::BlockEvents::BlockPlayerInteractEvent& eventData) const;
+
+#if defined(LL_PLAT_A)
+    MCNAPI short _getItemId(::BlockSource const& region, ::std::string_view const itemName) const;
+
+    MCNAPI void _sendBellUsedEventToClient(::BlockSource const& region, ::Actor const& sourceActor) const;
+#endif
+    // NOLINTEND
+
+public:
+    // special member functions without symbols
+    // NOLINTBEGIN
+#if !defined(LL_PLAT_A)
+    BellBlock(::std::string const& nameId, int id);
+#endif
+    // NOLINTEND
+
+public:
+    // prevent constructor by default
+    // NOLINTBEGIN
+    BellBlock();
     // NOLINTEND
 
 public:
     // static functions
     // NOLINTBEGIN
+#if !defined(LL_PLAT_A)
+    MCNAPI static short _getItemId(::BlockSource const& region, ::std::string_view itemName);
+
     MCNAPI static void _sendBellUsedEventToClient(::BlockSource const& region, ::Actor const& sourceActor);
+#endif
+    // NOLINTEND
+
+public:
+    // constructor thunks
+    // NOLINTBEGIN
+#if defined(LL_PLAT_A)
+    MCNAPI void* $constructor(::std::string const& nameId, int id);
+#endif
     // NOLINTEND
 
 public:
@@ -98,8 +134,6 @@ public:
     MCNAPI bool $isInteractiveBlock() const;
 
     MCNAPI void $_onHitByActivatingAttack(::BlockSource& region, ::BlockPos const& pos, ::Actor* sourceActor) const;
-
-
     // NOLINTEND
 
 public:

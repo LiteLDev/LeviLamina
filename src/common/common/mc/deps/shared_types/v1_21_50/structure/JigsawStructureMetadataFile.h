@@ -16,14 +16,18 @@ struct JigsawStructureMetadataFile {
 public:
     // member variables
     // NOLINTBEGIN
-    ::ll::TypedStorage<8, 32, ::std::string>                                            mFormatVersion;
-    ::ll::TypedStorage<8, 64, ::SharedTypes::v1_21_50::JigsawStructureMetadataRegistry> mRegistry;
+    ::std::string                                            mFormatVersion;
+    ::SharedTypes::v1_21_50::JigsawStructureMetadataRegistry mRegistry;
     // NOLINTEND
 
 public:
     // member functions
     // NOLINTBEGIN
     MCNAPI ~JigsawStructureMetadataFile();
+
+#if defined(LL_PLAT_A)
+    MCNAPI bool operator==(::SharedTypes::v1_21_50::JigsawStructureMetadataFile const& rhs) const;
+#endif
     // NOLINTEND
 
 public:
@@ -35,13 +39,15 @@ public:
 public:
     // static variables
     // NOLINTBEGIN
-    MCNAPI static ::std::string_view const& NAME();
+#if !defined(LL_PLAT_A)
+    MCAPI static ::std::string_view const& NAME();
+#endif
     // NOLINTEND
 
 public:
     // destructor thunk
     // NOLINTBEGIN
-    MCNAPI void $dtor();
+    MCNAPI void $destructor();
     // NOLINTEND
 };
 

@@ -17,14 +17,40 @@ class UIRenoirShaderVSConstants : public ::mce::ConstantBufferConstantsBase {
 public:
     // member variables
     // NOLINTBEGIN
-    ::ll::TypedStorage<8, 8, ::mce::ShaderConstantMatrix4x4*> COORD_TRANSFORM;
-    ::ll::TypedStorage<8, 8, ::mce::ShaderConstantFloat4*>    RENOIR_SHADER_VS_PROPS_0;
+    ::mce::ShaderConstantMatrix4x4* COORD_TRANSFORM;
+    ::mce::ShaderConstantFloat4*    RENOIR_SHADER_VS_PROPS_0;
     // NOLINTEND
 
 public:
     // virtual functions
     // NOLINTBEGIN
     virtual void init() /*override*/;
+
+    virtual ~UIRenoirShaderVSConstants() /*override*/ = default;
+    // NOLINTEND
+
+public:
+    // member functions
+    // NOLINTBEGIN
+#if defined(LL_PLAT_A)
+    MCNAPI UIRenoirShaderVSConstants();
+#endif
+    // NOLINTEND
+
+public:
+    // special member functions without symbols
+    // NOLINTBEGIN
+#if defined(LL_PLAT_C)
+    UIRenoirShaderVSConstants() = default;
+#endif
+    // NOLINTEND
+
+public:
+    // constructor thunks
+    // NOLINTBEGIN
+#if defined(LL_PLAT_A)
+    MCNAPI void* $constructor();
+#endif
     // NOLINTEND
 
 public:

@@ -2,13 +2,11 @@
 
 #include "mc/_HeaderOutputPredefine.h"
 
-// auto generated inclusion list
-#include "mc/external/webrtc/ArrayView.h"
-
 // auto generated forward declare list
 // clang-format off
 namespace webrtc { class TimeDelta; }
 namespace webrtc { class Timestamp; }
+namespace webrtc { template <typename T0, ::std::ptrdiff_t T1> class ArrayView; }
 // clang-format on
 
 namespace webrtc {
@@ -22,21 +20,37 @@ public:
 
     // TransformableFrameInterface inner types define
     enum class Direction : int {
-        KUnknown  = 0,
-        KReceiver = 1,
-        KSender   = 2,
+        kUnknown  = 0,
+        kReceiver = 1,
+        kSender   = 2,
     };
 
-    class Passkey {};
+    class Passkey {
+    public:
+        // special member functions without symbols
+        // NOLINTBEGIN
+#if defined(LL_PLAT_A)
+        Passkey() = default;
+
+        ~Passkey() = default;
+#endif
+        // NOLINTEND
+    };
 
 public:
     // virtual functions
     // NOLINTBEGIN
+#if !defined(LL_PLAT_A)
     virtual ~TransformableFrameInterface() = default;
+#endif
+
+#if defined(LL_PLAT_A)
+    virtual ~TransformableFrameInterface();
+#endif
 
     virtual ::webrtc::ArrayView<uchar const> GetData() const = 0;
 
-    virtual void SetData(::webrtc::ArrayView<uchar const> data) = 0;
+    virtual void SetData(::webrtc::ArrayView<uchar const>) = 0;
 
     virtual uchar GetPayloadType() const = 0;
 
@@ -48,7 +62,7 @@ public:
 
     virtual uint GetTimestamp() const = 0;
 
-    virtual void SetRTPTimestamp(uint timestamp) = 0;
+    virtual void SetRTPTimestamp(uint) = 0;
 
     virtual ::std::optional<::webrtc::Timestamp> GetCaptureTimeIdentifier() const;
 
@@ -70,6 +84,50 @@ public:
     // NOLINTEND
 
 public:
+    // member functions
+    // NOLINTBEGIN
+#if defined(LL_PLAT_A)
+    MCNAPI explicit TransformableFrameInterface(::webrtc::TransformableFrameInterface::Passkey);
+#endif
+    // NOLINTEND
+
+public:
+    // special member functions without symbols
+    // NOLINTBEGIN
+    TransformableFrameInterface(::webrtc::TransformableFrameInterface&&) = default;
+
+#if !defined(LL_PLAT_A)
+    explicit TransformableFrameInterface(::webrtc::TransformableFrameInterface::Passkey);
+#endif
+
+    ::webrtc::TransformableFrameInterface& operator=(::webrtc::TransformableFrameInterface&&) = default;
+    // NOLINTEND
+
+public:
+    // prevent constructor by default
+    // NOLINTBEGIN
+    TransformableFrameInterface& operator=(TransformableFrameInterface const&);
+    TransformableFrameInterface();
+    TransformableFrameInterface(TransformableFrameInterface const&);
+    // NOLINTEND
+
+public:
+    // constructor thunks
+    // NOLINTBEGIN
+#if defined(LL_PLAT_A)
+    MCNAPI void* $constructor(::webrtc::TransformableFrameInterface::Passkey);
+#endif
+    // NOLINTEND
+
+public:
+    // destructor thunk
+    // NOLINTBEGIN
+#if defined(LL_PLAT_A)
+    MCNAPI void $destructor();
+#endif
+    // NOLINTEND
+
+public:
     // virtual function thunks
     // NOLINTBEGIN
     MCNAPI bool $CanSetPayloadType() const;
@@ -78,15 +136,23 @@ public:
 
     MCNAPI ::std::optional<::webrtc::Timestamp> $GetCaptureTimeIdentifier() const;
 
+#if !defined(LL_PLAT_A)
     MCNAPI ::std::optional<::webrtc::Timestamp> $GetPresentationTimestamp() const;
+#endif
 
     MCNAPI ::webrtc::TransformableFrameInterface::Direction $GetDirection() const;
 
     MCNAPI bool $CanSetCaptureTime() const;
 
     MCNAPI void $SetCaptureTime(::std::optional<::webrtc::Timestamp> capture_time);
+    // NOLINTEND
 
-
+public:
+    // vftables
+    // NOLINTBEGIN
+#if defined(LL_PLAT_A)
+    MCNAPI static void** $vftable();
+#endif
     // NOLINTEND
 };
 

@@ -6,6 +6,6 @@ struct FireEventCaravanChangedRequestComponent {
 public:
     // member variables
     // NOLINTBEGIN
-    ::ll::TypedStorage<4, 4, int> mCaravanSize;
+    int mCaravanSize;
     // NOLINTEND
 };

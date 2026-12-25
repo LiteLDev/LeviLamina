@@ -8,8 +8,6 @@
 #include "mc/client/gui/SettingsTabIndex.h"
 #include "mc/client/realms/PlayerRoleActions.h"
 #include "mc/client/storagemanager/ContentType.h"
-#include "mc/deps/core/file/PathBuffer.h"
-#include "mc/deps/core/string/BasicStackString.h"
 #include "mc/deps/core/utility/NonOwnerPointer.h"
 #include "mc/deps/input/InputBindingMode.h"
 #include "mc/deps/input/InputMode.h"
@@ -36,14 +34,16 @@ class StoreCatalogRepository;
 class TaskGroup;
 class TrialManager;
 class WorldSettingsRules;
-struct SettingsScreenCapabilities;
 namespace Bedrock::PubSub { class Subscription; }
 namespace Core { class FilePathManager; }
+namespace Core { template <typename T0, uint64 T1> class BasicStackString; }
+namespace Core { template <typename T0> class PathBuffer; }
 namespace SDL { class SessionBinaries; }
 namespace Settings { class Eventing; }
 namespace Social { class IGameConnectionInfoProvider; }
 namespace Social { class User; }
 namespace StorageManager { class WorldConverter; }
+struct SettingsScreenCapabilities;
 // clang-format on
 
 namespace Settings::RegistryBuilder {
@@ -276,6 +276,17 @@ public:
 
     virtual ::Core::FilePathManager& getFilePathManager() const = 0;
 
+#if defined(LL_PLAT_C)
+    virtual void navigateToDeleteAreaProgressScreen(
+        ::std::string_view     screenName,
+        ::std::chrono::seconds secondsBeforeUserCanCancel,
+        ::std::chrono::seconds secondsBeforeClientShouldCancel,
+        ::std::vector<::std::tuple<::Core::PathBuffer<::Core::BasicStackString<char, 1024>>, ::std::string>> paths,
+        ::std::function<void()> completeCallback
+    ) const = 0;
+#endif
+
+#if defined(LL_PLAT_A)
     virtual void navigateToDeleteAreaProgressScreen(
         ::std::string_view           screenName,
         ::std::chrono::seconds const secondsBeforeUserCanCancel,
@@ -283,6 +294,7 @@ public:
         ::std::vector<::std::tuple<::Core::PathBuffer<::Core::BasicStackString<char, 1024>>, ::std::string>> paths,
         ::std::function<void()> completeCallback
     ) const = 0;
+#endif
 
     virtual ::Bedrock::PubSub::Subscription registerToContentItemCollectionReload(
         ::StorageManager::ContentType                   type,

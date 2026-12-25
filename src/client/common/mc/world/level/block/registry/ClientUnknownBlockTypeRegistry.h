@@ -15,7 +15,7 @@ class ClientUnknownBlockTypeRegistry : public ::IUnknownBlockTypeRegistry {
 public:
     // virtual functions
     // NOLINTBEGIN
-    virtual ~ClientUnknownBlockTypeRegistry() /*override*/ = default;
+    virtual ~ClientUnknownBlockTypeRegistry() /*override*/;
 
     virtual ::Block const& getUnknownBlock(::CompoundTag const&) /*override*/;
     // NOLINTEND
@@ -24,5 +24,13 @@ public:
     // virtual function thunks
     // NOLINTBEGIN
     MCNAPI ::Block const& $getUnknownBlock(::CompoundTag const&);
+    // NOLINTEND
+
+public:
+    // vftables
+    // NOLINTBEGIN
+#if defined(LL_PLAT_A)
+    MCNAPI static void** $vftable();
+#endif
     // NOLINTEND
 };

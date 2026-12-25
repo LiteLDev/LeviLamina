@@ -7,9 +7,9 @@
 
 // auto generated forward declare list
 // clang-format off
+namespace Core { class SingleThreadedLock; }
 struct WebviewDownloadInfo;
 struct WebviewError;
-namespace Core { class SingleThreadedLock; }
 // clang-format on
 
 class WebviewObserver : public ::Core::Observer<::WebviewObserver, ::Core::SingleThreadedLock> {
@@ -22,11 +22,7 @@ public:
 
     virtual void onLoadingEnd();
 
-#ifdef LL_PLAT_S
-    virtual void onError(::WebviewError const&);
-#else // LL_PLAT_C
     virtual void onError(::WebviewError const& error);
-#endif
 
     virtual void onWebviewChanged();
 
@@ -58,11 +54,7 @@ public:
 
     MCNAPI void $onLoadingEnd();
 
-#ifdef LL_PLAT_S
-    MCNAPI void $onError(::WebviewError const&);
-#else // LL_PLAT_C
     MCNAPI void $onError(::WebviewError const& error);
-#endif
 
     MCNAPI void $onWebviewChanged();
 
@@ -74,6 +66,10 @@ public:
 
     MCNAPI void $onDownloadCanceled(::WebviewDownloadInfo const& downloadInfo);
 
+#if !defined(LL_PLAT_S)
+    MCNAPI void $onMessageRecieved(::std::string const& message);
+#endif
+
     MCNAPI void $fireCodeBuilderLoadPerformance(
         ::std::string const&        stage,
         uint64                      tutorialSize,
@@ -83,11 +79,5 @@ public:
 
     MCNAPI void
     $fireCodeBuilderRunPerformance(::std::string const& stage, ::std::chrono::milliseconds elapsedTimeMS) const;
-
-#ifdef LL_PLAT_C
-    MCNAPI void $onMessageRecieved(::std::string const& message);
-#endif
-
-
     // NOLINTEND
 };

@@ -18,14 +18,16 @@ class InvokeActionCommand : public ::OreUI::CommandGroupBase<::OreUI::InvokeActi
 public:
     // member variables
     // NOLINTBEGIN
-    ::ll::TypedStorage<8, 64, ::std::function<::std::shared_ptr<::Settings::IRegistry>()>> mSettingsRegistryFunc;
-    ::ll::TypedStorage<8, 168, ::OreUI::Detail::CallableImpl<void, ::std::string>>         mInvokeAction;
-    ::ll::TypedStorage<8, 168, ::OreUI::Detail::CallableImpl<void, ::std::string>>         mCancelAsyncAction;
+    ::std::function<::std::shared_ptr<::Settings::IRegistry>()> mSettingsRegistryFunc;
+    ::OreUI::Detail::CallableImpl<void, ::std::string>          mInvokeAction;
+    ::OreUI::Detail::CallableImpl<void, ::std::string>          mCancelAsyncAction;
     // NOLINTEND
 
 public:
-    // prevent constructor by default
-    InvokeActionCommand();
+    // virtual functions
+    // NOLINTBEGIN
+    virtual ~InvokeActionCommand() /*override*/ = default;
+    // NOLINTEND
 
 public:
     // member functions
@@ -34,9 +36,31 @@ public:
     // NOLINTEND
 
 public:
+    // prevent constructor by default
+    // NOLINTBEGIN
+    InvokeActionCommand();
+    // NOLINTEND
+
+public:
     // constructor thunks
     // NOLINTBEGIN
-    MCNAPI void* $ctor(::OreUI::ClientDependencies const& client);
+    MCNAPI void* $constructor(::OreUI::ClientDependencies const& client);
+    // NOLINTEND
+
+public:
+    // destructor thunk
+    // NOLINTBEGIN
+#if defined(LL_PLAT_A)
+    MCNAPI void $destructor();
+#endif
+    // NOLINTEND
+
+public:
+    // vftables
+    // NOLINTBEGIN
+#if defined(LL_PLAT_A)
+    MCNAPI static void** $vftable();
+#endif
     // NOLINTEND
 };
 

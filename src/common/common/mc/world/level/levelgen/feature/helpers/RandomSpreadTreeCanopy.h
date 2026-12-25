@@ -28,24 +28,24 @@ public:
     public:
         // member variables
         // NOLINTBEGIN
-        ::ll::TypedStorage<8, 176, ::BlockDescriptor> mBlockDescriptor;
-        ::ll::TypedStorage<4, 4, float>               mWeight;
+        ::BlockDescriptor mBlockDescriptor;
+        float             mWeight;
         // NOLINTEND
     };
 
 public:
     // member variables
     // NOLINTBEGIN
-    ::ll::TypedStorage<4, 8, ::IntRange>                                                       mCanopyHeight;
-    ::ll::TypedStorage<4, 8, ::IntRange>                                                       mCanopyRadius;
-    ::ll::TypedStorage<4, 4, int>                                                              mLeafPlacementAttempts;
-    ::ll::TypedStorage<8, 24, ::std::vector<::RandomSpreadTreeCanopy::WeightedBlockReference>> mLeavesBlockDescriptors;
+    ::IntRange                                                      mCanopyHeight;
+    ::IntRange                                                      mCanopyRadius;
+    int                                                             mLeafPlacementAttempts;
+    ::std::vector<::RandomSpreadTreeCanopy::WeightedBlockReference> mLeavesBlockDescriptors;
     // NOLINTEND
 
 public:
     // virtual functions
     // NOLINTBEGIN
-    virtual ~RandomSpreadTreeCanopy() /*override*/ = default;
+    virtual ~RandomSpreadTreeCanopy() /*override*/;
 
     virtual ::std::optional<::BlockPos> placeCanopy(
         ::IBlockWorldGenAPI& target,
@@ -57,6 +57,38 @@ public:
         int,
         ::std::vector<::ITreeCanopy::AttachmentInfo> const& attachmentInfos
     ) const /*override*/;
+    // NOLINTEND
+
+public:
+    // member functions
+    // NOLINTBEGIN
+#if defined(LL_PLAT_A)
+    MCNAPI RandomSpreadTreeCanopy();
+#endif
+    // NOLINTEND
+
+public:
+    // special member functions without symbols
+    // NOLINTBEGIN
+#if !defined(LL_PLAT_A)
+    RandomSpreadTreeCanopy() = default;
+#endif
+    // NOLINTEND
+
+public:
+    // constructor thunks
+    // NOLINTBEGIN
+#if defined(LL_PLAT_A)
+    MCNAPI void* $constructor();
+#endif
+    // NOLINTEND
+
+public:
+    // destructor thunk
+    // NOLINTBEGIN
+#if defined(LL_PLAT_A)
+    MCNAPI void $destructor();
+#endif
     // NOLINTEND
 
 public:
@@ -72,8 +104,6 @@ public:
         int,
         ::std::vector<::ITreeCanopy::AttachmentInfo> const& attachmentInfos
     ) const;
-
-
     // NOLINTEND
 
 public:

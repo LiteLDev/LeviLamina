@@ -9,19 +9,28 @@ class SuspendResumeTracker : public ::AppPlatformListener {
 public:
     // member variables
     // NOLINTBEGIN
-    ::ll::UntypedStorage<4, 4> mUnk40b50e;
+    ::ll::UntypedStorage<4, 4> mUnk130a03;
     // NOLINTEND
-
-public:
-    // prevent constructor by default
-    SuspendResumeTracker& operator=(SuspendResumeTracker const&);
-    SuspendResumeTracker(SuspendResumeTracker const&);
-    SuspendResumeTracker();
 
 public:
     // virtual functions
     // NOLINTBEGIN
     virtual void onAppResumed() /*override*/;
+
+    virtual ~SuspendResumeTracker() /*override*/ = default;
+    // NOLINTEND
+
+public:
+    // special member functions without symbols
+    // NOLINTBEGIN
+    SuspendResumeTracker() = default;
+    // NOLINTEND
+
+public:
+    // prevent constructor by default
+    // NOLINTBEGIN
+    SuspendResumeTracker& operator=(SuspendResumeTracker const&);
+    SuspendResumeTracker(SuspendResumeTracker const&);
     // NOLINTEND
 
 public:
@@ -29,7 +38,9 @@ public:
     // NOLINTBEGIN
     MCNAPI static void _tryCreateInstance();
 
+#if !defined(LL_PLAT_A)
     MCNAPI static void invalidateThreadIndex();
+#endif
     // NOLINTEND
 
 public:
@@ -44,7 +55,13 @@ public:
     // virtual function thunks
     // NOLINTBEGIN
     MCNAPI void $onAppResumed();
+    // NOLINTEND
 
-
+public:
+    // vftables
+    // NOLINTBEGIN
+#if defined(LL_PLAT_A)
+    MCNAPI static void** $vftable();
+#endif
     // NOLINTEND
 };

@@ -4,12 +4,14 @@
 
 // auto generated inclusion list
 #include "mc/deps/core/utility/EnableNonOwnerReferences.h"
-#include "mc/deps/script_core/runtime/scripting/Result_deprecated.h"
 
 // auto generated forward declare list
 // clang-format off
+#if !defined(LL_PLAT_A)
 namespace Bedrock::PubSub { class Subscription; }
 namespace Editor { class ServiceProviderCollection; }
+namespace Scripting { template <typename T0> class Result_deprecated; }
+#endif
 // clang-format on
 
 namespace Editor {
@@ -17,6 +19,7 @@ namespace Editor {
 class IEditorPlayer : public ::Bedrock::EnableNonOwnerReferences {
 public:
     // IEditorPlayer inner types define
+#if !defined(LL_PLAT_A)
     enum class InitializationState : int {
         Uninitialized  = 0,
         Initializing   = 1,
@@ -26,10 +29,12 @@ public:
         Started        = 5,
         Deinitializing = 6,
     };
+#endif
 
 public:
     // virtual functions
     // NOLINTBEGIN
+#if !defined(LL_PLAT_A)
     virtual ~IEditorPlayer() /*override*/ = default;
 
     virtual ::Scripting::Result_deprecated<void> init() = 0;
@@ -54,6 +59,7 @@ public:
     ) = 0;
 
     virtual void _onTick() = 0;
+#endif
     // NOLINTEND
 };
 

@@ -8,16 +8,10 @@ class JsonRpcError {
 public:
     // member variables
     // NOLINTBEGIN
-    ::ll::UntypedStorage<4, 4>   mUnkd02ce6;
-    ::ll::UntypedStorage<8, 32>  mUnk54cb95;
-    ::ll::UntypedStorage<8, 184> mUnk7b40a4;
+    ::ll::UntypedStorage<4, 4>                       mUnkeabd66;
+    ::ll::UntypedStorage<8, LL_PLATVAL_CA(32, 24)>   mUnkf566f3;
+    ::ll::UntypedStorage<8, LL_PLATVAL_CA(184, 168)> mUnk915952;
     // NOLINTEND
-
-public:
-    // prevent constructor by default
-    JsonRpcError& operator=(JsonRpcError const&);
-    JsonRpcError(JsonRpcError const&);
-    JsonRpcError();
 
 public:
     // member functions
@@ -26,9 +20,17 @@ public:
     // NOLINTEND
 
 public:
+    // prevent constructor by default
+    // NOLINTBEGIN
+    JsonRpcError& operator=(JsonRpcError const&);
+    JsonRpcError();
+    JsonRpcError(JsonRpcError const&);
+    // NOLINTEND
+
+public:
     // destructor thunk
     // NOLINTBEGIN
-    MCNAPI void $dtor();
+    MCNAPI void $destructor();
     // NOLINTEND
 };
 

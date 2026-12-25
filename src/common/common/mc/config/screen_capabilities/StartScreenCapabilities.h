@@ -24,24 +24,26 @@ public:
     // member variables
     // NOLINTBEGIN
     ::ll::UntypedStorage<1, 1> mUnk7f7d50;
-    ::ll::UntypedStorage<1, 1> mUnk297420;
+    ::ll::UntypedStorage<1, 1> mUnkab1b5d;
     ::ll::UntypedStorage<1, 1> mUnkead217;
     ::ll::UntypedStorage<1, 1> mUnkfb08d9;
     ::ll::UntypedStorage<1, 1> mUnk363f55;
     ::ll::UntypedStorage<1, 1> mUnk359aaa;
-    ::ll::UntypedStorage<1, 1> mUnkabaaeb;
+    ::ll::UntypedStorage<1, 1> mUnk79bbcb;
     // NOLINTEND
-
-public:
-    // prevent constructor by default
-    StartScreenCapabilities& operator=(StartScreenCapabilities const&);
-    StartScreenCapabilities(StartScreenCapabilities const&);
-    StartScreenCapabilities();
 
 public:
     // virtual functions
     // NOLINTBEGIN
-    virtual ~StartScreenCapabilities() /*override*/ = default;
+    virtual ~StartScreenCapabilities() /*override*/;
+    // NOLINTEND
+
+public:
+    // prevent constructor by default
+    // NOLINTBEGIN
+    StartScreenCapabilities& operator=(StartScreenCapabilities const&);
+    StartScreenCapabilities();
+    StartScreenCapabilities(StartScreenCapabilities const&);
     // NOLINTEND
 
 public:

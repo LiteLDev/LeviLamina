@@ -23,24 +23,37 @@ public:
 public:
     // member variables
     // NOLINTBEGIN
-    ::ll::UntypedStorage<8, 32> mUnk3a81ad;
-    ::ll::UntypedStorage<8, 32> mUnk177d2e;
-    ::ll::UntypedStorage<4, 4>  mUnk95993a;
-    ::ll::UntypedStorage<4, 4>  mUnk48b654;
-    ::ll::UntypedStorage<8, 40> mUnk81c8b3;
-    ::ll::UntypedStorage<8, 40> mUnk5af1dd;
-    ::ll::UntypedStorage<4, 8>  mUnk38d266;
-    ::ll::UntypedStorage<8, 16> mUnk2557ad;
-    ::ll::UntypedStorage<8, 16> mUnkbf63e9;
-    ::ll::UntypedStorage<8, 40> mUnkc7e113;
-    ::ll::UntypedStorage<8, 32> mUnk15b36a;
-    ::ll::UntypedStorage<8, 40> mUnk76041c;
-    ::ll::UntypedStorage<8, 32> mUnkea703c;
+    ::ll::UntypedStorage<8, LL_PLATVAL_CA(32, 24)> mUnk8498bb;
+    ::ll::UntypedStorage<8, LL_PLATVAL_CA(32, 24)> mUnk6ca312;
+    ::ll::UntypedStorage<4, 4>                     mUnke1b5bf;
+    ::ll::UntypedStorage<4, 4>                     mUnk71793d;
+    ::ll::UntypedStorage<8, LL_PLATVAL_CA(40, 32)> mUnk8dfa67;
+    ::ll::UntypedStorage<8, LL_PLATVAL_CA(40, 32)> mUnk160cd7;
+    ::ll::UntypedStorage<4, 8>                     mUnkfdec32;
+    ::ll::UntypedStorage<8, 16>                    mUnka60dfb;
+    ::ll::UntypedStorage<8, 16>                    mUnk32d82d;
+    ::ll::UntypedStorage<8, LL_PLATVAL_CA(40, 32)> mUnk9ca3a1;
+    ::ll::UntypedStorage<8, 32>                    mUnkfb3575;
+    ::ll::UntypedStorage<8, LL_PLATVAL_CA(40, 32)> mUnkaeea83;
+    ::ll::UntypedStorage<8, 32>                    mUnkef5eda;
+    // NOLINTEND
+
+public:
+    // special member functions without symbols
+    // NOLINTBEGIN
+    ScriptDiagnosticsDescriptor() = default;
+
+    ScriptDiagnosticsDescriptor(
+        ::std::string,
+        ::std::string,
+        ::ScriptDiagnosticsDescriptor::DataSource,
+        ::ScriptDiagnosticsDescriptor::DisplayType
+    );
     // NOLINTEND
 
 public:
     // prevent constructor by default
+    // NOLINTBEGIN
     ScriptDiagnosticsDescriptor& operator=(ScriptDiagnosticsDescriptor const&);
-    ScriptDiagnosticsDescriptor(ScriptDiagnosticsDescriptor const&);
-    ScriptDiagnosticsDescriptor();
+    // NOLINTEND
 };

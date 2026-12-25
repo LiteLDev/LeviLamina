@@ -12,8 +12,8 @@ public:
     // member variables
     // NOLINTBEGIN
     union {
-        ::ll::TypedStorage<4, 64, float[16]>        val;
-        ::ll::TypedStorage<4, 64, ::bx::float4x4_t> f4x4;
+        float            val[16];
+        ::bx::float4x4_t f4x4;
     } un;
     // NOLINTEND
 };

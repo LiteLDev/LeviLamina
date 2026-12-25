@@ -3,7 +3,6 @@
 #include "mc/_HeaderOutputPredefine.h"
 
 enum class ControlCollectionFlag : ushort {
-    // bitfield representation
     AlwaysBindControls           = 1 << 0,
     InputControls                = 1 << 1,
     TextEditBoxControls          = 1 << 2,

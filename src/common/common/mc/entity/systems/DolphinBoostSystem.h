@@ -2,11 +2,6 @@
 
 #include "mc/_HeaderOutputPredefine.h"
 
-// auto generated inclusion list
-#include "mc/deps/ecs/ViewT.h"
-#include "mc/deps/ecs/strict/EntityModifier.h"
-#include "mc/deps/ecs/strict/Include.h"
-
 // auto generated forward declare list
 // clang-format off
 class EntitySystems;
@@ -17,9 +12,13 @@ struct DimensionTypeComponent;
 struct DolphinFlagComponent;
 struct IsNearDolphinsFlagComponent;
 struct LocalSpatialEntityFetcherFactoryComponent;
+template <typename T0, typename... T1> class ViewT;
+template <typename... T0> class EntityModifier;
+template <typename... T0> struct Include;
 // clang-format on
 
 namespace DolphinBoostSystem {
+
 // functions
 // NOLINTBEGIN
 MCNAPI void _tickFindDolphins(

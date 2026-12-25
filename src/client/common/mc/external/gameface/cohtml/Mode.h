@@ -4,7 +4,7 @@
 
 namespace cohtml::InspectorNetworkTabSettings {
 
-enum class Mode : int {
+enum class Mode : LL_PLATVAL_SC(uint, int){
     Disabled      = 0,
     Enabled       = 1,
     AlwaysEnabled = 2,

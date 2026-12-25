@@ -7,7 +7,7 @@ namespace BlockTrait {
 enum class MultiBlockPlacementDirectionBehavior : uchar {
     Default  = 0,
     Combined = 1,
-    Count    = 2,
+    _Count   = 2,
 };
 
 }

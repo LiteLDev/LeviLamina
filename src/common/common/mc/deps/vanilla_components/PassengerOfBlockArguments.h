@@ -23,11 +23,11 @@ public:
 public:
     // member variables
     // NOLINTBEGIN
-    ::ll::TypedStorage<4, 12, ::BlockPos>                            mBlockPos;
-    ::ll::TypedStorage<4, 12, ::Vec3>                                mOffset;
-    ::ll::TypedStorage<4, 4, float>                                  mRotation;
-    ::ll::TypedStorage<4, 4, float>                                  mRotationLimit;
-    ::ll::TypedStorage<1, 1, ::PassengerOfBlockArguments::EmoteType> mEmote;
+    ::BlockPos                             mBlockPos;
+    ::Vec3                                 mOffset;
+    float                                  mRotation;
+    float                                  mRotationLimit;
+    ::PassengerOfBlockArguments::EmoteType mEmote;
     // NOLINTEND
 
 public:
@@ -41,6 +41,7 @@ public:
 public:
     // static variables
     // NOLINTBEGIN
+#if !defined(LL_PLAT_A)
     MCNAPI static ::std::string_view const& ARGUMENTS_ID();
 
     MCNAPI static ::std::string_view const& BLOCK_POS_ID();
@@ -52,5 +53,6 @@ public:
     MCNAPI static ::std::string_view const& ROTATION_ID();
 
     MCNAPI static ::std::string_view const& ROTATION_LIMIT_ID();
+#endif
     // NOLINTEND
 };

@@ -4,6 +4,8 @@
 
 // auto generated inclusion list
 #include "mc/deps/application/app_extensions/AppExtensionsNonOwner.h"
+#include "mc/deps/application/app_extensions/IAppExtensionsNonOwner.h"
+#include "mc/deps/core/utility/NonOwnerPointer.h"
 
 // auto generated forward declare list
 // clang-format off

@@ -5,4 +5,5 @@
 namespace bgfx {
 
 union RenderItem {};
+
 } // namespace bgfx

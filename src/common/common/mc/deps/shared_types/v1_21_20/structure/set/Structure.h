@@ -11,8 +11,8 @@ struct Structure {
 public:
     // member variables
     // NOLINTBEGIN
-    ::ll::TypedStorage<8, 32, ::SharedTypes::Reference<13>> mStructure;
-    ::ll::TypedStorage<1, 1, uchar>                         mWeight;
+    ::SharedTypes::Reference<(::SharedTypes::AssetType)13> mStructure;
+    uchar                                                  mWeight;
     // NOLINTEND
 };
 

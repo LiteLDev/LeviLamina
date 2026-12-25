@@ -10,6 +10,7 @@ class Vec3;
 // clang-format on
 
 namespace ActorOffset {
+
 // functions
 // NOLINTBEGIN
 MCNAPI ::Vec3 getEyeOffset(::EntityContext const& entity);
@@ -49,6 +50,14 @@ MCNAPI void setExplosionOffset(::EntityContext& entity, float explosionOffset);
 MCNAPI void setEyeOffset(::EntityContext& entity, ::Vec3 const& eyeOffset);
 
 MCNAPI void setHeightOffset(::EntityContext& entity, float heightOffset);
+
+#if defined(LL_PLAT_A)
+MCNAPI void initializeActor(::EntityContext& entity);
+
+MCNAPI void initializePlayer(::EntityContext& entity);
+
+MCNAPI void setShulkerScaling(::EntityContext& entity);
+#endif
 // NOLINTEND
 
 // static variables

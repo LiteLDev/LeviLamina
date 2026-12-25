@@ -14,26 +14,53 @@ struct TaggedBinding {
 public:
     // member variables
     // NOLINTBEGIN
-    ::ll::UntypedStorage<8, 24> mUnk1ec4ac;
+    ::ll::UntypedStorage<8, 24> mUnk2ae442;
     // NOLINTEND
-
-public:
-    // prevent constructor by default
-    TaggedBinding& operator=(TaggedBinding const&);
-    TaggedBinding(TaggedBinding const&);
-    TaggedBinding();
 
 public:
     // member functions
     // NOLINTBEGIN
     MCNAPI ::Scripting::TaggedBinding& beta();
 
+#if !defined(LL_PLAT_A)
     MCNAPI ::Scripting::TaggedBinding& onlyStable();
+#endif
 
     MCNAPI ::Scripting::TaggedBinding& release(
         ::Scripting::Version                                inclusiveLowerVersion,
         ::std::optional<::Scripting::RemovedInMajorVersion> exclusiveMajorVersionLimit
     );
+
+#if defined(LL_PLAT_A)
+    MCNAPI ~TaggedBinding();
+#endif
+    // NOLINTEND
+
+public:
+    // special member functions without symbols
+    // NOLINTBEGIN
+    TaggedBinding() = default;
+    // NOLINTEND
+
+public:
+    // prevent constructor by default
+    // NOLINTBEGIN
+#if !defined(LL_PLAT_A)
+    TaggedBinding& operator=(TaggedBinding const&);
+#endif
+
+#if defined(LL_PLAT_A)
+    TaggedBinding& operator=(TaggedBinding const&);
+    TaggedBinding(TaggedBinding const&);
+#endif
+    // NOLINTEND
+
+public:
+    // destructor thunk
+    // NOLINTBEGIN
+#if defined(LL_PLAT_A)
+    MCNAPI void $destructor();
+#endif
     // NOLINTEND
 };
 

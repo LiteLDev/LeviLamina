@@ -4,15 +4,11 @@
 
 // auto generated inclusion list
 #include "mc/deps/ecs/ViewT.h"
-#include "mc/deps/ecs/strict/AddRemove.h"
-#include "mc/deps/ecs/strict/EntityFactoryT.h"
-#include "mc/deps/ecs/strict/Filter.h"
-#include "mc/deps/ecs/strict/GlobalRead.h"
-#include "mc/deps/ecs/strict/GlobalWrite.h"
-#include "mc/deps/ecs/strict/IStrictTickingSystem.h"
-#include "mc/deps/ecs/strict/Read.h"
-#include "mc/deps/ecs/strict/StrictExecutionContext.h"
-#include "mc/deps/ecs/strict/Write.h"
+#if defined(LL_PLAT_S)
+#include "mc/deps/ecs/details/EntityViewer.h"
+#include "mc/deps/ecs/systems/ISystem.h"
+#endif
+#include "mc/deps/ecs/systems/ITickingSystem.h"
 #include "mc/entity/utilities/GetAttachPositionViews.h"
 
 // auto generated forward declare list
@@ -36,32 +32,17 @@ struct SoundEventRequestQueueComponent;
 struct StandAnimationComponent;
 struct VanillaOffsetComponent;
 struct VehicleComponent;
+template <typename T0, typename T1, typename T2, typename T3, typename T4, typename T5, typename T6> class StrictExecutionContext;
+template <typename... T0> struct AddRemove;
+template <typename... T0> struct EntityFactoryT;
+template <typename... T0> struct Filter;
+template <typename... T0> struct GlobalRead;
+template <typename... T0> struct GlobalWrite;
+template <typename... T0> struct Read;
+template <typename... T0> struct Write;
 // clang-format on
 
-struct SoundEventSystemImpl : public ::IStrictTickingSystem<::StrictExecutionContext<
-                                  ::Filter<
-                                      ::HorseFlagComponent,
-                                      ::MobFlagComponent,
-                                      ::ParrotFlagComponent,
-                                      ::VehicleComponent,
-                                      ::CamelFlagComponent,
-                                      ::PlayerComponent>,
-                                  ::Read<
-                                      ::ActorRotationComponent,
-                                      ::MobBodyRotationComponent,
-                                      ::PassengerComponent,
-                                      ::RenderRotationComponent,
-                                      ::StandAnimationComponent,
-                                      ::ActorDataFlagComponent,
-                                      ::AABBShapeComponent,
-                                      ::OffsetsComponent,
-                                      ::VanillaOffsetComponent,
-                                      ::PassengerRenderingRidingOffsetComponent>,
-                                  ::Write<::LevelComponent, ::SoundEventRequestQueueComponent>,
-                                  ::AddRemove<>,
-                                  ::GlobalRead<>,
-                                  ::GlobalWrite<>,
-                                  ::EntityFactoryT<>>> {
+struct SoundEventSystemImpl : public ::ITickingSystem {
 public:
     // SoundEventSystemImpl inner types declare
     // clang-format off
@@ -73,16 +54,52 @@ public:
     public:
         // member variables
         // NOLINTBEGIN
-        ::ll::TypedStorage<8, 56, ::ViewT<::StrictEntityContext, ::LevelComponent, ::SoundEventRequestQueueComponent>>
-                                                             mRequestView;
-        ::ll::TypedStorage<8, 480, ::GetAttachPositionViews> mAttachViews;
+        ::ViewT<::StrictEntityContext, ::LevelComponent, ::SoundEventRequestQueueComponent> mRequestView;
+        ::GetAttachPositionViews                                                            mAttachViews;
+        // NOLINTEND
+
+    public:
+        // special member functions without symbols
+        // NOLINTBEGIN
+        explicit Views(
+            ::StrictExecutionContext<
+                ::Filter<
+                    ::HorseFlagComponent,
+                    ::MobFlagComponent,
+                    ::ParrotFlagComponent,
+                    ::VehicleComponent,
+                    ::CamelFlagComponent,
+                    ::PlayerComponent>,
+                ::Read<
+                    ::ActorRotationComponent,
+                    ::MobBodyRotationComponent,
+                    ::PassengerComponent,
+                    ::RenderRotationComponent,
+                    ::StandAnimationComponent,
+                    ::ActorDataFlagComponent,
+                    ::AABBShapeComponent,
+                    ::OffsetsComponent,
+                    ::VanillaOffsetComponent,
+                    ::PassengerRenderingRidingOffsetComponent>,
+                ::Write<::LevelComponent, ::SoundEventRequestQueueComponent>,
+                ::AddRemove<>,
+                ::GlobalRead<>,
+                ::GlobalWrite<>,
+                ::EntityFactoryT<>>&
+        );
+        // NOLINTEND
+
+    public:
+        // prevent constructor by default
+        // NOLINTBEGIN
+        Views();
         // NOLINTEND
     };
 
 public:
     // member variables
     // NOLINTBEGIN
-    ::ll::TypedStorage<8, 544, ::std::optional<::SoundEventSystemImpl::Views>> mViews;
+    ::std::optional<::SoundEventSystemImpl::Views> mViews;
     // NOLINTEND
 
 public:
@@ -114,6 +131,8 @@ public:
             ::GlobalWrite<>,
             ::EntityFactoryT<>>& context
     ) /*override*/;
+
+    virtual ~SoundEventSystemImpl() /*override*/ = default;
     // NOLINTEND
 
 public:
@@ -145,8 +164,6 @@ public:
             ::GlobalWrite<>,
             ::EntityFactoryT<>>& context
     );
-
-
     // NOLINTEND
 
 public:

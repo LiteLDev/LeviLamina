@@ -45,11 +45,36 @@ public:
         ::HandSlot    handSlot,
         ::Vec3 const& clickPos
     ) const /*override*/;
+
+    virtual ~ShearsItem() /*override*/ = default;
+    // NOLINTEND
+
+public:
+    // member functions
+    // NOLINTBEGIN
+#if defined(LL_PLAT_A)
+    MCNAPI ShearsItem(::std::string const& name, int itemId);
+#endif
+    // NOLINTEND
+
+public:
+    // special member functions without symbols
+    // NOLINTBEGIN
+#if !defined(LL_PLAT_A)
+    ShearsItem(::std::string const& name, int itemId);
+#endif
+    // NOLINTEND
+
+public:
+    // prevent constructor by default
+    // NOLINTBEGIN
+    ShearsItem();
     // NOLINTEND
 
 public:
     // static functions
     // NOLINTBEGIN
+#if !defined(LL_PLAT_A)
     MCNAPI static void onShearsUsed(
         ::BlockSource&                         region,
         ::Level&                               level,
@@ -58,6 +83,26 @@ public:
         ::BlockPos const&                      pos,
         ::SharedTypes::Legacy::LevelSoundEvent levelSoundEvent
     );
+#endif
+
+#if defined(LL_PLAT_A)
+    MCNAPI static void onShearsUsed(
+        ::BlockSource&                               region,
+        ::Level&                                     level,
+        ::Actor*                                     owner,
+        ::ItemStack&                                 shears,
+        ::BlockPos const&                            pos,
+        ::SharedTypes::Legacy::LevelSoundEvent const levelSoundEvent
+    );
+#endif
+    // NOLINTEND
+
+public:
+    // constructor thunks
+    // NOLINTBEGIN
+#if defined(LL_PLAT_A)
+    MCNAPI void* $constructor(::std::string const& name, int itemId);
+#endif
     // NOLINTEND
 
 public:
@@ -71,7 +116,8 @@ public:
 
     MCNAPI int $getEnchantSlot() const;
 
-    MCAPI bool $dispense(::BlockSource& region, ::Container& container, int slot, ::Vec3 const& pos, uchar) const;
+    LL_PLATVAL_CA(MCAPI, MCNAPI)
+    bool $dispense(::BlockSource& region, ::Container& container, int slot, ::Vec3 const& pos, uchar) const;
 
     MCNAPI ::InteractionResult $_useOn(
         ::ItemStack&  instance,
@@ -81,8 +127,6 @@ public:
         ::HandSlot    handSlot,
         ::Vec3 const& clickPos
     ) const;
-
-
     // NOLINTEND
 
 public:

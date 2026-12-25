@@ -3,13 +3,22 @@
 #include "mc/_HeaderOutputPredefine.h"
 
 // auto generated inclusion list
+#include "mc/deps/core/math/Vec3.h"
+#include "mc/world/actor/ai/goal/BaseGoal.h"
 #include "mc/world/actor/ai/goal/RandomStrollGoal.h"
+#include "mc/world/level/BlockPos.h"
+
+// auto generated forward declare list
+// clang-format off
+class Mob;
+struct GoalId;
+// clang-format on
 
 class RandomSwimmingGoal : public ::RandomStrollGoal {
 public:
     // member variables
     // NOLINTBEGIN
-    ::ll::TypedStorage<1, 1, bool> mAvoidSurface;
+    bool mAvoidSurface;
     // NOLINTEND
 
 public:
@@ -22,6 +31,40 @@ public:
     virtual void appendDebugInfo(::std::string& str) const /*override*/;
 
     virtual bool _setWantedPosition() /*override*/;
+
+    virtual ~RandomSwimmingGoal() /*override*/ = default;
+    // NOLINTEND
+
+public:
+    // member functions
+    // NOLINTBEGIN
+#if defined(LL_PLAT_A)
+    MCNAPI RandomSwimmingGoal(::Mob& mob, ::std::string name, ::GoalId const& goalId);
+#endif
+    // NOLINTEND
+
+public:
+    // special member functions without symbols
+    // NOLINTBEGIN
+    explicit RandomSwimmingGoal(::Mob&);
+
+#if !defined(LL_PLAT_A)
+    RandomSwimmingGoal(::Mob& mob, ::std::string name, ::GoalId const& goalId);
+#endif
+    // NOLINTEND
+
+public:
+    // prevent constructor by default
+    // NOLINTBEGIN
+    RandomSwimmingGoal();
+    // NOLINTEND
+
+public:
+    // constructor thunks
+    // NOLINTBEGIN
+#if defined(LL_PLAT_A)
+    MCNAPI void* $constructor(::Mob& mob, ::std::string name, ::GoalId const& goalId);
+#endif
     // NOLINTEND
 
 public:
@@ -34,8 +77,6 @@ public:
     MCNAPI void $appendDebugInfo(::std::string& str) const;
 
     MCNAPI bool $_setWantedPosition();
-
-
     // NOLINTEND
 
 public:

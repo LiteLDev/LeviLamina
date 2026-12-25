@@ -4,6 +4,8 @@
 
 // auto generated inclusion list
 #include "mc/client/gui/oreui/binding/FacetBase_DEPRECATED.h"
+#include "mc/client/gui/oreui/interface/IFacet.h"
+#include "mc/deps/core/utility/EnableNonOwnerReferences.h"
 
 // auto generated forward declare list
 // clang-format off
@@ -16,20 +18,26 @@ class PrivacyAndOnlineSafetyFacet : public ::OreUI::FacetBase_DEPRECATED<::OreUI
 public:
     // member variables
     // NOLINTBEGIN
-    ::ll::TypedStorage<8, 16, ::std::weak_ptr<::Social::User>> mUser;
-    ::ll::TypedStorage<1, 1, bool>                             mDirty;
-    ::ll::TypedStorage<1, 1, bool const>                       mStatus_DEPRECATED;
+    ::std::weak_ptr<::Social::User> mUser;
+    bool                            mDirty;
+    bool const                      mStatus_DEPRECATED;
     // NOLINTEND
 
 public:
     // virtual functions
     // NOLINTBEGIN
     virtual bool update() /*override*/;
+
+    virtual ~PrivacyAndOnlineSafetyFacet() /*override*/ = default;
     // NOLINTEND
 
 public:
     // member functions
     // NOLINTBEGIN
+#if defined(LL_PLAT_A)
+    MCNAPI explicit PrivacyAndOnlineSafetyFacet(::std::weak_ptr<::Social::User> user);
+#endif
+
     MCNAPI void doPermissionCheck();
 
     MCNAPI bool getAllowCapturesResult() const;
@@ -40,9 +48,39 @@ public:
     // NOLINTEND
 
 public:
+    // special member functions without symbols
+    // NOLINTBEGIN
+#if defined(LL_PLAT_C)
+    explicit PrivacyAndOnlineSafetyFacet(::std::weak_ptr<::Social::User> user);
+#endif
+    // NOLINTEND
+
+public:
+    // prevent constructor by default
+    // NOLINTBEGIN
+    PrivacyAndOnlineSafetyFacet();
+    // NOLINTEND
+
+public:
     // static variables
     // NOLINTBEGIN
-    MCNAPI static ::std::add_lvalue_reference_t<char const[]> NAME();
+    MCNAPI static ::std::add_lvalue_reference_t<char const[36]> NAME();
+    // NOLINTEND
+
+public:
+    // constructor thunks
+    // NOLINTBEGIN
+#if defined(LL_PLAT_A)
+    MCNAPI void* $constructor(::std::weak_ptr<::Social::User> user);
+#endif
+    // NOLINTEND
+
+public:
+    // destructor thunk
+    // NOLINTBEGIN
+#if defined(LL_PLAT_A)
+    MCNAPI void $destructor();
+#endif
     // NOLINTEND
 
 public:

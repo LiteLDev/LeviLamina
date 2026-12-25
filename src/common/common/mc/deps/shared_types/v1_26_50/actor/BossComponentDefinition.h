@@ -8,15 +8,33 @@ struct BossComponentDefinition {
 public:
     // member variables
     // NOLINTBEGIN
-    ::ll::TypedStorage<8, 32, ::std::string> mName;
-    ::ll::TypedStorage<1, 1, bool>           mShouldDarkenSky;
-    ::ll::TypedStorage<4, 4, int>            mHudRange;
+    ::std::string mName;
+    bool          mShouldDarkenSky;
+    int           mHudRange;
+    // NOLINTEND
+
+public:
+    // member functions
+    // NOLINTBEGIN
+#if !defined(LL_PLAT_A)
+    MCNAPI ~BossComponentDefinition();
+#endif
     // NOLINTEND
 
 public:
     // static variables
     // NOLINTBEGIN
-    MCNAPI static ::std::string_view const& NAME();
+#if !defined(LL_PLAT_A)
+    MCAPI static ::std::string_view const& NAME();
+#endif
+    // NOLINTEND
+
+public:
+    // destructor thunk
+    // NOLINTBEGIN
+#if !defined(LL_PLAT_A)
+    MCNAPI void $destructor();
+#endif
     // NOLINTEND
 };
 

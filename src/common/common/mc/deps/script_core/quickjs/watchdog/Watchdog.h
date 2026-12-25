@@ -7,10 +7,14 @@
 
 // auto generated forward declare list
 // clang-format off
-struct JSContext;
 namespace Scripting { struct ContextId; }
 namespace Scripting { struct WatchdogEvent; }
+namespace Scripting { struct WatchdogSettings; }
+#if !defined(LL_PLAT_A)
 namespace Scripting::QuickJS { class ContextTimings; }
+#endif
+struct JSContext;
+struct JSRuntime;
 // clang-format on
 
 namespace Scripting::QuickJS {
@@ -19,29 +23,23 @@ class Watchdog : public ::Scripting::IWatchdog {
 public:
     // member variables
     // NOLINTBEGIN
-    ::ll::UntypedStorage<8, 8>  mUnk4f214f;
-    ::ll::UntypedStorage<8, 64> mUnke0fc70;
-    ::ll::UntypedStorage<8, 8>  mUnk74e2d6;
-    ::ll::UntypedStorage<8, 16> mUnk83402b;
-    ::ll::UntypedStorage<8, 16> mUnke744e8;
-    ::ll::UntypedStorage<8, 8>  mUnk2babb0;
-    ::ll::UntypedStorage<8, 40> mUnk149bab;
-    ::ll::UntypedStorage<8, 24> mUnka13f8e;
-    ::ll::UntypedStorage<8, 24> mUnk9a7287;
-    ::ll::UntypedStorage<8, 8>  mUnk341985;
-    ::ll::UntypedStorage<1, 1>  mUnkc10073;
+    ::ll::UntypedStorage<8, 8>                                        mUnkf51b5d;
+    ::ll::UntypedStorage<LL_PLATVAL_CA(8, 16), LL_PLATVAL_CA(64, 48)> mUnke25189;
+    ::ll::UntypedStorage<8, 8>                                        mUnk1c5268;
+    ::ll::UntypedStorage<8, 16>                                       mUnke2db5d;
+    ::ll::UntypedStorage<8, 16>                                       mUnk8ff3a5;
+    ::ll::UntypedStorage<8, 8>                                        mUnkdabcec;
+    ::ll::UntypedStorage<8, LL_PLATVAL_CA(40, 48)>                    mUnka7de21;
+    ::ll::UntypedStorage<8, 24>                                       mUnkdbc59c;
+    ::ll::UntypedStorage<8, 24>                                       mUnk51ade5;
+    ::ll::UntypedStorage<8, 8>                                        mUnkbb6dd4;
+    ::ll::UntypedStorage<1, 1>                                        mUnkc10073;
     // NOLINTEND
-
-public:
-    // prevent constructor by default
-    Watchdog& operator=(Watchdog const&);
-    Watchdog(Watchdog const&);
-    Watchdog();
 
 public:
     // virtual functions
     // NOLINTBEGIN
-    virtual ~Watchdog() /*override*/ = default;
+    virtual ~Watchdog() /*override*/;
 
     virtual void
     setWatchdogEventHandler(::std::function<void(::Scripting::WatchdogEvent)> watchdogEventHandler) /*override*/;
@@ -64,9 +62,29 @@ public:
 public:
     // member functions
     // NOLINTBEGIN
+#if defined(LL_PLAT_A)
+    MCNAPI void _endContextTiming(::Scripting::ContextId contextId);
+#endif
+
+#if !defined(LL_PLAT_A)
     MCNAPI ::Scripting::QuickJS::ContextTimings& _getOrCreateContextTime(::Scripting::ContextId contextId);
 
     MCNAPI void _sendWatchdogEvent(::Scripting::WatchdogEvent watchdogEvent);
+#endif
+    // NOLINTEND
+
+public:
+    // special member functions without symbols
+    // NOLINTBEGIN
+    Watchdog(::JSRuntime*, ::Scripting::WatchdogSettings);
+    // NOLINTEND
+
+public:
+    // prevent constructor by default
+    // NOLINTBEGIN
+    Watchdog& operator=(Watchdog const&);
+    Watchdog();
+    Watchdog(Watchdog const&);
     // NOLINTEND
 
 public:
@@ -77,6 +95,14 @@ public:
     MCNAPI static int _stackOverflowHandler(::JSContext* ctx, void* runtimeOpaque);
 
     MCNAPI static int _timeoutHandler(::JSContext* ctx, void* runtimeOpaque);
+    // NOLINTEND
+
+public:
+    // destructor thunk
+    // NOLINTBEGIN
+#if defined(LL_PLAT_A)
+    MCNAPI void $destructor();
+#endif
     // NOLINTEND
 
 public:
@@ -97,8 +123,14 @@ public:
     MCNAPI void $endFrame();
 
     MCNAPI void $resetTimings();
+    // NOLINTEND
 
-
+public:
+    // vftables
+    // NOLINTBEGIN
+#if defined(LL_PLAT_A)
+    MCNAPI static void** $vftable();
+#endif
     // NOLINTEND
 };
 

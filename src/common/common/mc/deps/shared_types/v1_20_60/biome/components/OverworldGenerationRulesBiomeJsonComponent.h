@@ -27,14 +27,28 @@ public:
     struct WeightedBiomeName {
     public:
         // WeightedBiomeName inner types define
-        using ValueArray = ::std::array<::std::variant<::SharedTypes::Reference<3>, uint>, 2>;
+        using ValueArray = ::std::array<::std::variant<::SharedTypes::Reference<(::SharedTypes::AssetType)3>, uint>, 2>;
 
-        using ValueArrayEntry = ::std::variant<::SharedTypes::Reference<3>, uint>;
+#if !defined(LL_PLAT_A)
+        using ValueArrayEntry = ::std::variant<::SharedTypes::Reference<(::SharedTypes::AssetType)3>, uint>;
+#endif
 
     public:
         // member variables
         // NOLINTBEGIN
-        ::ll::TypedStorage<8, 80, ::std::array<::std::variant<::SharedTypes::Reference<3>, uint>, 2>> mValues;
+        ::std::array<::std::variant<::SharedTypes::Reference<(::SharedTypes::AssetType)3>, uint>, 2> mValues;
+        // NOLINTEND
+
+    public:
+        // member functions
+        // NOLINTBEGIN
+        MCNAPI ~WeightedBiomeName();
+        // NOLINTEND
+
+    public:
+        // destructor thunk
+        // NOLINTBEGIN
+        MCNAPI void $destructor();
         // NOLINTEND
     };
 
@@ -42,10 +56,7 @@ public:
     public:
         // member variables
         // NOLINTBEGIN
-        ::ll::TypedStorage<
-            8,
-            24,
-            ::std::vector<::SharedTypes::v1_20_60::OverworldGenerationRulesBiomeJsonComponent::WeightedBiomeName>>
+        ::std::vector<::SharedTypes::v1_20_60::OverworldGenerationRulesBiomeJsonComponent::WeightedBiomeName>
             mWeightedBiomeNames;
         // NOLINTEND
 
@@ -61,12 +72,14 @@ public:
         // WeightedTemperatureCategory inner types define
         using ValueArray = ::std::array<::std::variant<::BiomeTemperatureCategory, uint>, 2>;
 
+#if !defined(LL_PLAT_A)
         using ValueArrayEntry = ::std::variant<::BiomeTemperatureCategory, uint>;
+#endif
 
     public:
         // member variables
         // NOLINTBEGIN
-        ::ll::TypedStorage<4, 16, ::std::array<::std::variant<::BiomeTemperatureCategory, uint>, 2>> mValues;
+        ::std::array<::std::variant<::BiomeTemperatureCategory, uint>, 2> mValues;
         // NOLINTEND
 
     public:
@@ -79,42 +92,23 @@ public:
 public:
     // member variables
     // NOLINTBEGIN
-    ::ll::TypedStorage<
-        8,
-        32,
-        ::std::optional<::SharedTypes::v1_20_60::OverworldGenerationRulesBiomeJsonComponent::WeightedBiomeNameVector>>
+    ::std::optional<::SharedTypes::v1_20_60::OverworldGenerationRulesBiomeJsonComponent::WeightedBiomeNameVector>
         mHillsTransformation;
-    ::ll::TypedStorage<
-        8,
-        32,
-        ::std::optional<::SharedTypes::v1_20_60::OverworldGenerationRulesBiomeJsonComponent::WeightedBiomeNameVector>>
+    ::std::optional<::SharedTypes::v1_20_60::OverworldGenerationRulesBiomeJsonComponent::WeightedBiomeNameVector>
         mMutateTransformation;
-    ::ll::TypedStorage<
-        8,
-        32,
-        ::std::optional<::std::vector<
-            ::SharedTypes::v1_20_60::OverworldGenerationRulesBiomeJsonComponent::WeightedTemperatureCategory>>>
+    ::std::optional<
+        ::std::vector<::SharedTypes::v1_20_60::OverworldGenerationRulesBiomeJsonComponent::WeightedTemperatureCategory>>
         mGenerateForClimates;
-    ::ll::TypedStorage<
-        8,
-        32,
-        ::std::optional<::SharedTypes::v1_20_60::OverworldGenerationRulesBiomeJsonComponent::WeightedBiomeNameVector>>
+    ::std::optional<::SharedTypes::v1_20_60::OverworldGenerationRulesBiomeJsonComponent::WeightedBiomeNameVector>
         mRiverTransformation;
-    ::ll::TypedStorage<
-        8,
-        32,
-        ::std::optional<::SharedTypes::v1_20_60::OverworldGenerationRulesBiomeJsonComponent::WeightedBiomeNameVector>>
+    ::std::optional<::SharedTypes::v1_20_60::OverworldGenerationRulesBiomeJsonComponent::WeightedBiomeNameVector>
         mShoreTransformation;
     // NOLINTEND
 
 public:
-    // prevent constructor by default
-    OverworldGenerationRulesBiomeJsonComponent();
-
-public:
     // virtual functions
     // NOLINTBEGIN
-    virtual ~OverworldGenerationRulesBiomeJsonComponent() /*override*/;
+    virtual ~OverworldGenerationRulesBiomeJsonComponent() /*override*/ = default;
     // NOLINTEND
 
 public:
@@ -124,10 +118,25 @@ public:
         ::SharedTypes::v1_20_60::OverworldGenerationRulesBiomeJsonComponent const&
     );
 
+#if !defined(LL_PLAT_A)
     MCNAPI ::SharedTypes::v1_20_60::OverworldGenerationRulesBiomeJsonComponent&
     operator=(::SharedTypes::v1_20_60::OverworldGenerationRulesBiomeJsonComponent const&);
 
     MCNAPI bool operator==(::SharedTypes::v1_20_60::OverworldGenerationRulesBiomeJsonComponent const&) const;
+#endif
+
+#if defined(LL_PLAT_A)
+    MCNAPI ::SharedTypes::v1_20_60::OverworldGenerationRulesBiomeJsonComponent&
+    operator=(::SharedTypes::v1_20_60::OverworldGenerationRulesBiomeJsonComponent&&);
+#endif
+    // NOLINTEND
+
+public:
+    // prevent constructor by default
+    // NOLINTBEGIN
+#if defined(LL_PLAT_A)
+    OverworldGenerationRulesBiomeJsonComponent& operator=(OverworldGenerationRulesBiomeJsonComponent const&);
+#endif
     // NOLINTEND
 
 public:
@@ -145,13 +154,13 @@ public:
 public:
     // constructor thunks
     // NOLINTBEGIN
-    MCNAPI void* $ctor(::SharedTypes::v1_20_60::OverworldGenerationRulesBiomeJsonComponent const&);
+    MCNAPI void* $constructor(::SharedTypes::v1_20_60::OverworldGenerationRulesBiomeJsonComponent const&);
     // NOLINTEND
 
 public:
     // destructor thunk
     // NOLINTBEGIN
-    MCNAPI void $dtor();
+    MCNAPI void $destructor();
     // NOLINTEND
 
 public:

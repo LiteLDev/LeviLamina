@@ -8,16 +8,11 @@
 
 // auto generated forward declare list
 // clang-format off
-class BedrockLoadContext;
 class IMinecraftEventing;
 class LinkedAssetValidator;
 class ResourcePackManager;
 namespace PuvLoadData { struct TelemetryEventData; }
 namespace SharedTypes::v1_21_20 { struct JigsawStructureData; }
-namespace SharedTypes::v1_21_20::JigsawStructureDefinition { struct Contents; }
-namespace SharedTypes::v1_21_20::JigsawStructureProcessorList { struct Contents; }
-namespace SharedTypes::v1_21_20::JigsawStructureSet { struct Contents; }
-namespace SharedTypes::v1_21_20::JigsawStructureTemplatePool { struct Contents; }
 namespace cereal { struct ReflectionCtx; }
 // clang-format on
 
@@ -25,52 +20,12 @@ class JigsawStructureLoader : public ::Bedrock::EnableNonOwnerReferences {
 public:
     // member variables
     // NOLINTBEGIN
-    ::ll::TypedStorage<8, 8, ::std::unique_ptr<::SharedTypes::v1_21_20::JigsawStructureData>> mJigsawStructureData;
-    ::ll::TypedStorage<
-        8,
-        264,
-        ::Puv::SlicedLoader<
-            ::SharedTypes::v1_21_20::JigsawStructureProcessorList::Contents,
-            ::BedrockLoadContext,
-            nullptr_t,
-            nullptr_t,
-            ::SharedTypes::v1_21_20::JigsawStructureProcessorList::Contents>>
-        mProcessorListLoader;
-    ::ll::TypedStorage<
-        8,
-        264,
-        ::Puv::SlicedLoader<
-            ::SharedTypes::v1_21_20::JigsawStructureTemplatePool::Contents,
-            ::BedrockLoadContext,
-            nullptr_t,
-            nullptr_t,
-            ::SharedTypes::v1_21_20::JigsawStructureTemplatePool::Contents>>
-        mTemplatePoolLoader;
-    ::ll::TypedStorage<
-        8,
-        264,
-        ::Puv::SlicedLoader<
-            ::SharedTypes::v1_21_20::JigsawStructureDefinition::Contents,
-            ::BedrockLoadContext,
-            nullptr_t,
-            nullptr_t,
-            ::SharedTypes::v1_21_20::JigsawStructureDefinition::Contents>>
-        mJigsawDefinitionLoader;
-    ::ll::TypedStorage<
-        8,
-        264,
-        ::Puv::SlicedLoader<
-            ::SharedTypes::v1_21_20::JigsawStructureSet::Contents,
-            ::BedrockLoadContext,
-            nullptr_t,
-            nullptr_t,
-            ::SharedTypes::v1_21_20::JigsawStructureSet::Contents>>
-        mJigsawSetLoader;
+    ::std::unique_ptr<::SharedTypes::v1_21_20::JigsawStructureData>     mJigsawStructureData;
+    ::ll::UntypedStorage<LL_PLATVAL_CA(8, 16), LL_PLATVAL_CA(264, 240)> mProcessorListLoader;
+    ::ll::UntypedStorage<LL_PLATVAL_CA(8, 16), LL_PLATVAL_CA(264, 240)> mTemplatePoolLoader;
+    ::ll::UntypedStorage<LL_PLATVAL_CA(8, 16), LL_PLATVAL_CA(264, 240)> mJigsawDefinitionLoader;
+    ::ll::UntypedStorage<LL_PLATVAL_CA(8, 16), LL_PLATVAL_CA(264, 240)> mJigsawSetLoader;
     // NOLINTEND
-
-public:
-    // prevent constructor by default
-    JigsawStructureLoader();
 
 public:
     // virtual functions
@@ -86,84 +41,55 @@ public:
         ::Bedrock::NonOwnerPointer<::LinkedAssetValidator> validator
     );
 
-#ifdef LL_PLAT_S
     MCNAPI bool _parseJigsawDefinitionData(
         ::std::string_view                 fileWithExtension,
         ::std::string&&                    fileData,
         ::PuvLoadData::TelemetryEventData& eventData
     );
-#endif
 
-#ifdef LL_PLAT_C
-    MCNAPI bool _parseJigsawDefinitionData(
-        ::std::string_view                 fileWithExtension,
-        ::std::string&&                    fileData,
-        ::PuvLoadData::TelemetryEventData& eventData
-    );
-#endif
-
-#ifdef LL_PLAT_S
     MCNAPI bool _parseProcessorsData(
         ::std::string_view                 fileWithExtension,
         ::std::string&&                    fileData,
         ::PuvLoadData::TelemetryEventData& eventData
     );
-#endif
 
-#ifdef LL_PLAT_C
-    MCNAPI bool _parseProcessorsData(
-        ::std::string_view                 fileWithExtension,
-        ::std::string&&                    fileData,
-        ::PuvLoadData::TelemetryEventData& eventData
-    );
-#endif
-
-#ifdef LL_PLAT_S
     MCNAPI bool _parseStructureSetData(
         ::std::string_view                 fileWithExtension,
         ::std::string&&                    fileData,
         ::PuvLoadData::TelemetryEventData& eventData
     );
-#endif
 
-#ifdef LL_PLAT_C
-    MCNAPI bool _parseStructureSetData(
-        ::std::string_view                 fileWithExtension,
-        ::std::string&&                    fileData,
-        ::PuvLoadData::TelemetryEventData& eventData
-    );
-#endif
-
-#ifdef LL_PLAT_S
     MCNAPI bool _parseTemplatePoolsData(
         ::std::string_view                 fileWithExtension,
         ::std::string&&                    fileData,
         ::PuvLoadData::TelemetryEventData& eventData
     );
-#endif
 
-#ifdef LL_PLAT_C
-    MCNAPI bool _parseTemplatePoolsData(
-        ::std::string_view                 fileWithExtension,
-        ::std::string&&                    fileData,
-        ::PuvLoadData::TelemetryEventData& eventData
-    );
-#endif
+    LL_PLATVAL_CA(MCAPI, MCNAPI)
+    void loadJigsawStructureData(::ResourcePackManager& resourcePackManager, ::IMinecraftEventing& eventing);
 
-    MCAPI void loadJigsawStructureData(::ResourcePackManager& resourcePackManager, ::IMinecraftEventing& eventing);
+#if defined(LL_PLAT_A)
+    MCNAPI ::std::unique_ptr<::SharedTypes::v1_21_20::JigsawStructureData> takeJigsawStructureData();
+#endif
+    // NOLINTEND
+
+public:
+    // prevent constructor by default
+    // NOLINTBEGIN
+    JigsawStructureLoader();
     // NOLINTEND
 
 public:
     // constructor thunks
     // NOLINTBEGIN
     MCNAPI void*
-    $ctor(::cereal::ReflectionCtx const& ctx, ::Bedrock::NonOwnerPointer<::LinkedAssetValidator> validator);
+    $constructor(::cereal::ReflectionCtx const& ctx, ::Bedrock::NonOwnerPointer<::LinkedAssetValidator> validator);
     // NOLINTEND
 
 public:
     // destructor thunk
     // NOLINTBEGIN
-    MCNAPI void $dtor();
+    MCNAPI void $destructor();
     // NOLINTEND
 
 public:

@@ -17,12 +17,14 @@ class SplashTextQuery : public ::OreUI::QueryBase<::OreUI::SplashTextQuery> {
 public:
     // member variables
     // NOLINTBEGIN
-    ::ll::TypedStorage<8, 208, ::std::optional<::OreUI::Property<::std::string, ::std::string>>> mSplashText;
+    ::std::optional<::OreUI::Property<::std::string, ::std::string>> mSplashText;
     // NOLINTEND
 
 public:
-    // prevent constructor by default
-    SplashTextQuery();
+    // virtual functions
+    // NOLINTBEGIN
+    virtual ~SplashTextQuery() /*override*/ = default;
+    // NOLINTEND
 
 public:
     // member functions
@@ -31,9 +33,33 @@ public:
     // NOLINTEND
 
 public:
+    // prevent constructor by default
+    // NOLINTBEGIN
+    SplashTextQuery();
+    // NOLINTEND
+
+public:
     // constructor thunks
     // NOLINTBEGIN
-    MCNAPI void* $ctor(::OreUI::ClientDependencies const& client);
+    MCNAPI void* $constructor(::OreUI::ClientDependencies const& client);
+    // NOLINTEND
+
+public:
+    // destructor thunk
+    // NOLINTBEGIN
+#if defined(LL_PLAT_A)
+    MCNAPI void $destructor();
+#endif
+    // NOLINTEND
+
+public:
+    // vftables
+    // NOLINTBEGIN
+#if defined(LL_PLAT_A)
+    MCNAPI static void** $vftable();
+
+    MCNAPI static void** $vftableForPropertyObject();
+#endif
     // NOLINTEND
 };
 

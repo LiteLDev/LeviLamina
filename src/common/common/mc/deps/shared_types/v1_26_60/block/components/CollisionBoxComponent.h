@@ -2,10 +2,14 @@
 
 #include "mc/_HeaderOutputPredefine.h"
 
+// auto generated inclusion list
+#include "mc/deps/shared_types/v1_26_60/block/BoundingBoxData.h"
+
 // auto generated forward declare list
 // clang-format off
+#if !defined(LL_PLAT_C)
 class Vec3;
-namespace SharedTypes::v1_26_60::BlockDefinition { struct BoundingBoxData; }
+#endif
 // clang-format on
 
 namespace SharedTypes::v1_26_60::BlockDefinition {
@@ -14,21 +18,21 @@ struct CollisionBoxComponent {
 public:
     // member variables
     // NOLINTBEGIN
-    ::ll::TypedStorage<
-        8,
-        32,
-        ::std::variant<bool, ::std::vector<::SharedTypes::v1_26_60::BlockDefinition::BoundingBoxData>>>
-        mCollisionBoxData;
+    ::std::variant<bool, ::std::vector<::SharedTypes::v1_26_60::BlockDefinition::BoundingBoxData>> mCollisionBoxData;
     // NOLINTEND
 
 public:
     // static variables
     // NOLINTBEGIN
-#ifdef LL_PLAT_S
+#if !defined(LL_PLAT_C)
     MCNAPI static ::Vec3 const& MAX_BOUNDS();
 #endif
 
-    MCNAPI static ::std::string_view const& NameId();
+#if defined(LL_PLAT_A)
+    MCNAPI static ::Vec3 const& MIN_BOUNDS();
+#endif
+
+    LL_PLATVAL_CA(MCAPI, MCNAPI) static ::std::string_view const& NameId();
     // NOLINTEND
 };
 

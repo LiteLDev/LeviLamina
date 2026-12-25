@@ -3,78 +3,107 @@
 #include "mc/_HeaderOutputPredefine.h"
 
 // auto generated inclusion list
+#if !defined(LL_PLAT_A)
 #include "mc/world/level/block/AnvilDamage.h"
+#endif
 #include "mc/world/level/block/AttachmentType.h"
 #include "mc/world/level/block/BigDripleafTilt.h"
 #include "mc/world/level/block/BlockColor.h"
 #include "mc/world/level/block/CauldronLiquidType.h"
+#if !defined(LL_PLAT_A)
 #include "mc/world/level/block/ChemistryTableType.h"
 #include "mc/world/level/block/ChiselType.h"
 #include "mc/world/level/block/CoralColor.h"
+#endif
 #include "mc/world/level/block/CreakingHeartState.h"
+#if !defined(LL_PLAT_A)
 #include "mc/world/level/block/DirtType.h"
 #include "mc/world/level/block/DoublePlantType.h"
+#endif
 #include "mc/world/level/block/EggCount.h"
+#if !defined(LL_PLAT_A)
 #include "mc/world/level/block/FlowerType.h"
+#endif
 #include "mc/world/level/block/FrontAndTop.h"
 #include "mc/world/level/block/HatchLevel.h"
 #include "mc/world/level/block/LeafSize.h"
 #include "mc/world/level/block/LeverDirection.h"
+#if !defined(LL_PLAT_A)
 #include "mc/world/level/block/MonsterEggStoneType.h"
 #include "mc/world/level/block/NewLeavesType.h"
 #include "mc/world/level/block/NewLogType.h"
 #include "mc/world/level/block/OldLeavesType.h"
 #include "mc/world/level/block/OldLogType.h"
+#endif
 #include "mc/world/level/block/PaleMossCarpetSide.h"
 #include "mc/world/level/block/PillarAxis.h"
 #include "mc/world/level/block/PortalAxis.h"
 #include "mc/world/level/block/PotentSulfurState.h"
+#if !defined(LL_PLAT_A)
 #include "mc/world/level/block/PrismarineBlockType.h"
+#endif
 #include "mc/world/level/block/RedstoneSide.h"
+#if !defined(LL_PLAT_A)
 #include "mc/world/level/block/SandType.h"
 #include "mc/world/level/block/SandstoneType.h"
 #include "mc/world/level/block/SaplingType_DEPRECATED.h"
+#endif
 #include "mc/world/level/block/SeagrassType.h"
 #include "mc/world/level/block/SpeleothemThickness.h"
+#if !defined(LL_PLAT_A)
 #include "mc/world/level/block/SpongeType.h"
+#endif
 #include "mc/world/level/block/StalkThickness.h"
+#if !defined(LL_PLAT_A)
 #include "mc/world/level/block/StoneBrickType.h"
 #include "mc/world/level/block/StoneSlabType.h"
 #include "mc/world/level/block/StoneSlabType2.h"
 #include "mc/world/level/block/StoneSlabType3.h"
 #include "mc/world/level/block/StoneSlabType4.h"
 #include "mc/world/level/block/StoneType.h"
+#endif
 #include "mc/world/level/block/StructureBlockType.h"
+#if !defined(LL_PLAT_A)
 #include "mc/world/level/block/StructureVoidType.h"
 #include "mc/world/level/block/TallGrassType.h"
+#endif
 #include "mc/world/level/block/TorchFacing.h"
 #include "mc/world/level/block/VaultBlockState.h"
+#if !defined(LL_PLAT_A)
 #include "mc/world/level/block/WallBlockType.h"
+#endif
 #include "mc/world/level/block/WallConnectionType.h"
 #include "mc/world/level/block/WoodType.h"
-#include "mc/world/level/block/states/BlockStateVariant.h"
 
 // auto generated forward declare list
 // clang-format off
 class BlockState;
 class HashedString;
+template <typename T0> class BlockStateVariant;
 // clang-format on
 
 namespace VanillaStates {
+
 // functions
 // NOLINTBEGIN
 MCNAPI ::BlockState const* getState(::HashedString const& name);
+
+#if defined(LL_PLAT_A)
+MCNAPI void registerStates();
+
+MCNAPI void unregisterStates();
+#endif
 // NOLINTEND
 
 // static variables
 // NOLINTBEGIN
 MCNAPI ::BlockStateVariant<bool> const& Active();
 
-MCAPI ::BlockStateVariant<int> const& Age();
+LL_PLATVAL_CA(MCAPI, MCNAPI)::BlockStateVariant<int> const& Age();
 
-MCAPI ::BlockStateVariant<bool> const& AgeBit();
+LL_PLATVAL_CA(MCAPI, MCNAPI)::BlockStateVariant<bool> const& AgeBit();
 
-MCAPI ::BlockStateVariant<bool> const& AttachedBit();
+LL_PLATVAL_CA(MCAPI, MCNAPI)::BlockStateVariant<bool> const& AttachedBit();
 
 MCNAPI ::BlockStateVariant<::AttachmentType> const& Attachment();
 
@@ -82,13 +111,13 @@ MCNAPI ::BlockStateVariant<::LeafSize> const& BambooLeafSize();
 
 MCNAPI ::BlockStateVariant<::StalkThickness> const& BambooThickness();
 
-MCAPI ::BlockStateVariant<int> const& BeehiveHoneyLevel();
+LL_PLATVAL_CA(MCAPI, MCNAPI)::BlockStateVariant<int> const& BeehiveHoneyLevel();
 
 MCNAPI ::BlockStateVariant<bool> const& BigDripleafHead();
 
 MCNAPI ::BlockStateVariant<::BigDripleafTilt> const& BigDripleafTilt();
 
-MCAPI ::BlockStateVariant<int> const& BiteCounter();
+LL_PLATVAL_CA(MCAPI, MCNAPI)::BlockStateVariant<int> const& BiteCounter();
 
 MCNAPI ::BlockStateVariant<bool> const& Bloom();
 
@@ -106,9 +135,9 @@ MCNAPI ::BlockStateVariant<bool> const& ButtonPressedBit();
 
 MCNAPI ::BlockStateVariant<bool> const& CanSummon();
 
-MCAPI ::BlockStateVariant<int> const& Candles();
+LL_PLATVAL_CA(MCAPI, MCNAPI)::BlockStateVariant<int> const& Candles();
 
-MCAPI ::BlockStateVariant<::CauldronLiquidType> const& CauldronLiquid();
+LL_PLATVAL_CA(MCAPI, MCNAPI)::BlockStateVariant<::CauldronLiquidType> const& CauldronLiquid();
 
 MCNAPI ::BlockStateVariant<int> const& ClusterCount();
 
@@ -130,6 +159,7 @@ MCNAPI ::BlockStateVariant<::CreakingHeartState> const& CreakingHeartState();
 
 MCNAPI ::BlockStateVariant<int> const& DEPRECATED();
 
+#if !defined(LL_PLAT_A)
 MCNAPI ::BlockStateVariant<bool> const& DEPRECATED_AllowUnderwaterBit();
 
 MCNAPI ::BlockStateVariant<int> const& DEPRECATED_BlockLightLevel();
@@ -137,9 +167,11 @@ MCNAPI ::BlockStateVariant<int> const& DEPRECATED_BlockLightLevel();
 MCNAPI ::BlockStateVariant<::ChemistryTableType> const& DEPRECATED_ChemistryTableType();
 
 MCNAPI ::BlockStateVariant<::ChiselType> const& DEPRECATED_ChiselType();
+#endif
 
 MCNAPI ::BlockStateVariant<::BlockColor> const& DEPRECATED_Color();
 
+#if !defined(LL_PLAT_A)
 MCNAPI ::BlockStateVariant<bool> const& DEPRECATED_ColorBit();
 
 MCNAPI ::BlockStateVariant<::CoralColor> const& DEPRECATED_CoralColor();
@@ -159,6 +191,8 @@ MCNAPI ::BlockStateVariant<::MonsterEggStoneType> const& DEPRECATED_MonsterEggSt
 MCNAPI ::BlockStateVariant<::NewLeavesType> const& DEPRECATED_NewLeavesType();
 
 MCNAPI ::BlockStateVariant<::NewLogType> const& DEPRECATED_NewLogType();
+
+MCNAPI ::BlockStateVariant<bool> const& DEPRECATED_NoDropBit();
 
 MCNAPI ::BlockStateVariant<::OldLeavesType> const& DEPRECATED_OldLeavesType();
 
@@ -193,36 +227,37 @@ MCNAPI ::BlockStateVariant<::StructureVoidType> const& DEPRECATED_StructureVoidT
 MCNAPI ::BlockStateVariant<::TallGrassType> const& DEPRECATED_TallGrassType();
 
 MCNAPI ::BlockStateVariant<::WallBlockType> const& DEPRECATED_WallBlockType();
+#endif
 
 MCNAPI ::BlockStateVariant<::WoodType> const& DEPRECATED_WoodType();
 
 MCNAPI ::BlockStateVariant<bool> const& DeadBit();
 
-MCAPI ::BlockStateVariant<int> const& Direction();
+LL_PLATVAL_CA(MCAPI, MCNAPI)::BlockStateVariant<int> const& Direction();
 
 MCNAPI ::BlockStateVariant<bool> const& DisarmedBit();
 
-MCAPI ::BlockStateVariant<bool> const& DoorHingeBit();
+LL_PLATVAL_CA(MCAPI, MCNAPI)::BlockStateVariant<bool> const& DoorHingeBit();
 
 MCNAPI ::BlockStateVariant<bool> const& DragDown();
 
 MCNAPI ::BlockStateVariant<bool> const& EndPortalEyeBit();
 
-MCAPI ::BlockStateVariant<bool> const& ExplodeBit();
+LL_PLATVAL_CA(MCAPI, MCNAPI)::BlockStateVariant<bool> const& ExplodeBit();
 
-MCAPI ::BlockStateVariant<bool> const& Extinguished();
+LL_PLATVAL_CA(MCAPI, MCNAPI)::BlockStateVariant<bool> const& Extinguished();
 
-MCAPI ::BlockStateVariant<int> const& FacingDirection();
+LL_PLATVAL_CA(MCAPI, MCNAPI)::BlockStateVariant<int> const& FacingDirection();
 
-MCAPI ::BlockStateVariant<int> const& FillLevel();
+LL_PLATVAL_CA(MCAPI, MCNAPI)::BlockStateVariant<int> const& FillLevel();
 
-MCAPI ::BlockStateVariant<int> const& GrowingPlantAge();
+LL_PLATVAL_CA(MCAPI, MCNAPI)::BlockStateVariant<int> const& GrowingPlantAge();
 
-MCAPI ::BlockStateVariant<int> const& Growth();
+LL_PLATVAL_CA(MCAPI, MCNAPI)::BlockStateVariant<int> const& Growth();
 
-MCAPI ::BlockStateVariant<bool> const& HangingBit();
+LL_PLATVAL_CA(MCAPI, MCNAPI)::BlockStateVariant<bool> const& HangingBit();
 
-MCAPI ::BlockStateVariant<bool> const& HeadPieceBit();
+LL_PLATVAL_CA(MCAPI, MCNAPI)::BlockStateVariant<bool> const& HeadPieceBit();
 
 MCNAPI ::BlockStateVariant<int> const& Height();
 
@@ -230,31 +265,31 @@ MCNAPI ::BlockStateVariant<int> const& HugeMushroomBits();
 
 MCNAPI ::BlockStateVariant<bool> const& InWallBit();
 
-MCAPI ::BlockStateVariant<bool> const& InfiniburnBit();
+LL_PLATVAL_CA(MCAPI, MCNAPI)::BlockStateVariant<bool> const& InfiniburnBit();
 
 MCNAPI ::BlockStateVariant<bool> const& ItemFrameMapBit();
 
 MCNAPI ::BlockStateVariant<bool> const& ItemFramePhotoBit();
 
-MCAPI ::BlockStateVariant<int> const& KelpAge();
+LL_PLATVAL_CA(MCAPI, MCNAPI)::BlockStateVariant<int> const& KelpAge();
 
 MCNAPI ::BlockStateVariant<::LeverDirection> const& LeverDirection();
 
-MCAPI ::BlockStateVariant<int> const& LiquidDepth();
+LL_PLATVAL_CA(MCAPI, MCNAPI)::BlockStateVariant<int> const& LiquidDepth();
 
-MCAPI ::BlockStateVariant<bool> const& Lit();
+LL_PLATVAL_CA(MCAPI, MCNAPI)::BlockStateVariant<bool> const& Lit();
 
-MCAPI ::BlockStateVariant<int> const& MoisturizedAmount();
+LL_PLATVAL_CA(MCAPI, MCNAPI)::BlockStateVariant<int> const& MoisturizedAmount();
 
-MCAPI ::BlockStateVariant<int> const& MultiFaceDirectionBits();
+LL_PLATVAL_CA(MCAPI, MCNAPI)::BlockStateVariant<int> const& MultiFaceDirectionBits();
 
 MCNAPI ::BlockStateVariant<bool> const& Natural();
 
-MCAPI ::BlockStateVariant<bool> const& OccupiedBit();
+LL_PLATVAL_CA(MCAPI, MCNAPI)::BlockStateVariant<bool> const& OccupiedBit();
 
 MCNAPI ::BlockStateVariant<bool> const& Ominous();
 
-MCAPI ::BlockStateVariant<bool> const& OpenBit();
+LL_PLATVAL_CA(MCAPI, MCNAPI)::BlockStateVariant<bool> const& OpenBit();
 
 MCNAPI ::BlockStateVariant<::FrontAndTop> const& Orientation();
 
@@ -270,17 +305,17 @@ MCNAPI ::BlockStateVariant<::PaleMossCarpetSide> const& PaleMossCarpetSideSouth(
 
 MCNAPI ::BlockStateVariant<::PaleMossCarpetSide> const& PaleMossCarpetSideWest();
 
-MCAPI ::BlockStateVariant<bool> const& PersistentBit();
+LL_PLATVAL_CA(MCAPI, MCNAPI)::BlockStateVariant<bool> const& PersistentBit();
 
-MCAPI ::BlockStateVariant<::PillarAxis> const& PillarAxis();
+LL_PLATVAL_CA(MCAPI, MCNAPI)::BlockStateVariant<::PillarAxis> const& PillarAxis();
 
-MCAPI ::BlockStateVariant<::PortalAxis> const& PortalAxis();
+LL_PLATVAL_CA(MCAPI, MCNAPI)::BlockStateVariant<::PortalAxis> const& PortalAxis();
 
 MCNAPI ::BlockStateVariant<::PotentSulfurState> const& PotentSulfurState();
 
-MCAPI ::BlockStateVariant<bool> const& PoweredBit();
+LL_PLATVAL_CA(MCAPI, MCNAPI)::BlockStateVariant<bool> const& PoweredBit();
 
-MCAPI ::BlockStateVariant<int> const& PropaguleStage();
+LL_PLATVAL_CA(MCAPI, MCNAPI)::BlockStateVariant<int> const& PropaguleStage();
 
 MCNAPI ::BlockStateVariant<bool> const& RailDataBit();
 
@@ -290,7 +325,7 @@ MCNAPI ::BlockStateVariant<::RedstoneSide> const& RedstoneEast();
 
 MCNAPI ::BlockStateVariant<::RedstoneSide> const& RedstoneNorth();
 
-MCAPI ::BlockStateVariant<int> const& RedstoneSignal();
+LL_PLATVAL_CA(MCAPI, MCNAPI)::BlockStateVariant<int> const& RedstoneSignal();
 
 MCNAPI ::BlockStateVariant<::RedstoneSide> const& RedstoneSouth();
 
@@ -298,9 +333,9 @@ MCNAPI ::BlockStateVariant<::RedstoneSide> const& RedstoneWest();
 
 MCNAPI ::BlockStateVariant<int> const& RehydrationLevel();
 
-MCAPI ::BlockStateVariant<int> const& RepeaterDelay();
+LL_PLATVAL_CA(MCAPI, MCNAPI)::BlockStateVariant<int> const& RepeaterDelay();
 
-MCAPI ::BlockStateVariant<int> const& RespawnAnchorCharge();
+LL_PLATVAL_CA(MCAPI, MCNAPI)::BlockStateVariant<int> const& RespawnAnchorCharge();
 
 MCNAPI ::BlockStateVariant<int> const& Rotation();
 
@@ -310,13 +345,13 @@ MCNAPI ::BlockStateVariant<::SeagrassType> const& SeagrassType();
 
 MCNAPI ::BlockStateVariant<int> const& ShelfConnectionType();
 
-MCAPI ::BlockStateVariant<::SpeleothemThickness> const& SpeleothemThickness();
+LL_PLATVAL_CA(MCAPI, MCNAPI)::BlockStateVariant<::SpeleothemThickness> const& SpeleothemThickness();
 
 MCNAPI ::BlockStateVariant<int> const& Stability();
 
-MCAPI ::BlockStateVariant<bool> const& StabilityCheckBit();
+LL_PLATVAL_CA(MCAPI, MCNAPI)::BlockStateVariant<bool> const& StabilityCheckBit();
 
-MCAPI ::BlockStateVariant<int> const& StandingRotation();
+LL_PLATVAL_CA(MCAPI, MCNAPI)::BlockStateVariant<int> const& StandingRotation();
 
 MCNAPI ::BlockStateVariant<::StructureBlockType> const& StructureBlockType();
 
@@ -338,29 +373,29 @@ MCNAPI ::BlockStateVariant<::EggCount> const& TurtleEggCount();
 
 MCNAPI ::BlockStateVariant<int> const& TwistingVinesAge();
 
-MCAPI ::BlockStateVariant<bool> const& UpdateBit();
+LL_PLATVAL_CA(MCAPI, MCNAPI)::BlockStateVariant<bool> const& UpdateBit();
 
-MCAPI ::BlockStateVariant<bool> const& UpperBlockBit();
+LL_PLATVAL_CA(MCAPI, MCNAPI)::BlockStateVariant<bool> const& UpperBlockBit();
 
-MCAPI ::BlockStateVariant<bool> const& UpsideDownBit();
+LL_PLATVAL_CA(MCAPI, MCNAPI)::BlockStateVariant<bool> const& UpsideDownBit();
 
 MCNAPI ::BlockStateVariant<::VaultBlockState> const& VaultState();
 
 MCNAPI ::BlockStateVariant<int> const& VineDirectionBits();
 
-MCAPI ::BlockStateVariant<::WallConnectionType> const& WallConnectionTypeEast();
+LL_PLATVAL_CA(MCAPI, MCNAPI)::BlockStateVariant<::WallConnectionType> const& WallConnectionTypeEast();
 
-MCAPI ::BlockStateVariant<::WallConnectionType> const& WallConnectionTypeNorth();
+LL_PLATVAL_CA(MCAPI, MCNAPI)::BlockStateVariant<::WallConnectionType> const& WallConnectionTypeNorth();
 
-MCAPI ::BlockStateVariant<::WallConnectionType> const& WallConnectionTypeSouth();
+LL_PLATVAL_CA(MCAPI, MCNAPI)::BlockStateVariant<::WallConnectionType> const& WallConnectionTypeSouth();
 
-MCAPI ::BlockStateVariant<::WallConnectionType> const& WallConnectionTypeWest();
+LL_PLATVAL_CA(MCAPI, MCNAPI)::BlockStateVariant<::WallConnectionType> const& WallConnectionTypeWest();
 
-MCAPI ::BlockStateVariant<bool> const& WallPostBit();
+LL_PLATVAL_CA(MCAPI, MCNAPI)::BlockStateVariant<bool> const& WallPostBit();
 
 MCNAPI ::BlockStateVariant<int> const& WeepingVinesAge();
 
-MCAPI ::BlockStateVariant<int> const& WeirdoDirection();
+LL_PLATVAL_CA(MCAPI, MCNAPI)::BlockStateVariant<int> const& WeirdoDirection();
 // NOLINTEND
 
 } // namespace VanillaStates

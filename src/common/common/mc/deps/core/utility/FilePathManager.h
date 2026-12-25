@@ -4,13 +4,15 @@
 
 // auto generated inclusion list
 #include "mc/deps/core/file/PathBuffer.h"
-#include "mc/deps/core/string/BasicStackString.h"
 #include "mc/deps/core/utility/EnableNonOwnerReferences.h"
 
 // auto generated forward declare list
 // clang-format off
+#if !defined(LL_PLAT_S)
 namespace Core { class PathView; }
+#endif
 namespace Core { struct FilePathManagerPaths; }
+namespace Core { template <typename T0, uint64 T1> class BasicStackString; }
 // clang-format on
 
 namespace Core {
@@ -19,27 +21,23 @@ class FilePathManager : public ::Bedrock::EnableNonOwnerReferences {
 public:
     // member variables
     // NOLINTBEGIN
-    ::ll::TypedStorage<8, 32, ::Core::PathBuffer<::std::string>>       mRoot;
-    ::ll::TypedStorage<8, 32, ::Core::PathBuffer<::std::string>>       mHome;
-    ::ll::TypedStorage<8, 32, ::Core::PathBuffer<::std::string>>       mWorlds;
-    ::ll::TypedStorage<8, 32, ::Core::PathBuffer<::std::string>>       mSharedWorlds;
-    ::ll::TypedStorage<8, 32, ::Core::PathBuffer<::std::string>>       mLevelArchive;
-    ::ll::TypedStorage<8, 32, ::Core::PathBuffer<::std::string>>       mUserData;
-    ::ll::TypedStorage<8, 32, ::Core::PathBuffer<::std::string>>       mSharedData;
-    ::ll::TypedStorage<8, 32, ::Core::PathBuffer<::std::string>>       mPersonaPiecePack;
-    ::ll::TypedStorage<8, 32, ::Core::PathBuffer<::std::string> const> mPackagePath;
-    ::ll::TypedStorage<8, 32, ::Core::PathBuffer<::std::string> const> mDataUrl;
-    ::ll::TypedStorage<8, 32, ::Core::PathBuffer<::std::string> const> mExternalFilePath;
-    ::ll::TypedStorage<8, 32, ::Core::PathBuffer<::std::string> const> mTemporaryFilePath;
-    ::ll::TypedStorage<8, 32, ::Core::PathBuffer<::std::string> const> mCacheFilePath;
-    ::ll::TypedStorage<8, 32, ::Core::PathBuffer<::std::string> const> mSettingsPath;
-    ::ll::TypedStorage<8, 32, ::Core::PathBuffer<::std::string> const> mResourcePacks;
-    ::ll::TypedStorage<1, 1, bool const>                               mIsDedicatedServer;
+    ::Core::PathBuffer<::std::string>       mRoot;
+    ::Core::PathBuffer<::std::string>       mHome;
+    ::Core::PathBuffer<::std::string>       mWorlds;
+    ::Core::PathBuffer<::std::string>       mSharedWorlds;
+    ::Core::PathBuffer<::std::string>       mLevelArchive;
+    ::Core::PathBuffer<::std::string>       mUserData;
+    ::Core::PathBuffer<::std::string>       mSharedData;
+    ::Core::PathBuffer<::std::string>       mPersonaPiecePack;
+    ::Core::PathBuffer<::std::string> const mPackagePath;
+    ::Core::PathBuffer<::std::string> const mDataUrl;
+    ::Core::PathBuffer<::std::string> const mExternalFilePath;
+    ::Core::PathBuffer<::std::string> const mTemporaryFilePath;
+    ::Core::PathBuffer<::std::string> const mCacheFilePath;
+    ::Core::PathBuffer<::std::string> const mSettingsPath;
+    ::Core::PathBuffer<::std::string> const mResourcePacks;
+    bool const                              mIsDedicatedServer;
     // NOLINTEND
-
-public:
-    // prevent constructor by default
-    FilePathManager();
 
 public:
     // virtual functions
@@ -50,10 +48,51 @@ public:
 public:
     // member functions
     // NOLINTBEGIN
+    MCNAPI FilePathManager(::Core::FilePathManager const&);
+
     MCNAPI explicit FilePathManager(::Core::FilePathManagerPaths&& paths);
 
-#ifdef LL_PLAT_C
+#if defined(LL_PLAT_A)
+    MCNAPI ::Core::PathView getCacheFilePath() const;
+
+    MCNAPI ::Core::PathView getDataUrl() const;
+
+    MCNAPI ::Core::PathView getExternalFilePath() const;
+
+    MCNAPI ::Core::PathView getLevelArchivePath() const;
+
+    MCNAPI ::Core::PathView getPackagePath() const;
+
+    MCNAPI ::Core::PathView getResourcePacksPath() const;
+
+    MCNAPI ::Core::PathView getSettingsPath() const;
+
+    MCNAPI ::Core::PathView getTemporaryFilePath() const;
+
+    MCNAPI ::Core::PathView getUserDataPath() const;
+
+    MCNAPI ::Core::PathView getWorldsPath() const;
+
+    MCNAPI bool isDedicatedServer() const;
+#endif
+
+#if !defined(LL_PLAT_S)
     MCNAPI void setRootPath(::Core::PathView path);
+#endif
+    // NOLINTEND
+
+public:
+    // prevent constructor by default
+    // NOLINTBEGIN
+    FilePathManager& operator=(FilePathManager const&);
+    FilePathManager();
+    // NOLINTEND
+
+public:
+    // static functions
+    // NOLINTBEGIN
+#if defined(LL_PLAT_A)
+    MCNAPI static uint64 getWorldsPathDirectoryLimit();
 #endif
     // NOLINTEND
 
@@ -62,6 +101,7 @@ public:
     // NOLINTBEGIN
     MCNAPI static ::Core::PathBuffer<::Core::BasicStackString<char, 1024>> const& ARCHIVE_DIR();
 
+#if !defined(LL_PLAT_A)
     MCNAPI static ::Core::PathBuffer<::Core::BasicStackString<char, 1024>> const& HOME_DIR();
 
     MCNAPI static ::Core::PathBuffer<::Core::BasicStackString<char, 1024>> const& PERSONA_TEST_DIR();
@@ -69,6 +109,7 @@ public:
     MCNAPI static ::Core::PathBuffer<::Core::BasicStackString<char, 1024>> const& REALM_WORLDS_DIR();
 
     MCNAPI static ::Core::PathBuffer<::Core::BasicStackString<char, 1024>> const& RESOURCE_PACKS_DIR();
+#endif
 
     MCNAPI static ::Core::PathBuffer<::Core::BasicStackString<char, 1024>> const& WORLDS_DIR();
     // NOLINTEND
@@ -76,13 +117,15 @@ public:
 public:
     // constructor thunks
     // NOLINTBEGIN
-    MCNAPI void* $ctor(::Core::FilePathManagerPaths&& paths);
+    MCNAPI void* $constructor(::Core::FilePathManager const&);
+
+    MCNAPI void* $constructor(::Core::FilePathManagerPaths&& paths);
     // NOLINTEND
 
 public:
     // destructor thunk
     // NOLINTBEGIN
-    MCNAPI void $dtor();
+    MCNAPI void $destructor();
     // NOLINTEND
 
 public:

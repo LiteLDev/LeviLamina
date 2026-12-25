@@ -4,8 +4,6 @@
 
 // auto generated inclusion list
 #include "mc/deps/core/string/HashedString.h"
-#include "mc/deps/script_core/lifetime_registry/scripting/StrongTypedObjectHandle.h"
-#include "mc/deps/script_core/runtime/scripting/Result_deprecated.h"
 
 // auto generated forward declare list
 // clang-format off
@@ -13,11 +11,13 @@ class ActorDefinition;
 namespace ScriptModuleMinecraft { class ScriptDynamicPropertiesDefinition; }
 namespace Scripting { class WeakLifetimeScope; }
 namespace Scripting { struct ClassBinding; }
+namespace Scripting { template <typename T0> class Result_deprecated; }
+namespace Scripting { template <typename T0> class StrongTypedObjectHandle; }
 // clang-format on
 
 namespace ScriptModuleMinecraft {
 
-class ScriptActorType {
+class ScriptActorType : public ::ll::IndirectReturn<ScriptActorType> {
 public:
     // ScriptActorType inner types declare
     // clang-format off
@@ -29,26 +29,30 @@ public:
     public:
         // member variables
         // NOLINTBEGIN
-        ::ll::TypedStorage<8, 48, ::HashedString> mId;
+        ::HashedString mId;
         // NOLINTEND
 
     public:
         // member functions
         // NOLINTBEGIN
+#if !defined(LL_PLAT_A)
         MCNAPI ~Key();
+#endif
         // NOLINTEND
 
     public:
         // destructor thunk
         // NOLINTBEGIN
-        MCNAPI void $dtor();
+#if !defined(LL_PLAT_A)
+        MCNAPI void $destructor();
+#endif
         // NOLINTEND
     };
 
 public:
     // member variables
     // NOLINTBEGIN
-    ::ll::TypedStorage<8, 8, ::std::reference_wrapper<::ActorDefinition>> mActorDefinition;
+    ::std::reference_wrapper<::ActorDefinition> mActorDefinition;
     // NOLINTEND
 
 public:
@@ -58,9 +62,29 @@ public:
         ::ScriptModuleMinecraft::ScriptDynamicPropertiesDefinition const& dynamicPropertiesDefinition
     );
 
+#if defined(LL_PLAT_A)
+    MCNAPI ::std::reference_wrapper<::ActorDefinition> getDefinition() const;
+#endif
+
     MCNAPI ::std::string getId() const;
 
     MCNAPI ::std::string getLocalizationKey() const;
+
+#if defined(LL_PLAT_A)
+    MCNAPI bool operator==(::ScriptModuleMinecraft::ScriptActorType const& other) const;
+#endif
+    // NOLINTEND
+
+public:
+    // special member functions without symbols
+    // NOLINTBEGIN
+    explicit ScriptActorType(::ActorDefinition& definition);
+    // NOLINTEND
+
+public:
+    // prevent constructor by default
+    // NOLINTBEGIN
+    ScriptActorType();
     // NOLINTEND
 
 public:

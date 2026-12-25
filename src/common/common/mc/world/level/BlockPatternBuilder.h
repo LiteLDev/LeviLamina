@@ -11,13 +11,16 @@
 class Block;
 class BlockPos;
 class BlockSource;
+#if defined(LL_PLAT_A)
+class HashedString;
+#endif
 // clang-format on
 
 class BlockPatternBuilder {
 public:
     // member variables
     // NOLINTBEGIN
-    ::ll::TypedStorage<8, 80, ::BlockPatternData> mData;
+    ::BlockPatternData mData;
     // NOLINTEND
 
 public:
@@ -27,9 +30,32 @@ public:
 
     MCNAPI ::BlockPatternData buildOrAssert();
 
+#if defined(LL_PLAT_A)
+    MCNAPI ::BlockPatternBuilder& define(char pattern, ::HashedString const& block);
+#endif
+
+#if !defined(LL_PLAT_A)
     MCNAPI ::BlockPatternBuilder& define(
         char                                                                                       pattern,
         ::brstd::move_only_function<bool(::BlockSource&, ::BlockPos const&, ::Block const&) const> tester
     );
+#endif
+
+#if defined(LL_PLAT_A)
+    MCNAPI ~BlockPatternBuilder();
+
+    MCNAPI ::BlockPatternBuilder& define(
+        char                                                                                       pattern,
+        ::brstd::move_only_function<bool(::BlockSource&, ::BlockPos const&, ::Block const&) const> tester
+    );
+#endif
+    // NOLINTEND
+
+public:
+    // destructor thunk
+    // NOLINTBEGIN
+#if defined(LL_PLAT_A)
+    MCNAPI void $destructor();
+#endif
     // NOLINTEND
 };

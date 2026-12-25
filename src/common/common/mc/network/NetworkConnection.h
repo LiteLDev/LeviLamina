@@ -45,43 +45,51 @@ public:
     public:
         // member variables
         // NOLINTBEGIN
-        ::ll::TypedStorage<8, 32, ::std::string>                          mData;
-        ::ll::TypedStorage<8, 8, ::std::chrono::steady_clock::time_point> mTimepoint;
+        ::std::string                           mData;
+        ::std::chrono::steady_clock::time_point mTimepoint;
+        // NOLINTEND
+
+    public:
+        // member functions
+        // NOLINTBEGIN
+#if !defined(LL_PLAT_A)
+        MCNAPI ~PausedPacket();
+#endif
+        // NOLINTEND
+
+    public:
+        // destructor thunk
+        // NOLINTBEGIN
+#if !defined(LL_PLAT_A)
+        MCNAPI void $destructor();
+#endif
         // NOLINTEND
     };
 
 public:
     // member variables
     // NOLINTBEGIN
-    ::ll::TypedStorage<8, 176, ::NetworkIdentifier>                      mId;
-    ::ll::TypedStorage<4, 4, ::NetworkConnection::Type>                  mType;
-    ::ll::TypedStorage<8, 16, ::std::weak_ptr<::NetworkPacketRecorder>>  mNetworkPacketRecorder;
-    ::ll::TypedStorage<8, 16, ::std::weak_ptr<::EncryptedNetworkPeer>>   mEncryptedPeer;
-    ::ll::TypedStorage<8, 16, ::std::weak_ptr<::CompressedNetworkPeer>>  mCompressedPeer;
-    ::ll::TypedStorage<8, 16, ::std::weak_ptr<::BatchedNetworkPeer>>     mBatchedPeer;
-    ::ll::TypedStorage<8, 16, ::std::weak_ptr<::LatencyNetworkPeer>>     mLatencyPeer;
-    ::ll::TypedStorage<8, 16, ::std::weak_ptr<::PacketTraceNetworkPeer>> mPacketTracePeer;
-    ::ll::TypedStorage<8, 16, ::std::shared_ptr<::NetworkPeer>>          mPeer;
-    ::ll::TypedStorage<8, 8, ::std::chrono::steady_clock::time_point>    mLastPacketTime;
-    ::ll::TypedStorage<8, 8, ::std::chrono::steady_clock::time_point>    mClosedTime;
-    ::ll::TypedStorage<4, 4, ::std::bitset<2>>                           mPausedChannels;
-    ::ll::TypedStorage<
-        8,
-        40,
-        ::std::queue<::NetworkConnection::PausedPacket, ::std::deque<::NetworkConnection::PausedPacket>>>
-                                                                                                 mResumedPackets;
-    ::ll::TypedStorage<8, 48, ::std::array<::std::vector<::NetworkConnection::PausedPacket>, 2>> mPausedPackets;
-    ::ll::TypedStorage<1, 1, bool>                                                               mDisconnected;
-    ::ll::TypedStorage<1, 1, bool>                                                               mShouldCloseConnection;
-    ::ll::TypedStorage<1, 1, bool>                                                               mEncryptionDisabled;
-    ::ll::TypedStorage<4, 4, ::Connection::DisconnectFailReason>              mShouldCloseConnectionReason;
-    ::ll::TypedStorage<8, 16, ::std::shared_ptr<::IPacketSecurityController>> mPacketSecurityController;
-    ::ll::TypedStorage<8, 48, ::std::optional<::WebKey>>                      mIdentityPublicKey;
+    ::NetworkIdentifier                       mId;
+    ::NetworkConnection::Type                 mType;
+    ::std::weak_ptr<::NetworkPacketRecorder>  mNetworkPacketRecorder;
+    ::std::weak_ptr<::EncryptedNetworkPeer>   mEncryptedPeer;
+    ::std::weak_ptr<::CompressedNetworkPeer>  mCompressedPeer;
+    ::std::weak_ptr<::BatchedNetworkPeer>     mBatchedPeer;
+    ::std::weak_ptr<::LatencyNetworkPeer>     mLatencyPeer;
+    ::std::weak_ptr<::PacketTraceNetworkPeer> mPacketTracePeer;
+    ::std::shared_ptr<::NetworkPeer>          mPeer;
+    ::std::chrono::steady_clock::time_point   mLastPacketTime;
+    ::std::chrono::steady_clock::time_point   mClosedTime;
+    ::std::bitset<2>                          mPausedChannels;
+    ::std::queue<::NetworkConnection::PausedPacket, ::std::deque<::NetworkConnection::PausedPacket>> mResumedPackets;
+    ::std::array<::std::vector<::NetworkConnection::PausedPacket>, 2>                                mPausedPackets;
+    bool                                                                                             mDisconnected;
+    bool                                           mShouldCloseConnection;
+    bool                                           mEncryptionDisabled;
+    ::Connection::DisconnectFailReason             mShouldCloseConnectionReason;
+    ::std::shared_ptr<::IPacketSecurityController> mPacketSecurityController;
+    ::std::optional<::WebKey>                      mIdentityPublicKey;
     // NOLINTEND
-
-public:
-    // prevent constructor by default
-    NetworkConnection();
 
 public:
     // member functions
@@ -98,15 +106,37 @@ public:
         ::std::optional<::WebKey>                      identityPublicKey
     );
 
-#ifdef LL_PLAT_C
-    MCAPI void setChannelPaused(uint channel, bool paused);
+    MCNAPI ~NetworkConnection();
+
+#if defined(LL_PLAT_A)
+    MCNAPI ::gsl::not_null<::std::shared_ptr<::IPacketSecurityController>> getPacketSecurityController();
 #endif
+
+#if !defined(LL_PLAT_S)
+    LL_PLATVAL_CA(MCAPI, MCNAPI) void setChannelPaused(uint channel, bool paused);
+#endif
+    // NOLINTEND
+
+public:
+    // special member functions without symbols
+    // NOLINTBEGIN
+    NetworkConnection(::NetworkConnection&&) = default;
+
+    ::NetworkConnection& operator=(::NetworkConnection&&) = default;
+    // NOLINTEND
+
+public:
+    // prevent constructor by default
+    // NOLINTBEGIN
+    NetworkConnection& operator=(NetworkConnection const&);
+    NetworkConnection();
+    NetworkConnection(NetworkConnection const&);
     // NOLINTEND
 
 public:
     // constructor thunks
     // NOLINTBEGIN
-    MCNAPI void* $ctor(
+    MCNAPI void* $constructor(
         ::NetworkIdentifier const&                     id,
         ::std::shared_ptr<::NetworkPeer>               peer,
         bool                                           isSafeAndFast,
@@ -117,5 +147,11 @@ public:
         ::std::shared_ptr<::IPacketSecurityController> packetSecurityController,
         ::std::optional<::WebKey>                      identityPublicKey
     );
+    // NOLINTEND
+
+public:
+    // destructor thunk
+    // NOLINTBEGIN
+    MCNAPI void $destructor();
     // NOLINTEND
 };

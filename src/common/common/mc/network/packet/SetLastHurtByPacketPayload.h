@@ -9,6 +9,6 @@ struct SetLastHurtByPacketPayload {
 public:
     // member variables
     // NOLINTBEGIN
-    ::ll::TypedStorage<4, 4, ::ActorType> mLastHurtBy;
+    ::ActorType mLastHurtBy;
     // NOLINTEND
 };

@@ -4,7 +4,6 @@
 
 // auto generated inclusion list
 #include "mc/external/bgfx/Matrix4.h"
-#include "mc/external/bgfx/Rect.h"
 
 // auto generated forward declare list
 // clang-format off
@@ -17,25 +16,35 @@ struct ViewState {
 public:
     // member variables
     // NOLINTBEGIN
-    ::ll::TypedStorage<4, 16384, ::bgfx::Matrix4[256]> m_viewTmp;
-    ::ll::TypedStorage<4, 16384, ::bgfx::Matrix4[256]> m_viewProj;
-    ::ll::TypedStorage<8, 8, ::bgfx::Matrix4*>         m_view;
-    ::ll::TypedStorage<2, 8, ::bgfx::Rect>             m_rect;
-    ::ll::TypedStorage<4, 64, ::bgfx::Matrix4>         m_invView;
-    ::ll::TypedStorage<4, 64, ::bgfx::Matrix4>         m_invProj;
-    ::ll::TypedStorage<4, 64, ::bgfx::Matrix4>         m_invViewProj;
-    ::ll::TypedStorage<4, 16384, ::bgfx::Matrix4[256]> m_prevViewProj;
-    ::ll::TypedStorage<4, 4, float>                    m_alphaRef;
-    ::ll::TypedStorage<4, 4096, float[256][4]>         m_prevWorldPosOffset;
-    ::ll::TypedStorage<2, 2, ushort>                   m_invViewCached;
-    ::ll::TypedStorage<2, 2, ushort>                   m_invProjCached;
-    ::ll::TypedStorage<2, 2, ushort>                   m_invViewProjCached;
+    ::bgfx::Matrix4            m_viewTmp[256];
+    ::bgfx::Matrix4            m_viewProj[256];
+    ::bgfx::Matrix4*           m_view;
+    ::ll::UntypedStorage<2, 8> m_rect;
+    ::bgfx::Matrix4            m_invView;
+    ::bgfx::Matrix4            m_invProj;
+    ::bgfx::Matrix4            m_invViewProj;
+    ::bgfx::Matrix4            m_prevViewProj[256];
+    float                      m_alphaRef;
+    float                      m_prevWorldPosOffset[256][4];
+    ushort                     m_invViewCached;
+    ushort                     m_invProjCached;
+    ushort                     m_invViewProjCached;
     // NOLINTEND
 
 public:
     // member functions
     // NOLINTBEGIN
+#if defined(LL_PLAT_C)
     MCNAPI void reset(::bgfx::Frame const* _frame);
+#endif
+    // NOLINTEND
+
+public:
+    // special member functions without symbols
+    // NOLINTBEGIN
+    ViewState() = default;
+
+    explicit ViewState(::bgfx::Frame const*);
     // NOLINTEND
 };
 

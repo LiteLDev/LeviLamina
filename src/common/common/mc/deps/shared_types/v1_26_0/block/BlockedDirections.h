@@ -13,7 +13,7 @@ struct BlockedDirections {
 public:
     // member variables
     // NOLINTBEGIN
-    ::ll::TypedStorage<1, 1, uchar> mStopsFlowDirectionsMask;
+    uchar mStopsFlowDirectionsMask;
     // NOLINTEND
 
 public:

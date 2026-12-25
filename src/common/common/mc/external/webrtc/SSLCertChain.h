@@ -14,41 +14,69 @@ class SSLCertChain {
 public:
     // member variables
     // NOLINTBEGIN
-    ::ll::UntypedStorage<8, 24> mUnk2ed7d1;
+    ::ll::UntypedStorage<8, 24> mUnkb58956;
     // NOLINTEND
-
-public:
-    // prevent constructor by default
-    SSLCertChain& operator=(SSLCertChain const&);
-    SSLCertChain(SSLCertChain const&);
-    SSLCertChain();
 
 public:
     // member functions
     // NOLINTBEGIN
+    MCNAPI explicit SSLCertChain(::std::unique_ptr<::webrtc::SSLCertificate> single_cert);
+
+    MCNAPI explicit SSLCertChain(::std::vector<::std::unique_ptr<::webrtc::SSLCertificate>> certs);
+
+#if defined(LL_PLAT_A)
+    MCNAPI SSLCertChain(::webrtc::SSLCertChain&& rhs);
+#endif
+
+    MCNAPI ~SSLCertChain();
+
     MCNAPI ::std::unique_ptr<::webrtc::SSLCertChain> Clone() const;
 
     MCNAPI ::std::unique_ptr<::webrtc::SSLCertificateStats> GetStats() const;
 
-    MCNAPI explicit SSLCertChain(::std::vector<::std::unique_ptr<::webrtc::SSLCertificate>> certs);
+#if defined(LL_PLAT_A)
+    MCNAPI ::webrtc::SSLCertChain& operator=(::webrtc::SSLCertChain&&);
+#endif
+    // NOLINTEND
 
-    MCNAPI explicit SSLCertChain(::std::unique_ptr<::webrtc::SSLCertificate> single_cert);
+public:
+    // special member functions without symbols
+    // NOLINTBEGIN
+    SSLCertChain(::webrtc::SSLCertChain const&) = default;
 
-    MCNAPI ~SSLCertChain();
+#if !defined(LL_PLAT_A)
+    SSLCertChain(::webrtc::SSLCertChain&& rhs) = default;
+#endif
+
+    ::webrtc::SSLCertChain& operator=(::webrtc::SSLCertChain const&) = default;
+
+#if !defined(LL_PLAT_A)
+    ::webrtc::SSLCertChain& operator=(::webrtc::SSLCertChain&&) = default;
+#endif
+    // NOLINTEND
+
+public:
+    // prevent constructor by default
+    // NOLINTBEGIN
+    SSLCertChain();
     // NOLINTEND
 
 public:
     // constructor thunks
     // NOLINTBEGIN
-    MCNAPI void* $ctor(::std::vector<::std::unique_ptr<::webrtc::SSLCertificate>> certs);
+    MCNAPI void* $constructor(::std::unique_ptr<::webrtc::SSLCertificate> single_cert);
 
-    MCNAPI void* $ctor(::std::unique_ptr<::webrtc::SSLCertificate> single_cert);
+    MCNAPI void* $constructor(::std::vector<::std::unique_ptr<::webrtc::SSLCertificate>> certs);
+
+#if defined(LL_PLAT_A)
+    MCNAPI void* $constructor(::webrtc::SSLCertChain&& rhs);
+#endif
     // NOLINTEND
 
 public:
     // destructor thunk
     // NOLINTBEGIN
-    MCNAPI void $dtor();
+    MCNAPI void $destructor();
     // NOLINTEND
 };
 

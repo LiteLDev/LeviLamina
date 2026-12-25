@@ -11,9 +11,9 @@ struct SimulatedMoveResult {
 public:
     // member variables
     // NOLINTBEGIN
-    ::ll::TypedStorage<4, 8, ::Vec2> xzResult;
-    ::ll::TypedStorage<4, 4, float>  yResult;
-    ::ll::TypedStorage<1, 1, bool>   isReachable;
+    ::Vec2 xzResult;
+    float  yResult;
+    bool   isReachable;
     // NOLINTEND
 };
 

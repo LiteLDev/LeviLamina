@@ -14,19 +14,23 @@ struct TickingSystemWithInfo {
 public:
     // member variables
     // NOLINTBEGIN
-    ::ll::TypedStorage<8, 8, ::std::unique_ptr<::ITickingSystem>> mTickingSystem;
-    ::ll::TypedStorage<8, 208, ::SystemInfo>                      mInfo;
+    ::std::unique_ptr<::ITickingSystem> mTickingSystem;
+    ::SystemInfo                        mInfo;
     // NOLINTEND
 
 public:
     // member functions
     // NOLINTBEGIN
+#if !defined(LL_PLAT_A)
     MCNAPI ~TickingSystemWithInfo();
+#endif
     // NOLINTEND
 
 public:
     // destructor thunk
     // NOLINTBEGIN
-    MCNAPI void $dtor();
+#if !defined(LL_PLAT_A)
+    MCNAPI void $destructor();
+#endif
     // NOLINTEND
 };

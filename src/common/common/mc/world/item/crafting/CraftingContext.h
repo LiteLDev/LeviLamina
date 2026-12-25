@@ -18,7 +18,7 @@ class TrimPatternRegistry;
 struct ActorUniqueID;
 // clang-format on
 
-class CraftingContext {
+class CraftingContext : public ::ll::IndirectReturn<CraftingContext> {
 public:
     // CraftingContext inner types declare
     // clang-format off
@@ -30,22 +30,16 @@ public:
     public:
         // member variables
         // NOLINTBEGIN
-        ::ll::TypedStorage<8, 16, ::std::weak_ptr<::TrimPatternRegistry> const>        mTrimPatternRegistry;
-        ::ll::TypedStorage<8, 16, ::std::weak_ptr<::TrimMaterialRegistry const> const> mTrimMaterialRegistry;
-        ::ll::TypedStorage<8, 32, ::BaseGameVersion>                                   mBaseGameVersion;
-        ::ll::TypedStorage<8, 72, ::Experiments>                                       mExperiments;
-        ::ll::TypedStorage<8, 64, ::std::function<::MapItemSavedData*(::ActorUniqueID)>>
-            mGetMapSavedDataByActorUniqueId;
-        ::ll::TypedStorage<8, 64, ::std::function<::MapItemSavedData*(::CompoundTag const*)>>
-            mGetMapSavedDataByCampoundTag;
-        ::ll::TypedStorage<8, 64, ::std::function<::ActorUniqueID(::ActorUniqueID, bool)>> mExpandMapByID;
-        ::ll::TypedStorage<8, 64, ::std::function<bool(::ActorUniqueID, ::ActorUniqueID)>> mCopyAndLockMap;
-        ::ll::TypedStorage<8, 64, ::std::function<bool(::ItemStackBase const&)>>           mIsStorageItemEmpty;
+        ::std::weak_ptr<::TrimPatternRegistry> const               mTrimPatternRegistry;
+        ::std::weak_ptr<::TrimMaterialRegistry const> const        mTrimMaterialRegistry;
+        ::BaseGameVersion                                          mBaseGameVersion;
+        ::Experiments                                              mExperiments;
+        ::std::function<::MapItemSavedData*(::ActorUniqueID)>      mGetMapSavedDataByActorUniqueId;
+        ::std::function<::MapItemSavedData*(::CompoundTag const*)> mGetMapSavedDataByCampoundTag;
+        ::std::function<::ActorUniqueID(::ActorUniqueID, bool)>    mExpandMapByID;
+        ::std::function<bool(::ActorUniqueID, ::ActorUniqueID)>    mCopyAndLockMap;
+        ::std::function<bool(::ItemStackBase const&)>              mIsStorageItemEmpty;
         // NOLINTEND
-
-    public:
-        // prevent constructor by default
-        Impl();
 
     public:
         // member functions
@@ -56,45 +50,91 @@ public:
         // NOLINTEND
 
     public:
+        // prevent constructor by default
+        // NOLINTBEGIN
+        Impl();
+        // NOLINTEND
+
+    public:
         // constructor thunks
         // NOLINTBEGIN
-        MCNAPI void* $ctor(::Bedrock::NotNullNonOwnerPtr<::ILevel> level);
+        MCNAPI void* $constructor(::Bedrock::NotNullNonOwnerPtr<::ILevel> level);
         // NOLINTEND
 
     public:
         // destructor thunk
         // NOLINTBEGIN
-        MCNAPI void $dtor();
+        MCNAPI void $destructor();
         // NOLINTEND
     };
 
 public:
     // member variables
     // NOLINTBEGIN
-    ::ll::TypedStorage<8, 8, ::std::unique_ptr<::CraftingContext::Impl>> mPimpl;
+    ::std::unique_ptr<::CraftingContext::Impl> mPimpl;
     // NOLINTEND
-
-public:
-    // prevent constructor by default
-    CraftingContext();
 
 public:
     // member functions
     // NOLINTBEGIN
-    MCAPI explicit CraftingContext(::Bedrock::NotNullNonOwnerPtr<::ILevel> level);
+#if defined(LL_PLAT_A)
+    MCNAPI CraftingContext(::CraftingContext&&);
+#endif
 
-    MCAPI ~CraftingContext();
+    LL_PLATVAL_CA(MCAPI, MCNAPI) explicit CraftingContext(::Bedrock::NotNullNonOwnerPtr<::ILevel> level);
+
+    LL_PLATVAL_CA(MCAPI, MCNAPI) ~CraftingContext();
+
+#if defined(LL_PLAT_A)
+    MCNAPI bool copyAndLockMap(::ActorUniqueID const originalMapUuid, ::ActorUniqueID const newMapUuid);
+
+    MCNAPI ::BaseGameVersion getBaseGameVersion() const;
+
+    MCNAPI ::MapItemSavedData* getMapSavedData(::CompoundTag const* instance) const;
+
+    MCNAPI ::MapItemSavedData* getMapSavedData(::ActorUniqueID const uuid) const;
+
+    MCNAPI ::std::weak_ptr<::TrimMaterialRegistry const> const getTrimMaterialRegistry() const;
+
+    MCNAPI ::std::weak_ptr<::TrimPatternRegistry> const getTrimPatternRegistry();
+
+    MCNAPI ::std::weak_ptr<::TrimPatternRegistry const> const getTrimPatternRegistry() const;
+#endif
+    // NOLINTEND
+
+public:
+    // special member functions without symbols
+    // NOLINTBEGIN
+    CraftingContext(::CraftingContext const&) = default;
+
+#if !defined(LL_PLAT_A)
+    CraftingContext(::CraftingContext&&) = default;
+#endif
+
+    ::CraftingContext& operator=(::CraftingContext const&) = default;
+
+    ::CraftingContext& operator=(::CraftingContext&&) = default;
+    // NOLINTEND
+
+public:
+    // prevent constructor by default
+    // NOLINTBEGIN
+    CraftingContext();
     // NOLINTEND
 
 public:
     // constructor thunks
     // NOLINTBEGIN
-    MCAPI void* $ctor(::Bedrock::NotNullNonOwnerPtr<::ILevel> level);
+#if defined(LL_PLAT_A)
+    MCNAPI void* $constructor(::CraftingContext&&);
+#endif
+
+    LL_PLATVAL_CA(MCAPI, MCNAPI) void* $constructor(::Bedrock::NotNullNonOwnerPtr<::ILevel> level);
     // NOLINTEND
 
 public:
     // destructor thunk
     // NOLINTBEGIN
-    MCAPI void $dtor();
+    LL_PLATVAL_CA(MCAPI, MCNAPI) void $destructor();
     // NOLINTEND
 };

@@ -3,6 +3,11 @@
 #include "mc/_HeaderOutputPredefine.h"
 
 // auto generated inclusion list
+#include "mc/certificates/identity/ADPopupButtonAction.h"
+#include "mc/certificates/identity/ADPopupTelemetryEvent.h"
+#include "mc/certificates/identity/ActiveDirectoryAction.h"
+#include "mc/certificates/identity/ActiveDirectoryExperience.h"
+#include "mc/certificates/identity/ActiveDirectoryPopup.h"
 #include "mc/certificates/identity/edu/Role.h"
 #include "mc/client/gui/screens/controllers/ActiveDirectoryAuthenticationInterface.h"
 #include "mc/client/gui/screens/controllers/AuthenticationUIState.h"
@@ -10,7 +15,6 @@
 
 // auto generated forward declare list
 // clang-format off
-class ActiveDirectoryPopup;
 class TransactionContext;
 struct EduPurchaseDetails;
 struct Purchase;
@@ -47,15 +51,15 @@ public:
 public:
     // member variables
     // NOLINTBEGIN
-    ::ll::TypedStorage<1, 1, ::ActiveDirectoryAuthenticationState>                       mState;
-    ::ll::TypedStorage<8, 8, ::std::unique_ptr<::std::optional<::ActiveDirectoryPopup>>> mPopup;
-    ::ll::TypedStorage<4, 4, ::AuthenticationUIState>                                    mUIState;
-    ::ll::TypedStorage<1, 1, bool>                                                       mShowLoginOnOpen;
-    ::ll::TypedStorage<1, 1, bool>                                                       mAllowExitGame;
-    ::ll::TypedStorage<1, 1, bool>                                                       mShouldShowTrialPurchaseLink;
-    ::ll::TypedStorage<1, 1, bool>                                                       mIsIOS;
-    ::ll::TypedStorage<1, 1, bool>                                                       mIsFirstTimeLogin;
-    ::ll::TypedStorage<1, 1, ::edu::Role>                                                mRole;
+    ::ActiveDirectoryAuthenticationState                       mState;
+    ::std::unique_ptr<::std::optional<::ActiveDirectoryPopup>> mPopup;
+    ::AuthenticationUIState                                    mUIState;
+    bool                                                       mShowLoginOnOpen;
+    bool                                                       mAllowExitGame;
+    bool                                                       mShouldShowTrialPurchaseLink;
+    bool                                                       mIsIOS;
+    bool                                                       mIsFirstTimeLogin;
+    ::edu::Role                                                mRole;
     // NOLINTEND
 
 public:
@@ -89,5 +93,11 @@ public:
         fulfillPriorEduPurchase(::std::weak_ptr<::Purchase>, ::std::unique_ptr<::TransactionContext>) /*override*/;
 
     virtual ::AuthenticationUIState doSignIn(::AuthenticationUIState) /*override*/;
+    // NOLINTEND
+
+public:
+    // special member functions without symbols
+    // NOLINTBEGIN
+    MockActiveDirectoryAuthentication() = default;
     // NOLINTEND
 };

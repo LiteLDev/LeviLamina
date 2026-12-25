@@ -13,8 +13,8 @@ class KeyFrameTransformData {
 public:
     // member variables
     // NOLINTBEGIN
-    ::ll::TypedStorage<8, 24, ::std::vector<::ChannelTransform>>       mChannelTransforms;
-    ::ll::TypedStorage<8, 24, ::std::vector<::ChannelTransform_Float>> mChannelTransforms_Floats;
+    ::std::vector<::ChannelTransform>       mChannelTransforms;
+    ::std::vector<::ChannelTransform_Float> mChannelTransforms_Floats;
     // NOLINTEND
 
 public:

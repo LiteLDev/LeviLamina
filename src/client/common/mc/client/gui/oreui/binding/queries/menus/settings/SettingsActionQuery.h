@@ -23,27 +23,20 @@ class SettingsActionQuery : public ::OreUI::QueryBase<::OreUI::SettingsActionQue
 public:
     // member variables
     // NOLINTBEGIN
-    ::ll::TypedStorage<8, 16, ::std::shared_ptr<::Settings::IRegistry>>         mSettingsRegistry;
-    ::ll::TypedStorage<8, 784, ::OreUI::CommonProperties>                       mCommonProperties;
-    ::ll::TypedStorage<8, 200, ::OreUI::Property<::std::string, ::std::string>> mActionLabel;
-    ::ll::TypedStorage<
-        8,
-        176,
-        ::OreUI::Property<::std::optional<::OreUI::SettingsActionType>, ::std::optional<::OreUI::SettingsActionType>>>
-                                                                                           mActionType;
-    ::ll::TypedStorage<8, 1048, ::std::optional<::OreUI::SettingsConfirmationRequest>>     mConfirmationRequest;
-    ::ll::TypedStorage<8, 856, ::std::optional<::OreUI::SettingsAsyncProgressInformation>> mAsyncInfo;
-    ::ll::TypedStorage<8, 16, ::Bedrock::PubSub::Subscription>                             mSettingsChangedSubscription;
+    ::std::shared_ptr<::Settings::IRegistry>        mSettingsRegistry;
+    ::OreUI::CommonProperties                       mCommonProperties;
+    ::OreUI::Property<::std::string, ::std::string> mActionLabel;
+    ::OreUI::Property<::std::optional<::OreUI::SettingsActionType>, ::std::optional<::OreUI::SettingsActionType>>
+                                                               mActionType;
+    ::std::optional<::OreUI::SettingsConfirmationRequest>      mConfirmationRequest;
+    ::std::optional<::OreUI::SettingsAsyncProgressInformation> mAsyncInfo;
+    ::Bedrock::PubSub::Subscription                            mSettingsChangedSubscription;
     // NOLINTEND
-
-public:
-    // prevent constructor by default
-    SettingsActionQuery();
 
 public:
     // virtual functions
     // NOLINTBEGIN
-    virtual ~SettingsActionQuery() /*override*/ = default;
+    virtual ~SettingsActionQuery() /*override*/;
     // NOLINTEND
 
 public:
@@ -55,9 +48,33 @@ public:
     // NOLINTEND
 
 public:
+    // prevent constructor by default
+    // NOLINTBEGIN
+    SettingsActionQuery();
+    // NOLINTEND
+
+public:
     // constructor thunks
     // NOLINTBEGIN
-    MCNAPI void* $ctor(::OreUI::ClientDependencies const& client, ::std::string const& id);
+    MCNAPI void* $constructor(::OreUI::ClientDependencies const& client, ::std::string const& id);
+    // NOLINTEND
+
+public:
+    // destructor thunk
+    // NOLINTBEGIN
+#if defined(LL_PLAT_A)
+    MCNAPI void $destructor();
+#endif
+    // NOLINTEND
+
+public:
+    // vftables
+    // NOLINTBEGIN
+#if defined(LL_PLAT_A)
+    MCNAPI static void** $vftable();
+
+    MCNAPI static void** $vftableForPropertyObject();
+#endif
     // NOLINTEND
 };
 

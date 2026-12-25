@@ -3,7 +3,12 @@
 #include "mc/_HeaderOutputPredefine.h"
 
 // auto generated inclusion list
-#include "mc/util/json_util/JsonSchemaObjectNode.h"
+#include "mc/deps/shared_types/legacy/FilterSubject.h"
+#include "mc/util/molang/ExpressionNode.h"
+#if !defined(LL_PLAT_A)
+#include "mc/util/molang/IComplexExpression.h"
+#endif
+#include "mc/world/level/block/components/BlockComponentDescription.h"
 #include "mc/world/level/block/components/triggers/BlockTriggerDescription.h"
 
 // auto generated forward declare list
@@ -11,15 +16,16 @@
 class BlockComponentFactory;
 class BlockComponentStorage;
 class OnFallOnTrigger;
-struct BlockComponentGroupDescription;
 namespace JsonUtil { class EmptyClass; }
+namespace JsonUtil { template <typename T0, typename T1> class JsonSchemaObjectNode; }
+struct BlockComponentGroupDescription;
 // clang-format on
 
 class OnFallOnTriggerDescription : public ::BlockTriggerDescription<::OnFallOnTrigger> {
 public:
     // member variables
     // NOLINTBEGIN
-    ::ll::TypedStorage<4, 4, float> mMinimumFallDistance;
+    float mMinimumFallDistance;
     // NOLINTEND
 
 public:
@@ -34,6 +40,8 @@ public:
                                        componentSchema,
         ::BlockComponentFactory const& factory
     ) const /*override*/;
+
+    virtual ~OnFallOnTriggerDescription() /*override*/ = default;
     // NOLINTEND
 
 public:
@@ -54,8 +62,6 @@ public:
                                        componentSchema,
         ::BlockComponentFactory const& factory
     ) const;
-
-
     // NOLINTEND
 
 public:

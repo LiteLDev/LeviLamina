@@ -27,27 +27,44 @@ public:
     public:
         // member variables
         // NOLINTBEGIN
-        ::ll::TypedStorage<8, 32, ::SharedTypes::v1_21_110::BiomeJsonDocument::BiomeJsonObject::BiomeDescription>
-                                                                        mDescription;
-        ::ll::TypedStorage<8, 48, ::SharedTypes::Beta::BiomeComponents> mComponents;
-        ::ll::TypedStorage<8, 56, ::std::optional<::SharedTypes::Beta::EnvironmentAttributesStorage>>
-            mEnvironmentAttributes;
+        ::SharedTypes::v1_21_110::BiomeJsonDocument::BiomeJsonObject::BiomeDescription mDescription;
+        ::SharedTypes::Beta::BiomeComponents                                           mComponents;
+        ::std::optional<::SharedTypes::Beta::EnvironmentAttributesStorage>             mEnvironmentAttributes;
         // NOLINTEND
-
-    public:
-        // prevent constructor by default
-        BiomeJsonObject& operator=(BiomeJsonObject const&);
-        BiomeJsonObject();
 
     public:
         // member functions
         // NOLINTBEGIN
+#if !defined(LL_PLAT_A)
         MCNAPI BiomeJsonObject(::SharedTypes::Beta::BiomeJsonDocument::BiomeJsonObject const&);
-
-        MCNAPI ::SharedTypes::Beta::BiomeJsonDocument::BiomeJsonObject&
-        operator=(::SharedTypes::Beta::BiomeJsonDocument::BiomeJsonObject&&);
+#endif
 
         MCNAPI ~BiomeJsonObject();
+
+#if !defined(LL_PLAT_A)
+        MCNAPI ::SharedTypes::Beta::BiomeJsonDocument::BiomeJsonObject&
+        operator=(::SharedTypes::Beta::BiomeJsonDocument::BiomeJsonObject&&);
+#endif
+
+#if defined(LL_PLAT_A)
+        MCNAPI bool operator==(::SharedTypes::Beta::BiomeJsonDocument::BiomeJsonObject const& other) const;
+
+        MCNAPI ::SharedTypes::Beta::BiomeJsonDocument::BiomeJsonObject&
+        operator=(::SharedTypes::Beta::BiomeJsonDocument::BiomeJsonObject const&);
+#endif
+        // NOLINTEND
+
+    public:
+        // prevent constructor by default
+        // NOLINTBEGIN
+#if !defined(LL_PLAT_A)
+        BiomeJsonObject& operator=(BiomeJsonObject const&);
+#endif
+
+#if defined(LL_PLAT_A)
+        BiomeJsonObject();
+        BiomeJsonObject(BiomeJsonObject const&);
+#endif
         // NOLINTEND
 
     public:
@@ -59,21 +76,23 @@ public:
     public:
         // constructor thunks
         // NOLINTBEGIN
-        MCNAPI void* $ctor(::SharedTypes::Beta::BiomeJsonDocument::BiomeJsonObject const&);
+#if !defined(LL_PLAT_A)
+        MCNAPI void* $constructor(::SharedTypes::Beta::BiomeJsonDocument::BiomeJsonObject const&);
+#endif
         // NOLINTEND
 
     public:
         // destructor thunk
         // NOLINTBEGIN
-        MCNAPI void $dtor();
+        MCNAPI void $destructor();
         // NOLINTEND
     };
 
 public:
     // member variables
     // NOLINTBEGIN
-    ::ll::TypedStorage<8, 136, ::SharedTypes::Beta::BiomeJsonDocument::BiomeJsonObject> mBiomeJsonObject;
-    ::ll::TypedStorage<8, 32, ::std::string>                                            mFormatVersion;
+    ::SharedTypes::Beta::BiomeJsonDocument::BiomeJsonObject mBiomeJsonObject;
+    ::std::string                                           mFormatVersion;
     // NOLINTEND
 
 public:

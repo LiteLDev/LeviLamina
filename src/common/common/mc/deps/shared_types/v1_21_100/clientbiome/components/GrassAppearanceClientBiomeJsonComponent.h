@@ -3,13 +3,20 @@
 #include "mc/_HeaderOutputPredefine.h"
 
 // auto generated inclusion list
+#if !defined(LL_PLAT_A)
+#include "mc/deps/core/math/Color.h"
+#endif
 #include "mc/deps/shared_types/shared_types/Color255RGB.h"
 #include "mc/deps/shared_types/v1_21_40/clientbiome/ClientBiomeGrassColorMap.h"
 #include "mc/deps/shared_types/v1_21_40/clientbiome/components/ClientBiomeComponentVersion.h"
 #include "mc/deps/shared_types/v1_21_40/clientbiome/components/IClientBiomeJsonComponent.h"
+#if !defined(LL_PLAT_A)
+#include "mc/detail/ColorBase.h"
+#endif
 
 // auto generated forward declare list
 // clang-format off
+namespace SharedTypes::v1_21_40 { struct GrassAppearanceClientBiomeJsonComponent; }
 namespace cereal { struct ReflectionCtx; }
 // clang-format on
 
@@ -27,7 +34,7 @@ public:
     public:
         // member variables
         // NOLINTBEGIN
-        ::ll::TypedStorage<4, 4, ::SharedTypes::v1_21_40::ClientBiomeGrassColorMap> mColorMap;
+        ::SharedTypes::v1_21_40::ClientBiomeGrassColorMap mColorMap;
         // NOLINTEND
 
     public:
@@ -40,20 +47,41 @@ public:
 public:
     // member variables
     // NOLINTBEGIN
-    ::ll::TypedStorage<
-        4,
-        24,
-        ::std::optional<::std::variant<
-            ::SharedTypes::Color255RGB,
-            ::SharedTypes::v1_21_100::GrassAppearanceClientBiomeJsonComponent::GrassColorMapContainer>>>
-                                   mColor;
-    ::ll::TypedStorage<1, 1, bool> mGrassIsShaded;
+    ::std::optional<::std::variant<
+        ::SharedTypes::Color255RGB,
+        ::SharedTypes::v1_21_100::GrassAppearanceClientBiomeJsonComponent::GrassColorMapContainer>>
+         mColor;
+    bool mGrassIsShaded;
     // NOLINTEND
 
 public:
     // virtual functions
     // NOLINTBEGIN
     virtual ::ClientBiomeComponentVersion getType() const /*override*/;
+
+    virtual ~GrassAppearanceClientBiomeJsonComponent() /*override*/ = default;
+    // NOLINTEND
+
+public:
+    // member functions
+    // NOLINTBEGIN
+#if defined(LL_PLAT_A)
+    MCNAPI explicit GrassAppearanceClientBiomeJsonComponent(
+        ::SharedTypes::v1_21_40::GrassAppearanceClientBiomeJsonComponent const& old
+    );
+#endif
+    // NOLINTEND
+
+public:
+    // special member functions without symbols
+    // NOLINTBEGIN
+    GrassAppearanceClientBiomeJsonComponent() = default;
+
+#if !defined(LL_PLAT_A)
+    explicit GrassAppearanceClientBiomeJsonComponent(
+        ::SharedTypes::v1_21_40::GrassAppearanceClientBiomeJsonComponent const& old
+    );
+#endif
     // NOLINTEND
 
 public:
@@ -69,11 +97,17 @@ public:
     // NOLINTEND
 
 public:
+    // constructor thunks
+    // NOLINTBEGIN
+#if defined(LL_PLAT_A)
+    MCNAPI void* $constructor(::SharedTypes::v1_21_40::GrassAppearanceClientBiomeJsonComponent const& old);
+#endif
+    // NOLINTEND
+
+public:
     // virtual function thunks
     // NOLINTBEGIN
     MCNAPI ::ClientBiomeComponentVersion $getType() const;
-
-
     // NOLINTEND
 
 public:

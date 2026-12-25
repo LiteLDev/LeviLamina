@@ -8,8 +8,8 @@ struct Proxy {
 public:
     // member variables
     // NOLINTBEGIN
-    ::ll::TypedStorage<4, 8, ::std::array<int, 2>> mDelayIntervalRange;
-    ::ll::TypedStorage<1, 1, bool>                 mLooping;
+    ::std::array<int, 2> mDelayIntervalRange;
+    bool                 mLooping;
     // NOLINTEND
 };
 

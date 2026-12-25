@@ -4,20 +4,26 @@
 
 // auto generated inclusion list
 #include "mc/util/Factory.h"
-#include "mc/util/json_util/JsonSchemaObjectNode.h"
 
 // auto generated forward declare list
 // clang-format off
 class RenderParams;
-struct ActorEventResponseCollection;
 namespace JsonUtil { class EmptyClass; }
+namespace JsonUtil { template <typename T0, typename T1> class JsonSchemaObjectNode; }
+struct ActorEventResponseCollection;
 // clang-format on
 
 class ActorEventResponse {
 public:
     // virtual functions
     // NOLINTBEGIN
+#if !defined(LL_PLAT_A)
     virtual ~ActorEventResponse() = default;
+#endif
+
+#if defined(LL_PLAT_A)
+    virtual ~ActorEventResponse();
+#endif
 
     virtual ::std::string const& getName() const;
 
@@ -28,5 +34,13 @@ public:
                                                root,
         ::Factory<::ActorEventResponse> const& factory
     ) const;
+    // NOLINTEND
+
+public:
+    // destructor thunk
+    // NOLINTBEGIN
+#if defined(LL_PLAT_A)
+    MCNAPI void $destructor();
+#endif
     // NOLINTEND
 };

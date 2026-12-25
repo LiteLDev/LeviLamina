@@ -28,40 +28,64 @@ public:
     public:
         // member variables
         // NOLINTBEGIN
-        ::ll::TypedStorage<8, 32, ::RopePoints> mQueuedRenderPoints;
-        ::ll::TypedStorage<4, 12, ::Vec3>       mPrevStartPin;
-        ::ll::TypedStorage<4, 12, ::Vec3>       mPrevEndPin;
-        ::ll::TypedStorage<4, 12, ::Vec3>       mStartPin;
-        ::ll::TypedStorage<4, 12, ::Vec3>       mEndPin;
-        ::ll::TypedStorage<8, 8, uint64>        mToCutNode;
-        ::ll::TypedStorage<1, 1, bool>          mAbandonCollision;
+        ::RopePoints mQueuedRenderPoints;
+        ::Vec3       mPrevStartPin;
+        ::Vec3       mPrevEndPin;
+        ::Vec3       mStartPin;
+        ::Vec3       mEndPin;
+        uint64       mToCutNode;
+        bool         mAbandonCollision;
+        // NOLINTEND
+
+    public:
+        // member functions
+        // NOLINTBEGIN
+#if defined(LL_PLAT_C)
+        MCNAPI ~IntermediateData();
+#endif
+        // NOLINTEND
+
+    public:
+        // destructor thunk
+        // NOLINTBEGIN
+#if defined(LL_PLAT_C)
+        MCNAPI void $destructor();
+#endif
         // NOLINTEND
     };
 
 public:
     // member variables
     // NOLINTBEGIN
-    ::ll::TypedStorage<8, 96, ::Rope::IntermediateData>                    mIntermediateData;
-    ::ll::TypedStorage<8, 88, ::RopeParams>                                mParameters;
-    ::ll::TypedStorage<8, 32, ::RopePoints>                                mRenderPoints;
-    ::ll::TypedStorage<8, 24, ::std::vector<::RopeNode>>                   mNodes;
-    ::ll::TypedStorage<8, 24, ::std::vector<::AABBBucket>>                 mColliderBuckets;
-    ::ll::TypedStorage<8, 24, ::std::vector<::RopeWave>>                   mWaves;
-    ::ll::TypedStorage<8, 16, ::std::set<::AABB, ::RopeDetails::AABBPred>> mDenyListedColliders;
-    ::ll::TypedStorage<8, 8, uint64>                                       mCutNode;
-    ::ll::TypedStorage<8, 8, uint64>                                       mMinNodes;
+    ::Rope::IntermediateData                    mIntermediateData;
+    ::RopeParams                                mParameters;
+    ::RopePoints                                mRenderPoints;
+    ::std::vector<::RopeNode>                   mNodes;
+    ::std::vector<::AABBBucket>                 mColliderBuckets;
+    ::std::vector<::RopeWave>                   mWaves;
+    ::std::set<::AABB, ::RopeDetails::AABBPred> mDenyListedColliders;
+    uint64                                      mCutNode;
+    uint64                                      mMinNodes;
     // NOLINTEND
 
 public:
     // member functions
     // NOLINTBEGIN
-#ifdef LL_PLAT_C
+#if defined(LL_PLAT_C)
     MCNAPI Rope();
 
     MCNAPI void _finalizeBucket(::AABBBucket& bucket);
 
+    MCNAPI float _solveCollisions(bool checkDenyList);
+#endif
+
+#if defined(LL_PLAT_A)
     MCNAPI float _solveCollisions(bool const checkDenyList);
 
+    MCNAPI void addWave(::RopeWave&& wave);
+#endif
+
+#if !defined(LL_PLAT_S)
     MCNAPI void initializePins(::std::optional<::RopeParams> parameters);
 
     MCNAPI ~Rope();
@@ -69,18 +93,26 @@ public:
     // NOLINTEND
 
 public:
+    // special member functions without symbols
+    // NOLINTBEGIN
+#if !defined(LL_PLAT_C)
+    Rope() = default;
+#endif
+    // NOLINTEND
+
+public:
     // constructor thunks
     // NOLINTBEGIN
-#ifdef LL_PLAT_C
-    MCNAPI void* $ctor();
+#if defined(LL_PLAT_C)
+    MCNAPI void* $constructor();
 #endif
     // NOLINTEND
 
 public:
     // destructor thunk
     // NOLINTBEGIN
-#ifdef LL_PLAT_C
-    MCNAPI void $dtor();
+#if !defined(LL_PLAT_S)
+    MCNAPI void $destructor();
 #endif
     // NOLINTEND
 };

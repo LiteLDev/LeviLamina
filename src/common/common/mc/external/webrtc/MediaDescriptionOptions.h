@@ -18,25 +18,32 @@ struct MediaDescriptionOptions {
 public:
     // member variables
     // NOLINTBEGIN
-    ::ll::UntypedStorage<4, 4>  mUnk1e1c65;
-    ::ll::UntypedStorage<8, 32> mUnke5b192;
-    ::ll::UntypedStorage<4, 4>  mUnk3f708c;
-    ::ll::UntypedStorage<1, 1>  mUnk34dd3c;
-    ::ll::UntypedStorage<1, 3>  mUnk759ba0;
-    ::ll::UntypedStorage<8, 24> mUnk892686;
-    ::ll::UntypedStorage<8, 24> mUnk7cc921;
-    ::ll::UntypedStorage<8, 24> mUnk7e818f;
-    ::ll::UntypedStorage<8, 24> mUnka63dfa;
+    ::ll::UntypedStorage<4, 4>                     mUnk556c04;
+    ::ll::UntypedStorage<8, LL_PLATVAL_CA(32, 24)> mUnkde6667;
+    ::ll::UntypedStorage<4, 4>                     mUnk3e6098;
+    ::ll::UntypedStorage<1, 1>                     mUnk34dd3c;
+    ::ll::UntypedStorage<1, 3>                     mUnk7f5920;
+    ::ll::UntypedStorage<8, 24>                    mUnkdf02ca;
+    ::ll::UntypedStorage<8, 24>                    mUnk2e630b;
+    ::ll::UntypedStorage<8, 24>                    mUnk9fd883;
+    ::ll::UntypedStorage<8, 24>                    mUnk59974e;
     // NOLINTEND
-
-public:
-    // prevent constructor by default
-    MediaDescriptionOptions& operator=(MediaDescriptionOptions const&);
-    MediaDescriptionOptions();
 
 public:
     // member functions
     // NOLINTBEGIN
+#if !defined(LL_PLAT_A)
+    MCNAPI MediaDescriptionOptions(::webrtc::MediaType, ::std::string const&, ::webrtc::RtpTransceiverDirection, bool);
+#endif
+
+    MCNAPI MediaDescriptionOptions(::webrtc::MediaDescriptionOptions const&);
+
+#if !defined(LL_PLAT_A)
+    MCNAPI MediaDescriptionOptions(::webrtc::MediaDescriptionOptions&&);
+#endif
+
+    MCNAPI ~MediaDescriptionOptions();
+
     MCNAPI void AddAudioSender(::std::string const& track_id, ::std::vector<::std::string> const& stream_ids);
 
     MCNAPI void AddSenderInternal(
@@ -55,41 +62,42 @@ public:
         int                                            num_sim_layers
     );
 
-    MCNAPI MediaDescriptionOptions(::webrtc::MediaDescriptionOptions&&);
-
-    MCNAPI MediaDescriptionOptions(::webrtc::MediaDescriptionOptions const&);
-
-    MCNAPI MediaDescriptionOptions(
-        ::webrtc::MediaType               type,
-        ::std::string const&              mid,
-        ::webrtc::RtpTransceiverDirection direction,
-        bool                              stopped
-    );
-
     MCNAPI ::webrtc::MediaDescriptionOptions& operator=(::webrtc::MediaDescriptionOptions&&);
+    // NOLINTEND
 
-    MCNAPI ~MediaDescriptionOptions();
+public:
+    // special member functions without symbols
+    // NOLINTBEGIN
+#if defined(LL_PLAT_A)
+    MediaDescriptionOptions(::webrtc::MediaType, ::std::string const&, ::webrtc::RtpTransceiverDirection, bool);
+#endif
+    // NOLINTEND
+
+public:
+    // prevent constructor by default
+    // NOLINTBEGIN
+    MediaDescriptionOptions& operator=(MediaDescriptionOptions const&);
+    MediaDescriptionOptions();
     // NOLINTEND
 
 public:
     // constructor thunks
     // NOLINTBEGIN
-    MCNAPI void* $ctor(::webrtc::MediaDescriptionOptions&&);
+#if !defined(LL_PLAT_A)
+    MCNAPI void* $constructor(::webrtc::MediaType, ::std::string const&, ::webrtc::RtpTransceiverDirection, bool);
+#endif
 
-    MCNAPI void* $ctor(::webrtc::MediaDescriptionOptions const&);
+    MCNAPI void* $constructor(::webrtc::MediaDescriptionOptions const&);
 
-    MCNAPI void* $ctor(
-        ::webrtc::MediaType               type,
-        ::std::string const&              mid,
-        ::webrtc::RtpTransceiverDirection direction,
-        bool                              stopped
-    );
+#if !defined(LL_PLAT_A)
+    MCNAPI void* $constructor(::webrtc::MediaDescriptionOptions&&);
+#endif
     // NOLINTEND
 
 public:
     // destructor thunk
     // NOLINTBEGIN
-    MCNAPI void $dtor();
+    MCNAPI void $destructor();
     // NOLINTEND
 };
 

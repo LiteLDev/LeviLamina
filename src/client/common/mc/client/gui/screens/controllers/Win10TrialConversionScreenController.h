@@ -15,17 +15,13 @@ class Win10TrialConversionScreenController : public ::MinecraftScreenController 
 public:
     // member variables
     // NOLINTBEGIN
-    ::ll::TypedStorage<1, 1, bool> mIsFirstTick;
+    bool mIsFirstTick;
     // NOLINTEND
-
-public:
-    // prevent constructor by default
-    Win10TrialConversionScreenController();
 
 public:
     // virtual functions
     // NOLINTBEGIN
-    virtual ~Win10TrialConversionScreenController() /*override*/ = default;
+    virtual ~Win10TrialConversionScreenController() /*override*/;
 
     virtual ::ui::DirtyFlag tick() /*override*/;
     // NOLINTEND
@@ -39,8 +35,15 @@ public:
     // NOLINTEND
 
 public:
+    // prevent constructor by default
+    // NOLINTBEGIN
+    Win10TrialConversionScreenController();
+    // NOLINTEND
+
+public:
     // static variables
     // NOLINTBEGIN
+#if defined(LL_PLAT_C)
     MCNAPI static ::std::vector<::std::string> const& mMasterPackTitle();
 
     MCNAPI static ::std::map<::std::string, ::std::string> const& mPacksImages();
@@ -48,12 +51,21 @@ public:
     MCNAPI static ::std::map<::std::string, ::std::string> const& mPacksInfo();
 
     MCNAPI static ::std::vector<::std::string> const& mStarterPackTitle();
+#endif
     // NOLINTEND
 
 public:
     // constructor thunks
     // NOLINTBEGIN
-    MCNAPI void* $ctor(::std::shared_ptr<::MinecraftScreenModel> model);
+    MCNAPI void* $constructor(::std::shared_ptr<::MinecraftScreenModel> model);
+    // NOLINTEND
+
+public:
+    // destructor thunk
+    // NOLINTBEGIN
+#if defined(LL_PLAT_A)
+    MCNAPI void $destructor();
+#endif
     // NOLINTEND
 
 public:
@@ -65,8 +77,14 @@ public:
 public:
     // vftables
     // NOLINTBEGIN
-    MCNAPI static void** $vftableForScreenController();
-
     MCNAPI static void** $vftableForEnableNonOwnerReferences();
+
+#if defined(LL_PLAT_C)
+    MCNAPI static void** $vftableForScreenController();
+#endif
+
+#if defined(LL_PLAT_A)
+    MCNAPI static void** $vftable();
+#endif
     // NOLINTEND
 };

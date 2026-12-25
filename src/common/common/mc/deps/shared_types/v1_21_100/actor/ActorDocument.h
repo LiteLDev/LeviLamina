@@ -18,25 +18,24 @@ struct ActorDocument {
 public:
     // member variables
     // NOLINTBEGIN
-    ::ll::TypedStorage<8, 72, ::cereal::DynamicValue>                     mDescription;
-    ::ll::TypedStorage<8, 48, ::SharedTypes::v1_21_100::ActorDefinitions> mDefinitions;
-    ::ll::TypedStorage<8, 64, ::std::unordered_map<::std::string, ::SharedTypes::v1_21_100::ActorDefinitions>>
-                                                      mDefinitionGroups;
-    ::ll::TypedStorage<8, 72, ::cereal::DynamicValue> mEvents;
+    ::cereal::DynamicValue                                                          mDescription;
+    ::SharedTypes::v1_21_100::ActorDefinitions                                      mDefinitions;
+    ::std::unordered_map<::std::string, ::SharedTypes::v1_21_100::ActorDefinitions> mDefinitionGroups;
+    ::cereal::DynamicValue                                                          mEvents;
     // NOLINTEND
-
-public:
-    // prevent constructor by default
-    ActorDocument();
 
 public:
     // member functions
     // NOLINTBEGIN
     MCNAPI ActorDocument(::SharedTypes::v1_21_100::ActorDocument const&);
 
+    MCNAPI ~ActorDocument();
+
     MCNAPI ::SharedTypes::v1_21_100::ActorDocument& operator=(::SharedTypes::v1_21_100::ActorDocument const&);
 
-    MCNAPI ~ActorDocument();
+#if defined(LL_PLAT_A)
+    MCNAPI ::SharedTypes::v1_21_100::ActorDocument& operator=(::SharedTypes::v1_21_100::ActorDocument&&);
+#endif
     // NOLINTEND
 
 public:
@@ -54,13 +53,13 @@ public:
 public:
     // constructor thunks
     // NOLINTBEGIN
-    MCNAPI void* $ctor(::SharedTypes::v1_21_100::ActorDocument const&);
+    MCNAPI void* $constructor(::SharedTypes::v1_21_100::ActorDocument const&);
     // NOLINTEND
 
 public:
     // destructor thunk
     // NOLINTBEGIN
-    MCNAPI void $dtor();
+    MCNAPI void $destructor();
     // NOLINTEND
 };
 

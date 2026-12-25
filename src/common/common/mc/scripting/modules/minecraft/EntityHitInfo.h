@@ -16,9 +16,9 @@ struct EntityHitInfo {
 public:
     // member variables
     // NOLINTBEGIN
-    ::ll::TypedStorage<8, 8, ::Actor*> actor;
-    ::ll::TypedStorage<4, 24, ::AABB>  aabb;
-    ::ll::TypedStorage<4, 4, float>    distance;
+    ::Actor* actor;
+    ::AABB   aabb;
+    float    distance;
     // NOLINTEND
 };
 

@@ -3,18 +3,17 @@
 #include "mc/_HeaderOutputPredefine.h"
 
 // auto generated inclusion list
+#if defined(LL_PLAT_S)
+#include "mc/deps/ecs/EntityId.h"
+#endif
 #include "mc/deps/ecs/ViewT.h"
-#include "mc/deps/ecs/strict/AddRemove.h"
-#include "mc/deps/ecs/strict/EntityFactoryT.h"
-#include "mc/deps/ecs/strict/Exclude.h"
-#include "mc/deps/ecs/strict/Filter.h"
-#include "mc/deps/ecs/strict/GlobalRead.h"
-#include "mc/deps/ecs/strict/GlobalWrite.h"
-#include "mc/deps/ecs/strict/IStrictTickingSystem.h"
-#include "mc/deps/ecs/strict/Include.h"
-#include "mc/deps/ecs/strict/Read.h"
-#include "mc/deps/ecs/strict/StrictExecutionContext.h"
-#include "mc/deps/ecs/strict/Write.h"
+#if defined(LL_PLAT_S)
+#include "mc/deps/ecs/details/EntityViewer.h"
+#include "mc/deps/ecs/strict/Global.h"
+#include "mc/deps/ecs/strict/OptionalGlobal.h"
+#include "mc/deps/ecs/systems/ISystem.h"
+#endif
+#include "mc/deps/ecs/systems/ITickingSystem.h"
 #include "mc/entity/systems/play_jump_sound_system/SoundType.h"
 #include "mc/entity/utilities/ViewEachWithBlockSourceArgs.h"
 
@@ -33,23 +32,19 @@ struct SoundEventPlayerComponent;
 struct SoundEventRequestQueueComponent;
 struct StateVectorComponent;
 struct TriggerJumpRequestComponent;
+template <typename T0, typename T1, typename T2, typename T3, typename T4, typename T5, typename T6> class StrictExecutionContext;
+template <typename... T0> struct AddRemove;
+template <typename... T0> struct EntityFactoryT;
+template <typename... T0> struct Exclude;
+template <typename... T0> struct Filter;
+template <typename... T0> struct GlobalRead;
+template <typename... T0> struct GlobalWrite;
+template <typename... T0> struct Include;
+template <typename... T0> struct Read;
+template <typename... T0> struct Write;
 // clang-format on
 
-struct PlayJumpSoundSystemImpl : public ::IStrictTickingSystem<::StrictExecutionContext<
-                                     ::Filter<::TriggerJumpRequestComponent, ::LavaSlimeFlagComponent>,
-                                     ::Read<
-                                         ::ActorDataFlagComponent,
-                                         ::ActorDefinitionIdentifierComponent,
-                                         ::ActorUniqueIDComponent,
-                                         ::DimensionTypeComponent,
-                                         ::SoundEventPlayerComponent,
-                                         ::StateVectorComponent,
-                                         ::AABBShapeComponent>,
-                                     ::Write<>,
-                                     ::AddRemove<>,
-                                     ::GlobalRead<::LocalConstBlockSourceFactoryComponent>,
-                                     ::GlobalWrite<>,
-                                     ::EntityFactoryT<>>> {
+struct PlayJumpSoundSystemImpl : public ::ITickingSystem {
 public:
     // PlayJumpSoundSystemImpl inner types declare
     // clang-format off
@@ -61,28 +56,21 @@ public:
     public:
         // member variables
         // NOLINTBEGIN
-        ::ll::TypedStorage<
-            8,
-            104,
-            ::ViewT<
-                ::StrictEntityContext,
-                ::ActorDataFlagComponent const,
-                ::ActorDefinitionIdentifierComponent const,
-                ::ActorUniqueIDComponent const,
-                ::DimensionTypeComponent const,
-                ::SoundEventPlayerComponent const,
-                ::StateVectorComponent const,
-                ::AABBShapeComponent const,
-                ::Include<::TriggerJumpRequestComponent>,
-                ::Exclude<::LavaSlimeFlagComponent>>>
-                                                                                                     mReadAndFilter;
-        ::ll::TypedStorage<8, 24, ::ViewT<::StrictEntityContext, ::SoundEventRequestQueueComponent>> mSoundQueue;
-        ::ll::TypedStorage<8, 32, ::ViewEachWithBlockSourceArgs>                                     mBlockSource;
+        ::ViewT<
+            ::StrictEntityContext,
+            ::ActorDataFlagComponent const,
+            ::ActorDefinitionIdentifierComponent const,
+            ::ActorUniqueIDComponent const,
+            ::DimensionTypeComponent const,
+            ::SoundEventPlayerComponent const,
+            ::StateVectorComponent const,
+            ::AABBShapeComponent const,
+            ::Include<::TriggerJumpRequestComponent>,
+            ::Exclude<::LavaSlimeFlagComponent>>
+                                                                          mReadAndFilter;
+        ::ViewT<::StrictEntityContext, ::SoundEventRequestQueueComponent> mSoundQueue;
+        ::ViewEachWithBlockSourceArgs                                     mBlockSource;
         // NOLINTEND
-
-    public:
-        // prevent constructor by default
-        Views();
 
     public:
         // member functions
@@ -107,9 +95,15 @@ public:
         // NOLINTEND
 
     public:
+        // prevent constructor by default
+        // NOLINTBEGIN
+        Views();
+        // NOLINTEND
+
+    public:
         // constructor thunks
         // NOLINTBEGIN
-        MCNAPI void* $ctor(
+        MCNAPI void* $constructor(
             ::StrictExecutionContext<
                 ::Filter<::TriggerJumpRequestComponent, ::LavaSlimeFlagComponent>,
                 ::Read<
@@ -132,8 +126,8 @@ public:
 public:
     // member variables
     // NOLINTBEGIN
-    ::ll::TypedStorage<8, 168, ::std::optional<::PlayJumpSoundSystemImpl::Views>> mViews;
-    ::ll::TypedStorage<4, 4, ::PlayJumpSoundSystem::SoundType const>              mJumpType;
+    ::std::optional<::PlayJumpSoundSystemImpl::Views> mViews;
+    ::PlayJumpSoundSystem::SoundType const            mJumpType;
     // NOLINTEND
 
 public:
@@ -175,11 +169,42 @@ public:
             ::EntityFactoryT<>>& context,
         ::StrictEntityContext&   entityContext
     ) /*override*/;
+
+    virtual ~PlayJumpSoundSystemImpl() /*override*/ = default;
+    // NOLINTEND
+
+public:
+    // special member functions without symbols
+    // NOLINTBEGIN
+    explicit PlayJumpSoundSystemImpl(::PlayJumpSoundSystem::SoundType);
+    // NOLINTEND
+
+public:
+    // prevent constructor by default
+    // NOLINTBEGIN
+    PlayJumpSoundSystemImpl();
     // NOLINTEND
 
 public:
     // static functions
     // NOLINTBEGIN
+#if !defined(LL_PLAT_A)
+    MCNAPI static void doPlayJumpSoundSystem(
+        ::StrictEntityContext const&                                             entity,
+        ::ActorDataFlagComponent const&                                          actorFlags,
+        ::ActorDefinitionIdentifierComponent const&                              actorIdentifier,
+        ::ActorUniqueIDComponent const&                                          actorUniqueID,
+        ::DimensionTypeComponent const&                                          dimensionType,
+        ::SoundEventPlayerComponent const&                                       soundEventPlayerComponent,
+        ::StateVectorComponent const&                                            stateVectorComponent,
+        ::AABBShapeComponent const&                                              aabbShapeComponent,
+        ::ViewT<::StrictEntityContext, ::SoundEventRequestQueueComponent> const& requestQueueView,
+        ::PlayJumpSoundSystem::SoundType                                         jumpType,
+        ::IConstBlockSource const&                                               region
+    );
+#endif
+
+#if defined(LL_PLAT_A)
     MCNAPI static void doPlayJumpSoundSystem(
         ::StrictEntityContext const&                                             entity,
         ::ActorDataFlagComponent const&                                          actorFlags,
@@ -193,6 +218,7 @@ public:
         ::PlayJumpSoundSystem::SoundType const                                   jumpType,
         ::IConstBlockSource const&                                               region
     );
+#endif
     // NOLINTEND
 
 public:
@@ -234,8 +260,6 @@ public:
             ::EntityFactoryT<>>& context,
         ::StrictEntityContext&   entityContext
     );
-
-
     // NOLINTEND
 
 public:

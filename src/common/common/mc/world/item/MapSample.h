@@ -14,8 +14,16 @@ struct MapSample {
 public:
     // member variables
     // NOLINTBEGIN
-    ::ll::TypedStorage<4, 16, ::mce::Color>  mColor;
-    ::ll::TypedStorage<8, 8, ::Block const*> mBlock;
-    ::ll::TypedStorage<2, 2, short>          mHeight;
+    ::mce::Color   mColor;
+    ::Block const* mBlock;
+    short          mHeight;
+    // NOLINTEND
+
+public:
+    // special member functions without symbols
+    // NOLINTBEGIN
+    MapSample() = default;
+
+    MapSample(::mce::Color const&, ::Block const&, short);
     // NOLINTEND
 };

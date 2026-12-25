@@ -11,7 +11,19 @@ struct FocusManagerProxyCallbacks {
 public:
     // member variables
     // NOLINTBEGIN
-    ::ll::TypedStorage<8, 64, ::std::function<bool(::std::string const&)>>       mSetFocusControl;
-    ::ll::TypedStorage<8, 64, ::std::function<::std::shared_ptr<::UIControl>()>> mGetFocusedControl;
+    ::std::function<bool(::std::string const&)>       mSetFocusControl;
+    ::std::function<::std::shared_ptr<::UIControl>()> mGetFocusedControl;
+    // NOLINTEND
+
+public:
+    // member functions
+    // NOLINTBEGIN
+    MCNAPI ~FocusManagerProxyCallbacks();
+    // NOLINTEND
+
+public:
+    // destructor thunk
+    // NOLINTBEGIN
+    MCNAPI void $destructor();
     // NOLINTEND
 };

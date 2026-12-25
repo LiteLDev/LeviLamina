@@ -32,21 +32,34 @@ public:
 public:
     // member variables
     // NOLINTBEGIN
-    ::ll::TypedStorage<
-        8,
-        112,
-        ::std::variant<
-            ::GeometryAtlas::AllocateAtlasPayload,
-            ::GeometryAtlas::AllocateBackendPayload,
-            ::GeometryAtlas::UIItemPayload,
-            ::GeometryAtlas::InsertTilePayload,
-            ::GeometryAtlas::RemoveTilePayload,
-            ::GeometryAtlas::PaperDollTransformPayload,
-            ::GeometryAtlas::PaperDollScreenBoundsPayload,
-            ::GeometryAtlas::PaperDollSetBodyRotationPayload,
-            ::GeometryAtlas::InitializeCallbackPayload>>
-                                   mData;
-    ::ll::TypedStorage<4, 4, uint> mTarget;
+    ::std::variant<
+        ::GeometryAtlas::AllocateAtlasPayload,
+        ::GeometryAtlas::AllocateBackendPayload,
+        ::GeometryAtlas::UIItemPayload,
+        ::GeometryAtlas::InsertTilePayload,
+        ::GeometryAtlas::RemoveTilePayload,
+        ::GeometryAtlas::PaperDollTransformPayload,
+        ::GeometryAtlas::PaperDollScreenBoundsPayload,
+        ::GeometryAtlas::PaperDollSetBodyRotationPayload,
+        ::GeometryAtlas::InitializeCallbackPayload>
+         mData;
+    uint mTarget;
+    // NOLINTEND
+
+public:
+    // member functions
+    // NOLINTBEGIN
+#if defined(LL_PLAT_A)
+    MCNAPI ~RenderableUpdateCommand();
+#endif
+    // NOLINTEND
+
+public:
+    // destructor thunk
+    // NOLINTBEGIN
+#if defined(LL_PLAT_A)
+    MCNAPI void $destructor();
+#endif
     // NOLINTEND
 };
 

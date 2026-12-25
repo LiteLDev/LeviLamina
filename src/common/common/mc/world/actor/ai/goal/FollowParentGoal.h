@@ -16,18 +16,12 @@ class FollowParentGoal : public ::BaseGoal {
 public:
     // member variables
     // NOLINTBEGIN
-    ::ll::TypedStorage<8, 8, ::Mob&>             mMob;
-    ::ll::TypedStorage<8, 40, ::TempEPtr<::Mob>> mParent;
-    ::ll::TypedStorage<4, 4, float>              mSpeed;
-    ::ll::TypedStorage<4, 4, int>                mTimeToRecalcPath;
-    ::ll::TypedStorage<1, 1, bool const>         mStopNavigationOnStop;
+    ::Mob&            mMob;
+    ::TempEPtr<::Mob> mParent;
+    float             mSpeed;
+    int               mTimeToRecalcPath;
+    bool const        mStopNavigationOnStop;
     // NOLINTEND
-
-public:
-    // prevent constructor by default
-    FollowParentGoal& operator=(FollowParentGoal const&);
-    FollowParentGoal(FollowParentGoal const&);
-    FollowParentGoal();
 
 public:
     // virtual functions
@@ -43,6 +37,8 @@ public:
     virtual void tick() /*override*/;
 
     virtual void appendDebugInfo(::std::string& str) const /*override*/;
+
+    virtual ~FollowParentGoal() /*override*/ = default;
     // NOLINTEND
 
 public:
@@ -52,9 +48,31 @@ public:
     // NOLINTEND
 
 public:
+    // special member functions without symbols
+    // NOLINTBEGIN
+    explicit FollowParentGoal(::Mob&);
+    // NOLINTEND
+
+public:
+    // prevent constructor by default
+    // NOLINTBEGIN
+    FollowParentGoal& operator=(FollowParentGoal const&);
+    FollowParentGoal();
+    FollowParentGoal(FollowParentGoal const&);
+    // NOLINTEND
+
+public:
     // constructor thunks
     // NOLINTBEGIN
-    MCNAPI void* $ctor(::Mob& mob, ::std::string name, ::GoalId const& goalId);
+    MCNAPI void* $constructor(::Mob& mob, ::std::string name, ::GoalId const& goalId);
+    // NOLINTEND
+
+public:
+    // destructor thunk
+    // NOLINTBEGIN
+#if defined(LL_PLAT_A)
+    MCNAPI void $destructor();
+#endif
     // NOLINTEND
 
 public:
@@ -71,8 +89,6 @@ public:
     MCNAPI void $tick();
 
     MCNAPI void $appendDebugInfo(::std::string& str) const;
-
-
     // NOLINTEND
 
 public:

@@ -16,6 +16,10 @@
 #include "mc/client/gui/screens/controllers/TypeInContainer.h"
 #include "mc/deps/shared_types/legacy/LevelSoundEvent.h"
 #include "mc/legacy/ActorUniqueID.h"
+#if defined(LL_PLAT_A)
+#include "mc/options/UIProfile.h"
+#include "mc/world/containers/ContainerEnumName.h"
+#endif
 #include "mc/world/containers/SlotData.h"
 #include "mc/world/item/ItemGroup.h"
 #include "mc/world/item/ItemLockAction.h"
@@ -28,88 +32,86 @@ class ContainerManagerController;
 class ItemStack;
 class ItemStackBase;
 class UIPropertyBag;
+namespace Json { class Value; }
 struct AutoPlaceItem;
 struct ItemStateData;
 struct ItemTransferAmount;
 struct SelectedSlotInfo;
-namespace Json { class Value; }
 // clang-format on
 
 class ContainerScreenController : public ::ClientInstanceScreenController {
 public:
     // ContainerScreenController inner types define
+#if defined(LL_PLAT_C)
     using FadeInIconSlotInfo = ::std::pair<::std::string, int>;
 
     using FadeInIconTimeAndReadCount = ::std::pair<double, int>;
+#endif
 
 public:
     // member variables
     // NOLINTBEGIN
-    ::ll::TypedStorage<4, 12, ::BlockPos>                          mBlockPos;
-    ::ll::TypedStorage<8, 8, ::ActorUniqueID>                      mEntityUniqueID;
-    ::ll::TypedStorage<4, 4, ::TypeInContainer>                    mTypeInContainer;
-    ::ll::TypedStorage<1, 1, bool>                                 mShowItemCategory;
-    ::ll::TypedStorage<8, 336, ::ContainerInteractionStateMachine> mContainerStateMachine;
-    ::ll::TypedStorage<8, 40, ::SlotData>                          mLastStateSlot;
-    ::ll::TypedStorage<4, 4, int>                                  mLastPlacedAmount;
-    ::ll::TypedStorage<1, 1, bool>                                 mSingleSplit;
-    ::ll::TypedStorage<8, 40, ::SlotData>                          mTouchSplitData;
-    ::ll::TypedStorage<8, 136, ::ItemGroup>                        mSelectedSplitTarget;
-    ::ll::TypedStorage<1, 1, bool>                                 mSplitDraggingToPlace;
-    ::ll::TypedStorage<1, 1, bool>                                 mPreviousGestureControlEnabled;
-    ::ll::TypedStorage<1, 1, bool>                                 mEnterKeyPressedForSplitting;
-    ::ll::TypedStorage<1, 1, bool>                                 mArrowKeyPressed;
-    ::ll::TypedStorage<8, 96, ::ProgressiveTakeButtonData>         mProgressiveTakeButton;
-    ::ll::TypedStorage<4, 4, uint>                                 mTouchProgressiveSelectButton;
-    ::ll::TypedStorage<8, 24, ::std::vector<::ItemStateData>>      mPreviousState;
-    ::ll::TypedStorage<8, 16, ::std::map<::std::pair<::std::string, int>, ::std::pair<double, int>>> mFadeInIconData;
-    ::ll::TypedStorage<8, 40, ::SlotData>                                                            mSelectedSlotData;
-    ::ll::TypedStorage<8, 40, ::SlotData>                             mLastSelectedSlotData;
-    ::ll::TypedStorage<8, 40, ::SlotData>                             mHoveredSlotData;
-    ::ll::TypedStorage<1, 1, bool>                                    mShowHoverText;
-    ::ll::TypedStorage<1, 1, bool>                                    mHoverTextSuppressedUntilPointerMoves;
-    ::ll::TypedStorage<4, 4, int>                                     mHoverTextInitialPointerX;
-    ::ll::TypedStorage<4, 4, int>                                     mHoverTextInitialPointerY;
-    ::ll::TypedStorage<1, 1, bool>                                    mHoverTextSkipNextGamepadHover;
-    ::ll::TypedStorage<8, 8, ::std::chrono::steady_clock::time_point> mLastHoverTime;
-    ::ll::TypedStorage<8, 40, ::SlotData>                             mStartDraggingSlotData;
-    ::ll::TypedStorage<1, 1, bool>                                    mPointerHasMoved;
-    ::ll::TypedStorage<8, 64, ::std::unordered_map<::std::string, ::std::vector<::std::string>>>   mCoalesceOrderMap;
-    ::ll::TypedStorage<8, 64, ::std::unordered_map<::std::string, ::std::vector<::AutoPlaceItem>>> mAutoPlaceOrderMap;
-    ::ll::TypedStorage<1, 1, bool>                                                                 mIsHoldingScrolling;
-    ::ll::TypedStorage<1, 1, bool>                                                                 mReadyToVibrate;
-    ::ll::TypedStorage<1, 1, bool>                                                                 mNeedsUpdatedBinds;
-    ::ll::TypedStorage<4, 4, int>                                                                  mStartHeldTime;
-    ::ll::TypedStorage<1, 1, bool>                                                                 mStartDeciding;
-    ::ll::TypedStorage<2, 2, short>                                                                mLastPointerX;
-    ::ll::TypedStorage<2, 2, short>                                                                mLastPointerY;
-    ::ll::TypedStorage<2, 2, short>                                            mStartDraggingPointerX;
-    ::ll::TypedStorage<2, 2, short>                                            mStartDraggingPointerY;
-    ::ll::TypedStorage<1, 1, bool>                                             mDecidingSelectionScroll;
-    ::ll::TypedStorage<2, 2, short>                                            mSelectionScrollStartX;
-    ::ll::TypedStorage<2, 2, short>                                            mSelectionScrollStartY;
-    ::ll::TypedStorage<8, 32, ::std::string>                                   mDraggingCollectionName;
-    ::ll::TypedStorage<4, 4, int>                                              mDraggingCollectionIndex;
-    ::ll::TypedStorage<8, 32, ::std::string>                                   mInteractingCollectionName;
-    ::ll::TypedStorage<4, 4, int>                                              mInteractingCollectionIndex;
-    ::ll::TypedStorage<4, 4, uint>                                             mInteractingButtonId;
-    ::ll::TypedStorage<1, 1, bool>                                             mIsDraggingTooFast;
-    ::ll::TypedStorage<1, 1, bool>                                             mProgressBarShowing;
-    ::ll::TypedStorage<8, 144, ::BundleHelper>                                 mBundleHelper;
-    ::ll::TypedStorage<4, 4, ::ui::DirtyFlag>                                  mDirty;
-    ::ll::TypedStorage<1, 1, bool>                                             mStartOutputSlotDeciding;
-    ::ll::TypedStorage<8, 32, ::std::string>                                   mOutputCollectionName;
-    ::ll::TypedStorage<4, 4, int>                                              mOutputCollectionIndex;
-    ::ll::TypedStorage<4, 4, int>                                              mLastReleaseOutputSlotTime;
-    ::ll::TypedStorage<1, 1, bool>                                             mScreenCanBeClosedByServer;
-    ::ll::TypedStorage<1, 1, ::ItemLockAction>                                 mDefaultItemLockAction;
-    ::ll::TypedStorage<4, 4, ::InteractionModel>                               mInteractionModel;
-    ::ll::TypedStorage<8, 16, ::std::shared_ptr<::ContainerManagerController>> mContainerManagerController;
+    ::BlockPos                                                            mBlockPos;
+    ::ActorUniqueID                                                       mEntityUniqueID;
+    ::TypeInContainer                                                     mTypeInContainer;
+    bool                                                                  mShowItemCategory;
+    ::ContainerInteractionStateMachine                                    mContainerStateMachine;
+    ::SlotData                                                            mLastStateSlot;
+    int                                                                   mLastPlacedAmount;
+    bool                                                                  mSingleSplit;
+    ::SlotData                                                            mTouchSplitData;
+    ::ItemGroup                                                           mSelectedSplitTarget;
+    bool                                                                  mSplitDraggingToPlace;
+    bool                                                                  mPreviousGestureControlEnabled;
+    bool                                                                  mEnterKeyPressedForSplitting;
+    bool                                                                  mArrowKeyPressed;
+    ::ProgressiveTakeButtonData                                           mProgressiveTakeButton;
+    uint                                                                  mTouchProgressiveSelectButton;
+    ::std::vector<::ItemStateData>                                        mPreviousState;
+    ::std::map<::std::pair<::std::string, int>, ::std::pair<double, int>> mFadeInIconData;
+    ::SlotData                                                            mSelectedSlotData;
+    ::SlotData                                                            mLastSelectedSlotData;
+    ::SlotData                                                            mHoveredSlotData;
+    bool                                                                  mShowHoverText;
+    bool                                                                  mHoverTextSuppressedUntilPointerMoves;
+    int                                                                   mHoverTextInitialPointerX;
+    int                                                                   mHoverTextInitialPointerY;
+    bool                                                                  mHoverTextSkipNextGamepadHover;
+    ::std::chrono::steady_clock::time_point                               mLastHoverTime;
+    ::SlotData                                                            mStartDraggingSlotData;
+    bool                                                                  mPointerHasMoved;
+    ::std::unordered_map<::std::string, ::std::vector<::std::string>>     mCoalesceOrderMap;
+    ::std::unordered_map<::std::string, ::std::vector<::AutoPlaceItem>>   mAutoPlaceOrderMap;
+    bool                                                                  mIsHoldingScrolling;
+    bool                                                                  mReadyToVibrate;
+    bool                                                                  mNeedsUpdatedBinds;
+    int                                                                   mStartHeldTime;
+    bool                                                                  mStartDeciding;
+    short                                                                 mLastPointerX;
+    short                                                                 mLastPointerY;
+    short                                                                 mStartDraggingPointerX;
+    short                                                                 mStartDraggingPointerY;
+    bool                                                                  mDecidingSelectionScroll;
+    short                                                                 mSelectionScrollStartX;
+    short                                                                 mSelectionScrollStartY;
+    ::std::string                                                         mDraggingCollectionName;
+    int                                                                   mDraggingCollectionIndex;
+    ::std::string                                                         mInteractingCollectionName;
+    int                                                                   mInteractingCollectionIndex;
+    uint                                                                  mInteractingButtonId;
+    bool                                                                  mIsDraggingTooFast;
+    bool                                                                  mProgressBarShowing;
+    ::BundleHelper                                                        mBundleHelper;
+    ::ui::DirtyFlag                                                       mDirty;
+    bool                                                                  mStartOutputSlotDeciding;
+    ::std::string                                                         mOutputCollectionName;
+    int                                                                   mOutputCollectionIndex;
+    int                                                                   mLastReleaseOutputSlotTime;
+    bool                                                                  mScreenCanBeClosedByServer;
+    ::ItemLockAction                                                      mDefaultItemLockAction;
+    ::InteractionModel                                                    mInteractionModel;
+    ::std::shared_ptr<::ContainerManagerController>                       mContainerManagerController;
     // NOLINTEND
-
-public:
-    // prevent constructor by default
-    ContainerScreenController();
 
 public:
     // virtual functions
@@ -126,7 +128,13 @@ public:
 
     virtual void setAssociatedBlockPos(::BlockPos const& pos) /*override*/;
 
+#if defined(LL_PLAT_C)
+    virtual void setAssociatedEntityUniqueID(::ActorUniqueID uniqueID) /*override*/;
+#endif
+
+#if defined(LL_PLAT_A)
     virtual void setAssociatedEntityUniqueID(::ActorUniqueID const uniqueID) /*override*/;
+#endif
 
     virtual void addStaticScreenVars(::Json::Value& globalVars) /*override*/;
 
@@ -195,7 +203,13 @@ public:
 
     virtual void _registerAutoPlaceOrder() = 0;
 
+#if defined(LL_PLAT_C)
+    virtual void _createItemLockNotification(::ItemLockAction action);
+#endif
+
+#if defined(LL_PLAT_A)
     virtual void _createItemLockNotification(::ItemLockAction const action);
+#endif
 
     virtual ::ProgressiveTakeBarLocation
     _getProgressiveBarDirection(::std::string const& collectionName, int collectionIndex) const;
@@ -219,33 +233,83 @@ public:
 
     MCNAPI void _compareStatesForFlyingItems();
 
-    MCAPI ::ItemStack const& _getItemStack(::std::string const& collectionName, int collectionIndex) const;
+#if defined(LL_PLAT_A)
+    MCNAPI int _getCollectionIndex(::UIPropertyBag* bag) const;
+
+    MCNAPI ::ItemGroup const& _getCursorSelectedItemGroup() const;
+
+    MCNAPI ::std::string _getFormattedHoverText(::ItemStackBase const& item) const;
+
+    MCNAPI ::std::string _getFormattedHoverTextForItem(::ItemStackBase const& item) const;
+
+    MCNAPI ::InteractionModel _getInteractionModel() const;
+#endif
+
+    LL_PLATVAL_SC(MCNAPI, MCAPI)::ItemStack const& _getItemStack(
+        ::std::string const& collectionName,
+        int                  collectionIndex
+    ) const;
+
+#if defined(LL_PLAT_A)
+    MCNAPI ::std::vector<::AutoPlaceItem>& _getReservedAutoPlaceOrder(::ContainerEnumName name, uint64 reserve);
+
+    MCNAPI ::std::vector<::std::string>& _getReservedCoalesceOrder(::ContainerEnumName name, uint64 reserve);
+
+    MCNAPI ::ItemStackBase const& _getSelectedItemStackBase() const;
+
+    MCNAPI int _getStorageItemRemainingWeight(::ItemStackBase const& storageItem) const;
+#endif
 
     MCNAPI ::ItemStackBase const&
     _getTakeableItemStackBase(::std::string const& collectionName, int collectionIndex) const;
 
-    MCAPI ::ItemStackBase const& _getVisualItemStack(::std::string const& collectionName, int collectionIndex) const;
+    LL_PLATVAL_SC(MCNAPI, MCAPI)::ItemStackBase const& _getVisualItemStack(
+        ::std::string const& collectionName,
+        int                  collectionIndex
+    ) const;
 
-    MCAPI void _handleAddAllToCursor(::std::string const& collectionName, int collectionIndex);
+    LL_PLATVAL_SC(MCNAPI, MCAPI) void _handleAddAllToCursor(::std::string const& collectionName, int collectionIndex);
 
-    MCAPI void _handleAutoPlace(int amount, ::std::string const& collectionName, int index);
+    LL_PLATVAL_SC(MCNAPI, MCAPI) void _handleAutoPlace(int amount, ::std::string const& collectionName, int index);
 
-    MCAPI void
-    _handleDropItem(::std::string const& collectionName, int collectionIndex, ::ItemTransferAmount transferAmount);
+    LL_PLATVAL_SC(MCNAPI, MCAPI)
+    void _handleDropItem(::std::string const& collectionName, int collectionIndex, ::ItemTransferAmount transferAmount);
 
-    MCAPI void _handleDropSelectedItem(::ItemTransferAmount transferAmount);
+    LL_PLATVAL_SC(MCNAPI, MCAPI) void _handleDropSelectedItem(::ItemTransferAmount transferAmount);
 
-    MCAPI void _handleSplit(::std::string const& collectionName, int collectionIndex);
+    LL_PLATVAL_SC(MCNAPI, MCAPI) void _handleSplit(::std::string const& collectionName, int collectionIndex);
 
-    MCAPI void _handleTakeAll(::std::string const& collectionName, int index);
+    LL_PLATVAL_SC(MCNAPI, MCAPI) void _handleTakeAll(::std::string const& collectionName, int index);
 
-    MCAPI void _handleTakeAmount(int amount, ::std::string const& collectionName, int index);
+    LL_PLATVAL_SC(MCNAPI, MCAPI) void _handleTakeAmount(int amount, ::std::string const& collectionName, int index);
 
-    MCNAPI void _handleUnselectSlot();
+    LL_PLATVAL_SC(MCNAPI, MCAPI) void _handleUnselectSlot();
+
+#if defined(LL_PLAT_A)
+    MCNAPI bool _hasItems(::std::string const& collectionName, int collectionIndex) const;
+
+    MCNAPI bool _hasSelectedSlot() const;
+
+    MCNAPI bool _isCursorSelectedActive() const;
+
+    MCNAPI bool _isExpandoItem(::std::string const& collectionName, int collectionIndex) const;
+
+    MCNAPI bool _isIdle() const;
+#endif
 
     MCNAPI bool _isInValidCraftingResultContainer(::std::string_view collectionName, int collectionIndex) const;
 
+#if defined(LL_PLAT_A)
+    MCNAPI bool _isOutputSlot(::std::string const& collectionName) const;
+
+    MCNAPI bool _isSelectedSlot(::std::string const& collectionName, int collectionIndex) const;
+
+    MCNAPI bool _isStorageItemEmpty(::ItemStackBase const& storageItem) const;
+#endif
+
+#if defined(LL_PLAT_C)
     MCNAPI void _loadLastSelectedSlot();
+#endif
 
     MCNAPI bool _moveItemFromSlotIntoStorageItem(
         ::std::string const& collectionName,
@@ -260,6 +324,14 @@ public:
         int                  collectionIndex
     );
 
+#if defined(LL_PLAT_A)
+    MCNAPI bool _moveSelectedItemFromStorageItemToStorageItem(
+        ::ItemStack const& fromStorageItem,
+        int                selectedItemIdx,
+        ::ItemStack const& toStorageItem
+    );
+#endif
+
     MCNAPI bool _moveTopItemFromStorageItem(
         ::ItemStack const&   fromStorageItem,
         ::std::string const& collectionName,
@@ -268,74 +340,123 @@ public:
 
     MCNAPI void _playSound(::SharedTypes::Legacy::LevelSoundEvent type);
 
+#if defined(LL_PLAT_C)
     MCNAPI void _postSetSelectedSlot(
         ::SelectedSlotInfo const& selected,
         bool                      allowEmpty,
         bool                      unselect,
         ::ItemLockAction          actionOverride
     );
+#endif
+
+#if defined(LL_PLAT_A)
+    MCNAPI void _postSetSelectedSlot(
+        ::SelectedSlotInfo const& selected,
+        bool                      allowEmpty,
+        bool                      unselect,
+        ::ItemLockAction const    actionOverride
+    );
+#endif
 
     MCNAPI void _registerEventHandlersForStateMachine(uint buttonId);
 
+#if defined(LL_PLAT_A)
+    MCNAPI void _registerSingleTouchOutputSlot(::ContainerEnumName outputContainer);
+
+    MCNAPI void _registerStateMachine();
+
+    MCNAPI void _registerTouchHoldEventHandlersForStateMachine(uint buttonId);
+
+    MCNAPI void _saveCurrentContainerState();
+#endif
+
+#if defined(LL_PLAT_C)
     MCNAPI void _saveLastSelectedSlot();
+#endif
 
     MCNAPI void _showSelectedItemDetailsPopup(::ItemStackBase const& item);
 
-    MCNAPI void _stopSplitting();
+    LL_PLATVAL_SC(MCNAPI, MCAPI) void _stopSplitting();
 
-    MCAPI ::std::vector<::AutoPlaceItem> const* tryGetAutoPlaceOrder(::std::string const& collectionName) const;
+#if defined(LL_PLAT_A)
+    MCNAPI bool _usingGamepadScheme() const;
+
+    MCNAPI bool _usingTouchScheme() const;
+#endif
+
+    LL_PLATVAL_SC(MCNAPI, MCAPI)::std::vector<::AutoPlaceItem> const* tryGetAutoPlaceOrder(
+        ::std::string const& collectionName
+    ) const;
+    // NOLINTEND
+
+public:
+    // prevent constructor by default
+    // NOLINTBEGIN
+    ContainerScreenController();
     // NOLINTEND
 
 public:
     // static functions
     // NOLINTBEGIN
     MCNAPI static bool _isInRecipeContainer(::std::string const& collectionName);
+
+#if defined(LL_PLAT_A)
+    MCNAPI static ::InteractionModel interactionModelFromUIProfile(::UIProfile uiProfile);
+#endif
     // NOLINTEND
 
 public:
     // static variables
     // NOLINTBEGIN
-    MCAPI static ::SlotData const& mCursorSlotData();
+    LL_PLATVAL_SC(MCNAPI, MCAPI) static ::SlotData const& mCursorSlotData();
     // NOLINTEND
 
 public:
     // constructor thunks
     // NOLINTBEGIN
-    MCNAPI void* $ctor(::std::shared_ptr<::ClientInstanceScreenModel> model, ::InteractionModel interactionModel);
+    MCNAPI void*
+    $constructor(::std::shared_ptr<::ClientInstanceScreenModel> model, ::InteractionModel interactionModel);
     // NOLINTEND
 
 public:
     // destructor thunk
     // NOLINTBEGIN
-    MCAPI void $dtor();
+    LL_PLATVAL_SC(MCNAPI, MCAPI) void $destructor();
     // NOLINTEND
 
 public:
     // virtual function thunks
     // NOLINTBEGIN
-    MCAPI ::ui::DirtyFlag $tick();
+    LL_PLATVAL_SC(MCNAPI, MCAPI)::ui::DirtyFlag $tick();
 
-    MCAPI void $onOpen();
+    LL_PLATVAL_SC(MCNAPI, MCAPI) void $onOpen();
 
     MCNAPI ::ui::DirtyFlag $handleGameEventNotification(::ui::GameEventNotification notification);
 
-    MCAPI void $onLeave();
+    LL_PLATVAL_SC(MCNAPI, MCAPI) void $onLeave();
 
     MCNAPI void $setAssociatedBlockPos(::BlockPos const& pos);
 
+#if defined(LL_PLAT_C)
+    MCNAPI void $setAssociatedEntityUniqueID(::ActorUniqueID uniqueID);
+#endif
+
+#if defined(LL_PLAT_A)
     MCNAPI void $setAssociatedEntityUniqueID(::ActorUniqueID const uniqueID);
+#endif
 
-    MCAPI void $addStaticScreenVars(::Json::Value& globalVars);
+    LL_PLATVAL_SC(MCNAPI, MCAPI) void $addStaticScreenVars(::Json::Value& globalVars);
 
-    MCNAPI bool $_isStillValid() const;
+    LL_PLATVAL_SC(MCNAPI, MCAPI) bool $_isStillValid() const;
 
-    MCAPI void $_handleTakeHalf(::std::string const& collectionName, int index);
+    LL_PLATVAL_SC(MCNAPI, MCAPI) void $_handleTakeHalf(::std::string const& collectionName, int index);
 
-    MCNAPI void $_handlePlaceAll(::std::string const& collectionName, int index);
+    LL_PLATVAL_SC(MCNAPI, MCAPI) void $_handlePlaceAll(::std::string const& collectionName, int index);
 
-    MCAPI void $_handlePlaceOne(::std::string const& collectionName, int index);
+    LL_PLATVAL_SC(MCNAPI, MCAPI) void $_handlePlaceOne(::std::string const& collectionName, int index);
 
-    MCAPI int $_handleTakePlace(::std::string const& collectionName, int collectionIndex, bool allItems);
+    LL_PLATVAL_SC(MCNAPI, MCAPI)
+    int $_handleTakePlace(::std::string const& collectionName, int collectionIndex, bool allItems);
 
     MCNAPI void $_handleSelectSlot(::std::string const& collectionName, int collectionIndex);
 
@@ -349,19 +470,26 @@ public:
 
     MCNAPI ::std::string $_getButtonYDescription();
 
-    MCAPI ::ui::ViewRequest $_onContainerSlotHovered(::std::string const& collectionName, int index);
+    LL_PLATVAL_SC(MCNAPI, MCAPI)::ui::ViewRequest $_onContainerSlotHovered(
+        ::std::string const& collectionName,
+        int                  index
+    );
 
-    MCAPI ::ui::ViewRequest $_onContainerSlotUnhovered(::std::string const& collectionName, int index);
+    LL_PLATVAL_SC(MCNAPI, MCAPI)::ui::ViewRequest $_onContainerSlotUnhovered(
+        ::std::string const& collectionName,
+        int                  index
+    );
 
     MCNAPI ::ui::ViewRequest $_onContainerSlotSelected(::std::string const& collectionName, int index);
 
     MCNAPI ::ui::ViewRequest $_onContainerSlotPressed(::std::string const& collectionName, int index);
 
-    MCNAPI ::ui::ViewRequest $_onHotbarSlotHotkeyUsed(::SlotData const& dstSlot);
+    LL_PLATVAL_SC(MCNAPI, MCAPI)::ui::ViewRequest $_onHotbarSlotHotkeyUsed(::SlotData const& dstSlot);
 
     MCNAPI bool $_onTouchScrollStartedWithSelectedSlot();
 
-    MCNAPI bool $_shouldSwap(
+    LL_PLATVAL_SC(MCNAPI, MCAPI)
+    bool $_shouldSwap(
         ::std::string const& collectionName,
         int                  collectionIndex,
         ::std::string const& otherCollectionName,
@@ -372,7 +500,7 @@ public:
 
     MCNAPI ::std::string $_getCollectionName(::UIPropertyBag* bag) const;
 
-    MCNAPI bool $_canSplit(::std::string const& collectionName) const;
+    LL_PLATVAL_SC(MCNAPI, MCAPI) bool $_canSplit(::std::string const& collectionName) const;
 
     MCNAPI void $_sendFlyingItem(
         ::ItemStackBase const& item,
@@ -385,10 +513,18 @@ public:
 
     MCNAPI bool $_isContainerScreen() const;
 
-    MCAPI ::ItemStackBase const&
-    $_getVisualItemStackImpl(::std::string const& collectionName, int collectionIndex) const;
+    LL_PLATVAL_SC(MCNAPI, MCAPI)::ItemStackBase const& $_getVisualItemStackImpl(
+        ::std::string const& collectionName,
+        int                  collectionIndex
+    ) const;
 
+#if defined(LL_PLAT_C)
+    MCNAPI void $_createItemLockNotification(::ItemLockAction action);
+#endif
+
+#if defined(LL_PLAT_A)
     MCNAPI void $_createItemLockNotification(::ItemLockAction const action);
+#endif
 
     MCNAPI ::ProgressiveTakeBarLocation
     $_getProgressiveBarDirection(::std::string const& collectionName, int collectionIndex) const;
@@ -398,5 +534,15 @@ public:
     MCNAPI bool $_getGestureControlEnabled() const;
 
     MCNAPI void $_onInputModeChanged();
+    // NOLINTEND
+
+public:
+    // vftables
+    // NOLINTBEGIN
+#if defined(LL_PLAT_A)
+    MCNAPI static void** $vftable();
+
+    MCNAPI static void** $vftableForEnableNonOwnerReferences();
+#endif
     // NOLINTEND
 };

@@ -13,14 +13,9 @@ class LinkCapacityEstimator {
 public:
     // member variables
     // NOLINTBEGIN
-    ::ll::UntypedStorage<8, 16> mUnk19f5fa;
-    ::ll::UntypedStorage<8, 8>  mUnkb33dcf;
+    ::ll::UntypedStorage<8, 16> mUnk22db69;
+    ::ll::UntypedStorage<8, 8>  mUnkda16e2;
     // NOLINTEND
-
-public:
-    // prevent constructor by default
-    LinkCapacityEstimator& operator=(LinkCapacityEstimator const&);
-    LinkCapacityEstimator(LinkCapacityEstimator const&);
 
 public:
     // member functions
@@ -31,11 +26,19 @@ public:
 
     MCNAPI void OnOveruseDetected(::webrtc::DataRate acknowledged_rate);
 
+#if defined(LL_PLAT_A)
+    MCNAPI void OnProbeRate(::webrtc::DataRate probe_rate);
+#endif
+
     MCNAPI void Reset();
 
     MCNAPI void Update(::webrtc::DataRate capacity_sample, double alpha);
 
     MCNAPI ::webrtc::DataRate UpperBound() const;
+
+#if defined(LL_PLAT_A)
+    MCNAPI double deviation_estimate_kbps() const;
+#endif
 
     MCNAPI ::webrtc::DataRate estimate() const;
 
@@ -43,9 +46,15 @@ public:
     // NOLINTEND
 
 public:
+    // prevent constructor by default
+    // NOLINTBEGIN
+    LinkCapacityEstimator& operator=(LinkCapacityEstimator const&);
+    // NOLINTEND
+
+public:
     // constructor thunks
     // NOLINTBEGIN
-    MCNAPI void* $ctor();
+    MCNAPI void* $constructor();
     // NOLINTEND
 };
 

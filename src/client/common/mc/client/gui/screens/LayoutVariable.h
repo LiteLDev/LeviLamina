@@ -27,8 +27,8 @@ public:
     public:
         // member variables
         // NOLINTBEGIN
-        ::ll::TypedStorage<4, 4, float>         mValue;
-        ::ll::TypedStorage<8, 24, ::LayoutRule> mRule;
+        float        mValue;
+        ::LayoutRule mRule;
         // NOLINTEND
     };
 
@@ -36,32 +36,52 @@ public:
     public:
         // member variables
         // NOLINTBEGIN
-        ::ll::TypedStorage<8, 32, ::LayoutVariable::RuleValue> mMinValue;
-        ::ll::TypedStorage<8, 32, ::LayoutVariable::RuleValue> mMaxValue;
+        ::LayoutVariable::RuleValue mMinValue;
+        ::LayoutVariable::RuleValue mMaxValue;
+        // NOLINTEND
+
+    public:
+        // member functions
+        // NOLINTBEGIN
+#if defined(LL_PLAT_A)
+        MCNAPI ~MinMaxRuleValue();
+#endif
+        // NOLINTEND
+
+    public:
+        // destructor thunk
+        // NOLINTBEGIN
+#if defined(LL_PLAT_A)
+        MCNAPI void $destructor();
+#endif
         // NOLINTEND
     };
 
 public:
     // member variables
     // NOLINTBEGIN
-    ::ll::TypedStorage<8, 8, ::UIControl&>                                         mControl;
-    ::ll::TypedStorage<8, 24, ::std::vector<::VariableRef>>                        mDependsOnMe;
-    ::ll::TypedStorage<8, 32, ::LayoutVariable::RuleValue>                         mRuleValue;
-    ::ll::TypedStorage<8, 8, ::std::unique_ptr<::LayoutVariable::MinMaxRuleValue>> mMinMaxValue;
-    ::ll::TypedStorage<1, 1, ::LayoutVariableType>                                 mType;
-    bool                                                                           mIsSatisfied : 1;
-    bool                                                                           mIsOverriden : 1;
+    ::UIControl&                                         mControl;
+    ::std::vector<::VariableRef>                         mDependsOnMe;
+    ::LayoutVariable::RuleValue                          mRuleValue;
+    ::std::unique_ptr<::LayoutVariable::MinMaxRuleValue> mMinMaxValue;
+    ::LayoutVariableType                                 mType;
+    bool                                                 mIsSatisfied : 1;
+    bool                                                 mIsOverriden : 1;
     // NOLINTEND
-
-public:
-    // prevent constructor by default
-    LayoutVariable& operator=(LayoutVariable const&);
-    LayoutVariable(LayoutVariable const&);
-    LayoutVariable();
 
 public:
     // member functions
     // NOLINTBEGIN
+#if defined(LL_PLAT_A)
+    MCNAPI LayoutVariable(::UIControl& control, ::LayoutVariableType type);
+#endif
+
+    MCNAPI ~LayoutVariable();
+
+#if defined(LL_PLAT_A)
+    MCNAPI void _clearSatisfied();
+#endif
+
     MCNAPI float _getMaxSiblingValue() const;
 
     MCNAPI void _initialize(bool checkForDuplicates);
@@ -71,9 +91,23 @@ public:
     MCNAPI void
     _invalidateDependencies(::std::function<void(::VariableRef const&)> invalidCallback, bool forceInvalidation);
 
+#if defined(LL_PLAT_A)
+    MCNAPI void _removeDependsOnMeEntries();
+
+    MCNAPI void clearOverrideValue();
+
+    MCNAPI void initialize();
+#endif
+
     MCNAPI bool isSatisfiable() const;
 
+#if defined(LL_PLAT_C)
     MCNAPI void overrideRenderableLayoutRule(::UIControl& control, ::LayoutVariableType type);
+#endif
+
+#if defined(LL_PLAT_A)
+    MCNAPI void overrideRenderableLayoutRule(::UIControl& control, ::LayoutVariableType const type);
+#endif
 
     MCNAPI void removeDeadDependencies();
 
@@ -83,16 +117,44 @@ public:
 
     MCNAPI void setOverrideValue(float inValue);
 
+#if defined(LL_PLAT_C)
+    MCNAPI void setRelativeLayoutRule(::UIControl& control, ::UIControl& relativeTo, ::LayoutVariableType type);
+#endif
+
+#if defined(LL_PLAT_A)
     MCNAPI void setRelativeLayoutRule(::UIControl& control, ::UIControl& relativeTo, ::LayoutVariableType const type);
+#endif
 
     MCNAPI ::std::string toString(::LayoutVariableStringType type) const;
+    // NOLINTEND
 
-    MCNAPI ~LayoutVariable();
+public:
+    // special member functions without symbols
+    // NOLINTBEGIN
+#if defined(LL_PLAT_C)
+    LayoutVariable(::UIControl& control, ::LayoutVariableType type);
+#endif
+    // NOLINTEND
+
+public:
+    // prevent constructor by default
+    // NOLINTBEGIN
+    LayoutVariable& operator=(LayoutVariable const&);
+    LayoutVariable();
+    LayoutVariable(LayoutVariable const&);
+    // NOLINTEND
+
+public:
+    // constructor thunks
+    // NOLINTBEGIN
+#if defined(LL_PLAT_A)
+    MCNAPI void* $constructor(::UIControl& control, ::LayoutVariableType type);
+#endif
     // NOLINTEND
 
 public:
     // destructor thunk
     // NOLINTBEGIN
-    MCNAPI void $dtor();
+    MCNAPI void $destructor();
     // NOLINTEND
 };

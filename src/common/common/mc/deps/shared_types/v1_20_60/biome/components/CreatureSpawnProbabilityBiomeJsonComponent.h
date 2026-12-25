@@ -16,7 +16,13 @@ struct CreatureSpawnProbabilityBiomeJsonComponent : public ::SharedTypes::v1_20_
 public:
     // member variables
     // NOLINTBEGIN
-    ::ll::TypedStorage<4, 8, ::std::optional<float>> mProbability;
+    ::std::optional<float> mProbability;
+    // NOLINTEND
+
+public:
+    // virtual functions
+    // NOLINTBEGIN
+    virtual ~CreatureSpawnProbabilityBiomeJsonComponent() /*override*/ = default;
     // NOLINTEND
 
 public:

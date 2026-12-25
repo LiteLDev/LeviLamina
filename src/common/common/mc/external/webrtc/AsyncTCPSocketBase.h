@@ -3,15 +3,14 @@
 #include "mc/_HeaderOutputPredefine.h"
 
 // auto generated inclusion list
-#include "mc/external/webrtc/ArrayView.h"
 #include "mc/external/webrtc/AsyncPacketSocket.h"
 #include "mc/external/webrtc/Socket.h"
 
 // auto generated forward declare list
 // clang-format off
-namespace webrtc { class Socket; }
 namespace webrtc { class SocketAddress; }
 namespace webrtc { struct AsyncSocketPacketOptions; }
+namespace webrtc { template <typename T0, ::std::ptrdiff_t T1> class ArrayView; }
 // clang-format on
 
 namespace webrtc {
@@ -20,27 +19,21 @@ class AsyncTCPSocketBase : public ::webrtc::AsyncPacketSocket {
 public:
     // member variables
     // NOLINTBEGIN
-    ::ll::UntypedStorage<8, 8>  mUnk69de25;
-    ::ll::UntypedStorage<8, 24> mUnkc19074;
-    ::ll::UntypedStorage<8, 24> mUnk911e86;
+    ::ll::UntypedStorage<8, 8>  mUnk74a160;
+    ::ll::UntypedStorage<8, 24> mUnk57397a;
+    ::ll::UntypedStorage<8, 24> mUnkf007d9;
     ::ll::UntypedStorage<8, 8>  mUnk2436e6;
     ::ll::UntypedStorage<8, 8>  mUnk6c1390;
     // NOLINTEND
-
-public:
-    // prevent constructor by default
-    AsyncTCPSocketBase& operator=(AsyncTCPSocketBase const&);
-    AsyncTCPSocketBase(AsyncTCPSocketBase const&);
-    AsyncTCPSocketBase();
 
 public:
     // virtual functions
     // NOLINTBEGIN
     virtual ~AsyncTCPSocketBase() /*override*/;
 
-    virtual int Send(void const* pv, uint64 cb, ::webrtc::AsyncSocketPacketOptions const& options) = 0;
+    virtual int Send(void const*, uint64, ::webrtc::AsyncSocketPacketOptions const&) = 0;
 
-    virtual uint64 ProcessInput(::webrtc::ArrayView<uchar const> data) = 0;
+    virtual uint64 ProcessInput(::webrtc::ArrayView<uchar const>) = 0;
 
     virtual ::webrtc::SocketAddress GetLocalAddress() const /*override*/;
 
@@ -69,9 +62,9 @@ public:
 public:
     // member functions
     // NOLINTBEGIN
-    MCNAPI void AppendToOutBuffer(void const* pv, uint64 cb);
-
     MCNAPI AsyncTCPSocketBase(::webrtc::Socket* socket, uint64 max_packet_size);
+
+    MCNAPI void AppendToOutBuffer(void const* pv, uint64 cb);
 
     MCNAPI int FlushOutBuffer();
 
@@ -85,15 +78,41 @@ public:
     // NOLINTEND
 
 public:
+    // special member functions without symbols
+    // NOLINTBEGIN
+    AsyncTCPSocketBase(::webrtc::AsyncTCPSocketBase const&) = default;
+
+    ::webrtc::AsyncTCPSocketBase& operator=(::webrtc::AsyncTCPSocketBase const&) = default;
+    // NOLINTEND
+
+public:
+    // prevent constructor by default
+    // NOLINTBEGIN
+    AsyncTCPSocketBase();
+    // NOLINTEND
+
+public:
+    // static functions
+    // NOLINTBEGIN
+#if defined(LL_PLAT_A)
+    MCNAPI static ::webrtc::Socket* ConnectSocket(
+        ::webrtc::Socket*              socket,
+        ::webrtc::SocketAddress const& bind_address,
+        ::webrtc::SocketAddress const& remote_address
+    );
+#endif
+    // NOLINTEND
+
+public:
     // constructor thunks
     // NOLINTBEGIN
-    MCNAPI void* $ctor(::webrtc::Socket* socket, uint64 max_packet_size);
+    MCNAPI void* $constructor(::webrtc::Socket* socket, uint64 max_packet_size);
     // NOLINTEND
 
 public:
     // destructor thunk
     // NOLINTBEGIN
-    MCNAPI void $dtor();
+    MCNAPI void $destructor();
     // NOLINTEND
 
 public:
@@ -121,8 +140,6 @@ public:
     MCNAPI int $GetError() const;
 
     MCNAPI void $SetError(int error);
-
-
     // NOLINTEND
 
 public:

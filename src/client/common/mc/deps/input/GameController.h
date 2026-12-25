@@ -24,22 +24,22 @@ public:
     public:
         // member variables
         // NOLINTBEGIN
-        ::ll::TypedStorage<8, 8, void const*>                                                    mToken;
-        ::ll::TypedStorage<8, 31216, ::brstd::simple_circular_queue<::GameControllerEvent, 600>> mEvents;
+        void const*                    mToken;
+        ::ll::UntypedStorage<8, 31216> mEvents;
         // NOLINTEND
     };
 
 public:
     // member variables
     // NOLINTBEGIN
-    ::ll::TypedStorage<8, 24, ::std::vector<::GameController::EventQueue>> mEventQueues;
-    ::ll::TypedStorage<1, 1, bool>                                         mIsConnected;
-    ::ll::TypedStorage<4, 4, int>                                          mControllerId;
-    ::ll::TypedStorage<1, 1, bool>                                         mIsAdequateController;
-    ::ll::TypedStorage<1, 2, ::std::optional<::SubClientId>>               mPairedClientId;
-    ::ll::TypedStorage<1, 1, bool>                                         mFoundXboxController;
-    ::ll::TypedStorage<1, 1, bool>                                         mFoundPlaystationController;
-    ::ll::TypedStorage<1, 1, bool>                                         mFoundDualsenseController;
+    ::std::vector<::GameController::EventQueue> mEventQueues;
+    bool                                        mIsConnected;
+    int                                         mControllerId;
+    bool                                        mIsAdequateController;
+    ::std::optional<::SubClientId>              mPairedClientId;
+    bool                                        mFoundXboxController;
+    bool                                        mFoundPlaystationController;
+    bool                                        mFoundDualsenseController;
     // NOLINTEND
 
 public:
@@ -62,6 +62,36 @@ public:
     virtual bool isControllerPairedToClient() const /*override*/;
 
     virtual ::std::optional<::SubClientId> getPairedClientId() const /*override*/;
+
+    virtual ~GameController() /*override*/ = default;
+    // NOLINTEND
+
+public:
+    // member functions
+    // NOLINTBEGIN
+#if defined(LL_PLAT_A)
+    MCNAPI void _registerConsumer(void const* token);
+#endif
+    // NOLINTEND
+
+public:
+    // special member functions without symbols
+    // NOLINTBEGIN
+    explicit GameController(int);
+    // NOLINTEND
+
+public:
+    // prevent constructor by default
+    // NOLINTBEGIN
+    GameController();
+    // NOLINTEND
+
+public:
+    // destructor thunk
+    // NOLINTBEGIN
+#if defined(LL_PLAT_A)
+    MCNAPI void $destructor();
+#endif
     // NOLINTEND
 
 public:
@@ -84,5 +114,13 @@ public:
     MCNAPI bool $isControllerPairedToClient() const;
 
     MCNAPI ::std::optional<::SubClientId> $getPairedClientId() const;
+    // NOLINTEND
+
+public:
+    // vftables
+    // NOLINTBEGIN
+#if defined(LL_PLAT_A)
+    MCNAPI static void** $vftable();
+#endif
     // NOLINTEND
 };

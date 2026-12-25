@@ -14,9 +14,21 @@ struct PressurePlatePopEvent {
 public:
     // member variables
     // NOLINTBEGIN
-    ::ll::TypedStorage<8, 16, ::std::shared_ptr<::BlockSourceHandle> const> mBlockSourceHandle;
-    ::ll::TypedStorage<4, 12, ::BlockPos const>                             mPressurePlateBlockPos;
-    ::ll::TypedStorage<4, 4, int const>                                     mPreviousRedstonePower;
-    ::ll::TypedStorage<4, 4, int const>                                     mRedstonePower;
+    ::std::shared_ptr<::BlockSourceHandle> const mBlockSourceHandle;
+    ::BlockPos const                             mPressurePlateBlockPos;
+    int const                                    mPreviousRedstonePower;
+    int const                                    mRedstonePower;
+    // NOLINTEND
+
+public:
+    // member functions
+    // NOLINTBEGIN
+    MCNAPI ~PressurePlatePopEvent();
+    // NOLINTEND
+
+public:
+    // destructor thunk
+    // NOLINTBEGIN
+    MCNAPI void $destructor();
     // NOLINTEND
 };

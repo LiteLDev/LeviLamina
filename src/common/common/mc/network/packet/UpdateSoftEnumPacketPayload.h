@@ -9,8 +9,40 @@ struct UpdateSoftEnumPacketPayload {
 public:
     // member variables
     // NOLINTBEGIN
-    ::ll::TypedStorage<1, 1, ::SoftEnumUpdateType>          mType;
-    ::ll::TypedStorage<8, 32, ::std::string>                mEnumName;
-    ::ll::TypedStorage<8, 24, ::std::vector<::std::string>> mValues;
+    ::SoftEnumUpdateType         mType;
+    ::std::string                mEnumName;
+    ::std::vector<::std::string> mValues;
+    // NOLINTEND
+
+public:
+    // member functions
+    // NOLINTBEGIN
+#if !defined(LL_PLAT_A)
+    MCNAPI UpdateSoftEnumPacketPayload(::UpdateSoftEnumPacketPayload const&);
+#endif
+
+    MCNAPI ~UpdateSoftEnumPacketPayload();
+    // NOLINTEND
+
+public:
+    // prevent constructor by default
+    // NOLINTBEGIN
+#if !defined(LL_PLAT_A)
+    UpdateSoftEnumPacketPayload& operator=(UpdateSoftEnumPacketPayload const&);
+#endif
+    // NOLINTEND
+
+public:
+    // constructor thunks
+    // NOLINTBEGIN
+#if !defined(LL_PLAT_A)
+    MCNAPI void* $constructor(::UpdateSoftEnumPacketPayload const&);
+#endif
+    // NOLINTEND
+
+public:
+    // destructor thunk
+    // NOLINTBEGIN
+    MCNAPI void $destructor();
     // NOLINTEND
 };

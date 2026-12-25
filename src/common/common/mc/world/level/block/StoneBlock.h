@@ -30,6 +30,38 @@ public:
         /*override*/;
 
     virtual ::Block const* tryGetInfested(::Block const& block) const /*override*/;
+
+    virtual ~StoneBlock() /*override*/ = default;
+    // NOLINTEND
+
+public:
+    // member functions
+    // NOLINTBEGIN
+#if defined(LL_PLAT_A)
+    MCNAPI StoneBlock(::std::string const& nameId, int id);
+#endif
+    // NOLINTEND
+
+public:
+    // special member functions without symbols
+    // NOLINTBEGIN
+#if !defined(LL_PLAT_A)
+    StoneBlock(::std::string const& nameId, int id);
+#endif
+    // NOLINTEND
+
+public:
+    // prevent constructor by default
+    // NOLINTBEGIN
+    StoneBlock();
+    // NOLINTEND
+
+public:
+    // constructor thunks
+    // NOLINTBEGIN
+#if defined(LL_PLAT_A)
+    MCNAPI void* $constructor(::std::string const& nameId, int id);
+#endif
     // NOLINTEND
 
 public:
@@ -44,8 +76,6 @@ public:
     MCNAPI ::mce::Color $getMapColor(::BlockSource& region, ::BlockPos const& pos, ::Block const& block) const;
 
     MCNAPI ::Block const* $tryGetInfested(::Block const& block) const;
-
-
     // NOLINTEND
 
 public:

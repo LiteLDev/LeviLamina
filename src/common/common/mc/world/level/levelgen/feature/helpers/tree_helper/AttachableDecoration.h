@@ -36,8 +36,8 @@ public:
     public:
         // member variables
         // NOLINTBEGIN
-        ::ll::TypedStorage<8, 176, ::BlockDescriptor> blockDescriptor;
-        ::ll::TypedStorage<4, 8, ::IntRange>          count;
+        ::BlockDescriptor blockDescriptor;
+        ::IntRange        count;
         // NOLINTEND
     };
 
@@ -45,29 +45,41 @@ public:
     public:
         // member variables
         // NOLINTBEGIN
-        ::ll::TypedStorage<1, 1, bool> mWest;
-        ::ll::TypedStorage<1, 1, bool> mEast;
-        ::ll::TypedStorage<1, 1, bool> mNorth;
-        ::ll::TypedStorage<1, 1, bool> mSouth;
-        ::ll::TypedStorage<1, 1, bool> mUp;
-        ::ll::TypedStorage<1, 1, bool> mDown;
+        bool mWest;
+        bool mEast;
+        bool mNorth;
+        bool mSouth;
+        bool mUp;
+        bool mDown;
         // NOLINTEND
     };
 
 public:
     // member variables
     // NOLINTBEGIN
-    ::ll::TypedStorage<4, 4, ::TreeHelper::AttachableDecoration::GrowthDirection> mDirection;
-    ::ll::TypedStorage<4, 4, int>                                                 mNumSteps;
-    ::ll::TypedStorage<8, 176, ::BlockDescriptor>                                 mDecorationBlock;
-    ::ll::TypedStorage<4, 12, ::ChanceInformation>                                mDecorationChance;
-    ::ll::TypedStorage<8, 24, ::std::vector<::TreeHelper::AttachableDecoration::DecorationBlockDescriptor>>
-        mDecorationSequence;
+    ::TreeHelper::AttachableDecoration::GrowthDirection                          mDirection;
+    int                                                                          mNumSteps;
+    ::BlockDescriptor                                                            mDecorationBlock;
+    ::ChanceInformation                                                          mDecorationChance;
+    ::std::vector<::TreeHelper::AttachableDecoration::DecorationBlockDescriptor> mDecorationSequence;
     // NOLINTEND
 
 public:
     // member functions
     // NOLINTBEGIN
+    MCNAPI ~AttachableDecoration();
+
+#if !defined(LL_PLAT_A)
+    MCNAPI void _placeMultiDecoration(
+        ::IBlockWorldGenAPI& target,
+        ::Random&            random,
+        ::BlockPos const&    pos,
+        ::CommonDirection    dir,
+        ::BlockPos const&    origin
+    ) const;
+#endif
+
+#if defined(LL_PLAT_A)
     MCNAPI void _placeMultiDecoration(
         ::IBlockWorldGenAPI&    target,
         ::Random&               random,
@@ -75,6 +87,7 @@ public:
         ::CommonDirection const dir,
         ::BlockPos const&       origin
     ) const;
+#endif
 
     MCNAPI void placeDecoration(
         ::IBlockWorldGenAPI&                                     target,
@@ -82,14 +95,12 @@ public:
         ::Random&                                                random,
         ::TreeHelper::AttachableDecoration::DirectionMask const& mask
     ) const;
-
-    MCNAPI ~AttachableDecoration();
     // NOLINTEND
 
 public:
     // destructor thunk
     // NOLINTBEGIN
-    MCNAPI void $dtor();
+    MCNAPI void $destructor();
     // NOLINTEND
 };
 

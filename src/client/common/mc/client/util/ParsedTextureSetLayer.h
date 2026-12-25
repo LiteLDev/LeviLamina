@@ -6,39 +6,61 @@ struct ParsedTextureSetLayer {
 public:
     // member variables
     // NOLINTBEGIN
-    ::ll::UntypedStorage<8, 56> mUnkb42cfe;
-    ::ll::UntypedStorage<8, 56> mUnk19041c;
-    ::ll::UntypedStorage<4, 16> mUnkf47021;
-    ::ll::UntypedStorage<1, 1>  mUnk5dc33f;
-    ::ll::UntypedStorage<4, 4>  mUnk469263;
-    ::ll::UntypedStorage<4, 16> mUnk226562;
-    ::ll::UntypedStorage<4, 16> mUnkeedc2e;
-    ::ll::UntypedStorage<4, 64> mUnk750fc9;
-    ::ll::UntypedStorage<4, 64> mUnkca47a8;
-    ::ll::UntypedStorage<4, 4>  mUnk1ca79d;
-    ::ll::UntypedStorage<1, 1>  mUnke9c873;
-    ::ll::UntypedStorage<1, 1>  mUnkb4e110;
-    ::ll::UntypedStorage<1, 1>  mUnk9939eb;
+    ::ll::UntypedStorage<8, LL_PLATVAL_SC(48, 56)> mUnkc56c55;
+    ::ll::UntypedStorage<8, LL_PLATVAL_SC(48, 56)> mUnke86e44;
+    ::ll::UntypedStorage<4, 16>                    mUnka7fa98;
+    ::ll::UntypedStorage<1, 1>                     mUnk3cbe1c;
+    ::ll::UntypedStorage<4, 4>                     mUnk1e8810;
+    ::ll::UntypedStorage<4, 16>                    mUnk22cb09;
+    ::ll::UntypedStorage<4, 16>                    mUnkd55934;
+    ::ll::UntypedStorage<4, 64>                    mUnk50e2d3;
+    ::ll::UntypedStorage<4, 64>                    mUnkb77229;
+    ::ll::UntypedStorage<4, 4>                     mUnk58c6c9;
+    ::ll::UntypedStorage<1, 1>                     mUnke9c873;
+    ::ll::UntypedStorage<1, 1>                     mUnkb4e110;
+    ::ll::UntypedStorage<1, 1>                     mUnkf48799;
     // NOLINTEND
-
-public:
-    // prevent constructor by default
-    ParsedTextureSetLayer& operator=(ParsedTextureSetLayer const&);
-    ParsedTextureSetLayer();
 
 public:
     // member functions
     // NOLINTBEGIN
+#if defined(LL_PLAT_C)
     MCNAPI ParsedTextureSetLayer(::ParsedTextureSetLayer const&);
 
     MCNAPI ParsedTextureSetLayer(::ParsedTextureSetLayer&&);
+#endif
+
+    MCNAPI ~ParsedTextureSetLayer();
+    // NOLINTEND
+
+public:
+    // prevent constructor by default
+    // NOLINTBEGIN
+#if defined(LL_PLAT_C)
+    ParsedTextureSetLayer& operator=(ParsedTextureSetLayer const&);
+    ParsedTextureSetLayer();
+#endif
+
+#if defined(LL_PLAT_A)
+    ParsedTextureSetLayer& operator=(ParsedTextureSetLayer const&);
+    ParsedTextureSetLayer();
+    ParsedTextureSetLayer(ParsedTextureSetLayer const&);
+#endif
     // NOLINTEND
 
 public:
     // constructor thunks
     // NOLINTBEGIN
-    MCNAPI void* $ctor(::ParsedTextureSetLayer const&);
+#if defined(LL_PLAT_C)
+    MCNAPI void* $constructor(::ParsedTextureSetLayer const&);
 
-    MCNAPI void* $ctor(::ParsedTextureSetLayer&&);
+    MCNAPI void* $constructor(::ParsedTextureSetLayer&&);
+#endif
+    // NOLINTEND
+
+public:
+    // destructor thunk
+    // NOLINTBEGIN
+    MCNAPI void $destructor();
     // NOLINTEND
 };

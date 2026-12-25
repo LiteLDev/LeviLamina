@@ -17,7 +17,7 @@ class SHLibrary : public ::StrongholdPiece {
 public:
     // member variables
     // NOLINTBEGIN
-    ::ll::TypedStorage<1, 1, bool> isTall;
+    bool isTall;
     // NOLINTEND
 
 public:
@@ -26,6 +26,16 @@ public:
     virtual ::StructurePieceType getType() const /*override*/;
 
     virtual bool postProcess(::BlockSource& region, ::Random& random, ::BoundingBox const& chunkBB) /*override*/;
+
+    virtual ~SHLibrary() /*override*/ = default;
+    // NOLINTEND
+
+public:
+    // special member functions without symbols
+    // NOLINTBEGIN
+    SHLibrary() = default;
+
+    SHLibrary(int, ::Random&, ::BoundingBox const&, int);
     // NOLINTEND
 
 public:
@@ -34,7 +44,13 @@ public:
     MCNAPI ::StructurePieceType $getType() const;
 
     MCNAPI bool $postProcess(::BlockSource& region, ::Random& random, ::BoundingBox const& chunkBB);
+    // NOLINTEND
 
-
+public:
+    // vftables
+    // NOLINTBEGIN
+#if defined(LL_PLAT_A)
+    MCNAPI static void** $vftable();
+#endif
     // NOLINTEND
 };

@@ -4,7 +4,6 @@
 
 // auto generated inclusion list
 #include "mc/certificates/identity/edu/CredentialsObserver.h"
-#include "mc/certificates/identity/edu/GenericCredentialsEvent.h"
 #include "mc/client/events/OnlineSafetyDialogVisibility.h"
 #include "mc/client/game/DeferredTaskCategory.h"
 #include "mc/client/game/IMinecraftGame.h"
@@ -23,10 +22,7 @@
 #include "mc/common/App.h"
 #include "mc/common/SubClientId.h"
 #include "mc/deps/application/LowMemorySeverity.h"
-#include "mc/deps/core/file/PathBuffer.h"
 #include "mc/deps/core/platform/OperationMode.h"
-#include "mc/deps/core/threading/Async.h"
-#include "mc/deps/core/threading/DeferredTasksManager.h"
 #include "mc/deps/core/utility/NonOwnerPointer.h"
 #include "mc/deps/input/InputMode.h"
 #include "mc/deps/input/PointerType.h"
@@ -87,7 +83,6 @@ class IGameModuleApp;
 class IGameModuleShared;
 class ILevelListCache;
 class ILocalHydratingLayoutServiceCache;
-class IMinecraftEventing;
 class IOfferRepository;
 class IResourcePackRepository;
 class ISceneStack;
@@ -96,7 +91,9 @@ class IThirdPartyServerRepository;
 class IUIDefRepository;
 class IUIRepository;
 class ItemRegistryRef;
+#if defined(LL_PLAT_A)
 class LatencyGraphDisplay;
+#endif
 class LayoutRefreshEventSource;
 class LayoutService;
 class LevelDbEnv;
@@ -134,7 +131,6 @@ class ResourcePackStack;
 class SceneFactory;
 class ScreenshotRecorder;
 class SeasonsRenderer;
-class SerialWorkList;
 class ServerInstance;
 class ServerInstanceEventCoordinator;
 class ServerNetworkHandler;
@@ -154,22 +150,13 @@ class UIMeasureStrategy;
 class Vec3;
 class WorldTemplateManager;
 class WorldTransferAgent;
-struct ActorUniqueID;
-struct ControllerIDtoClientMap;
-struct DimensionType;
-struct ExperienceJoinRequestInfo;
-struct ExternalWorldTransferActionFunc;
-struct GameConnectionInfoEx;
-struct LocalWorldTransferActionFunc;
-struct MinecraftGameArguments;
-struct PlayerJoinWorldContext;
-struct RealmTransferActionFunc;
-struct ScreenshotOptions;
 namespace Automation { class AutomationClient; }
 namespace Bedrock { class ActivationArguments; }
 namespace Bedrock::PubSub { class Subscription; }
+namespace Bedrock::Threading { template <typename T0> class Async; }
 namespace ClientBlockPipeline { class SchematicsRepository; }
 namespace Core { class FilePathManager; }
+namespace Core { template <typename T0> class PathBuffer; }
 namespace LocalServerLauncher { class IGameInterface; }
 namespace LocalServerLauncher { class IServerInstanceBuilder; }
 namespace LocalServerLauncher { struct GameDependencies; }
@@ -202,8 +189,21 @@ namespace dragon::framerenderer { struct DebugParameters; }
 namespace edu::auth { struct CredentialsAcquired; }
 namespace edu::auth { struct CredentialsRefreshSuccess; }
 namespace edu::auth { struct CredsLost; }
+namespace edu::auth { template <typename T0> struct GenericCredentialsEvent; }
 namespace mce { class TextureGroup; }
 namespace mce { class UUID; }
+struct ActorUniqueID;
+struct ControllerIDtoClientMap;
+struct DimensionType;
+struct ExperienceJoinRequestInfo;
+struct ExternalWorldTransferActionFunc;
+struct GameConnectionInfoEx;
+struct LocalWorldTransferActionFunc;
+struct MinecraftGameArguments;
+struct PlayerJoinWorldContext;
+struct RealmTransferActionFunc;
+struct ScreenshotOptions;
+template <typename T0> class DeferredTasksManager;
 // clang-format on
 
 class MinecraftGame : public ::IMinecraftGame,
@@ -220,18 +220,11 @@ public:
     // MinecraftGame inner types declare
     // clang-format off
     class ClientInterface;
-    struct InitContext;
     struct FrameGapImpl;
+    struct InitContext;
     // clang-format on
 
     // MinecraftGame inner types define
-    enum class SuspendState : int {
-        Suspending = 0,
-        Suspended  = 1,
-        Resuming   = 2,
-        Running    = 3,
-    };
-
     enum class DeviceLostState : int {
         Valid      = 0,
         Lost       = 1,
@@ -243,33 +236,57 @@ public:
         Lost  = 1,
     };
 
+    enum class SuspendState : int {
+        Suspending = 0,
+        Suspended  = 1,
+        Resuming   = 2,
+        Running    = 3,
+    };
+
     enum class WorkList : uint64 {
         AppInitialize = 0,
         AppResume     = 1,
         AppDeviceLost = 2,
-        Count         = 3,
+        COUNT         = 3,
     };
 
     class ClientInterface {
     public:
         // member variables
         // NOLINTBEGIN
-        ::ll::UntypedStorage<8, 8>  mUnk4882be;
-        ::ll::UntypedStorage<8, 8>  mUnk78052f;
-        ::ll::UntypedStorage<8, 16> mUnkf28199;
+        ::ll::UntypedStorage<8, 8>  mUnk5895a7;
+        ::ll::UntypedStorage<8, 8>  mUnk3efb3d;
+        ::ll::UntypedStorage<8, 16> mUnkdaeb75;
         // NOLINTEND
-
-    public:
-        // prevent constructor by default
-        ClientInterface& operator=(ClientInterface const&);
-        ClientInterface(ClientInterface const&);
-        ClientInterface();
 
     public:
         // member functions
         // NOLINTBEGIN
+#if defined(LL_PLAT_C)
         MCNAPI ::MinecraftGame::ClientInterface&
         operator=(::gsl::not_null<::std::shared_ptr<::ClientInstance>> clientInstance);
+#endif
+        // NOLINTEND
+
+    public:
+        // special member functions without symbols
+        // NOLINTBEGIN
+        explicit ClientInterface(::gsl::not_null<::std::shared_ptr<::ClientInstance>>);
+        // NOLINTEND
+
+    public:
+        // prevent constructor by default
+        // NOLINTBEGIN
+        ClientInterface& operator=(ClientInterface const&);
+        ClientInterface();
+        // NOLINTEND
+    };
+
+    struct FrameGapImpl {
+    public:
+        // member variables
+        // NOLINTBEGIN
+        ::ll::UntypedStorage<8, 8> mUnkcb21cd;
         // NOLINTEND
     };
 
@@ -277,393 +294,376 @@ public:
     public:
         // member variables
         // NOLINTBEGIN
-        ::ll::UntypedStorage<8, 40> mUnka8b3b6;
-        ::ll::UntypedStorage<8, 16> mUnkc9621b;
+        ::ll::UntypedStorage<8, 40> mUnke0821f;
+        ::ll::UntypedStorage<8, 16> mUnk623f3d;
         // NOLINTEND
 
     public:
         // prevent constructor by default
-        InitContext& operator=(InitContext const&);
-        InitContext(InitContext const&);
-        InitContext();
-    };
-
-    struct FrameGapImpl {
-    public:
-        // member variables
         // NOLINTBEGIN
-        ::ll::UntypedStorage<8, 8> mUnk2970b7;
+#if defined(LL_PLAT_C)
+        InitContext& operator=(InitContext const&);
+        InitContext();
+#endif
         // NOLINTEND
-
-    public:
-        // prevent constructor by default
-        FrameGapImpl& operator=(FrameGapImpl const&);
-        FrameGapImpl(FrameGapImpl const&);
-        FrameGapImpl();
     };
 
 public:
     // member variables
     // NOLINTBEGIN
-    ::ll::UntypedStorage<8, 16>   mUnk31cb40;
-    ::ll::UntypedStorage<8, 64>   mUnk26362f;
-    ::ll::UntypedStorage<8, 8>    mUnk5833c3;
-    ::ll::UntypedStorage<8, 8>    mUnk707e20;
-    ::ll::UntypedStorage<8, 8>    mUnk77bae9;
-    ::ll::UntypedStorage<8, 8>    mUnk39dbf1;
-    ::ll::UntypedStorage<8, 24>   mUnk6dea75;
-    ::ll::UntypedStorage<8, 8>    mUnkb9a1e2;
-    ::ll::UntypedStorage<8, 8>    mUnka617fc;
-    ::ll::UntypedStorage<8, 8>    mUnk847dc8;
-    ::ll::UntypedStorage<8, 8>    mUnk1a8ba7;
-    ::ll::UntypedStorage<8, 8>    mUnk8c1a51;
-    ::ll::UntypedStorage<8, 8>    mUnkdcd0a8;
-    ::ll::UntypedStorage<8, 8>    mUnk27a9f1;
-    ::ll::UntypedStorage<8, 8>    mUnk6449d7;
-    ::ll::UntypedStorage<8, 8>    mUnk18dd91;
-    ::ll::UntypedStorage<8, 8>    mUnke812cf;
-    ::ll::UntypedStorage<8, 8>    mUnk102e50;
-    ::ll::UntypedStorage<8, 8>    mUnkd0fa73;
-    ::ll::UntypedStorage<8, 8>    mUnk30cf6e;
-    ::ll::UntypedStorage<8, 8>    mUnkf2bb2d;
-    ::ll::UntypedStorage<1, 1>    mUnk73dd14;
-    ::ll::UntypedStorage<1, 1>    mUnk8622d0;
-    ::ll::UntypedStorage<8, 16>   mUnke052b6;
-    ::ll::UntypedStorage<8, 8>    mUnk79ddba;
-    ::ll::UntypedStorage<8, 8>    mUnkf926be;
-    ::ll::UntypedStorage<8, 8>    mUnk37afa1;
-    ::ll::UntypedStorage<8, 8>    mUnk68dc1e;
-    ::ll::UntypedStorage<8, 16>   mUnka2869f;
-    ::ll::UntypedStorage<8, 8>    mUnkde38fc;
-    ::ll::UntypedStorage<8, 8>    mUnk9a183a;
-    ::ll::UntypedStorage<8, 8>    mUnk46def3;
-    ::ll::UntypedStorage<8, 8>    mUnkc587de;
-    ::ll::UntypedStorage<8, 8>    mUnk4a17b1;
-    ::ll::UntypedStorage<8, 8>    mUnk812bde;
-    ::ll::UntypedStorage<8, 32>   mUnkb501e6;
-    ::ll::UntypedStorage<8, 8>    mUnk8f8079;
-    ::ll::UntypedStorage<8, 8>    mUnkcd6826;
-    ::ll::UntypedStorage<8, 16>   mUnk5849e3;
-    ::ll::UntypedStorage<8, 16>   mUnk336443;
-    ::ll::UntypedStorage<1, 1>    mUnkb6d61e;
-    ::ll::UntypedStorage<8, 16>   mUnkd61d74;
-    ::ll::UntypedStorage<4, 4>    mUnkda7647;
-    ::ll::UntypedStorage<4, 4>    mUnk730c95;
-    ::ll::UntypedStorage<1, 1>    mUnk391e21;
-    ::ll::UntypedStorage<4, 4>    mUnk859534;
-    ::ll::UntypedStorage<8, 8>    mUnk8b857f;
-    ::ll::UntypedStorage<8, 8>    mUnkeb3d6b;
-    ::ll::UntypedStorage<8, 16>   mUnk8598e2;
-    ::ll::UntypedStorage<8, 32>   mUnk29d8a4;
-    ::ll::UntypedStorage<8, 16>   mUnk8120e2;
-    ::ll::UntypedStorage<1, 1>    mUnkbf9e1f;
-    ::ll::UntypedStorage<1, 1>    mUnkf1c360;
-    ::ll::UntypedStorage<8, 8>    mUnkcc0494;
-    ::ll::UntypedStorage<8, 8>    mUnkc32677;
-    ::ll::UntypedStorage<8, 8>    mUnkfb38cb;
-    ::ll::UntypedStorage<1, 1>    mUnk2d6ae9;
-    ::ll::UntypedStorage<1, 1>    mUnk549470;
-    ::ll::UntypedStorage<4, 4>    mUnkdaeaa4;
-    ::ll::UntypedStorage<4, 4>    mUnk978a98;
-    ::ll::UntypedStorage<1, 1>    mUnk7186c4;
-    ::ll::UntypedStorage<1, 1>    mUnkeeb15c;
-    ::ll::UntypedStorage<1, 1>    mUnk21487c;
-    ::ll::UntypedStorage<1, 1>    mUnk7f0094;
-    ::ll::UntypedStorage<1, 1>    mUnk1f7e9d;
-    ::ll::UntypedStorage<1, 1>    mUnk71b5c7;
-    ::ll::UntypedStorage<8, 32>   mUnk570845;
-    ::ll::UntypedStorage<4, 4>    mUnk785de7;
-    ::ll::UntypedStorage<8, 416>  mUnke04be5;
-    ::ll::UntypedStorage<1, 1>    mUnk19eccc;
-    ::ll::UntypedStorage<4, 4>    mUnk97e7f8;
-    ::ll::UntypedStorage<8, 16>   mUnk61cb9f;
-    ::ll::UntypedStorage<1, 1>    mUnk3ebcf8;
-    ::ll::UntypedStorage<1, 1>    mUnk39e2bc;
-    ::ll::UntypedStorage<1, 1>    mUnked6187;
-    ::ll::UntypedStorage<1, 1>    mUnk9e21e6;
-    ::ll::UntypedStorage<1, 1>    mUnkfed6cd;
-    ::ll::UntypedStorage<1, 1>    mUnk41cbb8;
-    ::ll::UntypedStorage<4, 4>    mUnk9b7c5f;
-    ::ll::UntypedStorage<1, 1>    mUnkc8c391;
-    ::ll::UntypedStorage<1, 1>    mUnka7b938;
-    ::ll::UntypedStorage<1, 1>    mUnk5907ad;
-    ::ll::UntypedStorage<1, 1>    mUnk6f26ef;
-    ::ll::UntypedStorage<8, 16>   mUnkedce32;
-    ::ll::UntypedStorage<8, 56>   mUnk2fd9a7;
-    ::ll::UntypedStorage<8, 8>    mUnke44711;
-    ::ll::UntypedStorage<8, 80>   mUnk27b53a;
-    ::ll::UntypedStorage<8, 8>    mUnk3ee8f3;
-    ::ll::UntypedStorage<8, 16>   mUnk5d44d0;
-    ::ll::UntypedStorage<1, 1>    mUnk64a982;
-    ::ll::UntypedStorage<1, 1>    mUnk456e9b;
-    ::ll::UntypedStorage<1, 1>    mUnkd57772;
-    ::ll::UntypedStorage<1, 1>    mUnk780cef;
-    ::ll::UntypedStorage<8, 8>    mUnkbbeca7;
-    ::ll::UntypedStorage<8, 8>    mUnk523cee;
-    ::ll::UntypedStorage<8, 40>   mUnka60eca;
-    ::ll::UntypedStorage<8, 32>   mUnk78c4dd;
-    ::ll::UntypedStorage<1, 1>    mUnka2f794;
-    ::ll::UntypedStorage<1, 1>    mUnk90b4e5;
-    ::ll::UntypedStorage<8, 16>   mUnk3fa9bf;
-    ::ll::UntypedStorage<8, 8>    mUnkfa9b14;
-    ::ll::UntypedStorage<8, 8>    mUnk975fa0;
-    ::ll::UntypedStorage<8, 8>    mUnkc95a9f;
-    ::ll::UntypedStorage<8, 16>   mUnk44f519;
-    ::ll::UntypedStorage<8, 8>    mUnka426aa;
-    ::ll::UntypedStorage<8, 16>   mUnkd412af;
-    ::ll::UntypedStorage<8, 16>   mUnk333c36;
-    ::ll::UntypedStorage<8, 8>    mUnkab5b49;
-    ::ll::UntypedStorage<8, 8>    mUnk2d070e;
-    ::ll::UntypedStorage<8, 8>    mUnke5aa79;
-    ::ll::UntypedStorage<8, 8>    mUnkffc4a2;
-    ::ll::UntypedStorage<8, 8>    mUnk87a54d;
-    ::ll::UntypedStorage<8, 8>    mUnk80cd0e;
-    ::ll::UntypedStorage<8, 8>    mUnk692520;
-    ::ll::UntypedStorage<8, 8>    mUnkb8db74;
-    ::ll::UntypedStorage<8, 16>   mUnkb87b62;
-    ::ll::UntypedStorage<8, 8>    mUnkb69251;
-    ::ll::UntypedStorage<8, 16>   mUnk9aa48f;
-    ::ll::UntypedStorage<8, 8>    mUnk138dbc;
-    ::ll::UntypedStorage<8, 8>    mUnk125782;
-    ::ll::UntypedStorage<8, 8>    mUnk6585d8;
-    ::ll::UntypedStorage<8, 8>    mUnk116bf2;
-    ::ll::UntypedStorage<8, 8>    mUnkf25a9b;
-    ::ll::UntypedStorage<8, 8>    mUnk75183c;
-    ::ll::UntypedStorage<8, 8>    mUnk984c5b;
-    ::ll::UntypedStorage<8, 16>   mUnk795ad2;
-    ::ll::UntypedStorage<8, 8>    mUnkd9da77;
-    ::ll::UntypedStorage<8, 16>   mUnkcc1ee6;
-    ::ll::UntypedStorage<8, 8>    mUnk291774;
-    ::ll::UntypedStorage<8, 8>    mUnk8f0421;
-    ::ll::UntypedStorage<8, 16>   mUnk9ac038;
-    ::ll::UntypedStorage<8, 64>   mUnk33501c;
-    ::ll::UntypedStorage<8, 8>    mUnk95a9d2;
-    ::ll::UntypedStorage<8, 8>    mUnk78243e;
-    ::ll::UntypedStorage<8, 8>    mUnkb0966b;
-    ::ll::UntypedStorage<8, 8>    mUnke4850d;
-    ::ll::UntypedStorage<8, 8>    mUnk949250;
-    ::ll::UntypedStorage<8, 8>    mUnk94c9dc;
-    ::ll::UntypedStorage<8, 8>    mUnk56924c;
-    ::ll::UntypedStorage<8, 8>    mUnk7c70a9;
-    ::ll::UntypedStorage<8, 8>    mUnka6f4b7;
-    ::ll::UntypedStorage<8, 8>    mUnk4c8c20;
-    ::ll::UntypedStorage<8, 16>   mUnkde6f9f;
-    ::ll::UntypedStorage<8, 16>   mUnk51caaa;
-    ::ll::UntypedStorage<8, 16>   mUnk88dd50;
-    ::ll::UntypedStorage<8, 8>    mUnkf13f9f;
-    ::ll::UntypedStorage<8, 8>    mUnk46f031;
-    ::ll::UntypedStorage<8, 8>    mUnkad7e31;
-    ::ll::UntypedStorage<8, 8>    mUnk41ce20;
-    ::ll::UntypedStorage<8, 8>    mUnk5cf030;
-    ::ll::UntypedStorage<8, 8>    mUnkb9503e;
-    ::ll::UntypedStorage<8, 8>    mUnk9c023b;
-    ::ll::UntypedStorage<8, 8>    mUnk5315ca;
-    ::ll::UntypedStorage<8, 8>    mUnk276668;
-    ::ll::UntypedStorage<8, 8>    mUnk3ec43f;
-    ::ll::UntypedStorage<8, 8>    mUnkb5e444;
-    ::ll::UntypedStorage<8, 16>   mUnk36c9d2;
-    ::ll::UntypedStorage<8, 8>    mUnk91e453;
-    ::ll::UntypedStorage<8, 8>    mUnk56d657;
-    ::ll::UntypedStorage<8, 8>    mUnkc1e9f3;
-    ::ll::UntypedStorage<8, 48>   mUnka02940;
-    ::ll::UntypedStorage<8, 16>   mUnk748223;
-    ::ll::UntypedStorage<8, 16>   mUnkec6beb;
-    ::ll::UntypedStorage<8, 8>    mUnk55dcf8;
-    ::ll::UntypedStorage<8, 8>    mUnk585275;
-    ::ll::UntypedStorage<8, 16>   mUnk5f5935;
-    ::ll::UntypedStorage<8, 8>    mUnkd12853;
-    ::ll::UntypedStorage<8, 8>    mUnk98cc86;
-    ::ll::UntypedStorage<8, 16>   mUnk9f4932;
-    ::ll::UntypedStorage<8, 8>    mUnk44d437;
-    ::ll::UntypedStorage<8, 8>    mUnkc35e69;
-    ::ll::UntypedStorage<8, 8>    mUnk4cf444;
-    ::ll::UntypedStorage<8, 8>    mUnk3c00e8;
-    ::ll::UntypedStorage<8, 8>    mUnk23314e;
-    ::ll::UntypedStorage<8, 16>   mUnk85603d;
-    ::ll::UntypedStorage<8, 16>   mUnk7417c6;
-    ::ll::UntypedStorage<8, 16>   mUnk4f8e0c;
-    ::ll::UntypedStorage<8, 8>    mUnkd72bcd;
-    ::ll::UntypedStorage<1, 1>    mUnkfa1924;
-    ::ll::UntypedStorage<1, 1>    mUnkfcac97;
-    ::ll::UntypedStorage<8, 8>    mUnk6c5fec;
-    ::ll::UntypedStorage<8, 16>   mUnk2b5c1a;
-    ::ll::UntypedStorage<8, 16>   mUnkdaad93;
-    ::ll::UntypedStorage<8, 8>    mUnk2852bc;
-    ::ll::UntypedStorage<8, 8>    mUnkd10826;
-    ::ll::UntypedStorage<8, 8>    mUnk39a871;
-    ::ll::UntypedStorage<8, 8>    mUnk64ddee;
-    ::ll::UntypedStorage<8, 64>   mUnkd24a7a;
-    ::ll::UntypedStorage<8, 8>    mUnkec79fd;
-    ::ll::UntypedStorage<8, 1072> mUnk187d9e;
-    ::ll::UntypedStorage<8, 8>    mUnk74222f;
-    ::ll::UntypedStorage<8, 8>    mUnk468478;
-    ::ll::UntypedStorage<8, 8>    mUnkea13b7;
-    ::ll::UntypedStorage<8, 904>  mUnk9947a0;
-    ::ll::UntypedStorage<8, 16>   mUnkbf42d0;
-    ::ll::UntypedStorage<8, 16>   mUnk469d3c;
-    ::ll::UntypedStorage<8, 8>    mUnkf245c7;
-    ::ll::UntypedStorage<8, 64>   mUnk30b039;
-    ::ll::UntypedStorage<8, 8>    mUnk6906a6;
-    ::ll::UntypedStorage<8, 8>    mUnka198d7;
-    ::ll::UntypedStorage<8, 64>   mUnk63da8b;
-    ::ll::UntypedStorage<8, 8>    mUnk68bd55;
-    ::ll::UntypedStorage<8, 8>    mUnkd56e6e;
-    ::ll::UntypedStorage<8, 64>   mUnk6331f9;
-    ::ll::UntypedStorage<8, 64>   mUnkfb3c1e;
-    ::ll::UntypedStorage<8, 16>   mUnkc74988;
-    ::ll::UntypedStorage<8, 8>    mUnk4473f3;
-    ::ll::UntypedStorage<8, 8>    mUnk4764de;
-    ::ll::UntypedStorage<8, 8>    mUnk2db41b;
-    ::ll::UntypedStorage<8, 64>   mUnk4282e8;
-    ::ll::UntypedStorage<8, 8>    mUnk313b8d;
-    ::ll::UntypedStorage<8, 16>   mUnka4d1d6;
-    ::ll::UntypedStorage<8, 16>   mUnk4a4bbd;
-    ::ll::UntypedStorage<8, 8>    mUnkb98e22;
-    ::ll::UntypedStorage<8, 64>   mUnk358786;
-    ::ll::UntypedStorage<8, 8>    mUnk633776;
-    ::ll::UntypedStorage<8, 8>    mUnkc61c3a;
-    ::ll::UntypedStorage<8, 8>    mUnk910337;
-    ::ll::UntypedStorage<8, 8>    mUnkd6ff96;
-    ::ll::UntypedStorage<8, 8>    mUnk51e772;
-    ::ll::UntypedStorage<8, 8>    mUnkb96d1f;
-    ::ll::UntypedStorage<8, 64>   mUnkc5fc6f;
-    ::ll::UntypedStorage<8, 8>    mUnk7e94f8;
-    ::ll::UntypedStorage<8, 8>    mUnkf60a71;
-    ::ll::UntypedStorage<8, 8>    mUnk23be26;
-    ::ll::UntypedStorage<8, 8>    mUnk93ccfd;
-    ::ll::UntypedStorage<1, 1>    mUnk4d836f;
-    ::ll::UntypedStorage<8, 16>   mUnk626810;
-    ::ll::UntypedStorage<8, 8>    mUnkce7b8c;
-    ::ll::UntypedStorage<8, 8>    mUnka05418;
-    ::ll::UntypedStorage<8, 16>   mUnkfb7cce;
-    ::ll::UntypedStorage<8, 8>    mUnk17a5e5;
-    ::ll::UntypedStorage<8, 8>    mUnk1d082c;
-    ::ll::UntypedStorage<8, 8>    mUnk721c07;
-    ::ll::UntypedStorage<8, 8>    mUnk75c011;
-    ::ll::UntypedStorage<8, 8>    mUnk662066;
-    ::ll::UntypedStorage<8, 8>    mUnka63939;
-    ::ll::UntypedStorage<8, 8>    mUnkd68cd6;
-    ::ll::UntypedStorage<8, 16>   mUnkd0c917;
-    ::ll::UntypedStorage<8, 8>    mUnk900af7;
-    ::ll::UntypedStorage<8, 8>    mUnk31922c;
-    ::ll::UntypedStorage<8, 8>    mUnkb92250;
-    ::ll::UntypedStorage<8, 8>    mUnkab832e;
-    ::ll::UntypedStorage<8, 8>    mUnkc46d8a;
-    ::ll::UntypedStorage<8, 8>    mUnk3dc5d4;
-    ::ll::UntypedStorage<8, 8>    mUnk6622a0;
-    ::ll::UntypedStorage<8, 16>   mUnke27718;
-    ::ll::UntypedStorage<8, 16>   mUnk88d837;
-    ::ll::UntypedStorage<8, 16>   mUnk8c76bf;
-    ::ll::UntypedStorage<8, 16>   mUnk9599c5;
-    ::ll::UntypedStorage<8, 8>    mUnk1498bc;
-    ::ll::UntypedStorage<8, 16>   mUnkc84d4d;
-    ::ll::UntypedStorage<8, 8>    mUnkeee60b;
-    ::ll::UntypedStorage<8, 8>    mUnkf2c3d8;
-    ::ll::UntypedStorage<8, 8>    mUnk7757ed;
-    ::ll::UntypedStorage<8, 8>    mUnk8b5a69;
-    ::ll::UntypedStorage<8, 16>   mUnk8a114f;
-    ::ll::UntypedStorage<8, 8>    mUnk2c648f;
-    ::ll::UntypedStorage<8, 8>    mUnkecb2c5;
-    ::ll::UntypedStorage<8, 8>    mUnk5cb7cc;
-    ::ll::UntypedStorage<8, 456>  mUnke5c301;
-    ::ll::UntypedStorage<8, 8>    mUnkd18639;
-    ::ll::UntypedStorage<8, 8>    mUnk67d5dd;
-    ::ll::UntypedStorage<8, 8>    mUnkc0bd78;
-    ::ll::UntypedStorage<8, 8>    mUnk8ac119;
-    ::ll::UntypedStorage<8, 8>    mUnkc00161;
-    ::ll::UntypedStorage<8, 8>    mUnkf6a92e;
-    ::ll::UntypedStorage<8, 16>   mUnkddfaa0;
-    ::ll::UntypedStorage<8, 8>    mUnk82663e;
-    ::ll::UntypedStorage<8, 8>    mUnkb6a170;
-    ::ll::UntypedStorage<8, 8>    mUnk8673bc;
-    ::ll::UntypedStorage<8, 8>    mUnk1187d6;
-    ::ll::UntypedStorage<8, 8>    mUnk807b24;
-    ::ll::UntypedStorage<8, 8>    mUnke45c86;
-    ::ll::UntypedStorage<8, 8>    mUnk1cf921;
-    ::ll::UntypedStorage<8, 8>    mUnk70c996;
-    ::ll::UntypedStorage<8, 8>    mUnk89400e;
-    ::ll::UntypedStorage<8, 8>    mUnk946503;
-    ::ll::UntypedStorage<8, 8>    mUnk781ed2;
-    ::ll::UntypedStorage<8, 8>    mUnk871dc6;
-    ::ll::UntypedStorage<8, 8>    mUnkf2f2ba;
-    ::ll::UntypedStorage<8, 8>    mUnkde4441;
-    ::ll::UntypedStorage<8, 8>    mUnk8f12bc;
-    ::ll::UntypedStorage<8, 8>    mUnkc2e1c6;
-    ::ll::UntypedStorage<8, 8>    mUnk3ed686;
-    ::ll::UntypedStorage<8, 8>    mUnk45b4b1;
-    ::ll::UntypedStorage<8, 8>    mUnk777677;
-    ::ll::UntypedStorage<8, 8>    mUnk1d6e6b;
-    ::ll::UntypedStorage<8, 8>    mUnk7fca88;
-    ::ll::UntypedStorage<8, 8>    mUnk71d6b7;
-    ::ll::UntypedStorage<8, 8>    mUnk8d4567;
-    ::ll::UntypedStorage<8, 8>    mUnkfdb8ca;
-    ::ll::UntypedStorage<8, 8>    mUnkf68a87;
-    ::ll::UntypedStorage<8, 8>    mUnk45501b;
-    ::ll::UntypedStorage<8, 8>    mUnk10c987;
-    ::ll::UntypedStorage<8, 48>   mUnk3703bb;
-    ::ll::UntypedStorage<8, 8>    mUnkdd5b99;
-    ::ll::UntypedStorage<8, 16>   mUnk1c3779;
-    ::ll::UntypedStorage<8, 16>   mUnk4b4e23;
-    ::ll::UntypedStorage<8, 24>   mUnk698964;
-    ::ll::UntypedStorage<8, 24>   mUnk8d1118;
-    ::ll::UntypedStorage<8, 16>   mUnk99fad5;
-    ::ll::UntypedStorage<8, 24>   mUnk4f11c0;
-    ::ll::UntypedStorage<8, 24>   mUnk205f41;
-    ::ll::UntypedStorage<8, 8>    mUnk952a89;
-    ::ll::UntypedStorage<8, 8>    mUnk2ac62b;
-    ::ll::UntypedStorage<8, 8>    mUnk185e8d;
-    ::ll::UntypedStorage<8, 8>    mUnk94b524;
-    ::ll::UntypedStorage<8, 8>    mUnk308f25;
-    ::ll::UntypedStorage<8, 8>    mUnk5dd8f3;
-    ::ll::UntypedStorage<8, 8>    mUnkceb4ab;
-    ::ll::UntypedStorage<8, 8>    mUnk50a24d;
-    ::ll::UntypedStorage<8, 16>   mUnk976824;
-    ::ll::UntypedStorage<8, 8>    mUnkcd32cf;
-    ::ll::UntypedStorage<8, 8>    mUnk32d240;
-    ::ll::UntypedStorage<8, 16>   mUnkaa8c49;
-    ::ll::UntypedStorage<8, 840>  mUnk6546c2;
-    ::ll::UntypedStorage<8, 8>    mUnk2481e4;
-    ::ll::UntypedStorage<8, 16>   mUnke67a32;
-    ::ll::UntypedStorage<8, 16>   mUnka3a452;
-    ::ll::UntypedStorage<8, 8>    mUnk7f0a19;
-    ::ll::UntypedStorage<8, 8>    mUnk93ada3;
-    ::ll::UntypedStorage<8, 8>    mUnk67f34e;
-    ::ll::UntypedStorage<8, 8>    mUnkc456b9;
-    ::ll::UntypedStorage<8, 8>    mUnk804e62;
-    ::ll::UntypedStorage<8, 8>    mUnk92ee4c;
-    ::ll::UntypedStorage<8, 8>    mUnke4e7c9;
-    ::ll::UntypedStorage<8, 8>    mUnk5e4634;
-    ::ll::UntypedStorage<8, 64>   mUnk12c89f;
-    ::ll::UntypedStorage<8, 16>   mUnk42b15f;
-    ::ll::UntypedStorage<8, 16>   mUnka8e328;
-    ::ll::UntypedStorage<8, 24>   mUnkba1560;
-    ::ll::UntypedStorage<8, 16>   mUnk3bcf80;
-    ::ll::UntypedStorage<8, 16>   mUnka14281;
-    ::ll::UntypedStorage<1, 1>    mUnkd46ea8;
-    ::ll::UntypedStorage<4, 4>    mUnk1e1225;
-    ::ll::UntypedStorage<8, 8>    mUnk205ada;
-    ::ll::UntypedStorage<8, 16>   mUnk41bdf3;
-    ::ll::UntypedStorage<8, 16>   mUnkad2805;
-    ::ll::UntypedStorage<8, 16>   mUnk6b22bf;
-    ::ll::UntypedStorage<8, 64>   mUnkf160e9;
-    ::ll::UntypedStorage<8, 64>   mUnk19d968;
-    ::ll::UntypedStorage<8, 64>   mUnkb3be1c;
-    ::ll::UntypedStorage<8, 64>   mUnk917e15;
-    ::ll::UntypedStorage<1, 1>    mUnk2bc3a4;
+    ::ll::UntypedStorage<8, 16>                                         mUnkf239cc;
+    ::ll::UntypedStorage<LL_PLATVAL_SC(16, 8), LL_PLATVAL_SC(48, 64)>   mUnkeb2c00;
+    ::ll::UntypedStorage<8, 8>                                          mUnk3060ce;
+    ::ll::UntypedStorage<8, 8>                                          mUnk37de8d;
+    ::ll::UntypedStorage<8, 8>                                          mUnkd61fe7;
+    ::ll::UntypedStorage<8, 8>                                          mUnk22e299;
+    ::ll::UntypedStorage<8, 24>                                         mUnk409685;
+    ::ll::UntypedStorage<8, 8>                                          mUnk38f304;
+    ::ll::UntypedStorage<8, 8>                                          mUnk290d61;
+    ::ll::UntypedStorage<8, 8>                                          mUnk728610;
+    ::ll::UntypedStorage<8, 8>                                          mUnk2b7f8e;
+    ::ll::UntypedStorage<8, 8>                                          mUnk9a0e87;
+    ::ll::UntypedStorage<8, 8>                                          mUnk449b21;
+    ::ll::UntypedStorage<8, 8>                                          mUnke5d151;
+    ::ll::UntypedStorage<8, 8>                                          mUnk541cd7;
+    ::ll::UntypedStorage<8, 8>                                          mUnkaadf71;
+    ::ll::UntypedStorage<8, 8>                                          mUnk29e719;
+    ::ll::UntypedStorage<8, 8>                                          mUnk329cea;
+    ::ll::UntypedStorage<8, 8>                                          mUnk54e150;
+    ::ll::UntypedStorage<8, 8>                                          mUnk86fd39;
+    ::ll::UntypedStorage<8, 8>                                          mUnkd9cd3d;
+    ::ll::UntypedStorage<1, 1>                                          mUnk73dd14;
+    ::ll::UntypedStorage<1, 1>                                          mUnk8622d0;
+    ::ll::UntypedStorage<8, LL_PLATVAL_SC(24, 16)>                      mUnk8afc59;
+    ::ll::UntypedStorage<8, 8>                                          mUnk3f8a6f;
+    ::ll::UntypedStorage<8, 8>                                          mUnkaf5865;
+    ::ll::UntypedStorage<8, 8>                                          mUnk869ed1;
+    ::ll::UntypedStorage<8, 8>                                          mUnka3ef7b;
+    ::ll::UntypedStorage<8, 16>                                         mUnk449818;
+    ::ll::UntypedStorage<8, 8>                                          mUnkad241f;
+    ::ll::UntypedStorage<8, 8>                                          mUnkc81c5d;
+    ::ll::UntypedStorage<8, 8>                                          mUnk39c285;
+    ::ll::UntypedStorage<8, 8>                                          mUnkbaa063;
+    ::ll::UntypedStorage<8, 8>                                          mUnk2332f6;
+    ::ll::UntypedStorage<8, 8>                                          mUnke8fec3;
+    ::ll::UntypedStorage<8, LL_PLATVAL_SC(24, 32)>                      mUnk65f37d;
+    ::ll::UntypedStorage<8, 8>                                          mUnk2bc02d;
+    ::ll::UntypedStorage<8, 8>                                          mUnkde8991;
+    ::ll::UntypedStorage<8, 16>                                         mUnk260b0d;
+    ::ll::UntypedStorage<8, 16>                                         mUnkf1d19f;
+    ::ll::UntypedStorage<1, 1>                                          mUnkb6d61e;
+    ::ll::UntypedStorage<8, LL_PLATVAL_SC(24, 16)>                      mUnkc4265b;
+    ::ll::UntypedStorage<4, 4>                                          mUnk819a12;
+    ::ll::UntypedStorage<4, 4>                                          mUnke5125e;
+    ::ll::UntypedStorage<1, 1>                                          mUnk391e21;
+    ::ll::UntypedStorage<4, 4>                                          mUnk897e78;
+    ::ll::UntypedStorage<8, 8>                                          mUnkd1f7ab;
+    ::ll::UntypedStorage<8, 8>                                          mUnk240547;
+    ::ll::UntypedStorage<8, 16>                                         mUnka30d54;
+    ::ll::UntypedStorage<8, LL_PLATVAL_SC(24, 32)>                      mUnk8bbb84;
+    ::ll::UntypedStorage<8, 16>                                         mUnk60134a;
+    ::ll::UntypedStorage<1, 1>                                          mUnka2ce0a;
+    ::ll::UntypedStorage<1, 1>                                          mUnk965692;
+    ::ll::UntypedStorage<8, 8>                                          mUnk5f9131;
+    ::ll::UntypedStorage<8, 8>                                          mUnkd898c4;
+    ::ll::UntypedStorage<8, 8>                                          mUnk3aa933;
+    ::ll::UntypedStorage<1, 1>                                          mUnk2d6ae9;
+    ::ll::UntypedStorage<1, 1>                                          mUnk9ff873;
+    ::ll::UntypedStorage<4, 4>                                          mUnkde78cb;
+    ::ll::UntypedStorage<4, 4>                                          mUnk7c620c;
+    ::ll::UntypedStorage<1, 1>                                          mUnk7186c4;
+    ::ll::UntypedStorage<1, 1>                                          mUnkeeb15c;
+    ::ll::UntypedStorage<1, 1>                                          mUnk21487c;
+    ::ll::UntypedStorage<1, 1>                                          mUnk7f0094;
+    ::ll::UntypedStorage<1, 1>                                          mUnk1f7e9d;
+    ::ll::UntypedStorage<1, 1>                                          mUnk71b5c7;
+    ::ll::UntypedStorage<8, LL_PLATVAL_SC(24, 32)>                      mUnk8d0e62;
+    ::ll::UntypedStorage<4, 4>                                          mUnk942719;
+    ::ll::UntypedStorage<8, LL_PLATVAL_SC(360, 416)>                    mUnk5eca35;
+    ::ll::UntypedStorage<1, 1>                                          mUnkf2fffa;
+    ::ll::UntypedStorage<4, 4>                                          mUnk866de4;
+    ::ll::UntypedStorage<8, 16>                                         mUnk6899ef;
+    ::ll::UntypedStorage<1, 1>                                          mUnk3ebcf8;
+    ::ll::UntypedStorage<1, 1>                                          mUnk39e2bc;
+    ::ll::UntypedStorage<1, 1>                                          mUnked6187;
+    ::ll::UntypedStorage<1, 1>                                          mUnk9e21e6;
+    ::ll::UntypedStorage<1, 1>                                          mUnkfed6cd;
+    ::ll::UntypedStorage<1, 1>                                          mUnk41cbb8;
+    ::ll::UntypedStorage<4, 4>                                          mUnka996b2;
+    ::ll::UntypedStorage<1, 1>                                          mUnkc8c391;
+    ::ll::UntypedStorage<1, 1>                                          mUnka7b938;
+    ::ll::UntypedStorage<1, 1>                                          mUnk5907ad;
+    ::ll::UntypedStorage<1, 1>                                          mUnk6f26ef;
+    ::ll::UntypedStorage<8, 16>                                         mUnk65ad14;
+    ::ll::UntypedStorage<8, 56>                                         mUnk9f063e;
+    ::ll::UntypedStorage<8, 8>                                          mUnk204b47;
+    ::ll::UntypedStorage<8, 80>                                         mUnk51bc68;
+    ::ll::UntypedStorage<8, 8>                                          mUnk1f8016;
+    ::ll::UntypedStorage<8, 16>                                         mUnk5708e4;
+    ::ll::UntypedStorage<1, 1>                                          mUnk64a982;
+    ::ll::UntypedStorage<1, 1>                                          mUnk456e9b;
+    ::ll::UntypedStorage<1, 1>                                          mUnkd57772;
+    ::ll::UntypedStorage<1, 1>                                          mUnk780cef;
+    ::ll::UntypedStorage<8, 8>                                          mUnk839004;
+    ::ll::UntypedStorage<8, 8>                                          mUnk7aca1e;
+    ::ll::UntypedStorage<8, 40>                                         mUnk3b6cba;
+    ::ll::UntypedStorage<8, 32>                                         mUnkc655ac;
+    ::ll::UntypedStorage<1, 1>                                          mUnka2f794;
+    ::ll::UntypedStorage<1, 1>                                          mUnk90b4e5;
+    ::ll::UntypedStorage<8, 16>                                         mUnk950f9a;
+    ::ll::UntypedStorage<8, 8>                                          mUnk476a44;
+    ::ll::UntypedStorage<8, 8>                                          mUnkf2483f;
+    ::ll::UntypedStorage<8, 8>                                          mUnk139ee5;
+    ::ll::UntypedStorage<8, 16>                                         mUnka176f9;
+    ::ll::UntypedStorage<8, 8>                                          mUnkd701f6;
+    ::ll::UntypedStorage<8, 16>                                         mUnkd18f4d;
+    ::ll::UntypedStorage<8, 16>                                         mUnkceb327;
+    ::ll::UntypedStorage<8, 8>                                          mUnkbf30bc;
+    ::ll::UntypedStorage<8, 8>                                          mUnkb4d842;
+    ::ll::UntypedStorage<8, 8>                                          mUnk633350;
+    ::ll::UntypedStorage<8, 8>                                          mUnk37dd2d;
+    ::ll::UntypedStorage<8, 8>                                          mUnk6acb25;
+    ::ll::UntypedStorage<8, 8>                                          mUnk97154d;
+    ::ll::UntypedStorage<8, 8>                                          mUnk5cf3d5;
+    ::ll::UntypedStorage<8, 8>                                          mUnkc42295;
+    ::ll::UntypedStorage<8, 16>                                         mUnk3d9e0f;
+    ::ll::UntypedStorage<8, 8>                                          mUnk9e8192;
+    ::ll::UntypedStorage<8, 16>                                         mUnk34c259;
+    ::ll::UntypedStorage<8, 8>                                          mUnkb0e789;
+    ::ll::UntypedStorage<8, 8>                                          mUnk21bdad;
+    ::ll::UntypedStorage<8, 8>                                          mUnk93b67e;
+    ::ll::UntypedStorage<8, 8>                                          mUnk3eeefb;
+    ::ll::UntypedStorage<8, 8>                                          mUnk8eb78d;
+    ::ll::UntypedStorage<8, 8>                                          mUnk64d820;
+    ::ll::UntypedStorage<8, 8>                                          mUnke710d7;
+    ::ll::UntypedStorage<8, 16>                                         mUnk140589;
+    ::ll::UntypedStorage<8, 8>                                          mUnkb7c3c0;
+    ::ll::UntypedStorage<8, 16>                                         mUnk321ab0;
+    ::ll::UntypedStorage<8, 8>                                          mUnk7de8a5;
+    ::ll::UntypedStorage<8, 8>                                          mUnk323fba;
+    ::ll::UntypedStorage<8, 16>                                         mUnk7b49ed;
+    ::ll::UntypedStorage<LL_PLATVAL_SC(16, 8), LL_PLATVAL_SC(48, 64)>   mUnkb7cfb9;
+    ::ll::UntypedStorage<8, 8>                                          mUnkd93e2a;
+    ::ll::UntypedStorage<8, 8>                                          mUnkb27470;
+    ::ll::UntypedStorage<8, 8>                                          mUnk8d1a5e;
+    ::ll::UntypedStorage<8, 8>                                          mUnk66ff23;
+    ::ll::UntypedStorage<8, 8>                                          mUnk180d14;
+    ::ll::UntypedStorage<8, 8>                                          mUnk16d706;
+    ::ll::UntypedStorage<8, 8>                                          mUnkac9864;
+    ::ll::UntypedStorage<8, 8>                                          mUnkfe7743;
+    ::ll::UntypedStorage<8, 8>                                          mUnk8807ef;
+    ::ll::UntypedStorage<8, 8>                                          mUnka652b8;
+    ::ll::UntypedStorage<8, 16>                                         mUnk112345;
+    ::ll::UntypedStorage<8, 16>                                         mUnke5777a;
+    ::ll::UntypedStorage<8, 16>                                         mUnk914a68;
+    ::ll::UntypedStorage<8, 8>                                          mUnkb8f63c;
+    ::ll::UntypedStorage<8, 8>                                          mUnk7e970b;
+    ::ll::UntypedStorage<8, 8>                                          mUnkf8a05e;
+    ::ll::UntypedStorage<8, 8>                                          mUnkaac738;
+    ::ll::UntypedStorage<8, 8>                                          mUnk6b9b35;
+    ::ll::UntypedStorage<8, 8>                                          mUnk7067b1;
+    ::ll::UntypedStorage<8, 8>                                          mUnkf59b12;
+    ::ll::UntypedStorage<8, 8>                                          mUnk9d529c;
+    ::ll::UntypedStorage<8, 8>                                          mUnk765824;
+    ::ll::UntypedStorage<8, 8>                                          mUnke0f6bd;
+    ::ll::UntypedStorage<8, 8>                                          mUnka5bb7c;
+    ::ll::UntypedStorage<8, 16>                                         mUnkadce0c;
+    ::ll::UntypedStorage<8, 8>                                          mUnkd6de38;
+    ::ll::UntypedStorage<8, 8>                                          mUnk889da0;
+    ::ll::UntypedStorage<8, 8>                                          mUnk8e3f59;
+    ::ll::UntypedStorage<8, 48>                                         mUnk64abc6;
+    ::ll::UntypedStorage<8, 16>                                         mUnkdad998;
+    ::ll::UntypedStorage<8, 16>                                         mUnkcabc55;
+    ::ll::UntypedStorage<8, 8>                                          mUnkeb042b;
+    ::ll::UntypedStorage<8, 8>                                          mUnkcb3675;
+    ::ll::UntypedStorage<8, 16>                                         mUnk325755;
+    ::ll::UntypedStorage<8, 8>                                          mUnkbe0557;
+    ::ll::UntypedStorage<8, 8>                                          mUnke87c9f;
+    ::ll::UntypedStorage<8, 16>                                         mUnk9daae5;
+    ::ll::UntypedStorage<8, 8>                                          mUnkf319b4;
+    ::ll::UntypedStorage<8, 8>                                          mUnkcb9c84;
+    ::ll::UntypedStorage<8, 8>                                          mUnka67a8a;
+    ::ll::UntypedStorage<8, 8>                                          mUnkcc84a6;
+    ::ll::UntypedStorage<8, 8>                                          mUnk3e0856;
+    ::ll::UntypedStorage<8, 16>                                         mUnkcef061;
+    ::ll::UntypedStorage<8, LL_PLATVAL_SC(24, 16)>                      mUnk7d750a;
+    ::ll::UntypedStorage<8, 16>                                         mUnk1a885a;
+    ::ll::UntypedStorage<8, 8>                                          mUnkb1c29b;
+    ::ll::UntypedStorage<1, 1>                                          mUnkfa1924;
+    ::ll::UntypedStorage<1, 1>                                          mUnkfcac97;
+    ::ll::UntypedStorage<8, 8>                                          mUnk46a5df;
+    ::ll::UntypedStorage<8, 16>                                         mUnk46e4fd;
+    ::ll::UntypedStorage<8, 16>                                         mUnk7d7bac;
+    ::ll::UntypedStorage<8, 8>                                          mUnka68d3b;
+    ::ll::UntypedStorage<8, 8>                                          mUnk151d18;
+    ::ll::UntypedStorage<8, 8>                                          mUnka8e402;
+    ::ll::UntypedStorage<8, 8>                                          mUnkf073f8;
+    ::ll::UntypedStorage<LL_PLATVAL_SC(16, 8), LL_PLATVAL_SC(48, 64)>   mUnkf7531b;
+    ::ll::UntypedStorage<8, 8>                                          mUnk2137c6;
+    ::ll::UntypedStorage<8, LL_PLATVAL_SC(1024, 1072)>                  mUnkce830b;
+    ::ll::UntypedStorage<8, 8>                                          mUnk58b170;
+    ::ll::UntypedStorage<8, 8>                                          mUnkbb7b5e;
+    ::ll::UntypedStorage<8, 8>                                          mUnk448367;
+    ::ll::UntypedStorage<LL_PLATVAL_SC(16, 8), LL_PLATVAL_SC(752, 904)> mUnkd8863f;
+    ::ll::UntypedStorage<8, 16>                                         mUnk368c5b;
+    ::ll::UntypedStorage<8, 16>                                         mUnk7a9702;
+    ::ll::UntypedStorage<8, 8>                                          mUnk153b6a;
+    ::ll::UntypedStorage<8, LL_PLATVAL_SC(40, 64)>                      mUnk3ed417;
+    ::ll::UntypedStorage<8, 8>                                          mUnk48cf46;
+    ::ll::UntypedStorage<8, 8>                                          mUnk42a589;
+    ::ll::UntypedStorage<LL_PLATVAL_SC(16, 8), LL_PLATVAL_SC(48, 64)>   mUnk3ac3c7;
+    ::ll::UntypedStorage<8, 8>                                          mUnk354ae0;
+    ::ll::UntypedStorage<8, 8>                                          mUnk3b6dc0;
+    ::ll::UntypedStorage<LL_PLATVAL_SC(16, 8), LL_PLATVAL_SC(48, 64)>   mUnk4ce85a;
+    ::ll::UntypedStorage<LL_PLATVAL_SC(16, 8), LL_PLATVAL_SC(48, 64)>   mUnk18cdb1;
+    ::ll::UntypedStorage<8, 16>                                         mUnk6c13e2;
+    ::ll::UntypedStorage<8, 8>                                          mUnk182cbe;
+    ::ll::UntypedStorage<8, 8>                                          mUnk8a0b4b;
+    ::ll::UntypedStorage<8, 8>                                          mUnkf0a2cd;
+    ::ll::UntypedStorage<LL_PLATVAL_SC(16, 8), LL_PLATVAL_SC(48, 64)>   mUnkb66ce3;
+    ::ll::UntypedStorage<8, 8>                                          mUnk229057;
+    ::ll::UntypedStorage<8, 16>                                         mUnkba59f5;
+    ::ll::UntypedStorage<8, 16>                                         mUnk10fdab;
+    ::ll::UntypedStorage<8, 8>                                          mUnk4048f6;
+    ::ll::UntypedStorage<LL_PLATVAL_SC(16, 8), LL_PLATVAL_SC(48, 64)>   mUnkc8db1a;
+    ::ll::UntypedStorage<8, 8>                                          mUnk5eda95;
+    ::ll::UntypedStorage<8, 8>                                          mUnk3de767;
+    ::ll::UntypedStorage<8, 8>                                          mUnkab0c16;
+    ::ll::UntypedStorage<8, 8>                                          mUnk5fdfd7;
+    ::ll::UntypedStorage<8, 8>                                          mUnkd566fb;
+    ::ll::UntypedStorage<8, 8>                                          mUnk803f05;
+    ::ll::UntypedStorage<LL_PLATVAL_SC(16, 8), LL_PLATVAL_SC(48, 64)>   mUnk1813bd;
+    ::ll::UntypedStorage<8, 8>                                          mUnka16264;
+    ::ll::UntypedStorage<8, 8>                                          mUnk5156e3;
+    ::ll::UntypedStorage<8, 8>                                          mUnk80b620;
+    ::ll::UntypedStorage<8, 8>                                          mUnkb33980;
+    ::ll::UntypedStorage<1, 1>                                          mUnk4d836f;
+    ::ll::UntypedStorage<8, 16>                                         mUnkff1499;
+    ::ll::UntypedStorage<8, 8>                                          mUnk987f28;
+    ::ll::UntypedStorage<8, 8>                                          mUnk5f82f5;
+    ::ll::UntypedStorage<8, 16>                                         mUnk346293;
+    ::ll::UntypedStorage<8, 8>                                          mUnkca111e;
+    ::ll::UntypedStorage<8, 8>                                          mUnkbce6c8;
+    ::ll::UntypedStorage<8, 8>                                          mUnk12cb0b;
+    ::ll::UntypedStorage<8, 8>                                          mUnkd40d59;
+    ::ll::UntypedStorage<8, 8>                                          mUnka22698;
+    ::ll::UntypedStorage<8, 8>                                          mUnk3f72be;
+    ::ll::UntypedStorage<8, 8>                                          mUnkff8538;
+    ::ll::UntypedStorage<8, 16>                                         mUnk5ab761;
+    ::ll::UntypedStorage<8, 8>                                          mUnk63fe7e;
+    ::ll::UntypedStorage<8, 8>                                          mUnkc4dafc;
+    ::ll::UntypedStorage<8, 8>                                          mUnk2aa0d5;
+    ::ll::UntypedStorage<8, 8>                                          mUnk724fb4;
+    ::ll::UntypedStorage<8, 8>                                          mUnkb55904;
+    ::ll::UntypedStorage<8, 8>                                          mUnkd3c142;
+    ::ll::UntypedStorage<8, 8>                                          mUnk84f941;
+    ::ll::UntypedStorage<8, 16>                                         mUnk29baa7;
+    ::ll::UntypedStorage<8, 16>                                         mUnk1e590f;
+    ::ll::UntypedStorage<8, 16>                                         mUnk24b940;
+    ::ll::UntypedStorage<8, 16>                                         mUnka907ca;
+    ::ll::UntypedStorage<8, 8>                                          mUnkab3ffe;
+    ::ll::UntypedStorage<8, 16>                                         mUnk211ac6;
+    ::ll::UntypedStorage<8, 8>                                          mUnke56235;
+    ::ll::UntypedStorage<8, 8>                                          mUnka3c712;
+    ::ll::UntypedStorage<8, 8>                                          mUnkf69bc4;
+    ::ll::UntypedStorage<8, 8>                                          mUnk23899d;
+    ::ll::UntypedStorage<8, 16>                                         mUnkb57825;
+    ::ll::UntypedStorage<8, 8>                                          mUnk8545d1;
+    ::ll::UntypedStorage<8, 8>                                          mUnk4204e1;
+    ::ll::UntypedStorage<8, 8>                                          mUnk690df7;
+    ::ll::UntypedStorage<8, 456>                                        mUnk8e0b9c;
+    ::ll::UntypedStorage<8, 8>                                          mUnk6b813d;
+    ::ll::UntypedStorage<8, 8>                                          mUnkb1b50c;
+    ::ll::UntypedStorage<8, 8>                                          mUnkb83529;
+    ::ll::UntypedStorage<8, 8>                                          mUnk6152e7;
+    ::ll::UntypedStorage<8, 8>                                          mUnk635f5f;
+    ::ll::UntypedStorage<8, 8>                                          mUnkdf2346;
+    ::ll::UntypedStorage<8, 16>                                         mUnk689aa9;
+    ::ll::UntypedStorage<8, 8>                                          mUnkb9c27a;
+    ::ll::UntypedStorage<8, 8>                                          mUnk7a8463;
+    ::ll::UntypedStorage<8, 8>                                          mUnk8a7246;
+    ::ll::UntypedStorage<8, 8>                                          mUnk663753;
+    ::ll::UntypedStorage<8, 8>                                          mUnkf734fa;
+    ::ll::UntypedStorage<8, 8>                                          mUnka3e8a7;
+    ::ll::UntypedStorage<8, 8>                                          mUnk662767;
+    ::ll::UntypedStorage<8, 8>                                          mUnka80f90;
+    ::ll::UntypedStorage<8, 8>                                          mUnk6babe3;
+    ::ll::UntypedStorage<8, 8>                                          mUnk238449;
+    ::ll::UntypedStorage<8, 8>                                          mUnkaa03c8;
+    ::ll::UntypedStorage<8, 8>                                          mUnk82ec6d;
+    ::ll::UntypedStorage<8, 8>                                          mUnk5ee341;
+    ::ll::UntypedStorage<8, 8>                                          mUnk54230c;
+    ::ll::UntypedStorage<8, 8>                                          mUnk7d7d51;
+    ::ll::UntypedStorage<8, 8>                                          mUnkc18f06;
+    ::ll::UntypedStorage<8, 8>                                          mUnk969608;
+    ::ll::UntypedStorage<8, 8>                                          mUnkc8acf5;
+    ::ll::UntypedStorage<8, 8>                                          mUnk527e91;
+    ::ll::UntypedStorage<8, 8>                                          mUnk3e6a1b;
+    ::ll::UntypedStorage<8, 8>                                          mUnk9f4ce2;
+    ::ll::UntypedStorage<8, 8>                                          mUnk2814b2;
+    ::ll::UntypedStorage<8, 8>                                          mUnk68295c;
+    ::ll::UntypedStorage<8, 8>                                          mUnk303bcc;
+    ::ll::UntypedStorage<8, 8>                                          mUnke5af67;
+    ::ll::UntypedStorage<8, 8>                                          mUnkf3d502;
+    ::ll::UntypedStorage<8, 8>                                          mUnk96f25d;
+    ::ll::UntypedStorage<8, 48>                                         mUnk7169df;
+    ::ll::UntypedStorage<8, 8>                                          mUnk221264;
+    ::ll::UntypedStorage<8, LL_PLATVAL_SC(24, 16)>                      mUnke857d7;
+    ::ll::UntypedStorage<8, LL_PLATVAL_SC(24, 16)>                      mUnk3c3653;
+    ::ll::UntypedStorage<8, 24>                                         mUnkb55697;
+    ::ll::UntypedStorage<8, 24>                                         mUnk306a08;
+    ::ll::UntypedStorage<8, 16>                                         mUnk2ab52c;
+    ::ll::UntypedStorage<8, 24>                                         mUnkbbc154;
+    ::ll::UntypedStorage<8, 24>                                         mUnk88a2eb;
+    ::ll::UntypedStorage<8, 8>                                          mUnka6409d;
+    ::ll::UntypedStorage<8, 8>                                          mUnkb48f97;
+    ::ll::UntypedStorage<8, 8>                                          mUnk93003e;
+    ::ll::UntypedStorage<8, 8>                                          mUnk352db3;
+    ::ll::UntypedStorage<8, 8>                                          mUnkb3d488;
+    ::ll::UntypedStorage<8, 8>                                          mUnk322b10;
+    ::ll::UntypedStorage<8, 8>                                          mUnkdac6d2;
+    ::ll::UntypedStorage<8, 8>                                          mUnk9100ff;
+    ::ll::UntypedStorage<8, 16>                                         mUnk136e42;
+    ::ll::UntypedStorage<8, 8>                                          mUnk6a4eab;
+    ::ll::UntypedStorage<8, 8>                                          mUnkd1ab16;
+    ::ll::UntypedStorage<8, 16>                                         mUnkd3d7c3;
+    ::ll::UntypedStorage<8, LL_PLATVAL_SC(688, 840)>                    mUnk1d0ea3;
+    ::ll::UntypedStorage<8, 8>                                          mUnk457fba;
+    ::ll::UntypedStorage<8, 16>                                         mUnkb5b640;
+    ::ll::UntypedStorage<8, 16>                                         mUnkd0af6b;
+    ::ll::UntypedStorage<8, 8>                                          mUnk24ebdd;
+    ::ll::UntypedStorage<8, 8>                                          mUnk940081;
+    ::ll::UntypedStorage<8, 8>                                          mUnk6141c2;
+    ::ll::UntypedStorage<8, 8>                                          mUnk688fc8;
+    ::ll::UntypedStorage<8, 8>                                          mUnk6776a1;
+    ::ll::UntypedStorage<8, 8>                                          mUnkc836ab;
+    ::ll::UntypedStorage<8, 8>                                          mUnk9222f4;
+    ::ll::UntypedStorage<8, 8>                                          mUnk30cd03;
+    ::ll::UntypedStorage<LL_PLATVAL_SC(16, 8), LL_PLATVAL_SC(48, 64)>   mUnkb0d820;
+    ::ll::UntypedStorage<8, 16>                                         mUnkf2471d;
+    ::ll::UntypedStorage<8, 16>                                         mUnk586a9c;
+    ::ll::UntypedStorage<8, 24>                                         mUnk728676;
+    ::ll::UntypedStorage<8, 16>                                         mUnkeafb05;
+    ::ll::UntypedStorage<8, 16>                                         mUnk85a872;
+    ::ll::UntypedStorage<1, 1>                                          mUnkd46ea8;
+    ::ll::UntypedStorage<4, 4>                                          mUnk35e486;
+    ::ll::UntypedStorage<8, 8>                                          mUnkdf713e;
+    ::ll::UntypedStorage<8, 16>                                         mUnk1fab41;
+    ::ll::UntypedStorage<8, 16>                                         mUnkbc4c35;
+    ::ll::UntypedStorage<8, 16>                                         mUnk4cfc87;
+    ::ll::UntypedStorage<LL_PLATVAL_SC(16, 8), 64>                      LL_PLATVAL_SC(mUnke8e317, mUnke4c6c0);
+    ::ll::UntypedStorage<LL_PLATVAL_SC(16, 8), 64>                      LL_PLATVAL_SC(mUnkf12d65, mUnk98b213);
+    ::ll::UntypedStorage<LL_PLATVAL_SC(16, 8), 64>                      mUnkb40096;
+    ::ll::UntypedStorage<LL_PLATVAL_SC(16, 8), LL_PLATVAL_SC(48, 64)>   mUnka48265;
+    ::ll::UntypedStorage<1, 1>                                          mUnk9fee54;
     // NOLINTEND
-
-public:
-    // prevent constructor by default
-    MinecraftGame& operator=(MinecraftGame const&);
-    MinecraftGame(MinecraftGame const&);
-    MinecraftGame();
 
 public:
     // virtual functions
     // NOLINTBEGIN
     virtual void initialize() /*override*/;
 
-    virtual ~MinecraftGame() /*override*/ = default;
+    virtual ~MinecraftGame() /*override*/;
 
     virtual bool stop() /*override*/;
 
@@ -1024,7 +1024,9 @@ public:
 
     virtual ::Bedrock::NonOwnerPointer<::LinkedAssetValidator> getLinkedAssetValidator() const /*override*/;
 
+#if defined(LL_PLAT_C)
     virtual ::Bedrock::NonOwnerPointer<::LinkedAssetValidator> getLinkedAssetValidator() /*override*/;
+#endif
 
     virtual bool isMultiplayerServiceManagerReady() const /*override*/;
 
@@ -1066,7 +1068,13 @@ public:
 
     virtual uchar getSplitScreenCount() const /*override*/;
 
+#if defined(LL_PLAT_C)
+    virtual float calculateScreenSizeToResolutionScalar(int width, int height) const /*override*/;
+#endif
+
+#if defined(LL_PLAT_A)
     virtual float calculateScreenSizeToResolutionScalar(int const width, int const height) const /*override*/;
+#endif
 
     virtual ::Bedrock::NotNullNonOwnerPtr<::GlobalResourcesCrashRecovery const> GetGlobalResourcesCrashRecovery() const
         /*override*/;
@@ -1184,6 +1192,10 @@ public:
 
     virtual ::Bedrock::NotNullNonOwnerPtr<::ActorResourceDefinitionGroup>
     getActorResourceDefinitionGroupMutable() /*override*/;
+
+#if defined(LL_PLAT_A)
+    virtual ::Bedrock::NonOwnerPointer<::LinkedAssetValidator> getLinkedAssetValidator() /*override*/;
+#endif
 
     virtual ::Bedrock::NotNullNonOwnerPtr<::OreUI::IResourceAllowList> getOreUIResourceAllowList() /*override*/;
 
@@ -1403,7 +1415,7 @@ public:
 
     MCNAPI void _addSubClientInstanceAndAssociateToUserInternal(int controllerId, bool isInitialCheck);
 
-    MCAPI void _beginReloadingResources();
+    LL_PLATVAL_SC(MCNAPI, MCAPI) void _beginReloadingResources();
 
     MCNAPI void _buildClientStack();
 
@@ -1417,11 +1429,17 @@ public:
 
     MCNAPI ::LocalServerLauncher::Impl::AllDependencies _createAllDependencies();
 
-    MCNAPI ::std::shared_ptr<::ClientInstance>
-    _createClientInstance(::SubClientId id, ::LatencyGraphDisplay* latencyDisplay, int controller);
+#if defined(LL_PLAT_C)
+    MCNAPI ::std::shared_ptr<::ClientInstance> _createClientInstance(::SubClientId id, int controller);
 
     MCNAPI ::brstd::move_only_function<::std::unique_ptr<::IClientDimensionExtensions>(bool) const>
     _createDimensionExtensionsFactory(bool isClientSide);
+#endif
+
+#if defined(LL_PLAT_A)
+    MCNAPI ::brstd::move_only_function<::std::unique_ptr<::IClientDimensionExtensions>(bool) const>
+    _createDimensionExtensionsFactory(bool isClientSide);
+#endif
 
     MCNAPI ::std::unique_ptr<::GameModuleClient> _createGameModuleClient(::SubClientId id);
 
@@ -1438,14 +1456,30 @@ public:
         ::std::optional<::dragon::framerenderer::DebugParameters> initDebugOptions
     );
 
-    MCAPI void _finishReloadingResources(::ResourcePackManager& mgr, bool fullVanillaPackOnStack);
+    LL_PLATVAL_SC(MCNAPI, MCAPI)
+    void _finishReloadingResources(::ResourcePackManager& mgr, bool fullVanillaPackOnStack);
 
+#if defined(LL_PLAT_A)
+    MCNAPI ::Core::PathBuffer<::std::string> _getSwitchableMaterialList() const;
+#endif
+
+#if defined(LL_PLAT_C)
+    MCNAPI ::Bedrock::Threading::Async<void> _handleMultiplayerServiceJoinResult(
+        ::Social::MultiplayerServiceIdentifier gameServiceProvider,
+        ::Social::JoinGameStatus               succeeded,
+        ::Social::MultiplayerGameInfo const&   newGame,
+        bool                                   isLan
+    );
+#endif
+
+#if defined(LL_PLAT_A)
     MCNAPI ::Bedrock::Threading::Async<void> _handleMultiplayerServiceJoinResult(
         ::Social::MultiplayerServiceIdentifier const gameServiceProvider,
         ::Social::JoinGameStatus                     succeeded,
         ::Social::MultiplayerGameInfo const&         newGame,
         bool                                         isLan
     );
+#endif
 
     MCNAPI ::SerialWorkList::WorkResult _initLogging();
 
@@ -1469,7 +1503,8 @@ public:
 
     MCNAPI bool _isGameplayPaused();
 
-    MCAPI void _joinMultiplayerAfterTransportLayerDetermined(
+    LL_PLATVAL_SC(MCNAPI, MCAPI)
+    void _joinMultiplayerAfterTransportLayerDetermined(
         ::Social::GameConnectionInfo gameConnection,
         bool                         joiningLocalServer,
         ::std::string const&         serverName,
@@ -1492,7 +1527,8 @@ public:
 
     MCNAPI void _loadLastGlobalResourcePacksFromFile(bool waitForUIReload);
 
-    MCAPI void _onActiveResourcePacksChanged(::ResourcePackManager& mgr, bool fullVanillaPackOnStack);
+    LL_PLATVAL_SC(MCNAPI, MCAPI)
+    void _onActiveResourcePacksChanged(::ResourcePackManager& mgr, bool fullVanillaPackOnStack);
 
     MCNAPI ::SerialWorkList::WorkResult _onDeviceRestoreFinish();
 
@@ -1564,11 +1600,21 @@ public:
 
     MCNAPI void _recomputeResolution();
 
+#if defined(LL_PLAT_C)
+    MCNAPI void _registerClientOptionObserver(
+        ::SubClientId                          clientId,
+        ::Option*                              option,
+        ::std::function<void(::Option const&)> onValueChangeCallback
+    );
+#endif
+
+#if defined(LL_PLAT_A)
     MCNAPI void _registerClientOptionObserver(
         ::SubClientId const                    clientId,
         ::Option*                              option,
         ::std::function<void(::Option const&)> onValueChangeCallback
     );
+#endif
 
     MCNAPI void _registerPrimaryUserOptionLock(::Option* option, ::std::function<void(bool&)> isModifiableCondition);
 
@@ -1579,7 +1625,9 @@ public:
 
     MCNAPI void _removePendingSubclients();
 
+#if defined(LL_PLAT_C)
     MCNAPI void _setupFrameBuilderOptimizer();
+#endif
 
     MCNAPI void _setupRenderer();
 
@@ -1591,7 +1639,8 @@ public:
 
     MCNAPI void _update();
 
-    MCAPI void _updateBiomeBlendingAndAtmosphericScattering(
+    LL_PLATVAL_SC(MCNAPI, MCAPI)
+    void _updateBiomeBlendingAndAtmosphericScattering(
         float           timeOfDay,
         float           intensityMultiplier,
         ::DimensionType dimensionId
@@ -1607,13 +1656,15 @@ public:
 
     MCNAPI void adjustClientsUISize();
 
-    MCAPI void cleanReloadMaterials();
+    LL_PLATVAL_SC(MCNAPI, MCAPI) void cleanReloadMaterials();
 
     MCNAPI void doInitializationCompleteWork(::std::function<void()> workFn);
 
-    MCAPI void endFrame();
+    LL_PLATVAL_SC(MCNAPI, MCAPI) void endFrame();
 
+#if defined(LL_PLAT_C)
     MCNAPI ::Bedrock::NotNullNonOwnerPtr<::IClientInstance> getClientInstance(::SubClientId subid);
+#endif
 
     MCNAPI ::Bedrock::NonOwnerPointer<::Social::ManagedChat::ManagedChatClient> getManagedChatClient();
 
@@ -1635,18 +1686,44 @@ public:
 
     MCNAPI void tickInput();
 
+#if defined(LL_PLAT_C)
+    MCNAPI bool tryGetIdForNewSubClient(int controllerId, ::SubClientId& outNewClientId, bool isInitialCheck) const;
+#endif
+
+#if defined(LL_PLAT_A)
     MCNAPI bool
     tryGetIdForNewSubClient(int controllerId, ::SubClientId& outNewClientId, bool const isInitialCheck) const;
+#endif
 
     MCNAPI void updateAudio(::Bedrock::NotNullNonOwnerPtr<::IClientInstance> const& client, ::Timer const& timer);
 
-    MCAPI void updateGraphics(::Bedrock::NotNullNonOwnerPtr<::IClientInstance> const& client, ::Timer const& timer);
+    LL_PLATVAL_SC(MCNAPI, MCAPI)
+    void updateGraphics(::Bedrock::NotNullNonOwnerPtr<::IClientInstance> const& client, ::Timer const& timer);
+
+#if defined(LL_PLAT_A)
+    MCNAPI ::std::shared_ptr<::ClientInstance>
+    _createClientInstance(::SubClientId id, ::LatencyGraphDisplay* latencyDisplay, int controller);
+#endif
+    // NOLINTEND
+
+public:
+    // prevent constructor by default
+    // NOLINTBEGIN
+    MinecraftGame& operator=(MinecraftGame const&);
+    MinecraftGame();
+    MinecraftGame(MinecraftGame const&);
     // NOLINTEND
 
 public:
     // constructor thunks
     // NOLINTBEGIN
-    MCNAPI void* $ctor(::MinecraftGameArguments&& args);
+    MCNAPI void* $constructor(::MinecraftGameArguments&& args);
+    // NOLINTEND
+
+public:
+    // destructor thunk
+    // NOLINTBEGIN
+    MCNAPI void $destructor();
     // NOLINTEND
 
 public:
@@ -1662,7 +1739,7 @@ public:
 
     MCNAPI void $audioEngineOff();
 
-    MCAPI void $update();
+    LL_PLATVAL_SC(MCNAPI, MCAPI) void $update();
 
     MCNAPI void $play(::std::string const& name, ::Vec3 const& pos, float volume, float pitch);
 
@@ -1714,9 +1791,9 @@ public:
 
     MCNAPI void $onLowMemory(::LowMemorySeverity);
 
-    MCAPI void $onAppFocusLost();
+    LL_PLATVAL_SC(MCNAPI, MCAPI) void $onAppFocusLost();
 
-    MCAPI void $onAppFocusGained();
+    LL_PLATVAL_SC(MCNAPI, MCAPI) void $onAppFocusGained();
 
     MCNAPI void $onAppPaused();
 
@@ -1830,13 +1907,14 @@ public:
         ::PlayerJoinWorldContext                  context
     );
 
-    MCAPI ::Bedrock::Threading::Async<void> $joinMultiplayerGame(
+    LL_PLATVAL_SC(MCNAPI, MCAPI)::Bedrock::Threading::Async<void> $joinMultiplayerGame(
         ::Social::MultiplayerGameInfo const& gameInfo,
         ::PlayerJoinWorldContext             context,
         ::OnlineSafetyDialogVisibility       onlineSafetyDialogVisibility
     );
 
-    MCAPI void $joinMultiplayerWithAddress(
+    LL_PLATVAL_SC(MCNAPI, MCAPI)
+    void $joinMultiplayerWithAddress(
         ::Social::GameConnectionInfo gameConnection,
         bool                         joiningLocalServer,
         ::std::string const&         serverName,
@@ -1846,7 +1924,8 @@ public:
         ::PlayerJoinWorldContext     context
     );
 
-    MCAPI void $joinRemoteServerWithAddress(
+    LL_PLATVAL_SC(MCNAPI, MCAPI)
+    void $joinRemoteServerWithAddress(
         ::Social::GameConnectionInfo gameConnection,
         ::std::string const&         serverName,
         ::std::string const&         worldName,
@@ -2005,6 +2084,10 @@ public:
 
     MCNAPI ::Bedrock::NonOwnerPointer<::LinkedAssetValidator> $getLinkedAssetValidator() const;
 
+#if defined(LL_PLAT_C)
+    MCNAPI ::Bedrock::NonOwnerPointer<::LinkedAssetValidator> $getLinkedAssetValidator();
+#endif
+
     MCNAPI bool $isMultiplayerServiceManagerReady() const;
 
     MCNAPI ::Bedrock::NotNullNonOwnerPtr<::Social::MultiplayerServiceManager> $getMultiplayerServiceManager() const;
@@ -2031,9 +2114,9 @@ public:
 
     MCNAPI bool $isStartingGame() const;
 
-    MCNAPI bool $isSplitscreenJoinEnabled() const;
+    LL_PLATVAL_SC(MCNAPI, MCAPI) bool $isSplitscreenJoinEnabled() const;
 
-    MCNAPI bool $canAddSplitscreenSubClient(int controllerId) const;
+    LL_PLATVAL_SC(MCNAPI, MCAPI) bool $canAddSplitscreenSubClient(int controllerId) const;
 
     MCNAPI void $addSubClientInstanceAndAssociateToUser(int controllerId);
 
@@ -2042,9 +2125,15 @@ public:
     MCNAPI ::Bedrock::PubSub::Subscription
     $registerSplitScreenChangedListener(::std::function<void(uchar)> callback) const;
 
-    MCNAPI uchar $getSplitScreenCount() const;
+    LL_PLATVAL_SC(MCNAPI, MCAPI) uchar $getSplitScreenCount() const;
 
+#if defined(LL_PLAT_C)
+    MCNAPI float $calculateScreenSizeToResolutionScalar(int width, int height) const;
+#endif
+
+#if defined(LL_PLAT_A)
     MCNAPI float $calculateScreenSizeToResolutionScalar(int const width, int const height) const;
+#endif
 
     MCNAPI ::Bedrock::NotNullNonOwnerPtr<::GlobalResourcesCrashRecovery const> $GetGlobalResourcesCrashRecovery() const;
 
@@ -2160,6 +2249,10 @@ public:
 
     MCNAPI ::Bedrock::NotNullNonOwnerPtr<::ActorResourceDefinitionGroup> $getActorResourceDefinitionGroupMutable();
 
+#if defined(LL_PLAT_A)
+    MCNAPI ::Bedrock::NonOwnerPointer<::LinkedAssetValidator> $getLinkedAssetValidator();
+#endif
+
     MCNAPI ::Bedrock::NotNullNonOwnerPtr<::OreUI::IResourceAllowList> $getOreUIResourceAllowList();
 
     MCNAPI ::Bedrock::Threading::Async<::Core::PathBuffer<::std::string>>
@@ -2167,7 +2260,7 @@ public:
 
     MCNAPI void $onActiveResourcePacksChanged(::ResourcePackManager& mgr);
 
-    MCAPI bool $onFullPackStackInvalid();
+    LL_PLATVAL_SC(MCNAPI, MCAPI) bool $onFullPackStackInvalid();
 
     MCNAPI void $onLanguageSubpacksChanged();
 
@@ -2195,7 +2288,7 @@ public:
 
     MCNAPI ::Bedrock::NotNullNonOwnerPtr<::DateManager> $getDateManager() const;
 
-    MCNAPI void $grabMouse();
+    LL_PLATVAL_SC(MCNAPI, MCAPI) void $grabMouse();
 
     MCNAPI void $releaseMouse();
 
@@ -2212,7 +2305,7 @@ public:
 
     MCNAPI bool $isHostingLocalDedicatedServer() const;
 
-    MCAPI void $shutdownServer();
+    LL_PLATVAL_SC(MCNAPI, MCAPI) void $shutdownServer();
 
     MCNAPI void $pauseContentDownloads();
 
@@ -2226,7 +2319,7 @@ public:
 
     MCNAPI void $resetThreadCallbacks();
 
-    MCAPI bool $isInGame() const;
+    LL_PLATVAL_SC(MCNAPI, MCAPI) bool $isInGame() const;
 
     MCNAPI bool $isInServer() const;
 
@@ -2348,9 +2441,72 @@ public:
 
     MCNAPI ::Bedrock::NotNullNonOwnerPtr<::DevConsoleLogger> $getDevConsoleLogger() const;
 
-    MCAPI void $completeServerStartup(
+    LL_PLATVAL_SC(MCNAPI, MCAPI)
+    void $completeServerStartup(
         ::std::shared_ptr<::LocalServerLauncher::ServerInitData> serverInitData,
         ::LocalServerLauncher::ServerLaunchResult&&              result
     );
     // NOLINTEND
+
+public:
+    // vftables
+    // NOLINTBEGIN
+#if defined(LL_PLAT_A)
+    MCNAPI static void** $vftable();
+
+    MCNAPI static void** $vftableForApp();
+
+    MCNAPI static void** $vftableForAppExtensionsOwner();
+
+    MCNAPI static void** $vftableForAppPlatformListener();
+
+    MCNAPI static void** $vftableForI18nObserver();
+
+    MCNAPI static void** $vftableForIClientInstances();
+
+    MCNAPI static void** $vftableForIGameEventNotifier();
+
+    MCNAPI static void** $vftableForIGameServerStartup();
+
+    MCNAPI static void** $vftableForILayoutServiceProvider();
+
+    MCNAPI static void** $vftableForIMinecraftApp();
+
+    MCNAPI static void** $vftableForIMultiPlayerServices();
+
+    MCNAPI static void** $vftableForINetworkGameConnector();
+
+    MCNAPI static void** $vftableForISplitScreenChangedPublisher();
+
+    MCNAPI static void** $vftableForLevelListener();
+
+    MCNAPI static void** $vftableForILocalServerLauncherImpl();
+
+    MCNAPI static void** $vftableForOptionsObserver();
+
+    MCNAPI static void** $vftableForResourcePackListener();
+
+    MCNAPI static void** $vftableForIGameServerShutdown();
+
+    MCNAPI static void** $vftableForIWorldTransfer();
+
+    MCNAPI static void** $vftableForCredentialsObserver();
+#endif
+    // NOLINTEND
 };
+
+// virtual function this bases
+// NOLINTBEGIN
+// clang-format off
+#if defined(LL_PLAT_C)
+LL_VIRTUAL_THIS_BASE(::MinecraftGame, $onAppFocusLost, void(), ::AppPlatformListener);
+LL_VIRTUAL_THIS_BASE(::MinecraftGame, $onAppFocusGained, void(), ::AppPlatformListener);
+LL_VIRTUAL_THIS_BASE(::MinecraftGame, $joinMultiplayerGame, ::Bedrock::Threading::Async<void>(::Social::MultiplayerGameInfo const&, ::PlayerJoinWorldContext, ::OnlineSafetyDialogVisibility), ::INetworkGameConnector);
+LL_VIRTUAL_THIS_BASE(::MinecraftGame, $joinRemoteServerWithAddress, void(::Social::GameConnectionInfo, ::std::string const&, ::std::string const&, ::NetworkType, ::std::shared_ptr<bool>, ::PlayerJoinWorldContext), ::INetworkGameConnector);
+LL_VIRTUAL_THIS_BASE(::MinecraftGame, $getSplitScreenCount, uchar() const, ::ISplitScreenChangedPublisher);
+LL_VIRTUAL_THIS_BASE(::MinecraftGame, $onFullPackStackInvalid, bool(), ::ResourcePackListener);
+LL_VIRTUAL_THIS_BASE(::MinecraftGame, $onLanguageChanged, void(::std::string const&, bool), ::I18nObserver);
+LL_VIRTUAL_THIS_BASE(::MinecraftGame, $completeServerStartup, void(::std::shared_ptr<::LocalServerLauncher::ServerInitData>, ::LocalServerLauncher::ServerLaunchResult&&), ::LocalServerLauncher::ILocalServerLauncherImpl);
+#endif
+// clang-format on
+// NOLINTEND

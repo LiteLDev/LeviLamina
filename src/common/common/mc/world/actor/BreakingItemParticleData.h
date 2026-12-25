@@ -9,9 +9,21 @@ struct BreakingItemParticleData {
 public:
     // member variables
     // NOLINTBEGIN
-    ::ll::TypedStorage<4, 4, ::ParticleType> mType;
-    ::ll::TypedStorage<4, 4, uint>           mNumParticles;
-    ::ll::TypedStorage<4, 4, float>          mSize;
-    ::ll::TypedStorage<4, 4, float>          mSpeedModifier;
+    ::ParticleType mType;
+    uint           mNumParticles;
+    float          mSize;
+    float          mSpeedModifier;
+    // NOLINTEND
+
+public:
+    // special member functions without symbols
+    // NOLINTBEGIN
+    explicit BreakingItemParticleData(::ParticleType);
+    // NOLINTEND
+
+public:
+    // prevent constructor by default
+    // NOLINTBEGIN
+    BreakingItemParticleData();
     // NOLINTEND
 };

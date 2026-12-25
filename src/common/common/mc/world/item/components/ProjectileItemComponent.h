@@ -13,6 +13,10 @@
 class Actor;
 class BlockSource;
 class Container;
+#if defined(LL_PLAT_A)
+class HashedString;
+class ItemStack;
+#endif
 class Player;
 class SemVersion;
 class Vec3;
@@ -25,30 +29,47 @@ class ProjectileItemComponent : public ::NetworkedItemComponent<::ProjectileItem
 public:
     // member variables
     // NOLINTBEGIN
-    ::ll::TypedStorage<4, 4, float>                         mMinCriticalPower;
-    ::ll::TypedStorage<8, 176, ::ActorDefinitionIdentifier> mActorIdentifier;
+    float                       mMinCriticalPower;
+    ::ActorDefinitionIdentifier mActorIdentifier;
     // NOLINTEND
 
 public:
-    // prevent constructor by default
-    ProjectileItemComponent();
+    // virtual functions
+    // NOLINTBEGIN
+    virtual ~ProjectileItemComponent() /*override*/ = default;
+    // NOLINTEND
 
 public:
     // member functions
     // NOLINTBEGIN
+    MCNAPI ProjectileItemComponent(::ActorType actorType, float minCriticalPower);
+
     MCNAPI explicit ProjectileItemComponent(::SharedTypes::v1_20_50::ProjectileItemComponent component);
 
-    MCNAPI ProjectileItemComponent(::ActorType actorType, float minCriticalPower);
+#if defined(LL_PLAT_A)
+    MCNAPI ::Actor*
+    createProjectileActor(::BlockSource& region, ::ItemStack const&, ::Vec3 const& pos, ::Vec3 const& direction) const;
+#endif
 
     MCNAPI bool dispense(::BlockSource& region, ::Container& container, int slot, ::Vec3 const& pos, uchar face) const;
 
-    MCAPI ::Actor* shootProjectile(
+#if defined(LL_PLAT_A)
+    MCNAPI ::Vec3 getShootDir(::Player const& player, float const angleOffset) const;
+#endif
+
+    LL_PLATVAL_CA(MCAPI, MCNAPI)::Actor* shootProjectile(
         ::BlockSource& region,
         ::Vec3 const&  aimPos,
         ::Vec3 const&  aimDir,
         float          power,
         ::Player*      player
     ) const;
+    // NOLINTEND
+
+public:
+    // special member functions without symbols
+    // NOLINTBEGIN
+    ProjectileItemComponent() = default;
     // NOLINTEND
 
 public:
@@ -59,14 +80,26 @@ public:
         ::std::vector<::AllExperiments> const& requiredToggles,
         ::std::optional<::SemVersion>          releasedMinFormatVersion
     );
+
+#if defined(LL_PLAT_A)
+    MCNAPI static ::HashedString const& getIdentifier();
+#endif
     // NOLINTEND
 
 public:
     // constructor thunks
     // NOLINTBEGIN
-    MCNAPI void* $ctor(::SharedTypes::v1_20_50::ProjectileItemComponent component);
+    MCNAPI void* $constructor(::ActorType actorType, float minCriticalPower);
 
-    MCNAPI void* $ctor(::ActorType actorType, float minCriticalPower);
+    MCNAPI void* $constructor(::SharedTypes::v1_20_50::ProjectileItemComponent component);
+    // NOLINTEND
+
+public:
+    // destructor thunk
+    // NOLINTBEGIN
+#if defined(LL_PLAT_A)
+    MCNAPI void $destructor();
+#endif
     // NOLINTEND
 
 public:

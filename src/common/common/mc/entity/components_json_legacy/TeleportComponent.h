@@ -16,32 +16,72 @@ class TeleportComponent {
 public:
     // member variables
     // NOLINTBEGIN
-    ::ll::TypedStorage<1, 1, bool>                mRandomTeleports;
-    ::ll::TypedStorage<1, 1, bool>                mTeleportsOnProjectileHit;
-    ::ll::TypedStorage<8, 64, ::ActorFilterGroup> mProjectileFilter;
-    ::ll::TypedStorage<4, 4, int>                 mMinTeleportTime;
-    ::ll::TypedStorage<4, 4, int>                 mMaxTeleportTime;
-    ::ll::TypedStorage<4, 12, ::Vec3>             mRandomTeleportCube;
-    ::ll::TypedStorage<4, 4, float>               mTargetDistance;
-    ::ll::TypedStorage<4, 4, float>               mTargetTeleportChance;
-    ::ll::TypedStorage<4, 4, float>               mLightTeleportChance;
-    ::ll::TypedStorage<4, 4, float>               mDarkTeleportChance;
-    ::ll::TypedStorage<4, 4, int>                 mTeleportTime;
+    bool               mRandomTeleports;
+    bool               mTeleportsOnProjectileHit;
+    ::ActorFilterGroup mProjectileFilter;
+    int                mMinTeleportTime;
+    int                mMaxTeleportTime;
+    ::Vec3             mRandomTeleportCube;
+    float              mTargetDistance;
+    float              mTargetTeleportChance;
+    float              mLightTeleportChance;
+    float              mDarkTeleportChance;
+    int                mTeleportTime;
     // NOLINTEND
 
 public:
     // member functions
     // NOLINTBEGIN
+#if defined(LL_PLAT_A)
+    MCNAPI TeleportComponent();
+
+    MCNAPI float getDarkTeleportChance();
+
+    MCNAPI float getLightTeleportChance();
+
+    MCNAPI int getMaxTeleportTime();
+
+    MCNAPI int getMinTeleportTime();
+
+    MCNAPI bool getRandomTeleports();
+
+    MCNAPI float getTargetDistance();
+
+    MCNAPI float getTargetTeleportChance();
+
+    MCNAPI int getTeleportTime();
+#endif
+
     MCNAPI void initFromDefinition(::Actor& actor);
 
     MCNAPI void initFromDefinition(::SharedTypes::v1_26_60::TeleportComponentDefinition const& definition);
 
     MCNAPI bool randomTeleport(::Actor& owner);
 
+#if defined(LL_PLAT_A)
+    MCNAPI void setTeleportTime(int teleportTime);
+#endif
+
     MCNAPI bool teleport(::Actor& owner, ::Vec3 const& pos);
 
     MCNAPI bool teleportTowards(::Actor& owner, ::Actor const& target);
 
     MCNAPI bool tryTeleportFromProjectileHit(::Actor& owner, ::Actor const& projectile);
+    // NOLINTEND
+
+public:
+    // special member functions without symbols
+    // NOLINTBEGIN
+#if !defined(LL_PLAT_A)
+    TeleportComponent() = default;
+#endif
+    // NOLINTEND
+
+public:
+    // constructor thunks
+    // NOLINTBEGIN
+#if defined(LL_PLAT_A)
+    MCNAPI void* $constructor();
+#endif
     // NOLINTEND
 };

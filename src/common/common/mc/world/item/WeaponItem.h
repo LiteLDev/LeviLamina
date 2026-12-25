@@ -16,23 +16,17 @@ class ItemStackBase;
 class Level;
 class Mob;
 class Player;
-struct ItemTier;
 namespace Bedrock::Safety { class RedactableString; }
+struct ItemTier;
 // clang-format on
 
 class WeaponItem : public ::Item {
 public:
     // member variables
     // NOLINTBEGIN
-    ::ll::TypedStorage<4, 4, int>               mDamage;
-    ::ll::TypedStorage<8, 8, ::ItemTier const&> mTier;
+    int               mDamage;
+    ::ItemTier const& mTier;
     // NOLINTEND
-
-public:
-    // prevent constructor by default
-    WeaponItem& operator=(WeaponItem const&);
-    WeaponItem(WeaponItem const&);
-    WeaponItem();
 
 public:
     // virtual functions
@@ -59,14 +53,61 @@ public:
 
     virtual int getEnchantValue() const /*override*/;
 
+#if !defined(LL_PLAT_A)
+    virtual void appendFormattedHovertext(
+        ::ItemStackBase const&               stack,
+        ::Level&                             level,
+        ::Bedrock::Safety::RedactableString& hovertext,
+        bool                                 showCategory
+    ) const /*override*/;
+#endif
+
+#if defined(LL_PLAT_A)
     virtual void appendFormattedHovertext(
         ::ItemStackBase const&               stack,
         ::Level&                             level,
         ::Bedrock::Safety::RedactableString& hovertext,
         bool const                           showCategory
-    ) const /*override*/;
+    ) const;
+#endif
 
     virtual bool canDestroyInCreative() const /*override*/;
+
+    virtual ~WeaponItem() /*override*/ = default;
+    // NOLINTEND
+
+public:
+    // member functions
+    // NOLINTBEGIN
+#if defined(LL_PLAT_A)
+    MCNAPI WeaponItem(::std::string const& name, int id, ::ItemTier const& tier);
+
+    MCNAPI void setAttackDamage(int damage);
+#endif
+    // NOLINTEND
+
+public:
+    // special member functions without symbols
+    // NOLINTBEGIN
+#if !defined(LL_PLAT_A)
+    WeaponItem(::std::string const& name, int id, ::ItemTier const& tier);
+#endif
+    // NOLINTEND
+
+public:
+    // prevent constructor by default
+    // NOLINTBEGIN
+    WeaponItem& operator=(WeaponItem const&);
+    WeaponItem();
+    WeaponItem(WeaponItem const&);
+    // NOLINTEND
+
+public:
+    // constructor thunks
+    // NOLINTBEGIN
+#if defined(LL_PLAT_A)
+    MCNAPI void* $constructor(::std::string const& name, int id, ::ItemTier const& tier);
+#endif
     // NOLINTEND
 
 public:
@@ -82,9 +123,10 @@ public:
 
     MCNAPI ::ItemStack& $use(::ItemStack& instance, ::Player& player, ::HandSlot handSlot) const;
 
-    MCAPI bool $canDestroySpecial(::Block const& block) const;
+    LL_PLATVAL_CA(MCAPI, MCNAPI) bool $canDestroySpecial(::Block const& block) const;
 
-    MCAPI bool $isValidRepairItem(
+    LL_PLATVAL_CA(MCAPI, MCNAPI)
+    bool $isValidRepairItem(
         ::ItemStackBase const&,
         ::ItemStackBase const&   repairItem,
         ::BaseGameVersion const& baseGameVersion
@@ -94,16 +136,25 @@ public:
 
     MCNAPI int $getEnchantValue() const;
 
+#if !defined(LL_PLAT_A)
     MCAPI void $appendFormattedHovertext(
+        ::ItemStackBase const&               stack,
+        ::Level&                             level,
+        ::Bedrock::Safety::RedactableString& hovertext,
+        bool                                 showCategory
+    ) const;
+#endif
+
+#if defined(LL_PLAT_A)
+    MCNAPI void $appendFormattedHovertext(
         ::ItemStackBase const&               stack,
         ::Level&                             level,
         ::Bedrock::Safety::RedactableString& hovertext,
         bool const                           showCategory
     ) const;
+#endif
 
     MCNAPI bool $canDestroyInCreative() const;
-
-
     // NOLINTEND
 
 public:

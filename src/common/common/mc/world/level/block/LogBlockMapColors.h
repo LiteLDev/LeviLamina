@@ -9,7 +9,7 @@ struct LogBlockMapColors {
 public:
     // member variables
     // NOLINTBEGIN
-    ::ll::TypedStorage<4, 16, ::mce::Color> mTopColor;
-    ::ll::TypedStorage<4, 16, ::mce::Color> mSideColor;
+    ::mce::Color mTopColor;
+    ::mce::Color mSideColor;
     // NOLINTEND
 };

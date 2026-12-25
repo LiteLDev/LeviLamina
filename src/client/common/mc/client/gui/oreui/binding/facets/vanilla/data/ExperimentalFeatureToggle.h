@@ -17,29 +17,32 @@ class ExperimentalFeatureToggle {
 public:
     // member variables
     // NOLINTBEGIN
-    ::ll::TypedStorage<4, 4, ::AllExperiments>     mExperiment;
-    ::ll::TypedStorage<8, 32, ::std::string const> mId;
-    ::ll::TypedStorage<8, 32, ::std::string const> mTitle;
-    ::ll::TypedStorage<8, 32, ::std::string const> mDescription;
-    ::ll::TypedStorage<4, 4, int const>            mCategory;
-    ::ll::TypedStorage<1, 1, bool>                 mIsDirty;
-    ::ll::TypedStorage<8, 8, ::LevelDataWrapper*>  mLevelData;
-    ::ll::TypedStorage<1, 1, bool>                 mInitialized;
-    ::ll::TypedStorage<1, 1, bool>                 mIsToggleDisabled;
+    ::AllExperiments    mExperiment;
+    ::std::string const mId;
+    ::std::string const mTitle;
+    ::std::string const mDescription;
+    int const           mCategory;
+    bool                mIsDirty;
+    ::LevelDataWrapper* mLevelData;
+    bool                mInitialized;
+    bool                mIsToggleDisabled;
     // NOLINTEND
-
-public:
-    // prevent constructor by default
-    ExperimentalFeatureToggle& operator=(ExperimentalFeatureToggle const&);
-    ExperimentalFeatureToggle();
 
 public:
     // member functions
     // NOLINTBEGIN
-    MCNAPI ExperimentalFeatureToggle(::OreUI::ExperimentalFeatureToggle&&);
+#if defined(LL_PLAT_C)
+    MCNAPI ExperimentalFeatureToggle(
+        ::LevelDataWrapper&  levelData,
+        ::std::string const& fourCc,
+        ::AllExperiments     experiment,
+        ::std::string const& title,
+        ::std::string const& description,
+        ::ExperimentCategory category
+    );
+#endif
 
-    MCNAPI ExperimentalFeatureToggle(::OreUI::ExperimentalFeatureToggle const&);
-
+#if defined(LL_PLAT_A)
     MCNAPI ExperimentalFeatureToggle(
         ::LevelDataWrapper&        levelData,
         ::std::string const&       fourCc,
@@ -48,24 +51,57 @@ public:
         ::std::string const&       description,
         ::ExperimentCategory const category
     );
+#endif
+
+    MCNAPI ExperimentalFeatureToggle(::OreUI::ExperimentalFeatureToggle const&);
+
+#if defined(LL_PLAT_C)
+    MCNAPI ExperimentalFeatureToggle(::OreUI::ExperimentalFeatureToggle&&);
+
+    MCNAPI ~ExperimentalFeatureToggle();
+#endif
 
     MCNAPI bool getIsEnabled() const;
 
     MCNAPI bool getIsTogglePermanentlyDisabled();
 
-    MCNAPI void setIsEnabled(bool const newValue);
+#if defined(LL_PLAT_C)
+    MCNAPI void setIsEnabled(bool newValue);
+#endif
 
-    MCNAPI ~ExperimentalFeatureToggle();
+#if defined(LL_PLAT_A)
+    MCNAPI void setIsEnabled(bool const newValue);
+#endif
+    // NOLINTEND
+
+public:
+    // special member functions without symbols
+    // NOLINTBEGIN
+    ExperimentalFeatureToggle() = default;
+    // NOLINTEND
+
+public:
+    // prevent constructor by default
+    // NOLINTBEGIN
+    ExperimentalFeatureToggle& operator=(ExperimentalFeatureToggle const&);
     // NOLINTEND
 
 public:
     // constructor thunks
     // NOLINTBEGIN
-    MCNAPI void* $ctor(::OreUI::ExperimentalFeatureToggle&&);
+#if defined(LL_PLAT_C)
+    MCNAPI void* $constructor(
+        ::LevelDataWrapper&  levelData,
+        ::std::string const& fourCc,
+        ::AllExperiments     experiment,
+        ::std::string const& title,
+        ::std::string const& description,
+        ::ExperimentCategory category
+    );
+#endif
 
-    MCNAPI void* $ctor(::OreUI::ExperimentalFeatureToggle const&);
-
-    MCNAPI void* $ctor(
+#if defined(LL_PLAT_A)
+    MCNAPI void* $constructor(
         ::LevelDataWrapper&        levelData,
         ::std::string const&       fourCc,
         ::AllExperiments const     experiment,
@@ -73,12 +109,21 @@ public:
         ::std::string const&       description,
         ::ExperimentCategory const category
     );
+#endif
+
+    MCNAPI void* $constructor(::OreUI::ExperimentalFeatureToggle const&);
+
+#if defined(LL_PLAT_C)
+    MCNAPI void* $constructor(::OreUI::ExperimentalFeatureToggle&&);
+#endif
     // NOLINTEND
 
 public:
     // destructor thunk
     // NOLINTBEGIN
-    MCNAPI void $dtor();
+#if defined(LL_PLAT_C)
+    MCNAPI void $destructor();
+#endif
     // NOLINTEND
 };
 

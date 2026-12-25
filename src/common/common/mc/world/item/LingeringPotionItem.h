@@ -4,6 +4,7 @@
 
 // auto generated inclusion list
 #include "mc/world/item/HandSlot.h"
+#include "mc/world/item/Item.h"
 #include "mc/world/item/PotionItem.h"
 #include "mc/world/item/alchemy/PotionType.h"
 
@@ -12,14 +13,13 @@
 class Actor;
 class BlockSource;
 class Container;
-class Item;
 class ItemStack;
 class ItemStackBase;
 class Level;
 class Player;
 class Vec3;
-struct ResolvedItemIconInfo;
 namespace Bedrock::Safety { class RedactableString; }
+struct ResolvedItemIconInfo;
 // clang-format on
 
 class LingeringPotionItem : public ::PotionItem {
@@ -52,6 +52,38 @@ public:
 
     virtual bool dispense(::BlockSource& region, ::Container& container, int slot, ::Vec3 const& pos, uchar face) const
         /*override*/;
+
+    virtual ~LingeringPotionItem() /*override*/ = default;
+    // NOLINTEND
+
+public:
+    // member functions
+    // NOLINTBEGIN
+#if defined(LL_PLAT_A)
+    MCNAPI LingeringPotionItem(::std::string const& name, int id);
+#endif
+    // NOLINTEND
+
+public:
+    // special member functions without symbols
+    // NOLINTBEGIN
+#if !defined(LL_PLAT_A)
+    LingeringPotionItem(::std::string const& name, int id);
+#endif
+    // NOLINTEND
+
+public:
+    // prevent constructor by default
+    // NOLINTBEGIN
+    LingeringPotionItem();
+    // NOLINTEND
+
+public:
+    // constructor thunks
+    // NOLINTBEGIN
+#if defined(LL_PLAT_A)
+    MCNAPI void* $constructor(::std::string const& name, int id);
+#endif
     // NOLINTEND
 
 public:
@@ -61,7 +93,8 @@ public:
 
     MCNAPI ::Item& $setIconInfo(::std::string const& name, int id);
 
-    MCAPI void $appendFormattedHovertext(
+    LL_PLATVAL_CA(MCAPI, MCNAPI)
+    void $appendFormattedHovertext(
         ::ItemStackBase const&               stack,
         ::Level&                             level,
         ::Bedrock::Safety::RedactableString& hovertext,
@@ -74,7 +107,7 @@ public:
 
     MCNAPI bool $isThrowable() const;
 
-    MCAPI ::Actor* $createProjectileActor(
+    LL_PLATVAL_CA(MCAPI, MCNAPI)::Actor* $createProjectileActor(
         ::BlockSource&     region,
         ::ItemStack const& stack,
         ::Vec3 const&      pos,
@@ -82,8 +115,6 @@ public:
     ) const;
 
     MCNAPI bool $dispense(::BlockSource& region, ::Container& container, int slot, ::Vec3 const& pos, uchar face) const;
-
-
     // NOLINTEND
 
 public:

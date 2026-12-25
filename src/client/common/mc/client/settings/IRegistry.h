@@ -3,7 +3,6 @@
 #include "mc/_HeaderOutputPredefine.h"
 
 // auto generated inclusion list
-#include "mc/client/settings/NumberComponent.h"
 #include "mc/client/settings/SettingsType.h"
 
 // auto generated forward declare list
@@ -15,6 +14,7 @@ namespace Settings { class GroupInfoComponent; }
 namespace Settings { class OptionComponent; }
 namespace Settings { class StringComponent; }
 namespace Settings { class TextComponent; }
+namespace Settings { template <typename T0> class NumberComponent; }
 // clang-format on
 
 namespace Settings {
@@ -31,8 +31,20 @@ public:
     public:
         // member variables
         // NOLINTBEGIN
-        ::ll::TypedStorage<8, 16, ::std::string_view>      mId;
-        ::ll::TypedStorage<4, 4, ::Settings::SettingsType> mType;
+        ::std::string_view       mId;
+        ::Settings::SettingsType mType;
+        // NOLINTEND
+
+    public:
+        // special member functions without symbols
+        // NOLINTBEGIN
+        SettingId(::std::string_view, ::Settings::SettingsType);
+        // NOLINTEND
+
+    public:
+        // prevent constructor by default
+        // NOLINTBEGIN
+        SettingId();
         // NOLINTEND
     };
 

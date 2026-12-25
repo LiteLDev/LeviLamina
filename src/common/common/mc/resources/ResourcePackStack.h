@@ -9,13 +9,26 @@
 // auto generated forward declare list
 // clang-format off
 class ContentIdentity;
+#if defined(LL_PLAT_A)
+class ContentTierIncompatibleReason;
+#endif
+#if !defined(LL_PLAT_S)
 class ContentTierInfo;
+#endif
 class I18n;
 class IResourcePackRepository;
 class PackInstance;
+#if !defined(LL_PLAT_S)
 class PackReport;
+#endif
 class PackSourceReport;
+class ResourcePack;
+#if defined(LL_PLAT_A)
+namespace mce { class UUID; }
+#endif
+#if !defined(LL_PLAT_S)
 struct PackIdVersion;
+#endif
 struct PackInstanceId;
 struct UnextractablePacks;
 // clang-format on
@@ -28,8 +41,8 @@ public:
 public:
     // member variables
     // NOLINTBEGIN
-    ::ll::TypedStorage<8, 24, ::std::vector<::PackInstance>>        mStack;
-    ::ll::TypedStorage<8, 8, ::std::unique_ptr<::PackSourceReport>> mPackSourceReport;
+    ::std::vector<::PackInstance>         mStack;
+    ::std::unique_ptr<::PackSourceReport> mPackSourceReport;
     // NOLINTEND
 
 public:
@@ -37,10 +50,6 @@ public:
     add(PackInstance                                                        packInstance,
         Bedrock::NotNullNonOwnerPtr<::IResourcePackRepository const> const& repo,
         bool                                                                isDependent);
-
-public:
-    // prevent constructor by default
-    ResourcePackStack();
 
 public:
     // virtual functions
@@ -51,25 +60,35 @@ public:
 public:
     // member functions
     // NOLINTBEGIN
-#ifdef LL_PLAT_C
+#if defined(LL_PLAT_A)
+    MCNAPI ResourcePackStack();
+#endif
+
+#if !defined(LL_PLAT_S)
     MCNAPI ResourcePackStack(
         ::std::vector<::PackInstance> const&                                  packs,
         ::Bedrock::NotNullNonOwnerPtr<::IResourcePackRepository const> const& repo
     );
 #endif
 
-    MCAPI ResourcePackStack(
-        ::std::vector<::PackInstanceId> const&                                identities,
-        ::Bedrock::NotNullNonOwnerPtr<::IResourcePackRepository const> const& repo,
-        bool                                                                  anyVersion
-    );
+    LL_PLATVAL_CA(MCAPI, MCNAPI) ResourcePackStack(::std::vector<::PackInstanceId> const& identities, ::Bedrock::NotNullNonOwnerPtr<::IResourcePackRepository const> const& repo, bool anyVersion);
 
-#ifdef LL_PLAT_C
+#if defined(LL_PLAT_C)
     MCNAPI void _setLoadingReport(::Bedrock::NotNullNonOwnerPtr<::IResourcePackRepository const> const& repo);
 #endif
 
-#ifdef LL_PLAT_C
+#if defined(LL_PLAT_A)
+    MCNAPI ::ContentTierIncompatibleReason canSupportPacks(::ContentTierInfo const& contentInfoTier) const;
+
+    MCNAPI void clearPackReports();
+#endif
+
+#if !defined(LL_PLAT_S)
     MCNAPI void ensureSupportedSubpacks(::ContentTierInfo const& contentInfoTier);
+#endif
+
+#if defined(LL_PLAT_A)
+    MCNAPI void generateAssetSet();
 #endif
 
     MCNAPI ::std::vector<::std::string> getPackTelemetryNamesWithVersion(::I18n& loc, ::PackType type) const;
@@ -77,15 +96,48 @@ public:
     MCNAPI ::UnextractablePacks
     getPacksWhereAssetExtractionNotViable(::std::function<::std::string(::ContentIdentity const&)> getContentKey) const;
 
-    MCAPI void getSplitStacks(::ResourcePackStack& clientStack, ::ResourcePackStack& serverStack) const;
+    LL_PLATVAL_CA(MCAPI, MCNAPI)
+    void getSplitStacks(::ResourcePackStack& clientStack, ::ResourcePackStack& serverStack) const;
 
-#ifdef LL_PLAT_C
+#if !defined(LL_PLAT_S)
     MCNAPI ::std::vector<::PackInstanceId> getStackAsIdentities() const;
+#endif
 
+#if defined(LL_PLAT_A)
+    MCNAPI bool hasCapabilityInStack(::std::string_view capability) const;
+
+    MCNAPI bool hasPlatformLockedContent() const;
+
+    MCNAPI bool hasRestrictedContent() const;
+
+    MCNAPI bool isOnStack(::mce::UUID const& packId) const;
+#endif
+
+#if !defined(LL_PLAT_S)
     MCNAPI bool isOnStack(::PackIdVersion const& packIdentity) const;
+#endif
 
+#if defined(LL_PLAT_A)
+    MCNAPI void iteratePacks(::std::function<void(::PackInstance const&)> const& callback) const;
+#endif
+
+#if !defined(LL_PLAT_S)
     MCNAPI void mergePackReports(::std::unordered_map<::PackInstanceId, ::PackReport>& packReports);
+#endif
 
+#if defined(LL_PLAT_A)
+    MCNAPI void onLoadingFinished();
+
+    MCNAPI void removeDuplicates();
+
+    MCNAPI bool removeIf(::std::function<bool(::PackInstance const&)> const& callback);
+
+    MCNAPI void removeInvalidPacks();
+
+    MCNAPI void removeUnsupportedPacks(::ContentTierInfo const& contentInfoTier);
+#endif
+
+#if !defined(LL_PLAT_S)
     MCNAPI void serialize(::std::ostream& fileStream) const;
 
     MCNAPI bool supportsVibrantVisuals() const;
@@ -93,9 +145,39 @@ public:
     // NOLINTEND
 
 public:
+    // special member functions without symbols
+    // NOLINTBEGIN
+#if !defined(LL_PLAT_A)
+    ResourcePackStack() = default;
+#endif
+
+    ResourcePackStack(::ResourcePackStack&&) = default;
+
+#if defined(LL_PLAT_S)
+    ResourcePackStack(
+        ::std::vector<::PackInstance> const&                                  packs,
+        ::Bedrock::NotNullNonOwnerPtr<::IResourcePackRepository const> const& repo
+    );
+#endif
+
+    ResourcePackStack(
+        ::std::vector<::gsl::not_null<::std::shared_ptr<::ResourcePack>>> const&,
+        ::Bedrock::NotNullNonOwnerPtr<::IResourcePackRepository const> const&
+    );
+    // NOLINTEND
+
+public:
+    // prevent constructor by default
+    // NOLINTBEGIN
+    ResourcePackStack& operator=(ResourcePackStack const&);
+    ResourcePackStack(ResourcePackStack const&);
+    // NOLINTEND
+
+public:
     // static functions
     // NOLINTBEGIN
-    MCAPI static void _populateDependencies(
+    LL_PLATVAL_CA(MCAPI, MCNAPI)
+    static void _populateDependencies(
         ::std::vector<::PackInstance>&                                        packStack,
         ::PackInstance&                                                       packInstance,
         ::Bedrock::NotNullNonOwnerPtr<::IResourcePackRepository const> const& repo,
@@ -103,13 +185,18 @@ public:
         ::std::optional<::std::string> const&                                 levelId
     );
 
-    MCAPI static ::std::unique_ptr<::ResourcePackStack> deserialize(
+#if defined(LL_PLAT_A)
+    MCNAPI static ::std::vector<::PackInstanceId> deserialize(::std::string_view fileData);
+#endif
+
+    LL_PLATVAL_CA(MCAPI, MCNAPI)
+    static ::std::unique_ptr<::ResourcePackStack> deserialize(
         ::std::string_view                                                    fileData,
         ::Bedrock::NotNullNonOwnerPtr<::IResourcePackRepository const> const& repo,
         ::std::optional<::std::string>                                        levelId
     );
 
-#ifdef LL_PLAT_C
+#if !defined(LL_PLAT_S)
     MCNAPI static ::std::unique_ptr<::ResourcePackStack> deserialize(
         ::std::vector<::PackInstanceId> const&                                ids,
         ::Bedrock::NotNullNonOwnerPtr<::IResourcePackRepository const> const& repo,
@@ -121,14 +208,19 @@ public:
 public:
     // constructor thunks
     // NOLINTBEGIN
-#ifdef LL_PLAT_C
-    MCNAPI void* $ctor(
+#if defined(LL_PLAT_A)
+    MCNAPI void* $constructor();
+#endif
+
+#if !defined(LL_PLAT_S)
+    MCNAPI void* $constructor(
         ::std::vector<::PackInstance> const&                                  packs,
         ::Bedrock::NotNullNonOwnerPtr<::IResourcePackRepository const> const& repo
     );
 #endif
 
-    MCAPI void* $ctor(
+    LL_PLATVAL_CA(MCAPI, MCNAPI)
+    void* $constructor(
         ::std::vector<::PackInstanceId> const&                                identities,
         ::Bedrock::NotNullNonOwnerPtr<::IResourcePackRepository const> const& repo,
         bool                                                                  anyVersion
@@ -138,7 +230,7 @@ public:
 public:
     // destructor thunk
     // NOLINTBEGIN
-    MCNAPI void $dtor();
+    MCNAPI void $destructor();
     // NOLINTEND
 
 public:

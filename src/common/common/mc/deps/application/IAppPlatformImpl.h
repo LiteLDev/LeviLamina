@@ -5,9 +5,9 @@
 // auto generated forward declare list
 // clang-format off
 class AppPlatform;
+class IClientAppPlatformImpl;
 namespace Bedrock::PubSub { class Subscription; }
 namespace Core { class LoadTimeProfiler; }
-class IClientAppPlatformImpl;
 // clang-format on
 
 class IAppPlatformImpl {

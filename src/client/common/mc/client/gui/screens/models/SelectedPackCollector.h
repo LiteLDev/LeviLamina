@@ -19,8 +19,8 @@ class SelectedPackCollector : public ::SkinPackCollector {
 public:
     // member variables
     // NOLINTBEGIN
-    ::ll::TypedStorage<8, 16, ::mce::UUID> mSelectedPackId;
-    ::ll::TypedStorage<1, 1, bool>         mCheckComplete;
+    ::mce::UUID mSelectedPackId;
+    bool        mCheckComplete;
     // NOLINTEND
 
 public:
@@ -38,5 +38,17 @@ public:
         ::std::vector<::std::shared_ptr<::SkinPackModel>>&,
         ::std::unordered_set<::mce::UUID>&
     ) /*override*/;
+    // NOLINTEND
+
+public:
+    // special member functions without symbols
+    // NOLINTBEGIN
+    explicit SelectedPackCollector(::mce::UUID);
+    // NOLINTEND
+
+public:
+    // prevent constructor by default
+    // NOLINTBEGIN
+    SelectedPackCollector();
     // NOLINTEND
 };

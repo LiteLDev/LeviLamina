@@ -8,22 +8,17 @@
 // auto generated forward declare list
 // clang-format off
 class Mob;
+struct GoalId;
 // clang-format on
 
 class EatCarriedItemGoal : public ::BaseGoal {
 public:
     // member variables
     // NOLINTBEGIN
-    ::ll::TypedStorage<8, 8, ::Mob&> mMob;
-    ::ll::TypedStorage<8, 8, uint64> mStartDelay;
-    ::ll::TypedStorage<8, 8, uint64> mStartDelayCounter;
+    ::Mob& mMob;
+    uint64 mStartDelay;
+    uint64 mStartDelayCounter;
     // NOLINTEND
-
-public:
-    // prevent constructor by default
-    EatCarriedItemGoal& operator=(EatCarriedItemGoal const&);
-    EatCarriedItemGoal(EatCarriedItemGoal const&);
-    EatCarriedItemGoal();
 
 public:
     // virtual functions
@@ -39,24 +34,58 @@ public:
     virtual bool canContinueToUse() /*override*/;
 
     virtual void appendDebugInfo(::std::string& str) const /*override*/;
+
+    virtual ~EatCarriedItemGoal() /*override*/ = default;
+    // NOLINTEND
+
+public:
+    // member functions
+    // NOLINTBEGIN
+#if defined(LL_PLAT_A)
+    MCNAPI EatCarriedItemGoal(::Mob& mob, ::std::string name, ::GoalId const& goalId);
+#endif
+    // NOLINTEND
+
+public:
+    // special member functions without symbols
+    // NOLINTBEGIN
+    explicit EatCarriedItemGoal(::Mob&);
+
+#if !defined(LL_PLAT_A)
+    EatCarriedItemGoal(::Mob& mob, ::std::string name, ::GoalId const& goalId);
+#endif
+    // NOLINTEND
+
+public:
+    // prevent constructor by default
+    // NOLINTBEGIN
+    EatCarriedItemGoal& operator=(EatCarriedItemGoal const&);
+    EatCarriedItemGoal();
+    EatCarriedItemGoal(EatCarriedItemGoal const&);
+    // NOLINTEND
+
+public:
+    // constructor thunks
+    // NOLINTBEGIN
+#if defined(LL_PLAT_A)
+    MCNAPI void* $constructor(::Mob& mob, ::std::string name, ::GoalId const& goalId);
+#endif
     // NOLINTEND
 
 public:
     // virtual function thunks
     // NOLINTBEGIN
-    MCAPI bool $canUse();
+    LL_PLATVAL_CA(MCAPI, MCNAPI) bool $canUse();
 
     MCNAPI void $start();
 
     MCNAPI void $stop();
 
-    MCAPI void $tick();
+    LL_PLATVAL_CA(MCAPI, MCNAPI) void $tick();
 
-    MCAPI bool $canContinueToUse();
+    LL_PLATVAL_CA(MCAPI, MCNAPI) bool $canContinueToUse();
 
     MCNAPI void $appendDebugInfo(::std::string& str) const;
-
-
     // NOLINTEND
 
 public:

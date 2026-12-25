@@ -8,18 +8,32 @@ struct MusicInfo {
 public:
     // member variables
     // NOLINTBEGIN
-    ::ll::UntypedStorage<8, 32> mUnk5e322c;
-    ::ll::UntypedStorage<8, 32> mUnkfc93ac;
-    ::ll::UntypedStorage<8, 40> mUnkf54897;
-    ::ll::UntypedStorage<8, 40> mUnk4b7bce;
-    ::ll::UntypedStorage<8, 56> mUnk98c6d3;
+    ::ll::UntypedStorage<8, 32>                    mUnkd0bed8;
+    ::ll::UntypedStorage<8, 32>                    mUnk4eb714;
+    ::ll::UntypedStorage<8, LL_PLATVAL_CA(40, 32)> mUnk712778;
+    ::ll::UntypedStorage<8, LL_PLATVAL_CA(40, 32)> mUnka73e14;
+    ::ll::UntypedStorage<8, 56>                    mUnke7e8d7;
+    // NOLINTEND
+
+public:
+    // member functions
+    // NOLINTBEGIN
+    MCNAPI ~MusicInfo();
     // NOLINTEND
 
 public:
     // prevent constructor by default
+    // NOLINTBEGIN
     MusicInfo& operator=(MusicInfo const&);
-    MusicInfo(MusicInfo const&);
     MusicInfo();
+    MusicInfo(MusicInfo const&);
+    // NOLINTEND
+
+public:
+    // destructor thunk
+    // NOLINTBEGIN
+    MCNAPI void $destructor();
+    // NOLINTEND
 };
 
 } // namespace ServerSoundRuntime

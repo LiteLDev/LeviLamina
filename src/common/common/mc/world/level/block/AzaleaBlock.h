@@ -3,8 +3,8 @@
 #include "mc/_HeaderOutputPredefine.h"
 
 // auto generated inclusion list
-#include "mc/deps/core/utility/optional_ref.h"
 #include "mc/world/item/FertilizerType.h"
+#include "mc/world/level/block/BlockType.h"
 #include "mc/world/level/block/FoliageBlock.h"
 
 // auto generated forward declare list
@@ -16,13 +16,10 @@ class BlockPos;
 class BlockSource;
 class GetCollisionShapeInterface;
 class IConstBlockSource;
+template <typename T0> class optional_ref;
 // clang-format on
 
 class AzaleaBlock : public ::FoliageBlock {
-public:
-    // prevent constructor by default
-    AzaleaBlock();
-
 public:
     // virtual functions
     // NOLINTBEGIN
@@ -45,6 +42,8 @@ public:
     virtual bool isLavaBlocking() const /*override*/;
 
     virtual bool mayPlaceOn(::BlockSource& region, ::BlockPos const& pos) const /*override*/;
+
+    virtual ~AzaleaBlock() /*override*/ = default;
     // NOLINTEND
 
 public:
@@ -54,9 +53,15 @@ public:
     // NOLINTEND
 
 public:
+    // prevent constructor by default
+    // NOLINTBEGIN
+    AzaleaBlock();
+    // NOLINTEND
+
+public:
     // constructor thunks
     // NOLINTBEGIN
-    MCNAPI void* $ctor(::std::string const& nameId, int id);
+    MCNAPI void* $constructor(::std::string const& nameId, int id);
     // NOLINTEND
 
 public:
@@ -69,8 +74,8 @@ public:
         ::optional_ref<::GetCollisionShapeInterface const> entity
     ) const;
 
-    MCAPI bool
-    $onFertilized(::BlockSource& region, ::BlockPos const& pos, ::Actor* actor, ::FertilizerType fType) const;
+    LL_PLATVAL_CA(MCAPI, MCNAPI)
+    bool $onFertilized(::BlockSource& region, ::BlockPos const& pos, ::Actor* actor, ::FertilizerType fType) const;
 
     MCNAPI bool $canBeFertilized(::BlockSource& region, ::BlockPos const& pos, ::Block const& aboveBlock) const;
 
@@ -78,9 +83,7 @@ public:
 
     MCNAPI bool $isLavaBlocking() const;
 
-    MCAPI bool $mayPlaceOn(::BlockSource& region, ::BlockPos const& pos) const;
-
-
+    LL_PLATVAL_CA(MCAPI, MCNAPI) bool $mayPlaceOn(::BlockSource& region, ::BlockPos const& pos) const;
     // NOLINTEND
 
 public:

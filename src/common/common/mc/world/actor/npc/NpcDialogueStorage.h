@@ -12,12 +12,16 @@ class NpcDialogueStorage {
 public:
     // member variables
     // NOLINTBEGIN
-    ::ll::TypedStorage<8, 64, ::std::unordered_map<::std::string, ::NpcDialogueScene>> mScenes;
+    ::std::unordered_map<::std::string, ::NpcDialogueScene> mScenes;
     // NOLINTEND
 
 public:
     // member functions
     // NOLINTBEGIN
+#if defined(LL_PLAT_A)
+    MCNAPI ::NpcDialogueScene* getScene(::std::string const& sceneName);
+#endif
+
     MCNAPI ::NpcDialogueScene const* getScene(::std::string const& sceneName) const;
 
     MCNAPI void init(::ResourcePackManager& resourcePackManager);

@@ -12,20 +12,28 @@ struct OnFireComponent {
 public:
     // member variables
     // NOLINTBEGIN
-    ::ll::TypedStorage<4, 4, int>  mOnFireTicks;
-    ::ll::TypedStorage<1, 1, bool> mIgnitedThisTick;
+    int  mOnFireTicks;
+    bool mIgnitedThisTick;
     // NOLINTEND
 
 public:
     // member functions
     // NOLINTBEGIN
     MCNAPI void addAdditionalSaveData(::Actor const&, ::CompoundTag& tag) const;
+
+#if defined(LL_PLAT_A)
+    MCNAPI void readAdditionalSaveData(::Actor&, ::CompoundTag const& tag);
+#endif
     // NOLINTEND
 
 public:
     // static functions
     // NOLINTBEGIN
     MCNAPI static void convertFromLegacyData(::CompoundTag const& tag, ::CompoundTag& outTag);
+
+#if defined(LL_PLAT_A)
+    MCNAPI static bool needsLegacyConversion(::CompoundTag const& tag);
+#endif
     // NOLINTEND
 
 public:

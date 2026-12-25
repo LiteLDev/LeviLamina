@@ -8,16 +8,19 @@ struct ReceivedPacket {
 public:
     // member variables
     // NOLINTBEGIN
-    ::ll::UntypedStorage<8, 8> mUnk568ff4;
-    ::ll::UntypedStorage<8, 8> mUnkaee992;
-    ::ll::UntypedStorage<8, 8> mUnk7d15a7;
+    ::ll::UntypedStorage<8, 8> mUnk980372;
+    ::ll::UntypedStorage<8, 8> mUnk5aba81;
+    ::ll::UntypedStorage<8, 8> mUnk9aff0b;
     // NOLINTEND
 
 public:
     // prevent constructor by default
+    // NOLINTBEGIN
+#if !defined(LL_PLAT_A)
     ReceivedPacket& operator=(ReceivedPacket const&);
-    ReceivedPacket(ReceivedPacket const&);
     ReceivedPacket();
+#endif
+    // NOLINTEND
 };
 
 } // namespace webrtc

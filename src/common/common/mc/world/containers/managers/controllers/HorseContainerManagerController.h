@@ -3,35 +3,58 @@
 #include "mc/_HeaderOutputPredefine.h"
 
 // auto generated inclusion list
+#if defined(LL_PLAT_S)
+#include "mc/deps/core/utility/EnableNonOwnerReferences.h"
+#include "mc/deps/core/utility/pub_sub/Subscription.h"
+#include "mc/deps/shared_types/legacy/ContainerType.h"
+#include "mc/legacy/ActorUniqueID.h"
+#include "mc/world/containers/ContainerEnumName.h"
+#include "mc/world/containers/FullContainerName.h"
+#include "mc/world/containers/IContainerTransfer.h"
+#include "mc/world/containers/SlotData.h"
+#endif
 #include "mc/world/containers/managers/controllers/ContainerManagerController.h"
+#if defined(LL_PLAT_S)
+#include "mc/world/containers/managers/controllers/ContainerSplitControl.h"
+#include "mc/world/inventory/network/ContainerScreenContext.h"
+#include "mc/world/inventory/simulation/AutoPlaceTarget.h"
+#include "mc/world/inventory/simulation/ContainerScreenSimulation.h"
+#include "mc/world/inventory/simulation/ContainerScreenValidation.h"
+#include "mc/world/inventory/simulation/ContainerSimulationSplitStack.h"
+#include "mc/world/inventory/simulation/ContainerValidationSlotData.h"
+#include "mc/world/level/BlockPos.h"
+#endif
 
 // auto generated forward declare list
 // clang-format off
+#if !defined(LL_PLAT_S)
 class Actor;
+#endif
 class HorseContainerManagerModel;
 struct SelectedSlotInfo;
+#if !defined(LL_PLAT_S)
 struct SlotData;
+#endif
 // clang-format on
 
 class HorseContainerManagerController : public ::ContainerManagerController {
 public:
     // member variables
     // NOLINTBEGIN
-    ::ll::TypedStorage<8, 16, ::std::weak_ptr<::HorseContainerManagerModel>> mHorseContainerManagerModel;
-    ::ll::TypedStorage<1, 1, bool>                                           mIsEquipTabOpen;
+    ::std::weak_ptr<::HorseContainerManagerModel> mHorseContainerManagerModel;
+    bool                                          mIsEquipTabOpen;
     // NOLINTEND
 
-#ifdef LL_PLAT_S
-#else // LL_PLAT_C
-public:
-    // prevent constructor by default
-    HorseContainerManagerController();
-
-#endif
 public:
     // virtual functions
     // NOLINTBEGIN
+#if defined(LL_PLAT_S)
     virtual ~HorseContainerManagerController() /*override*/ = default;
+#endif
+
+#if !defined(LL_PLAT_S)
+    virtual ~HorseContainerManagerController() /*override*/;
+#endif
 
     virtual bool handlePlaceAll(::SelectedSlotInfo const& selected, ::SlotData const& dstSlot) /*override*/;
     // NOLINTEND
@@ -39,7 +62,7 @@ public:
 public:
     // member functions
     // NOLINTBEGIN
-#ifdef LL_PLAT_C
+#if !defined(LL_PLAT_S)
     MCNAPI explicit HorseContainerManagerController(::std::weak_ptr<::HorseContainerManagerModel> ptrModel);
 
     MCNAPI bool canWearArmor() const;
@@ -59,26 +82,48 @@ public:
     // NOLINTEND
 
 public:
+    // special member functions without symbols
+    // NOLINTBEGIN
+#if defined(LL_PLAT_S)
+    explicit HorseContainerManagerController(::std::weak_ptr<::HorseContainerManagerModel> ptrModel);
+#endif
+    // NOLINTEND
+
+public:
+    // prevent constructor by default
+    // NOLINTBEGIN
+    HorseContainerManagerController();
+    // NOLINTEND
+
+public:
     // constructor thunks
     // NOLINTBEGIN
-#ifdef LL_PLAT_C
-    MCNAPI void* $ctor(::std::weak_ptr<::HorseContainerManagerModel> ptrModel);
+#if !defined(LL_PLAT_S)
+    MCNAPI void* $constructor(::std::weak_ptr<::HorseContainerManagerModel> ptrModel);
+#endif
+    // NOLINTEND
+
+public:
+    // destructor thunk
+    // NOLINTBEGIN
+#if defined(LL_PLAT_A)
+    MCNAPI void $destructor();
 #endif
     // NOLINTEND
 
 public:
     // virtual function thunks
     // NOLINTBEGIN
-#ifdef LL_PLAT_C
+#if !defined(LL_PLAT_S)
     MCNAPI bool $handlePlaceAll(::SelectedSlotInfo const& selected, ::SlotData const& dstSlot);
 #endif
-
-
     // NOLINTEND
 
 public:
     // vftables
     // NOLINTBEGIN
+#if !defined(LL_PLAT_S)
     MCNAPI static void** $vftable();
+#endif
     // NOLINTEND
 };

@@ -17,7 +17,13 @@ class IWorldCloudSyncer {
 public:
     // virtual functions
     // NOLINTBEGIN
+#if defined(LL_PLAT_C)
     virtual ~IWorldCloudSyncer() = default;
+#endif
+
+#if defined(LL_PLAT_A)
+    virtual ~IWorldCloudSyncer();
+#endif
 
     virtual void syncWorld(::World::WorldID const&, ::std::function<void(::World::WorldCloudSyncResult)> const&) = 0;
 
@@ -37,6 +43,14 @@ public:
 
     virtual void
     setCloudSaved(::World::WorldID const&, bool, ::std::function<void(::World::WorldCloudSyncResult)> const&) = 0;
+    // NOLINTEND
+
+public:
+    // destructor thunk
+    // NOLINTBEGIN
+#if defined(LL_PLAT_A)
+    MCNAPI void $destructor();
+#endif
     // NOLINTEND
 };
 

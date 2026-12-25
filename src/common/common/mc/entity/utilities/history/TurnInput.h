@@ -8,14 +8,8 @@ struct TurnInput {
 public:
     // member variables
     // NOLINTBEGIN
-    ::ll::UntypedStorage<4, 8> mUnked50d3;
+    ::ll::UntypedStorage<4, 8> mUnk336d22;
     // NOLINTEND
-
-public:
-    // prevent constructor by default
-    TurnInput& operator=(TurnInput const&);
-    TurnInput(TurnInput const&);
-    TurnInput();
 };
 
 } // namespace History

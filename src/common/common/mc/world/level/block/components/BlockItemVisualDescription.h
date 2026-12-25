@@ -19,8 +19,8 @@ struct BlockItemVisualDescription : public ::BlockComponentDescription {
 public:
     // member variables
     // NOLINTBEGIN
-    ::ll::TypedStorage<8, 280, ::BlockGeometryDescription>          mGeometryDescription;
-    ::ll::TypedStorage<8, 144, ::BlockMaterialInstancesDescription> mMaterialInstanceDescription;
+    ::BlockGeometryDescription          mGeometryDescription;
+    ::BlockMaterialInstancesDescription mMaterialInstanceDescription;
     // NOLINTEND
 
 public:
@@ -39,6 +39,32 @@ public:
     virtual void initializeFromNetwork(::CompoundTag const& tag, ::cereal::ReflectionCtx const& ctx) /*override*/;
 
     virtual void handleVersionBasedInitialization(::SemVersion const& originalJsonVersion) /*override*/;
+
+    virtual ~BlockItemVisualDescription() /*override*/ = default;
+    // NOLINTEND
+
+public:
+    // member functions
+    // NOLINTBEGIN
+#if defined(LL_PLAT_A)
+    MCNAPI BlockItemVisualDescription(
+        ::BlockGeometryDescription const&          geometryDescription,
+        ::BlockMaterialInstancesDescription const& materialInstanceDescription
+    );
+#endif
+    // NOLINTEND
+
+public:
+    // special member functions without symbols
+    // NOLINTBEGIN
+    BlockItemVisualDescription() = default;
+
+#if !defined(LL_PLAT_A)
+    BlockItemVisualDescription(
+        ::BlockGeometryDescription const&          geometryDescription,
+        ::BlockMaterialInstancesDescription const& materialInstanceDescription
+    );
+#endif
     // NOLINTEND
 
 public:
@@ -51,6 +77,25 @@ public:
     // static variables
     // NOLINTBEGIN
     MCNAPI static ::std::string const& NameID();
+    // NOLINTEND
+
+public:
+    // constructor thunks
+    // NOLINTBEGIN
+#if defined(LL_PLAT_A)
+    MCNAPI void* $constructor(
+        ::BlockGeometryDescription const&          geometryDescription,
+        ::BlockMaterialInstancesDescription const& materialInstanceDescription
+    );
+#endif
+    // NOLINTEND
+
+public:
+    // destructor thunk
+    // NOLINTBEGIN
+#if defined(LL_PLAT_A)
+    MCNAPI void $destructor();
+#endif
     // NOLINTEND
 
 public:
@@ -69,8 +114,6 @@ public:
     MCNAPI void $initializeFromNetwork(::CompoundTag const& tag, ::cereal::ReflectionCtx const& ctx);
 
     MCNAPI void $handleVersionBasedInitialization(::SemVersion const& originalJsonVersion);
-
-
     // NOLINTEND
 
 public:

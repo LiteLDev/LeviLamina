@@ -19,20 +19,14 @@ class ActorDamageByActorSource : public ::ActorDamageSource {
 public:
     // member variables
     // NOLINTBEGIN
-    ::ll::TypedStorage<8, 8, ::BlockSource const&> mRegion;
-    ::ll::TypedStorage<1, 1, bool>                 mIsWorldBuilder;
-    ::ll::TypedStorage<1, 1, bool>                 mIsCreative;
-    ::ll::TypedStorage<8, 8, ::ActorUniqueID>      mEntityID;
-    ::ll::TypedStorage<4, 4, ::ActorType>          mEntityType;
-    ::ll::TypedStorage<4, 4, ::ActorCategory>      mEntityCategories;
-    ::ll::TypedStorage<8, 32, ::std::string>       mEntityNameTag;
+    ::BlockSource const& mRegion;
+    bool                 mIsWorldBuilder;
+    bool                 mIsCreative;
+    ::ActorUniqueID      mEntityID;
+    ::ActorType          mEntityType;
+    ::ActorCategory      mEntityCategories;
+    ::std::string        mEntityNameTag;
     // NOLINTEND
-
-public:
-    // prevent constructor by default
-    ActorDamageByActorSource& operator=(ActorDamageByActorSource const&);
-    ActorDamageByActorSource(ActorDamageByActorSource const&);
-    ActorDamageByActorSource();
 
 public:
     // virtual functions
@@ -58,25 +52,50 @@ public:
     virtual ::std::pair<::std::string, ::std::vector<::std::string>>
     _getDeathMessageInternal(::std::string const& deadName, ::Actor* dead) const /*override*/;
 
-    virtual ~ActorDamageByActorSource() /*override*/;
+    virtual ~ActorDamageByActorSource() /*override*/ = default;
     // NOLINTEND
 
 public:
     // member functions
     // NOLINTBEGIN
-    MCAPI ActorDamageByActorSource(::Actor const& actor, ::SharedTypes::Legacy::ActorDamageCause cause);
+    LL_PLATVAL_CA(MCAPI, MCNAPI) ActorDamageByActorSource(::Actor const& actor, ::SharedTypes::Legacy::ActorDamageCause cause);
+
+#if defined(LL_PLAT_A)
+    MCNAPI ActorDamageByActorSource(::BlockSource const& region, ::SharedTypes::Legacy::ActorDamageCause cause);
+#endif
+    // NOLINTEND
+
+public:
+    // special member functions without symbols
+    // NOLINTBEGIN
+#if !defined(LL_PLAT_A)
+    ActorDamageByActorSource(::BlockSource const& region, ::SharedTypes::Legacy::ActorDamageCause cause);
+#endif
+    // NOLINTEND
+
+public:
+    // prevent constructor by default
+    // NOLINTBEGIN
+    ActorDamageByActorSource& operator=(ActorDamageByActorSource const&);
+    ActorDamageByActorSource();
+    ActorDamageByActorSource(ActorDamageByActorSource const&);
     // NOLINTEND
 
 public:
     // constructor thunks
     // NOLINTBEGIN
-    MCAPI void* $ctor(::Actor const& actor, ::SharedTypes::Legacy::ActorDamageCause cause);
+    LL_PLATVAL_CA(MCAPI, MCNAPI)
+    void* $constructor(::Actor const& actor, ::SharedTypes::Legacy::ActorDamageCause cause);
+
+#if defined(LL_PLAT_A)
+    MCNAPI void* $constructor(::BlockSource const& region, ::SharedTypes::Legacy::ActorDamageCause cause);
+#endif
     // NOLINTEND
 
 public:
     // destructor thunk
     // NOLINTBEGIN
-    MCAPI void $dtor();
+    LL_PLATVAL_CA(MCAPI, MCNAPI) void $destructor();
     // NOLINTEND
 
 public:
@@ -100,10 +119,10 @@ public:
 
     MCNAPI ::std::unique_ptr<::ActorDamageSource> $clone() const;
 
-    MCAPI ::std::pair<::std::string, ::std::vector<::std::string>>
-    $_getDeathMessageInternal(::std::string const& deadName, ::Actor* dead) const;
-
-
+    LL_PLATVAL_CA(MCAPI, MCNAPI)::std::pair<::std::string, ::std::vector<::std::string>> $_getDeathMessageInternal(
+        ::std::string const& deadName,
+        ::Actor*             dead
+    ) const;
     // NOLINTEND
 
 public:

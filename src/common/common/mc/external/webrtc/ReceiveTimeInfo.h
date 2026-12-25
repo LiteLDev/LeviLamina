@@ -8,16 +8,24 @@ struct ReceiveTimeInfo {
 public:
     // member variables
     // NOLINTBEGIN
-    ::ll::UntypedStorage<4, 4> mUnk7ecceb;
-    ::ll::UntypedStorage<4, 4> mUnk5fa55c;
-    ::ll::UntypedStorage<4, 4> mUnk2065c7;
+    ::ll::UntypedStorage<4, 4> mUnk2fca6f;
+    ::ll::UntypedStorage<4, 4> mUnk2230ea;
+    ::ll::UntypedStorage<4, 4> mUnkf8f6ee;
+    // NOLINTEND
+
+public:
+    // special member functions without symbols
+    // NOLINTBEGIN
+    ReceiveTimeInfo() = default;
+
+    ReceiveTimeInfo(uint, uint, uint);
     // NOLINTEND
 
 public:
     // prevent constructor by default
+    // NOLINTBEGIN
     ReceiveTimeInfo& operator=(ReceiveTimeInfo const&);
-    ReceiveTimeInfo(ReceiveTimeInfo const&);
-    ReceiveTimeInfo();
+    // NOLINTEND
 };
 
 } // namespace webrtc::rtcp

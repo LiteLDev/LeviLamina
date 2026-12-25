@@ -19,24 +19,25 @@ struct LookAtEntityGoalDefinition : public ::SharedTypes::v1_26_10::Brain::BaseG
 public:
     // member variables
     // NOLINTBEGIN
-    ::ll::TypedStorage<4, 4, float>  mLookDistance;
-    ::ll::TypedStorage<4, 8, ::Vec2> mLookAngle;
-    ::ll::TypedStorage<
-        8,
-        48,
-        ::SharedTypes::v1_21_130::Brain::MemoryIdentifierDefinition<::SharedTypes::Brain::EntityRef>>
-        mTargetEntityMemory;
+    float                                                                                        mLookDistance;
+    ::Vec2                                                                                       mLookAngle;
+    ::SharedTypes::v1_21_130::Brain::MemoryIdentifierDefinition<::SharedTypes::Brain::EntityRef> mTargetEntityMemory;
     // NOLINTEND
-
-public:
-    // prevent constructor by default
-    LookAtEntityGoalDefinition& operator=(LookAtEntityGoalDefinition const&);
-    LookAtEntityGoalDefinition();
 
 public:
     // member functions
     // NOLINTBEGIN
+#if !defined(LL_PLAT_A)
     MCNAPI LookAtEntityGoalDefinition(::SharedTypes::v1_26_10::Brain::MemoryGoals::LookAtEntityGoalDefinition const&);
+#endif
+    // NOLINTEND
+
+public:
+    // prevent constructor by default
+    // NOLINTBEGIN
+#if !defined(LL_PLAT_A)
+    LookAtEntityGoalDefinition& operator=(LookAtEntityGoalDefinition const&);
+#endif
     // NOLINTEND
 
 public:
@@ -48,13 +49,17 @@ public:
 public:
     // static variables
     // NOLINTBEGIN
-    MCNAPI static ::std::string_view const& NAME();
+#if !defined(LL_PLAT_A)
+    MCAPI static ::std::string_view const& NAME();
+#endif
     // NOLINTEND
 
 public:
     // constructor thunks
     // NOLINTBEGIN
-    MCNAPI void* $ctor(::SharedTypes::v1_26_10::Brain::MemoryGoals::LookAtEntityGoalDefinition const&);
+#if !defined(LL_PLAT_A)
+    MCNAPI void* $constructor(::SharedTypes::v1_26_10::Brain::MemoryGoals::LookAtEntityGoalDefinition const&);
+#endif
     // NOLINTEND
 };
 

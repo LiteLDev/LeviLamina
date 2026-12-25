@@ -11,14 +11,21 @@ struct PackReportInfo {
 public:
     // member variables
     // NOLINTBEGIN
-    ::ll::TypedStorage<8, 8, ::PackReport&>        packReport;
-    ::ll::TypedStorage<8, 8, ::std::string const&> fileName;
-    ::ll::TypedStorage<8, 8, ::std::string const&> controlName;
+    ::PackReport&        packReport;
+    ::std::string const& fileName;
+    ::std::string const& controlName;
+    // NOLINTEND
+
+public:
+    // special member functions without symbols
+    // NOLINTBEGIN
+    PackReportInfo(::PackReport&, ::std::string const&, ::std::string const&);
     // NOLINTEND
 
 public:
     // prevent constructor by default
+    // NOLINTBEGIN
     PackReportInfo& operator=(PackReportInfo const&);
-    PackReportInfo(PackReportInfo const&);
     PackReportInfo();
+    // NOLINTEND
 };

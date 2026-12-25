@@ -14,14 +14,14 @@ class AnchoredOffsetComponent : public ::UIComponent {
 public:
     // member variables
     // NOLINTBEGIN
-    ::ll::TypedStorage<4, 4, float> mLastParentRelativeOffsetValueX;
-    ::ll::TypedStorage<4, 4, float> mLastParentRelativeOffsetValueY;
+    float mLastParentRelativeOffsetValueX;
+    float mLastParentRelativeOffsetValueY;
     // NOLINTEND
 
 public:
     // virtual functions
     // NOLINTBEGIN
-    virtual ~AnchoredOffsetComponent() /*override*/ = default;
+    virtual ~AnchoredOffsetComponent() /*override*/;
 
     virtual ::std::unique_ptr<::UIComponent> clone(::UIControl& cloneOwner) const /*override*/;
 
@@ -31,7 +31,41 @@ public:
 public:
     // member functions
     // NOLINTBEGIN
+#if defined(LL_PLAT_A)
+    MCNAPI explicit AnchoredOffsetComponent(::UIControl& owner);
+#endif
+
     MCNAPI void updateLayoutFromPropertyValue();
+    // NOLINTEND
+
+public:
+    // special member functions without symbols
+    // NOLINTBEGIN
+#if defined(LL_PLAT_C)
+    explicit AnchoredOffsetComponent(::UIControl& owner);
+#endif
+    // NOLINTEND
+
+public:
+    // prevent constructor by default
+    // NOLINTBEGIN
+    AnchoredOffsetComponent();
+    // NOLINTEND
+
+public:
+    // constructor thunks
+    // NOLINTBEGIN
+#if defined(LL_PLAT_A)
+    MCNAPI void* $constructor(::UIControl& owner);
+#endif
+    // NOLINTEND
+
+public:
+    // destructor thunk
+    // NOLINTBEGIN
+#if defined(LL_PLAT_A)
+    MCNAPI void $destructor();
+#endif
     // NOLINTEND
 
 public:

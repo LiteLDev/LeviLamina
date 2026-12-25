@@ -2,6 +2,13 @@
 
 #include "mc/_HeaderOutputPredefine.h"
 
+// auto generated forward declare list
+// clang-format off
+#if defined(LL_PLAT_A)
+namespace cereal { struct ReflectionCtx; }
+#endif
+// clang-format on
+
 namespace CameraInstructionOptions {
 
 struct FadeInstruction {
@@ -17,9 +24,17 @@ public:
     public:
         // member variables
         // NOLINTBEGIN
-        ::ll::TypedStorage<4, 4, float> mRed;
-        ::ll::TypedStorage<4, 4, float> mGreen;
-        ::ll::TypedStorage<4, 4, float> mBlue;
+        float mRed;
+        float mGreen;
+        float mBlue;
+        // NOLINTEND
+
+    public:
+        // member functions
+        // NOLINTBEGIN
+#if defined(LL_PLAT_A)
+        MCNAPI bool operator==(::CameraInstructionOptions::FadeInstruction::ColorOption const& other) const;
+#endif
         // NOLINTEND
     };
 
@@ -27,17 +42,41 @@ public:
     public:
         // member variables
         // NOLINTBEGIN
-        ::ll::TypedStorage<4, 4, float> mFadeInTime;
-        ::ll::TypedStorage<4, 4, float> mHoldTime;
-        ::ll::TypedStorage<4, 4, float> mFadeOutTime;
+        float mFadeInTime;
+        float mHoldTime;
+        float mFadeOutTime;
+        // NOLINTEND
+
+    public:
+        // member functions
+        // NOLINTBEGIN
+#if defined(LL_PLAT_A)
+        MCNAPI bool operator==(::CameraInstructionOptions::FadeInstruction::TimeOption const& other) const;
+#endif
         // NOLINTEND
     };
 
 public:
     // member variables
     // NOLINTBEGIN
-    ::ll::TypedStorage<4, 16, ::std::optional<::CameraInstructionOptions::FadeInstruction::TimeOption>>  mTime;
-    ::ll::TypedStorage<4, 16, ::std::optional<::CameraInstructionOptions::FadeInstruction::ColorOption>> mColor;
+    ::std::optional<::CameraInstructionOptions::FadeInstruction::TimeOption>  mTime;
+    ::std::optional<::CameraInstructionOptions::FadeInstruction::ColorOption> mColor;
+    // NOLINTEND
+
+public:
+    // member functions
+    // NOLINTBEGIN
+#if defined(LL_PLAT_A)
+    MCNAPI bool operator==(::CameraInstructionOptions::FadeInstruction const& other) const;
+#endif
+    // NOLINTEND
+
+public:
+    // static functions
+    // NOLINTBEGIN
+#if defined(LL_PLAT_A)
+    MCNAPI static void bindType(::cereal::ReflectionCtx& ctx);
+#endif
     // NOLINTEND
 };
 

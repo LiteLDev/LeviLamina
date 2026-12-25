@@ -42,20 +42,26 @@ public:
     public:
         // member variables
         // NOLINTBEGIN
-        ::ll::TypedStorage<8, 648, ::Social::PlayerProfileData>    playerProfileData;
-        ::ll::TypedStorage<8, 176, ::OreUI::AllowListProfileImage> profileImage;
-        ::ll::TypedStorage<8, 96, ::OreUI::AllowListPath>          platformProfilePic;
-        ::ll::TypedStorage<8, 176, ::OreUI::AllowListProfileImage> avatar;
-        ::ll::TypedStorage<4, 4, ::OreUI::ProfileImageState>       avatarState;
-        ::ll::TypedStorage<8, 96, ::OreUI::AllowListQRCode>        qrCode;
-        ::ll::TypedStorage<8, 16, ::Bedrock::PubSub::Subscription> profileSubscription;
-        ::ll::TypedStorage<1, 1, bool>                             isInSameGame;
-        ::ll::TypedStorage<4, 4, ::OreUI::PartyPresence>           partyPresence;
+        ::Social::PlayerProfileData     playerProfileData;
+        ::OreUI::AllowListProfileImage  profileImage;
+        ::OreUI::AllowListPath          platformProfilePic;
+        ::OreUI::AllowListProfileImage  avatar;
+        ::OreUI::ProfileImageState      avatarState;
+        ::OreUI::AllowListQRCode        qrCode;
+        ::Bedrock::PubSub::Subscription profileSubscription;
+        bool                            isInSameGame;
+        ::OreUI::PartyPresence          partyPresence;
         // NOLINTEND
 
     public:
         // member functions
         // NOLINTBEGIN
+#if defined(LL_PLAT_C)
+        MCNAPI PlayerProfileDataWrapper(::OreUI::PlayerProfileFacet::PlayerProfileDataWrapper&&);
+#endif
+
+        MCNAPI ~PlayerProfileDataWrapper();
+
         MCNAPI ::RelationshipStatus favoriteStatus() const;
 
         MCNAPI ::std::string const& getOfflineName() const;
@@ -90,45 +96,76 @@ public:
 
         MCNAPI bool isMuted() const;
         // NOLINTEND
+
+    public:
+        // prevent constructor by default
+        // NOLINTBEGIN
+#if defined(LL_PLAT_C)
+        PlayerProfileDataWrapper& operator=(PlayerProfileDataWrapper const&);
+        PlayerProfileDataWrapper();
+        PlayerProfileDataWrapper(PlayerProfileDataWrapper const&);
+#endif
+        // NOLINTEND
+
+    public:
+        // constructor thunks
+        // NOLINTBEGIN
+#if defined(LL_PLAT_C)
+        MCNAPI void* $constructor(::OreUI::PlayerProfileFacet::PlayerProfileDataWrapper&&);
+#endif
+        // NOLINTEND
+
+    public:
+        // destructor thunk
+        // NOLINTBEGIN
+        MCNAPI void $destructor();
+        // NOLINTEND
     };
 
     struct PlayerProfileWrapper {
     public:
         // member variables
         // NOLINTBEGIN
-        ::ll::TypedStorage<8, 40, ::Social::PlayerProfileState>                            state;
-        ::ll::TypedStorage<8, 1224, ::OreUI::PlayerProfileFacet::PlayerProfileDataWrapper> data;
+        ::Social::PlayerProfileState                          state;
+        ::OreUI::PlayerProfileFacet::PlayerProfileDataWrapper data;
+        // NOLINTEND
+
+    public:
+        // special member functions without symbols
+        // NOLINTBEGIN
+        PlayerProfileWrapper(::Social::PlayerProfileState, ::OreUI::PlayerProfileFacet::PlayerProfileDataWrapper&&);
+        // NOLINTEND
+
+    public:
+        // prevent constructor by default
+        // NOLINTBEGIN
+        PlayerProfileWrapper();
         // NOLINTEND
     };
 
 public:
     // member variables
     // NOLINTBEGIN
-    ::ll::TypedStorage<1, 1, bool>                                                              mDirty;
-    ::ll::TypedStorage<1, 1, bool>                                                              mImagesDirty;
-    ::ll::TypedStorage<1, 1, bool>                                                              mHasOfflineProfile;
-    ::ll::TypedStorage<8, 24, ::std::vector<::OreUI::PlayerProfileFacet::PlayerProfileWrapper>> mTrackedProfiles;
-    ::ll::TypedStorage<8, 16, ::std::shared_ptr<::Social::ProfileSystem>>                       mProfileSystem;
-    ::ll::TypedStorage<8, 24, ::Bedrock::NotNullNonOwnerPtr<::Social::IUserManager>>            mUserManager;
-    ::ll::TypedStorage<8, 24, ::Bedrock::NotNullNonOwnerPtr<::OreUI::IResourceAllowList>>       mResourceAllowList;
-    ::ll::TypedStorage<8, 24, ::Bedrock::NotNullNonOwnerPtr<::Social::MultiplayerServiceManager>>
-                                                                                     mMultiplayerServiceManager;
-    ::ll::TypedStorage<8, 16, ::Bedrock::PubSub::Subscription>                       mCurrentUserSignInSubscription;
-    ::ll::TypedStorage<8, 16, ::Bedrock::PubSub::Subscription>                       mAsyncImageSubscriber;
-    ::ll::TypedStorage<8, 16, ::Bedrock::PubSub::Subscription>                       mImageUpdatedSubscriber;
-    ::ll::TypedStorage<8, 16, ::Bedrock::PubSub::Subscription>                       mBuildGameListSubscription;
-    ::ll::TypedStorage<8, 16, ::Bedrock::PubSub::Subscription>                       mPartySubscription;
-    ::ll::TypedStorage<8, 24, ::Bedrock::NonOwnerPointer<::Parties::IPartyProvider>> mPartyProvider;
+    bool                                                               mDirty;
+    bool                                                               mImagesDirty;
+    bool                                                               mHasOfflineProfile;
+    ::std::vector<::OreUI::PlayerProfileFacet::PlayerProfileWrapper>   mTrackedProfiles;
+    ::std::shared_ptr<::Social::ProfileSystem>                         mProfileSystem;
+    ::Bedrock::NotNullNonOwnerPtr<::Social::IUserManager>              mUserManager;
+    ::Bedrock::NotNullNonOwnerPtr<::OreUI::IResourceAllowList>         mResourceAllowList;
+    ::Bedrock::NotNullNonOwnerPtr<::Social::MultiplayerServiceManager> mMultiplayerServiceManager;
+    ::Bedrock::PubSub::Subscription                                    mCurrentUserSignInSubscription;
+    ::Bedrock::PubSub::Subscription                                    mAsyncImageSubscriber;
+    ::Bedrock::PubSub::Subscription                                    mImageUpdatedSubscriber;
+    ::Bedrock::PubSub::Subscription                                    mBuildGameListSubscription;
+    ::Bedrock::PubSub::Subscription                                    mPartySubscription;
+    ::Bedrock::NonOwnerPointer<::Parties::IPartyProvider>              mPartyProvider;
     // NOLINTEND
-
-public:
-    // prevent constructor by default
-    PlayerProfileFacet();
 
 public:
     // virtual functions
     // NOLINTBEGIN
-    virtual ~PlayerProfileFacet() /*override*/ = default;
+    virtual ~PlayerProfileFacet() /*override*/;
 
     virtual bool update() /*override*/;
     // NOLINTEND
@@ -159,15 +196,21 @@ public:
     // NOLINTEND
 
 public:
+    // prevent constructor by default
+    // NOLINTBEGIN
+    PlayerProfileFacet();
+    // NOLINTEND
+
+public:
     // static variables
     // NOLINTBEGIN
-    MCNAPI static ::std::add_lvalue_reference_t<char const[]> NAME();
+    MCNAPI static ::std::add_lvalue_reference_t<char const[22]> NAME();
     // NOLINTEND
 
 public:
     // constructor thunks
     // NOLINTBEGIN
-    MCNAPI void* $ctor(
+    MCNAPI void* $constructor(
         ::Bedrock::NonOwnerPointer<::Parties::IPartyProvider>              partyProvider,
         ::Bedrock::NotNullNonOwnerPtr<::Social::IUserManager>              userManager,
         ::Bedrock::NotNullNonOwnerPtr<::Social::MultiplayerServiceManager> multiplayerServiceManager,
@@ -177,9 +220,25 @@ public:
     // NOLINTEND
 
 public:
+    // destructor thunk
+    // NOLINTBEGIN
+#if defined(LL_PLAT_A)
+    MCNAPI void $destructor();
+#endif
+    // NOLINTEND
+
+public:
     // virtual function thunks
     // NOLINTBEGIN
     MCNAPI bool $update();
+    // NOLINTEND
+
+public:
+    // vftables
+    // NOLINTBEGIN
+#if defined(LL_PLAT_A)
+    MCNAPI static void** $vftable();
+#endif
     // NOLINTEND
 };
 

@@ -5,7 +5,9 @@
 // auto generated inclusion list
 #include "mc/client/renderer/actor/ActorRenderer.h"
 #include "mc/client/renderer/actor/DataDrivenRendererLifecycle.h"
-#include "mc/deps/core/container/small_vector_base.h"
+#if defined(LL_PLAT_A)
+#include "mc/client/renderer/actor/V2TempComponentRequirements.h"
+#endif
 #include "mc/deps/core/string/HashedString.h"
 #include "mc/deps/minecraft_renderer/renderer/TexturePtr.h"
 #include "mc/util/molang/ExpressionNode.h"
@@ -18,9 +20,13 @@ class ActorRenderData;
 class ActorResourceDefinition;
 class BaseActorRenderContext;
 class BlockTessellator;
+#if defined(LL_PLAT_A)
+class DataDrivenModel;
+#endif
 class DataDrivenRenderer_tempComponent;
 class RenderParams;
 class Vec3;
+namespace Bedrock { template <typename T0> class small_vector_base; }
 namespace mce { class TextureGroup; }
 // clang-format on
 
@@ -28,19 +34,15 @@ class DataDrivenRenderer : public ::ActorRenderer {
 public:
     // member variables
     // NOLINTBEGIN
-    ::ll::TypedStorage<8, 24, ::std::vector<::std::unique_ptr<::DataDrivenRenderer_tempComponent>>> mTempComponents;
-    ::ll::TypedStorage<8, 48, ::HashedString const>                                                 mName;
-    ::ll::TypedStorage<1, 1, bool const>                                                            mIsAttachable;
-    ::ll::TypedStorage<8, 32, ::mce::TexturePtr>                                                    mDefaultSkin;
-    ::ll::TypedStorage<8, 16, ::ExpressionNode>                   mUpdateBonesAndEffectsIfOffScreen;
-    ::ll::TypedStorage<8, 16, ::ExpressionNode>                   mUpdateEffectsIfOffScreen;
-    ::ll::TypedStorage<8, 16, ::ExpressionNode>                   mHideHeldItems;
-    ::ll::TypedStorage<4, 4, ::DataDrivenRendererLifecycle const> mLifecycle;
+    ::std::vector<::std::unique_ptr<::DataDrivenRenderer_tempComponent>> mTempComponents;
+    ::HashedString const                                                 mName;
+    bool const                                                           mIsAttachable;
+    ::mce::TexturePtr                                                    mDefaultSkin;
+    ::ExpressionNode                                                     mUpdateBonesAndEffectsIfOffScreen;
+    ::ExpressionNode                                                     mUpdateEffectsIfOffScreen;
+    ::ExpressionNode                                                     mHideHeldItems;
+    ::DataDrivenRendererLifecycle const                                  mLifecycle;
     // NOLINTEND
-
-public:
-    // prevent constructor by default
-    DataDrivenRenderer();
 
 public:
     // virtual functions
@@ -63,13 +65,21 @@ public:
 
     virtual void addAdditionalRenderingIfNeeded(::std::shared_ptr<::mce::TextureGroup> textureGroup) /*override*/;
 
-    virtual void setIsOnScreen(::Actor& actor, bool const isOnScreen, float distance) const /*override*/;
+#if defined(LL_PLAT_C)
+    virtual void setIsOnScreen(::Actor& actor, bool isOnScreen, float distance) const /*override*/;
+#endif
+
+#if defined(LL_PLAT_A)
+    virtual void setIsOnScreen(::Actor& actor, bool const isOnScreen, float distance) const;
+#endif
 
     virtual bool shouldUpdateBonesAndEffectsIfOffScreen(::RenderParams& renderParams) const /*override*/;
 
     virtual bool shouldUpdateEffectsIfOffScreen(::RenderParams& renderParams) const /*override*/;
 
     virtual bool shouldHideHeldItems(::RenderParams& renderParams) const /*override*/;
+
+    virtual ~DataDrivenRenderer() /*override*/ = default;
     // NOLINTEND
 
 public:
@@ -86,6 +96,30 @@ public:
     MCNAPI void addHumanoidAdditionalRendering(::std::shared_ptr<::mce::TextureGroup> textureGroup);
 
     MCNAPI void addMinecartAdditionalRendering(::BlockTessellator& commonBlockRenderer);
+
+#if defined(LL_PLAT_A)
+    MCNAPI bool armorHidden() const;
+
+    MCNAPI bool attachablesEnabled() const;
+
+    MCNAPI ::DataDrivenModel& getModel();
+
+    MCNAPI ::DataDrivenModel const& getModel() const;
+
+    MCNAPI ::std::shared_ptr<::DataDrivenModel> getModelShared();
+
+    MCNAPI ::V2TempComponentRequirements getV2TempComponentRequirement() const;
+
+    MCNAPI bool hasIndependentLifecycle() const;
+
+    MCNAPI bool isAttachable() const;
+#endif
+    // NOLINTEND
+
+public:
+    // prevent constructor by default
+    // NOLINTBEGIN
+    DataDrivenRenderer();
     // NOLINTEND
 
 public:
@@ -97,11 +131,19 @@ public:
 public:
     // constructor thunks
     // NOLINTBEGIN
-    MCNAPI void* $ctor(
+    MCNAPI void* $constructor(
         ::std::shared_ptr<::ActorResourceDefinition> definition,
         ::std::shared_ptr<::mce::TextureGroup>       textureGroup,
         ::DataDrivenRendererLifecycle                lifecycle
     );
+    // NOLINTEND
+
+public:
+    // destructor thunk
+    // NOLINTBEGIN
+#if defined(LL_PLAT_A)
+    MCNAPI void $destructor();
+#endif
     // NOLINTEND
 
 public:
@@ -116,7 +158,8 @@ public:
         ::Bedrock::small_vector_base<::Vec3>& output
     ) const;
 
-    MCAPI void $render(::BaseActorRenderContext& renderContext, ::ActorRenderData& actorRenderData);
+    LL_PLATVAL_SC(MCNAPI, MCAPI)
+    void $render(::BaseActorRenderContext& renderContext, ::ActorRenderData& actorRenderData);
 
     MCNAPI void $renderEffects(::BaseActorRenderContext& renderContext, ::ActorRenderData& actorRenderData);
 
@@ -124,12 +167,26 @@ public:
 
     MCNAPI void $addAdditionalRenderingIfNeeded(::std::shared_ptr<::mce::TextureGroup> textureGroup);
 
+#if defined(LL_PLAT_C)
+    MCNAPI void $setIsOnScreen(::Actor& actor, bool isOnScreen, float distance) const;
+#endif
+
+#if defined(LL_PLAT_A)
     MCNAPI void $setIsOnScreen(::Actor& actor, bool const isOnScreen, float distance) const;
+#endif
 
     MCNAPI bool $shouldUpdateBonesAndEffectsIfOffScreen(::RenderParams& renderParams) const;
 
     MCNAPI bool $shouldUpdateEffectsIfOffScreen(::RenderParams& renderParams) const;
 
     MCNAPI bool $shouldHideHeldItems(::RenderParams& renderParams) const;
+    // NOLINTEND
+
+public:
+    // vftables
+    // NOLINTBEGIN
+#if defined(LL_PLAT_A)
+    MCNAPI static void** $vftable();
+#endif
     // NOLINTEND
 };

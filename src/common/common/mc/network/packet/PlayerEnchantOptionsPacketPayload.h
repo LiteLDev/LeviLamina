@@ -9,6 +9,14 @@ struct PlayerEnchantOptionsPacketPayload {
 public:
     // member variables
     // NOLINTBEGIN
-    ::ll::TypedStorage<8, 24, ::std::vector<::ItemEnchantOption>> mOptions;
+    ::std::vector<::ItemEnchantOption> mOptions;
+    // NOLINTEND
+
+public:
+    // special member functions without symbols
+    // NOLINTBEGIN
+    PlayerEnchantOptionsPacketPayload() = default;
+
+    explicit PlayerEnchantOptionsPacketPayload(::std::vector<::ItemEnchantOption> const&);
     // NOLINTEND
 };

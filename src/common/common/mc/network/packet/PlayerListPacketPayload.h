@@ -25,23 +25,27 @@ public:
     // clang-format on
 
     // PlayerListPacketPayload inner types define
+#if !defined(LL_PLAT_A)
+    using Entry = ::std::variant<::PlayerListPacketPayload::RemoveEntry, ::PlayerListPacketPayload::AddEntry>;
+#endif
+
     struct AddEntry {
     public:
         // member variables
         // NOLINTBEGIN
-        ::ll::TypedStorage<1, 1, ::PlayerListPacketType> mAction;
-        ::ll::TypedStorage<8, 16, ::mce::UUID>           mUUID;
-        ::ll::TypedStorage<8, 8, ::ActorUniqueID>        mId;
-        ::ll::TypedStorage<8, 32, ::std::string>         mName;
-        ::ll::TypedStorage<8, 32, ::std::string>         mXUID;
-        ::ll::TypedStorage<8, 32, ::std::string>         mPlayFabId;
-        ::ll::TypedStorage<8, 32, ::std::string>         mPlatformOnlineId;
-        ::ll::TypedStorage<4, 4, ::BuildPlatform>        mBuildPlatform;
-        ::ll::TypedStorage<8, 16, ::SerializedSkinRef>   mSkin;
-        ::ll::TypedStorage<1, 1, bool>                   mIsTeacher;
-        ::ll::TypedStorage<1, 1, bool>                   mIsHost;
-        ::ll::TypedStorage<1, 1, bool>                   mIsSubClient;
-        ::ll::TypedStorage<4, 16, ::mce::Color>          mColor;
+        ::PlayerListPacketType mAction;
+        ::mce::UUID            mUUID;
+        ::ActorUniqueID        mId;
+        ::std::string          mName;
+        ::std::string          mXUID;
+        ::std::string          mPlayFabId;
+        ::std::string          mPlatformOnlineId;
+        ::BuildPlatform        mBuildPlatform;
+        ::SerializedSkinRef    mSkin;
+        bool                   mIsTeacher;
+        bool                   mIsHost;
+        bool                   mIsSubClient;
+        ::mce::Color           mColor;
         // NOLINTEND
 
     public:
@@ -71,31 +75,51 @@ public:
     public:
         // member functions
         // NOLINTBEGIN
-        MCAPI AddEntry(::PlayerListPacketPayload::AddEntry const&);
+        LL_PLATVAL_CA(MCAPI, MCNAPI) AddEntry(::PlayerListPacketPayload::AddEntry const&);
+
+        LL_PLATVAL_CA(MCAPI, MCNAPI) ~AddEntry();
+
+#if !defined(LL_PLAT_A)
+        MCNAPI ::PlayerListPacketPayload::AddEntry& operator=(::PlayerListPacketPayload::AddEntry const&);
 
         MCNAPI ::PlayerListPacketPayload::AddEntry& operator=(::PlayerListPacketPayload::AddEntry&&);
-
-        MCNAPI ::PlayerListPacketPayload::AddEntry& operator=(::PlayerListPacketPayload::AddEntry const&);
+#endif
 
         MCNAPI bool operator==(::PlayerListPacketPayload::AddEntry const& other) const;
 
-#ifdef LL_PLAT_C
+#if !defined(LL_PLAT_S)
         MCNAPI ::PlayerListEntry toPlayerListEntry() const;
 #endif
+        // NOLINTEND
 
-        MCAPI ~AddEntry();
+    public:
+        // special member functions without symbols
+        // NOLINTBEGIN
+        AddEntry(::PlayerListPacketPayload::AddEntry&&) = default;
+
+#if defined(LL_PLAT_A)
+        ::PlayerListPacketPayload::AddEntry& operator=(::PlayerListPacketPayload::AddEntry const&) = default;
+
+        ::PlayerListPacketPayload::AddEntry& operator=(::PlayerListPacketPayload::AddEntry&&) = default;
+#endif
         // NOLINTEND
 
     public:
         // constructor thunks
         // NOLINTBEGIN
-        MCAPI void* $ctor(::PlayerListPacketPayload::AddEntry const&);
+#if defined(LL_PLAT_A)
+        MCNAPI void* $constructor();
+
+        MCNAPI void* $constructor(::PlayerListEntry);
+#endif
+
+        LL_PLATVAL_CA(MCAPI, MCNAPI) void* $constructor(::PlayerListPacketPayload::AddEntry const&);
         // NOLINTEND
 
     public:
         // destructor thunk
         // NOLINTBEGIN
-        MCAPI void $dtor();
+        LL_PLATVAL_CA(MCAPI, MCNAPI) void $destructor();
         // NOLINTEND
     };
 
@@ -103,20 +127,22 @@ public:
     public:
         // member variables
         // NOLINTBEGIN
-        ::ll::TypedStorage<1, 1, ::PlayerListPacketType> mAction;
-        ::ll::TypedStorage<8, 16, ::mce::UUID>           mUUID;
+        ::PlayerListPacketType mAction;
+        ::mce::UUID            mUUID;
         // NOLINTEND
     };
-
-    using Entry = ::std::variant<::PlayerListPacketPayload::RemoveEntry, ::PlayerListPacketPayload::AddEntry>;
 
 public:
     // member variables
     // NOLINTBEGIN
-    ::ll::TypedStorage<
-        8,
-        24,
-        ::std::vector<::std::variant<::PlayerListPacketPayload::RemoveEntry, ::PlayerListPacketPayload::AddEntry>>>
-        mEntries;
+    ::std::vector<::std::variant<::PlayerListPacketPayload::RemoveEntry, ::PlayerListPacketPayload::AddEntry>> mEntries;
+    // NOLINTEND
+
+public:
+    // special member functions without symbols
+    // NOLINTBEGIN
+    PlayerListPacketPayload() = default;
+
+    explicit PlayerListPacketPayload(::mce::UUID const&);
     // NOLINTEND
 };

@@ -8,22 +8,22 @@ struct ViewSettings {
 public:
     // member variables
     // NOLINTBEGIN
-    ::ll::UntypedStorage<8, 8> mUnk3c3d67;
-    ::ll::UntypedStorage<8, 8> mUnk62b7c0;
-    ::ll::UntypedStorage<4, 4> mUnk37492e;
-    ::ll::UntypedStorage<4, 4> mUnk13e16d;
-    ::ll::UntypedStorage<8, 8> mUnk2dfe52;
-    ::ll::UntypedStorage<8, 8> mUnkf7a8de;
+    ::ll::UntypedStorage<8, 8> mUnk2be7ae;
+    ::ll::UntypedStorage<8, 8> mUnkb7bda1;
+    ::ll::UntypedStorage<4, 4> mUnkad7ed1;
+    ::ll::UntypedStorage<4, 4> mUnkd3e4ea;
+    ::ll::UntypedStorage<8, 8> mUnkdc3e00;
+    ::ll::UntypedStorage<8, 8> mUnk53c3b4;
     ::ll::UntypedStorage<8, 8> mUnk95bcb1;
     ::ll::UntypedStorage<1, 1> mUnk6f6492;
     ::ll::UntypedStorage<1, 1> mUnk2903dc;
-    ::ll::UntypedStorage<4, 4> mUnk12fde8;
-    ::ll::UntypedStorage<4, 4> mUnk938a69;
-    ::ll::UntypedStorage<4, 4> mUnk318d81;
-    ::ll::UntypedStorage<4, 4> mUnk54e941;
-    ::ll::UntypedStorage<4, 4> mUnk51351e;
-    ::ll::UntypedStorage<8, 8> mUnk8ee319;
-    ::ll::UntypedStorage<4, 4> mUnk3eb928;
+    ::ll::UntypedStorage<4, 4> mUnka3f017;
+    ::ll::UntypedStorage<4, 4> mUnk6148b9;
+    ::ll::UntypedStorage<4, 4> mUnke662c8;
+    ::ll::UntypedStorage<4, 4> mUnk477123;
+    ::ll::UntypedStorage<4, 4> mUnke649a6;
+    ::ll::UntypedStorage<8, 8> mUnk7cf239;
+    ::ll::UntypedStorage<4, 4> mUnk649b55;
     ::ll::UntypedStorage<1, 1> mUnk1e2d4a;
     ::ll::UntypedStorage<1, 1> mUnk270f23;
     ::ll::UntypedStorage<1, 1> mUnk43baf6;
@@ -31,15 +31,23 @@ public:
     ::ll::UntypedStorage<1, 1> mUnk20da37;
     ::ll::UntypedStorage<1, 1> mUnkdf0b22;
     ::ll::UntypedStorage<1, 1> mUnka7170f;
-    ::ll::UntypedStorage<4, 4> mUnkb94c31;
+    ::ll::UntypedStorage<4, 4> mUnk75c9f6;
     ::ll::UntypedStorage<8, 8> mUnka6623e;
     // NOLINTEND
 
 public:
+    // special member functions without symbols
+    // NOLINTBEGIN
+    ViewSettings() = default;
+    // NOLINTEND
+
+public:
     // prevent constructor by default
+    // NOLINTBEGIN
+#if defined(LL_PLAT_C)
     ViewSettings& operator=(ViewSettings const&);
-    ViewSettings(ViewSettings const&);
-    ViewSettings();
+#endif
+    // NOLINTEND
 };
 
 } // namespace cohtml

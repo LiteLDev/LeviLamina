@@ -4,18 +4,12 @@
 
 namespace renoir {
 
-struct DestroyIndexBufferCmd {
+struct alignas(8) DestroyIndexBufferCmd {
 public:
     // member variables
     // NOLINTBEGIN
-    ::ll::UntypedStorage<4, 8> mUnk192c3a;
+    ::ll::UntypedStorage<4, 4> mUnke42f37;
     // NOLINTEND
-
-public:
-    // prevent constructor by default
-    DestroyIndexBufferCmd& operator=(DestroyIndexBufferCmd const&);
-    DestroyIndexBufferCmd(DestroyIndexBufferCmd const&);
-    DestroyIndexBufferCmd();
 };
 
 } // namespace renoir

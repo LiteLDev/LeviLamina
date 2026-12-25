@@ -2,9 +2,9 @@
 
 #include "mc/_HeaderOutputPredefine.h"
 
-enum class FuncCallType : int {
-    Normal    = 0,
-    New       = 1,
-    SuperCtor = 2,
-    Template  = 3,
+enum class FuncCallType : LL_PLATVAL_CA(int, uint){
+    FUNC_CALL_NORMAL     = 0,
+    FUNC_CALL_NEW        = 1,
+    FUNC_CALL_SUPER_CTOR = 2,
+    FUNC_CALL_TEMPLATE   = 3,
 };

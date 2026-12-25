@@ -17,20 +17,14 @@ class MinecraftScriptSentryPlugin : public ::ScriptModuleDiagnostics::IScriptSen
 public:
     // member variables
     // NOLINTBEGIN
-    ::ll::UntypedStorage<8, 8>  mUnk8c3ac7;
-    ::ll::UntypedStorage<8, 32> mUnk23c0ab;
+    ::ll::UntypedStorage<8, 8>                     mUnkbe5eb5;
+    ::ll::UntypedStorage<8, LL_PLATVAL_CA(32, 24)> mUnk3bc191;
     // NOLINTEND
-
-public:
-    // prevent constructor by default
-    MinecraftScriptSentryPlugin& operator=(MinecraftScriptSentryPlugin const&);
-    MinecraftScriptSentryPlugin(MinecraftScriptSentryPlugin const&);
-    MinecraftScriptSentryPlugin();
 
 public:
     // virtual functions
     // NOLINTBEGIN
-    virtual ~MinecraftScriptSentryPlugin() /*override*/ = default;
+    virtual ~MinecraftScriptSentryPlugin() /*override*/;
 
     virtual void setSentryLogger(::std::unique_ptr<::ScriptSentryLogger> sentryLogger) /*override*/;
 
@@ -44,9 +38,25 @@ public:
     // NOLINTEND
 
 public:
+    // prevent constructor by default
+    // NOLINTBEGIN
+    MinecraftScriptSentryPlugin& operator=(MinecraftScriptSentryPlugin const&);
+    MinecraftScriptSentryPlugin();
+    MinecraftScriptSentryPlugin(MinecraftScriptSentryPlugin const&);
+    // NOLINTEND
+
+public:
     // constructor thunks
     // NOLINTBEGIN
-    MCNAPI void* $ctor(::ScriptPlugin& plugin);
+    MCNAPI void* $constructor(::ScriptPlugin& plugin);
+    // NOLINTEND
+
+public:
+    // destructor thunk
+    // NOLINTBEGIN
+#if defined(LL_PLAT_A)
+    MCNAPI void $destructor();
+#endif
     // NOLINTEND
 
 public:
@@ -55,8 +65,14 @@ public:
     MCNAPI void $setSentryLogger(::std::unique_ptr<::ScriptSentryLogger> sentryLogger);
 
     MCNAPI ::std::string const& $getPlatformName() const;
+    // NOLINTEND
 
-
+public:
+    // vftables
+    // NOLINTBEGIN
+#if defined(LL_PLAT_A)
+    MCNAPI static void** $vftable();
+#endif
     // NOLINTEND
 };
 

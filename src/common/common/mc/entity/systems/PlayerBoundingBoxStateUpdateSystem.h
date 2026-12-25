@@ -4,16 +4,8 @@
 
 // auto generated inclusion list
 #include "mc/deps/ecs/ViewT.h"
-#include "mc/deps/ecs/strict/AddRemove.h"
-#include "mc/deps/ecs/strict/EntityFactoryT.h"
-#include "mc/deps/ecs/strict/Filter.h"
-#include "mc/deps/ecs/strict/GlobalRead.h"
-#include "mc/deps/ecs/strict/GlobalWrite.h"
-#include "mc/deps/ecs/strict/IStrictTickingSystem.h"
 #include "mc/deps/ecs/strict/OptionalGlobal.h"
-#include "mc/deps/ecs/strict/Read.h"
-#include "mc/deps/ecs/strict/StrictExecutionContext.h"
-#include "mc/deps/ecs/strict/Write.h"
+#include "mc/deps/ecs/systems/ITickingSystem.h"
 #include "mc/entity/utilities/GetCollisionShapeViews.h"
 #include "mc/entity/utilities/ViewEachWithBlockSourceArgs.h"
 
@@ -21,6 +13,7 @@
 // clang-format off
 class IConstBlockSource;
 class StrictEntityContext;
+class StrictExecutionContextBase;
 struct AABBShapeComponent;
 struct ActorDataFlagComponent;
 struct ActorGameTypeComponent;
@@ -46,43 +39,25 @@ struct PlayerComponent;
 struct PlayerInputRequestComponent;
 struct RenderRotationComponent;
 struct StandAnimationComponent;
+#if defined(LL_PLAT_A)
+struct TickingSystemWithInfo;
+#endif
 struct VanillaOffsetComponent;
 struct VehicleComponent;
+template <typename T0, typename T1, typename T2, typename T3, typename T4, typename T5, typename T6> class StrictExecutionContext;
+#if !defined(LL_PLAT_A)
+template <typename T0> class IStrictTickingSystem;
+#endif
+template <typename... T0> struct AddRemove;
+template <typename... T0> struct EntityFactoryT;
+template <typename... T0> struct Filter;
+template <typename... T0> struct GlobalRead;
+template <typename... T0> struct GlobalWrite;
+template <typename... T0> struct Read;
+template <typename... T0> struct Write;
 // clang-format on
 
-class PlayerBoundingBoxStateUpdateSystem
-: public ::IStrictTickingSystem<::StrictExecutionContext<
-      ::Filter<
-          ::CanStandOnPowderSnowComponent,
-          ::CanStandOnPowderSnowFromEquipmentComponent,
-          ::HorseFlagComponent,
-          ::MobFlagComponent,
-          ::ParrotFlagComponent,
-          ::VehicleComponent,
-          ::CamelFlagComponent,
-          ::PlayerComponent>,
-      ::Read<
-          ::AABBShapeComponent,
-          ::MovementAbilitiesComponent,
-          ::ActorTypeComponent,
-          ::FallDistanceComponent,
-          ::PassengerComponent,
-          ::ActorGameTypeComponent,
-          ::ActorDataFlagComponent,
-          ::VehicleComponent,
-          ::ActorRotationComponent,
-          ::MobBodyRotationComponent,
-          ::RenderRotationComponent,
-          ::StandAnimationComponent,
-          ::OffsetsComponent,
-          ::VanillaOffsetComponent,
-          ::PassengerRenderingRidingOffsetComponent,
-          ::DimensionTypeComponent>,
-      ::Write<::PlayerInputRequestComponent>,
-      ::AddRemove<>,
-      ::GlobalRead<::ExternalDataComponent, ::LocalConstBlockSourceFactoryComponent>,
-      ::GlobalWrite<>,
-      ::EntityFactoryT<>>> {
+class PlayerBoundingBoxStateUpdateSystem : public ::ITickingSystem {
 public:
     // PlayerBoundingBoxStateUpdateSystem inner types declare
     // clang-format off
@@ -90,21 +65,7 @@ public:
     // clang-format on
 
     // PlayerBoundingBoxStateUpdateSystem inner types define
-    struct Views {
-    public:
-        // member variables
-        // NOLINTBEGIN
-        ::ll::TypedStorage<
-            8,
-            56,
-            ::ViewT<::StrictEntityContext, ::AABBShapeComponent const, ::PlayerInputRequestComponent>>
-                                                                                     mView;
-        ::ll::TypedStorage<8, 8, ::OptionalGlobal<::BaseGameVersionComponent const>> mVersion;
-        ::ll::TypedStorage<8, 32, ::ViewEachWithBlockSourceArgs>                     mBlockSource;
-        ::ll::TypedStorage<8, 728, ::GetCollisionShapeViews>                         mCollisionViews;
-        // NOLINTEND
-    };
-
+#if !defined(LL_PLAT_A)
     using Base = ::IStrictTickingSystem<::StrictExecutionContext<
         ::Filter<
             ::CanStandOnPowderSnowComponent,
@@ -137,11 +98,35 @@ public:
         ::GlobalRead<::ExternalDataComponent, ::LocalConstBlockSourceFactoryComponent>,
         ::GlobalWrite<>,
         ::EntityFactoryT<>>>;
+#endif
+
+    struct Views {
+    public:
+        // member variables
+        // NOLINTBEGIN
+        ::ViewT<::StrictEntityContext, ::AABBShapeComponent const, ::PlayerInputRequestComponent> mView;
+        ::OptionalGlobal<::BaseGameVersionComponent const>                                        mVersion;
+        ::ViewEachWithBlockSourceArgs                                                             mBlockSource;
+        ::GetCollisionShapeViews                                                                  mCollisionViews;
+        // NOLINTEND
+
+    public:
+        // special member functions without symbols
+        // NOLINTBEGIN
+        explicit Views(::StrictExecutionContextBase&);
+        // NOLINTEND
+
+    public:
+        // prevent constructor by default
+        // NOLINTBEGIN
+        Views();
+        // NOLINTEND
+    };
 
 public:
     // member variables
     // NOLINTBEGIN
-    ::ll::TypedStorage<8, 8, ::std::unique_ptr<::PlayerBoundingBoxStateUpdateSystem::Views>> mViews;
+    ::std::unique_ptr<::PlayerBoundingBoxStateUpdateSystem::Views> mViews;
     // NOLINTEND
 
 public:
@@ -182,13 +167,24 @@ public:
             ::EntityFactoryT<>>& strictContext
     ) /*override*/;
 
-    virtual ~PlayerBoundingBoxStateUpdateSystem() /*override*/ = default;
+    virtual ~PlayerBoundingBoxStateUpdateSystem() /*override*/;
+    // NOLINTEND
+
+public:
+    // special member functions without symbols
+    // NOLINTBEGIN
+    PlayerBoundingBoxStateUpdateSystem() = default;
     // NOLINTEND
 
 public:
     // static functions
     // NOLINTBEGIN
-    MCAPI static void tickPlayerBoundingBoxStateUpdateSystem(
+#if defined(LL_PLAT_A)
+    MCNAPI static ::TickingSystemWithInfo createSystem();
+#endif
+
+    LL_PLATVAL_CA(MCAPI, MCNAPI)
+    static void tickPlayerBoundingBoxStateUpdateSystem(
         ::StrictEntityContext const&    context,
         ::AABBShapeComponent const&     aabb,
         ::PlayerInputRequestComponent&  request,
@@ -199,9 +195,18 @@ public:
     // NOLINTEND
 
 public:
+    // destructor thunk
+    // NOLINTBEGIN
+#if defined(LL_PLAT_A)
+    MCNAPI void $destructor();
+#endif
+    // NOLINTEND
+
+public:
     // virtual function thunks
     // NOLINTBEGIN
-    MCNAPI void $tick(
+    LL_PLATVAL_CA(MCAPI, MCNAPI)
+    void $tick(
         ::StrictExecutionContext<
             ::Filter<
                 ::CanStandOnPowderSnowComponent,
@@ -235,8 +240,6 @@ public:
             ::GlobalWrite<>,
             ::EntityFactoryT<>>& strictContext
     );
-
-
     // NOLINTEND
 
 public:

@@ -8,6 +8,7 @@ class HashedString;
 // clang-format on
 
 namespace CreakingSwayingTicks {
+
 // static variables
 // NOLINTBEGIN
 MCNAPI ::HashedString const& PROPERTY_NAME();

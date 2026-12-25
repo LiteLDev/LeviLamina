@@ -8,8 +8,10 @@
 
 // auto generated forward declare list
 // clang-format off
-namespace webrtc { class Socket; }
 namespace webrtc { class SocketAddress; }
+#if defined(LL_PLAT_A)
+namespace webrtc { class SocketFactory; }
+#endif
 namespace webrtc { class UDPPort; }
 namespace webrtc { struct AsyncSocketPacketOptions; }
 // clang-format on
@@ -20,24 +22,29 @@ class AsyncUDPSocket : public ::webrtc::AsyncPacketSocket {
 public:
     // member variables
     // NOLINTBEGIN
-    ::ll::UntypedStorage<1, 1>  mUnkde113d;
-    ::ll::UntypedStorage<8, 8>  mUnk87a55f;
+#if !defined(LL_PLAT_A)
+    ::ll::UntypedStorage<1, 1>  mUnk1f22de;
+    ::ll::UntypedStorage<8, 8>  mUnk4c97cb;
     ::ll::UntypedStorage<1, 1>  mUnk4c1928;
-    ::ll::UntypedStorage<8, 24> mUnk8006d9;
-    ::ll::UntypedStorage<8, 16> mUnkbbffc1;
-    ::ll::UntypedStorage<8, 24> mUnkf2367d;
+    ::ll::UntypedStorage<8, 24> mUnk97eabf;
+    ::ll::UntypedStorage<8, 16> mUnkf81dff;
+    ::ll::UntypedStorage<8, 24> mUnk9fba6b;
+#else
+    union {
+        ::ll::UntypedStorage<1, 1> mUnk1f22de;
+        ::ll::UntypedStorage<8, 8> mUnk4c97cb;
+    };
+    ::ll::UntypedStorage<1, 1>  mUnk4c1928;
+    ::ll::UntypedStorage<8, 24> mUnk97eabf;
+    ::ll::UntypedStorage<8, 16> mUnkf81dff;
+    ::ll::UntypedStorage<8, 24> mUnk9fba6b;
+#endif
     // NOLINTEND
-
-public:
-    // prevent constructor by default
-    AsyncUDPSocket& operator=(AsyncUDPSocket const&);
-    AsyncUDPSocket(AsyncUDPSocket const&);
-    AsyncUDPSocket();
 
 public:
     // virtual functions
     // NOLINTBEGIN
-    virtual ~AsyncUDPSocket() /*override*/ = default;
+    virtual ~AsyncUDPSocket() /*override*/;
 
     virtual ::webrtc::SocketAddress GetLocalAddress() const /*override*/;
 
@@ -68,9 +75,9 @@ public:
 public:
     // member functions
     // NOLINTBEGIN
-    MCNAPI void AddOwner(::webrtc::UDPPort* owner);
-
     MCNAPI explicit AsyncUDPSocket(::webrtc::Socket* socket);
+
+    MCNAPI void AddOwner(::webrtc::UDPPort* owner);
 
     MCNAPI void OnReadEvent(::webrtc::Socket* socket);
 
@@ -80,9 +87,37 @@ public:
     // NOLINTEND
 
 public:
+    // prevent constructor by default
+    // NOLINTBEGIN
+    AsyncUDPSocket& operator=(AsyncUDPSocket const&);
+    AsyncUDPSocket();
+    AsyncUDPSocket(AsyncUDPSocket const&);
+    // NOLINTEND
+
+public:
+    // static functions
+    // NOLINTBEGIN
+#if defined(LL_PLAT_A)
+    MCNAPI static ::webrtc::AsyncUDPSocket*
+    Create(::webrtc::Socket* socket, ::webrtc::SocketAddress const& bind_address);
+
+    MCNAPI static ::webrtc::AsyncUDPSocket*
+    Create(::webrtc::SocketFactory* factory, ::webrtc::SocketAddress const& bind_address);
+#endif
+    // NOLINTEND
+
+public:
     // constructor thunks
     // NOLINTBEGIN
-    MCNAPI void* $ctor(::webrtc::Socket* socket);
+    MCNAPI void* $constructor(::webrtc::Socket* socket);
+    // NOLINTEND
+
+public:
+    // destructor thunk
+    // NOLINTBEGIN
+#if defined(LL_PLAT_A)
+    MCNAPI void $destructor();
+#endif
     // NOLINTEND
 
 public:
@@ -112,8 +147,6 @@ public:
     MCNAPI int $GetError() const;
 
     MCNAPI void $SetError(int error);
-
-
     // NOLINTEND
 
 public:

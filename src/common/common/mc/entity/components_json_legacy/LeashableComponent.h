@@ -18,41 +18,57 @@ class LeashableComponent {
 public:
     // member variables
     // NOLINTBEGIN
-    ::ll::TypedStorage<8, 24, ::std::vector<::LeashablePreset>> mPresets;
-    ::ll::TypedStorage<1, 1, bool>                              mCanBeStolen;
-    ::ll::TypedStorage<8, 104, ::ActorDefinitionTrigger>        mOnLeash;
-    ::ll::TypedStorage<8, 104, ::ActorDefinitionTrigger>        mOnUnleash;
-    ::ll::TypedStorage<1, 1, bool>                              mOnUnleashInteractOnly;
-    ::ll::TypedStorage<4, 4, float>                             mAngularMomentum;
+    ::std::vector<::LeashablePreset> mPresets;
+    bool                             mCanBeStolen;
+    ::ActorDefinitionTrigger         mOnLeash;
+    ::ActorDefinitionTrigger         mOnUnleash;
+    bool                             mOnUnleashInteractOnly;
+    float                            mAngularMomentum;
     // NOLINTEND
-
-public:
-    // prevent constructor by default
-    LeashableComponent& operator=(LeashableComponent const&);
-    LeashableComponent(LeashableComponent const&);
-    LeashableComponent();
 
 public:
     // member functions
     // NOLINTBEGIN
     MCNAPI LeashableComponent(::LeashableComponent&&);
 
+    MCNAPI ~LeashableComponent();
+
     MCNAPI ::Interaction getInteraction(::Actor& owner, ::Player& player, ::HandSlot handSlot);
 
     MCNAPI ::LeashableComponent& operator=(::LeashableComponent&&);
 
-    MCNAPI ~LeashableComponent();
+#if defined(LL_PLAT_A)
+    MCNAPI LeashableComponent(::LeashableComponent const&);
+#endif
+    // NOLINTEND
+
+public:
+    // prevent constructor by default
+    // NOLINTBEGIN
+#if !defined(LL_PLAT_A)
+    LeashableComponent& operator=(LeashableComponent const&);
+    LeashableComponent();
+    LeashableComponent(LeashableComponent const&);
+#endif
+
+#if defined(LL_PLAT_A)
+    LeashableComponent& operator=(LeashableComponent const&);
+#endif
     // NOLINTEND
 
 public:
     // constructor thunks
     // NOLINTBEGIN
-    MCNAPI void* $ctor(::LeashableComponent&&);
+    MCNAPI void* $constructor(::LeashableComponent&&);
+
+#if defined(LL_PLAT_A)
+    MCNAPI void* $constructor(::LeashableComponent const&);
+#endif
     // NOLINTEND
 
 public:
     // destructor thunk
     // NOLINTBEGIN
-    MCNAPI void $dtor();
+    MCNAPI void $destructor();
     // NOLINTEND
 };

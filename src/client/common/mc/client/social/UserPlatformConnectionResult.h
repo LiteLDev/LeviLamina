@@ -4,6 +4,13 @@
 
 namespace Social {
 
-enum class UserPlatformConnectionResult : int {};
+enum class UserPlatformConnectionResult : int {
+    Anonymous        = 0,
+    NotConnected     = 1,
+    Connected        = 2,
+    ConnectionFailed = 3,
+    OfflineOnly      = 4,
+    UserBanned       = 5,
+};
 
 }

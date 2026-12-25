@@ -8,5 +8,5 @@ enum class ItemSpecialLocation : int {
     PlayerPosExact  = 1,
     PlayerPosNearby = 2,
     Consume         = 3,
-    Count           = 4,
+    _Count          = 4,
 };

@@ -13,37 +13,51 @@ struct Prompt {
 public:
     // member variables
     // NOLINTBEGIN
-    ::ll::TypedStorage<8, 32, ::std::string>                        mId;
-    ::ll::TypedStorage<1, 1, bool>                                  mIsActive;
-    ::ll::TypedStorage<8, 32, ::std::string>                        mTitle;
-    ::ll::TypedStorage<8, 32, ::std::string>                        mBody;
-    ::ll::TypedStorage<8, 24, ::std::vector<::OreUI::PromptAction>> mActions;
-    ::ll::TypedStorage<4, 8, ::std::optional<int>>                  mChosenAction;
+    ::std::string                        mId;
+    bool                                 mIsActive;
+    ::std::string                        mTitle;
+    ::std::string                        mBody;
+    ::std::vector<::OreUI::PromptAction> mActions;
+    ::std::optional<int>                 mChosenAction;
     // NOLINTEND
-
-public:
-    // prevent constructor by default
-    Prompt& operator=(Prompt const&);
-    Prompt(Prompt const&);
-    Prompt();
 
 public:
     // member functions
     // NOLINTBEGIN
+    MCNAPI ~Prompt();
+
+#if defined(LL_PLAT_A)
+    MCNAPI int consumeChosenAction();
+
+    MCNAPI bool hasChosenAction() const;
+
+    MCNAPI void hide();
+#endif
+
+#if defined(LL_PLAT_C)
     MCNAPI ::OreUI::Prompt& operator=(::OreUI::Prompt&&);
+#endif
 
     MCNAPI void
     show(::std::string id, ::std::string title, ::std::string body, ::std::vector<::OreUI::PromptAction> actions);
 
     MCNAPI void storeChosenAction(int action);
+    // NOLINTEND
 
-    MCNAPI ~Prompt();
+public:
+    // prevent constructor by default
+    // NOLINTBEGIN
+#if defined(LL_PLAT_C)
+    Prompt& operator=(Prompt const&);
+    Prompt();
+    Prompt(Prompt const&);
+#endif
     // NOLINTEND
 
 public:
     // destructor thunk
     // NOLINTBEGIN
-    MCNAPI void $dtor();
+    MCNAPI void $destructor();
     // NOLINTEND
 };
 

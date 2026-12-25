@@ -8,6 +8,7 @@ namespace PotentSulfurConstants { struct GeyserSizeParams; }
 // clang-format on
 
 namespace PotentSulfurConstants {
+
 // static variables
 // NOLINTBEGIN
 MCNAPI ::std::array<::PotentSulfurConstants::GeyserSizeParams, 4> const& GEYSER_SIZES();

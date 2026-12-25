@@ -16,24 +16,44 @@ struct ServerboundDiagnosticsPacketPayload {
 public:
     // member variables
     // NOLINTBEGIN
-    ::ll::TypedStorage<8, 72, ::ProfilerLiteTelemetry>                                      mTelemetry;
-    ::ll::TypedStorage<8, 80, ::ECS::Profiling::Diagnostics::EntitySystemDiagnosticSummary> mEntitySystemDiagnostics;
-    ::ll::TypedStorage<8, 24, ::std::vector<::Bedrock::Profile::Whisker::Diagnostics::ScopeDataSummary>> mWhiskerData;
+    ::ProfilerLiteTelemetry                                                   mTelemetry;
+    ::ECS::Profiling::Diagnostics::EntitySystemDiagnosticSummary              mEntitySystemDiagnostics;
+    ::std::vector<::Bedrock::Profile::Whisker::Diagnostics::ScopeDataSummary> mWhiskerData;
     // NOLINTEND
 
 public:
     // member functions
     // NOLINTBEGIN
-#ifdef LL_PLAT_C
+    MCNAPI ServerboundDiagnosticsPacketPayload(::ServerboundDiagnosticsPacketPayload const&);
+
     MCNAPI ~ServerboundDiagnosticsPacketPayload();
-#endif
+
+    MCNAPI ::ServerboundDiagnosticsPacketPayload& operator=(::ServerboundDiagnosticsPacketPayload const&);
+
+    MCNAPI ::ServerboundDiagnosticsPacketPayload& operator=(::ServerboundDiagnosticsPacketPayload&&);
+    // NOLINTEND
+
+public:
+    // special member functions without symbols
+    // NOLINTBEGIN
+    ServerboundDiagnosticsPacketPayload() = default;
+
+    ServerboundDiagnosticsPacketPayload(
+        ::ProfilerLiteTelemetry const&,
+        ::ECS::Profiling::Diagnostics::EntitySystemDiagnosticSummary,
+        ::std::vector<::Bedrock::Profile::Whisker::Diagnostics::ScopeDataSummary> const&
+    );
+    // NOLINTEND
+
+public:
+    // constructor thunks
+    // NOLINTBEGIN
+    MCNAPI void* $constructor(::ServerboundDiagnosticsPacketPayload const&);
     // NOLINTEND
 
 public:
     // destructor thunk
     // NOLINTBEGIN
-#ifdef LL_PLAT_C
-    MCNAPI void $dtor();
-#endif
+    MCNAPI void $destructor();
     // NOLINTEND
 };

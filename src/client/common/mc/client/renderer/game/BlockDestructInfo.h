@@ -6,7 +6,7 @@ struct BlockDestructInfo {
 public:
     // member variables
     // NOLINTBEGIN
-    ::ll::TypedStorage<4, 4, float> destructRate;
-    ::ll::TypedStorage<4, 4, float> destructProgress;
+    float destructRate;
+    float destructProgress;
     // NOLINTEND
 };

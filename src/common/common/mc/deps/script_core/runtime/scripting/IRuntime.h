@@ -3,10 +3,8 @@
 #include "mc/_HeaderOutputPredefine.h"
 
 // auto generated inclusion list
-#include "mc/deps/script_core/lifetime_registry/scripting/TypedObjectHandle.h"
 #include "mc/deps/script_core/reflection/scripting/Privilege.h"
 #include "mc/deps/script_core/runtime/scripting/FutureStatus.h"
-#include "mc/deps/script_core/runtime/scripting/Result_deprecated.h"
 
 // auto generated forward declare list
 // clang-format off
@@ -30,6 +28,8 @@ namespace Scripting { struct PromiseType; }
 namespace Scripting { struct RuntimeStats; }
 namespace Scripting { struct TypeNameInfo; }
 namespace Scripting { struct WatchdogSettings; }
+namespace Scripting { template <typename T0> class Result_deprecated; }
+namespace Scripting { template <typename T0> struct TypedObjectHandle; }
 // clang-format on
 
 namespace Scripting {
@@ -122,13 +122,11 @@ public:
 public:
     // virtual function thunks
     // NOLINTBEGIN
-#ifdef LL_PLAT_S
+#if defined(LL_PLAT_S)
     MCNAPI ::Scripting::IRuntimeMetadata* $getMetadata() const;
 
     MCNAPI void $moveToThread();
 #endif
-
-
     // NOLINTEND
 };
 

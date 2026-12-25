@@ -8,7 +8,6 @@
 
 // auto generated forward declare list
 // clang-format off
-namespace SharedTypes::v1_26_30 { struct UseModifiersItemComponent; }
 namespace cereal { struct ReflectionCtx; }
 // clang-format on
 
@@ -22,17 +21,19 @@ public:
 public:
     // member variables
     // NOLINTBEGIN
-    ::ll::TypedStorage<4, 4, float>                                                          mUseDuration;
-    ::ll::TypedStorage<1, 1, bool>                                                           mEmitVibrations;
-    ::ll::TypedStorage<8, 40, ::std::optional<::SharedTypes::Versionless::SoundEventName>>   mStartSound;
-    ::ll::TypedStorage<4, 8, ::std::optional<float>>                                         mMovementModifier;
-    ::ll::TypedStorage<1, 1, ::SharedTypes::v1_26_30::UseModifiersItemComponent::StartUsing> mStartUsing;
+    float                                                          mUseDuration;
+    bool                                                           mEmitVibrations;
+    ::std::optional<::SharedTypes::Versionless::SoundEventName>    mStartSound;
+    ::std::optional<float>                                         mMovementModifier;
+    ::SharedTypes::v1_26_30::UseModifiersItemComponent::StartUsing mStartUsing;
     // NOLINTEND
 
 public:
     // member functions
     // NOLINTBEGIN
-    MCNAPI ~UseModifiersItemComponent();
+#if !defined(LL_PLAT_A)
+    MCAPI ~UseModifiersItemComponent();
+#endif
     // NOLINTEND
 
 public:
@@ -49,13 +50,17 @@ public:
 public:
     // static variables
     // NOLINTBEGIN
-    MCNAPI static ::std::string_view const& NAME();
+#if !defined(LL_PLAT_A)
+    MCAPI static ::std::string_view const& NAME();
+#endif
     // NOLINTEND
 
 public:
     // destructor thunk
     // NOLINTBEGIN
-    MCNAPI void $dtor();
+#if !defined(LL_PLAT_A)
+    MCFOLD void $destructor();
+#endif
     // NOLINTEND
 };
 

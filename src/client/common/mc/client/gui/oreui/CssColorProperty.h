@@ -19,12 +19,8 @@ struct CssColorProperty : public ::OreUI::Styling::BaseCssProperty {
 public:
     // member variables
     // NOLINTBEGIN
-    ::ll::TypedStorage<4, 20, ::std::optional<::Detail::ColorBase>> mValue;
+    ::std::optional<::Detail::ColorBase> mValue;
     // NOLINTEND
-
-public:
-    // prevent constructor by default
-    CssColorProperty();
 
 public:
     // virtual functions
@@ -33,24 +29,52 @@ public:
         ::OreUI::Styling::CssParsingOptions const& options,
         ::std::unordered_set<::std::string>&       addedProperties
     ) /*override*/;
+
+    virtual ~CssColorProperty() /*override*/ = default;
     // NOLINTEND
 
 public:
     // member functions
     // NOLINTBEGIN
+#if defined(LL_PLAT_C)
     MCNAPI CssColorProperty(
         ::std::string const&                                                     propertyName,
         ::std::variant<::SharedTypes::Color255RGBA, ::SharedTypes::Color255RGB>& value
     );
+#endif
+    // NOLINTEND
+
+public:
+    // special member functions without symbols
+    // NOLINTBEGIN
+    CssColorProperty(
+        ::std::string const&,
+        ::std::optional<::std::variant<::SharedTypes::Color255RGBA, ::SharedTypes::Color255RGB>>&
+    );
+
+#if defined(LL_PLAT_A)
+    CssColorProperty(
+        ::std::string const&                                                     propertyName,
+        ::std::variant<::SharedTypes::Color255RGBA, ::SharedTypes::Color255RGB>& value
+    );
+#endif
+    // NOLINTEND
+
+public:
+    // prevent constructor by default
+    // NOLINTBEGIN
+    CssColorProperty();
     // NOLINTEND
 
 public:
     // constructor thunks
     // NOLINTBEGIN
-    MCNAPI void* $ctor(
+#if defined(LL_PLAT_C)
+    MCNAPI void* $constructor(
         ::std::string const&                                                     propertyName,
         ::std::variant<::SharedTypes::Color255RGBA, ::SharedTypes::Color255RGB>& value
     );
+#endif
     // NOLINTEND
 
 public:
@@ -60,6 +84,14 @@ public:
         ::OreUI::Styling::CssParsingOptions const& options,
         ::std::unordered_set<::std::string>&       addedProperties
     );
+    // NOLINTEND
+
+public:
+    // vftables
+    // NOLINTBEGIN
+#if defined(LL_PLAT_A)
+    MCNAPI static void** $vftable();
+#endif
     // NOLINTEND
 };
 

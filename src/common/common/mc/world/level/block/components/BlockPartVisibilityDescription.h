@@ -15,6 +15,8 @@ public:
 public:
     // static variables
     // NOLINTBEGIN
+#if !defined(LL_PLAT_A)
     MCNAPI static ::std::string const& NameID();
+#endif
     // NOLINTEND
 };

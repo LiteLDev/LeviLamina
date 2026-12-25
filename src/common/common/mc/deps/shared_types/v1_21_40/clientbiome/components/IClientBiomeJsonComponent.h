@@ -11,9 +11,23 @@ struct IClientBiomeJsonComponent {
 public:
     // virtual functions
     // NOLINTBEGIN
+#if !defined(LL_PLAT_A)
     virtual ~IClientBiomeJsonComponent() = default;
+#endif
+
+#if defined(LL_PLAT_A)
+    virtual ~IClientBiomeJsonComponent();
+#endif
 
     virtual ::ClientBiomeComponentVersion getType() const = 0;
+    // NOLINTEND
+
+public:
+    // destructor thunk
+    // NOLINTBEGIN
+#if defined(LL_PLAT_A)
+    MCNAPI void $destructor();
+#endif
     // NOLINTEND
 };
 

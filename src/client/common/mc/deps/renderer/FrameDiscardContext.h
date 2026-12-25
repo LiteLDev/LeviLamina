@@ -4,7 +4,7 @@
 
 namespace mce {
 
-struct FrameDiscardContext {
+struct FrameDiscardContext : public ::ll::IndirectReturn<FrameDiscardContext> {
 public:
     // member variables
     // NOLINTBEGIN
@@ -13,9 +13,12 @@ public:
 
 public:
     // prevent constructor by default
+    // NOLINTBEGIN
+#if defined(LL_PLAT_C)
     FrameDiscardContext& operator=(FrameDiscardContext const&);
-    FrameDiscardContext(FrameDiscardContext const&);
     FrameDiscardContext();
+#endif
+    // NOLINTEND
 };
 
 } // namespace mce

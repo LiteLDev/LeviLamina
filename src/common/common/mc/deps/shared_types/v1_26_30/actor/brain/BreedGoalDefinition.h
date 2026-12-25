@@ -19,24 +19,30 @@ struct BreedGoalDefinition : public ::SharedTypes::v1_26_10::Brain::BaseGenericG
 public:
     // member variables
     // NOLINTBEGIN
-    ::ll::TypedStorage<
-        8,
-        48,
-        ::SharedTypes::v1_21_130::Brain::MemoryIdentifierDefinition<::SharedTypes::Brain::EntityRef>>
-                                                                                               mBreedPartner;
-    ::ll::TypedStorage<4, 4, float>                                                            mBreedRadius;
-    ::ll::TypedStorage<8, 24, ::std::vector<::SharedTypes::v1_21_120::ActorDefinitionTrigger>> mOnBreedTriggers;
+    ::SharedTypes::v1_21_130::Brain::MemoryIdentifierDefinition<::SharedTypes::Brain::EntityRef> mBreedPartner;
+    float                                                                                        mBreedRadius;
+    ::std::vector<::SharedTypes::v1_21_120::ActorDefinitionTrigger>                              mOnBreedTriggers;
     // NOLINTEND
-
-public:
-    // prevent constructor by default
-    BreedGoalDefinition& operator=(BreedGoalDefinition const&);
-    BreedGoalDefinition();
 
 public:
     // member functions
     // NOLINTBEGIN
     MCNAPI BreedGoalDefinition(::SharedTypes::v1_26_30::Brain::MemoryGoals::BreedGoalDefinition const&);
+
+#if defined(LL_PLAT_A)
+    MCNAPI BreedGoalDefinition(::SharedTypes::v1_26_30::Brain::MemoryGoals::BreedGoalDefinition&&);
+
+    MCNAPI ~BreedGoalDefinition();
+
+    MCNAPI ::SharedTypes::v1_26_30::Brain::MemoryGoals::BreedGoalDefinition&
+    operator=(::SharedTypes::v1_26_30::Brain::MemoryGoals::BreedGoalDefinition&&);
+#endif
+    // NOLINTEND
+
+public:
+    // prevent constructor by default
+    // NOLINTBEGIN
+    BreedGoalDefinition& operator=(BreedGoalDefinition const&);
     // NOLINTEND
 
 public:
@@ -48,13 +54,27 @@ public:
 public:
     // static variables
     // NOLINTBEGIN
-    MCNAPI static ::std::string_view const& NAME();
+#if !defined(LL_PLAT_A)
+    MCAPI static ::std::string_view const& NAME();
+#endif
     // NOLINTEND
 
 public:
     // constructor thunks
     // NOLINTBEGIN
-    MCNAPI void* $ctor(::SharedTypes::v1_26_30::Brain::MemoryGoals::BreedGoalDefinition const&);
+    MCNAPI void* $constructor(::SharedTypes::v1_26_30::Brain::MemoryGoals::BreedGoalDefinition const&);
+
+#if defined(LL_PLAT_A)
+    MCNAPI void* $constructor(::SharedTypes::v1_26_30::Brain::MemoryGoals::BreedGoalDefinition&&);
+#endif
+    // NOLINTEND
+
+public:
+    // destructor thunk
+    // NOLINTBEGIN
+#if defined(LL_PLAT_A)
+    MCNAPI void $destructor();
+#endif
     // NOLINTEND
 };
 

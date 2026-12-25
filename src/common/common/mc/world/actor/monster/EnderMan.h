@@ -3,7 +3,11 @@
 #include "mc/_HeaderOutputPredefine.h"
 
 // auto generated inclusion list
+#include "mc/deps/nbt/CompoundTag.h"
 #include "mc/deps/shared_types/legacy/LevelSoundEvent.h"
+#include "mc/legacy/ActorUniqueID.h"
+#include "mc/util/NewType.h"
+#include "mc/world/actor/Mob.h"
 #include "mc/world/actor/monster/Monster.h"
 #include "mc/world/level/block/NewBlockID.h"
 
@@ -12,7 +16,6 @@
 class ActorDamageSource;
 class ActorDefinitionGroup;
 class ActorHurtResult;
-class CompoundTag;
 class DataLoadHelper;
 class EntityContext;
 class MobEffectInstance;
@@ -25,15 +28,11 @@ class EnderMan : public ::Monster {
 public:
     // member variables
     // NOLINTBEGIN
-    ::ll::TypedStorage<1, 1, bool>                             mAggroedByPlayer;
-    ::ll::TypedStorage<8, 8, ::std::unique_ptr<::CompoundTag>> mCarryBlockSerId;
-    ::ll::TypedStorage<2, 2, ::NewBlockID>                     mCarryBlockId;
-    ::ll::TypedStorage<2, 2, ushort>                           mCarryBlockData;
+    bool                             mAggroedByPlayer;
+    ::std::unique_ptr<::CompoundTag> mCarryBlockSerId;
+    ::NewBlockID                     mCarryBlockId;
+    ushort                           mCarryBlockData;
     // NOLINTEND
-
-public:
-    // prevent constructor by default
-    EnderMan();
 
 public:
     // virtual functions
@@ -55,6 +54,8 @@ public:
     virtual void addAdditionalSaveData(::CompoundTag& tag) const /*override*/;
 
     virtual void readAdditionalSaveData(::CompoundTag const& tag, ::DataLoadHelper& dataLoadHelper) /*override*/;
+
+    virtual ~EnderMan() /*override*/ = default;
     // NOLINTEND
 
 public:
@@ -68,13 +69,27 @@ public:
     // NOLINTEND
 
 public:
+    // prevent constructor by default
+    // NOLINTBEGIN
+    EnderMan();
+    // NOLINTEND
+
+public:
     // constructor thunks
     // NOLINTBEGIN
-    MCNAPI void* $ctor(
+    MCNAPI void* $constructor(
         ::ActorDefinitionGroup*            definitions,
         ::ActorDefinitionIdentifier const& definitionName,
         ::EntityContext&                   entityContext
     );
+    // NOLINTEND
+
+public:
+    // destructor thunk
+    // NOLINTBEGIN
+#if defined(LL_PLAT_A)
+    MCNAPI void $destructor();
+#endif
     // NOLINTEND
 
 public:
@@ -96,7 +111,13 @@ public:
     MCNAPI void $addAdditionalSaveData(::CompoundTag& tag) const;
 
     MCNAPI void $readAdditionalSaveData(::CompoundTag const& tag, ::DataLoadHelper& dataLoadHelper);
+    // NOLINTEND
 
-
+public:
+    // vftables
+    // NOLINTBEGIN
+#if defined(LL_PLAT_A)
+    MCNAPI static void** $vftable();
+#endif
     // NOLINTEND
 };

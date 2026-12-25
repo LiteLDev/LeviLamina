@@ -14,7 +14,9 @@ class LootItemCondition;
 class LootTableContext;
 class Random;
 class SemVersion;
+#if defined(LL_PLAT_C)
 namespace Json { class Value; }
+#endif
 // clang-format on
 
 class RandomBlockStateFunction : public ::LootItemFunction {
@@ -29,17 +31,10 @@ public:
 public:
     // member variables
     // NOLINTBEGIN
-    ::ll::TypedStorage<4, 8, ::RandomValueBounds> mValues;
-    ::ll::TypedStorage<8, 32, ::std::string>      mBlockStateName;
+    ::RandomValueBounds mValues;
+    ::std::string       mBlockStateName;
     // NOLINTEND
 
-#ifdef LL_PLAT_S
-#else // LL_PLAT_C
-public:
-    // prevent constructor by default
-    RandomBlockStateFunction();
-
-#endif
 public:
     // virtual functions
     // NOLINTBEGIN
@@ -48,12 +43,14 @@ public:
     virtual void applyPreVersion(::ItemStackBase& item, ::Random& random, ::LootTableContext& context) /*override*/;
 
     virtual void apply26U6(::ItemStackBase& item, ::Random& random, ::LootTableContext& context) /*override*/;
+
+    virtual ~RandomBlockStateFunction() /*override*/ = default;
     // NOLINTEND
 
 public:
     // member functions
     // NOLINTBEGIN
-#ifdef LL_PLAT_C
+#if defined(LL_PLAT_C)
     MCNAPI RandomBlockStateFunction(
         ::std::vector<::std::unique_ptr<::LootItemCondition>>& predicates,
         ::RandomValueBounds&                                   values,
@@ -67,12 +64,36 @@ public:
         ::LootTableContext const& context,
         ::SemVersion const&       jsonVersion
     );
+
+#if defined(LL_PLAT_A)
+    MCNAPI ::std::string const& getBlockStateName() const;
+
+    MCNAPI ::RandomValueBounds getValues() const;
+#endif
+    // NOLINTEND
+
+public:
+    // special member functions without symbols
+    // NOLINTBEGIN
+#if !defined(LL_PLAT_C)
+    RandomBlockStateFunction(
+        ::std::vector<::std::unique_ptr<::LootItemCondition>>& predicates,
+        ::RandomValueBounds&                                   values,
+        ::std::string const&                                   blockStateName
+    );
+#endif
+    // NOLINTEND
+
+public:
+    // prevent constructor by default
+    // NOLINTBEGIN
+    RandomBlockStateFunction();
     // NOLINTEND
 
 public:
     // static functions
     // NOLINTBEGIN
-#ifdef LL_PLAT_C
+#if defined(LL_PLAT_C)
     MCNAPI static ::std::unique_ptr<::LootItemFunction>
     deserialize(::Json::Value object, ::std::vector<::std::unique_ptr<::LootItemCondition>>& predicates);
 #endif
@@ -81,12 +102,20 @@ public:
 public:
     // constructor thunks
     // NOLINTBEGIN
-#ifdef LL_PLAT_C
-    MCNAPI void* $ctor(
+#if defined(LL_PLAT_C)
+    MCNAPI void* $constructor(
         ::std::vector<::std::unique_ptr<::LootItemCondition>>& predicates,
         ::RandomValueBounds&                                   values,
         ::std::string const&                                   blockStateName
     );
+#endif
+    // NOLINTEND
+
+public:
+    // destructor thunk
+    // NOLINTBEGIN
+#if defined(LL_PLAT_A)
+    MCNAPI void $destructor();
 #endif
     // NOLINTEND
 
@@ -98,13 +127,13 @@ public:
     MCNAPI void $applyPreVersion(::ItemStackBase& item, ::Random& random, ::LootTableContext& context);
 
     MCNAPI void $apply26U6(::ItemStackBase& item, ::Random& random, ::LootTableContext& context);
-
-
     // NOLINTEND
 
 public:
     // vftables
     // NOLINTBEGIN
+#if !defined(LL_PLAT_S)
     MCNAPI static void** $vftable();
+#endif
     // NOLINTEND
 };

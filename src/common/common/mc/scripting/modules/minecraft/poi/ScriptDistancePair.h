@@ -16,8 +16,8 @@ struct ScriptDistancePair {
 public:
     // member variables
     // NOLINTBEGIN
-    ::ll::TypedStorage<4, 4, float>               mDistance;
-    ::ll::TypedStorage<8, 32, ::Poi::PoiInstance> mInstance;
+    float              mDistance;
+    ::Poi::PoiInstance mInstance;
     // NOLINTEND
 
 public:

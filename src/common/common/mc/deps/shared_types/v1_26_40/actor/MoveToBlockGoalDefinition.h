@@ -11,6 +11,9 @@
 // clang-format off
 namespace SharedTypes::Legacy { struct ItemDescriptor; }
 namespace SharedTypes::v1_21_120 { struct ActorDefinitionTrigger; }
+#if defined(LL_PLAT_A)
+namespace cereal { struct ReflectionCtx; }
+#endif
 // clang-format on
 
 namespace SharedTypes::v1_26_40 {
@@ -26,52 +29,72 @@ public:
 public:
     // member variables
     // NOLINTBEGIN
-    ::ll::TypedStorage<4, 4, float> mSpeedMultiplier;
-    ::ll::TypedStorage<4, 4, int>   mSearchRange;
-    ::ll::TypedStorage<4, 4, int>   mSearchHeight;
-    ::ll::TypedStorage<4, 4, int>   mTickInterval;
-    ::ll::TypedStorage<4, 4, float> mStayDuration;
-    ::ll::TypedStorage<4, 4, float> mGoalRadius;
-    ::ll::TypedStorage<4, 4, float> mStartChance;
-    ::ll::TypedStorage<4, 4, ::SharedTypes::v1_26_40::MoveToBlockGoalDefinition::TargetSelectionMethod>
-                                                                                               mTargetSelectionMethod;
-    ::ll::TypedStorage<4, 12, ::Vec3>                                                          mTargetOffset;
-    ::ll::TypedStorage<8, 24, ::std::vector<::SharedTypes::v1_21_120::ActorDefinitionTrigger>> mOnReachTriggers;
-    ::ll::TypedStorage<8, 24, ::std::vector<::SharedTypes::v1_21_120::ActorDefinitionTrigger>> mOnStayCompletedTriggers;
-    ::ll::TypedStorage<8, 24, ::std::vector<::SharedTypes::Legacy::ItemDescriptor>>            mTargetBlockDescriptors;
-    ::ll::TypedStorage<8, 232, ::SharedTypes::v1_21_20::FilterGroupData>                       mTargetBlockFilter;
+    float                                                                     mSpeedMultiplier;
+    int                                                                       mSearchRange;
+    int                                                                       mSearchHeight;
+    int                                                                       mTickInterval;
+    float                                                                     mStayDuration;
+    float                                                                     mGoalRadius;
+    float                                                                     mStartChance;
+    ::SharedTypes::v1_26_40::MoveToBlockGoalDefinition::TargetSelectionMethod mTargetSelectionMethod;
+    ::Vec3                                                                    mTargetOffset;
+    ::std::vector<::SharedTypes::v1_21_120::ActorDefinitionTrigger>           mOnReachTriggers;
+    ::std::vector<::SharedTypes::v1_21_120::ActorDefinitionTrigger>           mOnStayCompletedTriggers;
+    ::std::vector<::SharedTypes::Legacy::ItemDescriptor>                      mTargetBlockDescriptors;
+    ::SharedTypes::v1_21_20::FilterGroupData                                  mTargetBlockFilter;
     // NOLINTEND
-
-public:
-    // prevent constructor by default
-    MoveToBlockGoalDefinition& operator=(MoveToBlockGoalDefinition const&);
-    MoveToBlockGoalDefinition(MoveToBlockGoalDefinition const&);
-    MoveToBlockGoalDefinition();
 
 public:
     // member functions
     // NOLINTBEGIN
+#if !defined(LL_PLAT_A)
     MCNAPI MoveToBlockGoalDefinition(::SharedTypes::v1_26_40::MoveToBlockGoalDefinition&&);
+#endif
 
     MCNAPI ~MoveToBlockGoalDefinition();
+
+#if defined(LL_PLAT_A)
+    MCNAPI ::SharedTypes::v1_26_40::MoveToBlockGoalDefinition&
+    operator=(::SharedTypes::v1_26_40::MoveToBlockGoalDefinition&&);
+#endif
+    // NOLINTEND
+
+public:
+    // prevent constructor by default
+    // NOLINTBEGIN
+    MoveToBlockGoalDefinition& operator=(MoveToBlockGoalDefinition const&);
+    MoveToBlockGoalDefinition();
+    MoveToBlockGoalDefinition(MoveToBlockGoalDefinition const&);
+    // NOLINTEND
+
+public:
+    // static functions
+    // NOLINTBEGIN
+#if defined(LL_PLAT_A)
+    MCNAPI static void bindType(::cereal::ReflectionCtx& ctx);
+#endif
     // NOLINTEND
 
 public:
     // static variables
     // NOLINTBEGIN
-    MCNAPI static ::std::string_view const& NAME();
+#if !defined(LL_PLAT_A)
+    MCAPI static ::std::string_view const& NAME();
+#endif
     // NOLINTEND
 
 public:
     // constructor thunks
     // NOLINTBEGIN
-    MCNAPI void* $ctor(::SharedTypes::v1_26_40::MoveToBlockGoalDefinition&&);
+#if !defined(LL_PLAT_A)
+    MCNAPI void* $constructor(::SharedTypes::v1_26_40::MoveToBlockGoalDefinition&&);
+#endif
     // NOLINTEND
 
 public:
     // destructor thunk
     // NOLINTBEGIN
-    MCNAPI void $dtor();
+    MCNAPI void $destructor();
     // NOLINTEND
 };
 

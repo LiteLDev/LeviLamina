@@ -11,6 +11,12 @@ class NetherReactorPattern {
 public:
     // member variables
     // NOLINTBEGIN
-    ::ll::TypedStorage<8, 216, ::BlockType const* [3][3][3]> pattern;
+    ::BlockType const* pattern[3][3][3];
+    // NOLINTEND
+
+public:
+    // special member functions without symbols
+    // NOLINTBEGIN
+    NetherReactorPattern() = default;
     // NOLINTEND
 };

@@ -12,11 +12,35 @@ struct DataDrivenRendererResources {
 public:
     // member variables
     // NOLINTBEGIN
-    ::ll::TypedStorage<8, 24, ::std::vector<::ExpressionNode>> mSetupExpressionNodes;
-    ::ll::TypedStorage<8, 24, ::std::vector<::ExpressionNode>> mGlobalScaleExpressionNodes;
-    ::ll::TypedStorage<8, 24, ::std::vector<::glm::vec3>>      mGlobalScaleConstants;
-    ::ll::TypedStorage<8, 24, ::std::vector<uint>>             mConditionalControllerExpressionOffsets;
-    ::ll::TypedStorage<8, 24, ::std::vector<::ExpressionNode>> mConditionalControllerExpressions;
-    ::ll::TypedStorage<8, 24, ::std::vector<::DataDrivenRenderer_tempComponent*>> mTempComponents;
+    ::std::vector<::ExpressionNode>                    mSetupExpressionNodes;
+    ::std::vector<::ExpressionNode>                    mGlobalScaleExpressionNodes;
+    ::std::vector<::glm::vec3>                         mGlobalScaleConstants;
+    ::std::vector<uint>                                mConditionalControllerExpressionOffsets;
+    ::std::vector<::ExpressionNode>                    mConditionalControllerExpressions;
+    ::std::vector<::DataDrivenRenderer_tempComponent*> mTempComponents;
+    // NOLINTEND
+
+public:
+    // member functions
+    // NOLINTBEGIN
+#if defined(LL_PLAT_A)
+    MCNAPI DataDrivenRendererResources();
+#endif
+    // NOLINTEND
+
+public:
+    // special member functions without symbols
+    // NOLINTBEGIN
+#if defined(LL_PLAT_C)
+    DataDrivenRendererResources() = default;
+#endif
+    // NOLINTEND
+
+public:
+    // constructor thunks
+    // NOLINTBEGIN
+#if defined(LL_PLAT_A)
+    MCNAPI void* $constructor();
+#endif
     // NOLINTEND
 };

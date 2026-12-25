@@ -3,15 +3,16 @@
 #include "mc/_HeaderOutputPredefine.h"
 
 // auto generated inclusion list
+#include "mc/client/particlesystem/particle/components/EffectComponentBase.h"
 #include "mc/client/particlesystem/particle/components/ParticleAppearanceComponentBase.h"
 
 // auto generated forward declare list
 // clang-format off
 class RenderParams;
-struct ConstDeserializeDataParams;
 namespace ParticleSystem { class ComponentAccessParticleEmitter; }
 namespace ParticleSystem { struct CommonParticle; }
 namespace SharedTypes::v1_20_80 { struct ParticleEffectComponent; }
+struct ConstDeserializeDataParams;
 // clang-format on
 
 namespace ParticleSystem {
@@ -31,6 +32,8 @@ public:
         ::ParticleSystem::CommonParticle&                 particle,
         ::RenderParams&                                   renderParams
     ) /*override*/;
+
+    virtual ~ParticleAppearanceLightingComponent() /*override*/ = default;
     // NOLINTEND
 
 public:
@@ -47,6 +50,14 @@ public:
         ::ParticleSystem::CommonParticle&                 particle,
         ::RenderParams&                                   renderParams
     );
+    // NOLINTEND
+
+public:
+    // vftables
+    // NOLINTBEGIN
+#if defined(LL_PLAT_A)
+    MCNAPI static void** $vftable();
+#endif
     // NOLINTEND
 };
 

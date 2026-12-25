@@ -11,9 +11,25 @@ struct PackDownloadProgressInfo {
 public:
     // member variables
     // NOLINTBEGIN
-    ::ll::TypedStorage<1, 1, ::World::WorldResourcePackDownloaderStatus> status;
-    ::ll::TypedStorage<4, 4, float>                                      progress;
-    ::ll::TypedStorage<8, 32, ::std::string>                             name;
+    ::World::WorldResourcePackDownloaderStatus status;
+    float                                      progress;
+    ::std::string                              name;
+    // NOLINTEND
+
+public:
+    // member functions
+    // NOLINTBEGIN
+#if defined(LL_PLAT_C)
+    MCNAPI ~PackDownloadProgressInfo();
+#endif
+    // NOLINTEND
+
+public:
+    // destructor thunk
+    // NOLINTBEGIN
+#if defined(LL_PLAT_C)
+    MCNAPI void $destructor();
+#endif
     // NOLINTEND
 };
 

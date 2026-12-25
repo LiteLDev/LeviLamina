@@ -7,25 +7,22 @@
 #include "mc/network/Packet.h"
 #include "mc/network/packet/EduUriResourcePacketPayload.h"
 #include "mc/network/packet/cerealize/core/SerializationMode.h"
-#include "mc/platform/Result.h"
 
 // auto generated forward declare list
 // clang-format off
 class BinaryStream;
 class ReadOnlyBinaryStream;
+namespace Bedrock { template <typename T0, typename T1> class Result; }
 namespace cereal { struct ReflectionCtx; }
 // clang-format on
 
-class EduUriResourcePacket : public ::ll::PayloadPacket<::EduUriResourcePacketPayload> {
+class EduUriResourcePacket : public ::Packet {
 public:
     // member variables
     // NOLINTBEGIN
-    ::ll::TypedStorage<4, 4, ::SerializationMode> mSerializationMode;
+    ::EduUriResourcePacketPayload mPayload;
+    ::SerializationMode           mSerializationMode;
     // NOLINTEND
-
-public:
-    // prevent constructor by default
-    EduUriResourcePacket();
 
 public:
     // virtual functions
@@ -46,10 +43,17 @@ public:
 
     virtual void write(::BinaryStream& stream, ::cereal::ReflectionCtx const& reflectionCtx) const /*override*/;
 
-    virtual void write(::BinaryStream& stream) const /*override*/;
-
+#if defined(LL_PLAT_A)
     virtual ::Bedrock::Result<void>
     read(::ReadOnlyBinaryStream& bitStream, ::cereal::ReflectionCtx const& reflectionCtx) /*override*/;
+#endif
+
+    virtual void write(::BinaryStream& stream) const /*override*/;
+
+#if !defined(LL_PLAT_A)
+    virtual ::Bedrock::Result<void>
+    read(::ReadOnlyBinaryStream& bitStream, ::cereal::ReflectionCtx const& reflectionCtx) /*override*/;
+#endif
 
     virtual bool disallowBatching() const /*override*/;
 
@@ -63,18 +67,42 @@ public:
 
     virtual ::Bedrock::Result<void>
     _read(::ReadOnlyBinaryStream& stream, ::cereal::ReflectionCtx const& reflectionCtx) /*override*/;
+
+    virtual ~EduUriResourcePacket() /*override*/ = default;
     // NOLINTEND
 
 public:
     // member functions
     // NOLINTBEGIN
+#if defined(LL_PLAT_A)
+    MCNAPI EduUriResourcePacket();
+#endif
+
     MCNAPI explicit EduUriResourcePacket(::EduUriResourcePacketPayload payload);
+    // NOLINTEND
+
+public:
+    // special member functions without symbols
+    // NOLINTBEGIN
+#if !defined(LL_PLAT_A)
+    EduUriResourcePacket() = default;
+#endif
     // NOLINTEND
 
 public:
     // constructor thunks
     // NOLINTBEGIN
-    MCNAPI void* $ctor(::EduUriResourcePacketPayload payload);
+#if defined(LL_PLAT_A)
+    MCNAPI void* $constructor();
+#endif
+
+    MCNAPI void* $constructor(::EduUriResourcePacketPayload payload);
+    // NOLINTEND
+
+public:
+    // destructor thunk
+    // NOLINTBEGIN
+    MCNAPI void $destructor();
     // NOLINTEND
 
 public:
@@ -96,10 +124,17 @@ public:
 
     MCNAPI void $write(::BinaryStream& stream, ::cereal::ReflectionCtx const& reflectionCtx) const;
 
-    MCNAPI void $write(::BinaryStream& stream) const;
-
+#if defined(LL_PLAT_A)
     MCNAPI ::Bedrock::Result<void>
     $read(::ReadOnlyBinaryStream& bitStream, ::cereal::ReflectionCtx const& reflectionCtx);
+#endif
+
+    MCNAPI void $write(::BinaryStream& stream) const;
+
+#if !defined(LL_PLAT_A)
+    MCNAPI ::Bedrock::Result<void>
+    $read(::ReadOnlyBinaryStream& bitStream, ::cereal::ReflectionCtx const& reflectionCtx);
+#endif
 
     MCNAPI bool $disallowBatching() const;
 
@@ -112,8 +147,6 @@ public:
     MCNAPI ::Bedrock::Result<void> $_read(::ReadOnlyBinaryStream& stream);
 
     MCNAPI ::Bedrock::Result<void> $_read(::ReadOnlyBinaryStream& stream, ::cereal::ReflectionCtx const& reflectionCtx);
-
-
     // NOLINTEND
 
 public:

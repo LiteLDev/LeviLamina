@@ -18,18 +18,12 @@ struct CssBackgroundTextureProperty : public ::OreUI::Styling::BaseCssProperty {
 public:
     // member variables
     // NOLINTBEGIN
-    ::ll::TypedStorage<8, 40, ::std::optional<::SharedTypes::FileReference<21>>> mFilePath;
-    ::ll::TypedStorage<4, 8, ::std::array<int, 2>>                               mBaseSize;
-    ::ll::TypedStorage<4, 16, ::std::array<int, 4>>                              mNinesliceSize;
-    ::ll::TypedStorage<4, 8, ::std::optional<::SharedTypes::Beta::DataDrivenUI::Styling::BorderImageRepeatType>>
-        mBorderImageRepeatTopBottom;
-    ::ll::TypedStorage<4, 8, ::std::optional<::SharedTypes::Beta::DataDrivenUI::Styling::BorderImageRepeatType>>
-        mBorderImageRepeatRightLeft;
+    ::std::optional<::SharedTypes::FileReference<(::SharedTypes::AssetType)21>>        mFilePath;
+    ::std::array<int, 2>                                                               mBaseSize;
+    ::std::array<int, 4>                                                               mNinesliceSize;
+    ::std::optional<::SharedTypes::Beta::DataDrivenUI::Styling::BorderImageRepeatType> mBorderImageRepeatTopBottom;
+    ::std::optional<::SharedTypes::Beta::DataDrivenUI::Styling::BorderImageRepeatType> mBorderImageRepeatRightLeft;
     // NOLINTEND
-
-public:
-    // prevent constructor by default
-    CssBackgroundTextureProperty();
 
 public:
     // virtual functions
@@ -38,21 +32,56 @@ public:
         ::OreUI::Styling::CssParsingOptions const& options,
         ::std::unordered_set<::std::string>&       addedProperties
     ) /*override*/;
+
+    virtual ~CssBackgroundTextureProperty() /*override*/ = default;
     // NOLINTEND
 
 public:
     // member functions
     // NOLINTBEGIN
     MCNAPI CssBackgroundTextureProperty(
-        ::std::string const&                               propertyName,
-        ::std::optional<::SharedTypes::FileReference<21>>& filePath
+        ::std::string const&                                                         propertyName,
+        ::std::optional<::SharedTypes::FileReference<(::SharedTypes::AssetType)21>>& filePath
     );
+    // NOLINTEND
+
+public:
+    // special member functions without symbols
+    // NOLINTBEGIN
+    CssBackgroundTextureProperty(
+        ::std::string const&,
+        ::std::optional<::SharedTypes::FileReference<(::SharedTypes::AssetType)21>>&,
+        ::std::optional<::SharedTypes::Beta::DataDrivenUI::Styling::BorderImageRepeatType>&,
+        ::std::optional<::SharedTypes::Beta::DataDrivenUI::Styling::BorderImageRepeatType>&
+    );
+
+    CssBackgroundTextureProperty(
+        ::std::string const&,
+        ::SharedTypes::FileReference<(::SharedTypes::AssetType)21>&,
+        ::std::optional<::SharedTypes::Beta::DataDrivenUI::Styling::BorderImageRepeatType>&,
+        ::std::optional<::SharedTypes::Beta::DataDrivenUI::Styling::BorderImageRepeatType>&
+    );
+    // NOLINTEND
+
+public:
+    // prevent constructor by default
+    // NOLINTBEGIN
+    CssBackgroundTextureProperty();
     // NOLINTEND
 
 public:
     // constructor thunks
     // NOLINTBEGIN
-    MCNAPI void* $ctor(::std::string const& propertyName, ::std::optional<::SharedTypes::FileReference<21>>& filePath);
+    MCNAPI void* $constructor(
+        ::std::string const&                                                         propertyName,
+        ::std::optional<::SharedTypes::FileReference<(::SharedTypes::AssetType)21>>& filePath
+    );
+    // NOLINTEND
+
+public:
+    // destructor thunk
+    // NOLINTBEGIN
+    MCNAPI void $destructor();
     // NOLINTEND
 
 public:
@@ -62,6 +91,14 @@ public:
         ::OreUI::Styling::CssParsingOptions const& options,
         ::std::unordered_set<::std::string>&       addedProperties
     );
+    // NOLINTEND
+
+public:
+    // vftables
+    // NOLINTBEGIN
+#if defined(LL_PLAT_A)
+    MCNAPI static void** $vftable();
+#endif
     // NOLINTEND
 };
 

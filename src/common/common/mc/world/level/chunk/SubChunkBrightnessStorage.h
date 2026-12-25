@@ -19,14 +19,28 @@ public:
                 uchar blockLight : 4;
                 uchar skyLight   : 4;
             };
-            ::ll::TypedStorage<1, 1, uchar> raw;
+            uchar raw;
         };
+        // NOLINTEND
+
+    public:
+        // special member functions without symbols
+        // NOLINTBEGIN
+        LightPair() = default;
+
+        explicit LightPair(uchar);
         // NOLINTEND
     };
 
 public:
     // member variables
     // NOLINTBEGIN
-    ::ll::TypedStorage<1, 2048, ::std::array<uchar, 2048>> mLightValues;
+    ::std::array<uchar, 2048> mLightValues;
+    // NOLINTEND
+
+public:
+    // special member functions without symbols
+    // NOLINTBEGIN
+    SubChunkBrightnessStorage() = default;
     // NOLINTEND
 };

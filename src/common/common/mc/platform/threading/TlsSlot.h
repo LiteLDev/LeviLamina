@@ -11,31 +11,31 @@ class TlsSlot : public ::Bedrock::NonCopyable {
 public:
     // member variables
     // NOLINTBEGIN
-    ::ll::TypedStorage<4, 4, uint> mKey;
+    uint mKey;
     // NOLINTEND
 
 public:
     // member functions
     // NOLINTBEGIN
-    MCAPI TlsSlot();
+    LL_PLATVAL_CA(MCAPI, MCNAPI) TlsSlot();
 
-    MCAPI void* getValue() const;
+    LL_PLATVAL_CA(MCAPI, MCNAPI) ~TlsSlot();
 
-    MCAPI void setValue(void* value);
+    LL_PLATVAL_CA(MCAPI, MCNAPI) void* getValue() const;
 
-    MCAPI ~TlsSlot();
+    LL_PLATVAL_CA(MCAPI, MCNAPI) void setValue(void* value);
     // NOLINTEND
 
 public:
     // constructor thunks
     // NOLINTBEGIN
-    MCAPI void* $ctor();
+    LL_PLATVAL_CA(MCAPI, MCNAPI) void* $constructor();
     // NOLINTEND
 
 public:
     // destructor thunk
     // NOLINTBEGIN
-    MCAPI void $dtor();
+    LL_PLATVAL_CA(MCAPI, MCNAPI) void $destructor();
     // NOLINTEND
 };
 

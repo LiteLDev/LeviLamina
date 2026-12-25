@@ -15,13 +15,13 @@ struct BakedRenderControllerResults {
 public:
     // member variables
     // NOLINTBEGIN
-    ::ll::TypedStorage<4, 16, ::BakedResourceOffsets>                   mResourceData;
-    ::ll::TypedStorage<4, 8, ::BakedResourceExtendedOffsets>            mResourceExtendedData;
-    ::ll::TypedStorage<4, 20, ::BakedRenderControllerUniformData>       mUniformData;
-    ::ll::TypedStorage<4, 8, ::BakedRenderControllerPartVisibilityData> mPartVisibilityData;
-    ::ll::TypedStorage<4, 8, ::BakedRenderControllerMetaData>           mMetaData;
-    ::ll::TypedStorage<4, 8, ::TextureResourceSpan>                     mTextureResources;
-    ::ll::TypedStorage<4, 8, ::GeometryResourceSpan>                    mGeometryResources;
-    ::ll::TypedStorage<1, 1, bool>                                      mHasExpressions;
+    ::BakedResourceOffsets                    mResourceData;
+    ::BakedResourceExtendedOffsets            mResourceExtendedData;
+    ::BakedRenderControllerUniformData        mUniformData;
+    ::BakedRenderControllerPartVisibilityData mPartVisibilityData;
+    ::BakedRenderControllerMetaData           mMetaData;
+    ::TextureResourceSpan                     mTextureResources;
+    ::GeometryResourceSpan                    mGeometryResources;
+    bool                                      mHasExpressions;
     // NOLINTEND
 };

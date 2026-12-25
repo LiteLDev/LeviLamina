@@ -8,26 +8,38 @@
 
 // auto generated forward declare list
 // clang-format off
-struct FlatWorldLayer;
 namespace Json { class Value; }
+struct FlatWorldLayer;
 // clang-format on
 
 struct FlatWorldPreset {
 public:
     // member variables
     // NOLINTBEGIN
-    ::ll::TypedStorage<4, 4, ::FlatWorldPresetID>              id;
-    ::ll::TypedStorage<2, 2, ::BiomeIdType>                    biome;
-    ::ll::TypedStorage<8, 24, ::std::vector<::FlatWorldLayer>> layers;
+    ::FlatWorldPresetID             id;
+    ::BiomeIdType                   biome;
+    ::std::vector<::FlatWorldLayer> layers;
     // NOLINTEND
 
 public:
     // member functions
     // NOLINTBEGIN
-#ifdef LL_PLAT_C
+#if !defined(LL_PLAT_S)
     MCNAPI ushort getBiomeId() const;
 #endif
 
     MCNAPI ::Json::Value toJson() const;
+
+#if defined(LL_PLAT_A)
+    MCNAPI ~FlatWorldPreset();
+#endif
+    // NOLINTEND
+
+public:
+    // destructor thunk
+    // NOLINTBEGIN
+#if defined(LL_PLAT_A)
+    MCNAPI void $destructor();
+#endif
     // NOLINTEND
 };

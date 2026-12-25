@@ -4,12 +4,14 @@
 
 // auto generated inclusion list
 #include "mc/client/settings/IBooleanDataProvider.h"
+#include "mc/client/settings/IBooleanPropertyHandler.h"
+#include "mc/client/settings/IDataProvider.h"
+#include "mc/client/settings/IPropertyHandler.h"
 #include "mc/deps/core/utility/pub_sub/Subscription.h"
 
 // auto generated forward declare list
 // clang-format off
 class LevelDataWrapper;
-namespace Settings { class IBooleanPropertyHandler; }
 // clang-format on
 
 namespace Settings {
@@ -17,21 +19,18 @@ namespace Settings {
 class LevelBooleanDataProvider : public ::Settings::IBooleanDataProvider {
 public:
     // LevelBooleanDataProvider inner types define
+#if defined(LL_PLAT_C)
     using SubscriptionConnector = ::std::function<::Bedrock::PubSub::Subscription(::std::function<void()>)>;
+#endif
 
 public:
     // member variables
     // NOLINTBEGIN
-    ::ll::TypedStorage<8, 8, ::std::unique_ptr<::Settings::IBooleanPropertyHandler>> mDelegate;
-    ::ll::TypedStorage<8, 24, ::std::vector<::std::function<::Bedrock::PubSub::Subscription(::std::function<void()>)>>>
-                                                                              mSubscriptionConnectors;
-    ::ll::TypedStorage<8, 16, ::Bedrock::PubSub::Subscription>                mLevelChangedSubscription;
-    ::ll::TypedStorage<8, 24, ::std::vector<::Bedrock::PubSub::Subscription>> mSubscriptions;
+    ::std::unique_ptr<::Settings::IBooleanPropertyHandler>                                   mDelegate;
+    ::std::vector<::std::function<::Bedrock::PubSub::Subscription(::std::function<void()>)>> mSubscriptionConnectors;
+    ::Bedrock::PubSub::Subscription                                                          mLevelChangedSubscription;
+    ::std::vector<::Bedrock::PubSub::Subscription>                                           mSubscriptions;
     // NOLINTEND
-
-public:
-    // prevent constructor by default
-    LevelBooleanDataProvider();
 
 public:
     // virtual functions
@@ -41,6 +40,8 @@ public:
     virtual bool getValue() const /*override*/;
 
     virtual void setValue(bool value) /*override*/;
+
+    virtual ~LevelBooleanDataProvider() /*override*/ = default;
     // NOLINTEND
 
 public:
@@ -55,14 +56,28 @@ public:
     // NOLINTEND
 
 public:
+    // prevent constructor by default
+    // NOLINTBEGIN
+    LevelBooleanDataProvider();
+    // NOLINTEND
+
+public:
     // constructor thunks
     // NOLINTBEGIN
-    MCNAPI void* $ctor(
+    MCNAPI void* $constructor(
         ::std::function<::Bedrock::PubSub::Subscription(::std::function<void(::LevelDataWrapper&)>)>
             registerLevelChangeCallback,
         ::std::vector<::std::function<::Bedrock::PubSub::Subscription(::std::function<void()>)>> subscriptionConnectors,
         ::std::unique_ptr<::Settings::IBooleanPropertyHandler>                                   delegate
     );
+    // NOLINTEND
+
+public:
+    // destructor thunk
+    // NOLINTBEGIN
+#if defined(LL_PLAT_A)
+    MCNAPI void $destructor();
+#endif
     // NOLINTEND
 
 public:
@@ -73,6 +88,14 @@ public:
     MCNAPI bool $getValue() const;
 
     MCNAPI void $setValue(bool value);
+    // NOLINTEND
+
+public:
+    // vftables
+    // NOLINTBEGIN
+#if defined(LL_PLAT_A)
+    MCNAPI static void** $vftable();
+#endif
     // NOLINTEND
 };
 

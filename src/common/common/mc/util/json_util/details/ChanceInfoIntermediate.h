@@ -8,15 +8,9 @@ struct ChanceInfoIntermediate {
 public:
     // member variables
     // NOLINTBEGIN
-    ::ll::UntypedStorage<4, 4> mUnk40cefe;
-    ::ll::UntypedStorage<4, 4> mUnk325a98;
+    ::ll::UntypedStorage<4, 4> mUnk3a24d4;
+    ::ll::UntypedStorage<4, 4> mUnkc88ad6;
     // NOLINTEND
-
-public:
-    // prevent constructor by default
-    ChanceInfoIntermediate& operator=(ChanceInfoIntermediate const&);
-    ChanceInfoIntermediate(ChanceInfoIntermediate const&);
-    ChanceInfoIntermediate();
 };
 
 } // namespace JsonUtil::details

@@ -9,6 +9,6 @@ struct ActorUniqueIDComponent {
 public:
     // member variables
     // NOLINTBEGIN
-    ::ll::TypedStorage<8, 8, ::ActorUniqueID> mActorUniqueID;
+    ::ActorUniqueID mActorUniqueID;
     // NOLINTEND
 };

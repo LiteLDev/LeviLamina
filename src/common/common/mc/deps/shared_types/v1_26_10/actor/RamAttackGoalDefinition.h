@@ -19,22 +19,24 @@ struct RamAttackGoalDefinition : public ::SharedTypes::BaseGoalDefinition {
 public:
     // member variables
     // NOLINTBEGIN
-    ::ll::TypedStorage<4, 4, int>                                                              mRamDistance;
-    ::ll::TypedStorage<4, 4, int>                                                              mMinRamDistance;
-    ::ll::TypedStorage<4, 4, float>                                                            mKnockbackForce;
-    ::ll::TypedStorage<4, 4, float>                                                            mKnockbackHeight;
-    ::ll::TypedStorage<4, 4, float>                                                            mBabyKnockbackModifier;
-    ::ll::TypedStorage<4, 4, float>                                                            mRunSpeed;
-    ::ll::TypedStorage<4, 4, float>                                                            mRamSpeed;
-    ::ll::TypedStorage<8, 24, ::std::vector<::SharedTypes::v1_21_120::ActorDefinitionTrigger>> mOnStartTriggers;
-    ::ll::TypedStorage<4, 4, ::SharedTypes::Legacy::LevelSoundEvent>                           mPreRamSound;
-    ::ll::TypedStorage<4, 4, ::SharedTypes::Legacy::LevelSoundEvent>                           mRamImpactSound;
-    ::ll::TypedStorage<4, 8, ::SharedTypes::FloatRange>                                        mCooldownTime;
+    int                                                             mRamDistance;
+    int                                                             mMinRamDistance;
+    float                                                           mKnockbackForce;
+    float                                                           mKnockbackHeight;
+    float                                                           mBabyKnockbackModifier;
+    float                                                           mRunSpeed;
+    float                                                           mRamSpeed;
+    ::std::vector<::SharedTypes::v1_21_120::ActorDefinitionTrigger> mOnStartTriggers;
+    ::SharedTypes::Legacy::LevelSoundEvent                          mPreRamSound;
+    ::SharedTypes::Legacy::LevelSoundEvent                          mRamImpactSound;
+    ::SharedTypes::FloatRange                                       mCooldownTime;
     // NOLINTEND
 
 public:
     // member functions
     // NOLINTBEGIN
+    MCNAPI ~RamAttackGoalDefinition();
+
     MCNAPI bool operator==(::SharedTypes::v1_26_10::RamAttackGoalDefinition const&) const;
     // NOLINTEND
 
@@ -47,7 +49,31 @@ public:
 public:
     // static variables
     // NOLINTBEGIN
-    MCNAPI static ::std::string_view const& NAME();
+#if defined(LL_PLAT_A)
+    MCNAPI static float const& DEFAULT_BABY_KNOCKBACK_MODIFIER();
+
+    MCNAPI static float const& DEFAULT_KNOCKBACK_FORCE();
+
+    MCNAPI static float const& DEFAULT_KNOCKBACK_HEIGHT();
+
+    MCNAPI static int const& DEFAULT_MIN_RAM_DISTANCE();
+
+    MCNAPI static int const& DEFAULT_RAM_DISTANCE();
+
+    MCNAPI static float const& DEFAULT_RAM_SPEED();
+
+    MCNAPI static float const& DEFAULT_RUN_SPEED();
+#endif
+
+#if !defined(LL_PLAT_A)
+    MCAPI static ::std::string_view const& NAME();
+#endif
+    // NOLINTEND
+
+public:
+    // destructor thunk
+    // NOLINTBEGIN
+    MCNAPI void $destructor();
     // NOLINTEND
 };
 

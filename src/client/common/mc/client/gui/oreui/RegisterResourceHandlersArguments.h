@@ -17,18 +17,32 @@ struct RegisterResourceHandlersArguments {
 public:
     // member variables
     // NOLINTBEGIN
-    ::ll::TypedStorage<8, 32, ::Core::Path>                                             mPackagePath;
-    ::ll::TypedStorage<8, 8, ::Gameface::TemporaryTextureHolder&>                       mTemporaryTextureHolder;
-    ::ll::TypedStorage<8, 16, ::std::shared_ptr<::OreUI::ILiveViewCollectionPublisher>> mLiveViewPublisher;
-    ::ll::TypedStorage<8, 64, ::std::function<void()>>                                  mReloadAllViews;
-    ::ll::TypedStorage<1, 1, bool>                                                      mIsRenderDragonEnabled;
+    ::Core::Path                                             mPackagePath;
+    ::Gameface::TemporaryTextureHolder&                      mTemporaryTextureHolder;
+    ::std::shared_ptr<::OreUI::ILiveViewCollectionPublisher> mLiveViewPublisher;
+    ::std::function<void()>                                  mReloadAllViews;
+    bool                                                     mIsRenderDragonEnabled;
+    // NOLINTEND
+
+public:
+    // member functions
+    // NOLINTBEGIN
+    MCNAPI ~RegisterResourceHandlersArguments();
     // NOLINTEND
 
 public:
     // prevent constructor by default
+    // NOLINTBEGIN
     RegisterResourceHandlersArguments& operator=(RegisterResourceHandlersArguments const&);
-    RegisterResourceHandlersArguments(RegisterResourceHandlersArguments const&);
     RegisterResourceHandlersArguments();
+    RegisterResourceHandlersArguments(RegisterResourceHandlersArguments const&);
+    // NOLINTEND
+
+public:
+    // destructor thunk
+    // NOLINTBEGIN
+    MCNAPI void $destructor();
+    // NOLINTEND
 };
 
 } // namespace OreUI

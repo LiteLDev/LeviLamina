@@ -19,38 +19,34 @@ class ToggleComponent : public ::UIComponent {
 public:
     // member variables
     // NOLINTBEGIN
-    ::ll::TypedStorage<8, 16, ::std::weak_ptr<::UIControl>> mCheckedStateControl;
-    ::ll::TypedStorage<8, 16, ::std::weak_ptr<::UIControl>> mUncheckedStateControl;
-    ::ll::TypedStorage<8, 16, ::std::weak_ptr<::UIControl>> mCheckedHoverStateControl;
-    ::ll::TypedStorage<8, 16, ::std::weak_ptr<::UIControl>> mUncheckedHoverStateControl;
-    ::ll::TypedStorage<8, 16, ::std::weak_ptr<::UIControl>> mCheckedLockedStateControl;
-    ::ll::TypedStorage<8, 16, ::std::weak_ptr<::UIControl>> mCheckedLockedHoverStateControl;
-    ::ll::TypedStorage<8, 16, ::std::weak_ptr<::UIControl>> mUncheckedLockedStateControl;
-    ::ll::TypedStorage<8, 16, ::std::weak_ptr<::UIControl>> mUncheckedLockedHoverStateControl;
-    bool                                                    mChecked                   : 1;
-    bool                                                    mHover                     : 1;
-    bool                                                    mRadioToggleGroup          : 1;
-    bool                                                    mDefaultState              : 1;
-    bool                                                    mEnableDirectionalToggling : 1;
-    ::ll::TypedStorage<8, 32, ::std::string>                mGridCollectionName;
-    ::ll::TypedStorage<4, 4, uint>                          mToggleNameId;
-    ::ll::TypedStorage<4, 4, uint>                          mToggleOnButtonId;
-    ::ll::TypedStorage<4, 4, uint>                          mToggleOffButtonId;
-    ::ll::TypedStorage<4, 4, int>                           mForcedIndex;
-    ::ll::TypedStorage<4, 4, int>                           mDefaultGroupSelectedIndex;
-    ::ll::TypedStorage<8, 32, ::std::string>                mTTSValueOn;
-    ::ll::TypedStorage<8, 32, ::std::string>                mTTSValueOff;
-    ::ll::TypedStorage<8, 32, ::std::string>                mDescriptiveText;
+    ::std::weak_ptr<::UIControl> mCheckedStateControl;
+    ::std::weak_ptr<::UIControl> mUncheckedStateControl;
+    ::std::weak_ptr<::UIControl> mCheckedHoverStateControl;
+    ::std::weak_ptr<::UIControl> mUncheckedHoverStateControl;
+    ::std::weak_ptr<::UIControl> mCheckedLockedStateControl;
+    ::std::weak_ptr<::UIControl> mCheckedLockedHoverStateControl;
+    ::std::weak_ptr<::UIControl> mUncheckedLockedStateControl;
+    ::std::weak_ptr<::UIControl> mUncheckedLockedHoverStateControl;
+    bool                         mChecked                   : 1;
+    bool                         mHover                     : 1;
+    bool                         mRadioToggleGroup          : 1;
+    bool                         mDefaultState              : 1;
+    bool                         mEnableDirectionalToggling : 1;
+    ::std::string                mGridCollectionName;
+    uint                         mToggleNameId;
+    uint                         mToggleOnButtonId;
+    uint                         mToggleOffButtonId;
+    int                          mForcedIndex;
+    int                          mDefaultGroupSelectedIndex;
+    ::std::string                mTTSValueOn;
+    ::std::string                mTTSValueOff;
+    ::std::string                mDescriptiveText;
     // NOLINTEND
-
-public:
-    // prevent constructor by default
-    ToggleComponent();
 
 public:
     // virtual functions
     // NOLINTBEGIN
-    virtual ~ToggleComponent() /*override*/ = default;
+    virtual ~ToggleComponent() /*override*/;
 
     virtual ::std::unique_ptr<::UIComponent> clone(::UIControl& cloneOwner) const /*override*/;
 
@@ -79,7 +75,41 @@ public:
 
     MCNAPI void _updateToggleGroupState(::VisualTree& visualTree, bool toggleState);
 
+#if defined(LL_PLAT_A)
+    MCNAPI ::std::weak_ptr<::UIControl> getCheckedHoverStateControl() const;
+
+    MCNAPI ::std::weak_ptr<::UIControl> getCheckedLockedHoverStateControl() const;
+
+    MCNAPI ::std::weak_ptr<::UIControl> getCheckedLockedStateControl() const;
+
+    MCNAPI ::std::weak_ptr<::UIControl> getCheckedStateControl() const;
+
+    MCNAPI bool getEnableDirectionalToggling() const;
+
+    MCNAPI int getGroupIndex() const;
+
+    MCNAPI uint const& getToggleGroup() const;
+
+    MCNAPI ::std::weak_ptr<::UIControl> getUncheckedHoverStateControl() const;
+
+    MCNAPI ::std::weak_ptr<::UIControl> getUncheckedLockedHoverStateControl() const;
+
+    MCNAPI ::std::weak_ptr<::UIControl> getUncheckedLockedStateControl() const;
+
+    MCNAPI ::std::weak_ptr<::UIControl> getUncheckedStateControl() const;
+
+    MCNAPI bool isChecked() const;
+
+    MCNAPI bool isRadioToggleGroup() const;
+#endif
+
+#if defined(LL_PLAT_C)
     MCNAPI void resetDefaultState();
+#endif
+
+#if defined(LL_PLAT_A)
+    MCNAPI void resetHoverState();
+#endif
 
     MCNAPI void setChecked(bool checked);
 
@@ -87,9 +117,23 @@ public:
     // NOLINTEND
 
 public:
+    // prevent constructor by default
+    // NOLINTBEGIN
+    ToggleComponent();
+    // NOLINTEND
+
+public:
     // constructor thunks
     // NOLINTBEGIN
-    MCNAPI void* $ctor(::UIControl& owner);
+    MCNAPI void* $constructor(::UIControl& owner);
+    // NOLINTEND
+
+public:
+    // destructor thunk
+    // NOLINTBEGIN
+#if defined(LL_PLAT_A)
+    MCNAPI void $destructor();
+#endif
     // NOLINTEND
 
 public:
@@ -109,5 +153,13 @@ public:
     );
 
     MCNAPI ::std::string const& $getTextToSpeechComponentValue() const;
+    // NOLINTEND
+
+public:
+    // vftables
+    // NOLINTBEGIN
+#if defined(LL_PLAT_A)
+    MCNAPI static void** $vftable();
+#endif
     // NOLINTEND
 };

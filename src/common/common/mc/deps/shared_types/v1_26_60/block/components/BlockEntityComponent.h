@@ -10,30 +10,30 @@ namespace SharedTypes::v1_26_60::BlockDefinition {
 struct BlockEntityComponent {
 public:
     // BlockEntityComponent inner types define
+#if !defined(LL_PLAT_A)
     using ContainerData = ::SharedTypes::v1_26_20::BlockDefinition::BlockEntityComponent::ContainerData;
+#endif
 
 public:
     // member variables
     // NOLINTBEGIN
-    ::ll::TypedStorage<1, 1, bool> mDynamicProperties;
-    ::ll::TypedStorage<1, 1, bool> mEntityStorage;
-    ::ll::TypedStorage<
-        8,
-        56,
-        ::std::optional<::SharedTypes::v1_26_20::BlockDefinition::BlockEntityComponent::ContainerData>>
-        mContainer;
+    bool                                                                                           mDynamicProperties;
+    bool                                                                                           mEntityStorage;
+    ::std::optional<::SharedTypes::v1_26_20::BlockDefinition::BlockEntityComponent::ContainerData> mContainer;
     // NOLINTEND
 
 public:
     // static variables
     // NOLINTBEGIN
+#if !defined(LL_PLAT_A)
     MCNAPI static ::std::string_view const& ContainerId();
 
     MCNAPI static ::std::string_view const& DynamicPropertiesId();
 
     MCNAPI static ::std::string_view const& EntityStorageId();
+#endif
 
-    MCNAPI static ::std::string_view const& NameId();
+    LL_PLATVAL_CA(MCAPI, MCNAPI) static ::std::string_view const& NameId();
     // NOLINTEND
 };
 

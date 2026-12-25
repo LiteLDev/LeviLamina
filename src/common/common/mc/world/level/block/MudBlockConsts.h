@@ -8,6 +8,7 @@ class AABB;
 // clang-format on
 
 namespace MudBlockConsts {
+
 // static variables
 // NOLINTBEGIN
 MCNAPI ::AABB const& MUD_BLOCK_AABB();

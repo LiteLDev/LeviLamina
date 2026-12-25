@@ -11,21 +11,22 @@ class BlockVolume;
 class ChunkPos;
 class Random;
 class Vec3;
-struct WorldGenContext;
 namespace CanyonFeatureUtils { struct CanyonConfiguration; }
+struct WorldGenContext;
 // clang-format on
 
 class CanyonFeature {
 public:
     // member variables
     // NOLINTBEGIN
-    ::ll::TypedStorage<2, 2, short const> mSeaLevel;
-    ::ll::TypedStorage<1, 1, bool>        mAllowMegaCanyons;
+    short const mSeaLevel;
+    bool        mAllowMegaCanyons;
     // NOLINTEND
 
 public:
     // virtual functions
     // NOLINTBEGIN
+#if !defined(LL_PLAT_A)
     virtual bool _carve(
         ::BlockVolume&                                   blocks,
         ::BiomeSource const&                             localBiomeSource,
@@ -46,6 +47,30 @@ public:
         ::WorldGenContext const& context,
         ::BiomeRegistry const&   biomeRegistry
     ) const;
+#endif
+
+#if defined(LL_PLAT_A)
+    virtual bool _carve(
+        ::BlockVolume&                                   blocks,
+        ::BiomeSource const&                             localBiomeSource,
+        ::CanyonFeatureUtils::CanyonConfiguration const& canyonConfig,
+        ::Random&,
+        ::ChunkPos const&        pos,
+        ::Vec3 const&            startPos,
+        ::Vec3 const&            originalStartPos,
+        int                      x0,
+        int                      x1,
+        int                      y0,
+        int                      y1,
+        int                      z0,
+        int                      z1,
+        float                    horizontalRadius,
+        float                    verticalRadius,
+        ::gsl::span<float const> widthRandomization,
+        ::WorldGenContext const& context,
+        ::BiomeRegistry const&   biomeRegistry
+    ) const;
+#endif
 
     virtual bool _isDiggable(::BlockType const& block) const;
     // NOLINTEND
@@ -53,6 +78,10 @@ public:
 public:
     // member functions
     // NOLINTBEGIN
+#if defined(LL_PLAT_A)
+    MCNAPI explicit CanyonFeature(short seaLevel);
+#endif
+
     MCNAPI void _addFeature(
         ::BlockVolume&                                   blocks,
         ::BiomeSource const&                             localBiomeSource,
@@ -78,8 +107,31 @@ public:
     // NOLINTEND
 
 public:
+    // special member functions without symbols
+    // NOLINTBEGIN
+#if !defined(LL_PLAT_A)
+    explicit CanyonFeature(short seaLevel);
+#endif
+    // NOLINTEND
+
+public:
+    // prevent constructor by default
+    // NOLINTBEGIN
+    CanyonFeature();
+    // NOLINTEND
+
+public:
+    // constructor thunks
+    // NOLINTBEGIN
+#if defined(LL_PLAT_A)
+    MCNAPI void* $constructor(short seaLevel);
+#endif
+    // NOLINTEND
+
+public:
     // virtual function thunks
     // NOLINTBEGIN
+#if !defined(LL_PLAT_A)
     MCNAPI bool $_carve(
         ::BlockVolume&                                   blocks,
         ::BiomeSource const&                             localBiomeSource,
@@ -100,10 +152,32 @@ public:
         ::WorldGenContext const& context,
         ::BiomeRegistry const&   biomeRegistry
     ) const;
+#endif
+
+#if defined(LL_PLAT_A)
+    MCNAPI bool $_carve(
+        ::BlockVolume&                                   blocks,
+        ::BiomeSource const&                             localBiomeSource,
+        ::CanyonFeatureUtils::CanyonConfiguration const& canyonConfig,
+        ::Random&,
+        ::ChunkPos const&        pos,
+        ::Vec3 const&            startPos,
+        ::Vec3 const&            originalStartPos,
+        int                      x0,
+        int                      x1,
+        int                      y0,
+        int                      y1,
+        int                      z0,
+        int                      z1,
+        float                    horizontalRadius,
+        float                    verticalRadius,
+        ::gsl::span<float const> widthRandomization,
+        ::WorldGenContext const& context,
+        ::BiomeRegistry const&   biomeRegistry
+    ) const;
+#endif
 
     MCNAPI bool $_isDiggable(::BlockType const& block) const;
-
-
     // NOLINTEND
 
 public:

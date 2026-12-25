@@ -22,14 +22,10 @@ public:
 public:
     // member variables
     // NOLINTBEGIN
-    ::ll::TypedStorage<8, 32, ::std::string>                                  mScreenName;
-    ::ll::TypedStorage<8, 64, ::std::function<void(::MinecraftScreenModel&)>> mApplyPacks;
-    ::ll::TypedStorage<1, 1, bool>                                            mHasTicked;
+    ::std::string                                  mScreenName;
+    ::std::function<void(::MinecraftScreenModel&)> mApplyPacks;
+    bool                                           mHasTicked;
     // NOLINTEND
-
-public:
-    // prevent constructor by default
-    ResourcePackApplyingScreenController();
 
 public:
     // virtual functions
@@ -39,6 +35,8 @@ public:
     virtual void addStaticScreenVars(::Json::Value& globalVars) /*override*/;
 
     virtual ::ui::SceneType getSceneType() const /*override*/;
+
+    virtual ~ResourcePackApplyingScreenController() /*override*/ = default;
     // NOLINTEND
 
 public:
@@ -52,13 +50,27 @@ public:
     // NOLINTEND
 
 public:
+    // prevent constructor by default
+    // NOLINTBEGIN
+    ResourcePackApplyingScreenController();
+    // NOLINTEND
+
+public:
     // constructor thunks
     // NOLINTBEGIN
-    MCNAPI void* $ctor(
+    MCNAPI void* $constructor(
         ::std::shared_ptr<::MainMenuScreenModel>       model,
         ::std::string const&                           screenName,
         ::std::function<void(::MinecraftScreenModel&)> applyPacks
     );
+    // NOLINTEND
+
+public:
+    // destructor thunk
+    // NOLINTBEGIN
+#if defined(LL_PLAT_A)
+    MCNAPI void $destructor();
+#endif
     // NOLINTEND
 
 public:
@@ -69,5 +81,15 @@ public:
     MCNAPI void $addStaticScreenVars(::Json::Value& globalVars);
 
     MCNAPI ::ui::SceneType $getSceneType() const;
+    // NOLINTEND
+
+public:
+    // vftables
+    // NOLINTBEGIN
+#if defined(LL_PLAT_A)
+    MCNAPI static void** $vftable();
+
+    MCNAPI static void** $vftableForEnableNonOwnerReferences();
+#endif
     // NOLINTEND
 };

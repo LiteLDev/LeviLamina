@@ -2,20 +2,24 @@
 
 #include "mc/_HeaderOutputPredefine.h"
 
-// auto generated inclusion list
-#include "mc/deps/ecs/strict/OptionalGlobal.h"
+// auto generated forward declare list
+// clang-format off
+#if !defined(LL_PLAT_S)
+template <typename T0> class OptionalGlobal;
+#endif
+// clang-format on
 
 struct VariableTickRateComponent {
 public:
     // member variables
     // NOLINTBEGIN
-    ::ll::TypedStorage<1, 1, uchar> mSimTicks;
+    uchar mSimTicks;
     // NOLINTEND
 
 public:
     // static functions
     // NOLINTBEGIN
-#ifdef LL_PLAT_C
+#if !defined(LL_PLAT_S)
     MCNAPI static uchar unwrapSimTicks(::OptionalGlobal<::VariableTickRateComponent const> const& global);
 #endif
     // NOLINTEND

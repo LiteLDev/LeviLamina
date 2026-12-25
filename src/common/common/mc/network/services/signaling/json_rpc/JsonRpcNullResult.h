@@ -11,9 +11,25 @@ class JsonRpcNullResult {
 public:
     // member variables
     // NOLINTBEGIN
-    ::ll::TypedStorage<4, 4, int>                mId;
-    ::ll::TypedStorage<8, 32, ::std::string>     mJsonRpc;
-    ::ll::TypedStorage<1, 1, ::cereal::NullType> mResult;
+    int                mId;
+    ::std::string      mJsonRpc;
+    ::cereal::NullType mResult;
+    // NOLINTEND
+
+public:
+    // member functions
+    // NOLINTBEGIN
+#if !defined(LL_PLAT_A)
+    MCNAPI ~JsonRpcNullResult();
+#endif
+    // NOLINTEND
+
+public:
+    // destructor thunk
+    // NOLINTBEGIN
+#if !defined(LL_PLAT_A)
+    MCNAPI void $destructor();
+#endif
     // NOLINTEND
 };
 

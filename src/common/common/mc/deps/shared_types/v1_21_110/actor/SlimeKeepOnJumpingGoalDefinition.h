@@ -11,13 +11,15 @@ struct SlimeKeepOnJumpingGoalDefinition : public ::SharedTypes::BaseGoalDefiniti
 public:
     // member variables
     // NOLINTBEGIN
-    ::ll::TypedStorage<4, 4, float> mSpeedMultiplier;
+    float mSpeedMultiplier;
     // NOLINTEND
 
 public:
     // static variables
     // NOLINTBEGIN
-    MCNAPI static ::std::string_view const& NAME();
+#if !defined(LL_PLAT_A)
+    MCAPI static ::std::string_view const& NAME();
+#endif
     // NOLINTEND
 };
 

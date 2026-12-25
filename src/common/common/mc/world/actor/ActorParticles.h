@@ -9,6 +9,10 @@
 // auto generated forward declare list
 // clang-format off
 class AABB;
+#if defined(LL_PLAT_A)
+class Block;
+class BlockPos;
+#endif
 class ILevel;
 class Random;
 class Vec2;
@@ -16,6 +20,7 @@ class Vec3;
 // clang-format on
 
 namespace ActorParticles {
+
 // functions
 // NOLINTBEGIN
 MCNAPI void spawnBalloonPopParticles(
@@ -54,6 +59,20 @@ MCNAPI void spawnTreasureHuntingParticles(
     ::ILevel& level,
     ::Random& random
 );
+
+#if defined(LL_PLAT_A)
+MCNAPI uint calculateDustParticleNumberFromFall(float fallDistance);
+
+MCNAPI ::Vec3 getDustParticlePosition(::Vec3 const& position, ::AABB const& aabb);
+
+MCNAPI void spawnDustParticlesFromFalling(
+    uint           particleCount,
+    ::Vec3         position,
+    ::ILevel&      level,
+    ::Block const& block,
+    ::BlockPos     blockPos
+);
+#endif
 // NOLINTEND
 
 } // namespace ActorParticles

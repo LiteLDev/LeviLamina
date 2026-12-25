@@ -7,9 +7,9 @@
 
 // auto generated forward declare list
 // clang-format off
-struct ConnectionDefinition;
 namespace RakNet { class RakPeerInterface; }
 namespace RakNet { struct SocketDescriptor; }
+struct ConnectionDefinition;
 // clang-format on
 
 class RakPeerHelper {
@@ -23,20 +23,20 @@ public:
     enum class IPVersion : int {
         IPv4  = 0,
         IPv6  = 1,
-        Count = 2,
+        COUNT = 2,
     };
 
     enum class PeerPurpose : int {
-        Gameplay     = 0,
-        LanDiscovery = 1,
-        Count        = 2,
+        Gameplay      = 0,
+        LAN_Discovery = 1,
+        Count         = 2,
     };
 
     class IPSupportInterface {
     public:
         // virtual functions
         // NOLINTBEGIN
-        virtual ~IPSupportInterface() = default;
+        virtual ~IPSupportInterface();
 
         virtual bool useIPv4Only() const = 0;
 
@@ -46,22 +46,32 @@ public:
 
         virtual ushort getDefaultGamePortv6() const = 0;
         // NOLINTEND
+
+    public:
+        // destructor thunk
+        // NOLINTBEGIN
+#if defined(LL_PLAT_A)
+        MCNAPI void $destructor();
+#endif
+        // NOLINTEND
+
+    public:
+        // vftables
+        // NOLINTBEGIN
+#if defined(LL_PLAT_A)
+        MCNAPI static void** $vftable();
+#endif
+        // NOLINTEND
     };
 
 public:
     // member variables
     // NOLINTBEGIN
-    ::ll::TypedStorage<4, 4, ::RakNet::StartupResult>              mResult;
-    ::ll::TypedStorage<4, 8, int[2]>                               mConnectionIndices;
-    ::ll::TypedStorage<2, 4, ushort[2]>                            mBoundPorts;
-    ::ll::TypedStorage<8, 8, ::RakPeerHelper::IPSupportInterface&> mIPSupportInterface;
+    ::RakNet::StartupResult              mResult;
+    int                                  mConnectionIndices[2];
+    ushort                               mBoundPorts[2];
+    ::RakPeerHelper::IPSupportInterface& mIPSupportInterface;
     // NOLINTEND
-
-public:
-    // prevent constructor by default
-    RakPeerHelper& operator=(RakPeerHelper const&);
-    RakPeerHelper(RakPeerHelper const&);
-    RakPeerHelper();
 
 public:
     // member functions
@@ -74,10 +84,23 @@ public:
         int                                          ipv6Index
     );
 
-    MCAPI ::RakNet::StartupResult peerStartup(
+    LL_PLATVAL_AS(MCNAPI, MCAPI)::RakNet::StartupResult peerStartup(
         ::RakNet::RakPeerInterface*   peerIn,
         ::ConnectionDefinition const& definition,
         ::RakPeerHelper::PeerPurpose  purpose
     );
+    // NOLINTEND
+
+public:
+    // special member functions without symbols
+    // NOLINTBEGIN
+    explicit RakPeerHelper(::RakPeerHelper::IPSupportInterface&);
+    // NOLINTEND
+
+public:
+    // prevent constructor by default
+    // NOLINTBEGIN
+    RakPeerHelper& operator=(RakPeerHelper const&);
+    RakPeerHelper();
     // NOLINTEND
 };

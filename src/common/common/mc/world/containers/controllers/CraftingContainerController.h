@@ -4,11 +4,17 @@
 
 // auto generated inclusion list
 #include "mc/world/containers/controllers/ContainerController.h"
+#if defined(LL_PLAT_S)
+#include "mc/world/item/ItemInstance.h"
+#include "mc/world/item/ItemStackBase.h"
+#endif
 
 // auto generated forward declare list
 // clang-format off
 class ContainerModel;
+#if !defined(LL_PLAT_S)
 class ItemInstance;
+#endif
 class Recipe;
 // clang-format on
 
@@ -16,23 +22,22 @@ class CraftingContainerController : public ::ContainerController {
 public:
     // member variables
     // NOLINTBEGIN
-    ::ll::TypedStorage<8, 8, ::Recipe const*>                mCurrentRecipe;
-    ::ll::TypedStorage<4, 4, int>                            mGridSize;
-    ::ll::TypedStorage<1, 1, bool>                           mDisplayOnlyGhostItems;
-    ::ll::TypedStorage<8, 24, ::std::vector<::ItemInstance>> mGhostItems;
+    ::Recipe const*               mCurrentRecipe;
+    int                           mGridSize;
+    bool                          mDisplayOnlyGhostItems;
+    ::std::vector<::ItemInstance> mGhostItems;
     // NOLINTEND
 
-#ifdef LL_PLAT_S
-#else // LL_PLAT_C
-public:
-    // prevent constructor by default
-    CraftingContainerController();
-
-#endif
 public:
     // virtual functions
     // NOLINTBEGIN
+#if defined(LL_PLAT_S)
     virtual ~CraftingContainerController() /*override*/ = default;
+#endif
+
+#if !defined(LL_PLAT_S)
+    virtual ~CraftingContainerController() /*override*/;
+#endif
 
     virtual ::ItemInstance const& getRecipeItem(int index) const = 0;
 
@@ -50,23 +55,45 @@ public:
 public:
     // member functions
     // NOLINTBEGIN
-#ifdef LL_PLAT_C
+#if !defined(LL_PLAT_S)
     MCNAPI CraftingContainerController(::std::shared_ptr<::ContainerModel> containerModel, bool dropOnDelete);
 #endif
     // NOLINTEND
 
 public:
+    // special member functions without symbols
+    // NOLINTBEGIN
+#if defined(LL_PLAT_S)
+    CraftingContainerController(::std::shared_ptr<::ContainerModel> containerModel, bool dropOnDelete);
+#endif
+    // NOLINTEND
+
+public:
+    // prevent constructor by default
+    // NOLINTBEGIN
+    CraftingContainerController();
+    // NOLINTEND
+
+public:
     // constructor thunks
     // NOLINTBEGIN
-#ifdef LL_PLAT_C
-    MCNAPI void* $ctor(::std::shared_ptr<::ContainerModel> containerModel, bool dropOnDelete);
+#if !defined(LL_PLAT_S)
+    MCNAPI void* $constructor(::std::shared_ptr<::ContainerModel> containerModel, bool dropOnDelete);
+#endif
+    // NOLINTEND
+
+public:
+    // destructor thunk
+    // NOLINTBEGIN
+#if !defined(LL_PLAT_S)
+    MCNAPI void $destructor();
 #endif
     // NOLINTEND
 
 public:
     // virtual function thunks
     // NOLINTBEGIN
-#ifdef LL_PLAT_C
+#if !defined(LL_PLAT_S)
     MCNAPI void $onRecipeSelected(::Recipe const* recipe, uint64 gridSize, bool displayGhostItems);
 
     MCNAPI void $clearSelectedRecipe();
@@ -77,7 +104,13 @@ public:
 
     MCNAPI ::ItemInstance const& $getGhostItem(int slot) const;
 #endif
+    // NOLINTEND
 
-
+public:
+    // vftables
+    // NOLINTBEGIN
+#if defined(LL_PLAT_A)
+    MCNAPI static void** $vftable();
+#endif
     // NOLINTEND
 };

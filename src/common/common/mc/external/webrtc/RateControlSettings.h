@@ -14,26 +14,44 @@ class RateControlSettings {
 public:
     // member variables
     // NOLINTBEGIN
-    ::ll::UntypedStorage<8, 40> mUnka68715;
-    ::ll::UntypedStorage<8, 48> mUnk765215;
+    ::ll::UntypedStorage<8, 40> mUnk5cb11c;
+    ::ll::UntypedStorage<8, 48> mUnkf0543b;
     // NOLINTEND
-
-public:
-    // prevent constructor by default
-    RateControlSettings& operator=(RateControlSettings const&);
-    RateControlSettings(RateControlSettings const&);
-    RateControlSettings();
 
 public:
     // member functions
     // NOLINTBEGIN
+    MCNAPI explicit RateControlSettings(::webrtc::FieldTrialsView const& key_value_config);
+
+#if defined(LL_PLAT_A)
+    MCNAPI RateControlSettings(::webrtc::RateControlSettings&&);
+#endif
+
+    MCNAPI ~RateControlSettings();
+
+#if defined(LL_PLAT_A)
+    MCNAPI bool BitrateAdjusterCanUseNetworkHeadroom() const;
+#endif
+
     MCNAPI ::std::optional<::webrtc::DataSize> CongestionWindowInitialDataWindow() const;
 
     MCNAPI uint CongestionWindowMinPushbackTargetBitrateBps() const;
 
     MCNAPI int64 GetCongestionWindowAdditionalTimeMs() const;
 
-    MCNAPI explicit RateControlSettings(::webrtc::FieldTrialsView const& key_value_config);
+#if defined(LL_PLAT_A)
+    MCNAPI ::std::optional<double> GetPacingFactor() const;
+
+    MCNAPI ::std::optional<int> LibvpxVp8MinPixels() const;
+
+    MCNAPI ::std::optional<int> LibvpxVp8QpMax() const;
+
+    MCNAPI bool LibvpxVp8TrustedRateController() const;
+
+    MCNAPI bool LibvpxVp9TrustedRateController() const;
+
+    MCNAPI bool UseAlrProbing() const;
+#endif
 
     MCNAPI bool UseCongestionWindow() const;
 
@@ -41,19 +59,45 @@ public:
 
     MCNAPI bool UseCongestionWindowPushback() const;
 
-    MCNAPI ~RateControlSettings();
+#if defined(LL_PLAT_A)
+    MCNAPI bool UseEncoderBitrateAdjuster() const;
+
+    MCNAPI bool Vp8BaseHeavyTl3RateAllocation() const;
+
+    MCNAPI bool Vp8BoostBaseLayerQuality() const;
+#endif
+    // NOLINTEND
+
+public:
+    // special member functions without symbols
+    // NOLINTBEGIN
+#if !defined(LL_PLAT_A)
+    RateControlSettings(::webrtc::RateControlSettings&&) = default;
+#endif
+    // NOLINTEND
+
+public:
+    // prevent constructor by default
+    // NOLINTBEGIN
+    RateControlSettings& operator=(RateControlSettings const&);
+    RateControlSettings();
+    RateControlSettings(RateControlSettings const&);
     // NOLINTEND
 
 public:
     // constructor thunks
     // NOLINTBEGIN
-    MCNAPI void* $ctor(::webrtc::FieldTrialsView const& key_value_config);
+    MCNAPI void* $constructor(::webrtc::FieldTrialsView const& key_value_config);
+
+#if defined(LL_PLAT_A)
+    MCNAPI void* $constructor(::webrtc::RateControlSettings&&);
+#endif
     // NOLINTEND
 
 public:
     // destructor thunk
     // NOLINTBEGIN
-    MCNAPI void $dtor();
+    MCNAPI void $destructor();
     // NOLINTEND
 };
 

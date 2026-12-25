@@ -24,21 +24,15 @@ class UIControlFactory : public ::std::enable_shared_from_this<::UIControlFactor
 public:
     // member variables
     // NOLINTBEGIN
-    ::ll::TypedStorage<8, 24, ::Bedrock::NotNullNonOwnerPtr<::IUIDefRepository const>> mUIDefRepository;
-    ::ll::TypedStorage<8, 24, ::Bedrock::NotNullNonOwnerPtr<::FontRepository const>>   mFontRepository;
-    ::ll::TypedStorage<8, 8, ::UISoundPlayer const&>                                   mSoundPlayer;
-    ::ll::TypedStorage<8, 32, ::std::string>                                           mCurrentNamespace;
-    ::ll::TypedStorage<8, 16, ::Json::Value>                                           mGlobalVars;
-    ::ll::TypedStorage<8, 24, ::std::vector<::Json::Value*>>                           mVariablesStack;
-    ::ll::TypedStorage<1, 1, bool>                                                     mLowMemoryMode;
-    ::ll::TypedStorage<8, 16, ::std::weak_ptr<::UIControl>>                            mInitialSelectedControl;
+    ::Bedrock::NotNullNonOwnerPtr<::IUIDefRepository const> mUIDefRepository;
+    ::Bedrock::NotNullNonOwnerPtr<::FontRepository const>   mFontRepository;
+    ::UISoundPlayer const&                                  mSoundPlayer;
+    ::std::string                                           mCurrentNamespace;
+    ::Json::Value                                           mGlobalVars;
+    ::std::vector<::Json::Value*>                           mVariablesStack;
+    bool                                                    mLowMemoryMode;
+    ::std::weak_ptr<::UIControl>                            mInitialSelectedControl;
     // NOLINTEND
-
-public:
-    // prevent constructor by default
-    UIControlFactory& operator=(UIControlFactory const&);
-    UIControlFactory(UIControlFactory const&);
-    UIControlFactory();
 
 public:
     // member functions
@@ -50,6 +44,8 @@ public:
         ::Bedrock::NotNullNonOwnerPtr<::FontRepository const>   fontRepository,
         bool                                                    isLowMemory
     );
+
+    MCNAPI ~UIControlFactory();
 
     MCNAPI ::UIAnim* _addAnimToComponent(::std::string_view name, ::UIResolvedDef& def, ::UIControl& ownerControl);
 
@@ -116,14 +112,46 @@ public:
 
     MCNAPI void _populateTextComponent(::UIResolvedDef const& def, ::UIControl& ownerControl);
 
-    MCNAPI ~UIControlFactory();
+#if defined(LL_PLAT_A)
+    MCNAPI ::std::shared_ptr<::UIControl> createControlTree(
+        ::UIControl const&        templateControl,
+        ::UIControl*              parent,
+        ::ui::ChildInsertPosition childInsertPosition
+    );
+
+    MCNAPI ::std::shared_ptr<::UIControl> createControlTree(
+        ::std::string_view        name,
+        ::ControlScreenAction&    controlScreenAction,
+        ::UIControl*              parent,
+        ::ui::ChildInsertPosition childInsertPosition,
+        ::Json::Value*            additionalVars,
+        bool                      isTemplateControl
+    );
+
+    MCNAPI ::std::shared_ptr<::UIControl>
+    createControlTreeRootOnly(::std::string_view name, ::ControlScreenAction& controlScreenAction);
+
+    MCNAPI ::std::shared_ptr<::UIControl> getInitSelectedControl() const;
+
+    MCNAPI ::UIResolvedDef getUIDef(::std::string_view name);
+
+    MCNAPI void setGlobalVars(::Json::Value const& globalVars);
+#endif
+    // NOLINTEND
+
+public:
+    // prevent constructor by default
+    // NOLINTBEGIN
+    UIControlFactory& operator=(UIControlFactory const&);
+    UIControlFactory();
+    UIControlFactory(UIControlFactory const&);
     // NOLINTEND
 
 public:
     // static functions
     // NOLINTBEGIN
-    MCAPI static void
-    _createGradientRenderer(::CustomRenderComponent& customRenderComponent, ::UIResolvedDef const& def);
+    LL_PLATVAL_SC(MCNAPI, MCAPI)
+    static void _createGradientRenderer(::CustomRenderComponent& customRenderComponent, ::UIResolvedDef const& def);
 
     MCNAPI static void _populateButtonComponent(::UIResolvedDef const& def, ::UIControl& ownerControl);
 
@@ -144,7 +172,7 @@ public:
 public:
     // constructor thunks
     // NOLINTBEGIN
-    MCNAPI void* $ctor(
+    MCNAPI void* $constructor(
         ::Bedrock::NotNullNonOwnerPtr<::IUIDefRepository const> uiDefRepo,
         ::Json::Value const&                                    globalVars,
         ::UISoundPlayer const&                                  soundPlayer,
@@ -156,6 +184,6 @@ public:
 public:
     // destructor thunk
     // NOLINTBEGIN
-    MCNAPI void $dtor();
+    MCNAPI void $destructor();
     // NOLINTEND
 };

@@ -2,10 +2,6 @@
 
 #include "mc/_HeaderOutputPredefine.h"
 
-// auto generated inclusion list
-#include "mc/deps/ecs/ViewT.h"
-#include "mc/deps/ecs/strict/Include.h"
-
 // auto generated forward declare list
 // clang-format off
 class AABB;
@@ -16,9 +12,14 @@ class LocalSpatialEntityFetcher;
 class StrictEntityContext;
 struct AABBShapeComponent;
 struct ActorDataFlagComponent;
+#if defined(LL_PLAT_A)
+struct ActorUniqueID;
+#endif
 struct CollidableMobFlagComponent;
 struct CollisionShapes;
 struct FallingBlockFlagComponent;
+template <typename T0, typename... T1> class ViewT;
+template <typename... T0> struct Include;
 // clang-format on
 
 struct SpatialQueryUtility {
@@ -49,5 +50,9 @@ public:
         ::ViewT<::StrictEntityContext, ::AABBShapeComponent const, ::ActorDataFlagComponent const> const& view,
         ::CollisionShapes& collisionShapes
     );
+
+#if defined(LL_PLAT_A)
+    MCNAPI static ::StrictEntityContext tryFetchEntity(::LocalSpatialEntityFetcher& fetcher, ::ActorUniqueID const& id);
+#endif
     // NOLINTEND
 };

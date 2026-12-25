@@ -12,5 +12,9 @@ public:
     // static functions
     // NOLINTBEGIN
     MCNAPI static ::TickingSystemWithInfo addInterpolationNeededComponent(bool isClientSide);
+
+#if defined(LL_PLAT_A)
+    MCNAPI static ::TickingSystemWithInfo createBase();
+#endif
     // NOLINTEND
 };

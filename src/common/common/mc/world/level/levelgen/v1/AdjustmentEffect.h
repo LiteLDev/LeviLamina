@@ -3,7 +3,7 @@
 #include "mc/_HeaderOutputPredefine.h"
 
 enum class AdjustmentEffect : int {
-    Beard         = 0,
-    BeardAndShave = 1,
-    Bury          = 2,
+    BEARD           = 0,
+    BEARD_AND_SHAVE = 1,
+    BURY            = 2,
 };

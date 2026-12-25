@@ -15,7 +15,7 @@ public:
         MoveAndRotation                     = 0,
         MoveAndRotationFreeCameraControlled = 1,
         VerticalMovementAction              = 2,
-        Count                               = 3,
+        _Count                              = 3,
     };
 
     using DoControllersBitset = ::brstd::bitset<3, uchar>;
@@ -23,18 +23,18 @@ public:
 public:
     // member variables
     // NOLINTBEGIN
-    ::ll::TypedStorage<1, 1, bool>                              mWASDGroundControlled;
-    ::ll::TypedStorage<1, 1, bool>                              mWASDFreeCameraControlled;
-    ::ll::TypedStorage<1, 1, bool>                              mControlledByPlayer;
-    ::ll::TypedStorage<1, 1, bool>                              mIsClientPredicted;
-    ::ll::TypedStorage<1, 1, bool>                              mUsePaddleForce;
-    ::ll::TypedStorage<4, 4, int>                               mJumpAmount;
-    ::ll::TypedStorage<4, 8, ::Vec2>                            mRotation;
-    ::ll::TypedStorage<4, 12, ::Vec3>                           mLocalMovementVelocity;
-    ::ll::TypedStorage<4, 8, ::std::array<float, 2>>            mPaddleForces;
-    ::ll::TypedStorage<1, 2, ::std::array<bool, 2>>             mIsPaddling;
-    ::ll::TypedStorage<1, 1, ::brstd::bitset<3, uchar>>         mDoControllers;
-    ::ll::TypedStorage<8, 16, ::StrictActorIDEntityContextPair> mControllingEntity;
-    ::ll::TypedStorage<8, 8, uint64>                            mCurrentTick;
+    bool                             mWASDGroundControlled;
+    bool                             mWASDFreeCameraControlled;
+    bool                             mControlledByPlayer;
+    bool                             mIsClientPredicted;
+    bool                             mUsePaddleForce;
+    int                              mJumpAmount;
+    ::Vec2                           mRotation;
+    ::Vec3                           mLocalMovementVelocity;
+    ::std::array<float, 2>           mPaddleForces;
+    ::std::array<bool, 2>            mIsPaddling;
+    ::brstd::bitset<3, uchar>        mDoControllers;
+    ::StrictActorIDEntityContextPair mControllingEntity;
+    uint64                           mCurrentTick;
     // NOLINTEND
 };

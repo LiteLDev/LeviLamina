@@ -13,13 +13,19 @@ class ILevel;
 class IMinecraftEventing;
 class LevelData;
 class LevelSettings;
+#if defined(LL_PLAT_A)
+class Player;
+#endif
 // clang-format on
 
 namespace LevelDataHelper {
+
 // functions
 // NOLINTBEGIN
-MCAPI ::Bedrock::UniqueOwnerPointer<::LevelData>
-createLevelDataFromLevelSettings(::LevelSettings const& levelSettings, ::std::string const& levelName);
+LL_PLATVAL_CA(MCAPI, MCNAPI)::Bedrock::UniqueOwnerPointer<::LevelData> createLevelDataFromLevelSettings(
+    ::LevelSettings const& levelSettings,
+    ::std::string const&   levelName
+);
 
 MCNAPI void setDefaultGameType(::LevelData& levelData, ::GameType gameType, ::IMinecraftEventing* eventing);
 
@@ -29,6 +35,11 @@ MCNAPI void setDifficulty(
     ::IMinecraftEventing*             eventing,
     ::ILevel*                         level
 );
+
+#if defined(LL_PLAT_A)
+MCNAPI void
+setCommandsEnabled(::LevelData& levelData, bool commandsEnabled, ::IMinecraftEventing* eventing, ::Player* player);
+#endif
 // NOLINTEND
 
 } // namespace LevelDataHelper

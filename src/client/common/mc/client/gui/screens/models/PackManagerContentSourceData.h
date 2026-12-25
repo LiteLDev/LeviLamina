@@ -10,51 +10,93 @@
 // auto generated forward declare list
 // clang-format off
 class CompositePackSource;
+namespace Core { class Path; }
 struct PackContentItem;
 struct PackIdVersion;
-namespace Core { class Path; }
 // clang-format on
 
 struct PackManagerContentSourceData {
 public:
     // PackManagerContentSourceData inner types define
+#if defined(LL_PLAT_C)
     using PackContentItemPtr = ::std::shared_ptr<::PackContentItem>;
+#endif
 
 public:
     // member variables
     // NOLINTBEGIN
-    ::ll::TypedStorage<8, 32, ::Core::PathBuffer<::std::string>>                   mPath;
-    ::ll::TypedStorage<8, 8, ::ContentType>                                        mContentType;
-    ::ll::TypedStorage<8, 8, ::std::unique_ptr<::CompositePackSource>>             mPackSource;
-    ::ll::TypedStorage<8, 24, ::std::vector<::std::shared_ptr<::PackContentItem>>> mPackContent;
-    ::ll::TypedStorage<8, 24, ::std::vector<::PackIdVersion>>                      mSelectedPacksCache;
-    ::ll::TypedStorage<8, 24, ::std::vector<::PackInstanceId>>                     mCachedInstanceIds;
-    ::ll::TypedStorage<1, 1, bool>                                                 mLoadedInstanceIds;
+    ::Core::PathBuffer<::std::string>                   mPath;
+    ::ContentType                                       mContentType;
+    ::std::unique_ptr<::CompositePackSource>            mPackSource;
+    ::std::vector<::std::shared_ptr<::PackContentItem>> mPackContent;
+    ::std::vector<::PackIdVersion>                      mSelectedPacksCache;
+    ::std::vector<::PackInstanceId>                     mCachedInstanceIds;
+    bool                                                mLoadedInstanceIds;
     // NOLINTEND
-
-public:
-    // prevent constructor by default
-    PackManagerContentSourceData();
 
 public:
     // member functions
     // NOLINTBEGIN
+#if defined(LL_PLAT_C)
+    MCNAPI PackManagerContentSourceData(
+        ::Core::Path const&                                        path,
+        ::ContentType                                              contentType,
+        ::std::unique_ptr<::CompositePackSource>                   packSource,
+        ::std::vector<::std::shared_ptr<::PackContentItem>> const& packContent
+    );
+#endif
+
+#if defined(LL_PLAT_A)
     MCNAPI PackManagerContentSourceData(
         ::Core::Path const&                                        path,
         ::ContentType const                                        contentType,
         ::std::unique_ptr<::CompositePackSource>                   packSource,
         ::std::vector<::std::shared_ptr<::PackContentItem>> const& packContent
     );
+#endif
+
+    MCNAPI ~PackManagerContentSourceData();
+    // NOLINTEND
+
+public:
+    // special member functions without symbols
+    // NOLINTBEGIN
+    PackManagerContentSourceData(::PackManagerContentSourceData&&) = default;
+    // NOLINTEND
+
+public:
+    // prevent constructor by default
+    // NOLINTBEGIN
+    PackManagerContentSourceData& operator=(PackManagerContentSourceData const&);
+    PackManagerContentSourceData();
+    PackManagerContentSourceData(PackManagerContentSourceData const&);
     // NOLINTEND
 
 public:
     // constructor thunks
     // NOLINTBEGIN
-    MCNAPI void* $ctor(
+#if defined(LL_PLAT_C)
+    MCNAPI void* $constructor(
+        ::Core::Path const&                                        path,
+        ::ContentType                                              contentType,
+        ::std::unique_ptr<::CompositePackSource>                   packSource,
+        ::std::vector<::std::shared_ptr<::PackContentItem>> const& packContent
+    );
+#endif
+
+#if defined(LL_PLAT_A)
+    MCNAPI void* $constructor(
         ::Core::Path const&                                        path,
         ::ContentType const                                        contentType,
         ::std::unique_ptr<::CompositePackSource>                   packSource,
         ::std::vector<::std::shared_ptr<::PackContentItem>> const& packContent
     );
+#endif
+    // NOLINTEND
+
+public:
+    // destructor thunk
+    // NOLINTBEGIN
+    MCNAPI void $destructor();
     // NOLINTEND
 };

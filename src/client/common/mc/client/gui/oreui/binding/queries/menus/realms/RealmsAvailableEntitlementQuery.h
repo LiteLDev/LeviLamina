@@ -21,18 +21,19 @@ class RealmsAvailableEntitlementQuery : public ::OreUI::QueryBase<::OreUI::Realm
 public:
     // member variables
     // NOLINTBEGIN
-    ::ll::TypedStorage<8, 24, ::Bedrock::NotNullNonOwnerPtr<::Realms::RealmsEntitlementManager>>
-                                                              mRealmsEntitlementManager;
-    ::ll::TypedStorage<8, 176, ::OreUI::Property<bool, bool>> mHasAvailableRealmsCoreEntitlement;
-    ::ll::TypedStorage<8, 176, ::OreUI::Property<bool, bool>> mHasAvailableRealmsPlusEntitlement;
-    ::ll::TypedStorage<8, 176, ::OreUI::Property<bool, bool>> mHasAvailableRealmsProEntitlement;
-    ::ll::TypedStorage<8, 176, ::OreUI::Property<::SubscriptionType, ::SubscriptionType>> mNextUnusedRealmsEntitlement;
-    ::ll::TypedStorage<8, 16, ::Bedrock::PubSub::Subscription> mEntitlementsChangedSubscription;
+    ::Bedrock::NotNullNonOwnerPtr<::Realms::RealmsEntitlementManager> mRealmsEntitlementManager;
+    ::OreUI::Property<bool, bool>                                     mHasAvailableRealmsCoreEntitlement;
+    ::OreUI::Property<bool, bool>                                     mHasAvailableRealmsPlusEntitlement;
+    ::OreUI::Property<bool, bool>                                     mHasAvailableRealmsProEntitlement;
+    ::OreUI::Property<::SubscriptionType, ::SubscriptionType>         mNextUnusedRealmsEntitlement;
+    ::Bedrock::PubSub::Subscription                                   mEntitlementsChangedSubscription;
     // NOLINTEND
 
 public:
-    // prevent constructor by default
-    RealmsAvailableEntitlementQuery();
+    // virtual functions
+    // NOLINTBEGIN
+    virtual ~RealmsAvailableEntitlementQuery() /*override*/ = default;
+    // NOLINTEND
 
 public:
     // member functions
@@ -43,15 +44,39 @@ public:
     // NOLINTEND
 
 public:
+    // prevent constructor by default
+    // NOLINTBEGIN
+    RealmsAvailableEntitlementQuery();
+    // NOLINTEND
+
+public:
     // static variables
     // NOLINTBEGIN
-    MCNAPI static ::std::add_lvalue_reference_t<char const[]> NAME();
+    MCNAPI static ::std::add_lvalue_reference_t<char const[53]> NAME();
     // NOLINTEND
 
 public:
     // constructor thunks
     // NOLINTBEGIN
-    MCNAPI void* $ctor(::OreUI::GameDependencies const& game);
+    MCNAPI void* $constructor(::OreUI::GameDependencies const& game);
+    // NOLINTEND
+
+public:
+    // destructor thunk
+    // NOLINTBEGIN
+#if defined(LL_PLAT_A)
+    MCNAPI void $destructor();
+#endif
+    // NOLINTEND
+
+public:
+    // vftables
+    // NOLINTBEGIN
+#if defined(LL_PLAT_A)
+    MCNAPI static void** $vftable();
+
+    MCNAPI static void** $vftableForPropertyObject();
+#endif
     // NOLINTEND
 };
 

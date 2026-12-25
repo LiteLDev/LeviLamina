@@ -9,7 +9,33 @@ class KeyFrameLerpMode {
 public:
     // member variables
     // NOLINTBEGIN
-    ::ll::TypedStorage<8, 8, ::std::unique_ptr<::glm::mat4x4>> mPrecomputedCubicCoeffs;
-    ::ll::TypedStorage<4, 4, ::KeyFrameLerpStyle>              mLerpStyle;
+    ::std::unique_ptr<::glm::mat4x4> mPrecomputedCubicCoeffs;
+    ::KeyFrameLerpStyle              mLerpStyle;
+    // NOLINTEND
+
+public:
+    // member functions
+    // NOLINTBEGIN
+#if defined(LL_PLAT_A)
+    MCNAPI ::KeyFrameLerpMode& operator=(::KeyFrameLerpMode const& rhs);
+
+    MCNAPI ::KeyFrameLerpMode& operator=(::KeyFrameLerpMode&& rhs);
+#endif
+    // NOLINTEND
+
+public:
+    // special member functions without symbols
+    // NOLINTBEGIN
+    KeyFrameLerpMode() = default;
+
+    KeyFrameLerpMode(::KeyFrameLerpMode const&) = default;
+
+    KeyFrameLerpMode(::KeyFrameLerpMode const&&);
+
+#if !defined(LL_PLAT_A)
+    ::KeyFrameLerpMode& operator=(::KeyFrameLerpMode const& rhs) = default;
+
+    ::KeyFrameLerpMode& operator=(::KeyFrameLerpMode&& rhs) = default;
+#endif
     // NOLINTEND
 };

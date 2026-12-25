@@ -4,15 +4,27 @@
 
 // auto generated inclusion list
 #include "mc/deps/core/utility/NonOwnerPointer.h"
+#if defined(LL_PLAT_A)
+#include "mc/deps/game_refs/OwnerPtr.h"
+#endif
 
 // auto generated forward declare list
 // clang-format off
+#if defined(LL_PLAT_A)
+class ActorRenderDispatcher;
+#endif
 class ActorResourceDefinition;
 class ActorResourceDefinitionGroup;
 class AnimationComponent;
 class ClientLevel;
+#if defined(LL_PLAT_A)
+class EntityId;
+#endif
 class ExpressionNode;
 class FrameUpdateContext;
+#if defined(LL_PLAT_A)
+class GeometryGroup;
+#endif
 class HashedString;
 class IClientInstance;
 class Player;
@@ -20,9 +32,14 @@ class RenderControllerGroup;
 class RenderControllerPtr;
 class ResourceLoadManager;
 class SerializedSkinRef;
+#if defined(LL_PLAT_C)
 class WeakEntityRef;
-struct ClientSkin;
+#endif
+#if defined(LL_PLAT_A)
+namespace mce { class TextureGroup; }
+#endif
 namespace mce { struct Image; }
+struct ClientSkin;
 // clang-format on
 
 class ClientSkinSystem {
@@ -33,20 +50,36 @@ public:
 public:
     // static functions
     // NOLINTBEGIN
-    MCAPI static void _setupPersonaLodRenderControllers(
+#if defined(LL_PLAT_A)
+    MCNAPI static void _initializeClientSkin(
+        ::IClientInstance&                                                   client,
+        ::ClientSkin&                                                        skin,
+        ::std::shared_ptr<::ActorRenderDispatcher>                           actorRenderDispatcher,
+        ::std::shared_ptr<::GeometryGroup>                                   geometryGroup,
+        ::Bedrock::NotNullNonOwnerPtr<::ActorResourceDefinitionGroup> const& resourceDefinitions,
+        ::Bedrock::NotNullNonOwnerPtr<::RenderControllerGroup> const&        renderControllerGroup,
+        ::std::shared_ptr<::mce::TextureGroup>                               textureGroup,
+        ::std::vector<::OwnerPtr<::EntityId>>&                               entitiesToDestroy
+    );
+#endif
+
+    LL_PLATVAL_SC(MCNAPI, MCAPI)
+    static void _setupPersonaLodRenderControllers(
         bool                                                          lodReady,
         ::std::shared_ptr<::ActorResourceDefinition> const&           resourceDef,
         ::Bedrock::NotNullNonOwnerPtr<::RenderControllerGroup> const& renderControllerGroup
     );
 
-    MCAPI static bool _setupPersonaLodTextureAndGeometry(
+    LL_PLATVAL_SC(MCNAPI, MCAPI)
+    static bool _setupPersonaLodTextureAndGeometry(
         ::ClientSkin const&                                                  skin,
         ::SerializedSkinRef const&                                           serializedSkin,
         ::std::shared_ptr<::ActorResourceDefinition> const&                  resourceDef,
         ::Bedrock::NotNullNonOwnerPtr<::ActorResourceDefinitionGroup> const& resourceDefinitions
     );
 
-    MCAPI static void _updateClientSkin(
+    LL_PLATVAL_SC(MCNAPI, MCAPI)
+    static void _updateClientSkin(
         ::IClientInstance&                                   client,
         ::Bedrock::NotNullNonOwnerPtr<::ResourceLoadManager> resourceLoadManager,
         ::ClientSkin&                                        clientSkin,
@@ -57,11 +90,19 @@ public:
         ::std::function<void()>                              geoFinishedCallback
     );
 
+#if defined(LL_PLAT_C)
     MCAPI static void addPlayerToFireEvent(::HashedString identifier, ::Player const* player);
+#endif
 
-    MCAPI static void applySkinToPlayer(::IClientInstance& client, ::Player& player, ::SerializedSkinRef const& skin);
+#if defined(LL_PLAT_A)
+    MCNAPI static void addPlayerToFireEvent(::HashedString const identifier, ::Player const* player);
+#endif
 
-    MCAPI static void createOrUpdate(
+    LL_PLATVAL_SC(MCNAPI, MCAPI)
+    static void applySkinToPlayer(::IClientInstance& client, ::Player& player, ::SerializedSkinRef const& skin);
+
+    LL_PLATVAL_SC(MCNAPI, MCAPI)
+    static void createOrUpdate(
         ::IClientInstance&         client,
         ::AnimationComponent&      animationComponent,
         ::SerializedSkinRef const& skin,
@@ -71,31 +112,46 @@ public:
         ::std::function<void()>    geoFinishedCallback
     );
 
-    MCAPI static bool doesRenderControllerListHaveRenderer(
+    LL_PLATVAL_SC(MCNAPI, MCAPI)
+    static bool doesRenderControllerListHaveRenderer(
         ::std::vector<::std::pair<::RenderControllerPtr, ::ExpressionNode>> const& renderControllerList,
         ::HashedString                                                             renderControllerName
     );
 
-    MCAPI static void fireEventToPlayers(::HashedString const identifier, ::ClientLevel* level);
+#if defined(LL_PLAT_C)
+    MCAPI static void fireEventToPlayers(::HashedString identifier, ::ClientLevel* level);
+#endif
 
-    MCAPI static void frameUpdate(::FrameUpdateContext& frameUpdateContext, ::IClientInstance& client);
+#if defined(LL_PLAT_A)
+    MCNAPI static void fireEventToPlayers(::HashedString const identifier, ::ClientLevel* level);
+#endif
 
-    MCAPI static bool isAnySkinOfNameInitialized(::IClientInstance& client, ::std::string_view skinName);
+    LL_PLATVAL_SC(MCNAPI, MCAPI)
+    static void frameUpdate(::FrameUpdateContext& frameUpdateContext, ::IClientInstance& client);
 
-    MCAPI static void reload(::IClientInstance& client);
+    LL_PLATVAL_SC(MCNAPI, MCAPI)
+    static bool isAnySkinOfNameInitialized(::IClientInstance& client, ::std::string_view skinName);
 
-    MCAPI static void remove(::IClientInstance& client, ::std::string const& skinName);
+    LL_PLATVAL_SC(MCNAPI, MCAPI) static void reload(::IClientInstance& client);
 
-    MCAPI static void shutdown(::IClientInstance& client);
+    LL_PLATVAL_SC(MCNAPI, MCAPI) static void remove(::IClientInstance& client, ::std::string const& skinName);
 
-    MCAPI static void tick(::IClientInstance& client);
+#if defined(LL_PLAT_A)
+    MCNAPI static void setPersonaSkinLodDistance(int distance);
+#endif
+
+    LL_PLATVAL_SC(MCNAPI, MCAPI) static void shutdown(::IClientInstance& client);
+
+    LL_PLATVAL_SC(MCNAPI, MCAPI) static void tick(::IClientInstance& client);
     // NOLINTEND
 
 public:
     // static variables
     // NOLINTBEGIN
+#if defined(LL_PLAT_C)
     MCAPI static ::std::map<::HashedString, ::std::vector<::WeakEntityRef>>& mSkinIdToPlayersMap();
+#endif
 
-    MCAPI static int& sPersonaSkinLodDistance();
+    LL_PLATVAL_SC(MCNAPI, MCAPI) static int& sPersonaSkinLodDistance();
     // NOLINTEND
 };

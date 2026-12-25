@@ -3,7 +3,6 @@
 #include "mc/_HeaderOutputPredefine.h"
 
 // auto generated inclusion list
-#include "mc/deps/script_core/runtime/scripting/Result.h"
 #include "mc/legacy/facing/Name.h"
 
 // auto generated forward declare list
@@ -19,9 +18,11 @@ namespace ScriptModuleMinecraft::ScriptRaycasting { struct EntityHitInfo; }
 namespace Scripting { struct EngineError; }
 namespace Scripting { struct InvalidArgumentError; }
 namespace Scripting { struct UnsupportedAPIError; }
+namespace Scripting { template <typename T0, typename... T1> class Result; }
 // clang-format on
 
 namespace ScriptModuleMinecraft::ScriptRaycasting {
+
 // functions
 // NOLINTBEGIN
 MCNAPI ::std::optional<::BlockPos> getBlockFromAxisRay(

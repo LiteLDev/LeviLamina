@@ -16,16 +16,11 @@ class TempEPtrBase : public ::_TickPtr {
 public:
     // member variables
     // NOLINTBEGIN
-    ::ll::TypedStorage<8, 8, ::Actor*>        tmp;
-    ::ll::TypedStorage<8, 8, ::ActorUniqueID> mEntityId;
-    ::ll::TypedStorage<8, 8, ::Level*>        mLevel;
-    ::ll::TypedStorage<1, 1, bool>            mHasLocked;
+    ::Actor*        tmp;
+    ::ActorUniqueID mEntityId;
+    ::Level*        mLevel;
+    bool            mHasLocked;
     // NOLINTEND
-
-public:
-    // prevent constructor by default
-    TempEPtrBase(TempEPtrBase const&);
-    TempEPtrBase();
 
 public:
     // virtual functions
@@ -38,6 +33,10 @@ public:
 public:
     // member functions
     // NOLINTBEGIN
+#if defined(LL_PLAT_A)
+    MCNAPI TempEPtrBase(::TempEPtrBase const& e);
+#endif
+
     MCNAPI ::Actor* _lock() const;
 
     MCNAPI void _set(::Actor* e);
@@ -45,20 +44,44 @@ public:
     MCNAPI bool isValid() const;
 
     MCNAPI ::TempEPtrBase& operator=(::TempEPtrBase const& e);
+
+#if defined(LL_PLAT_A)
+    MCNAPI void unset();
+#endif
+    // NOLINTEND
+
+public:
+    // special member functions without symbols
+    // NOLINTBEGIN
+    TempEPtrBase() = default;
+
+#if !defined(LL_PLAT_A)
+    TempEPtrBase(::TempEPtrBase const& e) = default;
+#endif
+
+    TempEPtrBase(::TempEPtrBase&&) = default;
+
+    ::TempEPtrBase& operator=(::TempEPtrBase&&) = default;
+    // NOLINTEND
+
+public:
+    // constructor thunks
+    // NOLINTBEGIN
+#if defined(LL_PLAT_A)
+    MCNAPI void* $constructor(::TempEPtrBase const& e);
+#endif
     // NOLINTEND
 
 public:
     // destructor thunk
     // NOLINTBEGIN
-    MCNAPI void $dtor();
+    MCNAPI void $destructor();
     // NOLINTEND
 
 public:
     // virtual function thunks
     // NOLINTBEGIN
     MCNAPI void $invalidate();
-
-
     // NOLINTEND
 
 public:

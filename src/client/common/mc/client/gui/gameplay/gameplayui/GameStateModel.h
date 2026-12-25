@@ -12,12 +12,12 @@ struct GameStateModel {
 public:
     // member variables
     // NOLINTBEGIN
-    ::ll::TypedStorage<1, 2, ::std::optional<::SharedTypes::Legacy::ContainerType>> activeContainer;
-    ::ll::TypedStorage<4, 8, ::std::optional<::GameplayUI::ChestType>>              chestType;
-    ::ll::TypedStorage<1, 1, bool>                                                  isPlayerAlive;
-    ::ll::TypedStorage<1, 1, bool>                                                  isPlayerSleeping;
-    ::ll::TypedStorage<1, 1, bool>                                                  isConnectedToGameServer;
-    ::ll::TypedStorage<1, 1, bool>                                                  hasActiveDataDrivenUIScreen;
+    ::std::optional<::SharedTypes::Legacy::ContainerType> activeContainer;
+    ::std::optional<::GameplayUI::ChestType>              chestType;
+    bool                                                  isPlayerAlive;
+    bool                                                  isPlayerSleeping;
+    bool                                                  isConnectedToGameServer;
+    bool                                                  hasActiveDataDrivenUIScreen;
     // NOLINTEND
 };
 

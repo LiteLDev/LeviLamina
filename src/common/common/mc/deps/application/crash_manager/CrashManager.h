@@ -49,12 +49,16 @@ public:
     virtual ::std::string const& getCrashDataRoot() const = 0;
 
     virtual ::std::string const& getCrashedSessionFileSuffix() const = 0;
+
+#if defined(LL_PLAT_A)
+    virtual ~CrashManager() /*override*/ = default;
+#endif
     // NOLINTEND
 
 public:
     // static variables
     // NOLINTBEGIN
-#ifdef LL_PLAT_C
+#if !defined(LL_PLAT_S)
     MCNAPI static ::std::add_lvalue_reference_t<char const[6]> DEFAULT_CRASH_DIRECTORY_NAME();
 #endif
     // NOLINTEND

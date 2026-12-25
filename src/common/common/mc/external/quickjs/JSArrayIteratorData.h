@@ -6,14 +6,17 @@ struct JSArrayIteratorData {
 public:
     // member variables
     // NOLINTBEGIN
-    ::ll::UntypedStorage<8, 16> mUnkbb2968;
-    ::ll::UntypedStorage<4, 4>  mUnk3bde11;
-    ::ll::UntypedStorage<4, 4>  mUnk6071d6;
+    ::ll::UntypedStorage<8, 16> mUnk49c03f;
+    ::ll::UntypedStorage<4, 4>  mUnkff59cb;
+    ::ll::UntypedStorage<4, 4>  mUnk9711f5;
     // NOLINTEND
 
 public:
     // prevent constructor by default
+    // NOLINTBEGIN
+#if !defined(LL_PLAT_A)
     JSArrayIteratorData& operator=(JSArrayIteratorData const&);
-    JSArrayIteratorData(JSArrayIteratorData const&);
     JSArrayIteratorData();
+#endif
+    // NOLINTEND
 };

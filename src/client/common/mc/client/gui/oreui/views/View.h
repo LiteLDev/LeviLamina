@@ -20,7 +20,6 @@ class IGamefaceTextInputProxy;
 class KeyboardManager;
 class Option;
 class ScreenContext;
-struct TextBoxStateChange;
 namespace OreUI { class BedrockInputSource; }
 namespace OreUI { class FocusNavigationBinding; }
 namespace OreUI { class FocusNavigationController; }
@@ -35,47 +34,47 @@ namespace cohtml { class IClientSideSocket; }
 namespace cohtml { class ISocketListener; }
 namespace cohtml { class View; }
 namespace cohtml { struct ScreenInfo; }
+struct TextBoxStateChange;
 // clang-format on
 
 namespace OreUI {
 
-class View : public ::OreUI::IView, public ::cohtml::IViewListener {
+#if defined(LL_PLAT_C)
+class View : public ::OreUI::IView,
+             public ::cohtml::IViewListener
+#else
+class View : public ::OreUI::IView,
+             public ::ll::UntypedStorage<8, 8>
+#endif
+{
 public:
     // member variables
     // NOLINTBEGIN
-    ::ll::TypedStorage<8, 8, ::cohtml::View*>                                           mGamefaceView;
-    ::ll::TypedStorage<8, 8, ::std::unique_ptr<::OreUI::ViewRenderer>>                  mRenderer;
-    ::ll::TypedStorage<8, 8, ::std::unique_ptr<::OreUI::FocusNavigationBinding>>        mFocusNavigationBinding;
-    ::ll::TypedStorage<8, 8, ::std::unique_ptr<::OreUI::FocusNavigationController>>     mFocusNavigationController;
-    ::ll::TypedStorage<8, 8, ::std::unique_ptr<::OreUI::ViewInputHandler>>              mInputHandler;
-    ::ll::TypedStorage<8, 32, ::std::string>                                            mUrl;
-    ::ll::TypedStorage<8, 24, ::std::vector<::std::reference_wrapper<::OreUI::IScene>>> mScenes;
-    ::ll::TypedStorage<8, 8, ::std::unique_ptr<::OreUI::BedrockInputSource>>            mBedrockInputSource;
-    ::ll::TypedStorage<8, 24, ::Bedrock::NotNullNonOwnerPtr<::IClientInstance>>         mClientInstance;
-    ::ll::TypedStorage<8, 8, ::KeyboardManager&>                                        mKeyboardManager;
-    ::ll::TypedStorage<8, 8, ::std::unique_ptr<::OreUI::Detail::ViewBindings>>          mBindings;
-    ::ll::TypedStorage<8, 8, ::OreUI::ITelemetry&>                                      mTelemetry;
-    ::ll::TypedStorage<8, 400, ::std::optional<::OreUI::ScreenPerformanceTelemetry>>    mScreenPerformanceTelemetry;
-    ::ll::TypedStorage<1, 1, ::OreUI::ViewState>                                        mState;
-    ::ll::TypedStorage<4, 4, ::OreUI::RouteMode>                                        mRouteMode;
-    ::ll::TypedStorage<8, 8, double>                                                    mLastUpdateTime;
-    ::ll::TypedStorage<8, 8, double>                                                    mTimeStamp;
-    ::ll::TypedStorage<8, 8, ::Option*>                                                 mScreenAnimationsOption;
-    ::ll::
-        TypedStorage<8, 48, ::brstd::flat_map<int, uint64, ::std::less<int>, ::std::vector<int>, ::std::vector<uint64>>>
-            mAudioStreams;
+    ::cohtml::View*                                          mGamefaceView;
+    ::std::unique_ptr<::OreUI::ViewRenderer>                 mRenderer;
+    ::std::unique_ptr<::OreUI::FocusNavigationBinding>       mFocusNavigationBinding;
+    ::std::unique_ptr<::OreUI::FocusNavigationController>    mFocusNavigationController;
+    ::std::unique_ptr<::OreUI::ViewInputHandler>             mInputHandler;
+    ::std::string                                            mUrl;
+    ::std::vector<::std::reference_wrapper<::OreUI::IScene>> mScenes;
+    ::std::unique_ptr<::OreUI::BedrockInputSource>           mBedrockInputSource;
+    ::Bedrock::NotNullNonOwnerPtr<::IClientInstance>         mClientInstance;
+    ::KeyboardManager&                                       mKeyboardManager;
+    ::std::unique_ptr<::OreUI::Detail::ViewBindings>         mBindings;
+    ::OreUI::ITelemetry&                                     mTelemetry;
+    ::std::optional<::OreUI::ScreenPerformanceTelemetry>     mScreenPerformanceTelemetry;
+    ::OreUI::ViewState                                       mState;
+    ::OreUI::RouteMode                                       mRouteMode;
+    double                                                   mLastUpdateTime;
+    double                                                   mTimeStamp;
+    ::Option*                                                mScreenAnimationsOption;
+    ::brstd::flat_map<int, uint64, ::std::less<int>, ::std::vector<int>, ::std::vector<uint64>> mAudioStreams;
     // NOLINTEND
-
-public:
-    // prevent constructor by default
-    View& operator=(View const&);
-    View(View const&);
-    View();
 
 public:
     // virtual functions
     // NOLINTBEGIN
-    virtual ~View() /*override*/ = default;
+    virtual ~View() /*override*/;
 
     virtual void pushCurrentScene(::OreUI::IScene& scene, ::OreUI::RouteMode routeMode) /*override*/;
 
@@ -168,17 +167,49 @@ public:
     // NOLINTEND
 
 public:
+    // special member functions without symbols
+    // NOLINTBEGIN
+    View(::OreUI::View const&) = default;
+
+    View(::OreUI::View&&) = default;
+
+    View(
+        ::std::string,
+        ::std::unique_ptr<::OreUI::BedrockInputSource>,
+        ::Bedrock::NotNullNonOwnerPtr<::IClientInstance>,
+        ::KeyboardManager&,
+        ::OreUI::ITelemetry&
+    );
+
+    ::OreUI::View& operator=(::OreUI::View const&) = default;
+
+    ::OreUI::View& operator=(::OreUI::View&&) = default;
+    // NOLINTEND
+
+public:
+    // prevent constructor by default
+    // NOLINTBEGIN
+    View();
+    // NOLINTEND
+
+public:
+    // destructor thunk
+    // NOLINTBEGIN
+    MCNAPI void $destructor();
+    // NOLINTEND
+
+public:
     // virtual function thunks
     // NOLINTBEGIN
     MCNAPI void $pushCurrentScene(::OreUI::IScene& scene, ::OreUI::RouteMode routeMode);
 
     MCNAPI bool $hasScenes() const;
 
-    MCAPI void $removeScene(::OreUI::IScene const& scene);
+    LL_PLATVAL_SC(MCNAPI, MCAPI) void $removeScene(::OreUI::IScene const& scene);
 
-    MCAPI void $update(double time);
+    LL_PLATVAL_SC(MCNAPI, MCAPI) void $update(double time);
 
-    MCNAPI void $render(::ScreenContext& screenContext);
+    LL_PLATVAL_SC(MCNAPI, MCAPI) void $render(::ScreenContext& screenContext);
 
     MCNAPI void $renderOffscreen(::ScreenContext& screenContext);
 
@@ -213,15 +244,15 @@ public:
 
     MCNAPI void $setCaretLocation(int caretLocation);
 
-    MCAPI void $triggerEvent(::std::string const& eventName, ::std::string const& eventData);
+    LL_PLATVAL_SC(MCNAPI, MCAPI) void $triggerEvent(::std::string const& eventName, ::std::string const& eventData);
 
     MCNAPI ::std::unique_ptr<::IGamefaceTextInputProxy> $getTextInputProxy();
 
     MCNAPI void $OnLoadFailed(char const* url, char const* error);
 
-    MCAPI void $OnReadyForBindings();
+    LL_PLATVAL_SC(MCNAPI, MCAPI) void $OnReadyForBindings();
 
-    MCAPI void $OnBindingsReleased();
+    LL_PLATVAL_SC(MCNAPI, MCAPI) void $OnBindingsReleased();
 
     MCNAPI ::cohtml::ScreenInfo $OnScreenInfoRequested();
 
@@ -258,6 +289,24 @@ public:
 
     MCNAPI ::OreUI::IViewTestHelper* $getViewTestHelper();
     // NOLINTEND
+
+public:
+    // vftables
+    // NOLINTBEGIN
+#if defined(LL_PLAT_A)
+    MCNAPI static void** $vftable();
+#endif
+    // NOLINTEND
 };
 
 } // namespace OreUI
+
+// virtual function this bases
+// NOLINTBEGIN
+// clang-format off
+#if defined(LL_PLAT_C)
+LL_VIRTUAL_THIS_BASE(::OreUI::View, $OnReadyForBindings, void(), ::cohtml::IViewListener);
+LL_VIRTUAL_THIS_BASE(::OreUI::View, $OnBindingsReleased, void(), ::cohtml::IViewListener);
+#endif
+// clang-format on
+// NOLINTEND

@@ -4,13 +4,13 @@
 
 // auto generated inclusion list
 #include "mc/client/gui/oreui/binding/FacetBase_DEPRECATED.h"
-#include "mc/client/network/realms/RealmId.h"
-#include "mc/client/network/realms/World.h"
+#include "mc/client/gui/oreui/binding/facets/vanilla/RealmSlot.h"
+#include "mc/client/gui/oreui/interface/IFacet.h"
+#include "mc/deps/core/utility/EnableNonOwnerReferences.h"
 
 // auto generated forward declare list
 // clang-format off
 class PlayScreenModel;
-namespace OreUI { struct RealmSlot; }
 // clang-format on
 
 namespace OreUI {
@@ -31,26 +31,24 @@ public:
 public:
     // member variables
     // NOLINTBEGIN
-    ::ll::TypedStorage<8, 16, ::std::shared_ptr<::PlayScreenModel>> mPlayScreenModel;
-    ::ll::TypedStorage<4, 4, int>                                   mSelectedRealmIndex;
-    ::ll::TypedStorage<8, 8, ::Realms::RealmId>                     mSelectedRealmId;
-    ::ll::TypedStorage<8, 32, ::std::string>                        mSelectedRealmName;
-    ::ll::TypedStorage<8, 24, ::std::vector<::OreUI::RealmSlot>>    mRealmSlots;
-    ::ll::TypedStorage<4, 4, int>                                   mActiveSlotIndex;
-    ::ll::TypedStorage<8, 16, ::std::shared_ptr<bool>>              isAlive;
-    ::ll::TypedStorage<8, 720, ::Realms::World>                     mCachedWorld;
-    ::ll::TypedStorage<1, 1, ::OreUI::RealmSlotsFacet::FacetStatus> mStatus;
-    ::ll::TypedStorage<1, 1, ::OreUI::RealmSlotsFacet::FacetStatus> mCurrentStatus;
+    ::std::shared_ptr<::PlayScreenModel>             mPlayScreenModel;
+    int                                              mSelectedRealmIndex;
+    ::ll::UntypedStorage<8, 8>                       mSelectedRealmId;
+    ::std::string                                    mSelectedRealmName;
+    ::std::vector<::OreUI::RealmSlot>                mRealmSlots;
+    int                                              mActiveSlotIndex;
+    ::std::shared_ptr<bool>                          isAlive;
+    ::ll::UntypedStorage<8, LL_PLATVAL_SC(608, 720)> mCachedWorld;
+    ::OreUI::RealmSlotsFacet::FacetStatus            mStatus;
+    ::OreUI::RealmSlotsFacet::FacetStatus            mCurrentStatus;
     // NOLINTEND
-
-public:
-    // prevent constructor by default
-    RealmSlotsFacet();
 
 public:
     // virtual functions
     // NOLINTBEGIN
     virtual bool update() /*override*/;
+
+    virtual ~RealmSlotsFacet() /*override*/ = default;
     // NOLINTEND
 
 public:
@@ -82,15 +80,29 @@ public:
     // NOLINTEND
 
 public:
+    // prevent constructor by default
+    // NOLINTBEGIN
+    RealmSlotsFacet();
+    // NOLINTEND
+
+public:
     // static variables
     // NOLINTBEGIN
-    MCNAPI static ::std::add_lvalue_reference_t<char const[]> NAME();
+    MCNAPI static ::std::add_lvalue_reference_t<char const[19]> NAME();
     // NOLINTEND
 
 public:
     // constructor thunks
     // NOLINTBEGIN
-    MCNAPI void* $ctor(::std::shared_ptr<::PlayScreenModel> playScreenModel);
+    MCNAPI void* $constructor(::std::shared_ptr<::PlayScreenModel> playScreenModel);
+    // NOLINTEND
+
+public:
+    // destructor thunk
+    // NOLINTBEGIN
+#if defined(LL_PLAT_A)
+    MCNAPI void $destructor();
+#endif
     // NOLINTEND
 
 public:

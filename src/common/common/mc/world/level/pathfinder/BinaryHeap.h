@@ -11,23 +11,53 @@ class BinaryHeap {
 public:
     // member variables
     // NOLINTBEGIN
-    ::ll::TypedStorage<8, 24, ::std::vector<::PathfinderNode*>> heap;
-    ::ll::TypedStorage<4, 4, int>                               sizeVar;
+    ::std::vector<::PathfinderNode*> heap;
+    int                              sizeVar;
     // NOLINTEND
 
 public:
     // member functions
     // NOLINTBEGIN
+#if defined(LL_PLAT_A)
+    MCNAPI BinaryHeap();
+#endif
+
+    MCNAPI ~BinaryHeap();
+
     MCNAPI void changeCost(::PathfinderNode* node, float newCost);
+
+#if defined(LL_PLAT_A)
+    MCNAPI void clear();
+#endif
 
     MCNAPI ::PathfinderNode* insert(::PathfinderNode* node);
 
-    MCNAPI ~BinaryHeap();
+#if defined(LL_PLAT_A)
+    MCNAPI bool isEmpty();
+
+    MCNAPI ::PathfinderNode* pop();
+#endif
+    // NOLINTEND
+
+public:
+    // special member functions without symbols
+    // NOLINTBEGIN
+#if !defined(LL_PLAT_A)
+    BinaryHeap() = default;
+#endif
+    // NOLINTEND
+
+public:
+    // constructor thunks
+    // NOLINTBEGIN
+#if defined(LL_PLAT_A)
+    MCNAPI void* $constructor();
+#endif
     // NOLINTEND
 
 public:
     // destructor thunk
     // NOLINTBEGIN
-    MCNAPI void $dtor();
+    MCNAPI void $destructor();
     // NOLINTEND
 };

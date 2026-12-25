@@ -8,13 +8,9 @@ struct NetworkRouteChange {
 public:
     // member variables
     // NOLINTBEGIN
-    ::ll::UntypedStorage<8, 8>  mUnkf75962;
-    ::ll::UntypedStorage<8, 56> mUnk46e4cb;
+    ::ll::UntypedStorage<8, 8>  mUnk426c5d;
+    ::ll::UntypedStorage<8, 56> mUnk78e198;
     // NOLINTEND
-
-public:
-    // prevent constructor by default
-    NetworkRouteChange& operator=(NetworkRouteChange const&);
 
 public:
     // member functions
@@ -27,17 +23,23 @@ public:
     // NOLINTEND
 
 public:
+    // prevent constructor by default
+    // NOLINTBEGIN
+    NetworkRouteChange& operator=(NetworkRouteChange const&);
+    // NOLINTEND
+
+public:
     // constructor thunks
     // NOLINTBEGIN
-    MCNAPI void* $ctor();
+    MCNAPI void* $constructor();
 
-    MCNAPI void* $ctor(::webrtc::NetworkRouteChange const&);
+    MCNAPI void* $constructor(::webrtc::NetworkRouteChange const&);
     // NOLINTEND
 
 public:
     // destructor thunk
     // NOLINTBEGIN
-    MCNAPI void $dtor();
+    MCNAPI void $destructor();
     // NOLINTEND
 };
 

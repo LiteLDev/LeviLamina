@@ -11,7 +11,9 @@
 
 // auto generated forward declare list
 // clang-format off
+namespace Bedrock::Services::layout::model { struct ImageBannerTile; }
 namespace OreUI { class LinksToObject; }
+namespace OreUI::Detail { class IPropertyObject; }
 // clang-format on
 
 namespace OreUI {
@@ -20,21 +22,55 @@ class ImageBannerTileObject : public ::OreUI::PropertyObject<::OreUI::ImageBanne
 public:
     // member variables
     // NOLINTBEGIN
-    ::ll::TypedStorage<8, 440, ::OreUI::LocalizedStringObject> mParagraph;
-    ::ll::TypedStorage<8, 440, ::OreUI::ImageObject>           mStaticImage;
-    ::ll::TypedStorage<
-        8,
-        176,
-        ::OreUI::Property<
-            ::std::optional<::Bedrock::Services::layout::model::Theme>,
-            ::std::optional<::Bedrock::Services::layout::model::Theme>>>
-                                                                                mTheme;
-    ::ll::TypedStorage<8, 8, ::std::unique_ptr<::OreUI::LocalizedStringObject>> mCaption;
-    ::ll::TypedStorage<8, 8, ::std::unique_ptr<::OreUI::LocalizedStringObject>> mHeader;
-    ::ll::TypedStorage<8, 8, ::std::unique_ptr<::OreUI::LocalizedStringObject>> mButtonText;
-    ::ll::TypedStorage<8, 8, ::std::unique_ptr<::OreUI::ImageObject>>           mAnimatedImage;
-    ::ll::TypedStorage<8, 8, ::std::unique_ptr<::OreUI::ImageObject>>           mBackgroundImage;
-    ::ll::TypedStorage<8, 8, ::std::unique_ptr<::OreUI::LinksToObject>>         mLinksTo;
+    ::OreUI::LocalizedStringObject mParagraph;
+    ::OreUI::ImageObject           mStaticImage;
+    ::OreUI::Property<
+        ::std::optional<::Bedrock::Services::layout::model::Theme>,
+        ::std::optional<::Bedrock::Services::layout::model::Theme>>
+                                                      mTheme;
+    ::std::unique_ptr<::OreUI::LocalizedStringObject> mCaption;
+    ::std::unique_ptr<::OreUI::LocalizedStringObject> mHeader;
+    ::std::unique_ptr<::OreUI::LocalizedStringObject> mButtonText;
+    ::std::unique_ptr<::OreUI::ImageObject>           mAnimatedImage;
+    ::std::unique_ptr<::OreUI::ImageObject>           mBackgroundImage;
+    ::std::unique_ptr<::OreUI::LinksToObject>         mLinksTo;
+    // NOLINTEND
+
+public:
+    // virtual functions
+    // NOLINTBEGIN
+    virtual ~ImageBannerTileObject() /*override*/ = default;
+    // NOLINTEND
+
+public:
+    // special member functions without symbols
+    // NOLINTBEGIN
+    ImageBannerTileObject(
+        ::OreUI::Detail::IPropertyObject*,
+        ::Bedrock::Services::layout::model::ImageBannerTile const&
+    );
+    // NOLINTEND
+
+public:
+    // prevent constructor by default
+    // NOLINTBEGIN
+    ImageBannerTileObject();
+    // NOLINTEND
+
+public:
+    // destructor thunk
+    // NOLINTBEGIN
+#if defined(LL_PLAT_A)
+    MCNAPI void $destructor();
+#endif
+    // NOLINTEND
+
+public:
+    // vftables
+    // NOLINTBEGIN
+#if defined(LL_PLAT_A)
+    MCNAPI static void** $vftable();
+#endif
     // NOLINTEND
 };
 

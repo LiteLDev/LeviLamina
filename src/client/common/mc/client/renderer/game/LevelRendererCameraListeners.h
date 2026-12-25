@@ -25,13 +25,9 @@ class LevelRendererCameraListeners : public ::LevelRendererCamera,
                                      public ::LocalPlayer::RegionListener,
                                      public ::std::enable_shared_from_this<::LevelRendererCamera> {
 public:
-    // prevent constructor by default
-    LevelRendererCameraListeners();
-
-public:
     // virtual functions
     // NOLINTBEGIN
-    virtual ~LevelRendererCameraListeners() /*override*/ = default;
+    virtual ~LevelRendererCameraListeners() /*override*/;
 
     virtual void onWillChangeDimension(::Player& player) /*override*/;
 
@@ -41,7 +37,13 @@ public:
 
     virtual void onChunkReloaded(::ChunkSource&, ::LevelChunk& lc) /*override*/;
 
+#if defined(LL_PLAT_C)
+    virtual void updateLevelCullerType(::LevelCullerType newLevelCullerType) /*override*/;
+#endif
+
+#if defined(LL_PLAT_A)
     virtual void updateLevelCullerType(::LevelCullerType const newLevelCullerType) /*override*/;
+#endif
     // NOLINTEND
 
 public:
@@ -52,9 +54,21 @@ public:
     // NOLINTEND
 
 public:
+    // prevent constructor by default
+    // NOLINTBEGIN
+    LevelRendererCameraListeners();
+    // NOLINTEND
+
+public:
     // constructor thunks
     // NOLINTBEGIN
-    MCNAPI void* $ctor(::IClientInstance& clientInstance, ::Level& level, ::LevelRenderer& levelRenderer);
+    MCNAPI void* $constructor(::IClientInstance& clientInstance, ::Level& level, ::LevelRenderer& levelRenderer);
+    // NOLINTEND
+
+public:
+    // destructor thunk
+    // NOLINTBEGIN
+    MCNAPI void $destructor();
     // NOLINTEND
 
 public:
@@ -68,6 +82,26 @@ public:
 
     MCNAPI void $onChunkReloaded(::ChunkSource&, ::LevelChunk& lc);
 
+#if defined(LL_PLAT_C)
+    MCNAPI void $updateLevelCullerType(::LevelCullerType newLevelCullerType);
+#endif
+
+#if defined(LL_PLAT_A)
     MCNAPI void $updateLevelCullerType(::LevelCullerType const newLevelCullerType);
+#endif
+    // NOLINTEND
+
+public:
+    // vftables
+    // NOLINTBEGIN
+#if defined(LL_PLAT_A)
+    MCNAPI static void** $vftable();
+
+    MCNAPI static void** $vftableForLevelListener();
+
+    MCNAPI static void** $vftableForRegionListener();
+
+    MCNAPI static void** $vftableForPlayerListener();
+#endif
     // NOLINTEND
 };

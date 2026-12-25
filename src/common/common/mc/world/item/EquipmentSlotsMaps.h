@@ -7,6 +7,7 @@
 #include "mc/deps/shared_types/legacy/actor/SlotWithDropChance.h"
 
 namespace EquipmentSlotsMaps {
+
 // static variables
 // NOLINTBEGIN
 MCNAPI ::std::array<char const*, 14> const& ENUM_TO_NAME();

@@ -2,12 +2,10 @@
 
 #include "mc/_HeaderOutputPredefine.h"
 
-// auto generated inclusion list
-#include "mc/network/services/CachedAsync.h"
-
 // auto generated forward declare list
 // clang-format off
 namespace Bedrock::Services { struct EnvironmentQueryResponse; }
+namespace Bedrock::Threading { template <typename T0> class CachedAsync; }
 // clang-format on
 
 namespace Bedrock::Services {

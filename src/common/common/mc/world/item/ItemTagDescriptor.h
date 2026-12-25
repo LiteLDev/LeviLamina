@@ -3,6 +3,9 @@
 #include "mc/_HeaderOutputPredefine.h"
 
 // auto generated inclusion list
+#if !defined(LL_PLAT_A)
+#include "mc/deps/core/string/HashedString.h"
+#endif
 #include "mc/platform/brstd/function_ref.h"
 #include "mc/world/item/ItemDescriptor.h"
 #include "mc/world/item/ItemTag.h"
@@ -19,7 +22,7 @@ struct ItemTagDescriptor : public ::ItemDescriptor::BaseDescriptor {
 public:
     // member variables
     // NOLINTBEGIN
-    ::ll::TypedStorage<8, 48, ::ItemTag> mItemTag;
+    ::ItemTag mItemTag;
     // NOLINTEND
 
 public:
@@ -50,6 +53,28 @@ public:
     virtual ::ItemDescriptor::InternalType getType() const /*override*/;
 
     virtual uint64 getHash() const /*override*/;
+
+    virtual ~ItemTagDescriptor() /*override*/ = default;
+    // NOLINTEND
+
+public:
+    // special member functions without symbols
+    // NOLINTBEGIN
+    explicit ItemTagDescriptor(::ItemTag const&);
+    // NOLINTEND
+
+public:
+    // prevent constructor by default
+    // NOLINTBEGIN
+    ItemTagDescriptor();
+    // NOLINTEND
+
+public:
+    // destructor thunk
+    // NOLINTBEGIN
+#if defined(LL_PLAT_A)
+    MCNAPI void $destructor();
+#endif
     // NOLINTEND
 
 public:
@@ -80,8 +105,6 @@ public:
     MCNAPI ::ItemDescriptor::InternalType $getType() const;
 
     MCNAPI uint64 $getHash() const;
-
-
     // NOLINTEND
 
 public:

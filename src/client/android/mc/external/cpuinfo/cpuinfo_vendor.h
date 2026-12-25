@@ -1,0 +1,37 @@
+#pragma once
+
+#include "mc/_HeaderOutputPredefine.h"
+
+enum class cpuinfo_vendor : uint {
+    cpuinfo_vendor_unknown           = 0,
+    cpuinfo_vendor_intel             = 1,
+    cpuinfo_vendor_amd               = 2,
+    cpuinfo_vendor_arm               = 3,
+    cpuinfo_vendor_qualcomm          = 4,
+    cpuinfo_vendor_apple             = 5,
+    cpuinfo_vendor_samsung           = 6,
+    cpuinfo_vendor_nvidia            = 7,
+    cpuinfo_vendor_mips              = 8,
+    cpuinfo_vendor_ibm               = 9,
+    cpuinfo_vendor_ingenic           = 10,
+    cpuinfo_vendor_via               = 11,
+    cpuinfo_vendor_cavium            = 12,
+    cpuinfo_vendor_broadcom          = 13,
+    cpuinfo_vendor_apm               = 14,
+    cpuinfo_vendor_huawei            = 15,
+    cpuinfo_vendor_hygon             = 16,
+    cpuinfo_vendor_ampere            = 17,
+    cpuinfo_vendor_texas_instruments = 30,
+    cpuinfo_vendor_marvell           = 31,
+    cpuinfo_vendor_rdc               = 32,
+    cpuinfo_vendor_dmp               = 33,
+    cpuinfo_vendor_motorola          = 34,
+    cpuinfo_vendor_transmeta         = 50,
+    cpuinfo_vendor_cyrix             = 51,
+    cpuinfo_vendor_rise              = 52,
+    cpuinfo_vendor_nsc               = 53,
+    cpuinfo_vendor_sis               = 54,
+    cpuinfo_vendor_nexgen            = 55,
+    cpuinfo_vendor_umc               = 56,
+    cpuinfo_vendor_dec               = 57,
+};

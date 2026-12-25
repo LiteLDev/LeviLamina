@@ -27,20 +27,18 @@ public:
 public:
     // member variables
     // NOLINTBEGIN
-    ::ll::TypedStorage<1, 2, ::std::optional<::SharedTypes::v1_26_20::BlockDefinition::Connection>> mConnection;
-    ::ll::TypedStorage<2, 8, ::std::optional<::SharedTypes::v1_26_20::BlockDefinition::MultiBlock>> mMultiBlock;
-    ::ll::TypedStorage<8, 48, ::std::optional<::SharedTypes::v1_26_20::BlockDefinition::PlacementDirection>>
-        mPlacementDirection;
-    ::ll::TypedStorage<1, 2, ::std::optional<::SharedTypes::v1_26_20::BlockDefinition::PlacementPosition>>
-        mPlacementPosition;
+    ::std::optional<::SharedTypes::v1_26_20::BlockDefinition::Connection>         mConnection;
+    ::std::optional<::SharedTypes::v1_26_20::BlockDefinition::MultiBlock>         mMultiBlock;
+    ::std::optional<::SharedTypes::v1_26_20::BlockDefinition::PlacementDirection> mPlacementDirection;
+    ::std::optional<::SharedTypes::v1_26_20::BlockDefinition::PlacementPosition>  mPlacementPosition;
     // NOLINTEND
 
 public:
     // member functions
     // NOLINTBEGIN
-    MCNAPI bool operator==(::SharedTypes::v1_26_20::BlockDefinition::Traits const&) const;
+    LL_PLATVAL_CA(MCAPI, MCNAPI) ~Traits();
 
-    MCNAPI ~Traits();
+    MCNAPI bool operator==(::SharedTypes::v1_26_20::BlockDefinition::Traits const&) const;
     // NOLINTEND
 
 public:
@@ -52,6 +50,7 @@ public:
 public:
     // static variables
     // NOLINTBEGIN
+#if !defined(LL_PLAT_A)
     MCNAPI static ::std::string_view const& CONNECTION_ID();
 
     MCNAPI static ::std::string_view const& MULTI_BLOCK_ID();
@@ -59,12 +58,13 @@ public:
     MCNAPI static ::std::string_view const& PLACEMENT_DIRECTION_ID();
 
     MCNAPI static ::std::string_view const& PLACEMENT_POSITION_ID();
+#endif
     // NOLINTEND
 
 public:
     // destructor thunk
     // NOLINTBEGIN
-    MCNAPI void $dtor();
+    LL_PLATVAL_CA(MCAPI, MCNAPI) void $destructor();
     // NOLINTEND
 };
 

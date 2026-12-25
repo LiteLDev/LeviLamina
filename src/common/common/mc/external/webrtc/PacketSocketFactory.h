@@ -16,13 +16,12 @@ namespace webrtc {
 class PacketSocketFactory {
 public:
     // PacketSocketFactory inner types define
-    enum class Options : int {
-        // bitfield representation
-        TlsFake     = 1 << 0,
-        Ssltcp      = 1 << 0,
-        Tls         = 1 << 1,
-        Stun        = 1 << 2,
-        TlsInsecure = 1 << 3,
+    enum class Options : LL_PLATVAL_CA(int, uint){
+        OPT_STUN         = LL_PLATVAL_CA(1, 1u) << 2,
+        OPT_TLS          = LL_PLATVAL_CA(1, 1u) << 1,
+        OPT_TLS_FAKE     = LL_PLATVAL_CA(1, 1u) << 0,
+        OPT_TLS_INSECURE = LL_PLATVAL_CA(1, 1u) << 3,
+        OPT_SSLTCP       = LL_PLATVAL_CA(1, 1u) << 0,
     };
 
 public:
@@ -34,18 +33,28 @@ public:
     CreateUdpSocket(::webrtc::SocketAddress const& address, ushort min_port, ushort max_port) = 0;
 
     virtual ::std::shared_ptr<::webrtc::AsyncPacketSocket>
-    CreateGlobalUdpSocket(::webrtc::SocketAddress const& address, ushort min_port, ushort max_port) = 0;
+    CreateGlobalUdpSocket(::webrtc::SocketAddress const& address, ushort minPort, ushort maxPort) = 0;
 
     virtual ::std::unique_ptr<::webrtc::AsyncListenSocket>
-    CreateServerTcpSocket(::webrtc::SocketAddress const& local_address, ushort min_port, ushort max_port, int opts) = 0;
+    CreateServerTcpSocket(::webrtc::SocketAddress const&, ushort, ushort, int) = 0;
 
     virtual ::std::unique_ptr<::webrtc::AsyncPacketSocket> CreateClientTcpSocket(
-        ::webrtc::SocketAddress const&          local_address,
-        ::webrtc::SocketAddress const&          remote_address,
-        ::webrtc::PacketSocketTcpOptions const& tcp_options
+        ::webrtc::SocketAddress const&,
+        ::webrtc::SocketAddress const&,
+        ::webrtc::PacketSocketTcpOptions const&
     ) = 0;
 
     virtual ::std::unique_ptr<::webrtc::AsyncDnsResolverInterface> CreateAsyncDnsResolver() = 0;
+    // NOLINTEND
+
+public:
+    // special member functions without symbols
+    // NOLINTBEGIN
+    PacketSocketFactory() = default;
+
+    PacketSocketFactory(::webrtc::PacketSocketFactory const&) = default;
+
+    ::webrtc::PacketSocketFactory& operator=(::webrtc::PacketSocketFactory const&) = default;
     // NOLINTEND
 };
 

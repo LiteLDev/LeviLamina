@@ -6,7 +6,7 @@ struct AnimationRemappingInfo {
 public:
     // member variables
     // NOLINTBEGIN
-    ::ll::TypedStorage<4, 4, uint> mRemappingOffset;
-    ::ll::TypedStorage<4, 4, uint> mRemappingCount;
+    uint mRemappingOffset;
+    uint mRemappingCount;
     // NOLINTEND
 };

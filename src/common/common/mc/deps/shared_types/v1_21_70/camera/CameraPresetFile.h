@@ -7,7 +7,9 @@
 
 // auto generated forward declare list
 // clang-format off
+#if !defined(LL_PLAT_A)
 namespace cereal { struct ReflectionCtx; }
+#endif
 // clang-format on
 
 namespace SharedTypes::v1_21_70 {
@@ -16,14 +18,16 @@ struct CameraPresetFile {
 public:
     // member variables
     // NOLINTBEGIN
-    ::ll::TypedStorage<8, 32, ::std::string>                          mVersion;
-    ::ll::TypedStorage<8, 288, ::SharedTypes::v1_21_70::CameraPreset> mPreset;
+    ::std::string                         mVersion;
+    ::SharedTypes::v1_21_70::CameraPreset mPreset;
     // NOLINTEND
 
 public:
     // static functions
     // NOLINTBEGIN
+#if !defined(LL_PLAT_A)
     MCNAPI static void bindType(::cereal::ReflectionCtx& ctx);
+#endif
     // NOLINTEND
 };
 

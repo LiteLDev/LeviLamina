@@ -19,8 +19,8 @@ class SaveContext;
 class StorageItemComponent;
 class StorageItemContainerModel;
 class StorageWeightLimitItemComponent;
-struct DynamicTrackedContainer;
 namespace Bedrock::Threading { class SharedRecursiveMutex; }
+struct DynamicTrackedContainer;
 // clang-format on
 
 class ContainerRegistry : public ::IDynamicContainerSerialization,
@@ -29,21 +29,17 @@ class ContainerRegistry : public ::IDynamicContainerSerialization,
 public:
     // member variables
     // NOLINTBEGIN
-    ::ll::TypedStorage<4, 4, uint>                                                                  mNextDynamicId;
-    ::ll::TypedStorage<8, 64, ::std::unordered_map<::FullContainerName, ::DynamicTrackedContainer>> mContainers;
-    ::ll::TypedStorage<1, 1, bool const>                                                            mIsClientSide;
-    ::ll::TypedStorage<4, 4, int>                                                            mTicksSinceLastCleanup;
-    ::ll::TypedStorage<8, 16, ::std::shared_ptr<::Bedrock::Threading::SharedRecursiveMutex>> mContainerContextMutex;
+    uint                                                                 mNextDynamicId;
+    ::std::unordered_map<::FullContainerName, ::DynamicTrackedContainer> mContainers;
+    bool const                                                           mIsClientSide;
+    int                                                                  mTicksSinceLastCleanup;
+    ::std::shared_ptr<::Bedrock::Threading::SharedRecursiveMutex>        mContainerContextMutex;
     // NOLINTEND
-
-public:
-    // prevent constructor by default
-    ContainerRegistry();
 
 public:
     // virtual functions
     // NOLINTBEGIN
-    virtual ~ContainerRegistry() /*override*/ = default;
+    virtual ~ContainerRegistry() /*override*/;
 
     virtual ::std::unique_ptr<::ListTag>
     serializeContainerContent(::FullContainerName const& name, ::SaveContext const& saveContext) /*override*/;
@@ -90,12 +86,30 @@ public:
     );
 
     MCNAPI int _tick(::std::function<void(::Packet&)> broadcastPacketFunction, int ticksSinceLastCleanup);
+
+#if defined(LL_PLAT_A)
+    MCNAPI void tick(::std::function<void(::Packet&)> broadcastPacketFunction);
+#endif
+    // NOLINTEND
+
+public:
+    // prevent constructor by default
+    // NOLINTBEGIN
+    ContainerRegistry();
     // NOLINTEND
 
 public:
     // constructor thunks
     // NOLINTBEGIN
-    MCNAPI void* $ctor(bool isClientSide);
+    MCNAPI void* $constructor(bool isClientSide);
+    // NOLINTEND
+
+public:
+    // destructor thunk
+    // NOLINTBEGIN
+#if defined(LL_PLAT_A)
+    MCNAPI void $destructor();
+#endif
     // NOLINTEND
 
 public:
@@ -132,17 +146,21 @@ public:
     MCNAPI void $setExpired(::std::vector<::FullContainerName> const& removedContainers);
 
     MCNAPI uint64 $getSize();
-
-
     // NOLINTEND
 
 public:
     // vftables
     // NOLINTBEGIN
-    MCNAPI static void** $vftableForIDynamicContainerSerialization();
+    MCNAPI static void** $vftableForIContainerRegistryAccess();
 
     MCNAPI static void** $vftableForIContainerRegistryTracker();
 
-    MCNAPI static void** $vftableForIContainerRegistryAccess();
+#if !defined(LL_PLAT_A)
+    MCNAPI static void** $vftableForIDynamicContainerSerialization();
+#endif
+
+#if defined(LL_PLAT_A)
+    MCNAPI static void** $vftable();
+#endif
     // NOLINTEND
 };

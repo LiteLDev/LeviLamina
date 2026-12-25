@@ -5,7 +5,6 @@
 // auto generated inclusion list
 #include "mc/client/gui/oreui/IGeometryAtlasKnownTilesReader.h"
 #include "mc/client/gui/oreui/IGeometryAtlasKnownTilesWriter.h"
-#include "mc/deps/core/threading/SharedLockbox.h"
 #include "mc/platform/brstd/flat_map.h"
 #include "mc/platform/brstd/move_only_function.h"
 
@@ -31,24 +30,9 @@ public:
 public:
     // member variables
     // NOLINTBEGIN
-    ::ll::TypedStorage<
-        8,
-        56,
-        ::Bedrock::Threading::SharedLockbox<
-            ::brstd::flat_map<
-                uint,
-                ::std::weak_ptr<::GeometryAtlas::IAtlasTile>,
-                ::std::less<uint>,
-                ::std::vector<uint>,
-                ::std::vector<::std::weak_ptr<::GeometryAtlas::IAtlasTile>>>,
-            ::std::shared_mutex>>
-                                    mTiles;
-    ::ll::TypedStorage<1, 1, uchar> mGCTimer;
-    ::ll::TypedStorage<
-        8,
-        64,
-        ::brstd::move_only_function<
-            ::std::shared_ptr<::GeometryAtlas::IAtlasTile>(::GeometryAtlas::TileDefinition const&)>>
+    ::ll::UntypedStorage<8, LL_PLATVAL_SC(192, 56)> mTiles;
+    uchar                                           mGCTimer;
+    ::brstd::move_only_function<::std::shared_ptr<::GeometryAtlas::IAtlasTile>(::GeometryAtlas::TileDefinition const&)>
         mFactory;
     // NOLINTEND
 
@@ -64,6 +48,21 @@ public:
     // NOLINTEND
 
 public:
+    // special member functions without symbols
+    // NOLINTBEGIN
+    explicit KnownTileHandles(
+        ::brstd::move_only_function<
+            ::std::shared_ptr<::GeometryAtlas::IAtlasTile>(::GeometryAtlas::TileDefinition const&)>
+    );
+    // NOLINTEND
+
+public:
+    // prevent constructor by default
+    // NOLINTBEGIN
+    KnownTileHandles();
+    // NOLINTEND
+
+public:
     // virtual function thunks
     // NOLINTBEGIN
     MCNAPI ::std::shared_ptr<::GeometryAtlas::IAtlasTile> $tryGet(uint id);
@@ -72,6 +71,16 @@ public:
     $getOrCreate(::GeometryAtlas::TileDefinition const& definition);
 
     MCNAPI void $garbageCollect();
+    // NOLINTEND
+
+public:
+    // vftables
+    // NOLINTBEGIN
+#if defined(LL_PLAT_A)
+    MCNAPI static void** $vftable();
+
+    MCNAPI static void** $vftableForIGeometryAtlasKnownTilesReader();
+#endif
     // NOLINTEND
 };
 

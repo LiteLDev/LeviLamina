@@ -24,15 +24,51 @@ public:
 public:
     // member variables
     // NOLINTBEGIN
-    ::ll::TypedStorage<8, 176, ::ActorDefinitionIdentifier>                             mIdentifier;
-    ::ll::TypedStorage<8, 392, ::MobSpawnRules>                                         mSpawnRules;
-    ::ll::TypedStorage<8, 64, ::std::function<void(::std::vector<::Mob*>&, ::Random&)>> mOnSpawnHerd;
-    ::ll::TypedStorage<8, 64, ::std::function<::ActorDefinitionIdentifier(::Random&)>>  mOnSelectEntity;
+    ::ActorDefinitionIdentifier                              mIdentifier;
+    ::MobSpawnRules                                          mSpawnRules;
+    ::std::function<void(::std::vector<::Mob*>&, ::Random&)> mOnSpawnHerd;
+    ::std::function<::ActorDefinitionIdentifier(::Random&)>  mOnSelectEntity;
+    // NOLINTEND
+
+public:
+    // member functions
+    // NOLINTBEGIN
+    MCNAPI ~MobSpawnerData();
+    // NOLINTEND
+
+public:
+    // special member functions without symbols
+    // NOLINTBEGIN
+    MobSpawnerData() = default;
+
+    MobSpawnerData(::std::string const&, int, ::MobSpawnRules&);
+
+    MobSpawnerData(
+        int,
+        ::MobSpawnRules&,
+        ::std::function<void(::std::vector<::Mob*>&, ::Random&)>,
+        ::std::function<::ActorDefinitionIdentifier(::Random&)>
+    );
+
+    MobSpawnerData(::ActorDefinitionIdentifier const&, int, ::MobSpawnRules&);
+
+    MobSpawnerData(
+        ::ActorDefinitionIdentifier const&,
+        int,
+        ::MobSpawnRules&,
+        ::std::function<void(::std::vector<::Mob*>&, ::Random&)>
+    );
     // NOLINTEND
 
 public:
     // static functions
     // NOLINTBEGIN
     MCNAPI static ::MobSpawnerData from(::br::worldgen::SpawnerData const& spawnerData);
+    // NOLINTEND
+
+public:
+    // destructor thunk
+    // NOLINTBEGIN
+    MCNAPI void $destructor();
     // NOLINTEND
 };

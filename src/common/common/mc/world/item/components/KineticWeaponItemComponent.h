@@ -9,7 +9,11 @@
 
 // auto generated forward declare list
 // clang-format off
+#if defined(LL_PLAT_A)
+class HashedString;
+#endif
 class SemVersion;
+namespace SharedTypes::v1_21_90 { struct KineticWeaponItemComponent; }
 namespace cereal { struct ReflectionCtx; }
 // clang-format on
 
@@ -17,7 +21,35 @@ class KineticWeaponItemComponent : public ::NetworkedItemComponent<::KineticWeap
 public:
     // member variables
     // NOLINTBEGIN
-    ::ll::TypedStorage<4, 84, ::KineticDamageSettings> mSettings;
+    ::KineticDamageSettings mSettings;
+    // NOLINTEND
+
+public:
+    // virtual functions
+    // NOLINTBEGIN
+    virtual ~KineticWeaponItemComponent() /*override*/ = default;
+    // NOLINTEND
+
+public:
+    // member functions
+    // NOLINTBEGIN
+#if defined(LL_PLAT_A)
+    MCNAPI KineticWeaponItemComponent();
+
+    MCNAPI explicit KineticWeaponItemComponent(::SharedTypes::v1_21_90::KineticWeaponItemComponent const& data);
+
+    MCNAPI ::KineticDamageSettings const& getSettings() const;
+#endif
+    // NOLINTEND
+
+public:
+    // special member functions without symbols
+    // NOLINTBEGIN
+#if !defined(LL_PLAT_A)
+    KineticWeaponItemComponent() = default;
+
+    explicit KineticWeaponItemComponent(::SharedTypes::v1_21_90::KineticWeaponItemComponent const& data);
+#endif
     // NOLINTEND
 
 public:
@@ -28,6 +60,20 @@ public:
         ::std::vector<::AllExperiments> const& requiredToggles,
         ::std::optional<::SemVersion>          releasedMinFormatVersion
     );
+
+#if defined(LL_PLAT_A)
+    MCNAPI static ::HashedString const& getIdentifier();
+#endif
+    // NOLINTEND
+
+public:
+    // constructor thunks
+    // NOLINTBEGIN
+#if defined(LL_PLAT_A)
+    MCNAPI void* $constructor();
+
+    MCNAPI void* $constructor(::SharedTypes::v1_21_90::KineticWeaponItemComponent const& data);
+#endif
     // NOLINTEND
 
 public:

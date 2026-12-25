@@ -9,6 +9,7 @@
 
 // auto generated forward declare list
 // clang-format off
+namespace ScriptModuleMinecraft { class ScriptItemComponent; }
 namespace ScriptModuleMinecraft { class ScriptItemType; }
 namespace Scripting { struct ErrorBinding; }
 // clang-format on
@@ -19,21 +20,43 @@ struct ScriptInvalidItemStackError : public ::Scripting::BaseError {
 public:
     // member variables
     // NOLINTBEGIN
-    ::ll::TypedStorage<8, 32, ::Scripting::StrongTypedObjectHandle<::ScriptModuleMinecraft::ScriptItemType>> mItemType;
+    ::Scripting::StrongTypedObjectHandle<::ScriptModuleMinecraft::ScriptItemType> mItemType;
     // NOLINTEND
-
-public:
-    // prevent constructor by default
-    ScriptInvalidItemStackError();
 
 public:
     // member functions
     // NOLINTBEGIN
+#if defined(LL_PLAT_A)
+    MCNAPI ScriptInvalidItemStackError(
+        ::ScriptModuleMinecraft::ErrorMemberType            memberType,
+        ::ScriptModuleMinecraft::ScriptItemComponent const& invalidItemComponent,
+        ::std::string_view                                  functionName
+    );
+#endif
+
     MCNAPI ScriptInvalidItemStackError(
         ::ScriptModuleMinecraft::ErrorMemberType                                      memberType,
         ::Scripting::StrongTypedObjectHandle<::ScriptModuleMinecraft::ScriptItemType> itemType,
         ::std::string_view                                                            functionName
     );
+    // NOLINTEND
+
+public:
+    // special member functions without symbols
+    // NOLINTBEGIN
+#if !defined(LL_PLAT_A)
+    ScriptInvalidItemStackError(
+        ::ScriptModuleMinecraft::ErrorMemberType            memberType,
+        ::ScriptModuleMinecraft::ScriptItemComponent const& invalidItemComponent,
+        ::std::string_view                                  functionName
+    );
+#endif
+    // NOLINTEND
+
+public:
+    // prevent constructor by default
+    // NOLINTBEGIN
+    ScriptInvalidItemStackError();
     // NOLINTEND
 
 public:
@@ -45,7 +68,15 @@ public:
 public:
     // constructor thunks
     // NOLINTBEGIN
-    MCNAPI void* $ctor(
+#if defined(LL_PLAT_A)
+    MCNAPI void* $constructor(
+        ::ScriptModuleMinecraft::ErrorMemberType            memberType,
+        ::ScriptModuleMinecraft::ScriptItemComponent const& invalidItemComponent,
+        ::std::string_view                                  functionName
+    );
+#endif
+
+    MCNAPI void* $constructor(
         ::ScriptModuleMinecraft::ErrorMemberType                                      memberType,
         ::Scripting::StrongTypedObjectHandle<::ScriptModuleMinecraft::ScriptItemType> itemType,
         ::std::string_view                                                            functionName

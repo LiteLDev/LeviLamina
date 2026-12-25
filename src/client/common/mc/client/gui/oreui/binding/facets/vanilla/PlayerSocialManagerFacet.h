@@ -19,18 +19,14 @@ class PlayerSocialManagerFacet : public ::OreUI::FacetBase_DEPRECATED<::OreUI::P
 public:
     // member variables
     // NOLINTBEGIN
-    ::ll::TypedStorage<8, 24, ::Bedrock::NotNullNonOwnerPtr<::Social::IUserManager>> mUserManager;
-    ::ll::TypedStorage<8, 336, ::TaskGroup>                                          mTaskGroup;
+    ::Bedrock::NotNullNonOwnerPtr<::Social::IUserManager> mUserManager;
+    ::TaskGroup                                           mTaskGroup;
     // NOLINTEND
-
-public:
-    // prevent constructor by default
-    PlayerSocialManagerFacet();
 
 public:
     // virtual functions
     // NOLINTBEGIN
-    virtual ~PlayerSocialManagerFacet() /*override*/ = default;
+    virtual ~PlayerSocialManagerFacet() /*override*/;
 
     virtual bool update() /*override*/;
     // NOLINTEND
@@ -60,21 +56,43 @@ public:
     // NOLINTEND
 
 public:
+    // prevent constructor by default
+    // NOLINTBEGIN
+    PlayerSocialManagerFacet();
+    // NOLINTEND
+
+public:
     // static variables
     // NOLINTBEGIN
-    MCNAPI static ::std::add_lvalue_reference_t<char const[]> NAME();
+    MCNAPI static ::std::add_lvalue_reference_t<char const[28]> NAME();
     // NOLINTEND
 
 public:
     // constructor thunks
     // NOLINTBEGIN
-    MCNAPI void* $ctor(::Bedrock::NotNullNonOwnerPtr<::Social::IUserManager> userManager);
+    MCNAPI void* $constructor(::Bedrock::NotNullNonOwnerPtr<::Social::IUserManager> userManager);
+    // NOLINTEND
+
+public:
+    // destructor thunk
+    // NOLINTBEGIN
+#if defined(LL_PLAT_A)
+    MCNAPI void $destructor();
+#endif
     // NOLINTEND
 
 public:
     // virtual function thunks
     // NOLINTBEGIN
     MCNAPI bool $update();
+    // NOLINTEND
+
+public:
+    // vftables
+    // NOLINTBEGIN
+#if defined(LL_PLAT_A)
+    MCNAPI static void** $vftable();
+#endif
     // NOLINTEND
 };
 

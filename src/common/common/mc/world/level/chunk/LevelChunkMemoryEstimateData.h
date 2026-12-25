@@ -6,16 +6,16 @@ struct LevelChunkMemoryEstimateData {
 public:
     // member variables
     // NOLINTBEGIN
-    ::ll::TypedStorage<8, 8, uint64> mTotalLevelChunkSize;
-    ::ll::TypedStorage<8, 8, uint64> mSubChunkLightDataSize;
-    ::ll::TypedStorage<8, 8, uint64> mSubChunkBlockDataSize;
-    ::ll::TypedStorage<8, 8, uint64> mBiomeData3DSize;
-    ::ll::TypedStorage<8, 8, uint64> mBlockTickingQueueSize;
-    ::ll::TypedStorage<8, 8, uint64> mMinSubChunkPaletteSize;
-    ::ll::TypedStorage<8, 8, double> mAverageSubChunkPaletteSize;
-    ::ll::TypedStorage<8, 8, uint64> mMaxSubChunkPaletteSize;
-    ::ll::TypedStorage<8, 8, uint64> mMinBiomePaletteSize;
-    ::ll::TypedStorage<8, 8, double> mAverageBiomePaletteSize;
-    ::ll::TypedStorage<8, 8, uint64> mMaxBiomePaletteSize;
+    uint64 mTotalLevelChunkSize;
+    uint64 mSubChunkLightDataSize;
+    uint64 mSubChunkBlockDataSize;
+    uint64 mBiomeData3DSize;
+    uint64 mBlockTickingQueueSize;
+    uint64 mMinSubChunkPaletteSize;
+    double mAverageSubChunkPaletteSize;
+    uint64 mMaxSubChunkPaletteSize;
+    uint64 mMinBiomePaletteSize;
+    double mAverageBiomePaletteSize;
+    uint64 mMaxBiomePaletteSize;
     // NOLINTEND
 };

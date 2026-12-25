@@ -19,9 +19,18 @@ struct ConnectionRuleComponent {
 public:
     // member variables
     // NOLINTBEGIN
-    ::ll::TypedStorage<1, 1, ::SharedTypes::v1_26_20::ConnectionType>                      mConnectionsFrom;
-    ::ll::TypedStorage<8, 24, ::std::vector<::SharedTypes::v1_26_20::Direction>>           mEnabledDirections;
-    ::ll::TypedStorage<1, 1, ::Bedrock::EnumSet<::SharedTypes::v1_26_20::ConnectionID, 4>> mConnectionsFromMask;
+    ::SharedTypes::v1_26_20::ConnectionType           mConnectionsFrom;
+    ::std::vector<::SharedTypes::v1_26_20::Direction> mEnabledDirections;
+    ::Bedrock::EnumSet<::SharedTypes::v1_26_20::ConnectionID, (::SharedTypes::v1_26_20::ConnectionID)4>
+        mConnectionsFromMask;
+    // NOLINTEND
+
+public:
+    // member functions
+    // NOLINTBEGIN
+#if !defined(LL_PLAT_A)
+    MCNAPI ~ConnectionRuleComponent();
+#endif
     // NOLINTEND
 
 public:
@@ -33,13 +42,25 @@ public:
 public:
     // static variables
     // NOLINTBEGIN
+#if !defined(LL_PLAT_A)
     MCNAPI static ::std::string_view const& AcceptConnectionsFromId();
 
     MCNAPI static ::std::string_view const& EnabledDirectionsId();
+#endif
 
-    MCNAPI static ::std::string_view const& NameId();
+    LL_PLATVAL_CA(MCAPI, MCNAPI) static ::std::string_view const& NameId();
 
+#if !defined(LL_PLAT_A)
     MCNAPI static ::std::string_view const& VanillaConnectionsFromId();
+#endif
+    // NOLINTEND
+
+public:
+    // destructor thunk
+    // NOLINTBEGIN
+#if !defined(LL_PLAT_A)
+    MCNAPI void $destructor();
+#endif
     // NOLINTEND
 };
 

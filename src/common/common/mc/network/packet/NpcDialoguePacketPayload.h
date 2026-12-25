@@ -22,17 +22,13 @@ public:
 public:
     // member variables
     // NOLINTBEGIN
-    ::ll::TypedStorage<8, 8, ::ActorUniqueID>                                   mNpcId;
-    ::ll::TypedStorage<4, 4, ::NpcDialoguePacketPayload::NpcDialogueActionType> mNpcDialogueActionType;
-    ::ll::TypedStorage<8, 32, ::std::string>                                    mDialogue;
-    ::ll::TypedStorage<8, 32, ::std::string>                                    mSceneName;
-    ::ll::TypedStorage<8, 32, ::std::string>                                    mNpcName;
-    ::ll::TypedStorage<8, 32, ::std::string>                                    mActionJSON;
+    ::ActorUniqueID                                   mNpcId;
+    ::NpcDialoguePacketPayload::NpcDialogueActionType mNpcDialogueActionType;
+    ::std::string                                     mDialogue;
+    ::std::string                                     mSceneName;
+    ::std::string                                     mNpcName;
+    ::std::string                                     mActionJSON;
     // NOLINTEND
-
-public:
-    // prevent constructor by default
-    NpcDialoguePacketPayload();
 
 public:
     // member functions
@@ -48,7 +44,29 @@ public:
         ::std::string const&                              actionJSON
     );
 
+    MCNAPI NpcDialoguePacketPayload(::NpcDialoguePacketPayload const&);
+
     MCNAPI ~NpcDialoguePacketPayload();
+
+#if !defined(LL_PLAT_A)
+    MCNAPI ::NpcDialoguePacketPayload& operator=(::NpcDialoguePacketPayload const&);
+
+    MCNAPI ::NpcDialoguePacketPayload& operator=(::NpcDialoguePacketPayload&&);
+#endif
+    // NOLINTEND
+
+public:
+    // special member functions without symbols
+    // NOLINTBEGIN
+    NpcDialoguePacketPayload() = default;
+    // NOLINTEND
+
+public:
+    // prevent constructor by default
+    // NOLINTBEGIN
+#if defined(LL_PLAT_A)
+    NpcDialoguePacketPayload& operator=(NpcDialoguePacketPayload const&);
+#endif
     // NOLINTEND
 
 public:
@@ -64,9 +82,9 @@ public:
 public:
     // constructor thunks
     // NOLINTBEGIN
-    MCNAPI void* $ctor(::ActorUniqueID npcID);
+    MCNAPI void* $constructor(::ActorUniqueID npcID);
 
-    MCNAPI void* $ctor(
+    MCNAPI void* $constructor(
         ::ActorUniqueID                                   npcID,
         ::NpcDialoguePacketPayload::NpcDialogueActionType dialogueActionType,
         ::std::string const&                              dialogueText,
@@ -74,11 +92,13 @@ public:
         ::std::string const&                              npcName,
         ::std::string const&                              actionJSON
     );
+
+    MCNAPI void* $constructor(::NpcDialoguePacketPayload const&);
     // NOLINTEND
 
 public:
     // destructor thunk
     // NOLINTBEGIN
-    MCNAPI void $dtor();
+    MCNAPI void $destructor();
     // NOLINTEND
 };

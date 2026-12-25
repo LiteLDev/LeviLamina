@@ -9,6 +9,12 @@ struct ShulkerVariableIndexComponent {
 public:
     // member variables
     // NOLINTBEGIN
-    ::ll::TypedStorage<2, 2, ::MolangVariableIndex> mShulker;
+    ::MolangVariableIndex mShulker;
+    // NOLINTEND
+
+public:
+    // special member functions without symbols
+    // NOLINTBEGIN
+    ShulkerVariableIndexComponent() = default;
     // NOLINTEND
 };

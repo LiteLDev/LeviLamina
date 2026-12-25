@@ -2,10 +2,13 @@
 
 #include "mc/_HeaderOutputPredefine.h"
 
-// auto generated inclusion list
-#include "mc/deps/core/threading/Async.h"
+// auto generated forward declare list
+// clang-format off
+namespace Bedrock::Threading { template <typename T0> class Async; }
+// clang-format on
 
 namespace Bedrock::Threading::AsyncResult {
+
 // functions
 // NOLINTBEGIN
 MCNAPI ::Bedrock::Threading::Async<void> done();

@@ -8,7 +8,7 @@
 struct RopeParams {
 public:
     // RopeParams inner types define
-    enum class Flags : int {
+    enum class Flags : LL_PLATVAL_CA(int, uint){
         None             = 0,
         DynamicResize    = 2,
         DynamicStretch   = 4,
@@ -18,20 +18,48 @@ public:
 public:
     // member variables
     // NOLINTBEGIN
-    ::ll::TypedStorage<4, 4, float>   mNodeDist;
-    ::ll::TypedStorage<4, 4, float>   mNodeSize;
-    ::ll::TypedStorage<4, 4, float>   mGravity;
-    ::ll::TypedStorage<4, 4, float>   mSlack;
-    ::ll::TypedStorage<4, 4, float>   mMaxTension;
-    ::ll::TypedStorage<4, 4, float>   mVelDamping;
-    ::ll::TypedStorage<4, 4, float>   mRelaxation;
-    ::ll::TypedStorage<4, 4, float>   mFriction;
-    ::ll::TypedStorage<4, 12, ::Vec3> mStartPin;
-    ::ll::TypedStorage<4, 12, ::Vec3> mEndPin;
-    ::ll::TypedStorage<8, 8, uint64>  mIterations;
-    ::ll::TypedStorage<8, 8, uint64>  mDestroyDelay;
-    ::ll::TypedStorage<4, 4, int>     mFlags;
-    ::ll::TypedStorage<4, 4, float>   mLength;
-    ::ll::TypedStorage<4, 4, float>   mOriginalNodeDist;
+    float  mNodeDist;
+    float  mNodeSize;
+    float  mGravity;
+    float  mSlack;
+    float  mMaxTension;
+    float  mVelDamping;
+    float  mRelaxation;
+    float  mFriction;
+    ::Vec3 mStartPin;
+    ::Vec3 mEndPin;
+    uint64 mIterations;
+    uint64 mDestroyDelay;
+    int    mFlags;
+    float  mLength;
+    float  mOriginalNodeDist;
+    // NOLINTEND
+
+public:
+    // member functions
+    // NOLINTBEGIN
+#if defined(LL_PLAT_A)
+    MCNAPI RopeParams(::Vec3 const& startPin, ::Vec3 const& endPin, float length);
+
+    MCNAPI void leadInit();
+#endif
+    // NOLINTEND
+
+public:
+    // special member functions without symbols
+    // NOLINTBEGIN
+    RopeParams() = default;
+
+#if !defined(LL_PLAT_A)
+    RopeParams(::Vec3 const& startPin, ::Vec3 const& endPin, float length);
+#endif
+    // NOLINTEND
+
+public:
+    // constructor thunks
+    // NOLINTBEGIN
+#if defined(LL_PLAT_A)
+    MCNAPI void* $constructor(::Vec3 const& startPin, ::Vec3 const& endPin, float length);
+#endif
     // NOLINTEND
 };

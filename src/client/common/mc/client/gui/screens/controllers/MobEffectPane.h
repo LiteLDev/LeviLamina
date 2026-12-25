@@ -6,9 +6,21 @@ struct MobEffectPane {
 public:
     // member variables
     // NOLINTBEGIN
-    ::ll::TypedStorage<4, 4, int>            mId;
-    ::ll::TypedStorage<8, 32, ::std::string> mTime;
-    ::ll::TypedStorage<8, 32, ::std::string> mName;
-    ::ll::TypedStorage<1, 1, bool>           mIsAmbient;
+    int           mId;
+    ::std::string mTime;
+    ::std::string mName;
+    bool          mIsAmbient;
+    // NOLINTEND
+
+public:
+    // member functions
+    // NOLINTBEGIN
+    MCNAPI ~MobEffectPane();
+    // NOLINTEND
+
+public:
+    // destructor thunk
+    // NOLINTBEGIN
+    MCNAPI void $destructor();
     // NOLINTEND
 };

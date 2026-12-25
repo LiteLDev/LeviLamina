@@ -6,22 +6,36 @@ struct WorkerPoolGlobalState {
 public:
     // member variables
     // NOLINTBEGIN
-    ::ll::UntypedStorage<8, 16> mUnk54ac73;
-    ::ll::UntypedStorage<8, 16> mUnk7f4e01;
-    ::ll::UntypedStorage<8, 16> mUnk7a8823;
-    ::ll::UntypedStorage<8, 16> mUnk85d8bb;
-    ::ll::UntypedStorage<8, 16> mUnk4f15a0;
-    ::ll::UntypedStorage<8, 16> mUnkf5ffa2;
-    ::ll::UntypedStorage<8, 16> mUnk180b5b;
-    ::ll::UntypedStorage<8, 16> mUnk2265cb;
-    ::ll::UntypedStorage<8, 16> mUnk6e9ba2;
-    ::ll::UntypedStorage<8, 16> mUnk206bd2;
-    ::ll::UntypedStorage<8, 16> mUnk49f4a5;
+    ::ll::UntypedStorage<8, 16> mUnk6225f7;
+    ::ll::UntypedStorage<8, 16> mUnkd12274;
+    ::ll::UntypedStorage<8, 16> mUnk244767;
+    ::ll::UntypedStorage<8, 16> mUnk2be594;
+    ::ll::UntypedStorage<8, 16> mUnkf295a2;
+    ::ll::UntypedStorage<8, 16> mUnk8f8850;
+    ::ll::UntypedStorage<8, 16> mUnk7def0c;
+    ::ll::UntypedStorage<8, 16> mUnka4de76;
+    ::ll::UntypedStorage<8, 16> mUnk91131e;
+    ::ll::UntypedStorage<8, 16> mUnk3bec9b;
+    ::ll::UntypedStorage<8, 16> mUnk4e9a90;
+    // NOLINTEND
+
+public:
+    // member functions
+    // NOLINTBEGIN
+    MCNAPI ~WorkerPoolGlobalState();
     // NOLINTEND
 
 public:
     // prevent constructor by default
+    // NOLINTBEGIN
     WorkerPoolGlobalState& operator=(WorkerPoolGlobalState const&);
-    WorkerPoolGlobalState(WorkerPoolGlobalState const&);
     WorkerPoolGlobalState();
+    WorkerPoolGlobalState(WorkerPoolGlobalState const&);
+    // NOLINTEND
+
+public:
+    // destructor thunk
+    // NOLINTBEGIN
+    MCNAPI void $destructor();
+    // NOLINTEND
 };

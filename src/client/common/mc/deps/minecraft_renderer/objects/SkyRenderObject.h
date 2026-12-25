@@ -6,7 +6,6 @@
 #include "mc/deps/core/memory/LinearAllocator.h"
 #include "mc/deps/minecraft_renderer/renderer/TexturePtr.h"
 #include "mc/deps/minecraft_renderer/resources/ServerTexture.h"
-#include "mc/platform/NonCopyableField.h"
 
 // auto generated forward declare list
 // clang-format off
@@ -23,30 +22,57 @@ public:
     // NOLINTBEGIN
     union {
         struct {
-            ::ll::TypedStorage<8, 16, ::std::shared_ptr<::mce::Mesh>> mSkyMesh;
-            ::ll::TypedStorage<8, 16, ::std::shared_ptr<::mce::Mesh>> mStarsMesh;
-            ::ll::TypedStorage<8, 16, ::std::shared_ptr<::mce::Mesh>> mSunMesh;
-            ::ll::TypedStorage<8, 16, ::std::shared_ptr<::mce::Mesh>> mMoonMesh;
-            ::ll::TypedStorage<8, 32, ::mce::TexturePtr>              mEndSkyTex;
-            ::ll::TypedStorage<8, 32, ::mce::TexturePtr>              mEndFlashTex;
-            ::ll::TypedStorage<8, 32, ::mce::TexturePtr>              mSunTex;
-            ::ll::TypedStorage<8, 32, ::mce::TexturePtr>              mMoonTex;
-            ::ll::TypedStorage<8, 40, ::std::vector<::mce::TexturePtr, ::LinearAllocator<::mce::TexturePtr>>>
-                                                                mCubemapTextures;
-            ::ll::TypedStorage<8, 16, ::mce::ServerTexture>     mCubemapTexture;
-            ::ll::TypedStorage<8, 8, ::mce::MaterialPtr const*> mCubemapMaterial;
-            ::ll::TypedStorage<8, 8, ::mce::MaterialPtr const*> mSkyMaterial;
-            ::ll::TypedStorage<8, 8, ::mce::MaterialPtr const*> mStarsMaterial;
-            ::ll::TypedStorage<8, 8, ::mce::MaterialPtr const*> mSunMoonMaterial;
-            ::ll::TypedStorage<4, 4, float>                     mOrbitalOffsetDegrees;
-            ::ll::TypedStorage<4, 4, float>                     mTimeOfDay;
-            ::ll::TypedStorage<4, 4, float>                     mStarBrightness;
-            ::ll::TypedStorage<4, 4, float>                     mSunAngleOne;
-            ::ll::TypedStorage<4, 4, float>                     mFogLevel;
-            ::ll::TypedStorage<4, 4, float>                     mAmbientBrightness;
-            ::ll::TypedStorage<4, 4, float>                     mSkyDarken;
+            ::std::shared_ptr<::mce::Mesh>                                         mSkyMesh;
+            ::std::shared_ptr<::mce::Mesh>                                         mStarsMesh;
+            ::std::shared_ptr<::mce::Mesh>                                         mSunMesh;
+            ::std::shared_ptr<::mce::Mesh>                                         mMoonMesh;
+            ::mce::TexturePtr                                                      mEndSkyTex;
+            ::mce::TexturePtr                                                      mEndFlashTex;
+            ::mce::TexturePtr                                                      mSunTex;
+            ::mce::TexturePtr                                                      mMoonTex;
+            ::std::vector<::mce::TexturePtr, ::LinearAllocator<::mce::TexturePtr>> mCubemapTextures;
+            ::mce::ServerTexture                                                   mCubemapTexture;
+            ::mce::MaterialPtr const*                                              mCubemapMaterial;
+            ::mce::MaterialPtr const*                                              mSkyMaterial;
+            ::mce::MaterialPtr const*                                              mStarsMaterial;
+            ::mce::MaterialPtr const*                                              mSunMoonMaterial;
+            float                                                                  mOrbitalOffsetDegrees;
+            float                                                                  mTimeOfDay;
+            float                                                                  mStarBrightness;
+            float                                                                  mSunAngleOne;
+            float                                                                  mFogLevel;
+            float                                                                  mAmbientBrightness;
+            float                                                                  mSkyDarken;
         };
-        ::ll::TypedStorage<1, 1, ::Bedrock::Detail::NonCopyableField> _;
+        ::ll::UntypedStorage<1, 1> _;
     };
+    // NOLINTEND
+
+public:
+    // member functions
+    // NOLINTBEGIN
+    MCNAPI SkyRenderObject(::SkyRenderObject&&);
+
+    MCNAPI ~SkyRenderObject();
+    // NOLINTEND
+
+public:
+    // prevent constructor by default
+    // NOLINTBEGIN
+    SkyRenderObject& operator=(SkyRenderObject const&);
+    SkyRenderObject();
+    SkyRenderObject(SkyRenderObject const&);
+    // NOLINTEND
+
+public:
+    // constructor thunks
+    // NOLINTBEGIN
+    MCNAPI void* $constructor(::SkyRenderObject&&);
+    // NOLINTEND
+
+public:
+    // destructor thunk
+    // NOLINTBEGIN
+    MCNAPI void $destructor();
     // NOLINTEND
 };

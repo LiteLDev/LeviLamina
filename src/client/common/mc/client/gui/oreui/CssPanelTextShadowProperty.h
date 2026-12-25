@@ -16,7 +16,7 @@ struct CssPanelTextShadowProperty : public ::OreUI::Styling::BaseCssProperty {
 public:
     // member variables
     // NOLINTBEGIN
-    ::ll::TypedStorage<1, 2, ::std::optional<bool>> mEnabled;
+    ::std::optional<bool> mEnabled;
     // NOLINTEND
 
 public:
@@ -26,6 +26,22 @@ public:
         ::OreUI::Styling::CssParsingOptions const& options,
         ::std::unordered_set<::std::string>&       addedProperties
     ) /*override*/;
+
+    virtual ~CssPanelTextShadowProperty() /*override*/ = default;
+    // NOLINTEND
+
+public:
+    // special member functions without symbols
+    // NOLINTBEGIN
+    CssPanelTextShadowProperty(::std::string const&, bool);
+
+    CssPanelTextShadowProperty(::std::string const&, ::std::optional<bool>&);
+    // NOLINTEND
+
+public:
+    // prevent constructor by default
+    // NOLINTBEGIN
+    CssPanelTextShadowProperty();
     // NOLINTEND
 
 public:
@@ -35,6 +51,14 @@ public:
         ::OreUI::Styling::CssParsingOptions const& options,
         ::std::unordered_set<::std::string>&       addedProperties
     );
+    // NOLINTEND
+
+public:
+    // vftables
+    // NOLINTBEGIN
+#if defined(LL_PLAT_A)
+    MCNAPI static void** $vftable();
+#endif
     // NOLINTEND
 };
 

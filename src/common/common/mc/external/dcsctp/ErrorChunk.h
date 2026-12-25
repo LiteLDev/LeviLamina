@@ -5,12 +5,12 @@
 // auto generated inclusion list
 #include "mc/external/dcsctp/Chunk.h"
 #include "mc/external/dcsctp/TLVTrait.h"
-#include "mc/external/webrtc/ArrayView.h"
 
 // auto generated forward declare list
 // clang-format off
 namespace dcsctp { class Parameters; }
 namespace dcsctp { struct ErrorChunkConfig; }
+namespace webrtc { template <typename T0, ::std::ptrdiff_t T1> class ArrayView; }
 // clang-format on
 
 namespace dcsctp {
@@ -19,14 +19,8 @@ class ErrorChunk : public ::dcsctp::Chunk, public ::dcsctp::TLVTrait<::dcsctp::E
 public:
     // member variables
     // NOLINTBEGIN
-    ::ll::UntypedStorage<8, 24> mUnk3b7d26;
+    ::ll::UntypedStorage<8, 24> mUnk4fbd21;
     // NOLINTEND
-
-public:
-    // prevent constructor by default
-    ErrorChunk& operator=(ErrorChunk const&);
-    ErrorChunk(ErrorChunk const&);
-    ErrorChunk();
 
 public:
     // virtual functions
@@ -41,7 +35,29 @@ public:
 public:
     // member functions
     // NOLINTBEGIN
-    MCNAPI explicit ErrorChunk(::dcsctp::Parameters error_causes);
+#if !defined(LL_PLAT_A)
+    MCNAPI explicit ErrorChunk(::dcsctp::Parameters);
+#endif
+    // NOLINTEND
+
+public:
+    // special member functions without symbols
+    // NOLINTBEGIN
+    ErrorChunk(::dcsctp::ErrorChunk&&) = default;
+
+#if defined(LL_PLAT_A)
+    explicit ErrorChunk(::dcsctp::Parameters);
+#endif
+
+    ::dcsctp::ErrorChunk& operator=(::dcsctp::ErrorChunk&&) = default;
+    // NOLINTEND
+
+public:
+    // prevent constructor by default
+    // NOLINTBEGIN
+    ErrorChunk& operator=(ErrorChunk const&);
+    ErrorChunk();
+    ErrorChunk(ErrorChunk const&);
     // NOLINTEND
 
 public:
@@ -53,13 +69,15 @@ public:
 public:
     // constructor thunks
     // NOLINTBEGIN
-    MCNAPI void* $ctor(::dcsctp::Parameters error_causes);
+#if !defined(LL_PLAT_A)
+    MCNAPI void* $constructor(::dcsctp::Parameters);
+#endif
     // NOLINTEND
 
 public:
     // destructor thunk
     // NOLINTBEGIN
-    MCNAPI void $dtor();
+    MCNAPI void $destructor();
     // NOLINTEND
 
 public:
@@ -68,8 +86,6 @@ public:
     MCNAPI void $SerializeTo(::std::vector<uchar>& out) const;
 
     MCNAPI ::std::string $ToString() const;
-
-
     // NOLINTEND
 
 public:

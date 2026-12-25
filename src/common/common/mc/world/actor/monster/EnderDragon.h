@@ -32,41 +32,37 @@ class EnderDragon : public ::Monster {
 public:
     // member variables
     // NOLINTBEGIN
-    ::ll::TypedStorage<8, 8, ::std::unique_ptr<::Path>>                  mPath;
-    ::ll::TypedStorage<4, 768, ::std::array<::std::array<float, 3>, 64>> mPositions;
-    ::ll::TypedStorage<4, 4, int>                                        mPosPointer;
-    ::ll::TypedStorage<8, 8, ::AABB*>                                    mHead;
-    ::ll::TypedStorage<8, 8, ::AABB*>                                    mNeck;
-    ::ll::TypedStorage<8, 8, ::AABB*>                                    mBody;
-    ::ll::TypedStorage<8, 8, ::AABB*>                                    mTail1;
-    ::ll::TypedStorage<8, 8, ::AABB*>                                    mTail2;
-    ::ll::TypedStorage<8, 8, ::AABB*>                                    mTail3;
-    ::ll::TypedStorage<8, 8, ::AABB*>                                    mWing1;
-    ::ll::TypedStorage<8, 8, ::AABB*>                                    mWing2;
-    ::ll::TypedStorage<1, 1, bool>                                       mInWall;
-    ::ll::TypedStorage<4, 4, int>                                        mGrowlTime;
-    ::ll::TypedStorage<4, 4, int>                                        mSittingDamageReceived;
-    ::ll::TypedStorage<4, 4, float>                                      mTurnSpeed;
-    ::ll::TypedStorage<4, 12, ::Vec3>                                    mTargetPos;
-    ::ll::TypedStorage<4, 4, int>                                        mFlameAttackCount;
-    ::ll::TypedStorage<1, 1, bool>                                       mNodesFinalized;
-    ::ll::TypedStorage<8, 24, ::std::vector<::PathfinderNode>>           mNodes;
-    ::ll::TypedStorage<8, 24, ::std::vector<int>>                        mNodeAdjacency;
-    ::ll::TypedStorage<8, 32, ::BinaryHeap>                              mOpenSet;
-    ::ll::TypedStorage<8, 8, ::ActorUniqueID>                            mNearestCrystal;
-    ::ll::TypedStorage<4, 4, int>                                        mEnderCrystalsAlive;
-    ::ll::TypedStorage<1, 1, bool>                                       mDragonKilledPreviously;
-    ::ll::TypedStorage<8, 64, ::std::function<void(::EnderDragon&)>>     mDragonKilledCallback;
+    ::std::unique_ptr<::Path>                mPath;
+    ::std::array<::std::array<float, 3>, 64> mPositions;
+    int                                      mPosPointer;
+    ::AABB*                                  mHead;
+    ::AABB*                                  mNeck;
+    ::AABB*                                  mBody;
+    ::AABB*                                  mTail1;
+    ::AABB*                                  mTail2;
+    ::AABB*                                  mTail3;
+    ::AABB*                                  mWing1;
+    ::AABB*                                  mWing2;
+    bool                                     mInWall;
+    int                                      mGrowlTime;
+    int                                      mSittingDamageReceived;
+    float                                    mTurnSpeed;
+    ::Vec3                                   mTargetPos;
+    int                                      mFlameAttackCount;
+    bool                                     mNodesFinalized;
+    ::std::vector<::PathfinderNode>          mNodes;
+    ::std::vector<int>                       mNodeAdjacency;
+    ::BinaryHeap                             mOpenSet;
+    ::ActorUniqueID                          mNearestCrystal;
+    int                                      mEnderCrystalsAlive;
+    bool                                     mDragonKilledPreviously;
+    ::std::function<void(::EnderDragon&)>    mDragonKilledCallback;
     // NOLINTEND
-
-public:
-    // prevent constructor by default
-    EnderDragon();
 
 public:
     // virtual functions
     // NOLINTBEGIN
-    virtual ~EnderDragon() /*override*/ = default;
+    virtual ~EnderDragon() /*override*/;
 
     virtual void reloadHardcoded(::ActorInitializationMethod method, ::VariantParameterList const& params) /*override*/;
 
@@ -103,9 +99,69 @@ public:
         ::EntityContext&                   entityContext
     );
 
-    MCAPI bool _checkWalls(::AABB bb);
+    LL_PLATVAL_CA(MCAPI, MCNAPI) bool _checkWalls(::AABB bb);
 
     MCNAPI ::ActorHurtResult _hurt(::AABB* part, ::ActorDamageSource const& source, float damage);
+
+#if !defined(LL_PLAT_A)
+    MCNAPI void _hurtEntities(::gsl::span<::gsl::not_null<::Actor*>> actors) const;
+
+    MCNAPI void _knockBack(::gsl::span<::gsl::not_null<::Actor*>> actors) const;
+
+    MCNAPI ::std::unique_ptr<::Path> _reconstructPath(::PathfinderNode& to, ::PathCompletionType completionType);
+#endif
+
+#if defined(LL_PLAT_A)
+    MCNAPI void dieNaturally();
+#endif
+
+    MCNAPI int findClosestNode();
+
+#if defined(LL_PLAT_A)
+    MCNAPI int findClosestNode(::Vec3 const& pos);
+#endif
+
+    MCNAPI ::std::unique_ptr<::Path> findPath(int startIndex, int endIndex, ::PathfinderNode* finalNode);
+
+#if defined(LL_PLAT_A)
+    MCNAPI bool getDragonKilledPreviously() const;
+
+    MCNAPI int getFlameCount() const;
+
+    MCNAPI ::BlockPos getHeadPos() const;
+#endif
+
+    MCNAPI ::std::vector<float> const getLatencyPos(int step, float a) const;
+
+#if defined(LL_PLAT_A)
+    MCNAPI ::EnderCrystal const* getNearestCrystal() const;
+
+    MCNAPI int getNumCrystalsAlive();
+
+    MCNAPI ::Vec3 getTargetPos() const;
+
+    MCNAPI void incrementFlameCount();
+#endif
+
+    LL_PLATVAL_CA(MCAPI, MCNAPI)
+    void onCrystalDestroyed(::EnderCrystal const& crystal, ::BlockPos pos, ::ActorDamageSource const& source);
+
+    MCNAPI void postAiStep();
+
+#if defined(LL_PLAT_A)
+    MCNAPI void resetFlameCount();
+#endif
+
+    MCNAPI void setDragonKilledCallback(::std::function<void(::EnderDragon&)> onKilled);
+
+#if defined(LL_PLAT_A)
+    MCNAPI void setHasDragonPreviouslyBeenKilled(bool beenKilled);
+
+    MCNAPI void setNumCrystalsAlive(int crystalCount);
+
+    MCNAPI void setTargetPos(::Vec3 pos);
+
+    MCNAPI void setTurnSpeed(float speed);
 
     MCNAPI void _hurtEntities(::gsl::span<::gsl::not_null<::Actor*>> actors) const;
 
@@ -113,28 +169,31 @@ public:
 
     MCNAPI ::std::unique_ptr<::Path>
     _reconstructPath(::PathfinderNode& from, ::PathfinderNode& to, ::PathCompletionType const completionType);
+#endif
+    // NOLINTEND
 
-    MCNAPI int findClosestNode();
-
-    MCNAPI ::std::unique_ptr<::Path> findPath(int startIndex, int endIndex, ::PathfinderNode* finalNode);
-
-    MCNAPI ::std::vector<float> const getLatencyPos(int step, float a) const;
-
-    MCAPI void onCrystalDestroyed(::EnderCrystal const& crystal, ::BlockPos pos, ::ActorDamageSource const& source);
-
-    MCNAPI void postAiStep();
-
-    MCNAPI void setDragonKilledCallback(::std::function<void(::EnderDragon&)> onKilled);
+public:
+    // prevent constructor by default
+    // NOLINTBEGIN
+    EnderDragon();
     // NOLINTEND
 
 public:
     // constructor thunks
     // NOLINTBEGIN
-    MCNAPI void* $ctor(
+    MCNAPI void* $constructor(
         ::ActorDefinitionGroup*            definitions,
         ::ActorDefinitionIdentifier const& definitionName,
         ::EntityContext&                   entityContext
     );
+    // NOLINTEND
+
+public:
+    // destructor thunk
+    // NOLINTBEGIN
+#if defined(LL_PLAT_A)
+    MCNAPI void $destructor();
+#endif
     // NOLINTEND
 
 public:
@@ -154,7 +213,7 @@ public:
 
     MCNAPI ::Vec3 $getHeadLookVector(float a) const;
 
-    MCAPI void $die(::ActorDamageSource const& source);
+    LL_PLATVAL_CA(MCAPI, MCNAPI) void $die(::ActorDamageSource const& source);
 
     MCNAPI float $getShadowRadius() const;
 
@@ -164,7 +223,13 @@ public:
 
     MCNAPI ::ActorHurtResult
     $_hurt(::ActorDamageSource const& source, float damage, ::HurtParameters const& hurtParameters);
+    // NOLINTEND
 
-
+public:
+    // vftables
+    // NOLINTBEGIN
+#if defined(LL_PLAT_A)
+    MCNAPI static void** $vftable();
+#endif
     // NOLINTEND
 };

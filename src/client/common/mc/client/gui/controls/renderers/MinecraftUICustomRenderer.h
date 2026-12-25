@@ -19,7 +19,7 @@ class MinecraftUICustomRenderer : public ::UICustomRenderer {
 public:
     // virtual functions
     // NOLINTBEGIN
-    virtual ~MinecraftUICustomRenderer() /*override*/ = default;
+    virtual ~MinecraftUICustomRenderer() /*override*/;
 
     virtual void frameUpdate(::UIFrameUpdateContext& frameUpdateContext, ::UIControl& owner) /*override*/;
 
@@ -34,6 +34,38 @@ public:
     virtual void preRenderSetup(::UIRenderContext& renderContext) /*override*/;
 
     virtual void preRenderSetup(::MinecraftUIRenderContext& renderContext);
+    // NOLINTEND
+
+public:
+    // member functions
+    // NOLINTBEGIN
+#if defined(LL_PLAT_A)
+    MCNAPI MinecraftUICustomRenderer();
+#endif
+    // NOLINTEND
+
+public:
+    // special member functions without symbols
+    // NOLINTBEGIN
+#if defined(LL_PLAT_C)
+    MinecraftUICustomRenderer() = default;
+#endif
+    // NOLINTEND
+
+public:
+    // constructor thunks
+    // NOLINTBEGIN
+#if defined(LL_PLAT_A)
+    MCNAPI void* $constructor();
+#endif
+    // NOLINTEND
+
+public:
+    // destructor thunk
+    // NOLINTBEGIN
+#if defined(LL_PLAT_A)
+    MCNAPI void $destructor();
+#endif
     // NOLINTEND
 
 public:

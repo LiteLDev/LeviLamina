@@ -22,15 +22,11 @@ class IronGolem : public ::Mob {
 public:
     // IronGolem inner types define
     enum class CrackedAmount : uint {
-        High = 0,
-        Med  = 1,
-        Low  = 2,
-        None = 3,
+        HIGH = 0,
+        MED  = 1,
+        LOW  = 2,
+        NONE = 3,
     };
-
-public:
-    // prevent constructor by default
-    IronGolem();
 
 public:
     // virtual functions
@@ -46,6 +42,8 @@ public:
 
     virtual void
     hurtEffects(::ActorDamageSource const& source, float damage, ::HurtEffectsSettings const& settings) /*override*/;
+
+    virtual ~IronGolem() /*override*/ = default;
     // NOLINTEND
 
 public:
@@ -59,9 +57,15 @@ public:
     // NOLINTEND
 
 public:
+    // prevent constructor by default
+    // NOLINTBEGIN
+    IronGolem();
+    // NOLINTEND
+
+public:
     // constructor thunks
     // NOLINTBEGIN
-    MCNAPI void* $ctor(
+    MCNAPI void* $constructor(
         ::ActorDefinitionGroup*            definitions,
         ::ActorDefinitionIdentifier const& definitionName,
         ::EntityContext&                   entityContext
@@ -80,8 +84,6 @@ public:
     MCNAPI float $getShadowRadius() const;
 
     MCNAPI void $hurtEffects(::ActorDamageSource const& source, float damage, ::HurtEffectsSettings const& settings);
-
-
     // NOLINTEND
 
 public:

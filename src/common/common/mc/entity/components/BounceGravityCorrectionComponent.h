@@ -6,7 +6,7 @@ struct BounceGravityCorrectionComponent {
 public:
     // member variables
     // NOLINTBEGIN
-    ::ll::TypedStorage<4, 4, float> mPreCollisionSpeed;
-    ::ll::TypedStorage<4, 4, float> mPostCollisionSpeed;
+    float mPreCollisionSpeed;
+    float mPostCollisionSpeed;
     // NOLINTEND
 };

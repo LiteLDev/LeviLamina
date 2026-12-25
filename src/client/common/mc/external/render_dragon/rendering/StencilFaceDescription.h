@@ -12,10 +12,10 @@ struct StencilFaceDescription {
 public:
     // member variables
     // NOLINTBEGIN
-    ::ll::TypedStorage<1, 1, ::dragon::rendering::ComparisonFunction> mComparisonFunc;
-    ::ll::TypedStorage<4, 4, ::dragon::rendering::StencilOp>          mDepthFailOp;
-    ::ll::TypedStorage<4, 4, ::dragon::rendering::StencilOp>          mPassOp;
-    ::ll::TypedStorage<4, 4, ::dragon::rendering::StencilOp>          mFailOp;
+    ::dragon::rendering::ComparisonFunction mComparisonFunc;
+    ::dragon::rendering::StencilOp          mDepthFailOp;
+    ::dragon::rendering::StencilOp          mPassOp;
+    ::dragon::rendering::StencilOp          mFailOp;
     // NOLINTEND
 };
 

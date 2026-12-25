@@ -26,22 +26,20 @@ public:
 
     public:
         // prevent constructor by default
+        // NOLINTBEGIN
+#if !defined(LL_PLAT_A)
         Stats& operator=(Stats const&);
-        Stats(Stats const&);
         Stats();
+#endif
+        // NOLINTEND
     };
 
 public:
     // member variables
     // NOLINTBEGIN
-    ::ll::UntypedStorage<8, 72>  mUnke20cdf;
-    ::ll::UntypedStorage<8, 128> mUnk892348;
+    ::ll::UntypedStorage<8, LL_PLATVAL_CA(72, 184)>  LL_PLATVAL_CA(mUnke6fc59, mUnk999abe);
+    ::ll::UntypedStorage<8, LL_PLATVAL_CA(128, 112)> mUnkf91a7d;
     // NOLINTEND
-
-public:
-    // prevent constructor by default
-    PackManifestFactoryCache& operator=(PackManifestFactoryCache const&);
-    PackManifestFactoryCache(PackManifestFactoryCache const&);
 
 public:
     // member functions
@@ -49,6 +47,13 @@ public:
     MCNAPI PackManifestFactoryCache();
 
     MCNAPI ~PackManifestFactoryCache();
+    // NOLINTEND
+
+public:
+    // prevent constructor by default
+    // NOLINTBEGIN
+    PackManifestFactoryCache& operator=(PackManifestFactoryCache const&);
+    PackManifestFactoryCache(PackManifestFactoryCache const&);
     // NOLINTEND
 
 public:
@@ -60,12 +65,12 @@ public:
 public:
     // constructor thunks
     // NOLINTBEGIN
-    MCNAPI void* $ctor();
+    MCNAPI void* $constructor();
     // NOLINTEND
 
 public:
     // destructor thunk
     // NOLINTBEGIN
-    MCNAPI void $dtor();
+    MCNAPI void $destructor();
     // NOLINTEND
 };

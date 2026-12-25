@@ -10,8 +10,42 @@ struct PlayerBlockActionData {
 public:
     // member variables
     // NOLINTBEGIN
-    ::ll::TypedStorage<4, 4, ::PlayerActionType> mPlayerActionType;
-    ::ll::TypedStorage<4, 12, ::BlockPos>        mPos;
-    ::ll::TypedStorage<4, 4, int>                mFacing;
+    ::PlayerActionType mPlayerActionType;
+    ::BlockPos         mPos;
+    int                mFacing;
+    // NOLINTEND
+
+public:
+    // member functions
+    // NOLINTBEGIN
+#if defined(LL_PLAT_A)
+    MCNAPI PlayerBlockActionData();
+#endif
+    // NOLINTEND
+
+public:
+    // special member functions without symbols
+    // NOLINTBEGIN
+#if !defined(LL_PLAT_A)
+    PlayerBlockActionData() = default;
+#endif
+
+    PlayerBlockActionData(::PlayerActionType, ::BlockPos const&, int);
+
+    PlayerBlockActionData(::PlayerBlockActionData const&) = default;
+    // NOLINTEND
+
+public:
+    // prevent constructor by default
+    // NOLINTBEGIN
+    PlayerBlockActionData& operator=(PlayerBlockActionData const&);
+    // NOLINTEND
+
+public:
+    // constructor thunks
+    // NOLINTBEGIN
+#if defined(LL_PLAT_A)
+    MCNAPI void* $constructor();
+#endif
     // NOLINTEND
 };

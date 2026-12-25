@@ -21,30 +21,66 @@ public:
     public:
         // member variables
         // NOLINTBEGIN
-        ::ll::TypedStorage<8, 8, void*>                           m_ptr;
-        ::ll::TypedStorage<8, 8, ::bx::SpScUnboundedQueue::Node*> m_next;
+        void*                           m_ptr;
+        ::bx::SpScUnboundedQueue::Node* m_next;
+        // NOLINTEND
+
+    public:
+        // special member functions without symbols
+        // NOLINTBEGIN
+        explicit Node(void*);
+        // NOLINTEND
+
+    public:
+        // prevent constructor by default
+        // NOLINTBEGIN
+        Node();
         // NOLINTEND
     };
 
 public:
     // member variables
     // NOLINTBEGIN
-    ::ll::TypedStorage<8, 8, ::bx::AllocatorI*>               m_allocator;
-    ::ll::TypedStorage<8, 8, ::bx::SpScUnboundedQueue::Node*> m_first;
-    ::ll::TypedStorage<8, 8, ::bx::SpScUnboundedQueue::Node*> m_divider;
-    ::ll::TypedStorage<8, 8, ::bx::SpScUnboundedQueue::Node*> m_last;
+    ::bx::AllocatorI*               m_allocator;
+    ::bx::SpScUnboundedQueue::Node* m_first;
+    ::bx::SpScUnboundedQueue::Node* m_divider;
+    ::bx::SpScUnboundedQueue::Node* m_last;
     // NOLINTEND
 
 public:
     // member functions
     // NOLINTBEGIN
+#if defined(LL_PLAT_C)
     MCNAPI ~SpScUnboundedQueue();
+#endif
+    // NOLINTEND
+
+public:
+    // special member functions without symbols
+    // NOLINTBEGIN
+    SpScUnboundedQueue(::bx::SpScUnboundedQueue const&) = default;
+
+    explicit SpScUnboundedQueue(::bx::AllocatorI*);
+
+#if defined(LL_PLAT_A)
+    ~SpScUnboundedQueue() = default;
+#endif
+
+    ::bx::SpScUnboundedQueue& operator=(::bx::SpScUnboundedQueue const&) = default;
+    // NOLINTEND
+
+public:
+    // prevent constructor by default
+    // NOLINTBEGIN
+    SpScUnboundedQueue();
     // NOLINTEND
 
 public:
     // destructor thunk
     // NOLINTBEGIN
-    MCNAPI void $dtor();
+#if defined(LL_PLAT_C)
+    MCNAPI void $destructor();
+#endif
     // NOLINTEND
 };
 

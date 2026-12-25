@@ -24,18 +24,12 @@ class ShipwreckFeature : public ::StructureFeature {
 public:
     // member variables
     // NOLINTBEGIN
-    ::ll::TypedStorage<1, 1, bool const>                    mUseTiltedSpacing;
-    ::ll::TypedStorage<4, 4, int const>                     mSpacing;
-    ::ll::TypedStorage<4, 4, int const>                     mMinSeparation;
-    ::ll::TypedStorage<8, 8, ::OceanMonumentFeature&>       mMonument;
-    ::ll::TypedStorage<8, 24, ::std::vector<::BiomeIdType>> mAllowedBiomes;
+    bool const                   mUseTiltedSpacing;
+    int const                    mSpacing;
+    int const                    mMinSeparation;
+    ::OceanMonumentFeature&      mMonument;
+    ::std::vector<::BiomeIdType> mAllowedBiomes;
     // NOLINTEND
-
-public:
-    // prevent constructor by default
-    ShipwreckFeature& operator=(ShipwreckFeature const&);
-    ShipwreckFeature(ShipwreckFeature const&);
-    ShipwreckFeature();
 
 public:
     // virtual functions
@@ -68,18 +62,37 @@ public:
         ::IPreliminarySurfaceProvider const& preliminarySurfaceLevel,
         ::Dimension const&                   dimension
     ) /*override*/;
+
+    virtual ~ShipwreckFeature() /*override*/ = default;
     // NOLINTEND
 
 public:
     // member functions
     // NOLINTBEGIN
-    MCAPI ShipwreckFeature(::OceanMonumentFeature& monument, uint seed, ::BaseGameVersion const& baseGameVersion);
+    LL_PLATVAL_CA(MCAPI, MCNAPI) ShipwreckFeature(::OceanMonumentFeature& monument, uint seed, ::BaseGameVersion const& baseGameVersion);
+    // NOLINTEND
+
+public:
+    // prevent constructor by default
+    // NOLINTBEGIN
+    ShipwreckFeature& operator=(ShipwreckFeature const&);
+    ShipwreckFeature();
+    ShipwreckFeature(ShipwreckFeature const&);
     // NOLINTEND
 
 public:
     // constructor thunks
     // NOLINTBEGIN
-    MCAPI void* $ctor(::OceanMonumentFeature& monument, uint seed, ::BaseGameVersion const& baseGameVersion);
+    LL_PLATVAL_CA(MCAPI, MCNAPI)
+    void* $constructor(::OceanMonumentFeature& monument, uint seed, ::BaseGameVersion const& baseGameVersion);
+    // NOLINTEND
+
+public:
+    // destructor thunk
+    // NOLINTBEGIN
+#if defined(LL_PLAT_A)
+    MCNAPI void $destructor();
+#endif
     // NOLINTEND
 
 public:
@@ -87,7 +100,8 @@ public:
     // NOLINTBEGIN
     MCNAPI ::gsl::span<::BiomeIdType const> $getRequiredBiomes() const;
 
-    MCNAPI bool $getNearestGeneratedFeature(
+    LL_PLATVAL_CA(MCAPI, MCNAPI)
+    bool $getNearestGeneratedFeature(
         ::Dimension&                           dimension,
         ::BiomeSource const&                   biomeSource,
         ::BlockPos const&                      origin,
@@ -97,7 +111,7 @@ public:
         ::std::optional<::HashedString> const& biomeTag
     );
 
-    MCNAPI ::std::unique_ptr<::StructureStart> $createStructureStart(
+    LL_PLATVAL_CA(MCAPI, MCNAPI)::std::unique_ptr<::StructureStart> $createStructureStart(
         ::Dimension&         generator,
         ::BiomeSource const& biomeSource,
         ::Random&            random,
@@ -105,7 +119,8 @@ public:
         ::IPreliminarySurfaceProvider const&
     );
 
-    MCAPI bool $isFeatureChunk(
+    LL_PLATVAL_CA(MCAPI, MCNAPI)
+    bool $isFeatureChunk(
         ::BiomeSource const&                 biomeSource,
         ::Random&                            random,
         ::ChunkPos const&                    pos,
@@ -113,7 +128,13 @@ public:
         ::IPreliminarySurfaceProvider const& preliminarySurfaceLevel,
         ::Dimension const&                   dimension
     );
+    // NOLINTEND
 
-
+public:
+    // vftables
+    // NOLINTBEGIN
+#if defined(LL_PLAT_A)
+    MCNAPI static void** $vftable();
+#endif
     // NOLINTEND
 };

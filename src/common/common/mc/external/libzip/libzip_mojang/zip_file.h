@@ -6,13 +6,16 @@ struct zip_file {
 public:
     // member variables
     // NOLINTBEGIN
-    ::ll::UntypedStorage<8, 16> mUnke233ae;
-    ::ll::UntypedStorage<8, 8>  mUnk1d6d4b;
+    ::ll::UntypedStorage<8, 16> mUnk707de6;
+    ::ll::UntypedStorage<8, 8>  mUnkda93ca;
     // NOLINTEND
 
 public:
     // prevent constructor by default
+    // NOLINTBEGIN
+#if !defined(LL_PLAT_A)
     zip_file& operator=(zip_file const&);
-    zip_file(zip_file const&);
     zip_file();
+#endif
+    // NOLINTEND
 };

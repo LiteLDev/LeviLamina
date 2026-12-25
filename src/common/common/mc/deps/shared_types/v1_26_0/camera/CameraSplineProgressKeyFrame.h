@@ -11,9 +11,9 @@ struct CameraSplineProgressKeyFrame {
 public:
     // member variables
     // NOLINTBEGIN
-    ::ll::TypedStorage<4, 4, float>                         mAlpha;
-    ::ll::TypedStorage<4, 4, float>                         mTimeSeconds;
-    ::ll::TypedStorage<4, 8, ::std::optional<::EasingType>> mEasingType;
+    float                         mAlpha;
+    float                         mTimeSeconds;
+    ::std::optional<::EasingType> mEasingType;
     // NOLINTEND
 };
 

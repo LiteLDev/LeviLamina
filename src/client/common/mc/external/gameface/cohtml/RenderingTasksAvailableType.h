@@ -4,9 +4,9 @@
 
 namespace cohtml {
 
-enum class RenderingTasksAvailableType : int {
-    ViewReadyForRendering  = 0,
-    RenderingSubSystemTask = 1,
+enum class RenderingTasksAvailableType : LL_PLATVAL_SC(uint, int){
+    RTA_ViewReadyForRendering  = 0,
+    RTA_RenderingSubSystemTask = 1,
 };
 
 }

@@ -12,6 +12,9 @@
 #include "mc/deps/input/InputMode.h"
 #include "mc/deps/shared_types/legacy/ContainerType.h"
 #include "mc/deps/shared_types/legacy/actor/ArmorSlot.h"
+#if defined(LL_PLAT_A)
+#include "mc/deviceinfo/DeviceMemoryTier.h"
+#endif
 #include "mc/legacy/ActorUniqueID.h"
 #include "mc/util/CallbackToken.h"
 #include "mc/util/HudElement.h"
@@ -43,10 +46,14 @@ class Container;
 class ContainerManagerModel;
 class DataLoadHelper;
 class EntityContext;
+class FrameUpdateContextBase;
 class IContainerManager;
 class IPacketObserver;
 class InventoryTransaction;
 class ItemStack;
+#if defined(LL_PLAT_A)
+class ItemStackNetManagerServer;
+#endif
 class Level;
 class NetworkIdentifier;
 class Packet;
@@ -56,18 +63,22 @@ class ResolvedTextObject;
 class ServerNetworkSystem;
 class TextObjectRoot;
 class Vec3;
+namespace Bedrock::DDUI { class DataStoreSyncServer; }
+namespace ClientBlobCache::Server { class ActiveTransfersManager; }
+#if !defined(LL_PLAT_A)
+namespace Editor { class IEditorManager; }
+#endif
+namespace Editor { class IEditorPlayer; }
+namespace mce { class UUID; }
 struct DimensionType;
 struct INpcDialogueData;
 struct KnockbackParameters;
 struct PlayerAuthenticationInfo;
 struct SyncedClientOptionsComponent;
+#if defined(LL_PLAT_A)
+struct SyncedClientOptionsUpdate;
+#endif
 struct VariantParameterList;
-namespace Bedrock::DDUI { class DataStoreSyncServer; }
-namespace ClientBlobCache::Server { class ActiveTransfersManager; }
-namespace Editor { class IEditorManager; }
-namespace Editor { class IEditorPlayer; }
-namespace mce { class UUID; }
-class FrameUpdateContextBase;
 // clang-format on
 
 class ServerPlayer : public ::Player {
@@ -78,6 +89,8 @@ public:
     // clang-format on
 
     // ServerPlayer inner types define
+    using OnPlayerLoadedCallback = ::std::function<void(::ServerPlayer&)>;
+
     struct NearbyActor {
     public:
         // NearbyActor inner types define
@@ -91,13 +104,17 @@ public:
     public:
         // member variables
         // NOLINTBEGIN
-        ::ll::TypedStorage<1, 1, bool>                               isAutonomous;
-        ::ll::TypedStorage<4, 4, ::ServerPlayer::NearbyActor::State> state;
-        ::ll::TypedStorage<8, 8, ::Actor*>                           tempActor;
+        bool                               isAutonomous;
+        ::ServerPlayer::NearbyActor::State state;
+        ::Actor*                           tempActor;
+        // NOLINTEND
+
+    public:
+        // special member functions without symbols
+        // NOLINTBEGIN
+        NearbyActor() = default;
         // NOLINTEND
     };
-
-    using OnPlayerLoadedCallback = ::std::function<void(::ServerPlayer&)>;
 
 public:
     LLNDAPI static ServerPlayer* tryGetFromEntity(::EntityContext& entity, bool includeRemoved);
@@ -105,47 +122,41 @@ public:
 public:
     // member variables
     // NOLINTBEGIN
-    ::ll::TypedStorage<4, 4, ::PlatformType>                          mPlatformType;
-    ::ll::TypedStorage<8, 32, ::std::string>                          mLanguageCode;
-    ::ll::TypedStorage<8, 8, ::ServerNetworkSystem&>                  mNetwork;
-    ::ll::TypedStorage<8, 64, ::std::function<void(::ServerPlayer&)>> mOnPlayerLoadedCallback;
-    ::ll::TypedStorage<8, 112, ::InventoryMenu>                       mInventoryMenu;
-    ::ll::TypedStorage<1, 1, ::ContainerID>                           mContainerCounter;
-    ::ll::TypedStorage<8, 16, ::CallbackToken>                        mCloseContainerToken;
-    ::ll::TypedStorage<4, 4, uint>                                    mMaxChunkRadius;
-    ::ll::TypedStorage<1, 1, bool>                                    mIsInitialPlayerLoadHappening;
-    ::ll::TypedStorage<1, 1, bool>                                    mIsTeacher;
-    ::ll::TypedStorage<1, 1, bool>                                    mIsExternalCommunicationAllowed;
-    ::ll::TypedStorage<1, 1, bool>                                    mLocalPlayerInitialized;
-    ::ll::TypedStorage<1, 1, bool>                                    mWaitingForTickingAreasPreload;
-    ::ll::TypedStorage<8, 8, ::Tick>                                  mPrevShieldBlockingTick;
-    ::ll::TypedStorage<4, 4, uint>                                    mClientViewRadius;
-    ::ll::TypedStorage<4, 4, uint>                                    mClientRequestedRadius;
-    ::ll::TypedStorage<1, 1, bool>                                    mIsCompatibleWithClientSideChunkGen;
-    ::ll::TypedStorage<8, 48, ::std::optional<::PlayerPartyInfo>>     mPartyInfo;
-    ::ll::TypedStorage<4, 4, int>                                     mRemainingStructureRefreshTicks;
-    ::ll::TypedStorage<8, 48, ::HashedString>                         mCurrentStructureFeature;
-    ::ll::TypedStorage<8, 64, ::std::unordered_map<::ActorUniqueID, ::ServerPlayer::NearbyActor>> mNearbyActors;
-    ::ll::TypedStorage<8, 8, ::std::unique_ptr<::Editor::IEditorPlayer>>                          mEditorServerPlayer;
-    ::ll::TypedStorage<8, 8, ::std::unique_ptr<::Bedrock::DDUI::DataStoreSyncServer>>             mDataStoreSync;
-    ::ll::TypedStorage<1, 1, bool>                                                                mHasQueuedViewMove;
-    ::ll::TypedStorage<1, 1, bool>                                                                mIsPendingDisconnect;
-    ::ll::TypedStorage<4, 52, ::std::array<::HudVisibility, 13>>             mHudElementsVisibilityState;
-    ::ll::TypedStorage<8, 24, ::ServerLocatorBar>                            mServerLocatorBar;
-    ::ll::TypedStorage<8, 24, ::VanillaWaypointManager>                      mVanillaWaypointManager;
-    ::ll::TypedStorage<8, 24, ::Bedrock::NonOwnerPointer<::IPacketObserver>> mPacketObserver;
+    ::PlatformType                                                     mPlatformType;
+    ::std::string                                                      mLanguageCode;
+    ::ServerNetworkSystem&                                             mNetwork;
+    ::std::function<void(::ServerPlayer&)>                             mOnPlayerLoadedCallback;
+    ::InventoryMenu                                                    mInventoryMenu;
+    ::ContainerID                                                      mContainerCounter;
+    ::CallbackToken                                                    mCloseContainerToken;
+    uint                                                               mMaxChunkRadius;
+    bool                                                               mIsInitialPlayerLoadHappening;
+    bool                                                               mIsTeacher;
+    bool                                                               mIsExternalCommunicationAllowed;
+    bool                                                               mLocalPlayerInitialized;
+    bool                                                               mWaitingForTickingAreasPreload;
+    ::Tick                                                             mPrevShieldBlockingTick;
+    uint                                                               mClientViewRadius;
+    uint                                                               mClientRequestedRadius;
+    bool                                                               mIsCompatibleWithClientSideChunkGen;
+    ::std::optional<::PlayerPartyInfo>                                 mPartyInfo;
+    int                                                                mRemainingStructureRefreshTicks;
+    ::HashedString                                                     mCurrentStructureFeature;
+    ::std::unordered_map<::ActorUniqueID, ::ServerPlayer::NearbyActor> mNearbyActors;
+    ::std::unique_ptr<::Editor::IEditorPlayer>                         mEditorServerPlayer;
+    ::std::unique_ptr<::Bedrock::DDUI::DataStoreSyncServer>            mDataStoreSync;
+    bool                                                               mHasQueuedViewMove;
+    bool                                                               mIsPendingDisconnect;
+    ::std::array<::HudVisibility, 13>                                  mHudElementsVisibilityState;
+    ::ServerLocatorBar                                                 mServerLocatorBar;
+    ::VanillaWaypointManager                                           mVanillaWaypointManager;
+    ::Bedrock::NonOwnerPointer<::IPacketObserver>                      mPacketObserver;
     // NOLINTEND
-
-public:
-    // prevent constructor by default
-    ServerPlayer& operator=(ServerPlayer const&);
-    ServerPlayer(ServerPlayer const&);
-    ServerPlayer();
 
 public:
     // virtual functions
     // NOLINTBEGIN
-    virtual ~ServerPlayer() /*override*/ = default;
+    virtual ~ServerPlayer() /*override*/;
 
     virtual void
     initializeComponents(::ActorInitializationMethod method, ::VariantParameterList const& params) /*override*/;
@@ -169,12 +180,30 @@ public:
 
     virtual bool swing(::ActorSwingSource swingSource, ::HandSlot handSlot) /*override*/;
 
+#if !defined(LL_PLAT_A)
+    virtual void hurtArmorSlots(::ActorDamageSource const& source, int dmg, ::std::bitset<5> hurtSlots) /*override*/;
+#endif
+
+#if defined(LL_PLAT_A)
     virtual void
     hurtArmorSlots(::ActorDamageSource const& source, int dmg, ::std::bitset<5> const hurtSlots) /*override*/;
+#endif
 
+#if !defined(LL_PLAT_A)
+    virtual void sendArmorDamage(::std::bitset<5> damagedSlots) /*override*/;
+#endif
+
+#if defined(LL_PLAT_A)
     virtual void sendArmorDamage(::std::bitset<5> const damagedSlots) /*override*/;
+#endif
 
+#if !defined(LL_PLAT_A)
+    virtual void sendArmor(::std::bitset<5> armorSlots) /*override*/;
+#endif
+
+#if defined(LL_PLAT_A)
     virtual void sendArmor(::std::bitset<5> const armorSlots) /*override*/;
+#endif
 
     virtual void setDamagedArmor(::SharedTypes::Legacy::ArmorSlot slot, ::ItemStack const& item) /*override*/;
 
@@ -205,6 +234,17 @@ public:
         ::std::string const& platformId
     ) /*override*/;
 
+#if !defined(LL_PLAT_A)
+    virtual void displayWhisperMessage(
+        ::std::string const&           author,
+        ::std::string const&           message,
+        ::std::optional<::std::string> filteredMessage,
+        ::std::string const&           xuid,
+        ::std::string const&           platformId
+    ) /*override*/;
+#endif
+
+#if defined(LL_PLAT_A)
     virtual void displayWhisperMessage(
         ::std::string const&                 author,
         ::std::string const&                 message,
@@ -212,6 +252,7 @@ public:
         ::std::string const&                 xuid,
         ::std::string const&                 platformId
     ) /*override*/;
+#endif
 
     virtual void openTrading(::ActorUniqueID const& uniqueID, bool useNewScreen) /*override*/;
 
@@ -246,7 +287,13 @@ public:
 
     virtual void stopSleepInBed(bool forcefulWakeUp, bool updateLevelList) /*override*/;
 
-    virtual void setArmor(::SharedTypes::Legacy::ArmorSlot const armorSlot, ::ItemStack const& item) /*override*/;
+#if !defined(LL_PLAT_A)
+    virtual void setArmor(::SharedTypes::Legacy::ArmorSlot armorSlot, ::ItemStack const& item) /*override*/;
+#endif
+
+#if defined(LL_PLAT_A)
+    virtual void setArmor(::SharedTypes::Legacy::ArmorSlot const armorSlot, ::ItemStack const& item);
+#endif
 
     virtual void setOffhandSlot(::ItemStack const& item) /*override*/;
 
@@ -306,6 +353,7 @@ public:
 public:
     // member functions
     // NOLINTBEGIN
+#if !defined(LL_PLAT_A)
     MCNAPI ServerPlayer(
         ::Level&                                           level,
         ::PacketSender&                                    packetSender,
@@ -327,6 +375,31 @@ public:
         ::InputMode                                        inputMode,
         ::SyncedClientOptionsComponent                     clientOptions
     );
+#endif
+
+#if defined(LL_PLAT_A)
+    MCNAPI ServerPlayer(
+        ::Level&                                           level,
+        ::PacketSender&                                    packetSender,
+        ::ServerNetworkSystem&                             network,
+        ::ClientBlobCache::Server::ActiveTransfersManager& clientCacheMirror,
+        ::GameType                                         playerGameType,
+        bool                                               isHostingPlayer,
+        ::NetworkIdentifier const&                         owner,
+        ::SubClientId const                                subid,
+        ::std::function<void(::ServerPlayer&)>             onPlayerLoadedCallback,
+        ::mce::UUID                                        uuid,
+        ::std::string const&                               deviceId,
+        ::PlayerAuthenticationType                         authType,
+        ::PlayerAuthenticationInfo const&                  authInfo,
+        int                                                maxChunkRadius,
+        bool                                               enableItemStackNetManager,
+        ::EntityContext&                                   entityContext,
+        ::PlatformType                                     platformType,
+        ::InputMode                                        inputMode,
+        ::SyncedClientOptionsComponent                     clientOptions
+    );
+#endif
 
     MCNAPI void _logCDEvent(
         ::CrashDumpLogStringID option1,
@@ -337,56 +410,130 @@ public:
 
     MCNAPI void _logPartyState() const;
 
-    MCNAPI void _removeNearbyEntities();
+#if defined(LL_PLAT_A)
+    MCNAPI ::ContainerID _nextContainerCounter();
+#endif
 
-    MCAPI void _setContainerManagerModel(::std::shared_ptr<::ContainerManagerModel> menu);
+#if !defined(LL_PLAT_A)
+    MCNAPI void _removeNearbyEntities();
+#endif
+
+    LL_PLATVAL_CA(MCAPI, MCNAPI) void _setContainerManagerModel(::std::shared_ptr<::ContainerManagerModel> menu);
 
     MCNAPI void addActorToReplicationList(::gsl::not_null<::Actor*> actor, bool autonomous);
 
+#if !defined(LL_PLAT_A)
     MCNAPI void createEditorPlayer(::Bedrock::NonOwnerPointer<::Editor::IEditorManager> editorManager);
+#endif
 
     MCAPI void disconnect();
 
-    MCAPI void doDeleteContainerManager(bool forceDisconnect);
+    LL_PLATVAL_CA(MCAPI, MCNAPI) void doDeleteContainerManager(bool forceDisconnect);
 
-    MCAPI void doInitialSpawn();
+    LL_PLATVAL_CA(MCAPI, MCNAPI) void doInitialSpawn();
+
+#if defined(LL_PLAT_A)
+    MCNAPI ::Bedrock::DDUI::DataStoreSyncServer& getDataStoreSync();
+
+    MCNAPI bool getFilterProfanity() const;
+
+    MCNAPI ::std::array<::HudVisibility, 13> const& getHudVisibilityState() const;
+
+    MCNAPI ::ItemStackNetManagerServer& getItemStackNetManagerServer();
+#endif
 
     MCAPI ::std::string getLanguageCode() const;
 
+#if defined(LL_PLAT_A)
+    MCNAPI int getMaxClientViewDistance() const;
+
+    MCNAPI ::DeviceMemoryTier getMemoryTier() const;
+
+    MCNAPI ::PlatformType getPlatformType() const;
+
+    MCNAPI ::ServerLocatorBar& getServerLocatorBar();
+
+    MCNAPI ::std::optional<int> getTextFilteringDebugTimeoutMilliSeconds() const;
+#endif
+
+#if !defined(LL_PLAT_A)
     MCNAPI void handleActorPickRequestOnServer(::Actor& target, bool withData, bool isActorAgentAndEduMode);
+#endif
 
-    MCAPI void handleBlockPickRequestOnServer(::BlockPos const& position, bool withData);
+#if defined(LL_PLAT_A)
+    MCNAPI void handleActorPickRequestOnServer(::Actor& target, bool const withData, bool const isActorAgentAndEduMode);
+#endif
 
-    MCAPI void hideAllExcept(::std::optional<::std::vector<::HudElement>> const& hudElements);
+    LL_PLATVAL_CA(MCAPI, MCNAPI) void handleBlockPickRequestOnServer(::BlockPos const& position, bool withData);
 
-    MCAPI void initiateContainerClose();
+    LL_PLATVAL_CA(MCAPI, MCNAPI) void hideAllExcept(::std::optional<::std::vector<::HudElement>> const& hudElements);
 
-    MCAPI bool isInPickRangeOf(::BlockPos const& pos) const;
+    LL_PLATVAL_CA(MCAPI, MCNAPI) void initiateContainerClose();
 
-    MCAPI ::ContainerID openUnmanagedContainer(
+#if defined(LL_PLAT_A)
+    MCNAPI bool isCompatibleWithClientSideChunkGen() const;
+#endif
+
+    LL_PLATVAL_CA(MCAPI, MCNAPI) bool isInPickRangeOf(::BlockPos const& pos) const;
+
+#if defined(LL_PLAT_A)
+    MCNAPI bool isPendingDisconnect() const;
+
+    MCNAPI bool isShowingCredits() const;
+#endif
+
+    LL_PLATVAL_CA(MCAPI, MCNAPI)::ContainerID openUnmanagedContainer(
         ::SharedTypes::Legacy::ContainerType        containerType,
         ::std::variant<::BlockPos, ::ActorUniqueID> owner
     );
+
+#if defined(LL_PLAT_A)
+    MCNAPI void postLoad(bool newPlayerCreated);
+#endif
 
     MCNAPI void postReplicationTick(::Tick const& currentTick);
 
     MCNAPI void preReplicationTick(::Tick const& currentTick);
 
-    MCAPI bool selectItem(::ItemStack const& item);
+    LL_PLATVAL_CA(MCAPI, MCNAPI) bool selectItem(::ItemStack const& item);
 
-    MCAPI void sendPlayerContainerClosedEvent();
+#if defined(LL_PLAT_A)
+    MCNAPI void sendMobEffectPackets();
 
-    MCNAPI void sendPlayerContainerOpenedEvent(
+    MCNAPI void sendPlayerAuthInputReceivedEvent();
+#endif
+
+    LL_PLATVAL_CA(MCAPI, MCNAPI) void sendPlayerContainerClosedEvent();
+
+    LL_PLATVAL_CA(MCAPI, MCNAPI)
+    void sendPlayerContainerOpenedEvent(
         ::SharedTypes::Legacy::ContainerType        type,
         ::std::variant<::BlockPos, ::ActorUniqueID> owner
     );
 
-    MCAPI void setClientChunkRadius(uint requestedRadius, uchar clientMaxChunkRadius);
+    LL_PLATVAL_CA(MCAPI, MCNAPI) void setClientChunkRadius(uint requestedRadius, uchar clientMaxChunkRadius);
 
-    MCAPI void setHudVisibilityState(
+    LL_PLATVAL_CA(MCAPI, MCNAPI)
+    void setHudVisibilityState(
         ::HudVisibility                                     hudVisibility,
         ::std::optional<::std::vector<::HudElement>> const& hudElements
     );
+
+#if defined(LL_PLAT_A)
+    MCNAPI void setIsCompatibleWithClientSideChunkGen(bool isCompatible);
+
+    MCNAPI void setIsPendingDisconnect(bool isPendingDisconnect);
+
+    MCNAPI void setIsShowingCredits(bool value);
+
+    MCNAPI void setLanguageCode(::std::string const& languageCode);
+
+    MCNAPI void setLocalPlayerAsInitialized();
+
+    MCNAPI void triggerRespawnFromCompletingTheEnd();
+
+    MCNAPI void updateClientOptions(::SyncedClientOptionsUpdate const& changedOptions);
+#endif
 
     MCNAPI void updatePartyState(::std::optional<::PlayerPartyInfo> partyInfo);
     // NOLINTEND
@@ -394,7 +541,8 @@ public:
 public:
     // constructor thunks
     // NOLINTBEGIN
-    MCNAPI void* $ctor(
+#if !defined(LL_PLAT_A)
+    MCNAPI void* $constructor(
         ::Level&                                           level,
         ::PacketSender&                                    packetSender,
         ::ServerNetworkSystem&                             network,
@@ -415,6 +563,37 @@ public:
         ::InputMode                                        inputMode,
         ::SyncedClientOptionsComponent                     clientOptions
     );
+#endif
+
+#if defined(LL_PLAT_A)
+    MCNAPI void* $constructor(
+        ::Level&                                           level,
+        ::PacketSender&                                    packetSender,
+        ::ServerNetworkSystem&                             network,
+        ::ClientBlobCache::Server::ActiveTransfersManager& clientCacheMirror,
+        ::GameType                                         playerGameType,
+        bool                                               isHostingPlayer,
+        ::NetworkIdentifier const&                         owner,
+        ::SubClientId const                                subid,
+        ::std::function<void(::ServerPlayer&)>             onPlayerLoadedCallback,
+        ::mce::UUID                                        uuid,
+        ::std::string const&                               deviceId,
+        ::PlayerAuthenticationType                         authType,
+        ::PlayerAuthenticationInfo const&                  authInfo,
+        int                                                maxChunkRadius,
+        bool                                               enableItemStackNetManager,
+        ::EntityContext&                                   entityContext,
+        ::PlatformType                                     platformType,
+        ::InputMode                                        inputMode,
+        ::SyncedClientOptionsComponent                     clientOptions
+    );
+#endif
+    // NOLINTEND
+
+public:
+    // destructor thunk
+    // NOLINTBEGIN
+    MCNAPI void $destructor();
     // NOLINTEND
 
 public:
@@ -424,9 +603,10 @@ public:
 
     MCNAPI void $aiStep();
 
-    MCAPI void $normalTick();
+    LL_PLATVAL_CA(MCAPI, MCNAPI) void $normalTick();
 
-    MCAPI void $knockback(::Actor* source, float damage, float xd, float zd, ::KnockbackParameters const& parameters);
+    LL_PLATVAL_CA(MCAPI, MCNAPI)
+    void $knockback(::Actor* source, float damage, float xd, float zd, ::KnockbackParameters const& parameters);
 
     MCAPI void $die(::ActorDamageSource const& source);
 
@@ -436,25 +616,43 @@ public:
 
     MCNAPI void $frameUpdate(::FrameUpdateContextBase&);
 
-    MCAPI bool $isValidTarget(::Actor* attacker) const;
+    LL_PLATVAL_CA(MCAPI, MCNAPI) bool $isValidTarget(::Actor* attacker) const;
 
-    MCAPI bool $swing(::ActorSwingSource swingSource, ::HandSlot handSlot);
+    LL_PLATVAL_CA(MCAPI, MCNAPI) bool $swing(::ActorSwingSource swingSource, ::HandSlot handSlot);
 
+#if !defined(LL_PLAT_A)
+    MCNAPI void $hurtArmorSlots(::ActorDamageSource const& source, int dmg, ::std::bitset<5> hurtSlots);
+#endif
+
+#if defined(LL_PLAT_A)
     MCNAPI void $hurtArmorSlots(::ActorDamageSource const& source, int dmg, ::std::bitset<5> const hurtSlots);
+#endif
 
+#if !defined(LL_PLAT_A)
+    MCNAPI void $sendArmorDamage(::std::bitset<5> damagedSlots);
+#endif
+
+#if defined(LL_PLAT_A)
     MCNAPI void $sendArmorDamage(::std::bitset<5> const damagedSlots);
+#endif
 
+#if !defined(LL_PLAT_A)
+    MCNAPI void $sendArmor(::std::bitset<5> armorSlots);
+#endif
+
+#if defined(LL_PLAT_A)
     MCNAPI void $sendArmor(::std::bitset<5> const armorSlots);
+#endif
 
     MCNAPI void $setDamagedArmor(::SharedTypes::Legacy::ArmorSlot slot, ::ItemStack const& item);
 
     MCNAPI void $sendInventory(bool shouldSelectSlot);
 
-    MCAPI void $sendInventoryTransaction(::InventoryTransaction const& transaction) const;
+    LL_PLATVAL_CA(MCAPI, MCNAPI) void $sendInventoryTransaction(::InventoryTransaction const& transaction) const;
 
     MCNAPI void $sendComplexInventoryTransaction(::std::unique_ptr<::ComplexInventoryTransaction> transaction) const;
 
-    MCAPI void $sendNetworkPacket(::Packet& packet) const;
+    LL_PLATVAL_CA(MCAPI, MCNAPI) void $sendNetworkPacket(::Packet& packet) const;
 
     MCNAPI void $displayTextObjectMessage(
         ::TextObjectRoot const& textObject,
@@ -474,6 +672,17 @@ public:
         ::std::string const& platformId
     );
 
+#if !defined(LL_PLAT_A)
+    MCNAPI void $displayWhisperMessage(
+        ::std::string const&           author,
+        ::std::string const&           message,
+        ::std::optional<::std::string> filteredMessage,
+        ::std::string const&           xuid,
+        ::std::string const&           platformId
+    );
+#endif
+
+#if defined(LL_PLAT_A)
     MCNAPI void $displayWhisperMessage(
         ::std::string const&                 author,
         ::std::string const&                 message,
@@ -481,14 +690,15 @@ public:
         ::std::string const&                 xuid,
         ::std::string const&                 platformId
     );
+#endif
 
-    MCAPI void $openTrading(::ActorUniqueID const& uniqueID, bool useNewScreen);
+    LL_PLATVAL_CA(MCAPI, MCNAPI) void $openTrading(::ActorUniqueID const& uniqueID, bool useNewScreen);
 
     MCNAPI void $openPortfolio();
 
     MCNAPI void $openNpcInteractScreen(::std::shared_ptr<::INpcDialogueData> npc);
 
-    MCAPI void $openInventory();
+    LL_PLATVAL_CA(MCAPI, MCNAPI) void $openInventory();
 
     MCNAPI void $openBook(int, bool, int, ::BlockActor* lectern);
 
@@ -502,7 +712,8 @@ public:
 
     MCNAPI void $setContainerData(::IContainerManager& menu, int id, int value);
 
-    MCAPI void $slotChanged(
+    LL_PLATVAL_CA(MCAPI, MCNAPI)
+    void $slotChanged(
         ::IContainerManager& menu,
         ::Container&         container,
         int                  slot,
@@ -515,21 +726,27 @@ public:
 
     MCNAPI void $stopSleepInBed(bool forcefulWakeUp, bool updateLevelList);
 
-    MCNAPI void $setArmor(::SharedTypes::Legacy::ArmorSlot const armorSlot, ::ItemStack const& item);
+#if !defined(LL_PLAT_A)
+    MCNAPI void $setArmor(::SharedTypes::Legacy::ArmorSlot armorSlot, ::ItemStack const& item);
+#endif
 
-    MCAPI void $setOffhandSlot(::ItemStack const& item);
+#if defined(LL_PLAT_A)
+    MCNAPI void $setArmor(::SharedTypes::Legacy::ArmorSlot const armorSlot, ::ItemStack const& item);
+#endif
+
+    LL_PLATVAL_CA(MCAPI, MCNAPI) void $setOffhandSlot(::ItemStack const& item);
 
     MCNAPI void $clearVanishEnchantedItemsOnDeath();
 
-    MCAPI bool $canChangeDimensionsUsingPortal() const;
+    LL_PLATVAL_CA(MCAPI, MCNAPI) bool $canChangeDimensionsUsingPortal() const;
 
-    MCAPI void $changeDimension(::DimensionType toId);
+    LL_PLATVAL_CA(MCAPI, MCNAPI) void $changeDimension(::DimensionType toId);
 
     MCNAPI void $changeDimensionWithCredits(::DimensionType dimension);
 
-    MCAPI void $setPlayerGameType(::GameType gameType);
+    LL_PLATVAL_CA(MCAPI, MCNAPI) void $setPlayerGameType(::GameType gameType);
 
-    MCAPI void $prepareRegion(::ChunkSource& mainChunkSource);
+    LL_PLATVAL_CA(MCAPI, MCNAPI) void $prepareRegion(::ChunkSource& mainChunkSource);
 
     MCNAPI bool $isActorRelevant(::Actor const& actor);
 
@@ -547,7 +764,7 @@ public:
 
     MCNAPI bool $isLoading() const;
 
-    MCAPI bool $load(::CompoundTag const& tag, ::DataLoadHelper& dataLoadHelper);
+    LL_PLATVAL_CA(MCAPI, MCNAPI) bool $load(::CompoundTag const& tag, ::DataLoadHelper& dataLoadHelper);
 
     MCNAPI bool $isPlayerInitialized() const;
 
@@ -565,12 +782,18 @@ public:
 
     MCNAPI void $addChunksToQueue(::std::vector<::ChunkPos> const& chunkPostions, bool isBiomeUpdate);
 
-    MCAPI int $_getSpawnChunkLimit() const;
+    LL_PLATVAL_CA(MCAPI, MCNAPI) int $_getSpawnChunkLimit() const;
 
-    MCAPI void $_updateChunkPublisherView(::Vec3 const& position, float minDistance);
+    LL_PLATVAL_CA(MCAPI, MCNAPI) void $_updateChunkPublisherView(::Vec3 const& position, float minDistance);
 
     MCNAPI void $_serverInitItemStackIds();
+    // NOLINTEND
 
-
+public:
+    // vftables
+    // NOLINTBEGIN
+#if defined(LL_PLAT_A)
+    MCNAPI static void** $vftable();
+#endif
     // NOLINTEND
 };

@@ -9,6 +9,6 @@ struct WaterSplashEffectRequestComponent {
 public:
     // member variables
     // NOLINTBEGIN
-    ::ll::TypedStorage<4, 4, ::LiquidSplashRequest::SplashType> mSplashType;
+    ::LiquidSplashRequest::SplashType mSplashType;
     // NOLINTEND
 };

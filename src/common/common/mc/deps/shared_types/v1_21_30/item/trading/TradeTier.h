@@ -13,8 +13,20 @@ struct TradeTier {
 public:
     // member variables
     // NOLINTBEGIN
-    ::ll::TypedStorage<8, 24, ::std::vector<::SharedTypes::v1_21_30::TradeGroup>> mGroups;
-    ::ll::TypedStorage<4, 4, uint>                                                mTotalExpRequired;
+    ::std::vector<::SharedTypes::v1_21_30::TradeGroup> mGroups;
+    uint                                               mTotalExpRequired;
+    // NOLINTEND
+
+public:
+    // member functions
+    // NOLINTBEGIN
+    MCNAPI ~TradeTier();
+    // NOLINTEND
+
+public:
+    // destructor thunk
+    // NOLINTBEGIN
+    MCNAPI void $destructor();
     // NOLINTEND
 };
 

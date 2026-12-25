@@ -8,7 +8,7 @@ struct CameraActivationRequestComponent {
 public:
     // member variables
     // NOLINTBEGIN
-    ::ll::TypedStorage<4, 4, uint> mActivationPriority;
+    uint mActivationPriority;
     // NOLINTEND
 };
 

@@ -8,7 +8,7 @@ struct CameraVehicleRotationComponent {
 public:
     // member variables
     // NOLINTBEGIN
-    ::ll::TypedStorage<4, 4, float> mLastVehicleRotationRadians;
+    float mLastVehicleRotationRadians;
     // NOLINTEND
 };
 

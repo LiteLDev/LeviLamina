@@ -18,11 +18,10 @@ struct ScriptExplosionOptions {
 public:
     // member variables
     // NOLINTBEGIN
-    ::ll::TypedStorage<8, 24, ::std::optional<::Scripting::TypedObjectHandle<::ScriptModuleMinecraft::ScriptActor>>>
-                                                    mSource;
-    ::ll::TypedStorage<1, 2, ::std::optional<bool>> mBreaksBlocks;
-    ::ll::TypedStorage<1, 2, ::std::optional<bool>> mCausesFire;
-    ::ll::TypedStorage<1, 2, ::std::optional<bool>> mAllowUnderwater;
+    ::std::optional<::Scripting::TypedObjectHandle<::ScriptModuleMinecraft::ScriptActor>> mSource;
+    ::std::optional<bool>                                                                 mBreaksBlocks;
+    ::std::optional<bool>                                                                 mCausesFire;
+    ::std::optional<bool>                                                                 mAllowUnderwater;
     // NOLINTEND
 
 public:

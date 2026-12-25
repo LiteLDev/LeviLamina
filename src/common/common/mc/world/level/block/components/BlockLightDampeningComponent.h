@@ -9,6 +9,6 @@ struct BlockLightDampeningComponent {
 public:
     // member variables
     // NOLINTBEGIN
-    ::ll::TypedStorage<1, 1, ::Brightness> mLightLevel;
+    ::Brightness mLightLevel;
     // NOLINTEND
 };

@@ -42,31 +42,39 @@ public:
     public:
         // member variables
         // NOLINTBEGIN
-        ::ll::TypedStorage<8, 16, ::std::weak_ptr<::ChestBlockActor::ChestCloser>> mChestCloser;
+        ::std::weak_ptr<::ChestBlockActor::ChestCloser> mChestCloser;
+        // NOLINTEND
+
+    public:
+        // special member functions without symbols
+        // NOLINTBEGIN
+        explicit ContainerCloser(::std::weak_ptr<::ChestBlockActor::ChestCloser>);
+
+        ~ContainerCloser() = default;
+        // NOLINTEND
+
+    public:
+        // prevent constructor by default
+        // NOLINTBEGIN
+        ContainerCloser();
         // NOLINTEND
     };
 
 public:
     // member variables
     // NOLINTBEGIN
-    ::ll::TypedStorage<8, 8, ::Mob&>                                                  mMob;
-    ::ll::TypedStorage<8, 136, ::TransportItemsGoalSettings>                          mSettings;
-    ::ll::TypedStorage<4, 4, ::TransportItemsGoal::State>                             mState;
-    ::ll::TypedStorage<4, 4, uint>                                                    mCountedPositions;
-    ::ll::TypedStorage<8, 24, ::std::vector<::BlockPos>>                              mVisitedPositions;
-    ::ll::TypedStorage<8, 16, ::std::optional<::Tick>>                                mInteractEndTick;
-    ::ll::TypedStorage<8, 16, ::std::optional<::Tick>>                                mCooldownEndTick;
-    ::ll::TypedStorage<4, 16, ::std::optional<::BlockPos>>                            mTargetContainerPosition;
-    ::ll::TypedStorage<1, 2, ::std::optional<bool>>                                   mWasHoldingItemLastTick;
-    ::ll::TypedStorage<8, 24, ::std::optional<::TransportItemsGoal::ContainerCloser>> mContainerCloser;
-    ::ll::TypedStorage<1, 1, bool>                                                    mCheckLineOfSight;
+    ::Mob&                                                 mMob;
+    ::TransportItemsGoalSettings                           mSettings;
+    ::TransportItemsGoal::State                            mState;
+    uint                                                   mCountedPositions;
+    ::std::vector<::BlockPos>                              mVisitedPositions;
+    ::std::optional<::Tick>                                mInteractEndTick;
+    ::std::optional<::Tick>                                mCooldownEndTick;
+    ::std::optional<::BlockPos>                            mTargetContainerPosition;
+    ::std::optional<bool>                                  mWasHoldingItemLastTick;
+    ::std::optional<::TransportItemsGoal::ContainerCloser> mContainerCloser;
+    bool                                                   mCheckLineOfSight;
     // NOLINTEND
-
-public:
-    // prevent constructor by default
-    TransportItemsGoal& operator=(TransportItemsGoal const&);
-    TransportItemsGoal(TransportItemsGoal const&);
-    TransportItemsGoal();
 
 public:
     // virtual functions
@@ -82,6 +90,8 @@ public:
     virtual void tick() /*override*/;
 
     virtual void appendDebugInfo(::std::string& str) const /*override*/;
+
+    virtual ~TransportItemsGoal() /*override*/ = default;
     // NOLINTEND
 
 public:
@@ -91,17 +101,41 @@ public:
 
     MCNAPI bool _canSeeTarget(::BlockPos const& targetPosition) const;
 
+#if !defined(LL_PLAT_A)
     MCAPI void _executeEvent(::TransportItemsGoal::Event event) const;
 
     MCNAPI void _reset();
 
     MCNAPI void _startCooldown();
+#endif
+    // NOLINTEND
+
+public:
+    // special member functions without symbols
+    // NOLINTBEGIN
+    explicit TransportItemsGoal(::Mob&);
+    // NOLINTEND
+
+public:
+    // prevent constructor by default
+    // NOLINTBEGIN
+    TransportItemsGoal& operator=(TransportItemsGoal const&);
+    TransportItemsGoal();
+    TransportItemsGoal(TransportItemsGoal const&);
     // NOLINTEND
 
 public:
     // constructor thunks
     // NOLINTBEGIN
-    MCNAPI void* $ctor(::Mob& mob, ::std::string name, ::GoalId const& goalId);
+    MCNAPI void* $constructor(::Mob& mob, ::std::string name, ::GoalId const& goalId);
+    // NOLINTEND
+
+public:
+    // destructor thunk
+    // NOLINTBEGIN
+#if defined(LL_PLAT_A)
+    MCNAPI void $destructor();
+#endif
     // NOLINTEND
 
 public:
@@ -118,8 +152,6 @@ public:
     MCNAPI void $tick();
 
     MCNAPI void $appendDebugInfo(::std::string& str) const;
-
-
     // NOLINTEND
 
 public:

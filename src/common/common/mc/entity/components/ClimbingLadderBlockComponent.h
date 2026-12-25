@@ -11,6 +11,6 @@ struct ClimbingLadderBlockComponent {
 public:
     // member variables
     // NOLINTBEGIN
-    ::ll::TypedStorage<8, 8, ::Block const*> mBlock;
+    ::Block const* mBlock;
     // NOLINTEND
 };

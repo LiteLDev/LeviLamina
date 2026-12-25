@@ -8,6 +8,10 @@
 // auto generated forward declare list
 // clang-format off
 class Actor;
+#if defined(LL_PLAT_A)
+class CompoundTag;
+class DataLoadHelper;
+#endif
 // clang-format on
 
 class BreathableComponent {
@@ -25,42 +29,95 @@ public:
 public:
     // member variables
     // NOLINTBEGIN
-    ::ll::TypedStorage<4, 4, int>                                    mSuffocateTime;
-    ::ll::TypedStorage<4, 4, float>                                  mInhaleTime;
-    ::ll::TypedStorage<4, 4, int>                                    mAirRegenPerTick;
-    ::ll::TypedStorage<1, 1, bool>                                   mBreathesAir;
-    ::ll::TypedStorage<1, 1, bool>                                   mBreathesWater;
-    ::ll::TypedStorage<1, 1, bool>                                   mBreathesLava;
-    ::ll::TypedStorage<1, 1, bool>                                   mBreathesSolids;
-    ::ll::TypedStorage<1, 1, bool>                                   mGeneratesBubbles;
-    ::ll::TypedStorage<2, 2, short>                                  mAirSupply;
-    ::ll::TypedStorage<2, 2, short>                                  mAirSupplyMax;
-    ::ll::TypedStorage<8, 24, ::std::vector<::BlockDescriptor>>      mBreathableBlocks;
-    ::ll::TypedStorage<8, 24, ::std::vector<::BlockDescriptor>>      mNonBreathableBlocks;
-    ::ll::TypedStorage<4, 4, ::BreathableComponent::BreathableState> mBreathableState;
+    int                                    mSuffocateTime;
+    float                                  mInhaleTime;
+    int                                    mAirRegenPerTick;
+    bool                                   mBreathesAir;
+    bool                                   mBreathesWater;
+    bool                                   mBreathesLava;
+    bool                                   mBreathesSolids;
+    bool                                   mGeneratesBubbles;
+    short                                  mAirSupply;
+    short                                  mAirSupplyMax;
+    ::std::vector<::BlockDescriptor>       mBreathableBlocks;
+    ::std::vector<::BlockDescriptor>       mNonBreathableBlocks;
+    ::BreathableComponent::BreathableState mBreathableState;
     // NOLINTEND
-
-public:
-    // prevent constructor by default
-    BreathableComponent& operator=(BreathableComponent const&);
-    BreathableComponent(BreathableComponent const&);
-    BreathableComponent();
 
 public:
     // member functions
     // NOLINTBEGIN
-    MCNAPI bool canBreathe(::Actor const& owner) const;
-
-    MCNAPI ::BreathableComponent& operator=(::BreathableComponent&&);
-
-    MCNAPI void updateBreathableState(::Actor& owner);
+#if defined(LL_PLAT_A)
+    MCNAPI BreathableComponent();
+#endif
 
     MCNAPI ~BreathableComponent();
+
+#if defined(LL_PLAT_A)
+    MCNAPI void addAdditionalSaveData(::CompoundTag& tag) const;
+#endif
+
+    MCNAPI bool canBreathe(::Actor const& owner) const;
+
+#if defined(LL_PLAT_A)
+    MCNAPI bool canBreatheWater() const;
+
+    MCNAPI bool generatesBubbles() const;
+
+    MCNAPI int getAirRegenPerTick() const;
+
+    MCNAPI short getAirSupply() const;
+
+    MCNAPI ::BreathableComponent::BreathableState const& getBreathableState() const;
+
+    MCNAPI float getInhaleTime() const;
+
+    MCNAPI short getMaxAirSupply() const;
+
+    MCNAPI int getSuffocateTime() const;
+#endif
+
+#if !defined(LL_PLAT_A)
+    MCNAPI ::BreathableComponent& operator=(::BreathableComponent&&);
+#endif
+
+#if defined(LL_PLAT_A)
+    MCNAPI void readAdditionalSaveData(::Actor&, ::CompoundTag const& tag, ::DataLoadHelper&);
+
+    MCNAPI void setAirSupply(short supply);
+#endif
+
+    MCNAPI void updateBreathableState(::Actor& owner);
+    // NOLINTEND
+
+public:
+    // special member functions without symbols
+    // NOLINTBEGIN
+#if !defined(LL_PLAT_A)
+    BreathableComponent() = default;
+#endif
+    // NOLINTEND
+
+public:
+    // prevent constructor by default
+    // NOLINTBEGIN
+#if !defined(LL_PLAT_A)
+    BreathableComponent& operator=(BreathableComponent const&);
+    BreathableComponent(BreathableComponent const&);
+#endif
+    // NOLINTEND
+
+public:
+    // constructor thunks
+    // NOLINTBEGIN
+#if defined(LL_PLAT_A)
+    MCNAPI void* $constructor();
+#endif
     // NOLINTEND
 
 public:
     // destructor thunk
     // NOLINTBEGIN
-    MCNAPI void $dtor();
+    MCNAPI void $destructor();
     // NOLINTEND
 };

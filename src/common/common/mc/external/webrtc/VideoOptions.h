@@ -8,16 +8,11 @@ struct VideoOptions {
 public:
     // member variables
     // NOLINTBEGIN
-    ::ll::UntypedStorage<1, 2> mUnke80c5c;
-    ::ll::UntypedStorage<4, 8> mUnk77a831;
-    ::ll::UntypedStorage<1, 2> mUnk941d80;
-    ::ll::UntypedStorage<4, 4> mUnk27498b;
+    ::ll::UntypedStorage<1, 2> mUnk9c9c22;
+    ::ll::UntypedStorage<4, 8> mUnk4dc8da;
+    ::ll::UntypedStorage<1, 2> mUnke7f192;
+    ::ll::UntypedStorage<4, 4> mUnka97e1e;
     // NOLINTEND
-
-public:
-    // prevent constructor by default
-    VideoOptions& operator=(VideoOptions const&);
-    VideoOptions(VideoOptions const&);
 
 public:
     // member functions
@@ -28,15 +23,22 @@ public:
     // NOLINTEND
 
 public:
+    // prevent constructor by default
+    // NOLINTBEGIN
+    VideoOptions& operator=(VideoOptions const&);
+    VideoOptions(VideoOptions const&);
+    // NOLINTEND
+
+public:
     // constructor thunks
     // NOLINTBEGIN
-    MCNAPI void* $ctor();
+    MCNAPI void* $constructor();
     // NOLINTEND
 
 public:
     // destructor thunk
     // NOLINTBEGIN
-    MCNAPI void $dtor();
+    MCNAPI void $destructor();
     // NOLINTEND
 };
 

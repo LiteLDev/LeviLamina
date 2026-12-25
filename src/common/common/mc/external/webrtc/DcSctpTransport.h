@@ -7,10 +7,10 @@
 #include "mc/external/dcsctp/ErrorKind.h"
 #include "mc/external/dcsctp/SendPacketStatus.h"
 #include "mc/external/sigslot/has_slots.h"
-#include "mc/external/sigslot/single_threaded.h"
-#include "mc/external/webrtc/ArrayView.h"
+#if defined(LL_PLAT_A)
+#include "mc/external/webrtc/DtlsTransportState.h"
+#endif
 #include "mc/external/webrtc/SctpTransportInternal.h"
-#include "mc/external/webrtc/StrongAlias.h"
 #include "mc/external/webrtc/TaskQueueBase.h"
 
 // auto generated forward declare list
@@ -20,6 +20,7 @@ namespace dcsctp { class DcSctpSocketFactory; }
 namespace dcsctp { class StreamIDTag; }
 namespace dcsctp { class TimeMs; }
 namespace dcsctp { class Timeout; }
+namespace sigslot { class single_threaded; }
 namespace webrtc { class CopyOnWriteBuffer; }
 namespace webrtc { class DataChannelSink; }
 namespace webrtc { class DtlsTransportInternal; }
@@ -27,9 +28,14 @@ namespace webrtc { class Environment; }
 namespace webrtc { class PacketTransportInternal; }
 namespace webrtc { class PriorityValue; }
 namespace webrtc { class RTCError; }
+#if defined(LL_PLAT_A)
+namespace webrtc { class ReceivedIpPacket; }
+#endif
 namespace webrtc { class Thread; }
 namespace webrtc { struct SctpOptions; }
 namespace webrtc { struct SendDataParams; }
+namespace webrtc { template <typename T0, ::std::ptrdiff_t T1> class ArrayView; }
+namespace webrtc { template <typename T0, typename T1> class StrongAlias; }
 // clang-format on
 
 namespace webrtc {
@@ -51,39 +57,36 @@ public:
         ::ll::UntypedStorage<1, 1> mUnk26154d;
         ::ll::UntypedStorage<1, 1> mUnk5f7218;
         ::ll::UntypedStorage<1, 1> mUnkf702b7;
-        ::ll::UntypedStorage<2, 2> mUnk30c537;
+        ::ll::UntypedStorage<2, 2> mUnk9d85a7;
         // NOLINTEND
 
     public:
         // prevent constructor by default
+        // NOLINTBEGIN
+#if !defined(LL_PLAT_A)
         StreamState& operator=(StreamState const&);
-        StreamState(StreamState const&);
         StreamState();
+#endif
+        // NOLINTEND
     };
 
 public:
     // member variables
     // NOLINTBEGIN
-    ::ll::UntypedStorage<8, 8>   mUnk980806;
-    ::ll::UntypedStorage<8, 8>   mUnk3c1abc;
-    ::ll::UntypedStorage<8, 40>  mUnkfd1df4;
-    ::ll::UntypedStorage<8, 8>   mUnk762537;
-    ::ll::UntypedStorage<8, 8>   mUnk79c566;
-    ::ll::UntypedStorage<8, 144> mUnkd82ce7;
-    ::ll::UntypedStorage<8, 8>   mUnk9919e4;
-    ::ll::UntypedStorage<8, 32>  mUnk3df8c5;
-    ::ll::UntypedStorage<8, 24>  mUnkfc8cc6;
-    ::ll::UntypedStorage<8, 32>  mUnk593933;
-    ::ll::UntypedStorage<1, 1>   mUnk5ac068;
-    ::ll::UntypedStorage<8, 64>  mUnk7d9b32;
-    ::ll::UntypedStorage<8, 8>   mUnk45130c;
+    ::ll::UntypedStorage<8, 8>                                          mUnkbf9c8a;
+    ::ll::UntypedStorage<8, 8>                                          mUnk513705;
+    ::ll::UntypedStorage<8, 40>                                         mUnkf9c3e8;
+    ::ll::UntypedStorage<8, 8>                                          mUnk3f8248;
+    ::ll::UntypedStorage<8, 8>                                          mUnk9b5cbb;
+    ::ll::UntypedStorage<LL_PLATVAL_CA(8, 16), LL_PLATVAL_CA(144, 112)> mUnkd59ccf;
+    ::ll::UntypedStorage<8, 8>                                          mUnk5c7e89;
+    ::ll::UntypedStorage<8, LL_PLATVAL_CA(32, 24)>                      mUnkc2d6ff;
+    ::ll::UntypedStorage<8, 24>                                         mUnkd2cefc;
+    ::ll::UntypedStorage<8, LL_PLATVAL_CA(32, 24)>                      mUnk8a717f;
+    ::ll::UntypedStorage<1, 1>                                          mUnk5ac068;
+    ::ll::UntypedStorage<LL_PLATVAL_CA(8, 16), LL_PLATVAL_CA(64, 48)>   mUnk892649;
+    ::ll::UntypedStorage<8, 8>                                          mUnkbf286e;
     // NOLINTEND
-
-public:
-    // prevent constructor by default
-    DcSctpTransport& operator=(DcSctpTransport const&);
-    DcSctpTransport(DcSctpTransport const&);
-    DcSctpTransport();
 
 public:
     // virtual functions
@@ -163,8 +166,6 @@ public:
 public:
     // member functions
     // NOLINTBEGIN
-    MCNAPI void ConnectTransportSignals();
-
     MCNAPI DcSctpTransport(
         ::webrtc::Environment const&     env,
         ::webrtc::Thread*                network_thread,
@@ -178,21 +179,41 @@ public:
         ::std::unique_ptr<::dcsctp::DcSctpSocketFactory> socket_factory
     );
 
+    MCNAPI void ConnectTransportSignals();
+
+#if defined(LL_PLAT_A)
+    MCNAPI void DisconnectTransportSignals();
+#endif
+
     MCNAPI void MaybeConnectSocket();
+
+#if defined(LL_PLAT_A)
+    MCNAPI void OnDtlsTransportState(::webrtc::DtlsTransportInternal* transport, ::webrtc::DtlsTransportState state);
+
+    MCNAPI void OnTransportReadPacket(::webrtc::PacketTransportInternal*, ::webrtc::ReceivedIpPacket const& packet);
+#endif
 
     MCNAPI void OnTransportWritableState(::webrtc::PacketTransportInternal* transport);
     // NOLINTEND
 
 public:
+    // prevent constructor by default
+    // NOLINTBEGIN
+    DcSctpTransport& operator=(DcSctpTransport const&);
+    DcSctpTransport();
+    DcSctpTransport(DcSctpTransport const&);
+    // NOLINTEND
+
+public:
     // constructor thunks
     // NOLINTBEGIN
-    MCNAPI void* $ctor(
+    MCNAPI void* $constructor(
         ::webrtc::Environment const&     env,
         ::webrtc::Thread*                network_thread,
         ::webrtc::DtlsTransportInternal* transport
     );
 
-    MCNAPI void* $ctor(
+    MCNAPI void* $constructor(
         ::webrtc::Environment const&                     env,
         ::webrtc::Thread*                                network_thread,
         ::webrtc::DtlsTransportInternal*                 transport,
@@ -203,7 +224,7 @@ public:
 public:
     // destructor thunk
     // NOLINTBEGIN
-    MCNAPI void $dtor();
+    MCNAPI void $destructor();
     // NOLINTEND
 
 public:
@@ -276,18 +297,22 @@ public:
     MCNAPI void $OnIncomingStreamsReset(
         ::webrtc::ArrayView<::webrtc::StrongAlias<::dcsctp::StreamIDTag, ushort> const> incoming_streams
     );
-
-
     // NOLINTEND
 
 public:
     // vftables
     // NOLINTBEGIN
-    MCNAPI static void** $vftableForHasSlots();
-
     MCNAPI static void** $vftableForDcSctpSocketCallbacks();
 
+    MCNAPI static void** $vftableForhas_slots();
+
+#if !defined(LL_PLAT_A)
     MCNAPI static void** $vftableForSctpTransportInternal();
+#endif
+
+#if defined(LL_PLAT_A)
+    MCNAPI static void** $vftable();
+#endif
     // NOLINTEND
 };
 

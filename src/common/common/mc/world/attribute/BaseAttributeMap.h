@@ -27,18 +27,16 @@ public:
 public:
     // member variables
     // NOLINTBEGIN
-    ::ll::TypedStorage<
-        8,
-        48,
-        ::brstd::flat_map<
-            uint,
-            ::AttributeInstance,
-            ::std::less<uint>,
-            ::std::vector<uint>,
-            ::std::vector<::AttributeInstance>>>
-                                                                                     mInstanceMap;
-    ::ll::TypedStorage<8, 24, ::std::vector<::AttributeInstanceHandle>>              mDirtyAttributes;
-    ::ll::TypedStorage<8, 8, void (BaseAttributeMap::*)(::AttributeInstance const&)> mOnAttributeModified;
+    ::brstd::
+        flat_map<uint, ::AttributeInstance, ::std::less<uint>, ::std::vector<uint>, ::std::vector<::AttributeInstance>>
+                                             mInstanceMap;
+    ::std::vector<::AttributeInstanceHandle> mDirtyAttributes;
+#if !defined(LL_PLAT_A)
+    ::ll::UntypedStorage<8, 8> mOnAttributeModified;
+#endif
+#if defined(LL_PLAT_A)
+    void (BaseAttributeMap::*mOnAttributeModified)(::AttributeInstance const&);
+#endif
     // NOLINTEND
 
 public:
@@ -48,38 +46,70 @@ public:
     LLNDAPI bool setDefaultValue(Attribute const& attribute, float value);
 
 public:
-    // prevent constructor by default
-    BaseAttributeMap& operator=(BaseAttributeMap const&);
-    BaseAttributeMap();
-
-public:
     // member functions
     // NOLINTBEGIN
     MCNAPI BaseAttributeMap(::BaseAttributeMap const&);
 
-    MCAPI void _onAttributeModified(::AttributeInstance const& attributeInstance);
+    MCNAPI ~BaseAttributeMap();
 
-#ifdef LL_PLAT_C
+#if defined(LL_PLAT_A)
+    MCNAPI ::AttributeInstanceRef UnsafePromoteRawRefToAccessRef(::AttributeInstance& rawRef) const;
+#endif
+
+    LL_PLATVAL_CA(MCAPI, MCNAPI) void _onAttributeModified(::AttributeInstance const& attributeInstance);
+
+#if !defined(LL_PLAT_S)
     MCNAPI void _onAttributeModifiedDisabled(::AttributeInstance const&);
+#endif
+
+#if defined(LL_PLAT_A)
+    MCNAPI void clearDirtyAttributes();
+
+    MCNAPI ::AttributeModificationContext createModificationContext();
+
+    MCNAPI void disableAttributeDirtying();
+
+    MCNAPI ::std::vector<::AttributeInstanceHandle> const& getDirtyAttributes() const;
 #endif
 
     MCNAPI ::AttributeInstanceConstRef getInstance(::Attribute const& attribute) const;
 
     MCNAPI ::AttributeInstanceConstRef getInstance(uint idValue) const;
 
-    MCAPI ::AttributeInstanceRef getMutableInstance(::Attribute const& attribute);
+    LL_PLATVAL_CA(MCAPI, MCNAPI)::AttributeInstanceRef getMutableInstance(::Attribute const& attribute);
 
-    MCAPI ::AttributeInstanceRef getMutableInstance(::HashedString const& name);
+    LL_PLATVAL_CA(MCAPI, MCNAPI)::AttributeInstanceRef getMutableInstance(::HashedString const& name);
 
-    MCAPI ::MutableAttributeWithContext getMutableInstanceWithContext(::Attribute const& attribute);
+    LL_PLATVAL_AS(MCNAPI, MCAPI)::MutableAttributeWithContext getMutableInstanceWithContext(
+        ::Attribute const& attribute
+    );
+
+#if defined(LL_PLAT_A)
+    MCNAPI ::std::vector<::AttributeInstanceHandle> getSyncableAttributes() const;
+
+    MCNAPI void onAttributeModified(::AttributeInstance const& attributeInstance);
+
+    MCNAPI void onAttributeModified(::AttributeInstanceConstRef attributeInstance);
+#endif
 
     MCNAPI ::AttributeInstanceRef registerAttribute(::Attribute const& baseAttribute);
+
+#if defined(LL_PLAT_A)
+    MCNAPI void updateOrCreateAttribute(::AttributeData const& attributeData);
+#endif
+    // NOLINTEND
+
+public:
+    // prevent constructor by default
+    // NOLINTBEGIN
+    BaseAttributeMap& operator=(BaseAttributeMap const&);
     // NOLINTEND
 
 public:
     // static functions
     // NOLINTBEGIN
-    MCAPI static void updateAttribute(
+    LL_PLATVAL_CA(MCAPI, MCNAPI)
+    static void updateAttribute(
         ::AttributeData const&          attributeData,
         ::AttributeInstanceRef          attributeRef,
         ::AttributeModificationContext& context
@@ -89,6 +119,7 @@ public:
 public:
     // static variables
     // NOLINTBEGIN
+#if !defined(LL_PLAT_A)
     MCNAPI static ::std::string const& DIFF_ATTRIBUTES_SIZE();
 
     MCNAPI static ::std::string const& DIFF_DIRTY_ATTRIBUTES();
@@ -96,6 +127,7 @@ public:
     MCNAPI static ::std::string const& DIFF_DIRTY_ATTRIBUTES_SIZE();
 
     MCNAPI static ::std::string const& DIFF_NO_ATTRIBUTES();
+#endif
 
     MCNAPI static ::AttributeInstance& mInvalidInstance();
     // NOLINTEND
@@ -103,6 +135,12 @@ public:
 public:
     // constructor thunks
     // NOLINTBEGIN
-    MCNAPI void* $ctor(::BaseAttributeMap const&);
+    MCNAPI void* $constructor(::BaseAttributeMap const&);
+    // NOLINTEND
+
+public:
+    // destructor thunk
+    // NOLINTBEGIN
+    MCNAPI void $destructor();
     // NOLINTEND
 };

@@ -9,6 +9,30 @@ struct LocatorBarPacketPayload {
 public:
     // member variables
     // NOLINTBEGIN
-    ::ll::TypedStorage<8, 24, ::std::vector<::LocatorBarWaypointPayload>> mWaypoints;
+    ::std::vector<::LocatorBarWaypointPayload> mWaypoints;
+    // NOLINTEND
+
+public:
+    // member functions
+    // NOLINTBEGIN
+#if defined(LL_PLAT_A)
+    MCNAPI ~LocatorBarPacketPayload();
+#endif
+    // NOLINTEND
+
+public:
+    // special member functions without symbols
+    // NOLINTBEGIN
+    LocatorBarPacketPayload() = default;
+
+    explicit LocatorBarPacketPayload(::std::vector<::LocatorBarWaypointPayload>);
+    // NOLINTEND
+
+public:
+    // destructor thunk
+    // NOLINTBEGIN
+#if defined(LL_PLAT_A)
+    MCNAPI void $destructor();
+#endif
     // NOLINTEND
 };

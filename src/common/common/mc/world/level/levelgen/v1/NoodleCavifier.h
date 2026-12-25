@@ -19,21 +19,28 @@ public:
 public:
     // member variables
     // NOLINTBEGIN
-    ::ll::TypedStorage<8, 8, ::NoodleCavifierNoises const&>                     mNoises;
-    ::ll::TypedStorage<2, 2, short const>                                       mNoodlesMinHeight;
-    ::ll::TypedStorage<8, 88, ::NoiseCellInterpolator>                          mToggleInterpolator;
-    ::ll::TypedStorage<8, 88, ::NoiseCellInterpolator>                          mThicknessInterpolator;
-    ::ll::TypedStorage<8, 88, ::NoiseCellInterpolator>                          mRidgeAInterpolator;
-    ::ll::TypedStorage<8, 88, ::NoiseCellInterpolator>                          mRidgeBInterpolator;
-    ::ll::TypedStorage<4, 4100, ::Util::MultidimensionalArray<float, 5, 5, 41>> mToggleNoiseBuffer;
-    ::ll::TypedStorage<4, 4100, ::Util::MultidimensionalArray<float, 5, 5, 41>> mThicknessNoiseBuffer;
-    ::ll::TypedStorage<4, 4100, ::Util::MultidimensionalArray<float, 5, 5, 41>> mRidgeANoiseBuffer;
-    ::ll::TypedStorage<4, 4100, ::Util::MultidimensionalArray<float, 5, 5, 41>> mRidgeBNoiseBuffer;
+    ::NoodleCavifierNoises const&                  mNoises;
+    short const                                    mNoodlesMinHeight;
+    ::NoiseCellInterpolator                        mToggleInterpolator;
+    ::NoiseCellInterpolator                        mThicknessInterpolator;
+    ::NoiseCellInterpolator                        mRidgeAInterpolator;
+    ::NoiseCellInterpolator                        mRidgeBInterpolator;
+    ::Util::MultidimensionalArray<float, 5, 5, 41> mToggleNoiseBuffer;
+    ::Util::MultidimensionalArray<float, 5, 5, 41> mThicknessNoiseBuffer;
+    ::Util::MultidimensionalArray<float, 5, 5, 41> mRidgeANoiseBuffer;
+    ::Util::MultidimensionalArray<float, 5, 5, 41> mRidgeBNoiseBuffer;
+    // NOLINTEND
+
+public:
+    // special member functions without symbols
+    // NOLINTBEGIN
+    NoodleCavifier(::NoodleCavifierNoises const&, short);
     // NOLINTEND
 
 public:
     // prevent constructor by default
+    // NOLINTBEGIN
     NoodleCavifier& operator=(NoodleCavifier const&);
-    NoodleCavifier(NoodleCavifier const&);
     NoodleCavifier();
+    // NOLINTEND
 };

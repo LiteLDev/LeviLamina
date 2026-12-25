@@ -24,19 +24,16 @@ public:
     public:
         // member variables
         // NOLINTBEGIN
-        ::ll::TypedStorage<2, 2, ushort>                                 mCatchChanceModifier;
-        ::ll::TypedStorage<2, 2, ushort>                                 mDestroyChanceModifier;
-        ::ll::TypedStorage<1, 1, ::SharedTypes::v1_26_20::LavaFlammable> mLavaFlammable;
+        ushort                                 mCatchChanceModifier;
+        ushort                                 mDestroyChanceModifier;
+        ::SharedTypes::v1_26_20::LavaFlammable mLavaFlammable;
         // NOLINTEND
     };
 
 public:
     // member variables
     // NOLINTBEGIN
-    ::ll::TypedStorage<
-        2,
-        8,
-        ::std::variant<bool, ::SharedTypes::v1_26_20::BlockDefinition::FlammableComponent::DetailedFlammable>>
+    ::std::variant<bool, ::SharedTypes::v1_26_20::BlockDefinition::FlammableComponent::DetailedFlammable>
         mFlammableValue;
     // NOLINTEND
 
@@ -49,13 +46,15 @@ public:
 public:
     // static variables
     // NOLINTBEGIN
+#if !defined(LL_PLAT_A)
     MCNAPI static ::std::string_view const& CATCH_CHANCE_ID();
 
     MCNAPI static ::std::string_view const& DESTROY_CHANCE_ID();
 
     MCNAPI static ::std::string_view const& LAVA_FLAMMABLE_ID();
+#endif
 
-    MCNAPI static ::std::string_view const& NameId();
+    LL_PLATVAL_CA(MCAPI, MCNAPI) static ::std::string_view const& NameId();
     // NOLINTEND
 };
 

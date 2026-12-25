@@ -7,10 +7,15 @@
 #include "mc/client/gui/oreui/binding/FacetTaskState.h"
 #include "mc/client/gui/oreui/binding/FacetTaskTracker.h"
 #include "mc/client/gui/oreui/binding/facets/vanilla/UploadToRealmsError.h"
-#include "mc/client/network/realms/RealmId.h"
-#include "mc/client/network/realms/World.h"
+#include "mc/client/gui/oreui/interface/IFacet.h"
 #include "mc/client/world/WorldID.h"
 #include "mc/deps/core/threading/TaskGroup.h"
+#include "mc/deps/core/utility/EnableNonOwnerReferences.h"
+#include "mc/deps/core/utility/Observer.h"
+#include "mc/util/NewType.h"
+#include "mc/world/level/LevelListCacheObserver.h"
+#include "mc/world/level/storage/DataWrapperUpdater.h"
+#include "mc/world/level/storage/LevelData.h"
 #include "mc/world/level/storage/LevelDataWrapper.h"
 
 // auto generated forward declare list
@@ -48,32 +53,28 @@ public:
 public:
     // member variables
     // NOLINTBEGIN
-    ::ll::TypedStorage<8, 8, ::World::WorldEditor&>                          mWorldEditor;
-    ::ll::TypedStorage<8, 16, ::std::shared_ptr<::MainMenuScreenModel>>      mMainMenuScreenModel;
-    ::ll::TypedStorage<8, 16, ::std::shared_ptr<::PlayScreenModel>>          mPlayScreenModel;
-    ::ll::TypedStorage<8, 8, ::OreUI::Router&>                               mUiRouter;
-    ::ll::TypedStorage<8, 336, ::TaskGroup>                                  mTaskGroup;
-    ::ll::TypedStorage<1, 1, ::OreUI::RealmWorldUploaderFacet::FacetStatus>  mStatus;
-    ::ll::TypedStorage<1, 1, ::OreUI::RealmWorldUploaderFacet::UploadAction> mUploadAction;
-    ::ll::TypedStorage<8, 32, ::World::WorldID>                              mCurrentWorldId;
-    ::ll::TypedStorage<8, 8, ::World::WorldData*>                            mCurrentWorldData;
-    ::ll::TypedStorage<8, 720, ::Realms::World>                              mRealmWorld;
-    ::ll::TypedStorage<8, 1712, ::LevelDataWrapper>                          mLevelDataWrapper;
-    ::ll::TypedStorage<8, 8, ::Realms::RealmId>                              mPreviewRealmId;
-    ::ll::TypedStorage<4, 8, ::std::optional<::OreUI::UploadToRealmsError>>  mUploadRealmWorldError;
-    ::ll::TypedStorage<4, 12, ::OreUI::FacetTaskTracker<::std::monostate>>   mUploadRealmWorldTask;
+    ::World::WorldEditor&                            mWorldEditor;
+    ::std::shared_ptr<::MainMenuScreenModel>         mMainMenuScreenModel;
+    ::std::shared_ptr<::PlayScreenModel>             mPlayScreenModel;
+    ::OreUI::Router&                                 mUiRouter;
+    ::TaskGroup                                      mTaskGroup;
+    ::OreUI::RealmWorldUploaderFacet::FacetStatus    mStatus;
+    ::OreUI::RealmWorldUploaderFacet::UploadAction   mUploadAction;
+    ::World::WorldID                                 mCurrentWorldId;
+    ::World::WorldData*                              mCurrentWorldData;
+    ::ll::UntypedStorage<8, LL_PLATVAL_SC(608, 720)> mRealmWorld;
+    ::LevelDataWrapper                               mLevelDataWrapper;
+    ::ll::UntypedStorage<8, 8>                       mPreviewRealmId;
+    ::std::optional<::OreUI::UploadToRealmsError>    mUploadRealmWorldError;
+    ::OreUI::FacetTaskTracker<::std::monostate>      mUploadRealmWorldTask;
     // NOLINTEND
-
-public:
-    // prevent constructor by default
-    RealmWorldUploaderFacet& operator=(RealmWorldUploaderFacet const&);
-    RealmWorldUploaderFacet(RealmWorldUploaderFacet const&);
-    RealmWorldUploaderFacet();
 
 public:
     // virtual functions
     // NOLINTBEGIN
     virtual bool update() /*override*/;
+
+    virtual ~RealmWorldUploaderFacet() /*override*/ = default;
     // NOLINTEND
 
 public:
@@ -85,6 +86,10 @@ public:
         ::std::shared_ptr<::PlayScreenModel>     playScreenModel,
         ::OreUI::Router&                         uiRouter
     );
+
+#if defined(LL_PLAT_A)
+    MCNAPI void _selectRealmSlot();
+#endif
 
     MCNAPI bool choosePreviewRealm() const;
 
@@ -102,15 +107,23 @@ public:
     // NOLINTEND
 
 public:
+    // prevent constructor by default
+    // NOLINTBEGIN
+    RealmWorldUploaderFacet& operator=(RealmWorldUploaderFacet const&);
+    RealmWorldUploaderFacet();
+    RealmWorldUploaderFacet(RealmWorldUploaderFacet const&);
+    // NOLINTEND
+
+public:
     // static variables
     // NOLINTBEGIN
-    MCNAPI static ::std::add_lvalue_reference_t<char const[]> NAME();
+    MCNAPI static ::std::add_lvalue_reference_t<char const[32]> NAME();
     // NOLINTEND
 
 public:
     // constructor thunks
     // NOLINTBEGIN
-    MCNAPI void* $ctor(
+    MCNAPI void* $constructor(
         ::World::WorldEditor&                    worldEditor,
         ::std::shared_ptr<::MainMenuScreenModel> mainMenuScreenModel,
         ::std::shared_ptr<::PlayScreenModel>     playScreenModel,
@@ -119,9 +132,25 @@ public:
     // NOLINTEND
 
 public:
+    // destructor thunk
+    // NOLINTBEGIN
+#if defined(LL_PLAT_A)
+    MCNAPI void $destructor();
+#endif
+    // NOLINTEND
+
+public:
     // virtual function thunks
     // NOLINTBEGIN
     MCNAPI bool $update();
+    // NOLINTEND
+
+public:
+    // vftables
+    // NOLINTBEGIN
+#if defined(LL_PLAT_A)
+    MCNAPI static void** $vftable();
+#endif
     // NOLINTEND
 };
 

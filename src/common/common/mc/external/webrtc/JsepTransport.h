@@ -7,7 +7,6 @@
 #include "mc/external/webrtc/ContentSource.h"
 #include "mc/external/webrtc/SSLRole.h"
 #include "mc/external/webrtc/SdpType.h"
-#include "mc/external/webrtc/scoped_refptr.h"
 
 // auto generated forward declare list
 // clang-format off
@@ -27,6 +26,7 @@ namespace webrtc { struct IceParameters; }
 namespace webrtc { struct JsepTransportDescription; }
 namespace webrtc { struct SSLFingerprint; }
 namespace webrtc { struct TransportStats; }
+namespace webrtc { template <typename T0> class scoped_refptr; }
 // clang-format on
 
 namespace webrtc {
@@ -35,49 +35,31 @@ class JsepTransport {
 public:
     // member variables
     // NOLINTBEGIN
-    ::ll::UntypedStorage<8, 8>  mUnkea18a9;
-    ::ll::UntypedStorage<8, 32> mUnk871e26;
-    ::ll::UntypedStorage<1, 1>  mUnk23c65b;
-    ::ll::UntypedStorage<8, 8>  mUnke7f63d;
-    ::ll::UntypedStorage<8, 8>  mUnka8bc35;
-    ::ll::UntypedStorage<8, 8>  mUnk869b49;
-    ::ll::UntypedStorage<8, 8>  mUnka8e81e;
-    ::ll::UntypedStorage<8, 8>  mUnka22350;
-    ::ll::UntypedStorage<8, 8>  mUnkef0689;
-    ::ll::UntypedStorage<8, 8>  mUnk2888b3;
-    ::ll::UntypedStorage<8, 8>  mUnkd53f8f;
-    ::ll::UntypedStorage<8, 8>  mUnk9158a6;
-    ::ll::UntypedStorage<8, 8>  mUnk3e9c45;
-    ::ll::UntypedStorage<8, 8>  mUnk73b233;
-    ::ll::UntypedStorage<4, 8>  mUnk72d534;
-    ::ll::UntypedStorage<8, 32> mUnk88fc02;
-    ::ll::UntypedStorage<8, 32> mUnka6e853;
-    ::ll::UntypedStorage<8, 64> mUnkf9e8ca;
-    ::ll::UntypedStorage<8, 64> mUnk3619eb;
-    ::ll::UntypedStorage<8, 64> mUnke21807;
+    ::ll::UntypedStorage<8, 8>                                        mUnkdec106;
+    ::ll::UntypedStorage<8, LL_PLATVAL_CA(32, 24)>                    mUnkecfdc2;
+    ::ll::UntypedStorage<1, 1>                                        mUnk23c65b;
+    ::ll::UntypedStorage<8, 8>                                        mUnkbfc4ca;
+    ::ll::UntypedStorage<8, 8>                                        mUnk5952a0;
+    ::ll::UntypedStorage<8, 8>                                        mUnka2d032;
+    ::ll::UntypedStorage<8, 8>                                        mUnk841b2a;
+    ::ll::UntypedStorage<8, 8>                                        mUnkdd0d07;
+    ::ll::UntypedStorage<8, 8>                                        mUnk19bfcd;
+    ::ll::UntypedStorage<8, 8>                                        mUnka4038c;
+    ::ll::UntypedStorage<8, 8>                                        mUnk97ae5d;
+    ::ll::UntypedStorage<8, 8>                                        mUnkfe7e5a;
+    ::ll::UntypedStorage<8, 8>                                        mUnk2f0592;
+    ::ll::UntypedStorage<8, 8>                                        mUnk471702;
+    ::ll::UntypedStorage<4, 8>                                        mUnk81d4df;
+    ::ll::UntypedStorage<8, 32>                                       mUnk775ee1;
+    ::ll::UntypedStorage<8, 32>                                       mUnkb1cbd6;
+    ::ll::UntypedStorage<LL_PLATVAL_CA(8, 16), LL_PLATVAL_CA(64, 48)> mUnk631bee;
+    ::ll::UntypedStorage<8, LL_PLATVAL_CA(64, 88)>                    mUnk11a91f;
+    ::ll::UntypedStorage<8, LL_PLATVAL_CA(64, 88)>                    mUnk376eec;
     // NOLINTEND
-
-public:
-    // prevent constructor by default
-    JsepTransport& operator=(JsepTransport const&);
-    JsepTransport(JsepTransport const&);
-    JsepTransport();
 
 public:
     // member functions
     // NOLINTBEGIN
-    MCNAPI ::webrtc::RTCError AddRemoteCandidates(::std::vector<::webrtc::Candidate> const& candidates);
-
-    MCNAPI ::std::optional<::webrtc::SSLRole> GetDtlsRole() const;
-
-    MCNAPI bool GetStats(::webrtc::TransportStats* stats) const;
-
-    MCNAPI bool GetTransportStats(
-        ::webrtc::DtlsTransportInternal* dtls_transport,
-        int                              component,
-        ::webrtc::TransportStats*        stats
-    ) const;
-
     MCNAPI JsepTransport(
         ::std::string const&                                     mid,
         ::webrtc::scoped_refptr<::webrtc::RTCCertificate> const& local_certificate,
@@ -92,6 +74,24 @@ public:
         ::std::function<void()>                                  rtcp_mux_active_callback,
         ::webrtc::PayloadTypePicker&                             suggester
     );
+
+    MCNAPI ~JsepTransport();
+
+#if defined(LL_PLAT_A)
+    MCNAPI void ActivateRtcpMux();
+#endif
+
+    MCNAPI ::webrtc::RTCError AddRemoteCandidates(::std::vector<::webrtc::Candidate> const& candidates);
+
+    MCNAPI ::std::optional<::webrtc::SSLRole> GetDtlsRole() const;
+
+    MCNAPI bool GetStats(::webrtc::TransportStats* stats) const;
+
+    MCNAPI bool GetTransportStats(
+        ::webrtc::DtlsTransportInternal* dtls_transport,
+        int                              component,
+        ::webrtc::TransportStats*        stats
+    ) const;
 
     MCNAPI ::webrtc::RTCError NegotiateAndSetDtlsParameters(::webrtc::SdpType local_description_type);
 
@@ -130,14 +130,38 @@ public:
         ::webrtc::RTCCertificate const* certificate,
         ::webrtc::SSLFingerprint const* fingerprint
     ) const;
+    // NOLINTEND
 
-    MCNAPI ~JsepTransport();
+public:
+    // special member functions without symbols
+    // NOLINTBEGIN
+    JsepTransport(::webrtc::JsepTransport const&) = default;
+
+    ::webrtc::JsepTransport& operator=(::webrtc::JsepTransport const&) = default;
+    // NOLINTEND
+
+public:
+    // prevent constructor by default
+    // NOLINTBEGIN
+    JsepTransport();
+    // NOLINTEND
+
+public:
+    // static functions
+    // NOLINTBEGIN
+#if defined(LL_PLAT_A)
+    MCNAPI static ::webrtc::RTCError SetNegotiatedDtlsParameters(
+        ::webrtc::DtlsTransportInternal*   dtls_transport,
+        ::std::optional<::webrtc::SSLRole> dtls_role,
+        ::webrtc::SSLFingerprint*          remote_fingerprint
+    );
+#endif
     // NOLINTEND
 
 public:
     // constructor thunks
     // NOLINTBEGIN
-    MCNAPI void* $ctor(
+    MCNAPI void* $constructor(
         ::std::string const&                                     mid,
         ::webrtc::scoped_refptr<::webrtc::RTCCertificate> const& local_certificate,
         ::webrtc::scoped_refptr<::webrtc::IceTransportInterface> ice_transport,
@@ -156,7 +180,7 @@ public:
 public:
     // destructor thunk
     // NOLINTBEGIN
-    MCNAPI void $dtor();
+    MCNAPI void $destructor();
     // NOLINTEND
 };
 

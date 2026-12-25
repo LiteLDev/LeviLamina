@@ -15,13 +15,21 @@ public:
     // virtual functions
     // NOLINTBEGIN
     virtual void onActorDied(::Actor& target, int amplifier) const /*override*/;
+
+    virtual ~WindChargedMobEffect() /*override*/ = default;
     // NOLINTEND
 
 public:
     // virtual function thunks
     // NOLINTBEGIN
-    MCAPI void $onActorDied(::Actor& target, int amplifier) const;
+    LL_PLATVAL_CA(MCAPI, MCNAPI) void $onActorDied(::Actor& target, int amplifier) const;
+    // NOLINTEND
 
-
+public:
+    // vftables
+    // NOLINTBEGIN
+#if defined(LL_PLAT_A)
+    MCNAPI static void** $vftable();
+#endif
     // NOLINTEND
 };

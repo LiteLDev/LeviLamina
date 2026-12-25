@@ -16,7 +16,7 @@ struct CraftingCatalogItem {
 public:
     // member variables
     // NOLINTBEGIN
-    ::ll::TypedStorage<8, 32, ::SharedTypes::Reference<10>> mName;
+    ::SharedTypes::Reference<(::SharedTypes::AssetType)10> mName;
     // NOLINTEND
 
 public:

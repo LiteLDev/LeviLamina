@@ -15,20 +15,43 @@ class LevelDbEnv;
 class SnapshotEnv;
 namespace Core { class FileStorageArea; }
 namespace Core { class Path; }
+struct DBStorageConfig;
 // clang-format on
 
 class DBStorageEnvironmentChain {
 public:
     // member variables
     // NOLINTBEGIN
-    ::ll::TypedStorage<8, 8, ::std::unique_ptr<::EncryptedProxyEnv>>       mEncryptedEnv;
-    ::ll::TypedStorage<8, 8, ::std::unique_ptr<::FlushableEnv>>            mFlushableEnv;
-    ::ll::TypedStorage<8, 8, ::std::unique_ptr<::FlushableEnv>>            mPreSnapshotBufferEnv;
-    ::ll::TypedStorage<8, 8, ::std::unique_ptr<::SnapshotEnv>>             mSnapshotEnv;
-    ::ll::TypedStorage<8, 8, ::std::unique_ptr<::CompactionListenerEnv>>   mCompactionListenerEnv;
-    ::ll::TypedStorage<8, 24, ::Bedrock::NotNullNonOwnerPtr<::LevelDbEnv>> mLevelDbEnv;
-    ::ll::TypedStorage<8, 8, ::leveldb::Env*>                              mWrappedEnv;
-    ::ll::TypedStorage<8, 32, ::Core::PathBuffer<::std::string>>           mDbPath;
+    ::std::unique_ptr<::EncryptedProxyEnv>      mEncryptedEnv;
+    ::std::unique_ptr<::FlushableEnv>           mFlushableEnv;
+    ::std::unique_ptr<::FlushableEnv>           mPreSnapshotBufferEnv;
+    ::std::unique_ptr<::SnapshotEnv>            mSnapshotEnv;
+    ::std::unique_ptr<::CompactionListenerEnv>  mCompactionListenerEnv;
+    ::Bedrock::NotNullNonOwnerPtr<::LevelDbEnv> mLevelDbEnv;
+    ::leveldb::Env*                             mWrappedEnv;
+    ::Core::PathBuffer<::std::string>           mDbPath;
+    // NOLINTEND
+
+public:
+    // member functions
+    // NOLINTBEGIN
+    MCNAPI ~DBStorageEnvironmentChain();
+    // NOLINTEND
+
+public:
+    // special member functions without symbols
+    // NOLINTBEGIN
+    DBStorageEnvironmentChain() = default;
+
+    DBStorageEnvironmentChain(::DBStorageEnvironmentChain const&) = default;
+
+    DBStorageEnvironmentChain(
+        ::DBStorageConfig const&,
+        ::Core::Path const&,
+        ::Bedrock::NotNullNonOwnerPtr<::LevelDbEnv>
+    );
+
+    ::DBStorageEnvironmentChain& operator=(::DBStorageEnvironmentChain const&) = default;
     // NOLINTEND
 
 public:
@@ -39,5 +62,11 @@ public:
         ::std::shared_ptr<::Core::FileStorageArea> storageAreaForLevel,
         ::Core::Path const&                        dbPath
     );
+    // NOLINTEND
+
+public:
+    // destructor thunk
+    // NOLINTBEGIN
+    MCNAPI void $destructor();
     // NOLINTEND
 };

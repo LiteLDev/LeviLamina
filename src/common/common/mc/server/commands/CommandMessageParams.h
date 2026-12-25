@@ -6,6 +6,6 @@ struct CommandMessageParams {
 public:
     // member variables
     // NOLINTBEGIN
-    ::ll::TypedStorage<1, 1, bool> mAllowEmptyMessages;
+    bool mAllowEmptyMessages;
     // NOLINTEND
 };

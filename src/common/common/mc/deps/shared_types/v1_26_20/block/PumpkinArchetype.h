@@ -8,8 +8,8 @@ struct PumpkinArchetype {
 public:
     // member variables
     // NOLINTBEGIN
-    ::ll::TypedStorage<1, 1, bool> mLit;
-    ::ll::TypedStorage<1, 1, bool> mCarved;
+    bool mLit;
+    bool mCarved;
     // NOLINTEND
 };
 

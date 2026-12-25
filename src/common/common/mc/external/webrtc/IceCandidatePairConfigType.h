@@ -5,11 +5,11 @@
 namespace webrtc {
 
 enum class IceCandidatePairConfigType : int {
-    KAdded     = 0,
-    KUpdated   = 1,
-    KDestroyed = 2,
-    KSelected  = 3,
-    KNumValues = 4,
+    kAdded     = 0,
+    kUpdated   = 1,
+    kDestroyed = 2,
+    kSelected  = 3,
+    kNumValues = 4,
 };
 
 }

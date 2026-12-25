@@ -3,10 +3,10 @@
 #include "mc/_HeaderOutputPredefine.h"
 
 // auto generated inclusion list
-#include "mc/deps/core/utility/optional_ref.h"
+#if !defined(LL_PLAT_S)
 #include "mc/world/item/HandSlot.h"
+#endif
 #include "mc/world/level/block/ActorBlockBase.h"
-#include "mc/world/level/block/BlockType.h"
 #include "mc/world/level/block/actor/SignTextSide.h"
 
 // auto generated forward declare list
@@ -17,16 +17,20 @@ class Block;
 class BlockActor;
 class BlockPos;
 class BlockSource;
+class BlockType;
 class GetCollisionShapeInterface;
 class IConstBlockSource;
 class Item;
 class ItemInstance;
+#if !defined(LL_PLAT_S)
 class ItemStack;
+#endif
 class Player;
 class SignBlockActor;
 namespace BlockEvents { class BlockPlayerInteractEvent; }
 namespace BlockEvents { class BlockQueuedTickEvent; }
 namespace mce { class Color; }
+template <typename T0> class optional_ref;
 // clang-format on
 
 class SignBlock : public ::ActorBlock {
@@ -69,23 +73,35 @@ public:
     public:
         // member variables
         // NOLINTBEGIN
-        ::ll::TypedStorage<4, 4, ::SignBlock::SignInteractionResult::Result> mResult;
+        ::SignBlock::SignInteractionResult::Result mResult;
         // NOLINTEND
 
     public:
         // member functions
         // NOLINTBEGIN
-#ifdef LL_PLAT_C
+#if !defined(LL_PLAT_S)
         MCNAPI ::std::optional<::std::string> getButtonTooltip() const;
 #endif
+        // NOLINTEND
+
+    public:
+        // special member functions without symbols
+        // NOLINTBEGIN
+        explicit SignInteractionResult(::SignBlock::SignInteractionResult::Result);
+        // NOLINTEND
+
+    public:
+        // prevent constructor by default
+        // NOLINTBEGIN
+        SignInteractionResult();
         // NOLINTEND
     };
 
 public:
     // member variables
     // NOLINTBEGIN
-    ::ll::TypedStorage<4, 4, ::SignBlock::SignType> mSignType;
-    ::ll::TypedStorage<1, 1, bool>                  mOnGround;
+    ::SignBlock::SignType mSignType;
+    bool                  mOnGround;
     // NOLINTEND
 
 public:
@@ -119,14 +135,36 @@ public:
     virtual bool _canSurvive(::BlockSource& region, ::BlockPos const& pos, uchar face) const;
 
     virtual ::ItemInstance _getItemInstance() const;
+
+    virtual ~SignBlock() /*override*/ = default;
     // NOLINTEND
 
 public:
     // member functions
     // NOLINTBEGIN
+#if defined(LL_PLAT_A)
+    MCNAPI SignBlock(::std::string const& nameId, int id, bool onGround, ::SignBlock::SignType signType);
+
+    MCNAPI ::SignBlock::SignType getSignType() const;
+#endif
+
     MCNAPI void tick(::BlockEvents::BlockQueuedTickEvent& eventData) const;
 
-    MCAPI void use(::BlockEvents::BlockPlayerInteractEvent& eventData) const;
+    LL_PLATVAL_CA(MCAPI, MCNAPI) void use(::BlockEvents::BlockPlayerInteractEvent& eventData) const;
+    // NOLINTEND
+
+public:
+    // special member functions without symbols
+    // NOLINTBEGIN
+#if !defined(LL_PLAT_A)
+    SignBlock(::std::string const& nameId, int id, bool onGround, ::SignBlock::SignType signType);
+#endif
+    // NOLINTEND
+
+public:
+    // prevent constructor by default
+    // NOLINTBEGIN
+    SignBlock();
     // NOLINTEND
 
 public:
@@ -137,8 +175,9 @@ public:
 
     MCNAPI static bool _canUseInkSac(::SignBlockActor& blockActor, ::SignTextSide side, ::Player& player);
 
-#ifdef LL_PLAT_C
-    MCNAPI static ::SignBlock::SignInteractionResult _getInteractResult(
+#if !defined(LL_PLAT_S)
+    LL_PLATVAL_CA(MCAPI, MCNAPI)
+    static ::SignBlock::SignInteractionResult _getInteractResult(
         ::SignBlockActor& blockActor,
         ::SignTextSide    side,
         ::ItemStack&      item,
@@ -151,22 +190,31 @@ public:
     getInteractResult(::Player& player, ::BlockPos const& pos, uchar face, ::HandSlot handSlot);
 #endif
 
-    MCAPI static ::mce::Color getSignTextColorFromDyeItem(::Item const& dyeItem);
+    LL_PLATVAL_CA(MCAPI, MCNAPI) static ::mce::Color getSignTextColorFromDyeItem(::Item const& dyeItem);
+    // NOLINTEND
+
+public:
+    // constructor thunks
+    // NOLINTBEGIN
+#if defined(LL_PLAT_A)
+    MCNAPI void* $constructor(::std::string const& nameId, int id, bool onGround, ::SignBlock::SignType signType);
+#endif
     // NOLINTEND
 
 public:
     // virtual function thunks
     // NOLINTBEGIN
-    MCAPI ::AABB const& $getVisualShape(::Block const& block, ::AABB& bufferAABB) const;
+    LL_PLATVAL_CA(MCAPI, MCNAPI)::AABB const& $getVisualShape(::Block const& block, ::AABB& bufferAABB) const;
 
-    MCFOLD ::AABB $getCollisionShape(
+    LL_PLATVAL_CA(MCFOLD, MCNAPI)::AABB $getCollisionShape(
         ::Block const&,
         ::IConstBlockSource const&,
         ::BlockPos const&,
         ::optional_ref<::GetCollisionShapeInterface const>
     ) const;
 
-    MCFOLD bool $checkIsPathable(::Actor& entity, ::BlockPos const& lastPathPos, ::BlockPos const& pathPos) const;
+    LL_PLATVAL_CA(MCFOLD, MCNAPI)
+    bool $checkIsPathable(::Actor& entity, ::BlockPos const& lastPathPos, ::BlockPos const& pathPos) const;
 
     MCNAPI ::ItemInstance $asItemInstance(::Block const&, ::BlockActor const*) const;
 
@@ -176,15 +224,13 @@ public:
 
     MCNAPI bool $canSurvive(::BlockSource& region, ::BlockPos const& pos) const;
 
-    MCFOLD bool $isInteractiveBlock() const;
+    LL_PLATVAL_CA(MCFOLD, MCNAPI) bool $isInteractiveBlock() const;
 
-    MCAPI float $getYRotationInDegrees(::Block const& block) const;
+    LL_PLATVAL_CA(MCAPI, MCNAPI) float $getYRotationInDegrees(::Block const& block) const;
 
-    MCAPI bool $_canSurvive(::BlockSource& region, ::BlockPos const& pos, uchar face) const;
+    LL_PLATVAL_CA(MCAPI, MCNAPI) bool $_canSurvive(::BlockSource& region, ::BlockPos const& pos, uchar face) const;
 
     MCNAPI ::ItemInstance $_getItemInstance() const;
-
-
     // NOLINTEND
 
 public:

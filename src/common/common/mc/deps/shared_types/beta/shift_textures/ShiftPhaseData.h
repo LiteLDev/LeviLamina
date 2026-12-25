@@ -11,9 +11,9 @@ struct ShiftPhaseData {
 public:
     // member variables
     // NOLINTBEGIN
-    ::ll::TypedStorage<8, 32, ::std::string>                                                 mTexture;
-    ::ll::TypedStorage<4, 4, uint>                                                           mLocalTransitionTicks;
-    ::ll::TypedStorage<4, 12, ::std::optional<::SharedTypes::Beta::ShiftNoiseAlignmentData>> mNoiseAlignment;
+    ::std::string                                                 mTexture;
+    uint                                                          mLocalTransitionTicks;
+    ::std::optional<::SharedTypes::Beta::ShiftNoiseAlignmentData> mNoiseAlignment;
     // NOLINTEND
 };
 

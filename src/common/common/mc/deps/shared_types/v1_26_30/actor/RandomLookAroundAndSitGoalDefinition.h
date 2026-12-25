@@ -16,13 +16,13 @@ struct RandomLookAroundAndSitGoalDefinition : public ::SharedTypes::v1_26_30::Ra
 public:
     // member variables
     // NOLINTBEGIN
-    ::ll::TypedStorage<1, 1, bool> mContinueSitting;
-    ::ll::TypedStorage<1, 1, bool> mContinueIfLeashed;
-    ::ll::TypedStorage<4, 4, int>  mMinLookCount;
-    ::ll::TypedStorage<4, 4, int>  mMaxLookCount;
-    ::ll::TypedStorage<4, 4, int>  mMinLookAroundTime;
-    ::ll::TypedStorage<4, 4, int>  mMaxLookAroundTime;
-    ::ll::TypedStorage<4, 4, int>  mRandomLookAroundCooldown;
+    bool mContinueSitting;
+    bool mContinueIfLeashed;
+    int  mMinLookCount;
+    int  mMaxLookCount;
+    int  mMinLookAroundTime;
+    int  mMaxLookAroundTime;
+    int  mRandomLookAroundCooldown;
     // NOLINTEND
 
 public:
@@ -34,7 +34,9 @@ public:
 public:
     // static variables
     // NOLINTBEGIN
-    MCNAPI static ::std::string_view const& NAME();
+#if !defined(LL_PLAT_A)
+    MCAPI static ::std::string_view const& NAME();
+#endif
     // NOLINTEND
 };
 

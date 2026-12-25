@@ -17,43 +17,46 @@ struct DeprecatedDefinitionEvent {
 public:
     // member variables
     // NOLINTBEGIN
-    ::ll::TypedStorage<4, 4, float>                                     mProbability;
-    ::ll::TypedStorage<8, 48, ::SharedTypes::Legacy::ExpressionNode>    mCondition;
-    ::ll::TypedStorage<4, 4, int>                                       mType;
-    ::ll::TypedStorage<8, 88, ::SharedTypes::Legacy::DefinitionTrigger> mTrigger;
-    ::ll::TypedStorage<8, 24, ::std::vector<::SharedTypes::v1_26_20::BlockDefinition::DeprecatedDefinitionEvent>>
-                                                                                                          mChildren;
-    ::ll::TypedStorage<8, 24, ::std::vector<::std::shared_ptr<::SharedTypes::Legacy::EventResponseBase>>> mResponses;
+    float                                                                              mProbability;
+    ::SharedTypes::Legacy::ExpressionNode                                              mCondition;
+    int                                                                                mType;
+    ::SharedTypes::Legacy::DefinitionTrigger                                           mTrigger;
+    ::std::vector<::SharedTypes::v1_26_20::BlockDefinition::DeprecatedDefinitionEvent> mChildren;
+    ::std::vector<::std::shared_ptr<::SharedTypes::Legacy::EventResponseBase>>         mResponses;
     // NOLINTEND
-
-public:
-    // prevent constructor by default
-    DeprecatedDefinitionEvent();
 
 public:
     // member functions
     // NOLINTBEGIN
     MCNAPI DeprecatedDefinitionEvent(::SharedTypes::v1_26_20::BlockDefinition::DeprecatedDefinitionEvent const&);
 
-    MCNAPI ::SharedTypes::v1_26_20::BlockDefinition::DeprecatedDefinitionEvent&
-    operator=(::SharedTypes::v1_26_20::BlockDefinition::DeprecatedDefinitionEvent&&);
+    LL_PLATVAL_CA(MCAPI, MCNAPI) ~DeprecatedDefinitionEvent();
 
     MCNAPI ::SharedTypes::v1_26_20::BlockDefinition::DeprecatedDefinitionEvent&
     operator=(::SharedTypes::v1_26_20::BlockDefinition::DeprecatedDefinitionEvent const&);
 
-    MCNAPI ~DeprecatedDefinitionEvent();
+    MCNAPI ::SharedTypes::v1_26_20::BlockDefinition::DeprecatedDefinitionEvent&
+    operator=(::SharedTypes::v1_26_20::BlockDefinition::DeprecatedDefinitionEvent&&);
+
+#if defined(LL_PLAT_A)
+    MCNAPI DeprecatedDefinitionEvent(::SharedTypes::v1_26_20::BlockDefinition::DeprecatedDefinitionEvent&&);
+#endif
     // NOLINTEND
 
 public:
     // constructor thunks
     // NOLINTBEGIN
-    MCNAPI void* $ctor(::SharedTypes::v1_26_20::BlockDefinition::DeprecatedDefinitionEvent const&);
+    MCNAPI void* $constructor(::SharedTypes::v1_26_20::BlockDefinition::DeprecatedDefinitionEvent const&);
+
+#if defined(LL_PLAT_A)
+    MCNAPI void* $constructor(::SharedTypes::v1_26_20::BlockDefinition::DeprecatedDefinitionEvent&&);
+#endif
     // NOLINTEND
 
 public:
     // destructor thunk
     // NOLINTBEGIN
-    MCNAPI void $dtor();
+    LL_PLATVAL_CA(MCAPI, MCNAPI) void $destructor();
     // NOLINTEND
 };
 

@@ -4,10 +4,6 @@
 
 #include "mc/deps/ecs/EntityIdTraits.h"
 
-// entt v4 constrains `entt::entt_traits` with the `entity_like` concept, which is
-// only satisfied when `entt::internal::entt_traits` is defined for the type. It is
-// also the traits the generic `entt::entt_traits` is built from, so specializing it
-// makes `entt::entt_traits<EntityId>` resolve to `basic_entt_traits<EntityIdTraits>`.
 namespace entt::internal {
 template <>
 struct entt_traits<EntityId> : EntityIdTraits {};
@@ -35,4 +31,25 @@ public:
     [[nodiscard]] constexpr bool isNull() const { return *this == entt::null; }
 
     [[nodiscard]] constexpr operator entity_type() const { return mRawId; }
+};
+
+template <typename Type, typename Allocator>
+struct entt::storage_type<Type, EntityId, Allocator> {
+    using type = basic_storage<Type, EntityId, Allocator>;
+};
+
+template <typename Type>
+    requires(!std::is_empty_v<Type>)
+struct entt::component_traits<Type, EntityId> {
+    using element_type = Type;
+    using entity_type  = EntityId;
+
+    static constexpr bool        in_place_delete = true;
+    static constexpr std::size_t page_size       = [] {
+        if constexpr (requires { requires std::is_convertible_v<decltype(Type::page_size), std::size_t>; }) {
+            return static_cast<std::size_t>(Type::page_size);
+        } else {
+            return std::size_t{128};
+        }
+    }();
 };

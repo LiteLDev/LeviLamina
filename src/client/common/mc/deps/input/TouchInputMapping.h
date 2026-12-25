@@ -17,38 +17,51 @@ struct TouchInputMapping {
 public:
     // member variables
     // NOLINTBEGIN
-    ::ll::TypedStorage<8, 24, ::std::vector<::TouchTextButtonBinding>>                textButtonBindings;
-    ::ll::TypedStorage<8, 24, ::std::vector<::TouchGlyphButtonBinding>>               glyphButtonBindings;
-    ::ll::TypedStorage<8, 24, ::std::vector<::TouchTapOrHoldGlyphButtonBinding>>      tapOrHoldGlyphButtonBindings;
-    ::ll::TypedStorage<8, 24, ::std::vector<::TouchConditionalGuiPassthroughBinding>> conditionalGuiPassthroughBindings;
-    ::ll::TypedStorage<8, 200, ::TouchTurnInteractBinding>                            turnInteractBinding;
-    ::ll::TypedStorage<8, 24, ::std::vector<::std::string>>                           pointerButtonNames;
-    ::ll::TypedStorage<8, 24, ::std::vector<::std::string>>                           classicPointerButtonNames;
-    ::ll::TypedStorage<1, 1, bool>                                                    invertYAxis;
+    ::std::vector<::TouchTextButtonBinding>                textButtonBindings;
+    ::std::vector<::TouchGlyphButtonBinding>               glyphButtonBindings;
+    ::std::vector<::TouchTapOrHoldGlyphButtonBinding>      tapOrHoldGlyphButtonBindings;
+    ::std::vector<::TouchConditionalGuiPassthroughBinding> conditionalGuiPassthroughBindings;
+    ::TouchTurnInteractBinding                             turnInteractBinding;
+    ::std::vector<::std::string>                           pointerButtonNames;
+    ::std::vector<::std::string>                           classicPointerButtonNames;
+    bool                                                   invertYAxis;
     // NOLINTEND
-
-public:
-    // prevent constructor by default
-    TouchInputMapping& operator=(TouchInputMapping const&);
-    TouchInputMapping();
 
 public:
     // member functions
     // NOLINTBEGIN
+#if defined(LL_PLAT_A)
+    MCNAPI TouchInputMapping();
+#endif
+
     MCNAPI TouchInputMapping(::TouchInputMapping const&);
 
     MCNAPI ~TouchInputMapping();
+
+    MCNAPI ::TouchInputMapping& operator=(::TouchInputMapping const&);
+    // NOLINTEND
+
+public:
+    // special member functions without symbols
+    // NOLINTBEGIN
+#if defined(LL_PLAT_C)
+    TouchInputMapping() = default;
+#endif
     // NOLINTEND
 
 public:
     // constructor thunks
     // NOLINTBEGIN
-    MCNAPI void* $ctor(::TouchInputMapping const&);
+#if defined(LL_PLAT_A)
+    MCNAPI void* $constructor();
+#endif
+
+    MCNAPI void* $constructor(::TouchInputMapping const&);
     // NOLINTEND
 
 public:
     // destructor thunk
     // NOLINTBEGIN
-    MCNAPI void $dtor();
+    MCNAPI void $destructor();
     // NOLINTEND
 };

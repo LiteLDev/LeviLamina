@@ -3,30 +3,36 @@
 #include "mc/_HeaderOutputPredefine.h"
 
 // auto generated inclusion list
+#if !defined(LL_PLAT_S)
 #include "mc/certificates/identity/edu/Role.h"
+#endif
 
 // auto generated forward declare list
 // clang-format off
+#if !defined(LL_PLAT_S)
 class IActiveDirectoryIdentityTelemetry;
+#endif
 // clang-format on
 
 class ADPopupTelemetryEvent {
 public:
     // member variables
     // NOLINTBEGIN
-    ::ll::TypedStorage<8, 32, ::std::string> mStage;
+    ::std::string mStage;
     // NOLINTEND
 
 public:
     // member functions
     // NOLINTBEGIN
-#ifdef LL_PLAT_C
+#if !defined(LL_PLAT_S)
     MCNAPI void tryFireSignInEvent(
         ::IActiveDirectoryIdentityTelemetry& eventing,
         ::edu::Role                          role,
         ::std::string const&                 tenantType
     ) const;
+#endif
 
+#if defined(LL_PLAT_C)
     MCNAPI ~ADPopupTelemetryEvent();
 #endif
     // NOLINTEND
@@ -34,8 +40,8 @@ public:
 public:
     // destructor thunk
     // NOLINTBEGIN
-#ifdef LL_PLAT_C
-    MCNAPI void $dtor();
+#if defined(LL_PLAT_C)
+    MCNAPI void $destructor();
 #endif
     // NOLINTEND
 };

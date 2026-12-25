@@ -2,8 +2,8 @@
 
 #include "mc/_HeaderOutputPredefine.h"
 
-enum class codetype : int {
-    Codes = 0,
-    Lens  = 1,
-    Dists = 2,
+enum class codetype : LL_PLATVAL_CA(int, uint){
+    CODES = 0,
+    LENS  = 1,
+    DISTS = 2,
 };

@@ -10,8 +10,8 @@ struct ActorSpawnConditionData {
 public:
     // member variables
     // NOLINTBEGIN
-    ::ll::TypedStorage<4, 4, int>                 mSpawnWeight;
-    ::ll::TypedStorage<8, 64, ::BiomeFilterGroup> mBiomeFilter;
-    ::ll::TypedStorage<8, 392, ::MobSpawnRules>   mSpawnCondition;
+    int                mSpawnWeight;
+    ::BiomeFilterGroup mBiomeFilter;
+    ::MobSpawnRules    mSpawnCondition;
     // NOLINTEND
 };

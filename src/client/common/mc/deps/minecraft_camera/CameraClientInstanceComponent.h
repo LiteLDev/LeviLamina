@@ -11,6 +11,6 @@ struct CameraClientInstanceComponent {
 public:
     // member variables
     // NOLINTBEGIN
-    ::ll::TypedStorage<8, 8, ::std::unique_ptr<::ICameraClientInstance>> mClientInstance;
+    ::std::unique_ptr<::ICameraClientInstance> mClientInstance;
     // NOLINTEND
 };

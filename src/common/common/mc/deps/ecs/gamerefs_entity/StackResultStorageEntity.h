@@ -35,6 +35,6 @@ public:
 public:
     // constructor thunks
     // NOLINTBEGIN
-    MCAPI void* $ctor(::WeakStorageEntity const& weakStorage);
+    MCAPI void* $constructor(::WeakStorageEntity const& weakStorage);
     // NOLINTEND
 };

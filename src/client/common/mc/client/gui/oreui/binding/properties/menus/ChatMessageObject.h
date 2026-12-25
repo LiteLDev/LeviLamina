@@ -22,20 +22,24 @@ class ChatMessageObject : public ::OreUI::PropertyObject<::OreUI::ChatMessageObj
 public:
     // member variables
     // NOLINTBEGIN
-    ::ll::TypedStorage<8, 200, ::OreUI::Property<::std::string, ::std::string>>                         mId;
-    ::ll::TypedStorage<8, 176, ::OreUI::Property<uint, uint>>                                           mOrder;
-    ::ll::TypedStorage<8, 312, ::OreUI::RedactableStringProperty>                                       mMessage;
-    ::ll::TypedStorage<8, 200, ::OreUI::Property<::std::string, ::std::string>>                         mSenderXuid;
-    ::ll::TypedStorage<8, 176, ::OreUI::Property<::Social::ChatMessageType, ::Social::ChatMessageType>> mType;
+    ::OreUI::Property<::std::string, ::std::string>                         mId;
+    ::OreUI::Property<uint, uint>                                           mOrder;
+    ::OreUI::RedactableStringProperty                                       mMessage;
+    ::OreUI::Property<::std::string, ::std::string>                         mSenderXuid;
+    ::OreUI::Property<::Social::ChatMessageType, ::Social::ChatMessageType> mType;
     // NOLINTEND
 
 public:
-    // prevent constructor by default
-    ChatMessageObject();
+    // virtual functions
+    // NOLINTBEGIN
+    virtual ~ChatMessageObject() /*override*/ = default;
+    // NOLINTEND
 
 public:
     // member functions
     // NOLINTBEGIN
+    MCNAPI ChatMessageObject(::OreUI::ChatMessageObject&&);
+
     MCNAPI ChatMessageObject(
         ::OreUI::Detail::IPropertyObject*                 parent,
         ::std::string                                     id,
@@ -48,9 +52,19 @@ public:
     // NOLINTEND
 
 public:
+    // prevent constructor by default
+    // NOLINTBEGIN
+    ChatMessageObject& operator=(ChatMessageObject const&);
+    ChatMessageObject();
+    ChatMessageObject(ChatMessageObject const&);
+    // NOLINTEND
+
+public:
     // constructor thunks
     // NOLINTBEGIN
-    MCNAPI void* $ctor(
+    MCNAPI void* $constructor(::OreUI::ChatMessageObject&&);
+
+    MCNAPI void* $constructor(
         ::OreUI::Detail::IPropertyObject*                 parent,
         ::std::string                                     id,
         uint                                              order,
@@ -59,6 +73,20 @@ public:
         ::Social::ChatMessageType                         type,
         ::Bedrock::NotNullNonOwnerPtr<::ProfanityContext> profanityContext
     );
+    // NOLINTEND
+
+public:
+    // destructor thunk
+    // NOLINTBEGIN
+    MCNAPI void $destructor();
+    // NOLINTEND
+
+public:
+    // vftables
+    // NOLINTBEGIN
+#if defined(LL_PLAT_A)
+    MCNAPI static void** $vftable();
+#endif
     // NOLINTEND
 };
 

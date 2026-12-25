@@ -22,7 +22,7 @@ enum class BlockRenderLayer : uchar {
     Barrier                     = 14,
     Light                       = 15,
     StructureVoid               = 16,
-    Size                        = 17,
+    _Size                       = 17,
 };
 
 }

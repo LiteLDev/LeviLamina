@@ -8,44 +8,44 @@
 // auto generated forward declare list
 // clang-format off
 class IWorldTemplateManagerInitializer;
+#if !defined(LL_PLAT_S)
 class Pack;
+#endif
 class WorldTemplateCollectionView;
+namespace Bedrock::PubSub { class Subscription; }
+#if defined(LL_PLAT_A)
+namespace Core { template <typename T0> class PathBuffer; }
+#endif
+namespace mce { class UUID; }
 struct PackIdVersion;
 struct WorldTemplateInfo;
 struct WorldTemplateManagerInitData;
-namespace Bedrock::PubSub { class Subscription; }
-namespace mce { class UUID; }
 // clang-format on
 
 class WorldTemplateManager : public ::IWorldTemplateManager {
 public:
-    // member variables
-    // NOLINTBEGIN
-    ::ll::UntypedStorage<8, 48>  mUnk8b6b74;
-    ::ll::UntypedStorage<8, 80>  mUnk834bb6;
-    ::ll::UntypedStorage<1, 1>   mUnkc27adc;
-    ::ll::UntypedStorage<1, 1>   mUnke65739;
-    ::ll::UntypedStorage<8, 616> mUnkacb3ef;
-    ::ll::UntypedStorage<8, 8>   mUnk3a5b23;
-    ::ll::UntypedStorage<8, 64>  mUnk7f95c8;
-    ::ll::UntypedStorage<8, 128> mUnk17d444;
-    ::ll::UntypedStorage<8, 8>   mUnkbe7c43;
-    // NOLINTEND
+    // WorldTemplateManager inner types define
+    using SortMethod = ::std::function<
+        bool(::std::unique_ptr<::WorldTemplateInfo const> const&, ::std::unique_ptr<::WorldTemplateInfo const> const&)>;
 
 public:
-    // prevent constructor by default
-    WorldTemplateManager& operator=(WorldTemplateManager const&);
-    WorldTemplateManager(WorldTemplateManager const&);
-    WorldTemplateManager();
+    // member variables
+    // NOLINTBEGIN
+    ::ll::UntypedStorage<8, 48>                                       mUnkd81320;
+    ::ll::UntypedStorage<LL_PLATVAL_CA(8, 4), LL_PLATVAL_CA(80, 40)>  mUnk523e63;
+    ::ll::UntypedStorage<1, 1>                                        mUnk623340;
+    ::ll::UntypedStorage<1, 1>                                        mUnk440f44;
+    ::ll::UntypedStorage<8, 616>                                      mUnkd41a81;
+    ::ll::UntypedStorage<8, 8>                                        mUnkbf3753;
+    ::ll::UntypedStorage<LL_PLATVAL_CA(8, 16), LL_PLATVAL_CA(64, 48)> mUnk7871b2;
+    ::ll::UntypedStorage<8, LL_PLATVAL_CA(128, 88)>                   mUnk843320;
+    ::ll::UntypedStorage<8, 8>                                        mUnk41fa52;
+    // NOLINTEND
 
 public:
     // virtual functions
     // NOLINTBEGIN
-#ifdef LL_PLAT_S
     virtual ~WorldTemplateManager() /*override*/;
-#else // LL_PLAT_C
-    virtual ~WorldTemplateManager() /*override*/ = default;
-#endif
 
     virtual void flushResourceLoaderTasks() /*override*/;
 
@@ -84,22 +84,43 @@ public:
     // NOLINTBEGIN
     MCNAPI WorldTemplateManager(::std::unique_ptr<::IWorldTemplateManagerInitializer> initializer, bool initAsync);
 
-#ifdef LL_PLAT_C
     MCNAPI void _initialize(::WorldTemplateManagerInitData&& data);
+
+#if defined(LL_PLAT_A)
+    MCNAPI void _onStorageDirectoryChanged();
 #endif
 
-#ifdef LL_PLAT_S
-    MCNAPI void _initialize(::WorldTemplateManagerInitData&& data);
-#endif
-
-#ifdef LL_PLAT_C
+#if !defined(LL_PLAT_S)
     MCNAPI void addKnownPackFromImport(::Pack const& pack);
+#endif
 
+#if defined(LL_PLAT_A)
+    MCNAPI void deleteWorldTemplate(::PackIdVersion const& packIdentity);
+
+    MCNAPI ::WorldTemplateInfo const* findWorldTemplateAtIndex(int index);
+
+    MCNAPI ::std::vector<::PackIdVersion> const& getLocalPremiumPackIds() const;
+
+    MCNAPI ::Core::PathBuffer<::std::string> getWorldTemplatesPath() const;
+#endif
+
+#if !defined(LL_PLAT_S)
     MCNAPI ::std::vector<::gsl::not_null<::std::shared_ptr<::Pack const>>>
     loadPacksForTemplate(::WorldTemplateInfo const& info);
 
     MCNAPI void onStorageDirectoryChanged();
+#endif
 
+#if defined(LL_PLAT_A)
+    MCNAPI void setSortMethod(
+        ::std::function<bool(
+            ::std::unique_ptr<::WorldTemplateInfo const> const&,
+            ::std::unique_ptr<::WorldTemplateInfo const> const&
+        )> sort
+    );
+#endif
+
+#if !defined(LL_PLAT_S)
     MCNAPI void setWorldIconAllowListPath(::WorldTemplateInfo const& info, ::std::string path);
 
     MCNAPI void sortWorldTemplates();
@@ -109,16 +130,24 @@ public:
     // NOLINTEND
 
 public:
+    // prevent constructor by default
+    // NOLINTBEGIN
+    WorldTemplateManager& operator=(WorldTemplateManager const&);
+    WorldTemplateManager();
+    WorldTemplateManager(WorldTemplateManager const&);
+    // NOLINTEND
+
+public:
     // constructor thunks
     // NOLINTBEGIN
-    MCNAPI void* $ctor(::std::unique_ptr<::IWorldTemplateManagerInitializer> initializer, bool initAsync);
+    MCNAPI void* $constructor(::std::unique_ptr<::IWorldTemplateManagerInitializer> initializer, bool initAsync);
     // NOLINTEND
 
 public:
     // destructor thunk
     // NOLINTBEGIN
-#ifdef LL_PLAT_S
-    MCNAPI void $dtor();
+#if !defined(LL_PLAT_C)
+    MCNAPI void $destructor();
 #endif
     // NOLINTEND
 
@@ -152,7 +181,13 @@ public:
     $registerModifiedCallback(::std::function<void(::std::pair<::std::string, bool> const&)> newCallbackFunction);
 
     MCNAPI ::WorldTemplateCollectionView $createView(::mce::UUID const& toView) const;
+    // NOLINTEND
 
-
+public:
+    // vftables
+    // NOLINTBEGIN
+#if !defined(LL_PLAT_C)
+    MCNAPI static void** $vftable();
+#endif
     // NOLINTEND
 };

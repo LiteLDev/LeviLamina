@@ -16,25 +16,47 @@ class HangingSignModel : public ::Model {
 public:
     // member variables
     // NOLINTBEGIN
-    ::ll::TypedStorage<8, 16, ::mce::MaterialPtr> mDefaultMaterial;
-    ::ll::TypedStorage<8, 576, ::ModelPart>       mPlank;
-    ::ll::TypedStorage<8, 576, ::ModelPart>       mBoard;
-    ::ll::TypedStorage<8, 576, ::ModelPart>       mVChain;
-    ::ll::TypedStorage<8, 576, ::ModelPart>       mChainL1;
-    ::ll::TypedStorage<8, 576, ::ModelPart>       mChainL2;
-    ::ll::TypedStorage<8, 576, ::ModelPart>       mChainR1;
-    ::ll::TypedStorage<8, 576, ::ModelPart>       mChainR2;
+    ::mce::MaterialPtr mDefaultMaterial;
+    ::ModelPart        mPlank;
+    ::ModelPart        mBoard;
+    ::ModelPart        mVChain;
+    ::ModelPart        mChainL1;
+    ::ModelPart        mChainL2;
+    ::ModelPart        mChainR1;
+    ::ModelPart        mChainR2;
     // NOLINTEND
 
 public:
     // virtual functions
     // NOLINTBEGIN
     virtual void render(::ScreenContext& screenContext) /*override*/;
+
+    virtual ~HangingSignModel() /*override*/ = default;
+    // NOLINTEND
+
+public:
+    // special member functions without symbols
+    // NOLINTBEGIN
+    HangingSignModel() = default;
+    // NOLINTEND
+
+public:
+    // destructor thunk
+    // NOLINTBEGIN
+    MCNAPI void $destructor();
     // NOLINTEND
 
 public:
     // virtual function thunks
     // NOLINTBEGIN
     MCNAPI void $render(::ScreenContext& screenContext);
+    // NOLINTEND
+
+public:
+    // vftables
+    // NOLINTBEGIN
+#if defined(LL_PLAT_A)
+    MCNAPI static void** $vftable();
+#endif
     // NOLINTEND
 };

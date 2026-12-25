@@ -21,9 +21,9 @@ class DataDrivenRenderer_tempComponent_EnderCrystalAdditionalRendering : public 
 public:
     // member variables
     // NOLINTBEGIN
-    ::ll::TypedStorage<8, 16, ::std::weak_ptr<::DataDrivenRenderer>> mRenderer;
-    ::ll::TypedStorage<8, 16, ::mce::MaterialPtr>                    mBeamMaterial;
-    ::ll::TypedStorage<8, 32, ::mce::TexturePtr>                     mBeamTexture;
+    ::std::weak_ptr<::DataDrivenRenderer> mRenderer;
+    ::mce::MaterialPtr                    mBeamMaterial;
+    ::mce::TexturePtr                     mBeamTexture;
     // NOLINTEND
 
 public:
@@ -36,6 +36,20 @@ public:
         ::ActorRenderData&        actorRenderData,
         ::RenderParams&           renderParams
     ) /*override*/;
+
+    virtual ~DataDrivenRenderer_tempComponent_EnderCrystalAdditionalRendering() /*override*/ = default;
+    // NOLINTEND
+
+public:
+    // special member functions without symbols
+    // NOLINTBEGIN
+    explicit DataDrivenRenderer_tempComponent_EnderCrystalAdditionalRendering(::std::shared_ptr<::DataDrivenRenderer>);
+    // NOLINTEND
+
+public:
+    // prevent constructor by default
+    // NOLINTBEGIN
+    DataDrivenRenderer_tempComponent_EnderCrystalAdditionalRendering();
     // NOLINTEND
 
 public:
@@ -43,6 +57,14 @@ public:
     // NOLINTBEGIN
     MCNAPI static void
     tessellateCrystalBeam(::Tessellator& tessellator, ::Vec3 const& beamStart, ::Vec3 const& beamEnd);
+    // NOLINTEND
+
+public:
+    // destructor thunk
+    // NOLINTBEGIN
+#if defined(LL_PLAT_A)
+    MCNAPI void $destructor();
+#endif
     // NOLINTEND
 
 public:
@@ -55,5 +77,13 @@ public:
         ::ActorRenderData&        actorRenderData,
         ::RenderParams&           renderParams
     );
+    // NOLINTEND
+
+public:
+    // vftables
+    // NOLINTBEGIN
+#if defined(LL_PLAT_A)
+    MCNAPI static void** $vftable();
+#endif
     // NOLINTEND
 };

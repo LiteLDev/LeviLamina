@@ -2,10 +2,10 @@
 
 #include "mc/_HeaderOutputPredefine.h"
 
-class ContentItemCollectionVersion {
+class ContentItemCollectionVersion : public ::ll::IndirectReturn<ContentItemCollectionVersion> {
 public:
     // member variables
     // NOLINTBEGIN
-    ::ll::TypedStorage<4, 4, uint> mVersion;
+    uint mVersion;
     // NOLINTEND
 };

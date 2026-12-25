@@ -18,24 +18,20 @@ class CatalogPackCollector : public ::SkinPackCollector {
 public:
     // member variables
     // NOLINTBEGIN
-    ::ll::TypedStorage<8, 24, ::Bedrock::NotNullNonOwnerPtr<::ContentCatalogService>> mCatalog;
-    ::ll::TypedStorage<8, 8, ::std::unique_ptr<::SearchQuery>>                        mQuery;
-    ::ll::TypedStorage<8, 24, ::std::vector<::SkinPackMeta>>                          mSkinPackMeta;
-    ::ll::TypedStorage<4, 4, int>                                                     mDocumentsRemoved;
-    ::ll::TypedStorage<4, 4, int>                                                     mCatalogTotal;
-    ::ll::TypedStorage<4, 4, int>                                                     mSkip;
-    ::ll::TypedStorage<4, 4, int>                                                     mNumPacksRejected;
-    ::ll::TypedStorage<1, 1, bool>                                                    mSearchActive;
+    ::Bedrock::NotNullNonOwnerPtr<::ContentCatalogService> mCatalog;
+    ::std::unique_ptr<::SearchQuery>                       mQuery;
+    ::std::vector<::SkinPackMeta>                          mSkinPackMeta;
+    int                                                    mDocumentsRemoved;
+    int                                                    mCatalogTotal;
+    int                                                    mSkip;
+    int                                                    mNumPacksRejected;
+    bool                                                   mSearchActive;
     // NOLINTEND
-
-public:
-    // prevent constructor by default
-    CatalogPackCollector();
 
 public:
     // virtual functions
     // NOLINTBEGIN
-    virtual ~CatalogPackCollector() /*override*/ = default;
+    virtual ~CatalogPackCollector() /*override*/;
 
     virtual void start(bool allowed) /*override*/;
 
@@ -48,12 +44,28 @@ public:
     // member functions
     // NOLINTBEGIN
     MCNAPI explicit CatalogPackCollector(::Bedrock::NotNullNonOwnerPtr<::ContentCatalogService> const& catalog);
+
+#if defined(LL_PLAT_A)
+    MCNAPI void _search();
+#endif
+    // NOLINTEND
+
+public:
+    // prevent constructor by default
+    // NOLINTBEGIN
+    CatalogPackCollector();
     // NOLINTEND
 
 public:
     // constructor thunks
     // NOLINTBEGIN
-    MCNAPI void* $ctor(::Bedrock::NotNullNonOwnerPtr<::ContentCatalogService> const& catalog);
+    MCNAPI void* $constructor(::Bedrock::NotNullNonOwnerPtr<::ContentCatalogService> const& catalog);
+    // NOLINTEND
+
+public:
+    // destructor thunk
+    // NOLINTBEGIN
+    MCNAPI void $destructor();
     // NOLINTEND
 
 public:
@@ -64,5 +76,13 @@ public:
     MCNAPI bool $exhausted() const;
 
     MCNAPI ::HandleRangeResult $handleRange(int, int end);
+    // NOLINTEND
+
+public:
+    // vftables
+    // NOLINTBEGIN
+#if defined(LL_PLAT_A)
+    MCNAPI static void** $vftable();
+#endif
     // NOLINTEND
 };

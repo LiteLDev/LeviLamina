@@ -6,19 +6,18 @@ struct JSToken {
 public:
     // member variables
     // NOLINTBEGIN
-    ::ll::UntypedStorage<4, 4> mUnkd302b9;
-    ::ll::UntypedStorage<4, 4> mUnka2a2d5;
-    ::ll::UntypedStorage<8, 8> mUnke4e888;
-#ifdef LL_PLAT_S
-    ::ll::UntypedStorage<8, 32> mUnkfaabdd;
-#else // LL_PLAT_C
-    ::ll::UntypedStorage<8, 32> mUnk74d32a;
-#endif
+    ::ll::UntypedStorage<4, 4>  mUnk689104;
+    ::ll::UntypedStorage<4, 4>  mUnk20dff4;
+    ::ll::UntypedStorage<8, 8>  mUnk3012f1;
+    ::ll::UntypedStorage<8, 32> LL_PLATVAL_CA(mUnk70cc49, mUnkc7c743);
     // NOLINTEND
 
 public:
     // prevent constructor by default
+    // NOLINTBEGIN
+#if !defined(LL_PLAT_A)
     JSToken& operator=(JSToken const&);
-    JSToken(JSToken const&);
     JSToken();
+#endif
+    // NOLINTEND
 };

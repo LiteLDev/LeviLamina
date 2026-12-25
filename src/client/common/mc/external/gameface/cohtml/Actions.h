@@ -4,7 +4,7 @@
 
 namespace cohtml::EventAction {
 
-enum class Actions : int {
+enum class Actions : LL_PLATVAL_SC(uint, int){
     ContinueHandling  = 0,
     InterruptHandling = 1,
 };

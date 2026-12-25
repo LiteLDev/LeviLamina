@@ -5,11 +5,26 @@
 // auto generated inclusion list
 #include "mc/world/level/block/components/ItemSpecificSpeed.h"
 
+// auto generated forward declare list
+// clang-format off
+#if defined(LL_PLAT_A)
+class ItemStackBase;
+#endif
+// clang-format on
+
 struct BlockDestructibleByMiningComponent {
 public:
     // member variables
     // NOLINTBEGIN
-    ::ll::TypedStorage<4, 4, float>                               mSecondsToDestroy;
-    ::ll::TypedStorage<8, 24, ::std::vector<::ItemSpecificSpeed>> mItemSpecificSpeeds;
+    float                              mSecondsToDestroy;
+    ::std::vector<::ItemSpecificSpeed> mItemSpecificSpeeds;
+    // NOLINTEND
+
+public:
+    // member functions
+    // NOLINTBEGIN
+#if defined(LL_PLAT_A)
+    MCNAPI float getDestroySpeed(::ItemStackBase const& item) const;
+#endif
     // NOLINTEND
 };

@@ -16,13 +16,9 @@ namespace Json { class Value; }
 
 class SafetyDialogScreenController : public ::MinecraftScreenController {
 public:
-    // prevent constructor by default
-    SafetyDialogScreenController();
-
-public:
     // virtual functions
     // NOLINTBEGIN
-    virtual ~SafetyDialogScreenController() /*override*/ = default;
+    virtual ~SafetyDialogScreenController() /*override*/;
 
     virtual ::ui::DirtyFlag handleGameEventNotification(::ui::GameEventNotification notification) /*override*/;
 
@@ -41,12 +37,30 @@ public:
     // member functions
     // NOLINTBEGIN
     MCNAPI explicit SafetyDialogScreenController(::std::shared_ptr<::MinecraftScreenModel> model);
+
+#if defined(LL_PLAT_A)
+    MCNAPI void _registerProgressBindings();
+#endif
+    // NOLINTEND
+
+public:
+    // prevent constructor by default
+    // NOLINTBEGIN
+    SafetyDialogScreenController();
     // NOLINTEND
 
 public:
     // constructor thunks
     // NOLINTBEGIN
-    MCNAPI void* $ctor(::std::shared_ptr<::MinecraftScreenModel> model);
+    MCNAPI void* $constructor(::std::shared_ptr<::MinecraftScreenModel> model);
+    // NOLINTEND
+
+public:
+    // destructor thunk
+    // NOLINTBEGIN
+#if defined(LL_PLAT_A)
+    MCNAPI void $destructor();
+#endif
     // NOLINTEND
 
 public:
@@ -68,8 +82,14 @@ public:
 public:
     // vftables
     // NOLINTBEGIN
-    MCNAPI static void** $vftableForScreenController();
-
     MCNAPI static void** $vftableForEnableNonOwnerReferences();
+
+#if defined(LL_PLAT_C)
+    MCNAPI static void** $vftableForScreenController();
+#endif
+
+#if defined(LL_PLAT_A)
+    MCNAPI static void** $vftable();
+#endif
     // NOLINTEND
 };

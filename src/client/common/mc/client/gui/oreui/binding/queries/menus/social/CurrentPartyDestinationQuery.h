@@ -24,20 +24,20 @@ class CurrentPartyDestinationQuery : public ::OreUI::QueryBase<::OreUI::CurrentP
 public:
     // member variables
     // NOLINTBEGIN
-    ::ll::TypedStorage<8, 200, ::OreUI::Property<::std::string, ::std::string>>          mDestinationName;
-    ::ll::TypedStorage<8, 176, ::OreUI::Property<bool, bool>>                            mShouldShowJoinDestination;
-    ::ll::TypedStorage<8, 24, ::Bedrock::NonOwnerPointer<::Parties::PartyTravelManager>> mPartyTravelManager;
-    ::ll::TypedStorage<8, 16, ::Bedrock::PubSub::Subscription>                           mUserAtDestinationSubscription;
-    ::ll::TypedStorage<8, 32, ::std::string>                                             mMainMenuDestinationName;
-    ::ll::TypedStorage<8, 8, ::IOptionRegistry&>                                         mOptions;
-    ::ll::TypedStorage<8, 16, ::Bedrock::PubSub::Subscription>                           mLanguageSubscription;
+    ::OreUI::Property<::std::string, ::std::string>           mDestinationName;
+    ::OreUI::Property<bool, bool>                             mShouldShowJoinDestination;
+    ::Bedrock::NonOwnerPointer<::Parties::PartyTravelManager> mPartyTravelManager;
+    ::Bedrock::PubSub::Subscription                           mUserAtDestinationSubscription;
+    ::std::string                                             mMainMenuDestinationName;
+    ::IOptionRegistry&                                        mOptions;
+    ::Bedrock::PubSub::Subscription                           mLanguageSubscription;
     // NOLINTEND
 
 public:
-    // prevent constructor by default
-    CurrentPartyDestinationQuery& operator=(CurrentPartyDestinationQuery const&);
-    CurrentPartyDestinationQuery(CurrentPartyDestinationQuery const&);
-    CurrentPartyDestinationQuery();
+    // virtual functions
+    // NOLINTBEGIN
+    virtual ~CurrentPartyDestinationQuery() /*override*/ = default;
+    // NOLINTEND
 
 public:
     // member functions
@@ -49,9 +49,35 @@ public:
     // NOLINTEND
 
 public:
+    // prevent constructor by default
+    // NOLINTBEGIN
+    CurrentPartyDestinationQuery& operator=(CurrentPartyDestinationQuery const&);
+    CurrentPartyDestinationQuery();
+    CurrentPartyDestinationQuery(CurrentPartyDestinationQuery const&);
+    // NOLINTEND
+
+public:
     // constructor thunks
     // NOLINTBEGIN
-    MCNAPI void* $ctor(::OreUI::GameDependencies const& game, ::OreUI::ClientDependencies const& client);
+    MCNAPI void* $constructor(::OreUI::GameDependencies const& game, ::OreUI::ClientDependencies const& client);
+    // NOLINTEND
+
+public:
+    // destructor thunk
+    // NOLINTBEGIN
+#if defined(LL_PLAT_A)
+    MCNAPI void $destructor();
+#endif
+    // NOLINTEND
+
+public:
+    // vftables
+    // NOLINTBEGIN
+#if defined(LL_PLAT_A)
+    MCNAPI static void** $vftable();
+
+    MCNAPI static void** $vftableForPropertyObject();
+#endif
     // NOLINTEND
 };
 

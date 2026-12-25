@@ -4,8 +4,8 @@
 
 // auto generated forward declare list
 // clang-format off
-struct ScriptDebuggerSettings;
 namespace Core { class Path; }
+struct ScriptDebuggerSettings;
 // clang-format on
 
 class IScriptDebugger {

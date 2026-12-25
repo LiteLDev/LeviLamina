@@ -8,6 +8,8 @@
 // auto generated forward declare list
 // clang-format off
 namespace ScriptModuleMinecraft { class ScriptActor; }
+namespace ScriptModuleMinecraft { struct ScriptActorData; }
+namespace Scripting { class WeakLifetimeScope; }
 namespace Scripting { struct InterfaceBinding; }
 // clang-format on
 
@@ -17,9 +19,18 @@ struct ScriptEntityHitInformation {
 public:
     // member variables
     // NOLINTBEGIN
-    ::ll::
-        TypedStorage<8, 40, ::std::optional<::Scripting::StrongTypedObjectHandle<::ScriptModuleMinecraft::ScriptActor>>>
-            mActor;
+    ::std::optional<::Scripting::StrongTypedObjectHandle<::ScriptModuleMinecraft::ScriptActor>> mActor;
+    // NOLINTEND
+
+public:
+    // special member functions without symbols
+    // NOLINTBEGIN
+    ScriptEntityHitInformation() = default;
+
+    ScriptEntityHitInformation(
+        ::std::optional<::ScriptModuleMinecraft::ScriptActorData> const&,
+        ::Scripting::WeakLifetimeScope const&
+    );
     // NOLINTEND
 
 public:

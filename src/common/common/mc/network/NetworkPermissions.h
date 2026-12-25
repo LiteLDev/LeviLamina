@@ -6,6 +6,14 @@ struct NetworkPermissions {
 public:
     // member variables
     // NOLINTBEGIN
-    ::ll::TypedStorage<1, 1, bool> serverAuthSoundEnabled;
+    bool serverAuthSoundEnabled;
+    // NOLINTEND
+
+public:
+    // special member functions without symbols
+    // NOLINTBEGIN
+    NetworkPermissions() = default;
+
+    explicit NetworkPermissions(bool);
     // NOLINTEND
 };

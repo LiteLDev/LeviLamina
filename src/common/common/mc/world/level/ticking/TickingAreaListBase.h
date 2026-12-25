@@ -7,6 +7,9 @@
 class BlockPos;
 class ITickingArea;
 class LevelStorage;
+#if defined(LL_PLAT_A)
+class Random;
+#endif
 class Vec3;
 struct ActorUniqueID;
 struct TickingAreaDescription;
@@ -20,7 +23,7 @@ public:
 public:
     // member variables
     // NOLINTBEGIN
-    ::ll::TypedStorage<8, 24, ::std::vector<::std::shared_ptr<::ITickingArea>>> mTickingAreas;
+    ::std::vector<::std::shared_ptr<::ITickingArea>> mTickingAreas;
     // NOLINTEND
 
 public:
@@ -38,11 +41,21 @@ public:
 public:
     // member functions
     // NOLINTBEGIN
+#if defined(LL_PLAT_A)
+    MCNAPI uint countEntityTickingAreas() const;
+
+    MCNAPI void destroyAreas();
+#endif
+
     MCNAPI ::std::vector<::std::shared_ptr<::ITickingArea>> findStandaloneAreasContaining(::BlockPos const& position);
 
     MCNAPI ::std::vector<::std::shared_ptr<::ITickingArea>> findStandaloneAreasNamed(::std::string const& name) const;
 
     MCNAPI ::std::shared_ptr<::ITickingArea> getAreaFor(::ActorUniqueID const& entityId) const;
+
+#if defined(LL_PLAT_A)
+    MCNAPI ::std::vector<::std::shared_ptr<::ITickingArea>> const& getAreas() const;
+#endif
 
     MCNAPI ::std::vector<::TickingAreaDescription> getStandaloneTickingAreaDescriptions() const;
 
@@ -50,12 +63,16 @@ public:
 
     MCNAPI ::std::vector<::TickingAreaDescription>
     removeAreas(::std::vector<::std::shared_ptr<::ITickingArea>> const& areasToRemove, ::LevelStorage& levelStorage);
+
+#if defined(LL_PLAT_A)
+    MCNAPI void tickSeasons(::Random& random);
+#endif
     // NOLINTEND
 
 public:
     // destructor thunk
     // NOLINTBEGIN
-    MCNAPI void $dtor();
+    MCNAPI void $destructor();
     // NOLINTEND
 
 public:
@@ -66,8 +83,6 @@ public:
         ::std::function<void(::ITickingArea const&)> requeue,
         ::LevelStorage&                              levelStorage
     );
-
-
     // NOLINTEND
 
 public:

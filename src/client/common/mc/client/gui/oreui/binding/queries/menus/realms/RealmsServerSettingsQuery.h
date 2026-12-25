@@ -24,25 +24,22 @@ class RealmsServerSettingsQuery : public ::OreUI::QueryBase<::OreUI::RealmsServe
 public:
     // member variables
     // NOLINTBEGIN
-    ::ll::TypedStorage<8, 24, ::Bedrock::NotNullNonOwnerPtr<::Realms::RealmsServerSettingsManager>>
-        mRealmsServerSettingsManager;
-    ::ll::TypedStorage<
-        8,
-        176,
-        ::OreUI::Property<::Realms::FetchingRealmsServerSettingsState, ::Realms::FetchingRealmsServerSettingsState>>
-        mFetchingRealmsServerSettingsState;
-    ::ll::TypedStorage<8, 176, ::OreUI::Property<::Realms::RealmsServerMode, ::Realms::RealmsServerMode>>
-                                                                                              mRealmsServerMode;
-    ::ll::TypedStorage<8, 944, ::OreUI::RealmsServerSettingsSliderData>                       mRealmsPlayerCount;
-    ::ll::TypedStorage<8, 944, ::OreUI::RealmsServerSettingsSliderData>                       mRealmsRenderDistance;
-    ::ll::TypedStorage<8, 944, ::OreUI::RealmsServerSettingsSliderData>                       mRealmsSimDistance;
-    ::ll::TypedStorage<8, 176, ::OreUI::Property<::Realms::RealmsTier, ::Realms::RealmsTier>> mRealmsTier;
-    ::ll::TypedStorage<8, 16, ::Bedrock::PubSub::Subscription> mRealmsServerModeChangedSubscription;
+    ::Bedrock::NotNullNonOwnerPtr<::Realms::RealmsServerSettingsManager> mRealmsServerSettingsManager;
+    ::OreUI::Property<::Realms::FetchingRealmsServerSettingsState, ::Realms::FetchingRealmsServerSettingsState>
+                                                                              mFetchingRealmsServerSettingsState;
+    ::OreUI::Property<::Realms::RealmsServerMode, ::Realms::RealmsServerMode> mRealmsServerMode;
+    ::OreUI::RealmsServerSettingsSliderData                                   mRealmsPlayerCount;
+    ::OreUI::RealmsServerSettingsSliderData                                   mRealmsRenderDistance;
+    ::OreUI::RealmsServerSettingsSliderData                                   mRealmsSimDistance;
+    ::OreUI::Property<::Realms::RealmsTier, ::Realms::RealmsTier>             mRealmsTier;
+    ::Bedrock::PubSub::Subscription                                           mRealmsServerModeChangedSubscription;
     // NOLINTEND
 
 public:
-    // prevent constructor by default
-    RealmsServerSettingsQuery();
+    // virtual functions
+    // NOLINTBEGIN
+    virtual ~RealmsServerSettingsQuery() /*override*/ = default;
+    // NOLINTEND
 
 public:
     // member functions
@@ -53,15 +50,39 @@ public:
     // NOLINTEND
 
 public:
+    // prevent constructor by default
+    // NOLINTBEGIN
+    RealmsServerSettingsQuery();
+    // NOLINTEND
+
+public:
     // static variables
     // NOLINTBEGIN
-    MCNAPI static ::std::add_lvalue_reference_t<char const[]> NAME();
+    MCNAPI static ::std::add_lvalue_reference_t<char const[26]> NAME();
     // NOLINTEND
 
 public:
     // constructor thunks
     // NOLINTBEGIN
-    MCNAPI void* $ctor(::OreUI::GameDependencies const& game);
+    MCNAPI void* $constructor(::OreUI::GameDependencies const& game);
+    // NOLINTEND
+
+public:
+    // destructor thunk
+    // NOLINTBEGIN
+#if defined(LL_PLAT_A)
+    MCNAPI void $destructor();
+#endif
+    // NOLINTEND
+
+public:
+    // vftables
+    // NOLINTBEGIN
+#if defined(LL_PLAT_A)
+    MCNAPI static void** $vftable();
+
+    MCNAPI static void** $vftableForPropertyObject();
+#endif
     // NOLINTEND
 };
 

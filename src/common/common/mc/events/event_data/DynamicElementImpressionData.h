@@ -11,15 +11,18 @@ struct DynamicElementImpressionData : public ::Social::Events::DynamicElementDat
 public:
     // member variables
     // NOLINTBEGIN
-    ::ll::UntypedStorage<8, 8> mUnke74bba;
-    ::ll::UntypedStorage<8, 8> mUnk6aadf6;
+    ::ll::UntypedStorage<8, 8> mUnkeda358;
+    ::ll::UntypedStorage<8, 8> mUnkbd6d86;
     // NOLINTEND
 
 public:
     // prevent constructor by default
+    // NOLINTBEGIN
+#if !defined(LL_PLAT_A)
     DynamicElementImpressionData& operator=(DynamicElementImpressionData const&);
-    DynamicElementImpressionData(DynamicElementImpressionData const&);
     DynamicElementImpressionData();
+#endif
+    // NOLINTEND
 };
 
 } // namespace Social::Events

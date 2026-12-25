@@ -2,4 +2,7 @@
 
 #include "mc/_HeaderOutputPredefine.h"
 
-struct BiomeMusicComponent {};
+// auto generated inclusion list
+#include "mc/world/level/biome/components/BiomeComponentBase.h"
+
+struct BiomeMusicComponent : public ::BiomeComponentBase {};

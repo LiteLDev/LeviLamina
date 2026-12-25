@@ -20,27 +20,18 @@ class DownloadableTemplateManagerBase : public ::Bedrock::EnableNonOwnerReferenc
 public:
     // member variables
     // NOLINTBEGIN
-    ::ll::TypedStorage<8, 16, ::std::shared_ptr<bool>>         mExistenceTracker;
-    ::ll::TypedStorage<8, 8, ::std::unique_ptr<::IDlcBatcher>> mDLCBatcher;
-    ::ll::TypedStorage<
-        8,
-        16,
-        ::std::map<::std::string, ::std::function<void(::std::optional<::World::DownloadWorldTemplateError>)>>>
-                                                     mDownloadCallbacks;
-    ::ll::TypedStorage<1, 1, bool>                   mCancelDownloadRequestedByUser;
-    ::ll::TypedStorage<8, 8, ::IContentAcquisition&> mContentAquisition;
+    ::std::shared_ptr<bool>          mExistenceTracker;
+    ::std::unique_ptr<::IDlcBatcher> mDLCBatcher;
+    ::std::map<::std::string, ::std::function<void(::std::optional<::World::DownloadWorldTemplateError>)>>
+                           mDownloadCallbacks;
+    bool                   mCancelDownloadRequestedByUser;
+    ::IContentAcquisition& mContentAquisition;
     // NOLINTEND
-
-public:
-    // prevent constructor by default
-    DownloadableTemplateManagerBase& operator=(DownloadableTemplateManagerBase const&);
-    DownloadableTemplateManagerBase(DownloadableTemplateManagerBase const&);
-    DownloadableTemplateManagerBase();
 
 public:
     // virtual functions
     // NOLINTBEGIN
-    virtual ~DownloadableTemplateManagerBase() /*override*/ = default;
+    virtual ~DownloadableTemplateManagerBase() /*override*/;
 
     virtual ::std::optional<::World::DownloadWorldTemplateError> downloadWorldTemplate(
         ::std::string const&                                                        templateId,
@@ -58,6 +49,13 @@ public:
         ::IContentAcquisition&                                   contentAquisition
     );
 
+#if defined(LL_PLAT_A)
+    MCNAPI void _notifyDownloadCallbackAndRelease(
+        ::std::string const&                                 templateId,
+        ::std::optional<::World::DownloadWorldTemplateError> error
+    );
+#endif
+
     MCNAPI bool canDownloadBeCancelled(::std::string const& templateId) const;
 
     MCNAPI void cancelDownload(::std::string const& templateId);
@@ -72,12 +70,26 @@ public:
     // NOLINTEND
 
 public:
+    // prevent constructor by default
+    // NOLINTBEGIN
+    DownloadableTemplateManagerBase& operator=(DownloadableTemplateManagerBase const&);
+    DownloadableTemplateManagerBase();
+    DownloadableTemplateManagerBase(DownloadableTemplateManagerBase const&);
+    // NOLINTEND
+
+public:
     // constructor thunks
     // NOLINTBEGIN
-    MCNAPI void* $ctor(
+    MCNAPI void* $constructor(
         ::Bedrock::NotNullNonOwnerPtr<::IStoreCatalogRepository> storeCatalogRepository,
         ::IContentAcquisition&                                   contentAquisition
     );
+    // NOLINTEND
+
+public:
+    // destructor thunk
+    // NOLINTBEGIN
+    MCNAPI void $destructor();
     // NOLINTEND
 
 public:
@@ -89,6 +101,14 @@ public:
     );
 
     MCNAPI void $_templateDownloadedCallback(::std::string const& templateId, bool success);
+    // NOLINTEND
+
+public:
+    // vftables
+    // NOLINTBEGIN
+#if defined(LL_PLAT_A)
+    MCNAPI static void** $vftable();
+#endif
     // NOLINTEND
 };
 

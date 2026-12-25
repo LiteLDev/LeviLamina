@@ -8,25 +8,55 @@ class ZipProgress {
 public:
     // member variables
     // NOLINTBEGIN
-    ::ll::TypedStorage<4, 4, ::std::atomic<uint>> mFilesDone;
-    ::ll::TypedStorage<4, 4, ::std::atomic<uint>> mFilesSkipped;
-    ::ll::TypedStorage<4, 4, ::std::atomic<uint>> mTotalFiles;
+    ::std::atomic<uint> mFilesDone;
+    ::std::atomic<uint> mFilesSkipped;
+    ::std::atomic<uint> mTotalFiles;
     // NOLINTEND
 
 public:
     // virtual functions
     // NOLINTBEGIN
-    virtual ~ZipProgress() = default;
+    virtual ~ZipProgress();
 
     virtual void clear();
+    // NOLINTEND
+
+public:
+    // member functions
+    // NOLINTBEGIN
+#if defined(LL_PLAT_A)
+    MCNAPI ZipProgress();
+#endif
+    // NOLINTEND
+
+public:
+    // special member functions without symbols
+    // NOLINTBEGIN
+#if !defined(LL_PLAT_A)
+    ZipProgress() = default;
+#endif
+    // NOLINTEND
+
+public:
+    // constructor thunks
+    // NOLINTBEGIN
+#if defined(LL_PLAT_A)
+    MCNAPI void* $constructor();
+#endif
+    // NOLINTEND
+
+public:
+    // destructor thunk
+    // NOLINTBEGIN
+#if defined(LL_PLAT_A)
+    MCNAPI void $destructor();
+#endif
     // NOLINTEND
 
 public:
     // virtual function thunks
     // NOLINTBEGIN
     MCNAPI void $clear();
-
-
     // NOLINTEND
 
 public:

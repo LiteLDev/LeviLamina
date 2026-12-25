@@ -15,14 +15,22 @@ struct ScriptMusicOptions {
 public:
     // member variables
     // NOLINTBEGIN
-    ::ll::TypedStorage<4, 8, ::std::optional<float>> mVolume;
-    ::ll::TypedStorage<4, 8, ::std::optional<float>> mFade;
-    ::ll::TypedStorage<1, 2, ::std::optional<bool>>  mLoop;
+    ::std::optional<float> mVolume;
+    ::std::optional<float> mFade;
+    ::std::optional<bool>  mLoop;
     // NOLINTEND
 
 public:
     // member functions
     // NOLINTBEGIN
+#if defined(LL_PLAT_A)
+    MCNAPI float getFade() const;
+
+    MCNAPI bool getLoop() const;
+
+    MCNAPI float getVolume() const;
+#endif
+
     MCNAPI ::std::optional<::Scripting::PropertyOutOfBoundsError> validate() const;
     // NOLINTEND
 

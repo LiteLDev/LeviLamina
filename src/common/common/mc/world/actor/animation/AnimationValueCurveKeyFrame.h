@@ -6,7 +6,15 @@ class AnimationValueCurveKeyFrame {
 public:
     // member variables
     // NOLINTBEGIN
-    ::ll::TypedStorage<4, 4, float> mInputValue;
-    ::ll::TypedStorage<4, 4, float> mOutputValue;
+    float mInputValue;
+    float mOutputValue;
+    // NOLINTEND
+
+public:
+    // special member functions without symbols
+    // NOLINTBEGIN
+    AnimationValueCurveKeyFrame() = default;
+
+    AnimationValueCurveKeyFrame(float, float);
     // NOLINTEND
 };

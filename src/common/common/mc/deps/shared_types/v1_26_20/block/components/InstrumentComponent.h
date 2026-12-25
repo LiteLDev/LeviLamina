@@ -21,8 +21,7 @@ public:
 public:
     // member variables
     // NOLINTBEGIN
-    ::ll::TypedStorage<1, 4, ::std::array<::std::optional<::SharedTypes::v1_26_20::NoteBlockInstrument>, 2>>
-        mInstruments;
+    ::std::array<::std::optional<::SharedTypes::v1_26_20::NoteBlockInstrument>, 2> mInstruments;
     // NOLINTEND
 
 public:
@@ -34,7 +33,7 @@ public:
 public:
     // static variables
     // NOLINTBEGIN
-    MCNAPI static ::std::string_view const& NameId();
+    LL_PLATVAL_CA(MCAPI, MCNAPI) static ::std::string_view const& NameId();
     // NOLINTEND
 };
 

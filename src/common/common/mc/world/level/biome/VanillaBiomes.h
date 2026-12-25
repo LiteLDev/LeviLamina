@@ -8,6 +8,9 @@
 // auto generated forward declare list
 // clang-format off
 class BaseGameVersion;
+#if defined(LL_PLAT_A)
+class BiomeComponentFactory;
+#endif
 class BiomeRegistry;
 class Experiments;
 class IWorldRegistriesProvider;
@@ -23,9 +26,14 @@ public:
     // NOLINTBEGIN
     MCNAPI static void initBiomeComponentGlue(::BiomeJsonDocumentGlue& biomeJsonDocumentGlue);
 
+#if defined(LL_PLAT_A)
+    MCNAPI static void initBiomeComponents(::BiomeComponentFactory& factory);
+#endif
+
     MCNAPI static void initBiomeDimensionComponent(::BiomeRegistry& registry);
 
-    MCNAPI static void initBiomes(
+    LL_PLATVAL_CA(MCAPI, MCNAPI)
+    static void initBiomes(
         ::BiomeRegistry&         registry,
         ::SpawnSettings const&   spawnSettings,
         ::BaseGameVersion const& baseGameVersion,
@@ -38,6 +46,10 @@ public:
     initSurfaceBuilders(::SurfaceBuilderRegistry& registry, ::BaseGameVersion const& baseGameVersion);
 
     MCNAPI static void initVanillaBiomeTypeComponent(::BiomeRegistry& registry);
+
+#if defined(LL_PLAT_A)
+    MCNAPI static void shutdownBiomes();
+#endif
     // NOLINTEND
 
 public:

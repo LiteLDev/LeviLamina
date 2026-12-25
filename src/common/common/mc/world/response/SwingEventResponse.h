@@ -3,15 +3,18 @@
 #include "mc/_HeaderOutputPredefine.h"
 
 // auto generated inclusion list
+#if !defined(LL_PLAT_A)
+#include "mc/deps/shared_types/legacy/response/EventResponseBase.h"
+#endif
 #include "mc/util/Factory.h"
-#include "mc/util/json_util/JsonSchemaObjectNode.h"
 #include "mc/world/response/EventResponse.h"
 
 // auto generated forward declare list
 // clang-format off
 class RenderParams;
-struct EventResponseCollection;
 namespace JsonUtil { class EmptyClass; }
+namespace JsonUtil { template <typename T0, typename T1> class JsonSchemaObjectNode; }
+struct EventResponseCollection;
 // clang-format on
 
 class SwingEventResponse : public ::EventResponse {
@@ -26,6 +29,8 @@ public:
         ::std::shared_ptr<::JsonUtil::JsonSchemaObjectNode<::JsonUtil::EmptyClass, ::EventResponseCollection>>& root,
         ::Factory<::EventResponse> const&                                                                       factory
     ) const /*override*/;
+
+    virtual ~SwingEventResponse() /*override*/ = default;
     // NOLINTEND
 
 public:
@@ -45,8 +50,6 @@ public:
         ::std::shared_ptr<::JsonUtil::JsonSchemaObjectNode<::JsonUtil::EmptyClass, ::EventResponseCollection>>& root,
         ::Factory<::EventResponse> const&                                                                       factory
     ) const;
-
-
     // NOLINTEND
 
 public:

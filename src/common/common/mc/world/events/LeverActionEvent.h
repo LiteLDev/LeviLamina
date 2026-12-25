@@ -15,9 +15,21 @@ struct LeverActionEvent {
 public:
     // member variables
     // NOLINTBEGIN
-    ::ll::TypedStorage<8, 16, ::std::shared_ptr<::BlockSourceHandle>> mBlockSourceHandle;
-    ::ll::TypedStorage<4, 12, ::BlockPos const>                       mLeverBlockPos;
-    ::ll::TypedStorage<1, 1, bool>                                    mIsPowered;
-    ::ll::TypedStorage<8, 24, ::WeakEntityRef>                        mPlayerRef;
+    ::std::shared_ptr<::BlockSourceHandle> mBlockSourceHandle;
+    ::BlockPos const                       mLeverBlockPos;
+    bool                                   mIsPowered;
+    ::WeakEntityRef                        mPlayerRef;
+    // NOLINTEND
+
+public:
+    // member functions
+    // NOLINTBEGIN
+    MCNAPI ~LeverActionEvent();
+    // NOLINTEND
+
+public:
+    // destructor thunk
+    // NOLINTBEGIN
+    MCNAPI void $destructor();
     // NOLINTEND
 };

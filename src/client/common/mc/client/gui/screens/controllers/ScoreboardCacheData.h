@@ -9,9 +9,35 @@ struct ScoreboardCacheData {
 public:
     // member variables
     // NOLINTBEGIN
-    ::ll::TypedStorage<8, 32, ::std::string>             mName;
-    ::ll::TypedStorage<8, 8, int64>                      mId;
-    ::ll::TypedStorage<8, 32, ::std::string>             mScore;
-    ::ll::TypedStorage<1, 1, ::IdentityDefinition::Type> mType;
+    ::std::string              mName;
+    int64                      mId;
+    ::std::string              mScore;
+    ::IdentityDefinition::Type mType;
+    // NOLINTEND
+
+public:
+    // member functions
+    // NOLINTBEGIN
+    MCNAPI ~ScoreboardCacheData();
+
+#if defined(LL_PLAT_C)
+    MCNAPI ::ScoreboardCacheData& operator=(::ScoreboardCacheData&&);
+#endif
+    // NOLINTEND
+
+public:
+    // prevent constructor by default
+    // NOLINTBEGIN
+#if defined(LL_PLAT_C)
+    ScoreboardCacheData& operator=(ScoreboardCacheData const&);
+    ScoreboardCacheData();
+    ScoreboardCacheData(ScoreboardCacheData const&);
+#endif
+    // NOLINTEND
+
+public:
+    // destructor thunk
+    // NOLINTBEGIN
+    MCNAPI void $destructor();
     // NOLINTEND
 };

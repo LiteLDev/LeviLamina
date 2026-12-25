@@ -2,4 +2,7 @@
 
 #include "mc/_HeaderOutputPredefine.h"
 
-class TTSEventManager {};
+// auto generated inclusion list
+#include "mc/deps/application/AppPlatformListener.h"
+
+class TTSEventManager : public ::AppPlatformListener {};

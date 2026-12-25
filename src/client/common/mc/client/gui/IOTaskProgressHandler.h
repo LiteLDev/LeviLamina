@@ -16,20 +16,16 @@ class IOTaskProgressHandler : public ::ProgressHandler {
 public:
     // member variables
     // NOLINTBEGIN
-    ::ll::TypedStorage<8, 32, ::std::string>                              mTitle;
-    ::ll::TypedStorage<8, 16, ::std::shared_ptr<::std::function<void()>>> mIOTaskWorkCallbackSharedPtr;
-    ::ll::TypedStorage<8, 8, ::std::unique_ptr<::TaskGroup>>              mIOTaskGroup;
-    ::ll::TypedStorage<1, 1, bool>                                        mComplete;
+    ::std::string                              mTitle;
+    ::std::shared_ptr<::std::function<void()>> mIOTaskWorkCallbackSharedPtr;
+    ::std::unique_ptr<::TaskGroup>             mIOTaskGroup;
+    bool                                       mComplete;
     // NOLINTEND
-
-public:
-    // prevent constructor by default
-    IOTaskProgressHandler();
 
 public:
     // virtual functions
     // NOLINTBEGIN
-    virtual ~IOTaskProgressHandler() /*override*/ = default;
+    virtual ~IOTaskProgressHandler() /*override*/;
 
     virtual void onStart(::MinecraftScreenModel& minecraftScreenModel) /*override*/;
 
@@ -55,9 +51,23 @@ public:
     // NOLINTEND
 
 public:
+    // prevent constructor by default
+    // NOLINTBEGIN
+    IOTaskProgressHandler();
+    // NOLINTEND
+
+public:
     // constructor thunks
     // NOLINTBEGIN
-    MCNAPI void* $ctor(::std::string const& title, ::std::function<void()> ioTaskWorkCallback);
+    MCNAPI void* $constructor(::std::string const& title, ::std::function<void()> ioTaskWorkCallback);
+    // NOLINTEND
+
+public:
+    // destructor thunk
+    // NOLINTBEGIN
+#if defined(LL_PLAT_A)
+    MCNAPI void $destructor();
+#endif
     // NOLINTEND
 
 public:
@@ -78,5 +88,13 @@ public:
     MCNAPI ::std::string $getTitleText() const;
 
     MCNAPI ::std::string $getName() const;
+    // NOLINTEND
+
+public:
+    // vftables
+    // NOLINTBEGIN
+#if defined(LL_PLAT_A)
+    MCNAPI static void** $vftable();
+#endif
     // NOLINTEND
 };

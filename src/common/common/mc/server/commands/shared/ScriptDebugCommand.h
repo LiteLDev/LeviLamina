@@ -4,6 +4,10 @@
 
 // auto generated inclusion list
 #include "mc/server/commands/Command.h"
+#if !defined(LL_PLAT_A)
+#include "mc/server/commands/CommandFlag.h"
+#include "mc/server/commands/CommandPermissionLevel.h"
+#endif
 
 // auto generated forward declare list
 // clang-format off
@@ -39,8 +43,20 @@ public:
     };
 
 public:
+    // virtual functions
+    // NOLINTBEGIN
+#if defined(LL_PLAT_A)
+    virtual ~ScriptDebugCommand() /*override*/ = default;
+#endif
+    // NOLINTEND
+
+public:
     // member functions
     // NOLINTBEGIN
+#if defined(LL_PLAT_A)
+    MCNAPI ScriptDebugCommand();
+#endif
+
     MCNAPI void _handleDebuggerAttach(
         ::IScriptDebugger*                   debugger,
         ::std::string const&                 locPrefix,
@@ -64,4 +80,37 @@ public:
         ::CommandOutput&                     output
     ) const;
     // NOLINTEND
+
+public:
+    // special member functions without symbols
+    // NOLINTBEGIN
+#if !defined(LL_PLAT_A)
+    ScriptDebugCommand() = default;
+#endif
+    // NOLINTEND
+
+public:
+    // constructor thunks
+    // NOLINTBEGIN
+#if defined(LL_PLAT_A)
+    MCNAPI void* $constructor();
+#endif
+    // NOLINTEND
+
+public:
+    // vftables
+    // NOLINTBEGIN
+#if defined(LL_PLAT_A)
+    MCNAPI static void** $vftable();
+#endif
+    // NOLINTEND
 };
+#if defined(LL_PLAT_C)
+
+// clang-format off
+template <>
+MCAPI ::ll::type_id_ref Bedrock::typeid_storage_impl<class CommandRegistry, ::ScriptDebugCommand::DebuggerAction>();
+template <>
+MCAPI ::ll::type_id_ref Bedrock::typeid_storage_impl<class CommandRegistry, ::ScriptDebugCommand::Mode>();
+// clang-format on
+#endif

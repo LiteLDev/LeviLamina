@@ -6,7 +6,7 @@ struct PassengerYRotLimitComponent {
 public:
     // member variables
     // NOLINTBEGIN
-    ::ll::TypedStorage<4, 4, float> mPassengerYRotLimit;
-    ::ll::TypedStorage<4, 4, float> mLockedBodyYRot;
+    float mPassengerYRotLimit;
+    float mLockedBodyYRot;
     // NOLINTEND
 };

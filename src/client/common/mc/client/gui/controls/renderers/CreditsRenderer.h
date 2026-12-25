@@ -25,72 +25,86 @@ public:
     // clang-format on
 
     // CreditsRenderer inner types define
+#if defined(LL_PLAT_C)
+    using clock_type = ::std::chrono::steady_clock;
+
+    using duration_sec = ::std::chrono::duration<float, ::std::ratio<1, 1>>;
+#endif
+
     struct CreditsContent {
     public:
         // CreditsContent inner types define
-        enum class Type : int {
-            Text  = 0,
-            Image = 1,
+        enum class Type : LL_PLATVAL_SC(uint, int){
+            TEXT  = 0,
+            IMAGE = 1,
         };
 
     public:
         // member variables
         // NOLINTBEGIN
-        ::ll::TypedStorage<4, 4, ::CreditsRenderer::CreditsContent::Type> mType;
-        ::ll::TypedStorage<4, 4, int>                                     mHeight;
-        ::ll::TypedStorage<4, 4, int>                                     mPaddingAfter;
-        ::ll::TypedStorage<8, 32, ::std::string>                          mText;
-        ::ll::TypedStorage<1, 1, bool>                                    mCentered;
-        ::ll::TypedStorage<8, 32, ::mce::TexturePtr>                      mTexturePtr;
+        ::CreditsRenderer::CreditsContent::Type mType;
+        int                                     mHeight;
+        int                                     mPaddingAfter;
+        ::std::string                           mText;
+        bool                                    mCentered;
+        ::mce::TexturePtr                       mTexturePtr;
         // NOLINTEND
-
-    public:
-        // prevent constructor by default
-        CreditsContent();
 
     public:
         // member functions
         // NOLINTBEGIN
+#if defined(LL_PLAT_C)
         MCNAPI CreditsContent(::std::string const& text, int height, bool centered, int paddingAfter);
+#endif
+        // NOLINTEND
+
+    public:
+        // special member functions without symbols
+        // NOLINTBEGIN
+        CreditsContent(::mce::TexturePtr const&, int, int);
+
+#if defined(LL_PLAT_A)
+        CreditsContent(::std::string const& text, int height, bool centered, int paddingAfter);
+#endif
+        // NOLINTEND
+
+    public:
+        // prevent constructor by default
+        // NOLINTBEGIN
+        CreditsContent();
         // NOLINTEND
 
     public:
         // constructor thunks
         // NOLINTBEGIN
-        MCNAPI void* $ctor(::std::string const& text, int height, bool centered, int paddingAfter);
+#if defined(LL_PLAT_C)
+        MCNAPI void* $constructor(::std::string const& text, int height, bool centered, int paddingAfter);
+#endif
         // NOLINTEND
     };
-
-    using clock_type = ::std::chrono::steady_clock;
-
-    using duration_sec = ::std::chrono::duration<float, ::std::ratio<1, 1>>;
 
 public:
     // member variables
     // NOLINTBEGIN
-    ::ll::TypedStorage<1, 1, bool>                                              mInitialized;
-    ::ll::TypedStorage<4, 8, ::glm::vec2>                                       mOwnerSize;
-    ::ll::TypedStorage<8, 24, ::std::vector<::CreditsRenderer::CreditsContent>> mContent;
-    ::ll::TypedStorage<4, 4, uint>                                              mIndex;
-    ::ll::TypedStorage<4, 4, float>                                             mCurrentOffset;
-    ::ll::TypedStorage<8, 32, ::std::string>                                    mPlayerName;
-    ::ll::TypedStorage<4, 4, float>                                             mScrollSpeed;
-    ::ll::TypedStorage<1, 1, bool>                                              mFinished;
-    ::ll::TypedStorage<8, 24, ::std::vector<::ScreenEvent>>                     mScreenEvents;
-    ::ll::TypedStorage<4, 4, uint>                                              mCreditsEndEventId;
-    ::ll::TypedStorage<8, 8, double>                                            mTimeNowSeconds;
-    ::ll::TypedStorage<8, 8, double>                                            mTimeLastSeconds;
-    ::ll::TypedStorage<8, 8, double>                                            mDeltaTimeSeconds;
+    bool                                             mInitialized;
+    ::glm::vec2                                      mOwnerSize;
+    ::std::vector<::CreditsRenderer::CreditsContent> mContent;
+    uint                                             mIndex;
+    float                                            mCurrentOffset;
+    ::std::string                                    mPlayerName;
+    float                                            mScrollSpeed;
+    bool                                             mFinished;
+    ::std::vector<::ScreenEvent>                     mScreenEvents;
+    uint                                             mCreditsEndEventId;
+    double                                           mTimeNowSeconds;
+    double                                           mTimeLastSeconds;
+    double                                           mDeltaTimeSeconds;
     // NOLINTEND
-
-public:
-    // prevent constructor by default
-    CreditsRenderer();
 
 public:
     // virtual functions
     // NOLINTBEGIN
-    virtual ~CreditsRenderer() /*override*/ = default;
+    virtual ~CreditsRenderer() /*override*/;
 
     virtual ::std::shared_ptr<::UICustomRenderer> clone() const /*override*/;
 
@@ -108,14 +122,38 @@ public:
     // NOLINTBEGIN
     MCNAPI explicit CreditsRenderer(::UIResolvedDef const& def);
 
+#if defined(LL_PLAT_A)
+    MCNAPI void _loadImageFile(::IClientInstance& client, ::UIControl& owner, ::std::string const& filePath);
+
+    MCNAPI void _loadJsonFile(::IClientInstance& client, ::UIControl& owner, ::std::string const& filePath);
+
+    MCNAPI void _loadTextFile(::IClientInstance& client, ::UIControl& owner, ::std::string const& filePath);
+#endif
+
+#if defined(LL_PLAT_C)
     MCNAPI void
     _parseFiles(::IClientInstance& client, ::UIControl& owner, ::std::vector<::std::string> const& filePaths);
+#endif
+    // NOLINTEND
+
+public:
+    // prevent constructor by default
+    // NOLINTBEGIN
+    CreditsRenderer();
     // NOLINTEND
 
 public:
     // constructor thunks
     // NOLINTBEGIN
-    MCNAPI void* $ctor(::UIResolvedDef const& def);
+    MCNAPI void* $constructor(::UIResolvedDef const& def);
+    // NOLINTEND
+
+public:
+    // destructor thunk
+    // NOLINTBEGIN
+#if defined(LL_PLAT_A)
+    MCNAPI void $destructor();
+#endif
     // NOLINTEND
 
 public:

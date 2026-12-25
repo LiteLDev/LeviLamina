@@ -35,6 +35,6 @@ public:
 public:
     // member variables
     // NOLINTBEGIN
-    ::ll::TypedStorage<4, 4, ::LegacyMolangVariableComponent::VariableUpdateType> mVariableUpdateType;
+    ::LegacyMolangVariableComponent::VariableUpdateType mVariableUpdateType;
     // NOLINTEND
 };

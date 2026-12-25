@@ -9,6 +9,22 @@ class ActorGoalFactory : public ::EntityGoalFactory {
 public:
     // member variables
     // NOLINTBEGIN
-    ::ll::TypedStorage<1, 1, bool> mGenerateDoc;
+    bool mGenerateDoc;
+    // NOLINTEND
+
+public:
+    // special member functions without symbols
+    // NOLINTBEGIN
+    explicit ActorGoalFactory(bool);
+
+    ActorGoalFactory(::ActorGoalFactory const&) = default;
+
+    ::ActorGoalFactory& operator=(::ActorGoalFactory const&) = default;
+    // NOLINTEND
+
+public:
+    // prevent constructor by default
+    // NOLINTBEGIN
+    ActorGoalFactory();
     // NOLINTEND
 };

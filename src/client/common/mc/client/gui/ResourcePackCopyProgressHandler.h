@@ -4,7 +4,6 @@
 
 // auto generated inclusion list
 #include "mc/client/gui/ProgressHandler.h"
-#include "mc/deps/core/file/PathBuffer.h"
 #include "mc/deps/core/threading/Async.h"
 #include "mc/deps/core/utility/NonOwnerPointer.h"
 #include "mc/world/actor/player/LoadingState.h"
@@ -15,26 +14,23 @@ class IEntitlementManager;
 class IResourcePackRepository;
 class MinecraftScreenModel;
 class TaskGroup;
+namespace Core { template <typename T0> class PathBuffer; }
 // clang-format on
 
 class ResourcePackCopyProgressHandler : public ::ProgressHandler {
 public:
     // member variables
     // NOLINTBEGIN
-    ::ll::TypedStorage<8, 32, ::std::string>                     mLevelID;
-    ::ll::TypedStorage<8, 16, ::Bedrock::Threading::Async<void>> mFuture;
-    ::ll::TypedStorage<8, 64, ::std::function<void()>>           mCallback;
-    ::ll::TypedStorage<8, 8, ::std::unique_ptr<::TaskGroup>>     mIOTaskGroup;
+    ::std::string                     mLevelID;
+    ::Bedrock::Threading::Async<void> mFuture;
+    ::std::function<void()>           mCallback;
+    ::std::unique_ptr<::TaskGroup>    mIOTaskGroup;
     // NOLINTEND
-
-public:
-    // prevent constructor by default
-    ResourcePackCopyProgressHandler();
 
 public:
     // virtual functions
     // NOLINTBEGIN
-    virtual ~ResourcePackCopyProgressHandler() /*override*/ = default;
+    virtual ~ResourcePackCopyProgressHandler() /*override*/;
 
     virtual void onStart(::MinecraftScreenModel& minecraftScreenModel) /*override*/;
 
@@ -66,9 +62,23 @@ public:
     // NOLINTEND
 
 public:
+    // prevent constructor by default
+    // NOLINTBEGIN
+    ResourcePackCopyProgressHandler();
+    // NOLINTEND
+
+public:
     // constructor thunks
     // NOLINTBEGIN
-    MCNAPI void* $ctor(::std::string const& levelID, ::std::function<void()> callback);
+    MCNAPI void* $constructor(::std::string const& levelID, ::std::function<void()> callback);
+    // NOLINTEND
+
+public:
+    // destructor thunk
+    // NOLINTBEGIN
+#if defined(LL_PLAT_A)
+    MCNAPI void $destructor();
+#endif
     // NOLINTEND
 
 public:
@@ -89,5 +99,13 @@ public:
     MCNAPI ::std::string $getTitleText() const;
 
     MCNAPI ::std::string $getName() const;
+    // NOLINTEND
+
+public:
+    // vftables
+    // NOLINTBEGIN
+#if defined(LL_PLAT_A)
+    MCNAPI static void** $vftable();
+#endif
     // NOLINTEND
 };

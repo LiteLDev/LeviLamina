@@ -3,6 +3,9 @@
 #include "mc/_HeaderOutputPredefine.h"
 
 // auto generated inclusion list
+#if defined(LL_PLAT_S)
+#include "mc/deps/ecs/systems/ISystem.h"
+#endif
 #include "mc/deps/ecs/systems/ITickingSystem.h"
 
 // auto generated forward declare list
@@ -19,14 +22,8 @@ struct RunInitializers : public ::ITickingSystem {
 public:
     // member variables
     // NOLINTBEGIN
-    ::ll::TypedStorage<8, 8, ::EntitySystems&> mSystems;
+    ::EntitySystems& mSystems;
     // NOLINTEND
-
-public:
-    // prevent constructor by default
-    RunInitializers& operator=(RunInitializers const&);
-    RunInitializers(RunInitializers const&);
-    RunInitializers();
 
 public:
     // virtual functions
@@ -36,6 +33,22 @@ public:
     virtual void singleTick(::EntityRegistry& registry, ::EntityContext& entity) /*override*/;
 
     virtual void singleTick(::EntityRegistry& registry, ::StrictEntityContext& entityContext) /*override*/;
+
+    virtual ~RunInitializers() /*override*/ = default;
+    // NOLINTEND
+
+public:
+    // special member functions without symbols
+    // NOLINTBEGIN
+    explicit RunInitializers(::EntitySystems&);
+    // NOLINTEND
+
+public:
+    // prevent constructor by default
+    // NOLINTBEGIN
+    RunInitializers& operator=(RunInitializers const&);
+    RunInitializers();
+    RunInitializers(RunInitializers const&);
     // NOLINTEND
 
 public:
@@ -46,8 +59,14 @@ public:
     MCNAPI void $singleTick(::EntityRegistry& registry, ::EntityContext& entity);
 
     MCNAPI void $singleTick(::EntityRegistry& registry, ::StrictEntityContext& entityContext);
+    // NOLINTEND
 
-
+public:
+    // vftables
+    // NOLINTBEGIN
+#if defined(LL_PLAT_A)
+    MCNAPI static void** $vftable();
+#endif
     // NOLINTEND
 };
 

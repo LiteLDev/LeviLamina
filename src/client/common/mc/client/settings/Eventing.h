@@ -14,20 +14,41 @@ class Eventing {
 public:
     // member variables
     // NOLINTBEGIN
-    ::ll::TypedStorage<8, 8, ::IMinecraftEventing&> mMinecraftEventing;
-    ::ll::TypedStorage<8, 8, ::IClientInstance&>    mClient;
+    ::IMinecraftEventing& mMinecraftEventing;
+    ::IClientInstance&    mClient;
     // NOLINTEND
-
-public:
-    // prevent constructor by default
-    Eventing& operator=(Eventing const&);
-    Eventing(Eventing const&);
-    Eventing();
 
 public:
     // member functions
     // NOLINTBEGIN
+#if defined(LL_PLAT_A)
+    MCNAPI Eventing(::IMinecraftEventing& eventing, ::IClientInstance& client);
+#endif
+
     MCNAPI void fireEventSetValidForAchievements(bool currentlyValidForAchievements);
+    // NOLINTEND
+
+public:
+    // special member functions without symbols
+    // NOLINTBEGIN
+#if defined(LL_PLAT_C)
+    Eventing(::IMinecraftEventing& eventing, ::IClientInstance& client);
+#endif
+    // NOLINTEND
+
+public:
+    // prevent constructor by default
+    // NOLINTBEGIN
+    Eventing& operator=(Eventing const&);
+    Eventing();
+    // NOLINTEND
+
+public:
+    // constructor thunks
+    // NOLINTBEGIN
+#if defined(LL_PLAT_A)
+    MCNAPI void* $constructor(::IMinecraftEventing& eventing, ::IClientInstance& client);
+#endif
     // NOLINTEND
 };
 

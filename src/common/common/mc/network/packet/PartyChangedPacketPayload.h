@@ -9,6 +9,14 @@ struct PartyChangedPacketPayload {
 public:
     // member variables
     // NOLINTBEGIN
-    ::ll::TypedStorage<8, 48, ::std::optional<::PlayerPartyInfo>> mPartyInfo;
+    ::std::optional<::PlayerPartyInfo> mPartyInfo;
+    // NOLINTEND
+
+public:
+    // special member functions without symbols
+    // NOLINTBEGIN
+    PartyChangedPacketPayload() = default;
+
+    explicit PartyChangedPacketPayload(::std::optional<::PlayerPartyInfo>);
     // NOLINTEND
 };

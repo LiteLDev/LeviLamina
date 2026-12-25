@@ -5,4 +5,38 @@
 // auto generated inclusion list
 #include "mc/world/actor/ai/goal/LookAtActorGoal.h"
 
-class LookAtTargetGoal : public ::LookAtActorGoal {};
+// auto generated forward declare list
+// clang-format off
+class Mob;
+struct GoalId;
+// clang-format on
+
+class LookAtTargetGoal : public ::LookAtActorGoal {
+public:
+    // virtual functions
+    // NOLINTBEGIN
+    virtual ~LookAtTargetGoal() /*override*/ = default;
+    // NOLINTEND
+
+public:
+    // special member functions without symbols
+    // NOLINTBEGIN
+    explicit LookAtTargetGoal(::Mob&);
+
+    LookAtTargetGoal(::Mob& mob, ::std::string name, ::GoalId const& goalId);
+    // NOLINTEND
+
+public:
+    // prevent constructor by default
+    // NOLINTBEGIN
+    LookAtTargetGoal();
+    // NOLINTEND
+
+public:
+    // vftables
+    // NOLINTBEGIN
+#if defined(LL_PLAT_A)
+    MCNAPI static void** $vftable();
+#endif
+    // NOLINTEND
+};

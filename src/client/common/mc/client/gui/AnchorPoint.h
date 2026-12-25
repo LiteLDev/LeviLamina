@@ -4,7 +4,7 @@
 
 namespace ui {
 
-enum class AnchorPoint : schar {
+enum class AnchorPoint : char {
     TopLeft      = 0,
     TopMiddle    = 1,
     TopRight     = 2,

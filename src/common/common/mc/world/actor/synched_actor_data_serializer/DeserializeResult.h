@@ -11,9 +11,9 @@ struct DeserializeResult {
 public:
     // member variables
     // NOLINTBEGIN
-    ::ll::TypedStorage<1, 1, bool>                                           mReadValue;
-    ::ll::TypedStorage<1, 1, bool>                                           mWasDifferent;
-    ::ll::TypedStorage<8, 32, ::std::optional<::brstd::bitset<131, uint64>>> mChangedFlags;
+    bool                                          mReadValue;
+    bool                                          mWasDifferent;
+    ::std::optional<::brstd::bitset<131, uint64>> mChangedFlags;
     // NOLINTEND
 };
 

@@ -13,15 +13,23 @@ class SocketFactory {
 public:
     // virtual functions
     // NOLINTBEGIN
-    virtual ~SocketFactory() = default;
+#if !defined(LL_PLAT_A)
+    virtual ~SocketFactory();
+#endif
 
-    virtual ::webrtc::Socket* CreateSocket(int family, int type) = 0;
+#if defined(LL_PLAT_A)
+    virtual ~SocketFactory() = default;
+#endif
+
+    virtual ::webrtc::Socket* CreateSocket(int, int) = 0;
     // NOLINTEND
 
 public:
     // vftables
     // NOLINTBEGIN
+#if !defined(LL_PLAT_A)
     MCNAPI static void** $vftable();
+#endif
     // NOLINTEND
 };
 

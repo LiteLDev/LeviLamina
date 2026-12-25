@@ -8,7 +8,9 @@
 
 // auto generated forward declare list
 // clang-format off
+class Actor;
 class Dimension;
+struct ButtonPushEvent;
 // clang-format on
 
 namespace ScriptModuleMinecraft {
@@ -17,16 +19,23 @@ struct ScriptButtonPushAfterEventIntermediateData {
 public:
     // member variables
     // NOLINTBEGIN
-    ::ll::TypedStorage<8, 8, ::Dimension&>                                                mDimension;
-    ::ll::TypedStorage<4, 12, ::BlockPos>                                                 mPos;
-    ::ll::TypedStorage<8, 104, ::std::optional<::ScriptModuleMinecraft::ScriptActorData>> mSource;
+    ::Dimension&                                              mDimension;
+    ::BlockPos                                                mPos;
+    ::std::optional<::ScriptModuleMinecraft::ScriptActorData> mSource;
+    // NOLINTEND
+
+public:
+    // special member functions without symbols
+    // NOLINTBEGIN
+    ScriptButtonPushAfterEventIntermediateData(::ButtonPushEvent const&, ::Actor const*);
     // NOLINTEND
 
 public:
     // prevent constructor by default
+    // NOLINTBEGIN
     ScriptButtonPushAfterEventIntermediateData& operator=(ScriptButtonPushAfterEventIntermediateData const&);
-    ScriptButtonPushAfterEventIntermediateData(ScriptButtonPushAfterEventIntermediateData const&);
     ScriptButtonPushAfterEventIntermediateData();
+    // NOLINTEND
 };
 
 } // namespace ScriptModuleMinecraft

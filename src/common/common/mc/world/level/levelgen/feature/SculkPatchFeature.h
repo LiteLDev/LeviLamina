@@ -17,30 +17,44 @@ class SculkPatchFeature : public ::IFeature {
 public:
     // member variables
     // NOLINTBEGIN
-    ::ll::TypedStorage<8, 24, ::std::vector<::BlockDescriptor>> mCanPlaceSculkPatchOn;
-    ::ll::TypedStorage<8, 8, ::Block const*>                    mBlock;
-    ::ll::TypedStorage<4, 4, float>                             mBlockPlacementChance;
-    ::ll::TypedStorage<4, 4, int>                               mCursorCount;
-    ::ll::TypedStorage<4, 4, int>                               mChargeAmount;
-    ::ll::TypedStorage<4, 4, int>                               mSpreadAttempts;
-    ::ll::TypedStorage<4, 4, int>                               mGrowthRounds;
-    ::ll::TypedStorage<4, 4, int>                               mSpreadRounds;
-    ::ll::TypedStorage<4, 8, ::IntRange>                        mExtraGrowthChance;
+    ::std::vector<::BlockDescriptor> mCanPlaceSculkPatchOn;
+    ::Block const*                   mBlock;
+    float                            mBlockPlacementChance;
+    int                              mCursorCount;
+    int                              mChargeAmount;
+    int                              mSpreadAttempts;
+    int                              mGrowthRounds;
+    int                              mSpreadRounds;
+    ::IntRange                       mExtraGrowthChance;
     // NOLINTEND
 
 public:
     // virtual functions
     // NOLINTBEGIN
-    virtual ~SculkPatchFeature() /*override*/ = default;
+    virtual ~SculkPatchFeature() /*override*/;
 
     virtual ::std::optional<::BlockPos> place(::IFeature::PlacementContext const& context) const /*override*/;
+    // NOLINTEND
+
+public:
+    // destructor thunk
+    // NOLINTBEGIN
+#if defined(LL_PLAT_A)
+    MCNAPI void $destructor();
+#endif
     // NOLINTEND
 
 public:
     // virtual function thunks
     // NOLINTBEGIN
     MCNAPI ::std::optional<::BlockPos> $place(::IFeature::PlacementContext const& context) const;
+    // NOLINTEND
 
-
+public:
+    // vftables
+    // NOLINTBEGIN
+#if defined(LL_PLAT_A)
+    MCNAPI static void** $vftable();
+#endif
     // NOLINTEND
 };

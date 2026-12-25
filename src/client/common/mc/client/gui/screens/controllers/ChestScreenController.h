@@ -11,19 +11,15 @@
 class BlockPos;
 class ClientInstanceScreenModel;
 class Player;
-struct ActorUniqueID;
 namespace Json { class Value; }
+struct ActorUniqueID;
 // clang-format on
 
 class ChestScreenController : public ::BlockContainerScreenController {
 public:
-    // prevent constructor by default
-    ChestScreenController();
-
-public:
     // virtual functions
     // NOLINTBEGIN
-    virtual ~ChestScreenController() /*override*/ = default;
+    virtual ~ChestScreenController() /*override*/;
 
     virtual void addStaticScreenVars(::Json::Value& globalVars) /*override*/;
 
@@ -35,6 +31,7 @@ public:
 public:
     // member functions
     // NOLINTBEGIN
+#if defined(LL_PLAT_C)
     MCAPI ChestScreenController(
         ::std::shared_ptr<::ClientInstanceScreenModel> model,
         ::Player&                                      player,
@@ -42,18 +39,47 @@ public:
         ::ActorUniqueID                                uniqueId,
         ::BlockActorType                               blockEntityType
     );
+#endif
+
+#if defined(LL_PLAT_A)
+    MCNAPI ChestScreenController(
+        ::std::shared_ptr<::ClientInstanceScreenModel> model,
+        ::Player&                                      player,
+        ::BlockPos const&                              pos,
+        ::ActorUniqueID const                          uniqueId,
+        ::BlockActorType                               blockEntityType
+    );
+#endif
+    // NOLINTEND
+
+public:
+    // prevent constructor by default
+    // NOLINTBEGIN
+    ChestScreenController();
     // NOLINTEND
 
 public:
     // constructor thunks
     // NOLINTBEGIN
-    MCAPI void* $ctor(
+#if defined(LL_PLAT_C)
+    MCAPI void* $constructor(
         ::std::shared_ptr<::ClientInstanceScreenModel> model,
         ::Player&                                      player,
         ::BlockPos const&                              pos,
         ::ActorUniqueID                                uniqueId,
         ::BlockActorType                               blockEntityType
     );
+#endif
+
+#if defined(LL_PLAT_A)
+    MCNAPI void* $constructor(
+        ::std::shared_ptr<::ClientInstanceScreenModel> model,
+        ::Player&                                      player,
+        ::BlockPos const&                              pos,
+        ::ActorUniqueID const                          uniqueId,
+        ::BlockActorType                               blockEntityType
+    );
+#endif
     // NOLINTEND
 
 public:
@@ -64,5 +90,15 @@ public:
     MCNAPI void $_registerCoalesceOrder();
 
     MCNAPI void $_registerAutoPlaceOrder();
+    // NOLINTEND
+
+public:
+    // vftables
+    // NOLINTBEGIN
+#if defined(LL_PLAT_A)
+    MCNAPI static void** $vftable();
+
+    MCNAPI static void** $vftableForEnableNonOwnerReferences();
+#endif
     // NOLINTEND
 };

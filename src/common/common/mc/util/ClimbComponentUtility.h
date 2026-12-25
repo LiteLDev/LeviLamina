@@ -8,13 +8,14 @@ class EntityContext;
 // clang-format on
 
 namespace ClimbComponentUtility {
+
 // functions
 // NOLINTBEGIN
-#ifdef LL_PLAT_C
+MCNAPI void updateWallClimbingFromActorFlags(::EntityContext& entity);
+
+#if !defined(LL_PLAT_S)
 MCNAPI void updateCanClimbFromActorFlags(::EntityContext& entity);
 #endif
-
-MCNAPI void updateWallClimbingFromActorFlags(::EntityContext& entity);
 // NOLINTEND
 
 } // namespace ClimbComponentUtility

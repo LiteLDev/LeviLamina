@@ -15,15 +15,18 @@ struct BlockTessellatorBlockInWorld {
 public:
     // member variables
     // NOLINTBEGIN
-    ::ll::TypedStorage<8, 8, ::Block const&>     block;
-    ::ll::TypedStorage<1, 1, ::BlockRenderLayer> layer;
-    ::ll::TypedStorage<4, 12, ::BlockPos>        pos;
-    ::ll::TypedStorage<8, 8, void const*>        owner;
+    ::Block const&     block;
+    ::BlockRenderLayer layer;
+    ::BlockPos         pos;
+    void const*        owner;
     // NOLINTEND
 
 public:
     // prevent constructor by default
+    // NOLINTBEGIN
+#if defined(LL_PLAT_C)
     BlockTessellatorBlockInWorld& operator=(BlockTessellatorBlockInWorld const&);
-    BlockTessellatorBlockInWorld(BlockTessellatorBlockInWorld const&);
     BlockTessellatorBlockInWorld();
+#endif
+    // NOLINTEND
 };

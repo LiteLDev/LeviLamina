@@ -18,11 +18,22 @@ struct GameModuleClientArgs {
 public:
     // member variables
     // NOLINTBEGIN
-    ::ll::TypedStorage<1, 1, bool>                                                      mIsConnectedToRemoteServer;
-    ::ll::TypedStorage<1, 1, ::SubClientId>                                             mSubClientId;
-    ::ll::TypedStorage<8, 24, ::Bedrock::NonOwnerPointer<::LocalProfilerControlBroker>> mLocalProfilerControlBroker;
-    ::ll::TypedStorage<8, 64, ::brstd::copyable_function<::Bedrock::Profiling::ProfilingOrchestrator*()>>
-                                                                                   mGetProfilingOrchestrator;
-    ::ll::TypedStorage<8, 24, ::Bedrock::NonOwnerPointer<::ProfilerUsageEventing>> mProfilerUsageEventing;
+    bool                                                                       mIsConnectedToRemoteServer;
+    ::SubClientId                                                              mSubClientId;
+    ::Bedrock::NonOwnerPointer<::LocalProfilerControlBroker>                   mLocalProfilerControlBroker;
+    ::brstd::copyable_function<::Bedrock::Profiling::ProfilingOrchestrator*()> mGetProfilingOrchestrator;
+    ::Bedrock::NonOwnerPointer<::ProfilerUsageEventing>                        mProfilerUsageEventing;
+    // NOLINTEND
+
+public:
+    // member functions
+    // NOLINTBEGIN
+    MCNAPI ~GameModuleClientArgs();
+    // NOLINTEND
+
+public:
+    // destructor thunk
+    // NOLINTBEGIN
+    MCNAPI void $destructor();
     // NOLINTEND
 };

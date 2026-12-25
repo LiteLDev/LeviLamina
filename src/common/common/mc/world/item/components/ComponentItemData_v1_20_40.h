@@ -10,28 +10,32 @@
 // auto generated forward declare list
 // clang-format off
 class SemVersionConstant;
-struct ComponentItemData_v1_20_30;
 // clang-format on
 
 struct ComponentItemData_v1_20_40 {
 public:
     // member variables
     // NOLINTBEGIN
-    ::ll::TypedStorage<8, 96, ::SharedTypes::v1_20_20::ItemDescription>              mDescription;
-    ::ll::TypedStorage<8, 1808, ::ComponentItemComponentData_v1_20_40>               mItemComponents;
-    ::ll::TypedStorage<8, 768, ::SharedTypes::v1_20_40::ItemDeprecatedComponentData> mDeprecatedItemComponents;
+    ::SharedTypes::v1_20_20::ItemDescription             mDescription;
+    ::ComponentItemComponentData_v1_20_40                mItemComponents;
+    ::SharedTypes::v1_20_40::ItemDeprecatedComponentData mDeprecatedItemComponents;
     // NOLINTEND
 
 public:
-    // static functions
+    // member functions
     // NOLINTBEGIN
-    MCNAPI static void
-    upgrade(::Puv::CerealUpgrader<::ComponentItemData_v1_20_30, ::ComponentItemData_v1_20_40, nullptr_t>& upgrader);
+    MCNAPI ~ComponentItemData_v1_20_40();
     // NOLINTEND
 
 public:
     // static variables
     // NOLINTBEGIN
     MCNAPI static ::SemVersionConstant const& VERSION();
+    // NOLINTEND
+
+public:
+    // destructor thunk
+    // NOLINTBEGIN
+    MCNAPI void $destructor();
     // NOLINTEND
 };

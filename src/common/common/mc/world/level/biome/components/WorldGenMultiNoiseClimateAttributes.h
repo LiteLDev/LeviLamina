@@ -9,11 +9,17 @@ class WorldGenMultiNoiseClimateAttributes : public ::BiomeComponentBase {
 public:
     // member variables
     // NOLINTBEGIN
-    ::ll::TypedStorage<4, 4, float> mTemperature;
-    ::ll::TypedStorage<4, 4, float> mHumidity;
-    ::ll::TypedStorage<4, 4, float> mAltitude;
-    ::ll::TypedStorage<4, 4, float> mWeirdness;
-    ::ll::TypedStorage<4, 4, float> mWeight;
+    float mTemperature;
+    float mHumidity;
+    float mAltitude;
+    float mWeirdness;
+    float mWeight;
+    // NOLINTEND
+
+public:
+    // virtual functions
+    // NOLINTBEGIN
+    virtual ~WorldGenMultiNoiseClimateAttributes() /*override*/ = default;
     // NOLINTEND
 
 public:

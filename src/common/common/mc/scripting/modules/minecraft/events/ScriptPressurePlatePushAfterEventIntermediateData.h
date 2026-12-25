@@ -8,7 +8,9 @@
 
 // auto generated forward declare list
 // clang-format off
+class Actor;
 class Dimension;
+struct PressurePlatePushEvent;
 // clang-format on
 
 namespace ScriptModuleMinecraft {
@@ -17,19 +19,26 @@ struct ScriptPressurePlatePushAfterEventIntermediateData {
 public:
     // member variables
     // NOLINTBEGIN
-    ::ll::TypedStorage<8, 8, ::Dimension&>                                                mDimension;
-    ::ll::TypedStorage<4, 12, ::BlockPos const>                                           mPos;
-    ::ll::TypedStorage<8, 104, ::std::optional<::ScriptModuleMinecraft::ScriptActorData>> mSource;
-    ::ll::TypedStorage<4, 4, int>                                                         mPreviousRedstonePower;
-    ::ll::TypedStorage<4, 4, int>                                                         mRedstonePower;
+    ::Dimension&                                              mDimension;
+    ::BlockPos const                                          mPos;
+    ::std::optional<::ScriptModuleMinecraft::ScriptActorData> mSource;
+    int                                                       mPreviousRedstonePower;
+    int                                                       mRedstonePower;
+    // NOLINTEND
+
+public:
+    // special member functions without symbols
+    // NOLINTBEGIN
+    ScriptPressurePlatePushAfterEventIntermediateData(::PressurePlatePushEvent const&, ::Actor const*);
     // NOLINTEND
 
 public:
     // prevent constructor by default
+    // NOLINTBEGIN
     ScriptPressurePlatePushAfterEventIntermediateData&
     operator=(ScriptPressurePlatePushAfterEventIntermediateData const&);
-    ScriptPressurePlatePushAfterEventIntermediateData(ScriptPressurePlatePushAfterEventIntermediateData const&);
     ScriptPressurePlatePushAfterEventIntermediateData();
+    // NOLINTEND
 };
 
 } // namespace ScriptModuleMinecraft

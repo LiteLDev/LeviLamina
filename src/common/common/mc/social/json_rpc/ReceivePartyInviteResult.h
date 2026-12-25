@@ -8,29 +8,15 @@ struct ReceivePartyInviteResult {
 public:
     // member variables
     // NOLINTBEGIN
-    ::ll::UntypedStorage<8, 32> mUnk869020;
-    ::ll::UntypedStorage<8, 32> mUnk155495;
-    ::ll::UntypedStorage<8, 32> mUnk89c277;
+    ::ll::UntypedStorage<8, LL_PLATVAL_CA(32, 24)> mUnk36a456;
+    ::ll::UntypedStorage<8, LL_PLATVAL_CA(32, 24)> mUnk1ddc50;
+    ::ll::UntypedStorage<8, LL_PLATVAL_CA(32, 24)> mUnk6a0d90;
     // NOLINTEND
 
-#ifdef LL_PLAT_S
-public:
-    // prevent constructor by default
-    ReceivePartyInviteResult& operator=(ReceivePartyInviteResult const&);
-    ReceivePartyInviteResult(ReceivePartyInviteResult const&);
-    ReceivePartyInviteResult();
-
-#else // LL_PLAT_C
-public:
-    // prevent constructor by default
-    ReceivePartyInviteResult& operator=(ReceivePartyInviteResult const&);
-    ReceivePartyInviteResult();
-
-#endif
 public:
     // member functions
     // NOLINTBEGIN
-#ifdef LL_PLAT_C
+#if !defined(LL_PLAT_S)
     MCNAPI ReceivePartyInviteResult(::JsonRpc::ReceivePartyInviteResult const&);
 
     MCNAPI ~ReceivePartyInviteResult();
@@ -38,18 +24,25 @@ public:
     // NOLINTEND
 
 public:
+    // prevent constructor by default
+    // NOLINTBEGIN
+    ReceivePartyInviteResult& operator=(ReceivePartyInviteResult const&);
+    ReceivePartyInviteResult();
+    // NOLINTEND
+
+public:
     // constructor thunks
     // NOLINTBEGIN
-#ifdef LL_PLAT_C
-    MCNAPI void* $ctor(::JsonRpc::ReceivePartyInviteResult const&);
+#if !defined(LL_PLAT_S)
+    MCNAPI void* $constructor(::JsonRpc::ReceivePartyInviteResult const&);
 #endif
     // NOLINTEND
 
 public:
     // destructor thunk
     // NOLINTBEGIN
-#ifdef LL_PLAT_C
-    MCNAPI void $dtor();
+#if !defined(LL_PLAT_S)
+    MCNAPI void $destructor();
 #endif
     // NOLINTEND
 };

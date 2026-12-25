@@ -17,16 +17,16 @@ class IFacetRegistry : public ::OreUI::Debug::IFacetProvider {
 public:
     // IFacetRegistry inner types define
     enum class Error : int {
-        AlreadyActive      = 0,
-        AlreadyInactive    = 1,
-        ActivateNotFound   = 2,
-        DeactivateNotFound = 3,
-        InitFailed         = 4,
+        ALREADY_ACTIVE       = 0,
+        ALREADY_INACTIVE     = 1,
+        ACTIVATE_NOT_FOUND   = 2,
+        DEACTIVATE_NOT_FOUND = 3,
+        INIT_FAILED          = 4,
     };
 
-    using payload_value_t = ::std::variant<double, bool, ::std::string>;
-
     using Payload = ::std::unordered_map<::std::string, ::std::variant<double, bool, ::std::string>>;
+
+    using payload_value_t = ::std::variant<double, bool, ::std::string>;
 
 public:
     // virtual functions
@@ -55,6 +55,16 @@ public:
     virtual void bind(::OreUI::FacetBinder& binder) = 0;
 
     virtual ::std::vector<::std::string> const& update(::OreUI::FacetBinder& binder) = 0;
+    // NOLINTEND
+
+public:
+    // special member functions without symbols
+    // NOLINTBEGIN
+    IFacetRegistry() = default;
+
+    IFacetRegistry(::OreUI::IFacetRegistry const&) = default;
+
+    ::OreUI::IFacetRegistry& operator=(::OreUI::IFacetRegistry const&) = default;
     // NOLINTEND
 };
 

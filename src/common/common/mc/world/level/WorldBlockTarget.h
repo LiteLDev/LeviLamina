@@ -3,7 +3,6 @@
 #include "mc/_HeaderOutputPredefine.h"
 
 // auto generated inclusion list
-#include "mc/world/level/BlockDataFetchResult.h"
 #include "mc/world/level/IBlockWorldGenAPI.h"
 #include "mc/world/level/WorldGenContext.h"
 
@@ -22,27 +21,22 @@ class Pos;
 class Random;
 class StructureSettings;
 class StructureTemplate;
+template <typename T0> class BlockDataFetchResult;
 // clang-format on
 
 class WorldBlockTarget : public ::IBlockWorldGenAPI {
 public:
     // member variables
     // NOLINTBEGIN
-    ::ll::TypedStorage<8, 8, ::BlockSource&>     mBlockSource;
-    ::ll::TypedStorage<8, 80, ::WorldGenContext> mWorldGenContext;
-    ::ll::TypedStorage<1, 1, bool>               mBlockSimpleIsAllowed;
+    ::BlockSource&    mBlockSource;
+    ::WorldGenContext mWorldGenContext;
+    bool              mBlockSimpleIsAllowed;
     // NOLINTEND
-
-public:
-    // prevent constructor by default
-    WorldBlockTarget& operator=(WorldBlockTarget const&);
-    WorldBlockTarget(WorldBlockTarget const&);
-    WorldBlockTarget();
 
 public:
     // virtual functions
     // NOLINTBEGIN
-    virtual ~WorldBlockTarget() /*override*/ = default;
+    virtual ~WorldBlockTarget() /*override*/;
 
     virtual bool canGetChunk() const /*override*/;
 
@@ -61,9 +55,17 @@ public:
 
     virtual bool hasBiomeTag(uint64 tagNameHash, ::BlockPos const& pos) const /*override*/;
 
+#if !defined(LL_PLAT_A)
     virtual bool hasAnyBiomeTags(::gsl::span<uint64 const> tagNameHashes, ::BlockPos const& pos) const /*override*/;
 
     virtual bool hasAllBiomeTags(::gsl::span<uint64 const> tagNameHashes, ::BlockPos const& pos) const /*override*/;
+#endif
+
+#if defined(LL_PLAT_A)
+    virtual bool hasAnyBiomeTags(::gsl::span<uint64 const> tagNameHashes, ::BlockPos const& pos) const /*override*/;
+
+    virtual bool hasAllBiomeTags(::gsl::span<uint64 const> tagNameHashes, ::BlockPos const& pos) const /*override*/;
+#endif
 
     virtual bool setBlock(::BlockPos const& pos, ::Block const& newBlock, int updateFlags) /*override*/;
 
@@ -107,72 +109,119 @@ public:
     // NOLINTEND
 
 public:
+    // member functions
+    // NOLINTBEGIN
+#if defined(LL_PLAT_A)
+    MCNAPI WorldBlockTarget(::BlockSource& region, ::WorldGenContext const& context);
+#endif
+    // NOLINTEND
+
+public:
+    // special member functions without symbols
+    // NOLINTBEGIN
+#if !defined(LL_PLAT_A)
+    WorldBlockTarget(::BlockSource& region, ::WorldGenContext const& context);
+#endif
+    // NOLINTEND
+
+public:
+    // prevent constructor by default
+    // NOLINTBEGIN
+    WorldBlockTarget& operator=(WorldBlockTarget const&);
+    WorldBlockTarget();
+    WorldBlockTarget(WorldBlockTarget const&);
+    // NOLINTEND
+
+public:
+    // constructor thunks
+    // NOLINTBEGIN
+#if defined(LL_PLAT_A)
+    MCNAPI void* $constructor(::BlockSource& region, ::WorldGenContext const& context);
+#endif
+    // NOLINTEND
+
+public:
+    // destructor thunk
+    // NOLINTBEGIN
+#if defined(LL_PLAT_A)
+    MCNAPI void $destructor();
+#endif
+    // NOLINTEND
+
+public:
     // virtual function thunks
     // NOLINTBEGIN
-    MCFOLD bool $canGetChunk() const;
+    LL_PLATVAL_CA(MCFOLD, MCNAPI) bool $canGetChunk() const;
 
-    MCAPI ::LevelChunk* $getChunk(::ChunkPos const& pos);
+    LL_PLATVAL_CA(MCAPI, MCNAPI)::LevelChunk* $getChunk(::ChunkPos const& pos);
 
-    MCFOLD ::Block const& $getBlock(::BlockPos const& pos) const;
+    LL_PLATVAL_CA(MCFOLD, MCNAPI)::Block const& $getBlock(::BlockPos const& pos) const;
 
-    MCFOLD ::Block const& $getBlockNoBoundsCheck(::BlockPos const& pos) const;
+    LL_PLATVAL_CA(MCFOLD, MCNAPI)::Block const& $getBlockNoBoundsCheck(::BlockPos const& pos) const;
 
-#ifdef LL_PLAT_S
-    MCFOLD ::Block const& $getExtraBlock(::BlockPos const& pos) const;
-#else // LL_PLAT_C
-    MCAPI ::Block const& $getExtraBlock(::BlockPos const& pos) const;
-#endif
+    LL_PLATVAL_CA(MCFOLD, MCNAPI)::Block const& $getExtraBlock(::BlockPos const& pos) const;
 
-    MCAPI ::Block const* $tryGetLiquidBlock(::BlockPos const& pos) const;
+    LL_PLATVAL_CA(MCAPI, MCNAPI)::Block const* $tryGetLiquidBlock(::BlockPos const& pos) const;
 
-    MCAPI ::gsl::span<::BlockDataFetchResult<::Block> const>
-    $fetchBlocksInBox(::BoundingBox const& box, ::std::function<bool(::Block const&)> predicate);
+    LL_PLATVAL_CA(MCAPI, MCNAPI)::gsl::span<::BlockDataFetchResult<::Block> const> $fetchBlocksInBox(
+        ::BoundingBox const&                  box,
+        ::std::function<bool(::Block const&)> predicate
+    );
 
-    MCAPI bool $hasBiomeTag(uint64 tagNameHash, ::BlockPos const& pos) const;
+    LL_PLATVAL_CA(MCAPI, MCNAPI) bool $hasBiomeTag(uint64 tagNameHash, ::BlockPos const& pos) const;
 
+#if !defined(LL_PLAT_A)
     MCAPI bool $hasAnyBiomeTags(::gsl::span<uint64 const> tagNameHashes, ::BlockPos const& pos) const;
 
     MCAPI bool $hasAllBiomeTags(::gsl::span<uint64 const> tagNameHashes, ::BlockPos const& pos) const;
+#endif
 
-    MCAPI bool $setBlock(::BlockPos const& pos, ::Block const& newBlock, int updateFlags);
+#if defined(LL_PLAT_A)
+    MCNAPI bool $hasAnyBiomeTags(::gsl::span<uint64 const> tagNameHashes, ::BlockPos const& pos) const;
 
-    MCAPI bool $setBlockSimple(::BlockPos const& pos, ::Block const& block);
+    MCNAPI bool $hasAllBiomeTags(::gsl::span<uint64 const> tagNameHashes, ::BlockPos const& pos) const;
+#endif
 
-    MCFOLD bool $apply() const;
+    LL_PLATVAL_CA(MCAPI, MCNAPI) bool $setBlock(::BlockPos const& pos, ::Block const& newBlock, int updateFlags);
 
-    MCAPI bool $placeStructure(::BlockPos const& pos, ::StructureTemplate& structure, ::StructureSettings& settings);
+    LL_PLATVAL_CA(MCAPI, MCNAPI) bool $setBlockSimple(::BlockPos const& pos, ::Block const& block);
 
-    MCAPI bool $mayPlace(::BlockPos const& pos, ::Block const& block) const;
+    LL_PLATVAL_CA(MCFOLD, MCNAPI) bool $apply() const;
 
-    MCAPI bool $mayPlacePlacementFilterComponent(::BlockPos const& pos, ::Block const& block) const;
+    LL_PLATVAL_CA(MCAPI, MCNAPI)
+    bool $placeStructure(::BlockPos const& pos, ::StructureTemplate& structure, ::StructureSettings& settings);
 
-    MCAPI bool $canSurvive(::BlockPos const& pos, ::Block const& block) const;
+    LL_PLATVAL_CA(MCAPI, MCNAPI) bool $mayPlace(::BlockPos const& pos, ::Block const& block) const;
 
-    MCAPI bool $canBeBuiltOver(::BlockPos const& pos, ::Block const& block) const;
+    LL_PLATVAL_CA(MCAPI, MCNAPI)
+    bool $mayPlacePlacementFilterComponent(::BlockPos const& pos, ::Block const& block) const;
 
-    MCAPI short $getMaxHeight() const;
+    LL_PLATVAL_CA(MCAPI, MCNAPI) bool $canSurvive(::BlockPos const& pos, ::Block const& block) const;
 
-    MCAPI short $getMinHeight() const;
+    LL_PLATVAL_CA(MCAPI, MCNAPI) bool $canBeBuiltOver(::BlockPos const& pos, ::Block const& block) const;
 
-    MCAPI bool $shimPlaceForOldFeatures(::Feature const& feature, ::BlockPos const& pos, ::Random& random) const;
+    LL_PLATVAL_CA(LL_PLATVAL_SC(MCAPI, MCFOLD), MCNAPI) short $getMaxHeight() const;
 
-    MCAPI short $getHeightmap(int x, int z);
+    LL_PLATVAL_CA(MCAPI, MCNAPI) short $getMinHeight() const;
 
-    MCAPI bool $isLegacyLevel();
+    LL_PLATVAL_CA(MCAPI, MCNAPI)
+    bool $shimPlaceForOldFeatures(::Feature const& feature, ::BlockPos const& pos, ::Random& random) const;
 
-    MCAPI ::Biome const* $getBiome(::BlockPos const& pos) const;
+    LL_PLATVAL_CA(MCAPI, MCNAPI) short $getHeightmap(int x, int z);
 
-    MCAPI bool $isInBounds(::Pos const& pos) const;
+    LL_PLATVAL_CA(MCAPI, MCNAPI) bool $isLegacyLevel();
 
-    MCAPI short $getLocalWaterLevel(::BlockPos const& pos) const;
+    LL_PLATVAL_CA(MCAPI, MCNAPI)::Biome const* $getBiome(::BlockPos const& pos) const;
 
-    MCAPI ::LevelData const& $getLevelData() const;
+    LL_PLATVAL_CA(MCAPI, MCNAPI) bool $isInBounds(::Pos const& pos) const;
 
-    MCFOLD ::WorldGenContext const& $getContext();
+    LL_PLATVAL_CA(MCAPI, MCNAPI) short $getLocalWaterLevel(::BlockPos const& pos) const;
 
-    MCAPI void $disableBlockSimple();
+    LL_PLATVAL_CA(MCAPI, MCNAPI)::LevelData const& $getLevelData() const;
 
+    LL_PLATVAL_CA(MCFOLD, MCNAPI)::WorldGenContext const& $getContext();
 
+    LL_PLATVAL_CA(MCAPI, MCNAPI) void $disableBlockSimple();
     // NOLINTEND
 
 public:

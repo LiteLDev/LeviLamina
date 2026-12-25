@@ -5,26 +5,25 @@
 // auto generated inclusion list
 #include "mc/external/webrtc/MessageDigest.h"
 
+// auto generated forward declare list
+// clang-format off
+struct evp_md_st;
+// clang-format on
+
 namespace webrtc {
 
 class OpenSSLDigest : public ::webrtc::MessageDigest {
 public:
     // member variables
     // NOLINTBEGIN
-    ::ll::UntypedStorage<8, 8> mUnk13d84c;
-    ::ll::UntypedStorage<8, 8> mUnk266f9d;
+    ::ll::UntypedStorage<8, 8> mUnkf23422;
+    ::ll::UntypedStorage<8, 8> mUnkab1ce2;
     // NOLINTEND
-
-public:
-    // prevent constructor by default
-    OpenSSLDigest& operator=(OpenSSLDigest const&);
-    OpenSSLDigest(OpenSSLDigest const&);
-    OpenSSLDigest();
 
 public:
     // virtual functions
     // NOLINTBEGIN
-    virtual ~OpenSSLDigest() /*override*/ = default;
+    virtual ~OpenSSLDigest() /*override*/;
 
     virtual uint64 Size() const /*override*/;
 
@@ -40,9 +39,21 @@ public:
     // NOLINTEND
 
 public:
+    // prevent constructor by default
+    // NOLINTBEGIN
+    OpenSSLDigest& operator=(OpenSSLDigest const&);
+    OpenSSLDigest();
+    OpenSSLDigest(OpenSSLDigest const&);
+    // NOLINTEND
+
+public:
     // static functions
     // NOLINTBEGIN
     MCNAPI static bool GetDigestEVP(::std::string_view algorithm, ::evp_md_st const** mdp);
+
+#if defined(LL_PLAT_A)
+    MCNAPI static bool GetDigestName(::evp_md_st const* md, ::std::string* algorithm);
+#endif
 
     MCNAPI static bool GetDigestSize(::std::string_view algorithm, uint64* length);
     // NOLINTEND
@@ -50,7 +61,15 @@ public:
 public:
     // constructor thunks
     // NOLINTBEGIN
-    MCNAPI void* $ctor(::std::string_view algorithm);
+    MCNAPI void* $constructor(::std::string_view algorithm);
+    // NOLINTEND
+
+public:
+    // destructor thunk
+    // NOLINTBEGIN
+#if defined(LL_PLAT_A)
+    MCNAPI void $destructor();
+#endif
     // NOLINTEND
 
 public:
@@ -61,8 +80,6 @@ public:
     MCNAPI void $Update(void const* buf, uint64 len);
 
     MCNAPI uint64 $Finish(void* buf, uint64 len);
-
-
     // NOLINTEND
 
 public:

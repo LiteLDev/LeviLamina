@@ -3,7 +3,6 @@
 #include "mc/_HeaderOutputPredefine.h"
 
 // auto generated inclusion list
-#include "mc/deps/core/utility/optional_ref.h"
 #include "mc/world/level/block/BlockSupportType.h"
 #include "mc/world/level/block/BlockType.h"
 
@@ -15,13 +14,15 @@ class Block;
 class BlockPos;
 class GetCollisionShapeInterface;
 class IConstBlockSource;
+class Material;
+template <typename T0> class optional_ref;
 // clang-format on
 
 class ThinFenceBlock : public ::BlockType {
 public:
     // member variables
     // NOLINTBEGIN
-    ::ll::TypedStorage<1, 1, bool const> mDoesNotCollideWithCamera;
+    bool const mDoesNotCollideWithCamera;
     // NOLINTEND
 
 public:
@@ -73,7 +74,49 @@ public:
 
     virtual bool isThinFenceBlock() const /*override*/;
 
+#if !defined(LL_PLAT_A)
+    virtual bool breaksFallingBlocks(::Block const& block, ::BaseGameVersion version) const /*override*/;
+#endif
+
+#if defined(LL_PLAT_A)
     virtual bool breaksFallingBlocks(::Block const& block, ::BaseGameVersion const version) const /*override*/;
+#endif
+
+    virtual ~ThinFenceBlock() /*override*/ = default;
+    // NOLINTEND
+
+public:
+    // member functions
+    // NOLINTBEGIN
+#if defined(LL_PLAT_A)
+    MCNAPI ThinFenceBlock(
+        ::std::string const& nameId,
+        int                  id,
+        ::Material const&    material,
+        bool                 singleSide,
+        bool                 doesNotCollideWithCamera
+    );
+#endif
+    // NOLINTEND
+
+public:
+    // special member functions without symbols
+    // NOLINTBEGIN
+#if !defined(LL_PLAT_A)
+    ThinFenceBlock(
+        ::std::string const& nameId,
+        int                  id,
+        ::Material const&    material,
+        bool                 singleSide,
+        bool                 doesNotCollideWithCamera
+    );
+#endif
+    // NOLINTEND
+
+public:
+    // prevent constructor by default
+    // NOLINTBEGIN
+    ThinFenceBlock();
     // NOLINTEND
 
 public:
@@ -86,6 +129,20 @@ public:
     // static variables
     // NOLINTBEGIN
     MCNAPI static ::BaseGameVersion const& THIN_FENCE_DOESNT_BREAK_FALLING_BLOCK_VERSION();
+    // NOLINTEND
+
+public:
+    // constructor thunks
+    // NOLINTBEGIN
+#if defined(LL_PLAT_A)
+    MCNAPI void* $constructor(
+        ::std::string const& nameId,
+        int                  id,
+        ::Material const&    material,
+        bool                 singleSide,
+        bool                 doesNotCollideWithCamera
+    );
+#endif
     // NOLINTEND
 
 public:
@@ -140,9 +197,13 @@ public:
 
     MCNAPI bool $isThinFenceBlock() const;
 
+#if !defined(LL_PLAT_A)
+    MCNAPI bool $breaksFallingBlocks(::Block const& block, ::BaseGameVersion version) const;
+#endif
+
+#if defined(LL_PLAT_A)
     MCNAPI bool $breaksFallingBlocks(::Block const& block, ::BaseGameVersion const version) const;
-
-
+#endif
     // NOLINTEND
 
 public:

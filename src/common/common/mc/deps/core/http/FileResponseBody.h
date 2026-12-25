@@ -6,6 +6,11 @@
 #include "mc/deps/core/http/IResponseBody.h"
 #include "mc/deps/core/http/ResponseBodyType.h"
 
+// auto generated forward declare list
+// clang-format off
+namespace Core { class Path; }
+// clang-format on
+
 namespace Bedrock::Http {
 
 class FileResponseBody : public ::Bedrock::Http::Internal::IResponseBody {
@@ -19,17 +24,11 @@ public:
 public:
     // member variables
     // NOLINTBEGIN
-    ::ll::UntypedStorage<8, 32> mUnk8ef555;
-    ::ll::UntypedStorage<8, 16> mUnk5c858f;
-    ::ll::UntypedStorage<4, 4>  mUnk8111dc;
-    ::ll::UntypedStorage<1, 1>  mUnk2b1a95;
+    ::ll::UntypedStorage<8, LL_PLATVAL_CA(32, 24)> mUnka3a1b1;
+    ::ll::UntypedStorage<8, 16>                    mUnkb7abaf;
+    ::ll::UntypedStorage<4, 4>                     mUnk9de623;
+    ::ll::UntypedStorage<1, 1>                     mUnk2b1a95;
     // NOLINTEND
-
-public:
-    // prevent constructor by default
-    FileResponseBody& operator=(FileResponseBody const&);
-    FileResponseBody(FileResponseBody const&);
-    FileResponseBody();
 
 public:
     // virtual functions
@@ -38,7 +37,13 @@ public:
 
     virtual ::std::error_code start(::std::optional<uint64>) /*override*/;
 
+#if !defined(LL_PLAT_A)
     virtual ::std::error_code write(::gsl::span<uchar const>) /*override*/;
+#endif
+
+#if defined(LL_PLAT_A)
+    virtual ::std::error_code write(::gsl::span<uchar const>) /*override*/;
+#endif
 
     virtual void complete() /*override*/;
 
@@ -49,6 +54,20 @@ public:
     virtual ::gsl::span<uchar const> getLoggableData() const /*override*/;
 
     virtual ::Bedrock::Http::ResponseBodyType getType() const /*override*/;
+    // NOLINTEND
+
+public:
+    // special member functions without symbols
+    // NOLINTBEGIN
+    FileResponseBody(::Core::Path, ::Bedrock::Http::FileResponseBody::FileOpen);
+    // NOLINTEND
+
+public:
+    // prevent constructor by default
+    // NOLINTBEGIN
+    FileResponseBody& operator=(FileResponseBody const&);
+    FileResponseBody();
+    FileResponseBody(FileResponseBody const&);
     // NOLINTEND
 };
 

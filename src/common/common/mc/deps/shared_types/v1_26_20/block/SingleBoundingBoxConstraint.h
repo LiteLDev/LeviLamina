@@ -9,8 +9,10 @@
 
 // auto generated forward declare list
 // clang-format off
+#if !defined(LL_PLAT_A)
 namespace SharedTypes::v1_26_20::BlockDefinition { struct BoundingBoxData; }
 namespace cereal { class SerializerContext; }
+#endif
 namespace cereal::internal { struct ConstraintDescription; }
 // clang-format on
 
@@ -21,23 +23,33 @@ class SingleBoundingBoxConstraint
 public:
     // member variables
     // NOLINTBEGIN
-    ::ll::TypedStorage<4, 12, ::Vec3> mMinBounds;
-    ::ll::TypedStorage<4, 12, ::Vec3> mMaxBounds;
+    ::Vec3 mMinBounds;
+    ::Vec3 mMaxBounds;
     // NOLINTEND
 
 public:
     // virtual functions
     // NOLINTBEGIN
     virtual ::cereal::internal::ConstraintDescription doDescription(::cereal::ContextArea) const /*override*/;
+
+    virtual ~SingleBoundingBoxConstraint() /*override*/ = default;
     // NOLINTEND
 
 public:
     // member functions
     // NOLINTBEGIN
+#if defined(LL_PLAT_A)
+    MCNAPI ::SharedTypes::v1_26_20::BlockDefinition::SingleBoundingBoxConstraint& setMaxBounds(::Vec3 const& bounds);
+
+    MCNAPI ::SharedTypes::v1_26_20::BlockDefinition::SingleBoundingBoxConstraint& setMinBounds(::Vec3 const& bounds);
+#endif
+
+#if !defined(LL_PLAT_A)
     MCNAPI void validateValue(
         ::SharedTypes::v1_26_20::BlockDefinition::BoundingBoxData const& boundingBox,
         ::cereal::SerializerContext&                                     context
     ) const;
+#endif
     // NOLINTEND
 
 public:
@@ -50,8 +62,6 @@ public:
     // virtual function thunks
     // NOLINTBEGIN
     MCNAPI ::cereal::internal::ConstraintDescription $doDescription(::cereal::ContextArea) const;
-
-
     // NOLINTEND
 
 public:

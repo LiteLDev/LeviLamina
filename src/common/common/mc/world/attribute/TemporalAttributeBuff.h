@@ -4,6 +4,7 @@
 
 // auto generated inclusion list
 #include "mc/world/attribute/AttributeBuff.h"
+#include "mc/world/attribute/AttributeBuffType.h"
 #include "mc/world/effect/EffectDuration.h"
 
 // auto generated forward declare list
@@ -15,10 +16,10 @@ class TemporalAttributeBuff : public ::AttributeBuff {
 public:
     // member variables
     // NOLINTBEGIN
-    ::ll::TypedStorage<4, 4, ::EffectDuration> mDuration;
-    ::ll::TypedStorage<4, 4, int>              mLifeTimer;
-    ::ll::TypedStorage<4, 4, float>            mBaseAmount;
-    ::ll::TypedStorage<1, 1, bool>             mIsSerializable;
+    ::EffectDuration mDuration;
+    int              mLifeTimer;
+    float            mBaseAmount;
+    bool             mIsSerializable;
     // NOLINTEND
 
 public:
@@ -38,9 +39,67 @@ public:
     // NOLINTEND
 
 public:
+    // member functions
+    // NOLINTBEGIN
+#if defined(LL_PLAT_A)
+    MCNAPI TemporalAttributeBuff(
+        float                amount,
+        ::EffectDuration     duration,
+        ::AttributeBuffType  type,
+        bool                 serialize,
+        ::std::string const& name
+    );
+
+    MCNAPI float getBaseAmount() const;
+
+    MCNAPI ::EffectDuration getDuration() const;
+
+    MCNAPI int getLifeTimer() const;
+
+    MCNAPI void serializationSetLifeTime(int lifetime);
+#endif
+    // NOLINTEND
+
+public:
+    // special member functions without symbols
+    // NOLINTBEGIN
+#if !defined(LL_PLAT_A)
+    TemporalAttributeBuff(
+        float                amount,
+        ::EffectDuration     duration,
+        ::AttributeBuffType  type,
+        bool                 serialize,
+        ::std::string const& name
+    );
+#endif
+    // NOLINTEND
+
+public:
+    // prevent constructor by default
+    // NOLINTBEGIN
+    TemporalAttributeBuff();
+    // NOLINTEND
+
+public:
+    // constructor thunks
+    // NOLINTBEGIN
+#if defined(LL_PLAT_A)
+    MCNAPI void* $constructor(
+        float                amount,
+        ::EffectDuration     duration,
+        ::AttributeBuffType  type,
+        bool                 serialize,
+        ::std::string const& name
+    );
+#endif
+    // NOLINTEND
+
+public:
     // destructor thunk
     // NOLINTBEGIN
-    MCNAPI void $dtor();
+#if defined(LL_PLAT_A)
+    MCNAPI void $destructor();
+#endif
     // NOLINTEND
 
 public:
@@ -55,8 +114,6 @@ public:
     MCNAPI bool $isSerializable() const;
 
     MCNAPI void $setDurationAmplifier(::std::shared_ptr<::Amplifier> amplifier);
-
-
     // NOLINTEND
 
 public:

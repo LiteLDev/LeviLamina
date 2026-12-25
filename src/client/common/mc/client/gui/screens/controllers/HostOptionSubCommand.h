@@ -6,8 +6,34 @@ struct HostOptionSubCommand {
 public:
     // member variables
     // NOLINTBEGIN
-    ::ll::TypedStorage<8, 32, ::std::string> mButtonText;
-    ::ll::TypedStorage<8, 32, ::std::string> mTexture;
-    ::ll::TypedStorage<8, 32, ::std::string> mSubCommand;
+    ::std::string mButtonText;
+    ::std::string mTexture;
+    ::std::string mSubCommand;
+    // NOLINTEND
+
+public:
+    // member functions
+    // NOLINTBEGIN
+    MCNAPI HostOptionSubCommand(::HostOptionSubCommand const&);
+
+    MCNAPI ~HostOptionSubCommand();
+    // NOLINTEND
+
+public:
+    // prevent constructor by default
+    // NOLINTBEGIN
+    HostOptionSubCommand& operator=(HostOptionSubCommand const&);
+    // NOLINTEND
+
+public:
+    // constructor thunks
+    // NOLINTBEGIN
+    MCNAPI void* $constructor(::HostOptionSubCommand const&);
+    // NOLINTEND
+
+public:
+    // destructor thunk
+    // NOLINTBEGIN
+    MCNAPI void $destructor();
     // NOLINTEND
 };

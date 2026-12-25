@@ -16,8 +16,8 @@ struct MoveThroughVillageGoalDefinition : public ::SharedTypes::BaseGoalDefiniti
 public:
     // member variables
     // NOLINTBEGIN
-    ::ll::TypedStorage<4, 4, float> mSpeedMultiplier;
-    ::ll::TypedStorage<1, 1, bool>  mOnlyAtNight;
+    float mSpeedMultiplier;
+    bool  mOnlyAtNight;
     // NOLINTEND
 
 public:
@@ -29,7 +29,9 @@ public:
 public:
     // static variables
     // NOLINTBEGIN
-    MCNAPI static ::std::string_view const& NAME();
+#if !defined(LL_PLAT_A)
+    MCAPI static ::std::string_view const& NAME();
+#endif
     // NOLINTEND
 };
 

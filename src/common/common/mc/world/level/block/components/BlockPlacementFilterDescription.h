@@ -9,15 +9,15 @@
 // clang-format off
 class BlockComponentStorage;
 class CompoundTag;
-struct BlockPlacementCondition;
 namespace cereal { struct ReflectionCtx; }
+struct BlockPlacementCondition;
 // clang-format on
 
 struct BlockPlacementFilterDescription : public ::BlockComponentDescription {
 public:
     // member variables
     // NOLINTBEGIN
-    ::ll::TypedStorage<8, 24, ::std::vector<::BlockPlacementCondition>> conditions;
+    ::std::vector<::BlockPlacementCondition> conditions;
     // NOLINTEND
 
 public:
@@ -34,6 +34,8 @@ public:
     virtual ::std::unique_ptr<::CompoundTag> buildNetworkTag(::cereal::ReflectionCtx const& ctx) const /*override*/;
 
     virtual void initializeFromNetwork(::CompoundTag const& tag, ::cereal::ReflectionCtx const& ctx) /*override*/;
+
+    virtual ~BlockPlacementFilterDescription() /*override*/ = default;
     // NOLINTEND
 
 public:
@@ -46,6 +48,14 @@ public:
     // static variables
     // NOLINTBEGIN
     MCNAPI static ::std::string const& NameID();
+    // NOLINTEND
+
+public:
+    // destructor thunk
+    // NOLINTBEGIN
+#if defined(LL_PLAT_A)
+    MCNAPI void $destructor();
+#endif
     // NOLINTEND
 
 public:
@@ -62,8 +72,6 @@ public:
     MCNAPI ::std::unique_ptr<::CompoundTag> $buildNetworkTag(::cereal::ReflectionCtx const& ctx) const;
 
     MCNAPI void $initializeFromNetwork(::CompoundTag const& tag, ::cereal::ReflectionCtx const& ctx);
-
-
     // NOLINTEND
 
 public:

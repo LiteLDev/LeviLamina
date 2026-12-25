@@ -15,16 +15,19 @@ struct RenderContextArgs {
 public:
     // member variables
     // NOLINTBEGIN
-    ::ll::TypedStorage<8, 8, ::ItemRenderer&>                        mItemRenderer;
-    ::ll::TypedStorage<8, 8, ::BaseActorRenderContext&>              mRenderContext;
-    ::ll::TypedStorage<8, 8, ::dragon::atlas::IAtlasUserOperations&> mUserOperations;
+    ::ItemRenderer&                        mItemRenderer;
+    ::BaseActorRenderContext&              mRenderContext;
+    ::dragon::atlas::IAtlasUserOperations& mUserOperations;
     // NOLINTEND
 
 public:
     // prevent constructor by default
+    // NOLINTBEGIN
+#if defined(LL_PLAT_C)
     RenderContextArgs& operator=(RenderContextArgs const&);
-    RenderContextArgs(RenderContextArgs const&);
     RenderContextArgs();
+#endif
+    // NOLINTEND
 };
 
 } // namespace GeometryAtlas

@@ -4,12 +4,13 @@
 
 // auto generated inclusion list
 #include "mc/client/persona/character/AnimatedTextureDefinition.h"
-#include "mc/deps/core/file/PathBuffer.h"
-#include "mc/deps/core/string/BasicStackString.h"
+#include "mc/world/actor/player/persona/AnimatedTextureType.h"
 
 // auto generated forward declare list
 // clang-format off
 class AnimatedTextureTintCollection;
+namespace Core { template <typename T0, uint64 T1> class BasicStackString; }
+namespace Core { template <typename T0> class PathBuffer; }
 namespace cg { class ImageBuffer; }
 namespace mce { class TextureContainer; }
 // clang-format on
@@ -18,16 +19,37 @@ class AnimatedTextureContainer {
 public:
     // member variables
     // NOLINTBEGIN
-    ::ll::TypedStorage<8, 88, ::AnimatedTextureDefinition>                    mTextureDefinition;
-    ::ll::TypedStorage<4, 4, uint>                                            mMaxHeight;
-    ::ll::TypedStorage<8, 24, ::std::vector<::AnimatedTextureTintCollection>> mTextureContainerCollection;
-    ::ll::TypedStorage<
-        8,
-        24,
-        ::std::vector<::std::vector<::std::pair<
-            ::Core::PathBuffer<::Core::BasicStackString<char, 1024>>,
-            ::std::unique_ptr<::mce::TextureContainer>>>>>
-                                                                   mUniqueTextureSets;
-    ::ll::TypedStorage<8, 8, ::std::unique_ptr<::cg::ImageBuffer>> mAnimatedImageBuffer;
+    ::AnimatedTextureDefinition                    mTextureDefinition;
+    uint                                           mMaxHeight;
+    ::std::vector<::AnimatedTextureTintCollection> mTextureContainerCollection;
+    ::std::vector<::std::vector<::std::pair<
+        ::Core::PathBuffer<::Core::BasicStackString<char, 1024>>,
+        ::std::unique_ptr<::mce::TextureContainer>>>>
+                                         mUniqueTextureSets;
+    ::std::unique_ptr<::cg::ImageBuffer> mAnimatedImageBuffer;
+    // NOLINTEND
+
+public:
+    // member functions
+    // NOLINTBEGIN
+    MCNAPI ~AnimatedTextureContainer();
+    // NOLINTEND
+
+public:
+    // special member functions without symbols
+    // NOLINTBEGIN
+    AnimatedTextureContainer(::persona::AnimatedTextureType, ::std::string const&, ::std::string const&);
+    // NOLINTEND
+
+public:
+    // prevent constructor by default
+    // NOLINTBEGIN
+    AnimatedTextureContainer();
+    // NOLINTEND
+
+public:
+    // destructor thunk
+    // NOLINTBEGIN
+    MCNAPI void $destructor();
     // NOLINTEND
 };

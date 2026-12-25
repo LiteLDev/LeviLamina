@@ -3,6 +3,9 @@
 #include "mc/_HeaderOutputPredefine.h"
 
 // auto generated inclusion list
+#if defined(LL_PLAT_A)
+#include "mc/world/level/block/BlockType.h"
+#endif
 #include "mc/world/level/block/CrackingIceBlock.h"
 
 // auto generated forward declare list
@@ -30,6 +33,38 @@ public:
         ::Block const&    block,
         ::Random&         random
     ) const /*override*/;
+
+    virtual ~FrostedIceBlock() /*override*/ = default;
+    // NOLINTEND
+
+public:
+    // member functions
+    // NOLINTBEGIN
+#if defined(LL_PLAT_A)
+    MCNAPI FrostedIceBlock(::std::string const& nameId, int id);
+#endif
+    // NOLINTEND
+
+public:
+    // special member functions without symbols
+    // NOLINTBEGIN
+#if !defined(LL_PLAT_A)
+    FrostedIceBlock(::std::string const& nameId, int id);
+#endif
+    // NOLINTEND
+
+public:
+    // prevent constructor by default
+    // NOLINTBEGIN
+    FrostedIceBlock();
+    // NOLINTEND
+
+public:
+    // constructor thunks
+    // NOLINTBEGIN
+#if defined(LL_PLAT_A)
+    MCNAPI void* $constructor(::std::string const& nameId, int id);
+#endif
     // NOLINTEND
 
 public:
@@ -45,8 +80,6 @@ public:
         ::Block const&    block,
         ::Random&         random
     ) const;
-
-
     // NOLINTEND
 
 public:

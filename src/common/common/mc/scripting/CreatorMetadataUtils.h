@@ -3,17 +3,22 @@
 #include "mc/_HeaderOutputPredefine.h"
 
 // auto generated inclusion list
+#if defined(LL_PLAT_S)
 #include "mc/deps/script_core/reflection/scripting/Privilege.h"
+#endif
 
 // auto generated forward declare list
 // clang-format off
+#if defined(LL_PLAT_S)
 class ActorDefinition;
 class BiomeRegistry;
 class CameraPresets;
 class CommandRegistry;
 class ItemRegistryRef;
 namespace Core { class Path; }
+#endif
 namespace CreatorMetadataUtils { struct ServerMetadataOutputPaths; }
+#if defined(LL_PLAT_S)
 namespace Json { class Value; }
 namespace Scripting { class ScriptEngine; }
 namespace Scripting { struct ConstantFactory; }
@@ -25,12 +30,14 @@ namespace Scripting { struct ModuleDescriptor; }
 namespace Scripting { struct PropertyBinding; }
 namespace Scripting { struct SupportedBindingModule; }
 namespace Scripting { struct Version; }
+#endif
 // clang-format on
 
 namespace CreatorMetadataUtils {
+
 // functions
 // NOLINTBEGIN
-#ifdef LL_PLAT_S
+#if defined(LL_PLAT_S)
 MCNAPI ::Json::Value CreateDefaultTypeJson();
 
 MCNAPI ::Json::Value MetaAnyToJSON(::entt::meta_any value);
@@ -103,7 +110,7 @@ MCNAPI ::Json::Value generatePropertiesDocumentation(
 
 MCNAPI void generateVanillaDataDocumentation(
     ::Core::Path const&                                                              docsFolder,
-    ::ItemRegistryRef const                                                          itemRegistry,
+    ::ItemRegistryRef                                                                itemRegistry,
     ::std::unordered_map<::std::string, ::std::unique_ptr<::ActorDefinition>> const& actorDefinitionList,
     ::CameraPresets const&                                                           presets,
     ::BiomeRegistry const&                                                           biomes
@@ -116,13 +123,12 @@ MCNAPI ::std::string getGameSemVersionAsString();
 
 MCNAPI ::CreatorMetadataUtils::ServerMetadataOutputPaths getServerMetadataPaths();
 
-#ifdef LL_PLAT_S
+#if defined(LL_PLAT_S)
 MCNAPI ::std::string scriptingVersionToString(::Scripting::Version const& version);
 
-MCNAPI void sortJsonElementsByName(::Json::Value& jsonArray, bool const removeDuplicates);
+MCNAPI void sortJsonElementsByName(::Json::Value& jsonArray, bool removeDuplicates);
 
 MCNAPI bool validateVariantResolution(
-    ::Scripting::ModuleBinding const&       moduleToBind,
     ::entt::meta_type const&                variantType,
     ::Scripting::ModuleBindingBundle const& loadedModules,
     ::std::string const&                    bindingName

@@ -17,7 +17,7 @@ class Feature : public ::OreUI::IFeature {
 public:
     // member variables
     // NOLINTBEGIN
-    ::ll::TypedStorage<8, 8, ::Option*> mMainToggle;
+    ::Option* mMainToggle;
     // NOLINTEND
 
 public:
@@ -27,6 +27,18 @@ public:
 
     virtual void
     registerIsEnabledChangedCallback(::Bedrock::PubSub::Subscription&, ::std::function<void(bool)>) /*override*/;
+    // NOLINTEND
+
+public:
+    // special member functions without symbols
+    // NOLINTBEGIN
+    explicit Feature(::Option*);
+    // NOLINTEND
+
+public:
+    // prevent constructor by default
+    // NOLINTBEGIN
+    Feature();
     // NOLINTEND
 };
 

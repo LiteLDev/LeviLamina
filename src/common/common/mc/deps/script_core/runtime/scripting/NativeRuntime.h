@@ -3,11 +3,9 @@
 #include "mc/_HeaderOutputPredefine.h"
 
 // auto generated inclusion list
-#include "mc/deps/script_core/lifetime_registry/scripting/TypedObjectHandle.h"
 #include "mc/deps/script_core/reflection/scripting/Privilege.h"
 #include "mc/deps/script_core/runtime/scripting/FutureStatus.h"
 #include "mc/deps/script_core/runtime/scripting/IRuntime.h"
-#include "mc/deps/script_core/runtime/scripting/Result_deprecated.h"
 
 // auto generated forward declare list
 // clang-format off
@@ -18,6 +16,7 @@ namespace Scripting { class IDependencyLoader; }
 namespace Scripting { class IPayload; }
 namespace Scripting { class IPrinter; }
 namespace Scripting { class IWatchdog; }
+namespace Scripting { class RegistryManager; }
 namespace Scripting { class ResultAny; }
 namespace Scripting { class ScriptContext; }
 namespace Scripting { struct ClosureType; }
@@ -30,6 +29,8 @@ namespace Scripting { struct PromiseType; }
 namespace Scripting { struct RuntimeStats; }
 namespace Scripting { struct TypeNameInfo; }
 namespace Scripting { struct WatchdogSettings; }
+namespace Scripting { template <typename T0> class Result_deprecated; }
+namespace Scripting { template <typename T0> struct TypedObjectHandle; }
 // clang-format on
 
 namespace Scripting {
@@ -38,20 +39,20 @@ class NativeRuntime : public ::Scripting::IRuntime, public ::std::enable_shared_
 public:
     // member variables
     // NOLINTBEGIN
-    ::ll::UntypedStorage<8, 8>  mUnkff21cf;
-    ::ll::UntypedStorage<8, 64> mUnk26c3ec;
+    ::ll::UntypedStorage<8, 8>                     mUnk64258b;
+    ::ll::UntypedStorage<8, LL_PLATVAL_CA(64, 40)> mUnk82dbf8;
     // NOLINTEND
-
-public:
-    // prevent constructor by default
-    NativeRuntime& operator=(NativeRuntime const&);
-    NativeRuntime(NativeRuntime const&);
-    NativeRuntime();
 
 public:
     // virtual functions
     // NOLINTBEGIN
+#if defined(LL_PLAT_S)
+    virtual ~NativeRuntime() /*override*/;
+#endif
+
+#if !defined(LL_PLAT_S)
     virtual ~NativeRuntime() /*override*/ = default;
+#endif
 
     virtual ::std::optional<::Scripting::ScriptContext> createContext(
         ::Scripting::ModuleBindingBundle&& bindings,
@@ -128,9 +129,23 @@ public:
     // NOLINTEND
 
 public:
+    // special member functions without symbols
+    // NOLINTBEGIN
+    explicit NativeRuntime(::Scripting::RegistryManager&);
+    // NOLINTEND
+
+public:
+    // prevent constructor by default
+    // NOLINTBEGIN
+    NativeRuntime& operator=(NativeRuntime const&);
+    NativeRuntime();
+    NativeRuntime(NativeRuntime const&);
+    // NOLINTEND
+
+public:
     // virtual function thunks
     // NOLINTBEGIN
-#ifdef LL_PLAT_S
+#if defined(LL_PLAT_S)
     MCNAPI ::std::optional<::Scripting::ScriptContext> $createContext(
         ::Scripting::ModuleBindingBundle&& bindings,
         ::Scripting::IDependencyLoader*    loader,
@@ -198,8 +213,14 @@ public:
     MCNAPI ::std::optional<::Scripting::TypeNameInfo>
     $getNameForType(::Scripting::ContextId, ::entt::meta_type const&, bool) const;
 #endif
+    // NOLINTEND
 
-
+public:
+    // vftables
+    // NOLINTBEGIN
+#if defined(LL_PLAT_S)
+    MCNAPI static void** $vftable();
+#endif
     // NOLINTEND
 };
 

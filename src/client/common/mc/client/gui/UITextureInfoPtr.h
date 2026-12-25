@@ -16,9 +16,9 @@ class UITextureInfoPtr {
 public:
     // member variables
     // NOLINTBEGIN
-    ::ll::TypedStorage<8, 8, ::UITextureInfo const*>                       mUITextureInfo;
-    ::ll::TypedStorage<8, 24, ::Bedrock::NonOwnerPointer<::IUIRepository>> mGroup;
-    ::ll::TypedStorage<8, 56, ::ResourceLocation>                          mResourceLocation;
+    ::UITextureInfo const*                      mUITextureInfo;
+    ::Bedrock::NonOwnerPointer<::IUIRepository> mGroup;
+    ::ResourceLocation                          mResourceLocation;
     // NOLINTEND
 
 public:
@@ -31,12 +31,42 @@ public:
     // member functions
     // NOLINTBEGIN
     MCNAPI ::UITextureInfoPtr& _move(::UITextureInfoPtr&& moved);
+
+#if defined(LL_PLAT_A)
+    MCNAPI ::UITextureInfo const* getUITextureInfo() const;
+
+    MCNAPI operator bool() const;
+
+    MCNAPI ::UITextureInfoPtr& operator=(::UITextureInfoPtr&& moved);
+#endif
+    // NOLINTEND
+
+public:
+    // special member functions without symbols
+    // NOLINTBEGIN
+    UITextureInfoPtr() = default;
+
+    UITextureInfoPtr(::Bedrock::NonOwnerPointer<::IUIRepository> const&, ::ResourceLocation const&, bool);
+
+    UITextureInfoPtr(::UITextureInfoPtr const&) = default;
+
+    UITextureInfoPtr(::UITextureInfoPtr&&) = default;
+
+#if defined(LL_PLAT_C)
+    ::UITextureInfoPtr& operator=(::UITextureInfoPtr&& moved) = default;
+#endif
+    // NOLINTEND
+
+public:
+    // prevent constructor by default
+    // NOLINTBEGIN
+    UITextureInfoPtr& operator=(UITextureInfoPtr const&);
     // NOLINTEND
 
 public:
     // destructor thunk
     // NOLINTBEGIN
-    MCNAPI void $dtor();
+    MCNAPI void $destructor();
     // NOLINTEND
 
 public:

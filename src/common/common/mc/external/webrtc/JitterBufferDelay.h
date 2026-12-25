@@ -8,15 +8,16 @@ class JitterBufferDelay {
 public:
     // member variables
     // NOLINTBEGIN
-    ::ll::UntypedStorage<1, 1>  mUnk209432;
-    ::ll::UntypedStorage<8, 16> mUnk55a788;
+#if !defined(LL_PLAT_A)
+    ::ll::UntypedStorage<1, 1>  mUnk4cceed;
+    ::ll::UntypedStorage<8, 16> mUnkbfdf5a;
+#else
+    union {
+        ::ll::UntypedStorage<1, 1>  mUnk4cceed;
+        ::ll::UntypedStorage<8, 16> mUnkbfdf5a;
+    };
+#endif
     // NOLINTEND
-
-public:
-    // prevent constructor by default
-    JitterBufferDelay& operator=(JitterBufferDelay const&);
-    JitterBufferDelay(JitterBufferDelay const&);
-    JitterBufferDelay();
 
 public:
     // member functions
@@ -24,6 +25,20 @@ public:
     MCNAPI int GetMs() const;
 
     MCNAPI void Set(::std::optional<double> delay_seconds);
+    // NOLINTEND
+
+public:
+    // special member functions without symbols
+    // NOLINTBEGIN
+    JitterBufferDelay() = default;
+    // NOLINTEND
+
+public:
+    // prevent constructor by default
+    // NOLINTBEGIN
+#if !defined(LL_PLAT_A)
+    JitterBufferDelay& operator=(JitterBufferDelay const&);
+#endif
     // NOLINTEND
 };
 

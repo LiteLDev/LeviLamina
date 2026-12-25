@@ -3,7 +3,6 @@
 #include "mc/_HeaderOutputPredefine.h"
 
 // auto generated inclusion list
-#include "mc/common/WeakPtr.h"
 #include "mc/world/item/ItemDescriptor.h"
 
 // auto generated forward declare list
@@ -12,14 +11,15 @@ class BinaryStream;
 class BlockType;
 class CompoundTag;
 class Item;
+template <typename T0> class WeakPtr;
 // clang-format on
 
 struct DeferredDescriptor : public ::ItemDescriptor::BaseDescriptor {
 public:
     // member variables
     // NOLINTBEGIN
-    ::ll::TypedStorage<8, 32, ::std::string> mFullName;
-    ::ll::TypedStorage<2, 2, short>          mAuxValue;
+    ::std::string mFullName;
+    short         mAuxValue;
     // NOLINTEND
 
 public:
@@ -46,13 +46,52 @@ public:
     virtual bool shouldResolve() const /*override*/;
 
     virtual ::std::unique_ptr<::ItemDescriptor::BaseDescriptor> resolve() const /*override*/;
+
+    virtual ~DeferredDescriptor() /*override*/ = default;
     // NOLINTEND
 
 public:
     // member functions
     // NOLINTBEGIN
+#if defined(LL_PLAT_A)
     MCNAPI ::std::unique_ptr<::ItemDescriptor::BaseDescriptor>
     _initFromBlockType(::BlockType const& block, ::WeakPtr<::Item>&& item) const;
+#endif
+    // NOLINTEND
+
+public:
+    // special member functions without symbols
+    // NOLINTBEGIN
+#if !defined(LL_PLAT_A)
+    DeferredDescriptor(::std::string_view, int);
+#endif
+
+#if defined(LL_PLAT_A)
+    DeferredDescriptor(::std::string_view const, int);
+#endif
+    // NOLINTEND
+
+public:
+    // prevent constructor by default
+    // NOLINTBEGIN
+    DeferredDescriptor();
+    // NOLINTEND
+
+public:
+    // static functions
+    // NOLINTBEGIN
+#if !defined(LL_PLAT_A)
+    MCNAPI static ::std::unique_ptr<::ItemDescriptor::BaseDescriptor>
+    _initFromBlockType(::BlockType const& block, ::WeakPtr<::Item>&& item);
+#endif
+    // NOLINTEND
+
+public:
+    // destructor thunk
+    // NOLINTBEGIN
+#if defined(LL_PLAT_A)
+    MCNAPI void $destructor();
+#endif
     // NOLINTEND
 
 public:
@@ -79,8 +118,6 @@ public:
     MCNAPI bool $shouldResolve() const;
 
     MCNAPI ::std::unique_ptr<::ItemDescriptor::BaseDescriptor> $resolve() const;
-
-
     // NOLINTEND
 
 public:

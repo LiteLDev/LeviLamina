@@ -4,7 +4,6 @@
 
 // auto generated inclusion list
 #include "mc/external/webrtc/MediaSourceInterface.h"
-#include "mc/external/webrtc/VideoSinkInterface.h"
 #include "mc/external/webrtc/VideoSourceInterface.h"
 
 // auto generated forward declare list
@@ -12,6 +11,7 @@
 namespace webrtc { class RecordableEncodedFrame; }
 namespace webrtc { class VideoFrame; }
 namespace webrtc { struct VideoTrackSourceConstraints; }
+namespace webrtc { template <typename T0> class VideoSinkInterface; }
 // clang-format on
 
 namespace webrtc {
@@ -29,15 +29,9 @@ public:
     public:
         // member variables
         // NOLINTBEGIN
-        ::ll::UntypedStorage<4, 4> mUnk8c37b0;
-        ::ll::UntypedStorage<4, 4> mUnk104e2b;
+        ::ll::UntypedStorage<4, 4> mUnk24c461;
+        ::ll::UntypedStorage<4, 4> mUnka8a8d1;
         // NOLINTEND
-
-    public:
-        // prevent constructor by default
-        Stats& operator=(Stats const&);
-        Stats(Stats const&);
-        Stats();
     };
 
 public:
@@ -47,33 +41,39 @@ public:
 
     virtual ::std::optional<bool> needs_denoising() const = 0;
 
-    virtual bool GetStats(::webrtc::VideoTrackSourceInterface::Stats* a1) = 0;
+    virtual bool GetStats(::webrtc::VideoTrackSourceInterface::Stats*) = 0;
 
     virtual bool SupportsEncodedOutput() const = 0;
 
     virtual void GenerateKeyFrame() = 0;
 
-    virtual void AddEncodedSink(::webrtc::VideoSinkInterface<::webrtc::RecordableEncodedFrame>* a1) = 0;
+    virtual void AddEncodedSink(::webrtc::VideoSinkInterface<::webrtc::RecordableEncodedFrame>*) = 0;
 
-    virtual void RemoveEncodedSink(::webrtc::VideoSinkInterface<::webrtc::RecordableEncodedFrame>* a1) = 0;
+    virtual void RemoveEncodedSink(::webrtc::VideoSinkInterface<::webrtc::RecordableEncodedFrame>*) = 0;
 
-    virtual void ProcessConstraints(::webrtc::VideoTrackSourceConstraints const& a1);
+    virtual void ProcessConstraints(::webrtc::VideoTrackSourceConstraints const&);
 
+#if !defined(LL_PLAT_A)
     virtual ~VideoTrackSourceInterface() /*override*/;
+#endif
+
+#if defined(LL_PLAT_A)
+    virtual ~VideoTrackSourceInterface() /*override*/ = default;
+#endif
     // NOLINTEND
 
 public:
     // destructor thunk
     // NOLINTBEGIN
-    MCNAPI void $dtor();
+#if !defined(LL_PLAT_A)
+    MCNAPI void $destructor();
+#endif
     // NOLINTEND
 
 public:
     // virtual function thunks
     // NOLINTBEGIN
-    MCNAPI void $ProcessConstraints(::webrtc::VideoTrackSourceConstraints const& a1);
-
-
+    MCNAPI void $ProcessConstraints(::webrtc::VideoTrackSourceConstraints const&);
     // NOLINTEND
 };
 

@@ -16,12 +16,8 @@ class ScriptInputInfo {
 public:
     // member variables
     // NOLINTBEGIN
-    ::ll::TypedStorage<8, 96, ::ScriptModuleMinecraft::ScriptActorData> mPlayerData;
+    ::ScriptModuleMinecraft::ScriptActorData mPlayerData;
     // NOLINTEND
-
-public:
-    // prevent constructor by default
-    ScriptInputInfo();
 
 public:
     // member functions
@@ -29,6 +25,12 @@ public:
     MCNAPI explicit ScriptInputInfo(::ScriptModuleMinecraft::ScriptActorData const& playerData);
 
     MCNAPI void updatePlayerData(::ScriptModuleMinecraft::ScriptActorData const& playerData);
+    // NOLINTEND
+
+public:
+    // prevent constructor by default
+    // NOLINTBEGIN
+    ScriptInputInfo();
     // NOLINTEND
 
 public:
@@ -40,7 +42,7 @@ public:
 public:
     // constructor thunks
     // NOLINTBEGIN
-    MCNAPI void* $ctor(::ScriptModuleMinecraft::ScriptActorData const& playerData);
+    MCNAPI void* $constructor(::ScriptModuleMinecraft::ScriptActorData const& playerData);
     // NOLINTEND
 };
 

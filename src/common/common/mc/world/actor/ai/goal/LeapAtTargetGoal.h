@@ -10,24 +10,19 @@
 // clang-format off
 class Actor;
 class Mob;
+struct GoalId;
 // clang-format on
 
 class LeapAtTargetGoal : public ::BaseGoal {
 public:
     // member variables
     // NOLINTBEGIN
-    ::ll::TypedStorage<8, 40, ::TempEPtr<::Actor>> mTarget;
-    ::ll::TypedStorage<4, 4, float>                mYd;
-    ::ll::TypedStorage<1, 1, bool>                 mMustBeOnGround;
-    ::ll::TypedStorage<8, 8, ::Mob&>               mMob;
-    ::ll::TypedStorage<1, 1, bool>                 mSetPersistent;
+    ::TempEPtr<::Actor> mTarget;
+    float               mYd;
+    bool                mMustBeOnGround;
+    ::Mob&              mMob;
+    bool                mSetPersistent;
     // NOLINTEND
-
-public:
-    // prevent constructor by default
-    LeapAtTargetGoal& operator=(LeapAtTargetGoal const&);
-    LeapAtTargetGoal(LeapAtTargetGoal const&);
-    LeapAtTargetGoal();
 
 public:
     // virtual functions
@@ -39,6 +34,32 @@ public:
     virtual void start() /*override*/;
 
     virtual void appendDebugInfo(::std::string& str) const /*override*/;
+
+    virtual ~LeapAtTargetGoal() /*override*/ = default;
+    // NOLINTEND
+
+public:
+    // special member functions without symbols
+    // NOLINTBEGIN
+    explicit LeapAtTargetGoal(::Mob&);
+
+    LeapAtTargetGoal(::Mob&, ::std::string, ::GoalId const&);
+    // NOLINTEND
+
+public:
+    // prevent constructor by default
+    // NOLINTBEGIN
+    LeapAtTargetGoal& operator=(LeapAtTargetGoal const&);
+    LeapAtTargetGoal();
+    LeapAtTargetGoal(LeapAtTargetGoal const&);
+    // NOLINTEND
+
+public:
+    // destructor thunk
+    // NOLINTBEGIN
+#if defined(LL_PLAT_A)
+    MCNAPI void $destructor();
+#endif
     // NOLINTEND
 
 public:
@@ -51,7 +72,13 @@ public:
     MCNAPI void $start();
 
     MCNAPI void $appendDebugInfo(::std::string& str) const;
+    // NOLINTEND
 
-
+public:
+    // vftables
+    // NOLINTBEGIN
+#if defined(LL_PLAT_A)
+    MCNAPI static void** $vftable();
+#endif
     // NOLINTEND
 };

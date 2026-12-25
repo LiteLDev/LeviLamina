@@ -23,19 +23,19 @@ public:
     public:
         // member variables
         // NOLINTBEGIN
-        ::ll::TypedStorage<4, 4, uint>                                          entityCount;
-        ::ll::TypedStorage<8, 8, ::ddrv2::PoolHandle<::DataDrivenRendererPool>> poolHandle;
-        ::ll::TypedStorage<1, 1, uchar>                                         textureCount;
-        ::ll::TypedStorage<1, 1, uchar>                                         materialCount;
-        ::ll::TypedStorage<1, 1, uchar>                                         partVisibilityCount;
+        uint                                          entityCount;
+        ::ddrv2::PoolHandle<::DataDrivenRendererPool> poolHandle;
+        uchar                                         textureCount;
+        uchar                                         materialCount;
+        uchar                                         partVisibilityCount;
         // NOLINTEND
     };
 
 public:
     // member variables
     // NOLINTBEGIN
-    ::ll::TypedStorage<8, 24, ::std::vector<::EntityStreamScratch::DrawCount>> mDrawCounts;
-    ::ll::TypedStorage<8, 24, ::std::vector<uint>>                             mResourceOffsets;
-    ::ll::TypedStorage<8, 24, ::std::vector<::ExpressionValue>>                mResourceExpressions;
+    ::std::vector<::EntityStreamScratch::DrawCount> mDrawCounts;
+    ::std::vector<uint>                             mResourceOffsets;
+    ::std::vector<::ExpressionValue>                mResourceExpressions;
     // NOLINTEND
 };

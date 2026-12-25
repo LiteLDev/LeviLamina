@@ -17,8 +17,14 @@ struct WearableItemComponentLegacyFactoryData : public ::IItemComponentLegacyFac
 public:
     // member variables
     // NOLINTBEGIN
-    ::ll::TypedStorage<4, 4, ::SharedTypes::Legacy::EquipmentSlot> mEquipmentSlot;
-    ::ll::TypedStorage<4, 4, int>                                  mProtection;
+    ::SharedTypes::Legacy::EquipmentSlot mEquipmentSlot;
+    int                                  mProtection;
+    // NOLINTEND
+
+public:
+    // virtual functions
+    // NOLINTBEGIN
+    virtual ~WearableItemComponentLegacyFactoryData() /*override*/ = default;
     // NOLINTEND
 
 public:

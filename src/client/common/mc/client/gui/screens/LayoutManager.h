@@ -16,26 +16,56 @@ class LayoutManager {
 public:
     // member variables
     // NOLINTBEGIN
-    ::ll::TypedStorage<8, 16, ::std::shared_ptr<::LayoutVariables>>        mVariables;
-    ::ll::TypedStorage<4, 8, ::glm::vec2>                                  mSize;
-    ::ll::TypedStorage<8, 24, ::std::vector<::std::weak_ptr<::UIControl>>> mDelayedLayout;
+    ::std::shared_ptr<::LayoutVariables>        mVariables;
+    ::glm::vec2                                 mSize;
+    ::std::vector<::std::weak_ptr<::UIControl>> mDelayedLayout;
     // NOLINTEND
 
 public:
     // member functions
     // NOLINTBEGIN
+#if defined(LL_PLAT_A)
+    MCNAPI LayoutManager();
+#endif
+
+    MCNAPI ~LayoutManager();
+
     MCNAPI ::ui::DirtyFlag _update(::VisualTree& visualTree, ::UIControl const* currentFocusedControl);
+
+#if defined(LL_PLAT_A)
+    MCNAPI void addDelayedLayout(::UIControl& control);
+
+    MCNAPI bool hasDelayedLayout();
+#endif
 
     MCNAPI void processDelayedLayout();
 
-    MCNAPI ::ui::DirtyFlag update(::VisualTree& visualTree, ::UIControl const* currentFocusedControl);
+#if defined(LL_PLAT_A)
+    MCNAPI void setSize(::glm::vec2 const& size);
+#endif
 
-    MCNAPI ~LayoutManager();
+    MCNAPI ::ui::DirtyFlag update(::VisualTree& visualTree, ::UIControl const* currentFocusedControl);
+    // NOLINTEND
+
+public:
+    // special member functions without symbols
+    // NOLINTBEGIN
+#if defined(LL_PLAT_C)
+    LayoutManager() = default;
+#endif
+    // NOLINTEND
+
+public:
+    // constructor thunks
+    // NOLINTBEGIN
+#if defined(LL_PLAT_A)
+    MCNAPI void* $constructor();
+#endif
     // NOLINTEND
 
 public:
     // destructor thunk
     // NOLINTBEGIN
-    MCNAPI void $dtor();
+    MCNAPI void $destructor();
     // NOLINTEND
 };

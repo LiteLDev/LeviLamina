@@ -21,62 +21,64 @@ struct Rule {
 public:
     // member variables
     // NOLINTBEGIN
-    ::ll::TypedStorage<
-        8,
-        112,
-        ::std::variant<
-            ::SharedTypes::v1_21_20::JigsawStructure::ProcessorRule::AlwaysTrueBlock,
-            ::SharedTypes::v1_21_20::JigsawStructure::ProcessorRule::BlockMatch,
-            ::SharedTypes::v1_21_20::JigsawStructure::ProcessorRule::RandomBlockMatch,
-            ::SharedTypes::v1_21_20::JigsawStructure::ProcessorRule::TagMatch,
-            ::SharedTypes::v1_21_20::JigsawStructure::ProcessorRule::BlockStateMatch,
-            ::SharedTypes::v1_21_20::JigsawStructure::ProcessorRule::RandomBlockStateMatch>>
+    ::std::variant<
+        ::SharedTypes::v1_21_20::JigsawStructure::ProcessorRule::AlwaysTrueBlock,
+        ::SharedTypes::v1_21_20::JigsawStructure::ProcessorRule::BlockMatch,
+        ::SharedTypes::v1_21_20::JigsawStructure::ProcessorRule::RandomBlockMatch,
+        ::SharedTypes::v1_21_20::JigsawStructure::ProcessorRule::TagMatch,
+        ::SharedTypes::v1_21_20::JigsawStructure::ProcessorRule::BlockStateMatch,
+        ::SharedTypes::v1_21_20::JigsawStructure::ProcessorRule::RandomBlockStateMatch>
         mInputPredicate;
-    ::ll::TypedStorage<
-        8,
-        112,
-        ::std::variant<
-            ::SharedTypes::v1_21_20::JigsawStructure::ProcessorRule::AlwaysTrueBlock,
-            ::SharedTypes::v1_21_20::JigsawStructure::ProcessorRule::BlockMatch,
-            ::SharedTypes::v1_21_20::JigsawStructure::ProcessorRule::RandomBlockMatch,
-            ::SharedTypes::v1_21_20::JigsawStructure::ProcessorRule::TagMatch,
-            ::SharedTypes::v1_21_20::JigsawStructure::ProcessorRule::BlockStateMatch,
-            ::SharedTypes::v1_21_20::JigsawStructure::ProcessorRule::RandomBlockStateMatch>>
+    ::std::variant<
+        ::SharedTypes::v1_21_20::JigsawStructure::ProcessorRule::AlwaysTrueBlock,
+        ::SharedTypes::v1_21_20::JigsawStructure::ProcessorRule::BlockMatch,
+        ::SharedTypes::v1_21_20::JigsawStructure::ProcessorRule::RandomBlockMatch,
+        ::SharedTypes::v1_21_20::JigsawStructure::ProcessorRule::TagMatch,
+        ::SharedTypes::v1_21_20::JigsawStructure::ProcessorRule::BlockStateMatch,
+        ::SharedTypes::v1_21_20::JigsawStructure::ProcessorRule::RandomBlockStateMatch>
         mLocationPredicate;
-    ::ll::TypedStorage<
-        4,
-        28,
-        ::std::optional<::std::variant<
-            ::SharedTypes::v1_21_20::JigsawStructure::ProcessorRule::AlwaysTruePos,
-            ::SharedTypes::v1_21_20::JigsawStructure::ProcessorRule::AxisAlignedLinear>>>
+    ::std::optional<::std::variant<
+        ::SharedTypes::v1_21_20::JigsawStructure::ProcessorRule::AlwaysTruePos,
+        ::SharedTypes::v1_21_20::JigsawStructure::ProcessorRule::AxisAlignedLinear>>
         mPositionPredicate;
-    ::ll::TypedStorage<
-        8,
-        48,
-        ::std::optional<::std::variant<
-            ::SharedTypes::v1_21_20::JigsawStructure::ProcessorRule::Passthrough,
-            ::SharedTypes::v1_21_20::JigsawStructure::ProcessorRule::AppendLoot>>>
-                                                                       mBlockEntityModifier;
-    ::ll::TypedStorage<8, 96, ::SharedTypes::v1_20_60::BlockSpecifier> mOutputState;
+    ::std::optional<::std::variant<
+        ::SharedTypes::v1_21_20::JigsawStructure::ProcessorRule::Passthrough,
+        ::SharedTypes::v1_21_20::JigsawStructure::ProcessorRule::AppendLoot>>
+                                            mBlockEntityModifier;
+    ::SharedTypes::v1_20_60::BlockSpecifier mOutputState;
     // NOLINTEND
-
-public:
-    // prevent constructor by default
-    Rule();
 
 public:
     // member functions
     // NOLINTBEGIN
     MCNAPI Rule(::SharedTypes::v1_21_20::JigsawStructure::Rule const&);
 
+    MCNAPI Rule(::SharedTypes::v1_21_20::JigsawStructure::Rule&&);
+
     MCNAPI ::SharedTypes::v1_21_20::JigsawStructure::Rule&
     operator=(::SharedTypes::v1_21_20::JigsawStructure::Rule const&);
+
+    MCNAPI ::SharedTypes::v1_21_20::JigsawStructure::Rule& operator=(::SharedTypes::v1_21_20::JigsawStructure::Rule&&);
+
+#if defined(LL_PLAT_A)
+    MCNAPI ~Rule();
+#endif
     // NOLINTEND
 
 public:
     // constructor thunks
     // NOLINTBEGIN
-    MCNAPI void* $ctor(::SharedTypes::v1_21_20::JigsawStructure::Rule const&);
+    MCNAPI void* $constructor(::SharedTypes::v1_21_20::JigsawStructure::Rule const&);
+
+    MCNAPI void* $constructor(::SharedTypes::v1_21_20::JigsawStructure::Rule&&);
+    // NOLINTEND
+
+public:
+    // destructor thunk
+    // NOLINTBEGIN
+#if defined(LL_PLAT_A)
+    MCNAPI void $destructor();
+#endif
     // NOLINTEND
 };
 

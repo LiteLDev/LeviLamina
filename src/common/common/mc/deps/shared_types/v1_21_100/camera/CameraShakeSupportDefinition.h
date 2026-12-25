@@ -8,15 +8,17 @@ struct CameraShakeSupportDefinition {
 public:
     // member variables
     // NOLINTBEGIN
-    ::ll::TypedStorage<4, 4, float> mFrequency;
-    ::ll::TypedStorage<4, 4, float> mAmplitude;
-    ::ll::TypedStorage<4, 4, float> mNoiseMultiplier;
+    float mFrequency;
+    float mAmplitude;
+    float mNoiseMultiplier;
     // NOLINTEND
 
 public:
     // static variables
     // NOLINTBEGIN
-    MCNAPI static ::std::string_view const& NAME();
+#if !defined(LL_PLAT_A)
+    MCAPI static ::std::string_view const& NAME();
+#endif
     // NOLINTEND
 };
 

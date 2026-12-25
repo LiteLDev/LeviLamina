@@ -24,25 +24,32 @@ public:
     public:
         // member variables
         // NOLINTBEGIN
-        ::ll::TypedStorage<4, 12, ::GeometryAtlas::TileDefinition>                mDefinition;
-        ::ll::TypedStorage<8, 16, ::std::shared_ptr<::GeometryAtlas::IAtlasTile>> mTile;
-        ::ll::TypedStorage<8, 8, uint64>                                          mGeneration;
-        ::ll::TypedStorage<8, 8, ::std::atomic<uint64>>                           mLastUsedUpdate;
+        ::GeometryAtlas::TileDefinition                mDefinition;
+        ::std::shared_ptr<::GeometryAtlas::IAtlasTile> mTile;
+        uint64                                         mGeneration;
+        ::std::atomic<uint64>                          mLastUsedUpdate;
+        // NOLINTEND
+
+    public:
+        // special member functions without symbols
+        // NOLINTBEGIN
+        Entry(::GeometryAtlas::TileDefinition const&, ::std::shared_ptr<::GeometryAtlas::IAtlasTile>, uint64, uint64);
+        // NOLINTEND
+
+    public:
+        // prevent constructor by default
+        // NOLINTBEGIN
+        Entry();
         // NOLINTEND
     };
 
 public:
     // member variables
     // NOLINTBEGIN
-    ::ll::TypedStorage<8, 80, ::std::mutex> mMutationMutex;
-    ::ll::TypedStorage<
-        8,
-        112,
-        ::Core::
-            LRUCache<::std::string, ::OreUI::ItemTileCache::Entry, ::std::shared_ptr<::OreUI::ItemTileCache::Entry>>>
-                                                    mCache;
-    ::ll::TypedStorage<8, 8, ::std::atomic<uint64>> mGeneration;
-    ::ll::TypedStorage<8, 8, ::std::atomic<uint64>> mUpdateCount;
+    ::std::mutex                                     mMutationMutex;
+    ::ll::UntypedStorage<8, LL_PLATVAL_SC(232, 112)> mCache;
+    ::std::atomic<uint64>                            mGeneration;
+    ::std::atomic<uint64>                            mUpdateCount;
     // NOLINTEND
 };
 

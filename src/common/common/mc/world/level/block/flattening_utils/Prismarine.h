@@ -8,6 +8,7 @@ namespace FlatteningUtils { struct Instance; }
 // clang-format on
 
 namespace FlatteningUtils::Prismarine {
+
 // functions
 // NOLINTBEGIN
 MCNAPI ::FlatteningUtils::Instance get();

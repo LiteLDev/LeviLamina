@@ -18,28 +18,18 @@ struct TransportDescription {
 public:
     // member variables
     // NOLINTBEGIN
-    ::ll::UntypedStorage<8, 24> mUnka8b11d;
-    ::ll::UntypedStorage<8, 32> mUnkd8d4ec;
-    ::ll::UntypedStorage<8, 32> mUnke1b7a2;
-    ::ll::UntypedStorage<4, 4>  mUnk280c44;
-    ::ll::UntypedStorage<4, 4>  mUnkc4ff0c;
-    ::ll::UntypedStorage<8, 8>  mUnke7246b;
+    ::ll::UntypedStorage<8, 24>                    mUnk6c12c5;
+    ::ll::UntypedStorage<8, LL_PLATVAL_CA(32, 24)> mUnk20a038;
+    ::ll::UntypedStorage<8, LL_PLATVAL_CA(32, 24)> mUnk99b24d;
+    ::ll::UntypedStorage<4, 4>                     mUnk228c54;
+    ::ll::UntypedStorage<4, 4>                     mUnkd84bf8;
+    ::ll::UntypedStorage<8, 8>                     mUnk984df3;
     // NOLINTEND
-
-public:
-    // prevent constructor by default
-    TransportDescription& operator=(TransportDescription const&);
 
 public:
     // member functions
     // NOLINTBEGIN
-    MCNAPI ::webrtc::IceParameters GetIceParameters() const;
-
-    MCNAPI bool HasOption(::std::string_view option) const;
-
     MCNAPI TransportDescription();
-
-    MCNAPI TransportDescription(::webrtc::TransportDescription const& from);
 
     MCNAPI TransportDescription(::std::string_view ice_ufrag, ::std::string_view ice_pwd);
 
@@ -52,19 +42,37 @@ public:
         ::webrtc::SSLFingerprint const*     identity_fingerprint
     );
 
+    MCNAPI TransportDescription(::webrtc::TransportDescription const& from);
+
     MCNAPI ~TransportDescription();
+
+    MCNAPI ::webrtc::IceParameters GetIceParameters() const;
+
+#if !defined(LL_PLAT_A)
+    MCNAPI bool HasOption(::std::string_view) const;
+#endif
+
+#if defined(LL_PLAT_A)
+    MCNAPI ::webrtc::TransportDescription& operator=(::webrtc::TransportDescription const& from);
+#endif
+    // NOLINTEND
+
+public:
+    // special member functions without symbols
+    // NOLINTBEGIN
+#if !defined(LL_PLAT_A)
+    ::webrtc::TransportDescription& operator=(::webrtc::TransportDescription const& from) = default;
+#endif
     // NOLINTEND
 
 public:
     // constructor thunks
     // NOLINTBEGIN
-    MCNAPI void* $ctor();
+    MCNAPI void* $constructor();
 
-    MCNAPI void* $ctor(::webrtc::TransportDescription const& from);
+    MCNAPI void* $constructor(::std::string_view ice_ufrag, ::std::string_view ice_pwd);
 
-    MCNAPI void* $ctor(::std::string_view ice_ufrag, ::std::string_view ice_pwd);
-
-    MCNAPI void* $ctor(
+    MCNAPI void* $constructor(
         ::std::vector<::std::string> const& transport_options,
         ::std::string_view                  ice_ufrag,
         ::std::string_view                  ice_pwd,
@@ -72,12 +80,14 @@ public:
         ::webrtc::ConnectionRole            role,
         ::webrtc::SSLFingerprint const*     identity_fingerprint
     );
+
+    MCNAPI void* $constructor(::webrtc::TransportDescription const& from);
     // NOLINTEND
 
 public:
     // destructor thunk
     // NOLINTBEGIN
-    MCNAPI void $dtor();
+    MCNAPI void $destructor();
     // NOLINTEND
 };
 

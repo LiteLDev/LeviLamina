@@ -6,13 +6,7 @@ struct LineNumberSlot {
 public:
     // member variables
     // NOLINTBEGIN
-    ::ll::UntypedStorage<4, 4> mUnke83e73;
-    ::ll::UntypedStorage<4, 4> mUnk497513;
+    ::ll::UntypedStorage<4, 4> mUnkddae9b;
+    ::ll::UntypedStorage<4, 4> mUnkebcef3;
     // NOLINTEND
-
-public:
-    // prevent constructor by default
-    LineNumberSlot& operator=(LineNumberSlot const&);
-    LineNumberSlot(LineNumberSlot const&);
-    LineNumberSlot();
 };

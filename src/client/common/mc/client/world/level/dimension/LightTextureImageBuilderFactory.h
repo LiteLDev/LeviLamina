@@ -13,6 +13,7 @@ class Scheduler;
 // clang-format on
 
 namespace LightTextureImageBuilderFactory {
+
 // functions
 // NOLINTBEGIN
 MCNAPI void registerCustomDimensionLightImageBuilder(

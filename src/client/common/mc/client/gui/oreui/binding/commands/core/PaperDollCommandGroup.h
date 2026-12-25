@@ -18,27 +18,63 @@ class PaperDollCommandGroup : public ::OreUI::CommandGroupBase<::OreUI::PaperDol
 public:
     // member variables
     // NOLINTBEGIN
-    ::ll::TypedStorage<8, 8, ::OreUI::AllKnownTiles&>                                                 mKnownTiles;
-    ::ll::TypedStorage<8, 168, ::OreUI::Detail::CallableImpl<void, uint, float, float, float, float>> mSetScreenBounds;
-    ::ll::TypedStorage<8, 168, ::OreUI::Detail::CallableImpl<void, uint, float>>                      mSetBodyRotation;
+    ::OreUI::AllKnownTiles&                                               mKnownTiles;
+    ::OreUI::Detail::CallableImpl<void, uint, float, float, float, float> mSetScreenBounds;
+    ::OreUI::Detail::CallableImpl<void, uint, float>                      mSetBodyRotation;
     // NOLINTEND
 
 public:
-    // prevent constructor by default
-    PaperDollCommandGroup& operator=(PaperDollCommandGroup const&);
-    PaperDollCommandGroup(PaperDollCommandGroup const&);
-    PaperDollCommandGroup();
+    // virtual functions
+    // NOLINTBEGIN
+    virtual ~PaperDollCommandGroup() /*override*/ = default;
+    // NOLINTEND
 
 public:
     // member functions
     // NOLINTBEGIN
+#if defined(LL_PLAT_C)
     MCNAPI explicit PaperDollCommandGroup(::OreUI::GameDependencies const& game);
+#endif
+    // NOLINTEND
+
+public:
+    // special member functions without symbols
+    // NOLINTBEGIN
+#if defined(LL_PLAT_A)
+    explicit PaperDollCommandGroup(::OreUI::GameDependencies const& game);
+#endif
+    // NOLINTEND
+
+public:
+    // prevent constructor by default
+    // NOLINTBEGIN
+    PaperDollCommandGroup& operator=(PaperDollCommandGroup const&);
+    PaperDollCommandGroup();
+    PaperDollCommandGroup(PaperDollCommandGroup const&);
     // NOLINTEND
 
 public:
     // constructor thunks
     // NOLINTBEGIN
-    MCNAPI void* $ctor(::OreUI::GameDependencies const& game);
+#if defined(LL_PLAT_C)
+    MCNAPI void* $constructor(::OreUI::GameDependencies const& game);
+#endif
+    // NOLINTEND
+
+public:
+    // destructor thunk
+    // NOLINTBEGIN
+#if defined(LL_PLAT_A)
+    MCNAPI void $destructor();
+#endif
+    // NOLINTEND
+
+public:
+    // vftables
+    // NOLINTBEGIN
+#if defined(LL_PLAT_A)
+    MCNAPI static void** $vftable();
+#endif
     // NOLINTEND
 };
 

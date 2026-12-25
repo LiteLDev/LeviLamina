@@ -20,18 +20,14 @@ public:
 public:
     // member variables
     // NOLINTBEGIN
-    ::ll::TypedStorage<8, 8, ::std::unique_ptr<::PackManifest>>                   mPackManifest;
-    ::ll::TypedStorage<8, 40, ::std::optional<::std::string>>                     mWorldId;
-    ::ll::TypedStorage<8, 40, ::std::optional<::Core::PathBuffer<::std::string>>> mWorldPath;
-    ::ll::TypedStorage<8, 8, ::PackSettingsFactory*>                              mPackSettingFactory;
-    ::ll::TypedStorage<8, 24, ::SubpackInfoCollection>                            mSubpackInfoCollection;
-    ::ll::TypedStorage<4, 4, int>                                                 mSubpackIndex;
-    ::ll::TypedStorage<8, 64, ::std::function<void(::PackSettingsInfo const&)>>   mCallback;
+    ::std::unique_ptr<::PackManifest>                  mPackManifest;
+    ::std::optional<::std::string>                     mWorldId;
+    ::std::optional<::Core::PathBuffer<::std::string>> mWorldPath;
+    ::PackSettingsFactory*                             mPackSettingFactory;
+    ::SubpackInfoCollection                            mSubpackInfoCollection;
+    int                                                mSubpackIndex;
+    ::std::function<void(::PackSettingsInfo const&)>   mCallback;
     // NOLINTEND
-
-public:
-    // prevent constructor by default
-    PackSettingsInfo();
 
 public:
     // member functions
@@ -50,9 +46,24 @@ public:
     // NOLINTEND
 
 public:
+    // special member functions without symbols
+    // NOLINTBEGIN
+    PackSettingsInfo(::PackSettingsInfo const&) = default;
+
+    PackSettingsInfo(::PackSettingsInfo&&) = default;
+    // NOLINTEND
+
+public:
+    // prevent constructor by default
+    // NOLINTBEGIN
+    PackSettingsInfo& operator=(PackSettingsInfo const&);
+    PackSettingsInfo();
+    // NOLINTEND
+
+public:
     // constructor thunks
     // NOLINTBEGIN
-    MCNAPI void* $ctor(
+    MCNAPI void* $constructor(
         ::std::unique_ptr<::PackManifest>                       packManifest,
         ::std::optional<::std::string>                          worldId,
         ::std::optional<::Core::PathBuffer<::std::string>>      worldPath,
@@ -66,6 +77,6 @@ public:
 public:
     // destructor thunk
     // NOLINTBEGIN
-    MCNAPI void $dtor();
+    MCNAPI void $destructor();
     // NOLINTEND
 };

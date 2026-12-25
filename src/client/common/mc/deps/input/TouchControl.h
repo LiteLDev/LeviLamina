@@ -14,10 +14,10 @@ class TouchControl {
 public:
     // member variables
     // NOLINTBEGIN
-    ::ll::TypedStorage<8, 64, ::std::function<::RectangleArea()>> mArea;
-    ::ll::TypedStorage<4, 4, int>                                 mScreenWidth;
-    ::ll::TypedStorage<4, 4, int>                                 mScreenHeight;
-    ::ll::TypedStorage<8, 32, ::std::string>                      mCurrentLabel;
+    ::std::function<::RectangleArea()> mArea;
+    int                                mScreenWidth;
+    int                                mScreenHeight;
+    ::std::string                      mCurrentLabel;
     // NOLINTEND
 
 public:
@@ -41,6 +41,12 @@ public:
 public:
     // member functions
     // NOLINTBEGIN
+#if defined(LL_PLAT_A)
+    MCNAPI explicit TouchControl(::std::function<::RectangleArea()> area);
+
+    MCNAPI bool canUpdateActivePointer(::TouchPointResults& touchPointResults, int pointerId, float& x, float& y) const;
+#endif
+
     MCNAPI int getNewActivePointer(
         ::TouchPointResults&                  touchPointResults,
         ::RectangleArea const&                area,
@@ -53,9 +59,34 @@ public:
     // NOLINTEND
 
 public:
+    // special member functions without symbols
+    // NOLINTBEGIN
+#if defined(LL_PLAT_C)
+    explicit TouchControl(::std::function<::RectangleArea()> area);
+#endif
+
+    ::TouchControl& operator=(::TouchControl const&) = default;
+    // NOLINTEND
+
+public:
+    // prevent constructor by default
+    // NOLINTBEGIN
+    TouchControl();
+    TouchControl(TouchControl const&);
+    // NOLINTEND
+
+public:
+    // constructor thunks
+    // NOLINTBEGIN
+#if defined(LL_PLAT_A)
+    MCNAPI void* $constructor(::std::function<::RectangleArea()> area);
+#endif
+    // NOLINTEND
+
+public:
     // destructor thunk
     // NOLINTBEGIN
-    MCNAPI void $dtor();
+    MCNAPI void $destructor();
     // NOLINTEND
 
 public:

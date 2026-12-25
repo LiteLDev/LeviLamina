@@ -22,7 +22,13 @@ public:
 public:
     // virtual functions
     // NOLINTBEGIN
+#if !defined(LL_PLAT_A)
     virtual ~LevelEventListener() = default;
+#endif
+
+#if defined(LL_PLAT_A)
+    virtual ~LevelEventListener();
+#endif
 
     virtual ::EventResult onLevelInitialized(::Level& level);
 
@@ -58,6 +64,14 @@ public:
     onWorldClockTimeMarker(::gsl::not_null<::WorldClock*> clock, ::std::string const& timeMarkerName);
 
     virtual ::EventResult onEvent(::LevelNotificationEvent const& event);
+    // NOLINTEND
+
+public:
+    // destructor thunk
+    // NOLINTBEGIN
+#if defined(LL_PLAT_A)
+    MCNAPI void $destructor();
+#endif
     // NOLINTEND
 
 public:
@@ -97,7 +111,5 @@ public:
     $onWorldClockTimeMarker(::gsl::not_null<::WorldClock*> clock, ::std::string const& timeMarkerName);
 
     MCNAPI ::EventResult $onEvent(::LevelNotificationEvent const& event);
-
-
     // NOLINTEND
 };

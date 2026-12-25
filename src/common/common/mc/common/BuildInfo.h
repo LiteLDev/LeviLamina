@@ -17,28 +17,29 @@ public:
     // NOLINTEND
 
 public:
-    // prevent constructor by default
-    BuildInfo& operator=(BuildInfo const&);
-    BuildInfo();
-
-public:
     // member functions
     // NOLINTBEGIN
-    MCAPI BuildInfo(::Common::BuildInfo const&);
+    LL_PLATVAL_CA(MCAPI, MCNAPI) BuildInfo(::Common::BuildInfo const&);
 
     MCAPI ~BuildInfo();
     // NOLINTEND
 
 public:
+    // prevent constructor by default
+    // NOLINTBEGIN
+    BuildInfo& operator=(BuildInfo const&);
+    // NOLINTEND
+
+public:
     // constructor thunks
     // NOLINTBEGIN
-    MCFOLD void* $ctor(::Common::BuildInfo const&);
+    LL_PLATVAL_CA(MCFOLD, MCNAPI) void* $constructor(::Common::BuildInfo const&);
     // NOLINTEND
 
 public:
     // destructor thunk
     // NOLINTBEGIN
-    MCFOLD void $dtor();
+    LL_PLATVAL_CA(MCFOLD, MCAPI) void $destructor();
     // NOLINTEND
 };
 

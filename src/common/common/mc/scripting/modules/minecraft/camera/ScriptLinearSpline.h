@@ -14,7 +14,15 @@ struct ScriptLinearSpline {
 public:
     // member variables
     // NOLINTBEGIN
-    ::ll::TypedStorage<8, 24, ::std::vector<::Vec3>> mControlPoints;
+    ::std::vector<::Vec3> mControlPoints;
+    // NOLINTEND
+
+public:
+    // special member functions without symbols
+    // NOLINTBEGIN
+    ScriptLinearSpline() = default;
+
+    explicit ScriptLinearSpline(::std::vector<::Vec3>);
     // NOLINTEND
 
 public:

@@ -2,21 +2,38 @@
 
 #include "mc/_HeaderOutputPredefine.h"
 
+// auto generated forward declare list
+// clang-format off
+#if defined(LL_PLAT_A)
+namespace cereal { struct ReflectionCtx; }
+#endif
+// clang-format on
+
 namespace SharedTypes::v1_21_100 {
 
 struct TickWorldDefinition {
 public:
     // member variables
     // NOLINTBEGIN
-    ::ll::TypedStorage<4, 4, uint>  mRadius;
-    ::ll::TypedStorage<4, 4, float> mDistanceToPlayers;
-    ::ll::TypedStorage<1, 1, bool>  mNeverDespawn;
+    uint  mRadius;
+    float mDistanceToPlayers;
+    bool  mNeverDespawn;
+    // NOLINTEND
+
+public:
+    // static functions
+    // NOLINTBEGIN
+#if defined(LL_PLAT_A)
+    MCNAPI static void bindType(::cereal::ReflectionCtx& ctx);
+#endif
     // NOLINTEND
 
 public:
     // static variables
     // NOLINTBEGIN
-    MCNAPI static ::std::string_view const& NAME();
+#if !defined(LL_PLAT_A)
+    MCAPI static ::std::string_view const& NAME();
+#endif
     // NOLINTEND
 };
 

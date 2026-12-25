@@ -9,11 +9,23 @@ namespace cereal { struct ReflectionCtx; }
 
 namespace cereal {
 
-class BasicContextOwner {
+class BasicContextOwner : public ::ll::IndirectReturn<BasicContextOwner> {
 public:
     // member variables
     // NOLINTBEGIN
-    ::ll::TypedStorage<8, 8, ::cereal::ReflectionCtx const* const> mReflectionCtx;
+    ::cereal::ReflectionCtx const* const mReflectionCtx;
+    // NOLINTEND
+
+public:
+    // special member functions without symbols
+    // NOLINTBEGIN
+    explicit BasicContextOwner(::cereal::ReflectionCtx const&);
+    // NOLINTEND
+
+public:
+    // prevent constructor by default
+    // NOLINTBEGIN
+    BasicContextOwner();
     // NOLINTEND
 };
 

@@ -4,9 +4,9 @@
 
 // auto generated forward declare list
 // clang-format off
-struct BlockComponentGroupDescription;
 namespace SharedTypes::v1_26_60::BlockDefinition { struct BlockComponents; }
 namespace cereal { struct ReflectionCtx; }
+struct BlockComponentGroupDescription;
 // clang-format on
 
 struct BlockComponentsTransformerUtils {

@@ -14,42 +14,62 @@ namespace webrtc {
 
 class StunRequestManager {
 public:
-    // member variables
-    // NOLINTBEGIN
-    ::ll::UntypedStorage<8, 8>  mUnk6a6f11;
-    ::ll::UntypedStorage<8, 16> mUnk743f6c;
-    ::ll::UntypedStorage<8, 64> mUnk4715f3;
-    // NOLINTEND
+    // StunRequestManager inner types define
+    using RequestMap = ::std::map<::std::string, ::std::unique_ptr<::webrtc::StunRequest>>;
 
 public:
-    // prevent constructor by default
-    StunRequestManager& operator=(StunRequestManager const&);
-    StunRequestManager(StunRequestManager const&);
-    StunRequestManager();
+    // member variables
+    // NOLINTBEGIN
+    ::ll::UntypedStorage<8, 8>                                        mUnk2b0533;
+    ::ll::UntypedStorage<8, LL_PLATVAL_CA(16, 24)>                    mUnk56334b;
+    ::ll::UntypedStorage<LL_PLATVAL_CA(8, 16), LL_PLATVAL_CA(64, 48)> mUnke45332;
+    // NOLINTEND
 
 public:
     // member functions
     // NOLINTBEGIN
-    MCNAPI bool CheckResponse(::webrtc::StunMessage* msg);
-
-    MCNAPI bool CheckResponse(char const* data, uint64 size);
-
-    MCNAPI void Clear();
-
-    MCNAPI void Send(::std::unique_ptr<::webrtc::StunRequest> request, ::webrtc::TimeDelta delay);
-
     MCNAPI StunRequestManager(
         ::webrtc::TaskQueueBase*                                           thread,
         ::std::function<void(void const*, uint64, ::webrtc::StunRequest*)> send_packet
     );
 
     MCNAPI ~StunRequestManager();
+
+    MCNAPI bool CheckResponse(char const* data, uint64 size);
+
+    MCNAPI bool CheckResponse(::webrtc::StunMessage* msg);
+
+    MCNAPI void Clear();
+
+#if defined(LL_PLAT_A)
+    MCNAPI void FlushForTest(int msg_type);
+
+    MCNAPI bool HasRequestForTest(int msg_type);
+
+    MCNAPI void OnRequestTimedOut(::webrtc::StunRequest* request);
+#endif
+
+    MCNAPI void Send(::std::unique_ptr<::webrtc::StunRequest> request, ::webrtc::TimeDelta delay);
+
+#if defined(LL_PLAT_A)
+    MCNAPI void SendPacket(void const* data, uint64 size, ::webrtc::StunRequest* request);
+
+    MCNAPI bool empty() const;
+#endif
+    // NOLINTEND
+
+public:
+    // prevent constructor by default
+    // NOLINTBEGIN
+    StunRequestManager& operator=(StunRequestManager const&);
+    StunRequestManager();
+    StunRequestManager(StunRequestManager const&);
     // NOLINTEND
 
 public:
     // constructor thunks
     // NOLINTBEGIN
-    MCNAPI void* $ctor(
+    MCNAPI void* $constructor(
         ::webrtc::TaskQueueBase*                                           thread,
         ::std::function<void(void const*, uint64, ::webrtc::StunRequest*)> send_packet
     );
@@ -58,7 +78,7 @@ public:
 public:
     // destructor thunk
     // NOLINTBEGIN
-    MCNAPI void $dtor();
+    MCNAPI void $destructor();
     // NOLINTEND
 };
 

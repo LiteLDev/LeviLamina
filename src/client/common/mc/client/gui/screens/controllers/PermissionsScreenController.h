@@ -23,28 +23,24 @@ class PermissionsScreenController : public ::ClientInstanceScreenController {
 public:
     // member variables
     // NOLINTBEGIN
-    ::ll::TypedStorage<1, 1, bool>                                         mEduPermissionsPopupActive;
-    ::ll::TypedStorage<1, 1, bool>                                         mPermissionDropdownActive;
-    ::ll::TypedStorage<8, 1464, ::LayeredAbilities>                        mStartAbilityCache;
-    ::ll::TypedStorage<8, 1464, ::LayeredAbilities>                        mAbilities;
-    ::ll::TypedStorage<8, 8, ::ActorUniqueID>                              mDefaultPlayerId;
-    ::ll::TypedStorage<8, 8, uint64>                                       mSelectedPlayerIndex;
-    ::ll::TypedStorage<1, 1, bool>                                         mCanEdit;
-    ::ll::TypedStorage<1, 1, bool>                                         mPlayerListInitialized;
-    ::ll::TypedStorage<1, 1, bool>                                         mContentAreaActive;
-    ::ll::TypedStorage<8, 24, ::std::vector<::std::string>>                mPermissionNames;
-    ::ll::TypedStorage<8, 24, ::std::vector<::ActorUniqueID>>              mClientIds;
-    ::ll::TypedStorage<8, 16, ::std::weak_ptr<::UserDataScreenController>> mUserDataScreenController;
+    bool                                        mEduPermissionsPopupActive;
+    bool                                        mPermissionDropdownActive;
+    ::LayeredAbilities                          mStartAbilityCache;
+    ::LayeredAbilities                          mAbilities;
+    ::ActorUniqueID                             mDefaultPlayerId;
+    uint64                                      mSelectedPlayerIndex;
+    bool                                        mCanEdit;
+    bool                                        mPlayerListInitialized;
+    bool                                        mContentAreaActive;
+    ::std::vector<::std::string>                mPermissionNames;
+    ::std::vector<::ActorUniqueID>              mClientIds;
+    ::std::weak_ptr<::UserDataScreenController> mUserDataScreenController;
     // NOLINTEND
-
-public:
-    // prevent constructor by default
-    PermissionsScreenController();
 
 public:
     // virtual functions
     // NOLINTBEGIN
-    virtual ~PermissionsScreenController() /*override*/ = default;
+    virtual ~PermissionsScreenController() /*override*/;
 
     virtual void onOpen() /*override*/;
 
@@ -85,20 +81,42 @@ public:
 
     MCNAPI void _populateClientIds();
 
+#if defined(LL_PLAT_A)
+    MCNAPI void _registerBindings();
+
+    MCNAPI void _registerEventHandlers();
+
+    MCNAPI void _registerSubControllers();
+#endif
+
     MCNAPI void _setCurrentPermissionLevel(::PlayerPermissionLevel permissionLevel, bool checkDefaultCustomAbilities);
 
     MCNAPI void _syncAbilities();
     // NOLINTEND
 
 public:
+    // prevent constructor by default
+    // NOLINTBEGIN
+    PermissionsScreenController();
+    // NOLINTEND
+
+public:
     // constructor thunks
     // NOLINTBEGIN
-    MCNAPI void* $ctor(
+    MCNAPI void* $constructor(
         ::std::shared_ptr<::ClientInstanceScreenModel> model,
         ::ActorUniqueID                                defaultPlayerId,
         ::std::weak_ptr<::UserDataScreenController>    userDataScreenController,
         ::ScreenExitBehavior                           exitBehavior
     );
+    // NOLINTEND
+
+public:
+    // destructor thunk
+    // NOLINTBEGIN
+#if defined(LL_PLAT_A)
+    MCNAPI void $destructor();
+#endif
     // NOLINTEND
 
 public:
@@ -113,5 +131,15 @@ public:
     MCNAPI void $addStaticScreenVars(::Json::Value& globalVars);
 
     MCNAPI void $onLeave();
+    // NOLINTEND
+
+public:
+    // vftables
+    // NOLINTBEGIN
+#if defined(LL_PLAT_A)
+    MCNAPI static void** $vftable();
+
+    MCNAPI static void** $vftableForEnableNonOwnerReferences();
+#endif
     // NOLINTEND
 };

@@ -16,8 +16,8 @@ struct GlideMoveControlComponentDefinition : public ::SharedTypes::v1_26_60::Mov
 public:
     // member variables
     // NOLINTBEGIN
-    ::ll::TypedStorage<4, 4, float> mStartSpeed;
-    ::ll::TypedStorage<4, 4, float> mSpeedWhenTurning;
+    float mStartSpeed;
+    float mSpeedWhenTurning;
     // NOLINTEND
 
 public:
@@ -29,7 +29,9 @@ public:
 public:
     // static variables
     // NOLINTBEGIN
-    MCNAPI static ::std::string_view const& NAME();
+#if !defined(LL_PLAT_A)
+    MCAPI static ::std::string_view const& NAME();
+#endif
     // NOLINTEND
 };
 

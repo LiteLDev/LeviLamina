@@ -18,13 +18,15 @@ class PartyChatUnreadMessagesQuery : public ::OreUI::QueryBase<::OreUI::PartyCha
 public:
     // member variables
     // NOLINTBEGIN
-    ::ll::TypedStorage<8, 176, ::OreUI::Property<bool, bool>>  mHasUnreadMessages;
-    ::ll::TypedStorage<8, 16, ::Bedrock::PubSub::Subscription> mHasUnreadMessagesChangedToken;
+    ::OreUI::Property<bool, bool>   mHasUnreadMessages;
+    ::Bedrock::PubSub::Subscription mHasUnreadMessagesChangedToken;
     // NOLINTEND
 
 public:
-    // prevent constructor by default
-    PartyChatUnreadMessagesQuery();
+    // virtual functions
+    // NOLINTBEGIN
+    virtual ~PartyChatUnreadMessagesQuery() /*override*/ = default;
+    // NOLINTEND
 
 public:
     // member functions
@@ -33,9 +35,33 @@ public:
     // NOLINTEND
 
 public:
+    // prevent constructor by default
+    // NOLINTBEGIN
+    PartyChatUnreadMessagesQuery();
+    // NOLINTEND
+
+public:
     // constructor thunks
     // NOLINTBEGIN
-    MCNAPI void* $ctor(::OreUI::GameDependencies const& game);
+    MCNAPI void* $constructor(::OreUI::GameDependencies const& game);
+    // NOLINTEND
+
+public:
+    // destructor thunk
+    // NOLINTBEGIN
+#if defined(LL_PLAT_A)
+    MCNAPI void $destructor();
+#endif
+    // NOLINTEND
+
+public:
+    // vftables
+    // NOLINTBEGIN
+#if defined(LL_PLAT_A)
+    MCNAPI static void** $vftable();
+
+    MCNAPI static void** $vftableForPropertyObject();
+#endif
     // NOLINTEND
 };
 

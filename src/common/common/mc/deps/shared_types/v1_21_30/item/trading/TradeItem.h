@@ -10,6 +10,9 @@
 // auto generated forward declare list
 // clang-format off
 namespace cereal { class DynamicValue; }
+#if defined(LL_PLAT_A)
+namespace cereal { struct ReflectionCtx; }
+#endif
 // clang-format on
 
 namespace SharedTypes::v1_21_30 {
@@ -26,60 +29,79 @@ public:
     public:
         // member variables
         // NOLINTBEGIN
-        ::ll::TypedStorage<4, 4, uint> mMin;
-        ::ll::TypedStorage<4, 4, uint> mMax;
+        uint mMin;
+        uint mMax;
         // NOLINTEND
     };
 
 public:
     // member variables
     // NOLINTBEGIN
-    ::ll::TypedStorage<4, 8, ::SharedTypes::v1_21_30::TradeItem::Quantity> mQuantity;
-    ::ll::TypedStorage<8, 32, ::SharedTypes::Reference<10>>                mItem;
-    ::ll::TypedStorage<8, 24, ::std::vector<::cereal::DynamicValue>>       mFunctions;
-    ::ll::TypedStorage<8, 232, ::SharedTypes::v1_21_20::FilterGroupData>   mFilters;
-    ::ll::TypedStorage<4, 4, float>                                        mPriceMultiplier;
-    ::ll::TypedStorage<8, 16, ::Json::Value>                               mLegacyFunctions;
-    ::ll::TypedStorage<8, 16, ::Json::Value>                               mLegacyFilters;
+    ::SharedTypes::v1_21_30::TradeItem::Quantity           mQuantity;
+    ::SharedTypes::Reference<(::SharedTypes::AssetType)10> mItem;
+    ::std::vector<::cereal::DynamicValue>                  mFunctions;
+    ::SharedTypes::v1_21_20::FilterGroupData               mFilters;
+    float                                                  mPriceMultiplier;
+    ::Json::Value                                          mLegacyFunctions;
+    ::Json::Value                                          mLegacyFilters;
     // NOLINTEND
-
-public:
-    // prevent constructor by default
-    TradeItem& operator=(TradeItem const&);
-    TradeItem();
 
 public:
     // member functions
     // NOLINTBEGIN
+    MCNAPI TradeItem(::SharedTypes::v1_21_30::TradeItem const&);
+
     MCNAPI TradeItem(::SharedTypes::v1_21_30::TradeItem&&);
 
-    MCNAPI TradeItem(::SharedTypes::v1_21_30::TradeItem const&);
+    MCNAPI ~TradeItem();
+
+    MCNAPI ::SharedTypes::v1_21_30::TradeItem& operator=(::SharedTypes::v1_21_30::TradeItem&&);
 
     MCNAPI bool operator==(::SharedTypes::v1_21_30::TradeItem const&) const;
 
-    MCNAPI ~TradeItem();
+#if defined(LL_PLAT_A)
+    MCNAPI ::SharedTypes::v1_21_30::TradeItem& operator=(::SharedTypes::v1_21_30::TradeItem const&);
+#endif
+    // NOLINTEND
+
+public:
+    // prevent constructor by default
+    // NOLINTBEGIN
+#if !defined(LL_PLAT_A)
+    TradeItem& operator=(TradeItem const&);
+#endif
+    // NOLINTEND
+
+public:
+    // static functions
+    // NOLINTBEGIN
+#if defined(LL_PLAT_A)
+    MCNAPI static void bindType(::cereal::ReflectionCtx& ctx);
+#endif
     // NOLINTEND
 
 public:
     // static variables
     // NOLINTBEGIN
+#if !defined(LL_PLAT_A)
     MCNAPI static ::std::string_view const& DEPRECATED_FILTERS_FIELD();
 
     MCNAPI static ::std::string_view const& DEPRECATED_FUNCTIONS_FIELD();
+#endif
     // NOLINTEND
 
 public:
     // constructor thunks
     // NOLINTBEGIN
-    MCNAPI void* $ctor(::SharedTypes::v1_21_30::TradeItem&&);
+    MCNAPI void* $constructor(::SharedTypes::v1_21_30::TradeItem const&);
 
-    MCNAPI void* $ctor(::SharedTypes::v1_21_30::TradeItem const&);
+    MCNAPI void* $constructor(::SharedTypes::v1_21_30::TradeItem&&);
     // NOLINTEND
 
 public:
     // destructor thunk
     // NOLINTBEGIN
-    MCNAPI void $dtor();
+    MCNAPI void $destructor();
     // NOLINTEND
 };
 

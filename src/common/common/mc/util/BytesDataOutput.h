@@ -46,7 +46,5 @@ public:
     MCAPI void $writeInt(int v);
 
     MCAPI void $writeLongLong(int64 v);
-
-
     // NOLINTEND
 };

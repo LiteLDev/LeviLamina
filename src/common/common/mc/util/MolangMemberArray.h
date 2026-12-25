@@ -5,14 +5,17 @@
 
 // auto generated inclusion list
 #include "mc/util/MolangStruct_BaseAndPattern.h"
+#include "mc/util/MolangStruct_BlockAndSky.h"
 #include "mc/util/MolangStruct_MinAndMax.h"
 #include "mc/util/MolangStruct_PoseIndexAndHurtTime.h"
 #include "mc/util/MolangStruct_RGB.h"
 #include "mc/util/MolangStruct_RGBA.h"
+#include "mc/util/MolangStruct_RGBABlockAndSky.h"
 #include "mc/util/MolangStruct_RotYAndPosY.h"
 #include "mc/util/MolangStruct_SpeedAndDirection.h"
 #include "mc/util/MolangStruct_TRS.h"
 #include "mc/util/MolangStruct_TentacleAngleAndSwimRotation.h"
+#include "mc/util/MolangStruct_Time.h"
 #include "mc/util/MolangStruct_UV.h"
 #include "mc/util/MolangStruct_XY.h"
 #include "mc/util/MolangStruct_XYZ.h"
@@ -23,50 +26,35 @@
 class HashedString;
 class Vec2;
 class Vec3;
+namespace mce { class Color; }
 struct MolangMemberVariable;
 struct MolangScriptArg;
-namespace mce { class Color; }
+struct tm;
 // clang-format on
 
 struct MolangMemberArray {
 public:
     // member variables
     // NOLINTBEGIN
-    ::ll::TypedStorage<8, 24, ::std::vector<::MolangMemberVariable>> mMembers;
+    ::std::vector<::MolangMemberVariable> mMembers;
     // NOLINTEND
-
-public:
-    // prevent constructor by default
-    MolangMemberArray();
 
 public:
     // member functions
     // NOLINTBEGIN
-    MCNAPI MolangMemberArray(::MolangStruct_RGB, ::mce::Color const& color);
-
-    MCAPI MolangMemberArray(::MolangStruct_RGBA, ::mce::Color const& color);
-
-    MCAPI MolangMemberArray(::MolangStruct_XY, ::Vec2 const& vec);
-
-    MCAPI MolangMemberArray(::MolangStruct_XYZ, ::Vec3 const& vec);
-
-#ifdef LL_PLAT_C
-    MCNAPI MolangMemberArray(::MolangStruct_Z, float z);
-#endif
-
     MCNAPI MolangMemberArray(::MolangStruct_BaseAndPattern, int base, int pattern);
 
     MCNAPI MolangMemberArray(::MolangStruct_MinAndMax, ::MolangMemberArray&& min, ::MolangMemberArray&& max);
 
     MCNAPI MolangMemberArray(::MolangStruct_PoseIndexAndHurtTime, int poseIndex, int hurtTime);
 
+    MCNAPI MolangMemberArray(::MolangStruct_RGB, ::mce::Color const& color);
+
+    LL_PLATVAL_CA(MCAPI, MCNAPI) MolangMemberArray(::MolangStruct_RGBA, ::mce::Color const& color);
+
     MCNAPI MolangMemberArray(::MolangStruct_RotYAndPosY, float rotY, float posY);
 
     MCNAPI MolangMemberArray(::MolangStruct_SpeedAndDirection, float speed, ::Vec3 const& direction);
-
-    MCNAPI MolangMemberArray(::MolangStruct_TentacleAngleAndSwimRotation, float tentacleAngle, float swimRotation);
-
-    MCNAPI MolangMemberArray(::MolangStruct_UV, float u, float v);
 
     MCNAPI MolangMemberArray(
         ::MolangStruct_TRS,
@@ -75,45 +63,115 @@ public:
         ::MolangMemberArray&& scale
     );
 
+    MCNAPI MolangMemberArray(::MolangStruct_TentacleAngleAndSwimRotation, float tentacleAngle, float swimRotation);
+
+    MCNAPI MolangMemberArray(::MolangStruct_UV, float u, float v);
+
+    LL_PLATVAL_CA(MCAPI, MCNAPI) MolangMemberArray(::MolangStruct_XY, ::Vec2 const& vec);
+
+    LL_PLATVAL_CA(MCAPI, MCNAPI) MolangMemberArray(::MolangStruct_XYZ, ::Vec3 const& vec);
+
+#if !defined(LL_PLAT_S)
+    MCNAPI MolangMemberArray(::MolangStruct_Z, float z);
+#endif
+
+#if defined(LL_PLAT_A)
+    MCNAPI MolangMemberArray(::MolangMemberArray&&);
+
+    MCNAPI ~MolangMemberArray();
+#endif
+
     MCNAPI void add(::HashedString const& name, ::MolangScriptArg const& value);
+
+#if defined(LL_PLAT_A)
+    MCNAPI ::MolangScriptArg const* get(uint64 nameHash) const;
+#endif
 
     MCNAPI ::MolangScriptArg& getOrAdd(::HashedString const& name);
     // NOLINTEND
 
 public:
-    // constructor thunks
+    // special member functions without symbols
     // NOLINTBEGIN
-    MCNAPI void* $ctor(::MolangStruct_RGB, ::mce::Color const& color);
+    MolangMemberArray() = default;
 
-    MCAPI void* $ctor(::MolangStruct_RGBA, ::mce::Color const& color);
+    MolangMemberArray(::MolangStruct_BlockAndSky, float, float);
 
-    MCAPI void* $ctor(::MolangStruct_XY, ::Vec2 const& vec);
+    MolangMemberArray(::MolangStruct_RGBABlockAndSky, ::mce::Color const&, float, float);
 
-    MCAPI void* $ctor(::MolangStruct_XYZ, ::Vec3 const& vec);
+    MolangMemberArray(::MolangStruct_Time, ::tm const&);
 
-#ifdef LL_PLAT_C
-    MCNAPI void* $ctor(::MolangStruct_Z, float z);
+#if defined(LL_PLAT_S)
+    MolangMemberArray(::MolangStruct_Z, float z);
 #endif
 
-    MCNAPI void* $ctor(::MolangStruct_BaseAndPattern, int base, int pattern);
+    MolangMemberArray(::MolangMemberArray const&) = default;
 
-    MCNAPI void* $ctor(::MolangStruct_MinAndMax, ::MolangMemberArray&& min, ::MolangMemberArray&& max);
+#if !defined(LL_PLAT_A)
+    MolangMemberArray(::MolangMemberArray&&) = default;
 
-    MCNAPI void* $ctor(::MolangStruct_PoseIndexAndHurtTime, int poseIndex, int hurtTime);
+    ~MolangMemberArray() = default;
+#endif
 
-    MCNAPI void* $ctor(::MolangStruct_RotYAndPosY, float rotY, float posY);
+    ::MolangMemberArray& operator=(::MolangMemberArray const&) = default;
 
-    MCNAPI void* $ctor(::MolangStruct_SpeedAndDirection, float speed, ::Vec3 const& direction);
+    ::MolangMemberArray& operator=(::MolangMemberArray&&) = default;
+    // NOLINTEND
 
-    MCNAPI void* $ctor(::MolangStruct_TentacleAngleAndSwimRotation, float tentacleAngle, float swimRotation);
+public:
+    // static functions
+    // NOLINTBEGIN
+#if defined(LL_PLAT_A)
+    MCNAPI static ::MolangMemberArray const& getDefaultErrorValue();
+#endif
+    // NOLINTEND
 
-    MCNAPI void* $ctor(::MolangStruct_UV, float u, float v);
+public:
+    // constructor thunks
+    // NOLINTBEGIN
+    MCNAPI void* $constructor(::MolangStruct_BaseAndPattern, int base, int pattern);
 
-    MCNAPI void* $ctor(
+    MCNAPI void* $constructor(::MolangStruct_MinAndMax, ::MolangMemberArray&& min, ::MolangMemberArray&& max);
+
+    MCNAPI void* $constructor(::MolangStruct_PoseIndexAndHurtTime, int poseIndex, int hurtTime);
+
+    MCNAPI void* $constructor(::MolangStruct_RGB, ::mce::Color const& color);
+
+    LL_PLATVAL_CA(MCAPI, MCNAPI) void* $constructor(::MolangStruct_RGBA, ::mce::Color const& color);
+
+    MCNAPI void* $constructor(::MolangStruct_RotYAndPosY, float rotY, float posY);
+
+    MCNAPI void* $constructor(::MolangStruct_SpeedAndDirection, float speed, ::Vec3 const& direction);
+
+    MCNAPI void* $constructor(
         ::MolangStruct_TRS,
         ::MolangMemberArray&& translation,
         ::MolangMemberArray&& rotation,
         ::MolangMemberArray&& scale
     );
+
+    MCNAPI void* $constructor(::MolangStruct_TentacleAngleAndSwimRotation, float tentacleAngle, float swimRotation);
+
+    MCNAPI void* $constructor(::MolangStruct_UV, float u, float v);
+
+    LL_PLATVAL_CA(MCAPI, MCNAPI) void* $constructor(::MolangStruct_XY, ::Vec2 const& vec);
+
+    LL_PLATVAL_CA(MCAPI, MCNAPI) void* $constructor(::MolangStruct_XYZ, ::Vec3 const& vec);
+
+#if !defined(LL_PLAT_S)
+    MCNAPI void* $constructor(::MolangStruct_Z, float z);
+#endif
+
+#if defined(LL_PLAT_A)
+    MCNAPI void* $constructor(::MolangMemberArray&&);
+#endif
+    // NOLINTEND
+
+public:
+    // destructor thunk
+    // NOLINTBEGIN
+#if defined(LL_PLAT_A)
+    MCNAPI void $destructor();
+#endif
     // NOLINTEND
 };

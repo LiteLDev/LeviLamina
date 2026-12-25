@@ -10,10 +10,22 @@ struct GeneticVariant {
 public:
     // member variables
     // NOLINTBEGIN
-    ::ll::TypedStorage<4, 8, ::IntRange>                 mainAllele;
-    ::ll::TypedStorage<4, 8, ::IntRange>                 hiddenAllele;
-    ::ll::TypedStorage<4, 8, ::IntRange>                 eitherAllele;
-    ::ll::TypedStorage<4, 8, ::IntRange>                 bothAllele;
-    ::ll::TypedStorage<8, 104, ::ActorDefinitionTrigger> onBorn;
+    ::IntRange               mainAllele;
+    ::IntRange               hiddenAllele;
+    ::IntRange               eitherAllele;
+    ::IntRange               bothAllele;
+    ::ActorDefinitionTrigger onBorn;
+    // NOLINTEND
+
+public:
+    // member functions
+    // NOLINTBEGIN
+    MCNAPI ~GeneticVariant();
+    // NOLINTEND
+
+public:
+    // destructor thunk
+    // NOLINTBEGIN
+    MCNAPI void $destructor();
     // NOLINTEND
 };

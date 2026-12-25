@@ -17,28 +17,54 @@ class NetherSpringFeature : public ::Feature {
 public:
     // member variables
     // NOLINTBEGIN
-    ::ll::TypedStorage<8, 8, ::Block const&> mBlock;
-    ::ll::TypedStorage<1, 1, bool>           mInsideRock;
+    ::Block const& mBlock;
+    bool           mInsideRock;
     // NOLINTEND
-
-public:
-    // prevent constructor by default
-    NetherSpringFeature& operator=(NetherSpringFeature const&);
-    NetherSpringFeature(NetherSpringFeature const&);
-    NetherSpringFeature();
 
 public:
     // virtual functions
     // NOLINTBEGIN
     virtual bool place(::BlockSource& region, ::BlockPos const& pos, ::Random& random) const /*override*/;
+
+    virtual ~NetherSpringFeature() /*override*/ = default;
+    // NOLINTEND
+
+public:
+    // member functions
+    // NOLINTBEGIN
+#if defined(LL_PLAT_A)
+    MCNAPI NetherSpringFeature(::Block const& block, bool insideRock);
+#endif
+    // NOLINTEND
+
+public:
+    // special member functions without symbols
+    // NOLINTBEGIN
+#if !defined(LL_PLAT_A)
+    NetherSpringFeature(::Block const& block, bool insideRock);
+#endif
+    // NOLINTEND
+
+public:
+    // prevent constructor by default
+    // NOLINTBEGIN
+    NetherSpringFeature& operator=(NetherSpringFeature const&);
+    NetherSpringFeature();
+    NetherSpringFeature(NetherSpringFeature const&);
+    // NOLINTEND
+
+public:
+    // constructor thunks
+    // NOLINTBEGIN
+#if defined(LL_PLAT_A)
+    MCNAPI void* $constructor(::Block const& block, bool insideRock);
+#endif
     // NOLINTEND
 
 public:
     // virtual function thunks
     // NOLINTBEGIN
-    MCAPI bool $place(::BlockSource& region, ::BlockPos const& pos, ::Random& random) const;
-
-
+    LL_PLATVAL_CA(MCAPI, MCNAPI) bool $place(::BlockSource& region, ::BlockPos const& pos, ::Random& random) const;
     // NOLINTEND
 
 public:

@@ -3,8 +3,11 @@
 #include "mc/_HeaderOutputPredefine.h"
 
 // auto generated inclusion list
+#include "mc/legacy/ActorUniqueID.h"
 #include "mc/world/actor/ActorEvent.h"
+#include "mc/world/actor/Mob.h"
 #include "mc/world/actor/monster/HumanoidMonster.h"
+#include "mc/world/actor/monster/Monster.h"
 
 // auto generated forward declare list
 // clang-format off
@@ -19,12 +22,8 @@ class Witch : public ::HumanoidMonster {
 public:
     // member variables
     // NOLINTBEGIN
-    ::ll::TypedStorage<4, 4, int> mUsingTime;
+    int mUsingTime;
     // NOLINTEND
-
-public:
-    // prevent constructor by default
-    Witch();
 
 public:
     // virtual functions
@@ -34,6 +33,8 @@ public:
     virtual ::Vec3 getFiringPos() const /*override*/;
 
     virtual float getDamageAfterEnchantReduction(::ActorDamageSource const& source, float damage) const /*override*/;
+
+    virtual ~Witch() /*override*/ = default;
     // NOLINTEND
 
 public:
@@ -49,9 +50,15 @@ public:
     // NOLINTEND
 
 public:
+    // prevent constructor by default
+    // NOLINTBEGIN
+    Witch();
+    // NOLINTEND
+
+public:
     // constructor thunks
     // NOLINTBEGIN
-    MCNAPI void* $ctor(
+    MCNAPI void* $constructor(
         ::ActorDefinitionGroup*            definitions,
         ::ActorDefinitionIdentifier const& definitionName,
         ::EntityContext&                   entityContext
@@ -66,8 +73,6 @@ public:
     MCNAPI ::Vec3 $getFiringPos() const;
 
     MCNAPI float $getDamageAfterEnchantReduction(::ActorDamageSource const& source, float damage) const;
-
-
     // NOLINTEND
 
 public:

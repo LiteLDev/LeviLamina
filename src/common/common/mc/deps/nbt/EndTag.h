@@ -4,7 +4,13 @@
 
 // auto generated inclusion list
 #include "mc/deps/nbt/Tag.h"
-#include "mc/platform/Result.h"
+
+// auto generated forward declare list
+// clang-format off
+class IDataInput;
+class IDataOutput;
+namespace Bedrock { template <typename T0, typename T1> class Result; }
+// clang-format on
 
 class EndTag : public ::Tag {
 public:
@@ -23,16 +29,24 @@ public:
     virtual bool equals(::Tag const& rhs) const /*override*/;
 
     virtual uint64 hash() const /*override*/;
+
+    virtual ~EndTag() /*override*/ = default;
+    // NOLINTEND
+
+public:
+    // special member functions without symbols
+    // NOLINTBEGIN
+    EndTag() = default;
     // NOLINTEND
 
 public:
     // virtual function thunks
     // NOLINTBEGIN
-    MCFOLD ::Bedrock::Result<void> $load(::IDataInput& dis);
+    LL_PLATVAL_CA(MCFOLD, MCAPI)::Bedrock::Result<void> $load(::IDataInput& dis);
 
-    MCFOLD void $write(::IDataOutput& dos) const;
+    LL_PLATVAL_CA(MCFOLD, MCAPI) void $write(::IDataOutput& dos) const;
 
-    MCFOLD ::Tag::Type $getId() const;
+    LL_PLATVAL_CA(MCFOLD, MCAPI)::Tag::Type $getId() const;
 
     MCAPI ::std::string $toString() const;
 
@@ -40,9 +54,7 @@ public:
 
     MCAPI bool $equals(::Tag const& rhs) const;
 
-    MCFOLD uint64 $hash() const;
-
-
+    LL_PLATVAL_CA(MCFOLD, MCAPI) uint64 $hash() const;
     // NOLINTEND
 
 public:

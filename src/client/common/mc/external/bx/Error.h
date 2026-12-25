@@ -16,14 +16,24 @@ class Error {
 public:
     // member variables
     // NOLINTBEGIN
-    ::ll::TypedStorage<8, 16, ::bx::StringView> m_msg;
-    ::ll::TypedStorage<4, 4, uint>              m_code;
+    ::bx::StringView m_msg;
+    uint             m_code;
     // NOLINTEND
 
 public:
     // member functions
     // NOLINTBEGIN
     MCNAPI void setError(::bx::ErrorResult _errorResult, ::bx::StringView const& _msg);
+    // NOLINTEND
+
+public:
+    // special member functions without symbols
+    // NOLINTBEGIN
+    Error() = default;
+
+    Error(::bx::Error const&) = default;
+
+    ::bx::Error& operator=(::bx::Error const&) = default;
     // NOLINTEND
 };
 

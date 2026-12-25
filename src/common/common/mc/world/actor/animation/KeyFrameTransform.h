@@ -9,6 +9,7 @@
 // auto generated forward declare list
 // clang-format off
 class BoneOrientation;
+class ExpressionNode;
 class KeyFrameTransformData;
 class RenderParams;
 // clang-format on
@@ -17,20 +18,55 @@ class KeyFrameTransform {
 public:
     // member variables
     // NOLINTBEGIN
-    ::ll::TypedStorage<8, 24, ::std::vector<::KeyFrameTransformData>> mPrePost;
-    ::ll::TypedStorage<8, 16, ::KeyFrameLerpMode>                     mLerpMode;
-    ::ll::TypedStorage<4, 4, float>                                   mKeyFrameTimeStamp;
+    ::std::vector<::KeyFrameTransformData> mPrePost;
+    ::KeyFrameLerpMode                     mLerpMode;
+    float                                  mKeyFrameTimeStamp;
     // NOLINTEND
 
 public:
     // member functions
     // NOLINTBEGIN
+#if !defined(LL_PLAT_A)
+    MCNAPI KeyFrameTransform(::KeyFrameTransform const&);
+
+    MCNAPI KeyFrameTransform(::KeyFrameTransform&&);
+#endif
+
+    MCNAPI ~KeyFrameTransform();
+
     MCNAPI void animate(
         ::RenderParams&     renderParams,
         ::BoneOrientation&  destBoneOrientation,
         float               scale,
         ::BoneTransformType boneTransformType
     ) const;
+
+#if !defined(LL_PLAT_A)
+    MCNAPI ::KeyFrameTransform& operator=(::KeyFrameTransform&&);
+#endif
+    // NOLINTEND
+
+public:
+    // special member functions without symbols
+    // NOLINTBEGIN
+    KeyFrameTransform(::ExpressionNode const&, float);
+
+    explicit KeyFrameTransform(float);
+
+    KeyFrameTransform(float, ::ExpressionNode const&, ::ExpressionNode const&, ::ExpressionNode const&);
+    // NOLINTEND
+
+public:
+    // prevent constructor by default
+    // NOLINTBEGIN
+#if !defined(LL_PLAT_A)
+    KeyFrameTransform& operator=(KeyFrameTransform const&);
+    KeyFrameTransform();
+#endif
+
+#if defined(LL_PLAT_A)
+    KeyFrameTransform();
+#endif
     // NOLINTEND
 
 public:
@@ -42,5 +78,21 @@ public:
         ::KeyFrameTransform& p2,
         ::KeyFrameTransform* p3
     );
+    // NOLINTEND
+
+public:
+    // constructor thunks
+    // NOLINTBEGIN
+#if !defined(LL_PLAT_A)
+    MCNAPI void* $constructor(::KeyFrameTransform const&);
+
+    MCNAPI void* $constructor(::KeyFrameTransform&&);
+#endif
+    // NOLINTEND
+
+public:
+    // destructor thunk
+    // NOLINTBEGIN
+    MCNAPI void $destructor();
     // NOLINTEND
 };

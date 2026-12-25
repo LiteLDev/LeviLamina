@@ -14,13 +14,44 @@ struct GameEventPair {
 public:
     // member variables
     // NOLINTBEGIN
-    ::ll::TypedStorage<8, 48, ::HashedString const> mHashedName;
-    ::ll::TypedStorage<8, 8, ::GameEvent const&>    mGameEvent;
+    ::HashedString const mHashedName;
+    ::GameEvent const&   mGameEvent;
+    // NOLINTEND
+
+public:
+    // member functions
+    // NOLINTBEGIN
+#if !defined(LL_PLAT_A)
+    MCNAPI ~GameEventPair();
+#endif
+    // NOLINTEND
+
+public:
+    // special member functions without symbols
+    // NOLINTBEGIN
+    GameEventPair(::std::string const&, ::GameEvent const&);
     // NOLINTEND
 
 public:
     // prevent constructor by default
+    // NOLINTBEGIN
+#if !defined(LL_PLAT_A)
     GameEventPair& operator=(GameEventPair const&);
-    GameEventPair(GameEventPair const&);
     GameEventPair();
+    GameEventPair(GameEventPair const&);
+#endif
+
+#if defined(LL_PLAT_A)
+    GameEventPair& operator=(GameEventPair const&);
+    GameEventPair();
+#endif
+    // NOLINTEND
+
+public:
+    // destructor thunk
+    // NOLINTBEGIN
+#if !defined(LL_PLAT_A)
+    MCNAPI void $destructor();
+#endif
+    // NOLINTEND
 };

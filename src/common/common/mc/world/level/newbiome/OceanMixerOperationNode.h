@@ -5,15 +5,16 @@
 // auto generated inclusion list
 #include "mc/world/level/biome/BiomeTemperatureCategory.h"
 #include "mc/world/level/newbiome/MixerOperationNode.h"
-#include "mc/world/level/newbiome/OperationGraphResult.h"
 #include "mc/world/level/newbiome/OperationNode.h"
-#include "mc/world/level/newbiome/operation_node_details/WorkingData.h"
+#include "mc/world/level/newbiome/operation_node_details/OperationNodeBase.h"
 
 // auto generated forward declare list
 // clang-format off
 class Biome;
 class BiomeRegistry;
 class Pos2d;
+namespace OperationNodeDetails { template <typename T0, typename T1> class WorkingData; }
+template <typename T0> class OperationGraphResult;
 // clang-format on
 
 class OceanMixerOperationNode
@@ -25,15 +26,11 @@ public:
 public:
     // member variables
     // NOLINTBEGIN
-    ::ll::TypedStorage<8, 8, ::Biome const*>                                        mGenericShallowOcean;
-    ::ll::TypedStorage<8, 8, ::Biome const*>                                        mGenericDeepOcean;
-    ::ll::TypedStorage<8, 120, ::std::vector<::std::pair<::Biome const*, uint>>[5]> mShallowOceanBiomes;
-    ::ll::TypedStorage<8, 120, ::std::vector<::std::pair<::Biome const*, uint>>[5]> mDeepOceanBiomes;
+    ::Biome const*                                   mGenericShallowOcean;
+    ::Biome const*                                   mGenericDeepOcean;
+    ::std::vector<::std::pair<::Biome const*, uint>> mShallowOceanBiomes[5];
+    ::std::vector<::std::pair<::Biome const*, uint>> mDeepOceanBiomes[5];
     // NOLINTEND
-
-public:
-    // prevent constructor by default
-    OceanMixerOperationNode();
 
 public:
     // virtual functions
@@ -47,6 +44,8 @@ public:
     ) const /*override*/;
 
     virtual ::std::tuple<::Pos2d, ::Pos2d> _getAreaRead(::Pos2d const& origin, ::Pos2d const& size) const /*override*/;
+
+    virtual ~OceanMixerOperationNode() /*override*/ = default;
     // NOLINTEND
 
 public:
@@ -63,9 +62,15 @@ public:
     // NOLINTEND
 
 public:
+    // prevent constructor by default
+    // NOLINTBEGIN
+    OceanMixerOperationNode();
+    // NOLINTEND
+
+public:
     // constructor thunks
     // NOLINTBEGIN
-    MCNAPI void* $ctor(
+    MCNAPI void* $constructor(
         uint                                                                     seedMixup,
         ::std::shared_ptr<::OperationNode<::Biome const*, ::Pos2d>>&             biomeLayer,
         ::std::shared_ptr<::OperationNode<::BiomeTemperatureCategory, ::Pos2d>>& oceanLayer,
@@ -73,6 +78,14 @@ public:
         ::Biome const&                                                           genericShallowOcean,
         ::Biome const&                                                           genericDeepOcean
     );
+    // NOLINTEND
+
+public:
+    // destructor thunk
+    // NOLINTBEGIN
+#if defined(LL_PLAT_A)
+    MCNAPI void $destructor();
+#endif
     // NOLINTEND
 
 public:
@@ -87,7 +100,13 @@ public:
     ) const;
 
     MCNAPI ::std::tuple<::Pos2d, ::Pos2d> $_getAreaRead(::Pos2d const& origin, ::Pos2d const& size) const;
+    // NOLINTEND
 
-
+public:
+    // vftables
+    // NOLINTBEGIN
+#if defined(LL_PLAT_A)
+    MCNAPI static void** $vftable();
+#endif
     // NOLINTEND
 };

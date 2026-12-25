@@ -13,8 +13,47 @@ struct ScriptBlockCustomComponentActorAfterEventIntermediateStorage
 public:
     // member variables
     // NOLINTBEGIN
-    ::ll::TypedStorage<8, 96, ::ScriptModuleMinecraft::ScriptActorData const> mEntity;
-    ::ll::TypedStorage<8, 32, ::std::string const>                            mName;
+    ::ScriptModuleMinecraft::ScriptActorData const mEntity;
+    ::std::string const                            mName;
+    // NOLINTEND
+
+public:
+    // member functions
+    // NOLINTBEGIN
+#if !defined(LL_PLAT_A)
+    MCNAPI ScriptBlockCustomComponentActorAfterEventIntermediateStorage(
+        ::ScriptModuleMinecraft::ScriptBlockCustomComponentActorAfterEventIntermediateStorage&&
+    );
+#endif
+
+    MCNAPI ~ScriptBlockCustomComponentActorAfterEventIntermediateStorage();
+    // NOLINTEND
+
+public:
+    // prevent constructor by default
+    // NOLINTBEGIN
+#if !defined(LL_PLAT_A)
+    ScriptBlockCustomComponentActorAfterEventIntermediateStorage&
+    operator=(ScriptBlockCustomComponentActorAfterEventIntermediateStorage const&);
+    ScriptBlockCustomComponentActorAfterEventIntermediateStorage();
+    ScriptBlockCustomComponentActorAfterEventIntermediateStorage(
+        ScriptBlockCustomComponentActorAfterEventIntermediateStorage const&
+    );
+#endif
+    // NOLINTEND
+
+public:
+    // constructor thunks
+    // NOLINTBEGIN
+#if !defined(LL_PLAT_A)
+    MCNAPI void* $constructor(::ScriptModuleMinecraft::ScriptBlockCustomComponentActorAfterEventIntermediateStorage&&);
+#endif
+    // NOLINTEND
+
+public:
+    // destructor thunk
+    // NOLINTBEGIN
+    MCNAPI void $destructor();
     // NOLINTEND
 };
 

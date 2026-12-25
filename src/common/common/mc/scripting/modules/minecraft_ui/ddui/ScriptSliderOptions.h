@@ -13,25 +13,53 @@ struct ScriptSliderOptions {
 public:
     // member variables
     // NOLINTBEGIN
-    ::ll::UntypedStorage<8, 224> mUnkfd46f3;
-    ::ll::UntypedStorage<8, 48>  mUnk498825;
-    ::ll::UntypedStorage<8, 48>  mUnkbafe6e;
-    ::ll::UntypedStorage<8, 48>  mUnkd555bf;
-    ::ll::UntypedStorage<8, 48>  mUnk31912b;
-    ::ll::UntypedStorage<8, 224> mUnk3f8756;
-    ::ll::UntypedStorage<8, 48>  mUnk3cd35e;
+    ::ll::UntypedStorage<8, LL_PLATVAL_CA(224, 200)> mUnkedd24b;
+    ::ll::UntypedStorage<8, 48>                      mUnkab15f0;
+    ::ll::UntypedStorage<8, 48>                      mUnkad80d9;
+    ::ll::UntypedStorage<8, 48>                      mUnkc7971d;
+    ::ll::UntypedStorage<8, 48>                      mUnkfe1c1b;
+    ::ll::UntypedStorage<8, LL_PLATVAL_CA(224, 200)> mUnk4c18b7;
+    ::ll::UntypedStorage<8, 48>                      mUnk168615;
+    // NOLINTEND
+
+public:
+    // member functions
+    // NOLINTBEGIN
+    MCNAPI ScriptSliderOptions(::ScriptModuleMinecraftServerUI::ScriptSliderOptions const&);
+
+    MCNAPI ScriptSliderOptions(::ScriptModuleMinecraftServerUI::ScriptSliderOptions&&);
+
+    MCNAPI ~ScriptSliderOptions();
+
+    MCNAPI ::ScriptModuleMinecraftServerUI::ScriptSliderOptions&
+    operator=(::ScriptModuleMinecraftServerUI::ScriptSliderOptions&&);
     // NOLINTEND
 
 public:
     // prevent constructor by default
+    // NOLINTBEGIN
     ScriptSliderOptions& operator=(ScriptSliderOptions const&);
-    ScriptSliderOptions(ScriptSliderOptions const&);
     ScriptSliderOptions();
+    // NOLINTEND
 
 public:
     // static functions
     // NOLINTBEGIN
     MCNAPI static ::Scripting::InterfaceBinding bind();
+    // NOLINTEND
+
+public:
+    // constructor thunks
+    // NOLINTBEGIN
+    MCNAPI void* $constructor(::ScriptModuleMinecraftServerUI::ScriptSliderOptions const&);
+
+    MCNAPI void* $constructor(::ScriptModuleMinecraftServerUI::ScriptSliderOptions&&);
+    // NOLINTEND
+
+public:
+    // destructor thunk
+    // NOLINTBEGIN
+    MCNAPI void $destructor();
     // NOLINTEND
 };
 

@@ -15,14 +15,36 @@ struct ScriptSplineAnimation {
 public:
     // member variables
     // NOLINTBEGIN
-    ::ll::TypedStorage<8, 24, ::std::vector<::ScriptModuleMinecraft::ScriptProgressKeyFrame>> mProgressKeyFrames;
-    ::ll::TypedStorage<8, 24, ::std::vector<::ScriptModuleMinecraft::ScriptRotationKeyFrame>> mRotationKeyFrames;
+    ::std::vector<::ScriptModuleMinecraft::ScriptProgressKeyFrame> mProgressKeyFrames;
+    ::std::vector<::ScriptModuleMinecraft::ScriptRotationKeyFrame> mRotationKeyFrames;
+    // NOLINTEND
+
+public:
+    // member functions
+    // NOLINTBEGIN
+    MCNAPI ScriptSplineAnimation(::ScriptModuleMinecraft::ScriptSplineAnimation const&);
+
+#if !defined(LL_PLAT_A)
+    MCNAPI ::ScriptModuleMinecraft::ScriptSplineAnimation& operator=(::ScriptModuleMinecraft::ScriptSplineAnimation&&);
+#endif
+    // NOLINTEND
+
+public:
+    // prevent constructor by default
+    // NOLINTBEGIN
+    ScriptSplineAnimation& operator=(ScriptSplineAnimation const&);
     // NOLINTEND
 
 public:
     // static functions
     // NOLINTBEGIN
     MCNAPI static ::Scripting::InterfaceBinding bind();
+    // NOLINTEND
+
+public:
+    // constructor thunks
+    // NOLINTBEGIN
+    MCNAPI void* $constructor(::ScriptModuleMinecraft::ScriptSplineAnimation const&);
     // NOLINTEND
 };
 

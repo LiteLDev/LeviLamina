@@ -7,23 +7,19 @@ namespace webrtc {
 struct RtpExtension {
 public:
     // RtpExtension inner types define
-    enum class Filter : int {
-        KDiscardEncryptedExtension = 0,
-        KPreferEncryptedExtension  = 1,
-        KRequireEncryptedExtension = 2,
+    enum class Filter : LL_PLATVAL_CA(int, uint){
+        kDiscardEncryptedExtension = 0,
+        kPreferEncryptedExtension  = 1,
+        kRequireEncryptedExtension = 2,
     };
 
 public:
     // member variables
     // NOLINTBEGIN
-    ::ll::UntypedStorage<8, 32> mUnka01a02;
-    ::ll::UntypedStorage<4, 4>  mUnka4ad53;
-    ::ll::UntypedStorage<1, 1>  mUnkc5ca2a;
+    ::ll::UntypedStorage<8, LL_PLATVAL_CA(32, 24)> mUnk3c0236;
+    ::ll::UntypedStorage<4, 4>                     mUnk45fb3d;
+    ::ll::UntypedStorage<1, 1>                     mUnkc5ca2a;
     // NOLINTEND
-
-public:
-    // prevent constructor by default
-    RtpExtension(RtpExtension const&);
 
 public:
     // member functions
@@ -34,11 +30,26 @@ public:
 
     MCNAPI RtpExtension(::std::string_view uri, int id, bool encrypt);
 
+    MCNAPI ~RtpExtension();
+
     MCNAPI ::std::string ToString() const;
 
+#if !defined(LL_PLAT_A)
     MCNAPI ::webrtc::RtpExtension& operator=(::webrtc::RtpExtension const&);
+#endif
+    // NOLINTEND
 
-    MCNAPI ~RtpExtension();
+public:
+    // prevent constructor by default
+    // NOLINTBEGIN
+#if !defined(LL_PLAT_A)
+    RtpExtension(RtpExtension const&);
+#endif
+
+#if defined(LL_PLAT_A)
+    RtpExtension& operator=(RtpExtension const&);
+    RtpExtension(RtpExtension const&);
+#endif
     // NOLINTEND
 
 public:
@@ -62,48 +73,80 @@ public:
     );
 
     MCNAPI static bool IsEncryptionSupported(::std::string_view uri);
+
+#if defined(LL_PLAT_A)
+    MCNAPI static bool IsSupportedForAudio(::std::string_view uri);
+
+    MCNAPI static bool IsSupportedForVideo(::std::string_view uri);
+#endif
     // NOLINTEND
 
 public:
     // static variables
     // NOLINTBEGIN
-    MCNAPI static ::std::add_lvalue_reference_t<char const[]> kAbsSendTimeUri();
+    MCNAPI static ::std::add_lvalue_reference_t<char const[59]> kAbsSendTimeUri();
 
-    MCNAPI static ::std::add_lvalue_reference_t<char const[]> kAbsoluteCaptureTimeUri();
+    MCNAPI static ::std::add_lvalue_reference_t<char const[62]> kAbsoluteCaptureTimeUri();
 
-    MCNAPI static ::std::add_lvalue_reference_t<char const[]> kDependencyDescriptorUri();
+#if defined(LL_PLAT_A)
+    MCNAPI static ::std::add_lvalue_reference_t<char const[44]> kAudioLevelUri();
 
-    MCNAPI static ::std::add_lvalue_reference_t<char const[]> kEncryptHeaderExtensionsUri();
+    MCNAPI static ::std::add_lvalue_reference_t<char const[57]> kColorSpaceUri();
 
-    MCNAPI static ::std::add_lvalue_reference_t<char const[]> kGenericFrameDescriptorUri00();
+    MCNAPI static ::std::add_lvalue_reference_t<char const[66]> kCorruptionDetectionUri();
+#endif
 
-    MCNAPI static ::std::add_lvalue_reference_t<char const[]> kMidUri();
+    MCNAPI static ::std::add_lvalue_reference_t<char const[88]> kDependencyDescriptorUri();
 
-    MCNAPI static ::std::add_lvalue_reference_t<char const[]> kRepairedRidUri();
+    MCNAPI static ::std::add_lvalue_reference_t<char const[35]> kEncryptHeaderExtensionsUri();
 
-    MCNAPI static ::std::add_lvalue_reference_t<char const[]> kRidUri();
+    MCNAPI static ::std::add_lvalue_reference_t<char const[73]> kGenericFrameDescriptorUri00();
 
-    MCNAPI static ::std::add_lvalue_reference_t<char const[]> kTimestampOffsetUri();
+    MCNAPI static ::std::add_lvalue_reference_t<char const[36]> kMidUri();
 
-    MCNAPI static ::std::add_lvalue_reference_t<char const[]> kTransportSequenceNumberUri();
+#if defined(LL_PLAT_A)
+    MCNAPI static ::std::add_lvalue_reference_t<char const[59]> kPlayoutDelayUri();
+#endif
 
-    MCNAPI static ::std::add_lvalue_reference_t<char const[]> kVideoLayersAllocationUri();
+    MCNAPI static ::std::add_lvalue_reference_t<char const[55]> kRepairedRidUri();
+
+    MCNAPI static ::std::add_lvalue_reference_t<char const[46]> kRidUri();
+
+    MCNAPI static ::std::add_lvalue_reference_t<char const[35]> kTimestampOffsetUri();
+
+    MCNAPI static ::std::add_lvalue_reference_t<char const[74]> kTransportSequenceNumberUri();
+
+#if defined(LL_PLAT_A)
+    MCNAPI static ::std::add_lvalue_reference_t<char const[66]> kTransportSequenceNumberV2Uri();
+
+    MCNAPI static ::std::add_lvalue_reference_t<char const[64]> kVideoContentTypeUri();
+
+    MCNAPI static ::std::add_lvalue_reference_t<char const[69]> kVideoFrameTrackingIdUri();
+#endif
+
+    MCNAPI static ::std::add_lvalue_reference_t<char const[71]> kVideoLayersAllocationUri();
+
+#if defined(LL_PLAT_A)
+    MCNAPI static ::std::add_lvalue_reference_t<char const[27]> kVideoRotationUri();
+
+    MCNAPI static ::std::add_lvalue_reference_t<char const[58]> kVideoTimingUri();
+#endif
     // NOLINTEND
 
 public:
     // constructor thunks
     // NOLINTBEGIN
-    MCNAPI void* $ctor();
+    MCNAPI void* $constructor();
 
-    MCNAPI void* $ctor(::std::string_view uri, int id);
+    MCNAPI void* $constructor(::std::string_view uri, int id);
 
-    MCNAPI void* $ctor(::std::string_view uri, int id, bool encrypt);
+    MCNAPI void* $constructor(::std::string_view uri, int id, bool encrypt);
     // NOLINTEND
 
 public:
     // destructor thunk
     // NOLINTBEGIN
-    MCNAPI void $dtor();
+    MCNAPI void $destructor();
     // NOLINTEND
 };
 

@@ -9,18 +9,14 @@ struct ResourcePackDataInfoPacketPayload {
 public:
     // member variables
     // NOLINTBEGIN
-    ::ll::TypedStorage<8, 32, ::std::string> mResourceName;
-    ::ll::TypedStorage<4, 4, uint>           mChunkSize;
-    ::ll::TypedStorage<4, 4, int>            mNbChunks;
-    ::ll::TypedStorage<8, 8, uint64>         mFileSize;
-    ::ll::TypedStorage<8, 32, ::std::string> mFileHash;
-    ::ll::TypedStorage<1, 1, ::PackType>     mPackType;
-    ::ll::TypedStorage<1, 1, bool>           mIsPremium;
+    ::std::string mResourceName;
+    uint          mChunkSize;
+    int           mNbChunks;
+    uint64        mFileSize;
+    ::std::string mFileHash;
+    ::PackType    mPackType;
+    bool          mIsPremium;
     // NOLINTEND
-
-public:
-    // prevent constructor by default
-    ResourcePackDataInfoPacketPayload();
 
 public:
     // member functions
@@ -34,12 +30,36 @@ public:
         bool                 isPremium,
         ::PackType           packType
     );
+
+#if !defined(LL_PLAT_A)
+    MCNAPI ResourcePackDataInfoPacketPayload(::ResourcePackDataInfoPacketPayload const&);
+#endif
+
+    MCNAPI ~ResourcePackDataInfoPacketPayload();
+
+#if !defined(LL_PLAT_A)
+    MCNAPI ::ResourcePackDataInfoPacketPayload& operator=(::ResourcePackDataInfoPacketPayload&&);
+#endif
+    // NOLINTEND
+
+public:
+    // special member functions without symbols
+    // NOLINTBEGIN
+    ResourcePackDataInfoPacketPayload() = default;
+    // NOLINTEND
+
+public:
+    // prevent constructor by default
+    // NOLINTBEGIN
+#if !defined(LL_PLAT_A)
+    ResourcePackDataInfoPacketPayload& operator=(ResourcePackDataInfoPacketPayload const&);
+#endif
     // NOLINTEND
 
 public:
     // constructor thunks
     // NOLINTBEGIN
-    MCNAPI void* $ctor(
+    MCNAPI void* $constructor(
         ::std::string const& name,
         uint                 chunkSize,
         int                  nbChunk,
@@ -48,5 +68,15 @@ public:
         bool                 isPremium,
         ::PackType           packType
     );
+
+#if !defined(LL_PLAT_A)
+    MCNAPI void* $constructor(::ResourcePackDataInfoPacketPayload const&);
+#endif
+    // NOLINTEND
+
+public:
+    // destructor thunk
+    // NOLINTBEGIN
+    MCNAPI void $destructor();
     // NOLINTEND
 };

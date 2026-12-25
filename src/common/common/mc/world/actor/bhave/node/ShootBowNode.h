@@ -15,10 +15,10 @@ class ShootBowNode : public ::BehaviorNode {
 public:
     // member variables
     // NOLINTBEGIN
-    ::ll::TypedStorage<4, 4, int>  mNumTimesToShoot;
-    ::ll::TypedStorage<4, 4, int>  mNumTimesShot;
-    ::ll::TypedStorage<4, 4, int>  mTicksLeftToShoot;
-    ::ll::TypedStorage<1, 1, bool> mDone;
+    int  mNumTimesToShoot;
+    int  mNumTimesShot;
+    int  mTicksLeftToShoot;
+    bool mDone;
     // NOLINTEND
 
 public:
@@ -27,6 +27,32 @@ public:
     virtual ::BehaviorStatus tick(::Actor& owner) /*override*/;
 
     virtual void initializeFromDefinition(::Actor& owner) /*override*/;
+
+    virtual ~ShootBowNode() /*override*/ = default;
+    // NOLINTEND
+
+public:
+    // member functions
+    // NOLINTBEGIN
+#if defined(LL_PLAT_A)
+    MCNAPI ShootBowNode();
+#endif
+    // NOLINTEND
+
+public:
+    // special member functions without symbols
+    // NOLINTBEGIN
+#if !defined(LL_PLAT_A)
+    ShootBowNode() = default;
+#endif
+    // NOLINTEND
+
+public:
+    // constructor thunks
+    // NOLINTBEGIN
+#if defined(LL_PLAT_A)
+    MCNAPI void* $constructor();
+#endif
     // NOLINTEND
 
 public:
@@ -35,8 +61,6 @@ public:
     MCNAPI ::BehaviorStatus $tick(::Actor& owner);
 
     MCNAPI void $initializeFromDefinition(::Actor& owner);
-
-
     // NOLINTEND
 
 public:

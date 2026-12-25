@@ -9,6 +9,14 @@ struct GameRulesChangedPacketPayload {
 public:
     // member variables
     // NOLINTBEGIN
-    ::ll::TypedStorage<8, 24, ::GameRulesChangedPacketData> mRuleData;
+    ::GameRulesChangedPacketData mRuleData;
+    // NOLINTEND
+
+public:
+    // special member functions without symbols
+    // NOLINTBEGIN
+    GameRulesChangedPacketPayload() = default;
+
+    explicit GameRulesChangedPacketPayload(::GameRulesChangedPacketData const&);
     // NOLINTEND
 };

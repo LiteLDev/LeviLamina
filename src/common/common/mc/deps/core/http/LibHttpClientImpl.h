@@ -4,7 +4,6 @@
 
 // auto generated inclusion list
 #include "mc/deps/core/http/DispatcherProcess.h"
-#include "mc/deps/core/threading/Async.h"
 #include "mc/deps/core/threading/TaskGroup.h"
 
 // auto generated forward declare list
@@ -13,6 +12,7 @@ namespace Bedrock::Http { class LibHttpClientInstance; }
 namespace Bedrock::Http { class Request; }
 namespace Bedrock::Http { class Response; }
 namespace Bedrock::Http::Internal { class IResponseBody; }
+namespace Bedrock::Threading { template <typename T0> class Async; }
 struct HC_CALL;
 // clang-format on
 
@@ -22,16 +22,16 @@ class LibHttpClientImpl : public ::Bedrock::Http::DispatcherProcess {
 public:
     // member variables
     // NOLINTBEGIN
-    ::ll::TypedStorage<8, 16, ::std::shared_ptr<::Bedrock::Http::LibHttpClientInstance>> mHttpLibrary;
-    ::ll::TypedStorage<8, 64, ::std::unordered_map<uint64, ::Bedrock::Http::Request>>    mRequestCache;
-    ::ll::TypedStorage<8, 80, ::std::mutex>                                              mRequestCacheMutex;
-    ::ll::TypedStorage<8, 336, ::TaskGroup>                                              mTaskGroup;
+    ::std::shared_ptr<::Bedrock::Http::LibHttpClientInstance> mHttpLibrary;
+    ::std::unordered_map<uint64, ::Bedrock::Http::Request>    mRequestCache;
+    ::std::mutex                                              mRequestCacheMutex;
+    ::TaskGroup                                               mTaskGroup;
     // NOLINTEND
 
 public:
     // virtual functions
     // NOLINTBEGIN
-    virtual ~LibHttpClientImpl() /*override*/ = default;
+    virtual ~LibHttpClientImpl() /*override*/;
 
     virtual void initialize() /*override*/;
 
@@ -55,22 +55,35 @@ public:
 public:
     // static functions
     // NOLINTBEGIN
-    MCNAPI static HRESULT
-    _requestBodyRead(::HC_CALL* call, uint64, uint64 bytesAvailable, void*, uchar* destination, uint64* bytesWritten);
+    MCNAPI static LL_PLATVAL_CA(
+        HRESULT,
+        int
+    ) _requestBodyRead(::HC_CALL* call, uint64, uint64 bytesAvailable, void*, uchar* destination, uint64* bytesWritten);
 
-    MCNAPI static HRESULT _responseBodyWrite(::HC_CALL* call, uchar const* source, uint64 bytesAvailable, void*);
+    MCNAPI static LL_PLATVAL_CA(
+        HRESULT,
+        int
+    ) _responseBodyWrite(::HC_CALL* call, uchar const* source, uint64 bytesAvailable, void*);
     // NOLINTEND
 
 public:
     // static variables
     // NOLINTBEGIN
+#if !defined(LL_PLAT_A)
     MCNAPI static ::std::mutex& sWeakThisMutex();
+#endif
     // NOLINTEND
 
 public:
     // constructor thunks
     // NOLINTBEGIN
-    MCNAPI void* $ctor();
+    MCNAPI void* $constructor();
+    // NOLINTEND
+
+public:
+    // destructor thunk
+    // NOLINTBEGIN
+    MCNAPI void $destructor();
     // NOLINTEND
 
 public:
@@ -80,9 +93,17 @@ public:
 
     MCNAPI void $shutdown();
 
-    MCAPI ::Bedrock::Threading::Async<::Bedrock::Http::Response> $send(::Bedrock::Http::Request&& request);
+    LL_PLATVAL_SC(MCNAPI, MCAPI)::Bedrock::Threading::Async<::Bedrock::Http::Response> $send(
+        ::Bedrock::Http::Request&& request
+    );
+    // NOLINTEND
 
-
+public:
+    // vftables
+    // NOLINTBEGIN
+#if defined(LL_PLAT_A)
+    MCNAPI static void** $vftable();
+#endif
     // NOLINTEND
 };
 

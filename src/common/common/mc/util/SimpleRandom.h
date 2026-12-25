@@ -9,14 +9,17 @@
 // auto generated forward declare list
 // clang-format off
 class IPositionalRandomFactory;
+#if defined(LL_PLAT_A)
+struct Seed128Bit;
+#endif
 // clang-format on
 
 class SimpleRandom : public ::IRandom {
 public:
     // member variables
     // NOLINTBEGIN
-    ::ll::TypedStorage<8, 8, int64>                     mSeed;
-    ::ll::TypedStorage<8, 16, ::MarsagliaPolarGaussian> mGaussianSource;
+    int64                    mSeed;
+    ::MarsagliaPolarGaussian mGaussianSource;
     // NOLINTEND
 
 public:
@@ -39,30 +42,64 @@ public:
     virtual void consumeCount(uint count) /*override*/;
 
     virtual ::std::unique_ptr<::IPositionalRandomFactory> forkPositional() /*override*/;
+
+    virtual ~SimpleRandom() /*override*/ = default;
+    // NOLINTEND
+
+public:
+    // member functions
+    // NOLINTBEGIN
+#if defined(LL_PLAT_A)
+    MCNAPI explicit SimpleRandom(int64 seed);
+
+    MCNAPI void setSeed(int64 seed);
+
+    MCNAPI void setSeed(::Seed128Bit seed);
+#endif
+    // NOLINTEND
+
+public:
+    // special member functions without symbols
+    // NOLINTBEGIN
+#if !defined(LL_PLAT_A)
+    explicit SimpleRandom(int64 seed);
+#endif
+    // NOLINTEND
+
+public:
+    // prevent constructor by default
+    // NOLINTBEGIN
+    SimpleRandom();
+    // NOLINTEND
+
+public:
+    // constructor thunks
+    // NOLINTBEGIN
+#if defined(LL_PLAT_A)
+    MCNAPI void* $constructor(int64 seed);
+#endif
     // NOLINTEND
 
 public:
     // virtual function thunks
     // NOLINTBEGIN
-    MCAPI int $nextInt();
+    LL_PLATVAL_CA(MCAPI, MCNAPI) int $nextInt();
 
-    MCAPI int $nextInt(int bound);
+    LL_PLATVAL_CA(MCAPI, MCNAPI) int $nextInt(int bound);
 
-    MCAPI int64 $nextLong();
+    LL_PLATVAL_CA(MCAPI, MCNAPI) int64 $nextLong();
 
-    MCAPI bool $nextBoolean();
+    LL_PLATVAL_CA(MCAPI, MCNAPI) bool $nextBoolean();
 
-    MCAPI float $nextFloat();
+    LL_PLATVAL_CA(MCAPI, MCNAPI) float $nextFloat();
 
-    MCAPI double $nextDouble();
+    LL_PLATVAL_CA(MCAPI, MCNAPI) double $nextDouble();
 
-    MCAPI double $nextGaussianDouble();
+    LL_PLATVAL_CA(MCAPI, MCNAPI) double $nextGaussianDouble();
 
-    MCAPI void $consumeCount(uint count);
+    LL_PLATVAL_CA(MCAPI, MCNAPI) void $consumeCount(uint count);
 
-    MCAPI ::std::unique_ptr<::IPositionalRandomFactory> $forkPositional();
-
-
+    LL_PLATVAL_CA(MCAPI, MCNAPI)::std::unique_ptr<::IPositionalRandomFactory> $forkPositional();
     // NOLINTEND
 
 public:

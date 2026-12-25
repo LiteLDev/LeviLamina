@@ -22,9 +22,9 @@ public:
 public:
     // member variables
     // NOLINTBEGIN
-    ::ll::TypedStorage<8, 128, ::ItemInstance> mItemInSlot;
-    ::ll::TypedStorage<4, 4, int>              mLastStartHeldTime;
-    ::ll::TypedStorage<4, 4, int>              mNumberOfItemsCrafted;
+    ::ItemInstance mItemInSlot;
+    int            mLastStartHeldTime;
+    int            mNumberOfItemsCrafted;
     // NOLINTEND
 
 public:
@@ -40,5 +40,15 @@ public:
             void(::ItemStackBase const&, ::std::string const&, int, ::std::string const&, int, ::FadeInIconBehavior)>
             sendFlyingItem
     );
+
+#if defined(LL_PLAT_A)
+    MCNAPI void reset();
+#endif
+    // NOLINTEND
+
+public:
+    // special member functions without symbols
+    // NOLINTBEGIN
+    RepeatCraftButtonData() = default;
     // NOLINTEND
 };

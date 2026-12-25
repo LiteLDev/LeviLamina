@@ -17,25 +17,30 @@ struct ActorDocumentDataParams {
 public:
     // member variables
     // NOLINTBEGIN
-    ::ll::TypedStorage<
-        8,
-        16,
-        ::ComponentStorageLoadDataRefVariant<
-            ::SharedTypes::v1_26_60::ActorDefinitions,
-            ::SharedTypes::Beta::ActorDefinitions>>
-                                                        mValue;
-    ::ll::TypedStorage<8, 24, ::SemVersion const>       mFormatVersion;
-    ::ll::TypedStorage<8, 32, ::MinEngineVersion const> mMinEngineVersion;
-    ::ll::TypedStorage<1, 1, bool const>                mIsBaseGamePack;
+    ::ComponentStorageLoadDataRefVariant<
+        ::SharedTypes::v1_26_60::ActorDefinitions,
+        ::SharedTypes::Beta::ActorDefinitions>
+                             mValue;
+    ::SemVersion const       mFormatVersion;
+    ::MinEngineVersion const mMinEngineVersion;
+    bool const               mIsBaseGamePack;
     // NOLINTEND
-
-public:
-    // prevent constructor by default
-    ActorDocumentDataParams();
 
 public:
     // member functions
     // NOLINTBEGIN
+#if !defined(LL_PLAT_A)
+    MCNAPI ActorDocumentDataParams(
+        ::ComponentStorageLoadDataRefVariant<
+            ::SharedTypes::v1_26_60::ActorDefinitions,
+            ::SharedTypes::Beta::ActorDefinitions> value,
+        ::SemVersion const&                        formatVersion,
+        ::MinEngineVersion const&                  minEngineVersion,
+        bool                                       isBaseGamePack
+    );
+#endif
+
+#if defined(LL_PLAT_A)
     MCNAPI ActorDocumentDataParams(
         ::ComponentStorageLoadDataRefVariant<
             ::SharedTypes::v1_26_60::ActorDefinitions,
@@ -44,14 +49,44 @@ public:
         ::MinEngineVersion const&                  minEngineVersion,
         bool const                                 isBaseGamePack
     );
+#endif
+
+#if !defined(LL_PLAT_A)
+    MCNAPI ActorDocumentDataParams(::ActorDocumentDataParams const&);
+#endif
 
     MCNAPI ~ActorDocumentDataParams();
     // NOLINTEND
 
 public:
+    // prevent constructor by default
+    // NOLINTBEGIN
+#if !defined(LL_PLAT_A)
+    ActorDocumentDataParams& operator=(ActorDocumentDataParams const&);
+    ActorDocumentDataParams();
+#endif
+
+#if defined(LL_PLAT_A)
+    ActorDocumentDataParams();
+#endif
+    // NOLINTEND
+
+public:
     // constructor thunks
     // NOLINTBEGIN
-    MCNAPI void* $ctor(
+#if !defined(LL_PLAT_A)
+    MCNAPI void* $constructor(
+        ::ComponentStorageLoadDataRefVariant<
+            ::SharedTypes::v1_26_60::ActorDefinitions,
+            ::SharedTypes::Beta::ActorDefinitions> value,
+        ::SemVersion const&                        formatVersion,
+        ::MinEngineVersion const&                  minEngineVersion,
+        bool                                       isBaseGamePack
+    );
+#endif
+
+#if defined(LL_PLAT_A)
+    MCNAPI void* $constructor(
         ::ComponentStorageLoadDataRefVariant<
             ::SharedTypes::v1_26_60::ActorDefinitions,
             ::SharedTypes::Beta::ActorDefinitions> value,
@@ -59,11 +94,16 @@ public:
         ::MinEngineVersion const&                  minEngineVersion,
         bool const                                 isBaseGamePack
     );
+#endif
+
+#if !defined(LL_PLAT_A)
+    MCNAPI void* $constructor(::ActorDocumentDataParams const&);
+#endif
     // NOLINTEND
 
 public:
     // destructor thunk
     // NOLINTBEGIN
-    MCNAPI void $dtor();
+    MCNAPI void $destructor();
     // NOLINTEND
 };

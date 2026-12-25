@@ -11,14 +11,17 @@ public:
     ::ll::UntypedStorage<8, 8> mUnk1ebe7b;
     ::ll::UntypedStorage<1, 1> mUnkcbc955;
     ::ll::UntypedStorage<1, 1> mUnk2bbe8c;
-    ::ll::UntypedStorage<8, 8> mUnk8d8ddf;
+    ::ll::UntypedStorage<8, 8> mUnk627813;
     // NOLINTEND
 
 public:
     // prevent constructor by default
+    // NOLINTBEGIN
+#if !defined(LL_PLAT_A)
     WorldLoadPerformanceCacheState& operator=(WorldLoadPerformanceCacheState const&);
-    WorldLoadPerformanceCacheState(WorldLoadPerformanceCacheState const&);
     WorldLoadPerformanceCacheState();
+#endif
+    // NOLINTEND
 };
 
 } // namespace Bedrock::Resources

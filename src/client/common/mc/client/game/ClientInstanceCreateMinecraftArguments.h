@@ -6,13 +6,16 @@ struct ClientInstanceCreateMinecraftArguments {
 public:
     // member variables
     // NOLINTBEGIN
-    ::ll::UntypedStorage<8, 8> mUnk969af2;
-    ::ll::UntypedStorage<8, 8> mUnka5d816;
+    ::ll::UntypedStorage<8, 8> mUnk1b462f;
+    ::ll::UntypedStorage<8, 8> mUnk701543;
     // NOLINTEND
 
 public:
     // prevent constructor by default
+    // NOLINTBEGIN
+#if defined(LL_PLAT_C)
     ClientInstanceCreateMinecraftArguments& operator=(ClientInstanceCreateMinecraftArguments const&);
-    ClientInstanceCreateMinecraftArguments(ClientInstanceCreateMinecraftArguments const&);
     ClientInstanceCreateMinecraftArguments();
+#endif
+    // NOLINTEND
 };

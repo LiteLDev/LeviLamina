@@ -12,9 +12,9 @@ struct ContainerOpenPacketPayload {
 public:
     // member variables
     // NOLINTBEGIN
-    ::ll::TypedStorage<1, 1, ::ContainerID>                        mContainerId;
-    ::ll::TypedStorage<1, 1, ::SharedTypes::Legacy::ContainerType> mType;
-    ::ll::TypedStorage<4, 12, ::BlockPos>                          mPos;
-    ::ll::TypedStorage<8, 8, ::ActorUniqueID>                      mEntityUniqueID;
+    ::ContainerID                        mContainerId;
+    ::SharedTypes::Legacy::ContainerType mType;
+    ::BlockPos                           mPos;
+    ::ActorUniqueID                      mEntityUniqueID;
     // NOLINTEND
 };

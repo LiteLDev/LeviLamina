@@ -3,10 +3,14 @@
 #include "mc/_HeaderOutputPredefine.h"
 
 // auto generated inclusion list
+#if !defined(LL_PLAT_S)
 #include "mc/deps/core/resource/ResourceInformation.h"
+#endif
 #include "mc/deps/core/utility/NonOwnerPointer.h"
 #include "mc/deps/script_core/lifetime_registry/scripting/WeakLifetimeScope.h"
+#if !defined(LL_PLAT_S)
 #include "mc/deps/script_core/reflection/scripting/Privilege.h"
+#endif
 #include "mc/deps/script_core/runtime/scripting/RuntimeConditions.h"
 #include "mc/scripting/PluginExecutionGroup.h"
 #include "mc/scripting/modules/FilterResult.h"
@@ -17,6 +21,9 @@
 class DebuggerStat;
 class DebuggerStatCollector;
 class IScriptPluginSourceEnumerator;
+#if defined(LL_PLAT_A)
+class PackCapability;
+#endif
 class PackManifest;
 class ScriptPlugin;
 class ScriptPluginManagerResult;
@@ -25,6 +32,9 @@ class ServerLevel;
 namespace Scripting { class DependencyLocator; }
 namespace Scripting { class IRuntime; }
 namespace Scripting { class ScriptEngine; }
+#if defined(LL_PLAT_A)
+namespace Scripting { struct ContextId; }
+#endif
 namespace Scripting { struct ModuleDescriptor; }
 namespace Scripting { struct RuntimeStats; }
 namespace mce { class UUID; }
@@ -42,35 +52,51 @@ public:
     public:
         // member variables
         // NOLINTBEGIN
-        ::ll::TypedStorage<8, 32, ::std::string>                  name;
-        ::ll::TypedStorage<8, 16, ::Scripting::WeakLifetimeScope> scope;
+        ::std::string                  name;
+        ::Scripting::WeakLifetimeScope scope;
+        // NOLINTEND
+
+    public:
+        // member functions
+        // NOLINTBEGIN
+#if !defined(LL_PLAT_A)
+        MCNAPI ~PackNameAndWeakScope();
+#endif
+        // NOLINTEND
+
+    public:
+        // destructor thunk
+        // NOLINTBEGIN
+#if !defined(LL_PLAT_A)
+        MCNAPI void $destructor();
+#endif
         // NOLINTEND
     };
 
 public:
     // member variables
     // NOLINTBEGIN
-    ::ll::TypedStorage<8, 32, ::BaseGameVersion>                                mBaseGameVersion;
-    ::ll::TypedStorage<8, 8, ::Scripting::ScriptEngine&>                        mScriptEngine;
-    ::ll::TypedStorage<8, 24, ::std::vector<::std::unique_ptr<::ScriptPlugin>>> mScriptPlugins;
-    ::ll::TypedStorage<8, 24, ::Scripting::RuntimeConditions>                   mCurrentRuntimeConditions;
-    ::ll::TypedStorage<1, 1, bool>                                              mSystemPackDiscoveryError;
-    ::ll::TypedStorage<8, 8, ::std::unique_ptr<::DebuggerStatCollector>>        mMemoryStatCollector;
-    ::ll::TypedStorage<8, 8, ::std::unique_ptr<::DebuggerStatCollector>>        mHandleCountStatCollector;
-    ::ll::TypedStorage<8, 8, ::std::unique_ptr<::DebuggerStatCollector>>        mSubscriberCountStatCollector;
-    ::ll::TypedStorage<8, 8, ::std::unique_ptr<::DebuggerStatCollector>>        mQuickJsStatCollector;
-    ::ll::TypedStorage<8, 8, ::std::unique_ptr<::DebuggerStatCollector>>        mScriptingStatCollector;
+    ::BaseGameVersion                                mBaseGameVersion;
+    ::Scripting::ScriptEngine&                       mScriptEngine;
+    ::std::vector<::std::unique_ptr<::ScriptPlugin>> mScriptPlugins;
+    ::Scripting::RuntimeConditions                   mCurrentRuntimeConditions;
+    bool                                             mSystemPackDiscoveryError;
+    ::std::unique_ptr<::DebuggerStatCollector>       mMemoryStatCollector;
+    ::std::unique_ptr<::DebuggerStatCollector>       mHandleCountStatCollector;
+    ::std::unique_ptr<::DebuggerStatCollector>       mSubscriberCountStatCollector;
+    ::std::unique_ptr<::DebuggerStatCollector>       mQuickJsStatCollector;
+    ::std::unique_ptr<::DebuggerStatCollector>       mScriptingStatCollector;
     // NOLINTEND
-
-public:
-    // prevent constructor by default
-    ScriptPluginManager& operator=(ScriptPluginManager const&);
-    ScriptPluginManager(ScriptPluginManager const&);
-    ScriptPluginManager();
 
 public:
     // member functions
     // NOLINTBEGIN
+#if defined(LL_PLAT_A)
+    MCNAPI ScriptPluginManager(::BaseGameVersion const& baseGameVersion, ::Scripting::ScriptEngine& scriptEngine);
+#endif
+
+    MCNAPI ~ScriptPluginManager();
+
     MCNAPI void _collectHandleCountStats(::DebuggerStat& pluginStats, uint64, uint64, uint64);
 
     MCNAPI void _collectMemoryStats(::DebuggerStat& javaScriptStats);
@@ -86,13 +112,7 @@ public:
         ::DebuggerStat&                                  subscriberStats
     );
 
-#ifdef LL_PLAT_C
-    MCAPI void _createPluginContext(::ScriptPlugin& plugin, ::ScriptPluginResult& pluginResult);
-#endif
-
-#ifdef LL_PLAT_S
-    MCNAPI void _createPluginContext(::ScriptPlugin& plugin, ::ScriptPluginResult& pluginResult);
-#endif
+    LL_PLATVAL_CA(MCAPI, MCNAPI) void _createPluginContext(::ScriptPlugin& plugin, ::ScriptPluginResult& pluginResult);
 
     MCNAPI void _disableHandleCounter();
 
@@ -100,16 +120,60 @@ public:
 
     MCNAPI void _reloadHandleCounter(bool publisherEnabled);
 
-#ifdef LL_PLAT_C
+#if !defined(LL_PLAT_S)
     MCNAPI void
     _runPlugin(::ScriptPlugin& plugin, ::ScriptPluginResult& pluginResult, ::Scripting::Privilege privilege);
 #endif
 
     MCNAPI ::Scripting::RuntimeStats collectRuntimeStats() const;
 
-#ifdef LL_PLAT_C
+#if defined(LL_PLAT_A)
+    MCNAPI ::ScriptPluginManagerResult createContextAll();
+#endif
+
+#if !defined(LL_PLAT_S)
     MCNAPI ::ScriptPluginManagerResult createContextsForGroup(::PluginExecutionGroup group);
 #endif
+
+#if defined(LL_PLAT_S)
+    MCNAPI ::ScriptPluginManagerResult discoverPlugins(
+        ::IScriptPluginSourceEnumerator& pluginEnumerator,
+        ::std::vector<::std::function<::ScriptModuleFilters::FilterResult(
+            ::PackManifest const&,
+            ::Scripting::ModuleDescriptor const&,
+            ::Scripting::ModuleDescriptor const&,
+            ::ScriptPluginResult&
+        )>> const&                       moduleFilters,
+        ::std::vector<::mce::UUID>       excludeModuleIDs,
+        ::std::function<::PluginExecutionGroup(::std::vector<::Scripting::ModuleDescriptor> const&)>&&
+            pluginExecutionGroupSelector
+    );
+#endif
+
+#if defined(LL_PLAT_A)
+    MCNAPI void forEachPlugin(::std::function<void(::ScriptPlugin&)> func);
+#endif
+
+    MCNAPI void forEachRuntime(::std::function<void(::Scripting::IRuntime&)> func);
+
+#if defined(LL_PLAT_A)
+    MCNAPI ::ScriptPlugin* getPluginByContextId(::Scripting::ContextId const& contextId);
+
+    MCNAPI ::ScriptPlugin* getPluginByModuleUuid(::mce::UUID const& moduleUUID);
+
+    MCNAPI ::std::vector<::Scripting::ModuleDescriptor> getPluginModuleDescriptors() const;
+#endif
+
+    MCNAPI ::std::vector<::ScriptPluginManager::PackNameAndWeakScope> getPluginScopes() const;
+
+#if defined(LL_PLAT_A)
+    MCNAPI ::std::vector<::std::unique_ptr<::ScriptPlugin>>& getPlugins();
+
+    MCNAPI ::ScriptPluginManagerResult runAll();
+#endif
+
+#if !defined(LL_PLAT_S)
+    MCNAPI ::ScriptPluginManagerResult runGroup(::PluginExecutionGroup group);
 
     MCNAPI ::ScriptPluginManagerResult discoverPlugins(
         ::ResourceInformation::ResourceType moduleType,
@@ -124,21 +188,46 @@ public:
         ::std::function<::PluginExecutionGroup(::std::vector<::Scripting::ModuleDescriptor> const&)>&&
             pluginExecutionGroupSelector
     );
+#endif
+    // NOLINTEND
 
-    MCNAPI void forEachRuntime(::std::function<void(::Scripting::IRuntime&)> func);
-
-    MCNAPI ::std::vector<::ScriptPluginManager::PackNameAndWeakScope> getPluginScopes() const;
-
-#ifdef LL_PLAT_C
-    MCNAPI ::ScriptPluginManagerResult runGroup(::PluginExecutionGroup group);
+public:
+    // special member functions without symbols
+    // NOLINTBEGIN
+#if !defined(LL_PLAT_A)
+    ScriptPluginManager(::BaseGameVersion const& baseGameVersion, ::Scripting::ScriptEngine& scriptEngine);
 #endif
 
-    MCNAPI ~ScriptPluginManager();
+    ScriptPluginManager(::ScriptPluginManager const&) = default;
+
+    ::ScriptPluginManager& operator=(::ScriptPluginManager const&) = default;
+    // NOLINTEND
+
+public:
+    // prevent constructor by default
+    // NOLINTBEGIN
+    ScriptPluginManager();
+    // NOLINTEND
+
+public:
+    // static functions
+    // NOLINTBEGIN
+#if defined(LL_PLAT_A)
+    MCNAPI static ::PackCapability getPackCapability();
+#endif
+    // NOLINTEND
+
+public:
+    // constructor thunks
+    // NOLINTBEGIN
+#if defined(LL_PLAT_A)
+    MCNAPI void* $constructor(::BaseGameVersion const& baseGameVersion, ::Scripting::ScriptEngine& scriptEngine);
+#endif
     // NOLINTEND
 
 public:
     // destructor thunk
     // NOLINTBEGIN
-    MCNAPI void $dtor();
+    MCNAPI void $destructor();
     // NOLINTEND
 };

@@ -6,7 +6,7 @@ struct PlayerBobComponent {
 public:
     // member variables
     // NOLINTBEGIN
-    ::ll::TypedStorage<4, 4, float> mBob;
-    ::ll::TypedStorage<4, 4, float> mBobPrev;
+    float mBob;
+    float mBobPrev;
     // NOLINTEND
 };

@@ -11,8 +11,16 @@ struct TargetInstruction {
 public:
     // member variables
     // NOLINTBEGIN
-    ::ll::TypedStorage<4, 16, ::std::optional<::Vec3>> mTargetCenterOffset;
-    ::ll::TypedStorage<8, 8, int64>                    mTargetActorId;
+    ::std::optional<::Vec3> mTargetCenterOffset;
+    int64                   mTargetActorId;
+    // NOLINTEND
+
+public:
+    // member functions
+    // NOLINTBEGIN
+#if defined(LL_PLAT_A)
+    MCNAPI bool operator==(::CameraInstructionOptions::TargetInstruction const& other) const;
+#endif
     // NOLINTEND
 };
 

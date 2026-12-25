@@ -14,16 +14,19 @@ struct SpriteCalculatorRefs {
 public:
     // member variables
     // NOLINTBEGIN
-    ::ll::TypedStorage<8, 8, ::ClockSpriteCalculator&>   mClockSpriteCalc;
-    ::ll::TypedStorage<8, 8, ::CompassSpriteCalculator&> mCompassSpriteCalc;
-    ::ll::TypedStorage<8, 8, ::CompassSpriteCalculator&> mRecoveryCompassSpriteCalc;
+    ::ClockSpriteCalculator&   mClockSpriteCalc;
+    ::CompassSpriteCalculator& mCompassSpriteCalc;
+    ::CompassSpriteCalculator& mRecoveryCompassSpriteCalc;
     // NOLINTEND
 
 public:
     // prevent constructor by default
+    // NOLINTBEGIN
+#if !defined(LL_PLAT_A)
     SpriteCalculatorRefs& operator=(SpriteCalculatorRefs const&);
-    SpriteCalculatorRefs(SpriteCalculatorRefs const&);
     SpriteCalculatorRefs();
+#endif
+    // NOLINTEND
 };
 
 } // namespace ItemBlockActorHelpers

@@ -19,58 +19,62 @@ class ActorDefinitionEvent {
 public:
     // member variables
     // NOLINTBEGIN
-    ::ll::TypedStorage<4, 4, float>                                  mProbability;
-    ::ll::TypedStorage<8, 64, ::ActorFilterGroup>                    mFilter;
-    ::ll::TypedStorage<8, 32, ::std::string>                         mName;
-    ::ll::TypedStorage<4, 4, ::ActorDefinitionEventType>             mType;
-    ::ll::TypedStorage<8, 24, ::std::vector<::std::string>>          mGroups;
-    ::ll::TypedStorage<8, 24, ::std::vector<::std::string>>          mRemoveGroups;
-    ::ll::TypedStorage<8, 104, ::ActorDefinitionTrigger>             mTrigger;
-    ::ll::TypedStorage<8, 24, ::std::vector<::ActorDefinitionEvent>> mChildren;
-    ::ll::TypedStorage<8, 24, ::ActorEventResponseCollection>        mResponses;
+    float                                 mProbability;
+    ::ActorFilterGroup                    mFilter;
+    ::std::string                         mName;
+    ::ActorDefinitionEventType            mType;
+    ::std::vector<::std::string>          mGroups;
+    ::std::vector<::std::string>          mRemoveGroups;
+    ::ActorDefinitionTrigger              mTrigger;
+    ::std::vector<::ActorDefinitionEvent> mChildren;
+    ::ActorEventResponseCollection        mResponses;
     // NOLINTEND
-
-public:
-    // prevent constructor by default
-    ActorDefinitionEvent();
 
 public:
     // member functions
     // NOLINTBEGIN
+#if defined(LL_PLAT_A)
+    MCNAPI ActorDefinitionEvent();
+#endif
+
     MCNAPI ActorDefinitionEvent(::ActorDefinitionEvent const&);
 
-#ifdef LL_PLAT_S
-    MCNAPI void _evaluateGroups(
-        ::Actor&                                  entity,
-        ::std::vector<::ActorDefinitionModifier>& modifications,
-        ::VariantParameterListConst const&        list
-    ) const;
-#endif
+    MCNAPI ~ActorDefinitionEvent();
 
-#ifdef LL_PLAT_C
     MCNAPI void _evaluateGroups(
         ::Actor&                                  entity,
         ::std::vector<::ActorDefinitionModifier>& modifications,
         ::VariantParameterListConst const&        list
     ) const;
-#endif
 
     MCNAPI ::ActorDefinitionEvent& operator=(::ActorDefinitionEvent const&);
 
+#if !defined(LL_PLAT_A)
     MCNAPI void setName(::std::string name);
+#endif
+    // NOLINTEND
 
-    MCNAPI ~ActorDefinitionEvent();
+public:
+    // special member functions without symbols
+    // NOLINTBEGIN
+#if !defined(LL_PLAT_A)
+    ActorDefinitionEvent() = default;
+#endif
     // NOLINTEND
 
 public:
     // constructor thunks
     // NOLINTBEGIN
-    MCNAPI void* $ctor(::ActorDefinitionEvent const&);
+#if defined(LL_PLAT_A)
+    MCNAPI void* $constructor();
+#endif
+
+    MCNAPI void* $constructor(::ActorDefinitionEvent const&);
     // NOLINTEND
 
 public:
     // destructor thunk
     // NOLINTBEGIN
-    MCNAPI void $dtor();
+    MCNAPI void $destructor();
     // NOLINTEND
 };

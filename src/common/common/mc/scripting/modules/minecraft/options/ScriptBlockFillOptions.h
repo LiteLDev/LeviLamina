@@ -16,8 +16,8 @@ struct ScriptBlockFillOptions {
 public:
     // member variables
     // NOLINTBEGIN
-    ::ll::TypedStorage<1, 2, ::std::optional<bool>>                                         mIgnoreChunkBoundErrors;
-    ::ll::TypedStorage<8, 168, ::std::optional<::ScriptModuleMinecraft::ScriptBlockFilter>> mBlockFilter;
+    ::std::optional<bool>                                       mIgnoreChunkBoundErrors;
+    ::std::optional<::ScriptModuleMinecraft::ScriptBlockFilter> mBlockFilter;
     // NOLINTEND
 
 public:

@@ -5,7 +5,6 @@
 // auto generated inclusion list
 #include "mc/client/gui/GameEventNotification.h"
 #include "mc/client/gui/ProgressHandler.h"
-#include "mc/client/services/download/IContentAcquisition.h"
 #include "mc/world/actor/player/LoadingState.h"
 
 // auto generated forward declare list
@@ -18,28 +17,24 @@ class ResourcePackProgressHandler : public ::ProgressHandler {
 public:
     // member variables
     // NOLINTBEGIN
-    ::ll::TypedStorage<1, 1, bool>                                                      mDone;
-    ::ll::TypedStorage<8, 32, ::std::string>                                            mPackProgress;
-    ::ll::TypedStorage<4, 4, float>                                                     mProgress;
-    ::ll::TypedStorage<8, 32, ::std::string>                                            mProgressMessage;
-    ::ll::TypedStorage<4, 4, ::LoadingState>                                            mLoadingState;
-    ::ll::TypedStorage<1, 1, bool>                                                      mDisconnected;
-    ::ll::TypedStorage<8, 16, ::std::optional<::std::chrono::steady_clock::time_point>> mStartTimestamp;
-    ::ll::TypedStorage<1, 1, bool>                                                      mLocalServer;
-    ::ll::TypedStorage<8, 16, ::std::shared_ptr<bool>>                                  mPackImportExistenceTracker;
-    ::ll::TypedStorage<8, 8, ::IContentAcquisition::ImportCallbackId>                   mImportCallbackId;
-    ::ll::TypedStorage<8, 16, ::std::shared_ptr<::std::vector<::DlcId>>>                mFailedPackImports;
-    ::ll::TypedStorage<1, 1, bool>                                                      mAttemptedServerFallback;
+    bool                                                     mDone;
+    ::std::string                                            mPackProgress;
+    float                                                    mProgress;
+    ::std::string                                            mProgressMessage;
+    ::LoadingState                                           mLoadingState;
+    bool                                                     mDisconnected;
+    ::std::optional<::std::chrono::steady_clock::time_point> mStartTimestamp;
+    bool                                                     mLocalServer;
+    ::std::shared_ptr<bool>                                  mPackImportExistenceTracker;
+    ::ll::UntypedStorage<8, 8>                               mImportCallbackId;
+    ::std::shared_ptr<::std::vector<::DlcId>>                mFailedPackImports;
+    bool                                                     mAttemptedServerFallback;
     // NOLINTEND
-
-public:
-    // prevent constructor by default
-    ResourcePackProgressHandler();
 
 public:
     // virtual functions
     // NOLINTBEGIN
-    virtual ~ResourcePackProgressHandler() /*override*/ = default;
+    virtual ~ResourcePackProgressHandler() /*override*/;
 
     virtual void onStart(::MinecraftScreenModel& minecraftScreenModel) /*override*/;
 
@@ -72,9 +67,23 @@ public:
     // NOLINTEND
 
 public:
+    // prevent constructor by default
+    // NOLINTBEGIN
+    ResourcePackProgressHandler();
+    // NOLINTEND
+
+public:
     // constructor thunks
     // NOLINTBEGIN
-    MCNAPI void* $ctor(bool localServer);
+    MCNAPI void* $constructor(bool localServer);
+    // NOLINTEND
+
+public:
+    // destructor thunk
+    // NOLINTBEGIN
+#if defined(LL_PLAT_A)
+    MCNAPI void $destructor();
+#endif
     // NOLINTEND
 
 public:

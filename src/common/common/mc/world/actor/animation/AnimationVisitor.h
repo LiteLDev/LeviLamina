@@ -17,9 +17,9 @@ struct AnimationVisitor {
 public:
     // member variables
     // NOLINTBEGIN
-    ::ll::TypedStorage<8, 16, ::brstd::function_ref<void(::ActorAnimationPlayer&)>>                mBase;
-    ::ll::TypedStorage<8, 16, ::brstd::function_ref<void(::ActorSkeletalAnimationPlayer&)>>        mSkeletal;
-    ::ll::TypedStorage<8, 16, ::brstd::function_ref<void(::ActorAnimationControllerPlayer&)>>      mController;
-    ::ll::TypedStorage<8, 16, ::brstd::function_ref<void(::ActorAnimationControllerStatePlayer&)>> mControllerState;
+    ::brstd::function_ref<void(::ActorAnimationPlayer&)>                mBase;
+    ::brstd::function_ref<void(::ActorSkeletalAnimationPlayer&)>        mSkeletal;
+    ::brstd::function_ref<void(::ActorAnimationControllerPlayer&)>      mController;
+    ::brstd::function_ref<void(::ActorAnimationControllerStatePlayer&)> mControllerState;
     // NOLINTEND
 };

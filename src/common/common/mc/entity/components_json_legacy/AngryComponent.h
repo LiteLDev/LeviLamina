@@ -19,44 +19,91 @@ class AngryComponent {
 public:
     // member variables
     // NOLINTBEGIN
-    ::ll::TypedStorage<4, 4, int>                 mDuration;
-    ::ll::TypedStorage<1, 1, bool>                mHasTicked;
-    ::ll::TypedStorage<1, 1, bool>                mBroadcastAnger;
-    ::ll::TypedStorage<1, 1, bool>                mBroadcastOnAttack;
-    ::ll::TypedStorage<1, 1, bool>                mBroadcastOnBeingAttacked;
-    ::ll::TypedStorage<1, 1, bool>                mBroadcastAngerWhenDying;
-    ::ll::TypedStorage<4, 4, int>                 mBroadcastRange;
-    ::ll::TypedStorage<8, 64, ::ActorFilterGroup> mBroadcastFilter;
-    ::ll::TypedStorage<8, 64, ::ActorFilterGroup> mSubjectFilter;
-    ::ll::TypedStorage<8, 8, ::Tick>              mNextSoundEventTick;
+    int                mDuration;
+    bool               mHasTicked;
+    bool               mBroadcastAnger;
+    bool               mBroadcastOnAttack;
+    bool               mBroadcastOnBeingAttacked;
+    bool               mBroadcastAngerWhenDying;
+    int                mBroadcastRange;
+    ::ActorFilterGroup mBroadcastFilter;
+    ::ActorFilterGroup mSubjectFilter;
+    ::Tick             mNextSoundEventTick;
     // NOLINTEND
-
-public:
-    // prevent constructor by default
-    AngryComponent& operator=(AngryComponent const&);
-    AngryComponent();
 
 public:
     // member functions
     // NOLINTBEGIN
-    MCNAPI AngryComponent(::AngryComponent&&);
+#if defined(LL_PLAT_A)
+    MCNAPI AngryComponent();
+#endif
 
+#if !defined(LL_PLAT_A)
     MCNAPI AngryComponent(::AngryComponent const&);
+
+    MCNAPI AngryComponent(::AngryComponent&&);
+#endif
 
     MCNAPI bool canGetAngry(::Mob& owner, ::Mob* testMob, ::Actor* target, bool allowInvulnerable, bool mustSee) const;
 
     MCNAPI ::SharedTypes::Legacy::LevelSoundEvent const getAngrySound(::Mob const& mob) const;
 
+#if defined(LL_PLAT_A)
+    MCNAPI bool getBroadcastAnger() const;
+
+    MCNAPI bool getBroadcastAngerOnAttack() const;
+
+    MCNAPI bool getBroadcastAngerOnBeingAttacked() const;
+
+    MCNAPI bool getBroadcastAngerWhenDying() const;
+
+    MCNAPI ::ActorFilterGroup const& getBroadcastFilter() const;
+
+    MCNAPI int getBroadcastRange() const;
+
+    MCNAPI bool getHasTicked() const;
+
+    MCNAPI ::Tick const getNextSoundEventTick() const;
+#endif
+
     MCNAPI void restartTimer(::Mob& owner);
+
+#if defined(LL_PLAT_A)
+    MCNAPI void setAngry(::Mob& owner, bool value);
+
+    MCNAPI void setHasTicked(bool hasTicked);
+#endif
 
     MCNAPI void setNextSoundEventTick(::Mob const& mob);
     // NOLINTEND
 
 public:
+    // special member functions without symbols
+    // NOLINTBEGIN
+#if !defined(LL_PLAT_A)
+    AngryComponent() = default;
+#endif
+    // NOLINTEND
+
+public:
+    // prevent constructor by default
+    // NOLINTBEGIN
+#if !defined(LL_PLAT_A)
+    AngryComponent& operator=(AngryComponent const&);
+#endif
+    // NOLINTEND
+
+public:
     // constructor thunks
     // NOLINTBEGIN
-    MCNAPI void* $ctor(::AngryComponent&&);
+#if defined(LL_PLAT_A)
+    MCNAPI void* $constructor();
+#endif
 
-    MCNAPI void* $ctor(::AngryComponent const&);
+#if !defined(LL_PLAT_A)
+    MCNAPI void* $constructor(::AngryComponent const&);
+
+    MCNAPI void* $constructor(::AngryComponent&&);
+#endif
     // NOLINTEND
 };

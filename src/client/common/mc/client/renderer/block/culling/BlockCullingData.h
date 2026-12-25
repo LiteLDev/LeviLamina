@@ -32,27 +32,55 @@ public:
         public:
             // member variables
             // NOLINTBEGIN
-            ::ll::TypedStorage<8, 32, ::std::string> mBoneName;
-            ::ll::TypedStorage<4, 4, int>            mCubeIndex;
-            ::ll::TypedStorage<1, 1, uchar>          mFaceToCull;
+            ::std::string mBoneName;
+            int           mCubeIndex;
+            uchar         mFaceToCull;
             // NOLINTEND
         };
 
     public:
         // member variables
         // NOLINTBEGIN
-        ::ll::TypedStorage<1, 1, uchar>                                                       mNeighborToCheck;
-        ::ll::TypedStorage<1, 2, ::std::optional<::BlockCullingData::CullingRule::Condition>> mCondition;
-        ::ll::TypedStorage<1, 1, bool>                                                        mCullAgainstFullAndOpaque;
-        ::ll::TypedStorage<8, 40, ::BlockCullingData::CullingRule::GeometryPart>              mGeometryPart;
+        uchar                                                       mNeighborToCheck;
+        ::std::optional<::BlockCullingData::CullingRule::Condition> mCondition;
+        bool                                                        mCullAgainstFullAndOpaque;
+        ::BlockCullingData::CullingRule::GeometryPart               mGeometryPart;
+        // NOLINTEND
+
+    public:
+        // member functions
+        // NOLINTBEGIN
+#if defined(LL_PLAT_C)
+        MCNAPI ~CullingRule();
+#endif
+        // NOLINTEND
+
+    public:
+        // destructor thunk
+        // NOLINTBEGIN
+#if defined(LL_PLAT_C)
+        MCNAPI void $destructor();
+#endif
         // NOLINTEND
     };
 
 public:
     // member variables
     // NOLINTBEGIN
-    ::ll::TypedStorage<8, 48, ::HashedString>                                 mCullIdentifier;
-    ::ll::TypedStorage<8, 24, ::std::vector<::BlockCullingData::CullingRule>> mCullingRules;
-    ::ll::TypedStorage<8, 32, ::PuvLoadData::LoadResultWithTiming>            mLoadTime;
+    ::HashedString                                 mCullIdentifier;
+    ::std::vector<::BlockCullingData::CullingRule> mCullingRules;
+    ::PuvLoadData::LoadResultWithTiming            mLoadTime;
+    // NOLINTEND
+
+public:
+    // member functions
+    // NOLINTBEGIN
+    MCNAPI ~BlockCullingData();
+    // NOLINTEND
+
+public:
+    // destructor thunk
+    // NOLINTBEGIN
+    MCNAPI void $destructor();
     // NOLINTEND
 };

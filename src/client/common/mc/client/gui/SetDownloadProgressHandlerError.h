@@ -11,11 +11,11 @@ struct SetDownloadProgressHandlerError {
 public:
     // member variables
     // NOLINTBEGIN
-    ::ll::TypedStorage<8, 32, ::std::string const>                             id;
-    ::ll::TypedStorage<8, 64, ::std::function<void(::MSGraph::GraphResponse)>> setSyncError;
-    ::ll::TypedStorage<8, 64, ::std::function<void(::DownloadError)>>          setDownloadError;
-    ::ll::TypedStorage<8, 64, ::std::function<void(::MSGraph::GraphResponse)>> setGraphError;
-    ::ll::TypedStorage<8, 64, ::std::function<void(::ImportFailure)>>          setImportError;
+    ::std::string const                             id;
+    ::std::function<void(::MSGraph::GraphResponse)> setSyncError;
+    ::std::function<void(::DownloadError)>          setDownloadError;
+    ::std::function<void(::MSGraph::GraphResponse)> setGraphError;
+    ::std::function<void(::ImportFailure)>          setImportError;
     // NOLINTEND
 
 public:
@@ -27,6 +27,6 @@ public:
 public:
     // destructor thunk
     // NOLINTBEGIN
-    MCNAPI void $dtor();
+    MCNAPI void $destructor();
     // NOLINTEND
 };

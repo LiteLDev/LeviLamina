@@ -10,7 +10,48 @@ struct BlockPlacementCondition {
 public:
     // member variables
     // NOLINTBEGIN
-    ::ll::TypedStorage<1, 1, ::BlockPlacementDirectionalFilter> directionalFilter;
-    ::ll::TypedStorage<8, 24, ::std::vector<::BlockDescriptor>> blockFilter;
+    ::BlockPlacementDirectionalFilter directionalFilter;
+    ::std::vector<::BlockDescriptor>  blockFilter;
+    // NOLINTEND
+
+public:
+    // member functions
+    // NOLINTBEGIN
+#if defined(LL_PLAT_A)
+    MCNAPI BlockPlacementCondition(
+        ::BlockPlacementDirectionalFilter filterMask,
+        ::std::vector<::BlockDescriptor>  blockDescriptors
+    );
+#endif
+
+    MCNAPI ~BlockPlacementCondition();
+    // NOLINTEND
+
+public:
+    // special member functions without symbols
+    // NOLINTBEGIN
+    BlockPlacementCondition() = default;
+
+#if !defined(LL_PLAT_A)
+    BlockPlacementCondition(
+        ::BlockPlacementDirectionalFilter filterMask,
+        ::std::vector<::BlockDescriptor>  blockDescriptors
+    );
+#endif
+    // NOLINTEND
+
+public:
+    // constructor thunks
+    // NOLINTBEGIN
+#if defined(LL_PLAT_A)
+    MCNAPI void*
+    $constructor(::BlockPlacementDirectionalFilter filterMask, ::std::vector<::BlockDescriptor> blockDescriptors);
+#endif
+    // NOLINTEND
+
+public:
+    // destructor thunk
+    // NOLINTBEGIN
+    MCNAPI void $destructor();
     // NOLINTEND
 };

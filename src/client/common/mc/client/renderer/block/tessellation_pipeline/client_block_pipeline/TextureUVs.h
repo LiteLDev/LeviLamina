@@ -2,18 +2,33 @@
 
 #include "mc/_HeaderOutputPredefine.h"
 
+// auto generated forward declare list
+// clang-format off
+struct TextureUVCoordinateSet;
+// clang-format on
+
 namespace ClientBlockPipeline {
 
 struct TextureUVs {
 public:
     // member variables
     // NOLINTBEGIN
-    ::ll::TypedStorage<4, 4, float>  mU0;
-    ::ll::TypedStorage<4, 4, float>  mV0;
-    ::ll::TypedStorage<4, 4, float>  mU1;
-    ::ll::TypedStorage<4, 4, float>  mV1;
-    ::ll::TypedStorage<4, 4, float>  mWeight;
-    ::ll::TypedStorage<2, 2, ushort> mPBRTextureDataHandle;
+    float  mU0;
+    float  mV0;
+    float  mU1;
+    float  mV1;
+    float  mWeight;
+    ushort mPBRTextureDataHandle;
+    // NOLINTEND
+
+public:
+    // special member functions without symbols
+    // NOLINTBEGIN
+    TextureUVs() = default;
+
+    TextureUVs(float, float, float, float, float, ushort);
+
+    explicit TextureUVs(::TextureUVCoordinateSet const&);
     // NOLINTEND
 };
 

@@ -8,8 +8,20 @@ struct BannerCta {
 public:
     // member variables
     // NOLINTBEGIN
-    ::ll::TypedStorage<8, 32, ::std::string>           mText;
-    ::ll::TypedStorage<8, 64, ::std::function<void()>> mCallback;
+    ::std::string           mText;
+    ::std::function<void()> mCallback;
+    // NOLINTEND
+
+public:
+    // special member functions without symbols
+    // NOLINTBEGIN
+    BannerCta(::std::string, ::std::function<void()>);
+    // NOLINTEND
+
+public:
+    // prevent constructor by default
+    // NOLINTBEGIN
+    BannerCta();
     // NOLINTEND
 };
 

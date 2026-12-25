@@ -21,20 +21,31 @@ struct ScriptBlockEvent {
 public:
     // member variables
     // NOLINTBEGIN
-    ::ll::TypedStorage<8, 32, ::Scripting::StrongTypedObjectHandle<::ScriptModuleMinecraft::ScriptDimension>>
-                                                                                                          mDimension;
-    ::ll::TypedStorage<8, 32, ::Scripting::StrongTypedObjectHandle<::ScriptModuleMinecraft::ScriptBlock>> mBlock;
+    ::Scripting::StrongTypedObjectHandle<::ScriptModuleMinecraft::ScriptDimension> mDimension;
+    ::Scripting::StrongTypedObjectHandle<::ScriptModuleMinecraft::ScriptBlock>     mBlock;
     // NOLINTEND
-
-public:
-    // prevent constructor by default
-    ScriptBlockEvent();
 
 public:
     // member functions
     // NOLINTBEGIN
+#if !defined(LL_PLAT_A)
     MCNAPI
     ScriptBlockEvent(::Dimension& dimension, ::BlockPos const& location, ::Scripting::WeakLifetimeScope const& scope);
+#endif
+    // NOLINTEND
+
+public:
+    // special member functions without symbols
+    // NOLINTBEGIN
+#if defined(LL_PLAT_A)
+    ScriptBlockEvent(::Dimension& dimension, ::BlockPos const& location, ::Scripting::WeakLifetimeScope const& scope);
+#endif
+    // NOLINTEND
+
+public:
+    // prevent constructor by default
+    // NOLINTBEGIN
+    ScriptBlockEvent();
     // NOLINTEND
 
 public:
@@ -46,7 +57,10 @@ public:
 public:
     // constructor thunks
     // NOLINTBEGIN
-    MCNAPI void* $ctor(::Dimension& dimension, ::BlockPos const& location, ::Scripting::WeakLifetimeScope const& scope);
+#if !defined(LL_PLAT_A)
+    MCNAPI void*
+    $constructor(::Dimension& dimension, ::BlockPos const& location, ::Scripting::WeakLifetimeScope const& scope);
+#endif
     // NOLINTEND
 };
 

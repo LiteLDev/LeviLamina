@@ -8,43 +8,62 @@ struct WorldLoadPerformanceData {
 public:
     // member variables
     // NOLINTBEGIN
-    ::ll::UntypedStorage<8, 32>  mUnkc2ed8f;
-    ::ll::UntypedStorage<8, 32>  mUnk85b552;
-    ::ll::UntypedStorage<1, 1>   mUnk4d6924;
-    ::ll::UntypedStorage<1, 1>   mUnka53b7a;
-    ::ll::UntypedStorage<8, 8>   mUnk210828;
-    ::ll::UntypedStorage<2, 2>   mUnk19e672;
-    ::ll::UntypedStorage<8, 32>  mUnk598c89;
-    ::ll::UntypedStorage<1, 1>   mUnk4acc95;
-    ::ll::UntypedStorage<4, 4>   mUnk1e62cc;
-    ::ll::UntypedStorage<8, 24>  mUnk57d498;
-    ::ll::UntypedStorage<8, 24>  mUnk840903;
-    ::ll::UntypedStorage<8, 24>  mUnk5ddb11;
-    ::ll::UntypedStorage<8, 24>  mUnk68038e;
-    ::ll::UntypedStorage<8, 80>  mUnk53934f;
-    ::ll::UntypedStorage<8, 56>  mUnkd42fb5;
-    ::ll::UntypedStorage<8, 168> mUnkbc201e;
+    ::ll::UntypedStorage<8, LL_PLATVAL_CA(32, 24)> mUnk43f6b2;
+    ::ll::UntypedStorage<8, LL_PLATVAL_CA(32, 24)> mUnkeacfa4;
+    ::ll::UntypedStorage<1, 1>                     mUnkcf3700;
+    ::ll::UntypedStorage<1, 1>                     mUnke3dcf2;
+    ::ll::UntypedStorage<8, 8>                     mUnkc4e633;
+    ::ll::UntypedStorage<2, 2>                     mUnk45af90;
+    ::ll::UntypedStorage<8, LL_PLATVAL_CA(32, 24)> mUnkf28e3a;
+    ::ll::UntypedStorage<1, 1>                     mUnk3942dd;
+    ::ll::UntypedStorage<4, 4>                     mUnk52617a;
+    ::ll::UntypedStorage<8, 24>                    mUnk6f6b30;
+    ::ll::UntypedStorage<8, 24>                    mUnke7b1e0;
+    ::ll::UntypedStorage<8, 24>                    mUnkde218c;
+    ::ll::UntypedStorage<8, 24>                    mUnk90ee09;
+    ::ll::UntypedStorage<8, 80>                    mUnk4af1a0;
+    ::ll::UntypedStorage<8, 56>                    mUnk1ffe37;
+    ::ll::UntypedStorage<8, 168>                   mUnk7e189b;
     // NOLINTEND
-
-public:
-    // prevent constructor by default
-    WorldLoadPerformanceData& operator=(WorldLoadPerformanceData const&);
-    WorldLoadPerformanceData(WorldLoadPerformanceData const&);
-    WorldLoadPerformanceData();
 
 public:
     // member functions
     // NOLINTBEGIN
-#ifdef LL_PLAT_C
+#if !defined(LL_PLAT_S)
     MCNAPI ~WorldLoadPerformanceData();
+#endif
+
+#if defined(LL_PLAT_C)
+    MCNAPI ::Bedrock::Resources::WorldLoadPerformanceData&
+    operator=(::Bedrock::Resources::WorldLoadPerformanceData const&);
+#endif
+    // NOLINTEND
+
+public:
+    // prevent constructor by default
+    // NOLINTBEGIN
+#if defined(LL_PLAT_S)
+    WorldLoadPerformanceData& operator=(WorldLoadPerformanceData const&);
+    WorldLoadPerformanceData();
+#endif
+
+#if defined(LL_PLAT_C)
+    WorldLoadPerformanceData();
+    WorldLoadPerformanceData(WorldLoadPerformanceData const&);
+#endif
+
+#if defined(LL_PLAT_A)
+    WorldLoadPerformanceData& operator=(WorldLoadPerformanceData const&);
+    WorldLoadPerformanceData();
+    WorldLoadPerformanceData(WorldLoadPerformanceData const&);
 #endif
     // NOLINTEND
 
 public:
     // destructor thunk
     // NOLINTBEGIN
-#ifdef LL_PLAT_C
-    MCNAPI void $dtor();
+#if !defined(LL_PLAT_S)
+    MCNAPI void $destructor();
 #endif
     // NOLINTEND
 };

@@ -16,24 +16,34 @@ struct UserPermissionFEWrapper {
 public:
     // member variables
     // NOLINTBEGIN
-    ::ll::TypedStorage<8, 24, ::std::vector<::Social::PermissionDenyReason>> denyReasons;
-    ::ll::TypedStorage<1, 1, bool>                                           allowed;
+    ::std::vector<::Social::PermissionDenyReason> denyReasons;
+    bool                                          allowed;
     // NOLINTEND
-
-public:
-    // prevent constructor by default
-    UserPermissionFEWrapper();
 
 public:
     // member functions
     // NOLINTBEGIN
+#if defined(LL_PLAT_C)
     MCNAPI explicit UserPermissionFEWrapper(::Social::PermissionCheckResult userPermission);
+#endif
+    // NOLINTEND
+
+public:
+    // special member functions without symbols
+    // NOLINTBEGIN
+    UserPermissionFEWrapper() = default;
+
+#if defined(LL_PLAT_A)
+    explicit UserPermissionFEWrapper(::Social::PermissionCheckResult userPermission);
+#endif
     // NOLINTEND
 
 public:
     // constructor thunks
     // NOLINTBEGIN
-    MCNAPI void* $ctor(::Social::PermissionCheckResult userPermission);
+#if defined(LL_PLAT_C)
+    MCNAPI void* $constructor(::Social::PermissionCheckResult userPermission);
+#endif
     // NOLINTEND
 };
 

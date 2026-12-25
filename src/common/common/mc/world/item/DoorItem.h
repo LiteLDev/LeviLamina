@@ -20,7 +20,7 @@ class DoorItem : public ::Item {
 public:
     // member variables
     // NOLINTBEGIN
-    ::ll::TypedStorage<4, 4, ::DoorBlock::DoorType> mType;
+    ::DoorBlock::DoorType mType;
     // NOLINTEND
 
 public:
@@ -34,6 +34,38 @@ public:
         ::HandSlot    handSlot,
         ::Vec3 const& clickPos
     ) const /*override*/;
+
+    virtual ~DoorItem() /*override*/ = default;
+    // NOLINTEND
+
+public:
+    // member functions
+    // NOLINTBEGIN
+#if defined(LL_PLAT_A)
+    MCNAPI DoorItem(::std::string const& name, int id, ::DoorBlock::DoorType type);
+#endif
+    // NOLINTEND
+
+public:
+    // special member functions without symbols
+    // NOLINTBEGIN
+#if !defined(LL_PLAT_A)
+    DoorItem(::std::string const& name, int id, ::DoorBlock::DoorType type);
+#endif
+    // NOLINTEND
+
+public:
+    // prevent constructor by default
+    // NOLINTBEGIN
+    DoorItem();
+    // NOLINTEND
+
+public:
+    // constructor thunks
+    // NOLINTBEGIN
+#if defined(LL_PLAT_A)
+    MCNAPI void* $constructor(::std::string const& name, int id, ::DoorBlock::DoorType type);
+#endif
     // NOLINTEND
 
 public:
@@ -47,8 +79,6 @@ public:
         ::HandSlot    handSlot,
         ::Vec3 const& clickPos
     ) const;
-
-
     // NOLINTEND
 
 public:

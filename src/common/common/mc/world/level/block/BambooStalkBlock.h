@@ -22,10 +22,6 @@ struct BlockGraphicsModeChangeContext;
 
 class BambooStalkBlock : public ::BlockType {
 public:
-    // prevent constructor by default
-    BambooStalkBlock();
-
-public:
     // virtual functions
     // NOLINTBEGIN
     virtual ::Block const&
@@ -55,6 +51,8 @@ public:
     virtual bool mayPlace(::BlockSource& region, ::BlockPos const& pos) const /*override*/;
 
     virtual void onGraphicsModeChanged(::BlockGraphicsModeChangeContext const& context) /*override*/;
+
+    virtual ~BambooStalkBlock() /*override*/ = default;
     // NOLINTEND
 
 public:
@@ -74,9 +72,23 @@ public:
     // NOLINTEND
 
 public:
+    // prevent constructor by default
+    // NOLINTBEGIN
+    BambooStalkBlock();
+    // NOLINTEND
+
+public:
+    // static functions
+    // NOLINTBEGIN
+#if defined(LL_PLAT_A)
+    MCNAPI static int getMaxHeight(::BlockPos const& pos);
+#endif
+    // NOLINTEND
+
+public:
     // constructor thunks
     // NOLINTBEGIN
-    MCNAPI void* $ctor(::std::string const& nameId, int id);
+    MCNAPI void* $constructor(::std::string const& nameId, int id);
     // NOLINTEND
 
 public:
@@ -110,8 +122,6 @@ public:
     MCNAPI bool $mayPlace(::BlockSource& region, ::BlockPos const& pos) const;
 
     MCNAPI void $onGraphicsModeChanged(::BlockGraphicsModeChangeContext const& context);
-
-
     // NOLINTEND
 
 public:

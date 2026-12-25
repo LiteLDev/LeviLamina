@@ -18,21 +18,35 @@ struct UpdateEnvironmentAttributesData {
 public:
     // member variables
     // NOLINTBEGIN
-    ::ll::TypedStorage<8, 32, ::std::string>                                  mLayerName;
-    ::ll::TypedStorage<4, 4, ::DimensionType>                                 mLayerDimensionId;
-    ::ll::TypedStorage<8, 24, ::std::vector<::EAS::EnvironmentAttributeData>> mAttributes;
+    ::std::string                                  mLayerName;
+    ::DimensionType                                mLayerDimensionId;
+    ::std::vector<::EAS::EnvironmentAttributeData> mAttributes;
     // NOLINTEND
 
 public:
     // member functions
     // NOLINTBEGIN
+    MCNAPI UpdateEnvironmentAttributesData(::AttributeLayerSyncPacketData::UpdateEnvironmentAttributesData const&);
+
     MCNAPI bool operator==(::AttributeLayerSyncPacketData::UpdateEnvironmentAttributesData const& rhs) const;
+    // NOLINTEND
+
+public:
+    // prevent constructor by default
+    // NOLINTBEGIN
+    UpdateEnvironmentAttributesData& operator=(UpdateEnvironmentAttributesData const&);
     // NOLINTEND
 
 public:
     // static functions
     // NOLINTBEGIN
     MCNAPI static void bind(::cereal::ReflectionCtx& ctx);
+    // NOLINTEND
+
+public:
+    // constructor thunks
+    // NOLINTBEGIN
+    MCNAPI void* $constructor(::AttributeLayerSyncPacketData::UpdateEnvironmentAttributesData const&);
     // NOLINTEND
 };
 

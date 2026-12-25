@@ -13,8 +13,8 @@ struct ShiftTexturesDocument {
 public:
     // member variables
     // NOLINTBEGIN
-    ::ll::TypedStorage<8, 32, ::std::string>                                                         mFormatVersion;
-    ::ll::TypedStorage<8, 16, ::std::map<::std::string, ::SharedTypes::Beta::ShiftTextureEntryData>> mShiftTextures;
+    ::std::string                                                         mFormatVersion;
+    ::std::map<::std::string, ::SharedTypes::Beta::ShiftTextureEntryData> mShiftTextures;
     // NOLINTEND
 };
 

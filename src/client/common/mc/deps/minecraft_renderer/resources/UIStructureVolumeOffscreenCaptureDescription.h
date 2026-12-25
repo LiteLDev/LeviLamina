@@ -9,6 +9,14 @@ struct UIStructureVolumeOffscreenCaptureDescription {
 public:
     // member variables
     // NOLINTBEGIN
-    ::ll::TypedStorage<8, 24, ::OffscreenCaptureData> mCaptureData;
+    ::OffscreenCaptureData mCaptureData;
+    // NOLINTEND
+
+public:
+    // special member functions without symbols
+    // NOLINTBEGIN
+    UIStructureVolumeOffscreenCaptureDescription() = default;
+
+    explicit UIStructureVolumeOffscreenCaptureDescription(::OffscreenCaptureData);
     // NOLINTEND
 };

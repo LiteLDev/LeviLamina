@@ -23,15 +23,11 @@ public:
 public:
     // member variables
     // NOLINTBEGIN
-    ::ll::TypedStorage<8, 64, ::std::unordered_map<::HashedString, uint>>              mTagCache;
-    ::ll::TypedStorage<8, 24, ::Bedrock::NonOwnerPointer<::CommandManager> const>      mCommandManager;
-    ::ll::TypedStorage<8, 8, ::std::unique_ptr<::IDeregisterTagsFromActorProxy> const> mDeregisterTagsFromActorProxy;
-    ::ll::TypedStorage<8, 16, ::Bedrock::PubSub::Subscription>                         mOnRemoveActorEntityReferences;
+    ::std::unordered_map<::HashedString, uint>               mTagCache;
+    ::Bedrock::NonOwnerPointer<::CommandManager> const       mCommandManager;
+    ::std::unique_ptr<::IDeregisterTagsFromActorProxy> const mDeregisterTagsFromActorProxy;
+    ::Bedrock::PubSub::Subscription                          mOnRemoveActorEntityReferences;
     // NOLINTEND
-
-public:
-    // prevent constructor by default
-    TagCacheManager();
 
 public:
     // member functions
@@ -40,6 +36,8 @@ public:
         ::Bedrock::NonOwnerPointer<::CommandManager>       commandManager,
         ::std::unique_ptr<::IDeregisterTagsFromActorProxy> deregisterTagsFromActorProxy
     );
+
+    MCNAPI ~TagCacheManager();
 
     MCNAPI void _deregisterTagsFromActor(::Actor& actor);
 
@@ -51,11 +49,23 @@ public:
     // NOLINTEND
 
 public:
+    // prevent constructor by default
+    // NOLINTBEGIN
+    TagCacheManager();
+    // NOLINTEND
+
+public:
     // constructor thunks
     // NOLINTBEGIN
-    MCNAPI void* $ctor(
+    MCNAPI void* $constructor(
         ::Bedrock::NonOwnerPointer<::CommandManager>       commandManager,
         ::std::unique_ptr<::IDeregisterTagsFromActorProxy> deregisterTagsFromActorProxy
     );
+    // NOLINTEND
+
+public:
+    // destructor thunk
+    // NOLINTBEGIN
+    MCNAPI void $destructor();
     // NOLINTEND
 };

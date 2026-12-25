@@ -15,11 +15,6 @@ public:
     // NOLINTEND
 
 public:
-    // prevent constructor by default
-    VideoSenderParameters& operator=(VideoSenderParameters const&);
-    VideoSenderParameters(VideoSenderParameters const&);
-
-public:
     // virtual functions
     // NOLINTBEGIN
     virtual ~VideoSenderParameters() /*override*/;
@@ -34,23 +29,28 @@ public:
     // NOLINTEND
 
 public:
+    // prevent constructor by default
+    // NOLINTBEGIN
+    VideoSenderParameters& operator=(VideoSenderParameters const&);
+    VideoSenderParameters(VideoSenderParameters const&);
+    // NOLINTEND
+
+public:
     // constructor thunks
     // NOLINTBEGIN
-    MCNAPI void* $ctor();
+    MCNAPI void* $constructor();
     // NOLINTEND
 
 public:
     // destructor thunk
     // NOLINTBEGIN
-    MCNAPI void $dtor();
+    MCNAPI void $destructor();
     // NOLINTEND
 
 public:
     // virtual function thunks
     // NOLINTBEGIN
     MCNAPI ::std::map<::std::string, ::std::string> $ToStringMap() const;
-
-
     // NOLINTEND
 
 public:

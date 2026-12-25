@@ -14,7 +14,39 @@ struct BiomeDefinitionListPacketPayload {
 public:
     // member variables
     // NOLINTBEGIN
-    ::ll::TypedStorage<8, 16, ::std::map<ushort, ::BiomeDefinitionData>> mBiomeData;
-    ::ll::TypedStorage<8, 88, ::BiomeStringList>                         mStringList;
+    ::std::map<ushort, ::BiomeDefinitionData> mBiomeData;
+    ::BiomeStringList                         mStringList;
+    // NOLINTEND
+
+public:
+    // member functions
+    // NOLINTBEGIN
+    MCNAPI ~BiomeDefinitionListPacketPayload();
+
+#if !defined(LL_PLAT_A)
+    MCNAPI ::BiomeDefinitionListPacketPayload& operator=(::BiomeDefinitionListPacketPayload const&);
+
+    MCNAPI ::BiomeDefinitionListPacketPayload& operator=(::BiomeDefinitionListPacketPayload&&);
+#endif
+    // NOLINTEND
+
+public:
+    // special member functions without symbols
+    // NOLINTBEGIN
+    BiomeDefinitionListPacketPayload() = default;
+    // NOLINTEND
+
+public:
+    // prevent constructor by default
+    // NOLINTBEGIN
+#if !defined(LL_PLAT_A)
+    BiomeDefinitionListPacketPayload(BiomeDefinitionListPacketPayload const&);
+#endif
+    // NOLINTEND
+
+public:
+    // destructor thunk
+    // NOLINTBEGIN
+    MCNAPI void $destructor();
     // NOLINTEND
 };

@@ -8,93 +8,101 @@
 
 // auto generated forward declare list
 // clang-format off
+#if !defined(LL_PLAT_S)
 class HashedString;
+#endif
 namespace Core { class PathView; }
 // clang-format on
 
 class ResourceLocation {
 public:
-    // ResourceLocation inner types declare
-    // clang-format off
-    struct TextureSetHelpers;
-    // clang-format on
-
-    // ResourceLocation inner types define
-    struct TextureSetHelpers {
-    public:
-        // TextureSetHelpers inner types declare
-        // clang-format off
-        class ResourceHelper;
-        // clang-format on
-
-        // TextureSetHelpers inner types define
-        enum class ColorPipeline : uint {};
-
-        enum class LoadMode : uint {};
-
-        class ResourceHelper {};
-    };
-
-public:
     // member variables
     // NOLINTBEGIN
-    ::ll::TypedStorage<4, 4, ::ResourceFileSystem>               mFileSystem;
-    ::ll::TypedStorage<8, 32, ::Core::PathBuffer<::std::string>> mPath;
-    ::ll::TypedStorage<8, 8, uint64>                             mPathHash;
-    ::ll::TypedStorage<8, 8, uint64>                             mFullHash;
+    ::ResourceFileSystem              mFileSystem;
+    ::Core::PathBuffer<::std::string> mPath;
+    uint64                            mPathHash;
+    uint64                            mFullHash;
     // NOLINTEND
 
-#ifdef LL_PLAT_S
-public:
-    // prevent constructor by default
-    ResourceLocation();
-
-#else // LL_PLAT_C
-public:
-    // prevent constructor by default
-    ResourceLocation& operator=(ResourceLocation const&);
-    ResourceLocation();
-
-#endif
 public:
     // member functions
     // NOLINTBEGIN
-    MCAPI explicit ResourceLocation(::Core::PathView path);
-
-#ifdef LL_PLAT_C
-    MCAPI ResourceLocation(::ResourceLocation const& rhs);
+#if defined(LL_PLAT_A)
+    MCNAPI ResourceLocation();
 #endif
 
-    MCAPI ResourceLocation(::Core::PathView path, ::ResourceFileSystem fileSystem);
+    LL_PLATVAL_CA(MCAPI, MCNAPI) explicit ResourceLocation(::Core::PathView path);
 
-    MCAPI ::Core::PathBuffer<::std::string> getFullPath() const;
+    LL_PLATVAL_CA(MCAPI, MCNAPI) ResourceLocation(::Core::PathView path, ::ResourceFileSystem fileSystem);
 
-#ifdef LL_PLAT_C
+#if !defined(LL_PLAT_S)
+    LL_PLATVAL_CA(MCAPI, MCNAPI) ResourceLocation(::ResourceLocation const& rhs);
+#endif
+
+    LL_PLATVAL_CA(MCAPI, MCNAPI) ~ResourceLocation();
+
+#if defined(LL_PLAT_A)
+    MCNAPI ::std::string getFileSystemName() const;
+#endif
+
+    LL_PLATVAL_CA(MCAPI, MCNAPI)::Core::PathBuffer<::std::string> getFullPath() const;
+
+#if !defined(LL_PLAT_S)
     MCNAPI ::HashedString getHashedPath() const;
+#endif
 
+#if defined(LL_PLAT_A)
+    MCAPI ::Core::PathBuffer<::std::string> const& getRelativePath() const;
+#endif
+
+#if !defined(LL_PLAT_S)
     MCNAPI bool operator==(::ResourceLocation const& rhs) const;
 #endif
 
     MCNAPI void setRelativePath(::Core::PathBuffer<::std::string> const& path);
+    // NOLINTEND
 
-    MCAPI ~ResourceLocation();
+public:
+    // special member functions without symbols
+    // NOLINTBEGIN
+#if !defined(LL_PLAT_A)
+    ResourceLocation() = default;
+#endif
+
+#if defined(LL_PLAT_S)
+    ResourceLocation(::ResourceLocation const& rhs) = default;
+#endif
+
+    ::ResourceLocation& operator=(::ResourceLocation const&) = default;
+    // NOLINTEND
+
+public:
+    // static functions
+    // NOLINTBEGIN
+#if defined(LL_PLAT_A)
+    MCNAPI static ::ResourceLocation const& getEmptyLocation();
+#endif
     // NOLINTEND
 
 public:
     // constructor thunks
     // NOLINTBEGIN
-    MCAPI void* $ctor(::Core::PathView path);
-
-#ifdef LL_PLAT_C
-    MCAPI void* $ctor(::ResourceLocation const& rhs);
+#if defined(LL_PLAT_A)
+    MCNAPI void* $constructor();
 #endif
 
-    MCAPI void* $ctor(::Core::PathView path, ::ResourceFileSystem fileSystem);
+    LL_PLATVAL_CA(MCAPI, MCNAPI) void* $constructor(::Core::PathView path);
+
+    LL_PLATVAL_CA(MCAPI, MCNAPI) void* $constructor(::Core::PathView path, ::ResourceFileSystem fileSystem);
+
+#if !defined(LL_PLAT_S)
+    LL_PLATVAL_CA(MCAPI, MCNAPI) void* $constructor(::ResourceLocation const& rhs);
+#endif
     // NOLINTEND
 
 public:
     // destructor thunk
     // NOLINTBEGIN
-    MCFOLD void $dtor();
+    LL_PLATVAL_CA(MCFOLD, MCNAPI) void $destructor();
     // NOLINTEND
 };

@@ -18,8 +18,29 @@ public:
 public:
     // member variables
     // NOLINTBEGIN
-    ::ll::TypedStorage<1, 1, ::PositionTrackingDBServerBroadcastPacketPayload::Action> mAction;
-    ::ll::TypedStorage<4, 4, ::PositionTrackingId>                                     mId;
-    ::ll::TypedStorage<8, 24, ::CompoundTag>                                           mData;
+    ::PositionTrackingDBServerBroadcastPacketPayload::Action mAction;
+    ::PositionTrackingId                                     mId;
+    ::CompoundTag                                            mData;
+    // NOLINTEND
+
+public:
+    // special member functions without symbols
+    // NOLINTBEGIN
+    PositionTrackingDBServerBroadcastPacketPayload() = default;
+
+    PositionTrackingDBServerBroadcastPacketPayload(
+        ::PositionTrackingDBServerBroadcastPacketPayload::Action,
+        ::PositionTrackingId const&
+    );
+
+    PositionTrackingDBServerBroadcastPacketPayload(::PositionTrackingDBServerBroadcastPacketPayload const&) = default;
+
+    PositionTrackingDBServerBroadcastPacketPayload(::PositionTrackingDBServerBroadcastPacketPayload&&) = default;
+
+    ::PositionTrackingDBServerBroadcastPacketPayload&
+    operator=(::PositionTrackingDBServerBroadcastPacketPayload const&) = default;
+
+    ::PositionTrackingDBServerBroadcastPacketPayload&
+    operator=(::PositionTrackingDBServerBroadcastPacketPayload&&) = default;
     // NOLINTEND
 };

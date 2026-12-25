@@ -18,12 +18,13 @@ class Experiments;
 class IContentManager;
 class LevelDataWrapper;
 class LevelSeed64;
+class MainMenuScreenModel;
+namespace Json { class Value; }
+namespace Realms { struct World; }
 struct LevelSummary;
 struct LocalWorldInfo;
 struct PackManagerContentSource;
 struct SpawnSettings;
-namespace Json { class Value; }
-namespace Realms { struct World; }
 // clang-format on
 
 class SettingsScreenControllerBase : public ::MainMenuScreenController {
@@ -33,15 +34,15 @@ public:
 
     using BooleanOptionSetter = ::std::function<void(bool)>;
 
-    using StringOptionSetter = ::std::function<void(::std::string const&)>;
-
-    using StringValidator = ::std::function<bool(::std::string const&)>;
-
-    using StringFinished = ::std::function<void()>;
-
     using IntegerOptionGetter = ::std::function<int()>;
 
     using IntegerOptionSetter = ::std::function<void(int)>;
+
+    using StringFinished = ::std::function<void()>;
+
+    using StringOptionSetter = ::std::function<void(::std::string const&)>;
+
+    using StringValidator = ::std::function<bool(::std::string const&)>;
 
 public:
     // virtual functions
@@ -56,6 +57,10 @@ public:
 public:
     // member functions
     // NOLINTBEGIN
+#if defined(LL_PLAT_A)
+    MCNAPI explicit SettingsScreenControllerBase(::std::shared_ptr<::MainMenuScreenModel> model);
+#endif
+
     MCNAPI void _addResourcePacks(::LocalWorldInfo const& worldInfo);
 
     MCNAPI bool _copyResourcePacks(
@@ -81,6 +86,10 @@ public:
         ::std::function<void(::std::function<void()>)> postUploadWorldToRealm
     );
 
+#if defined(LL_PLAT_A)
+    MCNAPI void _initLevelData(::LevelDataWrapper& levelData, bool platformMultiplayerRestrictions);
+#endif
+
     MCNAPI void _initNewWorldLevelData(::LevelDataWrapper& levelData);
 
     MCNAPI ::ui::ViewRequest _playWorld(
@@ -94,9 +103,11 @@ public:
 
     MCNAPI void _removeResourcePacks();
 
-    MCNAPI void confirmationNoAchievementsDialog(::std::function<void(::ModalScreenButtonId)> callback);
+#if defined(LL_PLAT_A)
+    MCNAPI ::ui::ViewRequest _showLowDiskSpaceWarning();
+#endif
 
-    MCNAPI void setUpCallbacksForBooleanOption(::OptionID optionID, ::std::string const& toggleName);
+    MCNAPI void confirmationNoAchievementsDialog(::std::function<void(::ModalScreenButtonId)> callback);
 
     MCNAPI void setUpCallbacksForBooleanOption(
         ::std::string const&        toggleName,
@@ -107,12 +118,16 @@ public:
         ::std::function<void(bool)> setValue
     );
 
-    MCNAPI void setupCallbacksForStringOption(
-        ::OptionID                                  optionID,
-        ::std::string const&                        textboxName,
-        ::std::function<bool(::std::string const&)> changedValidator,
-        ::std::function<bool(::std::string const&)> finishedValidator
+    MCNAPI void setUpCallbacksForBooleanOption(::OptionID optionID, ::std::string const& toggleName);
+
+#if defined(LL_PLAT_A)
+    MCNAPI void setUpCallbacksForBooleanOption(
+        ::OptionID           optionID,
+        ::std::string const& toggleName,
+        ::std::string const& valueBindingName,
+        ::std::string const& enabledBindingName
     );
+#endif
 
     MCNAPI void setupCallbacksForStringOption(
         ::std::string const&                        textboxName,
@@ -125,12 +140,41 @@ public:
         ::std::function<bool(::std::string const&)> finishedValidator,
         ::std::function<void()>                     onFinished
     );
+
+    MCNAPI void setupCallbacksForStringOption(
+        ::OptionID                                  optionID,
+        ::std::string const&                        textboxName,
+        ::std::function<bool(::std::string const&)> changedValidator,
+        ::std::function<bool(::std::string const&)> finishedValidator
+    );
+    // NOLINTEND
+
+public:
+    // special member functions without symbols
+    // NOLINTBEGIN
+#if defined(LL_PLAT_C)
+    explicit SettingsScreenControllerBase(::std::shared_ptr<::MainMenuScreenModel> model);
+#endif
+    // NOLINTEND
+
+public:
+    // prevent constructor by default
+    // NOLINTBEGIN
+    SettingsScreenControllerBase();
+    // NOLINTEND
+
+public:
+    // constructor thunks
+    // NOLINTBEGIN
+#if defined(LL_PLAT_A)
+    MCNAPI void* $constructor(::std::shared_ptr<::MainMenuScreenModel> model);
+#endif
     // NOLINTEND
 
 public:
     // destructor thunk
     // NOLINTBEGIN
-    MCNAPI void $dtor();
+    MCNAPI void $destructor();
     // NOLINTEND
 
 public:
@@ -146,6 +190,12 @@ public:
     // NOLINTBEGIN
     MCNAPI static void** $vftableForEnableNonOwnerReferences();
 
+#if defined(LL_PLAT_C)
     MCNAPI static void** $vftableForScreenController();
+#endif
+
+#if defined(LL_PLAT_A)
+    MCNAPI static void** $vftable();
+#endif
     // NOLINTEND
 };

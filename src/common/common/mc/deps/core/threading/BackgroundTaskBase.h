@@ -6,6 +6,9 @@
 
 // auto generated inclusion list
 #include "mc/deps/core/memory/MemoryCategory.h"
+#if defined(LL_PLAT_A)
+#include "mc/deps/core/threading/TaskGroupState.h"
+#endif
 #include "mc/deps/core/threading/TaskRunResult.h"
 
 // auto generated forward declare list
@@ -26,11 +29,61 @@ public:
     // clang-format on
 
     // BackgroundTaskBase inner types define
-    class CurrentTaskAutoScope {
+    class CurrentTaskAutoScope : public ::ll::IndirectReturn<CurrentTaskAutoScope> {
     public:
         // member variables
         // NOLINTBEGIN
-        ::ll::TypedStorage<8, 8, ::BackgroundTaskBase*> mPrev;
+        ::BackgroundTaskBase* mPrev;
+        // NOLINTEND
+
+    public:
+        // member functions
+        // NOLINTBEGIN
+#if defined(LL_PLAT_A)
+        MCNAPI explicit CurrentTaskAutoScope(::BackgroundTaskBase* curr);
+
+        MCNAPI ~CurrentTaskAutoScope();
+#endif
+        // NOLINTEND
+
+    public:
+        // special member functions without symbols
+        // NOLINTBEGIN
+        CurrentTaskAutoScope() = default;
+
+#if !defined(LL_PLAT_A)
+        explicit CurrentTaskAutoScope(::BackgroundTaskBase* curr);
+#endif
+
+        CurrentTaskAutoScope(::BackgroundTaskBase::CurrentTaskAutoScope const&) = default;
+
+        CurrentTaskAutoScope(::BackgroundTaskBase::CurrentTaskAutoScope&&) = default;
+
+#if !defined(LL_PLAT_A)
+        ~CurrentTaskAutoScope() = default;
+#endif
+        // NOLINTEND
+
+    public:
+        // prevent constructor by default
+        // NOLINTBEGIN
+        CurrentTaskAutoScope& operator=(CurrentTaskAutoScope const&);
+        // NOLINTEND
+
+    public:
+        // constructor thunks
+        // NOLINTBEGIN
+#if defined(LL_PLAT_A)
+        MCNAPI void* $constructor(::BackgroundTaskBase* curr);
+#endif
+        // NOLINTEND
+
+    public:
+        // destructor thunk
+        // NOLINTBEGIN
+#if defined(LL_PLAT_A)
+        MCNAPI void $destructor();
+#endif
         // NOLINTEND
     };
 
@@ -38,62 +91,73 @@ public:
     public:
         // member variables
         // NOLINTBEGIN
-        ::ll::TypedStorage<8, 8, uint64>              mTaskId;
-        ::ll::TypedStorage<8, 8, void const*>         mAsync;
-        ::ll::TypedStorage<8, 8, void const*>         mPredecessor;
-        ::ll::TypedStorage<8, 32, ::std::string>      mName;
-        ::ll::TypedStorage<8, 16, ::std::string_view> mSourceFile;
-        ::ll::TypedStorage<4, 4, uint>                mSourceLine;
-        ::ll::TypedStorage<8, 8, uint64>              mPredecessorPendingCount;
-        ::ll::TypedStorage<8, 8, uint64>              mPredecessorTotalCount;
-        ::ll::TypedStorage<1, 1, bool>                mPredecessorHasPendingCount;
-        ::ll::TypedStorage<1, 1, bool>                mPredecessorCancellationLinked;
-        ::ll::TypedStorage<8, 8, uint64>              mSuccessorCount;
-        ::ll::TypedStorage<1, 1, bool>                mWaitingForPredecessor;
-        ::ll::TypedStorage<4, 4, float>               mWaitDurationSeconds;
+        uint64             mTaskId;
+        void const*        mAsync;
+        void const*        mPredecessor;
+        ::std::string      mName;
+        ::std::string_view mSourceFile;
+        uint               mSourceLine;
+        uint64             mPredecessorPendingCount;
+        uint64             mPredecessorTotalCount;
+        bool               mPredecessorHasPendingCount;
+        bool               mPredecessorCancellationLinked;
+        uint64             mSuccessorCount;
+        bool               mWaitingForPredecessor;
+        float              mWaitDurationSeconds;
         // NOLINTEND
 
     public:
         // member functions
         // NOLINTBEGIN
+#if !defined(LL_PLAT_A)
         MCNAPI ~DiagnosticInfo();
+#endif
         // NOLINTEND
 
     public:
         // destructor thunk
         // NOLINTBEGIN
-        MCNAPI void $dtor();
+#if !defined(LL_PLAT_A)
+        MCNAPI void $destructor();
+#endif
         // NOLINTEND
     };
 
-    class PendingComparer {};
+    class PendingComparer {
+    public:
+        // member functions
+        // NOLINTBEGIN
+#if defined(LL_PLAT_A)
+        MCNAPI bool operator()(
+            ::std::shared_ptr<::BackgroundTaskBase> const& lhs,
+            ::std::shared_ptr<::BackgroundTaskBase> const& rhs
+        ) const;
+#endif
+        // NOLINTEND
+    };
 
     class PriorityComparer {};
 
 public:
     // member variables
     // NOLINTBEGIN
-    ::ll::TypedStorage<1, 1, bool const>                               mIsAsync;
-    ::ll::TypedStorage<8, 8, ::IBackgroundTaskOwner*>                  mGroup;
-    ::ll::TypedStorage<8, 8, ::BackgroundTaskBase*>                    mPrevTask;
-    ::ll::TypedStorage<8, 16, ::std::shared_ptr<::BackgroundTaskBase>> mNextTask;
-    ::ll::TypedStorage<4, 4, int>                                      mPriority;
-    ::ll::TypedStorage<4, 4, ::std::thread::id>                        mAffinity;
-    ::ll::TypedStorage<4, 4, int const>                                mBackDownPriorityAmount;
-    ::ll::TypedStorage<8, 32, ::std::string>                           mTaskName;
-    ::ll::TypedStorage<8, 8, ::std::chrono::steady_clock::time_point>  mStartAfterTime;
-    ::ll::TypedStorage<8, 16, ::std::string_view>                      mSourceFile;
-    ::ll::TypedStorage<4, 4, uint>                                     mSourceLine;
-    ::ll::TypedStorage<8, 8, uint64>                                   mDiagnosticId;
-    ::ll::TypedStorage<1, 1, ::Memory::MemoryCategory>                 mMemoryCategory;
+    bool const                              mIsAsync;
+    ::IBackgroundTaskOwner*                 mGroup;
+    ::BackgroundTaskBase*                   mPrevTask;
+    ::std::shared_ptr<::BackgroundTaskBase> mNextTask;
+    int                                     mPriority;
+    LL_PLATVAL_CA(::std::thread::id, ::std::__thread_id) mAffinity;
+    int const                               mBackDownPriorityAmount;
+    ::std::string                           mTaskName;
+    ::std::chrono::steady_clock::time_point mStartAfterTime;
+    ::std::string_view                      mSourceFile;
+    uint                                    mSourceLine;
+    uint64                                  mDiagnosticId;
+    ::Memory::MemoryCategory                mMemoryCategory;
     // NOLINTEND
 
 public:
     [[nodiscard]] bool isOrphaned() const { return mGroup == &gInternalTaskGroup(); }
-
-public:
-    // prevent constructor by default
-    BackgroundTaskBase();
 
 public:
     // virtual functions
@@ -114,24 +178,89 @@ public:
     // NOLINTBEGIN
     MCNAPI
     BackgroundTaskBase(::gsl::not_null<::IBackgroundTaskOwner*> group, ::TaskStartInfo const& startInfo, bool isAsync);
+
+#if defined(LL_PLAT_A)
+    MCNAPI void _makeOrphan();
+
+    MCNAPI void backDownPriority();
+
+    MCNAPI ::std::chrono::steady_clock::time_point getDiagnosticTime();
+
+    MCNAPI ::IBackgroundTaskOwner* getGroup();
+
+    MCNAPI ::TaskGroupState getGroupState() const;
+
+    MCNAPI ::std::shared_ptr<::BackgroundTaskBase> getNext();
+
+    MCNAPI ::BackgroundTaskBase* getPrev();
+
+    MCNAPI ::std::chrono::steady_clock::time_point getStartAfterTime() const;
+
+    MCNAPI bool hasAffinity() const;
+
+    MCNAPI bool isAsync() const;
+
+    MCNAPI bool isReadyToStart(::std::chrono::steady_clock::time_point t) const;
+
+    MCNAPI void setNext(::std::shared_ptr<::BackgroundTaskBase> next);
+
+    MCNAPI void setPrev(::BackgroundTaskBase* prev);
+
+    MCNAPI void setStartAfterTime(::std::chrono::steady_clock::time_point t);
+
+    MCNAPI void setSyncPriority();
+
+    MCNAPI void taskComplete();
+
+    MCNAPI bool canBeRunBy(::std::__thread_id workerId) const;
+#endif
+    // NOLINTEND
+
+public:
+    // special member functions without symbols
+    // NOLINTBEGIN
+    BackgroundTaskBase(::BackgroundTaskBase const&) = default;
+
+    BackgroundTaskBase(::BackgroundTaskBase&&) = default;
+
+    ::BackgroundTaskBase& operator=(::BackgroundTaskBase const&) = default;
+
+    ::BackgroundTaskBase& operator=(::BackgroundTaskBase&&) = default;
+    // NOLINTEND
+
+public:
+    // prevent constructor by default
+    // NOLINTBEGIN
+    BackgroundTaskBase();
+    // NOLINTEND
+
+public:
+    // static functions
+    // NOLINTBEGIN
+#if defined(LL_PLAT_A)
+    MCNAPI static ::BackgroundTaskBase* getCurrent();
+#endif
     // NOLINTEND
 
 public:
     // static variables
     // NOLINTBEGIN
+#if !defined(LL_PLAT_A)
     MCAPI static ::BackgroundTaskBase*& gCurrentTask();
+#endif
     // NOLINTEND
 
 public:
     // constructor thunks
     // NOLINTBEGIN
-    MCNAPI void* $ctor(::gsl::not_null<::IBackgroundTaskOwner*> group, ::TaskStartInfo const& startInfo, bool isAsync);
+    MCNAPI void*
+    $constructor(::gsl::not_null<::IBackgroundTaskOwner*> group, ::TaskStartInfo const& startInfo, bool isAsync);
     // NOLINTEND
 
 public:
     // destructor thunk
     // NOLINTBEGIN
-    MCNAPI void $dtor();
+    MCNAPI void $destructor();
     // NOLINTEND
 
 public:

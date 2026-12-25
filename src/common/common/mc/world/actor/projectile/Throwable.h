@@ -4,6 +4,9 @@
 
 // auto generated inclusion list
 #include "mc/legacy/ActorUniqueID.h"
+#if defined(LL_PLAT_A)
+#include "mc/world/actor/Actor.h"
+#endif
 #include "mc/world/actor/ActorInitializationMethod.h"
 #include "mc/world/actor/projectile/PredictableProjectile.h"
 
@@ -14,6 +17,9 @@ class CompoundTag;
 class DataLoadHelper;
 class EntityContext;
 class Mob;
+#if defined(LL_PLAT_A)
+class Player;
+#endif
 class Vec3;
 struct ActorDefinitionIdentifier;
 struct VariantParameterList;
@@ -23,15 +29,11 @@ class Throwable : public ::PredictableProjectile {
 public:
     // member variables
     // NOLINTBEGIN
-    ::ll::TypedStorage<1, 1, bool>            mInGround;
-    ::ll::TypedStorage<8, 8, ::ActorUniqueID> mOwnerId;
-    ::ll::TypedStorage<4, 4, int>             mShakeTime;
-    ::ll::TypedStorage<4, 4, int>             mLife;
+    bool            mInGround;
+    ::ActorUniqueID mOwnerId;
+    int             mShakeTime;
+    int             mLife;
     // NOLINTEND
-
-public:
-    // prevent constructor by default
-    Throwable();
 
 public:
     // virtual functions
@@ -52,6 +54,8 @@ public:
     virtual float getThrowUpAngleOffset();
 
     virtual float getGravity();
+
+    virtual ~Throwable() /*override*/ = default;
     // NOLINTEND
 
 public:
@@ -67,9 +71,23 @@ public:
     // NOLINTEND
 
 public:
+    // prevent constructor by default
+    // NOLINTBEGIN
+    Throwable();
+    // NOLINTEND
+
+public:
+    // static functions
+    // NOLINTBEGIN
+#if defined(LL_PLAT_A)
+    MCNAPI static ::Actor* spawnPlayerProjectile(::ActorDefinitionIdentifier const& id, ::Player& player);
+#endif
+    // NOLINTEND
+
+public:
     // constructor thunks
     // NOLINTBEGIN
-    MCNAPI void* $ctor(
+    MCNAPI void* $constructor(
         ::ActorDefinitionGroup*            definitions,
         ::ActorDefinitionIdentifier const& definitionName,
         ::EntityContext&                   entityContext
@@ -94,7 +112,13 @@ public:
     MCNAPI float $getThrowUpAngleOffset();
 
     MCNAPI float $getGravity();
+    // NOLINTEND
 
-
+public:
+    // vftables
+    // NOLINTBEGIN
+#if defined(LL_PLAT_A)
+    MCNAPI static void** $vftable();
+#endif
     // NOLINTEND
 };

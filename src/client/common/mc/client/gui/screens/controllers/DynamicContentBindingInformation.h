@@ -9,17 +9,35 @@ class DynamicContentBindingInformation : public ::std::enable_shared_from_this<:
 public:
     // member variables
     // NOLINTBEGIN
-    ::ll::TypedStorage<8, 16, ::Json::Value>                                        mData;
-    ::ll::TypedStorage<8, 64, ::std::function<void(::Json::Value&)>>                mOnContentItemChangedCallback;
-    ::ll::TypedStorage<8, 64, ::std::function<::std::string(::std::string const&)>> mEmoticonifyTextCallback;
+    ::Json::Value                                        mData;
+    ::std::function<void(::Json::Value&)>                mOnContentItemChangedCallback;
+    ::std::function<::std::string(::std::string const&)> mEmoticonifyTextCallback;
     // NOLINTEND
 
 public:
     // virtual functions
     // NOLINTBEGIN
-    virtual ~DynamicContentBindingInformation() = default;
+    virtual ~DynamicContentBindingInformation();
 
     virtual void createBindingData(::Json::Value const& contentData);
+    // NOLINTEND
+
+public:
+    // member functions
+    // NOLINTBEGIN
+#if defined(LL_PLAT_A)
+    MCNAPI void setEmoticonifyTextCallback(::std::function<::std::string(::std::string const&)> callback);
+
+    MCNAPI void setOnContentItemChangedCallback(::std::function<void(::Json::Value&)> const& callback);
+#endif
+    // NOLINTEND
+
+public:
+    // destructor thunk
+    // NOLINTBEGIN
+#if defined(LL_PLAT_A)
+    MCNAPI void $destructor();
+#endif
     // NOLINTEND
 
 public:

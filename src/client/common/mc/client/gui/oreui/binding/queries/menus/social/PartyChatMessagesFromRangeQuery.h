@@ -5,10 +5,10 @@
 // auto generated inclusion list
 #include "mc/client/gui/oreui/binding/QueryBase.h"
 #include "mc/client/gui/oreui/binding/properties/PropertyVector.h"
+#include "mc/client/gui/oreui/binding/properties/menus/ChatMessageObject.h"
 
 // auto generated forward declare list
 // clang-format off
-namespace OreUI { class ChatMessageObject; }
 namespace OreUI { class GameDependencies; }
 // clang-format on
 
@@ -18,13 +18,14 @@ class PartyChatMessagesFromRangeQuery : public ::OreUI::QueryBase<::OreUI::Party
 public:
     // member variables
     // NOLINTBEGIN
-    ::ll::TypedStorage<8, 120, ::OreUI::PropertyVector<::OreUI::ChatMessageObject, ::OreUI::ChatMessageObject>>
-        mMessages;
+    ::OreUI::PropertyVector<::OreUI::ChatMessageObject, ::OreUI::ChatMessageObject> mMessages;
     // NOLINTEND
 
 public:
-    // prevent constructor by default
-    PartyChatMessagesFromRangeQuery();
+    // virtual functions
+    // NOLINTBEGIN
+    virtual ~PartyChatMessagesFromRangeQuery() /*override*/ = default;
+    // NOLINTEND
 
 public:
     // member functions
@@ -33,9 +34,33 @@ public:
     // NOLINTEND
 
 public:
+    // prevent constructor by default
+    // NOLINTBEGIN
+    PartyChatMessagesFromRangeQuery();
+    // NOLINTEND
+
+public:
     // constructor thunks
     // NOLINTBEGIN
-    MCNAPI void* $ctor(::OreUI::GameDependencies const& game, uint start, uint end);
+    MCNAPI void* $constructor(::OreUI::GameDependencies const& game, uint start, uint end);
+    // NOLINTEND
+
+public:
+    // destructor thunk
+    // NOLINTBEGIN
+#if defined(LL_PLAT_A)
+    MCNAPI void $destructor();
+#endif
+    // NOLINTEND
+
+public:
+    // vftables
+    // NOLINTBEGIN
+#if defined(LL_PLAT_A)
+    MCNAPI static void** $vftable();
+
+    MCNAPI static void** $vftableForPropertyObject();
+#endif
     // NOLINTEND
 };
 

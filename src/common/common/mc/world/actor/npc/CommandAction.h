@@ -18,24 +18,28 @@ struct CommandAction {
 public:
     // member variables
     // NOLINTBEGIN
-    ::ll::TypedStorage<8, 64, ::npc::ActionValue>                  action;
-    ::ll::TypedStorage<8, 64, ::npc::Button>                       button;
-    ::ll::TypedStorage<1, 1, ::npc::_ActionMode::Enum>             mode;
-    ::ll::TypedStorage<8, 24, ::std::vector<::npc::StoredCommand>> commands;
+    ::npc::ActionValue                  action;
+    ::npc::Button                       button;
+    ::npc::_ActionMode::Enum            mode;
+    ::std::vector<::npc::StoredCommand> commands;
     // NOLINTEND
 
 public:
     // member functions
     // NOLINTBEGIN
+    MCNAPI ~CommandAction();
+
     MCNAPI bool operator!=(::npc::CommandAction const& rhs) const;
 
-    MCNAPI ~CommandAction();
+#if defined(LL_PLAT_A)
+    MCNAPI bool operator==(::npc::CommandAction const& rhs) const;
+#endif
     // NOLINTEND
 
 public:
     // destructor thunk
     // NOLINTBEGIN
-    MCNAPI void $dtor();
+    MCNAPI void $destructor();
     // NOLINTEND
 };
 

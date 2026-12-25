@@ -17,38 +17,36 @@
 class JsonValueHierarchy;
 class ModelPartLocator;
 class SemVersionConstant;
-struct TextureUVCoordinateSet;
 namespace Json { class Value; }
+struct TextureUVCoordinateSet;
 // clang-format on
 
 class Geometry {
 public:
     // Geometry inner types declare
     // clang-format off
-    struct ItemDisplayTransform;
     struct Box;
+    struct ItemDisplayTransform;
+    struct NodeTextureMesh;
     struct NodeVertex;
     struct NodePolyMesh;
-    struct NodeTextureMesh;
     struct Node;
     // clang-format on
 
     // Geometry inner types define
-    struct ItemDisplayTransform {};
-
     struct Box {
     public:
         // member variables
         // NOLINTBEGIN
-        ::ll::TypedStorage<1, 1, bool>                                  mMirror;
-        ::ll::TypedStorage<4, 12, ::Vec3>                               mFrom;
-        ::ll::TypedStorage<4, 12, ::Vec3>                               mSize;
-        ::ll::TypedStorage<4, 12, ::Vec3>                               mRotation;
-        ::ll::TypedStorage<4, 12, ::Vec3>                               mPivot;
-        ::ll::TypedStorage<8, 16, ::TextureOffset>                      mTex;
-        ::ll::TypedStorage<4, 144, ::std::array<::Cube::FaceUVData, 6>> mFaceUVs;
-        ::ll::TypedStorage<4, 4, float>                                 mInflate;
-        ::ll::TypedStorage<1, 1, bool>                                  mUsesFaceUVs;
+        bool                                mMirror;
+        ::Vec3                              mFrom;
+        ::Vec3                              mSize;
+        ::Vec3                              mRotation;
+        ::Vec3                              mPivot;
+        ::TextureOffset                     mTex;
+        ::std::array<::Cube::FaceUVData, 6> mFaceUVs;
+        float                               mInflate;
+        bool                                mUsesFaceUVs;
         // NOLINTEND
 
     public:
@@ -63,13 +61,40 @@ public:
         // NOLINTEND
     };
 
+    struct ItemDisplayTransform {};
+
+    struct NodeTextureMesh {
+    public:
+        // member variables
+        // NOLINTBEGIN
+        ::std::string mTextureName;
+        ::Vec3        mPosition;
+        ::Vec3        mLocalPivot;
+        ::Vec3        mRotation;
+        ::Vec3        mScale;
+        bool          mUsePixelDepth;
+        // NOLINTEND
+
+    public:
+        // special member functions without symbols
+        // NOLINTBEGIN
+        explicit NodeTextureMesh(::std::string const&);
+        // NOLINTEND
+
+    public:
+        // prevent constructor by default
+        // NOLINTBEGIN
+        NodeTextureMesh();
+        // NOLINTEND
+    };
+
     struct NodeVertex {
     public:
         // member variables
         // NOLINTBEGIN
-        ::ll::TypedStorage<4, 4, uint> mPositionIndex;
-        ::ll::TypedStorage<4, 4, uint> mNormalIndex;
-        ::ll::TypedStorage<4, 4, uint> mUVIndex;
+        uint mPositionIndex;
+        uint mNormalIndex;
+        uint mUVIndex;
         // NOLINTEND
 
     public:
@@ -83,18 +108,13 @@ public:
     public:
         // member variables
         // NOLINTBEGIN
-        ::ll::TypedStorage<8, 24, ::std::vector<::Vec3>>                                  mPositions;
-        ::ll::TypedStorage<8, 24, ::std::vector<::Vec3>>                                  mNormals;
-        ::ll::TypedStorage<8, 24, ::std::vector<::Vec2>>                                  mUVs;
-        ::ll::TypedStorage<8, 24, ::std::vector<::std::array<::Geometry::NodeVertex, 3>>> mTris;
-        ::ll::TypedStorage<8, 24, ::std::vector<::std::array<::Geometry::NodeVertex, 4>>> mQuads;
-        ::ll::TypedStorage<1, 1, bool>                                                    mAreUVsNormalized;
+        ::std::vector<::Vec3>                                  mPositions;
+        ::std::vector<::Vec3>                                  mNormals;
+        ::std::vector<::Vec2>                                  mUVs;
+        ::std::vector<::std::array<::Geometry::NodeVertex, 3>> mTris;
+        ::std::vector<::std::array<::Geometry::NodeVertex, 4>> mQuads;
+        bool                                                   mAreUVsNormalized;
         // NOLINTEND
-
-    public:
-        // prevent constructor by default
-        NodePolyMesh& operator=(NodePolyMesh const&);
-        NodePolyMesh();
 
     public:
         // member functions
@@ -102,31 +122,20 @@ public:
         MCNAPI NodePolyMesh(::Geometry::NodePolyMesh const&);
 
         MCNAPI ~NodePolyMesh();
+
+        MCNAPI ::Geometry::NodePolyMesh& operator=(::Geometry::NodePolyMesh const&);
         // NOLINTEND
 
     public:
         // constructor thunks
         // NOLINTBEGIN
-        MCNAPI void* $ctor(::Geometry::NodePolyMesh const&);
+        MCNAPI void* $constructor(::Geometry::NodePolyMesh const&);
         // NOLINTEND
 
     public:
         // destructor thunk
         // NOLINTBEGIN
-        MCNAPI void $dtor();
-        // NOLINTEND
-    };
-
-    struct NodeTextureMesh {
-    public:
-        // member variables
-        // NOLINTBEGIN
-        ::ll::TypedStorage<8, 32, ::std::string> mTextureName;
-        ::ll::TypedStorage<4, 12, ::Vec3>        mPosition;
-        ::ll::TypedStorage<4, 12, ::Vec3>        mLocalPivot;
-        ::ll::TypedStorage<4, 12, ::Vec3>        mRotation;
-        ::ll::TypedStorage<4, 12, ::Vec3>        mScale;
-        ::ll::TypedStorage<1, 1, bool>           mUsePixelDepth;
+        MCNAPI void $destructor();
         // NOLINTEND
     };
 
@@ -134,36 +143,33 @@ public:
     public:
         // member variables
         // NOLINTBEGIN
-        ::ll::TypedStorage<8, 16, ::std::set<::std::string>>                  mMixedCaseNames;
-        ::ll::TypedStorage<1, 1, bool>                                        mMirror;
-        ::ll::TypedStorage<1, 1, bool>                                        mNeverRender;
-        ::ll::TypedStorage<4, 12, ::Vec3>                                     mPivot;
-        ::ll::TypedStorage<4, 12, ::Vec3>                                     mRot;
-        ::ll::TypedStorage<4, 12, ::Vec3>                                     mScale;
-        ::ll::TypedStorage<4, 12, ::Vec3>                                     mBindPoseRotation;
-        ::ll::TypedStorage<4, 4, float>                                       mInflate;
-        ::ll::TypedStorage<1, 1, bool>                                        mPivotSubtractsParentPivot;
-        ::ll::TypedStorage<8, 24, ::std::vector<::Geometry::Box>>             mBoxes;
-        ::ll::TypedStorage<8, 32, ::std::string>                              mParentName;
-        ::ll::TypedStorage<8, 32, ::std::string>                              mBoneBindingExpression;
-        ::ll::TypedStorage<8, 24, ::std::vector<::ModelPartLocator>>          mLocators;
-        ::ll::TypedStorage<8, 128, ::Geometry::NodePolyMesh>                  mMesh;
-        ::ll::TypedStorage<8, 24, ::std::vector<::Geometry::NodeTextureMesh>> mTextureMeshes;
-        ::ll::TypedStorage<1, 1, bool>                                        mDebug;
-        ::ll::TypedStorage<4, 4, uint>                                        mSkinnedMeshGroupIdentifier;
-        ::ll::TypedStorage<8, 24, ::SemVersion>                               mSourceFileVersion;
-        ::ll::TypedStorage<8, 32, ::MinEngineVersion>                         mSourceMinEngineVersion;
+        ::std::set<::std::string>                  mMixedCaseNames;
+        bool                                       mMirror;
+        bool                                       mNeverRender;
+        ::Vec3                                     mPivot;
+        ::Vec3                                     mRot;
+        ::Vec3                                     mScale;
+        ::Vec3                                     mBindPoseRotation;
+        float                                      mInflate;
+        bool                                       mPivotSubtractsParentPivot;
+        ::std::vector<::Geometry::Box>             mBoxes;
+        ::std::string                              mParentName;
+        ::std::string                              mBoneBindingExpression;
+        ::std::vector<::ModelPartLocator>          mLocators;
+        ::Geometry::NodePolyMesh                   mMesh;
+        ::std::vector<::Geometry::NodeTextureMesh> mTextureMeshes;
+        bool                                       mDebug;
+        uint                                       mSkinnedMeshGroupIdentifier;
+        ::SemVersion                               mSourceFileVersion;
+        ::MinEngineVersion                         mSourceMinEngineVersion;
         // NOLINTEND
-
-    public:
-        // prevent constructor by default
-        Node& operator=(Node const&);
-        Node();
 
     public:
         // member functions
         // NOLINTBEGIN
         MCNAPI Node(::Geometry::Node const&);
+
+        MCNAPI ~Node();
 
         MCNAPI void addLocator(
             ::std::string const& name,
@@ -173,46 +179,54 @@ public:
             bool                 errorIfIdenticalLocatorAlreadyExists
         );
 
-        MCNAPI ~Node();
+        MCNAPI ::Geometry::Node& operator=(::Geometry::Node const&);
+        // NOLINTEND
+
+    public:
+        // special member functions without symbols
+        // NOLINTBEGIN
+        Node() = default;
         // NOLINTEND
 
     public:
         // constructor thunks
         // NOLINTBEGIN
-        MCNAPI void* $ctor(::Geometry::Node const&);
+        MCNAPI void* $constructor(::Geometry::Node const&);
         // NOLINTEND
 
     public:
         // destructor thunk
         // NOLINTBEGIN
-        MCNAPI void $dtor();
+        MCNAPI void $destructor();
         // NOLINTEND
     };
 
 public:
     // member variables
     // NOLINTBEGIN
-    ::ll::TypedStorage<4, 4, ::SkinAdjustments>                                mSkinAdjustments;
-    ::ll::TypedStorage<4, 8, ::Vec2>                                           mRenderDim;
-    ::ll::TypedStorage<4, 12, ::Vec3>                                          mRenderDimOffset;
-    ::ll::TypedStorage<4, 12, ::Vec3>                                          mLeashOffset;
-    ::ll::TypedStorage<4, 12, ::Vec3>                                          mScale;
-    ::ll::TypedStorage<1, 1, bool>                                             mUseModelData;
-    ::ll::TypedStorage<1, 1, bool>                                             mModified;
-    ::ll::TypedStorage<8, 24, ::std::vector<::Geometry::ItemDisplayTransform>> mItemTransforms;
-    ::ll::TypedStorage<1, 1, ::FitToFrame>                                     mFitGuiItemToFrame;
-    ::ll::TypedStorage<4, 8, ::Vec2>                                           mTextureDimensions;
-    ::ll::TypedStorage<8, 32, ::std::string>                                   mSourceFilePathWithExtension;
-    ::ll::TypedStorage<8, 32, ::std::string>                                   mSerializableName;
-    ::ll::TypedStorage<8, 16, ::std::map<::std::string, ::Geometry::Node>>     mNodes;
-    ::ll::TypedStorage<8, 32, ::MinEngineVersion>                              mMinEngineVersion;
-    ::ll::TypedStorage<1, 1, bool>                                             mIsFromBaseGamePack;
-    ::ll::TypedStorage<8, 24, ::std::vector<::std::string>>                    mMaterialInstanceList;
+    ::SkinAdjustments                               mSkinAdjustments;
+    ::Vec2                                          mRenderDim;
+    ::Vec3                                          mRenderDimOffset;
+    ::Vec3                                          mLeashOffset;
+    ::Vec3                                          mScale;
+    bool                                            mUseModelData;
+    bool                                            mModified;
+    ::std::vector<::Geometry::ItemDisplayTransform> mItemTransforms;
+    ::FitToFrame                                    mFitGuiItemToFrame;
+    ::Vec2                                          mTextureDimensions;
+    ::std::string                                   mSourceFilePathWithExtension;
+    ::std::string                                   mSerializableName;
+    ::std::map<::std::string, ::Geometry::Node>     mNodes;
+    ::MinEngineVersion                              mMinEngineVersion;
+    bool                                            mIsFromBaseGamePack;
+    ::std::vector<::std::string>                    mMaterialInstanceList;
     // NOLINTEND
 
 public:
     // member functions
     // NOLINTBEGIN
+    MCNAPI ~Geometry();
+
     MCNAPI void
     _parseBones(::JsonValueHierarchy const& root, bool applyBindPoseRotation, ::TextureUVCoordinateSet const& uvOffset);
 
@@ -225,9 +239,37 @@ public:
         ::TextureUVCoordinateSet const& uvOffset
     );
 
-    MCAPI ::Geometry::Node const* getNode(::std::string_view name) const;
+#if defined(LL_PLAT_A)
+    MCNAPI void _parseItemDisplayTransform(::Json::Value const& itemTransformNode, ::std::string const& transformName);
+
+    MCNAPI ::std::vector<::std::string> const& getMaterialInstanceList() const;
+#endif
+
+    LL_PLATVAL_SC(MCNAPI, MCAPI)::Geometry::Node const* getNode(::std::string_view name) const;
+
+#if defined(LL_PLAT_A)
+    MCNAPI ::std::map<::std::string, ::Geometry::Node> const& getNodes() const;
+
+    MCNAPI ::Vec2 const& getTextureDimensions() const;
+
+    MCNAPI bool isFromBaseGamePack() const;
+#endif
 
     MCNAPI void toJson(::Json::Value& root) const;
+    // NOLINTEND
+
+public:
+    // special member functions without symbols
+    // NOLINTBEGIN
+    Geometry(::std::string const&, ::std::string const&, bool, int, int);
+
+    Geometry(::std::string const&, ::std::string const&, ::Geometry const&, bool, int, int);
+    // NOLINTEND
+
+public:
+    // prevent constructor by default
+    // NOLINTBEGIN
+    Geometry();
     // NOLINTEND
 
 public:
@@ -240,5 +282,11 @@ public:
     MCNAPI static ::SemVersionConstant const& mDrownedParentFieldSupportedVersion();
 
     MCNAPI static ::SemVersionConstant const& mParentFieldSupportedVersion();
+    // NOLINTEND
+
+public:
+    // destructor thunk
+    // NOLINTBEGIN
+    MCNAPI void $destructor();
     // NOLINTEND
 };

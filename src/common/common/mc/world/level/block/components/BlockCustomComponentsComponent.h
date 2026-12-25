@@ -6,16 +6,16 @@
 #include "mc/deps/game_refs/WeakRef.h"
 #include "mc/scripting/modules/minecraft/ScriptCustomComponentParameterCacheHandle.h"
 #include "mc/scripting/modules/minecraft/events/ScriptBlockCustomComponentEventTypes.h"
-#include "mc/scripting/modules/minecraft/events/ScriptCustomComponentToExecute.h"
 
 // auto generated forward declare list
 // clang-format off
 class BlockType;
 class HashedString;
-struct BlockCustomComponentData;
 namespace ScriptModuleMinecraft { class ScriptBlockCustomComponentInterface; }
 namespace ScriptModuleMinecraft { class ScriptBlockCustomComponentsRegistry; }
 namespace ScriptModuleMinecraft { class ScriptCustomComponentParameterCache; }
+namespace ScriptModuleMinecraft { template <typename T0, typename T1> class ScriptCustomComponentToExecute; }
+struct BlockCustomComponentData;
 // clang-format on
 
 class BlockCustomComponentsComponent {
@@ -30,27 +30,29 @@ public:
     public:
         // member variables
         // NOLINTBEGIN
-        ::ll::TypedStorage<8, 8, ::HashedString const&>                                                     mName;
-        ::ll::TypedStorage<8, 16, ::ScriptModuleMinecraft::ScriptCustomComponentParameterCacheHandle const> mData;
-        ::ll::TypedStorage<8, 8, ::gsl::not_null<::ScriptModuleMinecraft::ScriptBlockCustomComponentInterface const*>>
-            mComponent;
+        ::HashedString const&                                                                mName;
+        ::ScriptModuleMinecraft::ScriptCustomComponentParameterCacheHandle const             mData;
+        ::gsl::not_null<::ScriptModuleMinecraft::ScriptBlockCustomComponentInterface const*> mComponent;
         // NOLINTEND
 
     public:
         // prevent constructor by default
+        // NOLINTBEGIN
+#if !defined(LL_PLAT_A)
         ExecutableComponent& operator=(ExecutableComponent const&);
-        ExecutableComponent(ExecutableComponent const&);
         ExecutableComponent();
+#endif
+        // NOLINTEND
     };
 
 public:
     // member variables
     // NOLINTBEGIN
-    ::ll::TypedStorage<1, 1, bool> mIsCustomComponentsV1;
-    ::ll::TypedStorage<1, 1, bool> mHasPlayerInteractEvent;
-    ::ll::TypedStorage<1, 1, bool> mHasPlayerPlacingEvent;
-    ::ll::TypedStorage<8, 16, ::WeakRef<::ScriptModuleMinecraft::ScriptBlockCustomComponentsRegistry>> mScriptRegistry;
-    ::ll::TypedStorage<8, 24, ::std::vector<::BlockCustomComponentData>> mCustomComponentData;
+    bool                                                                    mIsCustomComponentsV1;
+    bool                                                                    mHasPlayerInteractEvent;
+    bool                                                                    mHasPlayerPlacingEvent;
+    ::WeakRef<::ScriptModuleMinecraft::ScriptBlockCustomComponentsRegistry> mScriptRegistry;
+    ::std::vector<::BlockCustomComponentData>                               mCustomComponentData;
     // NOLINTEND
 
 public:
@@ -63,14 +65,31 @@ public:
         ::ScriptModuleMinecraft::ScriptCustomComponentParameterCache&                  parameterCache
     );
 
+#if defined(LL_PLAT_A)
+    MCNAPI bool hasPlayerInteractEvent() const;
+
+    MCNAPI bool hasPlayerPlacingEvent() const;
+#endif
+
     MCNAPI bool hasRegisteredEventHandler(
         ::ScriptModuleMinecraft::ScriptBlockCustomComponentEventTypes eventType,
         ::BlockType const&                                            baseBlock
     ) const;
 
+#if defined(LL_PLAT_A)
+    MCNAPI bool isV1() const;
+#endif
+
     MCNAPI ::std::vector<::ScriptModuleMinecraft::ScriptCustomComponentToExecute<
         ::ScriptModuleMinecraft::ScriptBlockCustomComponentInterface const&,
-        void>>
-    tryGetComponentsToExecute(::BlockType const& baseBlock) const;
+        void>> tryGetComponentsToExecute(::BlockType const& baseBlock) const;
+    // NOLINTEND
+
+public:
+    // special member functions without symbols
+    // NOLINTBEGIN
+    BlockCustomComponentsComponent() = default;
+
+    explicit BlockCustomComponentsComponent(bool);
     // NOLINTEND
 };

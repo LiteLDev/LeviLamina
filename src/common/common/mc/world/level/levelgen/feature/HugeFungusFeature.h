@@ -17,20 +17,18 @@ class HugeFungusFeature : public ::Feature {
 public:
     // member variables
     // NOLINTBEGIN
-    ::ll::TypedStorage<8, 8, ::Block const*> mStemBlock;
-    ::ll::TypedStorage<8, 8, ::Block const*> mHatBlock;
-    ::ll::TypedStorage<8, 8, ::Block const*> mDecorBlock;
-    ::ll::TypedStorage<1, 1, bool const>     mAllowedToPlaceVines;
+    ::Block const* mStemBlock;
+    ::Block const* mHatBlock;
+    ::Block const* mDecorBlock;
+    bool const     mAllowedToPlaceVines;
     // NOLINTEND
-
-public:
-    // prevent constructor by default
-    HugeFungusFeature();
 
 public:
     // virtual functions
     // NOLINTBEGIN
     virtual bool place(::BlockSource& region, ::BlockPos const& origin, ::Random& random) const /*override*/;
+
+    virtual ~HugeFungusFeature() /*override*/ = default;
     // NOLINTEND
 
 public:
@@ -40,17 +38,21 @@ public:
     // NOLINTEND
 
 public:
+    // prevent constructor by default
+    // NOLINTBEGIN
+    HugeFungusFeature();
+    // NOLINTEND
+
+public:
     // constructor thunks
     // NOLINTBEGIN
-    MCNAPI void* $ctor(bool isBlue);
+    MCNAPI void* $constructor(bool isBlue);
     // NOLINTEND
 
 public:
     // virtual function thunks
     // NOLINTBEGIN
     MCNAPI bool $place(::BlockSource& region, ::BlockPos const& origin, ::Random& random) const;
-
-
     // NOLINTEND
 
 public:

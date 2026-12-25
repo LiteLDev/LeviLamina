@@ -7,16 +7,21 @@
 #include "mc/client/particlesystem/particle/events/ParticleVisualEffectEvent.h"
 #include "mc/util/molang/ExpressionNode.h"
 
+// auto generated forward declare list
+// clang-format off
+struct ConstDeserializeDataParams;
+// clang-format on
+
 namespace ParticleSystem {
 
 class ParticleEvent {
 public:
     // member variables
     // NOLINTBEGIN
-    ::ll::TypedStorage<8, 72, ::ParticleSystem::ParticleVisualEffectEvent> mVisualEffect;
-    ::ll::TypedStorage<4, 4, ::ParticleSystem::ParticleSoundEffectEvent>   mSoundEffect;
-    ::ll::TypedStorage<8, 16, ::ExpressionNode>                            mEventExpression;
-    ::ll::TypedStorage<8, 32, ::std::string>                               mLogMessage;
+    ::ParticleSystem::ParticleVisualEffectEvent mVisualEffect;
+    ::ParticleSystem::ParticleSoundEffectEvent  mSoundEffect;
+    ::ExpressionNode                            mEventExpression;
+    ::std::string                               mLogMessage;
     // NOLINTEND
 
 public:
@@ -26,9 +31,17 @@ public:
     // NOLINTEND
 
 public:
+    // special member functions without symbols
+    // NOLINTBEGIN
+    ParticleEvent() = default;
+
+    explicit ParticleEvent(::ConstDeserializeDataParams const&);
+    // NOLINTEND
+
+public:
     // destructor thunk
     // NOLINTBEGIN
-    MCNAPI void $dtor();
+    MCNAPI void $destructor();
     // NOLINTEND
 };
 

@@ -42,46 +42,72 @@ namespace cereal { struct ReflectionCtx; }
 struct ComponentItemComponentData_v1_20_40 {
 public:
     // ComponentItemComponentData_v1_20_40 inner types define
+#if !defined(LL_PLAT_A)
     using CerealDefaultValueOptOut = void;
+#endif
 
 public:
     // member variables
     // NOLINTBEGIN
-    ::ll::TypedStorage<8, 80, ::std::optional<::ChargeableItemComponentLegacyFactoryData>>    chargeableItemComponent;
-    ::ll::TypedStorage<8, 80, ::std::optional<::CooldownItemComponent>>                       cooldownItemComponent;
-    ::ll::TypedStorage<8, 40, ::std::optional<::DurabilityItemComponent>>                     durabilityItemComponent;
-    ::ll::TypedStorage<8, 136, ::std::optional<::DiggerItemComponentLegacyFactoryData>>       diggerItemComponent;
-    ::ll::TypedStorage<8, 56, ::std::optional<::DisplayNameItemComponent>>                    displayNameItemComponent;
-    ::ll::TypedStorage<8, 240, ::std::optional<::EntityPlacerItemComponentLegacyFactoryData>> entityPlacerItemComponent;
-    ::ll::TypedStorage<8, 40, ::std::optional<::FoodItemComponentData_v1_20_30>>              foodItemComponent;
-    ::ll::TypedStorage<8, 32, ::std::optional<::FuelItemComponent>>                           fuelItemComponent;
-    ::ll::TypedStorage<8, 48, ::std::optional<::IconItemComponentLegacyFactoryData>>          iconItemComponent;
-    ::ll::TypedStorage<8, 72, ::std::optional<::PlanterItemComponentLegacyFactoryData>>       planterItemComponent;
-    ::ll::TypedStorage<8, 208, ::std::optional<::ProjectileItemComponent>>                    projectileItemComponent;
-    ::ll::TypedStorage<8, 48, ::std::optional<::RepairableItemComponent>>                     repairableItemComponent;
-    ::ll::TypedStorage<8, 48, ::std::optional<::ShooterItemComponentLegacyFactoryData>>       shooterItemComponent;
-    ::ll::TypedStorage<8, 40, ::std::optional<::ThrowableItemComponentLegacyFactoryData>>     throwableItemComponent;
-    ::ll::TypedStorage<8, 24, ::std::optional<::WearableItemComponentLegacyFactoryData>>      wearableItemComponent;
-    ::ll::TypedStorage<8, 72, ::std::optional<::RecordItemComponent>>                         recordItemComponent;
-    ::ll::TypedStorage<8, 32, ::std::optional<::MaxStackSizeItemComponent>>                   maxStackSizeItemComponent;
-    ::ll::TypedStorage<8, 32, ::std::optional<::CanDestroyInCreativeItemComponent>> canDestroyInCreativeItemComponent;
-    ::ll::TypedStorage<8, 72, ::std::optional<::HoverTextColorItemComponent>>       hoverTextColorItemComponent;
-    ::ll::TypedStorage<8, 24, ::std::optional<::UseModifiersItemComponentLegacyFactoryData>> useModifiersItemComponent;
-    ::ll::TypedStorage<8, 32, ::std::optional<::StackedByDataItemComponent>>                 stackedByDataItemComponent;
-    ::ll::TypedStorage<8, 32, ::std::optional<::GlintItemComponent>>                         glintItemComponent;
-    ::ll::TypedStorage<8, 32, ::std::optional<::HandEquippedItemComponent>>                  handEquippedItemComponent;
-    ::ll::TypedStorage<8, 32, ::std::optional<::ShouldDespawnItemComponent>>                 shouldDespawnItemComponent;
-    ::ll::TypedStorage<8, 32, ::std::optional<::DamageItemComponent>>                        damageItemComponent;
-    ::ll::TypedStorage<8, 32, ::std::optional<::AllowOffHandItemComponent>>                  allowOffHandItemComponent;
-    ::ll::TypedStorage<8, 32, ::std::optional<::LiquidClippedItemComponent>>                 liquidClippedItemComponent;
-    ::ll::TypedStorage<8, 32, ::std::optional<::UseAnimationItemComponent>>                  useAnimationItemComponent;
-    ::ll::TypedStorage<8, 64, ::std::optional<::EnchantableItemComponent>>                   enchantableItemComponent;
-    ::ll::TypedStorage<8, 64, ::std::optional<::InteractButtonItemComponent>> interactButtonItemComponent;
+    ::std::optional<::ChargeableItemComponentLegacyFactoryData>   chargeableItemComponent;
+    ::std::optional<::CooldownItemComponent>                      cooldownItemComponent;
+    ::std::optional<::DurabilityItemComponent>                    durabilityItemComponent;
+    ::std::optional<::DiggerItemComponentLegacyFactoryData>       diggerItemComponent;
+    ::std::optional<::DisplayNameItemComponent>                   displayNameItemComponent;
+    ::std::optional<::EntityPlacerItemComponentLegacyFactoryData> entityPlacerItemComponent;
+    ::std::optional<::FoodItemComponentData_v1_20_30>             foodItemComponent;
+    ::std::optional<::FuelItemComponent>                          fuelItemComponent;
+    ::std::optional<::IconItemComponentLegacyFactoryData>         iconItemComponent;
+    ::std::optional<::PlanterItemComponentLegacyFactoryData>      planterItemComponent;
+    ::std::optional<::ProjectileItemComponent>                    projectileItemComponent;
+    ::std::optional<::RepairableItemComponent>                    repairableItemComponent;
+    ::std::optional<::ShooterItemComponentLegacyFactoryData>      shooterItemComponent;
+    ::std::optional<::ThrowableItemComponentLegacyFactoryData>    throwableItemComponent;
+    ::std::optional<::WearableItemComponentLegacyFactoryData>     wearableItemComponent;
+    ::std::optional<::RecordItemComponent>                        recordItemComponent;
+    ::std::optional<::MaxStackSizeItemComponent>                  maxStackSizeItemComponent;
+    ::std::optional<::CanDestroyInCreativeItemComponent>          canDestroyInCreativeItemComponent;
+    ::std::optional<::HoverTextColorItemComponent>                hoverTextColorItemComponent;
+    ::std::optional<::UseModifiersItemComponentLegacyFactoryData> useModifiersItemComponent;
+    ::std::optional<::StackedByDataItemComponent>                 stackedByDataItemComponent;
+    ::std::optional<::GlintItemComponent>                         glintItemComponent;
+    ::std::optional<::HandEquippedItemComponent>                  handEquippedItemComponent;
+    ::std::optional<::ShouldDespawnItemComponent>                 shouldDespawnItemComponent;
+    ::std::optional<::DamageItemComponent>                        damageItemComponent;
+    ::std::optional<::AllowOffHandItemComponent>                  allowOffHandItemComponent;
+    ::std::optional<::LiquidClippedItemComponent>                 liquidClippedItemComponent;
+    ::std::optional<::UseAnimationItemComponent>                  useAnimationItemComponent;
+    ::std::optional<::EnchantableItemComponent>                   enchantableItemComponent;
+    ::std::optional<::InteractButtonItemComponent>                interactButtonItemComponent;
+    // NOLINTEND
+
+public:
+    // member functions
+    // NOLINTBEGIN
+    MCNAPI ComponentItemComponentData_v1_20_40(::ComponentItemComponentData_v1_20_40 const&);
+
+    MCNAPI ~ComponentItemComponentData_v1_20_40();
+
+    MCNAPI ::ComponentItemComponentData_v1_20_40& operator=(::ComponentItemComponentData_v1_20_40 const&);
+
+    MCNAPI ::ComponentItemComponentData_v1_20_40& operator=(::ComponentItemComponentData_v1_20_40&&);
     // NOLINTEND
 
 public:
     // static functions
     // NOLINTBEGIN
     MCNAPI static void bindType(::cereal::ReflectionCtx& ctx);
+    // NOLINTEND
+
+public:
+    // constructor thunks
+    // NOLINTBEGIN
+    MCNAPI void* $constructor(::ComponentItemComponentData_v1_20_40 const&);
+    // NOLINTEND
+
+public:
+    // destructor thunk
+    // NOLINTBEGIN
+    MCNAPI void $destructor();
     // NOLINTEND
 };

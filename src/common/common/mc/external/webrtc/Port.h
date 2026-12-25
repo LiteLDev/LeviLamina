@@ -3,23 +3,25 @@
 #include "mc/_HeaderOutputPredefine.h"
 
 // auto generated inclusion list
-#include "mc/external/absl/AnyInvocable.h"
 #include "mc/external/sigslot/has_slots.h"
-#include "mc/external/sigslot/single_threaded.h"
 #include "mc/external/webrtc/DiffServCodePoint.h"
 #include "mc/external/webrtc/IceCandidateType.h"
 #include "mc/external/webrtc/IceRole.h"
 #include "mc/external/webrtc/LocalNetworkAccessPermissionStatus.h"
 #include "mc/external/webrtc/PortInterface.h"
 #include "mc/external/webrtc/ProtocolType.h"
-#include "mc/external/webrtc/WeakPtr.h"
 
 // auto generated forward declare list
 // clang-format off
+namespace absl { template <typename T0> class AnyInvocable; }
+namespace sigslot { class single_threaded; }
 namespace webrtc { class AsyncPacketSocket; }
 namespace webrtc { class Candidate; }
 namespace webrtc { class Connection; }
 namespace webrtc { class IceMessage; }
+#if defined(LL_PLAT_A)
+namespace webrtc { class LocalNetworkAccessPermissionInterface; }
+#endif
 namespace webrtc { class Network; }
 namespace webrtc { class PacketSocketFactory; }
 namespace webrtc { class ReceivedIpPacket; }
@@ -30,6 +32,7 @@ namespace webrtc { class TaskQueueBase; }
 namespace webrtc { struct IceCandidateErrorEvent; }
 namespace webrtc { struct PacketInfo; }
 namespace webrtc { struct SentPacketInfo; }
+namespace webrtc { template <typename T0> class WeakPtr; }
 // clang-format on
 
 namespace webrtc {
@@ -43,87 +46,91 @@ public:
 
     // Port inner types define
     enum class State : int {
-        Init                 = 0,
-        KeepAliveUntilPruned = 1,
-        Pruned               = 2,
+        INIT                    = 0,
+        KEEP_ALIVE_UNTIL_PRUNED = 1,
+        PRUNED                  = 2,
     };
+
+    using AddressMap = ::std::map<::webrtc::SocketAddress, ::webrtc::Connection*>;
 
     struct PortParametersRef {
     public:
         // member variables
         // NOLINTBEGIN
-        ::ll::UntypedStorage<8, 40> mUnk18088c;
-        ::ll::UntypedStorage<8, 8>  mUnk155c84;
-        ::ll::UntypedStorage<8, 8>  mUnkf5c575;
-        ::ll::UntypedStorage<8, 8>  mUnkdff11f;
-        ::ll::UntypedStorage<8, 16> mUnk70b071;
-        ::ll::UntypedStorage<8, 16> mUnk7f6724;
-        ::ll::UntypedStorage<8, 8>  mUnk7c1d00;
+        ::ll::UntypedStorage<8, 40> mUnkb9783c;
+        ::ll::UntypedStorage<8, 8>  mUnkee20f0;
+        ::ll::UntypedStorage<8, 8>  mUnkc7ac4d;
+        ::ll::UntypedStorage<8, 8>  mUnk445323;
+        ::ll::UntypedStorage<8, 16> mUnkeec95c;
+        ::ll::UntypedStorage<8, 16> mUnk61b350;
+        ::ll::UntypedStorage<8, 8>  mUnk836506;
         // NOLINTEND
-
-    public:
-        // prevent constructor by default
-        PortParametersRef& operator=(PortParametersRef const&);
-        PortParametersRef(PortParametersRef const&);
-        PortParametersRef();
 
     public:
         // member functions
         // NOLINTBEGIN
+#if !defined(LL_PLAT_A)
         MCNAPI ~PortParametersRef();
+#endif
+        // NOLINTEND
+
+    public:
+        // prevent constructor by default
+        // NOLINTBEGIN
+#if !defined(LL_PLAT_A)
+        PortParametersRef& operator=(PortParametersRef const&);
+        PortParametersRef();
+        PortParametersRef(PortParametersRef const&);
+#endif
         // NOLINTEND
 
     public:
         // destructor thunk
         // NOLINTBEGIN
-        MCNAPI void $dtor();
+#if !defined(LL_PLAT_A)
+        MCNAPI void $destructor();
+#endif
         // NOLINTEND
     };
 
 public:
     // member variables
     // NOLINTBEGIN
-    ::ll::UntypedStorage<8, 48> mUnk10cd62;
-    ::ll::UntypedStorage<8, 48> mUnk8bc6d2;
-    ::ll::UntypedStorage<8, 48> mUnk176f92;
-    ::ll::UntypedStorage<8, 40> mUnkb98d1f;
-    ::ll::UntypedStorage<8, 8>  mUnkf3d6ae;
-    ::ll::UntypedStorage<8, 8>  mUnkefa93b;
-    ::ll::UntypedStorage<8, 8>  mUnkf8b468;
-    ::ll::UntypedStorage<4, 4>  mUnk7d7d30;
-    ::ll::UntypedStorage<1, 1>  mUnk26c3d4;
-    ::ll::UntypedStorage<8, 8>  mUnk26280e;
-    ::ll::UntypedStorage<2, 2>  mUnk119d59;
-    ::ll::UntypedStorage<2, 2>  mUnk26e908;
-    ::ll::UntypedStorage<8, 32> mUnk1b549e;
-    ::ll::UntypedStorage<4, 4>  mUnk356e65;
-    ::ll::UntypedStorage<4, 4>  mUnkd8d269;
-    ::ll::UntypedStorage<8, 32> mUnk9c0702;
-    ::ll::UntypedStorage<8, 32> mUnkf80029;
-    ::ll::UntypedStorage<8, 24> mUnk9c001a;
-    ::ll::UntypedStorage<8, 16> mUnk8d0745;
-    ::ll::UntypedStorage<4, 4>  mUnk1eeea2;
-    ::ll::UntypedStorage<1, 1>  mUnk7f2c9b;
-    ::ll::UntypedStorage<4, 4>  mUnk1f2e93;
-    ::ll::UntypedStorage<8, 8>  mUnk86c2d7;
-    ::ll::UntypedStorage<1, 1>  mUnkf2112c;
-    ::ll::UntypedStorage<2, 2>  mUnkf945d8;
-    ::ll::UntypedStorage<4, 4>  mUnk5f1f2e;
-    ::ll::UntypedStorage<8, 8>  mUnkfaa855;
-    ::ll::UntypedStorage<4, 4>  mUnk856df7;
-    ::ll::UntypedStorage<8, 24> mUnk402059;
-    ::ll::UntypedStorage<8, 32> mUnkc2162e;
-    ::ll::UntypedStorage<8, 32> mUnk5ebf79;
-    ::ll::UntypedStorage<8, 32> mUnk214c51;
-    ::ll::UntypedStorage<8, 32> mUnk87b3ae;
-    ::ll::UntypedStorage<8, 16> mUnke44f62;
+    ::ll::UntypedStorage<8, LL_PLATVAL_CA(48, 56)> mUnke0823d;
+    ::ll::UntypedStorage<8, LL_PLATVAL_CA(48, 56)> mUnkfed190;
+    ::ll::UntypedStorage<8, LL_PLATVAL_CA(48, 56)> mUnk9807ee;
+    ::ll::UntypedStorage<8, 40>                    mUnkc32600;
+    ::ll::UntypedStorage<8, 8>                     mUnka76404;
+    ::ll::UntypedStorage<8, 8>                     mUnk4f6ed3;
+    ::ll::UntypedStorage<8, 8>                     mUnkf23915;
+    ::ll::UntypedStorage<4, 4>                     mUnkae27d8;
+    ::ll::UntypedStorage<1, 1>                     mUnk26c3d4;
+    ::ll::UntypedStorage<8, 8>                     mUnk620789;
+    ::ll::UntypedStorage<2, 2>                     mUnkca3f8a;
+    ::ll::UntypedStorage<2, 2>                     mUnk985fbc;
+    ::ll::UntypedStorage<8, LL_PLATVAL_CA(32, 24)> mUnke102f0;
+    ::ll::UntypedStorage<4, 4>                     mUnk327f0b;
+    ::ll::UntypedStorage<4, 4>                     mUnke4e0eb;
+    ::ll::UntypedStorage<8, LL_PLATVAL_CA(32, 24)> mUnk2d9548;
+    ::ll::UntypedStorage<8, LL_PLATVAL_CA(32, 24)> mUnk1ffbeb;
+    ::ll::UntypedStorage<8, 24>                    mUnk9fb193;
+    ::ll::UntypedStorage<8, LL_PLATVAL_CA(16, 24)> mUnk836d34;
+    ::ll::UntypedStorage<4, 4>                     mUnk66cb85;
+    ::ll::UntypedStorage<1, 1>                     mUnk7f2c9b;
+    ::ll::UntypedStorage<4, 4>                     mUnka33baa;
+    ::ll::UntypedStorage<8, 8>                     mUnk86c2d7;
+    ::ll::UntypedStorage<1, 1>                     mUnkf2112c;
+    ::ll::UntypedStorage<2, 2>                     mUnke1c3bd;
+    ::ll::UntypedStorage<4, 4>                     mUnkddd74a;
+    ::ll::UntypedStorage<8, 8>                     mUnkfaa855;
+    ::ll::UntypedStorage<4, 4>                     mUnkc8e012;
+    ::ll::UntypedStorage<8, 24>                    mUnk8dcc5c;
+    ::ll::UntypedStorage<8, 32>                    mUnkd23b2e;
+    ::ll::UntypedStorage<8, 32>                    mUnk48c3bf;
+    ::ll::UntypedStorage<8, 32>                    mUnk252808;
+    ::ll::UntypedStorage<LL_PLATVAL_CA(8, 16), 32> mUnk31de61;
+    ::ll::UntypedStorage<8, 16>                    mUnk7cab93;
     // NOLINTEND
-
-public:
-    // prevent constructor by default
-    Port& operator=(Port const&);
-    Port(Port const&);
-    Port();
 
 public:
     // virtual functions
@@ -166,9 +173,9 @@ public:
 
     virtual void DestroyConnectionAsync(::webrtc::Connection* conn) /*override*/;
 
-    virtual bool HandleIncomingPacket(::webrtc::AsyncPacketSocket* socket, ::webrtc::ReceivedIpPacket const& packet);
+    virtual bool HandleIncomingPacket(::webrtc::AsyncPacketSocket*, ::webrtc::ReceivedIpPacket const&);
 
-    virtual bool CanHandleIncomingPacketsFrom(::webrtc::SocketAddress const& addr) const;
+    virtual bool CanHandleIncomingPacketsFrom(::webrtc::SocketAddress const&) const;
 
     virtual void SendBindingErrorResponse(
         ::webrtc::StunMessage*         message,
@@ -195,13 +202,13 @@ public:
         ::std::string_view             remote_ufrag
     ) /*override*/;
 
-    virtual void OnSentPacket(::webrtc::AsyncPacketSocket* socket, ::webrtc::SentPacketInfo const& sent_packet) = 0;
+    virtual void OnSentPacket(::webrtc::AsyncPacketSocket*, ::webrtc::SentPacketInfo const&) = 0;
 
     virtual void AddPrflxCandidate(::webrtc::Candidate const& local) /*override*/;
 
     virtual short network_cost() const /*override*/;
 
-    virtual void GetStunStats(::std::optional<::webrtc::StunStats>* stats) /*override*/;
+    virtual void GetStunStats(::std::optional<::webrtc::StunStats>*) /*override*/;
 
     virtual void SubscribeRoleConflict(::absl::AnyInvocable<void()> callback) /*override*/;
 
@@ -221,12 +228,22 @@ public:
 
     virtual ::webrtc::DiffServCodePoint StunDscpValue() const /*override*/;
 
-    virtual void HandleConnectionDestroyed(::webrtc::Connection* conn);
+    virtual void HandleConnectionDestroyed(::webrtc::Connection*);
     // NOLINTEND
 
 public:
     // member functions
     // NOLINTBEGIN
+    MCNAPI Port(::webrtc::Port::PortParametersRef const& args, ::webrtc::IceCandidateType type);
+
+    MCNAPI Port(
+        ::webrtc::Port::PortParametersRef const& args,
+        ::webrtc::IceCandidateType               type,
+        ushort                                   min_port,
+        ushort                                   max_port,
+        bool                                     shared_socket
+    );
+
     MCNAPI void AddAddress(
         ::webrtc::SocketAddress const& address,
         ::webrtc::SocketAddress const& base_address,
@@ -243,6 +260,10 @@ public:
 
     MCNAPI void AddOrReplaceConnection(::webrtc::Connection* conn);
 
+#if defined(LL_PLAT_A)
+    MCNAPI void CancelPendingTasks();
+#endif
+
     MCNAPI void CopyPortInformationToPacketInfo(::webrtc::PacketInfo* info) const;
 
     MCNAPI void Destroy();
@@ -250,6 +271,10 @@ public:
     MCNAPI void DestroyAllConnections();
 
     MCNAPI void DestroyConnectionInternal(::webrtc::Connection* conn, bool async);
+
+#if defined(LL_PLAT_A)
+    MCNAPI void DestroyIfDead();
+#endif
 
     MCNAPI void FinishAddingAddress(::webrtc::Candidate const& c, bool is_final);
 
@@ -266,21 +291,23 @@ public:
 
     MCNAPI ::webrtc::WeakPtr<::webrtc::Port> NewWeakPtr();
 
+#if defined(LL_PLAT_A)
+    MCNAPI bool OnConnectionDestroyed(::webrtc::Connection* conn);
+#endif
+
     MCNAPI void OnNetworkTypeChanged(::webrtc::Network const* network);
 
     MCNAPI void OnReadPacket(::webrtc::ReceivedIpPacket const& packet, ::webrtc::ProtocolType proto);
 
     MCNAPI void OnReadyToSend();
 
-    MCNAPI Port(::webrtc::Port::PortParametersRef const& args, ::webrtc::IceCandidateType type);
-
-    MCNAPI Port(
-        ::webrtc::Port::PortParametersRef const& args,
-        ::webrtc::IceCandidateType               type,
-        ushort                                   min_port,
-        ushort                                   max_port,
-        bool                                     shared_socket
+#if defined(LL_PLAT_A)
+    MCNAPI void OnRequestLocalNetworkAccessPermission(
+        ::webrtc::LocalNetworkAccessPermissionInterface*                         permission_query,
+        ::absl::AnyInvocable<void(::webrtc::LocalNetworkAccessPermissionStatus)> callback,
+        ::webrtc::LocalNetworkAccessPermissionStatus                             status
     );
+#endif
 
     MCNAPI void PostDestroyIfDead(bool delayed);
 
@@ -291,6 +318,10 @@ public:
     MCNAPI void SendCandidateReady(::webrtc::Candidate const& candidate);
 
     MCNAPI void SendCandidateReadyCallbackList(::webrtc::Port*, ::webrtc::Candidate const& candidate);
+
+#if defined(LL_PLAT_A)
+    MCNAPI void SendPortDestroyed(::webrtc::Port* port);
+#endif
 
     MCNAPI void SendUnknownAttributesErrorResponse(
         ::webrtc::StunMessage*         message,
@@ -306,15 +337,31 @@ public:
     MCNAPI void
     SubscribeCandidateReadyCallback(::absl::AnyInvocable<void(::webrtc::Port*, ::webrtc::Candidate const&)> callback);
 
-    MCNAPI void set_content_name(::std::string_view content_name);
+#if !defined(LL_PLAT_A)
+    MCNAPI void set_content_name(::std::string_view);
+#endif
+
+#if defined(LL_PLAT_A)
+    MCNAPI void set_timeout_delay(int delay);
+
+    MCNAPI ::std::string const& username_fragment() const;
+#endif
+    // NOLINTEND
+
+public:
+    // prevent constructor by default
+    // NOLINTBEGIN
+    Port& operator=(Port const&);
+    Port();
+    Port(Port const&);
     // NOLINTEND
 
 public:
     // constructor thunks
     // NOLINTBEGIN
-    MCNAPI void* $ctor(::webrtc::Port::PortParametersRef const& args, ::webrtc::IceCandidateType type);
+    MCNAPI void* $constructor(::webrtc::Port::PortParametersRef const& args, ::webrtc::IceCandidateType type);
 
-    MCNAPI void* $ctor(
+    MCNAPI void* $constructor(
         ::webrtc::Port::PortParametersRef const& args,
         ::webrtc::IceCandidateType               type,
         ushort                                   min_port,
@@ -326,7 +373,7 @@ public:
 public:
     // destructor thunk
     // NOLINTBEGIN
-    MCNAPI void $dtor();
+    MCNAPI void $destructor();
     // NOLINTEND
 
 public:
@@ -368,11 +415,12 @@ public:
 
     MCNAPI void $DestroyConnectionAsync(::webrtc::Connection* conn);
 
-    MCNAPI bool $HandleIncomingPacket(::webrtc::AsyncPacketSocket* socket, ::webrtc::ReceivedIpPacket const& packet);
+    MCNAPI bool $HandleIncomingPacket(::webrtc::AsyncPacketSocket*, ::webrtc::ReceivedIpPacket const&);
 
-    MCNAPI bool $CanHandleIncomingPacketsFrom(::webrtc::SocketAddress const& addr) const;
+    MCNAPI bool $CanHandleIncomingPacketsFrom(::webrtc::SocketAddress const&) const;
 
-    MCAPI void $SendBindingErrorResponse(
+    LL_PLATVAL_CA(MCAPI, MCNAPI)
+    void $SendBindingErrorResponse(
         ::webrtc::StunMessage*         message,
         ::webrtc::SocketAddress const& addr,
         int                            error_code,
@@ -401,7 +449,7 @@ public:
 
     MCNAPI short $network_cost() const;
 
-    MCNAPI void $GetStunStats(::std::optional<::webrtc::StunStats>* stats);
+    MCNAPI void $GetStunStats(::std::optional<::webrtc::StunStats>*);
 
     MCNAPI void $SubscribeRoleConflict(::absl::AnyInvocable<void()> callback);
 
@@ -421,17 +469,21 @@ public:
 
     MCNAPI ::webrtc::DiffServCodePoint $StunDscpValue() const;
 
-    MCNAPI void $HandleConnectionDestroyed(::webrtc::Connection* conn);
-
-
+    MCNAPI void $HandleConnectionDestroyed(::webrtc::Connection*);
     // NOLINTEND
 
 public:
     // vftables
     // NOLINTBEGIN
-    MCNAPI static void** $vftableForPortInterface();
+    MCNAPI static void** $vftableForhas_slots();
 
-    MCNAPI static void** $vftableForHasSlots();
+#if !defined(LL_PLAT_A)
+    MCNAPI static void** $vftableForPortInterface();
+#endif
+
+#if defined(LL_PLAT_A)
+    MCNAPI static void** $vftable();
+#endif
     // NOLINTEND
 };
 

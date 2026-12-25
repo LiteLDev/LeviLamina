@@ -19,25 +19,57 @@ class EnchantingBookRenderer : public ::MinecraftUICustomRenderer, public ::Acto
 public:
     // member variables
     // NOLINTBEGIN
-    ::ll::TypedStorage<8, 8, ::std::unique_ptr<::EnchantingBookModel>> mBook;
-    ::ll::TypedStorage<1, 1, bool>                                     mPrevOpen;
-    ::ll::TypedStorage<4, 4, float>                                    mFlip;
-    ::ll::TypedStorage<4, 4, float>                                    mOFlip;
-    ::ll::TypedStorage<4, 4, float>                                    mFlipT;
-    ::ll::TypedStorage<4, 4, float>                                    mFlipA;
-    ::ll::TypedStorage<4, 4, float>                                    mOpen;
-    ::ll::TypedStorage<4, 4, float>                                    mOOpen;
+    ::std::unique_ptr<::EnchantingBookModel> mBook;
+    bool                                     mPrevOpen;
+    float                                    mFlip;
+    float                                    mOFlip;
+    float                                    mFlipT;
+    float                                    mFlipA;
+    float                                    mOpen;
+    float                                    mOOpen;
     // NOLINTEND
 
 public:
     // virtual functions
     // NOLINTBEGIN
-    virtual ~EnchantingBookRenderer() /*override*/ = default;
+    virtual ~EnchantingBookRenderer() /*override*/;
 
     virtual ::std::shared_ptr<::UICustomRenderer> clone() const /*override*/;
 
     virtual void
     render(::MinecraftUIRenderContext& renderContext, ::IClientInstance& client, ::UIControl& owner, int) /*override*/;
+    // NOLINTEND
+
+public:
+    // member functions
+    // NOLINTBEGIN
+#if defined(LL_PLAT_A)
+    MCNAPI EnchantingBookRenderer();
+#endif
+    // NOLINTEND
+
+public:
+    // special member functions without symbols
+    // NOLINTBEGIN
+#if defined(LL_PLAT_C)
+    EnchantingBookRenderer() = default;
+#endif
+    // NOLINTEND
+
+public:
+    // constructor thunks
+    // NOLINTBEGIN
+#if defined(LL_PLAT_A)
+    MCNAPI void* $constructor();
+#endif
+    // NOLINTEND
+
+public:
+    // destructor thunk
+    // NOLINTBEGIN
+#if defined(LL_PLAT_A)
+    MCNAPI void $destructor();
+#endif
     // NOLINTEND
 
 public:
@@ -53,6 +85,12 @@ public:
     // NOLINTBEGIN
     MCNAPI static void** $vftableForActorShaderManager();
 
+#if defined(LL_PLAT_C)
     MCNAPI static void** $vftableForMinecraftUICustomRenderer();
+#endif
+
+#if defined(LL_PLAT_A)
+    MCNAPI static void** $vftable();
+#endif
     // NOLINTEND
 };

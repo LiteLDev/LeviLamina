@@ -10,8 +10,8 @@ class PlayerSleepManager {
 public:
     // member variables
     // NOLINTBEGIN
-    ::ll::TypedStorage<4, 12, ::PlayerSleepStatus>             mPlayerSleepStatus;
-    ::ll::TypedStorage<8, 16, ::Bedrock::PubSub::Subscription> mOnAnyGameplayUsersRemovedSubscription;
+    ::PlayerSleepStatus             mPlayerSleepStatus;
+    ::Bedrock::PubSub::Subscription mOnAnyGameplayUsersRemovedSubscription;
     // NOLINTEND
 
 public:
@@ -23,17 +23,43 @@ public:
     // NOLINTEND
 
 public:
+    // member functions
+    // NOLINTBEGIN
+#if defined(LL_PLAT_A)
+    MCNAPI PlayerSleepManager();
+
+    MCNAPI ::PlayerSleepStatus const& getPlayerSleepStatus() const;
+
+    MCNAPI void setSleepStatus(::PlayerSleepStatus const& sleepStatus);
+#endif
+    // NOLINTEND
+
+public:
+    // special member functions without symbols
+    // NOLINTBEGIN
+#if !defined(LL_PLAT_A)
+    PlayerSleepManager() = default;
+#endif
+    // NOLINTEND
+
+public:
+    // constructor thunks
+    // NOLINTBEGIN
+#if defined(LL_PLAT_A)
+    MCNAPI void* $constructor();
+#endif
+    // NOLINTEND
+
+public:
     // destructor thunk
     // NOLINTBEGIN
-    MCNAPI void $dtor();
+    MCNAPI void $destructor();
     // NOLINTEND
 
 public:
     // virtual function thunks
     // NOLINTBEGIN
     MCNAPI void $updateSleepingPlayerList();
-
-
     // NOLINTEND
 
 public:

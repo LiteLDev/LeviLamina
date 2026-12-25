@@ -26,17 +26,12 @@ struct ScriptPlayerPlaceBlockBeforeEvent : public ::ScriptModuleMinecraft::Scrip
 public:
     // member variables
     // NOLINTBEGIN
-    ::ll::TypedStorage<8, 32, ::Scripting::StrongTypedObjectHandle<::ScriptModuleMinecraft::ScriptPlayer>> mPlayer;
-    ::ll::TypedStorage<4, 4, ::ScriptModuleMinecraft::ScriptFacing>                                        mFace;
-    ::ll::TypedStorage<4, 12, ::Vec3> mFaceLocation;
-    ::ll::TypedStorage<1, 1, bool>    mCancel;
-    ::ll::TypedStorage<8, 32, ::Scripting::StrongTypedObjectHandle<::ScriptModuleMinecraft::ScriptBlockPermutation>>
-        mPermutation;
+    ::Scripting::StrongTypedObjectHandle<::ScriptModuleMinecraft::ScriptPlayer>           mPlayer;
+    ::ScriptModuleMinecraft::ScriptFacing                                                 mFace;
+    ::Vec3                                                                                mFaceLocation;
+    bool                                                                                  mCancel;
+    ::Scripting::StrongTypedObjectHandle<::ScriptModuleMinecraft::ScriptBlockPermutation> mPermutation;
     // NOLINTEND
-
-public:
-    // prevent constructor by default
-    ScriptPlayerPlaceBlockBeforeEvent();
 
 public:
     // member functions
@@ -53,6 +48,12 @@ public:
     // NOLINTEND
 
 public:
+    // prevent constructor by default
+    // NOLINTBEGIN
+    ScriptPlayerPlaceBlockBeforeEvent();
+    // NOLINTEND
+
+public:
     // static functions
     // NOLINTBEGIN
     MCNAPI static ::Scripting::ClassBinding bind();
@@ -61,7 +62,7 @@ public:
 public:
     // constructor thunks
     // NOLINTBEGIN
-    MCNAPI void* $ctor(
+    MCNAPI void* $constructor(
         ::Player const&                       player,
         ::Dimension&                          dimension,
         ::BlockPos const&                     pos,

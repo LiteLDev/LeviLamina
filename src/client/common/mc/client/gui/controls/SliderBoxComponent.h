@@ -19,13 +19,13 @@ class SliderBoxComponent : public ::UIComponent {
 public:
     // member variables
     // NOLINTBEGIN
-    ::ll::TypedStorage<1, 1, bool>                          mHover;
-    ::ll::TypedStorage<1, 1, bool>                          mSelected;
-    ::ll::TypedStorage<8, 16, ::std::weak_ptr<::UIControl>> mSliderControl;
-    ::ll::TypedStorage<8, 16, ::std::weak_ptr<::UIControl>> mDefaultControl;
-    ::ll::TypedStorage<8, 16, ::std::weak_ptr<::UIControl>> mHoverControl;
-    ::ll::TypedStorage<8, 16, ::std::weak_ptr<::UIControl>> mIndentControl;
-    ::ll::TypedStorage<8, 16, ::std::weak_ptr<::UIControl>> mLockedControl;
+    bool                         mHover;
+    bool                         mSelected;
+    ::std::weak_ptr<::UIControl> mSliderControl;
+    ::std::weak_ptr<::UIControl> mDefaultControl;
+    ::std::weak_ptr<::UIControl> mHoverControl;
+    ::std::weak_ptr<::UIControl> mIndentControl;
+    ::std::weak_ptr<::UIControl> mLockedControl;
     // NOLINTEND
 
 public:
@@ -41,12 +41,34 @@ public:
         ::UIAnimationController& animationController,
         ::ScreenEvent const&     screenEvent
     ) /*override*/;
+
+    virtual ~SliderBoxComponent() /*override*/ = default;
     // NOLINTEND
 
 public:
     // member functions
     // NOLINTBEGIN
     MCNAPI void updateControlVisibility();
+    // NOLINTEND
+
+public:
+    // special member functions without symbols
+    // NOLINTBEGIN
+    explicit SliderBoxComponent(::UIControl&);
+    // NOLINTEND
+
+public:
+    // prevent constructor by default
+    // NOLINTBEGIN
+    SliderBoxComponent();
+    // NOLINTEND
+
+public:
+    // destructor thunk
+    // NOLINTBEGIN
+#if defined(LL_PLAT_A)
+    MCNAPI void $destructor();
+#endif
     // NOLINTEND
 
 public:
@@ -62,5 +84,13 @@ public:
         ::UIAnimationController& animationController,
         ::ScreenEvent const&     screenEvent
     );
+    // NOLINTEND
+
+public:
+    // vftables
+    // NOLINTBEGIN
+#if defined(LL_PLAT_A)
+    MCNAPI static void** $vftable();
+#endif
     // NOLINTEND
 };

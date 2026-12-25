@@ -7,10 +7,13 @@
 
 // auto generated forward declare list
 // clang-format off
+class Player;
 namespace ScriptModuleMinecraft { class ScriptItemStack; }
 namespace ScriptModuleMinecraft { class ScriptPlayer; }
 namespace ScriptModuleMinecraft { struct ScriptItemReleaseUseIntermediateData; }
+namespace Scripting { class WeakLifetimeScope; }
 namespace Scripting { struct ClassBinding; }
+struct ItemReleaseUseEvent;
 // clang-format on
 
 namespace ScriptModuleMinecraft {
@@ -18,18 +21,51 @@ namespace ScriptModuleMinecraft {
 struct ScriptItemReleaseUseAfterEvent {
 public:
     // ScriptItemReleaseUseAfterEvent inner types define
+#if !defined(LL_PLAT_A)
     using QueueType = ::ScriptModuleMinecraft::ScriptItemReleaseUseIntermediateData;
+#endif
 
 public:
     // member variables
     // NOLINTBEGIN
-    ::ll::TypedStorage<
-        8,
-        40,
-        ::std::optional<::Scripting::StrongTypedObjectHandle<::ScriptModuleMinecraft::ScriptItemStack>>>
-                                                                                                           mScriptItem;
-    ::ll::TypedStorage<8, 32, ::Scripting::StrongTypedObjectHandle<::ScriptModuleMinecraft::ScriptPlayer>> mSource;
-    ::ll::TypedStorage<4, 4, int>                                                                          mUseDuration;
+    ::std::optional<::Scripting::StrongTypedObjectHandle<::ScriptModuleMinecraft::ScriptItemStack>> mScriptItem;
+    ::Scripting::StrongTypedObjectHandle<::ScriptModuleMinecraft::ScriptPlayer>                     mSource;
+    int                                                                                             mUseDuration;
+    // NOLINTEND
+
+public:
+    // member functions
+    // NOLINTBEGIN
+#if defined(LL_PLAT_A)
+    MCNAPI ScriptItemReleaseUseAfterEvent(
+        ::std::shared_ptr<::ScriptModuleMinecraft::ScriptItemReleaseUseIntermediateData> const& evtData,
+        ::Scripting::WeakLifetimeScope const&                                                   scope
+    );
+#endif
+    // NOLINTEND
+
+public:
+    // special member functions without symbols
+    // NOLINTBEGIN
+    ScriptItemReleaseUseAfterEvent(
+        ::std::optional<::Scripting::StrongTypedObjectHandle<::ScriptModuleMinecraft::ScriptItemStack>>,
+        ::Player const&,
+        ::ItemReleaseUseEvent const&,
+        ::Scripting::WeakLifetimeScope const&
+    );
+
+#if !defined(LL_PLAT_A)
+    ScriptItemReleaseUseAfterEvent(
+        ::std::shared_ptr<::ScriptModuleMinecraft::ScriptItemReleaseUseIntermediateData> const& evtData,
+        ::Scripting::WeakLifetimeScope const&                                                   scope
+    );
+#endif
+    // NOLINTEND
+
+public:
+    // prevent constructor by default
+    // NOLINTBEGIN
+    ScriptItemReleaseUseAfterEvent();
     // NOLINTEND
 
 public:
@@ -38,6 +74,17 @@ public:
     MCNAPI static ::Scripting::ClassBinding bind();
 
     MCNAPI static ::Scripting::ClassBinding bindV010();
+    // NOLINTEND
+
+public:
+    // constructor thunks
+    // NOLINTBEGIN
+#if defined(LL_PLAT_A)
+    MCNAPI void* $constructor(
+        ::std::shared_ptr<::ScriptModuleMinecraft::ScriptItemReleaseUseIntermediateData> const& evtData,
+        ::Scripting::WeakLifetimeScope const&                                                   scope
+    );
+#endif
     // NOLINTEND
 };
 

@@ -16,17 +16,20 @@ struct LocalInfo {
 public:
     // member variables
     // NOLINTBEGIN
-    ::ll::TypedStorage<8, 8, ::Block const&>         mBlock;
-    ::ll::TypedStorage<1, 2, ::BrightnessPair const> mLight;
-    ::ll::TypedStorage<1, 1, bool const>             mIsExternal;
-    ::ll::TypedStorage<4, 4, float const>            mTextureShiftNoise;
+    ::Block const&         mBlock;
+    ::BrightnessPair const mLight;
+    bool const             mIsExternal;
+    float const            mTextureShiftNoise;
     // NOLINTEND
 
 public:
     // prevent constructor by default
+    // NOLINTBEGIN
+#if defined(LL_PLAT_C)
     LocalInfo& operator=(LocalInfo const&);
-    LocalInfo(LocalInfo const&);
     LocalInfo();
+#endif
+    // NOLINTEND
 };
 
 } // namespace ClientBlockPipeline::WorldView

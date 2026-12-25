@@ -14,6 +14,7 @@ struct VisibilityCacheComponent;
 // clang-format on
 
 namespace ActorFOVUtility {
+
 // functions
 // NOLINTBEGIN
 MCNAPI bool canSee(::VisibilityCacheComponent& visibilityCacheComponent, ::Actor const& owner, ::Actor const& target);

@@ -14,17 +14,22 @@ namespace cohtml::i18n { class IBreakIterator; }
 
 namespace OreUI {
 
-class InternationalizationManager : public ::cohtml::IInternationalizationManager {
+#if defined(LL_PLAT_C)
+class InternationalizationManager : public ::cohtml::IInternationalizationManager
+#else
+class InternationalizationManager
+#endif
+{
 public:
     // member variables
     // NOLINTBEGIN
-    ::ll::TypedStorage<8, 24, ::std::vector<uchar>> mData;
+    ::std::vector<uchar> mData;
     // NOLINTEND
 
 public:
     // virtual functions
     // NOLINTBEGIN
-    virtual ~InternationalizationManager() /*override*/ = default;
+    virtual ~InternationalizationManager() /*override*/;
 
     virtual ::cohtml::i18n::IBreakIterator*
     CreateBreakIterator(::cohtml::i18n::BreakIteratorBoundary type) /*override*/;
@@ -39,6 +44,20 @@ public:
     // NOLINTEND
 
 public:
+    // special member functions without symbols
+    // NOLINTBEGIN
+    InternationalizationManager() = default;
+    // NOLINTEND
+
+public:
+    // destructor thunk
+    // NOLINTBEGIN
+#if defined(LL_PLAT_A)
+    MCNAPI void $destructor();
+#endif
+    // NOLINTEND
+
+public:
     // virtual function thunks
     // NOLINTBEGIN
     MCNAPI ::cohtml::i18n::IBreakIterator* $CreateBreakIterator(::cohtml::i18n::BreakIteratorBoundary type);
@@ -50,6 +69,14 @@ public:
         uint                                                         size,
         ::cohtml::IInternationalizationManager::TextDirectionResult* result
     ) const;
+    // NOLINTEND
+
+public:
+    // vftables
+    // NOLINTBEGIN
+#if defined(LL_PLAT_A)
+    MCNAPI static void** $vftable();
+#endif
     // NOLINTEND
 };
 

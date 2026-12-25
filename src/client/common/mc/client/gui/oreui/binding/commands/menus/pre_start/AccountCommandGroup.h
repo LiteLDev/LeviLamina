@@ -19,18 +19,20 @@ class AccountCommandGroup : public ::OreUI::CommandGroupBase<::OreUI::AccountCom
 public:
     // member variables
     // NOLINTBEGIN
-    ::ll::TypedStorage<8, 16, ::std::shared_ptr<::Social::AccountSystem>>          mAccountSystem;
-    ::ll::TypedStorage<8, 16, ::Bedrock::PubSub::Subscription>                     mSignInStatusSubscription;
-    ::ll::TypedStorage<8, 16, ::Bedrock::PubSub::Subscription>                     mCommandSignInSubscription;
-    ::ll::TypedStorage<1, 1, bool>                                                 mSignInInFlight;
-    ::ll::TypedStorage<8, 168, ::OreUI::Detail::CallableImpl<void, ::std::string>> mSignInToXboxLive;
-    ::ll::TypedStorage<8, 168, ::OreUI::Detail::CallableImpl<void>>                mCancelSignInToXboxLive;
-    ::ll::TypedStorage<8, 168, ::OreUI::Detail::CallableImpl<void>>                mSignInToPlatformNetwork;
+    ::std::shared_ptr<::Social::AccountSystem>         mAccountSystem;
+    ::Bedrock::PubSub::Subscription                    mSignInStatusSubscription;
+    ::Bedrock::PubSub::Subscription                    mCommandSignInSubscription;
+    bool                                               mSignInInFlight;
+    ::OreUI::Detail::CallableImpl<void, ::std::string> mSignInToXboxLive;
+    ::OreUI::Detail::CallableImpl<void>                mCancelSignInToXboxLive;
+    ::OreUI::Detail::CallableImpl<void>                mSignInToPlatformNetwork;
     // NOLINTEND
 
 public:
-    // prevent constructor by default
-    AccountCommandGroup();
+    // virtual functions
+    // NOLINTBEGIN
+    virtual ~AccountCommandGroup() /*override*/ = default;
+    // NOLINTEND
 
 public:
     // member functions
@@ -39,9 +41,31 @@ public:
     // NOLINTEND
 
 public:
+    // prevent constructor by default
+    // NOLINTBEGIN
+    AccountCommandGroup();
+    // NOLINTEND
+
+public:
     // constructor thunks
     // NOLINTBEGIN
-    MCNAPI void* $ctor(::OreUI::GameDependencies const& game);
+    MCNAPI void* $constructor(::OreUI::GameDependencies const& game);
+    // NOLINTEND
+
+public:
+    // destructor thunk
+    // NOLINTBEGIN
+#if defined(LL_PLAT_A)
+    MCNAPI void $destructor();
+#endif
+    // NOLINTEND
+
+public:
+    // vftables
+    // NOLINTBEGIN
+#if defined(LL_PLAT_A)
+    MCNAPI static void** $vftable();
+#endif
     // NOLINTEND
 };
 

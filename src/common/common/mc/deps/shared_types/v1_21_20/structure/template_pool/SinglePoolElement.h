@@ -13,26 +13,36 @@ struct SinglePoolElement {
 public:
     // member variables
     // NOLINTBEGIN
-    ::ll::TypedStorage<8, 32, ::SharedTypes::FileReference<22>>                                mLocation;
-    ::ll::TypedStorage<8, 32, ::SharedTypes::Reference<12>>                                    mProcessors;
-    ::ll::TypedStorage<1, 1, ::SharedTypes::v1_21_20::JigsawStructureTemplatePool::Projection> mProjection;
+    ::SharedTypes::FileReference<(::SharedTypes::AssetType)22>       mLocation;
+    ::SharedTypes::Reference<(::SharedTypes::AssetType)12>           mProcessors;
+    ::SharedTypes::v1_21_20::JigsawStructureTemplatePool::Projection mProjection;
     // NOLINTEND
-
-public:
-    // prevent constructor by default
-    SinglePoolElement& operator=(SinglePoolElement const&);
-    SinglePoolElement();
 
 public:
     // member functions
     // NOLINTBEGIN
+#if !defined(LL_PLAT_A)
     MCNAPI SinglePoolElement(::SharedTypes::v1_21_20::JigsawStructureTemplatePool::SinglePoolElement const&);
+
+    MCNAPI ::SharedTypes::v1_21_20::JigsawStructureTemplatePool::SinglePoolElement&
+    operator=(::SharedTypes::v1_21_20::JigsawStructureTemplatePool::SinglePoolElement&&);
+#endif
+    // NOLINTEND
+
+public:
+    // prevent constructor by default
+    // NOLINTBEGIN
+#if !defined(LL_PLAT_A)
+    SinglePoolElement& operator=(SinglePoolElement const&);
+#endif
     // NOLINTEND
 
 public:
     // constructor thunks
     // NOLINTBEGIN
-    MCNAPI void* $ctor(::SharedTypes::v1_21_20::JigsawStructureTemplatePool::SinglePoolElement const&);
+#if !defined(LL_PLAT_A)
+    MCNAPI void* $constructor(::SharedTypes::v1_21_20::JigsawStructureTemplatePool::SinglePoolElement const&);
+#endif
     // NOLINTEND
 };
 

@@ -6,17 +6,20 @@ struct JSForInIterator {
 public:
     // member variables
     // NOLINTBEGIN
-    ::ll::UntypedStorage<8, 16> mUnk37a105;
-    ::ll::UntypedStorage<4, 4>  mUnk3143bd;
-    ::ll::UntypedStorage<4, 4>  mUnk6d0dc1;
-    ::ll::UntypedStorage<1, 1>  mUnk329e09;
-    ::ll::UntypedStorage<1, 1>  mUnkee2bc0;
-    ::ll::UntypedStorage<8, 8>  mUnk949c2d;
+    ::ll::UntypedStorage<8, 16> mUnk6264e2;
+    ::ll::UntypedStorage<4, 4>  mUnkaa7bbd;
+    ::ll::UntypedStorage<4, 4>  mUnk6ae856;
+    ::ll::UntypedStorage<1, 1>  mUnkfb0342;
+    ::ll::UntypedStorage<1, 1>  mUnk62ba4f;
+    ::ll::UntypedStorage<8, 8>  mUnkefa657;
     // NOLINTEND
 
 public:
     // prevent constructor by default
+    // NOLINTBEGIN
+#if !defined(LL_PLAT_A)
     JSForInIterator& operator=(JSForInIterator const&);
-    JSForInIterator(JSForInIterator const&);
     JSForInIterator();
+#endif
+    // NOLINTEND
 };

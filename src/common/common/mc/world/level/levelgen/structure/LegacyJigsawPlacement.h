@@ -38,43 +38,26 @@ public:
 public:
     // member variables
     // NOLINTBEGIN
-    ::ll::TypedStorage<4, 4, int const> mMaxDepth;
-    ::ll::TypedStorage<
-        8,
-        64,
-        ::std::function<::std::unique_ptr<::PoolElementStructurePiece>(
-            ::StructurePoolElement const&,
-            ::BlockPos const&,
-            ::Rotation const&,
-            int,
-            ::JigsawJunction&,
-            ::BoundingBox const&,
-            ::BlockPos const&
-        )>>
-        mFactory;
-    ::ll::TypedStorage<8, 64, ::std::unordered_map<::ChunkPos, ::std::unique_ptr<::std::vector<short>>>>
-        mChunkHeightCache;
+    int const mMaxDepth;
+    ::std::function<::std::unique_ptr<::PoolElementStructurePiece>(
+        ::StructurePoolElement const&,
+        ::BlockPos const&,
+        ::Rotation const&,
+        int,
+        ::JigsawJunction&,
+        ::BoundingBox const&,
+        ::BlockPos const&
+    )>
+                                                                              mFactory;
+    ::std::unordered_map<::ChunkPos, ::std::unique_ptr<::std::vector<short>>> mChunkHeightCache;
     // NOLINTEND
-
-public:
-    // prevent constructor by default
-    LegacyJigsawPlacement();
 
 public:
     // member functions
     // NOLINTBEGIN
-    MCAPI LegacyJigsawPlacement(
-        int maxDepth,
-        ::std::function<::std::unique_ptr<::PoolElementStructurePiece>(
-            ::StructurePoolElement const&,
-            ::BlockPos const&,
-            ::Rotation const&,
-            int,
-            ::JigsawJunction&,
-            ::BoundingBox const&,
-            ::BlockPos const&
-        )>  factory
-    );
+    LL_PLATVAL_CA(MCAPI, MCNAPI) LegacyJigsawPlacement(int maxDepth, ::std::function<::std::unique_ptr<::PoolElementStructurePiece>(::StructurePoolElement const&, ::BlockPos const&, ::Rotation const&, int, ::JigsawJunction&, ::BoundingBox const&, ::BlockPos const&)> factory);
+
+    MCNAPI ~LegacyJigsawPlacement();
 
     MCNAPI void _addPiece(
         ::std::vector<::std::unique_ptr<::StructurePiece>>& pieces,
@@ -88,7 +71,8 @@ public:
         ::BlockPos const&                                   refPos
     );
 
-    MCAPI bool _tryPlacingPiece(
+    LL_PLATVAL_CA(MCAPI, MCNAPI)
+    bool _tryPlacingPiece(
         ::std::vector<::std::unique_ptr<::StructurePiece>>& pieces,
         ::PoolElementStructurePiece const&                  sourcePiece,
         ::Random&                                           random,
@@ -103,7 +87,8 @@ public:
         ::BlockPos const&                                   refPos
     );
 
-    MCAPI void addPieces(
+    LL_PLATVAL_CA(MCAPI, MCNAPI)
+    void addPieces(
         ::std::vector<::std::unique_ptr<::StructurePiece>>& pieces,
         ::StructurePoolElement const&                       initialElement,
         ::Random&                                           random,
@@ -115,9 +100,16 @@ public:
     // NOLINTEND
 
 public:
+    // prevent constructor by default
+    // NOLINTBEGIN
+    LegacyJigsawPlacement();
+    // NOLINTEND
+
+public:
     // constructor thunks
     // NOLINTBEGIN
-    MCAPI void* $ctor(
+    LL_PLATVAL_CA(MCAPI, MCNAPI)
+    void* $constructor(
         int maxDepth,
         ::std::function<::std::unique_ptr<::PoolElementStructurePiece>(
             ::StructurePoolElement const&,
@@ -129,5 +121,11 @@ public:
             ::BlockPos const&
         )>  factory
     );
+    // NOLINTEND
+
+public:
+    // destructor thunk
+    // NOLINTBEGIN
+    MCNAPI void $destructor();
     // NOLINTEND
 };

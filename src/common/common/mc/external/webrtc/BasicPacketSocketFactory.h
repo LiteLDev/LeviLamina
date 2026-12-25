@@ -22,14 +22,8 @@ class BasicPacketSocketFactory : public ::webrtc::PacketSocketFactory {
 public:
     // member variables
     // NOLINTBEGIN
-    ::ll::UntypedStorage<8, 8> mUnk567ae1;
+    ::ll::UntypedStorage<8, 8> mUnk7bf2b9;
     // NOLINTEND
-
-public:
-    // prevent constructor by default
-    BasicPacketSocketFactory& operator=(BasicPacketSocketFactory const&);
-    BasicPacketSocketFactory(BasicPacketSocketFactory const&);
-    BasicPacketSocketFactory();
 
 public:
     // virtual functions
@@ -40,7 +34,7 @@ public:
     CreateUdpSocket(::webrtc::SocketAddress const& address, ushort min_port, ushort max_port) /*override*/;
 
     virtual ::std::shared_ptr<::webrtc::AsyncPacketSocket>
-    CreateGlobalUdpSocket(::webrtc::SocketAddress const& address, ushort min_port, ushort max_port) /*override*/;
+    CreateGlobalUdpSocket(::webrtc::SocketAddress const& address, ushort minPort, ushort maxPort) /*override*/;
 
     virtual ::std::unique_ptr<::webrtc::AsyncListenSocket> CreateServerTcpSocket(
         ::webrtc::SocketAddress const& local_address,
@@ -72,15 +66,23 @@ public:
     // NOLINTEND
 
 public:
+    // prevent constructor by default
+    // NOLINTBEGIN
+    BasicPacketSocketFactory& operator=(BasicPacketSocketFactory const&);
+    BasicPacketSocketFactory();
+    BasicPacketSocketFactory(BasicPacketSocketFactory const&);
+    // NOLINTEND
+
+public:
     // constructor thunks
     // NOLINTBEGIN
-    MCNAPI void* $ctor(::webrtc::SocketFactory* socket_factory);
+    MCNAPI void* $constructor(::webrtc::SocketFactory* socket_factory);
     // NOLINTEND
 
 public:
     // destructor thunk
     // NOLINTBEGIN
-    MCNAPI void $dtor();
+    MCNAPI void $destructor();
     // NOLINTEND
 
 public:
@@ -90,7 +92,7 @@ public:
     $CreateUdpSocket(::webrtc::SocketAddress const& address, ushort min_port, ushort max_port);
 
     MCNAPI ::std::shared_ptr<::webrtc::AsyncPacketSocket>
-    $CreateGlobalUdpSocket(::webrtc::SocketAddress const& address, ushort min_port, ushort max_port);
+    $CreateGlobalUdpSocket(::webrtc::SocketAddress const& address, ushort minPort, ushort maxPort);
 
     MCNAPI ::std::unique_ptr<::webrtc::AsyncListenSocket>
     $CreateServerTcpSocket(::webrtc::SocketAddress const& local_address, ushort min_port, ushort max_port, int opts);
@@ -102,8 +104,6 @@ public:
     );
 
     MCNAPI ::std::unique_ptr<::webrtc::AsyncDnsResolverInterface> $CreateAsyncDnsResolver();
-
-
     // NOLINTEND
 
 public:

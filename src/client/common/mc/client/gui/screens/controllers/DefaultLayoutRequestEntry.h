@@ -11,12 +11,6 @@ struct DefaultLayoutRequestEntry {
 public:
     // member variables
     // NOLINTBEGIN
-    ::ll::TypedStorage<8, 8, ::LinksToStyle const&> mLinksToStyle;
+    ::LinksToStyle const& mLinksToStyle;
     // NOLINTEND
-
-public:
-    // prevent constructor by default
-    DefaultLayoutRequestEntry& operator=(DefaultLayoutRequestEntry const&);
-    DefaultLayoutRequestEntry(DefaultLayoutRequestEntry const&);
-    DefaultLayoutRequestEntry();
 };

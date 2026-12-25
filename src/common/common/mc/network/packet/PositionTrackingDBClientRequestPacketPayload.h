@@ -15,7 +15,18 @@ public:
 public:
     // member variables
     // NOLINTBEGIN
-    ::ll::TypedStorage<1, 1, ::PositionTrackingDBClientRequestPacketPayload::Action> mAction;
-    ::ll::TypedStorage<4, 4, ::PositionTrackingId>                                   mId;
+    ::PositionTrackingDBClientRequestPacketPayload::Action mAction;
+    ::PositionTrackingId                                   mId;
+    // NOLINTEND
+
+public:
+    // special member functions without symbols
+    // NOLINTBEGIN
+    PositionTrackingDBClientRequestPacketPayload() = default;
+
+    PositionTrackingDBClientRequestPacketPayload(
+        ::PositionTrackingDBClientRequestPacketPayload::Action,
+        ::PositionTrackingId const&
+    );
     // NOLINTEND
 };

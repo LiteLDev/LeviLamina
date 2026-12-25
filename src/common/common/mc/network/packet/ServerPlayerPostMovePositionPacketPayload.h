@@ -9,6 +9,14 @@ struct ServerPlayerPostMovePositionPacketPayload {
 public:
     // member variables
     // NOLINTBEGIN
-    ::ll::TypedStorage<4, 12, ::Vec3> mPos;
+    ::Vec3 mPos;
+    // NOLINTEND
+
+public:
+    // special member functions without symbols
+    // NOLINTBEGIN
+    ServerPlayerPostMovePositionPacketPayload() = default;
+
+    explicit ServerPlayerPostMovePositionPacketPayload(::Vec3 const&);
     // NOLINTEND
 };

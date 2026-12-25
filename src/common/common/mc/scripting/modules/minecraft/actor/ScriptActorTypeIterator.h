@@ -3,13 +3,13 @@
 #include "mc/_HeaderOutputPredefine.h"
 
 // auto generated inclusion list
-#include "mc/deps/script_core/lifetime_registry/scripting/StrongTypedObjectHandle.h"
 #include "mc/scripting/modules/minecraft/ScriptMapValueIterator.h"
 
 // auto generated forward declare list
 // clang-format off
 namespace ScriptModuleMinecraft { class ScriptActorType; }
 namespace Scripting { struct ClassBinding; }
+namespace Scripting { template <typename T0> class StrongTypedObjectHandle; }
 // clang-format on
 
 namespace ScriptModuleMinecraft {
@@ -20,6 +20,22 @@ class ScriptActorTypeIterator
       ::std::unordered_map<
           ::std::string,
           ::Scripting::StrongTypedObjectHandle<::ScriptModuleMinecraft::ScriptActorType>>> {
+public:
+    // special member functions without symbols
+    // NOLINTBEGIN
+    explicit ScriptActorTypeIterator(
+        ::std::unordered_map<
+            ::std::string,
+            ::Scripting::StrongTypedObjectHandle<::ScriptModuleMinecraft::ScriptActorType>>&
+    );
+    // NOLINTEND
+
+public:
+    // prevent constructor by default
+    // NOLINTBEGIN
+    ScriptActorTypeIterator();
+    // NOLINTEND
+
 public:
     // static functions
     // NOLINTBEGIN

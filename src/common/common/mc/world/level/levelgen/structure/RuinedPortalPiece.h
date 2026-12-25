@@ -15,6 +15,9 @@ class Block;
 class BlockPos;
 class BlockSource;
 class Random;
+#if defined(LL_PLAT_A)
+struct PortalEnvironmentModifiers;
+#endif
 // clang-format on
 
 class RuinedPortalPiece : public ::StructurePiece {
@@ -29,36 +32,33 @@ public:
     public:
         // member variables
         // NOLINTBEGIN
-        ::ll::TypedStorage<8, 8, ::Block const&> mCrackedStoneBrick;
-        ::ll::TypedStorage<8, 8, ::Block const&> mMossyStoneBrick;
-        ::ll::TypedStorage<8, 8, ::Block const&> mPolishedBlackstoneBricks;
-        ::ll::TypedStorage<8, 8, ::Block const&> mCrackedPolishedBlackstoneBricks;
-        ::ll::TypedStorage<8, 8, ::Block const&> mAirBlock;
+        ::Block const& mCrackedStoneBrick;
+        ::Block const& mMossyStoneBrick;
+        ::Block const& mPolishedBlackstoneBricks;
+        ::Block const& mCrackedPolishedBlackstoneBricks;
+        ::Block const& mAirBlock;
         // NOLINTEND
 
     public:
         // prevent constructor by default
+        // NOLINTBEGIN
+#if !defined(LL_PLAT_A)
         LocalRegistry& operator=(LocalRegistry const&);
-        LocalRegistry(LocalRegistry const&);
         LocalRegistry();
+#endif
+        // NOLINTEND
     };
 
 public:
     // member variables
     // NOLINTBEGIN
-    ::ll::TypedStorage<4, 4, int>                                 mStructureOriginX;
-    ::ll::TypedStorage<4, 4, int>                                 mStructureOriginZ;
-    ::ll::TypedStorage<4, 24, ::BoundingBox>                      mStructureBounds;
-    ::ll::TypedStorage<8, 8, ::BiomeRegistry&>                    mBiomeRegistry;
-    ::ll::TypedStorage<8, 8, ::Biome const&>                      mBiome;
-    ::ll::TypedStorage<8, 40, ::RuinedPortalPiece::LocalRegistry> mLocalRegistry;
+    int                                mStructureOriginX;
+    int                                mStructureOriginZ;
+    ::BoundingBox                      mStructureBounds;
+    ::BiomeRegistry&                   mBiomeRegistry;
+    ::Biome const&                     mBiome;
+    ::RuinedPortalPiece::LocalRegistry mLocalRegistry;
     // NOLINTEND
-
-public:
-    // prevent constructor by default
-    RuinedPortalPiece& operator=(RuinedPortalPiece const&);
-    RuinedPortalPiece(RuinedPortalPiece const&);
-    RuinedPortalPiece();
 
 public:
     // virtual functions
@@ -66,20 +66,68 @@ public:
     virtual ::StructurePieceType getType() const /*override*/;
 
     virtual bool postProcess(::BlockSource& region, ::Random& random, ::BoundingBox const& chunkBB) /*override*/;
+
+    virtual ~RuinedPortalPiece() /*override*/ = default;
     // NOLINTEND
 
 public:
     // member functions
     // NOLINTBEGIN
-    MCNAPI void _addNetherrackDripColumn(::Random& random, ::BlockSource& region, ::BlockPos const pos);
+#if !defined(LL_PLAT_A)
+    MCAPI void _maybeReplaceGoldBlock(::Random& random, ::BlockSource& region, ::BlockPos pos);
+#endif
 
+#if defined(LL_PLAT_A)
     MCNAPI void _maybeReplaceGoldBlock(::Random& random, ::BlockSource& region, ::BlockPos const pos);
+
+    MCNAPI void
+    _maybeReplaceIronBars(::BlockSource& region, ::BlockPos const pos, ::PortalEnvironmentModifiers const& modifiers);
+
+    MCNAPI void _maybeReplaceLava(
+        ::Random&                           random,
+        ::BlockSource&                      region,
+        ::BlockPos const                    pos,
+        ::PortalEnvironmentModifiers const& modifiers
+    );
+
+    MCNAPI void _maybeReplaceNetherrack(
+        ::Random&                           random,
+        ::BlockSource&                      region,
+        ::BlockPos const                    pos,
+        ::PortalEnvironmentModifiers const& modifiers
+    );
+
+    MCNAPI void _maybeReplaceObsidian(::Random& random, ::BlockSource& region, ::BlockPos const pos);
+#endif
+    // NOLINTEND
+
+public:
+    // special member functions without symbols
+    // NOLINTBEGIN
+    RuinedPortalPiece(int, int, ::BiomeRegistry&, ::Biome const&, short);
+    // NOLINTEND
+
+public:
+    // prevent constructor by default
+    // NOLINTBEGIN
+    RuinedPortalPiece& operator=(RuinedPortalPiece const&);
+    RuinedPortalPiece();
+    RuinedPortalPiece(RuinedPortalPiece const&);
     // NOLINTEND
 
 public:
     // static functions
     // NOLINTBEGIN
-    MCNAPI static ::Block const& _getRandomFacingStairs(::Random& random, ::Block const& stairBlock);
+#if !defined(LL_PLAT_A)
+    MCAPI static void _addNetherrackDripColumn(::Random& random, ::BlockSource& region, ::BlockPos pos);
+#endif
+
+    LL_PLATVAL_CA(MCAPI, MCNAPI)
+    static ::Block const& _getRandomFacingStairs(::Random& random, ::Block const& stairBlock);
+
+#if defined(LL_PLAT_A)
+    MCNAPI static bool _isLava(::BlockSource& region, ::BlockPos const pos);
+#endif
     // NOLINTEND
 
 public:
@@ -87,8 +135,15 @@ public:
     // NOLINTBEGIN
     MCNAPI ::StructurePieceType $getType() const;
 
-    MCNAPI bool $postProcess(::BlockSource& region, ::Random& random, ::BoundingBox const& chunkBB);
+    LL_PLATVAL_CA(MCAPI, MCNAPI)
+    bool $postProcess(::BlockSource& region, ::Random& random, ::BoundingBox const& chunkBB);
+    // NOLINTEND
 
-
+public:
+    // vftables
+    // NOLINTBEGIN
+#if defined(LL_PLAT_A)
+    MCNAPI static void** $vftable();
+#endif
     // NOLINTEND
 };

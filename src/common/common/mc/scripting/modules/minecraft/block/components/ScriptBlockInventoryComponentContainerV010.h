@@ -3,7 +3,6 @@
 #include "mc/_HeaderOutputPredefine.h"
 
 // auto generated inclusion list
-#include "mc/deps/script_core/runtime/scripting/Result_deprecated.h"
 #include "mc/scripting/modules/minecraft/ScriptContainer.h"
 #include "mc/world/level/BlockPos.h"
 
@@ -13,6 +12,11 @@ class BlockActor;
 class BlockSource;
 class Container;
 class ItemContext;
+namespace Scripting { class WeakLifetimeScope; }
+#if defined(LL_PLAT_A)
+namespace Scripting { struct ClassBinding; }
+#endif
+namespace Scripting { template <typename T0> class Result_deprecated; }
 // clang-format on
 
 namespace ScriptModuleMinecraft {
@@ -21,21 +25,15 @@ class ScriptBlockInventoryComponentContainerV010 : public ::ScriptModuleMinecraf
 public:
     // member variables
     // NOLINTBEGIN
-    ::ll::TypedStorage<8, 8, ::BlockActor*>  mBlockActor;
-    ::ll::TypedStorage<4, 12, ::BlockPos>    mPosition;
-    ::ll::TypedStorage<8, 8, ::BlockSource&> mBlockSource;
+    ::BlockActor*  mBlockActor;
+    ::BlockPos     mPosition;
+    ::BlockSource& mBlockSource;
     // NOLINTEND
-
-public:
-    // prevent constructor by default
-    ScriptBlockInventoryComponentContainerV010& operator=(ScriptBlockInventoryComponentContainerV010 const&);
-    ScriptBlockInventoryComponentContainerV010(ScriptBlockInventoryComponentContainerV010 const&);
-    ScriptBlockInventoryComponentContainerV010();
 
 public:
     // virtual functions
     // NOLINTBEGIN
-    virtual ~ScriptBlockInventoryComponentContainerV010() /*override*/ = default;
+    virtual ~ScriptBlockInventoryComponentContainerV010() /*override*/;
 
     virtual ::Scripting::Result_deprecated<int> getEmptySlotsCount() const /*override*/;
 
@@ -44,6 +42,33 @@ public:
     virtual ::ItemContext _getItemContext(int slot) const /*override*/;
 
     virtual void _onContainerChanged() const /*override*/;
+    // NOLINTEND
+
+public:
+    // special member functions without symbols
+    // NOLINTBEGIN
+    ScriptBlockInventoryComponentContainerV010(
+        ::BlockActor&,
+        ::BlockSource&,
+        ::BlockPos,
+        ::Scripting::WeakLifetimeScope const&
+    );
+    // NOLINTEND
+
+public:
+    // prevent constructor by default
+    // NOLINTBEGIN
+    ScriptBlockInventoryComponentContainerV010& operator=(ScriptBlockInventoryComponentContainerV010 const&);
+    ScriptBlockInventoryComponentContainerV010();
+    ScriptBlockInventoryComponentContainerV010(ScriptBlockInventoryComponentContainerV010 const&);
+    // NOLINTEND
+
+public:
+    // static functions
+    // NOLINTBEGIN
+#if defined(LL_PLAT_A)
+    MCNAPI static ::Scripting::ClassBinding bind();
+#endif
     // NOLINTEND
 
 public:
@@ -56,8 +81,14 @@ public:
     MCNAPI ::ItemContext $_getItemContext(int slot) const;
 
     MCNAPI void $_onContainerChanged() const;
+    // NOLINTEND
 
-
+public:
+    // vftables
+    // NOLINTBEGIN
+#if defined(LL_PLAT_A)
+    MCNAPI static void** $vftable();
+#endif
     // NOLINTEND
 };
 

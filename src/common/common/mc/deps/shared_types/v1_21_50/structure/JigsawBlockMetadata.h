@@ -12,43 +12,61 @@ class JigsawBlockMetadata {
 public:
     // member variables
     // NOLINTBEGIN
-    ::ll::TypedStorage<8, 32, ::std::string>                 mName;
-    ::ll::TypedStorage<8, 32, ::std::string>                 mPoolName;
-    ::ll::TypedStorage<8, 32, ::std::string>                 mTargetName;
-    ::ll::TypedStorage<8, 32, ::std::string>                 mBlockSerializationId;
-    ::ll::TypedStorage<8, 32, ::std::string>                 mFinalBlockSerializationId;
-    ::ll::TypedStorage<1, 1, ::SharedTypes::JigsawJointType> mJointType;
-    ::ll::TypedStorage<4, 12, ::BlockPos>                    mPosition;
-    ::ll::TypedStorage<4, 4, int>                            mSelectionPriority;
-    ::ll::TypedStorage<4, 4, int>                            mPlacementPriority;
+    ::std::string                  mName;
+    ::std::string                  mPoolName;
+    ::std::string                  mTargetName;
+    ::std::string                  mBlockSerializationId;
+    ::std::string                  mFinalBlockSerializationId;
+    ::SharedTypes::JigsawJointType mJointType;
+    ::BlockPos                     mPosition;
+    int                            mSelectionPriority;
+    int                            mPlacementPriority;
     // NOLINTEND
-
-public:
-    // prevent constructor by default
-    JigsawBlockMetadata();
 
 public:
     // member functions
     // NOLINTBEGIN
     MCNAPI JigsawBlockMetadata(::SharedTypes::v1_21_50::JigsawBlockMetadata const&);
 
+#if !defined(LL_PLAT_A)
+    MCNAPI ~JigsawBlockMetadata();
+
     MCNAPI ::SharedTypes::v1_21_50::JigsawBlockMetadata& operator=(::SharedTypes::v1_21_50::JigsawBlockMetadata const&);
+
+    MCNAPI ::SharedTypes::v1_21_50::JigsawBlockMetadata& operator=(::SharedTypes::v1_21_50::JigsawBlockMetadata&&);
+#endif
 
     MCNAPI bool operator==(::SharedTypes::v1_21_50::JigsawBlockMetadata const& rhs) const;
 
-    MCNAPI ~JigsawBlockMetadata();
+#if defined(LL_PLAT_A)
+    MCNAPI JigsawBlockMetadata(::SharedTypes::v1_21_50::JigsawBlockMetadata&&);
+#endif
+    // NOLINTEND
+
+public:
+    // prevent constructor by default
+    // NOLINTBEGIN
+#if defined(LL_PLAT_A)
+    JigsawBlockMetadata& operator=(JigsawBlockMetadata const&);
+#endif
     // NOLINTEND
 
 public:
     // constructor thunks
     // NOLINTBEGIN
-    MCNAPI void* $ctor(::SharedTypes::v1_21_50::JigsawBlockMetadata const&);
+    MCNAPI void* $constructor(::SharedTypes::v1_21_50::JigsawBlockMetadata const&);
+
+#if defined(LL_PLAT_A)
+    MCNAPI void* $constructor(::SharedTypes::v1_21_50::JigsawBlockMetadata&&);
+#endif
     // NOLINTEND
 
 public:
     // destructor thunk
     // NOLINTBEGIN
-    MCNAPI void $dtor();
+#if !defined(LL_PLAT_A)
+    MCNAPI void $destructor();
+#endif
     // NOLINTEND
 };
 

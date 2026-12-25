@@ -21,15 +21,9 @@ class Telemetry : public ::OreUI::ITelemetry {
 public:
     // member variables
     // NOLINTBEGIN
-    ::ll::TypedStorage<8, 8, ::IClientInstance&>    mClientInstance;
-    ::ll::TypedStorage<8, 8, ::IMinecraftEventing&> mEventing;
+    ::IClientInstance&    mClientInstance;
+    ::IMinecraftEventing& mEventing;
     // NOLINTEND
-
-public:
-    // prevent constructor by default
-    Telemetry& operator=(Telemetry const&);
-    Telemetry(Telemetry const&);
-    Telemetry();
 
 public:
     // virtual functions
@@ -76,6 +70,40 @@ public:
 
     virtual void
     fireEventStoreOfferClicked(::std::string const& telemetryId, ::std::string const& productId) /*override*/;
+
+    virtual ~Telemetry() /*override*/ = default;
+    // NOLINTEND
+
+public:
+    // member functions
+    // NOLINTBEGIN
+#if defined(LL_PLAT_A)
+    MCNAPI Telemetry(::IClientInstance& clientInstance, ::IMinecraftEventing& eventing);
+#endif
+    // NOLINTEND
+
+public:
+    // special member functions without symbols
+    // NOLINTBEGIN
+#if defined(LL_PLAT_C)
+    Telemetry(::IClientInstance& clientInstance, ::IMinecraftEventing& eventing);
+#endif
+    // NOLINTEND
+
+public:
+    // prevent constructor by default
+    // NOLINTBEGIN
+    Telemetry& operator=(Telemetry const&);
+    Telemetry();
+    Telemetry(Telemetry const&);
+    // NOLINTEND
+
+public:
+    // constructor thunks
+    // NOLINTBEGIN
+#if defined(LL_PLAT_A)
+    MCNAPI void* $constructor(::IClientInstance& clientInstance, ::IMinecraftEventing& eventing);
+#endif
     // NOLINTEND
 
 public:

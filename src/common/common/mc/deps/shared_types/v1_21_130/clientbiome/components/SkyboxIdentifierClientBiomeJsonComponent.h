@@ -13,24 +13,28 @@ struct SkyboxIdentifierClientBiomeJsonComponent : public ::SharedTypes::v1_21_40
 public:
     // member variables
     // NOLINTBEGIN
-    ::ll::TypedStorage<8, 32, ::SharedTypes::Reference<19>> mSkyboxIdentifier;
+    ::SharedTypes::Reference<(::SharedTypes::AssetType)19> mSkyboxIdentifier;
     // NOLINTEND
 
 public:
     // virtual functions
     // NOLINTBEGIN
     virtual ::ClientBiomeComponentVersion getType() const /*override*/;
+
+    virtual ~SkyboxIdentifierClientBiomeJsonComponent() /*override*/ = default;
     // NOLINTEND
 
 public:
     // static variables
     // NOLINTBEGIN
-#ifdef LL_PLAT_S
-    MCNAPI static ::std::add_lvalue_reference_t<char const[29]> SCHEMA_NAME();
-#endif
-
-#ifdef LL_PLAT_C
     MCNAPI static ::std::add_lvalue_reference_t<char const[]> SCHEMA_NAME();
+    // NOLINTEND
+
+public:
+    // destructor thunk
+    // NOLINTBEGIN
+#if defined(LL_PLAT_A)
+    MCNAPI void $destructor();
 #endif
     // NOLINTEND
 
@@ -38,14 +42,14 @@ public:
     // virtual function thunks
     // NOLINTBEGIN
     MCNAPI ::ClientBiomeComponentVersion $getType() const;
-
-
     // NOLINTEND
 
 public:
     // vftables
     // NOLINTBEGIN
+#if !defined(LL_PLAT_S)
     MCNAPI static void** $vftable();
+#endif
     // NOLINTEND
 };
 

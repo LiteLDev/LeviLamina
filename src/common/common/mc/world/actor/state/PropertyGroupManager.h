@@ -16,29 +16,48 @@ class PropertyGroupManager {
 public:
     // member variables
     // NOLINTBEGIN
-    ::ll::TypedStorage<8, 64, ::std::unordered_map<::HashedString, ::std::shared_ptr<::PropertyGroup const>>>
-        mPropertyGroups;
+    ::std::unordered_map<::HashedString, ::std::shared_ptr<::PropertyGroup const>> mPropertyGroups;
     // NOLINTEND
 
 public:
     // member functions
     // NOLINTBEGIN
+#if defined(LL_PLAT_A)
+    MCNAPI PropertyGroupManager();
+#endif
+
+    MCNAPI ~PropertyGroupManager();
+
     MCNAPI ::CompoundTag getActorPropertyDataTag(::HashedString const& actorCanonicalName) const;
 
-#ifdef LL_PLAT_C
+#if !defined(LL_PLAT_S)
     MCNAPI void ingestActorPropertyDataTag(::CompoundTag const& propertyData);
 #endif
 
     MCNAPI void registerGroup(::HashedString const& id, ::std::shared_ptr<::PropertyGroup const> group);
 
     MCNAPI void tryInitPropertiesOnActor(::Actor& actor) const;
+    // NOLINTEND
 
-    MCNAPI ~PropertyGroupManager();
+public:
+    // special member functions without symbols
+    // NOLINTBEGIN
+#if !defined(LL_PLAT_A)
+    PropertyGroupManager() = default;
+#endif
+    // NOLINTEND
+
+public:
+    // constructor thunks
+    // NOLINTBEGIN
+#if defined(LL_PLAT_A)
+    MCNAPI void* $constructor();
+#endif
     // NOLINTEND
 
 public:
     // destructor thunk
     // NOLINTBEGIN
-    MCNAPI void $dtor();
+    MCNAPI void $destructor();
     // NOLINTEND
 };

@@ -22,8 +22,8 @@ class Gravity : public ::br::worldgen::StructureProcessor {
 public:
     // member variables
     // NOLINTBEGIN
-    ::ll::TypedStorage<1, 1, ::br::worldgen::HeightmapProjection::Type> mHeightmap;
-    ::ll::TypedStorage<4, 4, int>                                       mOffset;
+    ::br::worldgen::HeightmapProjection::Type mHeightmap;
+    int                                       mOffset;
     // NOLINTEND
 
 public:
@@ -41,6 +41,8 @@ public:
     virtual ::br::worldgen::StructureProcessorType type() const /*override*/;
 
     virtual void appendMetadataKey(::Util::XXHash& hash) const /*override*/;
+
+    virtual ~Gravity() /*override*/ = default;
     // NOLINTEND
 
 public:
@@ -65,8 +67,14 @@ public:
     MCNAPI ::br::worldgen::StructureProcessorType $type() const;
 
     MCNAPI void $appendMetadataKey(::Util::XXHash& hash) const;
+    // NOLINTEND
 
-
+public:
+    // vftables
+    // NOLINTBEGIN
+#if defined(LL_PLAT_A)
+    MCNAPI static void** $vftable();
+#endif
     // NOLINTEND
 };
 

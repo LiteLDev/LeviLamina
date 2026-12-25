@@ -3,6 +3,9 @@
 #include "mc/_HeaderOutputPredefine.h"
 
 // auto generated inclusion list
+#if !defined(LL_PLAT_A)
+#include "mc/deps/nbt/CompoundTag.h"
+#endif
 #include "mc/legacy/ActorUniqueID.h"
 #include "mc/world/level/block/actor/BlockActorVersion.h"
 #include "mc/world/level/block/actor/component/IBlockActorComponent.h"
@@ -12,8 +15,12 @@
 class Actor;
 class BlockActor;
 class BlockSource;
+#if !defined(LL_PLAT_C)
 class BlockType;
+#endif
+#if defined(LL_PLAT_A)
 class CompoundTag;
+#endif
 class ILevel;
 class SaveContext;
 // clang-format on
@@ -43,38 +50,57 @@ public:
         EntityMounted       = 12,
     };
 
+    using EntityBucket = ::std::vector<::CompoundTag>;
+
+    using EntityBuckets = ::std::unordered_map<::std::string, ::std::vector<::CompoundTag>>;
+
     struct Context {
     public:
         // member variables
         // NOLINTBEGIN
-        ::ll::TypedStorage<8, 8, ::BlockActor&>  mBlockActor;
-        ::ll::TypedStorage<8, 8, ::BlockSource&> mRegion;
+        ::BlockActor&  mBlockActor;
+        ::BlockSource& mRegion;
         // NOLINTEND
 
     public:
         // prevent constructor by default
+        // NOLINTBEGIN
+#if !defined(LL_PLAT_A)
         Context& operator=(Context const&);
-        Context(Context const&);
         Context();
+#endif
+        // NOLINTEND
     };
 
     struct EntityStorageInfo {
     public:
         // member variables
         // NOLINTBEGIN
-        ::ll::TypedStorage<8, 8, ::ActorUniqueID> mUniqueId;
-        ::ll::TypedStorage<8, 32, ::std::string>  mDefinitionId;
+        ::ActorUniqueID mUniqueId;
+        ::std::string   mDefinitionId;
+        // NOLINTEND
+
+    public:
+        // member functions
+        // NOLINTBEGIN
+#if !defined(LL_PLAT_A)
+        MCNAPI ~EntityStorageInfo();
+#endif
+        // NOLINTEND
+
+    public:
+        // destructor thunk
+        // NOLINTBEGIN
+#if !defined(LL_PLAT_A)
+        MCNAPI void $destructor();
+#endif
         // NOLINTEND
     };
-
-    using EntityBucket = ::std::vector<::CompoundTag>;
-
-    using EntityBuckets = ::std::unordered_map<::std::string, ::std::vector<::CompoundTag>>;
 
 public:
     // member variables
     // NOLINTBEGIN
-    ::ll::TypedStorage<8, 64, ::std::unordered_map<::std::string, ::std::vector<::CompoundTag>>> mEntities;
+    ::std::unordered_map<::std::string, ::std::vector<::CompoundTag>> mEntities;
     // NOLINTEND
 
 public:
@@ -83,6 +109,8 @@ public:
     virtual void save(::CompoundTag& parentTag, ::SaveContext const&) const /*override*/;
 
     virtual void load(::CompoundTag const& parentTag, ::ILevel& level, ::BlockActorVersion version) /*override*/;
+
+    virtual ~EntityStorageBlockActorComponent() /*override*/ = default;
     // NOLINTEND
 
 public:
@@ -116,10 +144,24 @@ public:
     // NOLINTEND
 
 public:
+    // special member functions without symbols
+    // NOLINTBEGIN
+    EntityStorageBlockActorComponent() = default;
+    // NOLINTEND
+
+public:
     // static functions
     // NOLINTBEGIN
-#ifdef LL_PLAT_S
+#if !defined(LL_PLAT_C)
     MCNAPI static ::std::unique_ptr<::EntityStorageBlockActorComponent> tryCreateFor(::BlockType const& blockType);
+#endif
+    // NOLINTEND
+
+public:
+    // destructor thunk
+    // NOLINTBEGIN
+#if defined(LL_PLAT_A)
+    MCNAPI void $destructor();
 #endif
     // NOLINTEND
 
@@ -129,8 +171,6 @@ public:
     MCNAPI void $save(::CompoundTag& parentTag, ::SaveContext const&) const;
 
     MCNAPI void $load(::CompoundTag const& parentTag, ::ILevel& level, ::BlockActorVersion version);
-
-
     // NOLINTEND
 
 public:

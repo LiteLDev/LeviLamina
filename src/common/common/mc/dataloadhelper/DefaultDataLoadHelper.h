@@ -58,54 +58,54 @@ public:
     virtual bool shouldResetTime() /*override*/;
 
     virtual ::DataLoadHelperType getType() const /*override*/;
+
+    virtual ~DefaultDataLoadHelper() /*override*/ = default;
     // NOLINTEND
 
 public:
     // virtual function thunks
     // NOLINTBEGIN
-    MCFOLD ::Vec3 $loadPosition(::Vec3 const& position);
+    LL_PLATVAL_CA(MCFOLD, MCNAPI)::Vec3 $loadPosition(::Vec3 const& position);
 
-    MCFOLD ::BlockPos $loadBlockPosition(::BlockPos const& blockPos);
+    LL_PLATVAL_CA(MCFOLD, MCNAPI)::BlockPos $loadBlockPosition(::BlockPos const& blockPos);
 
-    MCFOLD ::BlockPos $loadBlockPositionOffset(::BlockPos const& blockPosOffset);
+    LL_PLATVAL_CA(MCFOLD, MCNAPI)::BlockPos $loadBlockPositionOffset(::BlockPos const& blockPosOffset);
 
-    MCFOLD float $loadRotationDegreesX(float x);
+    LL_PLATVAL_CA(MCFOLD, MCNAPI) float $loadRotationDegreesX(float x);
 
-    MCFOLD float $loadRotationDegreesY(float y);
+    LL_PLATVAL_CA(MCFOLD, MCNAPI) float $loadRotationDegreesY(float y);
 
-    MCFOLD float $loadRotationRadiansX(float x);
+    LL_PLATVAL_CA(MCFOLD, MCNAPI) float $loadRotationRadiansX(float x);
 
-    MCFOLD float $loadRotationRadiansY(float y);
+    LL_PLATVAL_CA(MCFOLD, MCNAPI) float $loadRotationRadiansY(float y);
 
-    MCFOLD uchar $loadFacingID(uchar facing);
+    LL_PLATVAL_CA(MCFOLD, MCNAPI) uchar $loadFacingID(uchar facing);
 
-    MCFOLD ::Vec3 $loadDirection(::Vec3 const& direction);
+    LL_PLATVAL_CA(MCFOLD, MCNAPI)::Vec3 $loadDirection(::Vec3 const& direction);
 
-    MCFOLD ::Direction::Type $loadDirection(::Direction::Type direction);
+    LL_PLATVAL_CA(MCFOLD, MCNAPI)::Direction::Type $loadDirection(::Direction::Type direction);
 
-    MCFOLD ::Rotation $loadRotation(::Rotation rotation);
+    LL_PLATVAL_CA(MCFOLD, MCNAPI)::Rotation $loadRotation(::Rotation rotation);
 
-    MCFOLD ::Mirror $loadMirror(::Mirror mirror);
+    LL_PLATVAL_CA(MCFOLD, MCNAPI)::Mirror $loadMirror(::Mirror mirror);
 
-    MCFOLD ::ActorUniqueID $loadActorUniqueID(::ActorUniqueID id);
+    LL_PLATVAL_CA(MCFOLD, MCNAPI)::ActorUniqueID $loadActorUniqueID(::ActorUniqueID id);
 
-    MCFOLD ::ActorUniqueID $loadOwnerID(::ActorUniqueID id);
+    LL_PLATVAL_CA(MCFOLD, MCNAPI)::ActorUniqueID $loadOwnerID(::ActorUniqueID id);
 
-    MCAPI ::InternalComponentRegistry::ComponentInfo const* $loadActorInternalComponentInfo(
+    LL_PLATVAL_CA(MCAPI, MCNAPI)::InternalComponentRegistry::ComponentInfo const* $loadActorInternalComponentInfo(
         ::std::unordered_map<::HashedString, ::InternalComponentRegistry::ComponentInfo> const& registry,
         ::std::string const&                                                                    componentName
     );
 
-    MCFOLD bool $shouldResetTime();
+    LL_PLATVAL_CA(MCFOLD, MCNAPI) bool $shouldResetTime();
 
-    MCFOLD ::DataLoadHelperType $getType() const;
-
-
+    LL_PLATVAL_CA(MCFOLD, MCNAPI)::DataLoadHelperType $getType() const;
     // NOLINTEND
 
 public:
     // vftables
     // NOLINTBEGIN
-    MCAPI static void** $vftable();
+    LL_PLATVAL_CA(MCAPI, MCNAPI) static void** $vftable();
     // NOLINTEND
 };

@@ -13,14 +13,17 @@ struct CraftingTableComponent {
 public:
     // member variables
     // NOLINTBEGIN
-    ::ll::TypedStorage<8, 32, ::std::string>                mTableName;
-    ::ll::TypedStorage<8, 24, ::std::vector<::std::string>> mCraftingTags;
+    ::std::string                mTableName;
+    ::std::vector<::std::string> mCraftingTags;
     // NOLINTEND
 
 public:
     // member functions
     // NOLINTBEGIN
-    MCNAPI bool operator==(::SharedTypes::v1_26_20::BlockDefinition::CraftingTableComponent const&) const;
+    MCNAPI ~CraftingTableComponent();
+
+    LL_PLATVAL_CA(MCFOLD, MCNAPI)
+    bool operator==(::SharedTypes::v1_26_20::BlockDefinition::CraftingTableComponent const&) const;
     // NOLINTEND
 
 public:
@@ -32,11 +35,21 @@ public:
 public:
     // static variables
     // NOLINTBEGIN
+#if !defined(LL_PLAT_A)
     MCNAPI static ::std::string_view const& CraftingTagsId();
+#endif
 
-    MCNAPI static ::std::string_view const& NameId();
+    LL_PLATVAL_CA(MCAPI, MCNAPI) static ::std::string_view const& NameId();
 
+#if !defined(LL_PLAT_A)
     MCNAPI static ::std::string_view const& TableNameId();
+#endif
+    // NOLINTEND
+
+public:
+    // destructor thunk
+    // NOLINTBEGIN
+    MCNAPI void $destructor();
     // NOLINTEND
 };
 

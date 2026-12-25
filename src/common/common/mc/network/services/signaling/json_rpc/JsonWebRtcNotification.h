@@ -19,15 +19,63 @@ public:
     public:
         // member variables
         // NOLINTBEGIN
-        ::ll::TypedStorage<8, 32, ::std::string> mInnerMessage;
-        ::ll::TypedStorage<8, 32, ::std::string> mToPlayerId;
+        ::std::string mInnerMessage;
+        ::std::string mToPlayerId;
+        // NOLINTEND
+
+    public:
+        // member functions
+        // NOLINTBEGIN
+#if !defined(LL_PLAT_A)
+        MCNAPI Params(::JsonRpc::JsonWebRtcNotification::Params const&);
+#endif
+
+        MCNAPI ~Params();
+
+#if !defined(LL_PLAT_A)
+        MCNAPI ::JsonRpc::JsonWebRtcNotification::Params& operator=(::JsonRpc::JsonWebRtcNotification::Params&&);
+#endif
+        // NOLINTEND
+
+    public:
+        // prevent constructor by default
+        // NOLINTBEGIN
+#if !defined(LL_PLAT_A)
+        Params& operator=(Params const&);
+#endif
+        // NOLINTEND
+
+    public:
+        // constructor thunks
+        // NOLINTBEGIN
+#if !defined(LL_PLAT_A)
+        MCNAPI void* $constructor(::JsonRpc::JsonWebRtcNotification::Params const&);
+#endif
+        // NOLINTEND
+
+    public:
+        // destructor thunk
+        // NOLINTBEGIN
+        MCNAPI void $destructor();
         // NOLINTEND
     };
 
 public:
     // member variables
     // NOLINTBEGIN
-    ::ll::TypedStorage<8, 64, ::JsonRpc::JsonWebRtcNotification::Params> mParams;
+    ::JsonRpc::JsonWebRtcNotification::Params mParams;
+    // NOLINTEND
+
+public:
+    // special member functions without symbols
+    // NOLINTBEGIN
+    JsonWebRtcNotification(::std::string const&, ::std::string const&);
+    // NOLINTEND
+
+public:
+    // prevent constructor by default
+    // NOLINTBEGIN
+    JsonWebRtcNotification();
     // NOLINTEND
 };
 

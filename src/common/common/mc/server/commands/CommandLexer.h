@@ -51,29 +51,49 @@ public:
     public:
         // member variables
         // NOLINTBEGIN
-        ::ll::TypedStorage<8, 8, char const*>               text;
-        ::ll::TypedStorage<4, 4, uint>                      length;
-        ::ll::TypedStorage<4, 4, ::CommandLexer::TokenType> type;
+        char const*               text;
+        uint                      length;
+        ::CommandLexer::TokenType type;
         // NOLINTEND
     };
 
 public:
     // member variables
     // NOLINTBEGIN
-    ::ll::TypedStorage<8, 8, ::std::string const&>   mInput;
-    ::ll::TypedStorage<8, 16, ::CommandLexer::Token> mToken;
-    ::ll::TypedStorage<1, 1, bool const>             mIsCodeBuilderEnabled;
+    ::std::string const&  mInput;
+    ::CommandLexer::Token mToken;
+    bool const            mIsCodeBuilderEnabled;
     // NOLINTEND
-
-public:
-    // prevent constructor by default
-    CommandLexer& operator=(CommandLexer const&);
-    CommandLexer(CommandLexer const&);
-    CommandLexer();
 
 public:
     // member functions
     // NOLINTBEGIN
     MCNAPI void step();
+    // NOLINTEND
+
+public:
+    // special member functions without symbols
+    // NOLINTBEGIN
+    CommandLexer(::CommandLexer const&) = default;
+
+    CommandLexer(::std::string const&, bool);
+
+    ~CommandLexer() = default;
+
+    ::CommandLexer& operator=(::CommandLexer const&) = default;
+    // NOLINTEND
+
+public:
+    // prevent constructor by default
+    // NOLINTBEGIN
+    CommandLexer();
+    // NOLINTEND
+
+public:
+    // static functions
+    // NOLINTBEGIN
+#if defined(LL_PLAT_A)
+    MCNAPI static bool isIdentifierCharacter(char c);
+#endif
     // NOLINTEND
 };

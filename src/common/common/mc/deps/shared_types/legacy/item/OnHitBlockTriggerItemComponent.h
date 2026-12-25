@@ -16,7 +16,7 @@ struct OnHitBlockTriggerItemComponent {
 public:
     // member variables
     // NOLINTBEGIN
-    ::ll::TypedStorage<8, 96, ::std::optional<::SharedTypes::Legacy::DefinitionTrigger>> mOnHitBlock;
+    ::std::optional<::SharedTypes::Legacy::DefinitionTrigger> mOnHitBlock;
     // NOLINTEND
 
 public:

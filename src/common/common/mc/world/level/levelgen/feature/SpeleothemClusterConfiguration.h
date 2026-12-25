@@ -19,22 +19,25 @@ struct SpeleothemClusterConfiguration {
 public:
     // member variables
     // NOLINTBEGIN
-    ::ll::TypedStorage<8, 8, ::HashedString const&>                                                mBaseBlock;
-    ::ll::TypedStorage<8, 8, ::HashedString const&>                                                mSpeleothemBlock;
-    ::ll::TypedStorage<8, 8, ::std::vector<::std::reference_wrapper<::HashedString const>> const&> mReplaceableBlocks;
-    ::ll::TypedStorage<8, 8, ::SharedTypes::IntRange const&>                                       mHeightRange;
-    ::ll::TypedStorage<4, 16, ::ValueProviders::ClampedNormalFloat const>                          mWetness;
-    ::ll::TypedStorage<4, 8, ::ValueProviders::UniformInt const>                                   mRadius;
-    ::ll::TypedStorage<4, 8, ::ValueProviders::UniformFloat const>                                 mDensity;
-    ::ll::TypedStorage<4, 4, int const>                                                            mVerticalSearchRange;
-    ::ll::TypedStorage<4, 4, ::SpeleothemClusterPlacementMode const>                               mPlacementMode;
-    ::ll::TypedStorage<1, 1, bool const>                                                           mAllowWaterPlacement;
-    ::ll::TypedStorage<8, 64, ::std::function<::Block const&(::Block const&)> const> mBaseBlockTransformer;
+    ::HashedString const&                                                mBaseBlock;
+    ::HashedString const&                                                mSpeleothemBlock;
+    ::std::vector<::std::reference_wrapper<::HashedString const>> const& mReplaceableBlocks;
+    ::SharedTypes::IntRange const&                                       mHeightRange;
+    ::ValueProviders::ClampedNormalFloat const                           mWetness;
+    ::ValueProviders::UniformInt const                                   mRadius;
+    ::ValueProviders::UniformFloat const                                 mDensity;
+    int const                                                            mVerticalSearchRange;
+    ::SpeleothemClusterPlacementMode const                               mPlacementMode;
+    bool const                                                           mAllowWaterPlacement;
+    ::std::function<::Block const&(::Block const&)> const                mBaseBlockTransformer;
     // NOLINTEND
 
 public:
     // prevent constructor by default
+    // NOLINTBEGIN
+#if !defined(LL_PLAT_A)
     SpeleothemClusterConfiguration& operator=(SpeleothemClusterConfiguration const&);
-    SpeleothemClusterConfiguration(SpeleothemClusterConfiguration const&);
     SpeleothemClusterConfiguration();
+#endif
+    // NOLINTEND
 };

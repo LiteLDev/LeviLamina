@@ -8,9 +8,9 @@ struct AvoidanceCache {
 public:
     // member variables
     // NOLINTBEGIN
-    ::ll::TypedStorage<4, 12, ::glm::vec3> mTargetPos;
-    ::ll::TypedStorage<4, 4, float>        mDistanceConstraint;
-    ::ll::TypedStorage<4, 4, float>        mDistanceToTarget;
+    ::glm::vec3 mTargetPos;
+    float       mDistanceConstraint;
+    float       mDistanceToTarget;
     // NOLINTEND
 };
 

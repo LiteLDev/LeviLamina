@@ -13,7 +13,7 @@ struct BlockSoundJsonComponent {
 public:
     // member variables
     // NOLINTBEGIN
-    ::ll::TypedStorage<8, 32, ::std::string> mSoundType;
+    ::std::string mSoundType;
     // NOLINTEND
 
 public:
@@ -25,9 +25,11 @@ public:
 public:
     // static variables
     // NOLINTBEGIN
-    MCNAPI static ::std::string_view const& NameId();
+    LL_PLATVAL_CA(MCAPI, MCNAPI) static ::std::string_view const& NameId();
 
+#if !defined(LL_PLAT_A)
     MCNAPI static ::std::string_view const& SoundId();
+#endif
     // NOLINTEND
 };
 

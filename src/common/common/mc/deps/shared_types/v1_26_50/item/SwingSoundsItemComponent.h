@@ -8,7 +8,9 @@
 // auto generated forward declare list
 // clang-format off
 namespace SharedTypes::v1_21_90 { struct SwingSoundsItemComponent; }
+#if !defined(LL_PLAT_A)
 namespace cereal { struct ReflectionCtx; }
+#endif
 // clang-format on
 
 namespace SharedTypes::v1_26_50 {
@@ -17,21 +19,23 @@ struct SwingSoundsItemComponent {
 public:
     // member variables
     // NOLINTBEGIN
-    ::ll::TypedStorage<8, 40, ::std::optional<::SharedTypes::Versionless::SoundEventName>> mAttackMissSound;
-    ::ll::TypedStorage<8, 40, ::std::optional<::SharedTypes::Versionless::SoundEventName>> mAttackHitSound;
-    ::ll::TypedStorage<8, 40, ::std::optional<::SharedTypes::Versionless::SoundEventName>> mAttackCriticalHitSound;
+    ::std::optional<::SharedTypes::Versionless::SoundEventName> mAttackMissSound;
+    ::std::optional<::SharedTypes::Versionless::SoundEventName> mAttackHitSound;
+    ::std::optional<::SharedTypes::Versionless::SoundEventName> mAttackCriticalHitSound;
     // NOLINTEND
 
 public:
     // member functions
     // NOLINTBEGIN
-    MCNAPI ~SwingSoundsItemComponent();
+    LL_PLATVAL_CA(MCAPI, MCNAPI) ~SwingSoundsItemComponent();
     // NOLINTEND
 
 public:
     // static functions
     // NOLINTBEGIN
+#if !defined(LL_PLAT_A)
     MCNAPI static void bindType(::cereal::ReflectionCtx& ctx);
+#endif
 
     MCNAPI static void upgrade(
         ::SharedTypes::v1_21_90::SwingSoundsItemComponent const& old,
@@ -42,13 +46,15 @@ public:
 public:
     // static variables
     // NOLINTBEGIN
-    MCNAPI static ::std::string_view const& NAME();
+#if !defined(LL_PLAT_A)
+    MCAPI static ::std::string_view const& NAME();
+#endif
     // NOLINTEND
 
 public:
     // destructor thunk
     // NOLINTBEGIN
-    MCNAPI void $dtor();
+    LL_PLATVAL_CA(MCFOLD, MCNAPI) void $destructor();
     // NOLINTEND
 };
 

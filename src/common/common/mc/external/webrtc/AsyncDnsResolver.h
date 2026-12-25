@@ -3,12 +3,13 @@
 #include "mc/_HeaderOutputPredefine.h"
 
 // auto generated inclusion list
-#include "mc/external/absl/AnyInvocable.h"
 #include "mc/external/webrtc/AsyncDnsResolverInterface.h"
 #include "mc/external/webrtc/RefCountedBase.h"
+#include "mc/external/webrtc/RefCounter.h"
 
 // auto generated forward declare list
 // clang-format off
+namespace absl { template <typename T0> class AnyInvocable; }
 namespace webrtc { class AsyncDnsResolverResult; }
 namespace webrtc { class SocketAddress; }
 // clang-format on
@@ -27,28 +28,38 @@ public:
     public:
         // State inner types define
         enum class Status : int {
-            KActive   = 0,
-            KFinished = 1,
-            KDead     = 2,
+            kActive   = 0,
+            kFinished = 1,
+            kDead     = 2,
         };
 
     public:
         // member variables
         // NOLINTBEGIN
-        ::ll::UntypedStorage<8, 40> mUnk2d94c8;
-        ::ll::UntypedStorage<4, 4>  mUnk4288d0;
+        ::ll::UntypedStorage<LL_PLATVAL_CA(8, 4), 40> mUnk682b38;
+        ::ll::UntypedStorage<4, 4>                    mUnkb8cd55;
         // NOLINTEND
-
-    public:
-        // prevent constructor by default
-        State& operator=(State const&);
-        State(State const&);
-        State();
 
     public:
         // virtual functions
         // NOLINTBEGIN
         virtual ~State() /*override*/ = default;
+        // NOLINTEND
+
+    public:
+        // prevent constructor by default
+        // NOLINTBEGIN
+        State& operator=(State const&);
+        State();
+        State(State const&);
+        // NOLINTEND
+
+    public:
+        // destructor thunk
+        // NOLINTBEGIN
+#if defined(LL_PLAT_A)
+        MCNAPI void $destructor();
+#endif
         // NOLINTEND
 
     public:
@@ -61,26 +72,27 @@ public:
 public:
     // member variables
     // NOLINTBEGIN
-    ::ll::UntypedStorage<8, 8>   mUnkfbf043;
-    ::ll::UntypedStorage<8, 8>   mUnk7ea644;
-    ::ll::UntypedStorage<8, 128> mUnkeb6b56;
-    ::ll::UntypedStorage<8, 32>  mUnk1f0e61;
+    ::ll::UntypedStorage<8, 8>                       mUnk8fd107;
+    ::ll::UntypedStorage<8, 8>                       mUnk49bbd7;
+    ::ll::UntypedStorage<8, LL_PLATVAL_CA(128, 112)> mUnkc0c74f;
+    ::ll::UntypedStorage<LL_PLATVAL_CA(8, 16), 32>   mUnkff1514;
     // NOLINTEND
-
-public:
-    // prevent constructor by default
-    AsyncDnsResolver& operator=(AsyncDnsResolver const&);
-    AsyncDnsResolver(AsyncDnsResolver const&);
 
 public:
     // virtual functions
     // NOLINTBEGIN
-    virtual ~AsyncDnsResolver() /*override*/ = default;
+    virtual ~AsyncDnsResolver() /*override*/;
+
+#if defined(LL_PLAT_A)
+    virtual void Start(::webrtc::SocketAddress const& addr, ::absl::AnyInvocable<void()> callback) /*override*/;
+#endif
 
     virtual void
     Start(::webrtc::SocketAddress const& addr, int family, ::absl::AnyInvocable<void()> callback) /*override*/;
 
-    virtual void Start(::webrtc::SocketAddress const& addr, ::absl::AnyInvocable<void()> callback) /*override*/;
+#if !defined(LL_PLAT_A)
+    virtual void Start(::webrtc::SocketAddress const&, ::absl::AnyInvocable<void()>) /*override*/;
+#endif
 
     virtual ::webrtc::AsyncDnsResolverResult const& result() const /*override*/;
     // NOLINTEND
@@ -92,21 +104,40 @@ public:
     // NOLINTEND
 
 public:
+    // prevent constructor by default
+    // NOLINTBEGIN
+    AsyncDnsResolver& operator=(AsyncDnsResolver const&);
+    AsyncDnsResolver(AsyncDnsResolver const&);
+    // NOLINTEND
+
+public:
     // constructor thunks
     // NOLINTBEGIN
-    MCNAPI void* $ctor();
+    MCNAPI void* $constructor();
+    // NOLINTEND
+
+public:
+    // destructor thunk
+    // NOLINTBEGIN
+#if defined(LL_PLAT_A)
+    MCNAPI void $destructor();
+#endif
     // NOLINTEND
 
 public:
     // virtual function thunks
     // NOLINTBEGIN
+#if defined(LL_PLAT_A)
+    MCNAPI void $Start(::webrtc::SocketAddress const& addr, ::absl::AnyInvocable<void()> callback);
+#endif
+
     MCNAPI void $Start(::webrtc::SocketAddress const& addr, int family, ::absl::AnyInvocable<void()> callback);
 
-    MCNAPI void $Start(::webrtc::SocketAddress const& addr, ::absl::AnyInvocable<void()> callback);
+#if !defined(LL_PLAT_A)
+    MCNAPI void $Start(::webrtc::SocketAddress const&, ::absl::AnyInvocable<void()>);
+#endif
 
     MCNAPI ::webrtc::AsyncDnsResolverResult const& $result() const;
-
-
     // NOLINTEND
 
 public:

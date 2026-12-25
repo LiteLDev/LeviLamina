@@ -4,13 +4,13 @@
 
 // auto generated inclusion list
 #include "mc/world/level/BlockPos.h"
-#include "mc/world/level/block/actor/BlockActor.h"
 #include "mc/world/level/block/actor/VanillaBlockActor.h"
 #include "mc/world/phys/AABB.h"
 
 // auto generated forward declare list
 // clang-format off
 class Block;
+class BlockActor;
 class BlockActorDataPacket;
 class BlockSource;
 class CompoundTag;
@@ -19,31 +19,29 @@ class IConstBlockSource;
 class ILevel;
 class PistonBlockActor;
 class SaveContext;
+#if !defined(LL_PLAT_S)
 class Vec3;
+#endif
 // clang-format on
 
 class MovingBlockActor : public ::VanillaBlockActor {
 public:
     // member variables
     // NOLINTBEGIN
-    ::ll::TypedStorage<8, 8, ::Block const*>                   mWrappedBlock;
-    ::ll::TypedStorage<8, 8, ::Block const*>                   mWrappedExtraBlock;
-    ::ll::TypedStorage<8, 16, ::std::shared_ptr<::BlockActor>> mWrappedBlockActor;
-    ::ll::TypedStorage<4, 12, ::BlockPos>                      mPistonBlockPos;
-    ::ll::TypedStorage<1, 1, bool>                             mPistonBlockExpanding;
-    ::ll::TypedStorage<4, 24, ::AABB>                          mCollisionShape;
-    ::ll::TypedStorage<1, 1, bool>                             mPreserved;
-    ::ll::TypedStorage<4, 4, int>                              mPreservedLifespan;
+    ::Block const*                  mWrappedBlock;
+    ::Block const*                  mWrappedExtraBlock;
+    ::std::shared_ptr<::BlockActor> mWrappedBlockActor;
+    ::BlockPos                      mPistonBlockPos;
+    bool                            mPistonBlockExpanding;
+    ::AABB                          mCollisionShape;
+    bool                            mPreserved;
+    int                             mPreservedLifespan;
     // NOLINTEND
-
-public:
-    // prevent constructor by default
-    MovingBlockActor();
 
 public:
     // virtual functions
     // NOLINTBEGIN
-    virtual ~MovingBlockActor() /*override*/ = default;
+    virtual ~MovingBlockActor() /*override*/;
 
     virtual void load(::ILevel& level, ::CompoundTag const& tag, ::DataLoadHelper& dataLoadHelper) /*override*/;
 
@@ -59,31 +57,63 @@ public:
 public:
     // member functions
     // NOLINTBEGIN
-    MCAPI explicit MovingBlockActor(::BlockPos const& pos);
+    LL_PLATVAL_CA(MCAPI, MCNAPI) explicit MovingBlockActor(::BlockPos const& pos);
 
-    MCAPI ::std::pair<::AABB, ::AABB> _getWrappedBlockCollisionShapes(::IConstBlockSource const& region) const;
+#if defined(LL_PLAT_A)
+    MCNAPI ::PistonBlockActor const* _getPistonBlock(::IConstBlockSource const& region) const;
+#endif
+
+    LL_PLATVAL_CA(MCAPI, MCNAPI)::std::pair<::AABB, ::AABB> _getWrappedBlockCollisionShapes(
+        ::IConstBlockSource const& region
+    ) const;
 
     MCNAPI bool _shouldPreserve(::BlockSource& region);
 
-#ifdef LL_PLAT_C
-    MCAPI ::Vec3 getDrawPos(::IConstBlockSource const& region, float a) const;
+#if !defined(LL_PLAT_S)
+    LL_PLATVAL_CA(MCAPI, MCNAPI)::Vec3 getDrawPos(::IConstBlockSource const& region, float a) const;
 #endif
 
-    MCAPI void moveCollidedEntities(::PistonBlockActor& pistonBlock, ::BlockSource& region);
+#if defined(LL_PLAT_A)
+    MCNAPI ::Block const& getWrappedBlock() const;
+
+    MCNAPI ::BlockActor* getWrappedBlockActor();
+
+    MCNAPI ::Block const& getWrappedExtraBlock();
+#endif
+
+    LL_PLATVAL_CA(MCAPI, MCNAPI) void moveCollidedEntities(::PistonBlockActor& pistonBlock, ::BlockSource& region);
+    // NOLINTEND
+
+public:
+    // prevent constructor by default
+    // NOLINTBEGIN
+    MovingBlockActor();
     // NOLINTEND
 
 public:
     // static functions
     // NOLINTBEGIN
-#ifdef LL_PLAT_C
+#if !defined(LL_PLAT_S)
     MCNAPI static bool isPreserved(::BlockActor const& blockActor, ::BlockSource& region);
+#endif
+
+#if defined(LL_PLAT_A)
+    MCNAPI static bool shouldPreserve(::BlockActor& blockActor, ::BlockSource& region);
 #endif
     // NOLINTEND
 
 public:
     // constructor thunks
     // NOLINTBEGIN
-    MCAPI void* $ctor(::BlockPos const& pos);
+    LL_PLATVAL_CA(MCAPI, MCNAPI) void* $constructor(::BlockPos const& pos);
+    // NOLINTEND
+
+public:
+    // destructor thunk
+    // NOLINTBEGIN
+#if defined(LL_PLAT_A)
+    MCNAPI void $destructor();
+#endif
     // NOLINTEND
 
 public:
@@ -91,26 +121,30 @@ public:
     // NOLINTBEGIN
     MCNAPI void $load(::ILevel& level, ::CompoundTag const& tag, ::DataLoadHelper& dataLoadHelper);
 
-    MCAPI bool $save(::CompoundTag& tag, ::SaveContext const& saveContext) const;
+    LL_PLATVAL_CA(MCAPI, MCNAPI) bool $save(::CompoundTag& tag, ::SaveContext const& saveContext) const;
 
     MCNAPI void $tick(::BlockSource& region);
 
-    MCFOLD ::std::unique_ptr<::BlockActorDataPacket> $_getUpdatePacket(::BlockSource&);
+    LL_PLATVAL_CA(MCFOLD, MCNAPI)::std::unique_ptr<::BlockActorDataPacket> $_getUpdatePacket(::BlockSource&);
 
     MCNAPI void $_onUpdatePacket(::CompoundTag const& data, ::BlockSource& region);
-
-
     // NOLINTEND
 
 public:
     // vftables
     // NOLINTBEGIN
+#if !defined(LL_PLAT_A)
+    MCNAPI static void** $vftableForBlockActor();
+#endif
+
     MCNAPI static void** $vftableForIVanillaMainBlockActorComponent();
 
     MCNAPI static void** $vftableForIVanillaRenderBlockActorComponent();
 
-    MCNAPI static void** $vftableForBlockActor();
-
     MCNAPI static void** $vftableForIVanillaTickBlockActorComponent();
+
+#if defined(LL_PLAT_A)
+    MCNAPI static void** $vftable();
+#endif
     // NOLINTEND
 };

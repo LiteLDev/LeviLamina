@@ -9,6 +9,7 @@ namespace CameraSplineUtils { struct Linear3d; }
 // clang-format on
 
 namespace CameraSplineUtils {
+
 // functions
 // NOLINTBEGIN
 MCNAPI ::std::optional<::CameraSplineUtils::Hermite3d> catmullrom(::std::vector<::glm::vec3> points);

@@ -4,21 +4,26 @@
 
 class KeyboardAction {
 public:
-    // KeyboardAction inner types define
-    enum : int {
-        Keyup   = 0,
-        Keydown = 1,
-    };
-
-public:
     // member variables
     // NOLINTBEGIN
-    ::ll::TypedStorage<4, 4, int>   state;
-    ::ll::TypedStorage<1, 1, uchar> key;
-    ::ll::TypedStorage<4, 4, int>   controllerId;
-    ::ll::TypedStorage<4, 4, int>   lshiftState;
-    ::ll::TypedStorage<4, 4, int>   controlState;
-    ::ll::TypedStorage<4, 4, int>   menuState;
-    ::ll::TypedStorage<1, 1, bool>  isRepeatedEvent;
+    int   state;
+    uchar key;
+    int   controllerId;
+    int   lshiftState;
+    int   controlState;
+    int   menuState;
+    bool  isRepeatedEvent;
+    // NOLINTEND
+
+public:
+    // special member functions without symbols
+    // NOLINTBEGIN
+    KeyboardAction(uchar, int, int, int, int, int, bool);
+    // NOLINTEND
+
+public:
+    // prevent constructor by default
+    // NOLINTBEGIN
+    KeyboardAction();
     // NOLINTEND
 };

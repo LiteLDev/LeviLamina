@@ -8,20 +8,34 @@ struct BorderCellEntry {
 public:
     // member variables
     // NOLINTBEGIN
-    ::ll::UntypedStorage<8, 8>  mUnk51705f;
-    ::ll::UntypedStorage<4, 4>  mUnkf32a1b;
-    ::ll::UntypedStorage<4, 4>  mUnk336062;
-    ::ll::UntypedStorage<8, 40> mUnkd47888;
-    ::ll::UntypedStorage<8, 24> mUnke3d22b;
-    ::ll::UntypedStorage<4, 4>  mUnkbb7ad9;
-    ::ll::UntypedStorage<1, 1>  mUnk92190e;
+    ::ll::UntypedStorage<8, 8>                     mUnk51705f;
+    ::ll::UntypedStorage<4, 4>                     mUnkd8241f;
+    ::ll::UntypedStorage<4, 4>                     mUnkdbf9d8;
+    ::ll::UntypedStorage<8, LL_PLATVAL_CA(40, 48)> mUnk72c3b3;
+    ::ll::UntypedStorage<8, 24>                    mUnk67667d;
+    ::ll::UntypedStorage<4, 4>                     mUnk1aa125;
+    ::ll::UntypedStorage<1, 1>                     mUnk92190e;
+    // NOLINTEND
+
+public:
+    // member functions
+    // NOLINTBEGIN
+    MCNAPI ~BorderCellEntry();
     // NOLINTEND
 
 public:
     // prevent constructor by default
+    // NOLINTBEGIN
     BorderCellEntry& operator=(BorderCellEntry const&);
-    BorderCellEntry(BorderCellEntry const&);
     BorderCellEntry();
+    BorderCellEntry(BorderCellEntry const&);
+    // NOLINTEND
+
+public:
+    // destructor thunk
+    // NOLINTBEGIN
+    MCNAPI void $destructor();
+    // NOLINTEND
 };
 
 } // namespace BlendingDataFactoryUtil

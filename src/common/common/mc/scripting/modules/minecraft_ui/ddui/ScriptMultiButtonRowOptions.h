@@ -13,20 +13,41 @@ struct ScriptMultiButtonRowOptions {
 public:
     // member variables
     // NOLINTBEGIN
-    ::ll::UntypedStorage<8, 48> mUnkceee16;
-    ::ll::UntypedStorage<8, 48> mUnk7996d5;
+    ::ll::UntypedStorage<8, 48> mUnk85364a;
+    ::ll::UntypedStorage<8, 48> mUnkbaa98e;
+    // NOLINTEND
+
+public:
+    // member functions
+    // NOLINTBEGIN
+    MCNAPI ScriptMultiButtonRowOptions(::ScriptModuleMinecraftServerUI::ScriptMultiButtonRowOptions const&);
+
+    MCNAPI ~ScriptMultiButtonRowOptions();
     // NOLINTEND
 
 public:
     // prevent constructor by default
+    // NOLINTBEGIN
     ScriptMultiButtonRowOptions& operator=(ScriptMultiButtonRowOptions const&);
-    ScriptMultiButtonRowOptions(ScriptMultiButtonRowOptions const&);
     ScriptMultiButtonRowOptions();
+    // NOLINTEND
 
 public:
     // static functions
     // NOLINTBEGIN
     MCNAPI static ::Scripting::InterfaceBinding bind();
+    // NOLINTEND
+
+public:
+    // constructor thunks
+    // NOLINTBEGIN
+    MCNAPI void* $constructor(::ScriptModuleMinecraftServerUI::ScriptMultiButtonRowOptions const&);
+    // NOLINTEND
+
+public:
+    // destructor thunk
+    // NOLINTBEGIN
+    MCNAPI void $destructor();
     // NOLINTEND
 };
 

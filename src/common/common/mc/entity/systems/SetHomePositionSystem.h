@@ -8,6 +8,7 @@ class EntitySystems;
 // clang-format on
 
 namespace SetHomePositionSystem {
+
 // functions
 // NOLINTBEGIN
 MCNAPI void registerSystems(::EntitySystems& systemRegistry);

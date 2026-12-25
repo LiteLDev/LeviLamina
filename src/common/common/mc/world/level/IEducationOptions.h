@@ -42,7 +42,5 @@ public:
     MCNAPI bool $isEducationEditionLevel() const;
 
     MCNAPI bool $isEditionCompatible(::EducationEditionOffer eduOffer) const;
-
-
     // NOLINTEND
 };

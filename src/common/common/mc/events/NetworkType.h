@@ -4,7 +4,7 @@
 
 enum class NetworkType : int {
     Local      = 0,
-    Lan        = 1,
+    LAN        = 1,
     External   = 2,
     Friend     = 3,
     Realm      = 4,

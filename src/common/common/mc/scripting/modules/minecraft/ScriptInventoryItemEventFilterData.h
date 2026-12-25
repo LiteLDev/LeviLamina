@@ -16,17 +16,24 @@ struct ScriptInventoryItemEventFilterData {
 public:
     // member variables
     // NOLINTBEGIN
-    ::ll::TypedStorage<8, 8, ::ItemStack&>                                       mItemStack;
-    ::ll::TypedStorage<4, 4, int>                                                mSlot;
-    ::ll::TypedStorage<1, 1, bool>                                               mIsQuantityChangedOnly;
-    ::ll::TypedStorage<4, 4, ::ScriptModuleMinecraft::ScriptPlayerInventoryType> mPlayerInventoryType;
+    ::ItemStack&                                       mItemStack;
+    int                                                mSlot;
+    bool                                               mIsQuantityChangedOnly;
+    ::ScriptModuleMinecraft::ScriptPlayerInventoryType mPlayerInventoryType;
+    // NOLINTEND
+
+public:
+    // special member functions without symbols
+    // NOLINTBEGIN
+    ScriptInventoryItemEventFilterData(::ItemStack&, int, bool, ::ScriptModuleMinecraft::ScriptPlayerInventoryType);
     // NOLINTEND
 
 public:
     // prevent constructor by default
+    // NOLINTBEGIN
     ScriptInventoryItemEventFilterData& operator=(ScriptInventoryItemEventFilterData const&);
-    ScriptInventoryItemEventFilterData(ScriptInventoryItemEventFilterData const&);
     ScriptInventoryItemEventFilterData();
+    // NOLINTEND
 };
 
 } // namespace ScriptModuleMinecraft::EventFilters

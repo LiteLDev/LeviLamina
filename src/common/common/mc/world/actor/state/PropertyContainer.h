@@ -11,7 +11,7 @@
 class CompoundTag;
 class HashedString;
 class PropertyGroup;
-class PropertyMetadata;
+class RenderParams;
 class Tag;
 struct MolangScriptArg;
 struct PropertySyncData;
@@ -22,8 +22,8 @@ class PropertyContainer {
 public:
     // member variables
     // NOLINTBEGIN
-    ::ll::TypedStorage<8, 16, ::gsl::not_null<::std::shared_ptr<::PropertyGroup const>>> mPropertyGroup;
-    ::ll::TypedStorage<8, 104, ::PropertyValues>                                         mValues;
+    ::gsl::not_null<::std::shared_ptr<::PropertyGroup const>> mPropertyGroup;
+    ::PropertyValues                                          mValues;
     // NOLINTEND
 
 public:
@@ -31,8 +31,10 @@ public:
     // NOLINTBEGIN
     MCNAPI void _addDataToCompoundTag(::CompoundTag& compoundTag, ::PropertyMetadata const& propertyMetadata) const;
 
-    MCAPI ::std::optional<uint64>
-    _getPropertyTypeArrayIndex(uint64 propertyNameHash, ::PropertyMetadata::ContainedType propertyType) const;
+    LL_PLATVAL_CA(MCAPI, MCNAPI)::std::optional<uint64> _getPropertyTypeArrayIndex(
+        uint64                            propertyNameHash,
+        ::PropertyMetadata::ContainedType propertyType
+    ) const;
 
     MCNAPI bool _readValueFromTag(::PropertyMetadata const& propertyMetadata, ::Tag const& tag);
 
@@ -40,8 +42,9 @@ public:
 
     MCNAPI bool getMolangValue(uint64 propertyNameHash, ::MolangScriptArg& out) const;
 
-    MCAPI ::std::optional<::std::variant<int, float, bool, ::std::string>>
-    getValueVariant(uint64 propertyNameHash) const;
+    LL_PLATVAL_CA(MCAPI, MCNAPI)::std::optional<::std::variant<int, float, bool, ::std::string>> getValueVariant(
+        uint64 propertyNameHash
+    ) const;
 
     MCNAPI void readLoadedProperties(::CompoundTag const& loadedPropertyTag);
 
@@ -50,5 +53,17 @@ public:
         ::std::string const&                                                  aliasName,
         ::std::string const&                                                  canonicalName
     );
+    // NOLINTEND
+
+public:
+    // special member functions without symbols
+    // NOLINTBEGIN
+    PropertyContainer(::gsl::not_null<::std::shared_ptr<::PropertyGroup const>>, ::RenderParams&);
+    // NOLINTEND
+
+public:
+    // prevent constructor by default
+    // NOLINTBEGIN
+    PropertyContainer();
     // NOLINTEND
 };

@@ -18,20 +18,14 @@ class WorldTemplateLoadingProgressHandler : public ::ProgressHandler {
 public:
     // member variables
     // NOLINTBEGIN
-    ::ll::TypedStorage<8, 8, ::std::unique_ptr<::WorldTemplateLoader>> mWorldTemplateLoader;
-    ::ll::TypedStorage<8, 8, ::SceneFactory&>                          mSceneFactory;
+    ::std::unique_ptr<::WorldTemplateLoader> mWorldTemplateLoader;
+    ::SceneFactory&                          mSceneFactory;
     // NOLINTEND
-
-public:
-    // prevent constructor by default
-    WorldTemplateLoadingProgressHandler& operator=(WorldTemplateLoadingProgressHandler const&);
-    WorldTemplateLoadingProgressHandler(WorldTemplateLoadingProgressHandler const&);
-    WorldTemplateLoadingProgressHandler();
 
 public:
     // virtual functions
     // NOLINTBEGIN
-    virtual ~WorldTemplateLoadingProgressHandler() /*override*/ = default;
+    virtual ~WorldTemplateLoadingProgressHandler() /*override*/;
 
     virtual void onStart(::MinecraftScreenModel& minecraftScreenModel) /*override*/;
 
@@ -48,6 +42,53 @@ public:
     virtual ::std::string getTitleText() const /*override*/;
 
     virtual ::std::string getName() const /*override*/;
+    // NOLINTEND
+
+public:
+    // member functions
+    // NOLINTBEGIN
+#if defined(LL_PLAT_A)
+    MCNAPI WorldTemplateLoadingProgressHandler(
+        ::std::unique_ptr<::WorldTemplateLoader> worldTemplateLoader,
+        ::SceneFactory&                          sceneFactory
+    );
+#endif
+    // NOLINTEND
+
+public:
+    // special member functions without symbols
+    // NOLINTBEGIN
+#if defined(LL_PLAT_C)
+    WorldTemplateLoadingProgressHandler(
+        ::std::unique_ptr<::WorldTemplateLoader> worldTemplateLoader,
+        ::SceneFactory&                          sceneFactory
+    );
+#endif
+    // NOLINTEND
+
+public:
+    // prevent constructor by default
+    // NOLINTBEGIN
+    WorldTemplateLoadingProgressHandler& operator=(WorldTemplateLoadingProgressHandler const&);
+    WorldTemplateLoadingProgressHandler();
+    WorldTemplateLoadingProgressHandler(WorldTemplateLoadingProgressHandler const&);
+    // NOLINTEND
+
+public:
+    // constructor thunks
+    // NOLINTBEGIN
+#if defined(LL_PLAT_A)
+    MCNAPI void*
+    $constructor(::std::unique_ptr<::WorldTemplateLoader> worldTemplateLoader, ::SceneFactory& sceneFactory);
+#endif
+    // NOLINTEND
+
+public:
+    // destructor thunk
+    // NOLINTBEGIN
+#if defined(LL_PLAT_A)
+    MCNAPI void $destructor();
+#endif
     // NOLINTEND
 
 public:

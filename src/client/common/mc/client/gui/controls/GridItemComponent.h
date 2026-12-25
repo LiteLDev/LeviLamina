@@ -14,8 +14,8 @@ class GridItemComponent : public ::UIComponent {
 public:
     // member variables
     // NOLINTBEGIN
-    ::ll::TypedStorage<4, 4, int>          mCollectionIndex;
-    ::ll::TypedStorage<4, 8, ::glm::ivec2> mGridPosition;
+    int          mCollectionIndex;
+    ::glm::ivec2 mGridPosition;
     // NOLINTEND
 
 public:
@@ -24,6 +24,44 @@ public:
     virtual ::std::unique_ptr<::UIComponent> clone(::UIControl& cloneOwner) const /*override*/;
 
     virtual void reset() /*override*/;
+
+    virtual ~GridItemComponent() /*override*/ = default;
+    // NOLINTEND
+
+public:
+    // member functions
+    // NOLINTBEGIN
+#if defined(LL_PLAT_A)
+    MCNAPI explicit GridItemComponent(::UIControl& owner);
+
+    MCNAPI int getCollectionIndex() const;
+
+    MCNAPI ::glm::ivec2 const& getGridPosition() const;
+
+    MCNAPI void setGridPosition(::glm::ivec2 const& position);
+#endif
+    // NOLINTEND
+
+public:
+    // special member functions without symbols
+    // NOLINTBEGIN
+#if defined(LL_PLAT_C)
+    explicit GridItemComponent(::UIControl& owner);
+#endif
+    // NOLINTEND
+
+public:
+    // prevent constructor by default
+    // NOLINTBEGIN
+    GridItemComponent();
+    // NOLINTEND
+
+public:
+    // constructor thunks
+    // NOLINTBEGIN
+#if defined(LL_PLAT_A)
+    MCNAPI void* $constructor(::UIControl& owner);
+#endif
     // NOLINTEND
 
 public:

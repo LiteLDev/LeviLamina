@@ -34,8 +34,16 @@ public:
     public:
         // member variables
         // NOLINTBEGIN
-        ::ll::TypedStorage<1, 1, bool> mBlockFace;
-        ::ll::TypedStorage<1, 1, bool> mVerticalHalf;
+        bool mBlockFace;
+        bool mVerticalHalf;
+        // NOLINTEND
+
+    public:
+        // special member functions without symbols
+        // NOLINTBEGIN
+        EnabledStates() = default;
+
+        EnabledStates(bool, bool);
         // NOLINTEND
     };
 
@@ -52,6 +60,8 @@ public:
         ) const /*override*/;
 
         virtual ::BlockTrait::PlacementCallbackOrder getCallbackOrder() const /*override*/;
+
+        virtual ~UpdateBlockFaceGetPlacementBlockCallback() /*override*/ = default;
         // NOLINTEND
 
     public:
@@ -66,8 +76,14 @@ public:
         ) const;
 
         MCNAPI ::BlockTrait::PlacementCallbackOrder $getCallbackOrder() const;
+        // NOLINTEND
 
-
+    public:
+        // vftables
+        // NOLINTBEGIN
+#if defined(LL_PLAT_A)
+        MCNAPI static void** $vftable();
+#endif
         // NOLINTEND
     };
 
@@ -84,6 +100,8 @@ public:
         ) const /*override*/;
 
         virtual ::BlockTrait::PlacementCallbackOrder getCallbackOrder() const /*override*/;
+
+        virtual ~UpdateVerticalHalfGetPlacementBlockCallback() /*override*/ = default;
         // NOLINTEND
 
     public:
@@ -98,15 +116,21 @@ public:
         ) const;
 
         MCNAPI ::BlockTrait::PlacementCallbackOrder $getCallbackOrder() const;
+        // NOLINTEND
 
-
+    public:
+        // vftables
+        // NOLINTBEGIN
+#if defined(LL_PLAT_A)
+        MCNAPI static void** $vftable();
+#endif
         // NOLINTEND
     };
 
 public:
     // member variables
     // NOLINTBEGIN
-    ::ll::TypedStorage<1, 2, ::BlockTrait::PlacementPosition::EnabledStates> mStates;
+    ::BlockTrait::PlacementPosition::EnabledStates mStates;
     // NOLINTEND
 
 public:
@@ -119,6 +143,28 @@ public:
     virtual ::std::unique_ptr<::CompoundTag> _buildNetworkTag(::cereal::ReflectionCtx const&) const /*override*/;
 
     virtual ::std::string const& _getName() const /*override*/;
+
+    virtual ~PlacementPosition() /*override*/ = default;
+    // NOLINTEND
+
+public:
+    // special member functions without symbols
+    // NOLINTBEGIN
+#if !defined(LL_PLAT_A)
+    PlacementPosition(bool, bool);
+#endif
+
+#if defined(LL_PLAT_A)
+    PlacementPosition(bool const, bool const);
+#endif
+
+    explicit PlacementPosition(::BlockTrait::PlacementPosition::EnabledStates const&);
+    // NOLINTEND
+
+public:
+    // prevent constructor by default
+    // NOLINTBEGIN
+    PlacementPosition();
     // NOLINTEND
 
 public:
@@ -131,8 +177,6 @@ public:
     MCNAPI ::std::unique_ptr<::CompoundTag> $_buildNetworkTag(::cereal::ReflectionCtx const&) const;
 
     MCNAPI ::std::string const& $_getName() const;
-
-
     // NOLINTEND
 
 public:

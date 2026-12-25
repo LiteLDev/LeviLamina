@@ -3,17 +3,18 @@
 #include "mc/_HeaderOutputPredefine.h"
 
 // auto generated inclusion list
-#include "mc/util/CaseInsensitiveHash.h"
 #include "mc/util/CompoundTagUpdaterResult.h"
 
 // auto generated forward declare list
 // clang-format off
 class CompoundTag;
 class CompoundTagUpdater;
-namespace CaseInsensitiveHash { struct CaseInsensitiveCompare; }
+#if defined(LL_PLAT_A)
+class CompoundTagUpdaterNodeBuilder;
+#endif
 // clang-format on
 
-class CompoundTagUpdaterContext {
+class CompoundTagUpdaterContext : public ::ll::IndirectReturn<CompoundTagUpdaterContext> {
 public:
     // CompoundTagUpdaterContext inner types declare
     // clang-format off
@@ -25,43 +26,89 @@ public:
     public:
         // member variables
         // NOLINTBEGIN
-        ::ll::TypedStorage<1, 1, uchar>                                                   mUpdaterVersion;
-        ::ll::TypedStorage<1, 1, bool>                                                    mInFlightUpdate;
-        ::ll::TypedStorage<8, 24, ::std::vector<::std::unique_ptr<::CompoundTagUpdater>>> mUpdaters;
-        ::ll::TypedStorage<8, 24, ::CompoundTagUpdaterAnon::UpdateGroup>                  mRegexNameUpdaters;
-        ::ll::TypedStorage<
-            8,
-            64,
-            ::std::unordered_map<
-                ::std::string,
-                struct ::CompoundTagUpdaterAnon::UpdateGroup,
-                ::Util::CaseInsensitiveHash,
-                ::CaseInsensitiveHash::CaseInsensitiveCompare>>
-            mUpdateByName;
+        uchar                                                  mUpdaterVersion;
+        bool                                                   mInFlightUpdate;
+        ::std::vector<::std::unique_ptr<::CompoundTagUpdater>> mUpdaters;
+        ::ll::UntypedStorage<8, 24>                            mRegexNameUpdaters;
+        ::ll::UntypedStorage<8, LL_PLATVAL_CA(64, 40)>         mUpdateByName;
         // NOLINTEND
 
     public:
         // member functions
         // NOLINTBEGIN
+#if !defined(LL_PLAT_A)
         MCNAPI Impl();
+#endif
+
+#if defined(LL_PLAT_A)
+        MCNAPI ~Impl();
+#endif
         // NOLINTEND
 
     public:
         // constructor thunks
         // NOLINTBEGIN
-        MCNAPI void* $ctor();
+#if !defined(LL_PLAT_A)
+        MCNAPI void* $constructor();
+#endif
+        // NOLINTEND
+
+    public:
+        // destructor thunk
+        // NOLINTBEGIN
+#if defined(LL_PLAT_A)
+        MCNAPI void $destructor();
+#endif
         // NOLINTEND
     };
 
 public:
     // member variables
     // NOLINTBEGIN
-    ::ll::TypedStorage<8, 8, ::gsl::not_null<::std::unique_ptr<::CompoundTagUpdaterContext::Impl>>> mImpl;
+    ::gsl::not_null<::std::unique_ptr<::CompoundTagUpdaterContext::Impl>> mImpl;
     // NOLINTEND
 
 public:
     // member functions
     // NOLINTBEGIN
+#if defined(LL_PLAT_A)
+    MCNAPI CompoundTagUpdaterContext();
+
+    MCNAPI ~CompoundTagUpdaterContext();
+
+    MCNAPI ::CompoundTagUpdaterNodeBuilder addUpdater(uchar const* version);
+
+    MCNAPI ::CompoundTagUpdaterNodeBuilder addUpdater(uchar major, uchar minor, uchar patch);
+
+    MCNAPI uint latestVersion() const;
+#endif
+
     MCNAPI ::CompoundTagUpdaterResult update(::CompoundTag& tag, uint version) const;
+    // NOLINTEND
+
+public:
+    // special member functions without symbols
+    // NOLINTBEGIN
+#if !defined(LL_PLAT_A)
+    CompoundTagUpdaterContext() = default;
+
+    ~CompoundTagUpdaterContext() = default;
+#endif
+    // NOLINTEND
+
+public:
+    // constructor thunks
+    // NOLINTBEGIN
+#if defined(LL_PLAT_A)
+    MCNAPI void* $constructor();
+#endif
+    // NOLINTEND
+
+public:
+    // destructor thunk
+    // NOLINTBEGIN
+#if defined(LL_PLAT_A)
+    MCNAPI void $destructor();
+#endif
     // NOLINTEND
 };

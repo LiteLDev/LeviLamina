@@ -14,7 +14,13 @@ public:
     // NOLINTBEGIN
     virtual char const* getJsonName() const = 0;
 
+#if !defined(LL_PLAT_A)
     virtual ~Description() = default;
+#endif
+
+#if defined(LL_PLAT_A)
+    virtual ~Description();
+#endif
 
     virtual void deserializeData(::DeserializeDataParams deserializeDataParams);
     // NOLINTEND
@@ -28,10 +34,16 @@ public:
     // NOLINTEND
 
 public:
+    // destructor thunk
+    // NOLINTBEGIN
+#if defined(LL_PLAT_A)
+    MCNAPI void $destructor();
+#endif
+    // NOLINTEND
+
+public:
     // virtual function thunks
     // NOLINTBEGIN
     MCNAPI void $deserializeData(::DeserializeDataParams deserializeDataParams);
-
-
     // NOLINTEND
 };

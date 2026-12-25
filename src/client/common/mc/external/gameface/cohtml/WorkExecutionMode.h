@@ -4,9 +4,9 @@
 
 namespace cohtml {
 
-enum class WorkExecutionMode : int {
-    UntilQueueEmpty = 0,
-    UntilQuit       = 1,
+enum class WorkExecutionMode : LL_PLATVAL_SC(uint, int){
+    WEM_UntilQueueEmpty = 0,
+    WEM_UntilQuit       = 1,
 };
 
 }

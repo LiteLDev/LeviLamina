@@ -16,7 +16,13 @@ class IConnectionUpdateCallback {
 public:
     // virtual functions
     // NOLINTBEGIN
+#if !defined(LL_PLAT_A)
     virtual ~IConnectionUpdateCallback() = default;
+#endif
+
+#if defined(LL_PLAT_A)
+    virtual ~IConnectionUpdateCallback();
+#endif
 
     virtual ::Block const& updateConnection(
         ::BlockSource const&      region,
@@ -24,6 +30,14 @@ public:
         ::BlockPos const&         pos,
         ::NeighborBlockDirections directionsToCheck
     ) const = 0;
+    // NOLINTEND
+
+public:
+    // destructor thunk
+    // NOLINTBEGIN
+#if defined(LL_PLAT_A)
+    MCNAPI void $destructor();
+#endif
     // NOLINTEND
 };
 

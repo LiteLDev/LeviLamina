@@ -12,6 +12,7 @@
 // auto generated forward declare list
 // clang-format off
 class BlockPalette;
+class InventoryTransaction;
 class ItemStack;
 class Player;
 // clang-format on
@@ -27,17 +28,12 @@ public:
 public:
     // member variables
     // NOLINTBEGIN
-    ::ll::TypedStorage<4, 4, ::ItemReleaseInventoryTransaction::ActionType> mActionType;
-    ::ll::TypedStorage<4, 4, int>                                           mSlot;
-    ::ll::TypedStorage<8, 96, ::NetworkItemStackDescriptor>                 mItem;
-    ::ll::TypedStorage<4, 12, ::Vec3>                                       mFromPos;
-    ::ll::TypedStorage<1, 1, ::HandSlot>                                    mHand;
+    ::ItemReleaseInventoryTransaction::ActionType mActionType;
+    int                                           mSlot;
+    ::NetworkItemStackDescriptor                  mItem;
+    ::Vec3                                        mFromPos;
+    ::HandSlot                                    mHand;
     // NOLINTEND
-
-public:
-    // prevent constructor by default
-    ItemReleaseInventoryTransaction(ItemReleaseInventoryTransaction const&);
-    ItemReleaseInventoryTransaction();
 
 public:
     // virtual functions
@@ -54,17 +50,51 @@ public:
 public:
     // member functions
     // NOLINTBEGIN
+#if !defined(LL_PLAT_A)
     MCNAPI ::ItemReleaseInventoryTransaction& operator=(::ItemReleaseInventoryTransaction const&);
+#endif
 
     MCNAPI bool operator==(::ItemReleaseInventoryTransaction const& rhs) const;
 
     MCNAPI ::ItemReleaseInventoryTransaction& setSelectedItem(::ItemStack const& item);
+
+#if defined(LL_PLAT_A)
+    MCNAPI ItemReleaseInventoryTransaction(::ItemReleaseInventoryTransaction const&);
+#endif
+    // NOLINTEND
+
+public:
+    // special member functions without symbols
+    // NOLINTBEGIN
+    ItemReleaseInventoryTransaction() = default;
+
+    explicit ItemReleaseInventoryTransaction(::InventoryTransaction const& transaction);
+    // NOLINTEND
+
+public:
+    // prevent constructor by default
+    // NOLINTBEGIN
+#if !defined(LL_PLAT_A)
+    ItemReleaseInventoryTransaction(ItemReleaseInventoryTransaction const&);
+#endif
+
+#if defined(LL_PLAT_A)
+    ItemReleaseInventoryTransaction& operator=(ItemReleaseInventoryTransaction const&);
+#endif
+    // NOLINTEND
+
+public:
+    // constructor thunks
+    // NOLINTBEGIN
+#if defined(LL_PLAT_A)
+    MCNAPI void* $constructor(::ItemReleaseInventoryTransaction const&);
+#endif
     // NOLINTEND
 
 public:
     // destructor thunk
     // NOLINTBEGIN
-    MCNAPI void $dtor();
+    MCNAPI void $destructor();
     // NOLINTEND
 
 public:
@@ -75,8 +105,6 @@ public:
     MCNAPI void $onTransactionError(::Player& player, ::InventoryTransactionError error) const;
 
     MCNAPI ::InventoryTransactionError $handle(::Player& player, bool isSenderAuthority) const;
-
-
     // NOLINTEND
 
 public:

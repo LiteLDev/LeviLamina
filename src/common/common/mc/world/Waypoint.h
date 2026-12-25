@@ -17,12 +17,12 @@ class Waypoint {
 public:
     // member variables
     // NOLINTBEGIN
-    ::ll::TypedStorage<4, 16, ::WorldPosition>                mWorldPos;
-    ::ll::TypedStorage<4, 20, ::std::optional<::mce::Color>>  mColor;
-    ::ll::TypedStorage<8, 40, ::std::optional<::std::string>> mTexturePath;
-    ::ll::TypedStorage<4, 8, ::Vec2>                          mIconSize;
-    ::ll::TypedStorage<1, 1, bool>                            mIsVisible;
-    ::ll::TypedStorage<1, 1, bool>                            mClientPositionAuthority;
+    ::WorldPosition                mWorldPos;
+    ::std::optional<::mce::Color>  mColor;
+    ::std::optional<::std::string> mTexturePath;
+    ::Vec2                         mIconSize;
+    bool                           mIsVisible;
+    bool                           mClientPositionAuthority;
     // NOLINTEND
 
 public:
@@ -48,9 +48,51 @@ public:
     // NOLINTEND
 
 public:
+    // member functions
+    // NOLINTBEGIN
+#if defined(LL_PLAT_A)
+    MCNAPI Waypoint(::std::optional<::mce::Color> const& color, ::WorldPosition worldPosition);
+
+    MCNAPI ::std::optional<::mce::Color> const& getColor() const;
+
+    MCNAPI ::Vec2 const& getIconSize() const;
+
+    MCNAPI ::std::optional<::std::string> const& getTexturePath() const;
+
+    MCNAPI ::WorldPosition const& getWorldPosition() const;
+
+    MCNAPI bool isVisible() const;
+#endif
+    // NOLINTEND
+
+public:
+    // special member functions without symbols
+    // NOLINTBEGIN
+#if !defined(LL_PLAT_A)
+    Waypoint() = default;
+#endif
+
+#if defined(LL_PLAT_A)
+    Waypoint();
+#endif
+
+#if !defined(LL_PLAT_A)
+    Waypoint(::std::optional<::mce::Color> const& color, ::WorldPosition worldPosition);
+#endif
+    // NOLINTEND
+
+public:
+    // constructor thunks
+    // NOLINTBEGIN
+#if defined(LL_PLAT_A)
+    MCNAPI void* $constructor(::std::optional<::mce::Color> const& color, ::WorldPosition worldPosition);
+#endif
+    // NOLINTEND
+
+public:
     // destructor thunk
     // NOLINTBEGIN
-    MCNAPI void $dtor();
+    MCNAPI void $destructor();
     // NOLINTEND
 
 public:
@@ -71,8 +113,6 @@ public:
     MCNAPI ::std::optional<::ActorUniqueID> $tryGetActorID() const;
 
     MCNAPI void $update(::Player const& viewingPlayer);
-
-
     // NOLINTEND
 
 public:

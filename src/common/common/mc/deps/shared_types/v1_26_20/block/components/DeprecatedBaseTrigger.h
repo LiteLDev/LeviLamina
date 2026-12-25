@@ -16,27 +16,42 @@ namespace SharedTypes::v1_26_20::BlockDefinition {
 struct DeprecatedBaseTrigger {
 public:
     // DeprecatedBaseTrigger inner types define
+#if !defined(LL_PLAT_A)
     using CerealHierarchyEqualityOperator = void;
+#endif
 
 public:
     // member variables
     // NOLINTBEGIN
-    ::ll::TypedStorage<8, 32, ::std::string>                         mType;
-    ::ll::TypedStorage<8, 48, ::SharedTypes::Legacy::ExpressionNode> mCondition;
-    ::ll::TypedStorage<2, 2, ::SharedTypes::Legacy::FilterSubject>   mTarget;
+    ::std::string                         mType;
+    ::SharedTypes::Legacy::ExpressionNode mCondition;
+    ::SharedTypes::Legacy::FilterSubject  mTarget;
     // NOLINTEND
-
-public:
-    // prevent constructor by default
-    DeprecatedBaseTrigger& operator=(DeprecatedBaseTrigger const&);
-    DeprecatedBaseTrigger();
 
 public:
     // member functions
     // NOLINTBEGIN
-    MCNAPI DeprecatedBaseTrigger(::SharedTypes::v1_26_20::BlockDefinition::DeprecatedBaseTrigger const&);
+#if !defined(LL_PLAT_A)
+    MCAPI DeprecatedBaseTrigger(::SharedTypes::v1_26_20::BlockDefinition::DeprecatedBaseTrigger const&);
+#endif
 
-    MCNAPI ~DeprecatedBaseTrigger();
+    LL_PLATVAL_CA(MCAPI, MCNAPI) ~DeprecatedBaseTrigger();
+    // NOLINTEND
+
+public:
+    // special member functions without symbols
+    // NOLINTBEGIN
+#if defined(LL_PLAT_A)
+    DeprecatedBaseTrigger();
+#endif
+    // NOLINTEND
+
+public:
+    // prevent constructor by default
+    // NOLINTBEGIN
+#if !defined(LL_PLAT_A)
+    DeprecatedBaseTrigger& operator=(DeprecatedBaseTrigger const&);
+#endif
     // NOLINTEND
 
 public:
@@ -48,13 +63,15 @@ public:
 public:
     // constructor thunks
     // NOLINTBEGIN
-    MCNAPI void* $ctor(::SharedTypes::v1_26_20::BlockDefinition::DeprecatedBaseTrigger const&);
+#if !defined(LL_PLAT_A)
+    MCAPI void* $constructor(::SharedTypes::v1_26_20::BlockDefinition::DeprecatedBaseTrigger const&);
+#endif
     // NOLINTEND
 
 public:
     // destructor thunk
     // NOLINTBEGIN
-    MCNAPI void $dtor();
+    LL_PLATVAL_CA(MCFOLD, MCNAPI) void $destructor();
     // NOLINTEND
 };
 

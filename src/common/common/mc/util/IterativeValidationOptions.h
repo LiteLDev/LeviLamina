@@ -15,9 +15,12 @@ public:
 
 public:
     // prevent constructor by default
+    // NOLINTBEGIN
+#if !defined(LL_PLAT_A)
     IterativeValidationOptions& operator=(IterativeValidationOptions const&);
-    IterativeValidationOptions(IterativeValidationOptions const&);
     IterativeValidationOptions();
+#endif
+    // NOLINTEND
 };
 
 } // namespace Core::JsonUtil

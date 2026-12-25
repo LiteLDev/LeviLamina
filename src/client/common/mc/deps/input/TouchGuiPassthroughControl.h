@@ -9,6 +9,7 @@
 // auto generated forward declare list
 // clang-format off
 class InputEventQueue;
+class RectangleArea;
 class TouchPointResults;
 // clang-format on
 
@@ -16,8 +17,8 @@ class TouchGuiPassthroughControl : public ::TouchControl {
 public:
     // member variables
     // NOLINTBEGIN
-    ::ll::TypedStorage<1, 1, ::ButtonState> mButtonState;
-    ::ll::TypedStorage<4, 4, uint const>    mButtonId;
+    ::ButtonState mButtonState;
+    uint const    mButtonId;
     // NOLINTEND
 
 public:
@@ -27,5 +28,20 @@ public:
 
     virtual void
     tick(::InputEventQueue& eventQueue, ::TouchPointResults& touchPointResults, int yAxisInversionFactor) /*override*/;
+    // NOLINTEND
+
+public:
+    // special member functions without symbols
+    // NOLINTBEGIN
+    TouchGuiPassthroughControl(::std::function<::RectangleArea()>, uint);
+
+    ::TouchGuiPassthroughControl& operator=(::TouchGuiPassthroughControl const&) = default;
+    // NOLINTEND
+
+public:
+    // prevent constructor by default
+    // NOLINTBEGIN
+    TouchGuiPassthroughControl();
+    TouchGuiPassthroughControl(TouchGuiPassthroughControl const&);
     // NOLINTEND
 };

@@ -7,7 +7,7 @@ namespace EduScreenHelpers {
 enum class InstanceType : uchar {
     CreateNew = 0,
     Delete    = 1,
-    Size      = 2,
+    SIZE      = 2,
 };
 
 }

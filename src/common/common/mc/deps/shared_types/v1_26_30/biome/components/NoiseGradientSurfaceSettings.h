@@ -17,32 +17,56 @@ struct NoiseGradientSurfaceSettings {
 public:
     // member variables
     // NOLINTBEGIN
-    ::ll::TypedStorage<8, 32, ::std::optional<::std::vector<::SharedTypes::v1_20_60::BlockSpecifier>>>
-                                                                                           mNonReplaceableBlocks;
-    ::ll::TypedStorage<8, 24, ::std::vector<::SharedTypes::v1_26_30::NoiseBlockSpecifier>> mGradientBlockRanges;
-    ::ll::TypedStorage<8, 64, ::SharedTypes::v1_26_30::NoiseDescriptor>                    mNoiseDescriptor;
+    ::std::optional<::std::vector<::SharedTypes::v1_20_60::BlockSpecifier>> mNonReplaceableBlocks;
+    ::std::vector<::SharedTypes::v1_26_30::NoiseBlockSpecifier>             mGradientBlockRanges;
+    ::SharedTypes::v1_26_30::NoiseDescriptor                                mNoiseDescriptor;
     // NOLINTEND
-
-public:
-    // prevent constructor by default
-    NoiseGradientSurfaceSettings(NoiseGradientSurfaceSettings const&);
-    NoiseGradientSurfaceSettings();
 
 public:
     // member functions
     // NOLINTBEGIN
+    MCNAPI ~NoiseGradientSurfaceSettings();
+
+#if !defined(LL_PLAT_A)
     MCNAPI ::SharedTypes::v1_26_30::SurfaceBuilder::NoiseGradientSurfaceSettings&
     operator=(::SharedTypes::v1_26_30::SurfaceBuilder::NoiseGradientSurfaceSettings const&);
+#endif
 
     MCNAPI bool validateGradientBlockRanges() const;
 
-    MCNAPI ~NoiseGradientSurfaceSettings();
+#if defined(LL_PLAT_A)
+    MCNAPI NoiseGradientSurfaceSettings(::SharedTypes::v1_26_30::SurfaceBuilder::NoiseGradientSurfaceSettings const&);
+
+    MCNAPI ::SharedTypes::v1_26_30::SurfaceBuilder::NoiseGradientSurfaceSettings&
+    operator=(::SharedTypes::v1_26_30::SurfaceBuilder::NoiseGradientSurfaceSettings&&);
+#endif
+    // NOLINTEND
+
+public:
+    // prevent constructor by default
+    // NOLINTBEGIN
+#if !defined(LL_PLAT_A)
+    NoiseGradientSurfaceSettings();
+    NoiseGradientSurfaceSettings(NoiseGradientSurfaceSettings const&);
+#endif
+
+#if defined(LL_PLAT_A)
+    NoiseGradientSurfaceSettings& operator=(NoiseGradientSurfaceSettings const&);
+#endif
+    // NOLINTEND
+
+public:
+    // constructor thunks
+    // NOLINTBEGIN
+#if defined(LL_PLAT_A)
+    MCNAPI void* $constructor(::SharedTypes::v1_26_30::SurfaceBuilder::NoiseGradientSurfaceSettings const&);
+#endif
     // NOLINTEND
 
 public:
     // destructor thunk
     // NOLINTBEGIN
-    MCNAPI void $dtor();
+    MCNAPI void $destructor();
     // NOLINTEND
 };
 

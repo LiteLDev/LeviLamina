@@ -11,10 +11,21 @@ struct WorldTemplatesScreenControllerProxyCallbacks {
 public:
     // member variables
     // NOLINTBEGIN
-    ::ll::TypedStorage<8, 64, ::std::function<void()>> mSelectWorldTab;
-    ::ll::TypedStorage<8, 64, ::std::function<void()>> mSelectRealmsTab;
-    ::ll::TypedStorage<8, 64, ::std::function<void()>> mForceUIUpdate;
-    ::ll::TypedStorage<8, 64, ::std::function<void(::PackIdVersion const&, ::std::function<void(bool)>)>>
-        mCreateWorldTemplate;
+    ::std::function<void()>                                                    mSelectWorldTab;
+    ::std::function<void()>                                                    mSelectRealmsTab;
+    ::std::function<void()>                                                    mForceUIUpdate;
+    ::std::function<void(::PackIdVersion const&, ::std::function<void(bool)>)> mCreateWorldTemplate;
+    // NOLINTEND
+
+public:
+    // member functions
+    // NOLINTBEGIN
+    MCNAPI ~WorldTemplatesScreenControllerProxyCallbacks();
+    // NOLINTEND
+
+public:
+    // destructor thunk
+    // NOLINTBEGIN
+    MCNAPI void $destructor();
     // NOLINTEND
 };

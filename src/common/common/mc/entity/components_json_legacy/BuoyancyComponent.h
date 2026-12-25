@@ -10,35 +10,89 @@
 // clang-format off
 class IConstBlockSource;
 class SemVersion;
-struct StateVectorComponent;
 namespace Json { class Value; }
+struct StateVectorComponent;
 // clang-format on
 
 class BuoyancyComponent {
 public:
     // member variables
     // NOLINTBEGIN
-    ::ll::TypedStorage<4, 4, float>                             mBaseBuoyancy;
-    ::ll::TypedStorage<4, 4, float>                             mDragDownOnRemoval;
-    ::ll::TypedStorage<4, 4, float>                             mBigWaveProbability;
-    ::ll::TypedStorage<4, 4, float>                             mBigWaveSpeedMultiplier;
-    ::ll::TypedStorage<1, 1, ::BuoyancyMovementType>            mMovementType;
-    ::ll::TypedStorage<1, 1, bool>                              mApplyGravity;
-    ::ll::TypedStorage<1, 1, bool>                              mCanAutoStepFromLiquid;
-    ::ll::TypedStorage<8, 8, double>                            mTimer;
-    ::ll::TypedStorage<8, 24, ::std::vector<::BlockDescriptor>> mLiquidBlocks;
+    float                            mBaseBuoyancy;
+    float                            mDragDownOnRemoval;
+    float                            mBigWaveProbability;
+    float                            mBigWaveSpeedMultiplier;
+    ::BuoyancyMovementType           mMovementType;
+    bool                             mApplyGravity;
+    bool                             mCanAutoStepFromLiquid;
+    double                           mTimer;
+    ::std::vector<::BlockDescriptor> mLiquidBlocks;
     // NOLINTEND
 
 public:
     // member functions
     // NOLINTBEGIN
+#if defined(LL_PLAT_A)
+    MCNAPI BuoyancyComponent();
+#endif
+
     MCNAPI ::Json::Value _serialize() const;
 
+#if defined(LL_PLAT_A)
+    MCNAPI bool canAutoStepFromLiquid() const;
+#endif
+
     MCNAPI bool canFloat(::StateVectorComponent const& stateVectorComponent, ::IConstBlockSource const& region) const;
+
+#if defined(LL_PLAT_A)
+    MCNAPI float getBaseBuoyancy() const;
+
+    MCNAPI float getBigWaveProbability() const;
+
+    MCNAPI float getBigWaveSpeedMultiplier() const;
+
+    MCNAPI ::BuoyancyMovementType getMovementType() const;
+
+    MCNAPI double getTimer() const;
+
+    MCNAPI void increaseTimer(float toAdd);
+#endif
 
     MCNAPI void loadData(::std::string const& data, ::SemVersion const& engineVersion);
 
     MCNAPI bool
     needToResurface(::StateVectorComponent const& stateVectorComponent, ::IConstBlockSource const& region) const;
+
+#if defined(LL_PLAT_A)
+    MCNAPI bool shouldApplyGravity() const;
+#endif
+
+#if !defined(LL_PLAT_S)
+    MCNAPI ~BuoyancyComponent();
+#endif
+    // NOLINTEND
+
+public:
+    // special member functions without symbols
+    // NOLINTBEGIN
+#if !defined(LL_PLAT_A)
+    BuoyancyComponent() = default;
+#endif
+    // NOLINTEND
+
+public:
+    // constructor thunks
+    // NOLINTBEGIN
+#if defined(LL_PLAT_A)
+    MCNAPI void* $constructor();
+#endif
+    // NOLINTEND
+
+public:
+    // destructor thunk
+    // NOLINTBEGIN
+#if !defined(LL_PLAT_S)
+    MCNAPI void $destructor();
+#endif
     // NOLINTEND
 };

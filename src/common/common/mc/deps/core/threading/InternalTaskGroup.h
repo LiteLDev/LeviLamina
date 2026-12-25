@@ -3,7 +3,6 @@
 #include "mc/_HeaderOutputPredefine.h"
 
 // auto generated inclusion list
-#include "mc/deps/core/threading/Async.h"
 #include "mc/deps/core/threading/IBackgroundTaskOwner.h"
 #include "mc/deps/core/threading/TaskGroupState.h"
 #include "mc/platform/brstd/move_only_function.h"
@@ -12,6 +11,7 @@
 // clang-format off
 class BackgroundTaskBase;
 class TaskResult;
+namespace Bedrock::Threading { template <typename T0> class Async; }
 struct TaskStartInfo;
 // clang-format on
 
@@ -37,6 +37,8 @@ public:
     virtual void processCoroutines() /*override*/;
 
     virtual void taskComplete(::gsl::not_null<::BackgroundTaskBase*>) /*override*/;
+
+    virtual ~InternalTaskGroup() /*override*/ = default;
     // NOLINTEND
 
 public:
@@ -60,7 +62,13 @@ public:
     MCNAPI void $processCoroutines();
 
     MCNAPI void $taskComplete(::gsl::not_null<::BackgroundTaskBase*>);
+    // NOLINTEND
 
-
+public:
+    // vftables
+    // NOLINTBEGIN
+#if defined(LL_PLAT_A)
+    MCNAPI static void** $vftable();
+#endif
     // NOLINTEND
 };

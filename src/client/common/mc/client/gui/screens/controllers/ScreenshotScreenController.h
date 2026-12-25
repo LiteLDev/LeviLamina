@@ -18,20 +18,16 @@ class ScreenshotScreenController : public ::ClientInstanceScreenController {
 public:
     // member variables
     // NOLINTBEGIN
-    ::ll::TypedStorage<8, 32, ::Core::PathBuffer<::std::string>>      mScreenshotPath;
-    ::ll::TypedStorage<4, 4, ::ui::DirtyFlag>                         mNextTickDirtyFlag;
-    ::ll::TypedStorage<8, 8, ::std::chrono::steady_clock::time_point> mCloseScreenAt;
-    ::ll::TypedStorage<8, 8, ::std::unique_ptr<::TaskGroup>>          mAsyncTaskGroup;
+    ::Core::PathBuffer<::std::string>       mScreenshotPath;
+    ::ui::DirtyFlag                         mNextTickDirtyFlag;
+    ::std::chrono::steady_clock::time_point mCloseScreenAt;
+    ::std::unique_ptr<::TaskGroup>          mAsyncTaskGroup;
     // NOLINTEND
-
-public:
-    // prevent constructor by default
-    ScreenshotScreenController();
 
 public:
     // virtual functions
     // NOLINTBEGIN
-    virtual ~ScreenshotScreenController() /*override*/ = default;
+    virtual ~ScreenshotScreenController() /*override*/;
 
     virtual void addStaticScreenVars(::Json::Value& globalVars) /*override*/;
 
@@ -45,9 +41,23 @@ public:
     // NOLINTEND
 
 public:
+    // prevent constructor by default
+    // NOLINTBEGIN
+    ScreenshotScreenController();
+    // NOLINTEND
+
+public:
     // constructor thunks
     // NOLINTBEGIN
-    MCNAPI void* $ctor(::std::shared_ptr<::ClientInstanceScreenModel> model);
+    MCNAPI void* $constructor(::std::shared_ptr<::ClientInstanceScreenModel> model);
+    // NOLINTEND
+
+public:
+    // destructor thunk
+    // NOLINTBEGIN
+#if defined(LL_PLAT_A)
+    MCNAPI void $destructor();
+#endif
     // NOLINTEND
 
 public:
@@ -56,5 +66,15 @@ public:
     MCNAPI void $addStaticScreenVars(::Json::Value& globalVars);
 
     MCNAPI ::ui::DirtyFlag $tick();
+    // NOLINTEND
+
+public:
+    // vftables
+    // NOLINTBEGIN
+#if defined(LL_PLAT_A)
+    MCNAPI static void** $vftable();
+
+    MCNAPI static void** $vftableForEnableNonOwnerReferences();
+#endif
     // NOLINTEND
 };

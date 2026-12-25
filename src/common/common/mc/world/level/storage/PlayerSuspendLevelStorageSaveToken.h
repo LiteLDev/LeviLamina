@@ -11,33 +11,51 @@ class PlayerSuspendLevelStorageSaveToken {
 public:
     // member variables
     // NOLINTBEGIN
-    ::ll::UntypedStorage<8, 24> mUnkf58512;
-    ::ll::UntypedStorage<8, 16> mUnk1626c0;
+    ::ll::UntypedStorage<8, 24> mUnkeea9d2;
+    ::ll::UntypedStorage<8, 16> mUnkc8e2e5;
     // NOLINTEND
-
-public:
-    // prevent constructor by default
-    PlayerSuspendLevelStorageSaveToken& operator=(PlayerSuspendLevelStorageSaveToken const&);
-    PlayerSuspendLevelStorageSaveToken(PlayerSuspendLevelStorageSaveToken const&);
-    PlayerSuspendLevelStorageSaveToken();
 
 public:
     // member functions
     // NOLINTBEGIN
     MCNAPI explicit PlayerSuspendLevelStorageSaveToken(::EntityContext& entity);
 
+#if defined(LL_PLAT_A)
+    MCNAPI PlayerSuspendLevelStorageSaveToken(::PlayerSuspendLevelStorageSaveToken&&);
+#endif
+
     MCNAPI ~PlayerSuspendLevelStorageSaveToken();
+    // NOLINTEND
+
+public:
+    // special member functions without symbols
+    // NOLINTBEGIN
+    PlayerSuspendLevelStorageSaveToken() = default;
+
+    PlayerSuspendLevelStorageSaveToken(::PlayerSuspendLevelStorageSaveToken const&) = default;
+
+#if !defined(LL_PLAT_A)
+    PlayerSuspendLevelStorageSaveToken(::PlayerSuspendLevelStorageSaveToken&&) = default;
+#endif
+
+    ::PlayerSuspendLevelStorageSaveToken& operator=(::PlayerSuspendLevelStorageSaveToken const&) = default;
+
+    ::PlayerSuspendLevelStorageSaveToken& operator=(::PlayerSuspendLevelStorageSaveToken&&) = default;
     // NOLINTEND
 
 public:
     // constructor thunks
     // NOLINTBEGIN
-    MCNAPI void* $ctor(::EntityContext& entity);
+    MCNAPI void* $constructor(::EntityContext& entity);
+
+#if defined(LL_PLAT_A)
+    MCNAPI void* $constructor(::PlayerSuspendLevelStorageSaveToken&&);
+#endif
     // NOLINTEND
 
 public:
     // destructor thunk
     // NOLINTBEGIN
-    MCNAPI void $dtor();
+    MCNAPI void $destructor();
     // NOLINTEND
 };

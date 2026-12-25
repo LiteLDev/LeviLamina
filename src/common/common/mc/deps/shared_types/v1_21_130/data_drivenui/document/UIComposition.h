@@ -19,24 +19,35 @@ struct UIComposition {
 public:
     // member variables
     // NOLINTBEGIN
-    ::ll::TypedStorage<8, 32, ::SharedTypes::v1_21_130::DataDrivenUI::DocumentDescription> mDescription;
-    ::ll::TypedStorage<8, 40, ::SharedTypes::v1_21_130::DataDrivenUI::AttribsComposition>  mAttribs;
-    ::ll::TypedStorage<8, 24, ::SharedTypes::v1_21_130::DataDrivenUI::CompositionLayout>   mLayout;
+    ::SharedTypes::v1_21_130::DataDrivenUI::DocumentDescription mDescription;
+    ::SharedTypes::v1_21_130::DataDrivenUI::AttribsComposition  mAttribs;
+    ::SharedTypes::v1_21_130::DataDrivenUI::CompositionLayout   mLayout;
     // NOLINTEND
-
-public:
-    // prevent constructor by default
-    UIComposition();
 
 public:
     // member functions
     // NOLINTBEGIN
     MCNAPI UIComposition(::SharedTypes::v1_21_130::DataDrivenUI::UIComposition const&);
 
+    MCNAPI ~UIComposition();
+
+#if !defined(LL_PLAT_A)
     MCNAPI ::SharedTypes::v1_21_130::DataDrivenUI::UIComposition&
     operator=(::SharedTypes::v1_21_130::DataDrivenUI::UIComposition const&);
+#endif
 
-    MCNAPI ~UIComposition();
+#if defined(LL_PLAT_A)
+    MCNAPI ::SharedTypes::v1_21_130::DataDrivenUI::UIComposition&
+    operator=(::SharedTypes::v1_21_130::DataDrivenUI::UIComposition&&);
+#endif
+    // NOLINTEND
+
+public:
+    // prevent constructor by default
+    // NOLINTBEGIN
+#if defined(LL_PLAT_A)
+    UIComposition& operator=(UIComposition const&);
+#endif
     // NOLINTEND
 
 public:
@@ -48,7 +59,9 @@ public:
 public:
     // static variables
     // NOLINTBEGIN
+#if !defined(LL_PLAT_A)
     MCNAPI static ::std::string_view const& UI_COMPOSITION_PAYLOAD_KEY();
+#endif
 
     MCNAPI static ::SemVersionConstant const& VERSION();
     // NOLINTEND
@@ -56,13 +69,13 @@ public:
 public:
     // constructor thunks
     // NOLINTBEGIN
-    MCNAPI void* $ctor(::SharedTypes::v1_21_130::DataDrivenUI::UIComposition const&);
+    MCNAPI void* $constructor(::SharedTypes::v1_21_130::DataDrivenUI::UIComposition const&);
     // NOLINTEND
 
 public:
     // destructor thunk
     // NOLINTBEGIN
-    MCNAPI void $dtor();
+    MCNAPI void $destructor();
     // NOLINTEND
 };
 

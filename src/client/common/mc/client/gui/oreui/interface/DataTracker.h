@@ -12,27 +12,43 @@ struct DataTracker {
 public:
     // member variables
     // NOLINTBEGIN
-    ::ll::TypedStorage<8, 32, ::std::string>                                  mPreviousScreenName;
-    ::ll::TypedStorage<8, 32, ::std::string>                                  mScreenName;
-    ::ll::TypedStorage<8, 16, ::std::optional<::std::chrono::nanoseconds>>    mContentfulPaint;
-    ::ll::TypedStorage<8, 16, ::std::optional<::std::chrono::nanoseconds>>    mMeaningfulPaintWithRendering;
-    ::ll::TypedStorage<8, 40, ::std::optional<::OreUI::ScopedFPSDataTracker>> mLoading;
-    ::ll::TypedStorage<8, 40, ::std::optional<::OreUI::ScopedFPSDataTracker>> mAverage;
-    ::ll::TypedStorage<8, 40, ::std::optional<::OreUI::ScopedFPSDataTracker>> mIdle;
-    ::ll::TypedStorage<8, 40, ::std::optional<::OreUI::ScopedFPSDataTracker>> mInteraction;
-    ::ll::TypedStorage<8, 64, ::std::optional<::OreUI::ScopedActiveTracker>>  mDataChanged;
+    ::std::string                                  mPreviousScreenName;
+    ::std::string                                  mScreenName;
+    ::std::optional<::std::chrono::nanoseconds>    mContentfulPaint;
+    ::std::optional<::std::chrono::nanoseconds>    mMeaningfulPaintWithRendering;
+    ::std::optional<::OreUI::ScopedFPSDataTracker> mLoading;
+    ::std::optional<::OreUI::ScopedFPSDataTracker> mAverage;
+    ::std::optional<::OreUI::ScopedFPSDataTracker> mIdle;
+    ::std::optional<::OreUI::ScopedFPSDataTracker> mInteraction;
+    ::std::optional<::OreUI::ScopedActiveTracker>  mDataChanged;
     // NOLINTEND
 
 public:
     // member functions
     // NOLINTBEGIN
+#if defined(LL_PLAT_C)
     MCNAPI ~DataTracker();
+
+    MCNAPI ::OreUI::DataTracker& operator=(::OreUI::DataTracker&&);
+#endif
+    // NOLINTEND
+
+public:
+    // prevent constructor by default
+    // NOLINTBEGIN
+#if defined(LL_PLAT_C)
+    DataTracker& operator=(DataTracker const&);
+    DataTracker();
+    DataTracker(DataTracker const&);
+#endif
     // NOLINTEND
 
 public:
     // destructor thunk
     // NOLINTBEGIN
-    MCNAPI void $dtor();
+#if defined(LL_PLAT_C)
+    MCNAPI void $destructor();
+#endif
     // NOLINTEND
 };
 

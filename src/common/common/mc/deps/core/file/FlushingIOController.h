@@ -30,24 +30,50 @@ public:
 public:
     // member variables
     // NOLINTBEGIN
-    ::ll::UntypedStorage<8, 8> mUnka30178;
+    ::ll::UntypedStorage<8, 8> mUnk79d762;
     ::ll::UntypedStorage<8, 8> mUnkc26063;
     ::ll::UntypedStorage<8, 8> mUnk5f53e1;
     ::ll::UntypedStorage<8, 8> mUnk77d4a1;
     // NOLINTEND
 
 public:
-    // prevent constructor by default
-    FlushingIOController& operator=(FlushingIOController const&);
-    FlushingIOController(FlushingIOController const&);
-    FlushingIOController();
-
-public:
     // member functions
     // NOLINTBEGIN
+#if defined(LL_PLAT_A)
+    MCNAPI FlushingIOController(::Bedrock::FlushingIOController::Flusher* flusher, void* buffer, uint64 bufferSize);
+#endif
+
     MCNAPI ::Core::Result flush();
 
     MCNAPI ::Core::Result write(void const* data, uint64 byteCount);
+    // NOLINTEND
+
+public:
+    // special member functions without symbols
+    // NOLINTBEGIN
+    FlushingIOController() = default;
+
+    explicit FlushingIOController(::Bedrock::FlushingIOController::Flusher*);
+
+#if !defined(LL_PLAT_A)
+    FlushingIOController(::Bedrock::FlushingIOController::Flusher* flusher, void* buffer, uint64 bufferSize);
+#endif
+
+    ~FlushingIOController() = default;
+    // NOLINTEND
+
+public:
+    // prevent constructor by default
+    // NOLINTBEGIN
+    FlushingIOController& operator=(FlushingIOController const&);
+    // NOLINTEND
+
+public:
+    // constructor thunks
+    // NOLINTBEGIN
+#if defined(LL_PLAT_A)
+    MCNAPI void* $constructor(::Bedrock::FlushingIOController::Flusher* flusher, void* buffer, uint64 bufferSize);
+#endif
     // NOLINTEND
 };
 

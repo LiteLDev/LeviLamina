@@ -27,25 +27,20 @@ class LibraryItemScreenController : public ::MainMenuScreenController {
 public:
     // member variables
     // NOLINTBEGIN
-    ::ll::TypedStorage<8, 24, ::std::vector<::std::unique_ptr<::LibraryInfo::BaseLibraryInfo>>> mInfoSections;
-    ::ll::TypedStorage<8, 16, ::std::shared_ptr<::LibraryItem>>                                 mItem;
-    ::ll::TypedStorage<8, 16, ::std::shared_ptr<::EducationContentManagerScreenController>>
-                                                            mEducationContentManagerScreenController;
-    ::ll::TypedStorage<8, 24, ::std::vector<::std::string>> mSearchableTags;
-    ::ll::TypedStorage<8, 16, ::std::shared_ptr<::EduShareLinkScreenController>>     mEduShareLinkScreenController;
-    ::ll::TypedStorage<8, 72, ::std::optional<::EduSharedUriResource>>               mAdditionalUriResource;
-    ::ll::TypedStorage<8, 16, ::std::shared_ptr<::LibrarySearchBarScreenController>> mSearchBarSubController;
-    ::ll::TypedStorage<1, 1, bool>                                                   mCancelButtonPressed;
+    ::std::vector<::std::unique_ptr<::LibraryInfo::BaseLibraryInfo>> mInfoSections;
+    ::std::shared_ptr<::LibraryItem>                                 mItem;
+    ::std::shared_ptr<::EducationContentManagerScreenController>     mEducationContentManagerScreenController;
+    ::std::vector<::std::string>                                     mSearchableTags;
+    ::std::shared_ptr<::EduShareLinkScreenController>                mEduShareLinkScreenController;
+    ::std::optional<::EduSharedUriResource>                          mAdditionalUriResource;
+    ::std::shared_ptr<::LibrarySearchBarScreenController>            mSearchBarSubController;
+    bool                                                             mCancelButtonPressed;
     // NOLINTEND
-
-public:
-    // prevent constructor by default
-    LibraryItemScreenController();
 
 public:
     // virtual functions
     // NOLINTBEGIN
-    virtual ~LibraryItemScreenController() /*override*/ = default;
+    virtual ~LibraryItemScreenController() /*override*/;
 
     virtual ::ui::DirtyFlag tick() /*override*/;
 
@@ -71,12 +66,22 @@ public:
         ::IMinecraftEventing&                              eventing,
         ::ToastManager&                                    toastManager
     );
+
+#if defined(LL_PLAT_A)
+    MCNAPI ::std::string const& getProductId() const;
+#endif
+    // NOLINTEND
+
+public:
+    // prevent constructor by default
+    // NOLINTBEGIN
+    LibraryItemScreenController();
     // NOLINTEND
 
 public:
     // constructor thunks
     // NOLINTBEGIN
-    MCNAPI void* $ctor(
+    MCNAPI void* $constructor(
         ::std::shared_ptr<::PlayScreenModel>               model,
         ::std::shared_ptr<::LibraryItem>                   item,
         ::std::unordered_map<::std::string, ::std::string> additionalOptions,
@@ -85,6 +90,14 @@ public:
         ::IMinecraftEventing&                              eventing,
         ::ToastManager&                                    toastManager
     );
+    // NOLINTEND
+
+public:
+    // destructor thunk
+    // NOLINTBEGIN
+#if defined(LL_PLAT_A)
+    MCNAPI void $destructor();
+#endif
     // NOLINTEND
 
 public:
@@ -99,5 +112,15 @@ public:
     MCNAPI void $addStaticScreenVars(::Json::Value& globalVars);
 
     MCNAPI void $addEventProperties(::std::unordered_map<::std::string, ::std::string>& eventProperties) const;
+    // NOLINTEND
+
+public:
+    // vftables
+    // NOLINTBEGIN
+#if defined(LL_PLAT_A)
+    MCNAPI static void** $vftable();
+
+    MCNAPI static void** $vftableForEnableNonOwnerReferences();
+#endif
     // NOLINTEND
 };

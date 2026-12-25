@@ -9,6 +9,14 @@ class CodebuilderComponent {
 public:
     // member variables
     // NOLINTBEGIN
-    ::ll::TypedStorage<1, 1, ::CodeBuilderExecutionState::CodeStatus> mCodeStatus;
+    ::CodeBuilderExecutionState::CodeStatus mCodeStatus;
+    // NOLINTEND
+
+public:
+    // member functions
+    // NOLINTBEGIN
+#if defined(LL_PLAT_A)
+    MCNAPI void resetCodeStatus();
+#endif
     // NOLINTEND
 };

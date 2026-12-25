@@ -4,9 +4,9 @@
 
 namespace cohtml {
 
-enum class WorkType : int {
-    Resources = 0,
-    Layout    = 1,
+enum class WorkType : LL_PLATVAL_SC(uint, int){
+    WT_Resources = 0,
+    WT_Layout    = 1,
 };
 
 }

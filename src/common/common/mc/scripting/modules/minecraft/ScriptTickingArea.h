@@ -18,17 +18,18 @@ struct ScriptTickingArea {
 public:
     // member variables
     // NOLINTBEGIN
-    ::ll::TypedStorage<8, 32, ::Scripting::StrongTypedObjectHandle<::ScriptModuleMinecraft::ScriptDimension>>
-                                             mDimension;
-    ::ll::TypedStorage<4, 24, ::BoundingBox> mBoundingBox;
-    ::ll::TypedStorage<8, 32, ::std::string> mIdentifier;
-    ::ll::TypedStorage<4, 4, int>            mNumberOfChunks;
-    ::ll::TypedStorage<1, 1, bool>           mIsFullyLoaded;
+    ::Scripting::StrongTypedObjectHandle<::ScriptModuleMinecraft::ScriptDimension> mDimension;
+    ::BoundingBox                                                                  mBoundingBox;
+    ::std::string                                                                  mIdentifier;
+    int                                                                            mNumberOfChunks;
+    bool                                                                           mIsFullyLoaded;
     // NOLINTEND
 
 public:
     // member functions
     // NOLINTBEGIN
+    MCNAPI ~ScriptTickingArea();
+
     MCNAPI bool operator==(::ScriptModuleMinecraft::ScriptTickingArea const& other) const;
     // NOLINTEND
 
@@ -36,6 +37,12 @@ public:
     // static functions
     // NOLINTBEGIN
     MCNAPI static ::Scripting::InterfaceBinding bind();
+    // NOLINTEND
+
+public:
+    // destructor thunk
+    // NOLINTBEGIN
+    MCNAPI void $destructor();
     // NOLINTEND
 };
 

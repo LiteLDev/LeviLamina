@@ -16,7 +16,13 @@ class ICommandsContextProvider {
 public:
     // virtual functions
     // NOLINTBEGIN
+#if !defined(LL_PLAT_A)
     virtual ~ICommandsContextProvider() = default;
+#endif
+
+#if defined(LL_PLAT_A)
+    virtual ~ICommandsContextProvider();
+#endif
 
     virtual ::ILevel* getLevel() = 0;
 
@@ -28,5 +34,13 @@ public:
         ::std::string const& commandName,
         ::std::string const& commandString
     ) = 0;
+    // NOLINTEND
+
+public:
+    // destructor thunk
+    // NOLINTBEGIN
+#if defined(LL_PLAT_A)
+    MCNAPI void $destructor();
+#endif
     // NOLINTEND
 };

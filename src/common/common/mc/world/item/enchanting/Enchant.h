@@ -19,22 +19,22 @@ struct EnchantSlotEnumHasher;
 class Enchant {
 public:
     // Enchant inner types define
-    enum class Activation : int {
-        Equipped       = 0,
-        Held           = 1,
-        Self           = 2,
-        NumActivations = 3,
-        Invalid        = 4,
+    enum class Activation : LL_PLATVAL_CA(int, uint){
+        EQUIPPED         = 0,
+        HELD             = 1,
+        SELF             = 2,
+        _num_activations = 3,
+        _invalid         = 4,
     };
 
-    enum class CompatibilityID : int {
-        NonConflict     = 0,
-        Damage          = 1,
-        Gathering       = 2,
-        Protection      = 3,
-        FrostStrider    = 4,
-        MendingInfinity = 5,
-        LoyaltyRiptide  = 6,
+    enum class CompatibilityID : LL_PLATVAL_CA(int, uint){
+        NON_CONFLICT     = 0,
+        DAMAGE           = 1,
+        GATHERING        = 2,
+        PROTECTION       = 3,
+        FROST_STRIDER    = 4,
+        MENDING_INFINITY = 5,
+        LOYALTY_RIPTIDE  = 6,
     };
 
     enum class Frequency : int {
@@ -101,26 +101,22 @@ public:
 public:
     // member variables
     // NOLINTBEGIN
-    ::ll::TypedStorage<1, 1, ::Enchant::Type const>      mEnchantType;
-    ::ll::TypedStorage<4, 4, ::Enchant::Frequency const> mFrequency;
-    ::ll::TypedStorage<1, 1, bool const>                 mIsAvailableInVillagerTrading;
-    ::ll::TypedStorage<4, 4, int const>                  mPrimarySlots;
-    ::ll::TypedStorage<4, 4, int const>                  mSecondarySlots;
-    ::ll::TypedStorage<4, 4, int const>                  mCompatibility;
-    ::ll::TypedStorage<8, 32, ::std::string const>       mDescription;
-    ::ll::TypedStorage<8, 48, ::HashedString const>      mStringId;
-    ::ll::TypedStorage<8, 48, ::HashedString const>      mScriptStringId;
-    ::ll::TypedStorage<1, 1, bool>                       mIsDisabled;
+    ::Enchant::Type const      mEnchantType;
+    ::Enchant::Frequency const mFrequency;
+    bool const                 mIsAvailableInVillagerTrading;
+    int const                  mPrimarySlots;
+    int const                  mSecondarySlots;
+    int const                  mCompatibility;
+    ::std::string const        mDescription;
+    ::HashedString const       mStringId;
+    ::HashedString const       mScriptStringId;
+    bool                       mIsDisabled;
     // NOLINTEND
-
-public:
-    // prevent constructor by default
-    Enchant();
 
 public:
     // virtual functions
     // NOLINTBEGIN
-    virtual ~Enchant() = default;
+    virtual ~Enchant();
 
     virtual bool isCompatibleWith(::Enchant::Type type) const;
 
@@ -134,7 +130,7 @@ public:
 
     virtual int getDamageProtection(int level, ::ActorDamageSource const& source) const;
 
-    virtual float getAfterBreachArmorFraction(int, float) const;
+    virtual float getAfterBreachArmorFraction(int level, float armorFraction) const;
 
     virtual float getDamageBonus(int, ::Actor const&, ::Actor const&) const;
 
@@ -160,6 +156,20 @@ public:
 public:
     // member functions
     // NOLINTBEGIN
+#if !defined(LL_PLAT_A)
+    MCNAPI Enchant(
+        ::Enchant::Type            type,
+        ::Enchant::Frequency       frequency,
+        ::std::string_view         stringId,
+        ::std::string_view         scriptStringId,
+        ::std::string_view         description,
+        ::Enchant::VillagerTrading isAvailableForVillagerTraining,
+        int                        primarySlots,
+        int                        secondarySlots
+    );
+#endif
+
+#if defined(LL_PLAT_A)
     MCNAPI Enchant(
         ::Enchant::Type            type,
         ::Enchant::Frequency       frequency,
@@ -170,20 +180,77 @@ public:
         int                        primarySlots,
         int                        secondarySlots
     );
+#endif
 
     MCNAPI ::std::string getDescriptionId() const;
+
+#if defined(LL_PLAT_A)
+    MCNAPI ::Enchant::Type getEnchantType() const;
+
+    MCNAPI ::HashedString const& getStringId() const;
+
+    MCNAPI bool isAvailable() const;
+
+    MCNAPI bool isDisabled() const;
+#endif
+    // NOLINTEND
+
+public:
+    // special member functions without symbols
+    // NOLINTBEGIN
+#if !defined(LL_PLAT_A)
+    Enchant(
+        ::Enchant::Type,
+        ::Enchant::Frequency,
+        ::std::string_view,
+        ::std::string_view,
+        ::Enchant::VillagerTrading,
+        int,
+        int
+    );
+#endif
+
+#if defined(LL_PLAT_A)
+    Enchant(
+        ::Enchant::Type,
+        ::Enchant::Frequency,
+        ::std::string_view const,
+        ::std::string_view const,
+        ::Enchant::VillagerTrading,
+        int,
+        int
+    );
+#endif
+    // NOLINTEND
+
+public:
+    // prevent constructor by default
+    // NOLINTBEGIN
+    Enchant();
     // NOLINTEND
 
 public:
     // static functions
     // NOLINTBEGIN
+#if !defined(LL_PLAT_A)
     MCNAPI static ::SharedTypes::EnchantSlot enchantSlotFromString(::std::string_view str);
+#endif
 
-    MCAPI static ::Enchant const* getEnchantFromName(::HashedString const& name);
+#if defined(LL_PLAT_A)
+    MCNAPI static ::SharedTypes::EnchantSlot enchantSlotFromString(::std::string_view const str);
 
-    MCAPI static ::Enchant::Type getEnchantTypeFromName(::HashedString const& name);
+    MCNAPI static ::Enchant const* getEnchant(::Enchant::Type const& type);
+#endif
+
+    LL_PLATVAL_CA(MCAPI, MCNAPI) static ::Enchant const* getEnchantFromName(::HashedString const& name);
+
+    LL_PLATVAL_CA(MCAPI, MCNAPI) static ::Enchant::Type getEnchantTypeFromName(::HashedString const& name);
 
     MCNAPI static void initEnchants(::BaseGameVersion const& baseGameVersion, ::Experiments const& experiments);
+
+#if defined(LL_PLAT_A)
+    MCNAPI static void shutdownEnchants();
+#endif
 
     MCNAPI static ::std::string stringFromEnchantSlot(::SharedTypes::EnchantSlot const& enchantSlot);
     // NOLINTEND
@@ -191,7 +258,7 @@ public:
 public:
     // static variables
     // NOLINTBEGIN
-    MCAPI static ::std::unordered_map<::HashedString, ::Enchant::Type>& mEnchantNameToType();
+    LL_PLATVAL_CA(MCAPI, MCNAPI) static ::std::unordered_map<::HashedString, ::Enchant::Type>& mEnchantNameToType();
 
     MCNAPI static ::std::unordered_map<
         ::SharedTypes::EnchantSlot,
@@ -202,13 +269,27 @@ public:
 
     MCNAPI static ::std::unordered_map<::std::string, ::SharedTypes::EnchantSlot>& mEnchantSlotTypeNameToEnumMap();
 
-    MCAPI static ::std::vector<::std::unique_ptr<::Enchant>>& mEnchants();
+    LL_PLATVAL_CA(MCAPI, MCNAPI) static ::std::vector<::std::unique_ptr<::Enchant>>& mEnchants();
     // NOLINTEND
 
 public:
     // constructor thunks
     // NOLINTBEGIN
-    MCNAPI void* $ctor(
+#if !defined(LL_PLAT_A)
+    MCNAPI void* $constructor(
+        ::Enchant::Type            type,
+        ::Enchant::Frequency       frequency,
+        ::std::string_view         stringId,
+        ::std::string_view         scriptStringId,
+        ::std::string_view         description,
+        ::Enchant::VillagerTrading isAvailableForVillagerTraining,
+        int                        primarySlots,
+        int                        secondarySlots
+    );
+#endif
+
+#if defined(LL_PLAT_A)
+    MCNAPI void* $constructor(
         ::Enchant::Type            type,
         ::Enchant::Frequency       frequency,
         ::std::string_view const   stringId,
@@ -218,26 +299,33 @@ public:
         int                        primarySlots,
         int                        secondarySlots
     );
+#endif
+    // NOLINTEND
+
+public:
+    // destructor thunk
+    // NOLINTBEGIN
+    MCNAPI void $destructor();
     // NOLINTEND
 
 public:
     // virtual function thunks
     // NOLINTBEGIN
-    MCAPI bool $isCompatibleWith(::Enchant::Type type) const;
+    LL_PLATVAL_CA(MCAPI, MCNAPI) bool $isCompatibleWith(::Enchant::Type type) const;
 
-    MCAPI int $getMinCost(int level) const;
+    LL_PLATVAL_CA(MCAPI, MCNAPI) int $getMinCost(int level) const;
 
-    MCAPI int $getMaxCost(int level) const;
+    LL_PLATVAL_CA(MCAPI, MCNAPI) int $getMaxCost(int level) const;
 
-    MCFOLD int $getMinLevel() const;
+    LL_PLATVAL_CA(MCFOLD, MCNAPI) int $getMinLevel() const;
 
-    MCFOLD int $getMaxLevel() const;
+    LL_PLATVAL_CA(MCFOLD, MCNAPI) int $getMaxLevel() const;
 
     MCNAPI int $getDamageProtection(int level, ::ActorDamageSource const& source) const;
 
-    MCNAPI float $getAfterBreachArmorFraction(int, float) const;
+    MCNAPI float $getAfterBreachArmorFraction(int level, float armorFraction) const;
 
-    MCFOLD float $getDamageBonus(int, ::Actor const&, ::Actor const&) const;
+    LL_PLATVAL_CA(MCFOLD, MCNAPI) float $getDamageBonus(int, ::Actor const&, ::Actor const&) const;
 
     MCNAPI void $doPostAttack(::Actor& attacker, ::Actor& victim, int level) const;
 
@@ -251,17 +339,25 @@ public:
 
     MCNAPI bool $isProtectionEnchant() const;
 
-    MCFOLD bool $isTreasureOnly() const;
+    LL_PLATVAL_CA(MCFOLD, MCNAPI) bool $isTreasureOnly() const;
 
-    MCFOLD bool $isDiscoverable() const;
+    LL_PLATVAL_CA(MCFOLD, MCNAPI) bool $isDiscoverable() const;
 
     MCNAPI bool $_isValidEnchantmentTypeForCategory(::Enchant::Type type) const;
+    // NOLINTEND
 
-
+public:
+    // vftables
+    // NOLINTBEGIN
+#if defined(LL_PLAT_A)
+    MCNAPI static void** $vftable();
+#endif
     // NOLINTEND
 };
+#if !defined(LL_PLAT_A)
 
 // clang-format off
 template <>
 MCAPI ::ll::type_id_ref Bedrock::typeid_storage_impl<class CommandRegistry, ::Enchant::Type>();
 // clang-format on
+#endif

@@ -20,16 +20,16 @@ class SpruceTreeCanopy : public ::ITreeCanopy {
 public:
     // member variables
     // NOLINTBEGIN
-    ::ll::TypedStorage<4, 8, ::IntRange>          mLowerOffset;
-    ::ll::TypedStorage<4, 8, ::IntRange>          mUpperOffset;
-    ::ll::TypedStorage<4, 8, ::IntRange>          mRadius;
-    ::ll::TypedStorage<8, 176, ::BlockDescriptor> mLeafBlockDescriptor;
+    ::IntRange        mLowerOffset;
+    ::IntRange        mUpperOffset;
+    ::IntRange        mRadius;
+    ::BlockDescriptor mLeafBlockDescriptor;
     // NOLINTEND
 
 public:
     // virtual functions
     // NOLINTBEGIN
-    virtual ~SpruceTreeCanopy() /*override*/ = default;
+    virtual ~SpruceTreeCanopy() /*override*/;
 
     virtual ::std::optional<::BlockPos> placeCanopy(
         ::IBlockWorldGenAPI& target,
@@ -41,6 +41,14 @@ public:
         int,
         ::std::vector<::ITreeCanopy::AttachmentInfo> const&
     ) const /*override*/;
+    // NOLINTEND
+
+public:
+    // destructor thunk
+    // NOLINTBEGIN
+#if defined(LL_PLAT_A)
+    MCNAPI void $destructor();
+#endif
     // NOLINTEND
 
 public:
@@ -56,7 +64,13 @@ public:
         int,
         ::std::vector<::ITreeCanopy::AttachmentInfo> const&
     ) const;
+    // NOLINTEND
 
-
+public:
+    // vftables
+    // NOLINTBEGIN
+#if defined(LL_PLAT_A)
+    MCNAPI static void** $vftable();
+#endif
     // NOLINTEND
 };

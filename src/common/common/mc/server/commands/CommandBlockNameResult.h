@@ -23,16 +23,12 @@ public:
 public:
     // member variables
     // NOLINTBEGIN
-    ::ll::TypedStorage<1, 1, ::CommandBlockNameResult::Result>    mResult;
-    ::ll::TypedStorage<1, 1, bool>                                mIsComplexAlias;
-    ::ll::TypedStorage<8, 8, ::Block const*>                      mBlock;
-    ::ll::TypedStorage<8, 24, ::std::vector<::Block const*>>      mComplexAliasPostSplitBlocks;
-    ::ll::TypedStorage<8, 24, ::std::vector<::BlockState const*>> mStatesToCompare;
+    ::CommandBlockNameResult::Result   mResult;
+    bool                               mIsComplexAlias;
+    ::Block const*                     mBlock;
+    ::std::vector<::Block const*>      mComplexAliasPostSplitBlocks;
+    ::std::vector<::BlockState const*> mStatesToCompare;
     // NOLINTEND
-
-public:
-    // prevent constructor by default
-    CommandBlockNameResult();
 
 public:
     // member functions
@@ -44,25 +40,60 @@ public:
         ::std::vector<::BlockState const*> statesToCompare
     );
 
+    LL_PLATVAL_CA(MCAPI, MCNAPI) ~CommandBlockNameResult();
+
+#if defined(LL_PLAT_A)
+    MCNAPI ::Block const* getBlock() const;
+
+    MCNAPI ::CommandBlockNameResult::Result getResult() const;
+
+    MCNAPI bool isComplexAlias() const;
+#endif
+
     MCNAPI bool isSameBlock(::Block const& rhs, bool onlyCompareBlockType, bool compareWithComplexAlias) const;
 
-    MCAPI ~CommandBlockNameResult();
+#if defined(LL_PLAT_A)
+    MCNAPI CommandBlockNameResult(::CommandBlockNameResult const&);
+#endif
+    // NOLINTEND
+
+public:
+    // special member functions without symbols
+    // NOLINTBEGIN
+    explicit CommandBlockNameResult(::CommandBlockNameResult::Result);
+    // NOLINTEND
+
+public:
+    // prevent constructor by default
+    // NOLINTBEGIN
+#if !defined(LL_PLAT_A)
+    CommandBlockNameResult();
+#endif
+
+#if defined(LL_PLAT_A)
+    CommandBlockNameResult& operator=(CommandBlockNameResult const&);
+    CommandBlockNameResult();
+#endif
     // NOLINTEND
 
 public:
     // constructor thunks
     // NOLINTBEGIN
-    MCNAPI void* $ctor(
+    MCNAPI void* $constructor(
         ::HashedString const&              originalName,
         ::Block const*                     block,
         bool                               isComplexAlias,
         ::std::vector<::BlockState const*> statesToCompare
     );
+
+#if defined(LL_PLAT_A)
+    MCNAPI void* $constructor(::CommandBlockNameResult const&);
+#endif
     // NOLINTEND
 
 public:
     // destructor thunk
     // NOLINTBEGIN
-    MCAPI void $dtor();
+    LL_PLATVAL_CA(MCAPI, MCNAPI) void $destructor();
     // NOLINTEND
 };

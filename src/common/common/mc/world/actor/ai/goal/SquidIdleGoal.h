@@ -7,22 +7,18 @@
 
 // auto generated forward declare list
 // clang-format off
+class Mob;
 class Squid;
+struct GoalId;
 // clang-format on
 
 class SquidIdleGoal : public ::BaseGoal {
 public:
     // member variables
     // NOLINTBEGIN
-    ::ll::TypedStorage<8, 8, ::Squid&> mSquid;
-    ::ll::TypedStorage<4, 4, int>      mNumIdleTicks;
+    ::Squid& mSquid;
+    int      mNumIdleTicks;
     // NOLINTEND
-
-public:
-    // prevent constructor by default
-    SquidIdleGoal& operator=(SquidIdleGoal const&);
-    SquidIdleGoal(SquidIdleGoal const&);
-    SquidIdleGoal();
 
 public:
     // virtual functions
@@ -38,6 +34,42 @@ public:
     virtual void tick() /*override*/;
 
     virtual void appendDebugInfo(::std::string& str) const /*override*/;
+
+    virtual ~SquidIdleGoal() /*override*/ = default;
+    // NOLINTEND
+
+public:
+    // member functions
+    // NOLINTBEGIN
+#if defined(LL_PLAT_A)
+    MCNAPI SquidIdleGoal(::Mob& mob, ::std::string name, ::GoalId const& goalId);
+#endif
+    // NOLINTEND
+
+public:
+    // special member functions without symbols
+    // NOLINTBEGIN
+    explicit SquidIdleGoal(::Mob&);
+
+#if !defined(LL_PLAT_A)
+    SquidIdleGoal(::Mob& mob, ::std::string name, ::GoalId const& goalId);
+#endif
+    // NOLINTEND
+
+public:
+    // prevent constructor by default
+    // NOLINTBEGIN
+    SquidIdleGoal& operator=(SquidIdleGoal const&);
+    SquidIdleGoal();
+    SquidIdleGoal(SquidIdleGoal const&);
+    // NOLINTEND
+
+public:
+    // constructor thunks
+    // NOLINTBEGIN
+#if defined(LL_PLAT_A)
+    MCNAPI void* $constructor(::Mob& mob, ::std::string name, ::GoalId const& goalId);
+#endif
     // NOLINTEND
 
 public:
@@ -54,8 +86,6 @@ public:
     MCNAPI void $tick();
 
     MCNAPI void $appendDebugInfo(::std::string& str) const;
-
-
     // NOLINTEND
 
 public:

@@ -16,7 +16,7 @@ class MapDataManagerOptions : public ::IMapDataManagerOptions {
 public:
     // member variables
     // NOLINTBEGIN
-    ::ll::TypedStorage<8, 24, ::Bedrock::NotNullNonOwnerPtr<::LevelData const> const> mLevelData;
+    ::Bedrock::NotNullNonOwnerPtr<::LevelData const> const mLevelData;
     // NOLINTEND
 
 public:
@@ -29,6 +29,46 @@ public:
     virtual bool hasMapsCenteredToOrigin() const /*override*/;
 
     virtual ::BlockPos const& getWorldCenter() const /*override*/;
+
+    virtual ~MapDataManagerOptions() /*override*/ = default;
+    // NOLINTEND
+
+public:
+    // member functions
+    // NOLINTBEGIN
+#if defined(LL_PLAT_A)
+    MCNAPI explicit MapDataManagerOptions(::Bedrock::NotNullNonOwnerPtr<::LevelData const> levelData);
+#endif
+    // NOLINTEND
+
+public:
+    // special member functions without symbols
+    // NOLINTBEGIN
+#if !defined(LL_PLAT_A)
+    explicit MapDataManagerOptions(::Bedrock::NotNullNonOwnerPtr<::LevelData const> levelData);
+#endif
+    // NOLINTEND
+
+public:
+    // prevent constructor by default
+    // NOLINTBEGIN
+    MapDataManagerOptions();
+    // NOLINTEND
+
+public:
+    // constructor thunks
+    // NOLINTBEGIN
+#if defined(LL_PLAT_A)
+    MCNAPI void* $constructor(::Bedrock::NotNullNonOwnerPtr<::LevelData const> levelData);
+#endif
+    // NOLINTEND
+
+public:
+    // destructor thunk
+    // NOLINTBEGIN
+#if defined(LL_PLAT_A)
+    MCNAPI void $destructor();
+#endif
     // NOLINTEND
 
 public:
@@ -41,8 +81,6 @@ public:
     MCNAPI bool $hasMapsCenteredToOrigin() const;
 
     MCNAPI ::BlockPos const& $getWorldCenter() const;
-
-
     // NOLINTEND
 
 public:

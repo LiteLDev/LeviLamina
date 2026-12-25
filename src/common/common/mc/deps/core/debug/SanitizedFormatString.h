@@ -14,10 +14,17 @@ public:
     // NOLINTEND
 
 public:
+    // special member functions without symbols
+    // NOLINTBEGIN
+    explicit SanitizedFormatString(char const*);
+    // NOLINTEND
+
+public:
     // prevent constructor by default
+    // NOLINTBEGIN
     SanitizedFormatString& operator=(SanitizedFormatString const&);
-    SanitizedFormatString(SanitizedFormatString const&);
     SanitizedFormatString();
+    // NOLINTEND
 };
 
 } // namespace Bedrock

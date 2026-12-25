@@ -3,7 +3,6 @@
 #include "mc/_HeaderOutputPredefine.h"
 
 // auto generated inclusion list
-#include "mc/deps/script_core/lifetime_registry/scripting/StrongTypedObjectHandle.h"
 #include "mc/world/item/registry/ItemRegistryRef.h"
 
 // auto generated forward declare list
@@ -12,6 +11,7 @@ class HashedString;
 namespace ScriptModuleMinecraft { class ScriptItemType; }
 namespace Scripting { class ModuleBindingBuilder; }
 namespace Scripting { class WeakLifetimeScope; }
+namespace Scripting { template <typename T0> class StrongTypedObjectHandle; }
 // clang-format on
 
 namespace ScriptModuleMinecraft {
@@ -25,31 +25,21 @@ public:
 public:
     // member variables
     // NOLINTBEGIN
-    ::ll::TypedStorage<8, 16, ::ItemRegistryRef const> mItemRegistry;
-    ::ll::TypedStorage<
-        8,
-        64,
-        ::std::
-            unordered_map<::std::string, ::Scripting::StrongTypedObjectHandle<::ScriptModuleMinecraft::ScriptItemType>>>
+    ::ItemRegistryRef const mItemRegistry;
+    ::std::unordered_map<::std::string, ::Scripting::StrongTypedObjectHandle<::ScriptModuleMinecraft::ScriptItemType>>
         mItems;
-    ::ll::TypedStorage<
-        8,
-        64,
-        ::std::
-            unordered_map<::std::string, ::Scripting::StrongTypedObjectHandle<::ScriptModuleMinecraft::ScriptItemType>>>
+    ::std::unordered_map<::std::string, ::Scripting::StrongTypedObjectHandle<::ScriptModuleMinecraft::ScriptItemType>>
         mItemAliases;
-    ::ll::TypedStorage<
-        8,
-        64,
-        ::std::
-            unordered_map<::std::string, ::Scripting::StrongTypedObjectHandle<::ScriptModuleMinecraft::ScriptItemType>>>
-                                   mThirdPartyItems;
-    ::ll::TypedStorage<1, 1, bool> mRegisteredItems;
+    ::std::unordered_map<::std::string, ::Scripting::StrongTypedObjectHandle<::ScriptModuleMinecraft::ScriptItemType>>
+         mThirdPartyItems;
+    bool mRegisteredItems;
     // NOLINTEND
 
 public:
     // member functions
     // NOLINTBEGIN
+    MCNAPI ~ScriptItems();
+
     MCNAPI ::std::optional<::Scripting::StrongTypedObjectHandle<::ScriptModuleMinecraft::ScriptItemType>>
     _registerItemType(
         ::std::unordered_map<
@@ -72,22 +62,59 @@ public:
     // NOLINTEND
 
 public:
+    // special member functions without symbols
+    // NOLINTBEGIN
+#if !defined(LL_PLAT_A)
+    explicit ScriptItems(::ItemRegistryRef);
+#endif
+
+#if defined(LL_PLAT_A)
+    explicit ScriptItems(::ItemRegistryRef const);
+#endif
+    // NOLINTEND
+
+public:
+    // prevent constructor by default
+    // NOLINTBEGIN
+    ScriptItems();
+    // NOLINTEND
+
+public:
     // static functions
     // NOLINTBEGIN
     MCNAPI static ::std::optional<::Scripting::StrongTypedObjectHandle<::ScriptModuleMinecraft::ScriptItemType>>
     _getOrCreateItemTypeHandle(::Scripting::WeakLifetimeScope scope, ::std::string const& lookupName);
 
+#if !defined(LL_PLAT_A)
     MCNAPI static void bind(::Scripting::ModuleBindingBuilder& moduleBuilder, ::ItemRegistryRef itemRegistry);
+#endif
 
+#if defined(LL_PLAT_A)
+    MCNAPI static void bind(::Scripting::ModuleBindingBuilder& moduleBuilder, ::ItemRegistryRef const itemRegistry);
+#endif
+
+#if !defined(LL_PLAT_A)
     MCNAPI static ::std::unordered_map<::std::string, ::std::string>
     generateItemPropertyNameToRawNameMap(::ItemRegistryRef itemRegistry, bool allowAirBlockItem);
+#endif
 
-#ifdef LL_PLAT_S
+#if defined(LL_PLAT_A)
+    MCNAPI static ::std::unordered_map<::std::string, ::std::string>
+    generateItemPropertyNameToRawNameMap(::ItemRegistryRef const itemRegistry, bool allowAirBlockItem);
+#endif
+
+#if defined(LL_PLAT_S)
     MCNAPI static ::std::vector<::std::string> generatetItemCooldownCategories(::ItemRegistryRef itemRegistry);
 #endif
 
     MCNAPI static ::std::optional<::Scripting::StrongTypedObjectHandle<::ScriptModuleMinecraft::ScriptItemType>>
     getOrCreateItemTypeHandle(::Scripting::WeakLifetimeScope scope, ::std::string const& identifier);
+    // NOLINTEND
+
+public:
+    // destructor thunk
+    // NOLINTBEGIN
+    MCNAPI void $destructor();
     // NOLINTEND
 };
 

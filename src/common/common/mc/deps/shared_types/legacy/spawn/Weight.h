@@ -8,8 +8,8 @@ struct Weight {
 public:
     // member variables
     // NOLINTBEGIN
-    ::ll::TypedStorage<4, 4, int> mWeight;
-    ::ll::TypedStorage<4, 4, int> mRarity;
+    int mWeight;
+    int mRarity;
     // NOLINTEND
 };
 

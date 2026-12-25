@@ -26,18 +26,17 @@ class PoolElementStructurePiece : public ::StructurePiece {
 public:
     // member variables
     // NOLINTBEGIN
-    ::ll::TypedStorage<4, 24, ::BoundingBox>                mCachedPieceBounds;
-    ::ll::TypedStorage<4, 4, int>                           mCachedPieceBaseY;
-    ::ll::TypedStorage<4, 4, int>                           mCachedXCenter;
-    ::ll::TypedStorage<4, 4, int>                           mCachedZCenter;
-    ::ll::TypedStorage<4, 4, float>                         mCachedMaxRadius;
-    ::ll::TypedStorage<8, 8, ::StructurePoolElement const&> mElement;
-    ::ll::TypedStorage<4, 12, ::BlockPos>                   mPosition;
-    ::ll::TypedStorage<1, 1, ::Rotation>                    mRotation;
-    ::ll::TypedStorage<4, 24, ::JigsawJunction>             mJigsawJunction;
-    ::ll::TypedStorage<8, 64, ::std::unordered_map<::BlockPos, ::std::optional<::ActorDefinitionIdentifier>>>
-                                          mEntitiesToPlace;
-    ::ll::TypedStorage<4, 12, ::BlockPos> mRefPos;
+    ::BoundingBox                                                                  mCachedPieceBounds;
+    int                                                                            mCachedPieceBaseY;
+    int                                                                            mCachedXCenter;
+    int                                                                            mCachedZCenter;
+    float                                                                          mCachedMaxRadius;
+    ::StructurePoolElement const&                                                  mElement;
+    ::BlockPos                                                                     mPosition;
+    ::Rotation                                                                     mRotation;
+    ::JigsawJunction                                                               mJigsawJunction;
+    ::std::unordered_map<::BlockPos, ::std::optional<::ActorDefinitionIdentifier>> mEntitiesToPlace;
+    ::BlockPos                                                                     mRefPos;
     // NOLINTEND
 
 public:
@@ -64,12 +63,6 @@ public:
     }
 
 public:
-    // prevent constructor by default
-    PoolElementStructurePiece& operator=(PoolElementStructurePiece const&);
-    PoolElementStructurePiece(PoolElementStructurePiece const&);
-    PoolElementStructurePiece();
-
-public:
     // virtual functions
     // NOLINTBEGIN
     virtual bool postProcess(::BlockSource& region, ::Random& random, ::BoundingBox const& chunkBB) /*override*/;
@@ -94,27 +87,60 @@ public:
 
     virtual bool _needsPostProcessing(::BlockSource& region);
 
-    virtual ~PoolElementStructurePiece() /*override*/;
+    virtual ~PoolElementStructurePiece() /*override*/ = default;
+    // NOLINTEND
+
+public:
+    // member functions
+    // NOLINTBEGIN
+    // NOLINTEND
+
+public:
+    // special member functions without symbols
+    // NOLINTBEGIN
+    // NOLINTEND
+
+public:
+    // prevent constructor by default
+    // NOLINTBEGIN
+    PoolElementStructurePiece& operator=(PoolElementStructurePiece const&);
+    PoolElementStructurePiece();
+    PoolElementStructurePiece(PoolElementStructurePiece const&);
+    // NOLINTEND
+
+public:
+    // constructor thunks
+    // NOLINTBEGIN
+#if defined(LL_PLAT_A)
+    MCNAPI void* $constructor(
+        ::StructurePoolElement const& element,
+        ::BlockPos                    position,
+        ::Rotation                    rotation,
+        int                           genDepth,
+        ::JigsawJunction&             junction,
+        ::BoundingBox const&          box,
+        ::BlockPos                    refPos
+    );
+#endif
     // NOLINTEND
 
 public:
     // destructor thunk
     // NOLINTBEGIN
-    MCNAPI void $dtor();
+    MCNAPI void $destructor();
     // NOLINTEND
 
 public:
     // virtual function thunks
     // NOLINTBEGIN
-    MCAPI bool $postProcess(::BlockSource& region, ::Random& random, ::BoundingBox const& chunkBB);
+    LL_PLATVAL_CA(MCAPI, MCNAPI)
+    bool $postProcess(::BlockSource& region, ::Random& random, ::BoundingBox const& chunkBB);
 
     MCNAPI void $postProcessMobsAt(::BlockSource& region, ::Random& random, ::BoundingBox const& chunkBB);
 
-    MCAPI void $moveBoundingBox(int dx, int dy, int dz);
+    LL_PLATVAL_CA(MCAPI, MCNAPI) void $moveBoundingBox(int dx, int dy, int dz);
 
     MCNAPI bool $_needsPostProcessing(::BlockSource& region);
-
-
     // NOLINTEND
 
 public:

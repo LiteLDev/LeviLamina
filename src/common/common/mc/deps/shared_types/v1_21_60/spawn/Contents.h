@@ -19,24 +19,27 @@ struct Contents {
 public:
     // member variables
     // NOLINTBEGIN
-    ::ll::TypedStorage<8, 32, ::SharedTypes::v1_21_60::Spawn::Description>                    mDescription;
-    ::ll::TypedStorage<8, 136, ::std::optional<::SharedTypes::v1_21_60::Spawn::Placement>>    mPlacement;
-    ::ll::TypedStorage<8, 24, ::std::vector<::SharedTypes::v1_21_60::Spawn::BiomeConditions>> mBiomeConditions;
+    ::SharedTypes::v1_21_60::Spawn::Description                    mDescription;
+    ::std::optional<::SharedTypes::v1_21_60::Spawn::Placement>     mPlacement;
+    ::std::vector<::SharedTypes::v1_21_60::Spawn::BiomeConditions> mBiomeConditions;
     // NOLINTEND
-
-public:
-    // prevent constructor by default
-    Contents& operator=(Contents const&);
-    Contents();
 
 public:
     // member functions
     // NOLINTBEGIN
     MCNAPI Contents(::SharedTypes::v1_21_60::Spawn::Contents const&);
 
-    MCNAPI ::SharedTypes::v1_21_60::Spawn::Contents& operator=(::SharedTypes::v1_21_60::Spawn::Contents&&);
-
     MCNAPI ~Contents();
+
+#if !defined(LL_PLAT_A)
+    MCNAPI ::SharedTypes::v1_21_60::Spawn::Contents& operator=(::SharedTypes::v1_21_60::Spawn::Contents&&);
+#endif
+    // NOLINTEND
+
+public:
+    // prevent constructor by default
+    // NOLINTBEGIN
+    Contents& operator=(Contents const&);
     // NOLINTEND
 
 public:
@@ -54,13 +57,13 @@ public:
 public:
     // constructor thunks
     // NOLINTBEGIN
-    MCNAPI void* $ctor(::SharedTypes::v1_21_60::Spawn::Contents const&);
+    MCNAPI void* $constructor(::SharedTypes::v1_21_60::Spawn::Contents const&);
     // NOLINTEND
 
 public:
     // destructor thunk
     // NOLINTBEGIN
-    MCNAPI void $dtor();
+    MCNAPI void $destructor();
     // NOLINTEND
 };
 

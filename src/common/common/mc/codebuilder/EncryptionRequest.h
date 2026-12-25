@@ -8,16 +8,10 @@ struct EncryptionRequest {
 public:
     // member variables
     // NOLINTBEGIN
-    ::ll::UntypedStorage<1, 1>  mUnkfec9d1;
-    ::ll::UntypedStorage<8, 32> mUnkfc44d1;
-    ::ll::UntypedStorage<8, 32> mUnk1975a5;
+    ::ll::UntypedStorage<1, 1>                     mUnkb8485a;
+    ::ll::UntypedStorage<8, LL_PLATVAL_CA(32, 24)> mUnk443918;
+    ::ll::UntypedStorage<8, LL_PLATVAL_CA(32, 24)> mUnk64130e;
     // NOLINTEND
-
-public:
-    // prevent constructor by default
-    EncryptionRequest& operator=(EncryptionRequest const&);
-    EncryptionRequest(EncryptionRequest const&);
-    EncryptionRequest();
 
 public:
     // member functions
@@ -26,9 +20,17 @@ public:
     // NOLINTEND
 
 public:
+    // prevent constructor by default
+    // NOLINTBEGIN
+    EncryptionRequest& operator=(EncryptionRequest const&);
+    EncryptionRequest();
+    EncryptionRequest(EncryptionRequest const&);
+    // NOLINTEND
+
+public:
     // destructor thunk
     // NOLINTBEGIN
-    MCNAPI void $dtor();
+    MCNAPI void $destructor();
     // NOLINTEND
 };
 

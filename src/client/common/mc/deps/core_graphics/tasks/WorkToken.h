@@ -4,6 +4,6 @@
 
 namespace cg::details {
 
-class WorkToken {};
+class WorkToken : public ::ll::IndirectReturn<WorkToken> {};
 
 } // namespace cg::details

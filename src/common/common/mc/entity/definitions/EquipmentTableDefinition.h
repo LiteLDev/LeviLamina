@@ -2,31 +2,32 @@
 
 #include "mc/_HeaderOutputPredefine.h"
 
-// auto generated inclusion list
-#include "mc/util/json_util/JsonSchemaObjectNode.h"
-
 // auto generated forward declare list
 // clang-format off
 namespace JsonUtil { class EmptyClass; }
+namespace JsonUtil { template <typename T0, typename T1> class JsonSchemaObjectNode; }
 // clang-format on
 
 struct EquipmentTableDefinition {
 public:
     // member variables
     // NOLINTBEGIN
-    ::ll::UntypedStorage<8, 56> mUnkfce7f6;
+    ::ll::UntypedStorage<8, LL_PLATVAL_CA(56, 48)> mUnkb7a48c;
     // NOLINTEND
-
-public:
-    // prevent constructor by default
-    EquipmentTableDefinition& operator=(EquipmentTableDefinition const&);
-    EquipmentTableDefinition(EquipmentTableDefinition const&);
-    EquipmentTableDefinition();
 
 public:
     // member functions
     // NOLINTBEGIN
     MCNAPI void _setLootTable(::std::string const& lootTable);
+    // NOLINTEND
+
+public:
+    // prevent constructor by default
+    // NOLINTBEGIN
+#if !defined(LL_PLAT_A)
+    EquipmentTableDefinition& operator=(EquipmentTableDefinition const&);
+    EquipmentTableDefinition();
+#endif
     // NOLINTEND
 
 public:

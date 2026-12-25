@@ -8,8 +8,8 @@
 // auto generated forward declare list
 // clang-format off
 struct HC_PERFORM_ENV;
-struct XAsyncBlock;
 struct HC_WEBSOCKET_OBSERVER;
+struct XAsyncBlock;
 // clang-format on
 
 namespace Bedrock::Http {
@@ -18,9 +18,9 @@ class WebSocketInterface : public ::Bedrock::ImplBase<::Bedrock::Http::WebSocket
 public:
     // virtual functions
     // NOLINTBEGIN
-    virtual ~WebSocketInterface() /*override*/ = default;
+    virtual ~WebSocketInterface() = default;
 
-    virtual HRESULT connect(
+    virtual LL_PLATVAL_CA(HRESULT, int) connect(
         char const*,
         char const*,
         ::gsl::not_null<::HC_WEBSOCKET_OBSERVER*>,
@@ -28,16 +28,31 @@ public:
         ::HC_PERFORM_ENV*
     ) = 0;
 
-    virtual HRESULT
-        sendMessage(::gsl::not_null<::HC_WEBSOCKET_OBSERVER*>, ::std::string_view, ::gsl::not_null<::XAsyncBlock*>) = 0;
+    virtual LL_PLATVAL_CA(
+        HRESULT,
+        int
+    ) sendMessage(::gsl::not_null<::HC_WEBSOCKET_OBSERVER*>, ::std::string_view, ::gsl::not_null<::XAsyncBlock*>) = 0;
 
+#if !defined(LL_PLAT_A)
     virtual HRESULT sendBinaryMessage(
         ::gsl::not_null<::HC_WEBSOCKET_OBSERVER*>,
         ::gsl::span<uchar const>,
         ::gsl::not_null<::XAsyncBlock*>
     ) = 0;
+#endif
 
-    virtual HRESULT disconnect(::gsl::not_null<::HC_WEBSOCKET_OBSERVER*>, ::HCWebSocketCloseStatus) = 0;
+#if defined(LL_PLAT_A)
+    virtual int sendBinaryMessage(
+        ::gsl::not_null<::HC_WEBSOCKET_OBSERVER*>,
+        ::gsl::span<uchar const>,
+        ::gsl::not_null<::XAsyncBlock*>
+    ) = 0;
+#endif
+
+    virtual LL_PLATVAL_CA(HRESULT, int) disconnect(
+        ::gsl::not_null<::HC_WEBSOCKET_OBSERVER*>,
+        ::HCWebSocketCloseStatus
+    ) = 0;
     // NOLINTEND
 };
 

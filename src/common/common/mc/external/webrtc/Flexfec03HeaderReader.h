@@ -12,7 +12,7 @@ class Flexfec03HeaderReader : public ::webrtc::FecHeaderReader {
 public:
     // virtual functions
     // NOLINTBEGIN
-    virtual ~Flexfec03HeaderReader() /*override*/ = default;
+    virtual ~Flexfec03HeaderReader() /*override*/;
 
     virtual bool ReadFecHeader(::webrtc::ForwardErrorCorrection::ReceivedFecPacket* fec_packet) const /*override*/;
     // NOLINTEND
@@ -26,15 +26,21 @@ public:
 public:
     // constructor thunks
     // NOLINTBEGIN
-    MCNAPI void* $ctor();
+    MCNAPI void* $constructor();
+    // NOLINTEND
+
+public:
+    // destructor thunk
+    // NOLINTBEGIN
+#if defined(LL_PLAT_A)
+    MCNAPI void $destructor();
+#endif
     // NOLINTEND
 
 public:
     // virtual function thunks
     // NOLINTBEGIN
     MCNAPI bool $ReadFecHeader(::webrtc::ForwardErrorCorrection::ReceivedFecPacket* fec_packet) const;
-
-
     // NOLINTEND
 
 public:

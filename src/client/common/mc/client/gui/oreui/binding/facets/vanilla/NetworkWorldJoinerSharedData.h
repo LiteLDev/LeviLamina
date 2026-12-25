@@ -14,12 +14,24 @@ struct NetworkWorldJoinerSharedData {
 public:
     // member variables
     // NOLINTBEGIN
-    ::ll::TypedStorage<4, 16, ::OreUI::FacetTaskTracker<::World::JoinServerWorldResult>> mJoinThirdPartyServerTask;
-    ::ll::TypedStorage<4, 16, ::OreUI::FacetTaskTracker<::World::JoinServerWorldResult>> mJoinExternalServerTask;
-    ::ll::TypedStorage<4, 16, ::OreUI::FacetTaskTracker<::World::JoinServerWorldResult>> mJoinFriendServerTask;
-    ::ll::TypedStorage<4, 16, ::OreUI::FacetTaskTracker<::World::JoinServerWorldResult>> mJoinLANServerTask;
-    ::ll::TypedStorage<4, 16, ::OreUI::FacetTaskTracker<::World::JoinRealmWorldResult>>  mJoinRealmTask;
-    ::ll::TypedStorage<8, 104, ::ui::ProgressScreenNavigation>                           mProgressScreenNavigation;
+    ::OreUI::FacetTaskTracker<::World::JoinServerWorldResult> mJoinThirdPartyServerTask;
+    ::OreUI::FacetTaskTracker<::World::JoinServerWorldResult> mJoinExternalServerTask;
+    ::OreUI::FacetTaskTracker<::World::JoinServerWorldResult> mJoinFriendServerTask;
+    ::OreUI::FacetTaskTracker<::World::JoinServerWorldResult> mJoinLANServerTask;
+    ::OreUI::FacetTaskTracker<::World::JoinRealmWorldResult>  mJoinRealmTask;
+    ::ui::ProgressScreenNavigation                            mProgressScreenNavigation;
+    // NOLINTEND
+
+public:
+    // special member functions without symbols
+    // NOLINTBEGIN
+    explicit NetworkWorldJoinerSharedData(::ui::ProgressScreenNavigation);
+    // NOLINTEND
+
+public:
+    // prevent constructor by default
+    // NOLINTBEGIN
+    NetworkWorldJoinerSharedData();
     // NOLINTEND
 };
 

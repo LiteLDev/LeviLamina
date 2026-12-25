@@ -14,28 +14,60 @@ class IJsonDefinitionSerializer {
 public:
     // member variables
     // NOLINTBEGIN
-    ::ll::UntypedStorage<8, 32> mUnkff0ac1;
+    ::std::string mName;
     // NOLINTEND
-
-public:
-    // prevent constructor by default
-    IJsonDefinitionSerializer& operator=(IJsonDefinitionSerializer const&);
-    IJsonDefinitionSerializer(IJsonDefinitionSerializer const&);
-    IJsonDefinitionSerializer();
 
 public:
     // virtual functions
     // NOLINTBEGIN
-    virtual ~IJsonDefinitionSerializer() = default;
+    virtual ~IJsonDefinitionSerializer();
 
     virtual ::std::shared_ptr<::IDefinitionInstance>
-    serializeDefinitionInstance(::Json::Value const&, ::MinEngineVersion const&) = 0;
+    serializeDefinitionInstance(::Json::Value const& input, ::MinEngineVersion const& minEngineVersion) = 0;
 
-    virtual ::std::shared_ptr<::IDefinitionInstance>
-    serializeDefinitionInstance(::Json::Value const&, ::MinEngineVersion const&, ::SemVersion const&, bool const) = 0;
+#if !defined(LL_PLAT_A)
+    virtual ::std::shared_ptr<::IDefinitionInstance> serializeDefinitionInstance(
+        ::Json::Value const&      input,
+        ::MinEngineVersion const& minEngineVersion,
+        ::SemVersion const&       formatVersion,
+        bool                      isBaseGamePack
+    ) = 0;
+#endif
 
-    virtual ::std::shared_ptr<::IDefinitionInstance>
-    _serializeDefinitionInstance(::Json::Value const&, ::MinEngineVersion const&, bool, bool const) const = 0;
+#if defined(LL_PLAT_A)
+    virtual ::std::shared_ptr<::IDefinitionInstance> serializeDefinitionInstance(
+        ::Json::Value const&      input,
+        ::MinEngineVersion const& minEngineVersion,
+        ::SemVersion const&       formatVersion,
+        bool const                isBaseGamePack
+    ) = 0;
+#endif
+
+#if !defined(LL_PLAT_A)
+    virtual ::std::shared_ptr<::IDefinitionInstance> _serializeDefinitionInstance(
+        ::Json::Value const&      input,
+        ::MinEngineVersion const& minEngineVersion,
+        bool                      removeUnrecognizedFields,
+        bool                      isBaseGamePack
+    ) const = 0;
+#endif
+
+#if defined(LL_PLAT_A)
+    virtual ::std::shared_ptr<::IDefinitionInstance> _serializeDefinitionInstance(
+        ::Json::Value const&      input,
+        ::MinEngineVersion const& minEngineVersion,
+        bool                      removeUnrecognizedFields,
+        bool const                isBaseGamePack
+    ) const = 0;
+#endif
+    // NOLINTEND
+
+public:
+    // destructor thunk
+    // NOLINTBEGIN
+#if defined(LL_PLAT_A)
+    MCNAPI void $destructor();
+#endif
     // NOLINTEND
 
 public:

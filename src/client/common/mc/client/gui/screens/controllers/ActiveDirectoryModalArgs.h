@@ -9,11 +9,11 @@ struct ActiveDirectoryModalArgs {
 public:
     // member variables
     // NOLINTBEGIN
-    ::ll::TypedStorage<8, 32, ::std::string>                                mTitleText;
-    ::ll::TypedStorage<8, 32, ::std::string>                                mBodyText;
-    ::ll::TypedStorage<8, 32, ::std::string>                                mConfirmButtonText;
-    ::ll::TypedStorage<8, 32, ::std::string>                                mCancelButtonText;
-    ::ll::TypedStorage<8, 64, ::std::function<void(::ModalScreenButtonId)>> mOnComplete;
+    ::std::string                                mTitleText;
+    ::std::string                                mBodyText;
+    ::std::string                                mConfirmButtonText;
+    ::std::string                                mCancelButtonText;
+    ::std::function<void(::ModalScreenButtonId)> mOnComplete;
     // NOLINTEND
 
 public:
@@ -25,6 +25,6 @@ public:
 public:
     // destructor thunk
     // NOLINTBEGIN
-    MCNAPI void $dtor();
+    MCNAPI void $destructor();
     // NOLINTEND
 };

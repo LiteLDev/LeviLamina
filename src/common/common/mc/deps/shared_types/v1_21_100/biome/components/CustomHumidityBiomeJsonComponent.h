@@ -16,7 +16,13 @@ struct CustomHumidityBiomeJsonComponent : public ::SharedTypes::v1_20_60::IBiome
 public:
     // member variables
     // NOLINTBEGIN
-    ::ll::TypedStorage<1, 1, bool> mIsHumid;
+    bool mIsHumid;
+    // NOLINTEND
+
+public:
+    // virtual functions
+    // NOLINTBEGIN
+    virtual ~CustomHumidityBiomeJsonComponent() /*override*/ = default;
     // NOLINTEND
 
 public:

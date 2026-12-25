@@ -5,65 +5,84 @@
 // auto generated inclusion list
 #include "mc/client/sound/Category.h"
 #include "mc/client/sound/CustomMusic.h"
-#include "mc/client/sound/Music.h"
 #include "mc/deps/core/threading/CountTracker.h"
 #include "mc/deps/core/utility/NonOwnerPointer.h"
-#include "mc/deps/core/utility/pub_sub/Connector.h"
 #include "mc/deps/core/utility/pub_sub/Subscription.h"
+#if defined(LL_PLAT_A)
+#include "mc/sound/MusicRepeatMode.h"
+#endif
 
 // auto generated forward declare list
 // clang-format off
 class LinkedAssetValidator;
 class LocalPlayer;
+class Music;
+#if defined(LL_PLAT_A)
 class Player;
+#endif
 class ResourceLoadManager;
 class ResourcePackManager;
+#if defined(LL_PLAT_A)
+class ServerSoundHandle;
+#endif
 class SoundPlayerInterface;
-struct BiomeIdType;
+namespace Bedrock::PubSub { template <typename T0> class Connector; }
 namespace Bedrock::Resources { class PreloadedPathHandle; }
+struct BiomeIdType;
 // clang-format on
 
 class MusicManager {
 public:
     // member variables
     // NOLINTBEGIN
-    ::ll::TypedStorage<8, 232, ::CustomMusic>                                                  mCustomMusic;
-    ::ll::TypedStorage<1, 1, bool>                                                             mPaused;
-    ::ll::TypedStorage<4, 4, int>                                                              mNextSongDelay;
-    ::ll::TypedStorage<8, 24, ::Bedrock::NonOwnerPointer<::SoundPlayerInterface>>              mSoundPlayer;
-    ::ll::TypedStorage<8, 24, ::Bedrock::NonOwnerPointer<::Music>>                             mCurrentMusic;
-    ::ll::TypedStorage<8, 24, ::Bedrock::NonOwnerPointer<::Music>>                             mPausedMusic;
-    ::ll::TypedStorage<4, 4, ::Category>                                                       mLastMusicCategory;
-    ::ll::TypedStorage<8, 32, ::std::string>                                                   mCurrentMusicName;
-    ::ll::TypedStorage<8, 64, ::std::unordered_map<::std::string, ::std::unique_ptr<::Music>>> mMusicDefinitions;
-    ::ll::TypedStorage<8, 16, ::Bedrock::Threading::CountTracker>                              mDeferMusicRefCount;
-    ::ll::TypedStorage<8, 16, ::std::shared_ptr<void*>>                                        mInitLoadingDeferment;
-    ::ll::TypedStorage<8, 16, ::std::shared_ptr<void*>>                                        mResumeLoadingDeferment;
-    ::ll::TypedStorage<8, 16, ::Bedrock::PubSub::Subscription> mOnPauseStateChangeSubscription;
-    ::ll::TypedStorage<1, 1, bool>                             mIsMusicReady;
+    ::CustomMusic                                                   mCustomMusic;
+    bool                                                            mPaused;
+    int                                                             mNextSongDelay;
+    ::Bedrock::NonOwnerPointer<::SoundPlayerInterface>              mSoundPlayer;
+    ::Bedrock::NonOwnerPointer<::Music>                             mCurrentMusic;
+    ::Bedrock::NonOwnerPointer<::Music>                             mPausedMusic;
+    ::Category                                                      mLastMusicCategory;
+    ::std::string                                                   mCurrentMusicName;
+    ::std::unordered_map<::std::string, ::std::unique_ptr<::Music>> mMusicDefinitions;
+    ::Bedrock::Threading::CountTracker                              mDeferMusicRefCount;
+    ::std::shared_ptr<void*>                                        mInitLoadingDeferment;
+    ::std::shared_ptr<void*>                                        mResumeLoadingDeferment;
+    ::Bedrock::PubSub::Subscription                                 mOnPauseStateChangeSubscription;
+    bool                                                            mIsMusicReady;
     // NOLINTEND
-
-public:
-    // prevent constructor by default
-    MusicManager();
 
 public:
     // member functions
     // NOLINTBEGIN
     MCNAPI explicit MusicManager(::Bedrock::NotNullNonOwnerPtr<::SoundPlayerInterface> const& soundPlayer);
 
+    MCNAPI ~MusicManager();
+
+#if defined(LL_PLAT_C)
     MCNAPI ::Bedrock::NonOwnerPointer<::Music> _findBiomeSpecificMusic(
-        ::Player const&,
         ::std::string const&                  biomeName,
         ::std::optional<::std::string> const& biomeMusicDefinition
     ) const;
+#endif
 
     MCNAPI ::Bedrock::NonOwnerPointer<::Music> _getMusic(::std::string const& musicDefinition);
 
+#if defined(LL_PLAT_C)
     MCNAPI void _update(::Bedrock::NotNullNonOwnerPtr<::Music> desiredMusic);
+#endif
 
+#if defined(LL_PLAT_A)
+    MCNAPI void fadeToStopMusic();
+#endif
+
+#if defined(LL_PLAT_C)
     MCNAPI ::Bedrock::NonOwnerPointer<::Music>
     getSituationalMusic(::LocalPlayer const* player, bool isCreditsScreen, bool isLoadingProgressScreen);
+#endif
+
+#if defined(LL_PLAT_A)
+    MCNAPI bool isEnabled() const;
+#endif
 
     MCNAPI void load(
         ::ResourcePackManager&                                                      resourcePackManager,
@@ -72,28 +91,73 @@ public:
         ::std::shared_ptr<::std::vector<::Bedrock::Resources::PreloadedPathHandle>> preloadHandles
     );
 
+#if defined(LL_PLAT_A)
+    MCNAPI void playCustomMusic(
+        ::std::string const&                 eventName,
+        float                                volume,
+        float                                fadeoutSeconds,
+        ::MusicRepeatMode                    playMode,
+        ::std::optional<::ServerSoundHandle> serverSoundHandle
+    );
+
+    MCNAPI void
+    queueCustomMusic(::std::string const& eventName, float volume, float fadeoutSeconds, ::MusicRepeatMode playMode);
+#endif
+
     MCNAPI void registerPauseManagerCallback(::Bedrock::PubSub::Connector<void(bool)>& connector);
 
-    MCNAPI void update(::LocalPlayer const* player, bool isCreditsScreen, bool isLoadingProgressScreen);
+#if defined(LL_PLAT_A)
+    MCNAPI void setInitLoadingActive(bool active);
 
-    MCNAPI ~MusicManager();
+    MCNAPI void setMusicCommandVolumeMultiplier(float volumeMultiplier);
+
+    MCNAPI void setResumeLoadingActive(bool active);
+
+    MCNAPI void stopCustomMusic(float fadeoutSeconds);
+#endif
+
+#if defined(LL_PLAT_C)
+    MCNAPI void update(::LocalPlayer const* player, bool isCreditsScreen, bool isLoadingProgressScreen);
+#endif
+
+#if defined(LL_PLAT_A)
+    MCNAPI void update(::LocalPlayer const* player, bool const isCreditsScreen, bool const isLoadingProgressScreen);
+
+    MCNAPI ::Bedrock::NonOwnerPointer<::Music> _findBiomeSpecificMusic(
+        ::Player const&,
+        ::std::string const&                  biomeName,
+        ::std::optional<::std::string> const& biomeMusicDefinition
+    ) const;
+#endif
+    // NOLINTEND
+
+public:
+    // prevent constructor by default
+    // NOLINTBEGIN
+    MusicManager();
     // NOLINTEND
 
 public:
     // static functions
     // NOLINTBEGIN
+#if defined(LL_PLAT_C)
+    MCNAPI static bool shouldPlayCreativeMusic(bool playerIsCreative, ::BiomeIdType biomeId);
+#endif
+
+#if defined(LL_PLAT_A)
     MCNAPI static bool shouldPlayCreativeMusic(bool playerIsCreative, ::BiomeIdType const biomeId);
+#endif
     // NOLINTEND
 
 public:
     // constructor thunks
     // NOLINTBEGIN
-    MCNAPI void* $ctor(::Bedrock::NotNullNonOwnerPtr<::SoundPlayerInterface> const& soundPlayer);
+    MCNAPI void* $constructor(::Bedrock::NotNullNonOwnerPtr<::SoundPlayerInterface> const& soundPlayer);
     // NOLINTEND
 
 public:
     // destructor thunk
     // NOLINTBEGIN
-    MCNAPI void $dtor();
+    MCNAPI void $destructor();
     // NOLINTEND
 };

@@ -7,7 +7,7 @@ namespace bx {
 struct Whence {
 public:
     // Whence inner types define
-    enum class Enum : int {
+    enum class Enum : LL_PLATVAL_SC(uint, int){
         Begin   = 0,
         Current = 1,
         End     = 2,

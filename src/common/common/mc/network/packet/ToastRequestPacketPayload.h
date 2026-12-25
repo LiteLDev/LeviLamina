@@ -6,7 +6,51 @@ struct ToastRequestPacketPayload {
 public:
     // member variables
     // NOLINTBEGIN
-    ::ll::TypedStorage<8, 32, ::std::string> mTitle;
-    ::ll::TypedStorage<8, 32, ::std::string> mContent;
+    ::std::string mTitle;
+    ::std::string mContent;
+    // NOLINTEND
+
+public:
+    // member functions
+    // NOLINTBEGIN
+#if !defined(LL_PLAT_A)
+    MCNAPI ToastRequestPacketPayload(::ToastRequestPacketPayload const&);
+#endif
+
+    MCNAPI ~ToastRequestPacketPayload();
+
+#if !defined(LL_PLAT_A)
+    MCNAPI ::ToastRequestPacketPayload& operator=(::ToastRequestPacketPayload&&);
+#endif
+    // NOLINTEND
+
+public:
+    // special member functions without symbols
+    // NOLINTBEGIN
+    ToastRequestPacketPayload() = default;
+
+    ToastRequestPacketPayload(::std::string const&, ::std::string const&);
+    // NOLINTEND
+
+public:
+    // prevent constructor by default
+    // NOLINTBEGIN
+#if !defined(LL_PLAT_A)
+    ToastRequestPacketPayload& operator=(ToastRequestPacketPayload const&);
+#endif
+    // NOLINTEND
+
+public:
+    // constructor thunks
+    // NOLINTBEGIN
+#if !defined(LL_PLAT_A)
+    MCNAPI void* $constructor(::ToastRequestPacketPayload const&);
+#endif
+    // NOLINTEND
+
+public:
+    // destructor thunk
+    // NOLINTBEGIN
+    MCNAPI void $destructor();
     // NOLINTEND
 };

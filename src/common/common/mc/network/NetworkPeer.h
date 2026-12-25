@@ -33,32 +33,32 @@ public:
         UnreliableSequenced = 3,
     };
 
-    struct NetworkStatus {
-    public:
-        // member variables
-        // NOLINTBEGIN
-        ::ll::TypedStorage<4, 4, ::NetworkPeer::NetworkLoad>  mLoad;
-        ::ll::TypedStorage<8, 8, ::std::chrono::milliseconds> mCurrentPing;
-        ::ll::TypedStorage<8, 8, ::std::chrono::milliseconds> mAveragePing;
-        ::ll::TypedStorage<4, 4, int>                         mApproximateMaxBps;
-        ::ll::TypedStorage<4, 4, float>                       mCurrentPacketLoss;
-        ::ll::TypedStorage<4, 4, float>                       mAveragePacketLoss;
-        ::ll::TypedStorage<8, 8, uint64>                      mTotalBytesReceived;
-        ::ll::TypedStorage<8, 8, uint64>                      mTotalBytesSent;
-        ::ll::TypedStorage<8, 8, uint64>                      mCurrentBytesSendBuffer;
-        ::ll::TypedStorage<4, 4, int>                         mICEState;
-        ::ll::TypedStorage<1, 1, bool>                        mUsingRelays;
-        // NOLINTEND
-    };
-
     using PacketRecvTimepoint = ::std::chrono::steady_clock::time_point;
 
     using PacketRecvTimepointPtr = ::std::shared_ptr<::std::chrono::steady_clock::time_point>;
 
+    struct NetworkStatus {
+    public:
+        // member variables
+        // NOLINTBEGIN
+        ::NetworkPeer::NetworkLoad  mLoad;
+        ::std::chrono::milliseconds mCurrentPing;
+        ::std::chrono::milliseconds mAveragePing;
+        int                         mApproximateMaxBps;
+        float                       mCurrentPacketLoss;
+        float                       mAveragePacketLoss;
+        uint64                      mTotalBytesReceived;
+        uint64                      mTotalBytesSent;
+        uint64                      mCurrentBytesSendBuffer;
+        int                         mICEState;
+        bool                        mUsingRelays;
+        // NOLINTEND
+    };
+
 public:
     // member variables
     // NOLINTBEGIN
-    ::ll::TypedStorage<8, 16, ::std::shared_ptr<::NetworkPeer>> mPeer;
+    ::std::shared_ptr<::NetworkPeer> mPeer;
     // NOLINTEND
 
 public:
@@ -88,25 +88,35 @@ public:
     // NOLINTEND
 
 public:
+    // special member functions without symbols
+    // NOLINTBEGIN
+    explicit NetworkPeer(::std::shared_ptr<::NetworkPeer>);
+    // NOLINTEND
+
+public:
+    // prevent constructor by default
+    // NOLINTBEGIN
+    NetworkPeer();
+    // NOLINTEND
+
+public:
     // destructor thunk
     // NOLINTBEGIN
-    MCAPI void $dtor();
+    LL_PLATVAL_CA(MCAPI, MCNAPI) void $destructor();
     // NOLINTEND
 
 public:
     // virtual function thunks
     // NOLINTBEGIN
-    MCAPI void $update();
+    LL_PLATVAL_CA(MCAPI, MCNAPI) void $update();
 
-    MCAPI void $flush(::std::function<void()>&& callback);
+    LL_PLATVAL_CA(MCAPI, MCNAPI) void $flush(::std::function<void()>&& callback);
 
-    MCAPI bool $isLocal() const;
+    LL_PLATVAL_CA(MCAPI, MCNAPI) bool $isLocal() const;
 
-    MCAPI bool $isEncrypted() const;
+    LL_PLATVAL_CA(MCAPI, MCNAPI) bool $isEncrypted() const;
 
-    MCAPI bool $isLan() const;
-
-
+    LL_PLATVAL_CA(MCAPI, MCNAPI) bool $isLan() const;
     // NOLINTEND
 
 public:

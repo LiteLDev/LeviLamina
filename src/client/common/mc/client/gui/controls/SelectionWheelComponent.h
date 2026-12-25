@@ -24,52 +24,60 @@ public:
     // clang-format on
 
     // SelectionWheelComponent inner types define
-    enum class SelectionWheelIterateDir : uchar {
+    enum class SelectionWheelIterateDir : bool {
         Left  = 0,
         Right = 1,
     };
+
+    using HoverSliceType = uint64;
 
     struct ButtonInteractionInfo {
     public:
         // member variables
         // NOLINTBEGIN
-        ::ll::TypedStorage<8, 8, uint64> mHoverSlice;
-        ::ll::TypedStorage<4, 4, uint>   mButtonEventName;
-        ::ll::TypedStorage<1, 1, bool>   mIsInteracted;
-        ::ll::TypedStorage<1, 1, bool>   mIsSlotButtonPressed;
+        uint64 mHoverSlice;
+        uint   mButtonEventName;
+        bool   mIsInteracted;
+        bool   mIsSlotButtonPressed;
+        // NOLINTEND
+
+    public:
+        // special member functions without symbols
+        // NOLINTBEGIN
+        explicit ButtonInteractionInfo(uint64);
+        // NOLINTEND
+
+    public:
+        // prevent constructor by default
+        // NOLINTBEGIN
+        ButtonInteractionInfo();
         // NOLINTEND
     };
-
-    using HoverSliceType = uint64;
 
 public:
     // member variables
     // NOLINTBEGIN
-    ::ll::TypedStorage<8, 16, ::std::weak_ptr<::UIControl>>                mWeakScreenControl;
-    ::ll::TypedStorage<8, 24, ::std::vector<::std::weak_ptr<::UIControl>>> mStateControls;
-    ::ll::TypedStorage<1, 1, bool>                                         mConsumeEvents;
-    ::ll::TypedStorage<8, 8, uint64>                                       mSliceCount;
-    ::ll::TypedStorage<8, 8, uint64>                                       mHoverSlice;
-    ::ll::TypedStorage<8, 8, uint64>                                       mLastValidHoverSlice;
-    ::ll::TypedStorage<4, 4, float>                                        mInnerRadius;
-    ::ll::TypedStorage<4, 4, float>                                        mOuterRadius;
-    ::ll::TypedStorage<4, 4, uint>                                         mAnalogButtonNameId;
-    ::ll::TypedStorage<4, 4, uint>                                         mSelectButtonNameId;
-    ::ll::TypedStorage<4, 4, uint>                                         mHoverButtonNameId;
-    ::ll::TypedStorage<4, 4, uint>                                         mIterateLeftNameId;
-    ::ll::TypedStorage<4, 4, uint>                                         mIterateRightNameId;
-    ::ll::TypedStorage<8, 24, ::std::vector<uint>>                         mSelectSlotNameIds;
-    ::ll::TypedStorage<4, 4, ::InputMode>                                  mInputMode;
+    ::std::weak_ptr<::UIControl>                mWeakScreenControl;
+    ::std::vector<::std::weak_ptr<::UIControl>> mStateControls;
+    bool                                        mConsumeEvents;
+    uint64                                      mSliceCount;
+    uint64                                      mHoverSlice;
+    uint64                                      mLastValidHoverSlice;
+    float                                       mInnerRadius;
+    float                                       mOuterRadius;
+    uint                                        mAnalogButtonNameId;
+    uint                                        mSelectButtonNameId;
+    uint                                        mHoverButtonNameId;
+    uint                                        mIterateLeftNameId;
+    uint                                        mIterateRightNameId;
+    ::std::vector<uint>                         mSelectSlotNameIds;
+    ::InputMode                                 mInputMode;
     // NOLINTEND
-
-public:
-    // prevent constructor by default
-    SelectionWheelComponent();
 
 public:
     // virtual functions
     // NOLINTBEGIN
-    virtual ~SelectionWheelComponent() /*override*/ = default;
+    virtual ~SelectionWheelComponent() /*override*/;
 
     virtual ::std::unique_ptr<::UIComponent> clone(::UIControl& cloneOwner) const /*override*/;
 
@@ -97,12 +105,32 @@ public:
     MCNAPI explicit SelectionWheelComponent(::UIControl& owner);
 
     MCNAPI void _updateControlVisibility();
+
+#if defined(LL_PLAT_A)
+    MCNAPI ::InputMode getInputMode() const;
+
+    MCNAPI void setInputMode(::InputMode const& inputMode);
+#endif
+    // NOLINTEND
+
+public:
+    // prevent constructor by default
+    // NOLINTBEGIN
+    SelectionWheelComponent();
     // NOLINTEND
 
 public:
     // constructor thunks
     // NOLINTBEGIN
-    MCNAPI void* $ctor(::UIControl& owner);
+    MCNAPI void* $constructor(::UIControl& owner);
+    // NOLINTEND
+
+public:
+    // destructor thunk
+    // NOLINTBEGIN
+#if defined(LL_PLAT_A)
+    MCNAPI void $destructor();
+#endif
     // NOLINTEND
 
 public:
@@ -126,5 +154,13 @@ public:
     MCNAPI void $onVisibilityChanged(bool visible);
 
     MCNAPI void $onEnabledChanged(bool enabled);
+    // NOLINTEND
+
+public:
+    // vftables
+    // NOLINTBEGIN
+#if defined(LL_PLAT_A)
+    MCNAPI static void** $vftable();
+#endif
     // NOLINTEND
 };

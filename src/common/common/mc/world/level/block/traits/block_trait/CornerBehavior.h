@@ -14,6 +14,7 @@ namespace BlockTrait { class IConnectionUpdateCallback; }
 // clang-format on
 
 namespace BlockTrait::CornerBehavior {
+
 // functions
 // NOLINTBEGIN
 MCNAPI ::Direction::Type getDirection(::Block const& block);

@@ -20,15 +20,9 @@ class LoaderBase {
 public:
     // member variables
     // NOLINTBEGIN
-    ::ll::UntypedStorage<8, 24> mUnk8c6785;
-    ::ll::UntypedStorage<8, 16> mUnkeaa9c8;
+    ::ll::UntypedStorage<8, 24>                    mUnk4cedf5;
+    ::ll::UntypedStorage<8, LL_PLATVAL_CA(16, 24)> mUnk3caa21;
     // NOLINTEND
-
-public:
-    // prevent constructor by default
-    LoaderBase& operator=(LoaderBase const&);
-    LoaderBase(LoaderBase const&);
-    LoaderBase();
 
 public:
     // member functions
@@ -39,6 +33,15 @@ public:
     MCNAPI void registerParser(::std::unique_ptr<::Puv::ParserBase> parser);
 
     MCNAPI void registerUpgrader(::std::unique_ptr<::Puv::UpgraderBase> upgrader);
+    // NOLINTEND
+
+public:
+    // prevent constructor by default
+    // NOLINTBEGIN
+#if !defined(LL_PLAT_A)
+    LoaderBase& operator=(LoaderBase const&);
+    LoaderBase();
+#endif
     // NOLINTEND
 };
 

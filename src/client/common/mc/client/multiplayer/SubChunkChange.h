@@ -12,8 +12,50 @@ struct SubChunkChange {
 public:
     // member variables
     // NOLINTBEGIN
-    ::ll::TypedStorage<8, 8, ::std::chrono::steady_clock::time_point> mCreationTime;
-    ::ll::TypedStorage<8, 16, ::std::weak_ptr<::LevelChunk>>          mLevelChunk;
-    ::ll::TypedStorage<8, 64, ::std::function<void(::BlockSource&)>>  mChange;
+    ::std::chrono::steady_clock::time_point mCreationTime;
+    ::std::weak_ptr<::LevelChunk>           mLevelChunk;
+    ::std::function<void(::BlockSource&)>   mChange;
+    // NOLINTEND
+
+public:
+    // member functions
+    // NOLINTBEGIN
+#if defined(LL_PLAT_A)
+    MCNAPI SubChunkChange(::std::shared_ptr<::LevelChunk> levelChunk, ::std::function<void(::BlockSource&)>&& change);
+#endif
+
+    MCNAPI ~SubChunkChange();
+    // NOLINTEND
+
+public:
+    // special member functions without symbols
+    // NOLINTBEGIN
+#if defined(LL_PLAT_C)
+    SubChunkChange(::std::shared_ptr<::LevelChunk> levelChunk, ::std::function<void(::BlockSource&)>&& change);
+#endif
+
+    ::SubChunkChange& operator=(::SubChunkChange const&) = default;
+    // NOLINTEND
+
+public:
+    // prevent constructor by default
+    // NOLINTBEGIN
+    SubChunkChange();
+    SubChunkChange(SubChunkChange const&);
+    // NOLINTEND
+
+public:
+    // constructor thunks
+    // NOLINTBEGIN
+#if defined(LL_PLAT_A)
+    MCNAPI void*
+    $constructor(::std::shared_ptr<::LevelChunk> levelChunk, ::std::function<void(::BlockSource&)>&& change);
+#endif
+    // NOLINTEND
+
+public:
+    // destructor thunk
+    // NOLINTBEGIN
+    MCNAPI void $destructor();
     // NOLINTEND
 };

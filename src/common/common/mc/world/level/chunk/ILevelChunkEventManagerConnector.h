@@ -2,13 +2,11 @@
 
 #include "mc/_HeaderOutputPredefine.h"
 
-// auto generated inclusion list
-#include "mc/deps/core/utility/pub_sub/Connector.h"
-
 // auto generated forward declare list
 // clang-format off
 class ChunkSource;
 class LevelChunk;
+namespace Bedrock::PubSub { template <typename T0> class Connector; }
 // clang-format on
 
 class ILevelChunkEventManagerConnector {

@@ -16,26 +16,35 @@ struct ScriptPlayerPersonaPiece {
 public:
     // member variables
     // NOLINTBEGIN
-    ::ll::TypedStorage<8, 32, ::std::string>                    pieceId;
-    ::ll::TypedStorage<4, 4, ::SharedTypes::persona::PieceType> pieceType;
-    ::ll::TypedStorage<8, 32, ::std::string>                    packId;
-    ::ll::TypedStorage<1, 2, ::std::optional<bool>>             isDefaultPiece;
-    ::ll::TypedStorage<8, 32, ::std::string>                    productId;
+    ::std::string                     pieceId;
+    ::SharedTypes::persona::PieceType pieceType;
+    ::std::string                     packId;
+    ::std::optional<bool>             isDefaultPiece;
+    ::std::string                     productId;
     // NOLINTEND
-
-public:
-    // prevent constructor by default
-    ScriptPlayerPersonaPiece();
 
 public:
     // member functions
     // NOLINTBEGIN
     MCNAPI ScriptPlayerPersonaPiece(::ScriptModuleGameTest::ScriptPlayerPersonaPiece const&);
 
+    MCNAPI ~ScriptPlayerPersonaPiece();
+
+#if !defined(LL_PLAT_A)
     MCNAPI ::ScriptModuleGameTest::ScriptPlayerPersonaPiece&
     operator=(::ScriptModuleGameTest::ScriptPlayerPersonaPiece const&);
 
-    MCNAPI ~ScriptPlayerPersonaPiece();
+    MCNAPI ::ScriptModuleGameTest::ScriptPlayerPersonaPiece&
+    operator=(::ScriptModuleGameTest::ScriptPlayerPersonaPiece&&);
+#endif
+    // NOLINTEND
+
+public:
+    // prevent constructor by default
+    // NOLINTBEGIN
+#if defined(LL_PLAT_A)
+    ScriptPlayerPersonaPiece& operator=(ScriptPlayerPersonaPiece const&);
+#endif
     // NOLINTEND
 
 public:
@@ -47,13 +56,13 @@ public:
 public:
     // constructor thunks
     // NOLINTBEGIN
-    MCNAPI void* $ctor(::ScriptModuleGameTest::ScriptPlayerPersonaPiece const&);
+    MCNAPI void* $constructor(::ScriptModuleGameTest::ScriptPlayerPersonaPiece const&);
     // NOLINTEND
 
 public:
     // destructor thunk
     // NOLINTBEGIN
-    MCNAPI void $dtor();
+    MCNAPI void $destructor();
     // NOLINTEND
 };
 

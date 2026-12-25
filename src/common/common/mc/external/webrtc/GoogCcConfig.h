@@ -8,26 +8,34 @@ struct GoogCcConfig {
 public:
     // member variables
     // NOLINTBEGIN
-    ::ll::UntypedStorage<8, 8> mUnkc6f54a;
-    ::ll::UntypedStorage<8, 8> mUnkc4f670;
+    ::ll::UntypedStorage<8, 8> mUnka6d52a;
+    ::ll::UntypedStorage<8, 8> mUnk82e9ca;
     // NOLINTEND
-
-public:
-    // prevent constructor by default
-    GoogCcConfig& operator=(GoogCcConfig const&);
-    GoogCcConfig(GoogCcConfig const&);
-    GoogCcConfig();
 
 public:
     // member functions
     // NOLINTBEGIN
+#if !defined(LL_PLAT_A)
     MCNAPI ~GoogCcConfig();
+#endif
+    // NOLINTEND
+
+public:
+    // prevent constructor by default
+    // NOLINTBEGIN
+#if !defined(LL_PLAT_A)
+    GoogCcConfig& operator=(GoogCcConfig const&);
+    GoogCcConfig();
+    GoogCcConfig(GoogCcConfig const&);
+#endif
     // NOLINTEND
 
 public:
     // destructor thunk
     // NOLINTBEGIN
-    MCNAPI void $dtor();
+#if !defined(LL_PLAT_A)
+    MCNAPI void $destructor();
+#endif
     // NOLINTEND
 };
 

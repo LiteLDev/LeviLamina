@@ -4,13 +4,14 @@
 
 // auto generated inclusion list
 #include "mc/deps/ecs/WeakEntityRef.h"
-#include "mc/deps/script_core/binding_type/scripting/ClassBindingBuilder.h"
 #include "mc/entity/enums/ClientInputLockCategory.h"
 
 // auto generated forward declare list
 // clang-format off
-struct ClientInputLockComponent;
+class Player;
 namespace Scripting { struct ClassBinding; }
+namespace Scripting { template <typename T0> class ClassBindingBuilder; }
+struct ClientInputLockComponent;
 // clang-format on
 
 namespace ScriptModuleMinecraft {
@@ -19,13 +20,39 @@ class ScriptPlayerInputPermissions {
 public:
     // member variables
     // NOLINTBEGIN
-    ::ll::TypedStorage<8, 24, ::WeakEntityRef> mPlayer;
+    ::WeakEntityRef mPlayer;
     // NOLINTEND
 
 public:
     // member functions
     // NOLINTBEGIN
     MCNAPI ::ClientInputLockComponent* _tryGetClientInputLockComponent() const;
+    // NOLINTEND
+
+public:
+    // special member functions without symbols
+    // NOLINTBEGIN
+    explicit ScriptPlayerInputPermissions(::Player const&);
+
+    ScriptPlayerInputPermissions(::ScriptModuleMinecraft::ScriptPlayerInputPermissions const&) = default;
+
+    ScriptPlayerInputPermissions(::ScriptModuleMinecraft::ScriptPlayerInputPermissions&&) = default;
+
+    explicit ScriptPlayerInputPermissions(::WeakEntityRef const&);
+
+    ~ScriptPlayerInputPermissions() = default;
+
+    ::ScriptModuleMinecraft::ScriptPlayerInputPermissions&
+    operator=(::ScriptModuleMinecraft::ScriptPlayerInputPermissions const&) = default;
+
+    ::ScriptModuleMinecraft::ScriptPlayerInputPermissions&
+    operator=(::ScriptModuleMinecraft::ScriptPlayerInputPermissions&&) = default;
+    // NOLINTEND
+
+public:
+    // prevent constructor by default
+    // NOLINTBEGIN
+    ScriptPlayerInputPermissions();
     // NOLINTEND
 
 public:

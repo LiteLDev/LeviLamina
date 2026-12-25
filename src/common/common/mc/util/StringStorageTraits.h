@@ -4,6 +4,10 @@
 
 namespace Util::Detail {
 
-class StringStorageTraits {};
+class StringStorageTraits {
+public:
+    // StringStorageTraits inner types define
+    using Storage = ::std::string;
+};
 
 } // namespace Util::Detail

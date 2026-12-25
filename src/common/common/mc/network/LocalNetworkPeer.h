@@ -23,35 +23,60 @@ public:
     public:
         // member variables
         // NOLINTBEGIN
-        ::ll::UntypedStorage<8, 32> mUnk1c1620;
-        ::ll::UntypedStorage<8, 8>  mUnkd4dc08;
+        ::ll::UntypedStorage<8, LL_PLATVAL_CA(32, 24)> mUnk53c26f;
+        ::ll::UntypedStorage<8, 8>                     mUnk938436;
+        // NOLINTEND
+
+    public:
+        // member functions
+        // NOLINTBEGIN
+#if defined(LL_PLAT_C)
+        MCNAPI ~IncomingData();
+#endif
         // NOLINTEND
 
     public:
         // prevent constructor by default
+        // NOLINTBEGIN
+#if defined(LL_PLAT_S)
         IncomingData& operator=(IncomingData const&);
-        IncomingData(IncomingData const&);
         IncomingData();
+#endif
+
+#if defined(LL_PLAT_C)
+        IncomingData& operator=(IncomingData const&);
+        IncomingData();
+        IncomingData(IncomingData const&);
+#endif
+        // NOLINTEND
+
+    public:
+        // destructor thunk
+        // NOLINTBEGIN
+#if defined(LL_PLAT_C)
+        MCNAPI void $destructor();
+#endif
+        // NOLINTEND
     };
 
 public:
     // member variables
     // NOLINTBEGIN
-    ::ll::UntypedStorage<8, 16> mUnk6cf7f4;
-    ::ll::UntypedStorage<8, 16> mUnk4398dc;
-    ::ll::UntypedStorage<8, 8>  mUnk1898c5;
+    ::ll::UntypedStorage<8, 16> mUnk2c477d;
+    ::ll::UntypedStorage<8, 16> mUnka4f9e6;
+    ::ll::UntypedStorage<8, 8>  mUnk9fb365;
     // NOLINTEND
-
-public:
-    // prevent constructor by default
-    LocalNetworkPeer& operator=(LocalNetworkPeer const&);
-    LocalNetworkPeer(LocalNetworkPeer const&);
-    LocalNetworkPeer();
 
 public:
     // virtual functions
     // NOLINTBEGIN
+#if defined(LL_PLAT_S)
     virtual ~LocalNetworkPeer() /*override*/ = default;
+#endif
+
+#if !defined(LL_PLAT_S)
+    virtual ~LocalNetworkPeer() /*override*/;
+#endif
 
     virtual void sendPacket(::std::string const& data, ::NetworkPeer::Reliability, ::Compressibility) /*override*/;
 
@@ -70,23 +95,47 @@ public:
 public:
     // member functions
     // NOLINTBEGIN
-#ifdef LL_PLAT_C
+#if !defined(LL_PLAT_S)
     MCNAPI explicit LocalNetworkPeer(::LocalConnector& connector);
 #endif
     // NOLINTEND
 
 public:
+    // special member functions without symbols
+    // NOLINTBEGIN
+#if defined(LL_PLAT_S)
+    explicit LocalNetworkPeer(::LocalConnector& connector);
+#endif
+    // NOLINTEND
+
+public:
+    // prevent constructor by default
+    // NOLINTBEGIN
+    LocalNetworkPeer& operator=(LocalNetworkPeer const&);
+    LocalNetworkPeer();
+    LocalNetworkPeer(LocalNetworkPeer const&);
+    // NOLINTEND
+
+public:
     // constructor thunks
     // NOLINTBEGIN
-#ifdef LL_PLAT_C
-    MCNAPI void* $ctor(::LocalConnector& connector);
+#if !defined(LL_PLAT_S)
+    MCNAPI void* $constructor(::LocalConnector& connector);
+#endif
+    // NOLINTEND
+
+public:
+    // destructor thunk
+    // NOLINTBEGIN
+#if defined(LL_PLAT_A)
+    MCNAPI void $destructor();
 #endif
     // NOLINTEND
 
 public:
     // virtual function thunks
     // NOLINTBEGIN
-#ifdef LL_PLAT_C
+#if !defined(LL_PLAT_S)
     MCNAPI void $sendPacket(::std::string const& data, ::NetworkPeer::Reliability, ::Compressibility);
 
     MCNAPI ::NetworkPeer::NetworkStatus $getNetworkStatus() const;
@@ -100,7 +149,13 @@ public:
         ::std::shared_ptr<::std::chrono::steady_clock::time_point> const& timepointPtr
     );
 #endif
+    // NOLINTEND
 
-
+public:
+    // vftables
+    // NOLINTBEGIN
+#if defined(LL_PLAT_A)
+    MCNAPI static void** $vftable();
+#endif
     // NOLINTEND
 };

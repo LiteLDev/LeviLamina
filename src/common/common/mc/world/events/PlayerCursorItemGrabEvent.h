@@ -10,7 +10,19 @@ struct PlayerCursorItemGrabEvent {
 public:
     // member variables
     // NOLINTBEGIN
-    ::ll::TypedStorage<8, 24, ::WeakEntityRef> mPlayer;
-    ::ll::TypedStorage<8, 152, ::ItemStack>    mItem;
+    ::WeakEntityRef mPlayer;
+    ::ItemStack     mItem;
+    // NOLINTEND
+
+public:
+    // member functions
+    // NOLINTBEGIN
+    MCNAPI ~PlayerCursorItemGrabEvent();
+    // NOLINTEND
+
+public:
+    // destructor thunk
+    // NOLINTBEGIN
+    MCNAPI void $destructor();
     // NOLINTEND
 };

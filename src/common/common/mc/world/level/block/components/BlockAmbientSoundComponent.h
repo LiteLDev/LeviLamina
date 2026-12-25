@@ -15,7 +15,12 @@ struct BlockAmbientSoundComponent {
 public:
     // member variables
     // NOLINTBEGIN
-    ::ll::TypedStorage<8, 64, ::brstd::move_only_function<bool(::BlockSource&, ::BlockPos const&) const>> mCanPlay;
-    ::ll::TypedStorage<4, 4, int>                                                                         mOneInChance;
+#if !defined(LL_PLAT_A)
+    ::brstd::move_only_function<bool(::BlockSource&, ::BlockPos const&) const> mCanPlay;
+#endif
+#if defined(LL_PLAT_A)
+    ::brstd::move_only_function<bool(::BlockSource&, ::BlockPos const&) const> mCanPlay;
+#endif
+    int mOneInChance;
     // NOLINTEND
 };

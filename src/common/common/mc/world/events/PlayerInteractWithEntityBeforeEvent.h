@@ -3,6 +3,7 @@
 #include "mc/_HeaderOutputPredefine.h"
 
 // auto generated inclusion list
+#include "mc/deps/ecs/gamerefs_entity/GameRefsEntity.h"
 #include "mc/deps/game_refs/WeakRef.h"
 #include "mc/world/item/ItemStack.h"
 
@@ -15,8 +16,20 @@ struct PlayerInteractWithEntityBeforeEvent {
 public:
     // member variables
     // NOLINTBEGIN
-    ::ll::TypedStorage<8, 24, ::WeakRef<::EntityContext>> mPlayer;
-    ::ll::TypedStorage<8, 24, ::WeakRef<::EntityContext>> mTargetEntity;
-    ::ll::TypedStorage<8, 152, ::ItemStack>               mItem;
+    ::WeakRef<::EntityContext> mPlayer;
+    ::WeakRef<::EntityContext> mTargetEntity;
+    ::ItemStack                mItem;
+    // NOLINTEND
+
+public:
+    // member functions
+    // NOLINTBEGIN
+    MCNAPI ~PlayerInteractWithEntityBeforeEvent();
+    // NOLINTEND
+
+public:
+    // destructor thunk
+    // NOLINTBEGIN
+    MCNAPI void $destructor();
     // NOLINTEND
 };

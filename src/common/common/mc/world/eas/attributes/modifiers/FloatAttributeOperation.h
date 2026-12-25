@@ -5,13 +5,13 @@
 namespace EAS {
 
 enum class FloatAttributeOperation : int {
-    Override   = 0,
-    AlphaBlend = 1,
-    Add        = 2,
-    Subtract   = 3,
-    Multiply   = 4,
-    Minimum    = 5,
-    Maximum    = 6,
+    OVERRIDE    = 0,
+    ALPHA_BLEND = 1,
+    ADD         = 2,
+    SUBTRACT    = 3,
+    MULTIPLY    = 4,
+    MINIMUM     = 5,
+    MAXIMUM     = 6,
 };
 
 }

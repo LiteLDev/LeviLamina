@@ -21,7 +21,13 @@ class DataLoadHelper {
 public:
     // virtual functions
     // NOLINTBEGIN
+#if !defined(LL_PLAT_A)
     virtual ~DataLoadHelper() = default;
+#endif
+
+#if defined(LL_PLAT_A)
+    virtual ~DataLoadHelper();
+#endif
 
     virtual ::Vec3 loadPosition(::Vec3 const& position) = 0;
 
@@ -59,5 +65,13 @@ public:
     virtual ::DataLoadHelperType getType() const = 0;
 
     virtual bool shouldResetTime() = 0;
+    // NOLINTEND
+
+public:
+    // destructor thunk
+    // NOLINTBEGIN
+#if defined(LL_PLAT_A)
+    MCNAPI void $destructor();
+#endif
     // NOLINTEND
 };

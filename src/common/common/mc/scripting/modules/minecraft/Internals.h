@@ -8,6 +8,7 @@ namespace Scripting { struct Version; }
 // clang-format on
 
 namespace ScriptModuleMinecraft::Internals {
+
 // static variables
 // NOLINTBEGIN
 MCNAPI ::Scripting::Version const& CURRENT();

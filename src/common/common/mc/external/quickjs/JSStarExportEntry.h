@@ -6,12 +6,6 @@ struct JSStarExportEntry {
 public:
     // member variables
     // NOLINTBEGIN
-    ::ll::UntypedStorage<4, 4> mUnkfb205d;
+    ::ll::UntypedStorage<4, 4> mUnk706ba7;
     // NOLINTEND
-
-public:
-    // prevent constructor by default
-    JSStarExportEntry& operator=(JSStarExportEntry const&);
-    JSStarExportEntry(JSStarExportEntry const&);
-    JSStarExportEntry();
 };

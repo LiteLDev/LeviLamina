@@ -19,19 +19,19 @@ class HudHorseHeartRenderer : public ::MinecraftUICustomRenderer {
 public:
     // member variables
     // NOLINTBEGIN
-    ::ll::TypedStorage<1, 1, bool>               mHasLoadedTextures;
-    ::ll::TypedStorage<8, 32, ::mce::TexturePtr> mHeartHorseBackgroundTexture;
-    ::ll::TypedStorage<8, 32, ::mce::TexturePtr> mHeartHorseBlinkTexture;
-    ::ll::TypedStorage<8, 32, ::mce::TexturePtr> mHeartHorseFullTexture;
-    ::ll::TypedStorage<8, 32, ::mce::TexturePtr> mHeartHorseHalfTexture;
-    ::ll::TypedStorage<8, 32, ::mce::TexturePtr> mHeartHorseFlashFullTexture;
-    ::ll::TypedStorage<8, 32, ::mce::TexturePtr> mHeartHorseFlashHalfTexture;
+    bool              mHasLoadedTextures;
+    ::mce::TexturePtr mHeartHorseBackgroundTexture;
+    ::mce::TexturePtr mHeartHorseBlinkTexture;
+    ::mce::TexturePtr mHeartHorseFullTexture;
+    ::mce::TexturePtr mHeartHorseHalfTexture;
+    ::mce::TexturePtr mHeartHorseFlashFullTexture;
+    ::mce::TexturePtr mHeartHorseFlashHalfTexture;
     // NOLINTEND
 
 public:
     // virtual functions
     // NOLINTBEGIN
-    virtual ~HudHorseHeartRenderer() /*override*/ = default;
+    virtual ~HudHorseHeartRenderer() /*override*/;
 
     virtual ::std::shared_ptr<::UICustomRenderer> clone() const /*override*/;
 
@@ -50,7 +50,15 @@ public:
 public:
     // constructor thunks
     // NOLINTBEGIN
-    MCNAPI void* $ctor();
+    MCNAPI void* $constructor();
+    // NOLINTEND
+
+public:
+    // destructor thunk
+    // NOLINTBEGIN
+#if defined(LL_PLAT_A)
+    MCNAPI void $destructor();
+#endif
     // NOLINTEND
 
 public:

@@ -19,19 +19,13 @@ class AsyncJoinRegistrar : public ::IAsyncJoinRegistrar {
 public:
     // member variables
     // NOLINTBEGIN
-    ::ll::UntypedStorage<8, 24> mUnk13f0d8;
+    ::ll::UntypedStorage<8, 24> mUnkf4259d;
     // NOLINTEND
-
-public:
-    // prevent constructor by default
-    AsyncJoinRegistrar& operator=(AsyncJoinRegistrar const&);
-    AsyncJoinRegistrar(AsyncJoinRegistrar const&);
-    AsyncJoinRegistrar();
 
 public:
     // virtual functions
     // NOLINTBEGIN
-    virtual ~AsyncJoinRegistrar() /*override*/ = default;
+    virtual ~AsyncJoinRegistrar() /*override*/;
 
     virtual ::std::unique_ptr<uint64, ::std::function<void(uint64*)>> registerAsyncJoinCallback(
         ::brstd::move_only_function<void(
@@ -52,9 +46,25 @@ public:
     // NOLINTEND
 
 public:
+    // prevent constructor by default
+    // NOLINTBEGIN
+    AsyncJoinRegistrar& operator=(AsyncJoinRegistrar const&);
+    AsyncJoinRegistrar();
+    AsyncJoinRegistrar(AsyncJoinRegistrar const&);
+    // NOLINTEND
+
+public:
     // constructor thunks
     // NOLINTBEGIN
-    MCNAPI void* $ctor(::Minecraft& minecraft);
+    MCNAPI void* $constructor(::Minecraft& minecraft);
+    // NOLINTEND
+
+public:
+    // destructor thunk
+    // NOLINTBEGIN
+#if defined(LL_PLAT_A)
+    MCNAPI void $destructor();
+#endif
     // NOLINTEND
 
 public:
@@ -70,8 +80,6 @@ public:
     );
 
     MCNAPI bool $isPaused();
-
-
     // NOLINTEND
 
 public:

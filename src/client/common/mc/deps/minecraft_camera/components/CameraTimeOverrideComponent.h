@@ -8,7 +8,21 @@ class CameraTimeOverrideComponent {
 public:
     // member variables
     // NOLINTBEGIN
-    ::ll::TypedStorage<8, 64, ::std::function<float()>> mGetDeltaTimeOverride;
+    ::std::function<float()> mGetDeltaTimeOverride;
+    // NOLINTEND
+
+public:
+    // member functions
+    // NOLINTBEGIN
+#if defined(LL_PLAT_A)
+    MCNAPI ::std::optional<float> getDeltaTimeOverride() const;
+#endif
+    // NOLINTEND
+
+public:
+    // prevent constructor by default
+    // NOLINTBEGIN
+    CameraTimeOverrideComponent();
     // NOLINTEND
 };
 

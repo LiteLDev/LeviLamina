@@ -3,7 +3,9 @@
 #include "mc/_HeaderOutputPredefine.h"
 
 // auto generated inclusion list
+#include "mc/world/item/ChemistryItem.h"
 #include "mc/world/item/ChemistryStickItem.h"
+#include "mc/world/item/Item.h"
 #include "mc/world/item/ItemColor.h"
 
 // auto generated forward declare list
@@ -23,12 +25,44 @@ public:
     buildDescriptionId(::ItemDescriptor const& itemDescriptor, ::CompoundTag const* userData) const /*override*/;
 
     virtual bool isValidAuxValue(int auxValue) const /*override*/;
+
+    virtual ~GlowStickItem() /*override*/ = default;
+    // NOLINTEND
+
+public:
+    // member functions
+    // NOLINTBEGIN
+#if defined(LL_PLAT_A)
+    MCNAPI GlowStickItem(::std::string const& name, int id, bool isChemistryEnabled);
+#endif
+    // NOLINTEND
+
+public:
+    // special member functions without symbols
+    // NOLINTBEGIN
+#if !defined(LL_PLAT_A)
+    GlowStickItem(::std::string const& name, int id, bool isChemistryEnabled);
+#endif
+    // NOLINTEND
+
+public:
+    // prevent constructor by default
+    // NOLINTBEGIN
+    GlowStickItem();
     // NOLINTEND
 
 public:
     // static variables
     // NOLINTBEGIN
-    MCNAPI static ::std::add_lvalue_reference_t<::ItemColor const[]> COLORS();
+    MCNAPI static ::std::add_lvalue_reference_t<::ItemColor const[14]> COLORS();
+    // NOLINTEND
+
+public:
+    // constructor thunks
+    // NOLINTBEGIN
+#if defined(LL_PLAT_A)
+    MCNAPI void* $constructor(::std::string const& name, int id, bool isChemistryEnabled);
+#endif
     // NOLINTEND
 
 public:
@@ -40,8 +74,6 @@ public:
     $buildDescriptionId(::ItemDescriptor const& itemDescriptor, ::CompoundTag const* userData) const;
 
     MCNAPI bool $isValidAuxValue(int auxValue) const;
-
-
     // NOLINTEND
 
 public:

@@ -20,7 +20,7 @@ class RealmsPermissions : public ::OreUI::IEntryPoint {
 public:
     // member variables
     // NOLINTBEGIN
-    ::ll::TypedStorage<8, 64, ::std::function<::LocalPlayer*()>> mGetPrimaryLocalPlayer;
+    ::std::function<::LocalPlayer*()> mGetPrimaryLocalPlayer;
     // NOLINTEND
 
 public:
@@ -33,6 +33,30 @@ public:
     ) const /*override*/;
 
     virtual bool shouldAddToConfiguration() const /*override*/;
+
+    virtual ~RealmsPermissions() /*override*/ = default;
+    // NOLINTEND
+
+public:
+    // member functions
+    // NOLINTBEGIN
+#if defined(LL_PLAT_A)
+    MCNAPI explicit RealmsPermissions(::std::function<::LocalPlayer*()> getPrimaryLocalPlayer);
+#endif
+    // NOLINTEND
+
+public:
+    // special member functions without symbols
+    // NOLINTBEGIN
+#if defined(LL_PLAT_C)
+    explicit RealmsPermissions(::std::function<::LocalPlayer*()> getPrimaryLocalPlayer);
+#endif
+    // NOLINTEND
+
+public:
+    // prevent constructor by default
+    // NOLINTBEGIN
+    RealmsPermissions();
     // NOLINTEND
 
 public:
@@ -40,7 +64,23 @@ public:
     // NOLINTBEGIN
     MCNAPI static ::std::add_lvalue_reference_t<char const[19]> BASE_ID();
 
-    MCNAPI static ::std::add_lvalue_reference_t<char const[]> ROUTE();
+    MCNAPI static ::std::add_lvalue_reference_t<char const[20]> ROUTE();
+    // NOLINTEND
+
+public:
+    // constructor thunks
+    // NOLINTBEGIN
+#if defined(LL_PLAT_A)
+    MCNAPI void* $constructor(::std::function<::LocalPlayer*()> getPrimaryLocalPlayer);
+#endif
+    // NOLINTEND
+
+public:
+    // destructor thunk
+    // NOLINTBEGIN
+#if defined(LL_PLAT_A)
+    MCNAPI void $destructor();
+#endif
     // NOLINTEND
 
 public:

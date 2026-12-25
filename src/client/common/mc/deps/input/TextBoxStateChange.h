@@ -10,20 +10,24 @@ struct TextBoxStateChange {
 public:
     // member variables
     // NOLINTBEGIN
-    ::ll::TypedStorage<8, 32, ::std::string>                       text;
-    ::ll::TypedStorage<4, 16, ::std::optional<::TextBoxSelection>> selection;
-    ::ll::TypedStorage<4, 4, ::TextboxTextUpdateReason>            reason;
+    ::std::string                       text;
+    ::std::optional<::TextBoxSelection> selection;
+    ::TextboxTextUpdateReason           reason;
     // NOLINTEND
 
 public:
     // member functions
     // NOLINTBEGIN
+#if defined(LL_PLAT_C)
     MCNAPI ~TextBoxStateChange();
+#endif
     // NOLINTEND
 
 public:
     // destructor thunk
     // NOLINTBEGIN
-    MCNAPI void $dtor();
+#if defined(LL_PLAT_C)
+    MCNAPI void $destructor();
+#endif
     // NOLINTEND
 };

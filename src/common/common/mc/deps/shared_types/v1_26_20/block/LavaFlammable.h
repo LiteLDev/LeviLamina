@@ -4,7 +4,7 @@
 
 namespace SharedTypes::v1_26_20 {
 
-enum class LavaFlammable : uchar {
+enum class LavaFlammable : bool {
     Never  = 0,
     Always = 1,
 };

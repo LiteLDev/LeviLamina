@@ -8,8 +8,8 @@ struct SwapPages {
 public:
     // member variables
     // NOLINTBEGIN
-    ::ll::TypedStorage<4, 4, int> mPageIndex;
-    ::ll::TypedStorage<4, 4, int> mSwapWithIndex;
+    int mPageIndex;
+    int mSwapWithIndex;
     // NOLINTEND
 };
 

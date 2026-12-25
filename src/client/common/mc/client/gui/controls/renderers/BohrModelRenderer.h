@@ -31,8 +31,20 @@ public:
     public:
         // member variables
         // NOLINTBEGIN
-        ::ll::TypedStorage<8, 8, ::std::unique_ptr<::mce::Mesh>> mMesh;
-        ::ll::TypedStorage<8, 32, ::mce::TexturePtr>             mTexture;
+        ::std::unique_ptr<::mce::Mesh> mMesh;
+        ::mce::TexturePtr              mTexture;
+        // NOLINTEND
+
+    public:
+        // special member functions without symbols
+        // NOLINTBEGIN
+        Renderable(::std::unique_ptr<::mce::Mesh>, ::mce::TexturePtr&);
+        // NOLINTEND
+
+    public:
+        // prevent constructor by default
+        // NOLINTBEGIN
+        Renderable();
         // NOLINTEND
     };
 
@@ -40,41 +52,47 @@ public:
     public:
         // member variables
         // NOLINTBEGIN
-        ::ll::TypedStorage<4, 4, int>    mElectrons;
-        ::ll::TypedStorage<4, 4, int>    mProtons;
-        ::ll::TypedStorage<4, 4, int>    mNeutrons;
-        ::ll::TypedStorage<4, 4, int>    mRings;
-        ::ll::TypedStorage<4, 4, float>  mScale;
-        ::ll::TypedStorage<4, 8, ::Vec2> mTopLeft;
-        ::ll::TypedStorage<4, 8, ::Vec2> mBottomRight;
+        int    mElectrons;
+        int    mProtons;
+        int    mNeutrons;
+        int    mRings;
+        float  mScale;
+        ::Vec2 mTopLeft;
+        ::Vec2 mBottomRight;
+        // NOLINTEND
+
+    public:
+        // special member functions without symbols
+        // NOLINTBEGIN
+        State() = default;
         // NOLINTEND
     };
 
 public:
     // member variables
     // NOLINTBEGIN
-    ::ll::TypedStorage<8, 8, ::std::unique_ptr<::Stopwatch>>                  mStopwatch;
-    ::ll::TypedStorage<4, 36, ::BohrModelRenderer::State>                     mCurState;
-    ::ll::TypedStorage<4, 36, ::BohrModelRenderer::State>                     mLastState;
-    ::ll::TypedStorage<4, 4, float>                                           mCenterRadius;
-    ::ll::TypedStorage<4, 4, float>                                           mRingDistance;
-    ::ll::TypedStorage<4, 4, float>                                           mRingThickness;
-    ::ll::TypedStorage<4, 4, float>                                           mMargin;
-    ::ll::TypedStorage<4, 4, float>                                           mElectronSize;
-    ::ll::TypedStorage<4, 4, float>                                           mClumpRadius;
-    ::ll::TypedStorage<4, 4, uint>                                            mProtonSeed;
-    ::ll::TypedStorage<4, 4, uint>                                            mNeutronSeed;
-    ::ll::TypedStorage<8, 32, ::mce::TexturePtr>                              mRingTexture;
-    ::ll::TypedStorage<8, 32, ::mce::TexturePtr>                              mProtonTexture;
-    ::ll::TypedStorage<8, 32, ::mce::TexturePtr>                              mElectronTexture;
-    ::ll::TypedStorage<8, 32, ::mce::TexturePtr>                              mNeutronTexture;
-    ::ll::TypedStorage<8, 24, ::std::vector<::BohrModelRenderer::Renderable>> mRenderables;
+    ::std::unique_ptr<::Stopwatch>                 mStopwatch;
+    ::BohrModelRenderer::State                     mCurState;
+    ::BohrModelRenderer::State                     mLastState;
+    float                                          mCenterRadius;
+    float                                          mRingDistance;
+    float                                          mRingThickness;
+    float                                          mMargin;
+    float                                          mElectronSize;
+    float                                          mClumpRadius;
+    uint                                           mProtonSeed;
+    uint                                           mNeutronSeed;
+    ::mce::TexturePtr                              mRingTexture;
+    ::mce::TexturePtr                              mProtonTexture;
+    ::mce::TexturePtr                              mElectronTexture;
+    ::mce::TexturePtr                              mNeutronTexture;
+    ::std::vector<::BohrModelRenderer::Renderable> mRenderables;
     // NOLINTEND
 
 public:
     // virtual functions
     // NOLINTBEGIN
-    virtual ~BohrModelRenderer() /*override*/ = default;
+    virtual ~BohrModelRenderer() /*override*/;
 
     virtual ::std::shared_ptr<::UICustomRenderer> clone() const /*override*/;
 
@@ -92,7 +110,15 @@ public:
 public:
     // constructor thunks
     // NOLINTBEGIN
-    MCNAPI void* $ctor();
+    MCNAPI void* $constructor();
+    // NOLINTEND
+
+public:
+    // destructor thunk
+    // NOLINTBEGIN
+#if defined(LL_PLAT_A)
+    MCNAPI void $destructor();
+#endif
     // NOLINTEND
 
 public:

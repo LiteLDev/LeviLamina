@@ -17,28 +17,54 @@ class CentralSpikedFeature : public ::Feature {
 public:
     // member variables
     // NOLINTBEGIN
-    ::ll::TypedStorage<8, 8, ::Block const&> mBlock;
-    ::ll::TypedStorage<4, 4, int const>      mIterations;
+    ::Block const& mBlock;
+    int const      mIterations;
     // NOLINTEND
-
-public:
-    // prevent constructor by default
-    CentralSpikedFeature& operator=(CentralSpikedFeature const&);
-    CentralSpikedFeature(CentralSpikedFeature const&);
-    CentralSpikedFeature();
 
 public:
     // virtual functions
     // NOLINTBEGIN
     virtual bool place(::BlockSource& region, ::BlockPos const& pos, ::Random& random) const /*override*/;
+
+    virtual ~CentralSpikedFeature() /*override*/ = default;
+    // NOLINTEND
+
+public:
+    // member functions
+    // NOLINTBEGIN
+#if defined(LL_PLAT_A)
+    MCNAPI CentralSpikedFeature(::Block const& block, int iterations);
+#endif
+    // NOLINTEND
+
+public:
+    // special member functions without symbols
+    // NOLINTBEGIN
+#if !defined(LL_PLAT_A)
+    CentralSpikedFeature(::Block const& block, int iterations);
+#endif
+    // NOLINTEND
+
+public:
+    // prevent constructor by default
+    // NOLINTBEGIN
+    CentralSpikedFeature& operator=(CentralSpikedFeature const&);
+    CentralSpikedFeature();
+    CentralSpikedFeature(CentralSpikedFeature const&);
+    // NOLINTEND
+
+public:
+    // constructor thunks
+    // NOLINTBEGIN
+#if defined(LL_PLAT_A)
+    MCNAPI void* $constructor(::Block const& block, int iterations);
+#endif
     // NOLINTEND
 
 public:
     // virtual function thunks
     // NOLINTBEGIN
     MCNAPI bool $place(::BlockSource& region, ::BlockPos const& pos, ::Random& random) const;
-
-
     // NOLINTEND
 
 public:

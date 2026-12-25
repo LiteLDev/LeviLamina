@@ -17,8 +17,20 @@ struct PrepareLevelDataOutput {
 public:
     // member variables
     // NOLINTBEGIN
-    ::ll::TypedStorage<8, 24, ::Bedrock::NonOwnerPointer<::LevelData>> mLevelData;
-    ::ll::TypedStorage<8, 32, ::Core::Path>                            mPathToLevel;
+    ::Bedrock::NonOwnerPointer<::LevelData> mLevelData;
+    ::Core::Path                            mPathToLevel;
+    // NOLINTEND
+
+public:
+    // member functions
+    // NOLINTBEGIN
+    MCNAPI ~PrepareLevelDataOutput();
+    // NOLINTEND
+
+public:
+    // destructor thunk
+    // NOLINTBEGIN
+    MCNAPI void $destructor();
     // NOLINTEND
 };
 

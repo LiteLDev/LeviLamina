@@ -6,17 +6,27 @@
 #include "mc/client/renderer/EditorRenderingModifiableConfig.h"
 #include "mc/client/renderer/RenderingResourcePackJsonConfig.h"
 #include "mc/deps/core/utility/NonOwnerPointer.h"
-#include "mc/deps/script_core/runtime/scripting/Result_deprecated.h"
+#if defined(LL_PLAT_A)
+#include "mc/external/render_dragon/frame_renderer/modules/Tonemapper.h"
+#endif
 
 // auto generated forward declare list
 // clang-format off
 class HashedString;
+class IMinecraftEventing;
 class LinkedAssetValidator;
+#if defined(LL_PLAT_C)
 class LocalPlayer;
+#endif
 class ResourcePackManager;
 class SemVersionConstant;
+#if defined(LL_PLAT_C)
 namespace Editor::Services { class ClientDataTransferServiceProvider; }
+#endif
 namespace Puv { class LoadResultAny; }
+#if defined(LL_PLAT_C)
+namespace Scripting { template <typename T0> class Result_deprecated; }
+#endif
 namespace cereal { struct ReflectionCtx; }
 namespace dragon::framerenderer::modules { struct ColorGradingParameters; }
 // clang-format on
@@ -30,6 +40,8 @@ public:
     // clang-format on
 
     // ColorGraderConfig inner types define
+    using ColorGradingParametersSrc = ::ColorGraderConfig::ColorGradingParametersSrcV1;
+
     struct ColorGradingParametersSrcV0 {
     public:
         // ColorGradingParametersSrcV0 inner types declare
@@ -43,8 +55,8 @@ public:
             // ColorGradingSettings inner types declare
             // clang-format off
             struct ColorGradingDescription;
-            struct Midtones;
             struct Highlights;
+            struct Midtones;
             struct Shadows;
             struct ColorGrading;
             struct ToneMapping;
@@ -55,32 +67,22 @@ public:
             public:
                 // member variables
                 // NOLINTBEGIN
-                ::ll::UntypedStorage<8, 32> mUnk320344;
+                ::ll::UntypedStorage<8, LL_PLATVAL_SC(24, 32)> mUnk9166fc;
                 // NOLINTEND
 
             public:
-                // prevent constructor by default
-                ColorGradingDescription& operator=(ColorGradingDescription const&);
-                ColorGradingDescription(ColorGradingDescription const&);
-                ColorGradingDescription();
-            };
-
-            struct Midtones {
-            public:
-                // member variables
+                // special member functions without symbols
                 // NOLINTBEGIN
-                ::ll::UntypedStorage<4, 12> mUnk833134;
-                ::ll::UntypedStorage<4, 12> mUnkf909c6;
-                ::ll::UntypedStorage<4, 12> mUnkc5e1ca;
-                ::ll::UntypedStorage<4, 12> mUnk2b001c;
-                ::ll::UntypedStorage<4, 12> mUnkcbd00f;
+                ColorGradingDescription() = default;
                 // NOLINTEND
 
             public:
                 // prevent constructor by default
-                Midtones& operator=(Midtones const&);
-                Midtones(Midtones const&);
-                Midtones();
+                // NOLINTBEGIN
+#if defined(LL_PLAT_C)
+                ColorGradingDescription& operator=(ColorGradingDescription const&);
+#endif
+                // NOLINTEND
             };
 
             struct Highlights {
@@ -88,19 +90,43 @@ public:
                 // member variables
                 // NOLINTBEGIN
                 ::ll::UntypedStorage<1, 1>  mUnk55b215;
-                ::ll::UntypedStorage<4, 4>  mUnk79d47c;
-                ::ll::UntypedStorage<4, 12> mUnkd2d9a1;
-                ::ll::UntypedStorage<4, 12> mUnk578ac0;
-                ::ll::UntypedStorage<4, 12> mUnk650260;
-                ::ll::UntypedStorage<4, 12> mUnkb18549;
-                ::ll::UntypedStorage<4, 12> mUnk862a52;
+                ::ll::UntypedStorage<4, 4>  mUnk8bd94c;
+                ::ll::UntypedStorage<4, 12> mUnk731b81;
+                ::ll::UntypedStorage<4, 12> mUnk9be2a3;
+                ::ll::UntypedStorage<4, 12> mUnk5e23fa;
+                ::ll::UntypedStorage<4, 12> mUnk4cc6c7;
+                ::ll::UntypedStorage<4, 12> mUnk2068a8;
                 // NOLINTEND
 
             public:
                 // prevent constructor by default
+                // NOLINTBEGIN
+#if defined(LL_PLAT_C)
                 Highlights& operator=(Highlights const&);
-                Highlights(Highlights const&);
                 Highlights();
+#endif
+                // NOLINTEND
+            };
+
+            struct Midtones {
+            public:
+                // member variables
+                // NOLINTBEGIN
+                ::ll::UntypedStorage<4, 12> mUnkfa1b07;
+                ::ll::UntypedStorage<4, 12> mUnk7ea4f7;
+                ::ll::UntypedStorage<4, 12> mUnk3a1c38;
+                ::ll::UntypedStorage<4, 12> mUnk6a6084;
+                ::ll::UntypedStorage<4, 12> mUnkc4643a;
+                // NOLINTEND
+
+            public:
+                // prevent constructor by default
+                // NOLINTBEGIN
+#if defined(LL_PLAT_C)
+                Midtones& operator=(Midtones const&);
+                Midtones();
+#endif
+                // NOLINTEND
             };
 
             struct Shadows {
@@ -108,83 +134,113 @@ public:
                 // member variables
                 // NOLINTBEGIN
                 ::ll::UntypedStorage<1, 1>  mUnkaf678f;
-                ::ll::UntypedStorage<4, 4>  mUnke27130;
-                ::ll::UntypedStorage<4, 12> mUnk7eb0a2;
-                ::ll::UntypedStorage<4, 12> mUnk6afdc1;
-                ::ll::UntypedStorage<4, 12> mUnk8529d1;
-                ::ll::UntypedStorage<4, 12> mUnkf96ae7;
-                ::ll::UntypedStorage<4, 12> mUnk48199c;
+                ::ll::UntypedStorage<4, 4>  mUnka1a9be;
+                ::ll::UntypedStorage<4, 12> mUnkfba6e2;
+                ::ll::UntypedStorage<4, 12> mUnk7c4d6f;
+                ::ll::UntypedStorage<4, 12> mUnk2f1319;
+                ::ll::UntypedStorage<4, 12> mUnk52b7dc;
+                ::ll::UntypedStorage<4, 12> mUnk987890;
                 // NOLINTEND
 
             public:
                 // prevent constructor by default
+                // NOLINTBEGIN
+#if defined(LL_PLAT_C)
                 Shadows& operator=(Shadows const&);
-                Shadows(Shadows const&);
                 Shadows();
+#endif
+                // NOLINTEND
             };
 
             struct ColorGrading {
             public:
                 // member variables
                 // NOLINTBEGIN
-                ::ll::UntypedStorage<4, 60> mUnk175cdf;
-                ::ll::UntypedStorage<4, 68> mUnke95629;
-                ::ll::UntypedStorage<4, 68> mUnkbc8d88;
+                ::ll::UntypedStorage<4, 60> mUnk55d3a0;
+                ::ll::UntypedStorage<4, 68> mUnkee3e46;
+                ::ll::UntypedStorage<4, 68> mUnk233619;
                 // NOLINTEND
 
             public:
                 // prevent constructor by default
+                // NOLINTBEGIN
+#if defined(LL_PLAT_C)
                 ColorGrading& operator=(ColorGrading const&);
-                ColorGrading(ColorGrading const&);
                 ColorGrading();
+#endif
+                // NOLINTEND
             };
 
             struct ToneMapping {
             public:
                 // member variables
                 // NOLINTBEGIN
-                ::ll::UntypedStorage<4, 4> mUnkf7fc1e;
+                ::ll::UntypedStorage<4, 4> mUnka24ac0;
                 // NOLINTEND
 
             public:
-                // prevent constructor by default
-                ToneMapping& operator=(ToneMapping const&);
-                ToneMapping(ToneMapping const&);
-                ToneMapping();
+                // static functions
+                // NOLINTBEGIN
+#if defined(LL_PLAT_A)
+                MCNAPI static void bindType(::cereal::ReflectionCtx& ctx);
+#endif
+                // NOLINTEND
             };
 
         public:
             // member variables
             // NOLINTBEGIN
-            ::ll::UntypedStorage<8, 32>  mUnk86b00f;
-            ::ll::UntypedStorage<4, 196> mUnk795e90;
-            ::ll::UntypedStorage<4, 4>   mUnkfbe4a5;
+            ::ll::UntypedStorage<8, LL_PLATVAL_SC(24, 32)> mUnk22efe1;
+            ::ll::UntypedStorage<4, 196>                   mUnk5ed90b;
+            ::ll::UntypedStorage<4, 4>                     mUnkef9e2e;
+            // NOLINTEND
+
+        public:
+            // special member functions without symbols
+            // NOLINTBEGIN
+            ColorGradingSettings() = default;
             // NOLINTEND
 
         public:
             // prevent constructor by default
+            // NOLINTBEGIN
+#if defined(LL_PLAT_C)
             ColorGradingSettings& operator=(ColorGradingSettings const&);
-            ColorGradingSettings(ColorGradingSettings const&);
-            ColorGradingSettings();
+#endif
+            // NOLINTEND
         };
 
     public:
         // member variables
         // NOLINTBEGIN
-        ::ll::UntypedStorage<8, 32>  mUnk20c2e5;
-        ::ll::UntypedStorage<8, 232> mUnk285f2d;
+        ::ll::UntypedStorage<8, LL_PLATVAL_SC(24, 32)>   mUnk5ee221;
+        ::ll::UntypedStorage<8, LL_PLATVAL_SC(224, 232)> mUnk6f0da4;
+        // NOLINTEND
+
+    public:
+        // member functions
+        // NOLINTBEGIN
+        MCNAPI ~ColorGradingParametersSrcV0();
         // NOLINTEND
 
     public:
         // prevent constructor by default
+        // NOLINTBEGIN
         ColorGradingParametersSrcV0& operator=(ColorGradingParametersSrcV0 const&);
-        ColorGradingParametersSrcV0(ColorGradingParametersSrcV0 const&);
         ColorGradingParametersSrcV0();
+        ColorGradingParametersSrcV0(ColorGradingParametersSrcV0 const&);
+        // NOLINTEND
 
     public:
         // static variables
         // NOLINTBEGIN
         MCNAPI static ::SemVersionConstant const& VERSION();
+        // NOLINTEND
+
+    public:
+        // destructor thunk
+        // NOLINTBEGIN
+        MCNAPI void $destructor();
         // NOLINTEND
     };
 
@@ -210,65 +266,106 @@ public:
                 // member variables
                 // NOLINTBEGIN
                 ::ll::UntypedStorage<1, 1> mUnk702a21;
-                ::ll::UntypedStorage<4, 4> mUnkaa2f73;
-                ::ll::UntypedStorage<1, 1> mUnk4f19d4;
+                ::ll::UntypedStorage<4, 4> mUnk3ba5d0;
+                ::ll::UntypedStorage<1, 1> mUnkd61814;
                 // NOLINTEND
 
             public:
                 // prevent constructor by default
+                // NOLINTBEGIN
+#if defined(LL_PLAT_C)
                 Temperature& operator=(Temperature const&);
-                Temperature(Temperature const&);
                 Temperature();
+#endif
+                // NOLINTEND
+
+            public:
+                // static functions
+                // NOLINTBEGIN
+#if defined(LL_PLAT_A)
+                MCNAPI static void bindType(::cereal::ReflectionCtx& ctx);
+#endif
+                // NOLINTEND
             };
 
             struct ColorGrading {
             public:
                 // member variables
                 // NOLINTBEGIN
-                ::ll::UntypedStorage<4, 60> mUnkcf6438;
-                ::ll::UntypedStorage<4, 68> mUnk94a91a;
-                ::ll::UntypedStorage<4, 68> mUnkfe8f18;
-                ::ll::UntypedStorage<4, 12> mUnk67bf8c;
+                ::ll::UntypedStorage<4, 60> mUnk7cc249;
+                ::ll::UntypedStorage<4, 68> mUnkaf4eb9;
+                ::ll::UntypedStorage<4, 68> mUnk6780b9;
+                ::ll::UntypedStorage<4, 12> mUnkb27d76;
                 // NOLINTEND
 
             public:
                 // prevent constructor by default
+                // NOLINTBEGIN
+#if defined(LL_PLAT_C)
                 ColorGrading& operator=(ColorGrading const&);
-                ColorGrading(ColorGrading const&);
                 ColorGrading();
+#endif
+                // NOLINTEND
             };
 
         public:
             // member variables
             // NOLINTBEGIN
-            ::ll::UntypedStorage<8, 32>  mUnkbcafa9;
-            ::ll::UntypedStorage<4, 208> mUnkf0ef1e;
-            ::ll::UntypedStorage<4, 4>   mUnk901c49;
+            ::ll::UntypedStorage<8, LL_PLATVAL_SC(24, 32)> mUnkf97842;
+            ::ll::UntypedStorage<4, 208>                   mUnkc9c357;
+            ::ll::UntypedStorage<4, 4>                     mUnk526f9a;
+            // NOLINTEND
+
+        public:
+            // special member functions without symbols
+            // NOLINTBEGIN
+            ColorGradingSettings() = default;
             // NOLINTEND
 
         public:
             // prevent constructor by default
+            // NOLINTBEGIN
+#if defined(LL_PLAT_C)
             ColorGradingSettings& operator=(ColorGradingSettings const&);
-            ColorGradingSettings(ColorGradingSettings const&);
-            ColorGradingSettings();
+#endif
+            // NOLINTEND
         };
 
     public:
         // member variables
         // NOLINTBEGIN
-        ::ll::UntypedStorage<8, 32>  mUnk492f52;
-        ::ll::UntypedStorage<8, 248> mUnka408d6;
+        ::ll::UntypedStorage<8, LL_PLATVAL_SC(24, 32)>   mUnkef153e;
+        ::ll::UntypedStorage<8, LL_PLATVAL_SC(240, 248)> mUnkecbf40;
         // NOLINTEND
-
-    public:
-        // prevent constructor by default
-        ColorGradingParametersSrcV1& operator=(ColorGradingParametersSrcV1 const&);
-        ColorGradingParametersSrcV1();
 
     public:
         // member functions
         // NOLINTBEGIN
+#if defined(LL_PLAT_C)
         MCNAPI ColorGradingParametersSrcV1(::ColorGraderConfig::ColorGradingParametersSrcV1 const&);
+#endif
+
+        MCNAPI ~ColorGradingParametersSrcV1();
+
+#if defined(LL_PLAT_C)
+        MCNAPI ::ColorGraderConfig::ColorGradingParametersSrcV1&
+        operator=(::ColorGraderConfig::ColorGradingParametersSrcV1&&);
+#endif
+        // NOLINTEND
+
+    public:
+        // prevent constructor by default
+        // NOLINTBEGIN
+#if defined(LL_PLAT_C)
+        ColorGradingParametersSrcV1& operator=(ColorGradingParametersSrcV1 const&);
+        ColorGradingParametersSrcV1();
+#endif
+
+#if defined(LL_PLAT_A)
+        ColorGradingParametersSrcV1& operator=(ColorGradingParametersSrcV1 const&);
+        ColorGradingParametersSrcV1();
+        ColorGradingParametersSrcV1(ColorGradingParametersSrcV1 const&);
+#endif
         // NOLINTEND
 
     public:
@@ -280,27 +377,29 @@ public:
     public:
         // constructor thunks
         // NOLINTBEGIN
-        MCNAPI void* $ctor(::ColorGraderConfig::ColorGradingParametersSrcV1 const&);
+#if defined(LL_PLAT_C)
+        MCNAPI void* $constructor(::ColorGraderConfig::ColorGradingParametersSrcV1 const&);
+#endif
+        // NOLINTEND
+
+    public:
+        // destructor thunk
+        // NOLINTBEGIN
+        MCNAPI void $destructor();
         // NOLINTEND
     };
 
 public:
     // member variables
     // NOLINTBEGIN
-    ::ll::UntypedStorage<8, 280> mUnkc72deb;
-    ::ll::UntypedStorage<8, 64>  mUnkf20260;
+    ::ll::UntypedStorage<8, LL_PLATVAL_SC(264, 280)> mUnk351582;
+    ::ll::UntypedStorage<8, LL_PLATVAL_SC(40, 64)>   mUnk978dcd;
     // NOLINTEND
-
-public:
-    // prevent constructor by default
-    ColorGraderConfig& operator=(ColorGraderConfig const&);
-    ColorGraderConfig(ColorGraderConfig const&);
-    ColorGraderConfig();
 
 public:
     // virtual functions
     // NOLINTBEGIN
-    virtual ~ColorGraderConfig() /*override*/ = default;
+    virtual ~ColorGraderConfig() /*override*/;
 
     virtual void loadDataSync(
         ::cereal::ReflectionCtx const&                     ctx,
@@ -320,12 +419,23 @@ public:
 public:
     // member functions
     // NOLINTBEGIN
+#if defined(LL_PLAT_C)
     MCNAPI ::ColorGraderConfig::ColorGradingParametersSrcV1 const&
     findColorGradingSettings(::HashedString const& identifier) const;
+#endif
+
+#if defined(LL_PLAT_A)
+    MCNAPI ::dragon::framerenderer::modules::ColorGradingParameters getColorGradingParameters() const;
+#endif
 
     MCNAPI ::dragon::framerenderer::modules::ColorGradingParameters
     getColorGradingParameters(::ColorGraderConfig::ColorGradingParametersSrcV1 const& settings) const;
 
+#if defined(LL_PLAT_A)
+    MCNAPI ::dragon::framerenderer::modules::Tonemapper getTonemapper() const;
+#endif
+
+#if defined(LL_PLAT_C)
     MCNAPI bool setColorGradingConfigSettings(
         ::HashedString const&                                   identifier,
         ::ColorGraderConfig::ColorGradingParametersSrcV1 const& inColorGradingSettings
@@ -333,6 +443,21 @@ public:
 
     MCNAPI void
     setDefaultColorGradingSettings(::ColorGraderConfig::ColorGradingParametersSrcV1 const& inColorGradingSettings);
+#endif
+    // NOLINTEND
+
+public:
+    // special member functions without symbols
+    // NOLINTBEGIN
+    explicit ColorGraderConfig(::IMinecraftEventing&);
+    // NOLINTEND
+
+public:
+    // prevent constructor by default
+    // NOLINTBEGIN
+    ColorGraderConfig& operator=(ColorGraderConfig const&);
+    ColorGraderConfig();
+    ColorGraderConfig(ColorGraderConfig const&);
     // NOLINTEND
 
 public:
@@ -345,6 +470,7 @@ public:
 
     MCNAPI static void bindColorGradingParameters(::cereal::ReflectionCtx& ctx);
 
+#if defined(LL_PLAT_C)
     MCNAPI static ::Scripting::Result_deprecated<void> registerConfigMappingChangeHandler(
         ::Editor::Services::ClientDataTransferServiceProvider& dataTransferService,
         ::LocalPlayer&                                         localPlayer
@@ -355,12 +481,21 @@ public:
         ::LocalPlayer&                                         localPlayer,
         ::cereal::ReflectionCtx const&                         ctx
     );
+#endif
     // NOLINTEND
 
 public:
     // static variables
     // NOLINTBEGIN
+#if defined(LL_PLAT_C)
     MCNAPI static ::std::string_view const& PAYLOAD_KEY();
+#endif
+    // NOLINTEND
+
+public:
+    // destructor thunk
+    // NOLINTBEGIN
+    MCNAPI void $destructor();
     // NOLINTEND
 
 public:
@@ -380,4 +515,30 @@ public:
 
     MCNAPI void $_setDefaultIdentifierImpl(::HashedString const& defaultIdentifier);
     // NOLINTEND
+
+public:
+    // vftables
+    // NOLINTBEGIN
+#if defined(LL_PLAT_A)
+    MCNAPI static void** $vftable();
+#endif
+    // NOLINTEND
 };
+
+// free functions
+// NOLINTBEGIN
+MCNAPI bool operator==(
+    ::ColorGraderConfig::ColorGradingParametersSrcV0::ColorGradingSettings::Highlights const&,
+    ::ColorGraderConfig::ColorGradingParametersSrcV0::ColorGradingSettings::Highlights const&
+);
+
+MCNAPI bool operator==(
+    ::ColorGraderConfig::ColorGradingParametersSrcV0::ColorGradingSettings::Shadows const&,
+    ::ColorGraderConfig::ColorGradingParametersSrcV0::ColorGradingSettings::Shadows const&
+);
+
+MCNAPI bool operator==(
+    ::ColorGraderConfig::ColorGradingParametersSrcV0::ColorGradingSettings::Midtones const&,
+    ::ColorGraderConfig::ColorGradingParametersSrcV0::ColorGradingSettings::Midtones const&
+);
+// NOLINTEND

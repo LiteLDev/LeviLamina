@@ -4,12 +4,12 @@
 
 // auto generated inclusion list
 #include "mc/deps/script_core/runtime/scripting/BaseError.h"
-#include "mc/deps/script_core/runtime/scripting/Result.h"
 
 // auto generated forward declare list
 // clang-format off
 namespace ScriptModuleMinecraft { class ScriptCustomSpawnRulesRegistry; }
 namespace Scripting { struct ErrorBinding; }
+namespace Scripting { template <typename T0, typename... T1> class Result; }
 // clang-format on
 
 namespace ScriptModuleMinecraft {
@@ -33,7 +33,7 @@ public:
 public:
     // constructor thunks
     // NOLINTBEGIN
-    MCNAPI void* $ctor();
+    MCNAPI void* $constructor();
     // NOLINTEND
 };
 

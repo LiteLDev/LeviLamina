@@ -11,10 +11,10 @@
 // clang-format off
 class IGamefaceTextInputProxy;
 class ScreenContext;
-struct TextBoxStateChange;
 namespace OreUI { class IScene; }
 namespace OreUI { class IViewTestHelper; }
 namespace OreUI { class RouterLocation; }
+struct TextBoxStateChange;
 // clang-format on
 
 namespace OreUI {
@@ -23,7 +23,7 @@ class IView : public ::Bedrock::EnableNonOwnerReferences {
 public:
     // virtual functions
     // NOLINTBEGIN
-    virtual ~IView() /*override*/ = default;
+    virtual ~IView() /*override*/;
 
     virtual void pushCurrentScene(::OreUI::IScene& scene, ::OreUI::RouteMode routeMode) = 0;
 
@@ -73,6 +73,14 @@ public:
     virtual ::std::unique_ptr<::IGamefaceTextInputProxy> getTextInputProxy() = 0;
 
     virtual ::OreUI::IViewTestHelper* getViewTestHelper() = 0;
+    // NOLINTEND
+
+public:
+    // vftables
+    // NOLINTBEGIN
+#if defined(LL_PLAT_A)
+    MCNAPI static void** $vftable();
+#endif
     // NOLINTEND
 };
 

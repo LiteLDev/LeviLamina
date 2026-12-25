@@ -5,11 +5,15 @@
 // auto generated forward declare list
 // clang-format off
 class ResourceMetadata;
-struct PackInstanceId;
 namespace Json { class Value; }
+#if defined(LL_PLAT_A)
+struct PackIdVersion;
+#endif
+struct PackInstanceId;
 // clang-format on
 
 namespace ResourceHelper {
+
 // functions
 // NOLINTBEGIN
 MCNAPI bool
@@ -20,6 +24,10 @@ MCNAPI void serializePackStackEntry(::PackInstanceId const& packInstanceId, ::Js
 MCNAPI ::std::string stringifyCapabilities(::std::vector<::std::string> const& capabilities);
 
 MCNAPI ::std::string stringifyResourceMetadataGeneratedWith(::ResourceMetadata const& resourceMetadata);
+
+#if defined(LL_PLAT_A)
+MCNAPI ::PackIdVersion toPackIdAnyVersion(::PackIdVersion const& fromPackIdVersion);
+#endif
 // NOLINTEND
 
 } // namespace ResourceHelper

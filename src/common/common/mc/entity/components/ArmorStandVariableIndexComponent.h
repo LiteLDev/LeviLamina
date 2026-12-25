@@ -9,6 +9,12 @@ struct ArmorStandVariableIndexComponent {
 public:
     // member variables
     // NOLINTBEGIN
-    ::ll::TypedStorage<2, 2, ::MolangVariableIndex> mArmorStand;
+    ::MolangVariableIndex mArmorStand;
+    // NOLINTEND
+
+public:
+    // special member functions without symbols
+    // NOLINTBEGIN
+    ArmorStandVariableIndexComponent() = default;
     // NOLINTEND
 };

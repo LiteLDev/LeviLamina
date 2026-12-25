@@ -3,7 +3,9 @@
 #include "mc/_HeaderOutputPredefine.h"
 
 // auto generated inclusion list
+#if !defined(LL_PLAT_A)
 #include "mc/deps/core/debug/log/LogArea.h"
+#endif
 #include "mc/deps/core/utility/EnableNonOwnerReferences.h"
 #include "mc/deps/core/utility/NonOwnerPointer.h"
 #include "mc/deps/puv/puv_load_data/LoadResultWithTiming.h"
@@ -17,9 +19,13 @@ class ActorDefinition;
 class IMinecraftEventing;
 class Level;
 class LinkedAssetValidator;
+#if !defined(LL_PLAT_A)
 class PackLoadContext;
+#endif
 class ResourcePackManager;
+#if !defined(LL_PLAT_S)
 class SemVersion;
+#endif
 namespace Json { class Value; }
 // clang-format on
 
@@ -45,7 +51,7 @@ public:
     public:
         // member variables
         // NOLINTBEGIN
-        ::ll::TypedStorage<8, 64, ::std::unordered_map<::std::string, ::std::unique_ptr<::ActorDefinition>>> mList;
+        ::std::unordered_map<::std::string, ::std::unique_ptr<::ActorDefinition>> mList;
         // NOLINTEND
     };
 
@@ -53,37 +59,47 @@ public:
     public:
         // member variables
         // NOLINTBEGIN
-        ::ll::TypedStorage<4, 4, ::ActorDefinitionGroup::LoadStatus>   mLoadStatus;
-        ::ll::TypedStorage<8, 32, ::std::string>                       mActorId;
-        ::ll::TypedStorage<1, 1, bool>                                 mIsVanillaOverride;
-        ::ll::TypedStorage<8, 32, ::PuvLoadData::LoadResultWithTiming> mLoadTime;
+        ::ActorDefinitionGroup::LoadStatus  mLoadStatus;
+        ::std::string                       mActorId;
+        bool                                mIsVanillaOverride;
+        ::PuvLoadData::LoadResultWithTiming mLoadTime;
+        // NOLINTEND
+
+    public:
+        // member functions
+        // NOLINTBEGIN
+#if !defined(LL_PLAT_A)
+        MCNAPI ~LoadActorResult();
+#endif
+        // NOLINTEND
+
+    public:
+        // destructor thunk
+        // NOLINTBEGIN
+#if !defined(LL_PLAT_A)
+        MCNAPI void $destructor();
+#endif
         // NOLINTEND
     };
 
 public:
     // member variables
     // NOLINTBEGIN
-    ::ll::TypedStorage<8, 64, ::std::unordered_set<::ActorDefinitionPtr*>> mRegisteredPtrs;
-    ::ll::TypedStorage<8, 64, ::std::unordered_map<::std::string, ::std::unique_ptr<::ActorDefinition>>> mDefinitions;
-    ::ll::TypedStorage<8, 64, ::std::unordered_map<::std::string, ::ActorDefinitionGroup::EDLWrapper>>   mTemplateMap;
-    ::ll::TypedStorage<8, 8, ::ResourcePackManager&>                              mResourcePackManager;
-    ::ll::TypedStorage<8, 24, ::Bedrock::NonOwnerPointer<::LinkedAssetValidator>> mLinkedAssetValidator;
-    ::ll::TypedStorage<8, 80, ::std::mutex>                                       mReferenceMutex;
-    ::ll::TypedStorage<8, 8, ::IMinecraftEventing&>                               mEventing;
-    ::ll::TypedStorage<8, 8, ::ActorComponentFactory*>                            mComponentFactory;
-    ::ll::TypedStorage<8, 72, ::Experiments>                                      mExperiments;
+    ::std::unordered_set<::ActorDefinitionPtr*>                               mRegisteredPtrs;
+    ::std::unordered_map<::std::string, ::std::unique_ptr<::ActorDefinition>> mDefinitions;
+    ::std::unordered_map<::std::string, ::ActorDefinitionGroup::EDLWrapper>   mTemplateMap;
+    ::ResourcePackManager&                                                    mResourcePackManager;
+    ::Bedrock::NonOwnerPointer<::LinkedAssetValidator>                        mLinkedAssetValidator;
+    ::std::mutex                                                              mReferenceMutex;
+    ::IMinecraftEventing&                                                     mEventing;
+    ::ActorComponentFactory*                                                  mComponentFactory;
+    ::Experiments                                                             mExperiments;
     // NOLINTEND
-
-public:
-    // prevent constructor by default
-    ActorDefinitionGroup& operator=(ActorDefinitionGroup const&);
-    ActorDefinitionGroup(ActorDefinitionGroup const&);
-    ActorDefinitionGroup();
 
 public:
     // virtual functions
     // NOLINTBEGIN
-    virtual ~ActorDefinitionGroup() /*override*/ = default;
+    virtual ~ActorDefinitionGroup() /*override*/;
     // NOLINTEND
 
 public:
@@ -97,6 +113,11 @@ public:
         ::Bedrock::NonOwnerPointer<::LinkedAssetValidator> linkedAssetValidator
     );
 
+#if defined(LL_PLAT_A)
+    MCNAPI void _getResources(::Level& level);
+#endif
+
+#if !defined(LL_PLAT_A)
     MCAPI ::ActorDefinitionGroup::LoadActorResult _loadActorDefinition(
         ::Level&                             level,
         ::PackLoadContext&                   packLoadContext,
@@ -105,12 +126,21 @@ public:
         ::std::unordered_set<::std::string>& definitions,
         ::LogArea                            logArea
     );
+#endif
 
     MCNAPI ::std::vector<::std::string> buildActorEventList() const;
 
-    MCAPI ::ActorDefinitionPtr tryGetDefinition(::std::string const& definitionId);
+    LL_PLATVAL_CA(MCAPI, MCNAPI)::ActorDefinitionPtr tryGetDefinition(::std::string const& definitionId);
 
     MCNAPI ::ActorDefinitionPtr tryGetDefinitionGroup(::std::string const& base, ::std::string const& definitionId);
+    // NOLINTEND
+
+public:
+    // prevent constructor by default
+    // NOLINTBEGIN
+    ActorDefinitionGroup& operator=(ActorDefinitionGroup const&);
+    ActorDefinitionGroup();
+    ActorDefinitionGroup(ActorDefinitionGroup const&);
     // NOLINTEND
 
 public:
@@ -118,9 +148,11 @@ public:
     // NOLINTBEGIN
     MCNAPI static void _setupCommonResourceDefinitionMap(::ActorDefinition& def, ::Level& level);
 
-#ifdef LL_PLAT_C
+#if defined(LL_PLAT_C)
     MCNAPI static void loadActorDefinitionFormatVersion(::Json::Value& root, ::SemVersion& formatVersion);
+#endif
 
+#if !defined(LL_PLAT_S)
     MCNAPI static bool loadActorDefinitionIdentifier(
         ::Json::Value const& root,
         ::SemVersion const&  formatVersion,
@@ -132,12 +164,28 @@ public:
 public:
     // constructor thunks
     // NOLINTBEGIN
-    MCNAPI void* $ctor(
+    MCNAPI void* $constructor(
         ::Level&                                           level,
         ::ResourcePackManager&                             resourcePackManager,
         ::IMinecraftEventing&                              eventing,
         ::Experiments const&                               experiments,
         ::Bedrock::NonOwnerPointer<::LinkedAssetValidator> linkedAssetValidator
     );
+    // NOLINTEND
+
+public:
+    // destructor thunk
+    // NOLINTBEGIN
+#if defined(LL_PLAT_A)
+    MCNAPI void $destructor();
+#endif
+    // NOLINTEND
+
+public:
+    // vftables
+    // NOLINTBEGIN
+#if defined(LL_PLAT_A)
+    MCNAPI static void** $vftable();
+#endif
     // NOLINTEND
 };

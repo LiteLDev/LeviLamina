@@ -11,6 +11,7 @@
 // auto generated forward declare list
 // clang-format off
 class BoneOrientation;
+class ChannelTransform_Float;
 class RenderParams;
 // clang-format on
 
@@ -18,14 +19,10 @@ class ChannelTransform {
 public:
     // member variables
     // NOLINTBEGIN
-    ::ll::TypedStorage<8, 48, ::ExpressionNode[3]>       mXYZ;
-    ::ll::TypedStorage<4, 12, ::Vec3>                    mAxis;
-    ::ll::TypedStorage<4, 4, ::ChannelTransformAxisType> mTransformDataType;
+    ::ExpressionNode           mXYZ[3];
+    ::Vec3                     mAxis;
+    ::ChannelTransformAxisType mTransformDataType;
     // NOLINTEND
-
-public:
-    // prevent constructor by default
-    ChannelTransform();
 
 public:
     // member functions
@@ -41,8 +38,26 @@ public:
     // NOLINTEND
 
 public:
+    // special member functions without symbols
+    // NOLINTBEGIN
+    explicit ChannelTransform(::ChannelTransform_Float const&);
+
+    explicit ChannelTransform(::ExpressionNode const&);
+
+    ChannelTransform(::ExpressionNode const&, ::ExpressionNode const&, ::ExpressionNode const&);
+
+    ChannelTransform(::ExpressionNode const&, ::Vec3 const&);
+    // NOLINTEND
+
+public:
+    // prevent constructor by default
+    // NOLINTBEGIN
+    ChannelTransform();
+    // NOLINTEND
+
+public:
     // constructor thunks
     // NOLINTBEGIN
-    MCNAPI void* $ctor(::ExpressionNode const& expression, int axisIndex);
+    MCNAPI void* $constructor(::ExpressionNode const& expression, int axisIndex);
     // NOLINTEND
 };

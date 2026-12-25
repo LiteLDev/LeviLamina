@@ -24,6 +24,20 @@ public:
     virtual bool requiresInteract() const /*override*/;
 
     virtual ::std::string getInteractText(::Player const& player) const /*override*/;
+
+    virtual ~WritableBookItem() /*override*/ = default;
+    // NOLINTEND
+
+public:
+    // special member functions without symbols
+    // NOLINTBEGIN
+    WritableBookItem(::std::string const&, int);
+    // NOLINTEND
+
+public:
+    // prevent constructor by default
+    // NOLINTBEGIN
+    WritableBookItem();
     // NOLINTEND
 
 public:
@@ -32,6 +46,10 @@ public:
     MCNAPI static void _addPageAt(::ItemStackBase& book, int index, ::PageContent const& page);
 
     MCNAPI static ::PageContent _deletePage(::ItemStackBase& book, int index);
+
+#if defined(LL_PLAT_A)
+    MCNAPI static void _deletePages(::ItemStackBase& book);
+#endif
 
     MCNAPI static void _replacePage(::ItemStackBase& book, int index, ::PageContent const& page);
 
@@ -72,7 +90,13 @@ public:
     MCNAPI bool $requiresInteract() const;
 
     MCNAPI ::std::string $getInteractText(::Player const& player) const;
+    // NOLINTEND
 
-
+public:
+    // vftables
+    // NOLINTBEGIN
+#if defined(LL_PLAT_A)
+    MCNAPI static void** $vftable();
+#endif
     // NOLINTEND
 };

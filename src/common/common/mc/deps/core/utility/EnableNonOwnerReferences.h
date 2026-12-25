@@ -18,6 +18,12 @@ public:
         // NOLINTBEGIN
         bool mIsValid;
         // NOLINTEND
+
+    public:
+        // special member functions without symbols
+        // NOLINTBEGIN
+        ControlBlock() = default;
+        // NOLINTEND
     };
 
 public:
@@ -33,9 +39,19 @@ public:
     // NOLINTEND
 
 public:
+    // special member functions without symbols
+    // NOLINTBEGIN
+    EnableNonOwnerReferences() = default;
+
+    EnableNonOwnerReferences(::Bedrock::EnableNonOwnerReferences const&) = default;
+
+    ::Bedrock::EnableNonOwnerReferences& operator=(::Bedrock::EnableNonOwnerReferences const&) = default;
+    // NOLINTEND
+
+public:
     // destructor thunk
     // NOLINTBEGIN
-    MCFOLD void $dtor();
+    LL_PLATVAL_CA(MCFOLD, MCNAPI) void $destructor();
     // NOLINTEND
 
 public:

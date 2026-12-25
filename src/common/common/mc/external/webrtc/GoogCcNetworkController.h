@@ -33,48 +33,42 @@ class GoogCcNetworkController : public ::webrtc::NetworkControllerInterface {
 public:
     // member variables
     // NOLINTBEGIN
-    ::ll::UntypedStorage<8, 40>  mUnk7f8924;
-    ::ll::UntypedStorage<8, 80>  mUnkf0a30a;
-    ::ll::UntypedStorage<8, 80>  mUnk57188c;
-    ::ll::UntypedStorage<1, 1>   mUnk8b17cf;
-    ::ll::UntypedStorage<1, 1>   mUnkd58c61;
-    ::ll::UntypedStorage<1, 1>   mUnke79c09;
-    ::ll::UntypedStorage<8, 88>  mUnk97e0f2;
-    ::ll::UntypedStorage<1, 1>   mUnk52e6e7;
-    ::ll::UntypedStorage<8, 8>   mUnk7c1c04;
-    ::ll::UntypedStorage<8, 8>   mUnkb34011;
-    ::ll::UntypedStorage<8, 8>   mUnka2b5aa;
-    ::ll::UntypedStorage<8, 128> mUnk95b93f;
-    ::ll::UntypedStorage<8, 8>   mUnkd5ffc5;
-    ::ll::UntypedStorage<8, 8>   mUnk262fe3;
-    ::ll::UntypedStorage<8, 8>   mUnk45a2cb;
-    ::ll::UntypedStorage<8, 8>   mUnk34b0b2;
-    ::ll::UntypedStorage<8, 8>   mUnk22ed57;
-    ::ll::UntypedStorage<8, 184> mUnka6a5d1;
-    ::ll::UntypedStorage<8, 8>   mUnkee1d17;
-    ::ll::UntypedStorage<8, 8>   mUnk9181df;
-    ::ll::UntypedStorage<8, 8>   mUnk302bae;
-    ::ll::UntypedStorage<8, 16>  mUnkc614fc;
-    ::ll::UntypedStorage<1, 1>   mUnk4f7e31;
-    ::ll::UntypedStorage<8, 144> mUnk22a689;
-    ::ll::UntypedStorage<8, 40>  mUnkdaccb3;
-    ::ll::UntypedStorage<8, 8>   mUnk9effed;
-    ::ll::UntypedStorage<8, 8>   mUnk55879d;
-    ::ll::UntypedStorage<4, 4>   mUnk221689;
-    ::ll::UntypedStorage<1, 2>   mUnk69d66c;
-    ::ll::UntypedStorage<8, 8>   mUnkec4825;
-    ::ll::UntypedStorage<8, 8>   mUnk90b4fc;
-    ::ll::UntypedStorage<8, 8>   mUnkce643d;
-    ::ll::UntypedStorage<8, 8>   mUnk754d1d;
-    ::ll::UntypedStorage<1, 1>   mUnkc80683;
-    ::ll::UntypedStorage<8, 16>  mUnke4b5a1;
+    ::ll::UntypedStorage<8, 40>                    mUnk993931;
+    ::ll::UntypedStorage<8, LL_PLATVAL_CA(80, 64)> mUnk1fd308;
+    ::ll::UntypedStorage<8, LL_PLATVAL_CA(80, 64)> mUnk9fc916;
+    ::ll::UntypedStorage<1, 1>                     mUnk8b17cf;
+    ::ll::UntypedStorage<1, 1>                     mUnkd58c61;
+    ::ll::UntypedStorage<1, 1>                     mUnke79c09;
+    ::ll::UntypedStorage<8, 88>                    mUnk9fd6b5;
+    ::ll::UntypedStorage<1, 1>                     mUnk52e6e7;
+    ::ll::UntypedStorage<8, 8>                     mUnk5b0fcd;
+    ::ll::UntypedStorage<8, 8>                     mUnkd9be63;
+    ::ll::UntypedStorage<8, 8>                     mUnkcc0891;
+    ::ll::UntypedStorage<8, 128>                   mUnk675547;
+    ::ll::UntypedStorage<8, 8>                     mUnkf03ba3;
+    ::ll::UntypedStorage<8, 8>                     mUnk240842;
+    ::ll::UntypedStorage<8, 8>                     mUnk31f98e;
+    ::ll::UntypedStorage<8, 8>                     mUnkaf950e;
+    ::ll::UntypedStorage<8, 8>                     mUnkc9e6c8;
+    ::ll::UntypedStorage<8, 184>                   mUnkd04528;
+    ::ll::UntypedStorage<8, 8>                     mUnkdf1604;
+    ::ll::UntypedStorage<8, 8>                     mUnk1c10a6;
+    ::ll::UntypedStorage<8, 8>                     mUnk2cba15;
+    ::ll::UntypedStorage<8, 16>                    mUnk8dd5e1;
+    ::ll::UntypedStorage<1, 1>                     mUnk4f7e31;
+    ::ll::UntypedStorage<8, 144>                   mUnk7b48cf;
+    ::ll::UntypedStorage<8, LL_PLATVAL_CA(40, 48)> mUnkb93758;
+    ::ll::UntypedStorage<8, 8>                     mUnkd3a024;
+    ::ll::UntypedStorage<8, 8>                     mUnk479992;
+    ::ll::UntypedStorage<4, 4>                     mUnkb3b02c;
+    ::ll::UntypedStorage<1, 2>                     mUnk695f95;
+    ::ll::UntypedStorage<8, 8>                     mUnk1a106e;
+    ::ll::UntypedStorage<8, 8>                     mUnk790742;
+    ::ll::UntypedStorage<8, 8>                     mUnk363208;
+    ::ll::UntypedStorage<8, 8>                     mUnk1a38f9;
+    ::ll::UntypedStorage<1, 1>                     mUnkc80683;
+    ::ll::UntypedStorage<8, 16>                    mUnk195b43;
     // NOLINTEND
-
-public:
-    // prevent constructor by default
-    GoogCcNetworkController& operator=(GoogCcNetworkController const&);
-    GoogCcNetworkController(GoogCcNetworkController const&);
-    GoogCcNetworkController();
 
 public:
     // virtual functions
@@ -111,11 +105,15 @@ public:
 public:
     // member functions
     // NOLINTBEGIN
+    MCNAPI GoogCcNetworkController(::webrtc::NetworkControllerConfig config, ::webrtc::GoogCcConfig goog_cc_config);
+
     MCNAPI void ClampConstraints();
 
-    MCNAPI ::webrtc::PacerConfig GetPacingRates(::webrtc::Timestamp at_time) const;
+#if defined(LL_PLAT_A)
+    MCNAPI ::webrtc::NetworkControlUpdate GetNetworkState(::webrtc::Timestamp at_time) const;
+#endif
 
-    MCNAPI GoogCcNetworkController(::webrtc::NetworkControllerConfig config, ::webrtc::GoogCcConfig goog_cc_config);
+    MCNAPI ::webrtc::PacerConfig GetPacingRates(::webrtc::Timestamp at_time) const;
 
     MCNAPI void MaybeTriggerOnNetworkChanged(::webrtc::NetworkControlUpdate* update, ::webrtc::Timestamp at_time);
 
@@ -128,15 +126,25 @@ public:
     // NOLINTEND
 
 public:
+    // special member functions without symbols
+    // NOLINTBEGIN
+    GoogCcNetworkController() = default;
+
+    GoogCcNetworkController(::webrtc::GoogCcNetworkController const&) = default;
+
+    ::webrtc::GoogCcNetworkController& operator=(::webrtc::GoogCcNetworkController const&) = default;
+    // NOLINTEND
+
+public:
     // constructor thunks
     // NOLINTBEGIN
-    MCNAPI void* $ctor(::webrtc::NetworkControllerConfig config, ::webrtc::GoogCcConfig goog_cc_config);
+    MCNAPI void* $constructor(::webrtc::NetworkControllerConfig config, ::webrtc::GoogCcConfig goog_cc_config);
     // NOLINTEND
 
 public:
     // destructor thunk
     // NOLINTBEGIN
-    MCNAPI void $dtor();
+    MCNAPI void $destructor();
     // NOLINTEND
 
 public:
@@ -165,8 +173,6 @@ public:
     MCNAPI ::webrtc::NetworkControlUpdate $OnTransportPacketsFeedback(::webrtc::TransportPacketsFeedback report);
 
     MCNAPI ::webrtc::NetworkControlUpdate $OnNetworkStateEstimate(::webrtc::NetworkStateEstimate msg);
-
-
     // NOLINTEND
 
 public:

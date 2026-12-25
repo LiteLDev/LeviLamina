@@ -14,41 +14,80 @@ class TimeMarker {
 public:
     // member variables
     // NOLINTBEGIN
-    ::ll::TypedStorage<8, 48, ::HashedString>      mName;
-    ::ll::TypedStorage<4, 4, int>                  mTime;
-    ::ll::TypedStorage<4, 8, ::std::optional<int>> mPeriod;
+    ::HashedString       mName;
+    int                  mTime;
+    ::std::optional<int> mPeriod;
     // NOLINTEND
 
-#ifdef LL_PLAT_S
-#else // LL_PLAT_C
-public:
-    // prevent constructor by default
-    TimeMarker();
-
-#endif
 public:
     // member functions
     // NOLINTBEGIN
-#ifdef LL_PLAT_C
+#if defined(LL_PLAT_A)
+    MCNAPI TimeMarker(::std::string const& name, int time, ::std::optional<int> period);
+#endif
+
+#if defined(LL_PLAT_C)
     MCNAPI explicit TimeMarker(::TimeMarkerData const& data);
 #endif
 
-    MCNAPI ::TimeMarkerData toData() const;
-
+#if !defined(LL_PLAT_A)
     MCNAPI ~TimeMarker();
+#endif
+
+#if defined(LL_PLAT_A)
+    MCNAPI ::std::string const& getName() const;
+
+    MCNAPI int getNextOccurrence(int time) const;
+
+    MCNAPI int getOccurrenceInCurrentPeriod(int time) const;
+
+    MCNAPI ::std::optional<int> getPeriod() const;
+
+    MCNAPI ::std::optional<int> getPreviousOccurrence(int time) const;
+
+    MCNAPI int getTime() const;
+#endif
+
+#if !defined(LL_PLAT_A)
+    MCNAPI ::TimeMarkerData toData() const;
+#endif
+    // NOLINTEND
+
+public:
+    // special member functions without symbols
+    // NOLINTBEGIN
+#if !defined(LL_PLAT_A)
+    TimeMarker(::std::string const& name, int time, ::std::optional<int> period);
+#endif
+
+#if !defined(LL_PLAT_C)
+    explicit TimeMarker(::TimeMarkerData const& data);
+#endif
+    // NOLINTEND
+
+public:
+    // prevent constructor by default
+    // NOLINTBEGIN
+    TimeMarker();
     // NOLINTEND
 
 public:
     // constructor thunks
     // NOLINTBEGIN
-#ifdef LL_PLAT_C
-    MCNAPI void* $ctor(::TimeMarkerData const& data);
+#if defined(LL_PLAT_A)
+    MCNAPI void* $constructor(::std::string const& name, int time, ::std::optional<int> period);
+#endif
+
+#if defined(LL_PLAT_C)
+    MCNAPI void* $constructor(::TimeMarkerData const& data);
 #endif
     // NOLINTEND
 
 public:
     // destructor thunk
     // NOLINTBEGIN
-    MCNAPI void $dtor();
+#if !defined(LL_PLAT_A)
+    MCNAPI void $destructor();
+#endif
     // NOLINTEND
 };

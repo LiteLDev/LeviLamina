@@ -4,6 +4,7 @@
 
 // auto generated inclusion list
 #include "mc/world/level/levelgen/structure/NetherFortressPiece.h"
+#include "mc/world/level/levelgen/structure/StructurePiece.h"
 #include "mc/world/level/levelgen/structure/StructurePieceType.h"
 
 // auto generated forward declare list
@@ -11,7 +12,6 @@
 class BlockSource;
 class BoundingBox;
 class Random;
-class StructurePiece;
 // clang-format on
 
 class NBCastleSmallCorridorPiece : public ::NetherFortressPiece {
@@ -27,6 +27,16 @@ public:
     ) /*override*/;
 
     virtual bool postProcess(::BlockSource& region, ::Random& random, ::BoundingBox const& chunkBB) /*override*/;
+
+    virtual ~NBCastleSmallCorridorPiece() /*override*/ = default;
+    // NOLINTEND
+
+public:
+    // special member functions without symbols
+    // NOLINTBEGIN
+    NBCastleSmallCorridorPiece() = default;
+
+    NBCastleSmallCorridorPiece(int, ::BoundingBox const&, int);
     // NOLINTEND
 
 public:
@@ -34,14 +44,22 @@ public:
     // NOLINTBEGIN
     MCNAPI ::StructurePieceType $getType() const;
 
-    MCNAPI void $addChildren(
+    LL_PLATVAL_CA(MCFOLD, MCNAPI)
+    void $addChildren(
         ::StructurePiece&                                   startPiece,
         ::std::vector<::std::unique_ptr<::StructurePiece>>& pieces,
         ::Random&                                           random
     );
 
-    MCNAPI bool $postProcess(::BlockSource& region, ::Random& random, ::BoundingBox const& chunkBB);
+    LL_PLATVAL_CA(MCAPI, MCNAPI)
+    bool $postProcess(::BlockSource& region, ::Random& random, ::BoundingBox const& chunkBB);
+    // NOLINTEND
 
-
+public:
+    // vftables
+    // NOLINTBEGIN
+#if defined(LL_PLAT_A)
+    MCNAPI static void** $vftable();
+#endif
     // NOLINTEND
 };

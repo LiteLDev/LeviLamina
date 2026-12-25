@@ -6,34 +6,29 @@ struct TouchTurnInteractBinding {
 public:
     // member variables
     // NOLINTBEGIN
-    ::ll::TypedStorage<8, 32, ::std::string> turnInteractButtonName;
-    ::ll::TypedStorage<8, 32, ::std::string> tapButtonName;
-    ::ll::TypedStorage<8, 32, ::std::string> holdButtonName;
-    ::ll::TypedStorage<4, 4, uint>           areaBindingName;
-    ::ll::TypedStorage<4, 4, uint>           conditionBindingName;
-    ::ll::TypedStorage<8, 32, ::std::string> sprintButtonName;
-    ::ll::TypedStorage<4, 4, uint>           leftHandedBindingName;
-    ::ll::TypedStorage<4, 4, uint>           moveStickVisibleBindingName;
-    ::ll::TypedStorage<4, 4, uint>           altStickVisibleBindingName;
-    ::ll::TypedStorage<4, 4, uint>           thumbstickOpacityBindingName;
-    ::ll::TypedStorage<4, 4, uint>           staticJoystickBindingName;
-    ::ll::TypedStorage<4, 4, uint>           staticAltJoystickBindingName;
-    ::ll::TypedStorage<4, 4, uint>           altStickEnabledBindingName;
-    ::ll::TypedStorage<4, 4, uint>           defaultMoveStickAreaBindingName;
-    ::ll::TypedStorage<4, 4, uint>           defaultAltStickAreaBindingName;
-    ::ll::TypedStorage<4, 4, uint>           defaultMoveStickVisibleBindingName;
-    ::ll::TypedStorage<4, 4, uint>           defaultAltStickVisibleBindingName;
-    ::ll::TypedStorage<4, 4, uint>           showActionButtonBindingName;
-    ::ll::TypedStorage<4, 4, uint>           sprintOnMovementBindingName;
-    ::ll::TypedStorage<4, 4, uint>           isInControlEditorBindingName;
-    ::ll::TypedStorage<1, 1, bool>           isUsingNewControls;
-    ::ll::TypedStorage<4, 4, float>          sensitivity;
+    ::std::string turnInteractButtonName;
+    ::std::string tapButtonName;
+    ::std::string holdButtonName;
+    uint          areaBindingName;
+    uint          conditionBindingName;
+    ::std::string sprintButtonName;
+    uint          leftHandedBindingName;
+    uint          moveStickVisibleBindingName;
+    uint          altStickVisibleBindingName;
+    uint          thumbstickOpacityBindingName;
+    uint          staticJoystickBindingName;
+    uint          staticAltJoystickBindingName;
+    uint          altStickEnabledBindingName;
+    uint          defaultMoveStickAreaBindingName;
+    uint          defaultAltStickAreaBindingName;
+    uint          defaultMoveStickVisibleBindingName;
+    uint          defaultAltStickVisibleBindingName;
+    uint          showActionButtonBindingName;
+    uint          sprintOnMovementBindingName;
+    uint          isInControlEditorBindingName;
+    bool          isUsingNewControls;
+    float         sensitivity;
     // NOLINTEND
-
-public:
-    // prevent constructor by default
-    TouchTurnInteractBinding& operator=(TouchTurnInteractBinding const&);
-    TouchTurnInteractBinding();
 
 public:
     // member functions
@@ -41,17 +36,31 @@ public:
     MCNAPI TouchTurnInteractBinding(::TouchTurnInteractBinding const&);
 
     MCNAPI ~TouchTurnInteractBinding();
+
+#if defined(LL_PLAT_C)
+    MCNAPI ::TouchTurnInteractBinding& operator=(::TouchTurnInteractBinding const&);
+
+    MCNAPI ::TouchTurnInteractBinding& operator=(::TouchTurnInteractBinding&&);
+#endif
+    // NOLINTEND
+
+public:
+    // prevent constructor by default
+    // NOLINTBEGIN
+#if defined(LL_PLAT_A)
+    TouchTurnInteractBinding& operator=(TouchTurnInteractBinding const&);
+#endif
     // NOLINTEND
 
 public:
     // constructor thunks
     // NOLINTBEGIN
-    MCNAPI void* $ctor(::TouchTurnInteractBinding const&);
+    MCNAPI void* $constructor(::TouchTurnInteractBinding const&);
     // NOLINTEND
 
 public:
     // destructor thunk
     // NOLINTBEGIN
-    MCNAPI void $dtor();
+    MCNAPI void $destructor();
     // NOLINTEND
 };

@@ -11,6 +11,7 @@ class Level;
 // clang-format on
 
 namespace TheEndSpikeHelper {
+
 // functions
 // NOLINTBEGIN
 MCNAPI ::std::vector<::SpikeFeature::EndSpike> getSpikesForLevel(::Level& level);

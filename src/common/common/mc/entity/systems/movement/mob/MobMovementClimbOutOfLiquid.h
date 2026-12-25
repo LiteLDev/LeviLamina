@@ -13,6 +13,7 @@ struct TickingSystemWithInfo;
 // clang-format on
 
 namespace MobMovementClimbOutOfLiquid {
+
 // functions
 // NOLINTBEGIN
 MCNAPI void climbOutOfLiquid(

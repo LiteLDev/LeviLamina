@@ -9,6 +9,12 @@ struct OcelotVariableIndexComponent {
 public:
     // member variables
     // NOLINTBEGIN
-    ::ll::TypedStorage<2, 2, ::MolangVariableIndex> mState;
+    ::MolangVariableIndex mState;
+    // NOLINTEND
+
+public:
+    // special member functions without symbols
+    // NOLINTBEGIN
+    OcelotVariableIndexComponent() = default;
     // NOLINTEND
 };

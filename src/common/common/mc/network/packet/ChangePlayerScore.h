@@ -10,9 +10,29 @@ struct ChangePlayerScore {
 public:
     // member variables
     // NOLINTBEGIN
-    ::ll::TypedStorage<8, 16, ::ScoreboardId>      mScoreboardId;
-    ::ll::TypedStorage<8, 32, ::std::string>       mObjectiveName;
-    ::ll::TypedStorage<4, 4, int>                  mScoreValue;
-    ::ll::TypedStorage<8, 8, ::PlayerScoreboardId> mPlayerId;
+    ::ScoreboardId       mScoreboardId;
+    ::std::string        mObjectiveName;
+    int                  mScoreValue;
+    ::PlayerScoreboardId mPlayerId;
+    // NOLINTEND
+
+public:
+    // member functions
+    // NOLINTBEGIN
+#if !defined(LL_PLAT_A)
+    MCNAPI ~ChangePlayerScore();
+#endif
+
+#if defined(LL_PLAT_A)
+    MCNAPI bool operator==(::ChangePlayerScore const&) const;
+#endif
+    // NOLINTEND
+
+public:
+    // destructor thunk
+    // NOLINTBEGIN
+#if !defined(LL_PLAT_A)
+    MCNAPI void $destructor();
+#endif
     // NOLINTEND
 };

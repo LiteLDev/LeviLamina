@@ -16,7 +16,7 @@ struct ScriptInstance {
 public:
     // member variables
     // NOLINTBEGIN
-    ::ll::TypedStorage<8, 32, ::Poi::PoiInstance> mInstance;
+    ::Poi::PoiInstance mInstance;
     // NOLINTEND
 
 public:

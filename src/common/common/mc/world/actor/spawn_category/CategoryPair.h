@@ -11,8 +11,8 @@ struct CategoryPair {
 public:
     // member variables
     // NOLINTBEGIN
-    ::ll::TypedStorage<8, 16, ::std::string_view>   name;
-    ::ll::TypedStorage<4, 4, ::SpawnCategory::Type> type;
+    ::std::string_view    name;
+    ::SpawnCategory::Type type;
     // NOLINTEND
 };
 

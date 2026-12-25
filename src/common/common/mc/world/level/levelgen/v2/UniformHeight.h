@@ -19,8 +19,8 @@ class UniformHeight : public ::br::worldgen::HeightProvider {
 public:
     // member variables
     // NOLINTBEGIN
-    ::ll::TypedStorage<8, 16, ::br::worldgen::VerticalAnchor> mMinInclusive;
-    ::ll::TypedStorage<8, 16, ::br::worldgen::VerticalAnchor> mMaxInclusive;
+    ::br::worldgen::VerticalAnchor mMinInclusive;
+    ::br::worldgen::VerticalAnchor mMaxInclusive;
     // NOLINTEND
 
 public:
@@ -28,14 +28,35 @@ public:
     // NOLINTBEGIN
     virtual int sample(::IRandom& randomSource, ::br::worldgen::WorldGenContext const& heightAccessor) const
         /*override*/;
+
+    virtual ~UniformHeight() /*override*/ = default;
+    // NOLINTEND
+
+public:
+    // special member functions without symbols
+    // NOLINTBEGIN
+    UniformHeight(::br::worldgen::VerticalAnchor, ::br::worldgen::VerticalAnchor);
+    // NOLINTEND
+
+public:
+    // prevent constructor by default
+    // NOLINTBEGIN
+    UniformHeight();
+    // NOLINTEND
+
+public:
+    // static functions
+    // NOLINTBEGIN
+#if defined(LL_PLAT_A)
+    MCNAPI static ::br::worldgen::UniformHeight
+    of(::br::worldgen::VerticalAnchor min, ::br::worldgen::VerticalAnchor max);
+#endif
     // NOLINTEND
 
 public:
     // virtual function thunks
     // NOLINTBEGIN
     MCNAPI int $sample(::IRandom& randomSource, ::br::worldgen::WorldGenContext const& heightAccessor) const;
-
-
     // NOLINTEND
 
 public:

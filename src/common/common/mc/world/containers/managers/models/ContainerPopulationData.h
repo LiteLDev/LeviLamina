@@ -10,7 +10,7 @@ struct ContainerPopulationData {
 public:
     // member variables
     // NOLINTBEGIN
-    ::ll::TypedStorage<1, 1, ::ContainerEnumName>                 containerName;
-    ::ll::TypedStorage<1, 1, ::SharedTypes::CreativeItemCategory> itemCategory;
+    ::ContainerEnumName                 containerName;
+    ::SharedTypes::CreativeItemCategory itemCategory;
     // NOLINTEND
 };

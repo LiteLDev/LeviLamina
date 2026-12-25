@@ -15,24 +15,20 @@ class ModelPart;
 class RenderParams;
 class ScreenContext;
 class SkinnedMesh;
-struct MERSUniformData;
 namespace dragon { struct RenderMetadata; }
+struct MERSUniformData;
 // clang-format on
 
 class SkinnedMeshGroup {
 public:
     // member variables
     // NOLINTBEGIN
-    ::ll::TypedStorage<8, 64, ::std::unordered_map<::RenderController const*, ::ExpressionNode>> mMaterialExpressionMap;
-    ::ll::TypedStorage<1, 1, bool>                                                               mShouldDrawThisFrame;
-    ::ll::TypedStorage<1, 1, bool>                                                               mIsUniqueGroup;
-    ::ll::TypedStorage<4, 4, int>                                              mSkinnedMeshGroupIdentifier;
-    ::ll::TypedStorage<8, 24, ::std::vector<::std::shared_ptr<::SkinnedMesh>>> mSkinnedMeshes;
+    ::std::unordered_map<::RenderController const*, ::ExpressionNode> mMaterialExpressionMap;
+    bool                                                              mShouldDrawThisFrame;
+    bool                                                              mIsUniqueGroup;
+    int                                                               mSkinnedMeshGroupIdentifier;
+    ::std::vector<::std::shared_ptr<::SkinnedMesh>>                   mSkinnedMeshes;
     // NOLINTEND
-
-public:
-    // prevent constructor by default
-    SkinnedMeshGroup();
 
 public:
     // member functions
@@ -43,6 +39,12 @@ public:
         bool         isUniqueGroup,
         uint64       skinnedMeshGroupIndex
     );
+
+    MCNAPI ~SkinnedMeshGroup();
+
+#if defined(LL_PLAT_A)
+    MCNAPI bool canRegisterPart(::ModelPart const& modelPart, int skinnedMeshGroupIdentifier) const;
+#endif
 
     MCNAPI void copyBoneMatrixToSkinnedMesh(
         int                                                       meshIndex,
@@ -61,7 +63,8 @@ public:
         ::std::optional<::MERSUniformData> const&  mersUniforms
     );
 
-    MCAPI void draw(
+    LL_PLATVAL_SC(MCNAPI, MCAPI)
+    void draw(
         ::ScreenContext&                          screenContext,
         ::dragon::RenderMetadata const&           renderMetadata,
         ::MaterialVariants const&                 modelMaterialVariants,
@@ -71,19 +74,39 @@ public:
 
     MCNAPI void registerPart(::ModelPart& part, int groupIndex);
 
-    MCNAPI ~SkinnedMeshGroup();
+#if defined(LL_PLAT_A)
+    MCNAPI void setMaterialExpression(::RenderController const* renderControllerId, ::ExpressionNode const& expression);
+#endif
+    // NOLINTEND
+
+public:
+    // special member functions without symbols
+    // NOLINTBEGIN
+    SkinnedMeshGroup() = default;
+    // NOLINTEND
+
+public:
+    // static functions
+    // NOLINTBEGIN
+#if defined(LL_PLAT_A)
+    MCNAPI static uint64 getMaxBoneCount();
+#endif
     // NOLINTEND
 
 public:
     // constructor thunks
     // NOLINTBEGIN
-    MCNAPI void*
-    $ctor(::ModelPart& modelPart, int skinnedMeshGroupIdentifier, bool isUniqueGroup, uint64 skinnedMeshGroupIndex);
+    MCNAPI void* $constructor(
+        ::ModelPart& modelPart,
+        int          skinnedMeshGroupIdentifier,
+        bool         isUniqueGroup,
+        uint64       skinnedMeshGroupIndex
+    );
     // NOLINTEND
 
 public:
     // destructor thunk
     // NOLINTBEGIN
-    MCNAPI void $dtor();
+    MCNAPI void $destructor();
     // NOLINTEND
 };

@@ -25,24 +25,27 @@ struct GameDependencies {
 public:
     // member variables
     // NOLINTBEGIN
-    ::ll::TypedStorage<8, 8, ::TaskGroup&>                                                  mTaskGroup;
-    ::ll::TypedStorage<8, 8, ::ILevelListCache&>                                            mLevelListCache;
-    ::ll::TypedStorage<8, 8, ::LevelStorageSource const&>                                   mLevelStorageSource;
-    ::ll::TypedStorage<8, 24, ::Bedrock::NotNullNonOwnerPtr<::IWorldTemplateManager const>> mWorldTemplateManager;
-    ::ll::TypedStorage<8, 8, ::IMinecraftEventing&>                                         mEventing;
-    ::ll::TypedStorage<8, 8, ::ResourcePackManager&>                                        mClientResourcePackManager;
-    ::ll::TypedStorage<8, 8, ::ResourcePackManager&>                                        mServerResourcePackManager;
-    ::ll::TypedStorage<8, 8, ::IResourcePackRepository&>                                    mResourcePackRepository;
-    ::ll::TypedStorage<8, 8, ::IOptionRegistry&>                                            mPrimaryUserOptions;
-    ::ll::TypedStorage<8, 8, ::IContentKeyProvider const&>                                  mKeyProvider;
-    ::ll::TypedStorage<8, 8, ::AppConfigs const&>                                           mAppConfigs;
+    ::TaskGroup&                                                 mTaskGroup;
+    ::ILevelListCache&                                           mLevelListCache;
+    ::LevelStorageSource const&                                  mLevelStorageSource;
+    ::Bedrock::NotNullNonOwnerPtr<::IWorldTemplateManager const> mWorldTemplateManager;
+    ::IMinecraftEventing&                                        mEventing;
+    ::ResourcePackManager&                                       mClientResourcePackManager;
+    ::ResourcePackManager&                                       mServerResourcePackManager;
+    ::IResourcePackRepository&                                   mResourcePackRepository;
+    ::IOptionRegistry&                                           mPrimaryUserOptions;
+    ::IContentKeyProvider const&                                 mKeyProvider;
+    ::AppConfigs const&                                          mAppConfigs;
     // NOLINTEND
 
 public:
     // prevent constructor by default
+    // NOLINTBEGIN
+#if defined(LL_PLAT_C)
     GameDependencies& operator=(GameDependencies const&);
-    GameDependencies(GameDependencies const&);
     GameDependencies();
+#endif
+    // NOLINTEND
 };
 
 } // namespace LocalServerLauncher

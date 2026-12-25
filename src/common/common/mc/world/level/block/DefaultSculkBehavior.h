@@ -2,9 +2,6 @@
 
 #include "mc/_HeaderOutputPredefine.h"
 
-// auto generated inclusion list
-#include "mc/world/level/block/SculkBehavior.h"
-
 // auto generated forward declare list
 // clang-format off
 class Block;
@@ -15,15 +12,27 @@ class Random;
 class SculkSpreader;
 // clang-format on
 
-class DefaultSculkBehavior : public ::SculkBehavior {
+class DefaultSculkBehavior {
 public:
     // virtual functions
     // NOLINTBEGIN
-    virtual int updateDecayDelay(int const currentValue) const /*override*/;
+#if !defined(LL_PLAT_A)
+    virtual int updateDecayDelay(int currentValue) const;
+#endif
 
-    virtual int updateFacingData(int const currentValue, ::Block const&) const /*override*/;
+#if defined(LL_PLAT_A)
+    virtual int updateDecayDelay(int const currentValue) const;
+#endif
 
-    virtual bool canChangeBlockOnSpread() const /*override*/;
+#if !defined(LL_PLAT_A)
+    virtual int updateFacingData(int currentValue, ::Block const&) const;
+#endif
+
+#if defined(LL_PLAT_A)
+    virtual int updateFacingData(int const currentValue, ::Block const&) const;
+#endif
+
+    virtual bool canChangeBlockOnSpread() const;
 
     virtual bool attemptSpreadVeins(
         ::IBlockWorldGenAPI& target,
@@ -31,8 +40,23 @@ public:
         ::Block const&       block,
         int                  facingData,
         ::SculkSpreader&
-    ) const /*override*/;
+    ) const;
 
+#if !defined(LL_PLAT_A)
+    virtual int attemptUseCharge(
+        ::IBlockWorldGenAPI&,
+        ::BlockSource*,
+        ::BlockPos const&,
+        ::BlockPos const&,
+        int charge,
+        int decayDelay,
+        ::Random&,
+        ::SculkSpreader&,
+        bool
+    ) const;
+#endif
+
+#if defined(LL_PLAT_A)
     virtual int attemptUseCharge(
         ::IBlockWorldGenAPI&,
         ::BlockSource*,
@@ -43,17 +67,30 @@ public:
         ::Random&,
         ::SculkSpreader&,
         bool const
-    ) const /*override*/;
+    ) const;
+#endif
 
-    virtual void onDischarged(::IBlockWorldGenAPI&, ::BlockSource*, ::BlockPos const&) const /*override*/;
+    virtual void onDischarged(::IBlockWorldGenAPI&, ::BlockSource*, ::BlockPos const&) const;
     // NOLINTEND
 
 public:
     // virtual function thunks
     // NOLINTBEGIN
-    MCNAPI int $updateDecayDelay(int const currentValue) const;
+#if !defined(LL_PLAT_A)
+    MCNAPI int $updateDecayDelay(int currentValue) const;
+#endif
 
+#if defined(LL_PLAT_A)
+    MCNAPI int $updateDecayDelay(int const currentValue) const;
+#endif
+
+#if !defined(LL_PLAT_A)
+    MCNAPI int $updateFacingData(int currentValue, ::Block const&) const;
+#endif
+
+#if defined(LL_PLAT_A)
     MCNAPI int $updateFacingData(int const currentValue, ::Block const&) const;
+#endif
 
     MCNAPI bool $canChangeBlockOnSpread() const;
 
@@ -65,6 +102,21 @@ public:
         ::SculkSpreader&
     ) const;
 
+#if !defined(LL_PLAT_A)
+    MCNAPI int $attemptUseCharge(
+        ::IBlockWorldGenAPI&,
+        ::BlockSource*,
+        ::BlockPos const&,
+        ::BlockPos const&,
+        int charge,
+        int decayDelay,
+        ::Random&,
+        ::SculkSpreader&,
+        bool
+    ) const;
+#endif
+
+#if defined(LL_PLAT_A)
     MCNAPI int $attemptUseCharge(
         ::IBlockWorldGenAPI&,
         ::BlockSource*,
@@ -76,9 +128,16 @@ public:
         ::SculkSpreader&,
         bool const
     ) const;
+#endif
 
     MCNAPI void $onDischarged(::IBlockWorldGenAPI&, ::BlockSource*, ::BlockPos const&) const;
+    // NOLINTEND
 
-
+public:
+    // vftables
+    // NOLINTBEGIN
+#if defined(LL_PLAT_A)
+    MCNAPI static void** $vftable();
+#endif
     // NOLINTEND
 };

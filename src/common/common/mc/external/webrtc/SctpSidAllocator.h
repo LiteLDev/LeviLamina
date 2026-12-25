@@ -16,32 +16,52 @@ class SctpSidAllocator {
 public:
     // member variables
     // NOLINTBEGIN
-    ::ll::UntypedStorage<8, 32> mUnk18ea77;
-    ::ll::UntypedStorage<1, 1>  mUnkeb1dce;
+#if !defined(LL_PLAT_A)
+    ::ll::UntypedStorage<8, 32> mUnk6722a7;
+    ::ll::UntypedStorage<1, 1>  mUnk7e7e29;
+#else
+    union {
+        ::ll::UntypedStorage<8, 24> mUnk6722a7;
+        ::ll::UntypedStorage<1, 1>  mUnk7e7e29;
+    };
+#endif
     // NOLINTEND
-
-public:
-    // prevent constructor by default
-    SctpSidAllocator& operator=(SctpSidAllocator const&);
-    SctpSidAllocator(SctpSidAllocator const&);
-    SctpSidAllocator();
 
 public:
     // member functions
     // NOLINTBEGIN
+#if !defined(LL_PLAT_A)
+    MCNAPI ~SctpSidAllocator();
+#endif
+
     MCNAPI ::std::optional<::webrtc::StreamId> AllocateSid(::webrtc::SSLRole role);
 
     MCNAPI void ReleaseSid(::webrtc::StreamId sid);
 
     MCNAPI bool ReserveSid(::webrtc::StreamId sid);
+    // NOLINTEND
 
-    MCNAPI ~SctpSidAllocator();
+public:
+    // special member functions without symbols
+    // NOLINTBEGIN
+    SctpSidAllocator() = default;
+    // NOLINTEND
+
+public:
+    // prevent constructor by default
+    // NOLINTBEGIN
+#if !defined(LL_PLAT_A)
+    SctpSidAllocator& operator=(SctpSidAllocator const&);
+    SctpSidAllocator(SctpSidAllocator const&);
+#endif
     // NOLINTEND
 
 public:
     // destructor thunk
     // NOLINTBEGIN
-    MCNAPI void $dtor();
+#if !defined(LL_PLAT_A)
+    MCNAPI void $destructor();
+#endif
     // NOLINTEND
 };
 

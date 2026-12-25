@@ -3,7 +3,14 @@
 #include "mc/_HeaderOutputPredefine.h"
 
 // auto generated inclusion list
+#if !defined(LL_PLAT_A)
+#include "mc/deps/core/math/Vec3.h"
+#endif
 #include "mc/server/commands/Command.h"
+#if !defined(LL_PLAT_A)
+#include "mc/server/commands/CommandFlag.h"
+#include "mc/server/commands/CommandPermissionLevel.h"
+#endif
 #include "mc/server/commands/CommandPosition.h"
 
 // auto generated forward declare list
@@ -24,29 +31,43 @@ public:
 public:
     // member variables
     // NOLINTBEGIN
-    ::ll::TypedStorage<4, 16, ::CommandPosition>           mBegin;
-    ::ll::TypedStorage<4, 16, ::CommandPosition>           mEnd;
-    ::ll::TypedStorage<4, 16, ::CommandPosition>           mDestination;
-    ::ll::TypedStorage<4, 4, ::TestForBlocksCommand::Mode> mMode;
+    ::CommandPosition            mBegin;
+    ::CommandPosition            mEnd;
+    ::CommandPosition            mDestination;
+    ::TestForBlocksCommand::Mode mMode;
     // NOLINTEND
 
 public:
     // virtual functions
     // NOLINTBEGIN
     virtual void execute(::CommandOrigin const& origin, ::CommandOutput& output) const /*override*/;
+
+    virtual ~TestForBlocksCommand() /*override*/ = default;
+    // NOLINTEND
+
+public:
+    // special member functions without symbols
+    // NOLINTBEGIN
+    TestForBlocksCommand() = default;
     // NOLINTEND
 
 public:
     // static functions
     // NOLINTBEGIN
-    MCAPI static void setup(::CommandRegistry& registry);
+    LL_PLATVAL_CA(MCAPI, MCNAPI) static void setup(::CommandRegistry& registry);
     // NOLINTEND
 
 public:
     // virtual function thunks
     // NOLINTBEGIN
     MCNAPI void $execute(::CommandOrigin const& origin, ::CommandOutput& output) const;
+    // NOLINTEND
 
-
+public:
+    // vftables
+    // NOLINTBEGIN
+#if defined(LL_PLAT_A)
+    MCNAPI static void** $vftable();
+#endif
     // NOLINTEND
 };

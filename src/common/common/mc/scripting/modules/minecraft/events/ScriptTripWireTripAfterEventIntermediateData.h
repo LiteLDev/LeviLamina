@@ -9,6 +9,7 @@
 // clang-format off
 class Dimension;
 namespace ScriptModuleMinecraft { struct ScriptActorData; }
+struct TripWireTripEvent;
 // clang-format on
 
 namespace ScriptModuleMinecraft {
@@ -17,17 +18,24 @@ struct ScriptTripWireTripAfterEventIntermediateData {
 public:
     // member variables
     // NOLINTBEGIN
-    ::ll::TypedStorage<8, 8, ::Dimension&>                                                              mDimension;
-    ::ll::TypedStorage<4, 12, ::BlockPos const>                                                         mPos;
-    ::ll::TypedStorage<1, 1, bool>                                                                      mIsPowered;
-    ::ll::TypedStorage<8, 24, ::std::vector<::std::optional<::ScriptModuleMinecraft::ScriptActorData>>> mSources;
+    ::Dimension&                                                             mDimension;
+    ::BlockPos const                                                         mPos;
+    bool                                                                     mIsPowered;
+    ::std::vector<::std::optional<::ScriptModuleMinecraft::ScriptActorData>> mSources;
+    // NOLINTEND
+
+public:
+    // special member functions without symbols
+    // NOLINTBEGIN
+    explicit ScriptTripWireTripAfterEventIntermediateData(::TripWireTripEvent const&);
     // NOLINTEND
 
 public:
     // prevent constructor by default
+    // NOLINTBEGIN
     ScriptTripWireTripAfterEventIntermediateData& operator=(ScriptTripWireTripAfterEventIntermediateData const&);
-    ScriptTripWireTripAfterEventIntermediateData(ScriptTripWireTripAfterEventIntermediateData const&);
     ScriptTripWireTripAfterEventIntermediateData();
+    // NOLINTEND
 };
 
 } // namespace ScriptModuleMinecraft

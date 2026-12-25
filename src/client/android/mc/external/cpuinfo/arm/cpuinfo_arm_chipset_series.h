@@ -1,0 +1,37 @@
+#pragma once
+
+#include "mc/_HeaderOutputPredefine.h"
+
+enum class cpuinfo_arm_chipset_series : uint {
+    cpuinfo_arm_chipset_series_unknown                = 0,
+    cpuinfo_arm_chipset_series_qualcomm_qsd           = 1,
+    cpuinfo_arm_chipset_series_qualcomm_msm           = 2,
+    cpuinfo_arm_chipset_series_qualcomm_apq           = 3,
+    cpuinfo_arm_chipset_series_qualcomm_snapdragon    = 4,
+    cpuinfo_arm_chipset_series_mediatek_mt            = 5,
+    cpuinfo_arm_chipset_series_samsung_exynos         = 6,
+    cpuinfo_arm_chipset_series_hisilicon_k3v          = 7,
+    cpuinfo_arm_chipset_series_hisilicon_hi           = 8,
+    cpuinfo_arm_chipset_series_hisilicon_kirin        = 9,
+    cpuinfo_arm_chipset_series_actions_atm            = 10,
+    cpuinfo_arm_chipset_series_allwinner_a            = 11,
+    cpuinfo_arm_chipset_series_amlogic_aml            = 12,
+    cpuinfo_arm_chipset_series_amlogic_s              = 13,
+    cpuinfo_arm_chipset_series_broadcom_bcm           = 14,
+    cpuinfo_arm_chipset_series_lg_nuclun              = 15,
+    cpuinfo_arm_chipset_series_leadcore_lc            = 16,
+    cpuinfo_arm_chipset_series_marvell_pxa            = 17,
+    cpuinfo_arm_chipset_series_mstar_6a               = 18,
+    cpuinfo_arm_chipset_series_novathor_u             = 19,
+    cpuinfo_arm_chipset_series_nvidia_tegra_t         = 20,
+    cpuinfo_arm_chipset_series_nvidia_tegra_ap        = 21,
+    cpuinfo_arm_chipset_series_nvidia_tegra_sl        = 22,
+    cpuinfo_arm_chipset_series_pinecone_surge_s       = 23,
+    cpuinfo_arm_chipset_series_renesas_mp             = 24,
+    cpuinfo_arm_chipset_series_rockchip_rk            = 25,
+    cpuinfo_arm_chipset_series_spreadtrum_sc          = 26,
+    cpuinfo_arm_chipset_series_telechips_tcc          = 27,
+    cpuinfo_arm_chipset_series_texas_instruments_omap = 28,
+    cpuinfo_arm_chipset_series_wondermedia_wm         = 29,
+    cpuinfo_arm_chipset_series_max                    = 30,
+};

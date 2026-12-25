@@ -15,6 +15,6 @@ public:
 public:
     // member variables
     // NOLINTBEGIN
-    ::ll::TypedStorage<1, 1, ::PlayerPositionModeComponent::PositionMode> mPositionMode;
+    ::PlayerPositionModeComponent::PositionMode mPositionMode;
     // NOLINTEND
 };

@@ -15,7 +15,8 @@ class StructureHelpers {
 public:
     // static functions
     // NOLINTBEGIN
-    MCAPI static bool createChest(
+    LL_PLATVAL_CA(MCAPI, MCNAPI)
+    static bool createChest(
         ::StructurePiece&    piece,
         ::BlockSource&       region,
         ::BoundingBox const& chunkBB,
@@ -51,7 +52,8 @@ public:
         ::std::string const& lootTable
     );
 
-    MCNAPI static void fillColumnDown(
+    LL_PLATVAL_CA(MCAPI, MCNAPI)
+    static void fillColumnDown(
         ::StructurePiece&    piece,
         ::BlockSource&       region,
         ::Block const&       block,

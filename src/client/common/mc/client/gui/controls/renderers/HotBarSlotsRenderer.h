@@ -20,17 +20,17 @@ class HotBarSlotsRenderer : public ::MinecraftUICustomRenderer {
 public:
     // member variables
     // NOLINTBEGIN
-    ::ll::TypedStorage<1, 1, bool>                                 mAllTexturesLoaded;
-    ::ll::TypedStorage<4, 4, int>                                  mSlotCount;
-    ::ll::TypedStorage<8, 288, ::std::array<::mce::TexturePtr, 9>> mSlotTextures;
-    ::ll::TypedStorage<8, 5472, ::std::array<::mce::Mesh, 9>>      mSlotMeshes;
-    ::ll::TypedStorage<4, 108, ::std::array<::glm::vec3, 9>>       mSlotPositions;
+    bool                               mAllTexturesLoaded;
+    int                                mSlotCount;
+    ::std::array<::mce::TexturePtr, 9> mSlotTextures;
+    ::std::array<::mce::Mesh, 9>       mSlotMeshes;
+    ::std::array<::glm::vec3, 9>       mSlotPositions;
     // NOLINTEND
 
 public:
     // virtual functions
     // NOLINTBEGIN
-    virtual ~HotBarSlotsRenderer() /*override*/ = default;
+    virtual ~HotBarSlotsRenderer() /*override*/;
 
     virtual ::std::shared_ptr<::UICustomRenderer> clone() const /*override*/;
 
@@ -38,6 +38,38 @@ public:
     render(::MinecraftUIRenderContext& renderContext, ::IClientInstance& client, ::UIControl& owner, int) /*override*/;
 
     virtual bool update(::IClientInstance& client, ::UIControl& owner, ::UIScene const& scene) /*override*/;
+    // NOLINTEND
+
+public:
+    // member functions
+    // NOLINTBEGIN
+#if defined(LL_PLAT_A)
+    MCNAPI HotBarSlotsRenderer();
+#endif
+    // NOLINTEND
+
+public:
+    // special member functions without symbols
+    // NOLINTBEGIN
+#if defined(LL_PLAT_C)
+    HotBarSlotsRenderer() = default;
+#endif
+    // NOLINTEND
+
+public:
+    // constructor thunks
+    // NOLINTBEGIN
+#if defined(LL_PLAT_A)
+    MCNAPI void* $constructor();
+#endif
+    // NOLINTEND
+
+public:
+    // destructor thunk
+    // NOLINTBEGIN
+#if defined(LL_PLAT_A)
+    MCNAPI void $destructor();
+#endif
     // NOLINTEND
 
 public:

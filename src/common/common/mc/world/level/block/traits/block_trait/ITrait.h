@@ -15,7 +15,13 @@ class ITrait {
 public:
     // virtual functions
     // NOLINTBEGIN
+#if !defined(LL_PLAT_A)
     virtual ~ITrait() = default;
+#endif
+
+#if defined(LL_PLAT_A)
+    virtual ~ITrait();
+#endif
 
     virtual void applyToBlockType(::BlockType& blockType) const = 0;
 
@@ -30,6 +36,14 @@ public:
     // member functions
     // NOLINTBEGIN
     MCNAPI ::std::unique_ptr<::CompoundTag> buildNetworkTag(::cereal::ReflectionCtx const& ctx) const;
+    // NOLINTEND
+
+public:
+    // destructor thunk
+    // NOLINTBEGIN
+#if defined(LL_PLAT_A)
+    MCNAPI void $destructor();
+#endif
     // NOLINTEND
 };
 

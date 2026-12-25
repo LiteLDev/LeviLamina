@@ -14,9 +14,51 @@ public:
 public:
     // member variables
     // NOLINTBEGIN
-    ::ll::TypedStorage<4, 4, ::ActorHurtResult::Type> mType;
-    ::ll::TypedStorage<4, 8, ::std::optional<float>>  mDamageAmount;
-    ::ll::TypedStorage<1, 1, bool>                    mShouldAllowKnockback;
+    ::ActorHurtResult::Type mType;
+    ::std::optional<float>  mDamageAmount;
+    bool                    mShouldAllowKnockback;
+    // NOLINTEND
+
+public:
+    // member functions
+    // NOLINTBEGIN
+#if defined(LL_PLAT_A)
+    MCNAPI ::ActorHurtResult& setHurt(bool wasHurt);
+
+    MCAPI ::ActorHurtResult& setShouldAllowKnockback(bool shouldDoKnockback);
+
+    MCNAPI bool shouldAllowKnockback() const;
+
+    MCNAPI bool wasDamageProcessed() const;
+
+    MCNAPI bool wasDealtDamage() const;
+
+    MCNAPI bool wasHurt() const;
+#endif
+    // NOLINTEND
+
+public:
+    // special member functions without symbols
+    // NOLINTBEGIN
+    ActorHurtResult(::ActorHurtResult::Type, ::std::optional<float>);
+    // NOLINTEND
+
+public:
+    // prevent constructor by default
+    // NOLINTBEGIN
+    ActorHurtResult();
+    // NOLINTEND
+
+public:
+    // static functions
+    // NOLINTBEGIN
+#if defined(LL_PLAT_A)
+    MCNAPI static ::ActorHurtResult createHurt(::std::optional<float> damageDealt);
+
+    MCNAPI static ::ActorHurtResult createHurtNoDamage();
+
+    MCAPI static ::ActorHurtResult createNotHurt();
+#endif
     // NOLINTEND
 
     // TODO: check

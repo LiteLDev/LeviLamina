@@ -2,11 +2,9 @@
 
 #include "mc/_HeaderOutputPredefine.h"
 
-// auto generated inclusion list
-#include "mc/deps/core/threading/Async.h"
-
 // auto generated forward declare list
 // clang-format off
+namespace Bedrock::Threading { template <typename T0> class Async; }
 namespace GeometryAtlas { class GeometryAtlasCapture; }
 namespace GeometryAtlas { class IAtlasTile; }
 namespace dragon::atlas { class IAtlasRenderOperations; }

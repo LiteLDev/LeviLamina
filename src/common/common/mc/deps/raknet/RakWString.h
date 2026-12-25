@@ -2,6 +2,11 @@
 
 #include "mc/_HeaderOutputPredefine.h"
 
+// auto generated forward declare list
+// clang-format off
+namespace RakNet { class RakString; }
+// clang-format on
+
 namespace RakNet {
 
 class RakWString {
@@ -13,10 +18,22 @@ public:
     // NOLINTEND
 
 public:
-    // prevent constructor by default
-    RakWString& operator=(RakWString const&);
-    RakWString(RakWString const&);
-    RakWString();
+    // special member functions without symbols
+    // NOLINTBEGIN
+    RakWString() = default;
+
+    explicit RakWString(char const*);
+
+    explicit RakWString(::RakNet::RakString const&);
+
+    RakWString(::RakNet::RakWString const&) = default;
+
+    explicit RakWString(wchar_t const*);
+
+    ~RakWString() = default;
+
+    ::RakNet::RakWString& operator=(::RakNet::RakWString const&) = default;
+    // NOLINTEND
 };
 
 } // namespace RakNet

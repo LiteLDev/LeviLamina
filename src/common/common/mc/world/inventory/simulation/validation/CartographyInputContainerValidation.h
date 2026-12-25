@@ -15,8 +15,19 @@ class CartographyInputContainerValidation : public ::ContainerValidationBase {
 public:
     // virtual functions
     // NOLINTBEGIN
-    virtual ~CartographyInputContainerValidation() /*override*/ = default;
+    virtual ~CartographyInputContainerValidation() /*override*/;
 
+#if !defined(LL_PLAT_A)
+    virtual bool isItemAllowedInSlot(
+        ::ContainerScreenContext const& screenContext,
+        int                             slot,
+        ::ItemStackBase const&          item,
+        int                             amount,
+        bool
+    ) const /*override*/;
+#endif
+
+#if defined(LL_PLAT_A)
     virtual bool isItemAllowedInSlot(
         ::ContainerScreenContext const& screenContext,
         int const                       slot,
@@ -24,13 +35,31 @@ public:
         int const                       amount,
         bool
     ) const /*override*/;
+#endif
 
     virtual int getContainerOffset(::ContainerScreenContext const& screenContext) const /*override*/;
     // NOLINTEND
 
 public:
+    // special member functions without symbols
+    // NOLINTBEGIN
+    CartographyInputContainerValidation() = default;
+    // NOLINTEND
+
+public:
     // virtual function thunks
     // NOLINTBEGIN
+#if !defined(LL_PLAT_A)
+    MCNAPI bool $isItemAllowedInSlot(
+        ::ContainerScreenContext const& screenContext,
+        int                             slot,
+        ::ItemStackBase const&          item,
+        int                             amount,
+        bool
+    ) const;
+#endif
+
+#if defined(LL_PLAT_A)
     MCNAPI bool $isItemAllowedInSlot(
         ::ContainerScreenContext const& screenContext,
         int const                       slot,
@@ -38,9 +67,16 @@ public:
         int const                       amount,
         bool
     ) const;
+#endif
 
     MCNAPI int $getContainerOffset(::ContainerScreenContext const& screenContext) const;
+    // NOLINTEND
 
-
+public:
+    // vftables
+    // NOLINTBEGIN
+#if defined(LL_PLAT_A)
+    MCNAPI static void** $vftable();
+#endif
     // NOLINTEND
 };

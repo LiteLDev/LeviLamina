@@ -9,6 +9,7 @@
 // clang-format off
 class LootItemFunction;
 class SetSpawnEggFunction;
+namespace Scripting { class WeakLifetimeScope; }
 namespace Scripting { struct ClassBinding; }
 // clang-format on
 
@@ -18,19 +19,29 @@ class ScriptSetSpawnEggFunction : public ::ScriptModuleMinecraft::ScriptLootItem
 public:
     // member variables
     // NOLINTBEGIN
-    ::ll::TypedStorage<8, 8, ::SetSpawnEggFunction const&> mFunction;
+    ::SetSpawnEggFunction const& mFunction;
     // NOLINTEND
-
-public:
-    // prevent constructor by default
-    ScriptSetSpawnEggFunction& operator=(ScriptSetSpawnEggFunction const&);
-    ScriptSetSpawnEggFunction(ScriptSetSpawnEggFunction const&);
-    ScriptSetSpawnEggFunction();
 
 public:
     // virtual functions
     // NOLINTBEGIN
     virtual ::LootItemFunction const& _getFunction() const /*override*/;
+
+    virtual ~ScriptSetSpawnEggFunction() /*override*/ = default;
+    // NOLINTEND
+
+public:
+    // special member functions without symbols
+    // NOLINTBEGIN
+    ScriptSetSpawnEggFunction(::Scripting::WeakLifetimeScope const&, ::SetSpawnEggFunction&);
+    // NOLINTEND
+
+public:
+    // prevent constructor by default
+    // NOLINTBEGIN
+    ScriptSetSpawnEggFunction& operator=(ScriptSetSpawnEggFunction const&);
+    ScriptSetSpawnEggFunction();
+    ScriptSetSpawnEggFunction(ScriptSetSpawnEggFunction const&);
     // NOLINTEND
 
 public:
@@ -43,8 +54,6 @@ public:
     // virtual function thunks
     // NOLINTBEGIN
     MCNAPI ::LootItemFunction const& $_getFunction() const;
-
-
     // NOLINTEND
 
 public:

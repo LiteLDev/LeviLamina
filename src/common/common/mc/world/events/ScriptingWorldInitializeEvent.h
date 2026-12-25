@@ -13,15 +13,17 @@ struct ScriptingWorldInitializeEvent {
 public:
     // member variables
     // NOLINTBEGIN
-    ::ll::TypedStorage<8, 8, ::ServerLevel&> mLevel;
-    ::ll::TypedStorage<8, 8, ::ScriptModuleMinecraft::ScriptBlockCustomComponentsRegistry&>
-        mBlockCustomComponentRegistry;
-    ::ll::TypedStorage<8, 8, ::ScriptModuleMinecraft::IScriptItemCustomComponentRegistry&> mItemCustomComponentRegistry;
+    ::ServerLevel&                                                mLevel;
+    ::ScriptModuleMinecraft::ScriptBlockCustomComponentsRegistry& mBlockCustomComponentRegistry;
+    ::ScriptModuleMinecraft::IScriptItemCustomComponentRegistry&  mItemCustomComponentRegistry;
     // NOLINTEND
 
 public:
     // prevent constructor by default
+    // NOLINTBEGIN
+#if !defined(LL_PLAT_A)
     ScriptingWorldInitializeEvent& operator=(ScriptingWorldInitializeEvent const&);
-    ScriptingWorldInitializeEvent(ScriptingWorldInitializeEvent const&);
     ScriptingWorldInitializeEvent();
+#endif
+    // NOLINTEND
 };

@@ -4,6 +4,9 @@
 
 namespace Realms {
 
-enum class RealmsAvailability : int {};
+enum class RealmsAvailability : int {
+    Open   = 0,
+    Closed = 1,
+};
 
 }

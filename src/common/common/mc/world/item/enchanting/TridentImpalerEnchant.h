@@ -21,6 +21,8 @@ public:
     virtual int getMaxLevel() const /*override*/;
 
     virtual float getDamageBonus(int level, ::Actor const& target, ::Actor const&) const /*override*/;
+
+    virtual ~TridentImpalerEnchant() /*override*/ = default;
     // NOLINTEND
 
 public:
@@ -30,10 +32,16 @@ public:
 
     MCNAPI int $getMaxCost(int level) const;
 
-    MCFOLD int $getMaxLevel() const;
+    LL_PLATVAL_CA(MCFOLD, MCNAPI) int $getMaxLevel() const;
 
     MCNAPI float $getDamageBonus(int level, ::Actor const& target, ::Actor const&) const;
+    // NOLINTEND
 
-
+public:
+    // vftables
+    // NOLINTBEGIN
+#if defined(LL_PLAT_A)
+    MCNAPI static void** $vftable();
+#endif
     // NOLINTEND
 };

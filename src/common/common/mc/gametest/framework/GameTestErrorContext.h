@@ -13,16 +13,19 @@ struct GameTestErrorContext {
 public:
     // member variables
     // NOLINTBEGIN
-    ::ll::UntypedStorage<4, 12> mUnkdcbc69;
-    ::ll::UntypedStorage<4, 12> mUnk144395;
-    ::ll::UntypedStorage<4, 4>  mUnk2a25a2;
+    ::ll::UntypedStorage<4, 12> mUnk7e31f6;
+    ::ll::UntypedStorage<4, 12> mUnkbe6ac0;
+    ::ll::UntypedStorage<4, 4>  mUnkfb8b74;
     // NOLINTEND
 
 public:
     // prevent constructor by default
+    // NOLINTBEGIN
+#if !defined(LL_PLAT_A)
     GameTestErrorContext& operator=(GameTestErrorContext const&);
-    GameTestErrorContext(GameTestErrorContext const&);
     GameTestErrorContext();
+#endif
+    // NOLINTEND
 
 public:
     // static functions

@@ -12,14 +12,16 @@ class ItemStackBase;
 class LootItemCondition;
 class LootTableContext;
 class Random;
+#if !defined(LL_PLAT_A)
 namespace Json { class Value; }
+#endif
 // clang-format on
 
 class SetItemDamageFunction : public ::LootItemFunction {
 public:
     // member variables
     // NOLINTBEGIN
-    ::ll::TypedStorage<4, 8, ::RandomValueBounds> mDamage;
+    ::RandomValueBounds mDamage;
     // NOLINTEND
 
 public:
@@ -28,13 +30,37 @@ public:
     virtual ::LootItemFunction::FunctionType getFunctionType() const /*override*/;
 
     virtual void applyPreVersion(::ItemStackBase& item, ::Random& random, ::LootTableContext&) /*override*/;
+
+    virtual ~SetItemDamageFunction() /*override*/ = default;
+    // NOLINTEND
+
+public:
+    // member functions
+    // NOLINTBEGIN
+#if defined(LL_PLAT_A)
+    MCNAPI ::RandomValueBounds getDamage() const;
+#endif
+    // NOLINTEND
+
+public:
+    // special member functions without symbols
+    // NOLINTBEGIN
+    SetItemDamageFunction(::std::vector<::std::unique_ptr<::LootItemCondition>>&, ::RandomValueBounds&);
+    // NOLINTEND
+
+public:
+    // prevent constructor by default
+    // NOLINTBEGIN
+    SetItemDamageFunction();
     // NOLINTEND
 
 public:
     // static functions
     // NOLINTBEGIN
+#if !defined(LL_PLAT_A)
     MCNAPI static ::std::unique_ptr<::LootItemFunction>
     deserialize(::Json::Value object, ::std::vector<::std::unique_ptr<::LootItemCondition>>& predicates);
+#endif
     // NOLINTEND
 
 public:
@@ -43,8 +69,6 @@ public:
     MCNAPI ::LootItemFunction::FunctionType $getFunctionType() const;
 
     MCNAPI void $applyPreVersion(::ItemStackBase& item, ::Random& random, ::LootTableContext&);
-
-
     // NOLINTEND
 
 public:

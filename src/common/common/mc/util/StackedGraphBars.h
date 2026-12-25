@@ -10,34 +10,46 @@ public:
     // clang-format on
 
     // StackedGraphBars inner types define
+    using Bar = ::std::array<float, 2>;
+
     struct ColorKey {
     public:
         // member variables
         // NOLINTBEGIN
-        ::ll::UntypedStorage<1, 1>  mUnkb538f5;
-        ::ll::UntypedStorage<8, 32> mUnk18e600;
+        ::ll::UntypedStorage<1, 1>                     mUnkb538f5;
+        ::ll::UntypedStorage<8, LL_PLATVAL_CA(32, 24)> mUnkddb9cc;
         // NOLINTEND
 
     public:
         // prevent constructor by default
+        // NOLINTBEGIN
+#if !defined(LL_PLAT_A)
         ColorKey& operator=(ColorKey const&);
-        ColorKey(ColorKey const&);
         ColorKey();
+#endif
+        // NOLINTEND
     };
 
 public:
     // member variables
     // NOLINTBEGIN
-    ::ll::UntypedStorage<8, 24> mUnk1be662;
-    ::ll::UntypedStorage<8, 24> mUnk32605d;
-    ::ll::UntypedStorage<4, 4>  mUnk4e6cf1;
-    ::ll::UntypedStorage<8, 32> mUnk8e50dc;
-    ::ll::UntypedStorage<4, 4>  mUnk87a5cf;
+    ::ll::UntypedStorage<8, 24>                    mUnke9ae62;
+    ::ll::UntypedStorage<8, 24>                    mUnkc75e98;
+    ::ll::UntypedStorage<4, 4>                     mUnkd27dc4;
+    ::ll::UntypedStorage<8, LL_PLATVAL_CA(32, 24)> mUnkd078ee;
+    ::ll::UntypedStorage<4, 4>                     mUnk3f2c91;
+    // NOLINTEND
+
+public:
+    // special member functions without symbols
+    // NOLINTBEGIN
+    StackedGraphBars(::std::string const&, ::std::vector<::StackedGraphBars::ColorKey> const&, int);
     // NOLINTEND
 
 public:
     // prevent constructor by default
+    // NOLINTBEGIN
     StackedGraphBars& operator=(StackedGraphBars const&);
-    StackedGraphBars(StackedGraphBars const&);
     StackedGraphBars();
+    // NOLINTEND
 };

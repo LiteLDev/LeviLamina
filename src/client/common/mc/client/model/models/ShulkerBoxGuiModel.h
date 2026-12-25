@@ -26,36 +26,76 @@ public:
     public:
         // member variables
         // NOLINTBEGIN
-        ::ll::TypedStorage<4, 12, ::Vec3> mPosition0;
-        ::ll::TypedStorage<4, 12, ::Vec3> mPosition1;
-        ::ll::TypedStorage<4, 12, ::Vec3> mPosition2;
-        ::ll::TypedStorage<4, 12, ::Vec3> mPosition3;
-        ::ll::TypedStorage<4, 12, ::Vec3> mNormal;
-        ::ll::TypedStorage<4, 8, ::Vec2>  mUv0;
-        ::ll::TypedStorage<4, 8, ::Vec2>  mUv1;
-        ::ll::TypedStorage<4, 8, ::Vec2>  mUv2;
-        ::ll::TypedStorage<4, 8, ::Vec2>  mUv3;
+        ::Vec3 mPosition0;
+        ::Vec3 mPosition1;
+        ::Vec3 mPosition2;
+        ::Vec3 mPosition3;
+        ::Vec3 mNormal;
+        ::Vec2 mUv0;
+        ::Vec2 mUv1;
+        ::Vec2 mUv2;
+        ::Vec2 mUv3;
         // NOLINTEND
     };
 
 public:
     // member variables
     // NOLINTBEGIN
-    ::ll::TypedStorage<8, 16, ::mce::MaterialPtr> mDefaultMaterial;
-    ::ll::TypedStorage<8, 576, ::ModelPart>       mTopFace;
-    ::ll::TypedStorage<8, 576, ::ModelPart>       mWestFaces;
-    ::ll::TypedStorage<8, 576, ::ModelPart>       mSouthFaces;
+    ::mce::MaterialPtr mDefaultMaterial;
+    ::ModelPart        mTopFace;
+    ::ModelPart        mWestFaces;
+    ::ModelPart        mSouthFaces;
     // NOLINTEND
 
 public:
     // virtual functions
     // NOLINTBEGIN
     virtual void render(::ScreenContext& screenContext) /*override*/;
+
+    virtual ~ShulkerBoxGuiModel() /*override*/ = default;
+    // NOLINTEND
+
+public:
+    // member functions
+    // NOLINTBEGIN
+#if defined(LL_PLAT_A)
+    MCNAPI ShulkerBoxGuiModel();
+#endif
+    // NOLINTEND
+
+public:
+    // special member functions without symbols
+    // NOLINTBEGIN
+#if defined(LL_PLAT_C)
+    ShulkerBoxGuiModel() = default;
+#endif
+    // NOLINTEND
+
+public:
+    // constructor thunks
+    // NOLINTBEGIN
+#if defined(LL_PLAT_A)
+    MCNAPI void* $constructor();
+#endif
+    // NOLINTEND
+
+public:
+    // destructor thunk
+    // NOLINTBEGIN
+    MCNAPI void $destructor();
     // NOLINTEND
 
 public:
     // virtual function thunks
     // NOLINTBEGIN
     MCNAPI void $render(::ScreenContext& screenContext);
+    // NOLINTEND
+
+public:
+    // vftables
+    // NOLINTBEGIN
+#if defined(LL_PLAT_A)
+    MCNAPI static void** $vftable();
+#endif
     // NOLINTEND
 };

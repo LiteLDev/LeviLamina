@@ -5,9 +5,9 @@
 namespace webrtc {
 
 enum class NominationMode : int {
-    Regular        = 0,
-    Aggressive     = 1,
-    SemiAggressive = 2,
+    REGULAR         = 0,
+    AGGRESSIVE      = 1,
+    SEMI_AGGRESSIVE = 2,
 };
 
 }

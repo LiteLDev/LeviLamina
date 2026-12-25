@@ -9,6 +9,12 @@ struct LlamaVariableIndexComponent {
 public:
     // member variables
     // NOLINTBEGIN
-    ::ll::TypedStorage<2, 2, ::MolangVariableIndex> mDecorTextureIndex;
+    ::MolangVariableIndex mDecorTextureIndex;
+    // NOLINTEND
+
+public:
+    // special member functions without symbols
+    // NOLINTBEGIN
+    LlamaVariableIndexComponent() = default;
     // NOLINTEND
 };

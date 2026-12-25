@@ -4,8 +4,13 @@
 
 // auto generated inclusion list
 #include "mc/deps/core/math/Vec3.h"
-#include "mc/deps/ecs/EntityId.h"
+#include "mc/deps/ecs/gamerefs_entity/GameRefsEntity.h"
 #include "mc/deps/game_refs/WeakRef.h"
+
+// auto generated forward declare list
+// clang-format off
+class EntityId;
+// clang-format on
 
 namespace MinecraftCamera {
 
@@ -22,10 +27,10 @@ public:
     public:
         // member variables
         // NOLINTBEGIN
-        ::ll::TypedStorage<4, 4, float>        mAmount;
-        ::ll::TypedStorage<4, 4, float>        mFieldOfView;
-        ::ll::TypedStorage<4, 12, ::Vec3>      mEulerAngles;
-        ::ll::TypedStorage<4, 12, ::glm::vec3> mPosition;
+        float       mAmount;
+        float       mFieldOfView;
+        ::Vec3      mEulerAngles;
+        ::glm::vec3 mPosition;
         // NOLINTEND
     };
 
@@ -33,22 +38,22 @@ public:
     public:
         // member variables
         // NOLINTBEGIN
-        ::ll::TypedStorage<4, 12, ::glm::vec3> mTargetPos;
+        ::glm::vec3 mTargetPos;
         // NOLINTEND
     };
 
 public:
     // member variables
     // NOLINTBEGIN
-    ::ll::TypedStorage<4, 36, ::std::optional<::MinecraftCamera::CameraBlendStateComponent::EaseState>> mLastEaseState;
-    ::ll::TypedStorage<8, 24, ::WeakRef<::EntityId>>                                                    mActiveCamera;
-    ::ll::TypedStorage<4, 4, float>                                                                     mPercentage;
-    ::ll::TypedStorage<8, 8, float (*)(float, float, float)>                                            mEaseFunction;
-    ::ll::TypedStorage<4, 4, float>                                                                     mBlendTime;
-    ::ll::TypedStorage<4, 4, float>                                                             mBlendStartFieldOfView;
-    ::ll::TypedStorage<4, 12, ::Vec3>                                                           mBlendStartPosition;
-    ::ll::TypedStorage<4, 12, ::Vec3>                                                           mBlendStartEulerAngles;
-    ::ll::TypedStorage<4, 12, ::MinecraftCamera::CameraBlendStateComponent::SnapShotEaseValues> mSnapShotEaseValues;
+    ::std::optional<::MinecraftCamera::CameraBlendStateComponent::EaseState> mLastEaseState;
+    ::WeakRef<::EntityId>                                                    mActiveCamera;
+    float                                                                    mPercentage;
+    float (*mEaseFunction)(float, float, float);
+    float                                                            mBlendTime;
+    float                                                            mBlendStartFieldOfView;
+    ::Vec3                                                           mBlendStartPosition;
+    ::Vec3                                                           mBlendStartEulerAngles;
+    ::MinecraftCamera::CameraBlendStateComponent::SnapShotEaseValues mSnapShotEaseValues;
     // NOLINTEND
 };
 

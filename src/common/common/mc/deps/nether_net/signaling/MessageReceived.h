@@ -11,34 +11,41 @@ struct MessageReceived {
 public:
     // member variables
     // NOLINTBEGIN
-    ::ll::TypedStorage<8, 24, ::NetherNet::NetworkID> mFrom;
-    ::ll::TypedStorage<8, 32, ::std::string>          mMessage;
-    ::ll::TypedStorage<8, 32, ::std::string>          mMessageId;
+    ::NetherNet::NetworkID mFrom;
+    ::std::string          mMessage;
+    ::std::string          mMessageId;
     // NOLINTEND
-
-public:
-    // prevent constructor by default
-    MessageReceived& operator=(MessageReceived const&);
-    MessageReceived();
 
 public:
     // member functions
     // NOLINTBEGIN
+#if !defined(LL_PLAT_A)
     MCAPI MessageReceived(::NetherNet::SignalingEvents::MessageReceived const&);
+#endif
 
-    MCAPI ~MessageReceived();
+    LL_PLATVAL_CA(MCAPI, MCNAPI) ~MessageReceived();
+    // NOLINTEND
+
+public:
+    // prevent constructor by default
+    // NOLINTBEGIN
+#if !defined(LL_PLAT_A)
+    MessageReceived& operator=(MessageReceived const&);
+#endif
     // NOLINTEND
 
 public:
     // constructor thunks
     // NOLINTBEGIN
-    MCAPI void* $ctor(::NetherNet::SignalingEvents::MessageReceived const&);
+#if !defined(LL_PLAT_A)
+    MCAPI void* $constructor(::NetherNet::SignalingEvents::MessageReceived const&);
+#endif
     // NOLINTEND
 
 public:
     // destructor thunk
     // NOLINTBEGIN
-    MCFOLD void $dtor();
+    LL_PLATVAL_CA(MCFOLD, MCNAPI) void $destructor();
     // NOLINTEND
 };
 

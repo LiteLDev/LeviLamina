@@ -9,36 +9,29 @@ struct TouchGlyphButtonBinding {
 public:
     // member variables
     // NOLINTBEGIN
-    ::ll::TypedStorage<8, 32, ::std::string>  buttonName;
-    ::ll::TypedStorage<4, 4, uint>            areaBindingName;
-    ::ll::TypedStorage<4, 4, uint>            conditionBindingName;
-    ::ll::TypedStorage<4, 4, uint>            opacityBindingName;
-    ::ll::TypedStorage<4, 32, ::ButtonColors> buttonColors;
-    ::ll::TypedStorage<4, 4, int>             imageU;
-    ::ll::TypedStorage<4, 4, int>             imageV;
-    ::ll::TypedStorage<4, 4, int>             uvWidth;
-    ::ll::TypedStorage<4, 4, int>             uvHeight;
-    ::ll::TypedStorage<4, 4, float>           innerPaddingX;
-    ::ll::TypedStorage<4, 4, float>           innerPaddingY;
-    ::ll::TypedStorage<1, 1, bool>            passThrough;
-    ::ll::TypedStorage<4, 4, int>             touchStateRequirement;
-    ::ll::TypedStorage<4, 4, float>           glyphScale;
-    ::ll::TypedStorage<1, 1, bool>            promiscuous;
-    ::ll::TypedStorage<1, 1, bool>            extendButtonPressOutsideUntilReleased;
-    ::ll::TypedStorage<8, 32, ::std::string>  iconPath;
-    ::ll::TypedStorage<8, 32, ::std::string>  pressedIconPath;
+    ::std::string  buttonName;
+    uint           areaBindingName;
+    uint           conditionBindingName;
+    uint           opacityBindingName;
+    ::ButtonColors buttonColors;
+    int            imageU;
+    int            imageV;
+    int            uvWidth;
+    int            uvHeight;
+    float          innerPaddingX;
+    float          innerPaddingY;
+    bool           passThrough;
+    int            touchStateRequirement;
+    float          glyphScale;
+    bool           promiscuous;
+    bool           extendButtonPressOutsideUntilReleased;
+    ::std::string  iconPath;
+    ::std::string  pressedIconPath;
     // NOLINTEND
-
-public:
-    // prevent constructor by default
-    TouchGlyphButtonBinding& operator=(TouchGlyphButtonBinding const&);
-    TouchGlyphButtonBinding();
 
 public:
     // member functions
     // NOLINTBEGIN
-    MCNAPI TouchGlyphButtonBinding(::TouchGlyphButtonBinding const&);
-
     MCNAPI TouchGlyphButtonBinding(
         ::std::string const&  aButtonName,
         uint                  aAreaBindingName,
@@ -58,15 +51,78 @@ public:
         float                 innerPaddingY
     );
 
+#if defined(LL_PLAT_A)
+    MCNAPI TouchGlyphButtonBinding(
+        ::std::string const&  aButtonName,
+        uint                  aAreaBindingName,
+        uint                  aConditionBindingName,
+        uint                  aOpacityBindingName,
+        ::ButtonColors const& aButtonColors,
+        int                   aImageU,
+        int                   aImageV,
+        int                   aUvWidth,
+        int                   aUvHeight,
+        bool                  aPassThrough,
+        int                   aTouchStateRequirement,
+        float                 glyphScale,
+        bool                  aPromiscuous,
+        bool                  aExtendButtonPressOutsideUntilReleased,
+        float                 innerPaddingX,
+        float                 innerPaddingY
+    );
+#endif
+
+    MCNAPI TouchGlyphButtonBinding(::TouchGlyphButtonBinding const&);
+
+#if defined(LL_PLAT_C)
     MCNAPI ~TouchGlyphButtonBinding();
+
+    MCNAPI ::TouchGlyphButtonBinding& operator=(::TouchGlyphButtonBinding const&);
+#endif
+    // NOLINTEND
+
+public:
+    // special member functions without symbols
+    // NOLINTBEGIN
+#if defined(LL_PLAT_C)
+    TouchGlyphButtonBinding(
+        ::std::string const&  aButtonName,
+        uint                  aAreaBindingName,
+        uint                  aConditionBindingName,
+        uint                  aOpacityBindingName,
+        ::ButtonColors const& aButtonColors,
+        int                   aImageU,
+        int                   aImageV,
+        int                   aUvWidth,
+        int                   aUvHeight,
+        bool                  aPassThrough,
+        int                   aTouchStateRequirement,
+        float                 glyphScale,
+        bool                  aPromiscuous,
+        bool                  aExtendButtonPressOutsideUntilReleased,
+        float                 innerPaddingX,
+        float                 innerPaddingY
+    );
+#endif
+    // NOLINTEND
+
+public:
+    // prevent constructor by default
+    // NOLINTBEGIN
+#if defined(LL_PLAT_C)
+    TouchGlyphButtonBinding();
+#endif
+
+#if defined(LL_PLAT_A)
+    TouchGlyphButtonBinding& operator=(TouchGlyphButtonBinding const&);
+    TouchGlyphButtonBinding();
+#endif
     // NOLINTEND
 
 public:
     // constructor thunks
     // NOLINTBEGIN
-    MCNAPI void* $ctor(::TouchGlyphButtonBinding const&);
-
-    MCNAPI void* $ctor(
+    MCNAPI void* $constructor(
         ::std::string const&  aButtonName,
         uint                  aAreaBindingName,
         uint                  aConditionBindingName,
@@ -84,11 +140,36 @@ public:
         float                 innerPaddingX,
         float                 innerPaddingY
     );
+
+#if defined(LL_PLAT_A)
+    MCNAPI void* $constructor(
+        ::std::string const&  aButtonName,
+        uint                  aAreaBindingName,
+        uint                  aConditionBindingName,
+        uint                  aOpacityBindingName,
+        ::ButtonColors const& aButtonColors,
+        int                   aImageU,
+        int                   aImageV,
+        int                   aUvWidth,
+        int                   aUvHeight,
+        bool                  aPassThrough,
+        int                   aTouchStateRequirement,
+        float                 glyphScale,
+        bool                  aPromiscuous,
+        bool                  aExtendButtonPressOutsideUntilReleased,
+        float                 innerPaddingX,
+        float                 innerPaddingY
+    );
+#endif
+
+    MCNAPI void* $constructor(::TouchGlyphButtonBinding const&);
     // NOLINTEND
 
 public:
     // destructor thunk
     // NOLINTBEGIN
-    MCNAPI void $dtor();
+#if defined(LL_PLAT_C)
+    MCNAPI void $destructor();
+#endif
     // NOLINTEND
 };

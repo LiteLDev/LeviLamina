@@ -3,20 +3,27 @@
 #include "mc/_HeaderOutputPredefine.h"
 
 // auto generated inclusion list
+#include "mc/deps/core/string/HashedString.h"
+#include "mc/util/Rotation.h"
+#include "mc/world/actor/ActorDefinitionIdentifier.h"
+#include "mc/world/level/BlockPos.h"
+#include "mc/world/level/levelgen/structure/BoundingBox.h"
+#include "mc/world/level/levelgen/structure/JigsawJunction.h"
 #include "mc/world/level/levelgen/structure/PoolElementStructurePiece.h"
+#include "mc/world/level/levelgen/structure/Projection.h"
+#include "mc/world/level/levelgen/structure/StructurePiece.h"
 #include "mc/world/level/levelgen/v1/AdjustmentEffect.h"
 
 // auto generated forward declare list
 // clang-format off
 class Block;
-class BlockPos;
 class BlockSource;
 class BlockVolume;
 class ChunkPos;
 class Dimension;
 class JigsawStructureRegistry;
 class Random;
-class StructurePiece;
+class StructurePoolElement;
 // clang-format on
 
 class BastionPiece : public ::PoolElementStructurePiece {
@@ -36,6 +43,28 @@ public:
     virtual ::Block const& getBeardStabilizeBlock(::Block const& foundationBlock) const /*override*/;
 
     virtual ::AdjustmentEffect getTerrainAdjustmentEffect() const /*override*/;
+
+    virtual ~BastionPiece() /*override*/ = default;
+    // NOLINTEND
+
+public:
+    // special member functions without symbols
+    // NOLINTBEGIN
+    BastionPiece(
+        ::StructurePoolElement const&,
+        ::BlockPos,
+        ::Rotation,
+        int,
+        ::JigsawJunction&,
+        ::BoundingBox,
+        ::BlockPos
+    );
+    // NOLINTEND
+
+public:
+    // prevent constructor by default
+    // NOLINTBEGIN
+    BastionPiece();
     // NOLINTEND
 
 public:
@@ -66,7 +95,13 @@ public:
     MCNAPI ::Block const& $getBeardStabilizeBlock(::Block const& foundationBlock) const;
 
     MCNAPI ::AdjustmentEffect $getTerrainAdjustmentEffect() const;
+    // NOLINTEND
 
-
+public:
+    // vftables
+    // NOLINTBEGIN
+#if defined(LL_PLAT_A)
+    MCNAPI static void** $vftable();
+#endif
     // NOLINTEND
 };

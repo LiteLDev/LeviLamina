@@ -2,8 +2,10 @@
 
 #include "mc/_HeaderOutputPredefine.h"
 
-// auto generated inclusion list
-#include "mc/external/webrtc/ArrayView.h"
+// auto generated forward declare list
+// clang-format off
+namespace webrtc { template <typename T0, ::std::ptrdiff_t T1> class ArrayView; }
+// clang-format on
 
 namespace webrtc {
 
@@ -11,17 +13,11 @@ class ActiveDecodeTargetsHelper {
 public:
     // member variables
     // NOLINTBEGIN
-    ::ll::UntypedStorage<4, 4> mUnkf8e605;
-    ::ll::UntypedStorage<4, 4> mUnk84079a;
-    ::ll::UntypedStorage<4, 4> mUnk69720c;
-    ::ll::UntypedStorage<8, 8> mUnkd6b234;
+    ::ll::UntypedStorage<LL_PLATVAL_CA(4, 8), LL_PLATVAL_CA(4, 8)> mUnke5d749;
+    ::ll::UntypedStorage<LL_PLATVAL_CA(4, 8), LL_PLATVAL_CA(4, 8)> mUnk7e1328;
+    ::ll::UntypedStorage<LL_PLATVAL_CA(4, 8), LL_PLATVAL_CA(4, 8)> mUnk413ef0;
+    ::ll::UntypedStorage<8, 8>                                     mUnkd6b234;
     // NOLINTEND
-
-public:
-    // prevent constructor by default
-    ActiveDecodeTargetsHelper& operator=(ActiveDecodeTargetsHelper const&);
-    ActiveDecodeTargetsHelper(ActiveDecodeTargetsHelper const&);
-    ActiveDecodeTargetsHelper();
 
 public:
     // member functions
@@ -33,6 +29,20 @@ public:
         int64                          frame_id,
         ::webrtc::ArrayView<int const> chain_diffs
     );
+    // NOLINTEND
+
+public:
+    // special member functions without symbols
+    // NOLINTBEGIN
+    ActiveDecodeTargetsHelper() = default;
+
+    ActiveDecodeTargetsHelper(::webrtc::ActiveDecodeTargetsHelper const&) = default;
+
+    ::webrtc::ActiveDecodeTargetsHelper& operator=(::webrtc::ActiveDecodeTargetsHelper const&) = default;
+
+#if defined(LL_PLAT_A)
+    ~ActiveDecodeTargetsHelper() = default;
+#endif
     // NOLINTEND
 };
 

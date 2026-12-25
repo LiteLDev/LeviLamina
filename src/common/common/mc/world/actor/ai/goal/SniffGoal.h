@@ -13,27 +13,22 @@
 // clang-format off
 class Mob;
 struct DistanceSortedActor;
+struct GoalId;
 // clang-format on
 
 class SniffGoal : public ::BaseGoal {
 public:
     // member variables
     // NOLINTBEGIN
-    ::ll::TypedStorage<8, 8, ::Mob&>                    mMob;
-    ::ll::TypedStorage<4, 12, ::Vec3>                   mSniffingRadius;
-    ::ll::TypedStorage<4, 8, ::SharedTypes::FloatRange> mCooldownRangeSeconds;
-    ::ll::TypedStorage<2, 2, ushort>                    mDurationTicks;
-    ::ll::TypedStorage<8, 8, ::Tick>                    mEndTick;
-    ::ll::TypedStorage<8, 8, ::Tick>                    mCooldownExpiryTick;
-    ::ll::TypedStorage<4, 4, float>                     mSuspicionRadiusHorizontal;
-    ::ll::TypedStorage<4, 4, float>                     mSuspicionRadiusVertical;
+    ::Mob&                    mMob;
+    ::Vec3                    mSniffingRadius;
+    ::SharedTypes::FloatRange mCooldownRangeSeconds;
+    ushort                    mDurationTicks;
+    ::Tick                    mEndTick;
+    ::Tick                    mCooldownExpiryTick;
+    float                     mSuspicionRadiusHorizontal;
+    float                     mSuspicionRadiusVertical;
     // NOLINTEND
-
-public:
-    // prevent constructor by default
-    SniffGoal& operator=(SniffGoal const&);
-    SniffGoal(SniffGoal const&);
-    SniffGoal();
 
 public:
     // virtual functions
@@ -49,14 +44,46 @@ public:
     virtual void tick() /*override*/;
 
     virtual void appendDebugInfo(::std::string& str) const /*override*/;
+
+    virtual ~SniffGoal() /*override*/ = default;
     // NOLINTEND
 
 public:
     // member functions
     // NOLINTBEGIN
+#if defined(LL_PLAT_A)
+    MCNAPI SniffGoal(::Mob& mob, ::std::string name, ::GoalId const& goalId);
+#endif
+
     MCNAPI ::std::vector<::DistanceSortedActor> _fetchNearbySniffableActors(::ActorType actorType) const;
 
     MCNAPI ::std::optional<::DistanceSortedActor> _fetchNearestSniffableActor() const;
+    // NOLINTEND
+
+public:
+    // special member functions without symbols
+    // NOLINTBEGIN
+    explicit SniffGoal(::Mob&);
+
+#if !defined(LL_PLAT_A)
+    SniffGoal(::Mob& mob, ::std::string name, ::GoalId const& goalId);
+#endif
+    // NOLINTEND
+
+public:
+    // prevent constructor by default
+    // NOLINTBEGIN
+    SniffGoal& operator=(SniffGoal const&);
+    SniffGoal();
+    SniffGoal(SniffGoal const&);
+    // NOLINTEND
+
+public:
+    // constructor thunks
+    // NOLINTBEGIN
+#if defined(LL_PLAT_A)
+    MCNAPI void* $constructor(::Mob& mob, ::std::string name, ::GoalId const& goalId);
+#endif
     // NOLINTEND
 
 public:
@@ -73,8 +100,6 @@ public:
     MCNAPI void $tick();
 
     MCNAPI void $appendDebugInfo(::std::string& str) const;
-
-
     // NOLINTEND
 
 public:

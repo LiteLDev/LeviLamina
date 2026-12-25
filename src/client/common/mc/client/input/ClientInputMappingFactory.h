@@ -4,6 +4,7 @@
 
 // auto generated inclusion list
 #include "mc/client/input/GamePadRemappingLayout.h"
+#include "mc/deps/input/InputMapping.h"
 #include "mc/deps/input/InputMappingFactory.h"
 
 // auto generated forward declare list
@@ -11,7 +12,9 @@
 class IOptionRegistry;
 class KeyboardRemappingLayout;
 struct DeviceButtonMapping;
-struct InputMapping;
+#if defined(LL_PLAT_A)
+struct GameControllerInputMapping;
+#endif
 struct TouchInputMapping;
 // clang-format on
 
@@ -23,19 +26,15 @@ public:
 public:
     // member variables
     // NOLINTBEGIN
-    ::ll::TypedStorage<8, 64, ::std::unordered_map<::std::string, ::InputMapping>> mActiveInputMappings;
-    ::ll::TypedStorage<8, 64, ::std::unordered_map<::std::string, ::InputMapping>> mInputMappingTemplates;
-    ::ll::TypedStorage<1, 1, bool>                                                 mInvertYAxis;
-    ::ll::TypedStorage<1, 1, bool>                                                 mSwapGamepadButtonsXY;
-    ::ll::TypedStorage<1, 1, bool>                                                 mSwapGamepadButtonsAB;
-    ::ll::TypedStorage<4, 4, float>                                                mSensitivity;
-    ::ll::TypedStorage<8, 128, ::GamePadRemappingLayout>                           mGameControllerRemappingLayout;
-    ::ll::TypedStorage<8, 16, ::std::weak_ptr<::KeyboardRemappingLayout>>          mKeyboardRemappingLayout;
+    ::std::unordered_map<::std::string, ::InputMapping> mActiveInputMappings;
+    ::std::unordered_map<::std::string, ::InputMapping> mInputMappingTemplates;
+    bool                                                mInvertYAxis;
+    bool                                                mSwapGamepadButtonsXY;
+    bool                                                mSwapGamepadButtonsAB;
+    float                                               mSensitivity;
+    ::GamePadRemappingLayout                            mGameControllerRemappingLayout;
+    ::std::weak_ptr<::KeyboardRemappingLayout>          mKeyboardRemappingLayout;
     // NOLINTEND
-
-public:
-    // prevent constructor by default
-    ClientInputMappingFactory();
 
 public:
     // virtual functions
@@ -53,6 +52,8 @@ public:
     virtual void _updateGameControllerControls() = 0;
 
     virtual void _updateTouchMappingControls() = 0;
+
+    virtual ~ClientInputMappingFactory() /*override*/ = default;
     // NOLINTEND
 
 public:
@@ -62,13 +63,31 @@ public:
 
     MCNAPI void _activateMapping(::std::string const& mappingName);
 
+#if defined(LL_PLAT_A)
+    MCNAPI void _configureGameControllerMapping(::GameControllerInputMapping& mapping);
+#endif
+
     MCNAPI ::InputMapping* _getMappingInternal(::std::string const& mappingName);
+    // NOLINTEND
+
+public:
+    // prevent constructor by default
+    // NOLINTBEGIN
+    ClientInputMappingFactory();
     // NOLINTEND
 
 public:
     // constructor thunks
     // NOLINTBEGIN
-    MCNAPI void* $ctor(::std::weak_ptr<::KeyboardRemappingLayout> currentKeyboardLayout);
+    MCNAPI void* $constructor(::std::weak_ptr<::KeyboardRemappingLayout> currentKeyboardLayout);
+    // NOLINTEND
+
+public:
+    // destructor thunk
+    // NOLINTBEGIN
+#if defined(LL_PLAT_A)
+    MCNAPI void $destructor();
+#endif
     // NOLINTEND
 
 public:

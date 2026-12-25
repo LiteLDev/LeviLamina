@@ -19,23 +19,53 @@ class ScriptSystemLevelEventListener : public ::ScriptDeferredEventListener {
 public:
     // member variables
     // NOLINTBEGIN
-    ::ll::TypedStorage<8, 16, ::Scripting::WeakLifetimeScope> mScope;
-    ::ll::TypedStorage<8, 16, ::Scripting::TypedObjectHandle<::ScriptModuleMinecraft::ScriptSystemAfterEvents>>
-        mScriptSystemEventsHandle;
+    ::Scripting::WeakLifetimeScope                                                   mScope;
+    ::Scripting::TypedObjectHandle<::ScriptModuleMinecraft::ScriptSystemAfterEvents> mScriptSystemEventsHandle;
     // NOLINTEND
 
 public:
     // virtual functions
     // NOLINTBEGIN
     virtual void onRunSystemTick(::ScriptDeferredFlushTracker& deferredTracker) /*override*/;
+
+    virtual ~ScriptSystemLevelEventListener() /*override*/ = default;
+    // NOLINTEND
+
+public:
+    // special member functions without symbols
+    // NOLINTBEGIN
+    ScriptSystemLevelEventListener(
+        ::Scripting::WeakLifetimeScope const&,
+        ::Scripting::TypedObjectHandle<::ScriptModuleMinecraft::ScriptSystemAfterEvents>
+    );
+    // NOLINTEND
+
+public:
+    // prevent constructor by default
+    // NOLINTBEGIN
+    ScriptSystemLevelEventListener();
+    // NOLINTEND
+
+public:
+    // destructor thunk
+    // NOLINTBEGIN
+#if defined(LL_PLAT_A)
+    MCNAPI void $destructor();
+#endif
     // NOLINTEND
 
 public:
     // virtual function thunks
     // NOLINTBEGIN
     MCNAPI void $onRunSystemTick(::ScriptDeferredFlushTracker& deferredTracker);
+    // NOLINTEND
 
-
+public:
+    // vftables
+    // NOLINTBEGIN
+#if defined(LL_PLAT_A)
+    MCNAPI static void** $vftable();
+#endif
     // NOLINTEND
 };
 

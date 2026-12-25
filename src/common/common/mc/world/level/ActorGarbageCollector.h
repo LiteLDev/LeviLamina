@@ -14,20 +14,36 @@ class ActorGarbageCollector {
 public:
     // member variables
     // NOLINTBEGIN
-    ::ll::TypedStorage<8, 24, ::std::vector<::OwnerPtr<::EntityContext>>> mPendingEntitiesToRemove;
-    ::ll::TypedStorage<8, 24, ::std::vector<::OwnerPtr<::EntityContext>>> mDiscardedSerializingEntities;
-    ::ll::TypedStorage<1, 1, bool>                                        mIsTearingDown;
+    ::std::vector<::OwnerPtr<::EntityContext>> mPendingEntitiesToRemove;
+    ::std::vector<::OwnerPtr<::EntityContext>> mDiscardedSerializingEntities;
+    bool                                       mIsTearingDown;
     // NOLINTEND
 
 public:
     // member functions
     // NOLINTBEGIN
-#ifdef LL_PLAT_C
-    MCAPI void garbageCollectEntity(::OwnerPtr<::EntityContext> entity);
+#if !defined(LL_PLAT_A)
+    MCNAPI ~ActorGarbageCollector();
+#endif
+
+#if defined(LL_PLAT_A)
+    MCNAPI void clearPendingEntities();
+#endif
+
+#if !defined(LL_PLAT_S)
+    LL_PLATVAL_CA(MCAPI, MCNAPI) void garbageCollectEntity(::OwnerPtr<::EntityContext> entity);
 #endif
 
     MCNAPI void teardown();
 
     MCNAPI void update();
+    // NOLINTEND
+
+public:
+    // destructor thunk
+    // NOLINTBEGIN
+#if !defined(LL_PLAT_A)
+    MCNAPI void $destructor();
+#endif
     // NOLINTEND
 };

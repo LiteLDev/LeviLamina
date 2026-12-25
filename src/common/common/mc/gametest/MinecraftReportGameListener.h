@@ -9,7 +9,9 @@
 // clang-format off
 class Block;
 class BlockSource;
+class MinecraftGameTestInstance;
 namespace gametest { class BaseGameTestInstance; }
+namespace gametest { class GameTestTicker; }
 namespace gametest { struct GameTestError; }
 // clang-format on
 
@@ -18,20 +20,14 @@ class MinecraftReportGameListener : public ::gametest::IGameTestListener,
 public:
     // member variables
     // NOLINTBEGIN
-    ::ll::UntypedStorage<8, 8> mUnk80c891;
-    ::ll::UntypedStorage<8, 8> mUnk479f87;
+    ::ll::UntypedStorage<8, 8> mUnk8b7c71;
+    ::ll::UntypedStorage<8, 8> mUnk5ddb2b;
     // NOLINTEND
-
-public:
-    // prevent constructor by default
-    MinecraftReportGameListener& operator=(MinecraftReportGameListener const&);
-    MinecraftReportGameListener(MinecraftReportGameListener const&);
-    MinecraftReportGameListener();
 
 public:
     // virtual functions
     // NOLINTBEGIN
-    virtual ~MinecraftReportGameListener() /*override*/ = default;
+    virtual ~MinecraftReportGameListener() /*override*/;
 
     virtual void onTestStructureLoaded(::gametest::BaseGameTestInstance& testInstance) /*override*/;
 
@@ -51,6 +47,28 @@ public:
     // NOLINTEND
 
 public:
+    // special member functions without symbols
+    // NOLINTBEGIN
+    MinecraftReportGameListener(::MinecraftGameTestInstance&, ::gametest::GameTestTicker&);
+    // NOLINTEND
+
+public:
+    // prevent constructor by default
+    // NOLINTBEGIN
+    MinecraftReportGameListener& operator=(MinecraftReportGameListener const&);
+    MinecraftReportGameListener();
+    MinecraftReportGameListener(MinecraftReportGameListener const&);
+    // NOLINTEND
+
+public:
+    // destructor thunk
+    // NOLINTBEGIN
+#if defined(LL_PLAT_A)
+    MCNAPI void $destructor();
+#endif
+    // NOLINTEND
+
+public:
     // virtual function thunks
     // NOLINTBEGIN
     MCNAPI void $onTestStructureLoaded(::gametest::BaseGameTestInstance& testInstance);
@@ -58,7 +76,13 @@ public:
     MCNAPI void $onTestPassed(::gametest::BaseGameTestInstance& testInstance);
 
     MCNAPI void $onTestFailed(::gametest::BaseGameTestInstance& testInstance);
+    // NOLINTEND
 
-
+public:
+    // vftables
+    // NOLINTBEGIN
+#if defined(LL_PLAT_A)
+    MCNAPI static void** $vftable();
+#endif
     // NOLINTEND
 };

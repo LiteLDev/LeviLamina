@@ -13,6 +13,7 @@ class Actor;
 class BlockPos;
 class Dimension;
 class Level;
+class ServerLevel;
 class Vec2;
 class Vec3;
 // clang-format on
@@ -21,22 +22,16 @@ class ScriptCommandOrigin : public ::CommandOrigin {
 public:
     // member variables
     // NOLINTBEGIN
-    ::ll::UntypedStorage<8, 64> mUnk1d1783;
-    ::ll::UntypedStorage<1, 1>  mUnk2fa62e;
-    ::ll::UntypedStorage<8, 8>  mUnk22118d;
-    ::ll::UntypedStorage<8, 8>  mUnkff69b3;
+    ::ll::UntypedStorage<LL_PLATVAL_CA(8, 16), LL_PLATVAL_CA(64, 48)> mUnk769915;
+    ::ll::UntypedStorage<1, 1>                                        mUnk951507;
+    ::ll::UntypedStorage<8, 8>                                        mUnkcaea1c;
+    ::ll::UntypedStorage<8, 8>                                        mUnkac7223;
     // NOLINTEND
-
-public:
-    // prevent constructor by default
-    ScriptCommandOrigin& operator=(ScriptCommandOrigin const&);
-    ScriptCommandOrigin(ScriptCommandOrigin const&);
-    ScriptCommandOrigin();
 
 public:
     // virtual functions
     // NOLINTBEGIN
-    virtual ~ScriptCommandOrigin() /*override*/ = default;
+    virtual ~ScriptCommandOrigin() /*override*/;
 
     virtual ::std::string const& getRequestId() const /*override*/;
 
@@ -67,6 +62,61 @@ public:
     virtual void handleCommandOutputCallback(int successCount, ::std::string&& messages) const /*override*/;
 
     virtual bool isValid() const /*override*/;
+    // NOLINTEND
+
+public:
+    // member functions
+    // NOLINTBEGIN
+#if defined(LL_PLAT_A)
+    MCNAPI ScriptCommandOrigin(
+        ::ServerLevel&                              origin,
+        ::Dimension*                                dimension,
+        ::std::function<void(int, ::std::string&&)> outputCallback,
+        ::std::optional<::CommandPermissionLevel>   permissionLevel
+    );
+#endif
+    // NOLINTEND
+
+public:
+    // special member functions without symbols
+    // NOLINTBEGIN
+#if !defined(LL_PLAT_A)
+    ScriptCommandOrigin(
+        ::ServerLevel&                              origin,
+        ::Dimension*                                dimension,
+        ::std::function<void(int, ::std::string&&)> outputCallback,
+        ::std::optional<::CommandPermissionLevel>   permissionLevel
+    );
+#endif
+    // NOLINTEND
+
+public:
+    // prevent constructor by default
+    // NOLINTBEGIN
+    ScriptCommandOrigin& operator=(ScriptCommandOrigin const&);
+    ScriptCommandOrigin();
+    ScriptCommandOrigin(ScriptCommandOrigin const&);
+    // NOLINTEND
+
+public:
+    // constructor thunks
+    // NOLINTBEGIN
+#if defined(LL_PLAT_A)
+    MCNAPI void* $constructor(
+        ::ServerLevel&                              origin,
+        ::Dimension*                                dimension,
+        ::std::function<void(int, ::std::string&&)> outputCallback,
+        ::std::optional<::CommandPermissionLevel>   permissionLevel
+    );
+#endif
+    // NOLINTEND
+
+public:
+    // destructor thunk
+    // NOLINTBEGIN
+#if defined(LL_PLAT_A)
+    MCNAPI void $destructor();
+#endif
     // NOLINTEND
 
 public:
@@ -101,8 +151,6 @@ public:
     MCNAPI void $handleCommandOutputCallback(int successCount, ::std::string&& messages) const;
 
     MCNAPI bool $isValid() const;
-
-
     // NOLINTEND
 
 public:

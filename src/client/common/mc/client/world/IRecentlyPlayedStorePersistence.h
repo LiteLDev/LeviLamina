@@ -4,11 +4,11 @@
 
 // auto generated inclusion list
 #include "mc/client/world/RecentlyPlayedLoadError.h"
-#include "mc/deps/core/file/PathBuffer.h"
 
 // auto generated forward declare list
 // clang-format off
 namespace Core { class Path; }
+namespace Core { template <typename T0> class PathBuffer; }
 namespace World { struct RecentlyPlayedEntry; }
 namespace World { struct RecentlyPlayedStoreLoadData; }
 // clang-format on
@@ -34,7 +34,13 @@ public:
 
     virtual void clearLoadedProfile() = 0;
 
+#if defined(LL_PLAT_C)
     virtual void persist(::gsl::span<::World::RecentlyPlayedEntry const> entries) = 0;
+#endif
+
+#if defined(LL_PLAT_A)
+    virtual void persist(::gsl::span<::World::RecentlyPlayedEntry const>) = 0;
+#endif
     // NOLINTEND
 };
 

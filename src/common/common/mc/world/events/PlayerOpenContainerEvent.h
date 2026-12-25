@@ -12,9 +12,9 @@ struct PlayerOpenContainerEvent {
 public:
     // member variables
     // NOLINTBEGIN
-    ::ll::TypedStorage<8, 24, ::WeakEntityRef>                     mPlayer;
-    ::ll::TypedStorage<1, 1, ::SharedTypes::Legacy::ContainerType> mContainerType;
-    ::ll::TypedStorage<4, 12, ::BlockPos const>                    mBlockPos;
-    ::ll::TypedStorage<8, 8, ::ActorUniqueID>                      mEntityUniqueId;
+    ::WeakEntityRef                      mPlayer;
+    ::SharedTypes::Legacy::ContainerType mContainerType;
+    ::BlockPos const                     mBlockPos;
+    ::ActorUniqueID                      mEntityUniqueId;
     // NOLINTEND
 };

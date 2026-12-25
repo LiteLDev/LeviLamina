@@ -11,7 +11,23 @@ struct FarmArchetype {
 public:
     // member variables
     // NOLINTBEGIN
-    ::ll::TypedStorage<8, 80, ::SharedTypes::Legacy::BlockDescriptor> mBaseBlock;
+    ::SharedTypes::Legacy::BlockDescriptor mBaseBlock;
+    // NOLINTEND
+
+public:
+    // member functions
+    // NOLINTBEGIN
+#if defined(LL_PLAT_A)
+    MCNAPI ~FarmArchetype();
+#endif
+    // NOLINTEND
+
+public:
+    // destructor thunk
+    // NOLINTBEGIN
+#if defined(LL_PLAT_A)
+    MCNAPI void $destructor();
+#endif
     // NOLINTEND
 };
 

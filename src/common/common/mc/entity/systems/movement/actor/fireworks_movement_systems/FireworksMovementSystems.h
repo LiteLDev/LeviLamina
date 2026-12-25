@@ -3,9 +3,6 @@
 #include "mc/_HeaderOutputPredefine.h"
 
 // auto generated inclusion list
-#include "mc/deps/ecs/ViewT.h"
-#include "mc/deps/ecs/strict/EntityModifier.h"
-#include "mc/deps/ecs/strict/Include.h"
 #include "mc/entity/systems/movement/actor/fireworks_movement_systems/RocketAttached.h"
 
 // auto generated forward declare list
@@ -18,9 +15,13 @@ struct ActorSetPositionRequestComponent;
 struct MobFlagComponent;
 struct StateVectorComponent;
 struct SynchedActorDataComponent;
+template <typename T0, typename... T1> class ViewT;
+template <typename... T0> class EntityModifier;
+template <typename... T0> struct Include;
 // clang-format on
 
 namespace FireworksMovementSystems {
+
 // functions
 // NOLINTBEGIN
 MCNAPI ::FireworksMovementSystems::RocketAttached fireworksRocketMoveClientEntity(

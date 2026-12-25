@@ -20,10 +20,10 @@ class QRCodeRenderer : public ::MinecraftUICustomRenderer {
 public:
     // member variables
     // NOLINTBEGIN
-    ::ll::TypedStorage<8, 32, ::std::string>        mQrCodeContent;
-    ::ll::TypedStorage<4, 16, ::mce::Color>         mForegroundColor;
-    ::ll::TypedStorage<4, 16, ::mce::Color>         mBackgroundColor;
-    ::ll::TypedStorage<8, 16, ::mce::ClientTexture> mTexture;
+    ::std::string        mQrCodeContent;
+    ::mce::Color         mForegroundColor;
+    ::mce::Color         mBackgroundColor;
+    ::mce::ClientTexture mTexture;
     // NOLINTEND
 
 public:
@@ -42,9 +42,25 @@ public:
     // NOLINTEND
 
 public:
+    // member functions
+    // NOLINTBEGIN
+#if defined(LL_PLAT_A)
+    MCNAPI void setBackgroundColor(::mce::Color const& color);
+
+    MCNAPI void setForegroundColor(::mce::Color const& color);
+#endif
+    // NOLINTEND
+
+public:
+    // special member functions without symbols
+    // NOLINTBEGIN
+    QRCodeRenderer() = default;
+    // NOLINTEND
+
+public:
     // destructor thunk
     // NOLINTBEGIN
-    MCNAPI void $dtor();
+    MCNAPI void $destructor();
     // NOLINTEND
 
 public:

@@ -15,10 +15,10 @@ class MoveNode : public ::BehaviorNode {
 public:
     // member variables
     // NOLINTBEGIN
-    ::ll::TypedStorage<1, 1, uchar> mDirectionToMove;
-    ::ll::TypedStorage<1, 1, uchar> mSecondDirectionToMove;
-    ::ll::TypedStorage<4, 4, int>   mNumTicksToMove;
-    ::ll::TypedStorage<4, 4, int>   mNumTicksMoved;
+    uchar mDirectionToMove;
+    uchar mSecondDirectionToMove;
+    int   mNumTicksToMove;
+    int   mNumTicksMoved;
     // NOLINTEND
 
 public:
@@ -27,12 +27,38 @@ public:
     virtual ::BehaviorStatus tick(::Actor& owner) /*override*/;
 
     virtual void initializeFromDefinition(::Actor& owner) /*override*/;
+
+    virtual ~MoveNode() /*override*/ = default;
     // NOLINTEND
 
 public:
     // member functions
     // NOLINTBEGIN
-    MCNAPI uchar convertDirectionStringToKeyPress(::std::string directionString);
+#if defined(LL_PLAT_A)
+    MCNAPI MoveNode();
+#endif
+    // NOLINTEND
+
+public:
+    // special member functions without symbols
+    // NOLINTBEGIN
+#if !defined(LL_PLAT_A)
+    MoveNode() = default;
+#endif
+    // NOLINTEND
+
+public:
+    // static functions
+    // NOLINTBEGIN
+    MCNAPI static uchar convertDirectionStringToKeyPress(::std::string directionString);
+    // NOLINTEND
+
+public:
+    // constructor thunks
+    // NOLINTBEGIN
+#if defined(LL_PLAT_A)
+    MCNAPI void* $constructor();
+#endif
     // NOLINTEND
 
 public:
@@ -41,8 +67,6 @@ public:
     MCNAPI ::BehaviorStatus $tick(::Actor& owner);
 
     MCNAPI void $initializeFromDefinition(::Actor& owner);
-
-
     // NOLINTEND
 
 public:

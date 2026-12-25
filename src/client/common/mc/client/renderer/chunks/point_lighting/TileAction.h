@@ -21,12 +21,12 @@ public:
 public:
     // member variables
     // NOLINTBEGIN
-    ::ll::TypedStorage<4, 4, ::PointLighting::TileAction::Type>    mType;
-    ::ll::TypedStorage<4, 12, ::BlockPos>                          mProbePos;
-    ::ll::TypedStorage<1, 1, ::dragon::rendering::TextureCubeFace> mFace;
-    ::ll::TypedStorage<2, 2, ushort>                               mTargetDimension;
-    ::ll::TypedStorage<4, 4, float>                                mScore;
-    ::ll::TypedStorage<1, 1, bool>                                 mBudgetRejected;
+    ::PointLighting::TileAction::Type    mType;
+    ::BlockPos                           mProbePos;
+    ::dragon::rendering::TextureCubeFace mFace;
+    ushort                               mTargetDimension;
+    float                                mScore;
+    bool                                 mBudgetRejected;
     // NOLINTEND
 };
 

@@ -17,7 +17,6 @@
 class IClientInstance;
 class IGamefaceTextInputProxy;
 class ScreenContext;
-struct TextBoxStateChange;
 namespace Input::Debug { class ISplitscreenRedirect; }
 namespace OreUI { class IFacetRegistry; }
 namespace OreUI { class IView; }
@@ -27,6 +26,7 @@ namespace OreUI::Detail { class BindingRegistryFactory; }
 namespace cohtml { class ITimeZoneProvider; }
 namespace cohtml { class System; }
 namespace cohtml { class SystemRenderer; }
+struct TextBoxStateChange;
 // clang-format on
 
 namespace OreUI {
@@ -43,32 +43,47 @@ public:
     public:
         // member variables
         // NOLINTBEGIN
-        ::ll::TypedStorage<4, 4, ::OreUI::ViewId>                   viewId;
-        ::ll::TypedStorage<8, 8, ::std::unique_ptr<::OreUI::IView>> view;
-        ::ll::TypedStorage<1, 1, ::SubClientId>                     subClientId;
+        ::OreUI::ViewId                   viewId;
+        ::std::unique_ptr<::OreUI::IView> view;
+        ::SubClientId                     subClientId;
+        // NOLINTEND
+
+    public:
+        // special member functions without symbols
+        // NOLINTBEGIN
+        ViewEntry(::OreUI::ViewId, ::std::unique_ptr<::OreUI::IView>, ::SubClientId);
+
+        ViewEntry(::OreUI::ViewsCoordinator::ViewEntry const&) = default;
+
+        ViewEntry(::OreUI::ViewsCoordinator::ViewEntry&&) = default;
+
+        ~ViewEntry() = default;
+
+        ::OreUI::ViewsCoordinator::ViewEntry& operator=(::OreUI::ViewsCoordinator::ViewEntry const&) = default;
+
+        ::OreUI::ViewsCoordinator::ViewEntry& operator=(::OreUI::ViewsCoordinator::ViewEntry&&) = default;
+        // NOLINTEND
+
+    public:
+        // prevent constructor by default
+        // NOLINTBEGIN
+        ViewEntry();
         // NOLINTEND
     };
 
 public:
     // member variables
     // NOLINTBEGIN
-    ::ll::TypedStorage<8, 8, ::cohtml::System*>                                    mSystem;
-    ::ll::TypedStorage<8, 8, ::cohtml::SystemRenderer*>                            mSystemRenderer;
-    ::ll::TypedStorage<8, 8, ::cohtml::ITimeZoneProvider*>                         mTimeZoneProvider;
-    ::ll::TypedStorage<8, 8, ::OreUI::LayoutScheduler&>                            mLayoutScheduler;
-    ::ll::TypedStorage<8, 104, ::OreUI::FramesToPaintQueue>                        mFramesToPaint;
-    ::ll::TypedStorage<8, 24, ::std::vector<::OreUI::ViewsCoordinator::ViewEntry>> mViews;
-    ::ll::TypedStorage<8, 96, ::OreUI::ViewsCacheRegistry>                         mViewsCacheRegistry;
-    ::ll::TypedStorage<8, 64, ::std::function<void(::std::string_view)>>           mShowDebugToast;
-    ::ll::TypedStorage<8, 24, ::Bedrock::NotNullNonOwnerPtr<::Input::Debug::ISplitscreenRedirect>>
-        mDebugSplitscreenInputRedirect;
+    ::cohtml::System*                                                   mSystem;
+    ::cohtml::SystemRenderer*                                           mSystemRenderer;
+    ::cohtml::ITimeZoneProvider*                                        mTimeZoneProvider;
+    ::OreUI::LayoutScheduler&                                           mLayoutScheduler;
+    ::OreUI::FramesToPaintQueue                                         mFramesToPaint;
+    ::std::vector<::OreUI::ViewsCoordinator::ViewEntry>                 mViews;
+    ::OreUI::ViewsCacheRegistry                                         mViewsCacheRegistry;
+    ::std::function<void(::std::string_view)>                           mShowDebugToast;
+    ::Bedrock::NotNullNonOwnerPtr<::Input::Debug::ISplitscreenRedirect> mDebugSplitscreenInputRedirect;
     // NOLINTEND
-
-public:
-    // prevent constructor by default
-    ViewsCoordinator& operator=(ViewsCoordinator const&);
-    ViewsCoordinator(ViewsCoordinator const&);
-    ViewsCoordinator();
 
 public:
     // virtual functions
@@ -98,6 +113,10 @@ public:
 
     MCNAPI ::std::vector<::OreUI::ViewId> _getViewIds();
 
+#if defined(LL_PLAT_A)
+    MCNAPI void clearAllViews();
+#endif
+
     MCNAPI void clearUnusedCachedViews(::SubClientId subClientId);
 
     MCNAPI ::OreUI::ViewId createView(
@@ -113,15 +132,31 @@ public:
 
     MCNAPI void onKeyboardDismissed();
 
+#if defined(LL_PLAT_A)
+    MCNAPI void onResume();
+
+    MCNAPI void onSuspend();
+
+    MCNAPI void reloadAllViews();
+#endif
+
     MCNAPI void setTextBoxState(::TextBoxStateChange const& stateChange);
 
     MCNAPI void update(double time);
     // NOLINTEND
 
 public:
+    // prevent constructor by default
+    // NOLINTBEGIN
+    ViewsCoordinator& operator=(ViewsCoordinator const&);
+    ViewsCoordinator();
+    ViewsCoordinator(ViewsCoordinator const&);
+    // NOLINTEND
+
+public:
     // constructor thunks
     // NOLINTBEGIN
-    MCNAPI void* $ctor(
+    MCNAPI void* $constructor(
         ::cohtml::System*                                                          system,
         ::cohtml::SystemRenderer*                                                  systemRenderer,
         ::cohtml::ITimeZoneProvider*                                               timeZoneProvider,
@@ -134,7 +169,7 @@ public:
 public:
     // destructor thunk
     // NOLINTBEGIN
-    MCNAPI void $dtor();
+    MCNAPI void $destructor();
     // NOLINTEND
 
 public:
@@ -152,7 +187,13 @@ public:
     // NOLINTBEGIN
     MCNAPI static void** $vftableForIOffscreenRenderer();
 
+#if defined(LL_PLAT_C)
     MCNAPI static void** $vftableForIViewProvider();
+#endif
+
+#if defined(LL_PLAT_A)
+    MCNAPI static void** $vftable();
+#endif
     // NOLINTEND
 };
 

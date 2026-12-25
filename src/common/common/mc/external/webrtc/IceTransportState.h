@@ -5,13 +5,13 @@
 namespace webrtc {
 
 enum class IceTransportState : int {
-    KNew          = 0,
-    KChecking     = 1,
-    KConnected    = 2,
-    KCompleted    = 3,
-    KFailed       = 4,
-    KDisconnected = 5,
-    KClosed       = 6,
+    kNew          = 0,
+    kChecking     = 1,
+    kConnected    = 2,
+    kCompleted    = 3,
+    kFailed       = 4,
+    kDisconnected = 5,
+    kClosed       = 6,
 };
 
 }

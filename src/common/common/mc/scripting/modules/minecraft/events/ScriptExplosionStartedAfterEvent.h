@@ -21,35 +21,36 @@ namespace ScriptModuleMinecraft {
 struct ScriptExplosionStartedAfterEvent {
 public:
     // ScriptExplosionStartedAfterEvent inner types define
+#if !defined(LL_PLAT_A)
     using QueueType = ::ScriptModuleMinecraft::ScriptExplosionStartedAfterEventIntermediateData;
+#endif
 
 public:
     // member variables
     // NOLINTBEGIN
-    ::ll::TypedStorage<8, 24, ::std::vector<::BlockPos>> mBlocks;
-    ::ll::TypedStorage<8, 32, ::Scripting::StrongTypedObjectHandle<::ScriptModuleMinecraft::ScriptDimension>>
-        mDimension;
-    ::ll::
-        TypedStorage<8, 40, ::std::optional<::Scripting::StrongTypedObjectHandle<::ScriptModuleMinecraft::ScriptActor>>>
-                                                                    mSource;
-    ::ll::TypedStorage<8, 8, ::BlockSource&>                        mBlockSource;
-    ::ll::TypedStorage<8, 8, ::Scripting::WeakLifetimeScope const&> mScope;
+    ::std::vector<::BlockPos>                                                                   mBlocks;
+    ::Scripting::StrongTypedObjectHandle<::ScriptModuleMinecraft::ScriptDimension>              mDimension;
+    ::std::optional<::Scripting::StrongTypedObjectHandle<::ScriptModuleMinecraft::ScriptActor>> mSource;
+    ::BlockSource&                                                                              mBlockSource;
+    ::Scripting::WeakLifetimeScope const&                                                       mScope;
     // NOLINTEND
-
-public:
-    // prevent constructor by default
-    ScriptExplosionStartedAfterEvent& operator=(ScriptExplosionStartedAfterEvent const&);
-    ScriptExplosionStartedAfterEvent();
 
 public:
     // member functions
     // NOLINTBEGIN
-    MCNAPI ScriptExplosionStartedAfterEvent(::ScriptModuleMinecraft::ScriptExplosionStartedAfterEvent const&);
-
     MCNAPI ScriptExplosionStartedAfterEvent(
         ::std::shared_ptr<::ScriptModuleMinecraft::ScriptExplosionStartedAfterEventIntermediateData> const& eventData,
         ::Scripting::WeakLifetimeScope const&                                                               scope
     );
+
+    MCNAPI ScriptExplosionStartedAfterEvent(::ScriptModuleMinecraft::ScriptExplosionStartedAfterEvent const&);
+    // NOLINTEND
+
+public:
+    // prevent constructor by default
+    // NOLINTBEGIN
+    ScriptExplosionStartedAfterEvent& operator=(ScriptExplosionStartedAfterEvent const&);
+    ScriptExplosionStartedAfterEvent();
     // NOLINTEND
 
 public:
@@ -61,12 +62,12 @@ public:
 public:
     // constructor thunks
     // NOLINTBEGIN
-    MCNAPI void* $ctor(::ScriptModuleMinecraft::ScriptExplosionStartedAfterEvent const&);
-
-    MCNAPI void* $ctor(
+    MCNAPI void* $constructor(
         ::std::shared_ptr<::ScriptModuleMinecraft::ScriptExplosionStartedAfterEventIntermediateData> const& eventData,
         ::Scripting::WeakLifetimeScope const&                                                               scope
     );
+
+    MCNAPI void* $constructor(::ScriptModuleMinecraft::ScriptExplosionStartedAfterEvent const&);
     // NOLINTEND
 };
 

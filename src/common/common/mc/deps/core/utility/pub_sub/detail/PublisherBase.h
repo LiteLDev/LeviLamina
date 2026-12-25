@@ -5,6 +5,7 @@
 // auto generated inclusion list
 #include "mc/deps/core/container/list.h"
 #include "mc/deps/core/container/list_base_hook.h"
+#include "mc/deps/core/container/list_standard_operations.h"
 #include "mc/deps/core/utility/pub_sub/ConnectPosition.h"
 #include "mc/deps/core/utility/pub_sub/detail/PublisherDisconnector.h"
 
@@ -26,15 +27,22 @@ public:
 public:
     // member variables
     // NOLINTBEGIN
-    ::ll::TypedStorage<
-        8,
-        16,
-        ::Bedrock::Intrusive::list<
-            ::Bedrock::PubSub::Detail::SubscriptionBodyBase,
-            ::Bedrock::Intrusive::list_base_hook<::Bedrock::PubSub::Detail::SubscriptionBodyBase>,
-            ::Bedrock::Intrusive::list_base_hook<::Bedrock::PubSub::Detail::SubscriptionBodyBase>>>
-                                   mSubscriptions;
-    ::ll::TypedStorage<4, 4, uint> mSubscriberCount;
+    ::Bedrock::Intrusive::list<
+        ::Bedrock::PubSub::Detail::SubscriptionBodyBase,
+        ::Bedrock::Intrusive::list_base_hook<::Bedrock::PubSub::Detail::SubscriptionBodyBase>,
+        ::Bedrock::Intrusive::list_base_hook<::Bedrock::PubSub::Detail::SubscriptionBodyBase>>
+         mSubscriptions;
+    uint mSubscriberCount;
+#if !defined(LL_PLAT_A)
+    LL_NO_UNIQUE_ADDRESS struct {
+    } $zeroSizedEnd;
+#endif
+    // NOLINTEND
+
+public:
+    // virtual functions
+    // NOLINTBEGIN
+    virtual ~PublisherBase() /*override*/ = default;
     // NOLINTEND
 
 public:
@@ -45,6 +53,40 @@ public:
         ::Bedrock::PubSub::ConnectPosition                                        at,
         ::std::optional<int>                                                      group
     );
+
+#if defined(LL_PLAT_A)
+    MCNAPI bool empty() const;
+
+    MCNAPI uint64 size() const;
+#endif
+    // NOLINTEND
+
+public:
+    // special member functions without symbols
+    // NOLINTBEGIN
+#if !defined(LL_PLAT_A)
+    PublisherBase() = default;
+#endif
+
+#if defined(LL_PLAT_A)
+    PublisherBase();
+#endif
+
+    PublisherBase(::Bedrock::PubSub::Detail::PublisherBase const&) = default;
+
+    PublisherBase(::Bedrock::PubSub::Detail::PublisherBase&&) = default;
+
+    ::Bedrock::PubSub::Detail::PublisherBase& operator=(::Bedrock::PubSub::Detail::PublisherBase const&) = default;
+
+    ::Bedrock::PubSub::Detail::PublisherBase& operator=(::Bedrock::PubSub::Detail::PublisherBase&&) = default;
+    // NOLINTEND
+
+public:
+    // destructor thunk
+    // NOLINTBEGIN
+#if defined(LL_PLAT_A)
+    MCNAPI void $destructor();
+#endif
     // NOLINTEND
 
 public:

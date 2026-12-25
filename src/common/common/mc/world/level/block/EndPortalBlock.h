@@ -3,10 +3,8 @@
 #include "mc/_HeaderOutputPredefine.h"
 
 // auto generated inclusion list
-#include "mc/deps/core/utility/optional_ref.h"
 #include "mc/world/level/block/ActorBlockBase.h"
 #include "mc/world/level/block/BlockRenderLayer.h"
-#include "mc/world/level/block/BlockType.h"
 
 // auto generated forward declare list
 // clang-format off
@@ -16,11 +14,13 @@ class Block;
 class BlockActor;
 class BlockPos;
 class BlockSource;
+class BlockType;
 class GetCollisionShapeInterface;
 class IConstBlockSource;
 class ItemInstance;
-struct BlockAnimateTickData;
 namespace BlockEvents { class BlockEntityFallOnEvent; }
+struct BlockAnimateTickData;
+template <typename T0> class optional_ref;
 // clang-format on
 
 class EndPortalBlock : public ::ActorBlock {
@@ -45,12 +45,40 @@ public:
     virtual bool canRenderSelectionOverlay(::BlockRenderLayer) const /*override*/;
 
     virtual bool isLavaBlocking() const /*override*/;
+
+    virtual ~EndPortalBlock() /*override*/ = default;
     // NOLINTEND
 
 public:
     // member functions
     // NOLINTBEGIN
+#if defined(LL_PLAT_A)
+    MCNAPI EndPortalBlock(::std::string const& nameId, int id);
+#endif
+
     MCNAPI void onFallOn(::BlockEvents::BlockEntityFallOnEvent& eventData) const;
+    // NOLINTEND
+
+public:
+    // special member functions without symbols
+    // NOLINTBEGIN
+#if !defined(LL_PLAT_A)
+    EndPortalBlock(::std::string const& nameId, int id);
+#endif
+    // NOLINTEND
+
+public:
+    // prevent constructor by default
+    // NOLINTBEGIN
+    EndPortalBlock();
+    // NOLINTEND
+
+public:
+    // constructor thunks
+    // NOLINTBEGIN
+#if defined(LL_PLAT_A)
+    MCNAPI void* $constructor(::std::string const& nameId, int id);
+#endif
     // NOLINTEND
 
 public:
@@ -74,8 +102,6 @@ public:
     MCNAPI bool $canRenderSelectionOverlay(::BlockRenderLayer) const;
 
     MCNAPI bool $isLavaBlocking() const;
-
-
     // NOLINTEND
 
 public:

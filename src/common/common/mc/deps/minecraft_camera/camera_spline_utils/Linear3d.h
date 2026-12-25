@@ -12,9 +12,9 @@ struct Linear3d : public ::CameraSplineUtils::Spline3d {
 public:
     // member variables
     // NOLINTBEGIN
-    ::ll::TypedStorage<8, 24, ::std::vector<::glm::vec3>>           mControlPoints;
-    ::ll::TypedStorage<8, 24, ::std::vector<float>>                 mSegStart;
-    ::ll::TypedStorage<1, 1, ::CameraSplineUtils::SplineType const> type;
+    ::std::vector<::glm::vec3>            mControlPoints;
+    ::std::vector<float>                  mSegStart;
+    ::CameraSplineUtils::SplineType const type;
     // NOLINTEND
 
 public:
@@ -23,24 +23,36 @@ public:
     virtual ::glm::vec3 eval(float t) const /*override*/;
 
     virtual ::CameraSplineUtils::SplineType getType() const /*override*/;
+
+#if !defined(LL_PLAT_S)
+    virtual ~Linear3d() /*override*/ = default;
+#endif
+    // NOLINTEND
+
+public:
+    // destructor thunk
+    // NOLINTBEGIN
+#if defined(LL_PLAT_A)
+    MCNAPI void $destructor();
+#endif
     // NOLINTEND
 
 public:
     // virtual function thunks
     // NOLINTBEGIN
-#ifdef LL_PLAT_C
+#if !defined(LL_PLAT_S)
     MCNAPI ::glm::vec3 $eval(float t) const;
 
     MCNAPI ::CameraSplineUtils::SplineType $getType() const;
 #endif
-
-
     // NOLINTEND
 
 public:
     // vftables
     // NOLINTBEGIN
+#if !defined(LL_PLAT_S)
     MCNAPI static void** $vftable();
+#endif
     // NOLINTEND
 };
 

@@ -5,10 +5,7 @@
 // auto generated inclusion list
 #include "mc/client/persona/ISkinRepository.h"
 #include "mc/client/persona/defaults/DefaultSkinType.h"
-#include "mc/client/persona/pack_cache/PackEvictionState.h"
-#include "mc/deps/core/file/PathBuffer.h"
 #include "mc/deps/core/sem_ver/SemVersion.h"
-#include "mc/deps/core/string/BasicStackString.h"
 #include "mc/deps/core/threading/Async.h"
 #include "mc/deps/core/utility/NonOwnerPointer.h"
 #include "mc/deps/shared_types/persona/ArmSizeType.h"
@@ -36,51 +33,98 @@ class SkinPack;
 class SkinPackDiskLRUIndex;
 class SkinPackPin;
 class TaskGroup;
-struct SkinPackMeta;
 namespace Core { class FilePathManager; }
+namespace Core { template <typename T0, uint64 T1> class BasicStackString; }
+namespace Core { template <typename T0> class PathBuffer; }
 namespace mce { class TextureGroup; }
+#if defined(LL_PLAT_C)
 namespace persona { struct PackEvictionDrainSnapshot; }
 namespace persona { struct PackEvictionPass; }
+#endif
 namespace persona { struct PackEvictionTarget; }
+#if defined(LL_PLAT_C)
 namespace persona { struct PackEvictionTelemetrySnapshot; }
+#endif
+struct SkinPackMeta;
 // clang-format on
 
+#if defined(LL_PLAT_C)
 class SkinRepository : public ::ISkinRepository,
                        public ::ImagePickingCallback,
-                       public ::std::enable_shared_from_this<::SkinRepository> {
+                       public ::std::enable_shared_from_this<::SkinRepository>
+#else
+class SkinRepository : public ::ISkinRepository,
+                       public ::std::enable_shared_from_this<::SkinRepository>,
+                       public ::ImagePickingCallback
+#endif
+{
 public:
     // SkinRepository inner types declare
     // clang-format off
-    struct SkinPackEntry;
     struct LoadListener;
+    struct SkinPackEntry;
     // clang-format on
 
     // SkinRepository inner types define
+    enum class EntryDisposition : uchar {
+        Erase           = 0,
+        KeepForReimport = 1,
+    };
+
     enum class SkinPackLoadState : uchar {
         Unloaded = 0,
         Loading  = 1,
         Loaded   = 2,
     };
 
-    enum class EntryDisposition : uchar {
-        Erase           = 0,
-        KeepForReimport = 1,
+#if defined(LL_PLAT_C)
+    using DrainTelemetrySnapshot = ::persona::PackEvictionDrainSnapshot;
+
+    using EvictionPass = ::persona::PackEvictionPass;
+#endif
+
+    using EvictionTarget = ::persona::PackEvictionTarget;
+
+#if defined(LL_PLAT_C)
+    using EvictionTelemetrySnapshot = ::persona::PackEvictionTelemetrySnapshot;
+#endif
+
+    struct LoadListener {
+    public:
+        // member variables
+        // NOLINTBEGIN
+        ::std::weak_ptr<bool>                     mExistenceTracker;
+        ::std::function<void(::mce::UUID const&)> mCallback;
+        // NOLINTEND
+
+    public:
+        // member functions
+        // NOLINTBEGIN
+        MCNAPI ~LoadListener();
+        // NOLINTEND
+
+    public:
+        // destructor thunk
+        // NOLINTBEGIN
+        MCNAPI void $destructor();
+        // NOLINTEND
     };
 
     struct SkinPackEntry {
     public:
         // member variables
         // NOLINTBEGIN
-        ::ll::TypedStorage<8, 24, ::SemVersion>                       mVersion;
-        ::ll::TypedStorage<1, 1, ::SkinRepository::SkinPackLoadState> mState;
-        ::ll::TypedStorage<4, 4, uint>                                mPinCount;
-        ::ll::TypedStorage<8, 8, uint64>                              mPinGeneration;
-        ::ll::TypedStorage<8, 8, ::std::unique_ptr<::SkinPack>>       mSkinPack;
-        ::ll::TypedStorage<
-            8,
-            16,
-            ::std::optional<::std::_List_iterator<::std::_List_val<::std::_List_simple_types<::mce::UUID>>>>>
-            mLruPosition;
+        ::SemVersion                        mVersion;
+        ::SkinRepository::SkinPackLoadState mState;
+        uint                                mPinCount;
+        uint64                              mPinGeneration;
+        ::std::unique_ptr<::SkinPack>       mSkinPack;
+#if defined(LL_PLAT_C)
+        ::std::optional<::std::_List_iterator<::std::_List_val<::std::_List_simple_types<::mce::UUID>>>> mLruPosition;
+#endif
+#if defined(LL_PLAT_A)
+        ::std::optional<::std::__list_iterator<::mce::UUID, void*>> mLruPosition;
+#endif
         // NOLINTEND
 
     public:
@@ -90,63 +134,42 @@ public:
         // NOLINTEND
     };
 
-    struct LoadListener {
-    public:
-        // member variables
-        // NOLINTBEGIN
-        ::ll::TypedStorage<8, 16, ::std::weak_ptr<bool>>                     mExistenceTracker;
-        ::ll::TypedStorage<8, 64, ::std::function<void(::mce::UUID const&)>> mCallback;
-        // NOLINTEND
-    };
-
-    using EvictionTelemetrySnapshot = ::persona::PackEvictionTelemetrySnapshot;
-
-    using DrainTelemetrySnapshot = ::persona::PackEvictionDrainSnapshot;
-
-    using EvictionTarget = ::persona::PackEvictionTarget;
-
-    using EvictionPass = ::persona::PackEvictionPass;
-
 public:
     // member variables
     // NOLINTBEGIN
-    ::ll::TypedStorage<8, 16, ::std::weak_ptr<::mce::TextureGroup>>                               mTextureGroup;
-    ::ll::TypedStorage<8, 24, ::Bedrock::NotNullNonOwnerPtr<::IResourcePackRepository>>           mPackRepository;
-    ::ll::TypedStorage<8, 24, ::Bedrock::NotNullNonOwnerPtr<::IPackManifestFactory>>              mManifestFactory;
-    ::ll::TypedStorage<8, 24, ::Bedrock::NotNullNonOwnerPtr<::IPackSourceFactory>>                mPackSourceFactory;
-    ::ll::TypedStorage<8, 24, ::Bedrock::NotNullNonOwnerPtr<::IEntitlementManager>>               mEntitlementManager;
-    ::ll::TypedStorage<8, 24, ::Bedrock::NotNullNonOwnerPtr<::IContentKeyProvider const>>         mKeyProvider;
-    ::ll::TypedStorage<8, 24, ::Bedrock::NotNullNonOwnerPtr<::Core::FilePathManager>>             mFilePathManager;
-    ::ll::TypedStorage<8, 64, ::std::unordered_map<::mce::UUID, ::SkinRepository::SkinPackEntry>> mPackEntryMap;
-    ::ll::TypedStorage<8, 16, ::std::list<::mce::UUID>>                                           mLoadedPackLru;
-    ::ll::TypedStorage<1, 1, bool>                                                                mLoadedPackLruDirty;
-    ::ll::TypedStorage<8, 8, uint64>                                                              mMaxLoadedSkinPacks;
-    ::ll::TypedStorage<8, 8, uint64>                                                              mNextPinGeneration;
-    ::ll::TypedStorage<8, 8, ::std::unique_ptr<::PackSource>>                                     mAllSkinPacksSource;
-    ::ll::TypedStorage<8, 8, ::DirectoryPackSource*>                                     mPremiumSkinPackSource;
-    ::ll::TypedStorage<8, 8, ::std::unique_ptr<::SkinPackDiskLRUIndex>>                  mSkinPackDiskLRUIndex;
-    ::ll::TypedStorage<1, 1, bool>                                                       mAutoEvictionEnabled;
-    ::ll::TypedStorage<8, 192, ::persona::PackEvictionState>                             mEvictionState;
-    ::ll::TypedStorage<8, 16, ::std::shared_ptr<::Pack>>                                 mLoadingPack;
-    ::ll::TypedStorage<8, 24, ::std::vector<::gsl::not_null<::std::shared_ptr<::Pack>>>> mPendingLoads;
-    ::ll::TypedStorage<8, 64, ::std::function<void(bool, ::std::string)>>                mOnPickSkin;
-    ::ll::TypedStorage<1, 1, bool>                                                       mIsPickingSkin;
-    ::ll::TypedStorage<8, 16, ::std::weak_ptr<::IToastManager>>                          mToastManager;
-    ::ll::TypedStorage<8, 24, ::std::vector<::SkinRepository::LoadListener>>             mLoadListeners;
-    ::ll::TypedStorage<1, 1, bool>                                                       mInitialized;
-    ::ll::TypedStorage<8, 16, ::Bedrock::Threading::Async<void>>                         mLocRefreshTask;
-    ::ll::TypedStorage<8, 8, ::std::unique_ptr<::TaskGroup>>                             mTaskGroup;
-    ::ll::TypedStorage<8, 8, ::std::unique_ptr<::TaskGroup>>                             mDiskTaskGroup;
+    ::std::weak_ptr<::mce::TextureGroup>                               mTextureGroup;
+    ::Bedrock::NotNullNonOwnerPtr<::IResourcePackRepository>           mPackRepository;
+    ::Bedrock::NotNullNonOwnerPtr<::IPackManifestFactory>              mManifestFactory;
+    ::Bedrock::NotNullNonOwnerPtr<::IPackSourceFactory>                mPackSourceFactory;
+    ::Bedrock::NotNullNonOwnerPtr<::IEntitlementManager>               mEntitlementManager;
+    ::Bedrock::NotNullNonOwnerPtr<::IContentKeyProvider const>         mKeyProvider;
+    ::Bedrock::NotNullNonOwnerPtr<::Core::FilePathManager>             mFilePathManager;
+    ::std::unordered_map<::mce::UUID, ::SkinRepository::SkinPackEntry> mPackEntryMap;
+    ::std::list<::mce::UUID>                                           mLoadedPackLru;
+    bool                                                               mLoadedPackLruDirty;
+    uint64                                                             mMaxLoadedSkinPacks;
+    uint64                                                             mNextPinGeneration;
+    ::std::unique_ptr<::PackSource>                                    mAllSkinPacksSource;
+    ::DirectoryPackSource*                                             mPremiumSkinPackSource;
+    ::std::unique_ptr<::SkinPackDiskLRUIndex>                          mSkinPackDiskLRUIndex;
+    bool                                                               mAutoEvictionEnabled;
+    ::ll::UntypedStorage<8, 192>                                       mEvictionState;
+    ::std::shared_ptr<::Pack>                                          mLoadingPack;
+    ::std::vector<::gsl::not_null<::std::shared_ptr<::Pack>>>          mPendingLoads;
+    ::std::function<void(bool, ::std::string)>                         mOnPickSkin;
+    bool                                                               mIsPickingSkin;
+    ::std::weak_ptr<::IToastManager>                                   mToastManager;
+    ::std::vector<::SkinRepository::LoadListener>                      mLoadListeners;
+    bool                                                               mInitialized;
+    ::Bedrock::Threading::Async<void>                                  mLocRefreshTask;
+    ::std::unique_ptr<::TaskGroup>                                     mTaskGroup;
+    ::std::unique_ptr<::TaskGroup>                                     mDiskTaskGroup;
     // NOLINTEND
-
-public:
-    // prevent constructor by default
-    SkinRepository();
 
 public:
     // virtual functions
     // NOLINTBEGIN
-    virtual ~SkinRepository() /*override*/ = default;
+    virtual ~SkinRepository() /*override*/;
 
     virtual void flushResourceLoaderTasks() /*override*/;
 
@@ -275,7 +298,15 @@ public:
         ::Bedrock::NotNullNonOwnerPtr<::Core::FilePathManager>     filePathManager
     );
 
+#if defined(LL_PLAT_A)
+    MCNAPI void _dropFromLoadedPackLru(::mce::UUID const& packId) const;
+#endif
+
     MCNAPI bool _loadSkinPack(::gsl::not_null<::std::shared_ptr<::Pack>> pack, bool);
+
+#if defined(LL_PLAT_A)
+    MCNAPI void _releasePin(::mce::UUID const& packId, uint64 generation);
+#endif
 
     MCNAPI void _touchSkinPack(::mce::UUID const& packId, ::SkinRepository::SkinPackEntry const& entry) const;
 
@@ -284,13 +315,27 @@ public:
 
     MCNAPI void _unloadAndDeleteSkinPack(::mce::UUID const& packId, ::SkinRepository::EntryDisposition disposition);
 
+#if defined(LL_PLAT_A)
+    MCNAPI void enableSkinPackAutoEviction();
+#endif
+
     MCNAPI ::SkinPackPin pinSkinPack(::mce::UUID const& packId);
+
+#if defined(LL_PLAT_A)
+    MCNAPI void registerToastManager(::std::shared_ptr<::IToastManager> toastManager);
+#endif
+    // NOLINTEND
+
+public:
+    // prevent constructor by default
+    // NOLINTBEGIN
+    SkinRepository();
     // NOLINTEND
 
 public:
     // constructor thunks
     // NOLINTBEGIN
-    MCNAPI void* $ctor(
+    MCNAPI void* $constructor(
         ::std::shared_ptr<::mce::TextureGroup>                     textureGroup,
         ::Bedrock::NotNullNonOwnerPtr<::IResourcePackRepository>   resourcePackRepository,
         ::Bedrock::NotNullNonOwnerPtr<::IPackManifestFactory>      manifestFactory,
@@ -299,6 +344,14 @@ public:
         ::Bedrock::NotNullNonOwnerPtr<::IContentKeyProvider const> keyProvider,
         ::Bedrock::NotNullNonOwnerPtr<::Core::FilePathManager>     filePathManager
     );
+    // NOLINTEND
+
+public:
+    // destructor thunk
+    // NOLINTBEGIN
+#if defined(LL_PLAT_A)
+    MCNAPI void $destructor();
+#endif
     // NOLINTEND
 
 public:
@@ -410,5 +463,15 @@ public:
     MCNAPI void $onImagePickingSuccess(::std::string const& temporaryFilePath);
 
     MCNAPI void $onImagePickingCanceled();
+    // NOLINTEND
+
+public:
+    // vftables
+    // NOLINTBEGIN
+#if defined(LL_PLAT_A)
+    MCNAPI static void** $vftable();
+
+    MCNAPI static void** $vftableForImagePickingCallback();
+#endif
     // NOLINTEND
 };

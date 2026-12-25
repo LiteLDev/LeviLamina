@@ -13,7 +13,7 @@ struct FreezingComponent {
 public:
     // member variables
     // NOLINTBEGIN
-    ::ll::TypedStorage<4, 4, float> mFreezingEffectStrength;
+    float mFreezingEffectStrength;
     // NOLINTEND
 
 public:

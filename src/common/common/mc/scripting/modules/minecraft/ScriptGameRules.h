@@ -12,7 +12,7 @@ namespace Scripting { struct EnumBinding; }
 
 namespace ScriptModuleMinecraft {
 
-class ScriptGameRules {
+class ScriptGameRules : public ::ll::IndirectReturn<ScriptGameRules> {
 public:
     // ScriptGameRules inner types define
     using Key = ::GameRules const*;
@@ -20,7 +20,19 @@ public:
 public:
     // member variables
     // NOLINTBEGIN
-    ::ll::TypedStorage<8, 8, ::gsl::not_null<::Level*>> mLevel;
+    ::gsl::not_null<::Level*> mLevel;
+    // NOLINTEND
+
+public:
+    // special member functions without symbols
+    // NOLINTBEGIN
+    explicit ScriptGameRules(::gsl::not_null<::Level*>);
+    // NOLINTEND
+
+public:
+    // prevent constructor by default
+    // NOLINTBEGIN
+    ScriptGameRules();
     // NOLINTEND
 
 public:

@@ -22,23 +22,42 @@ public:
 public:
     // member variables
     // NOLINTBEGIN
-    ::ll::TypedStorage<8, 432, ::std::optional<::ScriptModuleMinecraft::ScriptActorFilter>> mActorFilter;
-    ::ll::TypedStorage<8, 32, ::std::optional<::std::vector<::SharedTypes::Legacy::ActorDamageCause>>>
-        mAllowedDamageCauses;
+    ::std::optional<::ScriptModuleMinecraft::ScriptActorFilter>             mActorFilter;
+    ::std::optional<::std::vector<::SharedTypes::Legacy::ActorDamageCause>> mAllowedDamageCauses;
     // NOLINTEND
-
-public:
-    // prevent constructor by default
-    ScriptActorHurtBeforeEventFilter();
 
 public:
     // member functions
     // NOLINTBEGIN
+#if !defined(LL_PLAT_A)
     MCNAPI
     ScriptActorHurtBeforeEventFilter(::ScriptModuleMinecraft::EventFilters::ScriptActorHurtBeforeEventFilter const&);
+#endif
 
+    MCNAPI ~ScriptActorHurtBeforeEventFilter();
+
+#if !defined(LL_PLAT_A)
     MCNAPI ::ScriptModuleMinecraft::EventFilters::ScriptActorHurtBeforeEventFilter&
     operator=(::ScriptModuleMinecraft::EventFilters::ScriptActorHurtBeforeEventFilter const&);
+#endif
+
+#if defined(LL_PLAT_A)
+    MCNAPI bool
+    shouldAllow(::ScriptModuleMinecraft::EventFilters::ScriptActorHurtBeforeEventFilterData const& data) const;
+
+    MCNAPI ::ScriptModuleMinecraft::EventFilters::ScriptActorHurtBeforeEventFilter&
+    operator=(::ScriptModuleMinecraft::EventFilters::ScriptActorHurtBeforeEventFilter&&);
+#endif
+    // NOLINTEND
+
+public:
+    // prevent constructor by default
+    // NOLINTBEGIN
+#if defined(LL_PLAT_A)
+    ScriptActorHurtBeforeEventFilter& operator=(ScriptActorHurtBeforeEventFilter const&);
+    ScriptActorHurtBeforeEventFilter();
+    ScriptActorHurtBeforeEventFilter(ScriptActorHurtBeforeEventFilter const&);
+#endif
     // NOLINTEND
 
 public:
@@ -50,7 +69,15 @@ public:
 public:
     // constructor thunks
     // NOLINTBEGIN
-    MCNAPI void* $ctor(::ScriptModuleMinecraft::EventFilters::ScriptActorHurtBeforeEventFilter const&);
+#if !defined(LL_PLAT_A)
+    MCNAPI void* $constructor(::ScriptModuleMinecraft::EventFilters::ScriptActorHurtBeforeEventFilter const&);
+#endif
+    // NOLINTEND
+
+public:
+    // destructor thunk
+    // NOLINTBEGIN
+    MCNAPI void $destructor();
     // NOLINTEND
 };
 

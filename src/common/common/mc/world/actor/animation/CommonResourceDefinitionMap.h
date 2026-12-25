@@ -17,23 +17,32 @@ class CommonResourceDefinitionMap {
 public:
     // member variables
     // NOLINTBEGIN
-    ::ll::TypedStorage<8, 64, ::std::unordered_map<::HashedString, ::ActorSkeletalAnimationPtr>> mActorAnimationMap;
-    ::ll::TypedStorage<8, 64, ::std::unordered_map<::HashedString, ::ActorAnimationControllerPtr>>
-                                                                       mActorAnimationControllerMap;
-    ::ll::TypedStorage<8, 24, ::std::vector<::NamedMolangScript>>      mActorAnimateScriptArray;
-    ::ll::TypedStorage<8, 24, ::std::vector<::MolangVariableSettings>> mVariableSettings;
-    ::ll::TypedStorage<8, 24, ::std::vector<::HashedString>>           mQueryableGeometryBoneNames;
+    ::std::unordered_map<::HashedString, ::ActorSkeletalAnimationPtr>   mActorAnimationMap;
+    ::std::unordered_map<::HashedString, ::ActorAnimationControllerPtr> mActorAnimationControllerMap;
+    ::std::vector<::NamedMolangScript>                                  mActorAnimateScriptArray;
+    ::std::vector<::MolangVariableSettings>                             mVariableSettings;
+    ::std::vector<::HashedString>                                       mQueryableGeometryBoneNames;
     // NOLINTEND
 
 public:
     // member functions
     // NOLINTBEGIN
-    MCAPI ::std::vector<::NamedMolangScript> const& getAnimateScriptArray() const;
+    LL_PLATVAL_CA(MCAPI, MCNAPI)::std::vector<::NamedMolangScript> const& getAnimateScriptArray() const;
 
-#ifdef LL_PLAT_C
-    MCAPI uint64 getQueryableGeometryBoneIndexByNameHash(uint64 boneNameHash) const;
+#if defined(LL_PLAT_A)
+    MCNAPI ::std::unordered_map<::HashedString, ::ActorAnimationControllerPtr> const& getAnimationControllers() const;
+#endif
+
+#if !defined(LL_PLAT_S)
+    LL_PLATVAL_CA(MCAPI, MCNAPI) uint64 getQueryableGeometryBoneIndexByNameHash(uint64 boneNameHash) const;
 
     MCNAPI void initQueryableGeometryBoneNames(::std::vector<::HashedString> geometryDefaultBoneOrientations);
+#endif
+
+#if defined(LL_PLAT_A)
+    MCNAPI bool isCommonResourceDefinitionMapEmpty() const;
+
+    MCNAPI bool isQueryableGeometryBoneNameArrayInitialized() const;
 #endif
 
     MCNAPI void mergeActorAnimateScriptArray(::std::vector<::NamedMolangScript> const& actorAnimateScriptArray);
@@ -43,7 +52,7 @@ public:
     MCNAPI void
     mergeAnimationController(::HashedString const& name, ::ActorAnimationControllerPtr animationControllerPtr);
 
-#ifdef LL_PLAT_C
+#if !defined(LL_PLAT_S)
     MCNAPI void mergePublicVariable(::HashedString const& variableName);
 
     MCNAPI void removeActorAnimateScript(::HashedString const& animateScriptName);
@@ -55,8 +64,8 @@ public:
 public:
     // destructor thunk
     // NOLINTBEGIN
-#ifdef LL_PLAT_C
-    MCNAPI void $dtor();
+#if !defined(LL_PLAT_S)
+    MCNAPI void $destructor();
 #endif
     // NOLINTEND
 };

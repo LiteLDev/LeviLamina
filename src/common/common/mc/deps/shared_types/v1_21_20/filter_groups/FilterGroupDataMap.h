@@ -17,17 +17,20 @@ struct FilterGroupDataMap {
 public:
     // member variables
     // NOLINTBEGIN
-    ::ll::TypedStorage<
-        8,
-        64,
-        ::std::unordered_map<::SharedTypes::v1_21_20::FilterCollectionGroup, ::SharedTypes::v1_21_20::FilterGroupData>>
+    ::std::unordered_map<::SharedTypes::v1_21_20::FilterCollectionGroup, ::SharedTypes::v1_21_20::FilterGroupData>
         mCollectionGroups;
     // NOLINTEND
 
 public:
     // member functions
     // NOLINTBEGIN
+#if !defined(LL_PLAT_A)
     MCNAPI ~FilterGroupDataMap();
+#endif
+
+#if defined(LL_PLAT_A)
+    MCNAPI bool operator==(::SharedTypes::v1_21_20::FilterGroupDataMap const& other) const;
+#endif
     // NOLINTEND
 
 public:
@@ -39,7 +42,9 @@ public:
 public:
     // destructor thunk
     // NOLINTBEGIN
-    MCNAPI void $dtor();
+#if !defined(LL_PLAT_A)
+    MCNAPI void $destructor();
+#endif
     // NOLINTEND
 };
 

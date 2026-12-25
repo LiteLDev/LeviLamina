@@ -12,8 +12,8 @@ struct ParticleBasicRenderParameters {
 public:
     // member variables
     // NOLINTBEGIN
-    ::ll::TypedStorage<8, 48, ::HashedString>                   mMaterialNameHash;
-    ::ll::TypedStorage<8, 32, ::SharedTypes::FileReference<21>> mTextureName;
+    ::HashedString                                             mMaterialNameHash;
+    ::SharedTypes::FileReference<(::SharedTypes::AssetType)21> mTextureName;
     // NOLINTEND
 };
 

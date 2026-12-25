@@ -5,9 +5,9 @@
 namespace webrtc {
 
 enum class VideoFrameType : int {
-    KEmptyFrame      = 0,
-    KVideoFrameKey   = 3,
-    KVideoFrameDelta = 4,
+    kEmptyFrame      = 0,
+    kVideoFrameKey   = 3,
+    kVideoFrameDelta = 4,
 };
 
 }

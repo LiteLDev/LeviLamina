@@ -5,16 +5,39 @@
 // auto generated inclusion list
 #include "mc/scripting/modules/minecraft/actor/ScriptActorData.h"
 
+// auto generated forward declare list
+// clang-format off
+class Actor;
+class Player;
+// clang-format on
+
 namespace ScriptModuleMinecraft {
 
 struct ScriptPlayerUseNameTagIntermediateData {
 public:
     // member variables
     // NOLINTBEGIN
-    ::ll::TypedStorage<8, 96, ::ScriptModuleMinecraft::ScriptActorData> mPlayer;
-    ::ll::TypedStorage<8, 96, ::ScriptModuleMinecraft::ScriptActorData> mEntityNamed;
-    ::ll::TypedStorage<8, 40, ::std::optional<::std::string>>           mPreviousName;
-    ::ll::TypedStorage<8, 32, ::std::string>                            mNewName;
+    ::ScriptModuleMinecraft::ScriptActorData mPlayer;
+    ::ScriptModuleMinecraft::ScriptActorData mEntityNamed;
+    ::std::optional<::std::string>           mPreviousName;
+    ::std::string                            mNewName;
+    // NOLINTEND
+
+public:
+    // special member functions without symbols
+    // NOLINTBEGIN
+    ScriptPlayerUseNameTagIntermediateData(
+        ::Player const&,
+        ::Actor const&,
+        ::std::string,
+        ::std::optional<::std::string>
+    );
+    // NOLINTEND
+
+public:
+    // prevent constructor by default
+    // NOLINTBEGIN
+    ScriptPlayerUseNameTagIntermediateData();
     // NOLINTEND
 };
 

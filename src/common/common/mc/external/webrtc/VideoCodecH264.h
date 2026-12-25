@@ -8,15 +8,17 @@ struct VideoCodecH264 {
 public:
     // member variables
     // NOLINTBEGIN
-    ::ll::UntypedStorage<4, 4> mUnkd87d46;
-    ::ll::UntypedStorage<1, 1> mUnkf440dc;
+    ::ll::UntypedStorage<4, 4> mUnka46e04;
+    ::ll::UntypedStorage<1, 1> mUnk685742;
     // NOLINTEND
 
 public:
-    // prevent constructor by default
-    VideoCodecH264& operator=(VideoCodecH264 const&);
-    VideoCodecH264(VideoCodecH264 const&);
-    VideoCodecH264();
+    // member functions
+    // NOLINTBEGIN
+#if defined(LL_PLAT_A)
+    MCNAPI bool operator==(::webrtc::VideoCodecH264 const& other) const;
+#endif
+    // NOLINTEND
 };
 
 } // namespace webrtc

@@ -11,31 +11,26 @@
 // auto generated forward declare list
 // clang-format off
 class Mob;
+struct GoalId;
 // clang-format on
 
 class PlayDeadGoal : public ::BaseGoal {
 public:
     // member variables
     // NOLINTBEGIN
-    ::ll::TypedStorage<4, 4, float>                                                   mDuration;
-    ::ll::TypedStorage<4, 4, float>                                                   mRandomStartChance;
-    ::ll::TypedStorage<4, 4, int>                                                     mForceUseBelowHealth;
-    ::ll::TypedStorage<1, 1, bool>                                                    mApplyRegeneration;
-    ::ll::TypedStorage<4, 8, ::IntRange>                                              mActivationDamageRange;
-    ::ll::TypedStorage<8, 24, ::std::vector<::SharedTypes::Legacy::ActorDamageCause>> mDamageCauses;
-    ::ll::TypedStorage<8, 64, ::ActorFilterGroup>                                     mFilters;
-    ::ll::TypedStorage<8, 8, ::Mob&>                                                  mMob;
-    ::ll::TypedStorage<8, 8, uint64>                                                  mPlayDeadDuration;
-    ::ll::TypedStorage<8, 8, uint64>                                                  mStopPlayingDeadTime;
-    ::ll::TypedStorage<8, 8, uint64>                                                  mLastDamagedTimestamp;
-    ::ll::TypedStorage<1, 1, bool>                                                    mPlayDeadOnAllCauses;
+    float                                                  mDuration;
+    float                                                  mRandomStartChance;
+    int                                                    mForceUseBelowHealth;
+    bool                                                   mApplyRegeneration;
+    ::IntRange                                             mActivationDamageRange;
+    ::std::vector<::SharedTypes::Legacy::ActorDamageCause> mDamageCauses;
+    ::ActorFilterGroup                                     mFilters;
+    ::Mob&                                                 mMob;
+    uint64                                                 mPlayDeadDuration;
+    uint64                                                 mStopPlayingDeadTime;
+    uint64                                                 mLastDamagedTimestamp;
+    bool                                                   mPlayDeadOnAllCauses;
     // NOLINTEND
-
-public:
-    // prevent constructor by default
-    PlayDeadGoal& operator=(PlayDeadGoal const&);
-    PlayDeadGoal(PlayDeadGoal const&);
-    PlayDeadGoal();
 
 public:
     // virtual functions
@@ -49,6 +44,50 @@ public:
     virtual bool canContinueToUse() /*override*/;
 
     virtual void appendDebugInfo(::std::string& str) const /*override*/;
+
+    virtual ~PlayDeadGoal() /*override*/ = default;
+    // NOLINTEND
+
+public:
+    // member functions
+    // NOLINTBEGIN
+#if defined(LL_PLAT_A)
+    MCNAPI PlayDeadGoal(::Mob& mob, ::std::string name, ::GoalId const& goalId);
+#endif
+    // NOLINTEND
+
+public:
+    // special member functions without symbols
+    // NOLINTBEGIN
+    explicit PlayDeadGoal(::Mob&);
+
+#if !defined(LL_PLAT_A)
+    PlayDeadGoal(::Mob& mob, ::std::string name, ::GoalId const& goalId);
+#endif
+    // NOLINTEND
+
+public:
+    // prevent constructor by default
+    // NOLINTBEGIN
+    PlayDeadGoal& operator=(PlayDeadGoal const&);
+    PlayDeadGoal();
+    PlayDeadGoal(PlayDeadGoal const&);
+    // NOLINTEND
+
+public:
+    // constructor thunks
+    // NOLINTBEGIN
+#if defined(LL_PLAT_A)
+    MCNAPI void* $constructor(::Mob& mob, ::std::string name, ::GoalId const& goalId);
+#endif
+    // NOLINTEND
+
+public:
+    // destructor thunk
+    // NOLINTBEGIN
+#if defined(LL_PLAT_A)
+    MCNAPI void $destructor();
+#endif
     // NOLINTEND
 
 public:
@@ -63,8 +102,6 @@ public:
     MCNAPI bool $canContinueToUse();
 
     MCNAPI void $appendDebugInfo(::std::string& str) const;
-
-
     // NOLINTEND
 
 public:

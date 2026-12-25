@@ -17,8 +17,8 @@ struct ScriptWaypointTextureBounds {
 public:
     // member variables
     // NOLINTBEGIN
-    ::ll::TypedStorage<8, 56, ::ServerWaypoint::Texture>                                    mTexture;
-    ::ll::TypedStorage<4, 8, ::std::optional<::VanillaWaypointManagerConstants::ImageType>> mImageType;
+    ::ServerWaypoint::Texture                                     mTexture;
+    ::std::optional<::VanillaWaypointManagerConstants::ImageType> mImageType;
     // NOLINTEND
 
 public:

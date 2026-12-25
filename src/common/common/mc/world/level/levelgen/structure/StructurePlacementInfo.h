@@ -19,22 +19,22 @@ class StructurePlacementInfo {
 public:
     // member variables
     // NOLINTBEGIN
-    ::ll::TypedStorage<4, 12, ::BlockPos const>                             mSize;
-    ::ll::TypedStorage<4, 12, ::BlockPos const>                             mOrigin;
-    ::ll::TypedStorage<8, 24, ::std::vector<uint>>                          mBlockVolume;
-    ::ll::TypedStorage<8, 24, ::std::vector<::StructureBlockPlacementInfo>> mBlockPlacementInfos;
+    ::BlockPos const                             mSize;
+    ::BlockPos const                             mOrigin;
+    ::std::vector<uint>                          mBlockVolume;
+    ::std::vector<::StructureBlockPlacementInfo> mBlockPlacementInfos;
     // NOLINTEND
-
-public:
-    // prevent constructor by default
-    StructurePlacementInfo();
 
 public:
     // member functions
     // NOLINTBEGIN
     MCNAPI StructurePlacementInfo(::BlockPos const& size, ::BlockPos const& origin);
 
+    MCNAPI ~StructurePlacementInfo();
+
+#if !defined(LL_PLAT_A)
     MCNAPI uint _findOrInsertPlacementIndex(::StructureBlockPlacementInfo const& info);
+#endif
 
     MCNAPI void _setBlockPlacementInfo(::BlockPos const& pos, ::StructureBlockPlacementInfo const& info);
 
@@ -53,19 +53,23 @@ public:
 
     MCNAPI void
     setBlockPlacementInfo(::BlockPos const& pos, ::Block const& block, ::NeighborAwareBlockUpdateType updateType);
+    // NOLINTEND
 
-    MCNAPI ~StructurePlacementInfo();
+public:
+    // prevent constructor by default
+    // NOLINTBEGIN
+    StructurePlacementInfo();
     // NOLINTEND
 
 public:
     // constructor thunks
     // NOLINTBEGIN
-    MCNAPI void* $ctor(::BlockPos const& size, ::BlockPos const& origin);
+    MCNAPI void* $constructor(::BlockPos const& size, ::BlockPos const& origin);
     // NOLINTEND
 
 public:
     // destructor thunk
     // NOLINTBEGIN
-    MCNAPI void $dtor();
+    MCNAPI void $destructor();
     // NOLINTEND
 };

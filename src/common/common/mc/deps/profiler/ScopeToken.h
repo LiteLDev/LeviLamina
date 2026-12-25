@@ -8,31 +8,29 @@ class ScopeToken {
 public:
     // member variables
     // NOLINTBEGIN
-    ::ll::UntypedStorage<1, 1>   mUnk643c8a;
-    ::ll::UntypedStorage<1, 1>   mUnk6550e1;
-    ::ll::UntypedStorage<8, 104> mUnk82e230;
+    ::ll::UntypedStorage<1, 1>                      mUnk664119;
+    ::ll::UntypedStorage<1, 1>                      mUnk6ab222;
+    ::ll::UntypedStorage<8, LL_PLATVAL_CA(104, 96)> mUnk3204f8;
     // NOLINTEND
-
-public:
-    // prevent constructor by default
-    ScopeToken& operator=(ScopeToken const&);
-    ScopeToken(ScopeToken const&);
-    ScopeToken();
 
 public:
     // member functions
     // NOLINTBEGIN
-#ifdef LL_PLAT_C
     MCNAPI ~ScopeToken();
-#endif
+    // NOLINTEND
+
+public:
+    // prevent constructor by default
+    // NOLINTBEGIN
+    ScopeToken& operator=(ScopeToken const&);
+    ScopeToken();
+    ScopeToken(ScopeToken const&);
     // NOLINTEND
 
 public:
     // destructor thunk
     // NOLINTBEGIN
-#ifdef LL_PLAT_C
-    MCNAPI void $dtor();
-#endif
+    MCNAPI void $destructor();
     // NOLINTEND
 };
 

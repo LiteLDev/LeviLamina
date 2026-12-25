@@ -3,12 +3,12 @@
 #include "mc/_HeaderOutputPredefine.h"
 
 // auto generated inclusion list
-#include "mc/external/webrtc/ArrayView.h"
-#include "mc/external/webrtc/FunctionView.h"
 #include "mc/external/webrtc/Rtpfb.h"
 
 // auto generated forward declare list
 // clang-format off
+namespace webrtc { template <typename T0, ::std::ptrdiff_t T1> class ArrayView; }
+namespace webrtc { template <typename T0> class FunctionView; }
 namespace webrtc::rtcp { class CommonHeader; }
 namespace webrtc::rtcp { class TmmbItem; }
 // clang-format on
@@ -19,13 +19,8 @@ class Tmmbn : public ::webrtc::rtcp::Rtpfb {
 public:
     // member variables
     // NOLINTBEGIN
-    ::ll::UntypedStorage<8, 24> mUnk7e45fc;
+    ::ll::UntypedStorage<8, 24> mUnkd6d784;
     // NOLINTEND
-
-public:
-    // prevent constructor by default
-    Tmmbn& operator=(Tmmbn const&);
-    Tmmbn(Tmmbn const&);
 
 public:
     // virtual functions
@@ -45,23 +40,30 @@ public:
 public:
     // member functions
     // NOLINTBEGIN
+    MCNAPI Tmmbn();
+
     MCNAPI void AddTmmbr(::webrtc::rtcp::TmmbItem const& item);
 
     MCNAPI bool Parse(::webrtc::rtcp::CommonHeader const& packet);
+    // NOLINTEND
 
-    MCNAPI Tmmbn();
+public:
+    // prevent constructor by default
+    // NOLINTBEGIN
+    Tmmbn& operator=(Tmmbn const&);
+    Tmmbn(Tmmbn const&);
     // NOLINTEND
 
 public:
     // constructor thunks
     // NOLINTBEGIN
-    MCNAPI void* $ctor();
+    MCNAPI void* $constructor();
     // NOLINTEND
 
 public:
     // destructor thunk
     // NOLINTBEGIN
-    MCNAPI void $dtor();
+    MCNAPI void $destructor();
     // NOLINTEND
 
 public:
@@ -75,8 +77,6 @@ public:
         uint64                                                         max_length,
         ::webrtc::FunctionView<void(::webrtc::ArrayView<uchar const>)> callback
     ) const;
-
-
     // NOLINTEND
 
 public:

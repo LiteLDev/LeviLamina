@@ -8,7 +8,9 @@
 
 // auto generated forward declare list
 // clang-format off
+#if !defined(LL_PLAT_S)
 class SemVersionConstant;
+#endif
 namespace cereal { struct ReflectionCtx; }
 // clang-format on
 
@@ -18,8 +20,16 @@ struct AtomicClientEntityDocument {
 public:
     // member variables
     // NOLINTBEGIN
-    ::ll::TypedStorage<8, 224, ::SharedTypes::Beta::AtomicClientEntity::AtomicClientEntityDescription> mDescription;
-    ::ll::TypedStorage<8, 48, ::SharedTypes::Beta::AtomicClientEntity::AtomicClientEntityDefinitions>  mDefinitions;
+    ::SharedTypes::Beta::AtomicClientEntity::AtomicClientEntityDescription mDescription;
+    ::SharedTypes::Beta::AtomicClientEntity::AtomicClientEntityDefinitions mDefinitions;
+    // NOLINTEND
+
+public:
+    // member functions
+    // NOLINTBEGIN
+#if !defined(LL_PLAT_S)
+    MCNAPI ~AtomicClientEntityDocument();
+#endif
     // NOLINTEND
 
 public:
@@ -31,8 +41,16 @@ public:
 public:
     // static variables
     // NOLINTBEGIN
-#ifdef LL_PLAT_C
+#if !defined(LL_PLAT_S)
     MCNAPI static ::SemVersionConstant const& VERSION();
+#endif
+    // NOLINTEND
+
+public:
+    // destructor thunk
+    // NOLINTBEGIN
+#if !defined(LL_PLAT_S)
+    MCNAPI void $destructor();
 #endif
     // NOLINTEND
 };

@@ -27,40 +27,34 @@ class ResourcePackManager;
 class SpawnConditions;
 class SpawnGroupRegistry;
 class Vec3;
+namespace br::spawn { class EntityTypeCache; }
 struct ActorDefinitionIdentifier;
 struct ActorUniqueID;
 struct MobSpawnHerdInfo;
-namespace br::spawn { class EntityTypeCache; }
 // clang-format on
 
 class BedrockSpawner : public ::Spawner {
 public:
     // member variables
     // NOLINTBEGIN
-    ::ll::TypedStorage<8, 8, ::Level&>                                        mLevel;
-    ::ll::TypedStorage<8, 8, ::IMinecraftEventing&>                           mEventing;
-    ::ll::TypedStorage<8, 48, ::SpawnSettings>                                mSpawnSettings;
-    ::ll::TypedStorage<8, 8, ::std::unique_ptr<::ActorSpawnRuleGroup>>        mActorSpawnRules;
-    ::ll::TypedStorage<8, 8, ::std::unique_ptr<::SpawnGroupRegistry>>         mSpawnGroupRegistry;
-    ::ll::TypedStorage<8, 8, ::std::unique_ptr<::br::spawn::EntityTypeCache>> mEntityTypeCache;
-    ::ll::TypedStorage<8, 272, ::br::spawn::SpawnPlacements>                  mSpawnPlacements;
-    ::ll::TypedStorage<4, 56, int[2][7]>                                      mBaseTypeCount;
-    ::ll::TypedStorage<8, 128, ::std::unordered_map<::HashedString, int>[2]>  mEntityTypeCount;
-    ::ll::TypedStorage<4, 4, int>                                             mTotalEntityCount;
-    ::ll::TypedStorage<4, 4, uint>                                            mSpawnableMobTickCount;
-    ::ll::TypedStorage<4, 4, uint>                                            mSpawnableMobTickCountPrevious;
+    ::Level&                                        mLevel;
+    ::IMinecraftEventing&                           mEventing;
+    ::SpawnSettings                                 mSpawnSettings;
+    ::std::unique_ptr<::ActorSpawnRuleGroup>        mActorSpawnRules;
+    ::std::unique_ptr<::SpawnGroupRegistry>         mSpawnGroupRegistry;
+    ::std::unique_ptr<::br::spawn::EntityTypeCache> mEntityTypeCache;
+    ::br::spawn::SpawnPlacements                    mSpawnPlacements;
+    int                                             mBaseTypeCount[2][7];
+    ::std::unordered_map<::HashedString, int>       mEntityTypeCount[2];
+    int                                             mTotalEntityCount;
+    uint                                            mSpawnableMobTickCount;
+    uint                                            mSpawnableMobTickCountPrevious;
     // NOLINTEND
-
-public:
-    // prevent constructor by default
-    BedrockSpawner& operator=(BedrockSpawner const&);
-    BedrockSpawner(BedrockSpawner const&);
-    BedrockSpawner();
 
 public:
     // virtual functions
     // NOLINTBEGIN
-    virtual ~BedrockSpawner() /*override*/ = default;
+    virtual ~BedrockSpawner() /*override*/;
 
     virtual void initializeServerSide(::ResourcePackManager& rpm, ::IWorldRegistriesProvider& registries) /*override*/;
 
@@ -86,11 +80,18 @@ public:
 
     virtual void postProcessSpawnMobs(::BlockSource& region, int xo, int zo, ::Random& random) /*override*/;
 
+#if !defined(LL_PLAT_A)
+    virtual void
+    tick(::BlockSource& region, ::LevelChunkVolumeData const& levelChunkVolumeData, ::ChunkPos chunkPos) /*override*/;
+#endif
+
+#if defined(LL_PLAT_A)
     virtual void tick(
         ::BlockSource&                region,
         ::LevelChunkVolumeData const& levelChunkVolumeData,
         ::ChunkPos const              chunkPos
     ) /*override*/;
+#endif
 
     virtual void tickMobCount() /*override*/;
 
@@ -115,9 +116,11 @@ public:
     // NOLINTBEGIN
     MCNAPI BedrockSpawner(::Level& level, ::IMinecraftEventing& eventing);
 
-    MCNAPI void _spawnMobCluster(::BlockSource& region, ::BlockPos const& pos, ::SpawnConditions& conditions);
+    LL_PLATVAL_CA(MCAPI, MCNAPI)
+    void _spawnMobCluster(::BlockSource& region, ::BlockPos const& pos, ::SpawnConditions& conditions);
 
-    MCAPI void _spawnMobInCluster(
+    LL_PLATVAL_CA(MCAPI, MCNAPI)
+    void _spawnMobInCluster(
         ::BlockSource&                     region,
         ::ActorDefinitionIdentifier const& id,
         ::BlockPos const&                  pos,
@@ -125,7 +128,19 @@ public:
         ::std::vector<::Mob*>&             spawnGroup
     );
 
-    MCAPI void _updateBaseTypeCount(::BlockSource& region, ::ChunkPos const& center);
+    LL_PLATVAL_CA(MCAPI, MCNAPI) void _updateBaseTypeCount(::BlockSource& region, ::ChunkPos const& center);
+
+#if defined(LL_PLAT_A)
+    MCNAPI void _sendHerdEvents(::MobSpawnHerdInfo const& herdInfo, ::std::vector<::Mob*>& spawnGroup) const;
+#endif
+    // NOLINTEND
+
+public:
+    // prevent constructor by default
+    // NOLINTBEGIN
+    BedrockSpawner& operator=(BedrockSpawner const&);
+    BedrockSpawner();
+    BedrockSpawner(BedrockSpawner const&);
     // NOLINTEND
 
 public:
@@ -133,25 +148,38 @@ public:
     // NOLINTBEGIN
     MCNAPI static bool _isInsideAncientCity(::BlockSource const& region, ::BlockPos pos);
 
+#if !defined(LL_PLAT_A)
     MCAPI static void _sendHerdEvents(::MobSpawnHerdInfo const& herdInfo, ::std::vector<::Mob*>& spawnGroup);
+#endif
     // NOLINTEND
 
 public:
     // static variables
     // NOLINTBEGIN
+#if !defined(LL_PLAT_A)
     MCNAPI static ::std::unordered_set<::ChunkPos> const& SPAWN_RING_OFFSETS();
+#endif
     // NOLINTEND
 
 public:
     // constructor thunks
     // NOLINTBEGIN
-    MCNAPI void* $ctor(::Level& level, ::IMinecraftEventing& eventing);
+    MCNAPI void* $constructor(::Level& level, ::IMinecraftEventing& eventing);
+    // NOLINTEND
+
+public:
+    // destructor thunk
+    // NOLINTBEGIN
+#if defined(LL_PLAT_A)
+    MCNAPI void $destructor();
+#endif
     // NOLINTEND
 
 public:
     // virtual function thunks
     // NOLINTBEGIN
-    MCAPI void $initializeServerSide(::ResourcePackManager& rpm, ::IWorldRegistriesProvider& registries);
+    LL_PLATVAL_CA(MCAPI, MCNAPI)
+    void $initializeServerSide(::ResourcePackManager& rpm, ::IWorldRegistriesProvider& registries);
 
     MCNAPI ::SpawnSettings const& $getSpawnSettings() const;
 
@@ -165,21 +193,32 @@ public:
 
     MCNAPI ::br::spawn::EntityTypeCache* $getEntityTypeCache() const;
 
-    MCAPI ::ItemActor*
-    $spawnItem(::BlockSource& region, ::ItemStack const& inst, ::Actor* spawner, ::Vec3 const& pos, int throwTime);
+    LL_PLATVAL_CA(MCAPI, MCNAPI)::ItemActor* $spawnItem(
+        ::BlockSource&     region,
+        ::ItemStack const& inst,
+        ::Actor*           spawner,
+        ::Vec3 const&      pos,
+        int                throwTime
+    );
 
-    MCNAPI void $postProcessSpawnMobs(::BlockSource& region, int xo, int zo, ::Random& random);
+    LL_PLATVAL_CA(MCAPI, MCNAPI) void $postProcessSpawnMobs(::BlockSource& region, int xo, int zo, ::Random& random);
 
-    MCAPI void
+#if !defined(LL_PLAT_A)
+    MCAPI void $tick(::BlockSource& region, ::LevelChunkVolumeData const& levelChunkVolumeData, ::ChunkPos chunkPos);
+#endif
+
+#if defined(LL_PLAT_A)
+    MCNAPI void
     $tick(::BlockSource& region, ::LevelChunkVolumeData const& levelChunkVolumeData, ::ChunkPos const chunkPos);
+#endif
 
-    MCAPI void $tickMobCount();
+    LL_PLATVAL_CA(MCAPI, MCNAPI) void $tickMobCount();
 
     MCNAPI void $incrementSpawnableTickedMob();
 
     MCNAPI uint $getSpawnableTickedMobCountPrevious() const;
 
-    MCNAPI ::std::unordered_set<::ActorUniqueID> $spawnMobGroup(
+    LL_PLATVAL_CA(MCAPI, MCNAPI)::std::unordered_set<::ActorUniqueID> $spawnMobGroup(
         ::BlockSource&                  region,
         ::std::string const&            spawnGroupId,
         ::Vec3 const&                   pos,
@@ -189,7 +228,13 @@ public:
     );
 
     MCNAPI ::br::spawn::SpawnPlacements& $getSpawnPlacements();
+    // NOLINTEND
 
-
+public:
+    // vftables
+    // NOLINTBEGIN
+#if defined(LL_PLAT_A)
+    MCNAPI static void** $vftable();
+#endif
     // NOLINTEND
 };

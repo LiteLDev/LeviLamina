@@ -9,10 +9,4 @@ public:
     ::ll::UntypedStorage<1, 1> mUnk9a6939;
     ::ll::UntypedStorage<1, 1> mUnkf62aa6;
     // NOLINTEND
-
-public:
-    // prevent constructor by default
-    ServerSupportedAuthenticationTypes& operator=(ServerSupportedAuthenticationTypes const&);
-    ServerSupportedAuthenticationTypes(ServerSupportedAuthenticationTypes const&);
-    ServerSupportedAuthenticationTypes();
 };

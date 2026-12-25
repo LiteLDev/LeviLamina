@@ -8,8 +8,8 @@ struct Fade {
 public:
     // member variables
     // NOLINTBEGIN
-    ::ll::TypedStorage<4, 4, float> mDuration;
-    ::ll::TypedStorage<4, 4, float> mTargetVolume;
+    float mDuration;
+    float mTargetVolume;
     // NOLINTEND
 };
 

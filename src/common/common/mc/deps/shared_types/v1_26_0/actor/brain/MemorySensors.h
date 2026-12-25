@@ -8,6 +8,7 @@ namespace cereal { struct ReflectionCtx; }
 // clang-format on
 
 namespace SharedTypes::v1_26_0::Brain::MemorySensors {
+
 // functions
 // NOLINTBEGIN
 MCNAPI void bindSensorRunMethod(::cereal::ReflectionCtx& ctx);

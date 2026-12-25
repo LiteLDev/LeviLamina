@@ -3,13 +3,15 @@
 #include "mc/_HeaderOutputPredefine.h"
 
 // auto generated inclusion list
-#include "mc/external/absl/AnyInvocable.h"
+#if !defined(LL_PLAT_A)
 #include "mc/external/webrtc/MediaType.h"
 #include "mc/external/webrtc/VideoEncoderFactory.h"
-#include "mc/external/webrtc/scoped_refptr.h"
+#endif
 
 // auto generated forward declare list
 // clang-format off
+#if !defined(LL_PLAT_A)
+namespace absl { template <typename T0> class AnyInvocable; }
 namespace webrtc { class FrameEncryptorInterface; }
 namespace webrtc { class FrameTransformerInterface; }
 namespace webrtc { class MediaChannelNetworkInterface; }
@@ -21,6 +23,8 @@ namespace webrtc { struct NetworkRoute; }
 namespace webrtc { struct RtpParameters; }
 namespace webrtc { struct SentPacketInfo; }
 namespace webrtc { struct StreamParams; }
+namespace webrtc { template <typename T0> class scoped_refptr; }
+#endif
 // clang-format on
 
 namespace webrtc {
@@ -29,6 +33,7 @@ class MediaSendChannelInterface {
 public:
     // virtual functions
     // NOLINTBEGIN
+#if !defined(LL_PLAT_A)
     virtual ~MediaSendChannelInterface() = default;
 
     virtual ::webrtc::VideoMediaSendChannelInterface* AsVideoSendChannel() = 0;
@@ -74,6 +79,7 @@ public:
     virtual void SetSsrcListChangedCallback(::absl::AnyInvocable<void(::std::set<uint> const&)>) = 0;
 
     virtual void SetSendCodecChangedCallback(::absl::AnyInvocable<void()>) = 0;
+#endif
     // NOLINTEND
 };
 

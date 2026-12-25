@@ -14,37 +14,43 @@ struct ActorSpawnRuleData {
 public:
     // member variables
     // NOLINTBEGIN
-    ::ll::TypedStorage<8, 24, ::SemVersion>                             mFormatVersion;
-    ::ll::TypedStorage<8, 32, ::std::string>                            mIdentifier;
-    ::ll::TypedStorage<8, 32, ::std::string>                            mPopulationControl;
-    ::ll::TypedStorage<8, 24, ::std::vector<::ActorSpawnConditionData>> mSpawnConditions;
+    ::SemVersion                             mFormatVersion;
+    ::std::string                            mIdentifier;
+    ::std::string                            mPopulationControl;
+    ::std::vector<::ActorSpawnConditionData> mSpawnConditions;
     // NOLINTEND
-
-public:
-    // prevent constructor by default
-    ActorSpawnRuleData();
 
 public:
     // member functions
     // NOLINTBEGIN
     MCNAPI ActorSpawnRuleData(::ActorSpawnRuleData const&);
 
-    MCNAPI ::ActorSpawnRuleData& operator=(::ActorSpawnRuleData&&);
-
-    MCNAPI ::ActorSpawnRuleData& operator=(::ActorSpawnRuleData const&);
-
     MCNAPI ~ActorSpawnRuleData();
+
+#if !defined(LL_PLAT_A)
+    MCNAPI ::ActorSpawnRuleData& operator=(::ActorSpawnRuleData const&);
+#endif
+
+    MCNAPI ::ActorSpawnRuleData& operator=(::ActorSpawnRuleData&&);
+    // NOLINTEND
+
+public:
+    // prevent constructor by default
+    // NOLINTBEGIN
+#if defined(LL_PLAT_A)
+    ActorSpawnRuleData& operator=(ActorSpawnRuleData const&);
+#endif
     // NOLINTEND
 
 public:
     // constructor thunks
     // NOLINTBEGIN
-    MCNAPI void* $ctor(::ActorSpawnRuleData const&);
+    MCNAPI void* $constructor(::ActorSpawnRuleData const&);
     // NOLINTEND
 
 public:
     // destructor thunk
     // NOLINTBEGIN
-    MCNAPI void $dtor();
+    MCNAPI void $destructor();
     // NOLINTEND
 };

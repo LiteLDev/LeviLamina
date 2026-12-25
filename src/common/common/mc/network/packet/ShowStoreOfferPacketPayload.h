@@ -10,7 +10,15 @@ struct ShowStoreOfferPacketPayload {
 public:
     // member variables
     // NOLINTBEGIN
-    ::ll::TypedStorage<8, 16, ::mce::UUID>                 mOfferId;
-    ::ll::TypedStorage<1, 1, ::ShowStoreOfferRedirectType> mRedirectType;
+    ::mce::UUID                  mOfferId;
+    ::ShowStoreOfferRedirectType mRedirectType;
+    // NOLINTEND
+
+public:
+    // special member functions without symbols
+    // NOLINTBEGIN
+    ShowStoreOfferPacketPayload() = default;
+
+    ShowStoreOfferPacketPayload(::mce::UUID, ::ShowStoreOfferRedirectType);
     // NOLINTEND
 };

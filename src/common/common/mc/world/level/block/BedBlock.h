@@ -15,6 +15,9 @@ class BlockSource;
 class IConstBlockSource;
 class ItemInstance;
 class Player;
+#if defined(LL_PLAT_A)
+class Vec3;
+#endif
 namespace BlockEvents { class BlockEntityFallOnEvent; }
 namespace BlockEvents { class BlockPlaceEvent; }
 namespace BlockEvents { class BlockPlayerInteractEvent; }
@@ -22,10 +25,6 @@ namespace mce { class Color; }
 // clang-format on
 
 class BedBlock : public ::BlockType {
-public:
-    // prevent constructor by default
-    BedBlock();
-
 public:
     // virtual functions
     // NOLINTBEGIN
@@ -65,6 +64,8 @@ public:
         /*override*/;
 
     virtual float getBounciness(::IConstBlockSource const&, ::BlockPos const&) const /*override*/;
+
+    virtual ~BedBlock() /*override*/ = default;
     // NOLINTEND
 
 public:
@@ -76,13 +77,35 @@ public:
 
     MCNAPI void onPlace(::BlockEvents::BlockPlaceEvent& eventData) const;
 
-    MCAPI void use(::BlockEvents::BlockPlayerInteractEvent& eventData) const;
+    LL_PLATVAL_CA(MCAPI, MCNAPI) void use(::BlockEvents::BlockPlayerInteractEvent& eventData) const;
+    // NOLINTEND
+
+public:
+    // prevent constructor by default
+    // NOLINTBEGIN
+    BedBlock();
+    // NOLINTEND
+
+public:
+    // static functions
+    // NOLINTBEGIN
+#if defined(LL_PLAT_A)
+    MCNAPI static ::std::optional<::BlockPos> findWakeupPosition(
+        ::BlockSource const&           region,
+        ::BlockPos const&              pos,
+        ::std::optional<::Vec3> const& enteredBedPos
+    );
+
+    MCNAPI static float getSleepRotation(::Block const& block);
+
+    MCNAPI static bool isBedBlock(::BlockType const& blockType);
+#endif
     // NOLINTEND
 
 public:
     // constructor thunks
     // NOLINTBEGIN
-    MCNAPI void* $ctor(::std::string const& nameId, int id);
+    MCNAPI void* $constructor(::std::string const& nameId, int id);
     // NOLINTEND
 
 public:
@@ -119,13 +142,11 @@ public:
     MCNAPI ::mce::Color $getMapColor(::BlockSource& source, ::BlockPos const& pos, ::Block const& block) const;
 
     MCNAPI float $getBounciness(::IConstBlockSource const&, ::BlockPos const&) const;
-
-
     // NOLINTEND
 
 public:
     // vftables
     // NOLINTBEGIN
-    MCAPI static void** $vftable();
+    LL_PLATVAL_CA(MCAPI, MCNAPI) static void** $vftable();
     // NOLINTEND
 };

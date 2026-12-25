@@ -15,6 +15,7 @@ struct PlayerContainerRefresher;
 // clang-format on
 
 namespace DynamicContainerTrackerFactory {
+
 // functions
 // NOLINTBEGIN
 MCNAPI ::std::shared_ptr<::DynamicContainerTracker> createDynamicContainerTracker(

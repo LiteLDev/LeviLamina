@@ -7,5 +7,5 @@ enum class LogLevel : uint {
     Inform  = 1,
     Warning = 2,
     Error   = 3,
-    Count   = 4,
+    COUNT   = 4,
 };

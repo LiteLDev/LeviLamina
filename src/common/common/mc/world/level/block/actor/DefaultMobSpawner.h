@@ -15,23 +15,59 @@ class DefaultMobSpawner : public ::BaseMobSpawner {
 public:
     // member variables
     // NOLINTBEGIN
-    ::ll::TypedStorage<8, 8, ::MobSpawnerBlockActor*> mOwner;
+    ::MobSpawnerBlockActor* mOwner;
     // NOLINTEND
 
 public:
     // virtual functions
     // NOLINTBEGIN
-    virtual ~DefaultMobSpawner() /*override*/ = default;
+    virtual ~DefaultMobSpawner() /*override*/;
 
     virtual ::BlockPos const& getPos() /*override*/;
+    // NOLINTEND
+
+public:
+    // member functions
+    // NOLINTBEGIN
+#if defined(LL_PLAT_A)
+    MCNAPI explicit DefaultMobSpawner(::MobSpawnerBlockActor* owner);
+#endif
+    // NOLINTEND
+
+public:
+    // special member functions without symbols
+    // NOLINTBEGIN
+#if !defined(LL_PLAT_A)
+    explicit DefaultMobSpawner(::MobSpawnerBlockActor* owner);
+#endif
+    // NOLINTEND
+
+public:
+    // prevent constructor by default
+    // NOLINTBEGIN
+    DefaultMobSpawner();
+    // NOLINTEND
+
+public:
+    // constructor thunks
+    // NOLINTBEGIN
+#if defined(LL_PLAT_A)
+    MCNAPI void* $constructor(::MobSpawnerBlockActor* owner);
+#endif
+    // NOLINTEND
+
+public:
+    // destructor thunk
+    // NOLINTBEGIN
+#if defined(LL_PLAT_A)
+    MCNAPI void $destructor();
+#endif
     // NOLINTEND
 
 public:
     // virtual function thunks
     // NOLINTBEGIN
     MCNAPI ::BlockPos const& $getPos();
-
-
     // NOLINTEND
 
 public:

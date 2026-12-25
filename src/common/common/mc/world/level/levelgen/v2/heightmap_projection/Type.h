@@ -5,9 +5,9 @@
 namespace br::worldgen::HeightmapProjection {
 
 enum class Type : uchar {
-    None           = 0,
-    WorldSurfaceWg = 1,
-    OceanFloorWg   = 2,
+    NONE             = 0,
+    WORLD_SURFACE_WG = 1,
+    OCEAN_FLOOR_WG   = 2,
 };
 
 }

@@ -8,15 +8,10 @@ struct TextFilterResult {
 public:
     // member variables
     // NOLINTBEGIN
-    ::ll::UntypedStorage<8, 24> mUnk2e782b;
-    ::ll::UntypedStorage<8, 24> mUnk5bb2fe;
-    ::ll::UntypedStorage<8, 24> mUnk44ec71;
+    ::ll::UntypedStorage<8, 24> mUnkca9cbe;
+    ::ll::UntypedStorage<8, 24> mUnk50401f;
+    ::ll::UntypedStorage<8, 24> mUnkcac63f;
     // NOLINTEND
-
-public:
-    // prevent constructor by default
-    TextFilterResult& operator=(TextFilterResult const&);
-    TextFilterResult();
 
 public:
     // member functions
@@ -27,15 +22,22 @@ public:
     // NOLINTEND
 
 public:
+    // prevent constructor by default
+    // NOLINTBEGIN
+    TextFilterResult& operator=(TextFilterResult const&);
+    TextFilterResult();
+    // NOLINTEND
+
+public:
     // constructor thunks
     // NOLINTBEGIN
-    MCNAPI void* $ctor(::Safety::TextFilterResult const&);
+    MCNAPI void* $constructor(::Safety::TextFilterResult const&);
     // NOLINTEND
 
 public:
     // destructor thunk
     // NOLINTBEGIN
-    MCNAPI void $dtor();
+    MCNAPI void $destructor();
     // NOLINTEND
 };
 

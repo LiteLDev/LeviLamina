@@ -14,12 +14,26 @@ struct SurfaceMaterialAttributes : public ::BiomeComponentBase {
 public:
     // member variables
     // NOLINTBEGIN
-    ::ll::TypedStorage<8, 8, ::Block const*> mTop;
-    ::ll::TypedStorage<8, 8, ::Block const*> mMid;
-    ::ll::TypedStorage<8, 8, ::Block const*> mSeaFloor;
-    ::ll::TypedStorage<8, 8, ::Block const*> mFoundation;
-    ::ll::TypedStorage<8, 8, ::Block const*> mSea;
-    ::ll::TypedStorage<4, 4, int>            mSeaFloorDepth;
+    ::Block const* mTop;
+    ::Block const* mMid;
+    ::Block const* mSeaFloor;
+    ::Block const* mFoundation;
+    ::Block const* mSea;
+    int            mSeaFloorDepth;
+    // NOLINTEND
+
+public:
+    // virtual functions
+    // NOLINTBEGIN
+    virtual ~SurfaceMaterialAttributes() /*override*/ = default;
+    // NOLINTEND
+
+public:
+    // special member functions without symbols
+    // NOLINTBEGIN
+    SurfaceMaterialAttributes() = default;
+
+    SurfaceMaterialAttributes(::Block const*, ::Block const*, ::Block const*, ::Block const*, ::Block const*, int);
     // NOLINTEND
 
 public:

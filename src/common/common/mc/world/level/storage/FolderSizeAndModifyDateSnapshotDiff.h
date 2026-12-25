@@ -20,15 +20,9 @@ public:
     // NOLINTEND
 
 public:
-    // prevent constructor by default
-    FolderSizeAndModifyDateSnapshotDiff& operator=(FolderSizeAndModifyDateSnapshotDiff const&);
-    FolderSizeAndModifyDateSnapshotDiff(FolderSizeAndModifyDateSnapshotDiff const&);
-    FolderSizeAndModifyDateSnapshotDiff();
-
-public:
     // member functions
     // NOLINTBEGIN
-#ifdef LL_PLAT_C
+#if !defined(LL_PLAT_S)
     MCNAPI FolderSizeAndModifyDateSnapshotDiff(
         ::FolderSizeAndModifyDateSnapshot const& older,
         ::FolderSizeAndModifyDateSnapshot const& newer
@@ -37,10 +31,38 @@ public:
     // NOLINTEND
 
 public:
+    // special member functions without symbols
+    // NOLINTBEGIN
+#if defined(LL_PLAT_S)
+    FolderSizeAndModifyDateSnapshotDiff(
+        ::FolderSizeAndModifyDateSnapshot const& older,
+        ::FolderSizeAndModifyDateSnapshot const& newer
+    );
+#endif
+
+    FolderSizeAndModifyDateSnapshotDiff(::FolderSizeAndModifyDateSnapshotDiff const&) = default;
+
+    FolderSizeAndModifyDateSnapshotDiff(::FolderSizeAndModifyDateSnapshotDiff&&) = default;
+
+    ~FolderSizeAndModifyDateSnapshotDiff() = default;
+
+    ::FolderSizeAndModifyDateSnapshotDiff& operator=(::FolderSizeAndModifyDateSnapshotDiff const&) = default;
+
+    ::FolderSizeAndModifyDateSnapshotDiff& operator=(::FolderSizeAndModifyDateSnapshotDiff&&) = default;
+    // NOLINTEND
+
+public:
+    // prevent constructor by default
+    // NOLINTBEGIN
+    FolderSizeAndModifyDateSnapshotDiff();
+    // NOLINTEND
+
+public:
     // constructor thunks
     // NOLINTBEGIN
-#ifdef LL_PLAT_C
-    MCNAPI void* $ctor(::FolderSizeAndModifyDateSnapshot const& older, ::FolderSizeAndModifyDateSnapshot const& newer);
+#if !defined(LL_PLAT_S)
+    MCNAPI void*
+    $constructor(::FolderSizeAndModifyDateSnapshot const& older, ::FolderSizeAndModifyDateSnapshot const& newer);
 #endif
     // NOLINTEND
 };

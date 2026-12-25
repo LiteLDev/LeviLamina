@@ -15,24 +15,32 @@ struct ContainerValidationSlotInfo {
 public:
     // member variables
     // NOLINTBEGIN
-    ::ll::TypedStorage<4, 16, ::ContainerValidationSlotData>                      mSlotData;
-    ::ll::TypedStorage<8, 16, ::std::shared_ptr<::SimpleSparseContainer>>         mContainer;
-    ::ll::TypedStorage<8, 16, ::std::shared_ptr<::ContainerValidationBase const>> mValidator;
+    ::ContainerValidationSlotData                      mSlotData;
+    ::std::shared_ptr<::SimpleSparseContainer>         mContainer;
+    ::std::shared_ptr<::ContainerValidationBase const> mValidator;
     // NOLINTEND
 
 public:
     // member functions
     // NOLINTBEGIN
-#ifdef LL_PLAT_C
-    MCAPI ~ContainerValidationSlotInfo();
-#endif
+    LL_PLATVAL_SC(MCNAPI, MCAPI) ~ContainerValidationSlotInfo();
+    // NOLINTEND
+
+public:
+    // special member functions without symbols
+    // NOLINTBEGIN
+    ContainerValidationSlotInfo() = default;
+
+    ContainerValidationSlotInfo(
+        ::ContainerValidationSlotData const&,
+        ::std::shared_ptr<::SimpleSparseContainer>,
+        ::std::shared_ptr<::ContainerValidationBase const>
+    );
     // NOLINTEND
 
 public:
     // destructor thunk
     // NOLINTBEGIN
-#ifdef LL_PLAT_C
-    MCAPI void $dtor();
-#endif
+    LL_PLATVAL_SC(MCNAPI, MCFOLD) void $destructor();
     // NOLINTEND
 };

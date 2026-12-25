@@ -20,24 +20,15 @@ class VoxelShape {
 public:
     // member variables
     // NOLINTBEGIN
-    ::ll::TypedStorage<8, 80, ::VoxelShapes::Cells>               mCells;
-    ::ll::TypedStorage<8, 64, ::Bedrock::small_vector<float, 12>> mXCoords;
-    ::ll::TypedStorage<8, 64, ::Bedrock::small_vector<float, 12>> mYCoords;
-    ::ll::TypedStorage<8, 64, ::Bedrock::small_vector<float, 12>> mZCoords;
+    ::VoxelShapes::Cells               mCells;
+    ::Bedrock::small_vector<float, 12> mXCoords;
+    ::Bedrock::small_vector<float, 12> mYCoords;
+    ::Bedrock::small_vector<float, 12> mZCoords;
     // NOLINTEND
-
-public:
-    // prevent constructor by default
-    VoxelShape& operator=(VoxelShape const&);
-    VoxelShape();
 
 public:
     // member functions
     // NOLINTBEGIN
-    MCNAPI VoxelShape(::VoxelShapes::VoxelShape&&);
-
-    MCNAPI VoxelShape(::VoxelShapes::VoxelShape const&);
-
     MCNAPI VoxelShape(
         ::VoxelShapes::Cells               cells,
         ::Bedrock::small_vector<float, 12> xCoords,
@@ -45,15 +36,32 @@ public:
         ::Bedrock::small_vector<float, 12> zCoords
     );
 
+    MCNAPI VoxelShape(::VoxelShapes::VoxelShape const&);
+
+    MCNAPI VoxelShape(::VoxelShapes::VoxelShape&&);
+
+    LL_PLATVAL_CA(MCAPI, MCNAPI) ~VoxelShape();
+
     MCNAPI ::VoxelShapes::VoxelShape computeFaceShape(uchar face) const;
+
+#if defined(LL_PLAT_A)
+    MCNAPI bool isEmpty() const;
+
+    MCNAPI bool isUnitCube() const;
+#endif
 
     MCNAPI ::VoxelShapes::VoxelShape& operator=(::VoxelShapes::VoxelShape&&);
 
     MCNAPI bool operator==(::VoxelShapes::VoxelShape const& rhs) const;
 
     MCNAPI ::VoxelShapes::SerializableVoxelShape toSerializable() const;
+    // NOLINTEND
 
-    MCAPI ~VoxelShape();
+public:
+    // prevent constructor by default
+    // NOLINTBEGIN
+    VoxelShape& operator=(VoxelShape const&);
+    VoxelShape();
     // NOLINTEND
 
 public:
@@ -64,11 +72,13 @@ public:
 
     MCNAPI static ::VoxelShapes::VoxelShape createEmptyShape();
 
+#if !defined(LL_PLAT_A)
     MCNAPI static ::VoxelShapes::VoxelShape createShapeFromAabbs(::gsl::span<::AABB const> boxes);
+#endif
 
     MCNAPI static ::VoxelShapes::VoxelShape fromSerializable(::VoxelShapes::SerializableVoxelShape const& serializable);
 
-#ifdef LL_PLAT_C
+#if !defined(LL_PLAT_S)
     MCNAPI static bool joinIsNotEmpty(
         ::VoxelShapes::VoxelShape const& first,
         ::VoxelShapes::VoxelShape const& second,
@@ -90,12 +100,18 @@ public:
         ::Vec3 const&             rotationPivot,
         ::Vec3 const&             translation
     );
+
+#if defined(LL_PLAT_A)
+    MCNAPI static ::VoxelShapes::VoxelShape createShapeFromAabbs(::gsl::span<::AABB const> boxes);
+#endif
     // NOLINTEND
 
 public:
     // static variables
     // NOLINTBEGIN
+#if !defined(LL_PLAT_A)
     MCNAPI static ::VoxelShapes::VoxelShape const& emptyShape();
+#endif
 
     MCNAPI static ::VoxelShapes::VoxelShape const& unitCubeShape();
     // NOLINTEND
@@ -103,22 +119,22 @@ public:
 public:
     // constructor thunks
     // NOLINTBEGIN
-    MCNAPI void* $ctor(::VoxelShapes::VoxelShape&&);
-
-    MCNAPI void* $ctor(::VoxelShapes::VoxelShape const&);
-
-    MCNAPI void* $ctor(
+    MCNAPI void* $constructor(
         ::VoxelShapes::Cells               cells,
         ::Bedrock::small_vector<float, 12> xCoords,
         ::Bedrock::small_vector<float, 12> yCoords,
         ::Bedrock::small_vector<float, 12> zCoords
     );
+
+    MCNAPI void* $constructor(::VoxelShapes::VoxelShape const&);
+
+    MCNAPI void* $constructor(::VoxelShapes::VoxelShape&&);
     // NOLINTEND
 
 public:
     // destructor thunk
     // NOLINTBEGIN
-    MCAPI void $dtor();
+    LL_PLATVAL_CA(MCAPI, MCNAPI) void $destructor();
     // NOLINTEND
 };
 

@@ -6,23 +6,20 @@ struct MobSpawnHerdInfo {
 public:
     // member variables
     // NOLINTBEGIN
-    ::ll::TypedStorage<4, 4, uint>           mMinCount;
-    ::ll::TypedStorage<4, 4, uint>           mMaxCount;
-    ::ll::TypedStorage<4, 4, uint>           mHerdEventSkipCount;
-    ::ll::TypedStorage<4, 4, uint>           mInitialEventCount;
-    ::ll::TypedStorage<8, 32, ::std::string> mInitialEvent;
-    ::ll::TypedStorage<8, 32, ::std::string> mHerdEvent;
+    uint          mMinCount;
+    uint          mMaxCount;
+    uint          mHerdEventSkipCount;
+    uint          mInitialEventCount;
+    ::std::string mInitialEvent;
+    ::std::string mHerdEvent;
     // NOLINTEND
-
-public:
-    // prevent constructor by default
-    MobSpawnHerdInfo& operator=(MobSpawnHerdInfo const&);
-    MobSpawnHerdInfo();
 
 public:
     // member functions
     // NOLINTBEGIN
+#if !defined(LL_PLAT_A)
     MCNAPI MobSpawnHerdInfo(::MobSpawnHerdInfo const&);
+#endif
 
     MCNAPI MobSpawnHerdInfo(
         uint                 min,
@@ -37,11 +34,32 @@ public:
     // NOLINTEND
 
 public:
+    // special member functions without symbols
+    // NOLINTBEGIN
+    MobSpawnHerdInfo(uint, uint, ::std::string const&, uint);
+    // NOLINTEND
+
+public:
+    // prevent constructor by default
+    // NOLINTBEGIN
+#if !defined(LL_PLAT_A)
+    MobSpawnHerdInfo& operator=(MobSpawnHerdInfo const&);
+    MobSpawnHerdInfo();
+#endif
+
+#if defined(LL_PLAT_A)
+    MobSpawnHerdInfo();
+#endif
+    // NOLINTEND
+
+public:
     // constructor thunks
     // NOLINTBEGIN
-    MCNAPI void* $ctor(::MobSpawnHerdInfo const&);
+#if !defined(LL_PLAT_A)
+    MCNAPI void* $constructor(::MobSpawnHerdInfo const&);
+#endif
 
-    MCNAPI void* $ctor(
+    MCNAPI void* $constructor(
         uint                 min,
         uint                 max,
         ::std::string const& initialEvent,
@@ -54,6 +72,6 @@ public:
 public:
     // destructor thunk
     // NOLINTBEGIN
-    MCNAPI void $dtor();
+    MCNAPI void $destructor();
     // NOLINTEND
 };

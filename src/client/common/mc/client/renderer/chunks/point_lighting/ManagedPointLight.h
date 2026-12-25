@@ -14,14 +14,52 @@ struct ManagedPointLight {
 public:
     // member variables
     // NOLINTBEGIN
-    ::ll::TypedStorage<8, 48, ::mce::PointLightParameters> mLightParameters;
-    ::ll::TypedStorage<
-        8,
-        208,
-        ::std::variant<::PointLighting::BakedLightResources, ::PointLighting::AnalyticLightResources>>
-                                                                                          mResources;
-    ::ll::TypedStorage<8, 224, ::std::optional<::PointLighting::TransitioningLightState>> mTransitionState;
-    ::ll::TypedStorage<4, 4, float>                                                       mScore;
+    ::mce::PointLightParameters                                                                   mLightParameters;
+    ::std::variant<::PointLighting::BakedLightResources, ::PointLighting::AnalyticLightResources> mResources;
+    ::std::optional<::PointLighting::TransitioningLightState>                                     mTransitionState;
+    float                                                                                         mScore;
+    // NOLINTEND
+
+public:
+    // member functions
+    // NOLINTBEGIN
+    MCNAPI ~ManagedPointLight();
+
+#if defined(LL_PLAT_C)
+    MCNAPI ::PointLighting::ManagedPointLight& operator=(::PointLighting::ManagedPointLight&&);
+#endif
+
+#if defined(LL_PLAT_A)
+    MCNAPI ManagedPointLight(::PointLighting::ManagedPointLight const&);
+#endif
+    // NOLINTEND
+
+public:
+    // prevent constructor by default
+    // NOLINTBEGIN
+#if defined(LL_PLAT_C)
+    ManagedPointLight& operator=(ManagedPointLight const&);
+    ManagedPointLight();
+    ManagedPointLight(ManagedPointLight const&);
+#endif
+
+#if defined(LL_PLAT_A)
+    ManagedPointLight& operator=(ManagedPointLight const&);
+#endif
+    // NOLINTEND
+
+public:
+    // constructor thunks
+    // NOLINTBEGIN
+#if defined(LL_PLAT_A)
+    MCNAPI void* $constructor(::PointLighting::ManagedPointLight const&);
+#endif
+    // NOLINTEND
+
+public:
+    // destructor thunk
+    // NOLINTBEGIN
+    MCNAPI void $destructor();
     // NOLINTEND
 };
 

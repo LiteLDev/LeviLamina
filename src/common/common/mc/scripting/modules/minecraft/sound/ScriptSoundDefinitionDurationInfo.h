@@ -13,7 +13,7 @@ struct ScriptSoundDefinitionDurationInfo {
 public:
     // member variables
     // NOLINTBEGIN
-    ::ll::TypedStorage<4, 4, float> mDuration;
+    float mDuration;
     // NOLINTEND
 
 public:

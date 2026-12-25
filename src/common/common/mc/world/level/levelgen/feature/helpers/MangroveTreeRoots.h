@@ -22,22 +22,22 @@ class MangroveTreeRoots : public ::ITreeRoot {
 public:
     // member variables
     // NOLINTBEGIN
-    ::ll::TypedStorage<4, 4, int>                                  mMaxRootWidth;
-    ::ll::TypedStorage<4, 4, int>                                  mMaxRootLength;
-    ::ll::TypedStorage<4, 8, ::IntRange>                           mYOffset;
-    ::ll::TypedStorage<4, 12, ::ChanceInformation>                 mAboveRootBlockChance;
-    ::ll::TypedStorage<8, 176, ::BlockDescriptor>                  mRootBlockDescriptor;
-    ::ll::TypedStorage<8, 176, ::BlockDescriptor>                  mAboveRootBlockDescriptor;
-    ::ll::TypedStorage<8, 176, ::BlockDescriptor>                  mMuddyRootBlockDescriptor;
-    ::ll::TypedStorage<8, 176, ::BlockDescriptor>                  mMudBlockDescriptor;
-    ::ll::TypedStorage<8, 24, ::std::vector<::BlockDescriptor>>    mRootsMayGrowThrough;
-    ::ll::TypedStorage<8, 224, ::TreeHelper::AttachableDecoration> mDecoration;
+    int                                mMaxRootWidth;
+    int                                mMaxRootLength;
+    ::IntRange                         mYOffset;
+    ::ChanceInformation                mAboveRootBlockChance;
+    ::BlockDescriptor                  mRootBlockDescriptor;
+    ::BlockDescriptor                  mAboveRootBlockDescriptor;
+    ::BlockDescriptor                  mMuddyRootBlockDescriptor;
+    ::BlockDescriptor                  mMudBlockDescriptor;
+    ::std::vector<::BlockDescriptor>   mRootsMayGrowThrough;
+    ::TreeHelper::AttachableDecoration mDecoration;
     // NOLINTEND
 
 public:
     // virtual functions
     // NOLINTBEGIN
-    virtual ~MangroveTreeRoots() /*override*/ = default;
+    virtual ~MangroveTreeRoots() /*override*/;
 
     virtual ::std::optional<::BlockPos> placeRoots(
         ::IBlockWorldGenAPI& target,
@@ -52,6 +52,20 @@ public:
 public:
     // member functions
     // NOLINTBEGIN
+#if !defined(LL_PLAT_A)
+    MCNAPI bool _simulateRoots(
+        ::IBlockWorldGenAPI&            target,
+        ::Random&                       random,
+        ::BlockPos const&               rootPos,
+        ::BlockPos const&               newOrigin,
+        uchar                           dir,
+        ::std::vector<::BlockPos>*      rootPositions,
+        int                             layer,
+        ::TreeHelper::TreeParams const& treeParams
+    ) const;
+#endif
+
+#if defined(LL_PLAT_A)
     MCNAPI bool _simulateRoots(
         ::IBlockWorldGenAPI&            target,
         ::Random&                       random,
@@ -62,6 +76,13 @@ public:
         int                             layer,
         ::TreeHelper::TreeParams const& treeParams
     ) const;
+#endif
+    // NOLINTEND
+
+public:
+    // destructor thunk
+    // NOLINTBEGIN
+    MCNAPI void $destructor();
     // NOLINTEND
 
 public:
@@ -75,7 +96,13 @@ public:
         ::RenderParams&,
         ::TreeHelper::TreeParams const& treeParams
     ) const;
+    // NOLINTEND
 
-
+public:
+    // vftables
+    // NOLINTBEGIN
+#if defined(LL_PLAT_A)
+    MCNAPI static void** $vftable();
+#endif
     // NOLINTEND
 };

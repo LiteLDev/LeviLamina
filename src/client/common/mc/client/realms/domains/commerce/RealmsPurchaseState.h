@@ -4,6 +4,12 @@
 
 namespace Realms {
 
-enum class RealmsPurchaseState : int {};
+enum class RealmsPurchaseState : int {
+    Idle       = 0,
+    InProgress = 1,
+    Completed  = 2,
+    Failed     = 3,
+    Blocked    = 4,
+};
 
 }

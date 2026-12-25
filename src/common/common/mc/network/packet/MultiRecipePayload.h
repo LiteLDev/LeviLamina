@@ -15,7 +15,7 @@ struct MultiRecipePayload {
 public:
     // member variables
     // NOLINTBEGIN
-    ::ll::TypedStorage<8, 16, ::mce::UUID>  mUuid;
-    ::ll::TypedStorage<4, 4, ::RecipeNetId> mNetId;
+    ::mce::UUID   mUuid;
+    ::RecipeNetId mNetId;
     // NOLINTEND
 };

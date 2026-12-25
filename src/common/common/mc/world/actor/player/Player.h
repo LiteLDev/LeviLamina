@@ -12,25 +12,37 @@
 #include "mc/deps/core/math/Vec3.h"
 #include "mc/deps/core/platform/BuildPlatform.h"
 #include "mc/deps/core/timing/Stopwatch.h"
-#include "mc/deps/core/utility/DefaultSmallOptionalTraits.h"
 #include "mc/deps/core/utility/NonOwnerPointer.h"
-#include "mc/deps/core/utility/SmallOptional.h"
-#include "mc/deps/core/utility/optional_ref.h"
-#include "mc/deps/core/utility/pub_sub/Publisher.h"
 #include "mc/deps/game_refs/OwnerPtr.h"
+#if defined(LL_PLAT_A)
+#include "mc/deps/game_refs/StackRefResult.h"
+#include "mc/deps/shared_types/legacy/ContainerType.h"
+#endif
 #include "mc/deps/shared_types/legacy/LevelSoundEvent.h"
 #include "mc/deps/shared_types/legacy/actor/ActorDamageCause.h"
 #include "mc/deps/shared_types/legacy/actor/ArmorSlot.h"
+#if !defined(LL_PLAT_S)
 #include "mc/entity/components/PlayerPositionModeComponent.h"
+#endif
 #include "mc/legacy/ActorUniqueID.h"
+#if defined(LL_PLAT_A)
+#include "mc/platform/brstd/copyable_function.h"
+#include "mc/platform/brstd/function_ref.h"
+#endif
 #include "mc/server/commands/CommandPermissionLevel.h"
 #include "mc/server/commands/PlayerPermissionLevel.h"
+#if defined(LL_PLAT_A)
+#include "mc/world/ContainerID.h"
+#endif
 #include "mc/world/PlayerUIContainer.h"
 #include "mc/world/actor/ActorEvent.h"
 #include "mc/world/actor/ActorInitializationMethod.h"
 #include "mc/world/actor/ActorResetRule.h"
 #include "mc/world/actor/ActorType.h"
 #include "mc/world/actor/Mob.h"
+#if defined(LL_PLAT_A)
+#include "mc/world/actor/MobSpawnMethod.h"
+#endif
 #include "mc/world/actor/bhave/BehaviorStatus.h"
 #include "mc/world/actor/player/AbilitiesIndex.h"
 #include "mc/world/actor/player/ActorInteractionHandResult.h"
@@ -43,7 +55,6 @@
 #include "mc/world/inventory/transaction/InventoryTransactionManager.h"
 #include "mc/world/item/HandSlot.h"
 #include "mc/world/item/ItemGroup.h"
-#include "mc/world/item/ItemInstance.h"
 #include "mc/world/item/ItemUseMethod.h"
 #include "mc/world/level/BlockPos.h"
 #include "mc/world/level/GameType.h"
@@ -55,6 +66,9 @@ class AABB;
 class Actor;
 class ActorDamageSource;
 class ActorHurtResult;
+#if defined(LL_PLAT_A)
+class ActorOwnerComponent;
+#endif
 class Agent;
 class AnimationComponent;
 class Attribute;
@@ -70,15 +84,24 @@ class ComplexInventoryTransaction;
 class CompoundTag;
 class Container;
 class ContainerManagerModel;
+#if defined(LL_PLAT_A)
+class CreativeItemRegistry;
+#endif
 class DataLoadHelper;
 class EnderChestContainer;
 class EntityContext;
+class FrameUpdateContextBase;
 class GameMode;
 class GetCollisionShapeInterface;
 class HashedString;
 class HudContainerManagerModel;
 class IConstBlockSource;
 class IContainerManager;
+#if defined(LL_PLAT_A)
+class IContainerRegistryAccess;
+class IContainerRegistryTracker;
+class IDynamicContainerSerialization;
+#endif
 class ILevel;
 class IMinecraftEventing;
 class ISparseContainerSetListener;
@@ -86,6 +109,7 @@ class InteractionResult;
 class InventoryTransaction;
 class Item;
 class ItemDescriptor;
+class ItemInstance;
 class ItemStack;
 class ItemStackBase;
 class ItemStackNetManagerBase;
@@ -95,21 +119,34 @@ class NetworkChunkPublisher;
 class NetworkIdentifier;
 class Packet;
 class PacketSender;
+#if !defined(LL_PLAT_S)
 class PersonaPiece;
+#endif
 class PlayerEventCoordinator;
 class PlayerInventory;
+class PlayerListener;
 class PlayerRespawnRandomizer;
 class ResolvedTextObject;
 class SerializedSkinRef;
 class SubChunkPos;
 class TextObjectRoot;
 class Vec2;
+namespace Bedrock { template <typename T0, typename T1> class SmallOptional; }
+namespace Bedrock { template <typename T0> struct DefaultSmallOptionalTraits; }
+namespace Bedrock::PubSub { template <typename T0, typename T1, auto T2> class Publisher; }
+namespace Bedrock::PubSub::ThreadModel { struct SingleThreaded; }
+namespace Editor { class IEditorPlayer; }
+namespace mce { class Color; }
+namespace mce { class UUID; }
 struct AABBShapeComponent;
 struct ActorRotationComponent;
 struct BiomeIdType;
 struct HurtParameters;
 struct INpcDialogueData;
 struct PlayerAuthenticationInfo;
+#if defined(LL_PLAT_A)
+struct PlayerComponent;
+#endif
 struct PlayerDestroyProgressCacheComponent;
 struct PlayerMovementSettings;
 struct PlayerPartyInfo;
@@ -117,12 +154,7 @@ struct SoundEventIdentifier;
 struct StateVectorComponent;
 struct Tick;
 struct VariantParameterList;
-namespace Bedrock::PubSub::ThreadModel { struct SingleThreaded; }
-namespace Editor { class IEditorPlayer; }
-namespace mce { class Color; }
-namespace mce { class UUID; }
-class FrameUpdateContextBase;
-class PlayerListener;
+template <typename T0> class optional_ref;
 // clang-format on
 
 class ConnectionRequest;
@@ -159,22 +191,28 @@ public:
         SpawnComplete                     = 8,
     };
 
+#if !defined(LL_PLAT_A)
+    using PlayerFlagIDType = schar;
+#endif
+
+    using PlayerListenerList = ::std::vector<::PlayerListener*>;
+
     struct AttackParameters {
     public:
         // AttackParameters inner types define
         enum class Sound : int {
-            None          = 0,
-            Predictive    = 1,
-            NonPredictive = 2,
+            NONE           = 0,
+            PREDICTIVE     = 1,
+            NON_PREDICTIVE = 2,
         };
 
     public:
         // member variables
         // NOLINTBEGIN
-        ::ll::TypedStorage<4, 4, ::Player::AttackParameters::Sound> mSound;
-        ::ll::TypedStorage<1, 1, bool>                              mTriggerCooldown;
-        ::ll::TypedStorage<1, 1, bool>                              mCanCrit;
-        ::ll::TypedStorage<4, 16, ::std::optional<::Vec3>>          mAimDirection;
+        ::Player::AttackParameters::Sound mSound;
+        bool                              mTriggerCooldown;
+        bool                              mCanCrit;
+        ::std::optional<::Vec3>           mAimDirection;
         // NOLINTEND
     };
 
@@ -182,17 +220,23 @@ public:
     public:
         // member variables
         // NOLINTBEGIN
-        ::ll::TypedStorage<4, 4, ::DimensionType> mRespawnDimensionId;
-        ::ll::TypedStorage<4, 12, ::Vec3>         mActualRespawnPosition;
-        ::ll::TypedStorage<4, 12, ::BlockPos>     mRequestedRespawnPosition;
-        ::ll::TypedStorage<1, 1, bool>            mHasRespawnPosition;
-        ::ll::TypedStorage<4, 12, ::BlockPos>     mSharedSpawnPosition;
-        ::ll::TypedStorage<1, 1, bool>            mRespawnReady;
-        ::ll::TypedStorage<4, 12, ::Vec3>         mPlayerPos;
-        ::ll::TypedStorage<1, 1, bool>            mIsForcedRespawn;
-        ::ll::TypedStorage<1, 1, bool>            mIsAdventure;
-        ::ll::TypedStorage<1, 1, bool>            mIsFlyingOrNotOverworld;
-        ::ll::TypedStorage<1, 1, bool>            mPositionLoadedFromSave;
+        ::DimensionType mRespawnDimensionId;
+        ::Vec3          mActualRespawnPosition;
+        ::BlockPos      mRequestedRespawnPosition;
+        bool            mHasRespawnPosition;
+        ::BlockPos      mSharedSpawnPosition;
+        bool            mRespawnReady;
+        ::Vec3          mPlayerPos;
+        bool            mIsForcedRespawn;
+        bool            mIsAdventure;
+        bool            mIsFlyingOrNotOverworld;
+        bool            mPositionLoadedFromSave;
+        // NOLINTEND
+
+    public:
+        // special member functions without symbols
+        // NOLINTBEGIN
+        CachedSpawnData() = default;
         // NOLINTEND
     };
 
@@ -200,8 +244,26 @@ public:
     public:
         // member variables
         // NOLINTBEGIN
-        ::ll::TypedStorage<4, 12, ::Vec3>                   mPosition;
-        ::ll::TypedStorage<4, 4, ::PlayerSpawnFallbackType> mSpawnFallbackType;
+        ::Vec3                    mPosition;
+        ::PlayerSpawnFallbackType mSpawnFallbackType;
+        // NOLINTEND
+
+    public:
+        // special member functions without symbols
+        // NOLINTBEGIN
+#if !defined(LL_PLAT_A)
+        FixedSpawnPositionData(::Vec3 const&, ::PlayerSpawnFallbackType);
+#endif
+
+#if defined(LL_PLAT_A)
+        FixedSpawnPositionData(::Vec3 const&, ::PlayerSpawnFallbackType const);
+#endif
+        // NOLINTEND
+
+    public:
+        // prevent constructor by default
+        // NOLINTBEGIN
+        FixedSpawnPositionData();
         // NOLINTEND
     };
 
@@ -209,8 +271,20 @@ public:
     public:
         // member variables
         // NOLINTBEGIN
-        ::ll::TypedStorage<4, 12, ::Vec3> mPosition;
-        ::ll::TypedStorage<1, 1, bool>    mIsAboveLeaves;
+        ::Vec3 mPosition;
+        bool   mIsAboveLeaves;
+        // NOLINTEND
+
+    public:
+        // special member functions without symbols
+        // NOLINTBEGIN
+        FixedSpawnPositionData_DEPRECATED(::Vec3, bool);
+        // NOLINTEND
+
+    public:
+        // prevent constructor by default
+        // NOLINTBEGIN
+        FixedSpawnPositionData_DEPRECATED();
         // NOLINTEND
     };
 
@@ -218,15 +292,11 @@ public:
     public:
         // member variables
         // NOLINTBEGIN
-        ::ll::TypedStorage<4, 12, ::BlockPos>     mSpawnBlockPos;
-        ::ll::TypedStorage<4, 12, ::BlockPos>     mPlayerPosition;
-        ::ll::TypedStorage<4, 4, ::DimensionType> mDimension;
+        ::BlockPos      mSpawnBlockPos;
+        ::BlockPos      mPlayerPosition;
+        ::DimensionType mDimension;
         // NOLINTEND
     };
-
-    using PlayerFlagIDType = schar;
-
-    using PlayerListenerList = ::std::vector<::PlayerListener*>;
 
 public:
     LLNDAPI UserEntityIdentifierComponent const& getUserEntityIdentifier() const;
@@ -328,130 +398,121 @@ public:
 public:
     // member variables
     // NOLINTBEGIN
-    ::ll::TypedStorage<8, 24, ::std::vector<ushort>>                      mFroglights;
-    ::ll::TypedStorage<4, 4, float const>                                 mSneakHeight;
-    ::ll::TypedStorage<4, 4, float const>                                 mSneakOffset;
-    ::ll::TypedStorage<4, 4, int>                                         mScore;
-    ::ll::TypedStorage<4, 4, ::BuildPlatform>                             mBuildPlatform;
-    ::ll::TypedStorage<8, 32, ::std::string>                              mUniqueName;
-    ::ll::TypedStorage<8, 32, ::std::string>                              mServerId;
-    ::ll::TypedStorage<8, 32, ::std::string>                              mSelfSignedId;
-    ::ll::TypedStorage<8, 32, ::std::string>                              mPlatformOfflineId;
-    ::ll::TypedStorage<8, 8, uint64>                                      mClientRandomId;
-    ::ll::TypedStorage<8, 32, ::std::string>                              mPlatformId;
-    ::ll::TypedStorage<8, 8, ::ActorUniqueID>                             mPendingVehicleID;
-    ::ll::TypedStorage<8, 8, ::ActorUniqueID>                             mPendingLeftShoulderPassengerID;
-    ::ll::TypedStorage<8, 8, ::ActorUniqueID>                             mPendingRightShoulderPassengerID;
-    ::ll::TypedStorage<8, 8, ::ActorUniqueID>                             mInteractTarget;
-    ::ll::TypedStorage<4, 12, ::Vec3>                                     mInteractTargetPos;
-    ::ll::TypedStorage<1, 1, bool>                                        mHasFakeInventory;
-    ::ll::TypedStorage<1, 1, bool>                                        mIsRegionSuspended;
-    ::ll::TypedStorage<1, 1, bool>                                        mUpdateMobs;
-    ::ll::TypedStorage<8, 16, ::std::shared_ptr<::ChunkViewSource>>       mChunkSource;
-    ::ll::TypedStorage<8, 16, ::std::shared_ptr<::ChunkViewSource>>       mSpawnChunkSource;
-    ::ll::TypedStorage<4, 12, ::Vec3>                                     mCapePosO;
-    ::ll::TypedStorage<4, 12, ::Vec3>                                     mCapePos;
-    ::ll::TypedStorage<8, 16, ::std::shared_ptr<::ContainerManagerModel>> mContainerManager;
-    ::ll::TypedStorage<
-        8,
-        8,
-        ::std::unique_ptr<
-            ::Bedrock::PubSub::
-                Publisher<void(::ContainerManagerModel const*), ::Bedrock::PubSub::ThreadModel::SingleThreaded, 0>>>
-                                                                             mContainerManagerSubscribers;
-    ::ll::TypedStorage<8, 8, ::std::unique_ptr<::PlayerInventory>>           mInventory;
-    ::ll::TypedStorage<4, 20, ::InventoryOptions>                            mInventoryOptions;
-    ::ll::TypedStorage<4, 12, ::FurnaceOptions>                              mFurnaceOptions;
-    ::ll::TypedStorage<4, 12, ::FurnaceOptions>                              mBlastFurnaceOptions;
-    ::ll::TypedStorage<4, 12, ::FurnaceOptions>                              mSmokerOptions;
-    ::ll::TypedStorage<4, 4, float>                                          mDistanceSinceTransformEvent;
-    ::ll::TypedStorage<8, 24, ::std::vector<::ItemInstance>>                 mCreativeItemList;
-    ::ll::TypedStorage<8, 32, ::std::string>                                 mPlatformOnlineId;
-    ::ll::TypedStorage<4, 4, ::Player::SpawnPositionState>                   mSpawnPositionState;
-    ::ll::TypedStorage<4, 4, ::Player::SpawnPositionSource>                  mSpawnPositionSource;
-    ::ll::TypedStorage<4, 12, ::Vec3>                                        mSpawnPositioningTestPosition;
-    ::ll::TypedStorage<4, 4, uint>                                           mRespawnChunkBuilderPolicyHandle;
-    ::ll::TypedStorage<4, 64, ::Player::CachedSpawnData>                     mCachedSpawnData;
-    ::ll::TypedStorage<8, 16, ::OwnerPtr<::BlockSource>>                     mSpawnBlockSource;
-    ::ll::TypedStorage<8, 56, ::Stopwatch>                                   mRespawnStopwatch_Searching;
-    ::ll::TypedStorage<4, 12, ::Vec3>                                        mRespawnOriginalPosition;
-    ::ll::TypedStorage<4, 4, ::DimensionType>                                mRespawnOriginalDimension;
-    ::ll::TypedStorage<8, 32, ::std::string>                                 mRespawnMessage;
-    ::ll::TypedStorage<1, 1, bool>                                           mRespawnReady;
-    ::ll::TypedStorage<1, 1, bool>                                           mIsInitialSpawnDone;
-    ::ll::TypedStorage<1, 1, bool>                                           mRespawningFromTheEnd;
-    ::ll::TypedStorage<1, 1, bool>                                           mPositionLoadedFromSave;
-    ::ll::TypedStorage<1, 1, bool>                                           mBlockRespawnUntilClientMessage;
-    ::ll::TypedStorage<1, 1, bool>                                           mHasSeenCredits;
-    ::ll::TypedStorage<4, 8, ::std::optional<::PlayerSpawnFallbackType>>     mSpawnFallbackType;
-    ::ll::TypedStorage<4, 16, ::std::optional<::Vec3>>                       mSpawnFallbackPosition;
-    ::ll::TypedStorage<8, 168, ::PlayerItemInUse>                            mItemInUse;
-    ::ll::TypedStorage<4, 4, ::ActorType>                                    mLastHurtBy;
-    ::ll::TypedStorage<8, 8, ::ActorUniqueID>                                mPreviousInteractEntity;
-    ::ll::TypedStorage<4, 4, int>                                            mPreviousCarriedItem;
-    ::ll::TypedStorage<4, 4, int>                                            mEmoteTicks;
-    ::ll::TypedStorage<8, 16, ::std::shared_ptr<::NetworkChunkPublisher>>    mChunkPublisherView;
-    ::ll::TypedStorage<8, 8, ::PacketSender&>                                mPacketSender;
-    ::ll::TypedStorage<8, 16, ::std::shared_ptr<::HudContainerManagerModel>> mHudContainerManagerModel;
-    ::ll::TypedStorage<8, 8, ::std::unique_ptr<::EnderChestContainer>>       mEnderChestInventory;
-    ::ll::TypedStorage<8, 24, ::std::vector<::ActorUniqueID>>                mTrackedBossIDs;
-    ::ll::TypedStorage<8, 136, ::ItemGroup>                                  mCursorSelectedItemGroup;
-    ::ll::TypedStorage<8, 440, ::PlayerUIContainer>                          mPlayerUIContainer;
-    ::ll::TypedStorage<8, 48, ::InventoryTransactionManager>                 mTransactionManager;
-    ::ll::TypedStorage<8, 8, ::std::unique_ptr<::GameMode>>                  mGameMode;
-    ::ll::TypedStorage<8, 8, ::std::unique_ptr<::PlayerRespawnRandomizer>>   mSpawnRandomizer;
-    ::ll::TypedStorage<8, 8, ::std::unique_ptr<::SerializedSkinRef>>         mSkin;
-    ::ll::TypedStorage<8, 8, ::std::unique_ptr<::ItemStackNetManagerBase>>   mItemStackNetManager;
-    ::ll::TypedStorage<8, 16, ::std::shared_ptr<::AnimationComponent>>       mUIAnimationComponent;
-    ::ll::TypedStorage<8, 16, ::std::shared_ptr<::AnimationComponent>>       mMapAnimationComponent;
-    ::ll::TypedStorage<4, 28, ::Player::PlayerSpawnPoint>                    mPlayerRespawnPoint;
-    ::ll::TypedStorage<4, 4, float>                                          mServerBuildRatio;
-    ::ll::TypedStorage<1, 1, ::SubClientId>                                  mClientId;
-    ::ll::TypedStorage<1, 1, bool>                                           mInteractDataDirty;
-    ::ll::TypedStorage<1, 1, bool>                                           mShouldClientGenerateChunks;
-    ::ll::TypedStorage<8, 24, ::std::vector<::BiomeIdType>>                  mOceanBiomes;
-    ::ll::TypedStorage<1, 1, bool>                                           mUseMapAnimationComponent;
-    ::ll::TypedStorage<1, 1, bool>                                           mIsDeferredRenderingFirstPersonObjects;
-    ::ll::TypedStorage<1, 1, bool>                                           mDestroyingBlock;
-    ::ll::TypedStorage<1, 1, bool>                                           mPlayerLevelChanged;
-    ::ll::TypedStorage<4, 4, int>                                            mPreviousLevelRequirement;
-    ::ll::TypedStorage<4, 4, int>                                            mLastLevelUpTime;
-    ::ll::TypedStorage<8, 16, ::std::shared_ptr<::AnimationComponent>>       mFirstPersonAnimationComponent;
-    ::ll::TypedStorage<8, 24, ::std::vector<::PlayerListener*>>              mListeners;
-    ::ll::TypedStorage<4, 12, ::Vec3>                                        mRespawnPositionCandidate;
-    ::ll::TypedStorage<4, 12, ::Vec3>                                        mPreDimensionTransferSpawnPosition;
-    ::ll::TypedStorage<4, 4, int>                                            mEnchantmentSeed;
-    ::ll::TypedStorage<8, 24, ::std::vector<uint>>                           mOnScreenAnimationTextures;
-    ::ll::TypedStorage<4, 4, int>                                            mOnScreenAnimationTicks;
-    ::ll::TypedStorage<4, 4, uint>                                           mChunkRadius;
-    ::ll::TypedStorage<4, 4, int>                                            mMapIndex;
-    ::ll::TypedStorage<4, 4, float>                                          mElytraVolume;
-    ::ll::TypedStorage<8, 8, uint64>                                         mElytraLoop;
-    ::ll::TypedStorage<8, 8, int64>                                          mStartedBlockingTimeStamp;
-    ::ll::TypedStorage<8, 8, int64>                                          mBlockedUsingShieldTimeStamp;
-    ::ll::TypedStorage<8, 8, int64>                                          mBlockedUsingDamagedShieldTimeStamp;
-    ::ll::TypedStorage<8, 32, ::std::string>                                 mName;
-    ::ll::TypedStorage<8, 40, ::std::optional<::std::string>>                mChatNamePrefix;
-    ::ll::TypedStorage<8, 40, ::std::optional<::std::string>>                mChatNameSuffix;
-    ::ll::TypedStorage<8, 40, ::std::optional<::std::string>>                mChatMessagePrefix;
-    ::ll::TypedStorage<8, 32, ::std::string>                                 mLastEmotePlayed;
-    ::ll::TypedStorage<8, 8, int64>                                          mEmoteEasterEggEndTime;
-    ::ll::TypedStorage<4, 4, uint>                                           mEmoteMessageCount;
-    ::ll::TypedStorage<8, 32, ::std::string>                                 mDeviceId;
-    ::ll::TypedStorage<1, 1, bool>                                           mFlagClientForBAIReset;
-    ::ll::TypedStorage<1, 1, uchar>                                          mSendPlayerOptionsFlags;
-    ::ll::TypedStorage<1, 1, bool>                                           mIsHostingPlayer;
-    ::ll::TypedStorage<1, 1, bool>                                           mPrevBlockedUsingShield;
-    ::ll::TypedStorage<1, 1, bool>                                           mPrevBlockedUsingDamagedShield;
-    ::ll::TypedStorage<1, 1, bool>                                           mUsedPotion;
-    ::ll::TypedStorage<8, 8, ::PlayerDestroyProgressCacheComponent&>         mDestroyProgressCache;
+    ::std::vector<ushort>                      mFroglights;
+    float const                                mSneakHeight;
+    float const                                mSneakOffset;
+    int                                        mScore;
+    ::BuildPlatform                            mBuildPlatform;
+    ::std::string                              mUniqueName;
+    ::std::string                              mServerId;
+    ::std::string                              mSelfSignedId;
+    ::std::string                              mPlatformOfflineId;
+    uint64                                     mClientRandomId;
+    ::std::string                              mPlatformId;
+    ::ActorUniqueID                            mPendingVehicleID;
+    ::ActorUniqueID                            mPendingLeftShoulderPassengerID;
+    ::ActorUniqueID                            mPendingRightShoulderPassengerID;
+    ::ActorUniqueID                            mInteractTarget;
+    ::Vec3                                     mInteractTargetPos;
+    bool                                       mHasFakeInventory;
+    bool                                       mIsRegionSuspended;
+    bool                                       mUpdateMobs;
+    ::std::shared_ptr<::ChunkViewSource>       mChunkSource;
+    ::std::shared_ptr<::ChunkViewSource>       mSpawnChunkSource;
+    ::Vec3                                     mCapePosO;
+    ::Vec3                                     mCapePos;
+    ::std::shared_ptr<::ContainerManagerModel> mContainerManager;
+    ::std::unique_ptr<
+        ::Bedrock::PubSub::
+            Publisher<void(::ContainerManagerModel const*), ::Bedrock::PubSub::ThreadModel::SingleThreaded, 0>>
+                                                  mContainerManagerSubscribers;
+    ::std::unique_ptr<::PlayerInventory>          mInventory;
+    ::InventoryOptions                            mInventoryOptions;
+    ::FurnaceOptions                              mFurnaceOptions;
+    ::FurnaceOptions                              mBlastFurnaceOptions;
+    ::FurnaceOptions                              mSmokerOptions;
+    float                                         mDistanceSinceTransformEvent;
+    ::std::vector<::ItemInstance>                 mCreativeItemList;
+    ::std::string                                 mPlatformOnlineId;
+    ::Player::SpawnPositionState                  mSpawnPositionState;
+    ::Player::SpawnPositionSource                 mSpawnPositionSource;
+    ::Vec3                                        mSpawnPositioningTestPosition;
+    uint                                          mRespawnChunkBuilderPolicyHandle;
+    ::Player::CachedSpawnData                     mCachedSpawnData;
+    ::OwnerPtr<::BlockSource>                     mSpawnBlockSource;
+    ::Stopwatch                                   mRespawnStopwatch_Searching;
+    ::Vec3                                        mRespawnOriginalPosition;
+    ::DimensionType                               mRespawnOriginalDimension;
+    ::std::string                                 mRespawnMessage;
+    bool                                          mRespawnReady;
+    bool                                          mIsInitialSpawnDone;
+    bool                                          mRespawningFromTheEnd;
+    bool                                          mPositionLoadedFromSave;
+    bool                                          mBlockRespawnUntilClientMessage;
+    bool                                          mHasSeenCredits;
+    ::std::optional<::PlayerSpawnFallbackType>    mSpawnFallbackType;
+    ::std::optional<::Vec3>                       mSpawnFallbackPosition;
+    ::PlayerItemInUse                             mItemInUse;
+    ::ActorType                                   mLastHurtBy;
+    ::ActorUniqueID                               mPreviousInteractEntity;
+    int                                           mPreviousCarriedItem;
+    int                                           mEmoteTicks;
+    ::std::shared_ptr<::NetworkChunkPublisher>    mChunkPublisherView;
+    ::PacketSender&                               mPacketSender;
+    ::std::shared_ptr<::HudContainerManagerModel> mHudContainerManagerModel;
+    ::std::unique_ptr<::EnderChestContainer>      mEnderChestInventory;
+    ::std::vector<::ActorUniqueID>                mTrackedBossIDs;
+    ::ItemGroup                                   mCursorSelectedItemGroup;
+    ::PlayerUIContainer                           mPlayerUIContainer;
+    ::InventoryTransactionManager                 mTransactionManager;
+    ::std::unique_ptr<::GameMode>                 mGameMode;
+    ::std::unique_ptr<::PlayerRespawnRandomizer>  mSpawnRandomizer;
+    ::std::unique_ptr<::SerializedSkinRef>        mSkin;
+    ::std::unique_ptr<::ItemStackNetManagerBase>  mItemStackNetManager;
+    ::std::shared_ptr<::AnimationComponent>       mUIAnimationComponent;
+    ::std::shared_ptr<::AnimationComponent>       mMapAnimationComponent;
+    ::Player::PlayerSpawnPoint                    mPlayerRespawnPoint;
+    float                                         mServerBuildRatio;
+    ::SubClientId                                 mClientId;
+    bool                                          mInteractDataDirty;
+    bool                                          mShouldClientGenerateChunks;
+    ::std::vector<::BiomeIdType>                  mOceanBiomes;
+    bool                                          mUseMapAnimationComponent;
+    bool                                          mIsDeferredRenderingFirstPersonObjects;
+    bool                                          mDestroyingBlock;
+    bool                                          mPlayerLevelChanged;
+    int                                           mPreviousLevelRequirement;
+    int                                           mLastLevelUpTime;
+    ::std::shared_ptr<::AnimationComponent>       mFirstPersonAnimationComponent;
+    ::std::vector<::PlayerListener*>              mListeners;
+    ::Vec3                                        mRespawnPositionCandidate;
+    ::Vec3                                        mPreDimensionTransferSpawnPosition;
+    int                                           mEnchantmentSeed;
+    ::std::vector<uint>                           mOnScreenAnimationTextures;
+    int                                           mOnScreenAnimationTicks;
+    uint                                          mChunkRadius;
+    int                                           mMapIndex;
+    float                                         mElytraVolume;
+    uint64                                        mElytraLoop;
+    int64                                         mStartedBlockingTimeStamp;
+    int64                                         mBlockedUsingShieldTimeStamp;
+    int64                                         mBlockedUsingDamagedShieldTimeStamp;
+    ::std::string                                 mName;
+    ::std::optional<::std::string>                mChatNamePrefix;
+    ::std::optional<::std::string>                mChatNameSuffix;
+    ::std::optional<::std::string>                mChatMessagePrefix;
+    ::std::string                                 mLastEmotePlayed;
+    int64                                         mEmoteEasterEggEndTime;
+    uint                                          mEmoteMessageCount;
+    ::std::string                                 mDeviceId;
+    bool                                          mFlagClientForBAIReset;
+    uchar                                         mSendPlayerOptionsFlags;
+    bool                                          mIsHostingPlayer;
+    bool                                          mPrevBlockedUsingShield;
+    bool                                          mPrevBlockedUsingDamagedShield;
+    bool                                          mUsedPotion;
+    ::PlayerDestroyProgressCacheComponent&        mDestroyProgressCache;
     // NOLINTEND
-
-public:
-    // prevent constructor by default
-    Player& operator=(Player const&);
-    Player(Player const&);
-    Player();
 
 public:
     // virtual functions
@@ -475,11 +536,7 @@ public:
 
     virtual void changeDimensionWithCredits(::DimensionType dimension);
 
-#ifdef LL_PLAT_S
-    virtual void tickWorld(::Tick const&);
-#else // LL_PLAT_C
     virtual void tickWorld(::Tick const& currentTick);
-#endif
 
     virtual void frameUpdate(::FrameUpdateContextBase& frameUpdateContextBase) = 0;
 
@@ -503,7 +560,13 @@ public:
 
     virtual bool isAutoJumpEnabled() const;
 
+#if !defined(LL_PLAT_A)
+    virtual ::Vec3 getInterpolatedRidingOffset(float, int) const /*override*/;
+#endif
+
+#if defined(LL_PLAT_A)
     virtual ::Vec3 getInterpolatedRidingOffset(float, int const) const /*override*/;
+#endif
 
     virtual void passengerTick() /*override*/;
 
@@ -521,7 +584,13 @@ public:
 
     virtual void clearVanishEnchantedItemsOnDeath() /*override*/;
 
+#if !defined(LL_PLAT_A)
+    virtual bool drop(::ItemStack const& item, bool randomly) /*override*/;
+#endif
+
+#if defined(LL_PLAT_A)
     virtual bool drop(::ItemStack const& item, bool const randomly) /*override*/;
+#endif
 
     virtual void resetRot();
 
@@ -561,32 +630,40 @@ public:
 
     virtual void openPortfolio();
 
-#ifdef LL_PLAT_S
-    virtual void openBook(int, bool, int, ::BlockActor*);
-#else // LL_PLAT_C
     virtual void openBook(int bookSlot, bool editable, int page, ::BlockActor* lectern);
-#endif
 
     virtual void openTrading(::ActorUniqueID const& uniqueID, bool useNewScreen);
 
-#ifdef LL_PLAT_S
-    virtual void openChalkboard(::ChalkboardBlockActor&, bool);
-#else // LL_PLAT_C
     virtual void openChalkboard(::ChalkboardBlockActor& chalkboard, bool showLockToggle);
-#endif
 
     virtual void openNpcInteractScreen(::std::shared_ptr<::INpcDialogueData> npc);
 
     virtual void openInventory();
 
+#if !defined(LL_PLAT_A)
+    virtual void displayChatMessage(
+        ::std::string const&           author,
+        ::std::string const&           message,
+        ::std::optional<::std::string> filteredMessage
+    );
+#endif
+
+#if defined(LL_PLAT_A)
     virtual void displayChatMessage(
         ::std::string const&                 author,
         ::std::string const&                 message,
         ::std::optional<::std::string> const filteredMessage
     );
+#endif
 
+#if !defined(LL_PLAT_A)
+    virtual void displayClientMessage(::std::string const& message, ::std::optional<::std::string> filteredMessage);
+#endif
+
+#if defined(LL_PLAT_A)
     virtual void
     displayClientMessage(::std::string const& message, ::std::optional<::std::string> const filteredMessage);
+#endif
 
     virtual void displayTextObjectMessage(
         ::TextObjectRoot const& textObject,
@@ -606,6 +683,17 @@ public:
         ::std::string const& platformId
     );
 
+#if !defined(LL_PLAT_A)
+    virtual void displayWhisperMessage(
+        ::std::string const&           author,
+        ::std::string const&           message,
+        ::std::optional<::std::string> filteredMessage,
+        ::std::string const&           xuid,
+        ::std::string const&           platformId
+    );
+#endif
+
+#if defined(LL_PLAT_A)
     virtual void displayWhisperMessage(
         ::std::string const&                 author,
         ::std::string const&                 message,
@@ -613,6 +701,7 @@ public:
         ::std::string const&                 xuid,
         ::std::string const&                 platformId
     );
+#endif
 
     virtual float getShadowRadius() const /*override*/;
 
@@ -630,9 +719,11 @@ public:
 
     virtual void openSign(::BlockPos const& position, bool isFrontSide);
 
-#ifdef LL_PLAT_S
-    virtual void playEmote(::std::string const&, bool const);
-#else // LL_PLAT_C
+#if !defined(LL_PLAT_A)
+    virtual void playEmote(::std::string const& pieceId, bool playChatMessage);
+#endif
+
+#if defined(LL_PLAT_A)
     virtual void playEmote(::std::string const& pieceId, bool const playChatMessage);
 #endif
 
@@ -762,27 +853,15 @@ public:
 
     virtual ::std::optional<::PlayerPartyInfo> getPartyInfo_UNTRUSTED() const;
 
-#ifdef LL_PLAT_S
-    virtual void requestMissingSubChunk(::SubChunkPos const&);
-#else // LL_PLAT_C
     virtual void requestMissingSubChunk(::SubChunkPos const& scp);
-#endif
 
     virtual uchar getMaxChunkBuildRadius() const;
 
     virtual float causeFallDamageToActor(float distance, float multiplier, ::ActorDamageSource source) /*override*/;
 
-#ifdef LL_PLAT_S
-    virtual void setBehaviorCommandStatus(::std::string const&, ::BehaviorStatus);
-#else // LL_PLAT_C
     virtual void setBehaviorCommandStatus(::std::string const& name, ::BehaviorStatus status);
-#endif
 
-#ifdef LL_PLAT_S
-    virtual void setRemotePlayerTicked(bool);
-#else // LL_PLAT_C
     virtual void setRemotePlayerTicked(bool ticked);
-#endif
 
     virtual ::std::unique_ptr<::ISparseContainerSetListener> createSparseContainerListener();
 
@@ -839,7 +918,7 @@ public:
         ::std::string const&              platformOnlineId
     );
 
-#ifdef LL_PLAT_C
+#if !defined(LL_PLAT_S)
     MCNAPI bool _canChangeGameType(::GameType newGameType) const;
 #endif
 
@@ -851,15 +930,36 @@ public:
         bool                                           positionFromSave
     );
 
-#ifdef LL_PLAT_C
-    MCNAPI void _enterBedSleepState(::BlockPos const& bedBlockPos, float sleepOffset);
+#if defined(LL_PLAT_A)
+    MCNAPI void _checkMovementShouldStopEmoting();
 
+    MCNAPI void _ensureSafeSpawnPosition(::Vec3& pos);
+#endif
+
+#if !defined(LL_PLAT_S)
+    MCNAPI void _enterBedSleepState(::BlockPos const& bedBlockPos, float sleepOffset);
+#endif
+
+#if defined(LL_PLAT_C)
+    MCNAPI bool _findFallbackSpawnPosition(
+        ::Vec3&                                        spawnPosition,
+        ::std::vector<::gsl::not_null<::BlockSource*>> regions,
+        uint                                           maxDistance,
+        bool                                           checkStoredFallback
+    );
+#endif
+
+#if defined(LL_PLAT_A)
     MCNAPI bool _findFallbackSpawnPosition(
         ::Vec3&                                        spawnPosition,
         ::std::vector<::gsl::not_null<::BlockSource*>> regions,
         uint const                                     maxDistance,
         bool const                                     checkStoredFallback
     );
+
+    MCNAPI void _fireWillChangeDimension();
+
+    MCNAPI void _handleHandSlotItemInteractText();
 #endif
 
     MCNAPI bool _isChunkSourceLoaded(::Vec3 const& spawnPosition, ::BlockSource const& region) const;
@@ -868,7 +968,13 @@ public:
 
     MCNAPI void _setPlayerGameType(::GameType gameType);
 
-#ifdef LL_PLAT_C
+#if defined(LL_PLAT_A)
+    MCNAPI void _setPreDimensionTransferSpawnPosition(::Vec3 const pos);
+
+    MCNAPI void _setStartedBlockingTimeStamp(int64 timeStamp);
+#endif
+
+#if !defined(LL_PLAT_S)
     MCNAPI ::BedSleepingResult _validateCanSleepInBed(::BlockPos const& bedBlockPos) const;
 
     MCNAPI ::BedSleepingResult _validateSleepConditions(::BlockPos const& bedBlockPos) const;
@@ -880,90 +986,279 @@ public:
         ::Vec3 const* const AABBoffset
     ) const;
 
+#if defined(LL_PLAT_A)
+    MCNAPI void addListener(::PlayerListener& listener);
+#endif
+
     MCAPI ::ActorHurtResult attack(
         ::Actor&                                       actor,
         ::SharedTypes::Legacy::ActorDamageCause const& cause,
         ::Player::AttackParameters const&              parameters
     );
 
-    MCAPI bool canJump();
+#if defined(LL_PLAT_A)
+    MCNAPI void broadcastPlayerSpawnedMobEvent(::ActorType spawnedType, ::MobSpawnMethod spawnMethod);
 
-    MCAPI bool canOpenContainerScreen();
+    MCNAPI bool canBeSeenOnMap() const;
+#endif
 
-    MCAPI bool canStackInOffhand(::ItemStack const& item) const;
+    LL_PLATVAL_CA(MCAPI, MCNAPI) bool canJump();
 
-    MCAPI bool canUseAbility(::AbilitiesIndex abilityIndex) const;
+    LL_PLATVAL_CA(MCAPI, MCNAPI) bool canOpenContainerScreen();
 
-    MCAPI bool canUseOperatorBlocks() const;
+#if defined(LL_PLAT_A)
+#endif
 
-    MCAPI void causeFoodExhaustion(float exhaustionAmount);
+    LL_PLATVAL_CA(MCAPI, MCNAPI) bool canStackInOffhand(::ItemStack const& item) const;
 
-    MCNAPI bool checkBed(::BlockSource* spawnBlockSource, ::Vec3 const* const positionToCheck);
+    LL_PLATVAL_CA(MCAPI, MCNAPI) bool canUseAbility(::AbilitiesIndex abilityIndex) const;
+
+    LL_PLATVAL_CA(MCAPI, MCNAPI) bool canUseOperatorBlocks() const;
+
+    LL_PLATVAL_CA(MCAPI, MCNAPI) void causeFoodExhaustion(float exhaustionAmount);
+
+#if !defined(LL_PLAT_A)
+    MCNAPI bool checkBed(::Vec3 const* const positionToCheck);
+#endif
 
     MCNAPI bool checkNeedAutoJump(float inputMoveX, float inputMoveZ);
 
     MCNAPI bool checkSpawnBlock(::BlockSource const& region) const;
 
-    MCAPI void completeUsingItem();
+#if defined(LL_PLAT_A)
+    MCNAPI void clearRespawnPosition();
+#endif
 
-#ifdef LL_PLAT_C
+    LL_PLATVAL_CA(MCAPI, MCNAPI) void completeUsingItem();
+
+#if !defined(LL_PLAT_S)
     MCNAPI void crackBlock(::BlockPos const& pos, uchar face);
 #endif
 
-    MCAPI void eat(::ItemStack const& instance);
+#if defined(LL_PLAT_A)
+    MCNAPI void createTransactionContext(
+        ::HandSlot                                                                                  handSlot,
+        ::brstd::copyable_function<void(::Container&, int, ::ItemStack const&, ::ItemStack const&)> callback,
+        ::brstd::function_ref<void()>                                                               execute
+    );
+#endif
 
-    MCAPI void eat(int hungerValue, float saturationModifier);
+    LL_PLATVAL_CA(MCAPI, MCNAPI) void eat(::ItemStack const& instance);
+
+    LL_PLATVAL_CA(MCAPI, MCNAPI) void eat(int hungerValue, float saturationModifier);
 
     MCNAPI bool equippedArmorItemCanBeMoved(::ItemStack const& item) const;
 
-    MCAPI void fireDimensionChangedEvent(::DimensionType fromDimension, ::DimensionType toDimension);
+    LL_PLATVAL_CA(MCAPI, MCNAPI)
+    void fireDimensionChangedEvent(::DimensionType fromDimension, ::DimensionType toDimension);
 
-    MCFOLD ::LayeredAbilities const& getAbilities() const;
+#if defined(LL_PLAT_A)
+    MCNAPI bool forceAllowEating() const;
+#endif
 
-    MCFOLD ::LayeredAbilities& getAbilities();
+    LL_PLATVAL_CA(MCFOLD, MCNAPI)::LayeredAbilities& getAbilities();
+
+    LL_PLATVAL_CA(MCFOLD, MCNAPI)::LayeredAbilities const& getAbilities() const;
 
     MCNAPI ::Bedrock::SmallOptional<::HandSlot, ::Bedrock::DefaultSmallOptionalTraits<::HandSlot>>
     getActiveShieldSlot() const;
 
+#if defined(LL_PLAT_A)
+    MCNAPI ::Agent* getAgent() const;
+
+    MCNAPI ::ActorUniqueID getAgentID() const;
+#endif
+
     MCNAPI ::Agent* getAgentIfAllowed(bool callerCanAccessOtherAgents, ::ActorUniqueID callerAgentID) const;
 
+#if !defined(LL_PLAT_A)
     MCNAPI ::SoundEventIdentifier getAttackCriticalHitSound() const;
+#endif
 
     MCNAPI ::SoundEventIdentifier getAttackHitSound() const;
 
     MCNAPI ::SoundEventIdentifier getAttackMissSound() const;
 
+#if defined(LL_PLAT_A)
+    MCNAPI ::BlockPos const& getBedPosition() const;
+
+    MCNAPI ::FurnaceOptions const& getBlastFurnaceOptions() const;
+
+    MCNAPI int64 getBlockedUsingDamagedShieldTimeStamp() const;
+
+    MCNAPI int64 getBlockedUsingShieldTimeStamp() const;
+
+    MCNAPI int64 getBlockingStartTimeStamp() const;
+
+    MCNAPI uint getBroadcastRelevanceRadius() const;
+
+    MCNAPI ::Vec3 getCapePos(float a);
+#endif
+
     MCNAPI ::std::string getChatDisplayName() const;
 
-    MCAPI float getDestroyProgress(::Block const& block);
+#if defined(LL_PLAT_A)
+    MCNAPI ::std::optional<::std::string> const& getChatMessagePrefix() const;
 
-    MCAPI ::DimensionType getExpectedSpawnDimensionId() const;
+    MCNAPI ::std::optional<::std::string> const& getChatNamePrefix() const;
 
-    MCAPI ::BlockPos const& getExpectedSpawnPosition() const;
+    MCNAPI ::std::optional<::std::string> const& getChatNameSuffix() const;
+
+    MCNAPI uint getChunkRadius() const;
+
+    MCNAPI ::std::weak_ptr<::IContainerManager> getContainerManager() const;
+
+    MCNAPI ::std::weak_ptr<::ContainerManagerModel> getContainerManagerModel() const;
+
+    MCNAPI ::gsl::not_null<::StackRefResult<::IContainerRegistryAccess>> getContainerRegistryAccess() const;
+
+    MCNAPI ::gsl::not_null<::StackRefResult<::IContainerRegistryTracker>> getContainerRegistryTracker() const;
+
+    MCNAPI ::std::vector<::ItemInstance> const& getCreativeItemList() const;
+
+    MCNAPI uint getCurrentOnScreenAnimationEffectID() const;
+#endif
+
+    LL_PLATVAL_CA(MCAPI, MCNAPI) float getDestroyProgress(::Block const& block);
+
+#if defined(LL_PLAT_A)
+    MCNAPI int getDirection() const;
+
+    MCNAPI ::gsl::not_null<::StackRefResult<::IDynamicContainerSerialization>> getDynamicContainerSerialization() const;
+
+    MCNAPI int getEnchantmentSeed() const;
+#endif
+
+    LL_PLATVAL_CA(MCAPI, MCNAPI)::DimensionType getExpectedSpawnDimensionId() const;
+
+    LL_PLATVAL_CA(MCAPI, MCNAPI)::BlockPos const& getExpectedSpawnPosition() const;
+
+#if defined(LL_PLAT_A)
+    MCNAPI ::FurnaceOptions const& getFurnaceOptions() const;
+
+    MCNAPI ::GameMode& getGameMode() const;
+
+    MCNAPI ::std::weak_ptr<::HudContainerManagerModel> getHudContainerManagerModel() const;
+#endif
 
     MCNAPI ::std::string getInteractText() const;
 
-    MCAPI int getItemCooldownLeft(::HashedString const& category) const;
+#if defined(LL_PLAT_A)
+    MCNAPI ::std::string const& getInteractTextKey() const;
 
+    MCNAPI ::ActorInteractionHandResult getInteractionResult() const;
+
+
+    MCNAPI ::InventoryOptions const& getInventoryOptions() const;
+
+    MCNAPI ::ItemStack const& getItem(int slot) const;
+#endif
+
+    LL_PLATVAL_CA(MCAPI, MCNAPI) int getItemCooldownLeft(::HashedString const& category) const;
+
+#if !defined(LL_PLAT_A)
     MCNAPI int getItemCooldownLeft(uint64 categoryHash) const;
+#endif
 
-#ifdef LL_PLAT_C
+#if defined(LL_PLAT_A)
+    MCNAPI int getItemCooldownLeft(uint64 const categoryHash) const;
+#endif
+
+#if !defined(LL_PLAT_S)
     MCNAPI float getItemCooldownProgress(::HashedString const& category) const;
+#endif
+
+#if defined(LL_PLAT_A)
+    MCNAPI ::ItemStack const& getItemInUse() const;
+
+    MCNAPI ::ContainerID getItemInUseContainerID() const;
+
+    MCNAPI ::HandSlot getItemInUseHandSlot() const;
+
+    MCNAPI int getItemInUseSlot() const;
 #endif
 
     MCNAPI ::std::string getItemInteractText(::Item const& item) const;
 
+#if defined(LL_PLAT_A)
+    MCNAPI ::ItemStackNetManagerBase* getItemStackNetManager();
+
+    MCNAPI ::ItemStackNetManagerBase const* getItemStackNetManager() const;
+
+    MCNAPI ::ActorType getLastHurtBy() const;
+
+    MCNAPI float getLevelProgress() const;
+
+    MCNAPI float getLuck();
+
+    MCNAPI int getMapIndex();
+#endif
+
     MCNAPI int getMaxItemCooldownLeft() const;
 
-    MCAPI ::AABB getPickupArea() const;
+#if defined(LL_PLAT_A)
+    MCNAPI ::std::string const& getName() const;
 
-    MCAPI ::GameType getPlayerGameType() const;
+    MCNAPI void getNewEnchantmentSeed();
 
-    MCAPI ::PlayerPermissionLevel getPlayerPermissionLevel() const;
+    MCNAPI ::std::vector<::BiomeIdType>& getOceanBiomes();
+
+    MCNAPI int getOnScreenAnimationTicks() const;
+#endif
+
+    LL_PLATVAL_CA(MCAPI, MCNAPI)::AABB getPickupArea() const;
+
+#if defined(LL_PLAT_A)
+    MCNAPI ::BuildPlatform getPlatform() const;
+
+    MCNAPI ::std::string const& getPlatformOnlineId() const;
+#endif
+
+    LL_PLATVAL_CA(MCAPI, MCNAPI)::GameType getPlayerGameType() const;
+
+#if defined(LL_PLAT_A)
+    MCNAPI int getPlayerIndex() const;
+
+    MCNAPI int getPlayerLevel() const;
+#endif
+
+    LL_PLATVAL_CA(MCAPI, MCNAPI)::PlayerPermissionLevel getPlayerPermissionLevel() const;
+
+#if defined(LL_PLAT_A)
+    MCNAPI ::std::string const& getPlayerSessionId() const;
+
+    MCNAPI ::ItemStack const& getPlayerUIItem(::PlayerUISlot slot);
+
+    MCNAPI ::BlockPos const& getRespawnAnchorPosition() const;
+
+
+    MCNAPI ::SerializedSkinRef const& getSkin() const;
+#endif
 
     MCNAPI float getSleepRotation() const;
 
-#ifdef LL_PLAT_C
+#if defined(LL_PLAT_A)
+    MCNAPI ::FurnaceOptions const& getSmokerOptions() const;
+
+    MCNAPI ::DimensionType getSpawnDimension() const;
+
+    MCNAPI ::BlockPos const& getSpawnPosition() const;
+
+    MCNAPI ::PlayerInventory& getSupplies();
+
+    MCNAPI ::PlayerInventory const& getSupplies() const;
+
+    MCNAPI int getTicksUsingItem() const;
+
+    MCNAPI ::std::vector<::ActorUniqueID> const& getTrackedBosses() const;
+
+    MCNAPI bool getUsedPotion();
+
+
+
+#endif
+
+#if !defined(LL_PLAT_S)
     MCNAPI void handleMovePlayerPacket(
         ::PlayerPositionModeComponent::PositionMode mode,
         ::Vec3 const&                               pos,
@@ -974,11 +1269,33 @@ public:
     );
 #endif
 
+#if defined(LL_PLAT_A)
+    MCNAPI bool hasBedPosition() const;
+
+    MCNAPI bool hasOpenContainer() const;
+
+    MCNAPI bool hasOpenContainerOfContainerType(::SharedTypes::Legacy::ContainerType containerType) const;
+
+    MCNAPI bool hasOwnedChunkSource() const;
+#endif
+
     MCNAPI bool hasResource(::ItemDescriptor const& resource);
 
-    MCAPI ::InteractionResult interact(::Actor& actor, ::Vec3 const& location, ::HandSlot handSlot);
+#if defined(LL_PLAT_A)
+    MCNAPI bool hasRespawnAnchorPosition() const;
 
-    MCAPI void inventoryChanged(
+    MCNAPI bool hasRespawnPosition() const;
+
+    MCNAPI bool hasSleepFlagSet();
+#endif
+
+    LL_PLATVAL_CA(
+        MCAPI,
+        MCNAPI
+    )::InteractionResult interact(::Actor& actor, ::Vec3 const& location, ::HandSlot handSlot);
+
+    LL_PLATVAL_CA(MCAPI, MCNAPI)
+    void inventoryChanged(
         ::Container&,
         int                slot,
         ::ItemStack const& oldItem,
@@ -986,107 +1303,282 @@ public:
         bool               forceBalanced
     );
 
-    MCNAPI bool isEditorPlayer() const;
+#if defined(LL_PLAT_A)
+    MCNAPI bool is2DPositionRelevant(::DimensionType dimension, ::BlockPos const& position);
 
-    MCAPI bool isEquipmentHidden() const;
-
-    MCAPI bool isFlying() const;
-
-    MCAPI bool isForcedRespawn() const;
-
-    MCAPI bool isItemOnCooldown(::HashedString const& category) const;
-
-#ifdef LL_PLAT_C
-    MCAPI bool isScoping() const;
+    MCNAPI bool isCrawling();
 #endif
 
-    MCAPI void playPredictiveSynchronizedSound(
-        ::SoundEventIdentifier const& soundEvent,
-        ::Vec3 const&                 pos,
-        int                           data,
-        bool                          isGlobal
-    );
+    MCNAPI bool isEditorPlayer() const;
 
+#if defined(LL_PLAT_A)
+    MCNAPI bool isEmoteMessageEasterEgg() const;
+
+    MCNAPI bool isEmoting() const;
+#endif
+
+    LL_PLATVAL_CA(MCAPI, MCNAPI) bool isEquipmentHidden() const;
+
+    LL_PLATVAL_CA(MCAPI, MCNAPI) bool isFlying() const;
+
+    LL_PLATVAL_CA(MCAPI, MCNAPI) bool isForcedRespawn() const;
+
+#if defined(LL_PLAT_A)
+    MCNAPI bool isHostingPlayer() const;
+
+
+    MCNAPI bool isHurt();
+#endif
+
+    LL_PLATVAL_CA(MCAPI, MCNAPI) bool isItemOnCooldown(::HashedString const& category) const;
+
+#if defined(LL_PLAT_A)
+    MCNAPI bool isItemOnCooldown(::Item const& item) const;
+#endif
+
+#if !defined(LL_PLAT_S)
+#endif
+
+#if defined(LL_PLAT_A)
+    MCNAPI bool isRespawningFromTheEnd() const;
+#endif
+
+#if !defined(LL_PLAT_S)
+    LL_PLATVAL_CA(MCAPI, MCNAPI) bool isScoping() const;
+#endif
+
+#if defined(LL_PLAT_A)
+    MCNAPI bool isSleepingLongEnough() const;
+
+    MCNAPI bool isSpawned() const;
+
+    MCNAPI bool isUsingItem() const;
+
+    MCNAPI bool isValidSpawn() const;
+
+    MCNAPI void onMobStatusChanged(::ActorUniqueID mob);
+
+    MCNAPI void onResetBAI(int);
+
+    MCNAPI void passengerCheckMovementStats();
+#endif
+
+#if !defined(LL_PLAT_A)
     MCAPI void playPredictiveSynchronizedSound(
         ::SharedTypes::Legacy::LevelSoundEvent type,
         ::Vec3 const&                          pos,
         int                                    data,
         bool                                   isGlobal
     );
+#endif
 
-#ifdef LL_PLAT_C
+    LL_PLATVAL_CA(MCAPI, MCNAPI)
+    void playPredictiveSynchronizedSound(
+        ::SoundEventIdentifier const& soundEvent,
+        ::Vec3 const&                 pos,
+        int                           data,
+        bool                          isGlobal
+    );
+
+#if defined(LL_PLAT_A)
+    MCNAPI void queueOnScreenTextureAnimation(uint const effectID);
+#endif
+
+#if !defined(LL_PLAT_S)
     MCNAPI void registerTrackedBoss(::ActorUniqueID mob);
 #endif
 
-    MCAPI void releaseUsingItem();
+    LL_PLATVAL_CA(MCAPI, MCNAPI) void releaseUsingItem();
 
-    MCAPI void resetPlayerLevel();
+#if defined(LL_PLAT_A)
+    MCNAPI void removeListener(::PlayerListener& listener);
+
+    MCNAPI void resendAllChunks();
+
+    MCNAPI void resetEmoteMessageData();
+
+    MCNAPI void resetOnScreenAnimationTicks();
+#endif
+
+    LL_PLATVAL_CA(MCAPI, MCNAPI) void resetPlayerLevel();
+
+#if defined(LL_PLAT_A)
+    MCNAPI void resetPublisherInitialSpawn();
+
+    MCNAPI void resetToDefaultGameMode();
+#endif
 
     MCNAPI void sendEventPacket(::LegacyTelemetryEventPacket& packet) const;
 
+#if defined(LL_PLAT_A)
+    MCNAPI void sendPlayerTeleported();
+
+    MCNAPI void sendSpawnExperienceOrbPacketToServer(::Vec3 const& pos, int count);
+#endif
+
     MCNAPI void setAgent(::Agent* agent);
 
-#ifdef LL_PLAT_C
+#if !defined(LL_PLAT_S)
     MCNAPI void setBedRespawnPosition(::BlockPos const& bedPosition);
 #endif
 
-    MCAPI void setChunkRadius(uint chunkRadius);
+#if defined(LL_PLAT_A)
+    MCNAPI void setBlastFurnaceOptions(::FurnaceOptions const& options);
 
-    MCAPI void setCommandPermissions(::CommandPermissionLevel permissions);
+    MCNAPI void setBlockRespawnUntilClientMessage(bool const val);
 
-    MCAPI void setContainerManagerModel(::std::shared_ptr<::ContainerManagerModel> manager);
+    MCNAPI void setChatMessagePrefix(::std::optional<::std::string> prefix);
 
-    MCAPI void setName(::std::string const& newName);
+    MCNAPI void setChatNamePrefix(::std::optional<::std::string> prefix);
 
-    MCAPI void setPlayerUIItem(::PlayerUISlot slot, ::ItemStack const& item, bool forceBalance);
+    MCNAPI void setChatNameSuffix(::std::optional<::std::string> suffix);
+#endif
 
-    MCAPI void setRespawnPosition(::BlockPos const& inRespawnPosition, ::DimensionType dimension);
+    LL_PLATVAL_CA(MCAPI, MCNAPI) void setChunkRadius(uint chunkRadius);
 
-    MCAPI void setRespawnPositionCandidate();
+    LL_PLATVAL_CA(MCAPI, MCNAPI) void setCommandPermissions(::CommandPermissionLevel permissions);
 
-    MCAPI ::ItemStack const& setSelectedSlot(int slot);
+    LL_PLATVAL_CA(MCAPI, MCNAPI) void setContainerManagerModel(::std::shared_ptr<::ContainerManagerModel> manager);
+
+#if defined(LL_PLAT_A)
+    MCNAPI void setCursorSelectedItem(::ItemStack const& item);
+
+    MCNAPI void setCursorSelectedItemGroup(::ItemGroup const& itemGroup);
+
+    MCNAPI void setEmotingStatus(uint emoteTicks);
+
+    MCNAPI void setEnchantmentSeed(int newSeed);
+
+    MCNAPI void setFurnaceOptions(::FurnaceOptions const& options);
+
+    MCNAPI void setHasSeenCredits(bool value);
+
+    MCNAPI void setInventoryOptions(::InventoryOptions const& options);
+
+    MCNAPI void setIsDeferredRenderingFirstPersonObjects(bool isRenderingDeferredFirstPersonObjects);
+
+    MCNAPI void setItem(::ItemStack const& item, int slot);
+
+    MCNAPI void setLastHurtBy(::ActorType lastHurtBy);
+
+    MCNAPI void setMapIndex(int mapIndex);
+#endif
+
+    LL_PLATVAL_CA(MCAPI, MCNAPI) void setName(::std::string const& newName);
+
+#if defined(LL_PLAT_A)
+    MCNAPI void setPlatform(::BuildPlatform const platform);
+
+    MCNAPI void setPlatformOnlineId(::std::string const& platformOnlineId);
+
+    MCNAPI void setPlayerIndex(int index);
+#endif
+
+    LL_PLATVAL_CA(MCAPI, MCNAPI) void setPlayerUIItem(::PlayerUISlot slot, ::ItemStack const& item, bool forceBalance);
+
+    LL_PLATVAL_CA(MCAPI, MCNAPI)
+    void setRespawnPosition(::BlockPos const& inRespawnPosition, ::DimensionType dimension);
+
+#if defined(LL_PLAT_A)
+    MCNAPI void
+    setRespawnPosition(::BlockPos const& respawnPosition, ::DimensionType dimension, ::BlockPos const& spawnBlockPos);
+#endif
+
+    LL_PLATVAL_CA(MCAPI, MCNAPI) void setRespawnPositionCandidate();
+
+#if defined(LL_PLAT_A)
+    MCNAPI void setRespawnReady(::Vec3 const& respawnPosition);
+#endif
+
+    LL_PLATVAL_CA(MCAPI, MCNAPI)::ItemStack const& setSelectedSlot(int slot);
+
+#if defined(LL_PLAT_A)
+    MCNAPI void setSmokerOptions(::FurnaceOptions const& options);
+#endif
 
     MCNAPI bool setSpawnBlockRespawnPosition(::BlockPos const& spawnBlockPosition, ::DimensionType dimension);
 
-    MCAPI void startGliding();
+#if defined(LL_PLAT_A)
+    MCNAPI void setUsedPotion(bool used);
+
+    MCNAPI bool shouldShowCredits() const;
+
+    MCNAPI void startDestroying();
+#endif
+
+    LL_PLATVAL_CA(MCAPI, MCNAPI) void startGliding();
+
+    LL_PLATVAL_CA(MCAPI, MCNAPI)
+    void startItemCooldown(::HashedString const& type, int tickDuration, bool updateClient);
 
     MCNAPI void startItemCooldown(::Item const& item, bool updateClient);
 
-    MCAPI void startItemCooldown(::HashedString const& type, int tickDuration, bool updateClient);
+    LL_PLATVAL_CA(MCAPI, MCNAPI)
+    void startItemUseOn(
+        uchar              face,
+        ::BlockPos const&  blockPos,
+        ::BlockPos const&  buildBlockPos,
+        ::ItemStack const& item
+    );
 
-    MCAPI void
-    startItemUseOn(uchar face, ::BlockPos const& blockPos, ::BlockPos const& buildBlockPos, ::ItemStack const& item);
+    LL_PLATVAL_CA(MCAPI, MCNAPI) void startUsingItem(::ItemStack const& instance, int duration, ::HandSlot handSlot);
 
-    MCAPI void startUsingItem(::ItemStack const& instance, int duration, ::HandSlot handSlot);
+#if defined(LL_PLAT_A)
+    MCNAPI void stopDestroying();
+#endif
 
-    MCAPI void stopGliding();
+    LL_PLATVAL_CA(MCAPI, MCNAPI) void stopGliding();
 
-    MCAPI void stopItemUseOn(::BlockPos const& blockPos, ::ItemStack const& item);
+    LL_PLATVAL_CA(MCAPI, MCNAPI) void stopItemUseOn(::BlockPos const& blockPos, ::ItemStack const& item);
 
-    MCAPI void stopUsingItem();
+    LL_PLATVAL_CA(MCAPI, MCNAPI) void stopUsingItem();
 
     MCAPI bool take(::Actor& actor, int, int favoredSlot);
 
-    MCAPI bool tryStartGliding();
+    LL_PLATVAL_CA(MCAPI, MCNAPI) bool tryStartGliding();
 
-#ifdef LL_PLAT_C
+#if !defined(LL_PLAT_S)
     MCNAPI void unRegisterTrackedBoss(::ActorUniqueID mob);
-
-    MCAPI bool updateEmoteMessageData(::PersonaPiece const& emotePiece);
 #endif
 
-    MCAPI void updateInventoryTransactions();
+#if defined(LL_PLAT_A)
+    MCNAPI void updateCreativeItemList(::CreativeItemRegistry const& creativeItemRegistry);
+#endif
 
-    MCAPI void updateSkin(::SerializedSkinRef const& skin, int clientSubID);
+#if !defined(LL_PLAT_S)
+    LL_PLATVAL_CA(MCAPI, MCNAPI) bool updateEmoteMessageData(::PersonaPiece const& emotePiece);
+#endif
+
+    LL_PLATVAL_CA(MCAPI, MCNAPI) void updateInventoryTransactions();
+
+    LL_PLATVAL_CA(MCAPI, MCNAPI) void updateSkin(::SerializedSkinRef const& skin, int clientSubID);
 
     MCNAPI void updateTouch();
 
     MCNAPI void useItemInHandSlot(::HandSlot handSlot, ::ItemUseMethod itemUseMethod, bool consumeItem);
+
+#if defined(LL_PLAT_A)
+    MCNAPI void useMapAnimationComponent(bool InMap);
+
+    MCNAPI bool checkBed(::BlockSource* spawnBlockSource, ::Vec3 const* const positionToCheck);
+#endif
+    // NOLINTEND
+
+public:
+    // prevent constructor by default
+    // NOLINTBEGIN
+    Player& operator=(Player const&);
+    Player();
+    Player(Player const&);
     // NOLINTEND
 
 public:
     // static functions
     // NOLINTBEGIN
+#if defined(LL_PLAT_A)
+    MCNAPI static bool _isDangerousBlockForSpawn(::Block const& block);
+#endif
+
     MCNAPI static bool checkNeedAutoJump(
         ::IConstBlockSource const&                         region,
         ::AABBShapeComponent const&                        aabbShape,
@@ -1101,7 +1593,19 @@ public:
     MCNAPI static ::std::optional<::SharedTypes::Legacy::LevelSoundEvent>
     getCustomHurtSound(::Mob const& mob, ::SharedTypes::Legacy::ActorDamageCause cause);
 
-#ifdef LL_PLAT_C
+#if defined(LL_PLAT_A)
+    MCNAPI static bool isDangerousVolumeForSpawn(::BlockSource& region, ::AABB const& centeredAABB);
+
+    MCNAPI static ::Player const*
+    tryGetFromComponent(::PlayerComponent const&, ::ActorOwnerComponent const& actor, bool includeRemoved);
+
+    MCNAPI static ::Player*
+    tryGetFromComponent(::PlayerComponent const&, ::ActorOwnerComponent& actor, bool includeRemoved);
+
+    MCNAPI static ::Player* tryGetFromEntity(::StackRefResult<::EntityContext> entity, bool includeRemoved);
+#endif
+
+#if !defined(LL_PLAT_S)
     MCNAPI static void
     updatePlayerGameTypeEntityData(::EntityContext& entity, ::GameType gameType, ::GameType defaultGameType);
 #endif
@@ -1110,21 +1614,21 @@ public:
 public:
     // static variables
     // NOLINTBEGIN
-    MCAPI static ::Attribute const& EXHAUSTION();
+    LL_PLATVAL_CA(MCAPI, MCNAPI) static ::Attribute const& EXHAUSTION();
 
-    MCAPI static ::Attribute const& EXPERIENCE();
+    LL_PLATVAL_CA(MCAPI, MCNAPI) static ::Attribute const& EXPERIENCE();
 
-    MCAPI static ::Attribute const& HUNGER();
+    LL_PLATVAL_CA(MCAPI, MCNAPI) static ::Attribute const& HUNGER();
 
-    MCAPI static ::Attribute const& LEVEL();
+    LL_PLATVAL_CA(MCAPI, MCNAPI) static ::Attribute const& LEVEL();
 
-    MCAPI static ::Attribute const& SATURATION();
+    LL_PLATVAL_CA(MCAPI, MCNAPI) static ::Attribute const& SATURATION();
     // NOLINTEND
 
 public:
     // constructor thunks
     // NOLINTBEGIN
-    MCNAPI void* $ctor(
+    MCNAPI void* $constructor(
         ::ILevel&                         level,
         ::PacketSender&                   packetSender,
         ::GameType                        playerGameType,
@@ -1144,7 +1648,7 @@ public:
 public:
     // destructor thunk
     // NOLINTBEGIN
-    MCAPI void $dtor();
+    LL_PLATVAL_CA(MCAPI, MCNAPI) void $destructor();
     // NOLINTEND
 
 public:
@@ -1166,15 +1670,11 @@ public:
 
     MCNAPI void $changeDimensionWithCredits(::DimensionType dimension);
 
-#ifdef LL_PLAT_S
-    MCAPI void $tickWorld(::Tick const&);
-#else // LL_PLAT_C
-    MCAPI void $tickWorld(::Tick const& currentTick);
-#endif
+    LL_PLATVAL_CA(MCAPI, MCNAPI) void $tickWorld(::Tick const& currentTick);
 
     MCNAPI ::std::vector<::ChunkPos> const& $getTickingOffsets() const;
 
-    MCAPI void $normalTick();
+    LL_PLATVAL_CA(MCAPI, MCNAPI) void $normalTick();
 
     MCNAPI void $moveView();
 
@@ -1192,17 +1692,23 @@ public:
 
     MCNAPI bool $isAutoJumpEnabled() const;
 
+#if !defined(LL_PLAT_A)
+    MCNAPI ::Vec3 $getInterpolatedRidingOffset(float, int) const;
+#endif
+
+#if defined(LL_PLAT_A)
     MCNAPI ::Vec3 $getInterpolatedRidingOffset(float, int const) const;
+#endif
 
     MCNAPI void $passengerTick();
 
-    MCAPI void $die(::ActorDamageSource const& source);
+    LL_PLATVAL_CA(MCAPI, MCNAPI) void $die(::ActorDamageSource const& source);
 
-    MCAPI void $remove();
+    LL_PLATVAL_CA(MCAPI, MCNAPI) void $remove();
 
-    MCAPI void $respawn();
+    LL_PLATVAL_CA(MCAPI, MCNAPI) void $respawn();
 
-    MCAPI bool $shouldDropDeathLoot() const;
+    LL_PLATVAL_CA(MCAPI, MCNAPI) bool $shouldDropDeathLoot() const;
 
     MCNAPI void $dropEquipmentOnDeath(::ActorDamageSource const& source);
 
@@ -1210,7 +1716,13 @@ public:
 
     MCNAPI void $clearVanishEnchantedItemsOnDeath();
 
-    MCAPI bool $drop(::ItemStack const& item, bool const randomly);
+#if !defined(LL_PLAT_A)
+    MCAPI bool $drop(::ItemStack const& item, bool randomly);
+#endif
+
+#if defined(LL_PLAT_A)
+    MCNAPI bool $drop(::ItemStack const& item, bool const randomly);
+#endif
 
     MCNAPI void $resetRot();
 
@@ -1220,15 +1732,15 @@ public:
 
     MCNAPI void $setSpeed(float _speed);
 
-    MCAPI int $getItemUseDuration() const;
+    LL_PLATVAL_CA(MCAPI, MCNAPI) int $getItemUseDuration() const;
 
-    MCAPI float $getItemUseStartupProgress() const;
+    LL_PLATVAL_CA(MCAPI, MCNAPI) float $getItemUseStartupProgress() const;
 
-    MCAPI float $getItemUseIntervalProgress() const;
+    LL_PLATVAL_CA(MCAPI, MCNAPI) float $getItemUseIntervalProgress() const;
 
-    MCAPI bool $isBlocking() const;
+    LL_PLATVAL_CA(MCAPI, MCNAPI) bool $isBlocking() const;
 
-    MCAPI bool $isDamageBlocked(::ActorDamageSource const& source) const;
+    LL_PLATVAL_CA(MCAPI, MCNAPI) bool $isDamageBlocked(::ActorDamageSource const& source) const;
 
     MCNAPI void $handleEntityEvent(::ActorEvent id, int data);
 
@@ -1236,11 +1748,14 @@ public:
 
     MCNAPI ::std::vector<::ItemStack const*> $getAllEquipment() const;
 
-    MCAPI bool $add(::ItemStack& item);
+    LL_PLATVAL_CA(MCAPI, MCNAPI) bool $add(::ItemStack& item);
 
     MCNAPI ::CommandPermissionLevel $getCommandPermissionLevel() const;
 
-    MCAPI ::ActorHurtResult $attack(::Actor& actor, ::SharedTypes::Legacy::ActorDamageCause const& cause);
+    LL_PLATVAL_CA(MCAPI, MCNAPI)::ActorHurtResult $attack(
+        ::Actor&                                       actor,
+        ::SharedTypes::Legacy::ActorDamageCause const& cause
+    );
 
     MCNAPI ::ItemStack const& $getCarriedItem() const;
 
@@ -1250,32 +1765,40 @@ public:
 
     MCNAPI void $openPortfolio();
 
-#ifdef LL_PLAT_S
-    MCNAPI void $openBook(int, bool, int, ::BlockActor*);
-#else // LL_PLAT_C
     MCNAPI void $openBook(int bookSlot, bool editable, int page, ::BlockActor* lectern);
-#endif
 
     MCNAPI void $openTrading(::ActorUniqueID const& uniqueID, bool useNewScreen);
 
-#ifdef LL_PLAT_S
-    MCNAPI void $openChalkboard(::ChalkboardBlockActor&, bool);
-#else // LL_PLAT_C
     MCNAPI void $openChalkboard(::ChalkboardBlockActor& chalkboard, bool showLockToggle);
-#endif
 
     MCNAPI void $openNpcInteractScreen(::std::shared_ptr<::INpcDialogueData> npc);
 
     MCNAPI void $openInventory();
 
+#if !defined(LL_PLAT_A)
+    MCNAPI void $displayChatMessage(
+        ::std::string const&           author,
+        ::std::string const&           message,
+        ::std::optional<::std::string> filteredMessage
+    );
+#endif
+
+#if defined(LL_PLAT_A)
     MCNAPI void $displayChatMessage(
         ::std::string const&                 author,
         ::std::string const&                 message,
         ::std::optional<::std::string> const filteredMessage
     );
+#endif
 
+#if !defined(LL_PLAT_A)
+    MCNAPI void $displayClientMessage(::std::string const& message, ::std::optional<::std::string> filteredMessage);
+#endif
+
+#if defined(LL_PLAT_A)
     MCNAPI void
     $displayClientMessage(::std::string const& message, ::std::optional<::std::string> const filteredMessage);
+#endif
 
     MCNAPI void $displayTextObjectMessage(
         ::TextObjectRoot const& textObject,
@@ -1295,6 +1818,17 @@ public:
         ::std::string const& platformId
     );
 
+#if !defined(LL_PLAT_A)
+    MCNAPI void $displayWhisperMessage(
+        ::std::string const&           author,
+        ::std::string const&           message,
+        ::std::optional<::std::string> filteredMessage,
+        ::std::string const&           xuid,
+        ::std::string const&           platformId
+    );
+#endif
+
+#if defined(LL_PLAT_A)
     MCNAPI void $displayWhisperMessage(
         ::std::string const&                 author,
         ::std::string const&                 message,
@@ -1302,32 +1836,39 @@ public:
         ::std::string const&                 xuid,
         ::std::string const&                 platformId
     );
+#endif
 
     MCNAPI float $getShadowRadius() const;
 
-    MCAPI bool $isSleeping() const;
+    LL_PLATVAL_CA(MCAPI, MCNAPI) bool $isSleeping() const;
 
     MCNAPI void $setSleeping(bool val);
 
-    MCAPI ::BedSleepingResult $startSleepInBed(::BlockPos const& bedPos, bool setsRespawn, float sleepOffset);
+    LL_PLATVAL_CA(
+        MCAPI,
+        MCNAPI
+    )::BedSleepingResult $startSleepInBed(::BlockPos const& bedPos, bool setsRespawn, float sleepOffset);
 
-    MCAPI void $stopSleepInBed(bool forcefulWakeUp, bool updateLevelList);
+    LL_PLATVAL_CA(MCAPI, MCNAPI) void $stopSleepInBed(bool forcefulWakeUp, bool updateLevelList);
 
-    MCAPI bool $canStartSleepInBed();
+    LL_PLATVAL_CA(MCAPI, MCNAPI) bool $canStartSleepInBed();
 
     MCNAPI void $sendInventory(bool shouldSelectSlot);
 
     MCNAPI void $openSign(::BlockPos const& position, bool isFrontSide);
 
-#ifdef LL_PLAT_S
-    MCNAPI void $playEmote(::std::string const&, bool const);
-#else // LL_PLAT_C
+#if !defined(LL_PLAT_A)
+    MCNAPI void $playEmote(::std::string const& pieceId, bool playChatMessage);
+#endif
+
+#if defined(LL_PLAT_A)
     MCNAPI void $playEmote(::std::string const& pieceId, bool const playChatMessage);
 #endif
 
     MCNAPI bool $isSilentObserver() const;
 
-    MCAPI void $useItem(::ItemStackBase& instance, ::ItemUseMethod itemUseMethod, bool consumeItem);
+    LL_PLATVAL_CA(MCAPI, MCNAPI)
+    void $useItem(::ItemStackBase& instance, ::ItemUseMethod itemUseMethod, bool consumeItem);
 
     MCNAPI bool $isLoading() const;
 
@@ -1337,13 +1878,13 @@ public:
 
     MCNAPI float $getSpeed() const;
 
-    MCAPI void $setPlayerGameType(::GameType gameType);
+    LL_PLATVAL_CA(MCAPI, MCNAPI) void $setPlayerGameType(::GameType gameType);
 
     MCNAPI void $initHUDContainerManager();
 
     MCNAPI void $emitCriticalHitParticles(::Actor const& target, int particleCount);
 
-    MCAPI bool $isImmobile() const;
+    LL_PLATVAL_CA(MCAPI, MCNAPI) bool $isImmobile() const;
 
     MCNAPI void $sendMotionPacketIfNeeded();
 
@@ -1353,13 +1894,13 @@ public:
 
     MCAPI void $addExperience(int xp);
 
-    MCAPI void $addLevels(int levels);
+    LL_PLATVAL_CA(MCAPI, MCNAPI) void $addLevels(int levels);
 
-    MCAPI void $setArmor(::SharedTypes::Legacy::ArmorSlot slot, ::ItemStack const& item);
+    LL_PLATVAL_CA(MCAPI, MCNAPI) void $setArmor(::SharedTypes::Legacy::ArmorSlot slot, ::ItemStack const& item);
 
-    MCAPI void $setOffhandSlot(::ItemStack const& item);
+    LL_PLATVAL_CA(MCAPI, MCNAPI) void $setOffhandSlot(::ItemStack const& item);
 
-    MCAPI ::std::unique_ptr<::Packet> $tryCreateAddActorPacket();
+    LL_PLATVAL_CA(MCAPI, MCNAPI)::std::unique_ptr<::Packet> $tryCreateAddActorPacket();
 
     MCNAPI bool $isInvulnerableTo(::ActorDamageSource const& source) const;
 
@@ -1367,16 +1908,16 @@ public:
 
     MCNAPI ::ItemStack const& $getEquippedTotem() const;
 
-    MCAPI bool $consumeTotem();
+    LL_PLATVAL_CA(MCAPI, MCNAPI) bool $consumeTotem();
 
     MCNAPI bool $isActorRelevant(::Actor const& actor);
 
     MCNAPI float $getMapDecorationRotation() const;
 
-    MCAPI void
-    $teleportTo(::Vec3 const& pos, bool shouldStopRiding, int cause, int sourceEntityType, bool keepVelocity);
+    LL_PLATVAL_CA(MCAPI, MCNAPI)
+    void $teleportTo(::Vec3 const& pos, bool shouldStopRiding, int cause, int sourceEntityType, bool keepVelocity);
 
-    MCAPI bool $startRiding(::Actor& vehicle, bool forceRiding);
+    LL_PLATVAL_CA(MCAPI, MCNAPI) bool $startRiding(::Actor& vehicle, bool forceRiding);
 
     MCNAPI void $startSwimming();
 
@@ -1388,7 +1929,7 @@ public:
 
     MCNAPI bool $canBePulledIntoVehicle() const;
 
-    MCAPI void $feed(int itemId);
+    LL_PLATVAL_CA(MCAPI, MCNAPI) void $feed(int itemId);
 
     MCNAPI void $sendNetworkPacket(::Packet& packet) const;
 
@@ -1396,9 +1937,9 @@ public:
 
     MCNAPI ::mce::Color $getNameTagTextColor() const;
 
-    MCAPI bool $canAddPassenger(::Actor& passenger) const;
+    LL_PLATVAL_CA(MCAPI, MCNAPI) bool $canAddPassenger(::Actor& passenger) const;
 
-    MCNAPI bool $isSimulated() const;
+    LL_PLATVAL_CA(MCNAPI, MCAPI) bool $isSimulated() const;
 
     MCAPI ::std::string $getXuid() const;
 
@@ -1422,48 +1963,42 @@ public:
 
     MCNAPI ::std::optional<::PlayerPartyInfo> $getPartyInfo_UNTRUSTED() const;
 
-#ifdef LL_PLAT_S
-    MCNAPI void $requestMissingSubChunk(::SubChunkPos const&);
-#else // LL_PLAT_C
     MCNAPI void $requestMissingSubChunk(::SubChunkPos const& scp);
-#endif
 
     MCNAPI uchar $getMaxChunkBuildRadius() const;
 
-    MCAPI float $causeFallDamageToActor(float distance, float multiplier, ::ActorDamageSource source);
+    LL_PLATVAL_CA(MCAPI, MCNAPI)
+    float $causeFallDamageToActor(float distance, float multiplier, ::ActorDamageSource source);
 
-#ifdef LL_PLAT_S
-    MCNAPI void $setBehaviorCommandStatus(::std::string const&, ::BehaviorStatus);
-#else // LL_PLAT_C
     MCNAPI void $setBehaviorCommandStatus(::std::string const& name, ::BehaviorStatus status);
-#endif
 
-#ifdef LL_PLAT_S
-    MCNAPI void $setRemotePlayerTicked(bool);
-#else // LL_PLAT_C
     MCNAPI void $setRemotePlayerTicked(bool ticked);
-#endif
 
     MCNAPI ::std::unique_ptr<::ISparseContainerSetListener> $createSparseContainerListener();
 
     MCNAPI void $addChunksToQueue(::std::vector<::ChunkPos> const& chunkPostions, bool isBiomeUpdate);
 
-    MCAPI ::ActorHurtResult
-    $_hurt(::ActorDamageSource const& source, float damage, ::HurtParameters const& hurtParameters);
+    LL_PLATVAL_CA(
+        MCAPI,
+        MCNAPI
+    )::ActorHurtResult $_hurt(::ActorDamageSource const& source, float damage, ::HurtParameters const& hurtParameters);
 
-    MCAPI void $readAdditionalSaveData(::CompoundTag const& tag, ::DataLoadHelper& dataLoadHelper);
+    LL_PLATVAL_CA(MCAPI, MCNAPI)
+    void $readAdditionalSaveData(::CompoundTag const& tag, ::DataLoadHelper& dataLoadHelper);
 
-    MCNAPI void $addAdditionalSaveData(::CompoundTag& entityTag) const;
+    LL_PLATVAL_CA(MCAPI, MCNAPI) void $addAdditionalSaveData(::CompoundTag& entityTag) const;
 
-    MCNAPI void $onMovePlayerPacketNormal(::Vec3 const& pos, ::Vec2 const& rot, float yHeadRot);
+    LL_PLATVAL_CA(MCAPI, MCNAPI) void $onMovePlayerPacketNormal(::Vec3 const& pos, ::Vec2 const& rot, float yHeadRot);
 
     MCNAPI bool $_shouldProvideFeedbackOnHandContainerItemSet(::HandSlot handSlot, ::ItemStack const& item) const;
 
     MCNAPI bool $_shouldProvideFeedbackOnArmorSet(::SharedTypes::Legacy::ArmorSlot slot, ::ItemStack const& item) const;
 
-    MCAPI ::std::shared_ptr<::ChunkViewSource> $_createChunkSource(::ChunkSource& mainChunkSource);
+    LL_PLATVAL_CA(MCAPI, MCNAPI)::std::shared_ptr<::ChunkViewSource> $_createChunkSource(
+        ::ChunkSource& mainChunkSource
+    );
 
-    MCAPI void $setAbilities(::LayeredAbilities const& newAbilities);
+    LL_PLATVAL_CA(MCAPI, MCNAPI) void $setAbilities(::LayeredAbilities const& newAbilities);
 
     MCNAPI ::AnimationComponent& $getAnimationComponent();
 
@@ -1472,7 +2007,13 @@ public:
     MCNAPI void $_serverInitItemStackIds();
 
     MCNAPI ::std::unique_ptr<::BodyControl> $initBodyControl();
+    // NOLINTEND
 
-
+public:
+    // vftables
+    // NOLINTBEGIN
+#if defined(LL_PLAT_A)
+    MCNAPI static void** $vftable();
+#endif
     // NOLINTEND
 };

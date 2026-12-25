@@ -4,18 +4,25 @@
 
 namespace Scripting {
 
-class RemovedInMajorVersion {
+class RemovedInMajorVersion : public ::ll::IndirectReturn<RemovedInMajorVersion> {
 public:
     // member variables
     // NOLINTBEGIN
-    ::ll::UntypedStorage<2, 2> mUnk1cbd3e;
+    ::ll::UntypedStorage<2, 2> mUnk12212d;
+    // NOLINTEND
+
+public:
+    // special member functions without symbols
+    // NOLINTBEGIN
+    explicit RemovedInMajorVersion(ushort);
     // NOLINTEND
 
 public:
     // prevent constructor by default
+    // NOLINTBEGIN
     RemovedInMajorVersion& operator=(RemovedInMajorVersion const&);
-    RemovedInMajorVersion(RemovedInMajorVersion const&);
     RemovedInMajorVersion();
+    // NOLINTEND
 };
 
 } // namespace Scripting

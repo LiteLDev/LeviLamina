@@ -13,10 +13,22 @@ struct ParsedFontAliasData {
 public:
     // member variables
     // NOLINTBEGIN
-    ::ll::TypedStorage<8, 32, ::std::string>                                             aliasName;
-    ::ll::TypedStorage<8, 24, ::std::vector<::FontLoadingUtils::ParsedFontAliasRefData>> refs;
-    ::ll::TypedStorage<4, 4, float>                                                      scaleFactorOverride;
-    ::ll::TypedStorage<1, 1, bool>                                                       hasScaleFactorOverride;
+    ::std::string                                             aliasName;
+    ::std::vector<::FontLoadingUtils::ParsedFontAliasRefData> refs;
+    float                                                     scaleFactorOverride;
+    bool                                                      hasScaleFactorOverride;
+    // NOLINTEND
+
+public:
+    // member functions
+    // NOLINTBEGIN
+    MCNAPI ~ParsedFontAliasData();
+    // NOLINTEND
+
+public:
+    // destructor thunk
+    // NOLINTBEGIN
+    MCNAPI void $destructor();
     // NOLINTEND
 };
 

@@ -4,13 +4,24 @@
 
 // auto generated inclusion list
 #include "mc/deps/core/math/Vec3.h"
+#include "mc/deps/shared_types/legacy/LevelEvent.h"
 
 struct LevelEventPacketPayload {
 public:
     // member variables
     // NOLINTBEGIN
-    ::ll::TypedStorage<4, 4, int>     mEventId;
-    ::ll::TypedStorage<4, 12, ::Vec3> mPos;
-    ::ll::TypedStorage<4, 4, int>     mData;
+    int    mEventId;
+    ::Vec3 mPos;
+    int    mData;
+    // NOLINTEND
+
+public:
+    // special member functions without symbols
+    // NOLINTBEGIN
+    LevelEventPacketPayload() = default;
+
+    LevelEventPacketPayload(::SharedTypes::Legacy::LevelEvent, ::Vec3 const&, int);
+
+    LevelEventPacketPayload(::SharedTypes::Legacy::LevelEvent, float, float, float, int);
     // NOLINTEND
 };

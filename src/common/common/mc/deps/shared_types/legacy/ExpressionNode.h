@@ -21,28 +21,79 @@ public:
     public:
         // member variables
         // NOLINTBEGIN
-        ::ll::TypedStorage<8, 32, ::std::string> mValue;
-        ::ll::TypedStorage<2, 2, short>          mMolangVersion;
+        ::std::string mValue;
+        short         mMolangVersion;
+        // NOLINTEND
+
+    public:
+        // member functions
+        // NOLINTBEGIN
+#if defined(LL_PLAT_A)
+        MCNAPI StringRepresentation();
+#endif
+
+#if !defined(LL_PLAT_A)
+        MCNAPI ~StringRepresentation();
+#endif
+        // NOLINTEND
+
+    public:
+        // special member functions without symbols
+        // NOLINTBEGIN
+#if !defined(LL_PLAT_A)
+        StringRepresentation() = default;
+#endif
+
+        StringRepresentation(::std::string, short);
+        // NOLINTEND
+
+    public:
+        // constructor thunks
+        // NOLINTBEGIN
+#if defined(LL_PLAT_A)
+        MCNAPI void* $constructor();
+#endif
+        // NOLINTEND
+
+    public:
+        // destructor thunk
+        // NOLINTBEGIN
+#if !defined(LL_PLAT_A)
+        MCNAPI void $destructor();
+#endif
         // NOLINTEND
     };
 
 public:
     // member variables
     // NOLINTBEGIN
-    ::ll::TypedStorage<8, 48, ::std::variant<::SharedTypes::Legacy::ExpressionNode::StringRepresentation, float>>
-        mExpression;
+    ::std::variant<::SharedTypes::Legacy::ExpressionNode::StringRepresentation, float> mExpression;
     // NOLINTEND
-
-public:
-    // prevent constructor by default
-    ExpressionNode();
 
 public:
     // member functions
     // NOLINTBEGIN
-    MCNAPI ExpressionNode(::std::string string, short molangVersion);
+#if !defined(LL_PLAT_A)
+    MCAPI ExpressionNode(::std::string string, short molangVersion);
+#endif
 
-    MCNAPI ~ExpressionNode();
+#if defined(LL_PLAT_A)
+    MCNAPI ExpressionNode(::std::string const string, short molangVersion);
+
+    MCNAPI explicit ExpressionNode(float const f);
+#endif
+
+    LL_PLATVAL_CA(MCAPI, MCNAPI) ~ExpressionNode();
+    // NOLINTEND
+
+public:
+    // special member functions without symbols
+    // NOLINTBEGIN
+    ExpressionNode() = default;
+
+#if !defined(LL_PLAT_A)
+    explicit ExpressionNode(float f);
+#endif
     // NOLINTEND
 
 public:
@@ -54,14 +105,32 @@ public:
 public:
     // constructor thunks
     // NOLINTBEGIN
-    MCNAPI void* $ctor(::std::string string, short molangVersion);
+#if !defined(LL_PLAT_A)
+    MCAPI void* $constructor(::std::string string, short molangVersion);
+#endif
+
+#if defined(LL_PLAT_A)
+    MCNAPI void* $constructor(::std::string const string, short molangVersion);
+
+    MCNAPI void* $constructor(float const f);
+#endif
     // NOLINTEND
 
 public:
     // destructor thunk
     // NOLINTBEGIN
-    MCNAPI void $dtor();
+    LL_PLATVAL_CA(MCFOLD, MCNAPI) void $destructor();
     // NOLINTEND
 };
+
+} // namespace SharedTypes::Legacy
+
+namespace SharedTypes::Legacy {
+
+// free functions
+// NOLINTBEGIN
+MCNAPI bool
+operator==(::SharedTypes::Legacy::ExpressionNode const& lhs, ::SharedTypes::Legacy::ExpressionNode const& rhs);
+// NOLINTEND
 
 } // namespace SharedTypes::Legacy

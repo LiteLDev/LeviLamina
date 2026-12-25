@@ -11,17 +11,35 @@ struct RaidGardenGoalDefinition : public ::SharedTypes::BaseMoveToBlockGoalDefin
 public:
     // member variables
     // NOLINTBEGIN
-    ::ll::TypedStorage<4, 4, int>                           mMaxToEat;
-    ::ll::TypedStorage<4, 4, int>                           mFullDelay;
-    ::ll::TypedStorage<4, 4, int>                           mEatDelay;
-    ::ll::TypedStorage<4, 4, int>                           mInitialEatDelay;
-    ::ll::TypedStorage<8, 24, ::std::vector<::std::string>> mEatBlocks;
+    int                          mMaxToEat;
+    int                          mFullDelay;
+    int                          mEatDelay;
+    int                          mInitialEatDelay;
+    ::std::vector<::std::string> mEatBlocks;
+    // NOLINTEND
+
+public:
+    // member functions
+    // NOLINTBEGIN
+#if defined(LL_PLAT_A)
+    MCNAPI ~RaidGardenGoalDefinition();
+#endif
     // NOLINTEND
 
 public:
     // static variables
     // NOLINTBEGIN
-    MCNAPI static ::std::string_view const& NAME();
+#if !defined(LL_PLAT_A)
+    MCAPI static ::std::string_view const& NAME();
+#endif
+    // NOLINTEND
+
+public:
+    // destructor thunk
+    // NOLINTBEGIN
+#if defined(LL_PLAT_A)
+    MCNAPI void $destructor();
+#endif
     // NOLINTEND
 };
 

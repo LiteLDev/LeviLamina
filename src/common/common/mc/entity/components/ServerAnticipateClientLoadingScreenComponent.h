@@ -11,6 +11,6 @@ struct ServerAnticipateClientLoadingScreenComponent {
 public:
     // member variables
     // NOLINTBEGIN
-    ::ll::TypedStorage<8, 24, ::std::vector<::LoadingScreenId>> mLoadingScreenIds;
+    ::std::vector<::LoadingScreenId> mLoadingScreenIds;
     // NOLINTEND
 };

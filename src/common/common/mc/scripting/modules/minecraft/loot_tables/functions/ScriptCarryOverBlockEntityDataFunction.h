@@ -9,6 +9,7 @@
 // clang-format off
 class CarryOverBlockEntityDataFunction;
 class LootItemFunction;
+namespace Scripting { class WeakLifetimeScope; }
 namespace Scripting { struct ClassBinding; }
 // clang-format on
 
@@ -18,19 +19,29 @@ class ScriptCarryOverBlockEntityDataFunction : public ::ScriptModuleMinecraft::S
 public:
     // member variables
     // NOLINTBEGIN
-    ::ll::TypedStorage<8, 8, ::CarryOverBlockEntityDataFunction const&> mFunction;
+    ::CarryOverBlockEntityDataFunction const& mFunction;
     // NOLINTEND
-
-public:
-    // prevent constructor by default
-    ScriptCarryOverBlockEntityDataFunction& operator=(ScriptCarryOverBlockEntityDataFunction const&);
-    ScriptCarryOverBlockEntityDataFunction(ScriptCarryOverBlockEntityDataFunction const&);
-    ScriptCarryOverBlockEntityDataFunction();
 
 public:
     // virtual functions
     // NOLINTBEGIN
     virtual ::LootItemFunction const& _getFunction() const /*override*/;
+
+    virtual ~ScriptCarryOverBlockEntityDataFunction() /*override*/ = default;
+    // NOLINTEND
+
+public:
+    // special member functions without symbols
+    // NOLINTBEGIN
+    ScriptCarryOverBlockEntityDataFunction(::Scripting::WeakLifetimeScope const&, ::CarryOverBlockEntityDataFunction&);
+    // NOLINTEND
+
+public:
+    // prevent constructor by default
+    // NOLINTBEGIN
+    ScriptCarryOverBlockEntityDataFunction& operator=(ScriptCarryOverBlockEntityDataFunction const&);
+    ScriptCarryOverBlockEntityDataFunction();
+    ScriptCarryOverBlockEntityDataFunction(ScriptCarryOverBlockEntityDataFunction const&);
     // NOLINTEND
 
 public:
@@ -43,8 +54,6 @@ public:
     // virtual function thunks
     // NOLINTBEGIN
     MCNAPI ::LootItemFunction const& $_getFunction() const;
-
-
     // NOLINTEND
 
 public:

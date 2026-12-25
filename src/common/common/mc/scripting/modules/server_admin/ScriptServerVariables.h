@@ -18,15 +18,9 @@ class ScriptServerVariables {
 public:
     // member variables
     // NOLINTBEGIN
-    ::ll::UntypedStorage<8, 24>  mUnkf89f71;
-    ::ll::UntypedStorage<8, 288> mUnkacdc32;
+    ::ll::UntypedStorage<8, 24>                      mUnk8c8e18;
+    ::ll::UntypedStorage<8, LL_PLATVAL_CA(288, 240)> mUnka0b08a;
     // NOLINTEND
-
-public:
-    // prevent constructor by default
-    ScriptServerVariables& operator=(ScriptServerVariables const&);
-    ScriptServerVariables(ScriptServerVariables const&);
-    ScriptServerVariables();
 
 public:
     // member functions
@@ -35,6 +29,25 @@ public:
         ::Bedrock::NonOwnerPointer<::ScriptPackConfigurationManager> packConfigManager,
         ::Scripting::ContextConfig const&                            contextConfig
     );
+
+    MCNAPI ~ScriptServerVariables();
+    // NOLINTEND
+
+public:
+    // special member functions without symbols
+    // NOLINTBEGIN
+    ScriptServerVariables(::ScriptModuleServerAdmin::ScriptServerVariables&&) = default;
+
+    ::ScriptModuleServerAdmin::ScriptServerVariables&
+    operator=(::ScriptModuleServerAdmin::ScriptServerVariables&&) = default;
+    // NOLINTEND
+
+public:
+    // prevent constructor by default
+    // NOLINTBEGIN
+    ScriptServerVariables& operator=(ScriptServerVariables const&);
+    ScriptServerVariables();
+    ScriptServerVariables(ScriptServerVariables const&);
     // NOLINTEND
 
 public:
@@ -46,10 +59,16 @@ public:
 public:
     // constructor thunks
     // NOLINTBEGIN
-    MCNAPI void* $ctor(
+    MCNAPI void* $constructor(
         ::Bedrock::NonOwnerPointer<::ScriptPackConfigurationManager> packConfigManager,
         ::Scripting::ContextConfig const&                            contextConfig
     );
+    // NOLINTEND
+
+public:
+    // destructor thunk
+    // NOLINTBEGIN
+    MCNAPI void $destructor();
     // NOLINTEND
 };
 

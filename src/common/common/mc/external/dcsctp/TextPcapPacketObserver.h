@@ -4,11 +4,11 @@
 
 // auto generated inclusion list
 #include "mc/external/dcsctp/PacketObserver.h"
-#include "mc/external/webrtc/ArrayView.h"
 
 // auto generated forward declare list
 // clang-format off
 namespace dcsctp { class TimeMs; }
+namespace webrtc { template <typename T0, ::std::ptrdiff_t T1> class ArrayView; }
 // clang-format on
 
 namespace dcsctp {
@@ -17,14 +17,8 @@ class TextPcapPacketObserver : public ::dcsctp::PacketObserver {
 public:
     // member variables
     // NOLINTBEGIN
-    ::ll::UntypedStorage<8, 32> mUnk582332;
+    ::ll::UntypedStorage<8, LL_PLATVAL_CA(32, 24)> mUnk452486;
     // NOLINTEND
-
-public:
-    // prevent constructor by default
-    TextPcapPacketObserver& operator=(TextPcapPacketObserver const&);
-    TextPcapPacketObserver(TextPcapPacketObserver const&);
-    TextPcapPacketObserver();
 
 public:
     // virtual functions
@@ -34,6 +28,20 @@ public:
     virtual void OnReceivedPacket(::dcsctp::TimeMs now, ::webrtc::ArrayView<uchar const> payload) /*override*/;
 
     virtual ~TextPcapPacketObserver() /*override*/ = default;
+    // NOLINTEND
+
+public:
+    // special member functions without symbols
+    // NOLINTBEGIN
+    explicit TextPcapPacketObserver(::std::string_view);
+    // NOLINTEND
+
+public:
+    // prevent constructor by default
+    // NOLINTBEGIN
+    TextPcapPacketObserver& operator=(TextPcapPacketObserver const&);
+    TextPcapPacketObserver();
+    TextPcapPacketObserver(TextPcapPacketObserver const&);
     // NOLINTEND
 
 public:
@@ -48,13 +56,19 @@ public:
     // NOLINTEND
 
 public:
+    // destructor thunk
+    // NOLINTBEGIN
+#if defined(LL_PLAT_A)
+    MCNAPI void $destructor();
+#endif
+    // NOLINTEND
+
+public:
     // virtual function thunks
     // NOLINTBEGIN
     MCNAPI void $OnSentPacket(::dcsctp::TimeMs now, ::webrtc::ArrayView<uchar const> payload);
 
     MCNAPI void $OnReceivedPacket(::dcsctp::TimeMs now, ::webrtc::ArrayView<uchar const> payload);
-
-
     // NOLINTEND
 
 public:

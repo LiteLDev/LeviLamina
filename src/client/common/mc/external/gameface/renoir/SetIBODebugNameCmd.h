@@ -4,18 +4,12 @@
 
 namespace renoir {
 
-struct SetIBODebugNameCmd {
+struct alignas(8) SetIBODebugNameCmd {
 public:
     // member variables
     // NOLINTBEGIN
-    ::ll::UntypedStorage<4, 8> mUnk8da7e8;
+    ::ll::UntypedStorage<4, 4> mUnk643a32;
     // NOLINTEND
-
-public:
-    // prevent constructor by default
-    SetIBODebugNameCmd& operator=(SetIBODebugNameCmd const&);
-    SetIBODebugNameCmd(SetIBODebugNameCmd const&);
-    SetIBODebugNameCmd();
 };
 
 } // namespace renoir

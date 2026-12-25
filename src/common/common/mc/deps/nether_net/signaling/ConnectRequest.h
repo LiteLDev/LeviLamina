@@ -8,8 +8,8 @@ class ConnectRequest {
 public:
     // member variables
     // NOLINTBEGIN
-    ::ll::TypedStorage<8, 8, uint64>         mSessionId;
-    ::ll::TypedStorage<8, 32, ::std::string> mSdp;
+    uint64        mSessionId;
+    ::std::string mSdp;
     // NOLINTEND
 };
 

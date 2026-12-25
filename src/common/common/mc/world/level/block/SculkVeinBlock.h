@@ -17,16 +17,14 @@ class Material;
 
 class SculkVeinBlock : public ::MultifaceBlock {
 public:
-    // prevent constructor by default
-    SculkVeinBlock();
-
-public:
     // virtual functions
     // NOLINTBEGIN
     virtual ::ItemInstance asItemInstance(::Block const& block, ::BlockActor const*) const /*override*/;
 
     virtual bool checkIsPathable(::Actor& entity, ::BlockPos const& lastPathPos, ::BlockPos const& pathPos) const
         /*override*/;
+
+    virtual ~SculkVeinBlock() /*override*/ = default;
     // NOLINTEND
 
 public:
@@ -36,9 +34,15 @@ public:
     // NOLINTEND
 
 public:
+    // prevent constructor by default
+    // NOLINTBEGIN
+    SculkVeinBlock();
+    // NOLINTEND
+
+public:
     // constructor thunks
     // NOLINTBEGIN
-    MCNAPI void* $ctor(::std::string const& nameId, int id, ::Material const& material);
+    MCNAPI void* $constructor(::std::string const& nameId, int id, ::Material const& material);
     // NOLINTEND
 
 public:
@@ -47,8 +51,6 @@ public:
     MCNAPI ::ItemInstance $asItemInstance(::Block const& block, ::BlockActor const*) const;
 
     MCNAPI bool $checkIsPathable(::Actor& entity, ::BlockPos const& lastPathPos, ::BlockPos const& pathPos) const;
-
-
     // NOLINTEND
 
 public:

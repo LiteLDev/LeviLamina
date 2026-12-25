@@ -3,26 +3,34 @@
 #include "mc/_HeaderOutputPredefine.h"
 
 // auto generated inclusion list
-#include "mc/platform/Result.h"
 #include "mc/world/level/biome/BiomeTemperatureCategory.h"
 
 // auto generated forward declare list
 // clang-format off
+#if defined(LL_PLAT_C)
 class ReadOnlyBinaryStream;
+namespace Bedrock { template <typename T0, typename T1> class Result; }
+#endif
 // clang-format on
 
 struct BiomeWeightedTemperatureData {
 public:
     // member variables
     // NOLINTBEGIN
-    ::ll::TypedStorage<1, 1, ::BiomeTemperatureCategory> mTemperature;
-    ::ll::TypedStorage<4, 4, uint>                       mWeight;
+    ::BiomeTemperatureCategory mTemperature;
+    uint                       mWeight;
+    // NOLINTEND
+
+public:
+    // special member functions without symbols
+    // NOLINTBEGIN
+    BiomeWeightedTemperatureData() = default;
     // NOLINTEND
 
 public:
     // static functions
     // NOLINTBEGIN
-#ifdef LL_PLAT_C
+#if defined(LL_PLAT_C)
     MCNAPI static ::Bedrock::Result<::BiomeWeightedTemperatureData> read(::ReadOnlyBinaryStream& stream);
 #endif
     // NOLINTEND

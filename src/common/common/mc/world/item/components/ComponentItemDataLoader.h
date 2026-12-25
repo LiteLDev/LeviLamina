@@ -4,7 +4,6 @@
 
 // auto generated inclusion list
 #include "mc/deps/core/utility/NonOwnerPointer.h"
-#include "mc/deps/puv/LoadResult.h"
 #include "mc/resources/PackLoadInfo.h"
 #include "mc/world/item/components/CerealComponentItemDataLoader.h"
 
@@ -12,9 +11,10 @@
 // clang-format off
 class BedrockLoadContext;
 class SemVersion;
-struct ComponentItemDataAll_Latest;
 namespace Json { class Value; }
+namespace Puv { template <typename T0> class LoadResult; }
 namespace cereal { struct ReflectionCtx; }
+struct ComponentItemDataAll_Latest;
 // clang-format on
 
 class ComponentItemDataLoader {
@@ -25,15 +25,11 @@ public:
 public:
     // member variables
     // NOLINTBEGIN
-    ::ll::TypedStorage<8, 24, ::Bedrock::NotNullNonOwnerPtr<::cereal::ReflectionCtx const>>             mCtx;
-    ::ll::TypedStorage<8, 264, ::CerealComponentItemDataLoader>                                         mLoader;
-    ::ll::TypedStorage<8, 96, ::PackLoadInfo>                                                           mPackLoadInfo;
-    ::ll::TypedStorage<8, 64, ::std::function<void(::Puv::LoadResult<::ComponentItemDataAll_Latest>&)>> mValidatorFn;
+    ::Bedrock::NotNullNonOwnerPtr<::cereal::ReflectionCtx const>             mCtx;
+    ::CerealComponentItemDataLoader                                          mLoader;
+    ::PackLoadInfo                                                           mPackLoadInfo;
+    ::std::function<void(::Puv::LoadResult<::ComponentItemDataAll_Latest>&)> mValidatorFn;
     // NOLINTEND
-
-public:
-    // prevent constructor by default
-    ComponentItemDataLoader();
 
 public:
     // member functions
@@ -45,18 +41,32 @@ public:
         ::std::function<void(::Puv::LoadResult<::ComponentItemDataAll_Latest>&)> validatorFn
     );
 
+    MCNAPI ~ComponentItemDataLoader();
+
     MCNAPI ::Puv::LoadResult<::ComponentItemDataAll_Latest>
     load(::Json::Value const& input, ::SemVersion const& documentVersion) const;
     // NOLINTEND
 
 public:
+    // prevent constructor by default
+    // NOLINTBEGIN
+    ComponentItemDataLoader();
+    // NOLINTEND
+
+public:
     // constructor thunks
     // NOLINTBEGIN
-    MCNAPI void* $ctor(
+    MCNAPI void* $constructor(
         ::BedrockLoadContext const&                                              bedrockLoadContext,
         ::PackLoadInfo const&                                                    packLoadInfo,
         ::cereal::ReflectionCtx const&                                           ctx,
         ::std::function<void(::Puv::LoadResult<::ComponentItemDataAll_Latest>&)> validatorFn
     );
+    // NOLINTEND
+
+public:
+    // destructor thunk
+    // NOLINTBEGIN
+    MCNAPI void $destructor();
     // NOLINTEND
 };

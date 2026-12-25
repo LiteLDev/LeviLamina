@@ -11,19 +11,19 @@ class PetSleepWithOwnerState {
 public:
     // member variables
     // NOLINTBEGIN
-    ::ll::TypedStorage<8, 8, ::PetSleepWithOwnerGoal&> mGoal;
+    ::PetSleepWithOwnerGoal& mGoal;
     // NOLINTEND
-
-public:
-    // prevent constructor by default
-    PetSleepWithOwnerState& operator=(PetSleepWithOwnerState const&);
-    PetSleepWithOwnerState(PetSleepWithOwnerState const&);
-    PetSleepWithOwnerState();
 
 public:
     // virtual functions
     // NOLINTBEGIN
+#if !defined(LL_PLAT_A)
     virtual ~PetSleepWithOwnerState() = default;
+#endif
+
+#if defined(LL_PLAT_A)
+    virtual ~PetSleepWithOwnerState();
+#endif
 
     virtual void tick();
 
@@ -39,12 +39,32 @@ public:
     // NOLINTEND
 
 public:
+    // special member functions without symbols
+    // NOLINTBEGIN
+    explicit PetSleepWithOwnerState(::PetSleepWithOwnerGoal&);
+    // NOLINTEND
+
+public:
+    // prevent constructor by default
+    // NOLINTBEGIN
+    PetSleepWithOwnerState& operator=(PetSleepWithOwnerState const&);
+    PetSleepWithOwnerState();
+    PetSleepWithOwnerState(PetSleepWithOwnerState const&);
+    // NOLINTEND
+
+public:
+    // destructor thunk
+    // NOLINTBEGIN
+#if defined(LL_PLAT_A)
+    MCNAPI void $destructor();
+#endif
+    // NOLINTEND
+
+public:
     // virtual function thunks
     // NOLINTBEGIN
     MCNAPI void $start();
 
     MCNAPI void $stop();
-
-
     // NOLINTEND
 };

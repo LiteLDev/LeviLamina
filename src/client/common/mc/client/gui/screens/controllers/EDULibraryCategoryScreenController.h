@@ -10,27 +10,23 @@
 class LibrarySearchBarScreenController;
 class MainMenuScreenModel;
 class UIPropertyBag;
-struct EduLibraryCategory;
 namespace Json { class Value; }
+struct EduLibraryCategory;
 // clang-format on
 
 class EduLibraryCategoryScreenController : public ::MainMenuScreenController {
 public:
     // member variables
     // NOLINTBEGIN
-    ::ll::TypedStorage<1, 1, bool>                                                   mFirstPage;
-    ::ll::TypedStorage<8, 32, ::std::string>                                         mTitle;
-    ::ll::TypedStorage<8, 32, ::std::string>                                         mIcon;
-    ::ll::TypedStorage<8, 32, ::std::string>                                         mDescription;
-    ::ll::TypedStorage<8, 32, ::std::string>                                         mScreenshotRatio;
-    ::ll::TypedStorage<4, 4, int>                                                    mColumnCount;
-    ::ll::TypedStorage<8, 24, ::std::vector<::EduLibraryCategory>>                   mLibraryCategories;
-    ::ll::TypedStorage<8, 16, ::std::shared_ptr<::LibrarySearchBarScreenController>> mSearchBarSubController;
+    bool                                                  mFirstPage;
+    ::std::string                                         mTitle;
+    ::std::string                                         mIcon;
+    ::std::string                                         mDescription;
+    ::std::string                                         mScreenshotRatio;
+    int                                                   mColumnCount;
+    ::std::vector<::EduLibraryCategory>                   mLibraryCategories;
+    ::std::shared_ptr<::LibrarySearchBarScreenController> mSearchBarSubController;
     // NOLINTEND
-
-public:
-    // prevent constructor by default
-    EduLibraryCategoryScreenController();
 
 public:
     // virtual functions
@@ -38,6 +34,8 @@ public:
     virtual void addStaticScreenVars(::Json::Value& globalVars) /*override*/;
 
     virtual void onOpen() /*override*/;
+
+    virtual ~EduLibraryCategoryScreenController() /*override*/ = default;
     // NOLINTEND
 
 public:
@@ -58,9 +56,15 @@ public:
     // NOLINTEND
 
 public:
+    // prevent constructor by default
+    // NOLINTBEGIN
+    EduLibraryCategoryScreenController();
+    // NOLINTEND
+
+public:
     // constructor thunks
     // NOLINTBEGIN
-    MCNAPI void* $ctor(
+    MCNAPI void* $constructor(
         ::std::shared_ptr<::MainMenuScreenModel> model,
         ::std::string                            title,
         ::std::string                            icon,
@@ -73,10 +77,28 @@ public:
     // NOLINTEND
 
 public:
+    // destructor thunk
+    // NOLINTBEGIN
+#if defined(LL_PLAT_A)
+    MCNAPI void $destructor();
+#endif
+    // NOLINTEND
+
+public:
     // virtual function thunks
     // NOLINTBEGIN
     MCNAPI void $addStaticScreenVars(::Json::Value& globalVars);
 
     MCNAPI void $onOpen();
+    // NOLINTEND
+
+public:
+    // vftables
+    // NOLINTBEGIN
+#if defined(LL_PLAT_A)
+    MCNAPI static void** $vftable();
+
+    MCNAPI static void** $vftableForEnableNonOwnerReferences();
+#endif
     // NOLINTEND
 };

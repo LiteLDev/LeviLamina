@@ -31,30 +31,26 @@ public:
 public:
     // member variables
     // NOLINTBEGIN
-    ::ll::TypedStorage<8, 24, ::std::vector<::BeaconBeamSection>>               mBeamSections;
-    ::ll::TypedStorage<4, 4, float>                                             mBeamRot;
-    ::ll::TypedStorage<4, 4, int>                                               mNumLevels;
-    ::ll::TypedStorage<4, 4, int>                                               mNumLevelsSet;
-    ::ll::TypedStorage<4, 4, int>                                               mBlockRefreshCounter;
-    ::ll::TypedStorage<4, 4, int>                                               mPrimaryEffectId;
-    ::ll::TypedStorage<4, 4, int>                                               mSecondaryEffectId;
-    ::ll::TypedStorage<4, 4, int>                                               mPrimaryEffectTier;
-    ::ll::TypedStorage<4, 4, int>                                               mSecondaryEffectTier;
-    ::ll::TypedStorage<8, 24, ::std::vector<::MobEffect const*>>                mBeaconEffects;
-    ::ll::TypedStorage<8, 24, ::std::vector<::std::vector<::MobEffect const*>>> mTierEffects;
-    ::ll::TypedStorage<1, 1, bool>                                              mPermanentlyRendered;
-    ::ll::TypedStorage<1, 1, bool>                                              mClientRenderingNeedsUpdate;
-    ::ll::TypedStorage<1, 1, bool>                                              mIsBlockBaseLoaded;
+    ::std::vector<::BeaconBeamSection>               mBeamSections;
+    float                                            mBeamRot;
+    int                                              mNumLevels;
+    int                                              mNumLevelsSet;
+    int                                              mBlockRefreshCounter;
+    int                                              mPrimaryEffectId;
+    int                                              mSecondaryEffectId;
+    int                                              mPrimaryEffectTier;
+    int                                              mSecondaryEffectTier;
+    ::std::vector<::MobEffect const*>                mBeaconEffects;
+    ::std::vector<::std::vector<::MobEffect const*>> mTierEffects;
+    bool                                             mPermanentlyRendered;
+    bool                                             mClientRenderingNeedsUpdate;
+    bool                                             mIsBlockBaseLoaded;
     // NOLINTEND
-
-public:
-    // prevent constructor by default
-    BeaconBlockActor();
 
 public:
     // virtual functions
     // NOLINTBEGIN
-    virtual ~BeaconBlockActor() /*override*/ = default;
+    virtual ~BeaconBlockActor() /*override*/;
 
     virtual void tick(::BlockSource& region) /*override*/;
 
@@ -102,28 +98,48 @@ public:
 public:
     // member functions
     // NOLINTBEGIN
-    MCAPI BeaconBlockActor(::BlockPos const& pos, bool permanentlyRendered);
+    LL_PLATVAL_CA(MCAPI, MCNAPI) BeaconBlockActor(::BlockPos const& pos, bool permanentlyRendered);
 
     MCNAPI int _getEffectTier(int effectId) const;
 
     MCNAPI void
     _notifyBeamSectionsChange(::BlockSource& region, ::std::vector<::BeaconBeamSection> const& oldBeamSections);
 
-#ifdef LL_PLAT_C
     MCNAPI bool _saveClientSideState(::CompoundTag& tag, ::SaveContext const& saveContext) const;
+
+#if !defined(LL_PLAT_S)
+    LL_PLATVAL_CA(MCAPI, MCNAPI) void checkShape(::BlockSource& region);
 #endif
 
-#ifdef LL_PLAT_S
-    MCNAPI bool _saveClientSideState(::CompoundTag& tag, ::SaveContext const& saveContext) const;
+#if defined(LL_PLAT_A)
+    MCNAPI bool clientRenderingNeedsUpdate() const;
 #endif
 
-#ifdef LL_PLAT_C
-    MCAPI void checkShape(::BlockSource& region);
-
+#if !defined(LL_PLAT_S)
     MCNAPI void generateBeamSections(::BlockSource& region);
 #endif
 
+#if defined(LL_PLAT_A)
+    MCNAPI ::CompoundTag getBeaconData(::SaveContext const& saveContext);
+
+    MCNAPI ::std::vector<::MobEffect const*> const& getEffects() const;
+
+    MCNAPI int getMaxSelections() const;
+
+    MCNAPI bool isEffectAvailable(int effectId) const;
+
+    MCNAPI bool isSecondaryAvailable() const;
+
+    MCNAPI bool setPrimaryEffect(int effectId);
+#endif
+
     MCNAPI bool setSecondaryEffect(int effectId);
+    // NOLINTEND
+
+public:
+    // prevent constructor by default
+    // NOLINTBEGIN
+    BeaconBlockActor();
     // NOLINTEND
 
 public:
@@ -135,13 +151,21 @@ public:
 public:
     // constructor thunks
     // NOLINTBEGIN
-    MCAPI void* $ctor(::BlockPos const& pos, bool permanentlyRendered);
+    LL_PLATVAL_CA(MCAPI, MCNAPI) void* $constructor(::BlockPos const& pos, bool permanentlyRendered);
+    // NOLINTEND
+
+public:
+    // destructor thunk
+    // NOLINTBEGIN
+#if defined(LL_PLAT_A)
+    MCNAPI void $destructor();
+#endif
     // NOLINTEND
 
 public:
     // virtual function thunks
     // NOLINTBEGIN
-    MCAPI void $tick(::BlockSource& region);
+    LL_PLATVAL_CA(MCAPI, MCNAPI) void $tick(::BlockSource& region);
 
     MCNAPI bool $save(::CompoundTag& tag, ::SaveContext const& saveContext) const;
 
@@ -182,7 +206,30 @@ public:
     MCNAPI ::std::unique_ptr<::BlockActorDataPacket> $_getUpdatePacket(::BlockSource& region);
 
     MCNAPI void $_onUpdatePacket(::CompoundTag const& data, ::BlockSource& region);
+    // NOLINTEND
 
+public:
+    // vftables
+    // NOLINTBEGIN
+#if defined(LL_PLAT_A)
+    MCNAPI static void** $vftable();
 
+    MCNAPI static void** $vftableForContainer();
+
+    MCNAPI static void** $vftableForIVanillaMainBlockActorComponent();
+
+    MCNAPI static void** $vftableForIVanillaRenderBlockActorComponent();
+
+    MCNAPI static void** $vftableForIVanillaTickBlockActorComponent();
+#endif
     // NOLINTEND
 };
+
+// virtual function this bases
+// NOLINTBEGIN
+// clang-format off
+#if !defined(LL_PLAT_A)
+LL_VIRTUAL_THIS_BASE(::BeaconBlockActor, $tick, void(::BlockSource&), ::IVanillaTickBlockActorComponent);
+#endif
+// clang-format on
+// NOLINTEND

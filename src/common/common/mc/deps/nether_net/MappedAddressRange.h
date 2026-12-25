@@ -8,11 +8,27 @@ struct MappedAddressRange {
 public:
     // member variables
     // NOLINTBEGIN
-    ::ll::TypedStorage<8, 40, ::std::optional<::std::string>> mInternalAddress;
-    ::ll::TypedStorage<2, 2, ushort>                          mInternalPortMin;
-    ::ll::TypedStorage<2, 2, ushort>                          mInternalPortMax;
-    ::ll::TypedStorage<8, 40, ::std::optional<::std::string>> mExternalAddress;
-    ::ll::TypedStorage<4, 4, int>                             mExternalPortOffset;
+    ::std::optional<::std::string> mInternalAddress;
+    ushort                         mInternalPortMin;
+    ushort                         mInternalPortMax;
+    ::std::optional<::std::string> mExternalAddress;
+    int                            mExternalPortOffset;
+    // NOLINTEND
+
+public:
+    // member functions
+    // NOLINTBEGIN
+#if !defined(LL_PLAT_A)
+    MCNAPI ~MappedAddressRange();
+#endif
+    // NOLINTEND
+
+public:
+    // destructor thunk
+    // NOLINTBEGIN
+#if !defined(LL_PLAT_A)
+    MCNAPI void $destructor();
+#endif
     // NOLINTEND
 };
 

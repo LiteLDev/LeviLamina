@@ -17,24 +17,86 @@ public:
     public:
         // member variables
         // NOLINTBEGIN
-        ::ll::TypedStorage<4, 4, float> shiftedX;
-        ::ll::TypedStorage<4, 4, float> shiftedZ;
-        ::ll::TypedStorage<4, 4, float> continentalness;
-        ::ll::TypedStorage<4, 4, float> weirdness;
-        ::ll::TypedStorage<4, 4, float> erosion;
-        ::ll::TypedStorage<4, 4, float> offset;
-        ::ll::TypedStorage<4, 4, float> factor;
-        ::ll::TypedStorage<4, 4, float> jag;
-        ::ll::TypedStorage<4, 4, float> temperature;
-        ::ll::TypedStorage<4, 4, float> humidity;
+        float shiftedX;
+        float shiftedZ;
+        float continentalness;
+        float weirdness;
+        float erosion;
+        float offset;
+        float factor;
+        float jag;
+        float temperature;
+        float humidity;
         // NOLINTEND
     };
 
 public:
     // member variables
     // NOLINTBEGIN
-    ::ll::TypedStorage<4, 8, ::DividedPos2d<4> const>                            mFirstQuartPos;
-    ::ll::TypedStorage<4, 4, int const>                                          mCellCountXZ;
-    ::ll::TypedStorage<8, 24, ::std::vector<::ChunkLocalNoiseCache::CacheEntry>> mNoiseCacheEntries;
+    ::DividedPos2d<4> const                           mFirstQuartPos;
+    int const                                         mCellCountXZ;
+    ::std::vector<::ChunkLocalNoiseCache::CacheEntry> mNoiseCacheEntries;
+    // NOLINTEND
+
+public:
+    // member functions
+    // NOLINTBEGIN
+#if defined(LL_PLAT_A)
+    MCNAPI ChunkLocalNoiseCache();
+
+    MCNAPI ChunkLocalNoiseCache(::DividedPos2d<4> worldQuartPos, int cellCountXZ);
+#endif
+
+#if !defined(LL_PLAT_A)
+    MCNAPI ~ChunkLocalNoiseCache();
+#endif
+
+#if defined(LL_PLAT_A)
+    MCNAPI ::ChunkLocalNoiseCache::CacheEntry const& getCacheEntry(::DividedPos2d<4> const& quartPos) const;
+
+    MCNAPI void setCacheEntry(::DividedPos2d<4> const& quartPos, ::ChunkLocalNoiseCache::CacheEntry const& cacheEntry);
+#endif
+    // NOLINTEND
+
+public:
+    // special member functions without symbols
+    // NOLINTBEGIN
+#if !defined(LL_PLAT_A)
+    ChunkLocalNoiseCache() = default;
+#endif
+
+    ChunkLocalNoiseCache(::ChunkLocalNoiseCache const&) = default;
+
+    ChunkLocalNoiseCache(::ChunkLocalNoiseCache&&) = default;
+
+#if !defined(LL_PLAT_A)
+    ChunkLocalNoiseCache(::DividedPos2d<4> worldQuartPos, int cellCountXZ);
+#endif
+
+#if defined(LL_PLAT_A)
+    ~ChunkLocalNoiseCache() = default;
+#endif
+
+    ::ChunkLocalNoiseCache& operator=(::ChunkLocalNoiseCache const&) = default;
+
+    ::ChunkLocalNoiseCache& operator=(::ChunkLocalNoiseCache&&) = default;
+    // NOLINTEND
+
+public:
+    // constructor thunks
+    // NOLINTBEGIN
+#if defined(LL_PLAT_A)
+    MCNAPI void* $constructor();
+
+    MCNAPI void* $constructor(::DividedPos2d<4> worldQuartPos, int cellCountXZ);
+#endif
+    // NOLINTEND
+
+public:
+    // destructor thunk
+    // NOLINTBEGIN
+#if !defined(LL_PLAT_A)
+    MCNAPI void $destructor();
+#endif
     // NOLINTEND
 };

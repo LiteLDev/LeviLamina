@@ -6,12 +6,6 @@ struct AssetLoadWorkOptions {
 public:
     // member variables
     // NOLINTBEGIN
-    ::ll::UntypedStorage<1, 1> mUnkd7081b;
+    ::ll::UntypedStorage<1, 1> mUnk1a5cae;
     // NOLINTEND
-
-public:
-    // prevent constructor by default
-    AssetLoadWorkOptions& operator=(AssetLoadWorkOptions const&);
-    AssetLoadWorkOptions(AssetLoadWorkOptions const&);
-    AssetLoadWorkOptions();
 };

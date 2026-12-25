@@ -11,7 +11,7 @@ enum class Category : uint {
     Block            = 3,
     Chunk            = 4,
     Dimension        = 5,
-    Edu              = 6,
+    EDU              = 6,
     Item             = 7,
     Player           = 8,
     Realms           = 9,

@@ -7,36 +7,45 @@
 
 namespace webrtc {
 
-class RtcpMuxFilter {
+class RtcpMuxFilter : public ::ll::IndirectReturn<RtcpMuxFilter> {
 public:
     // RtcpMuxFilter inner types define
-    enum class State : int {
-        Init             = 0,
-        Receivedoffer    = 1,
-        Sentoffer        = 2,
-        Sentpranswer     = 3,
-        Receivedpranswer = 4,
-        Active           = 5,
+    enum class State : LL_PLATVAL_CA(int, uint){
+        ST_INIT             = 0,
+        ST_RECEIVEDOFFER    = 1,
+        ST_SENTOFFER        = 2,
+        ST_SENTPRANSWER     = 3,
+        ST_RECEIVEDPRANSWER = 4,
+        ST_ACTIVE           = 5,
     };
 
 public:
     // member variables
     // NOLINTBEGIN
-    ::ll::UntypedStorage<4, 4> mUnk150be2;
+    ::ll::UntypedStorage<4, 4> mUnk306956;
     ::ll::UntypedStorage<1, 1> mUnkfcb3f2;
     // NOLINTEND
 
 public:
-    // prevent constructor by default
-    RtcpMuxFilter& operator=(RtcpMuxFilter const&);
-    RtcpMuxFilter(RtcpMuxFilter const&);
-
-public:
     // member functions
     // NOLINTBEGIN
+    MCNAPI RtcpMuxFilter();
+
+#if defined(LL_PLAT_A)
+    MCNAPI bool ExpectAnswer(::webrtc::ContentSource source);
+
+    MCNAPI bool ExpectOffer(bool offer_enable, ::webrtc::ContentSource source);
+#endif
+
     MCNAPI bool IsActive() const;
 
-    MCNAPI RtcpMuxFilter();
+#if defined(LL_PLAT_A)
+    MCNAPI bool IsFullyActive() const;
+
+    MCNAPI bool IsProvisionallyActive() const;
+
+    MCNAPI void SetActive();
+#endif
 
     MCNAPI bool SetAnswer(bool answer_enable, ::webrtc::ContentSource src);
 
@@ -46,9 +55,15 @@ public:
     // NOLINTEND
 
 public:
+    // prevent constructor by default
+    // NOLINTBEGIN
+    RtcpMuxFilter& operator=(RtcpMuxFilter const&);
+    // NOLINTEND
+
+public:
     // constructor thunks
     // NOLINTBEGIN
-    MCNAPI void* $ctor();
+    MCNAPI void* $constructor();
     // NOLINTEND
 };
 

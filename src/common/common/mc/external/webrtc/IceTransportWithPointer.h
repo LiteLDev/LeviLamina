@@ -16,15 +16,9 @@ class IceTransportWithPointer : public ::webrtc::IceTransportInterface {
 public:
     // member variables
     // NOLINTBEGIN
-    ::ll::UntypedStorage<8, 8> mUnkc3c24a;
-    ::ll::UntypedStorage<8, 8> mUnk198fb8;
+    ::ll::UntypedStorage<8, 8> mUnk7c0502;
+    ::ll::UntypedStorage<8, 8> mUnkde0869;
     // NOLINTEND
-
-public:
-    // prevent constructor by default
-    IceTransportWithPointer& operator=(IceTransportWithPointer const&);
-    IceTransportWithPointer(IceTransportWithPointer const&);
-    IceTransportWithPointer();
 
 public:
     // virtual functions
@@ -41,17 +35,27 @@ public:
     // NOLINTEND
 
 public:
+    // special member functions without symbols
+    // NOLINTBEGIN
+    IceTransportWithPointer() = default;
+
+    explicit IceTransportWithPointer(::webrtc::IceTransportInternal*);
+
+    IceTransportWithPointer(::webrtc::IceTransportWithPointer const&) = default;
+
+    ::webrtc::IceTransportWithPointer& operator=(::webrtc::IceTransportWithPointer const&) = default;
+    // NOLINTEND
+
+public:
     // destructor thunk
     // NOLINTBEGIN
-    MCNAPI void $dtor();
+    MCNAPI void $destructor();
     // NOLINTEND
 
 public:
     // virtual function thunks
     // NOLINTBEGIN
     MCNAPI ::webrtc::IceTransportInternal* $internal();
-
-
     // NOLINTEND
 
 public:

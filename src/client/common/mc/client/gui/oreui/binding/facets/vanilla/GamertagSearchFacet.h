@@ -22,21 +22,17 @@ class GamertagSearchFacet : public ::OreUI::FacetBase_DEPRECATED<::OreUI::Gamert
 public:
     // member variables
     // NOLINTBEGIN
-    ::ll::TypedStorage<8, 16, ::std::shared_ptr<::Social::GamertagSearchResults>>         mGamertagSearchResults;
-    ::ll::TypedStorage<8, 24, ::Bedrock::NotNullNonOwnerPtr<::OreUI::IResourceAllowList>> mResourceAllowList;
-    ::ll::TypedStorage<8, 24, ::std::vector<::OreUI::AddFriendUserItem>>                  mDisplayableResults;
-    ::ll::TypedStorage<1, 1, bool>                                                        mIsDirty;
-    ::ll::TypedStorage<8, 16, ::Bedrock::PubSub::Subscription> mGamertagSearchResultsSubscriber;
+    ::std::shared_ptr<::Social::GamertagSearchResults>         mGamertagSearchResults;
+    ::Bedrock::NotNullNonOwnerPtr<::OreUI::IResourceAllowList> mResourceAllowList;
+    ::std::vector<::OreUI::AddFriendUserItem>                  mDisplayableResults;
+    bool                                                       mIsDirty;
+    ::Bedrock::PubSub::Subscription                            mGamertagSearchResultsSubscriber;
     // NOLINTEND
-
-public:
-    // prevent constructor by default
-    GamertagSearchFacet();
 
 public:
     // virtual functions
     // NOLINTBEGIN
-    virtual ~GamertagSearchFacet() /*override*/ = default;
+    virtual ~GamertagSearchFacet() /*override*/;
 
     virtual bool update() /*override*/;
     // NOLINTEND
@@ -59,24 +55,46 @@ public:
     // NOLINTEND
 
 public:
+    // prevent constructor by default
+    // NOLINTBEGIN
+    GamertagSearchFacet();
+    // NOLINTEND
+
+public:
     // static variables
     // NOLINTBEGIN
-    MCNAPI static ::std::add_lvalue_reference_t<char const[]> NAME();
+    MCNAPI static ::std::add_lvalue_reference_t<char const[23]> NAME();
     // NOLINTEND
 
 public:
     // constructor thunks
     // NOLINTBEGIN
-    MCNAPI void* $ctor(
+    MCNAPI void* $constructor(
         ::Bedrock::NotNullNonOwnerPtr<::Social::IUserManager const> userManager,
         ::Bedrock::NotNullNonOwnerPtr<::OreUI::IResourceAllowList>  resourceAllowList
     );
     // NOLINTEND
 
 public:
+    // destructor thunk
+    // NOLINTBEGIN
+#if defined(LL_PLAT_A)
+    MCNAPI void $destructor();
+#endif
+    // NOLINTEND
+
+public:
     // virtual function thunks
     // NOLINTBEGIN
     MCNAPI bool $update();
+    // NOLINTEND
+
+public:
+    // vftables
+    // NOLINTBEGIN
+#if defined(LL_PLAT_A)
+    MCNAPI static void** $vftable();
+#endif
     // NOLINTEND
 };
 

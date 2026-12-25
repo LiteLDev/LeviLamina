@@ -6,44 +6,53 @@ struct OnlineAudioStreamEnded {
 public:
     // member variables
     // NOLINTBEGIN
-    ::ll::UntypedStorage<8, 32> mUnkbc4b3d;
-    ::ll::UntypedStorage<1, 1>  mUnk29c435;
-    ::ll::UntypedStorage<1, 1>  mUnk65ff02;
-    ::ll::UntypedStorage<4, 4>  mUnkf9fef3;
-    ::ll::UntypedStorage<4, 4>  mUnk53fe3f;
-    ::ll::UntypedStorage<4, 4>  mUnkb4d481;
-    ::ll::UntypedStorage<4, 4>  mUnkb92990;
-    ::ll::UntypedStorage<8, 8>  mUnk5dfd06;
-    ::ll::UntypedStorage<8, 8>  mUnk94d24e;
-    ::ll::UntypedStorage<4, 4>  mUnk108d1f;
-    ::ll::UntypedStorage<4, 4>  mUnkbd6d00;
-    ::ll::UntypedStorage<4, 4>  mUnk68b3d2;
-    ::ll::UntypedStorage<4, 4>  mUnkbff73d;
-    ::ll::UntypedStorage<8, 96> mUnk9a1f2c;
-    ::ll::UntypedStorage<8, 96> mUnk9ab5a0;
-    ::ll::UntypedStorage<8, 96> mUnk572fb5;
-    ::ll::UntypedStorage<8, 96> mUnk4c739b;
+    ::ll::UntypedStorage<8, LL_PLATVAL_CA(32, 24)> mUnk250317;
+    ::ll::UntypedStorage<1, 1>                     mUnk23deb9;
+    ::ll::UntypedStorage<1, 1>                     mUnk556d83;
+    ::ll::UntypedStorage<4, 4>                     mUnk8743f5;
+    ::ll::UntypedStorage<4, 4>                     mUnka2e0bb;
+    ::ll::UntypedStorage<4, 4>                     mUnkb112a2;
+    ::ll::UntypedStorage<4, 4>                     mUnk4434a5;
+    ::ll::UntypedStorage<8, 8>                     mUnk5dfd06;
+    ::ll::UntypedStorage<8, 8>                     mUnk94d24e;
+    ::ll::UntypedStorage<4, 4>                     mUnkccdf33;
+    ::ll::UntypedStorage<4, 4>                     mUnkbc15e9;
+    ::ll::UntypedStorage<4, 4>                     mUnk1771a2;
+    ::ll::UntypedStorage<4, 4>                     mUnkd9e012;
+    ::ll::UntypedStorage<8, 96>                    mUnkde8602;
+    ::ll::UntypedStorage<8, 96>                    mUnkc0126c;
+    ::ll::UntypedStorage<8, 96>                    mUnk6e19e9;
+    ::ll::UntypedStorage<8, 96>                    mUnkd9cdea;
     // NOLINTEND
-
-public:
-    // prevent constructor by default
-    OnlineAudioStreamEnded& operator=(OnlineAudioStreamEnded const&);
-    OnlineAudioStreamEnded(OnlineAudioStreamEnded const&);
-    OnlineAudioStreamEnded();
 
 public:
     // member functions
     // NOLINTBEGIN
-#ifdef LL_PLAT_C
+#if defined(LL_PLAT_C)
     MCNAPI ~OnlineAudioStreamEnded();
+#endif
+    // NOLINTEND
+
+public:
+    // prevent constructor by default
+    // NOLINTBEGIN
+#if defined(LL_PLAT_S)
+    OnlineAudioStreamEnded& operator=(OnlineAudioStreamEnded const&);
+    OnlineAudioStreamEnded();
+#endif
+
+#if defined(LL_PLAT_C)
+    OnlineAudioStreamEnded& operator=(OnlineAudioStreamEnded const&);
+    OnlineAudioStreamEnded();
+    OnlineAudioStreamEnded(OnlineAudioStreamEnded const&);
 #endif
     // NOLINTEND
 
 public:
     // destructor thunk
     // NOLINTBEGIN
-#ifdef LL_PLAT_C
-    MCNAPI void $dtor();
+#if defined(LL_PLAT_C)
+    MCNAPI void $destructor();
 #endif
     // NOLINTEND
 };

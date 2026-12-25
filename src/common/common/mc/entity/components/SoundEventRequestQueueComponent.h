@@ -9,6 +9,6 @@ struct SoundEventRequestQueueComponent {
 public:
     // member variables
     // NOLINTBEGIN
-    ::ll::TypedStorage<8, 40, ::std::queue<::SoundEventRequest, ::std::deque<::SoundEventRequest>>> mRequests;
+    ::std::queue<::SoundEventRequest, ::std::deque<::SoundEventRequest>> mRequests;
     // NOLINTEND
 };

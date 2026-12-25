@@ -13,19 +13,33 @@ struct ScriptMessageBoxBodyOptions {
 public:
     // member variables
     // NOLINTBEGIN
-    ::ll::UntypedStorage<8, 48> mUnk9a716d;
+    ::ll::UntypedStorage<8, 48> mUnk4b09e8;
+    // NOLINTEND
+
+public:
+    // member functions
+    // NOLINTBEGIN
+    MCNAPI ~ScriptMessageBoxBodyOptions();
     // NOLINTEND
 
 public:
     // prevent constructor by default
+    // NOLINTBEGIN
     ScriptMessageBoxBodyOptions& operator=(ScriptMessageBoxBodyOptions const&);
-    ScriptMessageBoxBodyOptions(ScriptMessageBoxBodyOptions const&);
     ScriptMessageBoxBodyOptions();
+    ScriptMessageBoxBodyOptions(ScriptMessageBoxBodyOptions const&);
+    // NOLINTEND
 
 public:
     // static functions
     // NOLINTBEGIN
     MCNAPI static ::Scripting::InterfaceBinding bind();
+    // NOLINTEND
+
+public:
+    // destructor thunk
+    // NOLINTBEGIN
+    MCNAPI void $destructor();
     // NOLINTEND
 };
 

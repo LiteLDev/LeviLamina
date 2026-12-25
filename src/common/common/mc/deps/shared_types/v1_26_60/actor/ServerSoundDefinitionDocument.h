@@ -15,8 +15,13 @@ struct ServerSoundDefinitionDocument {
 public:
     // member variables
     // NOLINTBEGIN
-    ::ll::TypedStorage<8, 24, ::std::vector<::SharedTypes::v1_26_60::Sound::ServerSoundDefinition>>
-        mServerSoundDefinitions;
+    ::std::vector<::SharedTypes::v1_26_60::Sound::ServerSoundDefinition> mServerSoundDefinitions;
+    // NOLINTEND
+
+public:
+    // member functions
+    // NOLINTBEGIN
+    MCNAPI ~ServerSoundDefinitionDocument();
     // NOLINTEND
 
 public:
@@ -29,6 +34,12 @@ public:
     // static variables
     // NOLINTBEGIN
     MCNAPI static ::SemVersionConstant const& VERSION();
+    // NOLINTEND
+
+public:
+    // destructor thunk
+    // NOLINTBEGIN
+    MCNAPI void $destructor();
     // NOLINTEND
 };
 

@@ -8,36 +8,34 @@ struct FilePathManagerPaths {
 public:
     // member variables
     // NOLINTBEGIN
-    ::ll::UntypedStorage<8, 32> mUnke7e628;
-    ::ll::UntypedStorage<8, 32> mUnk8c8d75;
-    ::ll::UntypedStorage<8, 32> mUnk112a97;
-    ::ll::UntypedStorage<8, 32> mUnk2871ed;
-    ::ll::UntypedStorage<8, 32> mUnkfc8089;
-    ::ll::UntypedStorage<8, 32> mUnkdf0bdb;
-    ::ll::UntypedStorage<8, 32> mUnkba5c3a;
-    ::ll::UntypedStorage<1, 1>  mUnkba5e88;
+    ::ll::UntypedStorage<8, LL_PLATVAL_CA(32, 24)> mUnk5dc5b4;
+    ::ll::UntypedStorage<8, LL_PLATVAL_CA(32, 24)> mUnkf0673e;
+    ::ll::UntypedStorage<8, LL_PLATVAL_CA(32, 24)> mUnk329cb4;
+    ::ll::UntypedStorage<8, LL_PLATVAL_CA(32, 24)> mUnk97ab7f;
+    ::ll::UntypedStorage<8, LL_PLATVAL_CA(32, 24)> mUnk72d8e3;
+    ::ll::UntypedStorage<8, LL_PLATVAL_CA(32, 24)> mUnk7fe8cf;
+    ::ll::UntypedStorage<8, LL_PLATVAL_CA(32, 24)> mUnke25076;
+    ::ll::UntypedStorage<1, 1>                     mUnkba5e88;
     // NOLINTEND
-
-public:
-    // prevent constructor by default
-    FilePathManagerPaths& operator=(FilePathManagerPaths const&);
-    FilePathManagerPaths(FilePathManagerPaths const&);
-    FilePathManagerPaths();
 
 public:
     // member functions
     // NOLINTBEGIN
-#ifdef LL_PLAT_C
     MCNAPI ~FilePathManagerPaths();
-#endif
+    // NOLINTEND
+
+public:
+    // prevent constructor by default
+    // NOLINTBEGIN
+    FilePathManagerPaths& operator=(FilePathManagerPaths const&);
+    FilePathManagerPaths();
+    FilePathManagerPaths(FilePathManagerPaths const&);
     // NOLINTEND
 
 public:
     // destructor thunk
     // NOLINTBEGIN
-#ifdef LL_PLAT_C
-    MCNAPI void $dtor();
-#endif
+    MCNAPI void $destructor();
     // NOLINTEND
 };
 

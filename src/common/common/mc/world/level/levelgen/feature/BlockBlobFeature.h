@@ -18,29 +18,67 @@ class BlockBlobFeature : public ::Feature {
 public:
     // member variables
     // NOLINTBEGIN
-    ::ll::TypedStorage<8, 8, ::Block const&>                                                       mBlock;
-    ::ll::TypedStorage<4, 4, int>                                                                  mStartRadius;
-    ::ll::TypedStorage<8, 8, ::std::vector<::std::reference_wrapper<::HashedString const>> const&> mPlaceableOnBlocks;
+    ::Block const&                                                       mBlock;
+    int                                                                  mStartRadius;
+    ::std::vector<::std::reference_wrapper<::HashedString const>> const& mPlaceableOnBlocks;
     // NOLINTEND
-
-public:
-    // prevent constructor by default
-    BlockBlobFeature& operator=(BlockBlobFeature const&);
-    BlockBlobFeature(BlockBlobFeature const&);
-    BlockBlobFeature();
 
 public:
     // virtual functions
     // NOLINTBEGIN
     virtual bool place(::BlockSource& region, ::BlockPos const& pos, ::Random& random) const /*override*/;
+
+    virtual ~BlockBlobFeature() /*override*/ = default;
+    // NOLINTEND
+
+public:
+    // member functions
+    // NOLINTBEGIN
+#if defined(LL_PLAT_A)
+    MCNAPI BlockBlobFeature(
+        ::Block const&                                                       block,
+        int                                                                  radius,
+        ::std::vector<::std::reference_wrapper<::HashedString const>> const& placeableOnBlocks
+    );
+#endif
+    // NOLINTEND
+
+public:
+    // special member functions without symbols
+    // NOLINTBEGIN
+#if !defined(LL_PLAT_A)
+    BlockBlobFeature(
+        ::Block const&                                                       block,
+        int                                                                  radius,
+        ::std::vector<::std::reference_wrapper<::HashedString const>> const& placeableOnBlocks
+    );
+#endif
+    // NOLINTEND
+
+public:
+    // prevent constructor by default
+    // NOLINTBEGIN
+    BlockBlobFeature& operator=(BlockBlobFeature const&);
+    BlockBlobFeature();
+    BlockBlobFeature(BlockBlobFeature const&);
+    // NOLINTEND
+
+public:
+    // constructor thunks
+    // NOLINTBEGIN
+#if defined(LL_PLAT_A)
+    MCNAPI void* $constructor(
+        ::Block const&                                                       block,
+        int                                                                  radius,
+        ::std::vector<::std::reference_wrapper<::HashedString const>> const& placeableOnBlocks
+    );
+#endif
     // NOLINTEND
 
 public:
     // virtual function thunks
     // NOLINTBEGIN
     MCNAPI bool $place(::BlockSource& region, ::BlockPos const& pos, ::Random& random) const;
-
-
     // NOLINTEND
 
 public:

@@ -22,19 +22,13 @@ class AABB : public ::ClientBlockPipeline::WorldView::Interface {
 public:
     // member variables
     // NOLINTBEGIN
-    ::ll::TypedStorage<8, 376, ::BlockSource>   mSource;
-    ::ll::TypedStorage<4, 12, ::BlockPos const> mChunkMinWorldPos;
-    ::ll::TypedStorage<4, 12, ::BlockPos const> mAABBoffset;
-    ::ll::TypedStorage<4, 12, ::BlockPos const> mRelativeAABBmin;
-    ::ll::TypedStorage<4, 12, ::BlockPos const> mRelativeAABBmax;
-    ::ll::TypedStorage<8, 8, ::Block const&>    mExternalBlock;
+    ::BlockSource    mSource;
+    ::BlockPos const mChunkMinWorldPos;
+    ::BlockPos const mAABBoffset;
+    ::BlockPos const mRelativeAABBmin;
+    ::BlockPos const mRelativeAABBmax;
+    ::Block const&   mExternalBlock;
     // NOLINTEND
-
-public:
-    // prevent constructor by default
-    AABB& operator=(AABB const&);
-    AABB(AABB const&);
-    AABB();
 
 public:
     // virtual functions
@@ -54,6 +48,8 @@ public:
     virtual ::BlockPos getRelativeMax(::BlockPos const& worldMin) const /*override*/;
 
     virtual bool isInBounds(::BlockPos const& relativePos, ::BlockPos const&) const /*override*/;
+
+    virtual ~AABB() /*override*/ = default;
     // NOLINTEND
 
 public:
@@ -63,9 +59,25 @@ public:
     // NOLINTEND
 
 public:
+    // prevent constructor by default
+    // NOLINTBEGIN
+    AABB& operator=(AABB const&);
+    AABB();
+    AABB(AABB const&);
+    // NOLINTEND
+
+public:
     // constructor thunks
     // NOLINTBEGIN
-    MCNAPI void* $ctor(::ChunkViewSource& viewSource, ::BlockPos aabbWorldMin, ::BlockPos aabbWorldMax);
+    MCNAPI void* $constructor(::ChunkViewSource& viewSource, ::BlockPos aabbWorldMin, ::BlockPos aabbWorldMax);
+    // NOLINTEND
+
+public:
+    // destructor thunk
+    // NOLINTBEGIN
+#if defined(LL_PLAT_A)
+    MCNAPI void $destructor();
+#endif
     // NOLINTEND
 
 public:

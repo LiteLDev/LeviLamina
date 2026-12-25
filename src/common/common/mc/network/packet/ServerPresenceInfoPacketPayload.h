@@ -9,6 +9,14 @@ struct ServerPresenceInfoPacketPayload {
 public:
     // member variables
     // NOLINTBEGIN
-    ::ll::TypedStorage<8, 48, ::std::optional<::ServerConfiguration::PresenceConfiguration>> mPresenceConfiguration;
+    ::std::optional<::ServerConfiguration::PresenceConfiguration> mPresenceConfiguration;
+    // NOLINTEND
+
+public:
+    // special member functions without symbols
+    // NOLINTBEGIN
+    ServerPresenceInfoPacketPayload() = default;
+
+    explicit ServerPresenceInfoPacketPayload(::std::optional<::ServerConfiguration::PresenceConfiguration>);
     // NOLINTEND
 };

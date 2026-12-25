@@ -5,28 +5,26 @@
 // auto generated inclusion list
 #include "mc/deps/audio/online_streaming/IAudioContentVerifier.h"
 #include "mc/deps/audio/online_streaming/SignedAudioContentSectionType.h"
-#include "mc/platform/Result.h"
 
 // auto generated forward declare list
 // clang-format off
 class WebKey;
 namespace Audio { class SignedAudioContent; }
 namespace Audio { class VerifiedAudioContent; }
+namespace Bedrock { template <typename T0, typename T1> class Result; }
 // clang-format on
 
 class AudioContentJwtVerifier : public ::Audio::IAudioContentVerifier {
 public:
-    // member variables
-    // NOLINTBEGIN
-    ::ll::UntypedStorage<8, 32> mUnk4232fb;
-    ::ll::UntypedStorage<8, 64> mUnk6e8149;
-    // NOLINTEND
+    // AudioContentJwtVerifier inner types define
+    using TrustedKeyResolver = ::std::function<::std::optional<::WebKey>(::std::string_view)>;
 
 public:
-    // prevent constructor by default
-    AudioContentJwtVerifier& operator=(AudioContentJwtVerifier const&);
-    AudioContentJwtVerifier(AudioContentJwtVerifier const&);
-    AudioContentJwtVerifier();
+    // member variables
+    // NOLINTBEGIN
+    ::ll::UntypedStorage<8, LL_PLATVAL_CA(32, 24)>                    mUnk118774;
+    ::ll::UntypedStorage<LL_PLATVAL_CA(8, 16), LL_PLATVAL_CA(64, 48)> mUnk41e057;
+    // NOLINTEND
 
 public:
     // virtual functions
@@ -35,6 +33,8 @@ public:
         ::Audio::SignedAudioContent const&     signedAudioContent,
         ::Audio::SignedAudioContentSectionType expectedSectionType
     ) const /*override*/;
+
+    virtual ~AudioContentJwtVerifier() /*override*/ = default;
     // NOLINTEND
 
 public:
@@ -47,12 +47,26 @@ public:
     // NOLINTEND
 
 public:
+    // prevent constructor by default
+    // NOLINTBEGIN
+    AudioContentJwtVerifier& operator=(AudioContentJwtVerifier const&);
+    AudioContentJwtVerifier();
+    AudioContentJwtVerifier(AudioContentJwtVerifier const&);
+    // NOLINTEND
+
+public:
     // constructor thunks
     // NOLINTBEGIN
-    MCNAPI void* $ctor(
+    MCNAPI void* $constructor(
         ::std::string                                                  expectedIssuer,
         ::std::function<::std::optional<::WebKey>(::std::string_view)> trustedKeyResolver
     );
+    // NOLINTEND
+
+public:
+    // destructor thunk
+    // NOLINTBEGIN
+    MCNAPI void $destructor();
     // NOLINTEND
 
 public:
@@ -62,8 +76,6 @@ public:
         ::Audio::SignedAudioContent const&     signedAudioContent,
         ::Audio::SignedAudioContentSectionType expectedSectionType
     ) const;
-
-
     // NOLINTEND
 
 public:

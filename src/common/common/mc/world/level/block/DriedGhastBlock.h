@@ -10,9 +10,9 @@
 class Block;
 class BlockPos;
 class BlockSource;
-struct BlockAnimateTickData;
 namespace BlockEvents { class BlockPlaceEvent; }
 namespace BlockEvents { class BlockQueuedTickEvent; }
+struct BlockAnimateTickData;
 // clang-format on
 
 class DriedGhastBlock : public ::BlockType {
@@ -24,14 +24,42 @@ public:
     virtual void animateTick(::BlockAnimateTickData const& tickData) const /*override*/;
 
     virtual int getVariant(::Block const& block) const /*override*/;
+
+    virtual ~DriedGhastBlock() /*override*/ = default;
     // NOLINTEND
 
 public:
     // member functions
     // NOLINTBEGIN
+#if defined(LL_PLAT_A)
+    MCNAPI DriedGhastBlock(::std::string const& nameId, int id);
+#endif
+
     MCNAPI void onPlace(::BlockEvents::BlockPlaceEvent& eventData) const;
 
     MCNAPI void tick(::BlockEvents::BlockQueuedTickEvent& eventData) const;
+    // NOLINTEND
+
+public:
+    // special member functions without symbols
+    // NOLINTBEGIN
+#if !defined(LL_PLAT_A)
+    DriedGhastBlock(::std::string const& nameId, int id);
+#endif
+    // NOLINTEND
+
+public:
+    // prevent constructor by default
+    // NOLINTBEGIN
+    DriedGhastBlock();
+    // NOLINTEND
+
+public:
+    // constructor thunks
+    // NOLINTBEGIN
+#if defined(LL_PLAT_A)
+    MCNAPI void* $constructor(::std::string const& nameId, int id);
+#endif
     // NOLINTEND
 
 public:
@@ -42,8 +70,6 @@ public:
     MCNAPI void $animateTick(::BlockAnimateTickData const& tickData) const;
 
     MCNAPI int $getVariant(::Block const& block) const;
-
-
     // NOLINTEND
 
 public:

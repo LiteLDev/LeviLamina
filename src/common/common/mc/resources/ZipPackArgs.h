@@ -6,17 +6,11 @@ struct ZipPackArgs {
 public:
     // member variables
     // NOLINTBEGIN
-    ::ll::UntypedStorage<8, 56> mUnk81d337;
-    ::ll::UntypedStorage<8, 32> mUnkfb97ec;
-    ::ll::UntypedStorage<1, 1>  mUnk7a9851;
-    ::ll::UntypedStorage<8, 16> mUnkaa9ec1;
+    ::ll::UntypedStorage<8, LL_PLATVAL_CA(56, 48)> mUnk5aee28;
+    ::ll::UntypedStorage<8, LL_PLATVAL_CA(32, 24)> mUnka460b9;
+    ::ll::UntypedStorage<1, 1>                     mUnk7a9851;
+    ::ll::UntypedStorage<8, 16>                    mUnk65bd81;
     // NOLINTEND
-
-public:
-    // prevent constructor by default
-    ZipPackArgs& operator=(ZipPackArgs const&);
-    ZipPackArgs(ZipPackArgs const&);
-    ZipPackArgs();
 
 public:
     // member functions
@@ -25,8 +19,16 @@ public:
     // NOLINTEND
 
 public:
+    // prevent constructor by default
+    // NOLINTBEGIN
+    ZipPackArgs& operator=(ZipPackArgs const&);
+    ZipPackArgs();
+    ZipPackArgs(ZipPackArgs const&);
+    // NOLINTEND
+
+public:
     // destructor thunk
     // NOLINTBEGIN
-    MCNAPI void $dtor();
+    MCNAPI void $destructor();
     // NOLINTEND
 };

@@ -9,8 +9,8 @@ class BlockListEventMap {
 public:
     // member variables
     // NOLINTBEGIN
-    ::ll::TypedStorage<8, 24, ::std::vector<::BlockDescriptor>> mBlockDescriptors;
-    ::ll::TypedStorage<8, 32, ::std::string>                    mEventName;
+    ::std::vector<::BlockDescriptor> mBlockDescriptors;
+    ::std::string                    mEventName;
     // NOLINTEND
 
 public:
@@ -20,8 +20,20 @@ public:
     // NOLINTEND
 
 public:
+    // special member functions without symbols
+    // NOLINTBEGIN
+    explicit BlockListEventMap(::std::string);
+    // NOLINTEND
+
+public:
+    // prevent constructor by default
+    // NOLINTBEGIN
+    BlockListEventMap();
+    // NOLINTEND
+
+public:
     // destructor thunk
     // NOLINTBEGIN
-    MCNAPI void $dtor();
+    MCNAPI void $destructor();
     // NOLINTEND
 };

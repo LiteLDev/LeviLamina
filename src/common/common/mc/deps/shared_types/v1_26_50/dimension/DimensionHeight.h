@@ -8,8 +8,8 @@ struct DimensionHeight {
 public:
     // member variables
     // NOLINTBEGIN
-    ::ll::TypedStorage<2, 2, short> mMinY;
-    ::ll::TypedStorage<2, 2, short> mHeightRange;
+    short mMinY;
+    short mHeightRange;
     // NOLINTEND
 };
 

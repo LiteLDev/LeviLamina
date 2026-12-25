@@ -16,9 +16,9 @@ struct ScriptCameraShakeOptions {
 public:
     // member variables
     // NOLINTBEGIN
-    ::ll::TypedStorage<1, 1, ::CameraShakeType> mType;
-    ::ll::TypedStorage<4, 4, float>             mDuration;
-    ::ll::TypedStorage<4, 4, float>             mIntensity;
+    ::CameraShakeType mType;
+    float             mDuration;
+    float             mIntensity;
     // NOLINTEND
 
 public:

@@ -23,46 +23,50 @@ class GamepadInputHandler {
 public:
     // member variables
     // NOLINTBEGIN
-    ::ll::TypedStorage<4, 68, ::OreUI::GamepadState>                                          mGamepadState;
-    ::ll::TypedStorage<8, 896, ::OreUI::GamepadEventThrottler>                                mEventThrottler;
-    ::ll::TypedStorage<1, 1, bool>                                                            mSwapABButtons;
-    ::ll::TypedStorage<1, 1, bool>                                                            mSwapXYButtons;
-    ::ll::TypedStorage<8, 16, ::Bedrock::PubSub::Subscription>                                mSwapABOptionSubscription;
-    ::ll::TypedStorage<8, 16, ::Bedrock::PubSub::Subscription>                                mSwapXYOptionSubscription;
-    ::ll::TypedStorage<8, 24, ::Bedrock::NonOwnerPointer<::OreUI::FocusNavigationController>> mFocusController;
+    ::OreUI::GamepadState                                          mGamepadState;
+    ::OreUI::GamepadEventThrottler                                 mEventThrottler;
+    bool                                                           mSwapABButtons;
+    bool                                                           mSwapXYButtons;
+    ::Bedrock::PubSub::Subscription                                mSwapABOptionSubscription;
+    ::Bedrock::PubSub::Subscription                                mSwapXYOptionSubscription;
+    ::Bedrock::NonOwnerPointer<::OreUI::FocusNavigationController> mFocusController;
     // NOLINTEND
-
-public:
-    // prevent constructor by default
-    GamepadInputHandler();
 
 public:
     // member functions
     // NOLINTBEGIN
     MCNAPI explicit GamepadInputHandler(::IOptionRegistry& options);
 
+    MCNAPI ~GamepadInputHandler();
+
+#if defined(LL_PLAT_C)
     MCNAPI void _triggerButtonEvents(
         ::cohtml::View&              view,
         ::OreUI::GamepadMode         gamepadMode,
         ::OreUI::GamepadInput const& gamepadInput
     );
+#endif
 
     MCNAPI void
     handle(::OreUI::GamepadInput const& gamepadInput, ::cohtml::View& view, ::OreUI::GamepadMode gamepadMode);
+    // NOLINTEND
 
-    MCNAPI ~GamepadInputHandler();
+public:
+    // prevent constructor by default
+    // NOLINTBEGIN
+    GamepadInputHandler();
     // NOLINTEND
 
 public:
     // constructor thunks
     // NOLINTBEGIN
-    MCNAPI void* $ctor(::IOptionRegistry& options);
+    MCNAPI void* $constructor(::IOptionRegistry& options);
     // NOLINTEND
 
 public:
     // destructor thunk
     // NOLINTBEGIN
-    MCNAPI void $dtor();
+    MCNAPI void $destructor();
     // NOLINTEND
 };
 

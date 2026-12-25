@@ -33,7 +33,7 @@ class ActorPlacerItem : public ::Item {
 public:
     // member variables
     // NOLINTBEGIN
-    ::ll::TypedStorage<8, 176, ::ActorDefinitionIdentifier> mActorID;
+    ::ActorDefinitionIdentifier mActorID;
     // NOLINTEND
 
 public:
@@ -68,23 +68,50 @@ public:
         ::HandSlot    handSlot,
         ::Vec3 const& clickPos
     ) const /*override*/;
+
+    virtual ~ActorPlacerItem() /*override*/ = default;
     // NOLINTEND
 
 public:
     // member functions
     // NOLINTBEGIN
-    MCAPI ::ActorDefinitionIdentifier _getActorID(::BlockSource& region) const;
+#if defined(LL_PLAT_A)
+    MCNAPI ActorPlacerItem(::std::string const& name, int id, ::ActorDefinitionIdentifier const& actorID);
+#endif
+
+    LL_PLATVAL_CA(MCAPI, MCNAPI)::ActorDefinitionIdentifier _getActorID(::BlockSource& region) const;
+    // NOLINTEND
+
+public:
+    // special member functions without symbols
+    // NOLINTBEGIN
+#if !defined(LL_PLAT_A)
+    ActorPlacerItem(::std::string const& name, int id, ::ActorDefinitionIdentifier const& actorID);
+#endif
+    // NOLINTEND
+
+public:
+    // prevent constructor by default
+    // NOLINTBEGIN
+    ActorPlacerItem();
     // NOLINTEND
 
 public:
     // static functions
     // NOLINTBEGIN
+#if !defined(LL_PLAT_A)
     MCNAPI static void
     forEachCustomEgg(::ItemRegistryRef itemRegistry, ::brstd::function_ref<void(::Item const&)> callback);
+#endif
+
+#if defined(LL_PLAT_A)
+    MCNAPI static void
+    forEachCustomEgg(::ItemRegistryRef const itemRegistry, ::brstd::function_ref<void(::Item const&)> const callback);
+#endif
 
     MCNAPI static ::std::string getCustomSpawnEggName(int runtimeId);
 
-#ifdef LL_PLAT_C
+#if !defined(LL_PLAT_S)
     MCNAPI static void initializeIcons(::std::unordered_map<::HashedString, ::ResolvedItemIconInfo> icons);
 #endif
 
@@ -106,13 +133,29 @@ public:
     // NOLINTEND
 
 public:
+    // constructor thunks
+    // NOLINTBEGIN
+#if defined(LL_PLAT_A)
+    MCNAPI void* $constructor(::std::string const& name, int id, ::ActorDefinitionIdentifier const& actorID);
+#endif
+    // NOLINTEND
+
+public:
+    // destructor thunk
+    // NOLINTBEGIN
+#if defined(LL_PLAT_A)
+    MCNAPI void $destructor();
+#endif
+    // NOLINTEND
+
+public:
     // virtual function thunks
     // NOLINTBEGIN
     MCNAPI void $tearDown();
 
     MCNAPI ::ResolvedItemIconInfo $getIconInfo(::ItemStackBase const&, int, bool) const;
 
-    MCAPI ::ActorDefinitionIdentifier $getActorIdentifier(::ItemStack const&) const;
+    LL_PLATVAL_CA(MCAPI, MCNAPI)::ActorDefinitionIdentifier $getActorIdentifier(::ItemStack const&) const;
 
     MCNAPI ::std::string $buildDescriptionId(::ItemDescriptor const&, ::CompoundTag const*) const;
 
@@ -120,7 +163,8 @@ public:
 
     MCNAPI bool $shouldInteractionWithBlockBypassLiquid(::Block const& block) const;
 
-    MCAPI bool $dispense(::BlockSource& region, ::Container& container, int slot, ::Vec3 const& pos, uchar face) const;
+    LL_PLATVAL_CA(MCAPI, MCNAPI)
+    bool $dispense(::BlockSource& region, ::Container& container, int slot, ::Vec3 const& pos, uchar face) const;
 
     MCNAPI bool $isValidAuxValue(int auxValue) const;
 
@@ -136,8 +180,6 @@ public:
         ::HandSlot    handSlot,
         ::Vec3 const& clickPos
     ) const;
-
-
     // NOLINTEND
 
 public:

@@ -4,6 +4,10 @@
 
 namespace Social {
 
-enum class PlayFabEnvironment : int {};
+enum class PlayFabEnvironment : int {
+    Development = 0,
+    Test        = 1,
+    Production  = 2,
+};
 
 }

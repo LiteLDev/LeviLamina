@@ -11,6 +11,8 @@
 // auto generated forward declare list
 // clang-format off
 namespace GameplayUI { struct GameplayUIContext; }
+namespace OreUI { class ClientDependencies; }
+namespace OreUI { class GameDependencies; }
 // clang-format on
 
 namespace OreUI {
@@ -19,22 +21,33 @@ class ContainerInteractionStateQuery : public ::OreUI::QueryBase<::OreUI::Contai
 public:
     // member variables
     // NOLINTBEGIN
-    ::ll::TypedStorage<
-        8,
-        176,
-        ::OreUI::Property<::std::optional<::ContainerEnumName>, ::std::optional<::ContainerEnumName>>>
-                                                                                              mTouchSelectionContainer;
-    ::ll::TypedStorage<8, 176, ::OreUI::Property<::std::optional<int>, ::std::optional<int>>> mTouchSelectionSlot;
-    ::ll::TypedStorage<8, 176, ::OreUI::Property<::std::optional<int>, ::std::optional<int>>> mSplitAmount;
-    ::ll::TypedStorage<8, 176, ::OreUI::Property<::std::optional<int>, ::std::optional<int>>> mSplitMax;
-    ::ll::TypedStorage<8, 176, ::OreUI::Property<bool, bool>>                                 mSplitIsActive;
-    ::ll::TypedStorage<8, 24, ::Bedrock::NotNullNonOwnerPtr<::GameplayUI::GameplayUIContext>> mContext;
+    ::OreUI::Property<::std::optional<::ContainerEnumName>, ::std::optional<::ContainerEnumName>>
+                                                                   mTouchSelectionContainer;
+    ::OreUI::Property<::std::optional<int>, ::std::optional<int>>  mTouchSelectionSlot;
+    ::OreUI::Property<::std::optional<int>, ::std::optional<int>>  mSplitAmount;
+    ::OreUI::Property<::std::optional<int>, ::std::optional<int>>  mSplitMax;
+    ::OreUI::Property<bool, bool>                                  mSplitIsActive;
+    ::Bedrock::NotNullNonOwnerPtr<::GameplayUI::GameplayUIContext> mContext;
     // NOLINTEND
 
 public:
     // virtual functions
     // NOLINTBEGIN
-    virtual void update(double) /*override*/;
+    virtual void update(double time) /*override*/;
+
+    virtual ~ContainerInteractionStateQuery() /*override*/ = default;
+    // NOLINTEND
+
+public:
+    // special member functions without symbols
+    // NOLINTBEGIN
+    ContainerInteractionStateQuery(::OreUI::GameDependencies const&, ::OreUI::ClientDependencies const&);
+    // NOLINTEND
+
+public:
+    // prevent constructor by default
+    // NOLINTBEGIN
+    ContainerInteractionStateQuery();
     // NOLINTEND
 
 public:
@@ -44,9 +57,27 @@ public:
     // NOLINTEND
 
 public:
+    // destructor thunk
+    // NOLINTBEGIN
+#if defined(LL_PLAT_A)
+    MCNAPI void $destructor();
+#endif
+    // NOLINTEND
+
+public:
     // virtual function thunks
     // NOLINTBEGIN
-    MCNAPI void $update(double);
+    MCNAPI void $update(double time);
+    // NOLINTEND
+
+public:
+    // vftables
+    // NOLINTBEGIN
+#if defined(LL_PLAT_A)
+    MCNAPI static void** $vftable();
+
+    MCNAPI static void** $vftableForPropertyObject();
+#endif
     // NOLINTEND
 };
 

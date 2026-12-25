@@ -20,20 +20,17 @@ class ScriptBlockLocationIterator
 public:
     // member variables
     // NOLINTBEGIN
-    ::ll::TypedStorage<8, 32, ::Scripting::StrongTypedObjectHandle<::ScriptModuleMinecraft::ScriptBlockVolumeIterable>>
-                                                                             mStrongTypedIterableHandle;
-    ::ll::TypedStorage<8, 8, ::std::unique_ptr<::BaseBlockLocationIterator>> mIterator;
+    ::Scripting::StrongTypedObjectHandle<::ScriptModuleMinecraft::ScriptBlockVolumeIterable> mStrongTypedIterableHandle;
+    ::std::unique_ptr<::BaseBlockLocationIterator>                                           mIterator;
     // NOLINTEND
-
-public:
-    // prevent constructor by default
-    ScriptBlockLocationIterator& operator=(ScriptBlockLocationIterator const&);
-    ScriptBlockLocationIterator(ScriptBlockLocationIterator const&);
-    ScriptBlockLocationIterator();
 
 public:
     // member functions
     // NOLINTBEGIN
+#if defined(LL_PLAT_A)
+    MCNAPI ScriptBlockLocationIterator(::ScriptModuleMinecraft::ScriptBlockLocationIterator&& it);
+#endif
+
     MCNAPI ScriptBlockLocationIterator(
         ::std::unique_ptr<::BaseBlockLocationIterator> nativeIterator,
         ::Scripting::StrongTypedObjectHandle<::ScriptModuleMinecraft::ScriptBlockVolumeIterable>
@@ -45,6 +42,27 @@ public:
     // NOLINTEND
 
 public:
+    // special member functions without symbols
+    // NOLINTBEGIN
+    ScriptBlockLocationIterator(::ScriptModuleMinecraft::ScriptBlockLocationIterator const&) = default;
+
+#if !defined(LL_PLAT_A)
+    ScriptBlockLocationIterator(::ScriptModuleMinecraft::ScriptBlockLocationIterator&& it) = default;
+#endif
+
+    ~ScriptBlockLocationIterator() = default;
+
+    ::ScriptModuleMinecraft::ScriptBlockLocationIterator&
+    operator=(::ScriptModuleMinecraft::ScriptBlockLocationIterator const&) = default;
+    // NOLINTEND
+
+public:
+    // prevent constructor by default
+    // NOLINTBEGIN
+    ScriptBlockLocationIterator();
+    // NOLINTEND
+
+public:
     // static functions
     // NOLINTBEGIN
     MCNAPI static ::Scripting::ClassBinding bind();
@@ -53,7 +71,11 @@ public:
 public:
     // constructor thunks
     // NOLINTBEGIN
-    MCNAPI void* $ctor(
+#if defined(LL_PLAT_A)
+    MCNAPI void* $constructor(::ScriptModuleMinecraft::ScriptBlockLocationIterator&& it);
+#endif
+
+    MCNAPI void* $constructor(
         ::std::unique_ptr<::BaseBlockLocationIterator> nativeIterator,
         ::Scripting::StrongTypedObjectHandle<::ScriptModuleMinecraft::ScriptBlockVolumeIterable>
             strongTypedIterableHandle

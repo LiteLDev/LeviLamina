@@ -11,14 +11,17 @@
 // clang-format off
 class BlockComponentStorage;
 class SemVersion;
+#if defined(LL_PLAT_A)
+namespace cereal { struct ReflectionCtx; }
+#endif
 // clang-format on
 
 struct BlockEmbeddedVisualDescription : public ::NetworkedBlockComponentDescription<::BlockEmbeddedVisualDescription> {
 public:
     // member variables
     // NOLINTBEGIN
-    ::ll::TypedStorage<8, 280, ::BlockGeometryDescription>          mGeometry;
-    ::ll::TypedStorage<8, 144, ::BlockMaterialInstancesDescription> mMaterialInstances;
+    ::BlockGeometryDescription          mGeometry;
+    ::BlockMaterialInstancesDescription mMaterialInstances;
     // NOLINTEND
 
 public:
@@ -31,12 +34,65 @@ public:
     virtual void initializeComponent(::BlockComponentStorage& blockComponentStorage) const /*override*/;
 
     virtual void handleVersionBasedInitialization(::SemVersion const& originalJsonVersion) /*override*/;
+
+    virtual ~BlockEmbeddedVisualDescription() /*override*/ = default;
+    // NOLINTEND
+
+public:
+    // member functions
+    // NOLINTBEGIN
+#if defined(LL_PLAT_A)
+    MCNAPI BlockEmbeddedVisualDescription(
+        ::BlockGeometryDescription const&          geometryDescription,
+        ::BlockMaterialInstancesDescription const& materialInstanceDescription
+    );
+#endif
+    // NOLINTEND
+
+public:
+    // special member functions without symbols
+    // NOLINTBEGIN
+    BlockEmbeddedVisualDescription() = default;
+
+#if !defined(LL_PLAT_A)
+    BlockEmbeddedVisualDescription(
+        ::BlockGeometryDescription const&          geometryDescription,
+        ::BlockMaterialInstancesDescription const& materialInstanceDescription
+    );
+#endif
+    // NOLINTEND
+
+public:
+    // static functions
+    // NOLINTBEGIN
+#if defined(LL_PLAT_A)
+    MCNAPI static void bindType(::cereal::ReflectionCtx& ctx);
+#endif
     // NOLINTEND
 
 public:
     // static variables
     // NOLINTBEGIN
     MCNAPI static ::std::string const& NameID();
+    // NOLINTEND
+
+public:
+    // constructor thunks
+    // NOLINTBEGIN
+#if defined(LL_PLAT_A)
+    MCNAPI void* $constructor(
+        ::BlockGeometryDescription const&          geometryDescription,
+        ::BlockMaterialInstancesDescription const& materialInstanceDescription
+    );
+#endif
+    // NOLINTEND
+
+public:
+    // destructor thunk
+    // NOLINTBEGIN
+#if defined(LL_PLAT_A)
+    MCNAPI void $destructor();
+#endif
     // NOLINTEND
 
 public:
@@ -49,8 +105,6 @@ public:
     MCNAPI void $initializeComponent(::BlockComponentStorage& blockComponentStorage) const;
 
     MCNAPI void $handleVersionBasedInitialization(::SemVersion const& originalJsonVersion);
-
-
     // NOLINTEND
 
 public:

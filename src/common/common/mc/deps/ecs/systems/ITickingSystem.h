@@ -14,9 +14,21 @@ class StrictEntityContext;
 
 class ITickingSystem : public ::ISystem {
 public:
+    // ITickingSystem inner types define
+#if !defined(LL_PLAT_A)
+    using ExecutionContext = ::EntityRegistry;
+#endif
+
+public:
     // virtual functions
     // NOLINTBEGIN
+#if defined(LL_PLAT_S)
     virtual ~ITickingSystem() /*override*/ = default;
+#endif
+
+#if !defined(LL_PLAT_S)
+    virtual ~ITickingSystem() /*override*/;
+#endif
 
     virtual void tick(::EntityRegistry& registry) = 0;
 
@@ -26,12 +38,24 @@ public:
     // NOLINTEND
 
 public:
+    // special member functions without symbols
+    // NOLINTBEGIN
+    ITickingSystem() = default;
+    // NOLINTEND
+
+public:
     // virtual function thunks
     // NOLINTBEGIN
     MCNAPI void $singleTick(::EntityRegistry& registry, ::EntityContext& entity);
 
     MCNAPI void $singleTick(::EntityRegistry& registry, ::StrictEntityContext& entityContext);
+    // NOLINTEND
 
-
+public:
+    // vftables
+    // NOLINTBEGIN
+#if defined(LL_PLAT_A)
+    MCNAPI static void** $vftable();
+#endif
     // NOLINTEND
 };

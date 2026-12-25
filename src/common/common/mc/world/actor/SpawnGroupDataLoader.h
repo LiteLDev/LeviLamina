@@ -2,38 +2,40 @@
 
 #include "mc/_HeaderOutputPredefine.h"
 
-// auto generated inclusion list
-#include "mc/deps/puv/LoadResult.h"
-
 // auto generated forward declare list
 // clang-format off
-struct ActorSpawnRuleData;
+#if defined(LL_PLAT_A)
+class SemVersion;
+#endif
 namespace Bedrock::Resources { class MinecraftDocumentInput; }
+namespace Puv { template <typename T0> class LoadResult; }
+struct ActorSpawnRuleData;
 // clang-format on
 
 class SpawnGroupDataLoader {
 public:
     // member variables
     // NOLINTBEGIN
-    ::ll::TypedStorage<
-        8,
-        264,
-        ::Puv::SlicedLoader<::ActorSpawnRuleData, nullptr_t, nullptr_t, nullptr_t, ::ActorSpawnRuleData>>
-        mLoader;
+    ::ll::UntypedStorage<LL_PLATVAL_CA(8, 16), LL_PLATVAL_CA(264, 240)> mLoader;
     // NOLINTEND
 
 public:
     // member functions
     // NOLINTBEGIN
-    MCNAPI SpawnGroupDataLoader();
+    LL_PLATVAL_CA(MCAPI, MCNAPI) SpawnGroupDataLoader();
 
-    MCNAPI ::Puv::LoadResult<::ActorSpawnRuleData>
-    load(::Bedrock::Resources::MinecraftDocumentInput const& input) const;
+#if defined(LL_PLAT_A)
+    MCNAPI ::SemVersion const& firstCerealSlice() const;
+#endif
+
+    LL_PLATVAL_CA(MCAPI, MCNAPI)::Puv::LoadResult<::ActorSpawnRuleData> load(
+        ::Bedrock::Resources::MinecraftDocumentInput const& input
+    ) const;
     // NOLINTEND
 
 public:
     // constructor thunks
     // NOLINTBEGIN
-    MCNAPI void* $ctor();
+    LL_PLATVAL_CA(MCAPI, MCNAPI) void* $constructor();
     // NOLINTEND
 };

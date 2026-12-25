@@ -17,12 +17,14 @@ class PreStartCommandGroup : public ::OreUI::CommandGroupBase<::OreUI::PreStartC
 public:
     // member variables
     // NOLINTBEGIN
-    ::ll::TypedStorage<8, 168, ::OreUI::Detail::CallableImpl<void>> mGoToMainMenu;
+    ::OreUI::Detail::CallableImpl<void> mGoToMainMenu;
     // NOLINTEND
 
 public:
-    // prevent constructor by default
-    PreStartCommandGroup();
+    // virtual functions
+    // NOLINTBEGIN
+    virtual ~PreStartCommandGroup() /*override*/ = default;
+    // NOLINTEND
 
 public:
     // member functions
@@ -31,9 +33,31 @@ public:
     // NOLINTEND
 
 public:
+    // prevent constructor by default
+    // NOLINTBEGIN
+    PreStartCommandGroup();
+    // NOLINTEND
+
+public:
     // constructor thunks
     // NOLINTBEGIN
-    MCNAPI void* $ctor(::OreUI::GameDependencies const& game);
+    MCNAPI void* $constructor(::OreUI::GameDependencies const& game);
+    // NOLINTEND
+
+public:
+    // destructor thunk
+    // NOLINTBEGIN
+#if defined(LL_PLAT_A)
+    MCNAPI void $destructor();
+#endif
+    // NOLINTEND
+
+public:
+    // vftables
+    // NOLINTBEGIN
+#if defined(LL_PLAT_A)
+    MCNAPI static void** $vftable();
+#endif
     // NOLINTEND
 };
 

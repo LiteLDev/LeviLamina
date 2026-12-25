@@ -15,7 +15,7 @@ LL_TYPE_INSTANCE_HOOK(
     DBStorageHook,
     HookPriority::High,
     DBStorage,
-    &DBStorage::$ctor,
+    &DBStorage::$constructor,
     void*,
     ::DBStorageConfig                           config,
     ::Bedrock::NotNullNonOwnerPtr<::LevelDbEnv> levelDbEnv

@@ -3,13 +3,13 @@
 #include "mc/_HeaderOutputPredefine.h"
 
 // auto generated inclusion list
-#include "mc/external/webrtc/ArrayView.h"
 #include "mc/external/webrtc/IceRole.h"
 #include "mc/external/webrtc/IceSwitchReason.h"
 
 // auto generated forward declare list
 // clang-format off
 namespace webrtc { class Connection; }
+namespace webrtc { template <typename T0, ::std::ptrdiff_t T1> class ArrayView; }
 // clang-format on
 
 namespace webrtc {
@@ -30,15 +30,13 @@ public:
 
     virtual void UpdateState() = 0;
 
-    virtual void
-    ForgetLearnedStateForConnections(::webrtc::ArrayView<::webrtc::Connection const* const> connections) = 0;
+    virtual void ForgetLearnedStateForConnections(::webrtc::ArrayView<::webrtc::Connection const* const>) = 0;
 
-    virtual void SendPingRequest(::webrtc::Connection const* connection) = 0;
+    virtual void SendPingRequest(::webrtc::Connection const*) = 0;
 
-    virtual void
-    SwitchSelectedConnection(::webrtc::Connection const* new_connection, ::webrtc::IceSwitchReason reason) = 0;
+    virtual void SwitchSelectedConnection(::webrtc::Connection const*, ::webrtc::IceSwitchReason) = 0;
 
-    virtual bool PruneConnections(::webrtc::ArrayView<::webrtc::Connection const* const> connections) = 0;
+    virtual bool PruneConnections(::webrtc::ArrayView<::webrtc::Connection const* const>) = 0;
     // NOLINTEND
 };
 

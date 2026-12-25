@@ -9,7 +9,15 @@ struct CameraPacketPayload {
 public:
     // member variables
     // NOLINTBEGIN
-    ::ll::TypedStorage<8, 8, ::ActorUniqueID> mCameraId;
-    ::ll::TypedStorage<8, 8, ::ActorUniqueID> mTargetPlayerId;
+    ::ActorUniqueID mCameraId;
+    ::ActorUniqueID mTargetPlayerId;
+    // NOLINTEND
+
+public:
+    // special member functions without symbols
+    // NOLINTBEGIN
+    CameraPacketPayload() = default;
+
+    CameraPacketPayload(::ActorUniqueID, ::ActorUniqueID);
     // NOLINTEND
 };

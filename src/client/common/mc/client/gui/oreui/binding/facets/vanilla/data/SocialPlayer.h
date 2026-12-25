@@ -11,27 +11,50 @@ struct SocialPlayer : public ::OreUI::SocialPlayerData {
 public:
     // member variables
     // NOLINTBEGIN
-    ::ll::TypedStorage<8, 40, ::std::optional<::std::string>> maybeXuid;
-    ::ll::TypedStorage<8, 40, ::std::optional<::std::string>> maybePlatformId;
-    ::ll::TypedStorage<8, 40, ::std::optional<::std::string>> maybeActorId;
+    ::std::optional<::std::string> maybeXuid;
+    ::std::optional<::std::string> maybePlatformId;
+    ::std::optional<::std::string> maybeActorId;
     // NOLINTEND
-
-public:
-    // prevent constructor by default
-    SocialPlayer();
 
 public:
     // member functions
     // NOLINTBEGIN
     MCNAPI explicit SocialPlayer(::OreUI::SocialPlayerData const& data);
 
+    MCNAPI ~SocialPlayer();
+
     MCNAPI ::std::string const& getActiveProfileImageUrl() const;
+    // NOLINTEND
+
+public:
+    // special member functions without symbols
+    // NOLINTBEGIN
+    SocialPlayer() = default;
+    // NOLINTEND
+
+public:
+    // static functions
+    // NOLINTBEGIN
+#if defined(LL_PLAT_A)
+    MCNAPI static bool areIdsSamePlayer(
+        ::std::string const& xuid1,
+        ::std::string const& xuid2,
+        ::std::string const& platformId1,
+        ::std::string const& platformId2
+    );
+#endif
     // NOLINTEND
 
 public:
     // constructor thunks
     // NOLINTBEGIN
-    MCNAPI void* $ctor(::OreUI::SocialPlayerData const& data);
+    MCNAPI void* $constructor(::OreUI::SocialPlayerData const& data);
+    // NOLINTEND
+
+public:
+    // destructor thunk
+    // NOLINTBEGIN
+    MCNAPI void $destructor();
     // NOLINTEND
 };
 

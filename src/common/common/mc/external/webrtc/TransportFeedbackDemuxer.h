@@ -17,14 +17,15 @@ class TransportFeedbackDemuxer : public ::webrtc::StreamFeedbackProvider {
 public:
     // member variables
     // NOLINTBEGIN
-    ::ll::UntypedStorage<1, 1>  mUnk545058;
-    ::ll::UntypedStorage<8, 24> mUnk323496;
+#if !defined(LL_PLAT_A)
+    ::ll::UntypedStorage<1, 1> mUnkd54bed;
+#endif
+#if defined(LL_PLAT_A)
+    LL_NO_UNIQUE_ADDRESS struct {
+    } mUnkd54bed;
+#endif
+    ::ll::UntypedStorage<8, 24> mUnk5c3b89;
     // NOLINTEND
-
-public:
-    // prevent constructor by default
-    TransportFeedbackDemuxer& operator=(TransportFeedbackDemuxer const&);
-    TransportFeedbackDemuxer(TransportFeedbackDemuxer const&);
 
 public:
     // virtual functions
@@ -40,21 +41,28 @@ public:
 public:
     // member functions
     // NOLINTBEGIN
-    MCNAPI void OnTransportFeedback(::webrtc::TransportPacketsFeedback const& feedback);
-
     MCNAPI TransportFeedbackDemuxer();
+
+    MCNAPI void OnTransportFeedback(::webrtc::TransportPacketsFeedback const& feedback);
+    // NOLINTEND
+
+public:
+    // prevent constructor by default
+    // NOLINTBEGIN
+    TransportFeedbackDemuxer& operator=(TransportFeedbackDemuxer const&);
+    TransportFeedbackDemuxer(TransportFeedbackDemuxer const&);
     // NOLINTEND
 
 public:
     // constructor thunks
     // NOLINTBEGIN
-    MCNAPI void* $ctor();
+    MCNAPI void* $constructor();
     // NOLINTEND
 
 public:
     // destructor thunk
     // NOLINTBEGIN
-    MCNAPI void $dtor();
+    MCNAPI void $destructor();
     // NOLINTEND
 
 public:
@@ -63,8 +71,6 @@ public:
     MCNAPI void $RegisterStreamFeedbackObserver(::std::vector<uint> ssrcs, ::webrtc::StreamFeedbackObserver* observer);
 
     MCNAPI void $DeRegisterStreamFeedbackObserver(::webrtc::StreamFeedbackObserver* observer);
-
-
     // NOLINTEND
 
 public:

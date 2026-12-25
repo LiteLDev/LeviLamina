@@ -4,7 +4,7 @@
 
 namespace astc_codec::base::details {
 
-class OptionalFlagBase {
+class OptionalFlagBase : public ::ll::IndirectReturn<OptionalFlagBase> {
 public:
     // member variables
     // NOLINTBEGIN
@@ -12,10 +12,17 @@ public:
     // NOLINTEND
 
 public:
+    // special member functions without symbols
+    // NOLINTBEGIN
+    explicit OptionalFlagBase(bool);
+    // NOLINTEND
+
+public:
     // prevent constructor by default
+    // NOLINTBEGIN
     OptionalFlagBase& operator=(OptionalFlagBase const&);
-    OptionalFlagBase(OptionalFlagBase const&);
     OptionalFlagBase();
+    // NOLINTEND
 };
 
 } // namespace astc_codec::base::details

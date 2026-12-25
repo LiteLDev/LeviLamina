@@ -7,6 +7,9 @@
 
 // auto generated forward declare list
 // clang-format off
+#if defined(LL_PLAT_A)
+namespace SharedTypes::v1_26_0 { struct MeleeAttackGoalDefinition; }
+#endif
 namespace cereal { struct ReflectionCtx; }
 // clang-format on
 
@@ -16,19 +19,28 @@ struct MeleeAttackGoalDefinition : public ::SharedTypes::v1_26_40::MeleeAttackBa
 public:
     // member variables
     // NOLINTBEGIN
-    ::ll::TypedStorage<4, 4, float> mReachMultiplier;
+    float mReachMultiplier;
     // NOLINTEND
 
 public:
     // static functions
     // NOLINTBEGIN
     MCNAPI static void bindType(::cereal::ReflectionCtx& ctx);
+
+#if defined(LL_PLAT_A)
+    MCNAPI static void upgrade(
+        ::SharedTypes::v1_26_0::MeleeAttackGoalDefinition const& oldDef,
+        ::SharedTypes::v1_26_40::MeleeAttackGoalDefinition&      newDef
+    );
+#endif
     // NOLINTEND
 
 public:
     // static variables
     // NOLINTBEGIN
-    MCNAPI static ::std::string_view const& NAME();
+#if !defined(LL_PLAT_A)
+    MCAPI static ::std::string_view const& NAME();
+#endif
     // NOLINTEND
 };
 

@@ -9,12 +9,46 @@ class DistanceConstraint {
 public:
     // member variables
     // NOLINTBEGIN
-    ::ll::TypedStorage<4, 4, float>   mConstraintMass;
-    ::ll::TypedStorage<4, 12, ::Vec3> mConstraintAxis;
-    ::ll::TypedStorage<4, 4, float>   mBias;
-    ::ll::TypedStorage<1, 1, bool>    mShouldEnforce;
-    ::ll::TypedStorage<4, 4, float>   mMassA;
-    ::ll::TypedStorage<4, 4, float>   mMassB;
-    ::ll::TypedStorage<4, 4, float>   mDesiredDistance;
+    float  mConstraintMass;
+    ::Vec3 mConstraintAxis;
+    float  mBias;
+    bool   mShouldEnforce;
+    float  mMassA;
+    float  mMassB;
+    float  mDesiredDistance;
+    // NOLINTEND
+
+public:
+    // member functions
+    // NOLINTBEGIN
+#if defined(LL_PLAT_A)
+    MCNAPI DistanceConstraint(float massA, float massB, float desiredDistance);
+
+    MCNAPI float setup(::Vec3 const& posA, ::Vec3 const& posB, float baumgarteTerm, float slop);
+
+    MCNAPI void solve(::Vec3& velA, ::Vec3& velB);
+#endif
+    // NOLINTEND
+
+public:
+    // special member functions without symbols
+    // NOLINTBEGIN
+#if !defined(LL_PLAT_A)
+    DistanceConstraint(float massA, float massB, float desiredDistance);
+#endif
+    // NOLINTEND
+
+public:
+    // prevent constructor by default
+    // NOLINTBEGIN
+    DistanceConstraint();
+    // NOLINTEND
+
+public:
+    // constructor thunks
+    // NOLINTBEGIN
+#if defined(LL_PLAT_A)
+    MCNAPI void* $constructor(float massA, float massB, float desiredDistance);
+#endif
     // NOLINTEND
 };

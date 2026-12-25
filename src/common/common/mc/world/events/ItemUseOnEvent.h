@@ -12,12 +12,12 @@ struct ItemUseOnEvent {
 public:
     // member variables
     // NOLINTBEGIN
-    ::ll::TypedStorage<8, 128, ::ItemInstance> mItemBeforeUse;
-    ::ll::TypedStorage<8, 24, ::WeakEntityRef> mActor;
-    ::ll::TypedStorage<1, 1, uchar>            mFace;
-    ::ll::TypedStorage<4, 12, ::Vec3>          mFaceLocation;
-    ::ll::TypedStorage<4, 12, ::BlockPos>      mBlockPosition;
-    ::ll::TypedStorage<1, 1, bool>             mIsFirstEvent;
+    ::ItemInstance  mItemBeforeUse;
+    ::WeakEntityRef mActor;
+    uchar           mFace;
+    ::Vec3          mFaceLocation;
+    ::BlockPos      mBlockPosition;
+    bool            mIsFirstEvent;
     // NOLINTEND
 
 public:
@@ -29,6 +29,6 @@ public:
 public:
     // destructor thunk
     // NOLINTBEGIN
-    MCNAPI void $dtor();
+    MCNAPI void $destructor();
     // NOLINTEND
 };

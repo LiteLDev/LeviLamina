@@ -5,10 +5,10 @@
 namespace Puv {
 
 enum class RangeType : int {
-    Open      = 0,
-    Closed    = 1,
-    LeftOpen  = 2,
-    RightOpen = 3,
+    open       = 0,
+    closed     = 1,
+    left_open  = 2,
+    right_open = 3,
 };
 
 }

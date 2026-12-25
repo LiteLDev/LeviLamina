@@ -4,6 +4,11 @@
 
 namespace mce {
 
-enum class ShaderStagesBits : uchar {};
+enum class ShaderStagesBits : uchar {
+    NoShaderStagesBit      = 0,
+    VertexShaderStageBit   = 1,
+    PixelShaderStageBit    = 2,
+    GeometryShaderStageBit = 4,
+};
 
 }

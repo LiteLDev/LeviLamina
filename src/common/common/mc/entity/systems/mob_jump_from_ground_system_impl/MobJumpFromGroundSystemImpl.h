@@ -2,10 +2,6 @@
 
 #include "mc/_HeaderOutputPredefine.h"
 
-// auto generated inclusion list
-#include "mc/deps/ecs/Optional.h"
-#include "mc/deps/ecs/strict/EntityModifier.h"
-
 // auto generated forward declare list
 // clang-format off
 class IConstBlockSource;
@@ -28,9 +24,12 @@ struct SquidJumpRequestComponent;
 struct StateVectorComponent;
 struct SynchedActorDataComponent;
 struct TriggerJumpRequestComponent;
+template <typename T0> class Optional;
+template <typename... T0> class EntityModifier;
 // clang-format on
 
 namespace MobJumpFromGroundSystemImpl {
+
 // functions
 // NOLINTBEGIN
 MCNAPI void doFilter(

@@ -3,6 +3,8 @@
 #include "mc/_HeaderOutputPredefine.h"
 
 // auto generated inclusion list
+#include "mc/world/events/gameevents/VibrationListenerConfig.h"
+#include "mc/world/level/BlockPos.h"
 #include "mc/world/level/block/actor/SculkSensorVibrationConfig.h"
 
 // auto generated forward declare list
@@ -21,6 +23,20 @@ public:
         ::GameEvent const&        gameEvent,
         ::GameEventContext const& gameEventContext
     ) /*override*/;
+
+    virtual ~CalibratedSculkSensorVibrationConfig() /*override*/ = default;
+    // NOLINTEND
+
+public:
+    // special member functions without symbols
+    // NOLINTBEGIN
+    explicit CalibratedSculkSensorVibrationConfig(::BlockPos const&);
+    // NOLINTEND
+
+public:
+    // prevent constructor by default
+    // NOLINTBEGIN
+    CalibratedSculkSensorVibrationConfig();
     // NOLINTEND
 
 public:
@@ -28,8 +44,6 @@ public:
     // NOLINTBEGIN
     MCNAPI bool
     $shouldListen(::BlockSource& region, ::GameEvent const& gameEvent, ::GameEventContext const& gameEventContext);
-
-
     // NOLINTEND
 
 public:

@@ -17,10 +17,10 @@ class GetInteractionPositionForBlockNode : public ::BehaviorNode {
 public:
     // member variables
     // NOLINTBEGIN
-    ::ll::TypedStorage<4, 12, ::BlockPos>    mTargetBlockPos;
-    ::ll::TypedStorage<4, 12, ::BlockPos>    mAnchorBlockPos;
-    ::ll::TypedStorage<1, 1, ::Facing::Name> mFacing;
-    ::ll::TypedStorage<4, 4, int>            mMaxSearchDistance;
+    ::BlockPos     mTargetBlockPos;
+    ::BlockPos     mAnchorBlockPos;
+    ::Facing::Name mFacing;
+    int            mMaxSearchDistance;
     // NOLINTEND
 
 public:
@@ -29,6 +29,34 @@ public:
     virtual ::BehaviorStatus tick(::Actor& owner) /*override*/;
 
     virtual void initializeFromDefinition(::Actor& owner) /*override*/;
+
+    virtual ~GetInteractionPositionForBlockNode() /*override*/ = default;
+    // NOLINTEND
+
+public:
+    // member functions
+    // NOLINTBEGIN
+#if defined(LL_PLAT_A)
+    MCNAPI GetInteractionPositionForBlockNode();
+
+    MCNAPI ::Facing::Name parseFacingNameFromString(::std::string facingString);
+#endif
+    // NOLINTEND
+
+public:
+    // special member functions without symbols
+    // NOLINTBEGIN
+#if !defined(LL_PLAT_A)
+    GetInteractionPositionForBlockNode() = default;
+#endif
+    // NOLINTEND
+
+public:
+    // constructor thunks
+    // NOLINTBEGIN
+#if defined(LL_PLAT_A)
+    MCNAPI void* $constructor();
+#endif
     // NOLINTEND
 
 public:
@@ -37,8 +65,6 @@ public:
     MCNAPI ::BehaviorStatus $tick(::Actor& owner);
 
     MCNAPI void $initializeFromDefinition(::Actor& owner);
-
-
     // NOLINTEND
 
 public:

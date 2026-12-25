@@ -10,25 +10,43 @@ struct SlotDescriptor {
 public:
     // member variables
     // NOLINTBEGIN
-    ::ll::TypedStorage<4, 4, int>                              mSlot;
-    ::ll::TypedStorage<8, 24, ::std::vector<::ItemDescriptor>> mAcceptedItems;
-    ::ll::TypedStorage<8, 16, ::ItemDescriptor>                mItemDescriptor;
-    ::ll::TypedStorage<8, 32, ::std::string>                   mInteractText;
-    ::ll::TypedStorage<8, 104, ::ActorDefinitionTrigger>       mOnEquip;
-    ::ll::TypedStorage<8, 104, ::ActorDefinitionTrigger>       mOnUnequip;
+    int                             mSlot;
+    ::std::vector<::ItemDescriptor> mAcceptedItems;
+    ::ItemDescriptor                mItemDescriptor;
+    ::std::string                   mInteractText;
+    ::ActorDefinitionTrigger        mOnEquip;
+    ::ActorDefinitionTrigger        mOnUnequip;
     // NOLINTEND
 
 public:
     // member functions
     // NOLINTBEGIN
-    MCNAPI void addAcceptedItem(::ItemDescriptor const& itemDescriptor);
+    MCNAPI SlotDescriptor(::SlotDescriptor const&);
+
+#if !defined(LL_PLAT_A)
+    MCNAPI SlotDescriptor(::SlotDescriptor&&);
+#endif
 
     MCNAPI ~SlotDescriptor();
+
+    MCNAPI void addAcceptedItem(::ItemDescriptor const& itemDescriptor);
+
+    MCNAPI ::SlotDescriptor& operator=(::SlotDescriptor const&);
+    // NOLINTEND
+
+public:
+    // constructor thunks
+    // NOLINTBEGIN
+    MCNAPI void* $constructor(::SlotDescriptor const&);
+
+#if !defined(LL_PLAT_A)
+    MCNAPI void* $constructor(::SlotDescriptor&&);
+#endif
     // NOLINTEND
 
 public:
     // destructor thunk
     // NOLINTBEGIN
-    MCNAPI void $dtor();
+    MCNAPI void $destructor();
     // NOLINTEND
 };

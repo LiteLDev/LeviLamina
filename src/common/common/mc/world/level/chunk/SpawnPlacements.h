@@ -38,11 +38,11 @@ public:
     public:
         // member variables
         // NOLINTBEGIN
-        ::ll::TypedStorage<1, 1, ::br::spawn::HeightmapToken>            mHeightmap;
-        ::ll::TypedStorage<2, 2, ::br::spawn::PlacementTypeToken>        mPlacement;
-        ::ll::TypedStorage<2, 2, ::br::spawn::EntityPredicateToken>      mEntity;
-        ::ll::TypedStorage<2, 2, ::br::spawn::ObstructionPredicateToken> mObstruction;
-        ::ll::TypedStorage<2, 2, ::br::spawn::FinalizeMobToken>          mFinalizeMob;
+        ::br::spawn::HeightmapToken            mHeightmap;
+        ::br::spawn::PlacementTypeToken        mPlacement;
+        ::br::spawn::EntityPredicateToken      mEntity;
+        ::br::spawn::ObstructionPredicateToken mObstruction;
+        ::br::spawn::FinalizeMobToken          mFinalizeMob;
         // NOLINTEND
     };
 
@@ -50,67 +50,68 @@ public:
     public:
         // member variables
         // NOLINTBEGIN
-        ::ll::TypedStorage<8, 8, ::br::spawn::SpawnPlacements&> mParent;
-        ::ll::TypedStorage<8, 8, uint64>                        mIdx;
+        ::br::spawn::SpawnPlacements& mParent;
+        uint64                        mIdx;
+        // NOLINTEND
+
+    public:
+        // member functions
+        // NOLINTBEGIN
+#if defined(LL_PLAT_A)
+        MCNAPI ::br::spawn::SpawnPlacements::PlacementRecord& finalizeMob(::br::spawn::FinalizeMobToken token);
+
+        MCNAPI ::br::spawn::SpawnPlacements::PlacementRecord& obstruction(::br::spawn::ObstructionPredicateToken token);
+#endif
+        // NOLINTEND
+
+    public:
+        // special member functions without symbols
+        // NOLINTBEGIN
+        PlacementRecord(::br::spawn::SpawnPlacements&, uint64);
         // NOLINTEND
 
     public:
         // prevent constructor by default
+        // NOLINTBEGIN
         PlacementRecord& operator=(PlacementRecord const&);
-        PlacementRecord(PlacementRecord const&);
         PlacementRecord();
+        // NOLINTEND
     };
 
 public:
     // member variables
     // NOLINTBEGIN
-    ::ll::TypedStorage<8, 24, ::std::vector<::std::tuple<::std::string, ::br::spawn::SpawnPlacements::EntityRecord>>>
-        mEntityRecords;
-    ::ll::TypedStorage<
-        8,
-        24,
-        ::std::vector<::std::tuple<
-            ::std::string,
-            ::std::function<bool(
-                ::br::spawn::EntityType const&,
-                ::BlockSource&,
-                ::br::spawn::EntitySpawnReason&,
-                ::BlockPos,
-                ::IRandom&
-            )>>>>
+    ::std::vector<::std::tuple<::std::string, ::br::spawn::SpawnPlacements::EntityRecord>> mEntityRecords;
+    ::std::vector<::std::tuple<
+        ::std::string,
+        ::std::function<bool(
+            ::br::spawn::EntityType const&,
+            ::BlockSource&,
+            ::br::spawn::EntitySpawnReason&,
+            ::BlockPos,
+            ::IRandom&
+        )>>>
         mEntityPredicates;
-    ::ll::TypedStorage<
-        8,
-        24,
-        ::std::vector<::std::tuple<
-            ::std::string,
-            ::std::function<bool(::BlockSource&, ::Mob const&, ::br::spawn::EntityType const&)>>>>
+    ::std::vector<::std::tuple<
+        ::std::string,
+        ::std::function<bool(::BlockSource&, ::Mob const&, ::br::spawn::EntityType const&)>>>
         mObstructionPredicates;
-    ::ll::TypedStorage<
-        8,
-        24,
-        ::std::vector<::std::tuple<
-            ::std::string,
-            ::std::function<void(
-                ::BlockSource const&,
-                ::SharedTypes::Legacy::Difficulty,
-                ::br::spawn::EntitySpawnReason,
-                ::Mob&,
-                ::IRandom&,
-                ::br::spawn::transform::PropertyBag&
-            )>>>>
-        mFinalizeMobTransform;
-    ::ll::TypedStorage<8, 24, ::std::vector<::std::tuple<::std::string, ::std::function<bool(::Block const&)>>>>
-        mHeightmapTypes;
-    ::ll::TypedStorage<8, 24, ::std::vector<::std::tuple<::std::string, ::std::unique_ptr<::br::spawn::PlacementType>>>>
-        mPlacementTypes;
-    ::ll::
-        TypedStorage<8, 64, ::std::unordered_map<::std::string, ::std::tuple<::br::spawn::EntityPredicateToken, bool>>>
-            mReloadableEntitySpawnKeys;
-    ::ll::TypedStorage<
-        8,
-        64,
-        ::std::unordered_map<::std::string, ::std::tuple<::br::spawn::ObstructionPredicateToken, bool>>>
+    ::std::vector<::std::tuple<
+        ::std::string,
+        ::std::function<void(
+            ::BlockSource const&,
+            ::SharedTypes::Legacy::Difficulty,
+            ::br::spawn::EntitySpawnReason,
+            ::Mob&,
+            ::IRandom&,
+            ::br::spawn::transform::PropertyBag&
+        )>>>
+                                                                                              mFinalizeMobTransform;
+    ::std::vector<::std::tuple<::std::string, ::std::function<bool(::Block const&)>>>         mHeightmapTypes;
+    ::std::vector<::std::tuple<::std::string, ::std::unique_ptr<::br::spawn::PlacementType>>> mPlacementTypes;
+    ::std::unordered_map<::std::string, ::std::tuple<::br::spawn::EntityPredicateToken, bool>>
+        mReloadableEntitySpawnKeys;
+    ::std::unordered_map<::std::string, ::std::tuple<::br::spawn::ObstructionPredicateToken, bool>>
         mReloadableObstructionKeys;
     // NOLINTEND
 
@@ -119,59 +120,76 @@ public:
     // NOLINTBEGIN
     MCNAPI SpawnPlacements();
 
+    MCNAPI ~SpawnPlacements();
+
     MCNAPI void clearReloadablePredicates();
+
+#if defined(LL_PLAT_A)
+    MCNAPI ::br::spawn::EntityPredicateToken findEntityPredicate(::std::string_view key) const;
+
+    MCNAPI ::br::spawn::HeightmapToken findHeightmap(::std::string_view key) const;
+
+    MCNAPI ::br::spawn::ObstructionPredicateToken findObstruction(::std::string_view key) const;
+
+    MCNAPI ::br::spawn::PlacementTypeToken findPlacementType(::std::string_view key) const;
+#endif
 
     MCNAPI bool isEntityPredicateKeyRecordable(::std::string_view key) const;
 
     MCNAPI bool isObstructionPredicateKeyRecordable(::std::string_view key) const;
 
-    MCNAPI ::br::spawn::SpawnPlacements::PlacementRecord record(
+#if defined(LL_PLAT_A)
+    MCNAPI ::br::spawn::ObstructionPredicateToken record(
+        ::std::string_view                                                                  key,
+        ::std::function<bool(::BlockSource&, ::Mob const&, ::br::spawn::EntityType const&)> predicate
+    );
+#endif
+
+    LL_PLATVAL_CA(MCAPI, MCNAPI)::br::spawn::EntityPredicateToken record(
+        ::std::string_view key,
+        ::std::function<bool(
+            ::br::spawn::EntityType const&,
+            ::BlockSource&,
+            ::br::spawn::EntitySpawnReason&,
+            ::BlockPos,
+            ::IRandom&
+        )>                 predicate
+    );
+
+    LL_PLATVAL_CA(MCAPI, MCNAPI)::br::spawn::SpawnPlacements::PlacementRecord record(
         ::std::string_view                typeId,
         ::br::spawn::PlacementTypeToken   placementType,
         ::br::spawn::HeightmapToken       heightmap,
         ::br::spawn::EntityPredicateToken spawnPlacement
     );
 
-    MCNAPI ::br::spawn::EntityPredicateToken record(
-        ::std::string_view key,
-        ::std::function<bool(
-            ::br::spawn::EntityType const&,
-            ::BlockSource&,
-            ::br::spawn::EntitySpawnReason&,
-            ::BlockPos,
-            ::IRandom&
-        )>                 predicate
-    );
-
-    MCNAPI ::br::spawn::EntityPredicateToken recordReloadable(
-        ::std::string_view key,
-        ::std::function<bool(
-            ::br::spawn::EntityType const&,
-            ::BlockSource&,
-            ::br::spawn::EntitySpawnReason&,
-            ::BlockPos,
-            ::IRandom&
-        )>                 predicate
-    );
-
-    MCNAPI ::br::spawn::ObstructionPredicateToken recordReloadable(
+    LL_PLATVAL_CA(MCAPI, MCNAPI)::br::spawn::ObstructionPredicateToken recordReloadable(
         ::std::string_view                                                                  key,
         ::std::function<bool(::BlockSource&, ::Mob const&, ::br::spawn::EntityType const&)> predicate
     );
 
-    MCNAPI ~SpawnPlacements();
+    LL_PLATVAL_CA(MCAPI, MCNAPI)::br::spawn::EntityPredicateToken recordReloadable(
+        ::std::string_view key,
+        ::std::function<bool(
+            ::br::spawn::EntityType const&,
+            ::BlockSource&,
+            ::br::spawn::EntitySpawnReason&,
+            ::BlockPos,
+            ::IRandom&
+        )>                 predicate
+    );
     // NOLINTEND
 
 public:
     // constructor thunks
     // NOLINTBEGIN
-    MCNAPI void* $ctor();
+    MCNAPI void* $constructor();
     // NOLINTEND
 
 public:
     // destructor thunk
     // NOLINTBEGIN
-    MCNAPI void $dtor();
+    MCNAPI void $destructor();
     // NOLINTEND
 };
 

@@ -17,20 +17,29 @@ struct DataItemEntry {
 public:
     // member variables
     // NOLINTBEGIN
-    ::ll::TypedStorage<4, 4, uint> mId;
-    ::ll::TypedStorage<
-        8,
-        40,
-        ::std::variant<
-            ::DataItemBytePayload,
-            ::DataItemShortPayload,
-            ::DataItemIntPayload,
-            ::DataItemFloatPayload,
-            ::DataItemStringPayload,
-            ::DataItemCompoundTagPayload,
-            ::DataItemPosPayload,
-            ::DataItemInt64Payload,
-            ::DataItemVec3Payload>>
+    uint mId;
+    ::std::variant<
+        ::DataItemBytePayload,
+        ::DataItemShortPayload,
+        ::DataItemIntPayload,
+        ::DataItemFloatPayload,
+        ::DataItemStringPayload,
+        ::DataItemCompoundTagPayload,
+        ::DataItemPosPayload,
+        ::DataItemInt64Payload,
+        ::DataItemVec3Payload>
         mPayload;
+    // NOLINTEND
+
+public:
+    // member functions
+    // NOLINTBEGIN
+    MCNAPI ~DataItemEntry();
+    // NOLINTEND
+
+public:
+    // destructor thunk
+    // NOLINTBEGIN
+    MCNAPI void $destructor();
     // NOLINTEND
 };

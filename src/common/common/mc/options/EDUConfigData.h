@@ -4,47 +4,69 @@
 
 // auto generated forward declare list
 // clang-format off
-struct ServicePacksConfig;
 namespace Json { class Value; }
+#if !defined(LL_PLAT_S)
+struct ServicePacksConfig;
+#endif
 // clang-format on
 
 struct EduConfigData {
 public:
     // member variables
     // NOLINTBEGIN
-    ::ll::UntypedStorage<8, 88>  mUnk386714;
-    ::ll::UntypedStorage<4, 20>  mUnk39753f;
-    ::ll::UntypedStorage<1, 1>   mUnk4e9af0;
-    ::ll::UntypedStorage<8, 56>  mUnk27c6e1;
-    ::ll::UntypedStorage<1, 2>   mUnkaac0be;
-    ::ll::UntypedStorage<8, 32>  mUnke38896;
-    ::ll::UntypedStorage<1, 2>   mUnk32355c;
-    ::ll::UntypedStorage<8, 104> mUnk3c4b6b;
-    ::ll::UntypedStorage<1, 2>   mUnk313b6b;
-    ::ll::UntypedStorage<1, 2>   mUnk4cc786;
-    ::ll::UntypedStorage<1, 2>   mUnkc7233e;
-    ::ll::UntypedStorage<8, 24>  mUnk4c76d1;
-    ::ll::UntypedStorage<8, 32>  mUnk290e04;
+    ::ll::UntypedStorage<8, LL_PLATVAL_CA(88, 72)>  mUnk5701fa;
+    ::ll::UntypedStorage<4, 20>                     mUnk580cd6;
+    ::ll::UntypedStorage<1, 1>                      mUnk51849b;
+    ::ll::UntypedStorage<8, LL_PLATVAL_CA(56, 48)>  mUnkf5b982;
+    ::ll::UntypedStorage<1, 2>                      mUnk887ab7;
+    ::ll::UntypedStorage<8, 32>                     mUnkcbb477;
+    ::ll::UntypedStorage<1, 2>                      mUnka97b8d;
+    ::ll::UntypedStorage<8, LL_PLATVAL_CA(104, 80)> mUnk922e6a;
+    ::ll::UntypedStorage<1, 2>                      mUnk857c3c;
+    ::ll::UntypedStorage<1, 2>                      mUnk55e37e;
+    ::ll::UntypedStorage<1, 2>                      mUnkfdf052;
+    ::ll::UntypedStorage<8, 24>                     mUnke1d84c;
+    ::ll::UntypedStorage<8, 32>                     mUnkcd9f64;
     // NOLINTEND
-
-public:
-    // prevent constructor by default
-    EduConfigData& operator=(EduConfigData const&);
-    EduConfigData(EduConfigData const&);
-    EduConfigData();
 
 public:
     // member functions
     // NOLINTBEGIN
-#ifdef LL_PLAT_C
+#if !defined(LL_PLAT_S)
     MCNAPI explicit EduConfigData(::Json::Value const& config);
+
+    MCNAPI EduConfigData(::EduConfigData const&);
 #endif
+
+#if defined(LL_PLAT_C)
+    MCNAPI EduConfigData(::EduConfigData&&);
+#endif
+
+#if defined(LL_PLAT_A)
+    MCNAPI ~EduConfigData();
+#endif
+    // NOLINTEND
+
+public:
+    // special member functions without symbols
+    // NOLINTBEGIN
+    EduConfigData() = default;
+
+#if defined(LL_PLAT_S)
+    explicit EduConfigData(::Json::Value const& config);
+#endif
+    // NOLINTEND
+
+public:
+    // prevent constructor by default
+    // NOLINTBEGIN
+    EduConfigData& operator=(EduConfigData const&);
     // NOLINTEND
 
 public:
     // static functions
     // NOLINTBEGIN
-#ifdef LL_PLAT_C
+#if !defined(LL_PLAT_S)
     MCNAPI static ::std::optional<::ServicePacksConfig> parseServicePacks(::Json::Value const& config);
 #endif
     // NOLINTEND
@@ -52,8 +74,22 @@ public:
 public:
     // constructor thunks
     // NOLINTBEGIN
-#ifdef LL_PLAT_C
-    MCNAPI void* $ctor(::Json::Value const& config);
+#if !defined(LL_PLAT_S)
+    MCNAPI void* $constructor(::Json::Value const& config);
+
+    MCNAPI void* $constructor(::EduConfigData const&);
+#endif
+
+#if defined(LL_PLAT_C)
+    MCNAPI void* $constructor(::EduConfigData&&);
+#endif
+    // NOLINTEND
+
+public:
+    // destructor thunk
+    // NOLINTBEGIN
+#if defined(LL_PLAT_A)
+    MCNAPI void $destructor();
 #endif
     // NOLINTEND
 };

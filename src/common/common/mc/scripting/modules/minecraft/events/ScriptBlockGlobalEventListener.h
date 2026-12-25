@@ -4,7 +4,6 @@
 #include "mc/scripting/modules/minecraft/Listener.h"
 
 // auto generated inclusion list
-#include "mc/world/events/BlockEventListener.h"
 #include "mc/world/events/EventListenerDispatcher.h"
 #include "mc/world/events/EventResult.h"
 
@@ -12,10 +11,20 @@
 // clang-format off
 class Actor;
 class Block;
+class BlockEventListener;
 class BlockPos;
 class Dimension;
 class ItemStackBase;
 class Player;
+#if defined(LL_PLAT_A)
+namespace ScriptModuleMinecraft { class IScriptWorldAfterEvents; }
+#endif
+namespace ScriptModuleMinecraft { class ScriptBlockBreakingEventListener; }
+namespace ScriptModuleMinecraft::ScriptGlobalEventListenerUtils { struct Listener; }
+#if defined(LL_PLAT_A)
+namespace Scripting { class WeakLifetimeScope; }
+namespace Scripting { template <typename T0> struct TypedObjectHandle; }
+#endif
 struct ButtonPushEvent;
 struct ExplosionStartedEvent;
 struct LeverActionEvent;
@@ -24,8 +33,6 @@ struct PressurePlatePopEvent;
 struct PressurePlatePushEvent;
 struct TargetBlockHitEvent;
 struct TripWireTripEvent;
-namespace ScriptModuleMinecraft { class ScriptBlockBreakingEventListener; }
-namespace ScriptModuleMinecraft::ScriptGlobalEventListenerUtils { struct Listener; }
 // clang-format on
 
 namespace ScriptModuleMinecraft {
@@ -34,19 +41,15 @@ class ScriptBlockGlobalEventListener : public ::EventListenerDispatcher<::BlockE
 public:
     // member variables
     // NOLINTBEGIN
-    ::ll::TypedStorage<8, 24, ::std::vector<::ScriptModuleMinecraft::ScriptGlobalEventListenerUtils::Listener>>
-        mListeners;
-    ::ll::TypedStorage<
-        8,
-        8,
-        ::gsl::not_null<::std::unique_ptr<::ScriptModuleMinecraft::ScriptBlockBreakingEventListener>>>
+    ::std::vector<::ScriptModuleMinecraft::ScriptGlobalEventListenerUtils::Listener> mListeners;
+    ::gsl::not_null<::std::unique_ptr<::ScriptModuleMinecraft::ScriptBlockBreakingEventListener>>
         mBlockBreakingListener;
     // NOLINTEND
 
 public:
     // virtual functions
     // NOLINTBEGIN
-    virtual ~ScriptBlockGlobalEventListener() /*override*/ = default;
+    virtual ~ScriptBlockGlobalEventListener() /*override*/;
 
     virtual ::EventResult onEvent(::PistonActionEvent const& eventData) /*override*/;
 
@@ -71,17 +74,12 @@ public:
         ::Actor*          source
     ) /*override*/;
 
-#ifdef LL_PLAT_S
-    virtual ::EventResult
-    onBlockPlacedByPlayer(::Player& player, ::Block const& placedBlock, ::BlockPos const& pos, bool) /*override*/;
-#else // LL_PLAT_C
     virtual ::EventResult onBlockPlacedByPlayer(
         ::Player&         player,
         ::Block const&    placedBlock,
         ::BlockPos const& pos,
         bool              isUnderwater
     ) /*override*/;
-#endif
 
     virtual ::EventResult onBlockDestroyedByPlayer(
         ::Player&              player,
@@ -91,6 +89,17 @@ public:
         ::ItemStackBase const& itemBeforeBlockBreak
     ) /*override*/;
 
+#if !defined(LL_PLAT_A)
+    virtual ::EventResult onBlockDestructionStarted(
+        ::Player&         player,
+        ::BlockPos const& pos,
+        ::Block const&    hitBlock,
+        uchar             face,
+        int               previousProgress
+    ) /*override*/;
+#endif
+
+#if defined(LL_PLAT_A)
     virtual ::EventResult onBlockDestructionStarted(
         ::Player&         player,
         ::BlockPos const& pos,
@@ -98,10 +107,22 @@ public:
         uchar const       face,
         int const         previousProgress
     ) /*override*/;
+#endif
 
     virtual ::EventResult
     onBlockDestructionStopped(::Player& player, ::BlockPos const& blockPos, int progress) /*override*/;
 
+#if !defined(LL_PLAT_A)
+    virtual ::EventResult onBlockDestructionContinued(
+        ::Player&         player,
+        ::BlockPos const& pos,
+        ::Block const&    block,
+        uchar             face,
+        int               previousProgress
+    ) /*override*/;
+#endif
+
+#if defined(LL_PLAT_A)
     virtual ::EventResult onBlockDestructionContinued(
         ::Player&         player,
         ::BlockPos const& pos,
@@ -109,6 +130,35 @@ public:
         uchar const       face,
         int const         previousProgress
     ) /*override*/;
+#endif
+    // NOLINTEND
+
+public:
+    // member functions
+    // NOLINTBEGIN
+#if defined(LL_PLAT_A)
+    MCNAPI void registerListener(
+        ::Scripting::WeakLifetimeScope const&                                            scope,
+        ::Scripting::TypedObjectHandle<::ScriptModuleMinecraft::IScriptWorldAfterEvents> handle
+    );
+
+    MCNAPI void
+    unregisterListener(::Scripting::TypedObjectHandle<::ScriptModuleMinecraft::IScriptWorldAfterEvents> handle);
+#endif
+    // NOLINTEND
+
+public:
+    // special member functions without symbols
+    // NOLINTBEGIN
+    ScriptBlockGlobalEventListener() = default;
+    // NOLINTEND
+
+public:
+    // destructor thunk
+    // NOLINTBEGIN
+#if defined(LL_PLAT_A)
+    MCNAPI void $destructor();
+#endif
     // NOLINTEND
 
 public:
@@ -130,22 +180,21 @@ public:
 
     MCNAPI ::EventResult $onEvent(::ExplosionStartedEvent const& eventData);
 
-    MCAPI ::EventResult $onBlockExploded(
+    LL_PLATVAL_CA(MCAPI, MCNAPI)::EventResult $onBlockExploded(
         ::Dimension&      dimension,
         ::BlockPos const& blockPos,
         ::Block const&    destroyedBlock,
         ::Actor*          source
     );
 
-#ifdef LL_PLAT_S
-    MCNAPI ::EventResult
-    $onBlockPlacedByPlayer(::Player& player, ::Block const& placedBlock, ::BlockPos const& pos, bool);
-#else // LL_PLAT_C
-    MCNAPI ::EventResult
-    $onBlockPlacedByPlayer(::Player& player, ::Block const& placedBlock, ::BlockPos const& pos, bool isUnderwater);
-#endif
+    LL_PLATVAL_CA(MCAPI, MCNAPI)::EventResult $onBlockPlacedByPlayer(
+        ::Player&         player,
+        ::Block const&    placedBlock,
+        ::BlockPos const& pos,
+        bool              isUnderwater
+    );
 
-    MCNAPI ::EventResult $onBlockDestroyedByPlayer(
+    LL_PLATVAL_CA(MCAPI, MCNAPI)::EventResult $onBlockDestroyedByPlayer(
         ::Player&              player,
         ::Block const&         destroyedBlock,
         ::BlockPos const&      pos,
@@ -153,6 +202,17 @@ public:
         ::ItemStackBase const& itemBeforeBlockBreak
     );
 
+#if !defined(LL_PLAT_A)
+    MCAPI ::EventResult $onBlockDestructionStarted(
+        ::Player&         player,
+        ::BlockPos const& pos,
+        ::Block const&    hitBlock,
+        uchar             face,
+        int               previousProgress
+    );
+#endif
+
+#if defined(LL_PLAT_A)
     MCNAPI ::EventResult $onBlockDestructionStarted(
         ::Player&         player,
         ::BlockPos const& pos,
@@ -160,9 +220,21 @@ public:
         uchar const       face,
         int const         previousProgress
     );
+#endif
 
     MCNAPI ::EventResult $onBlockDestructionStopped(::Player& player, ::BlockPos const& blockPos, int progress);
 
+#if !defined(LL_PLAT_A)
+    MCNAPI ::EventResult $onBlockDestructionContinued(
+        ::Player&         player,
+        ::BlockPos const& pos,
+        ::Block const&    block,
+        uchar             face,
+        int               previousProgress
+    );
+#endif
+
+#if defined(LL_PLAT_A)
     MCNAPI ::EventResult $onBlockDestructionContinued(
         ::Player&         player,
         ::BlockPos const& pos,
@@ -170,8 +242,15 @@ public:
         uchar const       face,
         int const         previousProgress
     );
+#endif
+    // NOLINTEND
 
-
+public:
+    // vftables
+    // NOLINTBEGIN
+#if defined(LL_PLAT_A)
+    MCNAPI static void** $vftable();
+#endif
     // NOLINTEND
 };
 

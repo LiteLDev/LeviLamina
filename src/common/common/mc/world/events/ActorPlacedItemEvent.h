@@ -10,7 +10,7 @@ struct ActorPlacedItemEvent {
 public:
     // member variables
     // NOLINTBEGIN
-    ::ll::TypedStorage<8, 24, ::WeakEntityRef>       mEntity;
-    ::ll::TypedStorage<8, 128, ::ItemInstance const> mItem;
+    ::WeakEntityRef      mEntity;
+    ::ItemInstance const mItem;
     // NOLINTEND
 };

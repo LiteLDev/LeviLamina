@@ -13,8 +13,8 @@ class BlockActor;
 class BookScreenManager;
 class ClientInstanceScreenModel;
 class UIPropertyBag;
-struct PageContent;
 namespace Json { class Value; }
+struct PageContent;
 // clang-format on
 
 class BookScreenController : public ::ClientInstanceScreenController {
@@ -30,36 +30,32 @@ public:
 public:
     // member variables
     // NOLINTBEGIN
-    ::ll::TypedStorage<8, 8, ::std::unique_ptr<::BookScreenManager>> mBookScreenManager;
-    ::ll::TypedStorage<1, 1, bool const>                             mEditable;
-    ::ll::TypedStorage<1, 1, bool>                                   mEditingLeft;
-    ::ll::TypedStorage<1, 1, bool>                                   mEditingRight;
-    ::ll::TypedStorage<1, 2, ::std::array<bool, 2>>                  mPageHasCursor;
-    ::ll::TypedStorage<8, 24, ::std::vector<::PageContent>>          mPages;
-    ::ll::TypedStorage<4, 4, int>                                    mCurrentPage;
-    ::ll::TypedStorage<4, 4, int>                                    mCurrentPageIndex;
-    ::ll::TypedStorage<8, 32, ::std::string>                         mTitle;
-    ::ll::TypedStorage<8, 40, ::std::optional<::std::string>>        mFilteredTitle;
-    ::ll::TypedStorage<8, 32, ::std::string>                         mAuthor;
-    ::ll::TypedStorage<8, 40, ::std::optional<::std::string>>        mFilteredAuthor;
-    ::ll::TypedStorage<8, 32, ::std::string>                         mAuthorXUID;
-    ::ll::TypedStorage<1, 1, ::BookScreenController::BookView>       mCurrentView;
-    ::ll::TypedStorage<1, 1, bool>                                   mForceUIRefresh;
-    ::ll::TypedStorage<4, 4, int>                                    mPickPageIndex;
-    ::ll::TypedStorage<8, 32, ::std::string>                         mPageBlockedText;
-    ::ll::TypedStorage<1, 1, bool>                                   mShouldRefreshText;
-    ::ll::TypedStorage<1, 1, bool>                                   mShouldUseFilteredText;
-    ::ll::TypedStorage<8, 16, ::Bedrock::PubSub::Subscription>       mProfanityToggleSubscription;
+    ::std::unique_ptr<::BookScreenManager> mBookScreenManager;
+    bool const                             mEditable;
+    bool                                   mEditingLeft;
+    bool                                   mEditingRight;
+    ::std::array<bool, 2>                  mPageHasCursor;
+    ::std::vector<::PageContent>           mPages;
+    int                                    mCurrentPage;
+    int                                    mCurrentPageIndex;
+    ::std::string                          mTitle;
+    ::std::optional<::std::string>         mFilteredTitle;
+    ::std::string                          mAuthor;
+    ::std::optional<::std::string>         mFilteredAuthor;
+    ::std::string                          mAuthorXUID;
+    ::BookScreenController::BookView       mCurrentView;
+    bool                                   mForceUIRefresh;
+    int                                    mPickPageIndex;
+    ::std::string                          mPageBlockedText;
+    bool                                   mShouldRefreshText;
+    bool                                   mShouldUseFilteredText;
+    ::Bedrock::PubSub::Subscription        mProfanityToggleSubscription;
     // NOLINTEND
-
-public:
-    // prevent constructor by default
-    BookScreenController();
 
 public:
     // virtual functions
     // NOLINTBEGIN
-    virtual ~BookScreenController() /*override*/ = default;
+    virtual ~BookScreenController() /*override*/;
 
     virtual void addStaticScreenVars(::Json::Value& globalVars) /*override*/;
 
@@ -83,17 +79,25 @@ public:
         ::BlockActor*                                  lectern
     );
 
-    MCAPI void _addPageAt(int index, ::PageContent const& page);
+    LL_PLATVAL_SC(MCNAPI, MCAPI) void _addPageAt(int index, ::PageContent const& page);
 
     MCNAPI void _addPhotoPageAt(int index, ::std::string const& photoName);
 
-    MCAPI void _parsePageText(int index);
+    LL_PLATVAL_SC(MCNAPI, MCAPI) void _parsePageText(int index);
 
+#if defined(LL_PLAT_C)
     MCNAPI void _setPageText(int index, ::std::string const& text);
+#endif
 
     MCNAPI void _swapPages(int page1Index, int page2Index);
 
     MCNAPI void _tryFirePageTurnSound(::UIPropertyBag const& bag) const;
+    // NOLINTEND
+
+public:
+    // prevent constructor by default
+    // NOLINTBEGIN
+    BookScreenController();
     // NOLINTEND
 
 public:
@@ -105,7 +109,7 @@ public:
 public:
     // constructor thunks
     // NOLINTBEGIN
-    MCNAPI void* $ctor(
+    MCNAPI void* $constructor(
         ::std::shared_ptr<::ClientInstanceScreenModel> model,
         int                                            bookSlot,
         bool                                           editable,
@@ -115,16 +119,34 @@ public:
     // NOLINTEND
 
 public:
+    // destructor thunk
+    // NOLINTBEGIN
+#if defined(LL_PLAT_A)
+    MCNAPI void $destructor();
+#endif
+    // NOLINTEND
+
+public:
     // virtual function thunks
     // NOLINTBEGIN
     MCNAPI void $addStaticScreenVars(::Json::Value& globalVars);
 
-    MCAPI void $preFrameTick();
+    LL_PLATVAL_SC(MCNAPI, MCAPI) void $preFrameTick();
 
     MCNAPI ::ui::DirtyFlag $tick();
 
-    MCAPI bool $_isStillValid() const;
+    LL_PLATVAL_SC(MCNAPI, MCAPI) bool $_isStillValid() const;
 
     MCNAPI ::std::string $_getButtonBDescription();
+    // NOLINTEND
+
+public:
+    // vftables
+    // NOLINTBEGIN
+#if defined(LL_PLAT_A)
+    MCNAPI static void** $vftable();
+
+    MCNAPI static void** $vftableForEnableNonOwnerReferences();
+#endif
     // NOLINTEND
 };

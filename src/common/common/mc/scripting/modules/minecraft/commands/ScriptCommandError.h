@@ -7,8 +7,8 @@
 
 // auto generated forward declare list
 // clang-format off
-struct MCRESULT;
 namespace Scripting { struct ErrorBinding; }
+struct MCRESULT;
 // clang-format on
 
 namespace ScriptModuleMinecraft {
@@ -16,14 +16,10 @@ namespace ScriptModuleMinecraft {
 struct ScriptCommandError : public ::Scripting::BaseError {
 public:
     // ScriptCommandError inner types define
-    enum class ErrorType : int {
+    enum class ErrorType : LL_PLATVAL_CA(int, uint){
         Parsing   = 0,
         Executing = 1,
     };
-
-public:
-    // prevent constructor by default
-    ScriptCommandError();
 
 public:
     // member functions
@@ -31,6 +27,12 @@ public:
     MCNAPI ScriptCommandError(::std::string message, ::ScriptModuleMinecraft::ScriptCommandError::ErrorType type);
 
     MCNAPI ScriptCommandError(::std::string messages, ::MCRESULT const& result);
+    // NOLINTEND
+
+public:
+    // prevent constructor by default
+    // NOLINTBEGIN
+    ScriptCommandError();
     // NOLINTEND
 
 public:
@@ -42,9 +44,9 @@ public:
 public:
     // constructor thunks
     // NOLINTBEGIN
-    MCNAPI void* $ctor(::std::string message, ::ScriptModuleMinecraft::ScriptCommandError::ErrorType type);
+    MCNAPI void* $constructor(::std::string message, ::ScriptModuleMinecraft::ScriptCommandError::ErrorType type);
 
-    MCNAPI void* $ctor(::std::string messages, ::MCRESULT const& result);
+    MCNAPI void* $constructor(::std::string messages, ::MCRESULT const& result);
     // NOLINTEND
 };
 

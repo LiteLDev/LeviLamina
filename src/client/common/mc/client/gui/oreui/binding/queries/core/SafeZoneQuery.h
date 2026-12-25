@@ -17,15 +17,17 @@ class SafeZoneQuery : public ::OreUI::QueryBase<::OreUI::SafeZoneQuery> {
 public:
     // member variables
     // NOLINTBEGIN
-    ::ll::TypedStorage<8, 120, ::OreUI::OptionProperty<float>> mSafeZoneX;
-    ::ll::TypedStorage<8, 120, ::OreUI::OptionProperty<float>> mSafeZoneY;
-    ::ll::TypedStorage<8, 120, ::OreUI::OptionProperty<float>> mScreenPositionX;
-    ::ll::TypedStorage<8, 120, ::OreUI::OptionProperty<float>> mScreenPositionY;
+    ::OreUI::OptionProperty<float> mSafeZoneX;
+    ::OreUI::OptionProperty<float> mSafeZoneY;
+    ::OreUI::OptionProperty<float> mScreenPositionX;
+    ::OreUI::OptionProperty<float> mScreenPositionY;
     // NOLINTEND
 
 public:
-    // prevent constructor by default
-    SafeZoneQuery();
+    // virtual functions
+    // NOLINTBEGIN
+    virtual ~SafeZoneQuery() /*override*/ = default;
+    // NOLINTEND
 
 public:
     // member functions
@@ -34,17 +36,37 @@ public:
     // NOLINTEND
 
 public:
+    // prevent constructor by default
+    // NOLINTBEGIN
+    SafeZoneQuery();
+    // NOLINTEND
+
+public:
     // constructor thunks
     // NOLINTBEGIN
-    MCNAPI void* $ctor(::OreUI::ClientDependencies const& client);
+    MCNAPI void* $constructor(::OreUI::ClientDependencies const& client);
+    // NOLINTEND
+
+public:
+    // destructor thunk
+    // NOLINTBEGIN
+#if defined(LL_PLAT_A)
+    MCNAPI void $destructor();
+#endif
     // NOLINTEND
 
 public:
     // vftables
     // NOLINTBEGIN
+#if defined(LL_PLAT_C)
+    MCNAPI static void** $vftableForIQuery();
+#endif
+
     MCNAPI static void** $vftableForPropertyObject();
 
-    MCNAPI static void** $vftableForIQuery();
+#if defined(LL_PLAT_A)
+    MCNAPI static void** $vftable();
+#endif
     // NOLINTEND
 };
 

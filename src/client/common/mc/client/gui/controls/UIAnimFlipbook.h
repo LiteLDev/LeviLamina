@@ -10,21 +10,22 @@
 // clang-format off
 class UIAnimationComponent;
 class UIControl;
+class UIResolvedDef;
 // clang-format on
 
 class UIAnimFlipbook : public ::UIAnim {
 public:
     // member variables
     // NOLINTBEGIN
-    ::ll::TypedStorage<4, 4, float>                 mAnimationTime;
-    ::ll::TypedStorage<4, 4, float>                 mCurrentFrame;
-    ::ll::TypedStorage<4, 4, float>                 mFPS;
-    ::ll::TypedStorage<4, 4, int>                   mFrameCount;
-    ::ll::TypedStorage<4, 4, float>                 mFrameStep;
-    ::ll::TypedStorage<1, 1, bool>                  mReverse;
-    ::ll::TypedStorage<1, 1, bool>                  mReversible;
-    ::ll::TypedStorage<1, 1, ::ui::OrientationType> mFlipOrientation;
-    ::ll::TypedStorage<1, 1, bool>                  mLooping;
+    float                 mAnimationTime;
+    float                 mCurrentFrame;
+    float                 mFPS;
+    int                   mFrameCount;
+    float                 mFrameStep;
+    bool                  mReverse;
+    bool                  mReversible;
+    ::ui::OrientationType mFlipOrientation;
+    bool                  mLooping;
     // NOLINTEND
 
 public:
@@ -34,11 +35,31 @@ public:
 
     virtual char const* getInitialValueKey() const /*override*/;
 
+#if defined(LL_PLAT_C)
+    virtual bool tick(::UIControl& ownerControl, float deltaTime) /*override*/;
+#endif
+
+#if defined(LL_PLAT_A)
     virtual bool tick(::UIControl& ownerControl, float const deltaTime) /*override*/;
+#endif
 
     virtual void onResourcesLoaded(::UIAnimationComponent& animComponent) /*override*/;
 
     virtual void _reset(::UIControl& ownerControl) /*override*/;
+
+    virtual ~UIAnimFlipbook() /*override*/ = default;
+    // NOLINTEND
+
+public:
+    // special member functions without symbols
+    // NOLINTBEGIN
+    explicit UIAnimFlipbook(::UIResolvedDef const&);
+    // NOLINTEND
+
+public:
+    // prevent constructor by default
+    // NOLINTBEGIN
+    UIAnimFlipbook();
     // NOLINTEND
 
 public:
@@ -48,10 +69,24 @@ public:
 
     MCNAPI char const* $getInitialValueKey() const;
 
+#if defined(LL_PLAT_C)
+    MCNAPI bool $tick(::UIControl& ownerControl, float deltaTime);
+#endif
+
+#if defined(LL_PLAT_A)
     MCNAPI bool $tick(::UIControl& ownerControl, float const deltaTime);
+#endif
 
     MCNAPI void $onResourcesLoaded(::UIAnimationComponent& animComponent);
 
     MCNAPI void $_reset(::UIControl& ownerControl);
+    // NOLINTEND
+
+public:
+    // vftables
+    // NOLINTBEGIN
+#if defined(LL_PLAT_A)
+    MCNAPI static void** $vftable();
+#endif
     // NOLINTEND
 };

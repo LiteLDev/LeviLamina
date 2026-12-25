@@ -13,18 +13,10 @@ class Vec3;
 // clang-format on
 
 namespace NavigationUtility {
+
 // functions
 // NOLINTBEGIN
-#ifdef LL_PLAT_C
-MCNAPI bool canMove(
-    ::Mob&        mob,
-    ::Vec3 const& startPos,
-    ::Vec3 const& stopPos,
-    bool (*condition)(::Mob const&, ::BlockSource&, int, int, int)
-);
-#endif
-
-#ifdef LL_PLAT_S
+#if !defined(LL_PLAT_A)
 MCNAPI bool canMove(
     ::Mob&        mob,
     ::Vec3 const& startPos,
@@ -63,8 +55,20 @@ MCNAPI int getSurfaceY(::Mob const& mob);
 
 MCNAPI bool invalidPathStartStatus(::Mob const& mob, ::BlockPos& startPosition);
 
+#if !defined(LL_PLAT_A)
 MCNAPI bool
 isDoorBlockingPath(::Mob const& mob, ::Block const& block, ::Path const& path, ::BlockPos const& nodePos, uint64 index);
+#endif
+
+#if defined(LL_PLAT_A)
+MCNAPI bool isDoorBlockingPath(
+    ::Mob const&      mob,
+    ::Block const&    block,
+    ::Path const&     path,
+    ::BlockPos const& nodePos,
+    uint64 const      index
+);
+#endif
 
 MCNAPI bool isInLiquid(::Mob const& mob);
 
@@ -77,6 +81,26 @@ MCNAPI bool moveCondition(::Mob const& mob, ::Block const& block);
 MCNAPI bool swimCondition(::Mob const&, ::BlockSource& region, int gridPosX, int gridPosY, int gridPosZ);
 
 MCNAPI void trimPathFromSun(::Mob const& mob);
+
+#if defined(LL_PLAT_A)
+MCNAPI bool canFlyDirectly(::Mob& mob, ::Vec3 const& startPos, ::Vec3 const& stopPos);
+
+MCNAPI bool canMove(
+    ::Mob&        mob,
+    ::Vec3 const& startPos,
+    ::Vec3 const& stopPos,
+    bool (*condition)(::Mob const&, ::BlockSource&, int, int, int)
+);
+
+MCNAPI float
+getHeightDifference(::BlockSource& region, ::Vec3 const& currentPos, ::Block const& block, ::BlockPos const& blockPos);
+
+MCNAPI ::BlockPos const getMobScale(::Mob const& mob);
+
+MCNAPI bool isLastNode(uint64 const index, ::Path const& path);
+
+MCNAPI bool isStableDestination(::Mob const& mob, ::BlockPos& pos);
+#endif
 // NOLINTEND
 
 } // namespace NavigationUtility

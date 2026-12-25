@@ -10,6 +10,7 @@ class Player;
 // clang-format on
 
 namespace ActorSwingSourceUtils {
+
 // functions
 // NOLINTBEGIN
 MCNAPI bool canPlayerDoMineSwing(::Player& player, ::ItemStackBase const& item, ::BlockPos const& blockPos);

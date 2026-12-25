@@ -32,17 +32,17 @@ public:
 public:
     // virtual function thunks
     // NOLINTBEGIN
+#if !defined(LL_PLAT_S)
+    MCNAPI void $onInvalidPlayerJoinedLobby(::mce::UUID const& uuid, ::std::string const& xuid);
+#endif
+
     MCNAPI void $onUserDisconnectedBecauseConcurrentLogin(::std::string const&);
 
-#ifdef LL_PLAT_C
-    MCNAPI void $onInvalidPlayerJoinedLobby(::mce::UUID const& uuid, ::std::string const& xuid);
-
+#if !defined(LL_PLAT_S)
     MCNAPI void $onPlayerJoinedLobby(::Social::OnlineId const& player, ::Social::Nonce const& nonce);
 
     MCNAPI void $onPlayerLeftLobby(::Social::OnlineId const&);
 #endif
-
-
     // NOLINTEND
 };
 

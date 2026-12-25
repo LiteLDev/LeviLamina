@@ -3,7 +3,6 @@
 #include "mc/_HeaderOutputPredefine.h"
 
 // auto generated inclusion list
-#include "mc/client/services/catalog/SkinPackMeta.h"
 #include "mc/deps/core/resource/PackIdVersion.h"
 
 // auto generated forward declare list
@@ -11,70 +10,118 @@
 class IEntitlement;
 class PackManifest;
 class PersonaClient;
+#if defined(LL_PLAT_A)
+struct SkinPackMeta;
+#endif
 // clang-format on
 
 class SkinPackModel {
 public:
     // member variables
     // NOLINTBEGIN
-    ::ll::TypedStorage<8, 8, ::PersonaClient&>      mPersonaClient;
-    ::ll::TypedStorage<8, 8, ::IEntitlement const*> mEntitlement;
-    ::ll::TypedStorage<8, 48, ::PackIdVersion>      mPackIdentity;
-    ::ll::TypedStorage<8, 2616, ::SkinPackMeta>     mSkinPackMetaData;
-    ::ll::TypedStorage<4, 4, int>                   mFirstVisibleSkinIndex;
-    ::ll::TypedStorage<4, 4, int>                   mSelectedSkinIndex;
-    ::ll::TypedStorage<1, 1, bool>                  mIsOfflineLoaded;
+    ::PersonaClient&                                   mPersonaClient;
+    ::IEntitlement const*                              mEntitlement;
+    ::PackIdVersion                                    mPackIdentity;
+    ::ll::UntypedStorage<8, LL_PLATVAL_SC(2080, 2616)> mSkinPackMetaData;
+    int                                                mFirstVisibleSkinIndex;
+    int                                                mSelectedSkinIndex;
+    bool                                               mIsOfflineLoaded;
     // NOLINTEND
-
-public:
-    // prevent constructor by default
-    SkinPackModel& operator=(SkinPackModel const&);
-    SkinPackModel(SkinPackModel const&);
-    SkinPackModel();
 
 public:
     // virtual functions
     // NOLINTBEGIN
-    virtual ~SkinPackModel() = default;
+    virtual ~SkinPackModel();
     // NOLINTEND
 
 public:
     // member functions
     // NOLINTBEGIN
     MCNAPI SkinPackModel(
+        ::PackManifest const& manifest,
+        ::PersonaClient&      skinRepoInterface,
+        ::IEntitlement const* entitlement,
+        bool                  isOfflineLoaded
+    );
+
+    MCNAPI SkinPackModel(
         ::PackIdVersion const& packIdentity,
         ::PersonaClient&       skinRepoInterface,
         ::IEntitlement const*  entitlement
     );
 
-    MCNAPI SkinPackModel(
-        ::PackManifest const& manifest,
-        ::PersonaClient&      skinRepoInterface,
-        ::IEntitlement const* entitlement,
-        bool                  isOfflineLoaded
-    );
+#if defined(LL_PLAT_A)
+    MCNAPI void decrementFirstVisibleSkinIndex(int amount);
+
+    MCNAPI int getFirstVisibleSkinIndex() const;
+#endif
 
     MCNAPI ::std::string const& getLocName() const;
 
+#if defined(LL_PLAT_A)
+    MCNAPI ::SkinPackMeta const& getMetaData() const;
+#endif
+
     MCNAPI int getNumSkins() const;
+
+#if defined(LL_PLAT_A)
+    MCNAPI ::PackIdVersion const& getPackIdentity() const;
+#endif
 
     MCNAPI ::std::string const& getSkinName(int skinIndex) const;
 
     MCNAPI void incrementFirstVisibleSkinIndex(int amount);
+
+#if defined(LL_PLAT_A)
+    MCNAPI bool isCustomSkinPack() const;
+
+    MCNAPI bool isInPackage() const;
+
+    MCNAPI bool isLimitedUsageSkinPack() const;
+
+    MCNAPI bool isOfflineOrSideLoaded() const;
+
+    MCNAPI bool isSideLoaded() const;
+
+    MCNAPI bool isSkinLocked(int skinIndex) const;
+
+    MCNAPI bool isSkinPackOwned() const;
+
+    MCNAPI bool isValid() const;
+
+    MCNAPI bool isVanillaSkinPack() const;
+#endif
+    // NOLINTEND
+
+public:
+    // prevent constructor by default
+    // NOLINTBEGIN
+    SkinPackModel& operator=(SkinPackModel const&);
+    SkinPackModel();
+    SkinPackModel(SkinPackModel const&);
     // NOLINTEND
 
 public:
     // constructor thunks
     // NOLINTBEGIN
-    MCNAPI void*
-    $ctor(::PackIdVersion const& packIdentity, ::PersonaClient& skinRepoInterface, ::IEntitlement const* entitlement);
-
-    MCNAPI void* $ctor(
+    MCNAPI void* $constructor(
         ::PackManifest const& manifest,
         ::PersonaClient&      skinRepoInterface,
         ::IEntitlement const* entitlement,
         bool                  isOfflineLoaded
     );
+
+    MCNAPI void* $constructor(
+        ::PackIdVersion const& packIdentity,
+        ::PersonaClient&       skinRepoInterface,
+        ::IEntitlement const*  entitlement
+    );
+    // NOLINTEND
+
+public:
+    // destructor thunk
+    // NOLINTBEGIN
+    MCNAPI void $destructor();
     // NOLINTEND
 
 public:

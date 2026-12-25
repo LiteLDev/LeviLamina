@@ -12,9 +12,11 @@
 class IGameServerStartup;
 class ILevelListCache;
 namespace Core { class FileSystem; }
-namespace World { class IWorldStorageHandler; }
 namespace World { struct RecentlyPlayedPendingTargetData; }
 namespace World { struct WorldID; }
+#if defined(LL_PLAT_A)
+struct LevelSummary;
+#endif
 // clang-format on
 
 namespace World {
@@ -23,24 +25,16 @@ class LocalWorldStarter {
 public:
     // member variables
     // NOLINTBEGIN
-    ::ll::TypedStorage<8, 8, ::IGameServerStartup&>          mGameServerStartup;
-    ::ll::TypedStorage<8, 8, ::ILevelListCache&>             mLevelListCache;
-    ::ll::TypedStorage<8, 8, ::World::IWorldStorageHandler&> mWorldStorageHandler;
-    ::ll::TypedStorage<8, 64, ::std::function<bool()>>       mHasValidCrossPlatformSkin;
-    ::ll::TypedStorage<8, 8, ::Core::FileSystem&>            mFileSystem;
-    ::ll::TypedStorage<8, 64, ::std::function<void(::World::RecentlyPlayedPendingTargetData)>>
-                                                                              mPrepareRecentlyPlayedTarget;
-    ::ll::TypedStorage<8, 16, ::Bedrock::Threading::Async<void>>              mServerStartupResult;
-    ::ll::TypedStorage<4, 8, ::std::optional<::World::StartLocalWorldResult>> mStartLocalWorldErrorOverride;
-    ::ll::TypedStorage<1, 2, ::std::optional<::World::IWorldStorageHandler::DuplicateWorldResult>>
-        mBackupLocalWorldErrorOverride;
+    ::IGameServerStartup&                                                mGameServerStartup;
+    ::ILevelListCache&                                                   mLevelListCache;
+    ::World::IWorldStorageHandler&                                       mWorldStorageHandler;
+    ::std::function<bool()>                                              mHasValidCrossPlatformSkin;
+    ::Core::FileSystem&                                                  mFileSystem;
+    ::std::function<void(::World::RecentlyPlayedPendingTargetData)>      mPrepareRecentlyPlayedTarget;
+    ::Bedrock::Threading::Async<void>                                    mServerStartupResult;
+    ::std::optional<::World::StartLocalWorldResult>                      mStartLocalWorldErrorOverride;
+    ::std::optional<::World::IWorldStorageHandler::DuplicateWorldResult> mBackupLocalWorldErrorOverride;
     // NOLINTEND
-
-public:
-    // prevent constructor by default
-    LocalWorldStarter& operator=(LocalWorldStarter const&);
-    LocalWorldStarter(LocalWorldStarter const&);
-    LocalWorldStarter();
 
 public:
     // member functions
@@ -61,15 +55,30 @@ public:
             onComplete
     );
 
+#if defined(LL_PLAT_A)
+    MCNAPI bool hasConfirmedPlatformLockedContentForWorld(::World::WorldID const& worldID);
+#endif
+
     MCNAPI void setConfirmedPlatformLockedContentForWorld(::World::WorldID const& worldID);
 
     MCNAPI ::World::StartLocalWorldResult startLocalWorld(::World::WorldID const& worldID);
+
+#if defined(LL_PLAT_A)
+    MCNAPI ::World::StartLocalWorldResult validateLevelSummary(::LevelSummary const* levelSummary);
+#endif
+    // NOLINTEND
+
+public:
+    // prevent constructor by default
+    // NOLINTBEGIN
+    LocalWorldStarter& operator=(LocalWorldStarter const&);
+    LocalWorldStarter();
     // NOLINTEND
 
 public:
     // constructor thunks
     // NOLINTBEGIN
-    MCNAPI void* $ctor(
+    MCNAPI void* $constructor(
         ::IGameServerStartup&                                           gameServerStartup,
         ::ILevelListCache&                                              levelListCache,
         ::World::IWorldStorageHandler&                                  worldStorageHandler,

@@ -10,53 +10,62 @@ struct ModalScreenData {
 public:
     // member variables
     // NOLINTBEGIN
-    ::ll::TypedStorage<8, 32, ::std::string>                contentTitleId;
-    ::ll::TypedStorage<8, 24, ::std::vector<::std::string>> contentTitleParams;
-    ::ll::TypedStorage<8, 32, ::std::string>                contentLabelId;
-    ::ll::TypedStorage<8, 24, ::std::vector<::std::string>> contentLabelParams;
-    ::ll::TypedStorage<8, 32, ::std::string>                ttsContentTitleId;
-    ::ll::TypedStorage<8, 24, ::std::vector<::std::string>> ttsContentTitleParams;
-    ::ll::TypedStorage<8, 32, ::std::string>                ttsContentLabelId;
-    ::ll::TypedStorage<8, 24, ::std::vector<::std::string>> ttsContentLabelParams;
-    ::ll::TypedStorage<8, 32, ::std::string>                eventScreenNameOverride;
-    ::ll::TypedStorage<8, 32, ::std::string>                leftButtonLabelId;
-    ::ll::TypedStorage<8, 32, ::std::string>                middleButtonLabelId;
-    ::ll::TypedStorage<8, 32, ::std::string>                rightCancelButtonLabelId;
-    ::ll::TypedStorage<4, 4, ::ModalScreenButtonMode>       buttonMode;
-    ::ll::TypedStorage<1, 1, bool>                          contentContainsPII;
-    ::ll::TypedStorage<1, 1, bool>                          closeButton;
-    ::ll::TypedStorage<1, 1, bool>                          enableEmoticonify;
-    ::ll::TypedStorage<4, 4, ::ModalScreenButtonId>         initialFocusButton;
-    ::ll::TypedStorage<1, 1, bool>                          leftButtonClosesModal;
-    ::ll::TypedStorage<1, 1, bool>                          middleButtonClosesModal;
-    ::ll::TypedStorage<1, 1, bool>                          rightButtonClosesModal;
-    ::ll::TypedStorage<1, 1, bool>                          shouldHideKeyboard;
+    ::std::string                contentTitleId;
+    ::std::vector<::std::string> contentTitleParams;
+    ::std::string                contentLabelId;
+    ::std::vector<::std::string> contentLabelParams;
+    ::std::string                ttsContentTitleId;
+    ::std::vector<::std::string> ttsContentTitleParams;
+    ::std::string                ttsContentLabelId;
+    ::std::vector<::std::string> ttsContentLabelParams;
+    ::std::string                eventScreenNameOverride;
+    ::std::string                leftButtonLabelId;
+    ::std::string                middleButtonLabelId;
+    ::std::string                rightCancelButtonLabelId;
+    ::ModalScreenButtonMode      buttonMode;
+    bool                         contentContainsPII;
+    bool                         closeButton;
+    bool                         enableEmoticonify;
+    ::ModalScreenButtonId        initialFocusButton;
+    bool                         leftButtonClosesModal;
+    bool                         middleButtonClosesModal;
+    bool                         rightButtonClosesModal;
+    bool                         shouldHideKeyboard;
     // NOLINTEND
-
-public:
-    // prevent constructor by default
-    ModalScreenData& operator=(ModalScreenData const&);
-    ModalScreenData();
 
 public:
     // member functions
     // NOLINTBEGIN
     MCNAPI ModalScreenData(::ModalScreenData const&);
 
+    MCNAPI ~ModalScreenData();
+
     MCNAPI ::ModalScreenData& operator=(::ModalScreenData&&);
 
-    MCNAPI ~ModalScreenData();
+#if defined(LL_PLAT_A)
+    MCNAPI ModalScreenData(::ModalScreenData&&);
+#endif
+    // NOLINTEND
+
+public:
+    // prevent constructor by default
+    // NOLINTBEGIN
+    ModalScreenData& operator=(ModalScreenData const&);
     // NOLINTEND
 
 public:
     // constructor thunks
     // NOLINTBEGIN
-    MCNAPI void* $ctor(::ModalScreenData const&);
+    MCNAPI void* $constructor(::ModalScreenData const&);
+
+#if defined(LL_PLAT_A)
+    MCNAPI void* $constructor(::ModalScreenData&&);
+#endif
     // NOLINTEND
 
 public:
     // destructor thunk
     // NOLINTBEGIN
-    MCNAPI void $dtor();
+    MCNAPI void $destructor();
     // NOLINTEND
 };

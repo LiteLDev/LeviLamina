@@ -5,7 +5,6 @@
 // auto generated inclusion list
 #include "mc/client/renderer/block/culling/BlockCullingData.h"
 #include "mc/client/renderer/block/tessellation_pipeline/client_block_pipeline/ISchematicsMapper.h"
-#include "mc/client/renderer/block/tessellation_pipeline/helper/client_block_pipeline/ArrayCache.h"
 
 // auto generated forward declare list
 // clang-format off
@@ -18,6 +17,7 @@ namespace ClientBlockPipeline { struct BlockVolumeArea; }
 namespace ClientBlockPipeline { struct CustomGeometryBlock; }
 namespace ClientBlockPipeline { struct CustomGeometryBox; }
 namespace ClientBlockPipeline { struct CustomGeometryFace; }
+namespace ClientBlockPipeline { template <typename T0> struct ArrayCache; }
 // clang-format on
 
 namespace ClientBlockPipeline {
@@ -37,12 +37,15 @@ public:
         ::BlockPos const&                                         relativePos,
         ::Matrix const&                                           blockPosTransform
     ) const /*override*/;
+
+    virtual ~DefaultSchematicsMapper() /*override*/ = default;
     // NOLINTEND
 
 public:
-    // static functions
+    // member functions
     // NOLINTBEGIN
-    MCNAPI static bool _shouldOccludeAgainst(
+#if defined(LL_PLAT_A)
+    MCNAPI bool _shouldOccludeAgainst(
         ::BlockPos const&                                                 relativePos,
         uchar                                                             neighborDirection,
         ::ClientBlockPipeline::BlockVolumeArea const&                     area,
@@ -50,7 +53,24 @@ public:
         ::ClientBlockPipeline::ArrayCache<::Block const*> const&          cullingBlocksCache,
         ::std::optional<::BlockCullingData::CullingRule::Condition> const condition,
         bool const                                                        cullAgainstFullAndOpaque
+    ) const;
+#endif
+    // NOLINTEND
+
+public:
+    // static functions
+    // NOLINTBEGIN
+#if defined(LL_PLAT_C)
+    MCNAPI static bool _shouldOccludeAgainst(
+        ::BlockPos const&                                           relativePos,
+        uchar                                                       neighborDirection,
+        ::ClientBlockPipeline::BlockVolumeArea const&               area,
+        ::ClientBlockPipeline::BitsetCache const&                   opaqueFullBlockCache,
+        ::ClientBlockPipeline::ArrayCache<::Block const*> const&    cullingBlocksCache,
+        ::std::optional<::BlockCullingData::CullingRule::Condition> condition,
+        bool                                                        cullAgainstFullAndOpaque
     );
+#endif
     // NOLINTEND
 
 public:

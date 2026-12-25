@@ -11,8 +11,21 @@ public:
     // NOLINTEND
 
 public:
+    // special member functions without symbols
+    // NOLINTBEGIN
+#if !defined(LL_PLAT_A)
+    Xoroshiro128PlusPlus(uint64, uint64);
+#endif
+
+#if defined(LL_PLAT_A)
+    Xoroshiro128PlusPlus(uint64 const, uint64 const);
+#endif
+    // NOLINTEND
+
+public:
     // prevent constructor by default
+    // NOLINTBEGIN
     Xoroshiro128PlusPlus& operator=(Xoroshiro128PlusPlus const&);
-    Xoroshiro128PlusPlus(Xoroshiro128PlusPlus const&);
     Xoroshiro128PlusPlus();
+    // NOLINTEND
 };

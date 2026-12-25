@@ -12,8 +12,8 @@ struct ColorEnvironmentAttribute {
 public:
     // member variables
     // NOLINTBEGIN
-    ::ll::TypedStorage<4, 16, ::SharedTypes::Color255RGBA>                 mValue;
-    ::ll::TypedStorage<4, 4, ::SharedTypes::Beta::ColorAttributeOperation> mOperation;
+    ::SharedTypes::Color255RGBA                  mValue;
+    ::SharedTypes::Beta::ColorAttributeOperation mOperation;
     // NOLINTEND
 };
 

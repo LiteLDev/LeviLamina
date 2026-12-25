@@ -2,4 +2,12 @@
 
 #include "mc/_HeaderOutputPredefine.h"
 
-class ScopedAutoreleasePool {};
+class ScopedAutoreleasePool {
+public:
+    // special member functions without symbols
+    // NOLINTBEGIN
+    ScopedAutoreleasePool() = default;
+
+    ~ScopedAutoreleasePool() = default;
+    // NOLINTEND
+};

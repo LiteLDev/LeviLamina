@@ -14,7 +14,7 @@ struct ItemInUseComponent {
 public:
     // member variables
     // NOLINTBEGIN
-    ::ll::TypedStorage<8, 8, ::WeakPtr<::Item const>> mItem;
-    ::ll::TypedStorage<4, 4, int>                     mDuration;
+    ::WeakPtr<::Item const> mItem;
+    int                     mDuration;
     // NOLINTEND
 };

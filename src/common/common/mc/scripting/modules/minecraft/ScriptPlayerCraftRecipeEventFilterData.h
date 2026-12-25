@@ -18,22 +18,46 @@ struct ScriptPlayerCraftRecipeEventFilterData {
 public:
     // member variables
     // NOLINTBEGIN
-    ::ll::TypedStorage<8, 16, ::Scripting::WeakLifetimeScope>           mScope;
-    ::ll::TypedStorage<8, 96, ::ScriptModuleMinecraft::ScriptActorData> mPlayerActorData;
-    ::ll::TypedStorage<8, 8, ::Block const*>                            mBlock;
-    ::ll::TypedStorage<8, 152, ::ItemStack>                             mItemStack;
+    ::Scripting::WeakLifetimeScope           mScope;
+    ::ScriptModuleMinecraft::ScriptActorData mPlayerActorData;
+    ::Block const*                           mBlock;
+    ::ItemStack                              mItemStack;
     // NOLINTEND
 
 public:
     // member functions
     // NOLINTBEGIN
+#if !defined(LL_PLAT_A)
+    MCNAPI ScriptPlayerCraftRecipeEventFilterData(
+        ::ScriptModuleMinecraft::EventFilters::ScriptPlayerCraftRecipeEventFilterData&&
+    );
+#endif
+
     MCNAPI ~ScriptPlayerCraftRecipeEventFilterData();
+    // NOLINTEND
+
+public:
+    // prevent constructor by default
+    // NOLINTBEGIN
+#if !defined(LL_PLAT_A)
+    ScriptPlayerCraftRecipeEventFilterData& operator=(ScriptPlayerCraftRecipeEventFilterData const&);
+    ScriptPlayerCraftRecipeEventFilterData();
+    ScriptPlayerCraftRecipeEventFilterData(ScriptPlayerCraftRecipeEventFilterData const&);
+#endif
+    // NOLINTEND
+
+public:
+    // constructor thunks
+    // NOLINTBEGIN
+#if !defined(LL_PLAT_A)
+    MCNAPI void* $constructor(::ScriptModuleMinecraft::EventFilters::ScriptPlayerCraftRecipeEventFilterData&&);
+#endif
     // NOLINTEND
 
 public:
     // destructor thunk
     // NOLINTBEGIN
-    MCNAPI void $dtor();
+    MCNAPI void $destructor();
     // NOLINTEND
 };
 

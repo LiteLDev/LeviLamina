@@ -3,7 +3,7 @@
 #include "mc/_HeaderOutputPredefine.h"
 
 // auto generated inclusion list
-#include "mc/deps/core/utility/optional_ref.h"
+#include "mc/world/level/block/BlockType.h"
 #include "mc/world/level/block/FoliageBlock.h"
 
 // auto generated forward declare list
@@ -14,6 +14,7 @@ class BlockPos;
 class BlockSource;
 class GetCollisionShapeInterface;
 class IConstBlockSource;
+template <typename T0> class optional_ref;
 // clang-format on
 
 class WaterlilyBlock : public ::FoliageBlock {
@@ -32,6 +33,38 @@ public:
     ) const /*override*/;
 
     virtual bool isLavaBlocking() const /*override*/;
+
+    virtual ~WaterlilyBlock() /*override*/ = default;
+    // NOLINTEND
+
+public:
+    // member functions
+    // NOLINTBEGIN
+#if defined(LL_PLAT_A)
+    MCNAPI WaterlilyBlock(::std::string const& nameId, int id);
+#endif
+    // NOLINTEND
+
+public:
+    // special member functions without symbols
+    // NOLINTBEGIN
+#if !defined(LL_PLAT_A)
+    WaterlilyBlock(::std::string const& nameId, int id);
+#endif
+    // NOLINTEND
+
+public:
+    // prevent constructor by default
+    // NOLINTBEGIN
+    WaterlilyBlock();
+    // NOLINTEND
+
+public:
+    // constructor thunks
+    // NOLINTBEGIN
+#if defined(LL_PLAT_A)
+    MCNAPI void* $constructor(::std::string const& nameId, int id);
+#endif
     // NOLINTEND
 
 public:
@@ -49,8 +82,6 @@ public:
     ) const;
 
     MCNAPI bool $isLavaBlocking() const;
-
-
     // NOLINTEND
 
 public:

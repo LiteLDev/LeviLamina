@@ -6,12 +6,6 @@ struct legacy_ud {
 public:
     // member variables
     // NOLINTBEGIN
-    ::ll::UntypedStorage<8, 8> mUnk614233;
+    ::ll::UntypedStorage<8, 8> mUnk7e0843;
     // NOLINTEND
-
-public:
-    // prevent constructor by default
-    legacy_ud& operator=(legacy_ud const&);
-    legacy_ud(legacy_ud const&);
-    legacy_ud();
 };

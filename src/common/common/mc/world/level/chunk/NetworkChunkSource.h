@@ -17,12 +17,8 @@ class NetworkChunkSource : public ::ChunkSource {
 public:
     // member variables
     // NOLINTBEGIN
-    ::ll::TypedStorage<8, 64, ::std::unordered_map<::ChunkPos, ::std::weak_ptr<::LevelChunk>>> mChunkMap;
+    ::std::unordered_map<::ChunkPos, ::std::weak_ptr<::LevelChunk>> mChunkMap;
     // NOLINTEND
-
-public:
-    // prevent constructor by default
-    NetworkChunkSource();
 
 public:
     // virtual functions
@@ -44,42 +40,66 @@ public:
     virtual bool canCreateViews() const /*override*/;
 
     virtual bool canLaunchTasks() const /*override*/;
+
+    virtual ~NetworkChunkSource() /*override*/ = default;
     // NOLINTEND
 
 public:
     // member functions
     // NOLINTBEGIN
-    MCAPI explicit NetworkChunkSource(::Dimension& dimension);
+    LL_PLATVAL_CA(MCAPI, MCNAPI) explicit NetworkChunkSource(::Dimension& dimension);
+    // NOLINTEND
+
+public:
+    // prevent constructor by default
+    // NOLINTBEGIN
+    NetworkChunkSource();
     // NOLINTEND
 
 public:
     // constructor thunks
     // NOLINTBEGIN
-    MCAPI void* $ctor(::Dimension& dimension);
+    LL_PLATVAL_CA(MCAPI, MCNAPI) void* $constructor(::Dimension& dimension);
+    // NOLINTEND
+
+public:
+    // destructor thunk
+    // NOLINTBEGIN
+#if defined(LL_PLAT_A)
+    MCNAPI void $destructor();
+#endif
     // NOLINTEND
 
 public:
     // virtual function thunks
     // NOLINTBEGIN
-    MCFOLD ::std::shared_ptr<::LevelChunk> $getExistingChunk(::ChunkPos const& cp);
+    LL_PLATVAL_CA(MCFOLD, MCNAPI)::std::shared_ptr<::LevelChunk> $getExistingChunk(::ChunkPos const& cp);
 
-    MCAPI ::std::shared_ptr<::LevelChunk>
-    $createNewChunk(::ChunkPos const& cp, ::ChunkSource::LoadMode lm, bool readOnly);
+    LL_PLATVAL_CA(
+        MCAPI,
+        MCNAPI
+    )::std::shared_ptr<::LevelChunk> $createNewChunk(::ChunkPos const& cp, ::ChunkSource::LoadMode lm, bool readOnly);
 
-    MCFOLD ::std::shared_ptr<::LevelChunk>
-    $getOrLoadChunk(::ChunkPos const& cp, ::ChunkSource::LoadMode lm, bool readOnly);
+    LL_PLATVAL_CA(
+        MCFOLD,
+        MCNAPI
+    )::std::shared_ptr<::LevelChunk> $getOrLoadChunk(::ChunkPos const& cp, ::ChunkSource::LoadMode lm, bool readOnly);
 
-    MCFOLD void $acquireDiscarded(::std::unique_ptr<::LevelChunk, ::LevelChunkFinalDeleter> ptr);
+    LL_PLATVAL_CA(MCFOLD, MCNAPI) void $acquireDiscarded(::std::unique_ptr<::LevelChunk, ::LevelChunkFinalDeleter> ptr);
 
-    MCFOLD ::std::unordered_map<::ChunkPos, ::std::weak_ptr<::LevelChunk>> const& $getStorage() const;
+    LL_PLATVAL_CA(
+        MCFOLD,
+        MCNAPI
+    )::std::unordered_map<::ChunkPos, ::std::weak_ptr<::LevelChunk>> const& $getStorage() const;
 
-    MCFOLD ::std::unordered_map<::ChunkPos, ::std::weak_ptr<::LevelChunk>> const* $getChunkMap() const;
+    LL_PLATVAL_CA(
+        MCFOLD,
+        MCNAPI
+    )::std::unordered_map<::ChunkPos, ::std::weak_ptr<::LevelChunk>> const* $getChunkMap() const;
 
-    MCFOLD bool $canCreateViews() const;
+    LL_PLATVAL_CA(MCFOLD, MCNAPI) bool $canCreateViews() const;
 
-    MCFOLD bool $canLaunchTasks() const;
-
-
+    LL_PLATVAL_CA(MCFOLD, MCNAPI) bool $canLaunchTasks() const;
     // NOLINTEND
 
 public:

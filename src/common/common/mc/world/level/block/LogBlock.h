@@ -3,6 +3,8 @@
 #include "mc/_HeaderOutputPredefine.h"
 
 // auto generated inclusion list
+#include "mc/deps/core/math/Color.h"
+#include "mc/world/level/block/BlockType.h"
 #include "mc/world/level/block/LogBlockMapColors.h"
 #include "mc/world/level/block/RotatedPillarBlock.h"
 
@@ -11,17 +13,15 @@
 class Block;
 class BlockPos;
 class BlockSource;
-class BlockType;
 namespace BlockEvents { class BlockPlayerInteractEvent; }
-namespace mce { class Color; }
 // clang-format on
 
 class LogBlock : public ::RotatedPillarBlock {
 public:
     // member variables
     // NOLINTBEGIN
-    ::ll::TypedStorage<8, 8, ::BlockType const*>                    mStrippedBlockType;
-    ::ll::TypedStorage<4, 36, ::std::optional<::LogBlockMapColors>> mMapColors;
+    ::BlockType const*                   mStrippedBlockType;
+    ::std::optional<::LogBlockMapColors> mMapColors;
     // NOLINTEND
 
 public:
@@ -31,22 +31,63 @@ public:
 
     virtual ::mce::Color getMapColor(::BlockSource& region, ::BlockPos const& pos, ::Block const& block) const
         /*override*/;
+
+    virtual ~LogBlock() /*override*/ = default;
     // NOLINTEND
 
 public:
     // member functions
     // NOLINTBEGIN
+#if defined(LL_PLAT_A)
+    MCNAPI LogBlock(
+        ::std::string const&                 nameId,
+        int                                  id,
+        ::BlockType const*                   strippedBlockType,
+        ::std::optional<::LogBlockMapColors> mapColors
+    );
+#endif
+
     MCNAPI void use(::BlockEvents::BlockPlayerInteractEvent& eventData) const;
+    // NOLINTEND
+
+public:
+    // special member functions without symbols
+    // NOLINTBEGIN
+#if !defined(LL_PLAT_A)
+    LogBlock(
+        ::std::string const&                 nameId,
+        int                                  id,
+        ::BlockType const*                   strippedBlockType,
+        ::std::optional<::LogBlockMapColors> mapColors
+    );
+#endif
+    // NOLINTEND
+
+public:
+    // prevent constructor by default
+    // NOLINTBEGIN
+    LogBlock();
+    // NOLINTEND
+
+public:
+    // constructor thunks
+    // NOLINTBEGIN
+#if defined(LL_PLAT_A)
+    MCNAPI void* $constructor(
+        ::std::string const&                 nameId,
+        int                                  id,
+        ::BlockType const*                   strippedBlockType,
+        ::std::optional<::LogBlockMapColors> mapColors
+    );
+#endif
     // NOLINTEND
 
 public:
     // virtual function thunks
     // NOLINTBEGIN
-    MCAPI void $onRemove(::BlockSource& region, ::BlockPos const& pos) const;
+    LL_PLATVAL_CA(MCAPI, MCNAPI) void $onRemove(::BlockSource& region, ::BlockPos const& pos) const;
 
     MCNAPI ::mce::Color $getMapColor(::BlockSource& region, ::BlockPos const& pos, ::Block const& block) const;
-
-
     // NOLINTEND
 
 public:

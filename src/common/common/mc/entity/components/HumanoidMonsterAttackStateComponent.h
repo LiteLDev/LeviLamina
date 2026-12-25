@@ -9,6 +9,6 @@ struct HumanoidMonsterAttackStateComponent {
 public:
     // member variables
     // NOLINTBEGIN
-    ::ll::TypedStorage<4, 4, ::AttackState> mState;
+    ::AttackState mState;
     // NOLINTEND
 };

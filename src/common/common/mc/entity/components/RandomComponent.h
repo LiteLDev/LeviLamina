@@ -11,6 +11,6 @@ struct RandomComponent {
 public:
     // member variables
     // NOLINTBEGIN
-    ::ll::TypedStorage<8, 8, ::gsl::not_null<::IRandom*>> mRandom;
+    ::gsl::not_null<::IRandom*> mRandom;
     // NOLINTEND
 };

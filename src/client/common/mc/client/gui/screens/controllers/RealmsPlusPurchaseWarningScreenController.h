@@ -14,18 +14,14 @@ class RealmsPlusPurchaseWarningScreenController : public ::MainMenuScreenControl
 public:
     // member variables
     // NOLINTBEGIN
-    ::ll::TypedStorage<1, 1, bool>                     mCheckedUnderstand;
-    ::ll::TypedStorage<8, 64, ::std::function<void()>> mCallback;
+    bool                    mCheckedUnderstand;
+    ::std::function<void()> mCallback;
     // NOLINTEND
-
-public:
-    // prevent constructor by default
-    RealmsPlusPurchaseWarningScreenController();
 
 public:
     // virtual functions
     // NOLINTBEGIN
-    virtual ~RealmsPlusPurchaseWarningScreenController() /*override*/ = default;
+    virtual ~RealmsPlusPurchaseWarningScreenController() /*override*/;
     // NOLINTEND
 
 public:
@@ -38,8 +34,32 @@ public:
     // NOLINTEND
 
 public:
+    // prevent constructor by default
+    // NOLINTBEGIN
+    RealmsPlusPurchaseWarningScreenController();
+    // NOLINTEND
+
+public:
     // constructor thunks
     // NOLINTBEGIN
-    MCNAPI void* $ctor(::std::shared_ptr<::MainMenuScreenModel> model, ::std::function<void()> callback);
+    MCNAPI void* $constructor(::std::shared_ptr<::MainMenuScreenModel> model, ::std::function<void()> callback);
+    // NOLINTEND
+
+public:
+    // destructor thunk
+    // NOLINTBEGIN
+#if defined(LL_PLAT_A)
+    MCNAPI void $destructor();
+#endif
+    // NOLINTEND
+
+public:
+    // vftables
+    // NOLINTBEGIN
+#if defined(LL_PLAT_A)
+    MCNAPI static void** $vftable();
+
+    MCNAPI static void** $vftableForEnableNonOwnerReferences();
+#endif
     // NOLINTEND
 };

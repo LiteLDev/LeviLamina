@@ -8,6 +8,7 @@ class AABB;
 // clang-format on
 
 namespace PathConsts {
+
 // static variables
 // NOLINTBEGIN
 MCNAPI ::AABB const& PATH_BLOCK_VISUAL_SHAPE();

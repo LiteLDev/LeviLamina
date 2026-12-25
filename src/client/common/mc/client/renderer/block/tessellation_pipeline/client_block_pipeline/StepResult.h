@@ -11,7 +11,21 @@ class StepResult {
 public:
     // member variables
     // NOLINTBEGIN
-    ::ll::TypedStorage<8, 40, ::std::variant<::ClientBlockPipeline::PipelineError, ::std::vector<::std::any>>> mResults;
+    ::std::variant<::ClientBlockPipeline::PipelineError, ::std::vector<::std::any>> mResults;
+    // NOLINTEND
+
+public:
+    // special member functions without symbols
+    // NOLINTBEGIN
+    explicit StepResult(::std::vector<::std::any> const&);
+
+    explicit StepResult(::ClientBlockPipeline::PipelineError const&);
+    // NOLINTEND
+
+public:
+    // prevent constructor by default
+    // NOLINTBEGIN
+    StepResult();
     // NOLINTEND
 };
 

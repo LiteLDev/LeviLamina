@@ -10,9 +10,9 @@
 // auto generated forward declare list
 // clang-format off
 class IClientInstance;
+namespace OreUI { class IResourceAllowList; }
 struct ImageData;
 struct MessageItemData;
-namespace OreUI { class IResourceAllowList; }
 // clang-format on
 
 namespace OreUI {
@@ -21,36 +21,81 @@ struct MessageItem {
 public:
     // member variables
     // NOLINTBEGIN
-    ::ll::TypedStorage<8, 32, ::std::string>           mId;
-    ::ll::TypedStorage<8, 272, ::OreUI::MessageImage>  mImage;
-    ::ll::TypedStorage<8, 136, ::OreUI::MessageButton> mButton;
-    ::ll::TypedStorage<8, 32, ::std::string>           mSaleBanner;
+    ::std::string          mId;
+    ::OreUI::MessageImage  mImage;
+    ::OreUI::MessageButton mButton;
+    ::std::string          mSaleBanner;
     // NOLINTEND
-
-public:
-    // prevent constructor by default
-    MessageItem();
 
 public:
     // member functions
     // NOLINTBEGIN
+#if defined(LL_PLAT_C)
     MCNAPI MessageItem(
         ::MessageItemData const&                                   item,
         ::std::function<::ImageData(::std::string)>                imageLookup,
         ::Bedrock::NotNullNonOwnerPtr<::OreUI::IResourceAllowList> resourceAllowList,
         ::Bedrock::NotNullNonOwnerPtr<::IClientInstance>           client
     );
+#endif
+
+#if defined(LL_PLAT_A)
+    MCNAPI MessageItem(
+        ::MessageItemData const&                                   item,
+        ::std::function<::ImageData(::std::string)>                imageLookup,
+        ::Bedrock::NotNullNonOwnerPtr<::OreUI::IResourceAllowList> resourceAllowList,
+        ::Bedrock::NotNullNonOwnerPtr<::IClientInstance> const     client
+    );
+#endif
+
+    MCNAPI MessageItem(::OreUI::MessageItem const&);
+
+#if defined(LL_PLAT_C)
+    MCNAPI MessageItem(::OreUI::MessageItem&&);
+#endif
+
+    MCNAPI ~MessageItem();
+    // NOLINTEND
+
+public:
+    // prevent constructor by default
+    // NOLINTBEGIN
+    MessageItem& operator=(MessageItem const&);
+    MessageItem();
     // NOLINTEND
 
 public:
     // constructor thunks
     // NOLINTBEGIN
-    MCNAPI void* $ctor(
+#if defined(LL_PLAT_C)
+    MCNAPI void* $constructor(
         ::MessageItemData const&                                   item,
         ::std::function<::ImageData(::std::string)>                imageLookup,
         ::Bedrock::NotNullNonOwnerPtr<::OreUI::IResourceAllowList> resourceAllowList,
         ::Bedrock::NotNullNonOwnerPtr<::IClientInstance>           client
     );
+#endif
+
+#if defined(LL_PLAT_A)
+    MCNAPI void* $constructor(
+        ::MessageItemData const&                                   item,
+        ::std::function<::ImageData(::std::string)>                imageLookup,
+        ::Bedrock::NotNullNonOwnerPtr<::OreUI::IResourceAllowList> resourceAllowList,
+        ::Bedrock::NotNullNonOwnerPtr<::IClientInstance> const     client
+    );
+#endif
+
+    MCNAPI void* $constructor(::OreUI::MessageItem const&);
+
+#if defined(LL_PLAT_C)
+    MCNAPI void* $constructor(::OreUI::MessageItem&&);
+#endif
+    // NOLINTEND
+
+public:
+    // destructor thunk
+    // NOLINTBEGIN
+    MCNAPI void $destructor();
     // NOLINTEND
 };
 

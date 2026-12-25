@@ -6,7 +6,7 @@ struct SkinHash {
 public:
     // member variables
     // NOLINTBEGIN
-    ::ll::TypedStorage<8, 8, uint64>     geoLength;
-    ::ll::TypedStorage<8, 64, uint64[8]> shaData;
+    uint64 geoLength;
+    uint64 shaData[8];
     // NOLINTEND
 };

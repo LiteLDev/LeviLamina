@@ -9,6 +9,14 @@ struct SimulationTypePacketPayload {
 public:
     // member variables
     // NOLINTBEGIN
-    ::ll::TypedStorage<1, 1, ::SimulationType> mSimType;
+    ::SimulationType mSimType;
+    // NOLINTEND
+
+public:
+    // special member functions without symbols
+    // NOLINTBEGIN
+    SimulationTypePacketPayload() = default;
+
+    explicit SimulationTypePacketPayload(::SimulationType);
     // NOLINTEND
 };

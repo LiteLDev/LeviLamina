@@ -8,14 +8,8 @@ struct ScopeConfig {
 public:
     // member variables
     // NOLINTBEGIN
-    ::ll::UntypedStorage<4, 4> mUnk3ab78a;
+    ::ll::UntypedStorage<4, 4> mUnkd00226;
     // NOLINTEND
-
-public:
-    // prevent constructor by default
-    ScopeConfig& operator=(ScopeConfig const&);
-    ScopeConfig(ScopeConfig const&);
-    ScopeConfig();
 };
 
 } // namespace Bedrock::Profiler::details

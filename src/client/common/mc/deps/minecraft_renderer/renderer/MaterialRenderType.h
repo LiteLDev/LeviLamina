@@ -4,6 +4,11 @@
 
 namespace mce {
 
-enum class MaterialRenderType : uchar {};
+enum class MaterialRenderType : uchar {
+    Vanilla    = 0,
+    Prepass    = 1,
+    ForwardPBR = 2,
+    Count      = 3,
+};
 
 }

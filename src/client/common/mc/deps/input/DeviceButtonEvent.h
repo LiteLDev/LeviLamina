@@ -9,7 +9,7 @@ struct DeviceButtonEvent {
 public:
     // member variables
     // NOLINTBEGIN
-    ::ll::TypedStorage<4, 4, int>                 id;
-    ::ll::TypedStorage<4, 4, ::DeviceButtonState> state;
+    int                 id;
+    ::DeviceButtonState state;
     // NOLINTEND
 };

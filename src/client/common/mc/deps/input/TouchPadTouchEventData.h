@@ -9,36 +9,36 @@ struct TouchPadTouchEventData {
 public:
     // TouchPadTouchEventData inner types declare
     // clang-format off
-    struct TouchPoint;
     struct Resolution;
+    struct TouchPoint;
     // clang-format on
 
     // TouchPadTouchEventData inner types define
-    struct TouchPoint {
-    public:
-        // member variables
-        // NOLINTBEGIN
-        ::ll::TypedStorage<4, 4, int>                       mId;
-        ::ll::TypedStorage<4, 4, float>                     mX;
-        ::ll::TypedStorage<4, 4, float>                     mY;
-        ::ll::TypedStorage<4, 4, ::TouchPadTouchPointState> mState;
-        // NOLINTEND
-    };
-
     struct Resolution {
     public:
         // member variables
         // NOLINTBEGIN
-        ::ll::TypedStorage<4, 4, float> mWidth;
-        ::ll::TypedStorage<4, 4, float> mHeight;
+        float mWidth;
+        float mHeight;
+        // NOLINTEND
+    };
+
+    struct TouchPoint {
+    public:
+        // member variables
+        // NOLINTBEGIN
+        int                       mId;
+        float                     mX;
+        float                     mY;
+        ::TouchPadTouchPointState mState;
         // NOLINTEND
     };
 
 public:
     // member variables
     // NOLINTBEGIN
-    ::ll::TypedStorage<4, 4, int>                                      mTouchCount;
-    ::ll::TypedStorage<4, 32, ::TouchPadTouchEventData::TouchPoint[2]> mTouchPoints;
-    ::ll::TypedStorage<4, 8, ::TouchPadTouchEventData::Resolution>     mResolution;
+    int                                  mTouchCount;
+    ::TouchPadTouchEventData::TouchPoint mTouchPoints[2];
+    ::TouchPadTouchEventData::Resolution mResolution;
     // NOLINTEND
 };

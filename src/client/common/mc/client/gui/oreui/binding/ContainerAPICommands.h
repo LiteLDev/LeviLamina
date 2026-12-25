@@ -14,6 +14,8 @@
 // auto generated forward declare list
 // clang-format off
 namespace GameplayUI { struct GameplayUIContext; }
+namespace OreUI { class ClientDependencies; }
+namespace OreUI { class GameDependencies; }
 // clang-format on
 
 namespace OreUI {
@@ -22,49 +24,41 @@ class ContainerAPICommands : public ::OreUI::CommandGroupBase<::OreUI::Container
 public:
     // member variables
     // NOLINTBEGIN
-    ::ll::TypedStorage<8, 24, ::Bedrock::NotNullNonOwnerPtr<::GameplayUI::GameplayUIContext>> mContext;
-    ::ll::TypedStorage<8, 168, ::OreUI::Detail::CallableImpl<void>>                           mCloseContainer;
-    ::ll::TypedStorage<
-        8,
-        168,
-        ::OreUI::Detail::CallableImpl<void, ::OreUI::MouseButton, ::ContainerEnumName, int, bool, bool>>
-        mHandleSlotMousePress;
-    ::ll::TypedStorage<8, 168, ::OreUI::Detail::CallableImpl<void, ::OreUI::MouseButton, ::ContainerEnumName, int>>
-        mHandleSlotMouseRelease;
-    ::ll::TypedStorage<8, 168, ::OreUI::Detail::CallableImpl<void, ::OreUI::MouseButton, ::ContainerEnumName, int>>
-                                                                                          mHandleSlotMouseDrag;
-    ::ll::TypedStorage<8, 168, ::OreUI::Detail::CallableImpl<void>>                       mHandlePanelMouseRelease;
-    ::ll::TypedStorage<8, 168, ::OreUI::Detail::CallableImpl<void, ::OreUI::MouseButton>> mHandleBackgroundMouseRelease;
-    ::ll::TypedStorage<8, 168, ::OreUI::Detail::CallableImpl<void, ::ContainerEnumName, int, bool>>
-                                                                                              mHandleSlotTouchRelease;
-    ::ll::TypedStorage<8, 168, ::OreUI::Detail::CallableImpl<void, ::ContainerEnumName, int>> mHandleSlotTouchDrag;
-    ::ll::TypedStorage<8, 168, ::OreUI::Detail::CallableImpl<void, ::ContainerEnumName, int>>
-        mHandleSlotTouchLongPressStart;
-    ::ll::TypedStorage<8, 168, ::OreUI::Detail::CallableImpl<void, ::ContainerEnumName, int, float>>
-                                                                              mHandleSlotTouchLongPressMove;
-    ::ll::TypedStorage<8, 168, ::OreUI::Detail::CallableImpl<void, int, int>> mHandleBundleSlotTouchTap;
-    ::ll::TypedStorage<8, 168, ::OreUI::Detail::CallableImpl<void>>           mHandleBackgroundTouchTap;
-    ::ll::TypedStorage<8, 168, ::OreUI::Detail::CallableImpl<void>>           mHandleTouchEnd;
-    ::ll::TypedStorage<
-        8,
-        168,
-        ::OreUI::Detail::CallableImpl<void, ::OreUI::GamepadButton, ::ContainerEnumName, int, bool>>
-        mHandleSlotGamepadPress;
-    ::ll::TypedStorage<8, 168, ::OreUI::Detail::CallableImpl<void, ::OreUI::GamepadButton, ::ContainerEnumName, int>>
-                                                                                            mHandleSlotGamepadLongPress;
-    ::ll::TypedStorage<8, 168, ::OreUI::Detail::CallableImpl<void, ::OreUI::GamepadButton>> mHandleGamepadRelease;
-    ::ll::TypedStorage<8, 168, ::OreUI::Detail::CallableImpl<void, ::OreUI::GamepadButton, ::ContainerEnumName, int>>
-                                                                                              mHandleSlotGamepadDrag;
-    ::ll::TypedStorage<8, 168, ::OreUI::Detail::CallableImpl<void, ::ContainerEnumName, int>> mHandleFocusedSlotChanged;
-    ::ll::TypedStorage<8, 168, ::OreUI::Detail::CallableImpl<void>>                           mHandleFocusedSlotNone;
-    ::ll::TypedStorage<8, 168, ::OreUI::Detail::CallableImpl<void, ::std::string>>           mSetRecipeBookSearchString;
-    ::ll::TypedStorage<8, 168, ::OreUI::Detail::CallableImpl<void, bool>>                    mSetRecipeBookFiltering;
-    ::ll::TypedStorage<8, 168, ::OreUI::Detail::CallableImpl<void, bool>>                    mSetRecipeBookVisibility;
-    ::ll::TypedStorage<8, 168, ::OreUI::Detail::CallableImpl<void, ::InventoryLeftTabIndex>> mSetRecipeBookTab;
-    ::ll::TypedStorage<8, 168, ::OreUI::Detail::CallableImpl<void, int, int>>                mSelectTrade;
-    ::ll::TypedStorage<8, 168, ::OreUI::Detail::CallableImpl<void>>                mPullInIngredientsForSelectedTrade;
-    ::ll::TypedStorage<8, 168, ::OreUI::Detail::CallableImpl<void, int, int>>      mPerformAutoTrade;
-    ::ll::TypedStorage<8, 168, ::OreUI::Detail::CallableImpl<void, ::std::string>> mSetPreviewItemName;
+    ::Bedrock::NotNullNonOwnerPtr<::GameplayUI::GameplayUIContext> mContext;
+    ::OreUI::Detail::CallableImpl<void>                            mCloseContainer;
+    ::OreUI::Detail::CallableImpl<void, ::OreUI::MouseButton, ::ContainerEnumName, int, bool, bool>
+                                                                                        mHandleSlotMousePress;
+    ::OreUI::Detail::CallableImpl<void, ::OreUI::MouseButton, ::ContainerEnumName, int> mHandleSlotMouseRelease;
+    ::OreUI::Detail::CallableImpl<void, ::OreUI::MouseButton, ::ContainerEnumName, int> mHandleSlotMouseDrag;
+    ::OreUI::Detail::CallableImpl<void>                                                 mHandlePanelMouseRelease;
+    ::OreUI::Detail::CallableImpl<void, ::OreUI::MouseButton>                           mHandleBackgroundMouseRelease;
+    ::OreUI::Detail::CallableImpl<void, ::ContainerEnumName, int, bool>                 mHandleSlotTouchRelease;
+    ::OreUI::Detail::CallableImpl<void, ::ContainerEnumName, int>                       mHandleSlotTouchDrag;
+    ::OreUI::Detail::CallableImpl<void, ::ContainerEnumName, int>                       mHandleSlotTouchLongPressStart;
+    ::OreUI::Detail::CallableImpl<void, ::ContainerEnumName, int, float>                mHandleSlotTouchLongPressMove;
+    ::OreUI::Detail::CallableImpl<void, int, int>                                       mHandleBundleSlotTouchTap;
+    ::OreUI::Detail::CallableImpl<void>                                                 mHandleBackgroundTouchTap;
+    ::OreUI::Detail::CallableImpl<void>                                                 mHandleTouchEnd;
+    ::OreUI::Detail::CallableImpl<void, ::OreUI::GamepadButton, ::ContainerEnumName, int, bool> mHandleSlotGamepadPress;
+    ::OreUI::Detail::CallableImpl<void, ::OreUI::GamepadButton, ::ContainerEnumName, int> mHandleSlotGamepadLongPress;
+    ::OreUI::Detail::CallableImpl<void, ::OreUI::GamepadButton>                           mHandleGamepadRelease;
+    ::OreUI::Detail::CallableImpl<void, ::OreUI::GamepadButton, ::ContainerEnumName, int> mHandleSlotGamepadDrag;
+    ::OreUI::Detail::CallableImpl<void, ::ContainerEnumName, int>                         mHandleFocusedSlotChanged;
+    ::OreUI::Detail::CallableImpl<void>                                                   mHandleFocusedSlotNone;
+    ::OreUI::Detail::CallableImpl<void, ::std::string>                                    mSetRecipeBookSearchString;
+    ::OreUI::Detail::CallableImpl<void, bool>                                             mSetRecipeBookFiltering;
+    ::OreUI::Detail::CallableImpl<void, bool>                                             mSetRecipeBookVisibility;
+    ::OreUI::Detail::CallableImpl<void, ::InventoryLeftTabIndex>                          mSetRecipeBookTab;
+    ::OreUI::Detail::CallableImpl<void, int, int>                                         mSelectTrade;
+    ::OreUI::Detail::CallableImpl<void>                mPullInIngredientsForSelectedTrade;
+    ::OreUI::Detail::CallableImpl<void, int, int>      mPerformAutoTrade;
+    ::OreUI::Detail::CallableImpl<void, ::std::string> mSetPreviewItemName;
+    // NOLINTEND
+
+public:
+    // virtual functions
+    // NOLINTBEGIN
+    virtual ~ContainerAPICommands() /*override*/ = default;
     // NOLINTEND
 
 public:
@@ -133,9 +127,37 @@ public:
     // NOLINTEND
 
 public:
+    // special member functions without symbols
+    // NOLINTBEGIN
+    ContainerAPICommands(::OreUI::GameDependencies const&, ::OreUI::ClientDependencies const&);
+    // NOLINTEND
+
+public:
+    // prevent constructor by default
+    // NOLINTBEGIN
+    ContainerAPICommands();
+    // NOLINTEND
+
+public:
     // static variables
     // NOLINTBEGIN
     MCNAPI static ::std::add_lvalue_reference_t<char const[36]> NAME();
+    // NOLINTEND
+
+public:
+    // destructor thunk
+    // NOLINTBEGIN
+#if defined(LL_PLAT_A)
+    MCNAPI void $destructor();
+#endif
+    // NOLINTEND
+
+public:
+    // vftables
+    // NOLINTBEGIN
+#if defined(LL_PLAT_A)
+    MCNAPI static void** $vftable();
+#endif
     // NOLINTEND
 };
 

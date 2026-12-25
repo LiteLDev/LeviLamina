@@ -13,7 +13,7 @@ public:
 public:
     // member variables
     // NOLINTBEGIN
-    ::ll::TypedStorage<4, 4, ::SpecialCameraModeEvent::SpecialCameraMode> mMode;
-    ::ll::TypedStorage<1, 1, bool>                                        mEnable;
+    ::SpecialCameraModeEvent::SpecialCameraMode mMode;
+    bool                                        mEnable;
     // NOLINTEND
 };

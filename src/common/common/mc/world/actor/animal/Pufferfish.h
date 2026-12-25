@@ -3,7 +3,9 @@
 #include "mc/_HeaderOutputPredefine.h"
 
 // auto generated inclusion list
+#include "mc/world/actor/Mob.h"
 #include "mc/world/actor/animal/Fish.h"
+#include "mc/world/actor/animal/WaterAnimal.h"
 
 // auto generated forward declare list
 // clang-format off
@@ -18,10 +20,6 @@ struct HurtParameters;
 
 class Pufferfish : public ::Fish {
 public:
-    // prevent constructor by default
-    Pufferfish();
-
-public:
     // virtual functions
     // NOLINTBEGIN
     virtual void normalTick() /*override*/;
@@ -30,6 +28,8 @@ public:
 
     virtual ::ActorHurtResult
     _hurt(::ActorDamageSource const& source, float damage, ::HurtParameters const& hurtParameters) /*override*/;
+
+    virtual ~Pufferfish() /*override*/ = default;
     // NOLINTEND
 
 public:
@@ -43,9 +43,15 @@ public:
     // NOLINTEND
 
 public:
+    // prevent constructor by default
+    // NOLINTBEGIN
+    Pufferfish();
+    // NOLINTEND
+
+public:
     // constructor thunks
     // NOLINTBEGIN
-    MCNAPI void* $ctor(
+    MCNAPI void* $constructor(
         ::ActorDefinitionGroup*            definitions,
         ::ActorDefinitionIdentifier const& definitionName,
         ::EntityContext&                   entityContext
@@ -61,8 +67,6 @@ public:
 
     MCNAPI ::ActorHurtResult
     $_hurt(::ActorDamageSource const& source, float damage, ::HurtParameters const& hurtParameters);
-
-
     // NOLINTEND
 
 public:

@@ -16,10 +16,10 @@ public:
 public:
     // member variables
     // NOLINTBEGIN
-    ::ll::TypedStorage<8, 24, ::WeakEntityRef>               mEntity;
-    ::ll::TypedStorage<8, 24, ::WeakEntityRef>               mTarget;
-    ::ll::TypedStorage<4, 4, int>                            mDamage;
-    ::ll::TypedStorage<4, 4, ::ActorAttackEvent::AttackType> mAttackType;
+    ::WeakEntityRef                mEntity;
+    ::WeakEntityRef                mTarget;
+    int                            mDamage;
+    ::ActorAttackEvent::AttackType mAttackType;
     // NOLINTEND
 
 public:
@@ -31,6 +31,6 @@ public:
 public:
     // destructor thunk
     // NOLINTBEGIN
-    MCNAPI void $dtor();
+    MCNAPI void $destructor();
     // NOLINTEND
 };

@@ -3,6 +3,7 @@
 #include "mc/_HeaderOutputPredefine.h"
 
 namespace SculkConsts {
+
 // static variables
 // NOLINTBEGIN
 MCNAPI ::std::string const& CHARGE_TAG();

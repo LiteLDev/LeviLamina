@@ -6,15 +6,32 @@
 #include "mc/scripting/modules/minecraft/actor/ScriptActorData.h"
 #include "mc/world/level/GameType.h"
 
+// auto generated forward declare list
+// clang-format off
+class Player;
+// clang-format on
+
 namespace ScriptModuleMinecraft {
 
 struct ScriptPlayerGameModeChangeIntermediateData {
 public:
     // member variables
     // NOLINTBEGIN
-    ::ll::TypedStorage<8, 96, ::ScriptModuleMinecraft::ScriptActorData> mPlayer;
-    ::ll::TypedStorage<4, 4, ::GameType>                                mFromGameMode;
-    ::ll::TypedStorage<4, 4, ::GameType>                                mToGameMode;
+    ::ScriptModuleMinecraft::ScriptActorData mPlayer;
+    ::GameType                               mFromGameMode;
+    ::GameType                               mToGameMode;
+    // NOLINTEND
+
+public:
+    // special member functions without symbols
+    // NOLINTBEGIN
+    ScriptPlayerGameModeChangeIntermediateData(::Player const&, ::GameType, ::GameType);
+    // NOLINTEND
+
+public:
+    // prevent constructor by default
+    // NOLINTBEGIN
+    ScriptPlayerGameModeChangeIntermediateData();
     // NOLINTEND
 };
 

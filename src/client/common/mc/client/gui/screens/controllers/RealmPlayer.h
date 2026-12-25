@@ -10,10 +10,10 @@ struct RealmPlayer : public ::Realms::Player {
 public:
     // member variables
     // NOLINTBEGIN
-    ::ll::TypedStorage<4, 4, ::RealmsAPI::InviteAction> mInviteAction;
-    ::ll::TypedStorage<4, 4, ::RealmsAPI::InviteAction> mOperatorAction;
-    ::ll::TypedStorage<1, 1, bool>                      mInviteStatusChanged;
-    ::ll::TypedStorage<1, 1, bool>                      mOperatorStatusChanged;
-    ::ll::TypedStorage<1, 1, bool>                      mHasPlatformProfile;
+    ::RealmsAPI::InviteAction mInviteAction;
+    ::RealmsAPI::InviteAction mOperatorAction;
+    bool                      mInviteStatusChanged;
+    bool                      mOperatorStatusChanged;
+    bool                      mHasPlatformProfile;
     // NOLINTEND
 };

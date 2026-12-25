@@ -11,17 +11,11 @@ struct ArgumentOutOfBoundsError : public ::Scripting::BaseError {
 public:
     // member variables
     // NOLINTBEGIN
-    ::ll::UntypedStorage<8, 16> mUnkc8e614;
-    ::ll::UntypedStorage<8, 16> mUnk676da1;
-    ::ll::UntypedStorage<8, 16> mUnk952d53;
-    ::ll::UntypedStorage<4, 4>  mUnk34f2c4;
+    ::ll::UntypedStorage<8, 16> mUnk1a1686;
+    ::ll::UntypedStorage<8, 16> mUnkdb1c98;
+    ::ll::UntypedStorage<8, 16> mUnkf46db5;
+    ::ll::UntypedStorage<4, 4>  mUnk3de7c3;
     // NOLINTEND
-
-public:
-    // prevent constructor by default
-    ArgumentOutOfBoundsError& operator=(ArgumentOutOfBoundsError const&);
-    ArgumentOutOfBoundsError(ArgumentOutOfBoundsError const&);
-    ArgumentOutOfBoundsError();
 
 public:
     // member functions
@@ -36,9 +30,16 @@ public:
     // NOLINTEND
 
 public:
+    // prevent constructor by default
+    // NOLINTBEGIN
+    ArgumentOutOfBoundsError& operator=(ArgumentOutOfBoundsError const&);
+    ArgumentOutOfBoundsError();
+    // NOLINTEND
+
+public:
     // constructor thunks
     // NOLINTBEGIN
-    MCNAPI void* $ctor(
+    MCNAPI void* $constructor(
         ::std::string const&    propertyName,
         int                     index_,
         ::std::optional<double> value_,

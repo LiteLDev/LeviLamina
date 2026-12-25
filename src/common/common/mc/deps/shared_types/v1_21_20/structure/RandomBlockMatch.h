@@ -11,8 +11,8 @@ struct RandomBlockMatch {
 public:
     // member variables
     // NOLINTBEGIN
-    ::ll::TypedStorage<8, 32, ::SharedTypes::Reference<0>> mBlockName;
-    ::ll::TypedStorage<4, 4, float>                        mProbability;
+    ::SharedTypes::Reference<(::SharedTypes::AssetType)0> mBlockName;
+    float                                                 mProbability;
     // NOLINTEND
 };
 

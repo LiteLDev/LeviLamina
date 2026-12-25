@@ -8,8 +8,16 @@ struct ColumnRange {
 public:
     // member variables
     // NOLINTBEGIN
-    ::ll::TypedStorage<4, 8, ::std::optional<int>> start;
-    ::ll::TypedStorage<4, 8, ::std::optional<int>> end;
+    ::std::optional<int> start;
+    ::std::optional<int> end;
+    // NOLINTEND
+
+public:
+    // special member functions without symbols
+    // NOLINTBEGIN
+    ColumnRange() = default;
+
+    ColumnRange(::std::optional<int>, ::std::optional<int>);
     // NOLINTEND
 };
 

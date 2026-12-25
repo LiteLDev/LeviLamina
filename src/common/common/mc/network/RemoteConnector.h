@@ -12,18 +12,14 @@
 // clang-format off
 class NetworkIdentifier;
 class PrivateKeyManager;
-struct ConnectionDefinition;
 namespace NetherNet { class IIdentityAssertionGenerator; }
 namespace Social { class GameConnectionInfo; }
+struct ConnectionDefinition;
 // clang-format on
 
 class RemoteConnector : public ::Connector,
                         public ::NetworkEnableDisableListener,
                         public ::Bedrock::EnableNonOwnerReferences {
-public:
-    // prevent constructor by default
-    RemoteConnector();
-
 public:
     // virtual functions
     // NOLINTBEGIN
@@ -51,38 +47,70 @@ public:
 
     virtual void setDisableLanSignaling(bool disableLanSignaling) = 0;
 
-    virtual ~RemoteConnector() /*override*/;
+    virtual ~RemoteConnector() /*override*/ = default;
     // NOLINTEND
 
 public:
     // member functions
     // NOLINTBEGIN
+#if !defined(LL_PLAT_A)
     MCNAPI RemoteConnector(
         ::Connector::ConnectionCallbacks&        callbacks,
         ::brstd::copyable_function<bool() const> isNetworkAllowed
     );
+#endif
+
+#if defined(LL_PLAT_A)
+    MCNAPI RemoteConnector(
+        ::Connector::ConnectionCallbacks&        callbacks,
+        ::brstd::copyable_function<bool() const> isNetworkAllowed
+    );
+#endif
+    // NOLINTEND
+
+public:
+    // prevent constructor by default
+    // NOLINTBEGIN
+    RemoteConnector();
     // NOLINTEND
 
 public:
     // constructor thunks
     // NOLINTBEGIN
-    MCNAPI void*
-    $ctor(::Connector::ConnectionCallbacks& callbacks, ::brstd::copyable_function<bool() const> isNetworkAllowed);
+#if !defined(LL_PLAT_A)
+    MCNAPI void* $constructor(
+        ::Connector::ConnectionCallbacks&        callbacks,
+        ::brstd::copyable_function<bool() const> isNetworkAllowed
+    );
+#endif
+
+#if defined(LL_PLAT_A)
+    MCNAPI void* $constructor(
+        ::Connector::ConnectionCallbacks&        callbacks,
+        ::brstd::copyable_function<bool() const> isNetworkAllowed
+    );
+#endif
     // NOLINTEND
 
 public:
     // destructor thunk
     // NOLINTBEGIN
-    MCNAPI void $dtor();
+    MCNAPI void $destructor();
     // NOLINTEND
 
 public:
     // vftables
     // NOLINTBEGIN
-    MCNAPI static void** $vftableForConnector();
-
     MCNAPI static void** $vftableForEnableNonOwnerReferences();
 
+#if !defined(LL_PLAT_A)
+    MCNAPI static void** $vftableForConnector();
+#endif
+
     MCNAPI static void** $vftableForNetworkEnableDisableListener();
+
+#if defined(LL_PLAT_A)
+    MCNAPI static void** $vftable();
+#endif
     // NOLINTEND
 };

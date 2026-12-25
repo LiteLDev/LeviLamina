@@ -11,7 +11,7 @@ struct AudioSenderParameter : public ::webrtc::SenderParameters {
 public:
     // member variables
     // NOLINTBEGIN
-    ::ll::UntypedStorage<8, 88> mUnkf91598;
+    ::ll::UntypedStorage<8, LL_PLATVAL_CA(88, 80)> mUnk8414f2;
     // NOLINTEND
 
 public:
@@ -35,23 +35,21 @@ public:
 public:
     // constructor thunks
     // NOLINTBEGIN
-    MCNAPI void* $ctor();
+    MCNAPI void* $constructor();
 
-    MCNAPI void* $ctor(::webrtc::AudioSenderParameter const&);
+    MCNAPI void* $constructor(::webrtc::AudioSenderParameter const&);
     // NOLINTEND
 
 public:
     // destructor thunk
     // NOLINTBEGIN
-    MCNAPI void $dtor();
+    MCNAPI void $destructor();
     // NOLINTEND
 
 public:
     // virtual function thunks
     // NOLINTBEGIN
     MCNAPI ::std::map<::std::string, ::std::string> $ToStringMap() const;
-
-
     // NOLINTEND
 
 public:

@@ -8,7 +8,7 @@ struct CameraLiquidOffsetComponent {
 public:
     // member variables
     // NOLINTBEGIN
-    ::ll::TypedStorage<4, 4, float> mCurrentOffset;
+    float mCurrentOffset;
     // NOLINTEND
 };
 

@@ -14,7 +14,7 @@ public:
 public:
     // member variables
     // NOLINTBEGIN
-    ::ll::TypedStorage<4, 24, ::BoundingBox> box;
+    ::BoundingBox box;
     // NOLINTEND
 };
 

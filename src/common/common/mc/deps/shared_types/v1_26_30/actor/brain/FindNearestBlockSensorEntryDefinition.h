@@ -9,8 +9,8 @@
 
 // auto generated forward declare list
 // clang-format off
-struct WorldBlockPosition;
 namespace cereal { struct ReflectionCtx; }
+struct WorldBlockPosition;
 // clang-format on
 
 namespace SharedTypes::v1_26_30::Brain::MemorySensors {
@@ -21,22 +21,13 @@ struct FindNearestBlockSensorEntryDefinition
 public:
     // member variables
     // NOLINTBEGIN
-    ::ll::TypedStorage<8, 48, ::SharedTypes::v1_21_130::Brain::MemoryIdentifierDefinition<::WorldBlockPosition>>
-        mFoundBlockPosMemory;
-    ::ll::TypedStorage<
-        8,
-        56,
-        ::std::optional<::SharedTypes::v1_21_130::Brain::MemoryIdentifierDefinition<::WorldBlockPosition>>>
-                                                                                     mSearchBlockPosMemory;
-    ::ll::TypedStorage<8, 24, ::std::vector<::SharedTypes::Legacy::BlockDescriptor>> mBlockDescriptors;
-    ::ll::TypedStorage<4, 4, int>                                                    mSearchRange;
-    ::ll::TypedStorage<4, 4, int>                                                    mSearchHeight;
+    ::SharedTypes::v1_21_130::Brain::MemoryIdentifierDefinition<::WorldBlockPosition> mFoundBlockPosMemory;
+    ::std::optional<::SharedTypes::v1_21_130::Brain::MemoryIdentifierDefinition<::WorldBlockPosition>>
+                                                          mSearchBlockPosMemory;
+    ::std::vector<::SharedTypes::Legacy::BlockDescriptor> mBlockDescriptors;
+    int                                                   mSearchRange;
+    int                                                   mSearchHeight;
     // NOLINTEND
-
-public:
-    // prevent constructor by default
-    FindNearestBlockSensorEntryDefinition& operator=(FindNearestBlockSensorEntryDefinition const&);
-    FindNearestBlockSensorEntryDefinition();
 
 public:
     // member functions
@@ -45,13 +36,30 @@ public:
         ::SharedTypes::v1_26_30::Brain::MemorySensors::FindNearestBlockSensorEntryDefinition const&
     );
 
+    MCNAPI FindNearestBlockSensorEntryDefinition(
+        ::SharedTypes::v1_26_30::Brain::MemorySensors::FindNearestBlockSensorEntryDefinition&&
+    );
+
+    MCNAPI ~FindNearestBlockSensorEntryDefinition();
+
     MCNAPI ::SharedTypes::v1_26_30::Brain::MemorySensors::FindNearestBlockSensorEntryDefinition&
     operator=(::SharedTypes::v1_26_30::Brain::MemorySensors::FindNearestBlockSensorEntryDefinition&&);
 
     MCNAPI bool
     operator==(::SharedTypes::v1_26_30::Brain::MemorySensors::FindNearestBlockSensorEntryDefinition const&) const;
 
-    MCNAPI ~FindNearestBlockSensorEntryDefinition();
+#if defined(LL_PLAT_A)
+    MCNAPI ::SharedTypes::v1_26_30::Brain::MemorySensors::FindNearestBlockSensorEntryDefinition&
+    operator=(::SharedTypes::v1_26_30::Brain::MemorySensors::FindNearestBlockSensorEntryDefinition const&);
+#endif
+    // NOLINTEND
+
+public:
+    // prevent constructor by default
+    // NOLINTBEGIN
+#if !defined(LL_PLAT_A)
+    FindNearestBlockSensorEntryDefinition& operator=(FindNearestBlockSensorEntryDefinition const&);
+#endif
     // NOLINTEND
 
 public:
@@ -63,19 +71,24 @@ public:
 public:
     // static variables
     // NOLINTBEGIN
+#if !defined(LL_PLAT_A)
     MCNAPI static ::std::string_view const& TYPE_NAME();
+#endif
     // NOLINTEND
 
 public:
     // constructor thunks
     // NOLINTBEGIN
-    MCNAPI void* $ctor(::SharedTypes::v1_26_30::Brain::MemorySensors::FindNearestBlockSensorEntryDefinition const&);
+    MCNAPI void*
+    $constructor(::SharedTypes::v1_26_30::Brain::MemorySensors::FindNearestBlockSensorEntryDefinition const&);
+
+    MCNAPI void* $constructor(::SharedTypes::v1_26_30::Brain::MemorySensors::FindNearestBlockSensorEntryDefinition&&);
     // NOLINTEND
 
 public:
     // destructor thunk
     // NOLINTBEGIN
-    MCNAPI void $dtor();
+    MCNAPI void $destructor();
     // NOLINTEND
 };
 

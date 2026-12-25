@@ -12,14 +12,8 @@ class DispatcherProcess : public ::Bedrock::Http::DispatcherInterface,
 public:
     // member variables
     // NOLINTBEGIN
-    ::ll::UntypedStorage<8, 16> mUnk757a87;
+    ::ll::UntypedStorage<8, 16> mUnk2981b7;
     // NOLINTEND
-
-public:
-    // prevent constructor by default
-    DispatcherProcess& operator=(DispatcherProcess const&);
-    DispatcherProcess(DispatcherProcess const&);
-    DispatcherProcess();
 
 public:
     // virtual functions
@@ -42,15 +36,23 @@ public:
     // NOLINTEND
 
 public:
+    // prevent constructor by default
+    // NOLINTBEGIN
+    DispatcherProcess& operator=(DispatcherProcess const&);
+    DispatcherProcess();
+    DispatcherProcess(DispatcherProcess const&);
+    // NOLINTEND
+
+public:
     // constructor thunks
     // NOLINTBEGIN
-    MCNAPI void* $ctor(::std::shared_ptr<::Bedrock::Http::DispatcherProcess> childProcess);
+    MCNAPI void* $constructor(::std::shared_ptr<::Bedrock::Http::DispatcherProcess> childProcess);
     // NOLINTEND
 
 public:
     // destructor thunk
     // NOLINTBEGIN
-    MCNAPI void $dtor();
+    MCNAPI void $destructor();
     // NOLINTEND
 
 public:
@@ -63,8 +65,6 @@ public:
     MCNAPI void $suspend();
 
     MCNAPI void $resume();
-
-
     // NOLINTEND
 
 public:

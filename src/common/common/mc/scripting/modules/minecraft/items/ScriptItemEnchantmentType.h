@@ -3,14 +3,13 @@
 #include "mc/_HeaderOutputPredefine.h"
 
 // auto generated inclusion list
-#include "mc/deps/script_core/lifetime_registry/scripting/StrongTypedObjectHandle.h"
 #include "mc/world/item/enchanting/Enchant.h"
 
 // auto generated forward declare list
 // clang-format off
-class Enchant;
 namespace Scripting { class WeakLifetimeScope; }
 namespace Scripting { struct ClassBinding; }
+namespace Scripting { template <typename T0> class StrongTypedObjectHandle; }
 // clang-format on
 
 namespace ScriptModuleMinecraft {
@@ -23,9 +22,31 @@ public:
 public:
     // member variables
     // NOLINTBEGIN
-    ::ll::TypedStorage<8, 8, ::Enchant const*> mEnchant;
-    ::ll::TypedStorage<1, 1, ::Enchant::Type>  mEnchantType;
-    ::ll::TypedStorage<8, 32, ::std::string>   mName;
+    ::Enchant const* mEnchant;
+    ::Enchant::Type  mEnchantType;
+    ::std::string    mName;
+    // NOLINTEND
+
+public:
+    // special member functions without symbols
+    // NOLINTBEGIN
+    ScriptItemEnchantmentType() = default;
+
+    explicit ScriptItemEnchantmentType(::Enchant const&);
+
+    explicit ScriptItemEnchantmentType(::Enchant::Type const&);
+
+    ScriptItemEnchantmentType(::ScriptModuleMinecraft::ScriptItemEnchantmentType const&) = default;
+
+    ScriptItemEnchantmentType(::ScriptModuleMinecraft::ScriptItemEnchantmentType&&) = default;
+
+    ~ScriptItemEnchantmentType() = default;
+
+    ::ScriptModuleMinecraft::ScriptItemEnchantmentType&
+    operator=(::ScriptModuleMinecraft::ScriptItemEnchantmentType const&) = default;
+
+    ::ScriptModuleMinecraft::ScriptItemEnchantmentType&
+    operator=(::ScriptModuleMinecraft::ScriptItemEnchantmentType&& rhs) = default;
     // NOLINTEND
 
 public:
@@ -39,8 +60,15 @@ public:
             ::std::string> const& enchantmentTypeOrId
     );
 
+#if !defined(LL_PLAT_A)
     MCNAPI static ::Scripting::StrongTypedObjectHandle<::ScriptModuleMinecraft::ScriptItemEnchantmentType>
     getOrCreateHandle(::Scripting::WeakLifetimeScope const& scope, ::Enchant::Type enchantmentType);
+#endif
+
+#if defined(LL_PLAT_A)
+    MCNAPI static ::Scripting::StrongTypedObjectHandle<::ScriptModuleMinecraft::ScriptItemEnchantmentType>
+    getOrCreateHandle(::Scripting::WeakLifetimeScope const& scope, ::Enchant::Type const enchantmentType);
+#endif
     // NOLINTEND
 };
 

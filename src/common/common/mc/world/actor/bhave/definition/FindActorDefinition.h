@@ -15,23 +15,39 @@ class FindActorDefinition : public ::BehaviorDefinition {
 public:
     // member variables
     // NOLINTBEGIN
-    ::ll::TypedStorage<8, 32, ::std::string> mEntityName;
-    ::ll::TypedStorage<8, 32, ::std::string> mEntityType;
-    ::ll::TypedStorage<4, 4, int>            mSearchRadius;
-    ::ll::TypedStorage<8, 32, ::std::string> mSearchRadiusId;
+    ::std::string mEntityName;
+    ::std::string mEntityType;
+    int           mSearchRadius;
+    ::std::string mSearchRadiusId;
     // NOLINTEND
 
 public:
     // virtual functions
     // NOLINTBEGIN
     virtual void load(::Json::Value value, ::BehaviorFactory const& factory) /*override*/;
+
+    virtual ~FindActorDefinition() /*override*/ = default;
+    // NOLINTEND
+
+public:
+    // destructor thunk
+    // NOLINTBEGIN
+#if defined(LL_PLAT_A)
+    MCNAPI void $destructor();
+#endif
     // NOLINTEND
 
 public:
     // virtual function thunks
     // NOLINTBEGIN
     MCNAPI void $load(::Json::Value value, ::BehaviorFactory const& factory);
+    // NOLINTEND
 
-
+public:
+    // vftables
+    // NOLINTBEGIN
+#if defined(LL_PLAT_A)
+    MCNAPI static void** $vftable();
+#endif
     // NOLINTEND
 };

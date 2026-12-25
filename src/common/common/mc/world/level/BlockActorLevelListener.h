@@ -15,7 +15,7 @@ class BlockActorLevelListener : public ::LevelListener {
 public:
     // virtual functions
     // NOLINTBEGIN
-    virtual ~BlockActorLevelListener() /*override*/ = default;
+    virtual ~BlockActorLevelListener() /*override*/;
 
     virtual void onChunkLoaded(::ChunkSource& source, ::LevelChunk& lc) /*override*/;
 
@@ -30,6 +30,38 @@ public:
     // NOLINTEND
 
 public:
+    // member functions
+    // NOLINTBEGIN
+#if defined(LL_PLAT_A)
+    MCNAPI BlockActorLevelListener();
+#endif
+    // NOLINTEND
+
+public:
+    // special member functions without symbols
+    // NOLINTBEGIN
+#if !defined(LL_PLAT_A)
+    BlockActorLevelListener() = default;
+#endif
+    // NOLINTEND
+
+public:
+    // constructor thunks
+    // NOLINTBEGIN
+#if defined(LL_PLAT_A)
+    MCNAPI void* $constructor();
+#endif
+    // NOLINTEND
+
+public:
+    // destructor thunk
+    // NOLINTBEGIN
+#if defined(LL_PLAT_A)
+    MCNAPI void $destructor();
+#endif
+    // NOLINTEND
+
+public:
     // virtual function thunks
     // NOLINTBEGIN
     MCNAPI void $onChunkLoaded(::ChunkSource& source, ::LevelChunk& lc);
@@ -38,8 +70,6 @@ public:
     $onSubChunkLoaded(::ChunkSource&, ::LevelChunk& lc, short absoluteSubChunkIndex, bool subChunkVisibilityChanged);
 
     MCNAPI void $onChunkUnloaded(::LevelChunk& lc);
-
-
     // NOLINTEND
 
 public:

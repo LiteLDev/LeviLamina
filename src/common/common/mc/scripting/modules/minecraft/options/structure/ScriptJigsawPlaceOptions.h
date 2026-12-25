@@ -16,9 +16,9 @@ struct ScriptJigsawPlaceOptions {
 public:
     // member variables
     // NOLINTBEGIN
-    ::ll::TypedStorage<1, 2, ::std::optional<bool>>                           mKeepJigsaws;
-    ::ll::TypedStorage<1, 2, ::std::optional<bool>>                           mIncludeEntities;
-    ::ll::TypedStorage<1, 2, ::std::optional<::br::worldgen::LiquidSettings>> mLiquidSettings;
+    ::std::optional<bool>                           mKeepJigsaws;
+    ::std::optional<bool>                           mIncludeEntities;
+    ::std::optional<::br::worldgen::LiquidSettings> mLiquidSettings;
     // NOLINTEND
 
 public:

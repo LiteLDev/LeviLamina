@@ -3,7 +3,9 @@
 #include "mc/_HeaderOutputPredefine.h"
 
 // auto generated inclusion list
+#include "mc/world/level/block/BlockType.h"
 #include "mc/world/level/block/FlowerBlock.h"
+#include "mc/world/level/block/FoliageBlock.h"
 
 // auto generated forward declare list
 // clang-format off
@@ -18,10 +20,6 @@ namespace BlockEvents { class BlockRandomTickEvent; }
 
 class EyeblossomBlock : public ::FlowerBlock {
 public:
-    // prevent constructor by default
-    EyeblossomBlock();
-
-public:
     // virtual functions
     // NOLINTBEGIN
     virtual void tick(::BlockEvents::BlockQueuedTickEvent& eventData) const /*override*/;
@@ -29,6 +27,8 @@ public:
     virtual void _addHardCodedBlockComponents(::Experiments const& experiments) /*override*/;
 
     virtual void entityInside(::BlockSource& region, ::BlockPos const&, ::Actor& entity) const /*override*/;
+
+    virtual ~EyeblossomBlock() /*override*/ = default;
     // NOLINTEND
 
 public:
@@ -43,9 +43,15 @@ public:
     // NOLINTEND
 
 public:
+    // prevent constructor by default
+    // NOLINTBEGIN
+    EyeblossomBlock();
+    // NOLINTEND
+
+public:
     // constructor thunks
     // NOLINTBEGIN
-    MCNAPI void* $ctor(::std::string const& nameId, int id);
+    MCNAPI void* $constructor(::std::string const& nameId, int id);
     // NOLINTEND
 
 public:
@@ -56,8 +62,6 @@ public:
     MCNAPI void $_addHardCodedBlockComponents(::Experiments const& experiments);
 
     MCNAPI void $entityInside(::BlockSource& region, ::BlockPos const&, ::Actor& entity) const;
-
-
     // NOLINTEND
 
 public:

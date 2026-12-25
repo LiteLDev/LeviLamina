@@ -17,27 +17,23 @@ class DeathScreenController : public ::ClientInstanceScreenController {
 public:
     // member variables
     // NOLINTBEGIN
-    ::ll::TypedStorage<1, 1, bool>          mImmediateRespawn;
-    ::ll::TypedStorage<1, 1, bool>          mButtonsVisible;
-    ::ll::TypedStorage<1, 1, bool>          mRespawnButtonEnabled;
-    ::ll::TypedStorage<1, 1, bool>          mQuitButtonEnabled;
-    ::ll::TypedStorage<1, 1, bool>          mQuitButtonVisible;
-    ::ll::TypedStorage<1, 1, bool>          mLoadingMessageEnabled;
-    ::ll::TypedStorage<1, 1, bool>          mEverythingVisible;
-    ::ll::TypedStorage<1, 1, bool>          mForceScreenToLeave;
-    ::ll::TypedStorage<1, 1, bool>          mStartedBeforeDimensionReady;
-    ::ll::TypedStorage<1, 1, bool>          mDeathInfoAvailable;
-    ::ll::TypedStorage<8, 80, ::BasicTimer> mDelayButtonDisplayTimer;
+    bool         mImmediateRespawn;
+    bool         mButtonsVisible;
+    bool         mRespawnButtonEnabled;
+    bool         mQuitButtonEnabled;
+    bool         mQuitButtonVisible;
+    bool         mLoadingMessageEnabled;
+    bool         mEverythingVisible;
+    bool         mForceScreenToLeave;
+    bool         mStartedBeforeDimensionReady;
+    bool         mDeathInfoAvailable;
+    ::BasicTimer mDelayButtonDisplayTimer;
     // NOLINTEND
-
-public:
-    // prevent constructor by default
-    DeathScreenController();
 
 public:
     // virtual functions
     // NOLINTBEGIN
-    virtual ~DeathScreenController() /*override*/ = default;
+    virtual ~DeathScreenController() /*override*/;
 
     virtual ::ui::DirtyFlag handleGameEventNotification(::ui::GameEventNotification notification) /*override*/;
 
@@ -55,9 +51,23 @@ public:
     // NOLINTEND
 
 public:
+    // prevent constructor by default
+    // NOLINTBEGIN
+    DeathScreenController();
+    // NOLINTEND
+
+public:
     // constructor thunks
     // NOLINTBEGIN
-    MCNAPI void* $ctor(::std::shared_ptr<::ClientInstanceScreenModel> model);
+    MCNAPI void* $constructor(::std::shared_ptr<::ClientInstanceScreenModel> model);
+    // NOLINTEND
+
+public:
+    // destructor thunk
+    // NOLINTBEGIN
+#if defined(LL_PLAT_A)
+    MCNAPI void $destructor();
+#endif
     // NOLINTEND
 
 public:
@@ -70,5 +80,15 @@ public:
     MCNAPI void $onDelete();
 
     MCNAPI ::ui::DirtyFlag $tick();
+    // NOLINTEND
+
+public:
+    // vftables
+    // NOLINTBEGIN
+#if defined(LL_PLAT_A)
+    MCNAPI static void** $vftable();
+
+    MCNAPI static void** $vftableForEnableNonOwnerReferences();
+#endif
     // NOLINTEND
 };

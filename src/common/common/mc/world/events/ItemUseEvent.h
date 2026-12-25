@@ -10,7 +10,19 @@ struct ItemUseEvent {
 public:
     // member variables
     // NOLINTBEGIN
-    ::ll::TypedStorage<8, 128, ::ItemInstance> mItemInstance;
-    ::ll::TypedStorage<8, 24, ::WeakEntityRef> mActor;
+    ::ItemInstance  mItemInstance;
+    ::WeakEntityRef mActor;
+    // NOLINTEND
+
+public:
+    // member functions
+    // NOLINTBEGIN
+    MCNAPI ~ItemUseEvent();
+    // NOLINTEND
+
+public:
+    // destructor thunk
+    // NOLINTBEGIN
+    MCNAPI void $destructor();
     // NOLINTEND
 };

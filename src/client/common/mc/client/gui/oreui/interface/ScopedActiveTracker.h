@@ -11,7 +11,7 @@ struct ScopedActiveTracker : public ::OreUI::ScopedFPSDataTracker {
 public:
     // member variables
     // NOLINTBEGIN
-    ::ll::TypedStorage<8, 24, ::std::vector<::std::string>> mDataChangeCulprit;
+    ::std::vector<::std::string> mDataChangeCulprit;
     // NOLINTEND
 };
 

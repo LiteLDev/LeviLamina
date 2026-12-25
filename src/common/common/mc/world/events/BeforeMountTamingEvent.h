@@ -11,13 +11,16 @@ struct BeforeMountTamingEvent {
 public:
     // member variables
     // NOLINTBEGIN
-    ::ll::TypedStorage<8, 8, ::Actor&> mPassenger;
-    ::ll::TypedStorage<8, 8, ::Actor&> mMount;
+    ::Actor& mPassenger;
+    ::Actor& mMount;
     // NOLINTEND
 
 public:
     // prevent constructor by default
+    // NOLINTBEGIN
+#if !defined(LL_PLAT_A)
     BeforeMountTamingEvent& operator=(BeforeMountTamingEvent const&);
-    BeforeMountTamingEvent(BeforeMountTamingEvent const&);
     BeforeMountTamingEvent();
+#endif
+    // NOLINTEND
 };

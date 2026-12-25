@@ -5,7 +5,6 @@
 namespace ui {
 
 enum class ViewRequest : uint {
-    // bitfield representation
     None                     = 0,
     Refresh                  = 1u << 0,
     PointerHeldEventsRequest = 1u << 1,

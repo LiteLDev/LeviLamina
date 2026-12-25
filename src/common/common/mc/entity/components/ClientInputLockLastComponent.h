@@ -10,6 +10,6 @@ struct ClientInputLockLastComponent {
 public:
     // member variables
     // NOLINTBEGIN
-    ::ll::TypedStorage<2, 2, ::Bedrock::EnumSet<::ClientInputLockCategory, 13>> mActiveCategories;
+    ::Bedrock::EnumSet<::ClientInputLockCategory, (::ClientInputLockCategory)13> mActiveCategories;
     // NOLINTEND
 };

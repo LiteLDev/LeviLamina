@@ -6,26 +6,50 @@ struct TropicalFishInfo {
 public:
     // member variables
     // NOLINTBEGIN
-    ::ll::TypedStorage<4, 4, int>            mColor;
-    ::ll::TypedStorage<4, 4, int>            mColor2;
-    ::ll::TypedStorage<4, 4, int>            mVariant;
-    ::ll::TypedStorage<4, 4, int>            mMarkVariant;
-    ::ll::TypedStorage<8, 32, ::std::string> mName;
+    int           mColor;
+    int           mColor2;
+    int           mVariant;
+    int           mMarkVariant;
+    ::std::string mName;
     // NOLINTEND
-
-public:
-    // prevent constructor by default
-    TropicalFishInfo();
 
 public:
     // member functions
     // NOLINTBEGIN
+#if !defined(LL_PLAT_A)
     MCNAPI TropicalFishInfo(int color, int color2, int variant, int markVariant, ::std::string name);
+
+    MCNAPI ~TropicalFishInfo();
+#endif
+    // NOLINTEND
+
+public:
+    // special member functions without symbols
+    // NOLINTBEGIN
+#if defined(LL_PLAT_A)
+    TropicalFishInfo(int color, int color2, int variant, int markVariant, ::std::string name);
+#endif
+    // NOLINTEND
+
+public:
+    // prevent constructor by default
+    // NOLINTBEGIN
+    TropicalFishInfo();
     // NOLINTEND
 
 public:
     // constructor thunks
     // NOLINTBEGIN
-    MCNAPI void* $ctor(int color, int color2, int variant, int markVariant, ::std::string name);
+#if !defined(LL_PLAT_A)
+    MCNAPI void* $constructor(int color, int color2, int variant, int markVariant, ::std::string name);
+#endif
+    // NOLINTEND
+
+public:
+    // destructor thunk
+    // NOLINTBEGIN
+#if !defined(LL_PLAT_A)
+    MCNAPI void $destructor();
+#endif
     // NOLINTEND
 };

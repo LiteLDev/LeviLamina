@@ -8,8 +8,8 @@ struct CssPrimitivePropertyOptions {
 public:
     // member variables
     // NOLINTBEGIN
-    ::ll::TypedStorage<1, 1, bool> mApplyUIScale;
-    ::ll::TypedStorage<1, 1, bool> mNoQuotes;
+    bool mApplyUIScale;
+    bool mNoQuotes;
     // NOLINTEND
 };
 

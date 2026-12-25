@@ -18,8 +18,8 @@ public:
 public:
     // member variables
     // NOLINTBEGIN
-    ::ll::TypedStorage<8, 8, ::gsl::not_null<::std::unique_ptr<::IGameModeMessenger> (*)(::Player&)>> mCreateClientAuth;
-    ::ll::TypedStorage<8, 8, ::gsl::not_null<::std::unique_ptr<::IGameModeMessenger> (*)(::Player&)>> mCreateServerAuth;
+    ::gsl::not_null<::std::unique_ptr<::IGameModeMessenger> (*)(::Player&)> mCreateClientAuth;
+    ::gsl::not_null<::std::unique_ptr<::IGameModeMessenger> (*)(::Player&)> mCreateServerAuth;
     // NOLINTEND
 };
 

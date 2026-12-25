@@ -2,7 +2,7 @@
 
 #include "mc/_HeaderOutputPredefine.h"
 
-class AppLifecycleContext {
+class AppLifecycleContext : public ::ll::IndirectReturn<AppLifecycleContext> {
 public:
     // member variables
     // NOLINTBEGIN
@@ -13,8 +13,40 @@ public:
     // NOLINTEND
 
 public:
+    // member functions
+    // NOLINTBEGIN
+#if defined(LL_PLAT_A)
+    MCNAPI AppLifecycleContext();
+
+    MCNAPI void applyNewState();
+
+    MCNAPI bool canRender() const;
+
+    MCNAPI void setFocus(bool const currentlyResumed);
+
+    MCNAPI void setHasGraphicsContext(bool const hasGraphicsContext);
+#endif
+    // NOLINTEND
+
+public:
+    // special member functions without symbols
+    // NOLINTBEGIN
+#if !defined(LL_PLAT_A)
+    AppLifecycleContext() = default;
+#endif
+    // NOLINTEND
+
+public:
     // prevent constructor by default
+    // NOLINTBEGIN
     AppLifecycleContext& operator=(AppLifecycleContext const&);
-    AppLifecycleContext(AppLifecycleContext const&);
-    AppLifecycleContext();
+    // NOLINTEND
+
+public:
+    // constructor thunks
+    // NOLINTBEGIN
+#if defined(LL_PLAT_A)
+    MCNAPI void* $constructor();
+#endif
+    // NOLINTEND
 };

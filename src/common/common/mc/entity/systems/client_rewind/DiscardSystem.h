@@ -3,22 +3,17 @@
 #include "mc/_HeaderOutputPredefine.h"
 
 // auto generated inclusion list
-#include "mc/deps/ecs/Optional.h"
 #include "mc/deps/ecs/ViewT.h"
-#include "mc/deps/ecs/strict/AddRemove.h"
-#include "mc/deps/ecs/strict/EntityFactoryT.h"
-#include "mc/deps/ecs/strict/Filter.h"
-#include "mc/deps/ecs/strict/GlobalRead.h"
-#include "mc/deps/ecs/strict/GlobalWrite.h"
-#include "mc/deps/ecs/strict/IStrictTickingSystem.h"
-#include "mc/deps/ecs/strict/Include.h"
-#include "mc/deps/ecs/strict/Read.h"
-#include "mc/deps/ecs/strict/StrictExecutionContext.h"
-#include "mc/deps/ecs/strict/Write.h"
+#if defined(LL_PLAT_S)
+#include "mc/deps/ecs/details/EntityViewer.h"
+#include "mc/deps/ecs/systems/ISystem.h"
+#endif
+#include "mc/deps/ecs/systems/ITickingSystem.h"
 
 // auto generated forward declare list
 // clang-format off
 class StrictEntityContext;
+class StrictExecutionContextBase;
 struct ActorDataBoundingBoxComponent;
 struct ActorDataFlagComponent;
 struct ActorDataHorseFlagComponent;
@@ -26,23 +21,24 @@ struct ActorDataJumpDurationComponent;
 struct ActorDataSeatOffsetComponent;
 struct InterpolateMovementNeededComponent;
 struct ReplayStateTrackerComponent;
+template <typename T0, typename T1, typename T2, typename T3, typename T4, typename T5, typename T6> class StrictExecutionContext;
+#if !defined(LL_PLAT_A)
+template <typename T0> class IStrictTickingSystem;
+#endif
+template <typename T0> class Optional;
+template <typename... T0> struct AddRemove;
+template <typename... T0> struct EntityFactoryT;
+template <typename... T0> struct Filter;
+template <typename... T0> struct GlobalRead;
+template <typename... T0> struct GlobalWrite;
+template <typename... T0> struct Include;
+template <typename... T0> struct Read;
+template <typename... T0> struct Write;
 // clang-format on
 
 namespace ClientRewind {
 
-struct DiscardSystem : public ::IStrictTickingSystem<::StrictExecutionContext<
-                           ::Filter<::InterpolateMovementNeededComponent>,
-                           ::Read<
-                               ::ActorDataFlagComponent,
-                               ::ActorDataHorseFlagComponent,
-                               ::ActorDataJumpDurationComponent,
-                               ::ActorDataBoundingBoxComponent,
-                               ::ActorDataSeatOffsetComponent>,
-                           ::Write<::ReplayStateTrackerComponent>,
-                           ::AddRemove<>,
-                           ::GlobalRead<>,
-                           ::GlobalWrite<>,
-                           ::EntityFactoryT<>>> {
+struct DiscardSystem : public ::ITickingSystem {
 public:
     // DiscardSystem inner types declare
     // clang-format off
@@ -50,32 +46,7 @@ public:
     // clang-format on
 
     // DiscardSystem inner types define
-    struct Views {
-    public:
-        // member variables
-        // NOLINTBEGIN
-        ::ll::TypedStorage<
-            8,
-            56,
-            ::ViewT<
-                ::StrictEntityContext,
-                ::Include<::InterpolateMovementNeededComponent>,
-                ::ReplayStateTrackerComponent>>
-            mView;
-        ::ll::TypedStorage<
-            8,
-            24,
-            ::ViewT<
-                ::StrictEntityContext,
-                ::ActorDataFlagComponent const,
-                ::Optional<::ActorDataHorseFlagComponent const>,
-                ::Optional<::ActorDataJumpDurationComponent const>,
-                ::Optional<::ActorDataBoundingBoxComponent const>,
-                ::Optional<::ActorDataSeatOffsetComponent const>>>
-            mTracked;
-        // NOLINTEND
-    };
-
+#if !defined(LL_PLAT_A)
     using Base = ::IStrictTickingSystem<::StrictExecutionContext<
         ::Filter<::InterpolateMovementNeededComponent>,
         ::Read<
@@ -89,11 +60,41 @@ public:
         ::GlobalRead<>,
         ::GlobalWrite<>,
         ::EntityFactoryT<>>>;
+#endif
+
+    struct Views {
+    public:
+        // member variables
+        // NOLINTBEGIN
+        ::ViewT<::StrictEntityContext, ::Include<::InterpolateMovementNeededComponent>, ::ReplayStateTrackerComponent>
+            mView;
+        ::ViewT<
+            ::StrictEntityContext,
+            ::ActorDataFlagComponent const,
+            ::Optional<::ActorDataHorseFlagComponent const>,
+            ::Optional<::ActorDataJumpDurationComponent const>,
+            ::Optional<::ActorDataBoundingBoxComponent const>,
+            ::Optional<::ActorDataSeatOffsetComponent const>>
+            mTracked;
+        // NOLINTEND
+
+    public:
+        // special member functions without symbols
+        // NOLINTBEGIN
+        explicit Views(::StrictExecutionContextBase&);
+        // NOLINTEND
+
+    public:
+        // prevent constructor by default
+        // NOLINTBEGIN
+        Views();
+        // NOLINTEND
+    };
 
 public:
     // member variables
     // NOLINTBEGIN
-    ::ll::TypedStorage<8, 88, ::std::optional<::ClientRewind::DiscardSystem::Views>> mViews;
+    ::std::optional<::ClientRewind::DiscardSystem::Views> mViews;
     // NOLINTEND
 
 public:
@@ -114,6 +115,8 @@ public:
             ::GlobalWrite<>,
             ::EntityFactoryT<>>& executionContext
     ) /*override*/;
+
+    virtual ~DiscardSystem() /*override*/ = default;
     // NOLINTEND
 
 public:
@@ -150,8 +153,6 @@ public:
             ::GlobalWrite<>,
             ::EntityFactoryT<>>& executionContext
     );
-
-
     // NOLINTEND
 
 public:

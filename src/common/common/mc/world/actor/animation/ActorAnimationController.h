@@ -15,30 +15,27 @@ class ActorAnimationController {
 public:
     // member variables
     // NOLINTBEGIN
-    ::ll::TypedStorage<8, 48, ::HashedString>                                                    mName;
-    ::ll::TypedStorage<8, 24, ::SemVersion>                                                      mVersion;
-    ::ll::TypedStorage<8, 8, uint64>                                                             mInitialStateIndex;
-    ::ll::TypedStorage<8, 24, ::std::vector<::std::shared_ptr<::ActorAnimationControllerState>>> mStates;
-    ::ll::TypedStorage<8, 32, ::std::string> mSourceFilePathWithExtension;
+    ::HashedString                                                    mName;
+    ::SemVersion                                                      mVersion;
+    uint64                                                            mInitialStateIndex;
+    ::std::vector<::std::shared_ptr<::ActorAnimationControllerState>> mStates;
+    ::std::string                                                     mSourceFilePathWithExtension;
     // NOLINTEND
 
-#ifdef LL_PLAT_S
-#else // LL_PLAT_C
-public:
-    // prevent constructor by default
-    ActorAnimationController();
-
-#endif
 public:
     // member functions
     // NOLINTBEGIN
-#ifdef LL_PLAT_C
+#if !defined(LL_PLAT_S)
     MCNAPI ActorAnimationController(
         ::HashedString const& name,
         ::SemVersion const&   version,
         ::std::string const&  sourceFilePathWithExtension
     );
+#endif
 
+    MCNAPI ~ActorAnimationController();
+
+#if !defined(LL_PLAT_S)
     MCNAPI ::std::shared_ptr<::ActorAnimationControllerState>& addState(::HashedString const& name);
 
     MCNAPI void resolveTransitionStateIndices();
@@ -46,11 +43,38 @@ public:
     // NOLINTEND
 
 public:
+    // special member functions without symbols
+    // NOLINTBEGIN
+#if defined(LL_PLAT_S)
+    ActorAnimationController(
+        ::HashedString const& name,
+        ::SemVersion const&   version,
+        ::std::string const&  sourceFilePathWithExtension
+    );
+#endif
+    // NOLINTEND
+
+public:
+    // prevent constructor by default
+    // NOLINTBEGIN
+    ActorAnimationController();
+    // NOLINTEND
+
+public:
     // constructor thunks
     // NOLINTBEGIN
-#ifdef LL_PLAT_C
-    MCNAPI void*
-    $ctor(::HashedString const& name, ::SemVersion const& version, ::std::string const& sourceFilePathWithExtension);
+#if !defined(LL_PLAT_S)
+    MCNAPI void* $constructor(
+        ::HashedString const& name,
+        ::SemVersion const&   version,
+        ::std::string const&  sourceFilePathWithExtension
+    );
 #endif
+    // NOLINTEND
+
+public:
+    // destructor thunk
+    // NOLINTBEGIN
+    MCNAPI void $destructor();
     // NOLINTEND
 };

@@ -6,12 +6,12 @@
 #include "mc/external/webrtc/AudioSourceInterface.h"
 #include "mc/external/webrtc/MediaSourceInterface.h"
 #include "mc/external/webrtc/Notifier.h"
-#include "mc/external/webrtc/scoped_refptr.h"
 
 // auto generated forward declare list
 // clang-format off
 namespace webrtc { class AudioTrackSinkInterface; }
 namespace webrtc { struct AudioOptions; }
+namespace webrtc { template <typename T0> class scoped_refptr; }
 // clang-format on
 
 namespace webrtc {
@@ -20,14 +20,8 @@ class LocalAudioSource : public ::webrtc::Notifier<::webrtc::AudioSourceInterfac
 public:
     // member variables
     // NOLINTBEGIN
-    ::ll::UntypedStorage<8, 88> mUnkd1027f;
+    ::ll::UntypedStorage<8, LL_PLATVAL_CA(88, 80)> mUnk636051;
     // NOLINTEND
-
-public:
-    // prevent constructor by default
-    LocalAudioSource& operator=(LocalAudioSource const&);
-    LocalAudioSource(LocalAudioSource const&);
-    LocalAudioSource();
 
 public:
     // virtual functions
@@ -42,7 +36,28 @@ public:
 
     virtual void RemoveSink(::webrtc::AudioTrackSinkInterface* sink) /*override*/;
 
-    virtual ~LocalAudioSource() /*override*/ = default;
+    virtual ~LocalAudioSource() /*override*/;
+    // NOLINTEND
+
+public:
+    // member functions
+    // NOLINTBEGIN
+#if defined(LL_PLAT_A)
+    MCNAPI void Initialize(::webrtc::AudioOptions const* audio_options);
+#endif
+    // NOLINTEND
+
+public:
+    // special member functions without symbols
+    // NOLINTBEGIN
+    LocalAudioSource() = default;
+    // NOLINTEND
+
+public:
+    // prevent constructor by default
+    // NOLINTBEGIN
+    LocalAudioSource& operator=(LocalAudioSource const&);
+    LocalAudioSource(LocalAudioSource const&);
     // NOLINTEND
 
 public:
@@ -50,6 +65,14 @@ public:
     // NOLINTBEGIN
     MCNAPI static ::webrtc::scoped_refptr<::webrtc::LocalAudioSource>
     Create(::webrtc::AudioOptions const* audio_options);
+    // NOLINTEND
+
+public:
+    // destructor thunk
+    // NOLINTBEGIN
+#if defined(LL_PLAT_A)
+    MCNAPI void $destructor();
+#endif
     // NOLINTEND
 
 public:
@@ -64,16 +87,20 @@ public:
     MCNAPI void $AddSink(::webrtc::AudioTrackSinkInterface* sink);
 
     MCNAPI void $RemoveSink(::webrtc::AudioTrackSinkInterface* sink);
-
-
     // NOLINTEND
 
 public:
     // vftables
     // NOLINTBEGIN
-    MCNAPI static void** $vftableForRefCountInterface();
-
     MCNAPI static void** $vftableForNotifierInterface();
+
+#if !defined(LL_PLAT_A)
+    MCNAPI static void** $vftableForRefCountInterface();
+#endif
+
+#if defined(LL_PLAT_A)
+    MCNAPI static void** $vftable();
+#endif
     // NOLINTEND
 };
 

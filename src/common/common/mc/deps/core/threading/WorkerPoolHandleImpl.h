@@ -17,29 +17,51 @@ class WorkerPoolHandleImpl : public ::Bedrock::WorkerPoolHandleInterface {
 public:
     // member variables
     // NOLINTBEGIN
-    ::ll::UntypedStorage<8, 24> mUnk12adf5;
+    ::ll::UntypedStorage<8, 24> mUnkc06e6f;
     // NOLINTEND
-
-public:
-    // prevent constructor by default
-    WorkerPoolHandleImpl& operator=(WorkerPoolHandleImpl const&);
-    WorkerPoolHandleImpl(WorkerPoolHandleImpl const&);
-    WorkerPoolHandleImpl();
 
 public:
     // virtual functions
     // NOLINTBEGIN
-    virtual ~WorkerPoolHandleImpl() /*override*/ = default;
+    virtual ~WorkerPoolHandleImpl() /*override*/;
 
     virtual ::Bedrock::NotNullNonOwnerPtr<::WorkerPool> get() const /*override*/;
+    // NOLINTEND
+
+public:
+    // special member functions without symbols
+    // NOLINTBEGIN
+    explicit WorkerPoolHandleImpl(::Bedrock::NotNullNonOwnerPtr<::WorkerPool>);
+    // NOLINTEND
+
+public:
+    // prevent constructor by default
+    // NOLINTBEGIN
+    WorkerPoolHandleImpl& operator=(WorkerPoolHandleImpl const&);
+    WorkerPoolHandleImpl();
+    WorkerPoolHandleImpl(WorkerPoolHandleImpl const&);
+    // NOLINTEND
+
+public:
+    // destructor thunk
+    // NOLINTBEGIN
+#if defined(LL_PLAT_A)
+    MCNAPI void $destructor();
+#endif
     // NOLINTEND
 
 public:
     // virtual function thunks
     // NOLINTBEGIN
     MCNAPI ::Bedrock::NotNullNonOwnerPtr<::WorkerPool> $get() const;
+    // NOLINTEND
 
-
+public:
+    // vftables
+    // NOLINTBEGIN
+#if defined(LL_PLAT_A)
+    MCNAPI static void** $vftable();
+#endif
     // NOLINTEND
 };
 

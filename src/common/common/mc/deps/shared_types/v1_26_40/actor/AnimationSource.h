@@ -8,31 +8,38 @@ struct AnimationSource {
 public:
     // member variables
     // NOLINTBEGIN
-    ::ll::TypedStorage<8, 32, ::std::string> mName;
-    ::ll::TypedStorage<8, 32, ::std::string> mAnimationFile;
+    ::std::string mName;
+    ::std::string mAnimationFile;
     // NOLINTEND
 
-#ifdef LL_PLAT_S
-#else // LL_PLAT_C
-public:
-    // prevent constructor by default
-    AnimationSource& operator=(AnimationSource const&);
-    AnimationSource();
-
-#endif
 public:
     // member functions
     // NOLINTBEGIN
-#ifdef LL_PLAT_C
+#if defined(LL_PLAT_A)
+    MCNAPI bool operator==(::SharedTypes::v1_26_40::PersonaPieceMetaDef::AnimationSource const&) const;
+#endif
+
+#if defined(LL_PLAT_C)
     MCNAPI AnimationSource(::SharedTypes::v1_26_40::PersonaPieceMetaDef::AnimationSource const&);
+
+    MCNAPI ::SharedTypes::v1_26_40::PersonaPieceMetaDef::AnimationSource&
+    operator=(::SharedTypes::v1_26_40::PersonaPieceMetaDef::AnimationSource&&);
+#endif
+    // NOLINTEND
+
+public:
+    // prevent constructor by default
+    // NOLINTBEGIN
+#if defined(LL_PLAT_C)
+    AnimationSource& operator=(AnimationSource const&);
 #endif
     // NOLINTEND
 
 public:
     // constructor thunks
     // NOLINTBEGIN
-#ifdef LL_PLAT_C
-    MCNAPI void* $ctor(::SharedTypes::v1_26_40::PersonaPieceMetaDef::AnimationSource const&);
+#if defined(LL_PLAT_C)
+    MCNAPI void* $constructor(::SharedTypes::v1_26_40::PersonaPieceMetaDef::AnimationSource const&);
 #endif
     // NOLINTEND
 };

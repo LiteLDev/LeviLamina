@@ -18,16 +18,53 @@ class RouterEventing {
 public:
     // member variables
     // NOLINTBEGIN
-    ::ll::TypedStorage<8, 8, ::IScreenChangedEventing&>                         mScreenChangedEventing;
-    ::ll::TypedStorage<8, 24, ::Bedrock::NotNullNonOwnerPtr<::IClientInstance>> mClientInstance;
-    ::ll::TypedStorage<8, 8, ::Social::IGameConnectionInfoProvider&>            mGameConnectionInfoProvider;
+    ::IScreenChangedEventing&                        mScreenChangedEventing;
+    ::Bedrock::NotNullNonOwnerPtr<::IClientInstance> mClientInstance;
+    ::Social::IGameConnectionInfoProvider&           mGameConnectionInfoProvider;
+    // NOLINTEND
+
+public:
+    // member functions
+    // NOLINTBEGIN
+#if defined(LL_PLAT_A)
+    MCNAPI RouterEventing(
+        ::IScreenChangedEventing&                               screenChangedEventing,
+        ::Bedrock::NotNullNonOwnerPtr<::IClientInstance> const& clientInstance,
+        ::Social::IGameConnectionInfoProvider&                  gameConnectionInfoProvider
+    );
+#endif
+    // NOLINTEND
+
+public:
+    // special member functions without symbols
+    // NOLINTBEGIN
+#if defined(LL_PLAT_C)
+    RouterEventing(
+        ::IScreenChangedEventing&                               screenChangedEventing,
+        ::Bedrock::NotNullNonOwnerPtr<::IClientInstance> const& clientInstance,
+        ::Social::IGameConnectionInfoProvider&                  gameConnectionInfoProvider
+    );
+#endif
     // NOLINTEND
 
 public:
     // prevent constructor by default
+    // NOLINTBEGIN
     RouterEventing& operator=(RouterEventing const&);
-    RouterEventing(RouterEventing const&);
     RouterEventing();
+    // NOLINTEND
+
+public:
+    // constructor thunks
+    // NOLINTBEGIN
+#if defined(LL_PLAT_A)
+    MCNAPI void* $constructor(
+        ::IScreenChangedEventing&                               screenChangedEventing,
+        ::Bedrock::NotNullNonOwnerPtr<::IClientInstance> const& clientInstance,
+        ::Social::IGameConnectionInfoProvider&                  gameConnectionInfoProvider
+    );
+#endif
+    // NOLINTEND
 };
 
 } // namespace OreUI

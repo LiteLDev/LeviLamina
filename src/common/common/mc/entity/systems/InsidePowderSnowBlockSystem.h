@@ -8,11 +8,12 @@ struct TickingSystemWithInfo;
 // clang-format on
 
 namespace InsidePowderSnowBlockSystem {
+
 // functions
 // NOLINTBEGIN
 MCNAPI ::TickingSystemWithInfo createClientSideSpawnParticleSystem();
 
-MCNAPI ::TickingSystemWithInfo createServerSideClearFireSystem();
+LL_PLATVAL_CA(MCAPI, MCNAPI)::TickingSystemWithInfo createServerSideClearFireSystem();
 // NOLINTEND
 
 } // namespace InsidePowderSnowBlockSystem

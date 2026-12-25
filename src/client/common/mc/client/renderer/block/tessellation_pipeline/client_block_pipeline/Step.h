@@ -17,16 +17,30 @@ class Step {
 public:
     // member variables
     // NOLINTBEGIN
-    ::ll::TypedStorage<8, 8, uint64>         mStepId;
-    ::ll::TypedStorage<4, 12, ::SubChunkPos> mRenderChunkPos;
+    uint64        mStepId;
+    ::SubChunkPos mRenderChunkPos;
     // NOLINTEND
 
 public:
     // virtual functions
     // NOLINTBEGIN
+#if defined(LL_PLAT_C)
     virtual ~Step() = default;
+#endif
+
+#if defined(LL_PLAT_A)
+    virtual ~Step();
+#endif
 
     virtual ::ClientBlockPipeline::StepResult run(::ClientBlockPipeline::Inputs const& inputs) const = 0;
+    // NOLINTEND
+
+public:
+    // destructor thunk
+    // NOLINTBEGIN
+#if defined(LL_PLAT_A)
+    MCNAPI void $destructor();
+#endif
     // NOLINTEND
 };
 

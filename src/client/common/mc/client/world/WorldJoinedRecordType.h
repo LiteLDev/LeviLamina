@@ -5,9 +5,9 @@
 namespace World {
 
 enum class WorldJoinedRecordType : int {
-    Singleplayer = 0,
-    Multiplayer  = 1,
-    Realms       = 2,
+    singleplayer = 0,
+    multiplayer  = 1,
+    realms       = 2,
 };
 
 }

@@ -20,6 +20,7 @@ class CompoundTag;
 class Dimension;
 class Level;
 class NetworkIdentifier;
+class Player;
 class Vec2;
 class Vec3;
 struct CommandOriginIdentity;
@@ -29,8 +30,8 @@ class PlayerCommandOrigin : public ::CommandOrigin {
 public:
     // member variables
     // NOLINTBEGIN
-    ::ll::TypedStorage<8, 8, ::ActorUniqueID> mPlayerId;
-    ::ll::TypedStorage<8, 8, ::Level&>        mLevel;
+    ::ActorUniqueID mPlayerId;
+    ::Level&        mLevel;
     // NOLINTEND
 
 public:
@@ -40,7 +41,7 @@ public:
 public:
     // virtual functions
     // NOLINTBEGIN
-    virtual ~PlayerCommandOrigin() /*override*/ = default;
+    virtual ~PlayerCommandOrigin() /*override*/;
 
     virtual ::std::string const& getRequestId() const /*override*/;
 
@@ -84,49 +85,85 @@ public:
     // NOLINTEND
 
 public:
+    // member functions
+    // NOLINTBEGIN
+#if defined(LL_PLAT_A)
+    MCNAPI explicit PlayerCommandOrigin(::Player& origin);
+
+    MCNAPI PlayerCommandOrigin(::ActorUniqueID playerId, ::Level& level);
+#endif
+    // NOLINTEND
+
+public:
+    // special member functions without symbols
+    // NOLINTBEGIN
+#if !defined(LL_PLAT_A)
+    explicit PlayerCommandOrigin(::Player& origin);
+
+    PlayerCommandOrigin(::ActorUniqueID playerId, ::Level& level);
+#endif
+    // NOLINTEND
+
+public:
+    // prevent constructor by default
+    // NOLINTBEGIN
+    PlayerCommandOrigin& operator=(PlayerCommandOrigin const&);
+    PlayerCommandOrigin();
+    PlayerCommandOrigin(PlayerCommandOrigin const&);
+    // NOLINTEND
+
+public:
+    // constructor thunks
+    // NOLINTBEGIN
+#if defined(LL_PLAT_A)
+    MCNAPI void* $constructor(::Player& origin);
+
+    MCNAPI void* $constructor(::ActorUniqueID playerId, ::Level& level);
+#endif
+    // NOLINTEND
+
+public:
     // virtual function thunks
     // NOLINTBEGIN
-    MCFOLD ::std::string const& $getRequestId() const;
+    LL_PLATVAL_CA(MCFOLD, MCNAPI)::std::string const& $getRequestId() const;
 
-    MCAPI ::std::string $getName() const;
+    LL_PLATVAL_CA(MCAPI, MCNAPI)::std::string $getName() const;
 
-    MCAPI ::BlockPos $getBlockPosition() const;
+    LL_PLATVAL_CA(MCAPI, MCNAPI)::BlockPos $getBlockPosition() const;
 
-    MCAPI ::Vec3 $getWorldPosition() const;
+    LL_PLATVAL_CA(MCAPI, MCNAPI)::Vec3 $getWorldPosition() const;
 
-    MCAPI ::std::optional<::Vec2> $getRotation() const;
+    LL_PLATVAL_CA(MCAPI, MCNAPI)::std::optional<::Vec2> $getRotation() const;
 
-    MCFOLD ::Level* $getLevel() const;
+    LL_PLATVAL_CA(MCFOLD, MCNAPI)::Level* $getLevel() const;
 
-    MCAPI ::Dimension* $getDimension() const;
+    LL_PLATVAL_CA(MCAPI, MCNAPI)::Dimension* $getDimension() const;
 
-    MCAPI ::Actor* $getEntity() const;
+    LL_PLATVAL_CA(MCAPI, MCNAPI)::Actor* $getEntity() const;
 
-    MCAPI ::CommandPermissionLevel $getPermissionsLevel() const;
+    LL_PLATVAL_CA(MCAPI, MCNAPI)::CommandPermissionLevel $getPermissionsLevel() const;
 
-    MCAPI ::std::unique_ptr<::CommandOrigin> $clone() const;
+    LL_PLATVAL_CA(MCAPI, MCNAPI)::std::unique_ptr<::CommandOrigin> $clone() const;
 
-    MCAPI ::std::optional<::BlockPos> $getCursorHitBlockPos() const;
+    LL_PLATVAL_CA(MCAPI, MCNAPI)::std::optional<::BlockPos> $getCursorHitBlockPos() const;
 
-    MCAPI ::std::optional<::Vec3> $getCursorHitPos() const;
+    LL_PLATVAL_CA(MCAPI, MCNAPI)::std::optional<::Vec3> $getCursorHitPos() const;
 
-    MCAPI bool $canUseAbility(::AbilitiesIndex abilityIndex) const;
+    LL_PLATVAL_CA(MCAPI, MCNAPI) bool $canUseAbility(::AbilitiesIndex abilityIndex) const;
 
-    MCFOLD bool $isSelectorExpansionAllowed() const;
+    LL_PLATVAL_CA(MCFOLD, MCNAPI) bool $isSelectorExpansionAllowed() const;
 
-    MCAPI ::NetworkIdentifier const& $getSourceId() const;
+    LL_PLATVAL_CA(MCAPI, MCNAPI)::NetworkIdentifier const& $getSourceId() const;
 
-    MCAPI ::SubClientId $getSourceSubId() const;
+    LL_PLATVAL_CA(MCAPI, MCNAPI)::SubClientId $getSourceSubId() const;
 
-    MCAPI ::CommandOriginIdentity $getIdentity() const;
+    LL_PLATVAL_CA(MCAPI, MCNAPI)::CommandOriginIdentity $getIdentity() const;
 
-    MCFOLD ::CommandOriginType $getOriginType() const;
+    LL_PLATVAL_CA(MCFOLD, MCNAPI)::CommandOriginType $getOriginType() const;
 
-    MCAPI ::CompoundTag $serialize() const;
+    LL_PLATVAL_CA(MCAPI, MCNAPI)::CompoundTag $serialize() const;
 
-    MCFOLD bool $isValid() const;
-
-
+    LL_PLATVAL_CA(MCFOLD, MCNAPI) bool $isValid() const;
     // NOLINTEND
 
 public:

@@ -7,6 +7,7 @@
 
 // auto generated forward declare list
 // clang-format off
+class ActorFilterGroup;
 class LootTableContext;
 class Random;
 // clang-format on
@@ -15,14 +16,8 @@ class LootItemActorFilterCondition : public ::LootItemCondition {
 public:
     // member variables
     // NOLINTBEGIN
-    ::ll::UntypedStorage<8, 64> mUnkeffb87;
+    ::ll::UntypedStorage<8, 64> mUnkcd16e2;
     // NOLINTEND
-
-public:
-    // prevent constructor by default
-    LootItemActorFilterCondition& operator=(LootItemActorFilterCondition const&);
-    LootItemActorFilterCondition(LootItemActorFilterCondition const&);
-    LootItemActorFilterCondition();
 
 public:
     // virtual functions
@@ -30,5 +25,19 @@ public:
     virtual ::LootItemCondition::ConditionType getConditionType() const /*override*/;
 
     virtual bool _applies(::Random&, ::LootTableContext&) /*override*/;
+    // NOLINTEND
+
+public:
+    // special member functions without symbols
+    // NOLINTBEGIN
+    explicit LootItemActorFilterCondition(::ActorFilterGroup&&);
+    // NOLINTEND
+
+public:
+    // prevent constructor by default
+    // NOLINTBEGIN
+    LootItemActorFilterCondition& operator=(LootItemActorFilterCondition const&);
+    LootItemActorFilterCondition();
+    LootItemActorFilterCondition(LootItemActorFilterCondition const&);
     // NOLINTEND
 };

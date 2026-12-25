@@ -2,4 +2,7 @@
 
 #include "mc/_HeaderOutputPredefine.h"
 
-struct GrassPaletteAttributes {};
+// auto generated inclusion list
+#include "mc/world/level/biome/components/BiomeComponentBase.h"
+
+struct GrassPaletteAttributes : public ::BiomeComponentBase {};

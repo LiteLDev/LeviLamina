@@ -21,22 +21,24 @@ class DeviceDisplayInformationQuery : public ::OreUI::QueryBase<::OreUI::DeviceD
 public:
     // member variables
     // NOLINTBEGIN
-    ::ll::TypedStorage<8, 16, ::Bedrock::PubSub::Subscription>            mSplitScreenToken;
-    ::ll::TypedStorage<8, 16, ::Bedrock::PubSub::Subscription>            mGuiScaleChangedToken;
-    ::ll::TypedStorage<8, 16, ::Bedrock::PubSub::Subscription>            mGuiAccessibilityScalingToken;
-    ::ll::TypedStorage<8, 8, ::std::reference_wrapper<::AppPlatform>>     mAppPlatform;
-    ::ll::TypedStorage<8, 8, ::std::reference_wrapper<::IClientInstance>> mClient;
-    ::ll::TypedStorage<8, 176, ::OreUI::Property<int, int>>               mDisplayWidth;
-    ::ll::TypedStorage<8, 176, ::OreUI::Property<int, int>>               mDisplayHeight;
-    ::ll::TypedStorage<8, 176, ::OreUI::Property<int, int>>               mGuiScaleModifier;
-    ::ll::TypedStorage<8, 176, ::OreUI::Property<int, int>>               mGuiScaleBase;
-    ::ll::TypedStorage<8, 176, ::OreUI::Property<float, float>>           mPixelsPerMillimeter;
-    ::ll::TypedStorage<8, 176, ::OreUI::Property<bool, bool>>             mGuiAccessibilityScaling;
+    ::Bedrock::PubSub::Subscription             mSplitScreenToken;
+    ::Bedrock::PubSub::Subscription             mGuiScaleChangedToken;
+    ::Bedrock::PubSub::Subscription             mGuiAccessibilityScalingToken;
+    ::std::reference_wrapper<::AppPlatform>     mAppPlatform;
+    ::std::reference_wrapper<::IClientInstance> mClient;
+    ::OreUI::Property<int, int>                 mDisplayWidth;
+    ::OreUI::Property<int, int>                 mDisplayHeight;
+    ::OreUI::Property<int, int>                 mGuiScaleModifier;
+    ::OreUI::Property<int, int>                 mGuiScaleBase;
+    ::OreUI::Property<float, float>             mPixelsPerMillimeter;
+    ::OreUI::Property<bool, bool>               mGuiAccessibilityScaling;
     // NOLINTEND
 
 public:
-    // prevent constructor by default
-    DeviceDisplayInformationQuery();
+    // virtual functions
+    // NOLINTBEGIN
+    virtual ~DeviceDisplayInformationQuery() /*override*/ = default;
+    // NOLINTEND
 
 public:
     // member functions
@@ -48,9 +50,33 @@ public:
     // NOLINTEND
 
 public:
+    // prevent constructor by default
+    // NOLINTBEGIN
+    DeviceDisplayInformationQuery();
+    // NOLINTEND
+
+public:
     // constructor thunks
     // NOLINTBEGIN
-    MCNAPI void* $ctor(::OreUI::GameDependencies const& game, ::OreUI::ClientDependencies const& client);
+    MCNAPI void* $constructor(::OreUI::GameDependencies const& game, ::OreUI::ClientDependencies const& client);
+    // NOLINTEND
+
+public:
+    // destructor thunk
+    // NOLINTBEGIN
+#if defined(LL_PLAT_A)
+    MCNAPI void $destructor();
+#endif
+    // NOLINTEND
+
+public:
+    // vftables
+    // NOLINTBEGIN
+#if defined(LL_PLAT_A)
+    MCNAPI static void** $vftable();
+
+    MCNAPI static void** $vftableForPropertyObject();
+#endif
     // NOLINTEND
 };
 

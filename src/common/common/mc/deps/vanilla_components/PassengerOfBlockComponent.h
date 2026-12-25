@@ -9,6 +9,6 @@ struct PassengerOfBlockComponent {
 public:
     // member variables
     // NOLINTBEGIN
-    ::ll::TypedStorage<4, 36, ::PassengerOfBlockArguments> mPassengerOfBlockArguments;
+    ::PassengerOfBlockArguments mPassengerOfBlockArguments;
     // NOLINTEND
 };

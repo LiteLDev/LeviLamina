@@ -9,27 +9,33 @@ struct CameraAimAssistDataRegistryDirtyComponent {
 public:
     // member variables
     // NOLINTBEGIN
-    ::ll::TypedStorage<8, 64, ::std::unordered_set<::HashedString>> mDirtyPresets;
-    ::ll::TypedStorage<8, 64, ::std::unordered_set<::HashedString>> mDirtyCategories;
+    ::std::unordered_set<::HashedString> mDirtyPresets;
+    ::std::unordered_set<::HashedString> mDirtyCategories;
     // NOLINTEND
-
-public:
-    // prevent constructor by default
-    CameraAimAssistDataRegistryDirtyComponent& operator=(CameraAimAssistDataRegistryDirtyComponent const&);
-    CameraAimAssistDataRegistryDirtyComponent(CameraAimAssistDataRegistryDirtyComponent const&);
-    CameraAimAssistDataRegistryDirtyComponent();
 
 public:
     // member functions
     // NOLINTBEGIN
-    MCNAPI ::CameraAimAssistDataRegistryDirtyComponent& operator=(::CameraAimAssistDataRegistryDirtyComponent&&);
-
     MCNAPI ~CameraAimAssistDataRegistryDirtyComponent();
+
+#if !defined(LL_PLAT_A)
+    MCNAPI ::CameraAimAssistDataRegistryDirtyComponent& operator=(::CameraAimAssistDataRegistryDirtyComponent&&);
+#endif
+    // NOLINTEND
+
+public:
+    // prevent constructor by default
+    // NOLINTBEGIN
+#if !defined(LL_PLAT_A)
+    CameraAimAssistDataRegistryDirtyComponent& operator=(CameraAimAssistDataRegistryDirtyComponent const&);
+    CameraAimAssistDataRegistryDirtyComponent();
+    CameraAimAssistDataRegistryDirtyComponent(CameraAimAssistDataRegistryDirtyComponent const&);
+#endif
     // NOLINTEND
 
 public:
     // destructor thunk
     // NOLINTBEGIN
-    MCNAPI void $dtor();
+    MCNAPI void $destructor();
     // NOLINTEND
 };

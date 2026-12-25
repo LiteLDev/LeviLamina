@@ -17,38 +17,36 @@ public:
     public:
         // member variables
         // NOLINTBEGIN
-        ::ll::UntypedStorage<8, 32> mUnk3a195a;
-        ::ll::UntypedStorage<8, 48> mUnk4143be;
+        ::ll::UntypedStorage<8, LL_PLATVAL_CA(32, 24)> mUnk4a5f02;
+        ::ll::UntypedStorage<8, LL_PLATVAL_CA(48, 40)> mUnk732fae;
         // NOLINTEND
-
-    public:
-        // prevent constructor by default
-        SoundEvent& operator=(SoundEvent const&);
-        SoundEvent(SoundEvent const&);
-        SoundEvent();
 
     public:
         // member functions
         // NOLINTBEGIN
-#ifdef LL_PLAT_C
         MCNAPI ~SoundEvent();
-#endif
+        // NOLINTEND
+
+    public:
+        // prevent constructor by default
+        // NOLINTBEGIN
+        SoundEvent& operator=(SoundEvent const&);
+        SoundEvent();
+        SoundEvent(SoundEvent const&);
         // NOLINTEND
 
     public:
         // destructor thunk
         // NOLINTBEGIN
-#ifdef LL_PLAT_C
-        MCNAPI void $dtor();
-#endif
+        MCNAPI void $destructor();
         // NOLINTEND
     };
 
 public:
     // member variables
     // NOLINTBEGIN
-    ::ll::TypedStorage<8, 24, ::std::vector<::AudioEmitterComponent::SoundEvent>> mNewEventsToPlay;
-    ::ll::TypedStorage<4, 8, ::std::optional<float>>                              mMaxRange;
-    ::ll::TypedStorage<4, 8, ::std::optional<::SoundPriority>>                    mPriorityOverride;
+    ::std::vector<::AudioEmitterComponent::SoundEvent> mNewEventsToPlay;
+    ::std::optional<float>                             mMaxRange;
+    ::std::optional<::SoundPriority>                   mPriorityOverride;
     // NOLINTEND
 };

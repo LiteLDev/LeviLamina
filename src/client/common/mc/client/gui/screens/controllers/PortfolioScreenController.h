@@ -4,7 +4,6 @@
 
 // auto generated inclusion list
 #include "mc/client/gui/screens/controllers/ClientInstanceScreenController.h"
-#include "mc/deps/core/file/PathBuffer.h"
 
 // auto generated forward declare list
 // clang-format off
@@ -12,9 +11,10 @@ class ClientInstanceScreenModel;
 class ImageExportSubController;
 class PortfolioScreenManager;
 class UIPropertyBag;
-struct PhotoRecord;
 namespace Core { class Path; }
+namespace Core { template <typename T0> class PathBuffer; }
 namespace Json { class Value; }
+struct PhotoRecord;
 // clang-format on
 
 class PortfolioScreenController : public ::ClientInstanceScreenController {
@@ -31,24 +31,20 @@ public:
 public:
     // member variables
     // NOLINTBEGIN
-    ::ll::TypedStorage<8, 8, ::std::unique_ptr<::PortfolioScreenManager>>                 mPortfolioScreenManager;
-    ::ll::TypedStorage<8, 24, ::std::vector<::Core::PathBuffer<::std::string>>>           mScreenshots;
-    ::ll::TypedStorage<8, 24, ::std::vector<::PhotoRecord>>                               mPhotoRecords;
-    ::ll::TypedStorage<1, 1, ::PortfolioScreenController::PortfolioView>                  mCurrentView;
-    ::ll::TypedStorage<4, 4, int>                                                         mCurrentPage;
-    ::ll::TypedStorage<4, 4, int>                                                         mLastPage;
-    ::ll::TypedStorage<8, 16, ::std::weak_ptr<::ImageExportSubController>>                mImageExportSubController;
-    ::ll::TypedStorage<8, 64, ::std::function<bool(::std::string&, ::Core::Path const&)>> mImageMetaDataLoader;
+    ::std::unique_ptr<::PortfolioScreenManager>                mPortfolioScreenManager;
+    ::std::vector<::Core::PathBuffer<::std::string>>           mScreenshots;
+    ::std::vector<::PhotoRecord>                               mPhotoRecords;
+    ::PortfolioScreenController::PortfolioView                 mCurrentView;
+    int                                                        mCurrentPage;
+    int                                                        mLastPage;
+    ::std::weak_ptr<::ImageExportSubController>                mImageExportSubController;
+    ::std::function<bool(::std::string&, ::Core::Path const&)> mImageMetaDataLoader;
     // NOLINTEND
-
-public:
-    // prevent constructor by default
-    PortfolioScreenController();
 
 public:
     // virtual functions
     // NOLINTBEGIN
-    virtual ~PortfolioScreenController() /*override*/ = default;
+    virtual ~PortfolioScreenController() /*override*/;
 
     virtual void onOpen() /*override*/;
 
@@ -64,13 +60,21 @@ public:
     // NOLINTBEGIN
     MCNAPI explicit PortfolioScreenController(::std::shared_ptr<::ClientInstanceScreenModel> model);
 
+#if defined(LL_PLAT_C)
     MCNAPI void _createPhotoItem(uint64 index);
+#endif
 
     MCNAPI void _deletePhoto(uint64 index);
 
     MCNAPI void _loadCaptionIfUnloaded(::PhotoRecord& record);
 
     MCNAPI void _saveCaptions(bool forceSaveAll);
+    // NOLINTEND
+
+public:
+    // prevent constructor by default
+    // NOLINTBEGIN
+    PortfolioScreenController();
     // NOLINTEND
 
 public:
@@ -82,7 +86,15 @@ public:
 public:
     // constructor thunks
     // NOLINTBEGIN
-    MCNAPI void* $ctor(::std::shared_ptr<::ClientInstanceScreenModel> model);
+    MCNAPI void* $constructor(::std::shared_ptr<::ClientInstanceScreenModel> model);
+    // NOLINTEND
+
+public:
+    // destructor thunk
+    // NOLINTBEGIN
+#if defined(LL_PLAT_A)
+    MCNAPI void $destructor();
+#endif
     // NOLINTEND
 
 public:
@@ -95,5 +107,15 @@ public:
     MCNAPI bool $_isStillValid() const;
 
     MCNAPI void $addStaticScreenVars(::Json::Value& globalVars);
+    // NOLINTEND
+
+public:
+    // vftables
+    // NOLINTBEGIN
+#if defined(LL_PLAT_A)
+    MCNAPI static void** $vftable();
+
+    MCNAPI static void** $vftableForEnableNonOwnerReferences();
+#endif
     // NOLINTEND
 };

@@ -3,6 +3,7 @@
 #include "mc/_HeaderOutputPredefine.h"
 
 // auto generated inclusion list
+#include "mc/world/level/block/BlockType.h"
 #include "mc/world/level/block/FallingBlock.h"
 
 // auto generated forward declare list
@@ -21,10 +22,6 @@ namespace mce { class Color; }
 
 class ConcretePowderBlock : public ::FallingBlock {
 public:
-    // prevent constructor by default
-    ConcretePowderBlock();
-
-public:
     // virtual functions
     // NOLINTBEGIN
     virtual ::mce::Color getDustColor(::Block const& block) const /*override*/;
@@ -37,6 +34,8 @@ public:
     virtual bool shouldStopFalling(::Actor& entity) const /*override*/;
 
     virtual ::ItemInstance asItemInstance(::Block const& block, ::BlockActor const*) const /*override*/;
+
+    virtual ~ConcretePowderBlock() /*override*/ = default;
     // NOLINTEND
 
 public:
@@ -50,18 +49,24 @@ public:
     // NOLINTEND
 
 public:
+    // prevent constructor by default
+    // NOLINTBEGIN
+    ConcretePowderBlock();
+    // NOLINTEND
+
+public:
     // static functions
     // NOLINTBEGIN
-    MCAPI static bool _isTouchingWater(::BlockSource const& region, ::BlockPos const& pos);
+    LL_PLATVAL_CA(MCAPI, MCNAPI) static bool _isTouchingWater(::BlockSource const& region, ::BlockPos const& pos);
 
-    MCAPI static bool
-    _tryTouchWater(::BlockSource& region, ::BlockPos const& pos, ::std::optional<::HashedString> name);
+    LL_PLATVAL_CA(MCAPI, MCNAPI)
+    static bool _tryTouchWater(::BlockSource& region, ::BlockPos const& pos, ::std::optional<::HashedString> name);
     // NOLINTEND
 
 public:
     // constructor thunks
     // NOLINTBEGIN
-    MCNAPI void* $ctor(::std::string const& nameId, int id);
+    MCNAPI void* $constructor(::std::string const& nameId, int id);
     // NOLINTEND
 
 public:
@@ -76,8 +81,6 @@ public:
     MCNAPI bool $shouldStopFalling(::Actor& entity) const;
 
     MCNAPI ::ItemInstance $asItemInstance(::Block const& block, ::BlockActor const*) const;
-
-
     // NOLINTEND
 
 public:

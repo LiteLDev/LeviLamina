@@ -27,6 +27,8 @@ public:
     // clang-format on
 
     // PlayerLocationSender inner types define
+    using OptionalPosition = ::std::optional<::Vec3>;
+
     struct ActorUniqueIDCompare {};
 
     struct ActorUniqueIDPairCompare {};
@@ -35,50 +37,54 @@ public:
     public:
         // member variables
         // NOLINTBEGIN
-        ::ll::TypedStorage<4, 16, ::std::optional<::Vec3>> mPosition;
-        ::ll::TypedStorage<4, 4, ::DimensionType>          mDimension;
-        ::ll::TypedStorage<1, 1, bool>                     mIsSpectator;
+        ::std::optional<::Vec3> mPosition;
+        ::DimensionType         mDimension;
+        bool                    mIsSpectator;
         // NOLINTEND
     };
-
-    using OptionalPosition = ::std::optional<::Vec3>;
 
 public:
     // member variables
     // NOLINTBEGIN
-    ::ll::TypedStorage<
-        8,
-        48,
-        ::brstd::flat_map<
-            ::ActorUniqueID,
-            ::PlayerLocationSender::PlayerLocationData,
-            ::PlayerLocationSender::ActorUniqueIDCompare,
-            ::std::vector<::ActorUniqueID>,
-            ::std::vector<::PlayerLocationSender::PlayerLocationData>>>
+    ::brstd::flat_map<
+        ::ActorUniqueID,
+        ::PlayerLocationSender::PlayerLocationData,
+        ::PlayerLocationSender::ActorUniqueIDCompare,
+        ::std::vector<::ActorUniqueID>,
+        ::std::vector<::PlayerLocationSender::PlayerLocationData>>
         mCurrentPlayerLocationData;
-    ::ll::TypedStorage<
-        8,
-        48,
-        ::brstd::flat_map<
-            ::std::pair<::ActorUniqueID, ::ActorUniqueID>,
-            ::std::optional<::Vec3>,
-            ::PlayerLocationSender::ActorUniqueIDPairCompare,
-            ::std::vector<::std::pair<::ActorUniqueID, ::ActorUniqueID>>,
-            ::std::vector<::std::optional<::Vec3>>>>
-                                                                          mSentPlayerData;
-    ::ll::TypedStorage<8, 24, ::Bedrock::NonOwnerPointer<::PacketSender>> mPacketSender;
-    ::ll::TypedStorage<4, 4, float>                                       mSimulationDistance;
+    ::brstd::flat_map<
+        ::std::pair<::ActorUniqueID, ::ActorUniqueID>,
+        ::std::optional<::Vec3>,
+        ::PlayerLocationSender::ActorUniqueIDPairCompare,
+        ::std::vector<::std::pair<::ActorUniqueID, ::ActorUniqueID>>,
+        ::std::vector<::std::optional<::Vec3>>>
+                                               mSentPlayerData;
+    ::Bedrock::NonOwnerPointer<::PacketSender> mPacketSender;
+    float                                      mSimulationDistance;
     // NOLINTEND
 
 public:
     // member functions
     // NOLINTBEGIN
-    MCNAPI void _forEachClientPlayerPair(
+#if defined(LL_PLAT_A)
+    MCNAPI PlayerLocationSender(
+        ::PacketSender& packetSender,
+        int             simulationDistanceChunks,
+        float           simulationDistanceMultiplyFactor
+    );
+#endif
+
+    MCNAPI ~PlayerLocationSender();
+
+    LL_PLATVAL_CA(MCAPI, MCNAPI)
+    void _forEachClientPlayerPair(
         ::std::vector<::WeakEntityRef> const&                                                           gameplayUsers,
         ::std::function<void(::UserEntityIdentifierComponent const&, ::Player const&, ::Player const&)> action
     );
 
-    MCAPI bool _shouldSendPositionPacket(
+    LL_PLATVAL_CA(MCAPI, MCNAPI)
+    bool _shouldSendPositionPacket(
         ::Vec3 const&                                     viewingPlayerPosition,
         ::DimensionType const&                            viewingPlayerDimension,
         bool                                              viewingPlayerIsSpectator,
@@ -87,11 +93,52 @@ public:
     ) const;
 
     MCNAPI void _updatePlayerData(::Player const& player);
+
+#if defined(LL_PLAT_A)
+    MCNAPI void checkPlayerPairsAndMaybeSendPackets(::std::vector<::WeakEntityRef> const& gameplayUsers);
+
+    MCNAPI void sendPacketsHidingAllPlayers(::std::vector<::WeakEntityRef> const& gameplayUsers);
+
+    MCNAPI void updatePlayersData(::std::vector<::WeakEntityRef> const& gameplayUsers);
+#endif
+    // NOLINTEND
+
+public:
+    // special member functions without symbols
+    // NOLINTBEGIN
+#if !defined(LL_PLAT_A)
+    PlayerLocationSender(
+        ::PacketSender& packetSender,
+        int             simulationDistanceChunks,
+        float           simulationDistanceMultiplyFactor
+    );
+#endif
+    // NOLINTEND
+
+public:
+    // prevent constructor by default
+    // NOLINTBEGIN
+    PlayerLocationSender();
     // NOLINTEND
 
 public:
     // static variables
     // NOLINTBEGIN
     MCNAPI static ::PlayerLocationSender::PlayerLocationData const& NULL_PLAYER_LOCATION_DATA();
+    // NOLINTEND
+
+public:
+    // constructor thunks
+    // NOLINTBEGIN
+#if defined(LL_PLAT_A)
+    MCNAPI void*
+    $constructor(::PacketSender& packetSender, int simulationDistanceChunks, float simulationDistanceMultiplyFactor);
+#endif
+    // NOLINTEND
+
+public:
+    // destructor thunk
+    // NOLINTBEGIN
+    MCNAPI void $destructor();
     // NOLINTEND
 };

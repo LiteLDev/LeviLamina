@@ -26,33 +26,31 @@ struct VariantParameterList;
 class Guardian : public ::Monster {
 public:
     // Guardian inner types define
+#if !defined(LL_PLAT_A)
     using DataFlagIdType = schar;
+#endif
 
 public:
     // member variables
     // NOLINTBEGIN
-    ::ll::TypedStorage<8, 32, ::std::string>  ATTACK_SOUND;
-    ::ll::TypedStorage<4, 4, float>           ELDER_SIZE_SCALE;
-    ::ll::TypedStorage<4, 4, int>             FLAG_MOVING;
-    ::ll::TypedStorage<4, 4, int>             FLAG_ELDER;
-    ::ll::TypedStorage<4, 12, ::Vec3>         startPos;
-    ::ll::TypedStorage<8, 8, ::Mob*>          clientSideCachedAttackTarget;
-    ::ll::TypedStorage<4, 4, int>             clientSideAttackTime;
-    ::ll::TypedStorage<1, 1, bool>            clientSideTouchedGround;
-    ::ll::TypedStorage<8, 8, ::ActorUniqueID> mAttackTargetId;
-    ::ll::TypedStorage<1, 1, bool>            mElderGhost;
-    ::ll::TypedStorage<8, 8, uint64>          mLaserLoop;
-    ::ll::TypedStorage<8, 8, ::ActorUniqueID> mEyeTarget;
+    ::std::string   ATTACK_SOUND;
+    float           ELDER_SIZE_SCALE;
+    int             FLAG_MOVING;
+    int             FLAG_ELDER;
+    ::Vec3          startPos;
+    ::Mob*          clientSideCachedAttackTarget;
+    int             clientSideAttackTime;
+    bool            clientSideTouchedGround;
+    ::ActorUniqueID mAttackTargetId;
+    bool            mElderGhost;
+    uint64          mLaserLoop;
+    ::ActorUniqueID mEyeTarget;
     // NOLINTEND
-
-public:
-    // prevent constructor by default
-    Guardian();
 
 public:
     // virtual functions
     // NOLINTBEGIN
-    virtual ~Guardian() /*override*/ = default;
+    virtual ~Guardian() /*override*/;
 
     virtual void reloadHardcoded(::ActorInitializationMethod method, ::VariantParameterList const& params) /*override*/;
 
@@ -83,25 +81,59 @@ public:
         ::EntityContext&                   entityContext
     );
 
+#if defined(LL_PLAT_A)
+    MCNAPI float getAttackAnimationScale(float a);
+
+    MCNAPI int getAttackDuration();
+#endif
+
     MCNAPI ::Vec3 getMoveEyeVector();
+
+#if defined(LL_PLAT_A)
+    MCNAPI ::Actor* getTargetEntity() const;
+
+    MCNAPI bool isElder() const;
+
+    MCNAPI bool isElderGhost() const;
+#endif
 
     MCNAPI void preAiStep();
 
     MCNAPI void registerLoopingSounds();
 
-#ifdef LL_PLAT_C
+#if defined(LL_PLAT_A)
+    MCNAPI void setAttackTime(int time);
+
+    MCNAPI void setElder(bool value);
+#endif
+
+#if !defined(LL_PLAT_S)
     MCNAPI void setElderGhost();
 #endif
     // NOLINTEND
 
 public:
+    // prevent constructor by default
+    // NOLINTBEGIN
+    Guardian();
+    // NOLINTEND
+
+public:
     // constructor thunks
     // NOLINTBEGIN
-    MCNAPI void* $ctor(
+    MCNAPI void* $constructor(
         ::ActorDefinitionGroup*            definitions,
         ::ActorDefinitionIdentifier const& definitionName,
         ::EntityContext&                   entityContext
     );
+    // NOLINTEND
+
+public:
+    // destructor thunk
+    // NOLINTBEGIN
+#if defined(LL_PLAT_A)
+    MCNAPI void $destructor();
+#endif
     // NOLINTEND
 
 public:
@@ -111,7 +143,7 @@ public:
 
     MCNAPI void $reloadHardcodedClient(::ActorInitializationMethod method);
 
-    MCNAPI bool $checkSpawnRules(bool fromSpawner);
+    LL_PLATVAL_CA(MCAPI, MCNAPI) bool $checkSpawnRules(bool fromSpawner);
 
     MCNAPI void $setTarget(::Actor* target);
 
@@ -125,7 +157,13 @@ public:
 
     MCNAPI ::ActorHurtResult
     $_hurt(::ActorDamageSource const& source, float damage, ::HurtParameters const& hurtParameters);
+    // NOLINTEND
 
-
+public:
+    // vftables
+    // NOLINTBEGIN
+#if defined(LL_PLAT_A)
+    MCNAPI static void** $vftable();
+#endif
     // NOLINTEND
 };

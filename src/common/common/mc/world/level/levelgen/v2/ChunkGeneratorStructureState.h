@@ -19,16 +19,18 @@ struct ChunkGeneratorStructureState {
 public:
     // member variables
     // NOLINTBEGIN
-    ::ll::TypedStorage<8, 8, int64>                                                                 mLevelSeed;
-    ::ll::TypedStorage<8, 8, int64>                                                                 mRingsSeed;
-    ::ll::TypedStorage<8, 8, uint64>                                                                mMaxStructureCount;
-    ::ll::TypedStorage<8, 24, ::std::vector<::std::shared_ptr<::br::worldgen::StructureSet const>>> mPossibleStructures;
+    int64                                                                mLevelSeed;
+    int64                                                                mRingsSeed;
+    uint64                                                               mMaxStructureCount;
+    ::std::vector<::std::shared_ptr<::br::worldgen::StructureSet const>> mPossibleStructures;
     // NOLINTEND
 
 public:
     // member functions
     // NOLINTBEGIN
-    MCNAPI ::std::optional<::BlockPos> findNearestStructureFeature(
+    LL_PLATVAL_CA(MCAPI, MCNAPI) ~ChunkGeneratorStructureState();
+
+    LL_PLATVAL_CA(MCAPI, MCNAPI)::std::optional<::BlockPos> findNearestStructureFeature(
         ::Dimension&         dimension,
         ::HashedString       feature,
         ::BlockPos const&    origin,
@@ -36,30 +38,34 @@ public:
         bool                 mustBeInNewChunks,
         int                  searchRadiusCells
     ) const;
-
-    MCAPI ~ChunkGeneratorStructureState();
     // NOLINTEND
 
 public:
     // static functions
     // NOLINTBEGIN
-    MCAPI static ::br::worldgen::ChunkGeneratorStructureState createFlat(
+    LL_PLATVAL_CA(MCAPI, MCNAPI)
+    static ::br::worldgen::ChunkGeneratorStructureState createFlat(
         int64                                                                levelSeed,
         ::BiomeSource const&                                                 biomeSource,
         ::std::vector<::std::shared_ptr<::br::worldgen::StructureSet const>> structureOverrides
     );
 
-    MCAPI static ::br::worldgen::ChunkGeneratorStructureState createNormal(
+    LL_PLATVAL_CA(MCAPI, MCNAPI)
+    static ::br::worldgen::ChunkGeneratorStructureState createNormal(
         int64                                       levelSeed,
         ::BiomeSource const&                        biomeSource,
         ::br::worldgen::StructureSetRegistry const& allStructures
     );
+
+#if defined(LL_PLAT_A)
+    MCNAPI static ::br::worldgen::ChunkGeneratorStructureState createVoid(int64 levelSeed);
+#endif
     // NOLINTEND
 
 public:
     // destructor thunk
     // NOLINTBEGIN
-    MCAPI void $dtor();
+    LL_PLATVAL_CA(MCAPI, MCNAPI) void $destructor();
     // NOLINTEND
 };
 

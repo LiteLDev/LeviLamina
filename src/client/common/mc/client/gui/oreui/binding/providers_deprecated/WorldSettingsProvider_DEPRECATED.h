@@ -15,14 +15,16 @@
 // clang-format off
 class IContentKeyProvider;
 class ILevelListCache;
+class IMinecraftGame;
 class MainMenuScreenController;
 class MainMenuScreenModel;
 class OreUIResourcePackFacet;
 class TrialManager;
 class WorldTemplateLoader;
 class WorldTemplateManager;
-struct ContentViews;
+namespace OreUI { class Router; }
 namespace Social { class IUserManager; }
+struct ContentViews;
 // clang-format on
 
 namespace OreUI {
@@ -30,81 +32,149 @@ namespace OreUI {
 class WorldSettingsProvider_DEPRECATED {
 public:
     // WorldSettingsProvider_DEPRECATED inner types define
+    enum class StartLoadingTemplateResult : int {
+        Ok              = 0,
+        MissingTemplate = 1,
+    };
+
     enum class TemplateLoadingState : int {
         InProgress = 0,
         Done       = 1,
         Error      = 2,
     };
 
-    enum class StartLoadingTemplateResult : int {
-        Ok              = 0,
-        MissingTemplate = 1,
-    };
-
 public:
     // member variables
     // NOLINTBEGIN
-    ::ll::TypedStorage<8, 1712, ::LevelDataWrapper>                                       mLevelDataWrapper;
-    ::ll::TypedStorage<8, 1712, ::LevelDataWrapper>                                       mDefaultLevelDataWrapper;
-    ::ll::TypedStorage<8, 8, ::TrialManager const&>                                       mTrialManager;
-    ::ll::TypedStorage<8, 2472, ::WorldCreationHelper>                                    mWorldCreator;
-    ::ll::TypedStorage<8, 328, ::OreUI::LevelDataBindings>                                mLevelDataBindings;
-    ::ll::TypedStorage<8, 328, ::OreUI::LevelDataBindings>                                mDefaultLevelDataBindings;
-    ::ll::TypedStorage<8, 848, ::LevelSummary>                                            mLevelSummary;
-    ::ll::TypedStorage<8, 112, ::WorldSettingsRules>                                      mWorldSettingsRules;
-    ::ll::TypedStorage<8, 32, ::std::string>                                              mWorldPreviewImagePath;
-    ::ll::TypedStorage<1, 1, bool>                                                        mIsWorldCreated;
-    ::ll::TypedStorage<8, 16, ::std::shared_ptr<::MainMenuScreenController>>              mMainMenuScreenController;
-    ::ll::TypedStorage<8, 16, ::std::shared_ptr<::MainMenuScreenModel>>                   mMainMenuScreenModel;
-    ::ll::TypedStorage<8, 16, ::std::shared_ptr<::OreUIResourcePackFacet>>                mResourcePackFacet;
-    ::ll::TypedStorage<8, 8, ::std::unique_ptr<::WorldTemplateLoader>>                    mWorldTemplateLoader;
-    ::ll::TypedStorage<8, 8, ::ILevelListCache&>                                          mLevelListCache;
-    ::ll::TypedStorage<8, 24, ::Bedrock::NotNullNonOwnerPtr<::IContentKeyProvider const>> mKeyProvider;
-    ::ll::TypedStorage<8, 8, ::Social::IUserManager&>                                     mUserManager;
-    ::ll::TypedStorage<8, 24, ::Bedrock::NotNullNonOwnerPtr<::WorldTemplateManager>>      mWorldTemplateManager;
-    ::ll::TypedStorage<4, 4, int>                                                         mAmountOfScenesOnStack;
-    ::ll::TypedStorage<1, 1, bool>                                                        mHasBeenReset;
-    ::ll::TypedStorage<1, 1, bool>                                                        mIsDirty;
-    ::ll::TypedStorage<1, 1, bool>                                                        mNextFrameDirty;
-    ::ll::TypedStorage<1, 1, bool>                                                        mReloadInitialTemplate;
-    ::ll::TypedStorage<1, 1, bool>                                                        mTemplateLoadingComplete;
-    ::ll::TypedStorage<1, 1, bool>                                                        mInitializeResourcePacks;
-    ::ll::TypedStorage<1, 1, bool>                                                        mRestoreSelectedResourcePacks;
-    ::ll::TypedStorage<1, 1, bool>                                                        isRealmsSubscriptionActive;
-    ::ll::TypedStorage<1, 1, bool> mNeedToReloadTemplateAndResourcePacksWhenGoingBackToCNW;
-    ::ll::TypedStorage<1, 1, bool> mHasUserChangedPacks;
-    ::ll::TypedStorage<1, 1, bool> mSnapshotIsPacksEnabled;
-    ::ll::TypedStorage<8, 16, ::std::shared_ptr<::ContentViews>> mSnapshotTexturePackViews;
-    ::ll::TypedStorage<8, 16, ::std::shared_ptr<::ContentViews>> mSnapshotBehaviourPackViews;
-    ::ll::TypedStorage<8, 24, ::std::vector<uint64>>             mSnapshotTexturePacksIDs;
-    ::ll::TypedStorage<8, 24, ::std::vector<uint64>>             mSnapshotBehaviourPacksIDs;
-    ::ll::TypedStorage<8, 16, ::Bedrock::PubSub::Subscription>   mOnRouteChangedSubscription;
+    ::LevelDataWrapper                                         mLevelDataWrapper;
+    ::LevelDataWrapper                                         mDefaultLevelDataWrapper;
+    ::TrialManager const&                                      mTrialManager;
+    ::WorldCreationHelper                                      mWorldCreator;
+    ::OreUI::LevelDataBindings                                 mLevelDataBindings;
+    ::OreUI::LevelDataBindings                                 mDefaultLevelDataBindings;
+    ::LevelSummary                                             mLevelSummary;
+    ::WorldSettingsRules                                       mWorldSettingsRules;
+    ::std::string                                              mWorldPreviewImagePath;
+    bool                                                       mIsWorldCreated;
+    ::std::shared_ptr<::MainMenuScreenController>              mMainMenuScreenController;
+    ::std::shared_ptr<::MainMenuScreenModel>                   mMainMenuScreenModel;
+    ::std::shared_ptr<::OreUIResourcePackFacet>                mResourcePackFacet;
+    ::std::unique_ptr<::WorldTemplateLoader>                   mWorldTemplateLoader;
+    ::ILevelListCache&                                         mLevelListCache;
+    ::Bedrock::NotNullNonOwnerPtr<::IContentKeyProvider const> mKeyProvider;
+    ::Social::IUserManager&                                    mUserManager;
+    ::Bedrock::NotNullNonOwnerPtr<::WorldTemplateManager>      mWorldTemplateManager;
+    int                                                        mAmountOfScenesOnStack;
+    bool                                                       mHasBeenReset;
+    bool                                                       mIsDirty;
+    bool                                                       mNextFrameDirty;
+    bool                                                       mReloadInitialTemplate;
+    bool                                                       mTemplateLoadingComplete;
+    bool                                                       mInitializeResourcePacks;
+    bool                                                       mRestoreSelectedResourcePacks;
+    bool                                                       isRealmsSubscriptionActive;
+    bool                                                       mNeedToReloadTemplateAndResourcePacksWhenGoingBackToCNW;
+    bool                                                       mHasUserChangedPacks;
+    bool                                                       mSnapshotIsPacksEnabled;
+    ::std::shared_ptr<::ContentViews>                          mSnapshotTexturePackViews;
+    ::std::shared_ptr<::ContentViews>                          mSnapshotBehaviourPackViews;
+    ::std::vector<uint64>                                      mSnapshotTexturePacksIDs;
+    ::std::vector<uint64>                                      mSnapshotBehaviourPacksIDs;
+    ::Bedrock::PubSub::Subscription                            mOnRouteChangedSubscription;
     // NOLINTEND
-
-public:
-    // prevent constructor by default
-    WorldSettingsProvider_DEPRECATED& operator=(WorldSettingsProvider_DEPRECATED const&);
-    WorldSettingsProvider_DEPRECATED(WorldSettingsProvider_DEPRECATED const&);
-    WorldSettingsProvider_DEPRECATED();
 
 public:
     // member functions
     // NOLINTBEGIN
     MCNAPI bool arePacksDifferentFromSnapshotPacks() const;
 
+#if defined(LL_PLAT_A)
+    MCNAPI bool consumeDirtyFlag();
+
+    MCNAPI bool consumeInitializeResourcePacksFlag();
+
+    MCNAPI bool consumeReloadInitialTemplate();
+
+    MCNAPI bool consumeResetFlag();
+
+    MCNAPI bool consumeRestoreSelectedResourcePacksFlag();
+
+    MCNAPI bool getHasNonAddonBehaviourPack() const;
+
+    MCNAPI ::std::string getInitialLoadTemplateID();
+
+    MCNAPI ::OreUI::LevelDataBindings& getLevelDataBindings();
+
+    MCNAPI ::LevelSummary& getLevelSummary();
+
+    MCNAPI ::std::shared_ptr<::MainMenuScreenController> getMainMenuScreenController() const;
+
+    MCNAPI ::std::shared_ptr<::MainMenuScreenModel> getMainMenuScreenModel() const;
+
+    MCNAPI bool getTemplateLoadingCompletedFlag() const;
+
+    MCNAPI ::WorldCreationHelper& getWorldCreationHelper();
+
+    MCNAPI ::std::string const& getWorldPreviewImagePath() const;
+
+    MCNAPI ::WorldSettingsRules& getWorldSettingsRules();
+
+    MCNAPI bool isFromWorldTemplate() const;
+#endif
+
     MCNAPI void reset();
 
     MCNAPI void saveResourcePacksSnapshot();
+
+#if defined(LL_PLAT_A)
+    MCNAPI void saveSettingsSnapshot();
+#endif
 
     MCNAPI void setContentViews(
         ::std::shared_ptr<::ContentViews> texturePackViews,
         ::std::shared_ptr<::ContentViews> behaviorPackViews
     );
 
+#if defined(LL_PLAT_A)
+    MCNAPI void setEditorWorldCreationFlag(bool brandNewWorld);
+
+    MCNAPI void setHasNonAddonBehaviourPack(bool value);
+
+    MCNAPI void setWorldCreated(bool worldCreated);
+
+    MCNAPI void setWorldPreviewImagePath(::std::string const& worldPreviewImagePath);
+#endif
+
     MCNAPI ::OreUI::WorldSettingsProvider_DEPRECATED::StartLoadingTemplateResult
     startLoadingTemplate(::std::string const& worldTemplateId);
 
     MCNAPI ::OreUI::WorldSettingsProvider_DEPRECATED::TemplateLoadingState tickTemplateLoader();
+
+#if defined(LL_PLAT_A)
+    MCNAPI void toggleTemplateLoadingComplete();
+#endif
+    // NOLINTEND
+
+public:
+    // special member functions without symbols
+    // NOLINTBEGIN
+    WorldSettingsProvider_DEPRECATED(
+        ::IMinecraftGame&,
+        ::ILevelListCache&,
+        ::Bedrock::NotNullNonOwnerPtr<::IContentKeyProvider const> const&,
+        ::Social::IUserManager&,
+        ::Bedrock::NotNullNonOwnerPtr<::WorldTemplateManager> const&,
+        ::std::shared_ptr<::MainMenuScreenModel>,
+        ::TrialManager const&,
+        ::OreUI::Router&
+    );
+    // NOLINTEND
+
+public:
+    // prevent constructor by default
+    // NOLINTBEGIN
+    WorldSettingsProvider_DEPRECATED& operator=(WorldSettingsProvider_DEPRECATED const&);
+    WorldSettingsProvider_DEPRECATED();
     // NOLINTEND
 };
 

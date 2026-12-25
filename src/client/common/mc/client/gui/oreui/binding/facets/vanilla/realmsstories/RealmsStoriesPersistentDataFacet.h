@@ -21,28 +21,22 @@ class RealmsStoriesPersistentDataFacet
 public:
     // member variables
     // NOLINTBEGIN
-    ::ll::TypedStorage<8, 24, ::Bedrock::NotNullNonOwnerPtr<::ProfanityContext>> mProfanityContext;
-    ::ll::TypedStorage<8, 8, ::std::string&>                                     mCurrentStoryId;
-    ::ll::TypedStorage<8, 8, ::std::string&>                                     mPostInProgressBody;
-    ::ll::TypedStorage<8, 8, ::std::string&>                                     mCommentInProgressBody;
-    ::ll::TypedStorage<8, 8, ::std::string&>                                     mStoryScreenshotSelectionFilePath;
-    ::ll::TypedStorage<8, 8, ::std::string&>                                     mCurrentMemberSearchText;
-    ::ll::TypedStorage<8, 8, ::Realms::Stories::RealmMemberFilterOption&>        mCurrentMemberFilterOption;
-    ::ll::TypedStorage<8, 8, ::Realms::Stories::RealmMemberSortOption&>          mCurrentMemberSortOption;
-    ::ll::TypedStorage<8, 8, bool&>                                              mNewPostAvailable;
-    ::ll::TypedStorage<1, 1, bool>                                               mDirty;
+    ::Bedrock::NotNullNonOwnerPtr<::ProfanityContext> mProfanityContext;
+    ::std::string&                                    mCurrentStoryId;
+    ::std::string&                                    mPostInProgressBody;
+    ::std::string&                                    mCommentInProgressBody;
+    ::std::string&                                    mStoryScreenshotSelectionFilePath;
+    ::std::string&                                    mCurrentMemberSearchText;
+    ::Realms::Stories::RealmMemberFilterOption&       mCurrentMemberFilterOption;
+    ::Realms::Stories::RealmMemberSortOption&         mCurrentMemberSortOption;
+    bool&                                             mNewPostAvailable;
+    bool                                              mDirty;
     // NOLINTEND
-
-public:
-    // prevent constructor by default
-    RealmsStoriesPersistentDataFacet& operator=(RealmsStoriesPersistentDataFacet const&);
-    RealmsStoriesPersistentDataFacet(RealmsStoriesPersistentDataFacet const&);
-    RealmsStoriesPersistentDataFacet();
 
 public:
     // virtual functions
     // NOLINTBEGIN
-    virtual ~RealmsStoriesPersistentDataFacet() /*override*/ = default;
+    virtual ~RealmsStoriesPersistentDataFacet() /*override*/;
 
     virtual bool update() /*override*/;
     // NOLINTEND
@@ -89,24 +83,48 @@ public:
     // NOLINTEND
 
 public:
+    // prevent constructor by default
+    // NOLINTBEGIN
+    RealmsStoriesPersistentDataFacet& operator=(RealmsStoriesPersistentDataFacet const&);
+    RealmsStoriesPersistentDataFacet();
+    RealmsStoriesPersistentDataFacet(RealmsStoriesPersistentDataFacet const&);
+    // NOLINTEND
+
+public:
     // static variables
     // NOLINTBEGIN
-    MCNAPI static ::std::add_lvalue_reference_t<char const[]> NAME();
+    MCNAPI static ::std::add_lvalue_reference_t<char const[37]> NAME();
     // NOLINTEND
 
 public:
     // constructor thunks
     // NOLINTBEGIN
-    MCNAPI void* $ctor(
+    MCNAPI void* $constructor(
         ::std::shared_ptr<::Realms::Stories::FacetStateManager> realmsStoriesProvider,
         ::Bedrock::NotNullNonOwnerPtr<::ProfanityContext>       profanityContext
     );
     // NOLINTEND
 
 public:
+    // destructor thunk
+    // NOLINTBEGIN
+#if defined(LL_PLAT_A)
+    MCNAPI void $destructor();
+#endif
+    // NOLINTEND
+
+public:
     // virtual function thunks
     // NOLINTBEGIN
     MCNAPI bool $update();
+    // NOLINTEND
+
+public:
+    // vftables
+    // NOLINTBEGIN
+#if defined(LL_PLAT_A)
+    MCNAPI static void** $vftable();
+#endif
     // NOLINTEND
 };
 

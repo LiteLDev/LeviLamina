@@ -9,6 +9,18 @@ struct GetAttachPositionViewsComponent {
 public:
     // member variables
     // NOLINTBEGIN
-    ::ll::TypedStorage<8, 480, ::GetAttachPositionViews> mViews;
+    ::GetAttachPositionViews mViews;
+    // NOLINTEND
+
+public:
+    // special member functions without symbols
+    // NOLINTBEGIN
+    explicit GetAttachPositionViewsComponent(::GetAttachPositionViews);
+    // NOLINTEND
+
+public:
+    // prevent constructor by default
+    // NOLINTBEGIN
+    GetAttachPositionViewsComponent();
     // NOLINTEND
 };

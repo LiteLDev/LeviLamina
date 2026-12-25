@@ -12,14 +12,14 @@ struct CameraTargetSettingsComponent {
 public:
     // member variables
     // NOLINTBEGIN
-    ::ll::TypedStorage<1, 1, bool>                     mSnapToTarget;
-    ::ll::TypedStorage<1, 1, bool>                     mContinueTargeting;
-    ::ll::TypedStorage<4, 4, float>                    mRotationSpeed;
-    ::ll::TypedStorage<4, 4, float>                    mTrackingRadius;
-    ::ll::TypedStorage<4, 12, ::std::optional<::Vec2>> mHorizontalRotationLimit;
-    ::ll::TypedStorage<4, 12, ::std::optional<::Vec2>> mVerticalRotationLimit;
-    ::ll::TypedStorage<4, 8, ::Vec2>                   mCurrentEulerOrientation;
-    ::ll::TypedStorage<4, 12, ::Vec3>                  mTargetDirectionToLook;
+    bool                    mSnapToTarget;
+    bool                    mContinueTargeting;
+    float                   mRotationSpeed;
+    float                   mTrackingRadius;
+    ::std::optional<::Vec2> mHorizontalRotationLimit;
+    ::std::optional<::Vec2> mVerticalRotationLimit;
+    ::Vec2                  mCurrentEulerOrientation;
+    ::Vec3                  mTargetDirectionToLook;
     // NOLINTEND
 };
 

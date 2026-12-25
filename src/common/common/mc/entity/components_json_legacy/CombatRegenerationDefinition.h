@@ -3,21 +3,21 @@
 #include "mc/_HeaderOutputPredefine.h"
 
 // auto generated inclusion list
-#include "mc/util/json_util/JsonSchemaObjectNode.h"
 #include "mc/world/effect/EffectDuration.h"
 
 // auto generated forward declare list
 // clang-format off
 namespace JsonUtil { class EmptyClass; }
+namespace JsonUtil { template <typename T0, typename T1> class JsonSchemaObjectNode; }
 // clang-format on
 
 class CombatRegenerationDefinition {
 public:
     // member variables
     // NOLINTBEGIN
-    ::ll::TypedStorage<4, 4, ::EffectDuration> mRegenerationDuration;
-    ::ll::TypedStorage<1, 1, bool>             mApplyToSelf;
-    ::ll::TypedStorage<1, 1, bool>             mApplyToFamily;
+    ::EffectDuration mRegenerationDuration;
+    bool             mApplyToSelf;
+    bool             mApplyToFamily;
     // NOLINTEND
 
 public:

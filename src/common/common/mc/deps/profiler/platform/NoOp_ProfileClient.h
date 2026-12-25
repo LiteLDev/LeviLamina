@@ -11,7 +11,21 @@ class NoOp_ProfileClient : public ::Core::Profile::ProfileClient {
 public:
     // virtual functions
     // NOLINTBEGIN
-    virtual ~NoOp_ProfileClient() /*override*/ = default;
+    virtual ~NoOp_ProfileClient() /*override*/;
+    // NOLINTEND
+
+public:
+    // special member functions without symbols
+    // NOLINTBEGIN
+    NoOp_ProfileClient() = default;
+    // NOLINTEND
+
+public:
+    // vftables
+    // NOLINTBEGIN
+#if defined(LL_PLAT_A)
+    MCNAPI static void** $vftable();
+#endif
     // NOLINTEND
 };
 

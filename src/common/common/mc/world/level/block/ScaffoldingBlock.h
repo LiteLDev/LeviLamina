@@ -3,8 +3,8 @@
 #include "mc/_HeaderOutputPredefine.h"
 
 // auto generated inclusion list
-#include "mc/deps/core/utility/optional_ref.h"
 #include "mc/world/level/ShapeType.h"
+#include "mc/world/level/block/BlockType.h"
 #include "mc/world/level/block/FallingBlock.h"
 
 // auto generated forward declare list
@@ -19,17 +19,14 @@ class GetCollisionShapeInterface;
 class HitResult;
 class IConstBlockSource;
 class Vec3;
-struct BlockAnimateTickData;
 namespace BlockEvents { class BlockPlaceEvent; }
 namespace BlockEvents { class BlockQueuedTickEvent; }
 namespace mce { class Color; }
+struct BlockAnimateTickData;
+template <typename T0> class optional_ref;
 // clang-format on
 
 class ScaffoldingBlock : public ::FallingBlock {
-public:
-    // prevent constructor by default
-    ScaffoldingBlock();
-
 public:
     // virtual functions
     // NOLINTBEGIN
@@ -57,7 +54,13 @@ public:
 
     virtual bool isLavaBlocking() const /*override*/;
 
+#if !defined(LL_PLAT_A)
+    virtual bool breaksFallingBlocks(::Block const& block, ::BaseGameVersion version) const /*override*/;
+#endif
+
+#if defined(LL_PLAT_A)
     virtual bool breaksFallingBlocks(::Block const& block, ::BaseGameVersion const version) const /*override*/;
+#endif
 
     virtual ::Block const&
     getPlacementBlock(::Actor const& by, ::BlockPos const& pos, uchar face, ::Vec3 const& clickPos, int itemValue) const
@@ -73,6 +76,8 @@ public:
     virtual ::std::string getDustParticleName(::Block const&) const /*override*/;
 
     virtual void animateTickBedrockLegacy(::BlockAnimateTickData const& tickData) const /*override*/;
+
+    virtual ~ScaffoldingBlock() /*override*/ = default;
     // NOLINTEND
 
 public:
@@ -83,20 +88,34 @@ public:
     MCNAPI void onPlace(::BlockEvents::BlockPlaceEvent& eventData) const;
 
     MCNAPI void tick(::BlockEvents::BlockQueuedTickEvent& eventData) const;
+
+#if defined(LL_PLAT_A)
+    MCNAPI bool _updateBlockStability(::BlockSource& region, ::BlockPos const& pos) const;
+
+    MCNAPI int calculateStability(::BlockSource const& region, ::BlockPos const& pos) const;
+#endif
+    // NOLINTEND
+
+public:
+    // prevent constructor by default
+    // NOLINTBEGIN
+    ScaffoldingBlock();
     // NOLINTEND
 
 public:
     // static functions
     // NOLINTBEGIN
+#if !defined(LL_PLAT_A)
     MCNAPI static bool _updateBlockStability(::BlockSource& region, ::BlockPos const& pos);
 
     MCNAPI static int calculateStability(::BlockSource const& region, ::BlockPos const& pos);
+#endif
     // NOLINTEND
 
 public:
     // constructor thunks
     // NOLINTBEGIN
-    MCNAPI void* $ctor(::std::string const& nameId, int id);
+    MCNAPI void* $constructor(::std::string const& nameId, int id);
     // NOLINTEND
 
 public:
@@ -125,7 +144,13 @@ public:
 
     MCNAPI bool $isLavaBlocking() const;
 
+#if !defined(LL_PLAT_A)
+    MCNAPI bool $breaksFallingBlocks(::Block const& block, ::BaseGameVersion version) const;
+#endif
+
+#if defined(LL_PLAT_A)
     MCNAPI bool $breaksFallingBlocks(::Block const& block, ::BaseGameVersion const version) const;
+#endif
 
     MCNAPI ::Block const& $getPlacementBlock(
         ::Actor const&    by,
@@ -144,8 +169,6 @@ public:
     MCNAPI ::std::string $getDustParticleName(::Block const&) const;
 
     MCNAPI void $animateTickBedrockLegacy(::BlockAnimateTickData const& tickData) const;
-
-
     // NOLINTEND
 
 public:

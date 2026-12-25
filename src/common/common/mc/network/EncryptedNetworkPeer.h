@@ -16,24 +16,24 @@ class EncryptedNetworkPeer : public ::NetworkPeer {
 public:
     // member variables
     // NOLINTBEGIN
-    ::ll::TypedStorage<8, 8, ::std::unique_ptr<::Crypto::Symmetric::Symmetric>> mDecryption;
-    ::ll::TypedStorage<8, 8, ::std::unique_ptr<::Crypto::Hash::HMAC>>           mEncryptionMAC;
-    ::ll::TypedStorage<8, 8, ::std::unique_ptr<::Crypto::Symmetric::Symmetric>> mEncryption;
-    ::ll::TypedStorage<8, 8, ::std::unique_ptr<::Crypto::Hash::HMAC>>           mDecryptionMAC;
-    ::ll::TypedStorage<8, 8, uint64>                                            mSendCounter;
-    ::ll::TypedStorage<8, 8, uint64>                                            mReceiveCounter;
-    ::ll::TypedStorage<8, 32, ::std::string>                                    mSendEncryptedDataBuffer;
-    ::ll::TypedStorage<8, 32, ::std::string>                                    mSendSignedDataBuffer;
-    ::ll::TypedStorage<8, 32, ::std::string>                                    mRecvEncryptedDataBuffer;
-    ::ll::TypedStorage<8, 32, ::std::string>                                    mRecvSignedDataBuffer;
-    ::ll::TypedStorage<8, 32, ::std::string>                                    mRecvDecryptedDataBuffer;
-    ::ll::TypedStorage<1, 1, bool>                                              mSkipEncryption;
+    ::std::unique_ptr<::Crypto::Symmetric::Symmetric> mDecryption;
+    ::std::unique_ptr<::Crypto::Hash::HMAC>           mEncryptionMAC;
+    ::std::unique_ptr<::Crypto::Symmetric::Symmetric> mEncryption;
+    ::std::unique_ptr<::Crypto::Hash::HMAC>           mDecryptionMAC;
+    uint64                                            mSendCounter;
+    uint64                                            mReceiveCounter;
+    ::std::string                                     mSendEncryptedDataBuffer;
+    ::std::string                                     mSendSignedDataBuffer;
+    ::std::string                                     mRecvEncryptedDataBuffer;
+    ::std::string                                     mRecvSignedDataBuffer;
+    ::std::string                                     mRecvDecryptedDataBuffer;
+    bool                                              mSkipEncryption;
     // NOLINTEND
 
 public:
     // virtual functions
     // NOLINTBEGIN
-    virtual ~EncryptedNetworkPeer() /*override*/ = default;
+    virtual ~EncryptedNetworkPeer() /*override*/;
 
     virtual void sendPacket(
         ::std::string const&       data,
@@ -54,7 +54,41 @@ public:
 public:
     // member functions
     // NOLINTBEGIN
+#if defined(LL_PLAT_A)
+    MCNAPI explicit EncryptedNetworkPeer(::std::shared_ptr<::NetworkPeer> peer);
+#endif
+
     MCNAPI void enableEncryption(::std::string const& symmetricKey);
+    // NOLINTEND
+
+public:
+    // special member functions without symbols
+    // NOLINTBEGIN
+#if !defined(LL_PLAT_A)
+    explicit EncryptedNetworkPeer(::std::shared_ptr<::NetworkPeer> peer);
+#endif
+    // NOLINTEND
+
+public:
+    // prevent constructor by default
+    // NOLINTBEGIN
+    EncryptedNetworkPeer();
+    // NOLINTEND
+
+public:
+    // constructor thunks
+    // NOLINTBEGIN
+#if defined(LL_PLAT_A)
+    MCNAPI void* $constructor(::std::shared_ptr<::NetworkPeer> peer);
+#endif
+    // NOLINTEND
+
+public:
+    // destructor thunk
+    // NOLINTBEGIN
+#if defined(LL_PLAT_A)
+    MCNAPI void $destructor();
+#endif
     // NOLINTEND
 
 public:
@@ -71,8 +105,6 @@ public:
         ::std::string&                                                    outData,
         ::std::shared_ptr<::std::chrono::steady_clock::time_point> const& timepointPtr
     );
-
-
     // NOLINTEND
 
 public:

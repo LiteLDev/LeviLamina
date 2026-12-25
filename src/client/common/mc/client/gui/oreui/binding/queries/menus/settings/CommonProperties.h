@@ -17,27 +17,48 @@ struct CommonProperties {
 public:
     // member variables
     // NOLINTBEGIN
-    ::ll::TypedStorage<8, 200, ::OreUI::Property<::std::string, ::std::string>>                   mId;
-    ::ll::TypedStorage<8, 200, ::OreUI::Property<::std::string, ::std::string>>                   mName;
-    ::ll::TypedStorage<8, 176, ::OreUI::Property<::OreUI::SettingsState, ::OreUI::SettingsState>> mState;
-    ::ll::TypedStorage<8, 208, ::OreUI::Property<::std::optional<::std::string>, ::std::optional<::std::string>>>
-        mDescription;
+    ::OreUI::Property<::std::string, ::std::string>                                   mId;
+    ::OreUI::Property<::std::string, ::std::string>                                   mName;
+    ::OreUI::Property<::OreUI::SettingsState, ::OreUI::SettingsState>                 mState;
+    ::OreUI::Property<::std::optional<::std::string>, ::std::optional<::std::string>> mDescription;
     // NOLINTEND
-
-public:
-    // prevent constructor by default
-    CommonProperties();
 
 public:
     // member functions
     // NOLINTBEGIN
     MCNAPI CommonProperties(::std::string_view id, ::OreUI::Detail::IPropertyObject* parent);
+
+    MCNAPI ~CommonProperties();
+    // NOLINTEND
+
+public:
+    // special member functions without symbols
+    // NOLINTBEGIN
+    CommonProperties(::OreUI::CommonProperties const&) = default;
+
+    CommonProperties(::OreUI::CommonProperties&&) = default;
+
+    ::OreUI::CommonProperties& operator=(::OreUI::CommonProperties const&) = default;
+
+    ::OreUI::CommonProperties& operator=(::OreUI::CommonProperties&&) = default;
+    // NOLINTEND
+
+public:
+    // prevent constructor by default
+    // NOLINTBEGIN
+    CommonProperties();
     // NOLINTEND
 
 public:
     // constructor thunks
     // NOLINTBEGIN
-    MCNAPI void* $ctor(::std::string_view id, ::OreUI::Detail::IPropertyObject* parent);
+    MCNAPI void* $constructor(::std::string_view id, ::OreUI::Detail::IPropertyObject* parent);
+    // NOLINTEND
+
+public:
+    // destructor thunk
+    // NOLINTBEGIN
+    MCNAPI void $destructor();
     // NOLINTEND
 };
 

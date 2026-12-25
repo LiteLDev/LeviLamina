@@ -23,8 +23,8 @@ public:
     public:
         // member variables
         // NOLINTBEGIN
-        ::ll::TypedStorage<8, 32, ::std::string>                mSearchString;
-        ::ll::TypedStorage<8, 24, ::std::vector<::std::string>> mSearchTags;
+        ::std::string                mSearchString;
+        ::std::vector<::std::string> mSearchTags;
         // NOLINTEND
 
     public:
@@ -36,26 +36,22 @@ public:
     public:
         // destructor thunk
         // NOLINTBEGIN
-        MCNAPI void $dtor();
+        MCNAPI void $destructor();
         // NOLINTEND
     };
 
 public:
     // member variables
     // NOLINTBEGIN
-    ::ll::TypedStorage<8, 56, ::LibrarySearchBarScreenController::SearchConfig>              mConfig;
-    ::ll::TypedStorage<8, 16, ::std::shared_ptr<::LibraryCollection>>                        mLibraryCollection;
-    ::ll::TypedStorage<8, 64, ::std::function<void(::std::shared_ptr<::LibraryCollection>)>> mUpdateSearchResult;
+    ::LibrarySearchBarScreenController::SearchConfig              mConfig;
+    ::std::shared_ptr<::LibraryCollection>                        mLibraryCollection;
+    ::std::function<void(::std::shared_ptr<::LibraryCollection>)> mUpdateSearchResult;
     // NOLINTEND
-
-public:
-    // prevent constructor by default
-    LibrarySearchBarScreenController();
 
 public:
     // virtual functions
     // NOLINTBEGIN
-    virtual ~LibrarySearchBarScreenController() /*override*/ = default;
+    virtual ~LibrarySearchBarScreenController() /*override*/;
     // NOLINTEND
 
 public:
@@ -67,9 +63,23 @@ public:
     // NOLINTEND
 
 public:
+    // prevent constructor by default
+    // NOLINTBEGIN
+    LibrarySearchBarScreenController();
+    // NOLINTEND
+
+public:
     // constructor thunks
     // NOLINTBEGIN
-    MCNAPI void* $ctor(::std::shared_ptr<::MainMenuScreenModel> model);
+    MCNAPI void* $constructor(::std::shared_ptr<::MainMenuScreenModel> model);
+    // NOLINTEND
+
+public:
+    // destructor thunk
+    // NOLINTBEGIN
+#if defined(LL_PLAT_A)
+    MCNAPI void $destructor();
+#endif
     // NOLINTEND
 
 public:
@@ -77,6 +87,12 @@ public:
     // NOLINTBEGIN
     MCNAPI static void** $vftableForEnableNonOwnerReferences();
 
+#if defined(LL_PLAT_C)
     MCNAPI static void** $vftableForScreenController();
+#endif
+
+#if defined(LL_PLAT_A)
+    MCNAPI static void** $vftable();
+#endif
     // NOLINTEND
 };

@@ -10,9 +10,9 @@
 class BiomeTintCache;
 class Block;
 class BlockPos;
-struct BlockBakedMaterialDataComponent;
 namespace ClientBlockPipeline { struct IResolvedTint; }
 namespace mce { class Color; }
+struct BlockBakedMaterialDataComponent;
 // clang-format on
 
 namespace ClientBlockPipeline {
@@ -21,7 +21,13 @@ class ITintResolver {
 public:
     // virtual functions
     // NOLINTBEGIN
+#if defined(LL_PLAT_C)
     virtual ~ITintResolver() = default;
+#endif
+
+#if defined(LL_PLAT_A)
+    virtual ~ITintResolver();
+#endif
 
     virtual ::mce::Color _get(
         ::Block const&    block,
@@ -39,6 +45,14 @@ public:
         ::BlockBakedMaterialDataComponent const& bakedMaterialData,
         ::BlockPos const&                        relativePos,
         ::BiomeTintCache*                        biomeTintCache);
+    // NOLINTEND
+
+public:
+    // destructor thunk
+    // NOLINTBEGIN
+#if defined(LL_PLAT_A)
+    MCNAPI void $destructor();
+#endif
     // NOLINTEND
 };
 

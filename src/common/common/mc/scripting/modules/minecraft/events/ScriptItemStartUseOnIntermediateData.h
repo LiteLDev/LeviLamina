@@ -10,6 +10,8 @@
 // auto generated forward declare list
 // clang-format off
 class BlockSource;
+class Player;
+struct ItemStartUseOnEvent;
 // clang-format on
 
 namespace ScriptModuleMinecraft {
@@ -18,18 +20,25 @@ struct ScriptItemStartUseOnIntermediateData {
 public:
     // member variables
     // NOLINTBEGIN
-    ::ll::TypedStorage<8, 128, ::ItemInstance>                          mItemInstance;
-    ::ll::TypedStorage<8, 96, ::ScriptModuleMinecraft::ScriptActorData> mPlayer;
-    ::ll::TypedStorage<1, 1, uchar const>                               mFace;
-    ::ll::TypedStorage<4, 12, ::BlockPos const>                         mBlockPosition;
-    ::ll::TypedStorage<8, 8, ::BlockSource&>                            mBlockSource;
+    ::ItemInstance                           mItemInstance;
+    ::ScriptModuleMinecraft::ScriptActorData mPlayer;
+    uchar const                              mFace;
+    ::BlockPos const                         mBlockPosition;
+    ::BlockSource&                           mBlockSource;
+    // NOLINTEND
+
+public:
+    // special member functions without symbols
+    // NOLINTBEGIN
+    ScriptItemStartUseOnIntermediateData(::ItemStartUseOnEvent const&, ::Player const&);
     // NOLINTEND
 
 public:
     // prevent constructor by default
+    // NOLINTBEGIN
     ScriptItemStartUseOnIntermediateData& operator=(ScriptItemStartUseOnIntermediateData const&);
-    ScriptItemStartUseOnIntermediateData(ScriptItemStartUseOnIntermediateData const&);
     ScriptItemStartUseOnIntermediateData();
+    // NOLINTEND
 };
 
 } // namespace ScriptModuleMinecraft

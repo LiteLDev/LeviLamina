@@ -7,6 +7,18 @@
 
 namespace Util::Url {
 
-class CIDRContainer_IPv6 : public ::Util::Url::CIDRContainer<16> {};
+class CIDRContainer_IPv6 : public ::Util::Url::CIDRContainer<16> {
+public:
+    // special member functions without symbols
+    // NOLINTBEGIN
+    CIDRContainer_IPv6(int, ::std::vector<uint64>);
+    // NOLINTEND
+
+public:
+    // prevent constructor by default
+    // NOLINTBEGIN
+    CIDRContainer_IPv6();
+    // NOLINTEND
+};
 
 } // namespace Util::Url

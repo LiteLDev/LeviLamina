@@ -25,24 +25,67 @@ public:
     public:
         // member variables
         // NOLINTBEGIN
-        ::ll::TypedStorage<8, 80, ::SharedTypes::Legacy::BlockDescriptor>   filter;
-        ::ll::TypedStorage<4, 4, int>                                       destroySpeed;
-        ::ll::TypedStorage<8, 88, ::SharedTypes::Legacy::DefinitionTrigger> onDigDeprecated;
+        ::SharedTypes::Legacy::BlockDescriptor   filter;
+        int                                      destroySpeed;
+        ::SharedTypes::Legacy::DefinitionTrigger onDigDeprecated;
+        // NOLINTEND
+
+    public:
+        // member functions
+        // NOLINTBEGIN
+#if defined(LL_PLAT_A)
+        MCNAPI bool operator==(::SharedTypes::v1_20_50::DiggerItemComponent::BlockInfo const&) const;
+
+        MCNAPI BlockInfo(::SharedTypes::v1_20_50::DiggerItemComponent::BlockInfo const&);
+
+        MCNAPI BlockInfo(::SharedTypes::v1_20_50::DiggerItemComponent::BlockInfo&&);
+
+        MCNAPI ~BlockInfo();
+
+        MCNAPI ::SharedTypes::v1_20_50::DiggerItemComponent::BlockInfo&
+        operator=(::SharedTypes::v1_20_50::DiggerItemComponent::BlockInfo&&);
+#endif
+        // NOLINTEND
+
+    public:
+        // prevent constructor by default
+        // NOLINTBEGIN
+#if defined(LL_PLAT_A)
+        BlockInfo& operator=(BlockInfo const&);
+#endif
+        // NOLINTEND
+
+    public:
+        // constructor thunks
+        // NOLINTBEGIN
+#if defined(LL_PLAT_A)
+        MCNAPI void* $constructor(::SharedTypes::v1_20_50::DiggerItemComponent::BlockInfo const&);
+
+        MCNAPI void* $constructor(::SharedTypes::v1_20_50::DiggerItemComponent::BlockInfo&&);
+#endif
+        // NOLINTEND
+
+    public:
+        // destructor thunk
+        // NOLINTBEGIN
+#if defined(LL_PLAT_A)
+        MCNAPI void $destructor();
+#endif
         // NOLINTEND
     };
 
 public:
     // member variables
     // NOLINTBEGIN
-    ::ll::TypedStorage<8, 24, ::std::vector<::SharedTypes::v1_20_50::DiggerItemComponent::BlockInfo>> mDestroySpeeds;
-    ::ll::TypedStorage<1, 1, bool>                                                                    mUseEfficiency;
-    ::ll::TypedStorage<8, 96, ::std::optional<::SharedTypes::Legacy::DefinitionTrigger>>              mOnDigDeprecated;
+    ::std::vector<::SharedTypes::v1_20_50::DiggerItemComponent::BlockInfo> mDestroySpeeds;
+    bool                                                                   mUseEfficiency;
+    ::std::optional<::SharedTypes::Legacy::DefinitionTrigger>              mOnDigDeprecated;
     // NOLINTEND
 
 public:
     // member functions
     // NOLINTBEGIN
-    MCNAPI ~DiggerItemComponent();
+    LL_PLATVAL_CA(MCAPI, MCNAPI) ~DiggerItemComponent();
     // NOLINTEND
 
 public:
@@ -54,13 +97,15 @@ public:
 public:
     // static variables
     // NOLINTBEGIN
-    MCNAPI static ::std::string_view const& NAME();
+#if !defined(LL_PLAT_A)
+    MCAPI static ::std::string_view const& NAME();
+#endif
     // NOLINTEND
 
 public:
     // destructor thunk
     // NOLINTBEGIN
-    MCNAPI void $dtor();
+    LL_PLATVAL_CA(MCAPI, MCNAPI) void $destructor();
     // NOLINTEND
 };
 

@@ -12,14 +12,36 @@ class ClockSpriteCalculator {
 public:
     // member variables
     // NOLINTBEGIN
-    ::ll::TypedStorage<4, 4, int>   mFrame;
-    ::ll::TypedStorage<4, 4, float> mRot;
-    ::ll::TypedStorage<4, 4, float> mRotA;
+    int   mFrame;
+    float mRot;
+    float mRotA;
     // NOLINTEND
 
 public:
     // member functions
     // NOLINTBEGIN
+#if defined(LL_PLAT_A)
+    MCNAPI ClockSpriteCalculator();
+
+    MCNAPI int getFrame() const;
+#endif
+
     MCNAPI int update(::BlockSource const& region, ::Vec3 const& pos, bool instant);
+    // NOLINTEND
+
+public:
+    // special member functions without symbols
+    // NOLINTBEGIN
+#if !defined(LL_PLAT_A)
+    ClockSpriteCalculator() = default;
+#endif
+    // NOLINTEND
+
+public:
+    // constructor thunks
+    // NOLINTBEGIN
+#if defined(LL_PLAT_A)
+    MCNAPI void* $constructor();
+#endif
     // NOLINTEND
 };

@@ -18,28 +18,45 @@ public:
     // NOLINTEND
 
 public:
-    // prevent constructor by default
-    PacketOptions& operator=(PacketOptions const&);
-    PacketOptions(PacketOptions const&);
-
-public:
     // member functions
     // NOLINTBEGIN
     MCNAPI PacketOptions();
+
+#if defined(LL_PLAT_A)
+    MCNAPI PacketOptions(::webrtc::PacketOptions const&);
+#endif
 
     MCNAPI ~PacketOptions();
     // NOLINTEND
 
 public:
+    // special member functions without symbols
+    // NOLINTBEGIN
+#if !defined(LL_PLAT_A)
+    PacketOptions(::webrtc::PacketOptions const&) = default;
+#endif
+    // NOLINTEND
+
+public:
+    // prevent constructor by default
+    // NOLINTBEGIN
+    PacketOptions& operator=(PacketOptions const&);
+    // NOLINTEND
+
+public:
     // constructor thunks
     // NOLINTBEGIN
-    MCNAPI void* $ctor();
+    MCNAPI void* $constructor();
+
+#if defined(LL_PLAT_A)
+    MCNAPI void* $constructor(::webrtc::PacketOptions const&);
+#endif
     // NOLINTEND
 
 public:
     // destructor thunk
     // NOLINTBEGIN
-    MCNAPI void $dtor();
+    MCNAPI void $destructor();
     // NOLINTEND
 };
 

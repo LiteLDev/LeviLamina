@@ -13,7 +13,7 @@ class FlowerPotData {
 public:
     // member variables
     // NOLINTBEGIN
-    ::ll::TypedStorage<8, 8, ::Block const*> mPlant;
+    ::Block const* mPlant;
     // NOLINTEND
 };
 

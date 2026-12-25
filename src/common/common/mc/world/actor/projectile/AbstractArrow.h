@@ -3,16 +3,22 @@
 #include "mc/_HeaderOutputPredefine.h"
 
 // auto generated inclusion list
+#if defined(LL_PLAT_A)
+#include "mc/world/actor/Actor.h"
+#endif
 #include "mc/world/actor/ActorInitializationMethod.h"
 #include "mc/world/actor/projectile/PredictableProjectile.h"
 
 // auto generated forward declare list
 // clang-format off
+class ActorDefinitionGroup;
 class CompoundTag;
 class DataLoadHelper;
+class EntityContext;
 class ItemStack;
 class Player;
 class Vec3;
+struct ActorDefinitionIdentifier;
 struct ActorUniqueID;
 struct VariantParameterList;
 // clang-format on
@@ -27,9 +33,9 @@ public:
 public:
     // member variables
     // NOLINTBEGIN
-    ::ll::TypedStorage<4, 4, int>  mFavoredSlot;
-    ::ll::TypedStorage<1, 1, bool> mIsPlayerOwned;
-    ::ll::TypedStorage<1, 1, bool> mIsCreative;
+    int  mFavoredSlot;
+    bool mIsPlayerOwned;
+    bool mIsCreative;
     // NOLINTEND
 
 public:
@@ -55,20 +61,73 @@ public:
     virtual void readAdditionalSaveData(::CompoundTag const& tag, ::DataLoadHelper& dataLoadHelper) /*override*/;
 
     virtual ::ActorUniqueID getSourceUniqueID() const /*override*/;
+
+    virtual ~AbstractArrow() /*override*/ = default;
     // NOLINTEND
 
 public:
     // member functions
     // NOLINTBEGIN
-#ifdef LL_PLAT_C
-    MCNAPI bool _canPickup(::Player const& player) const;
+#if defined(LL_PLAT_A)
+    MCNAPI AbstractArrow(
+        ::ActorDefinitionGroup*            definitions,
+        ::ActorDefinitionIdentifier const& definitionName,
+        ::EntityContext&                   entityContext
+    );
 #endif
 
-#ifdef LL_PLAT_S
     MCNAPI bool _canPickup(::Player const& player) const;
-#endif
 
     MCNAPI void _defineEntityData();
+
+#if defined(LL_PLAT_A)
+    MCNAPI bool isPlayerOwned() const;
+
+    MCNAPI void setFavoredSlot(int favoredSlot);
+
+    MCNAPI void setIsCreative(bool creativeOnly);
+
+    MCNAPI void setIsPlayerOwned(bool isPlayerOwned);
+#endif
+    // NOLINTEND
+
+public:
+    // special member functions without symbols
+    // NOLINTBEGIN
+#if !defined(LL_PLAT_A)
+    AbstractArrow(
+        ::ActorDefinitionGroup*            definitions,
+        ::ActorDefinitionIdentifier const& definitionName,
+        ::EntityContext&                   entityContext
+    );
+#endif
+    // NOLINTEND
+
+public:
+    // prevent constructor by default
+    // NOLINTBEGIN
+    AbstractArrow();
+    // NOLINTEND
+
+public:
+    // static functions
+    // NOLINTBEGIN
+#if defined(LL_PLAT_A)
+    MCNAPI static ::Actor*
+    spawnPlayerProjectile(::ActorDefinitionIdentifier const& id, ::Player& player, ::Vec3 aimDir);
+#endif
+    // NOLINTEND
+
+public:
+    // constructor thunks
+    // NOLINTBEGIN
+#if defined(LL_PLAT_A)
+    MCNAPI void* $constructor(
+        ::ActorDefinitionGroup*            definitions,
+        ::ActorDefinitionIdentifier const& definitionName,
+        ::EntityContext&                   entityContext
+    );
+#endif
     // NOLINTEND
 
 public:
@@ -82,7 +141,7 @@ public:
 
     MCNAPI void $shoot(::Vec3 const& dir, float pow, float uncertainty, ::Vec3 const& baseSpeed);
 
-    MCAPI void $playerTouch(::Player& player);
+    LL_PLATVAL_CA(MCAPI, MCNAPI) void $playerTouch(::Player& player);
 
     MCNAPI float $getShadowRadius() const;
 
@@ -91,8 +150,6 @@ public:
     MCNAPI void $readAdditionalSaveData(::CompoundTag const& tag, ::DataLoadHelper& dataLoadHelper);
 
     MCNAPI ::ActorUniqueID $getSourceUniqueID() const;
-
-
     // NOLINTEND
 
 public:

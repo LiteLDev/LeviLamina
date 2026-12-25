@@ -8,19 +8,21 @@ struct IRuntimeMetadata {
 public:
     // member variables
     // NOLINTBEGIN
-    ::ll::UntypedStorage<4, 4> mUnk68c916;
+    ::ll::UntypedStorage<LL_PLATVAL_CA(4, 8), LL_PLATVAL_CA(4, 8)> LL_PLATVAL_CA(mUnkb7869f, mUnke2c45b);
     // NOLINTEND
-
-public:
-    // prevent constructor by default
-    IRuntimeMetadata& operator=(IRuntimeMetadata const&);
-    IRuntimeMetadata(IRuntimeMetadata const&);
-    IRuntimeMetadata();
 
 public:
     // virtual functions
     // NOLINTBEGIN
     virtual ~IRuntimeMetadata() = default;
+    // NOLINTEND
+
+public:
+    // prevent constructor by default
+    // NOLINTBEGIN
+    IRuntimeMetadata& operator=(IRuntimeMetadata const&);
+    IRuntimeMetadata();
+    IRuntimeMetadata(IRuntimeMetadata const&);
     // NOLINTEND
 };
 

@@ -19,16 +19,12 @@ struct ScriptTeleportOptions {
 public:
     // member variables
     // NOLINTBEGIN
-    ::ll::TypedStorage<
-        8,
-        40,
-        ::std::optional<::Scripting::StrongTypedObjectHandle<::ScriptModuleMinecraft::ScriptDimension>>>
-                                                       mDimension;
-    ::ll::TypedStorage<4, 12, ::std::optional<::Vec2>> mRotation;
-    ::ll::TypedStorage<1, 2, ::std::optional<bool>>    mKeepVelocity;
-    ::ll::TypedStorage<4, 16, ::std::optional<::Vec3>> mFacingLocation;
-    ::ll::TypedStorage<1, 2, ::std::optional<bool>>    mCheckForBlocks;
-    ::ll::TypedStorage<1, 2, ::std::optional<bool>>    mForceProvidedPositionOnDimensionChange;
+    ::std::optional<::Scripting::StrongTypedObjectHandle<::ScriptModuleMinecraft::ScriptDimension>> mDimension;
+    ::std::optional<::Vec2>                                                                         mRotation;
+    ::std::optional<bool>                                                                           mKeepVelocity;
+    ::std::optional<::Vec3>                                                                         mFacingLocation;
+    ::std::optional<bool>                                                                           mCheckForBlocks;
+    ::std::optional<bool> mForceProvidedPositionOnDimensionChange;
     // NOLINTEND
 
 public:

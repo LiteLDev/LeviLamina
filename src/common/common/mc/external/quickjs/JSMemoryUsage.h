@@ -37,7 +37,10 @@ public:
 
 public:
     // prevent constructor by default
+    // NOLINTBEGIN
+#if !defined(LL_PLAT_A)
     JSMemoryUsage& operator=(JSMemoryUsage const&);
-    JSMemoryUsage(JSMemoryUsage const&);
     JSMemoryUsage();
+#endif
+    // NOLINTEND
 };

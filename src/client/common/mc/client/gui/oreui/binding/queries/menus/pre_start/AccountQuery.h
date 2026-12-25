@@ -23,18 +23,20 @@ class AccountQuery : public ::OreUI::QueryBase<::OreUI::AccountQuery> {
 public:
     // member variables
     // NOLINTBEGIN
-    ::ll::TypedStorage<8, 24, ::Bedrock::NotNullNonOwnerPtr<::OreUI::IResourceAllowList>>       mResourceAllowList;
-    ::ll::TypedStorage<8, 16, ::std::shared_ptr<::Social::AccountSystem>>                       mAccountSystem;
-    ::ll::TypedStorage<8, 848, ::std::optional<::OreUI::QRCode>>                                mQRCode;
-    ::ll::TypedStorage<8, 176, ::OreUI::Property<bool, bool>>                                   mIsSignInInProgress;
-    ::ll::TypedStorage<8, 176, ::OreUI::Property<::std::optional<bool>, ::std::optional<bool>>> mIsNewAccount;
-    ::ll::TypedStorage<8, 16, ::Bedrock::PubSub::Subscription>                                  mAccountSubscription;
-    ::ll::TypedStorage<8, 16, ::Bedrock::PubSub::Subscription>                                  mStateSubscription;
+    ::Bedrock::NotNullNonOwnerPtr<::OreUI::IResourceAllowList>      mResourceAllowList;
+    ::std::shared_ptr<::Social::AccountSystem>                      mAccountSystem;
+    ::std::optional<::OreUI::QRCode>                                mQRCode;
+    ::OreUI::Property<bool, bool>                                   mIsSignInInProgress;
+    ::OreUI::Property<::std::optional<bool>, ::std::optional<bool>> mIsNewAccount;
+    ::Bedrock::PubSub::Subscription                                 mAccountSubscription;
+    ::Bedrock::PubSub::Subscription                                 mStateSubscription;
     // NOLINTEND
 
 public:
-    // prevent constructor by default
-    AccountQuery();
+    // virtual functions
+    // NOLINTBEGIN
+    virtual ~AccountQuery() /*override*/ = default;
+    // NOLINTEND
 
 public:
     // member functions
@@ -45,9 +47,33 @@ public:
     // NOLINTEND
 
 public:
+    // prevent constructor by default
+    // NOLINTBEGIN
+    AccountQuery();
+    // NOLINTEND
+
+public:
     // constructor thunks
     // NOLINTBEGIN
-    MCNAPI void* $ctor(::OreUI::GameDependencies const& game, ::OreUI::ClientDependencies const&);
+    MCNAPI void* $constructor(::OreUI::GameDependencies const& game, ::OreUI::ClientDependencies const&);
+    // NOLINTEND
+
+public:
+    // destructor thunk
+    // NOLINTBEGIN
+#if defined(LL_PLAT_A)
+    MCNAPI void $destructor();
+#endif
+    // NOLINTEND
+
+public:
+    // vftables
+    // NOLINTBEGIN
+#if defined(LL_PLAT_A)
+    MCNAPI static void** $vftable();
+
+    MCNAPI static void** $vftableForPropertyObject();
+#endif
     // NOLINTEND
 };
 

@@ -4,21 +4,24 @@
 
 // auto generated forward declare list
 // clang-format off
-struct LinksToStyle;
 namespace catalog { struct SearchInfo; }
+struct LinksToStyle;
 // clang-format on
 
 struct SearchLayoutRequestEntry {
 public:
     // member variables
     // NOLINTBEGIN
-    ::ll::TypedStorage<8, 8, ::LinksToStyle const&>        mLinksToStyle;
-    ::ll::TypedStorage<8, 8, ::catalog::SearchInfo const&> mSearchInfo;
+    ::LinksToStyle const&        mLinksToStyle;
+    ::catalog::SearchInfo const& mSearchInfo;
     // NOLINTEND
 
 public:
     // prevent constructor by default
+    // NOLINTBEGIN
+#if defined(LL_PLAT_C)
     SearchLayoutRequestEntry& operator=(SearchLayoutRequestEntry const&);
-    SearchLayoutRequestEntry(SearchLayoutRequestEntry const&);
     SearchLayoutRequestEntry();
+#endif
+    // NOLINTEND
 };

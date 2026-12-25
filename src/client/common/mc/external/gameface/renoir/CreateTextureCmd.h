@@ -4,20 +4,23 @@
 
 namespace renoir {
 
-struct CreateTextureCmd {
+struct alignas(8) CreateTextureCmd {
 public:
     // member variables
     // NOLINTBEGIN
-    ::ll::UntypedStorage<4, 4>  mUnke5b16a;
-    ::ll::UntypedStorage<1, 52> mUnk15ef8b;
-    ::ll::UntypedStorage<4, 8>  mUnkcf3ad5;
+    ::ll::UntypedStorage<4, 4>  mUnk1a287b;
+    ::ll::UntypedStorage<4, 52> mUnk657a18;
+    ::ll::UntypedStorage<4, 4>  mUnka1a03c;
     // NOLINTEND
 
 public:
     // prevent constructor by default
+    // NOLINTBEGIN
+#if defined(LL_PLAT_C)
     CreateTextureCmd& operator=(CreateTextureCmd const&);
-    CreateTextureCmd(CreateTextureCmd const&);
     CreateTextureCmd();
+#endif
+    // NOLINTEND
 };
 
 } // namespace renoir

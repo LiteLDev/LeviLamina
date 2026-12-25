@@ -4,8 +4,12 @@
 
 // auto generated inclusion list
 #include "mc/world/level/chunk/LevelChunkTag.h"
-#include "mc/world/level/chunk/chunk_key_util/ChunkPosData.h"
-#include "mc/world/level/dimension/DimensionType.h"
+
+// auto generated forward declare list
+// clang-format off
+class ChunkPos;
+struct DimensionType;
+// clang-format on
 
 namespace ChunkKeyUtil {
 
@@ -13,10 +17,36 @@ struct StructureInstanceKey {
 public:
     // member variables
     // NOLINTBEGIN
-    ::ll::TypedStorage<4, 8, ::ChunkKeyUtil::ChunkPosData> mChunkKey;
-    ::ll::TypedStorage<4, 4, ::DimensionType>              mDimensionId;
-    ::ll::TypedStorage<1, 1, ::LevelChunkTag const>        mTag;
-    ::ll::TypedStorage<8, 8, uint64>                       mStructureType;
+    ::ll::UntypedStorage<1, 8> mChunkKey;
+    ::ll::UntypedStorage<1, 4> mDimensionId;
+    ::LevelChunkTag const      mTag;
+    ::ll::UntypedStorage<1, 8> mStructureType;
+    // NOLINTEND
+
+public:
+    // member functions
+    // NOLINTBEGIN
+#if defined(LL_PLAT_A)
+    MCNAPI StructureInstanceKey(::ChunkPos const& pos, ::DimensionType dimensionId, ::std::string_view structureId);
+#endif
+    // NOLINTEND
+
+public:
+    // special member functions without symbols
+    // NOLINTBEGIN
+    StructureInstanceKey() = default;
+
+#if !defined(LL_PLAT_A)
+    StructureInstanceKey(::ChunkPos const& pos, ::DimensionType dimensionId, ::std::string_view structureId);
+#endif
+    // NOLINTEND
+
+public:
+    // constructor thunks
+    // NOLINTBEGIN
+#if defined(LL_PLAT_A)
+    MCNAPI void* $constructor(::ChunkPos const& pos, ::DimensionType dimensionId, ::std::string_view structureId);
+#endif
     // NOLINTEND
 };
 

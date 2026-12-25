@@ -12,8 +12,10 @@ class SemVersion;
 
 class ItemCerealSchemaUpgrade : public ::CerealSchemaUpgrade {
 public:
-    // prevent constructor by default
-    ItemCerealSchemaUpgrade();
+    // virtual functions
+    // NOLINTBEGIN
+    virtual ~ItemCerealSchemaUpgrade() /*override*/ = default;
+    // NOLINTEND
 
 public:
     // member functions
@@ -26,10 +28,16 @@ public:
     // NOLINTEND
 
 public:
+    // prevent constructor by default
+    // NOLINTBEGIN
+    ItemCerealSchemaUpgrade();
+    // NOLINTEND
+
+public:
     // constructor thunks
     // NOLINTBEGIN
     MCNAPI void*
-    $ctor(::SemVersion targetVersion, ::std::string const& mSchemaKey, ::std::string const& mJsonMemberName);
+    $constructor(::SemVersion targetVersion, ::std::string const& mSchemaKey, ::std::string const& mJsonMemberName);
     // NOLINTEND
 
 public:

@@ -7,7 +7,7 @@
 #include "mc/deps/core/resource/PackIdVersion.h"
 #include "mc/deps/core/utility/NonOwnerPointer.h"
 #include "mc/deps/core/utility/UniqueOwnerPointer.h"
-#include "mc/deps/ecs/gamerefs_entity/EntityContext.h"
+#include "mc/deps/ecs/gamerefs_entity/GameRefsEntity.h"
 #include "mc/deps/game_refs/OwnerPtr.h"
 #include "mc/deps/game_refs/StackRefResult.h"
 #include "mc/deps/game_refs/WeakRef.h"
@@ -29,6 +29,7 @@ class CDNConfig;
 class CommandManager;
 class DebugEndPoint;
 class EducationOptions;
+class EntityContext;
 class EntitySystemsManager;
 class Experiments;
 class IEducationOptions;
@@ -52,11 +53,13 @@ class ServerNetworkSystem;
 class ServerTextSettings;
 class TextFilteringProcessor;
 class Timer;
+namespace Core { class FileStorageArea; }
+#if !defined(LL_PLAT_A)
+namespace Editor { class IEditorManager; }
+#endif
+namespace ServerInitialization { class IServerInitializer; }
 struct PlayerMovementSettings;
 struct ScriptSettings;
-namespace Core { class FileStorageArea; }
-namespace Editor { class IEditorManager; }
-namespace ServerInitialization { class IServerInitializer; }
 // clang-format on
 
 struct ServerInstanceInitArguments {
@@ -70,198 +73,290 @@ public:
     // clang-format on
 
     // ServerInstanceInitArguments inner types define
+#if !defined(LL_PLAT_A)
+    using CreateLevelCallback = ::brstd::function_ref<
+        ::std::unique_ptr<::ServerLevel>(::ServerInstanceInitArguments::CreateLevelArguments&&) const,
+        ::std::unique_ptr<::ServerLevel>(::ServerInstanceInitArguments::CreateLevelArguments&&)>;
+#endif
+#if defined(LL_PLAT_A)
+    using CreateLevelCallback = ::brstd::function_ref<
+        ::std::unique_ptr<::ServerLevel>(::ServerInstanceInitArguments::CreateLevelArguments&&) const,
+        ::std::unique_ptr<::ServerLevel>(::ServerInstanceInitArguments::CreateLevelArguments&&)>;
+#endif
+
+#if !defined(LL_PLAT_A)
+    using CreateMinecraftCallback = ::brstd::function_ref<
+        ::std::unique_ptr<::Minecraft>(::ServerInstanceInitArguments::CreateMinecraftArguments&&) const,
+        ::std::unique_ptr<::Minecraft>(::ServerInstanceInitArguments::CreateMinecraftArguments&&)>;
+#endif
+#if defined(LL_PLAT_A)
+    using CreateMinecraftCallback = ::brstd::function_ref<
+        ::std::unique_ptr<::Minecraft>(::ServerInstanceInitArguments::CreateMinecraftArguments&&) const,
+        ::std::unique_ptr<::Minecraft>(::ServerInstanceInitArguments::CreateMinecraftArguments&&)>;
+#endif
+
+#if !defined(LL_PLAT_A)
+    using CreateNetworkSystemCallback = ::brstd::function_ref<
+        ::std::unique_ptr<::ServerNetworkSystem>(::ServerInstanceInitArguments::CreateNetworkSystemArguments&&) const,
+        ::std::unique_ptr<::ServerNetworkSystem>(::ServerInstanceInitArguments::CreateNetworkSystemArguments&&)>;
+#endif
+#if defined(LL_PLAT_A)
+    using CreateNetworkSystemCallback = ::brstd::function_ref<
+        ::std::unique_ptr<::ServerNetworkSystem>(::ServerInstanceInitArguments::CreateNetworkSystemArguments&&) const,
+        ::std::unique_ptr<::ServerNetworkSystem>(::ServerInstanceInitArguments::CreateNetworkSystemArguments&&)>;
+#endif
+
+#if !defined(LL_PLAT_A)
+    using HostMultiplayerCallback =
+        ::brstd::move_only_function<bool(::ServerInstanceInitArguments::HostMultiplayerArguments&&) const>;
+#endif
+#if defined(LL_PLAT_A)
+    using HostMultiplayerCallback =
+        ::brstd::move_only_function<bool(::ServerInstanceInitArguments::HostMultiplayerArguments&&) const>;
+#endif
+
+#if !defined(LL_PLAT_A)
+    using RegisterServerInstanceHandlerCallback = ::brstd::function_ref<void() const, void()>;
+#endif
+#if defined(LL_PLAT_A)
+    using RegisterServerInstanceHandlerCallback = ::brstd::function_ref<void() const, void()>;
+#endif
+
     struct CreateLevelArguments {
     public:
         // member variables
         // NOLINTBEGIN
-        ::ll::TypedStorage<8, 24, ::WeakRef<::EntityContext>>                    mLevelEntity;
-        ::ll::TypedStorage<1, 1, bool>                                           mUseClientSideGeneration;
-        ::ll::TypedStorage<1, 1, bool>                                           mInitLevelWithBlockNetworkIdsAreHashes;
-        ::ll::TypedStorage<4, 8, ::EntityAttack::ValidationSettings>             mEntityAttackValidationSettings;
-        ::ll::TypedStorage<8, 8, ::ItemRegistryRef&&>                            mServerItemRegistry;
-        ::ll::TypedStorage<8, 16, ::Bedrock::UniqueOwnerPointer<::LevelStorage>> mStorage;
-        ::ll::TypedStorage<8, 24, ::Bedrock::NonOwnerPointer<::LinkedAssetValidator>> mValidator;
-        ::ll::TypedStorage<8, 24, ::Bedrock::NotNullNonOwnerPtr<::LevelData>>         mLevelData;
-        ::ll::TypedStorage<1, 1, bool>                                                mIsTrialMode;
-        ::ll::TypedStorage<8, 8, ::std::unique_ptr<::CommandManager>>                 mCommandManager;
-        ::ll::TypedStorage<4, 24, ::TickingAreaLimitPolicy>                           mTickingAreaLimitPolicy;
-        ::ll::TypedStorage<
-            8,
-            16,
-            ::brstd::function_ref<
-                ::std::unique_ptr<::LevelSoundManager>(::Bedrock::NotNullNonOwnerPtr<::LevelEventCoordinator>, bool)>>
-            mCreateLevelSoundManager;
-        ::ll::TypedStorage<8, 16, ::brstd::function_ref<::std::unique_ptr<::LevelCrashDumpManager>()>>
-            mCreateLevelCrashDumpManager;
-        ::ll::TypedStorage<
-            8,
-            16,
-            ::brstd::function_ref<::OwnerPtr<::EntitySystemsManager>(::StackRefResult<::PauseManager>)>>
+        ::WeakRef<::EntityContext>                         mLevelEntity;
+        bool                                               mUseClientSideGeneration;
+        bool                                               mInitLevelWithBlockNetworkIdsAreHashes;
+        ::EntityAttack::ValidationSettings                 mEntityAttackValidationSettings;
+        ::ItemRegistryRef&&                                mServerItemRegistry;
+        ::Bedrock::UniqueOwnerPointer<::LevelStorage>      mStorage;
+        ::Bedrock::NonOwnerPointer<::LinkedAssetValidator> mValidator;
+        ::Bedrock::NotNullNonOwnerPtr<::LevelData>         mLevelData;
+        bool                                               mIsTrialMode;
+        ::std::unique_ptr<::CommandManager>                mCommandManager;
+        ::TickingAreaLimitPolicy                           mTickingAreaLimitPolicy;
+        ::brstd::function_ref<
+            ::std::unique_ptr<::LevelSoundManager>(::Bedrock::NotNullNonOwnerPtr<::LevelEventCoordinator>, bool)>
+                                                                            mCreateLevelSoundManager;
+        ::brstd::function_ref<::std::unique_ptr<::LevelCrashDumpManager>()> mCreateLevelCrashDumpManager;
+        ::brstd::function_ref<::OwnerPtr<::EntitySystemsManager>(::StackRefResult<::PauseManager>)>
             mCreateEntitySystemsManager;
-        ::ll::TypedStorage<
-            8,
-            16,
-            ::brstd::function_ref<::std::unique_ptr<::AutomationBehaviorTreeGroup>(::BehaviorFactory&)>>
+        ::brstd::function_ref<::std::unique_ptr<::AutomationBehaviorTreeGroup>(::BehaviorFactory&)>
             mCreateAutomationTree;
         // NOLINTEND
 
     public:
+        // member functions
+        // NOLINTBEGIN
+        MCNAPI ~CreateLevelArguments();
+        // NOLINTEND
+
+    public:
         // prevent constructor by default
+        // NOLINTBEGIN
         CreateLevelArguments& operator=(CreateLevelArguments const&);
-        CreateLevelArguments(CreateLevelArguments const&);
         CreateLevelArguments();
+        CreateLevelArguments(CreateLevelArguments const&);
+        // NOLINTEND
+
+    public:
+        // destructor thunk
+        // NOLINTBEGIN
+        MCNAPI void $destructor();
+        // NOLINTEND
     };
 
     struct CreateMinecraftArguments {
     public:
         // member variables
         // NOLINTBEGIN
-        ::ll::TypedStorage<8, 8, ::Timer&>                                         mSimTimer;
-        ::ll::TypedStorage<8, 8, ::Timer&>                                         mRealTimer;
-        ::ll::TypedStorage<8, 24, ::Bedrock::NonOwnerPointer<::IEducationOptions>> mEducationOptions;
+        ::Timer&                                        mSimTimer;
+        ::Timer&                                        mRealTimer;
+        ::Bedrock::NonOwnerPointer<::IEducationOptions> mEducationOptions;
+        // NOLINTEND
+
+    public:
+        // member functions
+        // NOLINTBEGIN
+        MCNAPI ~CreateMinecraftArguments();
         // NOLINTEND
 
     public:
         // prevent constructor by default
+        // NOLINTBEGIN
         CreateMinecraftArguments& operator=(CreateMinecraftArguments const&);
-        CreateMinecraftArguments(CreateMinecraftArguments const&);
         CreateMinecraftArguments();
+        CreateMinecraftArguments(CreateMinecraftArguments const&);
+        // NOLINTEND
+
+    public:
+        // destructor thunk
+        // NOLINTBEGIN
+        MCNAPI void $destructor();
+        // NOLINTEND
     };
 
     struct CreateNetworkSystemArguments {
     public:
         // member variables
         // NOLINTBEGIN
-        ::ll::TypedStorage<8, 8, ::Scheduler&> mScheduler;
+        ::Scheduler& mScheduler;
         // NOLINTEND
-
-    public:
-        // prevent constructor by default
-        CreateNetworkSystemArguments& operator=(CreateNetworkSystemArguments const&);
-        CreateNetworkSystemArguments(CreateNetworkSystemArguments const&);
-        CreateNetworkSystemArguments();
     };
 
     struct HostMultiplayerArguments {
     public:
         // member variables
         // NOLINTBEGIN
-        ::ll::TypedStorage<8, 8, ::std::unique_ptr<::ServerLevel>>                      mServerLevel;
-        ::ll::TypedStorage<8, 32, ::OwnerPtr<::EntityContext>>                          mLevelEntity;
-        ::ll::TypedStorage<8, 64, ::std::unordered_map<::PackIdVersion, ::std::string>> mPackIdToContentKey;
-        ::ll::TypedStorage<8, 8, ::ConnectionDefinition const&>                         mConnectionDefinition;
-        ::ll::TypedStorage<8, 8, ::TextFilteringProcessor&>                             mTextFilteringProcessor;
-        ::ll::TypedStorage<8, 16, ::std::shared_ptr<::ScriptPackSettingsCache>>         mPackSettingsCache;
+        ::std::unique_ptr<::ServerLevel>                     mServerLevel;
+        ::OwnerPtr<::EntityContext>                          mLevelEntity;
+        ::std::unordered_map<::PackIdVersion, ::std::string> mPackIdToContentKey;
+        ::ConnectionDefinition const&                        mConnectionDefinition;
+        ::TextFilteringProcessor&                            mTextFilteringProcessor;
+        ::std::shared_ptr<::ScriptPackSettingsCache>         mPackSettingsCache;
+        // NOLINTEND
+
+    public:
+        // member functions
+        // NOLINTBEGIN
+        MCNAPI ~HostMultiplayerArguments();
         // NOLINTEND
 
     public:
         // prevent constructor by default
+        // NOLINTBEGIN
         HostMultiplayerArguments& operator=(HostMultiplayerArguments const&);
-        HostMultiplayerArguments(HostMultiplayerArguments const&);
         HostMultiplayerArguments();
+        HostMultiplayerArguments(HostMultiplayerArguments const&);
+        // NOLINTEND
+
+    public:
+        // destructor thunk
+        // NOLINTBEGIN
+        MCNAPI void $destructor();
+        // NOLINTEND
     };
-
-    using CreateLevelCallback = ::brstd::function_ref<
-        ::std::unique_ptr<::ServerLevel>(::ServerInstanceInitArguments::CreateLevelArguments&&) const,
-        ::std::unique_ptr<::ServerLevel>(::ServerInstanceInitArguments::CreateLevelArguments&&)>;
-
-    using CreateMinecraftCallback = ::brstd::function_ref<
-        ::std::unique_ptr<::Minecraft>(::ServerInstanceInitArguments::CreateMinecraftArguments&&) const,
-        ::std::unique_ptr<::Minecraft>(::ServerInstanceInitArguments::CreateMinecraftArguments&&)>;
-
-    using CreateNetworkSystemCallback = ::brstd::function_ref<
-        ::std::unique_ptr<::ServerNetworkSystem>(::ServerInstanceInitArguments::CreateNetworkSystemArguments&&) const,
-        ::std::unique_ptr<::ServerNetworkSystem>(::ServerInstanceInitArguments::CreateNetworkSystemArguments&&)>;
-
-    using HostMultiplayerCallback =
-        ::brstd::move_only_function<bool(::ServerInstanceInitArguments::HostMultiplayerArguments&&) const>;
-
-    using RegisterServerInstanceHandlerCallback = ::brstd::function_ref<void() const, void()>;
 
 public:
     // member variables
     // NOLINTBEGIN
-    ::ll::TypedStorage<8, 32, ::std::string>                                                  mLevelId;
-    ::ll::TypedStorage<8, 32, ::std::string>                                                  mLevelName;
-    ::ll::TypedStorage<8, 32, ::std::string>                                                  mServerName;
-    ::ll::TypedStorage<8, 8, ::LevelSettings&&>                                               mLevelSettings;
-    ::ll::TypedStorage<8, 376, ::ServerConfiguration::ServerConfigurationJoinInfo>            mServerJoinInfo;
-    ::ll::TypedStorage<8, 128, ::Social::Events::ServerTelemetryData>                         mServerTelemetryData;
-    ::ll::TypedStorage<4, 20, ::ConnectionDefinition>                                         mConnectionDefinition;
-    ::ll::TypedStorage<8, 8, ::IMinecraftEventing&>                                           mEventing;
-    ::ll::TypedStorage<8, 8, ::Bedrock::NotNullNonOwnerPtr<::IResourcePackRepository> const&> mResourcePackRepository;
-    ::ll::TypedStorage<8, 8, ::ResourcePackManager&> mClientResourcePackManager;
-    ::ll::TypedStorage<8, 64, ::std::function<::Bedrock::UniqueOwnerPointer<::LevelStorage>(::Scheduler&)>>
-                                                                                  mCreateLevelStorageCallback;
-    ::ll::TypedStorage<8, 8, ::std::string const&>                                mBasePath;
-    ::ll::TypedStorage<8, 24, ::Bedrock::NotNullNonOwnerPtr<::LevelData>>         mLevelData;
-    ::ll::TypedStorage<1, 1, bool>                                                mIsTrialMode;
-    ::ll::TypedStorage<8, 8, ::std::unique_ptr<::EducationOptions>>               mEducationOptions;
-    ::ll::TypedStorage<8, 8, ::ResourcePackManager*>                              mLocalServerResourcePackManager;
-    ::ll::TypedStorage<8, 64, ::std::function<void()>>                            mCriticalSaveCallback;
-    ::ll::TypedStorage<8, 64, ::std::function<void()>>                            mCompactionCallback;
-    ::ll::TypedStorage<8, 8, ::DebugEndPoint*>                                    mDebugEndPoint;
-    ::ll::TypedStorage<1, 1, bool>                                                mEnableWorldSessionEndPoint;
-    ::ll::TypedStorage<8, 16, ::std::shared_ptr<::Core::FileStorageArea>>         mStorageAreaForLevel;
-    ::ll::TypedStorage<1, 1, bool>                                                mEnableItemStackNetManager;
-    ::ll::TypedStorage<1, 1, bool>                                                mEnableItemTransactionLogger;
-    ::ll::TypedStorage<1, 1, bool>                                                mEnableRealmsStories;
-    ::ll::TypedStorage<8, 8, ::std::optional<::PlayerMovementSettings>&&>         mPlayerMovementSettings;
-    ::ll::TypedStorage<4, 8, ::EntityAttack::ValidationSettings>                  mEntityAttackValidationSettings;
-    ::ll::TypedStorage<8, 8, ::ScriptSettings&&>                                  mScriptSettings;
-    ::ll::TypedStorage<4, 24, ::TickingAreaLimitPolicy>                           mTickingAreaLimitPolicy;
-    ::ll::TypedStorage<8, 8, ::Experiments const&>                                mLevelExperiments;
-    ::ll::TypedStorage<4, 4, float>                                               mWorldSizeMB;
-    ::ll::TypedStorage<1, 2, ::std::optional<bool>>                               mClientSideGenerationEnabled;
-    ::ll::TypedStorage<1, 1, ::ForceBlockNetworkIdsAreHashes>                     mBlockNetworkIdsAreHashes;
-    ::ll::TypedStorage<8, 24, ::Bedrock::NonOwnerPointer<::CDNConfig>>            mCdnConfig;
-    ::ll::TypedStorage<8, 24, ::Bedrock::NonOwnerPointer<::ServerTextSettings>>   mServerTextSettings;
-    ::ll::TypedStorage<8, 272, ::TextProcessorInitParams>                         mTextProcessorInitParams;
-    ::ll::TypedStorage<1, 2, ::std::optional<bool>>                               mDisableClientVibrantVisuals;
-    ::ll::TypedStorage<8, 64, ::brstd::move_only_function<bool() const>>          mShouldDisableNetworkOnSuspend;
-    ::ll::TypedStorage<1, 1, bool>                                                mEnableChatLogFile;
-    ::ll::TypedStorage<8, 40, ::std::optional<::Core::PathBuffer<::std::string>>> mChatLogPathOverride;
-    ::ll::TypedStorage<8, 8, ::std::unique_ptr<::ServerInitialization::IServerInitializer>> mServerInitializer;
-    ::ll::TypedStorage<
-        8,
-        16,
-        ::brstd::function_ref<
-            ::std::unique_ptr<::Minecraft>(::ServerInstanceInitArguments::CreateMinecraftArguments&&) const,
-            ::std::unique_ptr<::Minecraft>(::ServerInstanceInitArguments::CreateMinecraftArguments&&)>>
+    ::std::string                                                                mLevelId;
+    ::std::string                                                                mLevelName;
+    ::std::string                                                                mServerName;
+    ::LevelSettings&&                                                            mLevelSettings;
+    ::ServerConfiguration::ServerConfigurationJoinInfo                           mServerJoinInfo;
+    ::Social::Events::ServerTelemetryData                                        mServerTelemetryData;
+    ::ConnectionDefinition                                                       mConnectionDefinition;
+    ::IMinecraftEventing&                                                        mEventing;
+    ::Bedrock::NotNullNonOwnerPtr<::IResourcePackRepository> const&              mResourcePackRepository;
+    ::ResourcePackManager&                                                       mClientResourcePackManager;
+    ::std::function<::Bedrock::UniqueOwnerPointer<::LevelStorage>(::Scheduler&)> mCreateLevelStorageCallback;
+    ::std::string const&                                                         mBasePath;
+    ::Bedrock::NotNullNonOwnerPtr<::LevelData>                                   mLevelData;
+    bool                                                                         mIsTrialMode;
+    ::std::unique_ptr<::EducationOptions>                                        mEducationOptions;
+    ::ResourcePackManager*                                                       mLocalServerResourcePackManager;
+    ::std::function<void()>                                                      mCriticalSaveCallback;
+    ::std::function<void()>                                                      mCompactionCallback;
+    ::DebugEndPoint*                                                             mDebugEndPoint;
+    bool                                                                         mEnableWorldSessionEndPoint;
+    ::std::shared_ptr<::Core::FileStorageArea>                                   mStorageAreaForLevel;
+    bool                                                                         mEnableItemStackNetManager;
+    bool                                                                         mEnableItemTransactionLogger;
+    bool                                                                         mEnableRealmsStories;
+    ::std::optional<::PlayerMovementSettings>&&                                  mPlayerMovementSettings;
+    ::EntityAttack::ValidationSettings                                           mEntityAttackValidationSettings;
+    ::ScriptSettings&&                                                           mScriptSettings;
+    ::TickingAreaLimitPolicy                                                     mTickingAreaLimitPolicy;
+    ::Experiments const&                                                         mLevelExperiments;
+    float                                                                        mWorldSizeMB;
+    ::std::optional<bool>                                                        mClientSideGenerationEnabled;
+    ::ForceBlockNetworkIdsAreHashes                                              mBlockNetworkIdsAreHashes;
+    ::Bedrock::NonOwnerPointer<::CDNConfig>                                      mCdnConfig;
+    ::Bedrock::NonOwnerPointer<::ServerTextSettings>                             mServerTextSettings;
+    ::TextProcessorInitParams                                                    mTextProcessorInitParams;
+    ::std::optional<bool>                                                        mDisableClientVibrantVisuals;
+#if !defined(LL_PLAT_A)
+    ::brstd::move_only_function<bool() const> mShouldDisableNetworkOnSuspend;
+#endif
+#if defined(LL_PLAT_A)
+    ::brstd::move_only_function<bool() const> mShouldDisableNetworkOnSuspend;
+#endif
+    bool                                                          mEnableChatLogFile;
+    ::std::optional<::Core::PathBuffer<::std::string>>            mChatLogPathOverride;
+    ::std::unique_ptr<::ServerInitialization::IServerInitializer> mServerInitializer;
+#if !defined(LL_PLAT_A)
+    ::brstd::function_ref<
+        ::std::unique_ptr<::Minecraft>(::ServerInstanceInitArguments::CreateMinecraftArguments&&) const,
+        ::std::unique_ptr<::Minecraft>(::ServerInstanceInitArguments::CreateMinecraftArguments&&)>
         mCreateMinecraft;
-    ::ll::TypedStorage<
-        8,
-        16,
-        ::brstd::function_ref<
-            ::std::unique_ptr<::ServerLevel>(::ServerInstanceInitArguments::CreateLevelArguments&&) const,
-            ::std::unique_ptr<::ServerLevel>(::ServerInstanceInitArguments::CreateLevelArguments&&)>>
+#endif
+#if defined(LL_PLAT_A)
+    ::brstd::function_ref<
+        ::std::unique_ptr<::Minecraft>(::ServerInstanceInitArguments::CreateMinecraftArguments&&) const,
+        ::std::unique_ptr<::Minecraft>(::ServerInstanceInitArguments::CreateMinecraftArguments&&)>
+        mCreateMinecraft;
+#endif
+#if !defined(LL_PLAT_A)
+    ::brstd::function_ref<
+        ::std::unique_ptr<::ServerLevel>(::ServerInstanceInitArguments::CreateLevelArguments&&) const,
+        ::std::unique_ptr<::ServerLevel>(::ServerInstanceInitArguments::CreateLevelArguments&&)>
         mCreateLevel;
-    ::ll::TypedStorage<
-        8,
-        16,
-        ::brstd::function_ref<
-            ::std::unique_ptr<::ServerNetworkSystem>(::ServerInstanceInitArguments::CreateNetworkSystemArguments&&)
-                const,
-            ::std::unique_ptr<::ServerNetworkSystem>(::ServerInstanceInitArguments::CreateNetworkSystemArguments&&)>>
+#endif
+#if defined(LL_PLAT_A)
+    ::brstd::function_ref<
+        ::std::unique_ptr<::ServerLevel>(::ServerInstanceInitArguments::CreateLevelArguments&&) const,
+        ::std::unique_ptr<::ServerLevel>(::ServerInstanceInitArguments::CreateLevelArguments&&)>
+        mCreateLevel;
+#endif
+#if !defined(LL_PLAT_A)
+    ::brstd::function_ref<
+        ::std::unique_ptr<::ServerNetworkSystem>(::ServerInstanceInitArguments::CreateNetworkSystemArguments&&) const,
+        ::std::unique_ptr<::ServerNetworkSystem>(::ServerInstanceInitArguments::CreateNetworkSystemArguments&&)>
         mCreateNetworkSystem;
-    ::ll::TypedStorage<
-        8,
-        16,
-        ::brstd::function_ref<
-            ::std::unique_ptr<::Editor::IEditorManager>() const,
-            ::std::unique_ptr<::Editor::IEditorManager>()>>
-                                                                           mCreateEditorManager;
-    ::ll::TypedStorage<8, 16, ::brstd::function_ref<void() const, void()>> mRegisterServerInstanceHandler;
-    ::ll::TypedStorage<
-        8,
-        64,
-        ::brstd::move_only_function<bool(::ServerInstanceInitArguments::HostMultiplayerArguments&&) const>>
-        mHostMultiplayer;
+#endif
+#if defined(LL_PLAT_A)
+    ::brstd::function_ref<
+        ::std::unique_ptr<::ServerNetworkSystem>(::ServerInstanceInitArguments::CreateNetworkSystemArguments&&) const,
+        ::std::unique_ptr<::ServerNetworkSystem>(::ServerInstanceInitArguments::CreateNetworkSystemArguments&&)>
+        mCreateNetworkSystem;
+#endif
+#if !defined(LL_PLAT_A)
+    ::brstd::
+        function_ref<::std::unique_ptr<::Editor::IEditorManager>() const, ::std::unique_ptr<::Editor::IEditorManager>()>
+                                                mCreateEditorManager;
+    ::brstd::function_ref<void() const, void()> mRegisterServerInstanceHandler;
+#endif
+#if defined(LL_PLAT_A)
+    ::brstd::function_ref<void() const, void()> mRegisterServerInstanceHandler;
+#endif
+#if !defined(LL_PLAT_A)
+    ::brstd::move_only_function<bool(::ServerInstanceInitArguments::HostMultiplayerArguments&&) const> mHostMultiplayer;
+#endif
+#if defined(LL_PLAT_A)
+    ::brstd::move_only_function<bool(::ServerInstanceInitArguments::HostMultiplayerArguments&&) const> mHostMultiplayer;
+#endif
+    // NOLINTEND
+
+public:
+    // member functions
+    // NOLINTBEGIN
+    MCNAPI ~ServerInstanceInitArguments();
     // NOLINTEND
 
 public:
     // prevent constructor by default
+    // NOLINTBEGIN
     ServerInstanceInitArguments& operator=(ServerInstanceInitArguments const&);
-    ServerInstanceInitArguments(ServerInstanceInitArguments const&);
     ServerInstanceInitArguments();
+    ServerInstanceInitArguments(ServerInstanceInitArguments const&);
+    // NOLINTEND
+
+public:
+    // destructor thunk
+    // NOLINTBEGIN
+    MCNAPI void $destructor();
+    // NOLINTEND
 };

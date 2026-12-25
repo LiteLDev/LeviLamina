@@ -13,32 +13,17 @@ class JsonValueHierarchyNode {
 public:
     // member variables
     // NOLINTBEGIN
-    ::ll::UntypedStorage<8, 8>  mUnkd1325c;
-    ::ll::UntypedStorage<8, 24> mUnkc7915f;
-    ::ll::UntypedStorage<8, 32> mUnkbebb5d;
-    ::ll::UntypedStorage<8, 32> mUnk8deeb9;
+    ::ll::UntypedStorage<8, 8>                     mUnkbf7cd8;
+    ::ll::UntypedStorage<8, 24>                    mUnka2866c;
+    ::ll::UntypedStorage<8, 32>                    mUnk79cc2e;
+    ::ll::UntypedStorage<8, LL_PLATVAL_CA(32, 24)> mUnk38f595;
     // NOLINTEND
 
-#ifdef LL_PLAT_S
-public:
-    // prevent constructor by default
-    JsonValueHierarchyNode& operator=(JsonValueHierarchyNode const&);
-    JsonValueHierarchyNode(JsonValueHierarchyNode const&);
-    JsonValueHierarchyNode();
-
-#else // LL_PLAT_C
-public:
-    // prevent constructor by default
-    JsonValueHierarchyNode& operator=(JsonValueHierarchyNode const&);
-
-#endif
 public:
     // member functions
     // NOLINTBEGIN
-#ifdef LL_PLAT_C
+#if !defined(LL_PLAT_S)
     MCNAPI JsonValueHierarchyNode();
-
-    MCNAPI JsonValueHierarchyNode(::JsonValueHierarchyNode const&);
 
     MCNAPI JsonValueHierarchyNode(
         ::Json::Value&            value,
@@ -47,19 +32,23 @@ public:
         ::std::string const&      sourceFileName
     );
 
+    MCNAPI JsonValueHierarchyNode(::JsonValueHierarchyNode const&);
+
     MCNAPI ~JsonValueHierarchyNode();
+#endif
+
+#if defined(LL_PLAT_A)
+    MCNAPI JsonValueHierarchyNode(::JsonValueHierarchyNode&&);
 #endif
     // NOLINTEND
 
 public:
-    // constructor thunks
+    // special member functions without symbols
     // NOLINTBEGIN
-#ifdef LL_PLAT_C
-    MCNAPI void* $ctor();
+#if defined(LL_PLAT_S)
+    JsonValueHierarchyNode() = default;
 
-    MCNAPI void* $ctor(::JsonValueHierarchyNode const&);
-
-    MCNAPI void* $ctor(
+    JsonValueHierarchyNode(
         ::Json::Value&            value,
         ::SemVersion const&       formatVersion,
         ::MinEngineVersion const& minEngineVersion,
@@ -69,10 +58,37 @@ public:
     // NOLINTEND
 
 public:
+    // prevent constructor by default
+    // NOLINTBEGIN
+    JsonValueHierarchyNode& operator=(JsonValueHierarchyNode const&);
+    // NOLINTEND
+
+public:
+    // constructor thunks
+    // NOLINTBEGIN
+#if !defined(LL_PLAT_S)
+    MCNAPI void* $constructor();
+
+    MCNAPI void* $constructor(
+        ::Json::Value&            value,
+        ::SemVersion const&       formatVersion,
+        ::MinEngineVersion const& minEngineVersion,
+        ::std::string const&      sourceFileName
+    );
+
+    MCNAPI void* $constructor(::JsonValueHierarchyNode const&);
+#endif
+
+#if defined(LL_PLAT_A)
+    MCNAPI void* $constructor(::JsonValueHierarchyNode&&);
+#endif
+    // NOLINTEND
+
+public:
     // destructor thunk
     // NOLINTBEGIN
-#ifdef LL_PLAT_C
-    MCNAPI void $dtor();
+#if !defined(LL_PLAT_S)
+    MCNAPI void $destructor();
 #endif
     // NOLINTEND
 };

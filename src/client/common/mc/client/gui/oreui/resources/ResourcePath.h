@@ -12,8 +12,24 @@ struct ResourcePath {
 public:
     // member variables
     // NOLINTBEGIN
-    ::ll::TypedStorage<8, 32, ::Core::PathBuffer<::std::string>> path;
-    ::ll::TypedStorage<4, 4, ::ResourceFileSystem>               fileSystem;
+    ::Core::PathBuffer<::std::string> path;
+    ::ResourceFileSystem              fileSystem;
+    // NOLINTEND
+
+public:
+    // member functions
+    // NOLINTBEGIN
+#if defined(LL_PLAT_C)
+    MCNAPI ~ResourcePath();
+#endif
+    // NOLINTEND
+
+public:
+    // destructor thunk
+    // NOLINTBEGIN
+#if defined(LL_PLAT_C)
+    MCNAPI void $destructor();
+#endif
     // NOLINTEND
 };
 

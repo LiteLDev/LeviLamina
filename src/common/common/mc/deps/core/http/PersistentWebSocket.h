@@ -5,30 +5,30 @@
 // auto generated inclusion list
 #include "mc/deps/core/http/StatusCode.h"
 #include "mc/deps/core/http/WebSocket.h"
-#include "mc/deps/core/threading/Async.h"
-#include "mc/deps/core/threading/AsyncPromise.h"
 
 // auto generated forward declare list
 // clang-format off
 namespace Bedrock::Http { class HeaderCollection; }
 namespace Bedrock::Http { class RetryPolicy; }
 namespace Bedrock::Http { struct Url; }
+namespace Bedrock::Threading { template <typename T0> class Async; }
+namespace Bedrock::Threading { template <typename T0> class AsyncPromise; }
 // clang-format on
 
 namespace Bedrock::Http {
 
 class PersistentWebSocket : public ::Bedrock::Http::WebSocket {
 public:
-    // member variables
-    // NOLINTBEGIN
-    ::ll::UntypedStorage<8, 8>   mUnk13cdc9;
-    ::ll::UntypedStorage<8, 136> mUnkd613a3;
-    // NOLINTEND
+    // PersistentWebSocket inner types define
+    using OptionalPromise = ::std::optional<
+        ::Bedrock::Threading::AsyncPromise<::nonstd::expected<::Bedrock::Http::StatusCode, ::std::error_code>>>;
 
 public:
-    // prevent constructor by default
-    PersistentWebSocket& operator=(PersistentWebSocket const&);
-    PersistentWebSocket(PersistentWebSocket const&);
+    // member variables
+    // NOLINTBEGIN
+    ::ll::UntypedStorage<8, 8>                      mUnk9d400c;
+    ::ll::UntypedStorage<8, LL_PLATVAL_CA(136, 96)> mUnkba65c4;
+    // NOLINTEND
 
 public:
     // virtual functions
@@ -65,6 +65,10 @@ public:
         ::Bedrock::Http::RetryPolicy&&                                     retry
     );
 
+#if defined(LL_PLAT_A)
+    MCNAPI ::Bedrock::Threading::Async<::nonstd::expected<::Bedrock::Http::StatusCode, ::std::error_code>> connect();
+#endif
+
     MCNAPI ::Bedrock::Threading::Async<::nonstd::expected<::Bedrock::Http::StatusCode, ::std::error_code>>
     connectWithRetry(::Bedrock::Http::RetryPolicy&& retry);
 
@@ -72,15 +76,22 @@ public:
     // NOLINTEND
 
 public:
+    // prevent constructor by default
+    // NOLINTBEGIN
+    PersistentWebSocket& operator=(PersistentWebSocket const&);
+    PersistentWebSocket(PersistentWebSocket const&);
+    // NOLINTEND
+
+public:
     // constructor thunks
     // NOLINTBEGIN
-    MCNAPI void* $ctor();
+    MCNAPI void* $constructor();
     // NOLINTEND
 
 public:
     // destructor thunk
     // NOLINTBEGIN
-    MCNAPI void $dtor();
+    MCNAPI void $destructor();
     // NOLINTEND
 
 public:
@@ -97,8 +108,6 @@ public:
     MCNAPI void $onDisconnect(bool, uint);
 
     MCNAPI void $onClose(uint status);
-
-
     // NOLINTEND
 
 public:

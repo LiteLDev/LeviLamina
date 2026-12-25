@@ -14,23 +14,26 @@ public:
     public:
         // member variables
         // NOLINTBEGIN
-        ::ll::UntypedStorage<4, 4>  mUnk52128b;
-        ::ll::UntypedStorage<4, 12> mUnkf14eaa;
-        ::ll::UntypedStorage<4, 4>  mUnkcecb68;
-        ::ll::UntypedStorage<4, 4>  mUnkb1628b;
+        ::ll::UntypedStorage<4, 4>  mUnk1f80c5;
+        ::ll::UntypedStorage<4, 12> mUnkf9c08f;
+        ::ll::UntypedStorage<4, 4>  mUnk1ecb2d;
+        ::ll::UntypedStorage<4, 4>  mUnka83856;
         // NOLINTEND
 
     public:
         // prevent constructor by default
+        // NOLINTBEGIN
+#if !defined(LL_PLAT_A)
         EaseOption& operator=(EaseOption const&);
-        EaseOption(EaseOption const&);
         EaseOption();
+#endif
+        // NOLINTEND
     };
 
 public:
     // member variables
     // NOLINTBEGIN
-    ::ll::TypedStorage<4, 4, uint>                                                             mPresetIndex;
-    ::ll::TypedStorage<4, 28, ::std::optional<::ServerCameraInstructionComponent::EaseOption>> mEase;
+    uint                                                            mPresetIndex;
+    ::std::optional<::ServerCameraInstructionComponent::EaseOption> mEase;
     // NOLINTEND
 };

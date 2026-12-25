@@ -6,6 +6,6 @@ struct AddClientData {
 public:
     // member variables
     // NOLINTBEGIN
-    ::ll::TypedStorage<1, 1, bool> isConfirmation;
+    bool isConfirmation;
     // NOLINTEND
 };

@@ -14,15 +14,17 @@ public:
     // NOLINTEND
 
 public:
-    // prevent constructor by default
-    EduWorldsScreenCapabilities& operator=(EduWorldsScreenCapabilities const&);
-    EduWorldsScreenCapabilities(EduWorldsScreenCapabilities const&);
-    EduWorldsScreenCapabilities();
-
-public:
     // virtual functions
     // NOLINTBEGIN
-    virtual ~EduWorldsScreenCapabilities() /*override*/ = default;
+    virtual ~EduWorldsScreenCapabilities() /*override*/;
+    // NOLINTEND
+
+public:
+    // prevent constructor by default
+    // NOLINTBEGIN
+    EduWorldsScreenCapabilities& operator=(EduWorldsScreenCapabilities const&);
+    EduWorldsScreenCapabilities();
+    EduWorldsScreenCapabilities(EduWorldsScreenCapabilities const&);
     // NOLINTEND
 
 public:

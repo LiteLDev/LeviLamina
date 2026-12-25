@@ -10,15 +10,47 @@ struct PhotoRecord {
 public:
     // member variables
     // NOLINTBEGIN
-    ::ll::TypedStorage<8, 32, ::Core::PathBuffer<::std::string>> path;
-    ::ll::TypedStorage<8, 32, ::std::string>                     desc;
-    ::ll::TypedStorage<8, 32, ::std::string>                     borderResourcePath;
-    ::ll::TypedStorage<4, 4, ::CaptionState>                     state;
+    ::Core::PathBuffer<::std::string> path;
+    ::std::string                     desc;
+    ::std::string                     borderResourcePath;
+    ::CaptionState                    state;
     // NOLINTEND
 
 public:
     // member functions
     // NOLINTBEGIN
+#if defined(LL_PLAT_C)
+    MCNAPI PhotoRecord(::PhotoRecord const&);
+#endif
+
+    MCNAPI ~PhotoRecord();
+
     MCNAPI ::std::string const getName() const;
+
+#if defined(LL_PLAT_C)
+    MCNAPI ::PhotoRecord& operator=(::PhotoRecord&&);
+#endif
+    // NOLINTEND
+
+public:
+    // prevent constructor by default
+    // NOLINTBEGIN
+#if defined(LL_PLAT_C)
+    PhotoRecord& operator=(PhotoRecord const&);
+#endif
+    // NOLINTEND
+
+public:
+    // constructor thunks
+    // NOLINTBEGIN
+#if defined(LL_PLAT_C)
+    MCNAPI void* $constructor(::PhotoRecord const&);
+#endif
+    // NOLINTEND
+
+public:
+    // destructor thunk
+    // NOLINTBEGIN
+    MCNAPI void $destructor();
     // NOLINTEND
 };

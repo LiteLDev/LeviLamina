@@ -9,9 +9,21 @@ struct GameControllerStickBinding {
 public:
     // member variables
     // NOLINTBEGIN
-    ::ll::TypedStorage<1, 1, ::DirectionId> directionId;
-    bool                                    invertX : 1;
-    bool                                    invertY : 1;
-    ::ll::TypedStorage<4, 4, int>           stickId;
+    ::DirectionId directionId;
+    bool          invertX : 1;
+    bool          invertY : 1;
+    int           stickId;
+    // NOLINTEND
+
+public:
+    // special member functions without symbols
+    // NOLINTBEGIN
+    GameControllerStickBinding(::DirectionId, int, bool, bool);
+    // NOLINTEND
+
+public:
+    // prevent constructor by default
+    // NOLINTBEGIN
+    GameControllerStickBinding();
     // NOLINTEND
 };

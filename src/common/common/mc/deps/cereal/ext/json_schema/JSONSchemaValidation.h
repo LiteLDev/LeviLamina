@@ -8,42 +8,50 @@ struct JSONSchemaValidation {
 public:
     // member variables
     // NOLINTBEGIN
-    ::ll::TypedStorage<8, 16, ::std::optional<double>>        mMultipleOf;
-    ::ll::TypedStorage<8, 16, ::std::optional<double>>        mMinimum;
-    ::ll::TypedStorage<8, 16, ::std::optional<double>>        mExclusiveMinimum;
-    ::ll::TypedStorage<8, 16, ::std::optional<double>>        mMaximum;
-    ::ll::TypedStorage<8, 16, ::std::optional<double>>        mExclusiveMaximum;
-    ::ll::TypedStorage<8, 16, ::std::optional<uint64>>        mMinLength;
-    ::ll::TypedStorage<8, 16, ::std::optional<uint64>>        mMaxLength;
-    ::ll::TypedStorage<8, 40, ::std::optional<::std::string>> mPattern;
-    ::ll::TypedStorage<8, 40, ::std::optional<::std::string>> mExtraRegexFlags;
-    ::ll::TypedStorage<8, 16, ::std::optional<uint64>>        mMinItems;
-    ::ll::TypedStorage<8, 16, ::std::optional<uint64>>        mMaxItems;
-    ::ll::TypedStorage<1, 2, ::std::optional<bool>>           mExtraNoDuplicates;
-    ::ll::TypedStorage<8, 16, ::std::optional<uint64>>        mMinProperties;
-    ::ll::TypedStorage<8, 16, ::std::optional<uint64>>        mMaxProperties;
-    ::ll::TypedStorage<8, 40, ::std::optional<::std::string>> mExtraCustomDescription;
-    ::ll::TypedStorage<8, 40, ::std::optional<::std::string>> mExtraNonPublicConstraint;
+    ::std::optional<double>        mMultipleOf;
+    ::std::optional<double>        mMinimum;
+    ::std::optional<double>        mExclusiveMinimum;
+    ::std::optional<double>        mMaximum;
+    ::std::optional<double>        mExclusiveMaximum;
+    ::std::optional<uint64>        mMinLength;
+    ::std::optional<uint64>        mMaxLength;
+    ::std::optional<::std::string> mPattern;
+    ::std::optional<::std::string> mExtraRegexFlags;
+    ::std::optional<uint64>        mMinItems;
+    ::std::optional<uint64>        mMaxItems;
+    ::std::optional<bool>          mExtraNoDuplicates;
+    ::std::optional<uint64>        mMinProperties;
+    ::std::optional<uint64>        mMaxProperties;
+    ::std::optional<::std::string> mExtraCustomDescription;
+    ::std::optional<::std::string> mExtraNonPublicConstraint;
     // NOLINTEND
-
-public:
-    // prevent constructor by default
-    JSONSchemaValidation(JSONSchemaValidation const&);
-    JSONSchemaValidation();
 
 public:
     // member functions
     // NOLINTBEGIN
+#if !defined(LL_PLAT_A)
+    MCNAPI ~JSONSchemaValidation();
+
     MCNAPI ::cereal::ext::internal::JSONSchemaValidation&
     operator=(::cereal::ext::internal::JSONSchemaValidation const&);
+#endif
+    // NOLINTEND
 
-    MCNAPI ~JSONSchemaValidation();
+public:
+    // prevent constructor by default
+    // NOLINTBEGIN
+#if !defined(LL_PLAT_A)
+    JSONSchemaValidation();
+    JSONSchemaValidation(JSONSchemaValidation const&);
+#endif
     // NOLINTEND
 
 public:
     // destructor thunk
     // NOLINTBEGIN
-    MCNAPI void $dtor();
+#if !defined(LL_PLAT_A)
+    MCNAPI void $destructor();
+#endif
     // NOLINTEND
 };
 

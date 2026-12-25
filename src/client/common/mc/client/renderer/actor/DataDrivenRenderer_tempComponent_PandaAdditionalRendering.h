@@ -18,7 +18,7 @@ class DataDrivenRenderer_tempComponent_PandaAdditionalRendering : public ::DataD
 public:
     // member variables
     // NOLINTBEGIN
-    ::ll::TypedStorage<8, 16, ::std::weak_ptr<::DataDrivenRenderer>> mRenderer;
+    ::std::weak_ptr<::DataDrivenRenderer> mRenderer;
     // NOLINTEND
 
 public:
@@ -28,6 +28,28 @@ public:
 
     virtual void
     render(::BaseActorRenderContext& renderContext, ::ActorRenderData& actorRenderData, ::RenderParams&) /*override*/;
+
+    virtual ~DataDrivenRenderer_tempComponent_PandaAdditionalRendering() /*override*/ = default;
+    // NOLINTEND
+
+public:
+    // special member functions without symbols
+    // NOLINTBEGIN
+    explicit DataDrivenRenderer_tempComponent_PandaAdditionalRendering(::std::shared_ptr<::DataDrivenRenderer>);
+    // NOLINTEND
+
+public:
+    // prevent constructor by default
+    // NOLINTBEGIN
+    DataDrivenRenderer_tempComponent_PandaAdditionalRendering();
+    // NOLINTEND
+
+public:
+    // destructor thunk
+    // NOLINTBEGIN
+#if defined(LL_PLAT_A)
+    MCNAPI void $destructor();
+#endif
     // NOLINTEND
 
 public:
@@ -36,5 +58,13 @@ public:
     MCNAPI ::V2TempComponentRequirements $getV2Requirements() const;
 
     MCNAPI void $render(::BaseActorRenderContext& renderContext, ::ActorRenderData& actorRenderData, ::RenderParams&);
+    // NOLINTEND
+
+public:
+    // vftables
+    // NOLINTBEGIN
+#if defined(LL_PLAT_A)
+    MCNAPI static void** $vftable();
+#endif
     // NOLINTEND
 };

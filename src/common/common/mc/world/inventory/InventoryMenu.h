@@ -19,13 +19,9 @@ class InventoryMenu : public ::BaseContainerMenu {
 public:
     // member variables
     // NOLINTBEGIN
-    ::ll::TypedStorage<8, 8, ::Container*>                           mContainer;
-    ::ll::TypedStorage<8, 16, ::WeakRef<::IContainerRegistryAccess>> mContainerRegistryAccess;
+    ::Container*                          mContainer;
+    ::WeakRef<::IContainerRegistryAccess> mContainerRegistryAccess;
     // NOLINTEND
-
-public:
-    // prevent constructor by default
-    InventoryMenu();
 
 public:
     // virtual functions
@@ -57,15 +53,21 @@ public:
     // NOLINTEND
 
 public:
+    // prevent constructor by default
+    // NOLINTBEGIN
+    InventoryMenu();
+    // NOLINTEND
+
+public:
     // constructor thunks
     // NOLINTBEGIN
-    MCNAPI void* $ctor(::Player& player, ::Container* container);
+    MCNAPI void* $constructor(::Player& player, ::Container* container);
     // NOLINTEND
 
 public:
     // destructor thunk
     // NOLINTBEGIN
-    MCNAPI void $dtor();
+    MCNAPI void $destructor();
     // NOLINTEND
 
 public:
@@ -86,15 +88,19 @@ public:
     MCNAPI ::std::vector<::ItemStack> $getItemCopies() const;
 
     MCNAPI ::Container* $_getContainer() const;
-
-
     // NOLINTEND
 
 public:
     // vftables
     // NOLINTBEGIN
+#if !defined(LL_PLAT_A)
     MCNAPI static void** $vftableForContainerContentChangeListener();
+#endif
 
     MCNAPI static void** $vftableForIContainerManager();
+
+#if defined(LL_PLAT_A)
+    MCNAPI static void** $vftable();
+#endif
     // NOLINTEND
 };

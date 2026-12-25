@@ -11,46 +11,52 @@ struct DefaultSurfaceSettings {
 public:
     // member variables
     // NOLINTBEGIN
-    ::ll::TypedStorage<4, 4, int>                                      mSeaFloorDepth;
-    ::ll::TypedStorage<8, 96, ::SharedTypes::v1_20_60::BlockSpecifier> mSeaFloorMaterial;
-    ::ll::TypedStorage<8, 96, ::SharedTypes::v1_20_60::BlockSpecifier> mFoundationMaterial;
-    ::ll::TypedStorage<8, 96, ::SharedTypes::v1_20_60::BlockSpecifier> mMidMaterial;
-    ::ll::TypedStorage<8, 96, ::SharedTypes::v1_20_60::BlockSpecifier> mTopMaterial;
-    ::ll::TypedStorage<8, 96, ::SharedTypes::v1_20_60::BlockSpecifier> mSeaMaterial;
+    int                                     mSeaFloorDepth;
+    ::SharedTypes::v1_20_60::BlockSpecifier mSeaFloorMaterial;
+    ::SharedTypes::v1_20_60::BlockSpecifier mFoundationMaterial;
+    ::SharedTypes::v1_20_60::BlockSpecifier mMidMaterial;
+    ::SharedTypes::v1_20_60::BlockSpecifier mTopMaterial;
+    ::SharedTypes::v1_20_60::BlockSpecifier mSeaMaterial;
     // NOLINTEND
 
 public:
     // member functions
     // NOLINTBEGIN
+#if !defined(LL_PLAT_A)
     MCNAPI DefaultSurfaceSettings();
-
-    MCNAPI DefaultSurfaceSettings(::SharedTypes::v1_21_100::SurfaceBuilder::DefaultSurfaceSettings&&);
+#endif
 
     MCNAPI DefaultSurfaceSettings(::SharedTypes::v1_21_100::SurfaceBuilder::DefaultSurfaceSettings const&);
 
-    MCNAPI ::SharedTypes::v1_21_100::SurfaceBuilder::DefaultSurfaceSettings&
-    operator=(::SharedTypes::v1_21_100::SurfaceBuilder::DefaultSurfaceSettings&&);
+    MCNAPI DefaultSurfaceSettings(::SharedTypes::v1_21_100::SurfaceBuilder::DefaultSurfaceSettings&&);
+
+    MCNAPI ~DefaultSurfaceSettings();
 
     MCNAPI ::SharedTypes::v1_21_100::SurfaceBuilder::DefaultSurfaceSettings&
     operator=(::SharedTypes::v1_21_100::SurfaceBuilder::DefaultSurfaceSettings const&);
 
-    MCNAPI ~DefaultSurfaceSettings();
+#if !defined(LL_PLAT_A)
+    MCNAPI ::SharedTypes::v1_21_100::SurfaceBuilder::DefaultSurfaceSettings&
+    operator=(::SharedTypes::v1_21_100::SurfaceBuilder::DefaultSurfaceSettings&&);
+#endif
     // NOLINTEND
 
 public:
     // constructor thunks
     // NOLINTBEGIN
-    MCNAPI void* $ctor();
+#if !defined(LL_PLAT_A)
+    MCNAPI void* $constructor();
+#endif
 
-    MCNAPI void* $ctor(::SharedTypes::v1_21_100::SurfaceBuilder::DefaultSurfaceSettings&&);
+    MCNAPI void* $constructor(::SharedTypes::v1_21_100::SurfaceBuilder::DefaultSurfaceSettings const&);
 
-    MCNAPI void* $ctor(::SharedTypes::v1_21_100::SurfaceBuilder::DefaultSurfaceSettings const&);
+    MCNAPI void* $constructor(::SharedTypes::v1_21_100::SurfaceBuilder::DefaultSurfaceSettings&&);
     // NOLINTEND
 
 public:
     // destructor thunk
     // NOLINTBEGIN
-    MCNAPI void $dtor();
+    MCNAPI void $destructor();
     // NOLINTEND
 };
 

@@ -12,11 +12,23 @@ struct PendingPackActivation {
 public:
     // member variables
     // NOLINTBEGIN
-    ::ll::TypedStorage<8, 32, ::World::WorldID> worldID;
-    ::ll::TypedStorage<8, 8, ::ContentType>     contentType;
-    ::ll::TypedStorage<8, 32, ::std::string>    packId;
-    ::ll::TypedStorage<1, 1, bool>              isEduMode;
-    ::ll::TypedStorage<1, 1, bool>              force;
+    ::World::WorldID worldID;
+    ::ContentType    contentType;
+    ::std::string    packId;
+    bool             isEduMode;
+    bool             force;
+    // NOLINTEND
+
+public:
+    // member functions
+    // NOLINTBEGIN
+    MCNAPI ~PendingPackActivation();
+    // NOLINTEND
+
+public:
+    // destructor thunk
+    // NOLINTBEGIN
+    MCNAPI void $destructor();
     // NOLINTEND
 };
 

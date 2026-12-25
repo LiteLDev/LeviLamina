@@ -3,13 +3,15 @@
 #include "mc/_HeaderOutputPredefine.h"
 
 // auto generated inclusion list
+#include "mc/world/item/ItemInstance.h"
+#include "mc/world/item/ItemStackBase.h"
 #include "mc/world/item/crafting/MultiRecipe.h"
+#include "mc/world/item/crafting/Recipe.h"
 
 // auto generated forward declare list
 // clang-format off
 class CraftingContainer;
 class CraftingContext;
-class ItemInstance;
 class RecipeIngredient;
 namespace mce { class UUID; }
 // clang-format on
@@ -18,7 +20,7 @@ class BannerDuplicateRecipe : public ::MultiRecipe {
 public:
     // member variables
     // NOLINTBEGIN
-    ::ll::TypedStorage<8, 24, ::std::vector<::ItemInstance>> mResults;
+    ::std::vector<::ItemInstance> mResults;
     // NOLINTEND
 
 public:
@@ -36,12 +38,58 @@ public:
     virtual bool matches(::CraftingContainer const& craftSlots, ::CraftingContext const&) const /*override*/;
 
     virtual int size() const /*override*/;
+
+    virtual ~BannerDuplicateRecipe() /*override*/ = default;
+    // NOLINTEND
+
+public:
+    // member functions
+    // NOLINTBEGIN
+#if defined(LL_PLAT_A)
+    MCNAPI explicit BannerDuplicateRecipe(::std::string const& recipeId);
+
+    MCNAPI BannerDuplicateRecipe(::std::string const& recipeId, ::mce::UUID const& uuid);
+#endif
+    // NOLINTEND
+
+public:
+    // special member functions without symbols
+    // NOLINTBEGIN
+#if !defined(LL_PLAT_A)
+    explicit BannerDuplicateRecipe(::std::string const& recipeId);
+
+    BannerDuplicateRecipe(::std::string const& recipeId, ::mce::UUID const& uuid);
+#endif
+    // NOLINTEND
+
+public:
+    // prevent constructor by default
+    // NOLINTBEGIN
+    BannerDuplicateRecipe();
     // NOLINTEND
 
 public:
     // static variables
     // NOLINTBEGIN
     MCNAPI static ::mce::UUID const& ID();
+    // NOLINTEND
+
+public:
+    // constructor thunks
+    // NOLINTBEGIN
+#if defined(LL_PLAT_A)
+    MCNAPI void* $constructor(::std::string const& recipeId);
+
+    MCNAPI void* $constructor(::std::string const& recipeId, ::mce::UUID const& uuid);
+#endif
+    // NOLINTEND
+
+public:
+    // destructor thunk
+    // NOLINTBEGIN
+#if defined(LL_PLAT_A)
+    MCNAPI void $destructor();
+#endif
     // NOLINTEND
 
 public:
@@ -58,13 +106,11 @@ public:
     MCNAPI bool $matches(::CraftingContainer const& craftSlots, ::CraftingContext const&) const;
 
     MCNAPI int $size() const;
-
-
     // NOLINTEND
 
 public:
     // vftables
     // NOLINTBEGIN
-    MCAPI static void** $vftable();
+    LL_PLATVAL_CA(MCAPI, MCNAPI) static void** $vftable();
     // NOLINTEND
 };

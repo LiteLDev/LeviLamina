@@ -19,22 +19,50 @@ class ScriptCustomCommandOrigin {
 public:
     // member variables
     // NOLINTBEGIN
-    ::ll::TypedStorage<4, 4, ::ScriptModuleMinecraft::ScriptCustomCommandSource> mSourceType;
-    ::ll::
-        TypedStorage<8, 40, ::std::optional<::Scripting::StrongTypedObjectHandle<::ScriptModuleMinecraft::ScriptActor>>>
-            mSourceEntity;
-    ::ll::
-        TypedStorage<8, 40, ::std::optional<::Scripting::StrongTypedObjectHandle<::ScriptModuleMinecraft::ScriptActor>>>
-            mInitiatorEntity;
-    ::ll::
-        TypedStorage<8, 40, ::std::optional<::Scripting::StrongTypedObjectHandle<::ScriptModuleMinecraft::ScriptBlock>>>
-            mSourceBlock;
+    ::ScriptModuleMinecraft::ScriptCustomCommandSource                                          mSourceType;
+    ::std::optional<::Scripting::StrongTypedObjectHandle<::ScriptModuleMinecraft::ScriptActor>> mSourceEntity;
+    ::std::optional<::Scripting::StrongTypedObjectHandle<::ScriptModuleMinecraft::ScriptActor>> mInitiatorEntity;
+    ::std::optional<::Scripting::StrongTypedObjectHandle<::ScriptModuleMinecraft::ScriptBlock>> mSourceBlock;
+    // NOLINTEND
+
+public:
+    // member functions
+    // NOLINTBEGIN
+    MCNAPI ScriptCustomCommandOrigin(::ScriptModuleMinecraft::ScriptCustomCommandOrigin const&);
+
+    MCNAPI ::ScriptModuleMinecraft::ScriptCustomCommandOrigin&
+    operator=(::ScriptModuleMinecraft::ScriptCustomCommandOrigin&&);
+
+#if defined(LL_PLAT_A)
+    MCNAPI ScriptCustomCommandOrigin(::ScriptModuleMinecraft::ScriptCustomCommandOrigin&&);
+
+    MCNAPI ::ScriptModuleMinecraft::ScriptCustomCommandOrigin&
+    operator=(::ScriptModuleMinecraft::ScriptCustomCommandOrigin const&);
+#endif
+    // NOLINTEND
+
+public:
+    // prevent constructor by default
+    // NOLINTBEGIN
+#if !defined(LL_PLAT_A)
+    ScriptCustomCommandOrigin& operator=(ScriptCustomCommandOrigin const&);
+#endif
     // NOLINTEND
 
 public:
     // static functions
     // NOLINTBEGIN
     MCNAPI static ::Scripting::ClassBinding bind();
+    // NOLINTEND
+
+public:
+    // constructor thunks
+    // NOLINTBEGIN
+    MCNAPI void* $constructor(::ScriptModuleMinecraft::ScriptCustomCommandOrigin const&);
+
+#if defined(LL_PLAT_A)
+    MCNAPI void* $constructor(::ScriptModuleMinecraft::ScriptCustomCommandOrigin&&);
+#endif
     // NOLINTEND
 };
 

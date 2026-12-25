@@ -9,6 +9,12 @@ namespace Core { class PathView; }
 
 namespace Core {
 
-struct PathLessTransparent : public ::std::less<::Core::PathView> {};
+struct PathLessTransparent : public ::std::less<::Core::PathView> {
+public:
+    // PathLessTransparent inner types define
+#if !defined(LL_PLAT_A)
+    using is_transparent = void;
+#endif
+};
 
 } // namespace Core

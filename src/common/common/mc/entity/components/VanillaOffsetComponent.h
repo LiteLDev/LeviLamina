@@ -9,8 +9,8 @@ struct VanillaOffsetComponent {
 public:
     // member variables
     // NOLINTBEGIN
-    ::ll::TypedStorage<4, 12, ::Vec3> mCurrentOffset;
-    ::ll::TypedStorage<4, 12, ::Vec3> mPreviousOffset;
-    ::ll::TypedStorage<4, 12, ::Vec3> mClimbingOffset;
+    ::Vec3 mCurrentOffset;
+    ::Vec3 mPreviousOffset;
+    ::Vec3 mClimbingOffset;
     // NOLINTEND
 };

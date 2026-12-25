@@ -4,6 +4,9 @@
 
 namespace Social {
 
-enum class EnableResult : int {};
+enum class EnableResult : int {
+    Failure = 0,
+    Success = 1,
+};
 
 }

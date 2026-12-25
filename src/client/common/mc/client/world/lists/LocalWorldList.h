@@ -24,31 +24,25 @@ class LocalWorldList : public ::LevelListCacheObserver {
 public:
     // member variables
     // NOLINTBEGIN
-    ::ll::TypedStorage<8, 8, ::ILevelListCache&>                                     mLevelListCache;
-    ::ll::TypedStorage<8, 24, ::Bedrock::NotNullNonOwnerPtr<::IEntitlementManager>>  mEntitlementManager;
-    ::ll::TypedStorage<8, 16, ::std::shared_ptr<::OptionRegistry>>                   mOptions;
-    ::ll::TypedStorage<8, 16, ::Bedrock::PubSub::Subscription>                       mStorageOptionSubscription;
-    ::ll::TypedStorage<8, 16, ::std::shared_ptr<::GenericEntitlementChangeListener>> mEntitlementChangeListener;
-    ::ll::TypedStorage<1, 1, bool>                                                   mOtherStorageContainsWorlds;
-    ::ll::TypedStorage<1, 1, bool>                                                   mHasCompletedStorageCheck;
-    ::ll::TypedStorage<4, 4, ::FileStorageDirectory>                                 mLastFileStorageDirectory;
-    ::ll::TypedStorage<1, 1, bool const>                                             mIsEditorMode;
-    ::ll::TypedStorage<1, 1, bool>                                                   mIsDirty;
-    ::ll::TypedStorage<1, 1, bool>                                                   mLevelListCacheDirty;
-    ::ll::TypedStorage<1, 1, bool>                                                   mAreTrialWorldsHidden;
-    ::ll::TypedStorage<8, 24, ::std::vector<::LevelSummary>>                         mLocalWorldList;
+    ::ILevelListCache&                                    mLevelListCache;
+    ::Bedrock::NotNullNonOwnerPtr<::IEntitlementManager>  mEntitlementManager;
+    ::std::shared_ptr<::OptionRegistry>                   mOptions;
+    ::Bedrock::PubSub::Subscription                       mStorageOptionSubscription;
+    ::std::shared_ptr<::GenericEntitlementChangeListener> mEntitlementChangeListener;
+    bool                                                  mOtherStorageContainsWorlds;
+    bool                                                  mHasCompletedStorageCheck;
+    ::FileStorageDirectory                                mLastFileStorageDirectory;
+    bool const                                            mIsEditorMode;
+    bool                                                  mIsDirty;
+    bool                                                  mLevelListCacheDirty;
+    bool                                                  mAreTrialWorldsHidden;
+    ::std::vector<::LevelSummary>                         mLocalWorldList;
     // NOLINTEND
-
-public:
-    // prevent constructor by default
-    LocalWorldList& operator=(LocalWorldList const&);
-    LocalWorldList(LocalWorldList const&);
-    LocalWorldList();
 
 public:
     // virtual functions
     // NOLINTBEGIN
-    virtual ~LocalWorldList() /*override*/ = default;
+    virtual ~LocalWorldList() /*override*/;
 
     virtual void onLevelAdded(::std::string const& levelId, ::LevelListCacheObserver::LevelAddedType type) /*override*/;
 
@@ -76,20 +70,44 @@ public:
     MCNAPI void
     _filterWorlds(::std::vector<::LevelSummary>& worlds, ::TrialManager const& trialManager, bool isEditorMode);
 
+#if defined(LL_PLAT_A)
+    MCNAPI bool const getOtherStorageContainsWorlds() const;
+
+    MCNAPI ::std::vector<::LevelSummary> const& getWorlds() const;
+
+    MCNAPI bool isDirty() const;
+#endif
+
     MCNAPI void onEntitlementRefresh();
 
     MCNAPI void update(::TrialManager const& trialManager);
     // NOLINTEND
 
 public:
+    // prevent constructor by default
+    // NOLINTBEGIN
+    LocalWorldList& operator=(LocalWorldList const&);
+    LocalWorldList();
+    LocalWorldList(LocalWorldList const&);
+    // NOLINTEND
+
+public:
     // constructor thunks
     // NOLINTBEGIN
-    MCNAPI void* $ctor(
+    MCNAPI void* $constructor(
         ::ILevelListCache&                                   levelListCache,
         ::std::shared_ptr<::OptionRegistry>                  options,
         ::Bedrock::NotNullNonOwnerPtr<::IEntitlementManager> entitlementManager,
         bool                                                 isEditorMode
     );
+    // NOLINTEND
+
+public:
+    // destructor thunk
+    // NOLINTBEGIN
+#if defined(LL_PLAT_A)
+    MCNAPI void $destructor();
+#endif
     // NOLINTEND
 
 public:
@@ -104,6 +122,14 @@ public:
     MCNAPI void $onSummaryUpdated(::std::string const& levelId);
 
     MCNAPI void $onStorageChanged();
+    // NOLINTEND
+
+public:
+    // vftables
+    // NOLINTBEGIN
+#if defined(LL_PLAT_A)
+    MCNAPI static void** $vftable();
+#endif
     // NOLINTEND
 };
 

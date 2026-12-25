@@ -2,12 +2,18 @@
 
 #include "mc/_HeaderOutputPredefine.h"
 
+// auto generated inclusion list
+#if defined(LL_PLAT_A)
+#include "mc/platform/brstd/function_ref.h"
+#endif
+
 // auto generated forward declare list
 // clang-format off
 class Block;
 class BlockSource;
 class ChunkBlockPos;
 class CompoundTag;
+class LevelChunk;
 struct NeighborChange;
 struct Tick;
 // clang-format on
@@ -24,37 +30,50 @@ public:
     public:
         // member variables
         // NOLINTBEGIN
-        ::ll::UntypedStorage<2, 4>  mUnk752355;
-        ::ll::UntypedStorage<8, 8>  mUnkbb00cf;
-        ::ll::UntypedStorage<8, 40> mUnk6e52b2;
+        ::ll::UntypedStorage<2, 4>  mUnkadbf2d;
+        ::ll::UntypedStorage<8, 8>  mUnkfe542f;
+        ::ll::UntypedStorage<8, 40> mUnk1394da;
         // NOLINTEND
 
     public:
         // prevent constructor by default
+        // NOLINTBEGIN
+#if !defined(LL_PLAT_A)
         Record& operator=(Record const&);
-        Record(Record const&);
         Record();
+#endif
+        // NOLINTEND
     };
 
 public:
     // member variables
     // NOLINTBEGIN
-    ::ll::UntypedStorage<8, 40> mUnk3eeb66;
-    ::ll::UntypedStorage<8, 64> mUnk5e63bc;
-    ::ll::UntypedStorage<8, 16> mUnk1a779f;
-    ::ll::UntypedStorage<8, 8>  mUnke165f1;
+    ::ll::UntypedStorage<8, LL_PLATVAL_CA(40, 48)> mUnk8db510;
+    ::ll::UntypedStorage<8, LL_PLATVAL_CA(64, 40)> mUnk252e3b;
+    ::ll::UntypedStorage<8, 16>                    mUnk8d2c49;
+    ::ll::UntypedStorage<8, 8>                     mUnk3f031c;
     // NOLINTEND
-
-public:
-    // prevent constructor by default
-    NeighborChangedQueue& operator=(NeighborChangedQueue const&);
-    NeighborChangedQueue(NeighborChangedQueue const&);
-    NeighborChangedQueue();
 
 public:
     // member functions
     // NOLINTBEGIN
+#if defined(LL_PLAT_A)
+    MCNAPI explicit NeighborChangedQueue(::LevelChunk& owningChunk);
+#endif
+
+    MCNAPI ~NeighborChangedQueue();
+
+#if defined(LL_PLAT_A)
+    MCNAPI ::Block const* _tryResolveBlock(::CompoundTag const& tag) const;
+#endif
+
     MCNAPI bool appendRestoredRecord(::NeighborChangedQueue::Record record);
+
+#if defined(LL_PLAT_A)
+    MCNAPI void forEachRecord(::brstd::function_ref<void(::NeighborChangedQueue::Record const&)> visitor) const;
+
+    MCNAPI bool isEmpty() const;
+#endif
 
     MCNAPI void load(::CompoundTag const& tag);
 
@@ -77,5 +96,39 @@ public:
     MCNAPI void sendEvents(::BlockSource& region);
 
     MCNAPI ::std::vector<::NeighborChangedQueue::Record> takeFront(uint64 maxCount);
+    // NOLINTEND
+
+public:
+    // special member functions without symbols
+    // NOLINTBEGIN
+#if !defined(LL_PLAT_A)
+    explicit NeighborChangedQueue(::LevelChunk& owningChunk);
+#endif
+
+    NeighborChangedQueue(::NeighborChangedQueue const&) = default;
+
+    NeighborChangedQueue(::NeighborChangedQueue&&) = default;
+
+    ::NeighborChangedQueue& operator=(::NeighborChangedQueue const&) = default;
+    // NOLINTEND
+
+public:
+    // prevent constructor by default
+    // NOLINTBEGIN
+    NeighborChangedQueue();
+    // NOLINTEND
+
+public:
+    // constructor thunks
+    // NOLINTBEGIN
+#if defined(LL_PLAT_A)
+    MCNAPI void* $constructor(::LevelChunk& owningChunk);
+#endif
+    // NOLINTEND
+
+public:
+    // destructor thunk
+    // NOLINTBEGIN
+    MCNAPI void $destructor();
     // NOLINTEND
 };

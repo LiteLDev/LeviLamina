@@ -17,12 +17,23 @@ class CommandClosureStorage {
 public:
     // member variables
     // NOLINTBEGIN
-    ::ll::TypedStorage<
-        8,
-        104,
-        ::Scripting::ClosureGeneric<::std::optional<::ScriptModuleMinecraft::ScriptCustomCommandResult>>>
-                                                                                      mClosure;
-    ::ll::TypedStorage<8, 136, ::ScriptModuleMinecraft::ScriptCustomCommandInterface> mCommandInterface;
+    ::Scripting::ClosureGeneric<::std::optional<::ScriptModuleMinecraft::ScriptCustomCommandResult>> mClosure;
+    ::ScriptModuleMinecraft::ScriptCustomCommandInterface                                            mCommandInterface;
+    // NOLINTEND
+
+public:
+    // special member functions without symbols
+    // NOLINTBEGIN
+    CommandClosureStorage(
+        ::Scripting::ClosureGeneric<::std::optional<::ScriptModuleMinecraft::ScriptCustomCommandResult>>&&,
+        ::ScriptModuleMinecraft::ScriptCustomCommandInterface
+    );
+    // NOLINTEND
+
+public:
+    // prevent constructor by default
+    // NOLINTBEGIN
+    CommandClosureStorage();
     // NOLINTEND
 };
 

@@ -68,7 +68,7 @@ LL_TYPE_INSTANCE_HOOK(MinecraftInit, HookPriority::High, Minecraft, &Minecraft::
     minecraft = this;
     origin();
 }
-LL_TYPE_INSTANCE_HOOK(MinecraftDestructor, HookPriority::High, Minecraft, &Minecraft::$dtor, void) {
+LL_TYPE_INSTANCE_HOOK(MinecraftDestructor, HookPriority::High, Minecraft, &Minecraft::$destructor, void) {
     minecraft = nullptr;
     origin();
 }
@@ -107,7 +107,7 @@ LL_TYPE_INSTANCE_HOOK(
     NetworkSystemConstructor,
     HookPriority::High,
     NetworkSystem,
-    &NetworkSystem::$ctor,
+    &NetworkSystem::$constructor,
     void*,
     struct NetworkSystem::Dependencies&& dependencies
 ) {
@@ -115,7 +115,7 @@ LL_TYPE_INSTANCE_HOOK(
     networkSystem = this;
     return res;
 }
-LL_TYPE_INSTANCE_HOOK(NetworkSystemDestructor, HookPriority::High, NetworkSystem, &NetworkSystem::$dtor, void) {
+LL_TYPE_INSTANCE_HOOK(NetworkSystemDestructor, HookPriority::High, NetworkSystem, &NetworkSystem::$destructor, void) {
     networkSystem = nullptr;
     origin();
 }
@@ -134,7 +134,7 @@ LL_TYPE_INSTANCE_HOOK(
     level = ins.mMinecraft->getLevel();
     return origin(ins);
 }
-LL_TYPE_INSTANCE_HOOK(LevelDestructor, HookPriority::High, Level, &Level::$dtor, void) {
+LL_TYPE_INSTANCE_HOOK(LevelDestructor, HookPriority::High, Level, &Level::$destructor, void) {
     level = nullptr;
     origin();
 }
@@ -142,7 +142,7 @@ LL_TYPE_INSTANCE_HOOK(LevelDestructor, HookPriority::High, Level, &Level::$dtor,
 // RakNet::RakPeer
 static std::atomic<RakNet::RakPeer*> rakPeer;
 
-LL_TYPE_INSTANCE_HOOK(RakNetRakPeerConstructor, HookPriority::High, RakNet::RakPeer, &RakNet::RakPeer::$ctor, void*) {
+LL_TYPE_INSTANCE_HOOK(RakNetRakPeerConstructor, HookPriority::High, RakNet::RakPeer, &RakNet::RakPeer::$constructor, void*) {
     auto res = origin();
     rakPeer  = this;
     unhook();
@@ -172,7 +172,7 @@ LL_TYPE_INSTANCE_HOOK(
     ResourcePackRepositoryInit,
     HookPriority::High,
     ResourcePackRepository,
-    &ResourcePackRepository::$ctor,
+    &ResourcePackRepository::$constructor,
     void*,
     ::gsl::not_null<::std::shared_ptr<::RepositoryPacks>>                 repositoryPacks,
     ::PackManifestFactory&                                                manifestFactory,
@@ -202,7 +202,7 @@ LL_TYPE_INSTANCE_HOOK(
     ResourcePackRepositoryDestructor,
     HookPriority::High,
     ResourcePackRepository,
-    &ResourcePackRepository::$dtor,
+    &ResourcePackRepository::$destructor,
     void
 ) {
     resourcePackRepository = nullptr;
@@ -216,7 +216,7 @@ LL_TYPE_INSTANCE_HOOK(
     CommandRegistryConstructor,
     HookPriority::High,
     CommandRegistry,
-    &CommandRegistry::$ctor,
+    &CommandRegistry::$constructor,
     void*,
     CommandRegistryArguments args
 ) {
@@ -224,7 +224,7 @@ LL_TYPE_INSTANCE_HOOK(
     commandRegistry = this;
     return res;
 }
-LL_TYPE_INSTANCE_HOOK(CommandRegistryDestructor, HookPriority::High, CommandRegistry, &CommandRegistry::$dtor, void) {
+LL_TYPE_INSTANCE_HOOK(CommandRegistryDestructor, HookPriority::High, CommandRegistry, &CommandRegistry::$destructor, void) {
     commandRegistry = nullptr;
     origin();
 }
@@ -236,7 +236,7 @@ LL_TYPE_INSTANCE_HOOK(
     ServerInstanceConstructor,
     HookPriority::High,
     ServerInstance,
-    &ServerInstance::$ctor,
+    &ServerInstance::$constructor,
     void*,
     ServerInstanceArguments&& args
 ) {

@@ -6,13 +6,13 @@
 #include "mc/client/gui/oreui/binding/QueryBase.h"
 #include "mc/client/gui/oreui/binding/properties/Property.h"
 #include "mc/client/gui/oreui/binding/properties/PropertyVector.h"
+#include "mc/client/gui/oreui/binding/queries/core/DataDrivenUIGenericNode.h"
 #include "mc/client/gui/oreui/binding/queries/core/DefinitionType.h"
 #include "mc/deps/core/utility/pub_sub/Subscription.h"
 
 // auto generated forward declare list
 // clang-format off
 class IDataDrivenUIRepository;
-namespace OreUI { class DataDrivenUIGenericNode; }
 namespace OreUI { class GameDependencies; }
 // clang-format on
 
@@ -22,18 +22,16 @@ class DataDrivenUIDefinitionQuery : public ::OreUI::QueryBase<::OreUI::DataDrive
 public:
     // member variables
     // NOLINTBEGIN
-    ::ll::TypedStorage<
-        8,
-        120,
-        ::OreUI::PropertyVector<::OreUI::DataDrivenUIGenericNode, ::OreUI::DataDrivenUIGenericNode>>
-                                                                                mChildrenNodes;
-    ::ll::TypedStorage<8, 200, ::OreUI::Property<::std::string, ::std::string>> mSourcePackId;
-    ::ll::TypedStorage<8, 16, ::Bedrock::PubSub::Subscription>                  mOnCompositionsReloadedSubscription;
+    ::OreUI::PropertyVector<::OreUI::DataDrivenUIGenericNode, ::OreUI::DataDrivenUIGenericNode> mChildrenNodes;
+    ::OreUI::Property<::std::string, ::std::string>                                             mSourcePackId;
+    ::Bedrock::PubSub::Subscription mOnCompositionsReloadedSubscription;
     // NOLINTEND
 
 public:
-    // prevent constructor by default
-    DataDrivenUIDefinitionQuery();
+    // virtual functions
+    // NOLINTBEGIN
+    virtual ~DataDrivenUIDefinitionQuery() /*override*/ = default;
+    // NOLINTEND
 
 public:
     // member functions
@@ -52,13 +50,37 @@ public:
     // NOLINTEND
 
 public:
+    // prevent constructor by default
+    // NOLINTBEGIN
+    DataDrivenUIDefinitionQuery();
+    // NOLINTEND
+
+public:
     // constructor thunks
     // NOLINTBEGIN
-    MCNAPI void* $ctor(
+    MCNAPI void* $constructor(
         ::OreUI::GameDependencies const& game,
         ::OreUI::DefinitionType          definitionType,
         ::std::string const&             definitionId
     );
+    // NOLINTEND
+
+public:
+    // destructor thunk
+    // NOLINTBEGIN
+#if defined(LL_PLAT_A)
+    MCNAPI void $destructor();
+#endif
+    // NOLINTEND
+
+public:
+    // vftables
+    // NOLINTBEGIN
+#if defined(LL_PLAT_A)
+    MCNAPI static void** $vftable();
+
+    MCNAPI static void** $vftableForPropertyObject();
+#endif
     // NOLINTEND
 };
 

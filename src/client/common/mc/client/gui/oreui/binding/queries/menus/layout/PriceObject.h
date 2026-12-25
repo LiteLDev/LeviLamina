@@ -19,17 +19,17 @@ class PriceObject : public ::OreUI::PropertyObject<::OreUI::PriceObject> {
 public:
     // member variables
     // NOLINTBEGIN
-    ::ll::TypedStorage<8, 176, ::OreUI::Property<::std::optional<int>, ::std::optional<int>>> mListPrice;
-    ::ll::TypedStorage<8, 8, ::std::unique_ptr<::OreUI::SaleInfoObject>>                      mSaleInfo;
-    ::ll::TypedStorage<8, 208, ::OreUI::Property<::std::optional<::std::string>, ::std::optional<::std::string>>>
-        mCurrencyId;
-    ::ll::TypedStorage<8, 208, ::OreUI::Property<::std::optional<::std::string>, ::std::optional<::std::string>>>
-        mVirtualCurrencyType;
+    ::OreUI::Property<::std::optional<int>, ::std::optional<int>>                     mListPrice;
+    ::std::unique_ptr<::OreUI::SaleInfoObject>                                        mSaleInfo;
+    ::OreUI::Property<::std::optional<::std::string>, ::std::optional<::std::string>> mCurrencyId;
+    ::OreUI::Property<::std::optional<::std::string>, ::std::optional<::std::string>> mVirtualCurrencyType;
     // NOLINTEND
 
 public:
-    // prevent constructor by default
-    PriceObject();
+    // virtual functions
+    // NOLINTBEGIN
+    virtual ~PriceObject() /*override*/ = default;
+    // NOLINTEND
 
 public:
     // member functions
@@ -42,13 +42,33 @@ public:
     // NOLINTEND
 
 public:
+    // prevent constructor by default
+    // NOLINTBEGIN
+    PriceObject();
+    // NOLINTEND
+
+public:
     // constructor thunks
     // NOLINTBEGIN
-    MCNAPI void* $ctor(
+    MCNAPI void* $constructor(
         ::std::string const&                             name,
         ::OreUI::Detail::IPropertyObject*                parent,
         ::Bedrock::Services::layout::model::Price const& src
     );
+    // NOLINTEND
+
+public:
+    // destructor thunk
+    // NOLINTBEGIN
+    MCNAPI void $destructor();
+    // NOLINTEND
+
+public:
+    // vftables
+    // NOLINTBEGIN
+#if defined(LL_PLAT_A)
+    MCNAPI static void** $vftable();
+#endif
     // NOLINTEND
 };
 

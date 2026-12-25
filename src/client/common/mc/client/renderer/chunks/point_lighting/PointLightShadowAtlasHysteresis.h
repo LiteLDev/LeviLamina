@@ -2,12 +2,10 @@
 
 #include "mc/_HeaderOutputPredefine.h"
 
-// auto generated inclusion list
-#include "mc/deps/core/container/small_vector.h"
-
 // auto generated forward declare list
 // clang-format off
 class BlockPos;
+namespace Bedrock { template <typename T0, uint T1> class small_vector; }
 namespace PointLighting { class PointLightShadowProbe; }
 namespace PointLighting { struct TileAction; }
 // clang-format on

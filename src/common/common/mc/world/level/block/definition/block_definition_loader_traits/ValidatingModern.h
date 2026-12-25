@@ -14,15 +14,18 @@ namespace SharedTypes::v1_26_60::BlockDefinition { struct BlockDefinitionDocumen
 
 namespace BlockDefinitionLoaderTraits {
 
-struct ValidatingModern : public ::Bedrock::Resources::SharedSlicesTraits<11> {
+struct ValidatingModern : public ::Bedrock::Resources::SharedSlicesTraits<(::Bedrock::Resources::ResourceCategory)11> {
 public:
     // ValidatingModern inner types define
+#if !defined(LL_PLAT_A)
     using CustomValidateData = ::BlockDefinitionValidate::ValidateContext;
+#endif
 
 public:
     // static functions
     // NOLINTBEGIN
-    MCNAPI static void validateFunction(
+    LL_PLATVAL_CA(MCAPI, MCNAPI)
+    static void validateFunction(
         ::SharedTypes::v1_26_60::BlockDefinition::BlockDefinitionDocument const& document,
         ::BlockDefinitionValidate::ValidateContext const&                        validateContext,
         ::Puv::Logger&                                                           logger

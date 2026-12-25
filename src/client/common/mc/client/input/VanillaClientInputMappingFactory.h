@@ -4,15 +4,20 @@
 
 // auto generated inclusion list
 #include "mc/client/input/ClientInputMappingFactory.h"
+#include "mc/client/input/GamePadRemappingLayout.h"
 #include "mc/client/input/vanilla/remapping/ActionEnum.h"
 #include "mc/deps/core/utility/pub_sub/Subscription.h"
+#include "mc/deps/input/InputMapping.h"
+#include "mc/deps/input/InputMappingFactory.h"
 #include "mc/deps/input/enums/FocusImpact.h"
 
 // auto generated forward declare list
 // clang-format off
-class GamePadRemappingLayout;
 class IOptionRegistry;
+class KeyboardRemappingLayout;
+#if defined(LL_PLAT_C)
 class RemappingLayout;
+#endif
 struct ChordButtonMapping;
 struct GameControllerInputMapping;
 struct KeyboardInputMapping;
@@ -24,9 +29,9 @@ class VanillaClientInputMappingFactory : public ::ClientInputMappingFactory {
 public:
     // member variables
     // NOLINTBEGIN
-    ::ll::TypedStorage<1, 1, bool>                                mIsEdu;
-    ::ll::TypedStorage<8, 16, ::std::weak_ptr<::IOptionRegistry>> mOptions;
-    ::ll::TypedStorage<8, 16, ::Bedrock::PubSub::Subscription>    mRegenerateTemplatesDueToScriptKeys;
+    bool                               mIsEdu;
+    ::std::weak_ptr<::IOptionRegistry> mOptions;
+    ::Bedrock::PubSub::Subscription    mRegenerateTemplatesDueToScriptKeys;
     // NOLINTEND
 
 public:
@@ -39,11 +44,18 @@ public:
     virtual void _updateGameControllerControls() /*override*/;
 
     virtual void _updateTouchMappingControls() /*override*/;
+
+    virtual ~VanillaClientInputMappingFactory() /*override*/ = default;
     // NOLINTEND
 
 public:
     // member functions
     // NOLINTBEGIN
+#if defined(LL_PLAT_A)
+    MCNAPI
+    VanillaClientInputMappingFactory(::std::weak_ptr<::KeyboardRemappingLayout> currentKeyboardLayout, bool isEdu);
+#endif
+
     MCNAPI void _addBlockSelectButton(::TouchInputMapping& touchMapping) const;
 
     MCNAPI void _addClassicDPadButtons(::TouchInputMapping& touchMapping, bool sneak, bool jump) const;
@@ -111,6 +123,13 @@ public:
 
     MCNAPI ::GameControllerInputMapping _createEmoteGameControllerMapping();
 
+#if defined(LL_PLAT_A)
+    MCNAPI void _createExpediateEmoteKeyboardAndMouseMapping(
+        ::KeyboardInputMapping& emoteKeyboardMapping,
+        ::MouseInputMapping&    emoteMouseMapping
+    );
+#endif
+
     MCNAPI ::GameControllerInputMapping _createFlyingGameControllerMapping();
 
     MCNAPI ::GameControllerInputMapping _createGazeScreenGameControllerMapping();
@@ -127,19 +146,23 @@ public:
 
     MCNAPI ::GameControllerInputMapping _createNormalGamePlayGameControllerMapping();
 
+#if defined(LL_PLAT_C)
     MCNAPI void _createNormalGamePlayKeyboardAndMouseMapping(
         ::KeyboardInputMapping& normalGamePlayKeyboardMapping,
         ::MouseInputMapping&    normalGamePlayMouseMapping
     );
+#endif
 
     MCNAPI ::TouchInputMapping _createNormalGamePlayTouchMapping();
 
     MCNAPI ::GameControllerInputMapping _createRideableGameControllerMapping();
 
+#if defined(LL_PLAT_C)
     MCNAPI void _createRideableKeyboardAndMouseMapping(
         ::KeyboardInputMapping& rideableKeyboardMapping,
         ::MouseInputMapping&    rideableMouseMapping
     );
+#endif
 
     MCNAPI ::TouchInputMapping _createRideableTouchMapping();
 
@@ -150,9 +173,11 @@ public:
         ::MouseInputMapping&    screenMouseMapping
     );
 
+#if defined(LL_PLAT_C)
     MCNAPI ::KeyboardInputMapping _createScreenKeyboardMapping();
 
     MCNAPI ::MouseInputMapping _createScreenMouseMapping();
+#endif
 
     MCNAPI ::GameControllerInputMapping _createSpectatorModeGameControllerMapping();
 
@@ -172,18 +197,50 @@ public:
 
     MCNAPI bool _isUsingActionButtons() const;
 
+#if defined(LL_PLAT_C)
     MCNAPI void _populateFullKeyboardDefaults(::RemappingLayout& layout) const;
 
     MCNAPI void _populateKeyboardDefaults(::RemappingLayout& layout) const;
+#endif
+
+#if defined(LL_PLAT_A)
+    MCNAPI void _addNewTouchControlsActionButtons(::TouchInputMapping& touchMapping) const;
+
+    MCNAPI void _bindActionToGameControllerInput(
+        ::GameControllerInputMapping&   map,
+        ::GamePadRemappingLayout const& layout,
+        ::std::string const&            buttonID,
+        ::Remapping::ActionEnum         action,
+        float                           triggerThreshold,
+        float                           repeatInterval
+    ) const;
+#endif
+    // NOLINTEND
+
+public:
+    // special member functions without symbols
+    // NOLINTBEGIN
+#if defined(LL_PLAT_C)
+    VanillaClientInputMappingFactory(::std::weak_ptr<::KeyboardRemappingLayout> currentKeyboardLayout, bool isEdu);
+#endif
+    // NOLINTEND
+
+public:
+    // prevent constructor by default
+    // NOLINTBEGIN
+    VanillaClientInputMappingFactory();
     // NOLINTEND
 
 public:
     // static functions
     // NOLINTBEGIN
+#if defined(LL_PLAT_C)
     MCNAPI static void _addCommandMacrosKeyboardAndMouseMappingChord(::std::vector<::ChordButtonMapping>& result);
+#endif
 
     MCNAPI static void _addDebugChords(::std::vector<::ChordButtonMapping>& result);
 
+#if defined(LL_PLAT_C)
     MCNAPI static void _addNewTouchControlsActionButtons(::TouchInputMapping& touchMapping);
 
     MCNAPI static void _bindActionToGameControllerInput(
@@ -194,16 +251,33 @@ public:
         float                           triggerThreshold,
         float                           repeatInterval
     );
+#endif
+    // NOLINTEND
+
+public:
+    // constructor thunks
+    // NOLINTBEGIN
+#if defined(LL_PLAT_A)
+    MCNAPI void* $constructor(::std::weak_ptr<::KeyboardRemappingLayout> currentKeyboardLayout, bool isEdu);
+#endif
+    // NOLINTEND
+
+public:
+    // destructor thunk
+    // NOLINTBEGIN
+#if defined(LL_PLAT_A)
+    MCNAPI void $destructor();
+#endif
     // NOLINTEND
 
 public:
     // virtual function thunks
     // NOLINTBEGIN
-    MCNAPI void $createInputMappingTemplates(::IOptionRegistry& options);
+    LL_PLATVAL_SC(MCNAPI, MCAPI) void $createInputMappingTemplates(::IOptionRegistry& options);
 
     MCAPI void $_updateKeyboardAndMouseControls(::IOptionRegistry& options);
 
-    MCNAPI void $_updateGameControllerControls();
+    LL_PLATVAL_SC(MCNAPI, MCAPI) void $_updateGameControllerControls();
 
     MCNAPI void $_updateTouchMappingControls();
     // NOLINTEND

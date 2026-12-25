@@ -30,89 +30,92 @@ public:
     public:
         // member variables
         // NOLINTBEGIN
-        ::ll::UntypedStorage<8, 136> mUnk2032bb;
-        ::ll::UntypedStorage<8, 16>  mUnkcbce59;
+        ::ll::UntypedStorage<8, 136> mUnk1a345e;
+        ::ll::UntypedStorage<8, 16>  mUnk424341;
         // NOLINTEND
 
     public:
         // prevent constructor by default
+        // NOLINTBEGIN
+#if !defined(LL_PLAT_A)
         AddrAndGuid& operator=(AddrAndGuid const&);
-        AddrAndGuid(AddrAndGuid const&);
         AddrAndGuid();
+#endif
+        // NOLINTEND
     };
 
     struct DSTAndFac {
     public:
         // member variables
         // NOLINTBEGIN
-        ::ll::UntypedStorage<8, 16>  mUnk16424d;
-        ::ll::UntypedStorage<8, 136> mUnkdc19cd;
+        ::ll::UntypedStorage<8, 16>  mUnk2f4893;
+        ::ll::UntypedStorage<8, 136> mUnk635f5a;
         // NOLINTEND
 
     public:
         // prevent constructor by default
+        // NOLINTBEGIN
+#if !defined(LL_PLAT_A)
         DSTAndFac& operator=(DSTAndFac const&);
-        DSTAndFac(DSTAndFac const&);
         DSTAndFac();
+#endif
+        // NOLINTEND
     };
 
     struct SendPing {
     public:
         // SendPing inner types define
-        enum class TestMode : int {
-            TestingInternalIps                                 = 0,
-            WaitingForInternalIpsResponse                      = 1,
-            TestingExternalIpsFacilitatorPortToFacilitatorPort = 2,
-            TestingExternalIps1024ToFacilitatorPort            = 3,
-            TestingExternalIpsFacilitatorPortTo1024            = 4,
-            TestingExternalIps1024To1024                       = 5,
-            WaitingAfterAllAttempts                            = 6,
-            PunchingFixedPort                                  = 7,
+        enum class TestMode : LL_PLATVAL_CA(int, uint){
+            TESTING_INTERNAL_IPS                                      = 0,
+            WAITING_FOR_INTERNAL_IPS_RESPONSE                         = 1,
+            TESTING_EXTERNAL_IPS_FACILITATOR_PORT_TO_FACILITATOR_PORT = 2,
+            TESTING_EXTERNAL_IPS_1024_TO_FACILITATOR_PORT             = 3,
+            TESTING_EXTERNAL_IPS_FACILITATOR_PORT_TO_1024             = 4,
+            TESTING_EXTERNAL_IPS_1024_TO_1024                         = 5,
+            WAITING_AFTER_ALL_ATTEMPTS                                = 6,
+            PUNCHING_FIXED_PORT                                       = 7,
         };
 
     public:
         // member variables
         // NOLINTBEGIN
         ::ll::UntypedStorage<8, 8>    mUnk18a299;
-        ::ll::UntypedStorage<8, 136>  mUnk242bfd;
-        ::ll::UntypedStorage<8, 136>  mUnk3bbd25;
-        ::ll::UntypedStorage<8, 2720> mUnk357acc;
-        ::ll::UntypedStorage<8, 16>   mUnk558bb1;
+        ::ll::UntypedStorage<8, 136>  mUnk954b9b;
+        ::ll::UntypedStorage<8, 136>  mUnk2d8b65;
+        ::ll::UntypedStorage<8, 2720> mUnk9b44ef;
+        ::ll::UntypedStorage<8, 16>   mUnk68e52b;
         ::ll::UntypedStorage<1, 1>    mUnk1a32d8;
-        ::ll::UntypedStorage<4, 4>    mUnk473bf6;
-        ::ll::UntypedStorage<4, 4>    mUnkd5a23b;
-        ::ll::UntypedStorage<4, 4>    mUnk3511c3;
-        ::ll::UntypedStorage<2, 2>    mUnk87cc06;
+        ::ll::UntypedStorage<4, 4>    mUnk24216a;
+        ::ll::UntypedStorage<4, 4>    mUnk14b0d9;
+        ::ll::UntypedStorage<4, 4>    mUnk84734b;
+        ::ll::UntypedStorage<2, 2>    mUnkd1f0d3;
         ::ll::UntypedStorage<1, 1>    mUnk14f9f5;
-        ::ll::UntypedStorage<4, 4>    mUnkeb2995;
+        ::ll::UntypedStorage<4, 4>    mUnk4ff9b9;
         // NOLINTEND
 
     public:
         // prevent constructor by default
+        // NOLINTBEGIN
+#if !defined(LL_PLAT_A)
         SendPing& operator=(SendPing const&);
-        SendPing(SendPing const&);
         SendPing();
+#endif
+        // NOLINTEND
     };
 
 public:
     // member variables
     // NOLINTBEGIN
-    ::ll::UntypedStorage<8, 3040> mUnk54043f;
-    ::ll::UntypedStorage<2, 2>    mUnk240a98;
-    ::ll::UntypedStorage<8, 56>   mUnk79764a;
-    ::ll::UntypedStorage<8, 8>    mUnkb0db55;
-    ::ll::UntypedStorage<8, 16>   mUnk6c229b;
-    ::ll::UntypedStorage<8, 24>   mUnkf9a4b3;
-    ::ll::UntypedStorage<2, 2>    mUnka1a0e8;
-    ::ll::UntypedStorage<4, 4>    mUnk3fd151;
+    ::ll::UntypedStorage<8, 3040> mUnk50b1a5;
+    ::ll::UntypedStorage<2, 2>    mUnk7c58fe;
+    ::ll::UntypedStorage<8, 56>   mUnk86e8e0;
+    ::ll::UntypedStorage<8, 8>    mUnk588678;
+    ::ll::UntypedStorage<8, 16>   mUnke6b611;
+    ::ll::UntypedStorage<8, 24>   mUnk265d57;
+    ::ll::UntypedStorage<2, 2>    mUnk95a444;
+    ::ll::UntypedStorage<4, 4>    mUnkb0f28b;
     ::ll::UntypedStorage<8, 8>    mUnk49a337;
     // NOLINTEND
-
-public:
-    // prevent constructor by default
-    NatPunchthroughClient& operator=(NatPunchthroughClient const&);
-    NatPunchthroughClient(NatPunchthroughClient const&);
-    NatPunchthroughClient();
 
 public:
     // virtual functions
@@ -136,6 +139,19 @@ public:
     virtual void OnDetach() /*override*/;
 
     virtual void OnRakPeerShutdown() /*override*/;
+    // NOLINTEND
+
+public:
+    // special member functions without symbols
+    // NOLINTBEGIN
+    NatPunchthroughClient() = default;
+    // NOLINTEND
+
+public:
+    // prevent constructor by default
+    // NOLINTBEGIN
+    NatPunchthroughClient& operator=(NatPunchthroughClient const&);
+    NatPunchthroughClient(NatPunchthroughClient const&);
     // NOLINTEND
 };
 

@@ -15,7 +15,7 @@ class DynamicPropertiesComponent {
 public:
     // member variables
     // NOLINTBEGIN
-    ::ll::TypedStorage<8, 64, ::DynamicProperties> mDynamicProperties;
+    ::DynamicProperties mDynamicProperties;
     // NOLINTEND
 
 public:

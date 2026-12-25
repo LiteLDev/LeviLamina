@@ -5,14 +5,12 @@
 // auto generated inclusion list
 #include "mc/deps/core/file/DirectoryIterationFlags.h"
 #include "mc/deps/core/file/FileBufferingMode.h"
-#include "mc/deps/core/file/PathBuffer.h"
-#include "mc/deps/core/string/BasicStackString.h"
 #include "mc/deps/core/utility/EnableNonOwnerReferences.h"
-#include "mc/platform/Result.h"
 #include "mc/platform/brstd/function_ref.h"
 
 // auto generated forward declare list
 // clang-format off
+namespace Bedrock { template <typename T0, typename T1> class Result; }
 namespace Core { class File; }
 namespace Core { class FileOpenMode; }
 namespace Core { class FileSizePresetToken; }
@@ -21,6 +19,8 @@ namespace Core { class PathView; }
 namespace Core { class Result; }
 namespace Core { struct DirectoryIterationItem; }
 namespace Core { struct ExcludedPath; }
+namespace Core { template <typename T0, uint64 T1> class BasicStackString; }
+namespace Core { template <typename T0> class PathBuffer; }
 // clang-format on
 
 namespace Core {
@@ -38,15 +38,46 @@ public:
     public:
         // member variables
         // NOLINTBEGIN
-        ::ll::UntypedStorage<8, 32> mUnka2f01d;
-        ::ll::UntypedStorage<8, 8>  mUnk7ec39a;
+        ::ll::UntypedStorage<8, LL_PLATVAL_CA(32, 24)> mUnk5c3f51;
+        ::ll::UntypedStorage<8, 8>                     mUnk7ec39a;
+        // NOLINTEND
+
+    public:
+        // member functions
+        // NOLINTBEGIN
+#if !defined(LL_PLAT_A)
+        MCNAPI ~BasicFileData();
+#endif
+        // NOLINTEND
+
+    public:
+        // special member functions without symbols
+        // NOLINTBEGIN
+        BasicFileData(::Core::PathBuffer<::std::string> const&, uint64);
         // NOLINTEND
 
     public:
         // prevent constructor by default
+        // NOLINTBEGIN
+#if !defined(LL_PLAT_A)
         BasicFileData& operator=(BasicFileData const&);
-        BasicFileData(BasicFileData const&);
         BasicFileData();
+        BasicFileData(BasicFileData const&);
+#endif
+
+#if defined(LL_PLAT_A)
+        BasicFileData& operator=(BasicFileData const&);
+        BasicFileData();
+#endif
+        // NOLINTEND
+
+    public:
+        // destructor thunk
+        // NOLINTBEGIN
+#if !defined(LL_PLAT_A)
+        MCNAPI void $destructor();
+#endif
+        // NOLINTEND
     };
 
     struct FileTransferProgress {
@@ -60,9 +91,12 @@ public:
 
     public:
         // prevent constructor by default
+        // NOLINTBEGIN
+#if !defined(LL_PLAT_A)
         FileTransferProgress& operator=(FileTransferProgress const&);
-        FileTransferProgress(FileTransferProgress const&);
         FileTransferProgress();
+#endif
+        // NOLINTEND
     };
 
 public:
@@ -224,6 +258,20 @@ public:
         ::Core::FileSystemImpl*                                 transaction
     ) = 0;
 
+#if !defined(LL_PLAT_A)
+    virtual ::Core::Result _copyFilesWithLimit(
+        ::Core::PathView                                  from,
+        ::Core::PathView                                  to,
+        ::std::vector<::Core::FileSystem::BasicFileData>& files,
+        uint64&                                           currentFileBytesWritten,
+        uint64                                            transactionLimit,
+        ::std::function<
+            ::Core::Result(::Core::PathView, ::Core::PathView, ::Core::FileSystem::FileTransferProgress&)> const&
+            fileTransferFunction
+    ) = 0;
+#endif
+
+#if defined(LL_PLAT_A)
     virtual ::Core::Result _copyFilesWithLimit(
         ::Core::PathView                                  from,
         ::Core::PathView                                  to,
@@ -234,6 +282,7 @@ public:
             ::Core::Result(::Core::PathView, ::Core::PathView, ::Core::FileSystem::FileTransferProgress&)> const&
             fileTransferFunction
     ) = 0;
+#endif
 
     virtual ::Core::Result _copyFlatFile(
         ::Core::PathView                           flatFileParentDirectory,

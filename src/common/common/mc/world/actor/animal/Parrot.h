@@ -5,6 +5,7 @@
 // auto generated inclusion list
 #include "mc/deps/shared_types/legacy/LevelSoundEvent.h"
 #include "mc/world/actor/ActorInitializationMethod.h"
+#include "mc/world/actor/Mob.h"
 #include "mc/world/actor/animal/Animal.h"
 
 // auto generated forward declare list
@@ -17,10 +18,6 @@ struct ActorDefinitionIdentifier;
 // clang-format on
 
 class Parrot : public ::Animal {
-public:
-    // prevent constructor by default
-    Parrot();
-
 public:
     // virtual functions
     // NOLINTBEGIN
@@ -39,6 +36,8 @@ public:
     virtual float getShadowRadius() const /*override*/;
 
     virtual void reloadHardcodedClient(::ActorInitializationMethod method) /*override*/;
+
+    virtual ~Parrot() /*override*/ = default;
     // NOLINTEND
 
 public:
@@ -54,9 +53,15 @@ public:
     // NOLINTEND
 
 public:
+    // prevent constructor by default
+    // NOLINTBEGIN
+    Parrot();
+    // NOLINTEND
+
+public:
     // constructor thunks
     // NOLINTBEGIN
-    MCNAPI void* $ctor(
+    MCNAPI void* $constructor(
         ::ActorDefinitionGroup*            definitions,
         ::ActorDefinitionIdentifier const& definitionName,
         ::EntityContext&                   entityContext
@@ -81,7 +86,13 @@ public:
     MCNAPI float $getShadowRadius() const;
 
     MCNAPI void $reloadHardcodedClient(::ActorInitializationMethod method);
+    // NOLINTEND
 
-
+public:
+    // vftables
+    // NOLINTBEGIN
+#if defined(LL_PLAT_A)
+    MCNAPI static void** $vftable();
+#endif
     // NOLINTEND
 };

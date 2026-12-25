@@ -3,6 +3,7 @@
 #include "mc/_HeaderOutputPredefine.h"
 
 // auto generated inclusion list
+#include "mc/world/actor/Actor.h"
 #include "mc/world/actor/HangingActor.h"
 
 // auto generated forward declare list
@@ -21,12 +22,8 @@ class Painting : public ::HangingActor {
 public:
     // member variables
     // NOLINTBEGIN
-    ::ll::TypedStorage<8, 8, ::Motif const*> mMotif;
+    ::Motif const* mMotif;
     // NOLINTEND
-
-public:
-    // prevent constructor by default
-    Painting();
 
 public:
     // virtual functions
@@ -48,6 +45,8 @@ public:
     virtual void addAdditionalSaveData(::CompoundTag& tag) const /*override*/;
 
     virtual void readAdditionalSaveData(::CompoundTag const& tag, ::DataLoadHelper& dataLoadHelper) /*override*/;
+
+    virtual ~Painting() /*override*/ = default;
     // NOLINTEND
 
 public:
@@ -59,15 +58,25 @@ public:
         ::EntityContext&                   entityContext
     );
 
-#ifdef LL_PLAT_C
-    MCAPI void clientInitialize(int dir, ::std::string const& motifName);
+#if !defined(LL_PLAT_S)
+    LL_PLATVAL_CA(MCAPI, MCNAPI) void clientInitialize(int dir, ::std::string const& motifName);
 #endif
+
+#if defined(LL_PLAT_A)
+    MCNAPI ::Motif const& getCurrentMotif() const;
+#endif
+    // NOLINTEND
+
+public:
+    // prevent constructor by default
+    // NOLINTBEGIN
+    Painting();
     // NOLINTEND
 
 public:
     // constructor thunks
     // NOLINTBEGIN
-    MCNAPI void* $ctor(
+    MCNAPI void* $constructor(
         ::ActorDefinitionGroup*            definitions,
         ::ActorDefinitionIdentifier const& definitionName,
         ::EntityContext&                   entityContext
@@ -79,23 +88,22 @@ public:
     // NOLINTBEGIN
     MCNAPI float $getShadowRadius() const;
 
-    MCAPI ::std::unique_ptr<::Packet> $tryCreateAddActorPacket();
+    LL_PLATVAL_CA(MCAPI, MCNAPI)::std::unique_ptr<::Packet> $tryCreateAddActorPacket();
 
     MCNAPI int $getWidth() const;
 
     MCNAPI int $getHeight() const;
 
-    MCAPI void $dropItem();
+    LL_PLATVAL_CA(MCAPI, MCNAPI) void $dropItem();
 
     MCNAPI void $remove();
 
-    MCAPI bool $placeHangingEntity(::BlockSource& region, int direction);
+    LL_PLATVAL_CA(MCAPI, MCNAPI) bool $placeHangingEntity(::BlockSource& region, int direction);
 
-    MCNAPI void $addAdditionalSaveData(::CompoundTag& tag) const;
+    LL_PLATVAL_CA(MCAPI, MCNAPI) void $addAdditionalSaveData(::CompoundTag& tag) const;
 
-    MCNAPI void $readAdditionalSaveData(::CompoundTag const& tag, ::DataLoadHelper& dataLoadHelper);
-
-
+    LL_PLATVAL_CA(MCAPI, MCNAPI)
+    void $readAdditionalSaveData(::CompoundTag const& tag, ::DataLoadHelper& dataLoadHelper);
     // NOLINTEND
 
 public:

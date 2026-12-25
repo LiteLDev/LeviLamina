@@ -20,12 +20,8 @@ class EggItem : public ::Item {
 public:
     // member variables
     // NOLINTBEGIN
-    ::ll::TypedStorage<8, 32, ::std::string> mInitEvent;
+    ::std::string mInitEvent;
     // NOLINTEND
-
-public:
-    // prevent constructor by default
-    EggItem();
 
 public:
     // virtual functions
@@ -40,6 +36,8 @@ public:
 
     virtual bool dispense(::BlockSource& region, ::Container& container, int slot, ::Vec3 const& pos, uchar face) const
         /*override*/;
+
+    virtual ~EggItem() /*override*/ = default;
     // NOLINTEND
 
 public:
@@ -49,9 +47,23 @@ public:
     // NOLINTEND
 
 public:
+    // prevent constructor by default
+    // NOLINTBEGIN
+    EggItem();
+    // NOLINTEND
+
+public:
     // constructor thunks
     // NOLINTBEGIN
-    MCNAPI void* $ctor(::std::string const& name, int id, ::std::string initEvent);
+    MCNAPI void* $constructor(::std::string const& name, int id, ::std::string initEvent);
+    // NOLINTEND
+
+public:
+    // destructor thunk
+    // NOLINTBEGIN
+#if defined(LL_PLAT_A)
+    MCNAPI void $destructor();
+#endif
     // NOLINTEND
 
 public:
@@ -61,12 +73,15 @@ public:
 
     MCNAPI bool $isThrowable() const;
 
-    MCAPI ::Actor*
-    $createProjectileActor(::BlockSource& region, ::ItemStack const&, ::Vec3 const& pos, ::Vec3 const& direction) const;
+    LL_PLATVAL_CA(MCAPI, MCNAPI)::Actor* $createProjectileActor(
+        ::BlockSource& region,
+        ::ItemStack const&,
+        ::Vec3 const& pos,
+        ::Vec3 const& direction
+    ) const;
 
-    MCAPI bool $dispense(::BlockSource& region, ::Container& container, int slot, ::Vec3 const& pos, uchar face) const;
-
-
+    LL_PLATVAL_CA(MCAPI, MCNAPI)
+    bool $dispense(::BlockSource& region, ::Container& container, int slot, ::Vec3 const& pos, uchar face) const;
     // NOLINTEND
 
 public:

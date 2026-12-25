@@ -11,6 +11,6 @@ struct BoneAnimationPlayer {
 public:
     // member variables
     // NOLINTBEGIN
-    ::ll::TypedStorage<8, 24, ::std::vector<::BoneAnimationChannelPlayer>> mBoneAnimationChannelPlayers;
+    ::std::vector<::BoneAnimationChannelPlayer> mBoneAnimationChannelPlayers;
     // NOLINTEND
 };

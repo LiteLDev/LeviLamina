@@ -14,17 +14,13 @@ class IPSafetyDialogScreenController : public ::SafetyDialogScreenController {
 public:
     // member variables
     // NOLINTBEGIN
-    ::ll::TypedStorage<4, 4, int> mExternalServerId;
+    int mExternalServerId;
     // NOLINTEND
-
-public:
-    // prevent constructor by default
-    IPSafetyDialogScreenController();
 
 public:
     // virtual functions
     // NOLINTBEGIN
-    virtual ~IPSafetyDialogScreenController() /*override*/ = default;
+    virtual ~IPSafetyDialogScreenController() /*override*/;
 
     virtual void onOpen() /*override*/;
 
@@ -38,9 +34,23 @@ public:
     // NOLINTEND
 
 public:
+    // prevent constructor by default
+    // NOLINTBEGIN
+    IPSafetyDialogScreenController();
+    // NOLINTEND
+
+public:
     // constructor thunks
     // NOLINTBEGIN
-    MCNAPI void* $ctor(::std::shared_ptr<::MinecraftScreenModel> model, int externalServerId);
+    MCNAPI void* $constructor(::std::shared_ptr<::MinecraftScreenModel> model, int externalServerId);
+    // NOLINTEND
+
+public:
+    // destructor thunk
+    // NOLINTBEGIN
+#if defined(LL_PLAT_A)
+    MCNAPI void $destructor();
+#endif
     // NOLINTEND
 
 public:
@@ -54,8 +64,14 @@ public:
 public:
     // vftables
     // NOLINTBEGIN
-    MCNAPI static void** $vftableForScreenController();
-
     MCNAPI static void** $vftableForEnableNonOwnerReferences();
+
+#if defined(LL_PLAT_C)
+    MCNAPI static void** $vftableForScreenController();
+#endif
+
+#if defined(LL_PLAT_A)
+    MCNAPI static void** $vftable();
+#endif
     // NOLINTEND
 };

@@ -14,7 +14,13 @@ class OnHitSubcomponent {
 public:
     // virtual functions
     // NOLINTBEGIN
+#if !defined(LL_PLAT_A)
     virtual ~OnHitSubcomponent() = default;
+#endif
+
+#if defined(LL_PLAT_A)
+    virtual ~OnHitSubcomponent();
+#endif
 
     virtual void initFromDefinition(::SharedTypes::v1_26_50::ProjectileOnHitSubcomponent const& component) = 0;
 
@@ -26,8 +32,26 @@ public:
     // NOLINTEND
 
 public:
+    // member functions
+    // NOLINTBEGIN
+#if defined(LL_PLAT_A)
+    MCNAPI bool _canAttack(::Actor* projectileOwnerActor, ::Actor* hitActor) const;
+#endif
+    // NOLINTEND
+
+public:
     // static functions
     // NOLINTBEGIN
+#if !defined(LL_PLAT_A)
     MCNAPI static bool _canAttack(::Actor* projectileOwnerActor, ::Actor* hitActor);
+#endif
+    // NOLINTEND
+
+public:
+    // destructor thunk
+    // NOLINTBEGIN
+#if defined(LL_PLAT_A)
+    MCNAPI void $destructor();
+#endif
     // NOLINTEND
 };

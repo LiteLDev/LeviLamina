@@ -14,8 +14,8 @@ struct CraftResultsActionData {
 public:
     // member variables
     // NOLINTBEGIN
-    ::ll::TypedStorage<8, 24, ::std::vector<::ItemStackRequestCereal::NetworkItemInstanceDescriptorData>> mCraftResults;
-    ::ll::TypedStorage<1, 1, uchar>                                                                       mNumCrafts;
+    ::std::vector<::ItemStackRequestCereal::NetworkItemInstanceDescriptorData> mCraftResults;
+    uchar                                                                      mNumCrafts;
     // NOLINTEND
 };
 

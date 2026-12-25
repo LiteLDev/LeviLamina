@@ -14,13 +14,25 @@ namespace ScriptModuleMinecraft {
 
 struct ScriptPlaceJigsawError : public ::Scripting::BaseError {
 public:
-    // prevent constructor by default
-    ScriptPlaceJigsawError();
-
-public:
     // member functions
     // NOLINTBEGIN
+#if !defined(LL_PLAT_A)
     MCNAPI explicit ScriptPlaceJigsawError(::std::string message);
+#endif
+    // NOLINTEND
+
+public:
+    // special member functions without symbols
+    // NOLINTBEGIN
+#if defined(LL_PLAT_A)
+    explicit ScriptPlaceJigsawError(::std::string message);
+#endif
+    // NOLINTEND
+
+public:
+    // prevent constructor by default
+    // NOLINTBEGIN
+    ScriptPlaceJigsawError();
     // NOLINTEND
 
 public:
@@ -32,7 +44,9 @@ public:
 public:
     // constructor thunks
     // NOLINTBEGIN
-    MCNAPI void* $ctor(::std::string message);
+#if !defined(LL_PLAT_A)
+    MCNAPI void* $constructor(::std::string message);
+#endif
     // NOLINTEND
 };
 

@@ -17,9 +17,15 @@ struct FollowCaravanGoalDefinition : public ::SharedTypes::BaseGoalDefinition {
 public:
     // member variables
     // NOLINTBEGIN
-    ::ll::TypedStorage<4, 4, float>                                  mSpeedMultiplier;
-    ::ll::TypedStorage<4, 4, int>                                    mEntityCount;
-    ::ll::TypedStorage<8, 24, ::SharedTypes::v1_21_120::EntityTypes> mEntityTypes;
+    float                                 mSpeedMultiplier;
+    int                                   mEntityCount;
+    ::SharedTypes::v1_21_120::EntityTypes mEntityTypes;
+    // NOLINTEND
+
+public:
+    // member functions
+    // NOLINTBEGIN
+    MCNAPI ~FollowCaravanGoalDefinition();
     // NOLINTEND
 
 public:
@@ -31,7 +37,15 @@ public:
 public:
     // static variables
     // NOLINTBEGIN
-    MCNAPI static ::std::string_view const& NAME();
+#if !defined(LL_PLAT_A)
+    MCAPI static ::std::string_view const& NAME();
+#endif
+    // NOLINTEND
+
+public:
+    // destructor thunk
+    // NOLINTBEGIN
+    MCNAPI void $destructor();
     // NOLINTEND
 };
 

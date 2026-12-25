@@ -20,19 +20,44 @@ class JigsawSectionData {
 public:
     // member variables
     // NOLINTBEGIN
-    ::ll::TypedStorage<8, 24, ::std::vector<::StructurePoolElement const*>>                 mElements;
-    ::ll::TypedStorage<8, 24, ::std::vector<int>>                                           mDepth;
-    ::ll::TypedStorage<8, 24, ::std::vector<int>>                                           mGroundOffsets;
-    ::ll::TypedStorage<8, 24, ::std::vector<::Rotation>>                                    mRotations;
-    ::ll::TypedStorage<8, 24, ::std::vector<::BlockPos>>                                    mPositions;
-    ::ll::TypedStorage<8, 24, ::std::vector<::std::vector<::br::worldgen::JigsawJunction>>> mJunctions;
-    ::ll::TypedStorage<8, 24, ::std::vector<::BoundingBox>>                                 mBoundingBoxes;
+    ::std::vector<::StructurePoolElement const*>                 mElements;
+    ::std::vector<int>                                           mDepth;
+    ::std::vector<int>                                           mGroundOffsets;
+    ::std::vector<::Rotation>                                    mRotations;
+    ::std::vector<::BlockPos>                                    mPositions;
+    ::std::vector<::std::vector<::br::worldgen::JigsawJunction>> mJunctions;
+    ::std::vector<::BoundingBox>                                 mBoundingBoxes;
     // NOLINTEND
 
 public:
     // member functions
     // NOLINTBEGIN
-    MCNAPI ::br::worldgen::JigsawSectionDataKey push(::StructurePoolElement const* element, int depth);
+    MCNAPI JigsawSectionData(::br::worldgen::JigsawSectionData const&);
+
+    MCNAPI ~JigsawSectionData();
+
+    LL_PLATVAL_CA(MCAPI, MCNAPI)::br::worldgen::JigsawSectionDataKey push(
+        ::StructurePoolElement const* element,
+        int                           depth
+    );
+    // NOLINTEND
+
+public:
+    // prevent constructor by default
+    // NOLINTBEGIN
+    JigsawSectionData& operator=(JigsawSectionData const&);
+    // NOLINTEND
+
+public:
+    // constructor thunks
+    // NOLINTBEGIN
+    MCNAPI void* $constructor(::br::worldgen::JigsawSectionData const&);
+    // NOLINTEND
+
+public:
+    // destructor thunk
+    // NOLINTBEGIN
+    MCNAPI void $destructor();
     // NOLINTEND
 };
 

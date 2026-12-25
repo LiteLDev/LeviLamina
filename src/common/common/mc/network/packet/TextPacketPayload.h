@@ -9,6 +9,10 @@
 // clang-format off
 class ResolvedTextObject;
 class TextPacket;
+#if defined(LL_PLAT_A)
+namespace PlayerCapabilities { struct IPlayerData; }
+namespace PlayerCapabilities { struct ISharedController; }
+#endif
 // clang-format on
 
 struct TextPacketPayload {
@@ -25,9 +29,9 @@ public:
     public:
         // member variables
         // NOLINTBEGIN
-        ::ll::TypedStorage<1, 1, ::TextPacketType> mType;
-        ::ll::TypedStorage<8, 32, ::std::string>   mAuthor;
-        ::ll::TypedStorage<8, 32, ::std::string>   mMessage;
+        ::TextPacketType mType;
+        ::std::string    mAuthor;
+        ::std::string    mMessage;
         // NOLINTEND
 
     public:
@@ -42,7 +46,26 @@ public:
     public:
         // member functions
         // NOLINTBEGIN
+#if !defined(LL_PLAT_A)
         MCAPI ::TextPacketPayload::AuthorAndMessage& operator=(::TextPacketPayload::AuthorAndMessage&&);
+#endif
+
+#if defined(LL_PLAT_A)
+        MCNAPI bool operator==(::TextPacketPayload::AuthorAndMessage const& other) const;
+#endif
+        // NOLINTEND
+
+    public:
+        // prevent constructor by default
+        // NOLINTBEGIN
+        // NOLINTEND
+
+    public:
+        // constructor thunks
+        // NOLINTBEGIN
+#if !defined(LL_PLAT_A)
+        MCNAPI void* $constructor(::TextPacketPayload::AuthorAndMessage const&);
+#endif
         // NOLINTEND
     };
 
@@ -50,9 +73,9 @@ public:
     public:
         // member variables
         // NOLINTBEGIN
-        ::ll::TypedStorage<1, 1, ::TextPacketType>              mType;
-        ::ll::TypedStorage<8, 32, ::std::string>                mMessage;
-        ::ll::TypedStorage<8, 24, ::std::vector<::std::string>> mParams;
+        ::TextPacketType             mType;
+        ::std::string                mMessage;
+        ::std::vector<::std::string> mParams;
         // NOLINTEND
 
     public:
@@ -64,7 +87,27 @@ public:
     public:
         // member functions
         // NOLINTBEGIN
+#if !defined(LL_PLAT_A)
+        MCNAPI MessageAndParams(::TextPacketPayload::MessageAndParams const&);
+#endif
+
         MCNAPI bool operator==(::TextPacketPayload::MessageAndParams const& other) const;
+        // NOLINTEND
+
+    public:
+        // prevent constructor by default
+        // NOLINTBEGIN
+#if !defined(LL_PLAT_A)
+        MessageAndParams& operator=(MessageAndParams const&);
+#endif
+        // NOLINTEND
+
+    public:
+        // constructor thunks
+        // NOLINTBEGIN
+#if !defined(LL_PLAT_A)
+        MCNAPI void* $constructor(::TextPacketPayload::MessageAndParams const&);
+#endif
         // NOLINTEND
     };
 
@@ -72,45 +115,60 @@ public:
     public:
         // member variables
         // NOLINTBEGIN
-        ::ll::TypedStorage<1, 1, ::TextPacketType> mType;
-        ::ll::TypedStorage<8, 32, ::std::string>   mMessage;
+        ::TextPacketType mType;
+        ::std::string    mMessage;
         // NOLINTEND
     };
 
 public:
     // member variables
     // NOLINTBEGIN
-    ::ll::TypedStorage<1, 1, bool>                            mLocalize;
-    ::ll::TypedStorage<8, 32, ::std::string>                  mXuid;
-    ::ll::TypedStorage<8, 32, ::std::string>                  mPlatformId;
-    ::ll::TypedStorage<8, 40, ::std::optional<::std::string>> mFilteredMessage;
-    ::ll::TypedStorage<
-        8,
-        80,
-        ::std::variant<
-            ::TextPacketPayload::MessageOnly,
-            ::TextPacketPayload::AuthorAndMessage,
-            ::TextPacketPayload::MessageAndParams>>
+    bool                           mLocalize;
+    ::std::string                  mXuid;
+    ::std::string                  mPlatformId;
+    ::std::optional<::std::string> mFilteredMessage;
+    ::std::variant<
+        ::TextPacketPayload::MessageOnly,
+        ::TextPacketPayload::AuthorAndMessage,
+        ::TextPacketPayload::MessageAndParams>
         mBody;
     // NOLINTEND
 
 public:
-    // prevent constructor by default
-    TextPacketPayload& operator=(TextPacketPayload const&);
-    TextPacketPayload(TextPacketPayload const&);
-    TextPacketPayload();
-
-public:
     // member functions
     // NOLINTBEGIN
-    MCNAPI ::TextPacketPayload& operator=(::TextPacketPayload&&);
+    LL_PLATVAL_CA(MCAPI, MCNAPI) TextPacketPayload(::TextPacketPayload const&);
 
+#if !defined(LL_PLAT_A)
     MCAPI ~TextPacketPayload();
+#endif
+
+#if defined(LL_PLAT_A)
+    MCNAPI ::std::string const& getAuthorOrEmpty() const;
+
+    MCNAPI ::std::string const& getMessage() const;
+
+    MCNAPI ::std::vector<::std::string> const& getParams() const;
+
+    MCNAPI ::TextPacketType getType() const;
+#endif
+
+    LL_PLATVAL_CA(MCAPI, MCNAPI)::TextPacketPayload& operator=(::TextPacketPayload const&);
+
+    MCNAPI ::TextPacketPayload& operator=(::TextPacketPayload&&);
     // NOLINTEND
 
 public:
     // static functions
     // NOLINTBEGIN
+#if defined(LL_PLAT_A)
+    MCNAPI static bool const _shouldHandleTextPacketForPlayer(
+        ::PlayerCapabilities::IPlayerData&             playerData,
+        ::PlayerCapabilities::ISharedController const& sharedController
+    );
+#endif
+
+#if !defined(LL_PLAT_A)
     MCNAPI static ::TextPacket createAnnouncement(
         ::std::string const&           author,
         ::std::string const&           message,
@@ -118,7 +176,19 @@ public:
         ::std::string const&           xuid,
         ::std::string const&           platformId
     );
+#endif
 
+#if defined(LL_PLAT_A)
+    MCNAPI static ::TextPacket createAnnouncement(
+        ::std::string const&                 author,
+        ::std::string const&                 message,
+        ::std::optional<::std::string> const filteredMessage,
+        ::std::string const&                 xuid,
+        ::std::string const&                 platformId
+    );
+#endif
+
+#if !defined(LL_PLAT_A)
     MCAPI static ::TextPacket createChat(
         ::std::string const&           author,
         ::std::string const&           message,
@@ -126,17 +196,28 @@ public:
         ::std::string const&           xuid,
         ::std::string const&           platformId
     );
+#endif
 
-    MCAPI static ::TextPacket
-    createJukeboxPopup(::std::string const& message, ::std::vector<::std::string> const& params);
+#if defined(LL_PLAT_A)
+    MCNAPI static ::TextPacket createChat(
+        ::std::string const&                 author,
+        ::std::string const&                 message,
+        ::std::optional<::std::string> const filteredMessage,
+        ::std::string const&                 xuid,
+        ::std::string const&                 platformId
+    );
+#endif
 
-#ifdef LL_PLAT_C
+    LL_PLATVAL_CA(MCAPI, MCNAPI)
+    static ::TextPacket createJukeboxPopup(::std::string const& message, ::std::vector<::std::string> const& params);
+
+#if !defined(LL_PLAT_S)
     MCNAPI static ::TextPacket createRaw(::std::string const& raw);
 #endif
 
-    MCAPI static ::TextPacket createRawJsonObjectMessage(::std::string const& rawJson);
+    LL_PLATVAL_CA(MCAPI, MCNAPI) static ::TextPacket createRawJsonObjectMessage(::std::string const& rawJson);
 
-    MCAPI static ::TextPacket createSystemMessage(::std::string const& message);
+    LL_PLATVAL_CA(MCAPI, MCNAPI) static ::TextPacket createSystemMessage(::std::string const& message);
 
     MCNAPI static ::TextPacket createTextObjectMessage(
         ::ResolvedTextObject const& resolvedTextObject,
@@ -145,15 +226,15 @@ public:
     );
 
     MCNAPI static ::TextPacket createTextObjectWhisperMessage(
-        ::std::string const& message,
-        ::std::string const& xuid,
-        ::std::string const& platformId
-    );
-
-    MCNAPI static ::TextPacket createTextObjectWhisperMessage(
         ::ResolvedTextObject const& resolvedTextObject,
         ::std::string const&        xuid,
         ::std::string const&        platformId
+    );
+
+    MCNAPI static ::TextPacket createTextObjectWhisperMessage(
+        ::std::string const& message,
+        ::std::string const& xuid,
+        ::std::string const& platformId
     );
 
     MCNAPI static ::TextPacket
@@ -173,6 +254,7 @@ public:
         ::std::string const& platformId
     );
 
+#if !defined(LL_PLAT_A)
     MCNAPI static ::TextPacket createWhisper(
         ::std::string const&           author,
         ::std::string const&           message,
@@ -180,11 +262,30 @@ public:
         ::std::string const&           xuid,
         ::std::string const&           platformId
     );
+#endif
+
+#if defined(LL_PLAT_A)
+    MCNAPI static ::TextPacket createWhisper(
+        ::std::string const&                 author,
+        ::std::string const&                 message,
+        ::std::optional<::std::string> const filteredMessage,
+        ::std::string const&                 xuid,
+        ::std::string const&                 platformId
+    );
+#endif
+    // NOLINTEND
+
+public:
+    // constructor thunks
+    // NOLINTBEGIN
+    LL_PLATVAL_CA(MCAPI, MCNAPI) void* $constructor(::TextPacketPayload const&);
     // NOLINTEND
 
 public:
     // destructor thunk
     // NOLINTBEGIN
-    MCAPI void $dtor();
+#if !defined(LL_PLAT_A)
+    MCAPI void $destructor();
+#endif
     // NOLINTEND
 };

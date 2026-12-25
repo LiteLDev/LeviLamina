@@ -8,18 +8,21 @@ struct VoidExtentData {
 public:
     // member variables
     // NOLINTBEGIN
-    ::ll::UntypedStorage<2, 2> mUnk6f1340;
-    ::ll::UntypedStorage<2, 2> mUnk8b4e5e;
-    ::ll::UntypedStorage<2, 2> mUnk3f4761;
-    ::ll::UntypedStorage<2, 2> mUnkc2b51a;
-    ::ll::UntypedStorage<2, 8> mUnk25c66e;
+    ::ll::UntypedStorage<2, 2> mUnk9c660b;
+    ::ll::UntypedStorage<2, 2> mUnk2ae299;
+    ::ll::UntypedStorage<2, 2> mUnkccaafd;
+    ::ll::UntypedStorage<2, 2> mUnkf1fb46;
+    ::ll::UntypedStorage<2, 8> mUnk393824;
     // NOLINTEND
 
 public:
     // prevent constructor by default
+    // NOLINTBEGIN
+#if !defined(LL_PLAT_A)
     VoidExtentData& operator=(VoidExtentData const&);
-    VoidExtentData(VoidExtentData const&);
     VoidExtentData();
+#endif
+    // NOLINTEND
 };
 
 } // namespace astc_codec

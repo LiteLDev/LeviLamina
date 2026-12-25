@@ -4,11 +4,15 @@
 
 // auto generated forward declare list
 // clang-format off
+#if !defined(LL_PLAT_A)
 class BlockType;
 class ChunkLocalHeight;
+#endif
 class LevelChunk;
 class PerlinSimplexNoise;
+#if !defined(LL_PLAT_A)
 struct OverworldBlendRules;
+#endif
 // clang-format on
 
 class ConsoleChunkBlender {
@@ -31,42 +35,70 @@ public:
 public:
     // member variables
     // NOLINTBEGIN
-    ::ll::TypedStorage<8, 8, ::std::unique_ptr<::PerlinSimplexNoise>> mConversionBlendNoise;
-    ::ll::TypedStorage<4, 16, float[2][2]>                            mInterpCorners;
-    ::ll::TypedStorage<4, 1024, float[16][16]>                        mInterpTable;
+    ::std::unique_ptr<::PerlinSimplexNoise> mConversionBlendNoise;
+    float                                   mInterpCorners[2][2];
+    float                                   mInterpTable[16][16];
     // NOLINTEND
 
 public:
     // member functions
     // NOLINTBEGIN
+    MCNAPI ~ConsoleChunkBlender();
+
+#if !defined(LL_PLAT_A)
+    MCNAPI void _blendChunkOverworld(
+        ::LevelChunk&                          generatedChunk,
+        ::LevelChunk&                          lc,
+        ::ConsoleChunkBlender::ShiftBlockTypes shiftBlockType
+    );
+#endif
+
+#if defined(LL_PLAT_A)
     MCNAPI void _blendChunkOverworld(
         ::LevelChunk&                                generatedChunk,
         ::LevelChunk&                                lc,
         ::ConsoleChunkBlender::ShiftBlockTypes const shiftBlockType
     );
+#endif
 
-    MCNAPI ::ChunkLocalHeight _findTopMostWaterHeight(
+#if !defined(LL_PLAT_A)
+    MCNAPI void _prepInterpTable();
+#endif
+    // NOLINTEND
+
+public:
+    // special member functions without symbols
+    // NOLINTBEGIN
+    ConsoleChunkBlender() = default;
+    // NOLINTEND
+
+public:
+    // static functions
+    // NOLINTBEGIN
+#if !defined(LL_PLAT_A)
+    MCNAPI static ::ChunkLocalHeight _findTopMostWaterHeight(
         ::LevelChunk&                                   lc,
         int                                             x,
         int                                             z,
         ::std::unordered_set<::BlockType const*> const& waterBlocks
     );
 
-    MCNAPI void _prepInterpTable();
+    MCNAPI static void _shiftColumnBySetBlocks(
+        ::LevelChunk&                          lc,
+        int                                    x,
+        int                                    z,
+        int                                    adj,
+        bool                                   isSeaBlock,
+        ::ChunkLocalHeight                     topSeaBlockHeight,
+        ::ConsoleChunkBlender::ShiftBlockTypes shiftBlockType,
+        ::OverworldBlendRules const&           blendRules
+    );
+#endif
     // NOLINTEND
 
 public:
-    // static functions
+    // destructor thunk
     // NOLINTBEGIN
-    MCNAPI static void _shiftColumnBySetBlocks(
-        ::LevelChunk&                                lc,
-        int                                          x,
-        int                                          z,
-        int                                          adj,
-        bool                                         isSeaBlock,
-        ::ChunkLocalHeight const                     topSeaBlockHeight,
-        ::ConsoleChunkBlender::ShiftBlockTypes const shiftBlockType,
-        ::OverworldBlendRules const&                 blendRules
-    );
+    MCNAPI void $destructor();
     // NOLINTEND
 };

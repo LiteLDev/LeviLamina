@@ -16,7 +16,13 @@ class ITelemetry {
 public:
     // virtual functions
     // NOLINTBEGIN
+#if defined(LL_PLAT_C)
     virtual ~ITelemetry() = default;
+#endif
+
+#if defined(LL_PLAT_A)
+    virtual ~ITelemetry();
+#endif
 
     virtual void fireEvent(
         ::std::string const&                                eventName,
@@ -59,6 +65,14 @@ public:
     ) = 0;
 
     virtual void fireEventStoreOfferClicked(::std::string const& telemetryId, ::std::string const& productId) = 0;
+    // NOLINTEND
+
+public:
+    // destructor thunk
+    // NOLINTBEGIN
+#if defined(LL_PLAT_A)
+    MCNAPI void $destructor();
+#endif
     // NOLINTEND
 };
 

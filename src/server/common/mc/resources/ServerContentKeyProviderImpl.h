@@ -3,7 +3,9 @@
 #include "mc/_HeaderOutputPredefine.h"
 
 // auto generated inclusion list
+#include "mc/deps/core/utility/EnableNonOwnerReferences.h"
 #include "mc/resources/IContentAccessibilityProvider.h"
+#include "mc/resources/IContentKeyProvider.h"
 
 // auto generated forward declare list
 // clang-format off
@@ -23,6 +25,8 @@ public:
     virtual void setTempContentKeys(::std::unordered_map<::ContentIdentity, ::std::string> const&) /*override*/;
 
     virtual void clearTempContentKeys() /*override*/;
+
+    virtual ~ServerContentKeyProviderImpl() /*override*/ = default;
     // NOLINTEND
 
 public:

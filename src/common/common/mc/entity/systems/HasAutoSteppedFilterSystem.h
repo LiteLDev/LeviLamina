@@ -8,6 +8,7 @@ class EntitySystems;
 // clang-format on
 
 namespace HasAutoSteppedFilterSystem {
+
 // functions
 // NOLINTBEGIN
 MCNAPI void registerSystems(::EntitySystems& entitySystems);

@@ -12,7 +12,7 @@ class DrawsByRenderController {
 public:
     // member variables
     // NOLINTBEGIN
-    ::ll::TypedStorage<8, 8, ::RenderController const*>         mRenderController;
-    ::ll::TypedStorage<8, 24, ::std::vector<::DrawsByMaterial>> mDrawsByMaterial;
+    ::RenderController const*        mRenderController;
+    ::std::vector<::DrawsByMaterial> mDrawsByMaterial;
     // NOLINTEND
 };

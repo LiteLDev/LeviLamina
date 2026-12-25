@@ -14,7 +14,19 @@ struct AttachableRendererPool {
 public:
     // member variables
     // NOLINTBEGIN
-    ::ll::TypedStorage<8, 24, ::AttachablesResources>               mAttachableResources;
-    ::ll::TypedStorage<8, 24, ::std::vector<::BakedAttachableData>> mAttachables;
+    ::AttachablesResources               mAttachableResources;
+    ::std::vector<::BakedAttachableData> mAttachables;
+    // NOLINTEND
+
+public:
+    // member functions
+    // NOLINTBEGIN
+    MCNAPI ~AttachableRendererPool();
+    // NOLINTEND
+
+public:
+    // destructor thunk
+    // NOLINTBEGIN
+    MCNAPI void $destructor();
     // NOLINTEND
 };

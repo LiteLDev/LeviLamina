@@ -3,8 +3,16 @@
 #include "mc/_HeaderOutputPredefine.h"
 
 // auto generated inclusion list
-#include "mc/deps/core/utility/optional_ref.h"
+#include "mc/deps/core/string/HashedString.h"
+#include "mc/deps/shared_types/legacy/BlockDescriptor.h"
+#include "mc/platform/threading/SpinLockImpl.h"
+#include "mc/world/level/block/BlockDescriptor.h"
+#include "mc/world/level/block/BlockType.h"
 #include "mc/world/level/block/CropBlock.h"
+#include "mc/world/level/block/CropGrowthTarget.h"
+#include "mc/world/level/block/CropParams.h"
+#include "mc/world/level/block/CropPlacementSurface.h"
+#include "mc/world/level/block/FoliageBlock.h"
 
 // auto generated forward declare list
 // clang-format off
@@ -14,13 +22,10 @@ class BlockPos;
 class GetCollisionShapeInterface;
 class IConstBlockSource;
 class ItemInstance;
+template <typename T0> class optional_ref;
 // clang-format on
 
 class PotatoBlock : public ::CropBlock {
-public:
-    // prevent constructor by default
-    PotatoBlock();
-
 public:
     // virtual functions
     // NOLINTBEGIN
@@ -38,6 +43,8 @@ public:
     virtual ::AABB const&
     getOutline(::Block const& block, ::IConstBlockSource const&, ::BlockPos const& pos, ::AABB& bufferValue) const
         /*override*/;
+
+    virtual ~PotatoBlock() /*override*/ = default;
     // NOLINTEND
 
 public:
@@ -47,9 +54,15 @@ public:
     // NOLINTEND
 
 public:
+    // prevent constructor by default
+    // NOLINTBEGIN
+    PotatoBlock();
+    // NOLINTEND
+
+public:
     // constructor thunks
     // NOLINTBEGIN
-    MCNAPI void* $ctor(::std::string const& nameId, int id);
+    MCNAPI void* $constructor(::std::string const& nameId, int id);
     // NOLINTEND
 
 public:
@@ -68,8 +81,6 @@ public:
 
     MCNAPI ::AABB const&
     $getOutline(::Block const& block, ::IConstBlockSource const&, ::BlockPos const& pos, ::AABB& bufferValue) const;
-
-
     // NOLINTEND
 
 public:

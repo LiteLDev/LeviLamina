@@ -5,9 +5,11 @@
 // auto generated forward declare list
 // clang-format off
 class BaseGameVersion;
+#if !defined(LL_PLAT_S)
 class BlockSource;
 class Random;
 class Vec3;
+#endif
 // clang-format on
 
 class LevelAnimateTickHelper {
@@ -23,51 +25,46 @@ public:
     public:
         // member variables
         // NOLINTBEGIN
-        ::ll::UntypedStorage<4, 4> mUnk6eea10;
-        ::ll::UntypedStorage<4, 4> mUnk5d0383;
+        ::ll::UntypedStorage<4, 4> mUnk8f4d75;
+        ::ll::UntypedStorage<4, 4> mUnk77e79a;
         // NOLINTEND
-
-    public:
-        // prevent constructor by default
-        LoopCount& operator=(LoopCount const&);
-        LoopCount(LoopCount const&);
-        LoopCount();
     };
 
     struct TimeLimitedJavaParityOffsetCenterData {
     public:
         // member variables
         // NOLINTBEGIN
-        ::ll::UntypedStorage<4, 12> mUnk103825;
-        ::ll::UntypedStorage<4, 4>  mUnkc00d85;
-        ::ll::UntypedStorage<4, 4>  mUnk355eb9;
+        ::ll::UntypedStorage<4, 12> mUnkf566eb;
+        ::ll::UntypedStorage<4, 4>  mUnkc28062;
+        ::ll::UntypedStorage<4, 4>  mUnk833780;
         // NOLINTEND
 
     public:
         // prevent constructor by default
+        // NOLINTBEGIN
+#if !defined(LL_PLAT_A)
         TimeLimitedJavaParityOffsetCenterData& operator=(TimeLimitedJavaParityOffsetCenterData const&);
-        TimeLimitedJavaParityOffsetCenterData(TimeLimitedJavaParityOffsetCenterData const&);
         TimeLimitedJavaParityOffsetCenterData();
+#endif
+        // NOLINTEND
     };
 
 public:
     // member variables
     // NOLINTBEGIN
-    ::ll::UntypedStorage<4, 12> mUnk3e3067;
-    ::ll::UntypedStorage<4, 4>  mUnkd511a7;
-    ::ll::UntypedStorage<4, 4>  mUnk623737;
+    ::ll::UntypedStorage<4, 12> mUnk3b3026;
+    ::ll::UntypedStorage<4, 4>  mUnk4e3d5d;
+    ::ll::UntypedStorage<4, 4>  mUnk634e26;
     // NOLINTEND
-
-public:
-    // prevent constructor by default
-    LevelAnimateTickHelper& operator=(LevelAnimateTickHelper const&);
-    LevelAnimateTickHelper(LevelAnimateTickHelper const&);
-    LevelAnimateTickHelper();
 
 public:
     // member functions
     // NOLINTBEGIN
-#ifdef LL_PLAT_C
+#if defined(LL_PLAT_A)
+    MCNAPI explicit LevelAnimateTickHelper(::BaseGameVersion const& baseGameVersion);
+#endif
+
+#if !defined(LL_PLAT_S)
     MCNAPI void
     _tickBlockAnimationsJavaParity(::BlockSource& region, ::Random& random, ::Vec3 const& centerPosition) const;
 
@@ -86,9 +83,26 @@ public:
     // NOLINTEND
 
 public:
+    // special member functions without symbols
+    // NOLINTBEGIN
+#if !defined(LL_PLAT_A)
+    explicit LevelAnimateTickHelper(::BaseGameVersion const& baseGameVersion);
+#endif
+
+    ~LevelAnimateTickHelper() = default;
+    // NOLINTEND
+
+public:
+    // prevent constructor by default
+    // NOLINTBEGIN
+    LevelAnimateTickHelper& operator=(LevelAnimateTickHelper const&);
+    LevelAnimateTickHelper();
+    // NOLINTEND
+
+public:
     // static functions
     // NOLINTBEGIN
-#ifdef LL_PLAT_C
+#if !defined(LL_PLAT_S)
     MCNAPI static void _animateTickRandomBlockInRadius(
         ::BlockSource& region,
         ::Random&      random,
@@ -109,8 +123,16 @@ public:
 public:
     // static variables
     // NOLINTBEGIN
-#ifdef LL_PLAT_C
+#if !defined(LL_PLAT_S)
     MCNAPI static ::BaseGameVersion const& MIN_TIME_LIMITED_JAVA_PARITY_VERSION();
+#endif
+    // NOLINTEND
+
+public:
+    // constructor thunks
+    // NOLINTBEGIN
+#if defined(LL_PLAT_A)
+    MCNAPI void* $constructor(::BaseGameVersion const& baseGameVersion);
 #endif
     // NOLINTEND
 };

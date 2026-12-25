@@ -9,6 +9,10 @@
 
 // auto generated forward declare list
 // clang-format off
+#if defined(LL_PLAT_A)
+class Pack;
+#endif
+namespace Realms { struct RealmsServicePackSourceOptions; }
 struct PackSourceLoadOptions;
 struct PackSourceLoadResult;
 // clang-format on
@@ -20,25 +24,43 @@ public:
     // member variables
     // NOLINTBEGIN
     ::ll::UntypedStorage<8, 8> mUnkf14443;
-    ::ll::UntypedStorage<1, 1> mUnk32d08d;
+    ::ll::UntypedStorage<1, 1> mUnkbc4a90;
     // NOLINTEND
-
-public:
-    // prevent constructor by default
-    RealmsServicePackSource& operator=(RealmsServicePackSource const&);
-    RealmsServicePackSource(RealmsServicePackSource const&);
-    RealmsServicePackSource();
 
 public:
     // virtual functions
     // NOLINTBEGIN
-    virtual ~RealmsServicePackSource() /*override*/ = default;
+    virtual ~RealmsServicePackSource() /*override*/;
 
     virtual ::PackOrigin getPackOrigin() const /*override*/;
 
     virtual ::PackType getPackType() const /*override*/;
 
     virtual ::PackSourceLoadResult _loadImpl(::PackSourceLoadOptions&&) /*override*/;
+    // NOLINTEND
+
+public:
+    // member functions
+    // NOLINTBEGIN
+#if defined(LL_PLAT_A)
+    MCNAPI int64 getRealmId() const;
+
+    MCNAPI void setPackContent(::std::vector<::gsl::not_null<::std::shared_ptr<::Pack>>>&& servicePackContent);
+#endif
+    // NOLINTEND
+
+public:
+    // special member functions without symbols
+    // NOLINTBEGIN
+    explicit RealmsServicePackSource(::Realms::RealmsServicePackSourceOptions&&);
+    // NOLINTEND
+
+public:
+    // prevent constructor by default
+    // NOLINTBEGIN
+    RealmsServicePackSource& operator=(RealmsServicePackSource const&);
+    RealmsServicePackSource();
+    RealmsServicePackSource(RealmsServicePackSource const&);
     // NOLINTEND
 
 public:
@@ -49,8 +71,14 @@ public:
     MCNAPI ::PackType $getPackType() const;
 
     MCNAPI ::PackSourceLoadResult $_loadImpl(::PackSourceLoadOptions&&);
+    // NOLINTEND
 
-
+public:
+    // vftables
+    // NOLINTBEGIN
+#if defined(LL_PLAT_A)
+    MCNAPI static void** $vftable();
+#endif
     // NOLINTEND
 };
 

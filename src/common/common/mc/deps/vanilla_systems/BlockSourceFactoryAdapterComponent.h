@@ -14,8 +14,8 @@ struct BlockSourceFactoryAdapterComponent {
 public:
     // member variables
     // NOLINTBEGIN
-    ::ll::TypedStorage<8, 8, ::gsl::not_null<::VanillaSystems::IBlockSourceFactoryAdapter*>> mFactoryAdapter;
-    ::ll::TypedStorage<8, 8, ::std::unique_ptr<::VanillaSystems::IOwnedConstBlockSource>>    mTemporarySource;
+    ::gsl::not_null<::VanillaSystems::IBlockSourceFactoryAdapter*> mFactoryAdapter;
+    ::std::unique_ptr<::VanillaSystems::IOwnedConstBlockSource>    mTemporarySource;
     // NOLINTEND
 };
 

@@ -16,6 +16,7 @@ class ClientInputMappingFactory;
 class ClientLevel;
 class CommandRegistry;
 class Experiments;
+class FrameAnomalyDetector;
 class GameModuleDocumentation;
 class IClientInstance;
 class IEducationOptions;
@@ -24,43 +25,39 @@ class ItemRegistryRef;
 class Level;
 class ResourcePackStack;
 class ServerboundDiagnosticsPacket;
+namespace GameplayUI { struct GameplayUIContext; }
+struct GameModuleClientArgs;
 // clang-format on
 
 class VanillaGameModuleClient : public ::GameModuleClient {
 public:
     // member variables
     // NOLINTBEGIN
-    ::ll::UntypedStorage<8, 8>  mUnk5e0158;
-    ::ll::UntypedStorage<8, 8>  mUnkf1ce19;
-    ::ll::UntypedStorage<8, 8>  mUnke1f776;
-    ::ll::UntypedStorage<8, 8>  mUnk4ab956;
-    ::ll::UntypedStorage<8, 8>  mUnkdd8a64;
-    ::ll::UntypedStorage<8, 8>  mUnk6f8df0;
-    ::ll::UntypedStorage<8, 8>  mUnkadce9b;
-    ::ll::UntypedStorage<8, 8>  mUnk84fc3a;
-    ::ll::UntypedStorage<8, 8>  mUnkee2df3;
-    ::ll::UntypedStorage<8, 8>  mUnkcb9508;
-    ::ll::UntypedStorage<8, 16> mUnk33240b;
-    ::ll::UntypedStorage<8, 24> mUnk31c50a;
-    ::ll::UntypedStorage<8, 16> mUnkc9162e;
-    ::ll::UntypedStorage<8, 24> mUnkeda6d9;
-    ::ll::UntypedStorage<8, 64> mUnk31c75f;
-    ::ll::UntypedStorage<8, 8>  mUnkd23d66;
-    ::ll::UntypedStorage<8, 16> mUnkd24109;
-    ::ll::UntypedStorage<8, 16> mUnk852403;
-    ::ll::UntypedStorage<1, 1>  mUnk16e252;
+    ::ll::UntypedStorage<8, 8>                     mUnk8ac019;
+    ::ll::UntypedStorage<8, 8>                     mUnkd69b11;
+    ::ll::UntypedStorage<8, 8>                     mUnk9b8d64;
+    ::ll::UntypedStorage<8, 8>                     mUnkb8b429;
+    ::ll::UntypedStorage<8, 8>                     mUnk963bb4;
+    ::ll::UntypedStorage<8, 8>                     mUnk67b747;
+    ::ll::UntypedStorage<8, 8>                     mUnk3ccc23;
+    ::ll::UntypedStorage<8, 8>                     mUnk8d4d4b;
+    ::ll::UntypedStorage<8, 8>                     mUnkf3a0ad;
+    ::ll::UntypedStorage<8, 8>                     mUnk52e5db;
+    ::ll::UntypedStorage<8, 16>                    mUnk4bb75d;
+    ::ll::UntypedStorage<8, 24>                    mUnk14bb70;
+    ::ll::UntypedStorage<8, 16>                    mUnk54cae6;
+    ::ll::UntypedStorage<8, 24>                    mUnkc76366;
+    ::ll::UntypedStorage<LL_PLATVAL_SC(16, 8), 64> mUnkd3ef1e;
+    ::ll::UntypedStorage<8, 8>                     mUnk5fe169;
+    ::ll::UntypedStorage<8, 16>                    mUnk853c29;
+    ::ll::UntypedStorage<8, 16>                    mUnkaf356e;
+    ::ll::UntypedStorage<1, 1>                     mUnk16e252;
     // NOLINTEND
-
-public:
-    // prevent constructor by default
-    VanillaGameModuleClient& operator=(VanillaGameModuleClient const&);
-    VanillaGameModuleClient(VanillaGameModuleClient const&);
-    VanillaGameModuleClient();
 
 public:
     // virtual functions
     // NOLINTBEGIN
-    virtual ~VanillaGameModuleClient() /*override*/ = default;
+    virtual ~VanillaGameModuleClient() /*override*/;
 
     virtual void init(::IClientInstance& client, ::Bedrock::NotNullNonOwnerPtr<::Level> const& level) /*override*/;
 
@@ -85,8 +82,14 @@ public:
 
     virtual void onLeaveWorld() /*override*/;
 
+#if defined(LL_PLAT_C)
+    virtual void configureDocumentation(::GameModuleDocumentation&, ::ItemRegistryRef docItemRegistry) /*override*/;
+#endif
+
+#if defined(LL_PLAT_A)
     virtual void
     configureDocumentation(::GameModuleDocumentation&, ::ItemRegistryRef const docItemRegistry) /*override*/;
+#endif
 
     virtual void tick(::IClientInstance const& client) /*override*/;
 
@@ -105,12 +108,23 @@ public:
     virtual ::std::unique_ptr<::ClientInputMappingFactory>
     createInputMappingFactory(::IClientInstance& client) /*override*/;
 
+#if defined(LL_PLAT_C)
+    virtual ::std::shared_ptr<void> registerVanillaGoalsForUpgrader(
+        ::Experiments const&              experiments,
+        ::BaseGameVersion const&          baseGameVersion,
+        ::ItemRegistryRef                 itemRegistryRef,
+        ::ActorMigratedDefinitionFactory& migratedFactory
+    ) const /*override*/;
+#endif
+
+#if defined(LL_PLAT_A)
     virtual ::std::shared_ptr<void> registerVanillaGoalsForUpgrader(
         ::Experiments const&              experiments,
         ::BaseGameVersion const&          baseGameVersion,
         ::ItemRegistryRef const           itemRegistryRef,
         ::ActorMigratedDefinitionFactory& migratedFactory
     ) const /*override*/;
+#endif
 
     virtual ::ServerboundDiagnosticsPacket createServerboundDiagnosticsPacket() /*override*/;
 
@@ -118,9 +132,35 @@ public:
     // NOLINTEND
 
 public:
+    // special member functions without symbols
+    // NOLINTBEGIN
+    VanillaGameModuleClient(
+        ::GameModuleClientArgs,
+        ::GameplayUI::GameplayUIContext&,
+        ::Bedrock::NotNullNonOwnerPtr<::FrameAnomalyDetector> const&
+    );
+    // NOLINTEND
+
+public:
+    // prevent constructor by default
+    // NOLINTBEGIN
+    VanillaGameModuleClient& operator=(VanillaGameModuleClient const&);
+    VanillaGameModuleClient();
+    VanillaGameModuleClient(VanillaGameModuleClient const&);
+    // NOLINTEND
+
+public:
     // static functions
     // NOLINTBEGIN
     MCNAPI static void _onLevelBiomesRegistered(::BiomeRegistry& biomeRegistry);
+    // NOLINTEND
+
+public:
+    // destructor thunk
+    // NOLINTBEGIN
+#if defined(LL_PLAT_A)
+    MCNAPI void $destructor();
+#endif
     // NOLINTEND
 
 public:
@@ -149,7 +189,13 @@ public:
 
     MCNAPI void $onLeaveWorld();
 
+#if defined(LL_PLAT_C)
+    MCNAPI void $configureDocumentation(::GameModuleDocumentation&, ::ItemRegistryRef docItemRegistry);
+#endif
+
+#if defined(LL_PLAT_A)
     MCNAPI void $configureDocumentation(::GameModuleDocumentation&, ::ItemRegistryRef const docItemRegistry);
+#endif
 
     MCNAPI void $tick(::IClientInstance const& client);
 
@@ -167,15 +213,34 @@ public:
 
     MCNAPI ::std::unique_ptr<::ClientInputMappingFactory> $createInputMappingFactory(::IClientInstance& client);
 
+#if defined(LL_PLAT_C)
+    MCNAPI ::std::shared_ptr<void> $registerVanillaGoalsForUpgrader(
+        ::Experiments const&              experiments,
+        ::BaseGameVersion const&          baseGameVersion,
+        ::ItemRegistryRef                 itemRegistryRef,
+        ::ActorMigratedDefinitionFactory& migratedFactory
+    ) const;
+#endif
+
+#if defined(LL_PLAT_A)
     MCNAPI ::std::shared_ptr<void> $registerVanillaGoalsForUpgrader(
         ::Experiments const&              experiments,
         ::BaseGameVersion const&          baseGameVersion,
         ::ItemRegistryRef const           itemRegistryRef,
         ::ActorMigratedDefinitionFactory& migratedFactory
     ) const;
+#endif
 
     MCNAPI ::ServerboundDiagnosticsPacket $createServerboundDiagnosticsPacket();
 
     MCNAPI ::std::shared_ptr<void const> $getWorldSystemsScope();
+    // NOLINTEND
+
+public:
+    // vftables
+    // NOLINTBEGIN
+#if defined(LL_PLAT_A)
+    MCNAPI static void** $vftable();
+#endif
     // NOLINTEND
 };

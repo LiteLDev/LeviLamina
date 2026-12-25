@@ -8,8 +8,8 @@ struct DensityLimit {
 public:
     // member variables
     // NOLINTBEGIN
-    ::ll::TypedStorage<4, 4, int> mSurface;
-    ::ll::TypedStorage<4, 4, int> mUnderground;
+    int mSurface;
+    int mUnderground;
     // NOLINTEND
 };
 

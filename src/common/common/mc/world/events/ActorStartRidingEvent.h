@@ -9,7 +9,19 @@ struct ActorStartRidingEvent {
 public:
     // member variables
     // NOLINTBEGIN
-    ::ll::TypedStorage<8, 24, ::WeakEntityRef> mPassenger;
-    ::ll::TypedStorage<8, 24, ::WeakEntityRef> mVehicle;
+    ::WeakEntityRef mPassenger;
+    ::WeakEntityRef mVehicle;
+    // NOLINTEND
+
+public:
+    // member functions
+    // NOLINTBEGIN
+    MCNAPI ~ActorStartRidingEvent();
+    // NOLINTEND
+
+public:
+    // destructor thunk
+    // NOLINTBEGIN
+    MCNAPI void $destructor();
     // NOLINTEND
 };

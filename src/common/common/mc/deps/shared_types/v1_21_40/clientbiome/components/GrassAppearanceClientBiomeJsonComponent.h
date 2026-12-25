@@ -3,10 +3,16 @@
 #include "mc/_HeaderOutputPredefine.h"
 
 // auto generated inclusion list
+#if !defined(LL_PLAT_A)
+#include "mc/deps/core/math/Color.h"
+#endif
 #include "mc/deps/shared_types/shared_types/Color255RGB.h"
 #include "mc/deps/shared_types/v1_21_40/clientbiome/ClientBiomeGrassColorMap.h"
 #include "mc/deps/shared_types/v1_21_40/clientbiome/components/ClientBiomeComponentVersion.h"
 #include "mc/deps/shared_types/v1_21_40/clientbiome/components/IClientBiomeJsonComponent.h"
+#if !defined(LL_PLAT_A)
+#include "mc/detail/ColorBase.h"
+#endif
 
 // auto generated forward declare list
 // clang-format off
@@ -27,7 +33,7 @@ public:
     public:
         // member variables
         // NOLINTBEGIN
-        ::ll::TypedStorage<4, 4, ::SharedTypes::v1_21_40::ClientBiomeGrassColorMap> mColorMap;
+        ::SharedTypes::v1_21_40::ClientBiomeGrassColorMap mColorMap;
         // NOLINTEND
 
     public:
@@ -40,12 +46,9 @@ public:
 public:
     // member variables
     // NOLINTBEGIN
-    ::ll::TypedStorage<
-        4,
-        24,
-        ::std::optional<::std::variant<
-            ::SharedTypes::Color255RGB,
-            ::SharedTypes::v1_21_40::GrassAppearanceClientBiomeJsonComponent::GrassColorMapContainer>>>
+    ::std::optional<::std::variant<
+        ::SharedTypes::Color255RGB,
+        ::SharedTypes::v1_21_40::GrassAppearanceClientBiomeJsonComponent::GrassColorMapContainer>>
         mColor;
     // NOLINTEND
 
@@ -53,6 +56,8 @@ public:
     // virtual functions
     // NOLINTBEGIN
     virtual ::ClientBiomeComponentVersion getType() const /*override*/;
+
+    virtual ~GrassAppearanceClientBiomeJsonComponent() /*override*/ = default;
     // NOLINTEND
 
 public:
@@ -71,8 +76,6 @@ public:
     // virtual function thunks
     // NOLINTBEGIN
     MCNAPI ::ClientBiomeComponentVersion $getType() const;
-
-
     // NOLINTEND
 
 public:

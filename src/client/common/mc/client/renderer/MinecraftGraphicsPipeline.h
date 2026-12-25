@@ -6,13 +6,21 @@ class MinecraftGraphicsPipeline {
 public:
     // member variables
     // NOLINTBEGIN
-    ::ll::UntypedStorage<8, 104> mUnk9276a8;
-    ::ll::UntypedStorage<8, 104> mUnk67880b;
+    ::ll::UntypedStorage<8, LL_PLATVAL_SC(128, 104)> mUnk2a4d01;
+    ::ll::UntypedStorage<8, LL_PLATVAL_SC(128, 104)> mUnk2e90e2;
+    // NOLINTEND
+
+public:
+    // special member functions without symbols
+    // NOLINTBEGIN
+    MinecraftGraphicsPipeline() = default;
     // NOLINTEND
 
 public:
     // prevent constructor by default
+    // NOLINTBEGIN
+#if defined(LL_PLAT_C)
     MinecraftGraphicsPipeline& operator=(MinecraftGraphicsPipeline const&);
-    MinecraftGraphicsPipeline(MinecraftGraphicsPipeline const&);
-    MinecraftGraphicsPipeline();
+#endif
+    // NOLINTEND
 };

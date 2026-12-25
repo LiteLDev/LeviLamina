@@ -10,24 +10,39 @@ struct BlockPermutationDescription {
 public:
     // member variables
     // NOLINTBEGIN
-    ::ll::TypedStorage<8, 16, ::ExpressionNode>                  mCondition;
-    ::ll::TypedStorage<8, 112, ::BlockComponentGroupDescription> mComponents;
+    ::ExpressionNode                 mCondition;
+    ::BlockComponentGroupDescription mComponents;
     // NOLINTEND
-
-public:
-    // prevent constructor by default
-    BlockPermutationDescription& operator=(BlockPermutationDescription const&);
-    BlockPermutationDescription();
 
 public:
     // member functions
     // NOLINTBEGIN
+#if !defined(LL_PLAT_A)
     MCNAPI BlockPermutationDescription(::BlockPermutationDescription const&);
+#endif
+
+    MCNAPI ~BlockPermutationDescription();
+    // NOLINTEND
+
+public:
+    // prevent constructor by default
+    // NOLINTBEGIN
+#if !defined(LL_PLAT_A)
+    BlockPermutationDescription& operator=(BlockPermutationDescription const&);
+#endif
     // NOLINTEND
 
 public:
     // constructor thunks
     // NOLINTBEGIN
-    MCNAPI void* $ctor(::BlockPermutationDescription const&);
+#if !defined(LL_PLAT_A)
+    MCNAPI void* $constructor(::BlockPermutationDescription const&);
+#endif
+    // NOLINTEND
+
+public:
+    // destructor thunk
+    // NOLINTBEGIN
+    MCNAPI void $destructor();
     // NOLINTEND
 };

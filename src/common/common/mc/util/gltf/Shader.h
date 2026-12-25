@@ -8,24 +8,32 @@ struct Shader {
 public:
     // Shader inner types define
     enum class Type : int {
-        FragmentShader = 35632,
-        VertexShader   = 35633,
+        FRAGMENT_SHADER = 35632,
+        VERTEX_SHADER   = 35633,
     };
 
 public:
     // member variables
     // NOLINTBEGIN
-    ::ll::UntypedStorage<8, 32> mUnk4c1920;
-    ::ll::UntypedStorage<4, 4>  mUnk38e2d1;
-    ::ll::UntypedStorage<8, 32> mUnke56583;
-    ::ll::UntypedStorage<4, 4>  mUnk34516e;
+    ::ll::UntypedStorage<8, LL_PLATVAL_CA(32, 24)> mUnkca1455;
+    ::ll::UntypedStorage<4, 4>                     mUnk29ce7c;
+    ::ll::UntypedStorage<8, LL_PLATVAL_CA(32, 24)> mUnka39215;
+    ::ll::UntypedStorage<4, 4>                     mUnkdc7bd3;
+    // NOLINTEND
+
+public:
+    // special member functions without symbols
+    // NOLINTBEGIN
+    Shader() = default;
     // NOLINTEND
 
 public:
     // prevent constructor by default
+    // NOLINTBEGIN
+#if !defined(LL_PLAT_A)
     Shader& operator=(Shader const&);
-    Shader(Shader const&);
-    Shader();
+#endif
+    // NOLINTEND
 };
 
 } // namespace glTF

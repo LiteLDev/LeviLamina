@@ -22,19 +22,17 @@ struct PackManagerContentSourceArgs;
 struct PackManagerContentSourceImpl : public ::PackManagerContentSource {
 public:
     // PackManagerContentSourceImpl inner types define
+#if defined(LL_PLAT_C)
     using ConstPackContentItemPtr = ::std::shared_ptr<::PackContentItem const>;
+#endif
 
     using PackContentItemPtr = ::std::shared_ptr<::PackContentItem>;
 
 public:
     // member variables
     // NOLINTBEGIN
-    ::ll::TypedStorage<8, 24, ::Bedrock::NotNullNonOwnerPtr<::IContentSourceRepository>> mContentSourceRepository;
+    ::Bedrock::NotNullNonOwnerPtr<::IContentSourceRepository> mContentSourceRepository;
     // NOLINTEND
-
-public:
-    // prevent constructor by default
-    PackManagerContentSourceImpl();
 
 public:
     // virtual functions
@@ -61,7 +59,13 @@ public:
 
     MCNAPI ::std::vector<::std::shared_ptr<::PackContentItem>> _getAllSelectedItems() const;
 
+#if defined(LL_PLAT_C)
+    MCNAPI void _save(bool shouldSaveAll);
+#endif
+
+#if defined(LL_PLAT_A)
     MCNAPI void _save(bool const shouldSaveAll);
+#endif
 
     MCNAPI void getSortedSelectedContent(
         ::std::vector<::PackInstanceId>&                     modelManagerIdentities,
@@ -75,9 +79,15 @@ public:
     // NOLINTEND
 
 public:
+    // prevent constructor by default
+    // NOLINTBEGIN
+    PackManagerContentSourceImpl();
+    // NOLINTEND
+
+public:
     // constructor thunks
     // NOLINTBEGIN
-    MCNAPI void* $ctor(
+    MCNAPI void* $constructor(
         ::ContentSourceType                                       sourceType,
         ::PackManagerContentSourceArgs&&                          args,
         ::Bedrock::NotNullNonOwnerPtr<::IContentSourceRepository> contentSourceRepository
@@ -87,7 +97,7 @@ public:
 public:
     // destructor thunk
     // NOLINTBEGIN
-    MCNAPI void $dtor();
+    MCNAPI void $destructor();
     // NOLINTEND
 
 public:

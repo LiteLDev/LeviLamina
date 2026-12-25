@@ -18,10 +18,10 @@ struct McStructureTemplateBlockPalette {
 public:
     // member variables
     // NOLINTBEGIN
-    ::ll::TypedStorage<8, 8, ::StructureTemplateData const*>                                 mMcstructure;
-    ::ll::TypedStorage<8, 8, ::StructureBlockPalette const*>                                 mPalette;
-    ::ll::TypedStorage<8, 8, ::Bedrock::NonOwnerPointer<::IUnknownBlockTypeRegistry> const*> mUnknownBlockRegistry;
-    ::ll::TypedStorage<8, 8, uint64>                                                         mIndex;
+    ::StructureTemplateData const*                                 mMcstructure;
+    ::StructureBlockPalette const*                                 mPalette;
+    ::Bedrock::NonOwnerPointer<::IUnknownBlockTypeRegistry> const* mUnknownBlockRegistry;
+    uint64                                                         mIndex;
     // NOLINTEND
 };
 

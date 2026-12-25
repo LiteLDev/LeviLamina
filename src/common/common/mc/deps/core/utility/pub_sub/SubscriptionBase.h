@@ -13,7 +13,7 @@ class SubscriptionBase {
 public:
     // member variables
     // NOLINTBEGIN
-    ::ll::TypedStorage<8, 16, ::std::weak_ptr<::Bedrock::PubSub::Detail::SubscriptionBodyBase>> mBody;
+    ::std::weak_ptr<::Bedrock::PubSub::Detail::SubscriptionBodyBase> mBody;
     // NOLINTEND
 
 public:
@@ -22,6 +22,24 @@ public:
     MCAPI void disconnect();
 
     MCNAPI void disconnect_async();
+    // NOLINTEND
+
+public:
+    // special member functions without symbols
+    // NOLINTBEGIN
+    SubscriptionBase() = default;
+
+    SubscriptionBase(::Bedrock::PubSub::SubscriptionBase const&) = default;
+
+    SubscriptionBase(::Bedrock::PubSub::SubscriptionBase&&) = default;
+
+    explicit SubscriptionBase(::std::shared_ptr<::Bedrock::PubSub::Detail::SubscriptionBodyBase> const&);
+
+    ~SubscriptionBase() = default;
+
+    ::Bedrock::PubSub::SubscriptionBase& operator=(::Bedrock::PubSub::SubscriptionBase const&) = default;
+
+    ::Bedrock::PubSub::SubscriptionBase& operator=(::Bedrock::PubSub::SubscriptionBase&&) = default;
     // NOLINTEND
 };
 

@@ -9,6 +9,6 @@ struct CurrentTickComponent {
 public:
     // member variables
     // NOLINTBEGIN
-    ::ll::TypedStorage<8, 8, ::Tick> mCurrentTick;
+    ::Tick mCurrentTick;
     // NOLINTEND
 };

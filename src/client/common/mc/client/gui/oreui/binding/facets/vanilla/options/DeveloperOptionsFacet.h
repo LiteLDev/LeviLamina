@@ -16,19 +16,13 @@ class DeveloperOptionsFacet : public ::OreUI::FacetBase_DEPRECATED<::OreUI::Deve
 public:
     // member variables
     // NOLINTBEGIN
-    ::ll::TypedStorage<8, 8, ::IOptionRegistry&> mOptions;
+    ::IOptionRegistry& mOptions;
     // NOLINTEND
-
-public:
-    // prevent constructor by default
-    DeveloperOptionsFacet& operator=(DeveloperOptionsFacet const&);
-    DeveloperOptionsFacet(DeveloperOptionsFacet const&);
-    DeveloperOptionsFacet();
 
 public:
     // virtual functions
     // NOLINTBEGIN
-    virtual ~DeveloperOptionsFacet() /*override*/ = default;
+    virtual ~DeveloperOptionsFacet() /*override*/;
 
     virtual bool update() /*override*/;
     // NOLINTEND
@@ -36,13 +30,49 @@ public:
 public:
     // member functions
     // NOLINTBEGIN
+#if defined(LL_PLAT_A)
+    MCNAPI explicit DeveloperOptionsFacet(::IOptionRegistry& options);
+#endif
+
     MCNAPI bool isRealmsPreproductionEnvironment() const;
+    // NOLINTEND
+
+public:
+    // special member functions without symbols
+    // NOLINTBEGIN
+#if defined(LL_PLAT_C)
+    explicit DeveloperOptionsFacet(::IOptionRegistry& options);
+#endif
+    // NOLINTEND
+
+public:
+    // prevent constructor by default
+    // NOLINTBEGIN
+    DeveloperOptionsFacet& operator=(DeveloperOptionsFacet const&);
+    DeveloperOptionsFacet();
+    DeveloperOptionsFacet(DeveloperOptionsFacet const&);
     // NOLINTEND
 
 public:
     // static variables
     // NOLINTBEGIN
-    MCNAPI static ::std::add_lvalue_reference_t<char const[]> NAME();
+    MCNAPI static ::std::add_lvalue_reference_t<char const[30]> NAME();
+    // NOLINTEND
+
+public:
+    // constructor thunks
+    // NOLINTBEGIN
+#if defined(LL_PLAT_A)
+    MCNAPI void* $constructor(::IOptionRegistry& options);
+#endif
+    // NOLINTEND
+
+public:
+    // destructor thunk
+    // NOLINTBEGIN
+#if defined(LL_PLAT_A)
+    MCNAPI void $destructor();
+#endif
     // NOLINTEND
 
 public:

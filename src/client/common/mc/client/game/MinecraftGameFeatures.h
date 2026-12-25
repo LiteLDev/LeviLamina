@@ -3,13 +3,13 @@
 #include "mc/_HeaderOutputPredefine.h"
 
 enum class MinecraftGameFeatures : int {
-    MultiplayerFeature                   = 0,
-    CreativeModeFeature                  = 1,
-    ResourcePacksFeature                 = 2,
-    SeedsFeature                         = 3,
-    ServerFeature                        = 4,
-    MarketplaceFeature                   = 5,
-    XboxliveFeature                      = 6,
-    TrialworldsTransferTofullgameFeature = 7,
-    LegacyWorldsFeature                  = 8,
+    MULTIPLAYER_FEATURE                     = 0,
+    CREATIVE_MODE_FEATURE                   = 1,
+    RESOURCE_PACKS_FEATURE                  = 2,
+    SEEDS_FEATURE                           = 3,
+    SERVER_FEATURE                          = 4,
+    MARKETPLACE_FEATURE                     = 5,
+    XBOXLIVE_FEATURE                        = 6,
+    TRIALWORLDS_TRANSFER_TOFULLGAME_FEATURE = 7,
+    LEGACY_WORLDS_FEATURE                   = 8,
 };

@@ -5,16 +5,39 @@
 // auto generated inclusion list
 #include "mc/deps/core/math/EasingType.h"
 
+// auto generated forward declare list
+// clang-format off
+#if defined(LL_PLAT_A)
+namespace cereal { struct ReflectionCtx; }
+#endif
+// clang-format on
+
 namespace CameraInstructionOptions {
 
 struct FovInstruction {
 public:
     // member variables
     // NOLINTBEGIN
-    ::ll::TypedStorage<4, 4, float>        mFov;
-    ::ll::TypedStorage<1, 1, bool>         mFovClear;
-    ::ll::TypedStorage<4, 4, float>        mFovEaseTime;
-    ::ll::TypedStorage<4, 4, ::EasingType> mFovEaseType;
+    float        mFov;
+    bool         mFovClear;
+    float        mFovEaseTime;
+    ::EasingType mFovEaseType;
+    // NOLINTEND
+
+public:
+    // member functions
+    // NOLINTBEGIN
+#if defined(LL_PLAT_A)
+    MCNAPI bool operator==(::CameraInstructionOptions::FovInstruction const& other) const;
+#endif
+    // NOLINTEND
+
+public:
+    // static functions
+    // NOLINTBEGIN
+#if defined(LL_PLAT_A)
+    MCNAPI static void bindType(::cereal::ReflectionCtx& ctx);
+#endif
     // NOLINTEND
 };
 

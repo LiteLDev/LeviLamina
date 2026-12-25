@@ -15,10 +15,27 @@ public:
     public:
         // member variables
         // NOLINTBEGIN
-        ::ll::TypedStorage<4, 4, ::std::chrono::duration<float, ::std::ratio<1, 1>>> mElapsedTime;
-        ::ll::TypedStorage<8, 32, ::std::string>                                     mClientOrServer;
-        ::ll::TypedStorage<8, 32, ::std::string>                                     mType;
-        ::ll::TypedStorage<8, 32, ::std::string>                                     mMessage;
+        ::std::chrono::duration<float, ::std::ratio<1, 1>> mElapsedTime;
+        ::std::string                                      mClientOrServer;
+        ::std::string                                      mType;
+        ::std::string                                      mMessage;
+        // NOLINTEND
+
+    public:
+        // special member functions without symbols
+        // NOLINTBEGIN
+        CollatedLogEntry(
+            ::std::chrono::duration<float, ::std::ratio<1, 1>>,
+            ::std::string,
+            ::std::string,
+            ::std::string
+        );
+        // NOLINTEND
+
+    public:
+        // prevent constructor by default
+        // NOLINTBEGIN
+        CollatedLogEntry();
         // NOLINTEND
     };
 
@@ -26,9 +43,21 @@ public:
     public:
         // member variables
         // NOLINTBEGIN
-        ::ll::TypedStorage<8, 8, ::std::chrono::steady_clock::time_point> mTimePoint;
-        ::ll::TypedStorage<8, 32, ::std::string>                          mLogEntry;
-        ::ll::TypedStorage<1, 1, bool>                                    mIsClientSide;
+        ::std::chrono::steady_clock::time_point mTimePoint;
+        ::std::string                           mLogEntry;
+        bool                                    mIsClientSide;
+        // NOLINTEND
+
+    public:
+        // special member functions without symbols
+        // NOLINTBEGIN
+        LogEntry(char const*, bool);
+        // NOLINTEND
+
+    public:
+        // prevent constructor by default
+        // NOLINTBEGIN
+        LogEntry();
         // NOLINTEND
     };
 };

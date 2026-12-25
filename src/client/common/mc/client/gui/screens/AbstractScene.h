@@ -22,19 +22,19 @@ class MinecraftUIFrameUpdateContext;
 class RectangleArea;
 class ScreenContext;
 class TaskGroup;
+namespace OreUI::Debug { class ISceneDataProvider; }
 struct FrameRenderObject;
 struct PointerLocationEventData;
 struct ScreenSizeData;
 struct TextCharEventData;
 struct TouchPadTouchEventData;
-namespace OreUI::Debug { class ISceneDataProvider; }
 // clang-format on
 
 class AbstractScene {
 public:
     // member variables
     // NOLINTBEGIN
-    ::ll::TypedStorage<4, 4, uint> mSceneId;
+    uint mSceneId;
     // NOLINTEND
 
 public:
@@ -222,5 +222,15 @@ public:
     setScreenState(::std::vector<::std::pair<::std::string_view, ::std::string_view>> const& routeQueryParameters) = 0;
 
     virtual ::Bedrock::NonOwnerPointer<::OreUI::Debug::ISceneDataProvider const> getDebugDataProvider() const = 0;
+    // NOLINTEND
+
+public:
+    // member functions
+    // NOLINTBEGIN
+#if defined(LL_PLAT_A)
+    MCNAPI void _setSceneId(uint const sceneId);
+
+    MCNAPI uint getSceneId() const;
+#endif
     // NOLINTEND
 };

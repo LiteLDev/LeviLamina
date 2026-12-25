@@ -8,47 +8,50 @@ struct EduFetchServersResponse {
 public:
     // member variables
     // NOLINTBEGIN
-    ::ll::UntypedStorage<8, 72> mUnk92312f;
-    ::ll::UntypedStorage<8, 56> mUnkfcf064;
+    ::ll::UntypedStorage<8, LL_PLATVAL_CA(72, 64)> mUnke7179f;
+    ::ll::UntypedStorage<8, 56>                    mUnkbb4b75;
     // NOLINTEND
 
-#ifdef LL_PLAT_S
-public:
-    // prevent constructor by default
-    EduFetchServersResponse& operator=(EduFetchServersResponse const&);
-    EduFetchServersResponse(EduFetchServersResponse const&);
-    EduFetchServersResponse();
-
-#else // LL_PLAT_C
-public:
-    // prevent constructor by default
-    EduFetchServersResponse& operator=(EduFetchServersResponse const&);
-    EduFetchServersResponse();
-
-#endif
 public:
     // member functions
     // NOLINTBEGIN
-#ifdef LL_PLAT_C
+#if defined(LL_PLAT_C)
     MCNAPI EduFetchServersResponse(::Social::EduFetchServersResponse const&);
+#endif
 
+#if !defined(LL_PLAT_S)
     MCNAPI ~EduFetchServersResponse();
+#endif
+    // NOLINTEND
+
+public:
+    // prevent constructor by default
+    // NOLINTBEGIN
+#if !defined(LL_PLAT_A)
+    EduFetchServersResponse& operator=(EduFetchServersResponse const&);
+    EduFetchServersResponse();
+#endif
+
+#if defined(LL_PLAT_A)
+    EduFetchServersResponse& operator=(EduFetchServersResponse const&);
+    EduFetchServersResponse();
+    EduFetchServersResponse(EduFetchServersResponse const&);
 #endif
     // NOLINTEND
 
 public:
     // constructor thunks
     // NOLINTBEGIN
-#ifdef LL_PLAT_C
-    MCNAPI void* $ctor(::Social::EduFetchServersResponse const&);
+#if defined(LL_PLAT_C)
+    MCNAPI void* $constructor(::Social::EduFetchServersResponse const&);
 #endif
     // NOLINTEND
 
 public:
     // destructor thunk
     // NOLINTBEGIN
-#ifdef LL_PLAT_C
-    MCNAPI void $dtor();
+#if !defined(LL_PLAT_S)
+    MCNAPI void $destructor();
 #endif
     // NOLINTEND
 };

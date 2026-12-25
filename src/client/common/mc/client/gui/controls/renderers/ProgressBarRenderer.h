@@ -18,15 +18,15 @@ class ProgressBarRenderer : public ::MinecraftUICustomRenderer {
 public:
     // member variables
     // NOLINTBEGIN
-    ::ll::TypedStorage<4, 16, ::mce::Color>                  mPrimaryColor;
-    ::ll::TypedStorage<4, 16, ::mce::Color>                  mSecondaryColor;
-    ::ll::TypedStorage<4, 20, ::std::optional<::mce::Color>> mFullStorageColor;
+    ::mce::Color                  mPrimaryColor;
+    ::mce::Color                  mSecondaryColor;
+    ::std::optional<::mce::Color> mFullStorageColor;
     // NOLINTEND
 
 public:
     // virtual functions
     // NOLINTBEGIN
-    virtual ~ProgressBarRenderer() /*override*/ = default;
+    virtual ~ProgressBarRenderer() /*override*/;
 
     virtual ::std::shared_ptr<::UICustomRenderer> clone() const /*override*/;
 
@@ -35,11 +35,42 @@ public:
     // NOLINTEND
 
 public:
+    // member functions
+    // NOLINTBEGIN
+#if defined(LL_PLAT_A)
+    MCNAPI ProgressBarRenderer();
+
+    MCNAPI void setFullStorageColor(::mce::Color const& color);
+
+    MCNAPI void setPrimaryColor(::mce::Color const& color);
+
+    MCNAPI void setSecondaryColor(::mce::Color const& color);
+#endif
+    // NOLINTEND
+
+public:
+    // special member functions without symbols
+    // NOLINTBEGIN
+#if defined(LL_PLAT_C)
+    ProgressBarRenderer() = default;
+#endif
+    // NOLINTEND
+
+public:
+    // constructor thunks
+    // NOLINTBEGIN
+#if defined(LL_PLAT_A)
+    MCNAPI void* $constructor();
+#endif
+    // NOLINTEND
+
+public:
     // virtual function thunks
     // NOLINTBEGIN
     MCNAPI ::std::shared_ptr<::UICustomRenderer> $clone() const;
 
-    MCAPI void $render(::MinecraftUIRenderContext& renderContext, ::IClientInstance& client, ::UIControl& owner, int);
+    LL_PLATVAL_SC(MCNAPI, MCAPI)
+    void $render(::MinecraftUIRenderContext& renderContext, ::IClientInstance& client, ::UIControl& owner, int);
     // NOLINTEND
 
 public:

@@ -14,6 +14,18 @@ namespace ScriptModuleMinecraft {
 
 struct ScriptWorldClockRemoveMinecraftTimeMarkerError : public ::Scripting::BaseError {
 public:
+    // special member functions without symbols
+    // NOLINTBEGIN
+    ScriptWorldClockRemoveMinecraftTimeMarkerError(::std::string const& name_, ::std::string const& message_);
+    // NOLINTEND
+
+public:
+    // prevent constructor by default
+    // NOLINTBEGIN
+    ScriptWorldClockRemoveMinecraftTimeMarkerError();
+    // NOLINTEND
+
+public:
     // static functions
     // NOLINTBEGIN
     MCNAPI static ::Scripting::ErrorBinding bind();

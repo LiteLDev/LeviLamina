@@ -21,24 +21,16 @@ class WorldTransferFacet : public ::OreUI::FacetBase_DEPRECATED<::OreUI::WorldTr
 public:
     // member variables
     // NOLINTBEGIN
-    ::ll::TypedStorage<8, 8, ::World::WorldTransferer&> mWorldTransferer;
-    ::ll::TypedStorage<8, 152, ::OreUI::AsyncStatefulFunction_DEPRECATED<::World::TransferResult()>>
-        mImportWorldFunctor_DEPRECATED;
-    ::ll::TypedStorage<4, 12, ::OreUI::FacetTaskTracker<::World::IWorldStorageHandler::DuplicateWorldResult>>
-                                                                                  mBackupWorldTask;
-    ::ll::TypedStorage<4, 16, ::OreUI::FacetTaskTracker<::World::TransferResult>> mImportWorldTask;
+    ::World::WorldTransferer&                                            mWorldTransferer;
+    ::OreUI::AsyncStatefulFunction_DEPRECATED<::World::TransferResult()> mImportWorldFunctor_DEPRECATED;
+    ::ll::UntypedStorage<4, 12>                                          mBackupWorldTask;
+    ::OreUI::FacetTaskTracker<::World::TransferResult>                   mImportWorldTask;
     // NOLINTEND
-
-public:
-    // prevent constructor by default
-    WorldTransferFacet& operator=(WorldTransferFacet const&);
-    WorldTransferFacet(WorldTransferFacet const&);
-    WorldTransferFacet();
 
 public:
     // virtual functions
     // NOLINTBEGIN
-    virtual ~WorldTransferFacet() /*override*/ = default;
+    virtual ~WorldTransferFacet() /*override*/;
 
     virtual bool update() /*override*/;
     // NOLINTEND
@@ -70,15 +62,31 @@ public:
     // NOLINTEND
 
 public:
+    // prevent constructor by default
+    // NOLINTBEGIN
+    WorldTransferFacet& operator=(WorldTransferFacet const&);
+    WorldTransferFacet();
+    WorldTransferFacet(WorldTransferFacet const&);
+    // NOLINTEND
+
+public:
     // static variables
     // NOLINTBEGIN
-    MCNAPI static ::std::add_lvalue_reference_t<char const[]> NAME();
+    MCNAPI static ::std::add_lvalue_reference_t<char const[22]> NAME();
     // NOLINTEND
 
 public:
     // constructor thunks
     // NOLINTBEGIN
-    MCNAPI void* $ctor(::World::WorldTransferer& worldTransferer);
+    MCNAPI void* $constructor(::World::WorldTransferer& worldTransferer);
+    // NOLINTEND
+
+public:
+    // destructor thunk
+    // NOLINTBEGIN
+#if defined(LL_PLAT_A)
+    MCNAPI void $destructor();
+#endif
     // NOLINTEND
 
 public:

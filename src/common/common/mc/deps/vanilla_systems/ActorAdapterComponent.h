@@ -13,7 +13,7 @@ struct ActorAdapterComponent {
 public:
     // member variables
     // NOLINTBEGIN
-    ::ll::TypedStorage<8, 8, ::gsl::not_null<::VanillaSystems::IActorAdapter*>> mAdapter;
+    ::gsl::not_null<::VanillaSystems::IActorAdapter*> mAdapter;
     // NOLINTEND
 };
 

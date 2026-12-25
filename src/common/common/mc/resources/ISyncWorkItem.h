@@ -12,8 +12,22 @@ class ISyncWorkItem {
 public:
     // virtual functions
     // NOLINTBEGIN
+#if !defined(LL_PLAT_A)
     virtual ~ISyncWorkItem() = default;
+#endif
+
+#if defined(LL_PLAT_A)
+    virtual ~ISyncWorkItem();
+#endif
 
     virtual ::SyncWorkResult process(::IWorkProducer&) = 0;
+    // NOLINTEND
+
+public:
+    // destructor thunk
+    // NOLINTBEGIN
+#if defined(LL_PLAT_A)
+    MCNAPI void $destructor();
+#endif
     // NOLINTEND
 };

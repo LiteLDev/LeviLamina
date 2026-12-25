@@ -9,6 +9,6 @@ class PoiTagCommandParam {
 public:
     // member variables
     // NOLINTBEGIN
-    ::ll::TypedStorage<2, 2, ::Poi::TagId> mTag;
+    ::Poi::TagId mTag;
     // NOLINTEND
 };

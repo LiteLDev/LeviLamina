@@ -8,6 +8,8 @@ class BuoyancyComponent;
 class EntityContext;
 class EntityRegistry;
 class MovementEffect;
+namespace BlockCollisionsSystem { struct BlockCollisionResolutionVectorComponent; }
+namespace History { struct TurnInput; }
 struct ActorRotationComponent;
 struct BlockPosTrackerComponent;
 struct BuoyancyFloatRequestComponent;
@@ -22,8 +24,6 @@ struct RewindCollisionShapesComponent;
 struct RiptideTridentSpinAttackComponent;
 struct SpinAttackResultsComponent;
 struct VehicleInputIntentComponent;
-namespace BlockCollisionsSystem { struct BlockCollisionResolutionVectorComponent; }
-namespace History { struct TurnInput; }
 // clang-format on
 
 struct IReplayableActorInput {

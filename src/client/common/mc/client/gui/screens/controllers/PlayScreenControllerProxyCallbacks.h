@@ -14,7 +14,19 @@ struct PlayScreenControllerProxyCallbacks {
 public:
     // member variables
     // NOLINTBEGIN
-    ::ll::TypedStorage<8, 64, ::std::function<void(::SelectNavigationTabCommand&)>> mSelectTab;
-    ::ll::TypedStorage<8, 64, ::std::function<::PlayScreenDefaultTab()>>            mGetActiveTabIndex;
+    ::std::function<void(::SelectNavigationTabCommand&)> mSelectTab;
+    ::std::function<::PlayScreenDefaultTab()>            mGetActiveTabIndex;
+    // NOLINTEND
+
+public:
+    // member functions
+    // NOLINTBEGIN
+    MCNAPI ~PlayScreenControllerProxyCallbacks();
+    // NOLINTEND
+
+public:
+    // destructor thunk
+    // NOLINTBEGIN
+    MCNAPI void $destructor();
     // NOLINTEND
 };

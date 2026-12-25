@@ -6,14 +6,8 @@ struct SendPacketInfo {
 public:
     // member variables
     // NOLINTBEGIN
-    ::ll::UntypedStorage<8, 16> mUnke10c6f;
+    ::ll::UntypedStorage<8, 16> mUnkcf4bd0;
     // NOLINTEND
-
-public:
-    // prevent constructor by default
-    SendPacketInfo& operator=(SendPacketInfo const&);
-    SendPacketInfo(SendPacketInfo const&);
-    SendPacketInfo();
 
 public:
     // member functions
@@ -22,8 +16,16 @@ public:
     // NOLINTEND
 
 public:
+    // prevent constructor by default
+    // NOLINTBEGIN
+    SendPacketInfo& operator=(SendPacketInfo const&);
+    SendPacketInfo();
+    SendPacketInfo(SendPacketInfo const&);
+    // NOLINTEND
+
+public:
     // destructor thunk
     // NOLINTBEGIN
-    MCNAPI void $dtor();
+    MCNAPI void $destructor();
     // NOLINTEND
 };

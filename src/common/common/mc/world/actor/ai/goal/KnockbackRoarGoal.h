@@ -17,28 +17,22 @@ class KnockbackRoarGoal : public ::BaseGoal {
 public:
     // member variables
     // NOLINTBEGIN
-    ::ll::TypedStorage<8, 8, ::Mob&>                     mMob;
-    ::ll::TypedStorage<4, 4, int>                        mMaxRoarDurationTicks;
-    ::ll::TypedStorage<4, 4, int>                        mMaxTicksUntilAttack;
-    ::ll::TypedStorage<4, 4, int>                        mKnockbackDamage;
-    ::ll::TypedStorage<4, 4, int>                        mKnockbackHorizontalStrength;
-    ::ll::TypedStorage<4, 4, int>                        mKnockbackVerticalStrength;
-    ::ll::TypedStorage<4, 4, float>                      mHeightCap;
-    ::ll::TypedStorage<4, 4, int>                        mKnockbackEffectRange;
-    ::ll::TypedStorage<4, 4, int>                        mMaxCooldownTicks;
-    ::ll::TypedStorage<8, 64, ::ActorFilterGroup>        mKnockbackFilterGroup;
-    ::ll::TypedStorage<8, 64, ::ActorFilterGroup>        mDamageFilterGroup;
-    ::ll::TypedStorage<8, 104, ::ActorDefinitionTrigger> mOnRoarEnd;
-    ::ll::TypedStorage<1, 1, bool>                       mFilterEvaluateFix;
-    ::ll::TypedStorage<4, 4, int>                        mCurrentCooldownTicks;
-    ::ll::TypedStorage<4, 4, int>                        mCurrentRoarTicks;
+    ::Mob&                   mMob;
+    int                      mMaxRoarDurationTicks;
+    int                      mMaxTicksUntilAttack;
+    int                      mKnockbackDamage;
+    int                      mKnockbackHorizontalStrength;
+    int                      mKnockbackVerticalStrength;
+    float                    mHeightCap;
+    int                      mKnockbackEffectRange;
+    int                      mMaxCooldownTicks;
+    ::ActorFilterGroup       mKnockbackFilterGroup;
+    ::ActorFilterGroup       mDamageFilterGroup;
+    ::ActorDefinitionTrigger mOnRoarEnd;
+    bool                     mFilterEvaluateFix;
+    int                      mCurrentCooldownTicks;
+    int                      mCurrentRoarTicks;
     // NOLINTEND
-
-public:
-    // prevent constructor by default
-    KnockbackRoarGoal& operator=(KnockbackRoarGoal const&);
-    KnockbackRoarGoal(KnockbackRoarGoal const&);
-    KnockbackRoarGoal();
 
 public:
     // virtual functions
@@ -54,6 +48,8 @@ public:
     virtual void tick() /*override*/;
 
     virtual void appendDebugInfo(::std::string& str) const /*override*/;
+
+    virtual ~KnockbackRoarGoal() /*override*/ = default;
     // NOLINTEND
 
 public:
@@ -63,9 +59,31 @@ public:
     // NOLINTEND
 
 public:
+    // special member functions without symbols
+    // NOLINTBEGIN
+    explicit KnockbackRoarGoal(::Mob&);
+    // NOLINTEND
+
+public:
+    // prevent constructor by default
+    // NOLINTBEGIN
+    KnockbackRoarGoal& operator=(KnockbackRoarGoal const&);
+    KnockbackRoarGoal();
+    KnockbackRoarGoal(KnockbackRoarGoal const&);
+    // NOLINTEND
+
+public:
     // constructor thunks
     // NOLINTBEGIN
-    MCNAPI void* $ctor(::Mob& mob, ::std::string name, ::GoalId const& goalId);
+    MCNAPI void* $constructor(::Mob& mob, ::std::string name, ::GoalId const& goalId);
+    // NOLINTEND
+
+public:
+    // destructor thunk
+    // NOLINTBEGIN
+#if defined(LL_PLAT_A)
+    MCNAPI void $destructor();
+#endif
     // NOLINTEND
 
 public:
@@ -82,8 +100,6 @@ public:
     MCNAPI void $tick();
 
     MCNAPI void $appendDebugInfo(::std::string& str) const;
-
-
     // NOLINTEND
 
 public:

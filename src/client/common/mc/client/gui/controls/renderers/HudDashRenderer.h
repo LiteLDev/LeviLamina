@@ -21,16 +21,12 @@ class HudDashRenderer : public ::MinecraftUICustomRenderer {
 public:
     // member variables
     // NOLINTBEGIN
-    ::ll::TypedStorage<8, 32, ::mce::TexturePtr> mDashEmpty;
-    ::ll::TypedStorage<8, 32, ::mce::TexturePtr> mDashFull;
-    ::ll::TypedStorage<8, 32, ::mce::TexturePtr> mDashCooldown;
-    ::ll::TypedStorage<1, 1, bool>               mHasLoadedTextures;
-    ::ll::TypedStorage<1, 1, bool>               mIsReplacedWhileInactive;
+    ::mce::TexturePtr mDashEmpty;
+    ::mce::TexturePtr mDashFull;
+    ::mce::TexturePtr mDashCooldown;
+    bool              mHasLoadedTextures;
+    bool              mIsReplacedWhileInactive;
     // NOLINTEND
-
-public:
-    // prevent constructor by default
-    HudDashRenderer();
 
 public:
     // virtual functions
@@ -45,12 +41,20 @@ public:
     ) /*override*/;
 
     virtual bool update(::IClientInstance& client, ::UIControl& owner, ::UIScene const& scene) /*override*/;
+
+    virtual ~HudDashRenderer() /*override*/ = default;
     // NOLINTEND
 
 public:
     // member functions
     // NOLINTBEGIN
     MCNAPI explicit HudDashRenderer(::UIResolvedDef const& def);
+    // NOLINTEND
+
+public:
+    // special member functions without symbols
+    // NOLINTBEGIN
+    HudDashRenderer() = default;
     // NOLINTEND
 
 public:
@@ -63,7 +67,15 @@ public:
 public:
     // constructor thunks
     // NOLINTBEGIN
-    MCNAPI void* $ctor(::UIResolvedDef const& def);
+    MCNAPI void* $constructor(::UIResolvedDef const& def);
+    // NOLINTEND
+
+public:
+    // destructor thunk
+    // NOLINTBEGIN
+#if defined(LL_PLAT_A)
+    MCNAPI void $destructor();
+#endif
     // NOLINTEND
 
 public:

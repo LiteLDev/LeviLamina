@@ -18,8 +18,8 @@ class StructurePoolBlockPredicateTrueIfFound : public ::IStructurePoolBlockPredi
 public:
     // member variables
     // NOLINTBEGIN
-    ::ll::TypedStorage<8, 16, ::std::set<::Block const*>> mReplacable;
-    ::ll::TypedStorage<4, 4, float const>                 mProbability;
+    ::std::set<::Block const*> mReplacable;
+    float const                mProbability;
     // NOLINTEND
 
 public:
@@ -32,6 +32,47 @@ public:
     virtual ::StructurePoolBlockPredicateType getType() const /*override*/;
 
     virtual void appendMetadataKey(::Util::XXHash& hash) const /*override*/;
+
+    virtual ~StructurePoolBlockPredicateTrueIfFound() /*override*/ = default;
+    // NOLINTEND
+
+public:
+    // member functions
+    // NOLINTBEGIN
+#if defined(LL_PLAT_A)
+    MCNAPI
+    StructurePoolBlockPredicateTrueIfFound(::std::set<::Block const*> const& replacable, float const probability);
+#endif
+    // NOLINTEND
+
+public:
+    // special member functions without symbols
+    // NOLINTBEGIN
+#if !defined(LL_PLAT_A)
+    StructurePoolBlockPredicateTrueIfFound(::std::set<::Block const*> const& replacable, float probability);
+#endif
+    // NOLINTEND
+
+public:
+    // prevent constructor by default
+    // NOLINTBEGIN
+    StructurePoolBlockPredicateTrueIfFound();
+    // NOLINTEND
+
+public:
+    // constructor thunks
+    // NOLINTBEGIN
+#if defined(LL_PLAT_A)
+    MCNAPI void* $constructor(::std::set<::Block const*> const& replacable, float const probability);
+#endif
+    // NOLINTEND
+
+public:
+    // destructor thunk
+    // NOLINTBEGIN
+#if defined(LL_PLAT_A)
+    MCNAPI void $destructor();
+#endif
     // NOLINTEND
 
 public:
@@ -44,8 +85,6 @@ public:
     MCNAPI ::StructurePoolBlockPredicateType $getType() const;
 
     MCNAPI void $appendMetadataKey(::Util::XXHash& hash) const;
-
-
     // NOLINTEND
 
 public:

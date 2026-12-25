@@ -3,33 +3,30 @@
 #include "mc/_HeaderOutputPredefine.h"
 
 // auto generated inclusion list
+#if !defined(LL_PLAT_A)
+#include "mc/deps/shared_types/legacy/response/EventResponseBase.h"
+#endif
 #include "mc/util/Factory.h"
-#include "mc/util/json_util/JsonSchemaObjectNode.h"
 #include "mc/world/response/EventResponse.h"
 
 // auto generated forward declare list
 // clang-format off
 class RenderParams;
-struct EventResponseCollection;
 namespace JsonUtil { class EmptyClass; }
+namespace JsonUtil { template <typename T0, typename T1> class JsonSchemaObjectNode; }
+struct EventResponseCollection;
 // clang-format on
 
 class TeleportResponse : public ::EventResponse {
 public:
     // member variables
     // NOLINTBEGIN
-    ::ll::UntypedStorage<2, 2>  mUnka87854;
-    ::ll::UntypedStorage<4, 12> mUnk7e21b1;
-    ::ll::UntypedStorage<4, 12> mUnkd50951;
+    ::ll::UntypedStorage<2, 2>  mUnk548e76;
+    ::ll::UntypedStorage<4, 12> mUnkba18d8;
+    ::ll::UntypedStorage<4, 12> mUnk680a2f;
     ::ll::UntypedStorage<1, 1>  mUnk86927e;
     ::ll::UntypedStorage<1, 1>  mUnk7ba552;
     // NOLINTEND
-
-public:
-    // prevent constructor by default
-    TeleportResponse& operator=(TeleportResponse const&);
-    TeleportResponse(TeleportResponse const&);
-    TeleportResponse();
 
 public:
     // virtual functions
@@ -42,6 +39,16 @@ public:
         ::std::shared_ptr<::JsonUtil::JsonSchemaObjectNode<::JsonUtil::EmptyClass, ::EventResponseCollection>>& root,
         ::Factory<::EventResponse> const&                                                                       factory
     ) const /*override*/;
+
+    virtual ~TeleportResponse() /*override*/ = default;
+    // NOLINTEND
+
+public:
+    // prevent constructor by default
+    // NOLINTBEGIN
+    TeleportResponse& operator=(TeleportResponse const&);
+    TeleportResponse();
+    TeleportResponse(TeleportResponse const&);
     // NOLINTEND
 
 public:
@@ -61,8 +68,6 @@ public:
         ::std::shared_ptr<::JsonUtil::JsonSchemaObjectNode<::JsonUtil::EmptyClass, ::EventResponseCollection>>& root,
         ::Factory<::EventResponse> const&                                                                       factory
     ) const;
-
-
     // NOLINTEND
 
 public:

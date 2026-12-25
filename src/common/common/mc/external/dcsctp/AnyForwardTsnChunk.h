@@ -4,11 +4,15 @@
 
 // auto generated inclusion list
 #include "mc/external/dcsctp/Chunk.h"
-#include "mc/external/webrtc/StrongAlias.h"
 
 // auto generated forward declare list
 // clang-format off
+namespace dcsctp { class IsUnorderedTag; }
+namespace dcsctp { class MIDTag; }
+namespace dcsctp { class SSNTag; }
+namespace dcsctp { class StreamIDTag; }
 namespace dcsctp { class TSNTag; }
+namespace webrtc { template <typename T0, typename T1> class StrongAlias; }
 // clang-format on
 
 namespace dcsctp {
@@ -25,31 +29,45 @@ public:
     public:
         // member variables
         // NOLINTBEGIN
-        ::ll::UntypedStorage<2, 2> mUnk73dbf3;
-        ::ll::UntypedStorage<2, 2> mUnk301ca5;
-        ::ll::UntypedStorage<1, 1> mUnkdd294b;
-        ::ll::UntypedStorage<4, 4> mUnk5e6698;
+        ::ll::UntypedStorage<2, 2> mUnk8f4fcf;
+        ::ll::UntypedStorage<2, 2> mUnk50930b;
+        ::ll::UntypedStorage<1, 1> mUnkca89bc;
+        ::ll::UntypedStorage<4, 4> mUnk6557ab;
+        // NOLINTEND
+
+    public:
+        // special member functions without symbols
+        // NOLINTBEGIN
+        SkippedStream(
+            ::webrtc::StrongAlias<::dcsctp::IsUnorderedTag, bool>,
+            ::webrtc::StrongAlias<::dcsctp::StreamIDTag, ushort>,
+            ::webrtc::StrongAlias<::dcsctp::MIDTag, uint>
+        );
+
+        SkippedStream(
+            ::webrtc::StrongAlias<::dcsctp::StreamIDTag, ushort>,
+            ::webrtc::StrongAlias<::dcsctp::SSNTag, ushort>
+        );
         // NOLINTEND
 
     public:
         // prevent constructor by default
+        // NOLINTBEGIN
         SkippedStream& operator=(SkippedStream const&);
-        SkippedStream(SkippedStream const&);
         SkippedStream();
+        // NOLINTEND
     };
 
 public:
     // member variables
     // NOLINTBEGIN
-    ::ll::UntypedStorage<4, 4>  mUnk24e7c4;
-    ::ll::UntypedStorage<8, 24> mUnk23161a;
+    ::ll::UntypedStorage<4, 4>  mUnkfb4629;
+    ::ll::UntypedStorage<8, 24> mUnk5a6e7a;
+#if !defined(LL_PLAT_A)
+    LL_NO_UNIQUE_ADDRESS struct {
+    } $zeroSizedEnd;
+#endif
     // NOLINTEND
-
-public:
-    // prevent constructor by default
-    AnyForwardTsnChunk& operator=(AnyForwardTsnChunk const&);
-    AnyForwardTsnChunk(AnyForwardTsnChunk const&);
-    AnyForwardTsnChunk();
 
 public:
     // virtual functions
@@ -60,19 +78,50 @@ public:
 public:
     // member functions
     // NOLINTBEGIN
+#if !defined(LL_PLAT_A)
     MCNAPI AnyForwardTsnChunk(
-        ::webrtc::StrongAlias<::dcsctp::TSNTag, uint>              new_cumulative_tsn,
-        ::std::vector<::dcsctp::AnyForwardTsnChunk::SkippedStream> skipped_streams
+        ::webrtc::StrongAlias<::dcsctp::TSNTag, uint>,
+        ::std::vector<::dcsctp::AnyForwardTsnChunk::SkippedStream>
     );
+#endif
+    // NOLINTEND
+
+public:
+    // special member functions without symbols
+    // NOLINTBEGIN
+#if defined(LL_PLAT_A)
+    AnyForwardTsnChunk(
+        ::webrtc::StrongAlias<::dcsctp::TSNTag, uint>,
+        ::std::vector<::dcsctp::AnyForwardTsnChunk::SkippedStream>
+    );
+#endif
+    // NOLINTEND
+
+public:
+    // prevent constructor by default
+    // NOLINTBEGIN
+    AnyForwardTsnChunk& operator=(AnyForwardTsnChunk const&);
+    AnyForwardTsnChunk();
+    AnyForwardTsnChunk(AnyForwardTsnChunk const&);
     // NOLINTEND
 
 public:
     // constructor thunks
     // NOLINTBEGIN
-    MCNAPI void* $ctor(
-        ::webrtc::StrongAlias<::dcsctp::TSNTag, uint>              new_cumulative_tsn,
-        ::std::vector<::dcsctp::AnyForwardTsnChunk::SkippedStream> skipped_streams
+#if !defined(LL_PLAT_A)
+    MCNAPI void* $constructor(
+        ::webrtc::StrongAlias<::dcsctp::TSNTag, uint>,
+        ::std::vector<::dcsctp::AnyForwardTsnChunk::SkippedStream>
     );
+#endif
+    // NOLINTEND
+
+public:
+    // destructor thunk
+    // NOLINTBEGIN
+#if defined(LL_PLAT_A)
+    MCNAPI void $destructor();
+#endif
     // NOLINTEND
 
 public:

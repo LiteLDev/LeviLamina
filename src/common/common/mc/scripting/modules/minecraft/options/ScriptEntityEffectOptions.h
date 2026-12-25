@@ -13,8 +13,8 @@ struct ScriptEntityEffectOptions {
 public:
     // member variables
     // NOLINTBEGIN
-    ::ll::TypedStorage<4, 8, ::std::optional<int>>  mAmplifier;
-    ::ll::TypedStorage<1, 2, ::std::optional<bool>> mShowParticles;
+    ::std::optional<int>  mAmplifier;
+    ::std::optional<bool> mShowParticles;
     // NOLINTEND
 
 public:

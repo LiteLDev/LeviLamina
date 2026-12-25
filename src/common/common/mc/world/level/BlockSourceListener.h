@@ -19,7 +19,13 @@ class BlockSourceListener {
 public:
     // virtual functions
     // NOLINTBEGIN
+#if !defined(LL_PLAT_A)
     virtual ~BlockSourceListener() = default;
+#endif
+
+#if defined(LL_PLAT_A)
+    virtual ~BlockSourceListener();
+#endif
 
     virtual void onSourceCreated(::BlockSource& source);
 
@@ -49,15 +55,25 @@ public:
     // NOLINTEND
 
 public:
+    // destructor thunk
+    // NOLINTBEGIN
+#if defined(LL_PLAT_A)
+    MCNAPI void $destructor();
+#endif
+    // NOLINTEND
+
+public:
     // virtual function thunks
     // NOLINTBEGIN
-    MCFOLD void $onSourceCreated(::BlockSource& source);
+    LL_PLATVAL_CA(MCFOLD, MCNAPI) void $onSourceCreated(::BlockSource& source);
 
-    MCFOLD void $onSourceDestroyed(::BlockSource& source);
+    LL_PLATVAL_CA(MCFOLD, MCNAPI) void $onSourceDestroyed(::BlockSource& source);
 
-    MCFOLD void $onAreaChanged(::BlockSource& source, ::BlockPos const& min, ::BlockPos const& max);
+    LL_PLATVAL_CA(MCFOLD, MCNAPI)
+    void $onAreaChanged(::BlockSource& source, ::BlockPos const& min, ::BlockPos const& max);
 
-    MCFOLD void $onBlockChanged(
+    LL_PLATVAL_CA(MCFOLD, MCNAPI)
+    void $onBlockChanged(
         ::BlockSource&                 source,
         ::BlockPos const&              pos,
         uint                           layer,
@@ -69,14 +85,20 @@ public:
         ::Actor*                       blockChangeSource
     );
 
-    MCAPI void $onBrightnessChanged(::BlockSource& source, ::BlockPos const& pos);
+    LL_PLATVAL_CA(MCAPI, MCNAPI) void $onBrightnessChanged(::BlockSource& source, ::BlockPos const& pos);
 
-    MCFOLD void $onBlockEntityChanged(::BlockSource& source, ::BlockActor& te);
+    LL_PLATVAL_CA(MCFOLD, MCNAPI) void $onBlockEntityChanged(::BlockSource& source, ::BlockActor& te);
 
-    MCFOLD void $onEntityChanged(::BlockSource& source, ::Actor& entity);
+    LL_PLATVAL_CA(MCFOLD, MCNAPI) void $onEntityChanged(::BlockSource& source, ::Actor& entity);
 
-    MCFOLD void $onBlockEvent(::BlockSource& source, int x, int y, int z, int b0, int b1);
+    LL_PLATVAL_CA(MCFOLD, MCNAPI) void $onBlockEvent(::BlockSource& source, int x, int y, int z, int b0, int b1);
+    // NOLINTEND
 
-
+public:
+    // vftables
+    // NOLINTBEGIN
+#if defined(LL_PLAT_A)
+    MCNAPI static void** $vftable();
+#endif
     // NOLINTEND
 };

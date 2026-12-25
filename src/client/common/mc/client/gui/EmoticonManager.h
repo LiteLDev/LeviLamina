@@ -9,18 +9,14 @@ class EmoticonManager : public ::Bedrock::EnableNonOwnerReferences {
 public:
     // member variables
     // NOLINTBEGIN
-    ::ll::TypedStorage<8, 32, ::std::string>                            mListFilename;
-    ::ll::TypedStorage<8, 64, ::std::unordered_map<::std::string, int>> mStringToEmoticonMap;
+    ::std::string                            mListFilename;
+    ::std::unordered_map<::std::string, int> mStringToEmoticonMap;
     // NOLINTEND
-
-public:
-    // prevent constructor by default
-    EmoticonManager();
 
 public:
     // virtual functions
     // NOLINTBEGIN
-    virtual ~EmoticonManager() /*override*/ = default;
+    virtual ~EmoticonManager() /*override*/;
     // NOLINTEND
 
 public:
@@ -36,9 +32,23 @@ public:
     // NOLINTEND
 
 public:
+    // prevent constructor by default
+    // NOLINTBEGIN
+    EmoticonManager();
+    // NOLINTEND
+
+public:
     // constructor thunks
     // NOLINTBEGIN
-    MCNAPI void* $ctor(::std::string const& listFilename);
+    MCNAPI void* $constructor(::std::string const& listFilename);
+    // NOLINTEND
+
+public:
+    // destructor thunk
+    // NOLINTBEGIN
+#if defined(LL_PLAT_A)
+    MCNAPI void $destructor();
+#endif
     // NOLINTEND
 
 public:

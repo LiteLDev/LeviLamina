@@ -4,6 +4,7 @@
 
 // auto generated inclusion list
 #include "mc/deps/core/string/HashedString.h"
+#include "mc/deps/ecs/gamerefs_entity/GameRefsEntity.h"
 #include "mc/deps/game_refs/WeakRef.h"
 
 // auto generated forward declare list
@@ -17,8 +18,8 @@ struct CameraAttachComponent {
 public:
     // member variables
     // NOLINTBEGIN
-    ::ll::TypedStorage<8, 24, ::WeakRef<::EntityContext>> mAttachTo;
-    ::ll::TypedStorage<8, 48, ::HashedString>             mLocator;
+    ::WeakRef<::EntityContext> mAttachTo;
+    ::HashedString             mLocator;
     // NOLINTEND
 };
 

@@ -31,26 +31,25 @@ public:
     public:
         // member variables
         // NOLINTBEGIN
-        ::ll::TypedStorage<8, 8, ::std::optional<float> MovementAttributesComponent::*>
-                                                                    mMovementAttributeComponentMemberPtr;
-        ::ll::TypedStorage<1, 1, ::MovementAttributeAccess>         mAccess;
-        ::ll::TypedStorage<1, 1, ::MovementAttributeCorrectionMode> mCorrectionMode;
-        ::ll::TypedStorage<1, 1, bool>                              mSkipUpdate;
+#if defined(LL_PLAT_C)
+        ::ll::UntypedStorage<4, 4> mMovementAttributeComponentMemberPtr;
+#endif
+#if defined(LL_PLAT_A)
+        ::std::optional<float> MovementAttributesComponent::* mMovementAttributeComponentMemberPtr;
+#endif
+        ::MovementAttributeAccess         mAccess;
+        ::MovementAttributeCorrectionMode mCorrectionMode;
+        bool                              mSkipUpdate;
         // NOLINTEND
     };
 
 public:
     // member variables
     // NOLINTBEGIN
-    ::ll::TypedStorage<8, 16, ::std::shared_ptr<::UpdateAttributesPacket>> mPacket;
-    ::ll::TypedStorage<4, 72, ::MovementAttributesComponent>               mMovementAttributes;
-    ::ll::TypedStorage<8, 64, ::std::unordered_map<uint64, ::History::AttributeReplay::MovementAttributeInfo>>
-        mMovementAttributesInfo;
+    ::std::shared_ptr<::UpdateAttributesPacket>                                     mPacket;
+    ::MovementAttributesComponent                                                   mMovementAttributes;
+    ::std::unordered_map<uint64, ::History::AttributeReplay::MovementAttributeInfo> mMovementAttributesInfo;
     // NOLINTEND
-
-public:
-    // prevent constructor by default
-    AttributeReplay();
 
 public:
     // virtual functions
@@ -63,6 +62,8 @@ public:
     virtual void advanceLiveFrame(::Actor& actor, ::std::optional<uint64>) /*override*/;
 
     virtual ::std::bitset<2> getCorrectionTypeBitset() const /*override*/;
+
+    virtual ~AttributeReplay() /*override*/ = default;
     // NOLINTEND
 
 public:
@@ -72,9 +73,23 @@ public:
     // NOLINTEND
 
 public:
+    // prevent constructor by default
+    // NOLINTBEGIN
+    AttributeReplay();
+    // NOLINTEND
+
+public:
     // constructor thunks
     // NOLINTBEGIN
-    MCNAPI void* $ctor(::std::shared_ptr<::UpdateAttributesPacket> packet);
+    MCNAPI void* $constructor(::std::shared_ptr<::UpdateAttributesPacket> packet);
+    // NOLINTEND
+
+public:
+    // destructor thunk
+    // NOLINTBEGIN
+#if defined(LL_PLAT_A)
+    MCNAPI void $destructor();
+#endif
     // NOLINTEND
 
 public:
@@ -87,6 +102,14 @@ public:
     MCNAPI void $advanceLiveFrame(::Actor& actor, ::std::optional<uint64>);
 
     MCNAPI ::std::bitset<2> $getCorrectionTypeBitset() const;
+    // NOLINTEND
+
+public:
+    // vftables
+    // NOLINTBEGIN
+#if defined(LL_PLAT_A)
+    MCNAPI static void** $vftable();
+#endif
     // NOLINTEND
 };
 

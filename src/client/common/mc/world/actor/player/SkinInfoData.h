@@ -14,10 +14,10 @@ class SkinInfoData {
 public:
     // member variables
     // NOLINTBEGIN
-    ::ll::TypedStorage<8, 32, ::std::string>       mDefaultMeshName;
-    ::ll::TypedStorage<8, 16, ::SerializedSkinRef> mSkin;
-    ::ll::TypedStorage<1, 1, bool>                 mIsAlphaTest;
-    ::ll::TypedStorage<1, 1, bool>                 mIsDirty;
+    ::std::string       mDefaultMeshName;
+    ::SerializedSkinRef mSkin;
+    bool                mIsAlphaTest;
+    bool                mIsDirty;
     // NOLINTEND
 
 public:
@@ -32,9 +32,37 @@ public:
     // NOLINTEND
 
 public:
+    // member functions
+    // NOLINTBEGIN
+#if defined(LL_PLAT_A)
+    MCNAPI ::SerializedSkinRef const& getSkin() const;
+
+    MCNAPI ::SerializedSkinRef& getSkinMutable();
+
+    MCNAPI ::std::string const& getSkinName() const;
+
+    MCNAPI bool isDirty() const;
+
+    MCNAPI void setClean();
+#endif
+    // NOLINTEND
+
+public:
+    // special member functions without symbols
+    // NOLINTBEGIN
+#if defined(LL_PLAT_C)
+    SkinInfoData() = default;
+#endif
+
+#if defined(LL_PLAT_A)
+    SkinInfoData();
+#endif
+    // NOLINTEND
+
+public:
     // destructor thunk
     // NOLINTBEGIN
-    MCNAPI void $dtor();
+    MCNAPI void $destructor();
     // NOLINTEND
 
 public:

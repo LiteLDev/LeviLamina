@@ -8,6 +8,7 @@ class Block;
 // clang-format on
 
 namespace ClientBlockPipeline::VoxelShapeOcclusionHelper {
+
 // functions
 // NOLINTBEGIN
 MCNAPI bool shouldRenderFace(::Block const& currentBlock, ::Block const& neighborBlock, uchar neighborDirection);

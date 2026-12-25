@@ -18,25 +18,19 @@ class MobEvents {
 public:
     // member variables
     // NOLINTBEGIN
-    ::ll::TypedStorage<8, 216, ::std::array<::MobEvent, 3>>    mMobEvents;
-    ::ll::TypedStorage<8, 80, ::BasicTimer>                    mSaveTimer;
-    ::ll::TypedStorage<8, 8, ::LevelStorage&>                  mLevelStorage;
-    ::ll::TypedStorage<1, 1, bool>                             mEventsEnabled;
-    ::ll::TypedStorage<1, 1, bool>                             mNeedsToSave;
-    ::ll::TypedStorage<8, 16, ::Bedrock::PubSub::Subscription> mOnSaveSubscription;
-    ::ll::TypedStorage<8, 16, ::Bedrock::PubSub::Subscription> mOnLevelStorageManagerStartLeaveGameSubscription;
+    ::std::array<::MobEvent, 3>     mMobEvents;
+    ::BasicTimer                    mSaveTimer;
+    ::LevelStorage&                 mLevelStorage;
+    bool                            mEventsEnabled;
+    bool                            mNeedsToSave;
+    ::Bedrock::PubSub::Subscription mOnSaveSubscription;
+    ::Bedrock::PubSub::Subscription mOnLevelStorageManagerStartLeaveGameSubscription;
     // NOLINTEND
-
-public:
-    // prevent constructor by default
-    MobEvents& operator=(MobEvents const&);
-    MobEvents(MobEvents const&);
-    MobEvents();
 
 public:
     // virtual functions
     // NOLINTBEGIN
-    virtual ~MobEvents() = default;
+    virtual ~MobEvents();
     // NOLINTEND
 
 public:
@@ -46,12 +40,44 @@ public:
 
     MCNAPI void _onSaveEvent(::LevelStorage&);
 
+#if defined(LL_PLAT_A)
+    MCNAPI bool areEventsEnabled() const;
+
+    MCNAPI ::MobEvent const& getEvent(::MobEventsIndex eventIndex) const;
+#endif
+
     MCNAPI ::MobEventsIndex getIndexFromName(::std::string const& name) const;
 
     MCNAPI void
     initializeWithLevelStorageManagerConnector(::ILevelStorageManagerConnector& levelStorageManagerConnector);
 
+#if defined(LL_PLAT_A)
+    MCNAPI bool isEnabled(::MobEventsIndex eventIndex) const;
+
+    MCNAPI void setEnabled(::MobEventsIndex eventIndex, bool newVal);
+
+    MCNAPI void setEventsEnabled(bool newVal);
+
+    MCNAPI void setMarketplaceDefaults();
+
+    MCNAPI void tick();
+#endif
+
     MCNAPI void writeToLevelStorage();
+    // NOLINTEND
+
+public:
+    // special member functions without symbols
+    // NOLINTBEGIN
+    MobEvents(::MobEvents const&) = default;
+
+    ::MobEvents& operator=(::MobEvents const&) = default;
+    // NOLINTEND
+
+public:
+    // prevent constructor by default
+    // NOLINTBEGIN
+    MobEvents();
     // NOLINTEND
 
 public:
@@ -63,6 +89,22 @@ public:
 public:
     // constructor thunks
     // NOLINTBEGIN
-    MCNAPI void* $ctor(::LevelStorage& levelStorage);
+    MCNAPI void* $constructor(::LevelStorage& levelStorage);
+    // NOLINTEND
+
+public:
+    // destructor thunk
+    // NOLINTBEGIN
+#if defined(LL_PLAT_A)
+    MCNAPI void $destructor();
+#endif
+    // NOLINTEND
+
+public:
+    // vftables
+    // NOLINTBEGIN
+#if defined(LL_PLAT_A)
+    MCNAPI static void** $vftable();
+#endif
     // NOLINTEND
 };

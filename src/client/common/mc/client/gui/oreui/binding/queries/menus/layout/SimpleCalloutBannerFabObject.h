@@ -6,14 +6,57 @@
 #include "mc/client/gui/oreui/binding/properties/PropertyObject.h"
 #include "mc/client/gui/oreui/binding/queries/menus/layout/LocalizedStringObject.h"
 
+// auto generated forward declare list
+// clang-format off
+namespace Bedrock::Services::layout::model { struct SimpleCalloutBannerFab; }
+namespace OreUI::Detail { class IPropertyObject; }
+// clang-format on
+
 namespace OreUI {
 
 class SimpleCalloutBannerFabObject : public ::OreUI::PropertyObject<::OreUI::SimpleCalloutBannerFabObject> {
 public:
     // member variables
     // NOLINTBEGIN
-    ::ll::TypedStorage<8, 440, ::OreUI::LocalizedStringObject> mDisplayText;
-    ::ll::TypedStorage<8, 440, ::OreUI::LocalizedStringObject> mButtonText;
+    ::OreUI::LocalizedStringObject mDisplayText;
+    ::OreUI::LocalizedStringObject mButtonText;
+    // NOLINTEND
+
+public:
+    // virtual functions
+    // NOLINTBEGIN
+    virtual ~SimpleCalloutBannerFabObject() /*override*/ = default;
+    // NOLINTEND
+
+public:
+    // special member functions without symbols
+    // NOLINTBEGIN
+    SimpleCalloutBannerFabObject(
+        ::OreUI::Detail::IPropertyObject*,
+        ::Bedrock::Services::layout::model::SimpleCalloutBannerFab const&
+    );
+    // NOLINTEND
+
+public:
+    // prevent constructor by default
+    // NOLINTBEGIN
+    SimpleCalloutBannerFabObject();
+    // NOLINTEND
+
+public:
+    // destructor thunk
+    // NOLINTBEGIN
+#if defined(LL_PLAT_A)
+    MCNAPI void $destructor();
+#endif
+    // NOLINTEND
+
+public:
+    // vftables
+    // NOLINTBEGIN
+#if defined(LL_PLAT_A)
+    MCNAPI static void** $vftable();
+#endif
     // NOLINTEND
 };
 

@@ -3,6 +3,10 @@
 #include "mc/_HeaderOutputPredefine.h"
 
 // auto generated inclusion list
+#if defined(LL_PLAT_A)
+#include "mc/util/Mirror.h"
+#include "mc/util/Rotation.h"
+#endif
 #include "mc/world/level/BlockPos.h"
 #include "mc/world/level/chunk/NeighborAwareBlockUpdateType.h"
 #include "mc/world/level/levelgen/structure/ILegacyStructureTemplate.h"
@@ -13,28 +17,30 @@
 // clang-format off
 class Block;
 class BlockSource;
+#if !defined(LL_PLAT_S)
 class BlockType;
+#endif
 class CompoundTag;
 class JigsawStructureBlockInfo;
 class LegacyStructureActorInfo;
 class LegacyStructureBlockInfo;
 class LegacyStructureSettings;
 class Random;
-struct StructureSpawnEntityInfo;
 namespace br::worldgen { struct StructureTemplateBlockPalette; }
+struct StructureSpawnEntityInfo;
 // clang-format on
 
 class LegacyStructureTemplate : public ::ILegacyStructureTemplate, public ::IStructureTemplate {
 public:
     // member variables
     // NOLINTBEGIN
-    ::ll::TypedStorage<8, 32, ::std::string>                             mAuthor;
-    ::ll::TypedStorage<4, 12, ::BlockPos>                                mSize;
-    ::ll::TypedStorage<4, 4, int>                                        mDataVersion;
-    ::ll::TypedStorage<8, 64, ::LegacyStructureBlockPalette>             mPalette;
-    ::ll::TypedStorage<8, 64, ::LegacyStructureBlockPalette>             mExtraBlockPalette;
-    ::ll::TypedStorage<8, 24, ::std::vector<::LegacyStructureBlockInfo>> mBlockInfo;
-    ::ll::TypedStorage<8, 24, ::std::vector<::LegacyStructureActorInfo>> mEntityInfo;
+    ::std::string                             mAuthor;
+    ::BlockPos                                mSize;
+    int                                       mDataVersion;
+    ::LegacyStructureBlockPalette             mPalette;
+    ::LegacyStructureBlockPalette             mExtraBlockPalette;
+    ::std::vector<::LegacyStructureBlockInfo> mBlockInfo;
+    ::std::vector<::LegacyStructureActorInfo> mEntityInfo;
     // NOLINTEND
 
 public:
@@ -64,8 +70,12 @@ public:
     // NOLINTBEGIN
     MCNAPI LegacyStructureTemplate();
 
-#ifdef LL_PLAT_C
+#if !defined(LL_PLAT_S)
     MCNAPI ::Block const* _fixExtraWaterBlock(::BlockType const& blockType);
+#endif
+
+#if defined(LL_PLAT_A)
+    MCNAPI ::IStructureTemplate const& asStructureTemplate() const;
 #endif
 
     MCNAPI ::BlockPos calculateConnectedPosition(
@@ -85,26 +95,64 @@ public:
     MCNAPI ::std::unordered_map<::BlockPos, ::StructureSpawnEntityInfo>
     getEntitiesToPlace(::BlockPos const& position, ::LegacyStructureSettings& settings) const;
 
-    MCNAPI ::std::vector<::JigsawStructureBlockInfo> getJigsawMarkers() const;
+    LL_PLATVAL_CA(MCAPI, MCNAPI)::std::vector<::JigsawStructureBlockInfo> getJigsawMarkers() const;
+
+#if defined(LL_PLAT_A)
+    MCNAPI ::BlockPos getSize(::Rotation rotation) const;
+
+    MCNAPI void load(::CompoundTag const& tag);
+
+    MCNAPI void placeInWorldChunk(
+        ::BlockSource&             region,
+        ::BlockPos const&          position,
+        ::LegacyStructureSettings& settings,
+        ::Random&                  random
+    );
+#endif
+    // NOLINTEND
+
+public:
+    // special member functions without symbols
+    // NOLINTBEGIN
+    LegacyStructureTemplate(::LegacyStructureTemplate&&) = default;
+
+    ::LegacyStructureTemplate& operator=(::LegacyStructureTemplate&&) = default;
+    // NOLINTEND
+
+public:
+    // prevent constructor by default
+    // NOLINTBEGIN
+    LegacyStructureTemplate& operator=(LegacyStructureTemplate const&);
+    LegacyStructureTemplate(LegacyStructureTemplate const&);
     // NOLINTEND
 
 public:
     // static functions
     // NOLINTBEGIN
+#if !defined(LL_PLAT_A)
+    MCNAPI static void _fixItemStack(::CompoundTag& itemTag, int dataVersion);
+#endif
+
+#if defined(LL_PLAT_A)
     MCNAPI static void _fixItemStack(::CompoundTag& itemTag, int const dataVersion);
-
-#ifdef LL_PLAT_C
-    MCNAPI static void _mapPropertiesToTags(::CompoundTag& originalTag, ::CompoundTag const& paletteTag);
 #endif
 
-#ifdef LL_PLAT_S
     MCNAPI static void _mapPropertiesToTags(::CompoundTag& originalTag, ::CompoundTag const& paletteTag);
-#endif
 
-#ifdef LL_PLAT_C
+#if !defined(LL_PLAT_S)
     MCNAPI static ::Block const*
     _mapPropertyToExtraBlock(::std::string const& propertyString, ::std::string const& valueString);
+#endif
 
+#if defined(LL_PLAT_A)
+    MCNAPI static void _mapPropertyToTag(
+        ::CompoundTag&       originalTag,
+        ::std::string const& propertyString,
+        ::std::string const& valueString
+    );
+#endif
+
+#if !defined(LL_PLAT_A)
     MCNAPI static ::std::unique_ptr<::CompoundTag> _mapTag(
         ::std::unique_ptr<::CompoundTag> originalTag,
         ::std::string const&             javaBlockName,
@@ -113,7 +161,7 @@ public:
     );
 #endif
 
-#ifdef LL_PLAT_S
+#if defined(LL_PLAT_A)
     MCNAPI static ::std::unique_ptr<::CompoundTag> _mapTag(
         ::std::unique_ptr<::CompoundTag> originalTag,
         ::std::string const&             javaBlockName,
@@ -128,6 +176,13 @@ public:
 
     MCNAPI static ::Block const*
     _mapToProperty(::std::string const& propertyString, ::std::string const& valueString, ::Block const& block);
+
+#if defined(LL_PLAT_A)
+    MCNAPI static ::BlockPos
+    getZeroPositionWithTransform(::BlockPos const& zeroPos, ::Mirror mirror, ::Rotation rotation, int sizeX, int sizeZ);
+
+    MCNAPI static ::BlockPos transform(::BlockPos pos, ::Mirror mirror, ::Rotation rotation);
+#endif
     // NOLINTEND
 
 public:
@@ -163,13 +218,13 @@ public:
 public:
     // constructor thunks
     // NOLINTBEGIN
-    MCNAPI void* $ctor();
+    MCNAPI void* $constructor();
     // NOLINTEND
 
 public:
     // destructor thunk
     // NOLINTBEGIN
-    MCNAPI void $dtor();
+    MCNAPI void $destructor();
     // NOLINTEND
 
 public:
@@ -190,15 +245,19 @@ public:
     MCNAPI ::BlockPos $rawSize() const;
 
     MCNAPI ::br::worldgen::StructureTemplateBlockPalette $randomPalette(::BlockPos) const;
-
-
     // NOLINTEND
 
 public:
     // vftables
     // NOLINTBEGIN
+#if !defined(LL_PLAT_A)
     MCNAPI static void** $vftableForILegacyStructureTemplate();
+#endif
 
     MCNAPI static void** $vftableForIStructureTemplate();
+
+#if defined(LL_PLAT_A)
+    MCNAPI static void** $vftable();
+#endif
     // NOLINTEND
 };

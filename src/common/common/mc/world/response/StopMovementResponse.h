@@ -4,14 +4,14 @@
 
 // auto generated inclusion list
 #include "mc/util/Factory.h"
-#include "mc/util/json_util/JsonSchemaObjectNode.h"
 #include "mc/world/response/ActorEventResponse.h"
 
 // auto generated forward declare list
 // clang-format off
 class RenderParams;
-struct ActorEventResponseCollection;
 namespace JsonUtil { class EmptyClass; }
+namespace JsonUtil { template <typename T0, typename T1> class JsonSchemaObjectNode; }
+struct ActorEventResponseCollection;
 // clang-format on
 
 class StopMovementResponse : public ::ActorEventResponse {
@@ -21,12 +21,6 @@ public:
     ::ll::UntypedStorage<1, 1> mUnkb2d5fe;
     ::ll::UntypedStorage<1, 1> mUnk95dd44;
     // NOLINTEND
-
-public:
-    // prevent constructor by default
-    StopMovementResponse& operator=(StopMovementResponse const&);
-    StopMovementResponse(StopMovementResponse const&);
-    StopMovementResponse();
 
 public:
     // virtual functions
@@ -40,6 +34,16 @@ public:
     virtual ::std::string const& getName() const /*override*/;
 
     virtual void executeAction(::RenderParams& params) const /*override*/;
+
+    virtual ~StopMovementResponse() /*override*/ = default;
+    // NOLINTEND
+
+public:
+    // prevent constructor by default
+    // NOLINTBEGIN
+    StopMovementResponse& operator=(StopMovementResponse const&);
+    StopMovementResponse();
+    StopMovementResponse(StopMovementResponse const&);
     // NOLINTEND
 
 public:
@@ -60,7 +64,13 @@ public:
     MCNAPI ::std::string const& $getName() const;
 
     MCNAPI void $executeAction(::RenderParams& params) const;
+    // NOLINTEND
 
-
+public:
+    // vftables
+    // NOLINTBEGIN
+#if defined(LL_PLAT_A)
+    MCNAPI static void** $vftable();
+#endif
     // NOLINTEND
 };

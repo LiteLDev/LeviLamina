@@ -18,15 +18,9 @@ class ScriptBlockValidator {
 public:
     // member variables
     // NOLINTBEGIN
-    ::ll::TypedStorage<8, 8, ::BlockSource const&> mBlockSource;
-    ::ll::TypedStorage<4, 12, ::BlockPos const>    mPosition;
+    ::BlockSource const& mBlockSource;
+    ::BlockPos const     mPosition;
     // NOLINTEND
-
-public:
-    // prevent constructor by default
-    ScriptBlockValidator& operator=(ScriptBlockValidator const&);
-    ScriptBlockValidator(ScriptBlockValidator const&);
-    ScriptBlockValidator();
 
 public:
     // member functions
@@ -36,6 +30,19 @@ public:
 
     MCNAPI ::std::optional<::ScriptModuleMinecraft::ScriptLocationOutOfWorldBoundsError>
     getPositionWithinWorldBoundsError();
+    // NOLINTEND
+
+public:
+    // special member functions without symbols
+    // NOLINTBEGIN
+    ScriptBlockValidator(::BlockSource const&, ::BlockPos const&);
+    // NOLINTEND
+
+public:
+    // prevent constructor by default
+    // NOLINTBEGIN
+    ScriptBlockValidator& operator=(ScriptBlockValidator const&);
+    ScriptBlockValidator();
     // NOLINTEND
 };
 

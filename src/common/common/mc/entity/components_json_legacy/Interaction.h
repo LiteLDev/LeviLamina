@@ -14,15 +14,63 @@ public:
 public:
     // member variables
     // NOLINTBEGIN
-    ::ll::TypedStorage<8, 8, ::Bedrock::StaticOptimizedString>        mInteractText;
-    ::ll::TypedStorage<8, 64, ::brstd::move_only_function<void() &&>> mCallback;
-    bool                                                              mSwing : 1;
+    ::Bedrock::StaticOptimizedString       mInteractText;
+    ::brstd::move_only_function<void() &&> mCallback;
+    bool                                   mSwing : 1;
+    // NOLINTEND
+
+public:
+    // member functions
+    // NOLINTBEGIN
+#if defined(LL_PLAT_A)
+    MCNAPI void execute() &&;
+
+    MCNAPI ::std::string_view getInteractText() const;
+
+    MCNAPI bool isSuccessful() const;
+
+    MCNAPI bool shouldSwing() const;
+#endif
+    // NOLINTEND
+
+public:
+    // special member functions without symbols
+    // NOLINTBEGIN
+    Interaction() = default;
+
+    Interaction(::Bedrock::StaticOptimizedString, ::brstd::move_only_function<void() &&>, bool);
+
+    Interaction(::Interaction&&) = default;
+
+    ::Interaction& operator=(::Interaction&&) = default;
+    // NOLINTEND
+
+public:
+    // prevent constructor by default
+    // NOLINTBEGIN
+#if !defined(LL_PLAT_A)
+    Interaction& operator=(Interaction const&);
+    Interaction(Interaction const&);
+#endif
+
+#if defined(LL_PLAT_A)
+    Interaction& operator=(Interaction const&);
+#endif
     // NOLINTEND
 
 public:
     // static functions
     // NOLINTBEGIN
+#if defined(LL_PLAT_A)
+    MCNAPI static ::Interaction Failure();
+#endif
+
     MCNAPI static ::Interaction
     Success(::Bedrock::StaticOptimizedString interactText, ::brstd::move_only_function<void() &&> callback);
+
+#if defined(LL_PLAT_A)
+    MCNAPI static ::Interaction
+    SuccessNoSwing(::Bedrock::StaticOptimizedString interactText, ::brstd::move_only_function<void() &&> callback);
+#endif
     // NOLINTEND
 };

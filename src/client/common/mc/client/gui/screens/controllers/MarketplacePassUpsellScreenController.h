@@ -12,13 +12,9 @@ class MainMenuScreenModel;
 
 class MarketplacePassUpsellScreenController : public ::MainMenuScreenController {
 public:
-    // prevent constructor by default
-    MarketplacePassUpsellScreenController();
-
-public:
     // virtual functions
     // NOLINTBEGIN
-    virtual ~MarketplacePassUpsellScreenController() /*override*/ = default;
+    virtual ~MarketplacePassUpsellScreenController() /*override*/;
     // NOLINTEND
 
 public:
@@ -34,9 +30,23 @@ public:
     // NOLINTEND
 
 public:
+    // prevent constructor by default
+    // NOLINTBEGIN
+    MarketplacePassUpsellScreenController();
+    // NOLINTEND
+
+public:
     // constructor thunks
     // NOLINTBEGIN
-    MCNAPI void* $ctor(::std::shared_ptr<::MainMenuScreenModel> model);
+    MCNAPI void* $constructor(::std::shared_ptr<::MainMenuScreenModel> model);
+    // NOLINTEND
+
+public:
+    // destructor thunk
+    // NOLINTBEGIN
+#if defined(LL_PLAT_A)
+    MCNAPI void $destructor();
+#endif
     // NOLINTEND
 
 public:
@@ -44,6 +54,12 @@ public:
     // NOLINTBEGIN
     MCNAPI static void** $vftableForEnableNonOwnerReferences();
 
+#if defined(LL_PLAT_C)
     MCNAPI static void** $vftableForScreenController();
+#endif
+
+#if defined(LL_PLAT_A)
+    MCNAPI static void** $vftable();
+#endif
     // NOLINTEND
 };

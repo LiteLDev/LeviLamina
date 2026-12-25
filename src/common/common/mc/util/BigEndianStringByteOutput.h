@@ -3,6 +3,8 @@
 #include "mc/_HeaderOutputPredefine.h"
 
 // auto generated inclusion list
+#include "mc/util/BytesDataOutput.h"
+#include "mc/util/IDataOutput.h"
 #include "mc/util/StringByteOutput.h"
 
 class BigEndianStringByteOutput : public ::StringByteOutput {
@@ -21,22 +23,34 @@ public:
     virtual void writeInt(int v) /*override*/;
 
     virtual void writeLongLong(int64 v) /*override*/;
+
+    virtual ~BigEndianStringByteOutput() /*override*/ = default;
+    // NOLINTEND
+
+public:
+    // special member functions without symbols
+    // NOLINTBEGIN
+    explicit BigEndianStringByteOutput(::std::string&);
+    // NOLINTEND
+
+public:
+    // prevent constructor by default
+    // NOLINTBEGIN
+    BigEndianStringByteOutput();
     // NOLINTEND
 
 public:
     // virtual function thunks
     // NOLINTBEGIN
-    MCAPI void $writeFloat(float v);
+    LL_PLATVAL_CA(MCAPI, MCNAPI) void $writeFloat(float v);
 
-    MCAPI void $writeDouble(double v);
+    LL_PLATVAL_CA(MCAPI, MCNAPI) void $writeDouble(double v);
 
-    MCAPI void $writeShort(short v);
+    LL_PLATVAL_CA(MCAPI, MCNAPI) void $writeShort(short v);
 
-    MCAPI void $writeInt(int v);
+    LL_PLATVAL_CA(MCAPI, MCNAPI) void $writeInt(int v);
 
-    MCAPI void $writeLongLong(int64 v);
-
-
+    LL_PLATVAL_CA(MCAPI, MCNAPI) void $writeLongLong(int64 v);
     // NOLINTEND
 
 public:

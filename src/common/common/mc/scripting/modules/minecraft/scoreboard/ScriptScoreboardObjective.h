@@ -3,9 +3,7 @@
 #include "mc/_HeaderOutputPredefine.h"
 
 // auto generated inclusion list
-#include "mc/deps/script_core/lifetime_registry/scripting/StrongTypedObjectHandle.h"
 #include "mc/deps/script_core/lifetime_registry/scripting/WeakTypedObjectHandle.h"
-#include "mc/deps/script_core/runtime/scripting/Result_deprecated.h"
 #include "mc/world/scores/PlayerScoreSetFunction.h"
 
 // auto generated forward declare list
@@ -14,6 +12,8 @@ namespace ScriptModuleMinecraft { class ScriptActor; }
 namespace ScriptModuleMinecraft { class ScriptScoreboard; }
 namespace ScriptModuleMinecraft { class ScriptScoreboardIdentity; }
 namespace Scripting { struct ClassBinding; }
+namespace Scripting { template <typename T0> class Result_deprecated; }
+namespace Scripting { template <typename T0> class StrongTypedObjectHandle; }
 // clang-format on
 
 namespace ScriptModuleMinecraft {
@@ -22,14 +22,17 @@ class ScriptScoreboardObjective {
 public:
     // member variables
     // NOLINTBEGIN
-    ::ll::TypedStorage<8, 32, ::Scripting::WeakTypedObjectHandle<::ScriptModuleMinecraft::ScriptScoreboard>>
-                                             mScoreboardHandle;
-    ::ll::TypedStorage<8, 32, ::std::string> mObjectiveId;
+    ::Scripting::WeakTypedObjectHandle<::ScriptModuleMinecraft::ScriptScoreboard> mScoreboardHandle;
+    ::std::string                                                                 mObjectiveId;
     // NOLINTEND
 
 public:
     // member functions
     // NOLINTBEGIN
+#if defined(LL_PLAT_A)
+    MCNAPI bool _isValid() const;
+#endif
+
     MCNAPI ::Scripting::Result_deprecated<int> _modifyScore(
         ::std::variant<
             ::Scripting::StrongTypedObjectHandle<::ScriptModuleMinecraft::ScriptScoreboardIdentity>,
@@ -42,6 +45,21 @@ public:
     MCNAPI ::Scripting::Result_deprecated<::std::string> getDisplayName() const;
 
     MCNAPI ::Scripting::Result_deprecated<::std::string> getObjectiveId() const;
+    // NOLINTEND
+
+public:
+    // special member functions without symbols
+    // NOLINTBEGIN
+    ScriptScoreboardObjective(
+        ::Scripting::WeakTypedObjectHandle<::ScriptModuleMinecraft::ScriptScoreboard>,
+        ::std::string const&
+    );
+    // NOLINTEND
+
+public:
+    // prevent constructor by default
+    // NOLINTBEGIN
+    ScriptScoreboardObjective();
     // NOLINTEND
 
 public:

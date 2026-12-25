@@ -8,6 +8,7 @@ struct PushablePreset;
 // clang-format on
 
 namespace PushableByEntity::Defaults {
+
 // static variables
 // NOLINTBEGIN
 MCNAPI ::PushablePreset const& BOAT_PRESET();

@@ -3,14 +3,23 @@
 #include "mc/_HeaderOutputPredefine.h"
 
 // auto generated inclusion list
+#if !defined(LL_PLAT_A)
+#include "mc/deps/cereal/INIProperty.h"
+#endif
 #include "mc/deps/cereal/INISection.h"
 #include "mc/deps/cereal/schema/SchemaRWType.h"
 #include "mc/deps/cereal/schema/SchemaReader.h"
-#include "mc/platform/Result.h"
+#if !defined(LL_PLAT_A)
+#include "mc/deps/cereal/schema/SerializationTraits.h"
+#include "mc/deps/cereal/schema/SerializationTraitsSupport.h"
+#endif
 
 // auto generated forward declare list
 // clang-format off
+namespace Bedrock { template <typename T0, typename T1> class Result; }
+#if defined(LL_PLAT_A)
 namespace cereal { class INIProperty; }
+#endif
 // clang-format on
 
 namespace cereal {
@@ -19,14 +28,18 @@ class INISchemaReader : public ::cereal::SchemaReader {
 public:
     // member variables
     // NOLINTBEGIN
-    ::ll::TypedStorage<8, 96, ::cereal::INISection>  mData;
-    ::ll::TypedStorage<8, 8, ::cereal::INIProperty*> mCurrentProp;
-    ::ll::TypedStorage<
-        8,
-        8,
-        ::std::_List_iterator<
-            ::std::_List_val<::std::_List_simple_types<::std::pair<::std::string const, ::cereal::INIProperty>>>>>
+    ::cereal::INISection   mData;
+    ::cereal::INIProperty* mCurrentProp;
+#if !defined(LL_PLAT_A)
+    ::std::_List_iterator<
+        ::std::_List_val<::std::_List_simple_types<::std::pair<::std::string const, ::cereal::INIProperty>>>>
         mIt;
+#endif
+#if defined(LL_PLAT_A)
+    ::std::__hash_map_iterator<::std::__hash_iterator<
+        ::std::__hash_node<::std::__hash_value_type<::std::string, ::cereal::INIProperty>, void*>*>>
+        mIt;
+#endif
     // NOLINTEND
 
 public:
@@ -62,7 +75,13 @@ public:
 
     virtual ::Bedrock::Result<::std::string> asString(uint64) /*override*/;
 
+#if !defined(LL_PLAT_A)
     virtual ::Bedrock::Result<void> asRawBytes(::std::function<::gsl::span<uchar>(uint64)>, uint64) /*override*/;
+#endif
+
+#if defined(LL_PLAT_A)
+    virtual ::Bedrock::Result<void> asRawBytes(::std::function<::gsl::span<uchar>(uint64)>, uint64) /*override*/;
+#endif
 
     virtual ::std::optional<bool> additionalDataAsBool() /*override*/;
 
@@ -74,13 +93,31 @@ public:
 
     virtual uint64 length(uint64) /*override*/;
 
+#if !defined(LL_PLAT_A)
+    virtual bool pushMember(::std::string_view) /*override*/;
+#endif
+
+#if defined(LL_PLAT_A)
     virtual bool pushMember(::std::string_view const) /*override*/;
+#endif
 
     virtual ::std::string_view pushNextMember() /*override*/;
 
     virtual void pushElement(uint64) /*override*/;
 
     virtual void pop() /*override*/;
+    // NOLINTEND
+
+public:
+    // special member functions without symbols
+    // NOLINTBEGIN
+    INISchemaReader(::std::string const&, ::std::string const&);
+    // NOLINTEND
+
+public:
+    // prevent constructor by default
+    // NOLINTBEGIN
+    INISchemaReader();
     // NOLINTEND
 };
 

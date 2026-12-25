@@ -2,40 +2,64 @@
 
 #include "mc/_HeaderOutputPredefine.h"
 
+// auto generated inclusion list
+#include "mc/network/connection/DisconnectFailReason.h"
+#include "mc/network/connection/DisconnectionStage.h"
+
 struct DisconnectionScreenParams {
 public:
     // member variables
     // NOLINTBEGIN
-    ::ll::UntypedStorage<4, 4>  mUnk9b233b;
-    ::ll::UntypedStorage<4, 4>  mUnk14d4ea;
-    ::ll::UntypedStorage<8, 32> mUnk214c4a;
-    ::ll::UntypedStorage<8, 32> mUnkce2469;
-    ::ll::UntypedStorage<8, 32> mUnkc7b50b;
-    ::ll::UntypedStorage<8, 32> mUnk571c86;
-    ::ll::UntypedStorage<8, 32> mUnk93de36;
-    ::ll::UntypedStorage<8, 32> mUnke5cfd8;
-    ::ll::UntypedStorage<8, 16> mUnkce69d6;
+    ::Connection::DisconnectFailReason disconnectFailReason;
+    ::Connection::DisconnectionStage   disconnectStage;
+    ::std::string                      messageTitle;
+    ::std::string                      messageBody;
+    ::std::string                      messageFromServer;
+    ::std::string                      screenNameOverride;
+    ::std::string                      telemetryString;
+    ::std::string                      codeword;
+    ::std::optional<int64>             realmId;
     // NOLINTEND
-
-public:
-    // prevent constructor by default
-    DisconnectionScreenParams& operator=(DisconnectionScreenParams const&);
-    DisconnectionScreenParams(DisconnectionScreenParams const&);
-    DisconnectionScreenParams();
 
 public:
     // member functions
     // NOLINTBEGIN
-#ifdef LL_PLAT_C
+#if defined(LL_PLAT_A)
+    MCNAPI explicit DisconnectionScreenParams(::Connection::DisconnectFailReason disconnectFailReason);
+#endif
+
+#if !defined(LL_PLAT_S)
     MCNAPI ~DisconnectionScreenParams();
+#endif
+    // NOLINTEND
+
+public:
+    // special member functions without symbols
+    // NOLINTBEGIN
+#if !defined(LL_PLAT_A)
+    explicit DisconnectionScreenParams(::Connection::DisconnectFailReason disconnectFailReason);
+#endif
+    // NOLINTEND
+
+public:
+    // prevent constructor by default
+    // NOLINTBEGIN
+    DisconnectionScreenParams();
+    // NOLINTEND
+
+public:
+    // constructor thunks
+    // NOLINTBEGIN
+#if defined(LL_PLAT_A)
+    MCNAPI void* $constructor(::Connection::DisconnectFailReason disconnectFailReason);
 #endif
     // NOLINTEND
 
 public:
     // destructor thunk
     // NOLINTBEGIN
-#ifdef LL_PLAT_C
-    MCNAPI void $dtor();
+#if !defined(LL_PLAT_S)
+    MCNAPI void $destructor();
 #endif
     // NOLINTEND
 };

@@ -3,6 +3,7 @@
 #include "mc/_HeaderOutputPredefine.h"
 
 namespace gametest::tags {
+
 // static variables
 // NOLINTBEGIN
 MCNAPI ::std::string const& SuiteAll();

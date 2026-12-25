@@ -16,7 +16,23 @@ class CompositeDefinition : public ::BehaviorDefinition {
 public:
     // member variables
     // NOLINTBEGIN
-    ::ll::TypedStorage<8, 24, ::std::vector<::std::unique_ptr<::BehaviorDefinition>>> mChildren;
+    ::std::vector<::std::unique_ptr<::BehaviorDefinition>> mChildren;
+    // NOLINTEND
+
+public:
+    // virtual functions
+    // NOLINTBEGIN
+    virtual ~CompositeDefinition() /*override*/ = default;
+    // NOLINTEND
+
+public:
+    // member functions
+    // NOLINTBEGIN
+#if defined(LL_PLAT_A)
+    MCNAPI ::BehaviorDefinition const* get(uint64 index) const;
+
+    MCNAPI uint64 getCount() const;
+#endif
     // NOLINTEND
 
 public:
@@ -28,5 +44,19 @@ public:
         ::BehaviorFactory const&                                factory,
         ::BehaviorTreeDefinitionPtr                             ptr
     );
+    // NOLINTEND
+
+public:
+    // destructor thunk
+    // NOLINTBEGIN
+    MCNAPI void $destructor();
+    // NOLINTEND
+
+public:
+    // vftables
+    // NOLINTBEGIN
+#if defined(LL_PLAT_A)
+    MCNAPI static void** $vftable();
+#endif
     // NOLINTEND
 };

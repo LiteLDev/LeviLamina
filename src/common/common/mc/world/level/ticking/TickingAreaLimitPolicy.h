@@ -10,7 +10,19 @@ struct TickingAreaLimitPolicy {
 public:
     // member variables
     // NOLINTBEGIN
-    ::ll::TypedStorage<4, 16, ::PersistentTickingAreaLimits> mPersistent;
-    ::ll::TypedStorage<4, 8, ::TransientTickingAreaLimits>   mTransient;
+    ::PersistentTickingAreaLimits mPersistent;
+    ::TransientTickingAreaLimits  mTransient;
+    // NOLINTEND
+
+public:
+    // special member functions without symbols
+    // NOLINTBEGIN
+    TickingAreaLimitPolicy(::PersistentTickingAreaLimits, ::TransientTickingAreaLimits);
+    // NOLINTEND
+
+public:
+    // prevent constructor by default
+    // NOLINTBEGIN
+    TickingAreaLimitPolicy();
     // NOLINTEND
 };

@@ -16,13 +16,26 @@ class BrewingStandResultContainerValidation : public ::ContainerValidationBase {
 public:
     // virtual functions
     // NOLINTBEGIN
-    virtual ~BrewingStandResultContainerValidation() /*override*/ = default;
+    virtual ~BrewingStandResultContainerValidation() /*override*/;
 
+#if !defined(LL_PLAT_A)
+    virtual bool isItemAllowedInSlot(::ContainerScreenContext const&, int, ::ItemStackBase const& item, int, bool) const
+        /*override*/;
+#endif
+
+#if defined(LL_PLAT_A)
     virtual bool
     isItemAllowedInSlot(::ContainerScreenContext const&, int const, ::ItemStackBase const& item, int const, bool) const
         /*override*/;
+#endif
 
+#if !defined(LL_PLAT_A)
+    virtual int getAvailableSetCount(int slot, ::ItemStackBase const& item) const /*override*/;
+#endif
+
+#if defined(LL_PLAT_A)
     virtual int getAvailableSetCount(int const slot, ::ItemStackBase const& item) const /*override*/;
+#endif
 
     virtual int getAllowedAddCount(::ContainerScreenContext const&, ::ItemStackBase const&) const /*override*/;
 
@@ -33,24 +46,48 @@ public:
     // NOLINTEND
 
 public:
+    // special member functions without symbols
+    // NOLINTBEGIN
+    BrewingStandResultContainerValidation() = default;
+    // NOLINTEND
+
+public:
     // virtual function thunks
     // NOLINTBEGIN
-    MCAPI bool $isItemAllowedInSlot(
+#if !defined(LL_PLAT_A)
+    MCAPI bool $isItemAllowedInSlot(::ContainerScreenContext const&, int, ::ItemStackBase const& item, int, bool) const;
+#endif
+
+#if defined(LL_PLAT_A)
+    MCNAPI bool $isItemAllowedInSlot(
         ::ContainerScreenContext const&,
         int const,
         ::ItemStackBase const& item,
         int const,
         bool
     ) const;
+#endif
 
+#if !defined(LL_PLAT_A)
+    MCNAPI int $getAvailableSetCount(int slot, ::ItemStackBase const& item) const;
+#endif
+
+#if defined(LL_PLAT_A)
     MCNAPI int $getAvailableSetCount(int const slot, ::ItemStackBase const& item) const;
+#endif
 
     MCNAPI int $getAllowedAddCount(::ContainerScreenContext const&, ::ItemStackBase const&) const;
 
     MCNAPI int $getContainerOffset(::ContainerScreenContext const& screenContext) const;
 
     MCNAPI int $getContainerSize(::ContainerScreenContext const& screenContext, ::Container const& container) const;
+    // NOLINTEND
 
-
+public:
+    // vftables
+    // NOLINTBEGIN
+#if defined(LL_PLAT_A)
+    MCNAPI static void** $vftable();
+#endif
     // NOLINTEND
 };

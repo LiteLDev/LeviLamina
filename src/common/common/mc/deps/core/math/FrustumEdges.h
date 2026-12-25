@@ -6,15 +6,18 @@ struct FrustumEdges {
 public:
     // member variables
     // NOLINTBEGIN
-    ::ll::UntypedStorage<4, 12> mUnk61007a;
-    ::ll::UntypedStorage<4, 12> mUnka924ea;
-    ::ll::UntypedStorage<4, 12> mUnk2a667a;
-    ::ll::UntypedStorage<4, 12> mUnkcb21c4;
+    ::ll::UntypedStorage<4, 12> mUnkbc1547;
+    ::ll::UntypedStorage<4, 12> mUnkb0fa84;
+    ::ll::UntypedStorage<4, 12> mUnkcf6a5d;
+    ::ll::UntypedStorage<4, 12> mUnk8eb013;
     // NOLINTEND
 
 public:
     // prevent constructor by default
+    // NOLINTBEGIN
+#if !defined(LL_PLAT_A)
     FrustumEdges& operator=(FrustumEdges const&);
-    FrustumEdges(FrustumEdges const&);
     FrustumEdges();
+#endif
+    // NOLINTEND
 };

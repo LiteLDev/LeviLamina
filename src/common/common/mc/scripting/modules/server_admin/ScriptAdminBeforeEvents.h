@@ -20,17 +20,11 @@ class ScriptAdminBeforeEvents
 public:
     // member variables
     // NOLINTBEGIN
-    ::ll::UntypedStorage<8, 32> mUnk4ee031;
-    ::ll::UntypedStorage<8, 8>  mUnk19f05e;
-    ::ll::UntypedStorage<8, 16> mUnkb0de83;
-    ::ll::UntypedStorage<8, 8>  mUnkff7816;
+    ::ll::UntypedStorage<8, 32> mUnka38ecc;
+    ::ll::UntypedStorage<8, 8>  mUnk5e545e;
+    ::ll::UntypedStorage<8, 16> mUnkbb3bbd;
+    ::ll::UntypedStorage<8, 8>  mUnka03f51;
     // NOLINTEND
-
-public:
-    // prevent constructor by default
-    ScriptAdminBeforeEvents& operator=(ScriptAdminBeforeEvents const&);
-    ScriptAdminBeforeEvents(ScriptAdminBeforeEvents const&);
-    ScriptAdminBeforeEvents();
 
 public:
     // member functions
@@ -41,9 +35,21 @@ public:
         ::Scripting::DependencyLocator& locator
     );
 
-    MCNAPI void registerListeners();
-
     MCNAPI ~ScriptAdminBeforeEvents();
+
+#if defined(LL_PLAT_A)
+    MCNAPI void onTick();
+#endif
+
+    MCNAPI void registerListeners();
+    // NOLINTEND
+
+public:
+    // prevent constructor by default
+    // NOLINTBEGIN
+    ScriptAdminBeforeEvents& operator=(ScriptAdminBeforeEvents const&);
+    ScriptAdminBeforeEvents();
+    ScriptAdminBeforeEvents(ScriptAdminBeforeEvents const&);
     // NOLINTEND
 
 public:
@@ -55,13 +61,14 @@ public:
 public:
     // constructor thunks
     // NOLINTBEGIN
-    MCNAPI void* $ctor(::Level* level, ::Scripting::WeakLifetimeScope& scope, ::Scripting::DependencyLocator& locator);
+    MCNAPI void*
+    $constructor(::Level* level, ::Scripting::WeakLifetimeScope& scope, ::Scripting::DependencyLocator& locator);
     // NOLINTEND
 
 public:
     // destructor thunk
     // NOLINTBEGIN
-    MCNAPI void $dtor();
+    MCNAPI void $destructor();
     // NOLINTEND
 };
 

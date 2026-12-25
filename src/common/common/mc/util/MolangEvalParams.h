@@ -8,6 +8,9 @@
 
 // auto generated forward declare list
 // clang-format off
+#if defined(LL_PLAT_A)
+class Actor;
+#endif
 class HashedString;
 class RenderParams;
 struct MolangEvalStackState;
@@ -18,26 +21,40 @@ struct MolangEvalParams {
 public:
     // member variables
     // NOLINTBEGIN
-    ::ll::TypedStorage<4, 4, uint>                              mPC;
-    ::ll::TypedStorage<8, 8, ::MolangScriptArg const*>          mRet;
-    ::ll::TypedStorage<8, 56, ::MolangVariableMap>              mTempVariables;
-    ::ll::TypedStorage<8, 56, ::MolangVariableMap>              mContextVariables;
-    ::ll::TypedStorage<8, 24, ::std::vector<uint64>>            mContinueIndexStack;
-    ::ll::TypedStorage<8, 24, ::std::vector<uint64>>            mBreakIndexStack;
-    ::ll::TypedStorage<8, 24, ::std::vector<::MolangScriptArg>> mDataStack;
-    ::ll::TypedStorage<8, 24, ::std::vector<uint64>>            mMissingVariableOrActorIndexStack;
-    ::ll::TypedStorage<8, 8, uint64>                            mPublicAccessModeStack;
-    ::ll::TypedStorage<8, 8, ::gsl::not_null<::RenderParams*>>  mRenderParams;
+    uint                             mPC;
+    ::MolangScriptArg const*         mRet;
+    ::MolangVariableMap              mTempVariables;
+    ::MolangVariableMap              mContextVariables;
+    ::std::vector<uint64>            mContinueIndexStack;
+    ::std::vector<uint64>            mBreakIndexStack;
+    ::std::vector<::MolangScriptArg> mDataStack;
+    ::std::vector<uint64>            mMissingVariableOrActorIndexStack;
+    uint64                           mPublicAccessModeStack;
+    ::gsl::not_null<::RenderParams*> mRenderParams;
     // NOLINTEND
 
 public:
     // member functions
     // NOLINTBEGIN
-    MCNAPI uint64 popMissingVariableOrActorAddress(::MolangVariableIndex variableIndex);
+#if defined(LL_PLAT_A)
+    MCNAPI ::Actor* popActor();
+#endif
 
     MCNAPI uint64 popMissingVariableOrActorAddress(::HashedString const& variableName);
 
+    MCNAPI uint64 popMissingVariableOrActorAddress(::MolangVariableIndex variableIndex);
+
+#if defined(LL_PLAT_A)
+    MCNAPI void pushLoopScope(uint64 loopRepeatLogicInstructionIndex, uint64 loopCleanupStatementInstructionIndex);
+#endif
+
+#if !defined(LL_PLAT_A)
     MCNAPI void pushReturnValue();
+#endif
+
+#if defined(LL_PLAT_A)
+    MCNAPI ~MolangEvalParams();
+#endif
     // NOLINTEND
 
 public:
@@ -51,6 +68,16 @@ public:
     // NOLINTBEGIN
     MCNAPI static ::RenderParams& mErrorRenderParams();
 
+#if !defined(LL_PLAT_A)
     MCNAPI static ::MolangEvalParams& mThreadLocalMolangEvalParams();
+#endif
+    // NOLINTEND
+
+public:
+    // destructor thunk
+    // NOLINTBEGIN
+#if defined(LL_PLAT_A)
+    MCNAPI void $destructor();
+#endif
     // NOLINTEND
 };

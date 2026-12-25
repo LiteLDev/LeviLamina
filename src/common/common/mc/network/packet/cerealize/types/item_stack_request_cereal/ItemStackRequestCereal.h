@@ -35,11 +35,28 @@ namespace cereal { struct ReflectionCtx; }
 // clang-format on
 
 namespace ItemStackRequestCereal {
+
 // functions
 // NOLINTBEGIN
-MCNAPI void bindActionData(::cereal::ReflectionCtx& ctx);
-
 MCNAPI void bindItemDescriptorData(::cereal::ReflectionCtx& ctx);
+
+#if !defined(LL_PLAT_A)
+MCNAPI ::ItemDescriptor toItemDescriptor(
+    ::std::variant<
+        ::ItemStackRequestCereal::EmptyItemDescriptorData,
+        ::ItemStackRequestCereal::ItemNameDescriptorData,
+        ::ItemStackRequestCereal::MolangItemDescriptorData,
+        ::ItemStackRequestCereal::ItemTagDescriptorData> const& data
+);
+#endif
+
+MCNAPI ::std::variant<
+    ::ItemStackRequestCereal::EmptyItemDescriptorData,
+    ::ItemStackRequestCereal::ItemNameDescriptorData,
+    ::ItemStackRequestCereal::MolangItemDescriptorData,
+    ::ItemStackRequestCereal::ItemTagDescriptorData> toItemDescriptorData(::ItemDescriptor const& descriptor);
+
+MCNAPI void bindActionData(::cereal::ReflectionCtx& ctx);
 
 MCNAPI void bindRequestData(::cereal::ReflectionCtx& ctx);
 
@@ -47,7 +64,7 @@ MCNAPI void bindTextProcessingEventOrigin(::cereal::ReflectionCtx& ctx);
 
 MCNAPI ::std::unique_ptr<::ItemStackRequestData> requestFromSerializedData(::ItemStackRequestCereal::RequestData data);
 
-MCAPI ::std::variant<
+LL_PLATVAL_CA(MCAPI, MCNAPI)::std::variant<
     ::ItemStackRequestCereal::TakeActionData,
     ::ItemStackRequestCereal::PlaceActionData,
     ::ItemStackRequestCereal::SwapActionData,
@@ -66,23 +83,7 @@ MCAPI ::std::variant<
     ::ItemStackRequestCereal::CraftLoomActionData,
     ::ItemStackRequestCereal::CraftDiscPressActionData,
     ::ItemStackRequestCereal::CraftNonImplementedActionData,
-    ::ItemStackRequestCereal::CraftResultsActionData>
-toActionData(::ItemStackRequestAction const& action);
-
-MCNAPI ::ItemDescriptor toItemDescriptor(
-    ::std::variant<
-        ::ItemStackRequestCereal::EmptyItemDescriptorData,
-        ::ItemStackRequestCereal::ItemNameDescriptorData,
-        ::ItemStackRequestCereal::MolangItemDescriptorData,
-        ::ItemStackRequestCereal::ItemTagDescriptorData> const& data
-);
-
-MCNAPI ::std::variant<
-    ::ItemStackRequestCereal::EmptyItemDescriptorData,
-    ::ItemStackRequestCereal::ItemNameDescriptorData,
-    ::ItemStackRequestCereal::MolangItemDescriptorData,
-    ::ItemStackRequestCereal::ItemTagDescriptorData>
-toItemDescriptorData(::ItemDescriptor const& descriptor);
+    ::ItemStackRequestCereal::CraftResultsActionData> toActionData(::ItemStackRequestAction const& action);
 
 MCNAPI ::std::unique_ptr<::ItemStackRequestAction> toItemStackRequestAction(
     ::std::variant<
@@ -108,6 +109,10 @@ MCNAPI ::std::unique_ptr<::ItemStackRequestAction> toItemStackRequestAction(
 );
 
 MCNAPI ::ItemStackRequestCereal::RequestData toRequestData(::ItemStackRequestData const& request);
+
+#if defined(LL_PLAT_A)
+MCNAPI ::ItemStackRequestCereal::RequestData requestToSerializedData(::ItemStackRequestData const& request);
+#endif
 // NOLINTEND
 
 } // namespace ItemStackRequestCereal

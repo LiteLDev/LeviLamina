@@ -6,7 +6,7 @@ struct ContainerIterationRange {
 public:
     // member variables
     // NOLINTBEGIN
-    ::ll::TypedStorage<4, 4, int> mStartIndex;
-    ::ll::TypedStorage<4, 4, int> mSize;
+    int mStartIndex;
+    int mSize;
     // NOLINTEND
 };

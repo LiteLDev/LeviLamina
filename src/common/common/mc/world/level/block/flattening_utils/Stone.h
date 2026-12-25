@@ -8,6 +8,7 @@ namespace FlatteningUtils { struct Instance; }
 // clang-format on
 
 namespace FlatteningUtils::Stone {
+
 // functions
 // NOLINTBEGIN
 MCNAPI ::FlatteningUtils::Instance get();

@@ -27,18 +27,15 @@ public:
 public:
     // member variables
     // NOLINTBEGIN
-    ::ll::TypedStorage<8, 8, ::ServerSoundHandle> mServerSoundHandle;
-    ::ll::TypedStorage<
-        4,
-        12,
-        ::std::variant<
-            ::SoundDataEvent::Stop,
-            ::SoundDataEvent::SetVolume,
-            ::SoundDataEvent::SetPitch,
-            ::SoundDataEvent::Fade,
-            ::SoundDataEvent::SeekTo,
-            ::SoundDataEvent::Pause,
-            ::SoundDataEvent::Resume>>
+    ::ServerSoundHandle mServerSoundHandle;
+    ::std::variant<
+        ::SoundDataEvent::Stop,
+        ::SoundDataEvent::SetVolume,
+        ::SoundDataEvent::SetPitch,
+        ::SoundDataEvent::Fade,
+        ::SoundDataEvent::SeekTo,
+        ::SoundDataEvent::Pause,
+        ::SoundDataEvent::Resume>
         mEvent;
     // NOLINTEND
 };

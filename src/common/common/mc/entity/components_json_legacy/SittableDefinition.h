@@ -3,7 +3,6 @@
 #include "mc/_HeaderOutputPredefine.h"
 
 // auto generated inclusion list
-#include "mc/util/json_util/JsonSchemaObjectNode.h"
 #include "mc/world/actor/ActorDefinitionTrigger.h"
 
 // auto generated forward declare list
@@ -11,14 +10,15 @@
 class EntityContext;
 class SitComponent;
 namespace JsonUtil { class EmptyClass; }
+namespace JsonUtil { template <typename T0, typename T1> class JsonSchemaObjectNode; }
 // clang-format on
 
 class SittableDefinition {
 public:
     // member variables
     // NOLINTBEGIN
-    ::ll::TypedStorage<8, 104, ::ActorDefinitionTrigger> mOnSit;
-    ::ll::TypedStorage<8, 104, ::ActorDefinitionTrigger> mOnStand;
+    ::ActorDefinitionTrigger mOnSit;
+    ::ActorDefinitionTrigger mOnStand;
     // NOLINTEND
 
 public:

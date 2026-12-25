@@ -25,8 +25,16 @@ public:
     public:
         // member variables
         // NOLINTBEGIN
-        ::ll::TypedStorage<8, 24, ::SharedTypes::Legacy::ItemDescriptor> mItem;
-        ::ll::TypedStorage<4, 4, float>                                  mBlockDestroySpeed;
+        ::SharedTypes::Legacy::ItemDescriptor mItem;
+        float                                 mBlockDestroySpeed;
+        // NOLINTEND
+
+    public:
+        // special member functions without symbols
+        // NOLINTBEGIN
+        ItemSpecificSpeed() = default;
+
+        ItemSpecificSpeed(::SharedTypes::Legacy::ItemDescriptor, float);
         // NOLINTEND
     };
 
@@ -34,24 +42,45 @@ public:
     public:
         // member variables
         // NOLINTBEGIN
-        ::ll::TypedStorage<4, 4, float> mSecondsToDestroy;
-        ::ll::TypedStorage<
-            8,
-            24,
-            ::std::vector<::SharedTypes::v1_26_20::BlockDefinition::DestructibleByMiningComponent::ItemSpecificSpeed>>
+        float mSecondsToDestroy;
+        ::std::vector<::SharedTypes::v1_26_20::BlockDefinition::DestructibleByMiningComponent::ItemSpecificSpeed>
             mItemSpecificSpeeds;
+        // NOLINTEND
+
+    public:
+        // member functions
+        // NOLINTBEGIN
+#if defined(LL_PLAT_A)
+        MCNAPI bool operator==(
+            ::SharedTypes::v1_26_20::BlockDefinition::DestructibleByMiningComponent::DetailedMiningSpeed const& value
+        ) const;
+
+        MCNAPI ~DetailedMiningSpeed();
+#endif
+        // NOLINTEND
+
+    public:
+        // destructor thunk
+        // NOLINTBEGIN
+#if defined(LL_PLAT_A)
+        MCNAPI void $destructor();
+#endif
         // NOLINTEND
     };
 
 public:
     // member variables
     // NOLINTBEGIN
-    ::ll::TypedStorage<
-        8,
-        40,
-        ::std::
-            variant<bool, ::SharedTypes::v1_26_20::BlockDefinition::DestructibleByMiningComponent::DetailedMiningSpeed>>
+    ::std::variant<bool, ::SharedTypes::v1_26_20::BlockDefinition::DestructibleByMiningComponent::DetailedMiningSpeed>
         mMiningSpeedValue;
+    // NOLINTEND
+
+public:
+    // member functions
+    // NOLINTBEGIN
+#if defined(LL_PLAT_A)
+    MCNAPI ~DestructibleByMiningComponent();
+#endif
     // NOLINTEND
 
 public:
@@ -63,15 +92,27 @@ public:
 public:
     // static variables
     // NOLINTBEGIN
+#if !defined(LL_PLAT_A)
     MCNAPI static ::std::string_view const& DestroySpeedId();
 
     MCNAPI static ::std::string_view const& ItemId();
+#endif
 
-    MCNAPI static ::std::string_view const& NameId();
+    LL_PLATVAL_CA(MCAPI, MCNAPI) static ::std::string_view const& NameId();
 
+#if !defined(LL_PLAT_A)
     MCNAPI static ::std::string_view const& SecondsToDestroyId();
 
     MCNAPI static ::std::string_view const& SpecificSpeedsId();
+#endif
+    // NOLINTEND
+
+public:
+    // destructor thunk
+    // NOLINTBEGIN
+#if defined(LL_PLAT_A)
+    MCNAPI void $destructor();
+#endif
     // NOLINTEND
 };
 

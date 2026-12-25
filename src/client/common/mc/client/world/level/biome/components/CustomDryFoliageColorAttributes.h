@@ -2,4 +2,7 @@
 
 #include "mc/_HeaderOutputPredefine.h"
 
-struct CustomDryFoliageColorAttributes {};
+// auto generated inclusion list
+#include "mc/world/level/biome/components/BiomeComponentBase.h"
+
+struct CustomDryFoliageColorAttributes : public ::BiomeComponentBase {};

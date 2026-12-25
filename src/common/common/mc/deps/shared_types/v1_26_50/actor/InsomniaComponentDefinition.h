@@ -13,7 +13,7 @@ struct InsomniaComponentDefinition {
 public:
     // member variables
     // NOLINTBEGIN
-    ::ll::TypedStorage<4, 4, float> mDaysUntilInsomnia;
+    float mDaysUntilInsomnia;
     // NOLINTEND
 
 public:
@@ -25,7 +25,13 @@ public:
 public:
     // static variables
     // NOLINTBEGIN
-    MCNAPI static ::std::string_view const& NAME();
+#if defined(LL_PLAT_A)
+    MCNAPI static float const& DEFAULT_DAYS_UNTIL_INSOMNIA();
+#endif
+
+#if !defined(LL_PLAT_A)
+    MCAPI static ::std::string_view const& NAME();
+#endif
     // NOLINTEND
 };
 

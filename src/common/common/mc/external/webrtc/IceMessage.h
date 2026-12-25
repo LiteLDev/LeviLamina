@@ -25,8 +25,6 @@ public:
     MCNAPI ::webrtc::StunAttributeValueType $GetAttributeValueType(int type) const;
 
     MCNAPI ::webrtc::StunMessage* $CreateNew() const;
-
-
     // NOLINTEND
 
 public:

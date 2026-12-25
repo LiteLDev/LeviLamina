@@ -17,21 +17,49 @@ struct PendingArea {
 public:
     // member variables
     // NOLINTBEGIN
-    ::ll::TypedStorage<8, 16, ::mce::UUID>             mUID;
-    ::ll::TypedStorage<8, 32, ::std::string>           mName;
-    ::ll::TypedStorage<8, 8, ::ActorUniqueID>          mEntityId;
-    ::ll::TypedStorage<4, 48, ::Bounds>                mBounds;
-    ::ll::TypedStorage<4, 4, float>                    mMaxDistToPlayers;
-    ::ll::TypedStorage<1, 1, bool>                     mIsCircle;
-    ::ll::TypedStorage<1, 1, bool>                     mAlwaysActive;
-    ::ll::TypedStorage<1, 1, ::TickingAreaLoadMode>    mLoadMode;
-    ::ll::TypedStorage<1, 1, bool>                     mCreated;
-    ::ll::TypedStorage<8, 16, ::std::optional<uint64>> mScope;
+    ::mce::UUID             mUID;
+    ::std::string           mName;
+    ::ActorUniqueID         mEntityId;
+    ::Bounds                mBounds;
+    float                   mMaxDistToPlayers;
+    bool                    mIsCircle;
+    bool                    mAlwaysActive;
+    ::TickingAreaLoadMode   mLoadMode;
+    bool                    mCreated;
+    ::std::optional<uint64> mScope;
     // NOLINTEND
 
 public:
     // member functions
     // NOLINTBEGIN
+#if !defined(LL_PLAT_A)
+    MCNAPI ~PendingArea();
+#endif
+
     MCNAPI ::TickingAreaDescription getDescription() const;
+    // NOLINTEND
+
+public:
+    // special member functions without symbols
+    // NOLINTBEGIN
+    PendingArea(::mce::UUID, ::std::string const&, ::Bounds const&, bool, ::TickingAreaLoadMode);
+
+    PendingArea(::mce::UUID, ::ActorUniqueID, ::Bounds const&);
+
+    PendingArea(::mce::UUID, ::ActorUniqueID, ::Bounds const&, float);
+    // NOLINTEND
+
+public:
+    // prevent constructor by default
+    // NOLINTBEGIN
+    PendingArea();
+    // NOLINTEND
+
+public:
+    // destructor thunk
+    // NOLINTBEGIN
+#if !defined(LL_PLAT_A)
+    MCNAPI void $destructor();
+#endif
     // NOLINTEND
 };

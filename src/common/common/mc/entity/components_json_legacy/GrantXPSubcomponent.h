@@ -17,8 +17,8 @@ class GrantXPSubcomponent : public ::OnHitSubcomponent {
 public:
     // member variables
     // NOLINTBEGIN
-    ::ll::TypedStorage<4, 4, int> mMinXPGranted;
-    ::ll::TypedStorage<4, 4, int> mMaxXPGranted;
+    int mMinXPGranted;
+    int mMaxXPGranted;
     // NOLINTEND
 
 public:
@@ -31,6 +31,8 @@ public:
     virtual void doOnHitEffect(::Actor& owner, ::ProjectileComponent& component) /*override*/;
 
     virtual char const* getName() const /*override*/;
+
+    virtual ~GrantXPSubcomponent() /*override*/ = default;
     // NOLINTEND
 
 public:
@@ -43,7 +45,13 @@ public:
     MCNAPI void $doOnHitEffect(::Actor& owner, ::ProjectileComponent& component);
 
     MCNAPI char const* $getName() const;
+    // NOLINTEND
 
-
+public:
+    // vftables
+    // NOLINTBEGIN
+#if defined(LL_PLAT_A)
+    MCNAPI static void** $vftable();
+#endif
     // NOLINTEND
 };

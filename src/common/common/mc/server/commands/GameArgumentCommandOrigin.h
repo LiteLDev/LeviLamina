@@ -22,13 +22,19 @@ class GameArgumentCommandOrigin : public ::CommandOrigin {
 public:
     // member variables
     // NOLINTBEGIN
-    ::ll::TypedStorage<8, 32, ::std::string> mRequestId;
+    ::std::string mRequestId;
     // NOLINTEND
 
 public:
     // virtual functions
     // NOLINTBEGIN
+#if defined(LL_PLAT_S)
     virtual ~GameArgumentCommandOrigin() /*override*/ = default;
+#endif
+
+#if !defined(LL_PLAT_S)
+    virtual ~GameArgumentCommandOrigin() /*override*/;
+#endif
 
     virtual ::std::string const& getRequestId() const /*override*/;
 
@@ -62,9 +68,41 @@ public:
     // NOLINTEND
 
 public:
+    // member functions
+    // NOLINTBEGIN
+#if defined(LL_PLAT_A)
+    MCNAPI GameArgumentCommandOrigin();
+#endif
+    // NOLINTEND
+
+public:
+    // special member functions without symbols
+    // NOLINTBEGIN
+#if !defined(LL_PLAT_A)
+    GameArgumentCommandOrigin() = default;
+#endif
+    // NOLINTEND
+
+public:
+    // constructor thunks
+    // NOLINTBEGIN
+#if defined(LL_PLAT_A)
+    MCNAPI void* $constructor();
+#endif
+    // NOLINTEND
+
+public:
+    // destructor thunk
+    // NOLINTBEGIN
+#if defined(LL_PLAT_A)
+    MCNAPI void $destructor();
+#endif
+    // NOLINTEND
+
+public:
     // virtual function thunks
     // NOLINTBEGIN
-#ifdef LL_PLAT_C
+#if !defined(LL_PLAT_S)
     MCNAPI ::std::string const& $getRequestId() const;
 
     MCNAPI ::std::string $getName() const;
@@ -95,13 +133,13 @@ public:
 
     MCNAPI bool $isValid() const;
 #endif
-
-
     // NOLINTEND
 
 public:
     // vftables
     // NOLINTBEGIN
+#if !defined(LL_PLAT_S)
     MCNAPI static void** $vftable();
+#endif
     // NOLINTEND
 };

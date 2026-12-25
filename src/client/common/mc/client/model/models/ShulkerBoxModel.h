@@ -16,22 +16,62 @@ class ShulkerBoxModel : public ::Model {
 public:
     // member variables
     // NOLINTBEGIN
-    ::ll::TypedStorage<8, 16, ::mce::MaterialPtr> mDefaultMaterial;
-    ::ll::TypedStorage<8, 576, ::ModelPart>       mLid;
-    ::ll::TypedStorage<8, 576, ::ModelPart>       mBase;
-    ::ll::TypedStorage<4, 4, float>               mPeekAmount;
-    ::ll::TypedStorage<4, 4, float>               bs;
+    ::mce::MaterialPtr mDefaultMaterial;
+    ::ModelPart        mLid;
+    ::ModelPart        mBase;
+    float              mPeekAmount;
+    float              bs;
     // NOLINTEND
 
 public:
     // virtual functions
     // NOLINTBEGIN
     virtual void render(::ScreenContext& screenContext) /*override*/;
+
+    virtual ~ShulkerBoxModel() /*override*/ = default;
+    // NOLINTEND
+
+public:
+    // member functions
+    // NOLINTBEGIN
+#if defined(LL_PLAT_A)
+    MCNAPI ShulkerBoxModel();
+#endif
+    // NOLINTEND
+
+public:
+    // special member functions without symbols
+    // NOLINTBEGIN
+#if defined(LL_PLAT_C)
+    ShulkerBoxModel() = default;
+#endif
+    // NOLINTEND
+
+public:
+    // constructor thunks
+    // NOLINTBEGIN
+#if defined(LL_PLAT_A)
+    MCNAPI void* $constructor();
+#endif
+    // NOLINTEND
+
+public:
+    // destructor thunk
+    // NOLINTBEGIN
+    MCNAPI void $destructor();
     // NOLINTEND
 
 public:
     // virtual function thunks
     // NOLINTBEGIN
     MCNAPI void $render(::ScreenContext& screenContext);
+    // NOLINTEND
+
+public:
+    // vftables
+    // NOLINTBEGIN
+#if defined(LL_PLAT_A)
+    MCNAPI static void** $vftable();
+#endif
     // NOLINTEND
 };

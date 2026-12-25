@@ -4,6 +4,7 @@
 
 // auto generated inclusion list
 #include "mc/world/item/FertilizerType.h"
+#include "mc/world/level/block/BlockType.h"
 #include "mc/world/level/block/FallingBlock.h"
 
 // auto generated forward declare list
@@ -33,6 +34,38 @@ public:
         /*override*/;
 
     virtual bool canBeOriginalSurface(bool) const /*override*/;
+
+    virtual ~GravelBlock() /*override*/ = default;
+    // NOLINTEND
+
+public:
+    // member functions
+    // NOLINTBEGIN
+#if defined(LL_PLAT_A)
+    MCNAPI GravelBlock(::std::string const& nameId, int type);
+#endif
+    // NOLINTEND
+
+public:
+    // special member functions without symbols
+    // NOLINTBEGIN
+#if !defined(LL_PLAT_A)
+    GravelBlock(::std::string const& nameId, int type);
+#endif
+    // NOLINTEND
+
+public:
+    // prevent constructor by default
+    // NOLINTBEGIN
+    GravelBlock();
+    // NOLINTEND
+
+public:
+    // constructor thunks
+    // NOLINTBEGIN
+#if defined(LL_PLAT_A)
+    MCNAPI void* $constructor(::std::string const& nameId, int type);
+#endif
     // NOLINTEND
 
 public:
@@ -50,8 +83,6 @@ public:
     MCNAPI bool $canBeFertilized(::BlockSource& region, ::BlockPos const& pos, ::Block const& aboveBlock) const;
 
     MCNAPI bool $canBeOriginalSurface(bool) const;
-
-
     // NOLINTEND
 
 public:

@@ -5,8 +5,8 @@
 namespace Crypto::Asymmetric {
 
 enum class Padding : int {
-    Pkcs1     = 0,
-    Pkcs1Oaep = 1,
+    RSA_PKCS1      = 0,
+    RSA_PKCS1_OAEP = 1,
 };
 
 }

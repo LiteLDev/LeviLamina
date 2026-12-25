@@ -10,6 +10,7 @@ namespace CraftingItemCatalogPackStackLoadUtils { struct LoadResult; }
 // clang-format on
 
 namespace CraftingItemCatalogMergeUtils {
+
 // functions
 // NOLINTBEGIN
 MCNAPI ::CraftingItemCatalogMergeResult mergeLoadResults(

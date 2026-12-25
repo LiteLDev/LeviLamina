@@ -5,7 +5,6 @@
 // auto generated inclusion list
 #include "mc/deps/core/resource/PackOrigin.h"
 #include "mc/deps/core/resource/PackType.h"
-#include "mc/deps/core/threading/Async.h"
 #include "mc/deps/core/utility/EnableNonOwnerReferences.h"
 #include "mc/deps/core/utility/NonOwnerPointer.h"
 #include "mc/platform/brstd/function_ref.h"
@@ -19,6 +18,12 @@ class Pack;
 class PackSourceReport;
 class PackStorageContainer;
 class TaskGroup;
+#if !defined(LL_PLAT_S)
+namespace Bedrock::Threading { template <typename T0> class Async; }
+#endif
+#if defined(LL_PLAT_A)
+struct PackIdVersion;
+#endif
 struct PackSourceLoadOptions;
 struct PackSourceLoadResult;
 struct PackSourceOptions;
@@ -35,32 +40,46 @@ public:
     // clang-format on
 
     // PackSource inner types define
-    class RequiredPackOrigin {
+    class RequiredPackOrigin : public ::ll::IndirectReturn<RequiredPackOrigin> {
     public:
         // member variables
         // NOLINTBEGIN
-        ::ll::UntypedStorage<1, 1> mUnk6149af;
+        ::ll::UntypedStorage<1, 1> mUnk76ad50;
+        // NOLINTEND
+
+    public:
+        // special member functions without symbols
+        // NOLINTBEGIN
+        explicit RequiredPackOrigin(::PackOrigin);
         // NOLINTEND
 
     public:
         // prevent constructor by default
+        // NOLINTBEGIN
         RequiredPackOrigin& operator=(RequiredPackOrigin const&);
-        RequiredPackOrigin(RequiredPackOrigin const&);
         RequiredPackOrigin();
+        // NOLINTEND
     };
 
-    class RequiredPackType {
+    class RequiredPackType : public ::ll::IndirectReturn<RequiredPackType> {
     public:
         // member variables
         // NOLINTBEGIN
-        ::ll::UntypedStorage<1, 1> mUnka29ba2;
+        ::ll::UntypedStorage<1, 1> mUnkec3321;
+        // NOLINTEND
+
+    public:
+        // special member functions without symbols
+        // NOLINTBEGIN
+        explicit RequiredPackType(::PackType);
         // NOLINTEND
 
     public:
         // prevent constructor by default
+        // NOLINTBEGIN
         RequiredPackType& operator=(RequiredPackType const&);
-        RequiredPackType(RequiredPackType const&);
         RequiredPackType();
+        // NOLINTEND
 
     public:
         // static functions
@@ -69,31 +88,54 @@ public:
         // NOLINTEND
     };
 
-    class RequiredResourceOrBehaviorPackType {
+    class RequiredResourceOrBehaviorPackType : public ::ll::IndirectReturn<RequiredResourceOrBehaviorPackType> {
     public:
         // member variables
         // NOLINTBEGIN
-        ::ll::UntypedStorage<1, 1> mUnk2a81d8;
+        ::ll::UntypedStorage<1, 1> mUnk1ecb0a;
+        // NOLINTEND
+
+    public:
+        // member functions
+        // NOLINTBEGIN
+#if defined(LL_PLAT_A)
+        MCNAPI explicit RequiredResourceOrBehaviorPackType(::PackType type);
+
+        MCNAPI operator ::PackType() const;
+#endif
+        // NOLINTEND
+
+    public:
+        // special member functions without symbols
+        // NOLINTBEGIN
+#if !defined(LL_PLAT_A)
+        explicit RequiredResourceOrBehaviorPackType(::PackType type);
+#endif
         // NOLINTEND
 
     public:
         // prevent constructor by default
+        // NOLINTBEGIN
         RequiredResourceOrBehaviorPackType& operator=(RequiredResourceOrBehaviorPackType const&);
-        RequiredResourceOrBehaviorPackType(RequiredResourceOrBehaviorPackType const&);
         RequiredResourceOrBehaviorPackType();
+        // NOLINTEND
+
+    public:
+        // constructor thunks
+        // NOLINTBEGIN
+#if defined(LL_PLAT_A)
+        MCNAPI void* $constructor(::PackType type);
+#endif
+        // NOLINTEND
     };
 
 public:
     // member variables
     // NOLINTBEGIN
-    ::ll::TypedStorage<8, 8, ::gsl::not_null<::std::unique_ptr<::IPackIOProvider>> const> mIO;
-    ::ll::TypedStorage<8, 8, ::gsl::not_null<::std::unique_ptr<::TaskGroup>>>             mTaskGroup;
-    ::ll::TypedStorage<8, 8, ::gsl::not_null<::std::unique_ptr<::PackStorageContainer>>>  mContainer;
+    ::gsl::not_null<::std::unique_ptr<::IPackIOProvider>> const mIO;
+    ::gsl::not_null<::std::unique_ptr<::TaskGroup>>             mTaskGroup;
+    ::gsl::not_null<::std::unique_ptr<::PackStorageContainer>>  mContainer;
     // NOLINTEND
-
-public:
-    // prevent constructor by default
-    PackSource();
 
 public:
     // virtual functions
@@ -118,7 +160,7 @@ public:
 
     MCNAPI void _addPack(::std::shared_ptr<::Pack> pack);
 
-#ifdef LL_PLAT_C
+#if !defined(LL_PLAT_S)
     MCNAPI ::Bedrock::Threading::Async<void>
     _addPacks(::std::vector<::gsl::not_null<::std::shared_ptr<::Pack>>>&& packs);
 #endif
@@ -127,12 +169,30 @@ public:
 
     MCNAPI ::PackSourceLoadResult _createImmediateLoadResult();
 
+#if defined(LL_PLAT_A)
+    MCNAPI ::std::vector<::gsl::not_null<::std::shared_ptr<::Pack>>> _getPacks() const;
+#endif
+
     MCNAPI ::PackSourceLoadResult
     _getTaskData(::brstd::function_ref<::PackSourceLoadResult(::std::shared_ptr<::PackTaskData>)> task);
 
-#ifdef LL_PLAT_C
+#if !defined(LL_PLAT_S)
     MCNAPI bool _removePack(::brstd::function_ref<bool(::Pack const&)> predicate);
+#endif
 
+#if defined(LL_PLAT_A)
+    MCNAPI ::PackSourceLoadResult _returnOriginalPacks(::std::shared_ptr<::PackTaskData> task);
+
+    MCNAPI void _setPacks(::std::vector<::gsl::not_null<::std::shared_ptr<::Pack>>>&& packs);
+
+    MCNAPI ::std::shared_ptr<::Pack> fetchPack(::PackIdVersion const& packId);
+
+    MCNAPI void forEachPack(::std::function<void(::Pack&)> callback);
+
+    MCNAPI void forEachPackConst(::std::function<void(::Pack const&)> callback) const;
+#endif
+
+#if !defined(LL_PLAT_S)
     MCNAPI ::Bedrock::Threading::Async<::std::vector<::gsl::not_null<::std::shared_ptr<::Pack const>>>> getPacks();
 #endif
 
@@ -150,9 +210,23 @@ public:
     // NOLINTEND
 
 public:
+    // special member functions without symbols
+    // NOLINTBEGIN
+    PackSource(::PackSource const&) = default;
+
+    ::PackSource& operator=(::PackSource const&) = default;
+    // NOLINTEND
+
+public:
+    // prevent constructor by default
+    // NOLINTBEGIN
+    PackSource();
+    // NOLINTEND
+
+public:
     // constructor thunks
     // NOLINTBEGIN
-    MCNAPI void* $ctor(::PackSourceOptions options);
+    MCNAPI void* $constructor(::PackSourceOptions options);
     // NOLINTEND
 
 public:
@@ -165,8 +239,6 @@ public:
     MCNAPI ::PackType $getPackType() const;
 
     MCNAPI void $_buildSourcesForLoad(::std::vector<::gsl::not_null<::PackSource*>>& sources);
-
-
     // NOLINTEND
 
 public:

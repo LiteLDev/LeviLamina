@@ -3,6 +3,7 @@
 #include "mc/_HeaderOutputPredefine.h"
 
 // auto generated inclusion list
+#include "mc/world/containers/ContainerEnumName.h"
 #include "mc/world/containers/models/ContainerModel.h"
 
 // auto generated forward declare list
@@ -17,19 +18,19 @@ class ArmorContainerModel : public ::ContainerModel {
 public:
     // member variables
     // NOLINTBEGIN
-    ::ll::TypedStorage<8, 8, ::Player&> mPlayer;
+    ::Player& mPlayer;
     // NOLINTEND
-
-public:
-    // prevent constructor by default
-    ArmorContainerModel& operator=(ArmorContainerModel const&);
-    ArmorContainerModel(ArmorContainerModel const&);
-    ArmorContainerModel();
 
 public:
     // virtual functions
     // NOLINTBEGIN
+#if defined(LL_PLAT_S)
     virtual ~ArmorContainerModel() /*override*/ = default;
+#endif
+
+#if !defined(LL_PLAT_S)
+    virtual ~ArmorContainerModel() /*override*/;
+#endif
 
     virtual void postInit() /*override*/;
 
@@ -47,9 +48,31 @@ public:
     // NOLINTEND
 
 public:
+    // special member functions without symbols
+    // NOLINTBEGIN
+    ArmorContainerModel(::ContainerEnumName, int, ::Player&);
+    // NOLINTEND
+
+public:
+    // prevent constructor by default
+    // NOLINTBEGIN
+    ArmorContainerModel& operator=(ArmorContainerModel const&);
+    ArmorContainerModel();
+    ArmorContainerModel(ArmorContainerModel const&);
+    // NOLINTEND
+
+public:
+    // destructor thunk
+    // NOLINTBEGIN
+#if defined(LL_PLAT_A)
+    MCNAPI void $destructor();
+#endif
+    // NOLINTEND
+
+public:
     // virtual function thunks
     // NOLINTBEGIN
-#ifdef LL_PLAT_C
+#if !defined(LL_PLAT_S)
     MCNAPI void $postInit();
 
     MCNAPI void $releaseResources();
@@ -64,7 +87,13 @@ public:
 
     MCNAPI void $_onItemChanged(int modelSlot, ::ItemStack const& oldItem, ::ItemStack const& newItem);
 #endif
+    // NOLINTEND
 
-
+public:
+    // vftables
+    // NOLINTBEGIN
+#if defined(LL_PLAT_A)
+    MCNAPI static void** $vftable();
+#endif
     // NOLINTEND
 };

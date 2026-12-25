@@ -26,17 +26,11 @@ class BlockCommandOrigin : public ::CommandOrigin {
 public:
     // member variables
     // NOLINTBEGIN
-    ::ll::TypedStorage<8, 8, ::Level&>        mLevel;
-    ::ll::TypedStorage<4, 12, ::BlockPos>     mPosition;
-    ::ll::TypedStorage<4, 4, ::DimensionType> mDimensionType;
-    ::ll::TypedStorage<8, 32, ::std::string>  mName;
+    ::Level&        mLevel;
+    ::BlockPos      mPosition;
+    ::DimensionType mDimensionType;
+    ::std::string   mName;
     // NOLINTEND
-
-public:
-    // prevent constructor by default
-    BlockCommandOrigin& operator=(BlockCommandOrigin const&);
-    BlockCommandOrigin(BlockCommandOrigin const&);
-    BlockCommandOrigin();
 
 public:
     // virtual functions
@@ -81,13 +75,43 @@ public:
 public:
     // member functions
     // NOLINTBEGIN
+#if defined(LL_PLAT_A)
+    MCNAPI BlockCommandOrigin(::BlockSource& region, ::BlockPos const& pos);
+#endif
+
     MCNAPI ::std::string _getName(::BlockSource& region) const;
+    // NOLINTEND
+
+public:
+    // special member functions without symbols
+    // NOLINTBEGIN
+#if !defined(LL_PLAT_A)
+    BlockCommandOrigin(::BlockSource& region, ::BlockPos const& pos);
+#endif
+
+    BlockCommandOrigin(::Level&, ::DimensionType, ::std::string const&, ::BlockPos const&);
+    // NOLINTEND
+
+public:
+    // prevent constructor by default
+    // NOLINTBEGIN
+    BlockCommandOrigin& operator=(BlockCommandOrigin const&);
+    BlockCommandOrigin();
+    BlockCommandOrigin(BlockCommandOrigin const&);
+    // NOLINTEND
+
+public:
+    // constructor thunks
+    // NOLINTBEGIN
+#if defined(LL_PLAT_A)
+    MCNAPI void* $constructor(::BlockSource& region, ::BlockPos const& pos);
+#endif
     // NOLINTEND
 
 public:
     // destructor thunk
     // NOLINTBEGIN
-    MCNAPI void $dtor();
+    MCNAPI void $destructor();
     // NOLINTEND
 
 public:
@@ -126,8 +150,6 @@ public:
     MCNAPI ::BaseCommandBlock* $_getBaseCommandBlock(::BlockSource& region) const;
 
     MCNAPI ::CommandBlockActor* $_getBlockEntity(::BlockSource& region) const;
-
-
     // NOLINTEND
 
 public:

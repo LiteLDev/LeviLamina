@@ -22,72 +22,86 @@ namespace webrtc {
 class SendSideBandwidthEstimation {
 public:
     // SendSideBandwidthEstimation inner types define
-    enum class UmaState : int {
-        KNoUpdate  = 0,
-        KFirstDone = 1,
-        KDone      = 2,
+    enum class UmaState : LL_PLATVAL_CA(int, uint){
+        kNoUpdate  = 0,
+        kFirstDone = 1,
+        kDone      = 2,
     };
 
 public:
     // member variables
     // NOLINTBEGIN
-    ::ll::UntypedStorage<8, 8>   mUnk2749da;
-    ::ll::UntypedStorage<8, 432> mUnk1826b7;
-    ::ll::UntypedStorage<8, 40>  mUnkf77f60;
-    ::ll::UntypedStorage<4, 4>   mUnkfca5e3;
-    ::ll::UntypedStorage<4, 4>   mUnka67b68;
-    ::ll::UntypedStorage<8, 16>  mUnkfc0450;
-    ::ll::UntypedStorage<8, 8>   mUnk6de69d;
-    ::ll::UntypedStorage<8, 8>   mUnk4190b2;
-    ::ll::UntypedStorage<8, 8>   mUnkef9cfe;
-    ::ll::UntypedStorage<8, 8>   mUnk4cdf1e;
-    ::ll::UntypedStorage<8, 8>   mUnk8fa63a;
-    ::ll::UntypedStorage<1, 1>   mUnkb2e76f;
-    ::ll::UntypedStorage<8, 8>   mUnkf9e06f;
-    ::ll::UntypedStorage<8, 8>   mUnk296a49;
-    ::ll::UntypedStorage<1, 1>   mUnkb45380;
-    ::ll::UntypedStorage<1, 1>   mUnk78fbbb;
-    ::ll::UntypedStorage<8, 8>   mUnk5de9da;
-    ::ll::UntypedStorage<8, 8>   mUnk35a36d;
-    ::ll::UntypedStorage<8, 8>   mUnkdc28fe;
-    ::ll::UntypedStorage<8, 8>   mUnk9a4167;
-    ::ll::UntypedStorage<8, 8>   mUnk9d57d4;
-    ::ll::UntypedStorage<4, 4>   mUnk6ef5a0;
-    ::ll::UntypedStorage<8, 8>   mUnkb76c59;
-    ::ll::UntypedStorage<4, 4>   mUnkc84f31;
-    ::ll::UntypedStorage<4, 4>   mUnk143d20;
-    ::ll::UntypedStorage<8, 32>  mUnkfb0dce;
-    ::ll::UntypedStorage<8, 8>   mUnkab88db;
-    ::ll::UntypedStorage<8, 8>   mUnk18d152;
-    ::ll::UntypedStorage<4, 4>   mUnkf15cc2;
-    ::ll::UntypedStorage<4, 4>   mUnkbd5b57;
-    ::ll::UntypedStorage<8, 8>   mUnkecd72b;
-    ::ll::UntypedStorage<8, 8>   mUnkd41d7e;
-    ::ll::UntypedStorage<4, 4>   mUnk762e5c;
-    ::ll::UntypedStorage<8, 80>  mUnkf3243e;
+    ::ll::UntypedStorage<8, 8>                       mUnkc26c86;
+    ::ll::UntypedStorage<8, LL_PLATVAL_CA(432, 384)> mUnk5e6785;
+    ::ll::UntypedStorage<8, LL_PLATVAL_CA(40, 48)>   mUnk589a89;
+    ::ll::UntypedStorage<4, 4>                       mUnka6e362;
+    ::ll::UntypedStorage<4, 4>                       mUnke1d1f5;
+    ::ll::UntypedStorage<8, 16>                      mUnkad2788;
+    ::ll::UntypedStorage<8, 8>                       mUnk98a023;
+    ::ll::UntypedStorage<8, 8>                       mUnkcef80d;
+    ::ll::UntypedStorage<8, 8>                       mUnk1ec688;
+    ::ll::UntypedStorage<8, 8>                       mUnk3c6abd;
+    ::ll::UntypedStorage<8, 8>                       mUnk9457ca;
+    ::ll::UntypedStorage<1, 1>                       mUnkb2e76f;
+    ::ll::UntypedStorage<8, 8>                       mUnkee8432;
+    ::ll::UntypedStorage<8, 8>                       mUnkfa634d;
+    ::ll::UntypedStorage<1, 1>                       mUnkbf7028;
+    ::ll::UntypedStorage<1, 1>                       mUnk71e8ed;
+    ::ll::UntypedStorage<8, 8>                       mUnkca10b3;
+    ::ll::UntypedStorage<8, 8>                       mUnkca41c4;
+    ::ll::UntypedStorage<8, 8>                       mUnkc16c8c;
+    ::ll::UntypedStorage<8, 8>                       mUnk7619a5;
+    ::ll::UntypedStorage<8, 8>                       mUnk4f0d7a;
+    ::ll::UntypedStorage<4, 4>                       mUnk6f6298;
+    ::ll::UntypedStorage<8, 8>                       mUnka851aa;
+    ::ll::UntypedStorage<4, 4>                       mUnkb35bc0;
+    ::ll::UntypedStorage<4, 4>                       mUnk8f9e7b;
+    ::ll::UntypedStorage<8, LL_PLATVAL_CA(32, 24)>   mUnk910438;
+    ::ll::UntypedStorage<8, 8>                       mUnk35abd0;
+    ::ll::UntypedStorage<8, 8>                       mUnk849013;
+    ::ll::UntypedStorage<4, 4>                       mUnk2e180a;
+    ::ll::UntypedStorage<4, 4>                       mUnke5d67c;
+    ::ll::UntypedStorage<8, 8>                       mUnk8bb702;
+    ::ll::UntypedStorage<8, 8>                       mUnk9018fd;
+    ::ll::UntypedStorage<4, 4>                       mUnk805260;
+    ::ll::UntypedStorage<8, LL_PLATVAL_CA(80, 64)>   mUnk43224a;
     // NOLINTEND
-
-public:
-    // prevent constructor by default
-    SendSideBandwidthEstimation& operator=(SendSideBandwidthEstimation const&);
-    SendSideBandwidthEstimation(SendSideBandwidthEstimation const&);
-    SendSideBandwidthEstimation();
 
 public:
     // member functions
     // NOLINTBEGIN
+    MCNAPI
+    SendSideBandwidthEstimation(::webrtc::FieldTrialsView const* key_value_config, ::webrtc::RtcEventLog* event_log);
+
+    MCNAPI ~SendSideBandwidthEstimation();
+
+#if defined(LL_PLAT_A)
+    MCNAPI void ApplyTargetLimits(::webrtc::Timestamp at_time);
+#endif
+
     MCNAPI int GetMinBitrate() const;
 
+#if defined(LL_PLAT_A)
+    MCNAPI ::webrtc::DataRate GetUpperLimit() const;
+
+    MCNAPI bool IsInStartPhase(::webrtc::Timestamp at_time) const;
+#endif
+
     MCNAPI bool IsRttAboveLimit() const;
+
+#if defined(LL_PLAT_A)
+    MCNAPI bool LossBasedBandwidthEstimatorV2Enabled() const;
+
+    MCNAPI bool LossBasedBandwidthEstimatorV2ReadyForUse() const;
+
+    MCNAPI void MaybeLogLossBasedEvent(::webrtc::Timestamp at_time);
+#endif
 
     MCNAPI void MaybeLogLowBitrateWarning(::webrtc::DataRate bitrate, ::webrtc::Timestamp at_time);
 
     MCNAPI void OnRouteChange();
 
     MCNAPI void OnSentPacket(::webrtc::SentPacket const& sent_packet);
-
-    MCNAPI
-    SendSideBandwidthEstimation(::webrtc::FieldTrialsView const* key_value_config, ::webrtc::RtcEventLog* event_log);
 
     MCNAPI void SetAcknowledgedRate(::std::optional<::webrtc::DataRate> acknowledged_rate, ::webrtc::Timestamp at_time);
 
@@ -113,6 +127,10 @@ public:
         bool in_alr
     );
 
+#if defined(LL_PLAT_A)
+    MCNAPI void UpdateMinHistory(::webrtc::Timestamp at_time);
+#endif
+
     MCNAPI void UpdatePacketsLost(int64 packets_lost, int64 number_of_packets, ::webrtc::Timestamp at_time);
 
     MCNAPI void UpdatePropagationRtt(::webrtc::Timestamp at_time, ::webrtc::TimeDelta propagation_rtt);
@@ -128,20 +146,31 @@ public:
     MCNAPI ::webrtc::LossBasedState loss_based_state() const;
 
     MCNAPI ::webrtc::DataRate target_rate() const;
+    // NOLINTEND
 
-    MCNAPI ~SendSideBandwidthEstimation();
+public:
+    // special member functions without symbols
+    // NOLINTBEGIN
+    SendSideBandwidthEstimation() = default;
+    // NOLINTEND
+
+public:
+    // prevent constructor by default
+    // NOLINTBEGIN
+    SendSideBandwidthEstimation& operator=(SendSideBandwidthEstimation const&);
+    SendSideBandwidthEstimation(SendSideBandwidthEstimation const&);
     // NOLINTEND
 
 public:
     // constructor thunks
     // NOLINTBEGIN
-    MCNAPI void* $ctor(::webrtc::FieldTrialsView const* key_value_config, ::webrtc::RtcEventLog* event_log);
+    MCNAPI void* $constructor(::webrtc::FieldTrialsView const* key_value_config, ::webrtc::RtcEventLog* event_log);
     // NOLINTEND
 
 public:
     // destructor thunk
     // NOLINTBEGIN
-    MCNAPI void $dtor();
+    MCNAPI void $destructor();
     // NOLINTEND
 };
 

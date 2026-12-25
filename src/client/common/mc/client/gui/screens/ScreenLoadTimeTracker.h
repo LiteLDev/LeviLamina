@@ -16,34 +16,48 @@ class ScreenLoadTimeTracker : public ::Bedrock::EnableNonOwnerReferences {
 public:
     // member variables
     // NOLINTBEGIN
-    ::ll::TypedStorage<8, 336, ::TaskGroup>                      mTaskGroup;
-    ::ll::TypedStorage<8, 8, ::IUIEventTelemetry&>               mEventing;
-    ::ll::TypedStorage<4, 4, uint>                               mUserId;
-    ::ll::TypedStorage<8, 16, ::Bedrock::Threading::Async<void>> mCurrentTracker;
+    ::TaskGroup                       mTaskGroup;
+    ::IUIEventTelemetry&              mEventing;
+    uint                              mUserId;
+    ::Bedrock::Threading::Async<void> mCurrentTracker;
     // NOLINTEND
-
-public:
-    // prevent constructor by default
-    ScreenLoadTimeTracker& operator=(ScreenLoadTimeTracker const&);
-    ScreenLoadTimeTracker(ScreenLoadTimeTracker const&);
-    ScreenLoadTimeTracker();
 
 public:
     // virtual functions
     // NOLINTBEGIN
-    virtual ~ScreenLoadTimeTracker() /*override*/ = default;
+    virtual ~ScreenLoadTimeTracker() /*override*/;
     // NOLINTEND
 
 public:
     // member functions
     // NOLINTBEGIN
     MCNAPI explicit ScreenLoadTimeTracker(::IUIEventTelemetry& eventing);
+
+#if defined(LL_PLAT_A)
+    MCNAPI void setLocalUserId(uint const& userId);
+#endif
+    // NOLINTEND
+
+public:
+    // prevent constructor by default
+    // NOLINTBEGIN
+    ScreenLoadTimeTracker& operator=(ScreenLoadTimeTracker const&);
+    ScreenLoadTimeTracker();
+    ScreenLoadTimeTracker(ScreenLoadTimeTracker const&);
     // NOLINTEND
 
 public:
     // constructor thunks
     // NOLINTBEGIN
-    MCNAPI void* $ctor(::IUIEventTelemetry& eventing);
+    MCNAPI void* $constructor(::IUIEventTelemetry& eventing);
+    // NOLINTEND
+
+public:
+    // destructor thunk
+    // NOLINTBEGIN
+#if defined(LL_PLAT_A)
+    MCNAPI void $destructor();
+#endif
     // NOLINTEND
 
 public:

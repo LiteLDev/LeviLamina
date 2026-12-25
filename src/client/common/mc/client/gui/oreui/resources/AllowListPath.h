@@ -11,14 +11,10 @@ class AllowListPath {
 public:
     // member variables
     // NOLINTBEGIN
-    ::ll::TypedStorage<8, 32, ::std::string> mID;
-    ::ll::TypedStorage<8, 32, ::std::string> mURL;
-    ::ll::TypedStorage<8, 32, ::Core::Path>  mResourcePath;
+    ::std::string mID;
+    ::std::string mURL;
+    ::Core::Path  mResourcePath;
     // NOLINTEND
-
-public:
-    // prevent constructor by default
-    AllowListPath();
 
 public:
     // member functions
@@ -27,11 +23,31 @@ public:
 
     MCNAPI AllowListPath(::std::string id, ::Core::Path path);
 
-    MCNAPI ::OreUI::AllowListPath& operator=(::OreUI::AllowListPath&&);
+    MCNAPI ~AllowListPath();
 
+#if defined(LL_PLAT_C)
     MCNAPI ::OreUI::AllowListPath& operator=(::OreUI::AllowListPath const&);
 
-    MCNAPI ~AllowListPath();
+    MCNAPI ::OreUI::AllowListPath& operator=(::OreUI::AllowListPath&&);
+#endif
+
+#if defined(LL_PLAT_A)
+    MCNAPI ::std::string const& url() const;
+#endif
+    // NOLINTEND
+
+public:
+    // special member functions without symbols
+    // NOLINTBEGIN
+    AllowListPath() = default;
+    // NOLINTEND
+
+public:
+    // prevent constructor by default
+    // NOLINTBEGIN
+#if defined(LL_PLAT_A)
+    AllowListPath& operator=(AllowListPath const&);
+#endif
     // NOLINTEND
 
 public:
@@ -43,15 +59,15 @@ public:
 public:
     // constructor thunks
     // NOLINTBEGIN
-    MCNAPI void* $ctor(::OreUI::AllowListPath const&);
+    MCNAPI void* $constructor(::OreUI::AllowListPath const&);
 
-    MCNAPI void* $ctor(::std::string id, ::Core::Path path);
+    MCNAPI void* $constructor(::std::string id, ::Core::Path path);
     // NOLINTEND
 
 public:
     // destructor thunk
     // NOLINTBEGIN
-    MCNAPI void $dtor();
+    MCNAPI void $destructor();
     // NOLINTEND
 };
 

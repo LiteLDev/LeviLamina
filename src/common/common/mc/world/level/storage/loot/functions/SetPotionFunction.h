@@ -18,7 +18,7 @@ class SetPotionFunction : public ::LootItemFunction {
 public:
     // member variables
     // NOLINTBEGIN
-    ::ll::TypedStorage<8, 32, ::std::string> mPotionName;
+    ::std::string mPotionName;
     // NOLINTEND
 
 public:
@@ -27,6 +27,28 @@ public:
     virtual ::LootItemFunction::FunctionType getFunctionType() const /*override*/;
 
     virtual void applyPreVersion(::ItemStackBase& item, ::Random&, ::LootTableContext&) /*override*/;
+
+    virtual ~SetPotionFunction() /*override*/ = default;
+    // NOLINTEND
+
+public:
+    // member functions
+    // NOLINTBEGIN
+#if defined(LL_PLAT_A)
+    MCNAPI ::std::string const& getPotionName() const;
+#endif
+    // NOLINTEND
+
+public:
+    // special member functions without symbols
+    // NOLINTBEGIN
+    SetPotionFunction(::std::vector<::std::unique_ptr<::LootItemCondition>>&, ::std::string);
+    // NOLINTEND
+
+public:
+    // prevent constructor by default
+    // NOLINTBEGIN
+    SetPotionFunction();
     // NOLINTEND
 
 public:
@@ -37,13 +59,19 @@ public:
     // NOLINTEND
 
 public:
+    // destructor thunk
+    // NOLINTBEGIN
+#if defined(LL_PLAT_A)
+    MCNAPI void $destructor();
+#endif
+    // NOLINTEND
+
+public:
     // virtual function thunks
     // NOLINTBEGIN
     MCNAPI ::LootItemFunction::FunctionType $getFunctionType() const;
 
     MCNAPI void $applyPreVersion(::ItemStackBase& item, ::Random&, ::LootTableContext&);
-
-
     // NOLINTEND
 
 public:

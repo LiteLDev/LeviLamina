@@ -9,6 +9,7 @@ struct EducationMetadata;
 // clang-format on
 
 namespace EducationMetadataUtils {
+
 // functions
 // NOLINTBEGIN
 MCNAPI ::EducationMetadata

@@ -11,8 +11,20 @@ struct ItemStopUseOnEvent {
 public:
     // member variables
     // NOLINTBEGIN
-    ::ll::TypedStorage<8, 128, ::ItemInstance> mItemInstance;
-    ::ll::TypedStorage<8, 24, ::WeakEntityRef> mActor;
-    ::ll::TypedStorage<4, 12, ::BlockPos>      mBlockPosition;
+    ::ItemInstance  mItemInstance;
+    ::WeakEntityRef mActor;
+    ::BlockPos      mBlockPosition;
+    // NOLINTEND
+
+public:
+    // member functions
+    // NOLINTBEGIN
+    MCNAPI ~ItemStopUseOnEvent();
+    // NOLINTEND
+
+public:
+    // destructor thunk
+    // NOLINTBEGIN
+    MCNAPI void $destructor();
     // NOLINTEND
 };

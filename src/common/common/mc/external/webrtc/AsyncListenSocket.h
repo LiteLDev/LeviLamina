@@ -4,10 +4,10 @@
 
 // auto generated inclusion list
 #include "mc/external/sigslot/has_slots.h"
-#include "mc/external/sigslot/single_threaded.h"
 
 // auto generated forward declare list
 // clang-format off
+namespace sigslot { class single_threaded; }
 namespace webrtc { class SocketAddress; }
 // clang-format on
 
@@ -17,21 +17,15 @@ class AsyncListenSocket : public ::sigslot::has_slots<::sigslot::single_threaded
 public:
     // AsyncListenSocket inner types define
     enum class State : int {
-        KClosed = 0,
-        KBound  = 1,
+        kClosed = 0,
+        kBound  = 1,
     };
 
 public:
     // member variables
     // NOLINTBEGIN
-    ::ll::UntypedStorage<8, 48> mUnka144b7;
+    ::ll::UntypedStorage<8, LL_PLATVAL_CA(48, 56)> mUnk519637;
     // NOLINTEND
-
-public:
-    // prevent constructor by default
-    AsyncListenSocket& operator=(AsyncListenSocket const&);
-    AsyncListenSocket(AsyncListenSocket const&);
-    AsyncListenSocket();
 
 public:
     // virtual functions
@@ -44,9 +38,17 @@ public:
     // NOLINTEND
 
 public:
+    // prevent constructor by default
+    // NOLINTBEGIN
+    AsyncListenSocket& operator=(AsyncListenSocket const&);
+    AsyncListenSocket();
+    AsyncListenSocket(AsyncListenSocket const&);
+    // NOLINTEND
+
+public:
     // destructor thunk
     // NOLINTBEGIN
-    MCNAPI void $dtor();
+    MCNAPI void $destructor();
     // NOLINTEND
 
 public:

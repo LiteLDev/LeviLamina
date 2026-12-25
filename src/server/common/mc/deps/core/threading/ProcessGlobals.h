@@ -8,6 +8,7 @@ struct XTaskQueueObject;
 // clang-format on
 
 namespace ProcessGlobals {
+
 // static variables
 // NOLINTBEGIN
 MCNAPI ::std::atomic<::XTaskQueueObject*>& g_defaultProcessQueue();

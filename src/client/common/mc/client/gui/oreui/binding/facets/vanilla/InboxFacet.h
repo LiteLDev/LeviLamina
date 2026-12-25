@@ -4,7 +4,6 @@
 
 // auto generated inclusion list
 #include "mc/client/gui/oreui/binding/FacetBase_DEPRECATED.h"
-#include "mc/client/gui/oreui/binding/facets/vanilla/data/MessageButton.h"
 #include "mc/client/gui/oreui/binding/facets/vanilla/data/MessageGamedrop.h"
 #include "mc/client/gui/oreui/binding/facets/vanilla/data/SentimentQuestion.h"
 #include "mc/client/gui/oreui/resources/AllowListPath.h"
@@ -14,17 +13,19 @@
 
 // auto generated forward declare list
 // clang-format off
+class DateManager;
 class IClientInstance;
 class IEntitlementManager;
 class PlayerMessagingService;
 class RealmsAPI;
-namespace Invites { struct Invite; }
 namespace OreUI { class IResourceAllowList; }
 namespace OreUI { class InboxSession; }
+namespace OreUI { struct MessageButton; }
 namespace OreUI { struct MessageImage; }
 namespace OreUI { struct MessageItem; }
 namespace Realms { class InvitesService; }
 namespace Realms { class RealmsList; }
+struct MessageData;
 // clang-format on
 
 namespace OreUI {
@@ -33,70 +34,125 @@ class InboxFacet : public ::OreUI::FacetBase_DEPRECATED<::OreUI::InboxFacet> {
 public:
     // InboxFacet inner types declare
     // clang-format off
-    struct InboxMessageData;
     struct FacetInboxCategoryData;
+    struct InboxMessageData;
     struct InboxSettings;
     // clang-format on
 
     // InboxFacet inner types define
+    struct FacetInboxCategoryData {
+    public:
+        // member variables
+        // NOLINTBEGIN
+        ::std::string          mName;
+        ::std::string          mNameLoc;
+        uint64                 mUnreadCount;
+        ::OreUI::AllowListPath mImageUrl;
+        // NOLINTEND
+
+    public:
+        // member functions
+        // NOLINTBEGIN
+        MCNAPI ~FacetInboxCategoryData();
+        // NOLINTEND
+
+    public:
+        // destructor thunk
+        // NOLINTBEGIN
+        MCNAPI void $destructor();
+        // NOLINTEND
+    };
+
     struct InboxMessageData {
     public:
         // member variables
         // NOLINTBEGIN
-        ::ll::TypedStorage<8, 32, ::std::string>                               mId;
-        ::ll::TypedStorage<8, 32, ::std::string>                               mWorldId;
-        ::ll::TypedStorage<8, 8, int64>                                        mDateReceived;
-        ::ll::TypedStorage<8, 32, ::std::string>                               mDateString;
-        ::ll::TypedStorage<8, 32, ::std::string>                               mTitle;
-        ::ll::TypedStorage<8, 40, ::std::optional<::std::string>>              mSubtitle;
-        ::ll::TypedStorage<8, 32, ::std::string>                               mWorldName;
-        ::ll::TypedStorage<8, 32, ::std::string>                               mSender;
-        ::ll::TypedStorage<8, 32, ::std::string>                               mSenderXuid;
-        ::ll::TypedStorage<8, 32, ::std::string>                               mContent;
-        ::ll::TypedStorage<8, 32, ::std::string>                               mInvitationId;
-        ::ll::TypedStorage<8, 32, ::std::string>                               mInstanceId;
-        ::ll::TypedStorage<8, 32, ::std::string>                               mInboxCategory;
-        ::ll::TypedStorage<8, 32, ::std::string>                               mReportId;
-        ::ll::TypedStorage<8, 32, ::std::string>                               mSurface;
-        ::ll::TypedStorage<8, 32, ::std::string>                               mTemplate;
-        ::ll::TypedStorage<8, 16, ::std::optional<double>>                     mDaysLeft;
-        ::ll::TypedStorage<1, 1, bool>                                         mRead;
-        ::ll::TypedStorage<8, 24, ::std::vector<::OreUI::MessageImage>>        mImages;
-        ::ll::TypedStorage<8, 24, ::std::vector<::OreUI::MessageButton>>       mButtons;
-        ::ll::TypedStorage<8, 24, ::std::vector<::OreUI::MessageItem>>         mItems;
-        ::ll::TypedStorage<8, 232, ::std::optional<::OreUI::MessageGamedrop>>  mGamedrop;
-        ::ll::TypedStorage<8, 40, ::std::optional<::OreUI::SentimentQuestion>> mSentimentQuestion;
-        ::ll::TypedStorage<8, 40, ::std::optional<::std::string>>              mGiftId;
-        ::ll::TypedStorage<4, 4, ::Invites::Invite::InvitationType>            mInvitationType;
-        ::ll::TypedStorage<4, 4, ::Invites::Invite::InvitationStatus>          mInvitationStatus;
-        ::ll::TypedStorage<1, 1, ::PlayerMessaging::MessageStyle>              mStyle;
+        ::std::string                               mId;
+        ::std::string                               mWorldId;
+        int64                                       mDateReceived;
+        ::std::string                               mDateString;
+        ::std::string                               mTitle;
+        ::std::optional<::std::string>              mSubtitle;
+        ::std::string                               mWorldName;
+        ::std::string                               mSender;
+        ::std::string                               mSenderXuid;
+        ::std::string                               mContent;
+        ::std::string                               mInvitationId;
+        ::std::string                               mInstanceId;
+        ::std::string                               mInboxCategory;
+        ::std::string                               mReportId;
+        ::std::string                               mSurface;
+        ::std::string                               mTemplate;
+        ::std::optional<double>                     mDaysLeft;
+        bool                                        mRead;
+        ::std::vector<::OreUI::MessageImage>        mImages;
+        ::std::vector<::OreUI::MessageButton>       mButtons;
+        ::std::vector<::OreUI::MessageItem>         mItems;
+        ::std::optional<::OreUI::MessageGamedrop>   mGamedrop;
+        ::std::optional<::OreUI::SentimentQuestion> mSentimentQuestion;
+        ::std::optional<::std::string>              mGiftId;
+        ::Invites::Invite::InvitationType           mInvitationType;
+        ::Invites::Invite::InvitationStatus         mInvitationStatus;
+        ::PlayerMessaging::MessageStyle             mStyle;
         // NOLINTEND
-
-    public:
-        // prevent constructor by default
-        InboxMessageData();
 
     public:
         // member functions
         // NOLINTBEGIN
         MCNAPI explicit InboxMessageData(::Invites::Invite const& invite);
+
+        MCNAPI InboxMessageData(::OreUI::InboxFacet::InboxMessageData const&);
+
+        MCNAPI InboxMessageData(::OreUI::InboxFacet::InboxMessageData&&);
+
+        MCNAPI ~InboxMessageData();
+
+        MCNAPI ::OreUI::InboxFacet::InboxMessageData& operator=(::OreUI::InboxFacet::InboxMessageData&&);
+        // NOLINTEND
+
+    public:
+        // special member functions without symbols
+        // NOLINTBEGIN
+#if defined(LL_PLAT_C)
+        InboxMessageData(
+            ::MessageData const&,
+            ::Bedrock::NotNullNonOwnerPtr<::OreUI::IResourceAllowList>,
+            ::Bedrock::NonOwnerPointer<::DateManager const>,
+            ::Bedrock::NotNullNonOwnerPtr<::IClientInstance>
+        );
+#endif
+
+#if defined(LL_PLAT_A)
+        InboxMessageData(
+            ::MessageData const&,
+            ::Bedrock::NotNullNonOwnerPtr<::OreUI::IResourceAllowList>,
+            ::Bedrock::NonOwnerPointer<::DateManager const>,
+            ::Bedrock::NotNullNonOwnerPtr<::IClientInstance> const
+        );
+#endif
+        // NOLINTEND
+
+    public:
+        // prevent constructor by default
+        // NOLINTBEGIN
+        InboxMessageData& operator=(InboxMessageData const&);
+        InboxMessageData();
         // NOLINTEND
 
     public:
         // constructor thunks
         // NOLINTBEGIN
-        MCNAPI void* $ctor(::Invites::Invite const& invite);
-        // NOLINTEND
-    };
+        MCNAPI void* $constructor(::Invites::Invite const& invite);
 
-    struct FacetInboxCategoryData {
+        MCNAPI void* $constructor(::OreUI::InboxFacet::InboxMessageData const&);
+
+        MCNAPI void* $constructor(::OreUI::InboxFacet::InboxMessageData&&);
+        // NOLINTEND
+
     public:
-        // member variables
+        // destructor thunk
         // NOLINTBEGIN
-        ::ll::TypedStorage<8, 32, ::std::string>          mName;
-        ::ll::TypedStorage<8, 32, ::std::string>          mNameLoc;
-        ::ll::TypedStorage<8, 8, uint64>                  mUnreadCount;
-        ::ll::TypedStorage<8, 96, ::OreUI::AllowListPath> mImageUrl;
+        MCNAPI void $destructor();
         // NOLINTEND
     };
 
@@ -104,11 +160,11 @@ public:
     public:
         // member variables
         // NOLINTBEGIN
-        ::ll::TypedStorage<1, 1, bool> mShowMessageBadges;
-        ::ll::TypedStorage<1, 1, bool> mShowInvitesBadges;
-        ::ll::TypedStorage<1, 1, bool> mShowOnlyFriendInvites;
-        ::ll::TypedStorage<1, 1, bool> mDirty;
-        ::ll::TypedStorage<1, 1, bool> mSaved;
+        bool mShowMessageBadges;
+        bool mShowInvitesBadges;
+        bool mShowOnlyFriendInvites;
+        bool mDirty;
+        bool mSaved;
         // NOLINTEND
 
     public:
@@ -125,18 +181,14 @@ public:
 public:
     // member variables
     // NOLINTBEGIN
-    ::ll::TypedStorage<8, 16, ::std::shared_ptr<::OreUI::InboxSession>> mInboxSession;
-    ::ll::TypedStorage<1, 1, bool>                                      mMarketplacePassSubscriber;
+    ::std::shared_ptr<::OreUI::InboxSession> mInboxSession;
+    bool                                     mMarketplacePassSubscriber;
     // NOLINTEND
-
-public:
-    // prevent constructor by default
-    InboxFacet();
 
 public:
     // virtual functions
     // NOLINTBEGIN
-    virtual ~InboxFacet() /*override*/ = default;
+    virtual ~InboxFacet() /*override*/;
 
     virtual bool update() /*override*/;
     // NOLINTEND
@@ -189,15 +241,30 @@ public:
     // NOLINTEND
 
 public:
+    // prevent constructor by default
+    // NOLINTBEGIN
+    InboxFacet();
+    // NOLINTEND
+
+public:
+    // static functions
+    // NOLINTBEGIN
+#if defined(LL_PLAT_A)
+    MCNAPI static bool
+    InviteSort(::OreUI::InboxFacet::InboxMessageData const& f1, ::OreUI::InboxFacet::InboxMessageData const& f2);
+#endif
+    // NOLINTEND
+
+public:
     // static variables
     // NOLINTBEGIN
-    MCNAPI static ::std::add_lvalue_reference_t<char const[]> NAME();
+    MCNAPI static ::std::add_lvalue_reference_t<char const[14]> NAME();
     // NOLINTEND
 
 public:
     // constructor thunks
     // NOLINTBEGIN
-    MCNAPI void* $ctor(
+    MCNAPI void* $constructor(
         ::IClientInstance&                                         client,
         ::std::weak_ptr<::RealmsAPI>                               realmsApi,
         ::std::shared_ptr<::Realms::RealmsList>                    realmsList,
@@ -209,9 +276,25 @@ public:
     // NOLINTEND
 
 public:
+    // destructor thunk
+    // NOLINTBEGIN
+#if defined(LL_PLAT_A)
+    MCNAPI void $destructor();
+#endif
+    // NOLINTEND
+
+public:
     // virtual function thunks
     // NOLINTBEGIN
     MCNAPI bool $update();
+    // NOLINTEND
+
+public:
+    // vftables
+    // NOLINTBEGIN
+#if defined(LL_PLAT_A)
+    MCNAPI static void** $vftable();
+#endif
     // NOLINTEND
 };
 

@@ -13,12 +13,18 @@ class InputEventQueue {
 public:
     // member variables
     // NOLINTBEGIN
-    ::ll::TypedStorage<8, 40, ::std::queue<::InputEvent, ::std::deque<::InputEvent>>> mQueue;
+    ::std::queue<::InputEvent, ::std::deque<::InputEvent>> mQueue;
     // NOLINTEND
 
 public:
     // member functions
     // NOLINTBEGIN
+#if defined(LL_PLAT_A)
+    MCNAPI InputEventQueue();
+
+    MCNAPI ~InputEventQueue();
+#endif
+
     MCNAPI void enqueueButton(
         uint          id,
         ::ButtonState state,
@@ -57,5 +63,31 @@ public:
     );
 
     MCNAPI void enqueuePointerLocationWithId(int id, short x, short y, bool updateActionPointer);
+    // NOLINTEND
+
+public:
+    // special member functions without symbols
+    // NOLINTBEGIN
+#if defined(LL_PLAT_C)
+    InputEventQueue() = default;
+
+    ~InputEventQueue() = default;
+#endif
+    // NOLINTEND
+
+public:
+    // constructor thunks
+    // NOLINTBEGIN
+#if defined(LL_PLAT_A)
+    MCNAPI void* $constructor();
+#endif
+    // NOLINTEND
+
+public:
+    // destructor thunk
+    // NOLINTBEGIN
+#if defined(LL_PLAT_A)
+    MCNAPI void $destructor();
+#endif
     // NOLINTEND
 };

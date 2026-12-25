@@ -3,10 +3,28 @@
 #include "mc/_HeaderOutputPredefine.h"
 
 // auto generated inclusion list
+#if !defined(LL_PLAT_A)
+#include "mc/deps/core/math/Vec3.h"
+#include "mc/deps/core/string/HashedString.h"
+#endif
 #include "mc/deps/json/Value.h"
 #include "mc/server/commands/Command.h"
+#if !defined(LL_PLAT_A)
+#include "mc/server/commands/CommandFlag.h"
+#include "mc/server/commands/CommandPermissionLevel.h"
+#include "mc/server/commands/CommandPosition.h"
+#include "mc/server/commands/CommandSelectionOrder.h"
+#include "mc/server/commands/CommandSelectionType.h"
+#endif
 #include "mc/server/commands/CommandSelector.h"
+#if !defined(LL_PLAT_A)
+#include "mc/server/commands/CommandSelectorBase.h"
+#include "mc/world/actor/ActorDefinitionIdentifier.h"
+#endif
 #include "mc/world/actor/ai/util/BossBarColor.h"
+#if !defined(LL_PLAT_A)
+#include "mc/world/actor/selectors/InvertableFilter.h"
+#endif
 
 // auto generated forward declare list
 // clang-format off
@@ -45,21 +63,27 @@ public:
 public:
     // member variables
     // NOLINTBEGIN
-    ::ll::TypedStorage<4, 4, ::BossbarCommand::BossbarAction>    mAction;
-    ::ll::TypedStorage<4, 4, ::BossbarCommand::BossbarGetOption> mGetOption;
-    ::ll::TypedStorage<4, 4, ::BossbarCommand::BossbarSetOption> mSetOption;
-    ::ll::TypedStorage<8, 32, ::std::string>                     mId;
-    ::ll::TypedStorage<8, 16, ::Json::Value>                     mName;
-    ::ll::TypedStorage<1, 1, ::BossBarColor>                     mColor;
-    ::ll::TypedStorage<4, 4, int>                                mMax;
-    ::ll::TypedStorage<8, 200, ::CommandSelector<::Player>>      mTargets;
-    ::ll::TypedStorage<4, 4, int>                                mValue;
-    ::ll::TypedStorage<1, 1, bool>                               mVisible;
+    ::BossbarCommand::BossbarAction    mAction;
+    ::BossbarCommand::BossbarGetOption mGetOption;
+    ::BossbarCommand::BossbarSetOption mSetOption;
+    ::std::string                      mId;
+    ::Json::Value                      mName;
+    ::BossBarColor                     mColor;
+    int                                mMax;
+    ::CommandSelector<::Player>        mTargets;
+    int                                mValue;
+    bool                               mVisible;
     // NOLINTEND
 
 public:
     // virtual functions
     // NOLINTBEGIN
     virtual void execute(::CommandOrigin const&, ::CommandOutput&) const /*override*/;
+    // NOLINTEND
+
+public:
+    // special member functions without symbols
+    // NOLINTBEGIN
+    BossbarCommand() = default;
     // NOLINTEND
 };

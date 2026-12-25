@@ -23,23 +23,17 @@ public:
 public:
     // member variables
     // NOLINTBEGIN
-    ::ll::TypedStorage<8, 8, ::Container&>                                     mBackingContainer;
-    ::ll::TypedStorage<4, 4, ::SparseContainerBackingSetType const>            mBackingSetType;
-    ::ll::TypedStorage<8, 64, ::std::unordered_map<int, ::ItemStack>>          mItems;
-    ::ll::TypedStorage<8, 8, ::std::unique_ptr<::ISparseContainerSetListener>> mSparseContainerSetListener;
-    ::ll::TypedStorage<8, 8, ::std::unique_ptr<::IPlayerContainerSetter>>      mPlayerSetter;
+    ::Container&                                     mBackingContainer;
+    ::SparseContainerBackingSetType const            mBackingSetType;
+    ::std::unordered_map<int, ::ItemStack>           mItems;
+    ::std::unique_ptr<::ISparseContainerSetListener> mSparseContainerSetListener;
+    ::std::unique_ptr<::IPlayerContainerSetter>      mPlayerSetter;
     // NOLINTEND
-
-public:
-    // prevent constructor by default
-    SimpleSparseContainer& operator=(SimpleSparseContainer const&);
-    SimpleSparseContainer(SimpleSparseContainer const&);
-    SimpleSparseContainer();
 
 public:
     // virtual functions
     // NOLINTBEGIN
-    virtual ~SimpleSparseContainer() /*override*/ = default;
+    virtual ~SimpleSparseContainer() /*override*/;
 
     virtual ::ItemStack const& getItem(int slot) const /*override*/;
 
@@ -65,29 +59,69 @@ public:
 public:
     // member functions
     // NOLINTBEGIN
+#if !defined(LL_PLAT_A)
     MCAPI SimpleSparseContainer(
         ::Container&                                     backingContainer,
         ::SparseContainerBackingSetType                  backingSetType,
         ::std::unique_ptr<::ISparseContainerSetListener> sparseContainerSetListener,
         ::std::unique_ptr<::IPlayerContainerSetter>      playerSetter
     );
+#endif
+
+#if defined(LL_PLAT_A)
+    MCNAPI SimpleSparseContainer(
+        ::Container&                                     backingContainer,
+        ::SparseContainerBackingSetType const            backingSetType,
+        ::std::unique_ptr<::ISparseContainerSetListener> sparseContainerSetListener,
+        ::std::unique_ptr<::IPlayerContainerSetter>      playerSetter
+    );
+
+    MCNAPI void clearItem(int slot);
+#endif
 
     MCNAPI void pushAllToBackingContainer();
 
-#ifdef LL_PLAT_C
+#if !defined(LL_PLAT_S)
     MCNAPI void setCreatedItem(int slot, ::ItemStack const& item);
 #endif
     // NOLINTEND
 
 public:
+    // prevent constructor by default
+    // NOLINTBEGIN
+    SimpleSparseContainer& operator=(SimpleSparseContainer const&);
+    SimpleSparseContainer();
+    SimpleSparseContainer(SimpleSparseContainer const&);
+    // NOLINTEND
+
+public:
     // constructor thunks
     // NOLINTBEGIN
-    MCAPI void* $ctor(
+#if !defined(LL_PLAT_A)
+    MCAPI void* $constructor(
         ::Container&                                     backingContainer,
         ::SparseContainerBackingSetType                  backingSetType,
         ::std::unique_ptr<::ISparseContainerSetListener> sparseContainerSetListener,
         ::std::unique_ptr<::IPlayerContainerSetter>      playerSetter
     );
+#endif
+
+#if defined(LL_PLAT_A)
+    MCNAPI void* $constructor(
+        ::Container&                                     backingContainer,
+        ::SparseContainerBackingSetType const            backingSetType,
+        ::std::unique_ptr<::ISparseContainerSetListener> sparseContainerSetListener,
+        ::std::unique_ptr<::IPlayerContainerSetter>      playerSetter
+    );
+#endif
+    // NOLINTEND
+
+public:
+    // destructor thunk
+    // NOLINTBEGIN
+#if defined(LL_PLAT_A)
+    MCNAPI void $destructor();
+#endif
     // NOLINTEND
 
 public:
@@ -112,15 +146,19 @@ public:
         int                                            count,
         ::std::function<void(int, ::ItemStack const&)> onNetIdChanged
     );
-
-
     // NOLINTEND
 
 public:
     // vftables
     // NOLINTBEGIN
+#if !defined(LL_PLAT_A)
+    MCNAPI static void** $vftableForContainer();
+#endif
+
     MCNAPI static void** $vftableForContainerContentChangeListener();
 
-    MCNAPI static void** $vftableForContainer();
+#if defined(LL_PLAT_A)
+    MCNAPI static void** $vftable();
+#endif
     // NOLINTEND
 };

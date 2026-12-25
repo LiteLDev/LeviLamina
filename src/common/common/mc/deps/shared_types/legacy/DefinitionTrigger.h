@@ -17,24 +17,31 @@ struct DefinitionTrigger {
 public:
     // member variables
     // NOLINTBEGIN
-    ::ll::TypedStorage<8, 32, ::std::string>                         mEvent;
-    ::ll::TypedStorage<2, 2, ::SharedTypes::Legacy::FilterSubject>   mTarget;
-    ::ll::TypedStorage<8, 48, ::SharedTypes::Legacy::ExpressionNode> mCondition;
+    ::std::string                         mEvent;
+    ::SharedTypes::Legacy::FilterSubject  mTarget;
+    ::SharedTypes::Legacy::ExpressionNode mCondition;
     // NOLINTEND
-
-public:
-    // prevent constructor by default
-    DefinitionTrigger& operator=(DefinitionTrigger const&);
-    DefinitionTrigger();
 
 public:
     // member functions
     // NOLINTBEGIN
-    MCNAPI DefinitionTrigger(::SharedTypes::Legacy::DefinitionTrigger const&);
+#if !defined(LL_PLAT_A)
+    MCAPI DefinitionTrigger(::SharedTypes::Legacy::DefinitionTrigger const&);
+#endif
 
+    LL_PLATVAL_CA(MCAPI, MCNAPI) ~DefinitionTrigger();
+
+#if !defined(LL_PLAT_A)
     MCNAPI bool operator==(::SharedTypes::Legacy::DefinitionTrigger const&) const;
+#endif
+    // NOLINTEND
 
-    MCNAPI ~DefinitionTrigger();
+public:
+    // prevent constructor by default
+    // NOLINTBEGIN
+#if !defined(LL_PLAT_A)
+    DefinitionTrigger& operator=(DefinitionTrigger const&);
+#endif
     // NOLINTEND
 
 public:
@@ -46,13 +53,15 @@ public:
 public:
     // constructor thunks
     // NOLINTBEGIN
-    MCNAPI void* $ctor(::SharedTypes::Legacy::DefinitionTrigger const&);
+#if !defined(LL_PLAT_A)
+    MCAPI void* $constructor(::SharedTypes::Legacy::DefinitionTrigger const&);
+#endif
     // NOLINTEND
 
 public:
     // destructor thunk
     // NOLINTBEGIN
-    MCNAPI void $dtor();
+    LL_PLATVAL_CA(MCAPI, MCNAPI) void $destructor();
     // NOLINTEND
 };
 

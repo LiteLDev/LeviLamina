@@ -8,5 +8,5 @@ enum class PotentSulfurState : int {
     Dormant    = 2,
     Erupting   = 3,
     Continuous = 4,
-    Count      = 5,
+    _count     = 5,
 };

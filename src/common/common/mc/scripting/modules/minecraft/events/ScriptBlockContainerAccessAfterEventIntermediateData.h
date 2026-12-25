@@ -8,6 +8,7 @@
 
 // auto generated forward declare list
 // clang-format off
+class Actor;
 class Dimension;
 // clang-format on
 
@@ -17,17 +18,61 @@ struct ScriptBlockContainerAccessAfterEventIntermediateData {
 public:
     // member variables
     // NOLINTBEGIN
-    ::ll::TypedStorage<8, 8, ::Dimension&>                                                mDimension;
-    ::ll::TypedStorage<4, 12, ::BlockPos const>                                           mPos;
-    ::ll::TypedStorage<8, 104, ::std::optional<::ScriptModuleMinecraft::ScriptActorData>> mAccessSourceActor;
+    ::Dimension&                                              mDimension;
+    ::BlockPos const                                          mPos;
+    ::std::optional<::ScriptModuleMinecraft::ScriptActorData> mAccessSourceActor;
+    // NOLINTEND
+
+public:
+    // member functions
+    // NOLINTBEGIN
+#if defined(LL_PLAT_A)
+    MCNAPI ScriptBlockContainerAccessAfterEventIntermediateData(
+        ::Dimension&   dimension,
+        ::BlockPos     pos,
+        ::Actor const& accessSourceActor
+    );
+#endif
+
+    MCNAPI ~ScriptBlockContainerAccessAfterEventIntermediateData();
+    // NOLINTEND
+
+public:
+    // special member functions without symbols
+    // NOLINTBEGIN
+    ScriptBlockContainerAccessAfterEventIntermediateData(::Dimension&, ::BlockPos);
+
+#if !defined(LL_PLAT_A)
+    ScriptBlockContainerAccessAfterEventIntermediateData(
+        ::Dimension&   dimension,
+        ::BlockPos     pos,
+        ::Actor const& accessSourceActor
+    );
+#endif
     // NOLINTEND
 
 public:
     // prevent constructor by default
+    // NOLINTBEGIN
     ScriptBlockContainerAccessAfterEventIntermediateData&
     operator=(ScriptBlockContainerAccessAfterEventIntermediateData const&);
-    ScriptBlockContainerAccessAfterEventIntermediateData(ScriptBlockContainerAccessAfterEventIntermediateData const&);
     ScriptBlockContainerAccessAfterEventIntermediateData();
+    ScriptBlockContainerAccessAfterEventIntermediateData(ScriptBlockContainerAccessAfterEventIntermediateData const&);
+    // NOLINTEND
+
+public:
+    // constructor thunks
+    // NOLINTBEGIN
+#if defined(LL_PLAT_A)
+    MCNAPI void* $constructor(::Dimension& dimension, ::BlockPos pos, ::Actor const& accessSourceActor);
+#endif
+    // NOLINTEND
+
+public:
+    // destructor thunk
+    // NOLINTBEGIN
+    MCNAPI void $destructor();
+    // NOLINTEND
 };
 
 } // namespace ScriptModuleMinecraft

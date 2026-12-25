@@ -4,6 +4,8 @@
 
 // auto generated inclusion list
 #include "mc/client/gui/oreui/binding/FacetBase_DEPRECATED.h"
+#include "mc/client/gui/oreui/interface/IFacet.h"
+#include "mc/deps/core/utility/EnableNonOwnerReferences.h"
 #include "mc/deps/core/utility/NonOwnerPointer.h"
 
 // auto generated forward declare list
@@ -19,30 +21,25 @@ namespace OreUI {
 class ConnectionErrorInfoFacet : public ::OreUI::FacetBase_DEPRECATED<::OreUI::ConnectionErrorInfoFacet> {
 public:
     // ConnectionErrorInfoFacet inner types define
-    using LaunchUri = ::std::function<void(::std::string const&)>;
-
     using GetSceneStack = ::std::function<::Bedrock::NotNullNonOwnerPtr<::ISceneStack>()>;
+
+    using LaunchUri = ::std::function<void(::std::string const&)>;
 
 public:
     // member variables
     // NOLINTBEGIN
-    ::ll::TypedStorage<8, 24, ::Bedrock::NotNullNonOwnerPtr<::DisconnectionRequestHandler>>
-        mDisconnectionRequestHandler;
-    ::ll::TypedStorage<8, 64, ::std::function<::Bedrock::NotNullNonOwnerPtr<::ISceneStack>()>> mGetSceneStack;
-    ::ll::TypedStorage<8, 8, ::SceneFactory&>                                                  mSceneFactory;
-    ::ll::TypedStorage<8, 64, ::std::function<void(::std::string const&)>>                     mLaunchUri;
+    ::Bedrock::NotNullNonOwnerPtr<::DisconnectionRequestHandler>    mDisconnectionRequestHandler;
+    ::std::function<::Bedrock::NotNullNonOwnerPtr<::ISceneStack>()> mGetSceneStack;
+    ::SceneFactory&                                                 mSceneFactory;
+    ::std::function<void(::std::string const&)>                     mLaunchUri;
     // NOLINTEND
-
-public:
-    // prevent constructor by default
-    ConnectionErrorInfoFacet& operator=(ConnectionErrorInfoFacet const&);
-    ConnectionErrorInfoFacet(ConnectionErrorInfoFacet const&);
-    ConnectionErrorInfoFacet();
 
 public:
     // virtual functions
     // NOLINTBEGIN
     virtual bool update() /*override*/;
+
+    virtual ~ConnectionErrorInfoFacet() /*override*/ = default;
     // NOLINTEND
 
 public:
@@ -63,9 +60,17 @@ public:
     // NOLINTEND
 
 public:
+    // prevent constructor by default
+    // NOLINTBEGIN
+    ConnectionErrorInfoFacet& operator=(ConnectionErrorInfoFacet const&);
+    ConnectionErrorInfoFacet();
+    ConnectionErrorInfoFacet(ConnectionErrorInfoFacet const&);
+    // NOLINTEND
+
+public:
     // constructor thunks
     // NOLINTBEGIN
-    MCNAPI void* $ctor(
+    MCNAPI void* $constructor(
         ::Bedrock::NotNullNonOwnerPtr<::DisconnectionRequestHandler>    disconnectionRequestHandler,
         ::std::function<::Bedrock::NotNullNonOwnerPtr<::ISceneStack>()> getSceneStack,
         ::SceneFactory&                                                 sceneFactory,
@@ -74,9 +79,25 @@ public:
     // NOLINTEND
 
 public:
+    // destructor thunk
+    // NOLINTBEGIN
+#if defined(LL_PLAT_A)
+    MCNAPI void $destructor();
+#endif
+    // NOLINTEND
+
+public:
     // virtual function thunks
     // NOLINTBEGIN
     MCNAPI bool $update();
+    // NOLINTEND
+
+public:
+    // vftables
+    // NOLINTBEGIN
+#if defined(LL_PLAT_A)
+    MCNAPI static void** $vftable();
+#endif
     // NOLINTEND
 };
 

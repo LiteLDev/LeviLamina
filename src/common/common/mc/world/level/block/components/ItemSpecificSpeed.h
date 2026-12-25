@@ -9,7 +9,15 @@ struct ItemSpecificSpeed {
 public:
     // member variables
     // NOLINTBEGIN
-    ::ll::TypedStorage<8, 16, ::ItemDescriptor> mItem;
-    ::ll::TypedStorage<4, 4, float>             mBlockDestroySpeed;
+    ::ItemDescriptor mItem;
+    float            mBlockDestroySpeed;
+    // NOLINTEND
+
+public:
+    // special member functions without symbols
+    // NOLINTBEGIN
+    ItemSpecificSpeed() = default;
+
+    ItemSpecificSpeed(::ItemDescriptor, float);
     // NOLINTEND
 };

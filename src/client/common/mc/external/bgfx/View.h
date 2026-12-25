@@ -3,10 +3,8 @@
 #include "mc/_HeaderOutputPredefine.h"
 
 // auto generated inclusion list
-#include "mc/external/bgfx/Clear.h"
 #include "mc/external/bgfx/FrameBufferHandle.h"
 #include "mc/external/bgfx/Matrix4.h"
-#include "mc/external/bgfx/Rect.h"
 
 namespace bgfx {
 
@@ -14,16 +12,30 @@ struct alignas(64) View {
 public:
     // member variables
     // NOLINTBEGIN
-    ::ll::TypedStorage<4, 16, ::bgfx::Clear>            m_clear;
-    ::ll::TypedStorage<2, 8, ::bgfx::Rect>              m_rect;
-    ::ll::TypedStorage<2, 8, ::bgfx::Rect>              m_scissor;
-    ::ll::TypedStorage<4, 64, ::bgfx::Matrix4>          m_view;
-    ::ll::TypedStorage<4, 64, ::bgfx::Matrix4>          m_proj;
-    ::ll::TypedStorage<4, 64, ::bgfx::Matrix4>          m_prevView;
-    ::ll::TypedStorage<4, 64, ::bgfx::Matrix4>          m_prevProj;
-    ::ll::TypedStorage<4, 16, float[4]>                 m_prevWorldPosOffset;
-    ::ll::TypedStorage<2, 2, ::bgfx::FrameBufferHandle> m_fbh;
-    ::ll::TypedStorage<1, 14, uchar>                    m_mode;
+    ::ll::UntypedStorage<4, 16> m_clear;
+    ::ll::UntypedStorage<2, 8>  m_rect;
+    ::ll::UntypedStorage<2, 8>  m_scissor;
+    ::bgfx::Matrix4             m_view;
+    ::bgfx::Matrix4             m_proj;
+    ::bgfx::Matrix4             m_prevView;
+    ::bgfx::Matrix4             m_prevProj;
+    float                       m_prevWorldPosOffset[4];
+    ::bgfx::FrameBufferHandle   m_fbh;
+    uchar                       m_mode;
+    // NOLINTEND
+
+public:
+    // member functions
+    // NOLINTBEGIN
+#if defined(LL_PLAT_A)
+    MCNAPI void setTransform(
+        void const* _view,
+        void const* _proj,
+        void const* _prevView,
+        void const* _prevProj,
+        void const* _prevWorldPosOffset
+    );
+#endif
     // NOLINTEND
 };
 

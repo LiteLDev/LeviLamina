@@ -6,6 +6,6 @@ struct DataItemBytePayload {
 public:
     // member variables
     // NOLINTBEGIN
-    ::ll::TypedStorage<1, 1, schar> mValue;
+    schar mValue;
     // NOLINTEND
 };

@@ -17,17 +17,44 @@ struct MolangQueryFunction {
 public:
     // member variables
     // NOLINTBEGIN
-    ::ll::TypedStorage<
-        8,
-        64,
-        ::std::function<::MolangScriptArg const&(::RenderParams&, ::std::vector<::ExpressionNode> const&)>>
-                                                              mAccessor;
-    ::ll::TypedStorage<8, 32, ::std::string>                  mDocumentation;
-    ::ll::TypedStorage<8, 8, uint64>                          mMinArgumentCount;
-    ::ll::TypedStorage<8, 8, uint64>                          mMaxArgumentCount;
-    ::ll::TypedStorage<8, 24, ::std::vector<int>>             mExperiments;
-    ::ll::TypedStorage<8, 8, ::MolangQueryFunctionReturnType> mFunctionReturnType;
-    ::ll::TypedStorage<2, 2, ::MolangVersion>                 mFirstAvailableMolangVersion;
-    ::ll::TypedStorage<2, 2, ::MolangVersion>                 mLastAvailableMolangVersion;
+    ::std::function<::MolangScriptArg const&(::RenderParams&, ::std::vector<::ExpressionNode> const&)> mAccessor;
+    ::std::string                                                                                      mDocumentation;
+    uint64                          mMinArgumentCount;
+    uint64                          mMaxArgumentCount;
+    ::std::vector<int>              mExperiments;
+    ::MolangQueryFunctionReturnType mFunctionReturnType;
+    ::MolangVersion                 mFirstAvailableMolangVersion;
+    ::MolangVersion                 mLastAvailableMolangVersion;
+    // NOLINTEND
+
+public:
+    // member functions
+    // NOLINTBEGIN
+    MCNAPI ~MolangQueryFunction();
+    // NOLINTEND
+
+public:
+    // special member functions without symbols
+    // NOLINTBEGIN
+    MolangQueryFunction(
+        ::std::function<::MolangScriptArg const&(::RenderParams&, ::std::vector<::ExpressionNode> const&)>,
+        ::std::string_view,
+        uint64,
+        uint64,
+        ::std::initializer_list<int> const&,
+        ::MolangQueryFunctionReturnType
+    );
+    // NOLINTEND
+
+public:
+    // prevent constructor by default
+    // NOLINTBEGIN
+    MolangQueryFunction();
+    // NOLINTEND
+
+public:
+    // destructor thunk
+    // NOLINTBEGIN
+    MCNAPI void $destructor();
     // NOLINTEND
 };

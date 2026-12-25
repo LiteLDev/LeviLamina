@@ -20,7 +20,7 @@ public:
     virtual ::std::unique_ptr<::webrtc::RtpTransportControllerSendInterface>
     Create(::webrtc::RtpTransportConfig const& config) /*override*/;
 
-    virtual ~RtpTransportControllerSendFactory() /*override*/ = default;
+    virtual ~RtpTransportControllerSendFactory() /*override*/;
     // NOLINTEND
 
 public:
@@ -28,8 +28,6 @@ public:
     // NOLINTBEGIN
     MCNAPI ::std::unique_ptr<::webrtc::RtpTransportControllerSendInterface>
     $Create(::webrtc::RtpTransportConfig const& config);
-
-
     // NOLINTEND
 
 public:

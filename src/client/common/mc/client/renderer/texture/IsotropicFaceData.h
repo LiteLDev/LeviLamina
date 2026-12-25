@@ -7,16 +7,38 @@
 namespace Json { class Value; }
 // clang-format on
 
-class IsotropicFaceData {
+class IsotropicFaceData : public ::ll::IndirectReturn<IsotropicFaceData> {
 public:
     // member variables
     // NOLINTBEGIN
-    ::ll::TypedStorage<1, 1, uchar> mFaceTextureIsotropic;
+    uchar mFaceTextureIsotropic;
     // NOLINTEND
 
 public:
     // member functions
     // NOLINTBEGIN
+#if defined(LL_PLAT_A)
+    MCNAPI IsotropicFaceData();
+
+    MCNAPI bool isTextureIsotropic(uchar face) const;
+#endif
+
     MCNAPI bool setTextureIsotropic(::Json::Value const& isotropicData);
+    // NOLINTEND
+
+public:
+    // special member functions without symbols
+    // NOLINTBEGIN
+#if defined(LL_PLAT_C)
+    IsotropicFaceData() = default;
+#endif
+    // NOLINTEND
+
+public:
+    // constructor thunks
+    // NOLINTBEGIN
+#if defined(LL_PLAT_A)
+    MCNAPI void* $constructor();
+#endif
     // NOLINTEND
 };

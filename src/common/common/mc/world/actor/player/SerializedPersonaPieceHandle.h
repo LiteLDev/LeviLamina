@@ -10,45 +10,65 @@ class SerializedPersonaPieceHandle {
 public:
     // member variables
     // NOLINTBEGIN
-    ::ll::TypedStorage<8, 32, ::std::string>                    mPieceId;
-    ::ll::TypedStorage<4, 4, ::SharedTypes::persona::PieceType> mPieceType;
-    ::ll::TypedStorage<8, 16, ::mce::UUID>                      mPackId;
-    ::ll::TypedStorage<1, 1, bool>                              mIsDefaultPiece;
-    ::ll::TypedStorage<8, 32, ::std::string>                    mProductId;
+    ::std::string                     mPieceId;
+    ::SharedTypes::persona::PieceType mPieceType;
+    ::mce::UUID                       mPackId;
+    bool                              mIsDefaultPiece;
+    ::std::string                     mProductId;
     // NOLINTEND
-
-public:
-    // prevent constructor by default
-    SerializedPersonaPieceHandle& operator=(SerializedPersonaPieceHandle const&);
-    SerializedPersonaPieceHandle();
 
 public:
     // member functions
     // NOLINTBEGIN
+#if !defined(LL_PLAT_A)
     MCAPI SerializedPersonaPieceHandle(::SerializedPersonaPieceHandle const&);
+#endif
 
-    MCAPI SerializedPersonaPieceHandle(
-        ::std::string const&              pieceId,
-        ::SharedTypes::persona::PieceType pieceType,
-        ::mce::UUID                       packId,
-        bool                              isDefaultPiece,
-        ::std::string const&              productId
-    );
+    LL_PLATVAL_CA(MCAPI, MCNAPI) SerializedPersonaPieceHandle(::std::string const& pieceId, ::SharedTypes::persona::PieceType pieceType, ::mce::UUID packId, bool isDefaultPiece, ::std::string const& productId);
 
-    MCAPI bool operator==(::SerializedPersonaPieceHandle const& rhs) const;
+    MCNAPI ~SerializedPersonaPieceHandle();
+
+#if !defined(LL_PLAT_A)
+    MCNAPI ::SerializedPersonaPieceHandle& operator=(::SerializedPersonaPieceHandle&&);
+#endif
+
+    LL_PLATVAL_CA(MCAPI, MCNAPI) bool operator==(::SerializedPersonaPieceHandle const& rhs) const;
+    // NOLINTEND
+
+public:
+    // special member functions without symbols
+    // NOLINTBEGIN
+    SerializedPersonaPieceHandle() = default;
+    // NOLINTEND
+
+public:
+    // prevent constructor by default
+    // NOLINTBEGIN
+#if !defined(LL_PLAT_A)
+    SerializedPersonaPieceHandle& operator=(SerializedPersonaPieceHandle const&);
+#endif
     // NOLINTEND
 
 public:
     // constructor thunks
     // NOLINTBEGIN
-    MCAPI void* $ctor(::SerializedPersonaPieceHandle const&);
+#if !defined(LL_PLAT_A)
+    MCAPI void* $constructor(::SerializedPersonaPieceHandle const&);
+#endif
 
-    MCAPI void* $ctor(
+    LL_PLATVAL_CA(MCAPI, MCNAPI)
+    void* $constructor(
         ::std::string const&              pieceId,
         ::SharedTypes::persona::PieceType pieceType,
         ::mce::UUID                       packId,
         bool                              isDefaultPiece,
         ::std::string const&              productId
     );
+    // NOLINTEND
+
+public:
+    // destructor thunk
+    // NOLINTBEGIN
+    MCNAPI void $destructor();
     // NOLINTEND
 };

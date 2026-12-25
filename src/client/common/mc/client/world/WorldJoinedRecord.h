@@ -17,20 +17,16 @@ class WorldJoinedRecord {
 public:
     // member variables
     // NOLINTBEGIN
-    ::ll::TypedStorage<8, 32, ::std::string> mName;
-    ::ll::TypedStorage<4, 4, ::GameType>     mGameType;
-    ::ll::TypedStorage<8, 8, int64>          mTimeJoined;
-    ::ll::TypedStorage<1, 1, bool>           mIsEditorWorld;
+    ::std::string mName;
+    ::GameType    mGameType;
+    int64         mTimeJoined;
+    bool          mIsEditorWorld;
     // NOLINTEND
-
-public:
-    // prevent constructor by default
-    WorldJoinedRecord();
 
 public:
     // virtual functions
     // NOLINTBEGIN
-    virtual ~WorldJoinedRecord() = default;
+    virtual ~WorldJoinedRecord();
 
     virtual ::World::WorldJoinedRecordType getWorldJoinedRecordType() const = 0;
 
@@ -42,13 +38,45 @@ public:
 public:
     // member functions
     // NOLINTBEGIN
+#if defined(LL_PLAT_C)
     MCNAPI WorldJoinedRecord(::std::string const& name, ::GameType gameType, bool isEditorWorld);
+#endif
+    // NOLINTEND
+
+public:
+    // special member functions without symbols
+    // NOLINTBEGIN
+#if defined(LL_PLAT_A)
+    WorldJoinedRecord(::std::string const& name, ::GameType gameType, bool isEditorWorld);
+#endif
+    // NOLINTEND
+
+public:
+    // prevent constructor by default
+    // NOLINTBEGIN
+    WorldJoinedRecord();
     // NOLINTEND
 
 public:
     // constructor thunks
     // NOLINTBEGIN
-    MCNAPI void* $ctor(::std::string const& name, ::GameType gameType, bool isEditorWorld);
+#if defined(LL_PLAT_C)
+    MCNAPI void* $constructor(::std::string const& name, ::GameType gameType, bool isEditorWorld);
+#endif
+    // NOLINTEND
+
+public:
+    // destructor thunk
+    // NOLINTBEGIN
+    MCNAPI void $destructor();
+    // NOLINTEND
+
+public:
+    // vftables
+    // NOLINTBEGIN
+#if defined(LL_PLAT_A)
+    MCNAPI static void** $vftable();
+#endif
     // NOLINTEND
 };
 

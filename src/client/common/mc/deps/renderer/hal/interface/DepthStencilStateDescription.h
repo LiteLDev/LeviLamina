@@ -13,23 +13,43 @@ struct DepthStencilStateDescription {
 public:
     // member variables
     // NOLINTBEGIN
-    ::ll::TypedStorage<1, 1, bool>                          depthTestEnabled;
-    ::ll::TypedStorage<1, 1, bool>                          stencilTestEnabled;
-    ::ll::TypedStorage<1, 1, ::mce::ComparisonFunc>         depthFunc;
-    ::ll::TypedStorage<1, 4, ::mce::StencilFaceDescription> frontFace;
-    ::ll::TypedStorage<1, 4, ::mce::StencilFaceDescription> backFace;
-    ::ll::TypedStorage<1, 1, ::mce::DepthWriteMask>         depthWriteMask;
-    ::ll::TypedStorage<4, 4, uint>                          stencilReadMask;
-    ::ll::TypedStorage<4, 4, uint>                          stencilWriteMask;
-    ::ll::TypedStorage<1, 1, uchar>                         stencilRef;
-    ::ll::TypedStorage<1, 1, uchar>                         originalStencilRef;
-    ::ll::TypedStorage<1, 1, bool>                          overwroteStencilRef;
+    bool                          depthTestEnabled;
+    bool                          stencilTestEnabled;
+    ::mce::ComparisonFunc         depthFunc;
+    ::mce::StencilFaceDescription frontFace;
+    ::mce::StencilFaceDescription backFace;
+    ::mce::DepthWriteMask         depthWriteMask;
+    uint                          stencilReadMask;
+    uint                          stencilWriteMask;
+    uchar                         stencilRef;
+    uchar                         originalStencilRef;
+    bool                          overwroteStencilRef;
     // NOLINTEND
 
 public:
     // member functions
     // NOLINTBEGIN
-    MCNAPI bool operator==(::mce::DepthStencilStateDescription const&) const;
+#if defined(LL_PLAT_A)
+    MCNAPI DepthStencilStateDescription();
+#endif
+
+    MCNAPI bool operator==(::mce::DepthStencilStateDescription const& rhs) const;
+    // NOLINTEND
+
+public:
+    // special member functions without symbols
+    // NOLINTBEGIN
+#if defined(LL_PLAT_C)
+    DepthStencilStateDescription() = default;
+#endif
+    // NOLINTEND
+
+public:
+    // constructor thunks
+    // NOLINTBEGIN
+#if defined(LL_PLAT_A)
+    MCNAPI void* $constructor();
+#endif
     // NOLINTEND
 };
 

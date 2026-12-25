@@ -21,18 +21,18 @@ struct BossComponent {
 public:
     // member variables
     // NOLINTBEGIN
-    ::ll::TypedStorage<8, 72, ::Bedrock::Safety::RedactableString>    mName;
-    ::ll::TypedStorage<1, 1, bool>                                    mHealthBarVisible;
-    ::ll::TypedStorage<4, 4, float>                                   mHealthPercent;
-    ::ll::TypedStorage<1, 1, bool>                                    mShouldDarkenSky;
-    ::ll::TypedStorage<1, 1, bool>                                    mCreateWorldFog;
-    ::ll::TypedStorage<1, 1, ::BossBarColor>                          mColor;
-    ::ll::TypedStorage<1, 1, ::BossBarOverlay>                        mOverlay;
-    ::ll::TypedStorage<4, 4, int>                                     mPlayersRegistered;
-    ::ll::TypedStorage<4, 4, int>                                     mLastHealth;
-    ::ll::TypedStorage<4, 4, int>                                     mHudRangeSquared;
-    ::ll::TypedStorage<8, 8, ::std::chrono::steady_clock::time_point> mLastPlayerUpdate;
-    ::ll::TypedStorage<8, 64, ::std::unordered_map<::mce::UUID, int>> mPlayerParty;
+    ::Bedrock::Safety::RedactableString     mName;
+    bool                                    mHealthBarVisible;
+    float                                   mHealthPercent;
+    bool                                    mShouldDarkenSky;
+    bool                                    mCreateWorldFog;
+    ::BossBarColor                          mColor;
+    ::BossBarOverlay                        mOverlay;
+    int                                     mPlayersRegistered;
+    int                                     mLastHealth;
+    int                                     mHudRangeSquared;
+    ::std::chrono::steady_clock::time_point mLastPlayerUpdate;
+    ::std::unordered_map<::mce::UUID, int>  mPlayerParty;
     // NOLINTEND
 
 public:
@@ -41,6 +41,10 @@ public:
     MCNAPI BossComponent();
 
     MCNAPI void _sendBossEvent(::Actor& owner, ::BossEventUpdateType type, ::Player* player);
+
+#if defined(LL_PLAT_A)
+    MCNAPI void addPlayerToParty(::mce::UUID id, int damage);
+#endif
 
     MCNAPI void broadcastBossEvent(::Actor& owner, ::BossEventUpdateType type);
 
@@ -54,6 +58,16 @@ public:
 
     MCNAPI void sendDeathTelemetry(::Actor& owner);
 
+#if defined(LL_PLAT_A)
+    MCNAPI void setColor(::Actor& owner, ::BossBarColor color);
+
+    MCNAPI void setHealthBarVisible(::Actor& owner, bool visible);
+
+    MCNAPI void setHealthPercent(::Actor& owner, float percent);
+
+    MCNAPI void setName(::Actor& owner, ::Bedrock::Safety::RedactableString const& name);
+#endif
+
     MCNAPI bool tryRemoveBoss(::Actor& owner, ::Player& player);
 
     MCNAPI void unRegisterPlayer(::Actor& owner, ::Player* player);
@@ -62,6 +76,6 @@ public:
 public:
     // constructor thunks
     // NOLINTBEGIN
-    MCNAPI void* $ctor();
+    MCNAPI void* $constructor();
     // NOLINTEND
 };

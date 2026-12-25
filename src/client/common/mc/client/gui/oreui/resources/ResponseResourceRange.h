@@ -22,17 +22,58 @@ public:
     public:
         // member variables
         // NOLINTBEGIN
-        ::ll::TypedStorage<8, 8, uint64> start;
-        ::ll::TypedStorage<8, 8, uint64> end;
+        uint64 start;
+        uint64 end;
         // NOLINTEND
     };
 
 public:
     // member variables
     // NOLINTBEGIN
-    ::ll::TypedStorage<2, 2, ::Gameface::ResponseResourceRange::Status>                         mStatus;
-    ::ll::TypedStorage<8, 24, ::std::optional<::Gameface::ResponseResourceRange::RangeInBytes>> mRangeInBytes;
-    ::ll::TypedStorage<8, 8, uint64>                                                            mSize;
+    ::Gameface::ResponseResourceRange::Status                        mStatus;
+    ::std::optional<::Gameface::ResponseResourceRange::RangeInBytes> mRangeInBytes;
+    uint64                                                           mSize;
+    // NOLINTEND
+
+public:
+    // member functions
+    // NOLINTBEGIN
+#if defined(LL_PLAT_A)
+    MCNAPI ::std::optional<::Gameface::ResponseResourceRange::RangeInBytes> const& getRangeInBytes() const;
+
+    MCNAPI uint64 getSize() const;
+
+    MCNAPI ::Gameface::ResponseResourceRange::Status getStatus() const;
+#endif
+    // NOLINTEND
+
+public:
+    // special member functions without symbols
+    // NOLINTBEGIN
+    ResponseResourceRange(
+        ::Gameface::ResponseResourceRange::Status,
+        ::std::optional<::Gameface::ResponseResourceRange::RangeInBytes>,
+        uint64
+    );
+    // NOLINTEND
+
+public:
+    // prevent constructor by default
+    // NOLINTBEGIN
+    ResponseResourceRange();
+    // NOLINTEND
+
+public:
+    // static functions
+    // NOLINTBEGIN
+#if defined(LL_PLAT_A)
+    MCNAPI static ::Gameface::ResponseResourceRange makeOkResponseRange(uint64 start, uint64 end, uint64 size);
+
+    MCNAPI static ::Gameface::ResponseResourceRange
+    makePartialContentResponseRange(uint64 start, uint64 end, uint64 size);
+
+    MCNAPI static ::Gameface::ResponseResourceRange makeRangeNotSatisfiableResponse(uint64 size);
+#endif
     // NOLINTEND
 };
 

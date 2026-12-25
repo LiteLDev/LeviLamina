@@ -3,30 +3,50 @@
 #include "mc/_HeaderOutputPredefine.h"
 
 // auto generated inclusion list
-#include "mc/util/json_util/JsonSchemaObjectNode.h"
 #include "mc/world/actor/ActorDefinitionTrigger.h"
 
 // auto generated forward declare list
 // clang-format off
-struct ActorDefinitionTameItem;
+#if defined(LL_PLAT_A)
+class EntityContext;
+class TameableComponent;
+#endif
 namespace JsonUtil { class EmptyClass; }
+namespace JsonUtil { template <typename T0, typename T1> class JsonSchemaObjectNode; }
+struct ActorDefinitionTameItem;
 // clang-format on
 
 class TameableDefinition {
 public:
     // member variables
     // NOLINTBEGIN
-    ::ll::TypedStorage<4, 4, float>                                     mTameChance;
-    ::ll::TypedStorage<8, 24, ::std::vector<::ActorDefinitionTameItem>> mTameItems;
-    ::ll::TypedStorage<8, 104, ::ActorDefinitionTrigger>                mOnTame;
+    float                                    mTameChance;
+    ::std::vector<::ActorDefinitionTameItem> mTameItems;
+    ::ActorDefinitionTrigger                 mOnTame;
     // NOLINTEND
 
 public:
     // member functions
     // NOLINTBEGIN
+#if defined(LL_PLAT_A)
+    MCNAPI TameableDefinition();
+#endif
+
     MCNAPI void addTamingItem(::ActorDefinitionTameItem const& tameItem);
 
     MCNAPI void addTamingItemByName(::std::string const& name);
+
+#if defined(LL_PLAT_A)
+    MCNAPI void initialize(::EntityContext&, ::TameableComponent& component) const;
+#endif
+    // NOLINTEND
+
+public:
+    // special member functions without symbols
+    // NOLINTBEGIN
+#if !defined(LL_PLAT_A)
+    TameableDefinition() = default;
+#endif
     // NOLINTEND
 
 public:
@@ -35,5 +55,13 @@ public:
     MCNAPI static void buildSchema(
         ::std::shared_ptr<::JsonUtil::JsonSchemaObjectNode<::JsonUtil::EmptyClass, ::TameableDefinition>>& root
     );
+    // NOLINTEND
+
+public:
+    // constructor thunks
+    // NOLINTBEGIN
+#if defined(LL_PLAT_A)
+    MCNAPI void* $constructor();
+#endif
     // NOLINTEND
 };

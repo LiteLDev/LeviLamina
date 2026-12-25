@@ -20,30 +20,51 @@ public:
 public:
     // member variables
     // NOLINTBEGIN
-    ::ll::TypedStorage<8, 8, ::ResourcePackManager&> mResourcePackManager;
-    ::ll::TypedStorage<8, 8, ::BehaviorFactory&>     mFactory;
-    ::ll::TypedStorage<8, 64, ::std::unordered_map<::std::string, ::std::unique_ptr<::BehaviorTreeDefinition>>>
-                                                                                  mDefinitions;
-    ::ll::TypedStorage<8, 64, ::std::unordered_set<::BehaviorTreeDefinitionPtr*>> mRegisteredPtrs;
+    ::ResourcePackManager&                                                           mResourcePackManager;
+    ::BehaviorFactory&                                                               mFactory;
+    ::std::unordered_map<::std::string, ::std::unique_ptr<::BehaviorTreeDefinition>> mDefinitions;
+    ::std::unordered_set<::BehaviorTreeDefinitionPtr*>                               mRegisteredPtrs;
     // NOLINTEND
-
-public:
-    // prevent constructor by default
-    AutomationBehaviorTreeGroup& operator=(AutomationBehaviorTreeGroup const&);
-    AutomationBehaviorTreeGroup(AutomationBehaviorTreeGroup const&);
-    AutomationBehaviorTreeGroup();
 
 public:
     // member functions
     // NOLINTBEGIN
-    MCNAPI ::BehaviorTreeDefinitionPtr tryGetDefinition(::std::string const& defId);
+#if defined(LL_PLAT_A)
+    MCNAPI AutomationBehaviorTreeGroup(::ResourcePackManager& packManager, ::BehaviorFactory& factory);
+#endif
 
     MCNAPI ~AutomationBehaviorTreeGroup();
+
+    MCNAPI ::BehaviorTreeDefinitionPtr tryGetDefinition(::std::string const& defId);
+    // NOLINTEND
+
+public:
+    // special member functions without symbols
+    // NOLINTBEGIN
+#if !defined(LL_PLAT_A)
+    AutomationBehaviorTreeGroup(::ResourcePackManager& packManager, ::BehaviorFactory& factory);
+#endif
+    // NOLINTEND
+
+public:
+    // prevent constructor by default
+    // NOLINTBEGIN
+    AutomationBehaviorTreeGroup& operator=(AutomationBehaviorTreeGroup const&);
+    AutomationBehaviorTreeGroup();
+    AutomationBehaviorTreeGroup(AutomationBehaviorTreeGroup const&);
+    // NOLINTEND
+
+public:
+    // constructor thunks
+    // NOLINTBEGIN
+#if defined(LL_PLAT_A)
+    MCNAPI void* $constructor(::ResourcePackManager& packManager, ::BehaviorFactory& factory);
+#endif
     // NOLINTEND
 
 public:
     // destructor thunk
     // NOLINTBEGIN
-    MCNAPI void $dtor();
+    MCNAPI void $destructor();
     // NOLINTEND
 };

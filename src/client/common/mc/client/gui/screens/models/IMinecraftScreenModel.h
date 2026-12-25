@@ -11,8 +11,8 @@
 // clang-format off
 class INetworkGameConnector;
 class ResourcePackManager;
-struct StoreDataDrivenScreenParams;
 namespace Social { class IUserManager; }
+struct StoreDataDrivenScreenParams;
 // clang-format on
 
 class IMinecraftScreenModel {
@@ -52,7 +52,13 @@ public:
 
     virtual ::ResourcePackManager& getResourcePackManager() const = 0;
 
+#if defined(LL_PLAT_C)
+    virtual void popScreensBackTo(::ui::SceneType sceneType) = 0;
+#endif
+
+#if defined(LL_PLAT_A)
     virtual void popScreensBackTo(::ui::SceneType const sceneType) = 0;
+#endif
 
     virtual ::INetworkGameConnector& getNetworkGameConnector() = 0;
     // NOLINTEND

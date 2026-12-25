@@ -8,6 +8,9 @@
 
 // auto generated forward declare list
 // clang-format off
+#if defined(LL_PLAT_A)
+class Block;
+#endif
 class BlockDescriptor;
 class IBlockWorldGenAPI;
 class Random;
@@ -27,31 +30,40 @@ public:
     public:
         // member variables
         // NOLINTBEGIN
-        ::ll::TypedStorage<8, 8, ::IBlockWorldGenAPI&>              mTarget;
-        ::ll::TypedStorage<4, 12, ::BlockPos>                       mPos;
-        ::ll::TypedStorage<8, 8, ::Random&>                         mRandom;
-        ::ll::TypedStorage<8, 8, ::RenderParams&>                   mRenderParams;
-        ::ll::TypedStorage<8, 8, ::FeaturePlacementFailureLogProxy> mLogger;
+        ::IBlockWorldGenAPI&              mTarget;
+        ::BlockPos                        mPos;
+        ::Random&                         mRandom;
+        ::RenderParams&                   mRenderParams;
+        ::FeaturePlacementFailureLogProxy mLogger;
         // NOLINTEND
 
     public:
         // prevent constructor by default
+        // NOLINTBEGIN
+#if !defined(LL_PLAT_A)
         PlacementContext& operator=(PlacementContext const&);
-        PlacementContext(PlacementContext const&);
         PlacementContext();
+#endif
+        // NOLINTEND
     };
 
 public:
     // member variables
     // NOLINTBEGIN
-    ::ll::TypedStorage<1, 1, bool> mInternal;
-    ::ll::TypedStorage<1, 1, bool> mCanUseInternalFeature;
+    bool mInternal;
+    bool mCanUseInternalFeature;
     // NOLINTEND
 
 public:
     // virtual functions
     // NOLINTBEGIN
+#if !defined(LL_PLAT_A)
     virtual ~IFeature() = default;
+#endif
+
+#if defined(LL_PLAT_A)
+    virtual ~IFeature();
+#endif
 
     virtual ::std::optional<::BlockPos> place(::IFeature::PlacementContext const& context) const = 0;
 
@@ -61,24 +73,57 @@ public:
     // NOLINTEND
 
 public:
+    // member functions
+    // NOLINTBEGIN
+#if defined(LL_PLAT_A)
+    MCNAPI bool isAllowedToPlaceFeature(::IFeature const& feature) const;
+
+    MCNAPI bool isInternal() const;
+
+    MCNAPI bool operator==(::IFeature const& other) const;
+
+    MCNAPI bool
+    setBlockSafe(::IBlockWorldGenAPI& target, ::BlockPos const& pos, ::Block const& block, int updateFlags) const;
+
+    MCNAPI bool setBlockSafeSimple(::IBlockWorldGenAPI& target, ::BlockPos const& pos, ::Block const& block) const;
+
+    MCNAPI void setCanUseInternalFeature(bool canUseInternalFeature);
+
+    MCNAPI void setIsInternal(bool isInternal);
+#endif
+    // NOLINTEND
+
+public:
     // static functions
     // NOLINTBEGIN
-    MCAPI static bool
-    isExposedTo(::IBlockWorldGenAPI const& target, ::BlockPos const& candidatePos, ::BlockDescriptor const& exposedTo);
+    LL_PLATVAL_CA(MCAPI, MCNAPI)
+    static bool isExposedTo(
+        ::IBlockWorldGenAPI const& target,
+        ::BlockPos const&          candidatePos,
+        ::BlockDescriptor const&   exposedTo
+    );
+    // NOLINTEND
+
+public:
+    // destructor thunk
+    // NOLINTBEGIN
+#if defined(LL_PLAT_A)
+    MCNAPI void $destructor();
+#endif
     // NOLINTEND
 
 public:
     // virtual function thunks
     // NOLINTBEGIN
-    MCAPI bool $isValidPlacement(::std::string const& pass);
+    LL_PLATVAL_CA(MCAPI, MCNAPI) bool $isValidPlacement(::std::string const& pass);
 
-    MCFOLD void $upgradeFormat(::SemVersion const&);
-
-
+    LL_PLATVAL_CA(MCFOLD, MCNAPI) void $upgradeFormat(::SemVersion const&);
     // NOLINTEND
 };
+#if !defined(LL_PLAT_A)
 
 // clang-format off
 template <>
-MCAPI ::ll::type_id_ref Bedrock::typeid_storage_impl<class CommandRegistry, ::IFeature const *>();
+MCAPI ::ll::type_id_ref Bedrock::typeid_storage_impl<class CommandRegistry, ::IFeature const*>();
 // clang-format on
+#endif

@@ -9,7 +9,7 @@ struct PlayerSpawnDimensionResolution {
 public:
     // member variables
     // NOLINTBEGIN
-    ::ll::TypedStorage<4, 4, ::DimensionType> mDimensionType;
-    ::ll::TypedStorage<1, 1, bool>            mRedirectedFromInactiveDimension;
+    ::DimensionType mDimensionType;
+    bool            mRedirectedFromInactiveDimension;
     // NOLINTEND
 };

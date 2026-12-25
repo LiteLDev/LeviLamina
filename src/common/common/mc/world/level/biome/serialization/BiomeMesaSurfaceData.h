@@ -2,13 +2,44 @@
 
 #include "mc/_HeaderOutputPredefine.h"
 
+// auto generated forward declare list
+// clang-format off
+#if defined(LL_PLAT_A)
+class BinaryStream;
+class ReadOnlyBinaryStream;
+namespace Bedrock { template <typename T0, typename T1> class Result; }
+#endif
+// clang-format on
+
 struct BiomeMesaSurfaceData {
 public:
     // member variables
     // NOLINTBEGIN
-    ::ll::TypedStorage<4, 4, uint> mClayMaterial;
-    ::ll::TypedStorage<4, 4, uint> mHardClayMaterial;
-    ::ll::TypedStorage<1, 1, bool> mBrycePillars;
-    ::ll::TypedStorage<1, 1, bool> mHasForest;
+    uint mClayMaterial;
+    uint mHardClayMaterial;
+    bool mBrycePillars;
+    bool mHasForest;
+    // NOLINTEND
+
+public:
+    // member functions
+    // NOLINTBEGIN
+#if defined(LL_PLAT_A)
+    MCNAPI void write(::BinaryStream& stream) const;
+#endif
+    // NOLINTEND
+
+public:
+    // special member functions without symbols
+    // NOLINTBEGIN
+    BiomeMesaSurfaceData() = default;
+    // NOLINTEND
+
+public:
+    // static functions
+    // NOLINTBEGIN
+#if defined(LL_PLAT_A)
+    MCNAPI static ::Bedrock::Result<::BiomeMesaSurfaceData> read(::ReadOnlyBinaryStream& stream);
+#endif
     // NOLINTEND
 };

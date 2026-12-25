@@ -12,9 +12,9 @@
 class Block;
 class BlockActor;
 class ChunkViewSource;
-struct SubChunk;
 namespace ClientBlockPipeline { struct BlockVolumeArea; }
 namespace ClientBlockPipeline::WorldView { struct LocalInfo; }
+struct SubChunk;
 // clang-format on
 
 namespace ClientBlockPipeline::WorldView {
@@ -23,14 +23,10 @@ class FullChunk : public ::ClientBlockPipeline::WorldView::Interface {
 public:
     // member variables
     // NOLINTBEGIN
-    ::ll::TypedStorage<8, 376, ::BlockSource>   mSource;
-    ::ll::TypedStorage<4, 12, ::BlockPos const> mMinPos;
-    ::ll::TypedStorage<8, 8, ::SubChunk const*> mMainSubChunk;
+    ::BlockSource     mSource;
+    ::BlockPos const  mMinPos;
+    ::SubChunk const* mMainSubChunk;
     // NOLINTEND
-
-public:
-    // prevent constructor by default
-    FullChunk();
 
 public:
     // virtual functions
@@ -50,6 +46,8 @@ public:
     virtual ::BlockPos getRelativeMax(::BlockPos const& worldMax) const /*override*/;
 
     virtual bool isInBounds(::BlockPos const& relativePos, ::BlockPos const& dimensions) const /*override*/;
+
+    virtual ~FullChunk() /*override*/ = default;
     // NOLINTEND
 
 public:
@@ -59,9 +57,23 @@ public:
     // NOLINTEND
 
 public:
+    // prevent constructor by default
+    // NOLINTBEGIN
+    FullChunk();
+    // NOLINTEND
+
+public:
     // constructor thunks
     // NOLINTBEGIN
-    MCNAPI void* $ctor(::ChunkViewSource& viewSource, ::BlockPos minPos);
+    MCNAPI void* $constructor(::ChunkViewSource& viewSource, ::BlockPos minPos);
+    // NOLINTEND
+
+public:
+    // destructor thunk
+    // NOLINTBEGIN
+#if defined(LL_PLAT_A)
+    MCNAPI void $destructor();
+#endif
     // NOLINTEND
 
 public:

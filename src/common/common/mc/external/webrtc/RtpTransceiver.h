@@ -3,14 +3,10 @@
 #include "mc/_HeaderOutputPredefine.h"
 
 // auto generated inclusion list
-#include "mc/external/webrtc/ArrayView.h"
 #include "mc/external/webrtc/MediaType.h"
-#include "mc/external/webrtc/RtpReceiverProxyWithInternal.h"
-#include "mc/external/webrtc/RtpSenderProxyWithInternal.h"
 #include "mc/external/webrtc/RtpTransceiverDirection.h"
 #include "mc/external/webrtc/RtpTransceiverInterface.h"
 #include "mc/external/webrtc/SdpType.h"
-#include "mc/external/webrtc/scoped_refptr.h"
 
 // auto generated forward declare list
 // clang-format off
@@ -33,6 +29,10 @@ namespace webrtc { struct MediaConfig; }
 namespace webrtc { struct RtpCodecCapability; }
 namespace webrtc { struct RtpHeaderExtensionCapability; }
 namespace webrtc { struct VideoOptions; }
+namespace webrtc { template <typename T0, ::std::ptrdiff_t T1> class ArrayView; }
+namespace webrtc { template <typename T0> class RtpReceiverProxyWithInternal; }
+namespace webrtc { template <typename T0> class RtpSenderProxyWithInternal; }
+namespace webrtc { template <typename T0> class scoped_refptr; }
 // clang-format on
 
 namespace webrtc {
@@ -41,41 +41,35 @@ class RtpTransceiver : public ::webrtc::RtpTransceiverInterface {
 public:
     // member variables
     // NOLINTBEGIN
-    ::ll::UntypedStorage<8, 40> mUnk6797d8;
-    ::ll::UntypedStorage<8, 8>  mUnkb3b0d4;
-    ::ll::UntypedStorage<1, 1>  mUnk4e5aea;
-    ::ll::UntypedStorage<4, 4>  mUnk798b05;
-    ::ll::UntypedStorage<8, 8>  mUnkc61ef0;
-    ::ll::UntypedStorage<8, 24> mUnk171f4d;
-    ::ll::UntypedStorage<8, 24> mUnke105d1;
-    ::ll::UntypedStorage<1, 1>  mUnkbefaf8;
-    ::ll::UntypedStorage<1, 1>  mUnk1d970c;
-    ::ll::UntypedStorage<1, 1>  mUnk4c7d32;
-    ::ll::UntypedStorage<4, 4>  mUnk6ff740;
-    ::ll::UntypedStorage<4, 8>  mUnk64689d;
-    ::ll::UntypedStorage<4, 8>  mUnk1d60d3;
-    ::ll::UntypedStorage<8, 40> mUnkbda1a1;
-    ::ll::UntypedStorage<8, 16> mUnk713c90;
-    ::ll::UntypedStorage<1, 1>  mUnk536c35;
-    ::ll::UntypedStorage<1, 1>  mUnk225bd1;
-    ::ll::UntypedStorage<1, 1>  mUnk3bde7d;
-    ::ll::UntypedStorage<8, 8>  mUnk203fe7;
-    ::ll::UntypedStorage<8, 8>  mUnk986261;
-    ::ll::UntypedStorage<8, 8>  mUnk679c2e;
-    ::ll::UntypedStorage<8, 24> mUnkec8200;
-    ::ll::UntypedStorage<8, 24> mUnk961572;
-    ::ll::UntypedStorage<8, 24> mUnk8ab6da;
-    ::ll::UntypedStorage<8, 24> mUnk49e034;
-    ::ll::UntypedStorage<8, 24> mUnkcb0ebf;
-    ::ll::UntypedStorage<8, 24> mUnkb60afa;
-    ::ll::UntypedStorage<8, 64> mUnk2916ea;
+    ::ll::UntypedStorage<8, 40>                                       mUnk89a1a6;
+    ::ll::UntypedStorage<8, 8>                                        mUnk60cf17;
+    ::ll::UntypedStorage<1, 1>                                        mUnk4e5aea;
+    ::ll::UntypedStorage<4, 4>                                        mUnk2dd053;
+    ::ll::UntypedStorage<8, 8>                                        mUnkc50d11;
+    ::ll::UntypedStorage<8, 24>                                       mUnke418bc;
+    ::ll::UntypedStorage<8, 24>                                       mUnk9fde1a;
+    ::ll::UntypedStorage<1, 1>                                        mUnkbefaf8;
+    ::ll::UntypedStorage<1, 1>                                        mUnk1d970c;
+    ::ll::UntypedStorage<1, 1>                                        mUnk4c7d32;
+    ::ll::UntypedStorage<4, 4>                                        mUnkc53414;
+    ::ll::UntypedStorage<4, 8>                                        mUnk312d1d;
+    ::ll::UntypedStorage<4, 8>                                        mUnk46e7d9;
+    ::ll::UntypedStorage<8, LL_PLATVAL_CA(40, 32)>                    mUnk78d416;
+    ::ll::UntypedStorage<8, 16>                                       mUnk7ed6f4;
+    ::ll::UntypedStorage<1, 1>                                        mUnk536c35;
+    ::ll::UntypedStorage<1, 1>                                        mUnk225bd1;
+    ::ll::UntypedStorage<1, 1>                                        mUnk3bde7d;
+    ::ll::UntypedStorage<8, 8>                                        mUnkf50ef4;
+    ::ll::UntypedStorage<8, 8>                                        mUnk87f681;
+    ::ll::UntypedStorage<8, 8>                                        mUnk964965;
+    ::ll::UntypedStorage<8, 24>                                       mUnkcb162d;
+    ::ll::UntypedStorage<8, 24>                                       mUnk8c2c72;
+    ::ll::UntypedStorage<8, 24>                                       mUnkf06cc7;
+    ::ll::UntypedStorage<8, 24>                                       mUnkda5e95;
+    ::ll::UntypedStorage<8, 24>                                       mUnk98d6ba;
+    ::ll::UntypedStorage<8, 24>                                       mUnk523182;
+    ::ll::UntypedStorage<LL_PLATVAL_CA(8, 16), LL_PLATVAL_CA(64, 48)> mUnk445e4a;
     // NOLINTEND
-
-public:
-    // prevent constructor by default
-    RtpTransceiver& operator=(RtpTransceiver const&);
-    RtpTransceiver(RtpTransceiver const&);
-    RtpTransceiver();
 
 public:
     // virtual functions
@@ -123,6 +117,23 @@ public:
 public:
     // member functions
     // NOLINTBEGIN
+    MCNAPI RtpTransceiver(
+        ::webrtc::Environment const&                                                                   env,
+        ::webrtc::scoped_refptr<::webrtc::RtpSenderProxyWithInternal<::webrtc::RtpSenderInternal>>     sender,
+        ::webrtc::scoped_refptr<::webrtc::RtpReceiverProxyWithInternal<::webrtc::RtpReceiverInternal>> receiver,
+        ::webrtc::ConnectionContext*                                                                   context,
+        ::webrtc::CodecLookupHelper*                          codec_lookup_helper,
+        ::std::vector<::webrtc::RtpHeaderExtensionCapability> header_extensions_to_negotiate,
+        ::std::function<void()>                               on_negotiation_needed
+    );
+
+    MCNAPI RtpTransceiver(
+        ::webrtc::Environment const& env,
+        ::webrtc::MediaType          media_type,
+        ::webrtc::ConnectionContext* context,
+        ::webrtc::CodecLookupHelper* codec_lookup_helper
+    );
+
     MCNAPI void AddReceiver(
         ::webrtc::scoped_refptr<::webrtc::RtpReceiverProxyWithInternal<::webrtc::RtpReceiverInternal>> receiver
     );
@@ -144,28 +155,23 @@ public:
         ::std::function<::webrtc::RtpTransportInternal*(::std::string_view)> transport_lookup
     );
 
+#if defined(LL_PLAT_A)
+    MCNAPI void DeleteChannel();
+
+    MCNAPI void OnFirstPacketReceived();
+
+    MCNAPI void OnFirstPacketSent();
+#endif
+
     MCNAPI void OnNegotiationUpdate(::webrtc::SdpType sdp_type, ::webrtc::MediaContentDescription const* content);
+
+#if defined(LL_PLAT_A)
+    MCNAPI void PushNewMediaChannel();
+#endif
 
     MCNAPI bool RemoveReceiver(::webrtc::RtpReceiverInterface* receiver);
 
     MCNAPI bool RemoveSender(::webrtc::RtpSenderInterface* sender);
-
-    MCNAPI RtpTransceiver(
-        ::webrtc::Environment const& env,
-        ::webrtc::MediaType          media_type,
-        ::webrtc::ConnectionContext* context,
-        ::webrtc::CodecLookupHelper* codec_lookup_helper
-    );
-
-    MCNAPI RtpTransceiver(
-        ::webrtc::Environment const&                                                                   env,
-        ::webrtc::scoped_refptr<::webrtc::RtpSenderProxyWithInternal<::webrtc::RtpSenderInternal>>     sender,
-        ::webrtc::scoped_refptr<::webrtc::RtpReceiverProxyWithInternal<::webrtc::RtpReceiverInternal>> receiver,
-        ::webrtc::ConnectionContext*                                                                   context,
-        ::webrtc::CodecLookupHelper*                          codec_lookup_helper,
-        ::std::vector<::webrtc::RtpHeaderExtensionCapability> header_extensions_to_negotiate,
-        ::std::function<void()>                               on_negotiation_needed
-    );
 
     MCNAPI void SetChannel(
         ::std::unique_ptr<::webrtc::ChannelInterface>                          channel,
@@ -186,27 +192,42 @@ public:
 
     MCNAPI ::webrtc::scoped_refptr<::webrtc::RtpSenderInternal> sender_internal() const;
 
+#if !defined(LL_PLAT_A)
     MCNAPI ::std::vector<::webrtc::scoped_refptr<::webrtc::RtpSenderProxyWithInternal<::webrtc::RtpSenderInternal>>>
     senders() const;
+#endif
 
     MCNAPI void set_current_direction(::webrtc::RtpTransceiverDirection direction);
 
     MCNAPI void set_fired_direction(::std::optional<::webrtc::RtpTransceiverDirection> direction);
 
-    MCNAPI void set_mid(::std::optional<::std::string> const& mid);
+#if !defined(LL_PLAT_A)
+    MCNAPI void set_mid(::std::optional<::std::string> const&);
+#endif
+    // NOLINTEND
+
+public:
+    // special member functions without symbols
+    // NOLINTBEGIN
+    RtpTransceiver(::webrtc::RtpTransceiver const&) = default;
+
+    RtpTransceiver(::webrtc::RtpTransceiver&&) = default;
+
+    ::webrtc::RtpTransceiver& operator=(::webrtc::RtpTransceiver const&) = default;
+
+    ::webrtc::RtpTransceiver& operator=(::webrtc::RtpTransceiver&&) = default;
+    // NOLINTEND
+
+public:
+    // prevent constructor by default
+    // NOLINTBEGIN
+    RtpTransceiver();
     // NOLINTEND
 
 public:
     // constructor thunks
     // NOLINTBEGIN
-    MCNAPI void* $ctor(
-        ::webrtc::Environment const& env,
-        ::webrtc::MediaType          media_type,
-        ::webrtc::ConnectionContext* context,
-        ::webrtc::CodecLookupHelper* codec_lookup_helper
-    );
-
-    MCNAPI void* $ctor(
+    MCNAPI void* $constructor(
         ::webrtc::Environment const&                                                                   env,
         ::webrtc::scoped_refptr<::webrtc::RtpSenderProxyWithInternal<::webrtc::RtpSenderInternal>>     sender,
         ::webrtc::scoped_refptr<::webrtc::RtpReceiverProxyWithInternal<::webrtc::RtpReceiverInternal>> receiver,
@@ -215,12 +236,19 @@ public:
         ::std::vector<::webrtc::RtpHeaderExtensionCapability> header_extensions_to_negotiate,
         ::std::function<void()>                               on_negotiation_needed
     );
+
+    MCNAPI void* $constructor(
+        ::webrtc::Environment const& env,
+        ::webrtc::MediaType          media_type,
+        ::webrtc::ConnectionContext* context,
+        ::webrtc::CodecLookupHelper* codec_lookup_helper
+    );
     // NOLINTEND
 
 public:
     // destructor thunk
     // NOLINTBEGIN
-    MCNAPI void $dtor();
+    MCNAPI void $destructor();
     // NOLINTEND
 
 public:
@@ -262,8 +290,6 @@ public:
     MCNAPI ::webrtc::RTCError $SetHeaderExtensionsToNegotiate(
         ::webrtc::ArrayView<::webrtc::RtpHeaderExtensionCapability const> header_extensions
     );
-
-
     // NOLINTEND
 
 public:

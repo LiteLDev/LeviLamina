@@ -6,33 +6,29 @@
 #include "mc/client/gui/DirtyFlag.h"
 #include "mc/client/gui/ViewRequest.h"
 #include "mc/client/gui/screens/controllers/DisconnectScreenController.h"
-#include "mc/client/network/realms/World.h"
 
 // auto generated forward declare list
 // clang-format off
 class MinecraftScreenModel;
+namespace Realms { struct World; }
 // clang-format on
 
 class RealmsWarningScreenController : public ::DisconnectScreenController {
 public:
     // member variables
     // NOLINTBEGIN
-    ::ll::TypedStorage<8, 720, ::Realms::World> mWorld;
-    ::ll::TypedStorage<8, 32, ::std::string>    mIP;
-    ::ll::TypedStorage<4, 4, int>               mPort;
-    ::ll::TypedStorage<1, 1, bool>              mJoinRealm;
-    ::ll::TypedStorage<8, 32, ::std::string>    mServerRegion;
-    ::ll::TypedStorage<4, 4, int>               mServiceQuality;
+    ::ll::UntypedStorage<8, LL_PLATVAL_SC(608, 720)> mWorld;
+    ::std::string                                    mIP;
+    int                                              mPort;
+    bool                                             mJoinRealm;
+    ::std::string                                    mServerRegion;
+    int                                              mServiceQuality;
     // NOLINTEND
-
-public:
-    // prevent constructor by default
-    RealmsWarningScreenController();
 
 public:
     // virtual functions
     // NOLINTBEGIN
-    virtual ~RealmsWarningScreenController() /*override*/ = default;
+    virtual ~RealmsWarningScreenController() /*override*/;
 
     virtual ::ui::DirtyFlag tick() /*override*/;
 
@@ -55,11 +51,17 @@ public:
     // NOLINTEND
 
 public:
+    // prevent constructor by default
+    // NOLINTBEGIN
+    RealmsWarningScreenController();
+    // NOLINTEND
+
+public:
     // constructor thunks
     // NOLINTBEGIN
-    MCNAPI void* $ctor(::std::shared_ptr<::MinecraftScreenModel> model);
+    MCNAPI void* $constructor(::std::shared_ptr<::MinecraftScreenModel> model);
 
-    MCNAPI void* $ctor(
+    MCNAPI void* $constructor(
         ::std::shared_ptr<::MinecraftScreenModel> model,
         ::Realms::World const&                    world,
         ::std::string const&                      ip,
@@ -70,10 +72,28 @@ public:
     // NOLINTEND
 
 public:
+    // destructor thunk
+    // NOLINTBEGIN
+#if defined(LL_PLAT_A)
+    MCNAPI void $destructor();
+#endif
+    // NOLINTEND
+
+public:
     // virtual function thunks
     // NOLINTBEGIN
     MCNAPI ::ui::DirtyFlag $tick();
 
     MCNAPI ::ui::ViewRequest $_processLeaveScreen();
+    // NOLINTEND
+
+public:
+    // vftables
+    // NOLINTBEGIN
+#if defined(LL_PLAT_A)
+    MCNAPI static void** $vftable();
+
+    MCNAPI static void** $vftableForEnableNonOwnerReferences();
+#endif
     // NOLINTEND
 };

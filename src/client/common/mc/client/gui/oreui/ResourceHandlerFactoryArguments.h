@@ -24,45 +24,45 @@ struct ResourceHandlerFactoryArguments {
 public:
     // member variables
     // NOLINTBEGIN
-    ::ll::TypedStorage<8, 8, ::ResourcePackManager const&>                               mPackManager;
-    ::ll::TypedStorage<8, 24, ::Bedrock::NotNullNonOwnerPtr<::Core::FileSystem>>         mFileSystem;
-    ::ll::TypedStorage<8, 24, ::Bedrock::NotNullNonOwnerPtr<::IFileAccess>>              mAppPackageFileAccess;
-    ::ll::TypedStorage<8, 24, ::Bedrock::NotNullNonOwnerPtr<::IFileAccess>>              mRawFileAccess;
-    ::ll::TypedStorage<8, 24, ::Bedrock::NotNullNonOwnerPtr<::Social::IUserManager>>     mUserManager;
-    ::ll::TypedStorage<8, 24, ::Bedrock::NotNullNonOwnerPtr<::OreUI::ResourceAllowList>> mResourceAllowList;
-    ::ll::TypedStorage<
-        8,
-        64,
-        ::std::function<::std::unique_ptr<::Gameface::IResourceHandler>(
-            ::OreUI::RegisterResourceHandlersArguments const&,
-            ::OreUI::GeometryProtocolType
-        )>>
+    ::ResourcePackManager const&                              mPackManager;
+    ::Bedrock::NotNullNonOwnerPtr<::Core::FileSystem>         mFileSystem;
+    ::Bedrock::NotNullNonOwnerPtr<::IFileAccess>              mAppPackageFileAccess;
+    ::Bedrock::NotNullNonOwnerPtr<::IFileAccess>              mRawFileAccess;
+    ::Bedrock::NotNullNonOwnerPtr<::Social::IUserManager>     mUserManager;
+    ::Bedrock::NotNullNonOwnerPtr<::OreUI::ResourceAllowList> mResourceAllowList;
+    ::std::function<::std::unique_ptr<
+        ::Gameface::IResourceHandler>(::OreUI::RegisterResourceHandlersArguments const&, ::OreUI::GeometryProtocolType)>
         mCreateGeometryAtlasResourceHandler;
-    ::ll::TypedStorage<
-        8,
-        64,
-        ::std::function<
-            ::std::unique_ptr<::Gameface::IResourceHandler>(::OreUI::RegisterResourceHandlersArguments const&)>>
-                                                                                        mCreateMinimapResourceHandler;
-    ::ll::TypedStorage<8, 24, ::Bedrock::NotNullNonOwnerPtr<::IDataDrivenUIRepository>> mDataDrivenUIRepository;
+    ::std::function<::std::unique_ptr<::Gameface::IResourceHandler>(::OreUI::RegisterResourceHandlersArguments const&)>
+                                                             mCreateMinimapResourceHandler;
+    ::Bedrock::NotNullNonOwnerPtr<::IDataDrivenUIRepository> mDataDrivenUIRepository;
     // NOLINTEND
-
-public:
-    // prevent constructor by default
-    ResourceHandlerFactoryArguments& operator=(ResourceHandlerFactoryArguments const&);
-    ResourceHandlerFactoryArguments(ResourceHandlerFactoryArguments const&);
-    ResourceHandlerFactoryArguments();
 
 public:
     // member functions
     // NOLINTBEGIN
+    MCNAPI ResourceHandlerFactoryArguments(::OreUI::ResourceHandlerFactoryArguments const&);
+
     MCNAPI ~ResourceHandlerFactoryArguments();
+    // NOLINTEND
+
+public:
+    // prevent constructor by default
+    // NOLINTBEGIN
+    ResourceHandlerFactoryArguments& operator=(ResourceHandlerFactoryArguments const&);
+    ResourceHandlerFactoryArguments();
+    // NOLINTEND
+
+public:
+    // constructor thunks
+    // NOLINTBEGIN
+    MCNAPI void* $constructor(::OreUI::ResourceHandlerFactoryArguments const&);
     // NOLINTEND
 
 public:
     // destructor thunk
     // NOLINTBEGIN
-    MCNAPI void $dtor();
+    MCNAPI void $destructor();
     // NOLINTEND
 };
 

@@ -1,5 +1,8 @@
 #pragma once
 
+#include "mc/_HeaderOutputPredefine.h"
+#include "mc/deps/game_refs/GameRefs.h"
+
 class EntityContext;
 class EntityId;
 
@@ -29,4 +32,12 @@ struct GameRefs<EntityId> {
     using StackResultStorage = StackResultStorageEntity;
     using WeakStorage        = WeakStorageEntity;
     using StackRef           = EntityContext;
+};
+
+template <>
+struct GameRefs<EntityId const> {
+    using OwnerStorage       = OwnerStorageEntity;
+    using StackResultStorage = StackResultStorageEntity;
+    using WeakStorage        = WeakStorageEntity;
+    using StackRef           = EntityContext const;
 };

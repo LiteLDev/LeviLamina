@@ -21,7 +21,5 @@ public:
     // virtual function thunks
     // NOLINTBEGIN
     MCNAPI void $removeActor(::Actor& actor);
-
-
     // NOLINTEND
 };

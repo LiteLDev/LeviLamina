@@ -4,6 +4,12 @@
 
 namespace glTF {
 
-struct Animation {};
+struct Animation {
+public:
+    // special member functions without symbols
+    // NOLINTBEGIN
+    Animation() = default;
+    // NOLINTEND
+};
 
 } // namespace glTF

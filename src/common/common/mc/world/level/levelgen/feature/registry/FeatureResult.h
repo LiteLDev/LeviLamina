@@ -11,7 +11,23 @@ struct FeatureResult {
 public:
     // member variables
     // NOLINTBEGIN
-    ::ll::TypedStorage<8, 32, ::std::string> mFeatureName;
-    ::ll::TypedStorage<8, 8, ::IFeature*>    mFeature;
+    ::std::string mFeatureName;
+    ::IFeature*   mFeature;
+    // NOLINTEND
+
+public:
+    // member functions
+    // NOLINTBEGIN
+#if !defined(LL_PLAT_A)
+    MCNAPI ~FeatureResult();
+#endif
+    // NOLINTEND
+
+public:
+    // destructor thunk
+    // NOLINTBEGIN
+#if !defined(LL_PLAT_A)
+    MCNAPI void $destructor();
+#endif
     // NOLINTEND
 };

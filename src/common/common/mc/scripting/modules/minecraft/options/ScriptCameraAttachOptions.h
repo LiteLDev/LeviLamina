@@ -18,8 +18,16 @@ struct ScriptCameraAttachOptions {
 public:
     // member variables
     // NOLINTBEGIN
-    ::ll::TypedStorage<8, 32, ::Scripting::StrongTypedObjectHandle<::ScriptModuleMinecraft::ScriptActor>> mAttachEntity;
-    ::ll::TypedStorage<4, 4, ::SharedTypes::Legacy::ActorLocation>                                        mLocator;
+    ::Scripting::StrongTypedObjectHandle<::ScriptModuleMinecraft::ScriptActor> mAttachEntity;
+    ::SharedTypes::Legacy::ActorLocation                                       mLocator;
+    // NOLINTEND
+
+public:
+    // member functions
+    // NOLINTBEGIN
+#if defined(LL_PLAT_A)
+    MCNAPI bool operator==(::ScriptModuleMinecraft::ScriptCameraAttachOptions const& other) const;
+#endif
     // NOLINTEND
 
 public:

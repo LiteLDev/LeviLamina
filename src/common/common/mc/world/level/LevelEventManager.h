@@ -4,7 +4,6 @@
 
 // auto generated inclusion list
 #include "mc/deps/core/utility/NonOwnerPointer.h"
-#include "mc/deps/core/utility/pub_sub/Connector.h"
 #include "mc/deps/core/utility/pub_sub/Publisher.h"
 #include "mc/deps/shared_types/legacy/LevelEvent.h"
 #include "mc/world/level/ILevelEventManagerCoordinator.h"
@@ -17,6 +16,7 @@ class LevelEventCoordinator;
 class PacketSender;
 class UserEntityIdentifierComponent;
 class Vec3;
+namespace Bedrock::PubSub { template <typename T0> class Connector; }
 namespace Bedrock::PubSub::ThreadModel { struct MultiThreaded; }
 // clang-format on
 
@@ -24,31 +24,25 @@ class LevelEventManager : public ::ILevelEventManagerCoordinator {
 public:
     // member variables
     // NOLINTBEGIN
-    ::ll::TypedStorage<1, 1, bool const>                                                    mIsClientSide;
-    ::ll::TypedStorage<8, 24, ::Bedrock::NotNullNonOwnerPtr<::LevelEventCoordinator> const> mLevelEventCoordinator;
-    ::ll::TypedStorage<8, 24, ::Bedrock::NonOwnerPointer<::PacketSender>>                   mPacketSender;
-    ::ll::TypedStorage<
-        8,
-        128,
-        ::Bedrock::PubSub::Publisher<
-            void(::SharedTypes::Legacy::LevelEvent, ::Vec3 const&, int),
-            ::Bedrock::PubSub::ThreadModel::MultiThreaded,
-            0>>
+    bool const                                                   mIsClientSide;
+    ::Bedrock::NotNullNonOwnerPtr<::LevelEventCoordinator> const mLevelEventCoordinator;
+    ::Bedrock::NonOwnerPointer<::PacketSender>                   mPacketSender;
+    ::Bedrock::PubSub::Publisher<
+        void(::SharedTypes::Legacy::LevelEvent, ::Vec3 const&, int),
+        ::Bedrock::PubSub::ThreadModel::MultiThreaded,
+        0>
         mLevelEventDataPublisher;
-    ::ll::TypedStorage<
-        8,
-        128,
-        ::Bedrock::PubSub::Publisher<
-            void(::SharedTypes::Legacy::LevelEvent, ::CompoundTag const&),
-            ::Bedrock::PubSub::ThreadModel::MultiThreaded,
-            0>>
+    ::Bedrock::PubSub::Publisher<
+        void(::SharedTypes::Legacy::LevelEvent, ::CompoundTag const&),
+        ::Bedrock::PubSub::ThreadModel::MultiThreaded,
+        0>
         mLevelEventCompoundTagPublisher;
     // NOLINTEND
 
 public:
     // virtual functions
     // NOLINTBEGIN
-    virtual ~LevelEventManager() /*override*/ = default;
+    virtual ~LevelEventManager() /*override*/;
 
     virtual ::Bedrock::PubSub::Connector<void(::SharedTypes::Legacy::LevelEvent, ::Vec3 const&, int)>&
     getLevelEventDataConnector() /*override*/;
@@ -78,6 +72,26 @@ public:
     // NOLINTEND
 
 public:
+    // special member functions without symbols
+    // NOLINTBEGIN
+    LevelEventManager(bool, ::Bedrock::NotNullNonOwnerPtr<::LevelEventCoordinator>);
+    // NOLINTEND
+
+public:
+    // prevent constructor by default
+    // NOLINTBEGIN
+    LevelEventManager();
+    // NOLINTEND
+
+public:
+    // destructor thunk
+    // NOLINTBEGIN
+#if defined(LL_PLAT_A)
+    MCNAPI void $destructor();
+#endif
+    // NOLINTEND
+
+public:
     // virtual function thunks
     // NOLINTBEGIN
     MCNAPI ::Bedrock::PubSub::Connector<void(::SharedTypes::Legacy::LevelEvent, ::Vec3 const&, int)>&
@@ -85,7 +99,13 @@ public:
 
     MCNAPI ::Bedrock::PubSub::Connector<void(::SharedTypes::Legacy::LevelEvent, ::CompoundTag const&)>&
     $getLevelEventCompoundTagConnector();
+    // NOLINTEND
 
-
+public:
+    // vftables
+    // NOLINTBEGIN
+#if defined(LL_PLAT_A)
+    MCNAPI static void** $vftable();
+#endif
     // NOLINTEND
 };

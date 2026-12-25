@@ -6,11 +6,11 @@ struct PotionMixDataEntry {
 public:
     // member variables
     // NOLINTBEGIN
-    ::ll::TypedStorage<4, 4, int> fromItemId;
-    ::ll::TypedStorage<4, 4, int> fromItemAux;
-    ::ll::TypedStorage<4, 4, int> reagentItemId;
-    ::ll::TypedStorage<4, 4, int> reagentItemAux;
-    ::ll::TypedStorage<4, 4, int> toItemId;
-    ::ll::TypedStorage<4, 4, int> toItemAux;
+    int fromItemId;
+    int fromItemAux;
+    int reagentItemId;
+    int reagentItemAux;
+    int toItemId;
+    int toItemAux;
     // NOLINTEND
 };

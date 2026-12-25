@@ -36,14 +36,42 @@ public:
     virtual bool isInteractiveBlock() const /*override*/;
 
     virtual bool canProvideSupport(::Block const& block, uchar face, ::BlockSupportType type) const /*override*/;
+
+    virtual ~GrindstoneBlock() /*override*/ = default;
     // NOLINTEND
 
 public:
     // member functions
     // NOLINTBEGIN
+#if defined(LL_PLAT_A)
+    MCNAPI GrindstoneBlock(::std::string const& nameId, int id);
+#endif
+
     MCNAPI void tick(::BlockEvents::BlockQueuedTickEvent& eventData) const;
 
     MCNAPI void use(::BlockEvents::BlockPlayerInteractEvent& eventData) const;
+    // NOLINTEND
+
+public:
+    // special member functions without symbols
+    // NOLINTBEGIN
+#if !defined(LL_PLAT_A)
+    GrindstoneBlock(::std::string const& nameId, int id);
+#endif
+    // NOLINTEND
+
+public:
+    // prevent constructor by default
+    // NOLINTBEGIN
+    GrindstoneBlock();
+    // NOLINTEND
+
+public:
+    // constructor thunks
+    // NOLINTBEGIN
+#if defined(LL_PLAT_A)
+    MCNAPI void* $constructor(::std::string const& nameId, int id);
+#endif
     // NOLINTEND
 
 public:
@@ -66,8 +94,6 @@ public:
     MCNAPI bool $isInteractiveBlock() const;
 
     MCNAPI bool $canProvideSupport(::Block const& block, uchar face, ::BlockSupportType type) const;
-
-
     // NOLINTEND
 
 public:

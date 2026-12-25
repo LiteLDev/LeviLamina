@@ -16,6 +16,7 @@
 // clang-format off
 class ClientInstance;
 namespace Social { class IUserManager; }
+namespace World { class IRecentlyPlayedStorePersistence; }
 // clang-format on
 
 namespace World {
@@ -25,32 +26,83 @@ class RecentlyPlayedSessionTracker : public ::ClientInstanceEventListener,
 public:
     // member variables
     // NOLINTBEGIN
-    ::ll::TypedStorage<8, 24, ::Bedrock::NonOwnerPointer<::Social::IUserManager>>         mUserManager;
-    ::ll::TypedStorage<8, 16, ::Bedrock::PubSub::Subscription>                            mSignInCallbackHandle;
-    ::ll::TypedStorage<8, 16, ::Bedrock::PubSub::Subscription>                            mSignOutCallbackHandle;
-    ::ll::TypedStorage<8, 112, ::World::RecentlyPlayedStore>                              mStore;
-    ::ll::TypedStorage<2, 4, ::std::optional<ushort>>                                     mLastRecordedJoinAttemptId;
-    ::ll::TypedStorage<1, 1, bool>                                                        mProfileLoadFailed;
-    ::ll::TypedStorage<8, 568, ::std::optional<::World::RecentlyPlayedPendingTargetData>> mPreparedTarget;
-    ::ll::TypedStorage<2, 4, ::std::optional<ushort>>                                     mPendingJoinAttemptId;
-    ::ll::TypedStorage<8, 568, ::std::optional<::World::RecentlyPlayedPendingTargetData>> mPendingTarget;
+    ::Bedrock::NonOwnerPointer<::Social::IUserManager>        mUserManager;
+    ::Bedrock::PubSub::Subscription                           mSignInCallbackHandle;
+    ::Bedrock::PubSub::Subscription                           mSignOutCallbackHandle;
+    ::World::RecentlyPlayedStore                              mStore;
+    ::std::optional<ushort>                                   mLastRecordedJoinAttemptId;
+    bool                                                      mProfileLoadFailed;
+    ::std::optional<::World::RecentlyPlayedPendingTargetData> mPreparedTarget;
+    ::std::optional<ushort>                                   mPendingJoinAttemptId;
+    ::std::optional<::World::RecentlyPlayedPendingTargetData> mPendingTarget;
     // NOLINTEND
 
 public:
     // virtual functions
     // NOLINTBEGIN
     virtual ::EventResult onClientEnteredWorld(::ClientInstance& client) /*override*/;
+
+    virtual ~RecentlyPlayedSessionTracker() /*override*/ = default;
     // NOLINTEND
 
 public:
     // member functions
     // NOLINTBEGIN
+#if defined(LL_PLAT_A)
+    MCNAPI RecentlyPlayedSessionTracker(
+        uint64                                                      maxEntryCount,
+        ::std::unique_ptr<::World::IRecentlyPlayedStorePersistence> persistence
+    );
+
+    MCNAPI void _clearPendingTargets();
+
+    MCNAPI bool bindPendingTarget(ushort joinAttemptId);
+
+    MCNAPI void discardJoinAttempt(::std::optional<ushort> joinAttemptId);
+
+    MCNAPI void discardPreparedTarget();
+#endif
+
     MCNAPI void initialize(::Bedrock::NotNullNonOwnerPtr<::Social::IUserManager> const& userManager);
 
     MCNAPI void preparePendingTarget(::World::RecentlyPlayedPendingTargetData target);
 
     MCNAPI ::nonstd::expected<uint64, ::World::RecentlyPlayedSessionTrackerError>
     reloadForPrimaryUser(::World::RecentlyPlayedReloadMode reloadMode);
+    // NOLINTEND
+
+public:
+    // special member functions without symbols
+    // NOLINTBEGIN
+#if defined(LL_PLAT_C)
+    RecentlyPlayedSessionTracker(
+        uint64                                                      maxEntryCount,
+        ::std::unique_ptr<::World::IRecentlyPlayedStorePersistence> persistence
+    );
+#endif
+    // NOLINTEND
+
+public:
+    // prevent constructor by default
+    // NOLINTBEGIN
+    RecentlyPlayedSessionTracker();
+    // NOLINTEND
+
+public:
+    // constructor thunks
+    // NOLINTBEGIN
+#if defined(LL_PLAT_A)
+    MCNAPI void*
+    $constructor(uint64 maxEntryCount, ::std::unique_ptr<::World::IRecentlyPlayedStorePersistence> persistence);
+#endif
+    // NOLINTEND
+
+public:
+    // destructor thunk
+    // NOLINTBEGIN
+#if defined(LL_PLAT_A)
+    MCNAPI void $destructor();
+#endif
     // NOLINTEND
 
 public:

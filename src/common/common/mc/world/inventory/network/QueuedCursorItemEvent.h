@@ -21,8 +21,20 @@ public:
 public:
     // member variables
     // NOLINTBEGIN
-    ::ll::TypedStorage<1, 1, ::QueuedCursorItemEvent::Type>           mType;
-    ::ll::TypedStorage<8, 152, ::ItemStack>                           mItem;
-    ::ll::TypedStorage<1, 1, ::QueuedCursorItemEvent::DispatchPolicy> mDispatchPolicy;
+    ::QueuedCursorItemEvent::Type           mType;
+    ::ItemStack                             mItem;
+    ::QueuedCursorItemEvent::DispatchPolicy mDispatchPolicy;
+    // NOLINTEND
+
+public:
+    // member functions
+    // NOLINTBEGIN
+    MCNAPI ~QueuedCursorItemEvent();
+    // NOLINTEND
+
+public:
+    // destructor thunk
+    // NOLINTBEGIN
+    MCNAPI void $destructor();
     // NOLINTEND
 };

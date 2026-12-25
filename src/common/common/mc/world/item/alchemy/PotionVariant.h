@@ -35,5 +35,5 @@ enum class PotionVariant : int {
     Infested       = 29,
     Freezing       = 30,
     Base           = 31,
-    Count          = 32,
+    _count         = 32,
 };

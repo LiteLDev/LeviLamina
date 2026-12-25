@@ -14,13 +14,26 @@ class BeardDescription {
 public:
     // member variables
     // NOLINTBEGIN
-    ::ll::TypedStorage<4, 40, ::BeardingDescriptionCache const> mCache;
-    ::ll::TypedStorage<8, 8, ::BeardKernel const&>              mBeardKernel;
+    ::BeardingDescriptionCache const mCache;
+    ::BeardKernel const&             mBeardKernel;
+    // NOLINTEND
+
+public:
+    // special member functions without symbols
+    // NOLINTBEGIN
+#if !defined(LL_PLAT_A)
+    BeardDescription(::BeardingDescriptionCache, ::BeardKernel const&);
+#endif
+
+#if defined(LL_PLAT_A)
+    BeardDescription(::BeardingDescriptionCache const, ::BeardKernel const&);
+#endif
     // NOLINTEND
 
 public:
     // prevent constructor by default
+    // NOLINTBEGIN
     BeardDescription& operator=(BeardDescription const&);
-    BeardDescription(BeardDescription const&);
     BeardDescription();
+    // NOLINTEND
 };

@@ -4,6 +4,9 @@
 
 // auto generated inclusion list
 #include "mc/deps/core/string/HashedString.h"
+#if defined(LL_PLAT_A)
+#include "mc/molang/MolangVersion.h"
+#endif
 #include "mc/world/actor/animation/ActorAnimationBase.h"
 
 // auto generated forward declare list
@@ -21,14 +24,41 @@ class ActorAnimationControllerState : public ::ActorAnimationBase {
 public:
     // member variables
     // NOLINTBEGIN
-    ::ll::TypedStorage<8, 48, ::HashedString>                                               mName;
-    ::ll::TypedStorage<8, 24, ::std::vector<::StateAnimationVariable>>                      mVariables;
-    ::ll::TypedStorage<8, 24, ::std::vector<::std::pair<::HashedString, ::ExpressionNode>>> mAnimations;
-    ::ll::TypedStorage<8, 24, ::std::vector<::ActorParticleEffect>>                         mParticleEffects;
-    ::ll::TypedStorage<8, 48, ::std::vector<::ActorAnimationEvent>[2]>                      mEvents;
-    ::ll::TypedStorage<8, 24, ::std::vector<::ActorAnimationControllerStateTransition>>     mTransitions;
-    ::ll::TypedStorage<8, 24, ::std::vector<::ActorSoundEffect>>                            mSoundEffects;
-    ::ll::TypedStorage<1, 1, bool>                                                          mBlendViaShortestPath;
-    ::ll::TypedStorage<8, 24, ::std::vector<::AnimationValueCurveKeyFrame>>                 mBlendTransitionKeyFrames;
+    ::HashedString                                               mName;
+    ::std::vector<::StateAnimationVariable>                      mVariables;
+    ::std::vector<::std::pair<::HashedString, ::ExpressionNode>> mAnimations;
+    ::std::vector<::ActorParticleEffect>                         mParticleEffects;
+    ::std::vector<::ActorAnimationEvent>                         mEvents[2];
+    ::std::vector<::ActorAnimationControllerStateTransition>     mTransitions;
+    ::std::vector<::ActorSoundEffect>                            mSoundEffects;
+    bool                                                         mBlendViaShortestPath;
+    ::std::vector<::AnimationValueCurveKeyFrame>                 mBlendTransitionKeyFrames;
+    // NOLINTEND
+
+public:
+    // member functions
+    // NOLINTBEGIN
+#if defined(LL_PLAT_A)
+    MCNAPI void addTransition(
+        ::std::string const&  stateName,
+        ::std::string const&  expression,
+        ::MolangVersion const molangVersion,
+        bool                  createEvenIfAlreadyExists
+    );
+
+    MCNAPI void setBlendTransitionTime(float time);
+#endif
+    // NOLINTEND
+
+public:
+    // special member functions without symbols
+    // NOLINTBEGIN
+    explicit ActorAnimationControllerState(::HashedString const&);
+    // NOLINTEND
+
+public:
+    // prevent constructor by default
+    // NOLINTBEGIN
+    ActorAnimationControllerState();
     // NOLINTEND
 };

@@ -10,6 +10,7 @@
 // clang-format off
 class HashedString;
 class SemVersion;
+namespace SharedTypes::v1_21_60 { struct StorageWeightModifierItemComponent; }
 namespace cereal { struct ReflectionCtx; }
 // clang-format on
 
@@ -17,7 +18,37 @@ class StorageWeightModifierItemComponent : public ::NetworkedItemComponent<::Sto
 public:
     // member variables
     // NOLINTBEGIN
-    ::ll::TypedStorage<4, 4, int> mWeightInStorageItem;
+    int mWeightInStorageItem;
+    // NOLINTEND
+
+public:
+    // virtual functions
+    // NOLINTBEGIN
+    virtual ~StorageWeightModifierItemComponent() /*override*/ = default;
+    // NOLINTEND
+
+public:
+    // member functions
+    // NOLINTBEGIN
+#if defined(LL_PLAT_A)
+    MCNAPI explicit StorageWeightModifierItemComponent(
+        ::SharedTypes::v1_21_60::StorageWeightModifierItemComponent const& component
+    );
+
+    MCNAPI int getWeightInStorageItem() const;
+#endif
+    // NOLINTEND
+
+public:
+    // special member functions without symbols
+    // NOLINTBEGIN
+    StorageWeightModifierItemComponent() = default;
+
+#if !defined(LL_PLAT_A)
+    explicit StorageWeightModifierItemComponent(
+        ::SharedTypes::v1_21_60::StorageWeightModifierItemComponent const& component
+    );
+#endif
     // NOLINTEND
 
 public:
@@ -30,6 +61,14 @@ public:
     );
 
     MCNAPI static ::HashedString const& getIdentifier();
+    // NOLINTEND
+
+public:
+    // constructor thunks
+    // NOLINTBEGIN
+#if defined(LL_PLAT_A)
+    MCNAPI void* $constructor(::SharedTypes::v1_21_60::StorageWeightModifierItemComponent const& component);
+#endif
     // NOLINTEND
 
 public:

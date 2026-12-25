@@ -2,15 +2,13 @@
 
 #include "mc/_HeaderOutputPredefine.h"
 
-// auto generated inclusion list
-#include "mc/deps/script_core/lifetime_registry/scripting/StrongTypedObjectHandle.h"
-
 // auto generated forward declare list
 // clang-format off
 class Block;
 namespace ScriptModuleMinecraft { class ScriptBlockPermutation; }
 namespace ScriptModuleMinecraft { struct ScriptCustomComponentParameters; }
 namespace Scripting { class WeakLifetimeScope; }
+namespace Scripting { template <typename T0> class StrongTypedObjectHandle; }
 // clang-format on
 
 namespace ScriptModuleMinecraft {
@@ -19,7 +17,7 @@ class IScriptBlockCustomComponentReader {
 public:
     // virtual functions
     // NOLINTBEGIN
-    virtual ~IScriptBlockCustomComponentReader() = default;
+    virtual ~IScriptBlockCustomComponentReader();
 
     virtual ::std::vector<::std::string_view> getValidComponentsForBlock(
         ::Scripting::StrongTypedObjectHandle<::ScriptModuleMinecraft::ScriptBlockPermutation> const& permutation
@@ -31,6 +29,22 @@ public:
         ::std::string_view                    componentName,
         ::Scripting::WeakLifetimeScope const& scope
     ) const = 0;
+    // NOLINTEND
+
+public:
+    // destructor thunk
+    // NOLINTBEGIN
+#if defined(LL_PLAT_A)
+    MCNAPI void $destructor();
+#endif
+    // NOLINTEND
+
+public:
+    // vftables
+    // NOLINTBEGIN
+#if defined(LL_PLAT_A)
+    MCNAPI static void** $vftable();
+#endif
     // NOLINTEND
 };
 

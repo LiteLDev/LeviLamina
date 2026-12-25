@@ -18,46 +18,50 @@ public:
     public:
         // member variables
         // NOLINTBEGIN
-        ::ll::TypedStorage<8, 32, ::std::string>   descriptionId;
-        ::ll::TypedStorage<4, 4, int>              id;
-        ::ll::TypedStorage<4, 4, ::EffectDuration> duration;
-        ::ll::TypedStorage<4, 4, int>              amplifier;
-        ::ll::TypedStorage<4, 4, float>            chance;
+        ::std::string    descriptionId;
+        int              id;
+        ::EffectDuration duration;
+        int              amplifier;
+        float            chance;
         // NOLINTEND
 
     public:
         // member functions
         // NOLINTBEGIN
+#if !defined(LL_PLAT_A)
         MCNAPI ~Effect();
+#endif
         // NOLINTEND
 
     public:
         // destructor thunk
         // NOLINTBEGIN
-        MCNAPI void $dtor();
+#if !defined(LL_PLAT_A)
+        MCNAPI void $destructor();
+#endif
         // NOLINTEND
     };
 
 public:
     // member variables
     // NOLINTBEGIN
-    ::ll::TypedStorage<8, 16, ::ItemDescriptor>                  mItemDescriptor;
-    ::ll::TypedStorage<8, 16, ::ItemDescriptor>                  mResultItem;
-    ::ll::TypedStorage<4, 4, int>                                mValue;
-    ::ll::TypedStorage<8, 24, ::std::vector<::FeedItem::Effect>> mEffects;
+    ::ItemDescriptor                  mItemDescriptor;
+    ::ItemDescriptor                  mResultItem;
+    int                               mValue;
+    ::std::vector<::FeedItem::Effect> mEffects;
     // NOLINTEND
 
 public:
     // member functions
     // NOLINTBEGIN
-    MCNAPI void addEffect(::FeedItem::Effect const& effect);
-
     MCNAPI ~FeedItem();
+
+    MCNAPI void addEffect(::FeedItem::Effect const& effect);
     // NOLINTEND
 
 public:
     // destructor thunk
     // NOLINTBEGIN
-    MCNAPI void $dtor();
+    MCNAPI void $destructor();
     // NOLINTEND
 };

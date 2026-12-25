@@ -7,6 +7,12 @@
 
 namespace webrtc {
 
-class DataSize : public ::webrtc::rtc_units_impl::RelativeUnit<::webrtc::DataSize> {};
+class DataSize : public ::webrtc::rtc_units_impl::RelativeUnit<::webrtc::DataSize> {
+public:
+    // special member functions without symbols
+    // NOLINTBEGIN
+    DataSize() = default;
+    // NOLINTEND
+};
 
 } // namespace webrtc

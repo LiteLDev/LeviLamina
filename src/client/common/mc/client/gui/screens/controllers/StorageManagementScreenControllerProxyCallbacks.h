@@ -11,10 +11,20 @@ struct StorageManagementScreenControllerProxyCallbacks {
 public:
     // member variables
     // NOLINTBEGIN
-    ::ll::TypedStorage<8, 64, ::std::function<void(::std::string const&, ::ToggleChangeEventData const&)>>
-        mSelectItemByIndex;
-    ::ll::TypedStorage<8, 64, ::std::function<void(::std::string const&, ::ToggleChangeEventData const&)>>
-                                                       mSelectItemByName;
-    ::ll::TypedStorage<8, 64, ::std::function<void()>> mDeleteSelectedResources;
+    ::std::function<void(::std::string const&, ::ToggleChangeEventData const&)> mSelectItemByIndex;
+    ::std::function<void(::std::string const&, ::ToggleChangeEventData const&)> mSelectItemByName;
+    ::std::function<void()>                                                     mDeleteSelectedResources;
+    // NOLINTEND
+
+public:
+    // member functions
+    // NOLINTBEGIN
+    MCNAPI ~StorageManagementScreenControllerProxyCallbacks();
+    // NOLINTEND
+
+public:
+    // destructor thunk
+    // NOLINTBEGIN
+    MCNAPI void $destructor();
     // NOLINTEND
 };

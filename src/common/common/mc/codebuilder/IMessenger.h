@@ -41,7 +41,13 @@ public:
 
     virtual void codeBuilderRuntimeAction(::std::string const& action) const = 0;
 
+#if !defined(LL_PLAT_A)
+    virtual void codeBuilderScoreChanged(::std::string const& objective, int score) const = 0;
+#endif
+
+#if defined(LL_PLAT_A)
     virtual void codeBuilderScoreChanged(::std::string const& objective, int const score) const = 0;
+#endif
 
     virtual void chunkChanged(::LevelChunk& chunk) const = 0;
 
@@ -119,7 +125,13 @@ public:
         int             newBiome
     ) const = 0;
 
+#if !defined(LL_PLAT_A)
+    virtual void targetBlockHit(::Player const* player, int redstoneLevel) const = 0;
+#endif
+
+#if defined(LL_PLAT_A)
     virtual void targetBlockHit(::Player const* player, int const redstoneLevel) const = 0;
+#endif
 
     virtual void tradeCompleted(
         ::Player const*         player,

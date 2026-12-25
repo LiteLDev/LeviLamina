@@ -12,7 +12,7 @@ struct AddRiderComponent {
 public:
     // member variables
     // NOLINTBEGIN
-    ::ll::TypedStorage<8, 24, ::std::vector<::ActorDefinitionIdentifier>> mPassengersTypes;
+    ::std::vector<::ActorDefinitionIdentifier> mPassengersTypes;
     // NOLINTEND
 
 public:

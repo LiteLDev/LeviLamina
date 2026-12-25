@@ -11,20 +11,24 @@ struct ContainerInputLegendEntry {
 public:
     // member variables
     // NOLINTBEGIN
-    ::ll::TypedStorage<1, 1, ::OreUI::GamepadButton> button;
-    ::ll::TypedStorage<8, 32, ::std::string>         locKey;
+    ::OreUI::GamepadButton button;
+    ::std::string          locKey;
     // NOLINTEND
 
 public:
     // member functions
     // NOLINTBEGIN
+#if defined(LL_PLAT_C)
     MCNAPI ~ContainerInputLegendEntry();
+#endif
     // NOLINTEND
 
 public:
     // destructor thunk
     // NOLINTBEGIN
-    MCNAPI void $dtor();
+#if defined(LL_PLAT_C)
+    MCNAPI void $destructor();
+#endif
     // NOLINTEND
 };
 

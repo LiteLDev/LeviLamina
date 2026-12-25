@@ -17,44 +17,80 @@ class PreloadedPathHandle {
 public:
     // member variables
     // NOLINTBEGIN
-    ::ll::UntypedStorage<8, 32> mUnka9cf92;
-    ::ll::UntypedStorage<8, 16> mUnk40a8fb;
-    ::ll::UntypedStorage<8, 24> mUnk1003ec;
+    ::ll::UntypedStorage<8, LL_PLATVAL_CA(32, 24)> mUnkbff645;
+    ::ll::UntypedStorage<8, 16>                    mUnk546e2b;
+    ::ll::UntypedStorage<8, 24>                    mUnkd29c4b;
     // NOLINTEND
-
-public:
-    // prevent constructor by default
-    PreloadedPathHandle& operator=(PreloadedPathHandle const&);
-    PreloadedPathHandle();
 
 public:
     // member functions
     // NOLINTBEGIN
+#if defined(LL_PLAT_A)
+    MCNAPI PreloadedPathHandle();
+#endif
+
     MCNAPI PreloadedPathHandle(::Bedrock::Resources::PreloadedPathHandle const&);
 
+#if !defined(LL_PLAT_A)
     MCNAPI PreloadedPathHandle(
         ::Core::Path const&                                      root,
         ::std::shared_ptr<::Bedrock::Resources::Archive::Reader> backingObject
     );
+#endif
+
+    MCNAPI ~PreloadedPathHandle();
 
     MCNAPI void forEach(::brstd::function_ref<void(::Core::Path const&)> callback) const;
 
-    MCNAPI ~PreloadedPathHandle();
+#if defined(LL_PLAT_A)
+    MCNAPI operator bool() const;
+
+    MCNAPI ::Bedrock::Resources::PreloadedPathHandle& operator=(::Bedrock::Resources::PreloadedPathHandle const&);
+#endif
+    // NOLINTEND
+
+public:
+    // special member functions without symbols
+    // NOLINTBEGIN
+#if !defined(LL_PLAT_A)
+    PreloadedPathHandle() = default;
+#endif
+
+#if defined(LL_PLAT_A)
+    PreloadedPathHandle(
+        ::Core::Path const&                                      root,
+        ::std::shared_ptr<::Bedrock::Resources::Archive::Reader> backingObject
+    );
+#endif
+    // NOLINTEND
+
+public:
+    // prevent constructor by default
+    // NOLINTBEGIN
+#if !defined(LL_PLAT_A)
+    PreloadedPathHandle& operator=(PreloadedPathHandle const&);
+#endif
     // NOLINTEND
 
 public:
     // constructor thunks
     // NOLINTBEGIN
-    MCNAPI void* $ctor(::Bedrock::Resources::PreloadedPathHandle const&);
+#if defined(LL_PLAT_A)
+    MCNAPI void* $constructor();
+#endif
 
+    MCNAPI void* $constructor(::Bedrock::Resources::PreloadedPathHandle const&);
+
+#if !defined(LL_PLAT_A)
     MCNAPI void*
-    $ctor(::Core::Path const& root, ::std::shared_ptr<::Bedrock::Resources::Archive::Reader> backingObject);
+    $constructor(::Core::Path const& root, ::std::shared_ptr<::Bedrock::Resources::Archive::Reader> backingObject);
+#endif
     // NOLINTEND
 
 public:
     // destructor thunk
     // NOLINTBEGIN
-    MCNAPI void $dtor();
+    MCNAPI void $destructor();
     // NOLINTEND
 };
 

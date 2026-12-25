@@ -8,22 +8,34 @@ struct CallStackEntry {
 public:
     // member variables
     // NOLINTBEGIN
-    ::ll::UntypedStorage<8, 32> mUnkb53225;
-    ::ll::UntypedStorage<8, 32> mUnkd3d571;
-    ::ll::UntypedStorage<4, 4>  mUnk1bb804;
+    ::ll::UntypedStorage<8, LL_PLATVAL_CA(32, 24)> mUnkcbbc3b;
+    ::ll::UntypedStorage<8, LL_PLATVAL_CA(32, 24)> mUnk1e998d;
+    ::ll::UntypedStorage<4, 4>                     mUnk4e741c;
     // NOLINTEND
-
-public:
-    // prevent constructor by default
-    CallStackEntry& operator=(CallStackEntry const&);
-    CallStackEntry();
 
 public:
     // member functions
     // NOLINTBEGIN
+#if !defined(LL_PLAT_A)
     MCNAPI CallStackEntry(::Scripting::CallStackEntry const&);
+#endif
 
     MCNAPI ~CallStackEntry();
+    // NOLINTEND
+
+public:
+    // prevent constructor by default
+    // NOLINTBEGIN
+#if !defined(LL_PLAT_A)
+    CallStackEntry& operator=(CallStackEntry const&);
+    CallStackEntry();
+#endif
+
+#if defined(LL_PLAT_A)
+    CallStackEntry& operator=(CallStackEntry const&);
+    CallStackEntry();
+    CallStackEntry(CallStackEntry const&);
+#endif
     // NOLINTEND
 
 public:
@@ -35,13 +47,15 @@ public:
 public:
     // constructor thunks
     // NOLINTBEGIN
-    MCNAPI void* $ctor(::Scripting::CallStackEntry const&);
+#if !defined(LL_PLAT_A)
+    MCNAPI void* $constructor(::Scripting::CallStackEntry const&);
+#endif
     // NOLINTEND
 
 public:
     // destructor thunk
     // NOLINTBEGIN
-    MCNAPI void $dtor();
+    MCNAPI void $destructor();
     // NOLINTEND
 };
 

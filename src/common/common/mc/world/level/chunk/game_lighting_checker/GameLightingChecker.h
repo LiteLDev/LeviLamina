@@ -6,11 +6,14 @@
 // clang-format off
 class BlockPos;
 class BlockSource;
+#if !defined(LL_PLAT_S)
 class Vec3;
+#endif
 namespace GameLightingChecker { struct CheckAreaForLightingResults; }
 // clang-format on
 
 namespace GameLightingChecker {
+
 // functions
 // NOLINTBEGIN
 MCNAPI void checkAreaForLighting(
@@ -20,7 +23,7 @@ MCNAPI void checkAreaForLighting(
     ::GameLightingChecker::CheckAreaForLightingResults& results
 );
 
-#ifdef LL_PLAT_C
+#if !defined(LL_PLAT_S)
 MCNAPI void
 sortErrorListByDistance(::GameLightingChecker::CheckAreaForLightingResults& results, ::Vec3 const& position);
 #endif

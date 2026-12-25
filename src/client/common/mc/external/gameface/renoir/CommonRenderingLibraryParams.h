@@ -11,21 +11,29 @@ public:
     ::ll::UntypedStorage<1, 1> mUnk6dfadf;
     ::ll::UntypedStorage<1, 1> mUnk6b96e5;
     ::ll::UntypedStorage<1, 1> mUnkffb31f;
-    ::ll::UntypedStorage<4, 4> mUnkaedd6f;
-    ::ll::UntypedStorage<4, 4> mUnkfa89e9;
-    ::ll::UntypedStorage<4, 4> mUnkec3dc2;
+    ::ll::UntypedStorage<4, 4> mUnk551011;
+    ::ll::UntypedStorage<4, 4> mUnk977bbe;
+    ::ll::UntypedStorage<4, 4> mUnk9eb3e7;
     ::ll::UntypedStorage<1, 1> mUnk6f6d67;
     ::ll::UntypedStorage<1, 1> mUnka8a44d;
-    ::ll::UntypedStorage<4, 4> mUnke9209d;
-    ::ll::UntypedStorage<4, 4> mUnk695f0f;
+    ::ll::UntypedStorage<4, 4> mUnk58fef9;
+    ::ll::UntypedStorage<4, 4> mUnkf6a8e9;
     ::ll::UntypedStorage<8, 8> mUnkdee5ba;
     // NOLINTEND
 
 public:
+    // special member functions without symbols
+    // NOLINTBEGIN
+    CommonRenderingLibraryParams() = default;
+    // NOLINTEND
+
+public:
     // prevent constructor by default
+    // NOLINTBEGIN
+#if defined(LL_PLAT_C)
     CommonRenderingLibraryParams& operator=(CommonRenderingLibraryParams const&);
-    CommonRenderingLibraryParams(CommonRenderingLibraryParams const&);
-    CommonRenderingLibraryParams();
+#endif
+    // NOLINTEND
 };
 
 } // namespace renoir

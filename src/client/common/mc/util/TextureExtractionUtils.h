@@ -9,6 +9,7 @@ struct SimpleTextureData;
 // clang-format on
 
 namespace TextureExtractionUtils {
+
 // functions
 // NOLINTBEGIN
 MCNAPI ::ServerPBRTextureData extractServerTexture(

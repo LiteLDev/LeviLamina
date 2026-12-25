@@ -7,8 +7,10 @@
 
 // auto generated forward declare list
 // clang-format off
+#if !defined(LL_PLAT_A)
 namespace cereal { struct ReflectionCtx; }
 namespace cereal { struct SchemaDescription; }
+#endif
 // clang-format on
 
 namespace cereal::ext {
@@ -16,54 +18,64 @@ namespace cereal::ext {
 struct JSONSchema : public ::cereal::ext::internal::JSONSchemaDef {
 public:
     // JSONSchema inner types define
+#if !defined(LL_PLAT_A)
     using JSONSchemaDef = ::cereal::ext::internal::JSONSchemaDef;
+#endif
 
 public:
     // member variables
     // NOLINTBEGIN
-    ::ll::TypedStorage<8, 40, ::std::optional<::std::string>> mTitle;
-    ::ll::TypedStorage<8, 32, ::std::string>                  mSchemaUrl;
-    ::ll::TypedStorage<8, 32, ::std::string>                  mIdentifier;
-    ::ll::TypedStorage<8, 32, ::std::string>                  mExtraFormatVersion;
-    ::ll::TypedStorage<8, 32, ::std::string>                  mExtraMinecraftVersion;
-    ::ll::TypedStorage<4, 8, ::std::optional<int>>            mExtraProtocolVersion;
+    ::std::optional<::std::string> mTitle;
+    ::std::string                  mSchemaUrl;
+    ::std::string                  mIdentifier;
+    ::std::string                  mExtraFormatVersion;
+    ::std::string                  mExtraMinecraftVersion;
+    ::std::optional<int>           mExtraProtocolVersion;
     // NOLINTEND
 
 public:
     // member functions
     // NOLINTBEGIN
+#if !defined(LL_PLAT_A)
     MCNAPI JSONSchema();
 
     MCNAPI JSONSchema(::cereal::ext::JSONSchema const&);
 
-    MCNAPI ::cereal::ext::JSONSchema& operator=(::cereal::ext::JSONSchema&&);
+    MCNAPI ~JSONSchema();
 
     MCNAPI ::cereal::ext::JSONSchema& operator=(::cereal::ext::JSONSchema const&);
 
-    MCNAPI ~JSONSchema();
+    MCNAPI ::cereal::ext::JSONSchema& operator=(::cereal::ext::JSONSchema&&);
+#endif
     // NOLINTEND
 
 public:
     // static functions
     // NOLINTBEGIN
+#if !defined(LL_PLAT_A)
     MCNAPI static void bindType(::cereal::ReflectionCtx& ctx);
 
     MCNAPI static ::cereal::ext::JSONSchema
     fromDescription(::cereal::SchemaDescription const& desc, ::std::function<::std::string(uint)> const& uriProvider);
+#endif
     // NOLINTEND
 
 public:
     // constructor thunks
     // NOLINTBEGIN
-    MCNAPI void* $ctor();
+#if !defined(LL_PLAT_A)
+    MCNAPI void* $constructor();
 
-    MCNAPI void* $ctor(::cereal::ext::JSONSchema const&);
+    MCNAPI void* $constructor(::cereal::ext::JSONSchema const&);
+#endif
     // NOLINTEND
 
 public:
     // destructor thunk
     // NOLINTBEGIN
-    MCNAPI void $dtor();
+#if !defined(LL_PLAT_A)
+    MCNAPI void $destructor();
+#endif
     // NOLINTEND
 };
 

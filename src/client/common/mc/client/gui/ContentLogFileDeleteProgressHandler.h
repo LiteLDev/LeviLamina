@@ -24,18 +24,14 @@ public:
 public:
     // member variables
     // NOLINTBEGIN
-    ::ll::TypedStorage<4, 4, ::ContentLogFileDeleteProgressHandler::FileDeleteTarget> mTarget;
-    ::ll::TypedStorage<8, 8, ::std::unique_ptr<::TaskGroup>>                          mIOTaskGroup;
+    ::ContentLogFileDeleteProgressHandler::FileDeleteTarget mTarget;
+    ::std::unique_ptr<::TaskGroup>                          mIOTaskGroup;
     // NOLINTEND
-
-public:
-    // prevent constructor by default
-    ContentLogFileDeleteProgressHandler();
 
 public:
     // virtual functions
     // NOLINTBEGIN
-    virtual ~ContentLogFileDeleteProgressHandler() /*override*/ = default;
+    virtual ~ContentLogFileDeleteProgressHandler() /*override*/;
 
     virtual void onStart(::MinecraftScreenModel& minecraftScreenModel) /*override*/;
 
@@ -61,9 +57,23 @@ public:
     // NOLINTEND
 
 public:
+    // prevent constructor by default
+    // NOLINTBEGIN
+    ContentLogFileDeleteProgressHandler();
+    // NOLINTEND
+
+public:
     // constructor thunks
     // NOLINTBEGIN
-    MCNAPI void* $ctor(::ContentLogFileDeleteProgressHandler::FileDeleteTarget target);
+    MCNAPI void* $constructor(::ContentLogFileDeleteProgressHandler::FileDeleteTarget target);
+    // NOLINTEND
+
+public:
+    // destructor thunk
+    // NOLINTBEGIN
+#if defined(LL_PLAT_A)
+    MCNAPI void $destructor();
+#endif
     // NOLINTEND
 
 public:

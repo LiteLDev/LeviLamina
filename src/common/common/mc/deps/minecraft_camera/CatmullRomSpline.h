@@ -11,8 +11,20 @@ class CatmullRomSpline {
 public:
     // member variables
     // NOLINTBEGIN
-    ::ll::TypedStorage<8, 24, ::std::vector<::Vec3>> mControlPoints;
-    ::ll::TypedStorage<8, 24, ::std::vector<float>>  mAccumulatedSegmentLengths;
-    ::ll::TypedStorage<1, 1, bool>                   mLooped;
+    ::std::vector<::Vec3> mControlPoints;
+    ::std::vector<float>  mAccumulatedSegmentLengths;
+    bool                  mLooped;
+    // NOLINTEND
+
+public:
+    // special member functions without symbols
+    // NOLINTBEGIN
+    CatmullRomSpline(bool, ::std::vector<::Vec3> const&);
+    // NOLINTEND
+
+public:
+    // prevent constructor by default
+    // NOLINTBEGIN
+    CatmullRomSpline();
     // NOLINTEND
 };

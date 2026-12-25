@@ -16,15 +16,47 @@ class ScriptRGB {
 public:
     // member variables
     // NOLINTBEGIN
-    ::ll::TypedStorage<4, 16, ::mce::Color> mColor;
+    ::mce::Color mColor;
     // NOLINTEND
 
 public:
     // virtual functions
     // NOLINTBEGIN
-    virtual ~ScriptRGB() = default;
+    virtual ~ScriptRGB();
 
     virtual bool isValid() const;
+    // NOLINTEND
+
+public:
+    // member functions
+    // NOLINTBEGIN
+#if defined(LL_PLAT_A)
+    MCNAPI ScriptRGB();
+
+    MCNAPI explicit ScriptRGB(::mce::Color const& color);
+
+    MCNAPI ::mce::Color const& getColor() const;
+#endif
+    // NOLINTEND
+
+public:
+    // special member functions without symbols
+    // NOLINTBEGIN
+#if !defined(LL_PLAT_A)
+    ScriptRGB() = default;
+#endif
+
+    ScriptRGB(::ScriptModuleMinecraft::ScriptRGB const&) = default;
+
+    ScriptRGB(::ScriptModuleMinecraft::ScriptRGB&&) = default;
+
+#if !defined(LL_PLAT_A)
+    explicit ScriptRGB(::mce::Color const& color);
+#endif
+
+    ::ScriptModuleMinecraft::ScriptRGB& operator=(::ScriptModuleMinecraft::ScriptRGB const&) = default;
+
+    ::ScriptModuleMinecraft::ScriptRGB& operator=(::ScriptModuleMinecraft::ScriptRGB&&) = default;
     // NOLINTEND
 
 public:
@@ -34,11 +66,27 @@ public:
     // NOLINTEND
 
 public:
+    // constructor thunks
+    // NOLINTBEGIN
+#if defined(LL_PLAT_A)
+    MCNAPI void* $constructor();
+
+    MCNAPI void* $constructor(::mce::Color const& color);
+#endif
+    // NOLINTEND
+
+public:
+    // destructor thunk
+    // NOLINTBEGIN
+#if defined(LL_PLAT_A)
+    MCNAPI void $destructor();
+#endif
+    // NOLINTEND
+
+public:
     // virtual function thunks
     // NOLINTBEGIN
     MCNAPI bool $isValid() const;
-
-
     // NOLINTEND
 
 public:

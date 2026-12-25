@@ -8,6 +8,7 @@ class BaseGameVersion;
 // clang-format on
 
 namespace VanillaGameVersions {
+
 // static variables
 // NOLINTBEGIN
 MCNAPI ::BaseGameVersion const& BeeUpdate();
@@ -60,10 +61,6 @@ MCNAPI ::BaseGameVersion const& WildUpdateVersion();
 
 MCNAPI ::BaseGameVersion const& WildUpdateVersion_U1();
 
-#ifdef LL_PLAT_C
-MCNAPI ::BaseGameVersion const& WildUpdateVersion_U3();
-#endif
-
 MCNAPI ::BaseGameVersion const& WildUpdateVersion_U4();
 
 MCNAPI ::BaseGameVersion const& WildUpdateVersion_U6();
@@ -89,6 +86,10 @@ MCNAPI ::BaseGameVersion const& Y2026Drop2Version_U5();
 MCNAPI ::BaseGameVersion const& Y2026Drop3Version();
 
 MCNAPI ::BaseGameVersion const& Y2026Drop3Version_U6();
+
+#if !defined(LL_PLAT_S)
+MCNAPI ::BaseGameVersion const& WildUpdateVersion_U3();
+#endif
 // NOLINTEND
 
 } // namespace VanillaGameVersions

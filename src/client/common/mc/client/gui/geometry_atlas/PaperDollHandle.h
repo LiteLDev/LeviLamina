@@ -14,7 +14,7 @@ class PropertyBag;
 
 namespace GeometryAtlas {
 
-class PaperDollHandle {
+class PaperDollHandle : public ::ll::IndirectReturn<PaperDollHandle> {
 public:
     // PaperDollHandle inner types declare
     // clang-format off
@@ -26,46 +26,123 @@ public:
     public:
         // member variables
         // NOLINTBEGIN
-        ::ll::TypedStorage<
-            8,
-            64,
+#if defined(LL_PLAT_C)
+        ::brstd::move_only_function<
+            void(::brstd::function_ref<void(::PaperDollRenderer&) const, void(::PaperDollRenderer&)>) const>
+            mVisitorImpl;
+#endif
+#if defined(LL_PLAT_A)
+        ::brstd::move_only_function<
+            void(::brstd::function_ref<void(::PaperDollRenderer&) const, void(::PaperDollRenderer&)>) const>
+            mVisitorImpl;
+#endif
+        ::gsl::not_null<::std::unique_ptr<::PropertyBag>> mBag;
+        // NOLINTEND
+
+    public:
+        // special member functions without symbols
+        // NOLINTBEGIN
+#if defined(LL_PLAT_C)
+        Impl(
             ::brstd::move_only_function<
-                void(::brstd::function_ref<void(::PaperDollRenderer&) const, void(::PaperDollRenderer&)>) const>>
-                                                                                    mVisitorImpl;
-        ::ll::TypedStorage<8, 8, ::gsl::not_null<::std::unique_ptr<::PropertyBag>>> mBag;
+                void(::brstd::function_ref<void(::PaperDollRenderer&) const, void(::PaperDollRenderer&)>) const>,
+            ::std::unique_ptr<::PropertyBag>
+        );
+#endif
+
+#if defined(LL_PLAT_A)
+        Impl(
+            ::brstd::move_only_function<
+                void(::brstd::function_ref<void(::PaperDollRenderer&) const, void(::PaperDollRenderer&)>) const>,
+            ::std::unique_ptr<::PropertyBag>
+        );
+#endif
+        // NOLINTEND
+
+    public:
+        // prevent constructor by default
+        // NOLINTBEGIN
+        Impl();
         // NOLINTEND
     };
 
 public:
     // member variables
     // NOLINTBEGIN
-    ::ll::TypedStorage<8, 8, ::std::unique_ptr<::GeometryAtlas::PaperDollHandle::Impl>> mImpl;
+    ::std::unique_ptr<::GeometryAtlas::PaperDollHandle::Impl> mImpl;
     // NOLINTEND
-
-public:
-    // prevent constructor by default
-    PaperDollHandle();
 
 public:
     // member functions
     // NOLINTBEGIN
+#if defined(LL_PLAT_C)
     MCNAPI PaperDollHandle(
         ::brstd::move_only_function<
             void(::brstd::function_ref<void(::PaperDollRenderer&) const, void(::PaperDollRenderer&)>) const>
                                          visitorImpl,
         ::std::unique_ptr<::PropertyBag> bag
     );
-    // NOLINTEND
+#endif
 
-public:
-    // constructor thunks
-    // NOLINTBEGIN
-    MCNAPI void* $ctor(
+#if defined(LL_PLAT_A)
+    MCNAPI ~PaperDollHandle();
+
+    MCNAPI ::PropertyBag& getBag();
+
+    MCNAPI PaperDollHandle(
         ::brstd::move_only_function<
             void(::brstd::function_ref<void(::PaperDollRenderer&) const, void(::PaperDollRenderer&)>) const>
                                          visitorImpl,
         ::std::unique_ptr<::PropertyBag> bag
     );
+
+    MCNAPI void
+    visitDoll(::brstd::function_ref<void(::PaperDollRenderer&) const, void(::PaperDollRenderer&)> visitor) const;
+#endif
+    // NOLINTEND
+
+public:
+    // special member functions without symbols
+    // NOLINTBEGIN
+#if defined(LL_PLAT_C)
+    ~PaperDollHandle() = default;
+#endif
+    // NOLINTEND
+
+public:
+    // prevent constructor by default
+    // NOLINTBEGIN
+    PaperDollHandle();
+    // NOLINTEND
+
+public:
+    // constructor thunks
+    // NOLINTBEGIN
+#if defined(LL_PLAT_C)
+    MCNAPI void* $constructor(
+        ::brstd::move_only_function<
+            void(::brstd::function_ref<void(::PaperDollRenderer&) const, void(::PaperDollRenderer&)>) const>
+                                         visitorImpl,
+        ::std::unique_ptr<::PropertyBag> bag
+    );
+#endif
+
+#if defined(LL_PLAT_A)
+    MCNAPI void* $constructor(
+        ::brstd::move_only_function<
+            void(::brstd::function_ref<void(::PaperDollRenderer&) const, void(::PaperDollRenderer&)>) const>
+                                         visitorImpl,
+        ::std::unique_ptr<::PropertyBag> bag
+    );
+#endif
+    // NOLINTEND
+
+public:
+    // destructor thunk
+    // NOLINTBEGIN
+#if defined(LL_PLAT_A)
+    MCNAPI void $destructor();
+#endif
     // NOLINTEND
 };
 

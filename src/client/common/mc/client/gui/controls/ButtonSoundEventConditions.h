@@ -6,7 +6,7 @@ struct ButtonSoundEventConditions {
 public:
     // member variables
     // NOLINTBEGIN
-    ::ll::TypedStorage<4, 4, uint> id;
-    bool                           matchSpecificButtonId : 1;
+    uint id;
+    bool matchSpecificButtonId : 1;
     // NOLINTEND
 };

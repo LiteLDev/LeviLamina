@@ -16,6 +16,9 @@ class MovePlayerPacket;
 class Player;
 class ReplayStateComponent;
 class UpdateAttributesPacket;
+#if defined(LL_PLAT_A)
+class UpdatePlayerGameTypePacket;
+#endif
 class Vec2;
 struct IMovementCorrection;
 // clang-format on
@@ -25,6 +28,24 @@ public:
     // virtual functions
     // NOLINTBEGIN
     virtual ::EventResult onCameraSetPlayerRot(::Player& player, ::Vec2 const& rotation) /*override*/;
+
+    virtual ~ClientPlayerRewindListener() /*override*/ = default;
+    // NOLINTEND
+
+public:
+    // member functions
+    // NOLINTBEGIN
+#if defined(LL_PLAT_A)
+    MCNAPI ClientPlayerRewindListener();
+#endif
+    // NOLINTEND
+
+public:
+    // special member functions without symbols
+    // NOLINTBEGIN
+#if defined(LL_PLAT_C)
+    ClientPlayerRewindListener() = default;
+#endif
     // NOLINTEND
 
 public:
@@ -47,7 +68,20 @@ public:
     MCNAPI static ::EventResult
     _onUpdateAttributesPacketReceived(::Actor& actor, ::std::shared_ptr<::UpdateAttributesPacket> packet);
 
+#if defined(LL_PLAT_A)
+    MCNAPI static ::EventResult
+    _onUpdatePlayerGameTypePacketReceived(::Actor& actor, ::UpdatePlayerGameTypePacket const& packet);
+#endif
+
     MCNAPI static ::ReplayStateComponent* tryGetReplayStateComponentForCorrection(::EntityContext& entity, uint64 tick);
+    // NOLINTEND
+
+public:
+    // constructor thunks
+    // NOLINTBEGIN
+#if defined(LL_PLAT_A)
+    MCNAPI void* $constructor();
+#endif
     // NOLINTEND
 
 public:

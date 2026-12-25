@@ -15,7 +15,7 @@ class Item;
 class SelectItemNode : public ::BehaviorNode {
 public:
     // SelectItemNode inner types define
-    enum class State : int {
+    enum class State : LL_PLATVAL_CA(int, uint){
         Preconditions      = 0,
         MoveToolToHotbar   = 1,
         SelectToolInHotbar = 2,
@@ -24,10 +24,10 @@ public:
 public:
     // member variables
     // NOLINTBEGIN
-    ::ll::TypedStorage<8, 32, ::std::string>          mItemName;
-    ::ll::TypedStorage<8, 8, ::Item const*>           mItem;
-    ::ll::TypedStorage<4, 4, int>                     mItemSlot;
-    ::ll::TypedStorage<4, 4, ::SelectItemNode::State> mState;
+    ::std::string           mItemName;
+    ::Item const*           mItem;
+    int                     mItemSlot;
+    ::SelectItemNode::State mState;
     // NOLINTEND
 
 public:
@@ -36,5 +36,11 @@ public:
     virtual ::BehaviorStatus tick(::Actor&) /*override*/;
 
     virtual void initializeFromDefinition(::Actor& owner) /*override*/;
+    // NOLINTEND
+
+public:
+    // special member functions without symbols
+    // NOLINTBEGIN
+    SelectItemNode() = default;
     // NOLINTEND
 };

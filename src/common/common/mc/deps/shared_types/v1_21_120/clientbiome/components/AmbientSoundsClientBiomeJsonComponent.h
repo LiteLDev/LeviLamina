@@ -26,23 +26,31 @@ public:
     public:
         // member variables
         // NOLINTBEGIN
-        ::ll::TypedStorage<8, 32, ::SharedTypes::Reference<20>> mAsset;
-        ::ll::TypedStorage<4, 4, float>                         mChance;
+        ::SharedTypes::Reference<(::SharedTypes::AssetType)20> mAsset;
+        float                                                  mChance;
         // NOLINTEND
 
     public:
         // member functions
         // NOLINTBEGIN
-#ifdef LL_PLAT_C
+#if !defined(LL_PLAT_A)
         MCNAPI ~SoundAddition();
+#endif
+        // NOLINTEND
+
+    public:
+        // static functions
+        // NOLINTBEGIN
+#if defined(LL_PLAT_A)
+        MCNAPI static void bindType(::cereal::ReflectionCtx& ctx);
 #endif
         // NOLINTEND
 
     public:
         // destructor thunk
         // NOLINTBEGIN
-#ifdef LL_PLAT_C
-        MCNAPI void $dtor();
+#if !defined(LL_PLAT_A)
+        MCNAPI void $destructor();
 #endif
         // NOLINTEND
     };
@@ -50,35 +58,36 @@ public:
 public:
     // member variables
     // NOLINTBEGIN
-    ::ll::TypedStorage<8, 40, ::SharedTypes::v1_21_120::AmbientSoundsClientBiomeJsonComponent::SoundAddition> mAddition;
-    ::ll::TypedStorage<8, 32, ::SharedTypes::Reference<20>>                                                   mLoop;
-    ::ll::TypedStorage<8, 32, ::SharedTypes::Reference<20>>                                                   mMood;
-    ::ll::TypedStorage<8, 40, ::SharedTypes::v1_21_120::AmbientSoundsClientBiomeJsonComponent::SoundAddition>
-                                                            mUnderwaterAddition;
-    ::ll::TypedStorage<8, 32, ::SharedTypes::Reference<20>> mUnderwaterLoop;
-    ::ll::TypedStorage<8, 32, ::SharedTypes::Reference<20>> mUnderwaterMood;
+    ::SharedTypes::v1_21_120::AmbientSoundsClientBiomeJsonComponent::SoundAddition mAddition;
+    ::SharedTypes::Reference<(::SharedTypes::AssetType)20>                         mLoop;
+    ::SharedTypes::Reference<(::SharedTypes::AssetType)20>                         mMood;
+    ::SharedTypes::v1_21_120::AmbientSoundsClientBiomeJsonComponent::SoundAddition mUnderwaterAddition;
+    ::SharedTypes::Reference<(::SharedTypes::AssetType)20>                         mUnderwaterLoop;
+    ::SharedTypes::Reference<(::SharedTypes::AssetType)20>                         mUnderwaterMood;
     // NOLINTEND
 
-#ifdef LL_PLAT_S
-#else // LL_PLAT_C
-public:
-    // prevent constructor by default
-    AmbientSoundsClientBiomeJsonComponent& operator=(AmbientSoundsClientBiomeJsonComponent const&);
-    AmbientSoundsClientBiomeJsonComponent();
-
-#endif
 public:
     // virtual functions
     // NOLINTBEGIN
     virtual ::ClientBiomeComponentVersion getType() const /*override*/;
+
+    virtual ~AmbientSoundsClientBiomeJsonComponent() /*override*/ = default;
     // NOLINTEND
 
 public:
     // member functions
     // NOLINTBEGIN
-#ifdef LL_PLAT_C
+#if !defined(LL_PLAT_S)
     MCNAPI
     AmbientSoundsClientBiomeJsonComponent(::SharedTypes::v1_21_120::AmbientSoundsClientBiomeJsonComponent const&);
+#endif
+    // NOLINTEND
+
+public:
+    // prevent constructor by default
+    // NOLINTBEGIN
+#if !defined(LL_PLAT_S)
+    AmbientSoundsClientBiomeJsonComponent& operator=(AmbientSoundsClientBiomeJsonComponent const&);
 #endif
     // NOLINTEND
 
@@ -91,28 +100,22 @@ public:
 public:
     // static variables
     // NOLINTBEGIN
-#ifdef LL_PLAT_S
-    MCNAPI static ::std::add_lvalue_reference_t<char const[25]> SCHEMA_NAME();
-#endif
-
-#ifdef LL_PLAT_C
     MCNAPI static ::std::add_lvalue_reference_t<char const[]> SCHEMA_NAME();
-#endif
     // NOLINTEND
 
 public:
     // constructor thunks
     // NOLINTBEGIN
-#ifdef LL_PLAT_C
-    MCNAPI void* $ctor(::SharedTypes::v1_21_120::AmbientSoundsClientBiomeJsonComponent const&);
+#if !defined(LL_PLAT_S)
+    MCNAPI void* $constructor(::SharedTypes::v1_21_120::AmbientSoundsClientBiomeJsonComponent const&);
 #endif
     // NOLINTEND
 
 public:
     // destructor thunk
     // NOLINTBEGIN
-#ifdef LL_PLAT_C
-    MCNAPI void $dtor();
+#if !defined(LL_PLAT_S)
+    MCNAPI void $destructor();
 #endif
     // NOLINTEND
 
@@ -120,14 +123,14 @@ public:
     // virtual function thunks
     // NOLINTBEGIN
     MCNAPI ::ClientBiomeComponentVersion $getType() const;
-
-
     // NOLINTEND
 
 public:
     // vftables
     // NOLINTBEGIN
+#if !defined(LL_PLAT_S)
     MCNAPI static void** $vftable();
+#endif
     // NOLINTEND
 };
 

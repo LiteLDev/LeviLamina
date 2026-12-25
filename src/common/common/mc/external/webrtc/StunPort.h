@@ -16,10 +16,6 @@ namespace webrtc {
 
 class StunPort : public ::webrtc::UDPPort {
 public:
-    // prevent constructor by default
-    StunPort();
-
-public:
     // virtual functions
     // NOLINTBEGIN
     virtual void PrepareAddress() /*override*/;
@@ -40,6 +36,12 @@ public:
     // NOLINTEND
 
 public:
+    // prevent constructor by default
+    // NOLINTBEGIN
+    StunPort();
+    // NOLINTEND
+
+public:
     // static functions
     // NOLINTBEGIN
     MCNAPI static ::std::unique_ptr<::webrtc::StunPort> Create(
@@ -55,7 +57,7 @@ public:
 public:
     // constructor thunks
     // NOLINTBEGIN
-    MCNAPI void* $ctor(
+    MCNAPI void* $constructor(
         ::webrtc::Port::PortParametersRef const&                                  args,
         ushort                                                                    min_port,
         ushort                                                                    max_port,
@@ -68,16 +70,20 @@ public:
     // virtual function thunks
     // NOLINTBEGIN
     MCNAPI void $PrepareAddress();
-
-
     // NOLINTEND
 
 public:
     // vftables
     // NOLINTBEGIN
-    MCNAPI static void** $vftableForPortInterface();
+    MCNAPI static void** $vftableForhas_slots();
 
-    MCNAPI static void** $vftableForHasSlots();
+#if !defined(LL_PLAT_A)
+    MCNAPI static void** $vftableForPortInterface();
+#endif
+
+#if defined(LL_PLAT_A)
+    MCNAPI static void** $vftable();
+#endif
     // NOLINTEND
 };
 

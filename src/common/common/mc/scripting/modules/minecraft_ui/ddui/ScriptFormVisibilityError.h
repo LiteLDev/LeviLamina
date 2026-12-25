@@ -17,15 +17,9 @@ class ScriptFormVisibilityError : public ::Scripting::BaseError {
 public:
     // member variables
     // NOLINTBEGIN
-    ::ll::UntypedStorage<8, 32> mUnkf8d668;
-    ::ll::UntypedStorage<4, 4>  mUnk6a86c1;
+    ::ll::UntypedStorage<8, LL_PLATVAL_CA(32, 24)> mUnk5685be;
+    ::ll::UntypedStorage<4, 4>                     mUnkfd29b2;
     // NOLINTEND
-
-public:
-    // prevent constructor by default
-    ScriptFormVisibilityError& operator=(ScriptFormVisibilityError const&);
-    ScriptFormVisibilityError(ScriptFormVisibilityError const&);
-    ScriptFormVisibilityError();
 
 public:
     // member functions
@@ -34,6 +28,16 @@ public:
         ::std::string                                                    formId,
         ::ScriptModuleMinecraftServerUI::ScriptFormVisibilityErrorReason reason
     );
+
+    MCNAPI ~ScriptFormVisibilityError();
+    // NOLINTEND
+
+public:
+    // prevent constructor by default
+    // NOLINTBEGIN
+    ScriptFormVisibilityError& operator=(ScriptFormVisibilityError const&);
+    ScriptFormVisibilityError();
+    ScriptFormVisibilityError(ScriptFormVisibilityError const&);
     // NOLINTEND
 
 public:
@@ -45,7 +49,14 @@ public:
 public:
     // constructor thunks
     // NOLINTBEGIN
-    MCNAPI void* $ctor(::std::string formId, ::ScriptModuleMinecraftServerUI::ScriptFormVisibilityErrorReason reason);
+    MCNAPI void*
+    $constructor(::std::string formId, ::ScriptModuleMinecraftServerUI::ScriptFormVisibilityErrorReason reason);
+    // NOLINTEND
+
+public:
+    // destructor thunk
+    // NOLINTBEGIN
+    MCNAPI void $destructor();
     // NOLINTEND
 };
 

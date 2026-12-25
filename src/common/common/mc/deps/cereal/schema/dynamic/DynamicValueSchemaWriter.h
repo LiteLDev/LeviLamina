@@ -5,11 +5,20 @@
 // auto generated inclusion list
 #include "mc/deps/cereal/schema/SchemaRWType.h"
 #include "mc/deps/cereal/schema/SchemaWriter.h"
+#if !defined(LL_PLAT_A)
+#include "mc/deps/cereal/schema/SerializationTraits.h"
+#include "mc/deps/cereal/schema/SerializationTraitsSupport.h"
+#endif
 #include "mc/deps/cereal/schema/dynamic/DynamicValue.h"
+#if !defined(LL_PLAT_A)
+#include "mc/deps/cereal/schema/dynamic/NullType.h"
+#endif
 
 // auto generated forward declare list
 // clang-format off
+#if defined(LL_PLAT_A)
 namespace cereal { struct NullType; }
+#endif
 // clang-format on
 
 namespace cereal {
@@ -18,9 +27,9 @@ class DynamicValueSchemaWriter : public ::cereal::SchemaWriter {
 public:
     // member variables
     // NOLINTBEGIN
-    ::ll::TypedStorage<8, 72, ::cereal::DynamicValue>                                          mData;
-    ::ll::TypedStorage<8, 8, uint64>                                                           mExpectedSize;
-    ::ll::TypedStorage<8, 24, ::std::vector<::std::reference_wrapper<::cereal::DynamicValue>>> mStack;
+    ::cereal::DynamicValue                                          mData;
+    uint64                                                          mExpectedSize;
+    ::std::vector<::std::reference_wrapper<::cereal::DynamicValue>> mStack;
     // NOLINTEND
 
 public:
@@ -50,17 +59,41 @@ public:
 
     virtual bool write(double value) /*override*/;
 
-    virtual bool write(::std::string_view const value) /*override*/;
+#if !defined(LL_PLAT_A)
+    virtual bool write(::std::string_view value) /*override*/;
+#endif
 
+#if defined(LL_PLAT_A)
+    virtual bool write(::std::string_view const value) /*override*/;
+#endif
+
+#if !defined(LL_PLAT_A)
     virtual bool write(::gsl::span<uchar const> view) /*override*/;
+#endif
+
+#if defined(LL_PLAT_A)
+    virtual bool write(::gsl::span<uchar const> view) /*override*/;
+#endif
 
     virtual void writeAdditionalData(bool) /*override*/;
 
     virtual void writeAdditionalData(uint) /*override*/;
 
-    virtual void writeAdditionalData(::std::string_view const) /*override*/;
+#if !defined(LL_PLAT_A)
+    virtual void writeAdditionalData(::std::string_view) /*override*/;
+#endif
 
+#if defined(LL_PLAT_A)
+    virtual void writeAdditionalData(::std::string_view const) /*override*/;
+#endif
+
+#if !defined(LL_PLAT_A)
+    virtual bool pushMember(::std::string_view value) /*override*/;
+#endif
+
+#if defined(LL_PLAT_A)
     virtual bool pushMember(::std::string_view const value) /*override*/;
+#endif
 
     virtual void popMember() /*override*/;
 
@@ -69,20 +102,30 @@ public:
     virtual ::cereal::SchemaRWType openArray(bool isDynamicExtent, uint64 length) /*override*/;
 
     virtual void close() /*override*/;
+
+    virtual ~DynamicValueSchemaWriter() /*override*/ = default;
     // NOLINTEND
 
 public:
     // member functions
     // NOLINTBEGIN
+#if defined(LL_PLAT_A)
+    MCNAPI ::cereal::DynamicValue& value();
+#endif
+
     MCNAPI bool write(::cereal::DynamicValue value);
+    // NOLINTEND
+
+public:
+    // special member functions without symbols
+    // NOLINTBEGIN
+    DynamicValueSchemaWriter() = default;
     // NOLINTEND
 
 public:
     // destructor thunk
     // NOLINTBEGIN
-#ifdef LL_PLAT_C
-    MCNAPI void $dtor();
-#endif
+    MCNAPI void $destructor();
     // NOLINTEND
 
 public:
@@ -112,17 +155,41 @@ public:
 
     MCNAPI bool $write(double value);
 
-    MCNAPI bool $write(::std::string_view const value);
+#if !defined(LL_PLAT_A)
+    MCNAPI bool $write(::std::string_view value);
+#endif
 
+#if defined(LL_PLAT_A)
+    MCNAPI bool $write(::std::string_view const value);
+#endif
+
+#if !defined(LL_PLAT_A)
     MCNAPI bool $write(::gsl::span<uchar const> view);
+#endif
+
+#if defined(LL_PLAT_A)
+    MCNAPI bool $write(::gsl::span<uchar const> view);
+#endif
 
     MCNAPI void $writeAdditionalData(bool);
 
     MCNAPI void $writeAdditionalData(uint);
 
-    MCNAPI void $writeAdditionalData(::std::string_view const);
+#if !defined(LL_PLAT_A)
+    MCNAPI void $writeAdditionalData(::std::string_view);
+#endif
 
+#if defined(LL_PLAT_A)
+    MCNAPI void $writeAdditionalData(::std::string_view const);
+#endif
+
+#if !defined(LL_PLAT_A)
+    MCNAPI bool $pushMember(::std::string_view value);
+#endif
+
+#if defined(LL_PLAT_A)
     MCNAPI bool $pushMember(::std::string_view const value);
+#endif
 
     MCNAPI void $popMember();
 
@@ -131,14 +198,14 @@ public:
     MCNAPI ::cereal::SchemaRWType $openArray(bool isDynamicExtent, uint64 length);
 
     MCNAPI void $close();
-
-
     // NOLINTEND
 
 public:
     // vftables
     // NOLINTBEGIN
+#if !defined(LL_PLAT_S)
     MCNAPI static void** $vftable();
+#endif
     // NOLINTEND
 };
 

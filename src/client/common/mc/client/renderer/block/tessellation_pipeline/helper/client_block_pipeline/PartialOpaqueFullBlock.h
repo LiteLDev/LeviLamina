@@ -17,11 +17,23 @@ struct PartialOpaqueFullBlock {
 public:
     // member variables
     // NOLINTBEGIN
-    ::ll::TypedStorage<1, 1, uchar>                                                    mFaceMask;
-    ::ll::TypedStorage<1, 1, ::Flip>                                                   mFlipRotation;
-    ::ll::TypedStorage<1, 3, ::ClientBlockPipeline::PackedPosition>                    mPosition;
-    ::ll::TypedStorage<1, 1, bool>                                                     mHasTextureVariations;
-    ::ll::TypedStorage<8, 16, ::std::shared_ptr<::ClientBlockPipeline::IResolvedTint>> mResolvedTint;
+    uchar                                                   mFaceMask;
+    ::Flip                                                  mFlipRotation;
+    ::ClientBlockPipeline::PackedPosition                   mPosition;
+    bool                                                    mHasTextureVariations;
+    ::std::shared_ptr<::ClientBlockPipeline::IResolvedTint> mResolvedTint;
+    // NOLINTEND
+
+public:
+    // member functions
+    // NOLINTBEGIN
+    MCNAPI ~PartialOpaqueFullBlock();
+    // NOLINTEND
+
+public:
+    // destructor thunk
+    // NOLINTBEGIN
+    MCNAPI void $destructor();
     // NOLINTEND
 };
 

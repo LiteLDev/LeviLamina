@@ -19,22 +19,18 @@ class EduPlayScreenController : public ::MainMenuScreenController, public ::EduD
 public:
     // member variables
     // NOLINTBEGIN
-    ::ll::TypedStorage<8, 32, ::std::string>                                      mJoincode;
-    ::ll::TypedStorage<8, 336, ::TaskGroup>                                       mTaskGroup;
-    ::ll::TypedStorage<1, 1, bool>                                                mWasDedicatedServerEnabled;
-    ::ll::TypedStorage<1, 1, bool>                                                mPollingForDedicatedServerStatus;
-    ::ll::TypedStorage<8, 16, ::std::shared_ptr<::PlayScreenModel>>               mPlayScreenModel;
-    ::ll::TypedStorage<8, 16, ::std::shared_ptr<::JoincodeEntryScreenController>> mJoincodeScreenController;
+    ::std::string                                      mJoincode;
+    ::TaskGroup                                        mTaskGroup;
+    bool                                               mWasDedicatedServerEnabled;
+    bool                                               mPollingForDedicatedServerStatus;
+    ::std::shared_ptr<::PlayScreenModel>               mPlayScreenModel;
+    ::std::shared_ptr<::JoincodeEntryScreenController> mJoincodeScreenController;
     // NOLINTEND
-
-public:
-    // prevent constructor by default
-    EduPlayScreenController();
 
 public:
     // virtual functions
     // NOLINTBEGIN
-    virtual ~EduPlayScreenController() /*override*/ = default;
+    virtual ~EduPlayScreenController() /*override*/;
 
     virtual void onEntered() /*override*/;
 
@@ -54,9 +50,23 @@ public:
     // NOLINTEND
 
 public:
+    // prevent constructor by default
+    // NOLINTBEGIN
+    EduPlayScreenController();
+    // NOLINTEND
+
+public:
     // constructor thunks
     // NOLINTBEGIN
-    MCNAPI void* $ctor(::std::shared_ptr<::PlayScreenModel> model, ::std::string encodedJoincode);
+    MCNAPI void* $constructor(::std::shared_ptr<::PlayScreenModel> model, ::std::string encodedJoincode);
+    // NOLINTEND
+
+public:
+    // destructor thunk
+    // NOLINTBEGIN
+#if defined(LL_PLAT_A)
+    MCNAPI void $destructor();
+#endif
     // NOLINTEND
 
 public:
@@ -71,5 +81,17 @@ public:
     MCNAPI ::ui::SceneType $getSceneType() const;
 
     MCNAPI bool $onJoincodeReceived(::std::string const& encodedJoincode);
+    // NOLINTEND
+
+public:
+    // vftables
+    // NOLINTBEGIN
+#if defined(LL_PLAT_A)
+    MCNAPI static void** $vftable();
+
+    MCNAPI static void** $vftableForEnableNonOwnerReferences();
+
+    MCNAPI static void** $vftableForEduDeeplinkObserver();
+#endif
     // NOLINTEND
 };

@@ -6,32 +6,18 @@ class TelemetryInfo {
 public:
     // member variables
     // NOLINTBEGIN
-    ::ll::UntypedStorage<8, 24> mUnk5e8caf;
-    ::ll::UntypedStorage<8, 24> mUnk98f41a;
-    ::ll::UntypedStorage<8, 32> mUnk31c3b4;
-    ::ll::UntypedStorage<4, 4>  mUnkdac95a;
-    ::ll::UntypedStorage<1, 1>  mUnkd37089;
-    ::ll::UntypedStorage<1, 1>  mUnkaee5ec;
+    ::ll::UntypedStorage<8, 24>                    mUnke0f80d;
+    ::ll::UntypedStorage<8, 24>                    mUnk63e7d2;
+    ::ll::UntypedStorage<8, LL_PLATVAL_CA(32, 24)> mUnka1487e;
+    ::ll::UntypedStorage<4, 4>                     mUnk1cfb86;
+    ::ll::UntypedStorage<1, 1>                     mUnkd37089;
+    ::ll::UntypedStorage<1, 1>                     mUnkaee5ec;
     // NOLINTEND
 
-#ifdef LL_PLAT_S
-public:
-    // prevent constructor by default
-    TelemetryInfo& operator=(TelemetryInfo const&);
-    TelemetryInfo(TelemetryInfo const&);
-    TelemetryInfo();
-
-#else // LL_PLAT_C
-public:
-    // prevent constructor by default
-    TelemetryInfo& operator=(TelemetryInfo const&);
-    TelemetryInfo(TelemetryInfo const&);
-
-#endif
 public:
     // member functions
     // NOLINTBEGIN
-#ifdef LL_PLAT_C
+#if defined(LL_PLAT_C)
     MCNAPI TelemetryInfo();
 
     MCNAPI void _save();
@@ -39,10 +25,26 @@ public:
     // NOLINTEND
 
 public:
+    // special member functions without symbols
+    // NOLINTBEGIN
+#if !defined(LL_PLAT_C)
+    TelemetryInfo() = default;
+#endif
+    // NOLINTEND
+
+public:
+    // prevent constructor by default
+    // NOLINTBEGIN
+#if !defined(LL_PLAT_A)
+    TelemetryInfo& operator=(TelemetryInfo const&);
+#endif
+    // NOLINTEND
+
+public:
     // constructor thunks
     // NOLINTBEGIN
-#ifdef LL_PLAT_C
-    MCNAPI void* $ctor();
+#if defined(LL_PLAT_C)
+    MCNAPI void* $constructor();
 #endif
     // NOLINTEND
 };

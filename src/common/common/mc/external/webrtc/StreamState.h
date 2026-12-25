@@ -4,10 +4,10 @@
 
 namespace webrtc {
 
-enum class StreamState : int {
-    Closed  = 0,
-    Opening = 1,
-    Open    = 2,
+enum class StreamState : LL_PLATVAL_CA(int, uint){
+    SS_CLOSED  = 0,
+    SS_OPENING = 1,
+    SS_OPEN    = 2,
 };
 
 }

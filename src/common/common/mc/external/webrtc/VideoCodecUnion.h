@@ -8,10 +8,20 @@ union VideoCodecUnion {
 public:
     // member variables
     // NOLINTBEGIN
-    ::ll::UntypedStorage<1, 16> mUnk2b9688;
-    ::ll::UntypedStorage<4, 16> mUnk21df80;
-    ::ll::UntypedStorage<4, 16> mUnk12d633;
-    ::ll::UntypedStorage<4, 16> mUnkc2ebd8;
+    ::ll::UntypedStorage<4, 8>  mUnk2d5a97;
+    ::ll::UntypedStorage<4, 16> mUnk8bc135;
+    ::ll::UntypedStorage<4, 8>  mUnk166aad;
+    ::ll::UntypedStorage<1, 1>  mUnk96639d;
+    // NOLINTEND
+
+public:
+    // prevent constructor by default
+    // NOLINTBEGIN
+#if !defined(LL_PLAT_A)
+    VideoCodecUnion& operator=(VideoCodecUnion const&);
+    VideoCodecUnion();
+#endif
     // NOLINTEND
 };
+
 } // namespace webrtc

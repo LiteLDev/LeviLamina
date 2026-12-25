@@ -16,8 +16,8 @@ struct FindCoverGoalDefinition : public ::SharedTypes::BaseGoalDefinition {
 public:
     // member variables
     // NOLINTBEGIN
-    ::ll::TypedStorage<4, 4, float> mCooldownTime;
-    ::ll::TypedStorage<4, 4, float> mSpeedModifier;
+    float mCooldownTime;
+    float mSpeedModifier;
     // NOLINTEND
 
 public:
@@ -29,7 +29,9 @@ public:
 public:
     // static variables
     // NOLINTBEGIN
-    MCNAPI static ::std::string_view const& NAME();
+#if !defined(LL_PLAT_A)
+    MCAPI static ::std::string_view const& NAME();
+#endif
     // NOLINTEND
 };
 

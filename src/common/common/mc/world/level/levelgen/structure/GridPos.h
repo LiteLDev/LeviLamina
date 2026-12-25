@@ -6,7 +6,7 @@ struct GridPos {
 public:
     // member variables
     // NOLINTBEGIN
-    ::ll::TypedStorage<4, 4, int> x;
-    ::ll::TypedStorage<4, 4, int> z;
+    int x;
+    int z;
     // NOLINTEND
 };

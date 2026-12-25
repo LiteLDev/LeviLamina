@@ -18,19 +18,17 @@ class BlockPatternMatcher {
 public:
     // member variables
     // NOLINTBEGIN
-    ::ll::TypedStorage<8, 8, ::BlockSource&>            mRegion;
-    ::ll::TypedStorage<8, 8, ::BlockPatternData const&> mData;
+    ::BlockSource&            mRegion;
+    ::BlockPatternData const& mData;
     // NOLINTEND
-
-public:
-    // prevent constructor by default
-    BlockPatternMatcher& operator=(BlockPatternMatcher const&);
-    BlockPatternMatcher(BlockPatternMatcher const&);
-    BlockPatternMatcher();
 
 public:
     // member functions
     // NOLINTBEGIN
+#if defined(LL_PLAT_A)
+    MCNAPI BlockPatternMatcher(::BlockSource& region, ::BlockPatternData const& data);
+#endif
+
     MCNAPI ::BuildMatch match(::BlockPos const& pos) const;
 
     MCNAPI ::BuildMatch match(::BlockPos const& pos, int subPattern, int rowIndex) const;
@@ -46,8 +44,31 @@ public:
     // NOLINTEND
 
 public:
+    // special member functions without symbols
+    // NOLINTBEGIN
+#if !defined(LL_PLAT_A)
+    BlockPatternMatcher(::BlockSource& region, ::BlockPatternData const& data);
+#endif
+    // NOLINTEND
+
+public:
+    // prevent constructor by default
+    // NOLINTBEGIN
+    BlockPatternMatcher& operator=(BlockPatternMatcher const&);
+    BlockPatternMatcher();
+    // NOLINTEND
+
+public:
     // static functions
     // NOLINTBEGIN
     MCNAPI static void noopCallback(::Block const&, ::BlockPos const&);
+    // NOLINTEND
+
+public:
+    // constructor thunks
+    // NOLINTBEGIN
+#if defined(LL_PLAT_A)
+    MCNAPI void* $constructor(::BlockSource& region, ::BlockPatternData const& data);
+#endif
     // NOLINTEND
 };

@@ -19,59 +19,100 @@ public:
     public:
         // member variables
         // NOLINTBEGIN
-        ::ll::TypedStorage<8, 24, ::std::vector<::Motif const*>> mMotifs;
-        ::ll::TypedStorage<8, 24, ::std::vector<::Motif const*>> mSplitMeshMotifs;
+        ::std::vector<::Motif const*> mMotifs;
+        ::std::vector<::Motif const*> mSplitMeshMotifs;
         // NOLINTEND
 
     public:
         // member functions
         // NOLINTBEGIN
-#ifdef LL_PLAT_C
-        MCAPI ::Motif const& getMotifByName(::std::string const& name) const;
+#if defined(LL_PLAT_A)
+        MCNAPI ::std::vector<::Motif const*> _getBaseMotifs() const;
+
+        MCNAPI ::std::vector<::Motif const*> _getR21Motifs() const;
+
+        MCNAPI void clear();
 #endif
 
-        MCAPI void init(::BaseGameVersion const& baseGameVersion);
+#if !defined(LL_PLAT_S)
+        LL_PLATVAL_CA(MCAPI, MCNAPI)::Motif const& getMotifByName(::std::string const& name) const;
+#endif
+
+#if defined(LL_PLAT_A)
+        MCNAPI ::std::vector<::Motif const*> const& getSplitMeshMotifsAsList() const;
+#endif
+
+        LL_PLATVAL_CA(MCAPI, MCNAPI) void init(::BaseGameVersion const& baseGameVersion);
         // NOLINTEND
 
     public:
         // static functions
         // NOLINTBEGIN
-        MCAPI static ::Motif::Registry& get();
+        LL_PLATVAL_CA(MCAPI, MCNAPI) static ::Motif::Registry& get();
         // NOLINTEND
     };
 
 public:
     // member variables
     // NOLINTBEGIN
-    ::ll::TypedStorage<8, 32, ::std::string const> mName;
-    ::ll::TypedStorage<4, 4, int const>            mWidth;
-    ::ll::TypedStorage<4, 4, int const>            mHeight;
-    ::ll::TypedStorage<4, 16, ::glm::vec4 const>   mUVs;
-    ::ll::TypedStorage<1, 1, bool const>           mIsPublic;
-    ::ll::TypedStorage<1, 1, bool const>           mIsSplitMeshPainting;
+    ::std::string const mName;
+    int const           mWidth;
+    int const           mHeight;
+    ::glm::vec4 const   mUVs;
+    bool const          mIsPublic;
+    bool const          mIsSplitMeshPainting;
     // NOLINTEND
-
-public:
-    // prevent constructor by default
-    Motif();
 
 public:
     // member functions
     // NOLINTBEGIN
+#if !defined(LL_PLAT_A)
     MCAPI Motif(::std::string name, int w, int h, ::glm::vec4 UVs, bool isPublic, bool isSplitMeshPainting);
+#endif
 
-    MCFOLD ::std::string const getName() const;
+#if defined(LL_PLAT_A)
+    MCNAPI int getHeight() const;
+#endif
+
+    LL_PLATVAL_CA(MCFOLD, MCNAPI)::std::string const getName() const;
+
+#if defined(LL_PLAT_A)
+    MCNAPI ::glm::vec4 const& getUVs() const;
+
+    MCNAPI int getWidth() const;
+
+    MCNAPI bool isSplitMeshPainting() const;
+
+    MCNAPI ~Motif();
+#endif
+    // NOLINTEND
+
+public:
+    // special member functions without symbols
+    // NOLINTBEGIN
+#if defined(LL_PLAT_A)
+    Motif(::std::string name, int w, int h, ::glm::vec4 UVs, bool isPublic, bool isSplitMeshPainting);
+#endif
+    // NOLINTEND
+
+public:
+    // prevent constructor by default
+    // NOLINTBEGIN
+    Motif();
     // NOLINTEND
 
 public:
     // static variables
     // NOLINTBEGIN
+#if !defined(LL_PLAT_A)
     MCNAPI static ::Motif const& mAlban();
 
     MCNAPI static ::Motif const& mAztec();
+#endif
 
     MCNAPI static ::Motif const& mAztec2();
 
+#if !defined(LL_PLAT_A)
     MCNAPI static ::Motif const& mBackyard();
 
     MCNAPI static ::Motif const& mBaroque();
@@ -167,11 +208,23 @@ public:
     MCNAPI static ::Motif const& mWind();
 
     MCNAPI static ::Motif const& mWither();
+#endif
     // NOLINTEND
 
 public:
     // constructor thunks
     // NOLINTBEGIN
-    MCAPI void* $ctor(::std::string name, int w, int h, ::glm::vec4 UVs, bool isPublic, bool isSplitMeshPainting);
+#if !defined(LL_PLAT_A)
+    MCAPI void*
+    $constructor(::std::string name, int w, int h, ::glm::vec4 UVs, bool isPublic, bool isSplitMeshPainting);
+#endif
+    // NOLINTEND
+
+public:
+    // destructor thunk
+    // NOLINTBEGIN
+#if defined(LL_PLAT_A)
+    MCNAPI void $destructor();
+#endif
     // NOLINTEND
 };

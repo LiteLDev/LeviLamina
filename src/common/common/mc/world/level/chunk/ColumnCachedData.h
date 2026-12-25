@@ -6,7 +6,7 @@ struct ColumnCachedData {
 public:
     // member variables
     // NOLINTBEGIN
-    ::ll::TypedStorage<4, 4, int> grassColor;
-    ::ll::TypedStorage<4, 4, int> waterColor;
+    int grassColor;
+    int waterColor;
     // NOLINTEND
 };

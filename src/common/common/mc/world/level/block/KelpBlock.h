@@ -3,7 +3,6 @@
 #include "mc/_HeaderOutputPredefine.h"
 
 // auto generated inclusion list
-#include "mc/deps/core/utility/optional_ref.h"
 #include "mc/world/item/FertilizerType.h"
 #include "mc/world/level/block/BlockType.h"
 
@@ -22,13 +21,10 @@ namespace BlockEvents { class BlockPlaceEvent; }
 namespace BlockEvents { class BlockPlayerInteractEvent; }
 namespace BlockEvents { class BlockQueuedTickEvent; }
 struct BlockGraphicsModeChangeContext;
+template <typename T0> class optional_ref;
 // clang-format on
 
 class KelpBlock : public ::BlockType {
-public:
-    // prevent constructor by default
-    KelpBlock();
-
 public:
     // virtual functions
     // NOLINTBEGIN
@@ -62,6 +58,8 @@ public:
     virtual ::ItemInstance asItemInstance(::Block const&, ::BlockActor const*) const /*override*/;
 
     virtual void onGraphicsModeChanged(::BlockGraphicsModeChangeContext const& context) /*override*/;
+
+    virtual ~KelpBlock() /*override*/ = default;
     // NOLINTEND
 
 public:
@@ -76,18 +74,30 @@ public:
     MCNAPI void tick(::BlockEvents::BlockQueuedTickEvent& eventData) const;
 
     MCNAPI void use(::BlockEvents::BlockPlayerInteractEvent& eventData) const;
+
+#if defined(LL_PLAT_A)
+    MCNAPI bool shouldGrow(::BlockSource& region, ::BlockPos const& pos) const;
+#endif
+    // NOLINTEND
+
+public:
+    // prevent constructor by default
+    // NOLINTBEGIN
+    KelpBlock();
     // NOLINTEND
 
 public:
     // static functions
     // NOLINTBEGIN
+#if !defined(LL_PLAT_A)
     MCNAPI static bool shouldGrow(::BlockSource& region, ::BlockPos const& pos);
+#endif
     // NOLINTEND
 
 public:
     // constructor thunks
     // NOLINTBEGIN
-    MCNAPI void* $ctor(::std::string const& nameId, int id);
+    MCNAPI void* $constructor(::std::string const& nameId, int id);
     // NOLINTEND
 
 public:
@@ -119,8 +129,6 @@ public:
     MCNAPI ::ItemInstance $asItemInstance(::Block const&, ::BlockActor const*) const;
 
     MCNAPI void $onGraphicsModeChanged(::BlockGraphicsModeChangeContext const& context);
-
-
     // NOLINTEND
 
 public:

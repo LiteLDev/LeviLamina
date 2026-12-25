@@ -2,4 +2,19 @@
 
 #include "mc/_HeaderOutputPredefine.h"
 
-struct PushActorsSystem {};
+// auto generated forward declare list
+// clang-format off
+#if defined(LL_PLAT_A)
+struct TickingSystemWithInfo;
+#endif
+// clang-format on
+
+struct PushActorsSystem {
+public:
+    // static functions
+    // NOLINTBEGIN
+#if defined(LL_PLAT_A)
+    MCNAPI static ::TickingSystemWithInfo createSystem();
+#endif
+    // NOLINTEND
+};

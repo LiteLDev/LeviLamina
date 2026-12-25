@@ -12,34 +12,38 @@ public:
     // clang-format on
 
     // HeadlessEduAuthParameters inner types define
+    using UrlBuilder = ::gsl::not_null<::std::string (*)()>;
+
     struct Endpoints {
     public:
         // member variables
         // NOLINTBEGIN
-        ::ll::UntypedStorage<8, 8> mUnka366e6;
-        ::ll::UntypedStorage<8, 8> mUnk176a25;
-        ::ll::UntypedStorage<8, 8> mUnkcf7011;
+        ::ll::UntypedStorage<8, 8> mUnk9508aa;
+        ::ll::UntypedStorage<8, 8> mUnk27e271;
+        ::ll::UntypedStorage<8, 8> mUnkca61fe;
         // NOLINTEND
 
     public:
         // prevent constructor by default
+        // NOLINTBEGIN
         Endpoints& operator=(Endpoints const&);
-        Endpoints(Endpoints const&);
         Endpoints();
+        // NOLINTEND
     };
 
 public:
     // member variables
     // NOLINTBEGIN
-    ::ll::UntypedStorage<8, 104> mUnkb4492c;
-    ::ll::UntypedStorage<8, 24>  mUnk84d7c6;
+    ::ll::UntypedStorage<8, 104> mUnkdb09a5;
+    ::ll::UntypedStorage<8, 24>  mUnkc0efc2;
     // NOLINTEND
 
 public:
     // prevent constructor by default
+    // NOLINTBEGIN
     HeadlessEduAuthParameters& operator=(HeadlessEduAuthParameters const&);
-    HeadlessEduAuthParameters(HeadlessEduAuthParameters const&);
     HeadlessEduAuthParameters();
+    // NOLINTEND
 };
 
 } // namespace Identity

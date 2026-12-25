@@ -4,9 +4,9 @@
 
 // auto generated forward declare list
 // clang-format off
+struct HC_CALL;
 struct HC_PERFORM_ENV;
 struct XAsyncBlock;
-struct HC_CALL;
 // clang-format on
 
 namespace Bedrock::Http {
@@ -15,7 +15,7 @@ class HttpInterface : public ::Bedrock::ImplBase<::Bedrock::Http::HttpInterface>
 public:
     // virtual functions
     // NOLINTBEGIN
-    virtual ~HttpInterface() /*override*/ = default;
+    virtual ~HttpInterface() = default;
 
     virtual void send(::gsl::not_null<::HC_CALL*>, ::gsl::not_null<::XAsyncBlock*>, ::HC_PERFORM_ENV*) = 0;
     // NOLINTEND

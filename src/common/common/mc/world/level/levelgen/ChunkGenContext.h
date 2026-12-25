@@ -8,16 +8,36 @@
 #include "mc/world/level/dimension/DimensionType.h"
 #include "mc/world/level/levelgen/ChunkGenPlayerSnapshot.h"
 
+// auto generated forward declare list
+// clang-format off
+#if defined(LL_PLAT_A)
+class LevelChunkBuilderData;
+struct ChunkGenSessionContext;
+#endif
+// clang-format on
+
 struct ChunkGenContext {
 public:
     // member variables
     // NOLINTBEGIN
-    ::ll::TypedStorage<8, 8, ::ChunkPos>                                 mChunkPosition;
-    ::ll::TypedStorage<4, 24, ::std::optional<::ChunkGenPlayerSnapshot>> mNearestPlayer;
-    ::ll::TypedStorage<4, 4, ::DimensionType>                            mDimension;
-    ::ll::TypedStorage<8, 8, ::LevelSeed64>                              mWorldSeed;
-    ::ll::TypedStorage<4, 4, int>                                        mConcurrentChunks;
-    ::ll::TypedStorage<4, 4, int>                                        mQueueDepth;
-    ::ll::TypedStorage<1, 1, bool>                                       mWasLoadedFromDisk;
+    ::ChunkPos                                mChunkPosition;
+    ::std::optional<::ChunkGenPlayerSnapshot> mNearestPlayer;
+    ::DimensionType                           mDimension;
+    ::LevelSeed64                             mWorldSeed;
+    int                                       mConcurrentChunks;
+    int                                       mQueueDepth;
+    bool                                      mWasLoadedFromDisk;
+    // NOLINTEND
+
+public:
+    // member functions
+    // NOLINTBEGIN
+#if defined(LL_PLAT_A)
+    MCNAPI void resolveFromSession(
+        ::ChunkPos const&               cp,
+        ::ChunkGenSessionContext const& session,
+        ::LevelChunkBuilderData const&  builderData
+    );
+#endif
     // NOLINTEND
 };

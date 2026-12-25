@@ -3,11 +3,11 @@
 #include "mc/_HeaderOutputPredefine.h"
 
 // auto generated inclusion list
-#include "mc/deps/core/utility/optional_ref.h"
+#if !defined(LL_PLAT_A)
 #include "mc/world/item/HandSlot.h"
+#endif
 #include "mc/world/level/block/ActorBlockBase.h"
 #include "mc/world/level/block/BlockSupportType.h"
-#include "mc/world/level/block/BlockType.h"
 
 // auto generated forward declare list
 // clang-format off
@@ -15,21 +15,25 @@ class AABB;
 class Block;
 class BlockPos;
 class BlockSource;
+class BlockType;
 class Experiments;
 class GetCollisionShapeInterface;
 class IConstBlockSource;
+#if !defined(LL_PLAT_A)
 class Player;
+#endif
 class ShelfBlockActor;
 class Vec3;
 namespace BlockEvents { class BlockPlayerInteractEvent; }
 namespace BlockEvents { class BlockQueuedTickEvent; }
 namespace BlockEvents { class BlockRedstoneUpdateEvent; }
+template <typename T0> class optional_ref;
 // clang-format on
 
 class ShelfBlock : public ::ActorBlock {
 public:
     // ShelfBlock inner types define
-    enum class NeighborDirection : uchar {
+    enum class NeighborDirection : bool {
         Right = 0,
         Left  = 1,
     };
@@ -39,7 +43,7 @@ public:
         Right       = 1,
         Center      = 2,
         Left        = 3,
-        Count       = 4,
+        _count      = 4,
     };
 
     enum class SlotState : uchar {
@@ -53,10 +57,6 @@ public:
         SingleItemTransfer = 1,
         TwoItemsSwapped    = 2,
     };
-
-public:
-    // prevent constructor by default
-    ShelfBlock();
 
 public:
     // virtual functions
@@ -102,12 +102,24 @@ public:
     ) const /*override*/;
 
     virtual void _addHardCodedBlockComponents(::Experiments const&) /*override*/;
+
+    virtual ~ShelfBlock() /*override*/ = default;
     // NOLINTEND
 
 public:
     // member functions
     // NOLINTBEGIN
     MCNAPI ShelfBlock(::std::string const& nameId, int id);
+
+    MCNAPI void _onRedstoneUpdate(::BlockEvents::BlockRedstoneUpdateEvent& blockEvent) const;
+
+    MCNAPI void tick(::BlockEvents::BlockQueuedTickEvent& eventData) const;
+
+    LL_PLATVAL_CA(MCAPI, MCNAPI) void use(::BlockEvents::BlockPlayerInteractEvent& eventData) const;
+
+#if defined(LL_PLAT_A)
+    MCNAPI bool
+    _blockHasPoweredShelfType(::BlockSource const& region, ::BlockPos const& pos, ::ShelfBlock::PoweredType type) const;
 
     MCNAPI ::std::tuple<::ShelfBlockActor*, ::ShelfBlockActor*, ::ShelfBlockActor*>
     _getPoweredShelfBlockActorsForDoubleShelf(
@@ -124,29 +136,59 @@ public:
         ::BlockPos const& shelfRight
     ) const;
 
-    MCNAPI void _onRedstoneUpdate(::BlockEvents::BlockRedstoneUpdateEvent& blockEvent) const;
+    MCNAPI bool _isMatchingPoweredShelfInMatchingDirection(
+        ::BlockSource const& region,
+        ::BlockPos const&    pos,
+        ::BlockPos const&    neighbor
+    ) const;
 
     MCNAPI void
     _setShelfData(::BlockSource& region, ::BlockPos const& pos, bool powered, ::ShelfBlock::PoweredType type) const;
 
-    MCNAPI void tick(::BlockEvents::BlockQueuedTickEvent& eventData) const;
+    MCNAPI void _validatePoweredShelfCurrentStateFromNeighbors(::BlockSource& region, ::BlockPos const& pos) const;
+#endif
+    // NOLINTEND
 
-    MCAPI void use(::BlockEvents::BlockPlayerInteractEvent& eventData) const;
+public:
+    // prevent constructor by default
+    // NOLINTBEGIN
+    ShelfBlock();
     // NOLINTEND
 
 public:
     // static functions
     // NOLINTBEGIN
+#if !defined(LL_PLAT_A)
     MCNAPI static bool
     _blockHasPoweredShelfType(::BlockSource const& region, ::BlockPos const& pos, ::ShelfBlock::PoweredType type);
 
+    MCNAPI static ::std::tuple<::ShelfBlockActor*, ::ShelfBlockActor*, ::ShelfBlockActor*>
+    _getPoweredShelfBlockActorsForDoubleShelf(
+        ::BlockSource&    region,
+        ::BlockPos const& shelfLeft,
+        ::BlockPos const& shelfRight
+    );
+
+    MCNAPI static ::std::tuple<::ShelfBlockActor*, ::ShelfBlockActor*, ::ShelfBlockActor*>
+    _getPoweredShelfBlockActorsForTripleShelf(
+        ::BlockSource&    region,
+        ::BlockPos const& shelfLeft,
+        ::BlockPos const& shelfCenter,
+        ::BlockPos const& shelfRight
+    );
+#endif
+
     MCNAPI static ::AABB const& _getShape(::BlockPos const& pos, ::Block const& block, ::AABB& bufferValue);
 
+#if !defined(LL_PLAT_A)
     MCNAPI static bool _isMatchingPoweredShelfInMatchingDirection(
         ::BlockSource const& region,
         ::BlockPos const&    pos,
         ::BlockPos const&    neighbor
     );
+
+    MCNAPI static void
+    _setShelfData(::BlockSource& region, ::BlockPos const& pos, bool powered, ::ShelfBlock::PoweredType type);
 
     MCNAPI static bool _swapItemsWithUnpoweredShelf(
         ::Player&          player,
@@ -159,17 +201,27 @@ public:
     );
 
     MCNAPI static void _validatePoweredShelfCurrentStateFromNeighbors(::BlockSource& region, ::BlockPos const& pos);
+#endif
 
-#ifdef LL_PLAT_C
+#if defined(LL_PLAT_C)
     MCNAPI static ::ShelfBlock::SlotState
     getBlockSlotState(::BlockPos const& blockPos, ::Vec3 const& blockHit, uchar faceHit, ::BlockSource const& region);
+#endif
+
+#if defined(LL_PLAT_A)
+    MCNAPI static ::ShelfBlock::SlotState getBlockSlotState(
+        ::BlockPos const&    blockPos,
+        ::Vec3 const&        blockHit,
+        uchar const          faceHit,
+        ::BlockSource const& region
+    );
 #endif
     // NOLINTEND
 
 public:
     // constructor thunks
     // NOLINTBEGIN
-    MCNAPI void* $ctor(::std::string const& nameId, int id);
+    MCNAPI void* $constructor(::std::string const& nameId, int id);
     // NOLINTEND
 
 public:
@@ -214,8 +266,6 @@ public:
     ) const;
 
     MCNAPI void $_addHardCodedBlockComponents(::Experiments const&);
-
-
     // NOLINTEND
 
 public:

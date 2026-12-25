@@ -3,10 +3,10 @@
 #include "mc/_HeaderOutputPredefine.h"
 
 namespace AttributeMessageTypes {
-// inner types
-enum : int {
-    Exhaustion = 0,
-    Count      = 1,
+
+enum : LL_PLATVAL_CA(int, uint){
+    EXHAUSTION = 0,
+    COUNT      = 1,
 };
 
-} // namespace AttributeMessageTypes
+}

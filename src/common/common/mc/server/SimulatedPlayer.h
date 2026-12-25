@@ -55,11 +55,11 @@ public:
 
     bool simulateSneaking() {
         setSneaking(true);
-        return SynchedActorDataAccess::getActorFlag(mEntityContext, ActorFlags::Sneaking);
+        return SynchedActorDataAccess::getActorFlag(mEntityContext, ActorFlags::SNEAKING);
     }
     bool simulateStopSneaking() {
         setSneaking(false);
-        return !SynchedActorDataAccess::getActorFlag(mEntityContext, ActorFlags::Sneaking);
+        return !SynchedActorDataAccess::getActorFlag(mEntityContext, ActorFlags::SNEAKING);
     }
     bool       simulateUseItem() { return simulateUseItemInSlot(mInventory->mSelected); }
     LLAPI bool simulateUseItem(ItemStack& item);
@@ -245,7 +245,7 @@ public:
 public:
     // constructor thunks
     // NOLINTBEGIN
-    MCNAPI void* $ctor(
+    MCNAPI void* $constructor(
         ::Level&                                           level,
         ::PacketSender&                                    packetSender,
         ::ServerNetworkSystem&                             network,

@@ -17,33 +17,39 @@ struct TrailComponent {
 public:
     // member variables
     // NOLINTBEGIN
-    ::ll::TypedStorage<8, 8, ::BlockType const*>                mReplacementBlock;
-    ::ll::TypedStorage<8, 64, ::ActorFilterGroup>               mSpawnCondition;
-    ::ll::TypedStorage<4, 12, ::Vec3>                           mSpawnOffset;
-    ::ll::TypedStorage<8, 24, ::std::vector<::BlockDescriptor>> mReplaceableBlocks;
-    ::ll::TypedStorage<4, 4, int>                               mRadius;
-    ::ll::TypedStorage<1, 1, bool>                              mForceReplaceMatchedBlocks;
+    ::BlockType const*               mReplacementBlock;
+    ::ActorFilterGroup               mSpawnCondition;
+    ::Vec3                           mSpawnOffset;
+    ::std::vector<::BlockDescriptor> mReplaceableBlocks;
+    int                              mRadius;
+    bool                             mForceReplaceMatchedBlocks;
     // NOLINTEND
-
-public:
-    // prevent constructor by default
-    TrailComponent& operator=(TrailComponent const&);
-    TrailComponent(TrailComponent const&);
-    TrailComponent();
 
 public:
     // member functions
     // NOLINTBEGIN
+    MCNAPI ~TrailComponent();
+
     MCNAPI void initFromDefinition(::Actor const& actor);
 
+#if !defined(LL_PLAT_A)
     MCNAPI ::TrailComponent& operator=(::TrailComponent&&);
+#endif
+    // NOLINTEND
 
-    MCNAPI ~TrailComponent();
+public:
+    // prevent constructor by default
+    // NOLINTBEGIN
+#if !defined(LL_PLAT_A)
+    TrailComponent& operator=(TrailComponent const&);
+    TrailComponent();
+    TrailComponent(TrailComponent const&);
+#endif
     // NOLINTEND
 
 public:
     // destructor thunk
     // NOLINTBEGIN
-    MCNAPI void $dtor();
+    MCNAPI void $destructor();
     // NOLINTEND
 };

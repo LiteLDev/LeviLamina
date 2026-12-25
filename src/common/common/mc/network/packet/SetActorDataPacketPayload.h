@@ -18,38 +18,47 @@ struct SetActorDataPacketPayload {
 public:
     // member variables
     // NOLINTBEGIN
-    ::ll::TypedStorage<8, 8, ::ActorRuntimeID>                              mId;
-    ::ll::TypedStorage<8, 24, ::std::vector<::std::unique_ptr<::DataItem>>> mPackedItems;
-    ::ll::TypedStorage<8, 48, ::PropertySyncData>                           mSynchedProperties;
-    ::ll::TypedStorage<8, 8, ::PlayerInputTick>                             mTick;
+    ::ActorRuntimeID                             mId;
+    ::std::vector<::std::unique_ptr<::DataItem>> mPackedItems;
+    ::PropertySyncData                           mSynchedProperties;
+    ::PlayerInputTick                            mTick;
     // NOLINTEND
-
-public:
-    // prevent constructor by default
-    SetActorDataPacketPayload& operator=(SetActorDataPacketPayload const&);
-    SetActorDataPacketPayload(SetActorDataPacketPayload const&);
-    SetActorDataPacketPayload();
 
 public:
     // member functions
     // NOLINTBEGIN
-    MCAPI SetActorDataPacketPayload(
-        ::ActorRuntimeID                 id,
-        ::SynchedActorDataEntityWrapper& entityData,
-        ::PropertyComponent*             propertyComponent,
-        uint64                           tick,
-        bool                             packAll
-    );
+    LL_PLATVAL_CA(MCAPI, MCNAPI) SetActorDataPacketPayload(::ActorRuntimeID id, ::SynchedActorDataEntityWrapper& entityData, ::PropertyComponent* propertyComponent, uint64 tick, bool packAll);
+
+    LL_PLATVAL_CA(MCAPI, MCNAPI) ~SetActorDataPacketPayload();
+
+#if defined(LL_PLAT_A)
+    MCNAPI uint64 const getCurrentTick() const;
+
+    MCNAPI ::PropertySyncData const& getSynchedProperties() const;
+
+    MCNAPI ::std::vector<::std::unique_ptr<::DataItem>> const& getUnpackedData() const;
+#endif
 
     MCNAPI ::SetActorDataPacketPayload& operator=(::SetActorDataPacketPayload&&);
+    // NOLINTEND
 
-    MCAPI ~SetActorDataPacketPayload();
+public:
+    // special member functions without symbols
+    // NOLINTBEGIN
+    SetActorDataPacketPayload() = default;
+
+    SetActorDataPacketPayload(::SetActorDataPacketPayload const&) = default;
+
+    SetActorDataPacketPayload(::SetActorDataPacketPayload&&) = default;
+
+    ::SetActorDataPacketPayload& operator=(::SetActorDataPacketPayload const&) = default;
     // NOLINTEND
 
 public:
     // constructor thunks
     // NOLINTBEGIN
-    MCAPI void* $ctor(
+    LL_PLATVAL_CA(MCAPI, MCNAPI)
+    void* $constructor(
         ::ActorRuntimeID                 id,
         ::SynchedActorDataEntityWrapper& entityData,
         ::PropertyComponent*             propertyComponent,
@@ -61,6 +70,6 @@ public:
 public:
     // destructor thunk
     // NOLINTBEGIN
-    MCAPI void $dtor();
+    LL_PLATVAL_CA(MCAPI, MCNAPI) void $destructor();
     // NOLINTEND
 };

@@ -21,35 +21,48 @@ struct CraftingDataPacketPayload {
 public:
     // member variables
     // NOLINTBEGIN
-    ::ll::TypedStorage<8, 24, ::std::vector<::ShapedRecipePayload>>            mShapedRecipes;
-    ::ll::TypedStorage<8, 24, ::std::vector<::ShapelessRecipePayload>>         mShapelessRecipes;
-    ::ll::TypedStorage<8, 24, ::std::vector<::MultiRecipePayload>>             mMultiRecipes;
-    ::ll::TypedStorage<8, 24, ::std::vector<::ShapelessRecipePayload>>         mUserDataShapelessRecipes;
-    ::ll::TypedStorage<8, 24, ::std::vector<::ShapelessRecipePayload>>         mShapelessChemistryRecipes;
-    ::ll::TypedStorage<8, 24, ::std::vector<::ShapedRecipePayload>>            mShapedChemistryRecipes;
-    ::ll::TypedStorage<8, 24, ::std::vector<::SmithingTransformRecipePayload>> mSmithingTransformRecipes;
-    ::ll::TypedStorage<8, 24, ::std::vector<::SmithingTrimRecipePayload>>      mSmithingTrimRecipes;
-    ::ll::TypedStorage<8, 24, ::std::vector<::PotionMixDataEntry>>             mPotionMixEntries;
-    ::ll::TypedStorage<8, 24, ::std::vector<::ContainerMixDataEntry>>          mContainerMixEntries;
-    ::ll::TypedStorage<8, 24, ::std::vector<::MaterialReducerDataEntry>>       mMaterialReducerEntries;
-    ::ll::TypedStorage<1, 1, bool>                                             mClearRecipes;
+    ::std::vector<::ShapedRecipePayload>            mShapedRecipes;
+    ::std::vector<::ShapelessRecipePayload>         mShapelessRecipes;
+    ::std::vector<::MultiRecipePayload>             mMultiRecipes;
+    ::std::vector<::ShapelessRecipePayload>         mUserDataShapelessRecipes;
+    ::std::vector<::ShapelessRecipePayload>         mShapelessChemistryRecipes;
+    ::std::vector<::ShapedRecipePayload>            mShapedChemistryRecipes;
+    ::std::vector<::SmithingTransformRecipePayload> mSmithingTransformRecipes;
+    ::std::vector<::SmithingTrimRecipePayload>      mSmithingTrimRecipes;
+    ::std::vector<::PotionMixDataEntry>             mPotionMixEntries;
+    ::std::vector<::ContainerMixDataEntry>          mContainerMixEntries;
+    ::std::vector<::MaterialReducerDataEntry>       mMaterialReducerEntries;
+    bool                                            mClearRecipes;
     // NOLINTEND
 
 public:
     // member functions
     // NOLINTBEGIN
-    MCAPI ~CraftingDataPacketPayload();
+    MCNAPI CraftingDataPacketPayload(::CraftingDataPacketPayload const&);
+
+    LL_PLATVAL_CA(MCAPI, MCNAPI) ~CraftingDataPacketPayload();
+
+    MCNAPI ::CraftingDataPacketPayload& operator=(::CraftingDataPacketPayload const&);
+
+    MCNAPI ::CraftingDataPacketPayload& operator=(::CraftingDataPacketPayload&&);
     // NOLINTEND
 
 public:
     // static functions
     // NOLINTBEGIN
-    MCAPI static ::CraftingDataPacketPayload fromRecipes(::Recipes const& levelRecipes, bool onlyCraftingRecipes);
+    LL_PLATVAL_CA(MCAPI, MCNAPI)
+    static ::CraftingDataPacketPayload fromRecipes(::Recipes const& levelRecipes, bool onlyCraftingRecipes);
+    // NOLINTEND
+
+public:
+    // constructor thunks
+    // NOLINTBEGIN
+    MCNAPI void* $constructor(::CraftingDataPacketPayload const&);
     // NOLINTEND
 
 public:
     // destructor thunk
     // NOLINTBEGIN
-    MCAPI void $dtor();
+    LL_PLATVAL_CA(MCAPI, MCNAPI) void $destructor();
     // NOLINTEND
 };

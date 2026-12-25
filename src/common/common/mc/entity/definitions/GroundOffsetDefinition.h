@@ -2,26 +2,18 @@
 
 #include "mc/_HeaderOutputPredefine.h"
 
-// auto generated inclusion list
-#include "mc/util/json_util/JsonSchemaObjectNode.h"
-
 // auto generated forward declare list
 // clang-format off
 namespace JsonUtil { class EmptyClass; }
+namespace JsonUtil { template <typename T0, typename T1> class JsonSchemaObjectNode; }
 // clang-format on
 
 struct GroundOffsetDefinition {
 public:
     // member variables
     // NOLINTBEGIN
-    ::ll::UntypedStorage<4, 4> mUnk54b13b;
+    ::ll::UntypedStorage<4, 4> mUnke1b0f8;
     // NOLINTEND
-
-public:
-    // prevent constructor by default
-    GroundOffsetDefinition& operator=(GroundOffsetDefinition const&);
-    GroundOffsetDefinition(GroundOffsetDefinition const&);
-    GroundOffsetDefinition();
 
 public:
     // static functions

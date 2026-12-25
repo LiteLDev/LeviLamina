@@ -16,7 +16,7 @@ struct ScriptActorHealSource {
 public:
     // member variables
     // NOLINTBEGIN
-    ::ll::TypedStorage<1, 1, ::ActorHealCause> mCause;
+    ::ActorHealCause mCause;
     // NOLINTEND
 
 public:

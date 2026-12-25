@@ -2,12 +2,27 @@
 
 #include "mc/_HeaderOutputPredefine.h"
 
+// auto generated forward declare list
+// clang-format off
+#if defined(LL_PLAT_A)
+class Random;
+#endif
+// clang-format on
+
 class BlockTickConfigurationComponent {
 public:
     // member variables
     // NOLINTBEGIN
-    ::ll::TypedStorage<4, 4, uint> mDelayIntervalMinTicks;
-    ::ll::TypedStorage<4, 4, uint> mDelayIntervalMaxTicks;
-    ::ll::TypedStorage<1, 1, bool> mLooping;
+    uint mDelayIntervalMinTicks;
+    uint mDelayIntervalMaxTicks;
+    bool mLooping;
+    // NOLINTEND
+
+public:
+    // member functions
+    // NOLINTBEGIN
+#if defined(LL_PLAT_A)
+    MCNAPI int getRandomTickDelay(::Random& random) const;
+#endif
     // NOLINTEND
 };

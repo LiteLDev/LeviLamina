@@ -11,13 +11,9 @@
 #include "mc/client/gui/screens/controllers/WorldMultiplayerLockState.h"
 #include "mc/client/gui/screens/interfaces/IWorldSettingsStorage.h"
 #include "mc/client/gui/screens/rules/WorldSettingsRules.h"
-#include "mc/client/network/realms/World.h"
 #include "mc/client/world/PostCreateWorldAction.h"
-#include "mc/deps/cereal/schema/dynamic/NullType.h"
 #include "mc/deps/core/file/PathBuffer.h"
-#include "mc/deps/core/threading/Async.h"
 #include "mc/deps/core/utility/NonOwnerPointer.h"
-#include "mc/platform/Result.h"
 #include "mc/server/commands/PlayerPermissionLevel.h"
 #include "mc/world/level/LevelListCacheObserver.h"
 #include "mc/world/level/NetherWorldType.h"
@@ -36,13 +32,13 @@ class LevelData;
 class MainMenuScreenModel;
 class PlatformMultiplayerRestrictions;
 class WorldSettingsScreenControllerProxy;
-struct GameRuleId;
-struct PackManagerContentSource;
 namespace Core { class FileStorageArea; }
 namespace EduCloud { struct IEduCloudSaveSystem; }
 namespace Json { class Value; }
-namespace MSGraph::Models { struct DriveItem; }
-namespace MSGraph::Models { struct GraphError; }
+namespace Realms { struct World; }
+namespace cereal { struct NullType; }
+struct GameRuleId;
+struct PackManagerContentSource;
 // clang-format on
 
 class WorldSettingsScreenController : public ::SettingsScreenControllerBase,
@@ -50,7 +46,9 @@ class WorldSettingsScreenController : public ::SettingsScreenControllerBase,
                                       public ::LevelListCacheObserver {
 public:
     // WorldSettingsScreenController inner types define
+#if defined(LL_PLAT_C)
     using GameRuleValueMapping = ::std::tuple<::std::string, ::std::variant<::cereal::NullType, bool, int, float>>;
+#endif
 
     using GameRuleValueMappingList =
         ::std::vector<::std::tuple<::std::string, ::std::variant<::cereal::NullType, bool, int, float>>>;
@@ -58,68 +56,55 @@ public:
 public:
     // member variables
     // NOLINTBEGIN
-    ::ll::TypedStorage<4, 4, ::SettingsScreenMode>                                 mSettingsMode;
-    ::ll::TypedStorage<8, 32, ::std::string>                                       mSeedString;
-    ::ll::TypedStorage<8, 32, ::std::string>                                       mRandomTickSpeedString;
-    ::ll::TypedStorage<8, 32, ::std::string>                                       mRespawnRadiusString;
-    ::ll::TypedStorage<8, 32, ::Core::PathBuffer<::std::string>>                   mWorldImagePath;
-    ::ll::TypedStorage<8, 848, ::LevelSummary>                                     mEditedLevel;
-    ::ll::TypedStorage<8, 1712, ::LevelDataWrapper>                                mLevelData;
-    ::ll::TypedStorage<8, 72, ::ExperimentStorage>                                 mOriginalExperiments;
-    ::ll::TypedStorage<4, 4, ::EduCloud::WorldSyncState const>                     mEditedLevelSyncState;
-    ::ll::TypedStorage<1, 1, bool>                                                 mEditedLevelDeleted;
-    ::ll::TypedStorage<8, 112, ::WorldSettingsRules>                               mWorldSettingsRules;
-    ::ll::TypedStorage<8, 8, ::IContentManager&>                                   mContentManager;
-    ::ll::TypedStorage<8, 8, ::std::unique_ptr<::DlcUIWrapper>>                    mDlcUIWrapper;
-    ::ll::TypedStorage<8, 16, ::WorldMultiplayerLockState>                         mMultiplayerState;
-    ::ll::TypedStorage<8, 8, ::std::unique_ptr<::PlatformMultiplayerRestrictions>> mPlatformMultiplayerRestrictions;
-    ::ll::TypedStorage<8, 8, ::PackManagerContentSource*>                          mWorldContentSource;
-    ::ll::TypedStorage<8, 24, ::Bedrock::NonOwnerPointer<::EduCloud::IEduCloudSaveSystem>> mEduCloudSaveSystem;
-    ::ll::TypedStorage<1, 1, bool>                                                         mLocalCheatsAllowed;
-    ::ll::TypedStorage<4, 4, int>                                                          mLocalGameType;
-    ::ll::TypedStorage<4, 4, int>                                                          mGameDifficulty;
-    ::ll::TypedStorage<1, 1, ::NetherWorldType>                                            mNetherType;
-    ::ll::TypedStorage<8, 48, ::SpawnSettings>                                             mSpawnSettings;
-    ::ll::TypedStorage<1, 1, bool>                                                         mGameVersionOverrideEnabled;
-    ::ll::TypedStorage<8, 32, ::std::string>                                               mGameVersionOverride;
-    ::ll::TypedStorage<8, 32, ::std::string>                                               mInitialPackId;
-    ::ll::TypedStorage<1, 1, bool>                                                         mRefreshLevelData;
-    ::ll::TypedStorage<1, 1, bool>                                                         mAttemptedToCreateNewWorld;
-    ::ll::TypedStorage<1, 1, bool> mHackStatusVariableToTrackWorldCreationUntilWeFixInputBufferingOnUIStack;
-    ::ll::TypedStorage<8, 720, ::Realms::World>   mRealmWorld;
-    ::ll::TypedStorage<8, 24, ::std::vector<int>> mServerSimDistanceOptionValues;
-    ::ll::TypedStorage<8, 24, ::std::vector<int>> mSleepPercentOptionValues;
-    ::ll::TypedStorage<1, 1, bool>                mHasRealms;
-    ::ll::TypedStorage<1, 1, bool>                mSleepEnabled;
-    ::ll::TypedStorage<
-        8,
-        24,
-        ::std::vector<::std::tuple<::std::string, ::std::variant<::cereal::NullType, bool, int, float>>>>
-                                                                                      mOriginalGameRuleValueCache;
-    ::ll::TypedStorage<8, 8, ::std::unique_ptr<::IContentManagerContext>>             mContentManagerContext;
-    ::ll::TypedStorage<8, 8, ::std::unique_ptr<::WorldSettingsScreenControllerProxy>> mProxy;
-    ::ll::TypedStorage<8, 64, ::std::function<void()>>                                mOnOpenCallback;
-    ::ll::TypedStorage<
-        8,
-        16,
-        ::Bedrock::Threading::Async<::Bedrock::Result<::MSGraph::Models::DriveItem, ::MSGraph::Models::GraphError>>>
-                                             mGetCloudItemByIdHandle;
-    ::ll::TypedStorage<8, 32, ::std::string> mCloudFileName;
-    ::ll::TypedStorage<8, 32, ::std::string> mCloudLastChanged;
-    ::ll::TypedStorage<1, 1, bool>           mCanEditGameModeInEdu;
-    ::ll::TypedStorage<1, 1, bool>           mUnhideServerSettings;
+    ::SettingsScreenMode                                        mSettingsMode;
+    ::std::string                                               mSeedString;
+    ::std::string                                               mRandomTickSpeedString;
+    ::std::string                                               mRespawnRadiusString;
+    ::Core::PathBuffer<::std::string>                           mWorldImagePath;
+    ::LevelSummary                                              mEditedLevel;
+    ::LevelDataWrapper                                          mLevelData;
+    ::ExperimentStorage                                         mOriginalExperiments;
+    ::EduCloud::WorldSyncState const                            mEditedLevelSyncState;
+    bool                                                        mEditedLevelDeleted;
+    ::WorldSettingsRules                                        mWorldSettingsRules;
+    ::IContentManager&                                          mContentManager;
+    ::std::unique_ptr<::DlcUIWrapper>                           mDlcUIWrapper;
+    ::WorldMultiplayerLockState                                 mMultiplayerState;
+    ::std::unique_ptr<::PlatformMultiplayerRestrictions>        mPlatformMultiplayerRestrictions;
+    ::PackManagerContentSource*                                 mWorldContentSource;
+    ::Bedrock::NonOwnerPointer<::EduCloud::IEduCloudSaveSystem> mEduCloudSaveSystem;
+    bool                                                        mLocalCheatsAllowed;
+    int                                                         mLocalGameType;
+    int                                                         mGameDifficulty;
+    ::NetherWorldType                                           mNetherType;
+    ::SpawnSettings                                             mSpawnSettings;
+    bool                                                        mGameVersionOverrideEnabled;
+    ::std::string                                               mGameVersionOverride;
+    ::std::string                                               mInitialPackId;
+    bool                                                        mRefreshLevelData;
+    bool                                                        mAttemptedToCreateNewWorld;
+    bool mHackStatusVariableToTrackWorldCreationUntilWeFixInputBufferingOnUIStack;
+    ::ll::UntypedStorage<8, LL_PLATVAL_SC(608, 720)> mRealmWorld;
+    ::std::vector<int>                               mServerSimDistanceOptionValues;
+    ::std::vector<int>                               mSleepPercentOptionValues;
+    bool                                             mHasRealms;
+    bool                                             mSleepEnabled;
+    ::std::vector<::std::tuple<::std::string, ::std::variant<::cereal::NullType, bool, int, float>>>
+                                                            mOriginalGameRuleValueCache;
+    ::std::unique_ptr<::IContentManagerContext>             mContentManagerContext;
+    ::std::unique_ptr<::WorldSettingsScreenControllerProxy> mProxy;
+    ::std::function<void()>                                 mOnOpenCallback;
+    ::ll::UntypedStorage<8, 16>                             mGetCloudItemByIdHandle;
+    ::std::string                                           mCloudFileName;
+    ::std::string                                           mCloudLastChanged;
+    bool                                                    mCanEditGameModeInEdu;
+    bool                                                    mUnhideServerSettings;
     // NOLINTEND
-
-public:
-    // prevent constructor by default
-    WorldSettingsScreenController& operator=(WorldSettingsScreenController const&);
-    WorldSettingsScreenController(WorldSettingsScreenController const&);
-    WorldSettingsScreenController();
 
 public:
     // virtual functions
     // NOLINTBEGIN
-    virtual ~WorldSettingsScreenController() /*override*/ = default;
+    virtual ~WorldSettingsScreenController() /*override*/;
 
     virtual void onCreation() /*override*/;
 
@@ -133,7 +118,9 @@ public:
 
     virtual ::ui::DirtyFlag tick() /*override*/;
 
+#if defined(LL_PLAT_C)
     virtual void addStaticScreenVars(::Json::Value& globalVars) /*override*/;
+#endif
 
     virtual bool hasAvailableSpaceForLevel(::std::shared_ptr<::Core::FileStorageArea> sptStorageArea) /*override*/;
 
@@ -144,6 +131,10 @@ public:
     virtual ::LevelData& getLevelData() /*override*/;
 
     virtual void _registerControllerCallbacks();
+
+#if defined(LL_PLAT_A)
+    virtual void addStaticScreenVars(::Json::Value& globalVars) /*override*/;
+#endif
 
     virtual void _displayLockedWorldPopup() /*override*/;
     // NOLINTEND
@@ -157,6 +148,7 @@ public:
         bool                                     unhideServerSettings
     );
 
+#if defined(LL_PLAT_C)
     MCNAPI WorldSettingsScreenController(
         ::std::shared_ptr<::MainMenuScreenModel> model,
         ::LevelSummary const&                    levelSummary,
@@ -165,6 +157,18 @@ public:
         ::std::string                            initialPackId,
         bool                                     unhideServerSettings
     );
+#endif
+
+#if defined(LL_PLAT_A)
+    MCNAPI WorldSettingsScreenController(
+        ::std::shared_ptr<::MainMenuScreenModel> model,
+        ::LevelSummary const&                    levelSummary,
+        bool                                     createFromTemplate,
+        ::std::function<void()>                  onOpenCallback,
+        ::std::string const                      initialPackId,
+        bool                                     unhideServerSettings
+    );
+#endif
 
     MCNAPI bool _canChangeWorldOption() const;
 
@@ -176,6 +180,10 @@ public:
 
     MCNAPI ::ui::ViewRequest _createWorld(::PostCreateWorldAction postCreateWorldAction);
 
+#if defined(LL_PLAT_A)
+    MCNAPI ::ui::ViewRequest _deleteWorld();
+#endif
+
     MCNAPI int _getDifficulty();
 
     MCNAPI ::std::string _getPlatformMultiplayerWarningText() const;
@@ -185,6 +193,10 @@ public:
     MCNAPI ::std::string _getXBLMultiplayerWarningText() const;
 
     MCNAPI void _init();
+
+#if defined(LL_PLAT_A)
+    MCNAPI bool _isGameRuleEnabled() const;
+#endif
 
     MCNAPI bool _passedLockedContentCheck();
 
@@ -197,6 +209,10 @@ public:
     MCNAPI void _setGameRule(bool value, ::GameRuleId gameRuleId, bool suppressOuput);
 
     MCNAPI void _setGameRule(int value, ::GameRuleId gameRuleId, bool suppressOuput);
+
+#if defined(LL_PLAT_A)
+    MCNAPI void _setLevelEditorWorldFlag();
+#endif
 
     MCNAPI void _setMultiplayerEnabled(bool value);
 
@@ -214,6 +230,18 @@ public:
         ::std::string const&                         messageId,
         ::std::function<void(::ModalScreenButtonId)> callback
     );
+
+#if defined(LL_PLAT_A)
+    MCNAPI ::WorldSettingsScreenControllerProxy* getWorldSettingsScreenControllerProxy();
+#endif
+    // NOLINTEND
+
+public:
+    // prevent constructor by default
+    // NOLINTBEGIN
+    WorldSettingsScreenController& operator=(WorldSettingsScreenController const&);
+    WorldSettingsScreenController();
+    WorldSettingsScreenController(WorldSettingsScreenController const&);
     // NOLINTEND
 
 public:
@@ -225,9 +253,11 @@ public:
 public:
     // constructor thunks
     // NOLINTBEGIN
-    MCNAPI void* $ctor(::std::shared_ptr<::MainMenuScreenModel> model, bool createWorld, bool unhideServerSettings);
+    MCNAPI void*
+    $constructor(::std::shared_ptr<::MainMenuScreenModel> model, bool createWorld, bool unhideServerSettings);
 
-    MCNAPI void* $ctor(
+#if defined(LL_PLAT_C)
+    MCNAPI void* $constructor(
         ::std::shared_ptr<::MainMenuScreenModel> model,
         ::LevelSummary const&                    levelSummary,
         bool                                     createFromTemplate,
@@ -235,6 +265,26 @@ public:
         ::std::string                            initialPackId,
         bool                                     unhideServerSettings
     );
+#endif
+
+#if defined(LL_PLAT_A)
+    MCNAPI void* $constructor(
+        ::std::shared_ptr<::MainMenuScreenModel> model,
+        ::LevelSummary const&                    levelSummary,
+        bool                                     createFromTemplate,
+        ::std::function<void()>                  onOpenCallback,
+        ::std::string const                      initialPackId,
+        bool                                     unhideServerSettings
+    );
+#endif
+    // NOLINTEND
+
+public:
+    // destructor thunk
+    // NOLINTBEGIN
+#if defined(LL_PLAT_A)
+    MCNAPI void $destructor();
+#endif
     // NOLINTEND
 
 public:
@@ -252,7 +302,9 @@ public:
 
     MCNAPI ::ui::DirtyFlag $tick();
 
+#if defined(LL_PLAT_C)
     MCNAPI void $addStaticScreenVars(::Json::Value& globalVars);
+#endif
 
     MCNAPI bool $hasAvailableSpaceForLevel(::std::shared_ptr<::Core::FileStorageArea> sptStorageArea);
 
@@ -264,6 +316,24 @@ public:
 
     MCNAPI void $_registerControllerCallbacks();
 
+#if defined(LL_PLAT_A)
+    MCNAPI void $addStaticScreenVars(::Json::Value& globalVars);
+#endif
+
     MCNAPI void $_displayLockedWorldPopup();
+    // NOLINTEND
+
+public:
+    // vftables
+    // NOLINTBEGIN
+#if defined(LL_PLAT_A)
+    MCNAPI static void** $vftable();
+
+    MCNAPI static void** $vftableForEnableNonOwnerReferences();
+
+    MCNAPI static void** $vftableForIWorldSettingsStorage();
+
+    MCNAPI static void** $vftableForLevelListCacheObserver();
+#endif
     // NOLINTEND
 };

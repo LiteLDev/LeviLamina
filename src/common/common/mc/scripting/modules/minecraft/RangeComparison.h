@@ -13,8 +13,8 @@ struct RangeComparison {
 public:
     // member variables
     // NOLINTBEGIN
-    ::ll::TypedStorage<4, 4, float> mLowerBound;
-    ::ll::TypedStorage<4, 4, float> mUpperBound;
+    float mLowerBound;
+    float mUpperBound;
     // NOLINTEND
 
 public:

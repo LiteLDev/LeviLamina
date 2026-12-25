@@ -11,11 +11,43 @@ struct DefinitionPropertyNames {
 public:
     // member variables
     // NOLINTBEGIN
-    ::ll::TypedStorage<8, 32, ::std::string const>                   defName;
-    ::ll::TypedStorage<8, 32, ::std::string const>                   defNamespace;
-    ::ll::TypedStorage<8, 24, ::std::vector<::std::string> const>    defTextures;
-    ::ll::TypedStorage<8, 24, ::std::vector<::std::string> const>    defProperties;
-    ::ll::TypedStorage<8, 48, ::UI::Resources::ControlPropertyNames> defControls;
+    ::std::string const                   defName;
+    ::std::string const                   defNamespace;
+    ::std::vector<::std::string> const    defTextures;
+    ::std::vector<::std::string> const    defProperties;
+    ::UI::Resources::ControlPropertyNames defControls;
+    // NOLINTEND
+
+public:
+    // member functions
+    // NOLINTBEGIN
+    MCNAPI ~DefinitionPropertyNames();
+
+#if defined(LL_PLAT_A)
+    MCNAPI DefinitionPropertyNames(::UI::Resources::DefinitionPropertyNames const&);
+#endif
+    // NOLINTEND
+
+public:
+    // prevent constructor by default
+    // NOLINTBEGIN
+#if defined(LL_PLAT_A)
+    DefinitionPropertyNames& operator=(DefinitionPropertyNames const&);
+#endif
+    // NOLINTEND
+
+public:
+    // constructor thunks
+    // NOLINTBEGIN
+#if defined(LL_PLAT_A)
+    MCNAPI void* $constructor(::UI::Resources::DefinitionPropertyNames const&);
+#endif
+    // NOLINTEND
+
+public:
+    // destructor thunk
+    // NOLINTBEGIN
+    MCNAPI void $destructor();
     // NOLINTEND
 };
 

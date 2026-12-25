@@ -15,9 +15,16 @@ class ActorHurtResult;
 class EntityContext;
 class Player;
 class Vec3;
+#if defined(LL_PLAT_A)
+struct ActorDataDirtyFlagsComponent;
+struct ActorDataHorseFlagComponent;
+#endif
 struct ActorDefinitionIdentifier;
 struct ActorUniqueID;
 struct HurtParameters;
+#if defined(LL_PLAT_A)
+struct RenderPositionComponent;
+#endif
 struct RenderRotationComponent;
 struct StandAnimationComponent;
 struct VariantParameterList;
@@ -25,13 +32,9 @@ struct VariantParameterList;
 
 class Horse : public ::Animal {
 public:
-    // prevent constructor by default
-    Horse();
-
-public:
     // virtual functions
     // NOLINTBEGIN
-    virtual ~Horse() /*override*/ = default;
+    virtual ~Horse() /*override*/;
 
     virtual void die(::ActorDamageSource const& damagesource) /*override*/;
 
@@ -57,7 +60,13 @@ public:
 
     virtual void openContainerComponent(::Player& player) /*override*/;
 
+#if !defined(LL_PLAT_A)
+    virtual ::Vec3 getInterpolatedRidingOffset(float a, int) const /*override*/;
+#endif
+
+#if defined(LL_PLAT_A)
     virtual ::Vec3 getInterpolatedRidingOffset(float a, int const) const /*override*/;
+#endif
 
     virtual float getShadowRadius() const /*override*/;
 
@@ -92,6 +101,12 @@ public:
     // NOLINTEND
 
 public:
+    // prevent constructor by default
+    // NOLINTBEGIN
+    Horse();
+    // NOLINTEND
+
+public:
     // static functions
     // NOLINTBEGIN
     MCNAPI static ::Vec3 getInterpolatedRidingOffset(
@@ -99,16 +114,41 @@ public:
         ::StandAnimationComponent const& standAnimationComponent,
         float                            alpha
     );
+
+#if defined(LL_PLAT_A)
+    MCNAPI static ::Vec3 getNewPassengerPos(
+        ::RenderPositionComponent const& horseRenderPosComponent,
+        ::RenderRotationComponent const& horseRenderRotComponent,
+        ::StandAnimationComponent const& horseStandAnimComponent,
+        float                            alpha,
+        float                            passengerPosY
+    );
+
+    MCNAPI static void setHorseFlag(
+        ::ActorDataHorseFlagComponent&  actorDataHorseFlag,
+        ::ActorDataDirtyFlagsComponent& actorDataDirtyFlags,
+        ::HorseFlags                    flag,
+        bool                            shouldAddFlag
+    );
+#endif
     // NOLINTEND
 
 public:
     // constructor thunks
     // NOLINTBEGIN
-    MCNAPI void* $ctor(
+    MCNAPI void* $constructor(
         ::ActorDefinitionGroup*            definitions,
         ::ActorDefinitionIdentifier const& definitionName,
         ::EntityContext&                   entityContext
     );
+    // NOLINTEND
+
+public:
+    // destructor thunk
+    // NOLINTBEGIN
+#if defined(LL_PLAT_A)
+    MCNAPI void $destructor();
+#endif
     // NOLINTEND
 
 public:
@@ -138,7 +178,13 @@ public:
 
     MCNAPI void $openContainerComponent(::Player& player);
 
+#if !defined(LL_PLAT_A)
+    MCNAPI ::Vec3 $getInterpolatedRidingOffset(float a, int) const;
+#endif
+
+#if defined(LL_PLAT_A)
     MCNAPI ::Vec3 $getInterpolatedRidingOffset(float a, int const) const;
+#endif
 
     MCNAPI float $getShadowRadius() const;
 
@@ -146,13 +192,20 @@ public:
 
     MCNAPI bool $isImmobile() const;
 
-    MCAPI float $causeFallDamageToActor(float fallDistance, float multiplier, ::ActorDamageSource source);
+    LL_PLATVAL_CA(MCAPI, MCNAPI)
+    float $causeFallDamageToActor(float fallDistance, float multiplier, ::ActorDamageSource source);
 
     MCNAPI ::ActorHurtResult
     $_hurt(::ActorDamageSource const& source, float damage, ::HurtParameters const& hurtParameters);
 
     MCNAPI void $reloadHardcoded(::ActorInitializationMethod method, ::VariantParameterList const& params);
+    // NOLINTEND
 
-
+public:
+    // vftables
+    // NOLINTBEGIN
+#if defined(LL_PLAT_A)
+    MCNAPI static void** $vftable();
+#endif
     // NOLINTEND
 };

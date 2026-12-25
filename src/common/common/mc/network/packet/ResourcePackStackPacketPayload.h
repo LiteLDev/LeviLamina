@@ -11,46 +11,69 @@ struct ResourcePackStackPacketPayload {
 public:
     // member variables
     // NOLINTBEGIN
-    ::ll::TypedStorage<8, 24, ::std::vector<::PackInstanceId>> mTexturePackIdsAndVersions;
-    ::ll::TypedStorage<8, 32, ::BaseGameVersion>               mBaseGameVersion;
-    ::ll::TypedStorage<1, 1, bool>                             mTexturePackRequired;
-    ::ll::TypedStorage<8, 72, ::Experiments>                   mExperiments;
-    ::ll::TypedStorage<1, 1, bool>                             mIncludeEditorPacks;
+    ::std::vector<::PackInstanceId> mTexturePackIdsAndVersions;
+    ::BaseGameVersion               mBaseGameVersion;
+    bool                            mTexturePackRequired;
+    ::Experiments                   mExperiments;
+    bool                            mIncludeEditorPacks;
     // NOLINTEND
-
-public:
-    // prevent constructor by default
-    ResourcePackStackPacketPayload();
 
 public:
     // member functions
     // NOLINTBEGIN
-    MCAPI ResourcePackStackPacketPayload(
-        ::std::vector<::PackInstanceId> texturePackIdsAndVersions,
-        ::BaseGameVersion const&        baseGameVersion,
-        bool                            texturePackRequired,
-        ::Experiments const&            experiments,
-        bool                            includeEditorPacks
-    );
+    LL_PLATVAL_CA(MCAPI, MCNAPI) ResourcePackStackPacketPayload(::std::vector<::PackInstanceId> texturePackIdsAndVersions, ::BaseGameVersion const& baseGameVersion, bool texturePackRequired, ::Experiments const& experiments, bool includeEditorPacks);
 
     MCNAPI ~ResourcePackStackPacketPayload();
+
+#if !defined(LL_PLAT_A)
+    MCNAPI ::ResourcePackStackPacketPayload& operator=(::ResourcePackStackPacketPayload const&);
+#endif
+
+#if defined(LL_PLAT_A)
+    MCNAPI ResourcePackStackPacketPayload(::ResourcePackStackPacketPayload const&);
+
+    MCNAPI ::ResourcePackStackPacketPayload& operator=(::ResourcePackStackPacketPayload&&);
+#endif
+    // NOLINTEND
+
+public:
+    // special member functions without symbols
+    // NOLINTBEGIN
+    ResourcePackStackPacketPayload() = default;
+    // NOLINTEND
+
+public:
+    // prevent constructor by default
+    // NOLINTBEGIN
+#if !defined(LL_PLAT_A)
+    ResourcePackStackPacketPayload(ResourcePackStackPacketPayload const&);
+#endif
+
+#if defined(LL_PLAT_A)
+    ResourcePackStackPacketPayload& operator=(ResourcePackStackPacketPayload const&);
+#endif
     // NOLINTEND
 
 public:
     // constructor thunks
     // NOLINTBEGIN
-    MCAPI void* $ctor(
+    LL_PLATVAL_CA(MCAPI, MCNAPI)
+    void* $constructor(
         ::std::vector<::PackInstanceId> texturePackIdsAndVersions,
         ::BaseGameVersion const&        baseGameVersion,
         bool                            texturePackRequired,
         ::Experiments const&            experiments,
         bool                            includeEditorPacks
     );
+
+#if defined(LL_PLAT_A)
+    MCNAPI void* $constructor(::ResourcePackStackPacketPayload const&);
+#endif
     // NOLINTEND
 
 public:
     // destructor thunk
     // NOLINTBEGIN
-    MCNAPI void $dtor();
+    MCNAPI void $destructor();
     // NOLINTEND
 };

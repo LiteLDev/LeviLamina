@@ -9,12 +9,20 @@ struct CrashDumpFirstAssertsDataArray : public ::CrashDumpLogBlobHeader {
 public:
     // member variables
     // NOLINTBEGIN
-    ::ll::UntypedStorage<1, 384> mUnk439f05;
+    ::ll::UntypedStorage<1, 384> mUnk248218;
+    // NOLINTEND
+
+public:
+    // special member functions without symbols
+    // NOLINTBEGIN
+    CrashDumpFirstAssertsDataArray() = default;
     // NOLINTEND
 
 public:
     // prevent constructor by default
+    // NOLINTBEGIN
+#if !defined(LL_PLAT_A)
     CrashDumpFirstAssertsDataArray& operator=(CrashDumpFirstAssertsDataArray const&);
-    CrashDumpFirstAssertsDataArray(CrashDumpFirstAssertsDataArray const&);
-    CrashDumpFirstAssertsDataArray();
+#endif
+    // NOLINTEND
 };

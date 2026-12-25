@@ -16,13 +16,9 @@ class IndexMerger {
 public:
     // member variables
     // NOLINTBEGIN
-    ::ll::TypedStorage<8, 64, ::Bedrock::small_vector<float, 12>>                          mCoords;
-    ::ll::TypedStorage<8, 64, ::Bedrock::small_vector<::VoxelShapes::MergerIndexPair, 24>> mIndices;
+    ::Bedrock::small_vector<float, 12>                          mCoords;
+    ::Bedrock::small_vector<::VoxelShapes::MergerIndexPair, 24> mIndices;
     // NOLINTEND
-
-public:
-    // prevent constructor by default
-    IndexMerger();
 
 public:
     // member functions
@@ -33,23 +29,39 @@ public:
         bool                                      canTrimExcessOfFirst,
         bool                                      canTrimExcessOfSecond
     );
+
+    MCNAPI ~IndexMerger();
+    // NOLINTEND
+
+public:
+    // prevent constructor by default
+    // NOLINTBEGIN
+    IndexMerger();
     // NOLINTEND
 
 public:
     // static variables
     // NOLINTBEGIN
+#if !defined(LL_PLAT_A)
     MCNAPI static ::Bedrock::small_vector<float, 12> const& emptyShapeCoords();
+#endif
     // NOLINTEND
 
 public:
     // constructor thunks
     // NOLINTBEGIN
-    MCNAPI void* $ctor(
+    MCNAPI void* $constructor(
         ::Bedrock::small_vector<float, 12> const& first,
         ::Bedrock::small_vector<float, 12> const& second,
         bool                                      canTrimExcessOfFirst,
         bool                                      canTrimExcessOfSecond
     );
+    // NOLINTEND
+
+public:
+    // destructor thunk
+    // NOLINTBEGIN
+    MCNAPI void $destructor();
     // NOLINTEND
 };
 

@@ -3,6 +3,8 @@
 #include "mc/_HeaderOutputPredefine.h"
 
 // auto generated inclusion list
+#include "mc/comprehensive/ParticleType.h"
+#include "mc/world/level/block/BlockType.h"
 #include "mc/world/level/block/TorchBlock.h"
 
 // auto generated forward declare list
@@ -15,10 +17,6 @@ struct BlockAnimateTickData;
 
 class UnderwaterTorchBlock : public ::TorchBlock {
 public:
-    // prevent constructor by default
-    UnderwaterTorchBlock();
-
-public:
     // virtual functions
     // NOLINTBEGIN
     virtual void animateTickBedrockLegacy(::BlockAnimateTickData const& tickData) const /*override*/;
@@ -28,6 +26,8 @@ public:
     virtual bool mayPlace(::BlockSource& region, ::BlockPos const& pos) const /*override*/;
 
     virtual bool isLavaBlocking() const /*override*/;
+
+    virtual ~UnderwaterTorchBlock() /*override*/ = default;
     // NOLINTEND
 
 public:
@@ -37,9 +37,15 @@ public:
     // NOLINTEND
 
 public:
+    // prevent constructor by default
+    // NOLINTBEGIN
+    UnderwaterTorchBlock();
+    // NOLINTEND
+
+public:
     // constructor thunks
     // NOLINTBEGIN
-    MCNAPI void* $ctor(::std::string const& nameId, int id);
+    MCNAPI void* $constructor(::std::string const& nameId, int id);
     // NOLINTEND
 
 public:
@@ -52,8 +58,6 @@ public:
     MCNAPI bool $mayPlace(::BlockSource& region, ::BlockPos const& pos) const;
 
     MCNAPI bool $isLavaBlocking() const;
-
-
     // NOLINTEND
 
 public:

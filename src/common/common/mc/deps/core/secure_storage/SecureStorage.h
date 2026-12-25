@@ -11,19 +11,13 @@ class SecureStorage {
 public:
     // member variables
     // NOLINTBEGIN
-    ::ll::UntypedStorage<8, 32> mUnk9a5d0b;
+    ::ll::UntypedStorage<8, LL_PLATVAL_CA(32, 24)> mUnk4779b1;
     // NOLINTEND
-
-public:
-    // prevent constructor by default
-    SecureStorage& operator=(SecureStorage const&);
-    SecureStorage(SecureStorage const&);
-    SecureStorage();
 
 public:
     // virtual functions
     // NOLINTBEGIN
-    virtual ~SecureStorage() = default;
+    virtual ~SecureStorage();
 
     virtual bool add(::std::string const& key, ::std::string const& value) = 0;
 
@@ -37,13 +31,39 @@ public:
 public:
     // member functions
     // NOLINTBEGIN
+#if !defined(LL_PLAT_A)
     MCNAPI explicit SecureStorage(::Core::PathView settingsPath);
+#endif
+    // NOLINTEND
+
+public:
+    // special member functions without symbols
+    // NOLINTBEGIN
+#if defined(LL_PLAT_A)
+    explicit SecureStorage(::Core::PathView settingsPath);
+#endif
+    // NOLINTEND
+
+public:
+    // prevent constructor by default
+    // NOLINTBEGIN
+    SecureStorage& operator=(SecureStorage const&);
+    SecureStorage();
+    SecureStorage(SecureStorage const&);
     // NOLINTEND
 
 public:
     // constructor thunks
     // NOLINTBEGIN
-    MCNAPI void* $ctor(::Core::PathView settingsPath);
+#if !defined(LL_PLAT_A)
+    MCNAPI void* $constructor(::Core::PathView settingsPath);
+#endif
+    // NOLINTEND
+
+public:
+    // destructor thunk
+    // NOLINTBEGIN
+    MCNAPI void $destructor();
     // NOLINTEND
 
 public:

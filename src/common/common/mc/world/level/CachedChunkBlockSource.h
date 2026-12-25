@@ -19,27 +19,58 @@ class CachedChunkBlockSource {
 public:
     // member variables
     // NOLINTBEGIN
-    ::ll::TypedStorage<8, 8, ::BlockSource&>      mBlockSource;
-    ::ll::TypedStorage<2, 2, short>               mMinHeight;
-    ::ll::TypedStorage<8, 8, ::ChunkPos>          mPreviousChunkPos;
-    ::ll::TypedStorage<2, 2, short>               mPreviousSubChunkHeight;
-    ::ll::TypedStorage<8, 8, ::LevelChunk const*> mPreviousLevelChunk;
-    ::ll::TypedStorage<8, 8, ::SubChunk const*>   mPreviousSubChunk;
+    ::BlockSource&      mBlockSource;
+    short               mMinHeight;
+    ::ChunkPos          mPreviousChunkPos;
+    short               mPreviousSubChunkHeight;
+    ::LevelChunk const* mPreviousLevelChunk;
+    ::SubChunk const*   mPreviousSubChunk;
     // NOLINTEND
-
-public:
-    // prevent constructor by default
-    CachedChunkBlockSource& operator=(CachedChunkBlockSource const&);
-    CachedChunkBlockSource(CachedChunkBlockSource const&);
-    CachedChunkBlockSource();
 
 public:
     // member functions
     // NOLINTBEGIN
+#if defined(LL_PLAT_A)
+    MCNAPI explicit CachedChunkBlockSource(::BlockSource& region);
+#endif
+
     MCNAPI ushort _updateCacheAndGetIndex(::BlockPos const& position);
 
     MCNAPI ::Block const& getBlock(::BlockPos const& position);
 
+#if defined(LL_PLAT_A)
+    MCNAPI ::BlockSource& getBlockSource();
+
+    MCNAPI ::Block const& getLiquidBlock(::BlockPos const& position);
+#endif
+
     MCNAPI ::Material const& getMaterial(::BlockPos const& pos);
+
+#if defined(LL_PLAT_A)
+    MCNAPI void prefetchForPosition(::BlockPos const& pos);
+#endif
+    // NOLINTEND
+
+public:
+    // special member functions without symbols
+    // NOLINTBEGIN
+#if !defined(LL_PLAT_A)
+    explicit CachedChunkBlockSource(::BlockSource& region);
+#endif
+    // NOLINTEND
+
+public:
+    // prevent constructor by default
+    // NOLINTBEGIN
+    CachedChunkBlockSource& operator=(CachedChunkBlockSource const&);
+    CachedChunkBlockSource();
+    // NOLINTEND
+
+public:
+    // constructor thunks
+    // NOLINTBEGIN
+#if defined(LL_PLAT_A)
+    MCNAPI void* $constructor(::BlockSource& region);
+#endif
     // NOLINTEND
 };

@@ -3,7 +3,6 @@
 #include "mc/_HeaderOutputPredefine.h"
 
 // auto generated inclusion list
-#include "mc/deps/core/file/PathBuffer.h"
 #include "mc/deps/core/utility/UniqueOwnerPointer.h"
 #include "mc/network/TransportLayer.h"
 
@@ -13,6 +12,7 @@ class ContentIdentity;
 class LevelData;
 class LevelStorage;
 class Scheduler;
+namespace Core { template <typename T0> class PathBuffer; }
 // clang-format on
 
 namespace LocalServerLauncher {

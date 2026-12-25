@@ -15,6 +15,14 @@ public:
 public:
     // member variables
     // NOLINTBEGIN
-    ::ll::TypedStorage<2, 2, ::SimpleEventPacketPayload::Subtype> mSubtype;
+    ::SimpleEventPacketPayload::Subtype mSubtype;
+    // NOLINTEND
+
+public:
+    // special member functions without symbols
+    // NOLINTBEGIN
+    SimpleEventPacketPayload() = default;
+
+    explicit SimpleEventPacketPayload(::SimpleEventPacketPayload::Subtype);
     // NOLINTEND
 };

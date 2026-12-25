@@ -25,7 +25,13 @@ public:
 public:
     // virtual functions
     // NOLINTBEGIN
+#if !defined(LL_PLAT_A)
     virtual ~ActorEventListener() = default;
+#endif
+
+#if defined(LL_PLAT_A)
+    virtual ~ActorEventListener();
+#endif
 
     virtual ::EventResult onEvent(::ActorNotificationEvent const& event);
 
@@ -72,8 +78,20 @@ public:
     // NOLINTEND
 
 public:
+    // destructor thunk
+    // NOLINTBEGIN
+#if defined(LL_PLAT_A)
+    MCNAPI void $destructor();
+#endif
+    // NOLINTEND
+
+public:
     // virtual function thunks
     // NOLINTBEGIN
+#if !defined(LL_PLAT_S)
+    MCNAPI ::EventResult $onEvent(::ActorNotificationEvent const& event);
+#endif
+
     MCNAPI ::EventResult $onActorDefinitionEvent(
         ::Actor&                                  actor,
         ::std::string const&                      event,
@@ -114,11 +132,5 @@ public:
     MCNAPI ::EventResult $onPlayerAIStepEnd(::Player&);
 
     MCNAPI ::EventResult $onActorMovementRewindCorrected(::Actor&, uint64, ::ReplayCorrectionResult);
-
-#ifdef LL_PLAT_C
-    MCNAPI ::EventResult $onEvent(::ActorNotificationEvent const& event);
-#endif
-
-
     // NOLINTEND
 };

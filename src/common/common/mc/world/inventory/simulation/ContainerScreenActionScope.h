@@ -15,58 +15,74 @@ class ContainerScreenActionScope {
 public:
     // member variables
     // NOLINTBEGIN
-    ::ll::TypedStorage<1, 1, bool>                                                        mTemporaryScope;
-    ::ll::TypedStorage<8, 8, ::ContainerScreenActionScope*>                               mParentScope;
-    ::ll::TypedStorage<8, 24, ::Bedrock::NotNullNonOwnerPtr<::ContainerScreenSimulation>> mSimulation;
-    ::ll::TypedStorage<8, 56, ::ContainerScreenActionResult>                              mScreenSimulationResult;
+    bool                                                       mTemporaryScope;
+    ::ContainerScreenActionScope*                              mParentScope;
+    ::Bedrock::NotNullNonOwnerPtr<::ContainerScreenSimulation> mSimulation;
+    ::ContainerScreenActionResult                              mScreenSimulationResult;
     // NOLINTEND
 
-#ifdef LL_PLAT_S
-#else // LL_PLAT_C
-public:
-    // prevent constructor by default
-    ContainerScreenActionScope();
-
-#endif
 public:
     // virtual functions
     // NOLINTBEGIN
-#ifdef LL_PLAT_S
+#if defined(LL_PLAT_S)
     virtual ~ContainerScreenActionScope() = default;
-#else // LL_PLAT_C
-    virtual ~ContainerScreenActionScope();
 #endif
 
+#if !defined(LL_PLAT_S)
+    virtual ~ContainerScreenActionScope();
+#endif
     // NOLINTEND
 
 public:
     // member functions
     // NOLINTBEGIN
-#ifdef LL_PLAT_C
+#if defined(LL_PLAT_C)
     MCNAPI
     ContainerScreenActionScope(::ContainerScreenSimulation& simulation, ::ContainerScreenActionScope* parentScope);
 #endif
     // NOLINTEND
 
 public:
+    // special member functions without symbols
+    // NOLINTBEGIN
+    ContainerScreenActionScope(::ContainerScreenActionScope&&) = default;
+
+#if !defined(LL_PLAT_C)
+    ContainerScreenActionScope(::ContainerScreenSimulation& simulation, ::ContainerScreenActionScope* parentScope);
+#endif
+
+    ::ContainerScreenActionScope& operator=(::ContainerScreenActionScope&&) = default;
+    // NOLINTEND
+
+public:
+    // prevent constructor by default
+    // NOLINTBEGIN
+    ContainerScreenActionScope& operator=(ContainerScreenActionScope const&);
+    ContainerScreenActionScope();
+    ContainerScreenActionScope(ContainerScreenActionScope const&);
+    // NOLINTEND
+
+public:
     // constructor thunks
     // NOLINTBEGIN
-#ifdef LL_PLAT_C
-    MCNAPI void* $ctor(::ContainerScreenSimulation& simulation, ::ContainerScreenActionScope* parentScope);
+#if defined(LL_PLAT_C)
+    MCNAPI void* $constructor(::ContainerScreenSimulation& simulation, ::ContainerScreenActionScope* parentScope);
 #endif
     // NOLINTEND
 
 public:
     // destructor thunk
     // NOLINTBEGIN
-#ifdef LL_PLAT_C
-    MCNAPI void $dtor();
+#if !defined(LL_PLAT_S)
+    MCNAPI void $destructor();
 #endif
     // NOLINTEND
 
 public:
     // vftables
     // NOLINTBEGIN
+#if !defined(LL_PLAT_S)
     MCNAPI static void** $vftable();
+#endif
     // NOLINTEND
 };

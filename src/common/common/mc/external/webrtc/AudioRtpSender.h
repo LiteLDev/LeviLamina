@@ -6,7 +6,6 @@
 #include "mc/external/webrtc/DtmfProviderInterface.h"
 #include "mc/external/webrtc/MediaType.h"
 #include "mc/external/webrtc/RtpSenderBase.h"
-#include "mc/external/webrtc/scoped_refptr.h"
 
 // auto generated forward declare list
 // clang-format off
@@ -15,6 +14,7 @@ namespace webrtc { class Environment; }
 namespace webrtc { class LegacyStatsCollectorInterface; }
 namespace webrtc { class RTCError; }
 namespace webrtc { class Thread; }
+namespace webrtc { template <typename T0> class scoped_refptr; }
 // clang-format on
 
 namespace webrtc {
@@ -23,18 +23,12 @@ class AudioRtpSender : public ::webrtc::DtmfProviderInterface, public ::webrtc::
 public:
     // member variables
     // NOLINTBEGIN
-    ::ll::UntypedStorage<8, 8> mUnkb28e63;
-    ::ll::UntypedStorage<8, 8> mUnkedb02c;
-    ::ll::UntypedStorage<8, 8> mUnk393418;
+    ::ll::UntypedStorage<8, 8> mUnk4ccff6;
+    ::ll::UntypedStorage<8, 8> mUnk726de8;
+    ::ll::UntypedStorage<8, 8> mUnk10162c;
     ::ll::UntypedStorage<1, 1> mUnk8d3d1e;
-    ::ll::UntypedStorage<8, 8> mUnk9775e6;
+    ::ll::UntypedStorage<8, 8> mUnkab0e47;
     // NOLINTEND
-
-public:
-    // prevent constructor by default
-    AudioRtpSender& operator=(AudioRtpSender const&);
-    AudioRtpSender(AudioRtpSender const&);
-    AudioRtpSender();
 
 public:
     // virtual functions
@@ -81,6 +75,14 @@ public:
     // NOLINTEND
 
 public:
+    // prevent constructor by default
+    // NOLINTBEGIN
+    AudioRtpSender& operator=(AudioRtpSender const&);
+    AudioRtpSender();
+    AudioRtpSender(AudioRtpSender const&);
+    // NOLINTEND
+
+public:
     // static functions
     // NOLINTBEGIN
     MCNAPI static ::webrtc::scoped_refptr<::webrtc::AudioRtpSender> Create(
@@ -95,7 +97,7 @@ public:
 public:
     // constructor thunks
     // NOLINTBEGIN
-    MCNAPI void* $ctor(
+    MCNAPI void* $constructor(
         ::webrtc::Environment const&                 env,
         ::webrtc::Thread*                            worker_thread,
         ::std::string const&                         id,
@@ -107,7 +109,7 @@ public:
 public:
     // destructor thunk
     // NOLINTBEGIN
-    MCNAPI void $dtor();
+    MCNAPI void $destructor();
     // NOLINTEND
 
 public:
@@ -138,20 +140,26 @@ public:
     MCNAPI void $AddTrackToStats();
 
     MCNAPI void $RemoveTrackFromStats();
-
-
     // NOLINTEND
 
 public:
     // vftables
     // NOLINTBEGIN
+#if !defined(LL_PLAT_A)
+    MCNAPI static void** $vftableForDtmfProviderInterface();
+
     MCNAPI static void** $vftableForFrameTransformerHost();
 
     MCNAPI static void** $vftableForRefCountInterface();
+#endif
 
     MCNAPI static void** $vftableForRtpSenderBase();
 
-    MCNAPI static void** $vftableForDtmfProviderInterface();
+#if defined(LL_PLAT_A)
+    MCNAPI static void** $vftable();
+
+    MCNAPI static void** $vftableForObserverInterface();
+#endif
     // NOLINTEND
 };
 

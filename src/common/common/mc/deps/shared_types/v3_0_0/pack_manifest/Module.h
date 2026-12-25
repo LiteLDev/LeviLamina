@@ -12,39 +12,50 @@ struct Module {
 public:
     // member variables
     // NOLINTBEGIN
-    ::ll::TypedStorage<8, 32, ::std::string>                  mType;
-    ::ll::TypedStorage<8, 16, ::mce::UUID>                    mUUID;
-    ::ll::TypedStorage<8, 24, ::SemVersion>                   mVersion;
-    ::ll::TypedStorage<8, 40, ::std::optional<::std::string>> mDescription;
-    ::ll::TypedStorage<8, 40, ::std::optional<::std::string>> mLanguage;
-    ::ll::TypedStorage<8, 40, ::std::optional<::std::string>> mEntry;
+    ::std::string                  mType;
+    ::mce::UUID                    mUUID;
+    ::SemVersion                   mVersion;
+    ::std::optional<::std::string> mDescription;
+    ::std::optional<::std::string> mLanguage;
+    ::std::optional<::std::string> mEntry;
     // NOLINTEND
-
-public:
-    // prevent constructor by default
-    Module();
 
 public:
     // member functions
     // NOLINTBEGIN
     MCNAPI Module(::SharedTypes::v3_0_0::PackManifestDefinition::Module const&);
 
+#if !defined(LL_PLAT_A)
+    MCNAPI ~Module();
+#endif
+
     MCNAPI ::SharedTypes::v3_0_0::PackManifestDefinition::Module&
     operator=(::SharedTypes::v3_0_0::PackManifestDefinition::Module const&);
 
-    MCNAPI ~Module();
+    MCNAPI ::SharedTypes::v3_0_0::PackManifestDefinition::Module&
+    operator=(::SharedTypes::v3_0_0::PackManifestDefinition::Module&&);
+
+#if defined(LL_PLAT_A)
+    MCNAPI Module(::SharedTypes::v3_0_0::PackManifestDefinition::Module&&);
+#endif
     // NOLINTEND
 
 public:
     // constructor thunks
     // NOLINTBEGIN
-    MCNAPI void* $ctor(::SharedTypes::v3_0_0::PackManifestDefinition::Module const&);
+    MCNAPI void* $constructor(::SharedTypes::v3_0_0::PackManifestDefinition::Module const&);
+
+#if defined(LL_PLAT_A)
+    MCNAPI void* $constructor(::SharedTypes::v3_0_0::PackManifestDefinition::Module&&);
+#endif
     // NOLINTEND
 
 public:
     // destructor thunk
     // NOLINTBEGIN
-    MCNAPI void $dtor();
+#if !defined(LL_PLAT_A)
+    MCNAPI void $destructor();
+#endif
     // NOLINTEND
 };
 

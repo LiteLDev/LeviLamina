@@ -20,10 +20,6 @@ class LegacyStructureSettings;
 
 class EmptyPoolElement : public ::StructurePoolElement {
 public:
-    // prevent constructor by default
-    EmptyPoolElement();
-
-public:
     // virtual functions
     // NOLINTBEGIN
     virtual ::BlockPos getSize(::Rotation rotation) const /*override*/;
@@ -40,6 +36,8 @@ public:
     virtual bool isValid() const /*override*/;
 
     virtual ::StructurePoolElementType type() const /*override*/;
+
+    virtual ~EmptyPoolElement() /*override*/ = default;
     // NOLINTEND
 
 public:
@@ -49,9 +47,15 @@ public:
     // NOLINTEND
 
 public:
+    // prevent constructor by default
+    // NOLINTBEGIN
+    EmptyPoolElement();
+    // NOLINTEND
+
+public:
     // constructor thunks
     // NOLINTBEGIN
-    MCNAPI void* $ctor(::Bedrock::NotNullNonOwnerPtr<::IStructureTemplateManager> manager);
+    MCNAPI void* $constructor(::Bedrock::NotNullNonOwnerPtr<::IStructureTemplateManager> manager);
     // NOLINTEND
 
 public:
@@ -69,7 +73,13 @@ public:
     MCNAPI bool $isValid() const;
 
     MCNAPI ::StructurePoolElementType $type() const;
+    // NOLINTEND
 
-
+public:
+    // vftables
+    // NOLINTBEGIN
+#if !defined(LL_PLAT_C)
+    MCNAPI static void** $vftable();
+#endif
     // NOLINTEND
 };

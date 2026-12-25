@@ -3,6 +3,7 @@
 #include "mc/_HeaderOutputPredefine.h"
 
 // auto generated inclusion list
+#include "mc/world/level/block/BlockType.h"
 #include "mc/world/level/block/WallBlock.h"
 
 // auto generated forward declare list
@@ -12,15 +13,11 @@ class Block;
 class BlockPos;
 class BlockSource;
 class IConstBlockSource;
-struct BlockAnimateTickData;
 namespace BlockEvents { class BlockPlaceEvent; }
+struct BlockAnimateTickData;
 // clang-format on
 
 class BorderBlock : public ::WallBlock {
-public:
-    // prevent constructor by default
-    BorderBlock();
-
 public:
     // virtual functions
     // NOLINTBEGIN
@@ -41,6 +38,8 @@ public:
     virtual bool requiresLegacyRedstoneSetup() const /*override*/;
 
     virtual void onRemove(::BlockSource& region, ::BlockPos const& pos) const /*override*/;
+
+    virtual ~BorderBlock() /*override*/ = default;
     // NOLINTEND
 
 public:
@@ -52,9 +51,15 @@ public:
     // NOLINTEND
 
 public:
+    // prevent constructor by default
+    // NOLINTBEGIN
+    BorderBlock();
+    // NOLINTEND
+
+public:
     // constructor thunks
     // NOLINTBEGIN
-    MCNAPI void* $ctor(::std::string const& nameId, int id);
+    MCNAPI void* $constructor(::std::string const& nameId, int id);
     // NOLINTEND
 
 public:
@@ -80,8 +85,6 @@ public:
     MCNAPI bool $requiresLegacyRedstoneSetup() const;
 
     MCNAPI void $onRemove(::BlockSource& region, ::BlockPos const& pos) const;
-
-
     // NOLINTEND
 
 public:

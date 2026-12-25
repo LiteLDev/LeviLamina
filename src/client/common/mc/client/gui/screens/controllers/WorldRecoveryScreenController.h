@@ -13,36 +13,31 @@
 // auto generated forward declare list
 // clang-format off
 class MainMenuScreenModel;
-namespace Bedrock { class WorldRecovery; }
 // clang-format on
 
 class WorldRecoveryScreenController : public ::MainMenuScreenController {
 public:
     // member variables
     // NOLINTBEGIN
-    ::ll::TypedStorage<8, 336, ::TaskGroup>                               mTaskGroup;
-    ::ll::TypedStorage<8, 8, ::std::unique_ptr<::Bedrock::WorldRecovery>> mWorldRecovery;
-    ::ll::TypedStorage<8, 56, ::Bedrock::WorldRecovery::RecoveryUpdate>   mLatestUpdate;
-    ::ll::TypedStorage<8, 16, ::Bedrock::PubSub::DeferredSubscription>    mUpdateSubscription;
-    ::ll::TypedStorage<8, 144, ::Bedrock::WorldRecoveryTelemetryEvent>    mTelemetryEvent;
-    ::ll::TypedStorage<8, 64, ::std::function<void()>>                    mSuccessCallback;
-    ::ll::TypedStorage<8, 64, ::std::function<void()>>                    mDoMigrationFn;
-    ::ll::TypedStorage<8, 8, ::std::chrono::steady_clock::time_point>     mRecoveryStartTime;
-    ::ll::TypedStorage<8, 8, ::std::chrono::steady_clock::time_point>     mLastVisualUpdateTime;
-    ::ll::TypedStorage<8, 32, ::std::string>                              mDefaultDisplayText;
-    ::ll::TypedStorage<8, 32, ::std::string>                              mCurrentDisplayText;
-    ::ll::TypedStorage<1, 1, ::std::atomic<bool>>                         mControlsEnabled;
-    ::ll::TypedStorage<1, 1, bool>                                        mRecoveryInProgress;
+    ::TaskGroup                                 mTaskGroup;
+    ::std::unique_ptr<::Bedrock::WorldRecovery> mWorldRecovery;
+    ::Bedrock::WorldRecovery::RecoveryUpdate    mLatestUpdate;
+    ::Bedrock::PubSub::DeferredSubscription     mUpdateSubscription;
+    ::Bedrock::WorldRecoveryTelemetryEvent      mTelemetryEvent;
+    ::std::function<void()>                     mSuccessCallback;
+    ::std::function<void()>                     mDoMigrationFn;
+    ::std::chrono::steady_clock::time_point     mRecoveryStartTime;
+    ::std::chrono::steady_clock::time_point     mLastVisualUpdateTime;
+    ::std::string                               mDefaultDisplayText;
+    ::std::string                               mCurrentDisplayText;
+    ::std::atomic<bool>                         mControlsEnabled;
+    bool                                        mRecoveryInProgress;
     // NOLINTEND
-
-public:
-    // prevent constructor by default
-    WorldRecoveryScreenController();
 
 public:
     // virtual functions
     // NOLINTBEGIN
-    virtual ~WorldRecoveryScreenController() /*override*/ = default;
+    virtual ~WorldRecoveryScreenController() /*override*/;
 
     virtual ::ui::DirtyFlag tick() /*override*/;
 
@@ -63,9 +58,23 @@ public:
     // NOLINTEND
 
 public:
+    // prevent constructor by default
+    // NOLINTBEGIN
+    WorldRecoveryScreenController();
+    // NOLINTEND
+
+public:
     // constructor thunks
     // NOLINTBEGIN
-    MCNAPI void* $ctor(::std::shared_ptr<::MainMenuScreenModel> model, ::std::function<void()> successCallback);
+    MCNAPI void* $constructor(::std::shared_ptr<::MainMenuScreenModel> model, ::std::function<void()> successCallback);
+    // NOLINTEND
+
+public:
+    // destructor thunk
+    // NOLINTBEGIN
+#if defined(LL_PLAT_A)
+    MCNAPI void $destructor();
+#endif
     // NOLINTEND
 
 public:
@@ -76,5 +85,15 @@ public:
     MCNAPI void $onOpen();
 
     MCNAPI bool $canExit();
+    // NOLINTEND
+
+public:
+    // vftables
+    // NOLINTBEGIN
+#if defined(LL_PLAT_A)
+    MCNAPI static void** $vftable();
+
+    MCNAPI static void** $vftableForEnableNonOwnerReferences();
+#endif
     // NOLINTEND
 };

@@ -4,6 +4,9 @@
 
 // auto generated inclusion list
 #include "mc/deps/application/app_extensions/AppExtensionsNonOwner.h"
+#if !defined(LL_PLAT_A)
+#include "mc/deps/application/app_extensions/IAppExtensionsNonOwner.h"
+#endif
 #include "mc/deps/core/utility/NonOwnerPointer.h"
 
 // auto generated forward declare list
@@ -28,7 +31,13 @@ class GameModuleServer : public ::AppExtensions::AppExtensionsNonOwner {
 public:
     // virtual functions
     // NOLINTBEGIN
+#if !defined(LL_PLAT_A)
     virtual ~GameModuleServer() /*override*/ = default;
+#endif
+
+#if defined(LL_PLAT_A)
+    virtual ~GameModuleServer() /*override*/;
+#endif
 
     virtual void init(::ServerInstance& server, ::Bedrock::NotNullNonOwnerPtr<::Level> const& level) = 0;
 
@@ -54,10 +63,17 @@ public:
 
     virtual void configureNewPlayer(::Player&) = 0;
 
+#if !defined(LL_PLAT_A)
+    virtual void
+    configureDocumentation(::IGameModuleDocumentation& moduleDocumentation, ::ItemRegistryRef docItemRegistry) = 0;
+#endif
+
+#if defined(LL_PLAT_A)
     virtual void configureDocumentation(
         ::IGameModuleDocumentation& moduleDocumentation,
         ::ItemRegistryRef const     docItemRegistry
     ) = 0;
+#endif
 
     virtual void tick() = 0;
 
@@ -67,5 +83,37 @@ public:
         ::ServerInstance&                                     server,
         ::Bedrock::NotNullNonOwnerPtr<::ServerNetworkHandler> handler
     ) = 0;
+    // NOLINTEND
+
+public:
+    // member functions
+    // NOLINTBEGIN
+#if defined(LL_PLAT_A)
+    MCNAPI GameModuleServer();
+#endif
+    // NOLINTEND
+
+public:
+    // special member functions without symbols
+    // NOLINTBEGIN
+#if !defined(LL_PLAT_A)
+    GameModuleServer() = default;
+#endif
+    // NOLINTEND
+
+public:
+    // constructor thunks
+    // NOLINTBEGIN
+#if defined(LL_PLAT_A)
+    MCNAPI void* $constructor();
+#endif
+    // NOLINTEND
+
+public:
+    // vftables
+    // NOLINTBEGIN
+#if defined(LL_PLAT_A)
+    MCNAPI static void** $vftable();
+#endif
     // NOLINTEND
 };

@@ -4,6 +4,12 @@
 
 namespace ranges {
 
-struct identity {};
+struct identity {
+public:
+    // identity inner types define
+#if !defined(LL_PLAT_A)
+    using is_transparent = void;
+#endif
+};
 
 } // namespace ranges

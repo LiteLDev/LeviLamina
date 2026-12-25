@@ -16,23 +16,19 @@ class FileRequestBody : public ::Bedrock::Http::Internal::IRequestBody {
 public:
     // member variables
     // NOLINTBEGIN
-    ::ll::UntypedStorage<8, 32> mUnkf6c20f;
-    ::ll::UntypedStorage<8, 16> mUnkbdbe9d;
-    ::ll::UntypedStorage<1, 1>  mUnk84e5f4;
+    ::ll::UntypedStorage<8, LL_PLATVAL_CA(32, 24)> mUnkdc2591;
+    ::ll::UntypedStorage<8, 16>                    mUnk85bf69;
+    ::ll::UntypedStorage<1, 1>                     mUnk84e5f4;
     // NOLINTEND
-
-public:
-    // prevent constructor by default
-    FileRequestBody& operator=(FileRequestBody const&);
-    FileRequestBody(FileRequestBody const&);
-    FileRequestBody();
 
 public:
     // virtual functions
     // NOLINTBEGIN
-#ifdef LL_PLAT_S
-    virtual ::Bedrock::Http::Internal::IRequestBody::ReadResult read(::gsl::span<uchar>) /*override*/;
-#else // LL_PLAT_C
+#if !defined(LL_PLAT_A)
+    virtual ::Bedrock::Http::Internal::IRequestBody::ReadResult read(::gsl::span<uchar> destination) /*override*/;
+#endif
+
+#if defined(LL_PLAT_A)
     virtual ::Bedrock::Http::Internal::IRequestBody::ReadResult read(::gsl::span<uchar> destination) /*override*/;
 #endif
 
@@ -43,12 +39,16 @@ public:
     virtual ::std::string const& getLoggableSource() const /*override*/;
 
     virtual ::gsl::span<uchar const> getLoggableData() const /*override*/;
+
+#if !defined(LL_PLAT_S)
+    virtual ~FileRequestBody() /*override*/ = default;
+#endif
     // NOLINTEND
 
 public:
     // member functions
     // NOLINTBEGIN
-#ifdef LL_PLAT_C
+#if !defined(LL_PLAT_S)
     MCNAPI explicit FileRequestBody(::Core::Path filename);
 
     MCNAPI void _closeIfEof();
@@ -58,9 +58,25 @@ public:
     // NOLINTEND
 
 public:
+    // special member functions without symbols
+    // NOLINTBEGIN
+#if defined(LL_PLAT_S)
+    explicit FileRequestBody(::Core::Path filename);
+#endif
+    // NOLINTEND
+
+public:
+    // prevent constructor by default
+    // NOLINTBEGIN
+    FileRequestBody& operator=(FileRequestBody const&);
+    FileRequestBody();
+    FileRequestBody(FileRequestBody const&);
+    // NOLINTEND
+
+public:
     // static functions
     // NOLINTBEGIN
-#ifdef LL_PLAT_C
+#if !defined(LL_PLAT_S)
     MCNAPI static ::std::shared_ptr<::Bedrock::Http::FileRequestBody> create(::Core::Path filename);
 #endif
     // NOLINTEND
@@ -68,25 +84,31 @@ public:
 public:
     // constructor thunks
     // NOLINTBEGIN
-#ifdef LL_PLAT_C
-    MCNAPI void* $ctor(::Core::Path filename);
+#if !defined(LL_PLAT_S)
+    MCNAPI void* $constructor(::Core::Path filename);
 #endif
     // NOLINTEND
 
 public:
     // destructor thunk
     // NOLINTBEGIN
-#ifdef LL_PLAT_C
-    MCNAPI void $dtor();
+#if !defined(LL_PLAT_S)
+    MCNAPI void $destructor();
 #endif
     // NOLINTEND
 
 public:
     // virtual function thunks
     // NOLINTBEGIN
-#ifdef LL_PLAT_C
+#if defined(LL_PLAT_C)
     MCNAPI ::Bedrock::Http::Internal::IRequestBody::ReadResult $read(::gsl::span<uchar> destination);
+#endif
 
+#if defined(LL_PLAT_A)
+    MCNAPI ::Bedrock::Http::Internal::IRequestBody::ReadResult $read(::gsl::span<uchar> destination);
+#endif
+
+#if !defined(LL_PLAT_S)
     MCNAPI uint64 $getSize();
 
     MCNAPI void $cancel();
@@ -95,14 +117,14 @@ public:
 
     MCNAPI ::gsl::span<uchar const> $getLoggableData() const;
 #endif
-
-
     // NOLINTEND
 
 public:
     // vftables
     // NOLINTBEGIN
+#if !defined(LL_PLAT_S)
     MCNAPI static void** $vftable();
+#endif
     // NOLINTEND
 };
 

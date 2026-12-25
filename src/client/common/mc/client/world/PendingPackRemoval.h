@@ -20,9 +20,21 @@ public:
 public:
     // member variables
     // NOLINTBEGIN
-    ::ll::TypedStorage<8, 24, ::std::vector<::std::shared_ptr<::PackContentItem const>>> mContentToMove;
-    ::ll::TypedStorage<4, 4, ::PackListType>                                             mToPackList;
-    ::ll::TypedStorage<8, 16, ::std::shared_ptr<::PackContentItem const>>                mPackItem;
+    ::std::vector<::std::shared_ptr<::PackContentItem const>> mContentToMove;
+    ::PackListType                                            mToPackList;
+    ::std::shared_ptr<::PackContentItem const>                mPackItem;
+    // NOLINTEND
+
+public:
+    // member functions
+    // NOLINTBEGIN
+    MCNAPI ~PendingPackRemoval();
+    // NOLINTEND
+
+public:
+    // destructor thunk
+    // NOLINTBEGIN
+    MCNAPI void $destructor();
     // NOLINTEND
 };
 

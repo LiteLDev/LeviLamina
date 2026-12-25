@@ -7,20 +7,53 @@
 #include "mc/deps/core/file/PathBuffer.h"
 #include "mc/world/level/GameType.h"
 
+// auto generated forward declare list
+// clang-format off
+struct ContentSource;
+// clang-format on
+
 struct WorldContentItem : public ::ContentItem {
 public:
     // member variables
     // NOLINTBEGIN
-    ::ll::TypedStorage<8, 32, ::std::string>                     mWorldId;
-    ::ll::TypedStorage<8, 32, ::Core::PathBuffer<::std::string>> mIconPath;
-    ::ll::TypedStorage<8, 32, ::std::string>                     mDate;
-    ::ll::TypedStorage<8, 8, int64>                              mLastUsed;
-    ::ll::TypedStorage<4, 4, ::GameType>                         mGameType;
+    ::std::string                     mWorldId;
+    ::Core::PathBuffer<::std::string> mIconPath;
+    ::std::string                     mDate;
+    int64                             mLastUsed;
+    ::GameType                        mGameType;
     // NOLINTEND
 
 public:
     // virtual functions
     // NOLINTBEGIN
-    virtual ~WorldContentItem() /*override*/ = default;
+    virtual ~WorldContentItem() /*override*/;
+    // NOLINTEND
+
+public:
+    // special member functions without symbols
+    // NOLINTBEGIN
+    explicit WorldContentItem(::ContentSource*);
+    // NOLINTEND
+
+public:
+    // prevent constructor by default
+    // NOLINTBEGIN
+    WorldContentItem();
+    // NOLINTEND
+
+public:
+    // destructor thunk
+    // NOLINTBEGIN
+#if defined(LL_PLAT_A)
+    MCNAPI void $destructor();
+#endif
+    // NOLINTEND
+
+public:
+    // vftables
+    // NOLINTBEGIN
+#if defined(LL_PLAT_A)
+    MCNAPI static void** $vftable();
+#endif
     // NOLINTEND
 };

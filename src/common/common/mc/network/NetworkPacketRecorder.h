@@ -11,13 +11,13 @@ class NetworkPacketRecorder : public ::NetworkPeer {
 public:
     // member variables
     // NOLINTBEGIN
-    ::ll::TypedStorage<8, 8, ::std::chrono::steady_clock::time_point> mLastPacketTime;
-    ::ll::TypedStorage<1, 1, bool>                                    mRecordingToFile;
-    ::ll::TypedStorage<8, 16, ::Core::File>                           mFile;
-    ::ll::TypedStorage<1, 1, bool>                                    mIncludeSentPackets;
-    ::ll::TypedStorage<1, 1, bool>                                    mIncludeReceivedPackets;
-    ::ll::TypedStorage<1, 1, bool>                                    mToBase64;
-    ::ll::TypedStorage<8, 24, ::std::vector<int>>                     mAllowList;
+    ::std::chrono::steady_clock::time_point mLastPacketTime;
+    bool                                    mRecordingToFile;
+    ::Core::File                            mFile;
+    bool                                    mIncludeSentPackets;
+    bool                                    mIncludeReceivedPackets;
+    bool                                    mToBase64;
+    ::std::vector<int>                      mAllowList;
     // NOLINTEND
 
 public:
@@ -29,5 +29,17 @@ public:
 
     virtual ::NetworkPeer::DataStatus
     _receivePacket(::std::string&, ::std::shared_ptr<::std::chrono::steady_clock::time_point> const&) /*override*/;
+    // NOLINTEND
+
+public:
+    // special member functions without symbols
+    // NOLINTBEGIN
+    explicit NetworkPacketRecorder(::std::shared_ptr<::NetworkPeer>);
+    // NOLINTEND
+
+public:
+    // prevent constructor by default
+    // NOLINTBEGIN
+    NetworkPacketRecorder();
     // NOLINTEND
 };

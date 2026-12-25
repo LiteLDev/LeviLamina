@@ -17,9 +17,37 @@ struct ResourceHandlerKnownTiles {
 public:
     // member variables
     // NOLINTBEGIN
-    ::ll::TypedStorage<8, 8, ::std::unique_ptr<::OreUI::GeometryAtlasKnownTiles>> mKnownTiles;
-    ::ll::TypedStorage<8, 8, ::std::unique_ptr<::Gameface::IResourceHandler>>     mHandler;
-    ::ll::TypedStorage<8, 64, ::brstd::move_only_function<void()>>                mClearCache;
+    ::std::unique_ptr<::OreUI::GeometryAtlasKnownTiles> mKnownTiles;
+    ::std::unique_ptr<::Gameface::IResourceHandler>     mHandler;
+    ::brstd::move_only_function<void()>                 mClearCache;
+    // NOLINTEND
+
+public:
+    // member functions
+    // NOLINTBEGIN
+    MCNAPI ~ResourceHandlerKnownTiles();
+    // NOLINTEND
+
+public:
+    // special member functions without symbols
+    // NOLINTBEGIN
+    ResourceHandlerKnownTiles(
+        ::std::unique_ptr<::OreUI::GeometryAtlasKnownTiles>,
+        ::std::unique_ptr<::Gameface::IResourceHandler>,
+        ::brstd::move_only_function<void()>
+    );
+    // NOLINTEND
+
+public:
+    // prevent constructor by default
+    // NOLINTBEGIN
+    ResourceHandlerKnownTiles();
+    // NOLINTEND
+
+public:
+    // destructor thunk
+    // NOLINTBEGIN
+    MCNAPI void $destructor();
     // NOLINTEND
 };
 

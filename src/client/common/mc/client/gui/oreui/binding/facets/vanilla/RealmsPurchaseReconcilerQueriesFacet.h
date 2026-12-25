@@ -20,21 +20,17 @@ class RealmsPurchaseReconcilerQueriesFacet
 public:
     // member variables
     // NOLINTBEGIN
-    ::ll::TypedStorage<8, 16, ::std::shared_ptr<::Realms::LegacyRealmsPurchaseReconciler>> mRealmsPurchaseReconciler;
-    ::ll::TypedStorage<8, 16, ::Bedrock::PubSub::Subscription>                             mStateChangedSubscription;
-    ::ll::TypedStorage<4, 4, ::Realms::LegacyRealmsPurchaseReconcilerState>                mState;
-    ::ll::TypedStorage<4, 4, ::Realms::LegacyRealmsPurchaseReconcilerFailureReason>        mFailureReason;
-    ::ll::TypedStorage<1, 1, bool>                                                         mIsDirty;
+    ::std::shared_ptr<::Realms::LegacyRealmsPurchaseReconciler> mRealmsPurchaseReconciler;
+    ::Bedrock::PubSub::Subscription                             mStateChangedSubscription;
+    ::Realms::LegacyRealmsPurchaseReconcilerState               mState;
+    ::Realms::LegacyRealmsPurchaseReconcilerFailureReason       mFailureReason;
+    bool                                                        mIsDirty;
     // NOLINTEND
-
-public:
-    // prevent constructor by default
-    RealmsPurchaseReconcilerQueriesFacet();
 
 public:
     // virtual functions
     // NOLINTBEGIN
-    virtual ~RealmsPurchaseReconcilerQueriesFacet() /*override*/ = default;
+    virtual ~RealmsPurchaseReconcilerQueriesFacet() /*override*/;
 
     virtual bool update() /*override*/;
     // NOLINTEND
@@ -52,21 +48,43 @@ public:
     // NOLINTEND
 
 public:
+    // prevent constructor by default
+    // NOLINTBEGIN
+    RealmsPurchaseReconcilerQueriesFacet();
+    // NOLINTEND
+
+public:
     // static variables
     // NOLINTBEGIN
-    MCNAPI static ::std::add_lvalue_reference_t<char const[]> NAME();
+    MCNAPI static ::std::add_lvalue_reference_t<char const[40]> NAME();
     // NOLINTEND
 
 public:
     // constructor thunks
     // NOLINTBEGIN
-    MCNAPI void* $ctor(::std::shared_ptr<::Realms::LegacyRealmsPurchaseReconciler> realmsPurchaseReconciler);
+    MCNAPI void* $constructor(::std::shared_ptr<::Realms::LegacyRealmsPurchaseReconciler> realmsPurchaseReconciler);
+    // NOLINTEND
+
+public:
+    // destructor thunk
+    // NOLINTBEGIN
+#if defined(LL_PLAT_A)
+    MCNAPI void $destructor();
+#endif
     // NOLINTEND
 
 public:
     // virtual function thunks
     // NOLINTBEGIN
     MCNAPI bool $update();
+    // NOLINTEND
+
+public:
+    // vftables
+    // NOLINTBEGIN
+#if defined(LL_PLAT_A)
+    MCNAPI static void** $vftable();
+#endif
     // NOLINTEND
 };
 

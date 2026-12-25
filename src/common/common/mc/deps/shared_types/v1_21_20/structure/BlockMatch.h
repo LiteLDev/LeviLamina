@@ -11,7 +11,7 @@ struct BlockMatch {
 public:
     // member variables
     // NOLINTBEGIN
-    ::ll::TypedStorage<8, 32, ::SharedTypes::Reference<0>> mBlockName;
+    ::SharedTypes::Reference<(::SharedTypes::AssetType)0> mBlockName;
     // NOLINTEND
 };
 

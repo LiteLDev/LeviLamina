@@ -11,49 +11,52 @@ struct PlayerListInfo {
 public:
     // member variables
     // NOLINTBEGIN
-    ::ll::TypedStorage<8, 32, ::std::string>      mPlayerName;
-    ::ll::TypedStorage<8, 8, ::ActorUniqueID>     mId;
-    ::ll::TypedStorage<8, 16, ::mce::UUID>        mUUID;
-    ::ll::TypedStorage<8, 32, ::std::string>      mXUID;
-    ::ll::TypedStorage<8, 32, ::std::string>      mPlatformOnlineId;
-    ::ll::TypedStorage<1, 1, bool>                mIsOnXBL;
-    ::ll::TypedStorage<1, 1, bool>                mIsPlatformIconVisible;
-    ::ll::TypedStorage<1, 1, bool>                mIsPlatformProfileCardVisible;
-    ::ll::TypedStorage<1, 1, bool>                mHasPlatformGamerpic;
-    ::ll::TypedStorage<1, 1, bool>                mAllowGamerPics;
-    ::ll::TypedStorage<8, 56, ::ResourceLocation> mGamerPicLocation;
-    ::ll::TypedStorage<1, 1, bool>                mIsTeacher;
-    ::ll::TypedStorage<1, 1, bool>                mIsHost;
+    ::std::string      mPlayerName;
+    ::ActorUniqueID    mId;
+    ::mce::UUID        mUUID;
+    ::std::string      mXUID;
+    ::std::string      mPlatformOnlineId;
+    bool               mIsOnXBL;
+    bool               mIsPlatformIconVisible;
+    bool               mIsPlatformProfileCardVisible;
+    bool               mHasPlatformGamerpic;
+    bool               mAllowGamerPics;
+    ::ResourceLocation mGamerPicLocation;
+    bool               mIsTeacher;
+    bool               mIsHost;
     // NOLINTEND
-
-public:
-    // prevent constructor by default
-    PlayerListInfo& operator=(PlayerListInfo const&);
-    PlayerListInfo();
 
 public:
     // member functions
     // NOLINTBEGIN
-    MCNAPI PlayerListInfo(::PlayerListInfo&&);
-
     MCNAPI PlayerListInfo(::PlayerListInfo const&);
 
-    MCNAPI ::PlayerListInfo& operator=(::PlayerListInfo&&);
+    MCNAPI PlayerListInfo(::PlayerListInfo&&);
 
     MCNAPI ~PlayerListInfo();
+
+#if defined(LL_PLAT_C)
+    MCNAPI ::PlayerListInfo& operator=(::PlayerListInfo&&);
+#endif
+    // NOLINTEND
+
+public:
+    // prevent constructor by default
+    // NOLINTBEGIN
+    PlayerListInfo& operator=(PlayerListInfo const&);
     // NOLINTEND
 
 public:
     // constructor thunks
     // NOLINTBEGIN
-    MCNAPI void* $ctor(::PlayerListInfo&&);
+    MCNAPI void* $constructor(::PlayerListInfo const&);
 
-    MCNAPI void* $ctor(::PlayerListInfo const&);
+    MCNAPI void* $constructor(::PlayerListInfo&&);
     // NOLINTEND
 
 public:
     // destructor thunk
     // NOLINTBEGIN
-    MCNAPI void $dtor();
+    MCNAPI void $destructor();
     // NOLINTEND
 };

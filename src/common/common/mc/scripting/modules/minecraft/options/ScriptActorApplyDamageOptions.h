@@ -18,10 +18,8 @@ struct ScriptActorApplyDamageOptions {
 public:
     // member variables
     // NOLINTBEGIN
-    ::ll::TypedStorage<4, 4, ::SharedTypes::Legacy::ActorDamageCause> mCause;
-    ::ll::
-        TypedStorage<8, 40, ::std::optional<::Scripting::StrongTypedObjectHandle<::ScriptModuleMinecraft::ScriptActor>>>
-            mDamagingEntity;
+    ::SharedTypes::Legacy::ActorDamageCause                                                     mCause;
+    ::std::optional<::Scripting::StrongTypedObjectHandle<::ScriptModuleMinecraft::ScriptActor>> mDamagingEntity;
     // NOLINTEND
 
 public:

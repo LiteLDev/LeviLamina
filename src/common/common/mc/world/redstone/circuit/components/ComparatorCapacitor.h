@@ -19,21 +19,21 @@ class ComparatorCapacitor : public ::SidePoweredComponent {
 public:
     // ComparatorCapacitor inner types define
     enum class Mode : int {
-        CompareMode  = 0,
-        SubtractMode = 1,
+        COMPARE_MODE  = 0,
+        SUBTRACT_MODE = 1,
     };
 
 public:
     // member variables
     // NOLINTBEGIN
-    ::ll::TypedStorage<4, 4, int>                          mRearAnalogStrength;
-    ::ll::TypedStorage<4, 4, int>                          mSideAnalogStrengthRight;
-    ::ll::TypedStorage<4, 4, int>                          mSideAnalogStrengthLeft;
-    ::ll::TypedStorage<4, 4, ::ComparatorCapacitor::Mode>  mMode;
-    ::ll::TypedStorage<4, 4, int>                          mRearStrength;
-    ::ll::TypedStorage<4, 4, int>                          mSideStrengths;
-    ::ll::TypedStorage<1, 1, bool>                         mHasAnalogBeenSet;
-    ::ll::TypedStorage<8, 8, ::CircuitComponentType const> mCircuitComponentType;
+    int                          mRearAnalogStrength;
+    int                          mSideAnalogStrengthRight;
+    int                          mSideAnalogStrengthLeft;
+    ::ComparatorCapacitor::Mode  mMode;
+    int                          mRearStrength;
+    int                          mSideStrengths;
+    bool                         mHasAnalogBeenSet;
+    ::CircuitComponentType const mCircuitComponentType;
     // NOLINTEND
 
 public:
@@ -57,18 +57,30 @@ public:
     virtual void setOldStrength(short strength) /*override*/;
 
     virtual ::CircuitComponentType getCircuitComponentType() const /*override*/;
+
+    virtual ~ComparatorCapacitor() /*override*/ = default;
     // NOLINTEND
 
 public:
     // member functions
     // NOLINTBEGIN
     MCNAPI ComparatorCapacitor();
+
+#if defined(LL_PLAT_A)
+    MCNAPI void clearAnalogStrength(uchar dir);
+
+    MCNAPI bool isSubtractMode();
+
+    MCNAPI void setAnalogStrength(int strength, uchar dir);
+
+    MCNAPI void setMode(::ComparatorCapacitor::Mode mode);
+#endif
     // NOLINTEND
 
 public:
     // constructor thunks
     // NOLINTBEGIN
-    MCNAPI void* $ctor();
+    MCNAPI void* $constructor();
     // NOLINTEND
 
 public:
@@ -88,8 +100,6 @@ public:
     MCNAPI void $setOldStrength(short strength);
 
     MCNAPI ::CircuitComponentType $getCircuitComponentType() const;
-
-
     // NOLINTEND
 
 public:

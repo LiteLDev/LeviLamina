@@ -9,7 +9,23 @@ struct CodeBuilderSelectorFilter {
 public:
     // member variables
     // NOLINTBEGIN
-    ::ll::TypedStorage<1, 1, ::CodeBuilderExecutionState::CodeStatus> mStatus;
-    ::ll::TypedStorage<8, 32, ::std::string>                          mPropertyName;
+    ::CodeBuilderExecutionState::CodeStatus mStatus;
+    ::std::string                           mPropertyName;
+    // NOLINTEND
+
+public:
+    // member functions
+    // NOLINTBEGIN
+#if !defined(LL_PLAT_A)
+    MCNAPI ~CodeBuilderSelectorFilter();
+#endif
+    // NOLINTEND
+
+public:
+    // destructor thunk
+    // NOLINTBEGIN
+#if !defined(LL_PLAT_A)
+    MCNAPI void $destructor();
+#endif
     // NOLINTEND
 };

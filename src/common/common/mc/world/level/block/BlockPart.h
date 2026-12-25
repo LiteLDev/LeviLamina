@@ -15,8 +15,8 @@ struct BlockPart {
 public:
     // member variables
     // NOLINTBEGIN
-    ::ll::TypedStorage<4, 12, ::BlockPos>                             mOffset;
-    ::ll::TypedStorage<1, 1, ::SharedTypes::v1_26_20::MultiBlockPart> mPartId;
-    ::ll::TypedStorage<8, 8, ::Block const*>                          mPart;
+    ::BlockPos                              mOffset;
+    ::SharedTypes::v1_26_20::MultiBlockPart mPartId;
+    ::Block const*                          mPart;
     // NOLINTEND
 };

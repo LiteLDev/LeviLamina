@@ -17,18 +17,58 @@ class DefaultLevelDrawSetupCleanupStrategy : public ::AbstractScreenSetupCleanup
 public:
     // member variables
     // NOLINTBEGIN
-    ::ll::TypedStorage<8, 24, ::Bedrock::NotNullNonOwnerPtr<::IClientInstance>> mClient;
-    ::ll::TypedStorage<4, 4, float>                                             mA;
+    ::Bedrock::NotNullNonOwnerPtr<::IClientInstance> mClient;
+    float                                            mA;
     // NOLINTEND
 
 public:
     // virtual functions
     // NOLINTBEGIN
-    virtual ~DefaultLevelDrawSetupCleanupStrategy() /*override*/ = default;
+    virtual ~DefaultLevelDrawSetupCleanupStrategy() /*override*/;
 
     virtual void setupScreen(::ScreenContext& screenContext) /*override*/;
 
     virtual ::EyeRenderingModeBit getEyeRenderingMode() const /*override*/;
+    // NOLINTEND
+
+public:
+    // member functions
+    // NOLINTBEGIN
+#if defined(LL_PLAT_A)
+    MCNAPI explicit DefaultLevelDrawSetupCleanupStrategy(
+        ::Bedrock::NotNullNonOwnerPtr<::IClientInstance> const& client
+    );
+#endif
+    // NOLINTEND
+
+public:
+    // special member functions without symbols
+    // NOLINTBEGIN
+#if defined(LL_PLAT_C)
+    explicit DefaultLevelDrawSetupCleanupStrategy(::Bedrock::NotNullNonOwnerPtr<::IClientInstance> const& client);
+#endif
+    // NOLINTEND
+
+public:
+    // prevent constructor by default
+    // NOLINTBEGIN
+    DefaultLevelDrawSetupCleanupStrategy();
+    // NOLINTEND
+
+public:
+    // constructor thunks
+    // NOLINTBEGIN
+#if defined(LL_PLAT_A)
+    MCNAPI void* $constructor(::Bedrock::NotNullNonOwnerPtr<::IClientInstance> const& client);
+#endif
+    // NOLINTEND
+
+public:
+    // destructor thunk
+    // NOLINTBEGIN
+#if defined(LL_PLAT_A)
+    MCNAPI void $destructor();
+#endif
     // NOLINTEND
 
 public:

@@ -16,14 +16,26 @@ struct CameraAimAssistCategoriesFile {
 public:
     // member variables
     // NOLINTBEGIN
-    ::ll::TypedStorage<8, 32, ::std::string>                                                mFormatVersion;
-    ::ll::TypedStorage<8, 24, ::SharedTypes::v1_21_50::CameraAimAssistCategoriesDefinition> mDefinition;
+    ::std::string                                                mFormatVersion;
+    ::SharedTypes::v1_21_50::CameraAimAssistCategoriesDefinition mDefinition;
+    // NOLINTEND
+
+public:
+    // member functions
+    // NOLINTBEGIN
+    MCNAPI ~CameraAimAssistCategoriesFile();
     // NOLINTEND
 
 public:
     // static functions
     // NOLINTBEGIN
     MCNAPI static void bindType(::cereal::ReflectionCtx& ctx);
+    // NOLINTEND
+
+public:
+    // destructor thunk
+    // NOLINTBEGIN
+    MCNAPI void $destructor();
     // NOLINTEND
 };
 

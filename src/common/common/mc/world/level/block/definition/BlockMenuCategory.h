@@ -9,20 +9,24 @@ struct BlockMenuCategory {
 public:
     // member variables
     // NOLINTBEGIN
-    ::ll::TypedStorage<8, 32, ::std::string>                                               mCreativeGroupName;
-    ::ll::TypedStorage<1, 1, ::SharedTypes::v1_21_110::ItemCategory::CreativeItemCategory> mCreativeCategory;
-    ::ll::TypedStorage<1, 1, bool>                                                         mIsHiddenInCommands;
+    ::std::string                                                mCreativeGroupName;
+    ::SharedTypes::v1_21_110::ItemCategory::CreativeItemCategory mCreativeCategory;
+    bool                                                         mIsHiddenInCommands;
     // NOLINTEND
 
 public:
     // member functions
     // NOLINTBEGIN
+#if !defined(LL_PLAT_A)
     MCNAPI ~BlockMenuCategory();
+#endif
     // NOLINTEND
 
 public:
     // destructor thunk
     // NOLINTBEGIN
-    MCNAPI void $dtor();
+#if !defined(LL_PLAT_A)
+    MCNAPI void $destructor();
+#endif
     // NOLINTEND
 };

@@ -8,7 +8,7 @@ struct CreateActionData {
 public:
     // member variables
     // NOLINTBEGIN
-    ::ll::TypedStorage<1, 1, uchar> mResultsIndex;
+    uchar mResultsIndex;
     // NOLINTEND
 };
 

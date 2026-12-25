@@ -3,10 +3,28 @@
 #include "mc/_HeaderOutputPredefine.h"
 
 // auto generated inclusion list
+#if !defined(LL_PLAT_A)
+#include "mc/deps/core/math/Vec3.h"
+#include "mc/deps/core/string/HashedString.h"
+#endif
 #include "mc/server/commands/Command.h"
+#if !defined(LL_PLAT_A)
+#include "mc/server/commands/CommandFlag.h"
+#endif
 #include "mc/server/commands/CommandOperator.h"
+#if !defined(LL_PLAT_A)
+#include "mc/server/commands/CommandPermissionLevel.h"
+#include "mc/server/commands/CommandPosition.h"
+#include "mc/server/commands/CommandSelectionOrder.h"
+#include "mc/server/commands/CommandSelectionType.h"
+#include "mc/server/commands/CommandSelectorBase.h"
+#endif
 #include "mc/server/commands/CommandWildcardInt.h"
 #include "mc/server/commands/WildcardCommandSelector.h"
+#if !defined(LL_PLAT_A)
+#include "mc/world/actor/ActorDefinitionIdentifier.h"
+#include "mc/world/actor/selectors/InvertableFilter.h"
+#endif
 #include "mc/world/scores/ObjectiveSortOrder.h"
 #include "mc/world/scores/PlayerScoreSetFunction.h"
 
@@ -18,6 +36,7 @@ class CommandOutput;
 class CommandRegistry;
 class Objective;
 class Scoreboard;
+class ServerLevel;
 struct ActorUniqueID;
 struct ScoreboardId;
 // clang-format on
@@ -49,67 +68,127 @@ public:
         Players    = 1,
     };
 
-    struct InitProxy {
+    struct InitProxy : public ::ll::IndirectReturn<InitProxy> {
     public:
         // member variables
         // NOLINTBEGIN
-        ::ll::TypedStorage<8, 8, ::Scoreboard&> mScoreboard;
+        ::Scoreboard& mScoreboard;
+        // NOLINTEND
+
+    public:
+        // member functions
+        // NOLINTBEGIN
+#if defined(LL_PLAT_A)
+        MCNAPI explicit InitProxy(::ServerLevel& level);
+#endif
+        // NOLINTEND
+
+    public:
+        // special member functions without symbols
+        // NOLINTBEGIN
+        explicit InitProxy(::Scoreboard&);
+
+#if !defined(LL_PLAT_A)
+        explicit InitProxy(::ServerLevel& level);
+#endif
         // NOLINTEND
 
     public:
         // prevent constructor by default
+        // NOLINTBEGIN
         InitProxy& operator=(InitProxy const&);
-        InitProxy(InitProxy const&);
         InitProxy();
+        // NOLINTEND
+
+    public:
+        // constructor thunks
+        // NOLINTBEGIN
+#if defined(LL_PLAT_A)
+        MCNAPI void* $constructor(::ServerLevel& level);
+#endif
+        // NOLINTEND
     };
 
     struct SetScoreOutput {
     public:
         // member variables
         // NOLINTBEGIN
-        ::ll::TypedStorage<4, 4, int>            mSuccessCount;
-        ::ll::TypedStorage<4, 4, int>            mFirstNewScore;
-        ::ll::TypedStorage<8, 32, ::std::string> mFirstSuccess;
+        int           mSuccessCount;
+        int           mFirstNewScore;
+        ::std::string mFirstSuccess;
+        // NOLINTEND
+
+    public:
+        // member functions
+        // NOLINTBEGIN
+#if !defined(LL_PLAT_A)
+        MCNAPI ~SetScoreOutput();
+#endif
+        // NOLINTEND
+
+    public:
+        // destructor thunk
+        // NOLINTBEGIN
+#if !defined(LL_PLAT_A)
+        MCNAPI void $destructor();
+#endif
         // NOLINTEND
     };
 
 public:
     // member variables
     // NOLINTBEGIN
-    ::ll::TypedStorage<4, 4, ::ScoreboardCommand::Category>        mCategory;
-    ::ll::TypedStorage<4, 4, ::ScoreboardCommand::Action>          mAction;
-    ::ll::TypedStorage<8, 32, ::std::string>                       mObjective;
-    ::ll::TypedStorage<8, 32, ::std::string>                       mSourceObjective;
-    ::ll::TypedStorage<1, 1, ::ObjectiveSortOrder>                 mOrder;
-    ::ll::TypedStorage<8, 32, ::std::string>                       mCriteria;
-    ::ll::TypedStorage<8, 32, ::std::string>                       mName;
-    ::ll::TypedStorage<8, 32, ::std::string>                       mDisplayName;
-    ::ll::TypedStorage<8, 200, ::WildcardCommandSelector<::Actor>> mTargets;
-    ::ll::TypedStorage<8, 200, ::WildcardCommandSelector<::Actor>> mSources;
-    ::ll::TypedStorage<1, 1, ::CommandOperator>                    mOperator;
-    ::ll::TypedStorage<4, 8, ::CommandWildcardInt>                 mMin;
-    ::ll::TypedStorage<4, 8, ::CommandWildcardInt>                 mMax;
-    ::ll::TypedStorage<4, 4, int>                                  mRandMin;
-    ::ll::TypedStorage<4, 4, int>                                  mRandMax;
-    ::ll::TypedStorage<4, 4, int>                                  mValue;
-    ::ll::TypedStorage<1, 1, bool>                                 mTargetsSet;
+    ::ScoreboardCommand::Category      mCategory;
+    ::ScoreboardCommand::Action        mAction;
+    ::std::string                      mObjective;
+    ::std::string                      mSourceObjective;
+    ::ObjectiveSortOrder               mOrder;
+    ::std::string                      mCriteria;
+    ::std::string                      mName;
+    ::std::string                      mDisplayName;
+    ::WildcardCommandSelector<::Actor> mTargets;
+    ::WildcardCommandSelector<::Actor> mSources;
+    ::CommandOperator                  mOperator;
+    ::CommandWildcardInt               mMin;
+    ::CommandWildcardInt               mMax;
+    int                                mRandMin;
+    int                                mRandMax;
+    int                                mValue;
+    bool                               mTargetsSet;
     // NOLINTEND
 
 public:
     // virtual functions
     // NOLINTBEGIN
     virtual void execute(::CommandOrigin const& origin, ::CommandOutput& output) const /*override*/;
+
+    virtual ~ScoreboardCommand() /*override*/ = default;
     // NOLINTEND
 
 public:
     // member functions
     // NOLINTBEGIN
+#if !defined(LL_PLAT_A)
     MCNAPI void _generateCumulativeOutput(
         ::ScoreboardCommand::SetScoreOutput const& cumulativeOutput,
         ::Objective const&                         objective,
         ::CommandOutput&                           output
     ) const;
+#endif
 
+    MCNAPI void addPlayerScore(
+        ::Scoreboard&                                                 scoreboard,
+        ::PlayerScoreSetFunction                                      fn,
+        ::ScoreboardId const&                                         targetId,
+        ::Objective&                                                  objective,
+        ::std::function<::std::string const&(::ActorUniqueID)> const& playerNameResolver,
+        ::CommandOutput&                                              output,
+        ::ScoreboardCommand::SetScoreOutput&                          cumulativeOutput
+    ) const;
+
+    MCNAPI void players(::Scoreboard& scoreboard, ::CommandOrigin const& origin, ::CommandOutput& output) const;
+
+#if defined(LL_PLAT_A)
     MCNAPI ::Objective* _getObjective(
         ::Scoreboard const&  scoreboard,
         ::std::string const& name,
@@ -124,33 +203,56 @@ public:
         ::CommandOutput&                          output,
         bool                                      shouldCreateMissingId
     ) const;
+#endif
+    // NOLINTEND
 
-    MCNAPI void addPlayerScore(
-        ::Scoreboard&                                                 scoreboard,
-        ::PlayerScoreSetFunction                                      fn,
-        ::ScoreboardId const&                                         targetId,
-        ::Objective&                                                  objective,
-        ::std::function<::std::string const&(::ActorUniqueID)> const& playerNameResolver,
-        ::CommandOutput&                                              output,
-        ::ScoreboardCommand::SetScoreOutput&                          cumulativeOutput
-    ) const;
-
-    MCNAPI void players(::Scoreboard& scoreboard, ::CommandOrigin const& origin, ::CommandOutput& output) const;
+public:
+    // special member functions without symbols
+    // NOLINTBEGIN
+    ScoreboardCommand() = default;
     // NOLINTEND
 
 public:
     // static functions
     // NOLINTBEGIN
+#if !defined(LL_PLAT_A)
     MCNAPI static ::std::vector<::std::string> _getNonSortableDisplaySlots(::Scoreboard& scoreboard);
 
-    MCAPI static void setup(::CommandRegistry& registry, ::ScoreboardCommand::InitProxy&& dependencies);
+    MCNAPI static ::Objective*
+    _getObjective(::Scoreboard const& scoreboard, ::std::string const& name, bool forWrite, ::CommandOutput& output);
+
+    MCNAPI static ::std::vector<::ScoreboardId> _getScoreboardIdsForSelector(
+        ::Scoreboard&                             scoreboard,
+        ::WildcardCommandSelector<::Actor> const& selector,
+        ::CommandOrigin const&                    origin,
+        ::CommandOutput&                          output,
+        bool                                      shouldCreateMissingId
+    );
+#endif
+
+    LL_PLATVAL_CA(MCAPI, MCNAPI)
+    static void setup(::CommandRegistry& registry, ::ScoreboardCommand::InitProxy&& dependencies);
+    // NOLINTEND
+
+public:
+    // destructor thunk
+    // NOLINTBEGIN
+#if defined(LL_PLAT_A)
+    MCNAPI void $destructor();
+#endif
     // NOLINTEND
 
 public:
     // virtual function thunks
     // NOLINTBEGIN
     MCNAPI void $execute(::CommandOrigin const& origin, ::CommandOutput& output) const;
+    // NOLINTEND
 
-
+public:
+    // vftables
+    // NOLINTBEGIN
+#if defined(LL_PLAT_A)
+    MCNAPI static void** $vftable();
+#endif
     // NOLINTEND
 };

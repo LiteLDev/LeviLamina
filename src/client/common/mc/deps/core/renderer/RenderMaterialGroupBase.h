@@ -24,6 +24,12 @@ public:
 
     virtual void clearMaterial(::HashedString const& name) = 0;
     // NOLINTEND
+
+public:
+    // special member functions without symbols
+    // NOLINTBEGIN
+    RenderMaterialGroupBase() = default;
+    // NOLINTEND
 };
 
 } // namespace mce

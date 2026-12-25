@@ -18,21 +18,17 @@ class DebugScreenController : public ::MinecraftScreenController {
 public:
     // member variables
     // NOLINTBEGIN
-    ::ll::TypedStorage<1, 3, ::BasicToggle>                    mIsVisible;
-    ::ll::TypedStorage<1, 1, bool>                             mOptionEnabled;
-    ::ll::TypedStorage<1, 3, ::BasicToggle>                    mConsoleIsShowing;
-    ::ll::TypedStorage<1, 1, bool>                             mDirty;
-    ::ll::TypedStorage<8, 16, ::Bedrock::PubSub::Subscription> mDevConsoleOptionSubscription;
+    ::BasicToggle                   mIsVisible;
+    bool                            mOptionEnabled;
+    ::BasicToggle                   mConsoleIsShowing;
+    bool                            mDirty;
+    ::Bedrock::PubSub::Subscription mDevConsoleOptionSubscription;
     // NOLINTEND
-
-public:
-    // prevent constructor by default
-    DebugScreenController();
 
 public:
     // virtual functions
     // NOLINTBEGIN
-    virtual ~DebugScreenController() /*override*/ = default;
+    virtual ~DebugScreenController() /*override*/;
 
     virtual void onOpen() /*override*/;
 
@@ -50,9 +46,23 @@ public:
     // NOLINTEND
 
 public:
+    // prevent constructor by default
+    // NOLINTBEGIN
+    DebugScreenController();
+    // NOLINTEND
+
+public:
     // constructor thunks
     // NOLINTBEGIN
-    MCNAPI void* $ctor(::std::shared_ptr<::MinecraftScreenModel> model);
+    MCNAPI void* $constructor(::std::shared_ptr<::MinecraftScreenModel> model);
+    // NOLINTEND
+
+public:
+    // destructor thunk
+    // NOLINTBEGIN
+#if defined(LL_PLAT_A)
+    MCNAPI void $destructor();
+#endif
     // NOLINTEND
 
 public:
@@ -72,6 +82,12 @@ public:
     // NOLINTBEGIN
     MCNAPI static void** $vftableForEnableNonOwnerReferences();
 
+#if defined(LL_PLAT_C)
     MCNAPI static void** $vftableForScreenController();
+#endif
+
+#if defined(LL_PLAT_A)
+    MCNAPI static void** $vftable();
+#endif
     // NOLINTEND
 };

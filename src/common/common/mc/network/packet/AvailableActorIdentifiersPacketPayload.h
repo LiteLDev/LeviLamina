@@ -12,6 +12,26 @@ struct AvailableActorIdentifiersPacketPayload {
 public:
     // member variables
     // NOLINTBEGIN
-    ::ll::TypedStorage<8, 24, ::std::vector<::ActorInfo>> mIdentifierList;
+    ::std::vector<::ActorInfo> mIdentifierList;
+    // NOLINTEND
+
+public:
+    // member functions
+    // NOLINTBEGIN
+    MCNAPI ~AvailableActorIdentifiersPacketPayload();
+    // NOLINTEND
+
+public:
+    // special member functions without symbols
+    // NOLINTBEGIN
+    AvailableActorIdentifiersPacketPayload() = default;
+
+    explicit AvailableActorIdentifiersPacketPayload(::std::vector<::ActorInfo> const&);
+    // NOLINTEND
+
+public:
+    // destructor thunk
+    // NOLINTBEGIN
+    MCNAPI void $destructor();
     // NOLINTEND
 };

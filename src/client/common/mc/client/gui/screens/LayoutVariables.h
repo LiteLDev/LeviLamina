@@ -25,16 +25,28 @@ public:
     public:
         // member variables
         // NOLINTBEGIN
-        ::ll::TypedStorage<8, 40, ::VariableRef> mVar;
-        ::ll::TypedStorage<1, 1, bool>           mIsSatisfied;
+        ::VariableRef mVar;
+        bool          mIsSatisfied;
+        // NOLINTEND
+
+    public:
+        // special member functions without symbols
+        // NOLINTBEGIN
+        explicit UnsatisfiedVar(::VariableRef const&);
+        // NOLINTEND
+
+    public:
+        // prevent constructor by default
+        // NOLINTBEGIN
+        UnsatisfiedVar();
         // NOLINTEND
     };
 
 public:
     // member variables
     // NOLINTBEGIN
-    ::ll::TypedStorage<8, 24, ::std::vector<::PostOperation>>                   mPostOperations;
-    ::ll::TypedStorage<8, 24, ::std::vector<::LayoutVariables::UnsatisfiedVar>> mUnsatisfiedVariables;
+    ::std::vector<::PostOperation>                   mPostOperations;
+    ::std::vector<::LayoutVariables::UnsatisfiedVar> mUnsatisfiedVariables;
     // NOLINTEND
 
 public:
@@ -48,6 +60,18 @@ public:
 
     MCNAPI void invalidateDependencies(::VariableRef& variableRef, bool forceInvalidation);
 
+#if defined(LL_PLAT_A)
+    MCNAPI void reinitialize(::VariableRef& variableRef);
+#endif
+
     MCNAPI ::ui::DirtyFlag solve();
+    // NOLINTEND
+
+public:
+    // special member functions without symbols
+    // NOLINTBEGIN
+    LayoutVariables() = default;
+
+    ~LayoutVariables() = default;
     // NOLINTEND
 };

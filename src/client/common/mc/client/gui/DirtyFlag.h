@@ -5,7 +5,6 @@
 namespace ui {
 
 enum class DirtyFlag : uint {
-    // bitfield representation
     None                 = 0,
     UpdateBinds          = 1u << 0,
     UpdateCurrentFocus   = 1u << 1,

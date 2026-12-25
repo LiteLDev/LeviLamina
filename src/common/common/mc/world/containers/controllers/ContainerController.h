@@ -3,15 +3,22 @@
 #include "mc/_HeaderOutputPredefine.h"
 
 // auto generated inclusion list
+#if !defined(LL_PLAT_S)
 #include "mc/world/containers/controllers/ItemPlaceType.h"
+#endif
 #include "mc/world/containers/controllers/ItemSetType.h"
+#if defined(LL_PLAT_A)
+#include "mc/world/containers/models/ContainerExpandStatus.h"
+#endif
 
 // auto generated forward declare list
 // clang-format off
 class ContainerModel;
 class ContainerScreenContext;
 class ItemInstance;
+#if !defined(LL_PLAT_S)
 class ItemStack;
+#endif
 class ItemStackBase;
 class Recipes;
 struct ItemTransferAmount;
@@ -21,14 +28,20 @@ class ContainerController {
 public:
     // member variables
     // NOLINTBEGIN
-    ::ll::TypedStorage<8, 16, ::std::weak_ptr<::ContainerModel>> mContainerModel;
-    ::ll::TypedStorage<1, 1, bool>                               mDrop;
+    ::std::weak_ptr<::ContainerModel> mContainerModel;
+    bool                              mDrop;
     // NOLINTEND
 
 public:
     // virtual functions
     // NOLINTBEGIN
+#if defined(LL_PLAT_S)
     virtual ~ContainerController() = default;
+#endif
+
+#if !defined(LL_PLAT_S)
+    virtual ~ContainerController();
+#endif
 
     virtual ::ItemInstance const& getRecipeItem(int index) const;
 
@@ -58,13 +71,24 @@ public:
 public:
     // member functions
     // NOLINTBEGIN
-#ifdef LL_PLAT_C
+#if defined(LL_PLAT_A)
+    MCNAPI ContainerController(::std::weak_ptr<::ContainerModel> containerModel, bool shouldDrop);
+#endif
+
+#if !defined(LL_PLAT_S)
     MCNAPI bool canConsume(int modelSlot, int removeCount) const;
 
     MCNAPI bool canDestroy(int modelSlot, int removeCount) const;
 
     MCNAPI bool canDrop(int modelSlot, int removeCount) const;
+#endif
 
+#if defined(LL_PLAT_A)
+    MCNAPI bool
+    canSet(::ContainerScreenContext const& context, int modelSlot, ::ItemStackBase const& item, bool allowSwap) const;
+#endif
+
+#if !defined(LL_PLAT_S)
     MCNAPI ::ItemSetType canSet(
         ::ContainerScreenContext const& context,
         int                             modelSlot,
@@ -82,9 +106,33 @@ public:
         ::ItemStackBase const&          fillItem,
         bool                            allowClobber
     ) const;
+#endif
 
+#if defined(LL_PLAT_A)
+    MCNAPI ::std::weak_ptr<::ContainerModel> getContainerModel() const;
+
+    MCNAPI ::std::string const& getContainerName() const;
+
+    MCNAPI int getContainerSize() const;
+
+    MCNAPI ::ContainerExpandStatus getExpandoStatus(int slot) const;
+
+    MCNAPI ::ItemInstance const& getItemInstance(int slot) const;
+#endif
+
+#if !defined(LL_PLAT_S)
     MCNAPI ::ItemStack const& getItemStack(int slot) const;
+#endif
 
+#if defined(LL_PLAT_A)
+    MCNAPI ::ItemStackBase const& getItemStackBase(int slot) const;
+
+    MCNAPI bool isExpandableItemFiltered(int slot) const;
+
+    MCNAPI bool isItemInstanceBased() const;
+#endif
+
+#if !defined(LL_PLAT_S)
     MCNAPI ::ItemStack removeItem(int slot, int removeCount);
 
     MCNAPI bool setItem(
@@ -95,12 +143,46 @@ public:
         bool                            allowSwap
     );
 #endif
+
+#if defined(LL_PLAT_A)
+    MCNAPI bool shouldDrop() const;
+#endif
+    // NOLINTEND
+
+public:
+    // special member functions without symbols
+    // NOLINTBEGIN
+#if !defined(LL_PLAT_A)
+    ContainerController(::std::weak_ptr<::ContainerModel> containerModel, bool shouldDrop);
+#endif
+    // NOLINTEND
+
+public:
+    // prevent constructor by default
+    // NOLINTBEGIN
+    ContainerController();
+    // NOLINTEND
+
+public:
+    // constructor thunks
+    // NOLINTBEGIN
+#if defined(LL_PLAT_A)
+    MCNAPI void* $constructor(::std::weak_ptr<::ContainerModel> containerModel, bool shouldDrop);
+#endif
+    // NOLINTEND
+
+public:
+    // destructor thunk
+    // NOLINTBEGIN
+#if defined(LL_PLAT_A)
+    MCNAPI void $destructor();
+#endif
     // NOLINTEND
 
 public:
     // virtual function thunks
     // NOLINTBEGIN
-#ifdef LL_PLAT_C
+#if !defined(LL_PLAT_S)
     MCNAPI ::ItemInstance const& $getRecipeItem(int index) const;
 
     MCNAPI bool $canRemove(int slot, int removeCount) const;
@@ -125,7 +207,13 @@ public:
 
     MCNAPI void $_onItemChanged(int modelSlot);
 #endif
+    // NOLINTEND
 
-
+public:
+    // vftables
+    // NOLINTBEGIN
+#if defined(LL_PLAT_A)
+    MCNAPI static void** $vftable();
+#endif
     // NOLINTEND
 };

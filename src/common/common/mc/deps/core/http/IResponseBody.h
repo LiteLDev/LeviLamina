@@ -15,7 +15,13 @@ public:
 
     virtual ::std::error_code start(::std::optional<uint64> size) = 0;
 
+#if !defined(LL_PLAT_A)
     virtual ::std::error_code write(::gsl::span<uchar const> source) = 0;
+#endif
+
+#if defined(LL_PLAT_A)
+    virtual ::std::error_code write(::gsl::span<uchar const>) = 0;
+#endif
 
     virtual void complete() = 0;
 

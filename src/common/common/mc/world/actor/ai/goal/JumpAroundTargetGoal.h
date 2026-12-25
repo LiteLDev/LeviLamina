@@ -26,55 +26,49 @@ public:
 
     // JumpAroundTargetGoal inner types define
     enum class State : int {
-        PrepareJump = 0,
-        Jumping     = 1,
-        Done        = 2,
+        PREPARE_JUMP = 0,
+        JUMPING      = 1,
+        DONE         = 2,
     };
 
     struct Jump {
     public:
         // member variables
         // NOLINTBEGIN
-        ::ll::TypedStorage<4, 12, ::Vec3> targetPosition;
-        ::ll::TypedStorage<4, 12, ::Vec3> velocityVector;
+        ::Vec3 targetPosition;
+        ::Vec3 velocityVector;
         // NOLINTEND
     };
 
 public:
     // member variables
     // NOLINTBEGIN
-    ::ll::TypedStorage<8, 64, ::ActorFilterGroup>                            mFilters;
-    ::ll::TypedStorage<4, 4, int>                                            mCooldownTicks;
-    ::ll::TypedStorage<4, 4, int>                                            mCooldownWhenHurtTicks;
-    ::ll::TypedStorage<4, 4, int>                                            mLastHurtDurationTicks;
-    ::ll::TypedStorage<4, 4, float>                                          mMaxJumpVelocity;
-    ::ll::TypedStorage<1, 1, bool>                                           mCheckCollision;
-    ::ll::TypedStorage<4, 4, float>                                          mBoundingBoxScaleFactor;
-    ::ll::TypedStorage<4, 4, int>                                            mLineOfSightCheckHeight;
-    ::ll::TypedStorage<4, 8, ::SharedTypes::FloatRange>                      mDistanceToTargetSqrRange;
-    ::ll::TypedStorage<4, 4, int>                                            mLandingPositionSpreadDegrees;
-    ::ll::TypedStorage<4, 8, ::SharedTypes::FloatRange>                      mDistanceFromTargetLandingPosition;
-    ::ll::TypedStorage<4, 4, int>                                            mRequiredAirBlocksAbove;
-    ::ll::TypedStorage<4, 4, int>                                            mSnapToSurfaceBlockRange;
-    ::ll::TypedStorage<8, 24, ::std::vector<float>>                          mAllowedJumpAngles;
-    ::ll::TypedStorage<4, 4, int>                                            mJumpFromWaterTimeoutTicks;
-    ::ll::TypedStorage<8, 8, ::Mob&>                                         mMob;
-    ::ll::TypedStorage<1, 1, bool>                                           mDiscardFrictionDefault;
-    ::ll::TypedStorage<8, 8, ::Tick>                                         mJumpedFromWaterEndTick;
-    ::ll::TypedStorage<4, 24, ::AABB const>                                  mOriginalAabb;
-    ::ll::TypedStorage<4, 4, ::JumpAroundTargetGoal::State>                  mState;
-    ::ll::TypedStorage<4, 12, ::BlockPos>                                    mStartingPos;
-    ::ll::TypedStorage<8, 8, ::Tick>                                         mGoalStartTick;
-    ::ll::TypedStorage<8, 8, ::Tick>                                         mCooldownEndTick;
-    ::ll::TypedStorage<4, 28, ::std::optional<::JumpAroundTargetGoal::Jump>> mJumpData;
-    ::ll::TypedStorage<8, 8, uint64>                                         mPrepareJumpDurationTicks;
+    ::ActorFilterGroup                            mFilters;
+    int                                           mCooldownTicks;
+    int                                           mCooldownWhenHurtTicks;
+    int                                           mLastHurtDurationTicks;
+    float                                         mMaxJumpVelocity;
+    bool                                          mCheckCollision;
+    float                                         mBoundingBoxScaleFactor;
+    int                                           mLineOfSightCheckHeight;
+    ::SharedTypes::FloatRange                     mDistanceToTargetSqrRange;
+    int                                           mLandingPositionSpreadDegrees;
+    ::SharedTypes::FloatRange                     mDistanceFromTargetLandingPosition;
+    int                                           mRequiredAirBlocksAbove;
+    int                                           mSnapToSurfaceBlockRange;
+    ::std::vector<float>                          mAllowedJumpAngles;
+    int                                           mJumpFromWaterTimeoutTicks;
+    ::Mob&                                        mMob;
+    bool                                          mDiscardFrictionDefault;
+    ::Tick                                        mJumpedFromWaterEndTick;
+    ::AABB const                                  mOriginalAabb;
+    ::JumpAroundTargetGoal::State                 mState;
+    ::BlockPos                                    mStartingPos;
+    ::Tick                                        mGoalStartTick;
+    ::Tick                                        mCooldownEndTick;
+    ::std::optional<::JumpAroundTargetGoal::Jump> mJumpData;
+    uint64                                        mPrepareJumpDurationTicks;
     // NOLINTEND
-
-public:
-    // prevent constructor by default
-    JumpAroundTargetGoal& operator=(JumpAroundTargetGoal const&);
-    JumpAroundTargetGoal(JumpAroundTargetGoal const&);
-    JumpAroundTargetGoal();
 
 public:
     // virtual functions
@@ -92,6 +86,8 @@ public:
     virtual bool canBeInterrupted() /*override*/;
 
     virtual void appendDebugInfo(::std::string& str) const /*override*/;
+
+    virtual ~JumpAroundTargetGoal() /*override*/ = default;
     // NOLINTEND
 
 public:
@@ -101,12 +97,38 @@ public:
 
     MCNAPI ::std::optional<::JumpAroundTargetGoal::Jump>
     _calculateOptimalJumpVector(::Vec3 const& targetPosition) const;
+
+#if defined(LL_PLAT_A)
+    MCNAPI ::std::optional<::BlockPos> _snapToSurface(::Vec3 const& targetPosition) const;
+#endif
+    // NOLINTEND
+
+public:
+    // special member functions without symbols
+    // NOLINTBEGIN
+    explicit JumpAroundTargetGoal(::Mob&);
+    // NOLINTEND
+
+public:
+    // prevent constructor by default
+    // NOLINTBEGIN
+    JumpAroundTargetGoal& operator=(JumpAroundTargetGoal const&);
+    JumpAroundTargetGoal();
+    JumpAroundTargetGoal(JumpAroundTargetGoal const&);
     // NOLINTEND
 
 public:
     // constructor thunks
     // NOLINTBEGIN
-    MCNAPI void* $ctor(::Mob& mob, ::std::string name, ::GoalId const& goalId);
+    MCNAPI void* $constructor(::Mob& mob, ::std::string name, ::GoalId const& goalId);
+    // NOLINTEND
+
+public:
+    // destructor thunk
+    // NOLINTBEGIN
+#if defined(LL_PLAT_A)
+    MCNAPI void $destructor();
+#endif
     // NOLINTEND
 
 public:
@@ -125,7 +147,13 @@ public:
     MCNAPI bool $canBeInterrupted();
 
     MCNAPI void $appendDebugInfo(::std::string& str) const;
+    // NOLINTEND
 
-
+public:
+    // vftables
+    // NOLINTBEGIN
+#if defined(LL_PLAT_A)
+    MCNAPI static void** $vftable();
+#endif
     // NOLINTEND
 };

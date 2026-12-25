@@ -4,6 +4,10 @@
 
 namespace Realms {
 
-enum class PlayerRole : int {};
+enum class PlayerRole : int {
+    Player = 0,
+    Admin  = 1,
+    Owner  = 2,
+};
 
 }

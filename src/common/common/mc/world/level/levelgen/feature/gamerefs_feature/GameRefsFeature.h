@@ -17,3 +17,11 @@ struct GameRefs<IFeature> {
     using WeakStorage        = WeakStorageFeature;
     using StackRef           = IFeature;
 };
+
+template <>
+struct GameRefs<IFeature const> {
+    using OwnerStorage       = OwnerStorageFeature;
+    using StackResultStorage = StackResultStorageFeature;
+    using WeakStorage        = WeakStorageFeature;
+    using StackRef           = IFeature const;
+};

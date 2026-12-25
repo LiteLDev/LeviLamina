@@ -13,10 +13,10 @@ class IContentKeyProvider;
 class ILevelListCache;
 class WorldTemplateManager;
 class WorldTemplateProvider;
-struct LevelSummary;
-struct WorldTemplateInfo;
 namespace Social { class IUserManager; }
 namespace World { struct WorldID; }
+struct LevelSummary;
+struct WorldTemplateInfo;
 // clang-format on
 
 namespace World {
@@ -25,24 +25,18 @@ class WorldTemplateHandler : public ::World::IWorldTemplateHandler {
 public:
     // member variables
     // NOLINTBEGIN
-    ::ll::TypedStorage<8, 8, ::std::unique_ptr<::WorldTemplateProvider>>                  mWorldTemplateProvider;
-    ::ll::TypedStorage<8, 8, ::ILevelListCache&>                                          mLevelListCache;
-    ::ll::TypedStorage<8, 8, ::Social::IUserManager&>                                     mUserManager;
-    ::ll::TypedStorage<8, 24, ::Bedrock::NotNullNonOwnerPtr<::IContentKeyProvider const>> mKeyProvider;
-    ::ll::TypedStorage<8, 24, ::Bedrock::NotNullNonOwnerPtr<::FileArchiver>>              mFileArchiver;
-    ::ll::TypedStorage<8, 24, ::Bedrock::NotNullNonOwnerPtr<::WorldTemplateManager>>      mWorldTemplateManager;
+    ::std::unique_ptr<::WorldTemplateProvider>                 mWorldTemplateProvider;
+    ::ILevelListCache&                                         mLevelListCache;
+    ::Social::IUserManager&                                    mUserManager;
+    ::Bedrock::NotNullNonOwnerPtr<::IContentKeyProvider const> mKeyProvider;
+    ::Bedrock::NotNullNonOwnerPtr<::FileArchiver>              mFileArchiver;
+    ::Bedrock::NotNullNonOwnerPtr<::WorldTemplateManager>      mWorldTemplateManager;
     // NOLINTEND
-
-public:
-    // prevent constructor by default
-    WorldTemplateHandler& operator=(WorldTemplateHandler const&);
-    WorldTemplateHandler(WorldTemplateHandler const&);
-    WorldTemplateHandler();
 
 public:
     // virtual functions
     // NOLINTBEGIN
-    virtual ~WorldTemplateHandler() /*override*/ = default;
+    virtual ~WorldTemplateHandler() /*override*/;
 
     virtual void loadTemplate(
         ::std::string const&                                                                            templateId,
@@ -55,6 +49,34 @@ public:
     virtual bool isTemplateExportEnabled() const /*override*/;
 
     virtual ::std::vector<::std::unique_ptr<::WorldTemplateInfo const>> const& getLocalTemplates() const /*override*/;
+    // NOLINTEND
+
+public:
+    // special member functions without symbols
+    // NOLINTBEGIN
+    WorldTemplateHandler(
+        ::ILevelListCache&,
+        ::Social::IUserManager&,
+        ::Bedrock::NotNullNonOwnerPtr<::IContentKeyProvider const> const&,
+        ::Bedrock::NotNullNonOwnerPtr<::FileArchiver> const&,
+        ::Bedrock::NotNullNonOwnerPtr<::WorldTemplateManager> const&
+    );
+    // NOLINTEND
+
+public:
+    // prevent constructor by default
+    // NOLINTBEGIN
+    WorldTemplateHandler& operator=(WorldTemplateHandler const&);
+    WorldTemplateHandler();
+    WorldTemplateHandler(WorldTemplateHandler const&);
+    // NOLINTEND
+
+public:
+    // destructor thunk
+    // NOLINTBEGIN
+#if defined(LL_PLAT_A)
+    MCNAPI void $destructor();
+#endif
     // NOLINTEND
 
 public:
@@ -71,6 +93,14 @@ public:
     MCNAPI bool $isTemplateExportEnabled() const;
 
     MCNAPI ::std::vector<::std::unique_ptr<::WorldTemplateInfo const>> const& $getLocalTemplates() const;
+    // NOLINTEND
+
+public:
+    // vftables
+    // NOLINTBEGIN
+#if defined(LL_PLAT_A)
+    MCNAPI static void** $vftable();
+#endif
     // NOLINTEND
 };
 

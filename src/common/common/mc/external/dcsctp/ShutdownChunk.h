@@ -5,11 +5,13 @@
 // auto generated inclusion list
 #include "mc/external/dcsctp/Chunk.h"
 #include "mc/external/dcsctp/TLVTrait.h"
-#include "mc/external/webrtc/ArrayView.h"
 
 // auto generated forward declare list
 // clang-format off
+namespace dcsctp { class TSNTag; }
 namespace dcsctp { struct ShutdownChunkConfig; }
+namespace webrtc { template <typename T0, ::std::ptrdiff_t T1> class ArrayView; }
+namespace webrtc { template <typename T0, typename T1> class StrongAlias; }
 // clang-format on
 
 namespace dcsctp {
@@ -18,14 +20,8 @@ class ShutdownChunk : public ::dcsctp::Chunk, public ::dcsctp::TLVTrait<::dcsctp
 public:
     // member variables
     // NOLINTBEGIN
-    ::ll::UntypedStorage<4, 4> mUnk94ed78;
+    ::ll::UntypedStorage<4, 4> mUnkbafd10;
     // NOLINTEND
-
-public:
-    // prevent constructor by default
-    ShutdownChunk& operator=(ShutdownChunk const&);
-    ShutdownChunk(ShutdownChunk const&);
-    ShutdownChunk();
 
 public:
     // virtual functions
@@ -35,6 +31,20 @@ public:
     virtual ::std::string ToString() const /*override*/;
 
     virtual ~ShutdownChunk() /*override*/ = default;
+    // NOLINTEND
+
+public:
+    // special member functions without symbols
+    // NOLINTBEGIN
+    explicit ShutdownChunk(::webrtc::StrongAlias<::dcsctp::TSNTag, uint>);
+    // NOLINTEND
+
+public:
+    // prevent constructor by default
+    // NOLINTBEGIN
+    ShutdownChunk& operator=(ShutdownChunk const&);
+    ShutdownChunk();
+    ShutdownChunk(ShutdownChunk const&);
     // NOLINTEND
 
 public:
@@ -49,8 +59,6 @@ public:
     MCNAPI void $SerializeTo(::std::vector<uchar>& out) const;
 
     MCNAPI ::std::string $ToString() const;
-
-
     // NOLINTEND
 
 public:

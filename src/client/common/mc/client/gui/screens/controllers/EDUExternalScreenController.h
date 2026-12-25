@@ -20,13 +20,15 @@ public:
 public:
     // member variables
     // NOLINTBEGIN
-    ::ll::TypedStorage<8, 64, ::std::function<uint64()>> mWorldCountCallback;
-    ::ll::TypedStorage<8, 64, ::std::function<void()>>   mStorageLocationChangedCallback;
+    ::std::function<uint64()> mWorldCountCallback;
+    ::std::function<void()>   mStorageLocationChangedCallback;
     // NOLINTEND
 
 public:
-    // prevent constructor by default
-    EduExternalScreenController();
+    // virtual functions
+    // NOLINTBEGIN
+    virtual ~EduExternalScreenController() /*override*/ = default;
+    // NOLINTEND
 
 public:
     // member functions
@@ -39,12 +41,36 @@ public:
     // NOLINTEND
 
 public:
+    // prevent constructor by default
+    // NOLINTBEGIN
+    EduExternalScreenController();
+    // NOLINTEND
+
+public:
     // constructor thunks
     // NOLINTBEGIN
-    MCNAPI void* $ctor(
+    MCNAPI void* $constructor(
         ::std::shared_ptr<::MinecraftScreenModel> model,
         ::std::function<void()>                   storageLocationChangedCallback,
         ::std::function<uint64()>                 worldCountCallback
     );
+    // NOLINTEND
+
+public:
+    // destructor thunk
+    // NOLINTBEGIN
+#if defined(LL_PLAT_A)
+    MCNAPI void $destructor();
+#endif
+    // NOLINTEND
+
+public:
+    // vftables
+    // NOLINTBEGIN
+#if defined(LL_PLAT_A)
+    MCNAPI static void** $vftable();
+
+    MCNAPI static void** $vftableForEnableNonOwnerReferences();
+#endif
     // NOLINTEND
 };

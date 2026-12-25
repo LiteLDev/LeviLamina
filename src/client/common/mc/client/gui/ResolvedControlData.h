@@ -14,9 +14,9 @@ struct ResolvedControlData {
 public:
     // member variables
     // NOLINTBEGIN
-    ::ll::TypedStorage<8, 32, ::std::string>                                        conrolName;
-    ::ll::TypedStorage<8, 24, ::std::vector<::UI::Resources::ResolvedTextureData>>  textures;
-    ::ll::TypedStorage<8, 24, ::std::vector<::UI::Resources::ResolvedPropertyData>> proeprties;
+    ::std::string                                        conrolName;
+    ::std::vector<::UI::Resources::ResolvedTextureData>  textures;
+    ::std::vector<::UI::Resources::ResolvedPropertyData> proeprties;
     // NOLINTEND
 
 public:
@@ -28,7 +28,7 @@ public:
 public:
     // destructor thunk
     // NOLINTBEGIN
-    MCNAPI void $dtor();
+    MCNAPI void $destructor();
     // NOLINTEND
 };
 

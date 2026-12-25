@@ -11,39 +11,60 @@ class Matrix {
 public:
     // member variables
     // NOLINTBEGIN
-    ::ll::TypedStorage<4, 64, ::glm::mat4x4> _m;
+    ::glm::mat4x4 _m;
     // NOLINTEND
 
-#ifdef LL_PLAT_S
-#else // LL_PLAT_C
-public:
-    // prevent constructor by default
-    Matrix();
-
-#endif
 public:
     // member functions
     // NOLINTBEGIN
-#ifdef LL_PLAT_C
+#if defined(LL_PLAT_A)
+    MCNAPI Matrix();
+
+    MCNAPI explicit Matrix(::glm::qua<float> const& q);
+#endif
+
+#if !defined(LL_PLAT_S)
     MCNAPI Matrix(::glm::vec4 const& row0, ::glm::vec4 const& row1, ::glm::vec4 const& row2, ::glm::vec4 const& row3);
 
     MCNAPI bool operator==(::Matrix const& rhs) const;
 
-    MCNAPI void rotate(float a, ::glm::vec3 const& axis);
+    LL_PLATVAL_CA(MCAPI, MCNAPI) void rotate(float a, float x, float y, float z);
 
-    MCAPI void rotate(float a, float x, float y, float z);
+    MCNAPI void rotate(float a, ::glm::vec3 const& axis);
 #endif
 
     MCNAPI void rotateXYZ(::Vec3 const& rotation);
 
-#ifdef LL_PLAT_C
-    MCAPI void scale(float x);
+#if !defined(LL_PLAT_S)
+    LL_PLATVAL_CA(MCAPI, MCNAPI) void scale(float x);
 
-    MCAPI void scale(float x, float y, float z);
+    LL_PLATVAL_CA(MCAPI, MCNAPI) void scale(float x, float y, float z);
 
-    MCAPI void translate(::glm::vec3 const& t);
+    LL_PLATVAL_CA(MCAPI, MCNAPI) void translate(float x, float y, float z);
 
-    MCAPI void translate(float x, float y, float z);
+    LL_PLATVAL_CA(MCAPI, MCNAPI) void translate(::glm::vec3 const& t);
+
+    MCNAPI ::Matrix& operator=(::Matrix const&);
+#endif
+    // NOLINTEND
+
+public:
+    // special member functions without symbols
+    // NOLINTBEGIN
+#if !defined(LL_PLAT_A)
+    Matrix() = default;
+#endif
+
+    explicit Matrix(::glm::mat4x4 const&);
+
+#if !defined(LL_PLAT_A)
+    explicit Matrix(::glm::qua<float> const& q);
+#endif
+
+    explicit Matrix(::glm::vec3 const&);
+
+#if defined(LL_PLAT_S)
+    Matrix(::glm::vec4 const& row0, ::glm::vec4 const& row1, ::glm::vec4 const& row2, ::glm::vec4 const& row3);
 #endif
     // NOLINTEND
 
@@ -56,9 +77,15 @@ public:
 public:
     // constructor thunks
     // NOLINTBEGIN
-#ifdef LL_PLAT_C
+#if defined(LL_PLAT_A)
+    MCNAPI void* $constructor();
+
+    MCNAPI void* $constructor(::glm::qua<float> const& q);
+#endif
+
+#if !defined(LL_PLAT_S)
     MCNAPI void*
-    $ctor(::glm::vec4 const& row0, ::glm::vec4 const& row1, ::glm::vec4 const& row2, ::glm::vec4 const& row3);
+    $constructor(::glm::vec4 const& row0, ::glm::vec4 const& row1, ::glm::vec4 const& row2, ::glm::vec4 const& row3);
 #endif
     // NOLINTEND
 };

@@ -8,7 +8,7 @@ struct MemoryPageInfo {
 public:
     // member variables
     // NOLINTBEGIN
-    ::ll::TypedStorage<8, 8, uint64> mExecutableBytes;
+    uint64 mExecutableBytes;
     // NOLINTEND
 };
 

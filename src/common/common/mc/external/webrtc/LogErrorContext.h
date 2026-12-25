@@ -4,13 +4,12 @@
 
 namespace webrtc {
 
-enum class LogErrorContext : int {
-    // bitfield representation
-    None    = 0,
-    Errno   = 1 << 0,
-    En      = 1 << 0,
-    Hresult = 1 << 1,
-    Hr      = 1 << 1,
+enum class LogErrorContext : LL_PLATVAL_CA(int, uint){
+    ERRCTX_NONE    = 0,
+    ERRCTX_ERRNO   = 1,
+    ERRCTX_HRESULT = 2,
+    ERRCTX_EN      = 1,
+    ERRCTX_HR      = 2,
 };
 
 }

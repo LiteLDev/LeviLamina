@@ -8,9 +8,9 @@ struct CompressedBlockInfo {
 public:
     // member variables
     // NOLINTBEGIN
-    ::ll::TypedStorage<4, 4, uint>   width;
-    ::ll::TypedStorage<4, 4, uint>   height;
-    ::ll::TypedStorage<8, 8, uint64> sizeInBytes;
+    uint   width;
+    uint   height;
+    uint64 sizeInBytes;
     // NOLINTEND
 };
 

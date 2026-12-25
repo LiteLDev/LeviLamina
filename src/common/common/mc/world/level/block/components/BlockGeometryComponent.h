@@ -11,7 +11,9 @@
 // clang-format off
 class BlockState;
 class BlockType;
-struct BlockGeometryDescription;
+#if defined(LL_PLAT_A)
+class ExpressionNode;
+#endif
 namespace ClientBlockPipeline { struct BlockSchematic; }
 // clang-format on
 
@@ -25,11 +27,16 @@ public:
     // clang-format on
 
     // BlockGeometryComponent inner types define
+    using Renderer = ::std::variant<
+        ::BlockGeometryComponent::DefaultRenderer,
+        ::BlockGeometryComponent::DefaultPlusEmbeddedRenderer,
+        ::BlockGeometryComponent::DefaultPlusExtraBlockRenderer>;
+
     struct DefaultPlusEmbeddedRenderer {
     public:
         // member variables
         // NOLINTBEGIN
-        ::ll::TypedStorage<4, 64, ::Matrix> mTransformationMatrix;
+        ::Matrix mTransformationMatrix;
         // NOLINTEND
     };
 
@@ -37,55 +44,39 @@ public:
     public:
         // member variables
         // NOLINTBEGIN
-        ::ll::TypedStorage<4, 64, ::Matrix> mTransformationMatrix;
+        ::Matrix mTransformationMatrix;
         // NOLINTEND
     };
 
     struct DefaultRenderer {};
 
-    using Renderer = ::std::variant<
-        ::BlockGeometryComponent::DefaultRenderer,
-        ::BlockGeometryComponent::DefaultPlusEmbeddedRenderer,
-        ::BlockGeometryComponent::DefaultPlusExtraBlockRenderer>;
-
 public:
     // member variables
     // NOLINTBEGIN
-    ::ll::TypedStorage<8, 48, ::HashedString>                                           mGeometryName;
-    ::ll::TypedStorage<8, 16, ::std::shared_ptr<::ClientBlockPipeline::BlockSchematic>> mBlockSchematic;
-    ::ll::TypedStorage<1, 1, bool>                                                      mNeedsLegacyTopRotation;
-    ::ll::TypedStorage<1, 1, bool>                                                      mUseBlockTypeLightAbsorption;
-    ::ll::TypedStorage<1, 1, bool>                                                      mIsFullBlock;
-    ::ll::TypedStorage<1, 1, bool>                                                      mIgnoreGeometryForIsSolid;
-    ::ll::TypedStorage<1, 1, bool>                                                      mIsFullBlockV1;
-    ::ll::TypedStorage<8, 48, ::HashedString>                                           mCullingLayer;
-    ::ll::TypedStorage<8, 16, ::std::shared_ptr<::BlockGeometryDescription::SharedInitializationData>>
-                                                                                mSharedInitializationData;
-    ::ll::TypedStorage<8, 24, ::std::variant<bool, ::std::set<::HashedString>>> mUVsLocked;
-    ::ll::TypedStorage<
-        4,
-        68,
-        ::std::variant<
-            ::BlockGeometryComponent::DefaultRenderer,
-            ::BlockGeometryComponent::DefaultPlusEmbeddedRenderer,
-            ::BlockGeometryComponent::DefaultPlusExtraBlockRenderer>>
-                                                  mRenderer;
-    ::ll::TypedStorage<8, 8, ::BlockState const*> mNWayVisualRotationStateX;
-    ::ll::TypedStorage<8, 8, ::BlockState const*> mNWayVisualRotationStateY;
-    ::ll::TypedStorage<8, 8, ::BlockState const*> mNWayVisualRotationStateZ;
+    ::HashedString                                                          mGeometryName;
+    ::std::shared_ptr<::ClientBlockPipeline::BlockSchematic>                mBlockSchematic;
+    bool                                                                    mNeedsLegacyTopRotation;
+    bool                                                                    mUseBlockTypeLightAbsorption;
+    bool                                                                    mIsFullBlock;
+    bool                                                                    mIgnoreGeometryForIsSolid;
+    bool                                                                    mIsFullBlockV1;
+    ::HashedString                                                          mCullingLayer;
+    ::std::shared_ptr<::BlockGeometryDescription::SharedInitializationData> mSharedInitializationData;
+    ::std::variant<bool, ::std::set<::HashedString>>                        mUVsLocked;
+    ::std::variant<
+        ::BlockGeometryComponent::DefaultRenderer,
+        ::BlockGeometryComponent::DefaultPlusEmbeddedRenderer,
+        ::BlockGeometryComponent::DefaultPlusExtraBlockRenderer>
+                        mRenderer;
+    ::BlockState const* mNWayVisualRotationStateX;
+    ::BlockState const* mNWayVisualRotationStateY;
+    ::BlockState const* mNWayVisualRotationStateZ;
     // NOLINTEND
 
-#ifdef LL_PLAT_S
-public:
-    // prevent constructor by default
-    BlockGeometryComponent();
-
-#else // LL_PLAT_C
-#endif
 public:
     // member functions
     // NOLINTBEGIN
-#ifdef LL_PLAT_C
+#if !defined(LL_PLAT_S)
     MCNAPI BlockGeometryComponent();
 #endif
 
@@ -94,26 +85,58 @@ public:
     MCNAPI
     BlockGeometryComponent(::BlockGeometryDescription const& blockGeometryDescription, ::BlockType const* blockType);
 
-    MCNAPI ::BlockGeometryComponent& operator=(::BlockGeometryComponent const&);
-
     MCNAPI ~BlockGeometryComponent();
+
+#if defined(LL_PLAT_A)
+    MCNAPI ::std::map<::std::string, ::ExpressionNode> const& getBoneVisibilities() const;
+
+    MCNAPI ::HashedString const& getCullingLayer() const;
+
+    MCNAPI ::HashedString const& getCullingName() const;
+
+    MCNAPI ::BlockState const* getNWayVisualRotationStateX() const;
+
+    MCNAPI ::BlockState const* getNWayVisualRotationStateY() const;
+
+    MCNAPI ::BlockState const* getNWayVisualRotationStateZ() const;
+
+    MCNAPI bool hasLockedUVs() const;
+
+    MCNAPI bool hasNWayVisualRotation() const;
+
+    MCNAPI bool ignoreGeometryForIsSolid() const;
+
+    MCNAPI bool isFullBlock() const;
+
+    MCNAPI bool isFullBlockV1() const;
+#endif
+
+    MCNAPI ::BlockGeometryComponent& operator=(::BlockGeometryComponent const&);
+    // NOLINTEND
+
+public:
+    // special member functions without symbols
+    // NOLINTBEGIN
+#if defined(LL_PLAT_S)
+    BlockGeometryComponent() = default;
+#endif
     // NOLINTEND
 
 public:
     // constructor thunks
     // NOLINTBEGIN
-#ifdef LL_PLAT_C
-    MCNAPI void* $ctor();
+#if !defined(LL_PLAT_S)
+    MCNAPI void* $constructor();
 #endif
 
-    MCNAPI void* $ctor(::BlockGeometryComponent const& other);
+    MCNAPI void* $constructor(::BlockGeometryComponent const& other);
 
-    MCNAPI void* $ctor(::BlockGeometryDescription const& blockGeometryDescription, ::BlockType const* blockType);
+    MCNAPI void* $constructor(::BlockGeometryDescription const& blockGeometryDescription, ::BlockType const* blockType);
     // NOLINTEND
 
 public:
     // destructor thunk
     // NOLINTBEGIN
-    MCNAPI void $dtor();
+    MCNAPI void $destructor();
     // NOLINTEND
 };

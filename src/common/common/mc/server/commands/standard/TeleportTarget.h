@@ -15,20 +15,36 @@ class TeleportTarget {
 public:
     // member variables
     // NOLINTBEGIN
-    ::ll::TypedStorage<4, 12, ::std::optional<::Vec2>>                    mRotation;
-    ::ll::TypedStorage<4, 28, ::std::optional<::TeleportData>>            mData;
-    ::ll::TypedStorage<8, 8, ::std::unique_ptr<::ChangeDimensionRequest>> mChangeRequest;
+    ::std::optional<::Vec2>                     mRotation;
+    ::std::optional<::TeleportData>             mData;
+    ::std::unique_ptr<::ChangeDimensionRequest> mChangeRequest;
     // NOLINTEND
 
 public:
     // member functions
     // NOLINTBEGIN
-    MCNAPI ~TeleportTarget();
+    LL_PLATVAL_CA(MCNAPI, MCAPI) ~TeleportTarget();
+    // NOLINTEND
+
+public:
+    // special member functions without symbols
+    // NOLINTBEGIN
+    TeleportTarget() = default;
+
+    TeleportTarget(::TeleportTarget const&) = default;
+
+    TeleportTarget(::TeleportTarget&&) = default;
+    // NOLINTEND
+
+public:
+    // prevent constructor by default
+    // NOLINTBEGIN
+    TeleportTarget& operator=(TeleportTarget const&);
     // NOLINTEND
 
 public:
     // destructor thunk
     // NOLINTBEGIN
-    MCNAPI void $dtor();
+    LL_PLATVAL_CA(MCNAPI, MCAPI) void $destructor();
     // NOLINTEND
 };

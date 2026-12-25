@@ -24,6 +24,14 @@ public:
         /*override*/;
 
     virtual ::mce::Color get(::Block const&) const /*override*/;
+
+    virtual ~WhiteTessellationPolicy() /*override*/ = default;
+    // NOLINTEND
+
+public:
+    // special member functions without symbols
+    // NOLINTBEGIN
+    WhiteTessellationPolicy() = default;
     // NOLINTEND
 
 public:
@@ -32,6 +40,14 @@ public:
     MCNAPI ::mce::Color $get(::Block const&, ::BlockSource&, ::BlockPos const&, ::BiomeTintCache const*) const;
 
     MCNAPI ::mce::Color $get(::Block const&) const;
+    // NOLINTEND
+
+public:
+    // vftables
+    // NOLINTBEGIN
+#if defined(LL_PLAT_A)
+    MCNAPI static void** $vftable();
+#endif
     // NOLINTEND
 };
 

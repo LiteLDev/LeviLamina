@@ -9,13 +9,13 @@ struct TextDataPayload {
 public:
     // member variables
     // NOLINTBEGIN
-    ::ll::TypedStorage<8, 32, ::std::string>                 mText;
-    ::ll::TypedStorage<1, 1, bool>                           mUseRotation;
-    ::ll::TypedStorage<4, 20, ::std::optional<::mce::Color>> mBackgroundColor;
-    ::ll::TypedStorage<4, 4, float>                          mLineGapHeight;
-    ::ll::TypedStorage<1, 1, bool>                           mDepthTest;
-    ::ll::TypedStorage<1, 1, bool>                           mShowBackface;
-    ::ll::TypedStorage<1, 1, bool>                           mShowTextBackface;
+    ::std::string                 mText;
+    bool                          mUseRotation;
+    ::std::optional<::mce::Color> mBackgroundColor;
+    float                         mLineGapHeight;
+    bool                          mDepthTest;
+    bool                          mShowBackface;
+    bool                          mShowTextBackface;
     // NOLINTEND
 
 public:

@@ -6,9 +6,9 @@
 #include "mc/client/gui/DirtyFlag.h"
 #include "mc/client/gui/GameEventNotification.h"
 #include "mc/client/gui/ProgressContentType.h"
+#include "mc/client/gui/ProgressHandler.h"
 #include "mc/client/gui/SceneType.h"
 #include "mc/client/gui/screens/controllers/MinecraftScreenController.h"
-#include "mc/deps/application/common/utility/ScopedCPUBoost.h"
 #include "mc/deps/core/utility/BasicTimer.h"
 #include "mc/deps/core/utility/NonOwnerPointer.h"
 #include "mc/network/packet/ResourcePackResponse.h"
@@ -20,7 +20,6 @@ class ContentView;
 class IContentManagerContext;
 class MinecraftScreenModel;
 class PerfProgressScreenTimer;
-class ProgressHandler;
 namespace Json { class Value; }
 namespace Progress { class ProgressTips; }
 // clang-format on
@@ -28,68 +27,66 @@ namespace Progress { class ProgressTips; }
 class ProgressScreenController : public ::MinecraftScreenController {
 public:
     // ProgressScreenController inner types define
+#if defined(LL_PLAT_C)
     using ProgressDurationPair = ::std::pair<::std::string, float>;
+#endif
 
 public:
     // member variables
     // NOLINTBEGIN
-    ::ll::TypedStorage<1, 1, bool const>                                          mSendProgressTelem;
-    ::ll::TypedStorage<8, 8, ::std::chrono::steady_clock::time_point>             mProgressHandlerStartTime;
-    ::ll::TypedStorage<8, 24, ::std::vector<::std::pair<::std::string, float>>>   mProgressHandlerTimes;
-    ::ll::TypedStorage<1, 1, bool>                                                mInitiated;
-    ::ll::TypedStorage<1, 1, bool>                                                mNext;
-    ::ll::TypedStorage<1, 1, bool>                                                mForceRenderBelow;
-    ::ll::TypedStorage<4, 4, float>                                               mBackgroundFillAlpha;
-    ::ll::TypedStorage<8, 8, int64>                                               mLocatingStartTime;
-    ::ll::TypedStorage<8, 32, ::std::string>                                      mCalledFrom;
-    ::ll::TypedStorage<8, 8, ::std::unique_ptr<::ProgressHandler>>                mProgressHandler;
-    ::ll::TypedStorage<8, 40, ::std::deque<::std::unique_ptr<::ProgressHandler>>> mProgressHandlerList;
-    ::ll::TypedStorage<4, 4, float>                                       mAccumulatedProgressPercentageForHandlers;
-    ::ll::TypedStorage<4, 4, int>                                         mTotalNumberOfProgressHandlers;
-    ::ll::TypedStorage<8, 8, ::std::unique_ptr<::IContentManagerContext>> mContentManagerContext;
-    ::ll::TypedStorage<8, 8, ::ContentView*>                              mRealmsContentView;
-    ::ll::TypedStorage<8, 24, ::Bedrock::NotNullNonOwnerPtr<::Progress::ProgressTips>> mProgressTips;
-    ::ll::TypedStorage<8, 80, ::BasicTimer>                                            mLoadingTitleTimer;
-    ::ll::TypedStorage<4, 4, int>                                                      mLoadingTitleSuffixIndex;
-    ::ll::TypedStorage<1, 1, bool>                                                     mUseLoadingTipMessage;
-    ::ll::TypedStorage<1, 1, bool>                                                     mRealmsPlusExpired;
-    ::ll::TypedStorage<1, 1, bool>                                                     mHasLoadedProgressMessages;
-    ::ll::TypedStorage<1, 1, bool>                                                     mCurrentMessageIsRealms;
-    ::ll::TypedStorage<1, 1, bool>                                                     mIsRealmsScreen;
-    ::ll::TypedStorage<8, 32, ::std::string>                                           mCurrentProgressMessage;
-    ::ll::TypedStorage<4, 4, float>                                                    mCustomObfuscateTime;
-    ::ll::TypedStorage<8, 8, int64>                                                    mLastProgressMessageUpdate;
-    ::ll::TypedStorage<8, 8, int64 const>                                              mProgressMessageInterval;
-    ::ll::TypedStorage<8, 8, int64>                         mLastAudioProgressNotificationUpdate;
-    ::ll::TypedStorage<1, 1, bool>                          mResourcePackPacketReceived;
-    ::ll::TypedStorage<8, 24, ::std::vector<::std::string>> mRequiredPackList;
-    ::ll::TypedStorage<8, 24, ::std::vector<::std::string>> mOptionalPackList;
-    ::ll::TypedStorage<8, 32, ::std::vector<bool>>          mOptionalPackSelected;
-    ::ll::TypedStorage<8, 32, ::ScopedCPUBoost>             mCPUBoost;
-    ::ll::TypedStorage<1, 1, bool>                          mHasTicked;
-    ::ll::TypedStorage<1, 1, bool>                          mIsCancellable;
-    ::ll::TypedStorage<1, 1, bool>                          mAllowSmallDownloads;
-    ::ll::TypedStorage<1, 1, bool>                          mPrecachedGameplayScreens;
-    ::ll::TypedStorage<1, 1, bool>                          mDisconnectScreenDisplayed;
-    ::ll::TypedStorage<4, 4, ::ProgressContentType>         mProgressContentType;
-    ::ll::TypedStorage<4, 4, ::GameType>                    mGameType;
-    ::ll::TypedStorage<1, 1, ::ResourcePackResponse>        mLastUserChoiceDownloadResponse;
-    ::ll::TypedStorage<1, 1, bool>                          mLastUserChoiceOptionalPacks;
-    ::ll::TypedStorage<1, 1, bool>                          mLastUserChoiceForceServerPacks;
-    ::ll::TypedStorage<1, 1, bool>                          mDownloadAlreadyConfirmedByUser;
-    ::ll::TypedStorage<1, 1, bool>                          mCurrentlyShowAddonWarning;
-    ::ll::TypedStorage<1, 1, bool>                          mServerJoined;
-    ::ll::TypedStorage<8, 16, ::gsl::not_null<::std::shared_ptr<::PerfProgressScreenTimer>>> mScreenTimer;
+    bool const                                                    mSendProgressTelem;
+    ::std::chrono::steady_clock::time_point                       mProgressHandlerStartTime;
+    ::std::vector<::std::pair<::std::string, float>>              mProgressHandlerTimes;
+    bool                                                          mInitiated;
+    bool                                                          mNext;
+    bool                                                          mForceRenderBelow;
+    float                                                         mBackgroundFillAlpha;
+    int64                                                         mLocatingStartTime;
+    ::std::string                                                 mCalledFrom;
+    ::std::unique_ptr<::ProgressHandler>                          mProgressHandler;
+    ::std::deque<::std::unique_ptr<::ProgressHandler>>            mProgressHandlerList;
+    float                                                         mAccumulatedProgressPercentageForHandlers;
+    int                                                           mTotalNumberOfProgressHandlers;
+    ::std::unique_ptr<::IContentManagerContext>                   mContentManagerContext;
+    ::ContentView*                                                mRealmsContentView;
+    ::Bedrock::NotNullNonOwnerPtr<::Progress::ProgressTips>       mProgressTips;
+    ::BasicTimer                                                  mLoadingTitleTimer;
+    int                                                           mLoadingTitleSuffixIndex;
+    bool                                                          mUseLoadingTipMessage;
+    bool                                                          mRealmsPlusExpired;
+    bool                                                          mHasLoadedProgressMessages;
+    bool                                                          mCurrentMessageIsRealms;
+    bool                                                          mIsRealmsScreen;
+    ::std::string                                                 mCurrentProgressMessage;
+    float                                                         mCustomObfuscateTime;
+    int64                                                         mLastProgressMessageUpdate;
+    int64 const                                                   mProgressMessageInterval;
+    int64                                                         mLastAudioProgressNotificationUpdate;
+    bool                                                          mResourcePackPacketReceived;
+    ::std::vector<::std::string>                                  mRequiredPackList;
+    ::std::vector<::std::string>                                  mOptionalPackList;
+    ::std::vector<bool>                                           mOptionalPackSelected;
+    ::ll::UntypedStorage<8, 32>                                   mCPUBoost;
+    bool                                                          mHasTicked;
+    bool                                                          mIsCancellable;
+    bool                                                          mAllowSmallDownloads;
+    bool                                                          mPrecachedGameplayScreens;
+    bool                                                          mDisconnectScreenDisplayed;
+    ::ProgressContentType                                         mProgressContentType;
+    ::GameType                                                    mGameType;
+    ::ResourcePackResponse                                        mLastUserChoiceDownloadResponse;
+    bool                                                          mLastUserChoiceOptionalPacks;
+    bool                                                          mLastUserChoiceForceServerPacks;
+    bool                                                          mDownloadAlreadyConfirmedByUser;
+    bool                                                          mCurrentlyShowAddonWarning;
+    bool                                                          mServerJoined;
+    ::gsl::not_null<::std::shared_ptr<::PerfProgressScreenTimer>> mScreenTimer;
     // NOLINTEND
-
-public:
-    // prevent constructor by default
-    ProgressScreenController();
 
 public:
     // virtual functions
     // NOLINTBEGIN
-    virtual ~ProgressScreenController() /*override*/ = default;
+    virtual ~ProgressScreenController() /*override*/;
 
     virtual void onCreation() /*override*/;
 
@@ -118,18 +115,7 @@ public:
 public:
     // member functions
     // NOLINTBEGIN
-    MCNAPI ProgressScreenController(
-        ::std::shared_ptr<::MinecraftScreenModel>               model,
-        ::std::string const&                                    calledFrom,
-        ::std::unique_ptr<::ProgressHandler>                    progressInterface,
-        ::Bedrock::NotNullNonOwnerPtr<::Progress::ProgressTips> progressTips,
-        bool                                                    sendsProgressTelemetry,
-        bool                                                    loadAssets,
-        bool                                                    forceRenderBelow,
-        bool                                                    isCancellable,
-        float                                                   backgroundFillAlpha
-    );
-
+#if defined(LL_PLAT_C)
     MCNAPI ProgressScreenController(
         ::std::shared_ptr<::MinecraftScreenModel>               model,
         ::std::string const&                                    calledFrom,
@@ -145,32 +131,82 @@ public:
         ::GameType                                              gameType,
         bool                                                    isCancellable
     );
+#endif
+
+#if defined(LL_PLAT_A)
+    MCNAPI ProgressScreenController(
+        ::std::shared_ptr<::MinecraftScreenModel>               model,
+        ::std::string const&                                    calledFrom,
+        ::std::deque<::std::unique_ptr<::ProgressHandler>>      progressInterfaces,
+        ::Bedrock::NotNullNonOwnerPtr<::Progress::ProgressTips> progressTips,
+        bool const                                              sendsProgressTelemetry,
+        bool const                                              loadAssets,
+        bool                                                    useLoadingTipMessage,
+        bool                                                    realmsPlusExpired,
+        bool                                                    allowSmallDownloads,
+        bool                                                    realmsProgressScreen,
+        ::ProgressContentType                                   contentType,
+        ::GameType                                              gameType,
+        bool                                                    isCancellable
+    );
+#endif
+
+#if defined(LL_PLAT_C)
+    MCNAPI ProgressScreenController(
+        ::std::shared_ptr<::MinecraftScreenModel>               model,
+        ::std::string const&                                    calledFrom,
+        ::std::unique_ptr<::ProgressHandler>                    progressInterface,
+        ::Bedrock::NotNullNonOwnerPtr<::Progress::ProgressTips> progressTips,
+        bool                                                    sendsProgressTelemetry,
+        bool                                                    loadAssets,
+        bool                                                    forceRenderBelow,
+        bool                                                    isCancellable,
+        float                                                   backgroundFillAlpha
+    );
+#endif
+
+#if defined(LL_PLAT_A)
+    MCNAPI ProgressScreenController(
+        ::std::shared_ptr<::MinecraftScreenModel>               model,
+        ::std::string const&                                    calledFrom,
+        ::std::unique_ptr<::ProgressHandler>                    progressInterface,
+        ::Bedrock::NotNullNonOwnerPtr<::Progress::ProgressTips> progressTips,
+        bool const                                              sendsProgressTelemetry,
+        bool const                                              loadAssets,
+        bool                                                    forceRenderBelow,
+        bool                                                    isCancellable,
+        float                                                   backgroundFillAlpha
+    );
+#endif
 
     MCNAPI bool _isInCancellableState() const;
 
     MCNAPI void _openConfirmationDialog();
 
-    MCNAPI void _setupProgressScreen(bool const loadAssets);
+#if defined(LL_PLAT_A)
+    MCNAPI void _registerEventHandlers();
+
+    MCNAPI void _registerProgressBindings();
+#endif
+
+#if defined(LL_PLAT_C)
+    MCNAPI void _setupProgressScreen(bool loadAssets);
+#endif
 
     MCNAPI void _updateProgressMessage(int64 const& timeNow, bool force);
     // NOLINTEND
 
 public:
+    // prevent constructor by default
+    // NOLINTBEGIN
+    ProgressScreenController();
+    // NOLINTEND
+
+public:
     // constructor thunks
     // NOLINTBEGIN
-    MCNAPI void* $ctor(
-        ::std::shared_ptr<::MinecraftScreenModel>               model,
-        ::std::string const&                                    calledFrom,
-        ::std::unique_ptr<::ProgressHandler>                    progressInterface,
-        ::Bedrock::NotNullNonOwnerPtr<::Progress::ProgressTips> progressTips,
-        bool                                                    sendsProgressTelemetry,
-        bool                                                    loadAssets,
-        bool                                                    forceRenderBelow,
-        bool                                                    isCancellable,
-        float                                                   backgroundFillAlpha
-    );
-
-    MCNAPI void* $ctor(
+#if defined(LL_PLAT_C)
+    MCNAPI void* $constructor(
         ::std::shared_ptr<::MinecraftScreenModel>               model,
         ::std::string const&                                    calledFrom,
         ::std::deque<::std::unique_ptr<::ProgressHandler>>      progressInterfaces,
@@ -185,6 +221,61 @@ public:
         ::GameType                                              gameType,
         bool                                                    isCancellable
     );
+#endif
+
+#if defined(LL_PLAT_A)
+    MCNAPI void* $constructor(
+        ::std::shared_ptr<::MinecraftScreenModel>               model,
+        ::std::string const&                                    calledFrom,
+        ::std::deque<::std::unique_ptr<::ProgressHandler>>      progressInterfaces,
+        ::Bedrock::NotNullNonOwnerPtr<::Progress::ProgressTips> progressTips,
+        bool const                                              sendsProgressTelemetry,
+        bool const                                              loadAssets,
+        bool                                                    useLoadingTipMessage,
+        bool                                                    realmsPlusExpired,
+        bool                                                    allowSmallDownloads,
+        bool                                                    realmsProgressScreen,
+        ::ProgressContentType                                   contentType,
+        ::GameType                                              gameType,
+        bool                                                    isCancellable
+    );
+#endif
+
+#if defined(LL_PLAT_C)
+    MCNAPI void* $constructor(
+        ::std::shared_ptr<::MinecraftScreenModel>               model,
+        ::std::string const&                                    calledFrom,
+        ::std::unique_ptr<::ProgressHandler>                    progressInterface,
+        ::Bedrock::NotNullNonOwnerPtr<::Progress::ProgressTips> progressTips,
+        bool                                                    sendsProgressTelemetry,
+        bool                                                    loadAssets,
+        bool                                                    forceRenderBelow,
+        bool                                                    isCancellable,
+        float                                                   backgroundFillAlpha
+    );
+#endif
+
+#if defined(LL_PLAT_A)
+    MCNAPI void* $constructor(
+        ::std::shared_ptr<::MinecraftScreenModel>               model,
+        ::std::string const&                                    calledFrom,
+        ::std::unique_ptr<::ProgressHandler>                    progressInterface,
+        ::Bedrock::NotNullNonOwnerPtr<::Progress::ProgressTips> progressTips,
+        bool const                                              sendsProgressTelemetry,
+        bool const                                              loadAssets,
+        bool                                                    forceRenderBelow,
+        bool                                                    isCancellable,
+        float                                                   backgroundFillAlpha
+    );
+#endif
+    // NOLINTEND
+
+public:
+    // destructor thunk
+    // NOLINTBEGIN
+#if defined(LL_PLAT_A)
+    MCNAPI void $destructor();
+#endif
     // NOLINTEND
 
 public:
@@ -198,11 +289,11 @@ public:
 
     MCNAPI ::ui::DirtyFlag $handleGameEventNotification(::ui::GameEventNotification notification);
 
-    MCAPI ::ui::DirtyFlag $tick();
+    LL_PLATVAL_SC(MCNAPI, MCAPI)::ui::DirtyFlag $tick();
 
     MCNAPI ::std::string $getAdditionalScreenInfo() const;
 
-    MCAPI void $addStaticScreenVars(::Json::Value& globalVars);
+    LL_PLATVAL_SC(MCNAPI, MCAPI) void $addStaticScreenVars(::Json::Value& globalVars);
 
     MCNAPI void $addEventProperties(::std::unordered_map<::std::string, ::std::string>& eventProperties) const;
 
@@ -211,5 +302,15 @@ public:
     MCNAPI bool $_getGamepadHelperVisible() const;
 
     MCNAPI ::std::string $_getButtonADescription();
+    // NOLINTEND
+
+public:
+    // vftables
+    // NOLINTBEGIN
+#if defined(LL_PLAT_A)
+    MCNAPI static void** $vftable();
+
+    MCNAPI static void** $vftableForEnableNonOwnerReferences();
+#endif
     // NOLINTEND
 };

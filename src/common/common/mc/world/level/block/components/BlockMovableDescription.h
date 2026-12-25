@@ -17,8 +17,8 @@ struct BlockMovableDescription : public ::BlockComponentDescription {
 public:
     // member variables
     // NOLINTBEGIN
-    ::ll::TypedStorage<1, 1, ::MovementType> mMovementType;
-    ::ll::TypedStorage<1, 1, ::StickyType>   mStickyType;
+    ::MovementType mMovementType;
+    ::StickyType   mStickyType;
     // NOLINTEND
 
 public:
@@ -29,6 +29,30 @@ public:
     virtual void initializeComponentFromCode(::BlockComponentStorage& blockComponentStorage) const /*override*/;
 
     virtual void initializeComponent(::BlockComponentStorage& blockComponentStorage) const /*override*/;
+
+    virtual ~BlockMovableDescription() /*override*/ = default;
+    // NOLINTEND
+
+public:
+    // member functions
+    // NOLINTBEGIN
+#if defined(LL_PLAT_A)
+    MCNAPI explicit BlockMovableDescription(::MovementType const movableType);
+
+    MCNAPI BlockMovableDescription(::MovementType const movableType, ::StickyType const stickyType);
+#endif
+    // NOLINTEND
+
+public:
+    // special member functions without symbols
+    // NOLINTBEGIN
+    BlockMovableDescription() = default;
+
+#if !defined(LL_PLAT_A)
+    explicit BlockMovableDescription(::MovementType movableType);
+
+    BlockMovableDescription(::MovementType movableType, ::StickyType stickyType);
+#endif
     // NOLINTEND
 
 public:
@@ -44,15 +68,24 @@ public:
     // NOLINTEND
 
 public:
+    // constructor thunks
+    // NOLINTBEGIN
+#if defined(LL_PLAT_A)
+    MCNAPI void* $constructor(::MovementType const movableType);
+
+    MCNAPI void* $constructor(::MovementType const movableType, ::StickyType const stickyType);
+#endif
+    // NOLINTEND
+
+public:
     // virtual function thunks
     // NOLINTBEGIN
-    MCAPI ::std::string const& $getName() const;
+    LL_PLATVAL_CA(MCAPI, MCNAPI)::std::string const& $getName() const;
 
-    MCFOLD void $initializeComponentFromCode(::BlockComponentStorage& blockComponentStorage) const;
+    LL_PLATVAL_CA(MCFOLD, MCNAPI)
+    void $initializeComponentFromCode(::BlockComponentStorage& blockComponentStorage) const;
 
-    MCFOLD void $initializeComponent(::BlockComponentStorage& blockComponentStorage) const;
-
-
+    LL_PLATVAL_CA(MCFOLD, MCNAPI) void $initializeComponent(::BlockComponentStorage& blockComponentStorage) const;
     // NOLINTEND
 
 public:

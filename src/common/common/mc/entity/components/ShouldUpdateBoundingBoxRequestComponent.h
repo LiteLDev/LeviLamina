@@ -17,25 +17,16 @@ public:
     public:
         // member variables
         // NOLINTBEGIN
-        ::ll::UntypedStorage<4, 8> mUnk5dc410;
+        ::ll::UntypedStorage<4, 8> mUnk210ffd;
         // NOLINTEND
-
-    public:
-        // prevent constructor by default
-        UpdateFromValue& operator=(UpdateFromValue const&);
-        UpdateFromValue(UpdateFromValue const&);
-        UpdateFromValue();
     };
 
 public:
     // member variables
     // NOLINTBEGIN
-    ::ll::TypedStorage<
-        4,
-        12,
-        ::std::variant<
-            ::ShouldUpdateBoundingBoxRequestComponent::UpdateFromDefinition,
-            ::ShouldUpdateBoundingBoxRequestComponent::UpdateFromValue>>
+    ::std::variant<
+        ::ShouldUpdateBoundingBoxRequestComponent::UpdateFromDefinition,
+        ::ShouldUpdateBoundingBoxRequestComponent::UpdateFromValue>
         mUpdate;
     // NOLINTEND
 };

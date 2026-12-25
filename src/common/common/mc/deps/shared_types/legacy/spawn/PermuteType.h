@@ -11,9 +11,9 @@ struct PermuteType {
 public:
     // member variables
     // NOLINTBEGIN
-    ::ll::TypedStorage<4, 4, int>                          mWeight;
-    ::ll::TypedStorage<4, 4, int>                          mMinGuaranteed;
-    ::ll::TypedStorage<8, 32, ::SharedTypes::Reference<1>> mEntityType;
+    int                                                   mWeight;
+    int                                                   mMinGuaranteed;
+    ::SharedTypes::Reference<(::SharedTypes::AssetType)1> mEntityType;
     // NOLINTEND
 };
 

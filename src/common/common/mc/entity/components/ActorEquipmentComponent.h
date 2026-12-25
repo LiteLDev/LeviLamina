@@ -11,7 +11,7 @@ struct ActorEquipmentComponent {
 public:
     // member variables
     // NOLINTBEGIN
-    ::ll::TypedStorage<8, 8, ::std::unique_ptr<::SimpleContainer>> mHand;
-    ::ll::TypedStorage<8, 8, ::std::unique_ptr<::SimpleContainer>> mArmor;
+    ::std::unique_ptr<::SimpleContainer> mHand;
+    ::std::unique_ptr<::SimpleContainer> mArmor;
     // NOLINTEND
 };

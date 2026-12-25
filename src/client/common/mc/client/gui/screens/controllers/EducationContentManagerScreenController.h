@@ -22,7 +22,6 @@ class EducationContentManagerScreenController : public ::MainMenuScreenControlle
 public:
     // EducationContentManagerScreenController inner types define
     enum class OptionalBehavior : uint {
-        // bitfield representation
         None                      = 1u << 0,
         AutoLaunchImportedItems   = 1u << 1,
         TrackTemplateInWorldSaves = 1u << 2,
@@ -31,36 +30,30 @@ public:
 
     using OnDownloadError = ::std::function<void()>;
 
-    using OnLaunchSucceeded = ::std::function<void()>;
-
     using OnLaunchFailed = ::std::function<void()>;
+
+    using OnLaunchSucceeded = ::std::function<void()>;
 
     using OnLevelDataConstructed = ::std::function<void(::LevelData&)>;
 
 public:
     // member variables
     // NOLINTBEGIN
-    ::ll::TypedStorage<8, 16, ::std::shared_ptr<::PlayScreenModel>>                       mPlayScreenModel;
-    ::ll::TypedStorage<8, 64, ::std::function<void()>>                                    mOnDownloadError;
-    ::ll::TypedStorage<1, 1, bool>                                                        mIsDownloadInProgress;
-    ::ll::TypedStorage<8, 16, ::std::shared_ptr<::WorldFileDownloadManager>>              mWorldFileDownloadManager;
-    ::ll::TypedStorage<8, 8, ::IResourcePackRepository&>                                  mResourcePackRepository;
-    ::ll::TypedStorage<8, 8, ::ResourcePackManager&>                                      mResourcePackManager;
-    ::ll::TypedStorage<8, 8, ::IMinecraftEventing&>                                       mEventing;
-    ::ll::TypedStorage<8, 8, ::ToastManager&>                                             mToastManager;
-    ::ll::TypedStorage<4, 4, ::EducationContentManagerScreenController::OptionalBehavior> mOptionalBehavior;
+    ::std::shared_ptr<::PlayScreenModel>                        mPlayScreenModel;
+    ::std::function<void()>                                     mOnDownloadError;
+    bool                                                        mIsDownloadInProgress;
+    ::std::shared_ptr<::WorldFileDownloadManager>               mWorldFileDownloadManager;
+    ::IResourcePackRepository&                                  mResourcePackRepository;
+    ::ResourcePackManager&                                      mResourcePackManager;
+    ::IMinecraftEventing&                                       mEventing;
+    ::ToastManager&                                             mToastManager;
+    ::EducationContentManagerScreenController::OptionalBehavior mOptionalBehavior;
     // NOLINTEND
-
-public:
-    // prevent constructor by default
-    EducationContentManagerScreenController& operator=(EducationContentManagerScreenController const&);
-    EducationContentManagerScreenController(EducationContentManagerScreenController const&);
-    EducationContentManagerScreenController();
 
 public:
     // virtual functions
     // NOLINTBEGIN
-    virtual ~EducationContentManagerScreenController() /*override*/ = default;
+    virtual ~EducationContentManagerScreenController() /*override*/;
     // NOLINTEND
 
 public:
@@ -78,7 +71,15 @@ public:
 
     MCNAPI void cancelWorldDownload();
 
+#if defined(LL_PLAT_A)
+    MCNAPI void cancelWorldLaunch();
+#endif
+
     MCNAPI void importWorld(::LessonItem& item);
+
+#if defined(LL_PLAT_A)
+    MCNAPI bool isDownloadInProgress() const;
+#endif
 
     MCNAPI void launchWorld(
         ::LessonItem&                              item,
@@ -92,9 +93,17 @@ public:
     // NOLINTEND
 
 public:
+    // prevent constructor by default
+    // NOLINTBEGIN
+    EducationContentManagerScreenController& operator=(EducationContentManagerScreenController const&);
+    EducationContentManagerScreenController();
+    EducationContentManagerScreenController(EducationContentManagerScreenController const&);
+    // NOLINTEND
+
+public:
     // constructor thunks
     // NOLINTBEGIN
-    MCNAPI void* $ctor(
+    MCNAPI void* $constructor(
         ::std::shared_ptr<::PlayScreenModel>                        model,
         ::std::function<void()>                                     onDownloadError,
         ::IResourcePackRepository&                                  rpr,
@@ -103,5 +112,23 @@ public:
         ::ToastManager&                                             tm,
         ::EducationContentManagerScreenController::OptionalBehavior optionalBehavior
     );
+    // NOLINTEND
+
+public:
+    // destructor thunk
+    // NOLINTBEGIN
+#if defined(LL_PLAT_A)
+    MCNAPI void $destructor();
+#endif
+    // NOLINTEND
+
+public:
+    // vftables
+    // NOLINTBEGIN
+#if defined(LL_PLAT_A)
+    MCNAPI static void** $vftable();
+
+    MCNAPI static void** $vftableForEnableNonOwnerReferences();
+#endif
     // NOLINTEND
 };

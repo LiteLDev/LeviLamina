@@ -23,21 +23,17 @@ class CrafterScreenController : public ::BlockContainerScreenController {
 public:
     // member variables
     // NOLINTBEGIN
-    ::ll::TypedStorage<8, 8, ::BlockSource*>   mRegion;
-    ::ll::TypedStorage<8, 8, ::BlockActor*>    mBlockActor;
-    ::ll::TypedStorage<4, 4, ::std::bitset<9>> mDisabledSlotsPrediction;
-    ::ll::TypedStorage<8, 8, int64>            mLastDisabledSlotsInteractedTime;
-    ::ll::TypedStorage<8, 128, ::ItemInstance> mCrafterOutputItem;
+    ::BlockSource*   mRegion;
+    ::BlockActor*    mBlockActor;
+    ::std::bitset<9> mDisabledSlotsPrediction;
+    int64            mLastDisabledSlotsInteractedTime;
+    ::ItemInstance   mCrafterOutputItem;
     // NOLINTEND
-
-public:
-    // prevent constructor by default
-    CrafterScreenController();
 
 public:
     // virtual functions
     // NOLINTBEGIN
-    virtual ~CrafterScreenController() /*override*/ = default;
+    virtual ~CrafterScreenController() /*override*/;
 
     virtual ::ui::ViewRequest handleEvent(::ScreenEvent& screenEvent) /*override*/;
 
@@ -47,25 +43,65 @@ public:
 public:
     // member functions
     // NOLINTBEGIN
+#if defined(LL_PLAT_C)
     MCNAPI CrafterScreenController(
         ::std::shared_ptr<::ClientInstanceScreenModel> model,
         ::Player&                                      player,
         ::BlockPos const&                              pos,
         ::ActorUniqueID                                uniqueId
     );
+#endif
+
+#if defined(LL_PLAT_A)
+    MCNAPI CrafterScreenController(
+        ::std::shared_ptr<::ClientInstanceScreenModel> model,
+        ::Player&                                      player,
+        ::BlockPos const&                              pos,
+        ::ActorUniqueID const                          uniqueId
+    );
+
+    MCNAPI void _registerBindings();
+
+    MCNAPI void _registerEventHandlers();
+#endif
 
     MCNAPI void _setToggledStateForSlot(int slot, bool shouldEnable);
     // NOLINTEND
 
 public:
+    // prevent constructor by default
+    // NOLINTBEGIN
+    CrafterScreenController();
+    // NOLINTEND
+
+public:
     // constructor thunks
     // NOLINTBEGIN
-    MCNAPI void* $ctor(
+#if defined(LL_PLAT_C)
+    MCNAPI void* $constructor(
         ::std::shared_ptr<::ClientInstanceScreenModel> model,
         ::Player&                                      player,
         ::BlockPos const&                              pos,
         ::ActorUniqueID                                uniqueId
     );
+#endif
+
+#if defined(LL_PLAT_A)
+    MCNAPI void* $constructor(
+        ::std::shared_ptr<::ClientInstanceScreenModel> model,
+        ::Player&                                      player,
+        ::BlockPos const&                              pos,
+        ::ActorUniqueID const                          uniqueId
+    );
+#endif
+    // NOLINTEND
+
+public:
+    // destructor thunk
+    // NOLINTBEGIN
+#if defined(LL_PLAT_A)
+    MCNAPI void $destructor();
+#endif
     // NOLINTEND
 
 public:
@@ -74,5 +110,15 @@ public:
     MCNAPI ::ui::ViewRequest $handleEvent(::ScreenEvent& screenEvent);
 
     MCNAPI ::ui::DirtyFlag $tick();
+    // NOLINTEND
+
+public:
+    // vftables
+    // NOLINTBEGIN
+#if defined(LL_PLAT_A)
+    MCNAPI static void** $vftable();
+
+    MCNAPI static void** $vftableForEnableNonOwnerReferences();
+#endif
     // NOLINTEND
 };

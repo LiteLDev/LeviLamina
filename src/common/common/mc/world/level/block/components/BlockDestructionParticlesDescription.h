@@ -9,7 +9,14 @@
 // auto generated forward declare list
 // clang-format off
 class BlockComponentStorage;
+#if defined(LL_PLAT_A)
+class Experiments;
+#endif
 class SemVersion;
+#if defined(LL_PLAT_A)
+namespace Json { class Value; }
+namespace cereal { struct ReflectionCtx; }
+#endif
 // clang-format on
 
 struct BlockDestructionParticlesDescription
@@ -17,9 +24,9 @@ struct BlockDestructionParticlesDescription
 public:
     // member variables
     // NOLINTBEGIN
-    ::ll::TypedStorage<8, 32, ::std::string> mTexture;
-    ::ll::TypedStorage<1, 1, ::TintMethod>   mTintMethod;
-    ::ll::TypedStorage<4, 4, int>            mParticleCount;
+    ::std::string mTexture;
+    ::TintMethod  mTintMethod;
+    int           mParticleCount;
     // NOLINTEND
 
 public:
@@ -31,7 +38,45 @@ public:
 
     virtual void initializeComponentFromCode(::BlockComponentStorage& blockComponentStorage) const /*override*/;
 
-    virtual ~BlockDestructionParticlesDescription() /*override*/;
+    virtual ~BlockDestructionParticlesDescription() /*override*/ = default;
+    // NOLINTEND
+
+public:
+    // member functions
+    // NOLINTBEGIN
+#if defined(LL_PLAT_A)
+    MCNAPI BlockDestructionParticlesDescription();
+
+    MCNAPI BlockDestructionParticlesDescription(::std::string texture, ::TintMethod tintMethod, uchar particleNumber);
+
+    MCNAPI explicit BlockDestructionParticlesDescription(uchar particleNumber);
+#endif
+    // NOLINTEND
+
+public:
+    // special member functions without symbols
+    // NOLINTBEGIN
+#if !defined(LL_PLAT_A)
+    BlockDestructionParticlesDescription() = default;
+
+    BlockDestructionParticlesDescription(::std::string texture, ::TintMethod tintMethod, uchar particleNumber);
+
+    explicit BlockDestructionParticlesDescription(uchar particleNumber);
+#endif
+    // NOLINTEND
+
+public:
+    // static functions
+    // NOLINTBEGIN
+#if defined(LL_PLAT_A)
+    MCNAPI static void bindType(::cereal::ReflectionCtx& ctx);
+
+    MCNAPI static bool postParseConstraint(
+        ::Experiments const& experiments,
+        ::Json::Value const& componentJson,
+        ::SemVersion const&  jsonVersion
+    );
+#endif
     // NOLINTEND
 
 public:
@@ -47,15 +92,29 @@ public:
 
     MCNAPI static ::std::string const& TintMethodID();
 
+#if !defined(LL_PLAT_A)
     MCNAPI static ::SemVersion const& Version1_21_70();
 
     MCNAPI static ::SemVersion const& Version1_21_90();
+#endif
+    // NOLINTEND
+
+public:
+    // constructor thunks
+    // NOLINTBEGIN
+#if defined(LL_PLAT_A)
+    MCNAPI void* $constructor();
+
+    MCNAPI void* $constructor(::std::string texture, ::TintMethod tintMethod, uchar particleNumber);
+
+    MCNAPI void* $constructor(uchar particleNumber);
+#endif
     // NOLINTEND
 
 public:
     // destructor thunk
     // NOLINTBEGIN
-    MCNAPI void $dtor();
+    MCNAPI void $destructor();
     // NOLINTEND
 
 public:
@@ -66,8 +125,6 @@ public:
     MCNAPI void $initializeComponent(::BlockComponentStorage& blockComponentStorage) const;
 
     MCNAPI void $initializeComponentFromCode(::BlockComponentStorage& blockComponentStorage) const;
-
-
     // NOLINTEND
 
 public:

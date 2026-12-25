@@ -24,27 +24,33 @@ public:
     public:
         // member variables
         // NOLINTBEGIN
-        ::ll::TypedStorage<4, 4, int> mLastItemRemovedExperienceReward;
+        int mLastItemRemovedExperienceReward;
         // NOLINTEND
     };
 
 public:
     // member variables
     // NOLINTBEGIN
-    ::ll::TypedStorage<8, 8, ::std::unique_ptr<::FurnaceContainerScreenValidator::ExperienceRewards>>
-        mExperienceRewards;
+    ::std::unique_ptr<::FurnaceContainerScreenValidator::ExperienceRewards> mExperienceRewards;
     // NOLINTEND
 
 public:
     // virtual functions
     // NOLINTBEGIN
+#if !defined(LL_PLAT_A)
+    virtual ::std::shared_ptr<::ContainerValidationCommitObject>
+    postCommitItemRemoved(::ContainerEnumName containerEnumName, int slot, ::ItemStack const& item) /*override*/;
+#endif
+
+#if defined(LL_PLAT_A)
     virtual ::std::shared_ptr<::ContainerValidationCommitObject> postCommitItemRemoved(
         ::ContainerEnumName const containerEnumName,
         int const                 slot,
         ::ItemStack const&        item
     ) /*override*/;
+#endif
 
-    virtual ~FurnaceContainerScreenValidator() /*override*/;
+    virtual ~FurnaceContainerScreenValidator() /*override*/ = default;
     // NOLINTEND
 
 public:
@@ -56,22 +62,27 @@ public:
 public:
     // constructor thunks
     // NOLINTBEGIN
-    MCNAPI void* $ctor();
+    MCNAPI void* $constructor();
     // NOLINTEND
 
 public:
     // destructor thunk
     // NOLINTBEGIN
-    MCNAPI void $dtor();
+    MCNAPI void $destructor();
     // NOLINTEND
 
 public:
     // virtual function thunks
     // NOLINTBEGIN
+#if !defined(LL_PLAT_A)
+    MCNAPI ::std::shared_ptr<::ContainerValidationCommitObject>
+    $postCommitItemRemoved(::ContainerEnumName containerEnumName, int slot, ::ItemStack const& item);
+#endif
+
+#if defined(LL_PLAT_A)
     MCNAPI ::std::shared_ptr<::ContainerValidationCommitObject>
     $postCommitItemRemoved(::ContainerEnumName const containerEnumName, int const slot, ::ItemStack const& item);
-
-
+#endif
     // NOLINTEND
 
 public:

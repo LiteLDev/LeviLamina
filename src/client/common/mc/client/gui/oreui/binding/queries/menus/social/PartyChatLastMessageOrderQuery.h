@@ -18,13 +18,15 @@ class PartyChatLastMessageOrderQuery : public ::OreUI::QueryBase<::OreUI::PartyC
 public:
     // member variables
     // NOLINTBEGIN
-    ::ll::TypedStorage<8, 176, ::OreUI::Property<int, int>>    mLastOrder;
-    ::ll::TypedStorage<8, 16, ::Bedrock::PubSub::Subscription> mLastOrderChangedToken;
+    ::OreUI::Property<int, int>     mLastOrder;
+    ::Bedrock::PubSub::Subscription mLastOrderChangedToken;
     // NOLINTEND
 
 public:
-    // prevent constructor by default
-    PartyChatLastMessageOrderQuery();
+    // virtual functions
+    // NOLINTBEGIN
+    virtual ~PartyChatLastMessageOrderQuery() /*override*/ = default;
+    // NOLINTEND
 
 public:
     // member functions
@@ -33,9 +35,33 @@ public:
     // NOLINTEND
 
 public:
+    // prevent constructor by default
+    // NOLINTBEGIN
+    PartyChatLastMessageOrderQuery();
+    // NOLINTEND
+
+public:
     // constructor thunks
     // NOLINTBEGIN
-    MCNAPI void* $ctor(::OreUI::GameDependencies const& game);
+    MCNAPI void* $constructor(::OreUI::GameDependencies const& game);
+    // NOLINTEND
+
+public:
+    // destructor thunk
+    // NOLINTBEGIN
+#if defined(LL_PLAT_A)
+    MCNAPI void $destructor();
+#endif
+    // NOLINTEND
+
+public:
+    // vftables
+    // NOLINTBEGIN
+#if defined(LL_PLAT_A)
+    MCNAPI static void** $vftable();
+
+    MCNAPI static void** $vftableForPropertyObject();
+#endif
     // NOLINTEND
 };
 

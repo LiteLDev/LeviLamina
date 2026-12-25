@@ -4,19 +4,22 @@
 
 namespace PlayerReportingSignal {
 
-struct GetReportJsonFunctionData {
+struct alignas(LL_PLATVAL_CA(8, 16)) GetReportJsonFunctionData {
 public:
     // member variables
     // NOLINTBEGIN
-    ::ll::UntypedStorage<1, 64> mUnk9356ab;
-    ::ll::UntypedStorage<1, 8>  mUnk6758be;
+    ::ll::UntypedStorage<LL_PLATVAL_CA(8, 16), LL_PLATVAL_CA(64, 48)> mUnke51a76;
+    ::ll::UntypedStorage<1, 1>                                        mUnk6758be;
     // NOLINTEND
 
 public:
     // prevent constructor by default
+    // NOLINTBEGIN
+#if !defined(LL_PLAT_A)
     GetReportJsonFunctionData& operator=(GetReportJsonFunctionData const&);
-    GetReportJsonFunctionData(GetReportJsonFunctionData const&);
     GetReportJsonFunctionData();
+#endif
+    // NOLINTEND
 };
 
 } // namespace PlayerReportingSignal

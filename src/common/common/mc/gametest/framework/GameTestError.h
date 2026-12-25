@@ -18,16 +18,10 @@ struct GameTestError : public ::Scripting::BaseError {
 public:
     // member variables
     // NOLINTBEGIN
-    ::ll::UntypedStorage<4, 4>  mUnk7154fb;
-    ::ll::UntypedStorage<8, 24> mUnk8f6cc9;
-    ::ll::UntypedStorage<4, 32> mUnk5e1f8c;
+    ::ll::UntypedStorage<4, 4>  mUnkece500;
+    ::ll::UntypedStorage<8, 24> mUnk505443;
+    ::ll::UntypedStorage<4, 32> mUnkabd87d;
     // NOLINTEND
-
-public:
-    // prevent constructor by default
-    GameTestError& operator=(GameTestError const&);
-    GameTestError(GameTestError const&);
-    GameTestError();
 
 public:
     // member functions
@@ -38,12 +32,48 @@ public:
         ::std::vector<::std::string>  params_
     );
 
+#if !defined(LL_PLAT_A)
     MCNAPI GameTestError(
         ::gametest::GameTestErrorType                     type_,
         ::std::string const&                              message_,
         ::std::vector<::std::string>                      params_,
         ::std::optional<::gametest::GameTestErrorContext> context_
     );
+#endif
+
+#if defined(LL_PLAT_A)
+    MCNAPI ~GameTestError();
+#endif
+    // NOLINTEND
+
+public:
+    // special member functions without symbols
+    // NOLINTBEGIN
+    GameTestError(::gametest::GameTestErrorType, ::std::string const&);
+
+#if defined(LL_PLAT_A)
+    GameTestError(
+        ::gametest::GameTestErrorType                     type_,
+        ::std::string const&                              message_,
+        ::std::vector<::std::string>                      params_,
+        ::std::optional<::gametest::GameTestErrorContext> context_
+    );
+#endif
+    // NOLINTEND
+
+public:
+    // prevent constructor by default
+    // NOLINTBEGIN
+#if !defined(LL_PLAT_A)
+    GameTestError& operator=(GameTestError const&);
+    GameTestError();
+#endif
+
+#if defined(LL_PLAT_A)
+    GameTestError& operator=(GameTestError const&);
+    GameTestError();
+    GameTestError(GameTestError const&);
+#endif
     // NOLINTEND
 
 public:
@@ -55,15 +85,28 @@ public:
 public:
     // constructor thunks
     // NOLINTBEGIN
-    MCNAPI void*
-    $ctor(::gametest::GameTestErrorType type_, ::std::string const& message_, ::std::vector<::std::string> params_);
+    MCNAPI void* $constructor(
+        ::gametest::GameTestErrorType type_,
+        ::std::string const&          message_,
+        ::std::vector<::std::string>  params_
+    );
 
-    MCNAPI void* $ctor(
+#if !defined(LL_PLAT_A)
+    MCNAPI void* $constructor(
         ::gametest::GameTestErrorType                     type_,
         ::std::string const&                              message_,
         ::std::vector<::std::string>                      params_,
         ::std::optional<::gametest::GameTestErrorContext> context_
     );
+#endif
+    // NOLINTEND
+
+public:
+    // destructor thunk
+    // NOLINTBEGIN
+#if defined(LL_PLAT_A)
+    MCNAPI void $destructor();
+#endif
     // NOLINTEND
 };
 

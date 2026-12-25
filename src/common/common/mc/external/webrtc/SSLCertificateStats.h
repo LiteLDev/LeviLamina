@@ -8,23 +8,15 @@ struct SSLCertificateStats {
 public:
     // member variables
     // NOLINTBEGIN
-    ::ll::UntypedStorage<8, 32> mUnk882738;
-    ::ll::UntypedStorage<8, 32> mUnk26f1a5;
-    ::ll::UntypedStorage<8, 32> mUnk25e2e5;
-    ::ll::UntypedStorage<8, 8>  mUnk762633;
+    ::ll::UntypedStorage<8, LL_PLATVAL_CA(32, 24)> mUnk779942;
+    ::ll::UntypedStorage<8, LL_PLATVAL_CA(32, 24)> mUnka40a9a;
+    ::ll::UntypedStorage<8, LL_PLATVAL_CA(32, 24)> mUnkad577f;
+    ::ll::UntypedStorage<8, 8>                     mUnkc81ab9;
     // NOLINTEND
-
-public:
-    // prevent constructor by default
-    SSLCertificateStats& operator=(SSLCertificateStats const&);
-    SSLCertificateStats(SSLCertificateStats const&);
-    SSLCertificateStats();
 
 public:
     // member functions
     // NOLINTBEGIN
-    MCNAPI ::std::unique_ptr<::webrtc::SSLCertificateStats> Copy() const;
-
     MCNAPI SSLCertificateStats(
         ::std::string&&                                  fingerprint,
         ::std::string&&                                  fingerprint_algorithm,
@@ -33,12 +25,22 @@ public:
     );
 
     MCNAPI ~SSLCertificateStats();
+
+    MCNAPI ::std::unique_ptr<::webrtc::SSLCertificateStats> Copy() const;
+    // NOLINTEND
+
+public:
+    // prevent constructor by default
+    // NOLINTBEGIN
+    SSLCertificateStats& operator=(SSLCertificateStats const&);
+    SSLCertificateStats();
+    SSLCertificateStats(SSLCertificateStats const&);
     // NOLINTEND
 
 public:
     // constructor thunks
     // NOLINTBEGIN
-    MCNAPI void* $ctor(
+    MCNAPI void* $constructor(
         ::std::string&&                                  fingerprint,
         ::std::string&&                                  fingerprint_algorithm,
         ::std::string&&                                  base64_certificate,
@@ -49,7 +51,7 @@ public:
 public:
     // destructor thunk
     // NOLINTBEGIN
-    MCNAPI void $dtor();
+    MCNAPI void $destructor();
     // NOLINTEND
 };
 

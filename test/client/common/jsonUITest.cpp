@@ -16,7 +16,7 @@ LL_AUTO_TYPE_INSTANCE_HOOK(
     TESTOOKVERSION,
     HookPriority::Normal,
     StartMenuScreenController,
-    &StartMenuScreenController::$ctor,
+    &StartMenuScreenController::$constructor,
     void*,
     ::std::shared_ptr<::MainMenuScreenModel>             model,
     ::Bedrock::NotNullNonOwnerPtr<::IEntitlementManager> entitlementManager

@@ -24,37 +24,33 @@ class CubemapBackgroundResources : public ::Bedrock::EnableNonOwnerReferences, p
 public:
     // CubemapBackgroundResources inner types define
     enum class CubemapType : int {
-        Sdr = 0,
-        Hdr = 1,
+        SDR = 0,
+        HDR = 1,
     };
 
 public:
     // member variables
     // NOLINTBEGIN
-    ::ll::TypedStorage<1, 1, bool>                                                  mIsVanillaCubemap;
-    ::ll::TypedStorage<8, 24, ::Bedrock::NotNullNonOwnerPtr<::ResourcePackManager>> mResourcePackManager;
-    ::ll::TypedStorage<8, 192, ::std::array<::mce::TexturePtr, 6>>                  mPanoramaImages;
-    ::ll::TypedStorage<8, 336, ::std::array<::ResourceLocation, 6>>                 mPanormaResourceLocations;
-    ::ll::TypedStorage<8, 336, ::std::array<::ResourceLocation, 6>>                 mPanoramaHDRResourceLocations;
-    ::ll::TypedStorage<8, 16, ::mce::ClientTexture>                                 mCubemapTexture;
-    ::ll::TypedStorage<8, 56, ::ResourceLocation>                                   mOverlayLocation;
-    ::ll::TypedStorage<8, 32, ::mce::TexturePtr>                                    mOverlayTexture;
-    ::ll::TypedStorage<4, 4, int>                                                   mTextureRefCount;
-    ::ll::TypedStorage<1, 1, bool>                                                  mPrimaryClientUnloaded;
-    ::ll::TypedStorage<1, 1, bool>                                                  mPendingRecreateCubemap;
-    ::ll::TypedStorage<1, 2, ::std::optional<bool>>                                 mHDRTexturesUnavailable;
-    ::ll::TypedStorage<4, 4, ::CubemapBackgroundResources::CubemapType>             mCubemapType;
-    ::ll::TypedStorage<4, 16, ::mce::Color>                                         mFadeInColor;
+    bool                                                 mIsVanillaCubemap;
+    ::Bedrock::NotNullNonOwnerPtr<::ResourcePackManager> mResourcePackManager;
+    ::std::array<::mce::TexturePtr, 6>                   mPanoramaImages;
+    ::std::array<::ResourceLocation, 6>                  mPanormaResourceLocations;
+    ::std::array<::ResourceLocation, 6>                  mPanoramaHDRResourceLocations;
+    ::mce::ClientTexture                                 mCubemapTexture;
+    ::ResourceLocation                                   mOverlayLocation;
+    ::mce::TexturePtr                                    mOverlayTexture;
+    int                                                  mTextureRefCount;
+    bool                                                 mPrimaryClientUnloaded;
+    bool                                                 mPendingRecreateCubemap;
+    ::std::optional<bool>                                mHDRTexturesUnavailable;
+    ::CubemapBackgroundResources::CubemapType            mCubemapType;
+    ::mce::Color                                         mFadeInColor;
     // NOLINTEND
-
-public:
-    // prevent constructor by default
-    CubemapBackgroundResources();
 
 public:
     // virtual functions
     // NOLINTBEGIN
-    virtual ~CubemapBackgroundResources() /*override*/ = default;
+    virtual ~CubemapBackgroundResources() /*override*/;
 
     virtual void onActiveResourcePacksChanged(::ResourcePackManager&) /*override*/;
     // NOLINTEND
@@ -72,14 +68,51 @@ public:
 
     MCNAPI void _unloadPanoramaTextures(::std::shared_ptr<::mce::TextureGroup> textureGroup);
 
+#if defined(LL_PLAT_A)
+    MCNAPI void _updateIsVanillaCubemap();
+#endif
+
+#if defined(LL_PLAT_C)
     MCNAPI bool arePanoramaTexturesLoadedInGroup(::std::shared_ptr<::mce::TextureGroup> textures) const;
+#endif
+
+#if defined(LL_PLAT_A)
+    MCNAPI bool arePanoramaTexturesLoadedInGroup(::std::shared_ptr<::mce::TextureGroup> const textures) const;
+
+    MCNAPI void ensurePanoramaTexturesLoadedInGroup(::std::shared_ptr<::mce::TextureGroup> textures) const;
+#endif
 
     MCNAPI void frameUpdate(::IClientInstance& clientInstance, ::FrameUpdateContext& frameUpdateContext);
+
+#if defined(LL_PLAT_A)
+    MCNAPI ::mce::ClientTexture getCubemapTexture() const;
+
+    MCNAPI ::mce::Color const& getFadeInColor() const;
+
+    MCNAPI ::mce::TexturePtr const& getOverlayTexture() const;
+
+    MCNAPI ::gsl::span<::mce::TexturePtr const, 6> getPanoramaImages() const;
+
+    MCNAPI bool isPanoramaLoaded() const;
+
+    MCNAPI bool isVanillaCubemap() const;
+#endif
 
     MCNAPI void loadAssets(
         ::mce::TextureResourceService&         textureResourceService,
         ::std::shared_ptr<::mce::TextureGroup> textureGroup
     );
+
+#if defined(LL_PLAT_A)
+    MCNAPI void primaryClientLoadAssets(
+        ::mce::TextureResourceService&         textureResourceService,
+        ::std::shared_ptr<::mce::TextureGroup> textureGroup
+    );
+
+    MCNAPI void primaryClientUnloadAssets(::std::shared_ptr<::mce::TextureGroup> textureGroup);
+
+    MCNAPI void setFadeInColor(::mce::Color const& color);
+#endif
 
     MCNAPI void unloadAssets(::std::shared_ptr<::mce::TextureGroup> textureGroup);
 
@@ -92,9 +125,15 @@ public:
     // NOLINTEND
 
 public:
+    // prevent constructor by default
+    // NOLINTBEGIN
+    CubemapBackgroundResources();
+    // NOLINTEND
+
+public:
     // constructor thunks
     // NOLINTBEGIN
-    MCNAPI void* $ctor(
+    MCNAPI void* $constructor(
         ::std::shared_ptr<::mce::TextureGroup>           textureGroup,
         ::ResourcePackManager&                           resourcePackManager,
         ::CubemapBackgroundResources::CubemapType const& cubemapType
@@ -102,8 +141,26 @@ public:
     // NOLINTEND
 
 public:
+    // destructor thunk
+    // NOLINTBEGIN
+#if defined(LL_PLAT_A)
+    MCNAPI void $destructor();
+#endif
+    // NOLINTEND
+
+public:
     // virtual function thunks
     // NOLINTBEGIN
     MCNAPI void $onActiveResourcePacksChanged(::ResourcePackManager&);
+    // NOLINTEND
+
+public:
+    // vftables
+    // NOLINTBEGIN
+#if defined(LL_PLAT_A)
+    MCNAPI static void** $vftable();
+
+    MCNAPI static void** $vftableForResourcePackListener();
+#endif
     // NOLINTEND
 };

@@ -9,18 +9,26 @@ namespace bx { class Mutex; }
 
 namespace bx {
 
-class MutexScope {
+class MutexScope : public ::ll::IndirectReturn<MutexScope> {
 public:
     // member variables
     // NOLINTBEGIN
-    ::ll::TypedStorage<8, 8, ::bx::Mutex&> m_mutex;
+    ::bx::Mutex& m_mutex;
     // NOLINTEND
 
 public:
-    // prevent constructor by default
-    MutexScope& operator=(MutexScope const&);
-    MutexScope(MutexScope const&);
-    MutexScope();
+    // special member functions without symbols
+    // NOLINTBEGIN
+    MutexScope() = default;
+
+    explicit MutexScope(::bx::Mutex&);
+
+    MutexScope(::bx::MutexScope const&) = default;
+
+    ~MutexScope() = default;
+
+    ::bx::MutexScope& operator=(::bx::MutexScope const&) = default;
+    // NOLINTEND
 };
 
 } // namespace bx

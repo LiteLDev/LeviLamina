@@ -6,7 +6,21 @@ struct CompletedUsingItemPacketPayload {
 public:
     // member variables
     // NOLINTBEGIN
-    ::ll::TypedStorage<2, 2, short> mItemId;
-    ::ll::TypedStorage<4, 4, int>   mItemUseMethod;
+    short mItemId;
+    int   mItemUseMethod;
+    // NOLINTEND
+
+public:
+    // special member functions without symbols
+    // NOLINTBEGIN
+    CompletedUsingItemPacketPayload() = default;
+
+#if !defined(LL_PLAT_A)
+    CompletedUsingItemPacketPayload(short, int);
+#endif
+
+#if defined(LL_PLAT_A)
+    CompletedUsingItemPacketPayload(short const, int const);
+#endif
     // NOLINTEND
 };

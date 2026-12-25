@@ -30,23 +30,19 @@ public:
     public:
         // member variables
         // NOLINTBEGIN
-        ::ll::TypedStorage<1, 1, bool>       success;
-        ::ll::TypedStorage<8, 8, ::ChunkPos> location;
+        bool       success;
+        ::ChunkPos location;
         // NOLINTEND
     };
 
 public:
     // member variables
     // NOLINTBEGIN
-    ::ll::TypedStorage<1, 1, bool>                       mIsSpotSelected;
-    ::ll::TypedStorage<8, 24, ::std::vector<::ChunkPos>> mSelectedChunks;
-    ::ll::TypedStorage<8, 8, ::VillageFeature*>          mVillages;
-    ::ll::TypedStorage<8, 80, ::std::mutex>              mPositionMutex;
+    bool                      mIsSpotSelected;
+    ::std::vector<::ChunkPos> mSelectedChunks;
+    ::VillageFeature*         mVillages;
+    ::std::mutex              mPositionMutex;
     // NOLINTEND
-
-public:
-    // prevent constructor by default
-    StrongholdFeature();
 
 public:
     // virtual functions
@@ -77,14 +73,17 @@ public:
         ::ChunkPos const& cp,
         ::IPreliminarySurfaceProvider const&
     ) /*override*/;
+
+    virtual ~StrongholdFeature() /*override*/ = default;
     // NOLINTEND
 
 public:
     // member functions
     // NOLINTBEGIN
-    MCAPI StrongholdFeature(::VillageFeature* villages, uint seed);
+    LL_PLATVAL_CA(MCAPI, MCNAPI) StrongholdFeature(::VillageFeature* villages, uint seed);
 
-    MCNAPI void generatePositions(
+    LL_PLATVAL_CA(MCAPI, MCNAPI)
+    void generatePositions(
         ::Random&                            random,
         ::BiomeSource const&                 biomeSource,
         uint                                 levelSeed,
@@ -94,15 +93,37 @@ public:
     // NOLINTEND
 
 public:
+    // special member functions without symbols
+    // NOLINTBEGIN
+    StrongholdFeature(::StrongholdFeature const&) = default;
+    // NOLINTEND
+
+public:
+    // prevent constructor by default
+    // NOLINTBEGIN
+    StrongholdFeature& operator=(StrongholdFeature const&);
+    StrongholdFeature();
+    // NOLINTEND
+
+public:
     // constructor thunks
     // NOLINTBEGIN
-    MCAPI void* $ctor(::VillageFeature* villages, uint seed);
+    LL_PLATVAL_CA(MCAPI, MCNAPI) void* $constructor(::VillageFeature* villages, uint seed);
+    // NOLINTEND
+
+public:
+    // destructor thunk
+    // NOLINTBEGIN
+#if defined(LL_PLAT_A)
+    MCNAPI void $destructor();
+#endif
     // NOLINTEND
 
 public:
     // virtual function thunks
     // NOLINTBEGIN
-    MCAPI bool $isFeatureChunk(
+    LL_PLATVAL_CA(MCAPI, MCNAPI)
+    bool $isFeatureChunk(
         ::BiomeSource const&                 biomeSource,
         ::Random&                            random,
         ::ChunkPos const&                    pos,
@@ -111,7 +132,8 @@ public:
         ::Dimension const&                   dimension
     );
 
-    MCNAPI bool $getNearestGeneratedFeature(
+    LL_PLATVAL_CA(MCAPI, MCNAPI)
+    bool $getNearestGeneratedFeature(
         ::Dimension&                           dimension,
         ::BiomeSource const&                   biomeSource,
         ::BlockPos const&                      origin,
@@ -121,15 +143,13 @@ public:
         ::std::optional<::HashedString> const& biomeTag
     );
 
-    MCNAPI ::std::unique_ptr<::StructureStart> $createStructureStart(
+    LL_PLATVAL_CA(MCAPI, MCNAPI)::std::unique_ptr<::StructureStart> $createStructureStart(
         ::Dimension& generator,
         ::BiomeSource const&,
         ::Random&         random,
         ::ChunkPos const& cp,
         ::IPreliminarySurfaceProvider const&
     );
-
-
     // NOLINTEND
 
 public:

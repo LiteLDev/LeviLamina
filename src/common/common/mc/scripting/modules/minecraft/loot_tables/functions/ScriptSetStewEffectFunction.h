@@ -9,6 +9,7 @@
 // clang-format off
 class LootItemFunction;
 class SetStewEffectFunction;
+namespace Scripting { class WeakLifetimeScope; }
 namespace Scripting { struct ClassBinding; }
 // clang-format on
 
@@ -18,19 +19,29 @@ class ScriptSetStewEffectFunction : public ::ScriptModuleMinecraft::ScriptLootIt
 public:
     // member variables
     // NOLINTBEGIN
-    ::ll::TypedStorage<8, 8, ::SetStewEffectFunction const&> mFunction;
+    ::SetStewEffectFunction const& mFunction;
     // NOLINTEND
-
-public:
-    // prevent constructor by default
-    ScriptSetStewEffectFunction& operator=(ScriptSetStewEffectFunction const&);
-    ScriptSetStewEffectFunction(ScriptSetStewEffectFunction const&);
-    ScriptSetStewEffectFunction();
 
 public:
     // virtual functions
     // NOLINTBEGIN
     virtual ::LootItemFunction const& _getFunction() const /*override*/;
+
+    virtual ~ScriptSetStewEffectFunction() /*override*/ = default;
+    // NOLINTEND
+
+public:
+    // special member functions without symbols
+    // NOLINTBEGIN
+    ScriptSetStewEffectFunction(::Scripting::WeakLifetimeScope const&, ::SetStewEffectFunction&);
+    // NOLINTEND
+
+public:
+    // prevent constructor by default
+    // NOLINTBEGIN
+    ScriptSetStewEffectFunction& operator=(ScriptSetStewEffectFunction const&);
+    ScriptSetStewEffectFunction();
+    ScriptSetStewEffectFunction(ScriptSetStewEffectFunction const&);
     // NOLINTEND
 
 public:
@@ -43,8 +54,6 @@ public:
     // virtual function thunks
     // NOLINTBEGIN
     MCNAPI ::LootItemFunction const& $_getFunction() const;
-
-
     // NOLINTEND
 
 public:

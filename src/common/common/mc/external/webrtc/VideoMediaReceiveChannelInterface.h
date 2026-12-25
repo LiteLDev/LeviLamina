@@ -4,11 +4,13 @@
 
 // auto generated inclusion list
 #include "mc/external/webrtc/MediaReceiveChannelInterface.h"
+#if !defined(LL_PLAT_A)
 #include "mc/external/webrtc/RtcpMode.h"
-#include "mc/external/webrtc/VideoSinkInterface.h"
+#endif
 
 // auto generated forward declare list
 // clang-format off
+#if !defined(LL_PLAT_A)
 namespace webrtc { class RecordableEncodedFrame; }
 namespace webrtc { class RtpSource; }
 namespace webrtc { class VideoFrame; }
@@ -16,6 +18,8 @@ namespace webrtc { struct RtpParameters; }
 namespace webrtc { struct StreamParams; }
 namespace webrtc { struct VideoMediaReceiveInfo; }
 namespace webrtc { struct VideoReceiverParameters; }
+namespace webrtc { template <typename T0> class VideoSinkInterface; }
+#endif
 // clang-format on
 
 namespace webrtc {
@@ -24,6 +28,7 @@ class VideoMediaReceiveChannelInterface : public ::webrtc::MediaReceiveChannelIn
 public:
     // virtual functions
     // NOLINTBEGIN
+#if !defined(LL_PLAT_A)
     virtual bool SetReceiverParameters(::webrtc::VideoReceiverParameters const&) = 0;
 
     virtual ::webrtc::RtpParameters GetRtpReceiverParameters(uint) const = 0;
@@ -52,6 +57,7 @@ public:
     virtual bool AddDefaultRecvStreamForTesting(::webrtc::StreamParams const&) = 0;
 
     virtual ~VideoMediaReceiveChannelInterface() /*override*/ = default;
+#endif
     // NOLINTEND
 };
 

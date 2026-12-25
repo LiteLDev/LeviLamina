@@ -8,15 +8,9 @@ struct Range {
 public:
     // member variables
     // NOLINTBEGIN
-    ::ll::UntypedStorage<4, 4> mUnk837a74;
-    ::ll::UntypedStorage<4, 4> mUnk30cf0d;
+    ::ll::UntypedStorage<4, 4> mUnkb3d0e3;
+    ::ll::UntypedStorage<4, 4> mUnke70e65;
     // NOLINTEND
-
-public:
-    // prevent constructor by default
-    Range& operator=(Range const&);
-    Range(Range const&);
-    Range();
 };
 
 } // namespace cohtml::TextInput

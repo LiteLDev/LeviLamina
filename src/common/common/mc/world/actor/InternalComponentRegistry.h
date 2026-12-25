@@ -24,24 +24,44 @@ public:
     public:
         // member variables
         // NOLINTBEGIN
-        ::ll::TypedStorage<8, 64, ::std::function<void(::CompoundTag const&, ::CompoundTag&)>>
-                                                                                         mLegacyDataConversionFunc;
-        ::ll::TypedStorage<8, 64, ::std::function<void(::Actor&, ::CompoundTag const&)>> mCreateAndLoadComponentFunc;
-        ::ll::TypedStorage<8, 64, ::std::function<void(::Actor const&, ::CompoundTag&)>> mSaveComponentFunc;
+        ::std::function<void(::CompoundTag const&, ::CompoundTag&)> mLegacyDataConversionFunc;
+        ::std::function<void(::Actor&, ::CompoundTag const&)>       mCreateAndLoadComponentFunc;
+        ::std::function<void(::Actor const&, ::CompoundTag&)>       mSaveComponentFunc;
+        // NOLINTEND
+
+    public:
+        // member functions
+        // NOLINTBEGIN
+        MCNAPI ~ComponentInfo();
+
+        MCNAPI ::InternalComponentRegistry::ComponentInfo& operator=(::InternalComponentRegistry::ComponentInfo&&);
+        // NOLINTEND
+
+    public:
+        // prevent constructor by default
+        // NOLINTBEGIN
+        ComponentInfo& operator=(ComponentInfo const&);
+        ComponentInfo();
+        ComponentInfo(ComponentInfo const&);
+        // NOLINTEND
+
+    public:
+        // destructor thunk
+        // NOLINTBEGIN
+        MCNAPI void $destructor();
         // NOLINTEND
     };
 
 public:
     // member variables
     // NOLINTBEGIN
-    ::ll::TypedStorage<8, 64, ::std::unordered_map<::HashedString, ::InternalComponentRegistry::ComponentInfo>>
-        mRegistry;
+    ::std::unordered_map<::HashedString, ::InternalComponentRegistry::ComponentInfo> mRegistry;
     // NOLINTEND
 
 public:
     // virtual functions
     // NOLINTBEGIN
-    virtual ~InternalComponentRegistry() = default;
+    virtual ~InternalComponentRegistry();
 
     virtual void registerComponents();
     // NOLINTEND
@@ -49,9 +69,16 @@ public:
 public:
     // member functions
     // NOLINTBEGIN
+#if !defined(LL_PLAT_A)
     MCNAPI void _initializeComponents(::Actor& owner, ::CompoundTag const& tag, ::DataLoadHelper& dataLoadHelper) const;
+#endif
 
-    MCNAPI void initializeComponents(::Actor& owner, ::CompoundTag const& tag, ::DataLoadHelper& dataLoadHelper) const;
+#if defined(LL_PLAT_A)
+    MCNAPI void addComponentSaveData(::Actor const& owner, ::CompoundTag& tag);
+#endif
+
+    LL_PLATVAL_CA(MCAPI, MCNAPI)
+    void initializeComponents(::Actor& owner, ::CompoundTag const& tag, ::DataLoadHelper& dataLoadHelper) const;
     // NOLINTEND
 
 public:
@@ -67,10 +94,24 @@ public:
     // NOLINTEND
 
 public:
+    // destructor thunk
+    // NOLINTBEGIN
+#if defined(LL_PLAT_A)
+    MCNAPI void $destructor();
+#endif
+    // NOLINTEND
+
+public:
     // virtual function thunks
     // NOLINTBEGIN
-    MCNAPI void $registerComponents();
+    LL_PLATVAL_CA(MCAPI, MCNAPI) void $registerComponents();
+    // NOLINTEND
 
-
+public:
+    // vftables
+    // NOLINTBEGIN
+#if defined(LL_PLAT_A)
+    MCNAPI static void** $vftable();
+#endif
     // NOLINTEND
 };

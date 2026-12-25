@@ -4,11 +4,11 @@
 
 // auto generated inclusion list
 #include "mc/client/gui/geometry_atlas/IGeometryAtlas.h"
-#include "mc/deps/core/utility/pub_sub/Connector.h"
 #include "mc/deps/core/utility/pub_sub/Publisher.h"
 
 // auto generated forward declare list
 // clang-format off
+namespace Bedrock::PubSub { template <typename T0> class Connector; }
 namespace Bedrock::PubSub::ThreadModel { struct MultiThreaded; }
 namespace GeometryAtlas { class IItemTile; }
 namespace GeometryAtlas { class IPaperDollTile; }
@@ -22,11 +22,7 @@ class NullAtlas : public ::GeometryAtlas::IGeometryAtlas {
 public:
     // member variables
     // NOLINTBEGIN
-    ::ll::TypedStorage<
-        8,
-        128,
-        ::Bedrock::PubSub::
-            Publisher<void(::std::vector<uint> const&), ::Bedrock::PubSub::ThreadModel::MultiThreaded, 0>>
+    ::Bedrock::PubSub::Publisher<void(::std::vector<uint> const&), ::Bedrock::PubSub::ThreadModel::MultiThreaded, 0>
         mPublisher;
     // NOLINTEND
 

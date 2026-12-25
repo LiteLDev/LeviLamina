@@ -9,6 +9,6 @@ struct LineDataPayload {
 public:
     // member variables
     // NOLINTBEGIN
-    ::ll::TypedStorage<4, 12, ::Vec3> mEndLocation;
+    ::Vec3 mEndLocation;
     // NOLINTEND
 };

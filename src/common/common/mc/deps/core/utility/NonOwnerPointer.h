@@ -20,7 +20,7 @@ public:
     NonOwnerPointer(U const& t)
     : NonOwnerPointer(
           static_cast<::Bedrock::EnableNonOwnerReferences const&>(t).mControlBlock,
-          const_cast<T*>(std::addressof(t))
+          const_cast<T*>(static_cast<T const*>(std::addressof(t)))
       ) {}
     template <typename U = T>
         requires std::is_convertible_v<U*, T*>
@@ -45,13 +45,13 @@ public:
     [[nodiscard]] constexpr T* operator->() const { return get(); }
     [[nodiscard]] constexpr T& operator*() const { return *get(); }
 
-    [[nodiscard]] bool operator==(nullptr_t) noexcept { return get() == nullptr; }
+    [[nodiscard]] bool operator==(nullptr_t) const noexcept { return get() == nullptr; }
     template <class U>
-    [[nodiscard]] bool operator==(NonOwnerPointer<U> const& r) noexcept {
+    [[nodiscard]] bool operator==(NonOwnerPointer<U> const& r) const noexcept {
         return get() == r.get();
     }
     template <class U>
-    [[nodiscard]] bool operator<=>(NonOwnerPointer<U> const& r) noexcept {
+    [[nodiscard]] auto operator<=>(NonOwnerPointer<U> const& r) const noexcept {
         return get() <=> r.get();
     }
 };

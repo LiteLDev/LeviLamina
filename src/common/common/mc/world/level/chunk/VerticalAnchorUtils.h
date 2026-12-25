@@ -8,37 +8,26 @@ namespace br::worldgen { class WorldGenContext; }
 // clang-format on
 
 namespace br::worldgen::VerticalAnchorUtils {
+
 // functions
 // NOLINTBEGIN
-#ifdef LL_PLAT_S
+#if !defined(LL_PLAT_A)
 MCNAPI int aboveBottomHandler(::br::worldgen::WorldGenContext const& heightAccessor, int v);
-#endif
 
-#ifdef LL_PLAT_C
-MCNAPI int aboveBottomHandler(::br::worldgen::WorldGenContext const& heightAccessor, int v);
-#endif
-
-#ifdef LL_PLAT_S
 MCNAPI int absoluteHandler(::br::worldgen::WorldGenContext const&, int v);
-#endif
 
-#ifdef LL_PLAT_C
-MCNAPI int absoluteHandler(::br::worldgen::WorldGenContext const&, int v);
-#endif
-
-#ifdef LL_PLAT_S
 MCNAPI int belowTopHandler(::br::worldgen::WorldGenContext const& heightAccessor, int v);
-#endif
 
-#ifdef LL_PLAT_C
-MCNAPI int belowTopHandler(::br::worldgen::WorldGenContext const& heightAccessor, int v);
-#endif
-
-#ifdef LL_PLAT_S
 MCNAPI int seaLevelHandler(::br::worldgen::WorldGenContext const& heightAccessor, int v);
 #endif
 
-#ifdef LL_PLAT_C
+#if defined(LL_PLAT_A)
+MCNAPI int aboveBottomHandler(::br::worldgen::WorldGenContext const& heightAccessor, int v);
+
+MCNAPI int absoluteHandler(::br::worldgen::WorldGenContext const&, int v);
+
+MCNAPI int belowTopHandler(::br::worldgen::WorldGenContext const& heightAccessor, int v);
+
 MCNAPI int seaLevelHandler(::br::worldgen::WorldGenContext const& heightAccessor, int v);
 #endif
 // NOLINTEND

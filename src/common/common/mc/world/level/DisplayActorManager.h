@@ -9,40 +9,41 @@
 
 // auto generated forward declare list
 // clang-format off
+#if !defined(LL_PLAT_S)
 class Actor;
+#endif
 class ActorGarbageCollector;
 class EntityContext;
+#if !defined(LL_PLAT_S)
+class IAddDisplayActorEntityProxy;
+#endif
+class IDisplayActorManagerProxy;
+#if !defined(LL_PLAT_S)
 class IPlayerDimensionTransferConnector;
 class WeakEntityRef;
-class IAddDisplayActorEntityProxy;
-class IDisplayActorManagerProxy;
+#endif
 // clang-format on
 
 class DisplayActorManager {
 public:
     // member variables
     // NOLINTBEGIN
-    ::ll::TypedStorage<8, 24, ::std::vector<::OwnerPtr<::EntityContext>>>                     mDisplayEntities;
-    ::ll::TypedStorage<8, 8, ::gsl::not_null<::std::unique_ptr<::IDisplayActorManagerProxy>>> mDisplayActorManagerProxy;
-    ::ll::TypedStorage<8, 24, ::Bedrock::NotNullNonOwnerPtr<::ActorGarbageCollector> const>   mActorGarbageCollector;
-    ::ll::TypedStorage<8, 16, ::Bedrock::PubSub::Subscription> mOnChangeDimensionSubscription;
+    ::std::vector<::OwnerPtr<::EntityContext>>                      mDisplayEntities;
+    ::gsl::not_null<::std::unique_ptr<::IDisplayActorManagerProxy>> mDisplayActorManagerProxy;
+    ::Bedrock::NotNullNonOwnerPtr<::ActorGarbageCollector> const    mActorGarbageCollector;
+    ::Bedrock::PubSub::Subscription                                 mOnChangeDimensionSubscription;
     // NOLINTEND
 
-#ifdef LL_PLAT_S
-#else // LL_PLAT_C
-public:
-    // prevent constructor by default
-    DisplayActorManager();
-
-#endif
 public:
     // member functions
     // NOLINTBEGIN
-#ifdef LL_PLAT_C
+#if !defined(LL_PLAT_S)
     MCNAPI DisplayActorManager(
         ::std::unique_ptr<::IDisplayActorManagerProxy>         displayActorManagerProxy,
         ::Bedrock::NotNullNonOwnerPtr<::ActorGarbageCollector> actorGarbageCollector
     );
+
+    MCNAPI ~DisplayActorManager();
 
     MCNAPI void _removeDisplayActorEntity(::OwnerPtr<::EntityContext> entity);
 
@@ -57,16 +58,37 @@ public:
     MCNAPI void removeAllDisplayActorEntities();
 
     MCNAPI bool removeDisplayActorEntity(::WeakEntityRef weakEntityRef);
-
-    MCNAPI ~DisplayActorManager();
 #endif
+
+#if defined(LL_PLAT_A)
+    MCNAPI void shutdown();
+#endif
+    // NOLINTEND
+
+public:
+    // special member functions without symbols
+    // NOLINTBEGIN
+#if defined(LL_PLAT_S)
+    DisplayActorManager(
+        ::std::unique_ptr<::IDisplayActorManagerProxy>         displayActorManagerProxy,
+        ::Bedrock::NotNullNonOwnerPtr<::ActorGarbageCollector> actorGarbageCollector
+    );
+
+    ~DisplayActorManager() = default;
+#endif
+    // NOLINTEND
+
+public:
+    // prevent constructor by default
+    // NOLINTBEGIN
+    DisplayActorManager();
     // NOLINTEND
 
 public:
     // constructor thunks
     // NOLINTBEGIN
-#ifdef LL_PLAT_C
-    MCNAPI void* $ctor(
+#if !defined(LL_PLAT_S)
+    MCNAPI void* $constructor(
         ::std::unique_ptr<::IDisplayActorManagerProxy>         displayActorManagerProxy,
         ::Bedrock::NotNullNonOwnerPtr<::ActorGarbageCollector> actorGarbageCollector
     );
@@ -76,8 +98,8 @@ public:
 public:
     // destructor thunk
     // NOLINTBEGIN
-#ifdef LL_PLAT_C
-    MCNAPI void $dtor();
+#if !defined(LL_PLAT_S)
+    MCNAPI void $destructor();
 #endif
     // NOLINTEND
 };

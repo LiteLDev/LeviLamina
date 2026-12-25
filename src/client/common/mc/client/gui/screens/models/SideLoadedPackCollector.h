@@ -20,20 +20,14 @@ class SideLoadedPackCollector : public ::SkinPackCollector {
 public:
     // member variables
     // NOLINTBEGIN
-    ::ll::TypedStorage<8, 8, ::SkinRepository&> mSkinRepo;
-    ::ll::TypedStorage<4, 4, int>               mSideLoadedPacks;
+    ::SkinRepository& mSkinRepo;
+    int               mSideLoadedPacks;
     // NOLINTEND
-
-public:
-    // prevent constructor by default
-    SideLoadedPackCollector& operator=(SideLoadedPackCollector const&);
-    SideLoadedPackCollector(SideLoadedPackCollector const&);
-    SideLoadedPackCollector();
 
 public:
     // virtual functions
     // NOLINTBEGIN
-    virtual ~SideLoadedPackCollector() /*override*/ = default;
+    virtual ~SideLoadedPackCollector() /*override*/;
 
     virtual bool exhausted() const /*override*/;
 
@@ -45,6 +39,20 @@ public:
         ::std::vector<::std::shared_ptr<::SkinPackModel>>& skinPacks,
         ::std::unordered_set<::mce::UUID>&                 handledPackSet
     ) /*override*/;
+    // NOLINTEND
+
+public:
+    // special member functions without symbols
+    // NOLINTBEGIN
+    explicit SideLoadedPackCollector(::SkinRepository&);
+    // NOLINTEND
+
+public:
+    // prevent constructor by default
+    // NOLINTBEGIN
+    SideLoadedPackCollector& operator=(SideLoadedPackCollector const&);
+    SideLoadedPackCollector();
+    SideLoadedPackCollector(SideLoadedPackCollector const&);
     // NOLINTEND
 
 public:
@@ -60,5 +68,13 @@ public:
         ::std::vector<::std::shared_ptr<::SkinPackModel>>& skinPacks,
         ::std::unordered_set<::mce::UUID>&                 handledPackSet
     );
+    // NOLINTEND
+
+public:
+    // vftables
+    // NOLINTBEGIN
+#if defined(LL_PLAT_A)
+    MCNAPI static void** $vftable();
+#endif
     // NOLINTEND
 };

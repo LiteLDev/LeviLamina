@@ -18,14 +18,16 @@ class MeadowFlowerFeature : public ::Feature {
 public:
     // member variables
     // NOLINTBEGIN
-    ::ll::TypedStorage<8, 40, ::PerlinSimplexNoise const>            mBiomeInfoNoise;
-    ::ll::TypedStorage<8, 64, ::std::array<::Block const*, 8> const> mPossibleBlocks;
+    ::PerlinSimplexNoise const            mBiomeInfoNoise;
+    ::std::array<::Block const*, 8> const mPossibleBlocks;
     // NOLINTEND
 
 public:
     // virtual functions
     // NOLINTBEGIN
     virtual bool place(::BlockSource& region, ::BlockPos const& pos, ::Random&) const /*override*/;
+
+    virtual ~MeadowFlowerFeature() /*override*/ = default;
     // NOLINTEND
 
 public:
@@ -37,15 +39,21 @@ public:
 public:
     // constructor thunks
     // NOLINTBEGIN
-    MCNAPI void* $ctor();
+    MCNAPI void* $constructor();
+    // NOLINTEND
+
+public:
+    // destructor thunk
+    // NOLINTBEGIN
+#if defined(LL_PLAT_A)
+    MCNAPI void $destructor();
+#endif
     // NOLINTEND
 
 public:
     // virtual function thunks
     // NOLINTBEGIN
-    MCAPI bool $place(::BlockSource& region, ::BlockPos const& pos, ::Random&) const;
-
-
+    LL_PLATVAL_CA(MCAPI, MCNAPI) bool $place(::BlockSource& region, ::BlockPos const& pos, ::Random&) const;
     // NOLINTEND
 
 public:

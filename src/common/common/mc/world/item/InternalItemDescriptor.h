@@ -9,13 +9,15 @@
 // clang-format off
 class BinaryStream;
 class CompoundTag;
+class Item;
+template <typename T0> class WeakPtr;
 // clang-format on
 
 struct InternalItemDescriptor : public ::ItemDescriptor::BaseDescriptor {
 public:
     // member variables
     // NOLINTBEGIN
-    ::ll::TypedStorage<8, 16, ::ItemDescriptor::ItemEntry> mItemEntry;
+    ::ItemDescriptor::ItemEntry mItemEntry;
     // NOLINTEND
 
 public:
@@ -40,12 +42,26 @@ public:
     virtual ::ItemDescriptor::InternalType getType() const /*override*/;
 
     virtual uint64 getHash() const /*override*/;
+
+    virtual ~InternalItemDescriptor() /*override*/ = default;
+    // NOLINTEND
+
+public:
+    // special member functions without symbols
+    // NOLINTBEGIN
+    InternalItemDescriptor(::WeakPtr<::Item>&&, short);
+    // NOLINTEND
+
+public:
+    // prevent constructor by default
+    // NOLINTBEGIN
+    InternalItemDescriptor();
     // NOLINTEND
 
 public:
     // virtual function thunks
     // NOLINTBEGIN
-    MCAPI ::std::unique_ptr<::ItemDescriptor::BaseDescriptor> $clone() const;
+    LL_PLATVAL_CA(MCAPI, MCNAPI)::std::unique_ptr<::ItemDescriptor::BaseDescriptor> $clone() const;
 
     MCNAPI bool $sameItem(::ItemDescriptor::ItemEntry const& otherItem, bool compareAux) const;
 
@@ -64,8 +80,6 @@ public:
     MCNAPI ::ItemDescriptor::InternalType $getType() const;
 
     MCNAPI uint64 $getHash() const;
-
-
     // NOLINTEND
 
 public:

@@ -19,48 +19,64 @@ class StorageContentItem : public ::OreUI::PropertyObject<::OreUI::StorageConten
 public:
     // member variables
     // NOLINTBEGIN
-    ::ll::TypedStorage<8, 200, ::OreUI::Property<::std::string, ::std::string>> mId;
-    ::ll::TypedStorage<8, 200, ::OreUI::Property<::std::string, ::std::string>> mName;
-    ::ll::TypedStorage<8, 200, ::OreUI::Property<::std::string, ::std::string>> mSize;
-    ::ll::TypedStorage<
-        8,
-        176,
-        ::OreUI::Property<::std::optional<::OreUI::ContentItemType>, ::std::optional<::OreUI::ContentItemType>>>
-        mContentType;
-    ::ll::TypedStorage<8, 208, ::OreUI::Property<::std::optional<::std::string>, ::std::optional<::std::string>>>
-        mImagePath;
-    ::ll::TypedStorage<8, 208, ::OreUI::Property<::std::optional<::std::string>, ::std::optional<::std::string>>>
-        mContentId;
-    ::ll::TypedStorage<8, 208, ::OreUI::Property<::std::optional<::std::string>, ::std::optional<::std::string>>>
-        mGameType;
-    ::ll::TypedStorage<8, 208, ::OreUI::Property<::std::optional<::std::string>, ::std::optional<::std::string>>>
-        mDescription;
-    ::ll::TypedStorage<8, 208, ::OreUI::Property<::std::optional<::std::string>, ::std::optional<::std::string>>> mDate;
-    ::ll::TypedStorage<
-        8,
-        176,
-        ::OreUI::Property<::std::optional<::World::SyncState>, ::std::optional<::World::SyncState>>>
-        mCloudSyncState;
-    ::ll::TypedStorage<8, 208, ::OreUI::Property<::std::optional<::std::string>, ::std::optional<::std::string>>>
-                                                              mVersion;
-    ::ll::TypedStorage<8, 176, ::OreUI::Property<bool, bool>> mIsSelected;
-    ::ll::TypedStorage<8, 176, ::OreUI::Property<bool, bool>> mHasErrors;
+    ::OreUI::Property<::std::string, ::std::string> mId;
+    ::OreUI::Property<::std::string, ::std::string> mName;
+    ::OreUI::Property<::std::string, ::std::string> mSize;
+    ::OreUI::Property<::std::optional<::OreUI::ContentItemType>, ::std::optional<::OreUI::ContentItemType>>
+                                                                                                mContentType;
+    ::OreUI::Property<::std::optional<::std::string>, ::std::optional<::std::string>>           mImagePath;
+    ::OreUI::Property<::std::optional<::std::string>, ::std::optional<::std::string>>           mContentId;
+    ::OreUI::Property<::std::optional<::std::string>, ::std::optional<::std::string>>           mGameType;
+    ::OreUI::Property<::std::optional<::std::string>, ::std::optional<::std::string>>           mDescription;
+    ::OreUI::Property<::std::optional<::std::string>, ::std::optional<::std::string>>           mDate;
+    ::OreUI::Property<::std::optional<::World::SyncState>, ::std::optional<::World::SyncState>> mCloudSyncState;
+    ::OreUI::Property<::std::optional<::std::string>, ::std::optional<::std::string>>           mVersion;
+    ::OreUI::Property<bool, bool>                                                               mIsSelected;
+    ::OreUI::Property<bool, bool>                                                               mHasErrors;
     // NOLINTEND
 
 public:
-    // prevent constructor by default
-    StorageContentItem();
+    // virtual functions
+    // NOLINTBEGIN
+    virtual ~StorageContentItem() /*override*/ = default;
+    // NOLINTEND
 
 public:
     // member functions
     // NOLINTBEGIN
+    MCNAPI StorageContentItem(::OreUI::StorageContentItem&&);
+
     MCNAPI explicit StorageContentItem(::OreUI::StorageContentItemData data);
+    // NOLINTEND
+
+public:
+    // prevent constructor by default
+    // NOLINTBEGIN
+    StorageContentItem& operator=(StorageContentItem const&);
+    StorageContentItem();
+    StorageContentItem(StorageContentItem const&);
     // NOLINTEND
 
 public:
     // constructor thunks
     // NOLINTBEGIN
-    MCNAPI void* $ctor(::OreUI::StorageContentItemData data);
+    MCNAPI void* $constructor(::OreUI::StorageContentItem&&);
+
+    MCNAPI void* $constructor(::OreUI::StorageContentItemData data);
+    // NOLINTEND
+
+public:
+    // destructor thunk
+    // NOLINTBEGIN
+    MCNAPI void $destructor();
+    // NOLINTEND
+
+public:
+    // vftables
+    // NOLINTBEGIN
+#if defined(LL_PLAT_A)
+    MCNAPI static void** $vftable();
+#endif
     // NOLINTEND
 };
 

@@ -3,13 +3,20 @@
 #include "mc/_HeaderOutputPredefine.h"
 
 // auto generated inclusion list
+#if !defined(LL_PLAT_A)
+#include "mc/deps/core/string/HashedString.h"
+#include "mc/deps/shared_types/v1_20_80/particle/DistanceEvent.h"
+#endif
 #include "mc/deps/shared_types/v1_20_80/particle/ParticleEffectComponent.h"
 #include "mc/deps/shared_types/v1_20_80/particle/VectorEvents.h"
 
 // auto generated forward declare list
 // clang-format off
+#if defined(LL_PLAT_A)
 class HashedString;
 namespace SharedTypes::v1_20_80 { struct DistanceEvent; }
+namespace cereal { struct ReflectionCtx; }
+#endif
 // clang-format on
 
 namespace SharedTypes::v1_20_80 {
@@ -18,41 +25,64 @@ struct EmitterLifetimeEventsComponent : public ::SharedTypes::v1_20_80::Particle
 public:
     // member variables
     // NOLINTBEGIN
-    ::ll::TypedStorage<8, 24, ::SharedTypes::v1_20_80::VectorEvents>                    mCreationEvents;
-    ::ll::TypedStorage<8, 24, ::SharedTypes::v1_20_80::VectorEvents>                    mExpirationEvents;
-    ::ll::TypedStorage<8, 16, ::std::map<float, ::SharedTypes::v1_20_80::VectorEvents>> mTimelineEvents;
-    ::ll::TypedStorage<8, 16, ::std::map<float, ::SharedTypes::v1_20_80::VectorEvents>> mTravelDistanceEvents;
-    ::ll::TypedStorage<8, 24, ::std::vector<::SharedTypes::v1_20_80::DistanceEvent>>    mLoopingTravelDistanceEvents;
+    ::SharedTypes::v1_20_80::VectorEvents                    mCreationEvents;
+    ::SharedTypes::v1_20_80::VectorEvents                    mExpirationEvents;
+    ::std::map<float, ::SharedTypes::v1_20_80::VectorEvents> mTimelineEvents;
+    ::std::map<float, ::SharedTypes::v1_20_80::VectorEvents> mTravelDistanceEvents;
+    ::std::vector<::SharedTypes::v1_20_80::DistanceEvent>    mLoopingTravelDistanceEvents;
     // NOLINTEND
 
-#ifdef LL_PLAT_S
-#else // LL_PLAT_C
-public:
-    // prevent constructor by default
-    EmitterLifetimeEventsComponent();
-
-#endif
 public:
     // virtual functions
     // NOLINTBEGIN
     virtual ::HashedString const& getIdentifier() const /*override*/;
+
+    virtual ~EmitterLifetimeEventsComponent() /*override*/ = default;
     // NOLINTEND
 
 public:
     // member functions
     // NOLINTBEGIN
-#ifdef LL_PLAT_C
+#if !defined(LL_PLAT_A)
     MCNAPI EmitterLifetimeEventsComponent(::SharedTypes::v1_20_80::EmitterLifetimeEventsComponent&&);
+#endif
+
+#if !defined(LL_PLAT_S)
+    MCNAPI bool operator==(::SharedTypes::v1_20_80::EmitterLifetimeEventsComponent const&) const;
 
     MCNAPI EmitterLifetimeEventsComponent(::SharedTypes::v1_20_80::EmitterLifetimeEventsComponent const&);
+#endif
 
-    MCNAPI ::SharedTypes::v1_20_80::EmitterLifetimeEventsComponent&
-    operator=(::SharedTypes::v1_20_80::EmitterLifetimeEventsComponent&&);
-
+#if defined(LL_PLAT_C)
     MCNAPI ::SharedTypes::v1_20_80::EmitterLifetimeEventsComponent&
     operator=(::SharedTypes::v1_20_80::EmitterLifetimeEventsComponent const&);
+#endif
 
-    MCNAPI bool operator==(::SharedTypes::v1_20_80::EmitterLifetimeEventsComponent const&) const;
+#if !defined(LL_PLAT_S)
+    MCNAPI ::SharedTypes::v1_20_80::EmitterLifetimeEventsComponent&
+    operator=(::SharedTypes::v1_20_80::EmitterLifetimeEventsComponent&&);
+#endif
+    // NOLINTEND
+
+public:
+    // prevent constructor by default
+    // NOLINTBEGIN
+#if defined(LL_PLAT_S)
+    EmitterLifetimeEventsComponent& operator=(EmitterLifetimeEventsComponent const&);
+    EmitterLifetimeEventsComponent();
+    EmitterLifetimeEventsComponent(EmitterLifetimeEventsComponent const&);
+#endif
+
+#if defined(LL_PLAT_A)
+    EmitterLifetimeEventsComponent& operator=(EmitterLifetimeEventsComponent const&);
+#endif
+    // NOLINTEND
+
+public:
+    // static functions
+    // NOLINTBEGIN
+#if defined(LL_PLAT_A)
+    MCNAPI static void bindType(::cereal::ReflectionCtx& ctx);
 #endif
     // NOLINTEND
 
@@ -65,18 +95,20 @@ public:
 public:
     // constructor thunks
     // NOLINTBEGIN
-#ifdef LL_PLAT_C
-    MCNAPI void* $ctor(::SharedTypes::v1_20_80::EmitterLifetimeEventsComponent&&);
+#if !defined(LL_PLAT_A)
+    MCNAPI void* $constructor(::SharedTypes::v1_20_80::EmitterLifetimeEventsComponent&&);
+#endif
 
-    MCNAPI void* $ctor(::SharedTypes::v1_20_80::EmitterLifetimeEventsComponent const&);
+#if !defined(LL_PLAT_S)
+    MCNAPI void* $constructor(::SharedTypes::v1_20_80::EmitterLifetimeEventsComponent const&);
 #endif
     // NOLINTEND
 
 public:
     // destructor thunk
     // NOLINTBEGIN
-#ifdef LL_PLAT_C
-    MCNAPI void $dtor();
+#if !defined(LL_PLAT_S)
+    MCNAPI void $destructor();
 #endif
     // NOLINTEND
 
@@ -84,14 +116,14 @@ public:
     // virtual function thunks
     // NOLINTBEGIN
     MCNAPI ::HashedString const& $getIdentifier() const;
-
-
     // NOLINTEND
 
 public:
     // vftables
     // NOLINTBEGIN
+#if !defined(LL_PLAT_S)
     MCNAPI static void** $vftable();
+#endif
     // NOLINTEND
 };
 

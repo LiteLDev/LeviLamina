@@ -9,12 +9,12 @@ struct AquaticChargeAttackSettings {
 public:
     // member variables
     // NOLINTBEGIN
-    ::ll::TypedStorage<4, 4, float>                     mMaxChargeDistance;
-    ::ll::TypedStorage<4, 8, ::std::optional<float>>    mLegacyChargeSpeedMultiplier;
-    ::ll::TypedStorage<4, 4, float>                     mChargeSpeed;
-    ::ll::TypedStorage<4, 4, float>                     mAttackReach;
-    ::ll::TypedStorage<4, 4, float>                     mKnockbackForce;
-    ::ll::TypedStorage<4, 4, float>                     mOvershootDistance;
-    ::ll::TypedStorage<4, 8, ::SharedTypes::FloatRange> mCooldownTimeSeconds;
+    float                     mMaxChargeDistance;
+    ::std::optional<float>    mLegacyChargeSpeedMultiplier;
+    float                     mChargeSpeed;
+    float                     mAttackReach;
+    float                     mKnockbackForce;
+    float                     mOvershootDistance;
+    ::SharedTypes::FloatRange mCooldownTimeSeconds;
     // NOLINTEND
 };

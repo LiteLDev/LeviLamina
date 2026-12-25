@@ -5,6 +5,9 @@
 // auto generated inclusion list
 #include "mc/client/gui/oreui/TelemetryBatcher.h"
 #include "mc/client/gui/oreui/binding/FacetBase_DEPRECATED.h"
+#include "mc/client/gui/oreui/interface/IFacet.h"
+#include "mc/deps/core/utility/EnableNonOwnerReferences.h"
+#include "mc/events/OptionChange.h"
 
 // auto generated forward declare list
 // clang-format off
@@ -19,25 +22,25 @@ class TelemetryFacet : public ::OreUI::FacetBase_DEPRECATED<::OreUI::TelemetryFa
 public:
     // member variables
     // NOLINTBEGIN
-    ::ll::TypedStorage<8, 72, ::OreUI::TelemetryBatcher> mTelemetryBatcher;
-    ::ll::TypedStorage<8, 8, ::OreUI::ITelemetry&>       mTelemetry;
+    ::OreUI::TelemetryBatcher mTelemetryBatcher;
+    ::OreUI::ITelemetry&      mTelemetry;
     // NOLINTEND
-
-public:
-    // prevent constructor by default
-    TelemetryFacet& operator=(TelemetryFacet const&);
-    TelemetryFacet(TelemetryFacet const&);
-    TelemetryFacet();
 
 public:
     // virtual functions
     // NOLINTBEGIN
     virtual bool update() /*override*/;
+
+    virtual ~TelemetryFacet() /*override*/ = default;
     // NOLINTEND
 
 public:
     // member functions
     // NOLINTBEGIN
+#if defined(LL_PLAT_A)
+    MCNAPI explicit TelemetryFacet(::OreUI::ITelemetry& telemetry);
+#endif
+
     MCNAPI void discardTrackedOptions();
 
     MCNAPI void fireEvent(
@@ -72,9 +75,41 @@ public:
     // NOLINTEND
 
 public:
+    // special member functions without symbols
+    // NOLINTBEGIN
+#if defined(LL_PLAT_C)
+    explicit TelemetryFacet(::OreUI::ITelemetry& telemetry);
+#endif
+    // NOLINTEND
+
+public:
+    // prevent constructor by default
+    // NOLINTBEGIN
+    TelemetryFacet& operator=(TelemetryFacet const&);
+    TelemetryFacet();
+    TelemetryFacet(TelemetryFacet const&);
+    // NOLINTEND
+
+public:
     // static variables
     // NOLINTBEGIN
-    MCNAPI static ::std::add_lvalue_reference_t<char const[]> NAME();
+    MCNAPI static ::std::add_lvalue_reference_t<char const[18]> NAME();
+    // NOLINTEND
+
+public:
+    // constructor thunks
+    // NOLINTBEGIN
+#if defined(LL_PLAT_A)
+    MCNAPI void* $constructor(::OreUI::ITelemetry& telemetry);
+#endif
+    // NOLINTEND
+
+public:
+    // destructor thunk
+    // NOLINTBEGIN
+#if defined(LL_PLAT_A)
+    MCNAPI void $destructor();
+#endif
     // NOLINTEND
 
 public:

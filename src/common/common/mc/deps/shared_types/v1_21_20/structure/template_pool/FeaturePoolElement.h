@@ -11,7 +11,7 @@ struct FeaturePoolElement {
 public:
     // member variables
     // NOLINTBEGIN
-    ::ll::TypedStorage<8, 32, ::SharedTypes::Reference<24>> mFeature;
+    ::SharedTypes::Reference<(::SharedTypes::AssetType)24> mFeature;
     // NOLINTEND
 };
 

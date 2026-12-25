@@ -14,41 +14,60 @@ struct TradeItem {
 public:
     // member variables
     // NOLINTBEGIN
-    ::ll::TypedStorage<4, 4, int>                                                   itemId;
-    ::ll::TypedStorage<4, 4, int>                                                   itemAux;
-    ::ll::TypedStorage<4, 4, int>                                                   count_min;
-    ::ll::TypedStorage<4, 4, int>                                                   count_max;
-    ::ll::TypedStorage<4, 4, float>                                                 price_multiplier;
-    ::ll::TypedStorage<8, 32, ::std::string>                                        originalName;
-    ::ll::TypedStorage<8, 64, ::ActorFilterGroup>                                   filter;
-    ::ll::TypedStorage<8, 24, ::std::vector<::std::unique_ptr<::LootItemFunction>>> functions;
+    int                                                  itemId;
+    int                                                  itemAux;
+    int                                                  count_min;
+    int                                                  count_max;
+    float                                                price_multiplier;
+    ::std::string                                        originalName;
+    ::ActorFilterGroup                                   filter;
+    ::std::vector<::std::unique_ptr<::LootItemFunction>> functions;
     // NOLINTEND
-
-public:
-    // prevent constructor by default
-    TradeItem& operator=(TradeItem const&);
-    TradeItem(TradeItem const&);
-    TradeItem();
 
 public:
     // member functions
     // NOLINTBEGIN
+#if !defined(LL_PLAT_A)
     MCNAPI TradeItem(::TradeItem&& item);
-
-    MCNAPI ::TradeItem& operator=(::TradeItem&& item);
+#endif
 
     MCNAPI ~TradeItem();
+
+#if !defined(LL_PLAT_A)
+    MCNAPI ::TradeItem& operator=(::TradeItem&& item);
+#endif
+    // NOLINTEND
+
+public:
+    // special member functions without symbols
+    // NOLINTBEGIN
+    TradeItem() = default;
+
+#if defined(LL_PLAT_A)
+    TradeItem(::TradeItem&& item) = default;
+
+    ::TradeItem& operator=(::TradeItem&& item) = default;
+#endif
+    // NOLINTEND
+
+public:
+    // prevent constructor by default
+    // NOLINTBEGIN
+    TradeItem& operator=(TradeItem const&);
+    TradeItem(TradeItem const&);
     // NOLINTEND
 
 public:
     // constructor thunks
     // NOLINTBEGIN
-    MCNAPI void* $ctor(::TradeItem&& item);
+#if !defined(LL_PLAT_A)
+    MCNAPI void* $constructor(::TradeItem&& item);
+#endif
     // NOLINTEND
 
 public:
     // destructor thunk
     // NOLINTBEGIN
-    MCNAPI void $dtor();
+    MCNAPI void $destructor();
     // NOLINTEND
 };

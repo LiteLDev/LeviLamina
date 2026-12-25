@@ -31,27 +31,23 @@ public:
     enum class LeftTabIndex : int {
         Inventory = 0,
         Trade     = 1,
-        Count     = 2,
+        _count    = 2,
     };
 
     class TradeItemCollections {
     public:
         // member variables
         // NOLINTBEGIN
-        ::ll::TypedStorage<8, 16, ::Json::Value const>                mCollections;
-        ::ll::TypedStorage<1, 2, ::std::optional<bool>>               mHasTradeItem1Collection;
-        ::ll::TypedStorage<1, 2, ::std::optional<bool>>               mHasTradeItem2Collection;
-        ::ll::TypedStorage<1, 2, ::std::optional<bool>>               mHasSellItemCollection;
-        ::ll::TypedStorage<1, 2, ::std::optional<bool>>               mHasValidTradeItemCollections;
-        ::ll::TypedStorage<1, 2, ::std::optional<bool>>               mHasValidTradeToggleCollections;
-        ::ll::TypedStorage<4, 8, ::std::optional<int>>                mTierIndex;
-        ::ll::TypedStorage<4, 8, ::std::optional<int>>                mTradeIndex;
-        ::ll::TypedStorage<8, 16, ::std::optional<::MerchantRecipe*>> mTrade;
+        ::Json::Value const                mCollections;
+        ::std::optional<bool>              mHasTradeItem1Collection;
+        ::std::optional<bool>              mHasTradeItem2Collection;
+        ::std::optional<bool>              mHasSellItemCollection;
+        ::std::optional<bool>              mHasValidTradeItemCollections;
+        ::std::optional<bool>              mHasValidTradeToggleCollections;
+        ::std::optional<int>               mTierIndex;
+        ::std::optional<int>               mTradeIndex;
+        ::std::optional<::MerchantRecipe*> mTrade;
         // NOLINTEND
-
-    public:
-        // prevent constructor by default
-        TradeItemCollections();
 
     public:
         // member functions
@@ -72,36 +68,47 @@ public:
         // NOLINTEND
 
     public:
+        // special member functions without symbols
+        // NOLINTBEGIN
+        TradeItemCollections(::Trade2ScreenController::TradeItemCollections const&) = default;
+
+        ::Trade2ScreenController::TradeItemCollections&
+        operator=(::Trade2ScreenController::TradeItemCollections const&) = default;
+        // NOLINTEND
+
+    public:
+        // prevent constructor by default
+        // NOLINTBEGIN
+        TradeItemCollections();
+        // NOLINTEND
+
+    public:
         // constructor thunks
         // NOLINTBEGIN
-        MCNAPI void* $ctor(::UIPropertyBag const& bag);
+        MCNAPI void* $constructor(::UIPropertyBag const& bag);
         // NOLINTEND
     };
 
 public:
     // member variables
     // NOLINTBEGIN
-    ::ll::TypedStorage<8, 16, ::std::shared_ptr<::Trade2ContainerManagerController>> mTradeContainerManagerController;
-    ::ll::TypedStorage<8, 24, ::std::vector<int>>                                    mNumberOfTradesByTier;
-    ::ll::TypedStorage<4, 4, int>                                                    mSelectedLeftTab;
-    ::ll::TypedStorage<4, 4, int>                                                    mLastExp;
-    ::ll::TypedStorage<4, 4, int>                                                    mNewExp;
-    ::ll::TypedStorage<4, 4, int>                                                    mExpAnimationTimer;
-    ::ll::TypedStorage<1, 1, bool>                                                   mShowVisualOffer;
-    ::ll::TypedStorage<8, 432, ::MerchantRecipe>                                     mVisualOffer;
-    ::ll::TypedStorage<8, 128, ::ItemInstance>                                       mVisualBuyAItem;
-    ::ll::TypedStorage<8, 128, ::ItemInstance>                                       mVisualBuyBItem;
-    ::ll::TypedStorage<8, 128, ::ItemInstance>                                       mVisualSellItem;
+    ::std::shared_ptr<::Trade2ContainerManagerController> mTradeContainerManagerController;
+    ::std::vector<int>                                    mNumberOfTradesByTier;
+    int                                                   mSelectedLeftTab;
+    int                                                   mLastExp;
+    int                                                   mNewExp;
+    int                                                   mExpAnimationTimer;
+    bool                                                  mShowVisualOffer;
+    ::MerchantRecipe                                      mVisualOffer;
+    ::ItemInstance                                        mVisualBuyAItem;
+    ::ItemInstance                                        mVisualBuyBItem;
+    ::ItemInstance                                        mVisualSellItem;
     // NOLINTEND
-
-public:
-    // prevent constructor by default
-    Trade2ScreenController();
 
 public:
     // virtual functions
     // NOLINTBEGIN
-    virtual ~Trade2ScreenController() /*override*/ = default;
+    virtual ~Trade2ScreenController() /*override*/;
 
     virtual ::ui::DirtyFlag tick() /*override*/;
 
@@ -137,7 +144,14 @@ public:
 public:
     // member functions
     // NOLINTBEGIN
+#if defined(LL_PLAT_C)
     MCNAPI Trade2ScreenController(::std::shared_ptr<::ClientInstanceScreenModel> pModel, ::ActorUniqueID uniqueID);
+#endif
+
+#if defined(LL_PLAT_A)
+    MCNAPI
+    Trade2ScreenController(::std::shared_ptr<::ClientInstanceScreenModel> pModel, ::ActorUniqueID const uniqueID);
+#endif
 
     MCNAPI void _changeLeftTab(int dir);
 
@@ -153,19 +167,39 @@ public:
     // NOLINTEND
 
 public:
+    // prevent constructor by default
+    // NOLINTBEGIN
+    Trade2ScreenController();
+    // NOLINTEND
+
+public:
     // constructor thunks
     // NOLINTBEGIN
-    MCNAPI void* $ctor(::std::shared_ptr<::ClientInstanceScreenModel> pModel, ::ActorUniqueID uniqueID);
+#if defined(LL_PLAT_C)
+    MCNAPI void* $constructor(::std::shared_ptr<::ClientInstanceScreenModel> pModel, ::ActorUniqueID uniqueID);
+#endif
+
+#if defined(LL_PLAT_A)
+    MCNAPI void* $constructor(::std::shared_ptr<::ClientInstanceScreenModel> pModel, ::ActorUniqueID const uniqueID);
+#endif
+    // NOLINTEND
+
+public:
+    // destructor thunk
+    // NOLINTBEGIN
+#if defined(LL_PLAT_A)
+    MCNAPI void $destructor();
+#endif
     // NOLINTEND
 
 public:
     // virtual function thunks
     // NOLINTBEGIN
-    MCAPI ::ui::DirtyFlag $tick();
+    LL_PLATVAL_SC(MCNAPI, MCAPI)::ui::DirtyFlag $tick();
 
     MCNAPI void $addStaticScreenVars(::Json::Value& globalVars);
 
-    MCAPI void $onLeave();
+    LL_PLATVAL_SC(MCNAPI, MCAPI) void $onLeave();
 
     MCNAPI ::ui::ViewRequest $_onContainerSlotPressed(::std::string const& collectionName, int index);
 
@@ -190,5 +224,15 @@ public:
     );
 
     MCNAPI ::std::string $_getButtonADescription();
+    // NOLINTEND
+
+public:
+    // vftables
+    // NOLINTBEGIN
+#if defined(LL_PLAT_A)
+    MCNAPI static void** $vftable();
+
+    MCNAPI static void** $vftableForEnableNonOwnerReferences();
+#endif
     // NOLINTEND
 };

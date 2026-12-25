@@ -3,8 +3,12 @@
 #include "mc/_HeaderOutputPredefine.h"
 
 // auto generated inclusion list
+#include "mc/world/actor/Actor.h"
 #include "mc/world/actor/ActorInitializationMethod.h"
 #include "mc/world/actor/projectile/AbstractArrow.h"
+#include "mc/world/actor/projectile/PredictableProjectile.h"
+#include "mc/world/effect/EffectDuration.h"
+#include "mc/world/effect/MobEffect.h"
 #include "mc/world/effect/MobEffectInstance.h"
 
 // auto generated forward declare list
@@ -16,9 +20,9 @@ class EntityContext;
 class ItemStack;
 class Player;
 class Vec3;
+namespace mce { class Color; }
 struct ActorDefinitionIdentifier;
 struct VariantParameterList;
-namespace mce { class Color; }
 // clang-format on
 
 class Arrow : public ::AbstractArrow {
@@ -32,16 +36,12 @@ public:
 public:
     // member variables
     // NOLINTBEGIN
-    ::ll::TypedStorage<4, 4, int>                                 mLife;
-    ::ll::TypedStorage<1, 1, bool>                                mHasSkippedFirstCritParticle;
-    ::ll::TypedStorage<4, 4, int>                                 mEnchantFlame;
-    ::ll::TypedStorage<4, 4, int>                                 mEnchantInfinity;
-    ::ll::TypedStorage<8, 24, ::std::vector<::MobEffectInstance>> mMobEffects;
+    int                                mLife;
+    bool                               mHasSkippedFirstCritParticle;
+    int                                mEnchantFlame;
+    int                                mEnchantInfinity;
+    ::std::vector<::MobEffectInstance> mMobEffects;
     // NOLINTEND
-
-public:
-    // prevent constructor by default
-    Arrow();
 
 public:
     // virtual functions
@@ -63,6 +63,8 @@ public:
     virtual void readAdditionalSaveData(::CompoundTag const& tag, ::DataLoadHelper& dataLoadHelper) /*override*/;
 
     virtual ::mce::Color getEffectColor();
+
+    virtual ~Arrow() /*override*/ = default;
     // NOLINTEND
 
 public:
@@ -76,19 +78,45 @@ public:
 
     MCNAPI void addMobEffect(::MobEffectInstance effect);
 
-#ifdef LL_PLAT_C
+#if !defined(LL_PLAT_S)
     MCNAPI int getAuxValue() const;
 #endif
+
+#if defined(LL_PLAT_A)
+    MCNAPI void setCritical(bool isCrit);
+
+    MCNAPI void setEnchantFlame(int level);
+
+    MCNAPI void setEnchantInfinity(int level);
+
+    MCNAPI void setEnchantPower(int level);
+
+    MCNAPI void setEnchantPunch(int level);
+#endif
+    // NOLINTEND
+
+public:
+    // prevent constructor by default
+    // NOLINTBEGIN
+    Arrow();
     // NOLINTEND
 
 public:
     // constructor thunks
     // NOLINTBEGIN
-    MCNAPI void* $ctor(
+    MCNAPI void* $constructor(
         ::ActorDefinitionGroup*            definitions,
         ::ActorDefinitionIdentifier const& definitionName,
         ::EntityContext&                   entityContext
     );
+    // NOLINTEND
+
+public:
+    // destructor thunk
+    // NOLINTBEGIN
+#if defined(LL_PLAT_A)
+    MCNAPI void $destructor();
+#endif
     // NOLINTEND
 
 public:
@@ -100,18 +128,24 @@ public:
 
     MCNAPI void $normalTick();
 
-    MCAPI void $playerTouch(::Player& player);
+    LL_PLATVAL_CA(MCAPI, MCNAPI) void $playerTouch(::Player& player);
 
     MCNAPI void $setAuxValue(int aux);
 
-    MCAPI ::ItemStack $_getPickupItem() const;
+    LL_PLATVAL_CA(MCAPI, MCNAPI)::ItemStack $_getPickupItem() const;
 
     MCNAPI void $addAdditionalSaveData(::CompoundTag& tag) const;
 
     MCNAPI void $readAdditionalSaveData(::CompoundTag const& tag, ::DataLoadHelper& dataLoadHelper);
 
     MCNAPI ::mce::Color $getEffectColor();
+    // NOLINTEND
 
-
+public:
+    // vftables
+    // NOLINTBEGIN
+#if defined(LL_PLAT_A)
+    MCNAPI static void** $vftable();
+#endif
     // NOLINTEND
 };

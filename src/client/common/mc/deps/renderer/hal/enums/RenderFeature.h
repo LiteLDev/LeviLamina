@@ -6,7 +6,7 @@ namespace mce {
 
 enum class RenderFeature : uchar {
     TexelAA                              = 0,
-    Msaa                                 = 1,
+    MSAA                                 = 1,
     AlphaToCoverage                      = 2,
     MipMapMaxLevel                       = 3,
     ImmutableTextures                    = 4,
@@ -17,7 +17,7 @@ enum class RenderFeature : uchar {
     HalfFloats                           = 9,
     VertexShaderInstancing               = 10,
     ShaderBinary                         = 11,
-    SRGBTexturesAndRenderTargets         = 12,
+    sRGBTexturesAndRenderTargets         = 12,
     RGB10TextureSupported                = 13,
     R8TextureSupported                   = 14,
     LargeVertexShaderUniforms            = 15,

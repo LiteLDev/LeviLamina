@@ -9,10 +9,10 @@ struct NpcDialogueScene {
 public:
     // member variables
     // NOLINTBEGIN
-    ::ll::TypedStorage<8, 32, ::std::string>          mSceneName;
-    ::ll::TypedStorage<8, 32, ::std::string>          mText;
-    ::ll::TypedStorage<8, 32, ::std::string>          mNPCName;
-    ::ll::TypedStorage<8, 48, ::npc::ActionContainer> mActionsContainer;
+    ::std::string          mSceneName;
+    ::std::string          mText;
+    ::std::string          mNPCName;
+    ::npc::ActionContainer mActionsContainer;
     // NOLINTEND
 
 public:
@@ -24,6 +24,6 @@ public:
 public:
     // destructor thunk
     // NOLINTBEGIN
-    MCNAPI void $dtor();
+    MCNAPI void $destructor();
     // NOLINTEND
 };

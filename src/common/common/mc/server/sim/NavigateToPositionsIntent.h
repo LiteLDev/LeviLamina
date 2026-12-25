@@ -4,7 +4,9 @@
 
 // auto generated forward declare list
 // clang-format off
+#if !defined(LL_PLAT_A)
 class SimulatedPlayer;
+#endif
 // clang-format on
 
 namespace sim {
@@ -13,15 +15,27 @@ struct NavigateToPositionsIntent {
 public:
     // member variables
     // NOLINTBEGIN
-    ::ll::TypedStorage<4, 4, float>                       mSpeed;
-    ::ll::TypedStorage<8, 24, ::std::vector<::glm::vec3>> mTargets;
-    ::ll::TypedStorage<8, 8, uint64>                      mNextTarget;
+    float                      mSpeed;
+    ::std::vector<::glm::vec3> mTargets;
+    uint64                     mNextTarget;
     // NOLINTEND
 
 public:
     // member functions
     // NOLINTBEGIN
+#if !defined(LL_PLAT_A)
+    MCNAPI ~NavigateToPositionsIntent();
+
     MCNAPI void finalize(::SimulatedPlayer& player);
+#endif
+    // NOLINTEND
+
+public:
+    // destructor thunk
+    // NOLINTBEGIN
+#if !defined(LL_PLAT_A)
+    MCNAPI void $destructor();
+#endif
     // NOLINTEND
 };
 

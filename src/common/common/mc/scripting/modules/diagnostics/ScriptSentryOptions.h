@@ -13,19 +13,22 @@ struct ScriptSentryOptions {
 public:
     // member variables
     // NOLINTBEGIN
-    ::ll::UntypedStorage<8, 72> mUnkae338d;
-    ::ll::UntypedStorage<1, 2>  mUnkb02b12;
-    ::ll::UntypedStorage<4, 8>  mUnkf42df6;
-    ::ll::UntypedStorage<1, 2>  mUnke57931;
-    ::ll::UntypedStorage<4, 8>  mUnk511fab;
-    ::ll::UntypedStorage<8, 16> mUnkfecabe;
+    ::ll::UntypedStorage<8, LL_PLATVAL_CA(72, 64)> mUnkd8ef59;
+    ::ll::UntypedStorage<1, 2>                     mUnkf5515c;
+    ::ll::UntypedStorage<4, 8>                     mUnk71fb0e;
+    ::ll::UntypedStorage<1, 2>                     mUnkf95fe2;
+    ::ll::UntypedStorage<4, 8>                     mUnkf97d67;
+    ::ll::UntypedStorage<8, 16>                    mUnkf2202b;
     // NOLINTEND
 
 public:
     // prevent constructor by default
+    // NOLINTBEGIN
+#if !defined(LL_PLAT_A)
     ScriptSentryOptions& operator=(ScriptSentryOptions const&);
-    ScriptSentryOptions(ScriptSentryOptions const&);
     ScriptSentryOptions();
+#endif
+    // NOLINTEND
 
 public:
     // static functions

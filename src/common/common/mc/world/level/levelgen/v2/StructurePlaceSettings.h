@@ -18,22 +18,32 @@ namespace br::worldgen {
 struct StructurePlaceSettings {
 public:
     // StructurePlaceSettings inner types define
-    enum class RetainLiquid : int {
-        Remove = 0,
-        Retain = 1,
+    enum class RetainLiquid : LL_PLATVAL_CA(int, uint){
+        REMOVE = 0,
+        RETAIN = 1,
     };
 
 public:
     // member variables
     // NOLINTBEGIN
-    ::ll::TypedStorage<1, 1, ::Rotation>                                           rotation;
-    ::ll::TypedStorage<1, 1, ::Mirror>                                             mirror;
-    ::ll::TypedStorage<4, 12, ::BlockPos>                                          rotationPivot;
-    ::ll::TypedStorage<4, 24, ::BoundingBox>                                       chunkBB;
-    ::ll::TypedStorage<4, 4, ::br::worldgen::StructurePlaceSettings::RetainLiquid> liquids;
-    ::ll::
-        TypedStorage<8, 24, ::std::vector<::gsl::not_null<::std::shared_ptr<::br::worldgen::StructureProcessor const>>>>
-            processors;
+    ::Rotation                                                                                  rotation;
+    ::Mirror                                                                                    mirror;
+    ::BlockPos                                                                                  rotationPivot;
+    ::BoundingBox                                                                               chunkBB;
+    ::br::worldgen::StructurePlaceSettings::RetainLiquid                                        liquids;
+    ::std::vector<::gsl::not_null<::std::shared_ptr<::br::worldgen::StructureProcessor const>>> processors;
+    // NOLINTEND
+
+public:
+    // member functions
+    // NOLINTBEGIN
+    MCNAPI ~StructurePlaceSettings();
+    // NOLINTEND
+
+public:
+    // destructor thunk
+    // NOLINTBEGIN
+    MCNAPI void $destructor();
     // NOLINTEND
 };
 

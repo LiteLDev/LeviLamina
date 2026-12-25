@@ -2,9 +2,6 @@
 
 #include "mc/_HeaderOutputPredefine.h"
 
-// auto generated inclusion list
-#include "mc/deps/ecs/ViewT.h"
-
 // auto generated forward declare list
 // clang-format off
 class EntityContext;
@@ -14,9 +11,11 @@ struct ActorUniqueID;
 struct StateVectorComponent;
 struct StrictActorIDEntityContextPair;
 struct VehicleComponent;
+template <typename T0, typename... T1> class ViewT;
 // clang-format on
 
 namespace ActorRiding {
+
 // functions
 // NOLINTBEGIN
 MCNAPI ::StrictEntityContext getPassengerClosestTo(
@@ -25,7 +24,9 @@ MCNAPI ::StrictEntityContext getPassengerClosestTo(
     ::ViewT<::StrictEntityContext, ::StateVectorComponent const> const& positions
 );
 
-MCAPI ::std::vector<::StrictActorIDEntityContextPair> const& getPassengers(::EntityContext const& provider);
+LL_PLATVAL_CA(MCAPI, MCNAPI)::std::vector<::StrictActorIDEntityContextPair> const& getPassengers(
+    ::EntityContext const& provider
+);
 
 MCNAPI bool isControlled(::EntityContext const& provider);
 
@@ -33,6 +34,19 @@ MCNAPI bool isPassenger(::EntityContext const& provider);
 
 MCNAPI void
 setVehicle(::EntityContext& provider, ::StrictEntityContext vehicleContext, ::ActorUniqueID const& vehicleID);
+
+#if defined(LL_PLAT_A)
+MCNAPI void clearVehiclePrev(::EntityContext& provider);
+
+MCNAPI ::std::vector<::StrictActorIDEntityContextPair> const&
+getPendingRemovePassengers(::EntityContext const& provider);
+
+MCNAPI ::ActorUniqueID getVehicleID(::EntityContext const& provider);
+
+MCNAPI ::StrictEntityContext getVehiclePrevEntity(::EntityContext const& provider);
+
+MCNAPI void setPassengersChanged(::EntityContext& provider, bool haveChanged);
+#endif
 // NOLINTEND
 
 // static variables

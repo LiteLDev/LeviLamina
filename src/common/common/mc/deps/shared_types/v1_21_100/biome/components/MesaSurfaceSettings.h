@@ -12,32 +12,50 @@ struct MesaSurfaceSettings : public ::SharedTypes::v1_21_100::SurfaceBuilder::De
 public:
     // member variables
     // NOLINTBEGIN
-    ::ll::TypedStorage<8, 96, ::SharedTypes::v1_20_60::BlockSpecifier> mClayMaterial;
-    ::ll::TypedStorage<8, 96, ::SharedTypes::v1_20_60::BlockSpecifier> mHardClayMaterial;
-    ::ll::TypedStorage<1, 1, bool>                                     mBrycePillars;
-    ::ll::TypedStorage<1, 1, bool>                                     mHasForest;
+    ::SharedTypes::v1_20_60::BlockSpecifier mClayMaterial;
+    ::SharedTypes::v1_20_60::BlockSpecifier mHardClayMaterial;
+    bool                                    mBrycePillars;
+    bool                                    mHasForest;
     // NOLINTEND
-
-public:
-    // prevent constructor by default
-    MesaSurfaceSettings();
 
 public:
     // member functions
     // NOLINTBEGIN
     MCNAPI MesaSurfaceSettings(::SharedTypes::v1_21_100::SurfaceBuilder::MesaSurfaceSettings const&);
 
+#if !defined(LL_PLAT_A)
+    MCNAPI ::SharedTypes::v1_21_100::SurfaceBuilder::MesaSurfaceSettings&
+    operator=(::SharedTypes::v1_21_100::SurfaceBuilder::MesaSurfaceSettings const&);
+#endif
+
     MCNAPI ::SharedTypes::v1_21_100::SurfaceBuilder::MesaSurfaceSettings&
     operator=(::SharedTypes::v1_21_100::SurfaceBuilder::MesaSurfaceSettings&&);
 
-    MCNAPI ::SharedTypes::v1_21_100::SurfaceBuilder::MesaSurfaceSettings&
-    operator=(::SharedTypes::v1_21_100::SurfaceBuilder::MesaSurfaceSettings const&);
+#if defined(LL_PLAT_A)
+    MCNAPI ~MesaSurfaceSettings();
+#endif
+    // NOLINTEND
+
+public:
+    // prevent constructor by default
+    // NOLINTBEGIN
+#if defined(LL_PLAT_A)
+    MesaSurfaceSettings& operator=(MesaSurfaceSettings const&);
+#endif
     // NOLINTEND
 
 public:
     // constructor thunks
     // NOLINTBEGIN
-    MCNAPI void* $ctor(::SharedTypes::v1_21_100::SurfaceBuilder::MesaSurfaceSettings const&);
+    MCNAPI void* $constructor(::SharedTypes::v1_21_100::SurfaceBuilder::MesaSurfaceSettings const&);
+    // NOLINTEND
+
+public:
+    // destructor thunk
+    // NOLINTBEGIN
+#if defined(LL_PLAT_A)
+    MCNAPI void $destructor();
+#endif
     // NOLINTEND
 };
 

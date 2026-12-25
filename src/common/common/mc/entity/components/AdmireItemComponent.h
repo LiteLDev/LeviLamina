@@ -16,17 +16,25 @@ struct AdmireItemComponent {
 public:
     // member variables
     // NOLINTBEGIN
-    ::ll::TypedStorage<1, 1, bool>             mIsAdmiring;
-    ::ll::TypedStorage<8, 152, ::ItemStack>    mAdmireItem;
-    ::ll::TypedStorage<8, 8, ::Tick>           mAdmireUntil;
-    ::ll::TypedStorage<8, 24, ::WeakEntityRef> mItemOwnerRef;
+    bool            mIsAdmiring;
+    ::ItemStack     mAdmireItem;
+    ::Tick          mAdmireUntil;
+    ::WeakEntityRef mItemOwnerRef;
     // NOLINTEND
 
 public:
     // member functions
     // NOLINTBEGIN
+    MCNAPI ~AdmireItemComponent();
+
     MCNAPI void onAdmireItemPickedUp(::Actor const& owner, ::ItemStack const& item, ::Actor* itemOwner);
 
     MCNAPI void stopAdmiring();
+    // NOLINTEND
+
+public:
+    // destructor thunk
+    // NOLINTBEGIN
+    MCNAPI void $destructor();
     // NOLINTEND
 };

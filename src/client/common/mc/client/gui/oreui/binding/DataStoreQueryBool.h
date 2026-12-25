@@ -7,15 +7,73 @@
 #include "mc/client/gui/oreui/binding/properties/Property.h"
 #include "mc/deps/core/utility/pub_sub/Subscription.h"
 
+// auto generated forward declare list
+// clang-format off
+namespace Bedrock::DDUI { class DataStoreSyncClient; }
+namespace GameplayUI { class DataDrivenScreenAPI; }
+namespace OreUI { class ClientDependencies; }
+namespace OreUI { class GameDependencies; }
+// clang-format on
+
 namespace OreUI {
 
 class DataStoreQueryBool : public ::OreUI::QueryBase<::OreUI::DataStoreQueryBool> {
 public:
     // member variables
     // NOLINTBEGIN
-    ::ll::TypedStorage<8, 16, ::Bedrock::PubSub::Subscription>                                  mSubscription;
-    ::ll::TypedStorage<8, 16, ::Bedrock::PubSub::Subscription>                                  mScreenAPISubscription;
-    ::ll::TypedStorage<8, 176, ::OreUI::Property<::std::optional<bool>, ::std::optional<bool>>> mValue;
+    ::Bedrock::PubSub::Subscription                                 mSubscription;
+    ::Bedrock::PubSub::Subscription                                 mScreenAPISubscription;
+    ::OreUI::Property<::std::optional<bool>, ::std::optional<bool>> mValue;
+    // NOLINTEND
+
+public:
+    // virtual functions
+    // NOLINTBEGIN
+    virtual ~DataStoreQueryBool() /*override*/ = default;
+    // NOLINTEND
+
+public:
+    // special member functions without symbols
+    // NOLINTBEGIN
+    DataStoreQueryBool(
+        ::Bedrock::DDUI::DataStoreSyncClient*,
+        ::std::string,
+        ::std::string,
+        ::std::string,
+        ::GameplayUI::DataDrivenScreenAPI*
+    );
+
+    DataStoreQueryBool(
+        ::OreUI::GameDependencies const&,
+        ::OreUI::ClientDependencies const&,
+        ::std::string,
+        ::std::string,
+        ::std::string
+    );
+    // NOLINTEND
+
+public:
+    // prevent constructor by default
+    // NOLINTBEGIN
+    DataStoreQueryBool();
+    // NOLINTEND
+
+public:
+    // destructor thunk
+    // NOLINTBEGIN
+#if defined(LL_PLAT_A)
+    MCNAPI void $destructor();
+#endif
+    // NOLINTEND
+
+public:
+    // vftables
+    // NOLINTBEGIN
+#if defined(LL_PLAT_A)
+    MCNAPI static void** $vftable();
+
+    MCNAPI static void** $vftableForPropertyObject();
+#endif
     // NOLINTEND
 };
 

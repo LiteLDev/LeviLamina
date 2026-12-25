@@ -4,6 +4,9 @@
 
 namespace mce {
 
-enum class WatchStatus : uchar {};
+enum class WatchStatus : uchar {
+    None       = 0,
+    Background = 1,
+};
 
 }

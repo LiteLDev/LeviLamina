@@ -9,5 +9,5 @@ enum class MonsterEggStoneType : int {
     MossyStoneBrick    = 3,
     CrackedStoneBrick  = 4,
     ChiseledStoneBrick = 5,
-    Count              = 6,
+    _count             = 6,
 };

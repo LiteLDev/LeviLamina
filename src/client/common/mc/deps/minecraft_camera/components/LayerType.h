@@ -5,9 +5,9 @@
 namespace MinecraftCamera {
 
 enum class LayerType : uchar {
-    Pos   = 0,
-    Rot   = 1,
-    Count = 2,
+    POS    = 0,
+    ROT    = 1,
+    _count = 2,
 };
 
 }

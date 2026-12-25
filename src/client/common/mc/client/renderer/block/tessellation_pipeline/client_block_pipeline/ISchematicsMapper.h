@@ -2,9 +2,6 @@
 
 #include "mc/_HeaderOutputPredefine.h"
 
-// auto generated inclusion list
-#include "mc/client/renderer/block/tessellation_pipeline/helper/client_block_pipeline/ArrayCache.h"
-
 // auto generated forward declare list
 // clang-format off
 class Block;
@@ -16,6 +13,7 @@ namespace ClientBlockPipeline { struct BlockVolumeArea; }
 namespace ClientBlockPipeline { struct CustomGeometryBlock; }
 namespace ClientBlockPipeline { struct CustomGeometryBox; }
 namespace ClientBlockPipeline { struct CustomGeometryFace; }
+namespace ClientBlockPipeline { template <typename T0> struct ArrayCache; }
 // clang-format on
 
 namespace ClientBlockPipeline {
@@ -24,7 +22,13 @@ struct ISchematicsMapper {
 public:
     // virtual functions
     // NOLINTBEGIN
+#if defined(LL_PLAT_C)
     virtual ~ISchematicsMapper() = default;
+#endif
+
+#if defined(LL_PLAT_A)
+    virtual ~ISchematicsMapper();
+#endif
 
     virtual void execute(
         ::std::vector<::ClientBlockPipeline::CustomGeometryBox>&  customBoxes,
@@ -37,6 +41,14 @@ public:
         ::BlockPos const&                                         relativePos,
         ::Matrix const&                                           blockPosTransform
     ) const = 0;
+    // NOLINTEND
+
+public:
+    // destructor thunk
+    // NOLINTBEGIN
+#if defined(LL_PLAT_A)
+    MCNAPI void $destructor();
+#endif
     // NOLINTEND
 };
 

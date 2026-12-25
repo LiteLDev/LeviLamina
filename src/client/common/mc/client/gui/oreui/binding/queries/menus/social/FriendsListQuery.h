@@ -7,6 +7,7 @@
 #include "mc/client/gui/oreui/binding/facets/vanilla/data/FriendsLoadingState.h"
 #include "mc/client/gui/oreui/binding/properties/Property.h"
 #include "mc/client/gui/oreui/binding/properties/PropertyVector.h"
+#include "mc/client/gui/oreui/binding/properties/menus/SocialPlayerObject.h"
 #include "mc/deps/core/utility/NonOwnerPointer.h"
 #include "mc/deps/core/utility/pub_sub/Subscription.h"
 
@@ -15,7 +16,6 @@
 namespace OreUI { class ClientDependencies; }
 namespace OreUI { class GameDependencies; }
 namespace OreUI { class IResourceAllowList; }
-namespace OreUI { class SocialPlayerObject; }
 namespace Parties { class IPartyProvider; }
 namespace Social { class FriendList; }
 namespace World { class WorldPlayerListTracker; }
@@ -27,33 +27,23 @@ class FriendsListQuery : public ::OreUI::QueryBase<::OreUI::FriendsListQuery> {
 public:
     // member variables
     // NOLINTBEGIN
-    ::ll::TypedStorage<8, 176, ::OreUI::Property<::OreUI::FriendsLoadingState, ::OreUI::FriendsLoadingState>>
-        mXblLoadingState;
-    ::ll::TypedStorage<8, 176, ::OreUI::Property<::OreUI::FriendsLoadingState, ::OreUI::FriendsLoadingState>>
-        mPlatformLoadingState;
-    ::ll::TypedStorage<8, 120, ::OreUI::PropertyVector<::OreUI::SocialPlayerObject, ::OreUI::SocialPlayerObject>>
-        mXblFriends;
-    ::ll::TypedStorage<8, 120, ::OreUI::PropertyVector<::OreUI::SocialPlayerObject, ::OreUI::SocialPlayerObject>>
-                                                                                          mPlatformFriends;
-    ::ll::TypedStorage<8, 16, ::std::shared_ptr<::Social::FriendList>>                    mFriendList;
-    ::ll::TypedStorage<8, 8, ::World::WorldPlayerListTracker&>                            mWorldPlayerListTracker;
-    ::ll::TypedStorage<8, 24, ::Bedrock::NotNullNonOwnerPtr<::OreUI::IResourceAllowList>> mResourceAllowList;
-    ::ll::TypedStorage<8, 24, ::Bedrock::NonOwnerPointer<::Parties::IPartyProvider>>      mPartyProvider;
-    ::ll::TypedStorage<8, 16, ::Bedrock::PubSub::Subscription>                            mFriendListChangedSubscriber;
-    ::ll::TypedStorage<8, 16, ::Bedrock::PubSub::Subscription>                            mPlayerListChangedSubscriber;
-    ::ll::TypedStorage<8, 16, ::Bedrock::PubSub::Subscription>                            mPartySubscriber;
+    ::OreUI::Property<::OreUI::FriendsLoadingState, ::OreUI::FriendsLoadingState>     mXblLoadingState;
+    ::OreUI::Property<::OreUI::FriendsLoadingState, ::OreUI::FriendsLoadingState>     mPlatformLoadingState;
+    ::OreUI::PropertyVector<::OreUI::SocialPlayerObject, ::OreUI::SocialPlayerObject> mXblFriends;
+    ::OreUI::PropertyVector<::OreUI::SocialPlayerObject, ::OreUI::SocialPlayerObject> mPlatformFriends;
+    ::std::shared_ptr<::Social::FriendList>                                           mFriendList;
+    ::World::WorldPlayerListTracker&                                                  mWorldPlayerListTracker;
+    ::Bedrock::NotNullNonOwnerPtr<::OreUI::IResourceAllowList>                        mResourceAllowList;
+    ::Bedrock::NonOwnerPointer<::Parties::IPartyProvider>                             mPartyProvider;
+    ::Bedrock::PubSub::Subscription                                                   mFriendListChangedSubscriber;
+    ::Bedrock::PubSub::Subscription                                                   mPlayerListChangedSubscriber;
+    ::Bedrock::PubSub::Subscription                                                   mPartySubscriber;
     // NOLINTEND
-
-public:
-    // prevent constructor by default
-    FriendsListQuery& operator=(FriendsListQuery const&);
-    FriendsListQuery(FriendsListQuery const&);
-    FriendsListQuery();
 
 public:
     // virtual functions
     // NOLINTBEGIN
-    virtual ~FriendsListQuery() /*override*/ = default;
+    virtual ~FriendsListQuery() /*override*/;
     // NOLINTEND
 
 public:
@@ -67,9 +57,35 @@ public:
     // NOLINTEND
 
 public:
+    // prevent constructor by default
+    // NOLINTBEGIN
+    FriendsListQuery& operator=(FriendsListQuery const&);
+    FriendsListQuery();
+    FriendsListQuery(FriendsListQuery const&);
+    // NOLINTEND
+
+public:
     // constructor thunks
     // NOLINTBEGIN
-    MCNAPI void* $ctor(::OreUI::GameDependencies const& game, ::OreUI::ClientDependencies const&);
+    MCNAPI void* $constructor(::OreUI::GameDependencies const& game, ::OreUI::ClientDependencies const&);
+    // NOLINTEND
+
+public:
+    // destructor thunk
+    // NOLINTBEGIN
+#if defined(LL_PLAT_A)
+    MCNAPI void $destructor();
+#endif
+    // NOLINTEND
+
+public:
+    // vftables
+    // NOLINTBEGIN
+#if defined(LL_PLAT_A)
+    MCNAPI static void** $vftable();
+
+    MCNAPI static void** $vftableForPropertyObject();
+#endif
     // NOLINTEND
 };
 

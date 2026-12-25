@@ -8,6 +8,7 @@ namespace Json { class Value; }
 // clang-format on
 
 namespace FlatWorldTelemetry {
+
 // functions
 // NOLINTBEGIN
 MCNAPI ::Json::Value toFlatWorldTelemetryOptions(::Json::Value const& flatWorldOptions);

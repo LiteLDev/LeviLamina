@@ -28,44 +28,39 @@ class UserAccountFacet : public ::OreUI::FacetBase_DEPRECATED<::OreUI::UserAccou
 public:
     // member variables
     // NOLINTBEGIN
-    ::ll::TypedStorage<1, 1, bool>                                                 mIsDirty;
-    ::ll::TypedStorage<1, 1, bool>                                                 mIsTrialAccount;
-    ::ll::TypedStorage<1, 1, bool>                                                 mHasPremiumNetworkAccess;
-    ::ll::TypedStorage<1, 1, bool>                                                 mIsSignInInProgress;
-    ::ll::TypedStorage<1, 1, bool>                                                 mIsLoggedInWithMicrosoftAccount;
-    ::ll::TypedStorage<1, 1, bool>                                                 mCanLogInWithMicrosoftAccount;
-    ::ll::TypedStorage<1, 1, bool>                                                 mHasValidCrossPlatformSkin;
-    ::ll::TypedStorage<1, 1, bool>                                                 mIsBanned;
-    ::ll::TypedStorage<4, 12, ::OreUI::UserPermissions>                            mUserPermissions;
-    ::ll::TypedStorage<8, 96, ::OreUI::UserPermissionsFEWrapper>                   mUserPermissionsFEWrapper;
-    ::ll::TypedStorage<8, 32, ::std::string>                                       mBanReason;
-    ::ll::TypedStorage<8, 32, ::std::string>                                       mBanExpiration;
-    ::ll::TypedStorage<1, 1, bool>                                                 mIsSignedInPlatformNetwork;
-    ::ll::TypedStorage<1, 1, bool>                                                 mIsRealmsPlusSubscriptionActive;
-    ::ll::TypedStorage<1, 1, bool>                                                 mIsMarketplacePassSubscriptionActive;
-    ::ll::TypedStorage<1, 1, bool>                                                 mIsMarketplaceDisabled;
-    ::ll::TypedStorage<8, 32, ::std::string>                                       mCurrentXuid;
-    ::ll::TypedStorage<8, 32, ::std::string>                                       mCurrentPlatformId;
-    ::ll::TypedStorage<8, 16, ::std::shared_ptr<::MainMenuScreenModel>>            mMainMenuScreenModel;
-    ::ll::TypedStorage<8, 8, ::std::unique_ptr<::PlatformMultiplayerRestrictions>> mPlatformMultiplayerRestrictions;
-    ::ll::TypedStorage<8, 16, ::std::shared_ptr<::Social::User>>                   mUser;
-    ::ll::TypedStorage<8, 24, ::Bedrock::NonOwnerPointer<::Safety::SafetyConfigService>> mSafetyConfigService;
-    ::ll::TypedStorage<4, 12, ::OreUI::FacetTaskTracker<::std::monostate>>               mUnlinkAccountTask;
-    ::ll::TypedStorage<4, 16, ::OreUI::FacetTaskTracker<::Social::UserPlatformConnectionResult>>
-                                                                                     mSignInToPlatformNetworkTask;
-    ::ll::TypedStorage<8, 336, ::TaskGroup>                                          mTaskGroup;
-    ::ll::TypedStorage<8, 24, ::Bedrock::NotNullNonOwnerPtr<::IEntitlementManager>>  mEntitlementManager;
-    ::ll::TypedStorage<8, 16, ::std::shared_ptr<::GenericEntitlementChangeListener>> mEntitlementChangeListener;
+    bool                                                              mIsDirty;
+    bool                                                              mIsTrialAccount;
+    bool                                                              mHasPremiumNetworkAccess;
+    bool                                                              mIsSignInInProgress;
+    bool                                                              mIsLoggedInWithMicrosoftAccount;
+    bool                                                              mCanLogInWithMicrosoftAccount;
+    bool                                                              mHasValidCrossPlatformSkin;
+    bool                                                              mIsBanned;
+    ::OreUI::UserPermissions                                          mUserPermissions;
+    ::OreUI::UserPermissionsFEWrapper                                 mUserPermissionsFEWrapper;
+    ::std::string                                                     mBanReason;
+    ::std::string                                                     mBanExpiration;
+    bool                                                              mIsSignedInPlatformNetwork;
+    bool                                                              mIsRealmsPlusSubscriptionActive;
+    bool                                                              mIsMarketplacePassSubscriptionActive;
+    bool                                                              mIsMarketplaceDisabled;
+    ::std::string                                                     mCurrentXuid;
+    ::std::string                                                     mCurrentPlatformId;
+    ::std::shared_ptr<::MainMenuScreenModel>                          mMainMenuScreenModel;
+    ::std::unique_ptr<::PlatformMultiplayerRestrictions>              mPlatformMultiplayerRestrictions;
+    ::std::shared_ptr<::Social::User>                                 mUser;
+    ::Bedrock::NonOwnerPointer<::Safety::SafetyConfigService>         mSafetyConfigService;
+    ::OreUI::FacetTaskTracker<::std::monostate>                       mUnlinkAccountTask;
+    ::OreUI::FacetTaskTracker<::Social::UserPlatformConnectionResult> mSignInToPlatformNetworkTask;
+    ::TaskGroup                                                       mTaskGroup;
+    ::Bedrock::NotNullNonOwnerPtr<::IEntitlementManager>              mEntitlementManager;
+    ::std::shared_ptr<::GenericEntitlementChangeListener>             mEntitlementChangeListener;
     // NOLINTEND
-
-public:
-    // prevent constructor by default
-    UserAccountFacet();
 
 public:
     // virtual functions
     // NOLINTBEGIN
-    virtual ~UserAccountFacet() /*override*/ = default;
+    virtual ~UserAccountFacet() /*override*/;
 
     virtual bool update() /*override*/;
     // NOLINTEND
@@ -138,15 +133,21 @@ public:
     // NOLINTEND
 
 public:
+    // prevent constructor by default
+    // NOLINTBEGIN
+    UserAccountFacet();
+    // NOLINTEND
+
+public:
     // static variables
     // NOLINTBEGIN
-    MCNAPI static ::std::add_lvalue_reference_t<char const[]> NAME();
+    MCNAPI static ::std::add_lvalue_reference_t<char const[20]> NAME();
     // NOLINTEND
 
 public:
     // constructor thunks
     // NOLINTBEGIN
-    MCNAPI void* $ctor(
+    MCNAPI void* $constructor(
         ::std::shared_ptr<::MainMenuScreenModel>                  model,
         ::std::shared_ptr<::Social::User>                         user,
         ::Bedrock::NotNullNonOwnerPtr<::IEntitlementManager>      entitlementManager,
@@ -155,9 +156,25 @@ public:
     // NOLINTEND
 
 public:
+    // destructor thunk
+    // NOLINTBEGIN
+#if defined(LL_PLAT_A)
+    MCNAPI void $destructor();
+#endif
+    // NOLINTEND
+
+public:
     // virtual function thunks
     // NOLINTBEGIN
     MCNAPI bool $update();
+    // NOLINTEND
+
+public:
+    // vftables
+    // NOLINTBEGIN
+#if defined(LL_PLAT_A)
+    MCNAPI static void** $vftable();
+#endif
     // NOLINTEND
 };
 

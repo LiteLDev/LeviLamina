@@ -8,6 +8,7 @@ struct TerrainLayer;
 // clang-format on
 
 namespace TerrainLayers::detail {
+
 // static variables
 // NOLINTBEGIN
 MCNAPI ::std::array<::TerrainLayer const*, 17> const& sAllLayers();

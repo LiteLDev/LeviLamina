@@ -11,16 +11,10 @@ class RtcEventBweUpdateLossBased : public ::webrtc::RtcEvent {
 public:
     // member variables
     // NOLINTBEGIN
-    ::ll::UntypedStorage<4, 4> mUnkaa36f2;
-    ::ll::UntypedStorage<1, 1> mUnk7700a1;
-    ::ll::UntypedStorage<4, 4> mUnkd13f4d;
+    ::ll::UntypedStorage<4, 4> mUnkcd1130;
+    ::ll::UntypedStorage<1, 1> mUnkc9cdf8;
+    ::ll::UntypedStorage<4, 4> mUnkabbaaa;
     // NOLINTEND
-
-public:
-    // prevent constructor by default
-    RtcEventBweUpdateLossBased& operator=(RtcEventBweUpdateLossBased const&);
-    RtcEventBweUpdateLossBased(RtcEventBweUpdateLossBased const&);
-    RtcEventBweUpdateLossBased();
 
 public:
     // virtual functions
@@ -36,18 +30,35 @@ public:
     // member functions
     // NOLINTBEGIN
     MCNAPI RtcEventBweUpdateLossBased(int bitrate_bps, uchar fraction_loss, int total_packets);
+
+#if defined(LL_PLAT_A)
+    MCNAPI ::std::unique_ptr<::webrtc::RtcEventBweUpdateLossBased> Copy() const;
+#endif
+    // NOLINTEND
+
+public:
+    // special member functions without symbols
+    // NOLINTBEGIN
+    RtcEventBweUpdateLossBased(::webrtc::RtcEventBweUpdateLossBased const&) = default;
+    // NOLINTEND
+
+public:
+    // prevent constructor by default
+    // NOLINTBEGIN
+    RtcEventBweUpdateLossBased& operator=(RtcEventBweUpdateLossBased const&);
+    RtcEventBweUpdateLossBased();
     // NOLINTEND
 
 public:
     // constructor thunks
     // NOLINTBEGIN
-    MCNAPI void* $ctor(int bitrate_bps, uchar fraction_loss, int total_packets);
+    MCNAPI void* $constructor(int bitrate_bps, uchar fraction_loss, int total_packets);
     // NOLINTEND
 
 public:
     // destructor thunk
     // NOLINTBEGIN
-    MCNAPI void $dtor();
+    MCNAPI void $destructor();
     // NOLINTEND
 
 public:
@@ -56,8 +67,6 @@ public:
     MCNAPI ::webrtc::RtcEvent::Type $GetType() const;
 
     MCNAPI bool $IsConfigEvent() const;
-
-
     // NOLINTEND
 
 public:

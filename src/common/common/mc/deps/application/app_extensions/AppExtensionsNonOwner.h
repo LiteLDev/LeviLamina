@@ -17,43 +17,43 @@ class AppExtensionsNonOwner : public ::AppExtensions::IAppExtensionsNonOwner {
 public:
     // member variables
     // NOLINTBEGIN
-    ::ll::UntypedStorage<8, 24> mUnkda9c78;
+    ::ll::UntypedStorage<8, 24> mUnkf1a309;
     // NOLINTEND
-
-public:
-    // prevent constructor by default
-    AppExtensionsNonOwner& operator=(AppExtensionsNonOwner const&);
-    AppExtensionsNonOwner(AppExtensionsNonOwner const&);
-    AppExtensionsNonOwner();
 
 public:
     // virtual functions
     // NOLINTBEGIN
     virtual ::Bedrock::NonOwnerPointer<::AppExtensions::IAppExtensions> tryGetExtensions() const /*override*/;
 
-    virtual ~AppExtensionsNonOwner() /*override*/;
+    virtual ~AppExtensionsNonOwner() /*override*/ = default;
     // NOLINTEND
 
 public:
     // member functions
     // NOLINTBEGIN
-#ifdef LL_PLAT_C
+#if !defined(LL_PLAT_S)
     MCNAPI void setExtensions(::AppExtensions::IAppExtensionsNonOwner const& owner);
 #endif
     // NOLINTEND
 
 public:
+    // prevent constructor by default
+    // NOLINTBEGIN
+    AppExtensionsNonOwner& operator=(AppExtensionsNonOwner const&);
+    AppExtensionsNonOwner();
+    AppExtensionsNonOwner(AppExtensionsNonOwner const&);
+    // NOLINTEND
+
+public:
     // destructor thunk
     // NOLINTBEGIN
-    MCNAPI void $dtor();
+    MCNAPI void $destructor();
     // NOLINTEND
 
 public:
     // virtual function thunks
     // NOLINTBEGIN
     MCNAPI ::Bedrock::NonOwnerPointer<::AppExtensions::IAppExtensions> $tryGetExtensions() const;
-
-
     // NOLINTEND
 
 public:

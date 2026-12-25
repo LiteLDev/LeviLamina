@@ -3,6 +3,7 @@
 #include "mc/_HeaderOutputPredefine.h"
 
 // auto generated inclusion list
+#include "mc/external/webrtc/PeerConnectionInterface.h"
 #include "mc/external/webrtc/SdpType.h"
 
 // auto generated forward declare list
@@ -17,22 +18,28 @@ class BundleManager {
 public:
     // member variables
     // NOLINTBEGIN
-    ::ll::UntypedStorage<1, 1>  mUnkec5072;
-    ::ll::UntypedStorage<4, 4>  mUnkd745be;
-    ::ll::UntypedStorage<8, 24> mUnk3106ac;
-    ::ll::UntypedStorage<8, 24> mUnk7b489b;
-    ::ll::UntypedStorage<8, 16> mUnk236369;
+#if !defined(LL_PLAT_A)
+    ::ll::UntypedStorage<1, 1>  mUnkc8d5ef;
+    ::ll::UntypedStorage<4, 4>  mUnk90ab8d;
+    ::ll::UntypedStorage<8, 24> mUnk368ab3;
+    ::ll::UntypedStorage<8, 24> mUnkf23ed7;
+    ::ll::UntypedStorage<8, 16> mUnk3d4042;
+#else
+    union {
+        ::ll::UntypedStorage<1, 1> mUnkc8d5ef;
+        ::ll::UntypedStorage<4, 4> mUnk90ab8d;
+    };
+    ::ll::UntypedStorage<8, 24> mUnk368ab3;
+    ::ll::UntypedStorage<8, 24> mUnkf23ed7;
+    ::ll::UntypedStorage<8, 24> mUnk3d4042;
+#endif
     // NOLINTEND
-
-public:
-    // prevent constructor by default
-    BundleManager& operator=(BundleManager const&);
-    BundleManager(BundleManager const&);
-    BundleManager();
 
 public:
     // member functions
     // NOLINTBEGIN
+    MCNAPI ~BundleManager();
+
     MCNAPI void Commit();
 
     MCNAPI void DeleteGroup(::webrtc::ContentGroup const* bundle_group);
@@ -43,19 +50,35 @@ public:
 
     MCNAPI ::webrtc::ContentGroup* LookupGroupByMid(::std::string const& mid);
 
+#if defined(LL_PLAT_A)
+    MCNAPI ::webrtc::ContentGroup const* LookupGroupByMid(::std::string const& mid) const;
+#endif
+
     MCNAPI void RefreshEstablishedBundleGroupsByMid();
 
     MCNAPI void Rollback();
 
     MCNAPI void Update(::webrtc::SessionDescription const* description, ::webrtc::SdpType type);
+    // NOLINTEND
 
-    MCNAPI ~BundleManager();
+public:
+    // special member functions without symbols
+    // NOLINTBEGIN
+    explicit BundleManager(::webrtc::PeerConnectionInterface::BundlePolicy);
+    // NOLINTEND
+
+public:
+    // prevent constructor by default
+    // NOLINTBEGIN
+    BundleManager& operator=(BundleManager const&);
+    BundleManager();
+    BundleManager(BundleManager const&);
     // NOLINTEND
 
 public:
     // destructor thunk
     // NOLINTBEGIN
-    MCNAPI void $dtor();
+    MCNAPI void $destructor();
     // NOLINTEND
 };
 

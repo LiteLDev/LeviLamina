@@ -3,11 +3,11 @@
 #include "mc/_HeaderOutputPredefine.h"
 
 enum class InventoryTabIndex : uint {
-    Owned             = 0,
-    RealmsPlusCurrent = 1,
-    RealmsPlusRemoved = 2,
-    SearchTabsCount   = 3,
-    Subscriptions     = 3,
-    InventoryTabCount = 4,
-    Invalid           = 5,
+    OWNED               = 0,
+    REALMS_PLUS_CURRENT = 1,
+    REALMS_PLUS_REMOVED = 2,
+    SEARCH_TABS_COUNT   = 3,
+    SUBSCRIPTIONS       = 3,
+    INVENTORY_TAB_COUNT = 4,
+    INVALID             = 5,
 };

@@ -18,22 +18,18 @@ class IsPaperDollSkinReadyQuery : public ::OreUI::QueryBase<::OreUI::IsPaperDoll
 public:
     // member variables
     // NOLINTBEGIN
-    ::ll::TypedStorage<8, 8, ::PersonaClient const&>          mPersonaClient;
-    ::ll::TypedStorage<8, 40, ::std::optional<::std::string>> mSkinName;
-    ::ll::TypedStorage<8, 176, ::OreUI::Property<bool, bool>> mIsReady;
-    ::ll::TypedStorage<8, 176, ::OreUI::Property<bool, bool>> mAreAnimationsReady;
+    ::PersonaClient const&         mPersonaClient;
+    ::std::optional<::std::string> mSkinName;
+    ::OreUI::Property<bool, bool>  mIsReady;
+    ::OreUI::Property<bool, bool>  mAreAnimationsReady;
     // NOLINTEND
-
-public:
-    // prevent constructor by default
-    IsPaperDollSkinReadyQuery& operator=(IsPaperDollSkinReadyQuery const&);
-    IsPaperDollSkinReadyQuery(IsPaperDollSkinReadyQuery const&);
-    IsPaperDollSkinReadyQuery();
 
 public:
     // virtual functions
     // NOLINTBEGIN
-    virtual void update(double) /*override*/;
+    virtual void update(double time) /*override*/;
+
+    virtual ~IsPaperDollSkinReadyQuery() /*override*/ = default;
     // NOLINTEND
 
 public:
@@ -44,15 +40,41 @@ public:
     // NOLINTEND
 
 public:
+    // prevent constructor by default
+    // NOLINTBEGIN
+    IsPaperDollSkinReadyQuery& operator=(IsPaperDollSkinReadyQuery const&);
+    IsPaperDollSkinReadyQuery();
+    IsPaperDollSkinReadyQuery(IsPaperDollSkinReadyQuery const&);
+    // NOLINTEND
+
+public:
     // constructor thunks
     // NOLINTBEGIN
-    MCNAPI void* $ctor(::OreUI::ClientDependencies const& client, ::std::optional<::std::string> skinName);
+    MCNAPI void* $constructor(::OreUI::ClientDependencies const& client, ::std::optional<::std::string> skinName);
+    // NOLINTEND
+
+public:
+    // destructor thunk
+    // NOLINTBEGIN
+#if defined(LL_PLAT_A)
+    MCNAPI void $destructor();
+#endif
     // NOLINTEND
 
 public:
     // virtual function thunks
     // NOLINTBEGIN
-    MCNAPI void $update(double);
+    MCNAPI void $update(double time);
+    // NOLINTEND
+
+public:
+    // vftables
+    // NOLINTBEGIN
+#if defined(LL_PLAT_A)
+    MCNAPI static void** $vftable();
+
+    MCNAPI static void** $vftableForPropertyObject();
+#endif
     // NOLINTEND
 };
 

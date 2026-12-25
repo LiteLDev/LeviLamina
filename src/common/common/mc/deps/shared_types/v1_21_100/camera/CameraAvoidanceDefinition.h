@@ -13,16 +13,18 @@ struct CameraAvoidanceDefinition {
 public:
     // member variables
     // NOLINTBEGIN
-    ::ll::TypedStorage<8, 24, ::std::vector<::SharedTypes::v1_21_100::CameraAvoidanceRay>> mAvoidanceRaysHorizontal;
-    ::ll::TypedStorage<8, 24, ::std::vector<::SharedTypes::v1_21_100::CameraAvoidanceRay>> mAvoidanceRaysVertical;
-    ::ll::TypedStorage<4, 4, float> mRelaxDistanceSmoothingStiffness;
-    ::ll::TypedStorage<4, 4, float> mDistanceConstraintMin;
+    ::std::vector<::SharedTypes::v1_21_100::CameraAvoidanceRay> mAvoidanceRaysHorizontal;
+    ::std::vector<::SharedTypes::v1_21_100::CameraAvoidanceRay> mAvoidanceRaysVertical;
+    float                                                       mRelaxDistanceSmoothingStiffness;
+    float                                                       mDistanceConstraintMin;
     // NOLINTEND
 
 public:
     // static variables
     // NOLINTBEGIN
-    MCNAPI static ::std::string_view const& NAME();
+#if !defined(LL_PLAT_A)
+    MCAPI static ::std::string_view const& NAME();
+#endif
     // NOLINTEND
 };
 

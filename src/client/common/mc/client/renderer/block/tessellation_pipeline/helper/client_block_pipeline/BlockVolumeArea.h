@@ -11,8 +11,16 @@ struct BlockVolumeArea {
 public:
     // member variables
     // NOLINTBEGIN
-    ::ll::TypedStorage<4, 12, ::BlockPos> mMin;
-    ::ll::TypedStorage<4, 12, ::BlockPos> mMax;
+    ::BlockPos mMin;
+    ::BlockPos mMax;
+    // NOLINTEND
+
+public:
+    // member functions
+    // NOLINTBEGIN
+#if defined(LL_PLAT_A)
+    MCNAPI bool isInBounds(::BlockPos const& pos) const;
+#endif
     // NOLINTEND
 };
 

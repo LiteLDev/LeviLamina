@@ -20,8 +20,7 @@ class RealmsHubSettingsScreen : public ::OreUI::IEntryPoint {
 public:
     // member variables
     // NOLINTBEGIN
-    ::ll::TypedStorage<8, 64, ::std::function<::std::shared_ptr<::Realms::RealmsWorldContext>()>>
-        mGetRealmsWorldContext;
+    ::std::function<::std::shared_ptr<::Realms::RealmsWorldContext>()> mGetRealmsWorldContext;
     // NOLINTEND
 
 public:
@@ -34,12 +33,60 @@ public:
         ::SceneFactory&                                     sceneFactory,
         ::Bedrock::NotNullNonOwnerPtr<::ISceneStack> const& sceneStack
     ) const /*override*/;
+
+    virtual ~RealmsHubSettingsScreen() /*override*/ = default;
+    // NOLINTEND
+
+public:
+    // member functions
+    // NOLINTBEGIN
+#if defined(LL_PLAT_A)
+    MCNAPI explicit RealmsHubSettingsScreen(
+        ::std::function<::std::shared_ptr<::Realms::RealmsWorldContext>()> getRealmsWorldContext
+    );
+#endif
+    // NOLINTEND
+
+public:
+    // special member functions without symbols
+    // NOLINTBEGIN
+#if defined(LL_PLAT_C)
+    explicit RealmsHubSettingsScreen(
+        ::std::function<::std::shared_ptr<::Realms::RealmsWorldContext>()> getRealmsWorldContext
+    );
+#endif
+    // NOLINTEND
+
+public:
+    // prevent constructor by default
+    // NOLINTBEGIN
+    RealmsHubSettingsScreen();
     // NOLINTEND
 
 public:
     // static variables
     // NOLINTBEGIN
-    MCNAPI static ::std::add_lvalue_reference_t<char const[]> ROUTE();
+#if defined(LL_PLAT_A)
+    MCNAPI static ::std::add_lvalue_reference_t<char const[16]> BASE_SCREEN_ID();
+#endif
+
+    MCNAPI static ::std::add_lvalue_reference_t<char const[7]> ROUTE();
+    // NOLINTEND
+
+public:
+    // constructor thunks
+    // NOLINTBEGIN
+#if defined(LL_PLAT_A)
+    MCNAPI void* $constructor(::std::function<::std::shared_ptr<::Realms::RealmsWorldContext>()> getRealmsWorldContext);
+#endif
+    // NOLINTEND
+
+public:
+    // destructor thunk
+    // NOLINTBEGIN
+#if defined(LL_PLAT_A)
+    MCNAPI void $destructor();
+#endif
     // NOLINTEND
 
 public:

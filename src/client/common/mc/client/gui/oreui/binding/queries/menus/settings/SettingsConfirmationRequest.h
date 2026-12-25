@@ -17,15 +17,17 @@ class SettingsConfirmationRequest : public ::OreUI::PropertyObject<::OreUI::Sett
 public:
     // member variables
     // NOLINTBEGIN
-    ::ll::TypedStorage<8, 200, ::OreUI::Property<::std::string, ::std::string>> mTitle;
-    ::ll::TypedStorage<8, 200, ::OreUI::Property<::std::string, ::std::string>> mDescription;
-    ::ll::TypedStorage<8, 200, ::OreUI::Property<::std::string, ::std::string>> mAcceptLabel;
-    ::ll::TypedStorage<8, 200, ::OreUI::Property<::std::string, ::std::string>> mCancelLabel;
+    ::OreUI::Property<::std::string, ::std::string> mTitle;
+    ::OreUI::Property<::std::string, ::std::string> mDescription;
+    ::OreUI::Property<::std::string, ::std::string> mAcceptLabel;
+    ::OreUI::Property<::std::string, ::std::string> mCancelLabel;
     // NOLINTEND
 
 public:
-    // prevent constructor by default
-    SettingsConfirmationRequest();
+    // virtual functions
+    // NOLINTBEGIN
+    virtual ~SettingsConfirmationRequest() /*override*/ = default;
+    // NOLINTEND
 
 public:
     // member functions
@@ -40,15 +42,37 @@ public:
     // NOLINTEND
 
 public:
+    // prevent constructor by default
+    // NOLINTBEGIN
+    SettingsConfirmationRequest();
+    // NOLINTEND
+
+public:
     // constructor thunks
     // NOLINTBEGIN
-    MCNAPI void* $ctor(
+    MCNAPI void* $constructor(
         ::OreUI::Detail::IPropertyObject* parent,
         ::std::string                     title,
         ::std::string                     description,
         ::std::string                     acceptLabel,
         ::std::string                     cancelLabel
     );
+    // NOLINTEND
+
+public:
+    // destructor thunk
+    // NOLINTBEGIN
+#if defined(LL_PLAT_A)
+    MCNAPI void $destructor();
+#endif
+    // NOLINTEND
+
+public:
+    // vftables
+    // NOLINTBEGIN
+#if defined(LL_PLAT_A)
+    MCNAPI static void** $vftable();
+#endif
     // NOLINTEND
 };
 

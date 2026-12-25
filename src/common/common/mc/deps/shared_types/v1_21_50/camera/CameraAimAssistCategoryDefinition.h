@@ -17,25 +17,30 @@ struct CameraAimAssistCategoryDefinition {
 public:
     // member variables
     // NOLINTBEGIN
-    ::ll::TypedStorage<8, 32, ::SharedTypes::Identifier<6>>                                mName;
-    ::ll::TypedStorage<8, 272, ::SharedTypes::v1_21_50::CameraAimAssistCategoryPriorities> mPriorities;
+    ::SharedTypes::Identifier<(::SharedTypes::AssetType)6>     mName;
+    ::SharedTypes::v1_21_50::CameraAimAssistCategoryPriorities mPriorities;
     // NOLINTEND
-
-public:
-    // prevent constructor by default
-    CameraAimAssistCategoryDefinition& operator=(CameraAimAssistCategoryDefinition const&);
-    CameraAimAssistCategoryDefinition();
 
 public:
     // member functions
     // NOLINTBEGIN
-    MCNAPI CameraAimAssistCategoryDefinition(::SharedTypes::v1_21_50::CameraAimAssistCategoryDefinition&&);
-
     MCNAPI CameraAimAssistCategoryDefinition(::SharedTypes::v1_21_50::CameraAimAssistCategoryDefinition const&);
 
-    MCNAPI bool operator==(::SharedTypes::v1_21_50::CameraAimAssistCategoryDefinition const& rhs) const;
+#if !defined(LL_PLAT_A)
+    MCNAPI CameraAimAssistCategoryDefinition(::SharedTypes::v1_21_50::CameraAimAssistCategoryDefinition&&);
+#endif
 
     MCNAPI ~CameraAimAssistCategoryDefinition();
+
+#if !defined(LL_PLAT_A)
+    MCNAPI bool operator==(::SharedTypes::v1_21_50::CameraAimAssistCategoryDefinition const& rhs) const;
+#endif
+    // NOLINTEND
+
+public:
+    // prevent constructor by default
+    // NOLINTBEGIN
+    CameraAimAssistCategoryDefinition& operator=(CameraAimAssistCategoryDefinition const&);
     // NOLINTEND
 
 public:
@@ -47,15 +52,17 @@ public:
 public:
     // constructor thunks
     // NOLINTBEGIN
-    MCNAPI void* $ctor(::SharedTypes::v1_21_50::CameraAimAssistCategoryDefinition&&);
+    MCNAPI void* $constructor(::SharedTypes::v1_21_50::CameraAimAssistCategoryDefinition const&);
 
-    MCNAPI void* $ctor(::SharedTypes::v1_21_50::CameraAimAssistCategoryDefinition const&);
+#if !defined(LL_PLAT_A)
+    MCNAPI void* $constructor(::SharedTypes::v1_21_50::CameraAimAssistCategoryDefinition&&);
+#endif
     // NOLINTEND
 
 public:
     // destructor thunk
     // NOLINTBEGIN
-    MCNAPI void $dtor();
+    MCNAPI void $destructor();
     // NOLINTEND
 };
 

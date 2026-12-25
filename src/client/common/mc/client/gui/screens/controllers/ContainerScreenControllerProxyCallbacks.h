@@ -15,11 +15,22 @@ struct ContainerScreenControllerProxyCallbacks {
 public:
     // member variables
     // NOLINTBEGIN
-    ::ll::TypedStorage<8, 64, ::std::function<::ItemStack const&(::std::string const&, int)>> mGetItemInstance;
-    ::ll::TypedStorage<8, 64, ::std::function<void(int, ::std::string const&, int)>>          mAutoPlace;
-    ::ll::TypedStorage<8, 64, ::std::function<::NodeId(uint, ::ButtonEventType, ::std::string const&, int)>>
-                                                       mReceiveEvent;
-    ::ll::TypedStorage<8, 64, ::std::function<void()>> mLeave;
-    ::ll::TypedStorage<8, 64, ::std::function<bool()>> mCanBeClosedByServer;
+    ::std::function<::ItemStack const&(::std::string const&, int)>                mGetItemInstance;
+    ::std::function<void(int, ::std::string const&, int)>                         mAutoPlace;
+    ::std::function<::NodeId(uint, ::ButtonEventType, ::std::string const&, int)> mReceiveEvent;
+    ::std::function<void()>                                                       mLeave;
+    ::std::function<bool()>                                                       mCanBeClosedByServer;
+    // NOLINTEND
+
+public:
+    // member functions
+    // NOLINTBEGIN
+    MCNAPI ~ContainerScreenControllerProxyCallbacks();
+    // NOLINTEND
+
+public:
+    // destructor thunk
+    // NOLINTBEGIN
+    MCNAPI void $destructor();
     // NOLINTEND
 };

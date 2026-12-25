@@ -21,7 +21,16 @@ public:
 public:
     // member variables
     // NOLINTBEGIN
-    ::ll::TypedStorage<8, 432, ::std::optional<::ScriptModuleMinecraft::ScriptActorFilter>> mActorFilter;
+    ::std::optional<::ScriptModuleMinecraft::ScriptActorFilter> mActorFilter;
+    // NOLINTEND
+
+public:
+    // member functions
+    // NOLINTBEGIN
+#if defined(LL_PLAT_A)
+    MCNAPI bool
+    shouldAllow(::ScriptModuleMinecraft::EventFilters::ScriptActorSneakingChangedEventFilterData const& data) const;
+#endif
     // NOLINTEND
 
 public:

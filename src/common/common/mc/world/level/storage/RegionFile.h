@@ -20,21 +20,17 @@ public:
 public:
     // member variables
     // NOLINTBEGIN
-    ::ll::TypedStorage<8, 16, ::Core::File>                      mFile;
-    ::ll::TypedStorage<8, 32, ::Core::PathBuffer<::std::string>> mFileName;
-    ::ll::TypedStorage<4, 4096, ::std::array<int, 1024>>         mOffsets;
-    ::ll::TypedStorage<4, 4096, ::std::array<int, 1024>>         mEmptyChunk;
-    ::ll::TypedStorage<8, 16, ::std::map<int, bool>>             mSectorFree;
+    ::Core::File                      mFile;
+    ::Core::PathBuffer<::std::string> mFileName;
+    ::std::array<int, 1024>           mOffsets;
+    ::std::array<int, 1024>           mEmptyChunk;
+    ::std::map<int, bool>             mSectorFree;
     // NOLINTEND
-
-public:
-    // prevent constructor by default
-    RegionFile();
 
 public:
     // virtual functions
     // NOLINTBEGIN
-    virtual ~RegionFile() = default;
+    virtual ~RegionFile();
     // NOLINTEND
 
 public:
@@ -48,8 +44,30 @@ public:
     // NOLINTEND
 
 public:
+    // prevent constructor by default
+    // NOLINTBEGIN
+    RegionFile();
+    // NOLINTEND
+
+public:
     // constructor thunks
     // NOLINTBEGIN
-    MCNAPI void* $ctor(::Core::Path const& basePath);
+    MCNAPI void* $constructor(::Core::Path const& basePath);
+    // NOLINTEND
+
+public:
+    // destructor thunk
+    // NOLINTBEGIN
+#if defined(LL_PLAT_A)
+    MCNAPI void $destructor();
+#endif
+    // NOLINTEND
+
+public:
+    // vftables
+    // NOLINTBEGIN
+#if defined(LL_PLAT_A)
+    MCNAPI static void** $vftable();
+#endif
     // NOLINTEND
 };

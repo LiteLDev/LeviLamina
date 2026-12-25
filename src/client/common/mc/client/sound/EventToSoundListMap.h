@@ -7,8 +7,8 @@
 
 // auto generated forward declare list
 // clang-format off
-struct Sound;
 namespace Json { class Value; }
+struct Sound;
 // clang-format on
 
 class EventToSoundListMap {
@@ -19,22 +19,27 @@ public:
 public:
     // member variables
     // NOLINTBEGIN
-    ::ll::TypedStorage<
-        8,
-        64,
-        ::std::unordered_map<::SharedTypes::Legacy::LevelSoundEvent, ::std::unordered_map<::std::string, ::Sound>>>
-                                    mEventToSoundListMap;
-    ::ll::TypedStorage<4, 4, float> mVolumeMin;
-    ::ll::TypedStorage<4, 4, float> mVolumeMax;
-    ::ll::TypedStorage<4, 4, float> mPitchMin;
-    ::ll::TypedStorage<4, 4, float> mPitchMax;
+    ::std::unordered_map<::SharedTypes::Legacy::LevelSoundEvent, ::std::unordered_map<::std::string, ::Sound>>
+          mEventToSoundListMap;
+    float mVolumeMin;
+    float mVolumeMax;
+    float mPitchMin;
+    float mPitchMax;
     // NOLINTEND
 
 public:
     // member functions
     // NOLINTBEGIN
+    MCNAPI ~EventToSoundListMap();
+
     MCNAPI ::Sound getSound(::SharedTypes::Legacy::LevelSoundEvent eventType, ::std::string const& blockType) const;
 
     MCNAPI void parse(::Json::Value const& root);
+    // NOLINTEND
+
+public:
+    // destructor thunk
+    // NOLINTBEGIN
+    MCNAPI void $destructor();
     // NOLINTEND
 };

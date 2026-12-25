@@ -13,10 +13,8 @@
 #include "mc/deps/core/utility/pub_sub/Subscription.h"
 #include "mc/network/ConnectionType.h"
 #include "mc/network/Nonce.h"
-#include "mc/network/PingedCompatibleServer.h"
 #include "mc/network/StubServerLocator.h"
 #include "mc/platform/brstd/flat_map.h"
-#include "mc/platform/threading/UniqueLock.h"
 #include "mc/server/AsynchronousIPResolver.h"
 #include "mc/world/level/GameType.h"
 
@@ -25,13 +23,15 @@
 class AppPlatform;
 class SignalingService;
 class TransportEndpointCache;
-struct NetherNetConnector;
-struct PortPair;
 namespace Bedrock::Http { class DispatcherInterface; }
 namespace Bedrock::PubSub::ThreadModel { struct MultiThreaded; }
+namespace Bedrock::Threading { template <typename T0> class UniqueLock; }
 namespace NetherNet { struct NetworkID; }
 namespace cereal { struct ReflectionCtx; }
 namespace cereal { struct SchemaWriter; }
+struct NetherNetConnector;
+struct PingedCompatibleServer;
+struct PortPair;
 // clang-format on
 
 class NetherNetServerLocator : public ::StubServerLocator {
@@ -44,16 +44,32 @@ public:
     // clang-format on
 
     // NetherNetServerLocator inner types define
+    using Mutex = ::std::mutex;
+
+    using UniqueLock = ::Bedrock::Threading::UniqueLock<::std::mutex>;
+
     struct ExternalServerPing {
     public:
         // member variables
         // NOLINTBEGIN
-        ::ll::TypedStorage<8, 64, ::AsynchronousIPResolver>                                      mFutureIP;
-        ::ll::TypedStorage<2, 2, ushort>                                                         mPort;
-        ::ll::TypedStorage<8, 40, ::std::deque<::std::string>>                                   mUrls;
-        ::ll::TypedStorage<8, 40, ::std::deque<::std::string>>                                   mFallbackUrls;
-        ::ll::TypedStorage<8, 424, ::Bedrock::Threading::AsyncPromise<::PingedCompatibleServer>> mPromise;
-        ::ll::TypedStorage<8, 8, uint64>                                                         mInFlightRequests;
+        ::AsynchronousIPResolver                                     mFutureIP;
+        ushort                                                       mPort;
+        ::std::deque<::std::string>                                  mUrls;
+        ::std::deque<::std::string>                                  mFallbackUrls;
+        ::Bedrock::Threading::AsyncPromise<::PingedCompatibleServer> mPromise;
+        uint64                                                       mInFlightRequests;
+        // NOLINTEND
+
+    public:
+        // special member functions without symbols
+        // NOLINTBEGIN
+        ExternalServerPing(::AsynchronousIPResolver const&, ushort);
+        // NOLINTEND
+
+    public:
+        // prevent constructor by default
+        // NOLINTBEGIN
+        ExternalServerPing();
         // NOLINTEND
     };
 
@@ -61,22 +77,16 @@ public:
     public:
         // member variables
         // NOLINTBEGIN
-        ::ll::TypedStorage<
-            8,
-            48,
-            ::brstd::flat_map<
-                ::std::string,
-                ::std::shared_ptr<::NetherNetServerLocator::ExternalServerPing>,
-                ::std::less<::std::string>,
-                ::std::vector<::std::string>,
-                ::std::vector<::std::shared_ptr<::NetherNetServerLocator::ExternalServerPing>>>>
-            mExternalServers;
-        ::ll::
-            TypedStorage<8, 128, ::Bedrock::PubSub::Publisher<void(), ::Bedrock::PubSub::ThreadModel::MultiThreaded, 0>>
-                mHttpProbePermissions;
-        ::ll::TypedStorage<8, 40, ::std::deque<::std::shared_ptr<::NetherNetServerLocator::ExternalServerPing>>>
-                                         mPendingExternalServerPings;
-        ::ll::TypedStorage<8, 8, uint64> mInFlightExternalServerRequests;
+        ::brstd::flat_map<
+            ::std::string,
+            ::std::shared_ptr<::NetherNetServerLocator::ExternalServerPing>,
+            ::std::less<::std::string>,
+            ::std::vector<::std::string>,
+            ::std::vector<::std::shared_ptr<::NetherNetServerLocator::ExternalServerPing>>>
+                                                                                               mExternalServers;
+        ::Bedrock::PubSub::Publisher<void(), ::Bedrock::PubSub::ThreadModel::MultiThreaded, 0> mHttpProbePermissions;
+        ::std::deque<::std::shared_ptr<::NetherNetServerLocator::ExternalServerPing>> mPendingExternalServerPings;
+        uint64                                                                        mInFlightExternalServerRequests;
         // NOLINTEND
     };
 
@@ -84,19 +94,51 @@ public:
     public:
         // member variables
         // NOLINTBEGIN
-        ::ll::TypedStorage<1, 1, uchar>                                mVersion;
-        ::ll::TypedStorage<8, 32, ::std::string>                       mServerName;
-        ::ll::TypedStorage<4, 4, int>                                  mProtocolVersion;
-        ::ll::TypedStorage<8, 24, ::SemVersion>                        mAppVersion;
-        ::ll::TypedStorage<8, 32, ::std::string>                       mLevelName;
-        ::ll::TypedStorage<4, 4, ::GameType>                           mGameType;
-        ::ll::TypedStorage<4, 4, int>                                  mNumPlayers;
-        ::ll::TypedStorage<4, 4, int>                                  mMaxNumPlayers;
-        ::ll::TypedStorage<1, 1, bool>                                 mIsEditorWorld;
-        ::ll::TypedStorage<1, 1, bool>                                 mIsHardcore;
-        ::ll::TypedStorage<1, 2, ::ServerSupportedAuthenticationTypes> mSupportedAuth;
-        ::ll::TypedStorage<8, 32, ::Social::Nonce>                     mNonce;
-        ::ll::TypedStorage<2, 2, ::Social::ConnectionType>             mConnectionType;
+        uchar                                mVersion;
+        ::std::string                        mServerName;
+        int                                  mProtocolVersion;
+        ::SemVersion                         mAppVersion;
+        ::std::string                        mLevelName;
+        ::GameType                           mGameType;
+        int                                  mNumPlayers;
+        int                                  mMaxNumPlayers;
+        bool                                 mIsEditorWorld;
+        bool                                 mIsHardcore;
+        ::ServerSupportedAuthenticationTypes mSupportedAuth;
+        ::Social::Nonce                      mNonce;
+        ::Social::ConnectionType             mConnectionType;
+        // NOLINTEND
+
+    public:
+        // member functions
+        // NOLINTBEGIN
+        MCNAPI ServerData(::NetherNetServerLocator::ServerData const&);
+
+        MCNAPI ~ServerData();
+
+#if defined(LL_PLAT_A)
+        MCNAPI bool getAcceptsOnlineAuth() const;
+
+        MCNAPI bool getAcceptsSelfSignedAuth() const;
+
+        MCNAPI int getConnectionTypeValue() const;
+
+        MCNAPI int getGameTypeValue() const;
+#endif
+
+#if !defined(LL_PLAT_A)
+        MCNAPI ::NetherNetServerLocator::ServerData& operator=(::NetherNetServerLocator::ServerData const&);
+
+        MCNAPI ::NetherNetServerLocator::ServerData& operator=(::NetherNetServerLocator::ServerData&&);
+#endif
+        // NOLINTEND
+
+    public:
+        // prevent constructor by default
+        // NOLINTBEGIN
+#if defined(LL_PLAT_A)
+        ServerData& operator=(ServerData const&);
+#endif
         // NOLINTEND
 
     public:
@@ -104,39 +146,43 @@ public:
         // NOLINTBEGIN
         MCNAPI static void bindType(::cereal::ReflectionCtx& ctx);
         // NOLINTEND
+
+    public:
+        // constructor thunks
+        // NOLINTBEGIN
+        MCNAPI void* $constructor(::NetherNetServerLocator::ServerData const&);
+        // NOLINTEND
+
+    public:
+        // destructor thunk
+        // NOLINTBEGIN
+        MCNAPI void $destructor();
+        // NOLINTEND
     };
-
-    using Mutex = ::std::mutex;
-
-    using UniqueLock = ::Bedrock::Threading::UniqueLock<::std::mutex>;
 
 public:
     // member variables
     // NOLINTBEGIN
-    ::ll::TypedStorage<8, 24, ::std::vector<::PingedCompatibleServer>>                          mLanServerList;
-    ::ll::TypedStorage<8, 8, ::std::unique_ptr<::NetherNetServerLocator::HttpProbeImpl>>        mHttpProbeImpl;
-    ::ll::TypedStorage<8, 24, ::Bedrock::NotNullNonOwnerPtr<::NetherNetConnector>>              mNetherNetConnector;
-    ::ll::TypedStorage<8, 24, ::Bedrock::NonOwnerPointer<::Bedrock::Http::DispatcherInterface>> mHttpDispatcher;
-    ::ll::TypedStorage<8, 16, ::std::shared_ptr<::TransportEndpointCache>>                      mTransportEndpointCache;
-    ::ll::TypedStorage<8, 8, ::std::unique_ptr<::cereal::ReflectionCtx>>                        mReflectionCtx;
-    ::ll::TypedStorage<8, 168, ::std::optional<::NetherNetServerLocator::ServerData>> mCachedBroadcastDiscoveryResponse;
-    ::ll::TypedStorage<8, 16, ::Bedrock::PubSub::Subscription>                        mSignalingStatus;
-    ::ll::TypedStorage<8, 24, ::Bedrock::NonOwnerPointer<::AppPlatform>>              mAppPlatform;
-    ::ll::TypedStorage<1, 1, bool>                                                    mAnnouncing;
-    ::ll::TypedStorage<1, 1, bool>                                                    mDiscovering;
-    ::ll::TypedStorage<8, 160, ::NetherNetServerLocator::ServerData>                  mServerToAnnounce;
-    ::ll::TypedStorage<8, 80, ::std::mutex>                                           mLocatorLock;
-    ::ll::TypedStorage<8, 336, ::TaskGroup>                                           mCustomServerTaskGroup;
+    ::std::vector<::PingedCompatibleServer>                          mLanServerList;
+    ::std::unique_ptr<::NetherNetServerLocator::HttpProbeImpl>       mHttpProbeImpl;
+    ::Bedrock::NotNullNonOwnerPtr<::NetherNetConnector>              mNetherNetConnector;
+    ::Bedrock::NonOwnerPointer<::Bedrock::Http::DispatcherInterface> mHttpDispatcher;
+    ::std::shared_ptr<::TransportEndpointCache>                      mTransportEndpointCache;
+    ::std::unique_ptr<::cereal::ReflectionCtx>                       mReflectionCtx;
+    ::std::optional<::NetherNetServerLocator::ServerData>            mCachedBroadcastDiscoveryResponse;
+    ::Bedrock::PubSub::Subscription                                  mSignalingStatus;
+    ::Bedrock::NonOwnerPointer<::AppPlatform>                        mAppPlatform;
+    bool                                                             mAnnouncing;
+    bool                                                             mDiscovering;
+    ::NetherNetServerLocator::ServerData                             mServerToAnnounce;
+    ::std::mutex                                                     mLocatorLock;
+    ::TaskGroup                                                      mCustomServerTaskGroup;
     // NOLINTEND
-
-public:
-    // prevent constructor by default
-    NetherNetServerLocator();
 
 public:
     // virtual functions
     // NOLINTBEGIN
-    virtual ~NetherNetServerLocator() /*override*/ = default;
+    virtual ~NetherNetServerLocator() /*override*/;
 
     virtual ::std::shared_ptr<::TransportEndpointCache> getTransportEndpointCache() const /*override*/;
 
@@ -178,15 +224,29 @@ public:
         ::Bedrock::NonOwnerPointer<::SignalingService>                   signalingService
     );
 
+#if !defined(LL_PLAT_A)
     MCNAPI void _cacheDiscoveryResponseData();
+#endif
 
-    MCAPI bool _onDiscoveryRequest(::cereal::SchemaWriter& writer, ::cereal::ContextArea area);
+    LL_PLATVAL_CA(MCAPI, MCNAPI) bool _onDiscoveryRequest(::cereal::SchemaWriter& writer, ::cereal::ContextArea area);
 
+#if !defined(LL_PLAT_A)
     MCNAPI void _setDiscoveryRequestCallback(bool enable);
+#endif
+
+#if defined(LL_PLAT_A)
+    MCNAPI void _setDiscoveryResponseCallback(bool enable);
+#endif
 
     MCNAPI void _setIsDiscovering(bool isDiscovering);
 
     MCNAPI void _startPendingExternalServerRequests();
+    // NOLINTEND
+
+public:
+    // prevent constructor by default
+    // NOLINTBEGIN
+    NetherNetServerLocator();
     // NOLINTEND
 
 public:
@@ -199,7 +259,7 @@ public:
 public:
     // constructor thunks
     // NOLINTBEGIN
-    MCNAPI void* $ctor(
+    MCNAPI void* $constructor(
         ::Bedrock::NotNullNonOwnerPtr<::NetherNetConnector>&&            connector,
         ::Bedrock::NonOwnerPointer<::AppPlatform> const&                 appPlatform,
         ::Bedrock::NonOwnerPointer<::Bedrock::Http::DispatcherInterface> dispatcher,
@@ -208,11 +268,20 @@ public:
     // NOLINTEND
 
 public:
+    // destructor thunk
+    // NOLINTBEGIN
+#if defined(LL_PLAT_A)
+    MCNAPI void $destructor();
+#endif
+    // NOLINTEND
+
+public:
     // virtual function thunks
     // NOLINTBEGIN
-    MCAPI ::std::shared_ptr<::TransportEndpointCache> $getTransportEndpointCache() const;
+    LL_PLATVAL_CA(MCAPI, MCNAPI)::std::shared_ptr<::TransportEndpointCache> $getTransportEndpointCache() const;
 
-    MCAPI void $startAnnouncingServer(
+    LL_PLATVAL_CA(MCAPI, MCNAPI)
+    void $startAnnouncingServer(
         ::std::string const&                 playerName,
         ::std::string const&                 worldName,
         ::GameType                           gameType,
@@ -225,7 +294,7 @@ public:
         ::Social::Nonce const&               nonce
     );
 
-    MCAPI void $stopAnnouncingServer();
+    LL_PLATVAL_CA(MCAPI, MCNAPI) void $stopAnnouncingServer();
 
     MCNAPI void $startServerDiscovery(::PortPair ports);
 
@@ -233,12 +302,18 @@ public:
 
     MCNAPI void $addCustomServer(::AsynchronousIPResolver const& futureIP, int port);
 
-    MCAPI ::Bedrock::PubSub::Subscription $acquireHttpProbePermission();
+    LL_PLATVAL_CA(MCAPI, MCNAPI)::Bedrock::PubSub::Subscription $acquireHttpProbePermission();
 
     MCNAPI ::std::vector<::PingedCompatibleServer> $getServerList() const;
 
     MCNAPI void $update();
+    // NOLINTEND
 
-
+public:
+    // vftables
+    // NOLINTBEGIN
+#if defined(LL_PLAT_A)
+    MCNAPI static void** $vftable();
+#endif
     // NOLINTEND
 };

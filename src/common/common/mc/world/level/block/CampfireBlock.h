@@ -5,7 +5,6 @@
 // auto generated inclusion list
 #include "mc/world/level/block/ActorBlockBase.h"
 #include "mc/world/level/block/BlockSupportType.h"
-#include "mc/world/level/block/BlockType.h"
 
 // auto generated forward declare list
 // clang-format off
@@ -14,24 +13,21 @@ class Block;
 class BlockActor;
 class BlockPos;
 class BlockSource;
+class BlockType;
 class ItemInstance;
-struct BlockAnimateTickData;
-struct Brightness;
 namespace BlockEvents { class BlockPlaceEvent; }
 namespace BlockEvents { class BlockPlayerInteractEvent; }
+struct BlockAnimateTickData;
+struct Brightness;
 // clang-format on
 
 class CampfireBlock : public ::ActorBlock {
 public:
     // member variables
     // NOLINTBEGIN
-    ::ll::TypedStorage<1, 1, bool> mSpawnRandomParticles;
-    ::ll::TypedStorage<1, 1, bool> mIsCampfireFireStarter;
+    bool mSpawnRandomParticles;
+    bool mIsCampfireFireStarter;
     // NOLINTEND
-
-public:
-    // prevent constructor by default
-    CampfireBlock();
 
 public:
     // virtual functions
@@ -59,16 +55,30 @@ public:
         /*override*/;
 
     virtual void animateTickBedrockLegacy(::BlockAnimateTickData const& tickData) const /*override*/;
+
+    virtual ~CampfireBlock() /*override*/ = default;
     // NOLINTEND
 
 public:
     // member functions
     // NOLINTBEGIN
+#if !defined(LL_PLAT_A)
     MCNAPI CampfireBlock(::std::string const& nameId, int id, bool spawnRandomParticles, bool setsOnFire);
+#endif
+
+#if defined(LL_PLAT_A)
+    MCNAPI CampfireBlock(::std::string const& nameId, int id, bool const spawnRandomParticles, bool setsOnFire);
+#endif
 
     MCNAPI void onPlace(::BlockEvents::BlockPlaceEvent& eventData) const;
 
     MCNAPI void use(::BlockEvents::BlockPlayerInteractEvent& eventData) const;
+    // NOLINTEND
+
+public:
+    // prevent constructor by default
+    // NOLINTBEGIN
+    CampfireBlock();
     // NOLINTEND
 
 public:
@@ -79,13 +89,20 @@ public:
     MCNAPI static bool
     tryDouseFire(::BlockSource& region, ::BlockPos const& pos, ::Actor* sourceActor, bool needsWater);
 
-    MCAPI static bool tryLightFire(::BlockSource& region, ::BlockPos const& pos, ::Actor* sourceActor);
+    LL_PLATVAL_CA(MCAPI, MCNAPI)
+    static bool tryLightFire(::BlockSource& region, ::BlockPos const& pos, ::Actor* sourceActor);
     // NOLINTEND
 
 public:
     // constructor thunks
     // NOLINTBEGIN
-    MCNAPI void* $ctor(::std::string const& nameId, int id, bool spawnRandomParticles, bool setsOnFire);
+#if !defined(LL_PLAT_A)
+    MCNAPI void* $constructor(::std::string const& nameId, int id, bool spawnRandomParticles, bool setsOnFire);
+#endif
+
+#if defined(LL_PLAT_A)
+    MCNAPI void* $constructor(::std::string const& nameId, int id, bool const spawnRandomParticles, bool setsOnFire);
+#endif
     // NOLINTEND
 
 public:
@@ -112,8 +129,6 @@ public:
     MCNAPI void $neighborChanged(::BlockSource& region, ::BlockPos const& pos, ::BlockPos const& neighborPos) const;
 
     MCNAPI void $animateTickBedrockLegacy(::BlockAnimateTickData const& tickData) const;
-
-
     // NOLINTEND
 
 public:

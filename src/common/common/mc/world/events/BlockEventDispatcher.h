@@ -24,8 +24,14 @@ public:
 public:
     // member variables
     // NOLINTBEGIN
-    ::ll::TypedStorage<8, 64, ::std::unordered_map<int, ::std::unique_ptr<::ListenerInfo>>> mRegisteredListeners;
-    ::ll::TypedStorage<4, 4, int>                                                           mHandleCounter;
+    ::std::unordered_map<int, ::std::unique_ptr<::ListenerInfo>> mRegisteredListeners;
+    int                                                          mHandleCounter;
+    // NOLINTEND
+
+public:
+    // virtual functions
+    // NOLINTBEGIN
+    virtual ~BlockEventDispatcher() /*override*/ = default;
     // NOLINTEND
 
 public:
@@ -39,5 +45,38 @@ public:
         float                                                                    shapeRadius,
         ::std::function<void(::BlockPos const&, uint, ::Block const&, ::Actor*)> callback
     );
+
+#if defined(LL_PLAT_A)
+    MCNAPI void updatePosition(int handle, ::Vec3 const& newPosition);
+#endif
+    // NOLINTEND
+
+public:
+    // special member functions without symbols
+    // NOLINTBEGIN
+    ::BlockEventDispatcher& operator=(::BlockEventDispatcher const&) = default;
+    // NOLINTEND
+
+public:
+    // prevent constructor by default
+    // NOLINTBEGIN
+    BlockEventDispatcher();
+    BlockEventDispatcher(BlockEventDispatcher const&);
+    // NOLINTEND
+
+public:
+    // destructor thunk
+    // NOLINTBEGIN
+#if defined(LL_PLAT_A)
+    MCNAPI void $destructor();
+#endif
+    // NOLINTEND
+
+public:
+    // vftables
+    // NOLINTBEGIN
+#if defined(LL_PLAT_A)
+    MCNAPI static void** $vftable();
+#endif
     // NOLINTEND
 };

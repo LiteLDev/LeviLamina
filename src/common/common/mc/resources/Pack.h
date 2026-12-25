@@ -3,7 +3,6 @@
 #include "mc/_HeaderOutputPredefine.h"
 
 // auto generated inclusion list
-#include "mc/deps/core/file/PathBuffer.h"
 #include "mc/deps/core/resource/PackOrigin.h"
 #include "mc/deps/core/resource/PackType.h"
 #include "mc/deps/core/utility/NonOwnerPointer.h"
@@ -11,6 +10,9 @@
 
 // auto generated forward declare list
 // clang-format off
+#if defined(LL_PLAT_A)
+class ContentIdentity;
+#endif
 class I18n;
 class IContentKeyProvider;
 class IPackIOProvider;
@@ -21,8 +23,11 @@ class PackMetadata;
 class PackReport;
 class PackSourceReport;
 class ResourceLocation;
-struct PackIdVersion;
 namespace Core { class Path; }
+#if !defined(LL_PLAT_A)
+namespace Core { template <typename T0> class PathBuffer; }
+#endif
+struct PackIdVersion;
 // clang-format on
 
 class Pack {
@@ -33,18 +38,14 @@ public:
 public:
     // member variables
     // NOLINTBEGIN
-    ::ll::TypedStorage<8, 8, ::std::unique_ptr<::PackManifest>>                       mManifest;
-    ::ll::TypedStorage<8, 8, ::std::unique_ptr<::PackAccessStrategy>>                 mAccessStrategy;
-    ::ll::TypedStorage<8, 24, ::SubpackInfoCollection>                                mSubpackInfoStack;
-    ::ll::TypedStorage<8, 8, ::std::unique_ptr<::PackMetadata>>                       mMetadata;
-    ::ll::TypedStorage<8, 8, ::std::unique_ptr<::std::vector<::PackIdVersion> const>> mDependenciesUpgrade;
-    ::ll::TypedStorage<1, 1, uchar>                                                   mRevision;
-    ::ll::TypedStorage<1, 2, ::std::optional<bool>>                                   mIsBaseGameOverride;
+    ::std::unique_ptr<::PackManifest>                       mManifest;
+    ::std::unique_ptr<::PackAccessStrategy>                 mAccessStrategy;
+    ::SubpackInfoCollection                                 mSubpackInfoStack;
+    ::std::unique_ptr<::PackMetadata>                       mMetadata;
+    ::std::unique_ptr<::std::vector<::PackIdVersion> const> mDependenciesUpgrade;
+    uchar                                                   mRevision;
+    ::std::optional<bool>                                   mIsBaseGameOverride;
     // NOLINTEND
-
-public:
-    // prevent constructor by default
-    Pack();
 
 public:
     // member functions
@@ -58,11 +59,47 @@ public:
         ::std::optional<bool>                   isBaseGameOverride
     );
 
+    MCNAPI ~Pack();
+
+#if defined(LL_PLAT_A)
+    MCNAPI void _loadLocalizationFiles(::I18n& loc);
+
+    MCNAPI ::PackAccessStrategy* getAccessStrategy();
+
+    MCNAPI ::PackAccessStrategy const* getAccessStrategy() const;
+
+    MCNAPI ::PackManifest const& getManifest() const;
+
+    MCNAPI ::Bedrock::NonOwnerPointer<::PackManifest const> const getManifestPtr() const;
+
+    MCNAPI ::SubpackInfoCollection const& getSubpackInfoStack() const;
+#endif
+
     MCNAPI void move(::Pack&& pack);
 
-    MCNAPI void upgradeLegacyDependencies(::std::unique_ptr<::std::vector<::PackIdVersion> const> upgrade);
+#if defined(LL_PLAT_A)
+    MCNAPI void setManifestSourceIdentity(::ContentIdentity const& contentIdentity);
 
-    MCNAPI ~Pack();
+    MCNAPI void setManifestTitleLocked(bool titleLocked);
+#endif
+
+    MCNAPI void upgradeLegacyDependencies(::std::unique_ptr<::std::vector<::PackIdVersion> const> upgrade);
+    // NOLINTEND
+
+public:
+    // special member functions without symbols
+    // NOLINTBEGIN
+    Pack(::Pack&&) = default;
+
+    ::Pack& operator=(::Pack&&) = default;
+    // NOLINTEND
+
+public:
+    // prevent constructor by default
+    // NOLINTBEGIN
+    Pack& operator=(Pack const&);
+    Pack();
+    Pack(Pack const&);
     // NOLINTEND
 
 public:
@@ -90,13 +127,15 @@ public:
 public:
     // static variables
     // NOLINTBEGIN
+#if !defined(LL_PLAT_A)
     MCNAPI static ::Core::PathBuffer<::std::string> const& EDUCATION_METADATA_FILE();
+#endif
     // NOLINTEND
 
 public:
     // constructor thunks
     // NOLINTBEGIN
-    MCNAPI void* $ctor(
+    MCNAPI void* $constructor(
         ::I18n&                                 loc,
         ::std::unique_ptr<::PackManifest>       manifest,
         ::std::unique_ptr<::PackAccessStrategy> accessStrategy,
@@ -109,6 +148,6 @@ public:
 public:
     // destructor thunk
     // NOLINTBEGIN
-    MCNAPI void $dtor();
+    MCNAPI void $destructor();
     // NOLINTEND
 };

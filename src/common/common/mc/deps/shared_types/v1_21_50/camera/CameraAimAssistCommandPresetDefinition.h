@@ -18,10 +18,10 @@ struct CameraAimAssistCommandPresetDefinition {
 public:
     // member variables
     // NOLINTBEGIN
-    ::ll::TypedStorage<8, 40, ::std::optional<::SharedTypes::Reference<5>>>  mPresetId;
-    ::ll::TypedStorage<1, 2, ::std::optional<::CameraAimAssist::TargetMode>> mTargetMode;
-    ::ll::TypedStorage<4, 12, ::std::optional<::Vec2>>                       mAngle;
-    ::ll::TypedStorage<4, 8, ::std::optional<float>>                         mDistance;
+    ::std::optional<::SharedTypes::Reference<(::SharedTypes::AssetType)5>> mPresetId;
+    ::std::optional<::CameraAimAssist::TargetMode>                         mTargetMode;
+    ::std::optional<::Vec2>                                                mAngle;
+    ::std::optional<float>                                                 mDistance;
     // NOLINTEND
 
 public:

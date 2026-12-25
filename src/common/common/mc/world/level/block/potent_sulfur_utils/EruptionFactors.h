@@ -8,8 +8,8 @@ struct EruptionFactors {
 public:
     // member variables
     // NOLINTBEGIN
-    ::ll::TypedStorage<4, 4, float> mIntervalFactor;
-    ::ll::TypedStorage<4, 4, float> mDurationFactor;
+    float mIntervalFactor;
+    float mDurationFactor;
     // NOLINTEND
 };
 

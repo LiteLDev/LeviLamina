@@ -15,12 +15,8 @@ class BlockHashPalette : public ::BlockPalette {
 public:
     // member variables
     // NOLINTBEGIN
-    ::ll::TypedStorage<8, 16, ::std::map<uint, uint64>> mNetworkIdToPaletteIndexMap;
+    ::std::map<uint, uint64> mNetworkIdToPaletteIndexMap;
     // NOLINTEND
-
-public:
-    // prevent constructor by default
-    BlockHashPalette();
 
 public:
     // virtual functions
@@ -32,6 +28,8 @@ public:
     virtual ::Block const& getBlock(uint const& networkId) const /*override*/;
 
     virtual void assignBlockNetworkId(::Block const& block, uint64 networkId) const /*override*/;
+
+    virtual ~BlockHashPalette() /*override*/ = default;
     // NOLINTEND
 
 public:
@@ -41,9 +39,30 @@ public:
     // NOLINTEND
 
 public:
+    // special member functions without symbols
+    // NOLINTBEGIN
+    BlockHashPalette(::BlockHashPalette const&) = default;
+    // NOLINTEND
+
+public:
+    // prevent constructor by default
+    // NOLINTBEGIN
+    BlockHashPalette& operator=(BlockHashPalette const&);
+    BlockHashPalette();
+    // NOLINTEND
+
+public:
     // constructor thunks
     // NOLINTBEGIN
-    MCNAPI void* $ctor(::Level& level);
+    MCNAPI void* $constructor(::Level& level);
+    // NOLINTEND
+
+public:
+    // destructor thunk
+    // NOLINTBEGIN
+#if defined(LL_PLAT_A)
+    MCNAPI void $destructor();
+#endif
     // NOLINTEND
 
 public:
@@ -56,8 +75,6 @@ public:
     MCNAPI ::Block const& $getBlock(uint const& networkId) const;
 
     MCNAPI void $assignBlockNetworkId(::Block const& block, uint64 networkId) const;
-
-
     // NOLINTEND
 
 public:

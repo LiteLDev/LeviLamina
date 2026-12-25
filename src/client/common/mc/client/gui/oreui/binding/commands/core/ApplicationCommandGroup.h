@@ -9,6 +9,8 @@
 // auto generated forward declare list
 // clang-format off
 class IClientInstance;
+namespace OreUI { class ClientDependencies; }
+namespace OreUI { class GameDependencies; }
 // clang-format on
 
 namespace OreUI {
@@ -17,15 +19,49 @@ class ApplicationCommandGroup : public ::OreUI::CommandGroupBase<::OreUI::Applic
 public:
     // member variables
     // NOLINTBEGIN
-    ::ll::TypedStorage<8, 8, ::std::reference_wrapper<::IClientInstance>> mClient;
-    ::ll::TypedStorage<8, 168, ::OreUI::Detail::CallableImpl<void>>       mExit;
-    ::ll::TypedStorage<8, 168, ::OreUI::Detail::CallableImpl<void>>       mNotifyStartupScreenReady;
+    ::std::reference_wrapper<::IClientInstance> mClient;
+    ::OreUI::Detail::CallableImpl<void>         mExit;
+    ::OreUI::Detail::CallableImpl<void>         mNotifyStartupScreenReady;
+    // NOLINTEND
+
+public:
+    // virtual functions
+    // NOLINTBEGIN
+    virtual ~ApplicationCommandGroup() /*override*/ = default;
     // NOLINTEND
 
 public:
     // member functions
     // NOLINTBEGIN
     MCNAPI void exit();
+    // NOLINTEND
+
+public:
+    // special member functions without symbols
+    // NOLINTBEGIN
+    ApplicationCommandGroup(::OreUI::ClientDependencies const&, ::OreUI::GameDependencies const&);
+    // NOLINTEND
+
+public:
+    // prevent constructor by default
+    // NOLINTBEGIN
+    ApplicationCommandGroup();
+    // NOLINTEND
+
+public:
+    // destructor thunk
+    // NOLINTBEGIN
+#if defined(LL_PLAT_A)
+    MCNAPI void $destructor();
+#endif
+    // NOLINTEND
+
+public:
+    // vftables
+    // NOLINTBEGIN
+#if defined(LL_PLAT_A)
+    MCNAPI static void** $vftable();
+#endif
     // NOLINTEND
 };
 

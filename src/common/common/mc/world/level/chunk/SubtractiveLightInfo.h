@@ -12,10 +12,28 @@ public:
     // NOLINTBEGIN
     union {
         struct {
-            ::ll::TypedStorage<4, 4, ::SubChunkLightIndex> mCoordIndex;
-            ::ll::TypedStorage<1, 1, ::Brightness>         mOldBrightness;
+            ::SubChunkLightIndex mCoordIndex;
+            ::Brightness         mOldBrightness;
         };
-        ::ll::TypedStorage<8, 8, uint64> mData;
+        uint64 mData;
     };
+    // NOLINTEND
+
+public:
+    // special member functions without symbols
+    // NOLINTBEGIN
+    SubtractiveLightInfo() = default;
+
+#if !defined(LL_PLAT_A)
+    SubtractiveLightInfo(::SubChunkLightIndex, ::Brightness);
+#endif
+
+#if defined(LL_PLAT_A)
+    SubtractiveLightInfo(::SubChunkLightIndex, ::Brightness const);
+#endif
+
+    SubtractiveLightInfo(::SubtractiveLightInfo const&) = default;
+
+    ::SubtractiveLightInfo& operator=(::SubtractiveLightInfo const&) = default;
     // NOLINTEND
 };

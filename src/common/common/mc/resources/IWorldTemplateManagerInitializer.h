@@ -18,4 +18,12 @@ public:
 
     virtual ::WorldTemplateManagerInitDeps& getInitDeps() = 0;
     // NOLINTEND
+
+public:
+    // static functions
+    // NOLINTBEGIN
+#if defined(LL_PLAT_A)
+    MCNAPI static ::std::unique_ptr<::IWorldTemplateManagerInitializer> create(::WorldTemplateManagerInitDeps&& deps);
+#endif
+    // NOLINTEND
 };

@@ -17,9 +17,9 @@ struct ScriptCameraSetPositionOptions {
 public:
     // member variables
     // NOLINTBEGIN
-    ::ll::TypedStorage<4, 12, ::Vec3>                                                      mFacingLocation;
-    ::ll::TypedStorage<4, 16, ::std::optional<::Vec3>>                                     mLocation;
-    ::ll::TypedStorage<4, 20, ::std::optional<::ScriptModuleMinecraft::ScriptEaseOptions>> mEaseOptions;
+    ::Vec3                                                      mFacingLocation;
+    ::std::optional<::Vec3>                                     mLocation;
+    ::std::optional<::ScriptModuleMinecraft::ScriptEaseOptions> mEaseOptions;
     // NOLINTEND
 
 public:

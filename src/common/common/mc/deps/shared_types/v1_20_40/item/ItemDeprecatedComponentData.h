@@ -22,37 +22,42 @@ struct ItemDeprecatedComponentData : public ::SharedTypes::v1_20_30::ItemDepreca
 public:
     // member variables
     // NOLINTBEGIN
-    ::ll::TypedStorage<8, 104, ::std::optional<::SharedTypes::Legacy::OnUseTriggerItemComponent>>
-        legacyOnUseTriggerItemComponent;
-    ::ll::TypedStorage<8, 96, ::std::optional<::SharedTypes::Legacy::OnUseOnTriggerItemComponent>>
-        legacyOnUseOnTriggerItemComponent;
-    ::ll::TypedStorage<4, 148, ::std::optional<::SharedTypes::Legacy::RenderOffsetsItemComponent>>
-        renderOffsetsItemComponent;
-    ::ll::TypedStorage<8, 104, ::std::optional<::SharedTypes::Legacy::OnHurtActorTriggerItemComponent>>
-        legacyOnHurtActorTriggerItemComponent;
-    ::ll::TypedStorage<8, 104, ::std::optional<::SharedTypes::Legacy::OnHitActorTriggerItemComponent>>
-        legacyOnHitActorTriggerItemComponent;
-    ::ll::TypedStorage<8, 104, ::std::optional<::SharedTypes::Legacy::OnHitBlockTriggerItemComponent>>
-        legacyOnHitBlockTriggerItemComponent;
+    ::std::optional<::SharedTypes::Legacy::OnUseTriggerItemComponent>       legacyOnUseTriggerItemComponent;
+    ::std::optional<::SharedTypes::Legacy::OnUseOnTriggerItemComponent>     legacyOnUseOnTriggerItemComponent;
+    ::std::optional<::SharedTypes::Legacy::RenderOffsetsItemComponent>      renderOffsetsItemComponent;
+    ::std::optional<::SharedTypes::Legacy::OnHurtActorTriggerItemComponent> legacyOnHurtActorTriggerItemComponent;
+    ::std::optional<::SharedTypes::Legacy::OnHitActorTriggerItemComponent>  legacyOnHitActorTriggerItemComponent;
+    ::std::optional<::SharedTypes::Legacy::OnHitBlockTriggerItemComponent>  legacyOnHitBlockTriggerItemComponent;
     // NOLINTEND
-
-public:
-    // prevent constructor by default
-    ItemDeprecatedComponentData();
 
 public:
     // member functions
     // NOLINTBEGIN
-    MCNAPI ItemDeprecatedComponentData(::SharedTypes::v1_20_40::ItemDeprecatedComponentData&&);
-
     MCNAPI ItemDeprecatedComponentData(::SharedTypes::v1_20_40::ItemDeprecatedComponentData const&);
 
+    MCNAPI ItemDeprecatedComponentData(::SharedTypes::v1_20_40::ItemDeprecatedComponentData&&);
+
+    LL_PLATVAL_CA(MCAPI, MCNAPI) ~ItemDeprecatedComponentData();
+
+#if !defined(LL_PLAT_A)
     MCNAPI ::SharedTypes::v1_20_40::ItemDeprecatedComponentData&
     operator=(::SharedTypes::v1_20_40::ItemDeprecatedComponentData const&);
+#endif
 
     MCNAPI bool operator==(::SharedTypes::v1_20_40::ItemDeprecatedComponentData const&) const;
 
-    MCNAPI ~ItemDeprecatedComponentData();
+#if defined(LL_PLAT_A)
+    MCNAPI ::SharedTypes::v1_20_40::ItemDeprecatedComponentData&
+    operator=(::SharedTypes::v1_20_40::ItemDeprecatedComponentData&&);
+#endif
+    // NOLINTEND
+
+public:
+    // prevent constructor by default
+    // NOLINTBEGIN
+#if defined(LL_PLAT_A)
+    ItemDeprecatedComponentData& operator=(ItemDeprecatedComponentData const&);
+#endif
     // NOLINTEND
 
 public:
@@ -64,15 +69,15 @@ public:
 public:
     // constructor thunks
     // NOLINTBEGIN
-    MCNAPI void* $ctor(::SharedTypes::v1_20_40::ItemDeprecatedComponentData&&);
+    MCNAPI void* $constructor(::SharedTypes::v1_20_40::ItemDeprecatedComponentData const&);
 
-    MCNAPI void* $ctor(::SharedTypes::v1_20_40::ItemDeprecatedComponentData const&);
+    MCNAPI void* $constructor(::SharedTypes::v1_20_40::ItemDeprecatedComponentData&&);
     // NOLINTEND
 
 public:
     // destructor thunk
     // NOLINTBEGIN
-    MCNAPI void $dtor();
+    LL_PLATVAL_CA(MCAPI, MCNAPI) void $destructor();
     // NOLINTEND
 };
 

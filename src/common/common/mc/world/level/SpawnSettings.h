@@ -10,20 +10,34 @@ struct SpawnSettings {
 public:
     // member variables
     // NOLINTBEGIN
-    ::ll::TypedStorage<2, 2, ::SpawnBiomeType> type;
-    ::ll::TypedStorage<8, 32, ::std::string>   userDefinedBiomeName;
-    ::ll::TypedStorage<4, 4, ::DimensionType>  dimension;
+    ::SpawnBiomeType type;
+    ::std::string    userDefinedBiomeName;
+    ::DimensionType  dimension;
     // NOLINTEND
 
 public:
     // member functions
     // NOLINTBEGIN
+#if !defined(LL_PLAT_A)
     MCNAPI ~SpawnSettings();
+#endif
+    // NOLINTEND
+
+public:
+    // special member functions without symbols
+    // NOLINTBEGIN
+    SpawnSettings() = default;
+
+    SpawnSettings(::SpawnBiomeType, ::std::string const&, ::DimensionType);
+
+    explicit SpawnSettings(::DimensionType);
     // NOLINTEND
 
 public:
     // destructor thunk
     // NOLINTBEGIN
-    MCNAPI void $dtor();
+#if !defined(LL_PLAT_A)
+    MCNAPI void $destructor();
+#endif
     // NOLINTEND
 };

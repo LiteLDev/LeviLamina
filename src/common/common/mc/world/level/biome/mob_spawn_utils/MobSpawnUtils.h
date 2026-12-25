@@ -21,6 +21,7 @@ struct ActorDefinitionIdentifier;
 // clang-format on
 
 namespace MobSpawnUtils {
+
 // functions
 // NOLINTBEGIN
 MCNAPI void onMobSpawned(::BlockPos const& pos, ::Level& level, ::Mob& mob);
@@ -33,7 +34,7 @@ MCNAPI ::OwnerPtr<::EntityContext> spawnIfSummonable(
     ::Vec2 const&                      rotation
 );
 
-MCAPI ::Mob* trySpawnMob(
+LL_PLATVAL_CA(MCAPI, MCNAPI)::Mob* trySpawnMob(
     ::BlockSource&                           region,
     ::ActorDefinitionIdentifier const&       actorDefinition,
     ::BlockPos                               start,

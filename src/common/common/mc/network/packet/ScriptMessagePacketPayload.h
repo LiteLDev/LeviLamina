@@ -6,23 +6,57 @@ struct ScriptMessagePacketPayload {
 public:
     // member variables
     // NOLINTBEGIN
-    ::ll::TypedStorage<8, 32, ::std::string> mMessageId;
-    ::ll::TypedStorage<8, 32, ::std::string> mMessageValue;
+    ::std::string mMessageId;
+    ::std::string mMessageValue;
     // NOLINTEND
-
-public:
-    // prevent constructor by default
-    ScriptMessagePacketPayload();
 
 public:
     // member functions
     // NOLINTBEGIN
+#if !defined(LL_PLAT_A)
     MCAPI ScriptMessagePacketPayload(::std::string const& messageId, ::std::string const& messageValue);
+
+    MCNAPI ScriptMessagePacketPayload(::ScriptMessagePacketPayload const&);
+#endif
+
+    MCNAPI ~ScriptMessagePacketPayload();
+
+#if !defined(LL_PLAT_A)
+    MCNAPI ::ScriptMessagePacketPayload& operator=(::ScriptMessagePacketPayload&&);
+#endif
+    // NOLINTEND
+
+public:
+    // special member functions without symbols
+    // NOLINTBEGIN
+    ScriptMessagePacketPayload() = default;
+
+#if defined(LL_PLAT_A)
+    ScriptMessagePacketPayload(::std::string const& messageId, ::std::string const& messageValue);
+#endif
+    // NOLINTEND
+
+public:
+    // prevent constructor by default
+    // NOLINTBEGIN
+#if !defined(LL_PLAT_A)
+    ScriptMessagePacketPayload& operator=(ScriptMessagePacketPayload const&);
+#endif
     // NOLINTEND
 
 public:
     // constructor thunks
     // NOLINTBEGIN
-    MCFOLD void* $ctor(::std::string const& messageId, ::std::string const& messageValue);
+#if !defined(LL_PLAT_A)
+    MCFOLD void* $constructor(::std::string const& messageId, ::std::string const& messageValue);
+
+    MCNAPI void* $constructor(::ScriptMessagePacketPayload const&);
+#endif
+    // NOLINTEND
+
+public:
+    // destructor thunk
+    // NOLINTBEGIN
+    MCNAPI void $destructor();
     // NOLINTEND
 };

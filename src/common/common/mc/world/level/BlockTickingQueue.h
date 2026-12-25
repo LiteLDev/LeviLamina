@@ -1,10 +1,10 @@
 #pragma once
 
 #include "mc/_HeaderOutputPredefine.h"
+#include "mc/deps/core/container/MovePriorityQueue.h"
 #include "mc/world/level/TickNextTickData.h"
 
 // auto generated inclusion list
-#include "mc/deps/core/container/MovePriorityQueue.h"
 #include "mc/platform/brstd/function_ref.h"
 #include "mc/world/level/Tick.h"
 #include "mc/world/level/TickNextTickData.h"
@@ -44,10 +44,21 @@ public:
         bool               mIsRemoved;
         ::TickNextTickData mData;
         // NOLINTEND
+
+    public:
+        // special member functions without symbols
+        // NOLINTBEGIN
+        BlockTick(::BlockPos const&, ::Block const&, ::Tick const&, int);
+        // NOLINTEND
+
+    public:
+        // prevent constructor by default
+        // NOLINTBEGIN
+        BlockTick();
+        // NOLINTEND
     };
 
     struct HashBlockTick {};
-
 
     class TickDataSet
     : public ::MovePriorityQueue<::BlockTickingQueue::BlockTick, ::std::greater<::BlockTickingQueue::BlockTick>> {
@@ -61,25 +72,27 @@ public:
 public:
     // member variables
     // NOLINTBEGIN
-    ::ll::TypedStorage<8, 8, ::LevelChunk*>                     mOwningChunk;
-    ::ll::TypedStorage<8, 8, ::Tick>                            mCurrentTick;
-    ::ll::TypedStorage<8, 24, ::BlockTickingQueue::TickDataSet> mNextTickQueue;
-    ::ll::TypedStorage<8, 24, ::BlockTickingQueue::TickDataSet> mActiveTickQueue;
-    ::ll::TypedStorage<8, 24, ::BlockTickingQueue::TickDataSet> mDeferredTicks;
-    ::ll::TypedStorage<1, 1, ::TickingQueueType>                mQueueType;
-    ::ll::TypedStorage<1, 1, bool>                              mInstaTick;
+    ::LevelChunk*                    mOwningChunk;
+    ::Tick                           mCurrentTick;
+    ::BlockTickingQueue::TickDataSet mNextTickQueue;
+    ::BlockTickingQueue::TickDataSet mActiveTickQueue;
+    ::BlockTickingQueue::TickDataSet mDeferredTicks;
+    ::TickingQueueType               mQueueType;
+    bool                             mInstaTick;
     // NOLINTEND
 
 public:
     // member functions
     // NOLINTBEGIN
+    MCNAPI ~BlockTickingQueue();
+
     MCNAPI void _acquireAllTicks(::BlockTickingQueue& otherChunkQueue);
 
-#ifdef LL_PLAT_C
+#if !defined(LL_PLAT_A)
     MCNAPI void _addToNextTickQueue(::BlockPos const& pos, ::Block const& block, int tickDelay, int priorityOffset);
 #endif
 
-#ifdef LL_PLAT_S
+#if defined(LL_PLAT_A)
     MCNAPI void
     _addToNextTickQueue(::BlockPos const& pos, ::Block const& block, int const tickDelay, int const priorityOffset);
 #endif
@@ -88,10 +101,19 @@ public:
 
     MCNAPI void _saveQueue(::ListTag& list, ::BlockTickingQueue::TickDataSet const& queue) const;
 
-    MCAPI void
-    add(::BlockSource& region, ::BlockPos const& pos, ::Block const& block, int tickDelay, int priorityOffset);
+#if defined(LL_PLAT_A)
+    MCNAPI void acquireAllRandomTicks(::LevelChunk& lc);
 
-    MCAPI void addTickToLevelChunk(
+    MCNAPI void acquireAllTicks(::BlockTickingQueue& otherQueue);
+
+    MCNAPI void acquireAllTicks(::LevelChunk& lc);
+#endif
+
+    LL_PLATVAL_CA(MCAPI, MCNAPI)
+    void add(::BlockSource& region, ::BlockPos const& pos, ::Block const& block, int tickDelay, int priorityOffset);
+
+    LL_PLATVAL_CA(MCAPI, MCNAPI)
+    void addTickToLevelChunk(
         ::LevelChunk&     lc,
         ::BlockPos const& pos,
         ::Block const&    block,
@@ -99,31 +121,74 @@ public:
         int               priorityOffset
     );
 
+#if defined(LL_PLAT_A)
+    MCNAPI void eliminateAllTicksZeroAndAbove();
+#endif
+
     MCNAPI void eliminateDuplicatesOf(::BlockType const& block);
 
     MCNAPI void finishInstaticking();
 
-    MCAPI bool getNextUpdateForPos(::BlockPos const& pos, ::Tick& tick) const;
+    LL_PLATVAL_CA(MCAPI, MCNAPI) bool getNextUpdateForPos(::BlockPos const& pos, ::Tick& tick) const;
+
+#if defined(LL_PLAT_A)
+    MCNAPI ::std::optional<::Tick> getTickDelayForNextTickUpdateAtPos(::BlockPos const& pos) const;
+#endif
 
     MCNAPI ::std::unordered_multimap<::BlockPos, ::TickDelayBlock>
     getTickDelaysInArea(::BoundingBox const& boundingBox) const;
 
-    MCNAPI void load(::CompoundTag const& tag, ::BlockPalette const& palette);
+#if defined(LL_PLAT_A)
+    MCNAPI bool hasTickInPendingTicks(::BlockPos const& pos) const;
 
-    MCNAPI void remove(::brstd::function_ref<bool(::TickNextTickData const&)> removeCondition);
+    MCNAPI bool isEmpty() const;
+
+    MCNAPI bool isInNextTickQueue(::BlockPos const& pos, ::BlockType const& blockType, int tickDelay) const;
+#endif
+
+    MCNAPI void load(::CompoundTag const& tag, ::BlockPalette const& palette);
 
     MCNAPI void remove(::BlockPos const& pos, ::Block const& block);
 
+    MCNAPI void remove(::brstd::function_ref<bool(::TickNextTickData const&)> removeCondition);
+
     MCNAPI void save(::CompoundTag& tag) const;
 
-    MCAPI bool tickPendingTicks(::BlockSource& region, ::Tick const& until, int max, bool instaTick_);
+#if defined(LL_PLAT_A)
+    MCNAPI void setOwningChunk(::LevelChunk* owningChunk);
 
-    MCNAPI ~BlockTickingQueue();
+    MCNAPI void tickAllPendingTicks(::BlockSource& region, uint64 maximumTicksAllowed);
+#endif
+
+    LL_PLATVAL_CA(MCAPI, MCNAPI)
+    bool tickPendingTicks(::BlockSource& region, ::Tick const& until, int max, bool instaTick_);
+
+#if defined(LL_PLAT_A)
+    MCNAPI int ticksFromNow(int offset) const;
+#endif
+    // NOLINTEND
+
+public:
+    // special member functions without symbols
+    // NOLINTBEGIN
+    BlockTickingQueue() = default;
+
+    BlockTickingQueue(::LevelChunk&, ::TickingQueueType);
+
+    explicit BlockTickingQueue(::TickingQueueType);
+
+#if !defined(LL_PLAT_A)
+    BlockTickingQueue(::Tick, ::TickingQueueType);
+#endif
+
+#if defined(LL_PLAT_A)
+    BlockTickingQueue(::Tick const, ::TickingQueueType);
+#endif
     // NOLINTEND
 
 public:
     // destructor thunk
     // NOLINTBEGIN
-    MCNAPI void $dtor();
+    MCNAPI void $destructor();
     // NOLINTEND
 };

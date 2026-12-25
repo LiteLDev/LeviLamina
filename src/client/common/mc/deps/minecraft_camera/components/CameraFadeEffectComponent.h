@@ -12,9 +12,9 @@ struct CameraFadeEffectComponent {
 public:
     // member variables
     // NOLINTBEGIN
-    ::ll::TypedStorage<4, 16, ::mce::Color>          mColor;
-    ::ll::TypedStorage<8, 32, ::CameraFadeAnimation> mFadeAnimation;
-    ::ll::TypedStorage<1, 1, bool>                   mPlayerWasSleeping;
+    ::mce::Color          mColor;
+    ::CameraFadeAnimation mFadeAnimation;
+    bool                  mPlayerWasSleeping;
     // NOLINTEND
 };
 

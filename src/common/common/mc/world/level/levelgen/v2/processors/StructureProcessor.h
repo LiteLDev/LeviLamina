@@ -11,11 +11,11 @@
 class BlockPos;
 class HashedString;
 class IBlockSource;
-struct IntProvider;
 namespace Util { class XXHash; }
 namespace br::worldgen { struct StructureBlockInfo; }
 namespace br::worldgen { struct StructurePlaceSettings; }
 namespace br::worldgen::processors { struct RuleSet; }
+struct IntProvider;
 // clang-format on
 
 namespace br::worldgen {
@@ -24,7 +24,7 @@ struct StructureProcessor {
 public:
     // virtual functions
     // NOLINTBEGIN
-    virtual ~StructureProcessor() = default;
+    virtual ~StructureProcessor();
 
     virtual ::std::optional<::br::worldgen::StructureBlockInfo> process(
         ::IBlockSource&,
@@ -53,7 +53,7 @@ public:
     // static functions
     // NOLINTBEGIN
     MCNAPI static ::gsl::not_null<::std::shared_ptr<::br::worldgen::StructureProcessor>>
-    BlockIgnore(::std::vector<::SharedTypes::Reference<0>> const& blocks);
+    BlockIgnore(::std::vector<::SharedTypes::Reference<(::SharedTypes::AssetType)0>> const& blocks);
 
     MCNAPI static ::gsl::not_null<::std::shared_ptr<::br::worldgen::StructureProcessor>>
     Capped(::gsl::not_null<::std::shared_ptr<::br::worldgen::StructureProcessor>> delegate, ::IntProvider limit);
@@ -68,6 +68,14 @@ public:
     Rule(::std::vector<::br::worldgen::processors::RuleSet> rules);
 
     MCNAPI static void bootstrap();
+    // NOLINTEND
+
+public:
+    // destructor thunk
+    // NOLINTBEGIN
+#if defined(LL_PLAT_A)
+    MCNAPI void $destructor();
+#endif
     // NOLINTEND
 
 public:
@@ -94,8 +102,6 @@ public:
     MCNAPI ::br::worldgen::StructureProcessorType $type() const;
 
     MCNAPI void $appendMetadataKey(::Util::XXHash& hash) const;
-
-
     // NOLINTEND
 
 public:

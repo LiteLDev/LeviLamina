@@ -15,15 +15,15 @@ class RealmsCreateParams {
 public:
     // member variables
     // NOLINTBEGIN
-    ::ll::TypedStorage<4, 4, ::RealmsPurchaseIntent const>             mPurchaseIntent;
-    ::ll::TypedStorage<8, 32, ::std::string const>                     mWorldName;
-    ::ll::TypedStorage<8, 32, ::std::string const>                     mSubscriptionId;
-    ::ll::TypedStorage<4, 4, ::RealmsOfferTier const>                  mOfferTier;
-    ::ll::TypedStorage<1, 1, bool const>                               mExpired;
-    ::ll::TypedStorage<1, 1, bool const>                               mTrialAvailable;
-    ::ll::TypedStorage<1, 1, bool const>                               mHasClub;
-    ::ll::TypedStorage<1, 1, bool const>                               mIsRealmsPDP;
-    ::ll::TypedStorage<8, 64, ::std::function<void(::Realms::World&)>> mOnCreateCallback;
+    ::RealmsPurchaseIntent const            mPurchaseIntent;
+    ::std::string const                     mWorldName;
+    ::std::string const                     mSubscriptionId;
+    ::RealmsOfferTier const                 mOfferTier;
+    bool const                              mExpired;
+    bool const                              mTrialAvailable;
+    bool const                              mHasClub;
+    bool const                              mIsRealmsPDP;
+    ::std::function<void(::Realms::World&)> mOnCreateCallback;
     // NOLINTEND
 
 public:
@@ -33,8 +33,14 @@ public:
     // NOLINTEND
 
 public:
+    // prevent constructor by default
+    // NOLINTBEGIN
+    RealmsCreateParams();
+    // NOLINTEND
+
+public:
     // destructor thunk
     // NOLINTBEGIN
-    MCNAPI void $dtor();
+    MCNAPI void $destructor();
     // NOLINTEND
 };

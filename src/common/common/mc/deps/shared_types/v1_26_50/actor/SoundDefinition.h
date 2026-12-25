@@ -16,8 +16,8 @@ struct SoundDefinition {
 public:
     // member variables
     // NOLINTBEGIN
-    ::ll::TypedStorage<8, 32, ::std::string>                         mSoundEvent;
-    ::ll::TypedStorage<8, 48, ::SharedTypes::Legacy::ExpressionNode> mCondition;
+    ::std::string                         mSoundEvent;
+    ::SharedTypes::Legacy::ExpressionNode mCondition;
     // NOLINTEND
 
 public:
@@ -35,7 +35,7 @@ public:
 public:
     // destructor thunk
     // NOLINTBEGIN
-    MCNAPI void $dtor();
+    MCNAPI void $destructor();
     // NOLINTEND
 };
 

@@ -12,17 +12,29 @@ class AnimationComponent;
 class SerializedSkinRef;
 class Skin;
 class SkinPackPin;
-struct SkinImages;
 namespace mce { class UUID; }
+struct SkinImages;
 // clang-format on
 
 class IPaperDollUpdateContext {
 public:
     // virtual functions
     // NOLINTBEGIN
+#if defined(LL_PLAT_C)
     virtual ~IPaperDollUpdateContext() = default;
+#endif
 
+#if defined(LL_PLAT_A)
+    virtual ~IPaperDollUpdateContext();
+#endif
+
+#if defined(LL_PLAT_C)
     virtual ::brstd::move_only_function<void(::std::string_view) const> getRemoveSkinFunction() = 0;
+#endif
+
+#if defined(LL_PLAT_A)
+    virtual ::brstd::move_only_function<void(::std::string_view) const> getRemoveSkinFunction() = 0;
+#endif
 
     virtual ::Skin const* getSelectedSkin() = 0;
 
@@ -49,5 +61,13 @@ public:
     virtual ::std::shared_ptr<::ActorAnimationGroup> getActorAnimationGroup() = 0;
 
     virtual void playUI(::std::string const& name, float volume, float pitch) = 0;
+    // NOLINTEND
+
+public:
+    // destructor thunk
+    // NOLINTBEGIN
+#if defined(LL_PLAT_A)
+    MCNAPI void $destructor();
+#endif
     // NOLINTEND
 };

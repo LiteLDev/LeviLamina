@@ -11,7 +11,23 @@ struct IngredientSearchResults {
 public:
     // member variables
     // NOLINTBEGIN
-    ::ll::TypedStorage<8, 24, ::std::vector<::std::vector<::IngredientSearchInfo>>> mSearchInfo;
-    ::ll::TypedStorage<4, 4, int>                                                   mTotalCraftable;
+    ::std::vector<::std::vector<::IngredientSearchInfo>> mSearchInfo;
+    int                                                  mTotalCraftable;
+    // NOLINTEND
+
+public:
+    // member functions
+    // NOLINTBEGIN
+#if defined(LL_PLAT_C)
+    MCNAPI ~IngredientSearchResults();
+#endif
+    // NOLINTEND
+
+public:
+    // destructor thunk
+    // NOLINTBEGIN
+#if defined(LL_PLAT_C)
+    MCNAPI void $destructor();
+#endif
     // NOLINTEND
 };

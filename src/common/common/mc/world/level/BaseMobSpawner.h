@@ -8,11 +8,15 @@
 
 // auto generated forward declare list
 // clang-format off
+#if defined(LL_PLAT_C)
 class Actor;
+#endif
 class BlockPos;
 class BlockSource;
 class CompoundTag;
+#if !defined(LL_PLAT_S)
 class Mob;
+#endif
 class SpawnData;
 // clang-format on
 
@@ -20,28 +24,24 @@ class BaseMobSpawner {
 public:
     // member variables
     // NOLINTBEGIN
-    ::ll::TypedStorage<4, 4, int>                            mSpawnDelay;
-    ::ll::TypedStorage<4, 4, float>                          mSpin;
-    ::ll::TypedStorage<4, 4, float>                          mOSpin;
-    ::ll::TypedStorage<8, 176, ::ActorDefinitionIdentifier>  mActorDefId;
-    ::ll::TypedStorage<8, 24, ::std::vector<::SpawnData>>    mSpawnPotentials;
-    ::ll::TypedStorage<8, 8, ::std::unique_ptr<::SpawnData>> mNextSpawnData;
-    ::ll::TypedStorage<4, 4, int>                            mMinSpawnDelay;
-    ::ll::TypedStorage<4, 4, int>                            mMaxSpawnDelay;
-    ::ll::TypedStorage<4, 4, int>                            mSpawnCount;
-    ::ll::TypedStorage<8, 24, ::WeakEntityRef>               mDisplayEntity;
-    ::ll::TypedStorage<4, 4, int>                            mMaxNearbyEntities;
-    ::ll::TypedStorage<4, 4, int>                            mRequiredPlayerRange;
-    ::ll::TypedStorage<4, 4, int>                            mSpawnRange;
-    ::ll::TypedStorage<1, 1, bool>                           mActive;
-    ::ll::TypedStorage<4, 4, float>                          mDisplayEntityWidth;
-    ::ll::TypedStorage<4, 4, float>                          mDisplayEntityHeight;
-    ::ll::TypedStorage<4, 4, float>                          mDisplayEntityScale;
+    int                            mSpawnDelay;
+    float                          mSpin;
+    float                          mOSpin;
+    ::ActorDefinitionIdentifier    mActorDefId;
+    ::std::vector<::SpawnData>     mSpawnPotentials;
+    ::std::unique_ptr<::SpawnData> mNextSpawnData;
+    int                            mMinSpawnDelay;
+    int                            mMaxSpawnDelay;
+    int                            mSpawnCount;
+    ::WeakEntityRef                mDisplayEntity;
+    int                            mMaxNearbyEntities;
+    int                            mRequiredPlayerRange;
+    int                            mSpawnRange;
+    bool                           mActive;
+    float                          mDisplayEntityWidth;
+    float                          mDisplayEntityHeight;
+    float                          mDisplayEntityScale;
     // NOLINTEND
-
-public:
-    // prevent constructor by default
-    BaseMobSpawner();
 
 public:
     // virtual functions
@@ -64,41 +64,51 @@ public:
 
     MCNAPI void _delay(::BlockSource& source);
 
-#ifdef LL_PLAT_C
+#if defined(LL_PLAT_C)
     MCNAPI ::Actor* createAndAddDisplayEntity(::BlockSource& region);
+#endif
+
+#if defined(LL_PLAT_A)
+    MCNAPI float getOSpin() const;
+
+    MCNAPI float getSpin() const;
 #endif
 
     MCNAPI void removeDisplayEntity();
 
-    MCAPI void setEntityId(::ActorDefinitionIdentifier actorDefId);
+    LL_PLATVAL_CA(MCAPI, MCNAPI) void setEntityId(::ActorDefinitionIdentifier actorDefId);
 
-#ifdef LL_PLAT_C
+#if !defined(LL_PLAT_S)
     MCNAPI ::Mob* tryGetOrCreateDisplayEntity(::BlockSource& region);
 #endif
     // NOLINTEND
 
 public:
+    // prevent constructor by default
+    // NOLINTBEGIN
+    BaseMobSpawner();
+    // NOLINTEND
+
+public:
     // constructor thunks
     // NOLINTBEGIN
-    MCNAPI void* $ctor(::ActorDefinitionIdentifier actorDefId);
+    MCNAPI void* $constructor(::ActorDefinitionIdentifier actorDefId);
     // NOLINTEND
 
 public:
     // destructor thunk
     // NOLINTBEGIN
-    MCNAPI void $dtor();
+    MCNAPI void $destructor();
     // NOLINTEND
 
 public:
     // virtual function thunks
     // NOLINTBEGIN
-    MCAPI void $tick(::BlockSource& source);
+    LL_PLATVAL_CA(MCAPI, MCNAPI) void $tick(::BlockSource& source);
 
     MCNAPI void $load(::CompoundTag const& data);
 
     MCNAPI void $save(::CompoundTag& tag);
-
-
     // NOLINTEND
 
 public:

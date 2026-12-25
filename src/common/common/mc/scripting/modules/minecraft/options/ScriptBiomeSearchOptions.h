@@ -4,11 +4,11 @@
 
 // auto generated inclusion list
 #include "mc/deps/core/math/Vec3.h"
-#include "mc/deps/script_core/runtime/scripting/Result_deprecated.h"
 
 // auto generated forward declare list
 // clang-format off
 namespace Scripting { struct InterfaceBinding; }
+namespace Scripting { template <typename T0> class Result_deprecated; }
 // clang-format on
 
 namespace ScriptModuleMinecraft {
@@ -17,12 +17,16 @@ struct ScriptBiomeSearchOptions {
 public:
     // member variables
     // NOLINTBEGIN
-    ::ll::TypedStorage<4, 16, ::std::optional<::Vec3>> mBoundingSize;
+    ::std::optional<::Vec3> mBoundingSize;
     // NOLINTEND
 
 public:
     // member functions
     // NOLINTBEGIN
+#if defined(LL_PLAT_A)
+    MCNAPI ::Vec3 getBoundingSize() const;
+#endif
+
     MCNAPI ::Scripting::Result_deprecated<void> validate() const;
     // NOLINTEND
 

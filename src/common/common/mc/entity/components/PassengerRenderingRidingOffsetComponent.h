@@ -9,6 +9,36 @@ struct PassengerRenderingRidingOffsetComponent {
 public:
     // member variables
     // NOLINTBEGIN
-    ::ll::TypedStorage<4, 8, ::RidingOffsetInterpolationPair> mInterpolationPair;
+    ::RidingOffsetInterpolationPair mInterpolationPair;
+    // NOLINTEND
+
+public:
+    // member functions
+    // NOLINTBEGIN
+#if defined(LL_PLAT_A)
+    MCNAPI explicit PassengerRenderingRidingOffsetComponent(::RidingOffsetInterpolationPair const& interpolationPair);
+#endif
+    // NOLINTEND
+
+public:
+    // special member functions without symbols
+    // NOLINTBEGIN
+#if !defined(LL_PLAT_A)
+    explicit PassengerRenderingRidingOffsetComponent(::RidingOffsetInterpolationPair const& interpolationPair);
+#endif
+    // NOLINTEND
+
+public:
+    // prevent constructor by default
+    // NOLINTBEGIN
+    PassengerRenderingRidingOffsetComponent();
+    // NOLINTEND
+
+public:
+    // constructor thunks
+    // NOLINTBEGIN
+#if defined(LL_PLAT_A)
+    MCNAPI void* $constructor(::RidingOffsetInterpolationPair const& interpolationPair);
+#endif
     // NOLINTEND
 };

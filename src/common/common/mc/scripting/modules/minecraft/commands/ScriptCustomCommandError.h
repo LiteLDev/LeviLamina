@@ -29,7 +29,35 @@ public:
 public:
     // member variables
     // NOLINTBEGIN
-    ::ll::TypedStorage<4, 4, ::ScriptModuleMinecraft::ScriptCustomCommandError::Reason> mReason;
+    ::ScriptModuleMinecraft::ScriptCustomCommandError::Reason mReason;
+    // NOLINTEND
+
+public:
+    // member functions
+    // NOLINTBEGIN
+#if defined(LL_PLAT_A)
+    MCNAPI ScriptCustomCommandError(
+        ::ScriptModuleMinecraft::ScriptCustomCommandError::Reason reason,
+        ::std::string const&                                      error
+    );
+#endif
+    // NOLINTEND
+
+public:
+    // special member functions without symbols
+    // NOLINTBEGIN
+#if !defined(LL_PLAT_A)
+    ScriptCustomCommandError(
+        ::ScriptModuleMinecraft::ScriptCustomCommandError::Reason reason,
+        ::std::string const&                                      error
+    );
+#endif
+    // NOLINTEND
+
+public:
+    // prevent constructor by default
+    // NOLINTBEGIN
+    ScriptCustomCommandError();
     // NOLINTEND
 
 public:
@@ -38,6 +66,15 @@ public:
     MCNAPI static ::Scripting::ErrorBinding bind();
 
     MCNAPI static ::Scripting::EnumBinding bindReasonEnum();
+    // NOLINTEND
+
+public:
+    // constructor thunks
+    // NOLINTBEGIN
+#if defined(LL_PLAT_A)
+    MCNAPI void*
+    $constructor(::ScriptModuleMinecraft::ScriptCustomCommandError::Reason reason, ::std::string const& error);
+#endif
     // NOLINTEND
 };
 

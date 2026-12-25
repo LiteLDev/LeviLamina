@@ -15,15 +15,9 @@ public:
     // NOLINTEND
 
 public:
-    // prevent constructor by default
-    RtcEventDtlsWritableState& operator=(RtcEventDtlsWritableState const&);
-    RtcEventDtlsWritableState(RtcEventDtlsWritableState const&);
-    RtcEventDtlsWritableState();
-
-public:
     // virtual functions
     // NOLINTBEGIN
-    virtual ~RtcEventDtlsWritableState() /*override*/ = default;
+    virtual ~RtcEventDtlsWritableState() /*override*/;
 
     virtual ::webrtc::RtcEvent::Type GetType() const /*override*/;
 
@@ -34,12 +28,37 @@ public:
     // member functions
     // NOLINTBEGIN
     MCNAPI explicit RtcEventDtlsWritableState(bool writable);
+
+#if defined(LL_PLAT_A)
+    MCNAPI ::std::unique_ptr<::webrtc::RtcEventDtlsWritableState> Copy() const;
+#endif
+    // NOLINTEND
+
+public:
+    // special member functions without symbols
+    // NOLINTBEGIN
+    RtcEventDtlsWritableState(::webrtc::RtcEventDtlsWritableState const&) = default;
+    // NOLINTEND
+
+public:
+    // prevent constructor by default
+    // NOLINTBEGIN
+    RtcEventDtlsWritableState& operator=(RtcEventDtlsWritableState const&);
+    RtcEventDtlsWritableState();
     // NOLINTEND
 
 public:
     // constructor thunks
     // NOLINTBEGIN
-    MCNAPI void* $ctor(bool writable);
+    MCNAPI void* $constructor(bool writable);
+    // NOLINTEND
+
+public:
+    // destructor thunk
+    // NOLINTBEGIN
+#if defined(LL_PLAT_A)
+    MCNAPI void $destructor();
+#endif
     // NOLINTEND
 
 public:
@@ -48,8 +67,6 @@ public:
     MCNAPI ::webrtc::RtcEvent::Type $GetType() const;
 
     MCNAPI bool $IsConfigEvent() const;
-
-
     // NOLINTEND
 
 public:

@@ -5,12 +5,12 @@
 namespace SharedTypes::v1_21_10 {
 
 enum class CoordinateEvaluationOrder : int {
-    Xyz = 0,
-    Xzy = 1,
-    Yxz = 2,
-    Yzx = 3,
-    Zxy = 4,
-    Zyx = 5,
+    XYZ = 0,
+    XZY = 1,
+    YXZ = 2,
+    YZX = 3,
+    ZXY = 4,
+    ZYX = 5,
 };
 
 }

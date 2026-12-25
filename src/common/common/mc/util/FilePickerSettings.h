@@ -20,59 +20,112 @@ public:
     public:
         // member variables
         // NOLINTBEGIN
-        ::ll::UntypedStorage<8, 32> mUnkffd3fe;
-        ::ll::UntypedStorage<8, 32> mUnkf6cbbd;
+        ::ll::UntypedStorage<8, LL_PLATVAL_CA(32, 24)> mUnkc131a9;
+        ::ll::UntypedStorage<8, LL_PLATVAL_CA(32, 24)> mUnk5d4fe1;
+        // NOLINTEND
+
+    public:
+        // member functions
+        // NOLINTBEGIN
+        MCNAPI ~FileDescription();
         // NOLINTEND
 
     public:
         // prevent constructor by default
+        // NOLINTBEGIN
         FileDescription& operator=(FileDescription const&);
-        FileDescription(FileDescription const&);
         FileDescription();
+        FileDescription(FileDescription const&);
+        // NOLINTEND
+
+    public:
+        // destructor thunk
+        // NOLINTBEGIN
+        MCNAPI void $destructor();
+        // NOLINTEND
     };
 
 public:
     // member variables
     // NOLINTBEGIN
-    ::ll::UntypedStorage<8, 64> mUnkaf4bc9;
-    ::ll::UntypedStorage<8, 64> mUnk50e461;
-    ::ll::UntypedStorage<8, 64> mUnkab9782;
-    ::ll::UntypedStorage<8, 64> mUnk199adf;
-    ::ll::UntypedStorage<8, 24> mUnk55aff7;
-    ::ll::UntypedStorage<8, 8>  mUnk77f166;
-    ::ll::UntypedStorage<4, 4>  mUnk20e41c;
-    ::ll::UntypedStorage<8, 32> mUnk8640b0;
-    ::ll::UntypedStorage<8, 32> mUnk71f729;
-    ::ll::UntypedStorage<8, 32> mUnk549cd5;
+    ::ll::UntypedStorage<LL_PLATVAL_CA(8, 16), LL_PLATVAL_CA(64, 48)> mUnk7edfe8;
+    ::ll::UntypedStorage<LL_PLATVAL_CA(8, 16), LL_PLATVAL_CA(64, 48)> mUnk27d937;
+    ::ll::UntypedStorage<LL_PLATVAL_CA(8, 16), LL_PLATVAL_CA(64, 48)> mUnk93b021;
+    ::ll::UntypedStorage<LL_PLATVAL_CA(8, 16), LL_PLATVAL_CA(64, 48)> mUnk1ae1fb;
+    ::ll::UntypedStorage<8, 24>                                       mUnk1bf40a;
+    ::ll::UntypedStorage<8, 8>                                        mUnk77f166;
+    ::ll::UntypedStorage<4, 4>                                        mUnkb02a3b;
+    ::ll::UntypedStorage<8, LL_PLATVAL_CA(32, 24)>                    mUnkdcbc80;
+    ::ll::UntypedStorage<8, LL_PLATVAL_CA(32, 24)>                    mUnk1b4999;
+    ::ll::UntypedStorage<8, LL_PLATVAL_CA(32, 24)>                    mUnk844af2;
     // NOLINTEND
-
-public:
-    // prevent constructor by default
-    FilePickerSettings& operator=(FilePickerSettings const&);
-    FilePickerSettings(FilePickerSettings const&);
-    FilePickerSettings();
 
 public:
     // member functions
     // NOLINTBEGIN
+#if defined(LL_PLAT_A)
+    MCNAPI FilePickerSettings();
+#endif
+
     MCNAPI void addFileDescription(::std::string const& extension, ::std::string const& name, bool isDefaultExtension);
 
-#ifdef LL_PLAT_C
+#if defined(LL_PLAT_A)
+    MCNAPI ::FilePickerSettings::FileDescription const& getDefaultFileDescription() const;
+
+    MCNAPI ::std::string const& getDefaultFileName() const;
+
+    MCNAPI ::FilePickerSettings::PickerType getPickerType() const;
+#endif
+
+#if !defined(LL_PLAT_S)
     MCNAPI void setDefaultFileName(::std::string fileName);
 #endif
 
     MCNAPI void setPickerTitle(::std::string FilePickerTitle);
 
-#ifdef LL_PLAT_C
+#if defined(LL_PLAT_A)
+    MCNAPI void setPickerType(::FilePickerSettings::PickerType PickerType);
+#endif
+
+#if !defined(LL_PLAT_S)
     MCNAPI ~FilePickerSettings();
+#endif
+    // NOLINTEND
+
+public:
+    // special member functions without symbols
+    // NOLINTBEGIN
+#if !defined(LL_PLAT_A)
+    FilePickerSettings() = default;
+#endif
+    // NOLINTEND
+
+public:
+    // prevent constructor by default
+    // NOLINTBEGIN
+#if defined(LL_PLAT_S)
+    FilePickerSettings& operator=(FilePickerSettings const&);
+#endif
+
+#if !defined(LL_PLAT_S)
+    FilePickerSettings& operator=(FilePickerSettings const&);
+    FilePickerSettings(FilePickerSettings const&);
+#endif
+    // NOLINTEND
+
+public:
+    // constructor thunks
+    // NOLINTBEGIN
+#if defined(LL_PLAT_A)
+    MCNAPI void* $constructor();
 #endif
     // NOLINTEND
 
 public:
     // destructor thunk
     // NOLINTBEGIN
-#ifdef LL_PLAT_C
-    MCNAPI void $dtor();
+#if !defined(LL_PLAT_S)
+    MCNAPI void $destructor();
 #endif
     // NOLINTEND
 };

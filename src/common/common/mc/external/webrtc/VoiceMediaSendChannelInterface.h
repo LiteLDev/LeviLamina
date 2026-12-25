@@ -7,10 +7,12 @@
 
 // auto generated forward declare list
 // clang-format off
+#if !defined(LL_PLAT_A)
 namespace webrtc { class AudioSource; }
 namespace webrtc { struct AudioOptions; }
 namespace webrtc { struct AudioSenderParameter; }
 namespace webrtc { struct VoiceMediaSendInfo; }
+#endif
 // clang-format on
 
 namespace webrtc {
@@ -19,6 +21,7 @@ class VoiceMediaSendChannelInterface : public ::webrtc::MediaSendChannelInterfac
 public:
     // virtual functions
     // NOLINTBEGIN
+#if !defined(LL_PLAT_A)
     virtual bool SetSenderParameters(::webrtc::AudioSenderParameter const&) = 0;
 
     virtual void SetSend(bool) = 0;
@@ -36,6 +39,7 @@ public:
     virtual bool SenderNonSenderRttEnabled() const = 0;
 
     virtual ~VoiceMediaSendChannelInterface() /*override*/ = default;
+#endif
     // NOLINTEND
 };
 

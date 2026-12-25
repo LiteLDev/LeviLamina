@@ -10,18 +10,14 @@ struct GraphicsOverrideParameterPacketPayload {
 public:
     // member variables
     // NOLINTBEGIN
-    ::ll::TypedStorage<8, 64, ::std::unordered_map<float, ::Vec3>> mKeyframes;
-    ::ll::TypedStorage<4, 8, ::std::optional<float>>               mFloatValue;
-    ::ll::TypedStorage<4, 16, ::std::optional<::Vec3>>             mVec3Value;
-    ::ll::TypedStorage<8, 32, ::std::string>                       mBiomeID;
-    ::ll::TypedStorage<8, 40, ::std::optional<::std::string>>      mPlayerID;
-    ::ll::TypedStorage<1, 1, ::GraphicsOverrideParameterType>      mParameterId;
-    ::ll::TypedStorage<1, 1, bool>                                 mResetParameter;
+    ::std::unordered_map<float, ::Vec3> mKeyframes;
+    ::std::optional<float>              mFloatValue;
+    ::std::optional<::Vec3>             mVec3Value;
+    ::std::string                       mBiomeID;
+    ::std::optional<::std::string>      mPlayerID;
+    ::GraphicsOverrideParameterType     mParameterId;
+    bool                                mResetParameter;
     // NOLINTEND
-
-public:
-    // prevent constructor by default
-    GraphicsOverrideParameterPacketPayload();
 
 public:
     // member functions
@@ -32,6 +28,15 @@ public:
         ::std::optional<::std::string> const& playerId
     );
 
+#if !defined(LL_PLAT_A)
+    MCNAPI GraphicsOverrideParameterPacketPayload(
+        ::GraphicsOverrideParameterType       paramId,
+        ::std::unordered_map<float, ::Vec3>&& keyframes,
+        ::std::string const&                  biomeId,
+        ::std::optional<::std::string> const& playerId
+    );
+#endif
+
     MCNAPI GraphicsOverrideParameterPacketPayload(
         ::GraphicsOverrideParameterType       paramId,
         float                                 floatValue,
@@ -39,43 +44,78 @@ public:
         ::std::optional<::std::string> const& playerId
     );
 
-    MCNAPI GraphicsOverrideParameterPacketPayload(
+    MCNAPI GraphicsOverrideParameterPacketPayload(::GraphicsOverrideParameterPacketPayload const&);
+
+#if !defined(LL_PLAT_A)
+    MCNAPI ~GraphicsOverrideParameterPacketPayload();
+
+    MCNAPI ::GraphicsOverrideParameterPacketPayload& operator=(::GraphicsOverrideParameterPacketPayload const&);
+#endif
+    // NOLINTEND
+
+public:
+    // special member functions without symbols
+    // NOLINTBEGIN
+    GraphicsOverrideParameterPacketPayload() = default;
+
+    GraphicsOverrideParameterPacketPayload(
+        ::GraphicsOverrideParameterType,
+        ::Vec3 const&,
+        ::std::string const&,
+        ::std::optional<::std::string> const&
+    );
+
+#if defined(LL_PLAT_A)
+    GraphicsOverrideParameterPacketPayload(
         ::GraphicsOverrideParameterType       paramId,
         ::std::unordered_map<float, ::Vec3>&& keyframes,
         ::std::string const&                  biomeId,
         ::std::optional<::std::string> const& playerId
     );
+#endif
+    // NOLINTEND
 
-    MCNAPI ~GraphicsOverrideParameterPacketPayload();
+public:
+    // prevent constructor by default
+    // NOLINTBEGIN
+#if defined(LL_PLAT_A)
+    GraphicsOverrideParameterPacketPayload& operator=(GraphicsOverrideParameterPacketPayload const&);
+#endif
     // NOLINTEND
 
 public:
     // constructor thunks
     // NOLINTBEGIN
-    MCNAPI void* $ctor(
+    MCNAPI void* $constructor(
         ::GraphicsOverrideParameterType       inParamId,
         ::std::string const&                  biomeId,
         ::std::optional<::std::string> const& playerId
     );
 
-    MCNAPI void* $ctor(
+#if !defined(LL_PLAT_A)
+    MCNAPI void* $constructor(
+        ::GraphicsOverrideParameterType       paramId,
+        ::std::unordered_map<float, ::Vec3>&& keyframes,
+        ::std::string const&                  biomeId,
+        ::std::optional<::std::string> const& playerId
+    );
+#endif
+
+    MCNAPI void* $constructor(
         ::GraphicsOverrideParameterType       paramId,
         float                                 floatValue,
         ::std::string const&                  biomeId,
         ::std::optional<::std::string> const& playerId
     );
 
-    MCNAPI void* $ctor(
-        ::GraphicsOverrideParameterType       paramId,
-        ::std::unordered_map<float, ::Vec3>&& keyframes,
-        ::std::string const&                  biomeId,
-        ::std::optional<::std::string> const& playerId
-    );
+    MCNAPI void* $constructor(::GraphicsOverrideParameterPacketPayload const&);
     // NOLINTEND
 
 public:
     // destructor thunk
     // NOLINTBEGIN
-    MCNAPI void $dtor();
+#if !defined(LL_PLAT_A)
+    MCNAPI void $destructor();
+#endif
     // NOLINTEND
 };

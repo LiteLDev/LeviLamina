@@ -29,42 +29,25 @@ public:
     public:
         // member variables
         // NOLINTBEGIN
-        ::ll::TypedStorage<4, 16, ::OreUI::Detail::IInvocationStateTracker::InvocationInformation> mInformation;
-        ::ll::TypedStorage<1, 1, bool>                                                             mHasState;
-        ::ll::TypedStorage<
-            8,
-            48,
-            ::Bedrock::PubSub::Publisher<
-                void(
-                    ::OreUI::Detail::IdType const&,
-                    ::OreUI::Detail::IInvocationStateTracker::InvocationInformation const&
-                ),
-                ::Bedrock::PubSub::ThreadModel::SingleThreaded,
-                0>>
-            mOnChangePublisher;
-        ::ll::TypedStorage<
-            8,
-            48,
-            ::Bedrock::PubSub::
-                Publisher<void(::OreUI::Detail::IdType const&), ::Bedrock::PubSub::ThreadModel::SingleThreaded, 0>>
-            mOnRemovedPublisher;
+        ::OreUI::Detail::IInvocationStateTracker::InvocationInformation mInformation;
+        bool                                                            mHasState;
+        ::ll::UntypedStorage<8, LL_PLATVAL_SC(40, 48)>                  mOnChangePublisher;
+        ::Bedrock::PubSub::
+            Publisher<void(::OreUI::Detail::IdType const&), ::Bedrock::PubSub::ThreadModel::SingleThreaded, 0>
+                mOnRemovedPublisher;
         // NOLINTEND
     };
 
 public:
     // member variables
     // NOLINTBEGIN
-    ::ll::TypedStorage<
-        8,
-        64,
-        ::std::unordered_map<::OreUI::Detail::IdType, ::OreUI::Detail::InvocationStateTracker::InvocationData>>
-        mStates;
+    ::std::unordered_map<::OreUI::Detail::IdType, ::OreUI::Detail::InvocationStateTracker::InvocationData> mStates;
     // NOLINTEND
 
 public:
     // virtual functions
     // NOLINTBEGIN
-    virtual ~InvocationStateTracker() /*override*/ = default;
+    virtual ~InvocationStateTracker() /*override*/;
 
     virtual ::Bedrock::PubSub::Subscription onChange(
         ::OreUI::Detail::IdType const& id,
@@ -93,6 +76,28 @@ public:
     ) /*override*/;
 
     virtual void remove(::OreUI::Detail::IdType const& id) /*override*/;
+    // NOLINTEND
+
+public:
+    // special member functions without symbols
+    // NOLINTBEGIN
+    InvocationStateTracker() = default;
+
+    InvocationStateTracker(::OreUI::Detail::InvocationStateTracker const&) = default;
+
+    InvocationStateTracker(::OreUI::Detail::InvocationStateTracker&&) = default;
+
+    ::OreUI::Detail::InvocationStateTracker& operator=(::OreUI::Detail::InvocationStateTracker const&) = default;
+
+    ::OreUI::Detail::InvocationStateTracker& operator=(::OreUI::Detail::InvocationStateTracker&&) = default;
+    // NOLINTEND
+
+public:
+    // destructor thunk
+    // NOLINTBEGIN
+#if defined(LL_PLAT_A)
+    MCNAPI void $destructor();
+#endif
     // NOLINTEND
 
 public:

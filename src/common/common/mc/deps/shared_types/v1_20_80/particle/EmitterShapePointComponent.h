@@ -17,30 +17,38 @@ struct EmitterShapePointComponent : public ::SharedTypes::v1_20_80::ParticleEffe
 public:
     // member variables
     // NOLINTBEGIN
-    ::ll::TypedStorage<8, 144, ::std::array<::SharedTypes::Legacy::ExpressionNode, 3>>                  mOffsetExpr;
-    ::ll::TypedStorage<8, 152, ::std::optional<::std::array<::SharedTypes::Legacy::ExpressionNode, 3>>> mDirectionExpr;
+    ::std::array<::SharedTypes::Legacy::ExpressionNode, 3>                  mOffsetExpr;
+    ::std::optional<::std::array<::SharedTypes::Legacy::ExpressionNode, 3>> mDirectionExpr;
     // NOLINTEND
 
-#ifdef LL_PLAT_S
-#else // LL_PLAT_C
-public:
-    // prevent constructor by default
-    EmitterShapePointComponent& operator=(EmitterShapePointComponent const&);
-    EmitterShapePointComponent(EmitterShapePointComponent const&);
-    EmitterShapePointComponent();
-
-#endif
 public:
     // virtual functions
     // NOLINTBEGIN
     virtual ::HashedString const& getIdentifier() const /*override*/;
+
+    virtual ~EmitterShapePointComponent() /*override*/ = default;
     // NOLINTEND
 
 public:
     // member functions
     // NOLINTBEGIN
-#ifdef LL_PLAT_C
     MCNAPI EmitterShapePointComponent(::SharedTypes::v1_20_80::EmitterShapePointComponent&&);
+
+#if defined(LL_PLAT_A)
+    MCNAPI EmitterShapePointComponent(::SharedTypes::v1_20_80::EmitterShapePointComponent const&);
+
+    MCNAPI ::SharedTypes::v1_20_80::EmitterShapePointComponent&
+    operator=(::SharedTypes::v1_20_80::EmitterShapePointComponent const&);
+#endif
+    // NOLINTEND
+
+public:
+    // prevent constructor by default
+    // NOLINTBEGIN
+#if !defined(LL_PLAT_A)
+    EmitterShapePointComponent& operator=(EmitterShapePointComponent const&);
+    EmitterShapePointComponent();
+    EmitterShapePointComponent(EmitterShapePointComponent const&);
 #endif
     // NOLINTEND
 
@@ -53,8 +61,18 @@ public:
 public:
     // constructor thunks
     // NOLINTBEGIN
-#ifdef LL_PLAT_C
-    MCNAPI void* $ctor(::SharedTypes::v1_20_80::EmitterShapePointComponent&&);
+    MCNAPI void* $constructor(::SharedTypes::v1_20_80::EmitterShapePointComponent&&);
+
+#if defined(LL_PLAT_A)
+    MCNAPI void* $constructor(::SharedTypes::v1_20_80::EmitterShapePointComponent const&);
+#endif
+    // NOLINTEND
+
+public:
+    // destructor thunk
+    // NOLINTBEGIN
+#if !defined(LL_PLAT_S)
+    MCNAPI void $destructor();
 #endif
     // NOLINTEND
 
@@ -62,14 +80,14 @@ public:
     // virtual function thunks
     // NOLINTBEGIN
     MCNAPI ::HashedString const& $getIdentifier() const;
-
-
     // NOLINTEND
 
 public:
     // vftables
     // NOLINTBEGIN
+#if !defined(LL_PLAT_S)
     MCNAPI static void** $vftable();
+#endif
     // NOLINTEND
 };
 

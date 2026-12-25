@@ -5,7 +5,7 @@
 // auto generated inclusion list
 #include "mc/deps/game_refs/WeakRef.h"
 #include "mc/world/level/levelgen/feature/Feature.h"
-#include "mc/world/level/levelgen/feature/IFeature.h"
+#include "mc/world/level/levelgen/feature/gamerefs_feature/GameRefsFeature.h"
 
 // auto generated forward declare list
 // clang-format off
@@ -13,6 +13,7 @@ class BaseGameVersion;
 class BlockPos;
 class BlockSource;
 class FeatureRegistry;
+class IFeature;
 class Random;
 // clang-format on
 
@@ -20,19 +21,15 @@ class LegacySpringsFeature : public ::Feature {
 public:
     // member variables
     // NOLINTBEGIN
-    ::ll::TypedStorage<8, 24, ::WeakRef<::IFeature>> mWaterSpringFeature;
-    ::ll::TypedStorage<8, 24, ::WeakRef<::IFeature>> mLavaSpringFeature;
-    ::ll::TypedStorage<1, 1, bool>                   mIsCavesAndCliffsUpdate;
+    ::WeakRef<::IFeature> mWaterSpringFeature;
+    ::WeakRef<::IFeature> mLavaSpringFeature;
+    bool                  mIsCavesAndCliffsUpdate;
     // NOLINTEND
-
-public:
-    // prevent constructor by default
-    LegacySpringsFeature();
 
 public:
     // virtual functions
     // NOLINTBEGIN
-    virtual ~LegacySpringsFeature() /*override*/ = default;
+    virtual ~LegacySpringsFeature() /*override*/;
 
     virtual bool place(::BlockSource& region, ::BlockPos const& origin, ::Random& random) const /*override*/;
     // NOLINTEND
@@ -44,16 +41,28 @@ public:
     // NOLINTEND
 
 public:
+    // prevent constructor by default
+    // NOLINTBEGIN
+    LegacySpringsFeature();
+    // NOLINTEND
+
+public:
     // constructor thunks
     // NOLINTBEGIN
-    MCNAPI void* $ctor(::FeatureRegistry const& registry, ::BaseGameVersion const& baseGameVersion);
+    MCNAPI void* $constructor(::FeatureRegistry const& registry, ::BaseGameVersion const& baseGameVersion);
     // NOLINTEND
 
 public:
     // virtual function thunks
     // NOLINTBEGIN
     MCNAPI bool $place(::BlockSource& region, ::BlockPos const& origin, ::Random& random) const;
+    // NOLINTEND
 
-
+public:
+    // vftables
+    // NOLINTBEGIN
+#if defined(LL_PLAT_A)
+    MCNAPI static void** $vftable();
+#endif
     // NOLINTEND
 };

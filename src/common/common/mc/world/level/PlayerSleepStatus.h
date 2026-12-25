@@ -6,8 +6,8 @@ struct PlayerSleepStatus {
 public:
     // member variables
     // NOLINTBEGIN
-    ::ll::TypedStorage<4, 4, int>  mSleepingPlayerCount;
-    ::ll::TypedStorage<4, 4, int>  mRequiredSleepingPlayerCount;
-    ::ll::TypedStorage<1, 1, bool> mAbleToSleep;
+    int  mSleepingPlayerCount;
+    int  mRequiredSleepingPlayerCount;
+    bool mAbleToSleep;
     // NOLINTEND
 };

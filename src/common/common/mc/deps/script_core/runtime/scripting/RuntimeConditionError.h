@@ -14,10 +14,6 @@ namespace Scripting {
 
 struct RuntimeConditionError : public ::Scripting::BaseError {
 public:
-    // prevent constructor by default
-    RuntimeConditionError();
-
-public:
     // member functions
     // NOLINTBEGIN
     MCNAPI
@@ -25,9 +21,16 @@ public:
     // NOLINTEND
 
 public:
+    // prevent constructor by default
+    // NOLINTBEGIN
+    RuntimeConditionError();
+    // NOLINTEND
+
+public:
     // constructor thunks
     // NOLINTBEGIN
-    MCNAPI void* $ctor(::Scripting::RuntimeConditions const& missingRuntimeConditions, ::std::string const& apiName);
+    MCNAPI void*
+    $constructor(::Scripting::RuntimeConditions const& missingRuntimeConditions, ::std::string const& apiName);
     // NOLINTEND
 };
 

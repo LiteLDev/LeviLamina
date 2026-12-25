@@ -8,22 +8,26 @@ struct SerializableCells {
 public:
     // member variables
     // NOLINTBEGIN
-    ::ll::TypedStorage<1, 1, uchar>                 mXSize;
-    ::ll::TypedStorage<1, 1, uchar>                 mYSize;
-    ::ll::TypedStorage<1, 1, uchar>                 mZSize;
-    ::ll::TypedStorage<8, 24, ::std::vector<uchar>> mStorage;
+    uchar                mXSize;
+    uchar                mYSize;
+    uchar                mZSize;
+    ::std::vector<uchar> mStorage;
     // NOLINTEND
 
 public:
     // member functions
     // NOLINTBEGIN
+#if !defined(LL_PLAT_A)
     MCNAPI ~SerializableCells();
+#endif
     // NOLINTEND
 
 public:
     // destructor thunk
     // NOLINTBEGIN
-    MCNAPI void $dtor();
+#if !defined(LL_PLAT_A)
+    MCNAPI void $destructor();
+#endif
     // NOLINTEND
 };
 

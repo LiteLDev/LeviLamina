@@ -15,8 +15,8 @@ class PDPSection {
 public:
     // member variables
     // NOLINTBEGIN
-    ::ll::TypedStorage<4, 4, ::PDPSectionType> mType;
-    ::ll::TypedStorage<8, 32, ::std::string>   mSectionTitle;
+    ::PDPSectionType mType;
+    ::std::string    mSectionTitle;
     // NOLINTEND
 
 public:
@@ -25,5 +25,17 @@ public:
     virtual ~PDPSection() = default;
 
     virtual ::std::unique_ptr<::ScreenController> makeScreenController(::std::shared_ptr<::MainMenuScreenModel>);
+    // NOLINTEND
+
+public:
+    // special member functions without symbols
+    // NOLINTBEGIN
+    explicit PDPSection(::PDPSectionType);
+    // NOLINTEND
+
+public:
+    // prevent constructor by default
+    // NOLINTBEGIN
+    PDPSection();
     // NOLINTEND
 };

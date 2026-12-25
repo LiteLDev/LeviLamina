@@ -4,11 +4,11 @@
 
 // auto generated inclusion list
 #include "mc/external/webrtc/RefCountedNonVirtual.h"
-#include "mc/external/webrtc/scoped_refptr.h"
 
 // auto generated forward declare list
 // clang-format off
 namespace webrtc { class TaskQueueBase; }
+namespace webrtc { template <typename T0> class scoped_refptr; }
 // clang-format on
 
 namespace webrtc {
@@ -18,14 +18,14 @@ public:
     // member variables
     // NOLINTBEGIN
     ::ll::UntypedStorage<1, 1> mUnk5ef7f3;
-    ::ll::UntypedStorage<1, 1> mUnkd01503;
+#if !defined(LL_PLAT_A)
+    ::ll::UntypedStorage<1, 1> mUnkbf9097;
+#endif
+#if defined(LL_PLAT_A)
+    LL_NO_UNIQUE_ADDRESS struct {
+    } mUnkbf9097;
+#endif
     // NOLINTEND
-
-public:
-    // prevent constructor by default
-    PendingTaskSafetyFlag& operator=(PendingTaskSafetyFlag const&);
-    PendingTaskSafetyFlag(PendingTaskSafetyFlag const&);
-    PendingTaskSafetyFlag();
 
 public:
     // member functions
@@ -35,6 +35,25 @@ public:
     MCNAPI void SetNotAlive();
 
     MCNAPI bool alive() const;
+    // NOLINTEND
+
+public:
+    // special member functions without symbols
+    // NOLINTBEGIN
+    explicit PendingTaskSafetyFlag(bool);
+
+    PendingTaskSafetyFlag(bool, ::webrtc::TaskQueueBase*);
+
+#if defined(LL_PLAT_A)
+    ~PendingTaskSafetyFlag() = default;
+#endif
+    // NOLINTEND
+
+public:
+    // prevent constructor by default
+    // NOLINTBEGIN
+    PendingTaskSafetyFlag& operator=(PendingTaskSafetyFlag const&);
+    PendingTaskSafetyFlag();
     // NOLINTEND
 
 public:
@@ -48,6 +67,10 @@ public:
     MCNAPI static ::webrtc::scoped_refptr<::webrtc::PendingTaskSafetyFlag> CreateDetached();
 
     MCNAPI static ::webrtc::scoped_refptr<::webrtc::PendingTaskSafetyFlag> CreateDetachedInactive();
+
+#if defined(LL_PLAT_A)
+    MCNAPI static ::webrtc::scoped_refptr<::webrtc::PendingTaskSafetyFlag> CreateInternal(bool alive);
+#endif
     // NOLINTEND
 };
 

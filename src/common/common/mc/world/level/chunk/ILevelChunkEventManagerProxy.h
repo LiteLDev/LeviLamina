@@ -12,7 +12,13 @@ class ILevelChunkEventManagerProxy {
 public:
     // virtual functions
     // NOLINTBEGIN
+#if !defined(LL_PLAT_A)
     virtual ~ILevelChunkEventManagerProxy() = default;
+#endif
+
+#if defined(LL_PLAT_A)
+    virtual ~ILevelChunkEventManagerProxy();
+#endif
 
     virtual bool isReadOnly(::LevelChunk const& levelChunk) const = 0;
 
@@ -27,5 +33,13 @@ public:
     virtual bool isOwnedByTickingThread(::LevelChunk const& levelChunk) const = 0;
 
     virtual void onTickingStopped(::LevelChunk& levelChunk) = 0;
+    // NOLINTEND
+
+public:
+    // destructor thunk
+    // NOLINTBEGIN
+#if defined(LL_PLAT_A)
+    MCNAPI void $destructor();
+#endif
     // NOLINTEND
 };

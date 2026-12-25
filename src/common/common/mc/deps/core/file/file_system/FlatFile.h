@@ -3,7 +3,6 @@
 #include "mc/_HeaderOutputPredefine.h"
 
 // auto generated inclusion list
-#include "mc/deps/core/file/PathBuffer.h"
 #include "mc/deps/core/file/file_system/FileImpl.h"
 
 // auto generated forward declare list
@@ -12,6 +11,7 @@ namespace Core { class FileOpenMode; }
 namespace Core { class FileSystemImpl; }
 namespace Core { class PathView; }
 namespace Core { class Result; }
+namespace Core { template <typename T0> class PathBuffer; }
 // clang-format on
 
 namespace Core {
@@ -20,22 +20,16 @@ class FlatFile : public ::Core::FileImpl {
 public:
     // member variables
     // NOLINTBEGIN
-    ::ll::UntypedStorage<8, 8>  mUnk45570e;
-    ::ll::UntypedStorage<8, 32> mUnkc03435;
-    ::ll::UntypedStorage<8, 8>  mUnk4bee19;
-    ::ll::UntypedStorage<8, 8>  mUnk7e387d;
+    ::ll::UntypedStorage<8, 8>                     mUnkbb1351;
+    ::ll::UntypedStorage<8, LL_PLATVAL_CA(32, 24)> mUnka6b2bf;
+    ::ll::UntypedStorage<8, 8>                     mUnk4bee19;
+    ::ll::UntypedStorage<8, 8>                     mUnk7e387d;
     // NOLINTEND
-
-public:
-    // prevent constructor by default
-    FlatFile& operator=(FlatFile const&);
-    FlatFile(FlatFile const&);
-    FlatFile();
 
 public:
     // virtual functions
     // NOLINTBEGIN
-    virtual ~FlatFile() /*override*/ = default;
+    virtual ~FlatFile() /*override*/;
 
     virtual ::Core::PathBuffer<::std::string> _getPath() const /*override*/;
 
@@ -70,6 +64,7 @@ public:
 public:
     // member functions
     // NOLINTBEGIN
+#if !defined(LL_PLAT_A)
     MCNAPI FlatFile(
         ::Core::FileSystemImpl*             pTransaction,
         ::Core::FileOpenMode                fileOpenMode,
@@ -78,12 +73,14 @@ public:
         uint64                              seekPos,
         uint64                              fileSize
     );
+#endif
     // NOLINTEND
 
 public:
-    // constructor thunks
+    // special member functions without symbols
     // NOLINTBEGIN
-    MCNAPI void* $ctor(
+#if defined(LL_PLAT_A)
+    FlatFile(
         ::Core::FileSystemImpl*             pTransaction,
         ::Core::FileOpenMode                fileOpenMode,
         ::std::unique_ptr<::Core::FileImpl> baseFile,
@@ -91,6 +88,38 @@ public:
         uint64                              seekPos,
         uint64                              fileSize
     );
+#endif
+    // NOLINTEND
+
+public:
+    // prevent constructor by default
+    // NOLINTBEGIN
+    FlatFile& operator=(FlatFile const&);
+    FlatFile();
+    FlatFile(FlatFile const&);
+    // NOLINTEND
+
+public:
+    // constructor thunks
+    // NOLINTBEGIN
+#if !defined(LL_PLAT_A)
+    MCNAPI void* $constructor(
+        ::Core::FileSystemImpl*             pTransaction,
+        ::Core::FileOpenMode                fileOpenMode,
+        ::std::unique_ptr<::Core::FileImpl> baseFile,
+        ::Core::PathView                    path,
+        uint64                              seekPos,
+        uint64                              fileSize
+    );
+#endif
+    // NOLINTEND
+
+public:
+    // destructor thunk
+    // NOLINTBEGIN
+#if defined(LL_PLAT_A)
+    MCNAPI void $destructor();
+#endif
     // NOLINTEND
 
 public:
@@ -123,8 +152,6 @@ public:
     MCNAPI ::Core::Result $_getSize(uint64* pSize);
 
     MCNAPI ::Core::Result $_getRemainingSize(uint64* pFileSize);
-
-
     // NOLINTEND
 
 public:

@@ -26,18 +26,11 @@ public:
 public:
     // member variables
     // NOLINTBEGIN
-    ::ll::TypedStorage<
-        8,
-        48,
-        ::std::variant<
-            ::br::worldgen::processors::BlockEntity::Passthrough,
-            ::br::worldgen::processors::BlockEntity::AppendLoot>>
+    ::std::variant<
+        ::br::worldgen::processors::BlockEntity::Passthrough,
+        ::br::worldgen::processors::BlockEntity::AppendLoot>
         mData;
     // NOLINTEND
-
-public:
-    // prevent constructor by default
-    Modifier();
 
 public:
     // virtual functions
@@ -46,18 +39,46 @@ public:
         /*override*/;
 
     virtual void appendMetadataKey(::Util::XXHash& hash) const /*override*/;
+
+    virtual ~Modifier() /*override*/ = default;
     // NOLINTEND
 
 public:
     // member functions
     // NOLINTBEGIN
+#if defined(LL_PLAT_A)
+    MCNAPI Modifier();
+#endif
+
     MCNAPI explicit Modifier(::br::worldgen::processors::BlockEntity::AppendLoot match);
+    // NOLINTEND
+
+public:
+    // special member functions without symbols
+    // NOLINTBEGIN
+#if !defined(LL_PLAT_A)
+    Modifier() = default;
+#endif
+
+    explicit Modifier(::br::worldgen::processors::BlockEntity::Passthrough);
     // NOLINTEND
 
 public:
     // constructor thunks
     // NOLINTBEGIN
-    MCNAPI void* $ctor(::br::worldgen::processors::BlockEntity::AppendLoot match);
+#if defined(LL_PLAT_A)
+    MCNAPI void* $constructor();
+#endif
+
+    MCNAPI void* $constructor(::br::worldgen::processors::BlockEntity::AppendLoot match);
+    // NOLINTEND
+
+public:
+    // destructor thunk
+    // NOLINTBEGIN
+#if defined(LL_PLAT_A)
+    MCNAPI void $destructor();
+#endif
     // NOLINTEND
 
 public:
@@ -66,8 +87,6 @@ public:
     MCNAPI ::std::unique_ptr<::CompoundTag> $apply(::IRandom& random, ::CompoundTag const* existingTag) const;
 
     MCNAPI void $appendMetadataKey(::Util::XXHash& hash) const;
-
-
     // NOLINTEND
 
 public:

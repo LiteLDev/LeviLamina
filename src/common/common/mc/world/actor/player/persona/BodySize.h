@@ -22,8 +22,18 @@ public:
 public:
     // static functions
     // NOLINTBEGIN
-#ifdef LL_PLAT_C
+#if defined(LL_PLAT_C)
     MCNAPI static ::std::string getStringFromType(::SharedTypes::persona::BodySizeType bodySizeType);
+#endif
+
+#if defined(LL_PLAT_A)
+    MCNAPI static ::std::string getStringFromType(::SharedTypes::persona::BodySizeType const bodySizeType);
+
+    MCNAPI static ::std::string_view getTexturePathByType(::SharedTypes::persona::BodySizeType const bodySizeType);
+
+    MCNAPI static ::SharedTypes::persona::BodySizeType getTypeFromString(::std::string_view bodySizeStr);
+
+    MCNAPI static bool isValidType(::SharedTypes::persona::BodySizeType const bodySizeType);
 #endif
     // NOLINTEND
 

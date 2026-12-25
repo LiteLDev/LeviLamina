@@ -11,11 +11,19 @@ struct SynchedActorDataComponent;
 // clang-format on
 
 namespace ActorColor {
+
 // functions
 // NOLINTBEGIN
-MCAPI void setColor(::SynchedActorDataComponent& entityData, ::SharedTypes::Legacy::PaletteColor color);
+LL_PLATVAL_CA(MCAPI, MCNAPI)
+void setColor(::SynchedActorDataComponent& entityData, ::SharedTypes::Legacy::PaletteColor color);
 
 MCNAPI void setColor2(::SynchedActorDataComponent& entityData, ::SharedTypes::Legacy::PaletteColor color);
+
+#if defined(LL_PLAT_A)
+MCNAPI ::SharedTypes::Legacy::PaletteColor getColor(::SynchedActorDataComponent const& entityData);
+
+MCNAPI ::SharedTypes::Legacy::PaletteColor getColor2(::SynchedActorDataComponent const& entityData);
+#endif
 // NOLINTEND
 
 } // namespace ActorColor

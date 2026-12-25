@@ -4,6 +4,10 @@
 
 // auto generated inclusion list
 #include "mc/world/item/HandSlot.h"
+#if defined(LL_PLAT_A)
+#include "mc/world/level/block/ActorBlockBase.h"
+#include "mc/world/level/block/BlockType.h"
+#endif
 #include "mc/world/level/block/FaceDirectionalActorBlock.h"
 
 // auto generated forward declare list
@@ -16,7 +20,9 @@ class ChiseledBookshelfBlockActor;
 class ItemInstance;
 class ItemStack;
 class Player;
+#if !defined(LL_PLAT_S)
 class Vec3;
+#endif
 namespace BlockEvents { class BlockPlayerInteractEvent; }
 // clang-format on
 
@@ -42,30 +48,81 @@ public:
     virtual void onRemove(::BlockSource& region, ::BlockPos const& pos) const /*override*/;
 
     virtual ::ItemInstance asItemInstance(::Block const& block, ::BlockActor const*) const /*override*/;
+
+    virtual ~ChiseledBookshelfBlock() /*override*/ = default;
     // NOLINTEND
 
 public:
     // member functions
     // NOLINTBEGIN
-    MCAPI void _setBook(
+#if defined(LL_PLAT_A)
+    MCNAPI ChiseledBookshelfBlock(::std::string const& nameId, int id);
+#endif
+
+    LL_PLATVAL_CA(MCAPI, MCNAPI) void use(::BlockEvents::BlockPlayerInteractEvent& eventData) const;
+
+#if defined(LL_PLAT_A)
+    MCNAPI bool _retrieveBook(::Player& player, ::ChiseledBookshelfBlockActor& bookshelfActor, int const hitSlot) const;
+
+    MCNAPI void _setBook(
         ::Player&                      player,
         ::ItemStack                    heldItem,
         ::ChiseledBookshelfBlockActor& bookshelfActor,
         int                            hitSlot,
         ::HandSlot                     handSlot
     ) const;
+#endif
+    // NOLINTEND
 
-    MCAPI void use(::BlockEvents::BlockPlayerInteractEvent& eventData) const;
+public:
+    // special member functions without symbols
+    // NOLINTBEGIN
+#if !defined(LL_PLAT_A)
+    ChiseledBookshelfBlock(::std::string const& nameId, int id);
+#endif
+    // NOLINTEND
+
+public:
+    // prevent constructor by default
+    // NOLINTBEGIN
+    ChiseledBookshelfBlock();
     // NOLINTEND
 
 public:
     // static functions
     // NOLINTBEGIN
-    MCAPI static bool _retrieveBook(::Player& player, ::ChiseledBookshelfBlockActor& bookshelfActor, int const hitSlot);
+#if !defined(LL_PLAT_A)
+    MCAPI static bool _retrieveBook(::Player& player, ::ChiseledBookshelfBlockActor& bookshelfActor, int hitSlot);
 
-#ifdef LL_PLAT_C
+    MCAPI static void _setBook(
+        ::Player&                      player,
+        ::ItemStack                    heldItem,
+        ::ChiseledBookshelfBlockActor& bookshelfActor,
+        int                            hitSlot,
+        ::HandSlot                     handSlot
+    );
+#endif
+
+#if defined(LL_PLAT_C)
     MCNAPI static ::ChiseledBookshelfBlock::SlotState
     getBlockSlotState(::BlockPos const& blockPos, ::Vec3 const& blockHit, uchar faceHit, ::BlockSource const& region);
+#endif
+
+#if defined(LL_PLAT_A)
+    MCNAPI static ::ChiseledBookshelfBlock::SlotState getBlockSlotState(
+        ::BlockPos const&    blockPos,
+        ::Vec3 const&        blockHit,
+        uchar const          faceHit,
+        ::BlockSource const& region
+    );
+#endif
+    // NOLINTEND
+
+public:
+    // constructor thunks
+    // NOLINTBEGIN
+#if defined(LL_PLAT_A)
+    MCNAPI void* $constructor(::std::string const& nameId, int id);
 #endif
     // NOLINTEND
 
@@ -82,8 +139,6 @@ public:
     MCNAPI void $onRemove(::BlockSource& region, ::BlockPos const& pos) const;
 
     MCNAPI ::ItemInstance $asItemInstance(::Block const& block, ::BlockActor const*) const;
-
-
     // NOLINTEND
 
 public:

@@ -6,16 +6,19 @@ struct JSObjectList {
 public:
     // member variables
     // NOLINTBEGIN
-    ::ll::UntypedStorage<8, 8> mUnk73c5f8;
-    ::ll::UntypedStorage<4, 4> mUnkae72e6;
-    ::ll::UntypedStorage<4, 4> mUnkce5318;
-    ::ll::UntypedStorage<8, 8> mUnkbdfe1f;
-    ::ll::UntypedStorage<4, 4> mUnk751e3f;
+    ::ll::UntypedStorage<8, 8> mUnk2d8f05;
+    ::ll::UntypedStorage<4, 4> mUnkbff7cf;
+    ::ll::UntypedStorage<4, 4> mUnka52b58;
+    ::ll::UntypedStorage<8, 8> mUnk3c6c9d;
+    ::ll::UntypedStorage<4, 4> mUnk7aa84e;
     // NOLINTEND
 
 public:
     // prevent constructor by default
+    // NOLINTBEGIN
+#if !defined(LL_PLAT_A)
     JSObjectList& operator=(JSObjectList const&);
-    JSObjectList(JSObjectList const&);
     JSObjectList();
+#endif
+    // NOLINTEND
 };

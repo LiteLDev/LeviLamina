@@ -3,7 +3,9 @@
 #include "mc/_HeaderOutputPredefine.h"
 
 // auto generated inclusion list
+#if !defined(LL_PLAT_S)
 #include "mc/deps/renderer/MatrixStack.h"
+#endif
 #include "mc/deps/shared_types/legacy/item/RenderOffsetsItemComponent.h"
 #include "mc/world/item/ItemTransformType.h"
 #include "mc/world/item/components/NetworkedItemComponent.h"
@@ -11,6 +13,9 @@
 
 // auto generated forward declare list
 // clang-format off
+#if defined(LL_PLAT_A)
+class HashedString;
+#endif
 class Matrix;
 class SemVersion;
 namespace cereal { struct ReflectionCtx; }
@@ -36,8 +41,40 @@ public:
 public:
     // member variables
     // NOLINTBEGIN
-    ::ll::TypedStorage<4, 72, ::SharedTypes::Legacy::RenderOffsetsItemComponent::ItemTransforms> mMainHand;
-    ::ll::TypedStorage<4, 72, ::SharedTypes::Legacy::RenderOffsetsItemComponent::ItemTransforms> mOffhand;
+    ::SharedTypes::Legacy::RenderOffsetsItemComponent::ItemTransforms mMainHand;
+    ::SharedTypes::Legacy::RenderOffsetsItemComponent::ItemTransforms mOffhand;
+    // NOLINTEND
+
+public:
+    // virtual functions
+    // NOLINTBEGIN
+    virtual ~RenderOffsetsItemComponent() /*override*/ = default;
+    // NOLINTEND
+
+public:
+    // member functions
+    // NOLINTBEGIN
+#if defined(LL_PLAT_A)
+    MCNAPI RenderOffsetsItemComponent();
+
+    MCNAPI explicit RenderOffsetsItemComponent(::SharedTypes::Legacy::RenderOffsetsItemComponent const& data);
+
+    MCNAPI void buildMatrixFromData(
+        ::MatrixStack::MatrixStackRef&            mvs,
+        ::RenderOffsetsItemComponent::Hand        hand,
+        ::RenderOffsetsItemComponent::Perspective perspective
+    ) const;
+#endif
+    // NOLINTEND
+
+public:
+    // special member functions without symbols
+    // NOLINTBEGIN
+#if !defined(LL_PLAT_A)
+    RenderOffsetsItemComponent() = default;
+
+    explicit RenderOffsetsItemComponent(::SharedTypes::Legacy::RenderOffsetsItemComponent const& data);
+#endif
     // NOLINTEND
 
 public:
@@ -49,13 +86,7 @@ public:
         ::ItemTransformType                                                      type
     );
 
-#ifdef LL_PLAT_C
     MCNAPI static ::Matrix _matrixFromTrs(::SharedTypes::Legacy::RenderOffsetsItemComponent::TRS const& trs);
-#endif
-
-#ifdef LL_PLAT_S
-    MCNAPI static ::Matrix _matrixFromTrs(::SharedTypes::Legacy::RenderOffsetsItemComponent::TRS const& trs);
-#endif
 
     MCNAPI static void bindType(
         ::cereal::ReflectionCtx&               ctx,
@@ -63,13 +94,19 @@ public:
         ::std::optional<::SemVersion>          releasedMinFormatVersion
     );
 
-#ifdef LL_PLAT_C
+#if !defined(LL_PLAT_S)
     MCNAPI static void buildMatrixFromDefaults(
         ::MatrixStack::MatrixStackRef&            mvs,
         ::RenderOffsetsItemComponent::Hand        hand,
         ::RenderOffsetsItemComponent::Perspective perspective,
         float                                     textureScale
     );
+#endif
+
+#if defined(LL_PLAT_A)
+    MCNAPI static ::Matrix getDisplayTransform(::RenderOffsetsItemComponent const* component, ::ItemTransformType type);
+
+    MCNAPI static ::HashedString const& getIdentifier();
 #endif
     // NOLINTEND
 
@@ -79,6 +116,16 @@ public:
     MCNAPI static ::SharedTypes::Legacy::RenderOffsetsItemComponent::ItemTransforms& Main_Hand_Defaults();
 
     MCNAPI static ::SharedTypes::Legacy::RenderOffsetsItemComponent::ItemTransforms& Off_Hand_Defaults();
+    // NOLINTEND
+
+public:
+    // constructor thunks
+    // NOLINTBEGIN
+#if defined(LL_PLAT_A)
+    MCNAPI void* $constructor();
+
+    MCNAPI void* $constructor(::SharedTypes::Legacy::RenderOffsetsItemComponent const& data);
+#endif
     // NOLINTEND
 
 public:

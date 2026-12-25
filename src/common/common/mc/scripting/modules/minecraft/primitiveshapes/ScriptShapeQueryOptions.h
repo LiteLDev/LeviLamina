@@ -18,12 +18,10 @@ struct ScriptShapeQueryOptions {
 public:
     // member variables
     // NOLINTBEGIN
-    ::ll::TypedStorage<4, 16, ::std::optional<::Vec3>> mPosition;
-    ::ll::TypedStorage<4, 8, ::std::optional<float>>   mMinDistance;
-    ::ll::TypedStorage<4, 8, ::std::optional<float>>   mMaxDistance;
-    ::ll::
-        TypedStorage<8, 40, ::std::optional<::Scripting::StrongTypedObjectHandle<::ScriptModuleMinecraft::ScriptActor>>>
-            mAttachedTo;
+    ::std::optional<::Vec3>                                                                     mPosition;
+    ::std::optional<float>                                                                      mMinDistance;
+    ::std::optional<float>                                                                      mMaxDistance;
+    ::std::optional<::Scripting::StrongTypedObjectHandle<::ScriptModuleMinecraft::ScriptActor>> mAttachedTo;
     // NOLINTEND
 
 public:

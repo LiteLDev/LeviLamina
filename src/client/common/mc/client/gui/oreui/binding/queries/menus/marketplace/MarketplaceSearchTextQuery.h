@@ -20,16 +20,18 @@ class MarketplaceSearchTextQuery : public ::OreUI::QueryBase<::OreUI::Marketplac
 public:
     // member variables
     // NOLINTBEGIN
-    ::ll::TypedStorage<8, 24, ::Bedrock::NotNullNonOwnerPtr<::MarketplaceSearchState>> mSearchState;
-    ::ll::TypedStorage<8, 200, ::OreUI::Property<::std::string, ::std::string>>        mSearchText;
-    ::ll::TypedStorage<8, 200, ::OreUI::Property<::std::string, ::std::string>>        mPlaceholderText;
-    ::ll::TypedStorage<8, 176, ::OreUI::Property<bool, bool>>                          mIsSearchActive;
-    ::ll::TypedStorage<8, 16, ::Bedrock::PubSub::Subscription>                         mTextChangedSubscription;
+    ::Bedrock::NotNullNonOwnerPtr<::MarketplaceSearchState> mSearchState;
+    ::OreUI::Property<::std::string, ::std::string>         mSearchText;
+    ::OreUI::Property<::std::string, ::std::string>         mPlaceholderText;
+    ::OreUI::Property<bool, bool>                           mIsSearchActive;
+    ::Bedrock::PubSub::Subscription                         mTextChangedSubscription;
     // NOLINTEND
 
 public:
-    // prevent constructor by default
-    MarketplaceSearchTextQuery();
+    // virtual functions
+    // NOLINTBEGIN
+    virtual ~MarketplaceSearchTextQuery() /*override*/ = default;
+    // NOLINTEND
 
 public:
     // member functions
@@ -40,9 +42,33 @@ public:
     // NOLINTEND
 
 public:
+    // prevent constructor by default
+    // NOLINTBEGIN
+    MarketplaceSearchTextQuery();
+    // NOLINTEND
+
+public:
     // constructor thunks
     // NOLINTBEGIN
-    MCNAPI void* $ctor(::OreUI::GameDependencies const& game);
+    MCNAPI void* $constructor(::OreUI::GameDependencies const& game);
+    // NOLINTEND
+
+public:
+    // destructor thunk
+    // NOLINTBEGIN
+#if defined(LL_PLAT_A)
+    MCNAPI void $destructor();
+#endif
+    // NOLINTEND
+
+public:
+    // vftables
+    // NOLINTBEGIN
+#if defined(LL_PLAT_A)
+    MCNAPI static void** $vftable();
+
+    MCNAPI static void** $vftableForPropertyObject();
+#endif
     // NOLINTEND
 };
 

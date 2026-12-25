@@ -6,6 +6,6 @@ struct OverflowTickComponent {
 public:
     // member variables
     // NOLINTBEGIN
-    ::ll::TypedStorage<8, 8, uint64> mAccumulatedTicks;
+    uint64 mAccumulatedTicks;
     // NOLINTEND
 };

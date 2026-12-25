@@ -2,13 +2,9 @@
 
 #include "mc/_HeaderOutputPredefine.h"
 
-// auto generated inclusion list
-#include "mc/deps/ecs/Optional.h"
-#include "mc/deps/ecs/ViewT.h"
-#include "mc/deps/ecs/strict/Include.h"
-
 // auto generated forward declare list
 // clang-format off
+#if !defined(LL_PLAT_A)
 class NavigationComponent;
 class StrictEntityContext;
 struct AABBShapeComponent;
@@ -20,12 +16,19 @@ struct FallDistanceComponent;
 struct LavaTravelFlagComponent;
 struct MobTravelComponent;
 struct StateVectorComponent;
+#endif
 struct TickingSystemWithInfo;
+#if !defined(LL_PLAT_A)
+template <typename T0, typename... T1> class ViewT;
+template <typename T0> class Optional;
+template <typename... T0> struct Include;
+#endif
 // clang-format on
 
 class LavaMoveSystem {
 public:
     // LavaMoveSystem inner types define
+#if !defined(LL_PLAT_A)
     using ViewType = ::ViewT<
         ::StrictEntityContext,
         ::Include<::LavaTravelFlagComponent>,
@@ -38,6 +41,7 @@ public:
         ::StateVectorComponent,
         ::Optional<::CanStandOnPowderSnowComponent const>,
         ::Optional<::CanStandOnPowderSnowFromEquipmentComponent const>>;
+#endif
 
 public:
     // static functions

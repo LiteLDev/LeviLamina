@@ -15,25 +15,41 @@ class MoveDefinition : public ::BehaviorDefinition {
 public:
     // member variables
     // NOLINTBEGIN
-    ::ll::TypedStorage<8, 32, ::std::string> mDirectionToMove;
-    ::ll::TypedStorage<8, 32, ::std::string> mDirectionToMoveId;
-    ::ll::TypedStorage<8, 32, ::std::string> mSecondDirectionToMove;
-    ::ll::TypedStorage<8, 32, ::std::string> mSecondDirectionToMoveId;
-    ::ll::TypedStorage<4, 4, int>            mNumberOfTicksToMove;
-    ::ll::TypedStorage<8, 32, ::std::string> mNumberOfTicksToMoveId;
+    ::std::string mDirectionToMove;
+    ::std::string mDirectionToMoveId;
+    ::std::string mSecondDirectionToMove;
+    ::std::string mSecondDirectionToMoveId;
+    int           mNumberOfTicksToMove;
+    ::std::string mNumberOfTicksToMoveId;
     // NOLINTEND
 
 public:
     // virtual functions
     // NOLINTBEGIN
     virtual void load(::Json::Value value, ::BehaviorFactory const& factory) /*override*/;
+
+    virtual ~MoveDefinition() /*override*/ = default;
+    // NOLINTEND
+
+public:
+    // destructor thunk
+    // NOLINTBEGIN
+#if defined(LL_PLAT_A)
+    MCNAPI void $destructor();
+#endif
     // NOLINTEND
 
 public:
     // virtual function thunks
     // NOLINTBEGIN
     MCNAPI void $load(::Json::Value value, ::BehaviorFactory const& factory);
+    // NOLINTEND
 
-
+public:
+    // vftables
+    // NOLINTBEGIN
+#if defined(LL_PLAT_A)
+    MCNAPI static void** $vftable();
+#endif
     // NOLINTEND
 };

@@ -10,20 +10,54 @@ struct ClientboundMatchmakingStatePacketPayload {
 public:
     // member variables
     // NOLINTBEGIN
-    ::ll::TypedStorage<1, 1, ::MatchmakingState>                          mState;
-    ::ll::TypedStorage<8, 32, ::std::string>                              mDestinationName;
-    ::ll::TypedStorage<8, 56, ::std::optional<::MatchmakingStateOptions>> mOptions;
+    ::MatchmakingState                         mState;
+    ::std::string                              mDestinationName;
+    ::std::optional<::MatchmakingStateOptions> mOptions;
     // NOLINTEND
 
 public:
     // member functions
     // NOLINTBEGIN
+    MCNAPI ClientboundMatchmakingStatePacketPayload(::ClientboundMatchmakingStatePacketPayload const&);
+
+#if !defined(LL_PLAT_A)
     MCNAPI ~ClientboundMatchmakingStatePacketPayload();
+
+    MCNAPI ::ClientboundMatchmakingStatePacketPayload& operator=(::ClientboundMatchmakingStatePacketPayload const&);
+#endif
+    // NOLINTEND
+
+public:
+    // special member functions without symbols
+    // NOLINTBEGIN
+    ClientboundMatchmakingStatePacketPayload() = default;
+
+    ClientboundMatchmakingStatePacketPayload(
+        ::MatchmakingState,
+        ::std::string const&,
+        ::std::optional<::MatchmakingStateOptions>
+    );
+    // NOLINTEND
+
+public:
+    // prevent constructor by default
+    // NOLINTBEGIN
+#if defined(LL_PLAT_A)
+    ClientboundMatchmakingStatePacketPayload& operator=(ClientboundMatchmakingStatePacketPayload const&);
+#endif
+    // NOLINTEND
+
+public:
+    // constructor thunks
+    // NOLINTBEGIN
+    MCNAPI void* $constructor(::ClientboundMatchmakingStatePacketPayload const&);
     // NOLINTEND
 
 public:
     // destructor thunk
     // NOLINTBEGIN
-    MCNAPI void $dtor();
+#if !defined(LL_PLAT_A)
+    MCNAPI void $destructor();
+#endif
     // NOLINTEND
 };

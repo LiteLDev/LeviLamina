@@ -5,12 +5,8 @@
 // auto generated inclusion list
 #include "mc/deps/audio/SoundPauseSource.h"
 #include "mc/deps/audio/SoundSystemBase.h"
-#include "mc/deps/audio/fmod/FileSystemFMOD.h"
-#include "mc/deps/audio/fmod/SoundInstanceListFMOD.h"
-#include "mc/deps/audio/fmod/SoundLoaderFMOD.h"
 #include "mc/deps/core/file/PathBuffer.h"
 #include "mc/deps/core/sound/SoundFormat.h"
-#include "mc/deps/core/utility/Owner.h"
 #include "mc/deps/core/utility/UniqueOwnerPointer.h"
 #include "mc/deps/game_refs/WeakRef.h"
 
@@ -24,14 +20,6 @@ class SoundCacheFMOD;
 class SoundCacheKeyFMOD;
 class SoundEvent;
 class SoundItem;
-struct LoopingSoundAttributes;
-struct LoopingSoundState;
-struct PlayMusicOptions;
-struct PlaySoundOptions;
-struct PlayingSoundAttributes;
-struct SoundInstanceProperties;
-struct SoundLoadTask;
-struct SoundSystemGUID;
 namespace Audio { class IAudioAssetProvider; }
 namespace Audio { class IStreamableAudioAsset; }
 namespace Audio { class OnlineAudioStream; }
@@ -42,6 +30,14 @@ namespace FMOD { class Channel; }
 namespace FMOD { class ChannelGroup; }
 namespace FMOD { class Sound; }
 namespace FMOD { class System; }
+struct LoopingSoundAttributes;
+struct LoopingSoundState;
+struct PlayMusicOptions;
+struct PlaySoundOptions;
+struct PlayingSoundAttributes;
+struct SoundInstanceProperties;
+struct SoundLoadTask;
+struct SoundSystemGUID;
 // clang-format on
 
 class SoundSystemFMOD : public ::SoundSystemBase {
@@ -52,69 +48,73 @@ public:
     // clang-format on
 
     // SoundSystemFMOD inner types define
+    using LockType = ::std::mutex;
+
     struct StreamInfo {
     public:
         // member variables
         // NOLINTBEGIN
-        ::ll::TypedStorage<8, 8, ::FMOD::Channel*>      mChannel;
-        ::ll::TypedStorage<8, 8, ::FMOD::Sound*>        mSound;
-        ::ll::TypedStorage<8, 8, uint64>                mHandle;
-        ::ll::TypedStorage<4, 4, int>                   mByteDepth;
-        ::ll::TypedStorage<4, 4, int>                   mChannels;
-        ::ll::TypedStorage<4, 4, int>                   mSamplingRate;
-        ::ll::TypedStorage<4, 4, int>                   mDecodeBufferSize;
-        ::ll::TypedStorage<8, 24, ::std::vector<float>> mSwapBuffer;
-        ::ll::TypedStorage<8, 80, ::std::mutex>         mDataLock;
-        ::ll::TypedStorage<4, 4, uint>                  mWriteCursor;
-        ::ll::TypedStorage<4, 4, uint>                  mReadCursor;
-        ::ll::TypedStorage<8, 24, ::std::vector<float>> mData;
-        ::ll::TypedStorage<1, 1, bool>                  mHasReceivedAllData;
-        ::ll::TypedStorage<4, 4, float>                 mVolumeOnPause;
+        ::FMOD::Channel*     mChannel;
+        ::FMOD::Sound*       mSound;
+        uint64               mHandle;
+        int                  mByteDepth;
+        int                  mChannels;
+        int                  mSamplingRate;
+        int                  mDecodeBufferSize;
+        ::std::vector<float> mSwapBuffer;
+        ::std::mutex         mDataLock;
+        uint                 mWriteCursor;
+        uint                 mReadCursor;
+        ::std::vector<float> mData;
+        bool                 mHasReceivedAllData;
+        float                mVolumeOnPause;
+        // NOLINTEND
+
+    public:
+        // special member functions without symbols
+        // NOLINTBEGIN
+        StreamInfo(uint64, int, int, int, int);
+        // NOLINTEND
+
+    public:
+        // prevent constructor by default
+        // NOLINTBEGIN
+        StreamInfo();
         // NOLINTEND
     };
-
-    using LockType = ::std::mutex;
 
 public:
     // member variables
     // NOLINTBEGIN
-    ::ll::TypedStorage<8, 8, ::FMOD::System*>           mSystem;
-    ::ll::TypedStorage<8, 32, ::Bedrock::Owner<uint64>> mSoundUniqueID;
-    ::ll::TypedStorage<8, 40, ::SoundInstanceListFMOD>  mActiveSounds;
-    ::ll::TypedStorage<8, 64, ::std::unordered_map<uint64, ::std::unique_ptr<::SoundSystemFMOD::StreamInfo>>>
-                                                                                mStreamingSounds;
-    ::ll::TypedStorage<8, 8, uint64>                                            mLoopingSoundUniqueID;
-    ::ll::TypedStorage<8, 8, uint64>                                            mStreamingSoundUniqueID;
-    ::ll::TypedStorage<1, 1, bool>                                              mEnabled;
-    ::ll::TypedStorage<8, 8, ::FMOD::ChannelGroup*>                             mPrimaryChannelGroup;
-    ::ll::TypedStorage<8, 8, ::FMOD::ChannelGroup*>                             mSoundChannelGroup;
-    ::ll::TypedStorage<8, 8, ::FMOD::ChannelGroup*>                             mMusicChannelGroup;
-    ::ll::TypedStorage<8, 8, ::FMOD::ChannelGroup*>                             mTTSChannelGroup;
-    ::ll::TypedStorage<8, 16, ::std::map<::std::string, ::FMOD::ChannelGroup*>> mSoundCategoryChannelGroups;
-    ::ll::TypedStorage<1, 1, ::FileSystemFMOD>                                  mFileSystem;
-    ::ll::TypedStorage<8, 16, ::gsl::not_null<::std::shared_ptr<::FMODSoundReleaseQueue>> const> mSoundReleaseQueue;
-    ::ll::TypedStorage<8, 8, ::gsl::not_null<::std::unique_ptr<::SoundCacheFMOD>> const>         mSoundCache;
-    ::ll::TypedStorage<8, 8, ::ResourceLoader&>                                                  mResourceLoader;
-    ::ll::TypedStorage<8, 16, ::gsl::not_null<::Bedrock::UniqueOwnerPointer<::Audio::IAudioAssetProvider const>> const>
-                                                                      mAudioAssetProvider;
-    ::ll::TypedStorage<8, 144, ::SoundLoaderFMOD>                     mSoundLoader;
-    ::ll::TypedStorage<8, 32, ::Core::PathBuffer<::std::string>>      mDataUrl;
-    ::ll::TypedStorage<8, 8, uint64>                                  mThreadMask;
-    ::ll::TypedStorage<8, 64, ::std::function<void(::SoundLoadTask)>> mAsyncLoad;
-    ::ll::TypedStorage<4, 4, float>                                   mEvictionStatTimer;
-    ::ll::TypedStorage<8, 8, uint64>                                  mCurrentEvictionRate;
+    ::FMOD::System*                                                                mSystem;
+    ::ll::UntypedStorage<8, 32>                                                    mSoundUniqueID;
+    ::ll::UntypedStorage<8, LL_PLATVAL_SC(176, 40)>                                mActiveSounds;
+    ::std::unordered_map<uint64, ::std::unique_ptr<::SoundSystemFMOD::StreamInfo>> mStreamingSounds;
+    uint64                                                                         mLoopingSoundUniqueID;
+    uint64                                                                         mStreamingSoundUniqueID;
+    bool                                                                           mEnabled;
+    ::FMOD::ChannelGroup*                                                          mPrimaryChannelGroup;
+    ::FMOD::ChannelGroup*                                                          mSoundChannelGroup;
+    ::FMOD::ChannelGroup*                                                          mMusicChannelGroup;
+    ::FMOD::ChannelGroup*                                                          mTTSChannelGroup;
+    ::std::map<::std::string, ::FMOD::ChannelGroup*>                               mSoundCategoryChannelGroups;
+    ::ll::UntypedStorage<1, 1>                                                     mFileSystem;
+    ::gsl::not_null<::std::shared_ptr<::FMODSoundReleaseQueue>> const              mSoundReleaseQueue;
+    ::gsl::not_null<::std::unique_ptr<::SoundCacheFMOD>> const                     mSoundCache;
+    ::ResourceLoader&                                                              mResourceLoader;
+    ::gsl::not_null<::Bedrock::UniqueOwnerPointer<::Audio::IAudioAssetProvider const>> const mAudioAssetProvider;
+    ::ll::UntypedStorage<8, LL_PLATVAL_SC(96, 144)>                                          mSoundLoader;
+    ::Core::PathBuffer<::std::string>                                                        mDataUrl;
+    uint64                                                                                   mThreadMask;
+    ::std::function<void(::SoundLoadTask)>                                                   mAsyncLoad;
+    float                                                                                    mEvictionStatTimer;
+    uint64                                                                                   mCurrentEvictionRate;
     // NOLINTEND
-
-public:
-    // prevent constructor by default
-    SoundSystemFMOD& operator=(SoundSystemFMOD const&);
-    SoundSystemFMOD(SoundSystemFMOD const&);
-    SoundSystemFMOD();
 
 public:
     // virtual functions
     // NOLINTBEGIN
-    virtual ~SoundSystemFMOD() /*override*/ = default;
+    virtual ~SoundSystemFMOD() /*override*/;
 
     virtual bool preinit() /*override*/;
 
@@ -130,9 +130,21 @@ public:
 
     virtual void mute(bool muted) /*override*/;
 
-    virtual bool addListener(int const handle) /*override*/;
+#if defined(LL_PLAT_C)
+    virtual bool addListener(int handle) /*override*/;
+#endif
 
+#if defined(LL_PLAT_A)
+    virtual bool addListener(int const handle) /*override*/;
+#endif
+
+#if defined(LL_PLAT_C)
+    virtual void removeListener(int handle) /*override*/;
+#endif
+
+#if defined(LL_PLAT_A)
     virtual void removeListener(int const handle) /*override*/;
+#endif
 
     virtual void setMainVolume(float vol) /*override*/;
 
@@ -177,9 +189,15 @@ public:
 
     virtual void pause(::ServerSoundHandle serverSoundHandle, ::SoundPauseSource source) /*override*/;
 
+#if defined(LL_PLAT_A)
+    virtual void resume(::ServerSoundHandle serverSoundHandle, ::SoundPauseSource source) /*override*/;
+#endif
+
     virtual void pause(uint64 soundHandle, ::SoundPauseSource source) /*override*/;
 
+#if defined(LL_PLAT_C)
     virtual void resume(::ServerSoundHandle serverSoundHandle, ::SoundPauseSource source) /*override*/;
+#endif
 
     virtual void resume(uint64 soundHandle, ::SoundPauseSource source) /*override*/;
 
@@ -292,14 +310,32 @@ public:
 
     virtual bool isPlayingSound(uint64 handle) const /*override*/;
 
+#if defined(LL_PLAT_A)
+    virtual bool isSoundActive(uint64 handle) const /*override*/;
+#endif
+
     virtual bool isPlayingSound(::Core::Path const& soundPath) const /*override*/;
 
     virtual bool isPlayingSound(::ServerSoundHandle serverSoundHandle) const /*override*/;
 
+#if defined(LL_PLAT_C)
     virtual bool isSoundActive(uint64 handle) const /*override*/;
+#endif
 
     virtual bool wasSoundStoppedExplicitly(::ServerSoundHandle serverSoundHandle) const /*override*/;
 
+#if defined(LL_PLAT_C)
+    virtual uint64 registerLoop(
+        ::SoundItem const&                          soundItem,
+        ::std::weak_ptr<::SoundEvent>               soundEvent,
+        ::std::string const&                        eventName,
+        ::std::function<void(::LoopingSoundState&)> getSoundState,
+        float                                       fadeInDuration,
+        float                                       fadeOutDuration
+    ) /*override*/;
+#endif
+
+#if defined(LL_PLAT_A)
     virtual uint64 registerLoop(
         ::SoundItem const&                          soundItem,
         ::std::weak_ptr<::SoundEvent> const         soundEvent,
@@ -308,6 +344,7 @@ public:
         float                                       fadeInDuration,
         float                                       fadeOutDuration
     ) /*override*/;
+#endif
 
     virtual void unregisterLoop(uint64 handle, bool hard) /*override*/;
 
@@ -400,16 +437,16 @@ public:
     );
 
     MCNAPI void _loadSoundAsync(
-        ::SoundItem const&                     soundItem,
-        ::SoundCacheKeyFMOD                    soundCacheKey,
-        ::std::weak_ptr<::DiskSoundSourceFMOD> weakSoundSource
-    );
-
-    MCNAPI void _loadSoundAsync(
         ::Core::Path const&                               soundPath,
         ::std::unique_ptr<::Audio::IStreamableAudioAsset> streamableAudioAsset,
         ::SoundCacheKeyFMOD                               soundCacheKey,
         ::std::weak_ptr<::DiskSoundSourceFMOD>            weakSoundSource
+    );
+
+    MCNAPI void _loadSoundAsync(
+        ::SoundItem const&                     soundItem,
+        ::SoundCacheKeyFMOD                    soundCacheKey,
+        ::std::weak_ptr<::DiskSoundSourceFMOD> weakSoundSource
     );
 
     MCNAPI uint64 _playAt(
@@ -450,15 +487,31 @@ public:
     // NOLINTEND
 
 public:
+    // prevent constructor by default
+    // NOLINTBEGIN
+    SoundSystemFMOD& operator=(SoundSystemFMOD const&);
+    SoundSystemFMOD();
+    SoundSystemFMOD(SoundSystemFMOD const&);
+    // NOLINTEND
+
+public:
     // constructor thunks
     // NOLINTBEGIN
-    MCNAPI void* $ctor(
+    MCNAPI void* $constructor(
         ::ResourceLoader&                                     resourceLoader,
         ::std::unique_ptr<::Audio::IAudioAssetProvider const> audioAssetProvider,
         ::Core::Path const&                                   tempFolderPath,
         ::Core::Path const&                                   dataUrl,
         uint64                                                threadMask
     );
+    // NOLINTEND
+
+public:
+    // destructor thunk
+    // NOLINTBEGIN
+#if defined(LL_PLAT_A)
+    MCNAPI void $destructor();
+#endif
     // NOLINTEND
 
 public:
@@ -470,17 +523,29 @@ public:
 
     MCNAPI void $destroy();
 
-    MCAPI void $setOutputDevice(::SoundSystemGUID& outputDevice);
+    LL_PLATVAL_SC(MCNAPI, MCAPI) void $setOutputDevice(::SoundSystemGUID& outputDevice);
 
     MCNAPI void $setAsyncLoadFunction(::std::function<void(::SoundLoadTask)> asyncLoad);
 
-    MCAPI void $enable(bool status);
+    LL_PLATVAL_SC(MCNAPI, MCAPI) void $enable(bool status);
 
     MCNAPI void $mute(bool muted);
 
-    MCNAPI bool $addListener(int const handle);
+#if defined(LL_PLAT_C)
+    MCNAPI bool $addListener(int handle);
+#endif
 
+#if defined(LL_PLAT_A)
+    MCNAPI bool $addListener(int const handle);
+#endif
+
+#if defined(LL_PLAT_C)
+    MCNAPI void $removeListener(int handle);
+#endif
+
+#if defined(LL_PLAT_A)
     MCNAPI void $removeListener(int const handle);
+#endif
 
     MCNAPI void $setMainVolume(float vol);
 
@@ -525,9 +590,15 @@ public:
 
     MCNAPI void $pause(::ServerSoundHandle serverSoundHandle, ::SoundPauseSource source);
 
+#if defined(LL_PLAT_A)
+    MCNAPI void $resume(::ServerSoundHandle serverSoundHandle, ::SoundPauseSource source);
+#endif
+
     MCNAPI void $pause(uint64 soundHandle, ::SoundPauseSource source);
 
+#if defined(LL_PLAT_C)
     MCNAPI void $resume(::ServerSoundHandle serverSoundHandle, ::SoundPauseSource source);
+#endif
 
     MCNAPI void $resume(uint64 soundHandle, ::SoundPauseSource source);
 
@@ -617,36 +688,36 @@ public:
 
     MCNAPI ::std::string $getCurrentlyPlayingEventName() const;
 
-    MCAPI void $update(float elapsedTime);
-
-    MCNAPI void $playSound(
-        float                 x,
-        float                 y,
-        float                 z,
-        float                 volume,
-        float                 pitch,
-        ::FMOD::ChannelGroup* channelGroup,
-        ::FMOD::Channel*&     channel,
-        ::FMOD::Sound*&       soundToPlay,
-        bool                  is3D,
-        float                 minDistance,
-        float                 maxDistance,
-        bool                  useLegacyMaxDistance,
-        int                   loopCount
-    );
-
-    MCNAPI ::FMOD::Sound* $getFirstSubSound(::std::shared_ptr<::FMOD::Sound> const& sound) const;
+    LL_PLATVAL_SC(MCNAPI, MCAPI) void $update(float elapsedTime);
 
     MCNAPI bool $isPlayingSound(uint64 handle) const;
+
+#if defined(LL_PLAT_A)
+    MCNAPI bool $isSoundActive(uint64 handle) const;
+#endif
 
     MCNAPI bool $isPlayingSound(::Core::Path const& soundPath) const;
 
     MCNAPI bool $isPlayingSound(::ServerSoundHandle serverSoundHandle) const;
 
+#if defined(LL_PLAT_C)
     MCNAPI bool $isSoundActive(uint64 handle) const;
+#endif
 
     MCNAPI bool $wasSoundStoppedExplicitly(::ServerSoundHandle serverSoundHandle) const;
 
+#if defined(LL_PLAT_C)
+    MCNAPI uint64 $registerLoop(
+        ::SoundItem const&                          soundItem,
+        ::std::weak_ptr<::SoundEvent>               soundEvent,
+        ::std::string const&                        eventName,
+        ::std::function<void(::LoopingSoundState&)> getSoundState,
+        float                                       fadeInDuration,
+        float                                       fadeOutDuration
+    );
+#endif
+
+#if defined(LL_PLAT_A)
     MCNAPI uint64 $registerLoop(
         ::SoundItem const&                          soundItem,
         ::std::weak_ptr<::SoundEvent> const         soundEvent,
@@ -655,6 +726,7 @@ public:
         float                                       fadeInDuration,
         float                                       fadeOutDuration
     );
+#endif
 
     MCNAPI void $unregisterLoop(uint64 handle, bool hard);
 
@@ -704,7 +776,7 @@ public:
 
     MCNAPI void $playRawUISoundStream(uint64 handle);
 
-    MCAPI void $pauseRawUISoundStream(uint64 handle);
+    LL_PLATVAL_SC(MCNAPI, MCAPI) void $pauseRawUISoundStream(uint64 handle);
 
     MCNAPI void $feedRawUISoundStream(uint64 handle, int samples, float** pcm, int channels);
 
@@ -723,15 +795,13 @@ public:
     MCNAPI void $_destroySystem();
 
     MCNAPI void $_updateListenerAttributes();
+    // NOLINTEND
 
-    MCNAPI void $_setPositionalAttributes(
-        ::FMOD::Channel* channel,
-        ::FMOD::Sound*   sound,
-        ::FMOD::Sound*   soundToPlay,
-        float            x,
-        float            y,
-        float            z,
-        float            volume
-    );
+public:
+    // vftables
+    // NOLINTBEGIN
+#if defined(LL_PLAT_A)
+    MCNAPI static void** $vftable();
+#endif
     // NOLINTEND
 };

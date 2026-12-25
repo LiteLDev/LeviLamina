@@ -8,13 +8,14 @@ namespace Scripting { struct EnumBinding; }
 // clang-format on
 
 namespace ScriptModuleGameTest {
+
 // functions
 // NOLINTBEGIN
-MCNAPI ::Scripting::EnumBinding bindLookDurationEnumV1();
-
 MCNAPI ::Scripting::EnumBinding bindPersonaArmSize();
 
 MCNAPI ::Scripting::EnumBinding bindPersonaPieceType();
+
+MCNAPI ::Scripting::EnumBinding bindLookDurationEnumV1();
 // NOLINTEND
 
 } // namespace ScriptModuleGameTest

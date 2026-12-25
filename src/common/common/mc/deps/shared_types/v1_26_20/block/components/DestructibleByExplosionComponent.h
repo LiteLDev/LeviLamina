@@ -21,19 +21,24 @@ public:
     public:
         // member variables
         // NOLINTBEGIN
-        ::ll::TypedStorage<4, 4, float> mResistance;
+        float mResistance;
+        // NOLINTEND
+
+    public:
+        // member functions
+        // NOLINTBEGIN
+#if defined(LL_PLAT_A)
+        MCNAPI bool operator==(
+            ::SharedTypes::v1_26_20::BlockDefinition::DestructibleByExplosionComponent::DetailedResistance const& value
+        ) const;
+#endif
         // NOLINTEND
     };
 
 public:
     // member variables
     // NOLINTBEGIN
-    ::ll::TypedStorage<
-        4,
-        8,
-        ::std::variant<
-            bool,
-            ::SharedTypes::v1_26_20::BlockDefinition::DestructibleByExplosionComponent::DetailedResistance>>
+    ::std::variant<bool, ::SharedTypes::v1_26_20::BlockDefinition::DestructibleByExplosionComponent::DetailedResistance>
         mResistanceValue;
     // NOLINTEND
 
@@ -46,9 +51,11 @@ public:
 public:
     // static variables
     // NOLINTBEGIN
+#if !defined(LL_PLAT_A)
     MCNAPI static ::std::string_view const& ExplosionResistanceId();
+#endif
 
-    MCNAPI static ::std::string_view const& NameId();
+    LL_PLATVAL_CA(MCAPI, MCNAPI) static ::std::string_view const& NameId();
     // NOLINTEND
 };
 

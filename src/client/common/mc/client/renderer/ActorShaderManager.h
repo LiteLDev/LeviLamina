@@ -17,22 +17,22 @@ class ResourceLocation;
 class ScreenContext;
 class Vec2;
 class Vec4;
-struct Brightness;
-struct BrightnessPair;
-struct TextureUVCoordinateSet;
 namespace LightPropagation { class LightVolumeManager; }
 namespace mce { class ActorConstants; }
 namespace mce { class Color; }
 namespace mce { class RenderContext; }
+struct Brightness;
+struct BrightnessPair;
+struct TextureUVCoordinateSet;
 // clang-format on
 
 class ActorShaderManager {
 public:
     // member variables
     // NOLINTBEGIN
-    ::ll::TypedStorage<8, 16, ::mce::MaterialPtr> mEntityMaterial;
-    ::ll::TypedStorage<8, 16, ::mce::MaterialPtr> mTransparentEntityMaterial;
-    ::ll::TypedStorage<8, 16, ::mce::MaterialPtr> mStaticMaterial;
+    ::mce::MaterialPtr mEntityMaterial;
+    ::mce::MaterialPtr mTransparentEntityMaterial;
+    ::mce::MaterialPtr mStaticMaterial;
     // NOLINTEND
 
 public:
@@ -46,11 +46,35 @@ public:
 public:
     // member functions
     // NOLINTBEGIN
+#if defined(LL_PLAT_A)
+    MCNAPI ActorShaderManager();
+#endif
+
     MCNAPI ::mce::MaterialPtr& getEntityMaterial();
 
     MCNAPI ::mce::MaterialPtr& getStaticMaterial();
 
     MCNAPI ::mce::MaterialPtr& getTransparentEntityMaterial();
+
+#if defined(LL_PLAT_A)
+    MCNAPI void setEntityConstantsNonStatic(
+        ::mce::ActorConstants& entityConstants,
+        ::mce::RenderContext&  renderContext,
+        ::mce::Color const&    tileLightColor,
+        ::Vec2 const&          tileLightColorUV,
+        ::glm::vec4 const&     blockLightColor,
+        ::mce::Color const&    overlay,
+        ::mce::Color const&    changeColor,
+        ::mce::Color const&    changeColor2,
+        ::mce::Color const&    glintColor,
+        ::Vec2 const&          glintUVScale,
+        ::Vec4 const&          uvAnim,
+        float                  uvOffset1,
+        float                  uvOffset2,
+        float                  uvRot1,
+        float                  uvRot2
+    ) const;
+#endif
 
     MCNAPI void setupFoilShaderParameters(
         ::ScreenContext&                    screenContext,
@@ -65,7 +89,8 @@ public:
         bool                                allowOverlay
     ) const;
 
-    MCAPI void setupShaderParameters(
+    LL_PLATVAL_SC(MCNAPI, MCAPI)
+    void setupShaderParameters(
         ::ScreenContext&          screenContext,
         ::BaseActorRenderContext& entityContext,
         ::Actor&                  actor,
@@ -74,9 +99,18 @@ public:
     // NOLINTEND
 
 public:
+    // special member functions without symbols
+    // NOLINTBEGIN
+#if defined(LL_PLAT_C)
+    ActorShaderManager() = default;
+#endif
+    // NOLINTEND
+
+public:
     // static functions
     // NOLINTBEGIN
-    MCAPI static void setEntityConstants(
+    LL_PLATVAL_SC(MCNAPI, MCAPI)
+    static void setEntityConstants(
         ::mce::ActorConstants& entityConstants,
         ::mce::RenderContext&  renderContext,
         ::mce::Color const&    tileLightColor,
@@ -94,8 +128,6 @@ public:
         float                  uvRot2
     );
 
-    MCNAPI static void setupFoilShaderParameters(::ScreenContext& screenContext, ::TextureUVCoordinateSet const& icon);
-
     MCNAPI static void setupFoilShaderParameters(
         ::ScreenContext&    screenContext,
         ::mce::Color const& overlay,
@@ -104,57 +136,10 @@ public:
         ::Vec2 const&       uvScale
     );
 
-    MCAPI static void setupShaderParameters(
-        ::ScreenContext&    screenContext,
-        ::mce::Color const& overlay,
-        ::mce::Color const& changeColor,
-        ::mce::Color const& changeColor2
-    );
+    MCNAPI static void setupFoilShaderParameters(::ScreenContext& screenContext, ::TextureUVCoordinateSet const& icon);
 
-    MCAPI static void setupShaderParameters(
-        ::ScreenContext&          screenContext,
-        ::BaseActorRenderContext& entityContext,
-        ::Actor&                  actor,
-        ::mce::Color const&       overlay,
-        float,
-        ::Vec4 const& uvAnim
-    );
-
-    MCAPI static void setupShaderParameters(
-        ::ScreenContext&          screenContext,
-        ::BaseActorRenderContext& entityContext,
-        ::Actor&                  actor,
-        ::mce::Color const&       overlay,
-        float,
-        ::Brightness                        lightEmission,
-        ::std::optional<::glm::vec3> const& lightEmissionColor
-    );
-
-    MCAPI static void setupShaderParameters(
-        ::ScreenContext&          screenContext,
-        ::BaseActorRenderContext& entityContext,
-        ::Actor&                  entity,
-        ::mce::Color const&       overlay,
-        ::mce::Color const&       tintColor,
-        ::mce::Color const&       tintColor2,
-        float,
-        ::Brightness                        lightEmission,
-        ::std::optional<::glm::vec3> const& lightEmissionColor
-    );
-
-    MCAPI static void setupShaderParameters(
-        ::ScreenContext&        screenContext,
-        ::BlockSource&          source,
-        ::BrightnessPair const& lightColorUV,
-        ::glm::vec4 const&      blockLightColor,
-        float,
-        bool            ignoreLighting,
-        ::LightTexture& lightTexture,
-        ::Vec2 const&   uvScale,
-        ::Vec4 const&   uvAnim
-    );
-
-    MCAPI static void setupShaderParameters(
+    LL_PLATVAL_SC(MCNAPI, MCAPI)
+    static void setupShaderParameters(
         ::ScreenContext&          screenContext,
         ::BaseActorRenderContext& entityContext,
         ::Actor&                  entity,
@@ -167,50 +152,8 @@ public:
         bool isEnchanted
     );
 
-    MCAPI static void setupShaderParameters(
-        ::ScreenContext&                                               screenContext,
-        ::BlockSource&                                                 source,
-        ::BlockPos const&                                              pos,
-        float                                                          a,
-        bool                                                           ignoreLighting,
-        ::LightTexture&                                                lightTexture,
-        ::std::weak_ptr<::LightPropagation::LightVolumeManager> const& lightVolumeManager,
-        ::Vec2 const&                                                  uvScale,
-        ::Vec4 const&                                                  uvAnim,
-        ::shaderpacking::BlockLightingFlags                            flags
-    );
-
-    MCAPI static void setupShaderParameters(
-        ::ScreenContext&    screenContext,
-        ::mce::Color const& overlay,
-        ::mce::Color const& changeColor,
-        ::mce::Color const& changeColor2,
-        ::mce::Color const& glintColor,
-        float               uvOffset1,
-        float               uvOffset2,
-        float               uvRot1,
-        float               uvRot2,
-        ::Vec2 const&       glintUVScale,
-        ::Vec4 const&       uvAnim,
-        float
-    );
-
-    MCAPI static void setupShaderParameters(
-        ::ScreenContext&    screenContext,
-        ::BlockSource&      source,
-        ::BlockPos const&   pos,
-        ::mce::Color const& changeColor,
-        ::mce::Color const& changeColor2,
-        float,
-        ::LightTexture&                                                lightTexture,
-        ::std::weak_ptr<::LightPropagation::LightVolumeManager> const& lightVolumeManager,
-        ::Vec2 const&                                                  uvScale,
-        bool                                                           ignoreLighting,
-        ::Brightness                                                   lightEmission,
-        ::std::optional<::glm::vec3> const&                            lightEmissionColor
-    );
-
-    MCAPI static void setupShaderParameters(
+    LL_PLATVAL_SC(MCNAPI, MCAPI)
+    static void setupShaderParameters(
         ::ScreenContext&                    screenContext,
         ::BaseActorRenderContext&           entityContext,
         ::Actor&                            entity,
@@ -228,6 +171,117 @@ public:
         ::Brightness                        lightEmission,
         ::std::optional<::glm::vec3> const& lightEmissionColor
     );
+
+    LL_PLATVAL_SC(MCNAPI, MCAPI)
+    static void setupShaderParameters(
+        ::ScreenContext&          screenContext,
+        ::BaseActorRenderContext& entityContext,
+        ::Actor&                  entity,
+        ::mce::Color const&       overlay,
+        ::mce::Color const&       tintColor,
+        ::mce::Color const&       tintColor2,
+        float,
+        ::Brightness                        lightEmission,
+        ::std::optional<::glm::vec3> const& lightEmissionColor
+    );
+
+    LL_PLATVAL_SC(MCNAPI, MCAPI)
+    static void setupShaderParameters(
+        ::ScreenContext&          screenContext,
+        ::BaseActorRenderContext& entityContext,
+        ::Actor&                  actor,
+        ::mce::Color const&       overlay,
+        float,
+        ::Vec4 const& uvAnim
+    );
+
+    LL_PLATVAL_SC(MCNAPI, MCAPI)
+    static void setupShaderParameters(
+        ::ScreenContext&          screenContext,
+        ::BaseActorRenderContext& entityContext,
+        ::Actor&                  actor,
+        ::mce::Color const&       overlay,
+        float,
+        ::Brightness                        lightEmission,
+        ::std::optional<::glm::vec3> const& lightEmissionColor
+    );
+
+    LL_PLATVAL_SC(MCNAPI, MCAPI)
+    static void setupShaderParameters(
+        ::ScreenContext&    screenContext,
+        ::BlockSource&      source,
+        ::BlockPos const&   pos,
+        ::mce::Color const& changeColor,
+        ::mce::Color const& changeColor2,
+        float,
+        ::LightTexture&                                                lightTexture,
+        ::std::weak_ptr<::LightPropagation::LightVolumeManager> const& lightVolumeManager,
+        ::Vec2 const&                                                  uvScale,
+        bool                                                           ignoreLighting,
+        ::Brightness                                                   lightEmission,
+        ::std::optional<::glm::vec3> const&                            lightEmissionColor
+    );
+
+    LL_PLATVAL_SC(MCNAPI, MCAPI)
+    static void setupShaderParameters(
+        ::ScreenContext&                                               screenContext,
+        ::BlockSource&                                                 source,
+        ::BlockPos const&                                              pos,
+        float                                                          a,
+        bool                                                           ignoreLighting,
+        ::LightTexture&                                                lightTexture,
+        ::std::weak_ptr<::LightPropagation::LightVolumeManager> const& lightVolumeManager,
+        ::Vec2 const&                                                  uvScale,
+        ::Vec4 const&                                                  uvAnim,
+        ::shaderpacking::BlockLightingFlags                            flags
+    );
+
+    LL_PLATVAL_SC(MCNAPI, MCAPI)
+    static void setupShaderParameters(
+        ::ScreenContext&        screenContext,
+        ::BlockSource&          source,
+        ::BrightnessPair const& lightColorUV,
+        ::glm::vec4 const&      blockLightColor,
+        float,
+        bool            ignoreLighting,
+        ::LightTexture& lightTexture,
+        ::Vec2 const&   uvScale,
+        ::Vec4 const&   uvAnim
+    );
+
+    LL_PLATVAL_SC(MCNAPI, MCAPI)
+    static void setupShaderParameters(
+        ::ScreenContext&    screenContext,
+        ::mce::Color const& overlay,
+        ::mce::Color const& changeColor,
+        ::mce::Color const& changeColor2
+    );
+
+    LL_PLATVAL_SC(MCNAPI, MCAPI)
+    static void setupShaderParameters(
+        ::ScreenContext&    screenContext,
+        ::mce::Color const& overlay,
+        ::mce::Color const& changeColor,
+        ::mce::Color const& changeColor2,
+        ::mce::Color const& glintColor,
+        float               uvOffset1,
+        float               uvOffset2,
+        float               uvRot1,
+        float               uvRot2,
+        ::Vec2 const&       glintUVScale,
+        ::Vec4 const&       uvAnim,
+        float
+    );
+
+#if defined(LL_PLAT_A)
+    MCNAPI static void setupShaderParameters(
+        ::ScreenContext&    screenContext,
+        float               br,
+        ::mce::Color const& overlayColor,
+        bool                dimensionHasCeiling,
+        bool                useHostInjectedLight
+    );
+#endif
     // NOLINTEND
 
 public:
@@ -239,15 +293,23 @@ public:
     // NOLINTEND
 
 public:
+    // constructor thunks
+    // NOLINTBEGIN
+#if defined(LL_PLAT_A)
+    MCNAPI void* $constructor();
+#endif
+    // NOLINTEND
+
+public:
     // destructor thunk
     // NOLINTBEGIN
-    MCNAPI void $dtor();
+    MCNAPI void $destructor();
     // NOLINTEND
 
 public:
     // virtual function thunks
     // NOLINTBEGIN
-    MCAPI ::mce::Color $_getOverlayColor(::Actor& actor, float a) const;
+    LL_PLATVAL_SC(MCNAPI, MCAPI)::mce::Color $_getOverlayColor(::Actor& actor, float a) const;
     // NOLINTEND
 
 public:

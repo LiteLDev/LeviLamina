@@ -11,18 +11,38 @@ class StaticMemoryBlock : public ::bx::MemoryBlockI {
 public:
     // member variables
     // NOLINTBEGIN
-    ::ll::TypedStorage<8, 8, void*> m_data;
-    ::ll::TypedStorage<4, 4, uint>  m_size;
+    void* m_data;
+    uint  m_size;
     // NOLINTEND
 
 public:
     // virtual functions
     // NOLINTBEGIN
-    virtual ~StaticMemoryBlock() = default;
+    virtual ~StaticMemoryBlock();
 
     virtual void* more(uint _size) /*override*/;
 
     virtual uint getSize() /*override*/;
+    // NOLINTEND
+
+public:
+    // special member functions without symbols
+    // NOLINTBEGIN
+    StaticMemoryBlock(void*, uint);
+    // NOLINTEND
+
+public:
+    // prevent constructor by default
+    // NOLINTBEGIN
+    StaticMemoryBlock();
+    // NOLINTEND
+
+public:
+    // destructor thunk
+    // NOLINTBEGIN
+#if defined(LL_PLAT_A)
+    MCNAPI void $destructor();
+#endif
     // NOLINTEND
 
 public:

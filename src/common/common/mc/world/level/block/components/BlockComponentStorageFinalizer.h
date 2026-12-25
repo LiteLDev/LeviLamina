@@ -5,6 +5,9 @@
 // auto generated forward declare list
 // clang-format off
 class Block;
+#if defined(LL_PLAT_A)
+namespace VoxelShapes { class VoxelShapeRegistry; }
+#endif
 // clang-format on
 
 class BlockComponentStorageFinalizer {
@@ -17,7 +20,7 @@ public:
     // NOLINTBEGIN
     MCNAPI void _checkForCollisionComponentBoxDuplication(::Block& block);
 
-#ifdef LL_PLAT_C
+#if !defined(LL_PLAT_S)
     MCNAPI void _checkForDuplicatingBlockGeometryForPartVisibility(::Block& block);
 #endif
 
@@ -27,10 +30,17 @@ public:
 
     MCNAPI void _checkForSelectionBoxComponentDuplication(::Block& block);
 
-    MCAPI void _finalizeCollisionBoxComponent(::Block& block);
+    LL_PLATVAL_CA(MCAPI, MCNAPI) void _finalizeCollisionBoxComponent(::Block& block);
 
-    MCAPI void _finalizeSelectionBoxComponent(::Block& block);
+    LL_PLATVAL_CA(MCAPI, MCNAPI) void _finalizeSelectionBoxComponent(::Block& block);
 
     MCNAPI void addRemainingComponents(::Block& block);
+
+#if defined(LL_PLAT_A)
+    MCNAPI void finalizeComponentData(::Block& block);
+
+    MCNAPI void
+    finalizeComponentDataForVoxelShapes(::Block& block, ::VoxelShapes::VoxelShapeRegistry& voxelShapeRegistry);
+#endif
     // NOLINTEND
 };

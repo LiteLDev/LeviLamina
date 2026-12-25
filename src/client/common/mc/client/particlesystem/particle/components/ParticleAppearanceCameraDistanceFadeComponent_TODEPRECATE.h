@@ -3,16 +3,17 @@
 #include "mc/_HeaderOutputPredefine.h"
 
 // auto generated inclusion list
+#include "mc/client/particlesystem/particle/components/EffectComponentBase.h"
 #include "mc/client/particlesystem/particle/components/ParticleAppearanceComponentBase.h"
 #include "mc/deps/shared_types/shared_types/FloatRange.h"
 
 // auto generated forward declare list
 // clang-format off
 class RenderParams;
-struct ConstDeserializeDataParams;
 namespace ParticleSystem { class ComponentAccessParticleEmitter; }
 namespace ParticleSystem { struct CommonParticle; }
 namespace SharedTypes::v1_20_80 { struct ParticleEffectComponent; }
+struct ConstDeserializeDataParams;
 // clang-format on
 
 namespace ParticleSystem {
@@ -22,8 +23,8 @@ class ParticleAppearanceCameraDistanceFadeComponent_TODEPRECATE
 public:
     // member variables
     // NOLINTBEGIN
-    ::ll::TypedStorage<4, 8, ::SharedTypes::FloatRange> mDistance;
-    ::ll::TypedStorage<4, 8, ::SharedTypes::FloatRange> mAlpha;
+    ::SharedTypes::FloatRange mDistance;
+    ::SharedTypes::FloatRange mAlpha;
     // NOLINTEND
 
 public:
@@ -40,6 +41,8 @@ public:
         ::ParticleSystem::CommonParticle&                 particle,
         ::RenderParams&                                   renderParams
     ) /*override*/;
+
+    virtual ~ParticleAppearanceCameraDistanceFadeComponent_TODEPRECATE() /*override*/ = default;
     // NOLINTEND
 
 public:
@@ -56,6 +59,14 @@ public:
         ::ParticleSystem::CommonParticle&                 particle,
         ::RenderParams&                                   renderParams
     );
+    // NOLINTEND
+
+public:
+    // vftables
+    // NOLINTBEGIN
+#if defined(LL_PLAT_A)
+    MCNAPI static void** $vftable();
+#endif
     // NOLINTEND
 };
 

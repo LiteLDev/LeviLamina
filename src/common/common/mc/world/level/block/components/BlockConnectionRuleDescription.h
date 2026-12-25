@@ -18,9 +18,9 @@ struct BlockConnectionRuleDescription : public ::NetworkedBlockComponentDescript
 public:
     // member variables
     // NOLINTBEGIN
-    ::ll::TypedStorage<1, 1, ::Bedrock::EnumSet<::ConnectionID, 5>>              mConnectionsFromMask;
-    ::ll::TypedStorage<1, 1, ::SharedTypes::v1_26_20::ConnectionType>            mConnectionsFrom;
-    ::ll::TypedStorage<8, 24, ::std::vector<::SharedTypes::v1_26_20::Direction>> mEnabledDirections;
+    ::Bedrock::EnumSet<::ConnectionID, (::ConnectionID)5> mConnectionsFromMask;
+    ::SharedTypes::v1_26_20::ConnectionType               mConnectionsFrom;
+    ::std::vector<::SharedTypes::v1_26_20::Direction>     mEnabledDirections;
     // NOLINTEND
 
 public:
@@ -32,23 +32,60 @@ public:
 
     virtual void initializeComponentFromCode(::BlockComponentStorage& blockComponentStorage) const /*override*/;
 
-    virtual ~BlockConnectionRuleDescription() /*override*/;
+    virtual ~BlockConnectionRuleDescription() /*override*/ = default;
+    // NOLINTEND
+
+public:
+    // member functions
+    // NOLINTBEGIN
+#if defined(LL_PLAT_A)
+    MCNAPI BlockConnectionRuleDescription(
+        ::Bedrock::EnumSet<::ConnectionID, (::ConnectionID)5> connectionsFromMask,
+        ::std::vector<::SharedTypes::v1_26_20::Direction>     enabledDirections
+    );
+#endif
+    // NOLINTEND
+
+public:
+    // special member functions without symbols
+    // NOLINTBEGIN
+    BlockConnectionRuleDescription() = default;
+
+#if !defined(LL_PLAT_A)
+    BlockConnectionRuleDescription(
+        ::Bedrock::EnumSet<::ConnectionID, (::ConnectionID)5> connectionsFromMask,
+        ::std::vector<::SharedTypes::v1_26_20::Direction>     enabledDirections
+    );
+#endif
     // NOLINTEND
 
 public:
     // static variables
     // NOLINTBEGIN
-    MCNAPI static ::std::
-        unordered_map<::SharedTypes::v1_26_20::ConnectionType, ::Bedrock::EnumSet<::ConnectionID, 5> const> const&
-        CONNECTION_TO_MASK();
+#if !defined(LL_PLAT_A)
+    MCNAPI static ::std::unordered_map<
+        ::SharedTypes::v1_26_20::ConnectionType,
+        ::Bedrock::EnumSet<::ConnectionID, (::ConnectionID)5> const> const& CONNECTION_TO_MASK();
 
     MCNAPI static ::std::string const& NameID();
+#endif
+    // NOLINTEND
+
+public:
+    // constructor thunks
+    // NOLINTBEGIN
+#if defined(LL_PLAT_A)
+    MCNAPI void* $constructor(
+        ::Bedrock::EnumSet<::ConnectionID, (::ConnectionID)5> connectionsFromMask,
+        ::std::vector<::SharedTypes::v1_26_20::Direction>     enabledDirections
+    );
+#endif
     // NOLINTEND
 
 public:
     // destructor thunk
     // NOLINTBEGIN
-    MCNAPI void $dtor();
+    MCNAPI void $destructor();
     // NOLINTEND
 
 public:
@@ -59,8 +96,6 @@ public:
     MCNAPI void $initializeComponent(::BlockComponentStorage& blockComponentStorage) const;
 
     MCNAPI void $initializeComponentFromCode(::BlockComponentStorage& blockComponentStorage) const;
-
-
     // NOLINTEND
 
 public:

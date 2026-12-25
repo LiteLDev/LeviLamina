@@ -8,7 +8,7 @@ struct MinSizeConstraintData {
 public:
     // member variables
     // NOLINTBEGIN
-    ::ll::TypedStorage<8, 8, uint64> mMinSize;
+    uint64 mMinSize;
     // NOLINTEND
 };
 

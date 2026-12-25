@@ -8,6 +8,7 @@ struct TickingSystemWithInfo;
 // clang-format on
 
 namespace HumanoidMonsterAttackStateSystem {
+
 // functions
 // NOLINTBEGIN
 MCNAPI ::TickingSystemWithInfo createSystem();

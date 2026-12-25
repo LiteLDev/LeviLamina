@@ -4,9 +4,11 @@
 
 // auto generated forward declare list
 // clang-format off
+namespace ScriptModuleDiagnostics { class IScriptSentryRequestSender; }
+namespace ScriptModuleDiagnostics { struct ScriptSentrySessionParameters; }
+namespace Scripting { struct BaseError; }
 struct SentryEnvelopePayload;
 struct SentryEnvelopePayloadExceptionMechanism;
-namespace Scripting { struct BaseError; }
 // clang-format on
 
 namespace ScriptModuleDiagnostics {
@@ -23,42 +25,50 @@ public:
     public:
         // member variables
         // NOLINTBEGIN
-        ::ll::UntypedStorage<4, 4>  mUnkd92796;
-        ::ll::UntypedStorage<8, 40> mUnk91b799;
-        ::ll::UntypedStorage<8, 32> mUnka6b4fc;
-        ::ll::UntypedStorage<8, 8>  mUnk9e17e2;
+        ::ll::UntypedStorage<4, 4>                     mUnk46cfd8;
+        ::ll::UntypedStorage<8, LL_PLATVAL_CA(40, 32)> mUnk89764f;
+        ::ll::UntypedStorage<8, LL_PLATVAL_CA(32, 24)> mUnkb4e706;
+        ::ll::UntypedStorage<8, 8>                     mUnk9e17e2;
+        // NOLINTEND
+
+    public:
+        // member functions
+        // NOLINTBEGIN
+        MCNAPI ~Breadcrumb();
         // NOLINTEND
 
     public:
         // prevent constructor by default
+        // NOLINTBEGIN
         Breadcrumb& operator=(Breadcrumb const&);
-        Breadcrumb(Breadcrumb const&);
         Breadcrumb();
+        Breadcrumb(Breadcrumb const&);
+        // NOLINTEND
+
+    public:
+        // destructor thunk
+        // NOLINTBEGIN
+        MCNAPI void $destructor();
+        // NOLINTEND
     };
 
 public:
     // member variables
     // NOLINTBEGIN
-    ::ll::UntypedStorage<8, 8>   mUnk39d824;
-    ::ll::UntypedStorage<8, 224> mUnke6f10e;
-    ::ll::UntypedStorage<8, 32>  mUnkf94cf2;
-    ::ll::UntypedStorage<8, 24>  mUnkfc1ea2;
-    ::ll::UntypedStorage<8, 64>  mUnka0f162;
-    ::ll::UntypedStorage<8, 8>   mUnke07d17;
-    ::ll::UntypedStorage<4, 4>   mUnk6feff8;
-    ::ll::UntypedStorage<1, 1>   mUnk46ce59;
-    ::ll::UntypedStorage<4, 4>   mUnk22726b;
-    ::ll::UntypedStorage<8, 8>   mUnkd02622;
-    ::ll::UntypedStorage<4, 4>   mUnk63e93d;
-    ::ll::UntypedStorage<8, 8>   mUnk101ffe;
-    ::ll::UntypedStorage<4, 8>   mUnke5c723;
+    ::ll::UntypedStorage<8, 8>                       mUnk7f91c4;
+    ::ll::UntypedStorage<8, LL_PLATVAL_CA(224, 176)> mUnkcb2934;
+    ::ll::UntypedStorage<8, LL_PLATVAL_CA(32, 24)>   mUnk4f4fe0;
+    ::ll::UntypedStorage<8, 24>                      mUnkc44e37;
+    ::ll::UntypedStorage<8, LL_PLATVAL_CA(64, 40)>   mUnkb6105b;
+    ::ll::UntypedStorage<8, 8>                       mUnke07d17;
+    ::ll::UntypedStorage<4, 4>                       mUnk2bbbcf;
+    ::ll::UntypedStorage<1, 1>                       mUnk46ce59;
+    ::ll::UntypedStorage<4, 4>                       mUnke643cd;
+    ::ll::UntypedStorage<8, 8>                       mUnka1ae69;
+    ::ll::UntypedStorage<4, 4>                       mUnk4dd927;
+    ::ll::UntypedStorage<8, 8>                       mUnkdfdd66;
+    ::ll::UntypedStorage<4, 8>                       mUnk889ebf;
     // NOLINTEND
-
-public:
-    // prevent constructor by default
-    ScriptSentrySession& operator=(ScriptSentrySession const&);
-    ScriptSentrySession(ScriptSentrySession const&);
-    ScriptSentrySession();
 
 public:
     // member functions
@@ -76,6 +86,24 @@ public:
     MCNAPI void onException(::Scripting::BaseError const& error);
 
     MCNAPI void onUnhandledPromiseRejection(::Scripting::BaseError const& error);
+    // NOLINTEND
+
+public:
+    // special member functions without symbols
+    // NOLINTBEGIN
+    ScriptSentrySession(
+        ::std::unique_ptr<::ScriptModuleDiagnostics::IScriptSentryRequestSender>,
+        ::ScriptModuleDiagnostics::ScriptSentrySessionParameters
+    );
+
+    ~ScriptSentrySession() = default;
+    // NOLINTEND
+
+public:
+    // prevent constructor by default
+    // NOLINTBEGIN
+    ScriptSentrySession& operator=(ScriptSentrySession const&);
+    ScriptSentrySession();
     // NOLINTEND
 };
 

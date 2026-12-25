@@ -9,6 +9,9 @@
 // clang-format off
 class BaseGameVersion;
 class CompoundTag;
+#if defined(LL_PLAT_A)
+struct GameRuleId;
+#endif
 // clang-format on
 
 class GameRule {
@@ -26,16 +29,6 @@ public:
         Float   = 3,
     };
 
-    class ValidationError {
-    public:
-        // member variables
-        // NOLINTBEGIN
-        ::ll::TypedStorage<1, 1, bool>                          mSuccess;
-        ::ll::TypedStorage<8, 32, ::std::string>                mErrorDescription;
-        ::ll::TypedStorage<8, 24, ::std::vector<::std::string>> mErrorParameters;
-        // NOLINTEND
-    };
-
     using CommandValueRedirectCallback = ::std::function<::std::variant<::cereal::NullType, bool, int, float>(
         ::std::variant<::cereal::NullType, bool, int, float> const&
     )>;
@@ -47,37 +40,57 @@ public:
 
     using Value = ::std::variant<::cereal::NullType, bool, int, float>;
 
+    class ValidationError {
+    public:
+        // member variables
+        // NOLINTBEGIN
+        bool                         mSuccess;
+        ::std::string                mErrorDescription;
+        ::std::vector<::std::string> mErrorParameters;
+        // NOLINTEND
+
+    public:
+        // member functions
+        // NOLINTBEGIN
+        MCNAPI ~ValidationError();
+        // NOLINTEND
+
+    public:
+        // special member functions without symbols
+        // NOLINTBEGIN
+        ValidationError() = default;
+        // NOLINTEND
+
+    public:
+        // destructor thunk
+        // NOLINTBEGIN
+        MCNAPI void $destructor();
+        // NOLINTEND
+    };
+
 public:
     // member variables
     // NOLINTBEGIN
-    ::ll::TypedStorage<1, 1, bool>                                                 mShouldSave;
-    ::ll::TypedStorage<1, 1, ::GameRule::Type>                                     mType;
-    ::ll::TypedStorage<4, 8, ::std::variant<::cereal::NullType, bool, int, float>> mValue;
-    ::ll::TypedStorage<8, 32, ::std::string>                                       mName;
-    ::ll::TypedStorage<1, 1, bool>                                                 mAllowUseInCommand;
-    ::ll::TypedStorage<1, 1, bool>                                                 mAllowUseInScripting;
-    ::ll::TypedStorage<1, 1, bool>                                                 mIsDefaultSet;
-    ::ll::TypedStorage<1, 1, bool>                                                 mRequiresCheats;
-    ::ll::TypedStorage<1, 1, bool>                                                 mCanBeModifiedByPlayer;
-    ::ll::TypedStorage<8, 64, ::std::function<void(::GameRule&, ::BaseGameVersion const&, ::CompoundTag const&)>>
-        mTagNotFoundCallback;
-    ::ll::TypedStorage<
-        8,
-        64,
-        ::std::function<
-            bool(::std::variant<::cereal::NullType, bool, int, float> const&, ::GameRule::ValidationError*)>>
-                                                              mValidateValueCallback;
-    ::ll::TypedStorage<8, 16, ::std::map<::std::string, int>> mCommandEnumNames;
-    ::ll::TypedStorage<4, 4, int>                             mMinCommandVersion;
-    ::ll::TypedStorage<4, 4, int>                             mMaxCommandVersion;
-    ::ll::TypedStorage<
-        8,
-        64,
-        ::std::function<::std::variant<::cereal::NullType, bool, int, float>(
-            ::std::variant<::cereal::NullType, bool, int, float> const&
-        )>>
-                                                   mCommandValueRedirectConverter;
-    ::ll::TypedStorage<4, 8, ::std::optional<int>> mCommandValueRedirectTarget;
+    bool                                                                               mShouldSave;
+    ::GameRule::Type                                                                   mType;
+    ::std::variant<::cereal::NullType, bool, int, float>                               mValue;
+    ::std::string                                                                      mName;
+    bool                                                                               mAllowUseInCommand;
+    bool                                                                               mAllowUseInScripting;
+    bool                                                                               mIsDefaultSet;
+    bool                                                                               mRequiresCheats;
+    bool                                                                               mCanBeModifiedByPlayer;
+    ::std::function<void(::GameRule&, ::BaseGameVersion const&, ::CompoundTag const&)> mTagNotFoundCallback;
+    ::std::function<bool(::std::variant<::cereal::NullType, bool, int, float> const&, ::GameRule::ValidationError*)>
+                                   mValidateValueCallback;
+    ::std::map<::std::string, int> mCommandEnumNames;
+    int                            mMinCommandVersion;
+    int                            mMaxCommandVersion;
+    ::std::function<::std::variant<::cereal::NullType, bool, int, float>(
+        ::std::variant<::cereal::NullType, bool, int, float> const&
+    )>
+                         mCommandValueRedirectConverter;
+    ::std::optional<int> mCommandValueRedirectTarget;
     // NOLINTEND
 
 public:
@@ -85,10 +98,11 @@ public:
     // NOLINTBEGIN
     MCNAPI GameRule();
 
-    MCAPI GameRule(::GameRule&&);
+    LL_PLATVAL_CA(MCAPI, MCNAPI) GameRule(::GameRule const&);
 
-    MCAPI GameRule(::GameRule const&);
+    LL_PLATVAL_CA(MCAPI, MCNAPI) GameRule(::GameRule&&);
 
+#if !defined(LL_PLAT_A)
     MCAPI GameRule(::std::string const& name, bool canBeModifiedByPlayer);
 
     MCNAPI GameRule(
@@ -100,43 +114,98 @@ public:
         bool                 canBeModifiedByPlayer
     );
 
+    MCAPI ~GameRule();
+
     MCNAPI bool _set(
         ::std::variant<::cereal::NullType, bool, int, float> const& v,
         bool*                                                       pValidated,
         ::GameRule::ValidationError*                                errorOutput
     );
+#endif
 
-#ifdef LL_PLAT_C
+#if defined(LL_PLAT_A)
+    MCNAPI bool allowUseInCommand() const;
+
+    MCNAPI bool allowUseInScripting() const;
+
+    MCNAPI ::std::variant<::cereal::NullType, bool, int, float>
+    applyCommandValueRedirect(::std::variant<::cereal::NullType, bool, int, float> const& value) const;
+
+    MCNAPI bool canBeModifiedByPlayer() const;
+#endif
+
+#if !defined(LL_PLAT_S)
     MCNAPI bool compareValue(::std::variant<::cereal::NullType, bool, int, float> const& v) const;
 
     MCNAPI bool getBool() const;
+#endif
 
+#if defined(LL_PLAT_A)
+    MCNAPI ::std::map<::std::string, int> const& getCommandEnumNames() const;
+
+    MCNAPI ::GameRuleId getCommandValueRedirectTarget() const;
+
+    MCNAPI float getFloat() const;
+#endif
+
+#if !defined(LL_PLAT_S)
     MCNAPI int getInt() const;
 #endif
 
-    MCNAPI ::GameRule& operator=(::GameRule&&);
+#if defined(LL_PLAT_A)
+    MCNAPI ::std::string getLowercaseName() const;
+
+    MCNAPI int getMaxCommandVersion() const;
+
+    MCNAPI int getMinCommandVersion() const;
+
+    MCNAPI ::std::string const& getName() const;
+
+    MCNAPI ::GameRule::Type getType() const;
+
+    MCNAPI ::std::variant<::cereal::NullType, bool, int, float> const& getValue() const;
+
+    MCNAPI bool hasCommandEnumNames() const;
+
+    MCNAPI bool hasCommandValueRedirect() const;
+
+    MCNAPI bool isCommandVersionUnrestricted() const;
+#endif
 
     MCNAPI ::GameRule& operator=(::GameRule const&);
 
+    MCNAPI ::GameRule& operator=(::GameRule&&);
+
     MCNAPI bool operator==(::GameRule const& other) const;
+
+#if defined(LL_PLAT_A)
+    MCNAPI bool requiresCheats() const;
+
+    MCNAPI void resetType(::GameRule::Type type);
+
+    MCNAPI bool setBool(bool value, bool* pValidated, ::GameRule::ValidationError* errorOutput);
+
+    MCNAPI void setCanBeModifiedByPlayer(bool value);
+
+    MCNAPI bool setFloat(float value, bool* pValidated, ::GameRule::ValidationError* errorOutput);
+
+    MCNAPI bool setInt(int value, bool* pValidated, ::GameRule::ValidationError* errorOutput);
+#endif
 
     MCNAPI ::GameRule& setName(::std::string const& name);
 
-    MCAPI ~GameRule();
+#if defined(LL_PLAT_A)
+    MCNAPI bool shouldSave() const;
+#endif
     // NOLINTEND
 
 public:
-    // constructor thunks
+    // special member functions without symbols
     // NOLINTBEGIN
-    MCNAPI void* $ctor();
+#if defined(LL_PLAT_A)
+    GameRule(::std::string const& name, bool canBeModifiedByPlayer);
 
-    MCAPI void* $ctor(::GameRule&&);
-
-    MCAPI void* $ctor(::GameRule const&);
-
-    MCAPI void* $ctor(::std::string const& name, bool canBeModifiedByPlayer);
-
-    MCNAPI void* $ctor(
+    GameRule(
         ::std::string const& name,
         bool                 value,
         bool                 shouldSave,
@@ -144,11 +213,41 @@ public:
         bool                 requiresCheats,
         bool                 canBeModifiedByPlayer
     );
+#endif
+
+    GameRule(::std::string const&, float, bool, bool, bool, bool);
+
+    GameRule(::std::string const&, int, bool, bool, bool, bool);
+    // NOLINTEND
+
+public:
+    // constructor thunks
+    // NOLINTBEGIN
+    MCNAPI void* $constructor();
+
+    LL_PLATVAL_CA(MCAPI, MCNAPI) void* $constructor(::GameRule const&);
+
+    LL_PLATVAL_CA(MCAPI, MCNAPI) void* $constructor(::GameRule&&);
+
+#if !defined(LL_PLAT_A)
+    MCAPI void* $constructor(::std::string const& name, bool canBeModifiedByPlayer);
+
+    MCNAPI void* $constructor(
+        ::std::string const& name,
+        bool                 value,
+        bool                 shouldSave,
+        bool                 allowInCommand,
+        bool                 requiresCheats,
+        bool                 canBeModifiedByPlayer
+    );
+#endif
     // NOLINTEND
 
 public:
     // destructor thunk
     // NOLINTBEGIN
-    MCAPI void $dtor();
+#if !defined(LL_PLAT_A)
+    MCAPI void $destructor();
+#endif
     // NOLINTEND
 };

@@ -16,14 +16,26 @@ struct CameraPresetFile {
 public:
     // member variables
     // NOLINTBEGIN
-    ::ll::TypedStorage<8, 32, ::std::string>                          mVersion;
-    ::ll::TypedStorage<8, 288, ::SharedTypes::v1_21_90::CameraPreset> mPreset;
+    ::std::string                         mVersion;
+    ::SharedTypes::v1_21_90::CameraPreset mPreset;
+    // NOLINTEND
+
+public:
+    // member functions
+    // NOLINTBEGIN
+    MCNAPI ~CameraPresetFile();
     // NOLINTEND
 
 public:
     // static functions
     // NOLINTBEGIN
     MCNAPI static void bindType(::cereal::ReflectionCtx& ctx);
+    // NOLINTEND
+
+public:
+    // destructor thunk
+    // NOLINTBEGIN
+    MCNAPI void $destructor();
     // NOLINTEND
 };
 

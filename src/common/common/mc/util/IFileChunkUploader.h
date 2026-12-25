@@ -7,9 +7,9 @@
 
 // auto generated forward declare list
 // clang-format off
+namespace Json { class Value; }
 struct FileChunkInfo;
 struct FileInfo;
-namespace Json { class Value; }
 // clang-format on
 
 class IFileChunkUploader {
@@ -51,7 +51,13 @@ public:
 public:
     // virtual functions
     // NOLINTBEGIN
+#if !defined(LL_PLAT_A)
     virtual ~IFileChunkUploader() = default;
+#endif
+
+#if defined(LL_PLAT_A)
+    virtual ~IFileChunkUploader();
+#endif
 
     virtual void initFileUploader(
         ::std::string const&        uploadId,
@@ -96,18 +102,41 @@ public:
     // NOLINTEND
 
 public:
+    // member functions
+    // NOLINTBEGIN
+#if defined(LL_PLAT_A)
+    MCNAPI IFileChunkUploader();
+#endif
+    // NOLINTEND
+
+public:
+    // special member functions without symbols
+    // NOLINTBEGIN
+#if !defined(LL_PLAT_A)
+    IFileChunkUploader() = default;
+#endif
+    // NOLINTEND
+
+public:
+    // constructor thunks
+    // NOLINTBEGIN
+#if defined(LL_PLAT_A)
+    MCNAPI void* $constructor();
+#endif
+    // NOLINTEND
+
+public:
+    // destructor thunk
+    // NOLINTBEGIN
+#if defined(LL_PLAT_A)
+    MCNAPI void $destructor();
+#endif
+    // NOLINTEND
+
+public:
     // virtual function thunks
     // NOLINTBEGIN
-    MCNAPI void $uploadStream(
-        ::FileInfo const&                                               file,
-        uint64                                                          streamSize,
-        ::std::string const&                                            boundary,
-        ::std::function<void(::IFileChunkUploader::UploadStreamResult)> onCompleteCallback
-    );
-
-    MCNAPI bool $useFileSizeLimit() const;
-
-#ifdef LL_PLAT_C
+#if !defined(LL_PLAT_S)
     MCNAPI void $getServerMissingChunks(
         ::FileInfo const&                                     file,
         ::std::function<void(::std::vector<::FileChunkInfo>)> callback
@@ -121,10 +150,27 @@ public:
         ::std::vector<uchar>        data,
         ::std::function<void(bool)> onCompleteCallback
     );
+#endif
 
+    MCNAPI void $uploadStream(
+        ::FileInfo const&                                               file,
+        uint64                                                          streamSize,
+        ::std::string const&                                            boundary,
+        ::std::function<void(::IFileChunkUploader::UploadStreamResult)> onCompleteCallback
+    );
+
+#if !defined(LL_PLAT_S)
     MCNAPI ::FileChunkInfo $getChunkInfo(::FileInfo const& file, int chunkID) const;
 #endif
 
+    MCNAPI bool $useFileSizeLimit() const;
+    // NOLINTEND
 
+public:
+    // vftables
+    // NOLINTBEGIN
+#if defined(LL_PLAT_A)
+    MCNAPI static void** $vftable();
+#endif
     // NOLINTEND
 };

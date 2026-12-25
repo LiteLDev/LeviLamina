@@ -9,11 +9,61 @@ struct ChangeMobPropertyPacketPayload {
 public:
     // member variables
     // NOLINTBEGIN
-    ::ll::TypedStorage<8, 32, ::std::string>  mPropName;
-    ::ll::TypedStorage<1, 1, bool>            mBoolComponentVal;
-    ::ll::TypedStorage<4, 4, float>           mFloatComponentVal;
-    ::ll::TypedStorage<4, 4, int>             mIntComponentVal;
-    ::ll::TypedStorage<8, 32, ::std::string>  mStringComponentVal;
-    ::ll::TypedStorage<8, 8, ::ActorUniqueID> mActorId;
+    ::std::string   mPropName;
+    bool            mBoolComponentVal;
+    float           mFloatComponentVal;
+    int             mIntComponentVal;
+    ::std::string   mStringComponentVal;
+    ::ActorUniqueID mActorId;
+    // NOLINTEND
+
+public:
+    // member functions
+    // NOLINTBEGIN
+#if !defined(LL_PLAT_A)
+    MCNAPI ChangeMobPropertyPacketPayload(::ChangeMobPropertyPacketPayload const&);
+#endif
+
+    MCNAPI ~ChangeMobPropertyPacketPayload();
+
+#if !defined(LL_PLAT_A)
+    MCNAPI ::ChangeMobPropertyPacketPayload& operator=(::ChangeMobPropertyPacketPayload&&);
+#endif
+    // NOLINTEND
+
+public:
+    // special member functions without symbols
+    // NOLINTBEGIN
+    ChangeMobPropertyPacketPayload() = default;
+
+    ChangeMobPropertyPacketPayload(::ActorUniqueID, ::std::string const&, bool);
+
+    ChangeMobPropertyPacketPayload(::ActorUniqueID, ::std::string const&, ::std::string);
+
+    ChangeMobPropertyPacketPayload(::ActorUniqueID, ::std::string const&, float);
+
+    ChangeMobPropertyPacketPayload(::ActorUniqueID, ::std::string const&, int);
+    // NOLINTEND
+
+public:
+    // prevent constructor by default
+    // NOLINTBEGIN
+#if !defined(LL_PLAT_A)
+    ChangeMobPropertyPacketPayload& operator=(ChangeMobPropertyPacketPayload const&);
+#endif
+    // NOLINTEND
+
+public:
+    // constructor thunks
+    // NOLINTBEGIN
+#if !defined(LL_PLAT_A)
+    MCNAPI void* $constructor(::ChangeMobPropertyPacketPayload const&);
+#endif
+    // NOLINTEND
+
+public:
+    // destructor thunk
+    // NOLINTBEGIN
+    MCNAPI void $destructor();
     // NOLINTEND
 };

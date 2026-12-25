@@ -4,7 +4,7 @@
 
 namespace ui {
 
-enum class PriorityRule : schar {
+enum class PriorityRule : char {
     Default                   = 0,
     ShowWhenControlsAreHidden = 1,
 };

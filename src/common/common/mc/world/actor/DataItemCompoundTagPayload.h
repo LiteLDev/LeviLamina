@@ -9,6 +9,22 @@ struct DataItemCompoundTagPayload {
 public:
     // member variables
     // NOLINTBEGIN
-    ::ll::TypedStorage<8, 24, ::CompoundTag> mValue;
+    ::CompoundTag mValue;
+    // NOLINTEND
+
+public:
+    // special member functions without symbols
+    // NOLINTBEGIN
+    DataItemCompoundTagPayload() = default;
+
+    DataItemCompoundTagPayload(::DataItemCompoundTagPayload const&) = default;
+
+    DataItemCompoundTagPayload(::DataItemCompoundTagPayload&&) = default;
+
+    ~DataItemCompoundTagPayload() = default;
+
+    ::DataItemCompoundTagPayload& operator=(::DataItemCompoundTagPayload const&) = default;
+
+    ::DataItemCompoundTagPayload& operator=(::DataItemCompoundTagPayload&&) = default;
     // NOLINTEND
 };

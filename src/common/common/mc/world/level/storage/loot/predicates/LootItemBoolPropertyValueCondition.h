@@ -3,12 +3,12 @@
 #include "mc/_HeaderOutputPredefine.h"
 
 // auto generated inclusion list
+#include "mc/deps/core/string/HashedString.h"
 #include "mc/world/level/storage/loot/predicates/LootItemCondition.h"
 #include "mc/world/level/storage/loot/predicates/LootItemPropertyValueCondition.h"
 
 // auto generated forward declare list
 // clang-format off
-class LootItemCondition;
 class PropertyComponent;
 namespace Json { class Value; }
 // clang-format on
@@ -21,17 +21,27 @@ public:
     // NOLINTEND
 
 public:
-    // prevent constructor by default
-    LootItemBoolPropertyValueCondition& operator=(LootItemBoolPropertyValueCondition const&);
-    LootItemBoolPropertyValueCondition(LootItemBoolPropertyValueCondition const&);
-    LootItemBoolPropertyValueCondition();
-
-public:
     // virtual functions
     // NOLINTBEGIN
     virtual ::LootItemCondition::ConditionType getConditionType() const /*override*/;
 
     virtual bool _hasPropertyValue(::PropertyComponent const& component) const /*override*/;
+
+    virtual ~LootItemBoolPropertyValueCondition() /*override*/ = default;
+    // NOLINTEND
+
+public:
+    // special member functions without symbols
+    // NOLINTBEGIN
+    LootItemBoolPropertyValueCondition(::HashedString, bool);
+    // NOLINTEND
+
+public:
+    // prevent constructor by default
+    // NOLINTBEGIN
+    LootItemBoolPropertyValueCondition& operator=(LootItemBoolPropertyValueCondition const&);
+    LootItemBoolPropertyValueCondition();
+    LootItemBoolPropertyValueCondition(LootItemBoolPropertyValueCondition const&);
     // NOLINTEND
 
 public:
@@ -46,7 +56,13 @@ public:
     MCNAPI ::LootItemCondition::ConditionType $getConditionType() const;
 
     MCNAPI bool $_hasPropertyValue(::PropertyComponent const& component) const;
+    // NOLINTEND
 
-
+public:
+    // vftables
+    // NOLINTBEGIN
+#if defined(LL_PLAT_A)
+    MCNAPI static void** $vftable();
+#endif
     // NOLINTEND
 };

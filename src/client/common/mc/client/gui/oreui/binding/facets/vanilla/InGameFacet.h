@@ -18,23 +18,18 @@ class InGameFacet : public ::OreUI::FacetBase_DEPRECATED<::OreUI::InGameFacet> {
 public:
     // member variables
     // NOLINTBEGIN
-    ::ll::TypedStorage<1, 1, bool>                               mIsInGame;
-    ::ll::TypedStorage<1, 1, bool>                               mIsHosting;
-    ::ll::TypedStorage<1, 1, bool>                               mIsInMultiplayerSession;
-    ::ll::TypedStorage<8, 32, ::std::string>                     mCurrentLevelId;
-    ::ll::TypedStorage<8, 64, ::std::function<::ClientLevel*()>> mGetCurrentLevel;
-    ::ll::TypedStorage<8, 24, ::Bedrock::NotNullNonOwnerPtr<::Social::MultiplayerServiceManager>>
-        mMultiplayerServiceManager;
+    bool                                                               mIsInGame;
+    bool                                                               mIsHosting;
+    bool                                                               mIsInMultiplayerSession;
+    ::std::string                                                      mCurrentLevelId;
+    ::std::function<::ClientLevel*()>                                  mGetCurrentLevel;
+    ::Bedrock::NotNullNonOwnerPtr<::Social::MultiplayerServiceManager> mMultiplayerServiceManager;
     // NOLINTEND
-
-public:
-    // prevent constructor by default
-    InGameFacet();
 
 public:
     // virtual functions
     // NOLINTBEGIN
-    virtual ~InGameFacet() /*override*/ = default;
+    virtual ~InGameFacet() /*override*/;
 
     virtual bool update() /*override*/;
     // NOLINTEND
@@ -42,10 +37,19 @@ public:
 public:
     // member functions
     // NOLINTBEGIN
+#if defined(LL_PLAT_C)
     MCNAPI InGameFacet(
         ::Bedrock::NotNullNonOwnerPtr<::Social::MultiplayerServiceManager> multiplayerServiceManager,
         ::std::function<::ClientLevel*()>                                  getCurrentLevel
     );
+#endif
+
+#if defined(LL_PLAT_A)
+    MCNAPI InGameFacet(
+        ::Bedrock::NotNullNonOwnerPtr<::Social::MultiplayerServiceManager> const multiplayerServiceManager,
+        ::std::function<::ClientLevel*()>                                        getCurrentLevel
+    );
+#endif
 
     MCNAPI ::std::string const& getCurrentLevelId() const;
 
@@ -57,24 +61,55 @@ public:
     // NOLINTEND
 
 public:
+    // prevent constructor by default
+    // NOLINTBEGIN
+    InGameFacet();
+    // NOLINTEND
+
+public:
     // static variables
     // NOLINTBEGIN
-    MCNAPI static ::std::add_lvalue_reference_t<char const[]> NAME();
+    MCNAPI static ::std::add_lvalue_reference_t<char const[15]> NAME();
     // NOLINTEND
 
 public:
     // constructor thunks
     // NOLINTBEGIN
-    MCNAPI void* $ctor(
+#if defined(LL_PLAT_C)
+    MCNAPI void* $constructor(
         ::Bedrock::NotNullNonOwnerPtr<::Social::MultiplayerServiceManager> multiplayerServiceManager,
         ::std::function<::ClientLevel*()>                                  getCurrentLevel
     );
+#endif
+
+#if defined(LL_PLAT_A)
+    MCNAPI void* $constructor(
+        ::Bedrock::NotNullNonOwnerPtr<::Social::MultiplayerServiceManager> const multiplayerServiceManager,
+        ::std::function<::ClientLevel*()>                                        getCurrentLevel
+    );
+#endif
+    // NOLINTEND
+
+public:
+    // destructor thunk
+    // NOLINTBEGIN
+#if defined(LL_PLAT_A)
+    MCNAPI void $destructor();
+#endif
     // NOLINTEND
 
 public:
     // virtual function thunks
     // NOLINTBEGIN
     MCNAPI bool $update();
+    // NOLINTEND
+
+public:
+    // vftables
+    // NOLINTBEGIN
+#if defined(LL_PLAT_A)
+    MCNAPI static void** $vftable();
+#endif
     // NOLINTEND
 };
 

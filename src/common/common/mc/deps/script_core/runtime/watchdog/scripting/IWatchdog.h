@@ -6,22 +6,21 @@
 // clang-format off
 namespace Scripting { struct ContextId; }
 namespace Scripting { struct WatchdogEvent; }
+namespace Scripting { struct WatchdogSettings; }
 // clang-format on
 
 namespace Scripting {
 
 class IWatchdog {
 public:
-    // member variables
-    // NOLINTBEGIN
-    ::ll::UntypedStorage<4, 32> mUnk4aaa86;
-    // NOLINTEND
+    // IWatchdog inner types define
+    using WatchdogEventHandler = ::std::function<void(::Scripting::WatchdogEvent)>;
 
 public:
-    // prevent constructor by default
-    IWatchdog& operator=(IWatchdog const&);
-    IWatchdog(IWatchdog const&);
-    IWatchdog();
+    // member variables
+    // NOLINTBEGIN
+    ::ll::UntypedStorage<4, 32> mUnk3e4f42;
+    // NOLINTEND
 
 public:
     // virtual functions
@@ -43,6 +42,20 @@ public:
     virtual void endFrame() = 0;
 
     virtual void resetTimings() = 0;
+    // NOLINTEND
+
+public:
+    // special member functions without symbols
+    // NOLINTBEGIN
+    explicit IWatchdog(::Scripting::WatchdogSettings);
+    // NOLINTEND
+
+public:
+    // prevent constructor by default
+    // NOLINTBEGIN
+    IWatchdog& operator=(IWatchdog const&);
+    IWatchdog();
+    IWatchdog(IWatchdog const&);
     // NOLINTEND
 };
 

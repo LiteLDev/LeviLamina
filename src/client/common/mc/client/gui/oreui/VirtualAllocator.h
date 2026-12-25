@@ -3,15 +3,22 @@
 #include "mc/_HeaderOutputPredefine.h"
 
 // auto generated inclusion list
+#if defined(LL_PLAT_C)
 #include "mc/external/gameface/cohtml/IVirtualAllocator.h"
+#endif
 
 namespace OreUI {
 
-class VirtualAllocator : public ::cohtml::IVirtualAllocator {
+#if defined(LL_PLAT_C)
+class VirtualAllocator : public ::cohtml::IVirtualAllocator
+#else
+class VirtualAllocator
+#endif
+{
 public:
     // virtual functions
     // NOLINTBEGIN
-    virtual ~VirtualAllocator() /*override*/ = default;
+    virtual ~VirtualAllocator() /*override*/;
 
     virtual uint64 GetAllocationPageSize() const /*override*/;
 
@@ -22,6 +29,30 @@ public:
     virtual bool Free(void* address, uint64 size, int flags) /*override*/;
 
     virtual bool PartialFree(void* address, uint64 oldSize, uint64 newSize, int) /*override*/;
+    // NOLINTEND
+
+public:
+    // member functions
+    // NOLINTBEGIN
+#if defined(LL_PLAT_A)
+    MCNAPI VirtualAllocator();
+#endif
+    // NOLINTEND
+
+public:
+    // special member functions without symbols
+    // NOLINTBEGIN
+#if defined(LL_PLAT_C)
+    VirtualAllocator() = default;
+#endif
+    // NOLINTEND
+
+public:
+    // constructor thunks
+    // NOLINTBEGIN
+#if defined(LL_PLAT_A)
+    MCNAPI void* $constructor();
+#endif
     // NOLINTEND
 
 public:

@@ -8,6 +8,7 @@ class HashedString;
 // clang-format on
 
 namespace CreakingStates {
+
 // static variables
 // NOLINTBEGIN
 MCNAPI ::HashedString const& CRUMBLING();

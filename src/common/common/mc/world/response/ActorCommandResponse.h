@@ -4,15 +4,15 @@
 
 // auto generated inclusion list
 #include "mc/util/Factory.h"
-#include "mc/util/json_util/JsonSchemaObjectNode.h"
 #include "mc/world/response/ActorEventResponse.h"
 #include "mc/world/response/CommandResponseBase.h"
 
 // auto generated forward declare list
 // clang-format off
 class RenderParams;
-struct ActorEventResponseCollection;
 namespace JsonUtil { class EmptyClass; }
+namespace JsonUtil { template <typename T0, typename T1> class JsonSchemaObjectNode; }
+struct ActorEventResponseCollection;
 // clang-format on
 
 class ActorCommandResponse : public ::CommandResponseBase, public ::ActorEventResponse {
@@ -28,6 +28,16 @@ public:
                                                root,
         ::Factory<::ActorEventResponse> const& factory
     ) const /*override*/;
+
+    virtual ~ActorCommandResponse() /*override*/ = default;
+    // NOLINTEND
+
+public:
+    // destructor thunk
+    // NOLINTBEGIN
+#if defined(LL_PLAT_A)
+    MCNAPI void $destructor();
+#endif
     // NOLINTEND
 
 public:
@@ -42,7 +52,15 @@ public:
                                                root,
         ::Factory<::ActorEventResponse> const& factory
     ) const;
+    // NOLINTEND
 
+public:
+    // vftables
+    // NOLINTBEGIN
+#if defined(LL_PLAT_A)
+    MCNAPI static void** $vftable();
 
+    MCNAPI static void** $vftableForActorEventResponse();
+#endif
     // NOLINTEND
 };

@@ -11,6 +11,7 @@ struct PushablePreset;
 // clang-format on
 
 namespace PushableByEntityUtility {
+
 // functions
 // NOLINTBEGIN
 MCNAPI ::PushablePreset const&
@@ -18,11 +19,11 @@ getPreset(::Actor const& owner, ::PushableByEntityComponent const& component, ::
 
 MCNAPI void pullToRide(::Actor& owner, ::Actor& other);
 
-MCAPI void push(::Actor& owner, ::Vec3 const& vec);
+LL_PLATVAL_CA(MCAPI, MCNAPI) void push(::Actor& owner, ::Actor& other, bool pushSelfOnly);
 
-MCAPI void push(::Actor& owner, ::Actor& other, bool pushSelfOnly);
+LL_PLATVAL_CA(MCAPI, MCNAPI) void push(::Actor& owner, ::Vec3 const& vec);
 
-MCAPI bool skipPush(::Actor& owner, ::Actor& other);
+LL_PLATVAL_CA(MCAPI, MCNAPI) bool skipPush(::Actor& owner, ::Actor& other);
 // NOLINTEND
 
 } // namespace PushableByEntityUtility

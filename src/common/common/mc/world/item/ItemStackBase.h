@@ -388,24 +388,24 @@ public:
     // constructor thunks
     // NOLINTBEGIN
 #ifdef LL_PLAT_C
-    MCNAPI void* $ctor();
+    MCNAPI void* $constructor();
 #endif
 
-    MCNAPI void* $ctor(::RecipeIngredient const& ingredient);
+    MCNAPI void* $constructor(::RecipeIngredient const& ingredient);
 
-    MCNAPI void* $ctor(::ItemStackBase const& rhs);
+    MCNAPI void* $constructor(::ItemStackBase const& rhs);
 
-    MCAPI void* $ctor(::Block const& block, int count, ::CompoundTag const* _userData);
+    MCAPI void* $constructor(::Block const& block, int count, ::CompoundTag const* _userData);
 
-    MCNAPI void* $ctor(::Item const& item, int count, int auxValue, ::CompoundTag const* _userData);
+    MCNAPI void* $constructor(::Item const& item, int count, int auxValue, ::CompoundTag const* _userData);
 
-    MCAPI void* $ctor(::std::string_view name, int count, int auxValue, ::CompoundTag const* _userData);
+    MCAPI void* $constructor(::std::string_view name, int count, int auxValue, ::CompoundTag const* _userData);
     // NOLINTEND
 
 public:
     // destructor thunk
     // NOLINTBEGIN
-    MCAPI void $dtor();
+    MCAPI void $destructor();
     // NOLINTEND
 
 public:

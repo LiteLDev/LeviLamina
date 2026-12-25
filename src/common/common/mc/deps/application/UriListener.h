@@ -11,12 +11,34 @@ class UriListener {
 public:
     // virtual functions
     // NOLINTBEGIN
+#if defined(LL_PLAT_S)
     virtual ~UriListener() = default;
+#endif
+
+#if !defined(LL_PLAT_S)
+    virtual ~UriListener();
+#endif
 
     virtual void onUri(::ActivationUri const& uri) = 0;
 
     virtual void tick() = 0;
 
     virtual void executeStartupUris() = 0;
+    // NOLINTEND
+
+public:
+    // destructor thunk
+    // NOLINTBEGIN
+#if defined(LL_PLAT_A)
+    MCNAPI void $destructor();
+#endif
+    // NOLINTEND
+
+public:
+    // vftables
+    // NOLINTBEGIN
+#if defined(LL_PLAT_A)
+    MCNAPI static void** $vftable();
+#endif
     // NOLINTEND
 };

@@ -8,6 +8,7 @@ class HashedString;
 // clang-format on
 
 namespace HappyGhastProperties {
+
 // static variables
 // NOLINTBEGIN
 MCNAPI ::HashedString const& CAN_MOVE();

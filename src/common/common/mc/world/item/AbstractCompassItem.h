@@ -22,9 +22,9 @@ public:
 public:
     // member variables
     // NOLINTBEGIN
-    ::ll::TypedStorage<4, 4, int>                                    mAtlasWidth;
-    ::ll::TypedStorage<4, 4, int>                                    mAtlasHeight;
-    ::ll::TypedStorage<8, 8, ::CompassSpriteCalculator& (*)(::Mob&)> mGetSpriteCalculator;
+    int mAtlasWidth;
+    int mAtlasHeight;
+    ::CompassSpriteCalculator& (*mGetSpriteCalculator)(::Mob&);
     // NOLINTEND
 
 public:
@@ -36,6 +36,44 @@ public:
     virtual int getAnimationFrameFor(::Mob* holder, bool, ::ItemStack const*, bool) const /*override*/;
 
     virtual int getEnchantSlot() const /*override*/;
+
+#if defined(LL_PLAT_A)
+    virtual ~AbstractCompassItem() /*override*/ = default;
+#endif
+    // NOLINTEND
+
+public:
+    // member functions
+    // NOLINTBEGIN
+#if defined(LL_PLAT_A)
+    MCNAPI
+    AbstractCompassItem(::std::string const& name, int id, ::CompassSpriteCalculator& (*getSpriteCalculator)(::Mob&));
+
+    MCNAPI void setTextureDimensions(ushort texSizeW, ushort texSizeH);
+#endif
+    // NOLINTEND
+
+public:
+    // special member functions without symbols
+    // NOLINTBEGIN
+#if !defined(LL_PLAT_A)
+    AbstractCompassItem(::std::string const& name, int id, ::CompassSpriteCalculator& (*getSpriteCalculator)(::Mob&));
+#endif
+    // NOLINTEND
+
+public:
+    // prevent constructor by default
+    // NOLINTBEGIN
+    AbstractCompassItem();
+    // NOLINTEND
+
+public:
+    // constructor thunks
+    // NOLINTBEGIN
+#if defined(LL_PLAT_A)
+    MCNAPI void*
+    $constructor(::std::string const& name, int id, ::CompassSpriteCalculator& (*getSpriteCalculator)(::Mob&));
+#endif
     // NOLINTEND
 
 public:
@@ -44,10 +82,16 @@ public:
     MCNAPI ::ResolvedItemIconInfo
     $getIconInfo(::ItemStackBase const& item, int newAnimationFrame, bool inInventoryPane) const;
 
-    MCAPI int $getAnimationFrameFor(::Mob* holder, bool, ::ItemStack const*, bool) const;
+    LL_PLATVAL_CA(MCAPI, MCNAPI) int $getAnimationFrameFor(::Mob* holder, bool, ::ItemStack const*, bool) const;
 
     MCNAPI int $getEnchantSlot() const;
+    // NOLINTEND
 
-
+public:
+    // vftables
+    // NOLINTBEGIN
+#if defined(LL_PLAT_A)
+    MCNAPI static void** $vftable();
+#endif
     // NOLINTEND
 };

@@ -19,21 +19,41 @@ class ConstantHeight : public ::br::worldgen::HeightProvider {
 public:
     // member variables
     // NOLINTBEGIN
-    ::ll::TypedStorage<8, 16, ::br::worldgen::VerticalAnchor> mAnchor;
+    ::br::worldgen::VerticalAnchor mAnchor;
     // NOLINTEND
 
 public:
     // virtual functions
     // NOLINTBEGIN
     virtual int sample(::IRandom&, ::br::worldgen::WorldGenContext const& heightAccessor) const /*override*/;
+
+    virtual ~ConstantHeight() /*override*/ = default;
+    // NOLINTEND
+
+public:
+    // special member functions without symbols
+    // NOLINTBEGIN
+    explicit ConstantHeight(::br::worldgen::VerticalAnchor);
+    // NOLINTEND
+
+public:
+    // prevent constructor by default
+    // NOLINTBEGIN
+    ConstantHeight();
+    // NOLINTEND
+
+public:
+    // static functions
+    // NOLINTBEGIN
+#if defined(LL_PLAT_A)
+    MCNAPI static ::br::worldgen::ConstantHeight of(::br::worldgen::VerticalAnchor value);
+#endif
     // NOLINTEND
 
 public:
     // virtual function thunks
     // NOLINTBEGIN
     MCNAPI int $sample(::IRandom&, ::br::worldgen::WorldGenContext const& heightAccessor) const;
-
-
     // NOLINTEND
 
 public:

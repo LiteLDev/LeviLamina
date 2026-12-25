@@ -3,10 +3,8 @@
 #include "mc/_HeaderOutputPredefine.h"
 
 // auto generated inclusion list
-#include "mc/deps/core/file/PathBuffer.h"
 #include "mc/deps/core/utility/NonOwnerPointer.h"
 #include "mc/deps/core/utility/UniqueOwnerPointer.h"
-#include "mc/platform/Result.h"
 #include "mc/world/level/storage/LevelDataLoadResult.h"
 #include "mc/world/level/storage/LevelStorageSource.h"
 
@@ -21,22 +19,20 @@ class LevelStorage;
 class LevelStorageEventing;
 class SaveTransactionManager;
 class Scheduler;
-struct LevelInfoPath;
+namespace Bedrock { template <typename T0, typename T1> class Result; }
 namespace Core { class FilePathManager; }
 namespace Core { class Path; }
+namespace Core { template <typename T0> class PathBuffer; }
+struct LevelInfoPath;
 // clang-format on
 
 class ExternalFileLevelStorageSource : public ::LevelStorageSource {
 public:
     // member variables
     // NOLINTBEGIN
-    ::ll::TypedStorage<8, 24, ::Bedrock::NotNullNonOwnerPtr<::SaveTransactionManager>> mSaveTransactionManager;
-    ::ll::TypedStorage<8, 24, ::Bedrock::NotNullNonOwnerPtr<::Core::FilePathManager>>  mFilePathManager;
+    ::Bedrock::NotNullNonOwnerPtr<::SaveTransactionManager> mSaveTransactionManager;
+    ::Bedrock::NotNullNonOwnerPtr<::Core::FilePathManager>  mFilePathManager;
     // NOLINTEND
-
-public:
-    // prevent constructor by default
-    ExternalFileLevelStorageSource();
 
 public:
     // virtual functions
@@ -110,9 +106,15 @@ public:
     // NOLINTEND
 
 public:
+    // prevent constructor by default
+    // NOLINTBEGIN
+    ExternalFileLevelStorageSource();
+    // NOLINTEND
+
+public:
     // constructor thunks
     // NOLINTBEGIN
-    MCNAPI void* $ctor(
+    MCNAPI void* $constructor(
         ::Bedrock::NotNullNonOwnerPtr<::Core::FilePathManager> const&  pathManager,
         ::Bedrock::NotNullNonOwnerPtr<::SaveTransactionManager> const& saveTransactionManager
     );
@@ -121,7 +123,7 @@ public:
 public:
     // destructor thunk
     // NOLINTBEGIN
-    MCNAPI void $dtor();
+    MCNAPI void $destructor();
     // NOLINTEND
 
 public:
@@ -180,8 +182,6 @@ public:
     MCNAPI ::std::string $getLevelIdFromPath(::Core::Path const& fullPath, ::Core::Path const& worldsPath) const;
 
     MCNAPI bool $isBetaRetailLevel(::std::string const&) const;
-
-
     // NOLINTEND
 
 public:

@@ -6,13 +6,21 @@ class MultiplayerLockState {
 public:
     // virtual functions
     // NOLINTBEGIN
-    virtual ~MultiplayerLockState() = default;
+    virtual ~MultiplayerLockState();
 
     virtual bool isLocked() const;
 
     virtual void setLockedByBehaviorPack(bool isLocked);
 
     virtual void setLockedByResourcePack(bool isLocked);
+    // NOLINTEND
+
+public:
+    // destructor thunk
+    // NOLINTBEGIN
+#if defined(LL_PLAT_A)
+    MCNAPI void $destructor();
+#endif
     // NOLINTEND
 
 public:

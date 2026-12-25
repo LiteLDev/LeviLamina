@@ -13,10 +13,10 @@ public:
     // NOLINTEND
 
 public:
-    // prevent constructor by default
-    Environment& operator=(Environment const&);
-    Environment(Environment const&);
-    Environment();
+    // special member functions without symbols
+    // NOLINTBEGIN
+    Environment() = default;
+    // NOLINTEND
 };
 
 } // namespace ScriptNativeModuleIds

@@ -17,39 +17,33 @@ public:
 public:
     // member variables
     // NOLINTBEGIN
-    ::ll::UntypedStorage<8, 16> mUnkb387b8;
-    ::ll::UntypedStorage<8, 80> mUnk4626f0;
-    ::ll::UntypedStorage<8, 24> mUnk58ff65;
-    ::ll::UntypedStorage<8, 80> mUnkb3f0f9;
-    ::ll::UntypedStorage<8, 24> mUnk9fcbc7;
-    ::ll::UntypedStorage<8, 80> mUnk5c2778;
-    ::ll::UntypedStorage<8, 24> mUnkc389dd;
+    ::ll::UntypedStorage<8, 16>                                      mUnke5375f;
+    ::ll::UntypedStorage<LL_PLATVAL_CA(8, 4), LL_PLATVAL_CA(80, 40)> mUnk3b7b51;
+    ::ll::UntypedStorage<8, 24>                                      mUnk6d9dc9;
+    ::ll::UntypedStorage<LL_PLATVAL_CA(8, 4), LL_PLATVAL_CA(80, 40)> mUnkdac18c;
+    ::ll::UntypedStorage<8, 24>                                      mUnk16e478;
+    ::ll::UntypedStorage<LL_PLATVAL_CA(8, 4), LL_PLATVAL_CA(80, 40)> mUnkdc0b76;
+    ::ll::UntypedStorage<8, 24>                                      mUnk77e9f5;
     // NOLINTEND
 
-#ifdef LL_PLAT_S
 public:
-    // prevent constructor by default
-    MessPublicKeyManager& operator=(MessPublicKeyManager const&);
-    MessPublicKeyManager(MessPublicKeyManager const&);
-    MessPublicKeyManager();
-
-#else // LL_PLAT_C
-public:
-    // prevent constructor by default
-    MessPublicKeyManager& operator=(MessPublicKeyManager const&);
-    MessPublicKeyManager(MessPublicKeyManager const&);
-
+    // virtual functions
+    // NOLINTBEGIN
+#if !defined(LL_PLAT_S)
+    virtual ~MessPublicKeyManager() /*override*/ = default;
 #endif
+    // NOLINTEND
+
 public:
     // member functions
     // NOLINTBEGIN
-#ifdef LL_PLAT_C
+#if !defined(LL_PLAT_S)
     MCNAPI MessPublicKeyManager();
 #endif
 
     MCNAPI ::std::vector<::std::string> getMessLoginPublicKeys();
 
-#ifdef LL_PLAT_C
+#if !defined(LL_PLAT_S)
     MCNAPI ::std::vector<::std::string> getMessSigningPublicKeys();
 
     MCNAPI void
@@ -58,16 +52,47 @@ public:
     // NOLINTEND
 
 public:
+    // special member functions without symbols
+    // NOLINTBEGIN
+#if defined(LL_PLAT_S)
+    MessPublicKeyManager() = default;
+#endif
+    // NOLINTEND
+
+public:
+    // prevent constructor by default
+    // NOLINTBEGIN
+#if defined(LL_PLAT_S)
+    MessPublicKeyManager& operator=(MessPublicKeyManager const&);
+#endif
+
+#if !defined(LL_PLAT_S)
+    MessPublicKeyManager& operator=(MessPublicKeyManager const&);
+    MessPublicKeyManager(MessPublicKeyManager const&);
+#endif
+    // NOLINTEND
+
+public:
     // constructor thunks
     // NOLINTBEGIN
-#ifdef LL_PLAT_C
-    MCNAPI void* $ctor();
+#if !defined(LL_PLAT_S)
+    MCNAPI void* $constructor();
+#endif
+    // NOLINTEND
+
+public:
+    // destructor thunk
+    // NOLINTBEGIN
+#if defined(LL_PLAT_A)
+    MCNAPI void $destructor();
 #endif
     // NOLINTEND
 
 public:
     // vftables
     // NOLINTBEGIN
+#if !defined(LL_PLAT_S)
     MCNAPI static void** $vftable();
+#endif
     // NOLINTEND
 };

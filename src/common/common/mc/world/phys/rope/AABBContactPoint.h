@@ -9,8 +9,8 @@ struct AABBContactPoint {
 public:
     // member variables
     // NOLINTBEGIN
-    ::ll::TypedStorage<4, 4, int>     mNormalIndex;
-    ::ll::TypedStorage<4, 4, float>   mSignedPenetration;
-    ::ll::TypedStorage<4, 12, ::Vec3> mNormal;
+    int    mNormalIndex;
+    float  mSignedPenetration;
+    ::Vec3 mNormal;
     // NOLINTEND
 };

@@ -8,6 +8,7 @@ class AABB;
 // clang-format on
 
 namespace FarmBlockConsts {
+
 // static variables
 // NOLINTBEGIN
 MCNAPI ::AABB const& FARM_BLOCK_VISUAL_SHAPE();

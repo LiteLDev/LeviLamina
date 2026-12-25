@@ -11,7 +11,7 @@ struct AppendLoot {
 public:
     // member variables
     // NOLINTBEGIN
-    ::ll::TypedStorage<8, 32, ::SharedTypes::FileReference<17>> mLootTable;
+    ::SharedTypes::FileReference<(::SharedTypes::AssetType)17> mLootTable;
     // NOLINTEND
 };
 

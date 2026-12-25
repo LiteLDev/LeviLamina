@@ -9,23 +9,17 @@
 // clang-format off
 class PauseScreenModel;
 class PlayerListEntry;
-struct ActorUniqueID;
 namespace Json { class Value; }
+struct ActorUniqueID;
 // clang-format on
 
 class EduMultiplayerPauseMenuScreenController : public ::ClientInstanceScreenController {
 public:
     // member variables
     // NOLINTBEGIN
-    ::ll::TypedStorage<8, 8, ::std::vector<::ActorUniqueID> const&>  mClientIds;
-    ::ll::TypedStorage<8, 16, ::std::shared_ptr<::PauseScreenModel>> mPauseScreenModel;
+    ::std::vector<::ActorUniqueID> const& mClientIds;
+    ::std::shared_ptr<::PauseScreenModel> mPauseScreenModel;
     // NOLINTEND
-
-public:
-    // prevent constructor by default
-    EduMultiplayerPauseMenuScreenController& operator=(EduMultiplayerPauseMenuScreenController const&);
-    EduMultiplayerPauseMenuScreenController(EduMultiplayerPauseMenuScreenController const&);
-    EduMultiplayerPauseMenuScreenController();
 
 public:
     // virtual functions
@@ -46,18 +40,31 @@ public:
     );
 
     MCNAPI ::PlayerListEntry const& _getLevelLocalPlayerListEntry();
+
+#if defined(LL_PLAT_A)
+    MCNAPI void _registerBindings();
+#endif
+    // NOLINTEND
+
+public:
+    // prevent constructor by default
+    // NOLINTBEGIN
+    EduMultiplayerPauseMenuScreenController& operator=(EduMultiplayerPauseMenuScreenController const&);
+    EduMultiplayerPauseMenuScreenController();
+    EduMultiplayerPauseMenuScreenController(EduMultiplayerPauseMenuScreenController const&);
     // NOLINTEND
 
 public:
     // constructor thunks
     // NOLINTBEGIN
-    MCNAPI void* $ctor(::std::shared_ptr<::PauseScreenModel> model, ::std::vector<::ActorUniqueID> const& clientIds);
+    MCNAPI void*
+    $constructor(::std::shared_ptr<::PauseScreenModel> model, ::std::vector<::ActorUniqueID> const& clientIds);
     // NOLINTEND
 
 public:
     // destructor thunk
     // NOLINTBEGIN
-    MCNAPI void $dtor();
+    MCNAPI void $destructor();
     // NOLINTEND
 
 public:
@@ -73,6 +80,12 @@ public:
     // NOLINTBEGIN
     MCNAPI static void** $vftableForEnableNonOwnerReferences();
 
+#if defined(LL_PLAT_C)
     MCNAPI static void** $vftableForScreenController();
+#endif
+
+#if defined(LL_PLAT_A)
+    MCNAPI static void** $vftable();
+#endif
     // NOLINTEND
 };

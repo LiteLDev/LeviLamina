@@ -8,14 +8,22 @@ struct CollisionBoxComponentDefinition {
 public:
     // member variables
     // NOLINTBEGIN
-    ::ll::TypedStorage<4, 4, float> mWidth;
-    ::ll::TypedStorage<4, 4, float> mHeight;
+    float mWidth;
+    float mHeight;
     // NOLINTEND
 
 public:
     // static variables
     // NOLINTBEGIN
-    MCNAPI static ::std::string_view const& NAME();
+#if defined(LL_PLAT_A)
+    MCNAPI static float const& DEFAULT_HEIGHT();
+
+    MCNAPI static float const& DEFAULT_WIDTH();
+#endif
+
+#if !defined(LL_PLAT_A)
+    MCAPI static ::std::string_view const& NAME();
+#endif
     // NOLINTEND
 };
 

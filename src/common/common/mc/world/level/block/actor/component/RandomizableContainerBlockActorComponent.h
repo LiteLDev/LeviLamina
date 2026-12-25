@@ -20,6 +20,8 @@ public:
     virtual void save(::CompoundTag&, ::SaveContext const&) const /*override*/;
 
     virtual void load(::CompoundTag const&, ::ILevel&, ::BlockActorVersion) /*override*/;
+
+    virtual ~RandomizableContainerBlockActorComponent() /*override*/ = default;
     // NOLINTEND
 
 public:
@@ -28,8 +30,6 @@ public:
     MCNAPI void $save(::CompoundTag&, ::SaveContext const&) const;
 
     MCNAPI void $load(::CompoundTag const&, ::ILevel&, ::BlockActorVersion);
-
-
     // NOLINTEND
 
 public:

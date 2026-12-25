@@ -19,14 +19,8 @@ class StunAddressAttribute : public ::webrtc::StunAttribute {
 public:
     // member variables
     // NOLINTBEGIN
-    ::ll::UntypedStorage<8, 80> mUnkad52a8;
+    ::ll::UntypedStorage<8, LL_PLATVAL_CA(80, 72)> mUnk2c1022;
     // NOLINTEND
-
-public:
-    // prevent constructor by default
-    StunAddressAttribute& operator=(StunAddressAttribute const&);
-    StunAddressAttribute(StunAddressAttribute const&);
-    StunAddressAttribute();
 
 public:
     // virtual functions
@@ -43,15 +37,47 @@ public:
 public:
     // member functions
     // NOLINTBEGIN
-    MCNAPI void SetAddress(::webrtc::SocketAddress const& addr);
+#if defined(LL_PLAT_A)
+    MCNAPI StunAddressAttribute(ushort type, ::webrtc::SocketAddress const& addr);
+#endif
 
     MCNAPI StunAddressAttribute(ushort type, ushort length);
+
+    MCNAPI void SetAddress(::webrtc::SocketAddress const& addr);
+    // NOLINTEND
+
+public:
+    // special member functions without symbols
+    // NOLINTBEGIN
+#if !defined(LL_PLAT_A)
+    StunAddressAttribute(ushort type, ::webrtc::SocketAddress const& addr);
+#endif
+    // NOLINTEND
+
+public:
+    // prevent constructor by default
+    // NOLINTBEGIN
+    StunAddressAttribute& operator=(StunAddressAttribute const&);
+    StunAddressAttribute();
+    StunAddressAttribute(StunAddressAttribute const&);
     // NOLINTEND
 
 public:
     // constructor thunks
     // NOLINTBEGIN
-    MCNAPI void* $ctor(ushort type, ushort length);
+#if defined(LL_PLAT_A)
+    MCNAPI void* $constructor(ushort type, ::webrtc::SocketAddress const& addr);
+#endif
+
+    MCNAPI void* $constructor(ushort type, ushort length);
+    // NOLINTEND
+
+public:
+    // destructor thunk
+    // NOLINTBEGIN
+#if defined(LL_PLAT_A)
+    MCNAPI void $destructor();
+#endif
     // NOLINTEND
 
 public:
@@ -62,8 +88,6 @@ public:
     MCNAPI bool $Read(::webrtc::ByteBufferReader* buf);
 
     MCNAPI bool $Write(::webrtc::ByteBufferWriter* buf) const;
-
-
     // NOLINTEND
 
 public:

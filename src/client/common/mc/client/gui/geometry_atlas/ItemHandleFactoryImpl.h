@@ -21,8 +21,18 @@ class ItemHandleFactoryImpl : public ::OreUI::IItemHandleFactory {
 public:
     // member variables
     // NOLINTBEGIN
-    ::ll::TypedStorage<8, 64, ::brstd::move_only_function<::ItemRegistryRef() const>>        mGetItemRegistry;
-    ::ll::TypedStorage<8, 64, ::brstd::move_only_function<::TickingTextures const*() const>> mGetTickingTextures;
+#if defined(LL_PLAT_C)
+    ::brstd::move_only_function<::ItemRegistryRef() const> mGetItemRegistry;
+#endif
+#if defined(LL_PLAT_A)
+    ::brstd::move_only_function<::ItemRegistryRef() const> mGetItemRegistry;
+#endif
+#if defined(LL_PLAT_C)
+    ::brstd::move_only_function<::TickingTextures const*() const> mGetTickingTextures;
+#endif
+#if defined(LL_PLAT_A)
+    ::brstd::move_only_function<::TickingTextures const*() const> mGetTickingTextures;
+#endif
     // NOLINTEND
 
 public:
@@ -30,12 +40,56 @@ public:
     // NOLINTBEGIN
     virtual ::std::shared_ptr<::GeometryAtlas::IItemHandle>
     createItem(::std::string_view name, ::std::unique_ptr<::PropertyBag> bag) const /*override*/;
+
+    virtual ~ItemHandleFactoryImpl() /*override*/ = default;
     // NOLINTEND
 
 public:
     // member functions
     // NOLINTBEGIN
+#if defined(LL_PLAT_A)
     MCNAPI ::std::optional<int> _resolveBlockIDAux(::BlockType const& blockType) const;
+#endif
+    // NOLINTEND
+
+public:
+    // special member functions without symbols
+    // NOLINTBEGIN
+#if defined(LL_PLAT_C)
+    ItemHandleFactoryImpl(
+        ::brstd::move_only_function<::ItemRegistryRef() const>&&,
+        ::brstd::move_only_function<::TickingTextures const*() const>&&
+    );
+#endif
+
+#if defined(LL_PLAT_A)
+    ItemHandleFactoryImpl(
+        ::brstd::move_only_function<::ItemRegistryRef() const>&&,
+        ::brstd::move_only_function<::TickingTextures const*() const>&&
+    );
+#endif
+    // NOLINTEND
+
+public:
+    // prevent constructor by default
+    // NOLINTBEGIN
+    ItemHandleFactoryImpl();
+    // NOLINTEND
+
+public:
+    // static functions
+    // NOLINTBEGIN
+#if defined(LL_PLAT_C)
+    MCNAPI static ::std::optional<int> _resolveBlockIDAux(::BlockType const& blockType);
+#endif
+    // NOLINTEND
+
+public:
+    // destructor thunk
+    // NOLINTBEGIN
+#if defined(LL_PLAT_A)
+    MCNAPI void $destructor();
+#endif
     // NOLINTEND
 
 public:

@@ -21,10 +21,20 @@ public:
         // NOLINTEND
 
     public:
+        // special member functions without symbols
+        // NOLINTBEGIN
+        TimeAndValue2() = default;
+
+        TimeAndValue2(uint64, uint64);
+
+        ~TimeAndValue2() = default;
+        // NOLINTEND
+
+    public:
         // prevent constructor by default
+        // NOLINTBEGIN
         TimeAndValue2& operator=(TimeAndValue2 const&);
-        TimeAndValue2(TimeAndValue2 const&);
-        TimeAndValue2();
+        // NOLINTEND
     };
 
 public:
@@ -32,19 +42,29 @@ public:
     // NOLINTBEGIN
     ::ll::UntypedStorage<8, 8>  mUnk85e95b;
     ::ll::UntypedStorage<8, 8>  mUnkfb361b;
-    ::ll::UntypedStorage<8, 24> mUnke01d2f;
+    ::ll::UntypedStorage<8, 24> mUnk570a2e;
     // NOLINTEND
-
-public:
-    // prevent constructor by default
-    BPSTracker& operator=(BPSTracker const&);
-    BPSTracker(BPSTracker const&);
-    BPSTracker();
 
 public:
     // member functions
     // NOLINTBEGIN
     MCNAPI void Push1(uint64 time, uint64 value1);
+    // NOLINTEND
+
+public:
+    // special member functions without symbols
+    // NOLINTBEGIN
+    BPSTracker() = default;
+
+    ~BPSTracker() = default;
+    // NOLINTEND
+
+public:
+    // prevent constructor by default
+    // NOLINTBEGIN
+#if !defined(LL_PLAT_A)
+    BPSTracker& operator=(BPSTracker const&);
+#endif
     // NOLINTEND
 };
 

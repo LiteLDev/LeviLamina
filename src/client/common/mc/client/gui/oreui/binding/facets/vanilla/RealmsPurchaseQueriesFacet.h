@@ -19,22 +19,18 @@ class RealmsPurchaseQueriesFacet : public ::OreUI::FacetBase_DEPRECATED<::OreUI:
 public:
     // member variables
     // NOLINTBEGIN
-    ::ll::TypedStorage<8, 16, ::std::shared_ptr<::Realms::LegacyRealmsPurchase>> mRealmsPurchase;
-    ::ll::TypedStorage<1, 1, bool>                                               mPurchaseDisabledDueToStoreVersion;
-    ::ll::TypedStorage<4, 4, ::Realms::LegacyRealmsPurchaseState>                mState;
-    ::ll::TypedStorage<4, 4, ::Realms::LegacyRealmsPurchaseFailureReason>        mFailureReason;
-    ::ll::TypedStorage<8, 16, ::Bedrock::PubSub::Subscription>                   mStateChangedSubscription;
-    ::ll::TypedStorage<1, 1, bool>                                               mIsDirty;
+    ::std::shared_ptr<::Realms::LegacyRealmsPurchase> mRealmsPurchase;
+    bool                                              mPurchaseDisabledDueToStoreVersion;
+    ::Realms::LegacyRealmsPurchaseState               mState;
+    ::Realms::LegacyRealmsPurchaseFailureReason       mFailureReason;
+    ::Bedrock::PubSub::Subscription                   mStateChangedSubscription;
+    bool                                              mIsDirty;
     // NOLINTEND
-
-public:
-    // prevent constructor by default
-    RealmsPurchaseQueriesFacet();
 
 public:
     // virtual functions
     // NOLINTBEGIN
-    virtual ~RealmsPurchaseQueriesFacet() /*override*/ = default;
+    virtual ~RealmsPurchaseQueriesFacet() /*override*/;
 
     virtual bool update() /*override*/;
     // NOLINTEND
@@ -55,21 +51,44 @@ public:
     // NOLINTEND
 
 public:
+    // prevent constructor by default
+    // NOLINTBEGIN
+    RealmsPurchaseQueriesFacet();
+    // NOLINTEND
+
+public:
     // static variables
     // NOLINTBEGIN
-    MCNAPI static ::std::add_lvalue_reference_t<char const[]> NAME();
+    MCNAPI static ::std::add_lvalue_reference_t<char const[30]> NAME();
     // NOLINTEND
 
 public:
     // constructor thunks
     // NOLINTBEGIN
-    MCNAPI void* $ctor(::std::shared_ptr<::Realms::LegacyRealmsPurchase> realmsPurchase, int expectedStoreVersion);
+    MCNAPI void*
+    $constructor(::std::shared_ptr<::Realms::LegacyRealmsPurchase> realmsPurchase, int expectedStoreVersion);
+    // NOLINTEND
+
+public:
+    // destructor thunk
+    // NOLINTBEGIN
+#if defined(LL_PLAT_A)
+    MCNAPI void $destructor();
+#endif
     // NOLINTEND
 
 public:
     // virtual function thunks
     // NOLINTBEGIN
     MCNAPI bool $update();
+    // NOLINTEND
+
+public:
+    // vftables
+    // NOLINTBEGIN
+#if defined(LL_PLAT_A)
+    MCNAPI static void** $vftable();
+#endif
     // NOLINTEND
 };
 

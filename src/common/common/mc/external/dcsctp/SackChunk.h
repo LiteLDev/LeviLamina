@@ -5,13 +5,13 @@
 // auto generated inclusion list
 #include "mc/external/dcsctp/Chunk.h"
 #include "mc/external/dcsctp/TLVTrait.h"
-#include "mc/external/webrtc/ArrayView.h"
-#include "mc/external/webrtc/StrongAlias.h"
 
 // auto generated forward declare list
 // clang-format off
 namespace dcsctp { class TSNTag; }
 namespace dcsctp { struct SackChunkConfig; }
+namespace webrtc { template <typename T0, ::std::ptrdiff_t T1> class ArrayView; }
+namespace webrtc { template <typename T0, typename T1> class StrongAlias; }
 // clang-format on
 
 namespace dcsctp {
@@ -28,31 +28,32 @@ public:
     public:
         // member variables
         // NOLINTBEGIN
-        ::ll::UntypedStorage<2, 2> mUnk73c7ea;
-        ::ll::UntypedStorage<2, 2> mUnk37a68e;
+        ::ll::UntypedStorage<2, 2> mUnk8bb214;
+        ::ll::UntypedStorage<2, 2> mUnk636eb2;
+        // NOLINTEND
+
+    public:
+        // special member functions without symbols
+        // NOLINTBEGIN
+        GapAckBlock(ushort, ushort);
         // NOLINTEND
 
     public:
         // prevent constructor by default
+        // NOLINTBEGIN
         GapAckBlock& operator=(GapAckBlock const&);
-        GapAckBlock(GapAckBlock const&);
         GapAckBlock();
+        // NOLINTEND
     };
 
 public:
     // member variables
     // NOLINTBEGIN
-    ::ll::UntypedStorage<4, 4>  mUnk67c613;
-    ::ll::UntypedStorage<4, 4>  mUnkfd7970;
-    ::ll::UntypedStorage<8, 24> mUnk465c2e;
-    ::ll::UntypedStorage<8, 16> mUnkeb8073;
+    ::ll::UntypedStorage<4, 4>                     mUnk665a75;
+    ::ll::UntypedStorage<4, 4>                     mUnk748d22;
+    ::ll::UntypedStorage<8, 24>                    mUnkcc7dc3;
+    ::ll::UntypedStorage<8, LL_PLATVAL_CA(16, 24)> mUnkf17e0e;
     // NOLINTEND
-
-public:
-    // prevent constructor by default
-    SackChunk& operator=(SackChunk const&);
-    SackChunk(SackChunk const&);
-    SackChunk();
 
 public:
     // virtual functions
@@ -67,12 +68,35 @@ public:
 public:
     // member functions
     // NOLINTBEGIN
+#if !defined(LL_PLAT_A)
     MCNAPI SackChunk(
-        ::webrtc::StrongAlias<::dcsctp::TSNTag, uint>             cumulative_tsn_ack,
-        uint                                                      a_rwnd,
-        ::std::vector<::dcsctp::SackChunk::GapAckBlock>           gap_ack_blocks,
-        ::std::set<::webrtc::StrongAlias<::dcsctp::TSNTag, uint>> duplicate_tsns
+        ::webrtc::StrongAlias<::dcsctp::TSNTag, uint>,
+        uint,
+        ::std::vector<::dcsctp::SackChunk::GapAckBlock>,
+        ::std::set<::webrtc::StrongAlias<::dcsctp::TSNTag, uint>>
     );
+#endif
+    // NOLINTEND
+
+public:
+    // special member functions without symbols
+    // NOLINTBEGIN
+#if defined(LL_PLAT_A)
+    SackChunk(
+        ::webrtc::StrongAlias<::dcsctp::TSNTag, uint>,
+        uint,
+        ::std::vector<::dcsctp::SackChunk::GapAckBlock>,
+        ::std::set<::webrtc::StrongAlias<::dcsctp::TSNTag, uint>>
+    );
+#endif
+    // NOLINTEND
+
+public:
+    // prevent constructor by default
+    // NOLINTBEGIN
+    SackChunk& operator=(SackChunk const&);
+    SackChunk();
+    SackChunk(SackChunk const&);
     // NOLINTEND
 
 public:
@@ -84,18 +108,20 @@ public:
 public:
     // constructor thunks
     // NOLINTBEGIN
-    MCNAPI void* $ctor(
-        ::webrtc::StrongAlias<::dcsctp::TSNTag, uint>             cumulative_tsn_ack,
-        uint                                                      a_rwnd,
-        ::std::vector<::dcsctp::SackChunk::GapAckBlock>           gap_ack_blocks,
-        ::std::set<::webrtc::StrongAlias<::dcsctp::TSNTag, uint>> duplicate_tsns
+#if !defined(LL_PLAT_A)
+    MCNAPI void* $constructor(
+        ::webrtc::StrongAlias<::dcsctp::TSNTag, uint>,
+        uint,
+        ::std::vector<::dcsctp::SackChunk::GapAckBlock>,
+        ::std::set<::webrtc::StrongAlias<::dcsctp::TSNTag, uint>>
     );
+#endif
     // NOLINTEND
 
 public:
     // destructor thunk
     // NOLINTBEGIN
-    MCNAPI void $dtor();
+    MCNAPI void $destructor();
     // NOLINTEND
 
 public:
@@ -104,8 +130,6 @@ public:
     MCNAPI void $SerializeTo(::std::vector<uchar>& out) const;
 
     MCNAPI ::std::string $ToString() const;
-
-
     // NOLINTEND
 
 public:

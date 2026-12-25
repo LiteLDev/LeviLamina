@@ -21,40 +21,104 @@ public:
     // clang-format on
 
     // Path inner types define
+    using NodeArray = ::std::vector<::Path::Node>;
+
     class Node {
     public:
         // member variables
         // NOLINTBEGIN
-        ::ll::TypedStorage<4, 12, ::BlockPos> pos;
-        ::ll::TypedStorage<4, 4, ::NodeType>  type;
+        ::BlockPos pos;
+        ::NodeType type;
+        // NOLINTEND
+
+    public:
+        // special member functions without symbols
+        // NOLINTBEGIN
+        Node() = default;
         // NOLINTEND
     };
-
-    using NodeArray = ::std::vector<::Path::Node>;
 
 public:
     // member variables
     // NOLINTBEGIN
-    ::ll::TypedStorage<8, 24, ::std::vector<::Path::Node>> mNodes;
-    ::ll::TypedStorage<8, 8, uint64>                       mIndex;
-    ::ll::TypedStorage<1, 1, ::PathCompletionType>         mCompletionType;
+    ::std::vector<::Path::Node> mNodes;
+    uint64                      mIndex;
+    ::PathCompletionType        mCompletionType;
     // NOLINTEND
 
 public:
     // member functions
     // NOLINTBEGIN
+#if defined(LL_PLAT_A)
+    MCNAPI Path();
+#endif
+
+    LL_PLATVAL_CA(MCAPI, MCNAPI) ~Path();
+
+#if defined(LL_PLAT_A)
+    MCNAPI void buildFromNodes(::std::vector<::Path::Node>&& nodeArray, ::PathCompletionType const completionType);
+
+    MCNAPI ::BlockPos const& currentPos() const;
+#endif
+
     MCNAPI ::Vec3 currentPos(::Actor const* actor) const;
+
+#if defined(LL_PLAT_A)
+    MCNAPI bool endsInXZ(::Vec3 const& pos);
+
+    MCNAPI ::PathCompletionType getCompletionType() const;
+
+    MCNAPI ::Vec3 getEndPos() const;
+
+    MCNAPI uint64 getIndex() const;
+
+    MCNAPI ::BlockPos const& getLastPos() const;
+
+    MCNAPI ::BlockPos const& getNodePos(uint64 index) const;
+
+    MCNAPI ::NodeType getNodeType(uint64 index) const;
+#endif
 
     MCNAPI ::Vec3 getPos(::Actor const* actor, uint64 index) const;
 
-    MCNAPI void setSize(uint64 length);
+#if defined(LL_PLAT_A)
+    MCNAPI uint64 getSize() const;
 
-    MCAPI ~Path();
+    MCNAPI bool isDone() const;
+
+    MCNAPI bool isValid() const;
+
+    MCNAPI ::std::unique_ptr<::Path> makeCopy() const;
+
+    MCNAPI void next();
+
+    MCNAPI bool sameAs(::Path* path) const;
+
+    MCNAPI void setIndex(uint64 index);
+#endif
+
+    MCNAPI void setSize(uint64 length);
+    // NOLINTEND
+
+public:
+    // special member functions without symbols
+    // NOLINTBEGIN
+#if !defined(LL_PLAT_A)
+    Path() = default;
+#endif
+    // NOLINTEND
+
+public:
+    // constructor thunks
+    // NOLINTBEGIN
+#if defined(LL_PLAT_A)
+    MCNAPI void* $constructor();
+#endif
     // NOLINTEND
 
 public:
     // destructor thunk
     // NOLINTBEGIN
-    MCFOLD void $dtor();
+    LL_PLATVAL_CA(MCFOLD, MCNAPI) void $destructor();
     // NOLINTEND
 };

@@ -4,7 +4,7 @@
 
 namespace ui {
 
-enum class Draggable : schar {
+enum class Draggable : char {
     NotDraggable = 0,
     Horizontal   = 1,
     Vertical     = 2,

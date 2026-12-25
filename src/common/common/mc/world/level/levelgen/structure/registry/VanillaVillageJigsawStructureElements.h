@@ -16,7 +16,8 @@ class VanillaVillageJigsawStructureElements {
 public:
     // static functions
     // NOLINTBEGIN
-    MCAPI static void initialize(
+    LL_PLATVAL_CA(MCAPI, MCNAPI)
+    static void initialize(
         ::Bedrock::NotNullNonOwnerPtr<::IStructureTemplateManager> manager,
         ::FeatureRegistry&                                         featureRegistry,
         ::JigsawStructureRegistry&                                 jigsawRegistry

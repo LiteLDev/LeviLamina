@@ -10,12 +10,40 @@ class WorldTemplatesScreenControllerProxy : public ::ScreenControllerProxy {
 public:
     // member variables
     // NOLINTBEGIN
-    ::ll::TypedStorage<8, 256, ::WorldTemplatesScreenControllerProxyCallbacks const> mCallbacks;
+    ::WorldTemplatesScreenControllerProxyCallbacks const mCallbacks;
     // NOLINTEND
 
 public:
     // virtual functions
     // NOLINTBEGIN
-    virtual ~WorldTemplatesScreenControllerProxy() /*override*/ = default;
+    virtual ~WorldTemplatesScreenControllerProxy() /*override*/;
+    // NOLINTEND
+
+public:
+    // special member functions without symbols
+    // NOLINTBEGIN
+    explicit WorldTemplatesScreenControllerProxy(::WorldTemplatesScreenControllerProxyCallbacks const&);
+    // NOLINTEND
+
+public:
+    // prevent constructor by default
+    // NOLINTBEGIN
+    WorldTemplatesScreenControllerProxy();
+    // NOLINTEND
+
+public:
+    // destructor thunk
+    // NOLINTBEGIN
+#if defined(LL_PLAT_A)
+    MCNAPI void $destructor();
+#endif
+    // NOLINTEND
+
+public:
+    // vftables
+    // NOLINTBEGIN
+#if defined(LL_PLAT_A)
+    MCNAPI static void** $vftable();
+#endif
     // NOLINTEND
 };

@@ -8,6 +8,7 @@
 
 // auto generated forward declare list
 // clang-format off
+class ClientInstanceScreenModel;
 struct ScreenViewCommand;
 // clang-format on
 
@@ -29,30 +30,32 @@ public:
     public:
         // member variables
         // NOLINTBEGIN
-        ::ll::TypedStorage<1, 1, bool>       mIsChatMute;
-        ::ll::TypedStorage<1, 1, bool>       mIsTTSOn;
-        ::ll::TypedStorage<4, 4, ::Typeface> mTypeface;
-        ::ll::TypedStorage<4, 4, int>        mFontSize;
-        ::ll::TypedStorage<4, 4, float>      mLineSpacing;
-        ::ll::TypedStorage<4, 4, int>        mChatColorCode;
-        ::ll::TypedStorage<4, 4, int>        mMentionsColorCode;
+        bool       mIsChatMute;
+        bool       mIsTTSOn;
+        ::Typeface mTypeface;
+        int        mFontSize;
+        float      mLineSpacing;
+        int        mChatColorCode;
+        int        mMentionsColorCode;
         // NOLINTEND
     };
 
 public:
     // member variables
     // NOLINTBEGIN
-    ::ll::TypedStorage<4, 24, ::ChatSettingsScreenController::ChatSettings>      mInitialSettings;
-    ::ll::TypedStorage<4, 24, ::ChatSettingsScreenController::ChatSettings>      mSettings;
-    ::ll::TypedStorage<1, 1, bool const>                                         mLanguageCanBeSmooth;
-    ::ll::TypedStorage<8, 64, ::std::function<void()>>                           mRefreshChatCallback;
-    ::ll::TypedStorage<8, 64, ::std::function<void(::std::string const&, bool)>> mFocusControlCallback;
+    ::ChatSettingsScreenController::ChatSettings      mInitialSettings;
+    ::ChatSettingsScreenController::ChatSettings      mSettings;
+    bool const                                        mLanguageCanBeSmooth;
+    ::std::function<void()>                           mRefreshChatCallback;
+    ::std::function<void(::std::string const&, bool)> mFocusControlCallback;
     // NOLINTEND
 
 public:
     // virtual functions
     // NOLINTBEGIN
     virtual void setViewCommand(::ScreenViewCommand const& callback) /*override*/;
+
+    virtual ~ChatSettingsScreenController() /*override*/ = default;
     // NOLINTEND
 
 public:
@@ -64,8 +67,38 @@ public:
     // NOLINTEND
 
 public:
+    // special member functions without symbols
+    // NOLINTBEGIN
+    ChatSettingsScreenController(::std::shared_ptr<::ClientInstanceScreenModel>, ::std::function<void()>);
+    // NOLINTEND
+
+public:
+    // prevent constructor by default
+    // NOLINTBEGIN
+    ChatSettingsScreenController();
+    // NOLINTEND
+
+public:
+    // destructor thunk
+    // NOLINTBEGIN
+#if defined(LL_PLAT_A)
+    MCNAPI void $destructor();
+#endif
+    // NOLINTEND
+
+public:
     // virtual function thunks
     // NOLINTBEGIN
     MCNAPI void $setViewCommand(::ScreenViewCommand const& callback);
+    // NOLINTEND
+
+public:
+    // vftables
+    // NOLINTBEGIN
+#if defined(LL_PLAT_A)
+    MCNAPI static void** $vftable();
+
+    MCNAPI static void** $vftableForEnableNonOwnerReferences();
+#endif
     // NOLINTEND
 };

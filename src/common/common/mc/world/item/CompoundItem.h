@@ -4,12 +4,15 @@
 
 // auto generated inclusion list
 #include "mc/world/item/ChemistryItem.h"
+#if defined(LL_PLAT_A)
+#include "mc/world/item/CompoundContainerType.h"
+#endif
 #include "mc/world/item/CompoundType.h"
+#include "mc/world/item/Item.h"
 
 // auto generated forward declare list
 // clang-format off
 class CompoundTag;
-class Item;
 class ItemDescriptor;
 class ItemInstance;
 class ItemStackBase;
@@ -30,14 +33,44 @@ public:
 
     virtual ::ResolvedItemIconInfo
     getIconInfo(::ItemStackBase const& item, int newAnimationFrame, bool inInventoryPane) const /*override*/;
+
+    virtual ~CompoundItem() /*override*/ = default;
+    // NOLINTEND
+
+public:
+    // member functions
+    // NOLINTBEGIN
+#if defined(LL_PLAT_A)
+    MCNAPI CompoundItem(::std::string const& name, int id, bool isChemistryEnabled);
+#endif
+    // NOLINTEND
+
+public:
+    // special member functions without symbols
+    // NOLINTBEGIN
+#if !defined(LL_PLAT_A)
+    CompoundItem(::std::string const& name, int id, bool isChemistryEnabled);
+#endif
+    // NOLINTEND
+
+public:
+    // prevent constructor by default
+    // NOLINTBEGIN
+    CompoundItem();
     // NOLINTEND
 
 public:
     // static functions
     // NOLINTBEGIN
-#ifdef LL_PLAT_C
+#if !defined(LL_PLAT_S)
     MCNAPI static ::std::string _getName(::CompoundType type);
+#endif
 
+#if defined(LL_PLAT_A)
+    MCNAPI static ::CompoundContainerType getCompoundContainer(::ItemInstance const& instance);
+#endif
+
+#if !defined(LL_PLAT_S)
     MCNAPI static ::std::string getCompoundFormula(::ItemInstance const& instance);
 #endif
 
@@ -63,6 +96,14 @@ public:
     // NOLINTEND
 
 public:
+    // constructor thunks
+    // NOLINTBEGIN
+#if defined(LL_PLAT_A)
+    MCNAPI void* $constructor(::std::string const& name, int id, bool isChemistryEnabled);
+#endif
+    // NOLINTEND
+
+public:
     // virtual function thunks
     // NOLINTBEGIN
     MCNAPI bool $isValidAuxValue(int auxValue) const;
@@ -74,8 +115,6 @@ public:
 
     MCNAPI ::ResolvedItemIconInfo
     $getIconInfo(::ItemStackBase const& item, int newAnimationFrame, bool inInventoryPane) const;
-
-
     // NOLINTEND
 
 public:

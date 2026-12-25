@@ -2,6 +2,13 @@
 
 #include "mc/_HeaderOutputPredefine.h"
 
+// auto generated forward declare list
+// clang-format off
+#if defined(LL_PLAT_A)
+struct FrustumEdges;
+#endif
+// clang-format on
+
 class Frustum {
 public:
     // Frustum inner types define
@@ -25,26 +32,67 @@ public:
 public:
     // member variables
     // NOLINTBEGIN
-    ::ll::UntypedStorage<4, 96> mUnk8b8fad;
-    ::ll::UntypedStorage<4, 48> mUnk7522ba;
-    ::ll::UntypedStorage<4, 48> mUnkae1f35;
+    ::ll::UntypedStorage<4, 96> mUnkfc8e32;
+    ::ll::UntypedStorage<4, 48> mUnk684f6f;
+    ::ll::UntypedStorage<4, 48> mUnk5fb995;
     // NOLINTEND
-
-public:
-    // prevent constructor by default
-    Frustum& operator=(Frustum const&);
-    Frustum(Frustum const&);
-    Frustum();
 
 public:
     // member functions
     // NOLINTBEGIN
-#ifdef LL_PLAT_C
+#if defined(LL_PLAT_A)
+    MCNAPI Frustum();
+#endif
+
+#if !defined(LL_PLAT_S)
     MCNAPI void calculateFrustum(::glm::mat4x4 const& mvp);
 
     MCNAPI bool cubeInFrustum(::glm::vec3 const& min, ::glm::vec3 const& max) const;
+#endif
 
+#if defined(LL_PLAT_A)
+    MCNAPI ::FrustumEdges const& getNearClippingPlaneEdges() const;
+#endif
+
+#if !defined(LL_PLAT_S)
     MCNAPI bool pointInFrustum(::glm::vec3 const& point) const;
+#endif
+
+#if defined(LL_PLAT_A)
+    MCNAPI void setupFrustum(::Frustum::FrustumSide const side, ::glm::vec3 const& normals, float const distance);
+#endif
+    // NOLINTEND
+
+public:
+    // special member functions without symbols
+    // NOLINTBEGIN
+#if !defined(LL_PLAT_A)
+    Frustum() = default;
+#endif
+    // NOLINTEND
+
+public:
+    // prevent constructor by default
+    // NOLINTBEGIN
+    Frustum& operator=(Frustum const&);
+    // NOLINTEND
+
+public:
+    // static functions
+    // NOLINTBEGIN
+#if defined(LL_PLAT_A)
+    MCNAPI static ::Frustum getFrustum(::glm::mat4x4 const& mvp);
+
+    MCNAPI static ::Frustum
+    getFrustum(::glm::mat4x4 const& projection, ::glm::mat4x4 const& view, ::glm::mat4x4 const& world);
+#endif
+    // NOLINTEND
+
+public:
+    // constructor thunks
+    // NOLINTBEGIN
+#if defined(LL_PLAT_A)
+    MCNAPI void* $constructor();
 #endif
     // NOLINTEND
 };

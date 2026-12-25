@@ -7,6 +7,12 @@
 
 namespace webrtc {
 
-class Frequency : public ::webrtc::rtc_units_impl::RelativeUnit<::webrtc::Frequency> {};
+class Frequency : public ::webrtc::rtc_units_impl::RelativeUnit<::webrtc::Frequency> {
+public:
+    // special member functions without symbols
+    // NOLINTBEGIN
+    Frequency() = default;
+    // NOLINTEND
+};
 
 } // namespace webrtc

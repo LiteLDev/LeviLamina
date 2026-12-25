@@ -4,23 +4,19 @@
 
 // auto generated inclusion list
 #include "mc/world/level/block/ActorBlockBase.h"
-#include "mc/world/level/block/BlockType.h"
 
 // auto generated forward declare list
 // clang-format off
 class BlockPos;
 class BlockSource;
+class BlockType;
 class Material;
-struct BlockAnimateTickData;
 namespace BlockEvents { class BlockPlaceEvent; }
 namespace BlockEvents { class BlockQueuedTickEvent; }
+struct BlockAnimateTickData;
 // clang-format on
 
 class PotentSulfurBlock : public ::ActorBlock {
-public:
-    // prevent constructor by default
-    PotentSulfurBlock();
-
 public:
     // virtual functions
     // NOLINTBEGIN
@@ -30,6 +26,8 @@ public:
     virtual void animateTick(::BlockAnimateTickData const& tickData) const /*override*/;
 
     virtual bool canInstatick() const /*override*/;
+
+    virtual ~PotentSulfurBlock() /*override*/ = default;
     // NOLINTEND
 
 public:
@@ -43,9 +41,15 @@ public:
     // NOLINTEND
 
 public:
+    // prevent constructor by default
+    // NOLINTBEGIN
+    PotentSulfurBlock();
+    // NOLINTEND
+
+public:
     // constructor thunks
     // NOLINTBEGIN
-    MCNAPI void* $ctor(::std::string const& nameId, int id, ::Material const& material);
+    MCNAPI void* $constructor(::std::string const& nameId, int id, ::Material const& material);
     // NOLINTEND
 
 public:
@@ -56,8 +60,6 @@ public:
     MCNAPI void $animateTick(::BlockAnimateTickData const& tickData) const;
 
     MCNAPI bool $canInstatick() const;
-
-
     // NOLINTEND
 
 public:

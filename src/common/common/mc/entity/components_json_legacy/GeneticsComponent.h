@@ -23,22 +23,26 @@ public:
     public:
         // member variables
         // NOLINTBEGIN
-        ::ll::TypedStorage<4, 4, int> mainAllele;
-        ::ll::TypedStorage<4, 4, int> hiddenAllele;
+        int mainAllele;
+        int hiddenAllele;
         // NOLINTEND
     };
 
 public:
     // member variables
     // NOLINTBEGIN
-    ::ll::TypedStorage<8, 24, ::std::vector<::GeneticsComponent::Gene>> mGenes;
-    ::ll::TypedStorage<8, 8, ::GeneticsDefinition const*>               mGeneticsDescription;
-    ::ll::TypedStorage<8, 8, ::Random*>                                 mRandom;
+    ::std::vector<::GeneticsComponent::Gene> mGenes;
+    ::GeneticsDefinition const*              mGeneticsDescription;
+    ::Random*                                mRandom;
     // NOLINTEND
 
 public:
     // member functions
     // NOLINTBEGIN
+#if defined(LL_PLAT_A)
+    MCNAPI GeneticsComponent();
+#endif
+
     MCNAPI void addAdditionalSaveData(::CompoundTag& tag) const;
 
     MCNAPI void buildDebugInfo(::std::string& out) const;
@@ -51,6 +55,14 @@ public:
     // NOLINTEND
 
 public:
+    // special member functions without symbols
+    // NOLINTBEGIN
+#if !defined(LL_PLAT_A)
+    GeneticsComponent() = default;
+#endif
+    // NOLINTEND
+
+public:
     // static variables
     // NOLINTBEGIN
     MCNAPI static ::std::string const& GENE_ARRAY();
@@ -58,5 +70,13 @@ public:
     MCNAPI static ::std::string const& HIDDEN_ALLELE();
 
     MCNAPI static ::std::string const& MAIN_ALLELE();
+    // NOLINTEND
+
+public:
+    // constructor thunks
+    // NOLINTBEGIN
+#if defined(LL_PLAT_A)
+    MCNAPI void* $constructor();
+#endif
     // NOLINTEND
 };

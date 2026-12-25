@@ -11,9 +11,9 @@ struct SurfaceBuilderParamsResult {
 public:
     // member variables
     // NOLINTBEGIN
-    ::ll::TypedStorage<1, 256, ::std::array<uchar, 256>>                                  mSurfaceBiomeIndices;
-    ::ll::TypedStorage<8, 24, ::std::vector<::ISurfaceBuilder::SurfaceBuilderParameters>> mSurfaceBuilderParams;
-    ::ll::TypedStorage<1, 1, bool>                                                        mAnythingUsesDepthValue;
+    ::std::array<uchar, 256>                                   mSurfaceBiomeIndices;
+    ::std::vector<::ISurfaceBuilder::SurfaceBuilderParameters> mSurfaceBuilderParams;
+    bool                                                       mAnythingUsesDepthValue;
     // NOLINTEND
 
 public:
@@ -25,7 +25,7 @@ public:
 public:
     // destructor thunk
     // NOLINTBEGIN
-    MCNAPI void $dtor();
+    MCNAPI void $destructor();
     // NOLINTEND
 };
 

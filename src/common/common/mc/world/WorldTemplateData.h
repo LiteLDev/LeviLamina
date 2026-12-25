@@ -6,58 +6,59 @@ struct WorldTemplateData {
 public:
     // member variables
     // NOLINTBEGIN
-    ::ll::UntypedStorage<8, 32>  mUnk2dc191;
-    ::ll::UntypedStorage<8, 32>  mUnkfb1eb1;
-    ::ll::UntypedStorage<8, 32>  mUnk106a25;
-    ::ll::UntypedStorage<8, 32>  mUnkfd7e26;
-    ::ll::UntypedStorage<8, 32>  mUnk8f7e5d;
-    ::ll::UntypedStorage<8, 32>  mUnke18ed3;
-    ::ll::UntypedStorage<8, 32>  mUnk380513;
-    ::ll::UntypedStorage<8, 840> mUnkc6b6a4;
-    ::ll::UntypedStorage<8, 16>  mUnkb59be3;
-    ::ll::UntypedStorage<8, 16>  mUnk3183c8;
-    ::ll::UntypedStorage<1, 1>   mUnkb8fe4c;
+    ::ll::UntypedStorage<8, LL_PLATVAL_CA(32, 24)>   mUnk71dc92;
+    ::ll::UntypedStorage<8, LL_PLATVAL_CA(32, 24)>   mUnk1f44e6;
+    ::ll::UntypedStorage<8, LL_PLATVAL_CA(32, 24)>   mUnkb96a8e;
+    ::ll::UntypedStorage<8, LL_PLATVAL_CA(32, 24)>   mUnk93bdcf;
+    ::ll::UntypedStorage<8, LL_PLATVAL_CA(32, 24)>   mUnkdad9f8;
+    ::ll::UntypedStorage<8, LL_PLATVAL_CA(32, 24)>   mUnk71e42b;
+    ::ll::UntypedStorage<8, LL_PLATVAL_CA(32, 24)>   mUnkd8a38d;
+    ::ll::UntypedStorage<8, LL_PLATVAL_CA(840, 760)> mUnk5673ab;
+    ::ll::UntypedStorage<8, 16>                      mUnk16132d;
+    ::ll::UntypedStorage<8, 16>                      mUnk86624c;
+    ::ll::UntypedStorage<1, 1>                       mUnkb8fe4c;
     // NOLINTEND
 
-#ifdef LL_PLAT_S
-public:
-    // prevent constructor by default
-    WorldTemplateData& operator=(WorldTemplateData const&);
-    WorldTemplateData(WorldTemplateData const&);
-    WorldTemplateData();
-
-#else // LL_PLAT_C
-public:
-    // prevent constructor by default
-    WorldTemplateData& operator=(WorldTemplateData const&);
-    WorldTemplateData();
-
-#endif
 public:
     // member functions
     // NOLINTBEGIN
     MCNAPI WorldTemplateData(::WorldTemplateData&&);
 
-#ifdef LL_PLAT_C
+    MCNAPI ~WorldTemplateData();
+
+#if !defined(LL_PLAT_S)
     MCNAPI WorldTemplateData(::WorldTemplateData const&);
 #endif
+    // NOLINTEND
 
-    MCNAPI ~WorldTemplateData();
+public:
+    // prevent constructor by default
+    // NOLINTBEGIN
+#if defined(LL_PLAT_S)
+    WorldTemplateData& operator=(WorldTemplateData const&);
+    WorldTemplateData();
+    WorldTemplateData(WorldTemplateData const&);
+#endif
+
+#if !defined(LL_PLAT_S)
+    WorldTemplateData& operator=(WorldTemplateData const&);
+    WorldTemplateData();
+#endif
     // NOLINTEND
 
 public:
     // constructor thunks
     // NOLINTBEGIN
-    MCNAPI void* $ctor(::WorldTemplateData&&);
+    MCNAPI void* $constructor(::WorldTemplateData&&);
 
-#ifdef LL_PLAT_C
-    MCNAPI void* $ctor(::WorldTemplateData const&);
+#if !defined(LL_PLAT_S)
+    MCNAPI void* $constructor(::WorldTemplateData const&);
 #endif
     // NOLINTEND
 
 public:
     // destructor thunk
     // NOLINTBEGIN
-    MCNAPI void $dtor();
+    MCNAPI void $destructor();
     // NOLINTEND
 };

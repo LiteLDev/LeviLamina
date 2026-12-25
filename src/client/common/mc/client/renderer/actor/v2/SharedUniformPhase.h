@@ -21,8 +21,8 @@ public:
     public:
         // member variables
         // NOLINTBEGIN
-        ::ll::TypedStorage<8, 8, float const*> mConstant;
-        ::ll::TypedStorage<8, 8, float*>       mDestination;
+        float const* mConstant;
+        float*       mDestination;
         // NOLINTEND
     };
 
@@ -30,16 +30,16 @@ public:
     public:
         // member variables
         // NOLINTBEGIN
-        ::ll::TypedStorage<8, 8, ::ExpressionNode const*> mExpression;
-        ::ll::TypedStorage<8, 8, ::RenderParams*>         mParams;
-        ::ll::TypedStorage<8, 8, float*>                  mDestination;
+        ::ExpressionNode const* mExpression;
+        ::RenderParams*         mParams;
+        float*                  mDestination;
         // NOLINTEND
     };
 
 public:
     // member variables
     // NOLINTBEGIN
-    ::ll::TypedStorage<8, 24, ::std::vector<::SharedUniformPhase::ConstantUpdate>>   mConstantsToUniforms;
-    ::ll::TypedStorage<8, 24, ::std::vector<::SharedUniformPhase::ExpressionUpdate>> mExpressionsToUniforms;
+    ::std::vector<::SharedUniformPhase::ConstantUpdate>   mConstantsToUniforms;
+    ::std::vector<::SharedUniformPhase::ExpressionUpdate> mExpressionsToUniforms;
     // NOLINTEND
 };

@@ -3,7 +3,6 @@
 #include "mc/_HeaderOutputPredefine.h"
 
 // auto generated inclusion list
-#include "mc/deps/core/utility/buffer_span.h"
 #include "mc/deps/minecraft_renderer/game/RangeIndices.h"
 #include "mc/deps/minecraft_renderer/game/TerrainLayerLOD.h"
 
@@ -13,6 +12,7 @@ class FaceSortingMetaDataBase;
 class RenderChunkSorterSharedInfo;
 class SubChunkPos;
 struct TerrainLayer;
+template <typename T0> class buffer_span;
 // clang-format on
 
 class RenderChunkSorter {
@@ -27,28 +27,36 @@ public:
     public:
         // member variables
         // NOLINTBEGIN
-        ::ll::TypedStorage<4, 4, float> distance;
-        uint                            index   : 31;
-        uint                            reverse : 1;
+        float distance;
+        uint  index   : 31;
+        uint  reverse : 1;
+        // NOLINTEND
+
+    public:
+        // special member functions without symbols
+        // NOLINTBEGIN
+        FaceInfo(float, uint, bool);
+        // NOLINTEND
+
+    public:
+        // prevent constructor by default
+        // NOLINTBEGIN
+        FaceInfo();
         // NOLINTEND
     };
 
 public:
     // member variables
     // NOLINTBEGIN
-    ::ll::TypedStorage<8, 24, ::std::vector<uchar>>                             mRawIndexBytes;
-    ::ll::TypedStorage<4, 176, ::std::array<::RangeIndices, 22>>                mSortedLayers;
-    ::ll::TypedStorage<4, 176, ::std::array<::RangeIndices, 22>>                mLayers;
-    ::ll::TypedStorage<8, 24, ::std::vector<::RenderChunkSorter::FaceInfo>>     mFaceInfo;
-    ::ll::TypedStorage<4, 4, uint>                                              mIndexSize;
-    ::ll::TypedStorage<4, 12, ::glm::ivec3>                                     mCameraDelta;
-    ::ll::TypedStorage<8, 16, ::std::shared_ptr<::RenderChunkSorterSharedInfo>> mSharedInfo;
-    ::ll::TypedStorage<1, 1, bool>                                              mForceDisableCulling;
+    ::std::vector<uchar>                             mRawIndexBytes;
+    ::std::array<::RangeIndices, 22>                 mSortedLayers;
+    ::std::array<::RangeIndices, 22>                 mLayers;
+    ::std::vector<::RenderChunkSorter::FaceInfo>     mFaceInfo;
+    uint                                             mIndexSize;
+    ::glm::ivec3                                     mCameraDelta;
+    ::std::shared_ptr<::RenderChunkSorterSharedInfo> mSharedInfo;
+    bool                                             mForceDisableCulling;
     // NOLINTEND
-
-public:
-    // prevent constructor by default
-    RenderChunkSorter();
 
 public:
     // virtual functions
@@ -64,30 +72,55 @@ public:
 public:
     // member functions
     // NOLINTBEGIN
-    MCAPI explicit RenderChunkSorter(::std::shared_ptr<::RenderChunkSorterSharedInfo> sharedInfo);
+    LL_PLATVAL_SC(MCNAPI, MCAPI)
+    explicit RenderChunkSorter(::std::shared_ptr<::RenderChunkSorterSharedInfo> sharedInfo);
+    // NOLINTEND
+
+public:
+    // special member functions without symbols
+    // NOLINTBEGIN
+    RenderChunkSorter(::RenderChunkSorter const&) = default;
+    // NOLINTEND
+
+public:
+    // prevent constructor by default
+    // NOLINTBEGIN
+    RenderChunkSorter& operator=(RenderChunkSorter const&);
+    RenderChunkSorter();
     // NOLINTEND
 
 public:
     // static functions
     // NOLINTBEGIN
+#if defined(LL_PLAT_C)
     MCAPI static ::RangeIndices getRangeIndices(
         ::buffer_span<::RangeIndices> renderLayerRange,
         ::TerrainLayer const&         terrainLayer,
         ::TerrainLayerLOD             terrainLayerLOD,
         bool                          mergeBlendInOpaqueLayer
     );
+#endif
+
+#if defined(LL_PLAT_A)
+    MCNAPI static ::RangeIndices getRangeIndices(
+        ::buffer_span<::RangeIndices> renderLayerRange,
+        ::TerrainLayer const&         terrainLayer,
+        ::TerrainLayerLOD const       terrainLayerLOD,
+        bool                          mergeBlendInOpaqueLayer
+    );
+#endif
     // NOLINTEND
 
 public:
     // constructor thunks
     // NOLINTBEGIN
-    MCAPI void* $ctor(::std::shared_ptr<::RenderChunkSorterSharedInfo> sharedInfo);
+    LL_PLATVAL_SC(MCNAPI, MCAPI) void* $constructor(::std::shared_ptr<::RenderChunkSorterSharedInfo> sharedInfo);
     // NOLINTEND
 
 public:
     // destructor thunk
     // NOLINTBEGIN
-    MCNAPI void $dtor();
+    MCNAPI void $destructor();
     // NOLINTEND
 
 public:

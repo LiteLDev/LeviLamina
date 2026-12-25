@@ -10,5 +10,5 @@ enum class AttachableSlotIndex : int {
     Body        = 4,
     CarriedItem = 5,
     OffhandItem = 6,
-    Count       = 7,
+    _Count      = 7,
 };

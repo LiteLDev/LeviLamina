@@ -19,34 +19,68 @@ public:
     enum class MushroomVariant : int {
         Brown         = 0,
         Red           = 1,
-        Count         = 2,
+        COUNT         = 2,
         RandomVariant = 3,
     };
 
 public:
     // member variables
     // NOLINTBEGIN
-    ::ll::TypedStorage<4, 4, ::HugeMushroomFeature::MushroomVariant> mForcedType;
+    ::HugeMushroomFeature::MushroomVariant mForcedType;
     // NOLINTEND
 
 public:
     // virtual functions
     // NOLINTBEGIN
     virtual bool place(::BlockSource& region, ::BlockPos const& pos, ::Random& random) const /*override*/;
+
+    virtual ~HugeMushroomFeature() /*override*/ = default;
+    // NOLINTEND
+
+public:
+    // member functions
+    // NOLINTBEGIN
+#if defined(LL_PLAT_A)
+    MCNAPI HugeMushroomFeature();
+
+    MCNAPI explicit HugeMushroomFeature(::HugeMushroomFeature::MushroomVariant forcedType);
+
+    MCNAPI bool _canSurvive(::Block const& belowBlock) const;
+#endif
+    // NOLINTEND
+
+public:
+    // special member functions without symbols
+    // NOLINTBEGIN
+#if !defined(LL_PLAT_A)
+    HugeMushroomFeature() = default;
+
+    explicit HugeMushroomFeature(::HugeMushroomFeature::MushroomVariant forcedType);
+#endif
     // NOLINTEND
 
 public:
     // static functions
     // NOLINTBEGIN
+#if !defined(LL_PLAT_A)
     MCAPI static bool _canSurvive(::Block const& belowBlock);
+#endif
+    // NOLINTEND
+
+public:
+    // constructor thunks
+    // NOLINTBEGIN
+#if defined(LL_PLAT_A)
+    MCNAPI void* $constructor();
+
+    MCNAPI void* $constructor(::HugeMushroomFeature::MushroomVariant forcedType);
+#endif
     // NOLINTEND
 
 public:
     // virtual function thunks
     // NOLINTBEGIN
     MCNAPI bool $place(::BlockSource& region, ::BlockPos const& pos, ::Random& random) const;
-
-
     // NOLINTEND
 
 public:

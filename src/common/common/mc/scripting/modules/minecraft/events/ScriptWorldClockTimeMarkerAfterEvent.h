@@ -19,19 +19,16 @@ namespace ScriptModuleMinecraft {
 struct ScriptWorldClockTimeMarkerAfterEvent {
 public:
     // ScriptWorldClockTimeMarkerAfterEvent inner types define
+#if !defined(LL_PLAT_A)
     using QueueType = ::ScriptModuleMinecraft::ScriptWorldClockTimeMarkerAfterEventIntermediateData;
+#endif
 
 public:
     // member variables
     // NOLINTBEGIN
-    ::ll::TypedStorage<8, 32, ::Scripting::StrongTypedObjectHandle<::ScriptModuleMinecraft::ScriptWorldClock>> mClock;
-    ::ll::TypedStorage<8, 32, ::Scripting::StrongTypedObjectHandle<::ScriptModuleMinecraft::ScriptTimeMarker>>
-        mTimeMarker;
+    ::Scripting::StrongTypedObjectHandle<::ScriptModuleMinecraft::ScriptWorldClock> mClock;
+    ::Scripting::StrongTypedObjectHandle<::ScriptModuleMinecraft::ScriptTimeMarker> mTimeMarker;
     // NOLINTEND
-
-public:
-    // prevent constructor by default
-    ScriptWorldClockTimeMarkerAfterEvent();
 
 public:
     // member functions
@@ -44,6 +41,12 @@ public:
     // NOLINTEND
 
 public:
+    // prevent constructor by default
+    // NOLINTBEGIN
+    ScriptWorldClockTimeMarkerAfterEvent();
+    // NOLINTEND
+
+public:
     // static functions
     // NOLINTBEGIN
     MCNAPI static ::Scripting::ClassBinding bind();
@@ -52,7 +55,7 @@ public:
 public:
     // constructor thunks
     // NOLINTBEGIN
-    MCNAPI void* $ctor(
+    MCNAPI void* $constructor(
         ::std::shared_ptr<::ScriptModuleMinecraft::ScriptWorldClockTimeMarkerAfterEventIntermediateData> const&
                                               eventData,
         ::Scripting::WeakLifetimeScope const& scope

@@ -19,20 +19,18 @@ class MainMenuGateQuery : public ::OreUI::QueryBase<::OreUI::MainMenuGateQuery> 
 public:
     // member variables
     // NOLINTBEGIN
-    ::ll::TypedStorage<8, 64, ::std::function<::MainMenu::Gate*()>> mMainMenuGateProvider;
-    ::ll::TypedStorage<8, 8, ::MainMenu::Gate*>                     mMainMenuGate;
-    ::ll::TypedStorage<8, 176, ::OreUI::Property<bool, bool>>       mIsOpen;
-    ::ll::TypedStorage<8, 16, ::Bedrock::PubSub::Subscription>      mOpenedSubscription;
+    ::std::function<::MainMenu::Gate*()> mMainMenuGateProvider;
+    ::MainMenu::Gate*                    mMainMenuGate;
+    ::OreUI::Property<bool, bool>        mIsOpen;
+    ::Bedrock::PubSub::Subscription      mOpenedSubscription;
     // NOLINTEND
-
-public:
-    // prevent constructor by default
-    MainMenuGateQuery();
 
 public:
     // virtual functions
     // NOLINTBEGIN
-    virtual void update(double) /*override*/;
+    virtual void update(double time) /*override*/;
+
+    virtual ~MainMenuGateQuery() /*override*/ = default;
     // NOLINTEND
 
 public:
@@ -44,23 +42,43 @@ public:
     // NOLINTEND
 
 public:
+    // prevent constructor by default
+    // NOLINTBEGIN
+    MainMenuGateQuery();
+    // NOLINTEND
+
+public:
     // constructor thunks
     // NOLINTBEGIN
-    MCNAPI void* $ctor(::OreUI::GameDependencies const& game);
+    MCNAPI void* $constructor(::OreUI::GameDependencies const& game);
+    // NOLINTEND
+
+public:
+    // destructor thunk
+    // NOLINTBEGIN
+#if defined(LL_PLAT_A)
+    MCNAPI void $destructor();
+#endif
     // NOLINTEND
 
 public:
     // virtual function thunks
     // NOLINTBEGIN
-    MCNAPI void $update(double);
+    MCNAPI void $update(double time);
     // NOLINTEND
 
 public:
     // vftables
     // NOLINTBEGIN
+#if defined(LL_PLAT_C)
+    MCNAPI static void** $vftableForIQuery();
+#endif
+
     MCNAPI static void** $vftableForPropertyObject();
 
-    MCNAPI static void** $vftableForIQuery();
+#if defined(LL_PLAT_A)
+    MCNAPI static void** $vftable();
+#endif
     // NOLINTEND
 };
 

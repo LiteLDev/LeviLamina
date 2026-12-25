@@ -4,6 +4,10 @@
 
 namespace MainMenu {
 
-enum class GateConditionStatus : uchar {};
+enum class GateConditionStatus : uchar {
+    Pending   = 0,
+    Satisfied = 1,
+    Blocking  = 2,
+};
 
 }

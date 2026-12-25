@@ -11,44 +11,80 @@ class GameVersion {
 public:
     // GameVersion inner types define
     enum class Octet : uint {
-        Major     = 0,
-        Minor     = 1,
-        Patch     = 2,
-        Revision  = 3,
-        Beta      = 4,
-        NumOctets = 5,
-        Invalid   = 5,
+        MAJOR      = 0,
+        MINOR      = 1,
+        PATCH      = 2,
+        REVISION   = 3,
+        BETA       = 4,
+        NUM_OCTETS = 5,
+        INVALID    = 5,
     };
 
 public:
     // member variables
     // NOLINTBEGIN
-    ::ll::TypedStorage<4, 20, uint[5]>       mDigit;
-    ::ll::TypedStorage<8, 32, ::std::string> mString;
+    uint          mDigit[5];
+    ::std::string mString;
     // NOLINTEND
-
-public:
-    // prevent constructor by default
-    GameVersion();
 
 public:
     // member functions
     // NOLINTBEGIN
+#if defined(LL_PLAT_A)
+    MCNAPI GameVersion();
+#endif
+
+    MCNAPI GameVersion(::GameVersion const&);
+
     MCNAPI explicit GameVersion(::ListTag const& tag);
 
     MCNAPI GameVersion(uint major, uint minor, uint patch, uint revision, uint isBeta);
 
-#ifdef LL_PLAT_C
+    MCNAPI ~GameVersion();
+
+#if defined(LL_PLAT_A)
+    MCNAPI ::std::string const& asString() const;
+
+    MCNAPI uint octet(::GameVersion::Octet const octet) const;
+#endif
+
+#if !defined(LL_PLAT_S)
     MCNAPI bool operator!=(::GameVersion const& other) const;
 #endif
 
     MCNAPI bool operator<(::GameVersion const& other) const;
 
+#if defined(LL_PLAT_A)
+    MCNAPI bool operator<=(::GameVersion const& other) const;
+
+    MCNAPI bool operator>(::GameVersion const& other) const;
+#endif
+
     MCNAPI bool operator>=(::GameVersion const& other) const;
 
     MCNAPI ::std::unique_ptr<::ListTag> serialize() const;
+    // NOLINTEND
 
-    MCNAPI ~GameVersion();
+public:
+    // special member functions without symbols
+    // NOLINTBEGIN
+#if !defined(LL_PLAT_A)
+    GameVersion() = default;
+#endif
+    // NOLINTEND
+
+public:
+    // prevent constructor by default
+    // NOLINTBEGIN
+    GameVersion& operator=(GameVersion const&);
+    // NOLINTEND
+
+public:
+    // static functions
+    // NOLINTBEGIN
+#if defined(LL_PLAT_A)
+    MCNAPI static ::GameVersion current();
+#endif
     // NOLINTEND
 
 public:
@@ -60,14 +96,20 @@ public:
 public:
     // constructor thunks
     // NOLINTBEGIN
-    MCNAPI void* $ctor(::ListTag const& tag);
+#if defined(LL_PLAT_A)
+    MCNAPI void* $constructor();
+#endif
 
-    MCNAPI void* $ctor(uint major, uint minor, uint patch, uint revision, uint isBeta);
+    MCNAPI void* $constructor(::GameVersion const&);
+
+    MCNAPI void* $constructor(::ListTag const& tag);
+
+    MCNAPI void* $constructor(uint major, uint minor, uint patch, uint revision, uint isBeta);
     // NOLINTEND
 
 public:
     // destructor thunk
     // NOLINTBEGIN
-    MCNAPI void $dtor();
+    MCNAPI void $destructor();
     // NOLINTEND
 };

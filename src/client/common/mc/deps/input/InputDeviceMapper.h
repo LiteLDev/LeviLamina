@@ -20,9 +20,9 @@ class InputDeviceMapper {
 public:
     // member variables
     // NOLINTBEGIN
-    ::ll::TypedStorage<4, 4, int>                                            mScreenWidth;
-    ::ll::TypedStorage<4, 4, int>                                            mScreenHeight;
-    ::ll::TypedStorage<8, 64, ::std::unordered_map<int, ::InputBindingMode>> mBindingMode;
+    int                                           mScreenWidth;
+    int                                           mScreenHeight;
+    ::std::unordered_map<int, ::InputBindingMode> mBindingMode;
     // NOLINTEND
 
 public:
@@ -59,6 +59,30 @@ public:
     virtual ::InputBindingMode getBindingMode(int controllerId);
 
     virtual void changeControllerId(int oldId, int newId);
+    // NOLINTEND
+
+public:
+    // member functions
+    // NOLINTBEGIN
+#if defined(LL_PLAT_A)
+    MCNAPI InputDeviceMapper();
+#endif
+    // NOLINTEND
+
+public:
+    // special member functions without symbols
+    // NOLINTBEGIN
+#if defined(LL_PLAT_C)
+    InputDeviceMapper() = default;
+#endif
+    // NOLINTEND
+
+public:
+    // constructor thunks
+    // NOLINTBEGIN
+#if defined(LL_PLAT_A)
+    MCNAPI void* $constructor();
+#endif
     // NOLINTEND
 
 public:

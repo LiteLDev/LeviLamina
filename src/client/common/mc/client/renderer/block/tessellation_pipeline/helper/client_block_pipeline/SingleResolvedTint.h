@@ -12,13 +12,27 @@ struct SingleResolvedTint : public ::ClientBlockPipeline::IResolvedTint {
 public:
     // member variables
     // NOLINTBEGIN
-    ::ll::TypedStorage<4, 16, ::mce::Color const> mTint;
+    ::mce::Color const mTint;
     // NOLINTEND
 
 public:
     // virtual functions
     // NOLINTBEGIN
     virtual ::mce::Color const& get(int, uchar) const /*override*/;
+
+    virtual ~SingleResolvedTint() /*override*/ = default;
+    // NOLINTEND
+
+public:
+    // special member functions without symbols
+    // NOLINTBEGIN
+    explicit SingleResolvedTint(::mce::Color const&);
+    // NOLINTEND
+
+public:
+    // prevent constructor by default
+    // NOLINTBEGIN
+    SingleResolvedTint();
     // NOLINTEND
 
 public:

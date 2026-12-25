@@ -10,14 +10,15 @@ struct AgentActionEventPacketPayload {
 public:
     // member variables
     // NOLINTBEGIN
-    ::ll::TypedStorage<4, 4, ::AgentActionType> mAction;
-    ::ll::TypedStorage<8, 32, ::std::string>    mRequestId;
-    ::ll::TypedStorage<8, 16, ::Json::Value>    mResponse;
+    ::AgentActionType mAction;
+    ::std::string     mRequestId;
+    ::Json::Value     mResponse;
     // NOLINTEND
 
 public:
     // member functions
     // NOLINTBEGIN
+#if !defined(LL_PLAT_A)
     MCNAPI AgentActionEventPacketPayload();
 
     MCNAPI AgentActionEventPacketPayload(
@@ -25,13 +26,38 @@ public:
         ::AgentActionType    action,
         ::Json::Value const& response
     );
+#endif
+
+    MCNAPI ~AgentActionEventPacketPayload();
+    // NOLINTEND
+
+public:
+    // special member functions without symbols
+    // NOLINTBEGIN
+#if defined(LL_PLAT_A)
+    AgentActionEventPacketPayload() = default;
+
+    AgentActionEventPacketPayload(
+        ::std::string const& requestId,
+        ::AgentActionType    action,
+        ::Json::Value const& response
+    );
+#endif
     // NOLINTEND
 
 public:
     // constructor thunks
     // NOLINTBEGIN
-    MCNAPI void* $ctor();
+#if !defined(LL_PLAT_A)
+    MCNAPI void* $constructor();
 
-    MCNAPI void* $ctor(::std::string const& requestId, ::AgentActionType action, ::Json::Value const& response);
+    MCNAPI void* $constructor(::std::string const& requestId, ::AgentActionType action, ::Json::Value const& response);
+#endif
+    // NOLINTEND
+
+public:
+    // destructor thunk
+    // NOLINTBEGIN
+    MCNAPI void $destructor();
     // NOLINTEND
 };

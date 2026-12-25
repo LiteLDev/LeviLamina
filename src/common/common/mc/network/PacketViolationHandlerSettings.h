@@ -7,18 +7,22 @@ public:
     // member variables
     // NOLINTBEGIN
     ::ll::UntypedStorage<1, 1> mUnka187ce;
-    ::ll::UntypedStorage<4, 4> mUnkc499d7;
-    ::ll::UntypedStorage<4, 4> mUnkd32c81;
-    ::ll::UntypedStorage<4, 4> mUnk9db7b0;
-    ::ll::UntypedStorage<4, 4> mUnkd6d147;
-    ::ll::UntypedStorage<4, 4> mUnkd9b178;
-    ::ll::UntypedStorage<4, 4> mUnkc54a26;
-    ::ll::UntypedStorage<4, 4> mUnke25835;
+    ::ll::UntypedStorage<4, 4> mUnk9bcb33;
+    ::ll::UntypedStorage<4, 4> mUnk7882bb;
+    ::ll::UntypedStorage<4, 4> mUnk7b1384;
+    ::ll::UntypedStorage<4, 4> mUnkccaa4f;
+    ::ll::UntypedStorage<4, 4> mUnk4e2b01;
+    ::ll::UntypedStorage<4, 4> mUnk51c62c;
+    ::ll::UntypedStorage<4, 4> mUnkd4e4d2;
     // NOLINTEND
 
 public:
-    // prevent constructor by default
-    PacketViolationHandlerSettings& operator=(PacketViolationHandlerSettings const&);
-    PacketViolationHandlerSettings(PacketViolationHandlerSettings const&);
-    PacketViolationHandlerSettings();
+    // special member functions without symbols
+    // NOLINTBEGIN
+    PacketViolationHandlerSettings() = default;
+
+    PacketViolationHandlerSettings(::PacketViolationHandlerSettings const&) = default;
+
+    ::PacketViolationHandlerSettings& operator=(::PacketViolationHandlerSettings const&) = default;
+    // NOLINTEND
 };

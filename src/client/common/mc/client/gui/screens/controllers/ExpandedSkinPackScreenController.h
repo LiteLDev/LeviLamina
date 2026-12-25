@@ -9,8 +9,10 @@
 
 // auto generated forward declare list
 // clang-format off
+class MainMenuScreenModel;
 class SkinPackCollectionModel;
 class SkinPackModel;
+class StoreCatalogItem;
 namespace Json { class Value; }
 // clang-format on
 
@@ -18,22 +20,16 @@ class ExpandedSkinPackScreenController : public ::MainMenuScreenController {
 public:
     // member variables
     // NOLINTBEGIN
-    ::ll::TypedStorage<8, 8, ::SkinPackCollectionModel&> mSkinPackCollection;
-    ::ll::TypedStorage<8, 8, ::SkinPackModel&>           mSkinPackModel;
-    ::ll::TypedStorage<8, 112, ::SkinHandle>             mPreviewSkinHandle;
-    ::ll::TypedStorage<8, 112, ::SkinHandle const>       mInitialSkinHandle;
-    ::ll::TypedStorage<4, 4, int>                        mHoverSkin;
-    ::ll::TypedStorage<1, 1, bool>                       mForceSkinUpdate;
-    ::ll::TypedStorage<1, 1, bool>                       mContentAreaActive;
-    ::ll::TypedStorage<1, 1, bool>                       mRightSideVisible;
-    ::ll::TypedStorage<1, 1, bool>                       mLeftSideVisible;
+    ::SkinPackCollectionModel& mSkinPackCollection;
+    ::SkinPackModel&           mSkinPackModel;
+    ::SkinHandle               mPreviewSkinHandle;
+    ::SkinHandle const         mInitialSkinHandle;
+    int                        mHoverSkin;
+    bool                       mForceSkinUpdate;
+    bool                       mContentAreaActive;
+    bool                       mRightSideVisible;
+    bool                       mLeftSideVisible;
     // NOLINTEND
-
-public:
-    // prevent constructor by default
-    ExpandedSkinPackScreenController& operator=(ExpandedSkinPackScreenController const&);
-    ExpandedSkinPackScreenController(ExpandedSkinPackScreenController const&);
-    ExpandedSkinPackScreenController();
 
 public:
     // virtual functions
@@ -43,5 +39,24 @@ public:
     virtual ::ui::DirtyFlag tick() /*override*/;
 
     virtual void addStaticScreenVars(::Json::Value& globalVars) /*override*/;
+    // NOLINTEND
+
+public:
+    // special member functions without symbols
+    // NOLINTBEGIN
+    ExpandedSkinPackScreenController(
+        ::std::shared_ptr<::MainMenuScreenModel>,
+        ::StoreCatalogItem const&,
+        ::SkinPackModel&,
+        ::SkinPackCollectionModel&
+    );
+    // NOLINTEND
+
+public:
+    // prevent constructor by default
+    // NOLINTBEGIN
+    ExpandedSkinPackScreenController& operator=(ExpandedSkinPackScreenController const&);
+    ExpandedSkinPackScreenController();
+    ExpandedSkinPackScreenController(ExpandedSkinPackScreenController const&);
     // NOLINTEND
 };

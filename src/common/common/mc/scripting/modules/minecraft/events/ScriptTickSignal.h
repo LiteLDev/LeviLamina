@@ -32,7 +32,7 @@ public:
     public:
         // member variables
         // NOLINTBEGIN
-        ::ll::TypedStorage<4, 4, uint> id;
+        uint id;
         // NOLINTEND
     };
 
@@ -40,12 +40,12 @@ public:
     public:
         // member variables
         // NOLINTBEGIN
-        ::ll::TypedStorage<4, 4, uint>                                                      id;
-        ::ll::TypedStorage<4, 4, uint>                                                      lastTick;
-        ::ll::TypedStorage<4, 4, ::ScriptModuleMinecraft::ScriptTickSignal::IntervalStatus> status;
-        ::ll::TypedStorage<4, 4, uint>                                                      initialInterval;
-        ::ll::TypedStorage<4, 4, uint>                                                      currentInterval;
-        ::ll::TypedStorage<8, 120, ::std::variant<::Scripting::Closure<void()>, ::std::function<void()>>> closure;
+        uint                                                                  id;
+        uint                                                                  lastTick;
+        ::ScriptModuleMinecraft::ScriptTickSignal::IntervalStatus             status;
+        uint                                                                  initialInterval;
+        uint                                                                  currentInterval;
+        ::std::variant<::Scripting::Closure<void()>, ::std::function<void()>> closure;
         // NOLINTEND
 
     public:
@@ -57,7 +57,7 @@ public:
     public:
         // destructor thunk
         // NOLINTBEGIN
-        MCNAPI void $dtor();
+        MCNAPI void $destructor();
         // NOLINTEND
     };
 
@@ -65,7 +65,7 @@ public:
     public:
         // member variables
         // NOLINTBEGIN
-        ::ll::TypedStorage<8, 144, ::ScriptModuleMinecraft::ScriptTickSignal::Slot> slot;
+        ::ScriptModuleMinecraft::ScriptTickSignal::Slot slot;
         // NOLINTEND
 
     public:
@@ -77,22 +77,19 @@ public:
     public:
         // destructor thunk
         // NOLINTBEGIN
-        MCNAPI void $dtor();
+        MCNAPI void $destructor();
         // NOLINTEND
     };
 
 public:
     // member variables
     // NOLINTBEGIN
-    ::ll::TypedStorage<4, 4, uint>                                                            mNextId;
-    ::ll::TypedStorage<1, 1, bool>                                                            mDispatching;
-    ::ll::TypedStorage<8, 24, ::std::vector<::ScriptModuleMinecraft::ScriptTickSignal::Slot>> mActive;
-    ::ll::TypedStorage<
-        8,
-        24,
-        ::std::vector<::std::variant<
-            ::ScriptModuleMinecraft::ScriptTickSignal::PendingSubscribe,
-            ::ScriptModuleMinecraft::ScriptTickSignal::PendingUnsubscribe>>>
+    uint                                                           mNextId;
+    bool                                                           mDispatching;
+    ::std::vector<::ScriptModuleMinecraft::ScriptTickSignal::Slot> mActive;
+    ::std::vector<::std::variant<
+        ::ScriptModuleMinecraft::ScriptTickSignal::PendingSubscribe,
+        ::ScriptModuleMinecraft::ScriptTickSignal::PendingUnsubscribe>>
         mPending;
     // NOLINTEND
 
@@ -108,6 +105,22 @@ public:
     MCNAPI uint scheduleTimeout(::std::function<void()> function, uint delay, uint currentTick);
 
     MCNAPI uint scheduleTimeoutSafe(::Scripting::Closure<void()>&& closure, uint currentTick);
+
+#if defined(LL_PLAT_A)
+    MCNAPI void unschedule(uint id);
+
+    MCNAPI ::ScriptModuleMinecraft::ScriptTickSignal& operator=(::ScriptModuleMinecraft::ScriptTickSignal&&);
+#endif
+    // NOLINTEND
+
+public:
+    // prevent constructor by default
+    // NOLINTBEGIN
+#if defined(LL_PLAT_A)
+    ScriptTickSignal& operator=(ScriptTickSignal const&);
+    ScriptTickSignal();
+    ScriptTickSignal(ScriptTickSignal const&);
+#endif
     // NOLINTEND
 };
 

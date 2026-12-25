@@ -25,17 +25,31 @@ public:
 public:
     // member variables
     // NOLINTBEGIN
-    ::ll::TypedStorage<1, 1, ::ScriptModuleMinecraft::ScriptBookError::Reason> mErrorReason;
+    ::ScriptModuleMinecraft::ScriptBookError::Reason mErrorReason;
     // NOLINTEND
-
-public:
-    // prevent constructor by default
-    ScriptBookError();
 
 public:
     // member functions
     // NOLINTBEGIN
     MCNAPI ScriptBookError(::std::string_view name, ::ScriptModuleMinecraft::ScriptBookError::Reason reason);
+
+#if defined(LL_PLAT_A)
+    MCNAPI explicit ScriptBookError(::ScriptModuleMinecraft::ScriptBookError::Reason reason);
+#endif
+    // NOLINTEND
+
+public:
+    // special member functions without symbols
+    // NOLINTBEGIN
+#if !defined(LL_PLAT_A)
+    explicit ScriptBookError(::ScriptModuleMinecraft::ScriptBookError::Reason reason);
+#endif
+    // NOLINTEND
+
+public:
+    // prevent constructor by default
+    // NOLINTBEGIN
+    ScriptBookError();
     // NOLINTEND
 
 public:
@@ -49,7 +63,11 @@ public:
 public:
     // constructor thunks
     // NOLINTBEGIN
-    MCNAPI void* $ctor(::std::string_view name, ::ScriptModuleMinecraft::ScriptBookError::Reason reason);
+    MCNAPI void* $constructor(::std::string_view name, ::ScriptModuleMinecraft::ScriptBookError::Reason reason);
+
+#if defined(LL_PLAT_A)
+    MCNAPI void* $constructor(::ScriptModuleMinecraft::ScriptBookError::Reason reason);
+#endif
     // NOLINTEND
 };
 

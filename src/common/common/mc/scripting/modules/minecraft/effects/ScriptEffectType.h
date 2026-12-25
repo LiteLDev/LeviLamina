@@ -10,19 +10,35 @@ namespace Scripting { struct ClassBinding; }
 
 namespace ScriptModuleMinecraft {
 
-class ScriptEffectType {
+class ScriptEffectType : public ::ll::IndirectReturn<ScriptEffectType> {
 public:
     // member variables
     // NOLINTBEGIN
-    ::ll::TypedStorage<8, 8, ::MobEffect const*> mEffect;
+    ::MobEffect const* mEffect;
     // NOLINTEND
 
 public:
     // member functions
     // NOLINTBEGIN
+#if defined(LL_PLAT_A)
+    MCNAPI ::MobEffect const& getEffect() const;
+#endif
+
     MCNAPI ::std::string getName_V1() const;
 
     MCNAPI ::std::string getName_V2() const;
+    // NOLINTEND
+
+public:
+    // special member functions without symbols
+    // NOLINTBEGIN
+    explicit ScriptEffectType(::MobEffect const&);
+    // NOLINTEND
+
+public:
+    // prevent constructor by default
+    // NOLINTBEGIN
+    ScriptEffectType();
     // NOLINTEND
 
 public:

@@ -118,6 +118,6 @@ public:
 public:
     // constructor thunks
     // NOLINTBEGIN
-    MCAPI void* $ctor(::MolangScriptArg const& other);
+    MCAPI void* $constructor(::MolangScriptArg const& other);
     // NOLINTEND
 };

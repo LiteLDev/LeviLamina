@@ -17,10 +17,18 @@ struct CollisionShape {
 public:
     // member variables
     // NOLINTBEGIN
-    ::ll::TypedStorage<8, 8, ::Block const*> mMaybeBlock;
-    ::ll::TypedStorage<4, 24, ::AABB>        mAABB;
-    ::ll::TypedStorage<4, 12, ::BlockPos>    mBlockPos;
-    ::ll::TypedStorage<1, 1, bool>           mIsUnloadedChunk;
+    ::Block const* mMaybeBlock;
+    ::AABB         mAABB;
+    ::BlockPos     mBlockPos;
+    bool           mIsUnloadedChunk;
+    // NOLINTEND
+
+public:
+    // special member functions without symbols
+    // NOLINTBEGIN
+    CollisionShape() = default;
+
+    CollisionShape(::Block const*, ::AABB const&, ::BlockPos const&, bool);
     // NOLINTEND
 };
 

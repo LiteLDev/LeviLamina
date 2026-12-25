@@ -9,9 +9,16 @@ class Level;
 // clang-format on
 
 namespace EquipItemDefinitionVersioning {
+
 // functions
 // NOLINTBEGIN
+#if !defined(LL_PLAT_A)
 MCNAPI bool isSupported(::Level const& level, ::BaseGameVersion version);
+#endif
+
+#if defined(LL_PLAT_A)
+MCNAPI bool isSupported(::Level const& level, ::BaseGameVersion const version);
+#endif
 // NOLINTEND
 
 // static variables

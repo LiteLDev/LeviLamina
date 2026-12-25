@@ -23,15 +23,15 @@ struct JigsawStructure : public ::br::worldgen::Structure {
 public:
     // member variables
     // NOLINTBEGIN
-    ::ll::TypedStorage<8, 32, ::std::string>                            mStartJigsawName;
-    ::ll::TypedStorage<8, 32, ::std::string>                            mStart;
-    ::ll::TypedStorage<1, 1, schar>                                     mMaxDepth;
-    ::ll::TypedStorage<8, 56, ::br::worldgen::StructureHeightProvider>  mStartHeight;
-    ::ll::TypedStorage<4, 8, ::br::worldgen::MaxDistanceFromCenter>     mMaxDistanceFromCenter;
-    ::ll::TypedStorage<4, 8, ::br::worldgen::DimensionPadding>          mDimensionPadding;
-    ::ll::TypedStorage<1, 1, ::br::worldgen::HeightmapProjection::Type> mProjectStartToHeightmap;
-    ::ll::TypedStorage<1, 1, ::br::worldgen::JigsawExpansion>           mExpansion;
-    ::ll::TypedStorage<1, 1, ::br::worldgen::LiquidSettings>            mLiquidSettings;
+    ::std::string                             mStartJigsawName;
+    ::std::string                             mStart;
+    schar                                     mMaxDepth;
+    ::br::worldgen::StructureHeightProvider   mStartHeight;
+    ::br::worldgen::MaxDistanceFromCenter     mMaxDistanceFromCenter;
+    ::br::worldgen::DimensionPadding          mDimensionPadding;
+    ::br::worldgen::HeightmapProjection::Type mProjectStartToHeightmap;
+    ::br::worldgen::JigsawExpansion           mExpansion;
+    ::br::worldgen::LiquidSettings            mLiquidSettings;
     // NOLINTEND
 
 public:
@@ -40,22 +40,45 @@ public:
     virtual ::std::optional<::br::worldgen::GenerationStub>
     findValidGenerationPoint(::br::worldgen::GenerationContext& context) const /*override*/;
 
-    virtual ~JigsawStructure() /*override*/;
+    virtual ~JigsawStructure() /*override*/ = default;
+    // NOLINTEND
+
+public:
+    // member functions
+    // NOLINTBEGIN
+#if !defined(LL_PLAT_A)
+    MCNAPI JigsawStructure(::br::worldgen::JigsawStructure const&);
+#endif
+    // NOLINTEND
+
+public:
+    // prevent constructor by default
+    // NOLINTBEGIN
+#if !defined(LL_PLAT_A)
+    JigsawStructure& operator=(JigsawStructure const&);
+#endif
+    // NOLINTEND
+
+public:
+    // constructor thunks
+    // NOLINTBEGIN
+#if !defined(LL_PLAT_A)
+    MCNAPI void* $constructor(::br::worldgen::JigsawStructure const&);
+#endif
     // NOLINTEND
 
 public:
     // destructor thunk
     // NOLINTBEGIN
-    MCNAPI void $dtor();
+    MCNAPI void $destructor();
     // NOLINTEND
 
 public:
     // virtual function thunks
     // NOLINTBEGIN
-    MCAPI ::std::optional<::br::worldgen::GenerationStub>
-    $findValidGenerationPoint(::br::worldgen::GenerationContext& context) const;
-
-
+    LL_PLATVAL_CA(MCAPI, MCNAPI)::std::optional<::br::worldgen::GenerationStub> $findValidGenerationPoint(
+        ::br::worldgen::GenerationContext& context
+    ) const;
     // NOLINTEND
 
 public:

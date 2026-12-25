@@ -17,12 +17,26 @@ public:
 public:
     // member variables
     // NOLINTBEGIN
-    ::ll::TypedStorage<8, 24, ::std::vector<::std::reference_wrapper<::IGameEventListener>>> mListeners;
+    ::std::vector<::std::reference_wrapper<::IGameEventListener>> mListeners;
     // NOLINTEND
 
 public:
     // member functions
     // NOLINTBEGIN
     MCNAPI ::gsl::final_action<::std::function<void()>> registerListener(::IGameEventListener& gameEventListener);
+    // NOLINTEND
+
+public:
+    // special member functions without symbols
+    // NOLINTBEGIN
+    GameEventListenerRegistry() = default;
+
+    GameEventListenerRegistry(::GameEventListenerRegistry const&) = default;
+
+    GameEventListenerRegistry(::GameEventListenerRegistry&&) = default;
+
+    ::GameEventListenerRegistry& operator=(::GameEventListenerRegistry const&) = default;
+
+    ::GameEventListenerRegistry& operator=(::GameEventListenerRegistry&&) = default;
     // NOLINTEND
 };

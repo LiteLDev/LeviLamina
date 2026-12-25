@@ -3,7 +3,7 @@
 #include "mc/_HeaderOutputPredefine.h"
 
 // auto generated inclusion list
-#include "mc/deps/cereal/ConstraintHandle.h"
+#include "mc/deps/cereal/Constraint.h"
 #include "mc/deps/cereal/ContextArea.h"
 #include "mc/deps/shared_types/util/Reference.h"
 #include "mc/deps/shared_types/v1_26_20/block/BlockRenderLayer.h"
@@ -26,81 +26,105 @@ public:
     // clang-format on
 
     // MaterialInstancesComponent inner types define
-    struct MaterialInstance {
-    public:
-        // member variables
-        // NOLINTBEGIN
-        ::ll::TypedStorage<8, 32, ::SharedTypes::Reference<4>>              mTextureName;
-        ::ll::TypedStorage<4, 4, float>                                     mAmbientOcclusion;
-        ::ll::TypedStorage<1, 1, ::SharedTypes::v1_26_20::BlockRenderLayer> mRenderLayer;
-        ::ll::TypedStorage<1, 1, ::SharedTypes::v1_26_20::TintMethod>       mTintMethod;
-        ::ll::TypedStorage<1, 1, bool>                                      mFaceDimming;
-        ::ll::TypedStorage<1, 1, bool>                                      mRandomizeUVRotation;
-        ::ll::TypedStorage<1, 1, bool>                                      mAlphaMaskedTint;
-        ::ll::TypedStorage<1, 1, bool>                                      mDithering;
-        // NOLINTEND
-
-    public:
-        // member functions
-        // NOLINTBEGIN
-        MCNAPI bool operator==(
-            ::SharedTypes::v1_26_20::BlockDefinition::MaterialInstancesComponent::MaterialInstance const& instance
-        ) const;
-        // NOLINTEND
-    };
-
-    class MaterialInstanceConstraint
-    : public ::cereal::ConstraintHandle<
-          ::SharedTypes::v1_26_20::BlockDefinition::MaterialInstancesComponent::MaterialInstanceConstraint> {
-    public:
-        // virtual functions
-        // NOLINTBEGIN
-        virtual ::cereal::internal::ConstraintDescription doDescription(::cereal::ContextArea) const /*override*/;
-        // NOLINTEND
-
-    public:
-        // virtual function thunks
-        // NOLINTBEGIN
-        MCNAPI ::cereal::internal::ConstraintDescription $doDescription(::cereal::ContextArea) const;
-
-
-        // NOLINTEND
-    };
-
     using MaterialInstancesDataType = ::std::unordered_map<
         ::std::string,
         ::std::variant<
             ::std::string,
             ::SharedTypes::v1_26_20::BlockDefinition::MaterialInstancesComponent::MaterialInstance>>;
 
+#if !defined(LL_PLAT_A)
     using MaterialVariant = ::std::
         variant<::std::string, ::SharedTypes::v1_26_20::BlockDefinition::MaterialInstancesComponent::MaterialInstance>;
+#endif
+
+    struct MaterialInstance {
+    public:
+        // member variables
+        // NOLINTBEGIN
+        ::SharedTypes::Reference<(::SharedTypes::AssetType)4> mTextureName;
+        float                                                 mAmbientOcclusion;
+        ::SharedTypes::v1_26_20::BlockRenderLayer             mRenderLayer;
+        ::SharedTypes::v1_26_20::TintMethod                   mTintMethod;
+        bool                                                  mFaceDimming;
+        bool                                                  mRandomizeUVRotation;
+        bool                                                  mAlphaMaskedTint;
+        bool                                                  mDithering;
+        // NOLINTEND
+
+    public:
+        // member functions
+        // NOLINTBEGIN
+#if !defined(LL_PLAT_A)
+        MCNAPI ~MaterialInstance();
+#endif
+
+        LL_PLATVAL_CA(MCAPI, MCNAPI)
+        bool operator==(
+            ::SharedTypes::v1_26_20::BlockDefinition::MaterialInstancesComponent::MaterialInstance const& instance
+        ) const;
+        // NOLINTEND
+
+    public:
+        // destructor thunk
+        // NOLINTBEGIN
+#if !defined(LL_PLAT_A)
+        MCNAPI void $destructor();
+#endif
+        // NOLINTEND
+    };
+
+    class MaterialInstanceConstraint : public ::cereal::Constraint {
+    public:
+        // virtual functions
+        // NOLINTBEGIN
+        virtual ::cereal::internal::ConstraintDescription doDescription(::cereal::ContextArea) const /*override*/;
+
+        virtual ~MaterialInstanceConstraint() /*override*/ = default;
+        // NOLINTEND
+
+    public:
+        // virtual function thunks
+        // NOLINTBEGIN
+        MCNAPI ::cereal::internal::ConstraintDescription $doDescription(::cereal::ContextArea) const;
+        // NOLINTEND
+
+    public:
+        // vftables
+        // NOLINTBEGIN
+#if defined(LL_PLAT_A)
+        MCNAPI static void** $vftable();
+#endif
+        // NOLINTEND
+    };
 
 public:
     // member variables
     // NOLINTBEGIN
-    ::ll::TypedStorage<
-        8,
-        64,
-        ::std::unordered_map<
-            ::std::string,
-            ::SharedTypes::v1_26_20::BlockDefinition::MaterialInstancesComponent::MaterialInstance>>
-                                                                                  mMaterials;
-    ::ll::TypedStorage<8, 64, ::std::unordered_map<::std::string, ::std::string>> mMaterialMappings;
+    ::std::unordered_map<
+        ::std::string,
+        ::SharedTypes::v1_26_20::BlockDefinition::MaterialInstancesComponent::MaterialInstance>
+                                                       mMaterials;
+    ::std::unordered_map<::std::string, ::std::string> mMaterialMappings;
     // NOLINTEND
-
-public:
-    // prevent constructor by default
-    MaterialInstancesComponent(MaterialInstancesComponent const&);
-    MaterialInstancesComponent();
 
 public:
     // member functions
     // NOLINTBEGIN
-    MCNAPI ::SharedTypes::v1_26_20::BlockDefinition::MaterialInstancesComponent&
-    operator=(::SharedTypes::v1_26_20::BlockDefinition::MaterialInstancesComponent const&);
+    LL_PLATVAL_CA(MCAPI, MCNAPI) ~MaterialInstancesComponent();
 
-    MCNAPI ~MaterialInstancesComponent();
+#if !defined(LL_PLAT_A)
+    MCAPI ::SharedTypes::v1_26_20::BlockDefinition::MaterialInstancesComponent&
+    operator=(::SharedTypes::v1_26_20::BlockDefinition::MaterialInstancesComponent const&);
+#endif
+    // NOLINTEND
+
+public:
+    // prevent constructor by default
+    // NOLINTBEGIN
+#if !defined(LL_PLAT_A)
+    MaterialInstancesComponent();
+    MaterialInstancesComponent(MaterialInstancesComponent const&);
+#endif
     // NOLINTEND
 
 public:
@@ -112,6 +136,7 @@ public:
 public:
     // static variables
     // NOLINTBEGIN
+#if !defined(LL_PLAT_A)
     MCNAPI static ::std::string_view const& AlphaMaskedTintId();
 
     MCNAPI static ::std::string_view const& AmbientOcclusionId();
@@ -121,20 +146,23 @@ public:
     MCNAPI static ::std::string_view const& FaceDimmingId();
 
     MCNAPI static ::std::string_view const& IsotropicId();
+#endif
 
-    MCNAPI static ::std::string_view const& NameId();
+    LL_PLATVAL_CA(MCAPI, MCNAPI) static ::std::string_view const& NameId();
 
+#if !defined(LL_PLAT_A)
     MCNAPI static ::std::string_view const& RenderMethodId();
 
     MCNAPI static ::std::string_view const& TextureId();
 
     MCNAPI static ::std::string_view const& TintMethodId();
+#endif
     // NOLINTEND
 
 public:
     // destructor thunk
     // NOLINTBEGIN
-    MCNAPI void $dtor();
+    LL_PLATVAL_CA(MCAPI, MCNAPI) void $destructor();
     // NOLINTEND
 };
 

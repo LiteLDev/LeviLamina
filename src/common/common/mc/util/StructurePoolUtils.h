@@ -13,6 +13,7 @@ class JigsawStructureRegistry;
 // clang-format on
 
 namespace StructurePoolUtils {
+
 // functions
 // NOLINTBEGIN
 MCNAPI void registerDataDrivenStructures(

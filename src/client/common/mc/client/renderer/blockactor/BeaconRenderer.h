@@ -12,28 +12,24 @@
 class BaseActorRenderContext;
 class Tessellator;
 class Vec3;
-struct BlockActorRenderData;
 namespace mce { class Color; }
 namespace mce { class TextureGroup; }
+struct BlockActorRenderData;
 // clang-format on
 
 class BeaconRenderer : public ::BlockActorRenderer {
 public:
     // member variables
     // NOLINTBEGIN
-    ::ll::TypedStorage<8, 32, ::mce::TexturePtr>  mBeaconTexture;
-    ::ll::TypedStorage<8, 16, ::mce::MaterialPtr> mBeaconMaterial;
-    ::ll::TypedStorage<8, 16, ::mce::MaterialPtr> mBeaconTransparentMaterial;
+    ::mce::TexturePtr  mBeaconTexture;
+    ::mce::MaterialPtr mBeaconMaterial;
+    ::mce::MaterialPtr mBeaconTransparentMaterial;
     // NOLINTEND
-
-public:
-    // prevent constructor by default
-    BeaconRenderer();
 
 public:
     // virtual functions
     // NOLINTBEGIN
-    virtual ~BeaconRenderer() /*override*/ = default;
+    virtual ~BeaconRenderer() /*override*/;
 
     virtual void
     render(::BaseActorRenderContext& renderContext, ::BlockActorRenderData& blockEntityRenderData) /*override*/;
@@ -42,7 +38,23 @@ public:
 public:
     // member functions
     // NOLINTBEGIN
+#if defined(LL_PLAT_C)
     MCNAPI explicit BeaconRenderer(::std::shared_ptr<::mce::TextureGroup> textureGroup);
+#endif
+    // NOLINTEND
+
+public:
+    // special member functions without symbols
+    // NOLINTBEGIN
+#if defined(LL_PLAT_A)
+    explicit BeaconRenderer(::std::shared_ptr<::mce::TextureGroup> textureGroup);
+#endif
+    // NOLINTEND
+
+public:
+    // prevent constructor by default
+    // NOLINTBEGIN
+    BeaconRenderer();
     // NOLINTEND
 
 public:
@@ -65,12 +77,30 @@ public:
 public:
     // constructor thunks
     // NOLINTBEGIN
-    MCNAPI void* $ctor(::std::shared_ptr<::mce::TextureGroup> textureGroup);
+#if defined(LL_PLAT_C)
+    MCNAPI void* $constructor(::std::shared_ptr<::mce::TextureGroup> textureGroup);
+#endif
+    // NOLINTEND
+
+public:
+    // destructor thunk
+    // NOLINTBEGIN
+#if defined(LL_PLAT_A)
+    MCNAPI void $destructor();
+#endif
     // NOLINTEND
 
 public:
     // virtual function thunks
     // NOLINTBEGIN
     MCNAPI void $render(::BaseActorRenderContext& renderContext, ::BlockActorRenderData& blockEntityRenderData);
+    // NOLINTEND
+
+public:
+    // vftables
+    // NOLINTBEGIN
+#if defined(LL_PLAT_A)
+    MCNAPI static void** $vftable();
+#endif
     // NOLINTEND
 };

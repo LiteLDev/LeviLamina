@@ -8,6 +8,7 @@ struct TickingSystemWithInfo;
 // clang-format on
 
 namespace AgentTravelSystem {
+
 // functions
 // NOLINTBEGIN
 MCNAPI ::TickingSystemWithInfo createSystem(bool isClientSide);

@@ -8,23 +8,17 @@ struct DataChannelStats {
 public:
     // member variables
     // NOLINTBEGIN
-    ::ll::UntypedStorage<4, 4>  mUnkc62e97;
-    ::ll::UntypedStorage<4, 4>  mUnkef578b;
-    ::ll::UntypedStorage<8, 32> mUnkf3f1be;
-    ::ll::UntypedStorage<8, 32> mUnk429eca;
-    ::ll::UntypedStorage<4, 4>  mUnkce9f27;
-    ::ll::UntypedStorage<4, 4>  mUnkcf2f34;
-    ::ll::UntypedStorage<4, 4>  mUnk1959a2;
-    ::ll::UntypedStorage<8, 8>  mUnke4bee7;
-    ::ll::UntypedStorage<8, 8>  mUnk377d73;
-    ::ll::UntypedStorage<8, 8>  mUnk65a223;
+    ::ll::UntypedStorage<4, 4>                     mUnk38d43a;
+    ::ll::UntypedStorage<4, 4>                     mUnkbdf0e2;
+    ::ll::UntypedStorage<8, LL_PLATVAL_CA(32, 24)> mUnk79e32e;
+    ::ll::UntypedStorage<8, LL_PLATVAL_CA(32, 24)> mUnk79a7b1;
+    ::ll::UntypedStorage<4, 4>                     mUnk88f4f2;
+    ::ll::UntypedStorage<4, 4>                     mUnk6445da;
+    ::ll::UntypedStorage<4, 4>                     mUnk51220f;
+    ::ll::UntypedStorage<8, 8>                     mUnke4bee7;
+    ::ll::UntypedStorage<8, 8>                     mUnk377d73;
+    ::ll::UntypedStorage<8, 8>                     mUnk65a223;
     // NOLINTEND
-
-public:
-    // prevent constructor by default
-    DataChannelStats& operator=(DataChannelStats const&);
-    DataChannelStats(DataChannelStats const&);
-    DataChannelStats();
 
 public:
     // member functions
@@ -33,9 +27,17 @@ public:
     // NOLINTEND
 
 public:
+    // prevent constructor by default
+    // NOLINTBEGIN
+    DataChannelStats& operator=(DataChannelStats const&);
+    DataChannelStats();
+    DataChannelStats(DataChannelStats const&);
+    // NOLINTEND
+
+public:
     // destructor thunk
     // NOLINTBEGIN
-    MCNAPI void $dtor();
+    MCNAPI void $destructor();
     // NOLINTEND
 };
 

@@ -13,9 +13,17 @@ class UniformBufferView {
 public:
     // member variables
     // NOLINTBEGIN
-    ::ll::TypedStorage<8, 8, ::bgfx::UniformBuffer const*> m_uniforms;
-    ::ll::TypedStorage<4, 4, uint>                         m_size;
-    ::ll::TypedStorage<4, 4, uint>                         m_pos;
+    ::bgfx::UniformBuffer const* m_uniforms;
+    uint                         m_size;
+    uint                         m_pos;
+    // NOLINTEND
+
+public:
+    // special member functions without symbols
+    // NOLINTBEGIN
+    UniformBufferView() = default;
+
+    explicit UniformBufferView(::bgfx::UniformBuffer const&);
     // NOLINTEND
 };
 

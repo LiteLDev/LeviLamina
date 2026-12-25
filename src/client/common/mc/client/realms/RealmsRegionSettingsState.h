@@ -4,6 +4,10 @@
 
 namespace Realms {
 
-enum class RealmsRegionSettingsState : int {};
+enum class RealmsRegionSettingsState : int {
+    Idle       = 0,
+    Fetching   = 1,
+    FetchError = 2,
+};
 
 }

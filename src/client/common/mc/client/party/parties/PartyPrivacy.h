@@ -4,6 +4,9 @@
 
 namespace Parties {
 
-enum class PartyPrivacy : int {};
+enum class PartyPrivacy : int {
+    Open       = 0,
+    InviteOnly = 1,
+};
 
 }

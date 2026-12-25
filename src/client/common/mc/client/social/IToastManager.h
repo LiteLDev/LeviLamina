@@ -21,5 +21,15 @@ public:
     virtual void removePersistentToast() = 0;
 
     virtual bool isEditorModeEnabled() const = 0;
+
+    virtual ~IToastManager() /*override*/ = default;
+    // NOLINTEND
+
+public:
+    // vftables
+    // NOLINTBEGIN
+#if defined(LL_PLAT_A)
+    MCNAPI static void** $vftable();
+#endif
     // NOLINTEND
 };

@@ -3,14 +3,16 @@
 #include "mc/_HeaderOutputPredefine.h"
 
 // auto generated inclusion list
-#include "mc/deps/core/threading/Async.h"
 #include "mc/deps/core/utility/EnableNonOwnerReferences.h"
+#if !defined(LL_PLAT_S)
 #include "mc/options/EducationServicesEnvironment.h"
+#endif
 #include "mc/platform/brstd/flat_map.h"
 #include "mc/platform/brstd/move_only_function.h"
 
 // auto generated forward declare list
 // clang-format off
+namespace Bedrock::Threading { template <typename T0> class Async; }
 namespace Social { class GameConnectionInfo; }
 namespace Social { struct EduAddServerResponse; }
 namespace Social { struct EduDedicatedServerDetails; }
@@ -89,9 +91,17 @@ public:
     // NOLINTEND
 
 public:
+    // static functions
+    // NOLINTBEGIN
+#if defined(LL_PLAT_A)
+    MCNAPI static ::std::string const& getServicesEndpoint();
+#endif
+    // NOLINTEND
+
+public:
     // static variables
     // NOLINTBEGIN
-#ifdef LL_PLAT_C
+#if !defined(LL_PLAT_S)
     MCNAPI static ::EducationServicesEnvironment& mCachedEnvironment();
 #endif
     // NOLINTEND
@@ -99,7 +109,7 @@ public:
 public:
     // virtual function thunks
     // NOLINTBEGIN
-#ifdef LL_PLAT_C
+#if !defined(LL_PLAT_S)
     MCNAPI void $hostServer();
 
     MCNAPI void $tryAcceptJoiner(
@@ -113,8 +123,6 @@ public:
 
     MCNAPI bool $isChatDisabled(::std::string const&) const;
 #endif
-
-
     // NOLINTEND
 };
 

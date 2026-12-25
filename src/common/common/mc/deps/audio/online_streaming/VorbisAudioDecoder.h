@@ -4,7 +4,6 @@
 
 // auto generated inclusion list
 #include "mc/deps/audio/online_streaming/IAudioDecoder.h"
-#include "mc/platform/Result.h"
 
 // auto generated forward declare list
 // clang-format off
@@ -13,6 +12,7 @@ namespace Audio { class OnlineAudioInitializationData; }
 namespace Audio { class OnlineStreamedAudioBuffer; }
 namespace Audio { struct EncodedByteOffset; }
 namespace Audio { struct PcmFramePosition; }
+namespace Bedrock { template <typename T0, typename T1> class Result; }
 // clang-format on
 
 namespace Audio {
@@ -30,61 +30,75 @@ public:
     public:
         // member variables
         // NOLINTBEGIN
-        ::ll::UntypedStorage<8, 24> mUnkaea1ee;
+        ::ll::UntypedStorage<8, 24> mUnkf3eca4;
         ::ll::UntypedStorage<8, 8>  mUnka99366;
         ::ll::UntypedStorage<8, 8>  mUnkb8c249;
         ::ll::UntypedStorage<8, 8>  mUnkddc20e;
         // NOLINTEND
 
     public:
+        // member functions
+        // NOLINTBEGIN
+#if defined(LL_PLAT_A)
+        MCNAPI ::gsl::span<uchar> prepareWrite(uint64 chunkSize);
+#endif
+        // NOLINTEND
+
+    public:
         // prevent constructor by default
+        // NOLINTBEGIN
+#if !defined(LL_PLAT_A)
         InputBuffer& operator=(InputBuffer const&);
-        InputBuffer(InputBuffer const&);
         InputBuffer();
+#endif
+        // NOLINTEND
     };
 
     struct LeftoverBuffer {
     public:
         // member variables
         // NOLINTBEGIN
-        ::ll::UntypedStorage<8, 24> mUnkf5ed5e;
+        ::ll::UntypedStorage<8, 24> mUnk9565bd;
         ::ll::UntypedStorage<8, 8>  mUnk339c98;
         // NOLINTEND
 
     public:
         // prevent constructor by default
+        // NOLINTBEGIN
+#if !defined(LL_PLAT_A)
         LeftoverBuffer& operator=(LeftoverBuffer const&);
-        LeftoverBuffer(LeftoverBuffer const&);
         LeftoverBuffer();
+#endif
+        // NOLINTEND
     };
 
 public:
     // member variables
     // NOLINTBEGIN
-    ::ll::UntypedStorage<8, 16> mUnkd0cc24;
-    ::ll::UntypedStorage<8, 24> mUnk3cbc1e;
-    ::ll::UntypedStorage<8, 8>  mUnk27ddf1;
-    ::ll::UntypedStorage<1, 1>  mUnk88909e;
-    ::ll::UntypedStorage<4, 4>  mUnk7d022a;
+    ::ll::UntypedStorage<8, 16> mUnkd442d0;
+    ::ll::UntypedStorage<8, 24> mUnke6e73d;
+    ::ll::UntypedStorage<8, 8>  mUnk76e5e8;
+    ::ll::UntypedStorage<1, 1>  mUnka95246;
+    ::ll::UntypedStorage<4, 4>  mUnk9991b1;
     ::ll::UntypedStorage<8, 8>  mUnkfae57c;
-    ::ll::UntypedStorage<8, 16> mUnk6d01f9;
+    ::ll::UntypedStorage<8, 16> mUnk2d3b8d;
     ::ll::UntypedStorage<1, 1>  mUnkaf87d7;
-    ::ll::UntypedStorage<8, 48> mUnkc49e58;
-    ::ll::UntypedStorage<8, 32> mUnkd91a7b;
+    ::ll::UntypedStorage<8, 48> mUnkffd896;
+    ::ll::UntypedStorage<8, 32> mUnkb9bde8;
     ::ll::UntypedStorage<8, 8>  mUnk4e5e98;
     ::ll::UntypedStorage<8, 8>  mUnk434370;
     // NOLINTEND
 
 public:
-    // prevent constructor by default
-    VorbisAudioDecoder& operator=(VorbisAudioDecoder const&);
-    VorbisAudioDecoder(VorbisAudioDecoder const&);
-    VorbisAudioDecoder();
-
-public:
     // virtual functions
     // NOLINTBEGIN
+#if defined(LL_PLAT_S)
     virtual ~VorbisAudioDecoder() /*override*/ = default;
+#endif
+
+#if !defined(LL_PLAT_S)
+    virtual ~VorbisAudioDecoder() /*override*/;
+#endif
 
     virtual ::Bedrock::Result<void> initialize() /*override*/;
 
@@ -115,23 +129,50 @@ public:
 public:
     // member functions
     // NOLINTBEGIN
-#ifdef LL_PLAT_C
+#if !defined(LL_PLAT_S)
     MCNAPI VorbisAudioDecoder(
         ::gsl::not_null<::std::shared_ptr<::Audio::OnlineStreamedAudioBuffer>> audioBuffer,
         ::Audio::OnlineAudioInitializationData                                 initializationData,
         uint64                                                                 inputChunkSize,
         uint64                                                                 initialHeaderReadSize
     );
+#endif
 
+#if defined(LL_PLAT_C)
     MCNAPI bool _feedDecoder();
 #endif
     // NOLINTEND
 
 public:
+    // special member functions without symbols
+    // NOLINTBEGIN
+    VorbisAudioDecoder(::Audio::VorbisAudioDecoder const&) = default;
+
+#if defined(LL_PLAT_S)
+    VorbisAudioDecoder(
+        ::gsl::not_null<::std::shared_ptr<::Audio::OnlineStreamedAudioBuffer>> audioBuffer,
+        ::Audio::OnlineAudioInitializationData                                 initializationData,
+        uint64                                                                 inputChunkSize,
+        uint64                                                                 initialHeaderReadSize
+    );
+#endif
+
+    VorbisAudioDecoder(::gsl::not_null<::std::shared_ptr<::Audio::OnlineStreamedAudioBuffer>>, uint64, uint64);
+
+    ::Audio::VorbisAudioDecoder& operator=(::Audio::VorbisAudioDecoder const&) = default;
+    // NOLINTEND
+
+public:
+    // prevent constructor by default
+    // NOLINTBEGIN
+    VorbisAudioDecoder();
+    // NOLINTEND
+
+public:
     // constructor thunks
     // NOLINTBEGIN
-#ifdef LL_PLAT_C
-    MCNAPI void* $ctor(
+#if !defined(LL_PLAT_S)
+    MCNAPI void* $constructor(
         ::gsl::not_null<::std::shared_ptr<::Audio::OnlineStreamedAudioBuffer>> audioBuffer,
         ::Audio::OnlineAudioInitializationData                                 initializationData,
         uint64                                                                 inputChunkSize,
@@ -141,9 +182,17 @@ public:
     // NOLINTEND
 
 public:
+    // destructor thunk
+    // NOLINTBEGIN
+#if defined(LL_PLAT_A)
+    MCNAPI void $destructor();
+#endif
+    // NOLINTEND
+
+public:
     // virtual function thunks
     // NOLINTBEGIN
-#ifdef LL_PLAT_C
+#if !defined(LL_PLAT_S)
     MCNAPI ::Bedrock::Result<void> $initialize();
 
     MCNAPI ::Bedrock::Result<::gsl::span<float>> $decodeInto(::Audio::AudioFrameBuffer& outputBuffer);
@@ -169,14 +218,14 @@ public:
 
     MCNAPI uint64 $getSafeConsumePosition() const;
 #endif
-
-
     // NOLINTEND
 
 public:
     // vftables
     // NOLINTBEGIN
+#if !defined(LL_PLAT_S)
     MCNAPI static void** $vftable();
+#endif
     // NOLINTEND
 };
 

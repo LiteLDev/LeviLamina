@@ -16,16 +16,50 @@ struct ItemData {
 public:
     // member variables
     // NOLINTBEGIN
-    ::ll::TypedStorage<8, 48, ::HashedString> mName;
-    ::ll::TypedStorage<2, 2, short>           mId;
-    ::ll::TypedStorage<1, 1, bool>            mIsComponentBased;
-    ::ll::TypedStorage<4, 4, ::ItemVersion>   mItemVersion;
-    ::ll::TypedStorage<8, 24, ::CompoundTag>  mComponentData;
+    ::HashedString mName;
+    short          mId;
+    bool           mIsComponentBased;
+    ::ItemVersion  mItemVersion;
+    ::CompoundTag  mComponentData;
+    // NOLINTEND
+
+public:
+    // member functions
+    // NOLINTBEGIN
+    MCNAPI ~ItemData();
+    // NOLINTEND
+
+public:
+    // special member functions without symbols
+    // NOLINTBEGIN
+    ItemData() = default;
+
+    ItemData(::HashedString, short, bool, ::ItemVersion, ::CompoundTag&&);
+
+    ItemData(::ItemData const&) = default;
+
+    ItemData(::ItemData&&) = default;
+
+    ::ItemData& operator=(::ItemData const&) = default;
+
+    ::ItemData& operator=(::ItemData&&) = default;
     // NOLINTEND
 
 public:
     // static functions
     // NOLINTBEGIN
+#if !defined(LL_PLAT_A)
     MCAPI static ::std::vector<::ItemData> fromItemRegistry(::ItemRegistryRef itemRegistry);
+#endif
+
+#if defined(LL_PLAT_A)
+    MCNAPI static ::std::vector<::ItemData> fromItemRegistry(::ItemRegistryRef const itemRegistry);
+#endif
+    // NOLINTEND
+
+public:
+    // destructor thunk
+    // NOLINTBEGIN
+    MCNAPI void $destructor();
     // NOLINTEND
 };

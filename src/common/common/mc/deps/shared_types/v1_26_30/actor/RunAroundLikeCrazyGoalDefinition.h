@@ -16,7 +16,7 @@ struct RunAroundLikeCrazyGoalDefinition : public ::SharedTypes::BaseGoalDefiniti
 public:
     // member variables
     // NOLINTBEGIN
-    ::ll::TypedStorage<4, 4, float> mSpeedModifier;
+    float mSpeedModifier;
     // NOLINTEND
 
 public:
@@ -28,7 +28,9 @@ public:
 public:
     // static variables
     // NOLINTBEGIN
-    MCNAPI static ::std::string_view const& NAME();
+#if !defined(LL_PLAT_A)
+    MCAPI static ::std::string_view const& NAME();
+#endif
     // NOLINTEND
 };
 

@@ -3,6 +3,11 @@
 #include "mc/_HeaderOutputPredefine.h"
 
 // auto generated inclusion list
+#if !defined(LL_PLAT_A)
+#include "mc/deps/core/string/HashedString.h"
+#include "mc/deps/shared_types/legacy/BlockDescriptor.h"
+#include "mc/platform/threading/SpinLockImpl.h"
+#endif
 #include "mc/world/level/block/BlockDescriptor.h"
 #include "mc/world/level/levelgen/feature/IFeature.h"
 
@@ -15,23 +20,45 @@ class PartiallyExposedBlobFeature : public ::IFeature {
 public:
     // member variables
     // NOLINTBEGIN
-    ::ll::TypedStorage<1, 1, uchar>               mExposedFace;
-    ::ll::TypedStorage<4, 4, int>                 mPlacementRadiusAroundFloor;
-    ::ll::TypedStorage<4, 4, float>               mPlacementProbabilityPerValidPosition;
-    ::ll::TypedStorage<8, 176, ::BlockDescriptor> mBlockToPlace;
+    uchar             mExposedFace;
+    int               mPlacementRadiusAroundFloor;
+    float             mPlacementProbabilityPerValidPosition;
+    ::BlockDescriptor mBlockToPlace;
     // NOLINTEND
 
 public:
     // virtual functions
     // NOLINTBEGIN
     virtual ::std::optional<::BlockPos> place(::IFeature::PlacementContext const& context) const /*override*/;
+
+    virtual ~PartiallyExposedBlobFeature() /*override*/ = default;
+    // NOLINTEND
+
+public:
+    // special member functions without symbols
+    // NOLINTBEGIN
+    PartiallyExposedBlobFeature() = default;
+    // NOLINTEND
+
+public:
+    // destructor thunk
+    // NOLINTBEGIN
+#if defined(LL_PLAT_A)
+    MCNAPI void $destructor();
+#endif
     // NOLINTEND
 
 public:
     // virtual function thunks
     // NOLINTBEGIN
     MCNAPI ::std::optional<::BlockPos> $place(::IFeature::PlacementContext const& context) const;
+    // NOLINTEND
 
-
+public:
+    // vftables
+    // NOLINTBEGIN
+#if defined(LL_PLAT_A)
+    MCNAPI static void** $vftable();
+#endif
     // NOLINTEND
 };

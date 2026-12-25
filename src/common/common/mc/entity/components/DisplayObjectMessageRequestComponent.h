@@ -6,33 +6,41 @@ struct DisplayObjectMessageRequestComponent {
 public:
     // member variables
     // NOLINTBEGIN
-    ::ll::TypedStorage<8, 32, ::std::string> mLocalizableText;
-    ::ll::TypedStorage<8, 32, ::std::string> mColor;
+    ::std::string mLocalizableText;
+    ::std::string mColor;
     // NOLINTEND
 
-#ifdef LL_PLAT_S
-#else // LL_PLAT_C
-public:
-    // prevent constructor by default
-    DisplayObjectMessageRequestComponent& operator=(DisplayObjectMessageRequestComponent const&);
-    DisplayObjectMessageRequestComponent();
-
-#endif
 public:
     // member functions
     // NOLINTBEGIN
-#ifdef LL_PLAT_C
-    MCNAPI DisplayObjectMessageRequestComponent(::DisplayObjectMessageRequestComponent const&);
-
+#if !defined(LL_PLAT_A)
     MCNAPI ::DisplayObjectMessageRequestComponent& operator=(::DisplayObjectMessageRequestComponent&&);
+#endif
+
+#if defined(LL_PLAT_C)
+    MCNAPI DisplayObjectMessageRequestComponent(::DisplayObjectMessageRequestComponent const&);
+#endif
+    // NOLINTEND
+
+public:
+    // prevent constructor by default
+    // NOLINTBEGIN
+#if defined(LL_PLAT_S)
+    DisplayObjectMessageRequestComponent& operator=(DisplayObjectMessageRequestComponent const&);
+    DisplayObjectMessageRequestComponent();
+    DisplayObjectMessageRequestComponent(DisplayObjectMessageRequestComponent const&);
+#endif
+
+#if defined(LL_PLAT_C)
+    DisplayObjectMessageRequestComponent& operator=(DisplayObjectMessageRequestComponent const&);
 #endif
     // NOLINTEND
 
 public:
     // constructor thunks
     // NOLINTBEGIN
-#ifdef LL_PLAT_C
-    MCNAPI void* $ctor(::DisplayObjectMessageRequestComponent const&);
+#if defined(LL_PLAT_C)
+    MCNAPI void* $constructor(::DisplayObjectMessageRequestComponent const&);
 #endif
     // NOLINTEND
 };

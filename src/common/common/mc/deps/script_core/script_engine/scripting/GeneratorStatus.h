@@ -4,7 +4,7 @@
 
 namespace Scripting {
 
-class GeneratorStatus {
+class GeneratorStatus : public ::ll::IndirectReturn<GeneratorStatus> {
 public:
     // member variables
     // NOLINTBEGIN
@@ -12,10 +12,18 @@ public:
     // NOLINTEND
 
 public:
+    // special member functions without symbols
+    // NOLINTBEGIN
+    GeneratorStatus() = default;
+
+    explicit GeneratorStatus(bool);
+    // NOLINTEND
+
+public:
     // prevent constructor by default
+    // NOLINTBEGIN
     GeneratorStatus& operator=(GeneratorStatus const&);
-    GeneratorStatus(GeneratorStatus const&);
-    GeneratorStatus();
+    // NOLINTEND
 };
 
 } // namespace Scripting

@@ -20,18 +20,20 @@ class RealmsEntitlementQuery : public ::OreUI::QueryBase<::OreUI::RealmsEntitlem
 public:
     // member variables
     // NOLINTBEGIN
-    ::ll::TypedStorage<8, 200, ::OreUI::Property<::std::string, ::std::string>>             mExpirationDate;
-    ::ll::TypedStorage<8, 200, ::OreUI::Property<::std::string, ::std::string>>             mFriendlyId;
-    ::ll::TypedStorage<8, 176, ::OreUI::Property<int64, int64>>                             mRealmId;
-    ::ll::TypedStorage<8, 176, ::OreUI::Property<bool, bool>>                               mIsActive;
-    ::ll::TypedStorage<8, 176, ::OreUI::Property<bool, bool>>                               mIsValid;
-    ::ll::TypedStorage<8, 24, ::Bedrock::NotNullNonOwnerPtr<::Realms::IRealmsEntitlements>> mRealmsEntitlements;
-    ::ll::TypedStorage<8, 336, ::TaskGroup>                                                 mTaskGroup;
+    ::OreUI::Property<::std::string, ::std::string>              mExpirationDate;
+    ::OreUI::Property<::std::string, ::std::string>              mFriendlyId;
+    ::OreUI::Property<int64, int64>                              mRealmId;
+    ::OreUI::Property<bool, bool>                                mIsActive;
+    ::OreUI::Property<bool, bool>                                mIsValid;
+    ::Bedrock::NotNullNonOwnerPtr<::Realms::IRealmsEntitlements> mRealmsEntitlements;
+    ::TaskGroup                                                  mTaskGroup;
     // NOLINTEND
 
 public:
-    // prevent constructor by default
-    RealmsEntitlementQuery();
+    // virtual functions
+    // NOLINTBEGIN
+    virtual ~RealmsEntitlementQuery() /*override*/ = default;
+    // NOLINTEND
 
 public:
     // member functions
@@ -40,9 +42,33 @@ public:
     // NOLINTEND
 
 public:
+    // prevent constructor by default
+    // NOLINTBEGIN
+    RealmsEntitlementQuery();
+    // NOLINTEND
+
+public:
     // constructor thunks
     // NOLINTBEGIN
-    MCNAPI void* $ctor(::OreUI::GameDependencies const& game, int64 realmId);
+    MCNAPI void* $constructor(::OreUI::GameDependencies const& game, int64 realmId);
+    // NOLINTEND
+
+public:
+    // destructor thunk
+    // NOLINTBEGIN
+#if defined(LL_PLAT_A)
+    MCNAPI void $destructor();
+#endif
+    // NOLINTEND
+
+public:
+    // vftables
+    // NOLINTBEGIN
+#if defined(LL_PLAT_A)
+    MCNAPI static void** $vftable();
+
+    MCNAPI static void** $vftableForPropertyObject();
+#endif
     // NOLINTEND
 };
 

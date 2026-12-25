@@ -21,6 +21,7 @@ struct DimensionType;
 // clang-format on
 
 namespace LegacyTelemetryEvent {
+
 // functions
 // NOLINTBEGIN
 MCNAPI ::LegacyTelemetryEventPacket
@@ -81,8 +82,15 @@ MCNAPI ::LegacyTelemetryEventPacket packetForPOICauldronUsed(
     ::MinecraftEventing::POIBlockInteractionType interactionType
 );
 
+#if !defined(LL_PLAT_A)
 MCNAPI ::LegacyTelemetryEventPacket
 packetForPiglinBarter(::Player const& player, short itemId, bool wasTargetingBarteringPlayer);
+#endif
+
+#if defined(LL_PLAT_A)
+MCNAPI ::LegacyTelemetryEventPacket
+packetForPiglinBarter(::Player const& player, short const itemId, bool const wasTargetingBarteringPlayer);
+#endif
 
 MCNAPI ::LegacyTelemetryEventPacket packetForPlayerDied(
     ::Player const&                         player,
@@ -115,6 +123,16 @@ MCNAPI ::LegacyTelemetryEventPacket packetForSneakCloseToSculkSensor(::Player co
 MCNAPI ::LegacyTelemetryEventPacket packetForStriderRiddenInLavaInOverworld(::Player const& player);
 
 MCNAPI ::LegacyTelemetryEventPacket packetForTargetBlockHit(::Player const& player, int redstoneLevel);
+
+#if defined(LL_PLAT_A)
+MCNAPI ::LegacyTelemetryEventPacket packetForMobKilled(
+    ::Player const&                         player,
+    ::Actor const*                          killerEntity,
+    ::ActorUniqueID const&                  killedMobID,
+    ::SharedTypes::Legacy::ActorDamageCause cause,
+    ::ActorType                             damageChildType
+);
+#endif
 // NOLINTEND
 
 } // namespace LegacyTelemetryEvent

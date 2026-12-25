@@ -3,7 +3,9 @@
 #include "mc/_HeaderOutputPredefine.h"
 
 // auto generated inclusion list
+#include "mc/legacy/ActorUniqueID.h"
 #include "mc/world/actor/ActorInitializationMethod.h"
+#include "mc/world/actor/Mob.h"
 #include "mc/world/actor/monster/Monster.h"
 
 // auto generated forward declare list
@@ -17,18 +19,16 @@ struct ActorDefinitionIdentifier;
 class Blaze : public ::Monster {
 public:
     // Blaze inner types define
+#if !defined(LL_PLAT_A)
     using DataFlagIdType = schar;
+#endif
 
 public:
     // member variables
     // NOLINTBEGIN
-    ::ll::TypedStorage<4, 4, float> mAllowedHeightOffset;
-    ::ll::TypedStorage<4, 4, int>   mNextHeightOffsetChangeTick;
+    float mAllowedHeightOffset;
+    int   mNextHeightOffsetChangeTick;
     // NOLINTEND
-
-public:
-    // prevent constructor by default
-    Blaze();
 
 public:
     // virtual functions
@@ -44,6 +44,8 @@ public:
     virtual bool isDarkEnoughToSpawn() const /*override*/;
 
     virtual void normalTick() /*override*/;
+
+    virtual ~Blaze() /*override*/ = default;
     // NOLINTEND
 
 public:
@@ -59,9 +61,15 @@ public:
     // NOLINTEND
 
 public:
+    // prevent constructor by default
+    // NOLINTBEGIN
+    Blaze();
+    // NOLINTEND
+
+public:
     // constructor thunks
     // NOLINTBEGIN
-    MCNAPI void* $ctor(
+    MCNAPI void* $constructor(
         ::ActorDefinitionGroup*            definitions,
         ::ActorDefinitionIdentifier const& definitionName,
         ::EntityContext&                   entityContext
@@ -82,8 +90,6 @@ public:
     MCNAPI bool $isDarkEnoughToSpawn() const;
 
     MCNAPI void $normalTick();
-
-
     // NOLINTEND
 
 public:

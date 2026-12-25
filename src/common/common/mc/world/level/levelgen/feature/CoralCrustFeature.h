@@ -19,13 +19,13 @@ public:
     // virtual functions
     // NOLINTBEGIN
     virtual bool place(::BlockSource& region, ::BlockPos const& pos, ::Random& random) const /*override*/;
+
+    virtual ~CoralCrustFeature() /*override*/ = default;
     // NOLINTEND
 
 public:
     // member functions
     // NOLINTBEGIN
-    MCNAPI ::BlockPos _getCropOffsetFromRot(int rot, int type) const;
-
     MCNAPI void _placeCoralBase(
         ::BlockSource&             region,
         ::BlockPos const&          pos,
@@ -33,13 +33,31 @@ public:
         ::LegacyStructureTemplate& structure,
         ::LegacyStructureSettings& settings
     ) const;
+
+#if defined(LL_PLAT_A)
+    MCNAPI ::BlockPos _getCropOffsetFromRot(int rot, int type) const;
+#endif
+    // NOLINTEND
+
+public:
+    // static functions
+    // NOLINTBEGIN
+#if !defined(LL_PLAT_A)
+    MCNAPI static ::BlockPos _getCropOffsetFromRot(int rot, int type);
+#endif
     // NOLINTEND
 
 public:
     // virtual function thunks
     // NOLINTBEGIN
     MCNAPI bool $place(::BlockSource& region, ::BlockPos const& pos, ::Random& random) const;
+    // NOLINTEND
 
-
+public:
+    // vftables
+    // NOLINTBEGIN
+#if defined(LL_PLAT_A)
+    MCNAPI static void** $vftable();
+#endif
     // NOLINTEND
 };

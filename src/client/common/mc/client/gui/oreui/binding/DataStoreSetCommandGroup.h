@@ -21,24 +21,22 @@ class DataStoreSetCommandGroup : public ::OreUI::CommandGroupBase<::OreUI::DataS
 public:
     // member variables
     // NOLINTBEGIN
-    ::ll::TypedStorage<8, 8, ::OreUI::GameDependencies const*>      mGame;
-    ::ll::TypedStorage<8, 8, ::OreUI::ClientDependencies const*>    mClient;
-    ::ll::TypedStorage<8, 8, ::Bedrock::DDUI::DataStoreSyncClient*> mDataStore;
-    ::ll::TypedStorage<
-        8,
-        168,
-        ::OreUI::Detail::CallableImpl<void, ::std::string, ::std::string, ::std::string, ::std::string>>
-        mSetString;
-    ::ll::TypedStorage<8, 168, ::OreUI::Detail::CallableImpl<void, ::std::string, ::std::string, ::std::string, double>>
-        mSetNumber;
-    ::ll::TypedStorage<8, 168, ::OreUI::Detail::CallableImpl<void, ::std::string, ::std::string, ::std::string, bool>>
-        mSetBool;
-    ::ll::TypedStorage<8, 168, ::OreUI::Detail::CallableImpl<void, ::std::string, ::std::string, ::std::string>>
-        mButtonPress;
-    ::ll::TypedStorage<8, 168, ::OreUI::Detail::CallableImpl<void, ::std::string, ::std::string, ::std::string>>
-                                                                 mCloseButtonPress;
-    ::ll::TypedStorage<8, 8, ::PacketSender*>                    mPacketSender;
-    ::ll::TypedStorage<8, 8, ::GameplayUI::DataDrivenScreenAPI*> mDataDrivenScreenAPI;
+    ::OreUI::GameDependencies const*                                                                mGame;
+    ::OreUI::ClientDependencies const*                                                              mClient;
+    ::Bedrock::DDUI::DataStoreSyncClient*                                                           mDataStore;
+    ::OreUI::Detail::CallableImpl<void, ::std::string, ::std::string, ::std::string, ::std::string> mSetString;
+    ::OreUI::Detail::CallableImpl<void, ::std::string, ::std::string, ::std::string, double>        mSetNumber;
+    ::OreUI::Detail::CallableImpl<void, ::std::string, ::std::string, ::std::string, bool>          mSetBool;
+    ::OreUI::Detail::CallableImpl<void, ::std::string, ::std::string, ::std::string>                mButtonPress;
+    ::OreUI::Detail::CallableImpl<void, ::std::string, ::std::string, ::std::string>                mCloseButtonPress;
+    ::PacketSender*                                                                                 mPacketSender;
+    ::GameplayUI::DataDrivenScreenAPI* mDataDrivenScreenAPI;
+    // NOLINTEND
+
+public:
+    // virtual functions
+    // NOLINTBEGIN
+    virtual ~DataStoreSetCommandGroup() /*override*/ = default;
     // NOLINTEND
 
 public:
@@ -55,6 +53,40 @@ public:
     MCNAPI void setNumber(::std::string dataStoreName, ::std::string property, ::std::string path, double data);
 
     MCNAPI void setString(::std::string dataStoreName, ::std::string property, ::std::string path, ::std::string data);
+    // NOLINTEND
+
+public:
+    // special member functions without symbols
+    // NOLINTBEGIN
+    DataStoreSetCommandGroup(
+        ::Bedrock::DDUI::DataStoreSyncClient*,
+        ::GameplayUI::DataDrivenScreenAPI*,
+        ::PacketSender*
+    );
+
+    DataStoreSetCommandGroup(::OreUI::GameDependencies const&, ::OreUI::ClientDependencies const&);
+    // NOLINTEND
+
+public:
+    // prevent constructor by default
+    // NOLINTBEGIN
+    DataStoreSetCommandGroup();
+    // NOLINTEND
+
+public:
+    // destructor thunk
+    // NOLINTBEGIN
+#if defined(LL_PLAT_A)
+    MCNAPI void $destructor();
+#endif
+    // NOLINTEND
+
+public:
+    // vftables
+    // NOLINTBEGIN
+#if defined(LL_PLAT_A)
+    MCNAPI static void** $vftable();
+#endif
     // NOLINTEND
 };
 

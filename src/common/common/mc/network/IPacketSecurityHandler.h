@@ -5,7 +5,11 @@
 // auto generated inclusion list
 #include "mc/network/MinecraftPacketIds.h"
 #include "mc/network/PacketViolationResponse.h"
-#include "mc/platform/ErrorInfo.h"
+
+// auto generated forward declare list
+// clang-format off
+namespace Bedrock { template <typename T0> struct ErrorInfo; }
+// clang-format on
 
 class IPacketSecurityHandler {
 public:

@@ -3,7 +3,6 @@
 #include "mc/_HeaderOutputPredefine.h"
 
 // auto generated inclusion list
-#include "mc/deps/core/utility/optional_ref.h"
 #include "mc/world/level/block/BlockSupportType.h"
 #include "mc/world/level/block/BlockType.h"
 
@@ -18,19 +17,25 @@ class BlockSource;
 class GetCollisionShapeInterface;
 class IConstBlockSource;
 class ItemInstance;
+#if defined(LL_PLAT_A)
+class Level;
+#endif
 class Material;
 namespace BlockEvents { class BlockEntityFallOnEvent; }
+template <typename T0> class optional_ref;
 // clang-format on
 
 class PowderSnowBlock : public ::BlockType {
 public:
-    // prevent constructor by default
-    PowderSnowBlock();
-
-public:
     // virtual functions
     // NOLINTBEGIN
+#if !defined(LL_PLAT_A)
+    virtual bool breaksFallingBlocks(::Block const& block, ::BaseGameVersion version) const /*override*/;
+#endif
+
+#if defined(LL_PLAT_A)
     virtual bool breaksFallingBlocks(::Block const& block, ::BaseGameVersion const version) const /*override*/;
+#endif
 
     virtual ::AABB getCollisionShape(
         ::Block const& block,
@@ -46,6 +51,8 @@ public:
     virtual bool canProvideSupport(::Block const&, uchar, ::BlockSupportType) const /*override*/;
 
     virtual bool isLavaBlocking() const /*override*/;
+
+    virtual ~PowderSnowBlock() /*override*/ = default;
     // NOLINTEND
 
 public:
@@ -57,21 +64,42 @@ public:
     // NOLINTEND
 
 public:
+    // prevent constructor by default
+    // NOLINTBEGIN
+    PowderSnowBlock();
+    // NOLINTEND
+
+public:
     // static functions
     // NOLINTBEGIN
-    MCNAPI static void clearFire(::BlockSource& region, ::BlockPos const& pos, ::Block const& block);
+#if defined(LL_PLAT_A)
+    MCNAPI static bool canWalkOnTop(::GetCollisionShapeInterface const& actor);
+#endif
+
+    LL_PLATVAL_CA(MCAPI, MCNAPI)
+    static void clearFire(::BlockSource& region, ::BlockPos const& pos, ::Block const& block);
+
+#if defined(LL_PLAT_A)
+    MCNAPI static void spawnPowderSnowParticles(::Level& level, ::BlockPos const& pos);
+#endif
     // NOLINTEND
 
 public:
     // constructor thunks
     // NOLINTBEGIN
-    MCNAPI void* $ctor(::std::string const& nameId, int id, ::Material const& material);
+    MCNAPI void* $constructor(::std::string const& nameId, int id, ::Material const& material);
     // NOLINTEND
 
 public:
     // virtual function thunks
     // NOLINTBEGIN
+#if !defined(LL_PLAT_A)
+    MCNAPI bool $breaksFallingBlocks(::Block const& block, ::BaseGameVersion version) const;
+#endif
+
+#if defined(LL_PLAT_A)
     MCNAPI bool $breaksFallingBlocks(::Block const& block, ::BaseGameVersion const version) const;
+#endif
 
     MCNAPI ::AABB $getCollisionShape(
         ::Block const& block,
@@ -87,8 +115,6 @@ public:
     MCNAPI bool $canProvideSupport(::Block const&, uchar, ::BlockSupportType) const;
 
     MCNAPI bool $isLavaBlocking() const;
-
-
     // NOLINTEND
 
 public:

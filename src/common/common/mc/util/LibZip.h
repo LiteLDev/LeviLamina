@@ -8,6 +8,7 @@ namespace Core { class PathView; }
 // clang-format on
 
 namespace Core::ZipUtils::LibZip {
+
 // functions
 // NOLINTBEGIN
 MCNAPI void* openArchiveReadOnly(::Core::PathView path);

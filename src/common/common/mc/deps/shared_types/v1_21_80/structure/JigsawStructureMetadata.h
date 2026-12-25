@@ -16,8 +16,20 @@ struct JigsawStructureMetadata {
 public:
     // member variables
     // NOLINTBEGIN
-    ::ll::TypedStorage<4, 12, ::BlockPos>                                                  mSize;
-    ::ll::TypedStorage<8, 24, ::std::vector<::SharedTypes::v1_21_80::JigsawBlockMetadata>> mJigsawBlocks;
+    ::BlockPos                                                  mSize;
+    ::std::vector<::SharedTypes::v1_21_80::JigsawBlockMetadata> mJigsawBlocks;
+    // NOLINTEND
+
+public:
+    // member functions
+    // NOLINTBEGIN
+    MCNAPI ~JigsawStructureMetadata();
+    // NOLINTEND
+
+public:
+    // destructor thunk
+    // NOLINTBEGIN
+    MCNAPI void $destructor();
     // NOLINTEND
 };
 

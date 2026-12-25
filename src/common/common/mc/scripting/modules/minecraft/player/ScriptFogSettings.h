@@ -4,13 +4,14 @@
 
 // auto generated inclusion list
 #include "mc/deps/ecs/WeakEntityRef.h"
-#include "mc/deps/script_core/runtime/scripting/Result.h"
 
 // auto generated forward declare list
 // clang-format off
 class FogCommandComponent;
+class Player;
 namespace ScriptModuleMinecraft { struct ScriptInvalidActorError; }
 namespace Scripting { struct ClassBinding; }
+namespace Scripting { template <typename T0, typename... T1> class Result; }
 // clang-format on
 
 namespace ScriptModuleMinecraft {
@@ -19,7 +20,7 @@ class ScriptFogSettings {
 public:
     // member variables
     // NOLINTBEGIN
-    ::ll::TypedStorage<8, 24, ::WeakEntityRef> mEntityRef;
+    ::WeakEntityRef mEntityRef;
     // NOLINTEND
 
 public:
@@ -34,6 +35,20 @@ public:
 
     MCNAPI ::Scripting::Result<::std::vector<::std::string>, ::ScriptModuleMinecraft::ScriptInvalidActorError>
     getTags() const;
+    // NOLINTEND
+
+public:
+    // special member functions without symbols
+    // NOLINTBEGIN
+    explicit ScriptFogSettings(::Player const&);
+
+    explicit ScriptFogSettings(::WeakEntityRef const&);
+    // NOLINTEND
+
+public:
+    // prevent constructor by default
+    // NOLINTBEGIN
+    ScriptFogSettings();
     // NOLINTEND
 
 public:

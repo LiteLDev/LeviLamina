@@ -9,9 +9,17 @@ struct PointerLocationEventData {
 public:
     // member variables
     // NOLINTBEGIN
-    ::ll::TypedStorage<4, 4, ::InputMode> inputMode;
-    ::ll::TypedStorage<2, 2, short>       x;
-    ::ll::TypedStorage<2, 2, short>       y;
-    ::ll::TypedStorage<1, 1, bool>        forceMotionlessPointer;
+    ::InputMode inputMode;
+    short       x;
+    short       y;
+    bool        forceMotionlessPointer;
+    // NOLINTEND
+
+public:
+    // special member functions without symbols
+    // NOLINTBEGIN
+    PointerLocationEventData() = default;
+
+    PointerLocationEventData(::InputMode, short, short, bool);
     // NOLINTEND
 };

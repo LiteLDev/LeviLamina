@@ -3,9 +3,11 @@
 #include "mc/_HeaderOutputPredefine.h"
 
 // auto generated inclusion list
-#include "mc/deps/core/utility/optional_ref.h"
+#include "mc/world/level/block/ActorBlockBase.h"
 #include "mc/world/level/block/BlockSupportType.h"
+#include "mc/world/level/block/BlockType.h"
 #include "mc/world/level/block/ChestBlock.h"
+#include "mc/world/level/block/ChestType.h"
 
 // auto generated forward declare list
 // clang-format off
@@ -20,13 +22,10 @@ class GetCollisionShapeInterface;
 class IConstBlockSource;
 class Player;
 class Vec3;
+template <typename T0> class optional_ref;
 // clang-format on
 
 class ShulkerBoxBlock : public ::ChestBlock {
-public:
-    // prevent constructor by default
-    ShulkerBoxBlock();
-
 public:
     // virtual functions
     // NOLINTBEGIN
@@ -54,15 +53,29 @@ public:
         ::AABB&                    bufferValue
     ) const /*override*/;
 
+#if !defined(LL_PLAT_A)
+    virtual bool breaksFallingBlocks(::Block const& block, ::BaseGameVersion version) const /*override*/;
+#endif
+
+#if defined(LL_PLAT_A)
     virtual bool breaksFallingBlocks(::Block const& block, ::BaseGameVersion const version) const /*override*/;
+#endif
 
     virtual bool canProvideSupport(::Block const&, uchar, ::BlockSupportType) const /*override*/;
+
+    virtual ~ShulkerBoxBlock() /*override*/ = default;
     // NOLINTEND
 
 public:
     // member functions
     // NOLINTBEGIN
     MCNAPI ShulkerBoxBlock(::std::string const& nameId, int id);
+    // NOLINTEND
+
+public:
+    // prevent constructor by default
+    // NOLINTBEGIN
+    ShulkerBoxBlock();
     // NOLINTEND
 
 public:
@@ -80,7 +93,7 @@ public:
 public:
     // constructor thunks
     // NOLINTBEGIN
-    MCNAPI void* $ctor(::std::string const& nameId, int id);
+    MCNAPI void* $constructor(::std::string const& nameId, int id);
     // NOLINTEND
 
 public:
@@ -112,16 +125,20 @@ public:
         ::AABB&                    bufferValue
     ) const;
 
+#if !defined(LL_PLAT_A)
+    MCNAPI bool $breaksFallingBlocks(::Block const& block, ::BaseGameVersion version) const;
+#endif
+
+#if defined(LL_PLAT_A)
     MCNAPI bool $breaksFallingBlocks(::Block const& block, ::BaseGameVersion const version) const;
+#endif
 
     MCNAPI bool $canProvideSupport(::Block const&, uchar, ::BlockSupportType) const;
-
-
     // NOLINTEND
 
 public:
     // vftables
     // NOLINTBEGIN
-    MCAPI static void** $vftable();
+    LL_PLATVAL_CA(MCAPI, MCNAPI) static void** $vftable();
     // NOLINTEND
 };

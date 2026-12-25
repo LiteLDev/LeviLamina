@@ -20,20 +20,18 @@ namespace ScriptModuleMinecraft {
 struct ScriptTargetBlockHitAfterEvent : public ::ScriptModuleMinecraft::ScriptBlockEvent {
 public:
     // ScriptTargetBlockHitAfterEvent inner types define
+#if !defined(LL_PLAT_A)
     using QueueType = ::ScriptModuleMinecraft::ScriptTargetBlockHitAfterEventIntermediateData;
+#endif
 
 public:
     // member variables
     // NOLINTBEGIN
-    ::ll::TypedStorage<4, 12, ::Vec3>                                                                     mHitVector;
-    ::ll::TypedStorage<8, 32, ::Scripting::StrongTypedObjectHandle<::ScriptModuleMinecraft::ScriptActor>> mSource;
-    ::ll::TypedStorage<4, 4, int> mPreviousRedstonePower;
-    ::ll::TypedStorage<4, 4, int> mRedstonePower;
+    ::Vec3                                                                     mHitVector;
+    ::Scripting::StrongTypedObjectHandle<::ScriptModuleMinecraft::ScriptActor> mSource;
+    int                                                                        mPreviousRedstonePower;
+    int                                                                        mRedstonePower;
     // NOLINTEND
-
-public:
-    // prevent constructor by default
-    ScriptTargetBlockHitAfterEvent();
 
 public:
     // member functions
@@ -45,6 +43,12 @@ public:
     // NOLINTEND
 
 public:
+    // prevent constructor by default
+    // NOLINTBEGIN
+    ScriptTargetBlockHitAfterEvent();
+    // NOLINTEND
+
+public:
     // static functions
     // NOLINTBEGIN
     MCNAPI static ::Scripting::ClassBinding bind();
@@ -53,7 +57,7 @@ public:
 public:
     // constructor thunks
     // NOLINTBEGIN
-    MCNAPI void* $ctor(
+    MCNAPI void* $constructor(
         ::std::shared_ptr<::ScriptModuleMinecraft::ScriptTargetBlockHitAfterEventIntermediateData> const& eventData,
         ::Scripting::WeakLifetimeScope const&                                                             scope
     );

@@ -13,7 +13,19 @@ struct ScriptCommandResult {
 public:
     // member variables
     // NOLINTBEGIN
-    ::ll::TypedStorage<4, 4, int> successCount;
+    int successCount;
+    // NOLINTEND
+
+public:
+    // special member functions without symbols
+    // NOLINTBEGIN
+    explicit ScriptCommandResult(int);
+    // NOLINTEND
+
+public:
+    // prevent constructor by default
+    // NOLINTBEGIN
+    ScriptCommandResult();
     // NOLINTEND
 
 public:

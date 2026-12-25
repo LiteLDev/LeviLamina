@@ -6,13 +6,7 @@ struct CraftableCountingData {
 public:
     // member variables
     // NOLINTBEGIN
-    ::ll::UntypedStorage<4, 4> mUnk47c4e4;
-    ::ll::UntypedStorage<4, 4> mUnkfa031f;
+    ::ll::UntypedStorage<4, 4> mUnkd6830a;
+    ::ll::UntypedStorage<4, 4> mUnkca054d;
     // NOLINTEND
-
-public:
-    // prevent constructor by default
-    CraftableCountingData& operator=(CraftableCountingData const&);
-    CraftableCountingData(CraftableCountingData const&);
-    CraftableCountingData();
 };

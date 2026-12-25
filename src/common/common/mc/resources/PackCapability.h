@@ -13,6 +13,8 @@ public:
     // clang-format on
 
     // PackCapability inner types define
+    using TrustLevel = ::PackCapabilityTrustLevel;
+
     struct ValidationResult {
     public:
         // ValidationResult inner types declare
@@ -23,18 +25,37 @@ public:
         // clang-format on
 
         // ValidationResult inner types define
+        using Variant = ::std::variant<
+            ::PackCapability::ValidationResult::Succeeded,
+            ::PackCapability::ValidationResult::Failed,
+            ::PackCapability::ValidationResult::NotFound>;
+
         struct Failed {
         public:
             // member variables
             // NOLINTBEGIN
-            ::ll::UntypedStorage<8, 16> mUnkf8fbdc;
+            ::ll::UntypedStorage<8, 16> mUnk886bf7;
+            // NOLINTEND
+
+        public:
+            // member functions
+            // NOLINTBEGIN
+            MCNAPI ~Failed();
             // NOLINTEND
 
         public:
             // prevent constructor by default
+            // NOLINTBEGIN
             Failed& operator=(Failed const&);
-            Failed(Failed const&);
             Failed();
+            Failed(Failed const&);
+            // NOLINTEND
+
+        public:
+            // destructor thunk
+            // NOLINTBEGIN
+            MCNAPI void $destructor();
+            // NOLINTEND
         };
 
         struct NotFound {};
@@ -43,28 +64,67 @@ public:
         public:
             // member variables
             // NOLINTBEGIN
-            ::ll::UntypedStorage<4, 4>  mUnkc8a8bf;
-            ::ll::UntypedStorage<8, 16> mUnkebceb3;
+            ::ll::UntypedStorage<4, 4>  mUnkdc373b;
+            ::ll::UntypedStorage<8, 16> mUnk14d8f7;
+            // NOLINTEND
+
+        public:
+            // member functions
+            // NOLINTBEGIN
+            MCNAPI ~Succeeded();
             // NOLINTEND
 
         public:
             // prevent constructor by default
+            // NOLINTBEGIN
             Succeeded& operator=(Succeeded const&);
-            Succeeded(Succeeded const&);
             Succeeded();
+            Succeeded(Succeeded const&);
+            // NOLINTEND
+
+        public:
+            // destructor thunk
+            // NOLINTBEGIN
+            MCNAPI void $destructor();
+            // NOLINTEND
         };
     };
 
 public:
     // member variables
     // NOLINTBEGIN
-    ::ll::UntypedStorage<8, 32> mUnkcc441d;
-    ::ll::UntypedStorage<8, 64> mUnk2bab95;
+    ::ll::UntypedStorage<8, LL_PLATVAL_CA(32, 24)>                    mUnk30abbe;
+    ::ll::UntypedStorage<LL_PLATVAL_CA(8, 16), LL_PLATVAL_CA(64, 48)> mUnk72b0a7;
+    // NOLINTEND
+
+public:
+    // member functions
+    // NOLINTBEGIN
+#if defined(LL_PLAT_A)
+    MCNAPI ~PackCapability();
+#endif
     // NOLINTEND
 
 public:
     // prevent constructor by default
+    // NOLINTBEGIN
+#if !defined(LL_PLAT_A)
     PackCapability& operator=(PackCapability const&);
-    PackCapability(PackCapability const&);
     PackCapability();
+#endif
+
+#if defined(LL_PLAT_A)
+    PackCapability& operator=(PackCapability const&);
+    PackCapability();
+    PackCapability(PackCapability const&);
+#endif
+    // NOLINTEND
+
+public:
+    // destructor thunk
+    // NOLINTBEGIN
+#if defined(LL_PLAT_A)
+    MCNAPI void $destructor();
+#endif
+    // NOLINTEND
 };

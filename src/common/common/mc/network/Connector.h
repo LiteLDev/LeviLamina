@@ -28,7 +28,13 @@ public:
     public:
         // virtual functions
         // NOLINTBEGIN
+#if !defined(LL_PLAT_A)
         virtual ~ConnectionCallbacks() = default;
+#endif
+
+#if defined(LL_PLAT_A)
+        virtual ~ConnectionCallbacks();
+#endif
 
         virtual bool onNewIncomingConnection(
             ::NetworkIdentifier const&         id,
@@ -39,6 +45,18 @@ public:
         virtual bool
         onNewOutgoingConnection(::NetworkIdentifier const& id, ::std::shared_ptr<::NetworkPeer>&& peer) = 0;
 
+#if !defined(LL_PLAT_A)
+        virtual void onConnectionClosed(
+            ::NetworkIdentifier const&         id,
+            ::Connection::DisconnectFailReason discoReason,
+            ::std::string const&               messageFromServer,
+            ::std::string const&               messageBodyOverride,
+            bool                               skipDisconnectMessage,
+            ::Json::Value const&               sessionSummary
+        ) = 0;
+#endif
+
+#if defined(LL_PLAT_A)
         virtual void onConnectionClosed(
             ::NetworkIdentifier const&               id,
             ::Connection::DisconnectFailReason const discoReason,
@@ -47,25 +65,28 @@ public:
             bool                                     skipDisconnectMessage,
             ::Json::Value const&                     sessionSummary
         ) = 0;
+#endif
+        // NOLINTEND
+
+    public:
+        // destructor thunk
+        // NOLINTBEGIN
+#if defined(LL_PLAT_A)
+        MCNAPI void $destructor();
+#endif
         // NOLINTEND
     };
 
 public:
     // member variables
     // NOLINTBEGIN
-    ::ll::TypedStorage<8, 8, ::Connector::ConnectionCallbacks&> mCallbacks;
+    ::Connector::ConnectionCallbacks& mCallbacks;
     // NOLINTEND
-
-public:
-    // prevent constructor by default
-    Connector& operator=(Connector const&);
-    Connector(Connector const&);
-    Connector();
 
 public:
     // virtual functions
     // NOLINTBEGIN
-    virtual ~Connector() = default;
+    virtual ~Connector();
 
     virtual ::std::string getLocalIp();
 
@@ -85,6 +106,46 @@ public:
     virtual ushort getIPv6Port() const;
 
     virtual ::TransportLayer getNetworkType() const;
+    // NOLINTEND
+
+public:
+    // member functions
+    // NOLINTBEGIN
+#if defined(LL_PLAT_A)
+    MCNAPI explicit Connector(::Connector::ConnectionCallbacks& callbacks);
+#endif
+    // NOLINTEND
+
+public:
+    // special member functions without symbols
+    // NOLINTBEGIN
+#if !defined(LL_PLAT_A)
+    explicit Connector(::Connector::ConnectionCallbacks& callbacks);
+#endif
+    // NOLINTEND
+
+public:
+    // prevent constructor by default
+    // NOLINTBEGIN
+    Connector& operator=(Connector const&);
+    Connector();
+    Connector(Connector const&);
+    // NOLINTEND
+
+public:
+    // constructor thunks
+    // NOLINTBEGIN
+#if defined(LL_PLAT_A)
+    MCNAPI void* $constructor(::Connector::ConnectionCallbacks& callbacks);
+#endif
+    // NOLINTEND
+
+public:
+    // destructor thunk
+    // NOLINTBEGIN
+#if defined(LL_PLAT_A)
+    MCNAPI void $destructor();
+#endif
     // NOLINTEND
 
 public:
@@ -109,8 +170,6 @@ public:
     MCNAPI ushort $getIPv6Port() const;
 
     MCNAPI ::TransportLayer $getNetworkType() const;
-
-
     // NOLINTEND
 
 public:

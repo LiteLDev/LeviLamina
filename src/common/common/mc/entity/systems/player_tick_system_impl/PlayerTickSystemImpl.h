@@ -2,19 +2,18 @@
 
 #include "mc/_HeaderOutputPredefine.h"
 
-// auto generated inclusion list
-#include "mc/deps/ecs/Optional.h"
-#include "mc/deps/ecs/strict/EntityModifier.h"
-
 // auto generated forward declare list
 // clang-format off
 class StrictEntityContext;
 struct ActorMovementTickNeededComponent;
 struct PassengerComponent;
 struct ServerPlayerMovementComponent;
+template <typename T0> class Optional;
+template <typename... T0> class EntityModifier;
 // clang-format on
 
 namespace PlayerTickSystemImpl {
+
 // functions
 // NOLINTBEGIN
 MCNAPI void _addMovementTickNeededForCatchup(

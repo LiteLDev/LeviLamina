@@ -3,27 +3,50 @@
 #include "mc/_HeaderOutputPredefine.h"
 
 // auto generated inclusion list
+#if defined(LL_PLAT_S)
+#include "mc/deps/core/utility/EnableNonOwnerReferences.h"
+#include "mc/deps/shared_types/legacy/ContainerType.h"
+#include "mc/legacy/ActorUniqueID.h"
+#endif
 #include "mc/safety/RedactableString.h"
-#include "mc/world/inventory/network/TypedServerNetId.h"
+#if defined(LL_PLAT_S)
+#include "mc/world/containers/ContainerEnumName.h"
+#include "mc/world/containers/FullContainerName.h"
+#include "mc/world/containers/IContainerTransfer.h"
+#include "mc/world/inventory/network/ContainerScreenContext.h"
+#include "mc/world/inventory/simulation/AutoPlaceTarget.h"
+#endif
 #include "mc/world/inventory/simulation/ContainerScreenAutoplaceBehaviour.h"
+#if defined(LL_PLAT_S)
+#include "mc/world/inventory/simulation/ContainerScreenSimulation.h"
+#endif
 #include "mc/world/inventory/simulation/ContainerScreenSimulationCrafting.h"
+#if defined(LL_PLAT_S)
+#include "mc/world/inventory/simulation/ContainerScreenValidation.h"
+#include "mc/world/level/BlockPos.h"
+#endif
 
 // auto generated forward declare list
 // clang-format off
+#if !defined(LL_PLAT_S)
 class ItemStack;
+#endif
 struct ContainerScreenActionResult;
 struct ContainerValidationCraftResult;
 struct ContainerValidationSlotData;
 struct ItemTransferAmount;
+#if !defined(LL_PLAT_S)
 struct RecipeNetIdTag;
+template <typename T0, typename T1, T1 T2> class TypedServerNetId;
+#endif
 // clang-format on
 
 class AnvilContainerScreenSimulation : public ::ContainerScreenSimulationCrafting {
 public:
     // member variables
     // NOLINTBEGIN
-    ::ll::TypedStorage<8, 72, ::Bedrock::Safety::RedactableString> mItemName;
-    ::ll::TypedStorage<8, 72, ::Bedrock::Safety::RedactableString> mItemPreview;
+    ::Bedrock::Safety::RedactableString mItemName;
+    ::Bedrock::Safety::RedactableString mItemPreview;
     // NOLINTEND
 
 public:
@@ -54,24 +77,46 @@ public:
     virtual void _registerCoalesceOrder() /*override*/;
 
     virtual void _registerAutoPlaceOrder() /*override*/;
+
+#if !defined(LL_PLAT_S)
+    virtual ~AnvilContainerScreenSimulation() /*override*/ = default;
+#endif
     // NOLINTEND
 
 public:
     // member functions
     // NOLINTBEGIN
-#ifdef LL_PLAT_C
+#if !defined(LL_PLAT_S)
     MCNAPI ::RecipeNetId const
     _getRecipeNetIdForMapItems(::ItemStack const& inputStack, ::ItemStack const& materialStack) const;
+#endif
 
+#if defined(LL_PLAT_A)
     MCNAPI ::ContainerScreenActionResult
     _tryTransferCraft(::ContainerValidationSlotData const&, ::ContainerValidationSlotData const& dstSlot);
+
+    MCNAPI void setItemName(::Bedrock::Safety::RedactableString const& itemName);
+
+    MCNAPI void setItemPreview(::Bedrock::Safety::RedactableString const& itemPreview);
+#endif
+
+#if defined(LL_PLAT_C)
+    MCNAPI ::ContainerScreenActionResult _tryTransferCraft(::ContainerValidationSlotData const& dstSlot);
+#endif
+    // NOLINTEND
+
+public:
+    // destructor thunk
+    // NOLINTBEGIN
+#if defined(LL_PLAT_A)
+    MCNAPI void $destructor();
 #endif
     // NOLINTEND
 
 public:
     // virtual function thunks
     // NOLINTBEGIN
-#ifdef LL_PLAT_C
+#if !defined(LL_PLAT_S)
     MCNAPI ::ContainerScreenActionResult $tryTakeAmount(
         ::ContainerValidationSlotData const& dstSlot,
         int                                  amount,
@@ -96,7 +141,13 @@ public:
 
     MCNAPI void $_registerAutoPlaceOrder();
 #endif
+    // NOLINTEND
 
-
+public:
+    // vftables
+    // NOLINTBEGIN
+#if defined(LL_PLAT_A)
+    MCNAPI static void** $vftable();
+#endif
     // NOLINTEND
 };

@@ -3,7 +3,6 @@
 #include "mc/_HeaderOutputPredefine.h"
 
 // auto generated inclusion list
-#include "mc/deps/core/utility/optional_ref.h"
 #include "mc/world/level/ShapeType.h"
 #include "mc/world/level/block/BlockType.h"
 
@@ -22,23 +21,20 @@ class Material;
 class MultifaceSpreader;
 class Vec3;
 namespace BlockEvents { class BlockQueuedTickEvent; }
+template <typename T0> class optional_ref;
 // clang-format on
 
 class MultifaceBlock : public ::BlockType {
 public:
     // member variables
     // NOLINTBEGIN
-    ::ll::TypedStorage<8, 8, ::std::unique_ptr<::MultifaceSpreader const>> mSpreader;
+    ::std::unique_ptr<::MultifaceSpreader const> mSpreader;
     // NOLINTEND
-
-public:
-    // prevent constructor by default
-    MultifaceBlock();
 
 public:
     // virtual functions
     // NOLINTBEGIN
-    virtual ~MultifaceBlock() /*override*/ = default;
+    virtual ~MultifaceBlock() /*override*/;
 
     virtual ::AABB const&
     getVisualShapeInWorld(::Block const& block, ::IConstBlockSource const&, ::BlockPos const&, ::AABB& bufferAABB) const
@@ -89,6 +85,10 @@ public:
 public:
     // member functions
     // NOLINTBEGIN
+#if defined(LL_PLAT_A)
+    MCNAPI MultifaceBlock(::std::string const& nameId, int id, ::Material const& material);
+#endif
+
     MCNAPI MultifaceBlock(
         ::std::string const&                         nameId,
         int                                          id,
@@ -96,9 +96,21 @@ public:
         ::std::unique_ptr<::MultifaceSpreader const> spreader
     );
 
+#if !defined(LL_PLAT_A)
     MCNAPI bool
     _canSpread(::IBlockWorldGenAPI& target, ::Block const& block, ::BlockPos const& pos, uchar startingFace) const;
+#endif
 
+#if defined(LL_PLAT_A)
+    MCNAPI bool _canSpread(
+        ::IBlockWorldGenAPI& target,
+        ::Block const&       block,
+        ::BlockPos const&    pos,
+        uchar const          startingFace
+    ) const;
+#endif
+
+#if !defined(LL_PLAT_A)
     MCNAPI void removeFace(
         ::IBlockWorldGenAPI& target,
         ::BlockSource*       region,
@@ -107,8 +119,34 @@ public:
         uchar                faceDirection,
         bool                 canSpawnParticles
     ) const;
+#endif
+
+#if defined(LL_PLAT_A)
+    MCNAPI void removeFace(
+        ::IBlockWorldGenAPI& target,
+        ::BlockSource*       region,
+        ::Block const&       block,
+        ::BlockPos const&    pos,
+        uchar                faceDirection,
+        bool const           canSpawnParticles
+    ) const;
+#endif
 
     MCNAPI void tick(::BlockEvents::BlockQueuedTickEvent& eventData) const;
+    // NOLINTEND
+
+public:
+    // special member functions without symbols
+    // NOLINTBEGIN
+#if !defined(LL_PLAT_A)
+    MultifaceBlock(::std::string const& nameId, int id, ::Material const& material);
+#endif
+    // NOLINTEND
+
+public:
+    // prevent constructor by default
+    // NOLINTBEGIN
+    MultifaceBlock();
     // NOLINTEND
 
 public:
@@ -116,7 +154,21 @@ public:
     // NOLINTBEGIN
     MCNAPI static int _getNumSides(::Block const& block);
 
+#if !defined(LL_PLAT_A)
     MCNAPI static bool _hasAnyFace(::Block const& block);
+#endif
+
+#if defined(LL_PLAT_A)
+    MCNAPI static int convertOldMultifaceToNewMultifaceValue(int oldMultifaceDirections);
+
+    MCNAPI static ::Block const& getBlockForPlacement(
+        ::Block const&    oldBlock,
+        ::Block const&    placementBlock,
+        ::BlockSource&    region,
+        ::BlockPos const& placementPos,
+        uchar             placementDirection
+    );
+#endif
 
     MCNAPI static ::Block const& getBlockForPlacementWorldGen(
         ::Block const&       oldBlock,
@@ -126,8 +178,12 @@ public:
         uchar                placementDirection
     );
 
-#ifdef LL_PLAT_C
+#if defined(LL_PLAT_C)
     MCNAPI static ::std::vector<uchar> getFacingListFromMask(uchar faceDirectionBits);
+#endif
+
+#if defined(LL_PLAT_A)
+    MCNAPI static ::std::vector<uchar> getFacingListFromMask(uchar const faceDirectionBits);
 #endif
 
     MCNAPI static bool hasFace(::Block const& block, uchar faceDirection);
@@ -136,32 +192,46 @@ public:
 public:
     // static variables
     // NOLINTBEGIN
+#if !defined(LL_PLAT_A)
     MCNAPI static int const& MULTIFACE_ALL();
+#endif
 
-    MCAPI static int const& MULTIFACE_DOWN();
+    LL_PLATVAL_CA(MCAPI, MCNAPI) static int const& MULTIFACE_DOWN();
 
-    MCAPI static int const& MULTIFACE_EAST();
+    LL_PLATVAL_CA(MCAPI, MCNAPI) static int const& MULTIFACE_EAST();
 
-    MCAPI static int const& MULTIFACE_NORTH();
+    LL_PLATVAL_CA(MCAPI, MCNAPI) static int const& MULTIFACE_NORTH();
 
     MCNAPI static int const& MULTIFACE_SIDES();
 
-    MCAPI static int const& MULTIFACE_SOUTH();
+    LL_PLATVAL_CA(MCAPI, MCNAPI) static int const& MULTIFACE_SOUTH();
 
-    MCAPI static int const& MULTIFACE_UP();
+    LL_PLATVAL_CA(MCAPI, MCNAPI) static int const& MULTIFACE_UP();
 
-    MCAPI static int const& MULTIFACE_WEST();
+    LL_PLATVAL_CA(MCAPI, MCNAPI) static int const& MULTIFACE_WEST();
     // NOLINTEND
 
 public:
     // constructor thunks
     // NOLINTBEGIN
-    MCNAPI void* $ctor(
+#if defined(LL_PLAT_A)
+    MCNAPI void* $constructor(::std::string const& nameId, int id, ::Material const& material);
+#endif
+
+    MCNAPI void* $constructor(
         ::std::string const&                         nameId,
         int                                          id,
         ::Material const&                            material,
         ::std::unique_ptr<::MultifaceSpreader const> spreader
     );
+    // NOLINTEND
+
+public:
+    // destructor thunk
+    // NOLINTBEGIN
+#if defined(LL_PLAT_A)
+    MCNAPI void $destructor();
+#endif
     // NOLINTEND
 
 public:
@@ -217,8 +287,6 @@ public:
     MCNAPI bool $isLavaBlocking() const;
 
     MCNAPI ::Block const& $sanitizeFillBlock(::Block const& block) const;
-
-
     // NOLINTEND
 
 public:

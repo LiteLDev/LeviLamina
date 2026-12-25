@@ -3,13 +3,13 @@
 #include "mc/_HeaderOutputPredefine.h"
 
 // auto generated inclusion list
-#include "mc/deps/core/container/small_vector.h"
 #include "mc/deps/ecs/profiling/IEntityTrackingSheet.h"
 #include "mc/platform/brstd/flat_map.h"
 
 // auto generated forward declare list
 // clang-format off
 class EntityId;
+namespace Bedrock { template <typename T0, uint T1> class small_vector; }
 struct TickingSystemId;
 // clang-format on
 
@@ -17,17 +17,29 @@ namespace ECS::Profiling {
 
 class MultiEntityTrackingSheet : public ::ECS::Profiling::IEntityTrackingSheet {
 public:
-    // member variables
-    // NOLINTBEGIN
-    ::ll::UntypedStorage<4, 4>      mUnk36bb92;
-    ::ll::UntypedStorage<8, 732816> mUnkbeb17a;
-    // NOLINTEND
+    // MultiEntityTrackingSheet inner types define
+    using TimeCostByEntity = ::brstd::flat_map<
+        ::EntityId,
+        ::std::chrono::duration<int64, ::std::ratio<1, 1000000000000000000>>,
+        ::std::less<::EntityId>,
+        ::Bedrock::small_vector<::EntityId, 150>,
+        ::Bedrock::small_vector<::std::chrono::duration<int64, ::std::ratio<1, 1000000000000000000>>, 150>>;
+
+    using TimeCostBySystem = ::Bedrock::small_vector<
+        ::brstd::flat_map<
+            ::EntityId,
+            ::std::chrono::duration<int64, ::std::ratio<1, 1000000000000000000>>,
+            ::std::less<::EntityId>,
+            ::Bedrock::small_vector<::EntityId, 150>,
+            ::Bedrock::small_vector<::std::chrono::duration<int64, ::std::ratio<1, 1000000000000000000>>, 150>>,
+        400>;
 
 public:
-    // prevent constructor by default
-    MultiEntityTrackingSheet& operator=(MultiEntityTrackingSheet const&);
-    MultiEntityTrackingSheet(MultiEntityTrackingSheet const&);
-    MultiEntityTrackingSheet();
+    // member variables
+    // NOLINTBEGIN
+    ::ll::UntypedStorage<4, 4>      mUnkb2bc65;
+    ::ll::UntypedStorage<8, 732816> mUnk86c687;
+    // NOLINTEND
 
 public:
     // virtual functions
@@ -59,12 +71,32 @@ public:
         ::std::vector<
             ::Bedrock::small_vector<::std::chrono::duration<int64, ::std::ratio<1, 1000000000000000000>>, 400>>>
     exportData() const /*override*/;
+
+#if !defined(LL_PLAT_S)
+    virtual ~MultiEntityTrackingSheet() /*override*/ = default;
+#endif
+    // NOLINTEND
+
+public:
+    // prevent constructor by default
+    // NOLINTBEGIN
+    MultiEntityTrackingSheet& operator=(MultiEntityTrackingSheet const&);
+    MultiEntityTrackingSheet();
+    MultiEntityTrackingSheet(MultiEntityTrackingSheet const&);
+    // NOLINTEND
+
+public:
+    // destructor thunk
+    // NOLINTBEGIN
+#if defined(LL_PLAT_A)
+    MCNAPI void $destructor();
+#endif
     // NOLINTEND
 
 public:
     // virtual function thunks
     // NOLINTBEGIN
-#ifdef LL_PLAT_C
+#if !defined(LL_PLAT_S)
     MCNAPI void $clearAllEntities();
 
     MCNAPI void $zeroAllTimes();
@@ -91,14 +123,14 @@ public:
             ::Bedrock::small_vector<::std::chrono::duration<int64, ::std::ratio<1, 1000000000000000000>>, 400>>>
     $exportData() const;
 #endif
-
-
     // NOLINTEND
 
 public:
     // vftables
     // NOLINTBEGIN
+#if !defined(LL_PLAT_S)
     MCNAPI static void** $vftable();
+#endif
     // NOLINTEND
 };
 

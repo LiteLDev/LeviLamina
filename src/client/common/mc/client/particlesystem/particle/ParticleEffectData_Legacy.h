@@ -7,7 +7,6 @@
 
 // auto generated forward declare list
 // clang-format off
-struct ConstDeserializeDataParams;
 namespace ParticleSystem { class EmitterInitialComponentBase; }
 namespace ParticleSystem { class EmitterLifetimeComponentBase; }
 namespace ParticleSystem { class EmitterRateComponentBase; }
@@ -20,6 +19,7 @@ namespace ParticleSystem { class ParticleInitialComponentBase; }
 namespace ParticleSystem { class ParticleLifetimeComponentBase; }
 namespace ParticleSystem { class ParticleMotionComponentBase; }
 namespace SharedTypes::v1_20_80 { struct ParticleEffectData; }
+struct ConstDeserializeDataParams;
 // clang-format on
 
 namespace ParticleSystem {
@@ -28,96 +28,85 @@ struct ParticleEffectData_Legacy {
 public:
     // member variables
     // NOLINTBEGIN
-    ::ll::TypedStorage<
-        8,
-        64,
-        ::std::unordered_map<::HashedString, ::std::unique_ptr<::ParticleSystem::EmitterInitialComponentBase>>>
+    ::std::unordered_map<::HashedString, ::std::unique_ptr<::ParticleSystem::EmitterInitialComponentBase>>
         mEmitterInitialComponents;
-    ::ll::TypedStorage<
-        8,
-        64,
-        ::std::unordered_map<::HashedString, ::std::unique_ptr<::ParticleSystem::EmitterLifetimeComponentBase>>>
+    ::std::unordered_map<::HashedString, ::std::unique_ptr<::ParticleSystem::EmitterLifetimeComponentBase>>
         mEmitterLifetimeComponents;
-    ::ll::TypedStorage<
-        8,
-        64,
-        ::std::unordered_map<::HashedString, ::std::unique_ptr<::ParticleSystem::EmitterRateComponentBase>>>
+    ::std::unordered_map<::HashedString, ::std::unique_ptr<::ParticleSystem::EmitterRateComponentBase>>
         mEmitterRateComponents;
-    ::ll::TypedStorage<
-        8,
-        64,
-        ::std::unordered_map<::HashedString, ::std::unique_ptr<::ParticleSystem::EmitterShapeComponentBase>>>
+    ::std::unordered_map<::HashedString, ::std::unique_ptr<::ParticleSystem::EmitterShapeComponentBase>>
         mEmitterShapeComponents;
-    ::ll::TypedStorage<
-        8,
-        64,
-        ::std::unordered_map<::HashedString, ::std::unique_ptr<::ParticleSystem::ParticleAppearanceComponentBase>>>
+    ::std::unordered_map<::HashedString, ::std::unique_ptr<::ParticleSystem::ParticleAppearanceComponentBase>>
         mParticleAppearanceComponents;
-    ::ll::TypedStorage<
-        8,
-        64,
-        ::std::unordered_map<::HashedString, ::std::unique_ptr<::ParticleSystem::ParticleInitialComponentBase>>>
+    ::std::unordered_map<::HashedString, ::std::unique_ptr<::ParticleSystem::ParticleInitialComponentBase>>
         mParticleInitialComponents;
-    ::ll::TypedStorage<
-        8,
-        64,
-        ::std::unordered_map<::HashedString, ::std::unique_ptr<::ParticleSystem::ParticleLifetimeComponentBase>>>
+    ::std::unordered_map<::HashedString, ::std::unique_ptr<::ParticleSystem::ParticleLifetimeComponentBase>>
         mParticleLifetimeComponents;
-    ::ll::TypedStorage<
-        8,
-        64,
-        ::std::unordered_map<::HashedString, ::std::unique_ptr<::ParticleSystem::ParticleMotionComponentBase>>>
-        mParticleMotionComponents;
-    ::ll::TypedStorage<8, 24, ::std::vector<::std::unique_ptr<::ParticleSystem::ParticleCurveBase>>> mParticleCurves;
-    ::ll::TypedStorage<
-        8,
-        64,
-        ::std::unordered_map<::HashedString, ::std::unique_ptr<::ParticleSystem::ParticleEventNode>>>
-                                              mParticleEvents;
-    ::ll::TypedStorage<8, 32, ::std::string>  mName;
-    ::ll::TypedStorage<8, 48, ::HashedString> mMaterialNameHash;
-    ::ll::TypedStorage<8, 32, ::std::string>  mTextureName;
+    ::std::unordered_map<::HashedString, ::std::unique_ptr<::ParticleSystem::ParticleMotionComponentBase>>
+                                                                          mParticleMotionComponents;
+    ::std::vector<::std::unique_ptr<::ParticleSystem::ParticleCurveBase>> mParticleCurves;
+    ::std::unordered_map<::HashedString, ::std::unique_ptr<::ParticleSystem::ParticleEventNode>> mParticleEvents;
+    ::std::string                                                                                mName;
+    ::HashedString                                                                               mMaterialNameHash;
+    ::std::string                                                                                mTextureName;
     // NOLINTEND
-
-public:
-    // prevent constructor by default
-    ParticleEffectData_Legacy& operator=(ParticleEffectData_Legacy const&);
-    ParticleEffectData_Legacy(ParticleEffectData_Legacy const&);
 
 public:
     // member functions
     // NOLINTBEGIN
+#if defined(LL_PLAT_C)
     MCAPI ParticleEffectData_Legacy();
+#endif
 
-    MCAPI ParticleEffectData_Legacy(::ParticleSystem::ParticleEffectData_Legacy&& other);
+    LL_PLATVAL_SC(MCNAPI, MCAPI) ParticleEffectData_Legacy(::ParticleSystem::ParticleEffectData_Legacy&& other);
 
-    MCAPI void _extractComponents(
+    LL_PLATVAL_SC(MCNAPI, MCAPI) ~ParticleEffectData_Legacy();
+
+    LL_PLATVAL_SC(MCNAPI, MCAPI)
+    void _extractComponents(
         ::ConstDeserializeDataParams const&                      deserializeDataParams,
         ::ParticleSystem::ParticleEffectComponentRegistry const& particleComponentRegistry
     );
+    // NOLINTEND
 
-    MCAPI ~ParticleEffectData_Legacy();
+public:
+    // special member functions without symbols
+    // NOLINTBEGIN
+#if defined(LL_PLAT_A)
+    ParticleEffectData_Legacy() = default;
+#endif
+    // NOLINTEND
+
+public:
+    // prevent constructor by default
+    // NOLINTBEGIN
+    ParticleEffectData_Legacy& operator=(ParticleEffectData_Legacy const&);
+    ParticleEffectData_Legacy(ParticleEffectData_Legacy const&);
     // NOLINTEND
 
 public:
     // static functions
     // NOLINTBEGIN
-    MCAPI static ::SharedTypes::v1_20_80::ParticleEffectData
-    upgrade(::ParticleSystem::ParticleEffectData_Legacy&& legacyData);
+    LL_PLATVAL_SC(MCNAPI, MCAPI)
+    static ::SharedTypes::v1_20_80::ParticleEffectData upgrade(
+        ::ParticleSystem::ParticleEffectData_Legacy&& legacyData
+    );
     // NOLINTEND
 
 public:
     // constructor thunks
     // NOLINTBEGIN
-    MCAPI void* $ctor();
+#if defined(LL_PLAT_C)
+    MCAPI void* $constructor();
+#endif
 
-    MCAPI void* $ctor(::ParticleSystem::ParticleEffectData_Legacy&& other);
+    LL_PLATVAL_SC(MCNAPI, MCAPI) void* $constructor(::ParticleSystem::ParticleEffectData_Legacy&& other);
     // NOLINTEND
 
 public:
     // destructor thunk
     // NOLINTBEGIN
-    MCAPI void $dtor();
+    LL_PLATVAL_SC(MCNAPI, MCAPI) void $destructor();
     // NOLINTEND
 };
 

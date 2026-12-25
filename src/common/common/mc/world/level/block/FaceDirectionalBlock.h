@@ -11,6 +11,7 @@
 class Actor;
 class Block;
 class BlockPos;
+class Material;
 class Vec3;
 // clang-format on
 
@@ -18,8 +19,8 @@ class FaceDirectionalBlock : public ::BlockType {
 public:
     // member variables
     // NOLINTBEGIN
-    ::ll::TypedStorage<1, 1, bool>  mHorizontalOnly;
-    ::ll::TypedStorage<4, 4, float> mYRotOffset;
+    bool  mHorizontalOnly;
+    float mYRotOffset;
     // NOLINTEND
 
 public:
@@ -36,12 +37,68 @@ public:
         /*override*/;
 
     virtual bool isValidAuxValue(int auxValue) const /*override*/;
+
+#if defined(LL_PLAT_A)
+    virtual ~FaceDirectionalBlock() /*override*/ = default;
+#endif
+    // NOLINTEND
+
+public:
+    // member functions
+    // NOLINTBEGIN
+#if defined(LL_PLAT_A)
+    MCNAPI FaceDirectionalBlock(
+        ::std::string const& nameId,
+        int                  id,
+        ::Material const&    material,
+        bool                 horizontalOnly,
+        float                yRotOffset
+    );
+#endif
+    // NOLINTEND
+
+public:
+    // special member functions without symbols
+    // NOLINTBEGIN
+#if !defined(LL_PLAT_A)
+    FaceDirectionalBlock(
+        ::std::string const& nameId,
+        int                  id,
+        ::Material const&    material,
+        bool                 horizontalOnly,
+        float                yRotOffset
+    );
+#endif
+    // NOLINTEND
+
+public:
+    // prevent constructor by default
+    // NOLINTBEGIN
+    FaceDirectionalBlock();
     // NOLINTEND
 
 public:
     // static functions
     // NOLINTBEGIN
     MCNAPI static uchar getFacingDirection(::Block const& block, bool horizontalOnly);
+
+#if defined(LL_PLAT_A)
+    MCNAPI static uchar getMappedFaceStatic(uchar face, ::Block const& block, bool horizontalOnly);
+#endif
+    // NOLINTEND
+
+public:
+    // constructor thunks
+    // NOLINTBEGIN
+#if defined(LL_PLAT_A)
+    MCNAPI void* $constructor(
+        ::std::string const& nameId,
+        int                  id,
+        ::Material const&    material,
+        bool                 horizontalOnly,
+        float                yRotOffset
+    );
+#endif
     // NOLINTEND
 
 public:
@@ -62,7 +119,13 @@ public:
     ) const;
 
     MCNAPI bool $isValidAuxValue(int auxValue) const;
+    // NOLINTEND
 
-
+public:
+    // vftables
+    // NOLINTBEGIN
+#if defined(LL_PLAT_A)
+    MCNAPI static void** $vftable();
+#endif
     // NOLINTEND
 };

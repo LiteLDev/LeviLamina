@@ -18,15 +18,17 @@ class FloatOptionQuery : public ::OreUI::QueryBase<::OreUI::FloatOptionQuery> {
 public:
     // member variables
     // NOLINTBEGIN
-    ::ll::TypedStorage<8, 128, ::std::optional<::OreUI::OptionProperty<float>>>  mValue;
-    ::ll::TypedStorage<8, 184, ::std::optional<::OreUI::Property<float, float>>> mMin;
-    ::ll::TypedStorage<8, 184, ::std::optional<::OreUI::Property<float, float>>> mMax;
-    ::ll::TypedStorage<8, 184, ::std::optional<::OreUI::Property<float, float>>> mDefault;
+    ::std::optional<::OreUI::OptionProperty<float>>  mValue;
+    ::std::optional<::OreUI::Property<float, float>> mMin;
+    ::std::optional<::OreUI::Property<float, float>> mMax;
+    ::std::optional<::OreUI::Property<float, float>> mDefault;
     // NOLINTEND
 
 public:
-    // prevent constructor by default
-    FloatOptionQuery();
+    // virtual functions
+    // NOLINTBEGIN
+    virtual ~FloatOptionQuery() /*override*/ = default;
+    // NOLINTEND
 
 public:
     // member functions
@@ -35,9 +37,33 @@ public:
     // NOLINTEND
 
 public:
+    // prevent constructor by default
+    // NOLINTBEGIN
+    FloatOptionQuery();
+    // NOLINTEND
+
+public:
     // constructor thunks
     // NOLINTBEGIN
-    MCNAPI void* $ctor(::OreUI::ClientDependencies const& client, ::std::string const& optionName);
+    MCNAPI void* $constructor(::OreUI::ClientDependencies const& client, ::std::string const& optionName);
+    // NOLINTEND
+
+public:
+    // destructor thunk
+    // NOLINTBEGIN
+#if defined(LL_PLAT_A)
+    MCNAPI void $destructor();
+#endif
+    // NOLINTEND
+
+public:
+    // vftables
+    // NOLINTBEGIN
+#if defined(LL_PLAT_A)
+    MCNAPI static void** $vftable();
+
+    MCNAPI static void** $vftableForPropertyObject();
+#endif
     // NOLINTEND
 };
 

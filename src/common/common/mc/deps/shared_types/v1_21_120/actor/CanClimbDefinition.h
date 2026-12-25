@@ -8,13 +8,15 @@
 namespace SharedTypes::v1_21_120 {
 
 struct CanClimbDefinition
-: public ::SharedTypes::ActorFlagDefinition<::SharedTypes::v1_21_120::CanClimbDefinition, 19> {
+: public ::SharedTypes::ActorFlagDefinition<::SharedTypes::v1_21_120::CanClimbDefinition, (::ActorFlags)19> {
 public:
     // static variables
     // NOLINTBEGIN
-    MCNAPI static ::std::string_view const& NAME();
+#if !defined(LL_PLAT_A)
+    MCAPI static ::std::string_view const& NAME();
 
     MCNAPI static ::std::string_view const& TITLE();
+#endif
     // NOLINTEND
 };
 

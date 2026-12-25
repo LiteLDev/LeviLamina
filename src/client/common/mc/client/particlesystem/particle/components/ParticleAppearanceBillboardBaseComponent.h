@@ -4,7 +4,12 @@
 
 // auto generated inclusion list
 #include "mc/client/particlesystem/particle/components/DirectionSettings.h"
+#include "mc/client/particlesystem/particle/components/EffectComponentBase.h"
 #include "mc/client/particlesystem/particle/components/ParticleAppearanceComponentBase.h"
+#include "mc/util/molang/ExpressionNode.h"
+#if defined(LL_PLAT_C)
+#include "mc/util/molang/IComplexExpression.h"
+#endif
 
 // auto generated forward declare list
 // clang-format off
@@ -20,7 +25,7 @@ class ParticleAppearanceBillboardBaseComponent : public ::ParticleSystem::Partic
 public:
     // member variables
     // NOLINTBEGIN
-    ::ll::TypedStorage<8, 64, ::ParticleSystem::DirectionSettings> mDirection;
+    ::ParticleSystem::DirectionSettings mDirection;
     // NOLINTEND
 
 public:
@@ -32,6 +37,16 @@ public:
         ::RenderParams&                                   renderParams,
         ::Vec3 const&                                     spawnDirection
     ) /*override*/;
+
+    virtual ~ParticleAppearanceBillboardBaseComponent() /*override*/ = default;
+    // NOLINTEND
+
+public:
+    // destructor thunk
+    // NOLINTBEGIN
+#if defined(LL_PLAT_A)
+    MCNAPI void $destructor();
+#endif
     // NOLINTEND
 
 public:
@@ -43,6 +58,14 @@ public:
         ::RenderParams&                                   renderParams,
         ::Vec3 const&                                     spawnDirection
     );
+    // NOLINTEND
+
+public:
+    // vftables
+    // NOLINTBEGIN
+#if defined(LL_PLAT_A)
+    MCNAPI static void** $vftable();
+#endif
     // NOLINTEND
 };
 

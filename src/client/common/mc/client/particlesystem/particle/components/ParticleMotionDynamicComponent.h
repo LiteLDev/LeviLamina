@@ -3,16 +3,20 @@
 #include "mc/_HeaderOutputPredefine.h"
 
 // auto generated inclusion list
+#include "mc/client/particlesystem/particle/components/EffectComponentBase.h"
 #include "mc/client/particlesystem/particle/components/ParticleMotionComponentBase.h"
 #include "mc/util/molang/ExpressionNode.h"
+#if defined(LL_PLAT_C)
+#include "mc/util/molang/IComplexExpression.h"
+#endif
 
 // auto generated forward declare list
 // clang-format off
 class RenderParams;
-struct ConstDeserializeDataParams;
 namespace ParticleSystem { class ComponentAccessParticleEmitter; }
 namespace ParticleSystem { struct CommonParticle; }
 namespace SharedTypes::v1_20_80 { struct ParticleEffectComponent; }
+struct ConstDeserializeDataParams;
 // clang-format on
 
 namespace ParticleSystem {
@@ -21,10 +25,10 @@ class ParticleMotionDynamicComponent : public ::ParticleSystem::ParticleMotionCo
 public:
     // member variables
     // NOLINTBEGIN
-    ::ll::TypedStorage<8, 48, ::ExpressionNode[3]> mLinearAccelerationExpr;
-    ::ll::TypedStorage<8, 16, ::ExpressionNode>    mLinearDragCoefficientExpr;
-    ::ll::TypedStorage<8, 16, ::ExpressionNode>    mRotationAccelerationExpr;
-    ::ll::TypedStorage<8, 16, ::ExpressionNode>    mRotationDragCoefficientExpr;
+    ::ExpressionNode mLinearAccelerationExpr[3];
+    ::ExpressionNode mLinearDragCoefficientExpr;
+    ::ExpressionNode mRotationAccelerationExpr;
+    ::ExpressionNode mRotationDragCoefficientExpr;
     // NOLINTEND
 
 public:
@@ -42,6 +46,16 @@ public:
         ::RenderParams&                                   renderParams,
         ::std::chrono::nanoseconds const&                 dt
     ) /*override*/;
+
+    virtual ~ParticleMotionDynamicComponent() /*override*/ = default;
+    // NOLINTEND
+
+public:
+    // destructor thunk
+    // NOLINTBEGIN
+#if defined(LL_PLAT_A)
+    MCNAPI void $destructor();
+#endif
     // NOLINTEND
 
 public:
@@ -59,6 +73,14 @@ public:
         ::RenderParams&                                   renderParams,
         ::std::chrono::nanoseconds const&                 dt
     );
+    // NOLINTEND
+
+public:
+    // vftables
+    // NOLINTBEGIN
+#if defined(LL_PLAT_A)
+    MCNAPI static void** $vftable();
+#endif
     // NOLINTEND
 };
 

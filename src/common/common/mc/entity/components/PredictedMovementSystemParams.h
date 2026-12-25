@@ -8,14 +8,17 @@ public:
     // NOLINTBEGIN
     ::ll::UntypedStorage<1, 1> mUnk91ca0e;
     ::ll::UntypedStorage<1, 1> mUnk297a47;
-    ::ll::UntypedStorage<8, 8> mUnk3c0884;
-    ::ll::UntypedStorage<8, 8> mUnka912dd;
-    ::ll::UntypedStorage<8, 8> mUnk69fc40;
+    ::ll::UntypedStorage<8, 8> mUnk8bf9f6;
+    ::ll::UntypedStorage<8, 8> mUnk770045;
+    ::ll::UntypedStorage<8, 8> mUnkb9bab8;
     // NOLINTEND
 
 public:
     // prevent constructor by default
+    // NOLINTBEGIN
+#if !defined(LL_PLAT_A)
     PredictedMovementSystemParams& operator=(PredictedMovementSystemParams const&);
-    PredictedMovementSystemParams(PredictedMovementSystemParams const&);
     PredictedMovementSystemParams();
+#endif
+    // NOLINTEND
 };

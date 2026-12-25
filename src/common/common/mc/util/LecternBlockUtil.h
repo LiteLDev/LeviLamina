@@ -8,6 +8,7 @@ class Vec3;
 // clang-format on
 
 namespace LecternBlockUtil {
+
 // static variables
 // NOLINTBEGIN
 MCNAPI ::Vec3 const& LECTERN_AABB_MAX();

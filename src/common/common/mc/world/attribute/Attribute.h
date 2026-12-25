@@ -10,31 +10,53 @@ class Attribute {
 public:
     // member variables
     // NOLINTBEGIN
-    ::ll::TypedStorage<1, 1, ::RedefinitionMode> mRedefinitionMode;
-    ::ll::TypedStorage<1, 1, bool>               mSyncable;
-    ::ll::TypedStorage<4, 4, uint>               mIDValue;
-    ::ll::TypedStorage<8, 48, ::HashedString>    mName;
+    ::RedefinitionMode mRedefinitionMode;
+    bool               mSyncable;
+    uint               mIDValue;
+    ::HashedString     mName;
     // NOLINTEND
-
-public:
-    // prevent constructor by default
-    Attribute();
 
 public:
     // member functions
     // NOLINTBEGIN
     MCNAPI Attribute(::HashedString const& name, ::RedefinitionMode redefMode, bool isSyncable);
+
+#if defined(LL_PLAT_A)
+    MCNAPI uint const getIDValue() const;
+
+    MCNAPI ::HashedString const& getName() const;
+
+    MCNAPI ::RedefinitionMode getRedefinitionMode() const;
+
+    MCNAPI bool isClientSyncable() const;
+
+    MCNAPI ~Attribute();
+#endif
+    // NOLINTEND
+
+public:
+    // prevent constructor by default
+    // NOLINTBEGIN
+    Attribute();
     // NOLINTEND
 
 public:
     // static functions
     // NOLINTBEGIN
-    MCAPI static ::Attribute& getByName(::HashedString const& attribute);
+    LL_PLATVAL_CA(MCAPI, MCNAPI) static ::Attribute& getByName(::HashedString const& attribute);
     // NOLINTEND
 
 public:
     // constructor thunks
     // NOLINTBEGIN
-    MCNAPI void* $ctor(::HashedString const& name, ::RedefinitionMode redefMode, bool isSyncable);
+    MCNAPI void* $constructor(::HashedString const& name, ::RedefinitionMode redefMode, bool isSyncable);
+    // NOLINTEND
+
+public:
+    // destructor thunk
+    // NOLINTBEGIN
+#if defined(LL_PLAT_A)
+    MCNAPI void $destructor();
+#endif
     // NOLINTEND
 };

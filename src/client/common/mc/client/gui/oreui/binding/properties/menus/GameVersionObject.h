@@ -19,31 +19,45 @@ struct GameVersionObject : public ::OreUI::PropertyObject<::OreUI::GameVersionOb
 public:
     // member variables
     // NOLINTBEGIN
-    ::ll::TypedStorage<8, 176, ::OreUI::Property<int, int>>   mMajor;
-    ::ll::TypedStorage<8, 176, ::OreUI::Property<int, int>>   mMinor;
-    ::ll::TypedStorage<8, 176, ::OreUI::Property<int, int>>   mPatch;
-    ::ll::TypedStorage<8, 176, ::OreUI::Property<int, int>>   mRevision;
-    ::ll::TypedStorage<8, 176, ::OreUI::Property<bool, bool>> mIsBeta;
+    ::OreUI::Property<int, int>   mMajor;
+    ::OreUI::Property<int, int>   mMinor;
+    ::OreUI::Property<int, int>   mPatch;
+    ::OreUI::Property<int, int>   mRevision;
+    ::OreUI::Property<bool, bool> mIsBeta;
     // NOLINTEND
 
 public:
-    // prevent constructor by default
-    GameVersionObject();
+    // virtual functions
+    // NOLINTBEGIN
+    virtual ~GameVersionObject() /*override*/ = default;
+    // NOLINTEND
 
 public:
     // member functions
     // NOLINTBEGIN
     MCNAPI GameVersionObject(::std::string name, ::OreUI::Detail::IPropertyObject* parent);
 
-    MCNAPI void set(::GameVersion const& version);
-
     MCNAPI void set(::BaseGameVersion const& version);
+
+    MCNAPI void set(::GameVersion const& version);
+    // NOLINTEND
+
+public:
+    // prevent constructor by default
+    // NOLINTBEGIN
+    GameVersionObject();
     // NOLINTEND
 
 public:
     // constructor thunks
     // NOLINTBEGIN
-    MCNAPI void* $ctor(::std::string name, ::OreUI::Detail::IPropertyObject* parent);
+    MCNAPI void* $constructor(::std::string name, ::OreUI::Detail::IPropertyObject* parent);
+    // NOLINTEND
+
+public:
+    // destructor thunk
+    // NOLINTBEGIN
+    MCNAPI void $destructor();
     // NOLINTEND
 
 public:

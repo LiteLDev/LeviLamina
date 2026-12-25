@@ -4,7 +4,7 @@
 
 namespace ranges {
 
-template <int T0>
+template <auto T0>
 struct basic_view {};
 
 } // namespace ranges

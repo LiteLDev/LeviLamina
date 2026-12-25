@@ -3,7 +3,6 @@
 #include "mc/_HeaderOutputPredefine.h"
 
 // auto generated inclusion list
-#include "mc/external/absl/AnyInvocable.h"
 #include "mc/external/webrtc/IceGatheringState.h"
 #include "mc/external/webrtc/IceMode.h"
 #include "mc/external/webrtc/IceRole.h"
@@ -13,6 +12,7 @@
 
 // auto generated forward declare list
 // clang-format off
+namespace absl { template <typename T0> class AnyInvocable; }
 namespace webrtc { class Candidate; }
 namespace webrtc { class Connection; }
 namespace webrtc { class DtlsStunPiggybackCallbacks; }
@@ -30,27 +30,22 @@ class IceTransportInternal : public ::webrtc::PacketTransportInternal {
 public:
     // member variables
     // NOLINTBEGIN
-    ::ll::UntypedStorage<8, 48> mUnkae0c44;
-    ::ll::UntypedStorage<8, 48> mUnkfce510;
-    ::ll::UntypedStorage<8, 48> mUnk8bf01f;
-    ::ll::UntypedStorage<8, 48> mUnk66de67;
-    ::ll::UntypedStorage<8, 48> mUnkbb3972;
-    ::ll::UntypedStorage<8, 32> mUnk7137b3;
-    ::ll::UntypedStorage<8, 32> mUnk3ece04;
-    ::ll::UntypedStorage<8, 32> mUnk6ffc4a;
-    ::ll::UntypedStorage<8, 32> mUnk46d3e7;
-    ::ll::UntypedStorage<8, 32> mUnk929071;
-    ::ll::UntypedStorage<8, 32> mUnk7a4201;
-    ::ll::UntypedStorage<8, 80> mUnk828022;
-    ::ll::UntypedStorage<8, 80> mUnke26b3e;
-    ::ll::UntypedStorage<8, 80> mUnkf52641;
-    ::ll::UntypedStorage<8, 80> mUnke10465;
+    ::ll::UntypedStorage<8, LL_PLATVAL_CA(48, 56)> mUnkf19b5b;
+    ::ll::UntypedStorage<8, LL_PLATVAL_CA(48, 56)> mUnkc3302c;
+    ::ll::UntypedStorage<8, LL_PLATVAL_CA(48, 56)> mUnkb7c25b;
+    ::ll::UntypedStorage<8, LL_PLATVAL_CA(48, 56)> mUnked0fa6;
+    ::ll::UntypedStorage<8, LL_PLATVAL_CA(48, 56)> mUnkb963f4;
+    ::ll::UntypedStorage<8, 32>                    mUnkcda2ee;
+    ::ll::UntypedStorage<8, 32>                    mUnk52cd06;
+    ::ll::UntypedStorage<8, 32>                    mUnk1f956e;
+    ::ll::UntypedStorage<LL_PLATVAL_CA(8, 16), 32> mUnkd5e3f1;
+    ::ll::UntypedStorage<LL_PLATVAL_CA(8, 16), 32> mUnkd56caf;
+    ::ll::UntypedStorage<LL_PLATVAL_CA(8, 16), 32> mUnkc47cec;
+    ::ll::UntypedStorage<8, LL_PLATVAL_CA(80, 88)> LL_PLATVAL_CA(mUnkf73c58, mUnkdea6ad);
+    ::ll::UntypedStorage<8, LL_PLATVAL_CA(80, 88)> LL_PLATVAL_CA(mUnk55a17b, mUnkb54fc1);
+    ::ll::UntypedStorage<8, LL_PLATVAL_CA(80, 88)> LL_PLATVAL_CA(mUnkef6d4e, mUnk1056bd);
+    ::ll::UntypedStorage<8, LL_PLATVAL_CA(80, 88)> LL_PLATVAL_CA(mUnkca00be, mUnk3f2b8a);
     // NOLINTEND
-
-public:
-    // prevent constructor by default
-    IceTransportInternal& operator=(IceTransportInternal const&);
-    IceTransportInternal(IceTransportInternal const&);
 
 public:
     // virtual functions
@@ -65,7 +60,7 @@ public:
 
     virtual ::webrtc::IceRole GetIceRole() const = 0;
 
-    virtual void SetIceRole(::webrtc::IceRole ice_role) = 0;
+    virtual void SetIceRole(::webrtc::IceRole) = 0;
 
     virtual void SetIceTiebreaker(uint64);
 
@@ -77,27 +72,27 @@ public:
 
     virtual ::webrtc::IceParameters const* remote_ice_parameters() const;
 
-    virtual void SetIceParameters(::webrtc::IceParameters const& ice_params) = 0;
+    virtual void SetIceParameters(::webrtc::IceParameters const&) = 0;
 
-    virtual void SetRemoteIceParameters(::webrtc::IceParameters const& ice_params) = 0;
+    virtual void SetRemoteIceParameters(::webrtc::IceParameters const&) = 0;
 
-    virtual void SetRemoteIceMode(::webrtc::IceMode mode) = 0;
+    virtual void SetRemoteIceMode(::webrtc::IceMode) = 0;
 
-    virtual void SetIceConfig(::webrtc::IceConfig const& config) = 0;
+    virtual void SetIceConfig(::webrtc::IceConfig const&) = 0;
 
     virtual ::webrtc::IceConfig const& config() const;
 
     virtual void MaybeStartGathering() = 0;
 
-    virtual void AddRemoteCandidate(::webrtc::Candidate const& candidate) = 0;
+    virtual void AddRemoteCandidate(::webrtc::Candidate const&) = 0;
 
-    virtual void RemoveRemoteCandidate(::webrtc::Candidate const& cand_to_remove) = 0;
+    virtual void RemoveRemoteCandidate(::webrtc::Candidate const&) = 0;
 
     virtual void RemoveAllRemoteCandidates() = 0;
 
     virtual ::webrtc::IceGatheringState gathering_state() const = 0;
 
-    virtual bool GetStats(::webrtc::IceTransportStats* ice_transport_stats) = 0;
+    virtual bool GetStats(::webrtc::IceTransportStats*) = 0;
 
     virtual ::std::optional<int> GetRttEstimate() = 0;
 
@@ -117,26 +112,44 @@ public:
 public:
     // member functions
     // NOLINTBEGIN
+    MCNAPI IceTransportInternal();
+
     MCNAPI void AddGatheringStateCallback(
         void const*                                                 removal_tag,
         ::absl::AnyInvocable<void(::webrtc::IceTransportInternal*)> callback
     );
 
-    MCNAPI IceTransportInternal();
+#if defined(LL_PLAT_A)
+    MCNAPI void RemoveGatheringStateCallback(void const* removal_tag);
+#endif
 
+#if !defined(LL_PLAT_A)
     MCNAPI void SendGatheringStateEvent();
+#endif
+    // NOLINTEND
+
+public:
+    // special member functions without symbols
+    // NOLINTBEGIN
+    IceTransportInternal(::webrtc::IceTransportInternal const&) = default;
+
+    IceTransportInternal(::webrtc::IceTransportInternal&&) = default;
+
+    ::webrtc::IceTransportInternal& operator=(::webrtc::IceTransportInternal const&) = default;
+
+    ::webrtc::IceTransportInternal& operator=(::webrtc::IceTransportInternal&&) = default;
     // NOLINTEND
 
 public:
     // constructor thunks
     // NOLINTBEGIN
-    MCNAPI void* $ctor();
+    MCNAPI void* $constructor();
     // NOLINTEND
 
 public:
     // destructor thunk
     // NOLINTBEGIN
-    MCNAPI void $dtor();
+    MCNAPI void $destructor();
     // NOLINTEND
 
 public:
@@ -161,8 +174,6 @@ public:
     MCNAPI void $ResetDtlsStunPiggybackCallbacks();
 
     MCNAPI void $SetDtlsStunPiggybackCallbacks(::webrtc::DtlsStunPiggybackCallbacks&& callbacks);
-
-
     // NOLINTEND
 
 public:

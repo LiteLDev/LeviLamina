@@ -17,6 +17,10 @@
 
 // auto generated forward declare list
 // clang-format off
+#if defined(LL_PLAT_A)
+class BlockPalette;
+class ItemStack;
+#endif
 class Player;
 struct ActorLink;
 // clang-format on
@@ -25,52 +29,70 @@ struct AddPlayerPacketPayload {
 public:
     // member variables
     // NOLINTBEGIN
-    ::ll::TypedStorage<8, 16, ::mce::UUID>                                  mUuid;
-    ::ll::TypedStorage<8, 32, ::std::string>                                mName;
-    ::ll::TypedStorage<8, 8, ::ActorRuntimeID>                              mRuntimeId;
-    ::ll::TypedStorage<8, 32, ::std::string>                                mPlatformOnlineId;
-    ::ll::TypedStorage<4, 12, ::Vec3>                                       mPos;
-    ::ll::TypedStorage<4, 12, ::Vec3>                                       mVelocity;
-    ::ll::TypedStorage<4, 8, ::Vec2>                                        mRot;
-    ::ll::TypedStorage<4, 4, float>                                         mYHeadRot;
-    ::ll::TypedStorage<8, 96, ::NetworkItemStackDescriptor>                 mCarriedItem;
-    ::ll::TypedStorage<4, 4, ::GameType>                                    mPlayerGameType;
-    ::ll::TypedStorage<8, 24, ::SynchedActorData::CopyableDataList>         mUnpack;
-    ::ll::TypedStorage<8, 48, ::PropertySyncData>                           mSynchedProperties;
-    ::ll::TypedStorage<8, 40, ::SerializedAbilitiesData>                    mAbilitiesData;
-    ::ll::TypedStorage<8, 24, ::std::vector<::ActorLink>>                   mLinks;
-    ::ll::TypedStorage<4, 40, ::std::optional<::PassengerOfBlockArguments>> mPassengerOfBlockData;
-    ::ll::TypedStorage<8, 32, ::std::string>                                mDeviceId;
-    ::ll::TypedStorage<4, 4, ::BuildPlatform>                               mBuildPlatform;
+    ::mce::UUID                                  mUuid;
+    ::std::string                                mName;
+    ::ActorRuntimeID                             mRuntimeId;
+    ::std::string                                mPlatformOnlineId;
+    ::Vec3                                       mPos;
+    ::Vec3                                       mVelocity;
+    ::Vec2                                       mRot;
+    float                                        mYHeadRot;
+    ::NetworkItemStackDescriptor                 mCarriedItem;
+    ::GameType                                   mPlayerGameType;
+    ::SynchedActorData::CopyableDataList         mUnpack;
+    ::PropertySyncData                           mSynchedProperties;
+    ::SerializedAbilitiesData                    mAbilitiesData;
+    ::std::vector<::ActorLink>                   mLinks;
+    ::std::optional<::PassengerOfBlockArguments> mPassengerOfBlockData;
+    ::std::string                                mDeviceId;
+    ::BuildPlatform                              mBuildPlatform;
     // NOLINTEND
-
-public:
-    // prevent constructor by default
-    AddPlayerPacketPayload& operator=(AddPlayerPacketPayload const&);
-    AddPlayerPacketPayload(AddPlayerPacketPayload const&);
-    AddPlayerPacketPayload();
 
 public:
     // member functions
     // NOLINTBEGIN
+    LL_PLATVAL_CA(MCAPI, MCNAPI) explicit AddPlayerPacketPayload(::Player& p);
+
+    MCNAPI AddPlayerPacketPayload(::AddPlayerPacketPayload const&);
+
+#if !defined(LL_PLAT_A)
     MCNAPI AddPlayerPacketPayload(::AddPlayerPacketPayload&&);
+#endif
 
-    MCAPI explicit AddPlayerPacketPayload(::Player& p);
+    LL_PLATVAL_CA(MCAPI, MCNAPI) ~AddPlayerPacketPayload();
 
-    MCAPI ~AddPlayerPacketPayload();
+#if defined(LL_PLAT_A)
+    MCNAPI ::ItemStack getCarriedItem(::BlockPalette& blockPalette, bool isClientSide) const;
+
+    MCNAPI ::PropertySyncData const& getSynchedProperties() const;
+#endif
+
+    MCNAPI ::AddPlayerPacketPayload& operator=(::AddPlayerPacketPayload const&);
+
+    MCNAPI ::AddPlayerPacketPayload& operator=(::AddPlayerPacketPayload&&);
+    // NOLINTEND
+
+public:
+    // special member functions without symbols
+    // NOLINTBEGIN
+    AddPlayerPacketPayload() = default;
     // NOLINTEND
 
 public:
     // constructor thunks
     // NOLINTBEGIN
-    MCNAPI void* $ctor(::AddPlayerPacketPayload&&);
+    LL_PLATVAL_CA(MCAPI, MCNAPI) void* $constructor(::Player& p);
 
-    MCAPI void* $ctor(::Player& p);
+    MCNAPI void* $constructor(::AddPlayerPacketPayload const&);
+
+#if !defined(LL_PLAT_A)
+    MCNAPI void* $constructor(::AddPlayerPacketPayload&&);
+#endif
     // NOLINTEND
 
 public:
     // destructor thunk
     // NOLINTBEGIN
-    MCAPI void $dtor();
+    LL_PLATVAL_CA(MCAPI, MCNAPI) void $destructor();
     // NOLINTEND
 };

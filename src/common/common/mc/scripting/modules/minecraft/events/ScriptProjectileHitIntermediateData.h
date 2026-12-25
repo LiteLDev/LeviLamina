@@ -10,6 +10,7 @@
 // auto generated forward declare list
 // clang-format off
 class Dimension;
+struct ProjectileHitEvent;
 // clang-format on
 
 namespace ScriptModuleMinecraft {
@@ -18,21 +19,28 @@ struct ScriptProjectileHitIntermediateData {
 public:
     // member variables
     // NOLINTBEGIN
-    ::ll::TypedStorage<8, 96, ::ScriptModuleMinecraft::ScriptActorData>                   mProjectile;
-    ::ll::TypedStorage<8, 104, ::std::optional<::ScriptModuleMinecraft::ScriptActorData>> mOwner;
-    ::ll::TypedStorage<8, 8, ::Dimension&>                                                mDimension;
-    ::ll::TypedStorage<1, 1, uchar const>                                                 mHitFacing;
-    ::ll::TypedStorage<4, 12, ::Vec3 const>                                               mHitPos;
-    ::ll::TypedStorage<4, 12, ::BlockPos const>                                           mHitBlock;
-    ::ll::TypedStorage<4, 12, ::Vec3 const>                                               mHitRayDir;
-    ::ll::TypedStorage<8, 104, ::std::optional<::ScriptModuleMinecraft::ScriptActorData>> mHitEntity;
+    ::ScriptModuleMinecraft::ScriptActorData                  mProjectile;
+    ::std::optional<::ScriptModuleMinecraft::ScriptActorData> mOwner;
+    ::Dimension&                                              mDimension;
+    uchar const                                               mHitFacing;
+    ::Vec3 const                                              mHitPos;
+    ::BlockPos const                                          mHitBlock;
+    ::Vec3 const                                              mHitRayDir;
+    ::std::optional<::ScriptModuleMinecraft::ScriptActorData> mHitEntity;
+    // NOLINTEND
+
+public:
+    // special member functions without symbols
+    // NOLINTBEGIN
+    explicit ScriptProjectileHitIntermediateData(::ProjectileHitEvent const&);
     // NOLINTEND
 
 public:
     // prevent constructor by default
+    // NOLINTBEGIN
     ScriptProjectileHitIntermediateData& operator=(ScriptProjectileHitIntermediateData const&);
-    ScriptProjectileHitIntermediateData(ScriptProjectileHitIntermediateData const&);
     ScriptProjectileHitIntermediateData();
+    // NOLINTEND
 };
 
 } // namespace ScriptModuleMinecraft

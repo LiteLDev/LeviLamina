@@ -4,6 +4,10 @@
 
 namespace MainMenu {
 
-enum class GateState : uchar {};
+enum class GateState : uchar {
+    Idle    = 0,
+    Waiting = 1,
+    Open    = 2,
+};
 
 }

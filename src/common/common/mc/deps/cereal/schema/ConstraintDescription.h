@@ -8,62 +8,69 @@ struct ConstraintDescription {
 public:
     // member variables
     // NOLINTBEGIN
-    ::ll::TypedStorage<4, 4, uint>                                                          mConstraintId;
-    ::ll::TypedStorage<8, 40, ::std::optional<::std::string>>                               mConstraintFunction;
-    ::ll::TypedStorage<8, 16, ::std::optional<double>>                                      mMultipleOf;
-    ::ll::TypedStorage<8, 16, ::std::optional<double>>                                      mMinimum;
-    ::ll::TypedStorage<8, 16, ::std::optional<double>>                                      mExclusiveMinimum;
-    ::ll::TypedStorage<8, 16, ::std::optional<double>>                                      mMaximum;
-    ::ll::TypedStorage<8, 16, ::std::optional<double>>                                      mExclusiveMaximum;
-    ::ll::TypedStorage<8, 16, ::std::optional<uint64>>                                      mMinLength;
-    ::ll::TypedStorage<8, 16, ::std::optional<uint64>>                                      mMaxLength;
-    ::ll::TypedStorage<8, 40, ::std::optional<::std::string>>                               mPattern;
-    ::ll::TypedStorage<8, 40, ::std::optional<::std::string>>                               mRegexFlags;
-    ::ll::TypedStorage<8, 16, ::std::optional<uint64>>                                      mMinItems;
-    ::ll::TypedStorage<8, 16, ::std::optional<uint64>>                                      mMaxItems;
-    ::ll::TypedStorage<1, 2, ::std::optional<bool>>                                         mNoDuplicates;
-    ::ll::TypedStorage<8, 16, ::std::shared_ptr<::cereal::internal::ConstraintDescription>> mItems;
-    ::ll::TypedStorage<8, 16, ::std::optional<uint64>>                                      mMinProperties;
-    ::ll::TypedStorage<8, 16, ::std::optional<uint64>>                                      mMaxProperties;
-    ::ll::TypedStorage<8, 16, ::std::shared_ptr<::cereal::internal::ConstraintDescription>> mPropertyNames;
-    ::ll::TypedStorage<8, 16, ::std::shared_ptr<::cereal::internal::ConstraintDescription>> mAdditionalProperties;
-    ::ll::TypedStorage<8, 32, ::std::optional<::std::vector<int64>>>                        mEnumValues;
-    ::ll::TypedStorage<8, 24, ::std::vector<::std::optional<::cereal::internal::ConstraintDescription>>> mVariantTypes;
-    ::ll::TypedStorage<8, 40, ::std::optional<::std::string>> mCustomDescription;
-    ::ll::TypedStorage<8, 40, ::std::optional<::std::string>> mNonPublicFlag;
+    uint                                                                      mConstraintId;
+    ::std::optional<::std::string>                                            mConstraintFunction;
+    ::std::optional<double>                                                   mMultipleOf;
+    ::std::optional<double>                                                   mMinimum;
+    ::std::optional<double>                                                   mExclusiveMinimum;
+    ::std::optional<double>                                                   mMaximum;
+    ::std::optional<double>                                                   mExclusiveMaximum;
+    ::std::optional<uint64>                                                   mMinLength;
+    ::std::optional<uint64>                                                   mMaxLength;
+    ::std::optional<::std::string>                                            mPattern;
+    ::std::optional<::std::string>                                            mRegexFlags;
+    ::std::optional<uint64>                                                   mMinItems;
+    ::std::optional<uint64>                                                   mMaxItems;
+    ::std::optional<bool>                                                     mNoDuplicates;
+    ::std::shared_ptr<::cereal::internal::ConstraintDescription>              mItems;
+    ::std::optional<uint64>                                                   mMinProperties;
+    ::std::optional<uint64>                                                   mMaxProperties;
+    ::std::shared_ptr<::cereal::internal::ConstraintDescription>              mPropertyNames;
+    ::std::shared_ptr<::cereal::internal::ConstraintDescription>              mAdditionalProperties;
+    ::std::optional<::std::vector<int64>>                                     mEnumValues;
+    ::std::vector<::std::optional<::cereal::internal::ConstraintDescription>> mVariantTypes;
+    ::std::optional<::std::string>                                            mCustomDescription;
+    ::std::optional<::std::string>                                            mNonPublicFlag;
     // NOLINTEND
-
-public:
-    // prevent constructor by default
-    ConstraintDescription& operator=(ConstraintDescription const&);
-    ConstraintDescription();
 
 public:
     // member functions
     // NOLINTBEGIN
+    MCNAPI ConstraintDescription(::cereal::internal::ConstraintDescription const&);
+
     MCNAPI ConstraintDescription(::cereal::internal::ConstraintDescription&&);
 
-    MCNAPI ConstraintDescription(::cereal::internal::ConstraintDescription const&);
+    MCNAPI ~ConstraintDescription();
 
     MCNAPI void merge(::cereal::internal::ConstraintDescription const& other);
 
-    MCNAPI ::cereal::internal::ConstraintDescription& operator=(::cereal::internal::ConstraintDescription&&);
+#if !defined(LL_PLAT_A)
+    MCNAPI ::cereal::internal::ConstraintDescription& operator=(::cereal::internal::ConstraintDescription const&);
+#endif
 
-    MCNAPI ~ConstraintDescription();
+    MCNAPI ::cereal::internal::ConstraintDescription& operator=(::cereal::internal::ConstraintDescription&&);
+    // NOLINTEND
+
+public:
+    // prevent constructor by default
+    // NOLINTBEGIN
+#if defined(LL_PLAT_A)
+    ConstraintDescription& operator=(ConstraintDescription const&);
+#endif
     // NOLINTEND
 
 public:
     // constructor thunks
     // NOLINTBEGIN
-    MCNAPI void* $ctor(::cereal::internal::ConstraintDescription&&);
+    MCNAPI void* $constructor(::cereal::internal::ConstraintDescription const&);
 
-    MCNAPI void* $ctor(::cereal::internal::ConstraintDescription const&);
+    MCNAPI void* $constructor(::cereal::internal::ConstraintDescription&&);
     // NOLINTEND
 
 public:
     // destructor thunk
     // NOLINTBEGIN
-    MCNAPI void $dtor();
+    MCNAPI void $destructor();
     // NOLINTEND
 };
 

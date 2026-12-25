@@ -11,9 +11,9 @@ struct DropActionData {
 public:
     // member variables
     // NOLINTBEGIN
-    ::ll::TypedStorage<1, 1, uchar>                                   mAmount;
-    ::ll::TypedStorage<8, 40, ::ItemStackRequestCereal::SlotInfoData> mSource;
-    ::ll::TypedStorage<1, 1, bool>                                    mRandomly;
+    uchar                                  mAmount;
+    ::ItemStackRequestCereal::SlotInfoData mSource;
+    bool                                   mRandomly;
     // NOLINTEND
 };
 

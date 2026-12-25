@@ -5,9 +5,7 @@
 // auto generated inclusion list
 #include "mc/client/gui/screens/models/ContentFlags.h"
 #include "mc/client/gui/screens/models/ContentType.h"
-#include "mc/deps/core/file/PathBuffer.h"
 #include "mc/deps/core/resource/PackType.h"
-#include "mc/deps/core/threading/Async.h"
 #include "mc/deps/core/utility/NonOwnerPointer.h"
 
 // auto generated forward declare list
@@ -20,19 +18,23 @@ class IContentManagerContext;
 class IVersionedContentItemCollection;
 class Pack;
 class TaskGroup;
-struct ContentItem;
-struct ContentSource;
-struct InvalidPacksFilterGroup;
-struct PackContentItem;
-struct RealmPackManagerContentSource;
 namespace Bedrock::PubSub { class Subscription; }
+namespace Bedrock::Threading { template <typename T0> class Async; }
 namespace Core { class FilePathManager; }
+namespace Core { template <typename T0> class PathBuffer; }
 namespace Realms { struct Content; }
 namespace Realms { struct RealmId; }
 namespace StorageManager { class ContentItemProvider; }
 namespace StorageManager { class IContentHandler; }
 namespace StorageManager { class WorldConverter; }
 namespace mce { class UUID; }
+struct ContentItem;
+struct ContentSource;
+struct InvalidPacksFilterGroup;
+#if defined(LL_PLAT_C)
+struct PackContentItem;
+#endif
+struct RealmPackManagerContentSource;
 // clang-format on
 
 class IContentManager {
@@ -42,7 +44,9 @@ public:
 
     using ContentItemPtr = ::std::shared_ptr<::ContentItem>;
 
+#if defined(LL_PLAT_C)
     using PackContentItemPtr = ::std::shared_ptr<::PackContentItem>;
+#endif
 
 public:
     // virtual functions
@@ -56,7 +60,13 @@ public:
     virtual ::ContentSource*
     loadContentForLevel(::std::string const& levelId, ::mce::UUID const& premiumTemplateId) = 0;
 
+#if defined(LL_PLAT_C)
+    virtual ::ContentSource* loadContentForRealm(int64 realmId) = 0;
+#endif
+
+#if defined(LL_PLAT_A)
     virtual ::ContentSource* loadContentForRealm(int64 const realmId) = 0;
+#endif
 
     virtual ::std::unique_ptr<::ContentSource>
     loadContentForRealmsWorld(::Realms::RealmId realmId, ::std::vector<::Realms::Content> const& servicePackData) = 0;
@@ -144,7 +154,13 @@ public:
 
     virtual ::Bedrock::PubSub::Subscription refreshContentCatalogPackSource(::std::function<void()>&& callback) = 0;
 
+#if defined(LL_PLAT_C)
+    virtual void onRealmsReset(::Realms::RealmId realmsId) = 0;
+#endif
+
+#if defined(LL_PLAT_A)
     virtual void onRealmsReset(::Realms::RealmId const realmsId) = 0;
+#endif
 
     virtual ::Bedrock::NotNullNonOwnerPtr<::Core::FilePathManager> getFilePathManager() = 0;
 

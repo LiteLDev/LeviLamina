@@ -4,7 +4,9 @@
 
 // auto generated inclusion list
 #include "mc/deps/input/InputMode.h"
+#if !defined(LL_PLAT_S)
 #include "mc/deps/shared_types/legacy/Side.h"
+#endif
 #include "mc/input/NewInteractionModel.h"
 #include "mc/world/actor/Actor.h"
 #include "mc/world/actor/ActorInitializationMethod.h"
@@ -25,14 +27,10 @@ class Boat : public ::Actor {
 public:
     // member variables
     // NOLINTBEGIN
-    ::ll::TypedStorage<4, 4, float> mBubbleMultiplier;
-    ::ll::TypedStorage<4, 4, float> mBubbleAngle;
-    ::ll::TypedStorage<4, 4, float> mBubbleAngleOld;
+    float mBubbleMultiplier;
+    float mBubbleAngle;
+    float mBubbleAngleOld;
     // NOLINTEND
-
-public:
-    // prevent constructor by default
-    Boat();
 
 public:
     // virtual functions
@@ -60,6 +58,8 @@ public:
 
     virtual ::ActorHurtResult
     _hurt(::ActorDamageSource const& source, float damage, ::HurtParameters const&) /*override*/;
+
+    virtual ~Boat() /*override*/ = default;
     // NOLINTEND
 
 public:
@@ -71,19 +71,33 @@ public:
         ::EntityContext&                   entityContext
     );
 
-#ifdef LL_PLAT_C
+#if defined(LL_PLAT_A)
+    MCNAPI float getBubbleAngle(float const a) const;
+#endif
+
+#if !defined(LL_PLAT_S)
     MCNAPI ::std::string getExitText(bool isPocket) const;
 
     MCNAPI float getRowingTime(::SharedTypes::Side side, float alpha) const;
 #endif
 
     MCNAPI uchar getWoodID() const;
+
+#if defined(LL_PLAT_A)
+    MCNAPI void postNormalTick();
+#endif
+    // NOLINTEND
+
+public:
+    // prevent constructor by default
+    // NOLINTBEGIN
+    Boat();
     // NOLINTEND
 
 public:
     // constructor thunks
     // NOLINTBEGIN
-    MCNAPI void* $ctor(
+    MCNAPI void* $constructor(
         ::ActorDefinitionGroup*            definitions,
         ::ActorDefinitionIdentifier const& definitionName,
         ::EntityContext&                   entityContext
@@ -99,7 +113,7 @@ public:
 
     MCNAPI void $destroy(::Actor* source);
 
-    MCAPI void $normalTick();
+    LL_PLATVAL_CA(MCAPI, MCNAPI) void $normalTick();
 
     MCNAPI float $getShadowRadius() const;
 
@@ -114,7 +128,13 @@ public:
     MCNAPI bool $isInvulnerableTo(::ActorDamageSource const& source) const;
 
     MCNAPI ::ActorHurtResult $_hurt(::ActorDamageSource const& source, float damage, ::HurtParameters const&);
+    // NOLINTEND
 
-
+public:
+    // vftables
+    // NOLINTBEGIN
+#if defined(LL_PLAT_A)
+    MCNAPI static void** $vftable();
+#endif
     // NOLINTEND
 };

@@ -19,17 +19,10 @@ struct ScriptExplosionStartedAfterEventIntermediateData {
 public:
     // member variables
     // NOLINTBEGIN
-    ::ll::TypedStorage<8, 8, ::Dimension&>                                                mDimension;
-    ::ll::TypedStorage<8, 24, ::std::vector<::BlockPos>>                                  mBlocks;
-    ::ll::TypedStorage<8, 104, ::std::optional<::ScriptModuleMinecraft::ScriptActorData>> mSource;
+    ::Dimension&                                              mDimension;
+    ::std::vector<::BlockPos>                                 mBlocks;
+    ::std::optional<::ScriptModuleMinecraft::ScriptActorData> mSource;
     // NOLINTEND
-
-public:
-    // prevent constructor by default
-    ScriptExplosionStartedAfterEventIntermediateData&
-    operator=(ScriptExplosionStartedAfterEventIntermediateData const&);
-    ScriptExplosionStartedAfterEventIntermediateData(ScriptExplosionStartedAfterEventIntermediateData const&);
-    ScriptExplosionStartedAfterEventIntermediateData();
 
 public:
     // member functions
@@ -39,9 +32,17 @@ public:
     // NOLINTEND
 
 public:
+    // prevent constructor by default
+    // NOLINTBEGIN
+    ScriptExplosionStartedAfterEventIntermediateData&
+    operator=(ScriptExplosionStartedAfterEventIntermediateData const&);
+    ScriptExplosionStartedAfterEventIntermediateData();
+    // NOLINTEND
+
+public:
     // constructor thunks
     // NOLINTBEGIN
-    MCNAPI void* $ctor(::ExplosionStartedEvent const& eventData, ::Actor const* source);
+    MCNAPI void* $constructor(::ExplosionStartedEvent const& eventData, ::Actor const* source);
     // NOLINTEND
 };
 

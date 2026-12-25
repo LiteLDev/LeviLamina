@@ -10,7 +10,7 @@ struct BeforeWatchdogTerminateEvent {
 public:
     // member variables
     // NOLINTBEGIN
-    ::ll::TypedStorage<8, 16, ::Scripting::WeakLifetimeScope> mScope;
-    ::ll::TypedStorage<4, 4, ::WatchdogTerminateReason>       mWatchdogTerminateReason;
+    ::Scripting::WeakLifetimeScope mScope;
+    ::WatchdogTerminateReason      mWatchdogTerminateReason;
     // NOLINTEND
 };

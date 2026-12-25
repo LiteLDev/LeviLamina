@@ -11,10 +11,36 @@ struct NetworkWorldActivity {
 public:
     // member variables
     // NOLINTBEGIN
-    ::ll::TypedStorage<8, 96, ::OreUI::AllowListPath> imagePath;
-    ::ll::TypedStorage<8, 32, ::std::string>          title;
-    ::ll::TypedStorage<8, 32, ::std::string>          subtitle;
-    ::ll::TypedStorage<8, 32, ::std::string>          description;
+    ::OreUI::AllowListPath imagePath;
+    ::std::string          title;
+    ::std::string          subtitle;
+    ::std::string          description;
+    // NOLINTEND
+
+public:
+    // member functions
+    // NOLINTBEGIN
+    MCNAPI NetworkWorldActivity(::OreUI::NetworkWorldActivity const&);
+
+    MCNAPI ~NetworkWorldActivity();
+    // NOLINTEND
+
+public:
+    // prevent constructor by default
+    // NOLINTBEGIN
+    NetworkWorldActivity& operator=(NetworkWorldActivity const&);
+    // NOLINTEND
+
+public:
+    // constructor thunks
+    // NOLINTBEGIN
+    MCNAPI void* $constructor(::OreUI::NetworkWorldActivity const&);
+    // NOLINTEND
+
+public:
+    // destructor thunk
+    // NOLINTBEGIN
+    MCNAPI void $destructor();
     // NOLINTEND
 };
 

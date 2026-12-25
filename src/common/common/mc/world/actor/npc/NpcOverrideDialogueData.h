@@ -3,30 +3,33 @@
 #include "mc/_HeaderOutputPredefine.h"
 
 // auto generated inclusion list
+#include "mc/deps/ecs/WeakEntityRef.h"
+#include "mc/deps/ecs/gamerefs_entity/GameRefsEntity.h"
+#include "mc/deps/game_refs/WeakRef.h"
+#include "mc/server/commands/CurrentCmdVersion.h"
+#include "mc/world/actor/npc/ActionContainer.h"
+#include "mc/world/actor/npc/ActionValue.h"
+#include "mc/world/actor/npc/Button.h"
+#include "mc/world/actor/npc/CommandAction.h"
 #include "mc/world/actor/npc/INpcDialogueData.h"
 #include "mc/world/actor/npc/NPCDialogueData.h"
+#include "mc/world/actor/npc/StoredCommand.h"
+#include "mc/world/actor/npc/UrlAction.h"
+#include "mc/world/actor/npc/action_mode/Enum.h"
 
 // auto generated forward declare list
 // clang-format off
 class Actor;
 struct ActorUniqueID;
-namespace npc { struct ActionContainer; }
 // clang-format on
 
 struct NpcOverrideDialogueData : public ::INpcDialogueData {
 public:
     // member variables
     // NOLINTBEGIN
-    ::ll::TypedStorage<8, 176, ::NPCDialogueData> mData;
+    ::NPCDialogueData mData;
     // NOLINTEND
 
-#ifdef LL_PLAT_S
-#else // LL_PLAT_C
-public:
-    // prevent constructor by default
-    NpcOverrideDialogueData();
-
-#endif
 public:
     // virtual functions
     // NOLINTBEGIN
@@ -47,28 +50,54 @@ public:
     virtual ::Actor* getActor() /*override*/;
 
     virtual ::Actor const* getActor() const /*override*/;
+
+#if !defined(LL_PLAT_S)
+    virtual ~NpcOverrideDialogueData() /*override*/ = default;
+#endif
     // NOLINTEND
 
 public:
     // member functions
     // NOLINTBEGIN
-#ifdef LL_PLAT_C
+#if !defined(LL_PLAT_S)
     MCNAPI explicit NpcOverrideDialogueData(::NPCDialogueData&& overrideData);
 #endif
     // NOLINTEND
 
 public:
+    // special member functions without symbols
+    // NOLINTBEGIN
+#if defined(LL_PLAT_S)
+    explicit NpcOverrideDialogueData(::NPCDialogueData&& overrideData);
+#endif
+    // NOLINTEND
+
+public:
+    // prevent constructor by default
+    // NOLINTBEGIN
+    NpcOverrideDialogueData();
+    // NOLINTEND
+
+public:
     // constructor thunks
     // NOLINTBEGIN
-#ifdef LL_PLAT_C
-    MCNAPI void* $ctor(::NPCDialogueData&& overrideData);
+#if !defined(LL_PLAT_S)
+    MCNAPI void* $constructor(::NPCDialogueData&& overrideData);
+#endif
+    // NOLINTEND
+
+public:
+    // destructor thunk
+    // NOLINTBEGIN
+#if defined(LL_PLAT_A)
+    MCNAPI void $destructor();
 #endif
     // NOLINTEND
 
 public:
     // virtual function thunks
     // NOLINTBEGIN
-#ifdef LL_PLAT_C
+#if !defined(LL_PLAT_S)
     MCNAPI ::std::string const& $getDialogueText() const;
 
     MCNAPI ::std::string const& $getSceneName() const;
@@ -87,13 +116,13 @@ public:
 
     MCNAPI ::Actor const* $getActor() const;
 #endif
-
-
     // NOLINTEND
 
 public:
     // vftables
     // NOLINTBEGIN
+#if !defined(LL_PLAT_S)
     MCNAPI static void** $vftable();
+#endif
     // NOLINTEND
 };

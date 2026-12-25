@@ -15,9 +15,9 @@ class BlockTickConfigurationComponentDescription : public ::BlockComponentDescri
 public:
     // member variables
     // NOLINTBEGIN
-    ::ll::TypedStorage<4, 4, uint> mDelayIntervalMinTicks;
-    ::ll::TypedStorage<4, 4, uint> mDelayIntervalMaxTicks;
-    ::ll::TypedStorage<1, 1, bool> mLooping;
+    uint mDelayIntervalMinTicks;
+    uint mDelayIntervalMaxTicks;
+    bool mLooping;
     // NOLINTEND
 
 public:
@@ -26,6 +26,8 @@ public:
     virtual ::std::string const& getName() const /*override*/;
 
     virtual void initializeComponent(::BlockComponentStorage& blockComponentStorage) const /*override*/;
+
+    virtual ~BlockTickConfigurationComponentDescription() /*override*/ = default;
     // NOLINTEND
 
 public:
@@ -46,8 +48,6 @@ public:
     MCNAPI ::std::string const& $getName() const;
 
     MCNAPI void $initializeComponent(::BlockComponentStorage& blockComponentStorage) const;
-
-
     // NOLINTEND
 
 public:

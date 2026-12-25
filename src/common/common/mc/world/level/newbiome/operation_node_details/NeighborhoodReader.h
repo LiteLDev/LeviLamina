@@ -4,7 +4,7 @@
 
 namespace OperationNodeDetails {
 
-template <typename T0, int T1, int T2>
+template <typename T0, uint T1, uint T2>
 struct NeighborhoodReader {};
 
 } // namespace OperationNodeDetails

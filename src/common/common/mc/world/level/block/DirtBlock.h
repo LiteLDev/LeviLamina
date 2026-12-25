@@ -16,6 +16,7 @@ class BlockActor;
 class BlockPos;
 class BlockSource;
 class Experiments;
+class HashedString;
 class ItemInstance;
 class ItemStack;
 namespace BlockEvents { class BlockPlayerInteractEvent; }
@@ -26,12 +27,8 @@ class DirtBlock : public ::BlockType {
 public:
     // member variables
     // NOLINTBEGIN
-    ::ll::TypedStorage<8, 176, ::BlockDescriptor> mBlockToTillInto;
+    ::BlockDescriptor mBlockToTillInto;
     // NOLINTEND
-
-public:
-    // prevent constructor by default
-    DirtBlock();
 
 public:
     // virtual functions
@@ -61,20 +58,53 @@ public:
         /*override*/;
 
     virtual void _addHardCodedBlockComponents(::Experiments const& experiments) /*override*/;
+
+    virtual ~DirtBlock() /*override*/ = default;
     // NOLINTEND
 
 public:
     // member functions
     // NOLINTBEGIN
-    MCAPI DirtBlock(::std::string const& nameId, int id, ::BlockDescriptor blockToTillInto);
+    LL_PLATVAL_CA(MCAPI, MCNAPI) DirtBlock(::std::string const& nameId, int id, ::BlockDescriptor blockToTillInto);
+
+#if defined(LL_PLAT_A)
+    MCNAPI DirtBlock(::std::string const& nameId, int id, ::HashedString const& blockToTillInto);
+#endif
 
     MCNAPI void use(::BlockEvents::BlockPlayerInteractEvent& eventData) const;
     // NOLINTEND
 
 public:
+    // special member functions without symbols
+    // NOLINTBEGIN
+#if !defined(LL_PLAT_A)
+    DirtBlock(::std::string const& nameId, int id, ::HashedString const& blockToTillInto);
+#endif
+    // NOLINTEND
+
+public:
+    // prevent constructor by default
+    // NOLINTBEGIN
+    DirtBlock();
+    // NOLINTEND
+
+public:
     // constructor thunks
     // NOLINTBEGIN
-    MCAPI void* $ctor(::std::string const& nameId, int id, ::BlockDescriptor blockToTillInto);
+    LL_PLATVAL_CA(MCAPI, MCNAPI)
+    void* $constructor(::std::string const& nameId, int id, ::BlockDescriptor blockToTillInto);
+
+#if defined(LL_PLAT_A)
+    MCNAPI void* $constructor(::std::string const& nameId, int id, ::HashedString const& blockToTillInto);
+#endif
+    // NOLINTEND
+
+public:
+    // destructor thunk
+    // NOLINTBEGIN
+#if defined(LL_PLAT_A)
+    MCNAPI void $destructor();
+#endif
     // NOLINTEND
 
 public:
@@ -89,7 +119,7 @@ public:
 
     MCNAPI bool $canBeFertilized(::BlockSource& region, ::BlockPos const& pos, ::Block const& aboveBlock) const;
 
-    MCFOLD bool $canBeOriginalSurface(bool) const;
+    LL_PLATVAL_CA(MCFOLD, MCNAPI) bool $canBeOriginalSurface(bool) const;
 
     MCNAPI bool $tryToTill(
         ::BlockSource&    region,
@@ -99,11 +129,12 @@ public:
         ::HandSlot        handSlot
     ) const;
 
-    MCFOLD ::mce::Color $getMapColor(::BlockSource& region, ::BlockPos const& pos, ::Block const& block) const;
+    LL_PLATVAL_CA(
+        MCFOLD,
+        MCNAPI
+    )::mce::Color $getMapColor(::BlockSource& region, ::BlockPos const& pos, ::Block const& block) const;
 
-    MCFOLD void $_addHardCodedBlockComponents(::Experiments const& experiments);
-
-
+    LL_PLATVAL_CA(MCFOLD, MCNAPI) void $_addHardCodedBlockComponents(::Experiments const& experiments);
     // NOLINTEND
 
 public:

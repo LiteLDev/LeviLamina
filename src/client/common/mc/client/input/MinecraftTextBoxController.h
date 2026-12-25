@@ -9,34 +9,62 @@
 // clang-format off
 class IGamefaceTextInputProxy;
 class IMinecraftGame;
-struct TextBoxStateChange;
 namespace OreUI { class OreUISystem; }
+struct TextBoxStateChange;
 // clang-format on
 
 class MinecraftTextBoxController : public ::ITextBoxController {
 public:
     // member variables
     // NOLINTBEGIN
-    ::ll::TypedStorage<8, 8, ::IMinecraftGame&>     mMinecraftGame;
-    ::ll::TypedStorage<8, 8, ::OreUI::OreUISystem*> mOreUISystem;
+    ::IMinecraftGame&     mMinecraftGame;
+    ::OreUI::OreUISystem* mOreUISystem;
     // NOLINTEND
-
-public:
-    // prevent constructor by default
-    MinecraftTextBoxController& operator=(MinecraftTextBoxController const&);
-    MinecraftTextBoxController(MinecraftTextBoxController const&);
-    MinecraftTextBoxController();
 
 public:
     // virtual functions
     // NOLINTBEGIN
-    virtual ~MinecraftTextBoxController() /*override*/ = default;
+    virtual ~MinecraftTextBoxController() /*override*/;
 
     virtual void setTextBoxState(int controllerId, ::TextBoxStateChange const& stateChange) /*override*/;
 
     virtual void onKeyboardDismissed(int controllerId) /*override*/;
 
     virtual ::std::unique_ptr<::IGamefaceTextInputProxy> getTextInputProxy() /*override*/;
+    // NOLINTEND
+
+public:
+    // member functions
+    // NOLINTBEGIN
+#if defined(LL_PLAT_A)
+    MCNAPI explicit MinecraftTextBoxController(::IMinecraftGame& minecraftGame);
+
+    MCNAPI void onOreUIInitialized(::OreUI::OreUISystem* oreUISystem);
+#endif
+    // NOLINTEND
+
+public:
+    // special member functions without symbols
+    // NOLINTBEGIN
+#if defined(LL_PLAT_C)
+    explicit MinecraftTextBoxController(::IMinecraftGame& minecraftGame);
+#endif
+    // NOLINTEND
+
+public:
+    // prevent constructor by default
+    // NOLINTBEGIN
+    MinecraftTextBoxController& operator=(MinecraftTextBoxController const&);
+    MinecraftTextBoxController();
+    MinecraftTextBoxController(MinecraftTextBoxController const&);
+    // NOLINTEND
+
+public:
+    // constructor thunks
+    // NOLINTBEGIN
+#if defined(LL_PLAT_A)
+    MCNAPI void* $constructor(::IMinecraftGame& minecraftGame);
+#endif
     // NOLINTEND
 
 public:

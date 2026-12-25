@@ -11,7 +11,7 @@ struct HoverScreenEventData {
 public:
     // member variables
     // NOLINTBEGIN
-    ::ll::TypedStorage<8, 8, ::UIPropertyBag*> properties;
-    ::ll::TypedStorage<1, 1, bool>             hover;
+    ::UIPropertyBag* properties;
+    bool             hover;
     // NOLINTEND
 };

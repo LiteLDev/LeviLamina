@@ -9,27 +9,23 @@ struct ResolvedItemIconInfo {
 public:
     // member variables
     // NOLINTBEGIN
-    ::ll::TypedStorage<8, 32, ::std::string>     mIconName;
-    ::ll::TypedStorage<4, 4, int>                mIconFrame;
-    ::ll::TypedStorage<4, 4, ::ItemIconInfoType> mIconType;
-    ::ll::TypedStorage<4, 4, uint>               mRuntimeBlockID;
-    ::ll::TypedStorage<4, 4, float>              mU0;
-    ::ll::TypedStorage<4, 4, float>              mV0;
-    ::ll::TypedStorage<4, 4, float>              mU1;
-    ::ll::TypedStorage<4, 4, float>              mV1;
-    ::ll::TypedStorage<2, 2, ushort>             mTexSizeW;
-    ::ll::TypedStorage<2, 2, ushort>             mTexSizeH;
+    ::std::string      mIconName;
+    int                mIconFrame;
+    ::ItemIconInfoType mIconType;
+    uint               mRuntimeBlockID;
+    float              mU0;
+    float              mV0;
+    float              mU1;
+    float              mV1;
+    ushort             mTexSizeW;
+    ushort             mTexSizeH;
     // NOLINTEND
-
-public:
-    // prevent constructor by default
-    ResolvedItemIconInfo();
 
 public:
     // member functions
     // NOLINTBEGIN
-#ifdef LL_PLAT_C
-    MCNAPI ResolvedItemIconInfo(::std::string const& name, int frame, ::ItemIconInfoType type);
+#if defined(LL_PLAT_A)
+    MCNAPI ResolvedItemIconInfo();
 #endif
 
     MCNAPI ResolvedItemIconInfo(
@@ -42,23 +38,59 @@ public:
         ushort               texSizeH
     );
 
+#if !defined(LL_PLAT_S)
+    MCNAPI ResolvedItemIconInfo(::std::string const& name, int frame, ::ItemIconInfoType type);
+#endif
+
+#if defined(LL_PLAT_A)
+    MCNAPI ResolvedItemIconInfo(uint legacyID, int frame);
+#endif
+
+#if !defined(LL_PLAT_A)
     MCAPI ~ResolvedItemIconInfo();
+#endif
+    // NOLINTEND
+
+public:
+    // special member functions without symbols
+    // NOLINTBEGIN
+#if !defined(LL_PLAT_A)
+    ResolvedItemIconInfo() = default;
+#endif
+
+#if defined(LL_PLAT_S)
+    ResolvedItemIconInfo(::std::string const& name, int frame, ::ItemIconInfoType type);
+#endif
+
+#if !defined(LL_PLAT_A)
+    ResolvedItemIconInfo(uint legacyID, int frame);
+#endif
     // NOLINTEND
 
 public:
     // constructor thunks
     // NOLINTBEGIN
-#ifdef LL_PLAT_C
-    MCNAPI void* $ctor(::std::string const& name, int frame, ::ItemIconInfoType type);
+#if defined(LL_PLAT_A)
+    MCNAPI void* $constructor();
 #endif
 
     MCNAPI void*
-    $ctor(::std::string const& name, float u0, float u1, float v0, float v1, ushort texSizeW, ushort texSizeH);
+    $constructor(::std::string const& name, float u0, float u1, float v0, float v1, ushort texSizeW, ushort texSizeH);
+
+#if !defined(LL_PLAT_S)
+    MCNAPI void* $constructor(::std::string const& name, int frame, ::ItemIconInfoType type);
+#endif
+
+#if defined(LL_PLAT_A)
+    MCNAPI void* $constructor(uint legacyID, int frame);
+#endif
     // NOLINTEND
 
 public:
     // destructor thunk
     // NOLINTBEGIN
-    MCFOLD void $dtor();
+#if !defined(LL_PLAT_A)
+    MCFOLD void $destructor();
+#endif
     // NOLINTEND
 };

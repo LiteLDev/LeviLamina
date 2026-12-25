@@ -3,17 +3,20 @@
 #include "mc/_HeaderOutputPredefine.h"
 
 // auto generated inclusion list
-#include "mc/external/webrtc/ArrayView.h"
-#include "mc/external/webrtc/BufferT.h"
 #include "mc/external/webrtc/DtlsTransportInternal.h"
 #include "mc/external/webrtc/DtlsTransportState.h"
+#if defined(LL_PLAT_A)
+#include "mc/external/webrtc/SSLHandshakeError.h"
+#endif
 #include "mc/external/webrtc/SSLProtocolVersion.h"
 #include "mc/external/webrtc/SSLRole.h"
 #include "mc/external/webrtc/Socket.h"
-#include "mc/external/webrtc/scoped_refptr.h"
 
 // auto generated forward declare list
 // clang-format off
+#if defined(LL_PLAT_A)
+namespace absl { template <typename T0> class AnyInvocable; }
+#endif
 namespace webrtc { class Environment; }
 namespace webrtc { class IceTransportInternal; }
 namespace webrtc { class PacketTransportInternal; }
@@ -25,6 +28,9 @@ namespace webrtc { struct AsyncSocketPacketOptions; }
 namespace webrtc { struct CryptoOptions; }
 namespace webrtc { struct NetworkRoute; }
 namespace webrtc { struct SentPacketInfo; }
+namespace webrtc { template <typename T0, ::std::ptrdiff_t T1> class ArrayView; }
+namespace webrtc { template <typename T0, bool T1> class BufferT; }
+namespace webrtc { template <typename T0> class scoped_refptr; }
 // clang-format on
 
 namespace webrtc {
@@ -33,37 +39,37 @@ class DtlsTransportInternalImpl : public ::webrtc::DtlsTransportInternal {
 public:
     // member variables
     // NOLINTBEGIN
-    ::ll::UntypedStorage<8, 40>  mUnk342014;
-    ::ll::UntypedStorage<1, 1>   mUnkedcf73;
-    ::ll::UntypedStorage<4, 4>   mUnkb4a5ba;
-    ::ll::UntypedStorage<4, 4>   mUnkb10099;
-    ::ll::UntypedStorage<8, 8>   mUnkb402b5;
-    ::ll::UntypedStorage<8, 8>   mUnkb5dfdc;
-    ::ll::UntypedStorage<8, 8>   mUnkb64988;
-    ::ll::UntypedStorage<8, 24>  mUnka268e2;
-    ::ll::UntypedStorage<8, 24>  mUnkbad7b5;
-    ::ll::UntypedStorage<1, 1>   mUnk61f12c;
-    ::ll::UntypedStorage<8, 8>   mUnk2fa59b;
-    ::ll::UntypedStorage<4, 8>   mUnk80f641;
-    ::ll::UntypedStorage<4, 4>   mUnkf569d1;
-    ::ll::UntypedStorage<8, 24>  mUnk361dd3;
-    ::ll::UntypedStorage<8, 32>  mUnk259bb0;
-    ::ll::UntypedStorage<8, 32>  mUnk5ee899;
-    ::ll::UntypedStorage<1, 1>   mUnk768f4a;
-    ::ll::UntypedStorage<1, 1>   mUnk4c5992;
-    ::ll::UntypedStorage<1, 1>   mUnk79e211;
-    ::ll::UntypedStorage<1, 1>   mUnk777113;
-    ::ll::UntypedStorage<8, 136> mUnk778eff;
-    ::ll::UntypedStorage<8, 32>  mUnk30e56d;
-    ::ll::UntypedStorage<1, 1>   mUnk46fbb3;
-    ::ll::UntypedStorage<8, 8>   mUnk870ef6;
+    ::ll::UntypedStorage<8, 40> mUnk235f28;
+#if !defined(LL_PLAT_A)
+    ::ll::UntypedStorage<1, 1> mUnk3d2abd;
+#endif
+#if defined(LL_PLAT_A)
+    LL_NO_UNIQUE_ADDRESS struct {
+    } mUnk3d2abd;
+#endif
+    ::ll::UntypedStorage<4, 4>                                          mUnke3877d;
+    ::ll::UntypedStorage<4, 4>                                          mUnkf85b08;
+    ::ll::UntypedStorage<8, 8>                                          mUnkafb9f7;
+    ::ll::UntypedStorage<8, 8>                                          mUnkb26a84;
+    ::ll::UntypedStorage<8, 8>                                          mUnk4aa3bb;
+    ::ll::UntypedStorage<8, 24>                                         mUnk8aaedc;
+    ::ll::UntypedStorage<8, 24>                                         mUnk5229eb;
+    ::ll::UntypedStorage<1, 1>                                          mUnk61f12c;
+    ::ll::UntypedStorage<8, 8>                                          mUnk3a8d3b;
+    ::ll::UntypedStorage<4, 8>                                          mUnk591a5b;
+    ::ll::UntypedStorage<4, 4>                                          mUnkb46293;
+    ::ll::UntypedStorage<8, 24>                                         mUnkfc9c99;
+    ::ll::UntypedStorage<8, LL_PLATVAL_CA(32, 24)>                      mUnk9b73b3;
+    ::ll::UntypedStorage<8, 32>                                         mUnkeef2cb;
+    ::ll::UntypedStorage<1, 1>                                          mUnk768f4a;
+    ::ll::UntypedStorage<1, 1>                                          mUnk4c5992;
+    ::ll::UntypedStorage<1, 1>                                          mUnk79e211;
+    ::ll::UntypedStorage<1, 1>                                          mUnk777113;
+    ::ll::UntypedStorage<LL_PLATVAL_CA(8, 16), LL_PLATVAL_CA(136, 144)> mUnka9963c;
+    ::ll::UntypedStorage<LL_PLATVAL_CA(8, 16), 32>                      mUnkaeb173;
+    ::ll::UntypedStorage<1, 1>                                          mUnk46fbb3;
+    ::ll::UntypedStorage<8, 8>                                          mUnk92255b;
     // NOLINTEND
-
-public:
-    // prevent constructor by default
-    DtlsTransportInternalImpl& operator=(DtlsTransportInternalImpl const&);
-    DtlsTransportInternalImpl(DtlsTransportInternalImpl const&);
-    DtlsTransportInternalImpl();
 
 public:
     // virtual functions
@@ -137,10 +143,6 @@ public:
 public:
     // member functions
     // NOLINTBEGIN
-    MCNAPI void ConfigureHandshakeTimeout();
-
-    MCNAPI void ConnectToIceTransport();
-
     MCNAPI DtlsTransportInternalImpl(
         ::webrtc::Environment const&    env,
         ::webrtc::IceTransportInternal* ice_transport,
@@ -148,11 +150,31 @@ public:
         ::webrtc::SSLProtocolVersion    max_version
     );
 
+    MCNAPI void ConfigureHandshakeTimeout();
+
+    MCNAPI void ConnectToIceTransport();
+
+#if defined(LL_PLAT_A)
+    MCNAPI int GetRetransmissionCount() const;
+
+    MCNAPI int GetStunDataCount() const;
+#endif
+
     MCNAPI bool HandleDtlsPacket(::webrtc::ArrayView<uchar const> payload);
+
+#if defined(LL_PLAT_A)
+    MCNAPI bool IsDtlsConnected();
+
+    MCNAPI bool IsDtlsPiggybackSupportedByPeer();
+#endif
 
     MCNAPI void MaybeStartDtls();
 
     MCNAPI void OnDtlsEvent(int sig, int err);
+
+#if defined(LL_PLAT_A)
+    MCNAPI void OnDtlsHandshakeError(::webrtc::SSLHandshakeError error);
+#endif
 
     MCNAPI void OnNetworkRouteChanged(::std::optional<::webrtc::NetworkRoute> network_route);
 
@@ -172,19 +194,47 @@ public:
 
     MCNAPI void PeriodicRetransmitDtlsPacketUntilDtlsConnected();
 
+#if defined(LL_PLAT_A)
+    MCNAPI void SetPiggybackDtlsDataCallback(
+        ::absl::AnyInvocable<void(::webrtc::PacketTransportInternal*, ::webrtc::ReceivedIpPacket const&)> callback
+    );
+#endif
+
     MCNAPI bool SetupDtls();
 
     MCNAPI ::std::string ToString() const;
 
+#if defined(LL_PLAT_A)
+    MCNAPI bool WasDtlsCompletedByPiggybacking();
+#endif
+
     MCNAPI void set_dtls_state(::webrtc::DtlsTransportState state);
+
+#if defined(LL_PLAT_A)
+    MCNAPI void set_receiving(bool receiving);
+#endif
 
     MCNAPI void set_writable(bool writable);
     // NOLINTEND
 
 public:
+    // special member functions without symbols
+    // NOLINTBEGIN
+    DtlsTransportInternalImpl(::webrtc::DtlsTransportInternalImpl const&) = default;
+
+    ::webrtc::DtlsTransportInternalImpl& operator=(::webrtc::DtlsTransportInternalImpl const&) = default;
+    // NOLINTEND
+
+public:
+    // prevent constructor by default
+    // NOLINTBEGIN
+    DtlsTransportInternalImpl();
+    // NOLINTEND
+
+public:
     // constructor thunks
     // NOLINTBEGIN
-    MCNAPI void* $ctor(
+    MCNAPI void* $constructor(
         ::webrtc::Environment const&    env,
         ::webrtc::IceTransportInternal* ice_transport,
         ::webrtc::CryptoOptions const&  crypto_options,
@@ -195,7 +245,7 @@ public:
 public:
     // destructor thunk
     // NOLINTBEGIN
-    MCNAPI void $dtor();
+    MCNAPI void $destructor();
     // NOLINTEND
 
 public:
@@ -257,8 +307,6 @@ public:
     MCNAPI ::std::optional<::webrtc::NetworkRoute> $network_route() const;
 
     MCNAPI int $SetOption(::webrtc::Socket::Option opt, int value);
-
-
     // NOLINTEND
 
 public:

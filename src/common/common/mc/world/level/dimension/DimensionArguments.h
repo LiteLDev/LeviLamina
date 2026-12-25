@@ -11,22 +11,22 @@ struct DimensionArguments {
 public:
     // member variables
     // NOLINTBEGIN
-    ::ll::TypedStorage<8, 80, ::DerivedDimensionArguments> mDerived;
-    ::ll::TypedStorage<4, 4, ::DimensionType>              mDimId;
-    ::ll::TypedStorage<2, 4, ::DimensionHeightRange>       mHeightRange;
-    ::ll::TypedStorage<8, 32, ::std::string>               mName;
-    ::ll::TypedStorage<8, 32, ::std::string>               mTypeId;
+    ::DerivedDimensionArguments mDerived;
+    ::DimensionType             mDimId;
+    ::DimensionHeightRange      mHeightRange;
+    ::std::string               mName;
+    ::std::string               mTypeId;
     // NOLINTEND
 
 public:
     // member functions
     // NOLINTBEGIN
-    MCAPI ~DimensionArguments();
+    LL_PLATVAL_CA(MCAPI, MCNAPI) ~DimensionArguments();
     // NOLINTEND
 
 public:
     // destructor thunk
     // NOLINTBEGIN
-    MCAPI void $dtor();
+    LL_PLATVAL_CA(MCAPI, MCNAPI) void $destructor();
     // NOLINTEND
 };

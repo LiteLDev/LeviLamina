@@ -17,21 +17,21 @@ struct PushableByEntityPreset {
 public:
     // member variables
     // NOLINTBEGIN
-    ::ll::TypedStorage<8, 232, ::SharedTypes::v1_21_20::FilterGroupData> mFilter;
-    ::ll::TypedStorage<1, 1, ::SharedTypes::PushMode>                    mPushMode;
-    ::ll::TypedStorage<1, 1, bool>                                       mRequireCollisionOverlap;
-    ::ll::TypedStorage<4, 4, float>                                      mStrengthMultiplier;
-    ::ll::TypedStorage<4, 4, float>                                      mMinDistance;
-    ::ll::TypedStorage<4, 4, float>                                      mMaxDistance;
-    ::ll::TypedStorage<4, 4, float>                                      mPushScaleSelf;
-    ::ll::TypedStorage<4, 4, float>                                      mPushScaleOther;
-    ::ll::TypedStorage<4, 4, float>                                      mKickSpeedScale;
-    ::ll::TypedStorage<4, 4, float>                                      mMinKickSpeed;
-    ::ll::TypedStorage<4, 4, float>                                      mMaxKickSpeed;
-    ::ll::TypedStorage<4, 4, float>                                      mVerticalKickMultiplier;
-    ::ll::TypedStorage<1, 1, bool>                                       mPlaySound;
-    ::ll::TypedStorage<4, 4, float>                                      mPlaySoundCooldownInSeconds;
-    ::ll::TypedStorage<4, 4, float>                                      mPlaySoundImpulseThreshold;
+    ::SharedTypes::v1_21_20::FilterGroupData mFilter;
+    ::SharedTypes::PushMode                  mPushMode;
+    bool                                     mRequireCollisionOverlap;
+    float                                    mStrengthMultiplier;
+    float                                    mMinDistance;
+    float                                    mMaxDistance;
+    float                                    mPushScaleSelf;
+    float                                    mPushScaleOther;
+    float                                    mKickSpeedScale;
+    float                                    mMinKickSpeed;
+    float                                    mMaxKickSpeed;
+    float                                    mVerticalKickMultiplier;
+    bool                                     mPlaySound;
+    float                                    mPlaySoundCooldownInSeconds;
+    float                                    mPlaySoundImpulseThreshold;
     // NOLINTEND
 
 public:

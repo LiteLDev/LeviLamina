@@ -12,15 +12,11 @@ struct PacketViolationWarningPacketPayload {
 public:
     // member variables
     // NOLINTBEGIN
-    ::ll::TypedStorage<4, 4, ::PacketViolationType>     mViolationType;
-    ::ll::TypedStorage<4, 4, ::PacketViolationSeverity> mViolationSeverity;
-    ::ll::TypedStorage<4, 4, ::MinecraftPacketIds>      mViolatingPacketId;
-    ::ll::TypedStorage<8, 32, ::std::string>            mViolationContext;
+    ::PacketViolationType     mViolationType;
+    ::PacketViolationSeverity mViolationSeverity;
+    ::MinecraftPacketIds      mViolatingPacketId;
+    ::std::string             mViolationContext;
     // NOLINTEND
-
-public:
-    // prevent constructor by default
-    PacketViolationWarningPacketPayload();
 
 public:
     // member functions
@@ -31,16 +27,61 @@ public:
         ::MinecraftPacketIds      violatingPacketId,
         ::std::string const&      violationContext
     );
+
+#if defined(LL_PLAT_A)
+    MCNAPI PacketViolationWarningPacketPayload(
+        ::PacketViolationSeverity violationSeverity,
+        ::PacketViolationType     violationType,
+        ::MinecraftPacketIds      violatingPacketId,
+        ::std::string const&      violationContext
+    );
+#endif
+
+#if !defined(LL_PLAT_A)
+    MCNAPI ~PacketViolationWarningPacketPayload();
+#endif
+    // NOLINTEND
+
+public:
+    // special member functions without symbols
+    // NOLINTBEGIN
+    PacketViolationWarningPacketPayload() = default;
+
+#if !defined(LL_PLAT_A)
+    PacketViolationWarningPacketPayload(
+        ::PacketViolationSeverity violationSeverity,
+        ::PacketViolationType     violationType,
+        ::MinecraftPacketIds      violatingPacketId,
+        ::std::string const&      violationContext
+    );
+#endif
     // NOLINTEND
 
 public:
     // constructor thunks
     // NOLINTBEGIN
-    MCNAPI void* $ctor(
+    MCNAPI void* $constructor(
         ::std::error_code const&  error_code,
         ::PacketViolationResponse violationResponse,
         ::MinecraftPacketIds      violatingPacketId,
         ::std::string const&      violationContext
     );
+
+#if defined(LL_PLAT_A)
+    MCNAPI void* $constructor(
+        ::PacketViolationSeverity violationSeverity,
+        ::PacketViolationType     violationType,
+        ::MinecraftPacketIds      violatingPacketId,
+        ::std::string const&      violationContext
+    );
+#endif
+    // NOLINTEND
+
+public:
+    // destructor thunk
+    // NOLINTBEGIN
+#if !defined(LL_PLAT_A)
+    MCNAPI void $destructor();
+#endif
     // NOLINTEND
 };

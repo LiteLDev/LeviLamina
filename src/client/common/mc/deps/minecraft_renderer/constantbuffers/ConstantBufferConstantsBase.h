@@ -5,6 +5,9 @@
 // auto generated forward declare list
 // clang-format off
 namespace mce { class ConstantBufferContainer; }
+#if defined(LL_PLAT_A)
+namespace mce::AlignmentHelper { template <typename T0, uint64 T1> class AlignmentAllocator; }
+#endif
 // clang-format on
 
 namespace mce {
@@ -13,15 +16,67 @@ class ConstantBufferConstantsBase {
 public:
     // member variables
     // NOLINTBEGIN
-    ::ll::TypedStorage<8, 8, ::mce::ConstantBufferContainer*> constantBuffer;
+    ::mce::ConstantBufferContainer* constantBuffer;
     // NOLINTEND
 
 public:
     // virtual functions
     // NOLINTBEGIN
+#if defined(LL_PLAT_C)
     virtual ~ConstantBufferConstantsBase() = default;
+#endif
+
+#if defined(LL_PLAT_A)
+    virtual ~ConstantBufferConstantsBase();
+#endif
 
     virtual void init() = 0;
+    // NOLINTEND
+
+public:
+    // member functions
+    // NOLINTBEGIN
+#if defined(LL_PLAT_A)
+    MCNAPI ConstantBufferConstantsBase();
+
+    MCNAPI ::std::vector<uchar, ::mce::AlignmentHelper::AlignmentAllocator<uchar, 16>> const& getBuffer() const;
+
+    MCNAPI void setFromBytes(
+        ::std::vector<uchar, ::mce::AlignmentHelper::AlignmentAllocator<uchar, 16>> const& constantBufferMemoryContainer
+    );
+#endif
+    // NOLINTEND
+
+public:
+    // special member functions without symbols
+    // NOLINTBEGIN
+#if defined(LL_PLAT_C)
+    ConstantBufferConstantsBase() = default;
+#endif
+    // NOLINTEND
+
+public:
+    // constructor thunks
+    // NOLINTBEGIN
+#if defined(LL_PLAT_A)
+    MCNAPI void* $constructor();
+#endif
+    // NOLINTEND
+
+public:
+    // destructor thunk
+    // NOLINTBEGIN
+#if defined(LL_PLAT_A)
+    MCNAPI void $destructor();
+#endif
+    // NOLINTEND
+
+public:
+    // vftables
+    // NOLINTBEGIN
+#if defined(LL_PLAT_A)
+    MCNAPI static void** $vftable();
+#endif
     // NOLINTEND
 };
 

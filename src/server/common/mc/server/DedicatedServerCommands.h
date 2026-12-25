@@ -13,8 +13,6 @@ class CommandRegistry;
 class DedicatedServer;
 class EditorAllowList;
 class IMinecraftApp;
-class Level;
-class LevelStorage;
 class Minecraft;
 struct ScriptSettings;
 // clang-format on
@@ -24,10 +22,8 @@ public:
     // static functions
     // NOLINTBEGIN
     MCAPI static void setupStandaloneServer(
-        ::Bedrock::NotNullNonOwnerPtr<::Minecraft> const& minecraft,
-        ::IMinecraftApp&                                  app,
-        ::Level&                                          level,
-        ::LevelStorage&,
+        ::Bedrock::NotNullNonOwnerPtr<::Minecraft> const&       minecraft,
+        ::IMinecraftApp&                                        app,
         ::DedicatedServer&                                      dedicatedServer,
         ::AllowListFile&                                        allowListFile,
         ::EditorAllowList&                                      editorAllowList,

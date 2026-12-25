@@ -5,11 +5,11 @@
 namespace webrtc {
 
 enum class RtpTransceiverDirection : int {
-    KSendRecv = 0,
-    KSendOnly = 1,
-    KRecvOnly = 2,
-    KInactive = 3,
-    KStopped  = 4,
+    kSendRecv = 0,
+    kSendOnly = 1,
+    kRecvOnly = 2,
+    kInactive = 3,
+    kStopped  = 4,
 };
 
 }

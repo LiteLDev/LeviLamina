@@ -13,7 +13,7 @@ struct BlockPlacementFilterComponent {
 public:
     // member variables
     // NOLINTBEGIN
-    ::ll::TypedStorage<8, 24, ::std::vector<::BlockPlacementCondition>> conditions;
+    ::std::vector<::BlockPlacementCondition> conditions;
     // NOLINTEND
 
 public:

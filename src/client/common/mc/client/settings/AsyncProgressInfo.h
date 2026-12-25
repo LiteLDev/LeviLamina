@@ -11,29 +11,35 @@ struct AsyncProgressInfo {
 public:
     // member variables
     // NOLINTBEGIN
-    ::ll::TypedStorage<8, 32, ::std::string>                                         mTitle;
-    ::ll::TypedStorage<8, 32, ::std::string>                                         mDescription;
-    ::ll::TypedStorage<8, 104, ::std::optional<::Settings::AsyncProgressCancelInfo>> mCancelInfo;
+    ::std::string                                        mTitle;
+    ::std::string                                        mDescription;
+    ::std::optional<::Settings::AsyncProgressCancelInfo> mCancelInfo;
     // NOLINTEND
-
-public:
-    // prevent constructor by default
-    AsyncProgressInfo& operator=(AsyncProgressInfo const&);
-    AsyncProgressInfo(AsyncProgressInfo const&);
-    AsyncProgressInfo();
 
 public:
     // member functions
     // NOLINTBEGIN
-    MCNAPI ::Settings::AsyncProgressInfo& operator=(::Settings::AsyncProgressInfo&&);
-
     MCNAPI ~AsyncProgressInfo();
+
+#if defined(LL_PLAT_C)
+    MCNAPI ::Settings::AsyncProgressInfo& operator=(::Settings::AsyncProgressInfo&&);
+#endif
+    // NOLINTEND
+
+public:
+    // prevent constructor by default
+    // NOLINTBEGIN
+#if defined(LL_PLAT_C)
+    AsyncProgressInfo& operator=(AsyncProgressInfo const&);
+    AsyncProgressInfo();
+    AsyncProgressInfo(AsyncProgressInfo const&);
+#endif
     // NOLINTEND
 
 public:
     // destructor thunk
     // NOLINTBEGIN
-    MCNAPI void $dtor();
+    MCNAPI void $destructor();
     // NOLINTEND
 };
 

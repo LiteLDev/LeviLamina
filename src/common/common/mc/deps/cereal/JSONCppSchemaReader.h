@@ -4,6 +4,14 @@
 
 // auto generated inclusion list
 #include "mc/deps/cereal/JSONCppSchemaReaderBase.h"
+#include "mc/deps/cereal/schema/SchemaReader.h"
+#if !defined(LL_PLAT_A)
+#include "mc/deps/cereal/schema/SerializationTraits.h"
+#endif
+#include "mc/deps/cereal/schema/SerializationTraitsSupport.h"
+#include "mc/deps/json/Value.h"
+#include "mc/deps/json/ValueConstIterator.h"
+#include "mc/deps/json/ValueIteratorBase.h"
 
 namespace cereal {
 
@@ -32,6 +40,40 @@ public:
     virtual bool _allowAsFloat() /*override*/;
 
     virtual bool _allowAsDouble() /*override*/;
+
+    virtual ~JSONCppSchemaReader() /*override*/ = default;
+    // NOLINTEND
+
+public:
+    // member functions
+    // NOLINTBEGIN
+#if defined(LL_PLAT_A)
+    MCNAPI explicit JSONCppSchemaReader(::std::reference_wrapper<::Json::Value const> value);
+#endif
+    // NOLINTEND
+
+public:
+    // special member functions without symbols
+    // NOLINTBEGIN
+    explicit JSONCppSchemaReader(::std::string_view data);
+
+#if !defined(LL_PLAT_A)
+    explicit JSONCppSchemaReader(::std::reference_wrapper<::Json::Value const> value);
+#endif
+    // NOLINTEND
+
+public:
+    // prevent constructor by default
+    // NOLINTBEGIN
+    JSONCppSchemaReader();
+    // NOLINTEND
+
+public:
+    // constructor thunks
+    // NOLINTBEGIN
+#if defined(LL_PLAT_A)
+    MCNAPI void* $constructor(::std::reference_wrapper<::Json::Value const> value);
+#endif
     // NOLINTEND
 
 public:
@@ -58,8 +100,6 @@ public:
     MCNAPI bool $_allowAsFloat();
 
     MCNAPI bool $_allowAsDouble();
-
-
     // NOLINTEND
 
 public:

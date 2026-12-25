@@ -5,9 +5,9 @@
 namespace webrtc {
 
 enum class SSLHandshakeError : int {
-    Unknown                 = 0,
-    IncompatibleCiphersuite = 1,
-    MaxValue                = 2,
+    UNKNOWN                  = 0,
+    INCOMPATIBLE_CIPHERSUITE = 1,
+    MAX_VALUE                = 2,
 };
 
 }

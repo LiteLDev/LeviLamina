@@ -18,13 +18,15 @@ class RatingObject : public ::OreUI::PropertyObject<::OreUI::RatingObject> {
 public:
     // member variables
     // NOLINTBEGIN
-    ::ll::TypedStorage<8, 184, ::OreUI::Property<::std::optional<double>, ::std::optional<double>>> mAverage;
-    ::ll::TypedStorage<8, 176, ::OreUI::Property<::std::optional<int>, ::std::optional<int>>>       mTotalCount;
+    ::OreUI::Property<::std::optional<double>, ::std::optional<double>> mAverage;
+    ::OreUI::Property<::std::optional<int>, ::std::optional<int>>       mTotalCount;
     // NOLINTEND
 
 public:
-    // prevent constructor by default
-    RatingObject();
+    // virtual functions
+    // NOLINTBEGIN
+    virtual ~RatingObject() /*override*/ = default;
+    // NOLINTEND
 
 public:
     // member functions
@@ -37,13 +39,33 @@ public:
     // NOLINTEND
 
 public:
+    // prevent constructor by default
+    // NOLINTBEGIN
+    RatingObject();
+    // NOLINTEND
+
+public:
     // constructor thunks
     // NOLINTBEGIN
-    MCNAPI void* $ctor(
+    MCNAPI void* $constructor(
         ::std::string const&                              name,
         ::OreUI::Detail::IPropertyObject*                 parent,
         ::Bedrock::Services::layout::model::Rating const& src
     );
+    // NOLINTEND
+
+public:
+    // destructor thunk
+    // NOLINTBEGIN
+    MCNAPI void $destructor();
+    // NOLINTEND
+
+public:
+    // vftables
+    // NOLINTBEGIN
+#if defined(LL_PLAT_A)
+    MCNAPI static void** $vftable();
+#endif
     // NOLINTEND
 };
 

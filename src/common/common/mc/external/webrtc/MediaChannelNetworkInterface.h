@@ -16,34 +16,43 @@ namespace webrtc {
 class MediaChannelNetworkInterface {
 public:
     // MediaChannelNetworkInterface inner types define
-    enum class SocketType : int {
-        Rtp  = 0,
-        Rtcp = 1,
+    enum class SocketType : LL_PLATVAL_CA(int, uint){
+        ST_RTP  = 0,
+        ST_RTCP = 1,
     };
 
 public:
     // virtual functions
     // NOLINTBEGIN
-    virtual bool SendPacket(::webrtc::CopyOnWriteBuffer* packet, ::webrtc::AsyncSocketPacketOptions const& options) = 0;
+    virtual bool SendPacket(::webrtc::CopyOnWriteBuffer*, ::webrtc::AsyncSocketPacketOptions const&) = 0;
 
-    virtual bool SendRtcp(::webrtc::CopyOnWriteBuffer* packet, ::webrtc::AsyncSocketPacketOptions const& options) = 0;
+    virtual bool SendRtcp(::webrtc::CopyOnWriteBuffer*, ::webrtc::AsyncSocketPacketOptions const&) = 0;
 
-    virtual int
-    SetOption(::webrtc::MediaChannelNetworkInterface::SocketType type, ::webrtc::Socket::Option opt, int value) = 0;
+    virtual int SetOption(::webrtc::MediaChannelNetworkInterface::SocketType, ::webrtc::Socket::Option, int) = 0;
 
+#if !defined(LL_PLAT_A)
     virtual ~MediaChannelNetworkInterface();
+#endif
+
+#if defined(LL_PLAT_A)
+    virtual ~MediaChannelNetworkInterface() = default;
+#endif
     // NOLINTEND
 
 public:
     // destructor thunk
     // NOLINTBEGIN
-    MCNAPI void $dtor();
+#if !defined(LL_PLAT_A)
+    MCNAPI void $destructor();
+#endif
     // NOLINTEND
 
 public:
     // vftables
     // NOLINTBEGIN
+#if !defined(LL_PLAT_A)
     MCNAPI static void** $vftable();
+#endif
     // NOLINTEND
 };
 

@@ -14,31 +14,43 @@ namespace ScriptModuleMinecraft {
 struct ScriptPackSettingChangeAfterEvent {
 public:
     // ScriptPackSettingChangeAfterEvent inner types define
+#if !defined(LL_PLAT_A)
     using QueueType = ::ScriptModuleMinecraft::ScriptPackSettingChangeIntermediateData;
+#endif
 
 public:
     // member variables
     // NOLINTBEGIN
-    ::ll::TypedStorage<8, 32, ::std::string>                                                            mSettingName;
-    ::ll::TypedStorage<8, 40, ::std::variant<float, bool, ::std::string, ::std::vector<::std::string>>> mSettingValue;
+    ::std::string                                                            mSettingName;
+    ::std::variant<float, bool, ::std::string, ::std::vector<::std::string>> mSettingValue;
     // NOLINTEND
-
-public:
-    // prevent constructor by default
-    ScriptPackSettingChangeAfterEvent& operator=(ScriptPackSettingChangeAfterEvent const&);
-    ScriptPackSettingChangeAfterEvent();
 
 public:
     // member functions
     // NOLINTBEGIN
-    MCNAPI ScriptPackSettingChangeAfterEvent(::ScriptModuleMinecraft::ScriptPackSettingChangeAfterEvent const&);
-
     MCNAPI ScriptPackSettingChangeAfterEvent(
         ::std::shared_ptr<::ScriptModuleMinecraft::ScriptPackSettingChangeIntermediateData> const& evtData,
         ::Scripting::WeakLifetimeScope const&
     );
 
+#if !defined(LL_PLAT_A)
+    MCNAPI ScriptPackSettingChangeAfterEvent(::ScriptModuleMinecraft::ScriptPackSettingChangeAfterEvent const&);
+
     MCNAPI ~ScriptPackSettingChangeAfterEvent();
+#endif
+    // NOLINTEND
+
+public:
+    // prevent constructor by default
+    // NOLINTBEGIN
+#if !defined(LL_PLAT_A)
+    ScriptPackSettingChangeAfterEvent& operator=(ScriptPackSettingChangeAfterEvent const&);
+    ScriptPackSettingChangeAfterEvent();
+#endif
+
+#if defined(LL_PLAT_A)
+    ScriptPackSettingChangeAfterEvent();
+#endif
     // NOLINTEND
 
 public:
@@ -50,18 +62,22 @@ public:
 public:
     // constructor thunks
     // NOLINTBEGIN
-    MCNAPI void* $ctor(::ScriptModuleMinecraft::ScriptPackSettingChangeAfterEvent const&);
-
-    MCNAPI void* $ctor(
+    MCNAPI void* $constructor(
         ::std::shared_ptr<::ScriptModuleMinecraft::ScriptPackSettingChangeIntermediateData> const& evtData,
         ::Scripting::WeakLifetimeScope const&
     );
+
+#if !defined(LL_PLAT_A)
+    MCNAPI void* $constructor(::ScriptModuleMinecraft::ScriptPackSettingChangeAfterEvent const&);
+#endif
     // NOLINTEND
 
 public:
     // destructor thunk
     // NOLINTBEGIN
-    MCNAPI void $dtor();
+#if !defined(LL_PLAT_A)
+    MCNAPI void $destructor();
+#endif
     // NOLINTEND
 };
 

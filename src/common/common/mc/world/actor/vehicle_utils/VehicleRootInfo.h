@@ -13,8 +13,8 @@ struct VehicleRootInfo {
 public:
     // member variables
     // NOLINTBEGIN
-    ::ll::TypedStorage<8, 8, ::Actor*> mVehicle;
-    ::ll::TypedStorage<4, 4, int>      mIterationCount;
+    ::Actor* mVehicle;
+    int      mIterationCount;
     // NOLINTEND
 };
 

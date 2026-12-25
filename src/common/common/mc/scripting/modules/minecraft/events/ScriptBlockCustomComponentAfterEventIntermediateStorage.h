@@ -17,19 +17,20 @@ struct ScriptBlockCustomComponentAfterEventIntermediateStorage {
 public:
     // member variables
     // NOLINTBEGIN
-    ::ll::TypedStorage<8, 8, ::Block const&>       mBlock;
-    ::ll::TypedStorage<4, 12, ::BlockPos const>    mPos;
-    ::ll::TypedStorage<8, 8, ::BlockSource const&> mRegion;
+    ::Block const&       mBlock;
+    ::BlockPos const     mPos;
+    ::BlockSource const& mRegion;
     // NOLINTEND
 
 public:
     // prevent constructor by default
+    // NOLINTBEGIN
+#if !defined(LL_PLAT_A)
     ScriptBlockCustomComponentAfterEventIntermediateStorage&
     operator=(ScriptBlockCustomComponentAfterEventIntermediateStorage const&);
-    ScriptBlockCustomComponentAfterEventIntermediateStorage(
-        ScriptBlockCustomComponentAfterEventIntermediateStorage const&
-    );
     ScriptBlockCustomComponentAfterEventIntermediateStorage();
+#endif
+    // NOLINTEND
 };
 
 } // namespace ScriptModuleMinecraft

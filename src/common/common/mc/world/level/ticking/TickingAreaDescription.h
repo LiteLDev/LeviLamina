@@ -10,25 +10,43 @@ struct TickingAreaDescription {
 public:
     // member variables
     // NOLINTBEGIN
-    ::ll::TypedStorage<4, 12, ::BlockPos>           mOrigin;
-    ::ll::TypedStorage<4, 12, ::BlockPos>           mMax;
-    ::ll::TypedStorage<4, 4, uint>                  mRadius;
-    ::ll::TypedStorage<8, 32, ::std::string>        mName;
-    ::ll::TypedStorage<1, 1, bool>                  mIsCircle;
-    ::ll::TypedStorage<1, 1, ::TickingAreaLoadMode> mLoadMode;
+    ::BlockPos            mOrigin;
+    ::BlockPos            mMax;
+    uint                  mRadius;
+    ::std::string         mName;
+    bool                  mIsCircle;
+    ::TickingAreaLoadMode mLoadMode;
     // NOLINTEND
 
 public:
     // member functions
     // NOLINTBEGIN
-    MCNAPI ::std::string asString() const;
-
+#if !defined(LL_PLAT_A)
     MCNAPI ~TickingAreaDescription();
+#endif
+
+    MCNAPI ::std::string asString() const;
+    // NOLINTEND
+
+public:
+    // special member functions without symbols
+    // NOLINTBEGIN
+    TickingAreaDescription(::BlockPos const&, ::BlockPos const&, ::std::string const&, ::TickingAreaLoadMode);
+
+    TickingAreaDescription(::BlockPos const&, uint, ::std::string const&, ::TickingAreaLoadMode);
+    // NOLINTEND
+
+public:
+    // prevent constructor by default
+    // NOLINTBEGIN
+    TickingAreaDescription();
     // NOLINTEND
 
 public:
     // destructor thunk
     // NOLINTBEGIN
-    MCNAPI void $dtor();
+#if !defined(LL_PLAT_A)
+    MCNAPI void $destructor();
+#endif
     // NOLINTEND
 };

@@ -22,10 +22,12 @@ public:
     // ICommandGroup inner types define
     using NameType = char const* const;
 
+#if defined(LL_PLAT_C)
     using OnChange =
         void(::OreUI::Detail::IdType const&, ::OreUI::Detail::IInvocationStateTracker::InvocationInformation const&);
 
     using OnRemoved = void(::OreUI::Detail::IdType const&);
+#endif
 
 public:
     // virtual functions
@@ -38,6 +40,17 @@ public:
 
     virtual void removeCallable(::OreUI::Detail::ICallable* callable) = 0;
 
+#if defined(LL_PLAT_C)
+    virtual void setState(
+        ::OreUI::Detail::IdType const& id,
+        ::OreUI::InvocationState       state,
+        ::OreUI::InvocationResult      result,
+        uchar                          progress,
+        ::std::optional<int>           error
+    ) = 0;
+#endif
+
+#if defined(LL_PLAT_A)
     virtual void setState(
         ::OreUI::Detail::IdType const&  id,
         ::OreUI::InvocationState const  state,
@@ -45,6 +58,7 @@ public:
         uchar const                     progress,
         ::std::optional<int> const      error
     ) = 0;
+#endif
 
     virtual ::Bedrock::PubSub::Subscription onChange(
         ::std::function<void(
@@ -57,6 +71,20 @@ public:
     onRemove(::std::function<void(::OreUI::Detail::IdType const&)> const& observer) = 0;
 
     virtual void expose(::cohtml::Binder* binder, void* object) = 0;
+    // NOLINTEND
+
+public:
+    // special member functions without symbols
+    // NOLINTBEGIN
+    ICommandGroup() = default;
+
+    ICommandGroup(::OreUI::Detail::ICommandGroup const&) = default;
+
+    ICommandGroup(::OreUI::Detail::ICommandGroup&&) = default;
+
+    ::OreUI::Detail::ICommandGroup& operator=(::OreUI::Detail::ICommandGroup const&) = default;
+
+    ::OreUI::Detail::ICommandGroup& operator=(::OreUI::Detail::ICommandGroup&&) = default;
     // NOLINTEND
 };
 

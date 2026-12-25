@@ -17,15 +17,9 @@ class RTCPeerConnectionStats : public ::webrtc::RTCStats {
 public:
     // member variables
     // NOLINTBEGIN
-    ::ll::UntypedStorage<4, 8> mUnkd014a8;
-    ::ll::UntypedStorage<4, 8> mUnk2e2e2d;
+    ::ll::UntypedStorage<4, 8> mUnkd6e4d3;
+    ::ll::UntypedStorage<4, 8> mUnk9a8be5;
     // NOLINTEND
-
-public:
-    // prevent constructor by default
-    RTCPeerConnectionStats& operator=(RTCPeerConnectionStats const&);
-    RTCPeerConnectionStats(RTCPeerConnectionStats const&);
-    RTCPeerConnectionStats();
 
 public:
     // virtual functions
@@ -36,13 +30,21 @@ public:
 
     virtual char const* type() const /*override*/;
 
-    virtual ~RTCPeerConnectionStats() /*override*/ = default;
+    virtual ~RTCPeerConnectionStats() /*override*/;
     // NOLINTEND
 
 public:
     // member functions
     // NOLINTBEGIN
     MCNAPI RTCPeerConnectionStats(::std::string id, ::webrtc::Timestamp timestamp);
+    // NOLINTEND
+
+public:
+    // prevent constructor by default
+    // NOLINTBEGIN
+    RTCPeerConnectionStats& operator=(RTCPeerConnectionStats const&);
+    RTCPeerConnectionStats();
+    RTCPeerConnectionStats(RTCPeerConnectionStats const&);
     // NOLINTEND
 
 public:
@@ -54,7 +56,15 @@ public:
 public:
     // constructor thunks
     // NOLINTBEGIN
-    MCNAPI void* $ctor(::std::string id, ::webrtc::Timestamp timestamp);
+    MCNAPI void* $constructor(::std::string id, ::webrtc::Timestamp timestamp);
+    // NOLINTEND
+
+public:
+    // destructor thunk
+    // NOLINTBEGIN
+#if defined(LL_PLAT_A)
+    MCNAPI void $destructor();
+#endif
     // NOLINTEND
 
 public:
@@ -65,8 +75,6 @@ public:
     MCNAPI ::std::unique_ptr<::webrtc::RTCStats> $copy() const;
 
     MCNAPI char const* $type() const;
-
-
     // NOLINTEND
 
 public:

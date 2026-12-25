@@ -36,47 +36,43 @@ public:
     // clang-format on
 
     // RenderChunkCoordinator inner types define
-    struct DirtyChunkData {};
-
     using RenderChunkMapType = ::std::unordered_map<::SubChunkPos, ::std::weak_ptr<::RenderChunkShared>>;
+
+    struct DirtyChunkData {};
 
 public:
     // member variables
     // NOLINTBEGIN
-    ::ll::TypedStorage<4, 4, float> mSweepAndPruneRatio;
-    ::ll::TypedStorage<
-        8,
-        8,
-        ::std::_List_const_iterator<::std::_List_val<
-            ::std::_List_simple_types<::std::pair<::SubChunkPos const, ::std::weak_ptr<::RenderChunkShared>>>>>>
+    float mSweepAndPruneRatio;
+#if defined(LL_PLAT_C)
+    ::std::_List_const_iterator<::std::_List_val<
+        ::std::_List_simple_types<::std::pair<::SubChunkPos const, ::std::weak_ptr<::RenderChunkShared>>>>>
         mSweepAndPruneIterator;
-    ::ll::TypedStorage<8, 64, ::std::unordered_map<::SubChunkPos, ::std::weak_ptr<::RenderChunkShared>>>
-                                                                     mRenderChunkSharedMap;
-    ::ll::TypedStorage<8, 8, ::Level&>                               mLevel;
-    ::ll::TypedStorage<8, 8, ::LevelRenderer&>                       mLevelRenderer;
-    ::ll::TypedStorage<8, 24, ::std::vector<::LevelRendererCamera*>> mLevelRendererCameraListenerList;
-    ::ll::TypedStorage<4, 4, ::DimensionType>                        mDimensionId;
-    ::ll::TypedStorage<8, 64, ::std::unordered_map<::SubChunkPos, ::RenderChunkCoordinator::DirtyChunkData>>
-        mVisibilityDirtyRenderChunkMap;
-    ::ll::TypedStorage<8, 64, ::std::unordered_map<::SubChunkPos, ::std::vector<::ActorBlockSyncMessage>>>
+#endif
+#if defined(LL_PLAT_A)
+    ::std::__hash_map_const_iterator<::std::__hash_const_iterator<
+        ::std::__hash_node<::std::__hash_value_type<::SubChunkPos, ::std::weak_ptr<::RenderChunkShared>>, void*>*>>
+        mSweepAndPruneIterator;
+#endif
+    ::std::unordered_map<::SubChunkPos, ::std::weak_ptr<::RenderChunkShared>>     mRenderChunkSharedMap;
+    ::Level&                                                                      mLevel;
+    ::LevelRenderer&                                                              mLevelRenderer;
+    ::std::vector<::LevelRendererCamera*>                                         mLevelRendererCameraListenerList;
+    ::DimensionType                                                               mDimensionId;
+    ::std::unordered_map<::SubChunkPos, ::RenderChunkCoordinator::DirtyChunkData> mVisibilityDirtyRenderChunkMap;
+    ::std::unordered_map<::SubChunkPos, ::std::vector<::ActorBlockSyncMessage>>
         mRenderChunkChangedEntityNotificationMap;
-    ::ll::TypedStorage<8, 64, ::std::unordered_map<::SubChunkPos, ::std::vector<::BlockActorBlockSyncMessage>>>
-        mRenderChunkChangedBlockEntityNotificationMap;
-    ::ll::TypedStorage<8, 8, ::std::unique_ptr<::RenderChunkCoordinatorProxy>> mProxy;
-    ::ll::TypedStorage<8, 16, ::OwnerPtr<::RenderChunkPerformanceData>>        mRenderChunkPerformanceRegistry;
-    ::ll::TypedStorage<8, 16, ::std::shared_ptr<::IRenderChunkGarbage>>        mGarbage;
+    ::std::unordered_map<::SubChunkPos, ::std::vector<::BlockActorBlockSyncMessage>>
+                                                     mRenderChunkChangedBlockEntityNotificationMap;
+    ::std::unique_ptr<::RenderChunkCoordinatorProxy> mProxy;
+    ::OwnerPtr<::RenderChunkPerformanceData>         mRenderChunkPerformanceRegistry;
+    ::std::shared_ptr<::IRenderChunkGarbage>         mGarbage;
     // NOLINTEND
-
-public:
-    // prevent constructor by default
-    RenderChunkCoordinator& operator=(RenderChunkCoordinator const&);
-    RenderChunkCoordinator(RenderChunkCoordinator const&);
-    RenderChunkCoordinator();
 
 public:
     // virtual functions
     // NOLINTBEGIN
-    virtual ~RenderChunkCoordinator() /*override*/ = default;
+    virtual ~RenderChunkCoordinator() /*override*/;
 
     virtual void onChunkLoaded(::ChunkSource&, ::LevelChunk& lc) /*override*/;
 
@@ -113,24 +109,64 @@ public:
 
     MCNAPI void _launchVisibilityRebuild(::std::shared_ptr<::RenderChunkShared>& renderChunkShared);
 
-    MCAPI void _setAllDirty(bool immediate, bool changesVisibility);
+    LL_PLATVAL_SC(MCNAPI, MCAPI) void _setAllDirty(bool immediate, bool changesVisibility);
 
-    MCAPI void
-    _setDirty(::BlockPos const& min, ::BlockPos const& max, bool immediate, bool changesVisibility, bool canInterlock);
+    LL_PLATVAL_SC(MCNAPI, MCAPI)
+    void _setDirty(
+        ::BlockPos const& min,
+        ::BlockPos const& max,
+        bool              immediate,
+        bool              changesVisibility,
+        bool              canInterlock
+    );
+
+#if defined(LL_PLAT_A)
+    MCNAPI void addLevelRendererCameraListener(::LevelRendererCamera* levelRendererCamera);
+#endif
 
     MCNAPI ::std::shared_ptr<::RenderChunkShared> getOrCreateChunkAtPos(::SubChunkPos const& pos);
 
+#if defined(LL_PLAT_A)
+    MCNAPI ::RenderChunkCoordinatorProxy* getProxy();
+#endif
+
     MCNAPI uint64 getRenderChunkGeometryFaceMetadataMemoryUsed() const;
+
+#if defined(LL_PLAT_A)
+    MCNAPI void preRenderTick();
+
+    MCNAPI void rebuildAllRenderChunkGeometry();
+#endif
 
     MCNAPI void relightAllRenderChunkGeometry();
 
-    MCAPI void tick();
+#if defined(LL_PLAT_A)
+    MCNAPI void removeLevelRendererCameraListener(::LevelRendererCamera* levelRendererCamera);
+#endif
+
+    LL_PLATVAL_SC(MCNAPI, MCAPI) void tick();
+    // NOLINTEND
+
+public:
+    // prevent constructor by default
+    // NOLINTBEGIN
+    RenderChunkCoordinator& operator=(RenderChunkCoordinator const&);
+    RenderChunkCoordinator();
+    RenderChunkCoordinator(RenderChunkCoordinator const&);
     // NOLINTEND
 
 public:
     // constructor thunks
     // NOLINTBEGIN
-    MCNAPI void* $ctor(::Level& level, ::LevelRenderer& levelRenderer, ::DimensionType dimensionID);
+    MCNAPI void* $constructor(::Level& level, ::LevelRenderer& levelRenderer, ::DimensionType dimensionID);
+    // NOLINTEND
+
+public:
+    // destructor thunk
+    // NOLINTBEGIN
+#if defined(LL_PLAT_A)
+    MCNAPI void $destructor();
+#endif
     // NOLINTEND
 
 public:
@@ -143,7 +179,8 @@ public:
 
     MCNAPI void $onBrightnessChanged(::BlockSource& source, ::BlockPos const& pos);
 
-    MCAPI void $onAreaChanged(::BlockSource& source, ::BlockPos const& min, ::BlockPos const& max);
+    LL_PLATVAL_SC(MCNAPI, MCAPI)
+    void $onAreaChanged(::BlockSource& source, ::BlockPos const& min, ::BlockPos const& max);
 
     MCNAPI void $onBlockChanged(
         ::BlockSource&                 source,
@@ -156,5 +193,13 @@ public:
         ::BlockChangedEventTarget      eventTarget,
         ::Actor*                       blockChangeSource
     );
+    // NOLINTEND
+
+public:
+    // vftables
+    // NOLINTBEGIN
+#if defined(LL_PLAT_A)
+    MCNAPI static void** $vftable();
+#endif
     // NOLINTEND
 };

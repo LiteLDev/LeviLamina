@@ -14,60 +14,64 @@
 class FrameUpdateContext;
 class IClientInstance;
 class LevelRendererCamera;
-struct BiomeBlendingSample;
-struct DeferredBiomeInfo;
 namespace mce { struct ClientTexture; }
 namespace mce { struct Image; }
+struct BiomeBlendingSample;
+struct DeferredBiomeInfo;
 // clang-format on
 
 class BiomeBlendingMapRenderer : public ::LevelListener {
 public:
     // member variables
     // NOLINTBEGIN
-    ::ll::TypedStorage<8, 8, ::IClientInstance&>                       mClientInstance;
-    ::ll::TypedStorage<8, 8, ::LevelRendererCamera&>                   mLevelRendererCamera;
-    ::ll::TypedStorage<1, 1, bool>                                     mIsTextureUpdateInProgress;
-    ::ll::TypedStorage<4, 4, int>                                      mCurrentTextureUpdateX;
-    ::ll::TypedStorage<4, 4, int>                                      mCurrentTextureUpdateY;
-    ::ll::TypedStorage<4, 4, int>                                      mTextureUpdateSizeX;
-    ::ll::TypedStorage<4, 4, int>                                      mTextureUpdateSizeY;
-    ::ll::TypedStorage<4, 12, ::BlockPos>                              mTextureUpdatePosition;
-    ::ll::TypedStorage<4, 4, ::DimensionType>                          mTextureUpdateDimension;
-    ::ll::TypedStorage<4, 4, int const>                                mTextureDimensions;
-    ::ll::TypedStorage<4, 4, int const>                                mTextureUpdateBlockSize;
-    ::ll::TypedStorage<4, 4, int const>                                mMaxTextureUpdatesPerFrame;
-    ::ll::TypedStorage<4, 4, int const>                                mBiomeBlendingPixelSize;
-    ::ll::TypedStorage<4, 4, float const>                              mUpdateDistanceThreshold;
-    ::ll::TypedStorage<1, 1, bool>                                     mIsFirstUpdate;
-    ::ll::TypedStorage<4, 12, ::BlockPos>                              mLastUpdatePosition;
-    ::ll::TypedStorage<4, 4, ::DimensionType>                          mLastUpdateDimension;
-    ::ll::TypedStorage<8, 16, ::std::shared_ptr<::mce::ClientTexture>> mBiomeBlendingTexture;
-    ::ll::TypedStorage<1, 1, ::mce::DynamicTexture const>              mBiomeBlendingTextureID;
-    ::ll::TypedStorage<8, 16, ::std::shared_ptr<::mce::Image>>         mBiomeBlendingBackBuffer;
-    ::ll::TypedStorage<4, 4, int>                                      mMaxBiomeIndex;
-    ::ll::TypedStorage<1, 1, bool>                                     mIsTextureDirty;
+    ::IClientInstance&                      mClientInstance;
+    ::LevelRendererCamera&                  mLevelRendererCamera;
+    bool                                    mIsTextureUpdateInProgress;
+    int                                     mCurrentTextureUpdateX;
+    int                                     mCurrentTextureUpdateY;
+    int                                     mTextureUpdateSizeX;
+    int                                     mTextureUpdateSizeY;
+    ::BlockPos                              mTextureUpdatePosition;
+    ::DimensionType                         mTextureUpdateDimension;
+    int const                               mTextureDimensions;
+    int const                               mTextureUpdateBlockSize;
+    int const                               mMaxTextureUpdatesPerFrame;
+    int const                               mBiomeBlendingPixelSize;
+    float const                             mUpdateDistanceThreshold;
+    bool                                    mIsFirstUpdate;
+    ::BlockPos                              mLastUpdatePosition;
+    ::DimensionType                         mLastUpdateDimension;
+    ::std::shared_ptr<::mce::ClientTexture> mBiomeBlendingTexture;
+    ::mce::DynamicTexture const             mBiomeBlendingTextureID;
+    ::std::shared_ptr<::mce::Image>         mBiomeBlendingBackBuffer;
+    int                                     mMaxBiomeIndex;
+    bool                                    mIsTextureDirty;
     // NOLINTEND
-
-public:
-    // prevent constructor by default
-    BiomeBlendingMapRenderer& operator=(BiomeBlendingMapRenderer const&);
-    BiomeBlendingMapRenderer(BiomeBlendingMapRenderer const&);
-    BiomeBlendingMapRenderer();
 
 public:
     // virtual functions
     // NOLINTBEGIN
-    virtual ~BiomeBlendingMapRenderer() /*override*/ = default;
+    virtual ~BiomeBlendingMapRenderer() /*override*/;
     // NOLINTEND
 
 public:
     // member functions
     // NOLINTBEGIN
+#if defined(LL_PLAT_C)
     MCNAPI BiomeBlendingMapRenderer(
         ::SubClientId          subClientId,
         ::IClientInstance&     clientInstance,
         ::LevelRendererCamera& levelRendererCamera
     );
+#endif
+
+#if defined(LL_PLAT_A)
+    MCNAPI BiomeBlendingMapRenderer(
+        ::SubClientId const    subClientId,
+        ::IClientInstance&     clientInstance,
+        ::LevelRendererCamera& levelRendererCamera
+    );
+#endif
 
     MCNAPI void frameUpdate(::FrameUpdateContext& frameUpdateContext);
 
@@ -78,9 +82,46 @@ public:
     // NOLINTEND
 
 public:
+    // prevent constructor by default
+    // NOLINTBEGIN
+    BiomeBlendingMapRenderer& operator=(BiomeBlendingMapRenderer const&);
+    BiomeBlendingMapRenderer();
+    BiomeBlendingMapRenderer(BiomeBlendingMapRenderer const&);
+    // NOLINTEND
+
+public:
     // constructor thunks
     // NOLINTBEGIN
-    MCNAPI void*
-    $ctor(::SubClientId subClientId, ::IClientInstance& clientInstance, ::LevelRendererCamera& levelRendererCamera);
+#if defined(LL_PLAT_C)
+    MCNAPI void* $constructor(
+        ::SubClientId          subClientId,
+        ::IClientInstance&     clientInstance,
+        ::LevelRendererCamera& levelRendererCamera
+    );
+#endif
+
+#if defined(LL_PLAT_A)
+    MCNAPI void* $constructor(
+        ::SubClientId const    subClientId,
+        ::IClientInstance&     clientInstance,
+        ::LevelRendererCamera& levelRendererCamera
+    );
+#endif
+    // NOLINTEND
+
+public:
+    // destructor thunk
+    // NOLINTBEGIN
+#if defined(LL_PLAT_A)
+    MCNAPI void $destructor();
+#endif
+    // NOLINTEND
+
+public:
+    // vftables
+    // NOLINTBEGIN
+#if defined(LL_PLAT_A)
+    MCNAPI static void** $vftable();
+#endif
     // NOLINTEND
 };

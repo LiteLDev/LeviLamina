@@ -8,15 +8,9 @@ struct EduAuthTokenPair {
 public:
     // member variables
     // NOLINTBEGIN
-    ::ll::UntypedStorage<8, 80>  mUnkb21695;
-    ::ll::UntypedStorage<8, 136> mUnk3fc98a;
+    ::ll::UntypedStorage<8, LL_PLATVAL_CA(80, 64)>   mUnk7eab15;
+    ::ll::UntypedStorage<8, LL_PLATVAL_CA(136, 104)> mUnk6cc985;
     // NOLINTEND
-
-public:
-    // prevent constructor by default
-    EduAuthTokenPair& operator=(EduAuthTokenPair const&);
-    EduAuthTokenPair(EduAuthTokenPair const&);
-    EduAuthTokenPair();
 
 public:
     // member functions
@@ -25,9 +19,17 @@ public:
     // NOLINTEND
 
 public:
+    // prevent constructor by default
+    // NOLINTBEGIN
+    EduAuthTokenPair& operator=(EduAuthTokenPair const&);
+    EduAuthTokenPair();
+    EduAuthTokenPair(EduAuthTokenPair const&);
+    // NOLINTEND
+
+public:
     // destructor thunk
     // NOLINTBEGIN
-    MCNAPI void $dtor();
+    MCNAPI void $destructor();
     // NOLINTEND
 };
 

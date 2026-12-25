@@ -6,6 +6,7 @@
 #include "mc/deps/shared_types/legacy/LevelSoundEvent.h"
 #include "mc/world/actor/ActorEvent.h"
 #include "mc/world/actor/ActorInitializationMethod.h"
+#include "mc/world/actor/Mob.h"
 #include "mc/world/actor/animal/Animal.h"
 
 // auto generated forward declare list
@@ -20,10 +21,6 @@ struct VariantParameterList;
 
 class Goat : public ::Animal {
 public:
-    // prevent constructor by default
-    Goat();
-
-public:
     // virtual functions
     // NOLINTBEGIN
     virtual void readAdditionalSaveData(::CompoundTag const& tag, ::DataLoadHelper& dataLoadHelper) /*override*/;
@@ -36,6 +33,8 @@ public:
     virtual ::SharedTypes::Legacy::LevelSoundEvent getAmbientSound() const /*override*/;
 
     virtual void handleEntityEvent(::ActorEvent id, int data) /*override*/;
+
+    virtual ~Goat() /*override*/ = default;
     // NOLINTEND
 
 public:
@@ -47,7 +46,29 @@ public:
         ::EntityContext&                   entityContext
     );
 
+#if defined(LL_PLAT_A)
+    MCNAPI int getHornCount() const;
+
+    MCNAPI bool isScreaming();
+#endif
+
     MCNAPI void reduceHornCount();
+    // NOLINTEND
+
+public:
+    // prevent constructor by default
+    // NOLINTBEGIN
+    Goat();
+    // NOLINTEND
+
+public:
+    // static functions
+    // NOLINTBEGIN
+#if defined(LL_PLAT_A)
+    MCNAPI static ::std::optional<::SharedTypes::Legacy::LevelSoundEvent> getCustomDeathSound(::Mob const& mob);
+
+    MCNAPI static ::std::optional<::SharedTypes::Legacy::LevelSoundEvent> getCustomHurtSound(::Mob const& mob);
+#endif
     // NOLINTEND
 
 public:
@@ -61,7 +82,7 @@ public:
 public:
     // constructor thunks
     // NOLINTBEGIN
-    MCNAPI void* $ctor(
+    MCNAPI void* $constructor(
         ::ActorDefinitionGroup*            definitions,
         ::ActorDefinitionIdentifier const& definitionName,
         ::EntityContext&                   entityContext
@@ -80,8 +101,6 @@ public:
     MCNAPI ::SharedTypes::Legacy::LevelSoundEvent $getAmbientSound() const;
 
     MCNAPI void $handleEntityEvent(::ActorEvent id, int data);
-
-
     // NOLINTEND
 
 public:

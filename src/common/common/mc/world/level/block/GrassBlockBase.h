@@ -14,6 +14,7 @@ class Actor;
 class Block;
 class BlockPos;
 class BlockSource;
+class HashedString;
 class IRandom;
 class ItemStack;
 namespace BlockEvents { class BlockPlayerInteractEvent; }
@@ -24,13 +25,9 @@ class GrassBlockBase : public ::BlockType {
 public:
     // member variables
     // NOLINTBEGIN
-    ::ll::TypedStorage<8, 176, ::BlockDescriptor const> mTillsIntoBlock;
-    ::ll::TypedStorage<8, 176, ::BlockDescriptor const> mGrowsOnBlock;
+    ::BlockDescriptor const mTillsIntoBlock;
+    ::BlockDescriptor const mGrowsOnBlock;
     // NOLINTEND
-
-public:
-    // prevent constructor by default
-    GrassBlockBase();
 
 public:
     // virtual functions
@@ -58,41 +55,72 @@ public:
 
     virtual bool _shouldStopRandomWalk(::BlockSource& region, ::BlockPos& pos) const = 0;
 
-    virtual ~GrassBlockBase() /*override*/;
+    virtual ~GrassBlockBase() /*override*/ = default;
     // NOLINTEND
 
 public:
     // member functions
     // NOLINTBEGIN
+#if !defined(LL_PLAT_A)
     MCNAPI GrassBlockBase(
         ::std::string const& nameId,
         int                  id,
         ::BlockDescriptor    tillsIntoBlock,
         ::BlockDescriptor    growsOnBlock
     );
+#endif
 
     MCNAPI void randomTick(::BlockEvents::BlockRandomTickEvent& eventData) const;
 
     MCNAPI void use(::BlockEvents::BlockPlayerInteractEvent& eventData) const;
+
+#if defined(LL_PLAT_A)
+    MCNAPI bool _canBeGrass(::BlockSource const& region, ::BlockPos const& pos) const;
+#endif
+    // NOLINTEND
+
+public:
+    // special member functions without symbols
+    // NOLINTBEGIN
+#if defined(LL_PLAT_A)
+    GrassBlockBase(
+        ::std::string const& nameId,
+        int                  id,
+        ::BlockDescriptor    tillsIntoBlock,
+        ::BlockDescriptor    growsOnBlock
+    );
+#endif
+
+    GrassBlockBase(::std::string const&, int, ::HashedString const&, ::HashedString const&);
+    // NOLINTEND
+
+public:
+    // prevent constructor by default
+    // NOLINTBEGIN
+    GrassBlockBase();
     // NOLINTEND
 
 public:
     // static functions
     // NOLINTBEGIN
+#if !defined(LL_PLAT_A)
     MCNAPI static bool _canBeGrass(::BlockSource const& region, ::BlockPos const& pos);
+#endif
     // NOLINTEND
 
 public:
     // constructor thunks
     // NOLINTBEGIN
+#if !defined(LL_PLAT_A)
     MCNAPI void*
-    $ctor(::std::string const& nameId, int id, ::BlockDescriptor tillsIntoBlock, ::BlockDescriptor growsOnBlock);
+    $constructor(::std::string const& nameId, int id, ::BlockDescriptor tillsIntoBlock, ::BlockDescriptor growsOnBlock);
+#endif
     // NOLINTEND
 
 public:
     // destructor thunk
     // NOLINTBEGIN
-    MCNAPI void $dtor();
+    MCNAPI void $destructor();
     // NOLINTEND
 
 public:
@@ -114,8 +142,6 @@ public:
         ::ItemStack&      item,
         ::HandSlot        handSlot
     ) const;
-
-
     // NOLINTEND
 
 public:

@@ -8,12 +8,28 @@
 // auto generated forward declare list
 // clang-format off
 class ServerSoundHandle;
+#if !defined(LL_PLAT_S)
 class SoundPlayerInterface;
+#endif
 class Vec3;
+#if defined(LL_PLAT_A)
+namespace Bedrock::PubSub { template <typename T0> class Connector; }
+#endif
+namespace ServerSoundRuntime { struct DurationInfo; }
+#if defined(LL_PLAT_A)
+namespace SoundDataEvent { struct Fade; }
+namespace SoundDataEvent { struct Pause; }
+namespace SoundDataEvent { struct Resume; }
+namespace SoundDataEvent { struct SeekTo; }
+namespace SoundDataEvent { struct SetPitch; }
+namespace SoundDataEvent { struct SetVolume; }
+namespace SoundDataEvent { struct Stop; }
+#endif
+#if !defined(LL_PLAT_S)
 struct ClientboundUpdateSoundDataPacketPayload;
+#endif
 struct DimensionType;
 struct NetworkIdentifierWithSubId;
-namespace ServerSoundRuntime { struct DurationInfo; }
 // clang-format on
 
 class ServerSoundInstanceManager : public ::Bedrock::EnableNonOwnerReferences {
@@ -29,37 +45,51 @@ public:
     // clang-format on
 
     // ServerSoundInstanceManager inner types define
+    using TrackedInstanceMap = ::std::map<::ServerSoundHandle, ::ServerSoundInstanceManager::TrackedInstance>;
+
     struct BroadcastInfo {
     public:
         // member variables
         // NOLINTBEGIN
-        ::ll::UntypedStorage<8, 32> mUnk13b806;
-        ::ll::UntypedStorage<4, 12> mUnk966773;
-        ::ll::UntypedStorage<4, 4>  mUnk1ef1a6;
-        ::ll::UntypedStorage<4, 4>  mUnka8d368;
-        ::ll::UntypedStorage<4, 4>  mUnk2605ff;
-        ::ll::UntypedStorage<4, 4>  mUnka491f6;
-        ::ll::UntypedStorage<4, 8>  mUnk75c06d;
-        ::ll::UntypedStorage<8, 24> mUnkdc525b;
+        ::ll::UntypedStorage<8, LL_PLATVAL_CA(32, 24)> mUnk6be025;
+        ::ll::UntypedStorage<4, 12>                    mUnk12bbdd;
+        ::ll::UntypedStorage<4, 4>                     mUnk2ba9c7;
+        ::ll::UntypedStorage<4, 4>                     mUnkbf0d81;
+        ::ll::UntypedStorage<4, 4>                     mUnk22869a;
+        ::ll::UntypedStorage<4, 4>                     mUnkf00080;
+        ::ll::UntypedStorage<4, 8>                     mUnk9c882d;
+        ::ll::UntypedStorage<8, 24>                    mUnk509263;
         // NOLINTEND
-
-    public:
-        // prevent constructor by default
-        BroadcastInfo& operator=(BroadcastInfo const&);
-        BroadcastInfo();
 
     public:
         // member functions
         // NOLINTBEGIN
         MCNAPI BroadcastInfo(::ServerSoundInstanceManager::BroadcastInfo const&);
 
+        MCNAPI ~BroadcastInfo();
+
+#if !defined(LL_PLAT_A)
         MCNAPI ::ServerSoundInstanceManager::BroadcastInfo& operator=(::ServerSoundInstanceManager::BroadcastInfo&&);
+#endif
+        // NOLINTEND
+
+    public:
+        // prevent constructor by default
+        // NOLINTBEGIN
+        BroadcastInfo& operator=(BroadcastInfo const&);
+        BroadcastInfo();
         // NOLINTEND
 
     public:
         // constructor thunks
         // NOLINTBEGIN
-        MCNAPI void* $ctor(::ServerSoundInstanceManager::BroadcastInfo const&);
+        MCNAPI void* $constructor(::ServerSoundInstanceManager::BroadcastInfo const&);
+        // NOLINTEND
+
+    public:
+        // destructor thunk
+        // NOLINTBEGIN
+        MCNAPI void $destructor();
         // NOLINTEND
     };
 
@@ -67,99 +97,138 @@ public:
     public:
         // member variables
         // NOLINTBEGIN
-        ::ll::UntypedStorage<8, 8>  mUnkad1ece;
-        ::ll::UntypedStorage<8, 96> mUnk3beba1;
-        ::ll::UntypedStorage<4, 4>  mUnk42cfd3;
+        ::ll::UntypedStorage<8, 8>                     mUnk71d0be;
+        ::ll::UntypedStorage<8, LL_PLATVAL_CA(96, 88)> mUnkd7418c;
+        ::ll::UntypedStorage<4, 4>                     mUnk61d5ee;
+        // NOLINTEND
+
+    public:
+        // member functions
+        // NOLINTBEGIN
+        MCNAPI ~BroadcastResync();
         // NOLINTEND
 
     public:
         // prevent constructor by default
+        // NOLINTBEGIN
         BroadcastResync& operator=(BroadcastResync const&);
-        BroadcastResync(BroadcastResync const&);
         BroadcastResync();
+        BroadcastResync(BroadcastResync const&);
+        // NOLINTEND
+
+    public:
+        // destructor thunk
+        // NOLINTBEGIN
+        MCNAPI void $destructor();
+        // NOLINTEND
     };
 
     struct PendingAction {
     public:
         // member variables
         // NOLINTBEGIN
-        ::ll::UntypedStorage<8, 8>   mUnk8e00a5;
-        ::ll::UntypedStorage<4, 12>  mUnk60bdad;
-        ::ll::UntypedStorage<8, 192> mUnk9ca62d;
+        ::ll::UntypedStorage<8, 8>   mUnk1f7072;
+        ::ll::UntypedStorage<4, 12>  mUnk334968;
+        ::ll::UntypedStorage<8, 192> mUnk97ab3b;
         // NOLINTEND
 
     public:
         // prevent constructor by default
+        // NOLINTBEGIN
+#if !defined(LL_PLAT_A)
         PendingAction& operator=(PendingAction const&);
-        PendingAction(PendingAction const&);
         PendingAction();
+#endif
+        // NOLINTEND
     };
 
     struct RealTimeDuration {
     public:
         // member variables
         // NOLINTBEGIN
-        ::ll::UntypedStorage<8, 8> mUnk1040cf;
-        ::ll::UntypedStorage<8, 8> mUnkfde2e6;
+        ::ll::UntypedStorage<8, 8> mUnk6a59bc;
+        ::ll::UntypedStorage<8, 8> mUnkfc56fc;
         // NOLINTEND
 
     public:
         // prevent constructor by default
+        // NOLINTBEGIN
+#if !defined(LL_PLAT_A)
         RealTimeDuration& operator=(RealTimeDuration const&);
-        RealTimeDuration(RealTimeDuration const&);
         RealTimeDuration();
+#endif
+        // NOLINTEND
     };
 
     struct TickDuration {
     public:
         // member variables
         // NOLINTBEGIN
-        ::ll::UntypedStorage<4, 4> mUnk8ff673;
-        ::ll::UntypedStorage<4, 4> mUnk49a593;
+        ::ll::UntypedStorage<4, 4> mUnkd0b792;
+        ::ll::UntypedStorage<4, 4> mUnk29b4ab;
         // NOLINTEND
-
-    public:
-        // prevent constructor by default
-        TickDuration& operator=(TickDuration const&);
-        TickDuration(TickDuration const&);
-        TickDuration();
     };
 
     struct TrackedInstance {
     public:
         // member variables
         // NOLINTBEGIN
-        ::ll::UntypedStorage<8, 24>  mUnkff48c3;
-        ::ll::UntypedStorage<4, 4>   mUnkc362e8;
-        ::ll::UntypedStorage<1, 1>   mUnka55ecb;
-        ::ll::UntypedStorage<1, 1>   mUnkaf0af3;
-        ::ll::UntypedStorage<1, 1>   mUnk2b66aa;
-        ::ll::UntypedStorage<8, 8>   mUnk26f4f1;
-        ::ll::UntypedStorage<8, 104> mUnk7c2aaa;
+        ::ll::UntypedStorage<8, 24>                     mUnk1eab41;
+        ::ll::UntypedStorage<4, 4>                      mUnk408b75;
+        ::ll::UntypedStorage<1, 1>                      mUnka55ecb;
+        ::ll::UntypedStorage<1, 1>                      mUnkaf0af3;
+        ::ll::UntypedStorage<1, 1>                      mUnk2b66aa;
+        ::ll::UntypedStorage<8, 8>                      mUnk5d886c;
+        ::ll::UntypedStorage<8, LL_PLATVAL_CA(104, 96)> mUnk8c9866;
+        // NOLINTEND
+
+    public:
+        // member functions
+        // NOLINTBEGIN
+#if defined(LL_PLAT_A)
+        MCNAPI ~TrackedInstance();
+#endif
         // NOLINTEND
 
     public:
         // prevent constructor by default
+        // NOLINTBEGIN
+#if !defined(LL_PLAT_A)
         TrackedInstance& operator=(TrackedInstance const&);
-        TrackedInstance(TrackedInstance const&);
         TrackedInstance();
+#endif
+
+#if defined(LL_PLAT_A)
+        TrackedInstance& operator=(TrackedInstance const&);
+        TrackedInstance();
+        TrackedInstance(TrackedInstance const&);
+#endif
+        // NOLINTEND
+
+    public:
+        // destructor thunk
+        // NOLINTBEGIN
+#if defined(LL_PLAT_A)
+        MCNAPI void $destructor();
+#endif
+        // NOLINTEND
     };
 
 public:
     // member variables
     // NOLINTBEGIN
-    ::ll::UntypedStorage<8, 8>   mUnkb93fd6;
-    ::ll::UntypedStorage<1, 1>   mUnk8bb819;
-    ::ll::UntypedStorage<8, 24>  mUnk326bec;
-    ::ll::UntypedStorage<8, 16>  mUnka661b6;
-    ::ll::UntypedStorage<8, 128> mUnk3886a2;
+    ::ll::UntypedStorage<8, 8>                      mUnkd7e28d;
+    ::ll::UntypedStorage<1, 1>                      mUnk8bb819;
+    ::ll::UntypedStorage<8, 24>                     mUnk465fed;
+    ::ll::UntypedStorage<8, LL_PLATVAL_CA(16, 24)>  mUnk6cb585;
+    ::ll::UntypedStorage<8, LL_PLATVAL_CA(128, 88)> mUnk81caf8;
     // NOLINTEND
 
 public:
-    // prevent constructor by default
-    ServerSoundInstanceManager& operator=(ServerSoundInstanceManager const&);
-    ServerSoundInstanceManager(ServerSoundInstanceManager const&);
-    ServerSoundInstanceManager();
+    // virtual functions
+    // NOLINTBEGIN
+    virtual ~ServerSoundInstanceManager() /*override*/ = default;
+    // NOLINTEND
 
 public:
     // member functions
@@ -172,7 +241,15 @@ public:
         ::std::optional<::ServerSoundInstanceManager::BroadcastInfo> broadcastInfo
     );
 
-#ifdef LL_PLAT_C
+#if defined(LL_PLAT_A)
+    MCNAPI ::ServerSoundHandle createHandle();
+
+    MCNAPI ::std::vector<::ServerSoundInstanceManager::PendingAction> drainPendingActions();
+
+    MCNAPI ::Bedrock::PubSub::Connector<void(::ServerSoundHandle)>& getOnTrackedSoundCompletedConnector();
+#endif
+
+#if !defined(LL_PLAT_S)
     MCNAPI void handleUpdateSoundData(
         ::ClientboundUpdateSoundDataPacketPayload const& payload,
         ::SoundPlayerInterface&                          soundPlayer
@@ -187,6 +264,21 @@ public:
         ::std::chrono::steady_clock::time_point now
     );
 
+#if defined(LL_PLAT_A)
+    MCNAPI void queuePendingAction(
+        ::ServerSoundHandle handle,
+        ::std::variant<
+            ::SoundDataEvent::Stop,
+            ::SoundDataEvent::SetVolume,
+            ::SoundDataEvent::SetPitch,
+            ::SoundDataEvent::Fade,
+            ::SoundDataEvent::SeekTo,
+            ::SoundDataEvent::Pause,
+            ::SoundDataEvent::Resume>                        event,
+        ::std::optional<::NetworkIdentifierWithSubId> const& recipient
+    );
+#endif
+
     MCNAPI ::std::vector<::ServerSoundHandle> removeBroadcastsOutOfRange(
         ::NetworkIdentifierWithSubId const& player,
         ::Vec3 const&                       viewCenter,
@@ -197,6 +289,37 @@ public:
     MCNAPI ::std::vector<::ServerSoundHandle>
     removePlayerFromBroadcasts(::NetworkIdentifierWithSubId const& player, ::std::optional<::DimensionType> dimension);
 
+#if defined(LL_PLAT_A)
+    MCNAPI bool
+    seekTrackedInstance(::ServerSoundHandle handle, float seconds, ::std::chrono::steady_clock::time_point now);
+
+    MCNAPI void setGamePaused(bool paused, ::std::chrono::steady_clock::time_point now);
+#endif
+
     MCNAPI void tickSounds(::std::chrono::steady_clock::time_point now);
+    // NOLINTEND
+
+public:
+    // prevent constructor by default
+    // NOLINTBEGIN
+    ServerSoundInstanceManager& operator=(ServerSoundInstanceManager const&);
+    ServerSoundInstanceManager();
+    ServerSoundInstanceManager(ServerSoundInstanceManager const&);
+    // NOLINTEND
+
+public:
+    // destructor thunk
+    // NOLINTBEGIN
+#if defined(LL_PLAT_A)
+    MCNAPI void $destructor();
+#endif
+    // NOLINTEND
+
+public:
+    // vftables
+    // NOLINTBEGIN
+#if defined(LL_PLAT_A)
+    MCNAPI static void** $vftable();
+#endif
     // NOLINTEND
 };

@@ -24,17 +24,23 @@ class LevelChunkMetaDataManager {
 public:
     // member variables
     // NOLINTBEGIN
-    ::ll::TypedStorage<8, 16, ::std::shared_ptr<::LevelChunkMetaDataDictionary>> mLevelChunkMetaDataDictionary;
-    ::ll::TypedStorage<8, 16, ::Bedrock::PubSub::Subscription>                   mOnNewDimensionCreatedSubscription;
-    ::ll::TypedStorage<8, 16, ::Bedrock::PubSub::Subscription>                   mOnChunkLoadedSubscription;
+    ::std::shared_ptr<::LevelChunkMetaDataDictionary> mLevelChunkMetaDataDictionary;
+    ::Bedrock::PubSub::Subscription                   mOnNewDimensionCreatedSubscription;
+    ::Bedrock::PubSub::Subscription                   mOnChunkLoadedSubscription;
     // NOLINTEND
 
 public:
     // member functions
     // NOLINTBEGIN
+    MCNAPI ~LevelChunkMetaDataManager();
+
     MCNAPI void _consolidateLevelChunkMetaData(::LevelChunk& levelChunk);
 
     MCNAPI void _onNewDimensionCreated(::Dimension& dimension);
+
+#if defined(LL_PLAT_A)
+    MCNAPI ::std::shared_ptr<::LevelChunkMetaDataDictionary> getLevelChunkMetaDataDictionary() const;
+#endif
 
     MCNAPI void registerForLevelChunkEvents(::ILevelChunkEventManagerConnector& levelChunkEventManagerConnector);
 
@@ -69,6 +75,7 @@ public:
         ::LevelChunkMetaData&                             metaData
     );
 
+#if !defined(LL_PLAT_A)
     MCNAPI static ::std::shared_ptr<::LevelChunkMetaData> initializeLevelChunkMetaData(
         ::DimensionType                                   dimensionId,
         ::std::string const&                              dimensionName,
@@ -78,5 +85,24 @@ public:
         ::GeneratorType                                   generatorType,
         ::LevelChunkMetaDataBaseGameVersionWrapper const& levelChunkMetaDataBaseGameVersionWrapper
     );
+#endif
+
+#if defined(LL_PLAT_A)
+    MCNAPI static ::std::shared_ptr<::LevelChunkMetaData> initializeLevelChunkMetaData(
+        ::DimensionType                                   dimensionId,
+        ::std::string const&                              dimensionName,
+        ::DimensionHeightRange const&                     dimensionHeightRange,
+        bool const                                        use3DBiomeMaps,
+        ::LevelSeed64 const                               levelSeed,
+        ::GeneratorType const                             generatorType,
+        ::LevelChunkMetaDataBaseGameVersionWrapper const& levelChunkMetaDataBaseGameVersionWrapper
+    );
+#endif
+    // NOLINTEND
+
+public:
+    // destructor thunk
+    // NOLINTBEGIN
+    MCNAPI void $destructor();
     // NOLINTEND
 };

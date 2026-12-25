@@ -8,16 +8,10 @@ class ExpFilter {
 public:
     // member variables
     // NOLINTBEGIN
-    ::ll::UntypedStorage<4, 4> mUnkd5fd89;
-    ::ll::UntypedStorage<4, 4> mUnkd5051e;
-    ::ll::UntypedStorage<4, 4> mUnk3b8b98;
+    ::ll::UntypedStorage<4, 4> mUnk4bfccb;
+    ::ll::UntypedStorage<4, 4> mUnkc2e1bc;
+    ::ll::UntypedStorage<4, 4> mUnk38473e;
     // NOLINTEND
-
-public:
-    // prevent constructor by default
-    ExpFilter& operator=(ExpFilter const&);
-    ExpFilter(ExpFilter const&);
-    ExpFilter();
 
 public:
     // member functions
@@ -25,6 +19,23 @@ public:
     MCNAPI float Apply(float exp, float sample);
 
     MCNAPI void Reset(float alpha);
+
+#if defined(LL_PLAT_A)
+    MCNAPI void UpdateBase(float alpha);
+#endif
+    // NOLINTEND
+
+public:
+    // special member functions without symbols
+    // NOLINTBEGIN
+    ExpFilter(float, float);
+    // NOLINTEND
+
+public:
+    // prevent constructor by default
+    // NOLINTBEGIN
+    ExpFilter& operator=(ExpFilter const&);
+    ExpFilter();
     // NOLINTEND
 
 public:

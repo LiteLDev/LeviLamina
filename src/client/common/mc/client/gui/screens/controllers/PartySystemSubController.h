@@ -31,41 +31,61 @@ public:
     public:
         // member variables
         // NOLINTBEGIN
-        ::ll::TypedStorage<1, 1, ::PartyDestinationCookieIntent> mIntent;
-        ::ll::TypedStorage<8, 32, ::std::string>                 mDestinationName;
+        ::PartyDestinationCookieIntent mIntent;
+        ::std::string                  mDestinationName;
+        // NOLINTEND
+
+    public:
+        // member functions
+        // NOLINTBEGIN
+#if defined(LL_PLAT_C)
+        MCNAPI ~DestinationCookieToastRequest();
+#endif
+        // NOLINTEND
+
+    public:
+        // destructor thunk
+        // NOLINTBEGIN
+#if defined(LL_PLAT_C)
+        MCNAPI void $destructor();
+#endif
         // NOLINTEND
     };
 
 public:
     // member variables
     // NOLINTBEGIN
-    ::ll::TypedStorage<8, 16, ::Bedrock::PubSub::Subscription> mPartyInviteUpdateSubscription;
-    ::ll::TypedStorage<8, 16, ::Bedrock::PubSub::Subscription> mPartyEventSubscription;
-    ::ll::TypedStorage<8, 16, ::Bedrock::PubSub::Subscription> mPartyTravelSubscription;
-    ::ll::TypedStorage<8, 16, ::Bedrock::PubSub::Subscription> mPartyInvalidDestinationSubscription;
-    ::ll::TypedStorage<8, 16, ::Bedrock::PubSub::Subscription> mPartyDestinationCookieUpdatedSubscription;
-    ::ll::TypedStorage<8, 336, ::TaskGroup>                    mTaskGroup;
-    ::ll::TypedStorage<8, 24, ::Bedrock::NotNullNonOwnerPtr<::Parties::PartySystem>> mPartySystem;
-    ::ll::TypedStorage<8, 8, ::ToastManager&>                                        mToastManager;
-    ::ll::TypedStorage<4, 4, ::std::chrono::minutes>                                 mServerSlotReservationTime;
-    ::ll::TypedStorage<8, 48, ::std::optional<::PartySystemSubController::DestinationCookieToastRequest>>
-                                   mPendingDestinationCookieToast;
-    ::ll::TypedStorage<1, 1, bool> mHasActiveDestinationCookieToast;
+    ::Bedrock::PubSub::Subscription                       mPartyInviteUpdateSubscription;
+    ::Bedrock::PubSub::Subscription                       mPartyEventSubscription;
+    ::Bedrock::PubSub::Subscription                       mPartyTravelSubscription;
+    ::Bedrock::PubSub::Subscription                       mPartyInvalidDestinationSubscription;
+    ::Bedrock::PubSub::Subscription                       mPartyDestinationCookieUpdatedSubscription;
+    ::TaskGroup                                           mTaskGroup;
+    ::Bedrock::NotNullNonOwnerPtr<::Parties::PartySystem> mPartySystem;
+    ::ToastManager&                                       mToastManager;
+#if defined(LL_PLAT_C)
+    ::std::chrono::minutes mServerSlotReservationTime;
+#endif
+#if defined(LL_PLAT_A)
+    ::std::chrono::duration<int64, ::std::ratio<60, 1>> mServerSlotReservationTime;
+#endif
+    ::std::optional<::PartySystemSubController::DestinationCookieToastRequest> mPendingDestinationCookieToast;
+    bool                                                                       mHasActiveDestinationCookieToast;
     // NOLINTEND
-
-public:
-    // prevent constructor by default
-    PartySystemSubController& operator=(PartySystemSubController const&);
-    PartySystemSubController(PartySystemSubController const&);
-    PartySystemSubController();
 
 public:
     // virtual functions
     // NOLINTBEGIN
-    virtual ~PartySystemSubController() /*override*/ = default;
+    virtual ~PartySystemSubController() /*override*/;
 
+#if defined(LL_PLAT_C)
+    virtual void handleToastEvent(::IToastEventListener::ToastEventType eventType, ::ToastMessage msg) /*override*/;
+#endif
+
+#if defined(LL_PLAT_A)
     virtual void
     handleToastEvent(::IToastEventListener::ToastEventType const eventType, ::ToastMessage const msg) /*override*/;
+#endif
     // NOLINTEND
 
 public:
@@ -81,7 +101,13 @@ public:
 
     MCNAPI void _showDestinationCookieToast(::PartySystemSubController::DestinationCookieToastRequest const& request);
 
+#if defined(LL_PLAT_C)
+    MCNAPI void _showSnackbar(::std::string locStringKey, ::std::string localizationString);
+#endif
+
+#if defined(LL_PLAT_A)
     MCNAPI void _showSnackbar(::std::string const locStringKey, ::std::string const localizationString);
+#endif
 
     MCNAPI void _showTravelToast(
         ::ToastMessageType   toastType,
@@ -92,9 +118,17 @@ public:
     // NOLINTEND
 
 public:
+    // prevent constructor by default
+    // NOLINTBEGIN
+    PartySystemSubController& operator=(PartySystemSubController const&);
+    PartySystemSubController();
+    PartySystemSubController(PartySystemSubController const&);
+    // NOLINTEND
+
+public:
     // constructor thunks
     // NOLINTBEGIN
-    MCNAPI void* $ctor(
+    MCNAPI void* $constructor(
         ::std::shared_ptr<::MinecraftScreenModel>             minecraftScreenModel,
         ::Bedrock::NotNullNonOwnerPtr<::Parties::PartySystem> partySystem,
         ::ToastManager&                                       toastManager
@@ -102,8 +136,34 @@ public:
     // NOLINTEND
 
 public:
+    // destructor thunk
+    // NOLINTBEGIN
+#if defined(LL_PLAT_A)
+    MCNAPI void $destructor();
+#endif
+    // NOLINTEND
+
+public:
     // virtual function thunks
     // NOLINTBEGIN
+#if defined(LL_PLAT_C)
+    MCNAPI void $handleToastEvent(::IToastEventListener::ToastEventType eventType, ::ToastMessage msg);
+#endif
+
+#if defined(LL_PLAT_A)
     MCNAPI void $handleToastEvent(::IToastEventListener::ToastEventType const eventType, ::ToastMessage const msg);
+#endif
+    // NOLINTEND
+
+public:
+    // vftables
+    // NOLINTBEGIN
+#if defined(LL_PLAT_A)
+    MCNAPI static void** $vftable();
+
+    MCNAPI static void** $vftableForEnableNonOwnerReferences();
+
+    MCNAPI static void** $vftableForIToastEventListener();
+#endif
     // NOLINTEND
 };

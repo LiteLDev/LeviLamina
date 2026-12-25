@@ -17,16 +17,22 @@ struct FollowTargetLeaderGoalDefinition : public ::SharedTypes::v1_26_20::MoveTo
 public:
     // member variables
     // NOLINTBEGIN
-    ::ll::TypedStorage<4, 4, float>                                      mFollowDistance;
-    ::ll::TypedStorage<1, 1, bool>                                       mAlwaysLookForLeader;
-    ::ll::TypedStorage<8, 232, ::SharedTypes::v1_21_20::FilterGroupData> mLeaderFilters;
-    ::ll::TypedStorage<4, 4, int>                                        mSearchCooldown;
+    float                                    mFollowDistance;
+    bool                                     mAlwaysLookForLeader;
+    ::SharedTypes::v1_21_20::FilterGroupData mLeaderFilters;
+    int                                      mSearchCooldown;
     // NOLINTEND
 
 public:
     // member functions
     // NOLINTBEGIN
+#if !defined(LL_PLAT_A)
     MCNAPI bool operator==(::SharedTypes::v1_26_30::FollowTargetLeaderGoalDefinition const&) const;
+#endif
+
+#if defined(LL_PLAT_A)
+    MCNAPI ~FollowTargetLeaderGoalDefinition();
+#endif
     // NOLINTEND
 
 public:
@@ -38,7 +44,17 @@ public:
 public:
     // static variables
     // NOLINTBEGIN
-    MCNAPI static ::std::string_view const& NAME();
+#if !defined(LL_PLAT_A)
+    MCAPI static ::std::string_view const& NAME();
+#endif
+    // NOLINTEND
+
+public:
+    // destructor thunk
+    // NOLINTBEGIN
+#if defined(LL_PLAT_A)
+    MCNAPI void $destructor();
+#endif
     // NOLINTEND
 };
 

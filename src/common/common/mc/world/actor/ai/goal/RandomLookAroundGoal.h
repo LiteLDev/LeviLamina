@@ -8,28 +8,23 @@
 // auto generated forward declare list
 // clang-format off
 class Mob;
+struct GoalId;
 // clang-format on
 
 class RandomLookAroundGoal : public ::BaseGoal {
 public:
     // member variables
     // NOLINTBEGIN
-    ::ll::TypedStorage<4, 4, float>  mMinAngleOfView;
-    ::ll::TypedStorage<4, 4, float>  mMaxAngleOfView;
-    ::ll::TypedStorage<4, 4, int>    mMinLookTime;
-    ::ll::TypedStorage<4, 4, int>    mMaxLookTime;
-    ::ll::TypedStorage<4, 4, float>  mProbability;
-    ::ll::TypedStorage<8, 8, ::Mob&> mMob;
-    ::ll::TypedStorage<4, 4, int>    mTotalLookTime;
-    ::ll::TypedStorage<4, 4, float>  mInitialRotation;
-    ::ll::TypedStorage<4, 4, float>  mTargetRotation;
+    float  mMinAngleOfView;
+    float  mMaxAngleOfView;
+    int    mMinLookTime;
+    int    mMaxLookTime;
+    float  mProbability;
+    ::Mob& mMob;
+    int    mTotalLookTime;
+    float  mInitialRotation;
+    float  mTargetRotation;
     // NOLINTEND
-
-public:
-    // prevent constructor by default
-    RandomLookAroundGoal& operator=(RandomLookAroundGoal const&);
-    RandomLookAroundGoal(RandomLookAroundGoal const&);
-    RandomLookAroundGoal();
 
 public:
     // virtual functions
@@ -43,6 +38,42 @@ public:
     virtual void tick() /*override*/;
 
     virtual void appendDebugInfo(::std::string& str) const /*override*/;
+
+    virtual ~RandomLookAroundGoal() /*override*/ = default;
+    // NOLINTEND
+
+public:
+    // member functions
+    // NOLINTBEGIN
+#if defined(LL_PLAT_A)
+    MCNAPI RandomLookAroundGoal(::Mob& mob, ::std::string name, ::GoalId const& goalId);
+#endif
+    // NOLINTEND
+
+public:
+    // special member functions without symbols
+    // NOLINTBEGIN
+    explicit RandomLookAroundGoal(::Mob&);
+
+#if !defined(LL_PLAT_A)
+    RandomLookAroundGoal(::Mob& mob, ::std::string name, ::GoalId const& goalId);
+#endif
+    // NOLINTEND
+
+public:
+    // prevent constructor by default
+    // NOLINTBEGIN
+    RandomLookAroundGoal& operator=(RandomLookAroundGoal const&);
+    RandomLookAroundGoal();
+    RandomLookAroundGoal(RandomLookAroundGoal const&);
+    // NOLINTEND
+
+public:
+    // constructor thunks
+    // NOLINTBEGIN
+#if defined(LL_PLAT_A)
+    MCNAPI void* $constructor(::Mob& mob, ::std::string name, ::GoalId const& goalId);
+#endif
     // NOLINTEND
 
 public:
@@ -57,8 +88,6 @@ public:
     MCNAPI void $tick();
 
     MCNAPI void $appendDebugInfo(::std::string& str) const;
-
-
     // NOLINTEND
 
 public:

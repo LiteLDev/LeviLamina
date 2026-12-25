@@ -8,15 +8,17 @@ struct CameraDefinition {
 public:
     // member variables
     // NOLINTBEGIN
-    ::ll::TypedStorage<4, 4, float> mFieldOfViewDegrees;
-    ::ll::TypedStorage<4, 4, float> mNearPlane;
-    ::ll::TypedStorage<4, 4, float> mFarPlane;
+    float mFieldOfViewDegrees;
+    float mNearPlane;
+    float mFarPlane;
     // NOLINTEND
 
 public:
     // static variables
     // NOLINTBEGIN
-    MCNAPI static ::std::string_view const& NAME();
+#if !defined(LL_PLAT_A)
+    MCAPI static ::std::string_view const& NAME();
+#endif
     // NOLINTEND
 };
 

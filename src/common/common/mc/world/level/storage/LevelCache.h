@@ -15,10 +15,32 @@ class LevelCache {
 public:
     // member variables
     // NOLINTBEGIN
-    ::ll::TypedStorage<8, 848, ::LevelSummary>                            summary;
-    ::ll::TypedStorage<8, 16, ::Bedrock::UniqueOwnerPointer<::LevelData>> data;
-    ::ll::TypedStorage<1, 1, bool>                                        dirtySummary;
-    ::ll::TypedStorage<1, 1, bool>                                        isPartiallyCopied;
-    ::ll::TypedStorage<1, 1, bool>                                        isLevelDataInvalid;
+    ::LevelSummary                             summary;
+    ::Bedrock::UniqueOwnerPointer<::LevelData> data;
+    bool                                       dirtySummary;
+    bool                                       isPartiallyCopied;
+    bool                                       isLevelDataInvalid;
+    // NOLINTEND
+
+public:
+    // member functions
+    // NOLINTBEGIN
+    MCNAPI ~LevelCache();
+    // NOLINTEND
+
+public:
+    // special member functions without symbols
+    // NOLINTBEGIN
+    LevelCache() = default;
+
+    explicit LevelCache(::Bedrock::UniqueOwnerPointer<::LevelData>);
+
+    LevelCache(::Bedrock::UniqueOwnerPointer<::LevelData>, ::LevelSummary const&);
+    // NOLINTEND
+
+public:
+    // destructor thunk
+    // NOLINTBEGIN
+    MCNAPI void $destructor();
     // NOLINTEND
 };

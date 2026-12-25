@@ -5,6 +5,9 @@
 // auto generated forward declare list
 // clang-format off
 class Container;
+#if defined(LL_PLAT_A)
+class ItemStack;
+#endif
 class LootPool;
 class LootTableContext;
 class Random;
@@ -16,21 +19,36 @@ class LootTable {
 public:
     // member variables
     // NOLINTBEGIN
-    ::ll::TypedStorage<8, 32, ::std::string>                                mDir;
-    ::ll::TypedStorage<8, 24, ::std::vector<::std::unique_ptr<::LootPool>>> mPools;
+    ::std::string                                mDir;
+    ::std::vector<::std::unique_ptr<::LootPool>> mPools;
     // NOLINTEND
 
 public:
     // member functions
     // NOLINTBEGIN
-    MCAPI void deserialize(
+    LL_PLATVAL_CA(MCAPI, MCNAPI)
+    void deserialize(
         ::Json::Value const& table,
         bool                 usingUpcomingCreatorFeaturesExperiment,
         ::SemVersion const&  jsonVersion
     );
 
-    MCAPI void fill(::Container& container, ::Random& random, ::LootTableContext& context);
+    LL_PLATVAL_CA(MCAPI, MCNAPI) void fill(::Container& container, ::Random& random, ::LootTableContext& context);
 
     MCNAPI ::std::string getDir() const;
+
+#if defined(LL_PLAT_A)
+    MCNAPI ::std::vector<::std::unique_ptr<::LootPool>> const& getPools() const;
+
+    MCNAPI ::std::vector<::ItemStack> getRandomItems(::Random& random, ::LootTableContext& context) const;
+#endif
+    // NOLINTEND
+
+public:
+    // special member functions without symbols
+    // NOLINTBEGIN
+    LootTable() = default;
+
+    explicit LootTable(::std::string);
     // NOLINTEND
 };

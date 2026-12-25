@@ -19,14 +19,22 @@ public:
     // virtual functions
     // NOLINTBEGIN
     virtual ::mce::Color get(::BlockSource&, ::BlockPos const&) const /*override*/;
+
+    virtual ~WhiteMapPolicy() /*override*/ = default;
     // NOLINTEND
 
 public:
     // virtual function thunks
     // NOLINTBEGIN
     MCNAPI ::mce::Color $get(::BlockSource&, ::BlockPos const&) const;
+    // NOLINTEND
 
-
+public:
+    // vftables
+    // NOLINTBEGIN
+#if defined(LL_PLAT_A)
+    MCNAPI static void** $vftable();
+#endif
     // NOLINTEND
 };
 

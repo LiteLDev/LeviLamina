@@ -6,8 +6,8 @@ class LootPoolTiers {
 public:
     // member variables
     // NOLINTBEGIN
-    ::ll::TypedStorage<4, 4, int>   mRangeForInitialTier;
-    ::ll::TypedStorage<4, 4, int>   mBonusRolls;
-    ::ll::TypedStorage<4, 4, float> mBonusRollChance;
+    int   mRangeForInitialTier;
+    int   mBonusRolls;
+    float mBonusRollChance;
     // NOLINTEND
 };

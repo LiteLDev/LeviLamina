@@ -8,10 +8,10 @@ struct WallFoliageArchetype {
 public:
     // member variables
     // NOLINTBEGIN
-    ::ll::TypedStorage<4, 4, int>   mSizeCount;
-    ::ll::TypedStorage<1, 1, bool>  mIsBonemealable;
-    ::ll::TypedStorage<4, 4, float> mBounciness;
-    ::ll::TypedStorage<4, 4, float> mFallDamageMultiplier;
+    int   mSizeCount;
+    bool  mIsBonemealable;
+    float mBounciness;
+    float mFallDamageMultiplier;
     // NOLINTEND
 };
 

@@ -8,9 +8,21 @@ struct HttpRequest {
 public:
     // member variables
     // NOLINTBEGIN
-    ::ll::TypedStorage<8, 32, ::std::string> method;
-    ::ll::TypedStorage<8, 32, ::std::string> path;
-    ::ll::TypedStorage<8, 32, ::std::string> body;
+    ::std::string method;
+    ::std::string path;
+    ::std::string body;
+    // NOLINTEND
+
+public:
+    // member functions
+    // NOLINTBEGIN
+    MCNAPI ~HttpRequest();
+    // NOLINTEND
+
+public:
+    // destructor thunk
+    // NOLINTBEGIN
+    MCNAPI void $destructor();
     // NOLINTEND
 };
 

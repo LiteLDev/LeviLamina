@@ -19,19 +19,13 @@ struct Instance {
 public:
     // member variables
     // NOLINTBEGIN
-    ::ll::TypedStorage<8, 8, ::FlatteningUtils::LegacyBlockInfo const&> info;
-    ::ll::TypedStorage<8, 64, ::std::function<::Block const*(int)>>     blockComplexAliasCallback;
-    ::ll::TypedStorage<8, 96, ::ItemRegistryComplexAlias>               itemComplexAliasCallback;
-    ::ll::TypedStorage<8, 64, ::std::function<void()>>                  registerAlteredStatesCallback;
-    ::ll::TypedStorage<8, 32, ::BaseGameVersion>                        baseGameVersion;
-    ::ll::TypedStorage<8, 24, ::SemVersion>                             blockJsonFormatVersion;
+    ::FlatteningUtils::LegacyBlockInfo const& info;
+    ::std::function<::Block const*(int)>      blockComplexAliasCallback;
+    ::ItemRegistryComplexAlias                itemComplexAliasCallback;
+    ::std::function<void()>                   registerAlteredStatesCallback;
+    ::BaseGameVersion                         baseGameVersion;
+    ::SemVersion                              blockJsonFormatVersion;
     // NOLINTEND
-
-public:
-    // prevent constructor by default
-    Instance& operator=(Instance const&);
-    Instance(Instance const&);
-    Instance();
 
 public:
     // member functions
@@ -40,9 +34,17 @@ public:
     // NOLINTEND
 
 public:
+    // prevent constructor by default
+    // NOLINTBEGIN
+    Instance& operator=(Instance const&);
+    Instance();
+    Instance(Instance const&);
+    // NOLINTEND
+
+public:
     // destructor thunk
     // NOLINTBEGIN
-    MCNAPI void $dtor();
+    MCNAPI void $destructor();
     // NOLINTEND
 };
 

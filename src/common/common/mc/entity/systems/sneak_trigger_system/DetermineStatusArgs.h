@@ -20,21 +20,24 @@ struct DetermineStatusArgs {
 public:
     // member variables
     // NOLINTBEGIN
-    ::ll::TypedStorage<8, 8, ::MoveInputComponent const&>                    mMoveInput;
-    ::ll::TypedStorage<8, 8, ::PlayerInputRequestComponent const&>           mInputRequest;
-    ::ll::TypedStorage<8, 8, ::ActorDataFlagComponent const&>                mActorData;
-    ::ll::TypedStorage<1, 1, bool const>                                     mIsCrawlingEnabled;
-    ::ll::TypedStorage<4, 4, ::GameType>                                     mDefaultGameType;
-    ::ll::TypedStorage<1, 1, bool>                                           mWasInWater;
-    ::ll::TypedStorage<1, 1, bool>                                           mIsRiding;
-    ::ll::TypedStorage<8, 8, ::optional_ref<::ActorGameTypeComponent const>> mActorGameType;
+    ::MoveInputComponent const&                    mMoveInput;
+    ::PlayerInputRequestComponent const&           mInputRequest;
+    ::ActorDataFlagComponent const&                mActorData;
+    bool const                                     mIsCrawlingEnabled;
+    ::GameType                                     mDefaultGameType;
+    bool                                           mWasInWater;
+    bool                                           mIsRiding;
+    ::optional_ref<::ActorGameTypeComponent const> mActorGameType;
     // NOLINTEND
 
 public:
     // prevent constructor by default
+    // NOLINTBEGIN
+#if !defined(LL_PLAT_A)
     DetermineStatusArgs& operator=(DetermineStatusArgs const&);
-    DetermineStatusArgs(DetermineStatusArgs const&);
     DetermineStatusArgs();
+#endif
+    // NOLINTEND
 };
 
 } // namespace SneakTriggerSystem

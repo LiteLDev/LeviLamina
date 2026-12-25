@@ -2,12 +2,10 @@
 
 #include "mc/_HeaderOutputPredefine.h"
 
-// auto generated inclusion list
-#include "mc/external/webrtc/ArrayView.h"
-
 // auto generated forward declare list
 // clang-format off
 namespace webrtc { class ByteBufferWriter; }
+namespace webrtc { template <typename T0, ::std::ptrdiff_t T1> class ArrayView; }
 // clang-format on
 
 namespace webrtc {
@@ -16,34 +14,40 @@ class ByteBufferReader {
 public:
     // member variables
     // NOLINTBEGIN
-    ::ll::UntypedStorage<8, 8> mUnka71e17;
+    ::ll::UntypedStorage<8, 8> mUnke55849;
     ::ll::UntypedStorage<8, 8> mUnkbce699;
     ::ll::UntypedStorage<8, 8> mUnkd3b2bd;
     ::ll::UntypedStorage<8, 8> mUnk1130be;
     // NOLINTEND
 
 public:
-    // prevent constructor by default
-    ByteBufferReader& operator=(ByteBufferReader const&);
-    ByteBufferReader(ByteBufferReader const&);
-    ByteBufferReader();
-
-public:
     // member functions
     // NOLINTBEGIN
+    MCNAPI explicit ByteBufferReader(::webrtc::ArrayView<uchar const> bytes);
+
     MCNAPI explicit ByteBufferReader(::webrtc::ByteBufferWriter const& buf);
 
-    MCNAPI explicit ByteBufferReader(::webrtc::ArrayView<uchar const> bytes);
+#if defined(LL_PLAT_A)
+    MCNAPI void Construct(uchar const* bytes, uint64 len);
+#endif
 
     MCNAPI bool Consume(uint64 size);
 
     MCNAPI bool ReadBytes(::webrtc::ArrayView<uchar> val);
+
+#if defined(LL_PLAT_A)
+    MCNAPI bool ReadBytes(uchar* val, uint64 len);
+#endif
 
     MCNAPI bool ReadString(::std::string* val, uint64 len);
 
     MCNAPI bool ReadStringView(::std::string_view* val, uint64 len);
 
     MCNAPI bool ReadUInt16(ushort* val);
+
+#if defined(LL_PLAT_A)
+    MCNAPI bool ReadUInt24(uint* val);
+#endif
 
     MCNAPI bool ReadUInt32(uint* val);
 
@@ -55,11 +59,25 @@ public:
     // NOLINTEND
 
 public:
+    // special member functions without symbols
+    // NOLINTBEGIN
+    ByteBufferReader(::webrtc::ByteBufferReader const&) = default;
+
+    ::webrtc::ByteBufferReader& operator=(::webrtc::ByteBufferReader const&) = default;
+    // NOLINTEND
+
+public:
+    // prevent constructor by default
+    // NOLINTBEGIN
+    ByteBufferReader();
+    // NOLINTEND
+
+public:
     // constructor thunks
     // NOLINTBEGIN
-    MCNAPI void* $ctor(::webrtc::ByteBufferWriter const& buf);
+    MCNAPI void* $constructor(::webrtc::ArrayView<uchar const> bytes);
 
-    MCNAPI void* $ctor(::webrtc::ArrayView<uchar const> bytes);
+    MCNAPI void* $constructor(::webrtc::ByteBufferWriter const& buf);
     // NOLINTEND
 };
 

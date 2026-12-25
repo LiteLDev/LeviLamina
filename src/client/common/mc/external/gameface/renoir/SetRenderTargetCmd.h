@@ -4,19 +4,18 @@
 
 namespace renoir {
 
-struct SetRenderTargetCmd {
+#if defined(LL_PLAT_C)
+struct SetRenderTargetCmd
+#else
+struct alignas(8) SetRenderTargetCmd
+#endif
+{
 public:
     // member variables
     // NOLINTBEGIN
-    ::ll::UntypedStorage<4, 4> mUnk950a89;
-    ::ll::UntypedStorage<1, 4> mUnk87a028;
+    ::ll::UntypedStorage<4, 4> mUnkabea37;
+    ::ll::UntypedStorage<4, 4> mUnk37520e;
     // NOLINTEND
-
-public:
-    // prevent constructor by default
-    SetRenderTargetCmd& operator=(SetRenderTargetCmd const&);
-    SetRenderTargetCmd(SetRenderTargetCmd const&);
-    SetRenderTargetCmd();
 };
 
 } // namespace renoir

@@ -20,6 +20,22 @@ class ItemReplacementCommandUtil {
 public:
     // static functions
     // NOLINTBEGIN
+#if !defined(LL_PLAT_A)
+    MCNAPI static void _replaceArmorSlots(
+        ::Util::ReplacementResults&          replacementResults,
+        ::Actor&                             entity,
+        ::gsl::span<::ItemStack const>       itemSpan,
+        ::SharedTypes::Legacy::EquipmentSlot slotType,
+        int                                  count
+    );
+#endif
+
+    MCNAPI static ::Util::ReplacementResults replaceActorSlotsOrError(::Util::ActorReplacementParams& actorParams);
+
+    MCNAPI static ::Util::ReplacementResults
+    replaceContainerSlotsOrError(::Util::ContainerReplacementParams& containerParams);
+
+#if defined(LL_PLAT_A)
     MCNAPI static void _replaceArmorSlots(
         ::Util::ReplacementResults&          replacementResults,
         ::Actor&                             entity,
@@ -27,11 +43,7 @@ public:
         ::SharedTypes::Legacy::EquipmentSlot slotType,
         int                                  count
     );
-
-    MCNAPI static ::Util::ReplacementResults replaceActorSlotsOrError(::Util::ActorReplacementParams& actorParams);
-
-    MCNAPI static ::Util::ReplacementResults
-    replaceContainerSlotsOrError(::Util::ContainerReplacementParams& containerParams);
+#endif
     // NOLINTEND
 };
 

@@ -12,8 +12,8 @@ struct Transform {
 public:
     // member variables
     // NOLINTBEGIN
-    ::ll::TypedStorage<4, 4, ::ItemTransformType> mType;
-    ::ll::TypedStorage<4, 64, ::Matrix>           mTransform;
+    ::ItemTransformType mType;
+    ::Matrix            mTransform;
     // NOLINTEND
 };
 

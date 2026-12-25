@@ -11,10 +11,14 @@
 // auto generated forward declare list
 // clang-format off
 class ComponentItem;
+#if defined(LL_PLAT_A)
+class HashedString;
+#endif
 class ItemStack;
 class Player;
 class ProjectileItemComponent;
 class SemVersion;
+namespace SharedTypes::v1_20_50 { struct ThrowableItemComponent; }
 namespace cereal { struct ReflectionCtx; }
 // clang-format on
 
@@ -22,14 +26,14 @@ class ThrowableItemComponent : public ::NetworkedItemComponent<::ThrowableItemCo
 public:
     // member variables
     // NOLINTBEGIN
-    ::ll::TypedStorage<1, 1, bool>                             mDoSwing;
-    ::ll::TypedStorage<4, 4, float>                            mMinDrawDuration;
-    ::ll::TypedStorage<4, 4, float>                            mDrawDuration;
-    ::ll::TypedStorage<4, 4, float>                            mLaunchPowerScale;
-    ::ll::TypedStorage<4, 4, float>                            mMaxLaunchPower;
-    ::ll::TypedStorage<1, 1, bool>                             mScalePowerByDrawDuration;
-    ::ll::TypedStorage<1, 1, bool>                             mTriggerActorUseItemEvent;
-    ::ll::TypedStorage<8, 16, ::Bedrock::PubSub::Subscription> mOnUseSubscription;
+    bool                            mDoSwing;
+    float                           mMinDrawDuration;
+    float                           mDrawDuration;
+    float                           mLaunchPowerScale;
+    float                           mMaxLaunchPower;
+    bool                            mScalePowerByDrawDuration;
+    bool                            mTriggerActorUseItemEvent;
+    ::Bedrock::PubSub::Subscription mOnUseSubscription;
     // NOLINTEND
 
 public:
@@ -38,11 +42,19 @@ public:
     virtual void handleVersionBasedInitialization(::SemVersion const& originalJsonVersion) /*override*/;
 
     virtual void _initializeComponent(::ComponentItem& owner) /*override*/;
+
+    virtual ~ThrowableItemComponent() /*override*/ = default;
     // NOLINTEND
 
 public:
     // member functions
     // NOLINTBEGIN
+#if defined(LL_PLAT_A)
+    MCNAPI explicit ThrowableItemComponent(bool doSwing);
+
+    MCNAPI explicit ThrowableItemComponent(::SharedTypes::v1_20_50::ThrowableItemComponent component);
+#endif
+
     MCNAPI void _doThrow(
         ::ItemStack&                     item,
         ::Player&                        player,
@@ -55,6 +67,18 @@ public:
     // NOLINTEND
 
 public:
+    // special member functions without symbols
+    // NOLINTBEGIN
+    ThrowableItemComponent() = default;
+
+#if !defined(LL_PLAT_A)
+    explicit ThrowableItemComponent(bool doSwing);
+
+    explicit ThrowableItemComponent(::SharedTypes::v1_20_50::ThrowableItemComponent component);
+#endif
+    // NOLINTEND
+
+public:
     // static functions
     // NOLINTBEGIN
     MCNAPI static void bindType(
@@ -62,6 +86,28 @@ public:
         ::std::vector<::AllExperiments> const& requiredToggles,
         ::std::optional<::SemVersion>          releasedMinFormatVersion
     );
+
+#if defined(LL_PLAT_A)
+    MCNAPI static ::HashedString const& getIdentifier();
+#endif
+    // NOLINTEND
+
+public:
+    // constructor thunks
+    // NOLINTBEGIN
+#if defined(LL_PLAT_A)
+    MCNAPI void* $constructor(bool doSwing);
+
+    MCNAPI void* $constructor(::SharedTypes::v1_20_50::ThrowableItemComponent component);
+#endif
+    // NOLINTEND
+
+public:
+    // destructor thunk
+    // NOLINTBEGIN
+#if defined(LL_PLAT_A)
+    MCNAPI void $destructor();
+#endif
     // NOLINTEND
 
 public:
@@ -70,8 +116,6 @@ public:
     MCNAPI void $handleVersionBasedInitialization(::SemVersion const& originalJsonVersion);
 
     MCNAPI void $_initializeComponent(::ComponentItem& owner);
-
-
     // NOLINTEND
 
 public:

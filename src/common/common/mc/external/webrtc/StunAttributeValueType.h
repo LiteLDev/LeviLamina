@@ -4,15 +4,15 @@
 
 namespace webrtc {
 
-enum class StunAttributeValueType : int {
-    Unknown    = 0,
-    Address    = 1,
-    XorAddress = 2,
-    Uint32     = 3,
-    Uint64     = 4,
-    ByteString = 5,
-    ErrorCode  = 6,
-    Uint16List = 7,
+enum class StunAttributeValueType : LL_PLATVAL_CA(int, uint){
+    STUN_VALUE_UNKNOWN     = 0,
+    STUN_VALUE_ADDRESS     = 1,
+    STUN_VALUE_XOR_ADDRESS = 2,
+    STUN_VALUE_UINT32      = 3,
+    STUN_VALUE_UINT64      = 4,
+    STUN_VALUE_BYTE_STRING = 5,
+    STUN_VALUE_ERROR_CODE  = 6,
+    STUN_VALUE_UINT16_LIST = 7,
 };
 
 }

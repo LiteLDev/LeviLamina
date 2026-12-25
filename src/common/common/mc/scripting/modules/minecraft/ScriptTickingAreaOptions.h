@@ -18,10 +18,9 @@ struct ScriptTickingAreaOptions {
 public:
     // member variables
     // NOLINTBEGIN
-    ::ll::TypedStorage<4, 12, ::Vec3> mTo;
-    ::ll::TypedStorage<4, 12, ::Vec3> mFrom;
-    ::ll::TypedStorage<8, 32, ::Scripting::StrongTypedObjectHandle<::ScriptModuleMinecraft::ScriptDimension>>
-        mDimension;
+    ::Vec3                                                                         mTo;
+    ::Vec3                                                                         mFrom;
+    ::Scripting::StrongTypedObjectHandle<::ScriptModuleMinecraft::ScriptDimension> mDimension;
     // NOLINTEND
 
 public:

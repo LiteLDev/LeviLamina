@@ -9,22 +9,64 @@
 // clang-format off
 class PacketSender;
 class PlayerAbilitiesManager;
+#if !defined(LL_PLAT_S)
 struct ActorUniqueID;
+#endif
 // clang-format on
 
 class PlayerPermissionsSynchroniser {
 public:
     // member variables
     // NOLINTBEGIN
-    ::ll::TypedStorage<8, 24, ::Bedrock::NonOwnerPointer<::PacketSender>>           mPacketSender;
-    ::ll::TypedStorage<8, 24, ::Bedrock::NonOwnerPointer<::PlayerAbilitiesManager>> mPlayerAbilitiesManager;
+    ::Bedrock::NonOwnerPointer<::PacketSender>           mPacketSender;
+    ::Bedrock::NonOwnerPointer<::PlayerAbilitiesManager> mPlayerAbilitiesManager;
     // NOLINTEND
 
 public:
     // member functions
     // NOLINTBEGIN
-#ifdef LL_PLAT_C
+#if defined(LL_PLAT_A)
+    MCNAPI explicit PlayerPermissionsSynchroniser(
+        ::Bedrock::NonOwnerPointer<::PlayerAbilitiesManager> playerAbilitiesManager
+    );
+#endif
+
+    MCNAPI ~PlayerPermissionsSynchroniser();
+
+#if !defined(LL_PLAT_S)
     MCNAPI void sendPermissionsRequest(::ActorUniqueID playerId);
 #endif
+
+#if defined(LL_PLAT_A)
+    MCNAPI void setPacketSender(::PacketSender& packetSender);
+#endif
+    // NOLINTEND
+
+public:
+    // special member functions without symbols
+    // NOLINTBEGIN
+#if !defined(LL_PLAT_A)
+    explicit PlayerPermissionsSynchroniser(::Bedrock::NonOwnerPointer<::PlayerAbilitiesManager> playerAbilitiesManager);
+#endif
+    // NOLINTEND
+
+public:
+    // prevent constructor by default
+    // NOLINTBEGIN
+    PlayerPermissionsSynchroniser();
+    // NOLINTEND
+
+public:
+    // constructor thunks
+    // NOLINTBEGIN
+#if defined(LL_PLAT_A)
+    MCNAPI void* $constructor(::Bedrock::NonOwnerPointer<::PlayerAbilitiesManager> playerAbilitiesManager);
+#endif
+    // NOLINTEND
+
+public:
+    // destructor thunk
+    // NOLINTBEGIN
+    MCNAPI void $destructor();
     // NOLINTEND
 };

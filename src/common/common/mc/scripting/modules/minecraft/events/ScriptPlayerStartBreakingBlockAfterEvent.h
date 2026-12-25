@@ -22,38 +22,42 @@ namespace ScriptModuleMinecraft {
 struct ScriptPlayerStartBreakingBlockAfterEvent : public ::ScriptModuleMinecraft::ScriptBlockEvent {
 public:
     // ScriptPlayerStartBreakingBlockAfterEvent inner types define
+#if !defined(LL_PLAT_A)
     using QueueType = ::ScriptModuleMinecraft::ScriptPlayerBreakingBlockAfterEventIntermediateData;
+#endif
 
 public:
     // member variables
     // NOLINTBEGIN
-    ::ll::TypedStorage<8, 32, ::Scripting::StrongTypedObjectHandle<::ScriptModuleMinecraft::ScriptPlayer>> mPlayer;
-    ::ll::TypedStorage<
-        8,
-        40,
-        ::std::optional<::Scripting::StrongTypedObjectHandle<::ScriptModuleMinecraft::ScriptItemStack>>>
-        mHeldItemStack;
-    ::ll::TypedStorage<8, 32, ::Scripting::StrongTypedObjectHandle<::ScriptModuleMinecraft::ScriptBlockPermutation>>
-                                                                    mBlockPermutation;
-    ::ll::TypedStorage<4, 4, ::ScriptModuleMinecraft::ScriptFacing> mFace;
+    ::Scripting::StrongTypedObjectHandle<::ScriptModuleMinecraft::ScriptPlayer>                     mPlayer;
+    ::std::optional<::Scripting::StrongTypedObjectHandle<::ScriptModuleMinecraft::ScriptItemStack>> mHeldItemStack;
+    ::Scripting::StrongTypedObjectHandle<::ScriptModuleMinecraft::ScriptBlockPermutation>           mBlockPermutation;
+    ::ScriptModuleMinecraft::ScriptFacing                                                           mFace;
     // NOLINTEND
-
-public:
-    // prevent constructor by default
-    ScriptPlayerStartBreakingBlockAfterEvent& operator=(ScriptPlayerStartBreakingBlockAfterEvent const&);
-    ScriptPlayerStartBreakingBlockAfterEvent();
 
 public:
     // member functions
     // NOLINTBEGIN
-    MCNAPI
-    ScriptPlayerStartBreakingBlockAfterEvent(::ScriptModuleMinecraft::ScriptPlayerStartBreakingBlockAfterEvent const&);
-
     MCNAPI ScriptPlayerStartBreakingBlockAfterEvent(
         ::std::shared_ptr<::ScriptModuleMinecraft::ScriptPlayerBreakingBlockAfterEventIntermediateData> const&
                                               eventData,
         ::Scripting::WeakLifetimeScope const& scope
     );
+
+    MCNAPI
+    ScriptPlayerStartBreakingBlockAfterEvent(::ScriptModuleMinecraft::ScriptPlayerStartBreakingBlockAfterEvent const&);
+
+#if defined(LL_PLAT_A)
+    MCNAPI
+    ScriptPlayerStartBreakingBlockAfterEvent(::ScriptModuleMinecraft::ScriptPlayerStartBreakingBlockAfterEvent&&);
+#endif
+    // NOLINTEND
+
+public:
+    // prevent constructor by default
+    // NOLINTBEGIN
+    ScriptPlayerStartBreakingBlockAfterEvent& operator=(ScriptPlayerStartBreakingBlockAfterEvent const&);
+    ScriptPlayerStartBreakingBlockAfterEvent();
     // NOLINTEND
 
 public:
@@ -65,13 +69,17 @@ public:
 public:
     // constructor thunks
     // NOLINTBEGIN
-    MCNAPI void* $ctor(::ScriptModuleMinecraft::ScriptPlayerStartBreakingBlockAfterEvent const&);
-
-    MCNAPI void* $ctor(
+    MCNAPI void* $constructor(
         ::std::shared_ptr<::ScriptModuleMinecraft::ScriptPlayerBreakingBlockAfterEventIntermediateData> const&
                                               eventData,
         ::Scripting::WeakLifetimeScope const& scope
     );
+
+    MCNAPI void* $constructor(::ScriptModuleMinecraft::ScriptPlayerStartBreakingBlockAfterEvent const&);
+
+#if defined(LL_PLAT_A)
+    MCNAPI void* $constructor(::ScriptModuleMinecraft::ScriptPlayerStartBreakingBlockAfterEvent&&);
+#endif
     // NOLINTEND
 };
 

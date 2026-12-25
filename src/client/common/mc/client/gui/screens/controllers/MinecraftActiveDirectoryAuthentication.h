@@ -20,13 +20,13 @@ class MinecraftActiveDirectoryAuthentication : public ::ActiveDirectoryAuthentic
 public:
     // member variables
     // NOLINTBEGIN
-    ::ll::TypedStorage<8, 16, ::std::shared_ptr<::MinecraftScreenModel>> mMinecraftScreenModel;
+    ::std::shared_ptr<::MinecraftScreenModel> mMinecraftScreenModel;
     // NOLINTEND
 
 public:
     // virtual functions
     // NOLINTBEGIN
-    virtual ~MinecraftActiveDirectoryAuthentication() /*override*/ = default;
+    virtual ~MinecraftActiveDirectoryAuthentication() /*override*/;
 
     virtual ::ActiveDirectoryAuthenticationState getAuthenticationState() const /*override*/;
 
@@ -61,7 +61,41 @@ public:
 public:
     // member functions
     // NOLINTBEGIN
+#if defined(LL_PLAT_A)
+    MCNAPI explicit MinecraftActiveDirectoryAuthentication(::std::shared_ptr<::MinecraftScreenModel> model);
+#endif
+
     MCNAPI bool _isIOS() const;
+    // NOLINTEND
+
+public:
+    // special member functions without symbols
+    // NOLINTBEGIN
+#if defined(LL_PLAT_C)
+    explicit MinecraftActiveDirectoryAuthentication(::std::shared_ptr<::MinecraftScreenModel> model);
+#endif
+    // NOLINTEND
+
+public:
+    // prevent constructor by default
+    // NOLINTBEGIN
+    MinecraftActiveDirectoryAuthentication();
+    // NOLINTEND
+
+public:
+    // constructor thunks
+    // NOLINTBEGIN
+#if defined(LL_PLAT_A)
+    MCNAPI void* $constructor(::std::shared_ptr<::MinecraftScreenModel> model);
+#endif
+    // NOLINTEND
+
+public:
+    // destructor thunk
+    // NOLINTBEGIN
+#if defined(LL_PLAT_A)
+    MCNAPI void $destructor();
+#endif
     // NOLINTEND
 
 public:

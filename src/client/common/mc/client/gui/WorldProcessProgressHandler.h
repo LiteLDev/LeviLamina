@@ -22,22 +22,18 @@ public:
 public:
     // member variables
     // NOLINTBEGIN
-    ::ll::TypedStorage<8, 64, ::std::function<float()>>           mOnTick;
-    ::ll::TypedStorage<8, 64, ::std::function<::LoadingState()>>  mGetLoadingStateCallback;
-    ::ll::TypedStorage<4, 4, float>                               mProgress;
-    ::ll::TypedStorage<4, 4, ::WorldProcessProgressHandler::Type> mWorldProcessType;
-    ::ll::TypedStorage<1, 1, bool>                                mExitOnComplete;
-    ::ll::TypedStorage<1, 1, bool>                                mExitRequested;
+    ::std::function<float()>            mOnTick;
+    ::std::function<::LoadingState()>   mGetLoadingStateCallback;
+    float                               mProgress;
+    ::WorldProcessProgressHandler::Type mWorldProcessType;
+    bool                                mExitOnComplete;
+    bool                                mExitRequested;
     // NOLINTEND
-
-public:
-    // prevent constructor by default
-    WorldProcessProgressHandler();
 
 public:
     // virtual functions
     // NOLINTBEGIN
-    virtual ~WorldProcessProgressHandler() /*override*/ = default;
+    virtual ~WorldProcessProgressHandler() /*override*/;
 
     virtual void tick(::MinecraftScreenModel& minecraftScreenModel) /*override*/;
 
@@ -66,14 +62,28 @@ public:
     // NOLINTEND
 
 public:
+    // prevent constructor by default
+    // NOLINTBEGIN
+    WorldProcessProgressHandler();
+    // NOLINTEND
+
+public:
     // constructor thunks
     // NOLINTBEGIN
-    MCNAPI void* $ctor(
+    MCNAPI void* $constructor(
         ::WorldProcessProgressHandler::Type worldProcessType,
         ::std::function<float()>            tickCallback,
         ::std::function<::LoadingState()>   getLoadingStateCallback,
         bool                                exitOnComplete
     );
+    // NOLINTEND
+
+public:
+    // destructor thunk
+    // NOLINTBEGIN
+#if defined(LL_PLAT_A)
+    MCNAPI void $destructor();
+#endif
     // NOLINTEND
 
 public:
@@ -92,5 +102,13 @@ public:
     MCNAPI ::std::string $getTitleText() const;
 
     MCNAPI ::std::string $getName() const;
+    // NOLINTEND
+
+public:
+    // vftables
+    // NOLINTBEGIN
+#if defined(LL_PLAT_A)
+    MCNAPI static void** $vftable();
+#endif
     // NOLINTEND
 };

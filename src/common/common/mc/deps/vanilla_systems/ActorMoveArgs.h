@@ -14,8 +14,8 @@ struct ActorMoveArgs {
 public:
     // member variables
     // NOLINTBEGIN
-    ::ll::TypedStorage<8, 8, ::VanillaSystems::IActorAdapter*>              mActorAdapter;
-    ::ll::TypedStorage<8, 8, ::VanillaSystems::IBlockSourceFactoryAdapter*> mBlockSourceFactoryAdapter;
+    ::VanillaSystems::IActorAdapter*              mActorAdapter;
+    ::VanillaSystems::IBlockSourceFactoryAdapter* mBlockSourceFactoryAdapter;
     // NOLINTEND
 };
 

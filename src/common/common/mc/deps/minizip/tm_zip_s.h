@@ -6,17 +6,20 @@ struct tm_zip_s {
 public:
     // member variables
     // NOLINTBEGIN
-    ::ll::UntypedStorage<4, 4> mUnkf1fbb8;
-    ::ll::UntypedStorage<4, 4> mUnkef0b8d;
-    ::ll::UntypedStorage<4, 4> mUnkc162d2;
-    ::ll::UntypedStorage<4, 4> mUnk82235f;
-    ::ll::UntypedStorage<4, 4> mUnk2d20af;
-    ::ll::UntypedStorage<4, 4> mUnkdb26b1;
+    ::ll::UntypedStorage<4, 4> mUnkc206ad;
+    ::ll::UntypedStorage<4, 4> mUnk8e90de;
+    ::ll::UntypedStorage<4, 4> mUnk7c73d6;
+    ::ll::UntypedStorage<4, 4> mUnka45713;
+    ::ll::UntypedStorage<4, 4> mUnka1bdd0;
+    ::ll::UntypedStorage<4, 4> mUnkc5b0b6;
     // NOLINTEND
 
 public:
     // prevent constructor by default
+    // NOLINTBEGIN
+#if !defined(LL_PLAT_A)
     tm_zip_s& operator=(tm_zip_s const&);
-    tm_zip_s(tm_zip_s const&);
     tm_zip_s();
+#endif
+    // NOLINTEND
 };

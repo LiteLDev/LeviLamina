@@ -13,15 +13,29 @@ struct CroakGoalDefinition : public ::SharedTypes::BaseGoalDefinition {
 public:
     // member variables
     // NOLINTBEGIN
-    ::ll::TypedStorage<4, 8, ::SharedTypes::FloatRange>                  mIntervalRange;
-    ::ll::TypedStorage<4, 8, ::SharedTypes::FloatRange>                  mDurationRange;
-    ::ll::TypedStorage<8, 232, ::SharedTypes::v1_21_20::FilterGroupData> mFilters;
+    ::SharedTypes::FloatRange                mIntervalRange;
+    ::SharedTypes::FloatRange                mDurationRange;
+    ::SharedTypes::v1_21_20::FilterGroupData mFilters;
+    // NOLINTEND
+
+public:
+    // member functions
+    // NOLINTBEGIN
+    MCNAPI ~CroakGoalDefinition();
     // NOLINTEND
 
 public:
     // static variables
     // NOLINTBEGIN
-    MCNAPI static ::std::string_view const& NAME();
+#if !defined(LL_PLAT_A)
+    MCAPI static ::std::string_view const& NAME();
+#endif
+    // NOLINTEND
+
+public:
+    // destructor thunk
+    // NOLINTBEGIN
+    MCNAPI void $destructor();
     // NOLINTEND
 };
 

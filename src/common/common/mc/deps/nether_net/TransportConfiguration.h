@@ -16,32 +16,51 @@ public:
     // clang-format on
 
     // TransportConfiguration inner types define
+    using DefaultSignalingInterface = ::std::variant<::std::monostate, ::NetherNet::TransportConfiguration::Http>;
+
+#if !defined(LL_PLAT_A)
+    using None = ::std::monostate;
+#endif
+
     struct Http {
     public:
         // member variables
         // NOLINTBEGIN
-        ::ll::TypedStorage<8, 32, ::std::string> mBindAddress;
-        ::ll::TypedStorage<2, 2, ushort>         mPort;
+        ::std::string mBindAddress;
+        ushort        mPort;
         // NOLINTEND
     };
-
-    using DefaultSignalingInterface = ::std::variant<::std::monostate, ::NetherNet::TransportConfiguration::Http>;
-
-    using None = ::std::monostate;
 
 public:
     // member variables
     // NOLINTBEGIN
-    ::ll::TypedStorage<8, 1536, ::NetherNet::StunRelayServer[16]>    mStunRelayServers;
-    ::ll::TypedStorage<4, 4, int>                                    mStunRelayServerCount;
-    ::ll::TypedStorage<8, 1536, ::NetherNet::MappedAddressRange[16]> mKnownMappedAddressRanges;
-    ::ll::TypedStorage<4, 4, int>                                    mKnownMappedAddressRangeCount;
-    ::ll::TypedStorage<8, 48, ::std::variant<::std::monostate, ::NetherNet::TransportConfiguration::Http>>
-                                     mDefaultSignalingChannel;
-    ::ll::TypedStorage<4, 4, int>    mNegotiationTimeoutInSeconds;
-    ::ll::TypedStorage<2, 2, ushort> mMinUdpPort;
-    ::ll::TypedStorage<2, 2, ushort> mMaxUdpPort;
-    ::ll::TypedStorage<1, 1, bool>   mGlobalUdpPort;
+    ::NetherNet::StunRelayServer                                                mStunRelayServers[16];
+    int                                                                         mStunRelayServerCount;
+    ::NetherNet::MappedAddressRange                                             mKnownMappedAddressRanges[16];
+    int                                                                         mKnownMappedAddressRangeCount;
+    ::std::variant<::std::monostate, ::NetherNet::TransportConfiguration::Http> mDefaultSignalingChannel;
+    int                                                                         mNegotiationTimeoutInSeconds;
+    ushort                                                                      mMinUdpPort;
+    ushort                                                                      mMaxUdpPort;
+    bool                                                                        mGlobalUdpPort;
+    // NOLINTEND
+
+public:
+    // member functions
+    // NOLINTBEGIN
+    MCNAPI ~TransportConfiguration();
+    // NOLINTEND
+
+public:
+    // special member functions without symbols
+    // NOLINTBEGIN
+    TransportConfiguration() = default;
+    // NOLINTEND
+
+public:
+    // destructor thunk
+    // NOLINTBEGIN
+    MCNAPI void $destructor();
     // NOLINTEND
 };
 

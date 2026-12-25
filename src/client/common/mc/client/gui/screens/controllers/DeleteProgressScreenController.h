@@ -4,12 +4,12 @@
 
 // auto generated inclusion list
 #include "mc/client/gui/DirtyFlag.h"
+#include "mc/client/gui/ProgressHandler.h"
 #include "mc/client/gui/screens/controllers/MinecraftScreenController.h"
 
 // auto generated forward declare list
 // clang-format off
 class MinecraftScreenModel;
-class ProgressHandler;
 namespace Json { class Value; }
 // clang-format on
 
@@ -17,19 +17,15 @@ class DeleteProgressScreenController : public ::MinecraftScreenController {
 public:
     // member variables
     // NOLINTBEGIN
-    ::ll::TypedStorage<1, 1, bool>                                                mHasTicked;
-    ::ll::TypedStorage<1, 1, bool>                                                mInitiated;
-    ::ll::TypedStorage<1, 1, bool>                                                mNext;
-    ::ll::TypedStorage<8, 32, ::std::string>                                      mCalledFrom;
-    ::ll::TypedStorage<8, 8, int64>                                               mLastAudioProgressNotificationUpdate;
-    ::ll::TypedStorage<8, 8, int64 const>                                         mProgressMessageInterval;
-    ::ll::TypedStorage<8, 8, ::std::unique_ptr<::ProgressHandler>>                mProgressHandler;
-    ::ll::TypedStorage<8, 40, ::std::deque<::std::unique_ptr<::ProgressHandler>>> mProgressHandlerList;
+    bool                                               mHasTicked;
+    bool                                               mInitiated;
+    bool                                               mNext;
+    ::std::string                                      mCalledFrom;
+    int64                                              mLastAudioProgressNotificationUpdate;
+    int64 const                                        mProgressMessageInterval;
+    ::std::unique_ptr<::ProgressHandler>               mProgressHandler;
+    ::std::deque<::std::unique_ptr<::ProgressHandler>> mProgressHandlerList;
     // NOLINTEND
-
-public:
-    // prevent constructor by default
-    DeleteProgressScreenController();
 
 public:
     // virtual functions
@@ -41,6 +37,8 @@ public:
     virtual void addStaticScreenVars(::Json::Value& globalVars) /*override*/;
 
     virtual ::std::string _getButtonADescription() /*override*/;
+
+    virtual ~DeleteProgressScreenController() /*override*/ = default;
     // NOLINTEND
 
 public:
@@ -56,13 +54,27 @@ public:
     // NOLINTEND
 
 public:
+    // prevent constructor by default
+    // NOLINTBEGIN
+    DeleteProgressScreenController();
+    // NOLINTEND
+
+public:
     // constructor thunks
     // NOLINTBEGIN
-    MCNAPI void* $ctor(
+    MCNAPI void* $constructor(
         ::std::shared_ptr<::MinecraftScreenModel>          model,
         ::std::string const&                               calledFrom,
         ::std::deque<::std::unique_ptr<::ProgressHandler>> progressHandlerList
     );
+    // NOLINTEND
+
+public:
+    // destructor thunk
+    // NOLINTBEGIN
+#if defined(LL_PLAT_A)
+    MCNAPI void $destructor();
+#endif
     // NOLINTEND
 
 public:
@@ -75,5 +87,15 @@ public:
     MCNAPI void $addStaticScreenVars(::Json::Value& globalVars);
 
     MCNAPI ::std::string $_getButtonADescription();
+    // NOLINTEND
+
+public:
+    // vftables
+    // NOLINTBEGIN
+#if defined(LL_PLAT_A)
+    MCNAPI static void** $vftable();
+
+    MCNAPI static void** $vftableForEnableNonOwnerReferences();
+#endif
     // NOLINTEND
 };

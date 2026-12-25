@@ -5,6 +5,13 @@
 // auto generated inclusion list
 #include "mc/legacy/ActorRuntimeID.h"
 
+// auto generated forward declare list
+// clang-format off
+#if defined(LL_PLAT_A)
+class NpcRequestPacket;
+#endif
+// clang-format on
+
 struct NpcRequestPacketPayload {
 public:
     // NpcRequestPacketPayload inner types define
@@ -21,46 +28,113 @@ public:
 public:
     // member variables
     // NOLINTBEGIN
-    ::ll::TypedStorage<8, 8, ::ActorRuntimeID>                       mId;
-    ::ll::TypedStorage<1, 1, ::NpcRequestPacketPayload::RequestType> mType;
-    ::ll::TypedStorage<8, 32, ::std::string>                         mActions;
-    ::ll::TypedStorage<1, 1, uchar>                                  mActionIndex;
-    ::ll::TypedStorage<8, 32, ::std::string>                         mSceneName;
+    ::ActorRuntimeID                       mId;
+    ::NpcRequestPacketPayload::RequestType mType;
+    ::std::string                          mActions;
+    uchar                                  mActionIndex;
+    ::std::string                          mSceneName;
     // NOLINTEND
 
-#ifdef LL_PLAT_S
-#else // LL_PLAT_C
-public:
-    // prevent constructor by default
-    NpcRequestPacketPayload();
-
-#endif
 public:
     // member functions
     // NOLINTBEGIN
-#ifdef LL_PLAT_C
+#if !defined(LL_PLAT_S)
     MCNAPI NpcRequestPacketPayload(::ActorRuntimeID id, ::std::string const& newActions);
-
-    MCNAPI NpcRequestPacketPayload(::ActorRuntimeID id, int actionIndex, ::std::string const& sceneName);
 
     MCNAPI NpcRequestPacketPayload(
         ::ActorRuntimeID                       id,
         ::NpcRequestPacketPayload::RequestType type,
         ::std::string const&                   sceneName
     );
+
+    MCNAPI NpcRequestPacketPayload(::ActorRuntimeID id, int actionIndex, ::std::string const& sceneName);
+#endif
+
+#if !defined(LL_PLAT_A)
+    MCNAPI NpcRequestPacketPayload(::NpcRequestPacketPayload const&);
+#endif
+
+    MCNAPI ~NpcRequestPacketPayload();
+
+#if defined(LL_PLAT_A)
+    MCNAPI ::std::string const& getInteractText() const;
+
+    MCNAPI ::std::string const& getNpcName() const;
+
+    MCNAPI ::std::string const& getSceneName() const;
+
+    MCNAPI int getSkin() const;
+#endif
+
+#if !defined(LL_PLAT_A)
+    MCNAPI ::NpcRequestPacketPayload& operator=(::NpcRequestPacketPayload&&);
+#endif
+    // NOLINTEND
+
+public:
+    // special member functions without symbols
+    // NOLINTBEGIN
+    NpcRequestPacketPayload() = default;
+
+    explicit NpcRequestPacketPayload(::ActorRuntimeID);
+
+#if defined(LL_PLAT_S)
+    NpcRequestPacketPayload(::ActorRuntimeID id, ::std::string const& newActions);
+
+    NpcRequestPacketPayload(
+        ::ActorRuntimeID                       id,
+        ::NpcRequestPacketPayload::RequestType type,
+        ::std::string const&                   sceneName
+    );
+#endif
+
+    NpcRequestPacketPayload(::ActorRuntimeID, ::NpcRequestPacketPayload::RequestType, ::std::string, uchar);
+
+#if defined(LL_PLAT_S)
+    NpcRequestPacketPayload(::ActorRuntimeID id, int actionIndex, ::std::string const& sceneName);
+#endif
+    // NOLINTEND
+
+public:
+    // prevent constructor by default
+    // NOLINTBEGIN
+#if !defined(LL_PLAT_A)
+    NpcRequestPacketPayload& operator=(NpcRequestPacketPayload const&);
+#endif
+    // NOLINTEND
+
+public:
+    // static functions
+    // NOLINTBEGIN
+#if defined(LL_PLAT_A)
+    MCNAPI static ::NpcRequestPacket requestSetInteractText(::ActorRuntimeID id, ::std::string text);
+
+    MCNAPI static ::NpcRequestPacket requestSetName(::ActorRuntimeID id, ::std::string name);
+
+    MCNAPI static ::NpcRequestPacket requestSetSkin(::ActorRuntimeID id, int skin);
 #endif
     // NOLINTEND
 
 public:
     // constructor thunks
     // NOLINTBEGIN
-#ifdef LL_PLAT_C
-    MCNAPI void* $ctor(::ActorRuntimeID id, ::std::string const& newActions);
-
-    MCNAPI void* $ctor(::ActorRuntimeID id, int actionIndex, ::std::string const& sceneName);
+#if !defined(LL_PLAT_S)
+    MCNAPI void* $constructor(::ActorRuntimeID id, ::std::string const& newActions);
 
     MCNAPI void*
-    $ctor(::ActorRuntimeID id, ::NpcRequestPacketPayload::RequestType type, ::std::string const& sceneName);
+    $constructor(::ActorRuntimeID id, ::NpcRequestPacketPayload::RequestType type, ::std::string const& sceneName);
+
+    MCNAPI void* $constructor(::ActorRuntimeID id, int actionIndex, ::std::string const& sceneName);
 #endif
+
+#if !defined(LL_PLAT_A)
+    MCNAPI void* $constructor(::NpcRequestPacketPayload const&);
+#endif
+    // NOLINTEND
+
+public:
+    // destructor thunk
+    // NOLINTBEGIN
+    MCNAPI void $destructor();
     // NOLINTEND
 };

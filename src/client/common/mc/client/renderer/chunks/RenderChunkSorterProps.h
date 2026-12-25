@@ -8,9 +8,10 @@ struct TerrainLayer;
 // clang-format on
 
 namespace RenderChunkSorterProps {
+
 // static variables
 // NOLINTBEGIN
-MCNAPI ::std::add_lvalue_reference_t<::TerrainLayer const*[]> sBlockToTerrainLayerMap();
+MCNAPI ::std::add_lvalue_reference_t<::TerrainLayer const* [22]> sBlockToTerrainLayerMap();
 // NOLINTEND
 
 } // namespace RenderChunkSorterProps

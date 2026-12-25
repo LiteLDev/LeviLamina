@@ -2,14 +2,31 @@
 
 #include "mc/_HeaderOutputPredefine.h"
 
+// auto generated forward declare list
+// clang-format off
+struct MolangEvalParams;
+// clang-format on
+
 struct MolangEvalStackState {
 public:
     // member variables
     // NOLINTBEGIN
-    ::ll::TypedStorage<8, 8, uint64> mContinueIndexStackSize;
-    ::ll::TypedStorage<8, 8, uint64> mBreakIndexStackSize;
-    ::ll::TypedStorage<8, 8, uint64> mDataStackSize;
-    ::ll::TypedStorage<8, 8, uint64> mMissingVariableOrActorIndexStackSize;
-    ::ll::TypedStorage<8, 8, uint64> mPublicAccessModeStackSize;
+    uint64 mContinueIndexStackSize;
+    uint64 mBreakIndexStackSize;
+    uint64 mDataStackSize;
+    uint64 mMissingVariableOrActorIndexStackSize;
+    uint64 mPublicAccessModeStackSize;
+    // NOLINTEND
+
+public:
+    // special member functions without symbols
+    // NOLINTBEGIN
+    explicit MolangEvalStackState(::MolangEvalParams&);
+    // NOLINTEND
+
+public:
+    // prevent constructor by default
+    // NOLINTBEGIN
+    MolangEvalStackState();
     // NOLINTEND
 };

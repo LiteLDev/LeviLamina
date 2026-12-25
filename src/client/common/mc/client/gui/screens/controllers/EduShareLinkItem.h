@@ -9,9 +9,21 @@ struct EduShareLinkItem {
 public:
     // member variables
     // NOLINTBEGIN
-    ::ll::TypedStorage<8, 32, ::std::string>    shareUri;
-    ::ll::TypedStorage<8, 32, ::std::string>    id;
-    ::ll::TypedStorage<8, 32, ::std::string>    title;
-    ::ll::TypedStorage<4, 4, ::EduShareUriType> shareType;
+    ::std::string     shareUri;
+    ::std::string     id;
+    ::std::string     title;
+    ::EduShareUriType shareType;
+    // NOLINTEND
+
+public:
+    // member functions
+    // NOLINTBEGIN
+    MCNAPI ~EduShareLinkItem();
+    // NOLINTEND
+
+public:
+    // destructor thunk
+    // NOLINTBEGIN
+    MCNAPI void $destructor();
     // NOLINTEND
 };

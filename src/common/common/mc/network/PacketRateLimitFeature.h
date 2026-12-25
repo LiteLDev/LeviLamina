@@ -9,14 +9,8 @@ class PacketRateLimitFeature {
 public:
     // member variables
     // NOLINTBEGIN
-    ::ll::UntypedStorage<8, 32> mUnkd5bd6e;
+    ::ll::UntypedStorage<8, 32> mUnkcc32d9;
     // NOLINTEND
-
-public:
-    // prevent constructor by default
-    PacketRateLimitFeature& operator=(PacketRateLimitFeature const&);
-    PacketRateLimitFeature(PacketRateLimitFeature const&);
-    PacketRateLimitFeature();
 
 public:
     // member functions
@@ -27,8 +21,15 @@ public:
     // NOLINTEND
 
 public:
+    // prevent constructor by default
+    // NOLINTBEGIN
+    PacketRateLimitFeature& operator=(PacketRateLimitFeature const&);
+    PacketRateLimitFeature();
+    // NOLINTEND
+
+public:
     // constructor thunks
     // NOLINTBEGIN
-    MCNAPI void* $ctor(::std::shared_ptr<::PacketGroupDefinition::PacketGroupBuilder> packetGroupBuilder);
+    MCNAPI void* $constructor(::std::shared_ptr<::PacketGroupDefinition::PacketGroupBuilder> packetGroupBuilder);
     // NOLINTEND
 };

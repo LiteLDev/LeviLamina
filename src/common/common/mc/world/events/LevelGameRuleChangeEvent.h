@@ -11,8 +11,8 @@ struct LevelGameRuleChangeEvent {
 public:
     // member variables
     // NOLINTBEGIN
-    ::ll::TypedStorage<4, 4, ::GameRules::GameRulesIndex>                          mRule;
-    ::ll::TypedStorage<1, 1, ::GameRule::Type>                                     mType;
-    ::ll::TypedStorage<4, 8, ::std::variant<::cereal::NullType, bool, int, float>> mValue;
+    ::GameRules::GameRulesIndex                          mRule;
+    ::GameRule::Type                                     mType;
+    ::std::variant<::cereal::NullType, bool, int, float> mValue;
     // NOLINTEND
 };

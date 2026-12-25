@@ -11,36 +11,43 @@ struct BiomeReplacement {
 public:
     // member variables
     // NOLINTBEGIN
-    ::ll::TypedStorage<8, 8, ::gsl::not_null<::Biome const*>>                 mReplacementBiome;
-    ::ll::TypedStorage<8, 32, ::std::string>                                  mDimension;
-    ::ll::TypedStorage<8, 24, ::std::vector<::gsl::not_null<::Biome const*>>> mTargetBiomes;
-    ::ll::TypedStorage<4, 4, float>                                           mAmount;
-    ::ll::TypedStorage<4, 4, float>                                           mNoiseFrequencyScale;
-    ::ll::TypedStorage<4, 4, uint>                                            mReplacementIndex;
+    ::gsl::not_null<::Biome const*>                mReplacementBiome;
+    ::std::string                                  mDimension;
+    ::std::vector<::gsl::not_null<::Biome const*>> mTargetBiomes;
+    float                                          mAmount;
+    float                                          mNoiseFrequencyScale;
+    uint                                           mReplacementIndex;
     // NOLINTEND
-
-public:
-    // prevent constructor by default
-    BiomeReplacement& operator=(BiomeReplacement const&);
-    BiomeReplacement();
 
 public:
     // member functions
     // NOLINTBEGIN
+#if !defined(LL_PLAT_A)
     MCNAPI BiomeReplacement(::BiomeReplacement const&);
+#endif
 
     MCNAPI ~BiomeReplacement();
     // NOLINTEND
 
 public:
+    // prevent constructor by default
+    // NOLINTBEGIN
+#if !defined(LL_PLAT_A)
+    BiomeReplacement& operator=(BiomeReplacement const&);
+#endif
+    // NOLINTEND
+
+public:
     // constructor thunks
     // NOLINTBEGIN
-    MCNAPI void* $ctor(::BiomeReplacement const&);
+#if !defined(LL_PLAT_A)
+    MCNAPI void* $constructor(::BiomeReplacement const&);
+#endif
     // NOLINTEND
 
 public:
     // destructor thunk
     // NOLINTBEGIN
-    MCNAPI void $dtor();
+    MCNAPI void $destructor();
     // NOLINTEND
 };

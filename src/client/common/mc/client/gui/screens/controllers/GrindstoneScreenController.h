@@ -27,19 +27,14 @@ public:
 public:
     // member variables
     // NOLINTBEGIN
-    ::ll::TypedStorage<8, 16, ::std::shared_ptr<::GrindstoneContainerManagerController>>
-                                                                      mGrindstoneContainerManagerController;
-    ::ll::TypedStorage<4, 4, ::GrindstoneScreenController::SlotIndex> mHoveredSlot;
+    ::std::shared_ptr<::GrindstoneContainerManagerController> mGrindstoneContainerManagerController;
+    ::GrindstoneScreenController::SlotIndex                   mHoveredSlot;
     // NOLINTEND
-
-public:
-    // prevent constructor by default
-    GrindstoneScreenController();
 
 public:
     // virtual functions
     // NOLINTBEGIN
-    virtual ~GrindstoneScreenController() /*override*/ = default;
+    virtual ~GrindstoneScreenController() /*override*/;
 
     virtual bool _isStillValid() const /*override*/;
 
@@ -55,19 +50,59 @@ public:
 public:
     // member functions
     // NOLINTBEGIN
+#if defined(LL_PLAT_C)
     MCNAPI GrindstoneScreenController(
         ::std::shared_ptr<::ClientInstanceScreenModel> model,
         ::Player&,
         ::BlockPos const& pos,
         ::ActorUniqueID
     );
+#endif
+
+#if defined(LL_PLAT_A)
+    MCNAPI GrindstoneScreenController(
+        ::std::shared_ptr<::ClientInstanceScreenModel> model,
+        ::Player&,
+        ::BlockPos const& pos,
+        ::ActorUniqueID const
+    );
+#endif
+    // NOLINTEND
+
+public:
+    // prevent constructor by default
+    // NOLINTBEGIN
+    GrindstoneScreenController();
     // NOLINTEND
 
 public:
     // constructor thunks
     // NOLINTBEGIN
-    MCNAPI void*
-    $ctor(::std::shared_ptr<::ClientInstanceScreenModel> model, ::Player&, ::BlockPos const& pos, ::ActorUniqueID);
+#if defined(LL_PLAT_C)
+    MCNAPI void* $constructor(
+        ::std::shared_ptr<::ClientInstanceScreenModel> model,
+        ::Player&,
+        ::BlockPos const& pos,
+        ::ActorUniqueID
+    );
+#endif
+
+#if defined(LL_PLAT_A)
+    MCNAPI void* $constructor(
+        ::std::shared_ptr<::ClientInstanceScreenModel> model,
+        ::Player&,
+        ::BlockPos const& pos,
+        ::ActorUniqueID const
+    );
+#endif
+    // NOLINTEND
+
+public:
+    // destructor thunk
+    // NOLINTBEGIN
+#if defined(LL_PLAT_A)
+    MCNAPI void $destructor();
+#endif
     // NOLINTEND
 
 public:
@@ -82,5 +117,15 @@ public:
     MCNAPI ::std::string $_getButtonXDescription();
 
     MCNAPI ::ui::ViewRequest $_onContainerSlotHovered(::std::string const& collectionName, int index);
+    // NOLINTEND
+
+public:
+    // vftables
+    // NOLINTBEGIN
+#if defined(LL_PLAT_A)
+    MCNAPI static void** $vftable();
+
+    MCNAPI static void** $vftableForEnableNonOwnerReferences();
+#endif
     // NOLINTEND
 };

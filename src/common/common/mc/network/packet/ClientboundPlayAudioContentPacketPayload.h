@@ -11,21 +11,45 @@ struct ClientboundPlayAudioContentPacketPayload {
 public:
     // member variables
     // NOLINTBEGIN
-    ::ll::TypedStorage<8, 32, ::Audio::SignedAudioContent> mSharedMetadata;
-    ::ll::TypedStorage<8, 32, ::Audio::SignedAudioContent> mPlaybackContent;
-    ::ll::TypedStorage<1, 1, ::AudioContentPlaybackType>   mPlaybackType;
-    ::ll::TypedStorage<8, 88, ::PlaySoundPacketPayload>    mPlaySound;
+    ::Audio::SignedAudioContent mSharedMetadata;
+    ::Audio::SignedAudioContent mPlaybackContent;
+    ::AudioContentPlaybackType  mPlaybackType;
+    ::PlaySoundPacketPayload    mPlaySound;
     // NOLINTEND
 
 public:
     // member functions
     // NOLINTBEGIN
+    MCNAPI ClientboundPlayAudioContentPacketPayload(::ClientboundPlayAudioContentPacketPayload const&);
+
+#if !defined(LL_PLAT_A)
     MCNAPI ~ClientboundPlayAudioContentPacketPayload();
+
+    MCNAPI ::ClientboundPlayAudioContentPacketPayload& operator=(::ClientboundPlayAudioContentPacketPayload const&);
+
+    MCNAPI ::ClientboundPlayAudioContentPacketPayload& operator=(::ClientboundPlayAudioContentPacketPayload&&);
+#endif
+    // NOLINTEND
+
+public:
+    // prevent constructor by default
+    // NOLINTBEGIN
+#if defined(LL_PLAT_A)
+    ClientboundPlayAudioContentPacketPayload& operator=(ClientboundPlayAudioContentPacketPayload const&);
+#endif
+    // NOLINTEND
+
+public:
+    // constructor thunks
+    // NOLINTBEGIN
+    MCNAPI void* $constructor(::ClientboundPlayAudioContentPacketPayload const&);
     // NOLINTEND
 
 public:
     // destructor thunk
     // NOLINTBEGIN
-    MCNAPI void $dtor();
+#if !defined(LL_PLAT_A)
+    MCNAPI void $destructor();
+#endif
     // NOLINTEND
 };

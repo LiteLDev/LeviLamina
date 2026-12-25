@@ -16,33 +16,41 @@ struct CameraSplineDefinition {
 public:
     // member variables
     // NOLINTBEGIN
-    ::ll::TypedStorage<8, 32, ::std::string>                                                   mName;
-    ::ll::TypedStorage<4, 4, float>                                                            mTotalTime;
-    ::ll::TypedStorage<8, 32, ::std::string>                                                   mSplineType;
-    ::ll::TypedStorage<8, 24, ::std::vector<::SharedTypes::v1_26_0::CameraSplineControlPoint>> mSplineControlPoints;
-    ::ll::TypedStorage<8, 24, ::std::vector<::SharedTypes::v1_26_0::CameraSplineProgressKeyFrame>>
-        mSplineProgressFrames;
-    ::ll::TypedStorage<8, 24, ::std::vector<::SharedTypes::v1_26_0::CameraSplineRotationKeyFrame>>
-        mSplineRotationFrames;
+    ::std::string                                                       mName;
+    float                                                               mTotalTime;
+    ::std::string                                                       mSplineType;
+    ::std::vector<::SharedTypes::v1_26_0::CameraSplineControlPoint>     mSplineControlPoints;
+    ::std::vector<::SharedTypes::v1_26_0::CameraSplineProgressKeyFrame> mSplineProgressFrames;
+    ::std::vector<::SharedTypes::v1_26_0::CameraSplineRotationKeyFrame> mSplineRotationFrames;
     // NOLINTEND
-
-public:
-    // prevent constructor by default
-    CameraSplineDefinition();
 
 public:
     // member functions
     // NOLINTBEGIN
     MCNAPI CameraSplineDefinition(::SharedTypes::v1_26_0::CameraSplineDefinition const&);
 
-    MCNAPI ::SharedTypes::v1_26_0::CameraSplineDefinition& operator=(::SharedTypes::v1_26_0::CameraSplineDefinition&&);
+#if !defined(LL_PLAT_A)
+    MCNAPI ~CameraSplineDefinition();
 
     MCNAPI ::SharedTypes::v1_26_0::CameraSplineDefinition&
     operator=(::SharedTypes::v1_26_0::CameraSplineDefinition const&);
+#endif
+
+    MCNAPI ::SharedTypes::v1_26_0::CameraSplineDefinition& operator=(::SharedTypes::v1_26_0::CameraSplineDefinition&&);
 
     MCNAPI bool operator==(::SharedTypes::v1_26_0::CameraSplineDefinition const& rhs) const;
 
-    MCNAPI ~CameraSplineDefinition();
+#if defined(LL_PLAT_A)
+    MCNAPI CameraSplineDefinition(::SharedTypes::v1_26_0::CameraSplineDefinition&&);
+#endif
+    // NOLINTEND
+
+public:
+    // prevent constructor by default
+    // NOLINTBEGIN
+#if defined(LL_PLAT_A)
+    CameraSplineDefinition& operator=(CameraSplineDefinition const&);
+#endif
     // NOLINTEND
 
 public:
@@ -54,13 +62,19 @@ public:
 public:
     // constructor thunks
     // NOLINTBEGIN
-    MCNAPI void* $ctor(::SharedTypes::v1_26_0::CameraSplineDefinition const&);
+    MCNAPI void* $constructor(::SharedTypes::v1_26_0::CameraSplineDefinition const&);
+
+#if defined(LL_PLAT_A)
+    MCNAPI void* $constructor(::SharedTypes::v1_26_0::CameraSplineDefinition&&);
+#endif
     // NOLINTEND
 
 public:
     // destructor thunk
     // NOLINTBEGIN
-    MCNAPI void $dtor();
+#if !defined(LL_PLAT_A)
+    MCNAPI void $destructor();
+#endif
     // NOLINTEND
 };
 

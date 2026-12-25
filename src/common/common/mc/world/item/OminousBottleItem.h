@@ -25,8 +25,8 @@ class OminousBottleItem : public ::Item {
 public:
     // member variables
     // NOLINTBEGIN
-    ::ll::TypedStorage<8, 64, ::ResolvedItemIconInfo> mIconInfo;
-    ::ll::TypedStorage<8, 168, ::MobEffectInstance>   mMobEffect;
+    ::ResolvedItemIconInfo mIconInfo;
+    ::MobEffectInstance    mMobEffect;
     // NOLINTEND
 
 public:
@@ -36,12 +36,23 @@ public:
 
     virtual ::std::string buildDescriptionId(::ItemDescriptor const&, ::CompoundTag const*) const /*override*/;
 
+#if !defined(LL_PLAT_A)
+    virtual void appendFormattedHovertext(
+        ::ItemStackBase const&               item,
+        ::Level&                             level,
+        ::Bedrock::Safety::RedactableString& hovertext,
+        bool                                 showCategory
+    ) const /*override*/;
+#endif
+
+#if defined(LL_PLAT_A)
     virtual void appendFormattedHovertext(
         ::ItemStackBase const&               item,
         ::Level&                             level,
         ::Bedrock::Safety::RedactableString& hovertext,
         bool const                           showCategory
-    ) const /*override*/;
+    ) const;
+#endif
 
     virtual ::std::string buildEffectDescriptionName(::ItemStackBase const& item, bool) const /*override*/;
 
@@ -56,6 +67,46 @@ public:
     virtual bool isValidAuxValue(int auxValue) const /*override*/;
 
     virtual bool isDestructive(int) const /*override*/;
+
+    virtual ~OminousBottleItem() /*override*/ = default;
+    // NOLINTEND
+
+public:
+    // member functions
+    // NOLINTBEGIN
+#if defined(LL_PLAT_A)
+    MCNAPI OminousBottleItem(::std::string const& name, int id);
+#endif
+    // NOLINTEND
+
+public:
+    // special member functions without symbols
+    // NOLINTBEGIN
+#if !defined(LL_PLAT_A)
+    OminousBottleItem(::std::string const& name, int id);
+#endif
+    // NOLINTEND
+
+public:
+    // prevent constructor by default
+    // NOLINTBEGIN
+    OminousBottleItem();
+    // NOLINTEND
+
+public:
+    // constructor thunks
+    // NOLINTBEGIN
+#if defined(LL_PLAT_A)
+    MCNAPI void* $constructor(::std::string const& name, int id);
+#endif
+    // NOLINTEND
+
+public:
+    // destructor thunk
+    // NOLINTBEGIN
+#if defined(LL_PLAT_A)
+    MCNAPI void $destructor();
+#endif
     // NOLINTEND
 
 public:
@@ -65,12 +116,23 @@ public:
 
     MCNAPI ::std::string $buildDescriptionId(::ItemDescriptor const&, ::CompoundTag const*) const;
 
+#if !defined(LL_PLAT_A)
     MCAPI void $appendFormattedHovertext(
+        ::ItemStackBase const&               item,
+        ::Level&                             level,
+        ::Bedrock::Safety::RedactableString& hovertext,
+        bool                                 showCategory
+    ) const;
+#endif
+
+#if defined(LL_PLAT_A)
+    MCNAPI void $appendFormattedHovertext(
         ::ItemStackBase const&               item,
         ::Level&                             level,
         ::Bedrock::Safety::RedactableString& hovertext,
         bool const                           showCategory
     ) const;
+#endif
 
     MCNAPI ::std::string $buildEffectDescriptionName(::ItemStackBase const& item, bool) const;
 
@@ -85,8 +147,6 @@ public:
     MCNAPI bool $isValidAuxValue(int auxValue) const;
 
     MCNAPI bool $isDestructive(int) const;
-
-
     // NOLINTEND
 
 public:

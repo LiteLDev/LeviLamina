@@ -8,6 +8,9 @@
 
 // auto generated forward declare list
 // clang-format off
+#if defined(LL_PLAT_A)
+namespace SharedTypes::v1_21_120 { struct UseKineticWeaponGoalDefinition; }
+#endif
 namespace cereal { struct ReflectionCtx; }
 // clang-format on
 
@@ -17,37 +20,50 @@ struct UseKineticWeaponGoalDefinition : public ::SharedTypes::v1_26_40::MeleeAtt
 public:
     // member variables
     // NOLINTBEGIN
-    ::ll::TypedStorage<4, 4, float>                     mApproachDistance;
-    ::ll::TypedStorage<4, 8, ::SharedTypes::FloatRange> mRepositionDistance;
-    ::ll::TypedStorage<4, 4, float>                     mRepositionSpeedMultiplier;
-    ::ll::TypedStorage<4, 8, ::SharedTypes::FloatRange> mCooldownDistance;
-    ::ll::TypedStorage<4, 4, float>                     mCooldownSpeedMultiplier;
-    ::ll::TypedStorage<4, 4, float>                     mWeaponReachMultiplier;
-    ::ll::TypedStorage<4, 4, float>                     mWeaponMinSpeedMultiplier;
+    float                     mApproachDistance;
+    ::SharedTypes::FloatRange mRepositionDistance;
+    float                     mRepositionSpeedMultiplier;
+    ::SharedTypes::FloatRange mCooldownDistance;
+    float                     mCooldownSpeedMultiplier;
+    float                     mWeaponReachMultiplier;
+    float                     mWeaponMinSpeedMultiplier;
     // NOLINTEND
 
 public:
     // member functions
     // NOLINTBEGIN
+#if !defined(LL_PLAT_A)
     MCNAPI UseKineticWeaponGoalDefinition();
+#endif
     // NOLINTEND
 
 public:
     // static functions
     // NOLINTBEGIN
     MCNAPI static void bindType(::cereal::ReflectionCtx& ctx);
+
+#if defined(LL_PLAT_A)
+    MCNAPI static void upgrade(
+        ::SharedTypes::v1_21_120::UseKineticWeaponGoalDefinition const& oldDef,
+        ::SharedTypes::v1_26_40::UseKineticWeaponGoalDefinition&        newDef
+    );
+#endif
     // NOLINTEND
 
 public:
     // static variables
     // NOLINTBEGIN
-    MCNAPI static ::std::string_view const& NAME();
+#if !defined(LL_PLAT_A)
+    MCAPI static ::std::string_view const& NAME();
+#endif
     // NOLINTEND
 
 public:
     // constructor thunks
     // NOLINTBEGIN
-    MCNAPI void* $ctor();
+#if !defined(LL_PLAT_A)
+    MCNAPI void* $constructor();
+#endif
     // NOLINTEND
 };
 

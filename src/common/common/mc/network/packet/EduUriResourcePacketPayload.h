@@ -9,6 +9,26 @@ struct EduUriResourcePacketPayload {
 public:
     // member variables
     // NOLINTBEGIN
-    ::ll::TypedStorage<8, 64, ::EduSharedUriResource> mEduSharedUriResource;
+    ::EduSharedUriResource mEduSharedUriResource;
+    // NOLINTEND
+
+public:
+    // member functions
+    // NOLINTBEGIN
+    MCNAPI ~EduUriResourcePacketPayload();
+    // NOLINTEND
+
+public:
+    // special member functions without symbols
+    // NOLINTBEGIN
+    EduUriResourcePacketPayload() = default;
+
+    explicit EduUriResourcePacketPayload(::EduSharedUriResource const&);
+    // NOLINTEND
+
+public:
+    // destructor thunk
+    // NOLINTBEGIN
+    MCNAPI void $destructor();
     // NOLINTEND
 };

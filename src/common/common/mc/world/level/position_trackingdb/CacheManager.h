@@ -9,8 +9,8 @@
 // clang-format off
 class BlockPos;
 class Level;
-struct DimensionType;
 namespace PositionTrackingDB { class TrackingRecord; }
+struct DimensionType;
 // clang-format on
 
 namespace PositionTrackingDB {
@@ -23,16 +23,9 @@ public:
 public:
     // member variables
     // NOLINTBEGIN
-    ::ll::TypedStorage<8, 8, ::Level&> mLevel;
-    ::ll::TypedStorage<8, 16, ::std::map<::PositionTrackingId, ::std::unique_ptr<::PositionTrackingDB::TrackingRecord>>>
-        mLocalCache;
+    ::Level&                                                                                  mLevel;
+    ::std::map<::PositionTrackingId, ::std::unique_ptr<::PositionTrackingDB::TrackingRecord>> mLocalCache;
     // NOLINTEND
-
-public:
-    // prevent constructor by default
-    CacheManager& operator=(CacheManager const&);
-    CacheManager(CacheManager const&);
-    CacheManager();
 
 public:
     // member functions
@@ -42,6 +35,19 @@ public:
         ::BlockPos const&           pos,
         ::DimensionType const&      dimension
     );
+    // NOLINTEND
+
+public:
+    // special member functions without symbols
+    // NOLINTBEGIN
+    explicit CacheManager(::Level&);
+    // NOLINTEND
+
+public:
+    // prevent constructor by default
+    // NOLINTBEGIN
+    CacheManager& operator=(CacheManager const&);
+    CacheManager();
     // NOLINTEND
 };
 

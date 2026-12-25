@@ -9,6 +9,6 @@ struct ServerSideForceSendAllPlayersSpatialActorNetworkDataComponent {
 public:
     // member variables
     // NOLINTBEGIN
-    ::ll::TypedStorage<4, 4, ::ForceSendSpatialDataValue> mForceValue;
+    ::ForceSendSpatialDataValue mForceValue;
     // NOLINTEND
 };

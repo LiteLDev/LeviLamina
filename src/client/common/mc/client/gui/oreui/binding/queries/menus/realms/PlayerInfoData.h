@@ -9,22 +9,51 @@
 #include "mc/client/realms/PlayerPermission.h"
 #include "mc/client/realms/PlayerRole.h"
 
+// auto generated forward declare list
+// clang-format off
+namespace Realms { struct PlayerInfo; }
+// clang-format on
+
 namespace OreUI {
 
 class PlayerInfoData : public ::OreUI::PropertyObject<::OreUI::PlayerInfoData> {
 public:
     // member variables
     // NOLINTBEGIN
-    ::ll::TypedStorage<8, 200, ::OreUI::Property<::std::string, ::std::string>>                           mXuid;
-    ::ll::TypedStorage<8, 200, ::OreUI::Property<::std::string, ::std::string>>                           mGamerTag;
-    ::ll::TypedStorage<8, 200, ::OreUI::Property<::std::string, ::std::string>>                           mGamerIcon;
-    ::ll::TypedStorage<8, 176, ::OreUI::Property<::Realms::PlayerPermission, ::Realms::PlayerPermission>> mPermission;
-    ::ll::TypedStorage<8, 176, ::OreUI::Property<bool, bool>>                                             mIsOnline;
-    ::ll::TypedStorage<8, 176, ::OreUI::Property<bool, bool>>                                             mIsInRealm;
-    ::ll::TypedStorage<8, 176, ::OreUI::Property<int64, int64>>                                           mLastSeenTime;
-    ::ll::TypedStorage<8, 176, ::OreUI::Property<bool, bool>>                                             mHasOptedIn;
-    ::ll::TypedStorage<8, 176, ::OreUI::Property<::Realms::PlayerRole, ::Realms::PlayerRole>>             mRole;
-    ::ll::TypedStorage<8, 176, ::OreUI::Property<::Realms::FetchStatus, ::Realms::FetchStatus>> mFetchProfileStatus;
+    ::OreUI::Property<::std::string, ::std::string>                           mXuid;
+    ::OreUI::Property<::std::string, ::std::string>                           mGamerTag;
+    ::OreUI::Property<::std::string, ::std::string>                           mGamerIcon;
+    ::OreUI::Property<::Realms::PlayerPermission, ::Realms::PlayerPermission> mPermission;
+    ::OreUI::Property<bool, bool>                                             mIsOnline;
+    ::OreUI::Property<bool, bool>                                             mIsInRealm;
+    ::OreUI::Property<int64, int64>                                           mLastSeenTime;
+    ::OreUI::Property<bool, bool>                                             mHasOptedIn;
+    ::OreUI::Property<::Realms::PlayerRole, ::Realms::PlayerRole>             mRole;
+    ::OreUI::Property<::Realms::FetchStatus, ::Realms::FetchStatus>           mFetchProfileStatus;
+    // NOLINTEND
+
+public:
+    // virtual functions
+    // NOLINTBEGIN
+    virtual ~PlayerInfoData() /*override*/ = default;
+    // NOLINTEND
+
+public:
+    // special member functions without symbols
+    // NOLINTBEGIN
+    explicit PlayerInfoData(::Realms::PlayerInfo const&);
+    // NOLINTEND
+
+public:
+    // prevent constructor by default
+    // NOLINTBEGIN
+    PlayerInfoData();
+    // NOLINTEND
+
+public:
+    // destructor thunk
+    // NOLINTBEGIN
+    MCNAPI void $destructor();
     // NOLINTEND
 
 public:

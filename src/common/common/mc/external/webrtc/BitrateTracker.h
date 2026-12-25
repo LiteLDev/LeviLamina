@@ -15,37 +15,61 @@ class BitrateTracker {
 public:
     // member variables
     // NOLINTBEGIN
-    ::ll::UntypedStorage<8, 88> mUnk557a31;
+    ::ll::UntypedStorage<8, LL_PLATVAL_CA(88, 96)> mUnke5c19b;
     // NOLINTEND
-
-public:
-    // prevent constructor by default
-    BitrateTracker& operator=(BitrateTracker const&);
-    BitrateTracker(BitrateTracker const&);
-    BitrateTracker();
 
 public:
     // member functions
     // NOLINTBEGIN
     MCNAPI explicit BitrateTracker(::webrtc::TimeDelta max_window_size);
 
+#if !defined(LL_PLAT_A)
+    MCNAPI ~BitrateTracker();
+#endif
+
     MCNAPI ::std::optional<::webrtc::DataRate> Rate(::webrtc::Timestamp now) const;
 
-    MCNAPI void Update(int64 bytes, ::webrtc::Timestamp now);
+#if defined(LL_PLAT_A)
+    MCNAPI bool SetWindowSize(::webrtc::TimeDelta window_size, ::webrtc::Timestamp now);
+#endif
 
-    MCNAPI ~BitrateTracker();
+    MCNAPI void Update(int64 bytes, ::webrtc::Timestamp now);
+    // NOLINTEND
+
+public:
+    // special member functions without symbols
+    // NOLINTBEGIN
+    BitrateTracker(::webrtc::BitrateTracker const&) = default;
+
+    BitrateTracker(::webrtc::BitrateTracker&&) = default;
+
+#if defined(LL_PLAT_A)
+    ~BitrateTracker() = default;
+#endif
+
+    ::webrtc::BitrateTracker& operator=(::webrtc::BitrateTracker const&) = default;
+
+    ::webrtc::BitrateTracker& operator=(::webrtc::BitrateTracker&&) = default;
+    // NOLINTEND
+
+public:
+    // prevent constructor by default
+    // NOLINTBEGIN
+    BitrateTracker();
     // NOLINTEND
 
 public:
     // constructor thunks
     // NOLINTBEGIN
-    MCNAPI void* $ctor(::webrtc::TimeDelta max_window_size);
+    MCNAPI void* $constructor(::webrtc::TimeDelta max_window_size);
     // NOLINTEND
 
 public:
     // destructor thunk
     // NOLINTBEGIN
-    MCNAPI void $dtor();
+#if !defined(LL_PLAT_A)
+    MCNAPI void $destructor();
+#endif
     // NOLINTEND
 };
 

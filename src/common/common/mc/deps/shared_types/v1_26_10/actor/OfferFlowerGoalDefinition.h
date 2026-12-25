@@ -18,12 +18,18 @@ struct OfferFlowerGoalDefinition : public ::SharedTypes::BaseGoalDefinition {
 public:
     // member variables
     // NOLINTBEGIN
-    ::ll::TypedStorage<4, 4, float>                                      mMaxOfferFlowerDurationSeconds;
-    ::ll::TypedStorage<4, 4, float>                                      mChanceToStart;
-    ::ll::TypedStorage<8, 232, ::SharedTypes::v1_21_20::FilterGroupData> mFilters;
-    ::ll::TypedStorage<4, 12, ::Vec3>                                    mSearchArea;
-    ::ll::TypedStorage<4, 4, float>                                      mMaxRotationX;
-    ::ll::TypedStorage<4, 4, float>                                      mMaxHeadRotationY;
+    float                                    mMaxOfferFlowerDurationSeconds;
+    float                                    mChanceToStart;
+    ::SharedTypes::v1_21_20::FilterGroupData mFilters;
+    ::Vec3                                   mSearchArea;
+    float                                    mMaxRotationX;
+    float                                    mMaxHeadRotationY;
+    // NOLINTEND
+
+public:
+    // member functions
+    // NOLINTBEGIN
+    MCNAPI ~OfferFlowerGoalDefinition();
     // NOLINTEND
 
 public:
@@ -33,7 +39,15 @@ public:
 
     MCNAPI static ::SemVersionConstant const& JSONUTIL_DROP_UNRECOGNIZED_FIELDS_VERSION();
 
-    MCNAPI static ::std::string_view const& NAME();
+#if !defined(LL_PLAT_A)
+    MCAPI static ::std::string_view const& NAME();
+#endif
+    // NOLINTEND
+
+public:
+    // destructor thunk
+    // NOLINTBEGIN
+    MCNAPI void $destructor();
     // NOLINTEND
 };
 

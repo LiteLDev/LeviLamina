@@ -14,19 +14,15 @@ class FeedbackPromptController : public ::ClientInstanceScreenController {
 public:
     // member variables
     // NOLINTBEGIN
-    ::ll::TypedStorage<8, 32, ::std::string const> mTitleId;
-    ::ll::TypedStorage<8, 32, ::std::string const> mImage;
-    ::ll::TypedStorage<8, 32, ::std::string const> mButtonName;
+    ::std::string const mTitleId;
+    ::std::string const mImage;
+    ::std::string const mButtonName;
     // NOLINTEND
-
-public:
-    // prevent constructor by default
-    FeedbackPromptController();
 
 public:
     // virtual functions
     // NOLINTBEGIN
-    virtual ~FeedbackPromptController() /*override*/ = default;
+    virtual ~FeedbackPromptController() /*override*/;
     // NOLINTEND
 
 public:
@@ -41,13 +37,37 @@ public:
     // NOLINTEND
 
 public:
+    // prevent constructor by default
+    // NOLINTBEGIN
+    FeedbackPromptController();
+    // NOLINTEND
+
+public:
     // constructor thunks
     // NOLINTBEGIN
-    MCNAPI void* $ctor(
+    MCNAPI void* $constructor(
         ::std::shared_ptr<::ClientInstanceScreenModel> model,
         ::std::string const&                           titleId,
         ::std::string const&                           image,
         ::std::string const&                           buttonName
     );
+    // NOLINTEND
+
+public:
+    // destructor thunk
+    // NOLINTBEGIN
+#if defined(LL_PLAT_A)
+    MCNAPI void $destructor();
+#endif
+    // NOLINTEND
+
+public:
+    // vftables
+    // NOLINTBEGIN
+#if defined(LL_PLAT_A)
+    MCNAPI static void** $vftable();
+
+    MCNAPI static void** $vftableForEnableNonOwnerReferences();
+#endif
     // NOLINTEND
 };

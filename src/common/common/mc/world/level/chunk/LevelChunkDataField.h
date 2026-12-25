@@ -11,5 +11,5 @@ enum class LevelChunkDataField : int {
     BorderBlocks    = 5,
     RandomTicks     = 6,
     NeighborChanges = 7,
-    Count           = 8,
+    _count          = 8,
 };

@@ -12,14 +12,14 @@ class Thread {
 public:
     // member variables
     // NOLINTBEGIN
-    ::ll::TypedStorage<1, 64, uchar[64]>                               m_internal;
-    ::ll::TypedStorage<8, 8, int (*)(::bx::Thread*, void*)>            m_fn;
-    ::ll::TypedStorage<8, 8, void*>                                    m_userData;
-    ::ll::TypedStorage<8, 224, ::bx::MpScUnboundedBlockingQueue<void>> m_queue;
-    ::ll::TypedStorage<1, 128, ::bx::Semaphore>                        m_sem;
-    ::ll::TypedStorage<4, 4, uint>                                     m_stackSize;
-    ::ll::TypedStorage<4, 4, int>                                      m_exitCode;
-    ::ll::TypedStorage<1, 1, bool>                                     m_running;
+    alignas(16) uchar m_internal[64];
+    int (*m_fn)(::bx::Thread*, void*);
+    void*                                  m_userData;
+    ::bx::MpScUnboundedBlockingQueue<void> m_queue;
+    ::bx::Semaphore                        m_sem;
+    uint                                   m_stackSize;
+    int                                    m_exitCode;
+    bool                                   m_running;
     // NOLINTEND
 
 public:
@@ -33,9 +33,21 @@ public:
     // NOLINTBEGIN
     MCNAPI Thread();
 
+#if defined(LL_PLAT_A)
+    MCNAPI int entry();
+
+    MCNAPI int getExitCode() const;
+#endif
+
     MCNAPI void init(int (*_fn)(::bx::Thread*, void*), void* _userData, uint _stackSize, char const* _name);
 
     MCNAPI bool isRunning() const;
+
+#if defined(LL_PLAT_A)
+    MCNAPI void* pop();
+
+    MCNAPI void push(void* _ptr);
+#endif
 
     MCNAPI void setThreadName(char const* _name);
 
@@ -43,15 +55,23 @@ public:
     // NOLINTEND
 
 public:
+    // special member functions without symbols
+    // NOLINTBEGIN
+    Thread(::bx::Thread const&) = default;
+
+    ::bx::Thread& operator=(::bx::Thread const&) = default;
+    // NOLINTEND
+
+public:
     // constructor thunks
     // NOLINTBEGIN
-    MCNAPI void* $ctor();
+    MCNAPI void* $constructor();
     // NOLINTEND
 
 public:
     // destructor thunk
     // NOLINTBEGIN
-    MCNAPI void $dtor();
+    MCNAPI void $destructor();
     // NOLINTEND
 
 public:

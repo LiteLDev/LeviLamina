@@ -16,20 +16,46 @@ class WeatherConstants : public ::mce::ConstantBufferConstantsBase {
 public:
     // member variables
     // NOLINTBEGIN
-    ::ll::TypedStorage<8, 8, ::mce::ShaderConstantFloat4*> POSITION_OFFSET;
-    ::ll::TypedStorage<8, 8, ::mce::ShaderConstantFloat4*> VELOCITY;
-    ::ll::TypedStorage<8, 8, ::mce::ShaderConstantFloat4*> ALPHA;
-    ::ll::TypedStorage<8, 8, ::mce::ShaderConstantFloat4*> VIEW_POSITION;
-    ::ll::TypedStorage<8, 8, ::mce::ShaderConstantFloat4*> SIZE_SCALE;
-    ::ll::TypedStorage<8, 8, ::mce::ShaderConstantFloat4*> FORWARD;
-    ::ll::TypedStorage<8, 8, ::mce::ShaderConstantFloat4*> UV_INFO;
-    ::ll::TypedStorage<8, 8, ::mce::ShaderConstantFloat4*> PARTICLE_BOX;
+    ::mce::ShaderConstantFloat4* POSITION_OFFSET;
+    ::mce::ShaderConstantFloat4* VELOCITY;
+    ::mce::ShaderConstantFloat4* ALPHA;
+    ::mce::ShaderConstantFloat4* VIEW_POSITION;
+    ::mce::ShaderConstantFloat4* SIZE_SCALE;
+    ::mce::ShaderConstantFloat4* FORWARD;
+    ::mce::ShaderConstantFloat4* UV_INFO;
+    ::mce::ShaderConstantFloat4* PARTICLE_BOX;
     // NOLINTEND
 
 public:
     // virtual functions
     // NOLINTBEGIN
     virtual void init() /*override*/;
+
+    virtual ~WeatherConstants() /*override*/ = default;
+    // NOLINTEND
+
+public:
+    // member functions
+    // NOLINTBEGIN
+#if defined(LL_PLAT_A)
+    MCNAPI WeatherConstants();
+#endif
+    // NOLINTEND
+
+public:
+    // special member functions without symbols
+    // NOLINTBEGIN
+#if defined(LL_PLAT_C)
+    WeatherConstants() = default;
+#endif
+    // NOLINTEND
+
+public:
+    // constructor thunks
+    // NOLINTBEGIN
+#if defined(LL_PLAT_A)
+    MCNAPI void* $constructor();
+#endif
     // NOLINTEND
 
 public:

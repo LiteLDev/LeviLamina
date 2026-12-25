@@ -16,27 +16,43 @@ class GetInteractionPositionForBlockDefinition : public ::BehaviorDefinition {
 public:
     // member variables
     // NOLINTBEGIN
-    ::ll::TypedStorage<4, 12, ::BlockPos>    mTargetBlockPos;
-    ::ll::TypedStorage<8, 32, ::std::string> mTargetBlockPosId;
-    ::ll::TypedStorage<4, 12, ::BlockPos>    mAnchorBlockPos;
-    ::ll::TypedStorage<8, 32, ::std::string> mAnchorBlockPosId;
-    ::ll::TypedStorage<8, 32, ::std::string> mFacingString;
-    ::ll::TypedStorage<8, 32, ::std::string> mFacingStringId;
-    ::ll::TypedStorage<4, 4, int>            mMaxSearchDistance;
-    ::ll::TypedStorage<8, 32, ::std::string> mMaxSearchDistanceId;
+    ::BlockPos    mTargetBlockPos;
+    ::std::string mTargetBlockPosId;
+    ::BlockPos    mAnchorBlockPos;
+    ::std::string mAnchorBlockPosId;
+    ::std::string mFacingString;
+    ::std::string mFacingStringId;
+    int           mMaxSearchDistance;
+    ::std::string mMaxSearchDistanceId;
     // NOLINTEND
 
 public:
     // virtual functions
     // NOLINTBEGIN
     virtual void load(::Json::Value value, ::BehaviorFactory const& factory) /*override*/;
+
+    virtual ~GetInteractionPositionForBlockDefinition() /*override*/ = default;
+    // NOLINTEND
+
+public:
+    // destructor thunk
+    // NOLINTBEGIN
+#if defined(LL_PLAT_A)
+    MCNAPI void $destructor();
+#endif
     // NOLINTEND
 
 public:
     // virtual function thunks
     // NOLINTBEGIN
     MCNAPI void $load(::Json::Value value, ::BehaviorFactory const& factory);
+    // NOLINTEND
 
-
+public:
+    // vftables
+    // NOLINTBEGIN
+#if defined(LL_PLAT_A)
+    MCNAPI static void** $vftable();
+#endif
     // NOLINTEND
 };

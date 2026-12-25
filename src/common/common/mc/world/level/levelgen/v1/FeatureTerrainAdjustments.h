@@ -24,42 +24,82 @@ public:
     // clang-format on
 
     // FeatureTerrainAdjustments inner types define
+    using TerrainAdjustmentToken = ::std::shared_ptr<bool>;
+
     struct Descriptions {
     public:
         // member variables
         // NOLINTBEGIN
-        ::ll::TypedStorage<8, 24, ::std::vector<::std::pair<::BeardDescription, ::std::weak_ptr<bool>>>> mBeardifiers;
-        ::ll::TypedStorage<8, 24, ::std::vector<::std::pair<::BeardAndShaverDescription, ::std::weak_ptr<bool>>>>
-            mBeardAndShavers;
-        ::ll::TypedStorage<8, 24, ::std::vector<::std::pair<::BuryDescription, ::std::weak_ptr<bool>>>> mBurys;
+        ::std::vector<::std::pair<::BeardDescription, ::std::weak_ptr<bool>>>          mBeardifiers;
+        ::std::vector<::std::pair<::BeardAndShaverDescription, ::std::weak_ptr<bool>>> mBeardAndShavers;
+        ::std::vector<::std::pair<::BuryDescription, ::std::weak_ptr<bool>>>           mBurys;
         // NOLINTEND
 
     public:
         // member functions
         // NOLINTBEGIN
+#if defined(LL_PLAT_A)
+        MCNAPI Descriptions();
+
+        MCNAPI Descriptions(::FeatureTerrainAdjustments::Descriptions const& other);
+#endif
+
         MCNAPI ~Descriptions();
+
+#if defined(LL_PLAT_A)
+        MCNAPI ::FeatureTerrainAdjustments::Descriptions& operator=(::FeatureTerrainAdjustments::Descriptions&& other);
+#endif
+        // NOLINTEND
+
+    public:
+        // special member functions without symbols
+        // NOLINTBEGIN
+#if !defined(LL_PLAT_A)
+        Descriptions() = default;
+
+        Descriptions(::FeatureTerrainAdjustments::Descriptions const& other) = default;
+#endif
+
+        Descriptions(::FeatureTerrainAdjustments::Descriptions&&) = default;
+
+        ::FeatureTerrainAdjustments::Descriptions&
+        operator=(::FeatureTerrainAdjustments::Descriptions const&) = default;
+
+#if !defined(LL_PLAT_A)
+        ::FeatureTerrainAdjustments::Descriptions&
+        operator=(::FeatureTerrainAdjustments::Descriptions&& other) = default;
+#endif
+        // NOLINTEND
+
+    public:
+        // constructor thunks
+        // NOLINTBEGIN
+#if defined(LL_PLAT_A)
+        MCNAPI void* $constructor();
+
+        MCNAPI void* $constructor(::FeatureTerrainAdjustments::Descriptions const& other);
+#endif
         // NOLINTEND
 
     public:
         // destructor thunk
         // NOLINTBEGIN
-        MCNAPI void $dtor();
+        MCNAPI void $destructor();
         // NOLINTEND
     };
-
-    using TerrainAdjustmentToken = ::std::shared_ptr<bool>;
 
 public:
     // member variables
     // NOLINTBEGIN
-    ::ll::TypedStorage<8, 64, ::std::unordered_map<::ChunkPos, ::FeatureTerrainAdjustments::Descriptions>>
-                                                  mDescriptionsToProcess;
-    ::ll::TypedStorage<8, 8, ::std::shared_mutex> mMutex;
+    ::std::unordered_map<::ChunkPos, ::FeatureTerrainAdjustments::Descriptions> mDescriptionsToProcess;
+    LL_PLATVAL_CA(::std::shared_mutex, ::std::shared_timed_mutex) mMutex;
     // NOLINTEND
 
 public:
     // member functions
     // NOLINTBEGIN
+    MCNAPI ~FeatureTerrainAdjustments();
+
     MCNAPI ::std::shared_ptr<bool> _insertDescriptions(
         ::std::vector<::ChunkPos> const&                                                           intersectingChunks,
         ::std::function<void(::FeatureTerrainAdjustments::Descriptions&, ::std::weak_ptr<bool>)>&& modifyFn
@@ -78,18 +118,48 @@ public:
     // NOLINTEND
 
 public:
+    // special member functions without symbols
+    // NOLINTBEGIN
+    FeatureTerrainAdjustments() = default;
+    // NOLINTEND
+
+public:
     // static functions
     // NOLINTBEGIN
+#if !defined(LL_PLAT_A)
     MCNAPI static float calculateContribution(
         ::FeatureTerrainAdjustments::Descriptions const& descriptions,
         ::BlockPos const&                                currentPos,
         float                                            noiseValue
     );
+#endif
+
+#if defined(LL_PLAT_A)
+    MCNAPI static float calculateContribution(
+        ::FeatureTerrainAdjustments::Descriptions const& descriptions,
+        ::BlockPos const&                                currentPos,
+        float const                                      noiseValue
+    );
+
+    MCNAPI static ::BeardKernel& getBeardKernel();
+
+    MCNAPI static int maxAffectedY(::FeatureTerrainAdjustments::Descriptions const& descriptions);
+
+    MCNAPI static int minAffectedY(::FeatureTerrainAdjustments::Descriptions const& descriptions);
+
+    MCNAPI static bool shouldDoTerrainAdjustments(::FeatureTerrainAdjustments::Descriptions const& descriptions);
+#endif
     // NOLINTEND
 
 public:
     // static variables
     // NOLINTBEGIN
     MCNAPI static ::BeardKernel& mBeardKernel();
+    // NOLINTEND
+
+public:
+    // destructor thunk
+    // NOLINTBEGIN
+    MCNAPI void $destructor();
     // NOLINTEND
 };

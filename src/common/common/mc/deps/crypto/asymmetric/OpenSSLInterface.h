@@ -9,10 +9,10 @@
 #include "mc/deps/crypto/asymmetric/system/ISystemInterface.h"
 #include "mc/deps/crypto/asymmetric/system/System.h"
 #include "mc/deps/crypto/hash/HashType.h"
-#include "mc/platform/Result.h"
 
 // auto generated forward declare list
 // clang-format off
+namespace Bedrock { template <typename T0, typename T1> class Result; }
 namespace Crypto::Asymmetric { struct EcPublicKeyComponents; }
 namespace Crypto::Asymmetric { struct RsaPublicKeyComponents; }
 // clang-format on
@@ -23,30 +23,24 @@ class OpenSSLInterface : public ::Crypto::Asymmetric::ISystemInterface {
 public:
     // OpenSSLInterface inner types define
     enum class SystemType : int {
-        Rsa  = 0,
-        Ecc  = 1,
+        RSA  = 0,
+        ECC  = 1,
         None = 2,
     };
 
 public:
     // member variables
     // NOLINTBEGIN
-    ::ll::UntypedStorage<4, 4> mUnk2484a2;
-    ::ll::UntypedStorage<4, 4> mUnkce0d9f;
-    ::ll::UntypedStorage<4, 4> mUnk931832;
-    ::ll::UntypedStorage<4, 4> mUnk46aacc;
+    ::ll::UntypedStorage<4, 4> mUnk757bfe;
+    ::ll::UntypedStorage<4, 4> mUnk812808;
+    ::ll::UntypedStorage<4, 4> mUnk8668ba;
+    ::ll::UntypedStorage<4, 4> mUnk70949b;
     // NOLINTEND
-
-public:
-    // prevent constructor by default
-    OpenSSLInterface& operator=(OpenSSLInterface const&);
-    OpenSSLInterface(OpenSSLInterface const&);
-    OpenSSLInterface();
 
 public:
     // virtual functions
     // NOLINTBEGIN
-    virtual ~OpenSSLInterface() /*override*/ = default;
+    virtual ~OpenSSLInterface() /*override*/;
 
     virtual bool generateKeyPair(::std::string& privateKey, ::std::string& publicKey) /*override*/;
 
@@ -94,6 +88,20 @@ public:
 
     virtual ::std::string
     computeSharedSecret(::std::string const& myPrivateKey, ::std::string const& peerPublicKey) /*override*/;
+    // NOLINTEND
+
+public:
+    // special member functions without symbols
+    // NOLINTBEGIN
+    explicit OpenSSLInterface(::Crypto::Asymmetric::System);
+    // NOLINTEND
+
+public:
+    // prevent constructor by default
+    // NOLINTBEGIN
+    OpenSSLInterface& operator=(OpenSSLInterface const&);
+    OpenSSLInterface();
+    OpenSSLInterface(OpenSSLInterface const&);
     // NOLINTEND
 
 public:
@@ -148,8 +156,6 @@ public:
     );
 
     MCNAPI ::std::string $computeSharedSecret(::std::string const& myPrivateKey, ::std::string const& peerPublicKey);
-
-
     // NOLINTEND
 
 public:

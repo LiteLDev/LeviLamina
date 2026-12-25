@@ -2,9 +2,6 @@
 
 #include "mc/_HeaderOutputPredefine.h"
 
-// auto generated inclusion list
-#include "mc/deps/core/container/small_vector_base.h"
-
 // auto generated forward declare list
 // clang-format off
 class Actor;
@@ -14,11 +11,13 @@ class DefinitionTrigger;
 class EventResponse;
 class ItemStackBase;
 class RenderParams;
+namespace Bedrock { template <typename T0> class small_vector_base; }
 struct ActorDefinitionEventStackEntry;
 struct VariantParameterList;
 // clang-format on
 
 namespace ExternalHandlers {
+
 // functions
 // NOLINTBEGIN
 MCNAPI void executeActorTrigger(

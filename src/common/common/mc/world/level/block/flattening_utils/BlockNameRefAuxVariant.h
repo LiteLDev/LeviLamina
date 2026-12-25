@@ -13,9 +13,9 @@ struct BlockNameRefAuxVariant {
 public:
     // member variables
     // NOLINTBEGIN
-    ::ll::TypedStorage<8, 8, ::std::reference_wrapper<::HashedString const>> newBlockName;
-    ::ll::TypedStorage<4, 4, int>                                            aux;
-    ::ll::TypedStorage<4, 4, int>                                            variant;
+    ::std::reference_wrapper<::HashedString const> newBlockName;
+    int                                            aux;
+    int                                            variant;
     // NOLINTEND
 };
 

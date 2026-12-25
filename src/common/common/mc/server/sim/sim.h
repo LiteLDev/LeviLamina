@@ -15,11 +15,15 @@ namespace sim { struct LookAtIntent; }
 // clang-format on
 
 namespace sim {
+
 // functions
 // NOLINTBEGIN
-MCAPI ::sim::LookAtIntent lookAt(::SimulatedPlayer& player, ::EntityContext& entity, ::sim::LookDuration duration);
+LL_PLATVAL_CA(MCAPI, MCNAPI)::sim::BuildIntent startBuild(::SimulatedPlayer& player, ::BlockSource& region, int slot);
 
-MCAPI ::sim::BuildIntent startBuild(::SimulatedPlayer& player, ::BlockSource& region, int slot);
+LL_PLATVAL_CA(
+    MCAPI,
+    MCNAPI
+)::sim::LookAtIntent lookAt(::SimulatedPlayer& player, ::EntityContext& entity, ::sim::LookDuration duration);
 // NOLINTEND
 
 } // namespace sim

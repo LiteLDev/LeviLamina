@@ -13,11 +13,27 @@ struct Element {
 public:
     // member variables
     // NOLINTBEGIN
-    ::ll::TypedStorage<8, 32, ::std::string>                              mName;
-    ::ll::TypedStorage<8, 32, ::std::string>                              mParent;
-    ::ll::TypedStorage<4, 12, ::glm::vec3>                                mPivot;
-    ::ll::TypedStorage<4, 12, ::glm::vec3>                                mRotation;
-    ::ll::TypedStorage<8, 24, ::std::vector<::BlockGeometry::ElementBox>> mBoxes;
+    ::std::string                              mName;
+    ::std::string                              mParent;
+    ::glm::vec3                                mPivot;
+    ::glm::vec3                                mRotation;
+    ::std::vector<::BlockGeometry::ElementBox> mBoxes;
+    // NOLINTEND
+
+public:
+    // member functions
+    // NOLINTBEGIN
+#if defined(LL_PLAT_C)
+    MCNAPI ~Element();
+#endif
+    // NOLINTEND
+
+public:
+    // destructor thunk
+    // NOLINTBEGIN
+#if defined(LL_PLAT_C)
+    MCNAPI void $destructor();
+#endif
     // NOLINTEND
 };
 

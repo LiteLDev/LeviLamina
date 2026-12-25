@@ -17,12 +17,12 @@ struct RandomHoverGoalDefinition : public ::SharedTypes::BaseGoalDefinition {
 public:
     // member variables
     // NOLINTBEGIN
-    ::ll::TypedStorage<4, 4, float>                   mSpeedModifier;
-    ::ll::TypedStorage<4, 4, int>                     mInterval;
-    ::ll::TypedStorage<4, 4, int>                     mXZDist;
-    ::ll::TypedStorage<4, 4, int>                     mYDist;
-    ::ll::TypedStorage<4, 4, float>                   mYOffset;
-    ::ll::TypedStorage<4, 8, ::SharedTypes::IntRange> mHoverHeight;
+    float                   mSpeedModifier;
+    int                     mInterval;
+    int                     mXZDist;
+    int                     mYDist;
+    float                   mYOffset;
+    ::SharedTypes::IntRange mHoverHeight;
     // NOLINTEND
 
 public:
@@ -34,7 +34,9 @@ public:
 public:
     // static variables
     // NOLINTBEGIN
-    MCNAPI static ::std::string_view const& NAME();
+#if !defined(LL_PLAT_A)
+    MCAPI static ::std::string_view const& NAME();
+#endif
     // NOLINTEND
 };
 

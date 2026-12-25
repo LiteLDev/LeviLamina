@@ -15,16 +15,17 @@ class ServerFormBindingInformation : public ::DynamicContentBindingInformation {
 public:
     // member variables
     // NOLINTBEGIN
-    ::ll::TypedStorage<8, 64, ::std::function<void(::std::string const&, ::std::function<void(::Core::Path const&)>)>>
-                                   mRequestCallback;
-    ::ll::TypedStorage<1, 1, bool> mInCreation;
-    ::ll::TypedStorage<1, 1, bool> mIsValid;
+    ::std::function<void(::std::string const&, ::std::function<void(::Core::Path const&)>)> mRequestCallback;
+    bool                                                                                    mInCreation;
+    bool                                                                                    mIsValid;
     // NOLINTEND
 
 public:
     // virtual functions
     // NOLINTBEGIN
     virtual void createBindingData(::Json::Value const& formData) /*override*/;
+
+    virtual ~ServerFormBindingInformation() /*override*/ = default;
     // NOLINTEND
 
 public:
@@ -34,8 +35,24 @@ public:
     // NOLINTEND
 
 public:
+    // destructor thunk
+    // NOLINTBEGIN
+#if defined(LL_PLAT_A)
+    MCNAPI void $destructor();
+#endif
+    // NOLINTEND
+
+public:
     // virtual function thunks
     // NOLINTBEGIN
     MCNAPI void $createBindingData(::Json::Value const& formData);
+    // NOLINTEND
+
+public:
+    // vftables
+    // NOLINTBEGIN
+#if defined(LL_PLAT_A)
+    MCNAPI static void** $vftable();
+#endif
     // NOLINTEND
 };

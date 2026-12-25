@@ -20,13 +20,30 @@ public:
 public:
     // member variables
     // NOLINTBEGIN
-    ::ll::TypedStorage<8, 8, ::ActorRuntimeID>                mRuntimeId;
-    ::ll::TypedStorage<4, 4, ::EffectDuration>                mEffectDurationTicks;
-    ::ll::TypedStorage<1, 1, ::MobEffectPacketPayload::Event> mEventId;
-    ::ll::TypedStorage<4, 4, int>                             mEffectId;
-    ::ll::TypedStorage<4, 4, int>                             mEffectAmplifier;
-    ::ll::TypedStorage<1, 1, bool>                            mShowParticles;
-    ::ll::TypedStorage<1, 1, bool>                            mAmbient;
-    ::ll::TypedStorage<8, 8, ::PlayerInputTick>               mTick;
+    ::ActorRuntimeID                mRuntimeId;
+    ::EffectDuration                mEffectDurationTicks;
+    ::MobEffectPacketPayload::Event mEventId;
+    int                             mEffectId;
+    int                             mEffectAmplifier;
+    bool                            mShowParticles;
+    bool                            mAmbient;
+    ::PlayerInputTick               mTick;
+    // NOLINTEND
+
+public:
+    // special member functions without symbols
+    // NOLINTBEGIN
+    MobEffectPacketPayload() = default;
+
+    MobEffectPacketPayload(
+        ::ActorRuntimeID,
+        ::MobEffectPacketPayload::Event,
+        int,
+        ::EffectDuration,
+        int,
+        bool,
+        bool,
+        uint64
+    );
     // NOLINTEND
 };

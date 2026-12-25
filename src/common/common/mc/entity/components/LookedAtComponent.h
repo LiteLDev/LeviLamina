@@ -11,8 +11,8 @@ struct LookedAtComponent {
 public:
     // member variables
     // NOLINTBEGIN
-    ::ll::TypedStorage<8, 8, ::LookedAtDefinition const*> mDefinition;
-    ::ll::TypedStorage<4, 4, int>                         mCooldown;
-    ::ll::TypedStorage<4, 4, int>                         mLookedAtDuration;
+    ::LookedAtDefinition const* mDefinition;
+    int                         mCooldown;
+    int                         mLookedAtDuration;
     // NOLINTEND
 };

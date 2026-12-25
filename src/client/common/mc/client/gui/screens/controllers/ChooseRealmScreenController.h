@@ -11,34 +11,30 @@
 // auto generated forward declare list
 // clang-format off
 class MainMenuScreenModel;
-struct RealmsWorldInfo;
 namespace Realms { struct Slot; }
 namespace Realms { struct World; }
+struct RealmsWorldInfo;
 // clang-format on
 
 class ChooseRealmScreenController : public ::MainMenuScreenController {
 public:
     // member variables
     // NOLINTBEGIN
-    ::ll::TypedStorage<1, 1, bool>                                    mDirty;
-    ::ll::TypedStorage<1, 1, bool>                                    mSlotsViewToggle;
-    ::ll::TypedStorage<1, 1, bool>                                    mProgressLoadingVisible;
-    ::ll::TypedStorage<4, 4, int>                                     mCurrentRealmIndex;
-    ::ll::TypedStorage<8, 32, ::std::string>                          mCurrentSlotImage;
-    ::ll::TypedStorage<8, 32, ::std::string>                          mCurrentSlotImagePath;
-    ::ll::TypedStorage<1, 1, bool>                                    mIsFetching;
-    ::ll::TypedStorage<8, 24, ::std::vector<::RealmsWorldInfo>>       mRealmsWorldsInfo;
-    ::ll::TypedStorage<8, 64, ::std::function<void(::Realms::World)>> mCallback;
-    ::ll::TypedStorage<8, 64, ::std::function<void()>>                mOnCancelCallback;
-    ::ll::TypedStorage<4, 4, ::SlotSelectedAction>                    mSlotSelectedAction;
-    ::ll::TypedStorage<1, 1, bool>                                    mRealmSlotSelected;
-    ::ll::TypedStorage<1, 1, bool>                                    mShowingConfirmationDialog;
-    ::ll::TypedStorage<1, 1, bool>                                    mIsChangingSlot;
+    bool                                   mDirty;
+    bool                                   mSlotsViewToggle;
+    bool                                   mProgressLoadingVisible;
+    int                                    mCurrentRealmIndex;
+    ::std::string                          mCurrentSlotImage;
+    ::std::string                          mCurrentSlotImagePath;
+    bool                                   mIsFetching;
+    ::std::vector<::RealmsWorldInfo>       mRealmsWorldsInfo;
+    ::std::function<void(::Realms::World)> mCallback;
+    ::std::function<void()>                mOnCancelCallback;
+    ::SlotSelectedAction                   mSlotSelectedAction;
+    bool                                   mRealmSlotSelected;
+    bool                                   mShowingConfirmationDialog;
+    bool                                   mIsChangingSlot;
     // NOLINTEND
-
-public:
-    // prevent constructor by default
-    ChooseRealmScreenController();
 
 public:
     // virtual functions
@@ -50,6 +46,8 @@ public:
     virtual void onDelete() /*override*/;
 
     virtual ::ui::DirtyFlag tick() /*override*/;
+
+    virtual ~ChooseRealmScreenController() /*override*/ = default;
     // NOLINTEND
 
 public:
@@ -68,14 +66,28 @@ public:
     // NOLINTEND
 
 public:
+    // prevent constructor by default
+    // NOLINTBEGIN
+    ChooseRealmScreenController();
+    // NOLINTEND
+
+public:
     // constructor thunks
     // NOLINTBEGIN
-    MCNAPI void* $ctor(
+    MCNAPI void* $constructor(
         ::std::shared_ptr<::MainMenuScreenModel> model,
         ::std::function<void(::Realms::World)>   callback,
         ::SlotSelectedAction                     selectionAction,
         ::std::function<void()>                  onCancelCallback
     );
+    // NOLINTEND
+
+public:
+    // destructor thunk
+    // NOLINTBEGIN
+#if defined(LL_PLAT_A)
+    MCNAPI void $destructor();
+#endif
     // NOLINTEND
 
 public:
@@ -88,5 +100,15 @@ public:
     MCNAPI void $onDelete();
 
     MCNAPI ::ui::DirtyFlag $tick();
+    // NOLINTEND
+
+public:
+    // vftables
+    // NOLINTBEGIN
+#if defined(LL_PLAT_A)
+    MCNAPI static void** $vftable();
+
+    MCNAPI static void** $vftableForEnableNonOwnerReferences();
+#endif
     // NOLINTEND
 };

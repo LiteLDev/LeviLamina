@@ -9,7 +9,7 @@ struct BlockEnchantmentPowerTransmitterDescription : public ::BlockComponentDesc
 public:
     // member variables
     // NOLINTBEGIN
-    ::ll::TypedStorage<1, 1, bool> mEnabled;
+    bool mEnabled;
     // NOLINTEND
 
 public:
@@ -21,12 +21,46 @@ public:
 
     virtual void initializeComponentFromCode(::BlockComponentDescription::InitializationContext& context) const
         /*override*/;
+
+    virtual ~BlockEnchantmentPowerTransmitterDescription() /*override*/ = default;
+    // NOLINTEND
+
+public:
+    // member functions
+    // NOLINTBEGIN
+#if defined(LL_PLAT_A)
+    MCNAPI BlockEnchantmentPowerTransmitterDescription(bool enabled, bool initializedFromCode);
+#endif
+    // NOLINTEND
+
+public:
+    // special member functions without symbols
+    // NOLINTBEGIN
+#if !defined(LL_PLAT_A)
+    BlockEnchantmentPowerTransmitterDescription(bool enabled, bool initializedFromCode);
+#endif
+    // NOLINTEND
+
+public:
+    // prevent constructor by default
+    // NOLINTBEGIN
+    BlockEnchantmentPowerTransmitterDescription();
     // NOLINTEND
 
 public:
     // static variables
     // NOLINTBEGIN
+#if !defined(LL_PLAT_A)
     MCNAPI static ::std::string const& NameID();
+#endif
+    // NOLINTEND
+
+public:
+    // constructor thunks
+    // NOLINTBEGIN
+#if defined(LL_PLAT_A)
+    MCNAPI void* $constructor(bool enabled, bool initializedFromCode);
+#endif
     // NOLINTEND
 
 public:
@@ -37,8 +71,6 @@ public:
     MCNAPI void $initializeComponent(::BlockComponentDescription::InitializationContext& context) const;
 
     MCNAPI void $initializeComponentFromCode(::BlockComponentDescription::InitializationContext& context) const;
-
-
     // NOLINTEND
 
 public:

@@ -3,8 +3,8 @@
 #include "mc/_HeaderOutputPredefine.h"
 
 // auto generated inclusion list
+#include "mc/deps/minecraft_renderer/constantbuffers/ConstantBufferConstantsBase.h"
 #include "mc/deps/minecraft_renderer/constantbuffers/ShaderConstants.h"
-#include "mc/deps/renderer/hal/interface/ConstantBufferContainer.h"
 
 namespace mce {
 
@@ -12,13 +12,29 @@ class ThreadedShaderConstants : public ::mce::ShaderConstants {
 public:
     // member variables
     // NOLINTBEGIN
-    ::ll::TypedStorage<8, 120, ::mce::ConstantBufferContainer> mShaderConstants;
+    ::ll::UntypedStorage<8, LL_PLATVAL_SC(112, 120)> mShaderConstants;
     // NOLINTEND
 
 public:
     // virtual functions
     // NOLINTBEGIN
     virtual void init() /*override*/;
+
+    virtual ~ThreadedShaderConstants() /*override*/ = default;
+    // NOLINTEND
+
+public:
+    // special member functions without symbols
+    // NOLINTBEGIN
+    ThreadedShaderConstants() = default;
+    // NOLINTEND
+
+public:
+    // destructor thunk
+    // NOLINTBEGIN
+#if defined(LL_PLAT_A)
+    MCNAPI void $destructor();
+#endif
     // NOLINTEND
 
 public:

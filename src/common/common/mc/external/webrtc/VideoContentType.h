@@ -5,8 +5,8 @@
 namespace webrtc {
 
 enum class VideoContentType : uchar {
-    Unspecified = 0,
-    Screenshare = 1,
+    UNSPECIFIED = 0,
+    SCREENSHARE = 1,
 };
 
 }

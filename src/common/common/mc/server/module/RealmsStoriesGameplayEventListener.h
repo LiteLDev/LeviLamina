@@ -5,27 +5,42 @@
 #include "mc/world/level/storage/RealmsStoriesData.h"
 
 // auto generated inclusion list
-#include "mc/world/events/ActorEventListener.h"
+#if !defined(LL_PLAT_A)
+#include "mc/deps/core/math/Vec3.h"
+#endif
 #include "mc/world/events/EventListenerDispatcher.h"
 #include "mc/world/events/EventResult.h"
-#include "mc/world/events/PlayerEventListener.h"
+#if !defined(LL_PLAT_A)
+#include "mc/world/events/IRealmEventLogger.h"
+#include "mc/world/level/storage/RealmEventForPlayer.h"
+#endif
 #include "mc/world/level/storage/RealmEventId.h"
+#if !defined(LL_PLAT_A)
+#include "mc/world/level/storage/RealmsStoriesData.h"
+#endif
 
 // auto generated forward declare list
 // clang-format off
 class Actor;
+class ActorEventListener;
+#if defined(LL_PLAT_A)
 class IRealmEventLogger;
+#endif
 class ItemEnchants;
 class ItemInstance;
 class ItemStack;
+class LevelStorage;
 class Player;
+class PlayerEventListener;
+#if defined(LL_PLAT_A)
 class RealmsStoriesData;
 class Vec3;
+#endif
+namespace Json { class Value; }
 struct ActorAcquiredItemEvent;
 struct ActorKilledEvent;
 struct DimensionType;
 struct PlayerUseNameTagEvent;
-namespace Json { class Value; }
 // clang-format on
 
 class RealmsStoriesGameplayEventListener : public ::EventListenerDispatcher<::ActorEventListener>,
@@ -33,9 +48,9 @@ class RealmsStoriesGameplayEventListener : public ::EventListenerDispatcher<::Ac
 public:
     // member variables
     // NOLINTBEGIN
-    ::ll::TypedStorage<8, 64, ::std::unordered_map<uint64, ::Vec3>>  mLastPosChecked;
-    ::ll::TypedStorage<8, 8, ::std::unique_ptr<::RealmsStoriesData>> mRealmsStoriesData;
-    ::ll::TypedStorage<8, 8, ::std::unique_ptr<::IRealmEventLogger>> mRealmEventLogger;
+    ::std::unordered_map<uint64, ::Vec3>   mLastPosChecked;
+    ::std::unique_ptr<::RealmsStoriesData> mRealmsStoriesData;
+    ::std::unique_ptr<::IRealmEventLogger> mRealmEventLogger;
     // NOLINTEND
 
 public:
@@ -54,7 +69,7 @@ public:
     virtual ::EventResult
     onPlayerPortalUsed(::Player& player, ::DimensionType fromDimension, ::DimensionType toDimension) /*override*/;
 
-    virtual ::EventResult onPlayerPoweredBeacon(::Player const& player, int) /*override*/;
+    virtual ::EventResult onPlayerPoweredBeacon(::Player const& player, int level) /*override*/;
 
     virtual ::EventResult onPlayerCraftedItem(
         ::Player&                   player,
@@ -72,6 +87,8 @@ public:
 
     virtual ::EventResult
     onPlayerEnchantedItem(::Player& player, ::ItemStack const& item, ::ItemEnchants const& enchants) /*override*/;
+
+    virtual ~RealmsStoriesGameplayEventListener() /*override*/ = default;
     // NOLINTEND
 
 public:
@@ -84,6 +101,18 @@ public:
     // NOLINTEND
 
 public:
+    // special member functions without symbols
+    // NOLINTBEGIN
+    RealmsStoriesGameplayEventListener(::LevelStorage&, ::std::unique_ptr<::IRealmEventLogger>);
+    // NOLINTEND
+
+public:
+    // prevent constructor by default
+    // NOLINTBEGIN
+    RealmsStoriesGameplayEventListener();
+    // NOLINTEND
+
+public:
     // static functions
     // NOLINTBEGIN
     MCNAPI static ::Player const* _getActorFullyAuthenticatedPlayer(::Actor const* actor);
@@ -91,6 +120,12 @@ public:
     MCNAPI static ::std::set<::std::string> _getXuidsInKillProximity(::Actor const& killedActor, float xz, float y);
 
     MCNAPI static ::std::string _playerXuidsToString(::std::set<::std::string> const& xuids);
+    // NOLINTEND
+
+public:
+    // destructor thunk
+    // NOLINTBEGIN
+    MCNAPI void $destructor();
     // NOLINTEND
 
 public:
@@ -109,7 +144,7 @@ public:
     MCNAPI ::EventResult
     $onPlayerPortalUsed(::Player& player, ::DimensionType fromDimension, ::DimensionType toDimension);
 
-    MCNAPI ::EventResult $onPlayerPoweredBeacon(::Player const& player, int);
+    MCNAPI ::EventResult $onPlayerPoweredBeacon(::Player const& player, int level);
 
     MCNAPI ::EventResult $onPlayerCraftedItem(
         ::Player&                   player,
@@ -127,7 +162,15 @@ public:
 
     MCNAPI ::EventResult
     $onPlayerEnchantedItem(::Player& player, ::ItemStack const& item, ::ItemEnchants const& enchants);
+    // NOLINTEND
 
+public:
+    // vftables
+    // NOLINTBEGIN
+#if defined(LL_PLAT_A)
+    MCNAPI static void** $vftable();
 
+    MCNAPI static void** $vftableForEventListenerDispatcher();
+#endif
     // NOLINTEND
 };

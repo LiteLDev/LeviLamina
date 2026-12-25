@@ -3,30 +3,27 @@
 #include "mc/_HeaderOutputPredefine.h"
 
 // auto generated inclusion list
+#if !defined(LL_PLAT_A)
+#include "mc/deps/shared_types/legacy/response/EventResponseBase.h"
+#endif
 #include "mc/util/Factory.h"
-#include "mc/util/json_util/JsonSchemaObjectNode.h"
 #include "mc/world/response/EventResponse.h"
 
 // auto generated forward declare list
 // clang-format off
 class RenderParams;
-struct EventResponseCollection;
 namespace JsonUtil { class EmptyClass; }
+namespace JsonUtil { template <typename T0, typename T1> class JsonSchemaObjectNode; }
+struct EventResponseCollection;
 // clang-format on
 
 class PlaySoundResponse : public ::EventResponse {
 public:
     // member variables
     // NOLINTBEGIN
-    ::ll::UntypedStorage<8, 32> mUnkc886cc;
-    ::ll::UntypedStorage<2, 2>  mUnkb10826;
+    ::ll::UntypedStorage<8, LL_PLATVAL_CA(32, 24)> mUnke4e329;
+    ::ll::UntypedStorage<2, 2>                     mUnka8254c;
     // NOLINTEND
-
-public:
-    // prevent constructor by default
-    PlaySoundResponse& operator=(PlaySoundResponse const&);
-    PlaySoundResponse(PlaySoundResponse const&);
-    PlaySoundResponse();
 
 public:
     // virtual functions
@@ -39,12 +36,30 @@ public:
         ::std::shared_ptr<::JsonUtil::JsonSchemaObjectNode<::JsonUtil::EmptyClass, ::EventResponseCollection>>& root,
         ::Factory<::EventResponse> const&                                                                       factory
     ) const /*override*/;
+
+    virtual ~PlaySoundResponse() /*override*/ = default;
+    // NOLINTEND
+
+public:
+    // prevent constructor by default
+    // NOLINTBEGIN
+    PlaySoundResponse& operator=(PlaySoundResponse const&);
+    PlaySoundResponse();
+    PlaySoundResponse(PlaySoundResponse const&);
     // NOLINTEND
 
 public:
     // static variables
     // NOLINTBEGIN
     MCNAPI static ::std::string const& NameID();
+    // NOLINTEND
+
+public:
+    // destructor thunk
+    // NOLINTBEGIN
+#if defined(LL_PLAT_A)
+    MCNAPI void $destructor();
+#endif
     // NOLINTEND
 
 public:
@@ -58,8 +73,6 @@ public:
         ::std::shared_ptr<::JsonUtil::JsonSchemaObjectNode<::JsonUtil::EmptyClass, ::EventResponseCollection>>& root,
         ::Factory<::EventResponse> const&                                                                       factory
     ) const;
-
-
     // NOLINTEND
 
 public:

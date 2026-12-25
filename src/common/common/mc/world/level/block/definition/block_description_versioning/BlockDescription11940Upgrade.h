@@ -3,8 +3,11 @@
 #include "mc/_HeaderOutputPredefine.h"
 
 // auto generated inclusion list
+#if !defined(LL_PLAT_A)
 #include "mc/deps/shared_types/item/CreativeItemCategory.h"
+#endif
 #include "mc/util/BlockCerealSchemaUpgrade.h"
+#include "mc/util/CerealSchemaUpgrade.h"
 
 // auto generated forward declare list
 // clang-format off
@@ -16,7 +19,9 @@ namespace BlockDescriptionVersioning {
 class BlockDescription11940Upgrade : public ::BlockCerealSchemaUpgrade {
 public:
     // BlockDescription11940Upgrade inner types define
+#if !defined(LL_PLAT_A)
     using CreativeItemCategory = ::SharedTypes::CreativeItemCategory;
+#endif
 
 public:
     // virtual functions
@@ -33,6 +38,14 @@ public:
             ::rapidjson::CrtAllocator>& document,
         ::SemVersion const&
     ) const /*override*/;
+
+    virtual ~BlockDescription11940Upgrade() /*override*/ = default;
+    // NOLINTEND
+
+public:
+    // special member functions without symbols
+    // NOLINTBEGIN
+    BlockDescription11940Upgrade() = default;
     // NOLINTEND
 
 public:
@@ -50,8 +63,14 @@ public:
             ::rapidjson::CrtAllocator>& document,
         ::SemVersion const&
     ) const;
+    // NOLINTEND
 
-
+public:
+    // vftables
+    // NOLINTBEGIN
+#if defined(LL_PLAT_A)
+    MCNAPI static void** $vftable();
+#endif
     // NOLINTEND
 };
 

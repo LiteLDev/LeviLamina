@@ -17,17 +17,13 @@ class RealmsWorldEditorGameRulesCommandsFacet
 public:
     // member variables
     // NOLINTBEGIN
-    ::ll::TypedStorage<8, 16, ::std::shared_ptr<::Realms::RealmsWorldEditor>> mRealmsWorldEditor;
+    ::std::shared_ptr<::Realms::RealmsWorldEditor> mRealmsWorldEditor;
     // NOLINTEND
-
-public:
-    // prevent constructor by default
-    RealmsWorldEditorGameRulesCommandsFacet();
 
 public:
     // virtual functions
     // NOLINTBEGIN
-    virtual ~RealmsWorldEditorGameRulesCommandsFacet() /*override*/ = default;
+    virtual ~RealmsWorldEditorGameRulesCommandsFacet() /*override*/;
 
     virtual bool update() /*override*/;
     // NOLINTEND
@@ -85,15 +81,29 @@ public:
     // NOLINTEND
 
 public:
+    // prevent constructor by default
+    // NOLINTBEGIN
+    RealmsWorldEditorGameRulesCommandsFacet();
+    // NOLINTEND
+
+public:
     // static variables
     // NOLINTBEGIN
-    MCNAPI static ::std::add_lvalue_reference_t<char const[]> NAME();
+    MCNAPI static ::std::add_lvalue_reference_t<char const[43]> NAME();
     // NOLINTEND
 
 public:
     // constructor thunks
     // NOLINTBEGIN
-    MCNAPI void* $ctor(::std::shared_ptr<::Realms::RealmsWorldEditor> realmsWorldEditor);
+    MCNAPI void* $constructor(::std::shared_ptr<::Realms::RealmsWorldEditor> realmsWorldEditor);
+    // NOLINTEND
+
+public:
+    // destructor thunk
+    // NOLINTBEGIN
+#if defined(LL_PLAT_A)
+    MCNAPI void $destructor();
+#endif
     // NOLINTEND
 
 public:

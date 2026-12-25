@@ -8,8 +8,8 @@ struct Record {
 public:
     // member variables
     // NOLINTBEGIN
-    ::ll::TypedStorage<2, 2, ushort> mType;
-    ::ll::TypedStorage<1, 1, uchar>  mTickets;
+    ushort mType;
+    uchar  mTickets;
     // NOLINTEND
 };
 

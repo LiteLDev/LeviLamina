@@ -16,17 +16,13 @@ class RealmsWorldContextCommandsFacet : public ::OreUI::FacetBase_DEPRECATED<::O
 public:
     // member variables
     // NOLINTBEGIN
-    ::ll::TypedStorage<8, 16, ::std::shared_ptr<::Realms::RealmsWorldContext>> mRealmsWorldContext;
+    ::std::shared_ptr<::Realms::RealmsWorldContext> mRealmsWorldContext;
     // NOLINTEND
-
-public:
-    // prevent constructor by default
-    RealmsWorldContextCommandsFacet();
 
 public:
     // virtual functions
     // NOLINTBEGIN
-    virtual ~RealmsWorldContextCommandsFacet() /*override*/ = default;
+    virtual ~RealmsWorldContextCommandsFacet() /*override*/;
 
     virtual bool update() /*override*/;
     // NOLINTEND
@@ -42,15 +38,29 @@ public:
     // NOLINTEND
 
 public:
+    // prevent constructor by default
+    // NOLINTBEGIN
+    RealmsWorldContextCommandsFacet();
+    // NOLINTEND
+
+public:
     // static variables
     // NOLINTBEGIN
-    MCNAPI static ::std::add_lvalue_reference_t<char const[]> NAME();
+    MCNAPI static ::std::add_lvalue_reference_t<char const[35]> NAME();
     // NOLINTEND
 
 public:
     // constructor thunks
     // NOLINTBEGIN
-    MCNAPI void* $ctor(::std::shared_ptr<::Realms::RealmsWorldContext> realmsWorldContext);
+    MCNAPI void* $constructor(::std::shared_ptr<::Realms::RealmsWorldContext> realmsWorldContext);
+    // NOLINTEND
+
+public:
+    // destructor thunk
+    // NOLINTBEGIN
+#if defined(LL_PLAT_A)
+    MCNAPI void $destructor();
+#endif
     // NOLINTEND
 
 public:

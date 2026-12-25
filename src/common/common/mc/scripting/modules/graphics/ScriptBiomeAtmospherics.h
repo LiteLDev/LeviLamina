@@ -3,38 +3,44 @@
 #include "mc/_HeaderOutputPredefine.h"
 
 // auto generated inclusion list
-#include "mc/deps/script_core/runtime/scripting/Result.h"
 #include "mc/network/packet/GraphicsOverrideParameterType.h"
 
 // auto generated forward declare list
 // clang-format off
+class ServerLevel;
+namespace ScriptModuleMinecraft { class ScriptBiomeType; }
+namespace ScriptModuleMinecraft { class ScriptPlayer; }
 namespace ScriptModuleMinecraft { class ScriptRGB; }
 namespace ScriptModuleServerGraphics { struct BiomeKey; }
 namespace Scripting { struct ClassBinding; }
 namespace Scripting { struct EngineError; }
 namespace Scripting { struct InvalidArgumentError; }
+namespace Scripting { template <typename T0, typename... T1> class Result; }
 // clang-format on
 
 namespace ScriptModuleServerGraphics {
 
 class ScriptBiomeAtmospherics {
 public:
-    // member variables
-    // NOLINTBEGIN
-    ::ll::UntypedStorage<8, 8>  mUnkc1823b;
-    ::ll::UntypedStorage<8, 32> mUnk7a17e6;
-    ::ll::UntypedStorage<8, 8>  mUnk847794;
-    ::ll::UntypedStorage<8, 40> mUnkfeed04;
-    // NOLINTEND
+    // ScriptBiomeAtmospherics inner types define
+    using Key = ::ScriptModuleServerGraphics::BiomeKey;
 
 public:
-    // prevent constructor by default
-    ScriptBiomeAtmospherics(ScriptBiomeAtmospherics const&);
-    ScriptBiomeAtmospherics();
+    // member variables
+    // NOLINTBEGIN
+    ::ll::UntypedStorage<8, 8>                     mUnka04f70;
+    ::ll::UntypedStorage<8, LL_PLATVAL_CA(32, 24)> mUnkc24224;
+    ::ll::UntypedStorage<8, 8>                     mUnk5a6a69;
+    ::ll::UntypedStorage<8, LL_PLATVAL_CA(40, 32)> mUnka6e074;
+    // NOLINTEND
 
 public:
     // member functions
     // NOLINTBEGIN
+#if !defined(LL_PLAT_A)
+    MCNAPI ~ScriptBiomeAtmospherics();
+#endif
+
     MCNAPI ::Scripting::Result<void, ::Scripting::EngineError>
     _sendResetPacket(::GraphicsOverrideParameterType parameterType);
 
@@ -52,6 +58,7 @@ public:
         float                                                            maxValue
     );
 
+#if !defined(LL_PLAT_A)
     MCNAPI ::ScriptModuleServerGraphics::ScriptBiomeAtmospherics&
     operator=(::ScriptModuleServerGraphics::ScriptBiomeAtmospherics const&);
 
@@ -74,6 +81,7 @@ public:
     MCNAPI ::Scripting::Result<void, ::Scripting::EngineError> resetSunGlareShape();
 
     MCNAPI ::Scripting::Result<void, ::Scripting::EngineError> resetSunMieStrength();
+#endif
 
     MCNAPI ::Scripting::Result<void, ::Scripting::InvalidArgumentError>
     setHorizonBlendMax(::std::variant<float, ::std::unordered_map<float, float>> const& blendMax);
@@ -110,8 +118,30 @@ public:
 
     MCNAPI ::Scripting::Result<void, ::Scripting::InvalidArgumentError>
     setSunMieStrength(::std::variant<float, ::std::unordered_map<float, float>> const& sunMieStrength);
+    // NOLINTEND
 
-    MCNAPI ~ScriptBiomeAtmospherics();
+public:
+    // special member functions without symbols
+    // NOLINTBEGIN
+    ScriptBiomeAtmospherics() = default;
+
+    ScriptBiomeAtmospherics(
+        ::ServerLevel*,
+        ::ScriptModuleMinecraft::ScriptBiomeType,
+        ::ScriptModuleMinecraft::ScriptPlayer*
+    );
+    // NOLINTEND
+
+public:
+    // prevent constructor by default
+    // NOLINTBEGIN
+#if !defined(LL_PLAT_A)
+    ScriptBiomeAtmospherics(ScriptBiomeAtmospherics const&);
+#endif
+
+#if defined(LL_PLAT_A)
+    ScriptBiomeAtmospherics& operator=(ScriptBiomeAtmospherics const&);
+#endif
     // NOLINTEND
 
 public:
@@ -123,7 +153,9 @@ public:
 public:
     // destructor thunk
     // NOLINTBEGIN
-    MCNAPI void $dtor();
+#if !defined(LL_PLAT_A)
+    MCNAPI void $destructor();
+#endif
     // NOLINTEND
 };
 

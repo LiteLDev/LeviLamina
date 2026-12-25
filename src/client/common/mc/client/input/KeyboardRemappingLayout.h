@@ -11,17 +11,13 @@ class KeyboardRemappingLayout : public ::RemappingLayout {
 public:
     // member variables
     // NOLINTBEGIN
-    ::ll::TypedStorage<4, 4, ::KeyboardType const> mKeyboardType;
+    ::KeyboardType const mKeyboardType;
     // NOLINTEND
-
-public:
-    // prevent constructor by default
-    KeyboardRemappingLayout();
 
 public:
     // virtual functions
     // NOLINTBEGIN
-    virtual ~KeyboardRemappingLayout() /*override*/ = default;
+    virtual ~KeyboardRemappingLayout() /*override*/;
 
     virtual void
     setMappingWithRawInput(::std::string const& action, int rawKeyIndex, ::RawInputType rawKeyType) /*override*/;
@@ -41,18 +37,37 @@ public:
     // member functions
     // NOLINTBEGIN
     MCNAPI explicit KeyboardRemappingLayout(::KeyboardType keyboardType);
+
+#if defined(LL_PLAT_A)
+    MCNAPI ::KeyboardType getKeyboardType() const;
+#endif
+    // NOLINTEND
+
+public:
+    // prevent constructor by default
+    // NOLINTBEGIN
+    KeyboardRemappingLayout();
     // NOLINTEND
 
 public:
     // constructor thunks
     // NOLINTBEGIN
-    MCNAPI void* $ctor(::KeyboardType keyboardType);
+    MCNAPI void* $constructor(::KeyboardType keyboardType);
+    // NOLINTEND
+
+public:
+    // destructor thunk
+    // NOLINTBEGIN
+#if defined(LL_PLAT_A)
+    MCNAPI void $destructor();
+#endif
     // NOLINTEND
 
 public:
     // virtual function thunks
     // NOLINTBEGIN
-    MCAPI void $setMappingWithRawInput(::std::string const& action, int rawKeyIndex, ::RawInputType rawKeyType);
+    LL_PLATVAL_SC(MCNAPI, MCAPI)
+    void $setMappingWithRawInput(::std::string const& action, int rawKeyIndex, ::RawInputType rawKeyType);
 
     MCNAPI ::std::string $getMappedKeyName(int key) const;
 

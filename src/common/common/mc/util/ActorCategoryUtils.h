@@ -6,6 +6,7 @@
 #include "mc/world/actor/ActorCategory.h"
 
 namespace ActorCategoryUtils {
+
 // functions
 // NOLINTBEGIN
 MCNAPI ::ActorCategory actorCategoriesFromString(::std::string const& str);

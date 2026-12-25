@@ -15,13 +15,13 @@ class RectangleArea;
 class ResourceLocation;
 class UIMeasureStrategy;
 class UITextureInfoPtr;
-struct CaretMeasureData;
-struct NinesliceInfo;
-struct TextMeasureData;
 namespace Core { class Path; }
 namespace mce { class Color; }
 namespace mce { class TexturePtr; }
 namespace mce { struct ClientTexture; }
+struct CaretMeasureData;
+struct NinesliceInfo;
+struct TextMeasureData;
 // clang-format on
 
 class UIRenderContext {
@@ -70,6 +70,18 @@ public:
 
     virtual void flushText(float deltaTime, ::std::optional<float> obfuscateSwitchTime) = 0;
 
+#if defined(LL_PLAT_C)
+    virtual void drawImage(
+        ::mce::ClientTexture const& texture,
+        ::glm::vec2 const&          position,
+        ::glm::vec2 const&          size,
+        ::glm::vec2 const&          uv,
+        ::glm::vec2 const&          uvSize,
+        bool                        colorCorrected
+    ) = 0;
+#endif
+
+#if defined(LL_PLAT_A)
     virtual void drawImage(
         ::mce::ClientTexture const& texture,
         ::glm::vec2 const&          position,
@@ -78,6 +90,7 @@ public:
         ::glm::vec2 const&          uvSize,
         bool const                  colorCorrected
     ) = 0;
+#endif
 
     virtual void drawNineslice(::mce::ClientTexture const& texture, ::NinesliceInfo const& info) = 0;
 

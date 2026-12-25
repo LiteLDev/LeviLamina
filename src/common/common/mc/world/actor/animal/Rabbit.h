@@ -3,6 +3,7 @@
 #include "mc/_HeaderOutputPredefine.h"
 
 // auto generated inclusion list
+#include "mc/world/actor/Mob.h"
 #include "mc/world/actor/animal/Animal.h"
 
 // auto generated forward declare list
@@ -14,13 +15,11 @@ struct ActorDefinitionIdentifier;
 
 class Rabbit : public ::Animal {
 public:
-    // prevent constructor by default
-    Rabbit();
-
-public:
     // virtual functions
     // NOLINTBEGIN
     virtual void onSynchedDataUpdate(int dataId) /*override*/;
+
+    virtual ~Rabbit() /*override*/ = default;
     // NOLINTEND
 
 public:
@@ -34,9 +33,15 @@ public:
     // NOLINTEND
 
 public:
+    // prevent constructor by default
+    // NOLINTBEGIN
+    Rabbit();
+    // NOLINTEND
+
+public:
     // constructor thunks
     // NOLINTBEGIN
-    MCNAPI void* $ctor(
+    MCNAPI void* $constructor(
         ::ActorDefinitionGroup*            definitions,
         ::ActorDefinitionIdentifier const& definitionName,
         ::EntityContext&                   entityContext
@@ -47,8 +52,6 @@ public:
     // virtual function thunks
     // NOLINTBEGIN
     MCNAPI void $onSynchedDataUpdate(int dataId);
-
-
     // NOLINTEND
 
 public:

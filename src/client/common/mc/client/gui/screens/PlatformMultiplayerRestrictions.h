@@ -12,7 +12,13 @@ class PlatformMultiplayerRestrictions {
 public:
     // virtual functions
     // NOLINTBEGIN
+#if defined(LL_PLAT_C)
     virtual ~PlatformMultiplayerRestrictions() = default;
+#endif
+
+#if defined(LL_PLAT_A)
+    virtual ~PlatformMultiplayerRestrictions();
+#endif
 
     virtual bool platformRestrictsMultiplayer() const = 0;
 
@@ -36,5 +42,13 @@ public:
     MCNAPI static ::std::function<::std::unique_ptr<
         ::PlatformMultiplayerRestrictions>(::std::shared_ptr<::MinecraftScreenModel>, ::IClientInstance&)>&
     sFactory();
+    // NOLINTEND
+
+public:
+    // destructor thunk
+    // NOLINTBEGIN
+#if defined(LL_PLAT_A)
+    MCNAPI void $destructor();
+#endif
     // NOLINTEND
 };

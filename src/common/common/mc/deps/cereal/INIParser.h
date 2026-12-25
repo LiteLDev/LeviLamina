@@ -13,7 +13,7 @@ class INIParser {
 public:
     // member variables
     // NOLINTBEGIN
-    ::ll::TypedStorage<8, 64, ::std::unordered_map<::std::string, ::cereal::INISection>> mParsedData;
+    ::std::unordered_map<::std::string, ::cereal::INISection> mParsedData;
     // NOLINTEND
 };
 

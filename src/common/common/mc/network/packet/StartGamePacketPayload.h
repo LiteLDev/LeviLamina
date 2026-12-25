@@ -28,45 +28,38 @@ struct StartGamePacketPayload {
 public:
     // member variables
     // NOLINTBEGIN
-    ::ll::TypedStorage<8, 1344, ::LevelSettings>                    mSettings;
-    ::ll::TypedStorage<8, 8, ::ActorUniqueID>                       mEntityId;
-    ::ll::TypedStorage<8, 8, ::ActorRuntimeID>                      mRuntimeId;
-    ::ll::TypedStorage<4, 4, ::GameType>                            mEntityGameType;
-    ::ll::TypedStorage<4, 12, ::Vec3>                               mPos;
-    ::ll::TypedStorage<4, 8, ::Vec2>                                mRot;
-    ::ll::TypedStorage<8, 32, ::std::string>                        mLevelId;
-    ::ll::TypedStorage<8, 32, ::std::string>                        mLevelName;
-    ::ll::TypedStorage<8, 24, ::ContentIdentity>                    mTemplateContentIdentity;
-    ::ll::TypedStorage<8, 16, ::mce::UUID>                          mWorldTemplateId;
-    ::ll::TypedStorage<1, 1, bool>                                  mIsTrial;
-    ::ll::TypedStorage<4, 8, ::SyncedPlayerMovementSettings>        mMovementSettings;
-    ::ll::TypedStorage<8, 8, uint64>                                mLevelCurrentTime;
-    ::ll::TypedStorage<4, 4, int>                                   mEnchantmentSeed;
-    ::ll::TypedStorage<8, 32, ::std::string>                        mMultiplayerCorrelationId;
-    ::ll::TypedStorage<1, 1, bool>                                  mEnableItemStackNetManager;
-    ::ll::TypedStorage<8, 32, ::std::string>                        mServerVersion;
-    ::ll::TypedStorage<8, 24, ::CompoundTag>                        mPlayerPropertyData;
-    ::ll::TypedStorage<8, 8, uint64>                                mServerBlockTypeRegistryChecksum;
-    ::ll::TypedStorage<1, 1, bool>                                  mServerEnabledClientSideGeneration;
-    ::ll::TypedStorage<1, 1, bool>                                  mBlockNetworkIdsAreHashes;
-    ::ll::TypedStorage<1, 1, ::NetworkPermissions>                  mNetworkPermissions;
-    ::ll::TypedStorage<8, 24, ::std::vector<::ServerBlockProperty>> mBlockProperties;
-    ::ll::TypedStorage<8, 384, ::std::optional<::ServerConfiguration::ServerConfigurationJoinInfo>>
-                                                                      mServerConfigurationJoinInfo;
-    ::ll::TypedStorage<8, 128, ::Social::Events::ServerTelemetryData> mServerTelemetryData;
+    ::LevelSettings                                                     mSettings;
+    ::ActorUniqueID                                                     mEntityId;
+    ::ActorRuntimeID                                                    mRuntimeId;
+    ::GameType                                                          mEntityGameType;
+    ::Vec3                                                              mPos;
+    ::Vec2                                                              mRot;
+    ::std::string                                                       mLevelId;
+    ::std::string                                                       mLevelName;
+    ::ContentIdentity                                                   mTemplateContentIdentity;
+    ::mce::UUID                                                         mWorldTemplateId;
+    bool                                                                mIsTrial;
+    ::SyncedPlayerMovementSettings                                      mMovementSettings;
+    uint64                                                              mLevelCurrentTime;
+    int                                                                 mEnchantmentSeed;
+    ::std::string                                                       mMultiplayerCorrelationId;
+    bool                                                                mEnableItemStackNetManager;
+    ::std::string                                                       mServerVersion;
+    ::CompoundTag                                                       mPlayerPropertyData;
+    uint64                                                              mServerBlockTypeRegistryChecksum;
+    bool                                                                mServerEnabledClientSideGeneration;
+    bool                                                                mBlockNetworkIdsAreHashes;
+    ::NetworkPermissions                                                mNetworkPermissions;
+    ::std::vector<::ServerBlockProperty>                                mBlockProperties;
+    ::std::optional<::ServerConfiguration::ServerConfigurationJoinInfo> mServerConfigurationJoinInfo;
+    ::Social::Events::ServerTelemetryData                               mServerTelemetryData;
     // NOLINTEND
-
-public:
-    // prevent constructor by default
-    StartGamePacketPayload& operator=(StartGamePacketPayload const&);
-    StartGamePacketPayload(StartGamePacketPayload const&);
 
 public:
     // member functions
     // NOLINTBEGIN
+#if !defined(LL_PLAT_A)
     MCNAPI StartGamePacketPayload();
-
-    MCNAPI StartGamePacketPayload(::StartGamePacketPayload&&);
 
     MCNAPI StartGamePacketPayload(
         ::LevelSettings const&                                                     settings,
@@ -92,22 +85,70 @@ public:
         int                                                                        enchantmentSeed,
         uint64                                                                     blockTypeRegistryChecksum
     );
+#endif
 
-#ifdef LL_PLAT_C
-    MCNAPI ::std::string getMultiplayerCorrelationId() const;
+#if defined(LL_PLAT_A)
+    MCNAPI StartGamePacketPayload(
+        ::LevelSettings const&                                                     settings,
+        ::ActorUniqueID                                                            entityId,
+        ::ActorRuntimeID                                                           runtimeId,
+        ::GameType                                                                 entityGameType,
+        bool const                                                                 enableItemStackNetManager,
+        ::Vec3 const&                                                              pos,
+        ::Vec2 const&                                                              rot,
+        ::std::string const&                                                       levelId,
+        ::std::string const&                                                       levelName,
+        ::ContentIdentity const&                                                   premiumTemplateContentIdentity,
+        ::std::string const&                                                       multiplayerCorrelationId,
+        ::BlockDefinitionGroup const&                                              blockDefinitionGroup,
+        bool const                                                                 isTrial,
+        ::CompoundTag                                                              playerPropertyData,
+        ::PlayerMovementSettings const&                                            movementSettings,
+        ::std::string const&                                                       serverVersion,
+        ::mce::UUID const&                                                         worldTemplateId,
+        ::std::optional<::ServerConfiguration::ServerConfigurationJoinInfo> const& serverJoinInfo,
+        ::Social::Events::ServerTelemetryData const&                               serverTelemetryData,
+        uint64 const                                                               levelCurrentTime,
+        int                                                                        enchantmentSeed,
+        uint64 const                                                               blockTypeRegistryChecksum
+    );
+#endif
+
+#if !defined(LL_PLAT_A)
+    MCNAPI StartGamePacketPayload(::StartGamePacketPayload&&);
 #endif
 
     MCNAPI ~StartGamePacketPayload();
+
+#if !defined(LL_PLAT_S)
+    MCNAPI ::std::string getMultiplayerCorrelationId() const;
+#endif
+
+    MCNAPI ::StartGamePacketPayload& operator=(::StartGamePacketPayload&&);
+    // NOLINTEND
+
+public:
+    // special member functions without symbols
+    // NOLINTBEGIN
+#if defined(LL_PLAT_A)
+    StartGamePacketPayload() = default;
+#endif
+    // NOLINTEND
+
+public:
+    // prevent constructor by default
+    // NOLINTBEGIN
+    StartGamePacketPayload& operator=(StartGamePacketPayload const&);
+    StartGamePacketPayload(StartGamePacketPayload const&);
     // NOLINTEND
 
 public:
     // constructor thunks
     // NOLINTBEGIN
-    MCNAPI void* $ctor();
+#if !defined(LL_PLAT_A)
+    MCNAPI void* $constructor();
 
-    MCNAPI void* $ctor(::StartGamePacketPayload&&);
-
-    MCNAPI void* $ctor(
+    MCNAPI void* $constructor(
         ::LevelSettings const&                                                     settings,
         ::ActorUniqueID                                                            entityId,
         ::ActorRuntimeID                                                           runtimeId,
@@ -131,11 +172,43 @@ public:
         int                                                                        enchantmentSeed,
         uint64                                                                     blockTypeRegistryChecksum
     );
+#endif
+
+#if defined(LL_PLAT_A)
+    MCNAPI void* $constructor(
+        ::LevelSettings const&                                                     settings,
+        ::ActorUniqueID                                                            entityId,
+        ::ActorRuntimeID                                                           runtimeId,
+        ::GameType                                                                 entityGameType,
+        bool const                                                                 enableItemStackNetManager,
+        ::Vec3 const&                                                              pos,
+        ::Vec2 const&                                                              rot,
+        ::std::string const&                                                       levelId,
+        ::std::string const&                                                       levelName,
+        ::ContentIdentity const&                                                   premiumTemplateContentIdentity,
+        ::std::string const&                                                       multiplayerCorrelationId,
+        ::BlockDefinitionGroup const&                                              blockDefinitionGroup,
+        bool const                                                                 isTrial,
+        ::CompoundTag                                                              playerPropertyData,
+        ::PlayerMovementSettings const&                                            movementSettings,
+        ::std::string const&                                                       serverVersion,
+        ::mce::UUID const&                                                         worldTemplateId,
+        ::std::optional<::ServerConfiguration::ServerConfigurationJoinInfo> const& serverJoinInfo,
+        ::Social::Events::ServerTelemetryData const&                               serverTelemetryData,
+        uint64 const                                                               levelCurrentTime,
+        int                                                                        enchantmentSeed,
+        uint64 const                                                               blockTypeRegistryChecksum
+    );
+#endif
+
+#if !defined(LL_PLAT_A)
+    MCNAPI void* $constructor(::StartGamePacketPayload&&);
+#endif
     // NOLINTEND
 
 public:
     // destructor thunk
     // NOLINTBEGIN
-    MCNAPI void $dtor();
+    MCNAPI void $destructor();
     // NOLINTEND
 };

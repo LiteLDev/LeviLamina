@@ -17,31 +17,44 @@ struct EmitterShapeCustomComponent : public ::SharedTypes::v1_20_80::ParticleEff
 public:
     // member variables
     // NOLINTBEGIN
-    ::ll::TypedStorage<8, 144, ::std::array<::SharedTypes::Legacy::ExpressionNode, 3>> mOffsetExpr;
-    ::ll::TypedStorage<8, 144, ::std::array<::SharedTypes::Legacy::ExpressionNode, 3>> mDirectionExpr;
+    ::std::array<::SharedTypes::Legacy::ExpressionNode, 3> mOffsetExpr;
+    ::std::array<::SharedTypes::Legacy::ExpressionNode, 3> mDirectionExpr;
     // NOLINTEND
 
-#ifdef LL_PLAT_S
-#else // LL_PLAT_C
-public:
-    // prevent constructor by default
-    EmitterShapeCustomComponent& operator=(EmitterShapeCustomComponent const&);
-    EmitterShapeCustomComponent();
-
-#endif
 public:
     // virtual functions
     // NOLINTBEGIN
     virtual ::HashedString const& getIdentifier() const /*override*/;
+
+    virtual ~EmitterShapeCustomComponent() /*override*/ = default;
     // NOLINTEND
 
 public:
     // member functions
     // NOLINTBEGIN
-#ifdef LL_PLAT_C
     MCNAPI EmitterShapeCustomComponent(::SharedTypes::v1_20_80::EmitterShapeCustomComponent&&);
 
+#if !defined(LL_PLAT_S)
     MCNAPI EmitterShapeCustomComponent(::SharedTypes::v1_20_80::EmitterShapeCustomComponent const&);
+#endif
+
+#if defined(LL_PLAT_A)
+    MCNAPI ::SharedTypes::v1_20_80::EmitterShapeCustomComponent&
+    operator=(::SharedTypes::v1_20_80::EmitterShapeCustomComponent const&);
+#endif
+    // NOLINTEND
+
+public:
+    // prevent constructor by default
+    // NOLINTBEGIN
+#if defined(LL_PLAT_S)
+    EmitterShapeCustomComponent& operator=(EmitterShapeCustomComponent const&);
+    EmitterShapeCustomComponent();
+    EmitterShapeCustomComponent(EmitterShapeCustomComponent const&);
+#endif
+
+#if defined(LL_PLAT_C)
+    EmitterShapeCustomComponent& operator=(EmitterShapeCustomComponent const&);
 #endif
     // NOLINTEND
 
@@ -54,10 +67,18 @@ public:
 public:
     // constructor thunks
     // NOLINTBEGIN
-#ifdef LL_PLAT_C
-    MCNAPI void* $ctor(::SharedTypes::v1_20_80::EmitterShapeCustomComponent&&);
+    MCNAPI void* $constructor(::SharedTypes::v1_20_80::EmitterShapeCustomComponent&&);
 
-    MCNAPI void* $ctor(::SharedTypes::v1_20_80::EmitterShapeCustomComponent const&);
+#if !defined(LL_PLAT_S)
+    MCNAPI void* $constructor(::SharedTypes::v1_20_80::EmitterShapeCustomComponent const&);
+#endif
+    // NOLINTEND
+
+public:
+    // destructor thunk
+    // NOLINTBEGIN
+#if defined(LL_PLAT_A)
+    MCNAPI void $destructor();
 #endif
     // NOLINTEND
 
@@ -65,14 +86,14 @@ public:
     // virtual function thunks
     // NOLINTBEGIN
     MCNAPI ::HashedString const& $getIdentifier() const;
-
-
     // NOLINTEND
 
 public:
     // vftables
     // NOLINTBEGIN
+#if !defined(LL_PLAT_S)
     MCNAPI static void** $vftable();
+#endif
     // NOLINTEND
 };
 

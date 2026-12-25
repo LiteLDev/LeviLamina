@@ -7,11 +7,25 @@
 
 namespace Memory {
 
-class ScopedMemoryTrackingTag {
+class ScopedMemoryTrackingTag : public ::ll::IndirectReturn<ScopedMemoryTrackingTag> {
 public:
     // member variables
     // NOLINTBEGIN
-    ::ll::TypedStorage<1, 1, ::Memory::MemoryCategory> mOldCategory;
+    ::Memory::MemoryCategory mOldCategory;
+    // NOLINTEND
+
+public:
+    // special member functions without symbols
+    // NOLINTBEGIN
+    explicit ScopedMemoryTrackingTag(::Memory::MemoryCategory category);
+
+    ~ScopedMemoryTrackingTag() = default;
+    // NOLINTEND
+
+public:
+    // prevent constructor by default
+    // NOLINTBEGIN
+    ScopedMemoryTrackingTag();
     // NOLINTEND
 };
 

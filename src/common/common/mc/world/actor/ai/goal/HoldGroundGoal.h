@@ -11,30 +11,25 @@
 // clang-format off
 class Actor;
 class Mob;
+struct GoalId;
 // clang-format on
 
 class HoldGroundGoal : public ::BaseGoal {
 public:
     // member variables
     // NOLINTBEGIN
-    ::ll::TypedStorage<8, 8, ::Mob&>                     mMob;
-    ::ll::TypedStorage<8, 40, ::TempEPtr<::Actor>>       mLookAt;
-    ::ll::TypedStorage<4, 4, float>                      mHostileRadiusSqr;
-    ::ll::TypedStorage<1, 1, bool>                       mBroadcast;
-    ::ll::TypedStorage<4, 4, float>                      mBroadcastRange;
-    ::ll::TypedStorage<8, 104, ::ActorDefinitionTrigger> mWithinRangeEvent;
+    ::Mob&                   mMob;
+    ::TempEPtr<::Actor>      mLookAt;
+    float                    mHostileRadiusSqr;
+    bool                     mBroadcast;
+    float                    mBroadcastRange;
+    ::ActorDefinitionTrigger mWithinRangeEvent;
     // NOLINTEND
-
-public:
-    // prevent constructor by default
-    HoldGroundGoal& operator=(HoldGroundGoal const&);
-    HoldGroundGoal(HoldGroundGoal const&);
-    HoldGroundGoal();
 
 public:
     // virtual functions
     // NOLINTBEGIN
-    virtual ~HoldGroundGoal() /*override*/ = default;
+    virtual ~HoldGroundGoal() /*override*/;
 
     virtual bool canUse() /*override*/;
 
@@ -47,6 +42,48 @@ public:
     virtual void tick() /*override*/;
 
     virtual void appendDebugInfo(::std::string& str) const /*override*/;
+    // NOLINTEND
+
+public:
+    // member functions
+    // NOLINTBEGIN
+#if defined(LL_PLAT_A)
+    MCNAPI HoldGroundGoal(::Mob& mob, ::std::string name, ::GoalId const& goalId);
+#endif
+    // NOLINTEND
+
+public:
+    // special member functions without symbols
+    // NOLINTBEGIN
+    explicit HoldGroundGoal(::Mob&);
+
+#if !defined(LL_PLAT_A)
+    HoldGroundGoal(::Mob& mob, ::std::string name, ::GoalId const& goalId);
+#endif
+    // NOLINTEND
+
+public:
+    // prevent constructor by default
+    // NOLINTBEGIN
+    HoldGroundGoal& operator=(HoldGroundGoal const&);
+    HoldGroundGoal();
+    HoldGroundGoal(HoldGroundGoal const&);
+    // NOLINTEND
+
+public:
+    // constructor thunks
+    // NOLINTBEGIN
+#if defined(LL_PLAT_A)
+    MCNAPI void* $constructor(::Mob& mob, ::std::string name, ::GoalId const& goalId);
+#endif
+    // NOLINTEND
+
+public:
+    // destructor thunk
+    // NOLINTBEGIN
+#if defined(LL_PLAT_A)
+    MCNAPI void $destructor();
+#endif
     // NOLINTEND
 
 public:
@@ -63,8 +100,6 @@ public:
     MCNAPI void $tick();
 
     MCNAPI void $appendDebugInfo(::std::string& str) const;
-
-
     // NOLINTEND
 
 public:

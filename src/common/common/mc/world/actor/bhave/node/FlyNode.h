@@ -15,11 +15,11 @@ class FlyNode : public ::BehaviorNode {
 public:
     // member variables
     // NOLINTBEGIN
-    ::ll::TypedStorage<1, 1, bool> mHaveCheckedFlightStatus;
-    ::ll::TypedStorage<1, 1, bool> mJumpedLastTick;
-    ::ll::TypedStorage<1, 1, bool> mJumpedOnce;
-    ::ll::TypedStorage<1, 1, bool> mShouldBeFlying;
-    ::ll::TypedStorage<1, 1, bool> mShouldThrowEventIfNoStateChangeNecessary;
+    bool mHaveCheckedFlightStatus;
+    bool mJumpedLastTick;
+    bool mJumpedOnce;
+    bool mShouldBeFlying;
+    bool mShouldThrowEventIfNoStateChangeNecessary;
     // NOLINTEND
 
 public:
@@ -28,6 +28,32 @@ public:
     virtual ::BehaviorStatus tick(::Actor& owner) /*override*/;
 
     virtual void initializeFromDefinition(::Actor& owner) /*override*/;
+
+    virtual ~FlyNode() /*override*/ = default;
+    // NOLINTEND
+
+public:
+    // member functions
+    // NOLINTBEGIN
+#if defined(LL_PLAT_A)
+    MCNAPI FlyNode();
+#endif
+    // NOLINTEND
+
+public:
+    // special member functions without symbols
+    // NOLINTBEGIN
+#if !defined(LL_PLAT_A)
+    FlyNode() = default;
+#endif
+    // NOLINTEND
+
+public:
+    // constructor thunks
+    // NOLINTBEGIN
+#if defined(LL_PLAT_A)
+    MCNAPI void* $constructor();
+#endif
     // NOLINTEND
 
 public:
@@ -36,8 +62,6 @@ public:
     MCNAPI ::BehaviorStatus $tick(::Actor& owner);
 
     MCNAPI void $initializeFromDefinition(::Actor& owner);
-
-
     // NOLINTEND
 
 public:

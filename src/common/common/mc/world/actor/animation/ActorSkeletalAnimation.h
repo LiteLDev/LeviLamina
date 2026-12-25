@@ -13,6 +13,9 @@ class ActorAnimationEvent;
 class ActorParticleEffectEvent;
 class ActorSoundEffectEvent;
 class BoneAnimation;
+#if defined(LL_PLAT_A)
+class RenderParams;
+#endif
 // clang-format on
 
 class ActorSkeletalAnimation {
@@ -27,34 +30,79 @@ public:
     public:
         // member variables
         // NOLINTBEGIN
-        ::ll::TypedStorage<8, 8, ::ExpressionNode&> mBlendWeight;
-        ::ll::TypedStorage<8, 8, ::ExpressionNode&> mStartDelayExpr;
-        ::ll::TypedStorage<8, 8, ::ExpressionNode&> mLoopDelayExpr;
-        ::ll::TypedStorage<8, 8, ::ExpressionNode&> mAnimTimeUpdate;
+        ::ExpressionNode& mBlendWeight;
+        ::ExpressionNode& mStartDelayExpr;
+        ::ExpressionNode& mLoopDelayExpr;
+        ::ExpressionNode& mAnimTimeUpdate;
         // NOLINTEND
 
     public:
         // prevent constructor by default
+        // NOLINTBEGIN
+#if !defined(LL_PLAT_A)
         Expressions& operator=(Expressions const&);
-        Expressions(Expressions const&);
         Expressions();
+#endif
+        // NOLINTEND
     };
 
 public:
     // member variables
     // NOLINTBEGIN
-    ::ll::TypedStorage<8, 48, ::HashedString>                            mName;
-    ::ll::TypedStorage<4, 4, float>                                      mAnimationLength;
-    ::ll::TypedStorage<4, 4, ::AnimationLoopMode>                        mLoopMode;
-    ::ll::TypedStorage<1, 1, bool>                                       mOverridePreviousAnimation;
-    ::ll::TypedStorage<8, 16, ::ExpressionNode>                          mBlendWeight;
-    ::ll::TypedStorage<8, 16, ::ExpressionNode>                          mStartDelayExpr;
-    ::ll::TypedStorage<8, 16, ::ExpressionNode>                          mLoopDelayExpr;
-    ::ll::TypedStorage<8, 16, ::ExpressionNode>                          mAnimTimeUpdate;
-    ::ll::TypedStorage<8, 24, ::std::vector<::BoneAnimation>>            mBoneAnimations;
-    ::ll::TypedStorage<8, 24, ::std::vector<::ActorParticleEffectEvent>> mParticleEffectEvents;
-    ::ll::TypedStorage<8, 24, ::std::vector<::ActorSoundEffectEvent>>    mSoundEffectEvents;
-    ::ll::TypedStorage<8, 24, ::std::vector<::ActorAnimationEvent>>      mEvents;
-    ::ll::TypedStorage<8, 32, ::std::string>                             mSourceFilePathWithExtension;
+    ::HashedString                            mName;
+    float                                     mAnimationLength;
+    ::AnimationLoopMode                       mLoopMode;
+    bool                                      mOverridePreviousAnimation;
+    ::ExpressionNode                          mBlendWeight;
+    ::ExpressionNode                          mStartDelayExpr;
+    ::ExpressionNode                          mLoopDelayExpr;
+    ::ExpressionNode                          mAnimTimeUpdate;
+    ::std::vector<::BoneAnimation>            mBoneAnimations;
+    ::std::vector<::ActorParticleEffectEvent> mParticleEffectEvents;
+    ::std::vector<::ActorSoundEffectEvent>    mSoundEffectEvents;
+    ::std::vector<::ActorAnimationEvent>      mEvents;
+    ::std::string                             mSourceFilePathWithExtension;
+    // NOLINTEND
+
+public:
+    // member functions
+    // NOLINTBEGIN
+    MCNAPI ~ActorSkeletalAnimation();
+
+#if defined(LL_PLAT_A)
+    MCNAPI ::BoneAnimation& addBoneAnimation(::std::string const& name);
+
+    MCNAPI float calcLoopDelay(::RenderParams& renderParams) const;
+
+    MCNAPI float calcStartDelay(::RenderParams& renderParams) const;
+
+    MCNAPI float getAnimationLength() const;
+
+    MCNAPI ::std::vector<::BoneAnimation> const& getBoneAnimations() const;
+
+    MCNAPI ::std::vector<::ActorParticleEffectEvent> const& getParticleEffectEvents() const;
+
+    MCNAPI ::std::vector<::ActorSoundEffectEvent> const& getSoundEffectEvents() const;
+
+    MCNAPI ::AnimationLoopMode loopMode() const;
+#endif
+    // NOLINTEND
+
+public:
+    // special member functions without symbols
+    // NOLINTBEGIN
+    ActorSkeletalAnimation(::std::string const&, ::std::string const&);
+    // NOLINTEND
+
+public:
+    // prevent constructor by default
+    // NOLINTBEGIN
+    ActorSkeletalAnimation();
+    // NOLINTEND
+
+public:
+    // destructor thunk
+    // NOLINTBEGIN
+    MCNAPI void $destructor();
     // NOLINTEND
 };

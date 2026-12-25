@@ -10,13 +10,21 @@ public:
     // virtual functions
     // NOLINTBEGIN
     virtual float getBaseAmbientValue() const /*override*/;
+
+    virtual ~NetherBrightnessRamp() /*override*/ = default;
     // NOLINTEND
 
 public:
     // virtual function thunks
     // NOLINTBEGIN
-    MCAPI float $getBaseAmbientValue() const;
+    LL_PLATVAL_CA(MCAPI, MCNAPI) float $getBaseAmbientValue() const;
+    // NOLINTEND
 
-
+public:
+    // vftables
+    // NOLINTBEGIN
+#if defined(LL_PLAT_A)
+    MCNAPI static void** $vftable();
+#endif
     // NOLINTEND
 };

@@ -10,10 +10,10 @@
 // clang-format off
 class Actor;
 class Player;
-struct PlayerInteractWithEntityBeforeEvent;
 namespace ScriptModuleMinecraft { class ScriptItemStack; }
 namespace Scripting { class WeakLifetimeScope; }
 namespace Scripting { struct ClassBinding; }
+struct PlayerInteractWithEntityBeforeEvent;
 // clang-format on
 
 namespace ScriptModuleMinecraft {
@@ -22,17 +22,9 @@ struct ScriptPlayerInteractWithEntityBeforeEvent : public ::ScriptModuleMinecraf
 public:
     // member variables
     // NOLINTBEGIN
-    ::ll::TypedStorage<
-        8,
-        40,
-        ::std::optional<::Scripting::StrongTypedObjectHandle<::ScriptModuleMinecraft::ScriptItemStack>>>
-                                   mItemStack;
-    ::ll::TypedStorage<1, 1, bool> mCancel;
+    ::std::optional<::Scripting::StrongTypedObjectHandle<::ScriptModuleMinecraft::ScriptItemStack>> mItemStack;
+    bool                                                                                            mCancel;
     // NOLINTEND
-
-public:
-    // prevent constructor by default
-    ScriptPlayerInteractWithEntityBeforeEvent();
 
 public:
     // member functions
@@ -46,6 +38,12 @@ public:
     // NOLINTEND
 
 public:
+    // prevent constructor by default
+    // NOLINTBEGIN
+    ScriptPlayerInteractWithEntityBeforeEvent();
+    // NOLINTEND
+
+public:
     // static functions
     // NOLINTBEGIN
     MCNAPI static ::Scripting::ClassBinding bind();
@@ -54,7 +52,7 @@ public:
 public:
     // constructor thunks
     // NOLINTBEGIN
-    MCNAPI void* $ctor(
+    MCNAPI void* $constructor(
         ::Player&                                    player,
         ::Actor&                                     target,
         ::PlayerInteractWithEntityBeforeEvent const& eventData,

@@ -20,49 +20,59 @@ class HashedString;
 class PiglinHeadModel;
 class SkeletonHeadModel;
 class Vec3;
-struct BlockActorRenderData;
 namespace dragon { struct RenderMetadata; }
 namespace mce { class TextureGroup; }
 namespace mce { struct ClientTexture; }
+struct BlockActorRenderData;
 // clang-format on
 
 class SkullBlockRenderer : public ::BlockActorRenderer {
 public:
     // member variables
     // NOLINTBEGIN
-    ::ll::TypedStorage<8, 16, ::mce::MaterialPtr>                                      mGuiMaterial;
-    ::ll::TypedStorage<8, 16, ::mce::MaterialPtr>                                      mGuiGlintMaterial;
-    ::ll::TypedStorage<8, 16, ::mce::MaterialPtr>                                      mDragonGuiMaterial;
-    ::ll::TypedStorage<8, 16, ::mce::MaterialPtr>                                      mDragonGuiGlintMaterial;
-    ::ll::TypedStorage<8, 2240, ::ActorTextureInfo[7]>                                 mSkullTextures;
-    ::ll::TypedStorage<8, 32, ::mce::TexturePtr>                                       mGlintTexture;
-    ::ll::TypedStorage<8, 56, ::std::array<::std::unique_ptr<::SkeletonHeadModel>, 7>> mSkullGeometry;
-    ::ll::TypedStorage<8, 8, ::std::unique_ptr<::DragonHeadModel>>                     mDragonHeadModel;
-    ::ll::TypedStorage<8, 8, ::std::unique_ptr<::PiglinHeadModel>>                     mPiglinHeadModel;
+    ::mce::MaterialPtr                                      mGuiMaterial;
+    ::mce::MaterialPtr                                      mGuiGlintMaterial;
+    ::mce::MaterialPtr                                      mDragonGuiMaterial;
+    ::mce::MaterialPtr                                      mDragonGuiGlintMaterial;
+    ::ActorTextureInfo                                      mSkullTextures[7];
+    ::mce::TexturePtr                                       mGlintTexture;
+    ::std::array<::std::unique_ptr<::SkeletonHeadModel>, 7> mSkullGeometry;
+    ::std::unique_ptr<::DragonHeadModel>                    mDragonHeadModel;
+    ::std::unique_ptr<::PiglinHeadModel>                    mPiglinHeadModel;
     // NOLINTEND
-
-public:
-    // prevent constructor by default
-    SkullBlockRenderer();
 
 public:
     // virtual functions
     // NOLINTBEGIN
     virtual void
     render(::BaseActorRenderContext& renderContext, ::BlockActorRenderData& blockEntityRenderData) /*override*/;
+
+    virtual ~SkullBlockRenderer() /*override*/ = default;
     // NOLINTEND
 
 public:
     // member functions
     // NOLINTBEGIN
+#if defined(LL_PLAT_C)
+    MCNAPI SkullBlockRenderer(
+        ::std::shared_ptr<::ActorResourceDefinition> definition,
+        ::std::shared_ptr<::mce::TextureGroup>       textureGroup,
+        ::BaseGameVersion const&                     baseGameVersion,
+        ::Experiments const&
+    );
+#endif
+
+#if defined(LL_PLAT_A)
     MCNAPI SkullBlockRenderer(
         ::std::shared_ptr<::ActorResourceDefinition> const definition,
         ::std::shared_ptr<::mce::TextureGroup>             textureGroup,
         ::BaseGameVersion const&                           baseGameVersion,
         ::Experiments const&
     );
+#endif
 
-    MCAPI void renderInGui(
+    LL_PLATVAL_SC(MCNAPI, MCAPI)
+    void renderInGui(
         ::BaseActorRenderContext&       renderContext,
         ::dragon::RenderMetadata const& renderMetadata,
         ::BlockActor&,
@@ -74,7 +84,8 @@ public:
         bool                  isGlint
     );
 
-    MCAPI void renderSkull(
+    LL_PLATVAL_SC(MCNAPI, MCAPI)
+    void renderSkull(
         ::BaseActorRenderContext&       entityRenderContext,
         ::dragon::RenderMetadata const& renderMetadata,
         ::Vec3 const&                   pos,
@@ -90,19 +101,53 @@ public:
     // NOLINTEND
 
 public:
+    // prevent constructor by default
+    // NOLINTBEGIN
+    SkullBlockRenderer();
+    // NOLINTEND
+
+public:
     // constructor thunks
     // NOLINTBEGIN
-    MCNAPI void* $ctor(
+#if defined(LL_PLAT_C)
+    MCNAPI void* $constructor(
+        ::std::shared_ptr<::ActorResourceDefinition> definition,
+        ::std::shared_ptr<::mce::TextureGroup>       textureGroup,
+        ::BaseGameVersion const&                     baseGameVersion,
+        ::Experiments const&
+    );
+#endif
+
+#if defined(LL_PLAT_A)
+    MCNAPI void* $constructor(
         ::std::shared_ptr<::ActorResourceDefinition> const definition,
         ::std::shared_ptr<::mce::TextureGroup>             textureGroup,
         ::BaseGameVersion const&                           baseGameVersion,
         ::Experiments const&
     );
+#endif
+    // NOLINTEND
+
+public:
+    // destructor thunk
+    // NOLINTBEGIN
+#if defined(LL_PLAT_A)
+    MCNAPI void $destructor();
+#endif
     // NOLINTEND
 
 public:
     // virtual function thunks
     // NOLINTBEGIN
-    MCAPI void $render(::BaseActorRenderContext& renderContext, ::BlockActorRenderData& blockEntityRenderData);
+    LL_PLATVAL_SC(MCNAPI, MCAPI)
+    void $render(::BaseActorRenderContext& renderContext, ::BlockActorRenderData& blockEntityRenderData);
+    // NOLINTEND
+
+public:
+    // vftables
+    // NOLINTBEGIN
+#if defined(LL_PLAT_A)
+    MCNAPI static void** $vftable();
+#endif
     // NOLINTEND
 };

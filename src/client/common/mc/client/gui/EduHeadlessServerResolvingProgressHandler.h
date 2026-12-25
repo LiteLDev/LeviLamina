@@ -23,28 +23,24 @@ class EduHeadlessServerResolvingProgressHandler : public ::EmptyProgressHandler 
 public:
     // member variables
     // NOLINTBEGIN
-    ::ll::TypedStorage<4, 4, ::LoadingState>                         mLoadingState;
-    ::ll::TypedStorage<8, 88, ::Social::EduDedicatedServerDetails>   mDetails;
-    ::ll::TypedStorage<8, 32, ::std::string>                         mPasscode;
-    ::ll::TypedStorage<8, 16, ::std::shared_ptr<::PlayScreenModel>>  mPlayScreenModel;
-    ::ll::TypedStorage<8, 64, ::brstd::move_only_function<void()>>   mReopenPasscodeEntry;
-    ::ll::TypedStorage<8, 336, ::TaskGroup>                          mTaskGroup;
-    ::ll::TypedStorage<8, 64, ::Social::EduResponseError>            mError;
-    ::ll::TypedStorage<8, 272, ::Social::EduJoinServerResponse>      mJoinResponse;
-    ::ll::TypedStorage<4, 4, ::Social::EduServerProgressRetryResult> mRetryResult;
-    ::ll::TypedStorage<8, 32, ::std::string>                         mTitleText;
-    ::ll::TypedStorage<8, 32, ::std::string>                         mProgressText;
-    ::ll::TypedStorage<8, 32, ::std::string>                         mPreviousProgressText;
+    ::LoadingState                         mLoadingState;
+    ::Social::EduDedicatedServerDetails    mDetails;
+    ::std::string                          mPasscode;
+    ::std::shared_ptr<::PlayScreenModel>   mPlayScreenModel;
+    ::brstd::move_only_function<void()>    mReopenPasscodeEntry;
+    ::TaskGroup                            mTaskGroup;
+    ::Social::EduResponseError             mError;
+    ::Social::EduJoinServerResponse        mJoinResponse;
+    ::Social::EduServerProgressRetryResult mRetryResult;
+    ::std::string                          mTitleText;
+    ::std::string                          mProgressText;
+    ::std::string                          mPreviousProgressText;
     // NOLINTEND
-
-public:
-    // prevent constructor by default
-    EduHeadlessServerResolvingProgressHandler();
 
 public:
     // virtual functions
     // NOLINTBEGIN
-    virtual ~EduHeadlessServerResolvingProgressHandler() /*override*/ = default;
+    virtual ~EduHeadlessServerResolvingProgressHandler() /*override*/;
 
     virtual void onStart(::MinecraftScreenModel& minecraftScreenModel) /*override*/;
 
@@ -77,18 +73,38 @@ public:
         ::brstd::move_only_function<void()>&       reopenPasscodeEntry
     );
 
+#if defined(LL_PLAT_C)
     MCNAPI void _handleErrors(::MinecraftScreenModel& minecraftScreenModel);
+#endif
+
+#if defined(LL_PLAT_A)
+    MCNAPI ::Social::EduServerProgressRetryResult getRetryResult() const;
+#endif
+    // NOLINTEND
+
+public:
+    // prevent constructor by default
+    // NOLINTBEGIN
+    EduHeadlessServerResolvingProgressHandler();
     // NOLINTEND
 
 public:
     // constructor thunks
     // NOLINTBEGIN
-    MCNAPI void* $ctor(
+    MCNAPI void* $constructor(
         ::Social::EduDedicatedServerDetails const& details,
         ::std::string const&                       passcode,
         ::std::shared_ptr<::PlayScreenModel>       model,
         ::brstd::move_only_function<void()>&       reopenPasscodeEntry
     );
+    // NOLINTEND
+
+public:
+    // destructor thunk
+    // NOLINTBEGIN
+#if defined(LL_PLAT_A)
+    MCNAPI void $destructor();
+#endif
     // NOLINTEND
 
 public:
@@ -113,5 +129,13 @@ public:
     MCNAPI ::std::string $getName() const;
 
     MCNAPI ::ProgressAnimation $showLoadingBar() const;
+    // NOLINTEND
+
+public:
+    // vftables
+    // NOLINTBEGIN
+#if defined(LL_PLAT_A)
+    MCNAPI static void** $vftable();
+#endif
     // NOLINTEND
 };

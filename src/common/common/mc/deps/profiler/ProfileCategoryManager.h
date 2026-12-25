@@ -14,6 +14,20 @@ namespace Bedrock::Profile {
 
 class ProfileCategoryManager {
 public:
+    // ProfileCategoryManager inner types define
+    using OnCategoryFunc = ::brstd::function_ref<void(::Core::Profile::ProfileCategory const&)>;
+
+#if !defined(LL_PLAT_A)
+    using OnCategorySig = void(::Core::Profile::ProfileCategory const&);
+#endif
+
+    using OnMutableCategoryFunc = ::brstd::function_ref<void(::Core::Profile::ProfileCategory&)>;
+
+#if !defined(LL_PLAT_A)
+    using OnMutableCategorySig = void(::Core::Profile::ProfileCategory&);
+#endif
+
+public:
     // static functions
     // NOLINTBEGIN
     MCNAPI static ::Core::Profile::ProfileCategory* findMutable(::std::string_view categoryName);

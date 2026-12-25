@@ -13,7 +13,25 @@ struct ScriptWorldClockResumedAfterEventIntermediateData {
 public:
     // member variables
     // NOLINTBEGIN
-    ::ll::TypedStorage<8, 8, ::gsl::not_null<::WorldClock*> const> mClock;
+    ::gsl::not_null<::WorldClock*> const mClock;
+    // NOLINTEND
+
+public:
+    // special member functions without symbols
+    // NOLINTBEGIN
+#if !defined(LL_PLAT_A)
+    explicit ScriptWorldClockResumedAfterEventIntermediateData(::gsl::not_null<::WorldClock*>);
+#endif
+
+#if defined(LL_PLAT_A)
+    explicit ScriptWorldClockResumedAfterEventIntermediateData(::gsl::not_null<::WorldClock*> const);
+#endif
+    // NOLINTEND
+
+public:
+    // prevent constructor by default
+    // NOLINTBEGIN
+    ScriptWorldClockResumedAfterEventIntermediateData();
     // NOLINTEND
 };
 

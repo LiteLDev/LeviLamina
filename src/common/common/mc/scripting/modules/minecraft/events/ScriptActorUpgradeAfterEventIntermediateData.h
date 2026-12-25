@@ -8,6 +8,7 @@
 // auto generated forward declare list
 // clang-format off
 struct ActorDefinitionModifier;
+struct ActorUpgradeEndedEvent;
 // clang-format on
 
 namespace ScriptModuleMinecraft {
@@ -16,9 +17,21 @@ struct ScriptActorUpgradeAfterEventIntermediateData {
 public:
     // member variables
     // NOLINTBEGIN
-    ::ll::TypedStorage<8, 96, ::ScriptModuleMinecraft::ScriptActorData>       mActor;
-    ::ll::TypedStorage<8, 32, ::std::string const>                            mUpgrade;
-    ::ll::TypedStorage<8, 24, ::std::vector<::ActorDefinitionModifier> const> mDefinitionModifiers;
+    ::ScriptModuleMinecraft::ScriptActorData       mActor;
+    ::std::string const                            mUpgrade;
+    ::std::vector<::ActorDefinitionModifier> const mDefinitionModifiers;
+    // NOLINTEND
+
+public:
+    // special member functions without symbols
+    // NOLINTBEGIN
+    explicit ScriptActorUpgradeAfterEventIntermediateData(::ActorUpgradeEndedEvent const&);
+    // NOLINTEND
+
+public:
+    // prevent constructor by default
+    // NOLINTBEGIN
+    ScriptActorUpgradeAfterEventIntermediateData();
     // NOLINTEND
 };
 

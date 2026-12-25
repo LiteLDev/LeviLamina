@@ -13,21 +13,12 @@ class DevServerListener {
 public:
     // DevServerListener inner types declare
     // clang-format off
-    struct Message;
     class BroadcastListener;
+    struct Message;
     // clang-format on
 
     // DevServerListener inner types define
-    struct Message {
-    public:
-        // member variables
-        // NOLINTBEGIN
-        ::ll::TypedStorage<8, 32, ::std::string> mIpAddress;
-        ::ll::TypedStorage<8, 32, ::std::string> mPayload;
-        // NOLINTEND
-    };
-
-    class BroadcastListener {
+    class BroadcastListener : public ::ll::IndirectReturn<BroadcastListener> {
     public:
         // BroadcastListener inner types define
         using OnNewMessageCallback = ::std::function<void(::OreUI::Debug::DevServerListener::Message)>;
@@ -35,38 +26,71 @@ public:
     public:
         // member variables
         // NOLINTBEGIN
-        ::ll::TypedStorage<4, 4, int>                 mSocket;
-        ::ll::TypedStorage<1, 1, ::std::atomic<bool>> mListening;
+        int                 mSocket;
+        ::std::atomic<bool> mListening;
+        // NOLINTEND
+
+    public:
+        // special member functions without symbols
+        // NOLINTBEGIN
+        BroadcastListener() = default;
+        // NOLINTEND
+    };
+
+    struct Message {
+    public:
+        // member variables
+        // NOLINTBEGIN
+        ::std::string mIpAddress;
+        ::std::string mPayload;
         // NOLINTEND
     };
 
 public:
     // member variables
     // NOLINTBEGIN
-    ::ll::TypedStorage<8, 64, ::std::function<void(::gsl::span<::OreUI::Debug::DevServer const>)>> mOnDevServersChanged;
-    ::ll::TypedStorage<8, 24, ::std::vector<::OreUI::Debug::DevServer>>                            mDevServers;
-    ::ll::TypedStorage<8, 80, ::std::mutex>                                                        mMessageQueueMutex;
-    ::ll::TypedStorage<8, 24, ::std::vector<::OreUI::Debug::DevServerListener::Message>>           mMessageQueue;
-    ::ll::TypedStorage<8, 16, ::std::thread>                                                       mListeningThread;
-    ::ll::TypedStorage<8, 8, ::std::unique_ptr<::OreUI::Debug::DevServerListener::BroadcastListener>> mListener;
+    ::std::function<void(::gsl::span<::OreUI::Debug::DevServer const>)>     mOnDevServersChanged;
+    ::std::vector<::OreUI::Debug::DevServer>                                mDevServers;
+    ::std::mutex                                                            mMessageQueueMutex;
+    ::std::vector<::OreUI::Debug::DevServerListener::Message>               mMessageQueue;
+    ::std::thread                                                           mListeningThread;
+    ::std::unique_ptr<::OreUI::Debug::DevServerListener::BroadcastListener> mListener;
     // NOLINTEND
 
 public:
     // member functions
     // NOLINTBEGIN
+    MCNAPI ~DevServerListener();
+
     MCNAPI void _handleNewMessages();
 
     MCNAPI void _removeOldDevServers();
 
     MCNAPI void update();
+    // NOLINTEND
 
-    MCNAPI ~DevServerListener();
+public:
+    // special member functions without symbols
+    // NOLINTBEGIN
+#if defined(LL_PLAT_C)
+    explicit DevServerListener(::std::function<void(::gsl::span<::OreUI::Debug::DevServer const>)>);
+#endif
+
+#if defined(LL_PLAT_A)
+    explicit DevServerListener(::std::function<void(::gsl::span<::OreUI::Debug::DevServer const>)>);
+#endif
+    // NOLINTEND
+
+public:
+    // prevent constructor by default
+    // NOLINTBEGIN
+    DevServerListener();
     // NOLINTEND
 
 public:
     // destructor thunk
     // NOLINTBEGIN
-    MCNAPI void $dtor();
+    MCNAPI void $destructor();
     // NOLINTEND
 };
 

@@ -9,17 +9,13 @@ class LibraryProgressHandler : public ::StoreProgressHandler {
 public:
     // member variables
     // NOLINTBEGIN
-    ::ll::TypedStorage<8, 24, ::std::vector<::std::pair<::std::string, ::std::string>>> mProperties;
+    ::std::vector<::std::pair<::std::string, ::std::string>> mProperties;
     // NOLINTEND
-
-public:
-    // prevent constructor by default
-    LibraryProgressHandler();
 
 public:
     // virtual functions
     // NOLINTBEGIN
-    virtual ~LibraryProgressHandler() /*override*/ = default;
+    virtual ~LibraryProgressHandler() /*override*/;
 
     virtual void addEventProperties(::std::unordered_map<::std::string, ::std::string>& container) const /*override*/;
 
@@ -38,9 +34,15 @@ public:
     // NOLINTEND
 
 public:
+    // prevent constructor by default
+    // NOLINTBEGIN
+    LibraryProgressHandler();
+    // NOLINTEND
+
+public:
     // constructor thunks
     // NOLINTBEGIN
-    MCNAPI void* $ctor(
+    MCNAPI void* $constructor(
         ::std::string                                            title,
         ::std::function<void(bool&)>                             tickCallback,
         ::std::function<void()>                                  cancelCallback,
@@ -49,10 +51,26 @@ public:
     // NOLINTEND
 
 public:
+    // destructor thunk
+    // NOLINTBEGIN
+#if defined(LL_PLAT_A)
+    MCNAPI void $destructor();
+#endif
+    // NOLINTEND
+
+public:
     // virtual function thunks
     // NOLINTBEGIN
     MCNAPI void $addEventProperties(::std::unordered_map<::std::string, ::std::string>& container) const;
 
     MCNAPI ::std::string $getName() const;
+    // NOLINTEND
+
+public:
+    // vftables
+    // NOLINTBEGIN
+#if defined(LL_PLAT_A)
+    MCNAPI static void** $vftable();
+#endif
     // NOLINTEND
 };

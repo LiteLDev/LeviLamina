@@ -44,8 +44,24 @@ public:
     public:
         // member variables
         // NOLINTBEGIN
-        ::ll::TypedStorage<8, 32, ::std::string> text;
-        ::ll::TypedStorage<4, 4, int>            lineLength;
+        ::std::string text;
+        int           lineLength;
+        // NOLINTEND
+
+    public:
+        // member functions
+        // NOLINTBEGIN
+#if defined(LL_PLAT_C)
+        MCNAPI ~CachedLineData();
+#endif
+        // NOLINTEND
+
+    public:
+        // destructor thunk
+        // NOLINTBEGIN
+#if defined(LL_PLAT_C)
+        MCNAPI void $destructor();
+#endif
         // NOLINTEND
     };
 
@@ -53,48 +69,50 @@ public:
     public:
         // member variables
         // NOLINTBEGIN
-        ::ll::TypedStorage<8, 160, ::SignBlockActor::CachedLineData[4]> lineData;
-        ::ll::TypedStorage<4, 4, uint>                                  numLines;
-        ::ll::TypedStorage<8, 32, ::std::string>                        filteredMessage;
-        ::ll::TypedStorage<8, 8, void const*>                           cachedFontCompare;
-        ::ll::TypedStorage<1, 1, bool>                                  dirty;
-        ::ll::TypedStorage<4, 4, ::InputMode>                           inputMode;
-        ::ll::TypedStorage<4, 4, ::NewInteractionModel>                 interactionModel;
+        ::SignBlockActor::CachedLineData lineData[4];
+        uint                             numLines;
+        ::std::string                    filteredMessage;
+        void const*                      cachedFontCompare;
+        bool                             dirty;
+        ::InputMode                      inputMode;
+        ::NewInteractionModel            interactionModel;
         // NOLINTEND
 
-#ifdef LL_PLAT_S
-#else // LL_PLAT_C
-    public:
-        // prevent constructor by default
-        CachedMessageData& operator=(CachedMessageData const&);
-        CachedMessageData();
-
-#endif
     public:
         // member functions
         // NOLINTBEGIN
-#ifdef LL_PLAT_C
+#if !defined(LL_PLAT_S)
         MCNAPI CachedMessageData(::SignBlockActor::CachedMessageData const&);
 
-        MCNAPI ::SignBlockActor::CachedMessageData& operator=(::SignBlockActor::CachedMessageData&&);
-
         MCNAPI ~CachedMessageData();
+#endif
+
+#if defined(LL_PLAT_C)
+        MCNAPI ::SignBlockActor::CachedMessageData& operator=(::SignBlockActor::CachedMessageData&&);
+#endif
+        // NOLINTEND
+
+    public:
+        // prevent constructor by default
+        // NOLINTBEGIN
+#if !defined(LL_PLAT_S)
+        CachedMessageData& operator=(CachedMessageData const&);
 #endif
         // NOLINTEND
 
     public:
         // constructor thunks
         // NOLINTBEGIN
-#ifdef LL_PLAT_C
-        MCNAPI void* $ctor(::SignBlockActor::CachedMessageData const&);
+#if !defined(LL_PLAT_S)
+        MCNAPI void* $constructor(::SignBlockActor::CachedMessageData const&);
 #endif
         // NOLINTEND
 
     public:
         // destructor thunk
         // NOLINTBEGIN
-#ifdef LL_PLAT_C
-        MCNAPI void $dtor();
+#if !defined(LL_PLAT_S)
+        MCNAPI void $destructor();
 #endif
         // NOLINTEND
     };
@@ -103,9 +121,9 @@ public:
     public:
         // member variables
         // NOLINTBEGIN
-        ::ll::TypedStorage<1, 1, bool>                                                  mIsWaitingForChangeClear;
-        ::ll::TypedStorage<8, 72, ::OpenSignPacket>                                     mOpenSignPacket;
-        ::ll::TypedStorage<8, 64, ::brstd::move_only_function<void(::OpenSignPacket&)>> mSendPacket;
+        bool                                                 mIsWaitingForChangeClear;
+        ::OpenSignPacket                                     mOpenSignPacket;
+        ::brstd::move_only_function<void(::OpenSignPacket&)> mSendPacket;
         // NOLINTEND
     };
 
@@ -120,32 +138,48 @@ public:
     public:
         // member variables
         // NOLINTBEGIN
-        ::ll::TypedStorage<8, 32, ::std::string>                        mMessage;
-        ::ll::TypedStorage<8, 32, ::std::string>                        mFilteredMessage;
-        ::ll::TypedStorage<8, 32, ::TextObjectRoot>                     mTextObjectMessage;
-        ::ll::TypedStorage<8, 224, ::SignBlockActor::CachedMessageData> mCachedMessage;
-        ::ll::TypedStorage<4, 16, ::mce::Color>                         mSignTextColor;
-        ::ll::TypedStorage<1, 1, bool>                                  mGlowing;
-        ::ll::TypedStorage<1, 1, bool>                                  mHideGlowOutline;
-        ::ll::TypedStorage<1, 1, bool>                                  mShouldPersistFormatting;
-        ::ll::TypedStorage<8, 32, ::std::string>                        mLastEditXuid;
-        ::ll::TypedStorage<8, 32, ::std::string>                        mTextObjectString;
+        ::std::string                       mMessage;
+        ::std::string                       mFilteredMessage;
+        ::TextObjectRoot                    mTextObjectMessage;
+        ::SignBlockActor::CachedMessageData mCachedMessage;
+        ::mce::Color                        mSignTextColor;
+        bool                                mGlowing;
+        bool                                mHideGlowOutline;
+        bool                                mShouldPersistFormatting;
+        ::std::string                       mLastEditXuid;
+        ::std::string                       mTextObjectString;
         // NOLINTEND
 
     public:
         // member functions
         // NOLINTBEGIN
+        MCNAPI ~Text();
+
+#if defined(LL_PLAT_A)
+        MCNAPI void _parseOldVersionText(::CompoundTag const& tag);
+
+        MCNAPI void _parseText(::CompoundTag const& tag);
+#endif
+
+#if !defined(LL_PLAT_A)
         MCAPI ::std::string const& getMessage() const;
+#endif
 
         MCNAPI void load(::CompoundTag const& tag, ::SignBlockActor::Text::LoadMode load);
 
         MCNAPI bool save(::CompoundTag& tag) const;
 
-        MCNAPI void setMessage(::std::string message);
-
+#if !defined(LL_PLAT_A)
         MCNAPI void setMessage(::TextObjectRoot message);
 
-        MCNAPI ~Text();
+        MCNAPI void setMessage(::std::string message);
+#endif
+        // NOLINTEND
+
+    public:
+        // special member functions without symbols
+        // NOLINTBEGIN
+        Text() = default;
         // NOLINTEND
 
     public:
@@ -157,25 +191,21 @@ public:
     public:
         // destructor thunk
         // NOLINTBEGIN
-        MCNAPI void $dtor();
+        MCNAPI void $destructor();
         // NOLINTEND
     };
 
 public:
     // member variables
     // NOLINTBEGIN
-    ::ll::TypedStorage<8, 8, ::std::unique_ptr<::SignBlockActor::Text>>            mTextFront;
-    ::ll::TypedStorage<8, 8, ::std::unique_ptr<::SignBlockActor::Text>>            mTextBack;
-    ::ll::TypedStorage<1, 1, bool>                                                 mIsWaxed;
-    ::ll::TypedStorage<8, 8, ::ActorUniqueID>                                      mLockedForEditingBy;
-    ::ll::TypedStorage<8, 152, ::std::optional<::SignBlockActor::OpenSignRequest>> mOpenSignRequest;
-    ::ll::TypedStorage<1, 1, bool>                                                 mIsRemoteProfanityFilterEnabled;
-    ::ll::TypedStorage<1, 1, bool>                                                 mIsLocalProfanityFilterEnabled;
+    ::std::unique_ptr<::SignBlockActor::Text>          mTextFront;
+    ::std::unique_ptr<::SignBlockActor::Text>          mTextBack;
+    bool                                               mIsWaxed;
+    ::ActorUniqueID                                    mLockedForEditingBy;
+    ::std::optional<::SignBlockActor::OpenSignRequest> mOpenSignRequest;
+    bool                                               mIsRemoteProfanityFilterEnabled;
+    bool                                               mIsLocalProfanityFilterEnabled;
     // NOLINTEND
-
-public:
-    // prevent constructor by default
-    SignBlockActor();
 
 public:
     // virtual functions
@@ -218,34 +248,84 @@ public:
     // NOLINTBEGIN
     MCNAPI SignBlockActor(::BlockPos const& pos, ::BlockActorType blockActorType, ::BlockActorRendererId rendererId);
 
-    MCAPI ::std::string const& getMessage(::SignTextSide side) const;
+#if defined(LL_PLAT_A)
+    MCNAPI ::SignBlockActor::CachedMessageData const& getCachedMessage(::SignTextSide side) const;
 
-    MCAPI ::SignTextSide getSideFacingPlayer(::Player const& player) const;
+    MCNAPI bool getHideGlowOutline(::SignTextSide side) const;
+
+    MCNAPI bool getIsGlowing(::SignTextSide side) const;
+
+    MCNAPI bool getIsLockedForEditing(::ILevel& level);
+
+    MCNAPI bool getIsWaxed() const;
+#endif
+
+    LL_PLATVAL_CA(MCAPI, MCNAPI)::std::string const& getMessage(::SignTextSide side) const;
+
+#if defined(LL_PLAT_A)
+    MCNAPI ::std::string const& getRawMessage(::SignTextSide side) const;
+#endif
+
+    LL_PLATVAL_CA(MCAPI, MCNAPI)::SignTextSide getSideFacingPlayer(::Player const& player) const;
+
+#if defined(LL_PLAT_A)
+    MCNAPI ::mce::Color const& getSignTextColor(::SignTextSide side) const;
+
+    MCNAPI ::TextObjectRoot const& getTextObject(::SignTextSide side) const;
+
+    MCNAPI bool isStringMessage(::SignTextSide side) const;
+#endif
 
     MCNAPI void
     requestToSendOpenSignPacket(::WeakRef<::EntityContext> entityRef, ::BlockPos const& position, bool isFrontSide);
 
-#ifdef LL_PLAT_C
-    MCNAPI void setMessage(::SignTextSide side, ::std::string message);
+#if defined(LL_PLAT_A)
+    MCNAPI void serverOnlySetIsLockedForEditing(::Player& player);
 
-    MCNAPI void setMessage(::SignTextSide side, ::TextObjectRoot message);
+    MCNAPI void setCachedMessage(::SignTextSide side, ::SignBlockActor::CachedMessageData cachedMessage);
+
+    MCNAPI void setHideGlowOutline(::SignTextSide side, bool hideGlowOutline);
+
+    MCNAPI void setIsGlowing(::SignTextSide side, bool isGlowing);
 #endif
 
-    MCAPI void setMessageForServerScripingOnly(::SignTextSide side, ::std::string message, ::std::string ownerID);
+#if !defined(LL_PLAT_S)
+    MCNAPI void setMessage(::SignTextSide side, ::TextObjectRoot message);
+
+    MCNAPI void setMessage(::SignTextSide side, ::std::string message);
+#endif
 
     MCNAPI void setMessageForServerScripingOnly(::SignTextSide side, ::TextObjectRoot message, ::std::string ownerID);
+
+    LL_PLATVAL_CA(MCAPI, MCNAPI)
+    void setMessageForServerScripingOnly(::SignTextSide side, ::std::string message, ::std::string ownerID);
+
+#if defined(LL_PLAT_A)
+    MCNAPI void setSignTextColor(::SignTextSide side, ::mce::Color const& color);
+
+    MCNAPI void setWaxed(bool waxed);
+
+    MCNAPI bool shouldPersistFormatting(::SignTextSide side) const;
+#endif
+    // NOLINTEND
+
+public:
+    // prevent constructor by default
+    // NOLINTBEGIN
+    SignBlockActor();
     // NOLINTEND
 
 public:
     // constructor thunks
     // NOLINTBEGIN
-    MCNAPI void* $ctor(::BlockPos const& pos, ::BlockActorType blockActorType, ::BlockActorRendererId rendererId);
+    MCNAPI void*
+    $constructor(::BlockPos const& pos, ::BlockActorType blockActorType, ::BlockActorRendererId rendererId);
     // NOLINTEND
 
 public:
     // destructor thunk
     // NOLINTBEGIN
-    MCNAPI void $dtor();
+    MCNAPI void $destructor();
     // NOLINTEND
 
 public:
@@ -277,22 +357,26 @@ public:
 
     MCNAPI ::std::unique_ptr<::BlockActorDataPacket> $_getUpdatePacket(::BlockSource&);
 
-    MCNAPI void $_onUpdatePacket(::CompoundTag const& data, ::BlockSource& region);
+    LL_PLATVAL_CA(MCAPI, MCNAPI) void $_onUpdatePacket(::CompoundTag const& data, ::BlockSource& region);
 
-    MCAPI bool $_playerCanUpdate(::Player const& fromPlayer) const;
-
-
+    LL_PLATVAL_CA(MCAPI, MCNAPI) bool $_playerCanUpdate(::Player const& fromPlayer) const;
     // NOLINTEND
 
 public:
     // vftables
     // NOLINTBEGIN
-    MCNAPI static void** $vftableForIVanillaTickBlockActorComponent();
+#if !defined(LL_PLAT_A)
+    MCNAPI static void** $vftableForBlockActor();
+#endif
+
+    MCNAPI static void** $vftableForIVanillaMainBlockActorComponent();
 
     MCNAPI static void** $vftableForIVanillaRenderBlockActorComponent();
 
-    MCNAPI static void** $vftableForBlockActor();
+    MCNAPI static void** $vftableForIVanillaTickBlockActorComponent();
 
-    MCNAPI static void** $vftableForIVanillaMainBlockActorComponent();
+#if defined(LL_PLAT_A)
+    MCNAPI static void** $vftable();
+#endif
     // NOLINTEND
 };

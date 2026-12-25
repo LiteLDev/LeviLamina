@@ -7,32 +7,67 @@
 class GameEventDynamicRegistration;
 // clang-format on
 
-class GameEventListenerComponent {
+class GameEventListenerComponent : public ::ll::IndirectReturn<GameEventListenerComponent> {
 public:
     // member variables
     // NOLINTBEGIN
-    ::ll::TypedStorage<8, 8, ::std::unique_ptr<::GameEventDynamicRegistration>> mListenerRegistration;
+    ::std::unique_ptr<::GameEventDynamicRegistration> mListenerRegistration;
     // NOLINTEND
-
-public:
-    // prevent constructor by default
-    GameEventListenerComponent& operator=(GameEventListenerComponent const&);
-    GameEventListenerComponent(GameEventListenerComponent const&);
-    GameEventListenerComponent();
 
 public:
     // member functions
     // NOLINTBEGIN
+#if defined(LL_PLAT_A)
+    MCNAPI GameEventListenerComponent();
+
+    MCNAPI GameEventListenerComponent(::GameEventListenerComponent&& other);
+#endif
+
+    MCNAPI ~GameEventListenerComponent();
+
     MCNAPI bool initialize(::std::unique_ptr<::GameEventDynamicRegistration> registration);
 
     MCNAPI ::GameEventListenerComponent& operator=(::GameEventListenerComponent&& other);
 
-    MCNAPI ~GameEventListenerComponent();
+#if defined(LL_PLAT_A)
+    MCNAPI ::GameEventDynamicRegistration* tryGetListenerRegistration() const;
+#endif
+    // NOLINTEND
+
+public:
+    // special member functions without symbols
+    // NOLINTBEGIN
+#if !defined(LL_PLAT_A)
+    GameEventListenerComponent() = default;
+#endif
+
+    GameEventListenerComponent(::GameEventListenerComponent&);
+
+#if !defined(LL_PLAT_A)
+    GameEventListenerComponent(::GameEventListenerComponent&& other) = default;
+#endif
+    // NOLINTEND
+
+public:
+    // prevent constructor by default
+    // NOLINTBEGIN
+    GameEventListenerComponent& operator=(GameEventListenerComponent const&);
+    GameEventListenerComponent(GameEventListenerComponent const&);
+    // NOLINTEND
+
+public:
+    // constructor thunks
+    // NOLINTBEGIN
+#if defined(LL_PLAT_A)
+    MCNAPI void* $constructor();
+
+    MCNAPI void* $constructor(::GameEventListenerComponent&& other);
+#endif
     // NOLINTEND
 
 public:
     // destructor thunk
     // NOLINTBEGIN
-    MCNAPI void $dtor();
+    MCNAPI void $destructor();
     // NOLINTEND
 };

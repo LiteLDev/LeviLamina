@@ -8,21 +8,26 @@ class HashedString;
 // clang-format on
 
 namespace VanillaBlockTags {
+
 // static variables
 // NOLINTBEGIN
 MCNAPI ::HashedString const& Acacia();
 
 MCNAPI ::HashedString const& Birch();
 
-MCAPI ::HashedString const& Crop();
+LL_PLATVAL_CA(MCAPI, MCNAPI)::HashedString const& Crop();
 
 MCNAPI ::HashedString const& DarkOak();
 
 MCNAPI ::HashedString const& DiamondDiggable();
 
-MCAPI ::HashedString const& Dirt();
+LL_PLATVAL_CA(MCAPI, MCNAPI)::HashedString const& Dirt();
 
 MCNAPI ::HashedString const& FertilizeArea();
+
+#if !defined(LL_PLAT_A)
+MCNAPI ::HashedString const& GoldDiggable();
+#endif
 
 MCNAPI ::HashedString const& Grass();
 
@@ -32,27 +37,27 @@ MCNAPI ::HashedString const& HasFenceConnections();
 
 MCNAPI ::HashedString const& IronDiggable();
 
-MCAPI ::HashedString const& IsAxeItemDestructible();
+LL_PLATVAL_CA(MCAPI, MCNAPI)::HashedString const& IsAxeItemDestructible();
 
-MCAPI ::HashedString const& IsDestructibleByDiamondTier();
+LL_PLATVAL_CA(MCAPI, MCNAPI)::HashedString const& IsDestructibleByDiamondTier();
 
-MCAPI ::HashedString const& IsDestructibleByIronTier();
+LL_PLATVAL_CA(MCAPI, MCNAPI)::HashedString const& IsDestructibleByIronTier();
 
-MCAPI ::HashedString const& IsDestructibleByNetheriteTier();
+LL_PLATVAL_CA(MCAPI, MCNAPI)::HashedString const& IsDestructibleByNetheriteTier();
 
-MCAPI ::HashedString const& IsDestructibleByStoneTier();
+LL_PLATVAL_CA(MCAPI, MCNAPI)::HashedString const& IsDestructibleByStoneTier();
 
-MCAPI ::HashedString const& IsHoeItemDestructible();
+LL_PLATVAL_CA(MCAPI, MCNAPI)::HashedString const& IsHoeItemDestructible();
 
 MCNAPI ::HashedString const& IsMaceItemDestructible();
 
-MCAPI ::HashedString const& IsPickaxeItemDestructible();
+LL_PLATVAL_CA(MCAPI, MCNAPI)::HashedString const& IsPickaxeItemDestructible();
 
 MCNAPI ::HashedString const& IsShearsItemDestructible();
 
-MCAPI ::HashedString const& IsShovelItemDestructible();
+LL_PLATVAL_CA(MCAPI, MCNAPI)::HashedString const& IsShovelItemDestructible();
 
-MCAPI ::HashedString const& IsSwordItemDestructible();
+LL_PLATVAL_CA(MCAPI, MCNAPI)::HashedString const& IsSwordItemDestructible();
 
 MCNAPI ::HashedString const& Jungle();
 
@@ -76,23 +81,27 @@ MCNAPI ::HashedString const& Pumpkin();
 
 MCNAPI ::HashedString const& Rail();
 
-MCAPI ::HashedString const& Sand();
+LL_PLATVAL_CA(MCAPI, MCNAPI)::HashedString const& Sand();
 
 MCNAPI ::HashedString const& Snow();
 
 MCNAPI ::HashedString const& Spruce();
 
-MCAPI ::HashedString const& Stone();
+LL_PLATVAL_CA(MCAPI, MCNAPI)::HashedString const& Stone();
 
 MCNAPI ::HashedString const& StoneDiggable();
 
-MCAPI ::HashedString const& TextSign();
+LL_PLATVAL_CA(MCAPI, MCNAPI)::HashedString const& TextSign();
 
 MCNAPI ::HashedString const& Trapdoors();
 
 MCNAPI ::HashedString const& Water();
 
-MCAPI ::HashedString const& Wood();
+LL_PLATVAL_CA(MCAPI, MCNAPI)::HashedString const& Wood();
+
+#if !defined(LL_PLAT_A)
+MCNAPI ::HashedString const& WoodDiggable();
+#endif
 // NOLINTEND
 
 } // namespace VanillaBlockTags

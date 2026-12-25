@@ -7,13 +7,32 @@
 
 // auto generated forward declare list
 // clang-format off
+struct FeatureParserContext;
 struct FeatureResult;
+struct SupportedFeatureSchema;
+struct SupportedFeatureUpgrader;
 // clang-format on
 
 class FeatureLoader {
 public:
     // member variables
     // NOLINTBEGIN
-    ::ll::TypedStorage<8, 168, ::Puv::Loader<::FeatureResult, ::FeatureResult>> mLoader;
+    ::Puv::Loader<::FeatureResult, ::FeatureResult> mLoader;
+    // NOLINTEND
+
+public:
+    // special member functions without symbols
+    // NOLINTBEGIN
+    FeatureLoader(
+        ::FeatureParserContext&,
+        ::std::vector<::SupportedFeatureSchema> const&,
+        ::std::vector<::SupportedFeatureUpgrader> const&
+    );
+    // NOLINTEND
+
+public:
+    // prevent constructor by default
+    // NOLINTBEGIN
+    FeatureLoader();
     // NOLINTEND
 };

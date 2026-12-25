@@ -10,7 +10,15 @@ struct AgentAnimationPacketPayload {
 public:
     // member variables
     // NOLINTBEGIN
-    ::ll::TypedStorage<1, 1, ::AgentAnimation> mAnim;
-    ::ll::TypedStorage<8, 8, ::ActorRuntimeID> mRuntimeId;
+    ::AgentAnimation mAnim;
+    ::ActorRuntimeID mRuntimeId;
+    // NOLINTEND
+
+public:
+    // special member functions without symbols
+    // NOLINTBEGIN
+    AgentAnimationPacketPayload() = default;
+
+    AgentAnimationPacketPayload(::AgentAnimation, ::ActorRuntimeID);
     // NOLINTEND
 };

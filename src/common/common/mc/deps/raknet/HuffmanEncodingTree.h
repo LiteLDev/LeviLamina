@@ -2,11 +2,9 @@
 
 #include "mc/_HeaderOutputPredefine.h"
 
-// auto generated inclusion list
-#include "mc/deps/raknet/data_structures/LinkedList.h"
-
 // auto generated forward declare list
 // clang-format off
+namespace DataStructures { template <typename T0> class LinkedList; }
 struct HuffmanEncodingTreeNode;
 // clang-format on
 
@@ -24,45 +22,96 @@ public:
     public:
         // member variables
         // NOLINTBEGIN
-        ::ll::UntypedStorage<8, 8> mUnkb5d9ec;
-        ::ll::UntypedStorage<2, 2> mUnk85bf63;
+        ::ll::UntypedStorage<8, 8> mUnk1937a9;
+        ::ll::UntypedStorage<2, 2> mUnk95bfa9;
         // NOLINTEND
 
     public:
         // prevent constructor by default
+        // NOLINTBEGIN
+#if !defined(LL_PLAT_A)
         CharacterEncoding& operator=(CharacterEncoding const&);
-        CharacterEncoding(CharacterEncoding const&);
         CharacterEncoding();
+#endif
+        // NOLINTEND
     };
 
 public:
     // member variables
     // NOLINTBEGIN
-    ::ll::UntypedStorage<8, 8>    mUnk9c3a19;
-    ::ll::UntypedStorage<8, 4096> mUnkffa0a4;
+    ::ll::UntypedStorage<8, 8>    mUnkcb2915;
+    ::ll::UntypedStorage<8, 4096> mUnka101c1;
     // NOLINTEND
-
-public:
-    // prevent constructor by default
-    HuffmanEncodingTree& operator=(HuffmanEncodingTree const&);
-    HuffmanEncodingTree(HuffmanEncodingTree const&);
-    HuffmanEncodingTree();
 
 public:
     // member functions
     // NOLINTBEGIN
+#if defined(LL_PLAT_A)
+    MCNAPI HuffmanEncodingTree();
+
+    MCNAPI ~HuffmanEncodingTree();
+#endif
+
     MCNAPI void FreeMemory();
 
-    MCNAPI void GenerateFromFrequencyTable(uint* const frequencyTable);
+    MCNAPI void GenerateFromFrequencyTable(uint* frequencyTable);
+
+#if defined(LL_PLAT_A)
+    MCNAPI void InsertNodeIntoSortedList(
+        ::HuffmanEncodingTreeNode*                                node,
+        ::DataStructures::LinkedList<::HuffmanEncodingTreeNode*>* huffmanEncodingTreeNodeList
+    ) const;
+#endif
+    // NOLINTEND
+
+public:
+    // special member functions without symbols
+    // NOLINTBEGIN
+#if !defined(LL_PLAT_A)
+    HuffmanEncodingTree() = default;
+
+    ~HuffmanEncodingTree() = default;
+#endif
+    // NOLINTEND
+
+public:
+    // prevent constructor by default
+    // NOLINTBEGIN
+#if !defined(LL_PLAT_A)
+    HuffmanEncodingTree& operator=(HuffmanEncodingTree const&);
+#endif
+
+#if defined(LL_PLAT_A)
+    HuffmanEncodingTree& operator=(HuffmanEncodingTree const&);
+    HuffmanEncodingTree(HuffmanEncodingTree const&);
+#endif
     // NOLINTEND
 
 public:
     // static functions
     // NOLINTBEGIN
+#if !defined(LL_PLAT_A)
     MCNAPI static void InsertNodeIntoSortedList(
         ::HuffmanEncodingTreeNode*                                node,
         ::DataStructures::LinkedList<::HuffmanEncodingTreeNode*>* huffmanEncodingTreeNodeList
     );
+#endif
+    // NOLINTEND
+
+public:
+    // constructor thunks
+    // NOLINTBEGIN
+#if defined(LL_PLAT_A)
+    MCNAPI void* $constructor();
+#endif
+    // NOLINTEND
+
+public:
+    // destructor thunk
+    // NOLINTBEGIN
+#if defined(LL_PLAT_A)
+    MCNAPI void $destructor();
+#endif
     // NOLINTEND
 };
 

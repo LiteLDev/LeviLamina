@@ -3,19 +3,16 @@
 #include "mc/_HeaderOutputPredefine.h"
 
 // auto generated inclusion list
-#include "mc/deps/ecs/Optional.h"
 #include "mc/deps/ecs/ViewT.h"
-#include "mc/deps/ecs/strict/AddRemove.h"
-#include "mc/deps/ecs/strict/EntityFactoryT.h"
+#if defined(LL_PLAT_S)
+#include "mc/deps/ecs/details/EntityViewer.h"
+#endif
 #include "mc/deps/ecs/strict/EntityModifier.h"
-#include "mc/deps/ecs/strict/Filter.h"
-#include "mc/deps/ecs/strict/GlobalRead.h"
-#include "mc/deps/ecs/strict/GlobalWrite.h"
-#include "mc/deps/ecs/strict/IStrictTickingSystem.h"
-#include "mc/deps/ecs/strict/Include.h"
-#include "mc/deps/ecs/strict/Read.h"
-#include "mc/deps/ecs/strict/StrictExecutionContext.h"
-#include "mc/deps/ecs/strict/Write.h"
+#if defined(LL_PLAT_S)
+#include "mc/deps/ecs/strict/EntityModifierBase.h"
+#include "mc/deps/ecs/systems/ISystem.h"
+#endif
+#include "mc/deps/ecs/systems/ITickingSystem.h"
 
 // auto generated forward declare list
 // clang-format off
@@ -33,25 +30,19 @@ struct ShouldPlayStepSoundComponent;
 struct SoundEventPlayerComponent;
 struct SoundEventRequestQueueComponent;
 struct StateVectorComponent;
+template <typename T0, typename T1, typename T2, typename T3, typename T4, typename T5, typename T6> class StrictExecutionContext;
+template <typename T0> class Optional;
+template <typename... T0> struct AddRemove;
+template <typename... T0> struct EntityFactoryT;
+template <typename... T0> struct Filter;
+template <typename... T0> struct GlobalRead;
+template <typename... T0> struct GlobalWrite;
+template <typename... T0> struct Include;
+template <typename... T0> struct Read;
+template <typename... T0> struct Write;
 // clang-format on
 
-struct MovementSoundRequestSystemImpl : public ::IStrictTickingSystem<::StrictExecutionContext<
-                                            ::Filter<::ShouldPlayMovementSoundComponent>,
-                                            ::Read<
-                                                ::ActorDataFlagComponent,
-                                                ::ActorDefinitionIdentifierComponent,
-                                                ::ActorUniqueIDComponent,
-                                                ::DimensionTypeComponent,
-                                                ::SoundEventPlayerComponent,
-                                                ::StateVectorComponent,
-                                                ::MovementSoundComponent,
-                                                ::ClimbingLadderBlockComponent,
-                                                ::CurrentlyStandingOnBlockComponent>,
-                                            ::Write<>,
-                                            ::AddRemove<::ShouldPlayStepSoundComponent>,
-                                            ::GlobalRead<>,
-                                            ::GlobalWrite<>,
-                                            ::EntityFactoryT<>>> {
+struct MovementSoundRequestSystemImpl : public ::ITickingSystem {
 public:
     // MovementSoundRequestSystemImpl inner types declare
     // clang-format off
@@ -63,31 +54,23 @@ public:
     public:
         // member variables
         // NOLINTBEGIN
-        ::ll::TypedStorage<
-            8,
-            104,
-            ::ViewT<
-                ::StrictEntityContext,
-                ::Include<::ShouldPlayMovementSoundComponent>,
-                ::ActorDataFlagComponent const,
-                ::ActorDefinitionIdentifierComponent const,
-                ::ActorUniqueIDComponent const,
-                ::DimensionTypeComponent const,
-                ::SoundEventPlayerComponent const,
-                ::StateVectorComponent const,
-                ::MovementSoundComponent const,
-                ::Optional<::ClimbingLadderBlockComponent const>,
-                ::Optional<::CurrentlyStandingOnBlockComponent const>,
-                ::Optional<::MakesLavaStepSoundComponent const>>>
-                                                                                   mRequestView;
-        ::ll::TypedStorage<8, 8, ::EntityModifier<::ShouldPlayStepSoundComponent>> mEntityModifier;
-        ::ll::TypedStorage<8, 24, ::ViewT<::StrictEntityContext, ::SoundEventRequestQueueComponent>>
-            mSoundEventRequestView;
+        ::ViewT<
+            ::StrictEntityContext,
+            ::Include<::ShouldPlayMovementSoundComponent>,
+            ::ActorDataFlagComponent const,
+            ::ActorDefinitionIdentifierComponent const,
+            ::ActorUniqueIDComponent const,
+            ::DimensionTypeComponent const,
+            ::SoundEventPlayerComponent const,
+            ::StateVectorComponent const,
+            ::MovementSoundComponent const,
+            ::Optional<::ClimbingLadderBlockComponent const>,
+            ::Optional<::CurrentlyStandingOnBlockComponent const>,
+            ::Optional<::MakesLavaStepSoundComponent const>>
+                                                                          mRequestView;
+        ::EntityModifier<::ShouldPlayStepSoundComponent>                  mEntityModifier;
+        ::ViewT<::StrictEntityContext, ::SoundEventRequestQueueComponent> mSoundEventRequestView;
         // NOLINTEND
-
-    public:
-        // prevent constructor by default
-        Views();
 
     public:
         // member functions
@@ -114,9 +97,15 @@ public:
         // NOLINTEND
 
     public:
+        // prevent constructor by default
+        // NOLINTBEGIN
+        Views();
+        // NOLINTEND
+
+    public:
         // constructor thunks
         // NOLINTBEGIN
-        MCNAPI void* $ctor(
+        MCNAPI void* $constructor(
             ::StrictExecutionContext<
                 ::Filter<::ShouldPlayMovementSoundComponent>,
                 ::Read<
@@ -141,7 +130,7 @@ public:
 public:
     // member variables
     // NOLINTBEGIN
-    ::ll::TypedStorage<8, 144, ::std::optional<::MovementSoundRequestSystemImpl::Views>> mViews;
+    ::std::optional<::MovementSoundRequestSystemImpl::Views> mViews;
     // NOLINTEND
 
 public:
@@ -187,6 +176,8 @@ public:
             ::EntityFactoryT<>>& context,
         ::StrictEntityContext&   entityContext
     ) /*override*/;
+
+    virtual ~MovementSoundRequestSystemImpl() /*override*/ = default;
     // NOLINTEND
 
 public:
@@ -259,7 +250,13 @@ public:
             ::EntityFactoryT<>>& context,
         ::StrictEntityContext&   entityContext
     );
+    // NOLINTEND
 
-
+public:
+    // vftables
+    // NOLINTBEGIN
+#if defined(LL_PLAT_A)
+    MCNAPI static void** $vftable();
+#endif
     // NOLINTEND
 };

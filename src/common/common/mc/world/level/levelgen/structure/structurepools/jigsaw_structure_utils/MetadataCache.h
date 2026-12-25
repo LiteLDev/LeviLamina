@@ -14,16 +14,10 @@ class MetadataCache {
 public:
     // member variables
     // NOLINTBEGIN
-    ::ll::TypedStorage<8, 8, ::SharedTypes::v1_21_80::JigsawStructureMetadata const&> mMetadata;
-    ::ll::TypedStorage<8, 24, ::std::vector<::Block const*>>                          mBlockCache;
-    ::ll::TypedStorage<8, 24, ::std::vector<::Block const*>>                          mFinalBlockCache;
+    ::SharedTypes::v1_21_80::JigsawStructureMetadata const& mMetadata;
+    ::std::vector<::Block const*>                           mBlockCache;
+    ::std::vector<::Block const*>                           mFinalBlockCache;
     // NOLINTEND
-
-public:
-    // prevent constructor by default
-    MetadataCache& operator=(MetadataCache const&);
-    MetadataCache(MetadataCache const&);
-    MetadataCache();
 
 public:
     // member functions
@@ -34,9 +28,16 @@ public:
     // NOLINTEND
 
 public:
+    // prevent constructor by default
+    // NOLINTBEGIN
+    MetadataCache& operator=(MetadataCache const&);
+    MetadataCache();
+    // NOLINTEND
+
+public:
     // constructor thunks
     // NOLINTBEGIN
-    MCNAPI void* $ctor(::SharedTypes::v1_21_80::JigsawStructureMetadata const& metadata);
+    MCNAPI void* $constructor(::SharedTypes::v1_21_80::JigsawStructureMetadata const& metadata);
     // NOLINTEND
 };
 

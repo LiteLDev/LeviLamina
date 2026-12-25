@@ -5,6 +5,9 @@
 // auto generated inclusion list
 #include "mc/comprehensive/ParticleType.h"
 #include "mc/legacy/ActorUniqueID.h"
+#if defined(LL_PLAT_A)
+#include "mc/world/actor/Actor.h"
+#endif
 #include "mc/world/actor/projectile/PredictableProjectile.h"
 
 // auto generated forward declare list
@@ -22,13 +25,9 @@ class Fireball : public ::PredictableProjectile {
 public:
     // member variables
     // NOLINTBEGIN
-    ::ll::TypedStorage<8, 8, ::ActorUniqueID> ownerId;
-    ::ll::TypedStorage<1, 1, bool>            mInGround;
+    ::ActorUniqueID ownerId;
+    bool            mInGround;
     // NOLINTEND
-
-public:
-    // prevent constructor by default
-    Fireball();
 
 public:
     // virtual functions
@@ -48,6 +47,8 @@ public:
     virtual ::ParticleType getTrailParticle();
 
     virtual bool shouldBurn();
+
+    virtual ~Fireball() /*override*/ = default;
     // NOLINTEND
 
 public:
@@ -63,9 +64,15 @@ public:
     // NOLINTEND
 
 public:
+    // prevent constructor by default
+    // NOLINTBEGIN
+    Fireball();
+    // NOLINTEND
+
+public:
     // constructor thunks
     // NOLINTBEGIN
-    MCNAPI void* $ctor(
+    MCNAPI void* $constructor(
         ::ActorDefinitionGroup*            definitions,
         ::ActorDefinitionIdentifier const& definitionName,
         ::EntityContext&                   entityContext
@@ -75,7 +82,7 @@ public:
 public:
     // virtual function thunks
     // NOLINTBEGIN
-    MCAPI void $normalTick();
+    LL_PLATVAL_CA(MCAPI, MCNAPI) void $normalTick();
 
     MCNAPI float $getBrightness(float a, ::IConstBlockSource const& region) const;
 
@@ -90,7 +97,13 @@ public:
     MCNAPI ::ParticleType $getTrailParticle();
 
     MCNAPI bool $shouldBurn();
+    // NOLINTEND
 
-
+public:
+    // vftables
+    // NOLINTBEGIN
+#if defined(LL_PLAT_A)
+    MCNAPI static void** $vftable();
+#endif
     // NOLINTEND
 };

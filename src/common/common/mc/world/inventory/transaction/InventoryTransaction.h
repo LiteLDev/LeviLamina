@@ -3,37 +3,73 @@
 #include "mc/_HeaderOutputPredefine.h"
 
 // auto generated inclusion list
-#include "mc/util/BidirectionalUnorderedMap.h"
 #include "mc/world/inventory/transaction/InventorySource.h"
 #include "mc/world/inventory/transaction/InventoryTransactionError.h"
 
 // auto generated forward declare list
 // clang-format off
+#if defined(LL_PLAT_A)
+class BlockPalette;
+#endif
 class InventoryAction;
 class InventoryTransactionItemGroup;
 class ItemStack;
+#if defined(LL_PLAT_A)
+class Player;
+#endif
+#if !defined(LL_PLAT_A)
+template <typename T0, typename T1> class BidirectionalUnorderedMap;
+#endif
 // clang-format on
 
 class InventoryTransaction {
 public:
     // member variables
     // NOLINTBEGIN
-    ::ll::TypedStorage<8, 64, ::std::unordered_map<::InventorySource, ::std::vector<::InventoryAction>>> mActions;
-    ::ll::TypedStorage<8, 24, ::std::vector<::InventoryTransactionItemGroup>>                            mContents;
+    ::std::unordered_map<::InventorySource, ::std::vector<::InventoryAction>> mActions;
+    ::std::vector<::InventoryTransactionItemGroup>                            mContents;
     // NOLINTEND
 
 public:
     // member functions
     // NOLINTBEGIN
-    MCAPI void addAction(::InventoryAction const& action);
+    LL_PLATVAL_CA(MCAPI, MCNAPI) ~InventoryTransaction();
+
+    LL_PLATVAL_CA(MCAPI, MCNAPI) void addAction(::InventoryAction const& action);
 
     MCNAPI void addItemToContent(::ItemStack const& item, int count);
 
-    MCAPI void forceBalanceTransaction();
+#if defined(LL_PLAT_A)
+    MCNAPI ::InventoryTransactionError executeFull(::Player& p, bool isSenderAuthority) const;
+#endif
 
-    MCAPI ::std::vector<::InventoryAction> const& getActions(::InventorySource const& source) const;
+    LL_PLATVAL_CA(MCAPI, MCNAPI) void forceBalanceTransaction();
 
-    MCAPI ~InventoryTransaction();
+#if !defined(LL_PLAT_A)
+    LL_PLATVAL_AS(MCNAPI, MCAPI)::std::vector<::InventoryAction> const& getActions(
+        ::InventorySource const& source
+    ) const;
+#endif
+
+#if defined(LL_PLAT_A)
+    MCNAPI void markValidActionsForSerialization(bool isClientSide) const;
+
+    MCNAPI bool operator==(::InventoryTransaction const& rhs) const;
+
+    MCNAPI void postLoadItems(::BlockPalette& blockPalette, bool isClientSide);
+
+    MCNAPI void recalculateBalance();
+
+    MCNAPI ::InventoryTransactionError verifyFull(::Player& p, bool isSenderAuthority) const;
+#endif
+    // NOLINTEND
+
+public:
+    // special member functions without symbols
+    // NOLINTBEGIN
+    InventoryTransaction() = default;
+
+    explicit InventoryTransaction(::std::vector<::InventoryAction> const&);
     // NOLINTEND
 
 public:
@@ -47,13 +83,15 @@ public:
 public:
     // static variables
     // NOLINTBEGIN
+#if !defined(LL_PLAT_A)
     MCNAPI static ::BidirectionalUnorderedMap<::InventoryTransactionError, ::std::string> const&
     inventoryTransactionErrorMap();
+#endif
     // NOLINTEND
 
 public:
     // destructor thunk
     // NOLINTBEGIN
-    MCAPI void $dtor();
+    LL_PLATVAL_CA(MCAPI, MCNAPI) void $destructor();
     // NOLINTEND
 };

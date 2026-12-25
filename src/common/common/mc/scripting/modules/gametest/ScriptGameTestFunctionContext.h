@@ -11,6 +11,7 @@
 // auto generated forward declare list
 // clang-format off
 namespace ScriptModuleGameTest { class ScriptGameTestHelper; }
+namespace gametest { class BaseGameTestHelper; }
 // clang-format on
 
 namespace ScriptModuleGameTest {
@@ -19,16 +20,43 @@ class ScriptGameTestFunctionContext : public ::gametest::IGameTestFunctionContex
 public:
     // member variables
     // NOLINTBEGIN
-    ::ll::TypedStorage<8, 16, ::Scripting::WeakLifetimeScope>                                 mScope;
-    ::ll::TypedStorage<8, 8, ::std::unique_ptr<::ScriptModuleGameTest::ScriptGameTestHelper>> mScriptGameTestHelper;
-    ::ll::TypedStorage<8, 32, ::Scripting::StrongTypedObjectHandle<::ScriptModuleGameTest::ScriptGameTestHelper>>
-        mScriptGameTestHelperHandle;
+    ::Scripting::WeakLifetimeScope                                                     mScope;
+    ::std::unique_ptr<::ScriptModuleGameTest::ScriptGameTestHelper>                    mScriptGameTestHelper;
+    ::Scripting::StrongTypedObjectHandle<::ScriptModuleGameTest::ScriptGameTestHelper> mScriptGameTestHelperHandle;
     // NOLINTEND
 
 public:
     // virtual functions
     // NOLINTBEGIN
-    virtual ~ScriptGameTestFunctionContext() /*override*/ = default;
+    virtual ~ScriptGameTestFunctionContext() /*override*/;
+    // NOLINTEND
+
+public:
+    // special member functions without symbols
+    // NOLINTBEGIN
+    ScriptGameTestFunctionContext(::Scripting::WeakLifetimeScope, ::gametest::BaseGameTestHelper&);
+    // NOLINTEND
+
+public:
+    // prevent constructor by default
+    // NOLINTBEGIN
+    ScriptGameTestFunctionContext();
+    // NOLINTEND
+
+public:
+    // destructor thunk
+    // NOLINTBEGIN
+#if defined(LL_PLAT_A)
+    MCNAPI void $destructor();
+#endif
+    // NOLINTEND
+
+public:
+    // vftables
+    // NOLINTBEGIN
+#if defined(LL_PLAT_A)
+    MCNAPI static void** $vftable();
+#endif
     // NOLINTEND
 };
 

@@ -15,15 +15,31 @@ struct SummonSpellData {
 public:
     // member variables
     // NOLINTBEGIN
-    ::ll::TypedStorage<4, 4, float>                                  minActivationRange;
-    ::ll::TypedStorage<4, 4, float>                                  maxActivationRange;
-    ::ll::TypedStorage<4, 4, int>                                    cooldownTime;
-    ::ll::TypedStorage<4, 4, float>                                  weight;
-    ::ll::TypedStorage<8, 64, ::ActorFilterGroup>                    targetFilter;
-    ::ll::TypedStorage<4, 4, float>                                  castDuration;
-    ::ll::TypedStorage<1, 1, bool>                                   doCastingAnimation;
-    ::ll::TypedStorage<4, 4, int>                                    particleColor;
-    ::ll::TypedStorage<8, 24, ::std::vector<::SummonSpellStage>>     stages;
-    ::ll::TypedStorage<4, 4, ::SharedTypes::Legacy::LevelSoundEvent> startSound;
+    float                                  minActivationRange;
+    float                                  maxActivationRange;
+    int                                    cooldownTime;
+    float                                  weight;
+    ::ActorFilterGroup                     targetFilter;
+    float                                  castDuration;
+    bool                                   doCastingAnimation;
+    int                                    particleColor;
+    ::std::vector<::SummonSpellStage>      stages;
+    ::SharedTypes::Legacy::LevelSoundEvent startSound;
+    // NOLINTEND
+
+public:
+    // member functions
+    // NOLINTBEGIN
+#if defined(LL_PLAT_A)
+    MCNAPI ~SummonSpellData();
+#endif
+    // NOLINTEND
+
+public:
+    // destructor thunk
+    // NOLINTBEGIN
+#if defined(LL_PLAT_A)
+    MCNAPI void $destructor();
+#endif
     // NOLINTEND
 };

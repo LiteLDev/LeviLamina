@@ -18,29 +18,38 @@ class BlockEventBlockTypeExecutor : public ::BlockEvents::IBlockEventExecutor {
 public:
     // member variables
     // NOLINTBEGIN
-    ::ll::TypedStorage<
-        8,
-        48,
-        ::brstd::flat_map<
-            uint64,
-            ::Bedrock::PubSub::Subscription,
-            ::std::less<uint64>,
-            ::std::vector<uint64>,
-            ::std::vector<::Bedrock::PubSub::Subscription>>>
+    ::brstd::flat_map<
+        uint64,
+        ::Bedrock::PubSub::Subscription,
+        ::std::less<uint64>,
+        ::std::vector<uint64>,
+        ::std::vector<::Bedrock::PubSub::Subscription>>
         mSubscriptions;
     // NOLINTEND
 
 public:
     // virtual functions
     // NOLINTBEGIN
-    virtual ~BlockEventBlockTypeExecutor() /*override*/ = default;
+    virtual ~BlockEventBlockTypeExecutor() /*override*/;
     // NOLINTEND
 
 public:
     // member functions
     // NOLINTBEGIN
+#if defined(LL_PLAT_A)
+    MCNAPI bool hasActiveOwnerSubscriptions() const;
+#endif
+
     MCNAPI void
     setOwnerSubscription(uint64 typeId, ::Bedrock::PubSub::Subscription&& subscription, bool assertOnDuplicate);
+    // NOLINTEND
+
+public:
+    // destructor thunk
+    // NOLINTBEGIN
+#if defined(LL_PLAT_A)
+    MCNAPI void $destructor();
+#endif
     // NOLINTEND
 
 public:

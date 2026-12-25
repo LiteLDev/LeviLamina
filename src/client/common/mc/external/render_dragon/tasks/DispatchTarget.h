@@ -4,6 +4,9 @@
 
 namespace dragon::tasks::coroutine {
 
-enum class DispatchTarget : int {};
+enum class DispatchTarget : int {
+    Resource  = 0,
+    Rendering = 1,
+};
 
 }

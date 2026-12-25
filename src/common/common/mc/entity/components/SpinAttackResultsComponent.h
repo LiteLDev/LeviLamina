@@ -11,6 +11,6 @@ struct SpinAttackResultsComponent {
 public:
     // member variables
     // NOLINTBEGIN
-    ::ll::TypedStorage<8, 24, ::std::vector<::StrictEntityContext>> mEntities;
+    ::std::vector<::StrictEntityContext> mEntities;
     // NOLINTEND
 };

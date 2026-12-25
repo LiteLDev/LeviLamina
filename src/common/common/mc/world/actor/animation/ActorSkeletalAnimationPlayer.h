@@ -3,7 +3,6 @@
 #include "mc/_HeaderOutputPredefine.h"
 
 // auto generated inclusion list
-#include "mc/deps/core/string/HashedString.h"
 #include "mc/world/actor/SkeletalHierarchyIndex.h"
 #include "mc/world/actor/animation/ActorAnimationPlayer.h"
 #include "mc/world/actor/animation/ActorAnimationType.h"
@@ -15,6 +14,7 @@ class AnimationComponent;
 class ApplyAnimationContext;
 class BoneOrientation;
 class ExpressionNode;
+class HashedString;
 class RenderParams;
 struct AnimationVisitor;
 struct BoneAnimationPlayer;
@@ -24,23 +24,16 @@ class ActorSkeletalAnimationPlayer : public ::ActorAnimationPlayer {
 public:
     // member variables
     // NOLINTBEGIN
-    ::ll::TypedStorage<8, 16, ::ActorSkeletalAnimationPtr>                                        mAnimationData;
-    ::ll::TypedStorage<8, 24, ::std::vector<::BoneAnimationPlayer>>                               mBoneAnimationPlayers;
-    ::ll::TypedStorage<8, 64, ::std::unordered_map<::SkeletalHierarchyIndex, ::std::vector<int>>> mBoneToPartMapping;
-    ::ll::TypedStorage<8, 8, ::std::unordered_map<::HashedString, ::HashedString> const*> mActorParticleEffectMap;
-    ::ll::TypedStorage<8, 8, ::std::unordered_map<::HashedString, ::std::string> const*>  mActorSoundEffectMap;
-    ::ll::TypedStorage<4, 4, float>                                                       mAnimTime;
-    ::ll::TypedStorage<4, 4, float>                                                       mLastAnimTime;
-    ::ll::TypedStorage<4, 4, float>                                                       mStartDelay;
+    ::ActorSkeletalAnimationPtr                                        mAnimationData;
+    ::std::vector<::BoneAnimationPlayer>                               mBoneAnimationPlayers;
+    ::std::unordered_map<::SkeletalHierarchyIndex, ::std::vector<int>> mBoneToPartMapping;
+    ::std::unordered_map<::HashedString, ::HashedString> const*        mActorParticleEffectMap;
+    ::std::unordered_map<::HashedString, ::std::string> const*         mActorSoundEffectMap;
+    float                                                              mAnimTime;
+    float                                                              mLastAnimTime;
+    float                                                              mStartDelay;
     // NOLINTEND
 
-#ifdef LL_PLAT_S
-#else // LL_PLAT_C
-public:
-    // prevent constructor by default
-    ActorSkeletalAnimationPlayer();
-
-#endif
 public:
     // virtual functions
     // NOLINTBEGIN
@@ -71,33 +64,39 @@ public:
     virtual ::HashedString const& getRawName() const /*override*/;
 
     virtual void visit(::AnimationVisitor&& dispatcher) /*override*/;
+
+    virtual ~ActorSkeletalAnimationPlayer() /*override*/ = default;
     // NOLINTEND
 
 public:
     // member functions
     // NOLINTBEGIN
-#ifdef LL_PLAT_C
+#if !defined(LL_PLAT_S)
     MCNAPI ActorSkeletalAnimationPlayer(
         ::HashedString const&       friendlyName,
         ::ActorSkeletalAnimationPtr animationData,
         ::AnimationComponent&       animationComponent,
         ::ExpressionNode const&     blendExpression
     );
+#endif
 
+#if defined(LL_PLAT_C)
     MCNAPI void _fireSoundEvents(::RenderParams& renderParams);
 #endif
 
+#if !defined(LL_PLAT_A)
     MCNAPI void _setDefaultPose(
         ::RenderParams&                                                                   renderParams,
         ::std::unordered_map<::SkeletalHierarchyIndex, ::std::vector<::BoneOrientation>>& destBoneOrientationMap
     ) const;
+#endif
     // NOLINTEND
 
 public:
-    // constructor thunks
+    // special member functions without symbols
     // NOLINTBEGIN
-#ifdef LL_PLAT_C
-    MCNAPI void* $ctor(
+#if defined(LL_PLAT_S)
+    ActorSkeletalAnimationPlayer(
         ::HashedString const&       friendlyName,
         ::ActorSkeletalAnimationPtr animationData,
         ::AnimationComponent&       animationComponent,
@@ -107,9 +106,37 @@ public:
     // NOLINTEND
 
 public:
+    // prevent constructor by default
+    // NOLINTBEGIN
+    ActorSkeletalAnimationPlayer();
+    // NOLINTEND
+
+public:
+    // constructor thunks
+    // NOLINTBEGIN
+#if !defined(LL_PLAT_S)
+    MCNAPI void* $constructor(
+        ::HashedString const&       friendlyName,
+        ::ActorSkeletalAnimationPtr animationData,
+        ::AnimationComponent&       animationComponent,
+        ::ExpressionNode const&     blendExpression
+    );
+#endif
+    // NOLINTEND
+
+public:
+    // destructor thunk
+    // NOLINTBEGIN
+#if defined(LL_PLAT_A)
+    MCNAPI void $destructor();
+#endif
+    // NOLINTEND
+
+public:
     // virtual function thunks
     // NOLINTBEGIN
-    MCAPI void $applyToPose(
+    LL_PLATVAL_CA(MCAPI, MCNAPI)
+    void $applyToPose(
         ::ApplyAnimationContext const&                                                    applyContext,
         ::RenderParams&                                                                   renderParams,
         ::std::unordered_map<::SkeletalHierarchyIndex, ::std::vector<::BoneOrientation>>& destBoneOrientationMap,
@@ -134,7 +161,13 @@ public:
     MCNAPI ::HashedString const& $getRawName() const;
 
     MCNAPI void $visit(::AnimationVisitor&& dispatcher);
+    // NOLINTEND
 
-
+public:
+    // vftables
+    // NOLINTBEGIN
+#if defined(LL_PLAT_A)
+    MCNAPI static void** $vftable();
+#endif
     // NOLINTEND
 };

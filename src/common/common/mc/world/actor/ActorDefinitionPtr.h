@@ -12,22 +12,42 @@ class ActorDefinitionPtr {
 public:
     // member variables
     // NOLINTBEGIN
-    ::ll::TypedStorage<8, 8, ::ActorDefinitionGroup*> mGroup;
-    ::ll::TypedStorage<8, 8, ::ActorDefinition*>      mPtr;
+    ::ActorDefinitionGroup* mGroup;
+    ::ActorDefinition*      mPtr;
     // NOLINTEND
-
-public:
-    // prevent constructor by default
-    ActorDefinitionPtr();
 
 public:
     // member functions
     // NOLINTBEGIN
+#if !defined(LL_PLAT_A)
     MCNAPI ActorDefinitionPtr(::ActorDefinitionPtr const& rhs);
+#endif
 
+    LL_PLATVAL_CA(MCAPI, MCNAPI) ~ActorDefinitionPtr();
+
+#if !defined(LL_PLAT_A)
     MCNAPI ::ActorDefinitionPtr& operator=(::ActorDefinitionPtr const& rhs);
+#endif
+    // NOLINTEND
 
-    MCAPI ~ActorDefinitionPtr();
+public:
+    // special member functions without symbols
+    // NOLINTBEGIN
+    ActorDefinitionPtr() = default;
+
+    ActorDefinitionPtr(::ActorDefinitionGroup&, ::ActorDefinition&);
+
+#if defined(LL_PLAT_A)
+    ActorDefinitionPtr(::ActorDefinitionPtr const& rhs) = default;
+#endif
+
+    ActorDefinitionPtr(::ActorDefinitionPtr&&) = default;
+
+#if defined(LL_PLAT_A)
+    ::ActorDefinitionPtr& operator=(::ActorDefinitionPtr const& rhs) = default;
+#endif
+
+    ::ActorDefinitionPtr& operator=(::ActorDefinitionPtr&&) = default;
     // NOLINTEND
 
 public:
@@ -39,12 +59,14 @@ public:
 public:
     // constructor thunks
     // NOLINTBEGIN
-    MCNAPI void* $ctor(::ActorDefinitionPtr const& rhs);
+#if !defined(LL_PLAT_A)
+    MCNAPI void* $constructor(::ActorDefinitionPtr const& rhs);
+#endif
     // NOLINTEND
 
 public:
     // destructor thunk
     // NOLINTBEGIN
-    MCAPI void $dtor();
+    LL_PLATVAL_CA(MCAPI, MCNAPI) void $destructor();
     // NOLINTEND
 };

@@ -4,6 +4,7 @@
 
 // auto generated inclusion list
 #include "mc/world/level/levelgen/structure/OceanMonumentPiece.h"
+#include "mc/world/level/levelgen/structure/StructurePiece.h"
 #include "mc/world/level/levelgen/structure/StructurePieceType.h"
 
 // auto generated forward declare list
@@ -11,13 +12,14 @@
 class BlockSource;
 class BoundingBox;
 class Random;
+class RoomDefinition;
 // clang-format on
 
 class OceanMonumentSimpleRoom : public ::OceanMonumentPiece {
 public:
     // member variables
     // NOLINTBEGIN
-    ::ll::TypedStorage<4, 4, int> mMainDesign;
+    int mMainDesign;
     // NOLINTEND
 
 public:
@@ -26,6 +28,16 @@ public:
     virtual ::StructurePieceType getType() const /*override*/;
 
     virtual bool postProcess(::BlockSource& region, ::Random& random, ::BoundingBox const& chunkBB) /*override*/;
+
+    virtual ~OceanMonumentSimpleRoom() /*override*/ = default;
+    // NOLINTEND
+
+public:
+    // special member functions without symbols
+    // NOLINTBEGIN
+    OceanMonumentSimpleRoom() = default;
+
+    OceanMonumentSimpleRoom(int&, ::std::shared_ptr<::RoomDefinition>, ::Random&);
     // NOLINTEND
 
 public:
@@ -34,7 +46,13 @@ public:
     MCNAPI ::StructurePieceType $getType() const;
 
     MCNAPI bool $postProcess(::BlockSource& region, ::Random& random, ::BoundingBox const& chunkBB);
+    // NOLINTEND
 
-
+public:
+    // vftables
+    // NOLINTBEGIN
+#if defined(LL_PLAT_A)
+    MCNAPI static void** $vftable();
+#endif
     // NOLINTEND
 };

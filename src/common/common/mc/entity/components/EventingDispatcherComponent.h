@@ -9,6 +9,6 @@ struct EventingDispatcherComponent {
 public:
     // member variables
     // NOLINTBEGIN
-    ::ll::TypedStorage<4, 8, ::StrictEntityContext> mEventingSource;
+    ::StrictEntityContext mEventingSource;
     // NOLINTEND
 };

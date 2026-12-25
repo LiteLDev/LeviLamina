@@ -11,35 +11,50 @@
 class BeaconBlockActor;
 class ContainerScreenContext;
 class ItemStackRequestAction;
+class ItemStackRequestActionHandler;
 // clang-format on
 
 class ScreenHandlerBeacon : public ::ScreenHandlerBase {
 public:
     // member variables
     // NOLINTBEGIN
-    ::ll::TypedStorage<8, 8, ::ContainerScreenContext const&> mScreenContext;
-    ::ll::TypedStorage<1, 1, bool>                            mIsPaymentAction;
-    ::ll::TypedStorage<4, 4, int>                             mPrimaryEffectId;
-    ::ll::TypedStorage<4, 4, int>                             mSecondaryEffectId;
-    ::ll::TypedStorage<8, 8, ::BeaconBlockActor*>             mBeaconBlockActor;
+    ::ContainerScreenContext const& mScreenContext;
+    bool                            mIsPaymentAction;
+    int                             mPrimaryEffectId;
+    int                             mSecondaryEffectId;
+    ::BeaconBlockActor*             mBeaconBlockActor;
     // NOLINTEND
-
-public:
-    // prevent constructor by default
-    ScreenHandlerBeacon& operator=(ScreenHandlerBeacon const&);
-    ScreenHandlerBeacon(ScreenHandlerBeacon const&);
-    ScreenHandlerBeacon();
 
 public:
     // virtual functions
     // NOLINTBEGIN
-    virtual ~ScreenHandlerBeacon() /*override*/ = default;
+    virtual ~ScreenHandlerBeacon() /*override*/;
 
     virtual ::ItemStackNetResult handleAction(::ItemStackRequestAction const& requestAction) /*override*/;
 
     virtual ::ItemStackNetResult endRequest() /*override*/;
 
+#if !defined(LL_PLAT_A)
+    virtual void postRequest(bool wasSuccess) /*override*/;
+#endif
+
+#if defined(LL_PLAT_A)
     virtual void postRequest(bool const wasSuccess) /*override*/;
+#endif
+    // NOLINTEND
+
+public:
+    // special member functions without symbols
+    // NOLINTBEGIN
+    ScreenHandlerBeacon(::ContainerScreenContext const&, ::ItemStackRequestActionHandler&);
+    // NOLINTEND
+
+public:
+    // prevent constructor by default
+    // NOLINTBEGIN
+    ScreenHandlerBeacon& operator=(ScreenHandlerBeacon const&);
+    ScreenHandlerBeacon();
+    ScreenHandlerBeacon(ScreenHandlerBeacon const&);
     // NOLINTEND
 
 public:
@@ -49,9 +64,13 @@ public:
 
     MCNAPI ::ItemStackNetResult $endRequest();
 
+#if !defined(LL_PLAT_A)
+    MCNAPI void $postRequest(bool wasSuccess);
+#endif
+
+#if defined(LL_PLAT_A)
     MCNAPI void $postRequest(bool const wasSuccess);
-
-
+#endif
     // NOLINTEND
 
 public:

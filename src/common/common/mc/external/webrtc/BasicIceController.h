@@ -4,7 +4,6 @@
 
 // auto generated inclusion list
 #include "mc/external/webrtc/AdapterType.h"
-#include "mc/external/webrtc/ArrayView.h"
 #include "mc/external/webrtc/IceControllerInterface.h"
 #include "mc/external/webrtc/IceMode.h"
 #include "mc/external/webrtc/IceSwitchReason.h"
@@ -16,6 +15,7 @@ namespace webrtc { class Connection; }
 namespace webrtc { class Network; }
 namespace webrtc { struct IceConfig; }
 namespace webrtc { struct IceControllerFactoryArgs; }
+namespace webrtc { template <typename T0, ::std::ptrdiff_t T1> class ArrayView; }
 // clang-format on
 
 namespace webrtc {
@@ -24,28 +24,22 @@ class BasicIceController : public ::webrtc::IceControllerInterface {
 public:
     // member variables
     // NOLINTBEGIN
-    ::ll::UntypedStorage<8, 64>  mUnk5a202f;
-    ::ll::UntypedStorage<8, 64>  mUnkb36d0d;
-    ::ll::UntypedStorage<8, 64>  mUnkcb5eac;
-    ::ll::UntypedStorage<4, 128> mUnkb11964;
-    ::ll::UntypedStorage<8, 8>   mUnk2cfe58;
-    ::ll::UntypedStorage<8, 8>   mUnk831045;
-    ::ll::UntypedStorage<8, 24>  mUnk1e9220;
-    ::ll::UntypedStorage<8, 16>  mUnk634147;
-    ::ll::UntypedStorage<8, 16>  mUnk6f3696;
-    ::ll::UntypedStorage<8, 8>   mUnk4e4075;
+    ::ll::UntypedStorage<LL_PLATVAL_CA(8, 16), LL_PLATVAL_CA(64, 48)> mUnkd43d59;
+    ::ll::UntypedStorage<LL_PLATVAL_CA(8, 16), LL_PLATVAL_CA(64, 48)> mUnk684fdd;
+    ::ll::UntypedStorage<LL_PLATVAL_CA(8, 16), LL_PLATVAL_CA(64, 48)> mUnk14a148;
+    ::ll::UntypedStorage<4, 128>                                      mUnk82ccc8;
+    ::ll::UntypedStorage<8, 8>                                        mUnk41bb71;
+    ::ll::UntypedStorage<8, 8>                                        mUnk9efeb8;
+    ::ll::UntypedStorage<8, 24>                                       mUnk752a1a;
+    ::ll::UntypedStorage<8, LL_PLATVAL_CA(16, 24)>                    mUnkc31ce1;
+    ::ll::UntypedStorage<8, LL_PLATVAL_CA(16, 24)>                    mUnk1e20e5;
+    ::ll::UntypedStorage<8, 8>                                        mUnk4e4075;
     // NOLINTEND
-
-public:
-    // prevent constructor by default
-    BasicIceController& operator=(BasicIceController const&);
-    BasicIceController(BasicIceController const&);
-    BasicIceController();
 
 public:
     // virtual functions
     // NOLINTBEGIN
-    virtual ~BasicIceController() /*override*/ = default;
+    virtual ~BasicIceController() /*override*/;
 
     virtual void SetIceConfig(::webrtc::IceConfig const& config) /*override*/;
 
@@ -87,6 +81,10 @@ public:
     // NOLINTBEGIN
     MCNAPI explicit BasicIceController(::webrtc::IceControllerFactoryArgs const& args);
 
+#if defined(LL_PLAT_A)
+    MCNAPI int CalculateActiveWritablePingInterval(::webrtc::Connection const* conn, int64 now) const;
+#endif
+
     MCNAPI int CompareCandidatePairNetworks(
         ::webrtc::Connection const* a,
         ::webrtc::Connection const* b,
@@ -94,6 +92,15 @@ public:
     ) const;
 
     MCNAPI int CompareConnectionCandidates(::webrtc::Connection const* a, ::webrtc::Connection const* b) const;
+
+#if defined(LL_PLAT_A)
+    MCNAPI int CompareConnectionStates(
+        ::webrtc::Connection const* a,
+        ::webrtc::Connection const* b,
+        ::std::optional<int64>      receiving_unchanged_threshold,
+        bool*                       missed_receiving_unchanged_threshold
+    ) const;
+#endif
 
     MCNAPI int CompareConnections(
         ::webrtc::Connection const* a,
@@ -106,23 +113,61 @@ public:
 
     MCNAPI ::std::map<::webrtc::Network const*, ::webrtc::Connection const*> GetBestConnectionByNetwork() const;
 
+#if defined(LL_PLAT_A)
+    MCNAPI ::std::vector<::webrtc::Connection const*> GetBestWritableConnectionPerNetwork() const;
+#endif
+
     MCNAPI ::webrtc::IceControllerInterface::SwitchResult
     HandleInitialSelectDampening(::webrtc::IceSwitchReason, ::webrtc::Connection const* new_connection);
 
+#if defined(LL_PLAT_A)
+    MCNAPI bool IsBackupConnection(::webrtc::Connection const* conn) const;
+#endif
+
     MCNAPI bool IsPingable(::webrtc::Connection const* conn, int64 now) const;
+
+#if defined(LL_PLAT_A)
+    MCNAPI ::webrtc::Connection const*
+    LeastRecentlyPinged(::webrtc::Connection const* conn1, ::webrtc::Connection const* conn2);
+#endif
 
     MCNAPI ::webrtc::Connection const*
     MorePingable(::webrtc::Connection const* conn1, ::webrtc::Connection const* conn2);
 
+#if defined(LL_PLAT_A)
+    MCNAPI ::webrtc::Connection const*
+    MostLikelyToWork(::webrtc::Connection const* conn1, ::webrtc::Connection const* conn2);
+#endif
+
     MCNAPI bool PresumedWritable(::webrtc::Connection const* conn) const;
+
+#if defined(LL_PLAT_A)
+    MCNAPI bool ReadyToSend(::webrtc::Connection const* connection) const;
+#endif
 
     MCNAPI bool WritableConnectionPastPingInterval(::webrtc::Connection const* conn, int64 now) const;
     // NOLINTEND
 
 public:
+    // prevent constructor by default
+    // NOLINTBEGIN
+    BasicIceController& operator=(BasicIceController const&);
+    BasicIceController();
+    BasicIceController(BasicIceController const&);
+    // NOLINTEND
+
+public:
     // constructor thunks
     // NOLINTBEGIN
-    MCNAPI void* $ctor(::webrtc::IceControllerFactoryArgs const& args);
+    MCNAPI void* $constructor(::webrtc::IceControllerFactoryArgs const& args);
+    // NOLINTEND
+
+public:
+    // destructor thunk
+    // NOLINTBEGIN
+#if defined(LL_PLAT_A)
+    MCNAPI void $destructor();
+#endif
     // NOLINTEND
 
 public:
@@ -160,8 +205,6 @@ public:
     MCNAPI ::webrtc::Connection const* $FindNextPingableConnection();
 
     MCNAPI void $MarkConnectionPinged(::webrtc::Connection const* conn);
-
-
     // NOLINTEND
 
 public:

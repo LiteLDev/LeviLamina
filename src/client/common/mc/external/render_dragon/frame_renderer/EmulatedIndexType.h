@@ -4,6 +4,9 @@
 
 namespace dragon::framerenderer {
 
-enum class EmulatedIndexType : int {};
+enum class EmulatedIndexType : int {
+    QuadList = 0,
+    Sequence = 1,
+};
 
 }

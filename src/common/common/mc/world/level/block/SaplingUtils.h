@@ -11,6 +11,7 @@ class Random;
 // clang-format on
 
 namespace SaplingUtils {
+
 // functions
 // NOLINTBEGIN
 MCNAPI void setBlockNoUpdate(
@@ -22,7 +23,8 @@ MCNAPI void setBlockNoUpdate(
 
 MCNAPI bool tryAgeSapling(::BlockSource& region, ::BlockPos const& pos);
 
-MCAPI bool tryPlaceFeature(
+LL_PLATVAL_CA(MCAPI, MCNAPI)
+bool tryPlaceFeature(
     ::BlockSource&                     region,
     ::BlockPos const&                  pos,
     ::std::optional<::BlockPos> const& quadrupleSaplingOffset,
@@ -30,7 +32,8 @@ MCAPI bool tryPlaceFeature(
     ::Random&                          random
 );
 
-MCAPI bool tryPlaceTree(
+LL_PLATVAL_CA(MCAPI, MCNAPI)
+bool tryPlaceTree(
     ::BlockSource&                        region,
     ::BlockPos const&                     pos,
     ::Random&                             random,

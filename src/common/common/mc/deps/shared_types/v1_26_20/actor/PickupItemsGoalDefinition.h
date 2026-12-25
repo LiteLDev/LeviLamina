@@ -18,40 +18,48 @@ struct PickupItemsGoalDefinition : public ::SharedTypes::BaseGoalDefinition {
 public:
     // member variables
     // NOLINTBEGIN
-    ::ll::TypedStorage<4, 4, float>                                                 mSpeedModifier;
-    ::ll::TypedStorage<1, 1, bool>                                                  mTrackTarget;
-    ::ll::TypedStorage<4, 4, int>                                                   mMaxDist;
-    ::ll::TypedStorage<4, 4, int>                                                   mSearchHeight;
-    ::ll::TypedStorage<4, 4, float>                                                 mGoalRadius;
-    ::ll::TypedStorage<1, 1, bool>                                                  mPickupBasedOnChance;
-    ::ll::TypedStorage<1, 1, bool>                                                  mCanPickupAnyItem;
-    ::ll::TypedStorage<4, 4, int>                                                   mTimeoutAfterBeingAttacked;
-    ::ll::TypedStorage<1, 1, bool>                                                  mCanPickupToHandOrEquipment;
-    ::ll::TypedStorage<1, 1, bool>                                                  mPickupSameItemsAsInHand;
-    ::ll::TypedStorage<8, 272, ::SharedTypes::v1_21_120::ActorDefinitionTrigger>    mOnStartEvent;
-    ::ll::TypedStorage<8, 272, ::SharedTypes::v1_21_120::ActorDefinitionTrigger>    mOnEndEvent;
-    ::ll::TypedStorage<8, 24, ::std::vector<::SharedTypes::Legacy::ItemDescriptor>> mExcludedItemsList;
+    float                                                mSpeedModifier;
+    bool                                                 mTrackTarget;
+    int                                                  mMaxDist;
+    int                                                  mSearchHeight;
+    float                                                mGoalRadius;
+    bool                                                 mPickupBasedOnChance;
+    bool                                                 mCanPickupAnyItem;
+    int                                                  mTimeoutAfterBeingAttacked;
+    bool                                                 mCanPickupToHandOrEquipment;
+    bool                                                 mPickupSameItemsAsInHand;
+    ::SharedTypes::v1_21_120::ActorDefinitionTrigger     mOnStartEvent;
+    ::SharedTypes::v1_21_120::ActorDefinitionTrigger     mOnEndEvent;
+    ::std::vector<::SharedTypes::Legacy::ItemDescriptor> mExcludedItemsList;
     // NOLINTEND
-
-public:
-    // prevent constructor by default
-    PickupItemsGoalDefinition(PickupItemsGoalDefinition const&);
-    PickupItemsGoalDefinition();
 
 public:
     // member functions
     // NOLINTBEGIN
     MCNAPI PickupItemsGoalDefinition(::SharedTypes::v1_26_20::PickupItemsGoalDefinition&&);
 
-    MCNAPI ::SharedTypes::v1_26_20::PickupItemsGoalDefinition&
-    operator=(::SharedTypes::v1_26_20::PickupItemsGoalDefinition&&);
+    MCNAPI ~PickupItemsGoalDefinition();
 
     MCNAPI ::SharedTypes::v1_26_20::PickupItemsGoalDefinition&
     operator=(::SharedTypes::v1_26_20::PickupItemsGoalDefinition const&);
 
+    MCNAPI ::SharedTypes::v1_26_20::PickupItemsGoalDefinition&
+    operator=(::SharedTypes::v1_26_20::PickupItemsGoalDefinition&&);
+
     MCNAPI bool operator==(::SharedTypes::v1_26_20::PickupItemsGoalDefinition const&) const;
 
-    MCNAPI ~PickupItemsGoalDefinition();
+#if defined(LL_PLAT_A)
+    MCNAPI PickupItemsGoalDefinition(::SharedTypes::v1_26_20::PickupItemsGoalDefinition const&);
+#endif
+    // NOLINTEND
+
+public:
+    // prevent constructor by default
+    // NOLINTBEGIN
+#if !defined(LL_PLAT_A)
+    PickupItemsGoalDefinition();
+    PickupItemsGoalDefinition(PickupItemsGoalDefinition const&);
+#endif
     // NOLINTEND
 
 public:
@@ -63,19 +71,25 @@ public:
 public:
     // static variables
     // NOLINTBEGIN
-    MCNAPI static ::std::string_view const& NAME();
+#if !defined(LL_PLAT_A)
+    MCAPI static ::std::string_view const& NAME();
+#endif
     // NOLINTEND
 
 public:
     // constructor thunks
     // NOLINTBEGIN
-    MCNAPI void* $ctor(::SharedTypes::v1_26_20::PickupItemsGoalDefinition&&);
+    MCNAPI void* $constructor(::SharedTypes::v1_26_20::PickupItemsGoalDefinition&&);
+
+#if defined(LL_PLAT_A)
+    MCNAPI void* $constructor(::SharedTypes::v1_26_20::PickupItemsGoalDefinition const&);
+#endif
     // NOLINTEND
 
 public:
     // destructor thunk
     // NOLINTBEGIN
-    MCNAPI void $dtor();
+    MCNAPI void $destructor();
     // NOLINTEND
 };
 

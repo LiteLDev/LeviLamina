@@ -16,7 +16,7 @@ struct DyeableItemComponent {
 public:
     // member variables
     // NOLINTBEGIN
-    ::ll::TypedStorage<4, 16, ::SharedTypes::Color255RGB> mDefaultColor;
+    ::SharedTypes::Color255RGB mDefaultColor;
     // NOLINTEND
 
 public:
@@ -28,7 +28,9 @@ public:
 public:
     // static variables
     // NOLINTBEGIN
-    MCNAPI static ::std::string_view const& NAME();
+#if !defined(LL_PLAT_A)
+    MCAPI static ::std::string_view const& NAME();
+#endif
     // NOLINTEND
 };
 

@@ -8,15 +8,9 @@ struct Resolution {
 public:
     // member variables
     // NOLINTBEGIN
-    ::ll::UntypedStorage<4, 4> mUnkac6084;
-    ::ll::UntypedStorage<4, 4> mUnk98adbb;
+    ::ll::UntypedStorage<4, 4> mUnkbe8161;
+    ::ll::UntypedStorage<4, 4> mUnk5585b8;
     // NOLINTEND
-
-public:
-    // prevent constructor by default
-    Resolution& operator=(Resolution const&);
-    Resolution(Resolution const&);
-    Resolution();
 };
 
 } // namespace webrtc

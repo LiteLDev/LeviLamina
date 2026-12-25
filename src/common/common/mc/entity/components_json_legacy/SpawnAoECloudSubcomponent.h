@@ -20,14 +20,14 @@ class SpawnAoECloudSubcomponent : public ::OnHitSubcomponent {
 public:
     // member variables
     // NOLINTBEGIN
-    ::ll::TypedStorage<4, 4, int>              mPotionId;
-    ::ll::TypedStorage<4, 4, ::EffectDuration> mDuration;
-    ::ll::TypedStorage<4, 4, ::ParticleType>   mParticle;
-    ::ll::TypedStorage<4, 4, int>              mReapplicationDelay;
-    ::ll::TypedStorage<4, 4, float>            mRadius;
-    ::ll::TypedStorage<4, 4, float>            mRadiusOnUse;
-    ::ll::TypedStorage<4, 16, ::mce::Color>    mParticleColor;
-    ::ll::TypedStorage<1, 1, bool>             mAffectOwner;
+    int              mPotionId;
+    ::EffectDuration mDuration;
+    ::ParticleType   mParticle;
+    int              mReapplicationDelay;
+    float            mRadius;
+    float            mRadiusOnUse;
+    ::mce::Color     mParticleColor;
+    bool             mAffectOwner;
     // NOLINTEND
 
 public:
@@ -40,6 +40,8 @@ public:
     virtual void doOnHitEffect(::Actor& owner, ::ProjectileComponent&) /*override*/;
 
     virtual char const* getName() const /*override*/;
+
+    virtual ~SpawnAoECloudSubcomponent() /*override*/ = default;
     // NOLINTEND
 
 public:
@@ -52,7 +54,13 @@ public:
     MCNAPI void $doOnHitEffect(::Actor& owner, ::ProjectileComponent&);
 
     MCNAPI char const* $getName() const;
+    // NOLINTEND
 
-
+public:
+    // vftables
+    // NOLINTBEGIN
+#if defined(LL_PLAT_A)
+    MCNAPI static void** $vftable();
+#endif
     // NOLINTEND
 };

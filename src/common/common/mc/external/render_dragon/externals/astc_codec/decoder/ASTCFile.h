@@ -2,6 +2,15 @@
 
 #include "mc/_HeaderOutputPredefine.h"
 
+// auto generated forward declare list
+// clang-format off
+#if defined(LL_PLAT_A)
+namespace astc_codec { class Footprint; }
+namespace astc_codec { class PhysicalASTCBlock; }
+namespace astc_codec::base { template <typename T0> class Optional; }
+#endif
+// clang-format on
+
 namespace astc_codec {
 
 class ASTCFile {
@@ -25,24 +34,77 @@ public:
         // NOLINTEND
 
     public:
+        // special member functions without symbols
+        // NOLINTBEGIN
+        Header(uint64, uint64, uint64, uint64, uint64, uint64);
+        // NOLINTEND
+
+    public:
         // prevent constructor by default
+        // NOLINTBEGIN
         Header& operator=(Header const&);
-        Header(Header const&);
         Header();
+        // NOLINTEND
     };
 
 public:
     // member variables
     // NOLINTBEGIN
-    ::ll::UntypedStorage<8, 48> mUnk5836df;
-    ::ll::UntypedStorage<8, 32> mUnke31ede;
+    ::ll::UntypedStorage<8, 48>                    mUnk3608bd;
+    ::ll::UntypedStorage<8, LL_PLATVAL_CA(32, 24)> mUnk8874d5;
+    // NOLINTEND
+
+public:
+    // member functions
+    // NOLINTBEGIN
+#if defined(LL_PLAT_A)
+    MCNAPI ASTCFile(::astc_codec::ASTCFile::Header&& header, ::std::string&& blocks);
+
+    MCNAPI ::astc_codec::PhysicalASTCBlock GetBlock(uint64 block_idx) const;
+
+    MCNAPI ::astc_codec::base::Optional<::astc_codec::Footprint> GetFootprint() const;
+
+    MCNAPI ::std::string GetFootprintString() const;
+
+    MCNAPI ::std::string const& GetRawBlockData() const;
+#endif
+    // NOLINTEND
+
+public:
+    // special member functions without symbols
+    // NOLINTBEGIN
+#if !defined(LL_PLAT_A)
+    ASTCFile(::astc_codec::ASTCFile::Header&& header, ::std::string&& blocks);
+#endif
     // NOLINTEND
 
 public:
     // prevent constructor by default
+    // NOLINTBEGIN
     ASTCFile& operator=(ASTCFile const&);
-    ASTCFile(ASTCFile const&);
     ASTCFile();
+    // NOLINTEND
+
+public:
+    // static functions
+    // NOLINTBEGIN
+#if defined(LL_PLAT_A)
+    MCNAPI static ::std::unique_ptr<::astc_codec::ASTCFile> LoadFile(::std::string const& path, ::std::string* error);
+
+    MCNAPI static ::std::unique_ptr<::astc_codec::ASTCFile>
+    LoadFromMemory(char const* data, uint64 length, ::std::string* error);
+
+    MCNAPI static ::astc_codec::base::Optional<::astc_codec::ASTCFile::Header> ParseHeader(char const* header);
+#endif
+    // NOLINTEND
+
+public:
+    // constructor thunks
+    // NOLINTBEGIN
+#if defined(LL_PLAT_A)
+    MCNAPI void* $constructor(::astc_codec::ASTCFile::Header&& header, ::std::string&& blocks);
+#endif
+    // NOLINTEND
 };
 
 } // namespace astc_codec

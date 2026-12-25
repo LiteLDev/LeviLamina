@@ -11,29 +11,29 @@
 
 // auto generated forward declare list
 // clang-format off
+class IScriptDedicatedServerUtils;
 namespace cereal { struct ReflectionCtx; }
 namespace mce { class UUID; }
-class IScriptDedicatedServerUtils;
 // clang-format on
 
 struct ScriptSettings {
 public:
     // member variables
     // NOLINTBEGIN
-    ::ll::TypedStorage<8, 24, ::Bedrock::NotNullNonOwnerPtr<::cereal::ReflectionCtx const>> mCerealContext;
-    ::ll::TypedStorage<8, 480, ::ScriptPackConfigurationManager>                            mPackConfigurationManager;
-    ::ll::TypedStorage<1, 1, bool>                                                          mEnabled;
-    ::ll::TypedStorage<1, 1, bool>                                                          mEnableEditorModules;
-    ::ll::TypedStorage<8, 32, ::BaseGameVersion>                                            mBaseGameVersion;
-    ::ll::TypedStorage<8, 144, ::ScriptDebuggerSettings>                                    mDebuggerSettings;
-    ::ll::TypedStorage<8, 24, ::std::vector<::mce::UUID>>                                   mExcludedScriptModules;
-    ::ll::TypedStorage<4, 36, ::std::optional<::Scripting::WatchdogSettings>>               mWatchdogSettings;
-    ::ll::TypedStorage<1, 1, bool>                                                          mDiagnosticsAutoStart;
-    ::ll::TypedStorage<4, 8, ::std::optional<uint>>                                         mMaxDiagnosticsCaptureFiles;
-    ::ll::TypedStorage<4, 8, ::std::optional<uint>>                    mMaxDiagnosticsCaptureFileSize;
-    ::ll::TypedStorage<4, 8, ::std::optional<uint>>                    mMaxEventsPerWindow;
-    ::ll::TypedStorage<8, 16, ::std::optional<::std::chrono::seconds>> mRateLimitWindow;
-    ::ll::TypedStorage<8, 8, ::IScriptDedicatedServerUtils*>           mDedicatedServerUtils;
+    ::Bedrock::NotNullNonOwnerPtr<::cereal::ReflectionCtx const> mCerealContext;
+    ::ScriptPackConfigurationManager                             mPackConfigurationManager;
+    bool                                                         mEnabled;
+    bool                                                         mEnableEditorModules;
+    ::BaseGameVersion                                            mBaseGameVersion;
+    ::ScriptDebuggerSettings                                     mDebuggerSettings;
+    ::std::vector<::mce::UUID>                                   mExcludedScriptModules;
+    ::std::optional<::Scripting::WatchdogSettings>               mWatchdogSettings;
+    bool                                                         mDiagnosticsAutoStart;
+    ::std::optional<uint>                                        mMaxDiagnosticsCaptureFiles;
+    ::std::optional<uint>                                        mMaxDiagnosticsCaptureFileSize;
+    ::std::optional<uint>                                        mMaxEventsPerWindow;
+    ::std::optional<::std::chrono::seconds>                      mRateLimitWindow;
+    ::IScriptDedicatedServerUtils*                               mDedicatedServerUtils;
     // NOLINTEND
 
 public:
@@ -45,6 +45,6 @@ public:
 public:
     // destructor thunk
     // NOLINTBEGIN
-    MCNAPI void $dtor();
+    MCNAPI void $destructor();
     // NOLINTEND
 };

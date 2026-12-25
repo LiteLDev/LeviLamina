@@ -33,13 +33,9 @@ public:
 public:
     // member variables
     // NOLINTBEGIN
-    ::ll::TypedStorage<1, 1, bool> mChasing;
-    ::ll::TypedStorage<1, 1, bool> mWillingToBreed;
+    bool mChasing;
+    bool mWillingToBreed;
     // NOLINTEND
-
-public:
-    // prevent constructor by default
-    VillagerBase();
 
 public:
     // virtual functions
@@ -51,6 +47,8 @@ public:
     virtual void handleEntityEvent(::ActorEvent event, int data) /*override*/;
 
     virtual void onLightningHit() /*override*/;
+
+    virtual ~VillagerBase() /*override*/ = default;
     // NOLINTEND
 
 public:
@@ -68,13 +66,29 @@ public:
 
     MCNAPI int getBreedingStackIndex() const;
 
+#if defined(LL_PLAT_A)
+    MCNAPI bool isChasing() const;
+
+    MCNAPI bool isWillingToBreed(bool consumeFoodIfNecessary);
+
+    MCNAPI void setChasing(bool chasing);
+
+    MCNAPI void setWillingToBreed(bool willingToBreed);
+#endif
+
     MCNAPI void stopGoals();
+    // NOLINTEND
+
+public:
+    // prevent constructor by default
+    // NOLINTBEGIN
+    VillagerBase();
     // NOLINTEND
 
 public:
     // constructor thunks
     // NOLINTBEGIN
-    MCNAPI void* $ctor(
+    MCNAPI void* $constructor(
         ::ActorDefinitionGroup*            definitions,
         ::ActorDefinitionIdentifier const& definitionName,
         ::EntityContext&                   entityContext
@@ -90,8 +104,14 @@ public:
 
     MCNAPI void $handleEntityEvent(::ActorEvent event, int data);
 
-    MCAPI void $onLightningHit();
+    LL_PLATVAL_CA(MCAPI, MCNAPI) void $onLightningHit();
+    // NOLINTEND
 
-
+public:
+    // vftables
+    // NOLINTBEGIN
+#if defined(LL_PLAT_A)
+    MCNAPI static void** $vftable();
+#endif
     // NOLINTEND
 };

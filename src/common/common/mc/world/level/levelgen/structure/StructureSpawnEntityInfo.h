@@ -11,9 +11,25 @@ struct StructureSpawnEntityInfo {
 public:
     // member variables
     // NOLINTBEGIN
-    ::ll::TypedStorage<4, 12, ::Vec3>                       mPos;
-    ::ll::TypedStorage<4, 8, ::Vec2>                        mRotation;
-    ::ll::TypedStorage<8, 176, ::ActorDefinitionIdentifier> mIdentifier;
-    ::ll::TypedStorage<4, 8, ::std::optional<int>>          mVariant;
+    ::Vec3                      mPos;
+    ::Vec2                      mRotation;
+    ::ActorDefinitionIdentifier mIdentifier;
+    ::std::optional<int>        mVariant;
+    // NOLINTEND
+
+public:
+    // member functions
+    // NOLINTBEGIN
+#if defined(LL_PLAT_A)
+    MCNAPI ~StructureSpawnEntityInfo();
+#endif
+    // NOLINTEND
+
+public:
+    // destructor thunk
+    // NOLINTBEGIN
+#if defined(LL_PLAT_A)
+    MCNAPI void $destructor();
+#endif
     // NOLINTEND
 };

@@ -6,19 +6,37 @@
 #include "mc/world/Container.h"
 #include "mc/world/ContainerContentChangeListener.h"
 #include "mc/world/containers/ContainerEnumName.h"
+#if !defined(LL_PLAT_S)
 #include "mc/world/containers/controllers/ItemAddType.h"
 #include "mc/world/containers/controllers/ItemSetType.h"
+#endif
+#if defined(LL_PLAT_S)
+#include "mc/world/inventory/network/IPlayerContainerSetter.h"
+#include "mc/world/inventory/network/ISparseContainerSetListener.h"
+#include "mc/world/inventory/network/ItemStackNetIdVariant.h"
+#include "mc/world/inventory/network/TypedClientNetId.h"
+#include "mc/world/inventory/network/TypedServerNetId.h"
+#endif
 #include "mc/world/inventory/simulation/SparseContainerBackingSetType.h"
+#if defined(LL_PLAT_S)
+#include "mc/world/item/ItemStack.h"
+#include "mc/world/item/ItemStackBase.h"
+#endif
 
 // auto generated forward declare list
 // clang-format off
 class Actor;
+#if !defined(LL_PLAT_S)
 class ContainerScreenContext;
 class IPlayerContainerSetter;
 class ISparseContainerSetListener;
 class ItemStack;
 class ItemStackBase;
 struct FullContainerName;
+#endif
+#if defined(LL_PLAT_S)
+struct ItemStackNetIdTag;
+#endif
 // clang-format on
 
 class SparseContainer : public ::Container, public ::ContainerContentChangeListener {
@@ -29,48 +47,37 @@ public:
 public:
     // member variables
     // NOLINTBEGIN
-    ::ll::TypedStorage<4, 4, ::SparseContainerBackingSetType const>            mBackingSetType;
-    ::ll::TypedStorage<8, 8, ::Container&>                                     mBackingContainer;
-    ::ll::TypedStorage<8, 64, ::std::unordered_map<int, ::ItemStack>>          mItems;
-    ::ll::TypedStorage<8, 8, ::std::unique_ptr<::ISparseContainerSetListener>> mNetManagerSetter;
-    ::ll::TypedStorage<8, 8, ::std::unique_ptr<::IPlayerContainerSetter>>      mPlayerSetter;
-    ::ll::TypedStorage<
-        8,
-        64,
-        ::std::unordered_map<::ContainerEnumName, ::std::function<void(int, ::ItemStack const&, ::ItemStack const&)>>>
+    ::SparseContainerBackingSetType const            mBackingSetType;
+    ::Container&                                     mBackingContainer;
+    ::std::unordered_map<int, ::ItemStack>           mItems;
+    ::std::unique_ptr<::ISparseContainerSetListener> mNetManagerSetter;
+    ::std::unique_ptr<::IPlayerContainerSetter>      mPlayerSetter;
+    ::std::unordered_map<::ContainerEnumName, ::std::function<void(int, ::ItemStack const&, ::ItemStack const&)>>
         mItemNetworkChangedCallbacks;
-    ::ll::TypedStorage<
-        8,
-        64,
-        ::std::unordered_map<::ContainerEnumName, ::std::function<bool(int, ::ItemStackBase const&, int)>>>
+    ::std::unordered_map<::ContainerEnumName, ::std::function<bool(int, ::ItemStackBase const&, int)>>
         mItemAllowedInSlotCallbacks;
-    ::ll::TypedStorage<8, 64, ::std::unordered_map<::ContainerEnumName, ::std::function<bool(::ItemStackBase const&)>>>
-        mItemAllowedToAddCallbacks;
-    ::ll::TypedStorage<
-        8,
-        64,
-        ::std::unordered_map<::ContainerEnumName, ::std::function<int(int, ::ItemStackBase const&)>>>
-        mAvailableSetCountCallbacks;
-    ::ll::TypedStorage<8, 64, ::std::unordered_map<::ContainerEnumName, ::std::function<bool(int)>>>
-        mValidSlotForContainerCallbacks;
-    ::ll::TypedStorage<8, 64, ::std::unordered_map<::ContainerEnumName, ::std::function<bool(::ItemStackBase const&)>>>
+    ::std::unordered_map<::ContainerEnumName, ::std::function<bool(::ItemStackBase const&)>> mItemAllowedToAddCallbacks;
+    ::std::unordered_map<::ContainerEnumName, ::std::function<int(int, ::ItemStackBase const&)>>
+                                                                          mAvailableSetCountCallbacks;
+    ::std::unordered_map<::ContainerEnumName, ::std::function<bool(int)>> mValidSlotForContainerCallbacks;
+    ::std::unordered_map<::ContainerEnumName, ::std::function<bool(::ItemStackBase const&)>>
         mItemAllowedToRemoveCallbacks;
-    ::ll::TypedStorage<8, 64, ::std::unordered_map<::ContainerEnumName, ::std::function<bool(::ItemStackBase const&)>>>
-                                         mItemAllowedInContainerCallbacks;
-    ::ll::TypedStorage<1, 1, bool const> mIsClientSide;
-    ::ll::TypedStorage<1, 1, bool const> mIsItemStackNetManagerEnabled;
+    ::std::unordered_map<::ContainerEnumName, ::std::function<bool(::ItemStackBase const&)>>
+               mItemAllowedInContainerCallbacks;
+    bool const mIsClientSide;
+    bool const mIsItemStackNetManagerEnabled;
     // NOLINTEND
-
-public:
-    // prevent constructor by default
-    SparseContainer& operator=(SparseContainer const&);
-    SparseContainer(SparseContainer const&);
-    SparseContainer();
 
 public:
     // virtual functions
     // NOLINTBEGIN
+#if defined(LL_PLAT_S)
     virtual ~SparseContainer() /*override*/ = default;
+#endif
+
+#if !defined(LL_PLAT_S)
+    virtual ~SparseContainer() /*override*/;
+#endif
 
     virtual ::ItemStack const& getItem(int slot) const /*override*/;
 
@@ -94,7 +101,7 @@ public:
 public:
     // member functions
     // NOLINTBEGIN
-#ifdef LL_PLAT_C
+#if !defined(LL_PLAT_S)
     MCNAPI SparseContainer(
         ::Container&                                     backingContainer,
         ::SparseContainerBackingSetType                  backingSetType,
@@ -103,9 +110,29 @@ public:
         ::std::unique_ptr<::ISparseContainerSetListener> netManagerSetter,
         ::std::unique_ptr<::IPlayerContainerSetter>      playerSetter
     );
+#endif
 
+#if defined(LL_PLAT_A)
+    MCNAPI void _clearCreatedItem(int slot);
+
+    MCNAPI int _getAvailableAddCount(
+        ::ContainerScreenContext const& context,
+        ::ContainerEnumName             name,
+        ::ItemStack const&              itemInSlot
+    ) const;
+
+    MCNAPI bool _isItemAllowedInSlot(::ContainerEnumName name, int slot, ::ItemStackBase const& item, int amount) const;
+
+    MCNAPI bool _isSlotInRange(int slot) const;
+
+    MCNAPI bool _isValidSlotForContainer(::ContainerEnumName name, int slot) const;
+#endif
+
+#if defined(LL_PLAT_C)
     MCNAPI void _onItemNetworkChanged(int slot, ::ItemStack const& oldItem, ::ItemStack const& newItem);
+#endif
 
+#if !defined(LL_PLAT_S)
     MCNAPI void addAvailableSetCountCallback(
         ::ContainerEnumName                               name,
         ::std::function<int(int, ::ItemStackBase const&)> availableSetCountCallback
@@ -137,23 +164,39 @@ public:
         ::std::function<void(int, ::ItemStack const&, ::ItemStack const&)> itemNetworkChangedCallback
     );
 
-#ifdef LL_PLAT_C
+#if !defined(LL_PLAT_S)
     MCNAPI void addValidSlotForContainerCallback(
         ::ContainerEnumName        name,
         ::std::function<bool(int)> validSlotForContainerCallback
     );
 
-    MCAPI ::ItemAddType canAdd(
+    LL_PLATVAL_CA(MCAPI, MCNAPI)::ItemAddType canAdd(
         ::ContainerScreenContext const& context,
         ::FullContainerName const&      openContainerNetId,
         int                             slot,
         ::ItemStackBase const&          item,
         int                             amount
     ) const;
+#endif
 
+#if defined(LL_PLAT_A)
+    MCNAPI bool canConsume(::ContainerEnumName name, int const slot, int const amount) const;
+
+    MCNAPI bool canDestroy(::ContainerEnumName name, int const slot, int const amount) const;
+
+    MCNAPI bool canDrop(::ContainerEnumName name, int const slot, int const amount) const;
+#endif
+
+#if defined(LL_PLAT_C)
     MCAPI bool canRemove(::ContainerEnumName name, int slot, int amount) const;
+#endif
 
-    MCAPI ::ItemSetType canSet(
+#if defined(LL_PLAT_A)
+    MCNAPI bool canRemove(::ContainerEnumName name, int const slot, int amount) const;
+#endif
+
+#if !defined(LL_PLAT_S)
+    LL_PLATVAL_CA(MCAPI, MCNAPI)::ItemSetType canSet(
         ::ContainerScreenContext const& context,
         ::FullContainerName const&      name,
         int                             slot,
@@ -170,7 +213,8 @@ public:
         ::ItemStackBase const&          itemToAdd
     ) const;
 
-    MCAPI int getAvailableSetCount(
+    LL_PLATVAL_CA(MCAPI, MCNAPI)
+    int getAvailableSetCount(
         ::ContainerScreenContext const& context,
         ::FullContainerName const&      name,
         int                             slot,
@@ -178,14 +222,22 @@ public:
     ) const;
 #endif
 
+#if defined(LL_PLAT_A)
+    MCNAPI bool isClientSide() const;
+
+    MCNAPI bool isUsingLegacyScreenTransactions() const;
+
+    MCNAPI bool isValidSlot(::ContainerEnumName name, int slot) const;
+#endif
+
     MCNAPI void removeItemNetworkChangedCallback(::ContainerEnumName name);
     // NOLINTEND
 
 public:
-    // constructor thunks
+    // special member functions without symbols
     // NOLINTBEGIN
-#ifdef LL_PLAT_C
-    MCNAPI void* $ctor(
+#if defined(LL_PLAT_S)
+    SparseContainer(
         ::Container&                                     backingContainer,
         ::SparseContainerBackingSetType                  backingSetType,
         bool                                             isClientSide,
@@ -197,9 +249,40 @@ public:
     // NOLINTEND
 
 public:
+    // prevent constructor by default
+    // NOLINTBEGIN
+    SparseContainer& operator=(SparseContainer const&);
+    SparseContainer();
+    SparseContainer(SparseContainer const&);
+    // NOLINTEND
+
+public:
+    // constructor thunks
+    // NOLINTBEGIN
+#if !defined(LL_PLAT_S)
+    MCNAPI void* $constructor(
+        ::Container&                                     backingContainer,
+        ::SparseContainerBackingSetType                  backingSetType,
+        bool                                             isClientSide,
+        bool                                             isItemStackNetManagerEnabled,
+        ::std::unique_ptr<::ISparseContainerSetListener> netManagerSetter,
+        ::std::unique_ptr<::IPlayerContainerSetter>      playerSetter
+    );
+#endif
+    // NOLINTEND
+
+public:
+    // destructor thunk
+    // NOLINTBEGIN
+#if !defined(LL_PLAT_S)
+    MCNAPI void $destructor();
+#endif
+    // NOLINTEND
+
+public:
     // virtual function thunks
     // NOLINTBEGIN
-#ifdef LL_PLAT_C
+#if !defined(LL_PLAT_S)
     MCNAPI ::ItemStack const& $getItem(int slot) const;
 
     MCNAPI int $getContainerSize() const;
@@ -218,7 +301,15 @@ public:
 
     MCNAPI void $removeItem(int slot, int count);
 #endif
+    // NOLINTEND
 
+public:
+    // vftables
+    // NOLINTBEGIN
+#if defined(LL_PLAT_A)
+    MCNAPI static void** $vftable();
 
+    MCNAPI static void** $vftableForContainerContentChangeListener();
+#endif
     // NOLINTEND
 };

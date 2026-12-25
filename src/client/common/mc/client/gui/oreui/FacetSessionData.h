@@ -13,14 +13,8 @@ struct FacetSessionData {
 public:
     // member variables
     // NOLINTBEGIN
-    ::ll::TypedStorage<8, 8, ::Realms::Session&> mSession;
+    ::Realms::Session& mSession;
     // NOLINTEND
-
-public:
-    // prevent constructor by default
-    FacetSessionData& operator=(FacetSessionData const&);
-    FacetSessionData(FacetSessionData const&);
-    FacetSessionData();
 
 public:
     // member functions
@@ -30,6 +24,19 @@ public:
     MCNAPI int64 getLogoutTime() const;
 
     MCNAPI ::std::string const& getUserXuid() const;
+    // NOLINTEND
+
+public:
+    // special member functions without symbols
+    // NOLINTBEGIN
+    explicit FacetSessionData(::Realms::Session&);
+    // NOLINTEND
+
+public:
+    // prevent constructor by default
+    // NOLINTBEGIN
+    FacetSessionData& operator=(FacetSessionData const&);
+    FacetSessionData();
     // NOLINTEND
 
 public:

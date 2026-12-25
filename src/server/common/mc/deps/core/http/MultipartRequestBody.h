@@ -11,16 +11,10 @@ class MultipartRequestBody : public ::Bedrock::Http::Internal::IRequestBody {
 public:
     // member variables
     // NOLINTBEGIN
-    ::ll::UntypedStorage<8, 32> mUnk46a64e;
-    ::ll::UntypedStorage<8, 24> mUnk69f068;
+    ::ll::UntypedStorage<8, 32> mUnk78a73c;
+    ::ll::UntypedStorage<8, 24> mUnk24a47b;
     ::ll::UntypedStorage<8, 8>  mUnk140a72;
     // NOLINTEND
-
-public:
-    // prevent constructor by default
-    MultipartRequestBody& operator=(MultipartRequestBody const&);
-    MultipartRequestBody(MultipartRequestBody const&);
-    MultipartRequestBody();
 
 public:
     // virtual functions
@@ -34,6 +28,20 @@ public:
     virtual ::std::string const& getLoggableSource() const /*override*/;
 
     virtual ::gsl::span<uchar const> getLoggableData() const /*override*/;
+    // NOLINTEND
+
+public:
+    // special member functions without symbols
+    // NOLINTBEGIN
+    explicit MultipartRequestBody(::std::string_view);
+    // NOLINTEND
+
+public:
+    // prevent constructor by default
+    // NOLINTBEGIN
+    MultipartRequestBody& operator=(MultipartRequestBody const&);
+    MultipartRequestBody();
+    MultipartRequestBody(MultipartRequestBody const&);
     // NOLINTEND
 };
 

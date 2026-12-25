@@ -3,7 +3,6 @@
 #include "mc/_HeaderOutputPredefine.h"
 
 // auto generated inclusion list
-#include "mc/deps/script_core/runtime/scripting/Result.h"
 #include "mc/scripting/modules/minecraft/interfaces/ScriptRawMessageScoreInterface.h"
 #include "mc/server/commands/CurrentCmdVersion.h"
 
@@ -13,6 +12,7 @@ class Actor;
 namespace Json { class Value; }
 namespace ScriptModuleMinecraft { struct ScriptRawMessageError; }
 namespace Scripting { struct InterfaceBinding; }
+namespace Scripting { template <typename T0, typename... T1> class Result; }
 // clang-format on
 
 namespace ScriptModuleMinecraft {
@@ -30,35 +30,32 @@ public:
 public:
     // member variables
     // NOLINTBEGIN
-    ::ll::TypedStorage<8, 40, ::std::optional<::std::string>> text;
-    ::ll::TypedStorage<8, 40, ::std::optional<::std::string>> translate;
-    ::ll::TypedStorage<
-        8,
-        8,
-        ::std::unique_ptr<
-            ::std::variant<::std::vector<::std::string>, ::ScriptModuleMinecraft::ScriptRawMessageInterface>>>
-        with;
-    ::ll::TypedStorage<8, 32, ::std::optional<::std::vector<::ScriptModuleMinecraft::ScriptRawMessageInterface>>>
-                                                                                                        rawtext;
-    ::ll::TypedStorage<8, 88, ::std::optional<::ScriptModuleMinecraft::ScriptRawMessageScoreInterface>> score;
+    ::std::optional<::std::string> text;
+    ::std::optional<::std::string> translate;
+    ::std::unique_ptr<::std::variant<::std::vector<::std::string>, ::ScriptModuleMinecraft::ScriptRawMessageInterface>>
+                                                                                       with;
+    ::std::optional<::std::vector<::ScriptModuleMinecraft::ScriptRawMessageInterface>> rawtext;
+    ::std::optional<::ScriptModuleMinecraft::ScriptRawMessageScoreInterface>           score;
     // NOLINTEND
-
-public:
-    // prevent constructor by default
-    ScriptRawMessageInterface();
 
 public:
     // member functions
     // NOLINTBEGIN
     MCNAPI ScriptRawMessageInterface(::ScriptModuleMinecraft::ScriptRawMessageInterface const& other);
 
+    MCNAPI ~ScriptRawMessageInterface();
+
     MCNAPI void buildJsonObject(::Json::Value& val) const;
 
-    MCNAPI ::ScriptModuleMinecraft::ScriptRawMessageInterface&
-    operator=(::ScriptModuleMinecraft::ScriptRawMessageInterface&& other);
+#if defined(LL_PLAT_A)
+    MCNAPI bool isRawTextJsonFormat() const;
+#endif
 
     MCNAPI ::ScriptModuleMinecraft::ScriptRawMessageInterface&
     operator=(::ScriptModuleMinecraft::ScriptRawMessageInterface const& other);
+
+    MCNAPI ::ScriptModuleMinecraft::ScriptRawMessageInterface&
+    operator=(::ScriptModuleMinecraft::ScriptRawMessageInterface&& other);
 
     MCNAPI bool operator==(::ScriptModuleMinecraft::ScriptRawMessageInterface const& other) const;
 
@@ -73,8 +70,12 @@ public:
     MCNAPI ::Json::Value toRawTextJson() const;
 
     MCNAPI ::std::string toString() const;
+    // NOLINTEND
 
-    MCNAPI ~ScriptRawMessageInterface();
+public:
+    // special member functions without symbols
+    // NOLINTBEGIN
+    ScriptRawMessageInterface() = default;
     // NOLINTEND
 
 public:
@@ -95,13 +96,13 @@ public:
 public:
     // constructor thunks
     // NOLINTBEGIN
-    MCNAPI void* $ctor(::ScriptModuleMinecraft::ScriptRawMessageInterface const& other);
+    MCNAPI void* $constructor(::ScriptModuleMinecraft::ScriptRawMessageInterface const& other);
     // NOLINTEND
 
 public:
     // destructor thunk
     // NOLINTBEGIN
-    MCNAPI void $dtor();
+    MCNAPI void $destructor();
     // NOLINTEND
 };
 

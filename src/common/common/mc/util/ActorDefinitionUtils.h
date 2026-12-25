@@ -8,6 +8,7 @@ namespace cereal { class ComponentStorage; }
 // clang-format on
 
 namespace ResourceProcessing::ActorDefinitionUtils {
+
 // functions
 // NOLINTBEGIN
 MCNAPI bool containsFamily(::cereal::ComponentStorage const& definitions, ::std::string_view familyName);

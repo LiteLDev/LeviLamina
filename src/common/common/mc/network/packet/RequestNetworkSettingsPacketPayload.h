@@ -6,6 +6,14 @@ struct RequestNetworkSettingsPacketPayload {
 public:
     // member variables
     // NOLINTBEGIN
-    ::ll::TypedStorage<4, 4, int> mClientNetworkVersion;
+    int mClientNetworkVersion;
+    // NOLINTEND
+
+public:
+    // special member functions without symbols
+    // NOLINTBEGIN
+    RequestNetworkSettingsPacketPayload() = default;
+
+    explicit RequestNetworkSettingsPacketPayload(int);
     // NOLINTEND
 };

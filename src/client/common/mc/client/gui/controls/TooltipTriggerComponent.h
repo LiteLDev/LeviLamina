@@ -19,18 +19,18 @@ class TooltipTriggerComponent : public ::UIComponent {
 public:
     // member variables
     // NOLINTBEGIN
-    ::ll::TypedStorage<1, 1, bool>                          mHover;
-    ::ll::TypedStorage<4, 4, uint>                          mTooltipTriggerNameId;
-    ::ll::TypedStorage<8, 16, ::std::weak_ptr<::UIControl>> mTopContentControl;
-    ::ll::TypedStorage<8, 16, ::std::weak_ptr<::UIControl>> mBottomContentControl;
-    ::ll::TypedStorage<8, 16, ::std::weak_ptr<::UIControl>> mAreaControl;
-    ::ll::TypedStorage<8, 32, ::std::string>                mTextTTSBindingNameOrValue;
+    bool                         mHover;
+    uint                         mTooltipTriggerNameId;
+    ::std::weak_ptr<::UIControl> mTopContentControl;
+    ::std::weak_ptr<::UIControl> mBottomContentControl;
+    ::std::weak_ptr<::UIControl> mAreaControl;
+    ::std::string                mTextTTSBindingNameOrValue;
     // NOLINTEND
 
 public:
     // virtual functions
     // NOLINTBEGIN
-    virtual ~TooltipTriggerComponent() /*override*/ = default;
+    virtual ~TooltipTriggerComponent() /*override*/;
 
     virtual ::std::unique_ptr<::UIComponent> clone(::UIControl& cloneOwner) const /*override*/;
 
@@ -49,7 +49,41 @@ public:
 public:
     // member functions
     // NOLINTBEGIN
+#if defined(LL_PLAT_A)
+    MCNAPI explicit TooltipTriggerComponent(::UIControl& owner);
+#endif
+
     MCNAPI void _updateControlVisibility();
+    // NOLINTEND
+
+public:
+    // special member functions without symbols
+    // NOLINTBEGIN
+#if defined(LL_PLAT_C)
+    explicit TooltipTriggerComponent(::UIControl& owner);
+#endif
+    // NOLINTEND
+
+public:
+    // prevent constructor by default
+    // NOLINTBEGIN
+    TooltipTriggerComponent();
+    // NOLINTEND
+
+public:
+    // constructor thunks
+    // NOLINTBEGIN
+#if defined(LL_PLAT_A)
+    MCNAPI void* $constructor(::UIControl& owner);
+#endif
+    // NOLINTEND
+
+public:
+    // destructor thunk
+    // NOLINTBEGIN
+#if defined(LL_PLAT_A)
+    MCNAPI void $destructor();
+#endif
     // NOLINTEND
 
 public:
@@ -67,5 +101,13 @@ public:
     );
 
     MCNAPI ::std::string const& $getTextToSpeechComponentValue() const;
+    // NOLINTEND
+
+public:
+    // vftables
+    // NOLINTBEGIN
+#if defined(LL_PLAT_A)
+    MCNAPI static void** $vftable();
+#endif
     // NOLINTEND
 };

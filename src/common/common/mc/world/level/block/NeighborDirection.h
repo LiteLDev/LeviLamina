@@ -17,5 +17,5 @@ enum class NeighborDirection : int {
     East              = 11,
     EastUpDiagonal    = 12,
     EastDownDiagonal  = 13,
-    Count             = 14,
+    _Count            = 14,
 };

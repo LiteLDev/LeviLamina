@@ -11,7 +11,13 @@ class ResourcePackListener {
 public:
     // virtual functions
     // NOLINTBEGIN
+#if defined(LL_PLAT_S)
     virtual ~ResourcePackListener() = default;
+#endif
+
+#if !defined(LL_PLAT_S)
+    virtual ~ResourcePackListener();
+#endif
 
     virtual void onActiveResourcePacksChanged(::ResourcePackManager& mgr) = 0;
 
@@ -27,9 +33,23 @@ public:
     // NOLINTEND
 
 public:
+    // special member functions without symbols
+    // NOLINTBEGIN
+    ResourcePackListener() = default;
+    // NOLINTEND
+
+public:
+    // destructor thunk
+    // NOLINTBEGIN
+#if defined(LL_PLAT_A)
+    MCNAPI void $destructor();
+#endif
+    // NOLINTEND
+
+public:
     // virtual function thunks
     // NOLINTBEGIN
-#ifdef LL_PLAT_C
+#if !defined(LL_PLAT_S)
     MCNAPI bool $onFullPackStackInvalid();
 
     MCNAPI void $onBaseGamePackDownloadComplete();
@@ -40,13 +60,13 @@ public:
 
     MCNAPI void $onJsonResourcesChanged(::ResourcePackManager& resourcePackManager);
 #endif
-
-
     // NOLINTEND
 
 public:
     // vftables
     // NOLINTBEGIN
+#if !defined(LL_PLAT_S)
     MCNAPI static void** $vftable();
+#endif
     // NOLINTEND
 };

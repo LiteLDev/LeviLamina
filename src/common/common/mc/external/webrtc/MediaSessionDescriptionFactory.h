@@ -2,9 +2,6 @@
 
 #include "mc/_HeaderOutputPredefine.h"
 
-// auto generated inclusion list
-#include "mc/external/webrtc/RTCErrorOr.h"
-
 // auto generated forward declare list
 // clang-format off
 namespace webrtc { class CodecLookupHelper; }
@@ -22,6 +19,7 @@ namespace webrtc { struct StreamParams; }
 namespace webrtc { struct TransportDescription; }
 namespace webrtc { struct TransportInfo; }
 namespace webrtc { struct TransportOptions; }
+namespace webrtc { template <typename T0> class RTCErrorOr; }
 // clang-format on
 
 namespace webrtc {
@@ -38,15 +36,9 @@ public:
     public:
         // member variables
         // NOLINTBEGIN
-        ::ll::UntypedStorage<8, 24> mUnk16f4f8;
-        ::ll::UntypedStorage<8, 24> mUnkb87393;
+        ::ll::UntypedStorage<8, 24> mUnk64b725;
+        ::ll::UntypedStorage<8, 24> mUnk31e1e0;
         // NOLINTEND
-
-    public:
-        // prevent constructor by default
-        AudioVideoRtpHeaderExtensions& operator=(AudioVideoRtpHeaderExtensions const&);
-        AudioVideoRtpHeaderExtensions(AudioVideoRtpHeaderExtensions const&);
-        AudioVideoRtpHeaderExtensions();
 
     public:
         // member functions
@@ -55,9 +47,17 @@ public:
         // NOLINTEND
 
     public:
+        // prevent constructor by default
+        // NOLINTBEGIN
+        AudioVideoRtpHeaderExtensions& operator=(AudioVideoRtpHeaderExtensions const&);
+        AudioVideoRtpHeaderExtensions();
+        AudioVideoRtpHeaderExtensions(AudioVideoRtpHeaderExtensions const&);
+        // NOLINTEND
+
+    public:
         // destructor thunk
         // NOLINTBEGIN
-        MCNAPI void $dtor();
+        MCNAPI void $destructor();
         // NOLINTEND
     };
 
@@ -65,22 +65,26 @@ public:
     // member variables
     // NOLINTBEGIN
     ::ll::UntypedStorage<1, 1>  mUnkafaf68;
-    ::ll::UntypedStorage<8, 16> mUnk492b3f;
+    ::ll::UntypedStorage<8, 16> mUnk4b0aab;
     ::ll::UntypedStorage<1, 1>  mUnk756cc7;
-    ::ll::UntypedStorage<8, 8>  mUnk93c932;
-    ::ll::UntypedStorage<8, 8>  mUnk73f0e1;
+    ::ll::UntypedStorage<8, 8>  mUnkf26252;
+    ::ll::UntypedStorage<8, 8>  mUnka93581;
     ::ll::UntypedStorage<1, 1>  mUnk29be4f;
     // NOLINTEND
 
 public:
-    // prevent constructor by default
-    MediaSessionDescriptionFactory& operator=(MediaSessionDescriptionFactory const&);
-    MediaSessionDescriptionFactory(MediaSessionDescriptionFactory const&);
-    MediaSessionDescriptionFactory();
-
-public:
     // member functions
     // NOLINTBEGIN
+    MCNAPI MediaSessionDescriptionFactory(
+        ::webrtc::MediaEngineInterface*              media_engine,
+        bool                                         rtx_enabled,
+        ::webrtc::UniqueRandomIdGenerator*           ssrc_generator,
+        ::webrtc::TransportDescriptionFactory const* transport_desc_factory,
+        ::webrtc::CodecLookupHelper*                 codec_lookup_helper
+    );
+
+    MCNAPI ~MediaSessionDescriptionFactory();
+
     MCNAPI ::webrtc::RTCError AddDataContentForAnswer(
         ::webrtc::MediaDescriptionOptions const& media_description_options,
         ::webrtc::MediaSessionOptions const&     session_options,
@@ -175,30 +179,39 @@ public:
         ::webrtc::SessionDescription const*  current_description
     ) const;
 
+#if defined(LL_PLAT_A)
+    MCNAPI ::std::unique_ptr<::webrtc::TransportDescription> CreateTransportAnswer(
+        ::std::string const&                content_name,
+        ::webrtc::SessionDescription const* offer_desc,
+        ::webrtc::TransportOptions const&   transport_options,
+        ::webrtc::SessionDescription const* current_desc,
+        bool                                require_transport_attributes,
+        ::webrtc::IceCredentialsIterator*   ice_credentials
+    ) const;
+#endif
+
     MCNAPI ::webrtc::MediaSessionDescriptionFactory::AudioVideoRtpHeaderExtensions GetOfferedRtpHeaderExtensionsWithIds(
         ::std::vector<::webrtc::ContentInfo const*> const&      current_active_contents,
         bool                                                    extmap_allow_mixed,
         ::std::vector<::webrtc::MediaDescriptionOptions> const& media_description_options
     ) const;
 
-    MCNAPI MediaSessionDescriptionFactory(
-        ::webrtc::MediaEngineInterface*              media_engine,
-        bool                                         rtx_enabled,
-        ::webrtc::UniqueRandomIdGenerator*           ssrc_generator,
-        ::webrtc::TransportDescriptionFactory const* transport_desc_factory,
-        ::webrtc::CodecLookupHelper*                 codec_lookup_helper
-    );
-
     MCNAPI ::std::vector<::webrtc::RtpExtension>
     filtered_rtp_header_extensions(::std::vector<::webrtc::RtpExtension> extensions) const;
+    // NOLINTEND
 
-    MCNAPI ~MediaSessionDescriptionFactory();
+public:
+    // prevent constructor by default
+    // NOLINTBEGIN
+    MediaSessionDescriptionFactory& operator=(MediaSessionDescriptionFactory const&);
+    MediaSessionDescriptionFactory();
+    MediaSessionDescriptionFactory(MediaSessionDescriptionFactory const&);
     // NOLINTEND
 
 public:
     // constructor thunks
     // NOLINTBEGIN
-    MCNAPI void* $ctor(
+    MCNAPI void* $constructor(
         ::webrtc::MediaEngineInterface*              media_engine,
         bool                                         rtx_enabled,
         ::webrtc::UniqueRandomIdGenerator*           ssrc_generator,
@@ -210,7 +223,7 @@ public:
 public:
     // destructor thunk
     // NOLINTBEGIN
-    MCNAPI void $dtor();
+    MCNAPI void $destructor();
     // NOLINTEND
 };
 

@@ -5,6 +5,7 @@
 // auto generated inclusion list
 #include "mc/world/item/BlockItem.h"
 #include "mc/world/item/HandSlot.h"
+#include "mc/world/item/Item.h"
 
 // auto generated forward declare list
 // clang-format off
@@ -31,6 +32,38 @@ public:
     ) const /*override*/;
 
     virtual bool isCandle() const /*override*/;
+
+    virtual ~CandleBlockItem() /*override*/ = default;
+    // NOLINTEND
+
+public:
+    // member functions
+    // NOLINTBEGIN
+#if defined(LL_PLAT_A)
+    MCNAPI CandleBlockItem(::std::string const& name, int id);
+#endif
+    // NOLINTEND
+
+public:
+    // special member functions without symbols
+    // NOLINTBEGIN
+#if !defined(LL_PLAT_A)
+    CandleBlockItem(::std::string const& name, int id);
+#endif
+    // NOLINTEND
+
+public:
+    // prevent constructor by default
+    // NOLINTBEGIN
+    CandleBlockItem();
+    // NOLINTEND
+
+public:
+    // constructor thunks
+    // NOLINTBEGIN
+#if defined(LL_PLAT_A)
+    MCNAPI void* $constructor(::std::string const& name, int id);
+#endif
     // NOLINTEND
 
 public:
@@ -48,8 +81,6 @@ public:
     ) const;
 
     MCNAPI bool $isCandle() const;
-
-
     // NOLINTEND
 
 public:

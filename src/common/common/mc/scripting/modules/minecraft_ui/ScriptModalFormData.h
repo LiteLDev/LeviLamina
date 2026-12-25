@@ -3,11 +3,7 @@
 #include "mc/_HeaderOutputPredefine.h"
 
 // auto generated inclusion list
-#include "mc/deps/script_core/lifetime_registry/scripting/StrongTypedObjectHandle.h"
 #include "mc/deps/script_core/lifetime_registry/scripting/WeakHandleFromThis.h"
-#include "mc/deps/script_core/runtime/scripting/Result.h"
-#include "mc/deps/script_core/runtime/scripting/Result_deprecated.h"
-#include "mc/deps/script_core/script_engine/scripting/Promise.h"
 #include "mc/server/commands/CurrentCmdVersion.h"
 
 // auto generated forward declare list
@@ -26,6 +22,10 @@ namespace Scripting { class ScriptObjectFactory; }
 namespace Scripting { struct ClassBinding; }
 namespace Scripting { struct ContextConfig; }
 namespace Scripting { struct EngineError; }
+namespace Scripting { template <typename T0, typename... T1> class Promise; }
+namespace Scripting { template <typename T0, typename... T1> class Result; }
+namespace Scripting { template <typename T0> class Result_deprecated; }
+namespace Scripting { template <typename T0> class StrongTypedObjectHandle; }
 // clang-format on
 
 namespace ScriptModuleMinecraftServerUI {
@@ -43,36 +43,46 @@ public:
     public:
         // member variables
         // NOLINTBEGIN
-        ::ll::UntypedStorage<8, 40> mUnkcc4970;
-        ::ll::UntypedStorage<8, 40> mUnk307e5b;
+        ::ll::UntypedStorage<8, LL_PLATVAL_CA(40, 32)> mUnkf84e0f;
+        ::ll::UntypedStorage<8, LL_PLATVAL_CA(40, 32)> mUnk1a5255;
+        // NOLINTEND
+
+    public:
+        // member functions
+        // NOLINTBEGIN
+        MCNAPI ~IconData();
         // NOLINTEND
 
     public:
         // prevent constructor by default
+        // NOLINTBEGIN
         IconData& operator=(IconData const&);
-        IconData(IconData const&);
         IconData();
+        IconData(IconData const&);
+        // NOLINTEND
+
+    public:
+        // destructor thunk
+        // NOLINTBEGIN
+        MCNAPI void $destructor();
+        // NOLINTEND
     };
 
 public:
     // member variables
     // NOLINTBEGIN
-    ::ll::UntypedStorage<8, 216> mUnke8f652;
-    ::ll::UntypedStorage<8, 80>  mUnke408cd;
-    ::ll::UntypedStorage<8, 24>  mUnkb58338;
-    ::ll::UntypedStorage<8, 224> mUnkb93266;
+    ::ll::UntypedStorage<8, LL_PLATVAL_CA(216, 192)> mUnk6540f2;
+    ::ll::UntypedStorage<8, LL_PLATVAL_CA(80, 64)>   mUnk14f109;
+    ::ll::UntypedStorage<8, 24>                      mUnk8df2c6;
+    ::ll::UntypedStorage<8, LL_PLATVAL_CA(224, 200)> mUnkacdfbb;
     // NOLINTEND
-
-public:
-    // prevent constructor by default
-    ScriptModalFormData& operator=(ScriptModalFormData const&);
-    ScriptModalFormData(ScriptModalFormData const&);
-    ScriptModalFormData();
 
 public:
     // member functions
     // NOLINTBEGIN
     MCNAPI ScriptModalFormData(::ScriptModuleMinecraftServerUI::ScriptModalFormData&&);
+
+    MCNAPI ~ScriptModalFormData();
 
     MCNAPI ::Scripting::Result<::Json::Value, ::ScriptModuleMinecraft::ScriptRawMessageError>
     _buildJson(::Player& forPlayer, ::CurrentCmdVersion commandVersion) const;
@@ -157,6 +167,17 @@ public:
     // NOLINTEND
 
 public:
+    // special member functions without symbols
+    // NOLINTBEGIN
+    ScriptModalFormData() = default;
+
+    ScriptModalFormData(::ScriptModuleMinecraftServerUI::ScriptModalFormData const&) = default;
+
+    ::ScriptModuleMinecraftServerUI::ScriptModalFormData&
+    operator=(::ScriptModuleMinecraftServerUI::ScriptModalFormData const&) = default;
+    // NOLINTEND
+
+public:
     // static functions
     // NOLINTBEGIN
     MCNAPI static ::Scripting::ClassBinding bind();
@@ -165,7 +186,13 @@ public:
 public:
     // constructor thunks
     // NOLINTBEGIN
-    MCNAPI void* $ctor(::ScriptModuleMinecraftServerUI::ScriptModalFormData&&);
+    MCNAPI void* $constructor(::ScriptModuleMinecraftServerUI::ScriptModalFormData&&);
+    // NOLINTEND
+
+public:
+    // destructor thunk
+    // NOLINTBEGIN
+    MCNAPI void $destructor();
     // NOLINTEND
 };
 

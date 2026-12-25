@@ -8,7 +8,7 @@ struct FixedBoomOrientationComponent {
 public:
     // member variables
     // NOLINTBEGIN
-    ::ll::TypedStorage<4, 8, ::glm::vec2> mTargetRotation;
+    ::glm::vec2 mTargetRotation;
     // NOLINTEND
 };
 

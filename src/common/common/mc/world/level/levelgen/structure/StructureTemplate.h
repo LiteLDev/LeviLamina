@@ -20,11 +20,15 @@ class BlockSource;
 class BoundingBox;
 class CompoundTag;
 class DataLoadHelper;
+#if defined(LL_PLAT_C)
 class Dimension;
+#endif
 class IUnknownBlockTypeRegistry;
 class JigsawStructureBlockInfo;
+#if defined(LL_PLAT_C)
 class LevelChunk;
 class StructureAnimationData;
+#endif
 class StructureBlockPalette;
 class StructureSettings;
 class StructureTelemetryServerData;
@@ -56,20 +60,14 @@ public:
 public:
     // member variables
     // NOLINTBEGIN
-    ::ll::TypedStorage<8, 32, ::std::string>                                           mName;
-    ::ll::TypedStorage<8, 184, ::StructureTemplateData>                                mStructureTemplateData;
-    ::ll::TypedStorage<1, 1, uchar>                                                    mStructureVersion;
-    ::ll::TypedStorage<8, 24, ::Bedrock::NonOwnerPointer<::IUnknownBlockTypeRegistry>> mUnknownBlockRegistry;
-    ::ll::TypedStorage<1, 1, bool>                                                     mIsRemovable;
-    ::ll::TypedStorage<8, 16, ::std::map<::Block const*, int>>                         mBlockToIndex;
-    ::ll::TypedStorage<1, 1, bool>                                                     mNeedsOptimize;
+    ::std::string                                           mName;
+    ::StructureTemplateData                                 mStructureTemplateData;
+    uchar                                                   mStructureVersion;
+    ::Bedrock::NonOwnerPointer<::IUnknownBlockTypeRegistry> mUnknownBlockRegistry;
+    bool                                                    mIsRemovable;
+    ::std::map<::Block const*, int>                         mBlockToIndex;
+    bool                                                    mNeedsOptimize;
     // NOLINTEND
-
-public:
-    // prevent constructor by default
-    StructureTemplate& operator=(StructureTemplate const&);
-    StructureTemplate(StructureTemplate const&);
-    StructureTemplate();
 
 public:
     // virtual functions
@@ -102,28 +100,31 @@ public:
 public:
     // member functions
     // NOLINTBEGIN
-    MCNAPI StructureTemplate(::StructureTemplate&& other);
-
+#if !defined(LL_PLAT_A)
     MCNAPI explicit StructureTemplate(::Bedrock::NonOwnerPointer<::IUnknownBlockTypeRegistry> unknownBlockRegistry);
-
-    MCAPI StructureTemplate(
-        ::std::string_view                                      name,
-        ::Bedrock::NonOwnerPointer<::IUnknownBlockTypeRegistry> unknownBlockRegistry
-    );
+#endif
 
     MCNAPI StructureTemplate(
         ::StructureTemplate const&                              temp,
         ::Bedrock::NonOwnerPointer<::IUnknownBlockTypeRegistry> unknownBlockRegistry
     );
 
-    MCNAPI void _fillBlockInfo(
+#if !defined(LL_PLAT_A)
+    MCNAPI StructureTemplate(::StructureTemplate&& other);
+#endif
+
+    LL_PLATVAL_CA(MCAPI, MCNAPI) StructureTemplate(::std::string_view name, ::Bedrock::NonOwnerPointer<::IUnknownBlockTypeRegistry> unknownBlockRegistry);
+
+    LL_PLATVAL_CA(MCAPI, MCNAPI)
+    void _fillBlockInfo(
         ::BlockSource&    region,
         ::BlockPos const& minCorner,
         ::BlockPos const& maxCorner,
         ::BlockPos const& size
     );
 
-    MCNAPI void _fillEntityList(::BlockSource& region, ::BlockPos const& minCorner, ::BlockPos const& maxCorner);
+    LL_PLATVAL_CA(MCAPI, MCNAPI)
+    void _fillEntityList(::BlockSource& region, ::BlockPos const& minCorner, ::BlockPos const& maxCorner);
 
     MCNAPI int _getOrCreateIndex(
         ::Block const&                   block,
@@ -131,14 +132,16 @@ public:
         ::StructureBlockPalette&         palette
     );
 
-    MCNAPI void _placeEntitiesInWorld(
+    LL_PLATVAL_CA(MCAPI, MCNAPI)
+    void _placeEntitiesInWorld(
         ::BlockSource&                 region,
         ::DataLoadHelper&              dataLoadHelper,
         bool                           shouldReloadActorEquipment,
         ::std::optional<::BoundingBox> overlapBB
     ) const;
 
-    MCNAPI void _placeNextBlockSegmentInWorld(
+    LL_PLATVAL_CA(MCAPI, MCNAPI)
+    void _placeNextBlockSegmentInWorld(
         ::BlockSource&                 region,
         uint64                         startPlacement,
         uint64                         endPlacement,
@@ -158,30 +161,45 @@ public:
         bool ignoreJigsawBlocks
     ) const;
 
-    MCAPI void fillFromWorld(
+    LL_PLATVAL_CA(MCAPI, MCNAPI)
+    void fillFromWorld(
         ::BlockSource&             region,
         ::BlockPos const&          capturePosition,
         ::StructureSettings const& structureSettings
     );
 
-    MCAPI ::std::vector<::JigsawStructureBlockInfo> getJigsawMarkers() const;
+    LL_PLATVAL_CA(MCAPI, MCNAPI)::std::vector<::JigsawStructureBlockInfo> getJigsawMarkers() const;
 
-    MCAPI bool const isWaterlogged(::BlockPos const& pos) const;
+#if defined(LL_PLAT_A)
+    MCNAPI ::std::string const& getName() const;
 
+    MCNAPI bool getRemovable() const;
+
+    MCNAPI ::BlockPos const& getSize() const;
+
+    MCNAPI bool isLoaded() const;
+#endif
+
+    LL_PLATVAL_CA(MCAPI, MCNAPI) bool const isWaterlogged(::BlockPos const& pos) const;
+
+#if !defined(LL_PLAT_A)
     MCAPI ::StructureTemplate& operator=(::StructureTemplate&& other);
 
     MCNAPI bool operator==(::StructureTemplate const& other) const;
+#endif
 
     MCNAPI void optimizePalette(::std::string const& paletteName);
 
-    MCNAPI void placeEntitiesInWorld(
+    LL_PLATVAL_CA(MCAPI, MCNAPI)
+    void placeEntitiesInWorld(
         ::BlockSource&             region,
         ::BlockPos const&          position,
         ::StructureSettings const& structureSettings,
         ::BoundingBox              overlapBB
     ) const;
 
-    MCAPI void placeInWorld(
+    LL_PLATVAL_CA(MCAPI, MCNAPI)
+    void placeInWorld(
         ::BlockSource&                  region,
         ::BlockPalette const&           globalBlockPalette,
         ::BlockPos const&               position,
@@ -190,21 +208,46 @@ public:
         bool                            updateItemData
     ) const;
 
-#ifdef LL_PLAT_C
+#if defined(LL_PLAT_C)
     MCNAPI void placeNextSegmentInWorld(
         ::StructureAnimationData& structureAnimationData,
         ::BlockPalette const&     globalBlockPalette
     ) const;
 #endif
 
-    MCNAPI bool setBlock(::BlockPos const& pos, ::Block const* block, bool waterlogged);
+    LL_PLATVAL_CA(MCAPI, MCNAPI) bool setBlock(::BlockPos const& pos, ::Block const* block, bool waterlogged);
 
-    MCNAPI bool structureTemplateDataIsValid(
+    LL_PLATVAL_CA(MCAPI, MCNAPI)
+    bool structureTemplateDataIsValid(
         ::BlockSource const&       region,
         ::std::string const&       structureName,
         ::BlockPos const&          capturePosition,
         ::StructureSettings const& structureSettings
     ) const;
+
+#if defined(LL_PLAT_A)
+    MCNAPI ::Block const* tryGetBlockAtPos(::BlockPos const& pos) const;
+#endif
+    // NOLINTEND
+
+public:
+    // special member functions without symbols
+    // NOLINTBEGIN
+#if defined(LL_PLAT_A)
+    explicit StructureTemplate(::Bedrock::NonOwnerPointer<::IUnknownBlockTypeRegistry> unknownBlockRegistry);
+
+    StructureTemplate(::StructureTemplate&& other) = default;
+
+    ::StructureTemplate& operator=(::StructureTemplate&& other) = default;
+#endif
+    // NOLINTEND
+
+public:
+    // prevent constructor by default
+    // NOLINTBEGIN
+    StructureTemplate& operator=(StructureTemplate const&);
+    StructureTemplate();
+    StructureTemplate(StructureTemplate const&);
     // NOLINTEND
 
 public:
@@ -212,7 +255,7 @@ public:
     // NOLINTBEGIN
     MCNAPI static ::Block const& _mapToRotation(::Block const& curr, ::Rotation rotation);
 
-#ifdef LL_PLAT_C
+#if defined(LL_PLAT_C)
     MCNAPI static ::std::vector<::std::unique_ptr<::LevelChunk>> constructTransformedLevelChunks(
         ::Dimension&                                            targetDimension,
         ::StructureSettings const&                              settings,
@@ -221,7 +264,8 @@ public:
     );
 #endif
 
-    MCAPI static ::Block const* tryGetBlockAtPos(
+    LL_PLATVAL_CA(MCAPI, MCNAPI)
+    static ::Block const* tryGetBlockAtPos(
         ::BlockPos const&                                       pos,
         ::StructureTemplateData const&                          structureTemplateData,
         ::Bedrock::NonOwnerPointer<::IUnknownBlockTypeRegistry> blockRegistry
@@ -231,15 +275,22 @@ public:
 public:
     // constructor thunks
     // NOLINTBEGIN
-    MCNAPI void* $ctor(::StructureTemplate&& other);
+#if !defined(LL_PLAT_A)
+    MCNAPI void* $constructor(::Bedrock::NonOwnerPointer<::IUnknownBlockTypeRegistry> unknownBlockRegistry);
+#endif
 
-    MCNAPI void* $ctor(::Bedrock::NonOwnerPointer<::IUnknownBlockTypeRegistry> unknownBlockRegistry);
-
-    MCAPI void*
-    $ctor(::std::string_view name, ::Bedrock::NonOwnerPointer<::IUnknownBlockTypeRegistry> unknownBlockRegistry);
-
-    MCNAPI void* $ctor(
+    MCNAPI void* $constructor(
         ::StructureTemplate const&                              temp,
+        ::Bedrock::NonOwnerPointer<::IUnknownBlockTypeRegistry> unknownBlockRegistry
+    );
+
+#if !defined(LL_PLAT_A)
+    MCNAPI void* $constructor(::StructureTemplate&& other);
+#endif
+
+    LL_PLATVAL_CA(MCAPI, MCNAPI)
+    void* $constructor(
+        ::std::string_view                                      name,
         ::Bedrock::NonOwnerPointer<::IUnknownBlockTypeRegistry> unknownBlockRegistry
     );
     // NOLINTEND
@@ -247,20 +298,22 @@ public:
 public:
     // destructor thunk
     // NOLINTBEGIN
-    MCAPI void $dtor();
+    LL_PLATVAL_CA(MCAPI, MCNAPI) void $destructor();
     // NOLINTEND
 
 public:
     // virtual function thunks
     // NOLINTBEGIN
-    MCAPI bool $load(::CompoundTag const& tag);
+    LL_PLATVAL_CA(MCAPI, MCNAPI) bool $load(::CompoundTag const& tag);
 
-    MCNAPI ::std::unique_ptr<::CompoundTag> $save() const;
+    LL_PLATVAL_CA(MCAPI, MCNAPI)::std::unique_ptr<::CompoundTag> $save() const;
 
     MCNAPI void $clear();
 
-    MCAPI ::BoundingBox
-    $getTransformedBounds(::BlockPos loadPosition, ::StructureSettings const& structureSettings) const;
+    LL_PLATVAL_CA(MCAPI, MCNAPI)::BoundingBox $getTransformedBounds(
+        ::BlockPos                 loadPosition,
+        ::StructureSettings const& structureSettings
+    ) const;
 
     MCNAPI void $fillEmpty(::BlockPos const& size);
 
@@ -270,11 +323,9 @@ public:
 
     MCNAPI bool $_allowReadActor(::Actor const& actor) const;
 
-    MCNAPI ::BlockPos $rawSize() const;
+    LL_PLATVAL_CA(MCAPI, MCNAPI)::BlockPos $rawSize() const;
 
     MCNAPI ::br::worldgen::StructureTemplateBlockPalette $randomPalette(::BlockPos randomPosSeed) const;
-
-
     // NOLINTEND
 
 public:

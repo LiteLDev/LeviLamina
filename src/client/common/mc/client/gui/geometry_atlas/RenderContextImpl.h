@@ -20,7 +20,7 @@ class RenderContextImpl : public ::GeometryAtlas::IRenderContext {
 public:
     // member variables
     // NOLINTBEGIN
-    ::ll::TypedStorage<8, 24, ::GeometryAtlas::RenderContextArgs> mArgs;
+    ::GeometryAtlas::RenderContextArgs mArgs;
     // NOLINTEND
 
 public:
@@ -35,6 +35,20 @@ public:
         ::dragon::atlas::AtlasTileHandle const& tile,
         ::GeometryAtlas::PaperDollData const&   data
     ) /*override*/;
+
+    virtual ~RenderContextImpl() /*override*/ = default;
+    // NOLINTEND
+
+public:
+    // special member functions without symbols
+    // NOLINTBEGIN
+    explicit RenderContextImpl(::GeometryAtlas::RenderContextArgs&&);
+    // NOLINTEND
+
+public:
+    // prevent constructor by default
+    // NOLINTBEGIN
+    RenderContextImpl();
     // NOLINTEND
 
 public:

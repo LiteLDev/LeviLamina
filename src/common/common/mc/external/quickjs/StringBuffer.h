@@ -6,17 +6,20 @@ struct StringBuffer {
 public:
     // member variables
     // NOLINTBEGIN
-    ::ll::UntypedStorage<8, 8> mUnk624576;
-    ::ll::UntypedStorage<8, 8> mUnk246f89;
-    ::ll::UntypedStorage<4, 4> mUnk8d4ee5;
-    ::ll::UntypedStorage<4, 4> mUnk921466;
-    ::ll::UntypedStorage<4, 4> mUnke71893;
-    ::ll::UntypedStorage<4, 4> mUnk4becec;
+    ::ll::UntypedStorage<8, 8> mUnkf8e8d5;
+    ::ll::UntypedStorage<8, 8> mUnk172e30;
+    ::ll::UntypedStorage<4, 4> mUnk866764;
+    ::ll::UntypedStorage<4, 4> mUnk1447c2;
+    ::ll::UntypedStorage<4, 4> mUnkeac69e;
+    ::ll::UntypedStorage<4, 4> mUnk6fc3ed;
     // NOLINTEND
 
 public:
     // prevent constructor by default
+    // NOLINTBEGIN
+#if !defined(LL_PLAT_A)
     StringBuffer& operator=(StringBuffer const&);
-    StringBuffer(StringBuffer const&);
     StringBuffer();
+#endif
+    // NOLINTEND
 };

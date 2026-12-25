@@ -2,10 +2,18 @@
 
 #include "mc/_HeaderOutputPredefine.h"
 
-class BuildActionIntention {
+class BuildActionIntention : public ::ll::IndirectReturn<BuildActionIntention> {
 public:
     // member variables
     // NOLINTBEGIN
-    ::ll::TypedStorage<4, 4, int> mAction;
+    int mAction;
+    // NOLINTEND
+
+public:
+    // special member functions without symbols
+    // NOLINTBEGIN
+    BuildActionIntention() = default;
+
+    explicit BuildActionIntention(int);
     // NOLINTEND
 };

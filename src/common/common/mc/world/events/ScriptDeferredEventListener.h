@@ -11,7 +11,7 @@ class ScriptDeferredEventListener {
 public:
     // virtual functions
     // NOLINTBEGIN
-    virtual ~ScriptDeferredEventListener() = default;
+    virtual ~ScriptDeferredEventListener();
 
     virtual void onRunSystemTick(::ScriptDeferredFlushTracker& deferredTracker);
 
@@ -36,6 +36,14 @@ public:
     virtual void onScriptTickStart();
 
     virtual void onScriptTickEnd();
+    // NOLINTEND
+
+public:
+    // destructor thunk
+    // NOLINTBEGIN
+#if defined(LL_PLAT_A)
+    MCNAPI void $destructor();
+#endif
     // NOLINTEND
 
 public:
@@ -64,7 +72,13 @@ public:
     MCNAPI void $onScriptTickStart();
 
     MCNAPI void $onScriptTickEnd();
+    // NOLINTEND
 
-
+public:
+    // vftables
+    // NOLINTBEGIN
+#if defined(LL_PLAT_A)
+    MCNAPI static void** $vftable();
+#endif
     // NOLINTEND
 };

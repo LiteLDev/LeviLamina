@@ -8,15 +8,9 @@ struct NumberRange {
 public:
     // member variables
     // NOLINTBEGIN
-    ::ll::UntypedStorage<4, 4> mUnk679927;
-    ::ll::UntypedStorage<4, 4> mUnk4db122;
+    ::ll::UntypedStorage<4, 4> mUnk7dba4d;
+    ::ll::UntypedStorage<4, 4> mUnkaadedd;
     // NOLINTEND
-
-public:
-    // prevent constructor by default
-    NumberRange& operator=(NumberRange const&);
-    NumberRange(NumberRange const&);
-    NumberRange();
 };
 
 } // namespace Scripting

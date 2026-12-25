@@ -18,16 +18,29 @@ class NavigationContext {
 public:
     // member variables
     // NOLINTBEGIN
-    ::ll::TypedStorage<8, 24, ::Bedrock::NotNullNonOwnerPtr<::Social::IUserManager>> mUserManager;
-    ::ll::TypedStorage<8, 24, ::Bedrock::NotNullNonOwnerPtr<::ISceneStack>>          mSceneStack;
-    ::ll::TypedStorage<8, 8, ::SceneFactory&>                                        mSceneFactory;
+    ::Bedrock::NotNullNonOwnerPtr<::Social::IUserManager> mUserManager;
+    ::Bedrock::NotNullNonOwnerPtr<::ISceneStack>          mSceneStack;
+    ::SceneFactory&                                       mSceneFactory;
+    // NOLINTEND
+
+public:
+    // special member functions without symbols
+    // NOLINTBEGIN
+    NavigationContext(
+        ::Bedrock::NotNullNonOwnerPtr<::Social::IUserManager>,
+        ::Bedrock::NotNullNonOwnerPtr<::ISceneStack>,
+        ::SceneFactory&
+    );
+
+    ~NavigationContext() = default;
     // NOLINTEND
 
 public:
     // prevent constructor by default
+    // NOLINTBEGIN
     NavigationContext& operator=(NavigationContext const&);
-    NavigationContext(NavigationContext const&);
     NavigationContext();
+    // NOLINTEND
 };
 
 } // namespace Screens::Navigation

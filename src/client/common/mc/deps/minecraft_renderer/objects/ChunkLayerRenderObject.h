@@ -14,15 +14,78 @@ struct ChunkLayerRenderObject {
 public:
     // member variables
     // NOLINTBEGIN
-    ::ll::TypedStorage<8, 8, uint64>                    mChunkIdx;
-    ::ll::TypedStorage<8, 8, ::mce::MaterialPtr const*> mMaterial;
-    ::ll::TypedStorage<4, 4, uint>                      mIndicesStart;
-    ::ll::TypedStorage<4, 4, uint>                      mIndicesCount;
-    ::ll::TypedStorage<4, 4, uint>                      mUnsortedIndicesStart;
-    ::ll::TypedStorage<4, 4, uint>                      mUnsortedIndicesCount;
-    ::ll::TypedStorage<4, 4, uint>                      mVisibleCameraMask;
-    ::ll::TypedStorage<1, 1, bool>                      mShouldFallBackToUnsorted;
-    ::ll::TypedStorage<1, 1, ::TerrainLayerLOD>         mTerrainLayerLOD;
-    ::ll::TypedStorage<1, 1, uchar>                     mStreamGroupIdx;
+    uint64                    mChunkIdx;
+    ::mce::MaterialPtr const* mMaterial;
+    uint                      mIndicesStart;
+    uint                      mIndicesCount;
+    uint                      mUnsortedIndicesStart;
+    uint                      mUnsortedIndicesCount;
+    uint                      mVisibleCameraMask;
+    bool                      mShouldFallBackToUnsorted;
+    ::TerrainLayerLOD         mTerrainLayerLOD;
+    uchar                     mStreamGroupIdx;
+    // NOLINTEND
+
+public:
+    // member functions
+    // NOLINTBEGIN
+#if defined(LL_PLAT_A)
+    MCNAPI ChunkLayerRenderObject(
+        ::mce::MaterialPtr const& material,
+        uint64                    index,
+        uint                      indicesStart,
+        uint                      indicesCount,
+        uint                      unsortedIndicesStart,
+        uint                      unsortedIndicesCount,
+        uint                      visibleCameraMask,
+        bool                      unsortedIndices,
+        ::TerrainLayerLOD         terrainLayerLOD,
+        uchar                     streamGroupIdx
+    );
+#endif
+    // NOLINTEND
+
+public:
+    // special member functions without symbols
+    // NOLINTBEGIN
+#if defined(LL_PLAT_C)
+    ChunkLayerRenderObject(
+        ::mce::MaterialPtr const& material,
+        uint64                    index,
+        uint                      indicesStart,
+        uint                      indicesCount,
+        uint                      unsortedIndicesStart,
+        uint                      unsortedIndicesCount,
+        uint                      visibleCameraMask,
+        bool                      unsortedIndices,
+        ::TerrainLayerLOD         terrainLayerLOD,
+        uchar                     streamGroupIdx
+    );
+#endif
+    // NOLINTEND
+
+public:
+    // prevent constructor by default
+    // NOLINTBEGIN
+    ChunkLayerRenderObject();
+    // NOLINTEND
+
+public:
+    // constructor thunks
+    // NOLINTBEGIN
+#if defined(LL_PLAT_A)
+    MCNAPI void* $constructor(
+        ::mce::MaterialPtr const& material,
+        uint64                    index,
+        uint                      indicesStart,
+        uint                      indicesCount,
+        uint                      unsortedIndicesStart,
+        uint                      unsortedIndicesCount,
+        uint                      visibleCameraMask,
+        bool                      unsortedIndices,
+        ::TerrainLayerLOD         terrainLayerLOD,
+        uchar                     streamGroupIdx
+    );
+#endif
     // NOLINTEND
 };

@@ -18,20 +18,16 @@ class RealmsStoriesSessionsFacet : public ::OreUI::FacetBase_DEPRECATED<::OreUI:
 public:
     // member variables
     // NOLINTBEGIN
-    ::ll::TypedStorage<8, 24, ::std::vector<::OreUI::RealmsStories::FacetSessionData>> mSessions;
-    ::ll::TypedStorage<8, 16, ::std::shared_ptr<::Realms::Stories::FacetStateManager>> mStoriesFacetStateManager;
-    ::ll::TypedStorage<1, 1, bool>                                                     mDirty;
-    ::ll::TypedStorage<4, 4, ::Realms::Stories::FetchStatus>                           mFetchSessionsPrevStatus;
+    ::std::vector<::OreUI::RealmsStories::FacetSessionData> mSessions;
+    ::std::shared_ptr<::Realms::Stories::FacetStateManager> mStoriesFacetStateManager;
+    bool                                                    mDirty;
+    ::Realms::Stories::FetchStatus                          mFetchSessionsPrevStatus;
     // NOLINTEND
-
-public:
-    // prevent constructor by default
-    RealmsStoriesSessionsFacet();
 
 public:
     // virtual functions
     // NOLINTBEGIN
-    virtual ~RealmsStoriesSessionsFacet() /*override*/ = default;
+    virtual ~RealmsStoriesSessionsFacet() /*override*/;
 
     virtual bool update() /*override*/;
     // NOLINTEND
@@ -47,15 +43,29 @@ public:
     // NOLINTEND
 
 public:
+    // prevent constructor by default
+    // NOLINTBEGIN
+    RealmsStoriesSessionsFacet();
+    // NOLINTEND
+
+public:
     // static variables
     // NOLINTBEGIN
-    MCNAPI static ::std::add_lvalue_reference_t<char const[]> NAME();
+    MCNAPI static ::std::add_lvalue_reference_t<char const[31]> NAME();
     // NOLINTEND
 
 public:
     // constructor thunks
     // NOLINTBEGIN
-    MCNAPI void* $ctor(::std::shared_ptr<::Realms::Stories::FacetStateManager> provider);
+    MCNAPI void* $constructor(::std::shared_ptr<::Realms::Stories::FacetStateManager> provider);
+    // NOLINTEND
+
+public:
+    // destructor thunk
+    // NOLINTBEGIN
+#if defined(LL_PLAT_A)
+    MCNAPI void $destructor();
+#endif
     // NOLINTEND
 
 public:

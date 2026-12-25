@@ -4,6 +4,9 @@
 
 namespace mce {
 
-enum class SwapEffect : uchar {};
+enum class SwapEffect : uchar {
+    Discard    = 0,
+    Sequential = 1,
+};
 
 }

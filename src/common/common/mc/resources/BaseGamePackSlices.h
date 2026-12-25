@@ -25,32 +25,44 @@ public:
     public:
         // member variables
         // NOLINTBEGIN
-        ::ll::UntypedStorage<8, 32> mUnk745cd0;
-        ::ll::UntypedStorage<8, 16> mUnkb82ad5;
+        ::ll::UntypedStorage<8, 32> mUnk3b27d2;
+        ::ll::UntypedStorage<8, 16> mUnkacbbf8;
+        // NOLINTEND
+
+    public:
+        // member functions
+        // NOLINTBEGIN
+        MCNAPI ~BaseGameVersionPack();
         // NOLINTEND
 
     public:
         // prevent constructor by default
+        // NOLINTBEGIN
         BaseGameVersionPack& operator=(BaseGameVersionPack const&);
-        BaseGameVersionPack(BaseGameVersionPack const&);
         BaseGameVersionPack();
+        BaseGameVersionPack(BaseGameVersionPack const&);
+        // NOLINTEND
+
+    public:
+        // destructor thunk
+        // NOLINTBEGIN
+        MCNAPI void $destructor();
+        // NOLINTEND
     };
 
 public:
     // member variables
     // NOLINTBEGIN
-    ::ll::UntypedStorage<8, 24> mUnkbc0bb2;
+    ::ll::UntypedStorage<8, 24> mUnk5e25e6;
     // NOLINTEND
-
-public:
-    // prevent constructor by default
-    BaseGamePackSlices& operator=(BaseGamePackSlices const&);
-    BaseGamePackSlices(BaseGamePackSlices const&);
-    BaseGamePackSlices();
 
 public:
     // member functions
     // NOLINTBEGIN
+#if defined(LL_PLAT_A)
+    MCNAPI BaseGamePackSlices();
+#endif
+
     MCNAPI void addFromVersions(
         ::std::vector<::BaseGameVersion> const&                               baseGameVersions,
         ::Bedrock::NotNullNonOwnerPtr<::IResourcePackRepository const> const& resourcePackRepository,
@@ -62,5 +74,46 @@ public:
         ::Bedrock::NotNullNonOwnerPtr<::IResourcePackRepository const> const& resourcePackRepository,
         ::ResourcePackStack&                                                  packStack
     ) const;
+
+#if defined(LL_PLAT_A)
+    MCNAPI ~BaseGamePackSlices();
+#endif
+    // NOLINTEND
+
+public:
+    // special member functions without symbols
+    // NOLINTBEGIN
+#if !defined(LL_PLAT_A)
+    BaseGamePackSlices() = default;
+#endif
+    // NOLINTEND
+
+public:
+    // prevent constructor by default
+    // NOLINTBEGIN
+#if !defined(LL_PLAT_A)
+    BaseGamePackSlices& operator=(BaseGamePackSlices const&);
+#endif
+
+#if defined(LL_PLAT_A)
+    BaseGamePackSlices& operator=(BaseGamePackSlices const&);
+    BaseGamePackSlices(BaseGamePackSlices const&);
+#endif
+    // NOLINTEND
+
+public:
+    // constructor thunks
+    // NOLINTBEGIN
+#if defined(LL_PLAT_A)
+    MCNAPI void* $constructor();
+#endif
+    // NOLINTEND
+
+public:
+    // destructor thunk
+    // NOLINTBEGIN
+#if defined(LL_PLAT_A)
+    MCNAPI void $destructor();
+#endif
     // NOLINTEND
 };

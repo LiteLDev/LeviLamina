@@ -2,4 +2,4 @@
 
 #include "mc/_HeaderOutputPredefine.h"
 
-struct AppSetTextboxTextEvent {};
+struct AppSetTextboxTextEvent : public ::ll::UntypedStorage<8, 24> {};

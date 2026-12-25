@@ -19,20 +19,6 @@ class Actor;
 class Level;
 class Player;
 class WorldClock;
-struct ActorAddEffectEvent;
-struct ActorBeforeAcquireItemEvent;
-struct ActorBeforeHealEvent;
-struct ActorBeforeHurtEvent;
-struct BlockTryDestroyByPlayerEvent;
-struct BlockTryPlaceByPlayerEvent;
-struct ChatEvent;
-struct ExplosionStartedEvent;
-struct ItemUseEvent;
-struct ItemUseOnEvent;
-struct PlayerInteractWithBlockBeforeEvent;
-struct PlayerInteractWithEntityBeforeEvent;
-struct PlayerItemAttackEntityBeforeEvent;
-struct ScriptingWorldInitializeEvent;
 namespace ScriptModuleMinecraft { struct EmptyFilter; }
 namespace ScriptModuleMinecraft { struct ScriptActorAddEffectBeforeEvent; }
 namespace ScriptModuleMinecraft { struct ScriptActorHealBeforeEvent; }
@@ -62,6 +48,20 @@ namespace ScriptModuleMinecraft::EventFilters { struct ScriptActorTamedEventFilt
 namespace ScriptModuleMinecraft::EventFilters { struct ScriptBlockEventFilter; }
 namespace ScriptModuleMinecraft::EventFilters { struct ScriptWorldClockEventFilter; }
 namespace Scripting { class ModuleBindingBuilder; }
+struct ActorAddEffectEvent;
+struct ActorBeforeAcquireItemEvent;
+struct ActorBeforeHealEvent;
+struct ActorBeforeHurtEvent;
+struct BlockTryDestroyByPlayerEvent;
+struct BlockTryPlaceByPlayerEvent;
+struct ChatEvent;
+struct ExplosionStartedEvent;
+struct ItemUseEvent;
+struct ItemUseOnEvent;
+struct PlayerInteractWithBlockBeforeEvent;
+struct PlayerInteractWithEntityBeforeEvent;
+struct PlayerItemAttackEntityBeforeEvent;
+struct ScriptingWorldInitializeEvent;
 // clang-format on
 
 namespace ScriptModuleMinecraft {
@@ -72,177 +72,111 @@ class ScriptWorldBeforeEvents
 public:
     // member variables
     // NOLINTBEGIN
-    ::ll::TypedStorage<8, 16, ::Scripting::WeakLifetimeScope> mScope;
-    ::ll::TypedStorage<8, 40, ::Scripting::Version>           mServerModuleVersion;
-    ::ll::TypedStorage<8, 8, ::Level*>                        mLevel;
-    ::ll::TypedStorage<8, 16, ::Scripting::TypedObjectHandle<::ScriptModuleMinecraft::ScriptWorldBeforeEvents>> mHandle;
-    ::ll::TypedStorage<
-        8,
-        32,
-        ::Scripting::StrongTypedObjectHandle<::ScriptModuleMinecraft::ScriptFilteredEventSignal<
-            ::ScriptModuleMinecraft::ScriptChatSendBeforeEvent,
-            1,
-            ::ScriptModuleMinecraft::EmptyFilter>>>
+    ::Scripting::WeakLifetimeScope                                                   mScope;
+    ::Scripting::Version                                                             mServerModuleVersion;
+    ::Level*                                                                         mLevel;
+    ::Scripting::TypedObjectHandle<::ScriptModuleMinecraft::ScriptWorldBeforeEvents> mHandle;
+    ::Scripting::StrongTypedObjectHandle<::ScriptModuleMinecraft::ScriptFilteredEventSignal<
+        ::ScriptModuleMinecraft::ScriptChatSendBeforeEvent,
+        (::Scripting::Privilege)1,
+        ::ScriptModuleMinecraft::EmptyFilter>>
         mBeforeChatSignal;
-    ::ll::TypedStorage<
-        8,
-        32,
-        ::Scripting::StrongTypedObjectHandle<::ScriptModuleMinecraft::ScriptFilteredEventSignal<
-            ::ScriptModuleMinecraft::ScriptExplosionStartedBeforeEvent,
-            1,
-            ::ScriptModuleMinecraft::EmptyFilter>>>
+    ::Scripting::StrongTypedObjectHandle<::ScriptModuleMinecraft::ScriptFilteredEventSignal<
+        ::ScriptModuleMinecraft::ScriptExplosionStartedBeforeEvent,
+        (::Scripting::Privilege)1,
+        ::ScriptModuleMinecraft::EmptyFilter>>
         mBeforeExplosionSignal;
-    ::ll::TypedStorage<
-        8,
-        32,
-        ::Scripting::StrongTypedObjectHandle<::ScriptModuleMinecraft::ScriptFilteredEventSignal<
-            ::ScriptModuleMinecraft::ScriptItemUseBeforeEvent,
-            1,
-            ::ScriptModuleMinecraft::EmptyFilter>>>
+    ::Scripting::StrongTypedObjectHandle<::ScriptModuleMinecraft::ScriptFilteredEventSignal<
+        ::ScriptModuleMinecraft::ScriptItemUseBeforeEvent,
+        (::Scripting::Privilege)1,
+        ::ScriptModuleMinecraft::EmptyFilter>>
         mBeforeItemUseEventSignal;
-    ::ll::TypedStorage<
-        8,
-        32,
-        ::Scripting::StrongTypedObjectHandle<::ScriptModuleMinecraft::ScriptFilteredEventSignal<
-            ::ScriptModuleMinecraft::ScriptItemUseOnBeforeEvent,
-            1,
-            ::ScriptModuleMinecraft::EmptyFilter>>>
+    ::Scripting::StrongTypedObjectHandle<::ScriptModuleMinecraft::ScriptFilteredEventSignal<
+        ::ScriptModuleMinecraft::ScriptItemUseOnBeforeEvent,
+        (::Scripting::Privilege)1,
+        ::ScriptModuleMinecraft::EmptyFilter>>
         mBeforeItemUseOnEventSignal;
-    ::ll::TypedStorage<
-        8,
-        32,
-        ::Scripting::StrongTypedObjectHandle<::ScriptModuleMinecraft::ScriptFilteredEventSignal<
-            ::ScriptModuleMinecraft::ScriptPlayerBreakBlockBeforeEvent,
-            1,
-            ::ScriptModuleMinecraft::EventFilters::ScriptBlockEventFilter>>>
+    ::Scripting::StrongTypedObjectHandle<::ScriptModuleMinecraft::ScriptFilteredEventSignal<
+        ::ScriptModuleMinecraft::ScriptPlayerBreakBlockBeforeEvent,
+        (::Scripting::Privilege)1,
+        ::ScriptModuleMinecraft::EventFilters::ScriptBlockEventFilter>>
         mBeforePlayerBreakBlockEventSignal;
-    ::ll::TypedStorage<
-        8,
-        32,
-        ::Scripting::StrongTypedObjectHandle<::ScriptModuleMinecraft::ScriptFilteredEventSignal<
-            ::ScriptModuleMinecraft::ScriptPlayerPlaceBlockBeforeEvent,
-            1,
-            ::ScriptModuleMinecraft::EventFilters::ScriptBlockEventFilter>>>
+    ::Scripting::StrongTypedObjectHandle<::ScriptModuleMinecraft::ScriptFilteredEventSignal<
+        ::ScriptModuleMinecraft::ScriptPlayerPlaceBlockBeforeEvent,
+        (::Scripting::Privilege)1,
+        ::ScriptModuleMinecraft::EventFilters::ScriptBlockEventFilter>>
         mBeforePlayerPlaceBlockEventSignal;
-    ::ll::TypedStorage<
-        8,
-        32,
-        ::Scripting::StrongTypedObjectHandle<::ScriptModuleMinecraft::ScriptFilteredEventSignal<
-            ::ScriptModuleMinecraft::ScriptActorHealBeforeEvent,
-            1,
-            ::ScriptModuleMinecraft::EventFilters::ScriptActorHealEventFilter>>>
+    ::Scripting::StrongTypedObjectHandle<::ScriptModuleMinecraft::ScriptFilteredEventSignal<
+        ::ScriptModuleMinecraft::ScriptActorHealBeforeEvent,
+        (::Scripting::Privilege)1,
+        ::ScriptModuleMinecraft::EventFilters::ScriptActorHealEventFilter>>
         mBeforeActorHealEventSignal;
-    ::ll::TypedStorage<
-        8,
-        32,
-        ::Scripting::StrongTypedObjectHandle<::ScriptModuleMinecraft::ScriptFilteredEventSignal<
-            ::ScriptModuleMinecraft::ScriptActorHurtBeforeEvent,
-            1,
-            ::ScriptModuleMinecraft::EventFilters::ScriptActorHurtBeforeEventFilter>>>
+    ::Scripting::StrongTypedObjectHandle<::ScriptModuleMinecraft::ScriptFilteredEventSignal<
+        ::ScriptModuleMinecraft::ScriptActorHurtBeforeEvent,
+        (::Scripting::Privilege)1,
+        ::ScriptModuleMinecraft::EventFilters::ScriptActorHurtBeforeEventFilter>>
         mBeforeActorHurtEventSignal;
-    ::ll::TypedStorage<
-        8,
-        32,
-        ::Scripting::StrongTypedObjectHandle<::ScriptModuleMinecraft::ScriptFilteredEventSignal<
-            ::ScriptModuleMinecraft::ScriptActorRemoveBeforeEvent,
-            1,
-            ::ScriptModuleMinecraft::EmptyFilter>>>
+    ::Scripting::StrongTypedObjectHandle<::ScriptModuleMinecraft::ScriptFilteredEventSignal<
+        ::ScriptModuleMinecraft::ScriptActorRemoveBeforeEvent,
+        (::Scripting::Privilege)1,
+        ::ScriptModuleMinecraft::EmptyFilter>>
         mBeforeActorRemoveEventSignal;
-    ::ll::TypedStorage<
-        8,
-        32,
-        ::Scripting::StrongTypedObjectHandle<::ScriptModuleMinecraft::ScriptFilteredEventSignal<
-            ::ScriptModuleMinecraft::ScriptActorItemPickupBeforeEvent,
-            1,
-            ::ScriptModuleMinecraft::EventFilters::ScriptActorItemPickupEventFilter>>>
+    ::Scripting::StrongTypedObjectHandle<::ScriptModuleMinecraft::ScriptFilteredEventSignal<
+        ::ScriptModuleMinecraft::ScriptActorItemPickupBeforeEvent,
+        (::Scripting::Privilege)1,
+        ::ScriptModuleMinecraft::EventFilters::ScriptActorItemPickupEventFilter>>
         mBeforeActorItemPickupEventSignal;
-    ::ll::TypedStorage<
-        8,
-        32,
-        ::Scripting::StrongTypedObjectHandle<::ScriptModuleMinecraft::ScriptFilteredEventSignal<
-            ::ScriptModuleMinecraft::ScriptPlayerInteractWithBlockBeforeEvent,
-            1,
-            ::ScriptModuleMinecraft::EmptyFilter>>>
+    ::Scripting::StrongTypedObjectHandle<::ScriptModuleMinecraft::ScriptFilteredEventSignal<
+        ::ScriptModuleMinecraft::ScriptPlayerInteractWithBlockBeforeEvent,
+        (::Scripting::Privilege)1,
+        ::ScriptModuleMinecraft::EmptyFilter>>
         mBeforePlayerInteractWithBlockEventSignal;
-    ::ll::TypedStorage<
-        8,
-        32,
-        ::Scripting::StrongTypedObjectHandle<::ScriptModuleMinecraft::ScriptFilteredEventSignal<
-            ::ScriptModuleMinecraft::ScriptPlayerItemAttackEntityBeforeEvent,
-            1,
-            ::ScriptModuleMinecraft::EmptyFilter>>>
+    ::Scripting::StrongTypedObjectHandle<::ScriptModuleMinecraft::ScriptFilteredEventSignal<
+        ::ScriptModuleMinecraft::ScriptPlayerItemAttackEntityBeforeEvent,
+        (::Scripting::Privilege)1,
+        ::ScriptModuleMinecraft::EmptyFilter>>
         mBeforePlayerItemAttackEntityEventSignal;
-    ::ll::TypedStorage<
-        8,
-        32,
-        ::Scripting::StrongTypedObjectHandle<::ScriptModuleMinecraft::ScriptFilteredEventSignal<
-            ::ScriptModuleMinecraft::ScriptPlayerInteractWithEntityBeforeEvent,
-            1,
-            ::ScriptModuleMinecraft::EmptyFilter>>>
+    ::Scripting::StrongTypedObjectHandle<::ScriptModuleMinecraft::ScriptFilteredEventSignal<
+        ::ScriptModuleMinecraft::ScriptPlayerInteractWithEntityBeforeEvent,
+        (::Scripting::Privilege)1,
+        ::ScriptModuleMinecraft::EmptyFilter>>
         mBeforePlayerInteractWithEntityEventSignal;
-    ::ll::TypedStorage<
-        8,
-        32,
-        ::Scripting::StrongTypedObjectHandle<::ScriptModuleMinecraft::ScriptFilteredEventSignal<
-            ::ScriptModuleMinecraft::ScriptPlayerLeaveBeforeEvent,
-            1,
-            ::ScriptModuleMinecraft::EmptyFilter>>>
+    ::Scripting::StrongTypedObjectHandle<::ScriptModuleMinecraft::ScriptFilteredEventSignal<
+        ::ScriptModuleMinecraft::ScriptPlayerLeaveBeforeEvent,
+        (::Scripting::Privilege)1,
+        ::ScriptModuleMinecraft::EmptyFilter>>
         mBeforePlayerLeaveEventSignal;
-    ::ll::TypedStorage<
-        8,
-        32,
-        ::Scripting::StrongTypedObjectHandle<::ScriptModuleMinecraft::ScriptFilteredEventSignal<
-            ::ScriptModuleMinecraft::ScriptPlayerGameModeChangeBeforeEvent,
-            1,
-            ::ScriptModuleMinecraft::EmptyFilter>>>
+    ::Scripting::StrongTypedObjectHandle<::ScriptModuleMinecraft::ScriptFilteredEventSignal<
+        ::ScriptModuleMinecraft::ScriptPlayerGameModeChangeBeforeEvent,
+        (::Scripting::Privilege)1,
+        ::ScriptModuleMinecraft::EmptyFilter>>
         mBeforePlayerGameModeChangeEventSignal;
-    ::ll::TypedStorage<
-        8,
-        32,
-        ::Scripting::StrongTypedObjectHandle<::ScriptModuleMinecraft::ScriptFilteredEventSignal<
-            ::ScriptModuleMinecraft::ScriptActorAddEffectBeforeEvent,
-            1,
-            ::ScriptModuleMinecraft::EmptyFilter>>>
+    ::Scripting::StrongTypedObjectHandle<::ScriptModuleMinecraft::ScriptFilteredEventSignal<
+        ::ScriptModuleMinecraft::ScriptActorAddEffectBeforeEvent,
+        (::Scripting::Privilege)1,
+        ::ScriptModuleMinecraft::EmptyFilter>>
         mBeforeEffectAddEventSignal;
-    ::ll::TypedStorage<
-        8,
-        32,
-        ::Scripting::StrongTypedObjectHandle<::ScriptModuleMinecraft::ScriptFilteredEventSignal<
-            ::ScriptModuleMinecraft::ScriptWeatherChangedBeforeEvent,
-            1,
-            ::ScriptModuleMinecraft::EmptyFilter>>>
+    ::Scripting::StrongTypedObjectHandle<::ScriptModuleMinecraft::ScriptFilteredEventSignal<
+        ::ScriptModuleMinecraft::ScriptWeatherChangedBeforeEvent,
+        (::Scripting::Privilege)1,
+        ::ScriptModuleMinecraft::EmptyFilter>>
         mBeforeWeatherChangedEventSignal;
-    ::ll::TypedStorage<
-        8,
-        32,
-        ::Scripting::StrongTypedObjectHandle<::ScriptModuleMinecraft::ScriptFilteredEventSignal<
-            ::ScriptModuleMinecraft::ScriptWorldInitializeBeforeEvent,
-            1,
-            ::ScriptModuleMinecraft::EmptyFilter>>>
+    ::Scripting::StrongTypedObjectHandle<::ScriptModuleMinecraft::ScriptFilteredEventSignal<
+        ::ScriptModuleMinecraft::ScriptWorldInitializeBeforeEvent,
+        (::Scripting::Privilege)1,
+        ::ScriptModuleMinecraft::EmptyFilter>>
         mBeforeWorldInitializeEventSignal;
-    ::ll::TypedStorage<
-        8,
-        32,
-        ::Scripting::StrongTypedObjectHandle<::ScriptModuleMinecraft::ScriptFilteredEventSignal<
-            ::ScriptModuleMinecraft::ScriptActorTamedBeforeEvent,
-            1,
-            ::ScriptModuleMinecraft::EventFilters::ScriptActorTamedEventFilter>>>
+    ::Scripting::StrongTypedObjectHandle<::ScriptModuleMinecraft::ScriptFilteredEventSignal<
+        ::ScriptModuleMinecraft::ScriptActorTamedBeforeEvent,
+        (::Scripting::Privilege)1,
+        ::ScriptModuleMinecraft::EventFilters::ScriptActorTamedEventFilter>>
         mBeforeActorTamedEventSignal;
-    ::ll::TypedStorage<
-        8,
-        32,
-        ::Scripting::StrongTypedObjectHandle<::ScriptModuleMinecraft::ScriptFilteredEventSignal<
-            ::ScriptModuleMinecraft::ScriptWorldClockRestartBeforeEvent,
-            1,
-            ::ScriptModuleMinecraft::EventFilters::ScriptWorldClockEventFilter>>>
+    ::Scripting::StrongTypedObjectHandle<::ScriptModuleMinecraft::ScriptFilteredEventSignal<
+        ::ScriptModuleMinecraft::ScriptWorldClockRestartBeforeEvent,
+        (::Scripting::Privilege)1,
+        ::ScriptModuleMinecraft::EventFilters::ScriptWorldClockEventFilter>>
         mBeforeWorldClockRestartEventSignal;
     // NOLINTEND
-
-public:
-    // prevent constructor by default
-    ScriptWorldBeforeEvents& operator=(ScriptWorldBeforeEvents const&);
-    ScriptWorldBeforeEvents(ScriptWorldBeforeEvents const&);
-    ScriptWorldBeforeEvents();
 
 public:
     // virtual functions
@@ -354,6 +288,14 @@ public:
     // NOLINTEND
 
 public:
+    // prevent constructor by default
+    // NOLINTBEGIN
+    ScriptWorldBeforeEvents& operator=(ScriptWorldBeforeEvents const&);
+    ScriptWorldBeforeEvents();
+    ScriptWorldBeforeEvents(ScriptWorldBeforeEvents const&);
+    // NOLINTEND
+
+public:
     // static functions
     // NOLINTBEGIN
     MCNAPI static void bind(::Scripting::ModuleBindingBuilder& moduleBuilder);
@@ -362,15 +304,16 @@ public:
 public:
     // constructor thunks
     // NOLINTBEGIN
-    MCNAPI void* $ctor(::ScriptModuleMinecraft::ScriptWorldBeforeEvents&&);
+    MCNAPI void* $constructor(::ScriptModuleMinecraft::ScriptWorldBeforeEvents&&);
 
-    MCNAPI void* $ctor(::Scripting::WeakLifetimeScope scope, ::Level* level, ::Scripting::Version serverModuleVersion);
+    MCNAPI void*
+    $constructor(::Scripting::WeakLifetimeScope scope, ::Level* level, ::Scripting::Version serverModuleVersion);
     // NOLINTEND
 
 public:
     // destructor thunk
     // NOLINTBEGIN
-    MCNAPI void $dtor();
+    MCNAPI void $destructor();
     // NOLINTEND
 
 public:
@@ -455,8 +398,6 @@ public:
     MCNAPI ::std::optional<
         ::Scripting::StrongTypedObjectHandle<::ScriptModuleMinecraft::ScriptWorldClockRestartBeforeEvent>>
     $onBeforeWorldClockRestart(::gsl::not_null<::WorldClock*> clock, int newTime);
-
-
     // NOLINTEND
 
 public:

@@ -17,28 +17,46 @@ struct ScriptCustomCommandInterface {
 public:
     // member variables
     // NOLINTBEGIN
-    ::ll::TypedStorage<8, 32, ::std::string>           mName;
-    ::ll::TypedStorage<8, 32, ::std::string>           mDescription;
-    ::ll::TypedStorage<1, 1, ::CommandPermissionLevel> mPermissionLevel;
-    ::ll::TypedStorage<1, 2, ::std::optional<bool>>    mCheatsRequired;
-    ::ll::
-        TypedStorage<8, 32, ::std::optional<::std::vector<::ScriptModuleMinecraft::ScriptCustomCommandParamInterface>>>
-            mMandatoryParams;
-    ::ll::
-        TypedStorage<8, 32, ::std::optional<::std::vector<::ScriptModuleMinecraft::ScriptCustomCommandParamInterface>>>
-            mOptionalParams;
+    ::std::string                                                                              mName;
+    ::std::string                                                                              mDescription;
+    ::CommandPermissionLevel                                                                   mPermissionLevel;
+    ::std::optional<bool>                                                                      mCheatsRequired;
+    ::std::optional<::std::vector<::ScriptModuleMinecraft::ScriptCustomCommandParamInterface>> mMandatoryParams;
+    ::std::optional<::std::vector<::ScriptModuleMinecraft::ScriptCustomCommandParamInterface>> mOptionalParams;
     // NOLINTEND
 
 public:
     // member functions
     // NOLINTBEGIN
+    MCNAPI ScriptCustomCommandInterface(::ScriptModuleMinecraft::ScriptCustomCommandInterface const&);
+
+    MCNAPI ~ScriptCustomCommandInterface();
+
     MCNAPI bool operator==(::ScriptModuleMinecraft::ScriptCustomCommandInterface const& other) const;
+    // NOLINTEND
+
+public:
+    // prevent constructor by default
+    // NOLINTBEGIN
+    ScriptCustomCommandInterface& operator=(ScriptCustomCommandInterface const&);
     // NOLINTEND
 
 public:
     // static functions
     // NOLINTBEGIN
     MCNAPI static ::Scripting::InterfaceBinding bind();
+    // NOLINTEND
+
+public:
+    // constructor thunks
+    // NOLINTBEGIN
+    MCNAPI void* $constructor(::ScriptModuleMinecraft::ScriptCustomCommandInterface const&);
+    // NOLINTEND
+
+public:
+    // destructor thunk
+    // NOLINTBEGIN
+    MCNAPI void $destructor();
     // NOLINTEND
 };
 

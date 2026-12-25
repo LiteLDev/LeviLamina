@@ -14,14 +14,17 @@ struct ActorBeforeHealEvent {
 public:
     // member variables
     // NOLINTBEGIN
-    ::ll::TypedStorage<8, 8, ::Actor const&>   mEntity;
-    ::ll::TypedStorage<1, 1, ::ActorHealCause> mCause;
-    ::ll::TypedStorage<4, 4, float>            mHealing;
+    ::Actor const&   mEntity;
+    ::ActorHealCause mCause;
+    float            mHealing;
     // NOLINTEND
 
 public:
     // prevent constructor by default
+    // NOLINTBEGIN
+#if !defined(LL_PLAT_A)
     ActorBeforeHealEvent& operator=(ActorBeforeHealEvent const&);
-    ActorBeforeHealEvent(ActorBeforeHealEvent const&);
     ActorBeforeHealEvent();
+#endif
+    // NOLINTEND
 };

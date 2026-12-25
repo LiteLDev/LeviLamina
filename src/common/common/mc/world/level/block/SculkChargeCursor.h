@@ -17,19 +17,35 @@ class SculkChargeCursor {
 public:
     // member variables
     // NOLINTBEGIN
-    ::ll::TypedStorage<4, 12, ::BlockPos> mPos;
-    ::ll::TypedStorage<4, 4, int>         mCharge;
-    ::ll::TypedStorage<4, 4, int>         mUpdateDelay;
-    ::ll::TypedStorage<4, 4, int>         mDecayDelay;
-    ::ll::TypedStorage<4, 4, int>         mFacingData;
+    ::BlockPos mPos;
+    int        mCharge;
+    int        mUpdateDelay;
+    int        mDecayDelay;
+    int        mFacingData;
     // NOLINTEND
 
 public:
     // member functions
     // NOLINTBEGIN
+#if !defined(LL_PLAT_A)
     MCNAPI void load(::CompoundTag const& tag);
 
     MCNAPI void save(::CompoundTag& tag) const;
+#endif
+    // NOLINTEND
+
+public:
+    // special member functions without symbols
+    // NOLINTBEGIN
+    SculkChargeCursor(::BlockPos const&, int);
+
+    explicit SculkChargeCursor(::CompoundTag const&);
+    // NOLINTEND
+
+public:
+    // prevent constructor by default
+    // NOLINTBEGIN
+    SculkChargeCursor();
     // NOLINTEND
 
 public:

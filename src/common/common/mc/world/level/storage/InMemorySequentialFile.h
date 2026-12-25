@@ -11,39 +11,57 @@ class InMemorySequentialFile : public ::leveldb::SequentialFile {
 public:
     // member variables
     // NOLINTBEGIN
-    ::ll::UntypedStorage<8, 16> mUnka09c7f;
+    ::ll::UntypedStorage<8, 16> mUnkf32a2f;
     ::ll::UntypedStorage<8, 8>  mUnk686272;
     // NOLINTEND
 
 public:
-    // prevent constructor by default
-    InMemorySequentialFile& operator=(InMemorySequentialFile const&);
-    InMemorySequentialFile(InMemorySequentialFile const&);
-    InMemorySequentialFile();
-
-public:
     // virtual functions
     // NOLINTBEGIN
-    virtual ~InMemorySequentialFile() /*override*/ = default;
+    virtual ~InMemorySequentialFile();
 
-    virtual ::leveldb::Status Read(uint64 n, ::leveldb::Slice* result, char* scratch) /*override*/;
+    virtual ::leveldb::Status Read(uint64 n, ::leveldb::Slice* result, char* scratch);
 
-    virtual ::leveldb::Status Skip(uint64 n) /*override*/;
+    virtual ::leveldb::Status Skip(uint64 n);
     // NOLINTEND
 
 public:
     // member functions
     // NOLINTBEGIN
-#ifdef LL_PLAT_C
+#if defined(LL_PLAT_C)
     MCNAPI explicit InMemorySequentialFile(::std::shared_ptr<::InMemoryFile> file);
 #endif
     // NOLINTEND
 
 public:
+    // special member functions without symbols
+    // NOLINTBEGIN
+#if !defined(LL_PLAT_C)
+    explicit InMemorySequentialFile(::std::shared_ptr<::InMemoryFile> file);
+#endif
+    // NOLINTEND
+
+public:
+    // prevent constructor by default
+    // NOLINTBEGIN
+    InMemorySequentialFile& operator=(InMemorySequentialFile const&);
+    InMemorySequentialFile();
+    InMemorySequentialFile(InMemorySequentialFile const&);
+    // NOLINTEND
+
+public:
     // constructor thunks
     // NOLINTBEGIN
-#ifdef LL_PLAT_C
-    MCNAPI void* $ctor(::std::shared_ptr<::InMemoryFile> file);
+#if defined(LL_PLAT_C)
+    MCNAPI void* $constructor(::std::shared_ptr<::InMemoryFile> file);
+#endif
+    // NOLINTEND
+
+public:
+    // destructor thunk
+    // NOLINTBEGIN
+#if defined(LL_PLAT_A)
+    MCNAPI void $destructor();
 #endif
     // NOLINTEND
 
@@ -53,13 +71,13 @@ public:
     MCNAPI ::leveldb::Status $Read(uint64 n, ::leveldb::Slice* result, char* scratch);
 
     MCNAPI ::leveldb::Status $Skip(uint64 n);
-
-
     // NOLINTEND
 
 public:
     // vftables
     // NOLINTBEGIN
+#if !defined(LL_PLAT_S)
     MCNAPI static void** $vftable();
+#endif
     // NOLINTEND
 };

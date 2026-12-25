@@ -12,17 +12,13 @@ class GroupInfoComponent : public ::Settings::Component<::Settings::GroupInfoCom
 public:
     // member variables
     // NOLINTBEGIN
-    ::ll::TypedStorage<8, 64, ::std::function<bool()>> mFlushCallback;
+    ::std::function<bool()> mFlushCallback;
     // NOLINTEND
-
-public:
-    // prevent constructor by default
-    GroupInfoComponent();
 
 public:
     // virtual functions
     // NOLINTBEGIN
-    virtual ~GroupInfoComponent() /*override*/ = default;
+    virtual ~GroupInfoComponent() /*override*/;
 
     virtual ::Settings::ComponentState getDefaultState() const /*override*/;
     // NOLINTEND
@@ -30,14 +26,45 @@ public:
 public:
     // member functions
     // NOLINTBEGIN
-    MCNAPI
-    GroupInfoComponent(::std::string_view id, ::std::string_view name, ::std::optional<::std::string> description);
+    LL_PLATVAL_SC(MCNAPI, MCAPI) GroupInfoComponent(::std::string_view id, ::std::string_view name, ::std::optional<::std::string> description);
+
+#if defined(LL_PLAT_A)
+    MCNAPI bool flush();
+#endif
+    // NOLINTEND
+
+public:
+    // special member functions without symbols
+    // NOLINTBEGIN
+    GroupInfoComponent(::Settings::GroupInfoComponent&);
+
+    GroupInfoComponent(::Settings::GroupInfoComponent&&) = default;
+
+    ::Settings::GroupInfoComponent& operator=(::Settings::GroupInfoComponent const&) = default;
+
+    ::Settings::GroupInfoComponent& operator=(::Settings::GroupInfoComponent&&) = default;
+    // NOLINTEND
+
+public:
+    // prevent constructor by default
+    // NOLINTBEGIN
+    GroupInfoComponent();
+    GroupInfoComponent(GroupInfoComponent const&);
     // NOLINTEND
 
 public:
     // constructor thunks
     // NOLINTBEGIN
-    MCNAPI void* $ctor(::std::string_view id, ::std::string_view name, ::std::optional<::std::string> description);
+    LL_PLATVAL_SC(MCNAPI, MCAPI)
+    void* $constructor(::std::string_view id, ::std::string_view name, ::std::optional<::std::string> description);
+    // NOLINTEND
+
+public:
+    // destructor thunk
+    // NOLINTBEGIN
+#if defined(LL_PLAT_A)
+    MCNAPI void $destructor();
+#endif
     // NOLINTEND
 
 public:

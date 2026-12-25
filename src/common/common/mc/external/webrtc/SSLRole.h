@@ -4,9 +4,9 @@
 
 namespace webrtc {
 
-enum class SSLRole : int {
-    Client = 0,
-    Server = 1,
+enum class SSLRole : LL_PLATVAL_CA(int, uint){
+    SSL_CLIENT = 0,
+    SSL_SERVER = 1,
 };
 
 }

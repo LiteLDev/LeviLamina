@@ -8,8 +8,8 @@ struct Prop {
 public:
     // member variables
     // NOLINTBEGIN
-    ::ll::TypedStorage<8, 16, ::std::string_view> id;
-    ::ll::TypedStorage<8, 16, ::std::string_view> value;
+    ::std::string_view id;
+    ::std::string_view value;
     // NOLINTEND
 };
 

@@ -15,14 +15,8 @@ class FrequencyTracker {
 public:
     // member variables
     // NOLINTBEGIN
-    ::ll::UntypedStorage<8, 88> mUnk773b89;
+    ::ll::UntypedStorage<8, LL_PLATVAL_CA(88, 96)> mUnk9213e4;
     // NOLINTEND
-
-public:
-    // prevent constructor by default
-    FrequencyTracker& operator=(FrequencyTracker const&);
-    FrequencyTracker(FrequencyTracker const&);
-    FrequencyTracker();
 
 public:
     // member functions
@@ -35,9 +29,29 @@ public:
     // NOLINTEND
 
 public:
+    // special member functions without symbols
+    // NOLINTBEGIN
+    FrequencyTracker(::webrtc::FrequencyTracker const&) = default;
+
+    FrequencyTracker(::webrtc::FrequencyTracker&&) = default;
+
+    ~FrequencyTracker() = default;
+
+    ::webrtc::FrequencyTracker& operator=(::webrtc::FrequencyTracker const&) = default;
+
+    ::webrtc::FrequencyTracker& operator=(::webrtc::FrequencyTracker&&) = default;
+    // NOLINTEND
+
+public:
+    // prevent constructor by default
+    // NOLINTBEGIN
+    FrequencyTracker();
+    // NOLINTEND
+
+public:
     // constructor thunks
     // NOLINTBEGIN
-    MCNAPI void* $ctor(::webrtc::TimeDelta max_window_size);
+    MCNAPI void* $constructor(::webrtc::TimeDelta max_window_size);
     // NOLINTEND
 };
 

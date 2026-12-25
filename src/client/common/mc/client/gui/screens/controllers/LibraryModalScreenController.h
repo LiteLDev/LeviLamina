@@ -16,19 +16,15 @@ class LibraryModalScreenController : public ::MinecraftScreenController {
 public:
     // member variables
     // NOLINTBEGIN
-    ::ll::TypedStorage<8, 64, ::std::function<void(bool)>>                              mOnModalDismissed;
-    ::ll::TypedStorage<1, 1, ::LibraryModalScreenType>                                  mType;
-    ::ll::TypedStorage<8, 24, ::std::vector<::std::pair<::std::string, ::std::string>>> mEventProperties;
+    ::std::function<void(bool)>                              mOnModalDismissed;
+    ::LibraryModalScreenType                                 mType;
+    ::std::vector<::std::pair<::std::string, ::std::string>> mEventProperties;
     // NOLINTEND
-
-public:
-    // prevent constructor by default
-    LibraryModalScreenController();
 
 public:
     // virtual functions
     // NOLINTBEGIN
-    virtual ~LibraryModalScreenController() /*override*/ = default;
+    virtual ~LibraryModalScreenController() /*override*/;
 
     virtual ::ui::SceneType getSceneType() const /*override*/;
 
@@ -50,14 +46,28 @@ public:
     // NOLINTEND
 
 public:
+    // prevent constructor by default
+    // NOLINTBEGIN
+    LibraryModalScreenController();
+    // NOLINTEND
+
+public:
     // constructor thunks
     // NOLINTBEGIN
-    MCNAPI void* $ctor(
+    MCNAPI void* $constructor(
         ::std::shared_ptr<::MinecraftScreenModel>                model,
         ::LibraryModalScreenType                                 type,
         ::std::function<void(bool)>                              onModalDismissed,
         ::std::vector<::std::pair<::std::string, ::std::string>> eventProperties
     );
+    // NOLINTEND
+
+public:
+    // destructor thunk
+    // NOLINTBEGIN
+#if defined(LL_PLAT_A)
+    MCNAPI void $destructor();
+#endif
     // NOLINTEND
 
 public:
@@ -68,5 +78,15 @@ public:
     MCNAPI ::std::string $getTelemetryOverride() const;
 
     MCNAPI void $addEventProperties(::std::unordered_map<::std::string, ::std::string>& eventProperties) const;
+    // NOLINTEND
+
+public:
+    // vftables
+    // NOLINTBEGIN
+#if defined(LL_PLAT_A)
+    MCNAPI static void** $vftable();
+
+    MCNAPI static void** $vftableForEnableNonOwnerReferences();
+#endif
     // NOLINTEND
 };

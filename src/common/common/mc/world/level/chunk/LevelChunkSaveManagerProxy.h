@@ -23,20 +23,14 @@ class LevelChunkSaveManagerProxy : public ::ILevelChunkSaveManagerProxy {
 public:
     // member variables
     // NOLINTBEGIN
-    ::ll::TypedStorage<8, 8, ::Random&>                                       mRandom;
-    ::ll::TypedStorage<8, 8, ::gsl::not_null<::std::unique_ptr<::TaskGroup>>> mTaskGroup;
+    ::Random&                                       mRandom;
+    ::gsl::not_null<::std::unique_ptr<::TaskGroup>> mTaskGroup;
     // NOLINTEND
-
-public:
-    // prevent constructor by default
-    LevelChunkSaveManagerProxy& operator=(LevelChunkSaveManagerProxy const&);
-    LevelChunkSaveManagerProxy(LevelChunkSaveManagerProxy const&);
-    LevelChunkSaveManagerProxy();
 
 public:
     // virtual functions
     // NOLINTBEGIN
-    virtual ~LevelChunkSaveManagerProxy() /*override*/ = default;
+    virtual ~LevelChunkSaveManagerProxy() /*override*/;
 
     virtual ::WeakRef<::Dimension> getRandomDimension(::DimensionManager& dimensionManager) const /*override*/;
 
@@ -71,9 +65,25 @@ public:
     // NOLINTEND
 
 public:
+    // prevent constructor by default
+    // NOLINTBEGIN
+    LevelChunkSaveManagerProxy& operator=(LevelChunkSaveManagerProxy const&);
+    LevelChunkSaveManagerProxy();
+    LevelChunkSaveManagerProxy(LevelChunkSaveManagerProxy const&);
+    // NOLINTEND
+
+public:
     // constructor thunks
     // NOLINTBEGIN
-    MCNAPI void* $ctor(::Random& random, ::Scheduler& scheduler);
+    MCNAPI void* $constructor(::Random& random, ::Scheduler& scheduler);
+    // NOLINTEND
+
+public:
+    // destructor thunk
+    // NOLINTBEGIN
+#if defined(LL_PLAT_A)
+    MCNAPI void $destructor();
+#endif
     // NOLINTEND
 
 public:
@@ -102,8 +112,6 @@ public:
     MCNAPI void $queueTaskForChunkSave(::brstd::move_only_function<::TaskResult()>&& task);
 
     MCNAPI void $startLeaveGame();
-
-
     // NOLINTEND
 
 public:

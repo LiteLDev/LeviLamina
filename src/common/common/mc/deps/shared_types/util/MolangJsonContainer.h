@@ -17,7 +17,7 @@ public:
 public:
     // member variables
     // NOLINTBEGIN
-    ::ll::TypedStorage<8, 40, ::std::variant<float, ::std::string>> mValue;
+    ::std::variant<float, ::std::string> mValue;
     // NOLINTEND
 
 public:
@@ -35,7 +35,7 @@ public:
 public:
     // destructor thunk
     // NOLINTBEGIN
-    MCNAPI void $dtor();
+    MCNAPI void $destructor();
     // NOLINTEND
 };
 

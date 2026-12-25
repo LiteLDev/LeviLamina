@@ -17,10 +17,18 @@ struct SnackGoalDefinition : public ::SharedTypes::BaseGoalDefinition {
 public:
     // member variables
     // NOLINTBEGIN
-    ::ll::TypedStorage<8, 24, ::std::vector<::SharedTypes::Legacy::ItemDescriptor>> mItems;
-    ::ll::TypedStorage<4, 4, float>                                                 mCooldown;
-    ::ll::TypedStorage<4, 4, float>                                                 mCooldownMin;
-    ::ll::TypedStorage<4, 4, float>                                                 mStopChance;
+    ::std::vector<::SharedTypes::Legacy::ItemDescriptor> mItems;
+    float                                                mCooldown;
+    float                                                mCooldownMin;
+    float                                                mStopChance;
+    // NOLINTEND
+
+public:
+    // member functions
+    // NOLINTBEGIN
+#if defined(LL_PLAT_A)
+    MCNAPI ~SnackGoalDefinition();
+#endif
     // NOLINTEND
 
 public:
@@ -32,7 +40,17 @@ public:
 public:
     // static variables
     // NOLINTBEGIN
-    MCNAPI static ::std::string_view const& NAME();
+#if !defined(LL_PLAT_A)
+    MCAPI static ::std::string_view const& NAME();
+#endif
+    // NOLINTEND
+
+public:
+    // destructor thunk
+    // NOLINTBEGIN
+#if defined(LL_PLAT_A)
+    MCNAPI void $destructor();
+#endif
     // NOLINTEND
 };
 

@@ -4,6 +4,10 @@
 
 namespace Legacy {
 
-enum class WorldConverterBlobType : int {};
+enum class WorldConverterBlobType : int {
+    LevelData = 0,
+    Region    = 1,
+    Thumb     = 2,
+};
 
 }

@@ -32,79 +32,72 @@ struct BiomeConditions {
 public:
     // member variables
     // NOLINTBEGIN
-    ::ll::TypedStorage<4, 12, ::std::optional<::SharedTypes::Legacy::Spawn::Weight>>       mWeight;
-    ::ll::TypedStorage<4, 12, ::std::optional<::SharedTypes::Legacy::Spawn::DensityLimit>> mDensityLimit;
-    ::ll::TypedStorage<
-        8,
-        88,
-        ::std::variant<::std::vector<::SharedTypes::Legacy::BlockDescriptor>, ::SharedTypes::Legacy::BlockDescriptor>>
+    ::std::optional<::SharedTypes::Legacy::Spawn::Weight>       mWeight;
+    ::std::optional<::SharedTypes::Legacy::Spawn::DensityLimit> mDensityLimit;
+    ::std::variant<::std::vector<::SharedTypes::Legacy::BlockDescriptor>, ::SharedTypes::Legacy::BlockDescriptor>
         mSpawnOnBlockFilter;
-    ::ll::TypedStorage<
-        8,
-        88,
-        ::std::variant<::std::vector<::SharedTypes::Legacy::BlockDescriptor>, ::SharedTypes::Legacy::BlockDescriptor>>
-                                                                                   mSpawnOnBlockPreventedFilter;
-    ::ll::TypedStorage<8, 96, ::SharedTypes::Legacy::Spawn::SpawnAboveBlockFilter> mSpawnAboveBlockFilter;
-    ::ll::TypedStorage<
-        8,
-        88,
-        ::std::variant<::std::vector<::SharedTypes::Legacy::Spawn::Herd>, ::SharedTypes::Legacy::Spawn::Herd>>
-        mHerd;
-    ::ll::TypedStorage<
-        8,
-        48,
-        ::std::variant<
-            ::std::vector<::SharedTypes::Legacy::Spawn::PermuteType>,
-            ::SharedTypes::Legacy::Spawn::PermuteType>>
-                                                                                               mPermuteType;
-    ::ll::TypedStorage<4, 16, ::std::optional<::SharedTypes::Legacy::Spawn::BrightnessFilter>> mBrightnessFilter;
-    ::ll::TypedStorage<4, 12, ::std::optional<::SharedTypes::Legacy::Spawn::HeightFilter>>     mHeightFilter;
-    ::ll::TypedStorage<4, 12, ::std::optional<::SharedTypes::Legacy::Spawn::DistanceFilter>>   mDistanceFilter;
-    ::ll::TypedStorage<8, 24, ::std::optional<::SharedTypes::Legacy::Spawn::WorldAgeFilter>>   mWorldAgeFilter;
-    ::ll::TypedStorage<8, 232, ::SharedTypes::v1_21_20::FilterGroupData>                       mBiomeFilter;
-    ::ll::TypedStorage<8, 56, ::std::optional<::SharedTypes::Legacy::Spawn::DelayFilter>>      mDelayFilter;
-    ::ll::TypedStorage<8, 40, ::std::optional<::SharedTypes::Legacy::Spawn::MobEventFilter>>   mMobEventFilter;
-    ::ll::TypedStorage<4, 12, ::std::optional<::SharedTypes::Legacy::Spawn::PlayerInVillageFilter>>
-                                                                                               mPlayerInVillageFilter;
-    ::ll::TypedStorage<4, 12, ::std::optional<::SharedTypes::Legacy::Spawn::DifficultyFilter>> mDifficultyFilter;
-    ::ll::TypedStorage<1, 2, ::std::optional<::SharedTypes::Legacy::Spawn::SpawnOnSurface>>    mSpawnOnSurface;
-    ::ll::TypedStorage<1, 2, ::std::optional<::SharedTypes::Legacy::Spawn::SpawnUnderground>>  mSpawnUnderground;
-    ::ll::TypedStorage<1, 2, ::std::optional<::SharedTypes::Legacy::Spawn::SpawnUnderwater>>   mSpawnUnderwater;
-    ::ll::TypedStorage<1, 2, ::std::optional<::SharedTypes::Legacy::Spawn::DisallowSpawnInBubble>>
-                                                                                            mDisallowSpawnInBubble;
-    ::ll::TypedStorage<1, 2, ::std::optional<::SharedTypes::Legacy::Spawn::SpawnInLava>>    mInLava;
-    ::ll::TypedStorage<1, 2, ::std::optional<::SharedTypes::Legacy::Spawn::IsPersistant>>   mIsPersistant;
-    ::ll::TypedStorage<1, 2, ::std::optional<::SharedTypes::Legacy::Spawn::IsExperimental>> mIsExperimental;
-    ::ll::TypedStorage<8, 32, ::SharedTypes::Legacy::Spawn::MobEventFilter>                 mMobEvent_UNUSED;
+    ::std::variant<::std::vector<::SharedTypes::Legacy::BlockDescriptor>, ::SharedTypes::Legacy::BlockDescriptor>
+                                                        mSpawnOnBlockPreventedFilter;
+    ::SharedTypes::Legacy::Spawn::SpawnAboveBlockFilter mSpawnAboveBlockFilter;
+    ::std::variant<::std::vector<::SharedTypes::Legacy::Spawn::Herd>, ::SharedTypes::Legacy::Spawn::Herd> mHerd;
+    ::std::variant<::std::vector<::SharedTypes::Legacy::Spawn::PermuteType>, ::SharedTypes::Legacy::Spawn::PermuteType>
+                                                                         mPermuteType;
+    ::std::optional<::SharedTypes::Legacy::Spawn::BrightnessFilter>      mBrightnessFilter;
+    ::std::optional<::SharedTypes::Legacy::Spawn::HeightFilter>          mHeightFilter;
+    ::std::optional<::SharedTypes::Legacy::Spawn::DistanceFilter>        mDistanceFilter;
+    ::std::optional<::SharedTypes::Legacy::Spawn::WorldAgeFilter>        mWorldAgeFilter;
+    ::SharedTypes::v1_21_20::FilterGroupData                             mBiomeFilter;
+    ::std::optional<::SharedTypes::Legacy::Spawn::DelayFilter>           mDelayFilter;
+    ::std::optional<::SharedTypes::Legacy::Spawn::MobEventFilter>        mMobEventFilter;
+    ::std::optional<::SharedTypes::Legacy::Spawn::PlayerInVillageFilter> mPlayerInVillageFilter;
+    ::std::optional<::SharedTypes::Legacy::Spawn::DifficultyFilter>      mDifficultyFilter;
+    ::std::optional<::SharedTypes::Legacy::Spawn::SpawnOnSurface>        mSpawnOnSurface;
+    ::std::optional<::SharedTypes::Legacy::Spawn::SpawnUnderground>      mSpawnUnderground;
+    ::std::optional<::SharedTypes::Legacy::Spawn::SpawnUnderwater>       mSpawnUnderwater;
+    ::std::optional<::SharedTypes::Legacy::Spawn::DisallowSpawnInBubble> mDisallowSpawnInBubble;
+    ::std::optional<::SharedTypes::Legacy::Spawn::SpawnInLava>           mInLava;
+    ::std::optional<::SharedTypes::Legacy::Spawn::IsPersistant>          mIsPersistant;
+    ::std::optional<::SharedTypes::Legacy::Spawn::IsExperimental>        mIsExperimental;
+    ::SharedTypes::Legacy::Spawn::MobEventFilter                         mMobEvent_UNUSED;
     // NOLINTEND
-
-public:
-    // prevent constructor by default
-    BiomeConditions();
 
 public:
     // member functions
     // NOLINTBEGIN
+#if !defined(LL_PLAT_A)
+    MCNAPI BiomeConditions();
+#endif
+
     MCNAPI BiomeConditions(::SharedTypes::Legacy::Spawn::BiomeConditions const&);
+
+    MCNAPI BiomeConditions(::SharedTypes::Legacy::Spawn::BiomeConditions&&);
+
+    MCNAPI ~BiomeConditions();
 
     MCNAPI ::SharedTypes::Legacy::Spawn::BiomeConditions&
     operator=(::SharedTypes::Legacy::Spawn::BiomeConditions const&);
 
-    MCNAPI bool operator==(::SharedTypes::Legacy::Spawn::BiomeConditions const&) const;
+    MCNAPI ::SharedTypes::Legacy::Spawn::BiomeConditions& operator=(::SharedTypes::Legacy::Spawn::BiomeConditions&&);
 
-    MCNAPI ~BiomeConditions();
+    MCNAPI bool operator==(::SharedTypes::Legacy::Spawn::BiomeConditions const&) const;
     // NOLINTEND
 
 public:
     // constructor thunks
     // NOLINTBEGIN
-    MCNAPI void* $ctor(::SharedTypes::Legacy::Spawn::BiomeConditions const&);
+#if !defined(LL_PLAT_A)
+    MCNAPI void* $constructor();
+#endif
+
+    MCNAPI void* $constructor(::SharedTypes::Legacy::Spawn::BiomeConditions const&);
+
+    MCNAPI void* $constructor(::SharedTypes::Legacy::Spawn::BiomeConditions&&);
     // NOLINTEND
 
 public:
     // destructor thunk
     // NOLINTBEGIN
-    MCNAPI void $dtor();
+    MCNAPI void $destructor();
     // NOLINTEND
 };
 

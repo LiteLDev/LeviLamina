@@ -26,45 +26,94 @@ struct BlockSelectionBoxComponent;
 struct BlockComponentDirectData {
 public:
     // BlockComponentDirectData inner types define
-    enum class LayerBitMask : int {
-        None      = 0,
-        Init      = 1,
-        Rendering = 2,
+    enum class LayerBitMask : LL_PLATVAL_CA(int, uint){
+        NONE      = 0,
+        INIT      = 1,
+        RENDERING = 2,
     };
 
-    using FaceShapeHandles = ::Bedrock::DenseEnumMap<::SharedTypes::Facing, ::VoxelShapes::RegistryHandle, 6>;
+    using FaceShapeHandles =
+        ::Bedrock::DenseEnumMap<::SharedTypes::Facing, ::VoxelShapes::RegistryHandle, (::SharedTypes::Facing)6>;
 
 public:
     // member variables
     // NOLINTBEGIN
-    ::ll::TypedStorage<8, 8, ::BlockTransformationComponent const*>  mBlockTransformationComponent;
-    ::ll::TypedStorage<8, 8, ::BlockCollisionBoxComponent const*>    mBlockCollisionBoxComponent;
-    ::ll::TypedStorage<8, 8, ::BlockSelectionBoxComponent const*>    mBlockSelectionBoxComponent;
-    ::ll::TypedStorage<8, 8, ::BlockRedstoneComponent const*>        mBlockRedstoneComponent;
-    ::ll::TypedStorage<8, 8, ::BlockGeometryComponent const*>        mBlockGeometryComponent;
-    ::ll::TypedStorage<1, 1, bool>                                   mIsFullBlock;
-    ::ll::TypedStorage<1, 1, bool>                                   mUseNewTessellation;
-    ::ll::TypedStorage<1, 1, bool>                                   mNeedsLegacyTopRotation;
-    ::ll::TypedStorage<1, 1, bool>                                   mIsOpaqueFullBlock;
-    ::ll::TypedStorage<1, 1, ::Brightness>                           mLightEmission;
-    ::ll::TypedStorage<1, 1, ::Brightness>                           mLight;
-    ::ll::TypedStorage<1, 1, ::SharedTypes::v1_26_20::LavaFlammable> mLavaFlammable;
-    ::ll::TypedStorage<2, 2, ::FlameOdds>                            mFlameOdds;
-    ::ll::TypedStorage<2, 2, ::BurnOdds>                             mBurnOdds;
-    ::ll::TypedStorage<4, 4, float>                                  mExplosionResistance;
-    ::ll::TypedStorage<4, 4, float>                                  mFriction;
-    ::ll::TypedStorage<4, 4, float>                                  mDestroySpeed;
-    ::ll::TypedStorage<1, 5, ::SharedTypes::v1_26_0::DetectionRule>  mWaterDetectionRule;
-    ::ll::TypedStorage<2, 2, ::VoxelShapes::RegistryHandle>          mOcclusionShapeHandle;
-    ::ll::TypedStorage<2, 12, ::Bedrock::DenseEnumMap<::SharedTypes::Facing, ::VoxelShapes::RegistryHandle, 6>>
-                                                                          mOcclusionShapeHandlesByFace;
-    ::ll::TypedStorage<4, 4, ::BlockComponentDirectData::LayerBitMask>    mFinalized;
-    ::ll::TypedStorage<8, 8, ::BlockDestructibleByMiningComponent const*> mDestructibleByMiningComponent;
+    ::BlockTransformationComponent const*  mBlockTransformationComponent;
+    ::BlockCollisionBoxComponent const*    mBlockCollisionBoxComponent;
+    ::BlockSelectionBoxComponent const*    mBlockSelectionBoxComponent;
+    ::BlockRedstoneComponent const*        mBlockRedstoneComponent;
+    ::BlockGeometryComponent const*        mBlockGeometryComponent;
+    bool                                   mIsFullBlock;
+    bool                                   mUseNewTessellation;
+    bool                                   mNeedsLegacyTopRotation;
+    bool                                   mIsOpaqueFullBlock;
+    ::Brightness                           mLightEmission;
+    ::Brightness                           mLight;
+    ::SharedTypes::v1_26_20::LavaFlammable mLavaFlammable;
+    ::FlameOdds                            mFlameOdds;
+    ::BurnOdds                             mBurnOdds;
+    float                                  mExplosionResistance;
+    float                                  mFriction;
+    float                                  mDestroySpeed;
+    ::SharedTypes::v1_26_0::DetectionRule  mWaterDetectionRule;
+    ::VoxelShapes::RegistryHandle          mOcclusionShapeHandle;
+    ::Bedrock::DenseEnumMap<::SharedTypes::Facing, ::VoxelShapes::RegistryHandle, (::SharedTypes::Facing)6>
+                                                mOcclusionShapeHandlesByFace;
+    ::BlockComponentDirectData::LayerBitMask    mFinalized;
+    ::BlockDestructibleByMiningComponent const* mDestructibleByMiningComponent;
     // NOLINTEND
 
 public:
     // member functions
     // NOLINTBEGIN
     MCNAPI void _finalizeInit(::Block const& block);
+
+#if defined(LL_PLAT_A)
+    MCNAPI bool _useNewTessellationInternal() const;
+
+    MCNAPI ::BlockCollisionBoxComponent const* blockCollisionBoxComponent() const;
+
+    MCNAPI ::BlockGeometryComponent const* blockGeometryComponent() const;
+
+    MCNAPI ::BlockRedstoneComponent const* blockRedstoneComponent() const;
+
+    MCNAPI ::BlockSelectionBoxComponent const* blockSelectionBoxComponent() const;
+
+    MCNAPI ::BlockTransformationComponent const* blockTransformationComponent() const;
+
+    MCNAPI ::BlockDestructibleByMiningComponent const* destructibleByMiningComponent() const;
+
+    MCNAPI void finalize(::Block const& block, ::BlockComponentDirectData::LayerBitMask layersToFinalize);
+
+    MCNAPI int getBurnOdds() const;
+
+    MCNAPI float getDestroySpeed() const;
+
+    MCNAPI float getExplosionResistance() const;
+
+    MCNAPI int getFlameOdds() const;
+
+    MCNAPI float getFriction() const;
+
+    MCNAPI ::VoxelShapes::RegistryHandle getOcclusionFaceShapeHandle(uchar const face) const;
+
+    MCNAPI ::VoxelShapes::RegistryHandle getOcclusionShapeHandle() const;
+
+    MCNAPI ::SharedTypes::v1_26_0::DetectionRule getWaterDetectionRule() const;
+
+    MCNAPI bool isFinalized(::BlockComponentDirectData::LayerBitMask layers) const;
+
+    MCNAPI bool isFullBlockGeometry() const;
+
+    MCNAPI bool isLavaFlammable() const;
+
+    MCNAPI bool isOpaqueFullBlock() const;
+
+    MCNAPI ::Brightness light() const;
+
+    MCNAPI ::Brightness lightEmission() const;
+
+    MCNAPI void setUseNewTessellation(bool enabled);
+#endif
     // NOLINTEND
 };

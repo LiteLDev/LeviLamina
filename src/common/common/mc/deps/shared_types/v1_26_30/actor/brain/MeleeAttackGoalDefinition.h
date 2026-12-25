@@ -19,32 +19,32 @@ struct MeleeAttackGoalDefinition : public ::SharedTypes::v1_26_10::Brain::BaseGe
 public:
     // member variables
     // NOLINTBEGIN
-    ::ll::TypedStorage<
-        8,
-        48,
-        ::SharedTypes::v1_21_130::Brain::MemoryIdentifierDefinition<::SharedTypes::Brain::EntityRef>>
-                                                                                 mTargetMemory;
-    ::ll::TypedStorage<8, 272, ::SharedTypes::v1_21_120::ActorDefinitionTrigger> mOnAttack;
-    ::ll::TypedStorage<8, 272, ::SharedTypes::v1_21_120::ActorDefinitionTrigger> mOnKill;
-    ::ll::TypedStorage<4, 4, float>                                              mReachMultiplier;
-    ::ll::TypedStorage<4, 4, float>                                              mMeleeFov;
-    ::ll::TypedStorage<1, 1, bool>                                               mCanSpreadOnFire;
+    ::SharedTypes::v1_21_130::Brain::MemoryIdentifierDefinition<::SharedTypes::Brain::EntityRef> mTargetMemory;
+    ::SharedTypes::v1_21_120::ActorDefinitionTrigger                                             mOnAttack;
+    ::SharedTypes::v1_21_120::ActorDefinitionTrigger                                             mOnKill;
+    float                                                                                        mReachMultiplier;
+    float                                                                                        mMeleeFov;
+    bool                                                                                         mCanSpreadOnFire;
     // NOLINTEND
 
 public:
     // member functions
     // NOLINTBEGIN
+#if !defined(LL_PLAT_A)
     MCNAPI MeleeAttackGoalDefinition();
+#endif
 
     MCNAPI MeleeAttackGoalDefinition(::SharedTypes::v1_26_30::Brain::MemoryGoals::MeleeAttackGoalDefinition const&);
 
-    MCNAPI ::SharedTypes::v1_26_30::Brain::MemoryGoals::MeleeAttackGoalDefinition&
-    operator=(::SharedTypes::v1_26_30::Brain::MemoryGoals::MeleeAttackGoalDefinition&&);
+    MCNAPI MeleeAttackGoalDefinition(::SharedTypes::v1_26_30::Brain::MemoryGoals::MeleeAttackGoalDefinition&&);
+
+    MCNAPI ~MeleeAttackGoalDefinition();
 
     MCNAPI ::SharedTypes::v1_26_30::Brain::MemoryGoals::MeleeAttackGoalDefinition&
     operator=(::SharedTypes::v1_26_30::Brain::MemoryGoals::MeleeAttackGoalDefinition const&);
 
-    MCNAPI ~MeleeAttackGoalDefinition();
+    MCNAPI ::SharedTypes::v1_26_30::Brain::MemoryGoals::MeleeAttackGoalDefinition&
+    operator=(::SharedTypes::v1_26_30::Brain::MemoryGoals::MeleeAttackGoalDefinition&&);
     // NOLINTEND
 
 public:
@@ -56,21 +56,27 @@ public:
 public:
     // static variables
     // NOLINTBEGIN
-    MCNAPI static ::std::string_view const& NAME();
+#if !defined(LL_PLAT_A)
+    MCAPI static ::std::string_view const& NAME();
+#endif
     // NOLINTEND
 
 public:
     // constructor thunks
     // NOLINTBEGIN
-    MCNAPI void* $ctor();
+#if !defined(LL_PLAT_A)
+    MCNAPI void* $constructor();
+#endif
 
-    MCNAPI void* $ctor(::SharedTypes::v1_26_30::Brain::MemoryGoals::MeleeAttackGoalDefinition const&);
+    MCNAPI void* $constructor(::SharedTypes::v1_26_30::Brain::MemoryGoals::MeleeAttackGoalDefinition const&);
+
+    MCNAPI void* $constructor(::SharedTypes::v1_26_30::Brain::MemoryGoals::MeleeAttackGoalDefinition&&);
     // NOLINTEND
 
 public:
     // destructor thunk
     // NOLINTBEGIN
-    MCNAPI void $dtor();
+    MCNAPI void $destructor();
     // NOLINTEND
 };
 

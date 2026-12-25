@@ -9,6 +9,7 @@ class Mob;
 // clang-format on
 
 namespace UpgradeToBodySlotUtils {
+
 // functions
 // NOLINTBEGIN
 MCNAPI void tryAddSkipBodySlotUpgradeSaveData(::CompoundTag& tag, ::Mob const& mob);

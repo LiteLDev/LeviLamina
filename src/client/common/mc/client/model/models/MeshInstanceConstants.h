@@ -14,33 +14,51 @@ class MeshInstanceConstants {
 public:
     // member variables
     // NOLINTBEGIN
-    ::ll::TypedStorage<4, 16, ::glm::vec4>            OVERLAY_COLOR;
-    ::ll::TypedStorage<4, 16, ::glm::vec4>            TILE_LIGHT_COLOR;
-    ::ll::TypedStorage<4, 8, ::glm::vec2>             TILE_LIGHT_INTENSITY;
-    ::ll::TypedStorage<4, 16, ::glm::vec4>            BLOCK_LIGHT_COLOR;
-    ::ll::TypedStorage<4, 16, ::glm::vec4>            CHANGE_COLOR;
-    ::ll::TypedStorage<4, 16, ::glm::vec4>            GLINT_COLOR;
-    ::ll::TypedStorage<4, 16, ::glm::vec4>            UV_ANIM;
-    ::ll::TypedStorage<4, 16, ::glm::vec4>            MULTIPLICATIVE_TINT_CHANGE_COLOR;
-    ::ll::TypedStorage<4, 8, ::glm::vec2>             UV_OFFSET;
-    ::ll::TypedStorage<4, 8, ::glm::vec2>             UV_ROTATION;
-    ::ll::TypedStorage<4, 8, ::glm::vec2>             UV_SCALE;
-    ::ll::TypedStorage<4, 192, ::mce::CameraMatrices> mCamera;
+    ::glm::vec4           OVERLAY_COLOR;
+    ::glm::vec4           TILE_LIGHT_COLOR;
+    ::glm::vec2           TILE_LIGHT_INTENSITY;
+    ::glm::vec4           BLOCK_LIGHT_COLOR;
+    ::glm::vec4           CHANGE_COLOR;
+    ::glm::vec4           GLINT_COLOR;
+    ::glm::vec4           UV_ANIM;
+    ::glm::vec4           MULTIPLICATIVE_TINT_CHANGE_COLOR;
+    ::glm::vec2           UV_OFFSET;
+    ::glm::vec2           UV_ROTATION;
+    ::glm::vec2           UV_SCALE;
+    ::mce::CameraMatrices mCamera;
     // NOLINTEND
-
-public:
-    // prevent constructor by default
-    MeshInstanceConstants();
 
 public:
     // member functions
     // NOLINTBEGIN
+#if defined(LL_PLAT_C)
+    MCNAPI MeshInstanceConstants(::MeshInstanceConstants&&);
+#endif
+
     MCNAPI explicit MeshInstanceConstants(::ScreenContext& screenContext);
+    // NOLINTEND
+
+public:
+    // prevent constructor by default
+    // NOLINTBEGIN
+#if defined(LL_PLAT_C)
+    MeshInstanceConstants& operator=(MeshInstanceConstants const&);
+    MeshInstanceConstants();
+    MeshInstanceConstants(MeshInstanceConstants const&);
+#endif
+
+#if defined(LL_PLAT_A)
+    MeshInstanceConstants();
+#endif
     // NOLINTEND
 
 public:
     // constructor thunks
     // NOLINTBEGIN
-    MCNAPI void* $ctor(::ScreenContext& screenContext);
+#if defined(LL_PLAT_C)
+    MCNAPI void* $constructor(::MeshInstanceConstants&&);
+#endif
+
+    MCNAPI void* $constructor(::ScreenContext& screenContext);
     // NOLINTEND
 };

@@ -6,16 +6,19 @@ struct JSCFunctionDataRecord {
 public:
     // member variables
     // NOLINTBEGIN
-    ::ll::UntypedStorage<8, 8> mUnk45d9bd;
-    ::ll::UntypedStorage<1, 1> mUnka4cb19;
-    ::ll::UntypedStorage<1, 1> mUnk2ab0cb;
-    ::ll::UntypedStorage<2, 2> mUnk1bff32;
-    ::ll::UntypedStorage<8, 0> mUnk8274f3;
+    ::ll::UntypedStorage<8, 8> mUnk90f525;
+    ::ll::UntypedStorage<1, 1> mUnk72cddc;
+    ::ll::UntypedStorage<1, 1> mUnkd6f576;
+    ::ll::UntypedStorage<2, 2> mUnkbaac8f;
+    alignas(8)::std::byte LL_PLATVAL_CA(mUnke769d4, mUnk5c5713)[];
     // NOLINTEND
 
 public:
     // prevent constructor by default
+    // NOLINTBEGIN
+#if !defined(LL_PLAT_A)
     JSCFunctionDataRecord& operator=(JSCFunctionDataRecord const&);
-    JSCFunctionDataRecord(JSCFunctionDataRecord const&);
     JSCFunctionDataRecord();
+#endif
+    // NOLINTEND
 };

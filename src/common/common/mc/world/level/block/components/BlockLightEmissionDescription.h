@@ -9,6 +9,9 @@
 // auto generated forward declare list
 // clang-format off
 class BlockComponentStorage;
+#if defined(LL_PLAT_A)
+class CerealSchemaUpgradeSet;
+#endif
 class CompoundTag;
 namespace cereal { struct ReflectionCtx; }
 // clang-format on
@@ -17,7 +20,7 @@ struct BlockLightEmissionDescription : public ::BlockComponentDescription {
 public:
     // member variables
     // NOLINTBEGIN
-    ::ll::TypedStorage<1, 1, ::Brightness> mLightEmission;
+    ::Brightness mLightEmission;
     // NOLINTEND
 
 public:
@@ -32,12 +35,18 @@ public:
     virtual ::std::unique_ptr<::CompoundTag> buildNetworkTag(::cereal::ReflectionCtx const& ctx) const /*override*/;
 
     virtual void initializeFromNetwork(::CompoundTag const& tag, ::cereal::ReflectionCtx const& ctx) /*override*/;
+
+    virtual ~BlockLightEmissionDescription() /*override*/ = default;
     // NOLINTEND
 
 public:
     // static functions
     // NOLINTBEGIN
     MCNAPI static void bindType(::cereal::ReflectionCtx& ctx);
+
+#if defined(LL_PLAT_A)
+    MCNAPI static void registerVersionUpgrades(::CerealSchemaUpgradeSet& schemaUpgrades);
+#endif
     // NOLINTEND
 
 public:
@@ -58,8 +67,6 @@ public:
     MCNAPI ::std::unique_ptr<::CompoundTag> $buildNetworkTag(::cereal::ReflectionCtx const& ctx) const;
 
     MCNAPI void $initializeFromNetwork(::CompoundTag const& tag, ::cereal::ReflectionCtx const& ctx);
-
-
     // NOLINTEND
 
 public:

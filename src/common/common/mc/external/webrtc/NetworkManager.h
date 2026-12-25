@@ -24,39 +24,34 @@ public:
     // clang-format on
 
     // NetworkManager inner types define
-    enum class EnumerationPermission : int {
-        Allowed = 0,
-        Blocked = 1,
+    enum class EnumerationPermission : LL_PLATVAL_CA(int, uint){
+        ENUMERATION_ALLOWED = 0,
+        ENUMERATION_BLOCKED = 1,
     };
 
     struct Stats {
     public:
         // member variables
         // NOLINTBEGIN
-        ::ll::UntypedStorage<4, 4> mUnk4807c6;
-        ::ll::UntypedStorage<4, 4> mUnk62b8b1;
+        ::ll::UntypedStorage<4, 4> mUnkf4bb05;
+        ::ll::UntypedStorage<4, 4> mUnk88ac15;
         // NOLINTEND
 
     public:
-        // prevent constructor by default
-        Stats& operator=(Stats const&);
-        Stats(Stats const&);
-        Stats();
+        // special member functions without symbols
+        // NOLINTBEGIN
+        Stats() = default;
+        // NOLINTEND
     };
 
 public:
     // member variables
     // NOLINTBEGIN
-    ::ll::UntypedStorage<8, 48> mUnk678bb0;
-    ::ll::UntypedStorage<8, 48> mUnk314146;
-    ::ll::UntypedStorage<8, 80> mUnk8cba27;
-    ::ll::UntypedStorage<8, 80> mUnke27867;
+    ::ll::UntypedStorage<8, LL_PLATVAL_CA(48, 56)> mUnkf5bb9f;
+    ::ll::UntypedStorage<8, LL_PLATVAL_CA(48, 56)> mUnk50807f;
+    ::ll::UntypedStorage<8, LL_PLATVAL_CA(80, 88)> LL_PLATVAL_CA(mUnkbf8a53, mUnkc54c89);
+    ::ll::UntypedStorage<8, LL_PLATVAL_CA(80, 88)> LL_PLATVAL_CA(mUnk3d2ecd, mUnk6c94f8);
     // NOLINTEND
-
-public:
-    // prevent constructor by default
-    NetworkManager& operator=(NetworkManager const&);
-    NetworkManager(NetworkManager const&);
 
 public:
     // virtual functions
@@ -75,11 +70,11 @@ public:
 
     virtual void DumpNetworks();
 
-    virtual bool GetDefaultLocalAddress(int family, ::webrtc::IPAddress* ipaddr) const /*override*/;
+    virtual bool GetDefaultLocalAddress(int, ::webrtc::IPAddress*) const /*override*/;
 
     virtual ::webrtc::MdnsResponderInterface* GetMdnsResponder() const /*override*/;
 
-    virtual void set_vpn_list(::std::vector<::webrtc::NetworkMask> const& vpn);
+    virtual void set_vpn_list(::std::vector<::webrtc::NetworkMask> const&);
 
     virtual ~NetworkManager() /*override*/ = default;
     // NOLINTEND
@@ -91,15 +86,22 @@ public:
     // NOLINTEND
 
 public:
+    // prevent constructor by default
+    // NOLINTBEGIN
+    NetworkManager& operator=(NetworkManager const&);
+    NetworkManager(NetworkManager const&);
+    // NOLINTEND
+
+public:
     // constructor thunks
     // NOLINTBEGIN
-    MCNAPI void* $ctor();
+    MCNAPI void* $constructor();
     // NOLINTEND
 
 public:
     // destructor thunk
     // NOLINTBEGIN
-    MCNAPI void $dtor();
+    MCNAPI void $destructor();
     // NOLINTEND
 
 public:
@@ -111,21 +113,25 @@ public:
 
     MCNAPI void $DumpNetworks();
 
-    MCNAPI bool $GetDefaultLocalAddress(int family, ::webrtc::IPAddress* ipaddr) const;
+    MCNAPI bool $GetDefaultLocalAddress(int, ::webrtc::IPAddress*) const;
 
     MCNAPI ::webrtc::MdnsResponderInterface* $GetMdnsResponder() const;
 
-    MCNAPI void $set_vpn_list(::std::vector<::webrtc::NetworkMask> const& vpn);
-
-
+    MCNAPI void $set_vpn_list(::std::vector<::webrtc::NetworkMask> const&);
     // NOLINTEND
 
 public:
     // vftables
     // NOLINTBEGIN
+#if !defined(LL_PLAT_A)
     MCNAPI static void** $vftableForDefaultLocalAddressProvider();
+#endif
 
     MCNAPI static void** $vftableForMdnsResponderProvider();
+
+#if defined(LL_PLAT_A)
+    MCNAPI static void** $vftable();
+#endif
     // NOLINTEND
 };
 

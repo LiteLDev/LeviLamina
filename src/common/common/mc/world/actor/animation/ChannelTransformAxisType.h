@@ -4,7 +4,7 @@
 
 enum class ChannelTransformAxisType : int {
     Uniform   = 0,
-    Xyz       = 1,
+    XYZ       = 1,
     Arbitrary = 2,
-    Count     = 3,
+    _Count    = 3,
 };

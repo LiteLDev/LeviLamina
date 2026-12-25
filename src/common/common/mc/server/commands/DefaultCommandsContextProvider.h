@@ -18,19 +18,13 @@ class DefaultCommandsContextProvider : public ::ICommandsContextProvider {
 public:
     // member variables
     // NOLINTBEGIN
-    ::ll::TypedStorage<8, 8, ::Minecraft&> mMinecraft;
+    ::Minecraft& mMinecraft;
     // NOLINTEND
-
-public:
-    // prevent constructor by default
-    DefaultCommandsContextProvider& operator=(DefaultCommandsContextProvider const&);
-    DefaultCommandsContextProvider(DefaultCommandsContextProvider const&);
-    DefaultCommandsContextProvider();
 
 public:
     // virtual functions
     // NOLINTBEGIN
-    virtual ~DefaultCommandsContextProvider() /*override*/ = default;
+    virtual ~DefaultCommandsContextProvider() /*override*/;
 
     virtual ::ILevel* getLevel() /*override*/;
 
@@ -42,6 +36,38 @@ public:
         ::std::string const& commandName,
         ::std::string const& commandString
     ) /*override*/;
+    // NOLINTEND
+
+public:
+    // member functions
+    // NOLINTBEGIN
+#if defined(LL_PLAT_A)
+    MCNAPI explicit DefaultCommandsContextProvider(::Minecraft& minecraft);
+#endif
+    // NOLINTEND
+
+public:
+    // special member functions without symbols
+    // NOLINTBEGIN
+#if !defined(LL_PLAT_A)
+    explicit DefaultCommandsContextProvider(::Minecraft& minecraft);
+#endif
+    // NOLINTEND
+
+public:
+    // prevent constructor by default
+    // NOLINTBEGIN
+    DefaultCommandsContextProvider& operator=(DefaultCommandsContextProvider const&);
+    DefaultCommandsContextProvider();
+    DefaultCommandsContextProvider(DefaultCommandsContextProvider const&);
+    // NOLINTEND
+
+public:
+    // constructor thunks
+    // NOLINTBEGIN
+#if defined(LL_PLAT_A)
+    MCNAPI void* $constructor(::Minecraft& minecraft);
+#endif
     // NOLINTEND
 
 public:
@@ -57,8 +83,6 @@ public:
         ::std::string const& commandName,
         ::std::string const& commandString
     );
-
-
     // NOLINTEND
 
 public:

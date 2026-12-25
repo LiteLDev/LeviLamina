@@ -4,6 +4,9 @@
 
 // auto generated inclusion list
 #include "mc/world/Direction.h"
+#if defined(LL_PLAT_A)
+#include "mc/world/level/block/BlockType.h"
+#endif
 #include "mc/world/level/block/DiodeBlock.h"
 
 // auto generated forward declare list
@@ -12,21 +15,19 @@ class Block;
 class BlockActor;
 class BlockPos;
 class BlockSource;
+#if !defined(LL_PLAT_A)
 class BlockType;
+#endif
 class ItemInstance;
-struct BlockAnimateTickData;
 namespace BlockEvents { class BlockPlaceEvent; }
 namespace BlockEvents { class BlockPlayerInteractEvent; }
 namespace BlockEvents { class BlockQueuedTickEvent; }
 namespace BlockEvents { class BlockRedstoneUpdateEvent; }
 namespace BlockEvents { class BlockStateChangeEvent; }
+struct BlockAnimateTickData;
 // clang-format on
 
 class RepeaterBlock : public ::DiodeBlock {
-public:
-    // prevent constructor by default
-    RepeaterBlock();
-
 public:
     // virtual functions
     // NOLINTBEGIN
@@ -64,6 +65,8 @@ public:
     virtual ::Block const* getOffBlock(::Block const* block) const /*override*/;
 
     virtual bool isAlternateInput(::Block const& block) const /*override*/;
+
+    virtual ~RepeaterBlock() /*override*/ = default;
     // NOLINTEND
 
 public:
@@ -79,9 +82,25 @@ public:
 
     MCNAPI void tick(::BlockEvents::BlockQueuedTickEvent& eventData) const;
 
-    MCNAPI void updateDelay(::BlockSource& region, ::BlockPos const& pos, bool doIncrement) const;
-
     MCNAPI void use(::BlockEvents::BlockPlayerInteractEvent& eventData) const;
+
+#if defined(LL_PLAT_A)
+    MCNAPI void updateDelay(::BlockSource& region, ::BlockPos const& pos, bool doIncrement) const;
+#endif
+    // NOLINTEND
+
+public:
+    // prevent constructor by default
+    // NOLINTBEGIN
+    RepeaterBlock();
+    // NOLINTEND
+
+public:
+    // static functions
+    // NOLINTBEGIN
+#if !defined(LL_PLAT_A)
+    MCNAPI static void updateDelay(::BlockSource& region, ::BlockPos const& pos, bool doIncrement);
+#endif
     // NOLINTEND
 
 public:
@@ -89,19 +108,13 @@ public:
     // NOLINTBEGIN
     MCNAPI static ::std::add_lvalue_reference_t<int const[4]> DELAYS();
 
-#ifdef LL_PLAT_S
     MCNAPI static ::std::add_lvalue_reference_t<float const[4]> DELAY_RENDER_OFFSETS();
-#endif
-
-#ifdef LL_PLAT_C
-    MCNAPI static ::std::add_lvalue_reference_t<float const[]> DELAY_RENDER_OFFSETS();
-#endif
     // NOLINTEND
 
 public:
     // constructor thunks
     // NOLINTBEGIN
-    MCNAPI void* $ctor(::std::string const& nameId, int id, bool on);
+    MCNAPI void* $constructor(::std::string const& nameId, int id, bool on);
     // NOLINTEND
 
 public:
@@ -139,8 +152,6 @@ public:
     MCNAPI ::Block const* $getOffBlock(::Block const* block) const;
 
     MCNAPI bool $isAlternateInput(::Block const& block) const;
-
-
     // NOLINTEND
 
 public:

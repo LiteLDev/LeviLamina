@@ -21,20 +21,15 @@ class ReceivedGiftQuery : public ::OreUI::QueryBase<::OreUI::ReceivedGiftQuery> 
 public:
     // member variables
     // NOLINTBEGIN
-    ::ll::TypedStorage<8, 176, ::OreUI::Property<::Marketplace::ReceivedGiftStatus, ::Marketplace::ReceivedGiftStatus>>
-                                                                                               mGiftStatus;
-    ::ll::TypedStorage<8, 24, ::Bedrock::NonOwnerPointer<::Marketplace::ReceivedGiftsManager>> mReceivedGiftsManager;
-    ::ll::TypedStorage<8, 16, ::Bedrock::PubSub::Subscription>                                 mGiftChangedSubscription;
+    ::OreUI::Property<::Marketplace::ReceivedGiftStatus, ::Marketplace::ReceivedGiftStatus> mGiftStatus;
+    ::Bedrock::NonOwnerPointer<::Marketplace::ReceivedGiftsManager>                         mReceivedGiftsManager;
+    ::Bedrock::PubSub::Subscription                                                         mGiftChangedSubscription;
     // NOLINTEND
-
-public:
-    // prevent constructor by default
-    ReceivedGiftQuery();
 
 public:
     // virtual functions
     // NOLINTBEGIN
-    virtual ~ReceivedGiftQuery() /*override*/ = default;
+    virtual ~ReceivedGiftQuery() /*override*/;
     // NOLINTEND
 
 public:
@@ -44,9 +39,33 @@ public:
     // NOLINTEND
 
 public:
+    // prevent constructor by default
+    // NOLINTBEGIN
+    ReceivedGiftQuery();
+    // NOLINTEND
+
+public:
     // constructor thunks
     // NOLINTBEGIN
-    MCNAPI void* $ctor(::OreUI::GameDependencies const& game, ::std::string const& giftId);
+    MCNAPI void* $constructor(::OreUI::GameDependencies const& game, ::std::string const& giftId);
+    // NOLINTEND
+
+public:
+    // destructor thunk
+    // NOLINTBEGIN
+#if defined(LL_PLAT_A)
+    MCNAPI void $destructor();
+#endif
+    // NOLINTEND
+
+public:
+    // vftables
+    // NOLINTBEGIN
+#if defined(LL_PLAT_A)
+    MCNAPI static void** $vftable();
+
+    MCNAPI static void** $vftableForPropertyObject();
+#endif
     // NOLINTEND
 };
 

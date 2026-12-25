@@ -10,6 +10,7 @@ class Vec3;
 // clang-format on
 
 namespace ActorTransform {
+
 // functions
 // NOLINTBEGIN
 MCNAPI ::Vec2 const& getRenderRotation(::EntityContext const& entity);
@@ -18,7 +19,7 @@ MCNAPI void initializeActor(::EntityContext& entity);
 
 MCNAPI void setRenderPosition(::EntityContext& entity, ::Vec3 const& newRenderPos);
 
-#ifdef LL_PLAT_C
+#if !defined(LL_PLAT_S)
 MCNAPI void setRenderRotation(::EntityContext& entity, ::Vec2 const& newRenderRot);
 #endif
 // NOLINTEND

@@ -9,46 +9,98 @@ struct TouchTextButtonBinding {
 public:
     // member variables
     // NOLINTBEGIN
-    ::ll::TypedStorage<8, 32, ::std::string>  buttonName;
-    ::ll::TypedStorage<4, 4, uint>            pointBindingName;
-    ::ll::TypedStorage<4, 4, uint>            areaBindingName;
-    ::ll::TypedStorage<4, 4, uint>            conditionBindingName;
-    ::ll::TypedStorage<4, 4, uint>            opacityBindingName;
-    ::ll::TypedStorage<4, 4, uint>            labelBindingName;
-    ::ll::TypedStorage<4, 32, ::ButtonColors> buttonColors;
-    ::ll::TypedStorage<4, 4, int>             imageU;
-    ::ll::TypedStorage<4, 4, int>             imageV;
-    ::ll::TypedStorage<4, 4, int>             uvWidth;
-    ::ll::TypedStorage<4, 4, int>             uvHeight;
-    ::ll::TypedStorage<1, 1, bool>            passThrough;
-    ::ll::TypedStorage<4, 4, int>             touchStateRequirement;
-    ::ll::TypedStorage<1, 1, bool>            extendButtonPressOutsideUntilReleased;
-    ::ll::TypedStorage<8, 32, ::std::string>  iconPath;
-    ::ll::TypedStorage<8, 32, ::std::string>  pressedIconPath;
+    ::std::string  buttonName;
+    uint           pointBindingName;
+    uint           areaBindingName;
+    uint           conditionBindingName;
+    uint           opacityBindingName;
+    uint           labelBindingName;
+    ::ButtonColors buttonColors;
+    int            imageU;
+    int            imageV;
+    int            uvWidth;
+    int            uvHeight;
+    bool           passThrough;
+    int            touchStateRequirement;
+    bool           extendButtonPressOutsideUntilReleased;
+    ::std::string  iconPath;
+    ::std::string  pressedIconPath;
     // NOLINTEND
-
-public:
-    // prevent constructor by default
-    TouchTextButtonBinding& operator=(TouchTextButtonBinding const&);
-    TouchTextButtonBinding();
 
 public:
     // member functions
     // NOLINTBEGIN
     MCNAPI TouchTextButtonBinding(::TouchTextButtonBinding const&);
 
+#if defined(LL_PLAT_C)
     MCNAPI ~TouchTextButtonBinding();
+
+    MCNAPI ::TouchTextButtonBinding& operator=(::TouchTextButtonBinding const&);
+#endif
+    // NOLINTEND
+
+public:
+    // special member functions without symbols
+    // NOLINTBEGIN
+    TouchTextButtonBinding(
+        ::std::string const&,
+        uint,
+        uint,
+        uint,
+        uint,
+        uint,
+        ::std::string const&,
+        ::std::string const&,
+        ::ButtonColors const&,
+        int,
+        int,
+        bool,
+        int,
+        bool
+    );
+
+    TouchTextButtonBinding(
+        ::std::string const&,
+        uint,
+        uint,
+        uint,
+        uint,
+        uint,
+        ::ButtonColors const&,
+        int,
+        int,
+        int,
+        int,
+        bool,
+        int,
+        bool
+    );
+    // NOLINTEND
+
+public:
+    // prevent constructor by default
+    // NOLINTBEGIN
+#if defined(LL_PLAT_C)
+    TouchTextButtonBinding();
+#endif
+
+#if defined(LL_PLAT_A)
+    TouchTextButtonBinding& operator=(TouchTextButtonBinding const&);
+    TouchTextButtonBinding();
+#endif
     // NOLINTEND
 
 public:
     // constructor thunks
     // NOLINTBEGIN
-    MCNAPI void* $ctor(::TouchTextButtonBinding const&);
+    MCNAPI void* $constructor(::TouchTextButtonBinding const&);
     // NOLINTEND
 
 public:
     // destructor thunk
     // NOLINTBEGIN
-    MCNAPI void $dtor();
+#if defined(LL_PLAT_C)
+    MCNAPI void $destructor();
+#endif
     // NOLINTEND
 };

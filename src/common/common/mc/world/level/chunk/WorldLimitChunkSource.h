@@ -18,17 +18,13 @@ class WorldLimitChunkSource : public ::ChunkSource {
 public:
     // member variables
     // NOLINTBEGIN
-    ::ll::TypedStorage<4, 48, ::Bounds> mLimitArea;
+    ::Bounds mLimitArea;
     // NOLINTEND
-
-public:
-    // prevent constructor by default
-    WorldLimitChunkSource();
 
 public:
     // virtual functions
     // NOLINTBEGIN
-    virtual ~WorldLimitChunkSource() /*override*/ = default;
+    virtual ~WorldLimitChunkSource() /*override*/;
 
     virtual ::std::shared_ptr<::LevelChunk>
     createNewChunk(::ChunkPos const& cp, ::ChunkSource::LoadMode lm, bool readOnly) /*override*/;
@@ -50,9 +46,23 @@ public:
     // NOLINTEND
 
 public:
+    // prevent constructor by default
+    // NOLINTBEGIN
+    WorldLimitChunkSource();
+    // NOLINTEND
+
+public:
     // constructor thunks
     // NOLINTBEGIN
-    MCNAPI void* $ctor(::std::unique_ptr<::ChunkSource> storage, ::BlockPos const& center, int width, int depth);
+    MCNAPI void* $constructor(::std::unique_ptr<::ChunkSource> storage, ::BlockPos const& center, int width, int depth);
+    // NOLINTEND
+
+public:
+    // destructor thunk
+    // NOLINTBEGIN
+#if defined(LL_PLAT_A)
+    MCNAPI void $destructor();
+#endif
     // NOLINTEND
 
 public:
@@ -68,7 +78,13 @@ public:
     MCNAPI bool $canCreateViews() const;
 
     MCNAPI ::std::unordered_map<::ChunkPos, ::std::weak_ptr<::LevelChunk>> const* $getChunkMap() const;
+    // NOLINTEND
 
-
+public:
+    // vftables
+    // NOLINTBEGIN
+#if defined(LL_PLAT_A)
+    MCNAPI static void** $vftable();
+#endif
     // NOLINTEND
 };

@@ -2,8 +2,10 @@
 
 #include "mc/_HeaderOutputPredefine.h"
 
-// auto generated inclusion list
-#include "mc/world/level/DividedPos2d.h"
+// auto generated forward declare list
+// clang-format off
+template <uint T0> class DividedPos2d;
+// clang-format on
 
 class IPreliminarySurfaceProvider {
 public:

@@ -17,21 +17,59 @@ struct ContentItem : public ::Bedrock::EnableNonOwnerReferences {
 public:
     // member variables
     // NOLINTBEGIN
-    ::ll::TypedStorage<8, 8, uint64>            mId;
-    ::ll::TypedStorage<8, 32, ::std::string>    mName;
-    ::ll::TypedStorage<8, 32, ::std::string>    mDescription;
-    ::ll::TypedStorage<8, 8, uint64>            mSize;
-    ::ll::TypedStorage<1, 1, bool>              mIsDescriptionExpanded;
-    ::ll::TypedStorage<8, 8, ::ContentType>     mType;
-    ::ll::TypedStorage<8, 8, ::ContentItemType> mItemType;
-    ::ll::TypedStorage<8, 8, ::ContentFlags>    mFlags;
-    ::ll::TypedStorage<8, 8, ::ContentSource*>  mSource;
+    uint64            mId;
+    ::std::string     mName;
+    ::std::string     mDescription;
+    uint64            mSize;
+    bool              mIsDescriptionExpanded;
+    ::ContentType     mType;
+    ::ContentItemType mItemType;
+    ::ContentFlags    mFlags;
+    ::ContentSource*  mSource;
     // NOLINTEND
 
 public:
     // virtual functions
     // NOLINTBEGIN
-    virtual ~ContentItem() /*override*/ = default;
+    virtual ~ContentItem() /*override*/;
+    // NOLINTEND
+
+public:
+    // member functions
+    // NOLINTBEGIN
+#if defined(LL_PLAT_A)
+    MCNAPI ContentItem(::ContentSource* src, ::ContentItemType type);
+
+    MCNAPI void toggleIsDescriptionExpanded();
+#endif
+    // NOLINTEND
+
+public:
+    // special member functions without symbols
+    // NOLINTBEGIN
+#if defined(LL_PLAT_C)
+    ContentItem(::ContentSource* src, ::ContentItemType type);
+#endif
+    // NOLINTEND
+
+public:
+    // prevent constructor by default
+    // NOLINTBEGIN
+    ContentItem();
+    // NOLINTEND
+
+public:
+    // constructor thunks
+    // NOLINTBEGIN
+#if defined(LL_PLAT_A)
+    MCNAPI void* $constructor(::ContentSource* src, ::ContentItemType type);
+#endif
+    // NOLINTEND
+
+public:
+    // destructor thunk
+    // NOLINTBEGIN
+    MCNAPI void $destructor();
     // NOLINTEND
 
 public:

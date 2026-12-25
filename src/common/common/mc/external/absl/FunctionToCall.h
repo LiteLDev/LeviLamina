@@ -4,9 +4,9 @@
 
 namespace absl::internal_any_invocable {
 
-enum class FunctionToCall : uchar {
-    RelocateFromTo = 0,
-    Dispose        = 1,
+enum class FunctionToCall : bool {
+    relocate_from_to = 0,
+    dispose          = 1,
 };
 
 }

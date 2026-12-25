@@ -16,7 +16,13 @@ struct TagsBiomeJsonComponent : public ::SharedTypes::v1_20_60::IBiomeJsonCompon
 public:
     // member variables
     // NOLINTBEGIN
-    ::ll::TypedStorage<8, 24, ::std::vector<::std::string>> mTags;
+    ::std::vector<::std::string> mTags;
+    // NOLINTEND
+
+public:
+    // virtual functions
+    // NOLINTBEGIN
+    virtual ~TagsBiomeJsonComponent() /*override*/ = default;
     // NOLINTEND
 
 public:
@@ -29,6 +35,14 @@ public:
     // static variables
     // NOLINTBEGIN
     MCNAPI static ::std::add_lvalue_reference_t<char const[]> SCHEMA_NAME();
+    // NOLINTEND
+
+public:
+    // destructor thunk
+    // NOLINTBEGIN
+#if defined(LL_PLAT_A)
+    MCNAPI void $destructor();
+#endif
     // NOLINTEND
 
 public:

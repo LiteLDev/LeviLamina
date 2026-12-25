@@ -4,6 +4,9 @@
 
 // auto generated inclusion list
 #include "mc/client/renderer/block/tessellation_pipeline/client_block_pipeline/Step.h"
+#if defined(LL_PLAT_C)
+#include "mc/world/level/SubChunkPos.h"
+#endif
 
 // auto generated forward declare list
 // clang-format off
@@ -18,12 +21,22 @@ public:
     // virtual functions
     // NOLINTBEGIN
     virtual ::ClientBlockPipeline::StepResult run(::ClientBlockPipeline::Inputs const& inputs) const /*override*/;
+
+    virtual ~FlatLightBakingStep() /*override*/ = default;
     // NOLINTEND
 
 public:
     // virtual function thunks
     // NOLINTBEGIN
     MCNAPI ::ClientBlockPipeline::StepResult $run(::ClientBlockPipeline::Inputs const& inputs) const;
+    // NOLINTEND
+
+public:
+    // vftables
+    // NOLINTBEGIN
+#if defined(LL_PLAT_A)
+    MCNAPI static void** $vftable();
+#endif
     // NOLINTEND
 };
 

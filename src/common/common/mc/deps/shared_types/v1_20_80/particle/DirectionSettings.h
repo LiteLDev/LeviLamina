@@ -18,9 +18,36 @@ public:
 public:
     // member variables
     // NOLINTBEGIN
-    ::ll::TypedStorage<4, 4, ::SharedTypes::v1_20_80::DirectionSettings::Mode>         mMode;
-    ::ll::TypedStorage<8, 144, ::std::array<::SharedTypes::Legacy::ExpressionNode, 3>> mCustomDirectionExpr;
-    ::ll::TypedStorage<4, 4, float>                                                    mMinSpeedThreshold;
+    ::SharedTypes::v1_20_80::DirectionSettings::Mode       mMode;
+    ::std::array<::SharedTypes::Legacy::ExpressionNode, 3> mCustomDirectionExpr;
+    float                                                  mMinSpeedThreshold;
+    // NOLINTEND
+
+public:
+    // member functions
+    // NOLINTBEGIN
+#if defined(LL_PLAT_A)
+    MCNAPI ~DirectionSettings();
+
+    MCNAPI ::SharedTypes::v1_20_80::DirectionSettings& operator=(::SharedTypes::v1_20_80::DirectionSettings const&);
+#endif
+    // NOLINTEND
+
+public:
+    // prevent constructor by default
+    // NOLINTBEGIN
+#if defined(LL_PLAT_A)
+    DirectionSettings();
+    DirectionSettings(DirectionSettings const&);
+#endif
+    // NOLINTEND
+
+public:
+    // destructor thunk
+    // NOLINTBEGIN
+#if defined(LL_PLAT_A)
+    MCNAPI void $destructor();
+#endif
     // NOLINTEND
 };
 

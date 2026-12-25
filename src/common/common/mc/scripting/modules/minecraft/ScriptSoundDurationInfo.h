@@ -14,7 +14,29 @@ class ScriptSoundDurationInfo {
 public:
     // member variables
     // NOLINTBEGIN
-    ::ll::TypedStorage<8, 16, ::std::shared_ptr<::ServerSoundInstance>> mSoundInstance;
+    ::std::shared_ptr<::ServerSoundInstance> mSoundInstance;
+    // NOLINTEND
+
+public:
+    // member functions
+    // NOLINTBEGIN
+#if defined(LL_PLAT_A)
+    MCNAPI float getDuration() const;
+
+    MCNAPI float getPlaybackPosition() const;
+#endif
+    // NOLINTEND
+
+public:
+    // special member functions without symbols
+    // NOLINTBEGIN
+    explicit ScriptSoundDurationInfo(::std::shared_ptr<::ServerSoundInstance>);
+    // NOLINTEND
+
+public:
+    // prevent constructor by default
+    // NOLINTBEGIN
+    ScriptSoundDurationInfo();
     // NOLINTEND
 
 public:

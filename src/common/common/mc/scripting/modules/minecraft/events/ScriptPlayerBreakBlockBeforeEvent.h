@@ -24,25 +24,14 @@ struct ScriptPlayerBreakBlockBeforeEvent : public ::ScriptModuleMinecraft::Scrip
 public:
     // member variables
     // NOLINTBEGIN
-    ::ll::TypedStorage<8, 32, ::Scripting::StrongTypedObjectHandle<::ScriptModuleMinecraft::ScriptPlayer>> mPlayer;
-    ::ll::TypedStorage<
-        8,
-        40,
-        ::std::optional<::Scripting::StrongTypedObjectHandle<::ScriptModuleMinecraft::ScriptItemStack>>>
-                                   mItem;
-    ::ll::TypedStorage<1, 1, bool> mCancel;
+    ::Scripting::StrongTypedObjectHandle<::ScriptModuleMinecraft::ScriptPlayer>                     mPlayer;
+    ::std::optional<::Scripting::StrongTypedObjectHandle<::ScriptModuleMinecraft::ScriptItemStack>> mItem;
+    bool                                                                                            mCancel;
     // NOLINTEND
-
-public:
-    // prevent constructor by default
-    ScriptPlayerBreakBlockBeforeEvent& operator=(ScriptPlayerBreakBlockBeforeEvent const&);
-    ScriptPlayerBreakBlockBeforeEvent();
 
 public:
     // member functions
     // NOLINTBEGIN
-    MCNAPI ScriptPlayerBreakBlockBeforeEvent(::ScriptModuleMinecraft::ScriptPlayerBreakBlockBeforeEvent const&);
-
     MCNAPI ScriptPlayerBreakBlockBeforeEvent(
         ::Player const&                       player,
         ::Dimension&                          dimension,
@@ -50,6 +39,19 @@ public:
         ::ItemStackBase const&                item,
         ::Scripting::WeakLifetimeScope const& scope
     );
+
+    MCNAPI ScriptPlayerBreakBlockBeforeEvent(::ScriptModuleMinecraft::ScriptPlayerBreakBlockBeforeEvent const&);
+
+#if defined(LL_PLAT_A)
+    MCNAPI ScriptPlayerBreakBlockBeforeEvent(::ScriptModuleMinecraft::ScriptPlayerBreakBlockBeforeEvent&&);
+#endif
+    // NOLINTEND
+
+public:
+    // prevent constructor by default
+    // NOLINTBEGIN
+    ScriptPlayerBreakBlockBeforeEvent& operator=(ScriptPlayerBreakBlockBeforeEvent const&);
+    ScriptPlayerBreakBlockBeforeEvent();
     // NOLINTEND
 
 public:
@@ -61,15 +63,19 @@ public:
 public:
     // constructor thunks
     // NOLINTBEGIN
-    MCNAPI void* $ctor(::ScriptModuleMinecraft::ScriptPlayerBreakBlockBeforeEvent const&);
-
-    MCNAPI void* $ctor(
+    MCNAPI void* $constructor(
         ::Player const&                       player,
         ::Dimension&                          dimension,
         ::BlockPos const&                     pos,
         ::ItemStackBase const&                item,
         ::Scripting::WeakLifetimeScope const& scope
     );
+
+    MCNAPI void* $constructor(::ScriptModuleMinecraft::ScriptPlayerBreakBlockBeforeEvent const&);
+
+#if defined(LL_PLAT_A)
+    MCNAPI void* $constructor(::ScriptModuleMinecraft::ScriptPlayerBreakBlockBeforeEvent&&);
+#endif
     // NOLINTEND
 };
 

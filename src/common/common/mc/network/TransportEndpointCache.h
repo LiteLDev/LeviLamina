@@ -13,16 +13,15 @@ public:
 public:
     // member variables
     // NOLINTBEGIN
-    ::ll::TypedStorage<8, 72, ::Core::Cache<::std::string, ::std::string const, ::std::shared_ptr<::std::string const>>>
-        mEndpoints;
+    ::Core::Cache<::std::string, ::std::string const, ::std::shared_ptr<::std::string const>> mEndpoints;
     // NOLINTEND
 
 public:
     // member functions
     // NOLINTBEGIN
-    MCAPI ::std::vector<::std::string> getProbeUrls(::std::string const& host, int port) const;
+    LL_PLATVAL_CA(MCAPI, MCNAPI)::std::vector<::std::string> getProbeUrls(::std::string const& host, int port) const;
 
-    MCAPI void remember(::std::string const& host, int port, ::std::string const& url);
+    LL_PLATVAL_CA(MCAPI, MCNAPI) void remember(::std::string const& host, int port, ::std::string const& url);
     // NOLINTEND
 
 public:

@@ -12,8 +12,8 @@ struct PreBiome {
 public:
     // member variables
     // NOLINTBEGIN
-    ::ll::TypedStorage<1, 1, ::OperationNodeValues::Terrain> mTerrain;
-    ::ll::TypedStorage<1, 1, ::BiomeTemperatureCategory>     mTemperature;
+    ::OperationNodeValues::Terrain mTerrain;
+    ::BiomeTemperatureCategory     mTemperature;
     // NOLINTEND
 };
 

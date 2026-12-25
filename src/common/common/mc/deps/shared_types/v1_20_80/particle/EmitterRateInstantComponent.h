@@ -17,13 +17,15 @@ struct EmitterRateInstantComponent : public ::SharedTypes::v1_20_80::ParticleEff
 public:
     // member variables
     // NOLINTBEGIN
-    ::ll::TypedStorage<8, 48, ::SharedTypes::Legacy::ExpressionNode> mNumberOfParticlesToEmitExpr;
+    ::SharedTypes::Legacy::ExpressionNode mNumberOfParticlesToEmitExpr;
     // NOLINTEND
 
 public:
     // virtual functions
     // NOLINTBEGIN
     virtual ::HashedString const& getIdentifier() const /*override*/;
+
+    virtual ~EmitterRateInstantComponent() /*override*/ = default;
     // NOLINTEND
 
 public:
@@ -33,17 +35,25 @@ public:
     // NOLINTEND
 
 public:
+    // destructor thunk
+    // NOLINTBEGIN
+#if !defined(LL_PLAT_S)
+    MCNAPI void $destructor();
+#endif
+    // NOLINTEND
+
+public:
     // virtual function thunks
     // NOLINTBEGIN
     MCNAPI ::HashedString const& $getIdentifier() const;
-
-
     // NOLINTEND
 
 public:
     // vftables
     // NOLINTBEGIN
+#if !defined(LL_PLAT_S)
     MCNAPI static void** $vftable();
+#endif
     // NOLINTEND
 };
 

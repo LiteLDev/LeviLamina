@@ -9,18 +9,14 @@ struct TargetPoint {
 public:
     // member variables
     // NOLINTBEGIN
-    ::ll::TypedStorage<8, 8, int64 const>                        mTemperature;
-    ::ll::TypedStorage<8, 8, int64 const>                        mHumidity;
-    ::ll::TypedStorage<8, 8, int64 const>                        mContinentalness;
-    ::ll::TypedStorage<8, 8, int64 const>                        mErosion;
-    ::ll::TypedStorage<8, 8, int64 const>                        mDepth;
-    ::ll::TypedStorage<8, 8, int64 const>                        mWeirdness;
-    ::ll::TypedStorage<8, 56, ::ClimateUtils::TargetSpace const> mTargetSpace;
+    int64 const                       mTemperature;
+    int64 const                       mHumidity;
+    int64 const                       mContinentalness;
+    int64 const                       mErosion;
+    int64 const                       mDepth;
+    int64 const                       mWeirdness;
+    ::ClimateUtils::TargetSpace const mTargetSpace;
     // NOLINTEND
-
-public:
-    // prevent constructor by default
-    TargetPoint();
 
 public:
     // member functions
@@ -30,9 +26,15 @@ public:
     // NOLINTEND
 
 public:
+    // prevent constructor by default
+    // NOLINTBEGIN
+    TargetPoint();
+    // NOLINTEND
+
+public:
     // constructor thunks
     // NOLINTBEGIN
     MCNAPI void*
-    $ctor(float temperature, float humidity, float continentalness, float erosion, float depth, float weirdness);
+    $constructor(float temperature, float humidity, float continentalness, float erosion, float depth, float weirdness);
     // NOLINTEND
 };

@@ -30,34 +30,27 @@ class ToastScreenController : public ::MinecraftScreenController, public ::IToas
 public:
     // member variables
     // NOLINTBEGIN
-    ::ll::TypedStorage<1, 1, bool>                                           mVerifiedCreateCallback;
-    ::ll::TypedStorage<1, 1, bool>                                           mSplitscreenJoinPopupActive;
-    ::ll::TypedStorage<1, 1, bool>                                           mMatchmakingTouchExpanded;
-    ::ll::TypedStorage<4, 4, int>                                            mMatchmakingElapsedSeconds;
-    ::ll::TypedStorage<4, 4, float>                                          mPopupVerticalAnchor;
-    ::ll::TypedStorage<4, 4, ::ui::DirtyFlag>                                mDirty;
-    ::ll::TypedStorage<8, 16, ::std::weak_ptr<::PerfTurtleScreenController>> mPerfTurtleScreenController;
-    ::ll::TypedStorage<8, 16, ::std::shared_ptr<::PartySystemSubController>> mPartySystemController;
-    ::ll::TypedStorage<8, 16, ::std::shared_ptr<::PlayerMessagingToastSubController>>
-                                                                                   mPlayerMessagingToastSubController;
-    ::ll::TypedStorage<8, 8, ::PersonaRepository&>                                 mPersonaRepository;
-    ::ll::TypedStorage<8, 8, ::IOptionRegistry&>                                   mOptions;
-    ::ll::TypedStorage<8, 24, ::Bedrock::NonOwnerPointer<::ToastManager>>          mToastManager;
-    ::ll::TypedStorage<8, 24, ::Bedrock::NonOwnerPointer<::MatchmakingQueueState>> mMatchmakingQueueState;
-    ::ll::TypedStorage<8, 24, ::Bedrock::NonOwnerPointer<::MatchmakingRequestSender>> mMatchmakingRequestSender;
-    ::ll::TypedStorage<8, 384, ::std::optional<::ToastMessage>>                       mToastMessage;
+    bool                                                   mVerifiedCreateCallback;
+    bool                                                   mSplitscreenJoinPopupActive;
+    bool                                                   mMatchmakingTouchExpanded;
+    int                                                    mMatchmakingElapsedSeconds;
+    float                                                  mPopupVerticalAnchor;
+    ::ui::DirtyFlag                                        mDirty;
+    ::std::weak_ptr<::PerfTurtleScreenController>          mPerfTurtleScreenController;
+    ::std::shared_ptr<::PartySystemSubController>          mPartySystemController;
+    ::std::shared_ptr<::PlayerMessagingToastSubController> mPlayerMessagingToastSubController;
+    ::PersonaRepository&                                   mPersonaRepository;
+    ::IOptionRegistry&                                     mOptions;
+    ::Bedrock::NonOwnerPointer<::ToastManager>             mToastManager;
+    ::Bedrock::NonOwnerPointer<::MatchmakingQueueState>    mMatchmakingQueueState;
+    ::Bedrock::NonOwnerPointer<::MatchmakingRequestSender> mMatchmakingRequestSender;
+    ::std::optional<::ToastMessage>                        mToastMessage;
     // NOLINTEND
-
-public:
-    // prevent constructor by default
-    ToastScreenController& operator=(ToastScreenController const&);
-    ToastScreenController(ToastScreenController const&);
-    ToastScreenController();
 
 public:
     // virtual functions
     // NOLINTBEGIN
-    virtual ~ToastScreenController() /*override*/ = default;
+    virtual ~ToastScreenController() /*override*/;
 
     virtual ::ui::DirtyFlag tick() /*override*/;
 
@@ -91,9 +84,17 @@ public:
     // NOLINTEND
 
 public:
+    // prevent constructor by default
+    // NOLINTBEGIN
+    ToastScreenController& operator=(ToastScreenController const&);
+    ToastScreenController();
+    ToastScreenController(ToastScreenController const&);
+    // NOLINTEND
+
+public:
     // constructor thunks
     // NOLINTBEGIN
-    MCNAPI void* $ctor(
+    MCNAPI void* $constructor(
         ::std::shared_ptr<::MinecraftScreenModel>                        model,
         ::PersonaRepository&                                             personaRepository,
         ::IOptionRegistry&                                               Options,
@@ -102,6 +103,14 @@ public:
         ::Bedrock::NotNullNonOwnerPtr<::MatchmakingRequestSender> const& matchmakingRequestSender,
         ::Bedrock::NonOwnerPointer<::Parties::PartySystem>               partySystem
     );
+    // NOLINTEND
+
+public:
+    // destructor thunk
+    // NOLINTBEGIN
+#if defined(LL_PLAT_A)
+    MCNAPI void $destructor();
+#endif
     // NOLINTEND
 
 public:
@@ -118,5 +127,17 @@ public:
     MCNAPI void $removeToast();
 
     MCNAPI void $refreshToast();
+    // NOLINTEND
+
+public:
+    // vftables
+    // NOLINTBEGIN
+#if defined(LL_PLAT_A)
+    MCNAPI static void** $vftable();
+
+    MCNAPI static void** $vftableForEnableNonOwnerReferences();
+
+    MCNAPI static void** $vftableForIToastListener();
+#endif
     // NOLINTEND
 };

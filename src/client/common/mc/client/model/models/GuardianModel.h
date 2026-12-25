@@ -19,19 +19,15 @@ class GuardianModel : public ::Model {
 public:
     // member variables
     // NOLINTBEGIN
-    ::ll::TypedStorage<8, 16, ::mce::MaterialPtr> mDefaultMaterial;
-    ::ll::TypedStorage<8, 576, ::ModelPart>       mHead;
-    ::ll::TypedStorage<8, 576, ::ModelPart>       mEye;
-    ::ll::TypedStorage<8, 576, ::ModelPart>       mTailPart0;
-    ::ll::TypedStorage<8, 576, ::ModelPart>       mTailPart1;
-    ::ll::TypedStorage<8, 576, ::ModelPart>       mTailPart2;
-    ::ll::TypedStorage<8, 6912, ::ModelPart[12]>  mSpikeParts;
-    ::ll::TypedStorage<4, 144, ::Vec3[12]>        mSpikePositions;
+    ::mce::MaterialPtr mDefaultMaterial;
+    ::ModelPart        mHead;
+    ::ModelPart        mEye;
+    ::ModelPart        mTailPart0;
+    ::ModelPart        mTailPart1;
+    ::ModelPart        mTailPart2;
+    ::ModelPart        mSpikeParts[12];
+    ::Vec3             mSpikePositions[12];
     // NOLINTEND
-
-public:
-    // prevent constructor by default
-    GuardianModel();
 
 public:
     // virtual functions
@@ -48,18 +44,54 @@ public:
     ) /*override*/;
 
     virtual void setupAnim(::Actor& entity, float time, float r, float bob, float yRot, float xRot, float scale);
+
+    virtual ~GuardianModel() /*override*/ = default;
     // NOLINTEND
 
 public:
     // member functions
     // NOLINTBEGIN
+#if defined(LL_PLAT_C)
     MCNAPI GuardianModel(::GeometryPtr source, bool bIsGhost);
+#endif
+
+#if defined(LL_PLAT_A)
+    MCNAPI GuardianModel(::GeometryPtr const source, bool bIsGhost);
+#endif
+    // NOLINTEND
+
+public:
+    // prevent constructor by default
+    // NOLINTBEGIN
+    GuardianModel();
+    // NOLINTEND
+
+public:
+    // static variables
+    // NOLINTBEGIN
+#if defined(LL_PLAT_A)
+    MCNAPI static ::std::add_lvalue_reference_t<::Vec3 const[12]> SPIKE_POSITIONS();
+#endif
     // NOLINTEND
 
 public:
     // constructor thunks
     // NOLINTBEGIN
-    MCNAPI void* $ctor(::GeometryPtr source, bool bIsGhost);
+#if defined(LL_PLAT_C)
+    MCNAPI void* $constructor(::GeometryPtr source, bool bIsGhost);
+#endif
+
+#if defined(LL_PLAT_A)
+    MCNAPI void* $constructor(::GeometryPtr const source, bool bIsGhost);
+#endif
+    // NOLINTEND
+
+public:
+    // destructor thunk
+    // NOLINTBEGIN
+#if defined(LL_PLAT_A)
+    MCNAPI void $destructor();
+#endif
     // NOLINTEND
 
 public:
@@ -77,5 +109,13 @@ public:
     );
 
     MCNAPI void $setupAnim(::Actor& entity, float time, float r, float bob, float yRot, float xRot, float scale);
+    // NOLINTEND
+
+public:
+    // vftables
+    // NOLINTBEGIN
+#if defined(LL_PLAT_A)
+    MCNAPI static void** $vftable();
+#endif
     // NOLINTEND
 };

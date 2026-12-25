@@ -11,24 +11,20 @@ class Music : public ::Bedrock::EnableNonOwnerReferences {
 public:
     // member variables
     // NOLINTBEGIN
-    ::ll::TypedStorage<4, 4, ::Category>                            mCategory;
-    ::ll::TypedStorage<8, 32, ::std::string>                        mName;
-    ::ll::TypedStorage<8, 32, ::std::string>                        mEventName;
-    ::ll::TypedStorage<4, 4, int>                                   mMinDelay;
-    ::ll::TypedStorage<4, 4, int>                                   mMaxDelay;
-    ::ll::TypedStorage<1, 1, bool>                                  mPaused;
-    ::ll::TypedStorage<4, 4, float>                                 mVolume;
-    ::ll::TypedStorage<4, 4, float>                                 mFadeoutSeconds;
-    ::ll::TypedStorage<1, 1, bool>                                  mPlaylist;
-    ::ll::TypedStorage<4, 4, uint>                                  mPlaylistIndex;
-    ::ll::TypedStorage<8, 24, ::std::vector<::std::string>>         mOverrideInterruptibleCategories;
-    ::ll::TypedStorage<1, 1, bool>                                  mInitialized;
-    ::ll::TypedStorage<8, 16, ::std::optional<::ServerSoundHandle>> mServerSoundHandle;
+    ::Category                           mCategory;
+    ::std::string                        mName;
+    ::std::string                        mEventName;
+    int                                  mMinDelay;
+    int                                  mMaxDelay;
+    bool                                 mPaused;
+    float                                mVolume;
+    float                                mFadeoutSeconds;
+    bool                                 mPlaylist;
+    uint                                 mPlaylistIndex;
+    ::std::vector<::std::string>         mOverrideInterruptibleCategories;
+    bool                                 mInitialized;
+    ::std::optional<::ServerSoundHandle> mServerSoundHandle;
     // NOLINTEND
-
-public:
-    // prevent constructor by default
-    Music();
 
 public:
     // virtual functions
@@ -45,19 +41,33 @@ public:
 public:
     // member functions
     // NOLINTBEGIN
+#if defined(LL_PLAT_C)
     MCNAPI Music(::Category category, ::std::string const& name);
+#endif
+    // NOLINTEND
+
+public:
+    // special member functions without symbols
+    // NOLINTBEGIN
+    Music() = default;
+
+#if defined(LL_PLAT_A)
+    Music(::Category category, ::std::string const& name);
+#endif
     // NOLINTEND
 
 public:
     // constructor thunks
     // NOLINTBEGIN
-    MCNAPI void* $ctor(::Category category, ::std::string const& name);
+#if defined(LL_PLAT_C)
+    MCNAPI void* $constructor(::Category category, ::std::string const& name);
+#endif
     // NOLINTEND
 
 public:
     // destructor thunk
     // NOLINTBEGIN
-    MCNAPI void $dtor();
+    MCNAPI void $destructor();
     // NOLINTEND
 
 public:

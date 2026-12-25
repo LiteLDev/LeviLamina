@@ -15,5 +15,5 @@ enum class PerfContextEvent : uint64 {
     ActorServerTick  = 9,
     AudioUpdate      = 10,
     SortAndPacketize = 11,
-    Count            = 12,
+    COUNT            = 12,
 };

@@ -8,6 +8,7 @@ class HashedString;
 // clang-format on
 
 namespace GoatHornInternal {
+
 // static variables
 // NOLINTBEGIN
 MCNAPI ::HashedString const& COOLDOWN_CATEGORY();

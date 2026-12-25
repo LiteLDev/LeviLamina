@@ -5,9 +5,6 @@
 // auto generated inclusion list
 #include "mc/external/dcsctp/AnyForwardTsnChunk.h"
 #include "mc/external/dcsctp/ReassemblyStreams.h"
-#include "mc/external/dcsctp/UnwrappedSequenceNumber.h"
-#include "mc/external/webrtc/ArrayView.h"
-#include "mc/external/webrtc/StrongAlias.h"
 
 // auto generated forward declare list
 // clang-format off
@@ -18,6 +15,9 @@ namespace dcsctp { class StreamIDTag; }
 namespace dcsctp { class TSNTag; }
 namespace dcsctp { struct Data; }
 namespace dcsctp { struct DcSctpSocketHandoverState; }
+namespace dcsctp { template <typename T0> class UnwrappedSequenceNumber; }
+namespace webrtc { template <typename T0, ::std::ptrdiff_t T1> class ArrayView; }
+namespace webrtc { template <typename T0, typename T1> class StrongAlias; }
 // clang-format on
 
 namespace dcsctp {
@@ -32,35 +32,72 @@ public:
     // clang-format on
 
     // TraditionalReassemblyStreams inner types define
-    class StreamBase {
+    using ChunkMap =
+        ::std::map<::dcsctp::UnwrappedSequenceNumber<::webrtc::StrongAlias<::dcsctp::TSNTag, uint>>, ::dcsctp::Data>;
+
+    class StreamBase : public ::ll::IndirectReturn<StreamBase> {
     public:
         // member variables
         // NOLINTBEGIN
-        ::ll::UntypedStorage<8, 8> mUnk58f649;
+        ::ll::UntypedStorage<8, 8> mUnk162370;
         // NOLINTEND
-
-    public:
-        // prevent constructor by default
-        StreamBase& operator=(StreamBase const&);
-        StreamBase(StreamBase const&);
-        StreamBase();
 
     public:
         // member functions
         // NOLINTBEGIN
         MCNAPI uint64 AssembleMessage(
-            ::std::_Tree_iterator<::std::_Tree_val<::std::_Tree_simple_types<::std::pair<
-                ::dcsctp::UnwrappedSequenceNumber<::webrtc::StrongAlias<::dcsctp::TSNTag, uint>> const,
-                ::dcsctp::Data>>>> start,
-            ::std::_Tree_iterator<::std::_Tree_val<::std::_Tree_simple_types<::std::pair<
-                ::dcsctp::UnwrappedSequenceNumber<::webrtc::StrongAlias<::dcsctp::TSNTag, uint>> const,
-                ::dcsctp::Data>>>> end
-        );
-
-        MCNAPI uint64 AssembleMessage(
             ::dcsctp::UnwrappedSequenceNumber<::webrtc::StrongAlias<::dcsctp::TSNTag, uint>> tsn,
             ::dcsctp::Data                                                                   data
         );
+
+#if !defined(LL_PLAT_A)
+        MCNAPI uint64 AssembleMessage(
+            ::std::_Tree_iterator<::std::_Tree_val<::std::_Tree_simple_types<::std::pair<
+                ::dcsctp::UnwrappedSequenceNumber<::webrtc::StrongAlias<::dcsctp::TSNTag, uint>> const,
+                ::dcsctp::Data>>>>,
+            ::std::_Tree_iterator<::std::_Tree_val<::std::_Tree_simple_types<::std::pair<
+                ::dcsctp::UnwrappedSequenceNumber<::webrtc::StrongAlias<::dcsctp::TSNTag, uint>> const,
+                ::dcsctp::Data>>>>
+        );
+#endif
+
+#if defined(LL_PLAT_A)
+        MCNAPI uint64 AssembleMessage(
+            ::std::__map_iterator<::std::__tree_iterator<
+                ::std::__value_type<
+                    ::dcsctp::UnwrappedSequenceNumber<::webrtc::StrongAlias<::dcsctp::TSNTag, uint>>,
+                    ::dcsctp::Data>,
+                ::std::__tree_node<
+                    ::std::__value_type<
+                        ::dcsctp::UnwrappedSequenceNumber<::webrtc::StrongAlias<::dcsctp::TSNTag, uint>>,
+                        ::dcsctp::Data>,
+                    void*>*,
+                int64>> start,
+            ::std::__map_iterator<::std::__tree_iterator<
+                ::std::__value_type<
+                    ::dcsctp::UnwrappedSequenceNumber<::webrtc::StrongAlias<::dcsctp::TSNTag, uint>>,
+                    ::dcsctp::Data>,
+                ::std::__tree_node<
+                    ::std::__value_type<
+                        ::dcsctp::UnwrappedSequenceNumber<::webrtc::StrongAlias<::dcsctp::TSNTag, uint>>,
+                        ::dcsctp::Data>,
+                    void*>*,
+                int64>> end
+        );
+#endif
+        // NOLINTEND
+
+    public:
+        // special member functions without symbols
+        // NOLINTBEGIN
+        explicit StreamBase(::dcsctp::TraditionalReassemblyStreams*);
+        // NOLINTEND
+
+    public:
+        // prevent constructor by default
+        // NOLINTBEGIN
+        StreamBase& operator=(StreamBase const&);
+        StreamBase();
         // NOLINTEND
     };
 
@@ -68,38 +105,60 @@ public:
     public:
         // member variables
         // NOLINTBEGIN
-        ::ll::UntypedStorage<8, 16> mUnk8a9c6a;
-        ::ll::UntypedStorage<8, 16> mUnk83bda9;
-        ::ll::UntypedStorage<8, 8>  mUnkdb6cd9;
+        ::ll::UntypedStorage<8, LL_PLATVAL_CA(16, 24)> mUnk8b320f;
+        ::ll::UntypedStorage<8, 16>                    mUnkdb666e;
+        ::ll::UntypedStorage<8, 8>                     mUnk2562cc;
         // NOLINTEND
-
-    public:
-        // prevent constructor by default
-        OrderedStream& operator=(OrderedStream const&);
-        OrderedStream(OrderedStream const&);
-        OrderedStream();
 
     public:
         // member functions
         // NOLINTBEGIN
+#if !defined(LL_PLAT_A)
+        MCNAPI OrderedStream(::dcsctp::TraditionalReassemblyStreams*, ::webrtc::StrongAlias<::dcsctp::SSNTag, ushort>);
+#endif
+
         MCNAPI int
         Add(::dcsctp::UnwrappedSequenceNumber<::webrtc::StrongAlias<::dcsctp::TSNTag, uint>> tsn, ::dcsctp::Data data);
 
         MCNAPI uint64 EraseTo(::webrtc::StrongAlias<::dcsctp::SSNTag, ushort> ssn);
 
-        MCNAPI OrderedStream(
-            ::dcsctp::TraditionalReassemblyStreams*         parent,
-            ::webrtc::StrongAlias<::dcsctp::SSNTag, ushort> next_ssn
-        );
+#if defined(LL_PLAT_A)
+        MCNAPI uint64 TryToAssembleMessage();
+#endif
 
         MCNAPI uint64 TryToAssembleMessages();
+
+#if defined(LL_PLAT_A)
+        MCNAPI uint64 TryToAssembleMessagesFastpath(
+            ::dcsctp::UnwrappedSequenceNumber<::webrtc::StrongAlias<::dcsctp::SSNTag, ushort>> ssn,
+            ::dcsctp::UnwrappedSequenceNumber<::webrtc::StrongAlias<::dcsctp::TSNTag, uint>>   tsn,
+            ::dcsctp::Data                                                                     data
+        );
+#endif
+        // NOLINTEND
+
+    public:
+        // special member functions without symbols
+        // NOLINTBEGIN
+#if defined(LL_PLAT_A)
+        OrderedStream(::dcsctp::TraditionalReassemblyStreams*, ::webrtc::StrongAlias<::dcsctp::SSNTag, ushort>);
+#endif
+        // NOLINTEND
+
+    public:
+        // prevent constructor by default
+        // NOLINTBEGIN
+        OrderedStream& operator=(OrderedStream const&);
+        OrderedStream();
         // NOLINTEND
 
     public:
         // constructor thunks
         // NOLINTBEGIN
+#if !defined(LL_PLAT_A)
         MCNAPI void*
-        $ctor(::dcsctp::TraditionalReassemblyStreams* parent, ::webrtc::StrongAlias<::dcsctp::SSNTag, ushort> next_ssn);
+        $constructor(::dcsctp::TraditionalReassemblyStreams*, ::webrtc::StrongAlias<::dcsctp::SSNTag, ushort>);
+#endif
         // NOLINTEND
     };
 
@@ -107,14 +166,8 @@ public:
     public:
         // member variables
         // NOLINTBEGIN
-        ::ll::UntypedStorage<8, 16> mUnk3eedb6;
+        ::ll::UntypedStorage<8, LL_PLATVAL_CA(16, 24)> mUnke8dbca;
         // NOLINTEND
-
-    public:
-        // prevent constructor by default
-        UnorderedStream& operator=(UnorderedStream const&);
-        UnorderedStream(UnorderedStream const&);
-        UnorderedStream();
 
     public:
         // member functions
@@ -122,28 +175,56 @@ public:
         MCNAPI int
         Add(::dcsctp::UnwrappedSequenceNumber<::webrtc::StrongAlias<::dcsctp::TSNTag, uint>> tsn, ::dcsctp::Data data);
 
+#if defined(LL_PLAT_A)
+        MCNAPI uint64 EraseTo(::dcsctp::UnwrappedSequenceNumber<::webrtc::StrongAlias<::dcsctp::TSNTag, uint>> tsn);
+#endif
+
+#if !defined(LL_PLAT_A)
         MCNAPI uint64 TryToAssembleMessage(
             ::std::_Tree_iterator<::std::_Tree_val<::std::_Tree_simple_types<::std::pair<
                 ::dcsctp::UnwrappedSequenceNumber<::webrtc::StrongAlias<::dcsctp::TSNTag, uint>> const,
-                ::dcsctp::Data>>>> iter
+                ::dcsctp::Data>>>>
         );
+#endif
+
+#if defined(LL_PLAT_A)
+        MCNAPI uint64 TryToAssembleMessage(
+            ::std::__map_iterator<::std::__tree_iterator<
+                ::std::__value_type<
+                    ::dcsctp::UnwrappedSequenceNumber<::webrtc::StrongAlias<::dcsctp::TSNTag, uint>>,
+                    ::dcsctp::Data>,
+                ::std::__tree_node<
+                    ::std::__value_type<
+                        ::dcsctp::UnwrappedSequenceNumber<::webrtc::StrongAlias<::dcsctp::TSNTag, uint>>,
+                        ::dcsctp::Data>,
+                    void*>*,
+                int64>> iter
+        );
+#endif
+        // NOLINTEND
+
+    public:
+        // special member functions without symbols
+        // NOLINTBEGIN
+        explicit UnorderedStream(::dcsctp::TraditionalReassemblyStreams*);
+        // NOLINTEND
+
+    public:
+        // prevent constructor by default
+        // NOLINTBEGIN
+        UnorderedStream& operator=(UnorderedStream const&);
+        UnorderedStream();
         // NOLINTEND
     };
 
 public:
     // member variables
     // NOLINTBEGIN
-    ::ll::UntypedStorage<8, 16> mUnkd3c9ad;
-    ::ll::UntypedStorage<8, 64> mUnkeaffe3;
-    ::ll::UntypedStorage<8, 16> mUnk23c040;
-    ::ll::UntypedStorage<8, 16> mUnka744ff;
+    ::ll::UntypedStorage<8, 16>                                       mUnkcf6361;
+    ::ll::UntypedStorage<LL_PLATVAL_CA(8, 16), LL_PLATVAL_CA(64, 48)> mUnk3e1fe6;
+    ::ll::UntypedStorage<8, LL_PLATVAL_CA(16, 24)>                    mUnkacc8be;
+    ::ll::UntypedStorage<8, LL_PLATVAL_CA(16, 24)>                    mUnkc6af5c;
     // NOLINTEND
-
-public:
-    // prevent constructor by default
-    TraditionalReassemblyStreams& operator=(TraditionalReassemblyStreams const&);
-    TraditionalReassemblyStreams(TraditionalReassemblyStreams const&);
-    TraditionalReassemblyStreams();
 
 public:
     // virtual functions
@@ -183,15 +264,31 @@ public:
     // NOLINTEND
 
 public:
+    // prevent constructor by default
+    // NOLINTBEGIN
+    TraditionalReassemblyStreams& operator=(TraditionalReassemblyStreams const&);
+    TraditionalReassemblyStreams();
+    TraditionalReassemblyStreams(TraditionalReassemblyStreams const&);
+    // NOLINTEND
+
+public:
     // constructor thunks
     // NOLINTBEGIN
-    MCNAPI void* $ctor(
+    MCNAPI void* $constructor(
         ::std::string_view log_prefix,
         ::std::function<void(
             ::webrtc::ArrayView<::dcsctp::UnwrappedSequenceNumber<::webrtc::StrongAlias<::dcsctp::TSNTag, uint>> const>,
             ::dcsctp::DcSctpMessage
         )>                 on_assembled_message
     );
+    // NOLINTEND
+
+public:
+    // destructor thunk
+    // NOLINTBEGIN
+#if defined(LL_PLAT_A)
+    MCNAPI void $destructor();
+#endif
     // NOLINTEND
 
 public:
@@ -213,8 +310,6 @@ public:
     MCNAPI void $AddHandoverState(::dcsctp::DcSctpSocketHandoverState& state);
 
     MCNAPI void $RestoreFromState(::dcsctp::DcSctpSocketHandoverState const& state);
-
-
     // NOLINTEND
 
 public:

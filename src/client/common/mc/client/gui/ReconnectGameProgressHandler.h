@@ -3,45 +3,33 @@
 #include "mc/_HeaderOutputPredefine.h"
 
 // auto generated inclusion list
-#include "mc/client/gui/GameConnectionInfoEx.h"
 #include "mc/client/gui/ProgressHandler.h"
-#include "mc/client/network/realms/RealmId.h"
-#include "mc/client/services/live_events/ExperienceJoinRequestInfo.h"
-#include "mc/client/social/MultiplayerGameInfo.h"
 #include "mc/network/connection/ReconnectionType.h"
 #include "mc/world/actor/player/LoadingState.h"
 
 // auto generated forward declare list
 // clang-format off
 class MinecraftScreenModel;
+namespace Realms { struct RealmId; }
+namespace Social { class MultiplayerGameInfo; }
+struct ExperienceJoinRequestInfo;
+struct GameConnectionInfoEx;
 // clang-format on
 
 class ReconnectGameProgressHandler : public ::ProgressHandler {
 public:
     // member variables
     // NOLINTBEGIN
-    ::ll::TypedStorage<
-        8,
-        832,
-        ::std::variant<
-            ::GameConnectionInfoEx,
-            ::Social::MultiplayerGameInfo,
-            ::ExperienceJoinRequestInfo,
-            ::Realms::RealmId>>
-                                                                                        mCookie;
-    ::ll::TypedStorage<1, 1, ::Connection::ReconnectionType>                            mType;
-    ::ll::TypedStorage<8, 16, ::std::optional<::std::chrono::steady_clock::time_point>> mSuspendTime;
-    ::ll::TypedStorage<8, 16, ::std::optional<::std::chrono::steady_clock::time_point>> mReconnectInitiated;
+    ::ll::UntypedStorage<8, LL_PLATVAL_SC(680, 832)>         mCookie;
+    ::Connection::ReconnectionType                           mType;
+    ::std::optional<::std::chrono::steady_clock::time_point> mSuspendTime;
+    ::std::optional<::std::chrono::steady_clock::time_point> mReconnectInitiated;
     // NOLINTEND
-
-public:
-    // prevent constructor by default
-    ReconnectGameProgressHandler();
 
 public:
     // virtual functions
     // NOLINTBEGIN
-    virtual ~ReconnectGameProgressHandler() /*override*/ = default;
+    virtual ~ReconnectGameProgressHandler() /*override*/;
 
     virtual void onStart(::MinecraftScreenModel&) /*override*/;
 
@@ -74,9 +62,15 @@ public:
     // NOLINTEND
 
 public:
+    // prevent constructor by default
+    // NOLINTBEGIN
+    ReconnectGameProgressHandler();
+    // NOLINTEND
+
+public:
     // constructor thunks
     // NOLINTBEGIN
-    MCNAPI void* $ctor(
+    MCNAPI void* $constructor(
         ::std::variant<
             ::GameConnectionInfoEx,
             ::Social::MultiplayerGameInfo,
@@ -84,6 +78,14 @@ public:
             ::Realms::RealmId>         cookie,
         ::Connection::ReconnectionType type
     );
+    // NOLINTEND
+
+public:
+    // destructor thunk
+    // NOLINTBEGIN
+#if defined(LL_PLAT_A)
+    MCNAPI void $destructor();
+#endif
     // NOLINTEND
 
 public:

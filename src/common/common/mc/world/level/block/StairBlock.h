@@ -3,7 +3,6 @@
 #include "mc/_HeaderOutputPredefine.h"
 
 // auto generated inclusion list
-#include "mc/deps/core/utility/optional_ref.h"
 #include "mc/world/level/ShapeType.h"
 #include "mc/world/level/block/BlockType.h"
 
@@ -23,22 +22,17 @@ class IConstBlockSource;
 class Player;
 class Vec3;
 struct BlockAnimateTickData;
+template <typename T0> class optional_ref;
 // clang-format on
 
 class StairBlock : public ::BlockType {
 public:
     // member variables
     // NOLINTBEGIN
-    ::ll::TypedStorage<8, 8, ::BlockType const&> mBase;
-    ::ll::TypedStorage<1, 1, bool const>         mLeakyCornersFix;
-    ::ll::TypedStorage<1, 1, bool const>         mStairConnectionsCauseNeighborUpdates;
+    ::BlockType const& mBase;
+    bool const         mLeakyCornersFix;
+    bool const         mStairConnectionsCauseNeighborUpdates;
     // NOLINTEND
-
-public:
-    // prevent constructor by default
-    StairBlock& operator=(StairBlock const&);
-    StairBlock(StairBlock const&);
-    StairBlock();
 
 public:
     // virtual functions
@@ -112,9 +106,17 @@ public:
         ::BlockPos const&                                         pos
     ) const /*override*/;
 
+#if !defined(LL_PLAT_A)
+    virtual bool breaksFallingBlocks(::Block const& block, ::BaseGameVersion version) const /*override*/;
+#endif
+
+#if defined(LL_PLAT_A)
     virtual bool breaksFallingBlocks(::Block const& block, ::BaseGameVersion const version) const /*override*/;
+#endif
 
     virtual void _addHardCodedBlockComponents(::Experiments const&) /*override*/;
+
+    virtual ~StairBlock() /*override*/ = default;
     // NOLINTEND
 
 public:
@@ -134,9 +136,8 @@ public:
         int                                                       directionToCheck
     ) const;
 
-#ifdef LL_PLAT_C
+#if !defined(LL_PLAT_S)
     MCNAPI void setBaseShape(::Block const& block, ::AABB& shape, bool shrink) const;
-#endif
 
     MCNAPI bool setInnerPieceShape(
         ::Block const& block,
@@ -148,6 +149,29 @@ public:
 
     MCNAPI bool
     setStepShape(::Block const& block, ::IConstBlockSource const&, ::BlockPos const&, ::AABB& shape, bool shrink) const;
+#endif
+    // NOLINTEND
+
+public:
+    // prevent constructor by default
+    // NOLINTBEGIN
+    StairBlock& operator=(StairBlock const&);
+    StairBlock();
+    StairBlock(StairBlock const&);
+    // NOLINTEND
+
+public:
+    // static functions
+    // NOLINTBEGIN
+#if defined(LL_PLAT_S)
+    MCNAPI static bool setInnerPieceShape(::Block const& block, ::AABB& shape, bool shrink);
+
+    MCNAPI static bool setStepShape(::Block const& block, ::AABB& shape, bool shrink);
+#endif
+
+#if defined(LL_PLAT_A)
+    MCNAPI static uchar stairDirectionToFacing(int stairDirection);
+#endif
     // NOLINTEND
 
 public:
@@ -159,7 +183,7 @@ public:
 public:
     // constructor thunks
     // NOLINTBEGIN
-    MCNAPI void* $ctor(
+    MCNAPI void* $constructor(
         ::std::string const& nameId,
         int                  id,
         ::BlockType const&   base,
@@ -241,11 +265,15 @@ public:
         ::BlockPos const&                                         pos
     ) const;
 
+#if !defined(LL_PLAT_A)
+    MCNAPI bool $breaksFallingBlocks(::Block const& block, ::BaseGameVersion version) const;
+#endif
+
+#if defined(LL_PLAT_A)
     MCNAPI bool $breaksFallingBlocks(::Block const& block, ::BaseGameVersion const version) const;
+#endif
 
     MCNAPI void $_addHardCodedBlockComponents(::Experiments const&);
-
-
     // NOLINTEND
 
 public:

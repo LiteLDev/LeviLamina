@@ -17,22 +17,18 @@ class ZipPackWriteStrategy : public ::PackWriteStrategy {
 public:
     // member variables
     // NOLINTBEGIN
-    ::ll::UntypedStorage<8, 56> mUnk1c095a;
-    ::ll::UntypedStorage<8, 32> mUnkcc445b;
-    ::ll::UntypedStorage<8, 24> mUnk40cbc3;
-    ::ll::UntypedStorage<8, 24> mUnk5f9f34;
+    ::ll::UntypedStorage<8, LL_PLATVAL_CA(56, 48)> mUnkd6f474;
+    ::ll::UntypedStorage<8, LL_PLATVAL_CA(32, 24)> mUnk4843ee;
+    ::ll::UntypedStorage<8, 24>                    mUnka9e7e2;
+    ::ll::UntypedStorage<8, 24>                    mUnk42f9e5;
     // NOLINTEND
-
-public:
-    // prevent constructor by default
-    ZipPackWriteStrategy& operator=(ZipPackWriteStrategy const&);
-    ZipPackWriteStrategy(ZipPackWriteStrategy const&);
-    ZipPackWriteStrategy();
 
 public:
     // virtual functions
     // NOLINTBEGIN
     virtual void writeAsset(::PackWriteStrategy::FileName path, ::std::string const& fileContent) /*override*/;
+
+    virtual ~ZipPackWriteStrategy() /*override*/ = default;
     // NOLINTEND
 
 public:
@@ -47,9 +43,17 @@ public:
     // NOLINTEND
 
 public:
+    // prevent constructor by default
+    // NOLINTBEGIN
+    ZipPackWriteStrategy& operator=(ZipPackWriteStrategy const&);
+    ZipPackWriteStrategy();
+    ZipPackWriteStrategy(ZipPackWriteStrategy const&);
+    // NOLINTEND
+
+public:
     // constructor thunks
     // NOLINTBEGIN
-    MCNAPI void* $ctor(
+    MCNAPI void* $constructor(
         ::ResourceLocation const&                    archiveLocation,
         ::Core::Path const&                          scratchPath,
         ::Bedrock::NotNullNonOwnerPtr<::IFileAccess> archiveFileAccess,
@@ -58,10 +62,24 @@ public:
     // NOLINTEND
 
 public:
+    // destructor thunk
+    // NOLINTBEGIN
+#if defined(LL_PLAT_A)
+    MCNAPI void $destructor();
+#endif
+    // NOLINTEND
+
+public:
     // virtual function thunks
     // NOLINTBEGIN
     MCNAPI void $writeAsset(::PackWriteStrategy::FileName path, ::std::string const& fileContent);
+    // NOLINTEND
 
-
+public:
+    // vftables
+    // NOLINTBEGIN
+#if defined(LL_PLAT_A)
+    MCNAPI static void** $vftable();
+#endif
     // NOLINTEND
 };

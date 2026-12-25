@@ -6,12 +6,15 @@ struct LevelRendererCameraProxyCallbacks {
 public:
     // member variables
     // NOLINTBEGIN
-    ::ll::UntypedStorage<8, 64> mUnk94a958;
+    ::ll::UntypedStorage<LL_PLATVAL_SC(16, 8), LL_PLATVAL_SC(48, 64)> mUnkb41ef9;
     // NOLINTEND
 
 public:
     // prevent constructor by default
+    // NOLINTBEGIN
+#if defined(LL_PLAT_C)
     LevelRendererCameraProxyCallbacks& operator=(LevelRendererCameraProxyCallbacks const&);
-    LevelRendererCameraProxyCallbacks(LevelRendererCameraProxyCallbacks const&);
     LevelRendererCameraProxyCallbacks();
+#endif
+    // NOLINTEND
 };

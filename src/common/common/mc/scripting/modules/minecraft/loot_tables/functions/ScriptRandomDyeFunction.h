@@ -9,6 +9,7 @@
 // clang-format off
 class LootItemFunction;
 class RandomDyeFunction;
+namespace Scripting { class WeakLifetimeScope; }
 namespace Scripting { struct ClassBinding; }
 // clang-format on
 
@@ -18,19 +19,29 @@ class ScriptRandomDyeFunction : public ::ScriptModuleMinecraft::ScriptLootItemFu
 public:
     // member variables
     // NOLINTBEGIN
-    ::ll::TypedStorage<8, 8, ::RandomDyeFunction const&> mFunction;
+    ::RandomDyeFunction const& mFunction;
     // NOLINTEND
-
-public:
-    // prevent constructor by default
-    ScriptRandomDyeFunction& operator=(ScriptRandomDyeFunction const&);
-    ScriptRandomDyeFunction(ScriptRandomDyeFunction const&);
-    ScriptRandomDyeFunction();
 
 public:
     // virtual functions
     // NOLINTBEGIN
     virtual ::LootItemFunction const& _getFunction() const /*override*/;
+
+    virtual ~ScriptRandomDyeFunction() /*override*/ = default;
+    // NOLINTEND
+
+public:
+    // special member functions without symbols
+    // NOLINTBEGIN
+    ScriptRandomDyeFunction(::Scripting::WeakLifetimeScope const&, ::RandomDyeFunction&);
+    // NOLINTEND
+
+public:
+    // prevent constructor by default
+    // NOLINTBEGIN
+    ScriptRandomDyeFunction& operator=(ScriptRandomDyeFunction const&);
+    ScriptRandomDyeFunction();
+    ScriptRandomDyeFunction(ScriptRandomDyeFunction const&);
     // NOLINTEND
 
 public:
@@ -43,8 +54,6 @@ public:
     // virtual function thunks
     // NOLINTBEGIN
     MCNAPI ::LootItemFunction const& $_getFunction() const;
-
-
     // NOLINTEND
 
 public:

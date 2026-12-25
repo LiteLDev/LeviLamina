@@ -13,11 +13,43 @@ struct FacetPlayerAchievementData {
 public:
     // member variables
     // NOLINTBEGIN
-    ::ll::TypedStorage<4, 4, int>                                           mAchievementsUnlocked;
-    ::ll::TypedStorage<4, 4, int>                                           mMaxAchievements;
-    ::ll::TypedStorage<4, 4, int>                                           mCurrGamerScore;
-    ::ll::TypedStorage<4, 4, int>                                           mMaxGamerScore;
-    ::ll::TypedStorage<8, 24, ::std::vector<::OreUI::FacetAchievementData>> mAchievementData;
+    int                                          mAchievementsUnlocked;
+    int                                          mMaxAchievements;
+    int                                          mCurrGamerScore;
+    int                                          mMaxGamerScore;
+    ::std::vector<::OreUI::FacetAchievementData> mAchievementData;
+    // NOLINTEND
+
+public:
+    // member functions
+    // NOLINTBEGIN
+    MCNAPI ~FacetPlayerAchievementData();
+
+#if defined(LL_PLAT_A)
+    MCNAPI void reset();
+#endif
+    // NOLINTEND
+
+public:
+    // special member functions without symbols
+    // NOLINTBEGIN
+    FacetPlayerAchievementData() = default;
+
+    ::OreUI::FacetPlayerAchievementData& operator=(::OreUI::FacetPlayerAchievementData const&) = default;
+
+    ::OreUI::FacetPlayerAchievementData& operator=(::OreUI::FacetPlayerAchievementData&&) = default;
+    // NOLINTEND
+
+public:
+    // prevent constructor by default
+    // NOLINTBEGIN
+    FacetPlayerAchievementData(FacetPlayerAchievementData const&);
+    // NOLINTEND
+
+public:
+    // destructor thunk
+    // NOLINTBEGIN
+    MCNAPI void $destructor();
     // NOLINTEND
 };
 

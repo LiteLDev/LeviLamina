@@ -37,12 +37,40 @@ public:
     ) const /*override*/;
 
     virtual bool canBeOriginalSurface(bool) const /*override*/;
+
+    virtual ~RootedDirtBlock() /*override*/ = default;
     // NOLINTEND
 
 public:
     // member functions
     // NOLINTBEGIN
+#if defined(LL_PLAT_A)
+    MCNAPI RootedDirtBlock(::std::string const& nameId, int id);
+#endif
+
     MCNAPI void use(::BlockEvents::BlockPlayerInteractEvent& eventData) const;
+    // NOLINTEND
+
+public:
+    // special member functions without symbols
+    // NOLINTBEGIN
+#if !defined(LL_PLAT_A)
+    RootedDirtBlock(::std::string const& nameId, int id);
+#endif
+    // NOLINTEND
+
+public:
+    // prevent constructor by default
+    // NOLINTBEGIN
+    RootedDirtBlock();
+    // NOLINTEND
+
+public:
+    // constructor thunks
+    // NOLINTBEGIN
+#if defined(LL_PLAT_A)
+    MCNAPI void* $constructor(::std::string const& nameId, int id);
+#endif
     // NOLINTEND
 
 public:
@@ -62,8 +90,6 @@ public:
     ) const;
 
     MCNAPI bool $canBeOriginalSurface(bool) const;
-
-
     // NOLINTEND
 
 public:

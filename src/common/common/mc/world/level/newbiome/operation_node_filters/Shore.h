@@ -17,30 +17,37 @@ class Shore : public ::OperationNodeFilters::FilterBase<3, 3, ::Biome const*, ::
 public:
     // member variables
     // NOLINTBEGIN
-    ::ll::TypedStorage<8, 8, ::Biome const*>                 mDefaultShore;
-    ::ll::TypedStorage<8, 24, ::std::vector<::Biome const*>> mOceanBiomes;
+    ::Biome const*                mDefaultShore;
+    ::std::vector<::Biome const*> mOceanBiomes;
     // NOLINTEND
 
-#ifdef LL_PLAT_S
-#else // LL_PLAT_C
-public:
-    // prevent constructor by default
-    Shore();
-
-#endif
 public:
     // member functions
     // NOLINTBEGIN
-#ifdef LL_PLAT_C
+#if !defined(LL_PLAT_S)
     MCNAPI Shore(::BiomeRegistry const& registry, ::Biome const& defaultShore);
 #endif
     // NOLINTEND
 
 public:
+    // special member functions without symbols
+    // NOLINTBEGIN
+#if defined(LL_PLAT_S)
+    Shore(::BiomeRegistry const& registry, ::Biome const& defaultShore);
+#endif
+    // NOLINTEND
+
+public:
+    // prevent constructor by default
+    // NOLINTBEGIN
+    Shore();
+    // NOLINTEND
+
+public:
     // constructor thunks
     // NOLINTBEGIN
-#ifdef LL_PLAT_C
-    MCNAPI void* $ctor(::BiomeRegistry const& registry, ::Biome const& defaultShore);
+#if !defined(LL_PLAT_S)
+    MCNAPI void* $constructor(::BiomeRegistry const& registry, ::Biome const& defaultShore);
 #endif
     // NOLINTEND
 };

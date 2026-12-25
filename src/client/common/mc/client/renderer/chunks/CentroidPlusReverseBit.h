@@ -2,4 +2,4 @@
 
 #include "mc/_HeaderOutputPredefine.h"
 
-class CentroidPlusReverseBit {};
+class CentroidPlusReverseBit : public ::ll::IndirectReturn<CentroidPlusReverseBit> {};

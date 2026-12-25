@@ -13,9 +13,9 @@
 class LocalPlayer;
 class PlayerListEntry;
 class PlayerListManager;
-struct LocalPlayerChangedConnector;
 namespace Bedrock::PubSub::ThreadModel { struct SingleThreaded; }
 namespace mce { class UUID; }
+struct LocalPlayerChangedConnector;
 // clang-format on
 
 namespace World {
@@ -24,27 +24,22 @@ class WorldPlayerListTracker {
 public:
     // member variables
     // NOLINTBEGIN
-    ::ll::TypedStorage<8, 64, ::std::function<::LocalPlayer*()>>               mGetCurrentLocalPlayer;
-    ::ll::TypedStorage<8, 24, ::Bedrock::NonOwnerPointer<::PlayerListManager>> mPlayerListManager;
-    ::ll::TypedStorage<8, 16, ::Bedrock::PubSub::Subscription>                 mLocalPlayerSubscription;
-    ::ll::TypedStorage<1, 1, bool>                                             mLocalPlayerLoaded;
-    ::ll::TypedStorage<8, 24, ::std::vector<::mce::UUID>>                      mPlayerList;
-    ::ll::TypedStorage<8, 8, double>                                           mLastUpdateMs;
-    ::ll::TypedStorage<8, 8, double>                                           mTimestampMs;
-    ::ll::TypedStorage<1, 1, bool>                                             mIsDirtyOperation;
-    ::ll::TypedStorage<8, 48, ::Bedrock::PubSub::Publisher<void(), ::Bedrock::PubSub::ThreadModel::SingleThreaded, 0>>
-                                                                 mListSubscribers;
-    ::ll::TypedStorage<8, 72, ::World::WorldPlayersListListener> mWorldPlayersListListener;
+    ::std::function<::LocalPlayer*()>                                                       mGetCurrentLocalPlayer;
+    ::Bedrock::NonOwnerPointer<::PlayerListManager>                                         mPlayerListManager;
+    ::Bedrock::PubSub::Subscription                                                         mLocalPlayerSubscription;
+    bool                                                                                    mLocalPlayerLoaded;
+    ::std::vector<::mce::UUID>                                                              mPlayerList;
+    double                                                                                  mLastUpdateMs;
+    double                                                                                  mTimestampMs;
+    bool                                                                                    mIsDirtyOperation;
+    ::Bedrock::PubSub::Publisher<void(), ::Bedrock::PubSub::ThreadModel::SingleThreaded, 0> mListSubscribers;
+    ::World::WorldPlayersListListener                                                       mWorldPlayersListListener;
     // NOLINTEND
-
-public:
-    // prevent constructor by default
-    WorldPlayerListTracker();
 
 public:
     // virtual functions
     // NOLINTBEGIN
-    virtual ~WorldPlayerListTracker() = default;
+    virtual ~WorldPlayerListTracker();
 
     virtual ::std::vector<::mce::UUID> const& getPlayerList();
 
@@ -63,18 +58,42 @@ public:
 
     MCNAPI void _init();
 
+#if defined(LL_PLAT_C)
     MCNAPI bool _updatePlayerList();
+#endif
 
     MCNAPI ::std::vector<::PlayerListEntry const*> getLobbyPlayerList();
+
+#if defined(LL_PLAT_A)
+    MCNAPI void refresh();
+
+    MCNAPI ::Bedrock::PubSub::Subscription registerListener(::std::function<void()> callback);
+
+    MCNAPI void update(double timestampMs);
+#endif
+    // NOLINTEND
+
+public:
+    // prevent constructor by default
+    // NOLINTBEGIN
+    WorldPlayerListTracker();
     // NOLINTEND
 
 public:
     // constructor thunks
     // NOLINTBEGIN
-    MCNAPI void* $ctor(
+    MCNAPI void* $constructor(
         ::std::function<::LocalPlayer*()> getCurrentLocalPlayer,
         ::LocalPlayerChangedConnector     localPlayerChangedConnector
     );
+    // NOLINTEND
+
+public:
+    // destructor thunk
+    // NOLINTBEGIN
+#if defined(LL_PLAT_A)
+    MCNAPI void $destructor();
+#endif
     // NOLINTEND
 
 public:
@@ -85,6 +104,14 @@ public:
     MCNAPI ::PlayerListEntry const* $getPlayerEntry(::mce::UUID const& uuid);
 
     MCNAPI ::std::vector<::mce::UUID> $_getCurrentLobby() const;
+    // NOLINTEND
+
+public:
+    // vftables
+    // NOLINTBEGIN
+#if defined(LL_PLAT_A)
+    MCNAPI static void** $vftable();
+#endif
     // NOLINTEND
 };
 

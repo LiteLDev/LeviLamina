@@ -3,7 +3,9 @@
 #include "mc/_HeaderOutputPredefine.h"
 
 // auto generated inclusion list
+#if defined(LL_PLAT_C)
 #include "mc/external/gameface/cohtml/IPerformanceHandler.h"
+#endif
 
 // auto generated forward declare list
 // clang-format off
@@ -12,25 +14,38 @@ namespace cohtml::Logging { class ILogHandler; }
 
 namespace OreUI {
 
-class PerformanceHandler : public ::cohtml::Profile::IPerformanceHandler {
+#if defined(LL_PLAT_C)
+class PerformanceHandler : public ::cohtml::Profile::IPerformanceHandler
+#else
+class PerformanceHandler
+#endif
+{
 public:
     // member variables
     // NOLINTBEGIN
-    ::ll::TypedStorage<8, 8, ::cohtml::Logging::ILogHandler&> mLogHandler;
+    ::cohtml::Logging::ILogHandler& mLogHandler;
     // NOLINTEND
-
-public:
-    // prevent constructor by default
-    PerformanceHandler& operator=(PerformanceHandler const&);
-    PerformanceHandler(PerformanceHandler const&);
-    PerformanceHandler();
 
 public:
     // virtual functions
     // NOLINTBEGIN
-    virtual ~PerformanceHandler() /*override*/ = default;
+    virtual ~PerformanceHandler() /*override*/;
 
     virtual void WriteLog(char const* message, uint64 length) /*override*/;
+    // NOLINTEND
+
+public:
+    // special member functions without symbols
+    // NOLINTBEGIN
+    explicit PerformanceHandler(::cohtml::Logging::ILogHandler&);
+    // NOLINTEND
+
+public:
+    // prevent constructor by default
+    // NOLINTBEGIN
+    PerformanceHandler& operator=(PerformanceHandler const&);
+    PerformanceHandler();
+    PerformanceHandler(PerformanceHandler const&);
     // NOLINTEND
 
 public:

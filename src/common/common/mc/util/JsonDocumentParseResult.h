@@ -5,9 +5,9 @@
 namespace Core::JsonUtil {
 
 enum class JsonDocumentParseResult : int {
-    Success   = 0,
-    Oversized = 1,
-    Malformed = 2,
+    success   = 0,
+    oversized = 1,
+    malformed = 2,
 };
 
 }

@@ -17,21 +17,15 @@ class UIRepository : public ::IUIRepository {
 public:
     // member variables
     // NOLINTBEGIN
-    ::ll::TypedStorage<8, 16, ::std::map<::ResourceLocation, ::UITextureInfo>> mLoadedUITextureInfo;
-    ::ll::TypedStorage<8, 8, ::ResourceLoader&>                                mResourceLoader;
-    ::ll::TypedStorage<8, 64, ::std::unordered_set<::UITextureInfoPtr*>>       mRegisteredPtrs;
+    ::std::map<::ResourceLocation, ::UITextureInfo> mLoadedUITextureInfo;
+    ::ResourceLoader&                               mResourceLoader;
+    ::std::unordered_set<::UITextureInfoPtr*>       mRegisteredPtrs;
     // NOLINTEND
-
-public:
-    // prevent constructor by default
-    UIRepository& operator=(UIRepository const&);
-    UIRepository(UIRepository const&);
-    UIRepository();
 
 public:
     // virtual functions
     // NOLINTBEGIN
-    virtual ~UIRepository() /*override*/ = default;
+    virtual ~UIRepository() /*override*/;
 
     virtual void clearLoadedUITextureInfo() /*override*/;
 
@@ -55,9 +49,25 @@ public:
     // NOLINTEND
 
 public:
+    // prevent constructor by default
+    // NOLINTBEGIN
+    UIRepository& operator=(UIRepository const&);
+    UIRepository();
+    UIRepository(UIRepository const&);
+    // NOLINTEND
+
+public:
     // constructor thunks
     // NOLINTBEGIN
-    MCNAPI void* $ctor(::ResourceLoader& resourceLoader);
+    MCNAPI void* $constructor(::ResourceLoader& resourceLoader);
+    // NOLINTEND
+
+public:
+    // destructor thunk
+    // NOLINTBEGIN
+#if defined(LL_PLAT_A)
+    MCNAPI void $destructor();
+#endif
     // NOLINTEND
 
 public:

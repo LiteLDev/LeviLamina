@@ -7,13 +7,16 @@
 
 namespace SharedTypes::v1_21_120 {
 
-struct CanFlyDefinition : public ::SharedTypes::ActorFlagDefinition<::SharedTypes::v1_21_120::CanFlyDefinition, 21> {
+struct CanFlyDefinition
+: public ::SharedTypes::ActorFlagDefinition<::SharedTypes::v1_21_120::CanFlyDefinition, (::ActorFlags)21> {
 public:
     // static variables
     // NOLINTBEGIN
-    MCNAPI static ::std::string_view const& NAME();
+#if !defined(LL_PLAT_A)
+    MCAPI static ::std::string_view const& NAME();
 
     MCNAPI static ::std::string_view const& TITLE();
+#endif
     // NOLINTEND
 };
 

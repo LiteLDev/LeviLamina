@@ -15,8 +15,20 @@ struct RenderControlMetadata {
 public:
     // member variables
     // NOLINTBEGIN
-    ::ll::TypedStorage<8, 16, ::std::shared_ptr<::UIControl>> control;
-    ::ll::TypedStorage<4, 20, ::BatchClippingState>           clippingState;
-    ::ll::TypedStorage<4, 8, ::BatchVisualState>              visualState;
+    ::std::shared_ptr<::UIControl> control;
+    ::BatchClippingState           clippingState;
+    ::BatchVisualState             visualState;
+    // NOLINTEND
+
+public:
+    // member functions
+    // NOLINTBEGIN
+    MCNAPI ~RenderControlMetadata();
+    // NOLINTEND
+
+public:
+    // destructor thunk
+    // NOLINTBEGIN
+    MCNAPI void $destructor();
     // NOLINTEND
 };

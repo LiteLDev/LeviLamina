@@ -4,10 +4,10 @@
 
 namespace cohtml {
 
-enum class UpdateModelStatus : int {
-    Success            = 0,
-    ModelNotRegistered = 1,
-    DocumentNotCreated = 2,
+enum class UpdateModelStatus : LL_PLATVAL_SC(uint, int){
+    UMS_Success            = 0,
+    UMS_ModelNotRegistered = 1,
+    UMS_DocumentNotCreated = 2,
 };
 
 }

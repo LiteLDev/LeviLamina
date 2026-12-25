@@ -11,15 +11,9 @@ struct ExpectedAnywhereConsume {
 public:
     // member variables
     // NOLINTBEGIN
-    ::ll::UntypedStorage<8, 152> mUnkefab32;
-    ::ll::UntypedStorage<4, 4>   mUnkb207bd;
+    ::ll::UntypedStorage<8, 152> mUnkfd79e4;
+    ::ll::UntypedStorage<4, 4>   mUnkeb17ee;
     // NOLINTEND
-
-public:
-    // prevent constructor by default
-    ExpectedAnywhereConsume& operator=(ExpectedAnywhereConsume const&);
-    ExpectedAnywhereConsume(ExpectedAnywhereConsume const&);
-    ExpectedAnywhereConsume();
 
 public:
     // member functions
@@ -28,8 +22,15 @@ public:
     // NOLINTEND
 
 public:
+    // prevent constructor by default
+    // NOLINTBEGIN
+    ExpectedAnywhereConsume& operator=(ExpectedAnywhereConsume const&);
+    ExpectedAnywhereConsume();
+    // NOLINTEND
+
+public:
     // constructor thunks
     // NOLINTBEGIN
-    MCNAPI void* $ctor(::ItemStack const& item, uint quantity);
+    MCNAPI void* $constructor(::ItemStack const& item, uint quantity);
     // NOLINTEND
 };

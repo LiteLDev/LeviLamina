@@ -29,7 +29,7 @@ public:
 public:
     // destructor thunk
     // NOLINTBEGIN
-    MCNAPI void $dtor();
+    MCNAPI void $destructor();
     // NOLINTEND
 
 public:
@@ -41,8 +41,6 @@ public:
         ::std::unique_ptr<::dcsctp::PacketObserver> packet_observer,
         ::dcsctp::DcSctpOptions const&              options
     );
-
-
     // NOLINTEND
 
 public:

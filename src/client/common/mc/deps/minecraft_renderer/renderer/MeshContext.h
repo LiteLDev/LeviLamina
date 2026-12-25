@@ -2,9 +2,6 @@
 
 #include "mc/_HeaderOutputPredefine.h"
 
-// auto generated inclusion list
-#include "mc/external/render_dragon/resources/ServerResourcePointer.h"
-
 // auto generated forward declare list
 // clang-format off
 class ShaderColor;
@@ -15,6 +12,7 @@ namespace mce { class ImmediateBuffer; }
 namespace mce { class QuadIndexBuffer; }
 namespace mce { class RenderContext; }
 namespace mce { struct BufferResourceService; }
+namespace mce { template <typename T0> class ClientResourcePointer; }
 // clang-format on
 
 namespace mce {
@@ -27,33 +25,106 @@ public:
 public:
     // member variables
     // NOLINTBEGIN
-    ::ll::TypedStorage<8, 8, ::mce::RenderContext&>                                 renderContext;
-    ::ll::TypedStorage<8, 8, ::mce::Camera&>                                        camera;
-    ::ll::TypedStorage<8, 8, ::mce::GlobalConstantBuffers&>                         constantBuffers;
-    ::ll::TypedStorage<8, 8, ::mce::GlobalConstantBufferManager&>                   constantBufferManager;
-    ::ll::TypedStorage<8, 8, ::ShaderColor&>                                        currentShaderColor;
-    ::ll::TypedStorage<8, 8, ::ShaderColor&>                                        currentShaderDarkColor;
-    ::ll::TypedStorage<8, 8, ::mce::BufferResourceService&>                         bufferResourceService;
-    ::ll::TypedStorage<8, 8, ::mce::QuadIndexBuffer&>                               currentQuadIndexBuffer;
-    ::ll::TypedStorage<8, 16, ::mce::ServerResourcePointer<::mce::ImmediateBuffer>> immediateBuffer;
-    ::ll::TypedStorage<4, 20, ::std::optional<::glm::vec4>>                         normalizedClipRegion;
-    ::ll::TypedStorage<1, 1, uchar>                                                 subClientId;
-    ::ll::TypedStorage<1, 1, bool>                                                  isDrawingUI;
-    ::ll::TypedStorage<1, 1, bool>                                                  isDrawingFirstPersonObjects;
-    ::ll::TypedStorage<1, 1, bool>                                                  isDrawingEnvironmentalText;
-    ::ll::TypedStorage<1, 1, bool>                                                  isDrawingPersistentUIElement;
-    ::ll::TypedStorage<1, 1, bool>                                                  isDoingFrameCapture;
-    ::ll::TypedStorage<1, 1, bool>                                                  isDrawingEditorSelectionHighlight;
-    ::ll::TypedStorage<1, 1, bool>                                                  isDrawingMovingBlock;
-    ::ll::TypedStorage<1, 1, bool>                                                  isDitheringEnabled;
-    ::ll::TypedStorage<1, 1, bool>                                                  isAlphaMaskedTintEnabled;
+    ::mce::RenderContext&               renderContext;
+    ::mce::Camera&                      camera;
+    ::mce::GlobalConstantBuffers&       constantBuffers;
+    ::mce::GlobalConstantBufferManager& constantBufferManager;
+    ::ShaderColor&                      currentShaderColor;
+    ::ShaderColor&                      currentShaderDarkColor;
+    ::mce::BufferResourceService&       bufferResourceService;
+    ::mce::QuadIndexBuffer&             currentQuadIndexBuffer;
+    ::ll::UntypedStorage<8, 16>         immediateBuffer;
+    ::std::optional<::glm::vec4>        normalizedClipRegion;
+    uchar                               subClientId;
+    bool                                isDrawingUI;
+    bool                                isDrawingFirstPersonObjects;
+    bool                                isDrawingEnvironmentalText;
+    bool                                isDrawingPersistentUIElement;
+    bool                                isDoingFrameCapture;
+    bool                                isDrawingEditorSelectionHighlight;
+    bool                                isDrawingMovingBlock;
+    bool                                isDitheringEnabled;
+    bool                                isAlphaMaskedTintEnabled;
+    // NOLINTEND
+
+public:
+    // member functions
+    // NOLINTBEGIN
+#if defined(LL_PLAT_A)
+    MCNAPI MeshContext(
+        ::mce::RenderContext&                                 renderContext,
+        uchar const&                                          subClientId,
+        ::mce::Camera&                                        camera,
+        ::mce::GlobalConstantBuffers&                         globalConstantBuffers,
+        ::mce::GlobalConstantBufferManager&                   globalConstantBufferManager,
+        ::ShaderColor&                                        currentShaderColor,
+        ::ShaderColor&                                        currentShaderDarkColor,
+        ::mce::BufferResourceService&                         bufferResourceService,
+        ::mce::QuadIndexBuffer&                               currentQuadIndexBuffer,
+        ::mce::ClientResourcePointer<::mce::ImmediateBuffer>& immediateBuffer
+    );
+#endif
+
+    MCNAPI ~MeshContext();
+    // NOLINTEND
+
+public:
+    // special member functions without symbols
+    // NOLINTBEGIN
+    MeshContext(::mce::MeshContext const&) = default;
+
+    MeshContext(::mce::MeshContext&&) = default;
+
+#if defined(LL_PLAT_C)
+    MeshContext(
+        ::mce::RenderContext&                                 renderContext,
+        uchar const&                                          subClientId,
+        ::mce::Camera&                                        camera,
+        ::mce::GlobalConstantBuffers&                         globalConstantBuffers,
+        ::mce::GlobalConstantBufferManager&                   globalConstantBufferManager,
+        ::ShaderColor&                                        currentShaderColor,
+        ::ShaderColor&                                        currentShaderDarkColor,
+        ::mce::BufferResourceService&                         bufferResourceService,
+        ::mce::QuadIndexBuffer&                               currentQuadIndexBuffer,
+        ::mce::ClientResourcePointer<::mce::ImmediateBuffer>& immediateBuffer
+    );
+#endif
+
+    ::mce::MeshContext& operator=(::mce::MeshContext const&) = default;
+
+    ::mce::MeshContext& operator=(::mce::MeshContext&&) = default;
     // NOLINTEND
 
 public:
     // prevent constructor by default
-    MeshContext& operator=(MeshContext const&);
-    MeshContext(MeshContext const&);
+    // NOLINTBEGIN
     MeshContext();
+    // NOLINTEND
+
+public:
+    // constructor thunks
+    // NOLINTBEGIN
+#if defined(LL_PLAT_A)
+    MCNAPI void* $constructor(
+        ::mce::RenderContext&                                 renderContext,
+        uchar const&                                          subClientId,
+        ::mce::Camera&                                        camera,
+        ::mce::GlobalConstantBuffers&                         globalConstantBuffers,
+        ::mce::GlobalConstantBufferManager&                   globalConstantBufferManager,
+        ::ShaderColor&                                        currentShaderColor,
+        ::ShaderColor&                                        currentShaderDarkColor,
+        ::mce::BufferResourceService&                         bufferResourceService,
+        ::mce::QuadIndexBuffer&                               currentQuadIndexBuffer,
+        ::mce::ClientResourcePointer<::mce::ImmediateBuffer>& immediateBuffer
+    );
+#endif
+    // NOLINTEND
+
+public:
+    // destructor thunk
+    // NOLINTBEGIN
+    MCNAPI void $destructor();
+    // NOLINTEND
 };
 
 } // namespace mce

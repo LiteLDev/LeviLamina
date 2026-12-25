@@ -34,14 +34,25 @@ public:
         ::HandSlot    handSlot,
         ::Vec3 const& clickPos
     ) const /*override*/;
+
+    virtual ~BottleItem() /*override*/ = default;
     // NOLINTEND
 
 public:
     // member functions
     // NOLINTBEGIN
-    MCAPI void _createBottledItem(::Actor& entity, ::ItemStack& instance, ::std::string_view const itemToCreate) const;
+#if defined(LL_PLAT_A)
+    MCNAPI BottleItem(::std::string const& name, int id);
+#endif
 
-    MCAPI void _fillBottleViaDispenser(
+#if !defined(LL_PLAT_A)
+    MCAPI void _createBottledItem(::Actor& entity, ::ItemStack& instance, ::std::string_view itemToCreate) const;
+#endif
+
+#if defined(LL_PLAT_A)
+    MCNAPI void _createBottledItem(::Actor& entity, ::ItemStack& instance, ::std::string_view const itemToCreate) const;
+
+    MCNAPI void _fillBottleViaDispenser(
         ::BlockSource&           region,
         ::std::string_view const bottledItem,
         ::Container&             container,
@@ -49,6 +60,44 @@ public:
         ::Vec3 const&            pos,
         uchar                    face
     ) const;
+#endif
+    // NOLINTEND
+
+public:
+    // special member functions without symbols
+    // NOLINTBEGIN
+#if !defined(LL_PLAT_A)
+    BottleItem(::std::string const& name, int id);
+#endif
+    // NOLINTEND
+
+public:
+    // prevent constructor by default
+    // NOLINTBEGIN
+    BottleItem();
+    // NOLINTEND
+
+public:
+    // static functions
+    // NOLINTBEGIN
+#if !defined(LL_PLAT_A)
+    MCAPI static void _fillBottleViaDispenser(
+        ::BlockSource&     region,
+        ::std::string_view bottledItem,
+        ::Container&       container,
+        int                slot,
+        ::Vec3 const&      pos,
+        uchar              face
+    );
+#endif
+    // NOLINTEND
+
+public:
+    // constructor thunks
+    // NOLINTBEGIN
+#if defined(LL_PLAT_A)
+    MCNAPI void* $constructor(::std::string const& name, int id);
+#endif
     // NOLINTEND
 
 public:
@@ -58,7 +107,7 @@ public:
 
     MCNAPI bool $isLiquidClipItem() const;
 
-    MCNAPI ::InteractionResult $_useOn(
+    LL_PLATVAL_CA(MCAPI, MCNAPI)::InteractionResult $_useOn(
         ::ItemStack&  instance,
         ::Actor&      entity,
         ::BlockPos    pos,
@@ -66,8 +115,6 @@ public:
         ::HandSlot    handSlot,
         ::Vec3 const& clickPos
     ) const;
-
-
     // NOLINTEND
 
 public:

@@ -14,6 +14,10 @@
 // auto generated forward declare list
 // clang-format off
 class Actor;
+#if defined(LL_PLAT_A)
+class DataItem;
+struct ActorDefinitionIdentifier;
+#endif
 struct ActorLink;
 struct SyncedAttribute;
 // clang-format on
@@ -22,42 +26,76 @@ struct AddActorPacketPayload {
 public:
     // member variables
     // NOLINTBEGIN
-    ::ll::TypedStorage<8, 8, ::ActorUniqueID>                               mEntityId;
-    ::ll::TypedStorage<8, 8, ::ActorRuntimeID>                              mRuntimeId;
-    ::ll::TypedStorage<8, 32, ::std::string>                                mActorType;
-    ::ll::TypedStorage<4, 12, ::Vec3>                                       mPos;
-    ::ll::TypedStorage<4, 12, ::Vec3>                                       mVelocity;
-    ::ll::TypedStorage<4, 8, ::Vec2>                                        mRot;
-    ::ll::TypedStorage<4, 4, float>                                         mYHeadRotation;
-    ::ll::TypedStorage<4, 4, float>                                         mYBodyRotation;
-    ::ll::TypedStorage<8, 24, ::std::vector<::SyncedAttribute>>             mAttributes;
-    ::ll::TypedStorage<8, 24, ::SynchedActorData::CopyableDataList>         mData;
-    ::ll::TypedStorage<8, 48, ::PropertySyncData>                           mSynchedProperties;
-    ::ll::TypedStorage<8, 24, ::std::vector<::ActorLink>>                   mLinks;
-    ::ll::TypedStorage<4, 40, ::std::optional<::PassengerOfBlockArguments>> mPassengerOfBlockData;
+    ::ActorUniqueID                              mEntityId;
+    ::ActorRuntimeID                             mRuntimeId;
+    ::std::string                                mActorType;
+    ::Vec3                                       mPos;
+    ::Vec3                                       mVelocity;
+    ::Vec2                                       mRot;
+    float                                        mYHeadRotation;
+    float                                        mYBodyRotation;
+    ::std::vector<::SyncedAttribute>             mAttributes;
+    ::SynchedActorData::CopyableDataList         mData;
+    ::PropertySyncData                           mSynchedProperties;
+    ::std::vector<::ActorLink>                   mLinks;
+    ::std::optional<::PassengerOfBlockArguments> mPassengerOfBlockData;
     // NOLINTEND
-
-public:
-    // prevent constructor by default
-    AddActorPacketPayload();
 
 public:
     // member functions
     // NOLINTBEGIN
     MCNAPI explicit AddActorPacketPayload(::Actor& e);
 
-    MCAPI ~AddActorPacketPayload();
+    MCNAPI AddActorPacketPayload(::AddActorPacketPayload const&);
+
+    LL_PLATVAL_CA(MCAPI, MCNAPI) ~AddActorPacketPayload();
+
+#if defined(LL_PLAT_A)
+    MCNAPI ::std::vector<::SyncedAttribute> const& getAttributes() const;
+
+    MCNAPI ::std::vector<::std::unique_ptr<::DataItem>> const& getData() const;
+
+    MCNAPI ::ActorUniqueID const getEntityId() const;
+
+    MCNAPI ::Vec3 const& getPosition() const;
+
+    MCNAPI ::Vec2 const& getRot() const;
+
+    MCNAPI ::ActorRuntimeID getRuntimeId() const;
+
+    MCNAPI ::PropertySyncData const& getSynchedProperties() const;
+
+    MCNAPI ::ActorDefinitionIdentifier getType() const;
+
+    MCNAPI ::Vec3 const& getVelocity() const;
+
+    MCNAPI float getYBodyRotation() const;
+
+    MCNAPI float getYHeadRotation() const;
+#endif
+
+    MCNAPI ::AddActorPacketPayload& operator=(::AddActorPacketPayload const&);
+
+    MCNAPI ::AddActorPacketPayload& operator=(::AddActorPacketPayload&&);
+    // NOLINTEND
+
+public:
+    // special member functions without symbols
+    // NOLINTBEGIN
+    AddActorPacketPayload() = default;
     // NOLINTEND
 
 public:
     // constructor thunks
     // NOLINTBEGIN
-    MCNAPI void* $ctor(::Actor& e);
+    MCNAPI void* $constructor(::Actor& e);
+
+    MCNAPI void* $constructor(::AddActorPacketPayload const&);
     // NOLINTEND
 
 public:
     // destructor thunk
     // NOLINTBEGIN
-    MCAPI void $dtor();
+    LL_PLATVAL_CA(MCAPI, MCNAPI) void $destructor();
     // NOLINTEND
 };

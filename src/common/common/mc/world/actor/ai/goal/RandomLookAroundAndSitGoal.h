@@ -3,6 +3,7 @@
 #include "mc/_HeaderOutputPredefine.h"
 
 // auto generated inclusion list
+#include "mc/world/actor/ai/goal/BaseGoal.h"
 #include "mc/world/actor/ai/goal/RandomLookAroundGoal.h"
 #include "mc/world/level/Tick.h"
 
@@ -16,18 +17,14 @@ class RandomLookAroundAndSitGoal : public ::RandomLookAroundGoal {
 public:
     // member variables
     // NOLINTBEGIN
-    ::ll::TypedStorage<1, 1, bool>   mContinueSittingOnReload;
-    ::ll::TypedStorage<1, 1, bool>   mContinueIfLeashed;
-    ::ll::TypedStorage<4, 4, int>    mMinLookCount;
-    ::ll::TypedStorage<4, 4, int>    mMaxLookCount;
-    ::ll::TypedStorage<4, 4, int>    mRemainingLookCount;
-    ::ll::TypedStorage<4, 4, int>    mRandomLookAroundCooldown;
-    ::ll::TypedStorage<8, 8, ::Tick> mNextAvailableSitTick;
+    bool   mContinueSittingOnReload;
+    bool   mContinueIfLeashed;
+    int    mMinLookCount;
+    int    mMaxLookCount;
+    int    mRemainingLookCount;
+    int    mRandomLookAroundCooldown;
+    ::Tick mNextAvailableSitTick;
     // NOLINTEND
-
-public:
-    // prevent constructor by default
-    RandomLookAroundAndSitGoal();
 
 public:
     // virtual functions
@@ -43,6 +40,8 @@ public:
     virtual bool canContinueToUse() /*override*/;
 
     virtual void appendDebugInfo(::std::string& str) const /*override*/;
+
+    virtual ~RandomLookAroundAndSitGoal() /*override*/ = default;
     // NOLINTEND
 
 public:
@@ -52,9 +51,21 @@ public:
     // NOLINTEND
 
 public:
+    // special member functions without symbols
+    // NOLINTBEGIN
+    explicit RandomLookAroundAndSitGoal(::Mob&);
+    // NOLINTEND
+
+public:
+    // prevent constructor by default
+    // NOLINTBEGIN
+    RandomLookAroundAndSitGoal();
+    // NOLINTEND
+
+public:
     // constructor thunks
     // NOLINTBEGIN
-    MCNAPI void* $ctor(::Mob& mob, ::std::string name, ::GoalId const& goalId);
+    MCNAPI void* $constructor(::Mob& mob, ::std::string name, ::GoalId const& goalId);
     // NOLINTEND
 
 public:
@@ -71,8 +82,6 @@ public:
     MCNAPI bool $canContinueToUse();
 
     MCNAPI void $appendDebugInfo(::std::string& str) const;
-
-
     // NOLINTEND
 
 public:

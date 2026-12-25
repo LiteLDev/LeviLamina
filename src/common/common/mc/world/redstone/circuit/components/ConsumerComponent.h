@@ -18,14 +18,14 @@ class ConsumerComponent : public ::BaseCircuitComponent {
 public:
     // member variables
     // NOLINTBEGIN
-    ::ll::TypedStorage<8, 24, ::std::vector<::ConsumerComponent*>> mMultiBlockPartConsumers;
-    ::ll::TypedStorage<1, 1, bool>                                 mSecondaryPowered;
-    ::ll::TypedStorage<1, 1, bool>                                 mPropagatePower;
-    ::ll::TypedStorage<1, 1, bool>                                 mPromotedToProducer;
-    ::ll::TypedStorage<1, 1, bool>                                 mAcceptHalfPulse;
-    ::ll::TypedStorage<1, 1, bool>                                 mAcceptSameDirection;
-    ::ll::TypedStorage<1, 1, bool>                                 mUpdatedByOtherConsumer;
-    ::ll::TypedStorage<8, 8, ::CircuitComponentType const>         mCircuitComponentType;
+    ::std::vector<::ConsumerComponent*> mMultiBlockPartConsumers;
+    bool                                mSecondaryPowered;
+    bool                                mPropagatePower;
+    bool                                mPromotedToProducer;
+    bool                                mAcceptHalfPulse;
+    bool                                mAcceptSameDirection;
+    bool                                mUpdatedByOtherConsumer;
+    ::CircuitComponentType const        mCircuitComponentType;
     // NOLINTEND
 
 public:
@@ -51,19 +51,43 @@ public:
 
     virtual ::CircuitComponentType getCircuitComponentType() const /*override*/;
 
-    virtual ~ConsumerComponent() /*override*/;
+    virtual ~ConsumerComponent() /*override*/ = default;
+    // NOLINTEND
+
+public:
+    // member functions
+    // NOLINTBEGIN
+#if defined(LL_PLAT_A)
+    MCNAPI ConsumerComponent();
+#endif
+    // NOLINTEND
+
+public:
+    // special member functions without symbols
+    // NOLINTBEGIN
+#if !defined(LL_PLAT_A)
+    ConsumerComponent() = default;
+#endif
+    // NOLINTEND
+
+public:
+    // constructor thunks
+    // NOLINTBEGIN
+#if defined(LL_PLAT_A)
+    MCNAPI void* $constructor();
+#endif
     // NOLINTEND
 
 public:
     // destructor thunk
     // NOLINTBEGIN
-    MCNAPI void $dtor();
+    MCNAPI void $destructor();
     // NOLINTEND
 
 public:
     // virtual function thunks
     // NOLINTBEGIN
-    MCAPI bool $evaluate(::CircuitSystem& system, ::BlockPos const& pos);
+    LL_PLATVAL_CA(MCAPI, MCNAPI) bool $evaluate(::CircuitSystem& system, ::BlockPos const& pos);
 
     MCNAPI bool $allowConnection(::CircuitSceneGraph& graph, ::CircuitTrackingInfo const& info, bool& bDirectlyPowered);
 
@@ -77,8 +101,6 @@ public:
     MCNAPI bool $needsUpdate();
 
     MCNAPI ::CircuitComponentType $getCircuitComponentType() const;
-
-
     // NOLINTEND
 
 public:

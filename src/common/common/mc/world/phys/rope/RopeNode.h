@@ -9,8 +9,16 @@ struct RopeNode {
 public:
     // member variables
     // NOLINTBEGIN
-    ::ll::TypedStorage<4, 12, ::Vec3> mPos;
-    ::ll::TypedStorage<4, 12, ::Vec3> mPrevPos;
-    ::ll::TypedStorage<1, 1, char>    mFrictionAxis;
+    ::Vec3 mPos;
+    ::Vec3 mPrevPos;
+    char   mFrictionAxis;
+    // NOLINTEND
+
+public:
+    // special member functions without symbols
+    // NOLINTBEGIN
+    RopeNode() = default;
+
+    explicit RopeNode(::Vec3 const&);
     // NOLINTEND
 };

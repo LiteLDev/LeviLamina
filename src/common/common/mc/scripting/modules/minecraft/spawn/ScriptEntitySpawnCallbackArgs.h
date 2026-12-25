@@ -9,8 +9,12 @@
 
 // auto generated forward declare list
 // clang-format off
+class BlockSource;
+class Vec3;
 namespace ScriptModuleMinecraft { class ScriptEntitySpawnType; }
+namespace Scripting { class WeakLifetimeScope; }
 namespace Scripting { struct ClassBinding; }
+namespace br::spawn { struct EntityType; }
 // clang-format on
 
 namespace ScriptModuleMinecraft {
@@ -19,10 +23,39 @@ class ScriptEntitySpawnCallbackArgs {
 public:
     // member variables
     // NOLINTBEGIN
-    ::ll::TypedStorage<8, 32, ::Scripting::StrongTypedObjectHandle<::ScriptModuleMinecraft::ScriptEntitySpawnType>>
-                                                                                mEntitySpawnType;
-    ::ll::TypedStorage<2, 2, ::br::spawn::EntitySpawnReason>                    mEntitySpawnReason;
-    ::ll::TypedStorage<8, 48, ::ScriptModuleMinecraft::ScriptDimensionLocation> mDimensionLocation;
+    ::Scripting::StrongTypedObjectHandle<::ScriptModuleMinecraft::ScriptEntitySpawnType> mEntitySpawnType;
+    ::br::spawn::EntitySpawnReason                                                       mEntitySpawnReason;
+    ::ScriptModuleMinecraft::ScriptDimensionLocation                                     mDimensionLocation;
+    // NOLINTEND
+
+public:
+    // special member functions without symbols
+    // NOLINTBEGIN
+    ScriptEntitySpawnCallbackArgs(::ScriptModuleMinecraft::ScriptEntitySpawnCallbackArgs const&) = default;
+
+    ScriptEntitySpawnCallbackArgs(::ScriptModuleMinecraft::ScriptEntitySpawnCallbackArgs&&) = default;
+
+    ScriptEntitySpawnCallbackArgs(
+        ::Scripting::WeakLifetimeScope,
+        ::br::spawn::EntityType const&,
+        ::br::spawn::EntitySpawnReason,
+        ::BlockSource&,
+        ::Vec3
+    );
+
+    ~ScriptEntitySpawnCallbackArgs() = default;
+
+    ::ScriptModuleMinecraft::ScriptEntitySpawnCallbackArgs&
+    operator=(::ScriptModuleMinecraft::ScriptEntitySpawnCallbackArgs const&) = default;
+
+    ::ScriptModuleMinecraft::ScriptEntitySpawnCallbackArgs&
+    operator=(::ScriptModuleMinecraft::ScriptEntitySpawnCallbackArgs&&) = default;
+    // NOLINTEND
+
+public:
+    // prevent constructor by default
+    // NOLINTBEGIN
+    ScriptEntitySpawnCallbackArgs();
     // NOLINTEND
 
 public:

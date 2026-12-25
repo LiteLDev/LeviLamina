@@ -8,8 +8,8 @@
 
 // auto generated forward declare list
 // clang-format off
-struct RecipeNetIdTag;
 namespace ItemStackRequestCereal { struct RecipeIngredientData; }
+struct RecipeNetIdTag;
 // clang-format on
 
 namespace ItemStackRequestCereal {
@@ -18,9 +18,21 @@ struct CraftRecipeAutoActionData {
 public:
     // member variables
     // NOLINTBEGIN
-    ::ll::TypedStorage<4, 4, ::RecipeNetId>                                                  mRecipeNetId;
-    ::ll::TypedStorage<1, 1, uchar>                                                          mNumCrafts;
-    ::ll::TypedStorage<8, 24, ::std::vector<::ItemStackRequestCereal::RecipeIngredientData>> mIngredients;
+    ::RecipeNetId                                                 mRecipeNetId;
+    uchar                                                         mNumCrafts;
+    ::std::vector<::ItemStackRequestCereal::RecipeIngredientData> mIngredients;
+    // NOLINTEND
+
+public:
+    // member functions
+    // NOLINTBEGIN
+    MCNAPI ~CraftRecipeAutoActionData();
+    // NOLINTEND
+
+public:
+    // destructor thunk
+    // NOLINTBEGIN
+    MCNAPI void $destructor();
     // NOLINTEND
 };
 

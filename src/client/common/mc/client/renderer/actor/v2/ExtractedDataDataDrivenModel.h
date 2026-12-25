@@ -10,28 +10,40 @@
 // clang-format off
 class DataDrivenGeometry;
 class DataDrivenRenderer_tempComponent;
+namespace mce { class MaterialPtr; }
 struct ExtractedRenderController;
 struct ExtractedSkeletonData;
 struct SimpleTextureData;
-namespace mce { class MaterialPtr; }
 // clang-format on
 
 struct ExtractedDataDataDrivenModel {
 public:
     // member variables
     // NOLINTBEGIN
-    ::ll::TypedStorage<8, 24, ::std::vector<::std::string>>                           mMaterialNames;
-    ::ll::TypedStorage<8, 24, ::std::vector<::mce::MaterialPtr>>                      mMaterials;
-    ::ll::TypedStorage<8, 24, ::std::vector<::std::string>>                           mTextureNames;
-    ::ll::TypedStorage<8, 24, ::std::vector<::SimpleTextureData>>                     mTextures;
-    ::ll::TypedStorage<8, 24, ::std::vector<::std::string>>                           mGeometryNames;
-    ::ll::TypedStorage<8, 24, ::std::vector<::std::shared_ptr<::DataDrivenGeometry>>> mGeometries;
-    ::ll::TypedStorage<8, 24, ::std::vector<::ExtractedSkeletonData>>                 mGeometrySkeletons;
-    ::ll::TypedStorage<8, 24, ::std::vector<::ExtractedRenderController>>             mRenderControllers;
-    ::ll::TypedStorage<8, 24, ::std::vector<::DataDrivenRenderer_tempComponent*>>     mTempComponents;
-    ::ll::TypedStorage<4, 24, ::AABB>                                                 mAABB;
-    ::ll::TypedStorage<8, 16, ::ExpressionNode>                                       mHeldItemScaleExpression;
-    ::ll::TypedStorage<1, 1, bool>                                                    mAttachablesSuppored;
-    ::ll::TypedStorage<1, 1, bool>                                                    mHideArmor;
+    ::std::vector<::std::string>                           mMaterialNames;
+    ::std::vector<::mce::MaterialPtr>                      mMaterials;
+    ::std::vector<::std::string>                           mTextureNames;
+    ::std::vector<::SimpleTextureData>                     mTextures;
+    ::std::vector<::std::string>                           mGeometryNames;
+    ::std::vector<::std::shared_ptr<::DataDrivenGeometry>> mGeometries;
+    ::std::vector<::ExtractedSkeletonData>                 mGeometrySkeletons;
+    ::std::vector<::ExtractedRenderController>             mRenderControllers;
+    ::std::vector<::DataDrivenRenderer_tempComponent*>     mTempComponents;
+    ::AABB                                                 mAABB;
+    ::ExpressionNode                                       mHeldItemScaleExpression;
+    bool                                                   mAttachablesSuppored;
+    bool                                                   mHideArmor;
+    // NOLINTEND
+
+public:
+    // member functions
+    // NOLINTBEGIN
+    MCNAPI ~ExtractedDataDataDrivenModel();
+    // NOLINTEND
+
+public:
+    // destructor thunk
+    // NOLINTBEGIN
+    MCNAPI void $destructor();
     // NOLINTEND
 };

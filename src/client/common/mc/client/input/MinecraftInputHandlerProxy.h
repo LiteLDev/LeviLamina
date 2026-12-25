@@ -9,6 +9,20 @@ class MinecraftInputHandlerProxy {
 public:
     // member variables
     // NOLINTBEGIN
-    ::ll::TypedStorage<8, 192, ::MinecraftInputHandlerProxyCallbacks const> mCallbacks;
+    ::MinecraftInputHandlerProxyCallbacks const mCallbacks;
+    // NOLINTEND
+
+public:
+    // special member functions without symbols
+    // NOLINTBEGIN
+    explicit MinecraftInputHandlerProxy(::MinecraftInputHandlerProxyCallbacks const&);
+
+    ~MinecraftInputHandlerProxy() = default;
+    // NOLINTEND
+
+public:
+    // prevent constructor by default
+    // NOLINTBEGIN
+    MinecraftInputHandlerProxy();
     // NOLINTEND
 };

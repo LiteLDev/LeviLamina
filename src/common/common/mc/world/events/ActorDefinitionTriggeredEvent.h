@@ -11,29 +11,33 @@ struct ActorDefinitionTriggeredEvent {
 public:
     // member variables
     // NOLINTBEGIN
-    ::ll::TypedStorage<8, 8, ::Actor&>             mActor;
-    ::ll::TypedStorage<8, 32, ::std::string const> mEvent;
+    ::Actor&            mActor;
+    ::std::string const mEvent;
     // NOLINTEND
-
-public:
-    // prevent constructor by default
-    ActorDefinitionTriggeredEvent& operator=(ActorDefinitionTriggeredEvent const&);
-    ActorDefinitionTriggeredEvent(ActorDefinitionTriggeredEvent const&);
-    ActorDefinitionTriggeredEvent();
 
 public:
     // member functions
     // NOLINTBEGIN
-#ifdef LL_PLAT_C
+#if !defined(LL_PLAT_A)
     MCNAPI ~ActorDefinitionTriggeredEvent();
+#endif
+    // NOLINTEND
+
+public:
+    // prevent constructor by default
+    // NOLINTBEGIN
+#if !defined(LL_PLAT_A)
+    ActorDefinitionTriggeredEvent& operator=(ActorDefinitionTriggeredEvent const&);
+    ActorDefinitionTriggeredEvent();
+    ActorDefinitionTriggeredEvent(ActorDefinitionTriggeredEvent const&);
 #endif
     // NOLINTEND
 
 public:
     // destructor thunk
     // NOLINTBEGIN
-#ifdef LL_PLAT_C
-    MCNAPI void $dtor();
+#if !defined(LL_PLAT_A)
+    MCNAPI void $destructor();
 #endif
     // NOLINTEND
 };

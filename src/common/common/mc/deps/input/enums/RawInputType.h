@@ -2,7 +2,7 @@
 
 #include "mc/_HeaderOutputPredefine.h"
 
-enum class RawInputType : schar {
+enum class RawInputType : char {
     None           = 0,
     MouseButton    = 1,
     MouseWheelUp   = 2,

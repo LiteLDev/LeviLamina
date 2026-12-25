@@ -3,11 +3,11 @@
 #include "mc/_HeaderOutputPredefine.h"
 
 // auto generated inclusion list
-#include "mc/external/absl/AnyInvocable.h"
 #include "mc/external/webrtc/RefCountInterface.h"
 
 // auto generated forward declare list
 // clang-format off
+namespace absl { template <typename T0> class AnyInvocable; }
 namespace webrtc { class DataChannelObserver; }
 namespace webrtc { class PriorityValue; }
 namespace webrtc { class RTCError; }
@@ -19,17 +19,17 @@ namespace webrtc {
 class DataChannelInterface : public ::webrtc::RefCountInterface {
 public:
     // DataChannelInterface inner types define
-    enum class DataState : int {
-        KConnecting = 0,
-        KOpen       = 1,
-        KClosing    = 2,
-        KClosed     = 3,
+    enum class DataState : LL_PLATVAL_CA(int, uint){
+        kConnecting = 0,
+        kOpen       = 1,
+        kClosing    = 2,
+        kClosed     = 3,
     };
 
 public:
     // virtual functions
     // NOLINTBEGIN
-    virtual void RegisterObserver(::webrtc::DataChannelObserver* observer) = 0;
+    virtual void RegisterObserver(::webrtc::DataChannelObserver*) = 0;
 
     virtual void UnregisterObserver() = 0;
 
@@ -69,9 +69,9 @@ public:
 
     virtual void Close() = 0;
 
-    virtual bool Send(::webrtc::DataBuffer const& buffer);
+    virtual bool Send(::webrtc::DataBuffer const&);
 
-    virtual void SendAsync(::webrtc::DataBuffer buffer, ::absl::AnyInvocable<void(::webrtc::RTCError) &&> on_complete);
+    virtual void SendAsync(::webrtc::DataBuffer, ::absl::AnyInvocable<void(::webrtc::RTCError) &&>);
 
     virtual ~DataChannelInterface() /*override*/;
     // NOLINTEND
@@ -85,7 +85,41 @@ public:
 public:
     // destructor thunk
     // NOLINTBEGIN
-    MCNAPI void $dtor();
+#if !defined(LL_PLAT_A)
+    MCNAPI void $destructor();
+#endif
+    // NOLINTEND
+
+public:
+    // virtual function thunks
+    // NOLINTBEGIN
+#if defined(LL_PLAT_A)
+    MCNAPI bool $ordered() const;
+
+    MCNAPI ::std::optional<int> $maxRetransmitsOpt() const;
+
+    MCNAPI ::std::optional<int> $maxPacketLifeTime() const;
+
+    MCNAPI ::std::string $protocol() const;
+
+    MCNAPI bool $negotiated() const;
+
+    MCNAPI ::webrtc::PriorityValue $priority() const;
+
+    MCNAPI ::webrtc::RTCError $error() const;
+
+    MCNAPI bool $Send(::webrtc::DataBuffer const&);
+
+    MCNAPI void $SendAsync(::webrtc::DataBuffer, ::absl::AnyInvocable<void(::webrtc::RTCError) &&>);
+#endif
+    // NOLINTEND
+
+public:
+    // vftables
+    // NOLINTBEGIN
+#if defined(LL_PLAT_A)
+    MCNAPI static void** $vftable();
+#endif
     // NOLINTEND
 };
 

@@ -18,7 +18,9 @@
 // auto generated forward declare list
 // clang-format off
 class Actor;
+#if defined(LL_PLAT_C)
 class BaseActorRenderContext;
+#endif
 class Block;
 class BlockSource;
 class IClientInstance;
@@ -28,14 +30,18 @@ class MinecraftUIRenderContext;
 class RenderChunkBuilder;
 class RenderChunkInstanced;
 class RenderChunkSorterSharedInfo;
+#if defined(LL_PLAT_C)
 class Tessellator;
+#endif
 class UIControl;
 class UICustomRenderer;
 class UIPropertyBag;
+#if defined(LL_PLAT_C)
+namespace ClientBlockPipeline { class TessellatorContext; }
+#endif
+namespace mce::StructureVolumeOffscreenUtils { struct StructureVolumeCaptureRequestInfo; }
 struct ActorBlockSyncMessage;
 struct OffscreenCaptureDescription;
-namespace ClientBlockPipeline { class TessellatorContext; }
-namespace mce::StructureVolumeOffscreenUtils { struct StructureVolumeCaptureRequestInfo; }
 // clang-format on
 
 class StructureVolumeRenderer : public ::MinecraftUICustomRenderer,
@@ -44,29 +50,28 @@ class StructureVolumeRenderer : public ::MinecraftUICustomRenderer,
 public:
     // member variables
     // NOLINTBEGIN
-    ::ll::TypedStorage<1, 1, bool>                                      mInitialize;
-    ::ll::TypedStorage<1, 1, bool>                                      mListenerInitialized;
-    ::ll::TypedStorage<1, 1, bool>                                      mRendered;
-    ::ll::TypedStorage<4, 8, ::Vec2>                                    mRotation;
-    ::ll::TypedStorage<4, 24, ::AABB>                                   mLastArea;
-    ::ll::TypedStorage<8, 16, ::std::shared_ptr<::IRenderChunkGarbage>> mGarbage;
-    ::ll::TypedStorage<8, 8, ::std::unique_ptr<::RenderChunkBuilder>>   mChunkBuilder;
-    ::ll::TypedStorage<8, 64, ::std::unordered_map<::BlockPos, ::std::unique_ptr<::RenderChunkInstanced>>>
-                                                                                mRenderChunkInstances;
-    ::ll::TypedStorage<8, 8, ::Tick>                                            mRenderTick;
-    ::ll::TypedStorage<4, 8, ::Vec2>                                            mLastSortRotation;
-    ::ll::TypedStorage<4, 12, ::Vec3>                                           mSortingCameraPos;
-    ::ll::TypedStorage<1, 1, bool>                                              mResort;
-    ::ll::TypedStorage<8, 8, ::BlockSource*>                                    mUnsafeSourcePointer;
-    ::ll::TypedStorage<8, 16, ::std::shared_ptr<::RenderChunkSorterSharedInfo>> mSharedSortInfo;
-    ::ll::TypedStorage<8, 448, ::RenderChunkSorter>                             mChunkSorter;
-    ::ll::TypedStorage<8, 16, ::mce::MaterialPtr>                               mAxesMaterial;
+    bool                                                                        mInitialize;
+    bool                                                                        mListenerInitialized;
+    bool                                                                        mRendered;
+    ::Vec2                                                                      mRotation;
+    ::AABB                                                                      mLastArea;
+    ::std::shared_ptr<::IRenderChunkGarbage>                                    mGarbage;
+    ::std::unique_ptr<::RenderChunkBuilder>                                     mChunkBuilder;
+    ::std::unordered_map<::BlockPos, ::std::unique_ptr<::RenderChunkInstanced>> mRenderChunkInstances;
+    ::Tick                                                                      mRenderTick;
+    ::Vec2                                                                      mLastSortRotation;
+    ::Vec3                                                                      mSortingCameraPos;
+    bool                                                                        mResort;
+    ::BlockSource*                                                              mUnsafeSourcePointer;
+    ::std::shared_ptr<::RenderChunkSorterSharedInfo>                            mSharedSortInfo;
+    ::RenderChunkSorter                                                         mChunkSorter;
+    ::mce::MaterialPtr                                                          mAxesMaterial;
     // NOLINTEND
 
 public:
     // virtual functions
     // NOLINTBEGIN
-    virtual ~StructureVolumeRenderer() /*override*/ = default;
+    virtual ~StructureVolumeRenderer() /*override*/;
 
     virtual ::std::shared_ptr<::UICustomRenderer> clone() const /*override*/;
 
@@ -99,8 +104,9 @@ public:
 public:
     // member functions
     // NOLINTBEGIN
-    MCAPI StructureVolumeRenderer();
+    LL_PLATVAL_SC(MCNAPI, MCAPI) StructureVolumeRenderer();
 
+#if defined(LL_PLAT_C)
     MCAPI void _initializeChunkBuilder(
         ::ClientBlockPipeline::TessellatorContext& pipelineContext,
         ::BlockSource&                             region,
@@ -109,6 +115,7 @@ public:
     );
 
     MCNAPI void _onAreaChanged(::AABB const& newArea);
+#endif
 
     MCNAPI void _render(
         ::MinecraftUIRenderContext& renderContext,
@@ -120,6 +127,7 @@ public:
         ::std::optional<::mce::StructureVolumeOffscreenUtils::StructureVolumeCaptureRequestInfo> requestInfo
     );
 
+#if defined(LL_PLAT_C)
     MCAPI bool _renderBlocks(::BaseActorRenderContext& renderContext, ::BlockSource& region, ::AABB const& area);
 
     MCNAPI void _renderThumbnailOffscreen(
@@ -129,6 +137,11 @@ public:
         ::OffscreenCaptureDescription const&                                           captureDescription,
         ::mce::StructureVolumeOffscreenUtils::StructureVolumeCaptureRequestInfo const& requestInfo
     );
+#endif
+
+#if defined(LL_PLAT_A)
+    MCNAPI float _getAndResetFloatValue(::UIPropertyBag& bag, ::std::string const& key) const;
+#endif
     // NOLINTEND
 
 public:
@@ -136,9 +149,12 @@ public:
     // NOLINTBEGIN
     MCNAPI static ::std::vector<::BlockPos> _generateChunkStartPositions(::AABB const& area);
 
+#if defined(LL_PLAT_C)
     MCNAPI static float _getAndResetFloatValue(::UIPropertyBag& bag, ::std::string const& key);
+#endif
 
-    MCAPI static void _iterateOverBlockEntities(
+    LL_PLATVAL_SC(MCNAPI, MCAPI)
+    static void _iterateOverBlockEntities(
         ::BlockSource&                                                     region,
         ::AABB const&                                                      area,
         ::std::function<void(::IVanillaRenderBlockActorComponent&)> const& processBlockActor
@@ -148,7 +164,15 @@ public:
 public:
     // constructor thunks
     // NOLINTBEGIN
-    MCAPI void* $ctor();
+    LL_PLATVAL_SC(MCNAPI, MCAPI) void* $constructor();
+    // NOLINTEND
+
+public:
+    // destructor thunk
+    // NOLINTBEGIN
+#if defined(LL_PLAT_A)
+    MCNAPI void $destructor();
+#endif
     // NOLINTEND
 
 public:
@@ -156,8 +180,8 @@ public:
     // NOLINTBEGIN
     MCNAPI ::std::shared_ptr<::UICustomRenderer> $clone() const;
 
-    MCAPI void
-    $render(::MinecraftUIRenderContext& renderContext, ::IClientInstance& client, ::UIControl& owner, int pass);
+    LL_PLATVAL_SC(MCNAPI, MCAPI)
+    void $render(::MinecraftUIRenderContext& renderContext, ::IClientInstance& client, ::UIControl& owner, int pass);
 
     MCNAPI void $onSourceDestroyed(::BlockSource& source);
 
@@ -176,5 +200,17 @@ public:
     MCNAPI void $onAppResumed();
 
     MCNAPI void $onAppSuspended();
+    // NOLINTEND
+
+public:
+    // vftables
+    // NOLINTBEGIN
+#if defined(LL_PLAT_A)
+    MCNAPI static void** $vftable();
+
+    MCNAPI static void** $vftableForAppPlatformListener();
+
+    MCNAPI static void** $vftableForBlockSourceListener();
+#endif
     // NOLINTEND
 };

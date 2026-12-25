@@ -17,23 +17,26 @@ class TreatmentCodenameManager : public ::std::enable_shared_from_this<::Treatme
 public:
     // member variables
     // NOLINTBEGIN
-    ::ll::TypedStorage<8, 32, ::std::string>                   mCodenameString;
-    ::ll::TypedStorage<8, 16, ::Bedrock::PubSub::Subscription> mTreatmentsMonitorSubscription;
-    ::ll::TypedStorage<8, 16, ::Bedrock::PubSub::Subscription> mRealmsFeatureFlagsMonitorSubscription;
-    ::ll::TypedStorage<
-        8,
-        128,
-        ::Bedrock::PubSub::Publisher<void(::std::string_view), ::Bedrock::PubSub::ThreadModel::MultiThreaded, 0>>
-                                                            mCodenameUpdatedPublisher;
-    ::ll::TypedStorage<1, 1, bool>                          mDisableLocalizationForTesting;
-    ::ll::TypedStorage<1, 1, bool>                          mShowActualTreatmentName;
-    ::ll::TypedStorage<8, 24, ::std::vector<::std::string>> mRealmsFeatureFlags;
-    ::ll::TypedStorage<8, 24, ::std::vector<::std::string>> mTreatments;
+    ::std::string                   mCodenameString;
+    ::Bedrock::PubSub::Subscription mTreatmentsMonitorSubscription;
+    ::Bedrock::PubSub::Subscription mRealmsFeatureFlagsMonitorSubscription;
+    ::Bedrock::PubSub::Publisher<void(::std::string_view), ::Bedrock::PubSub::ThreadModel::MultiThreaded, 0>
+                                 mCodenameUpdatedPublisher;
+    bool                         mDisableLocalizationForTesting;
+    bool                         mShowActualTreatmentName;
+    ::std::vector<::std::string> mRealmsFeatureFlags;
+    ::std::vector<::std::string> mTreatments;
     // NOLINTEND
 
 public:
     // member functions
     // NOLINTBEGIN
+#if defined(LL_PLAT_A)
+    MCNAPI TreatmentCodenameManager();
+#endif
+
+    MCNAPI ~TreatmentCodenameManager();
+
     MCNAPI void const _generateCodenames(
         ::std::vector<::std::string> const& treatments,
         ::std::vector<::std::string>&       codenamesInUse,
@@ -51,5 +54,27 @@ public:
     MCNAPI void registerRealmsFeatureNamesListener(::RealmsAPI& realmsAPI);
 
     MCNAPI void registerTreatmentsListener(::std::weak_ptr<::FlightingService> flightingService);
+    // NOLINTEND
+
+public:
+    // special member functions without symbols
+    // NOLINTBEGIN
+#if defined(LL_PLAT_C)
+    TreatmentCodenameManager() = default;
+#endif
+    // NOLINTEND
+
+public:
+    // constructor thunks
+    // NOLINTBEGIN
+#if defined(LL_PLAT_A)
+    MCNAPI void* $constructor();
+#endif
+    // NOLINTEND
+
+public:
+    // destructor thunk
+    // NOLINTBEGIN
+    MCNAPI void $destructor();
     // NOLINTEND
 };

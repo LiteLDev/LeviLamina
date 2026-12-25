@@ -22,7 +22,7 @@ class PlayerDimensionTransferProxy : public ::IPlayerDimensionTransferProxy {
 public:
     // virtual functions
     // NOLINTBEGIN
-    virtual ~PlayerDimensionTransferProxy() /*override*/ = default;
+    virtual ~PlayerDimensionTransferProxy() /*override*/;
 
     virtual void playerDimensionChangedEvent(
         ::Player&       player,
@@ -69,6 +69,14 @@ public:
     // NOLINTEND
 
 public:
+    // destructor thunk
+    // NOLINTBEGIN
+#if defined(LL_PLAT_A)
+    MCNAPI void $destructor();
+#endif
+    // NOLINTEND
+
+public:
     // virtual function thunks
     // NOLINTBEGIN
     MCNAPI void
@@ -109,7 +117,13 @@ public:
     $hasSubChunksAt(::Player const& player, ::BlockPos const& min, ::BlockPos const& max) const;
 
     MCNAPI void $transferTickingArea(::Actor& actor, ::Dimension& dimension);
+    // NOLINTEND
 
-
+public:
+    // vftables
+    // NOLINTBEGIN
+#if defined(LL_PLAT_A)
+    MCNAPI static void** $vftable();
+#endif
     // NOLINTEND
 };

@@ -19,15 +19,17 @@ class MarketplaceSearchTextCommandGroup : public ::OreUI::CommandGroupBase<::Ore
 public:
     // member variables
     // NOLINTBEGIN
-    ::ll::TypedStorage<8, 24, ::Bedrock::NotNullNonOwnerPtr<::MarketplaceSearchState>> mSearchState;
-    ::ll::TypedStorage<8, 168, ::OreUI::Detail::CallableImpl<void, ::std::string>>     mSubmitSearchText;
-    ::ll::TypedStorage<8, 168, ::OreUI::Detail::CallableImpl<void>>                    mCancelSearch;
-    ::ll::TypedStorage<8, 168, ::OreUI::Detail::CallableImpl<void>>                    mClearSearchText;
+    ::Bedrock::NotNullNonOwnerPtr<::MarketplaceSearchState> mSearchState;
+    ::OreUI::Detail::CallableImpl<void, ::std::string>      mSubmitSearchText;
+    ::OreUI::Detail::CallableImpl<void>                     mCancelSearch;
+    ::OreUI::Detail::CallableImpl<void>                     mClearSearchText;
     // NOLINTEND
 
 public:
-    // prevent constructor by default
-    MarketplaceSearchTextCommandGroup();
+    // virtual functions
+    // NOLINTBEGIN
+    virtual ~MarketplaceSearchTextCommandGroup() /*override*/ = default;
+    // NOLINTEND
 
 public:
     // member functions
@@ -36,15 +38,37 @@ public:
     // NOLINTEND
 
 public:
+    // prevent constructor by default
+    // NOLINTBEGIN
+    MarketplaceSearchTextCommandGroup();
+    // NOLINTEND
+
+public:
     // static variables
     // NOLINTBEGIN
-    MCNAPI static ::std::add_lvalue_reference_t<char const[]> NAME();
+    MCNAPI static ::std::add_lvalue_reference_t<char const[46]> NAME();
     // NOLINTEND
 
 public:
     // constructor thunks
     // NOLINTBEGIN
-    MCNAPI void* $ctor(::OreUI::GameDependencies const& game);
+    MCNAPI void* $constructor(::OreUI::GameDependencies const& game);
+    // NOLINTEND
+
+public:
+    // destructor thunk
+    // NOLINTBEGIN
+#if defined(LL_PLAT_A)
+    MCNAPI void $destructor();
+#endif
+    // NOLINTEND
+
+public:
+    // vftables
+    // NOLINTBEGIN
+#if defined(LL_PLAT_A)
+    MCNAPI static void** $vftable();
+#endif
     // NOLINTEND
 };
 

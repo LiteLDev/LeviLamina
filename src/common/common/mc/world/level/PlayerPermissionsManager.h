@@ -14,6 +14,9 @@
 // clang-format off
 class Player;
 class PlayerAbilitiesManager;
+#if defined(LL_PLAT_A)
+class PlayerListEntry;
+#endif
 class PlayerListManager;
 namespace Bedrock::PubSub::ThreadModel { struct SingleThreaded; }
 // clang-format on
@@ -22,38 +25,27 @@ class PlayerPermissionsManager {
 public:
     // member variables
     // NOLINTBEGIN
-    ::ll::TypedStorage<8, 24, ::Bedrock::NonOwnerPointer<::PlayerAbilitiesManager>> mPlayerAbilitiesManager;
-    ::ll::TypedStorage<8, 24, ::Bedrock::NonOwnerPointer<::PlayerListManager>>      mPlayerListManager;
-    ::ll::TypedStorage<8, 64, ::std::function<::Player*()>>                         mGetPrimaryLocalPlayer;
-    ::ll::TypedStorage<8, 8, ::ActorUniqueID>                                       mCurrentPlayerID;
-    ::ll::TypedStorage<1, 2, ::std::optional<::PlayerPermissionLevel>>              mCurrentPlayerPermissionLevel;
-    ::ll::TypedStorage<8, 24, ::std::vector<::std::pair<::AbilitiesIndex, bool>>>   mCurrentPlayerPermissionsList;
-    ::ll::TypedStorage<8, 24, ::std::vector<::std::pair<::AbilitiesIndex, bool>>>   mLocalPlayerPermissionsList;
-    ::ll::TypedStorage<8, 16, ::Bedrock::PubSub::Subscription>                      mPlayerAbilitiesSubscription;
-    ::ll::TypedStorage<
-        8,
-        48,
-        ::Bedrock::PubSub::
-            Publisher<void(::ActorUniqueID const&, bool), ::Bedrock::PubSub::ThreadModel::SingleThreaded, 0>>
+    ::Bedrock::NonOwnerPointer<::PlayerAbilitiesManager> mPlayerAbilitiesManager;
+    ::Bedrock::NonOwnerPointer<::PlayerListManager>      mPlayerListManager;
+    ::std::function<::Player*()>                         mGetPrimaryLocalPlayer;
+    ::ActorUniqueID                                      mCurrentPlayerID;
+    ::std::optional<::PlayerPermissionLevel>             mCurrentPlayerPermissionLevel;
+    ::std::vector<::std::pair<::AbilitiesIndex, bool>>   mCurrentPlayerPermissionsList;
+    ::std::vector<::std::pair<::AbilitiesIndex, bool>>   mLocalPlayerPermissionsList;
+    ::Bedrock::PubSub::Subscription                      mPlayerAbilitiesSubscription;
+    ::Bedrock::PubSub::Publisher<void(::ActorUniqueID const&, bool), ::Bedrock::PubSub::ThreadModel::SingleThreaded, 0>
         mPlayerPermissionsChangedPublisher;
-    ::ll::TypedStorage<
-        8,
-        48,
-        ::Bedrock::PubSub::Publisher<
-            void(::ActorUniqueID const&, ::std::optional<::PlayerPermissionLevel>),
-            ::Bedrock::PubSub::ThreadModel::SingleThreaded,
-            0>>
+    ::Bedrock::PubSub::Publisher<
+        void(::ActorUniqueID const&, ::std::optional<::PlayerPermissionLevel>),
+        ::Bedrock::PubSub::ThreadModel::SingleThreaded,
+        0>
         mCachedPlayerPermissionLevelChangedPublisher;
     // NOLINTEND
 
 public:
-    // prevent constructor by default
-    PlayerPermissionsManager();
-
-public:
     // virtual functions
     // NOLINTBEGIN
-    virtual ~PlayerPermissionsManager() = default;
+    virtual ~PlayerPermissionsManager();
 
     virtual bool hasPlayerPermissions(::ActorUniqueID playerId) const;
     // NOLINTEND
@@ -69,7 +61,7 @@ public:
 
     MCNAPI void _loadLocalPermissionsList();
 
-#ifdef LL_PLAT_C
+#if !defined(LL_PLAT_S)
     MCNAPI void _updatePermissionLevel();
 
     MCNAPI void _updatePermissionsList();
@@ -86,20 +78,59 @@ public:
     ) const;
 
     MCNAPI bool evaluateCanKickPlayer(::ActorUniqueID playerId, ::ActorUniqueID localPlayerId);
+#endif
 
+#if defined(LL_PLAT_A)
+    MCNAPI ::Bedrock::PubSub::Publisher<
+        void(::ActorUniqueID const&, ::std::optional<::PlayerPermissionLevel>),
+        ::Bedrock::PubSub::ThreadModel::SingleThreaded,
+        0>& getCachedPlayerPermissionLevelChangedPublisher();
+
+    MCNAPI ::ActorUniqueID getCurrentPlayerId() const;
+
+    MCNAPI ::std::optional<::PlayerPermissionLevel> getCurrentPlayerPermissionLevel(::ActorUniqueID playerId) const;
+#endif
+
+#if !defined(LL_PLAT_S)
     MCNAPI ::std::optional<::std::vector<::std::pair<::AbilitiesIndex, bool>>>
     getCurrentPlayerPermissionsList(::ActorUniqueID playerId) const;
+#endif
 
+#if defined(LL_PLAT_A)
+    MCNAPI ::PlayerListEntry* getPlayerFromAUID(::ActorUniqueID playerId) const;
+
+    MCNAPI ::Bedrock::PubSub::
+        Publisher<void(::ActorUniqueID const&, bool), ::Bedrock::PubSub::ThreadModel::SingleThreaded, 0>&
+        getPlayerPermissionsChangedPublisher();
+
+    MCNAPI bool isPlayerInList(::ActorUniqueID playerId) const;
+
+    MCNAPI bool isPlayerValid(::ActorUniqueID playerId) const;
+#endif
+
+#if !defined(LL_PLAT_S)
     MCNAPI bool loadPlayerPermissions(::ActorUniqueID playerId);
 
     MCNAPI bool savePlayerPermissions(::ActorUniqueID playerId);
 #endif
+
+#if defined(LL_PLAT_A)
+    MCNAPI bool setPlayerPermission(::ActorUniqueID playerId, ::AbilitiesIndex index, bool value);
+
+    MCNAPI bool setPlayerPermissionLevel(::ActorUniqueID playerId, ::PlayerPermissionLevel permissionLevel);
+#endif
+    // NOLINTEND
+
+public:
+    // prevent constructor by default
+    // NOLINTBEGIN
+    PlayerPermissionsManager();
     // NOLINTEND
 
 public:
     // constructor thunks
     // NOLINTBEGIN
-    MCNAPI void* $ctor(
+    MCNAPI void* $constructor(
         ::Bedrock::NonOwnerPointer<::PlayerAbilitiesManager> playerAbilitiesManager,
         ::Bedrock::NonOwnerPointer<::PlayerListManager>      playerListManager,
         ::std::function<::Player*()>                         getPrimaryLocalPlayer
@@ -107,10 +138,24 @@ public:
     // NOLINTEND
 
 public:
+    // destructor thunk
+    // NOLINTBEGIN
+#if defined(LL_PLAT_A)
+    MCNAPI void $destructor();
+#endif
+    // NOLINTEND
+
+public:
     // virtual function thunks
     // NOLINTBEGIN
     MCNAPI bool $hasPlayerPermissions(::ActorUniqueID playerId) const;
+    // NOLINTEND
 
-
+public:
+    // vftables
+    // NOLINTBEGIN
+#if defined(LL_PLAT_A)
+    MCNAPI static void** $vftable();
+#endif
     // NOLINTEND
 };

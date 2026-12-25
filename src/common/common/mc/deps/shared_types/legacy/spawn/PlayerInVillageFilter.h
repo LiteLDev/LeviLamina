@@ -8,8 +8,8 @@ struct PlayerInVillageFilter {
 public:
     // member variables
     // NOLINTBEGIN
-    ::ll::TypedStorage<4, 4, uint> mDistance;
-    ::ll::TypedStorage<4, 4, uint> mTolerance;
+    uint mDistance;
+    uint mTolerance;
     // NOLINTEND
 };
 

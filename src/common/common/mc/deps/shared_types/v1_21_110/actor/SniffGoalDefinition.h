@@ -12,17 +12,19 @@ struct SniffGoalDefinition : public ::SharedTypes::BaseGoalDefinition {
 public:
     // member variables
     // NOLINTBEGIN
-    ::ll::TypedStorage<4, 4, float>                     mDuration;
-    ::ll::TypedStorage<4, 4, float>                     mSniffingRadius;
-    ::ll::TypedStorage<4, 4, float>                     mSuspicionRadiusHorizontal;
-    ::ll::TypedStorage<4, 4, float>                     mSuspicionRadiusVertical;
-    ::ll::TypedStorage<4, 8, ::SharedTypes::FloatRange> mCooldownRangeSeconds;
+    float                     mDuration;
+    float                     mSniffingRadius;
+    float                     mSuspicionRadiusHorizontal;
+    float                     mSuspicionRadiusVertical;
+    ::SharedTypes::FloatRange mCooldownRangeSeconds;
     // NOLINTEND
 
 public:
     // static variables
     // NOLINTBEGIN
-    MCNAPI static ::std::string_view const& NAME();
+#if !defined(LL_PLAT_A)
+    MCAPI static ::std::string_view const& NAME();
+#endif
     // NOLINTEND
 };
 

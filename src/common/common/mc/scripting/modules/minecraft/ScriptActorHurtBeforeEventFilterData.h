@@ -12,21 +12,38 @@ struct ScriptActorHurtBeforeEventFilterData {
 public:
     // member variables
     // NOLINTBEGIN
-    ::ll::TypedStorage<8, 96, ::ScriptModuleMinecraft::ScriptActorData> mActorData;
-    ::ll::TypedStorage<4, 4, ::SharedTypes::Legacy::ActorDamageCause>   mDamageCause;
+    ::ScriptModuleMinecraft::ScriptActorData mActorData;
+    ::SharedTypes::Legacy::ActorDamageCause  mDamageCause;
     // NOLINTEND
-
-public:
-    // prevent constructor by default
-    ScriptActorHurtBeforeEventFilterData();
 
 public:
     // member functions
     // NOLINTBEGIN
+#if !defined(LL_PLAT_A)
     MCNAPI ScriptActorHurtBeforeEventFilterData(
         ::ScriptModuleMinecraft::ScriptActorData actorData,
         ::SharedTypes::Legacy::ActorDamageCause  damageCause
     );
+#endif
+
+    MCNAPI ~ScriptActorHurtBeforeEventFilterData();
+    // NOLINTEND
+
+public:
+    // special member functions without symbols
+    // NOLINTBEGIN
+#if defined(LL_PLAT_A)
+    ScriptActorHurtBeforeEventFilterData(
+        ::ScriptModuleMinecraft::ScriptActorData actorData,
+        ::SharedTypes::Legacy::ActorDamageCause  damageCause
+    );
+#endif
+    // NOLINTEND
+
+public:
+    // prevent constructor by default
+    // NOLINTBEGIN
+    ScriptActorHurtBeforeEventFilterData();
     // NOLINTEND
 
 public:
@@ -39,8 +56,18 @@ public:
 public:
     // constructor thunks
     // NOLINTBEGIN
-    MCNAPI void*
-    $ctor(::ScriptModuleMinecraft::ScriptActorData actorData, ::SharedTypes::Legacy::ActorDamageCause damageCause);
+#if !defined(LL_PLAT_A)
+    MCNAPI void* $constructor(
+        ::ScriptModuleMinecraft::ScriptActorData actorData,
+        ::SharedTypes::Legacy::ActorDamageCause  damageCause
+    );
+#endif
+    // NOLINTEND
+
+public:
+    // destructor thunk
+    // NOLINTBEGIN
+    MCNAPI void $destructor();
     // NOLINTEND
 };
 

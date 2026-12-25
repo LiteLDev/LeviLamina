@@ -5,12 +5,25 @@
 // auto generated forward declare list
 // clang-format off
 class BlockReducer;
+#if defined(LL_PLAT_A)
+class ItemStack;
+#endif
 // clang-format on
 
-class ExternalRecipeStore {
+class ExternalRecipeStore : public ::ll::IndirectReturn<ExternalRecipeStore> {
 public:
     // member variables
     // NOLINTBEGIN
-    ::ll::TypedStorage<8, 8, ::BlockReducer*> mBlockReducer;
+    ::BlockReducer* mBlockReducer;
+    // NOLINTEND
+
+public:
+    // member functions
+    // NOLINTBEGIN
+#if defined(LL_PLAT_A)
+    MCNAPI void registerBlockReduction(::ItemStack const& block, ::std::vector<::ItemStack> const& elements);
+
+    MCNAPI void setBlockReducer(::BlockReducer* reducer);
+#endif
     // NOLINTEND
 };

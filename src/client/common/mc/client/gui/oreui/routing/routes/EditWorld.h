@@ -21,15 +21,9 @@ class EditWorld : public ::OreUI::IEntryPoint {
 public:
     // member variables
     // NOLINTBEGIN
-    ::ll::TypedStorage<8, 64, ::std::function<::ILevelListCache&()>> mLevelListCacheProvider;
-    ::ll::TypedStorage<8, 8, ::ui::ScreenTechStackSelector const&>   mScreenTechStackSelector;
+    ::std::function<::ILevelListCache&()> mLevelListCacheProvider;
+    ::ui::ScreenTechStackSelector const&  mScreenTechStackSelector;
     // NOLINTEND
-
-public:
-    // prevent constructor by default
-    EditWorld& operator=(EditWorld const&);
-    EditWorld(EditWorld const&);
-    EditWorld();
 
 public:
     // virtual functions
@@ -41,6 +35,38 @@ public:
         ::SceneFactory&                                     sceneFactory,
         ::Bedrock::NotNullNonOwnerPtr<::ISceneStack> const& sceneStack
     ) const /*override*/;
+
+    virtual ~EditWorld() /*override*/ = default;
+    // NOLINTEND
+
+public:
+    // member functions
+    // NOLINTBEGIN
+#if defined(LL_PLAT_A)
+    MCNAPI EditWorld(
+        ::std::function<::ILevelListCache&()> levelListCacheProvider,
+        ::ui::ScreenTechStackSelector const&  screenTechStackSelector
+    );
+#endif
+    // NOLINTEND
+
+public:
+    // special member functions without symbols
+    // NOLINTBEGIN
+#if defined(LL_PLAT_C)
+    EditWorld(
+        ::std::function<::ILevelListCache&()> levelListCacheProvider,
+        ::ui::ScreenTechStackSelector const&  screenTechStackSelector
+    );
+#endif
+    // NOLINTEND
+
+public:
+    // prevent constructor by default
+    // NOLINTBEGIN
+    EditWorld& operator=(EditWorld const&);
+    EditWorld();
+    EditWorld(EditWorld const&);
     // NOLINTEND
 
 public:
@@ -52,9 +78,36 @@ public:
 public:
     // static variables
     // NOLINTBEGIN
+#if defined(LL_PLAT_A)
+    MCNAPI static ::std::add_lvalue_reference_t<char const[11]> BASE_SCREEN_ID();
+#endif
+
     MCNAPI static ::std::add_lvalue_reference_t<char const[19]> LEGACY_ROUTE();
 
-    MCNAPI static ::std::add_lvalue_reference_t<char const[]> ROUTE();
+#if defined(LL_PLAT_A)
+    MCNAPI static ::std::add_lvalue_reference_t<char const[7]> PACK_ID();
+#endif
+
+    MCNAPI static ::std::add_lvalue_reference_t<char const[12]> ROUTE();
+    // NOLINTEND
+
+public:
+    // constructor thunks
+    // NOLINTBEGIN
+#if defined(LL_PLAT_A)
+    MCNAPI void* $constructor(
+        ::std::function<::ILevelListCache&()> levelListCacheProvider,
+        ::ui::ScreenTechStackSelector const&  screenTechStackSelector
+    );
+#endif
+    // NOLINTEND
+
+public:
+    // destructor thunk
+    // NOLINTBEGIN
+#if defined(LL_PLAT_A)
+    MCNAPI void $destructor();
+#endif
     // NOLINTEND
 
 public:

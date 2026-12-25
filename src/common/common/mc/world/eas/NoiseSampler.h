@@ -4,6 +4,12 @@
 
 namespace EAS {
 
-class NoiseSampler {};
+class NoiseSampler {
+public:
+    // special member functions without symbols
+    // NOLINTBEGIN
+    NoiseSampler() = default;
+    // NOLINTEND
+};
 
 } // namespace EAS

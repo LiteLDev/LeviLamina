@@ -21,6 +21,22 @@ namespace mce { class TextureGroup; }
 
 class ClientCommands {
 public:
+    // member functions
+    // NOLINTBEGIN
+#if defined(LL_PLAT_A)
+    MCNAPI ~ClientCommands();
+#endif
+    // NOLINTEND
+
+public:
+    // special member functions without symbols
+    // NOLINTBEGIN
+#if defined(LL_PLAT_C)
+    ~ClientCommands() = default;
+#endif
+    // NOLINTEND
+
+public:
     // static functions
     // NOLINTBEGIN
     MCNAPI static void init(
@@ -30,6 +46,10 @@ public:
         ::Bedrock::NotNullNonOwnerPtr<::Bedrock::DevTools::CommandExecutor> devToolsCommandExecutor,
         ::std::weak_ptr<::AppScripting::IAppScriptManager>                  appScriptManager
     );
+
+#if defined(LL_PLAT_A)
+    MCNAPI static void setupSplitScreenStandard(::MinecraftCommands& minecraftCommands);
+#endif
 
     MCNAPI static void setupStandard(
         ::MinecraftCommands&                   minecraftCommands,
@@ -43,5 +63,13 @@ public:
     );
 
     MCNAPI static void setupStartMenuScreen(::MinecraftCommands& minecraftCommands, ::IMinecraftGame& minecraftClient);
+    // NOLINTEND
+
+public:
+    // destructor thunk
+    // NOLINTBEGIN
+#if defined(LL_PLAT_A)
+    MCNAPI void $destructor();
+#endif
     // NOLINTEND
 };

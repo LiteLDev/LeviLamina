@@ -19,24 +19,30 @@ struct MoveToEntityGoalDefinition : public ::SharedTypes::v1_26_10::Brain::BaseG
 public:
     // member variables
     // NOLINTBEGIN
-    ::ll::TypedStorage<
-        8,
-        48,
-        ::SharedTypes::v1_21_130::Brain::MemoryIdentifierDefinition<::SharedTypes::Brain::EntityRef>>
-                                                                                               mTargetMemory;
-    ::ll::TypedStorage<8, 24, ::std::vector<::SharedTypes::v1_21_120::ActorDefinitionTrigger>> mOnReachTriggers;
-    ::ll::TypedStorage<4, 4, float>                                                            mSpeedMod;
+    ::SharedTypes::v1_21_130::Brain::MemoryIdentifierDefinition<::SharedTypes::Brain::EntityRef> mTargetMemory;
+    ::std::vector<::SharedTypes::v1_21_120::ActorDefinitionTrigger>                              mOnReachTriggers;
+    float                                                                                        mSpeedMod;
     // NOLINTEND
-
-public:
-    // prevent constructor by default
-    MoveToEntityGoalDefinition& operator=(MoveToEntityGoalDefinition const&);
-    MoveToEntityGoalDefinition();
 
 public:
     // member functions
     // NOLINTBEGIN
     MCNAPI MoveToEntityGoalDefinition(::SharedTypes::v1_26_30::Brain::MemoryGoals::MoveToEntityGoalDefinition const&);
+
+#if defined(LL_PLAT_A)
+    MCNAPI MoveToEntityGoalDefinition(::SharedTypes::v1_26_30::Brain::MemoryGoals::MoveToEntityGoalDefinition&&);
+
+    MCNAPI ~MoveToEntityGoalDefinition();
+
+    MCNAPI ::SharedTypes::v1_26_30::Brain::MemoryGoals::MoveToEntityGoalDefinition&
+    operator=(::SharedTypes::v1_26_30::Brain::MemoryGoals::MoveToEntityGoalDefinition&&);
+#endif
+    // NOLINTEND
+
+public:
+    // prevent constructor by default
+    // NOLINTBEGIN
+    MoveToEntityGoalDefinition& operator=(MoveToEntityGoalDefinition const&);
     // NOLINTEND
 
 public:
@@ -48,13 +54,27 @@ public:
 public:
     // static variables
     // NOLINTBEGIN
-    MCNAPI static ::std::string_view const& NAME();
+#if !defined(LL_PLAT_A)
+    MCAPI static ::std::string_view const& NAME();
+#endif
     // NOLINTEND
 
 public:
     // constructor thunks
     // NOLINTBEGIN
-    MCNAPI void* $ctor(::SharedTypes::v1_26_30::Brain::MemoryGoals::MoveToEntityGoalDefinition const&);
+    MCNAPI void* $constructor(::SharedTypes::v1_26_30::Brain::MemoryGoals::MoveToEntityGoalDefinition const&);
+
+#if defined(LL_PLAT_A)
+    MCNAPI void* $constructor(::SharedTypes::v1_26_30::Brain::MemoryGoals::MoveToEntityGoalDefinition&&);
+#endif
+    // NOLINTEND
+
+public:
+    // destructor thunk
+    // NOLINTBEGIN
+#if defined(LL_PLAT_A)
+    MCNAPI void $destructor();
+#endif
     // NOLINTEND
 };
 

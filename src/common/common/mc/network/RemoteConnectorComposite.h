@@ -3,48 +3,62 @@
 #include "mc/_HeaderOutputPredefine.h"
 
 // auto generated inclusion list
+#if defined(LL_PLAT_S)
+#include "mc/deps/core/utility/EnableNonOwnerReferences.h"
+#endif
 #include "mc/deps/core/utility/NonOwnerPointer.h"
+#if defined(LL_PLAT_S)
+#include "mc/network/Connector.h"
+#include "mc/network/NetherNetConnector.h"
+#include "mc/network/NetworkEnableDisableListener.h"
+#endif
 #include "mc/network/RakNetConnector.h"
+#if !defined(LL_PLAT_S)
 #include "mc/network/RakPeerHelper.h"
+#endif
 #include "mc/network/RemoteConnector.h"
 #include "mc/network/TransportLayer.h"
 #include "mc/platform/brstd/copyable_function.h"
 
 // auto generated forward declare list
 // clang-format off
+#if !defined(LL_PLAT_S)
 class NetherNetTransportFactory;
+#endif
 class NetworkIdentifier;
 class NetworkSessionOwner;
 class PrivateKeyManager;
-class RakNetConnector;
-struct ConnectionDefinition;
-struct NetherNetConnector;
 namespace NetherNet { class IIdentityAssertionGenerator; }
+#if !defined(LL_PLAT_S)
 namespace RakNet { struct RakPeerConfiguration; }
+#endif
 namespace Social { class GameConnectionInfo; }
 namespace Social { struct ResolvedExperienceInfo; }
+struct ConnectionDefinition;
+#if !defined(LL_PLAT_S)
+struct NetherNetConnector;
+#endif
 // clang-format on
 
 class RemoteConnectorComposite : public ::RemoteConnector {
 public:
     // member variables
     // NOLINTBEGIN
-    ::ll::TypedStorage<8, 24, ::Bedrock::NotNullNonOwnerPtr<::NetworkSessionOwner>> mNetworkSessionOwner;
-    ::ll::TypedStorage<8, 8, ::std::unique_ptr<::NetherNetConnector>>               mNetherNetConnector;
-    ::ll::TypedStorage<8, 8, ::std::unique_ptr<::RakNetConnector>>                  mRakNetConnector;
+    ::Bedrock::NotNullNonOwnerPtr<::NetworkSessionOwner> mNetworkSessionOwner;
+    ::std::unique_ptr<::NetherNetConnector>              mNetherNetConnector;
+    ::std::unique_ptr<::RakNetConnector>                 mRakNetConnector;
     // NOLINTEND
 
-#ifdef LL_PLAT_S
-#else // LL_PLAT_C
-public:
-    // prevent constructor by default
-    RemoteConnectorComposite();
-
-#endif
 public:
     // virtual functions
     // NOLINTBEGIN
+#if defined(LL_PLAT_S)
     virtual ~RemoteConnectorComposite() /*override*/ = default;
+#endif
+
+#if !defined(LL_PLAT_S)
+    virtual ~RemoteConnectorComposite() /*override*/;
+#endif
 
     virtual void setDisableLanSignaling(bool disableLanSignaling) /*override*/;
 
@@ -98,43 +112,97 @@ public:
 public:
     // member functions
     // NOLINTBEGIN
-#ifdef LL_PLAT_C
+#if defined(LL_PLAT_C)
     MCNAPI RemoteConnectorComposite(
         ::RakNetConnector::ConnectionCallbacks&              callbacks,
         ::brstd::copyable_function<bool() const>             isNetworkAllowed,
         ::Bedrock::NotNullNonOwnerPtr<::NetworkSessionOwner> networkSessionOwner
     );
+#endif
 
-    MCAPI ::Bedrock::NotNullNonOwnerPtr<::RemoteConnector> getActiveConnector() const;
+#if !defined(LL_PLAT_S)
+    LL_PLATVAL_CA(MCAPI, MCNAPI)::Bedrock::NotNullNonOwnerPtr<::RemoteConnector> getActiveConnector() const;
+#endif
 
-    MCAPI void initializeNetherNetConnector(
+#if defined(LL_PLAT_A)
+    MCNAPI ::Bedrock::NotNullNonOwnerPtr<::NetherNetConnector> getNetherNetConnector() const;
+
+    MCNAPI ::Bedrock::NotNullNonOwnerPtr<::RakNetConnector> getRakNetConnector() const;
+#endif
+
+#if !defined(LL_PLAT_S)
+    LL_PLATVAL_CA(MCAPI, MCNAPI)
+    void initializeNetherNetConnector(
         ::NetherNetTransportFactory const& transportFactory,
         ::std::shared_ptr<void>            httpLibraryToken
     );
 
-    MCAPI void initializeRakNetConnector(
+    LL_PLATVAL_CA(MCAPI, MCNAPI)
+    void initializeRakNetConnector(
         ::RakPeerHelper::IPSupportInterface&  ipInterface,
         ::RakNet::RakPeerConfiguration const& rakPeerConfig
+    );
+#endif
+
+#if defined(LL_PLAT_A)
+    MCNAPI RemoteConnectorComposite(
+        ::RakNetConnector::ConnectionCallbacks&              callbacks,
+        ::brstd::copyable_function<bool() const>             isNetworkAllowed,
+        ::Bedrock::NotNullNonOwnerPtr<::NetworkSessionOwner> networkSessionOwner
     );
 #endif
     // NOLINTEND
 
 public:
-    // constructor thunks
+    // special member functions without symbols
     // NOLINTBEGIN
-#ifdef LL_PLAT_C
-    MCNAPI void* $ctor(
+#if defined(LL_PLAT_S)
+    RemoteConnectorComposite(
         ::RakNetConnector::ConnectionCallbacks&              callbacks,
         ::brstd::copyable_function<bool() const>             isNetworkAllowed,
         ::Bedrock::NotNullNonOwnerPtr<::NetworkSessionOwner> networkSessionOwner
     );
+#endif
+    // NOLINTEND
+
+public:
+    // prevent constructor by default
+    // NOLINTBEGIN
+    RemoteConnectorComposite();
+    // NOLINTEND
+
+public:
+    // constructor thunks
+    // NOLINTBEGIN
+#if defined(LL_PLAT_C)
+    MCNAPI void* $constructor(
+        ::RakNetConnector::ConnectionCallbacks&              callbacks,
+        ::brstd::copyable_function<bool() const>             isNetworkAllowed,
+        ::Bedrock::NotNullNonOwnerPtr<::NetworkSessionOwner> networkSessionOwner
+    );
+#endif
+
+#if defined(LL_PLAT_A)
+    MCNAPI void* $constructor(
+        ::RakNetConnector::ConnectionCallbacks&              callbacks,
+        ::brstd::copyable_function<bool() const>             isNetworkAllowed,
+        ::Bedrock::NotNullNonOwnerPtr<::NetworkSessionOwner> networkSessionOwner
+    );
+#endif
+    // NOLINTEND
+
+public:
+    // destructor thunk
+    // NOLINTBEGIN
+#if defined(LL_PLAT_A)
+    MCNAPI void $destructor();
 #endif
     // NOLINTEND
 
 public:
     // virtual function thunks
     // NOLINTBEGIN
-#ifdef LL_PLAT_C
+#if !defined(LL_PLAT_S)
     MCNAPI void $setDisableLanSignaling(bool disableLanSignaling);
 
     MCNAPI ::std::string $getLocalIp();
@@ -155,7 +223,7 @@ public:
 
     MCNAPI ushort $getIPv6Port() const;
 
-    MCAPI bool $host(::ConnectionDefinition const& definition, ::PrivateKeyManager const& keys);
+    LL_PLATVAL_CA(MCAPI, MCNAPI) bool $host(::ConnectionDefinition const& definition, ::PrivateKeyManager const& keys);
 
     MCNAPI bool $connect(
         ::Social::GameConnectionInfo const&                         primaryConnection,
@@ -183,7 +251,17 @@ public:
 
     MCNAPI ::TransportLayer $getNetworkType() const;
 #endif
+    // NOLINTEND
 
+public:
+    // vftables
+    // NOLINTBEGIN
+#if defined(LL_PLAT_A)
+    MCNAPI static void** $vftable();
 
+    MCNAPI static void** $vftableForEnableNonOwnerReferences();
+
+    MCNAPI static void** $vftableForNetworkEnableDisableListener();
+#endif
     // NOLINTEND
 };

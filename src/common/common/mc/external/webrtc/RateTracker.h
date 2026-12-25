@@ -18,12 +18,6 @@ public:
     // NOLINTEND
 
 public:
-    // prevent constructor by default
-    RateTracker& operator=(RateTracker const&);
-    RateTracker(RateTracker const&);
-    RateTracker();
-
-public:
     // virtual functions
     // NOLINTBEGIN
     virtual ~RateTracker();
@@ -34,35 +28,49 @@ public:
 public:
     // member functions
     // NOLINTBEGIN
+    MCNAPI RateTracker(int64 bucket_milliseconds, uint64 bucket_count);
+
     MCNAPI void AddSamples(int64 sample_count);
 
     MCNAPI void AddSamplesAtTime(int64 current_time_ms, int64 sample_count);
 
     MCNAPI double ComputeRateForInterval(int64 interval_milliseconds) const;
 
-    MCNAPI RateTracker(int64 bucket_milliseconds, uint64 bucket_count);
+#if defined(LL_PLAT_A)
+    MCNAPI double ComputeTotalRate() const;
+
+    MCNAPI void EnsureInitialized();
+
+    MCNAPI uint64 NextBucketIndex(uint64 bucket_index) const;
+#endif
 
     MCNAPI int64 TotalSampleCount() const;
     // NOLINTEND
 
 public:
+    // prevent constructor by default
+    // NOLINTBEGIN
+    RateTracker& operator=(RateTracker const&);
+    RateTracker();
+    RateTracker(RateTracker const&);
+    // NOLINTEND
+
+public:
     // constructor thunks
     // NOLINTBEGIN
-    MCNAPI void* $ctor(int64 bucket_milliseconds, uint64 bucket_count);
+    MCNAPI void* $constructor(int64 bucket_milliseconds, uint64 bucket_count);
     // NOLINTEND
 
 public:
     // destructor thunk
     // NOLINTBEGIN
-    MCNAPI void $dtor();
+    MCNAPI void $destructor();
     // NOLINTEND
 
 public:
     // virtual function thunks
     // NOLINTBEGIN
     MCNAPI int64 $Time() const;
-
-
     // NOLINTEND
 
 public:

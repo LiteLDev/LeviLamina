@@ -6,6 +6,11 @@
 #include "mc/deps/raknet/RakNetGUID.h"
 #include "mc/deps/raknet/SystemAddress.h"
 
+// auto generated forward declare list
+// clang-format off
+namespace RakNet { struct Packet; }
+// clang-format on
+
 namespace RakNet {
 struct AddressOrGUID {
 public:
@@ -13,6 +18,22 @@ public:
     // NOLINTBEGIN
     ::RakNet::RakNetGUID    rakNetGuid;
     ::RakNet::SystemAddress systemAddress;
+    // NOLINTEND
+
+public:
+    // special member functions without symbols
+    // NOLINTBEGIN
+    explicit AddressOrGUID(::RakNet::Packet const*);
+    // NOLINTEND
+
+public:
+    // constructor thunks
+    // NOLINTBEGIN
+#if defined(LL_PLAT_A)
+    MCNAPI void* $constructor(::RakNet::RakNetGUID const&);
+
+    MCNAPI void* $constructor(::RakNet::SystemAddress const&);
+#endif
     // NOLINTEND
 
 public:

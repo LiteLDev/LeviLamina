@@ -19,49 +19,33 @@ struct CommonGameModeMessenger : public ::IGameModeMessenger {
 public:
     // member variables
     // NOLINTBEGIN
-    ::ll::TypedStorage<8, 8, ::Player&> mPlayer;
+    ::Player& mPlayer;
     // NOLINTEND
-
-public:
-    // prevent constructor by default
-    CommonGameModeMessenger& operator=(CommonGameModeMessenger const&);
-    CommonGameModeMessenger(CommonGameModeMessenger const&);
-    CommonGameModeMessenger();
 
 public:
     // virtual functions
     // NOLINTBEGIN
+#if !defined(LL_PLAT_A)
     virtual ~CommonGameModeMessenger() /*override*/ = default;
+#endif
+
+#if defined(LL_PLAT_A)
+    virtual ~CommonGameModeMessenger() /*override*/;
+#endif
 
     virtual ::gsl::final_action<::std::function<void()>> createBlockBreakCaptureScope(
         ::std::function<void(::ItemStack const&, ::ItemStack const&, ::BlockPos const&)> callback
     ) /*override*/;
 
-#ifdef LL_PLAT_S
-    virtual void sendDenyDestroyBlock(::BlockPos const&, int) /*override*/;
-#else // LL_PLAT_C
     virtual void sendDenyDestroyBlock(::BlockPos const& pos, int face) /*override*/;
-#endif
 
-#ifdef LL_PLAT_S
-    virtual void sendStartDestroyBlock(::BlockPos const&, int) /*override*/;
-#else // LL_PLAT_C
     virtual void sendStartDestroyBlock(::BlockPos const& pos, int face) /*override*/;
-#endif
 
     virtual void sendDestroyBlock(::Block const& oldBlock, ::BlockPos const& pos, int variantData) /*override*/;
 
-#ifdef LL_PLAT_S
-    virtual void sendChangeContinueDestroyBlock(::BlockPos const&, int) /*override*/;
-#else // LL_PLAT_C
     virtual void sendChangeContinueDestroyBlock(::BlockPos const& pos, int face) /*override*/;
-#endif
 
-#ifdef LL_PLAT_S
-    virtual void sendContinueDestroyAboutToDestroyBlock(::BlockPos const&, int) /*override*/;
-#else // LL_PLAT_C
     virtual void sendContinueDestroyAboutToDestroyBlock(::BlockPos const& pos, int face) /*override*/;
-#endif
 
     virtual void sendStopDestroyBlock(::BlockPos const&, float) /*override*/;
 
@@ -73,37 +57,63 @@ public:
     // NOLINTEND
 
 public:
+    // member functions
+    // NOLINTBEGIN
+#if defined(LL_PLAT_A)
+    MCNAPI explicit CommonGameModeMessenger(::Player& player);
+
+    MCNAPI ::Player& _getPlayer();
+#endif
+    // NOLINTEND
+
+public:
+    // special member functions without symbols
+    // NOLINTBEGIN
+#if !defined(LL_PLAT_A)
+    explicit CommonGameModeMessenger(::Player& player);
+#endif
+    // NOLINTEND
+
+public:
+    // prevent constructor by default
+    // NOLINTBEGIN
+    CommonGameModeMessenger& operator=(CommonGameModeMessenger const&);
+    CommonGameModeMessenger();
+    CommonGameModeMessenger(CommonGameModeMessenger const&);
+    // NOLINTEND
+
+public:
+    // constructor thunks
+    // NOLINTBEGIN
+#if defined(LL_PLAT_A)
+    MCNAPI void* $constructor(::Player& player);
+#endif
+    // NOLINTEND
+
+public:
+    // destructor thunk
+    // NOLINTBEGIN
+#if defined(LL_PLAT_A)
+    MCNAPI void $destructor();
+#endif
+    // NOLINTEND
+
+public:
     // virtual function thunks
     // NOLINTBEGIN
     MCNAPI ::gsl::final_action<::std::function<void()>> $createBlockBreakCaptureScope(
         ::std::function<void(::ItemStack const&, ::ItemStack const&, ::BlockPos const&)> callback
     );
 
-#ifdef LL_PLAT_S
-    MCNAPI void $sendDenyDestroyBlock(::BlockPos const&, int);
-#else // LL_PLAT_C
     MCNAPI void $sendDenyDestroyBlock(::BlockPos const& pos, int face);
-#endif
 
-#ifdef LL_PLAT_S
-    MCNAPI void $sendStartDestroyBlock(::BlockPos const&, int);
-#else // LL_PLAT_C
     MCNAPI void $sendStartDestroyBlock(::BlockPos const& pos, int face);
-#endif
 
     MCNAPI void $sendDestroyBlock(::Block const& oldBlock, ::BlockPos const& pos, int variantData);
 
-#ifdef LL_PLAT_S
-    MCNAPI void $sendChangeContinueDestroyBlock(::BlockPos const&, int);
-#else // LL_PLAT_C
     MCNAPI void $sendChangeContinueDestroyBlock(::BlockPos const& pos, int face);
-#endif
 
-#ifdef LL_PLAT_S
-    MCNAPI void $sendContinueDestroyAboutToDestroyBlock(::BlockPos const&, int);
-#else // LL_PLAT_C
     MCNAPI void $sendContinueDestroyAboutToDestroyBlock(::BlockPos const& pos, int face);
-#endif
 
     MCNAPI void $sendStopDestroyBlock(::BlockPos const&, float);
 
@@ -112,8 +122,14 @@ public:
     MCNAPI void $sendStopItemUseOn(::BlockPos const& pos);
 
     MCNAPI void $tryRotateTowardsAimAssist();
+    // NOLINTEND
 
-
+public:
+    // vftables
+    // NOLINTBEGIN
+#if defined(LL_PLAT_A)
+    MCNAPI static void** $vftable();
+#endif
     // NOLINTEND
 };
 

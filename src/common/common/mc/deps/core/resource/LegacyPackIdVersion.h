@@ -11,43 +11,52 @@ struct LegacyPackIdVersion {
 public:
     // member variables
     // NOLINTBEGIN
-    ::ll::UntypedStorage<8, 32> mUnkd3a327;
-    ::ll::UntypedStorage<8, 32> mUnk11a54a;
+    ::ll::UntypedStorage<8, LL_PLATVAL_CA(32, 24)> mUnk428ed7;
+    ::ll::UntypedStorage<8, LL_PLATVAL_CA(32, 24)> mUnk40a811;
     // NOLINTEND
 
-#ifdef LL_PLAT_S
-public:
-    // prevent constructor by default
-    LegacyPackIdVersion& operator=(LegacyPackIdVersion const&);
-    LegacyPackIdVersion(LegacyPackIdVersion const&);
-    LegacyPackIdVersion();
-
-#else // LL_PLAT_C
-public:
-    // prevent constructor by default
-    LegacyPackIdVersion& operator=(LegacyPackIdVersion const&);
-    LegacyPackIdVersion();
-
-#endif
 public:
     // member functions
     // NOLINTBEGIN
-#ifdef LL_PLAT_C
+    MCNAPI LegacyPackIdVersion(::std::string const& id, ::std::string const& version);
+
+#if !defined(LL_PLAT_A)
     MCNAPI LegacyPackIdVersion(::LegacyPackIdVersion const&);
 #endif
 
-    MCNAPI LegacyPackIdVersion(::std::string const& id, ::std::string const& version);
+    MCNAPI ~LegacyPackIdVersion();
 
     MCNAPI ::PackIdVersion getUpgradedPackId() const;
     // NOLINTEND
 
 public:
-    // constructor thunks
+    // prevent constructor by default
     // NOLINTBEGIN
-#ifdef LL_PLAT_C
-    MCNAPI void* $ctor(::LegacyPackIdVersion const&);
+#if !defined(LL_PLAT_A)
+    LegacyPackIdVersion& operator=(LegacyPackIdVersion const&);
+    LegacyPackIdVersion();
 #endif
 
-    MCNAPI void* $ctor(::std::string const& id, ::std::string const& version);
+#if defined(LL_PLAT_A)
+    LegacyPackIdVersion& operator=(LegacyPackIdVersion const&);
+    LegacyPackIdVersion();
+    LegacyPackIdVersion(LegacyPackIdVersion const&);
+#endif
+    // NOLINTEND
+
+public:
+    // constructor thunks
+    // NOLINTBEGIN
+    MCNAPI void* $constructor(::std::string const& id, ::std::string const& version);
+
+#if !defined(LL_PLAT_A)
+    MCNAPI void* $constructor(::LegacyPackIdVersion const&);
+#endif
+    // NOLINTEND
+
+public:
+    // destructor thunk
+    // NOLINTBEGIN
+    MCNAPI void $destructor();
     // NOLINTEND
 };

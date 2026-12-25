@@ -11,8 +11,8 @@ struct DatagramHeaderFormat {
 public:
     // member variables
     // NOLINTBEGIN
-    ::ll::UntypedStorage<4, 4> mUnkba9ad5;
-    ::ll::UntypedStorage<4, 4> mUnkdb7655;
+    ::ll::UntypedStorage<4, 4> mUnk30fa61;
+    ::ll::UntypedStorage<4, 4> mUnk731a9e;
     ::ll::UntypedStorage<1, 1> mUnkf4d225;
     ::ll::UntypedStorage<1, 1> mUnk59378d;
     ::ll::UntypedStorage<1, 1> mUnk1d0296;
@@ -23,14 +23,17 @@ public:
     // NOLINTEND
 
 public:
-    // prevent constructor by default
-    DatagramHeaderFormat& operator=(DatagramHeaderFormat const&);
-    DatagramHeaderFormat(DatagramHeaderFormat const&);
-    DatagramHeaderFormat();
-
-public:
     // member functions
     // NOLINTBEGIN
     MCNAPI void Serialize(::RakNet::BitStream* b);
+    // NOLINTEND
+
+public:
+    // prevent constructor by default
+    // NOLINTBEGIN
+#if !defined(LL_PLAT_A)
+    DatagramHeaderFormat& operator=(DatagramHeaderFormat const&);
+    DatagramHeaderFormat();
+#endif
     // NOLINTEND
 };

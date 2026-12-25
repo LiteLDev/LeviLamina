@@ -11,7 +11,12 @@
 // auto generated forward declare list
 // clang-format off
 class Actor;
+#if !defined(LL_PLAT_S)
 class ActorRuntimeID;
+#endif
+#if defined(LL_PLAT_A)
+class MoveActorDeltaData;
+#endif
 class Player;
 class Vec2;
 class Vec3;
@@ -32,9 +37,15 @@ public:
     public:
         // member variables
         // NOLINTBEGIN
-        ::ll::TypedStorage<4, 4, int>  mSendEveryNPackets;
-        ::ll::TypedStorage<4, 4, int>  mDropPacketChance;
-        ::ll::TypedStorage<1, 1, bool> mDrawDebugLines;
+        int  mSendEveryNPackets;
+        int  mDropPacketChance;
+        bool mDrawDebugLines;
+        // NOLINTEND
+
+    public:
+        // special member functions without symbols
+        // NOLINTBEGIN
+        DebugSendRateModifiers() = default;
         // NOLINTEND
     };
 
@@ -42,15 +53,21 @@ public:
     public:
         // member variables
         // NOLINTBEGIN
-        ::ll::TypedStorage<8, 8, uint64> mCurrentSentSpatialPackets;
-        ::ll::TypedStorage<8, 8, uint64> mExpectedSentSpatialPackets;
-        ::ll::TypedStorage<8, 8, uint64> mCurrentSentMotionPredictionHintsPackets;
-        ::ll::TypedStorage<1, 1, bool>   mUseValueOverrides;
-        ::ll::TypedStorage<1, 1, bool>   mUseScoreOverride;
-        ::ll::TypedStorage<4, 4, float>  mOverridemMaxOptimizedDistance;
-        ::ll::TypedStorage<8, 8, uint64> mOverridemMaxDroppedTicks;
-        ::ll::TypedStorage<8, 8, uint64> mOverrideScoreValue;
-        ::ll::TypedStorage<1, 1, bool>   mOverridemUseMotionPredictionHints;
+        uint64 mCurrentSentSpatialPackets;
+        uint64 mExpectedSentSpatialPackets;
+        uint64 mCurrentSentMotionPredictionHintsPackets;
+        bool   mUseValueOverrides;
+        bool   mUseScoreOverride;
+        float  mOverridemMaxOptimizedDistance;
+        uint64 mOverridemMaxDroppedTicks;
+        uint64 mOverrideScoreValue;
+        bool   mOverridemUseMotionPredictionHints;
+        // NOLINTEND
+
+    public:
+        // special member functions without symbols
+        // NOLINTBEGIN
+        DebugSpatialPacketModifiers() = default;
         // NOLINTEND
     };
 
@@ -58,46 +75,75 @@ public:
     public:
         // member variables
         // NOLINTBEGIN
-        ::ll::TypedStorage<8, 184, ::NetworkIdentifierWithSubId> mNetworkIdentifierWithSubId;
-        ::ll::TypedStorage<8, 8, uint64>                         mTicks;
+        ::NetworkIdentifierWithSubId mNetworkIdentifierWithSubId;
+        uint64                       mTicks;
         // NOLINTEND
     };
 
 public:
     // member variables
     // NOLINTBEGIN
-    ::ll::TypedStorage<8, 8, ::Actor&>                                       mEntity;
-    ::ll::TypedStorage<1, 1, bool>                                           mHasInitializedLastSent;
-    ::ll::TypedStorage<1, 1, bool>                                           mAutoSend;
-    ::ll::TypedStorage<8, 40, ::MoveActorAbsoluteData>                       mLastSentMoveData;
-    ::ll::TypedStorage<8, 40, ::MoveActorAbsoluteData>                       mLastReceivedMoveData;
-    ::ll::TypedStorage<4, 4, ::ForceSendSpatialDataValue>                    mLastForceSendSpatialDataValue;
-    ::ll::TypedStorage<8, 64, ::std::unordered_map<::ActorUniqueID, ::Tick>> mLastSpatialUpdateTicks;
+    ::Actor&                                      mEntity;
+    bool                                          mHasInitializedLastSent;
+    bool                                          mAutoSend;
+    ::MoveActorAbsoluteData                       mLastSentMoveData;
+    ::MoveActorAbsoluteData                       mLastReceivedMoveData;
+    ::ForceSendSpatialDataValue                   mLastForceSendSpatialDataValue;
+    ::std::unordered_map<::ActorUniqueID, ::Tick> mLastSpatialUpdateTicks;
     // NOLINTEND
-
-public:
-    // prevent constructor by default
-    SpatialActorNetworkData& operator=(SpatialActorNetworkData const&);
-    SpatialActorNetworkData(SpatialActorNetworkData const&);
-    SpatialActorNetworkData();
 
 public:
     // member functions
     // NOLINTBEGIN
-    MCAPI ::std::optional<uint64> _getOptimizationUpdateInterval(::Player& player) const;
+#if defined(LL_PLAT_A)
+    MCNAPI explicit SpatialActorNetworkData(::Actor& entity);
+#endif
 
-#ifdef LL_PLAT_C
-    MCAPI void handleServerData(
+#if !defined(LL_PLAT_A)
+    MCNAPI ~SpatialActorNetworkData();
+#endif
+
+    LL_PLATVAL_CA(MCAPI, MCNAPI)::std::optional<uint64> _getOptimizationUpdateInterval(::Player& player) const;
+
+#if defined(LL_PLAT_A)
+    MCNAPI bool didTeleportEntity(::MoveActorAbsoluteData const& moveData);
+
+    MCNAPI void enableAutoSend(bool enable);
+
+    MCNAPI ::Vec3 getLastSentPositionForAddingEntity();
+
+    MCNAPI ::Vec2 getLastSentRotationForAddingEntity();
+
+    MCNAPI float getLastSentYBodyRotationForAddingEntity();
+
+    MCNAPI float getLastSentYHeadRotationForAddingEntity();
+#endif
+
+#if !defined(LL_PLAT_S)
+    LL_PLATVAL_CA(MCAPI, MCNAPI)
+    void handleServerData(
         ::MoveActorAbsoluteData const&                 moveData,
         ::std::chrono::steady_clock::time_point const& receiveTimepoint,
         bool                                           isPredictableProjectile
     );
 #endif
 
-    MCAPI void sendUpdate(bool forceMove, bool forceMoveLocalEntity, bool forceAbsoluteMovement, bool forceCompletion);
+#if defined(LL_PLAT_A)
+    MCNAPI void handleServerData(
+        ::MoveActorDeltaData const&                    moveData,
+        ::std::chrono::steady_clock::time_point const& receiveTimepoint,
+        bool                                           isPredictableProjectile
+    );
 
-#ifdef LL_PLAT_C
-    MCAPI void setLastReceivedMoveDataForAddedEntity(
+    MCNAPI bool isAutoSendEnabled() const;
+#endif
+
+    LL_PLATVAL_CA(MCAPI, MCNAPI)
+    void sendUpdate(bool forceMove, bool forceMoveLocalEntity, bool forceAbsoluteMovement, bool forceCompletion);
+
+#if !defined(LL_PLAT_S)
+    LL_PLATVAL_CA(MCAPI, MCNAPI)
+    void setLastReceivedMoveDataForAddedEntity(
         ::ActorRuntimeID runtimeId,
         ::Vec3           position,
         ::Vec2           rotation,
@@ -105,12 +151,61 @@ public:
     );
 #endif
 
-    MCAPI void teleportEntity(::Vec3 const& pos, ::Vec2 const& rot, float yHeadRot);
+#if defined(LL_PLAT_A)
+    MCNAPI bool shouldSendUpdate(bool forceMove, bool forceMoveLocalEntity) const;
+#endif
+
+    LL_PLATVAL_CA(MCAPI, MCNAPI) void teleportEntity(::Vec3 const& pos, ::Vec2 const& rot, float yHeadRot);
+    // NOLINTEND
+
+public:
+    // special member functions without symbols
+    // NOLINTBEGIN
+#if !defined(LL_PLAT_A)
+    explicit SpatialActorNetworkData(::Actor& entity);
+#endif
+
+#if defined(LL_PLAT_A)
+    ~SpatialActorNetworkData() = default;
+#endif
+    // NOLINTEND
+
+public:
+    // prevent constructor by default
+    // NOLINTBEGIN
+#if !defined(LL_PLAT_A)
+    SpatialActorNetworkData& operator=(SpatialActorNetworkData const&);
+    SpatialActorNetworkData();
+    SpatialActorNetworkData(SpatialActorNetworkData const&);
+#endif
+
+#if defined(LL_PLAT_A)
+    SpatialActorNetworkData& operator=(SpatialActorNetworkData const&);
+    SpatialActorNetworkData();
+#endif
     // NOLINTEND
 
 public:
     // static variables
     // NOLINTBEGIN
+#if !defined(LL_PLAT_A)
     MCAPI static ::SpatialActorNetworkData::DebugSpatialPacketModifiers& mDebugSpatialPacketModifiers();
+#endif
+    // NOLINTEND
+
+public:
+    // constructor thunks
+    // NOLINTBEGIN
+#if defined(LL_PLAT_A)
+    MCNAPI void* $constructor(::Actor& entity);
+#endif
+    // NOLINTEND
+
+public:
+    // destructor thunk
+    // NOLINTBEGIN
+#if !defined(LL_PLAT_A)
+    MCNAPI void $destructor();
+#endif
     // NOLINTEND
 };

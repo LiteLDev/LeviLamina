@@ -2,9 +2,6 @@
 
 #include "mc/_HeaderOutputPredefine.h"
 
-// auto generated inclusion list
-#include "mc/client/network/realms/ServerRegion.h"
-
 // auto generated forward declare list
 // clang-format off
 namespace Realms { struct World; }
@@ -16,27 +13,49 @@ struct RealmsJoinData {
 public:
     // member variables
     // NOLINTBEGIN
-    ::ll::TypedStorage<8, 32, ::std::string>          ip;
-    ::ll::TypedStorage<4, 4, int>                     port;
-    ::ll::TypedStorage<8, 8, ::Realms::World&>        world;
-    ::ll::TypedStorage<8, 40, ::Realms::ServerRegion> server;
+    ::std::string                                  ip;
+    int                                            port;
+    ::Realms::World&                               world;
+    ::ll::UntypedStorage<8, LL_PLATVAL_SC(32, 40)> server;
     // NOLINTEND
-
-public:
-    // prevent constructor by default
-    RealmsJoinData& operator=(RealmsJoinData const&);
-    RealmsJoinData();
 
 public:
     // member functions
     // NOLINTBEGIN
+#if defined(LL_PLAT_C)
     MCNAPI RealmsJoinData(::World::RealmsJoinData const&);
+#endif
+
+    MCNAPI ~RealmsJoinData();
+    // NOLINTEND
+
+public:
+    // prevent constructor by default
+    // NOLINTBEGIN
+#if defined(LL_PLAT_C)
+    RealmsJoinData& operator=(RealmsJoinData const&);
+    RealmsJoinData();
+#endif
+
+#if defined(LL_PLAT_A)
+    RealmsJoinData& operator=(RealmsJoinData const&);
+    RealmsJoinData();
+    RealmsJoinData(RealmsJoinData const&);
+#endif
     // NOLINTEND
 
 public:
     // constructor thunks
     // NOLINTBEGIN
-    MCNAPI void* $ctor(::World::RealmsJoinData const&);
+#if defined(LL_PLAT_C)
+    MCNAPI void* $constructor(::World::RealmsJoinData const&);
+#endif
+    // NOLINTEND
+
+public:
+    // destructor thunk
+    // NOLINTBEGIN
+    MCNAPI void $destructor();
     // NOLINTEND
 };
 

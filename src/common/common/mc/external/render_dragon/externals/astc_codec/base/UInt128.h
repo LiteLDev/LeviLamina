@@ -13,10 +13,18 @@ public:
     // NOLINTEND
 
 public:
-    // prevent constructor by default
-    UInt128& operator=(UInt128 const&);
-    UInt128(UInt128 const&);
-    UInt128();
+    // special member functions without symbols
+    // NOLINTBEGIN
+    UInt128() = default;
+
+    UInt128(::astc_codec::base::UInt128 const&) = default;
+
+    explicit UInt128(uint64);
+
+    UInt128(uint64, uint64);
+
+    ::astc_codec::base::UInt128& operator=(::astc_codec::base::UInt128 const&) = default;
+    // NOLINTEND
 };
 
 } // namespace astc_codec::base

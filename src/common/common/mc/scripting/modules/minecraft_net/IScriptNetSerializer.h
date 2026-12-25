@@ -3,8 +3,6 @@
 #include "mc/_HeaderOutputPredefine.h"
 
 // auto generated inclusion list
-#include "mc/deps/script_core/lifetime_registry/scripting/StrongTypedObjectHandle.h"
-#include "mc/deps/script_core/runtime/scripting/Result.h"
 #include "mc/scripting/modules/minecraft_net/ScriptNetContentEncoding.h"
 
 // auto generated forward declare list
@@ -12,6 +10,8 @@
 namespace ScriptModuleMinecraft { struct IScriptSerializable; }
 namespace ScriptModuleMinecraftNet { struct ScriptSerializableParseError; }
 namespace Scripting { class WeakLifetimeScope; }
+namespace Scripting { template <typename T0, typename... T1> class Result; }
+namespace Scripting { template <typename T0> class StrongTypedObjectHandle; }
 // clang-format on
 
 namespace ScriptModuleMinecraftNet {

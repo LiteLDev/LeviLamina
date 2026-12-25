@@ -2,11 +2,6 @@
 
 #include "mc/_HeaderOutputPredefine.h"
 
-// auto generated inclusion list
-#include "mc/deps/ecs/ViewT.h"
-#include "mc/deps/ecs/strict/EntityModifier.h"
-#include "mc/deps/ecs/strict/Include.h"
-
 // auto generated forward declare list
 // clang-format off
 class ActorOwnerComponent;
@@ -18,6 +13,9 @@ struct PlayerChangeDimensionRequestComponent;
 struct PlayerComponent;
 struct StateVectorComponent;
 struct TickingSystemWithInfo;
+template <typename T0, typename... T1> class ViewT;
+template <typename... T0> class EntityModifier;
+template <typename... T0> struct Include;
 // clang-format on
 
 class DimensionTransitionSystem {
@@ -32,7 +30,7 @@ public:
     // NOLINTBEGIN
     MCNAPI static ::TickingSystemWithInfo createPortalTransition();
 
-#ifdef LL_PLAT_C
+#if !defined(LL_PLAT_S)
     MCNAPI static ::TickingSystemWithInfo createReadyToContinueClient();
 #endif
 
@@ -40,12 +38,26 @@ public:
 
     MCNAPI static ::TickingSystemWithInfo createVehicleDismount();
 
+#if defined(LL_PLAT_A)
+    MCNAPI static void removeChangeDimensionRequest(
+        ::StrictEntityContext const&                                     entity,
+        ::EntityModifier<::PlayerChangeDimensionRequestComponent> const& modifier
+    );
+#endif
+
     MCNAPI static void requestPlayerChangeDimension(
         ::StrictEntityContext const&                                                             player,
         ::ChangeDimensionRequest&&                                                               request,
         ::ViewT<::StrictEntityContext, ::DimensionStateComponent, ::StateVectorComponent> const& playerData,
         ::EntityModifier<::PlayerChangeDimensionRequestComponent> const&                         modifier
     );
+
+#if defined(LL_PLAT_A)
+    MCNAPI static bool shouldLevelWaitForSystem(
+        ::StrictEntityContext const&                                                         entity,
+        ::ViewT<::StrictEntityContext, ::PlayerChangeDimensionRequestComponent const> const& view
+    );
+#endif
 
     MCNAPI static void tryHandleChangeDimensionRequestLevel(
         ::ViewT<

@@ -29,63 +29,118 @@ public:
     public:
         // member variables
         // NOLINTBEGIN
-        ::ll::TypedStorage<8, 32, ::std::string>       mName;
-        ::ll::TypedStorage<8, 24, ::std::vector<uint>> mPresetIndices;
+        ::std::string       mName;
+        ::std::vector<uint> mPresetIndices;
         // NOLINTEND
-
-    public:
-        // prevent constructor by default
-        CameraList& operator=(CameraList const&);
-        CameraList();
 
     public:
         // member functions
         // NOLINTBEGIN
+#if !defined(LL_PLAT_A)
         MCNAPI CameraList(::CameraPresets::CameraList const&);
+#endif
+
+        MCNAPI ~CameraList();
+        // NOLINTEND
+
+    public:
+        // prevent constructor by default
+        // NOLINTBEGIN
+#if !defined(LL_PLAT_A)
+        CameraList& operator=(CameraList const&);
+#endif
         // NOLINTEND
 
     public:
         // constructor thunks
         // NOLINTBEGIN
-        MCNAPI void* $ctor(::CameraPresets::CameraList const&);
+#if !defined(LL_PLAT_A)
+        MCNAPI void* $constructor(::CameraPresets::CameraList const&);
+#endif
+        // NOLINTEND
+
+    public:
+        // destructor thunk
+        // NOLINTBEGIN
+        MCNAPI void $destructor();
         // NOLINTEND
     };
 
 public:
     // member variables
     // NOLINTBEGIN
-    ::ll::TypedStorage<8, 24, ::std::vector<::SharedTypes::v1_26_50::CameraPreset>> mPresets;
-    ::ll::TypedStorage<8, 24, ::std::vector<::CameraPresets::CameraList>>           mLists;
+    ::std::vector<::SharedTypes::v1_26_50::CameraPreset> mPresets;
+    ::std::vector<::CameraPresets::CameraList>           mLists;
     // NOLINTEND
-
-public:
-    // prevent constructor by default
-    CameraPresets& operator=(CameraPresets const&);
-    CameraPresets(CameraPresets const&);
-    CameraPresets();
 
 public:
     // member functions
     // NOLINTBEGIN
+#if !defined(LL_PLAT_A)
+    MCNAPI ~CameraPresets();
+
+    MCNAPI ::PuvLoadData::LoadResultWithTiming _parseAndLoadCameraPreset(
+        ::std::string const&                               fileData,
+        ::MolangVersion                                    molangVersion,
+        ::cereal::ReflectionCtx const&                     ctx,
+        ::Bedrock::NonOwnerPointer<::LinkedAssetValidator> validator
+    );
+#endif
+
+#if defined(LL_PLAT_A)
     MCNAPI ::PuvLoadData::LoadResultWithTiming _parseAndLoadCameraPreset(
         ::std::string const&                                     fileData,
         ::MolangVersion                                          molangVersion,
         ::cereal::ReflectionCtx const&                           ctx,
         ::Bedrock::NonOwnerPointer<::LinkedAssetValidator> const validator
     );
+#endif
 
+#if !defined(LL_PLAT_A)
     MCNAPI void _storeCameraList(::CameraPresets::CameraList&& list);
+#endif
 
+#if defined(LL_PLAT_A)
+    MCNAPI ::std::vector<::std::string> buildCameraPresetList() const;
+
+    MCNAPI ::SharedTypes::v1_26_50::CameraPreset const* getCameraPreset(uint64 presetIndex) const;
+
+    MCNAPI ::std::optional<uint> getCameraPresetIndex(::std::string const& presetName) const;
+
+    MCNAPI bool isEmpty() const;
+#endif
+
+#if !defined(LL_PLAT_A)
     MCNAPI void loadPresets(
         ::ResourcePackManager&                             resourcePackManager,
         ::Experiments const&                               experiments,
         ::Bedrock::NonOwnerPointer<::LinkedAssetValidator> validator,
         ::IMinecraftEventing&                              eventing
     );
+#endif
 
+#if defined(LL_PLAT_A)
+    MCNAPI void loadPresets(
+        ::ResourcePackManager&                                   resourcePackManager,
+        ::Experiments const&                                     experiments,
+        ::Bedrock::NonOwnerPointer<::LinkedAssetValidator> const validator,
+        ::IMinecraftEventing&                                    eventing
+    );
+#endif
+
+#if !defined(LL_PLAT_A)
     MCNAPI ::CameraPresets& operator=(::CameraPresets&&);
+#endif
+    // NOLINTEND
 
-    MCNAPI ~CameraPresets();
+public:
+    // prevent constructor by default
+    // NOLINTBEGIN
+#if !defined(LL_PLAT_A)
+    CameraPresets& operator=(CameraPresets const&);
+    CameraPresets();
+    CameraPresets(CameraPresets const&);
+#endif
     // NOLINTEND
 
 public:
@@ -101,6 +156,8 @@ public:
 public:
     // destructor thunk
     // NOLINTBEGIN
-    MCNAPI void $dtor();
+#if !defined(LL_PLAT_A)
+    MCNAPI void $destructor();
+#endif
     // NOLINTEND
 };

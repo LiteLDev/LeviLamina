@@ -17,14 +17,8 @@ class TurnAllocateRequest : public ::webrtc::StunRequest {
 public:
     // member variables
     // NOLINTBEGIN
-    ::ll::UntypedStorage<8, 8> mUnk6aa033;
+    ::ll::UntypedStorage<8, 8> mUnk12fe21;
     // NOLINTEND
-
-public:
-    // prevent constructor by default
-    TurnAllocateRequest& operator=(TurnAllocateRequest const&);
-    TurnAllocateRequest(TurnAllocateRequest const&);
-    TurnAllocateRequest();
 
 public:
     // virtual functions
@@ -43,17 +37,25 @@ public:
 public:
     // member functions
     // NOLINTBEGIN
+    MCNAPI explicit TurnAllocateRequest(::webrtc::TurnPort* port);
+
     MCNAPI void OnAuthChallenge(::webrtc::StunMessage* response, int code);
 
     MCNAPI void OnTryAlternate(::webrtc::StunMessage* response, int code);
+    // NOLINTEND
 
-    MCNAPI explicit TurnAllocateRequest(::webrtc::TurnPort* port);
+public:
+    // prevent constructor by default
+    // NOLINTBEGIN
+    TurnAllocateRequest& operator=(TurnAllocateRequest const&);
+    TurnAllocateRequest();
+    TurnAllocateRequest(TurnAllocateRequest const&);
     // NOLINTEND
 
 public:
     // constructor thunks
     // NOLINTBEGIN
-    MCNAPI void* $ctor(::webrtc::TurnPort* port);
+    MCNAPI void* $constructor(::webrtc::TurnPort* port);
     // NOLINTEND
 
 public:
@@ -66,8 +68,6 @@ public:
     MCNAPI void $OnErrorResponse(::webrtc::StunMessage* response);
 
     MCNAPI void $OnTimeout();
-
-
     // NOLINTEND
 
 public:

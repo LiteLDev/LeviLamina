@@ -19,20 +19,30 @@ class ScriptSetItemCountFunction : public ::ScriptModuleMinecraft::ScriptLootIte
 public:
     // member variables
     // NOLINTBEGIN
-    ::ll::TypedStorage<8, 16, ::Scripting::WeakLifetimeScope> mScope;
-    ::ll::TypedStorage<8, 8, ::SetItemCountFunction const&>   mFunction;
+    ::Scripting::WeakLifetimeScope mScope;
+    ::SetItemCountFunction const&  mFunction;
     // NOLINTEND
-
-public:
-    // prevent constructor by default
-    ScriptSetItemCountFunction& operator=(ScriptSetItemCountFunction const&);
-    ScriptSetItemCountFunction(ScriptSetItemCountFunction const&);
-    ScriptSetItemCountFunction();
 
 public:
     // virtual functions
     // NOLINTBEGIN
     virtual ::LootItemFunction const& _getFunction() const /*override*/;
+
+    virtual ~ScriptSetItemCountFunction() /*override*/ = default;
+    // NOLINTEND
+
+public:
+    // special member functions without symbols
+    // NOLINTBEGIN
+    ScriptSetItemCountFunction(::Scripting::WeakLifetimeScope const&, ::SetItemCountFunction&);
+    // NOLINTEND
+
+public:
+    // prevent constructor by default
+    // NOLINTBEGIN
+    ScriptSetItemCountFunction& operator=(ScriptSetItemCountFunction const&);
+    ScriptSetItemCountFunction();
+    ScriptSetItemCountFunction(ScriptSetItemCountFunction const&);
     // NOLINTEND
 
 public:
@@ -42,11 +52,17 @@ public:
     // NOLINTEND
 
 public:
+    // destructor thunk
+    // NOLINTBEGIN
+#if defined(LL_PLAT_A)
+    MCNAPI void $destructor();
+#endif
+    // NOLINTEND
+
+public:
     // virtual function thunks
     // NOLINTBEGIN
     MCNAPI ::LootItemFunction const& $_getFunction() const;
-
-
     // NOLINTEND
 
 public:

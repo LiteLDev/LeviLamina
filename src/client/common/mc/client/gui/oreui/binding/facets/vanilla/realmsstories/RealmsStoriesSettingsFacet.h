@@ -19,17 +19,13 @@ class RealmsStoriesSettingsFacet : public ::OreUI::FacetBase_DEPRECATED<::OreUI:
 public:
     // member variables
     // NOLINTBEGIN
-    ::ll::TypedStorage<8, 16, ::std::shared_ptr<::Realms::Stories::FacetStateManager>> mStoriesFacetStateManager;
+    ::std::shared_ptr<::Realms::Stories::FacetStateManager> mStoriesFacetStateManager;
     // NOLINTEND
-
-public:
-    // prevent constructor by default
-    RealmsStoriesSettingsFacet();
 
 public:
     // virtual functions
     // NOLINTBEGIN
-    virtual ~RealmsStoriesSettingsFacet() /*override*/ = default;
+    virtual ~RealmsStoriesSettingsFacet() /*override*/;
 
     virtual bool update() /*override*/;
     // NOLINTEND
@@ -59,15 +55,29 @@ public:
     // NOLINTEND
 
 public:
+    // prevent constructor by default
+    // NOLINTBEGIN
+    RealmsStoriesSettingsFacet();
+    // NOLINTEND
+
+public:
     // static variables
     // NOLINTBEGIN
-    MCNAPI static ::std::add_lvalue_reference_t<char const[]> NAME();
+    MCNAPI static ::std::add_lvalue_reference_t<char const[31]> NAME();
     // NOLINTEND
 
 public:
     // constructor thunks
     // NOLINTBEGIN
-    MCNAPI void* $ctor(::std::shared_ptr<::Realms::Stories::FacetStateManager> provider);
+    MCNAPI void* $constructor(::std::shared_ptr<::Realms::Stories::FacetStateManager> provider);
+    // NOLINTEND
+
+public:
+    // destructor thunk
+    // NOLINTBEGIN
+#if defined(LL_PLAT_A)
+    MCNAPI void $destructor();
+#endif
     // NOLINTEND
 
 public:

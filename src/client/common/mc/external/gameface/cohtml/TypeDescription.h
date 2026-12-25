@@ -11,17 +11,37 @@ namespace cohtml {
 
 class TypeDescription {
 public:
+    // TypeDescription inner types define
+    using SafeBoolType = ::cohtml::Binder* cohtml::TypeDescription::*;
+
+public:
     // member variables
     // NOLINTBEGIN
-    ::ll::UntypedStorage<8, 8> mUnk1fd220;
+#if defined(LL_PLAT_C)
+    ::ll::UntypedStorage<8, 8> mUnk753363;
     ::ll::UntypedStorage<8, 8> mUnkeecabf;
+#endif
+    // NOLINTEND
+
+public:
+    // special member functions without symbols
+    // NOLINTBEGIN
+#if defined(LL_PLAT_C)
+    TypeDescription(::cohtml::Binder*, void*);
+
+    TypeDescription(::cohtml::TypeDescription const&) = default;
+
+    ~TypeDescription() = default;
+
+    ::cohtml::TypeDescription& operator=(::cohtml::TypeDescription const&) = default;
+#endif
     // NOLINTEND
 
 public:
     // prevent constructor by default
-    TypeDescription& operator=(TypeDescription const&);
-    TypeDescription(TypeDescription const&);
+    // NOLINTBEGIN
     TypeDescription();
+    // NOLINTEND
 };
 
 } // namespace cohtml

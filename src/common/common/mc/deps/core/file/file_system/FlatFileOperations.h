@@ -2,10 +2,6 @@
 
 #include "mc/_HeaderOutputPredefine.h"
 
-// auto generated inclusion list
-#include "mc/deps/core/file/PathBuffer.h"
-#include "mc/deps/core/string/BasicStackString.h"
-
 // auto generated forward declare list
 // clang-format off
 namespace Core { class FileSystemImpl; }
@@ -13,6 +9,8 @@ namespace Core { class FlatFileManifestInfo; }
 namespace Core { class PathView; }
 namespace Core { class Result; }
 namespace Core { struct ExcludedPath; }
+namespace Core { template <typename T0, uint64 T1> class BasicStackString; }
+namespace Core { template <typename T0> class PathBuffer; }
 // clang-format on
 
 namespace Core {
@@ -63,7 +61,9 @@ public:
 public:
     // static variables
     // NOLINTBEGIN
+#if !defined(LL_PLAT_A)
     MCNAPI static ::std::string const& FLAT_FILE_EMPTY_MANIFEST_FILE();
+#endif
 
     MCNAPI static ::Core::PathBuffer<::Core::BasicStackString<char, 1024>> const& FLAT_FILE_EXTENSION();
 

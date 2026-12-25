@@ -18,11 +18,23 @@ struct PotentiallyFaceCulledBlock {
 public:
     // member variables
     // NOLINTBEGIN
-    ::ll::TypedStorage<1, 3, ::ClientBlockPipeline::PackedPosition>                    mPosition;
-    ::ll::TypedStorage<1, 1, ::Flip>                                                   mFlipRotation;
-    ::ll::TypedStorage<2, 2, ::ClientBlockPipeline::BlockLookupId>                     mBlockId;
-    ::ll::TypedStorage<1, 1, bool>                                                     mHasTextureVariations;
-    ::ll::TypedStorage<8, 16, ::std::shared_ptr<::ClientBlockPipeline::IResolvedTint>> mResolvedTint;
+    ::ClientBlockPipeline::PackedPosition                   mPosition;
+    ::Flip                                                  mFlipRotation;
+    ::ClientBlockPipeline::BlockLookupId                    mBlockId;
+    bool                                                    mHasTextureVariations;
+    ::std::shared_ptr<::ClientBlockPipeline::IResolvedTint> mResolvedTint;
+    // NOLINTEND
+
+public:
+    // member functions
+    // NOLINTBEGIN
+    MCNAPI ~PotentiallyFaceCulledBlock();
+    // NOLINTEND
+
+public:
+    // destructor thunk
+    // NOLINTBEGIN
+    MCNAPI void $destructor();
     // NOLINTEND
 };
 

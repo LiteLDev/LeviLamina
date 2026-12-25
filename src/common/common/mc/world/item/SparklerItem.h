@@ -3,19 +3,23 @@
 #include "mc/_HeaderOutputPredefine.h"
 
 // auto generated inclusion list
+#include "mc/world/item/ChemistryItem.h"
 #include "mc/world/item/ChemistryStickItem.h"
 #include "mc/world/item/CompoundType.h"
+#include "mc/world/item/Item.h"
 #include "mc/world/item/ItemColor.h"
 
 // auto generated forward declare list
 // clang-format off
 class Actor;
 class CompoundTag;
-class Item;
 class ItemDescriptor;
 class ItemStack;
 class ItemStackBase;
 class Level;
+#if defined(LL_PLAT_A)
+namespace mce { class Color; }
+#endif
 struct Brightness;
 struct ResolvedItemIconInfo;
 // clang-format on
@@ -32,10 +36,10 @@ public:
     public:
         // member variables
         // NOLINTBEGIN
-        ::ll::TypedStorage<1, 1, ::ItemColor>    mDyeId;
-        ::ll::TypedStorage<1, 1, ::CompoundType> mColorCompound;
-        ::ll::TypedStorage<4, 4, int>            mVariantIndex;
-        ::ll::TypedStorage<4, 4, int>            mRGB;
+        ::ItemColor    mDyeId;
+        ::CompoundType mColorCompound;
+        int            mVariantIndex;
+        int            mRGB;
         // NOLINTEND
     };
 
@@ -56,12 +60,34 @@ public:
     virtual bool isHandEquipped() const /*override*/;
 
     virtual ::Brightness getLightEmission(int auxValue) const /*override*/;
+
+    virtual ~SparklerItem() /*override*/ = default;
+    // NOLINTEND
+
+public:
+    // special member functions without symbols
+    // NOLINTBEGIN
+    SparklerItem(::std::string const&, int, bool);
+    // NOLINTEND
+
+public:
+    // prevent constructor by default
+    // NOLINTBEGIN
+    SparklerItem();
+    // NOLINTEND
+
+public:
+    // static functions
+    // NOLINTBEGIN
+#if defined(LL_PLAT_A)
+    MCNAPI static ::mce::Color getColor(int data);
+#endif
     // NOLINTEND
 
 public:
     // static variables
     // NOLINTBEGIN
-    MCNAPI static ::std::add_lvalue_reference_t<::SparklerItem::ColorInfo const[]> COLORS();
+    MCNAPI static ::std::add_lvalue_reference_t<::SparklerItem::ColorInfo const[5]> COLORS();
     // NOLINTEND
 
 public:
@@ -80,8 +106,6 @@ public:
     MCNAPI bool $isHandEquipped() const;
 
     MCNAPI ::Brightness $getLightEmission(int auxValue) const;
-
-
     // NOLINTEND
 
 public:

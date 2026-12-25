@@ -19,15 +19,11 @@ class BiomeInit : public ::OperationNodeFilters::FilterBase<1, 1, ::Biome const*
 public:
     // member variables
     // NOLINTBEGIN
-    ::ll::TypedStorage<8, 8, ::Biome const*>                                        mFallbackBiome;
-    ::ll::TypedStorage<8, 8, ::Biome const*>                                        mDefaultOcean;
-    ::ll::TypedStorage<8, 120, ::std::vector<::std::pair<::Biome const*, uint>>[5]> mRegularBiomes;
-    ::ll::TypedStorage<8, 120, ::std::vector<::std::pair<::Biome const*, uint>>[5]> mSpecialBiomes;
+    ::Biome const*                                   mFallbackBiome;
+    ::Biome const*                                   mDefaultOcean;
+    ::std::vector<::std::pair<::Biome const*, uint>> mRegularBiomes[5];
+    ::std::vector<::std::pair<::Biome const*, uint>> mSpecialBiomes[5];
     // NOLINTEND
-
-public:
-    // prevent constructor by default
-    BiomeInit();
 
 public:
     // member functions
@@ -38,17 +34,35 @@ public:
         ::Biome const&         fallbackBiome,
         ::GeneratorType        generator
     );
+
+#if defined(LL_PLAT_A)
+    MCNAPI ~BiomeInit();
+#endif
+    // NOLINTEND
+
+public:
+    // prevent constructor by default
+    // NOLINTBEGIN
+    BiomeInit();
     // NOLINTEND
 
 public:
     // constructor thunks
     // NOLINTBEGIN
-    MCNAPI void* $ctor(
+    MCNAPI void* $constructor(
         ::BiomeRegistry const& registry,
         ::Biome const&         defaultOceanBiome,
         ::Biome const&         fallbackBiome,
         ::GeneratorType        generator
     );
+    // NOLINTEND
+
+public:
+    // destructor thunk
+    // NOLINTBEGIN
+#if defined(LL_PLAT_A)
+    MCNAPI void $destructor();
+#endif
     // NOLINTEND
 };
 

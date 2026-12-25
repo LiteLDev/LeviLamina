@@ -4,6 +4,10 @@
 
 // auto generated inclusion list
 #include "mc/external/webrtc/MediaSourceInterface.h"
+#if !defined(LL_PLAT_A)
+#include "mc/external/webrtc/NotifierInterface.h"
+#include "mc/external/webrtc/RefCountInterface.h"
+#endif
 
 // auto generated forward declare list
 // clang-format off
@@ -25,36 +29,46 @@ public:
     public:
         // virtual functions
         // NOLINTBEGIN
-        virtual void OnSetVolume(double volume) = 0;
+        virtual void OnSetVolume(double) = 0;
 
+#if !defined(LL_PLAT_A)
         virtual ~AudioObserver();
+#endif
+
+#if defined(LL_PLAT_A)
+        virtual ~AudioObserver() = default;
+#endif
         // NOLINTEND
 
     public:
         // destructor thunk
         // NOLINTBEGIN
-        MCNAPI void $dtor();
+#if !defined(LL_PLAT_A)
+        MCNAPI void $destructor();
+#endif
         // NOLINTEND
 
     public:
         // vftables
         // NOLINTBEGIN
+#if !defined(LL_PLAT_A)
         MCNAPI static void** $vftable();
+#endif
         // NOLINTEND
     };
 
 public:
     // virtual functions
     // NOLINTBEGIN
-    virtual void SetVolume(double volume);
+    virtual void SetVolume(double);
 
-    virtual void RegisterAudioObserver(::webrtc::AudioSourceInterface::AudioObserver* observer);
+    virtual void RegisterAudioObserver(::webrtc::AudioSourceInterface::AudioObserver*);
 
-    virtual void UnregisterAudioObserver(::webrtc::AudioSourceInterface::AudioObserver* observer);
+    virtual void UnregisterAudioObserver(::webrtc::AudioSourceInterface::AudioObserver*);
 
-    virtual void AddSink(::webrtc::AudioTrackSinkInterface* sink);
+    virtual void AddSink(::webrtc::AudioTrackSinkInterface*);
 
-    virtual void RemoveSink(::webrtc::AudioTrackSinkInterface* sink);
+    virtual void RemoveSink(::webrtc::AudioTrackSinkInterface*);
 
     virtual ::webrtc::AudioOptions const options() const;
 
@@ -64,25 +78,35 @@ public:
 public:
     // destructor thunk
     // NOLINTBEGIN
-    MCNAPI void $dtor();
+#if !defined(LL_PLAT_A)
+    MCNAPI void $destructor();
+#endif
     // NOLINTEND
 
 public:
     // virtual function thunks
     // NOLINTBEGIN
-    MCNAPI void $SetVolume(double volume);
+    MCNAPI void $SetVolume(double);
 
-    MCNAPI void $RegisterAudioObserver(::webrtc::AudioSourceInterface::AudioObserver* observer);
+    MCNAPI void $RegisterAudioObserver(::webrtc::AudioSourceInterface::AudioObserver*);
 
-    MCNAPI void $UnregisterAudioObserver(::webrtc::AudioSourceInterface::AudioObserver* observer);
+    MCNAPI void $UnregisterAudioObserver(::webrtc::AudioSourceInterface::AudioObserver*);
 
-    MCNAPI void $AddSink(::webrtc::AudioTrackSinkInterface* sink);
+    MCNAPI void $AddSink(::webrtc::AudioTrackSinkInterface*);
 
-    MCNAPI void $RemoveSink(::webrtc::AudioTrackSinkInterface* sink);
+    MCNAPI void $RemoveSink(::webrtc::AudioTrackSinkInterface*);
 
     MCNAPI ::webrtc::AudioOptions const $options() const;
+    // NOLINTEND
 
+public:
+    // vftables
+    // NOLINTBEGIN
+#if defined(LL_PLAT_A)
+    MCNAPI static void** $vftable();
 
+    MCNAPI static void** $vftableForNotifierInterface();
+#endif
     // NOLINTEND
 };
 

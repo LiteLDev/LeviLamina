@@ -6,6 +6,6 @@ struct ExecuteEntityEventRequestComponent {
 public:
     // member variables
     // NOLINTBEGIN
-    ::ll::TypedStorage<8, 24, ::std::vector<::std::string>> mEvents;
+    ::std::vector<::std::string> mEvents;
     // NOLINTEND
 };

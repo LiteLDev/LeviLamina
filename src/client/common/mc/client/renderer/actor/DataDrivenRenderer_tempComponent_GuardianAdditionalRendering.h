@@ -3,6 +3,9 @@
 #include "mc/_HeaderOutputPredefine.h"
 
 // auto generated inclusion list
+#if defined(LL_PLAT_C)
+#include "mc/client/model/models/DataDrivenModel.h"
+#endif
 #include "mc/client/renderer/actor/DataDrivenRenderer_tempComponent.h"
 #include "mc/deps/minecraft_renderer/renderer/MaterialPtr.h"
 #include "mc/deps/minecraft_renderer/renderer/TexturePtr.h"
@@ -11,7 +14,9 @@
 // clang-format off
 class ActorRenderData;
 class BaseActorRenderContext;
+#if defined(LL_PLAT_A)
 class DataDrivenModel;
+#endif
 class DataDrivenRenderer;
 class ModelPart;
 class RenderParams;
@@ -21,13 +26,13 @@ class DataDrivenRenderer_tempComponent_GuardianAdditionalRendering : public ::Da
 public:
     // member variables
     // NOLINTBEGIN
-    ::ll::TypedStorage<8, 16, ::std::weak_ptr<::DataDrivenRenderer>> mRenderer;
-    ::ll::TypedStorage<1, 1, bool>                                   mRenderingInventory;
-    ::ll::TypedStorage<8, 8, ::std::unique_ptr<::DataDrivenModel>>   mGhostModel;
-    ::ll::TypedStorage<8, 8, ::ModelPart*>                           mHead;
-    ::ll::TypedStorage<8, 32, ::mce::TexturePtr>                     mElderSkin;
-    ::ll::TypedStorage<8, 32, ::mce::TexturePtr>                     mBeamSkin;
-    ::ll::TypedStorage<8, 16, ::mce::MaterialPtr>                    mBeamMaterial;
+    ::std::weak_ptr<::DataDrivenRenderer> mRenderer;
+    bool                                  mRenderingInventory;
+    ::std::unique_ptr<::DataDrivenModel>  mGhostModel;
+    ::ModelPart*                          mHead;
+    ::mce::TexturePtr                     mElderSkin;
+    ::mce::TexturePtr                     mBeamSkin;
+    ::mce::MaterialPtr                    mBeamMaterial;
     // NOLINTEND
 
 public:
@@ -40,6 +45,28 @@ public:
     ) /*override*/;
 
     virtual void render(::BaseActorRenderContext&, ::ActorRenderData&, ::RenderParams&) /*override*/;
+
+    virtual ~DataDrivenRenderer_tempComponent_GuardianAdditionalRendering() /*override*/ = default;
+    // NOLINTEND
+
+public:
+    // special member functions without symbols
+    // NOLINTBEGIN
+    explicit DataDrivenRenderer_tempComponent_GuardianAdditionalRendering(::std::shared_ptr<::DataDrivenRenderer>);
+    // NOLINTEND
+
+public:
+    // prevent constructor by default
+    // NOLINTBEGIN
+    DataDrivenRenderer_tempComponent_GuardianAdditionalRendering();
+    // NOLINTEND
+
+public:
+    // destructor thunk
+    // NOLINTBEGIN
+#if defined(LL_PLAT_A)
+    MCNAPI void $destructor();
+#endif
     // NOLINTEND
 
 public:
@@ -52,5 +79,13 @@ public:
     );
 
     MCNAPI void $render(::BaseActorRenderContext&, ::ActorRenderData&, ::RenderParams&);
+    // NOLINTEND
+
+public:
+    // vftables
+    // NOLINTBEGIN
+#if defined(LL_PLAT_A)
+    MCNAPI static void** $vftable();
+#endif
     // NOLINTEND
 };

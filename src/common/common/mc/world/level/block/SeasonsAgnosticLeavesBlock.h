@@ -3,7 +3,11 @@
 #include "mc/_HeaderOutputPredefine.h"
 
 // auto generated inclusion list
+#include "mc/comprehensive/ParticleType.h"
+#include "mc/deps/core/math/Color.h"
+#include "mc/deps/core/string/HashedString.h"
 #include "mc/world/level/block/BlockRenderLayer.h"
+#include "mc/world/level/block/BlockType.h"
 #include "mc/world/level/block/LeavesBlock.h"
 
 // auto generated forward declare list
@@ -22,6 +26,53 @@ public:
         /*override*/;
 
     virtual void onGraphicsModeChanged(::BlockGraphicsModeChangeContext const& context) /*override*/;
+
+    virtual ~SeasonsAgnosticLeavesBlock() /*override*/ = default;
+    // NOLINTEND
+
+public:
+    // member functions
+    // NOLINTBEGIN
+#if defined(LL_PLAT_A)
+    MCNAPI SeasonsAgnosticLeavesBlock(
+        ::std::string const&                           nameId,
+        int                                            id,
+        ::HashedString const&                          sapling,
+        ::std::optional<::LeavesBlock::ParticleParams> particleParams
+    );
+#endif
+    // NOLINTEND
+
+public:
+    // special member functions without symbols
+    // NOLINTBEGIN
+#if !defined(LL_PLAT_A)
+    SeasonsAgnosticLeavesBlock(
+        ::std::string const&                           nameId,
+        int                                            id,
+        ::HashedString const&                          sapling,
+        ::std::optional<::LeavesBlock::ParticleParams> particleParams
+    );
+#endif
+    // NOLINTEND
+
+public:
+    // prevent constructor by default
+    // NOLINTBEGIN
+    SeasonsAgnosticLeavesBlock();
+    // NOLINTEND
+
+public:
+    // constructor thunks
+    // NOLINTBEGIN
+#if defined(LL_PLAT_A)
+    MCNAPI void* $constructor(
+        ::std::string const&                           nameId,
+        int                                            id,
+        ::HashedString const&                          sapling,
+        ::std::optional<::LeavesBlock::ParticleParams> particleParams
+    );
+#endif
     // NOLINTEND
 
 public:
@@ -30,8 +81,6 @@ public:
     MCNAPI ::BlockRenderLayer $getRenderLayer(::Block const&, ::BlockSource& region, ::BlockPos const& pos) const;
 
     MCNAPI void $onGraphicsModeChanged(::BlockGraphicsModeChangeContext const& context);
-
-
     // NOLINTEND
 
 public:

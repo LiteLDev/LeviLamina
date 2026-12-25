@@ -11,6 +11,6 @@ struct VanillaCameraAPIComponent {
 public:
     // member variables
     // NOLINTBEGIN
-    ::ll::TypedStorage<8, 8, ::std::unique_ptr<::IVanillaCameraAPI>> mApi;
+    ::std::unique_ptr<::IVanillaCameraAPI> mApi;
     // NOLINTEND
 };

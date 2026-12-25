@@ -7,6 +7,8 @@
 
 // auto generated forward declare list
 // clang-format off
+namespace Scripting { class IBreakpointValidator; }
+namespace Scripting { class IDebuggerTransport; }
 struct JSContext;
 struct JSRuntime;
 struct JSValue;
@@ -16,26 +18,26 @@ namespace Scripting::QuickJS {
 
 class Debugger : public ::Scripting::IDebuggerController {
 public:
-    // member variables
-    // NOLINTBEGIN
-    ::ll::UntypedStorage<8, 8>  mUnkae28c9;
-    ::ll::UntypedStorage<8, 8>  mUnke101ac;
-    ::ll::UntypedStorage<8, 64> mUnk84399a;
-    ::ll::UntypedStorage<8, 64> mUnk7c3698;
-    ::ll::UntypedStorage<8, 64> mUnkbbe543;
-    ::ll::UntypedStorage<8, 8>  mUnkfa6a1c;
-    // NOLINTEND
+    // Debugger inner types define
+    using CollectContextsCb = ::std::function<::std::vector<::JSContext*>()>;
+
+    using ResumeNotificationCb = ::std::function<void()>;
 
 public:
-    // prevent constructor by default
-    Debugger& operator=(Debugger const&);
-    Debugger(Debugger const&);
-    Debugger();
+    // member variables
+    // NOLINTBEGIN
+    ::ll::UntypedStorage<8, 8>                                        mUnke9e759;
+    ::ll::UntypedStorage<8, 8>                                        mUnk47acf4;
+    ::ll::UntypedStorage<LL_PLATVAL_CA(8, 16), LL_PLATVAL_CA(64, 48)> mUnkd554f7;
+    ::ll::UntypedStorage<LL_PLATVAL_CA(8, 16), LL_PLATVAL_CA(64, 48)> mUnkcef3e2;
+    ::ll::UntypedStorage<LL_PLATVAL_CA(8, 16), LL_PLATVAL_CA(64, 48)> mUnkf1839c;
+    ::ll::UntypedStorage<8, 8>                                        mUnka8f211;
+    // NOLINTEND
 
 public:
     // virtual functions
     // NOLINTBEGIN
-    virtual ~Debugger() /*override*/ = default;
+    virtual ~Debugger() /*override*/;
 
     virtual bool attach(
         bool                                      performHandshake,
@@ -48,6 +50,26 @@ public:
     virtual bool closed() const /*override*/;
 
     virtual void pumpMessages() /*override*/;
+    // NOLINTEND
+
+public:
+    // special member functions without symbols
+    // NOLINTBEGIN
+    Debugger(
+        ::Scripting::IDebuggerTransport&,
+        ::JSRuntime*,
+        ::std::function<void()>,
+        ::std::function<::std::vector<::JSContext*>()>,
+        ::Scripting::IBreakpointValidator&
+    );
+    // NOLINTEND
+
+public:
+    // prevent constructor by default
+    // NOLINTBEGIN
+    Debugger& operator=(Debugger const&);
+    Debugger();
+    Debugger(Debugger const&);
     // NOLINTEND
 
 public:
@@ -75,6 +97,14 @@ public:
     // NOLINTEND
 
 public:
+    // destructor thunk
+    // NOLINTBEGIN
+#if defined(LL_PLAT_A)
+    MCNAPI void $destructor();
+#endif
+    // NOLINTEND
+
+public:
     // virtual function thunks
     // NOLINTBEGIN
     MCNAPI bool $attach(
@@ -88,8 +118,14 @@ public:
     MCNAPI bool $closed() const;
 
     MCNAPI void $pumpMessages();
+    // NOLINTEND
 
-
+public:
+    // vftables
+    // NOLINTBEGIN
+#if defined(LL_PLAT_A)
+    MCNAPI static void** $vftable();
+#endif
     // NOLINTEND
 };
 

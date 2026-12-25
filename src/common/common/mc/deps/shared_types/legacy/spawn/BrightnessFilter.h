@@ -8,9 +8,9 @@ struct BrightnessFilter {
 public:
     // member variables
     // NOLINTBEGIN
-    ::ll::TypedStorage<4, 4, int>  mMin;
-    ::ll::TypedStorage<4, 4, int>  mMax;
-    ::ll::TypedStorage<1, 1, bool> mAdjustForWeather;
+    int  mMin;
+    int  mMax;
+    bool mAdjustForWeather;
     // NOLINTEND
 };
 

@@ -19,15 +19,17 @@ class PartyChatCommandGroup : public ::OreUI::CommandGroupBase<::OreUI::PartyCha
 public:
     // member variables
     // NOLINTBEGIN
-    ::ll::TypedStorage<8, 24, ::Bedrock::NonOwnerPointer<::Parties::PartySystem>>  mPartySystem;
-    ::ll::TypedStorage<8, 168, ::OreUI::Detail::CallableImpl<void>>                mSendComposedMessage;
-    ::ll::TypedStorage<8, 168, ::OreUI::Detail::CallableImpl<void, ::std::string>> mSetComposedMessage;
-    ::ll::TypedStorage<8, 168, ::OreUI::Detail::CallableImpl<void, bool>>          mSetIsOpen;
+    ::Bedrock::NonOwnerPointer<::Parties::PartySystem> mPartySystem;
+    ::OreUI::Detail::CallableImpl<void>                mSendComposedMessage;
+    ::OreUI::Detail::CallableImpl<void, ::std::string> mSetComposedMessage;
+    ::OreUI::Detail::CallableImpl<void, bool>          mSetIsOpen;
     // NOLINTEND
 
 public:
-    // prevent constructor by default
-    PartyChatCommandGroup();
+    // virtual functions
+    // NOLINTBEGIN
+    virtual ~PartyChatCommandGroup() /*override*/ = default;
+    // NOLINTEND
 
 public:
     // member functions
@@ -36,9 +38,31 @@ public:
     // NOLINTEND
 
 public:
+    // prevent constructor by default
+    // NOLINTBEGIN
+    PartyChatCommandGroup();
+    // NOLINTEND
+
+public:
     // constructor thunks
     // NOLINTBEGIN
-    MCNAPI void* $ctor(::OreUI::GameDependencies const& game);
+    MCNAPI void* $constructor(::OreUI::GameDependencies const& game);
+    // NOLINTEND
+
+public:
+    // destructor thunk
+    // NOLINTBEGIN
+#if defined(LL_PLAT_A)
+    MCNAPI void $destructor();
+#endif
+    // NOLINTEND
+
+public:
+    // vftables
+    // NOLINTBEGIN
+#if defined(LL_PLAT_A)
+    MCNAPI static void** $vftable();
+#endif
     // NOLINTEND
 };
 

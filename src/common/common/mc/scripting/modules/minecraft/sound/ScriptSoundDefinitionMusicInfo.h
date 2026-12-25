@@ -13,28 +13,24 @@ struct ScriptSoundDefinitionMusicInfo {
 public:
     // member variables
     // NOLINTBEGIN
-    ::ll::TypedStorage<8, 32, ::std::optional<::std::vector<::std::string>>> mGenres;
-    ::ll::TypedStorage<8, 32, ::std::optional<::std::vector<::std::string>>> mMoods;
-    ::ll::TypedStorage<8, 40, ::std::optional<::std::string>>                mArtist;
-    ::ll::TypedStorage<8, 40, ::std::optional<::std::string>>                mTitle;
+    ::std::optional<::std::vector<::std::string>> mGenres;
+    ::std::optional<::std::vector<::std::string>> mMoods;
+    ::std::optional<::std::string>                mArtist;
+    ::std::optional<::std::string>                mTitle;
     // NOLINTEND
-
-public:
-    // prevent constructor by default
-    ScriptSoundDefinitionMusicInfo();
 
 public:
     // member functions
     // NOLINTBEGIN
     MCNAPI ScriptSoundDefinitionMusicInfo(::ScriptModuleMinecraft::ScriptSoundDefinitionMusicInfo const&);
 
-    MCNAPI ::ScriptModuleMinecraft::ScriptSoundDefinitionMusicInfo&
-    operator=(::ScriptModuleMinecraft::ScriptSoundDefinitionMusicInfo&&);
+    MCNAPI ~ScriptSoundDefinitionMusicInfo();
 
     MCNAPI ::ScriptModuleMinecraft::ScriptSoundDefinitionMusicInfo&
     operator=(::ScriptModuleMinecraft::ScriptSoundDefinitionMusicInfo const&);
 
-    MCNAPI ~ScriptSoundDefinitionMusicInfo();
+    MCNAPI ::ScriptModuleMinecraft::ScriptSoundDefinitionMusicInfo&
+    operator=(::ScriptModuleMinecraft::ScriptSoundDefinitionMusicInfo&&);
     // NOLINTEND
 
 public:
@@ -46,13 +42,13 @@ public:
 public:
     // constructor thunks
     // NOLINTBEGIN
-    MCNAPI void* $ctor(::ScriptModuleMinecraft::ScriptSoundDefinitionMusicInfo const&);
+    MCNAPI void* $constructor(::ScriptModuleMinecraft::ScriptSoundDefinitionMusicInfo const&);
     // NOLINTEND
 
 public:
     // destructor thunk
     // NOLINTBEGIN
-    MCNAPI void $dtor();
+    MCNAPI void $destructor();
     // NOLINTEND
 };
 

@@ -4,7 +4,7 @@
 
 namespace webrtc {
 
-class NtpTime {
+class NtpTime : public ::ll::IndirectReturn<NtpTime> {
 public:
     // member variables
     // NOLINTBEGIN
@@ -12,10 +12,28 @@ public:
     // NOLINTEND
 
 public:
+    // special member functions without symbols
+    // NOLINTBEGIN
+    NtpTime() = default;
+
+    NtpTime(uint, uint);
+
+    explicit NtpTime(uint64);
+
+#if defined(LL_PLAT_A)
+    NtpTime(::webrtc::NtpTime const&) = default;
+
+    ::webrtc::NtpTime& operator=(::webrtc::NtpTime const&) = default;
+#endif
+    // NOLINTEND
+
+public:
     // prevent constructor by default
+    // NOLINTBEGIN
+#if !defined(LL_PLAT_A)
     NtpTime& operator=(NtpTime const&);
-    NtpTime(NtpTime const&);
-    NtpTime();
+#endif
+    // NOLINTEND
 };
 
 } // namespace webrtc

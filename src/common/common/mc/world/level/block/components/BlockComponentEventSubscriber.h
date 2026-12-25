@@ -7,16 +7,41 @@
 namespace BlockEvents { class BlockEventManager; }
 // clang-format on
 
-class BlockComponentEventSubscriber {
+class BlockComponentEventSubscriber : public ::ll::IndirectReturn<BlockComponentEventSubscriber> {
 public:
     // member variables
     // NOLINTBEGIN
-    ::ll::TypedStorage<8, 8, ::BlockEvents::BlockEventManager&> mBlockEventManager;
+    ::BlockEvents::BlockEventManager& mBlockEventManager;
+    // NOLINTEND
+
+public:
+    // member functions
+    // NOLINTBEGIN
+#if defined(LL_PLAT_A)
+    MCNAPI explicit BlockComponentEventSubscriber(::BlockEvents::BlockEventManager& manager);
+#endif
+    // NOLINTEND
+
+public:
+    // special member functions without symbols
+    // NOLINTBEGIN
+#if !defined(LL_PLAT_A)
+    explicit BlockComponentEventSubscriber(::BlockEvents::BlockEventManager& manager);
+#endif
     // NOLINTEND
 
 public:
     // prevent constructor by default
+    // NOLINTBEGIN
     BlockComponentEventSubscriber& operator=(BlockComponentEventSubscriber const&);
-    BlockComponentEventSubscriber(BlockComponentEventSubscriber const&);
     BlockComponentEventSubscriber();
+    // NOLINTEND
+
+public:
+    // constructor thunks
+    // NOLINTBEGIN
+#if defined(LL_PLAT_A)
+    MCNAPI void* $constructor(::BlockEvents::BlockEventManager& manager);
+#endif
+    // NOLINTEND
 };

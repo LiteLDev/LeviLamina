@@ -8,20 +8,24 @@ class CompoundTag;
 class ItemInstance;
 class MerchantRecipe;
 class SaveContext;
+#if defined(LL_PLAT_A)
+struct RecipeNetIdTag;
+template <typename T0, typename T1, T1 T2> class TypedServerNetId;
+#endif
 // clang-format on
 
 class MerchantRecipeList {
 public:
     // member variables
     // NOLINTBEGIN
-    ::ll::TypedStorage<8, 24, ::std::vector<::MerchantRecipe>> mRecipeList;
-    ::ll::TypedStorage<8, 24, ::std::vector<uint>>             mTierExpRequirements;
+    ::std::vector<::MerchantRecipe> mRecipeList;
+    ::std::vector<uint>             mTierExpRequirements;
     // NOLINTEND
 
 public:
     // virtual functions
     // NOLINTBEGIN
-    virtual ~MerchantRecipeList() = default;
+    virtual ~MerchantRecipeList();
 
     virtual ::MerchantRecipe* getRecipeFor(::ItemInstance const& buyA, ::ItemInstance const& buyB, int selectionHint);
 
@@ -38,22 +42,69 @@ public:
     // NOLINTEND
 
 public:
+    // member functions
+    // NOLINTBEGIN
+#if defined(LL_PLAT_A)
+    MCNAPI MerchantRecipeList();
+
+    MCNAPI void assignNetIds();
+
+    MCNAPI ::MerchantRecipe const* getRecipeByNetId(::RecipeNetId const& netId) const;
+
+    MCNAPI ::std::optional<uint64> getRecipeIndexByNetId(::RecipeNetId const& netId) const;
+#endif
+    // NOLINTEND
+
+public:
+    // special member functions without symbols
+    // NOLINTBEGIN
+#if !defined(LL_PLAT_A)
+    MerchantRecipeList() = default;
+#endif
+
+    explicit MerchantRecipeList(::CompoundTag const&);
+    // NOLINTEND
+
+public:
+    // constructor thunks
+    // NOLINTBEGIN
+#if defined(LL_PLAT_A)
+    MCNAPI void* $constructor();
+#endif
+    // NOLINTEND
+
+public:
+    // destructor thunk
+    // NOLINTBEGIN
+#if defined(LL_PLAT_A)
+    MCNAPI void $destructor();
+#endif
+    // NOLINTEND
+
+public:
     // virtual function thunks
     // NOLINTBEGIN
-    MCAPI ::MerchantRecipe* $getRecipeFor(::ItemInstance const& buyA, ::ItemInstance const& buyB, int selectionHint);
+    LL_PLATVAL_CA(
+        MCAPI,
+        MCNAPI
+    )::MerchantRecipe* $getRecipeFor(::ItemInstance const& buyA, ::ItemInstance const& buyB, int selectionHint);
 
-    MCAPI void $addIfNewOrBetter(::MerchantRecipe* toMatch);
+    LL_PLATVAL_CA(MCAPI, MCNAPI) void $addIfNewOrBetter(::MerchantRecipe* toMatch);
 
-    MCAPI ::MerchantRecipe*
-    $getMatchingRecipeFor(::ItemInstance const& buyA, ::ItemInstance const& buyB, ::ItemInstance const& sell);
+    LL_PLATVAL_CA(MCAPI, MCNAPI)::MerchantRecipe* $getMatchingRecipeFor(
+        ::ItemInstance const& buyA,
+        ::ItemInstance const& buyB,
+        ::ItemInstance const& sell
+    );
 
-    MCAPI ::MerchantRecipe* $getMatchingRecipeFor(::MerchantRecipe const& recipe);
+    LL_PLATVAL_CA(MCAPI, MCNAPI)::MerchantRecipe* $getMatchingRecipeFor(::MerchantRecipe const& recipe);
 
-    MCAPI void $load(::CompoundTag const& tag);
+    LL_PLATVAL_CA(MCAPI, MCNAPI) void $load(::CompoundTag const& tag);
 
-    MCAPI ::std::unique_ptr<::CompoundTag> $createTag(bool includeNetInfo, ::SaveContext const& saveContext) const;
-
-
+    LL_PLATVAL_CA(MCAPI, MCNAPI)::std::unique_ptr<::CompoundTag> $createTag(
+        bool                 includeNetInfo,
+        ::SaveContext const& saveContext
+    ) const;
     // NOLINTEND
 
 public:

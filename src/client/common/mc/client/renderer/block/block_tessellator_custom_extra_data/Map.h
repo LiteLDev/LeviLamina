@@ -17,10 +17,8 @@ class Map {
 public:
     // member variables
     // NOLINTBEGIN
-    ::ll::TypedStorage<8, 64, ::std::unordered_map<::BlockPos, ::BlockTessellatorCustomExtraData::CauldronData>>
-        mExtraCauldronData;
-    ::ll::TypedStorage<8, 64, ::std::unordered_map<::BlockPos, ::BlockTessellatorCustomExtraData::FlowerPotData>>
-        mExtraFlowerPotData;
+    ::std::unordered_map<::BlockPos, ::BlockTessellatorCustomExtraData::CauldronData>  mExtraCauldronData;
+    ::std::unordered_map<::BlockPos, ::BlockTessellatorCustomExtraData::FlowerPotData> mExtraFlowerPotData;
     // NOLINTEND
 
 public:
@@ -32,7 +30,7 @@ public:
 public:
     // destructor thunk
     // NOLINTBEGIN
-    MCNAPI void $dtor();
+    MCNAPI void $destructor();
     // NOLINTEND
 };
 

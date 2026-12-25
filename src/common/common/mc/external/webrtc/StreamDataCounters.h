@@ -8,16 +8,11 @@ struct StreamDataCounters {
 public:
     // member variables
     // NOLINTBEGIN
-    ::ll::UntypedStorage<8, 8>  mUnkdea04a;
-    ::ll::UntypedStorage<8, 56> mUnk31e650;
-    ::ll::UntypedStorage<8, 56> mUnk364c42;
-    ::ll::UntypedStorage<8, 56> mUnka190e7;
+    ::ll::UntypedStorage<8, 8>  mUnk1e3d15;
+    ::ll::UntypedStorage<8, 56> mUnk3c1d99;
+    ::ll::UntypedStorage<8, 56> mUnke6add4;
+    ::ll::UntypedStorage<8, 56> mUnk794bf7;
     // NOLINTEND
-
-public:
-    // prevent constructor by default
-    StreamDataCounters& operator=(StreamDataCounters const&);
-    StreamDataCounters(StreamDataCounters const&);
 
 public:
     // member functions
@@ -26,9 +21,15 @@ public:
     // NOLINTEND
 
 public:
+    // prevent constructor by default
+    // NOLINTBEGIN
+    StreamDataCounters& operator=(StreamDataCounters const&);
+    // NOLINTEND
+
+public:
     // constructor thunks
     // NOLINTBEGIN
-    MCNAPI void* $ctor();
+    MCNAPI void* $constructor();
     // NOLINTEND
 };
 

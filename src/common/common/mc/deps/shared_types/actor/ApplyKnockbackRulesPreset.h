@@ -12,13 +12,29 @@ struct ApplyKnockbackRulesPreset {
 public:
     // member variables
     // NOLINTBEGIN
-    ::ll::TypedStorage<8, 64, ::ActorFilterGroup>                   mFilter;
-    ::ll::TypedStorage<4, 8, ::Vec2>                                mPower;
-    ::ll::TypedStorage<4, 4, float>                                 mVerticalVelocityCap;
-    ::ll::TypedStorage<1, 1, bool>                                  mCheckIfTargetIsImmersedInWater;
-    ::ll::TypedStorage<4, 4, float>                                 mSlowdownScale;
-    ::ll::TypedStorage<1, 1, bool>                                  mScaleWithDamage;
-    ::ll::TypedStorage<1, 1, ::SharedTypes::KnockbackMode>          mKnockbackMode;
-    ::ll::TypedStorage<1, 1, ::SharedTypes::ExtraKnockbackApproach> mExtraKnockbackApproach;
+    ::ActorFilterGroup                    mFilter;
+    ::Vec2                                mPower;
+    float                                 mVerticalVelocityCap;
+    bool                                  mCheckIfTargetIsImmersedInWater;
+    float                                 mSlowdownScale;
+    bool                                  mScaleWithDamage;
+    ::SharedTypes::KnockbackMode          mKnockbackMode;
+    ::SharedTypes::ExtraKnockbackApproach mExtraKnockbackApproach;
+    // NOLINTEND
+
+public:
+    // member functions
+    // NOLINTBEGIN
+#if defined(LL_PLAT_A)
+    MCNAPI ~ApplyKnockbackRulesPreset();
+#endif
+    // NOLINTEND
+
+public:
+    // destructor thunk
+    // NOLINTBEGIN
+#if defined(LL_PLAT_A)
+    MCNAPI void $destructor();
+#endif
     // NOLINTEND
 };

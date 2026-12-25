@@ -5,13 +5,15 @@
 // auto generated inclusion list
 #include "mc/client/particle/ParticleLayer.h"
 #include "mc/comprehensive/ParticleType.h"
-#include "mc/deps/core/container/slot_map_handle.h"
 #include "mc/deps/core/utility/EnableNonOwnerReferences.h"
 #include "mc/deps/core/utility/NonOwnerPointer.h"
 #include "mc/deps/minecraft_renderer/renderer/MaterialPtr.h"
 
 // auto generated forward declare list
 // clang-format off
+#if defined(LL_PLAT_A)
+class BaseActorRenderContext;
+#endif
 class CompoundTag;
 class CustomParticle;
 class HashedString;
@@ -22,10 +24,11 @@ class ParticleSystemEngine;
 class ScreenContext;
 class SeasonsRenderer;
 class Vec3;
+namespace Bedrock { template <typename T0, uint64 T1, uint64 T2> struct slot_map_handle; }
+namespace ParticleSystem { class ParticleEmitter; }
 struct ParticleLayerRenderObject;
 struct ParticleRenderContext;
 struct ParticleRenderObjectCollection;
-namespace ParticleSystem { class ParticleEmitter; }
 // clang-format on
 
 class ParticleEngine : public ::Bedrock::EnableNonOwnerReferences {
@@ -38,40 +41,30 @@ public:
 public:
     // member variables
     // NOLINTBEGIN
-    ::ll::TypedStorage<8, 2544, ::std::vector<::std::unique_ptr<::Particle>>[106]> mInactiveParticlesPool;
-    ::ll::TypedStorage<8, 8, ::Level&>                                             mLevel;
-    ::ll::TypedStorage<8, 6784, ::std::unordered_map<::ParticleType, ::std::vector<::std::unique_ptr<::Particle>>>[106]>
-                                                                                    mActiveParticles;
-    ::ll::TypedStorage<8, 24, ::std::vector<::std::unique_ptr<::CustomParticle>>>   customParticles;
-    ::ll::TypedStorage<8, 24, ::std::vector<::std::unique_ptr<::Particle>>>         mNewParticles;
-    ::ll::TypedStorage<8, 24, ::Bedrock::NonOwnerPointer<::SeasonsRenderer>>        mSeasons;
-    ::ll::TypedStorage<8, 8, ::LightTexture&>                                       mLightTexture;
-    ::ll::TypedStorage<8, 16, ::mce::MaterialPtr>                                   opaqueMat;
-    ::ll::TypedStorage<8, 16, ::mce::MaterialPtr>                                   alphaTestMat;
-    ::ll::TypedStorage<8, 16, ::mce::MaterialPtr>                                   blendMat;
-    ::ll::TypedStorage<4, 424, uint[106]>                                           maxParticleCount;
-    ::ll::TypedStorage<4, 424, uint[106]>                                           particleCount;
-    ::ll::TypedStorage<1, 1, bool>                                                  mTemporaryCameraActive;
-    ::ll::TypedStorage<8, 64, ::std::unordered_map<::ParticleType, ::HashedString>> mNewParticleSystemJsonLookup;
-    ::ll::TypedStorage<
-        8,
-        64,
-        ::std::unordered_map<
-            ::ParticleType,
-            ::Bedrock::slot_map_handle<::std::unique_ptr<::ParticleSystem::ParticleEmitter>, 64, 32>>>
+    ::std::vector<::std::unique_ptr<::Particle>>                                       mInactiveParticlesPool[106];
+    ::Level&                                                                           mLevel;
+    ::std::unordered_map<::ParticleType, ::std::vector<::std::unique_ptr<::Particle>>> mActiveParticles[106];
+    ::std::vector<::std::unique_ptr<::CustomParticle>>                                 customParticles;
+    ::std::vector<::std::unique_ptr<::Particle>>                                       mNewParticles;
+    ::Bedrock::NonOwnerPointer<::SeasonsRenderer>                                      mSeasons;
+    ::LightTexture&                                                                    mLightTexture;
+    ::mce::MaterialPtr                                                                 opaqueMat;
+    ::mce::MaterialPtr                                                                 alphaTestMat;
+    ::mce::MaterialPtr                                                                 blendMat;
+    uint                                                                               maxParticleCount[106];
+    uint                                                                               particleCount[106];
+    bool                                                                               mTemporaryCameraActive;
+    ::std::unordered_map<::ParticleType, ::HashedString>                               mNewParticleSystemJsonLookup;
+    ::std::unordered_map<
+        ::ParticleType,
+        ::Bedrock::slot_map_handle<::std::unique_ptr<::ParticleSystem::ParticleEmitter>, 64, 32>>
         mNewParticleSystemMap;
     // NOLINTEND
 
 public:
-    // prevent constructor by default
-    ParticleEngine& operator=(ParticleEngine const&);
-    ParticleEngine(ParticleEngine const&);
-    ParticleEngine();
-
-public:
     // virtual functions
     // NOLINTBEGIN
-    virtual ~ParticleEngine() /*override*/ = default;
+    virtual ~ParticleEngine() /*override*/;
     // NOLINTEND
 
 public:
@@ -83,9 +76,12 @@ public:
         ::LightTexture&                                  lightTexture
     );
 
+#if defined(LL_PLAT_C)
     MCNAPI ::std::unique_ptr<::Particle> _create(::ParticleType type);
+#endif
 
-    MCAPI void _emitParticleNew(
+    LL_PLATVAL_SC(MCNAPI, MCAPI)
+    void _emitParticleNew(
         ::ParticleSystemEngine& particleSystemEngine,
         ::ParticleType          type,
         ::Vec3 const&           pos,
@@ -102,12 +98,16 @@ public:
 
     MCNAPI void addCustomParticle(::std::unique_ptr<::CustomParticle> particle);
 
-    MCAPI void clear();
+    LL_PLATVAL_SC(MCNAPI, MCAPI) void clear();
 
     MCNAPI ::ParticleRenderObjectCollection
     extract(::ScreenContext& screenContext, ::Vec3 const& cameraPos, ::Vec3 const& viewOff, float minDist) const;
 
     MCNAPI ::ParticleRenderObjectCollection extractEmptyCollection(::ScreenContext& screenContext) const;
+
+#if defined(LL_PLAT_A)
+    MCNAPI ::gsl::final_action<::std::function<void()>> forceTessellationForTemporaryCamera();
+#endif
 
     MCNAPI ::Particle* instance(
         ::ParticleType          type,
@@ -118,19 +118,53 @@ public:
         ::CompoundTag const*    tag
     );
 
+#if defined(LL_PLAT_A)
+    MCNAPI void onDimensionChanged();
+
+    MCNAPI void renderCustomParticles(::BaseActorRenderContext& renderContext, ::Vec3 const& viewOff, float minDist);
+#endif
+
     MCNAPI void tick();
+    // NOLINTEND
+
+public:
+    // prevent constructor by default
+    // NOLINTBEGIN
+    ParticleEngine& operator=(ParticleEngine const&);
+    ParticleEngine();
+    ParticleEngine(ParticleEngine const&);
     // NOLINTEND
 
 public:
     // static functions
     // NOLINTBEGIN
-    MCAPI static void render(::ScreenContext& screenContext, ::ParticleLayerRenderObject const& particleState);
+    LL_PLATVAL_SC(MCNAPI, MCAPI)
+    static void render(::ScreenContext& screenContext, ::ParticleLayerRenderObject const& particleState);
     // NOLINTEND
 
 public:
     // constructor thunks
     // NOLINTBEGIN
-    MCNAPI void*
-    $ctor(::Level& level, ::Bedrock::NotNullNonOwnerPtr<::SeasonsRenderer> seasons, ::LightTexture& lightTexture);
+    MCNAPI void* $constructor(
+        ::Level&                                         level,
+        ::Bedrock::NotNullNonOwnerPtr<::SeasonsRenderer> seasons,
+        ::LightTexture&                                  lightTexture
+    );
+    // NOLINTEND
+
+public:
+    // destructor thunk
+    // NOLINTBEGIN
+#if defined(LL_PLAT_A)
+    MCNAPI void $destructor();
+#endif
+    // NOLINTEND
+
+public:
+    // vftables
+    // NOLINTBEGIN
+#if defined(LL_PLAT_A)
+    MCNAPI static void** $vftable();
+#endif
     // NOLINTEND
 };

@@ -16,14 +16,17 @@ class ScriptMessageFormResponseV2 : public ::ScriptModuleMinecraftServerUI::Base
 public:
     // member variables
     // NOLINTBEGIN
-    ::ll::UntypedStorage<1, 2> mUnk352f3d;
+    ::ll::UntypedStorage<1, 2> mUnkb2ff64;
     // NOLINTEND
 
 public:
     // prevent constructor by default
+    // NOLINTBEGIN
+#if !defined(LL_PLAT_A)
     ScriptMessageFormResponseV2& operator=(ScriptMessageFormResponseV2 const&);
-    ScriptMessageFormResponseV2(ScriptMessageFormResponseV2 const&);
     ScriptMessageFormResponseV2();
+#endif
+    // NOLINTEND
 
 public:
     // static functions

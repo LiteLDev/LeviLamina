@@ -4,11 +4,11 @@
 
 // auto generated inclusion list
 #include "mc/external/webrtc/RefCountInterface.h"
-#include "mc/external/webrtc/scoped_refptr.h"
 
 // auto generated forward declare list
 // clang-format off
 namespace webrtc { class RTCStatsReport; }
+namespace webrtc { template <typename T0> class scoped_refptr; }
 // clang-format on
 
 namespace webrtc {

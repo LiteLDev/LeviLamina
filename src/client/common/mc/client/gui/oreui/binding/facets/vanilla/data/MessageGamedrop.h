@@ -8,11 +8,11 @@
 
 // auto generated forward declare list
 // clang-format off
+namespace OreUI { class IResourceAllowList; }
+namespace OreUI { struct MessagePatchnote; }
 struct ButtonData;
 struct ImageData;
 struct MessageGamedropData;
-namespace OreUI { class IResourceAllowList; }
-namespace OreUI { struct MessagePatchnote; }
 // clang-format on
 
 namespace OreUI {
@@ -21,17 +21,11 @@ struct MessageGamedrop {
 public:
     // member variables
     // NOLINTBEGIN
-    ::ll::TypedStorage<8, 24, ::std::vector<::OreUI::MessagePatchnote>> mPatchnotes;
-    ::ll::TypedStorage<8, 136, ::OreUI::MessageButton>                  mFooterButton;
-    ::ll::TypedStorage<8, 32, ::std::string>                            mFooterTitle;
-    ::ll::TypedStorage<8, 32, ::std::string>                            mFooterBody;
+    ::std::vector<::OreUI::MessagePatchnote> mPatchnotes;
+    ::OreUI::MessageButton                   mFooterButton;
+    ::std::string                            mFooterTitle;
+    ::std::string                            mFooterBody;
     // NOLINTEND
-
-public:
-    // prevent constructor by default
-    MessageGamedrop& operator=(MessageGamedrop const&);
-    MessageGamedrop(MessageGamedrop const&);
-    MessageGamedrop();
 
 public:
     // member functions
@@ -43,26 +37,49 @@ public:
         ::Bedrock::NotNullNonOwnerPtr<::OreUI::IResourceAllowList> resourceAllowList
     );
 
+    MCNAPI ~MessageGamedrop();
+
     MCNAPI ::OreUI::MessageGamedrop& operator=(::OreUI::MessageGamedrop&&);
 
-    MCNAPI ~MessageGamedrop();
+#if defined(LL_PLAT_A)
+    MCNAPI MessageGamedrop(::OreUI::MessageGamedrop const&);
+#endif
+    // NOLINTEND
+
+public:
+    // prevent constructor by default
+    // NOLINTBEGIN
+#if defined(LL_PLAT_C)
+    MessageGamedrop& operator=(MessageGamedrop const&);
+    MessageGamedrop();
+    MessageGamedrop(MessageGamedrop const&);
+#endif
+
+#if defined(LL_PLAT_A)
+    MessageGamedrop& operator=(MessageGamedrop const&);
+    MessageGamedrop();
+#endif
     // NOLINTEND
 
 public:
     // constructor thunks
     // NOLINTBEGIN
-    MCNAPI void* $ctor(
+    MCNAPI void* $constructor(
         ::MessageGamedropData const&                               item,
         ::std::function<::ButtonData(::std::string)>               buttonLookup,
         ::std::function<::ImageData(::std::string)>                imageLookup,
         ::Bedrock::NotNullNonOwnerPtr<::OreUI::IResourceAllowList> resourceAllowList
     );
+
+#if defined(LL_PLAT_A)
+    MCNAPI void* $constructor(::OreUI::MessageGamedrop const&);
+#endif
     // NOLINTEND
 
 public:
     // destructor thunk
     // NOLINTBEGIN
-    MCNAPI void $dtor();
+    MCNAPI void $destructor();
     // NOLINTEND
 };
 

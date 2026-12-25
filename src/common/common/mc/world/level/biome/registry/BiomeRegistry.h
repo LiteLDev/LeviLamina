@@ -7,8 +7,9 @@
 #include "mc/deps/core/utility/EnableNonOwnerReferences.h"
 #include "mc/deps/core/utility/NonOwnerPointer.h"
 #include "mc/deps/core/utility/pub_sub/Subscription.h"
-#include "mc/platform/brstd/flat_set.h"
-#include "mc/util/IDType.h"
+#if defined(LL_PLAT_A)
+#include "mc/platform/brstd/function_ref.h"
+#endif
 #include "mc/util/TagRegistry.h"
 #include "mc/world/level/biome/registry/WellKnownBiomeTags.h"
 
@@ -20,18 +21,24 @@ class Experiments;
 class HashedString;
 class ILevelStorageManagerConnector;
 class IMinecraftEventing;
+#if defined(LL_PLAT_A)
+class IWorldRegistriesProvider;
+#endif
 class LevelStorage;
 class LinkedAssetValidator;
 class ResourcePackManager;
 class WellKnownTagID;
+namespace cereal { struct ReflectionCtx; }
+#if !defined(LL_PLAT_A)
 struct BiomeHashType;
+#endif
 struct BiomeIdType;
 struct BiomeJsonDocumentGlue;
 struct BiomeJsonDocumentGlueResolvedBiomeData;
 struct BiomeTagIDType;
 struct BiomeTagSetIDType;
 struct DimensionType;
-namespace cereal { struct ReflectionCtx; }
+template <typename T0> struct IDType;
 // clang-format on
 
 class BiomeRegistry : public ::Bedrock::EnableNonOwnerReferences {
@@ -39,61 +46,59 @@ public:
     // BiomeRegistry inner types declare
     // clang-format off
     struct BiomeComparator;
+#if !defined(LL_PLAT_A)
     struct LoadedBiomeDocument;
+#endif
     struct SeasonTextureRowSettings;
     // clang-format on
 
     // BiomeRegistry inner types define
+    using BiomeNameLookupMap = ::std::unordered_map<uint64, ::std::unique_ptr<::Biome>>;
+
     struct BiomeComparator {
     public:
         // BiomeComparator inner types define
+#if !defined(LL_PLAT_A)
         using is_transparent = void;
+#endif
     };
 
+#if !defined(LL_PLAT_A)
     struct LoadedBiomeDocument {};
+#endif
 
     struct SeasonTextureRowSettings {
     public:
         // member variables
         // NOLINTBEGIN
-        ::ll::TypedStorage<4, 4, float> mTemperature;
-        ::ll::TypedStorage<4, 4, float> mDownfall;
-        ::ll::TypedStorage<4, 4, float> mFoliageSnow;
+        float mTemperature;
+        float mDownfall;
+        float mFoliageSnow;
         // NOLINTEND
     };
-
-    using BiomeNameLookupMap = ::std::unordered_map<uint64, ::std::unique_ptr<::Biome>>;
 
 public:
     // member variables
     // NOLINTBEGIN
-    ::ll::TypedStorage<8, 128, ::TagRegistry<::IDType<::BiomeTagIDType>, ::IDType<::BiomeTagSetIDType>>> mTagRegistry;
-    ::ll::TypedStorage<8, 720, ::WellKnownBiomeTags const>                              mWellKnownBiomeTags;
-    ::ll::TypedStorage<1, 1, bool>                                                      mSurfaceBuildersResolved;
-    ::ll::TypedStorage<1, 1, bool>                                                      mClientInitialized;
-    ::ll::TypedStorage<8, 64, ::std::unordered_map<uint64, ::std::unique_ptr<::Biome>>> mBiomesByName;
-    ::ll::TypedStorage<
-        8,
-        24,
-        ::brstd::flat_set<
-            ::gsl::not_null<::Biome*>,
-            ::BiomeRegistry::BiomeComparator,
-            ::std::vector<::gsl::not_null<::Biome*>>>>
-        mBiomesById;
-    ::ll::TypedStorage<8, 24, ::std::vector<::std::pair<::BiomeIdType const, ::std::string const&>>>
-                                                               mRemovedBiomesIdAndFullName;
-    ::ll::TypedStorage<4, 4, uint>                             mNextCustomBiomeId;
-    ::ll::TypedStorage<1, 1, ::std::atomic<bool>>              mClosedForRegistration;
-    ::ll::TypedStorage<8, 8, ::Biome*>                         mEmptyBiome;
-    ::ll::TypedStorage<8, 16, ::Bedrock::PubSub::Subscription> mOnSaveSubscription;
-    ::ll::TypedStorage<8, 16, ::Bedrock::PubSub::Subscription> mOnLevelStorageManagerStartLeaveGameSubscription;
-    ::ll::TypedStorage<8, 24, ::std::vector<::BiomeRegistry::SeasonTextureRowSettings>> mSeasonTextureRowSettings;
+    ::TagRegistry<::IDType<::BiomeTagIDType>, ::IDType<::BiomeTagSetIDType>> mTagRegistry;
+    ::WellKnownBiomeTags const                                               mWellKnownBiomeTags;
+    bool                                                                     mSurfaceBuildersResolved;
+    bool                                                                     mClientInitialized;
+    ::std::unordered_map<uint64, ::std::unique_ptr<::Biome>>                 mBiomesByName;
+    ::ll::UntypedStorage<8, 24>                                              mBiomesById;
+    ::std::vector<::std::pair<::BiomeIdType const, ::std::string const&>>    mRemovedBiomesIdAndFullName;
+    uint                                                                     mNextCustomBiomeId;
+    ::std::atomic<bool>                                                      mClosedForRegistration;
+    ::Biome*                                                                 mEmptyBiome;
+    ::Bedrock::PubSub::Subscription                                          mOnSaveSubscription;
+    ::Bedrock::PubSub::Subscription                          mOnLevelStorageManagerStartLeaveGameSubscription;
+    ::std::vector<::BiomeRegistry::SeasonTextureRowSettings> mSeasonTextureRowSettings;
     // NOLINTEND
 
 public:
     // virtual functions
     // NOLINTBEGIN
-    virtual ~BiomeRegistry() /*override*/ = default;
+    virtual ~BiomeRegistry() /*override*/;
     // NOLINTEND
 
 public:
@@ -101,29 +106,66 @@ public:
     // NOLINTBEGIN
     MCNAPI BiomeRegistry();
 
+#if !defined(LL_PLAT_A)
     MCNAPI ::Biome& _register(::std::string_view name, ::BiomeIdType id);
+#endif
+
+#if defined(LL_PLAT_A)
+    MCNAPI ::Biome& _register(::std::string_view const name, ::BiomeIdType id);
+#endif
 
     MCNAPI void _save(::LevelStorage& levelStorage) const;
 
-#ifdef LL_PLAT_C
+#if !defined(LL_PLAT_S)
     MCNAPI
     uint64 assignSeasonTextureRow(::BiomeRegistry::SeasonTextureRowSettings const& desiredSettings, uint64 maxSize);
 #endif
 
-    MCNAPI ::std::vector<::std::string> const biomeGetTags(::Biome const& biome) const;
+    LL_PLATVAL_CA(MCAPI, MCNAPI)::std::vector<::std::string> const biomeGetTags(::Biome const& biome) const;
 
-    MCAPI bool biomeHasTag(::Biome const& biome, ::HashedString const& id) const;
-
-    MCNAPI bool biomeHasTag(::Biome const& biome, uint64 tagHash) const;
-
-    MCNAPI bool biomeHasTag(::Biome const& biome, ::IDType<::BiomeTagIDType> const& tagID) const;
+    LL_PLATVAL_CA(MCAPI, MCNAPI) bool biomeHasTag(::Biome const& biome, ::HashedString const& id) const;
 
     MCNAPI bool biomeHasTag(::Biome const& biome, ::WellKnownTagID const& tagID) const;
 
-    MCAPI ::std::vector<::Biome const*> getBiomesInDimension(::DimensionType type) const;
+    LL_PLATVAL_CA(MCFOLD, MCNAPI) bool biomeHasTag(::Biome const& biome, ::IDType<::BiomeTagIDType> const& tagID) const;
+
+#if !defined(LL_PLAT_A)
+    MCAPI bool biomeHasTag(::Biome const& biome, uint64 tagHash) const;
+#endif
+
+#if defined(LL_PLAT_A)
+    MCNAPI bool biomeHasTag(::Biome const& biome, uint64 const tagHash) const;
+
+    MCNAPI void forEachBiome(::brstd::function_ref<void(::Biome const&)> callback) const;
+
+    MCNAPI void forEachNonConstBiome(::brstd::function_ref<void(::Biome&)> callback);
+#endif
+
+    LL_PLATVAL_CA(MCAPI, MCNAPI)::std::vector<::Biome const*> getBiomesInDimension(::DimensionType type) const;
+
+#if defined(LL_PLAT_A)
+    MCNAPI ::std::vector<::BiomeRegistry::SeasonTextureRowSettings>& getSeasonTextureRowSettings();
+
+    MCNAPI ::std::vector<::BiomeRegistry::SeasonTextureRowSettings> const& getSeasonTextureRowSettings() const;
+
+    MCNAPI ::TagRegistry<::IDType<::BiomeTagIDType>, ::IDType<::BiomeTagSetIDType>>& getTagRegistry();
+
+    MCNAPI ::TagRegistry<::IDType<::BiomeTagIDType>, ::IDType<::BiomeTagSetIDType>> const& getTagRegistry() const;
+
+    MCNAPI void initServerFromPacks(
+        ::IWorldRegistriesProvider& worldRegistries,
+        ::Bedrock::NonOwnerPointer<::LinkedAssetValidator>,
+        ::std::unordered_map<::std::string, ::std::unique_ptr<::BiomeJsonDocumentGlueResolvedBiomeData>>&
+            biomeIdToResolvedData
+    );
+#endif
 
     MCNAPI void
     initializeWithLevelStorageManagerConnector(::ILevelStorageManagerConnector& levelStorageManagerConnector);
+
+#if defined(LL_PLAT_A)
+    MCNAPI bool isRegistrationFinished() const;
+#endif
 
     MCNAPI void loadAllBiomeDocuments(
         ::ResourcePackManager const&                       loader,
@@ -141,21 +183,51 @@ public:
 
     MCNAPI void loadBiomeTable(::LevelStorage const& levelStorage);
 
-    MCNAPI ::Biome const* lookupByHashId(::BiomeHashType id) const;
+#if defined(LL_PLAT_A)
+    MCNAPI ::Biome* lookupByHash(::HashedString const& hash);
 
-    MCNAPI ::Biome* lookupByHashId(::BiomeHashType id);
+    MCNAPI ::Biome const* lookupByHash(::HashedString const& hash) const;
+#endif
 
-    MCNAPI ::Biome* lookupById(::BiomeIdType id);
+#if !defined(LL_PLAT_A)
+    MCFOLD ::Biome* lookupByHashId(::BiomeHashType id);
 
-    MCFOLD ::Biome const* lookupByName(::std::string const& name) const;
+    MCFOLD ::Biome const* lookupByHashId(::BiomeHashType id) const;
+#endif
 
-    MCFOLD ::Biome* lookupByName(::std::string const& name);
+    LL_PLATVAL_CA(MCAPI, MCNAPI)::Biome* lookupById(::BiomeIdType id);
+
+#if defined(LL_PLAT_A)
+    MCNAPI ::Biome const* lookupById(::BiomeIdType id) const;
+#endif
+
+    LL_PLATVAL_CA(MCFOLD, MCNAPI)::Biome* lookupByName(::std::string const& name);
+
+    LL_PLATVAL_CA(MCFOLD, MCNAPI)::Biome const* lookupByName(::std::string const& name) const;
+
+#if defined(LL_PLAT_A)
+    MCNAPI ::Biome& registerBiomeWithExplicitId(::std::string_view const name, ::BiomeIdType id);
+
+    MCNAPI ::Biome& registerCustomBiome(::std::string_view const name);
+
+    MCNAPI void registrationFinished();
+
+    MCNAPI void saveBiomeTable(::LevelStorage& levelStorage) const;
+#endif
     // NOLINTEND
 
 public:
     // constructor thunks
     // NOLINTBEGIN
-    MCNAPI void* $ctor();
+    MCNAPI void* $constructor();
+    // NOLINTEND
+
+public:
+    // destructor thunk
+    // NOLINTBEGIN
+#if defined(LL_PLAT_A)
+    MCNAPI void $destructor();
+#endif
     // NOLINTEND
 
 public:

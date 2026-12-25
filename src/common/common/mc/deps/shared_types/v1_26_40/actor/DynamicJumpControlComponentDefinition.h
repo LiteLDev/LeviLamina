@@ -11,7 +11,9 @@ struct DynamicJumpControlComponentDefinition : public ::SharedTypes::v1_26_40::J
 public:
     // static variables
     // NOLINTBEGIN
-    MCNAPI static ::std::string_view const& NAME();
+#if !defined(LL_PLAT_A)
+    MCAPI static ::std::string_view const& NAME();
+#endif
     // NOLINTEND
 };
 

@@ -14,8 +14,8 @@ struct BlockVibrationPropertiesDescription : public ::BlockComponentDescription 
 public:
     // member variables
     // NOLINTBEGIN
-    ::ll::TypedStorage<1, 1, bool> mCanDampen;
-    ::ll::TypedStorage<1, 1, bool> mCanOcclude;
+    bool mCanDampen;
+    bool mCanOcclude;
     // NOLINTEND
 
 public:
@@ -27,6 +27,30 @@ public:
 
     virtual void initializeComponentFromCode(::BlockComponentDescription::InitializationContext& context) const
         /*override*/;
+
+    virtual ~BlockVibrationPropertiesDescription() /*override*/ = default;
+    // NOLINTEND
+
+public:
+    // member functions
+    // NOLINTBEGIN
+#if defined(LL_PLAT_A)
+    MCNAPI BlockVibrationPropertiesDescription(bool canDampen, bool canOcclude);
+#endif
+    // NOLINTEND
+
+public:
+    // special member functions without symbols
+    // NOLINTBEGIN
+#if !defined(LL_PLAT_A)
+    BlockVibrationPropertiesDescription(bool canDampen, bool canOcclude);
+#endif
+    // NOLINTEND
+
+public:
+    // prevent constructor by default
+    // NOLINTBEGIN
+    BlockVibrationPropertiesDescription();
     // NOLINTEND
 
 public:
@@ -42,6 +66,14 @@ public:
     // NOLINTEND
 
 public:
+    // constructor thunks
+    // NOLINTBEGIN
+#if defined(LL_PLAT_A)
+    MCNAPI void* $constructor(bool canDampen, bool canOcclude);
+#endif
+    // NOLINTEND
+
+public:
     // virtual function thunks
     // NOLINTBEGIN
     MCNAPI ::std::string const& $getName() const;
@@ -49,8 +81,6 @@ public:
     MCNAPI void $initializeComponent(::BlockComponentDescription::InitializationContext& context) const;
 
     MCNAPI void $initializeComponentFromCode(::BlockComponentDescription::InitializationContext& context) const;
-
-
     // NOLINTEND
 
 public:

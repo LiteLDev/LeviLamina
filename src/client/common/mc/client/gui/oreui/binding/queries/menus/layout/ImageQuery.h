@@ -22,21 +22,17 @@ class ImageQuery : public ::OreUI::QueryBase<::OreUI::ImageQuery> {
 public:
     // member variables
     // NOLINTBEGIN
-    ::ll::TypedStorage<8, 176, ::OreUI::Property<::OreUI::FetchStatus, ::OreUI::FetchStatus>> mFetchStatus;
-    ::ll::TypedStorage<8, 200, ::OreUI::Property<::std::string, ::std::string>>               mLocalPath;
-    ::ll::TypedStorage<8, 24, ::Bedrock::NotNullNonOwnerPtr<::ILayoutImageSource>>            mImageSource;
-    ::ll::TypedStorage<8, 24, ::Bedrock::NotNullNonOwnerPtr<::OreUI::IResourceAllowList>>     mResourceAllowList;
-    ::ll::TypedStorage<8, 336, ::TaskGroup>                                                   mTaskGroup;
+    ::OreUI::Property<::OreUI::FetchStatus, ::OreUI::FetchStatus> mFetchStatus;
+    ::OreUI::Property<::std::string, ::std::string>               mLocalPath;
+    ::Bedrock::NotNullNonOwnerPtr<::ILayoutImageSource>           mImageSource;
+    ::Bedrock::NotNullNonOwnerPtr<::OreUI::IResourceAllowList>    mResourceAllowList;
+    ::TaskGroup                                                   mTaskGroup;
     // NOLINTEND
-
-public:
-    // prevent constructor by default
-    ImageQuery();
 
 public:
     // virtual functions
     // NOLINTBEGIN
-    virtual ~ImageQuery() /*override*/ = default;
+    virtual ~ImageQuery() /*override*/;
     // NOLINTEND
 
 public:
@@ -44,21 +40,43 @@ public:
     // NOLINTBEGIN
     MCNAPI ImageQuery(::OreUI::GameDependencies const& game, ::std::string const& url);
 
+#if defined(LL_PLAT_C)
     MCNAPI void _resolveImage(::std::string const& url);
+#endif
+    // NOLINTEND
+
+public:
+    // prevent constructor by default
+    // NOLINTBEGIN
+    ImageQuery();
     // NOLINTEND
 
 public:
     // constructor thunks
     // NOLINTBEGIN
-    MCNAPI void* $ctor(::OreUI::GameDependencies const& game, ::std::string const& url);
+    MCNAPI void* $constructor(::OreUI::GameDependencies const& game, ::std::string const& url);
+    // NOLINTEND
+
+public:
+    // destructor thunk
+    // NOLINTBEGIN
+#if defined(LL_PLAT_A)
+    MCNAPI void $destructor();
+#endif
     // NOLINTEND
 
 public:
     // vftables
     // NOLINTBEGIN
+#if defined(LL_PLAT_C)
+    MCNAPI static void** $vftableForIQuery();
+#endif
+
     MCNAPI static void** $vftableForPropertyObject();
 
-    MCNAPI static void** $vftableForIQuery();
+#if defined(LL_PLAT_A)
+    MCNAPI static void** $vftable();
+#endif
     // NOLINTEND
 };
 

@@ -10,22 +10,15 @@ struct PlayerSkinPacketPayload {
 public:
     // member variables
     // NOLINTBEGIN
-    ::ll::TypedStorage<8, 16, ::mce::UUID>         mUUID;
-    ::ll::TypedStorage<8, 16, ::SerializedSkinRef> mSkin;
-    ::ll::TypedStorage<8, 32, ::std::string>       mLocalizedNewSkinName;
-    ::ll::TypedStorage<8, 32, ::std::string>       mLocalizedOldSkinName;
+    ::mce::UUID         mUUID;
+    ::SerializedSkinRef mSkin;
+    ::std::string       mLocalizedNewSkinName;
+    ::std::string       mLocalizedOldSkinName;
     // NOLINTEND
-
-public:
-    // prevent constructor by default
-    PlayerSkinPacketPayload& operator=(PlayerSkinPacketPayload const&);
-    PlayerSkinPacketPayload();
 
 public:
     // member functions
     // NOLINTBEGIN
-    MCNAPI PlayerSkinPacketPayload(::PlayerSkinPacketPayload const&);
-
     MCNAPI PlayerSkinPacketPayload(
         ::mce::UUID const&         uuid,
         ::SerializedSkinRef const& skin,
@@ -33,25 +26,49 @@ public:
         ::std::string const&       oldSkinName
     );
 
+#if !defined(LL_PLAT_A)
+    MCNAPI PlayerSkinPacketPayload(::PlayerSkinPacketPayload const&);
+
     MCAPI ~PlayerSkinPacketPayload();
+
+    MCNAPI ::PlayerSkinPacketPayload& operator=(::PlayerSkinPacketPayload&&);
+#endif
+    // NOLINTEND
+
+public:
+    // special member functions without symbols
+    // NOLINTBEGIN
+    PlayerSkinPacketPayload() = default;
+    // NOLINTEND
+
+public:
+    // prevent constructor by default
+    // NOLINTBEGIN
+#if !defined(LL_PLAT_A)
+    PlayerSkinPacketPayload& operator=(PlayerSkinPacketPayload const&);
+#endif
     // NOLINTEND
 
 public:
     // constructor thunks
     // NOLINTBEGIN
-    MCNAPI void* $ctor(::PlayerSkinPacketPayload const&);
-
-    MCNAPI void* $ctor(
+    MCNAPI void* $constructor(
         ::mce::UUID const&         uuid,
         ::SerializedSkinRef const& skin,
         ::std::string const&       newSkinName,
         ::std::string const&       oldSkinName
     );
+
+#if !defined(LL_PLAT_A)
+    MCNAPI void* $constructor(::PlayerSkinPacketPayload const&);
+#endif
     // NOLINTEND
 
 public:
     // destructor thunk
     // NOLINTBEGIN
-    MCAPI void $dtor();
+#if !defined(LL_PLAT_A)
+    MCAPI void $destructor();
+#endif
     // NOLINTEND
 };

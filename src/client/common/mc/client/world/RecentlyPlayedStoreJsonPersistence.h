@@ -21,23 +21,17 @@ class RecentlyPlayedStoreJsonPersistence : public ::World::IRecentlyPlayedStoreP
 public:
     // member variables
     // NOLINTBEGIN
-    ::ll::TypedStorage<8, 8, ::Core::FileSystem&>                mFileSystem;
-    ::ll::TypedStorage<8, 32, ::Core::PathBuffer<::std::string>> mSettingsDirectoryPath;
-    ::ll::TypedStorage<8, 32, ::Core::PathBuffer<::std::string>> mRecordDirectoryPath;
-    ::ll::TypedStorage<8, 32, ::Core::PathBuffer<::std::string>> mRecordFilePath;
-    ::ll::TypedStorage<8, 32, ::std::string>                     mAccountKey;
+    ::Core::FileSystem&               mFileSystem;
+    ::Core::PathBuffer<::std::string> mSettingsDirectoryPath;
+    ::Core::PathBuffer<::std::string> mRecordDirectoryPath;
+    ::Core::PathBuffer<::std::string> mRecordFilePath;
+    ::std::string                     mAccountKey;
     // NOLINTEND
-
-public:
-    // prevent constructor by default
-    RecentlyPlayedStoreJsonPersistence& operator=(RecentlyPlayedStoreJsonPersistence const&);
-    RecentlyPlayedStoreJsonPersistence(RecentlyPlayedStoreJsonPersistence const&);
-    RecentlyPlayedStoreJsonPersistence();
 
 public:
     // virtual functions
     // NOLINTBEGIN
-    virtual ~RecentlyPlayedStoreJsonPersistence() /*override*/ = default;
+    virtual ~RecentlyPlayedStoreJsonPersistence() /*override*/;
 
     virtual ::Core::PathBuffer<::std::string> const& getSettingsDirectoryPath() const /*override*/;
 
@@ -52,7 +46,53 @@ public:
 
     virtual void clearLoadedProfile() /*override*/;
 
+#if defined(LL_PLAT_C)
     virtual void persist(::gsl::span<::World::RecentlyPlayedEntry const> entries) /*override*/;
+#endif
+
+#if defined(LL_PLAT_A)
+    virtual void persist(::gsl::span<::World::RecentlyPlayedEntry const> entries) /*override*/;
+#endif
+    // NOLINTEND
+
+public:
+    // member functions
+    // NOLINTBEGIN
+#if defined(LL_PLAT_A)
+    MCNAPI explicit RecentlyPlayedStoreJsonPersistence(::Core::FileSystem& fileSystem);
+#endif
+    // NOLINTEND
+
+public:
+    // special member functions without symbols
+    // NOLINTBEGIN
+#if defined(LL_PLAT_C)
+    explicit RecentlyPlayedStoreJsonPersistence(::Core::FileSystem& fileSystem);
+#endif
+    // NOLINTEND
+
+public:
+    // prevent constructor by default
+    // NOLINTBEGIN
+    RecentlyPlayedStoreJsonPersistence& operator=(RecentlyPlayedStoreJsonPersistence const&);
+    RecentlyPlayedStoreJsonPersistence();
+    RecentlyPlayedStoreJsonPersistence(RecentlyPlayedStoreJsonPersistence const&);
+    // NOLINTEND
+
+public:
+    // constructor thunks
+    // NOLINTBEGIN
+#if defined(LL_PLAT_A)
+    MCNAPI void* $constructor(::Core::FileSystem& fileSystem);
+#endif
+    // NOLINTEND
+
+public:
+    // destructor thunk
+    // NOLINTBEGIN
+#if defined(LL_PLAT_A)
+    MCNAPI void $destructor();
+#endif
     // NOLINTEND
 
 public:
@@ -71,7 +111,13 @@ public:
 
     MCNAPI void $clearLoadedProfile();
 
+#if defined(LL_PLAT_C)
     MCNAPI void $persist(::gsl::span<::World::RecentlyPlayedEntry const> entries);
+#endif
+
+#if defined(LL_PLAT_A)
+    MCNAPI void $persist(::gsl::span<::World::RecentlyPlayedEntry const> entries);
+#endif
     // NOLINTEND
 
 public:

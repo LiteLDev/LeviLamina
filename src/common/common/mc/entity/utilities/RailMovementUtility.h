@@ -23,9 +23,9 @@ public:
     public:
         // member variables
         // NOLINTBEGIN
-        ::ll::TypedStorage<4, 4, int> x;
-        ::ll::TypedStorage<4, 4, int> y;
-        ::ll::TypedStorage<4, 4, int> z;
+        int x;
+        int y;
+        int z;
         // NOLINTEND
     };
 
@@ -33,22 +33,24 @@ public:
     public:
         // member variables
         // NOLINTBEGIN
-        ::ll::TypedStorage<4, 12, ::RailMovementUtility::Exit> mExitA;
-        ::ll::TypedStorage<4, 12, ::RailMovementUtility::Exit> mExitB;
+        ::RailMovementUtility::Exit mExitA;
+        ::RailMovementUtility::Exit mExitB;
         // NOLINTEND
     };
 
 public:
     // static functions
     // NOLINTBEGIN
-    MCAPI static ::Vec3 calculateGoldenRailSpeedIncrease(
+    LL_PLATVAL_CA(MCAPI, MCNAPI)
+    static ::Vec3 calculateGoldenRailSpeedIncrease(
         ::IConstBlockSource const& region,
         ::BlockPos const&          pos,
         int                        direction,
         ::Vec3                     posDelta
     );
 
-    MCAPI static ::Vec3 calculateMoveVelocity(
+    LL_PLATVAL_CA(MCAPI, MCNAPI)
+    static ::Vec3 calculateMoveVelocity(
         ::Block const&                        block,
         int                                   railDirection,
         float                                 maxSpeed,
@@ -59,6 +61,10 @@ public:
         ::std::function<bool(::Vec3&)> const& calculateAllPassengersInputFunc
     );
 
+#if defined(LL_PLAT_A)
+    MCNAPI static bool calculatePassengerRailMovementInput(::Vec3& posDelta, float forward, float passengerRotationY);
+#endif
+
     MCNAPI static ::Vec3 calculatePostRailMovementMinecartPosition(
         ::IConstBlockSource const& region,
         ::Vec3 const&              originalEntityPosition,
@@ -68,10 +74,20 @@ public:
         ::Vec3&                    posDelta
     );
 
-    MCAPI static bool getPos(::IConstBlockSource const& region, ::Vec3& valueVec, ::Vec3 pos);
+#if defined(LL_PLAT_A)
+    MCNAPI static ::Vec3 calculatePreRailMovementMinecartPosition(
+        ::Vec3            entityPos,
+        ::BlockPos const& pos,
+        int               railDirection,
+        float             heightOffset
+    );
+#endif
 
-#ifdef LL_PLAT_C
-    MCAPI static bool getPosOffs(::IConstBlockSource const& region, ::Vec3& valueVec, ::Vec3 pos, float offs);
+    LL_PLATVAL_CA(MCAPI, MCNAPI) static bool getPos(::IConstBlockSource const& region, ::Vec3& valueVec, ::Vec3 pos);
+
+#if !defined(LL_PLAT_S)
+    LL_PLATVAL_CA(MCAPI, MCNAPI)
+    static bool getPosOffs(::IConstBlockSource const& region, ::Vec3& valueVec, ::Vec3 pos, float offs);
 #endif
     // NOLINTEND
 

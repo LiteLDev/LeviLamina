@@ -11,11 +11,6 @@ namespace EAS { class FloatAttribute; }
 
 class AttributeTrack {
 public:
-    // AttributeTrack inner types declare
-    // clang-format off
-    template<typename T0> class AttributeTrackImpl;
-    // clang-format on
-
     // AttributeTrack inner types define
     template <typename T0>
     class AttributeTrackImpl {};
@@ -28,13 +23,23 @@ public:
 public:
     // member variables
     // NOLINTBEGIN
-    ::ll::TypedStorage<
-        8,
-        80,
+    ::ll::UntypedStorage<8, 80> mImpl;
+    // NOLINTEND
+
+public:
+    // special member functions without symbols
+    // NOLINTBEGIN
+    explicit AttributeTrack(
         ::std::variant<
             ::AttributeTrack::AttributeTrackImpl<::EAS::BoolAttribute>,
             ::AttributeTrack::AttributeTrackImpl<::EAS::ColorAttribute>,
-            ::AttributeTrack::AttributeTrackImpl<::EAS::FloatAttribute>>>
-        mImpl;
+            ::AttributeTrack::AttributeTrackImpl<::EAS::FloatAttribute>>
+    );
+    // NOLINTEND
+
+public:
+    // prevent constructor by default
+    // NOLINTBEGIN
+    AttributeTrack();
     // NOLINTEND
 };

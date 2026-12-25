@@ -14,13 +14,20 @@ struct BlockQueueEntry {
 public:
     // member variables
     // NOLINTBEGIN
-    ::ll::TypedStorage<4, 12, ::BlockPos>    pos;
-    ::ll::TypedStorage<8, 8, ::Block const&> blockInfo;
+    ::BlockPos     pos;
+    ::Block const& blockInfo;
+    // NOLINTEND
+
+public:
+    // special member functions without symbols
+    // NOLINTBEGIN
+    BlockQueueEntry(::BlockPos, ::Block const&);
     // NOLINTEND
 
 public:
     // prevent constructor by default
+    // NOLINTBEGIN
     BlockQueueEntry& operator=(BlockQueueEntry const&);
-    BlockQueueEntry(BlockQueueEntry const&);
     BlockQueueEntry();
+    // NOLINTEND
 };

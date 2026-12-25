@@ -9,27 +9,22 @@
 // clang-format off
 class BlockPos;
 class CachedChunkBlockSource;
+struct ActorPathingData;
 // clang-format on
 
 class PathBlockSource : public ::IPathBlockSource {
 public:
     // member variables
     // NOLINTBEGIN
-    ::ll::TypedStorage<1, 1, bool const>                mIsInWater;
-    ::ll::TypedStorage<1, 1, bool const>                mIsInLava;
-    ::ll::TypedStorage<8, 8, ::CachedChunkBlockSource&> mBlockSource;
+    bool const                mIsInWater;
+    bool const                mIsInLava;
+    ::CachedChunkBlockSource& mBlockSource;
     // NOLINTEND
-
-public:
-    // prevent constructor by default
-    PathBlockSource& operator=(PathBlockSource const&);
-    PathBlockSource(PathBlockSource const&);
-    PathBlockSource();
 
 public:
     // virtual functions
     // NOLINTBEGIN
-    virtual ~PathBlockSource() /*override*/ = default;
+    virtual ~PathBlockSource() /*override*/;
 
     virtual bool isInWater() const /*override*/;
 
@@ -40,6 +35,20 @@ public:
     virtual bool isLavaBlock(::BlockPos const& blockPos) const /*override*/;
 
     virtual bool isSolidBlock(::BlockPos const& blockPos) const /*override*/;
+    // NOLINTEND
+
+public:
+    // special member functions without symbols
+    // NOLINTBEGIN
+    PathBlockSource(::ActorPathingData const&, ::CachedChunkBlockSource&);
+    // NOLINTEND
+
+public:
+    // prevent constructor by default
+    // NOLINTBEGIN
+    PathBlockSource& operator=(PathBlockSource const&);
+    PathBlockSource();
+    PathBlockSource(PathBlockSource const&);
     // NOLINTEND
 
 public:
@@ -54,7 +63,13 @@ public:
     MCNAPI bool $isLavaBlock(::BlockPos const& blockPos) const;
 
     MCNAPI bool $isSolidBlock(::BlockPos const& blockPos) const;
+    // NOLINTEND
 
-
+public:
+    // vftables
+    // NOLINTBEGIN
+#if defined(LL_PLAT_A)
+    MCNAPI static void** $vftable();
+#endif
     // NOLINTEND
 };

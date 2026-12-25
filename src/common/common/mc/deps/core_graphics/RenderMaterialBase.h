@@ -7,12 +7,19 @@
 #include "mc/deps/core/sem_ver/SemVersion.h"
 #include "mc/deps/core_graphics/VariationMap.h"
 #include "mc/deps/core_graphics/enums/RenderState.h"
+#if defined(LL_PLAT_A)
+#include "mc/deps/core_graphics/enums/ShaderType.h"
+#endif
+#if !defined(LL_PLAT_S)
 #include "mc/deps/core_graphics/helpers/InheritanceType.h"
+#endif
 
 // auto generated forward declare list
 // clang-format off
 namespace Json { class Value; }
+#if !defined(LL_PLAT_S)
 namespace cg { struct RenderFeaturesConfiguration; }
+#endif
 // clang-format on
 
 namespace cg {
@@ -20,35 +27,38 @@ namespace cg {
 class RenderMaterialBase {
 public:
     // RenderMaterialBase inner types define
+#if !defined(LL_PLAT_A)
     using DefineSet = ::std::set<::std::string>;
+#endif
 
     using MaterialVariationMap = ::std::map<::std::string, ::std::shared_ptr<::cg::RenderMaterialBase>>;
 
 public:
     // member variables
     // NOLINTBEGIN
-    ::ll::TypedStorage<8, 16, ::std::map<::std::string, ::std::shared_ptr<::cg::RenderMaterialBase>>>
-                                                                 mMaterialVariations;
-    ::ll::TypedStorage<8, 32, ::cg::VariationMap>                mVariationMap;
-    ::ll::TypedStorage<8, 32, ::std::string>                     mFullMaterialName;
-    ::ll::TypedStorage<8, 32, ::std::string>                     mVariantName;
-    ::ll::TypedStorage<8, 32, ::std::string>                     mMaterialIdentifier;
-    ::ll::TypedStorage<8, 16, ::std::set<::std::string>>         mDefines;
-    ::ll::TypedStorage<2, 2, ::mce::RenderState>                 mStateMask;
-    ::ll::TypedStorage<8, 32, ::std::string>                     mShaderHeader;
-    ::ll::TypedStorage<8, 32, ::Core::PathBuffer<::std::string>> mVertexShader;
-    ::ll::TypedStorage<8, 32, ::Core::PathBuffer<::std::string>> mFragmentShader;
-    ::ll::TypedStorage<8, 32, ::Core::PathBuffer<::std::string>> mGeometryShader;
-    ::ll::TypedStorage<8, 24, ::SemVersion>                      mVersion;
-    ::ll::TypedStorage<1, 1, uchar>                              mRequiredTextures;
+    ::std::map<::std::string, ::std::shared_ptr<::cg::RenderMaterialBase>> mMaterialVariations;
+    ::cg::VariationMap                                                     mVariationMap;
+    ::std::string                                                          mFullMaterialName;
+    ::std::string                                                          mVariantName;
+    ::std::string                                                          mMaterialIdentifier;
+    ::std::set<::std::string>                                              mDefines;
+    ::mce::RenderState                                                     mStateMask;
+    ::std::string                                                          mShaderHeader;
+    ::Core::PathBuffer<::std::string>                                      mVertexShader;
+    ::Core::PathBuffer<::std::string>                                      mFragmentShader;
+    ::Core::PathBuffer<::std::string>                                      mGeometryShader;
+    ::SemVersion                                                           mVersion;
+    uchar                                                                  mRequiredTextures;
     // NOLINTEND
 
 public:
     // virtual functions
     // NOLINTBEGIN
-#ifdef LL_PLAT_S
+#if defined(LL_PLAT_S)
     virtual ~RenderMaterialBase() = default;
-#else // LL_PLAT_C
+#endif
+
+#if !defined(LL_PLAT_S)
     virtual ~RenderMaterialBase();
 #endif
 
@@ -56,26 +66,36 @@ public:
 
     virtual void appendShaderPathForGfxAPI() = 0;
 
-#ifdef LL_PLAT_S
-    virtual ::std::string buildHeader(::std::set<::std::string> const&);
-#else // LL_PLAT_C
     virtual ::std::string buildHeader(::std::set<::std::string> const& defines);
-#endif
 
-#ifdef LL_PLAT_S
-    virtual void parseShader(::Json::Value const&);
-#else // LL_PLAT_C
     virtual void parseShader(::Json::Value const& root);
-#endif
-
     // NOLINTEND
 
 public:
     // member functions
     // NOLINTBEGIN
-#ifdef LL_PLAT_C
+#if !defined(LL_PLAT_S)
     MCNAPI RenderMaterialBase();
+#endif
 
+#if defined(LL_PLAT_A)
+    MCNAPI void addDefine(::std::string const& define);
+
+    MCNAPI ::std::set<::std::string> const& getDefines() const;
+
+    MCNAPI ::std::string const& getMaterialIdentifier() const;
+
+    MCNAPI ::std::map<::std::string, ::std::shared_ptr<::cg::RenderMaterialBase>> const&
+    getMaterialVariationMap() const;
+
+    MCNAPI ::Core::PathBuffer<::std::string> const& getShaderProgramName(::mce::ShaderType shaderType) const;
+
+    MCNAPI bool hasDefine(::std::string const& define) const;
+
+    MCNAPI bool hasState(::mce::RenderState const state) const;
+#endif
+
+#if !defined(LL_PLAT_S)
     MCNAPI void modifyDefines(::cg::RenderFeaturesConfiguration const& features);
 
     MCNAPI void parseDefines(::Json::Value const& root);
@@ -83,49 +103,81 @@ public:
     MCNAPI void parseMaterial(::Json::Value const& root);
 
     MCNAPI void parseStates(::Json::Value const& root);
+#endif
 
+#if defined(LL_PLAT_C)
     MCNAPI bool parseVariantWithInheritance(
         ::Json::Value const&   root,
         ::std::string_view     key,
         ::mce::InheritanceType inheritanceType
     );
+#endif
 
+#if defined(LL_PLAT_A)
+    MCNAPI bool parseVariantWithInheritance(
+        ::Json::Value const&         root,
+        ::std::string_view           key,
+        ::mce::InheritanceType const inheritanceType
+    );
+#endif
+
+#if !defined(LL_PLAT_S)
     MCNAPI void parseVersion(::Json::Value const& root);
+#endif
+
+#if defined(LL_PLAT_A)
+    MCNAPI void removeDefine(::std::string const& define);
+#endif
+    // NOLINTEND
+
+public:
+    // special member functions without symbols
+    // NOLINTBEGIN
+#if defined(LL_PLAT_S)
+    RenderMaterialBase() = default;
+#endif
+    // NOLINTEND
+
+public:
+    // static functions
+    // NOLINTBEGIN
+#if defined(LL_PLAT_A)
+    MCNAPI static void warnOnDeprecatedSchemaKeyword(::Json::Value const& root, ::std::string_view key);
 #endif
     // NOLINTEND
 
 public:
     // constructor thunks
     // NOLINTBEGIN
-#ifdef LL_PLAT_C
-    MCNAPI void* $ctor();
+#if !defined(LL_PLAT_S)
+    MCNAPI void* $constructor();
 #endif
     // NOLINTEND
 
 public:
     // destructor thunk
     // NOLINTBEGIN
-#ifdef LL_PLAT_C
-    MCNAPI void $dtor();
+#if !defined(LL_PLAT_S)
+    MCNAPI void $destructor();
 #endif
     // NOLINTEND
 
 public:
     // virtual function thunks
     // NOLINTBEGIN
-#ifdef LL_PLAT_C
+#if !defined(LL_PLAT_S)
     MCNAPI ::std::string $buildHeader(::std::set<::std::string> const& defines);
 
     MCNAPI void $parseShader(::Json::Value const& root);
 #endif
-
-
     // NOLINTEND
 
 public:
     // vftables
     // NOLINTBEGIN
+#if !defined(LL_PLAT_S)
     MCNAPI static void** $vftable();
+#endif
     // NOLINTEND
 };
 

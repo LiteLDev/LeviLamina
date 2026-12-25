@@ -9,7 +9,23 @@ struct RemoveScore {
 public:
     // member variables
     // NOLINTBEGIN
-    ::ll::TypedStorage<8, 16, ::ScoreboardId>                 mScoreboardId;
-    ::ll::TypedStorage<8, 40, ::std::optional<::std::string>> mObjectiveName;
+    ::ScoreboardId                 mScoreboardId;
+    ::std::optional<::std::string> mObjectiveName;
+    // NOLINTEND
+
+public:
+    // member functions
+    // NOLINTBEGIN
+#if !defined(LL_PLAT_A)
+    MCNAPI ~RemoveScore();
+#endif
+    // NOLINTEND
+
+public:
+    // destructor thunk
+    // NOLINTBEGIN
+#if !defined(LL_PLAT_A)
+    MCNAPI void $destructor();
+#endif
     // NOLINTEND
 };

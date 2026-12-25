@@ -20,7 +20,7 @@ struct GameTypeReplay : public ::IMovementCorrection {
 public:
     // member variables
     // NOLINTBEGIN
-    ::ll::TypedStorage<4, 4, ::GameType> mPlayerGameType;
+    ::GameType mPlayerGameType;
     // NOLINTEND
 
 public:
@@ -34,6 +34,20 @@ public:
     virtual void advanceLiveFrame(::Actor& actor, ::std::optional<uint64>) /*override*/;
 
     virtual ::std::bitset<2> getCorrectionTypeBitset() const /*override*/;
+
+    virtual ~GameTypeReplay() /*override*/ = default;
+    // NOLINTEND
+
+public:
+    // special member functions without symbols
+    // NOLINTBEGIN
+    explicit GameTypeReplay(::GameType);
+    // NOLINTEND
+
+public:
+    // prevent constructor by default
+    // NOLINTBEGIN
+    GameTypeReplay();
     // NOLINTEND
 
 public:

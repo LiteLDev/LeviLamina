@@ -8,8 +8,8 @@ struct PatternLayer {
 public:
     // member variables
     // NOLINTBEGIN
-    ::ll::TypedStorage<1, 1, uchar> mPatternId;
-    ::ll::TypedStorage<1, 1, uchar> mColor;
+    uchar mPatternId;
+    uchar mColor;
     // NOLINTEND
 };
 

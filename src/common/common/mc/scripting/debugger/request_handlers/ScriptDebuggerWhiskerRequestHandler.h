@@ -4,6 +4,8 @@
 
 // auto generated inclusion list
 #include "mc/deps/core/utility/NonOwnerPointer.h"
+#include "mc/profile/ProfilerControlTarget.h"
+#include "mc/scripting/debugger/request_handlers/IScriptDebuggerRequestHandler.h"
 #include "mc/scripting/debugger/request_handlers/ScriptDebuggerBaseProfilerRequestHandler.h"
 
 // auto generated forward declare list
@@ -14,15 +16,13 @@ class ScriptDebugger;
 
 class ScriptDebuggerWhiskerRequestHandler : public ::ScriptDebuggerBaseProfilerRequestHandler {
 public:
-    // prevent constructor by default
-    ScriptDebuggerWhiskerRequestHandler();
-
-public:
     // virtual functions
     // NOLINTBEGIN
     virtual void registerHandlers(::ScriptDebugger& debugger) /*override*/;
 
     virtual void onDisconnect(::ScriptDebugger& debugger) /*override*/;
+
+    virtual ~ScriptDebuggerWhiskerRequestHandler() /*override*/ = default;
     // NOLINTEND
 
 public:
@@ -34,9 +34,15 @@ public:
     // NOLINTEND
 
 public:
+    // prevent constructor by default
+    // NOLINTBEGIN
+    ScriptDebuggerWhiskerRequestHandler();
+    // NOLINTEND
+
+public:
     // constructor thunks
     // NOLINTBEGIN
-    MCNAPI void* $ctor(::Bedrock::NonOwnerPointer<::LocalProfilerControlBroker> profilerControlBroker);
+    MCNAPI void* $constructor(::Bedrock::NonOwnerPointer<::LocalProfilerControlBroker> profilerControlBroker);
     // NOLINTEND
 
 public:
@@ -45,8 +51,6 @@ public:
     MCNAPI void $registerHandlers(::ScriptDebugger& debugger);
 
     MCNAPI void $onDisconnect(::ScriptDebugger& debugger);
-
-
     // NOLINTEND
 
 public:

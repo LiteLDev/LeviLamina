@@ -20,13 +20,9 @@ class AccessibilityScreenQuery : public ::OreUI::QueryBase<::OreUI::Accessibilit
 public:
     // member variables
     // NOLINTBEGIN
-    ::ll::TypedStorage<8, 16, ::std::weak_ptr<::TextToSpeechClient>> mTTSClient;
-    ::ll::TypedStorage<8, 176, ::OreUI::Property<bool, bool>>        mIsCurrentLanguageSupported;
+    ::std::weak_ptr<::TextToSpeechClient> mTTSClient;
+    ::OreUI::Property<bool, bool>         mIsCurrentLanguageSupported;
     // NOLINTEND
-
-public:
-    // prevent constructor by default
-    AccessibilityScreenQuery();
 
 public:
     // virtual functions
@@ -36,6 +32,8 @@ public:
     virtual void onLanguageKeywordsLoadedFromPack(::PackManifest const&) /*override*/;
 
     virtual void onLanguagesLoaded() /*override*/;
+
+    virtual ~AccessibilityScreenQuery() /*override*/ = default;
     // NOLINTEND
 
 public:
@@ -47,9 +45,23 @@ public:
     // NOLINTEND
 
 public:
+    // prevent constructor by default
+    // NOLINTBEGIN
+    AccessibilityScreenQuery();
+    // NOLINTEND
+
+public:
     // constructor thunks
     // NOLINTBEGIN
-    MCNAPI void* $ctor(::OreUI::ClientDependencies const& client);
+    MCNAPI void* $constructor(::OreUI::ClientDependencies const& client);
+    // NOLINTEND
+
+public:
+    // destructor thunk
+    // NOLINTBEGIN
+#if defined(LL_PLAT_A)
+    MCNAPI void $destructor();
+#endif
     // NOLINTEND
 
 public:
@@ -60,6 +72,18 @@ public:
     MCNAPI void $onLanguageKeywordsLoadedFromPack(::PackManifest const&);
 
     MCNAPI void $onLanguagesLoaded();
+    // NOLINTEND
+
+public:
+    // vftables
+    // NOLINTBEGIN
+#if defined(LL_PLAT_A)
+    MCNAPI static void** $vftable();
+
+    MCNAPI static void** $vftableForI18nObserver();
+
+    MCNAPI static void** $vftableForPropertyObject();
+#endif
     // NOLINTEND
 };
 

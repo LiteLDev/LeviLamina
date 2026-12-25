@@ -4,11 +4,12 @@
 
 // auto generated forward declare list
 // clang-format off
-struct TextureAtlasItemTextureSetTranslation;
 namespace mce::framebuilder { struct PBRTextureDataDescription; }
+struct TextureAtlasItemTextureSetTranslation;
 // clang-format on
 
 namespace TextureAtlasHelpers {
+
 // functions
 // NOLINTBEGIN
 MCNAPI ::mce::framebuilder::PBRTextureDataDescription getPBRTextureDataDescription(

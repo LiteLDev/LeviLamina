@@ -13,12 +13,31 @@ struct ServerLaunchResult {
 public:
     // member variables
     // NOLINTBEGIN
-    ::ll::TypedStorage<1, 1, bool>                                mServerProcessInitializedOK;
-    ::ll::TypedStorage<1, 1, bool>                                mNewLevel;
-    ::ll::TypedStorage<1, 1, bool>                                mEarlyOut;
-    ::ll::TypedStorage<1, 1, bool>                                mTriedToInitializeServer;
-    ::ll::TypedStorage<1, 2, ::std::optional<bool>>               mHasDestroyedGame;
-    ::ll::TypedStorage<8, 8, ::std::unique_ptr<::ServerInstance>> mServerInstance;
+    bool                                mServerProcessInitializedOK;
+    bool                                mNewLevel;
+    bool                                mEarlyOut;
+    bool                                mTriedToInitializeServer;
+    ::std::optional<bool>               mHasDestroyedGame;
+    ::std::unique_ptr<::ServerInstance> mServerInstance;
+    // NOLINTEND
+
+public:
+    // special member functions without symbols
+    // NOLINTBEGIN
+    ServerLaunchResult() = default;
+
+    ServerLaunchResult(::LocalServerLauncher::ServerLaunchResult&&) = default;
+
+    ~ServerLaunchResult() = default;
+    // NOLINTEND
+
+public:
+    // prevent constructor by default
+    // NOLINTBEGIN
+#if defined(LL_PLAT_C)
+    ServerLaunchResult& operator=(ServerLaunchResult const&);
+    ServerLaunchResult(ServerLaunchResult const&);
+#endif
     // NOLINTEND
 };
 

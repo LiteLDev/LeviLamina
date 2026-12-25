@@ -20,24 +20,19 @@ namespace ScriptModuleMinecraft {
 struct ScriptPlayerDimensionChangeAfterEvent {
 public:
     // ScriptPlayerDimensionChangeAfterEvent inner types define
+#if !defined(LL_PLAT_A)
     using QueueType = ::ScriptModuleMinecraft::ScriptPlayerDimensionChangeIntermediateData;
+#endif
 
 public:
     // member variables
     // NOLINTBEGIN
-    ::ll::TypedStorage<8, 32, ::Scripting::StrongTypedObjectHandle<::ScriptModuleMinecraft::ScriptPlayer>>
-        mPlayerHandle;
-    ::ll::TypedStorage<8, 32, ::Scripting::StrongTypedObjectHandle<::ScriptModuleMinecraft::ScriptDimension>>
-                                      mFromDimension;
-    ::ll::TypedStorage<4, 12, ::Vec3> mFromLocation;
-    ::ll::TypedStorage<8, 32, ::Scripting::StrongTypedObjectHandle<::ScriptModuleMinecraft::ScriptDimension>>
-                                      mToDimension;
-    ::ll::TypedStorage<4, 12, ::Vec3> mToLocation;
+    ::Scripting::StrongTypedObjectHandle<::ScriptModuleMinecraft::ScriptPlayer>    mPlayerHandle;
+    ::Scripting::StrongTypedObjectHandle<::ScriptModuleMinecraft::ScriptDimension> mFromDimension;
+    ::Vec3                                                                         mFromLocation;
+    ::Scripting::StrongTypedObjectHandle<::ScriptModuleMinecraft::ScriptDimension> mToDimension;
+    ::Vec3                                                                         mToLocation;
     // NOLINTEND
-
-public:
-    // prevent constructor by default
-    ScriptPlayerDimensionChangeAfterEvent();
 
 public:
     // member functions
@@ -49,6 +44,12 @@ public:
     // NOLINTEND
 
 public:
+    // prevent constructor by default
+    // NOLINTBEGIN
+    ScriptPlayerDimensionChangeAfterEvent();
+    // NOLINTEND
+
+public:
     // static functions
     // NOLINTBEGIN
     MCNAPI static ::Scripting::ClassBinding bind();
@@ -57,7 +58,7 @@ public:
 public:
     // constructor thunks
     // NOLINTBEGIN
-    MCNAPI void* $ctor(
+    MCNAPI void* $constructor(
         ::std::shared_ptr<::ScriptModuleMinecraft::ScriptPlayerDimensionChangeIntermediateData> const& evtData,
         ::Scripting::WeakLifetimeScope const&                                                          scope
     );

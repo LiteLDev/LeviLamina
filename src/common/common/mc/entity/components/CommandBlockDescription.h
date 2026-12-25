@@ -4,6 +4,9 @@
 
 // auto generated inclusion list
 #include "mc/world/actor/ActorComponentDescription.h"
+#if !defined(LL_PLAT_A)
+#include "mc/world/actor/Description.h"
+#endif
 
 // auto generated forward declare list
 // clang-format off
@@ -14,9 +17,9 @@ struct CommandBlockDescription : public ::ActorComponentDescription {
 public:
     // member variables
     // NOLINTBEGIN
-    ::ll::TypedStorage<4, 4, int>  mCurrentTickCount;
-    ::ll::TypedStorage<4, 4, int>  mTicksPerCommand;
-    ::ll::TypedStorage<1, 1, bool> mTicking;
+    int  mCurrentTickCount;
+    int  mTicksPerCommand;
+    bool mTicking;
     // NOLINTEND
 
 public:
@@ -25,6 +28,8 @@ public:
     virtual char const* getJsonName() const /*override*/;
 
     virtual void deserializeData(::DeserializeDataParams deserializeDataParams) /*override*/;
+
+    virtual ~CommandBlockDescription() /*override*/ = default;
     // NOLINTEND
 
 public:
@@ -33,7 +38,13 @@ public:
     MCNAPI char const* $getJsonName() const;
 
     MCNAPI void $deserializeData(::DeserializeDataParams deserializeDataParams);
+    // NOLINTEND
 
-
+public:
+    // vftables
+    // NOLINTBEGIN
+#if defined(LL_PLAT_A)
+    MCNAPI static void** $vftable();
+#endif
     // NOLINTEND
 };

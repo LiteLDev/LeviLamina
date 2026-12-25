@@ -24,22 +24,18 @@ public:
 public:
     // member variables
     // NOLINTBEGIN
-    ::ll::TypedStorage<1, 1, bool>                                              mDoExpandoGroups;
-    ::ll::TypedStorage<1, 1, bool>                                              mIsFiltering;
-    ::ll::TypedStorage<4, 4, int>                                               mFilteredItemCount;
-    ::ll::TypedStorage<8, 24, ::std::vector<::std::pair<::ItemInstance, uint>>> mSavedItems;
-    ::ll::TypedStorage<8, 24, ::std::vector<::std::pair<::ItemInstance, uint>>> mActiveFilteredExpandableSetHeads;
-    ::ll::TypedStorage<8, 64, ::std::function<::FilterResult(::ItemInstance const&, bool)>> mFilterRule;
+    bool                                                         mDoExpandoGroups;
+    bool                                                         mIsFiltering;
+    int                                                          mFilteredItemCount;
+    ::std::vector<::std::pair<::ItemInstance, uint>>             mSavedItems;
+    ::std::vector<::std::pair<::ItemInstance, uint>>             mActiveFilteredExpandableSetHeads;
+    ::std::function<::FilterResult(::ItemInstance const&, bool)> mFilterRule;
     // NOLINTEND
-
-public:
-    // prevent constructor by default
-    FilteredContainerModel();
 
 public:
     // virtual functions
     // NOLINTBEGIN
-    virtual ~FilteredContainerModel() /*override*/ = default;
+    virtual ~FilteredContainerModel() /*override*/;
 
     virtual void containerContentChanged(int slot) /*override*/;
 
@@ -74,12 +70,22 @@ public:
     );
 
     MCNAPI void _refreshContainer(bool fullRefresh);
+
+#if defined(LL_PLAT_A)
+    MCNAPI void setFiltering(bool filter);
+#endif
+    // NOLINTEND
+
+public:
+    // prevent constructor by default
+    // NOLINTBEGIN
+    FilteredContainerModel();
     // NOLINTEND
 
 public:
     // constructor thunks
     // NOLINTBEGIN
-    MCNAPI void* $ctor(
+    MCNAPI void* $constructor(
         ::FullContainerName const&                                   containerName,
         int                                                          size,
         ::ContainerCategory                                          containerCategory,
@@ -88,6 +94,14 @@ public:
         bool                                                         filter,
         ::std::function<::FilterResult(::ItemInstance const&, bool)> rule
     );
+    // NOLINTEND
+
+public:
+    // destructor thunk
+    // NOLINTBEGIN
+#if defined(LL_PLAT_A)
+    MCNAPI void $destructor();
+#endif
     // NOLINTEND
 
 public:
@@ -110,7 +124,13 @@ public:
     MCNAPI int $getIndexForCreativeItem(::ItemStackBase const& item) const;
 
     MCNAPI void $_init();
+    // NOLINTEND
 
-
+public:
+    // vftables
+    // NOLINTBEGIN
+#if defined(LL_PLAT_A)
+    MCNAPI static void** $vftable();
+#endif
     // NOLINTEND
 };

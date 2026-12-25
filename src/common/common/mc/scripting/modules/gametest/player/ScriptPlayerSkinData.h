@@ -18,16 +18,27 @@ struct ScriptPlayerSkinData {
 public:
     // member variables
     // NOLINTBEGIN
-    ::ll::TypedStorage<8, 32, ::std::optional<::std::vector<::ScriptModuleGameTest::ScriptPlayerPersonaPiece>>>
-                                                                                   personaPieces;
-    ::ll::TypedStorage<8, 32, ::std::optional<::ScriptModuleMinecraft::ScriptRGB>> skinColor;
-    ::ll::TypedStorage<1, 2, ::std::optional<::SharedTypes::persona::ArmSizeType>> armSize;
+    ::std::optional<::std::vector<::ScriptModuleGameTest::ScriptPlayerPersonaPiece>> personaPieces;
+    ::std::optional<::ScriptModuleMinecraft::ScriptRGB>                              skinColor;
+    ::std::optional<::SharedTypes::persona::ArmSizeType>                             armSize;
+    // NOLINTEND
+
+public:
+    // member functions
+    // NOLINTBEGIN
+    MCNAPI ~ScriptPlayerSkinData();
     // NOLINTEND
 
 public:
     // static functions
     // NOLINTBEGIN
     MCNAPI static ::Scripting::InterfaceBinding bind();
+    // NOLINTEND
+
+public:
+    // destructor thunk
+    // NOLINTBEGIN
+    MCNAPI void $destructor();
     // NOLINTEND
 };
 

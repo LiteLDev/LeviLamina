@@ -3,20 +3,19 @@
 #include "mc/_HeaderOutputPredefine.h"
 
 // auto generated inclusion list
+#include "mc/world/actor/ActorFilterGroup.h"
+#include "mc/world/actor/ai/goal/BaseGoal.h"
+#include "mc/world/actor/ai/goal/MobDescriptor.h"
 #include "mc/world/actor/ai/goal/target/TargetGoal.h"
+#include "mc/world/filters/FilterGroup.h"
 
 // auto generated forward declare list
 // clang-format off
 class Mob;
 struct GoalId;
-struct MobDescriptor;
 // clang-format on
 
 class VexCopyOwnerTargetGoal : public ::TargetGoal {
-public:
-    // prevent constructor by default
-    VexCopyOwnerTargetGoal();
-
 public:
     // virtual functions
     // NOLINTBEGIN
@@ -25,6 +24,8 @@ public:
     virtual void appendDebugInfo(::std::string& str) const /*override*/;
 
     virtual void start() /*override*/;
+
+    virtual ~VexCopyOwnerTargetGoal() /*override*/ = default;
     // NOLINTEND
 
 public:
@@ -39,10 +40,26 @@ public:
     // NOLINTEND
 
 public:
+    // special member functions without symbols
+    // NOLINTBEGIN
+    VexCopyOwnerTargetGoal(::Mob&, ::std::vector<::MobDescriptor> const&);
+    // NOLINTEND
+
+public:
+    // prevent constructor by default
+    // NOLINTBEGIN
+    VexCopyOwnerTargetGoal();
+    // NOLINTEND
+
+public:
     // constructor thunks
     // NOLINTBEGIN
-    MCNAPI void*
-    $ctor(::Mob& mob, ::std::string name, ::GoalId const& goalId, ::std::vector<::MobDescriptor> const& targetTypes);
+    MCNAPI void* $constructor(
+        ::Mob&                                mob,
+        ::std::string                         name,
+        ::GoalId const&                       goalId,
+        ::std::vector<::MobDescriptor> const& targetTypes
+    );
     // NOLINTEND
 
 public:
@@ -53,8 +70,6 @@ public:
     MCNAPI void $appendDebugInfo(::std::string& str) const;
 
     MCNAPI void $start();
-
-
     // NOLINTEND
 
 public:

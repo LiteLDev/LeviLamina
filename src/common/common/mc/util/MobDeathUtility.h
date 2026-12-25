@@ -2,11 +2,6 @@
 
 #include "mc/_HeaderOutputPredefine.h"
 
-// auto generated inclusion list
-#include "mc/deps/ecs/Optional.h"
-#include "mc/deps/ecs/OptionalComponentWrapper.h"
-#include "mc/deps/ecs/strict/EntityModifier.h"
-
 // auto generated forward declare list
 // clang-format off
 class EnderDragonDeathWrapper;
@@ -36,9 +31,13 @@ struct StateVectorComponent;
 struct SwellComponent;
 struct SynchedActorDataComponent;
 struct WingFlapDataComponent;
+template <typename T0> class Optional;
+template <typename T0> class OptionalComponentWrapper;
+template <typename... T0> class EntityModifier;
 // clang-format on
 
 namespace MobDeathUtility {
+
 // functions
 // NOLINTBEGIN
 MCNAPI void clientMobTickDeath(
@@ -130,6 +129,17 @@ MCNAPI void tickExplosionParticles(
     ::OptionalComponentWrapper<::RandomComponent>                    random,
     ::OptionalComponentWrapper<::ParticleEventRequestQueueComponent> particleRequestQueue
 );
+
+#if defined(LL_PLAT_A)
+MCNAPI void clientEnderDragonTickDeath(
+    ::EnderDragonDeathWrapper&                                       dragonDeath,
+    ::DeathTickingComponent const&                                   deathTicking,
+    ::StateVectorComponent&                                          stateVector,
+    ::WingFlapDataComponent&                                         wingFlapData,
+    ::OptionalComponentWrapper<::RandomComponent>                    random,
+    ::OptionalComponentWrapper<::ParticleEventRequestQueueComponent> particleRequestQueue
+);
+#endif
 // NOLINTEND
 
 } // namespace MobDeathUtility

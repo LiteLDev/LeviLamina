@@ -26,7 +26,13 @@ public:
 
     virtual bool hasAdequateConnectedGameController() const = 0;
 
+#if defined(LL_PLAT_C)
+    virtual bool hasAdequateConnectedGameControllers(uint64 playerCount) const = 0;
+#endif
+
+#if defined(LL_PLAT_A)
     virtual bool hasAdequateConnectedGameControllers(uint64 const playerCount) const = 0;
+#endif
 
     virtual uint64 getMaxGameControllerButtons() const = 0;
 
@@ -45,6 +51,12 @@ public:
 
     virtual void resetClientControllerCount() = 0;
 
+#if defined(LL_PLAT_C)
+    virtual void addClientHasAdequateConnectedController(int id, bool isAdequate, ::SubClientId clientId) = 0;
+#endif
+
+#if defined(LL_PLAT_A)
     virtual void addClientHasAdequateConnectedController(int id, bool const isAdequate, ::SubClientId clientId) = 0;
+#endif
     // NOLINTEND
 };

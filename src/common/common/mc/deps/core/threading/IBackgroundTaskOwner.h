@@ -3,7 +3,6 @@
 #include "mc/_HeaderOutputPredefine.h"
 
 // auto generated inclusion list
-#include "mc/deps/core/threading/Async.h"
 #include "mc/deps/core/threading/TaskGroupState.h"
 #include "mc/platform/brstd/move_only_function.h"
 
@@ -11,6 +10,7 @@
 // clang-format off
 class BackgroundTaskBase;
 class TaskResult;
+namespace Bedrock::Threading { template <typename T0> class Async; }
 struct TaskStartInfo;
 // clang-format on
 
@@ -18,7 +18,13 @@ class IBackgroundTaskOwner {
 public:
     // virtual functions
     // NOLINTBEGIN
+#if !defined(LL_PLAT_A)
     virtual ~IBackgroundTaskOwner() = default;
+#endif
+
+#if defined(LL_PLAT_A)
+    virtual ~IBackgroundTaskOwner();
+#endif
 
     virtual ::Bedrock::Threading::Async<void> queue_DEPRECATED(
         ::TaskStartInfo const&                        startInfo,
@@ -38,5 +44,13 @@ public:
     virtual void processCoroutines() = 0;
 
     virtual void taskComplete(::gsl::not_null<::BackgroundTaskBase*> task) = 0;
+    // NOLINTEND
+
+public:
+    // destructor thunk
+    // NOLINTBEGIN
+#if defined(LL_PLAT_A)
+    MCNAPI void $destructor();
+#endif
     // NOLINTEND
 };

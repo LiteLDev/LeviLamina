@@ -12,8 +12,8 @@ class IMinecraftEventing;
 class Level;
 class LinkedAssetValidator;
 class ResourcePackManager;
-struct TradeTable;
 namespace Core { class Path; }
+struct TradeTable;
 // clang-format on
 
 class TradeTables {
@@ -28,20 +28,47 @@ public:
     public:
         // member variables
         // NOLINTBEGIN
-        ::ll::TypedStorage<8, 32, ::std::string>                       mPackName;
-        ::ll::TypedStorage<8, 32, ::PuvLoadData::LoadResultWithTiming> mLoadTime;
+        ::std::string                       mPackName;
+        ::PuvLoadData::LoadResultWithTiming mLoadTime;
+        // NOLINTEND
+
+    public:
+        // member functions
+        // NOLINTBEGIN
+#if !defined(LL_PLAT_A)
+        MCNAPI ~TradeTableLoadData();
+#endif
+        // NOLINTEND
+
+    public:
+        // destructor thunk
+        // NOLINTBEGIN
+#if !defined(LL_PLAT_A)
+        MCNAPI void $destructor();
+#endif
         // NOLINTEND
     };
 
 public:
     // member variables
     // NOLINTBEGIN
-    ::ll::TypedStorage<8, 64, ::std::unordered_map<::std::string, ::std::unique_ptr<::TradeTable>>> mTradeTables;
+    ::std::unordered_map<::std::string, ::std::unique_ptr<::TradeTable>> mTradeTables;
     // NOLINTEND
 
 public:
     // member functions
     // NOLINTBEGIN
+#if !defined(LL_PLAT_A)
+    MCNAPI ::TradeTables::TradeTableLoadData _parseAndStoreTradeTable(
+        ::Level&                                           level,
+        ::ResourcePackManager*                             resourceLoader,
+        ::Core::Path const&                                tradeTablePath,
+        bool                                               usingUpcomingCreatorFeaturesExperiment,
+        ::Bedrock::NonOwnerPointer<::LinkedAssetValidator> validator
+    );
+#endif
+
+#if defined(LL_PLAT_A)
     MCNAPI ::TradeTables::TradeTableLoadData _parseAndStoreTradeTable(
         ::Level&                                                 level,
         ::ResourcePackManager*                                   resourceLoader,
@@ -49,6 +76,7 @@ public:
         bool                                                     usingUpcomingCreatorFeaturesExperiment,
         ::Bedrock::NonOwnerPointer<::LinkedAssetValidator> const validator
     );
+#endif
 
     MCNAPI ::TradeTable* fetchTable(::std::string const& path);
 

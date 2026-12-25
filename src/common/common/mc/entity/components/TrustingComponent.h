@@ -11,7 +11,9 @@
 class Actor;
 class Interaction;
 class Item;
+#if !defined(LL_PLAT_A)
 class ItemStack;
+#endif
 class Player;
 // clang-format on
 
@@ -19,16 +21,16 @@ struct TrustingComponent {
 public:
     // member variables
     // NOLINTBEGIN
-    ::ll::TypedStorage<4, 4, float> mChance;
-    ::ll::
-        TypedStorage<8, 24, ::brstd::flat_set<::Item const*, ::std::less<::Item const*>, ::std::vector<::Item const*>>>
-            mTrustItems;
+    float                                                                                      mChance;
+    ::brstd::flat_set<::Item const*, ::std::less<::Item const*>, ::std::vector<::Item const*>> mTrustItems;
     // NOLINTEND
 
 public:
     // member functions
     // NOLINTBEGIN
+#if !defined(LL_PLAT_A)
     MCNAPI bool _canTrust(::ItemStack const& instance) const;
+#endif
 
     MCNAPI ::Interaction getInteraction(::Actor& owner, ::Player& player, ::HandSlot handSlot);
     // NOLINTEND

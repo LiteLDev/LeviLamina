@@ -22,22 +22,56 @@ public:
     // clang-format on
 
     // IInvocationStateTracker inner types define
-    struct InvocationInformation {
-    public:
-        // member variables
-        // NOLINTBEGIN
-        ::ll::TypedStorage<1, 1, ::OreUI::InvocationState>  mState;
-        ::ll::TypedStorage<1, 1, ::OreUI::InvocationResult> mResult;
-        ::ll::TypedStorage<1, 1, uchar>                     mProgress;
-        ::ll::TypedStorage<4, 4, uint>                      mInvocationCount;
-        ::ll::TypedStorage<4, 8, ::std::optional<int>>      mError;
-        // NOLINTEND
-    };
-
+#if defined(LL_PLAT_C)
     using OnChange =
         void(::OreUI::Detail::IdType const&, ::OreUI::Detail::IInvocationStateTracker::InvocationInformation const&);
 
     using OnRemoved = void(::OreUI::Detail::IdType const&);
+#endif
+
+    struct InvocationInformation {
+    public:
+        // member variables
+        // NOLINTBEGIN
+        ::OreUI::InvocationState  mState;
+        ::OreUI::InvocationResult mResult;
+        uchar                     mProgress;
+        uint                      mInvocationCount;
+        ::std::optional<int>      mError;
+        // NOLINTEND
+
+    public:
+        // special member functions without symbols
+        // NOLINTBEGIN
+        InvocationInformation() = default;
+
+#if defined(LL_PLAT_C)
+        InvocationInformation(::OreUI::InvocationState, ::OreUI::InvocationResult, uchar, ::std::optional<int>, uint);
+#endif
+
+#if defined(LL_PLAT_A)
+        InvocationInformation(
+            ::OreUI::InvocationState const,
+            ::OreUI::InvocationResult const,
+            uchar const,
+            ::std::optional<int> const,
+            uint const
+        );
+#endif
+
+        InvocationInformation(::OreUI::Detail::IInvocationStateTracker::InvocationInformation const&) = default;
+
+        InvocationInformation(::OreUI::Detail::IInvocationStateTracker::InvocationInformation&&) = default;
+
+        ~InvocationInformation() = default;
+
+        ::OreUI::Detail::IInvocationStateTracker::InvocationInformation&
+        operator=(::OreUI::Detail::IInvocationStateTracker::InvocationInformation const&) = default;
+
+        ::OreUI::Detail::IInvocationStateTracker::InvocationInformation&
+        operator=(::OreUI::Detail::IInvocationStateTracker::InvocationInformation&&) = default;
+        // NOLINTEND
+    };
 
 public:
     // virtual functions
@@ -69,6 +103,20 @@ public:
     ) = 0;
 
     virtual void remove(::OreUI::Detail::IdType const& id) = 0;
+    // NOLINTEND
+
+public:
+    // special member functions without symbols
+    // NOLINTBEGIN
+    IInvocationStateTracker() = default;
+
+    IInvocationStateTracker(::OreUI::Detail::IInvocationStateTracker const&) = default;
+
+    IInvocationStateTracker(::OreUI::Detail::IInvocationStateTracker&&) = default;
+
+    ::OreUI::Detail::IInvocationStateTracker& operator=(::OreUI::Detail::IInvocationStateTracker const&) = default;
+
+    ::OreUI::Detail::IInvocationStateTracker& operator=(::OreUI::Detail::IInvocationStateTracker&&) = default;
     // NOLINTEND
 };
 

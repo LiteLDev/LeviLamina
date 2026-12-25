@@ -4,16 +4,24 @@
 
 // auto generated inclusion list
 #include "mc/comprehensive/ParticleType.h"
+#include "mc/legacy/ActorUniqueID.h"
 #include "mc/world/actor/ActorInitializationMethod.h"
+#include "mc/world/actor/Mob.h"
 #include "mc/world/actor/monster/Monster.h"
 
 // auto generated forward declare list
 // clang-format off
 class ActorDefinitionGroup;
 class BlockPos;
+#if defined(LL_PLAT_A)
+class BlockSource;
+#endif
 class CompoundTag;
 class DataLoadHelper;
 class EntityContext;
+#if defined(LL_PLAT_A)
+class SpawnConditions;
+#endif
 struct ActorDefinitionIdentifier;
 struct VariantParameterList;
 // clang-format on
@@ -26,7 +34,7 @@ public:
     // clang-format on
 
     // Slime inner types define
-    enum class ClientEvent : schar {
+    enum class ClientEvent : char {
         None       = 0,
         JustLanded = 1,
         JustJumped = 2,
@@ -36,26 +44,22 @@ public:
     public:
         // member variables
         // NOLINTBEGIN
-        ::ll::TypedStorage<4, 4, int>            mBaseChildrenOnDeathCount;
-        ::ll::TypedStorage<4, 4, int>            mMaxRandomAdditionalChildren;
-        ::ll::TypedStorage<4, 4, int>            mMinSizeToPlayLandSound;
-        ::ll::TypedStorage<4, 4, float>          mDecreaseSquishFactor;
-        ::ll::TypedStorage<4, 4, ::ParticleType> mLandParticleType;
+        int            mBaseChildrenOnDeathCount;
+        int            mMaxRandomAdditionalChildren;
+        int            mMinSizeToPlayLandSound;
+        float          mDecreaseSquishFactor;
+        ::ParticleType mLandParticleType;
         // NOLINTEND
     };
 
 public:
     // member variables
     // NOLINTBEGIN
-    ::ll::TypedStorage<4, 20, ::Slime::Parameters const> mParameters;
-    ::ll::TypedStorage<4, 4, float>                      mTargetSquish;
-    ::ll::TypedStorage<4, 4, float>                      mSquish;
-    ::ll::TypedStorage<4, 4, float>                      mOldSquish;
+    ::Slime::Parameters const mParameters;
+    float                     mTargetSquish;
+    float                     mSquish;
+    float                     mOldSquish;
     // NOLINTEND
-
-public:
-    // prevent constructor by default
-    Slime();
 
 public:
     // virtual functions
@@ -81,6 +85,8 @@ public:
     virtual void readAdditionalSaveData(::CompoundTag const& tag, ::DataLoadHelper& dataLoadHelper) /*override*/;
 
     virtual float _getWalkTargetValue(::BlockPos const& pos) /*override*/;
+
+    virtual ~Slime() /*override*/ = default;
     // NOLINTEND
 
 public:
@@ -93,21 +99,47 @@ public:
         ::Slime::Parameters                parameters
     );
 
+#if !defined(LL_PLAT_A)
     MCNAPI void _emitLandParticles();
+#endif
 
     MCNAPI void _justJumped();
 
     MCNAPI void _justLanded();
 
-    MCAPI void _setSlimeSize(int size);
+    LL_PLATVAL_CA(MCAPI, MCNAPI) void _setSlimeSize(int size);
+
+#if defined(LL_PLAT_A)
+    MCNAPI float getOldSquishValue() const;
+
+    MCNAPI float getSquishValue() const;
+#endif
 
     MCNAPI void postNormalTick(bool wasOnGround);
+
+#if defined(LL_PLAT_A)
+    MCNAPI void preNormalTick();
+#endif
+    // NOLINTEND
+
+public:
+    // prevent constructor by default
+    // NOLINTBEGIN
+    Slime();
+    // NOLINTEND
+
+public:
+    // static functions
+    // NOLINTBEGIN
+#if defined(LL_PLAT_A)
+    MCNAPI static ::std::function<bool(::SpawnConditions const&, ::BlockSource&)> getSpawnRulesCallback();
+#endif
     // NOLINTEND
 
 public:
     // constructor thunks
     // NOLINTBEGIN
-    MCNAPI void* $ctor(
+    MCNAPI void* $constructor(
         ::ActorDefinitionGroup*            definitions,
         ::ActorDefinitionIdentifier const& definitionName,
         ::EntityContext&                   entityContext,
@@ -124,9 +156,9 @@ public:
 
     MCNAPI void $onSynchedDataUpdate(int dataId);
 
-    MCAPI void $remove();
+    LL_PLATVAL_CA(MCAPI, MCNAPI) void $remove();
 
-    MCNAPI bool $checkSpawnRules(bool fromSpawner);
+    LL_PLATVAL_CA(MCAPI, MCNAPI) bool $checkSpawnRules(bool fromSpawner);
 
     MCNAPI bool $_shouldSquish() const;
 
@@ -139,7 +171,13 @@ public:
     MCNAPI void $readAdditionalSaveData(::CompoundTag const& tag, ::DataLoadHelper& dataLoadHelper);
 
     MCNAPI float $_getWalkTargetValue(::BlockPos const& pos);
+    // NOLINTEND
 
-
+public:
+    // vftables
+    // NOLINTBEGIN
+#if defined(LL_PLAT_A)
+    MCNAPI static void** $vftable();
+#endif
     // NOLINTEND
 };

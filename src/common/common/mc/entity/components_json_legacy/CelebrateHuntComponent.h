@@ -15,9 +15,9 @@ class CelebrateHuntComponent {
 public:
     // member variables
     // NOLINTBEGIN
-    ::ll::TypedStorage<1, 1, bool>   mCelebrating;
-    ::ll::TypedStorage<8, 8, ::Tick> mCelebrateUntil;
-    ::ll::TypedStorage<8, 8, ::Tick> mNextSoundEventTick;
+    bool   mCelebrating;
+    ::Tick mCelebrateUntil;
+    ::Tick mNextSoundEventTick;
     // NOLINTEND
 
 public:
@@ -25,6 +25,20 @@ public:
     // NOLINTBEGIN
     MCNAPI ::SharedTypes::Legacy::LevelSoundEvent const getCelebrateSound(::Mob const& mob) const;
 
+#if defined(LL_PLAT_A)
+    MCNAPI ::Tick const getCelebrateUntil() const;
+
+    MCNAPI ::Tick const getNextSoundEventTick() const;
+
+    MCNAPI bool isCelebrating() const;
+#endif
+
     MCNAPI void setNextSoundEventTick(::Mob const& mob);
+
+#if defined(LL_PLAT_A)
+    MCNAPI void startCelebrating(::Tick const& celebrateUntil);
+
+    MCNAPI void stopCelebrating();
+#endif
     // NOLINTEND
 };

@@ -2,26 +2,18 @@
 
 #include "mc/_HeaderOutputPredefine.h"
 
-// auto generated inclusion list
-#include "mc/util/json_util/JsonSchemaObjectNode.h"
-
 // auto generated forward declare list
 // clang-format off
 namespace JsonUtil { class EmptyClass; }
+namespace JsonUtil { template <typename T0, typename T1> class JsonSchemaObjectNode; }
 // clang-format on
 
 struct DefaultLookAngleDefinition {
 public:
     // member variables
     // NOLINTBEGIN
-    ::ll::UntypedStorage<4, 4> mUnka18c12;
+    ::ll::UntypedStorage<4, 4> mUnkca7a8c;
     // NOLINTEND
-
-public:
-    // prevent constructor by default
-    DefaultLookAngleDefinition& operator=(DefaultLookAngleDefinition const&);
-    DefaultLookAngleDefinition(DefaultLookAngleDefinition const&);
-    DefaultLookAngleDefinition();
 
 public:
     // static functions

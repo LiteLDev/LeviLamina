@@ -18,13 +18,15 @@ class PartyChatComposedMessageQuery : public ::OreUI::QueryBase<::OreUI::PartyCh
 public:
     // member variables
     // NOLINTBEGIN
-    ::ll::TypedStorage<8, 200, ::OreUI::Property<::std::string, ::std::string>> mComposedMessage;
-    ::ll::TypedStorage<8, 16, ::Bedrock::PubSub::Subscription>                  mComposedMessageChangedToken;
+    ::OreUI::Property<::std::string, ::std::string> mComposedMessage;
+    ::Bedrock::PubSub::Subscription                 mComposedMessageChangedToken;
     // NOLINTEND
 
 public:
-    // prevent constructor by default
-    PartyChatComposedMessageQuery();
+    // virtual functions
+    // NOLINTBEGIN
+    virtual ~PartyChatComposedMessageQuery() /*override*/ = default;
+    // NOLINTEND
 
 public:
     // member functions
@@ -33,9 +35,33 @@ public:
     // NOLINTEND
 
 public:
+    // prevent constructor by default
+    // NOLINTBEGIN
+    PartyChatComposedMessageQuery();
+    // NOLINTEND
+
+public:
     // constructor thunks
     // NOLINTBEGIN
-    MCNAPI void* $ctor(::OreUI::GameDependencies const& game);
+    MCNAPI void* $constructor(::OreUI::GameDependencies const& game);
+    // NOLINTEND
+
+public:
+    // destructor thunk
+    // NOLINTBEGIN
+#if defined(LL_PLAT_A)
+    MCNAPI void $destructor();
+#endif
+    // NOLINTEND
+
+public:
+    // vftables
+    // NOLINTBEGIN
+#if defined(LL_PLAT_A)
+    MCNAPI static void** $vftable();
+
+    MCNAPI static void** $vftableForPropertyObject();
+#endif
     // NOLINTEND
 };
 

@@ -8,8 +8,8 @@ struct MipLevelDescription {
 public:
     // member variables
     // NOLINTBEGIN
-    ::ll::TypedStorage<8, 8, uchar const*> data;
-    ::ll::TypedStorage<4, 4, uint>         size;
+    uchar const* data;
+    uint         size;
     // NOLINTEND
 };
 

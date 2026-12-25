@@ -214,7 +214,7 @@ public:
     public:
         // destructor thunk
         // NOLINTBEGIN
-        MCNAPI void $dtor();
+        MCNAPI void $destructor();
         // NOLINTEND
     };
 
@@ -239,7 +239,7 @@ public:
     public:
         // constructor thunks
         // NOLINTBEGIN
-        MCNAPI void* $ctor(::std::string const& name, ::std::vector<::std::string> values);
+        MCNAPI void* $constructor(::std::string const& name, ::std::vector<::std::string> values);
         // NOLINTEND
     };
 
@@ -400,7 +400,7 @@ public:
     public:
         // destructor thunk
         // NOLINTBEGIN
-        MCNAPI void $dtor();
+        MCNAPI void $destructor();
         // NOLINTEND
     };
 
@@ -513,7 +513,7 @@ public:
     public:
         // destructor thunk
         // NOLINTBEGIN
-        MCNAPI void $dtor();
+        MCNAPI void $destructor();
         // NOLINTEND
     };
 
@@ -592,13 +592,13 @@ public:
     public:
         // constructor thunks
         // NOLINTBEGIN
-        MCAPI void* $ctor(::CommandRegistry const& registry, int version);
+        MCAPI void* $constructor(::CommandRegistry const& registry, int version);
         // NOLINTEND
 
     public:
         // destructor thunk
         // NOLINTBEGIN
-        MCAPI void $dtor();
+        MCAPI void $destructor();
         // NOLINTEND
     };
 
@@ -1162,13 +1162,13 @@ public:
 public:
     // constructor thunks
     // NOLINTBEGIN
-    MCAPI void* $ctor(::CommandRegistryArguments args);
+    MCAPI void* $constructor(::CommandRegistryArguments args);
     // NOLINTEND
 
 public:
     // destructor thunk
     // NOLINTBEGIN
-    MCAPI void $dtor();
+    MCAPI void $destructor();
     // NOLINTEND
 };
 

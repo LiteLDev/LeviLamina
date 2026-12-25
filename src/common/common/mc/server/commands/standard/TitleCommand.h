@@ -3,10 +3,27 @@
 #include "mc/_HeaderOutputPredefine.h"
 
 // auto generated inclusion list
+#include "mc/deps/core/math/Vec3.h"
+#include "mc/deps/core/string/HashedString.h"
 #include "mc/network/packet/SetTitlePacketPayload.h"
+#include "mc/server/commands/Command.h"
+#if !defined(LL_PLAT_A)
+#include "mc/server/commands/CommandFlag.h"
+#endif
 #include "mc/server/commands/CommandMessage.h"
+#if !defined(LL_PLAT_A)
+#include "mc/server/commands/CommandMessageParams.h"
+#include "mc/server/commands/CommandPermissionLevel.h"
+#endif
+#include "mc/server/commands/CommandPosition.h"
+#include "mc/server/commands/CommandSelectionOrder.h"
+#include "mc/server/commands/CommandSelectionType.h"
 #include "mc/server/commands/CommandSelector.h"
+#include "mc/server/commands/CommandSelectorBase.h"
+#include "mc/server/commands/ServerCommand.h"
 #include "mc/server/commands/standard/MessagingCommand.h"
+#include "mc/world/actor/ActorDefinitionIdentifier.h"
+#include "mc/world/actor/selectors/InvertableFilter.h"
 
 // auto generated forward declare list
 // clang-format off
@@ -33,23 +50,43 @@ public:
 public:
     // member variables
     // NOLINTBEGIN
-    ::ll::TypedStorage<4, 4, ::TitleCommand::Mode>          mMode;
-    ::ll::TypedStorage<8, 200, ::CommandSelector<::Player>> mTargets;
-    ::ll::TypedStorage<8, 32, ::CommandMessage>             mMessage;
-    ::ll::TypedStorage<4, 4, int>                           mFadeIn;
-    ::ll::TypedStorage<4, 4, int>                           mStay;
-    ::ll::TypedStorage<4, 4, int>                           mFadeOut;
+    ::TitleCommand::Mode        mMode;
+    ::CommandSelector<::Player> mTargets;
+    ::CommandMessage            mMessage;
+    int                         mFadeIn;
+    int                         mStay;
+    int                         mFadeOut;
     // NOLINTEND
 
 public:
     // virtual functions
     // NOLINTBEGIN
     virtual void execute(::CommandOrigin const& origin, ::CommandOutput& output) const /*override*/;
+
+    virtual ~TitleCommand() /*override*/ = default;
+    // NOLINTEND
+
+public:
+    // special member functions without symbols
+    // NOLINTBEGIN
+    TitleCommand() = default;
     // NOLINTEND
 
 public:
     // static functions
     // NOLINTBEGIN
+#if !defined(LL_PLAT_A)
+    MCNAPI static bool _sendEvent(
+        ::Level&                              level,
+        ::std::string const&                  sender,
+        ::std::vector<::EntityContext> const& targets,
+        ::std::string const&                  title,
+        ::std::optional<::std::string> const& filteredTitle,
+        ::SetTitlePacketPayload::TitleType    titleType
+    );
+#endif
+
+#if defined(LL_PLAT_A)
     MCNAPI static bool _sendEvent(
         ::Level&                                 level,
         ::std::string const&                     sender,
@@ -58,15 +95,30 @@ public:
         ::std::optional<::std::string> const&    filteredTitle,
         ::SetTitlePacketPayload::TitleType const titleType
     );
+#endif
 
-    MCAPI static void setup(::CommandRegistry& registry);
+    LL_PLATVAL_CA(MCAPI, MCNAPI) static void setup(::CommandRegistry& registry);
+    // NOLINTEND
+
+public:
+    // destructor thunk
+    // NOLINTBEGIN
+#if defined(LL_PLAT_A)
+    MCNAPI void $destructor();
+#endif
     // NOLINTEND
 
 public:
     // virtual function thunks
     // NOLINTBEGIN
     MCNAPI void $execute(::CommandOrigin const& origin, ::CommandOutput& output) const;
+    // NOLINTEND
 
-
+public:
+    // vftables
+    // NOLINTBEGIN
+#if defined(LL_PLAT_A)
+    MCNAPI static void** $vftable();
+#endif
     // NOLINTEND
 };

@@ -11,8 +11,8 @@ struct ContinuousLookAtEntityIntent {
 public:
     // member variables
     // NOLINTBEGIN
-    ::ll::TypedStorage<8, 24, ::WeakEntityRef> mEntity;
-    ::ll::TypedStorage<1, 1, bool>             mStopOnMove;
+    ::WeakEntityRef mEntity;
+    bool            mStopOnMove;
     // NOLINTEND
 };
 

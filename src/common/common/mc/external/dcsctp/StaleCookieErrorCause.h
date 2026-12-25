@@ -5,11 +5,11 @@
 // auto generated inclusion list
 #include "mc/external/dcsctp/Parameter.h"
 #include "mc/external/dcsctp/TLVTrait.h"
-#include "mc/external/webrtc/ArrayView.h"
 
 // auto generated forward declare list
 // clang-format off
 namespace dcsctp { struct StaleCookieParameterConfig; }
+namespace webrtc { template <typename T0, ::std::ptrdiff_t T1> class ArrayView; }
 // clang-format on
 
 namespace dcsctp {
@@ -19,14 +19,8 @@ class StaleCookieErrorCause : public ::dcsctp::Parameter,
 public:
     // member variables
     // NOLINTBEGIN
-    ::ll::UntypedStorage<4, 4> mUnkc6d088;
+    ::ll::UntypedStorage<4, 4> mUnk31aba2;
     // NOLINTEND
-
-public:
-    // prevent constructor by default
-    StaleCookieErrorCause& operator=(StaleCookieErrorCause const&);
-    StaleCookieErrorCause(StaleCookieErrorCause const&);
-    StaleCookieErrorCause();
 
 public:
     // virtual functions
@@ -36,6 +30,20 @@ public:
     virtual ::std::string ToString() const /*override*/;
 
     virtual ~StaleCookieErrorCause() /*override*/ = default;
+    // NOLINTEND
+
+public:
+    // special member functions without symbols
+    // NOLINTBEGIN
+    explicit StaleCookieErrorCause(uint);
+    // NOLINTEND
+
+public:
+    // prevent constructor by default
+    // NOLINTBEGIN
+    StaleCookieErrorCause& operator=(StaleCookieErrorCause const&);
+    StaleCookieErrorCause();
+    StaleCookieErrorCause(StaleCookieErrorCause const&);
     // NOLINTEND
 
 public:
@@ -50,8 +58,6 @@ public:
     MCNAPI void $SerializeTo(::std::vector<uchar>& out) const;
 
     MCNAPI ::std::string $ToString() const;
-
-
     // NOLINTEND
 
 public:

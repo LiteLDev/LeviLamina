@@ -6,6 +6,10 @@
 #include "mc/deps/core/utility/NonOwnerPointer.h"
 #include "mc/events/TextProcessingEventOrigin.h"
 #include "mc/server/commands/Command.h"
+#if !defined(LL_PLAT_A)
+#include "mc/server/commands/CommandFlag.h"
+#include "mc/server/commands/CommandPermissionLevel.h"
+#endif
 #include "mc/server/safety/TextFilteringEvent.h"
 
 // auto generated forward declare list
@@ -23,6 +27,10 @@ class ServerCommand : public ::Command {
 public:
     // member functions
     // NOLINTBEGIN
+#if defined(LL_PLAT_A)
+    MCNAPI bool isTextProcessorEnabled() const;
+#endif
+
     MCNAPI bool tryToFilterTextWithRemoteFilter(
         ::CommandOrigin const&              origin,
         ::CommandOutput&                    output,

@@ -20,8 +20,8 @@ public:
 public:
     // member variables
     // NOLINTBEGIN
-    ::ll::TypedStorage<4, 4, ::ContentItemCollectionVersion>                                          mVersion;
-    ::ll::TypedStorage<8, 24, ::std::vector<::gsl::not_null<::std::shared_ptr<::ContentItem const>>>> mItems;
+    ::ContentItemCollectionVersion                                         mVersion;
+    ::std::vector<::gsl::not_null<::std::shared_ptr<::ContentItem const>>> mItems;
     // NOLINTEND
 
 public:
@@ -33,6 +33,16 @@ public:
     ) const /*override*/;
 
     virtual ::ContentItemCollectionVersion getVersion() const /*override*/;
+
+    virtual ~ReadOnlyContentItemCollection() /*override*/ = default;
+    // NOLINTEND
+
+public:
+    // destructor thunk
+    // NOLINTBEGIN
+#if defined(LL_PLAT_A)
+    MCNAPI void $destructor();
+#endif
     // NOLINTEND
 
 public:
@@ -44,5 +54,13 @@ public:
     ) const;
 
     MCNAPI ::ContentItemCollectionVersion $getVersion() const;
+    // NOLINTEND
+
+public:
+    // vftables
+    // NOLINTBEGIN
+#if defined(LL_PLAT_A)
+    MCNAPI static void** $vftable();
+#endif
     // NOLINTEND
 };

@@ -4,7 +4,7 @@
 
 namespace ui {
 
-enum class AnimationType : schar {
+enum class AnimationType : char {
     Alpha            = 0,
     Clip             = 1,
     Color            = 2,
@@ -12,7 +12,7 @@ enum class AnimationType : schar {
     AsepriteFlipBook = 4,
     Offset           = 5,
     Size             = 6,
-    Uv               = 7,
+    UV               = 7,
     Wait             = 8,
     Unknown          = 9,
 };

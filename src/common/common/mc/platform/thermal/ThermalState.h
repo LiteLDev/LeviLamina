@@ -8,5 +8,5 @@ enum class ThermalState : int {
     Moderate = 2,
     Serious  = 3,
     Critical = 4,
-    Count    = 5,
+    _count   = 5,
 };

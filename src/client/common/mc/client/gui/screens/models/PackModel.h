@@ -14,17 +14,12 @@ struct PackModel {
 public:
     // member variables
     // NOLINTBEGIN
-    ::ll::TypedStorage<8, 16, ::std::weak_ptr<::Pack const>> mPack;
-    ::ll::TypedStorage<8, 32, ::std::string>                 mDateAvailable;
-    ::ll::TypedStorage<8, 248, ::PackReport>                 mPackReport;
-    ::ll::TypedStorage<1, 1, bool>                           mHasWarnings;
-    ::ll::TypedStorage<4, 4, int>                            mSubpackIndex;
+    ::std::weak_ptr<::Pack const> mPack;
+    ::std::string                 mDateAvailable;
+    ::PackReport                  mPackReport;
+    bool                          mHasWarnings;
+    int                           mSubpackIndex;
     // NOLINTEND
-
-public:
-    // prevent constructor by default
-    PackModel& operator=(PackModel const&);
-    PackModel();
 
 public:
     // virtual functions
@@ -35,23 +30,43 @@ public:
 public:
     // member functions
     // NOLINTBEGIN
-    MCNAPI PackModel(::PackModel const&);
-
     MCNAPI PackModel(::std::shared_ptr<::Pack const> pack, ::std::string const& subpackName);
+
+#if defined(LL_PLAT_C)
+    MCNAPI PackModel(::PackModel const&);
+#endif
+    // NOLINTEND
+
+public:
+    // special member functions without symbols
+    // NOLINTBEGIN
+    PackModel() = default;
+
+    PackModel(::std::shared_ptr<::Pack const>, int);
+    // NOLINTEND
+
+public:
+    // prevent constructor by default
+    // NOLINTBEGIN
+#if defined(LL_PLAT_C)
+    PackModel& operator=(PackModel const&);
+#endif
     // NOLINTEND
 
 public:
     // constructor thunks
     // NOLINTBEGIN
-    MCNAPI void* $ctor(::PackModel const&);
+    MCNAPI void* $constructor(::std::shared_ptr<::Pack const> pack, ::std::string const& subpackName);
 
-    MCNAPI void* $ctor(::std::shared_ptr<::Pack const> pack, ::std::string const& subpackName);
+#if defined(LL_PLAT_C)
+    MCNAPI void* $constructor(::PackModel const&);
+#endif
     // NOLINTEND
 
 public:
     // destructor thunk
     // NOLINTBEGIN
-    MCNAPI void $dtor();
+    MCNAPI void $destructor();
     // NOLINTEND
 
 public:

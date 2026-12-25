@@ -13,8 +13,44 @@ class SettingsId : public ::OreUI::PropertyObject<::OreUI::SettingsId> {
 public:
     // member variables
     // NOLINTBEGIN
-    ::ll::TypedStorage<8, 200, ::OreUI::Property<::std::string, ::std::string>>                 mId;
-    ::ll::TypedStorage<8, 176, ::OreUI::Property<::OreUI::SettingsType, ::OreUI::SettingsType>> mType;
+    ::OreUI::Property<::std::string, ::std::string>                 mId;
+    ::OreUI::Property<::OreUI::SettingsType, ::OreUI::SettingsType> mType;
+    // NOLINTEND
+
+public:
+    // virtual functions
+    // NOLINTBEGIN
+    virtual ~SettingsId() /*override*/ = default;
+    // NOLINTEND
+
+public:
+    // special member functions without symbols
+    // NOLINTBEGIN
+    SettingsId(::OreUI::SettingsId&&) = default;
+
+    SettingsId(::std::string_view, ::OreUI::SettingsType);
+    // NOLINTEND
+
+public:
+    // prevent constructor by default
+    // NOLINTBEGIN
+    SettingsId& operator=(SettingsId const&);
+    SettingsId();
+    SettingsId(SettingsId const&);
+    // NOLINTEND
+
+public:
+    // destructor thunk
+    // NOLINTBEGIN
+    MCNAPI void $destructor();
+    // NOLINTEND
+
+public:
+    // vftables
+    // NOLINTBEGIN
+#if defined(LL_PLAT_A)
+    MCNAPI static void** $vftable();
+#endif
     // NOLINTEND
 };
 

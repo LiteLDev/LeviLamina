@@ -2,9 +2,9 @@
 
 #include "mc/_HeaderOutputPredefine.h"
 
-enum class SensibleDirections : int {
-    North = 0,
-    East  = 1,
-    South = 2,
-    West  = 3,
+enum class SensibleDirections : LL_PLATVAL_CA(int, uint){
+    NORTH = 0,
+    EAST  = 1,
+    SOUTH = 2,
+    WEST  = 3,
 };

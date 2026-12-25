@@ -19,16 +19,20 @@ struct ItemHandleData {
 public:
     // member variables
     // NOLINTBEGIN
-    ::ll::TypedStorage<8, 8, ::std::unique_ptr<::PropertyBag>> mBag;
-    ::ll::TypedStorage<
-        8,
-        64,
-        ::brstd::move_only_function<
-            void(::brstd::function_ref<void(::InventoryItemRenderer&) const, void(::InventoryItemRenderer&)>) const>>
-                                                    mVisitItem;
-    ::ll::TypedStorage<8, 8, uint64>                mHash;
-    ::ll::TypedStorage<4, 4, ::ItemRenderChunkType> mRenderType;
-    ::ll::TypedStorage<1, 1, bool>                  mIsAnimated;
+    ::std::unique_ptr<::PropertyBag> mBag;
+#if defined(LL_PLAT_C)
+    ::brstd::move_only_function<
+        void(::brstd::function_ref<void(::InventoryItemRenderer&) const, void(::InventoryItemRenderer&)>) const>
+        mVisitItem;
+#endif
+#if defined(LL_PLAT_A)
+    ::brstd::move_only_function<
+        void(::brstd::function_ref<void(::InventoryItemRenderer&) const, void(::InventoryItemRenderer&)>) const>
+        mVisitItem;
+#endif
+    uint64                mHash;
+    ::ItemRenderChunkType mRenderType;
+    bool                  mIsAnimated;
     // NOLINTEND
 
 public:
@@ -40,7 +44,7 @@ public:
 public:
     // destructor thunk
     // NOLINTBEGIN
-    MCNAPI void $dtor();
+    MCNAPI void $destructor();
     // NOLINTEND
 };
 

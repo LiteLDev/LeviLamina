@@ -21,13 +21,23 @@ public:
 public:
     // member variables
     // NOLINTBEGIN
-    ::ll::TypedStorage<1, 1, ::PointLighting::TransitioningLightState::Phase> mPhase;
-    ::ll::TypedStorage<4, 4, float>                                           mCurrentBlendFactor;
-    ::ll::TypedStorage<
-        8,
-        208,
-        ::std::variant<::PointLighting::BakedLightResources, ::PointLighting::AnalyticLightResources>>
-        mResources;
+    ::PointLighting::TransitioningLightState::Phase                                               mPhase;
+    float                                                                                         mCurrentBlendFactor;
+    ::std::variant<::PointLighting::BakedLightResources, ::PointLighting::AnalyticLightResources> mResources;
+    // NOLINTEND
+
+public:
+    // special member functions without symbols
+    // NOLINTBEGIN
+    explicit TransitioningLightState(
+        ::std::variant<::PointLighting::BakedLightResources, ::PointLighting::AnalyticLightResources>&&
+    );
+    // NOLINTEND
+
+public:
+    // prevent constructor by default
+    // NOLINTBEGIN
+    TransitioningLightState();
     // NOLINTEND
 };
 

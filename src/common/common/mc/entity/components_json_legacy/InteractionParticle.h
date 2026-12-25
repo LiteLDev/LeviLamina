@@ -11,14 +11,16 @@ public:
     // InteractionParticle inner types define
     using CopperEventType = ::SharedTypes::v1_26_50::InteractionData::ParticleData::CopperEventType;
 
+#if !defined(LL_PLAT_A)
     using ParticleData = ::SharedTypes::v1_26_50::InteractionData::ParticleData;
+#endif
 
 public:
     // member variables
     // NOLINTBEGIN
-    ::ll::TypedStorage<4, 4, ::ParticleType> mOnStartType;
-    ::ll::TypedStorage<4, 4, float>          mOffsetY;
-    ::ll::TypedStorage<1, 1, bool>           mOffsetTowardsInteractor;
-    ::ll::TypedStorage<4, 4, ::SharedTypes::v1_26_50::InteractionData::ParticleData::CopperEventType> mCopperEventType;
+    ::ParticleType                                                          mOnStartType;
+    float                                                                   mOffsetY;
+    bool                                                                    mOffsetTowardsInteractor;
+    ::SharedTypes::v1_26_50::InteractionData::ParticleData::CopperEventType mCopperEventType;
     // NOLINTEND
 };

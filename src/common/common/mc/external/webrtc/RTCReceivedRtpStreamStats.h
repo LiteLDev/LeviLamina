@@ -18,16 +18,11 @@ class RTCReceivedRtpStreamStats : public ::webrtc::RTCRtpStreamStats {
 public:
     // member variables
     // NOLINTBEGIN
-    ::ll::UntypedStorage<8, 16> mUnk85dd7f;
-    ::ll::UntypedStorage<4, 8>  mUnk4c890d;
-    ::ll::UntypedStorage<8, 16> mUnk19a0ab;
-    ::ll::UntypedStorage<8, 16> mUnke12749;
+    ::ll::UntypedStorage<8, 16> mUnk19f2de;
+    ::ll::UntypedStorage<4, 8>  mUnk2daa6e;
+    ::ll::UntypedStorage<8, 16> mUnk3bd7d9;
+    ::ll::UntypedStorage<8, 16> mUnk8d50fb;
     // NOLINTEND
-
-public:
-    // prevent constructor by default
-    RTCReceivedRtpStreamStats& operator=(RTCReceivedRtpStreamStats const&);
-    RTCReceivedRtpStreamStats();
 
 public:
     // virtual functions
@@ -44,9 +39,26 @@ public:
 public:
     // member functions
     // NOLINTBEGIN
-    MCNAPI RTCReceivedRtpStreamStats(::webrtc::RTCReceivedRtpStreamStats const&);
-
     MCNAPI RTCReceivedRtpStreamStats(::std::string id, ::webrtc::Timestamp timestamp);
+
+#if !defined(LL_PLAT_A)
+    MCNAPI RTCReceivedRtpStreamStats(::webrtc::RTCReceivedRtpStreamStats const&);
+#endif
+    // NOLINTEND
+
+public:
+    // prevent constructor by default
+    // NOLINTBEGIN
+#if !defined(LL_PLAT_A)
+    RTCReceivedRtpStreamStats& operator=(RTCReceivedRtpStreamStats const&);
+    RTCReceivedRtpStreamStats();
+#endif
+
+#if defined(LL_PLAT_A)
+    RTCReceivedRtpStreamStats& operator=(RTCReceivedRtpStreamStats const&);
+    RTCReceivedRtpStreamStats();
+    RTCReceivedRtpStreamStats(RTCReceivedRtpStreamStats const&);
+#endif
     // NOLINTEND
 
 public:
@@ -58,15 +70,17 @@ public:
 public:
     // constructor thunks
     // NOLINTBEGIN
-    MCNAPI void* $ctor(::webrtc::RTCReceivedRtpStreamStats const&);
+    MCNAPI void* $constructor(::std::string id, ::webrtc::Timestamp timestamp);
 
-    MCNAPI void* $ctor(::std::string id, ::webrtc::Timestamp timestamp);
+#if !defined(LL_PLAT_A)
+    MCNAPI void* $constructor(::webrtc::RTCReceivedRtpStreamStats const&);
+#endif
     // NOLINTEND
 
 public:
     // destructor thunk
     // NOLINTBEGIN
-    MCNAPI void $dtor();
+    MCNAPI void $destructor();
     // NOLINTEND
 
 public:
@@ -77,8 +91,6 @@ public:
     MCNAPI ::std::unique_ptr<::webrtc::RTCStats> $copy() const;
 
     MCNAPI char const* $type() const;
-
-
     // NOLINTEND
 
 public:

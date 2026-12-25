@@ -9,19 +9,31 @@ struct ToastIconData {
 public:
     // member variables
     // NOLINTBEGIN
-    ::ll::TypedStorage<4, 4, int>             iconId;
-    ::ll::TypedStorage<8, 48, ::HashedString> iconTag;
+    int            iconId;
+    ::HashedString iconTag;
     // NOLINTEND
 
 public:
     // member functions
     // NOLINTBEGIN
+#if defined(LL_PLAT_C)
     MCNAPI ~ToastIconData();
+#endif
+    // NOLINTEND
+
+public:
+    // special member functions without symbols
+    // NOLINTBEGIN
+    ToastIconData() = default;
+
+    ToastIconData(int, ::HashedString);
     // NOLINTEND
 
 public:
     // destructor thunk
     // NOLINTBEGIN
-    MCNAPI void $dtor();
+#if defined(LL_PLAT_C)
+    MCNAPI void $destructor();
+#endif
     // NOLINTEND
 };

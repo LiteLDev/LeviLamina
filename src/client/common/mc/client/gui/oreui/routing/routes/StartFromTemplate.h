@@ -20,14 +20,8 @@ class StartFromTemplate : public ::OreUI::IEntryPoint {
 public:
     // member variables
     // NOLINTBEGIN
-    ::ll::TypedStorage<8, 8, ::ui::ScreenTechStackSelector const&> mScreenTechStackSelector;
+    ::ui::ScreenTechStackSelector const& mScreenTechStackSelector;
     // NOLINTEND
-
-public:
-    // prevent constructor by default
-    StartFromTemplate& operator=(StartFromTemplate const&);
-    StartFromTemplate(StartFromTemplate const&);
-    StartFromTemplate();
 
 public:
     // virtual functions
@@ -39,6 +33,32 @@ public:
         ::SceneFactory&                                     sceneFactory,
         ::Bedrock::NotNullNonOwnerPtr<::ISceneStack> const& sceneStack
     ) const /*override*/;
+
+    virtual ~StartFromTemplate() /*override*/ = default;
+    // NOLINTEND
+
+public:
+    // member functions
+    // NOLINTBEGIN
+#if defined(LL_PLAT_A)
+    MCNAPI explicit StartFromTemplate(::ui::ScreenTechStackSelector const& screenTechStackSelector);
+#endif
+    // NOLINTEND
+
+public:
+    // special member functions without symbols
+    // NOLINTBEGIN
+#if defined(LL_PLAT_C)
+    explicit StartFromTemplate(::ui::ScreenTechStackSelector const& screenTechStackSelector);
+#endif
+    // NOLINTEND
+
+public:
+    // prevent constructor by default
+    // NOLINTBEGIN
+    StartFromTemplate& operator=(StartFromTemplate const&);
+    StartFromTemplate();
+    StartFromTemplate(StartFromTemplate const&);
     // NOLINTEND
 
 public:
@@ -46,9 +66,21 @@ public:
     // NOLINTBEGIN
     MCNAPI static ::std::add_lvalue_reference_t<char const[26]> BASE_SCREEN_ID();
 
+#if defined(LL_PLAT_A)
+    MCNAPI static ::std::add_lvalue_reference_t<char const[12]> HIDE_TOP_BAR_PARAMETER();
+#endif
+
     MCNAPI static ::std::add_lvalue_reference_t<char const[28]> LEGACY_ROUTE();
 
-    MCNAPI static ::std::add_lvalue_reference_t<char const[]> ROUTE();
+    MCNAPI static ::std::add_lvalue_reference_t<char const[21]> ROUTE();
+    // NOLINTEND
+
+public:
+    // constructor thunks
+    // NOLINTBEGIN
+#if defined(LL_PLAT_A)
+    MCNAPI void* $constructor(::ui::ScreenTechStackSelector const& screenTechStackSelector);
+#endif
     // NOLINTEND
 
 public:

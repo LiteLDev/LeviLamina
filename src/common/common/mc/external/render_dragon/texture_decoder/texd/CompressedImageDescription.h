@@ -13,13 +13,13 @@ struct CompressedImageDescription {
 public:
     // member variables
     // NOLINTBEGIN
-    ::ll::TypedStorage<4, 4, ::texd::ImageFormat>       imageFormat;
-    ::ll::TypedStorage<4, 4, ::texd::CompressionScheme> compressionScheme;
-    ::ll::TypedStorage<4, 4, ::texd::PixelFormat>       pixelFormat;
-    ::ll::TypedStorage<1, 1, bool>                      isLinear;
-    ::ll::TypedStorage<4, 4, uint>                      width;
-    ::ll::TypedStorage<4, 4, uint>                      height;
-    ::ll::TypedStorage<4, 4, uint>                      mipLevelCount;
+    ::texd::ImageFormat       imageFormat;
+    ::texd::CompressionScheme compressionScheme;
+    ::texd::PixelFormat       pixelFormat;
+    bool                      isLinear;
+    uint                      width;
+    uint                      height;
+    uint                      mipLevelCount;
     // NOLINTEND
 };
 

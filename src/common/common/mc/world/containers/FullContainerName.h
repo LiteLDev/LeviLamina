@@ -9,13 +9,13 @@ struct FullContainerName {
 public:
     // member variables
     // NOLINTBEGIN
-    ::ll::TypedStorage<1, 1, ::ContainerEnumName>   mName;
-    ::ll::TypedStorage<4, 8, ::std::optional<uint>> mDynamicId;
+    ::ContainerEnumName   mName;
+    ::std::optional<uint> mDynamicId;
     // NOLINTEND
 
 public:
     // member functions
     // NOLINTBEGIN
-    MCAPI ::std::string toString() const;
+    LL_PLATVAL_CA(MCAPI, MCNAPI)::std::string toString() const;
     // NOLINTEND
 };

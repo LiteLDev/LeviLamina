@@ -5,9 +5,9 @@
 namespace webrtc {
 
 enum class RtpPacketType : int {
-    KRtp     = 0,
-    KRtcp    = 1,
-    KUnknown = 2,
+    kRtp     = 0,
+    kRtcp    = 1,
+    kUnknown = 2,
 };
 
 }

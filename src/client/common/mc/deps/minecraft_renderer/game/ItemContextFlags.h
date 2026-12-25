@@ -3,7 +3,6 @@
 #include "mc/_HeaderOutputPredefine.h"
 
 enum class ItemContextFlags : uchar {
-    // bitfield representation
     None            = 0,
     FirstPersonPass = 1 << 0,
     WorldPass       = 1 << 1,

@@ -16,13 +16,13 @@ struct WorkComposterGoalDefinition : public ::SharedTypes::v1_26_10::WorkGoalDef
 public:
     // member variables
     // NOLINTBEGIN
-    ::ll::TypedStorage<4, 4, int>  mMinUseBlockDelay;
-    ::ll::TypedStorage<4, 4, int>  mMaxUseBlockDelay;
-    ::ll::TypedStorage<4, 4, int>  mMaxItemsPerUse;
-    ::ll::TypedStorage<4, 4, int>  mMaxBlockInteractions;
-    ::ll::TypedStorage<1, 1, bool> mCanFillComposter;
-    ::ll::TypedStorage<1, 1, bool> mCanEmptyComposter;
-    ::ll::TypedStorage<4, 4, int>  mMinItemCount;
+    int  mMinUseBlockDelay;
+    int  mMaxUseBlockDelay;
+    int  mMaxItemsPerUse;
+    int  mMaxBlockInteractions;
+    bool mCanFillComposter;
+    bool mCanEmptyComposter;
+    int  mMinItemCount;
     // NOLINTEND
 
 public:
@@ -40,7 +40,9 @@ public:
 public:
     // static variables
     // NOLINTBEGIN
-    MCNAPI static ::std::string_view const& NAME();
+#if !defined(LL_PLAT_A)
+    MCAPI static ::std::string_view const& NAME();
+#endif
     // NOLINTEND
 };
 

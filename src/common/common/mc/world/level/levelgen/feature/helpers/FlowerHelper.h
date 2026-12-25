@@ -15,6 +15,7 @@ class Random;
 // clang-format on
 
 namespace FlowerHelper {
+
 // functions
 // NOLINTBEGIN
 MCNAPI ::Block const&

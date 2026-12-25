@@ -18,13 +18,15 @@ class StringOptionQuery : public ::OreUI::QueryBase<::OreUI::StringOptionQuery> 
 public:
     // member variables
     // NOLINTBEGIN
-    ::ll::TypedStorage<8, 128, ::std::optional<::OreUI::OptionProperty<::std::string>>>          mValue;
-    ::ll::TypedStorage<8, 208, ::std::optional<::OreUI::Property<::std::string, ::std::string>>> mDefault;
+    ::std::optional<::OreUI::OptionProperty<::std::string>>          mValue;
+    ::std::optional<::OreUI::Property<::std::string, ::std::string>> mDefault;
     // NOLINTEND
 
 public:
-    // prevent constructor by default
-    StringOptionQuery();
+    // virtual functions
+    // NOLINTBEGIN
+    virtual ~StringOptionQuery() /*override*/ = default;
+    // NOLINTEND
 
 public:
     // member functions
@@ -33,9 +35,33 @@ public:
     // NOLINTEND
 
 public:
+    // prevent constructor by default
+    // NOLINTBEGIN
+    StringOptionQuery();
+    // NOLINTEND
+
+public:
     // constructor thunks
     // NOLINTBEGIN
-    MCNAPI void* $ctor(::OreUI::ClientDependencies const& client, ::std::string const& optionName);
+    MCNAPI void* $constructor(::OreUI::ClientDependencies const& client, ::std::string const& optionName);
+    // NOLINTEND
+
+public:
+    // destructor thunk
+    // NOLINTBEGIN
+#if defined(LL_PLAT_A)
+    MCNAPI void $destructor();
+#endif
+    // NOLINTEND
+
+public:
+    // vftables
+    // NOLINTBEGIN
+#if defined(LL_PLAT_A)
+    MCNAPI static void** $vftable();
+
+    MCNAPI static void** $vftableForPropertyObject();
+#endif
     // NOLINTEND
 };
 

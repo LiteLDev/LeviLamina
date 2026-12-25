@@ -12,6 +12,7 @@
 // auto generated forward declare list
 // clang-format off
 class BaseGameVersion;
+class CompoundTag;
 struct RecipeNetIdTag;
 // clang-format on
 
@@ -19,32 +20,30 @@ class MerchantRecipe {
 public:
     // member variables
     // NOLINTBEGIN
-    ::ll::TypedStorage<8, 128, ::ItemInstance> mBuyA;
-    ::ll::TypedStorage<8, 128, ::ItemInstance> mBuyB;
-    ::ll::TypedStorage<8, 128, ::ItemInstance> mSell;
-    ::ll::TypedStorage<4, 4, int>              mTier;
-    ::ll::TypedStorage<4, 4, int>              mUses;
-    ::ll::TypedStorage<4, 4, int>              mMaxUses;
-    ::ll::TypedStorage<4, 4, uint>             mTraderExp;
-    ::ll::TypedStorage<1, 1, bool>             mRewardExp;
-    ::ll::TypedStorage<4, 4, int>              mDemand;
-    ::ll::TypedStorage<4, 4, int>              mBuyCountA;
-    ::ll::TypedStorage<4, 4, int>              mBuyCountB;
-    ::ll::TypedStorage<4, 4, float>            mPriceMultiplierA;
-    ::ll::TypedStorage<4, 4, float>            mPriceMultiplierB;
-    ::ll::TypedStorage<4, 4, ::RecipeNetId>    mRecipeNetId;
+    ::ItemInstance mBuyA;
+    ::ItemInstance mBuyB;
+    ::ItemInstance mSell;
+    int            mTier;
+    int            mUses;
+    int            mMaxUses;
+    uint           mTraderExp;
+    bool           mRewardExp;
+    int            mDemand;
+    int            mBuyCountA;
+    int            mBuyCountB;
+    float          mPriceMultiplierA;
+    float          mPriceMultiplierB;
+    ::RecipeNetId  mRecipeNetId;
     // NOLINTEND
-
-public:
-    // prevent constructor by default
-    MerchantRecipe();
 
 public:
     // member functions
     // NOLINTBEGIN
-    MCAPI MerchantRecipe(::ItemInstance const& buy, ::ItemInstance const& sell);
+    LL_PLATVAL_CA(MCAPI, MCNAPI) MerchantRecipe(::ItemInstance const& buy, ::ItemInstance const& sell);
 
-    MCAPI MerchantRecipe(::ItemInstance const& buyA, ::ItemInstance const& buyB, ::ItemInstance const& sell);
+    LL_PLATVAL_CA(MCAPI, MCNAPI) MerchantRecipe(::ItemInstance const& buyA, ::ItemInstance const& buyB, ::ItemInstance const& sell);
+
+    LL_PLATVAL_CA(MCAPI, MCNAPI) ~MerchantRecipe();
 
     MCNAPI void calculateDemandPrices(
         int               minorPositiveGossip,
@@ -55,24 +54,85 @@ public:
         ::BaseGameVersion baseGameVersion
     );
 
+#if defined(LL_PLAT_A)
+    MCNAPI void calculateDemandPricesDefaults();
+
+    MCNAPI int getBaseCountA() const;
+
+    MCNAPI int getBaseCountB() const;
+
+    MCNAPI ::ItemInstance const& getBuyBItem() const;
+
+    MCNAPI int getDemand() const;
+
+    MCNAPI int getMaxUses() const;
+
+    MCNAPI ::RecipeNetId const& getNetId() const;
+
+    MCNAPI ::ItemInstance const& getSellItem() const;
+
+    MCNAPI int getTier() const;
+
+    MCNAPI uint getTraderExp() const;
+
+    MCNAPI int getUses() const;
+
+    MCNAPI bool hasSecondaryBuyItem() const;
+
+    MCNAPI void increaseMaxUses(int amount);
+
+    MCNAPI void increaseUses(int count);
+
+    MCNAPI void init(::ItemInstance const& buyA, ::ItemInstance const& buyB, ::ItemInstance const& sell);
+
+    MCNAPI bool isOutOfUses() const;
+#endif
+
     MCNAPI bool isSame(::MerchantRecipe const& lhs) const;
 
     MCNAPI void legacyCalculateDemandPrices(int lowTierDiscount, int highTierDiscount);
 
-    MCAPI ~MerchantRecipe();
+#if defined(LL_PLAT_A)
+    MCNAPI void setDemand(int demand);
+
+    MCNAPI void setMaxUses(int maxUses);
+
+    MCNAPI void setPriceMultiplierA(float priceMultiplier);
+
+    MCNAPI void setPriceMultiplierB(float priceMultiplier);
+
+    MCNAPI void setRewardExp(bool rewardExp);
+
+    MCNAPI void setTier(int tier);
+
+    MCNAPI void setTraderExp(uint traderExp);
+
+    MCNAPI void setUses(int uses);
+
+    MCNAPI bool shouldRewardExp() const;
+#endif
+    // NOLINTEND
+
+public:
+    // special member functions without symbols
+    // NOLINTBEGIN
+    MerchantRecipe() = default;
+
+    explicit MerchantRecipe(::CompoundTag const*);
     // NOLINTEND
 
 public:
     // constructor thunks
     // NOLINTBEGIN
-    MCAPI void* $ctor(::ItemInstance const& buy, ::ItemInstance const& sell);
+    LL_PLATVAL_CA(MCAPI, MCNAPI) void* $constructor(::ItemInstance const& buy, ::ItemInstance const& sell);
 
-    MCAPI void* $ctor(::ItemInstance const& buyA, ::ItemInstance const& buyB, ::ItemInstance const& sell);
+    LL_PLATVAL_CA(MCAPI, MCNAPI)
+    void* $constructor(::ItemInstance const& buyA, ::ItemInstance const& buyB, ::ItemInstance const& sell);
     // NOLINTEND
 
 public:
     // destructor thunk
     // NOLINTBEGIN
-    MCAPI void $dtor();
+    LL_PLATVAL_CA(MCAPI, MCNAPI) void $destructor();
     // NOLINTEND
 };

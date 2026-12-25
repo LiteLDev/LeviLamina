@@ -11,12 +11,13 @@
 // clang-format off
 class Actor;
 class BlockPos;
+class CameraCallbacks;
 class CompoundTag;
+class Item;
 class ItemStack;
 class Player;
 class Vec3;
 namespace Json { class Value; }
-class CameraCallbacks;
 // clang-format on
 
 class CameraItemComponentLegacy : public ::ICameraItemComponent {
@@ -28,29 +29,31 @@ public:
         Use   = 2,
     };
 
+#if !defined(LL_PLAT_A)
     using PlaceCallback = ::std::function<void(::Vec3 const&, ::Player&)>;
 
     using UseCallback = ::std::function<void(::Player&)>;
+#endif
 
 public:
     // member variables
     // NOLINTBEGIN
-    ::ll::TypedStorage<4, 4, float>              mBlackBarsDuration;
-    ::ll::TypedStorage<4, 4, float>              mBlackBarsScreenRatio;
-    ::ll::TypedStorage<4, 4, float>              mShutterScreenRatio;
-    ::ll::TypedStorage<4, 4, float>              mShutterDuration;
-    ::ll::TypedStorage<4, 4, float>              mPictureDuration;
-    ::ll::TypedStorage<4, 4, float>              mSlideAwayDuration;
-    ::ll::TypedStorage<1, 1, bool>               mPlacingTripod;
-    ::ll::TypedStorage<8, 8, uint64>             mPlacingTripodClientTick;
-    ::ll::TypedStorage<8, 8, uint64>             mPlacingTripodServerTick;
-    ::ll::TypedStorage<8, 8, ::CameraCallbacks*> mCallbacks;
+    float              mBlackBarsDuration;
+    float              mBlackBarsScreenRatio;
+    float              mShutterScreenRatio;
+    float              mShutterDuration;
+    float              mPictureDuration;
+    float              mSlideAwayDuration;
+    bool               mPlacingTripod;
+    uint64             mPlacingTripodClientTick;
+    uint64             mPlacingTripodServerTick;
+    ::CameraCallbacks* mCallbacks;
     // NOLINTEND
 
 public:
     // virtual functions
     // NOLINTBEGIN
-    virtual ~CameraItemComponentLegacy() /*override*/ = default;
+    virtual ~CameraItemComponentLegacy() /*override*/;
 
     virtual void takePictureNow(::Player& player, ::Actor* camera, ::Actor* target) /*override*/;
 
@@ -88,18 +91,64 @@ public:
 public:
     // member functions
     // NOLINTBEGIN
+#if defined(LL_PLAT_A)
+    MCNAPI explicit CameraItemComponentLegacy(::Item& owner);
+#endif
+
     MCNAPI ::std::unique_ptr<::CompoundTag> buildNetworkTag() const;
 
     MCNAPI bool init(::Json::Value const& data, ::MolangVersion);
+
+#if defined(LL_PLAT_A)
+    MCNAPI ::CameraItemComponentLegacy::UseAction _tryPlace(
+        ::ItemStack const& instance,
+        ::Actor&           actor,
+        ::BlockPos const&  blockPos,
+        uchar              face,
+        ::Vec3&            spawnPos
+    ) const;
+#endif
+    // NOLINTEND
+
+public:
+    // special member functions without symbols
+    // NOLINTBEGIN
+#if !defined(LL_PLAT_A)
+    explicit CameraItemComponentLegacy(::Item& owner);
+#endif
+    // NOLINTEND
+
+public:
+    // prevent constructor by default
+    // NOLINTBEGIN
+    CameraItemComponentLegacy();
     // NOLINTEND
 
 public:
     // static functions
     // NOLINTBEGIN
+#if !defined(LL_PLAT_A)
     MCNAPI static ::CameraItemComponentLegacy::UseAction
     _tryPlace(::ItemStack const& instance, ::Actor& actor, ::BlockPos const& blockPos, uchar face, ::Vec3& spawnPos);
+#endif
 
     MCNAPI static ::Json::Value initializeFromNetwork(::CompoundTag const& tag);
+    // NOLINTEND
+
+public:
+    // constructor thunks
+    // NOLINTBEGIN
+#if defined(LL_PLAT_A)
+    MCNAPI void* $constructor(::Item& owner);
+#endif
+    // NOLINTEND
+
+public:
+    // destructor thunk
+    // NOLINTBEGIN
+#if defined(LL_PLAT_A)
+    MCNAPI void $destructor();
+#endif
     // NOLINTEND
 
 public:
@@ -135,8 +184,6 @@ public:
     MCNAPI float $slideAwayDuration() const;
 
     MCNAPI void $registerCallbacks(::CameraCallbacks* callbacks);
-
-
     // NOLINTEND
 
 public:

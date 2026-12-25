@@ -8,29 +8,31 @@ class SimulcastDescription {
 public:
     // member variables
     // NOLINTBEGIN
-    ::ll::UntypedStorage<8, 24> mUnkd466b0;
-    ::ll::UntypedStorage<8, 24> mUnk6ef00b;
+    ::ll::UntypedStorage<8, 24> mUnk5a47c0;
+    ::ll::UntypedStorage<8, 24> mUnk797616;
     // NOLINTEND
-
-public:
-    // prevent constructor by default
-    SimulcastDescription(SimulcastDescription const&);
-    SimulcastDescription();
 
 public:
     // member functions
     // NOLINTBEGIN
+    MCNAPI ~SimulcastDescription();
+
     MCNAPI bool empty() const;
 
     MCNAPI ::webrtc::SimulcastDescription& operator=(::webrtc::SimulcastDescription const&);
+    // NOLINTEND
 
-    MCNAPI ~SimulcastDescription();
+public:
+    // prevent constructor by default
+    // NOLINTBEGIN
+    SimulcastDescription();
+    SimulcastDescription(SimulcastDescription const&);
     // NOLINTEND
 
 public:
     // destructor thunk
     // NOLINTBEGIN
-    MCNAPI void $dtor();
+    MCNAPI void $destructor();
     // NOLINTEND
 };
 

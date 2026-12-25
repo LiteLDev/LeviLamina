@@ -2,4 +2,19 @@
 
 #include "mc/_HeaderOutputPredefine.h"
 
-class MobTravelUpdateSpeedsSystem {};
+// auto generated forward declare list
+// clang-format off
+#if defined(LL_PLAT_A)
+struct TickingSystemWithInfo;
+#endif
+// clang-format on
+
+class MobTravelUpdateSpeedsSystem {
+public:
+    // static functions
+    // NOLINTBEGIN
+#if defined(LL_PLAT_A)
+    MCNAPI static ::TickingSystemWithInfo createMobTravelUpdateSpeedsSystem();
+#endif
+    // NOLINTEND
+};

@@ -22,17 +22,11 @@ class FixedBiomeSource : public ::BiomeSource {
 public:
     // member variables
     // NOLINTBEGIN
-    ::ll::TypedStorage<8, 8, ::Biome const&> mFixedBiome;
+    ::Biome const& mFixedBiome;
     // NOLINTEND
 
 public:
     explicit FixedBiomeSource(Biome const& biome) : mFixedBiome(biome) {}
-
-public:
-    // prevent constructor by default
-    FixedBiomeSource& operator=(FixedBiomeSource const&);
-    FixedBiomeSource(FixedBiomeSource const&);
-    FixedBiomeSource();
 
 public:
     // virtual functions
@@ -40,7 +34,13 @@ public:
     virtual void fillBiomes(::LevelChunk& levelChunk, ::ChunkLocalNoiseCache const* chunkLocalNoiseCache) const
         /*override*/;
 
+#if !defined(LL_PLAT_A)
     virtual bool containsOnly(int, int, int, int, ::gsl::span<::BiomeIdType const> allowed) const /*override*/;
+#endif
+
+#if defined(LL_PLAT_A)
+    virtual bool containsOnly(int, int, int, int, ::gsl::span<::BiomeIdType const> allowed) const /*override*/;
+#endif
 
     virtual ::BiomeArea getBiomeArea(::BoundingBox const& area, uint scale) const /*override*/;
 
@@ -54,29 +54,55 @@ public:
     virtual ::BiomeSourceType const getType() const /*override*/;
 
     virtual ::Biome const* _getBiome(::GetBiomeOptions const&) const /*override*/;
+
+    virtual ~FixedBiomeSource() /*override*/ = default;
+    // NOLINTEND
+
+public:
+public:
+    // prevent constructor by default
+    // NOLINTBEGIN
+    FixedBiomeSource& operator=(FixedBiomeSource const&);
+    FixedBiomeSource();
+    FixedBiomeSource(FixedBiomeSource const&);
+    // NOLINTEND
+
+public:
+    // constructor thunks
+    // NOLINTBEGIN
+#if defined(LL_PLAT_A)
+    MCNAPI void* $constructor(::Biome const& fixedBiome);
+#endif
     // NOLINTEND
 
 public:
     // virtual function thunks
     // NOLINTBEGIN
-    MCAPI void $fillBiomes(::LevelChunk& levelChunk, ::ChunkLocalNoiseCache const* chunkLocalNoiseCache) const;
+    LL_PLATVAL_CA(MCAPI, MCNAPI)
+    void $fillBiomes(::LevelChunk& levelChunk, ::ChunkLocalNoiseCache const* chunkLocalNoiseCache) const;
 
+#if !defined(LL_PLAT_A)
     MCAPI bool $containsOnly(int, int, int, int, ::gsl::span<::BiomeIdType const> allowed) const;
+#endif
 
-    MCAPI ::BiomeArea $getBiomeArea(::BoundingBox const& area, uint scale) const;
+#if defined(LL_PLAT_A)
+    MCNAPI bool $containsOnly(int, int, int, int, ::gsl::span<::BiomeIdType const> allowed) const;
+#endif
 
-    MCAPI ::BiomeArea
-    $getBiomeArea(::BoundingBox const& area, uint scale, ::GetBiomeOptions const& getBiomeOptions) const;
+    LL_PLATVAL_CA(MCAPI, MCNAPI)::BiomeArea $getBiomeArea(::BoundingBox const& area, uint scale) const;
 
-    MCAPI bool $hasBiomeById(::BiomeIdType id) const;
+    LL_PLATVAL_CA(
+        MCAPI,
+        MCNAPI
+    )::BiomeArea $getBiomeArea(::BoundingBox const& area, uint scale, ::GetBiomeOptions const& getBiomeOptions) const;
 
-    MCAPI bool $hasBiomeByNameHash(::BiomeHashType hash) const;
+    LL_PLATVAL_CA(MCAPI, MCNAPI) bool $hasBiomeById(::BiomeIdType id) const;
 
-    MCFOLD ::BiomeSourceType const $getType() const;
+    LL_PLATVAL_CA(MCAPI, MCNAPI) bool $hasBiomeByNameHash(::BiomeHashType hash) const;
 
-    MCFOLD ::Biome const* $_getBiome(::GetBiomeOptions const&) const;
+    LL_PLATVAL_CA(MCFOLD, MCNAPI)::BiomeSourceType const $getType() const;
 
-
+    LL_PLATVAL_CA(MCFOLD, MCNAPI)::Biome const* $_getBiome(::GetBiomeOptions const&) const;
     // NOLINTEND
 
 public:

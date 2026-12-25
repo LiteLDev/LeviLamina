@@ -8,15 +8,11 @@ struct NetworkControlUpdate {
 public:
     // member variables
     // NOLINTBEGIN
-    ::ll::UntypedStorage<8, 16> mUnk208d94;
-    ::ll::UntypedStorage<8, 40> mUnk295a0a;
-    ::ll::UntypedStorage<8, 24> mUnk499625;
-    ::ll::UntypedStorage<8, 72> mUnk8ca302;
+    ::ll::UntypedStorage<8, 16> mUnk35b185;
+    ::ll::UntypedStorage<8, 40> mUnkca7ed9;
+    ::ll::UntypedStorage<8, 24> mUnkcaa766;
+    ::ll::UntypedStorage<8, 72> mUnk40e609;
     // NOLINTEND
-
-public:
-    // prevent constructor by default
-    NetworkControlUpdate& operator=(NetworkControlUpdate const&);
 
 public:
     // member functions
@@ -29,17 +25,23 @@ public:
     // NOLINTEND
 
 public:
+    // prevent constructor by default
+    // NOLINTBEGIN
+    NetworkControlUpdate& operator=(NetworkControlUpdate const&);
+    // NOLINTEND
+
+public:
     // constructor thunks
     // NOLINTBEGIN
-    MCNAPI void* $ctor();
+    MCNAPI void* $constructor();
 
-    MCNAPI void* $ctor(::webrtc::NetworkControlUpdate const&);
+    MCNAPI void* $constructor(::webrtc::NetworkControlUpdate const&);
     // NOLINTEND
 
 public:
     // destructor thunk
     // NOLINTBEGIN
-    MCNAPI void $dtor();
+    MCNAPI void $destructor();
     // NOLINTEND
 };
 

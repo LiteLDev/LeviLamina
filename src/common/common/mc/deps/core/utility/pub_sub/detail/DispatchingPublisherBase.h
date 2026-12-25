@@ -5,10 +5,20 @@
 
 namespace Bedrock::PubSub::Detail {
 
+template <typename T, typename = void>
+struct SubscriptionBodyReturnType {
+    using type = void;
+};
+
+template <typename T>
+struct SubscriptionBodyReturnType<T, std::void_t<typename T::ReturnType>> {
+    using type = typename T::ReturnType;
+};
+
 template <typename ThreadingModel, typename SubscriptionBody>
 class DispatchingPublisherBase : public ThreadingPublisherBase<ThreadingModel> {
 public:
-    using ReturnType = SubscriptionBody::ReturnType;
+    using ReturnType = typename SubscriptionBodyReturnType<SubscriptionBody>::type;
 
     template <typename... Args>
     MCAPI void dispatch() const;

@@ -26,16 +26,12 @@ class VirtualCommandOrigin : public ::CommandOrigin {
 public:
     // member variables
     // NOLINTBEGIN
-    ::ll::TypedStorage<4, 12, ::Vec3>                            mPos;
-    ::ll::TypedStorage<8, 8, ::std::unique_ptr<::CommandOrigin>> mOrigin;
-    ::ll::TypedStorage<8, 8, ::std::unique_ptr<::CommandOrigin>> mOutputReceiver;
-    ::ll::TypedStorage<4, 16, ::CommandPositionFloat>            mCommandPosition;
-    ::ll::TypedStorage<4, 4, int>                                mVersion;
+    ::Vec3                             mPos;
+    ::std::unique_ptr<::CommandOrigin> mOrigin;
+    ::std::unique_ptr<::CommandOrigin> mOutputReceiver;
+    ::CommandPositionFloat             mCommandPosition;
+    int                                mVersion;
     // NOLINTEND
-
-public:
-    // prevent constructor by default
-    VirtualCommandOrigin();
 
 public:
     // virtual functions
@@ -88,6 +84,8 @@ public:
     virtual ::CompoundTag serialize() const /*override*/;
 
     virtual bool isValid() const /*override*/;
+
+    virtual ~VirtualCommandOrigin() /*override*/ = default;
     // NOLINTEND
 
 public:
@@ -113,31 +111,49 @@ public:
         ::CommandPositionFloat const&      commandPosition,
         int                                version
     );
+
+#if defined(LL_PLAT_A)
+    MCNAPI ::CommandOrigin* getOrigin() const;
+#endif
+    // NOLINTEND
+
+public:
+    // prevent constructor by default
+    // NOLINTBEGIN
+    VirtualCommandOrigin();
     // NOLINTEND
 
 public:
     // constructor thunks
     // NOLINTBEGIN
-    MCNAPI void* $ctor(
+    MCNAPI void* $constructor(
         ::CommandOrigin const&        outputReceiver,
         ::Actor&                      entity,
         ::CommandPositionFloat const& commandPosition,
         int                           version
     );
 
-    MCNAPI void* $ctor(
+    MCNAPI void* $constructor(
         ::CommandOrigin const&        outputReceiver,
         ::CommandOrigin const&        source,
         ::CommandPositionFloat const& commandPosition,
         int                           version
     );
 
-    MCNAPI void* $ctor(
+    MCNAPI void* $constructor(
         ::std::unique_ptr<::CommandOrigin> outputReceiver,
         ::std::unique_ptr<::CommandOrigin> source,
         ::CommandPositionFloat const&      commandPosition,
         int                                version
     );
+    // NOLINTEND
+
+public:
+    // destructor thunk
+    // NOLINTBEGIN
+#if defined(LL_PLAT_A)
+    MCNAPI void $destructor();
+#endif
     // NOLINTEND
 
 public:
@@ -190,8 +206,6 @@ public:
     MCNAPI ::CompoundTag $serialize() const;
 
     MCNAPI bool $isValid() const;
-
-
     // NOLINTEND
 
 public:

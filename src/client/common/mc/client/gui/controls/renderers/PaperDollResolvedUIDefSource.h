@@ -14,14 +14,8 @@ class PaperDollResolvedUIDefSource : public ::IPaperDollUIDefSource {
 public:
     // member variables
     // NOLINTBEGIN
-    ::ll::TypedStorage<8, 8, ::UIResolvedDef const&> mDef;
+    ::UIResolvedDef const& mDef;
     // NOLINTEND
-
-public:
-    // prevent constructor by default
-    PaperDollResolvedUIDefSource& operator=(PaperDollResolvedUIDefSource const&);
-    PaperDollResolvedUIDefSource(PaperDollResolvedUIDefSource const&);
-    PaperDollResolvedUIDefSource();
 
 public:
     // virtual functions
@@ -33,6 +27,40 @@ public:
     virtual ::std::string getAsString(::std::string_view key, ::std::string_view defaultValue) const /*override*/;
 
     virtual void markUnused(::std::string_view key) const /*override*/;
+
+    virtual ~PaperDollResolvedUIDefSource() /*override*/ = default;
+    // NOLINTEND
+
+public:
+    // member functions
+    // NOLINTBEGIN
+#if defined(LL_PLAT_A)
+    MCNAPI explicit PaperDollResolvedUIDefSource(::UIResolvedDef const& def);
+#endif
+    // NOLINTEND
+
+public:
+    // special member functions without symbols
+    // NOLINTBEGIN
+#if defined(LL_PLAT_C)
+    explicit PaperDollResolvedUIDefSource(::UIResolvedDef const& def);
+#endif
+    // NOLINTEND
+
+public:
+    // prevent constructor by default
+    // NOLINTBEGIN
+    PaperDollResolvedUIDefSource& operator=(PaperDollResolvedUIDefSource const&);
+    PaperDollResolvedUIDefSource();
+    PaperDollResolvedUIDefSource(PaperDollResolvedUIDefSource const&);
+    // NOLINTEND
+
+public:
+    // constructor thunks
+    // NOLINTBEGIN
+#if defined(LL_PLAT_A)
+    MCNAPI void* $constructor(::UIResolvedDef const& def);
+#endif
     // NOLINTEND
 
 public:

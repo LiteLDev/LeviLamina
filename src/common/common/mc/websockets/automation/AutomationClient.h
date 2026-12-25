@@ -9,16 +9,21 @@
 
 // auto generated forward declare list
 // clang-format off
+class ActivationUri;
+#if defined(LL_PLAT_A)
+class CommandOrigin;
+#endif
 class IMinecraftApp;
 namespace Automation { class AutomationSession; }
+#if !defined(LL_PLAT_A)
 namespace CodeBuilder { class GameContext; }
+#endif
 namespace CodeBuilder { struct AgentMessage; }
 namespace CodeBuilder { struct ChatMessage; }
 namespace CodeBuilder { struct CommandMessage; }
 namespace CodeBuilder { struct CommandRequest; }
 namespace CodeBuilder { struct ErrorMessage; }
 namespace CodeBuilder { struct EventMessage; }
-class ActivationUri;
 // clang-format on
 
 namespace Automation {
@@ -27,31 +32,25 @@ class AutomationClient : public ::CodeBuilder::IClient, public ::UriListener, pu
 public:
     // member variables
     // NOLINTBEGIN
-    ::ll::UntypedStorage<8, 8>  mUnkd8f49d;
-    ::ll::UntypedStorage<8, 8>  mUnk133ab6;
-    ::ll::UntypedStorage<8, 8>  mUnk9e65e2;
-    ::ll::UntypedStorage<4, 4>  mUnkde21bd;
-    ::ll::UntypedStorage<1, 1>  mUnkc2550d;
-    ::ll::UntypedStorage<1, 1>  mUnkda283b;
-    ::ll::UntypedStorage<4, 4>  mUnk94c7c4;
-    ::ll::UntypedStorage<1, 1>  mUnk60f2b9;
-    ::ll::UntypedStorage<8, 24> mUnka70ea8;
-    ::ll::UntypedStorage<8, 16> mUnk731e86;
-    ::ll::UntypedStorage<8, 64> mUnk95cff7;
-    ::ll::UntypedStorage<8, 80> mUnk53c64c;
-    ::ll::UntypedStorage<8, 16> mUnk3a88e5;
+    ::ll::UntypedStorage<8, 8>                                       mUnk85075c;
+    ::ll::UntypedStorage<8, 8>                                       mUnk133ab6;
+    ::ll::UntypedStorage<8, 8>                                       mUnk9e65e2;
+    ::ll::UntypedStorage<4, 4>                                       mUnkbdc444;
+    ::ll::UntypedStorage<1, 1>                                       mUnkc2550d;
+    ::ll::UntypedStorage<1, 1>                                       mUnkda283b;
+    ::ll::UntypedStorage<4, 4>                                       mUnkdc7281;
+    ::ll::UntypedStorage<1, 1>                                       mUnk60f2b9;
+    ::ll::UntypedStorage<8, 24>                                      mUnk10ac0b;
+    ::ll::UntypedStorage<8, 16>                                      mUnkbf9807;
+    ::ll::UntypedStorage<8, LL_PLATVAL_CA(64, 40)>                   mUnkd855f1;
+    ::ll::UntypedStorage<LL_PLATVAL_CA(8, 4), LL_PLATVAL_CA(80, 40)> mUnk6ee977;
+    ::ll::UntypedStorage<8, 16>                                      mUnk32dfe5;
     // NOLINTEND
-
-public:
-    // prevent constructor by default
-    AutomationClient& operator=(AutomationClient const&);
-    AutomationClient(AutomationClient const&);
-    AutomationClient();
 
 public:
     // virtual functions
     // NOLINTBEGIN
-    virtual ~AutomationClient() /*override*/ = default;
+    virtual ~AutomationClient() /*override*/;
 
     virtual void onUri(::ActivationUri const& uri) /*override*/;
 
@@ -87,13 +86,45 @@ public:
 
     MCNAPI ::std::shared_ptr<::Automation::AutomationSession> getDefaultSession();
 
+#if !defined(LL_PLAT_A)
     MCNAPI ::std::shared_ptr<::CodeBuilder::GameContext> getGameContext() const;
+#endif
+
+#if defined(LL_PLAT_A)
+    MCNAPI ::std::shared_ptr<::Automation::AutomationSession> getSessionForCommand(::CommandOrigin const& origin);
+
+    MCNAPI bool isReady();
+
+    MCNAPI bool isReadyForInGameCommands();
+
+    MCNAPI bool isWebsocketsEnabled() const;
+
+    MCNAPI void setRequireEncryption(bool isEncryptionRequired);
+
+    MCNAPI void setWebsocketsEnabled(bool enabled);
+#endif
+    // NOLINTEND
+
+public:
+    // prevent constructor by default
+    // NOLINTBEGIN
+    AutomationClient& operator=(AutomationClient const&);
+    AutomationClient();
+    AutomationClient(AutomationClient const&);
     // NOLINTEND
 
 public:
     // constructor thunks
     // NOLINTBEGIN
-    MCNAPI void* $ctor(::IMinecraftApp& minecraft);
+    MCNAPI void* $constructor(::IMinecraftApp& minecraft);
+    // NOLINTEND
+
+public:
+    // destructor thunk
+    // NOLINTBEGIN
+#if defined(LL_PLAT_A)
+    MCNAPI void $destructor();
+#endif
     // NOLINTEND
 
 public:
@@ -118,8 +149,24 @@ public:
     MCNAPI void $onLevelDestruction(::std::string const&);
 
     MCNAPI void $playerListChanged();
+    // NOLINTEND
 
+public:
+    // vftables
+    // NOLINTBEGIN
+#if defined(LL_PLAT_S)
+    MCNAPI static void** $vftableForIClient();
+#endif
 
+#if !defined(LL_PLAT_C)
+    MCNAPI static void** $vftableForLevelListener();
+
+    MCNAPI static void** $vftableForUriListener();
+#endif
+
+#if defined(LL_PLAT_A)
+    MCNAPI static void** $vftable();
+#endif
     // NOLINTEND
 };
 

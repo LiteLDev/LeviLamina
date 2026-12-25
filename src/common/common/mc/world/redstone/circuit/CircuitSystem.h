@@ -10,6 +10,9 @@
 class BaseCircuitComponent;
 class BlockPos;
 class BlockSource;
+#if defined(LL_PLAT_A)
+class ChunkPos;
+#endif
 // clang-format on
 
 class CircuitSystem {
@@ -25,22 +28,34 @@ public:
 public:
     // member variables
     // NOLINTBEGIN
-    ::ll::TypedStorage<1, 1, bool>                                                mLockGraph;
-    ::ll::TypedStorage<8, 408, ::CircuitSceneGraph>                               mSceneGraph;
-    ::ll::TypedStorage<8, 24, ::std::vector<::CircuitSystem::LevelChunkTracking>> mAddedLevelChunk;
-    ::ll::TypedStorage<1, 1, bool>                                                mHasBeenEvaluated;
+    bool                                               mLockGraph;
+    ::CircuitSceneGraph                                mSceneGraph;
+    ::std::vector<::CircuitSystem::LevelChunkTracking> mAddedLevelChunk;
+    bool                                               mHasBeenEvaluated;
     // NOLINTEND
 
 public:
     // member functions
     // NOLINTBEGIN
+#if defined(LL_PLAT_A)
+    MCNAPI CircuitSystem();
+#endif
+
     MCNAPI ::BaseCircuitComponent*
     createComponent(::BlockPos const& pos, uchar direction, ::std::unique_ptr<::BaseCircuitComponent> newComponent);
 
-    MCAPI void evaluate(::BlockSource* region);
+    LL_PLATVAL_CA(MCAPI, MCNAPI) void evaluate(::BlockSource* region);
 
-#ifdef LL_PLAT_C
+#if defined(LL_PLAT_C)
     MCNAPI void evaluateComponents(bool bOnlyProducers);
+#endif
+
+#if defined(LL_PLAT_A)
+    MCNAPI int getStrength(::BlockPos const& pos);
+
+    MCNAPI void invalidatePos(::BlockPos const& pos);
+
+    MCNAPI bool isAvailableAt(::BlockPos const& pos);
 #endif
 
     MCNAPI bool isConnectionAllowed(
@@ -51,8 +66,34 @@ public:
         bool                    speculativeConnection
     );
 
-    MCAPI void setStrength(::BlockPos const& pos, int strength);
+#if defined(LL_PLAT_A)
+    MCNAPI void preSetupPoweredBlocks(::ChunkPos const& chunkPos);
 
-    MCAPI void updateBlocks(::BlockSource& region, ::BlockPos const& chunkPos);
+    MCNAPI void removeComponents(::BlockPos const& pos);
+#endif
+
+    LL_PLATVAL_CA(MCAPI, MCNAPI) void setStrength(::BlockPos const& pos, int strength);
+
+    LL_PLATVAL_CA(MCAPI, MCNAPI) void updateBlocks(::BlockSource& region, ::BlockPos const& chunkPos);
+
+#if defined(LL_PLAT_A)
+    MCNAPI void updateDependencies(::BlockSource* region);
+#endif
+    // NOLINTEND
+
+public:
+    // special member functions without symbols
+    // NOLINTBEGIN
+#if !defined(LL_PLAT_A)
+    CircuitSystem() = default;
+#endif
+    // NOLINTEND
+
+public:
+    // constructor thunks
+    // NOLINTBEGIN
+#if defined(LL_PLAT_A)
+    MCNAPI void* $constructor();
+#endif
     // NOLINTEND
 };

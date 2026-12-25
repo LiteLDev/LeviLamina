@@ -26,17 +26,13 @@ class MinecartBlockCommandOrigin : public ::BlockCommandOrigin {
 public:
     // member variables
     // NOLINTBEGIN
-    ::ll::TypedStorage<8, 8, ::ActorUniqueID> mMinecartEntityID;
+    ::ActorUniqueID mMinecartEntityID;
     // NOLINTEND
-
-public:
-    // prevent constructor by default
-    MinecartBlockCommandOrigin();
 
 public:
     // virtual functions
     // NOLINTBEGIN
-    virtual ~MinecartBlockCommandOrigin() /*override*/ = default;
+    virtual ~MinecartBlockCommandOrigin() /*override*/;
 
     virtual ::BlockPos getBlockPosition() const /*override*/;
 
@@ -66,6 +62,7 @@ public:
     // NOLINTBEGIN
     MCNAPI MinecartBlockCommandOrigin(::BlockSource& region, ::ActorUniqueID const& minecartId);
 
+#if !defined(LL_PLAT_A)
     MCNAPI MinecartBlockCommandOrigin(
         ::Level&               level,
         ::DimensionType        dimensionType,
@@ -73,20 +70,43 @@ public:
         ::BlockPos const&      pos,
         ::ActorUniqueID const& minecartId
     );
+#endif
     // NOLINTEND
 
 public:
-    // constructor thunks
+    // special member functions without symbols
     // NOLINTBEGIN
-    MCNAPI void* $ctor(::BlockSource& region, ::ActorUniqueID const& minecartId);
-
-    MCNAPI void* $ctor(
+#if defined(LL_PLAT_A)
+    MinecartBlockCommandOrigin(
         ::Level&               level,
         ::DimensionType        dimensionType,
         ::std::string const&   name,
         ::BlockPos const&      pos,
         ::ActorUniqueID const& minecartId
     );
+#endif
+    // NOLINTEND
+
+public:
+    // prevent constructor by default
+    // NOLINTBEGIN
+    MinecartBlockCommandOrigin();
+    // NOLINTEND
+
+public:
+    // constructor thunks
+    // NOLINTBEGIN
+    MCNAPI void* $constructor(::BlockSource& region, ::ActorUniqueID const& minecartId);
+
+#if !defined(LL_PLAT_A)
+    MCNAPI void* $constructor(
+        ::Level&               level,
+        ::DimensionType        dimensionType,
+        ::std::string const&   name,
+        ::BlockPos const&      pos,
+        ::ActorUniqueID const& minecartId
+    );
+#endif
     // NOLINTEND
 
 public:
@@ -113,7 +133,13 @@ public:
     MCNAPI ::CommandBlockActor* $_getBlockEntity(::BlockSource& region) const;
 
     MCNAPI ::BaseCommandBlock* $_getBaseCommandBlock(::BlockSource& region) const;
+    // NOLINTEND
 
-
+public:
+    // vftables
+    // NOLINTBEGIN
+#if defined(LL_PLAT_A)
+    MCNAPI static void** $vftable();
+#endif
     // NOLINTEND
 };

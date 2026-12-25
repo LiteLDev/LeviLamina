@@ -4,9 +4,9 @@
 
 namespace NetherNet {
 
-enum class ESendType : int {
-    ESendTypeUnreliable = 0,
-    ESendTypeReliable   = 1,
+enum class ESendType : LL_PLATVAL_CA(int, uint){
+    eSendTypeUnreliable = 0,
+    eSendTypeReliable   = 1,
 };
 
 }

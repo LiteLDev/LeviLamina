@@ -3,8 +3,12 @@
 #include "mc/_HeaderOutputPredefine.h"
 
 // auto generated inclusion list
-#include "mc/external/webrtc/BufferT.h"
 #include "mc/external/webrtc/ByteBufferWriterT.h"
+
+// auto generated forward declare list
+// clang-format off
+namespace webrtc { template <typename T0, bool T1> class BufferT; }
+// clang-format on
 
 namespace webrtc {
 
@@ -16,21 +20,33 @@ public:
 
     MCNAPI ByteBufferWriter(uchar const* bytes, uint64 len);
 
+#if !defined(LL_PLAT_A)
     MCNAPI ~ByteBufferWriter();
+#endif
+    // NOLINTEND
+
+public:
+    // special member functions without symbols
+    // NOLINTBEGIN
+    ByteBufferWriter(::webrtc::ByteBufferWriter const&) = default;
+
+    ::webrtc::ByteBufferWriter& operator=(::webrtc::ByteBufferWriter const&) = default;
     // NOLINTEND
 
 public:
     // constructor thunks
     // NOLINTBEGIN
-    MCNAPI void* $ctor();
+    MCNAPI void* $constructor();
 
-    MCNAPI void* $ctor(uchar const* bytes, uint64 len);
+    MCNAPI void* $constructor(uchar const* bytes, uint64 len);
     // NOLINTEND
 
 public:
     // destructor thunk
     // NOLINTBEGIN
-    MCNAPI void $dtor();
+#if !defined(LL_PLAT_A)
+    MCNAPI void $destructor();
+#endif
     // NOLINTEND
 };
 

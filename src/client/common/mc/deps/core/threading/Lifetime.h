@@ -4,6 +4,6 @@
 
 namespace Bedrock::Threading::Burst::Details {
 
-class Lifetime {};
+class Lifetime : public ::ll::IndirectReturn<Lifetime> {};
 
 } // namespace Bedrock::Threading::Burst::Details

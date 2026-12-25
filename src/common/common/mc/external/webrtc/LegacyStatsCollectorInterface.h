@@ -15,26 +15,35 @@ class LegacyStatsCollectorInterface {
 public:
     // virtual functions
     // NOLINTBEGIN
+#if !defined(LL_PLAT_A)
     virtual ~LegacyStatsCollectorInterface();
+#endif
 
-    virtual void AddLocalAudioTrack(::webrtc::AudioTrackInterface* audio_track, uint ssrc) = 0;
+#if defined(LL_PLAT_A)
+    virtual ~LegacyStatsCollectorInterface() = default;
+#endif
 
-    virtual void RemoveLocalAudioTrack(::webrtc::AudioTrackInterface* audio_track, uint ssrc) = 0;
+    virtual void AddLocalAudioTrack(::webrtc::AudioTrackInterface*, uint) = 0;
 
-    virtual void
-    GetStats(::webrtc::MediaStreamTrackInterface* track, ::std::vector<::webrtc::StatsReport const*>* reports) = 0;
+    virtual void RemoveLocalAudioTrack(::webrtc::AudioTrackInterface*, uint) = 0;
+
+    virtual void GetStats(::webrtc::MediaStreamTrackInterface*, ::std::vector<::webrtc::StatsReport const*>*) = 0;
     // NOLINTEND
 
 public:
     // destructor thunk
     // NOLINTBEGIN
-    MCNAPI void $dtor();
+#if !defined(LL_PLAT_A)
+    MCNAPI void $destructor();
+#endif
     // NOLINTEND
 
 public:
     // vftables
     // NOLINTBEGIN
+#if !defined(LL_PLAT_A)
     MCNAPI static void** $vftable();
+#endif
     // NOLINTEND
 };
 

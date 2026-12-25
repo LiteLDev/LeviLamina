@@ -17,17 +17,13 @@ class BedModel : public ::Model {
 public:
     // member variables
     // NOLINTBEGIN
-    ::ll::TypedStorage<8, 16, ::mce::MaterialPtr> mDefaultMaterial;
-    ::ll::TypedStorage<8, 576, ::ModelPart>       mBody;
-    ::ll::TypedStorage<8, 576, ::ModelPart>       mLeg0;
-    ::ll::TypedStorage<8, 576, ::ModelPart>       mLeg1;
-    ::ll::TypedStorage<8, 576, ::ModelPart>       mLeg2;
-    ::ll::TypedStorage<8, 576, ::ModelPart>       mLeg3;
+    ::mce::MaterialPtr mDefaultMaterial;
+    ::ModelPart        mBody;
+    ::ModelPart        mLeg0;
+    ::ModelPart        mLeg1;
+    ::ModelPart        mLeg2;
+    ::ModelPart        mLeg3;
     // NOLINTEND
-
-public:
-    // prevent constructor by default
-    BedModel();
 
 public:
     // virtual functions
@@ -40,19 +36,37 @@ public:
 public:
     // member functions
     // NOLINTBEGIN
+#if defined(LL_PLAT_C)
     MCNAPI explicit BedModel(::GeometryPtr source);
+#endif
+
+#if defined(LL_PLAT_A)
+    MCNAPI explicit BedModel(::GeometryPtr const source);
+#endif
+    // NOLINTEND
+
+public:
+    // prevent constructor by default
+    // NOLINTBEGIN
+    BedModel();
     // NOLINTEND
 
 public:
     // constructor thunks
     // NOLINTBEGIN
-    MCNAPI void* $ctor(::GeometryPtr source);
+#if defined(LL_PLAT_C)
+    MCNAPI void* $constructor(::GeometryPtr source);
+#endif
+
+#if defined(LL_PLAT_A)
+    MCNAPI void* $constructor(::GeometryPtr const source);
+#endif
     // NOLINTEND
 
 public:
     // destructor thunk
     // NOLINTBEGIN
-    MCNAPI void $dtor();
+    MCNAPI void $destructor();
     // NOLINTEND
 
 public:

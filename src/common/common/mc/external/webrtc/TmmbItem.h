@@ -8,33 +8,39 @@ class TmmbItem {
 public:
     // member variables
     // NOLINTBEGIN
-    ::ll::UntypedStorage<4, 4> mUnk6e9804;
+    ::ll::UntypedStorage<4, 4> mUnk737e39;
     ::ll::UntypedStorage<8, 8> mUnk4e4fef;
-    ::ll::UntypedStorage<2, 2> mUnk1022d3;
+    ::ll::UntypedStorage<2, 2> mUnk7d9b0f;
     // NOLINTEND
-
-public:
-    // prevent constructor by default
-    TmmbItem& operator=(TmmbItem const&);
-    TmmbItem(TmmbItem const&);
-    TmmbItem();
 
 public:
     // member functions
     // NOLINTBEGIN
+    MCNAPI TmmbItem(uint ssrc, uint64 bitrate_bps, ushort overhead);
+
     MCNAPI void Create(uchar* buffer) const;
 
     MCNAPI bool Parse(uchar const* buffer);
-
-    MCNAPI TmmbItem(uint ssrc, uint64 bitrate_bps, ushort overhead);
 
     MCNAPI void set_packet_overhead(ushort overhead);
     // NOLINTEND
 
 public:
+    // special member functions without symbols
+    // NOLINTBEGIN
+    TmmbItem() = default;
+    // NOLINTEND
+
+public:
+    // prevent constructor by default
+    // NOLINTBEGIN
+    TmmbItem& operator=(TmmbItem const&);
+    // NOLINTEND
+
+public:
     // constructor thunks
     // NOLINTBEGIN
-    MCNAPI void* $ctor(uint ssrc, uint64 bitrate_bps, ushort overhead);
+    MCNAPI void* $constructor(uint ssrc, uint64 bitrate_bps, ushort overhead);
     // NOLINTEND
 };
 

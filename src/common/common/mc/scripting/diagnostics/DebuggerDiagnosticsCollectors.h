@@ -16,17 +16,11 @@ class DebuggerDiagnosticsCollectors {
 public:
     // member variables
     // NOLINTBEGIN
-    ::ll::UntypedStorage<8, 432> mUnk8a29f6;
-    ::ll::UntypedStorage<8, 432> mUnka3fb85;
-    ::ll::UntypedStorage<8, 432> mUnk9ddeb2;
-    ::ll::UntypedStorage<8, 8>   mUnkbcba06;
+    ::ll::UntypedStorage<LL_PLATVAL_CA(8, 16), LL_PLATVAL_CA(432, 368)> mUnkb23186;
+    ::ll::UntypedStorage<LL_PLATVAL_CA(8, 16), LL_PLATVAL_CA(432, 368)> mUnka7a8d6;
+    ::ll::UntypedStorage<LL_PLATVAL_CA(8, 16), LL_PLATVAL_CA(432, 368)> mUnk327fa2;
+    ::ll::UntypedStorage<8, 8>                                          mUnk504778;
     // NOLINTEND
-
-public:
-    // prevent constructor by default
-    DebuggerDiagnosticsCollectors& operator=(DebuggerDiagnosticsCollectors const&);
-    DebuggerDiagnosticsCollectors(DebuggerDiagnosticsCollectors const&);
-    DebuggerDiagnosticsCollectors();
 
 public:
     // member functions
@@ -49,9 +43,16 @@ public:
     // NOLINTEND
 
 public:
+    // prevent constructor by default
+    // NOLINTBEGIN
+    DebuggerDiagnosticsCollectors& operator=(DebuggerDiagnosticsCollectors const&);
+    DebuggerDiagnosticsCollectors();
+    // NOLINTEND
+
+public:
     // constructor thunks
     // NOLINTBEGIN
-    MCNAPI void* $ctor(
+    MCNAPI void* $constructor(
         ::DebuggerClientDiagnosticsListener&                 clientDiagnostics,
         ::Bedrock::NonOwnerPointer<::Editor::IEditorManager> editorManager
     );

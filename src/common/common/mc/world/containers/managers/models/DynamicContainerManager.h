@@ -19,17 +19,13 @@ class DynamicContainerManager {
 public:
     // member variables
     // NOLINTBEGIN
-    ::ll::TypedStorage<4, 12, ::FullContainerName const>           mFullContainerName;
-    ::ll::TypedStorage<8, 16, ::std::shared_ptr<::ContainerModel>> mModel;
-    ::ll::TypedStorage<8, 16, ::std::weak_ptr<::Container>>        mContainer;
-    ::ll::TypedStorage<8, 24, ::std::vector<::ItemStack>>          mLastSlots;
-    ::ll::TypedStorage<1, 1, ::ContainerID>                        mContainerID;
-    ::ll::TypedStorage<8, 152, ::ItemStack>                        mStorageItem;
+    ::FullContainerName const           mFullContainerName;
+    ::std::shared_ptr<::ContainerModel> mModel;
+    ::std::weak_ptr<::Container>        mContainer;
+    ::std::vector<::ItemStack>          mLastSlots;
+    ::ContainerID                       mContainerID;
+    ::ItemStack                         mStorageItem;
     // NOLINTEND
-
-public:
-    // prevent constructor by default
-    DynamicContainerManager();
 
 public:
     // member functions
@@ -41,20 +37,44 @@ public:
         ::ItemStack const&                  storageItem
     );
 
+    MCNAPI ~DynamicContainerManager();
+
     MCNAPI void
     broadcastChanges(::PlayerContainerRefresher const& refresher, ::std::function<void()> contentsChangedCallback);
+
+#if defined(LL_PLAT_A)
+    MCNAPI ::ContainerID getContainerId() const;
+
+    MCNAPI ::FullContainerName getDynamicContainerId() const;
+
+    MCNAPI ::std::vector<::ItemStack> const& getItems() const;
+
+    MCNAPI ::ItemStack const& getStorageItemForNetworkPacket() const;
+#endif
 
     MCNAPI void shareContainer(::ContainerOwner& containerOwner);
     // NOLINTEND
 
 public:
+    // prevent constructor by default
+    // NOLINTBEGIN
+    DynamicContainerManager();
+    // NOLINTEND
+
+public:
     // constructor thunks
     // NOLINTBEGIN
-    MCNAPI void* $ctor(
+    MCNAPI void* $constructor(
         ::FullContainerName const&          name,
         ::std::shared_ptr<::ContainerModel> model,
         ::std::shared_ptr<::Container>      container,
         ::ItemStack const&                  storageItem
     );
+    // NOLINTEND
+
+public:
+    // destructor thunk
+    // NOLINTBEGIN
+    MCNAPI void $destructor();
     // NOLINTEND
 };

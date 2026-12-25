@@ -15,17 +15,13 @@ class MeleeBoxAttackGoal : public ::MeleeAttackBaseGoal {
 public:
     // member variables
     // NOLINTBEGIN
-    ::ll::TypedStorage<4, 4, float> mHorizontalReach;
+    float mHorizontalReach;
     // NOLINTEND
-
-public:
-    // prevent constructor by default
-    MeleeBoxAttackGoal();
 
 public:
     // virtual functions
     // NOLINTBEGIN
-    virtual ~MeleeBoxAttackGoal() /*override*/ = default;
+    virtual ~MeleeBoxAttackGoal() /*override*/;
 
     virtual void tick() /*override*/;
 
@@ -39,9 +35,21 @@ public:
     // NOLINTEND
 
 public:
+    // special member functions without symbols
+    // NOLINTBEGIN
+    explicit MeleeBoxAttackGoal(::Mob&);
+    // NOLINTEND
+
+public:
+    // prevent constructor by default
+    // NOLINTBEGIN
+    MeleeBoxAttackGoal();
+    // NOLINTEND
+
+public:
     // constructor thunks
     // NOLINTBEGIN
-    MCNAPI void* $ctor(::Mob& mob, ::std::string name, ::GoalId const& goalId);
+    MCNAPI void* $constructor(::Mob& mob, ::std::string name, ::GoalId const& goalId);
     // NOLINTEND
 
 public:
@@ -50,8 +58,6 @@ public:
     MCNAPI void $tick();
 
     MCNAPI void $appendDebugInfo(::std::string& str) const;
-
-
     // NOLINTEND
 
 public:

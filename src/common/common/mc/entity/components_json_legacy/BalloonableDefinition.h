@@ -3,23 +3,23 @@
 #include "mc/_HeaderOutputPredefine.h"
 
 // auto generated inclusion list
-#include "mc/util/json_util/JsonSchemaObjectNode.h"
 #include "mc/world/actor/ActorDefinitionTrigger.h"
 
 // auto generated forward declare list
 // clang-format off
 namespace JsonUtil { class EmptyClass; }
+namespace JsonUtil { template <typename T0, typename T1> class JsonSchemaObjectNode; }
 // clang-format on
 
 class BalloonableDefinition {
 public:
     // member variables
     // NOLINTBEGIN
-    ::ll::TypedStorage<4, 4, float>                      mSoftDistance;
-    ::ll::TypedStorage<4, 4, float>                      mMaxDistance;
-    ::ll::TypedStorage<4, 4, float>                      mInvMass;
-    ::ll::TypedStorage<8, 104, ::ActorDefinitionTrigger> mOnBalloon;
-    ::ll::TypedStorage<8, 104, ::ActorDefinitionTrigger> mOnUnballoon;
+    float                    mSoftDistance;
+    float                    mMaxDistance;
+    float                    mInvMass;
+    ::ActorDefinitionTrigger mOnBalloon;
+    ::ActorDefinitionTrigger mOnUnballoon;
     // NOLINTEND
 
 public:

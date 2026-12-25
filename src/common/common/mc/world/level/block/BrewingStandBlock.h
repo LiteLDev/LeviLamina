@@ -3,10 +3,8 @@
 #include "mc/_HeaderOutputPredefine.h"
 
 // auto generated inclusion list
-#include "mc/deps/core/utility/optional_ref.h"
 #include "mc/world/level/block/ActorBlockBase.h"
 #include "mc/world/level/block/BlockSupportType.h"
-#include "mc/world/level/block/BlockType.h"
 
 // auto generated forward declare list
 // clang-format off
@@ -16,11 +14,13 @@ class Block;
 class BlockActor;
 class BlockPos;
 class BlockSource;
+class BlockType;
 class GetCollisionShapeInterface;
 class IConstBlockSource;
 class ItemInstance;
-struct BlockAnimateTickData;
 namespace BlockEvents { class BlockPlayerInteractEvent; }
+struct BlockAnimateTickData;
+template <typename T0> class optional_ref;
 // clang-format on
 
 class BrewingStandBlock : public ::ActorBlock {
@@ -78,12 +78,40 @@ public:
         /*override*/;
 
     virtual bool canProvideSupport(::Block const&, uchar face, ::BlockSupportType type) const /*override*/;
+
+    virtual ~BrewingStandBlock() /*override*/ = default;
     // NOLINTEND
 
 public:
     // member functions
     // NOLINTBEGIN
+#if defined(LL_PLAT_A)
+    MCNAPI BrewingStandBlock(::std::string const& nameId, int id);
+#endif
+
     MCNAPI void use(::BlockEvents::BlockPlayerInteractEvent& eventData) const;
+    // NOLINTEND
+
+public:
+    // special member functions without symbols
+    // NOLINTBEGIN
+#if !defined(LL_PLAT_A)
+    BrewingStandBlock(::std::string const& nameId, int id);
+#endif
+    // NOLINTEND
+
+public:
+    // prevent constructor by default
+    // NOLINTBEGIN
+    BrewingStandBlock();
+    // NOLINTEND
+
+public:
+    // constructor thunks
+    // NOLINTBEGIN
+#if defined(LL_PLAT_A)
+    MCNAPI void* $constructor(::std::string const& nameId, int id);
+#endif
     // NOLINTEND
 
 public:
@@ -138,8 +166,6 @@ public:
     MCNAPI bool $checkIsPathable(::Actor& entity, ::BlockPos const& lastPathPos, ::BlockPos const& pathPos) const;
 
     MCNAPI bool $canProvideSupport(::Block const&, uchar face, ::BlockSupportType type) const;
-
-
     // NOLINTEND
 
 public:

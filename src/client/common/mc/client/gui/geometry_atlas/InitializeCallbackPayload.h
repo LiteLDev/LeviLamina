@@ -16,19 +16,57 @@ public:
 public:
     // member variables
     // NOLINTBEGIN
-    ::ll::TypedStorage<8, 64, ::brstd::move_only_function<void(::GeometryAtlas::InitializeStatus)>> mCallback;
+    ::brstd::move_only_function<void(::GeometryAtlas::InitializeStatus)> mCallback;
     // NOLINTEND
 
 public:
     // member functions
     // NOLINTBEGIN
+#if defined(LL_PLAT_A)
+    MCNAPI InitializeCallbackPayload(::GeometryAtlas::InitializeCallbackPayload&& other);
+
+    MCNAPI explicit InitializeCallbackPayload(
+        ::brstd::move_only_function<void(::GeometryAtlas::InitializeStatus)> callback
+    );
+#endif
+
     MCNAPI ~InitializeCallbackPayload();
+    // NOLINTEND
+
+public:
+    // special member functions without symbols
+    // NOLINTBEGIN
+#if defined(LL_PLAT_C)
+    InitializeCallbackPayload(::GeometryAtlas::InitializeCallbackPayload&& other) = default;
+
+    explicit InitializeCallbackPayload(::brstd::move_only_function<void(::GeometryAtlas::InitializeStatus)> callback);
+#endif
+
+    ::GeometryAtlas::InitializeCallbackPayload& operator=(::GeometryAtlas::InitializeCallbackPayload&&) = default;
+    // NOLINTEND
+
+public:
+    // prevent constructor by default
+    // NOLINTBEGIN
+    InitializeCallbackPayload& operator=(InitializeCallbackPayload const&);
+    InitializeCallbackPayload();
+    InitializeCallbackPayload(InitializeCallbackPayload const&);
+    // NOLINTEND
+
+public:
+    // constructor thunks
+    // NOLINTBEGIN
+#if defined(LL_PLAT_A)
+    MCNAPI void* $constructor(::GeometryAtlas::InitializeCallbackPayload&& other);
+
+    MCNAPI void* $constructor(::brstd::move_only_function<void(::GeometryAtlas::InitializeStatus)> callback);
+#endif
     // NOLINTEND
 
 public:
     // destructor thunk
     // NOLINTBEGIN
-    MCNAPI void $dtor();
+    MCNAPI void $destructor();
     // NOLINTEND
 };
 

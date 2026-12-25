@@ -6,56 +6,59 @@ struct ExperiencePromotion {
 public:
     // member variables
     // NOLINTBEGIN
-    ::ll::UntypedStorage<8, 32> mUnk93bed8;
-    ::ll::UntypedStorage<8, 32> mUnk320d61;
-    ::ll::UntypedStorage<8, 32> mUnk5fb349;
-    ::ll::UntypedStorage<8, 32> mUnkf0ee31;
-    ::ll::UntypedStorage<4, 4>  mUnkb7f19e;
-    ::ll::UntypedStorage<8, 32> mUnk664829;
-    ::ll::UntypedStorage<8, 32> mUnkc9b06d;
-    ::ll::UntypedStorage<8, 32> mUnkde0c0c;
-    ::ll::UntypedStorage<4, 4>  mUnk13fdd6;
+    ::ll::UntypedStorage<8, LL_PLATVAL_CA(32, 24)> mUnkf3c0d9;
+    ::ll::UntypedStorage<8, LL_PLATVAL_CA(32, 24)> mUnk4c76c1;
+    ::ll::UntypedStorage<8, LL_PLATVAL_CA(32, 24)> mUnkf01158;
+    ::ll::UntypedStorage<8, LL_PLATVAL_CA(32, 24)> mUnk3b16f1;
+    ::ll::UntypedStorage<4, 4>                     mUnk50a1c7;
+    ::ll::UntypedStorage<8, LL_PLATVAL_CA(32, 24)> mUnk4f2d47;
+    ::ll::UntypedStorage<8, LL_PLATVAL_CA(32, 24)> mUnk41021a;
+    ::ll::UntypedStorage<8, LL_PLATVAL_CA(32, 24)> mUnk4dcda0;
+    ::ll::UntypedStorage<4, 4>                     mUnkcb6c09;
     // NOLINTEND
 
-#ifdef LL_PLAT_S
-public:
-    // prevent constructor by default
-    ExperiencePromotion& operator=(ExperiencePromotion const&);
-    ExperiencePromotion(ExperiencePromotion const&);
-    ExperiencePromotion();
-
-#else // LL_PLAT_C
-public:
-    // prevent constructor by default
-    ExperiencePromotion& operator=(ExperiencePromotion const&);
-    ExperiencePromotion();
-
-#endif
 public:
     // member functions
     // NOLINTBEGIN
-#ifdef LL_PLAT_C
+#if !defined(LL_PLAT_S)
     MCNAPI ExperiencePromotion(::ExperiencePromotion const&);
 
-    MCNAPI ::ExperiencePromotion& operator=(::ExperiencePromotion&&);
-
     MCNAPI ~ExperiencePromotion();
+#endif
+
+#if defined(LL_PLAT_C)
+    MCNAPI ::ExperiencePromotion& operator=(::ExperiencePromotion const&);
+
+    MCNAPI ::ExperiencePromotion& operator=(::ExperiencePromotion&&);
+#endif
+    // NOLINTEND
+
+public:
+    // prevent constructor by default
+    // NOLINTBEGIN
+#if !defined(LL_PLAT_C)
+    ExperiencePromotion& operator=(ExperiencePromotion const&);
+    ExperiencePromotion();
+#endif
+
+#if defined(LL_PLAT_C)
+    ExperiencePromotion();
 #endif
     // NOLINTEND
 
 public:
     // constructor thunks
     // NOLINTBEGIN
-#ifdef LL_PLAT_C
-    MCNAPI void* $ctor(::ExperiencePromotion const&);
+#if !defined(LL_PLAT_S)
+    MCNAPI void* $constructor(::ExperiencePromotion const&);
 #endif
     // NOLINTEND
 
 public:
     // destructor thunk
     // NOLINTBEGIN
-#ifdef LL_PLAT_C
-    MCNAPI void $dtor();
+#if !defined(LL_PLAT_S)
+    MCNAPI void $destructor();
 #endif
     // NOLINTEND
 };

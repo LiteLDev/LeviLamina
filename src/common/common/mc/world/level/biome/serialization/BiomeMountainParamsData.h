@@ -6,11 +6,17 @@ struct BiomeMountainParamsData {
 public:
     // member variables
     // NOLINTBEGIN
-    ::ll::TypedStorage<4, 4, uint> mSteepBlock;
-    ::ll::TypedStorage<1, 1, bool> mNorthSlopes;
-    ::ll::TypedStorage<1, 1, bool> mSouthSlopes;
-    ::ll::TypedStorage<1, 1, bool> mWestSlopes;
-    ::ll::TypedStorage<1, 1, bool> mEastSlopes;
-    ::ll::TypedStorage<1, 1, bool> mTopSlideEnabled;
+    uint mSteepBlock;
+    bool mNorthSlopes;
+    bool mSouthSlopes;
+    bool mWestSlopes;
+    bool mEastSlopes;
+    bool mTopSlideEnabled;
+    // NOLINTEND
+
+public:
+    // special member functions without symbols
+    // NOLINTBEGIN
+    BiomeMountainParamsData() = default;
     // NOLINTEND
 };

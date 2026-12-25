@@ -2,4 +2,21 @@
 
 #include "mc/_HeaderOutputPredefine.h"
 
-struct SendLinkPacketOfPassengersSystem {};
+// auto generated forward declare list
+// clang-format off
+#if defined(LL_PLAT_A)
+struct TickingSystemWithInfo;
+#endif
+// clang-format on
+
+struct SendLinkPacketOfPassengersSystem {
+public:
+    // static functions
+    // NOLINTBEGIN
+#if defined(LL_PLAT_A)
+    MCNAPI static ::TickingSystemWithInfo createCleanupSystem();
+
+    MCNAPI static ::TickingSystemWithInfo createSystem();
+#endif
+    // NOLINTEND
+};

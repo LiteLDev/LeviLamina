@@ -3,7 +3,9 @@
 #include "mc/_HeaderOutputPredefine.h"
 
 // auto generated inclusion list
+#include "mc/comprehensive/ParticleType.h"
 #include "mc/world/Direction.h"
+#include "mc/world/level/block/BlockType.h"
 #include "mc/world/level/block/TorchBlock.h"
 
 // auto generated forward declare list
@@ -15,21 +17,17 @@ class BlockPos;
 class BlockSource;
 class Experiments;
 class ItemInstance;
-struct BlockAnimateTickData;
 namespace BlockEvents { class BlockPlaceEvent; }
 namespace BlockEvents { class BlockRedstoneUpdateEvent; }
+struct BlockAnimateTickData;
 // clang-format on
 
 class RedstoneTorchBlock : public ::TorchBlock {
 public:
     // member variables
     // NOLINTBEGIN
-    ::ll::TypedStorage<1, 1, bool> mOn;
+    bool mOn;
     // NOLINTEND
-
-public:
-    // prevent constructor by default
-    RedstoneTorchBlock();
 
 public:
     // virtual functions
@@ -56,6 +54,8 @@ public:
     virtual bool canSpawnOn(::Actor*) const /*override*/;
 
     virtual void _addHardCodedBlockComponents(::Experiments const& experiments) /*override*/;
+
+    virtual ~RedstoneTorchBlock() /*override*/ = default;
     // NOLINTEND
 
 public:
@@ -63,15 +63,21 @@ public:
     // NOLINTBEGIN
     MCNAPI RedstoneTorchBlock(::std::string const& nameId, int id, bool on);
 
-    MCAPI void _onRedstoneUpdate(::BlockEvents::BlockRedstoneUpdateEvent& blockEvent) const;
+    LL_PLATVAL_CA(MCAPI, MCNAPI) void _onRedstoneUpdate(::BlockEvents::BlockRedstoneUpdateEvent& blockEvent) const;
 
     MCNAPI void onPlaceRedstoneTorchBlock(::BlockEvents::BlockPlaceEvent& eventData) const;
     // NOLINTEND
 
 public:
+    // prevent constructor by default
+    // NOLINTBEGIN
+    RedstoneTorchBlock();
+    // NOLINTEND
+
+public:
     // constructor thunks
     // NOLINTBEGIN
-    MCNAPI void* $ctor(::std::string const& nameId, int id, bool on);
+    MCNAPI void* $constructor(::std::string const& nameId, int id, bool on);
     // NOLINTEND
 
 public:
@@ -97,8 +103,6 @@ public:
     MCNAPI bool $canSpawnOn(::Actor*) const;
 
     MCNAPI void $_addHardCodedBlockComponents(::Experiments const& experiments);
-
-
     // NOLINTEND
 
 public:

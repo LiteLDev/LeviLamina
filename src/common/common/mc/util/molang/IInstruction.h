@@ -11,9 +11,19 @@ namespace Molang::details {
 
 class IInstruction {
 public:
+    // IInstruction inner types define
+    using Func = void (*)(::MolangEvalParams&, void*);
+
+public:
     // virtual functions
     // NOLINTBEGIN
+#if !defined(LL_PLAT_A)
     virtual ~IInstruction() = default;
+#endif
+
+#if defined(LL_PLAT_A)
+    virtual ~IInstruction();
+#endif
 
     virtual ::Molang::details::IInstruction* cloneAt(void*) const = 0;
 
@@ -22,6 +32,14 @@ public:
     virtual uint64 getSize() const = 0;
 
     virtual auto getCodeAddress() const -> void (*)(::MolangEvalParams&, void*) = 0;
+    // NOLINTEND
+
+public:
+    // destructor thunk
+    // NOLINTBEGIN
+#if defined(LL_PLAT_A)
+    MCNAPI void $destructor();
+#endif
     // NOLINTEND
 };
 

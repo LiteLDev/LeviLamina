@@ -13,7 +13,7 @@ struct BlockRules {
 public:
     // member variables
     // NOLINTBEGIN
-    ::ll::TypedStorage<8, 24, ::std::vector<::SharedTypes::v1_21_20::JigsawStructure::Rule>> mRules;
+    ::std::vector<::SharedTypes::v1_21_20::JigsawStructure::Rule> mRules;
     // NOLINTEND
 };
 

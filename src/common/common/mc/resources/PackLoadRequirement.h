@@ -9,16 +9,25 @@ class ExperimentLoadRequirement;
 class LegacyCreatorFeaturesLoadRequirement;
 // clang-format on
 
-class PackLoadRequirement {
+class PackLoadRequirement : public ::ll::IndirectReturn<PackLoadRequirement> {
+public:
+    // PackLoadRequirement inner types define
+    using PackLoadRequirements = ::std::
+        variant<::ExperimentLoadRequirement, ::LegacyCreatorFeaturesLoadRequirement, ::BaseGamePackLoadRequirement>;
+
+    template <typename... T0>
+    struct Visitor {};
+
 public:
     // member variables
     // NOLINTBEGIN
-    ::ll::UntypedStorage<4, 8> mUnk5c0b27;
+    ::ll::UntypedStorage<4, 8> mUnkdefd93;
     // NOLINTEND
 
 public:
     // prevent constructor by default
+    // NOLINTBEGIN
     PackLoadRequirement& operator=(PackLoadRequirement const&);
-    PackLoadRequirement(PackLoadRequirement const&);
     PackLoadRequirement();
+    // NOLINTEND
 };

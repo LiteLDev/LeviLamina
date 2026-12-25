@@ -14,8 +14,8 @@ struct AliasInfoDescription {
 public:
     // member variables
     // NOLINTBEGIN
-    ::ll::TypedStorage<8, 48, ::HashedString>                                                 mAliasName;
-    ::ll::TypedStorage<8, 64, ::std::unordered_map<::HashedString, ::std::shared_ptr<::Tag>>> mAliasProperties;
+    ::HashedString                                                 mAliasName;
+    ::std::unordered_map<::HashedString, ::std::shared_ptr<::Tag>> mAliasProperties;
     // NOLINTEND
 
 public:
@@ -27,6 +27,6 @@ public:
 public:
     // destructor thunk
     // NOLINTBEGIN
-    MCNAPI void $dtor();
+    MCNAPI void $destructor();
     // NOLINTEND
 };

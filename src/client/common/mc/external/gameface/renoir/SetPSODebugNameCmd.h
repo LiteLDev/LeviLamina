@@ -4,18 +4,12 @@
 
 namespace renoir {
 
-struct SetPSODebugNameCmd {
+struct alignas(8) SetPSODebugNameCmd {
 public:
     // member variables
     // NOLINTBEGIN
-    ::ll::UntypedStorage<1, 8> mUnk8ef4e5;
+    ::ll::UntypedStorage<8, 8> mUnk3d8516;
     // NOLINTEND
-
-public:
-    // prevent constructor by default
-    SetPSODebugNameCmd& operator=(SetPSODebugNameCmd const&);
-    SetPSODebugNameCmd(SetPSODebugNameCmd const&);
-    SetPSODebugNameCmd();
 };
 
 } // namespace renoir

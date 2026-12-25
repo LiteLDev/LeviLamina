@@ -5,10 +5,10 @@
 namespace webrtc {
 
 enum class DegradationPreference : int {
-    Disabled           = 0,
-    MaintainFramerate  = 1,
-    MaintainResolution = 2,
-    Balanced           = 3,
+    DISABLED            = 0,
+    MAINTAIN_FRAMERATE  = 1,
+    MAINTAIN_RESOLUTION = 2,
+    BALANCED            = 3,
 };
 
 }

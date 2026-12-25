@@ -14,19 +14,33 @@ class TransactionFrameSourceTarget {
 public:
     // member variables
     // NOLINTBEGIN
-    ::ll::UntypedStorage<8, 1032> mUnk500b9e;
-    ::ll::UntypedStorage<8, 1032> mUnkc7e523;
+    ::ll::UntypedStorage<8, 1032> mUnk842067;
+    ::ll::UntypedStorage<8, 1032> mUnk8677c7;
     ::ll::UntypedStorage<1, 1>    mUnk9d9552;
-    ::ll::UntypedStorage<8, 16>   mUnk9e3f64;
-    ::ll::UntypedStorage<8, 16>   mUnkf97f14;
-    ::ll::UntypedStorage<8, 72>   mUnkad08df;
+    ::ll::UntypedStorage<8, 16>   mUnk9738a3;
+    ::ll::UntypedStorage<8, 16>   mUnkb09d1b;
+    ::ll::UntypedStorage<8, 72>   mUnk91959b;
+    // NOLINTEND
+
+public:
+    // member functions
+    // NOLINTBEGIN
+    MCNAPI ~TransactionFrameSourceTarget();
+    // NOLINTEND
+
+public:
+    // special member functions without symbols
+    // NOLINTBEGIN
+    TransactionFrameSourceTarget(::Core::PathView, ::Core::PathView);
     // NOLINTEND
 
 public:
     // prevent constructor by default
+    // NOLINTBEGIN
     TransactionFrameSourceTarget& operator=(TransactionFrameSourceTarget const&);
-    TransactionFrameSourceTarget(TransactionFrameSourceTarget const&);
     TransactionFrameSourceTarget();
+    TransactionFrameSourceTarget(TransactionFrameSourceTarget const&);
+    // NOLINTEND
 
 public:
     // static functions
@@ -37,6 +51,12 @@ public:
         ::std::function<::Core::Result(::Core::TransactionFrameSourceTarget&)> sameStorageAreaFunction,
         ::std::function<::Core::Result(::Core::TransactionFrameSourceTarget&)> differentStorageAreaFunction
     );
+    // NOLINTEND
+
+public:
+    // destructor thunk
+    // NOLINTBEGIN
+    MCNAPI void $destructor();
     // NOLINTEND
 };
 

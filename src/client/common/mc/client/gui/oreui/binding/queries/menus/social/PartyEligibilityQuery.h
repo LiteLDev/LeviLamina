@@ -21,26 +21,17 @@ class PartyEligibilityQuery : public ::OreUI::QueryBase<::OreUI::PartyEligibilit
 public:
     // member variables
     // NOLINTBEGIN
-    ::ll::TypedStorage<8, 176, ::OreUI::Property<::OreUI::PartyEligibilityOutcome, ::OreUI::PartyEligibilityOutcome>>
-                                                                                      mOutcome;
-    ::ll::TypedStorage<8, 120, ::OreUI::PropertyVector<::std::string, ::std::string>> mIneligibleXuids;
-    ::ll::TypedStorage<
-        8,
-        176,
-        ::OreUI::
-            Property<::std::optional<::World::JoinServerWorldResult>, ::std::optional<::World::JoinServerWorldResult>>>
-                                            mFailureCode;
-    ::ll::TypedStorage<8, 336, ::TaskGroup> mTaskGroup;
+    ::OreUI::Property<::OreUI::PartyEligibilityOutcome, ::OreUI::PartyEligibilityOutcome> mOutcome;
+    ::OreUI::PropertyVector<::std::string, ::std::string>                                 mIneligibleXuids;
+    ::OreUI::Property<::std::optional<::World::JoinServerWorldResult>, ::std::optional<::World::JoinServerWorldResult>>
+                mFailureCode;
+    ::TaskGroup mTaskGroup;
     // NOLINTEND
-
-public:
-    // prevent constructor by default
-    PartyEligibilityQuery();
 
 public:
     // virtual functions
     // NOLINTBEGIN
-    virtual ~PartyEligibilityQuery() /*override*/ = default;
+    virtual ~PartyEligibilityQuery() /*override*/;
     // NOLINTEND
 
 public:
@@ -56,15 +47,39 @@ public:
     // NOLINTEND
 
 public:
+    // prevent constructor by default
+    // NOLINTBEGIN
+    PartyEligibilityQuery();
+    // NOLINTEND
+
+public:
     // constructor thunks
     // NOLINTBEGIN
-    MCNAPI void* $ctor(
+    MCNAPI void* $constructor(
         ::OreUI::GameDependencies const& game,
         ::std::string                    experienceId,
         ::std::string                    partyId,
         bool                             isTransfer,
         ::std::string                    worldId
     );
+    // NOLINTEND
+
+public:
+    // destructor thunk
+    // NOLINTBEGIN
+#if defined(LL_PLAT_A)
+    MCNAPI void $destructor();
+#endif
+    // NOLINTEND
+
+public:
+    // vftables
+    // NOLINTBEGIN
+#if defined(LL_PLAT_A)
+    MCNAPI static void** $vftable();
+
+    MCNAPI static void** $vftableForPropertyObject();
+#endif
     // NOLINTEND
 };
 

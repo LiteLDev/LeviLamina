@@ -6,15 +6,33 @@
 #include "mc/scripting/modules/minecraft/actor/ScriptActorData.h"
 #include "mc/world/item/ItemInstance.h"
 
+// auto generated forward declare list
+// clang-format off
+class Player;
+struct ItemCompleteUseEvent;
+// clang-format on
+
 namespace ScriptModuleMinecraft {
 
 struct ScriptItemCompleteUseIntermediateData {
 public:
     // member variables
     // NOLINTBEGIN
-    ::ll::TypedStorage<8, 96, ::ScriptModuleMinecraft::ScriptActorData const> mPlayer;
-    ::ll::TypedStorage<8, 128, ::ItemInstance const>                          mItemInstance;
-    ::ll::TypedStorage<4, 4, int>                                             mUseDuration;
+    ::ScriptModuleMinecraft::ScriptActorData const mPlayer;
+    ::ItemInstance const                           mItemInstance;
+    int                                            mUseDuration;
+    // NOLINTEND
+
+public:
+    // special member functions without symbols
+    // NOLINTBEGIN
+    ScriptItemCompleteUseIntermediateData(::Player const&, ::ItemCompleteUseEvent const&);
+    // NOLINTEND
+
+public:
+    // prevent constructor by default
+    // NOLINTBEGIN
+    ScriptItemCompleteUseIntermediateData();
     // NOLINTEND
 };
 

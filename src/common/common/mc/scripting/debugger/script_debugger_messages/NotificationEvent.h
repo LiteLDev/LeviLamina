@@ -4,10 +4,14 @@
 
 // auto generated inclusion list
 #include "mc/scripting/debugger/script_debugger_messages/EventEnvelope.h"
+#include "mc/scripting/debugger/script_debugger_messages/INetworkPayload.h"
+#include "mc/scripting/debugger/script_debugger_messages/NetworkPayload.h"
 
 // auto generated forward declare list
 // clang-format off
+#if !defined(LL_PLAT_A)
 namespace cereal { struct ReflectionCtx; }
+#endif
 // clang-format on
 
 namespace ScriptDebuggerMessages {
@@ -16,47 +20,66 @@ struct NotificationEvent : public ::ScriptDebuggerMessages::EventEnvelope<::Scri
 public:
     // member variables
     // NOLINTBEGIN
-    ::ll::UntypedStorage<8, 32> mUnk3158cd;
-    ::ll::UntypedStorage<4, 4>  mUnk4af042;
-    ::ll::UntypedStorage<8, 32> mUnk3062cf;
+    ::ll::UntypedStorage<8, LL_PLATVAL_CA(32, 24)> mUnkd60414;
+    ::ll::UntypedStorage<4, 4>                     mUnk2c00c3;
+    ::ll::UntypedStorage<8, LL_PLATVAL_CA(32, 24)> mUnka90069;
     // NOLINTEND
-
-public:
-    // prevent constructor by default
-    NotificationEvent();
 
 public:
     // virtual functions
     // NOLINTBEGIN
-    virtual ~NotificationEvent() /*override*/;
+    virtual ~NotificationEvent() /*override*/ = default;
     // NOLINTEND
 
 public:
     // member functions
     // NOLINTBEGIN
+#if !defined(LL_PLAT_A)
     MCNAPI NotificationEvent(::ScriptDebuggerMessages::NotificationEvent const&);
 
-    MCNAPI ::ScriptDebuggerMessages::NotificationEvent& operator=(::ScriptDebuggerMessages::NotificationEvent&&);
-
     MCNAPI ::ScriptDebuggerMessages::NotificationEvent& operator=(::ScriptDebuggerMessages::NotificationEvent const&);
+
+    MCNAPI ::ScriptDebuggerMessages::NotificationEvent& operator=(::ScriptDebuggerMessages::NotificationEvent&&);
+#endif
+    // NOLINTEND
+
+public:
+    // special member functions without symbols
+    // NOLINTBEGIN
+    NotificationEvent() = default;
+
+    NotificationEvent(int, ::std::string);
+    // NOLINTEND
+
+public:
+    // prevent constructor by default
+    // NOLINTBEGIN
+#if defined(LL_PLAT_A)
+    NotificationEvent& operator=(NotificationEvent const&);
+    NotificationEvent(NotificationEvent const&);
+#endif
     // NOLINTEND
 
 public:
     // static functions
     // NOLINTBEGIN
+#if !defined(LL_PLAT_A)
     MCNAPI static void bindType(::cereal::ReflectionCtx& ctx);
+#endif
     // NOLINTEND
 
 public:
     // constructor thunks
     // NOLINTBEGIN
-    MCNAPI void* $ctor(::ScriptDebuggerMessages::NotificationEvent const&);
+#if !defined(LL_PLAT_A)
+    MCNAPI void* $constructor(::ScriptDebuggerMessages::NotificationEvent const&);
+#endif
     // NOLINTEND
 
 public:
     // destructor thunk
     // NOLINTBEGIN
-    MCNAPI void $dtor();
+    MCNAPI void $destructor();
     // NOLINTEND
 
 public:

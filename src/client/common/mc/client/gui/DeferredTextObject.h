@@ -6,16 +6,24 @@ class DeferredTextObject {
 public:
     // member variables
     // NOLINTBEGIN
-    ::ll::TypedStorage<8, 64, ::std::function<void()>> mParseRawInputCallback;
-    ::ll::TypedStorage<8, 32, ::std::string>           mRawText;
-    ::ll::TypedStorage<1, 1, bool>                     mRawTextModfied;
+    ::std::function<void()> mParseRawInputCallback;
+    ::std::string           mRawText;
+    bool                    mRawTextModfied;
     // NOLINTEND
 
 public:
     // member functions
     // NOLINTBEGIN
+#if defined(LL_PLAT_A)
+    MCNAPI ::std::string const& getRawText() const;
+#endif
+
     MCNAPI void setParseRawInputCallback(::std::function<void()> callback);
 
     MCNAPI void setRawText(::std::string const& str);
+
+#if defined(LL_PLAT_A)
+    MCNAPI void tick();
+#endif
     // NOLINTEND
 };

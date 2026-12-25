@@ -5,7 +5,9 @@
 // auto generated inclusion list
 #include "mc/client/gui/oreui/binding/FacetBase_DEPRECATED.h"
 #include "mc/client/gui/oreui/binding/facets/vanilla/PurchaseGameError.h"
+#include "mc/client/gui/oreui/interface/IFacet.h"
 #include "mc/client/store/iap/TrialUpgradePurchaseTier.h"
+#include "mc/deps/core/utility/EnableNonOwnerReferences.h"
 #include "mc/deps/core/utility/NonOwnerPointer.h"
 
 // auto generated forward declare list
@@ -19,18 +21,16 @@ class TrialModeFacet : public ::OreUI::FacetBase_DEPRECATED<::OreUI::TrialModeFa
 public:
     // member variables
     // NOLINTBEGIN
-    ::ll::TypedStorage<8, 24, ::Bedrock::NotNullNonOwnerPtr<::TrialManager>> mTrialManager;
-    ::ll::TypedStorage<4, 8, ::std::optional<::OreUI::PurchaseGameError>>    mPurchaseGameError;
+    ::Bedrock::NotNullNonOwnerPtr<::TrialManager> mTrialManager;
+    ::std::optional<::OreUI::PurchaseGameError>   mPurchaseGameError;
     // NOLINTEND
-
-public:
-    // prevent constructor by default
-    TrialModeFacet();
 
 public:
     // virtual functions
     // NOLINTBEGIN
     virtual bool update() /*override*/;
+
+    virtual ~TrialModeFacet() /*override*/ = default;
     // NOLINTEND
 
 public:
@@ -44,15 +44,29 @@ public:
     // NOLINTEND
 
 public:
+    // prevent constructor by default
+    // NOLINTBEGIN
+    TrialModeFacet();
+    // NOLINTEND
+
+public:
     // static variables
     // NOLINTBEGIN
-    MCNAPI static ::std::add_lvalue_reference_t<char const[]> NAME();
+    MCNAPI static ::std::add_lvalue_reference_t<char const[18]> NAME();
     // NOLINTEND
 
 public:
     // constructor thunks
     // NOLINTBEGIN
-    MCNAPI void* $ctor(::Bedrock::NotNullNonOwnerPtr<::TrialManager> trialManager);
+    MCNAPI void* $constructor(::Bedrock::NotNullNonOwnerPtr<::TrialManager> trialManager);
+    // NOLINTEND
+
+public:
+    // destructor thunk
+    // NOLINTBEGIN
+#if defined(LL_PLAT_A)
+    MCNAPI void $destructor();
+#endif
     // NOLINTEND
 
 public:

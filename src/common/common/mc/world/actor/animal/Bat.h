@@ -22,13 +22,9 @@ class Bat : public ::Mob {
 public:
     // member variables
     // NOLINTBEGIN
-    ::ll::TypedStorage<1, 1, bool>    mWasResting;
-    ::ll::TypedStorage<4, 12, ::Vec3> mTargetPosition;
+    bool   mWasResting;
+    ::Vec3 mTargetPosition;
     // NOLINTEND
-
-public:
-    // prevent constructor by default
-    Bat();
 
 public:
     // virtual functions
@@ -43,6 +39,8 @@ public:
     virtual void addAdditionalSaveData(::CompoundTag& entityTag) const /*override*/;
 
     virtual void pushActors() /*override*/;
+
+    virtual ~Bat() /*override*/ = default;
     // NOLINTEND
 
 public:
@@ -57,9 +55,15 @@ public:
     // NOLINTEND
 
 public:
+    // prevent constructor by default
+    // NOLINTBEGIN
+    Bat();
+    // NOLINTEND
+
+public:
     // constructor thunks
     // NOLINTBEGIN
-    MCNAPI void* $ctor(
+    MCNAPI void* $constructor(
         ::ActorDefinitionGroup*            definitions,
         ::ActorDefinitionIdentifier const& definitionName,
         ::EntityContext&                   entityContext
@@ -79,7 +83,13 @@ public:
     MCNAPI void $addAdditionalSaveData(::CompoundTag& entityTag) const;
 
     MCNAPI void $pushActors();
+    // NOLINTEND
 
-
+public:
+    // vftables
+    // NOLINTBEGIN
+#if defined(LL_PLAT_A)
+    MCNAPI static void** $vftable();
+#endif
     // NOLINTEND
 };

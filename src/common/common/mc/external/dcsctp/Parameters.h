@@ -2,13 +2,11 @@
 
 #include "mc/_HeaderOutputPredefine.h"
 
-// auto generated inclusion list
-#include "mc/external/webrtc/ArrayView.h"
-
 // auto generated forward declare list
 // clang-format off
 namespace dcsctp { class Parameter; }
 namespace dcsctp { struct ParameterDescriptor; }
+namespace webrtc { template <typename T0, ::std::ptrdiff_t T1> class ArrayView; }
 // clang-format on
 
 namespace dcsctp {
@@ -25,48 +23,82 @@ public:
     public:
         // member variables
         // NOLINTBEGIN
-        ::ll::UntypedStorage<8, 24> mUnk7e9eba;
+        ::ll::UntypedStorage<8, 24> mUnkbd322c;
         // NOLINTEND
-
-    public:
-        // prevent constructor by default
-        Builder& operator=(Builder const&);
-        Builder(Builder const&);
-        Builder();
 
     public:
         // member functions
         // NOLINTBEGIN
-        MCNAPI ::dcsctp::Parameters::Builder& Add(::dcsctp::Parameter const& p);
-
+#if !defined(LL_PLAT_A)
         MCNAPI ~Builder();
+#endif
+
+        MCNAPI ::dcsctp::Parameters::Builder& Add(::dcsctp::Parameter const& p);
+        // NOLINTEND
+
+    public:
+        // special member functions without symbols
+        // NOLINTBEGIN
+        Builder() = default;
+        // NOLINTEND
+
+    public:
+        // prevent constructor by default
+        // NOLINTBEGIN
+#if !defined(LL_PLAT_A)
+        Builder& operator=(Builder const&);
+        Builder(Builder const&);
+#endif
         // NOLINTEND
 
     public:
         // destructor thunk
         // NOLINTBEGIN
-        MCNAPI void $dtor();
+#if !defined(LL_PLAT_A)
+        MCNAPI void $destructor();
+#endif
         // NOLINTEND
     };
 
 public:
     // member variables
     // NOLINTBEGIN
-    ::ll::UntypedStorage<8, 24> mUnkbd45be;
+    ::ll::UntypedStorage<8, 24> mUnk13e3a7;
     // NOLINTEND
-
-public:
-    // prevent constructor by default
-    Parameters& operator=(Parameters const&);
-    Parameters(Parameters const&);
-    Parameters();
 
 public:
     // member functions
     // NOLINTBEGIN
-    MCNAPI ::std::vector<::dcsctp::ParameterDescriptor> descriptors() const;
-
+#if !defined(LL_PLAT_A)
     MCNAPI ~Parameters();
+#endif
+
+    MCNAPI ::std::vector<::dcsctp::ParameterDescriptor> descriptors() const;
+    // NOLINTEND
+
+public:
+    // special member functions without symbols
+    // NOLINTBEGIN
+    Parameters() = default;
+
+    Parameters(::dcsctp::Parameters&&) = default;
+
+    explicit Parameters(::std::vector<uchar>);
+
+    ::dcsctp::Parameters& operator=(::dcsctp::Parameters&&) = default;
+    // NOLINTEND
+
+public:
+    // prevent constructor by default
+    // NOLINTBEGIN
+#if !defined(LL_PLAT_A)
+    Parameters& operator=(Parameters const&);
+    Parameters(Parameters const&);
+#endif
+
+#if defined(LL_PLAT_A)
+    Parameters& operator=(Parameters const&);
+#endif
     // NOLINTEND
 
 public:
@@ -78,7 +110,9 @@ public:
 public:
     // destructor thunk
     // NOLINTBEGIN
-    MCNAPI void $dtor();
+#if !defined(LL_PLAT_A)
+    MCNAPI void $destructor();
+#endif
     // NOLINTEND
 };
 

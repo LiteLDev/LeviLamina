@@ -4,15 +4,25 @@
 #include "mc/scripting/modules/minecraft/Listener.h"
 
 // auto generated inclusion list
+#include "mc/deps/script_core/lifetime_registry/scripting/ObjectHandle.h"
+#include "mc/deps/script_core/lifetime_registry/scripting/ObjectHandleValue.h"
+#include "mc/deps/script_core/lifetime_registry/scripting/TypedObjectHandle.h"
+#include "mc/deps/script_core/lifetime_registry/scripting/WeakLifetimeScope.h"
+#include "mc/deps/script_core/runtime/scripting/ContextId.h"
+#include "mc/scripting/modules/minecraft/Listener.h"
 #include "mc/world/events/EventListenerDispatcher.h"
 #include "mc/world/events/EventResult.h"
-#include "mc/world/events/ServerNetworkEventListener.h"
 
 // auto generated forward declare list
 // clang-format off
+class ServerNetworkEventListener;
+namespace ScriptModuleMinecraft { class IScriptWorldAfterEvents; }
+#if defined(LL_PLAT_A)
+namespace ScriptModuleMinecraft { class ScriptV010Events; }
+namespace ScriptModuleMinecraft { class ScriptWorldAfterEvents; }
+#endif
 struct ChatEvent;
 struct MessageEvent;
-namespace ScriptModuleMinecraft::ScriptGlobalEventListenerUtils { struct Listener; }
 // clang-format on
 
 namespace ScriptModuleMinecraft {
@@ -21,8 +31,7 @@ class ScriptServerNetworkGlobalEventListener : public ::EventListenerDispatcher<
 public:
     // member variables
     // NOLINTBEGIN
-    ::ll::TypedStorage<8, 24, ::std::vector<::ScriptModuleMinecraft::ScriptGlobalEventListenerUtils::Listener>>
-        mListeners;
+    ::std::vector<::ScriptModuleMinecraft::ScriptGlobalEventListenerUtils::Listener> mListeners;
     // NOLINTEND
 
 public:
@@ -31,6 +40,35 @@ public:
     virtual ::EventResult onEvent(::ChatEvent const& chatEvent) /*override*/;
 
     virtual ::EventResult onMessage(::MessageEvent const& messageEvent) /*override*/;
+
+    virtual ~ScriptServerNetworkGlobalEventListener() /*override*/ = default;
+    // NOLINTEND
+
+public:
+    // member functions
+    // NOLINTBEGIN
+#if defined(LL_PLAT_A)
+    MCNAPI void registerListener(
+        ::Scripting::WeakLifetimeScope const&                                     scope,
+        ::Scripting::TypedObjectHandle<::ScriptModuleMinecraft::ScriptV010Events> handle
+    );
+
+    MCNAPI void registerListener(
+        ::Scripting::WeakLifetimeScope const&                                           scope,
+        ::Scripting::TypedObjectHandle<::ScriptModuleMinecraft::ScriptWorldAfterEvents> handle
+    );
+
+    MCNAPI void
+    unregisterListener(::Scripting::TypedObjectHandle<::ScriptModuleMinecraft::IScriptWorldAfterEvents> handle);
+#endif
+    // NOLINTEND
+
+public:
+    // destructor thunk
+    // NOLINTBEGIN
+#if defined(LL_PLAT_A)
+    MCNAPI void $destructor();
+#endif
     // NOLINTEND
 
 public:
@@ -39,8 +77,14 @@ public:
     MCNAPI ::EventResult $onEvent(::ChatEvent const& chatEvent);
 
     MCNAPI ::EventResult $onMessage(::MessageEvent const& messageEvent);
+    // NOLINTEND
 
-
+public:
+    // vftables
+    // NOLINTBEGIN
+#if defined(LL_PLAT_A)
+    MCNAPI static void** $vftable();
+#endif
     // NOLINTEND
 };
 

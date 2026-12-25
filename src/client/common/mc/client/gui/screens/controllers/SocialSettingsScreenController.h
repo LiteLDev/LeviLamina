@@ -12,13 +12,9 @@ class MainMenuScreenModel;
 
 class SocialSettingsScreenController : public ::SettingsScreenControllerBase {
 public:
-    // prevent constructor by default
-    SocialSettingsScreenController();
-
-public:
     // virtual functions
     // NOLINTBEGIN
-    virtual ~SocialSettingsScreenController() /*override*/ = default;
+    virtual ~SocialSettingsScreenController() /*override*/;
     // NOLINTEND
 
 public:
@@ -30,16 +26,36 @@ public:
     // NOLINTEND
 
 public:
+    // prevent constructor by default
+    // NOLINTBEGIN
+    SocialSettingsScreenController();
+    // NOLINTEND
+
+public:
     // constructor thunks
     // NOLINTBEGIN
-    MCNAPI void* $ctor(::std::shared_ptr<::MainMenuScreenModel> model);
+    MCNAPI void* $constructor(::std::shared_ptr<::MainMenuScreenModel> model);
+    // NOLINTEND
+
+public:
+    // destructor thunk
+    // NOLINTBEGIN
+#if defined(LL_PLAT_A)
+    MCNAPI void $destructor();
+#endif
     // NOLINTEND
 
 public:
     // vftables
     // NOLINTBEGIN
-    MCNAPI static void** $vftableForScreenController();
-
     MCNAPI static void** $vftableForEnableNonOwnerReferences();
+
+#if defined(LL_PLAT_C)
+    MCNAPI static void** $vftableForScreenController();
+#endif
+
+#if defined(LL_PLAT_A)
+    MCNAPI static void** $vftable();
+#endif
     // NOLINTEND
 };

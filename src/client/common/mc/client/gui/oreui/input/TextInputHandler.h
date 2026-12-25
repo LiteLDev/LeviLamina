@@ -6,22 +6,29 @@
 #include "mc/client/gui/oreui/input/GamefaceImeComposer.h"
 #include "mc/deps/core/utility/NonOwnerPointer.h"
 #include "mc/deps/input/RectangleArea.h"
+#if defined(LL_PLAT_C)
 #include "mc/external/gameface/cohtml/ITextInputHandler.h"
+#endif
 
 // auto generated forward declare list
 // clang-format off
 class GuiData;
 class KeyboardManager;
-struct TextBoxSelection;
 namespace OreUI::InputUtils { struct TextInputResult; }
 namespace cohtml { class IInputProxy; }
 namespace cohtml { class View; }
 namespace cohtml::TextInput { struct Selection; }
+struct TextBoxSelection;
 // clang-format on
 
 namespace OreUI {
 
-class TextInputHandler : public ::cohtml::ITextInputHandler {
+#if defined(LL_PLAT_C)
+class TextInputHandler : public ::cohtml::ITextInputHandler
+#else
+class TextInputHandler
+#endif
+{
 public:
     // TextInputHandler inner types declare
     // clang-format off
@@ -33,35 +40,32 @@ public:
     public:
         // member variables
         // NOLINTBEGIN
-        ::ll::TypedStorage<8, 8, ::cohtml::IInputProxy&>                         mInputProxy;
-        ::ll::TypedStorage<8, 56, ::std::optional<::OreUI::GamefaceImeComposer>> mImeComposer;
-        ::ll::TypedStorage<4, 20, ::std::optional<::RectangleArea>>              mCaretArea;
-        ::ll::TypedStorage<4, 4, int const>                                      mMaxLength;
-        ::ll::TypedStorage<1, 1, bool const>                                     mIsMultiline;
-        ::ll::TypedStorage<1, 1, bool>                                           mIgnoreTextCallbacks;
+        ::cohtml::IInputProxy&                        mInputProxy;
+        ::std::optional<::OreUI::GamefaceImeComposer> mImeComposer;
+        ::std::optional<::RectangleArea>              mCaretArea;
+        int const                                     mMaxLength;
+        bool const                                    mIsMultiline;
+        bool                                          mIgnoreTextCallbacks;
         // NOLINTEND
 
     public:
         // prevent constructor by default
+        // NOLINTBEGIN
+#if defined(LL_PLAT_C)
         TextInputState& operator=(TextInputState const&);
-        TextInputState(TextInputState const&);
         TextInputState();
+#endif
+        // NOLINTEND
     };
 
 public:
     // member variables
     // NOLINTBEGIN
-    ::ll::TypedStorage<8, 8, ::KeyboardManager&>                                           mKeyboardManager;
-    ::ll::TypedStorage<8, 24, ::Bedrock::NotNullNonOwnerPtr<::GuiData>>                    mGuiData;
-    ::ll::TypedStorage<8, 8, ::cohtml::View*>                                              mView;
-    ::ll::TypedStorage<8, 104, ::std::optional<::OreUI::TextInputHandler::TextInputState>> mTextInputState;
+    ::KeyboardManager&                                         mKeyboardManager;
+    ::Bedrock::NotNullNonOwnerPtr<::GuiData>                   mGuiData;
+    ::cohtml::View*                                            mView;
+    ::std::optional<::OreUI::TextInputHandler::TextInputState> mTextInputState;
     // NOLINTEND
-
-public:
-    // prevent constructor by default
-    TextInputHandler& operator=(TextInputHandler const&);
-    TextInputHandler(TextInputHandler const&);
-    TextInputHandler();
 
 public:
     // virtual functions
@@ -81,6 +85,8 @@ public:
     virtual void OnFocus(::cohtml::IInputProxy* proxy) /*override*/;
 
     virtual void OnBlur(::cohtml::IInputProxy*) /*override*/;
+
+    virtual ~TextInputHandler() /*override*/ = default;
     // NOLINTEND
 
 public:
@@ -90,13 +96,19 @@ public:
 
     MCNAPI void _handleLostFocus();
 
+#if defined(LL_PLAT_A)
+    MCNAPI void _sendTextChangedEvent(::std::string const& oldText, ::std::string const& newText);
+#endif
+
     MCNAPI void _sendTextChangedEvent(::OreUI::InputUtils::TextInputResult const& inputResult);
 
     MCNAPI ::std::optional<::RectangleArea> getTextInputControlArea();
 
+#if defined(LL_PLAT_C)
     MCNAPI ::std::string getTextInputText();
 
     MCNAPI void handleNativeTextInput(::std::string_view text);
+#endif
 
     MCNAPI void imeConfirmComposition();
 
@@ -114,9 +126,25 @@ public:
     // NOLINTEND
 
 public:
+    // prevent constructor by default
+    // NOLINTBEGIN
+    TextInputHandler& operator=(TextInputHandler const&);
+    TextInputHandler();
+    TextInputHandler(TextInputHandler const&);
+    // NOLINTEND
+
+public:
     // constructor thunks
     // NOLINTBEGIN
-    MCNAPI void* $ctor(::Bedrock::NotNullNonOwnerPtr<::GuiData> guiData, ::KeyboardManager& keyboardManager);
+    MCNAPI void* $constructor(::Bedrock::NotNullNonOwnerPtr<::GuiData> guiData, ::KeyboardManager& keyboardManager);
+    // NOLINTEND
+
+public:
+    // destructor thunk
+    // NOLINTBEGIN
+#if defined(LL_PLAT_A)
+    MCNAPI void $destructor();
+#endif
     // NOLINTEND
 
 public:

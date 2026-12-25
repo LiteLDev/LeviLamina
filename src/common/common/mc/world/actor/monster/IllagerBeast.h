@@ -3,6 +3,8 @@
 #include "mc/_HeaderOutputPredefine.h"
 
 // auto generated inclusion list
+#include "mc/legacy/ActorUniqueID.h"
+#include "mc/world/actor/Mob.h"
 #include "mc/world/actor/monster/Monster.h"
 
 // auto generated forward declare list
@@ -16,13 +18,11 @@ struct ActorDefinitionIdentifier;
 
 class IllagerBeast : public ::Monster {
 public:
-    // prevent constructor by default
-    IllagerBeast();
-
-public:
     // virtual functions
     // NOLINTBEGIN
     virtual void blockedByShield(::ActorDamageSource const& source, ::Actor& blocker) /*override*/;
+
+    virtual ~IllagerBeast() /*override*/ = default;
     // NOLINTEND
 
 public:
@@ -36,9 +36,15 @@ public:
     // NOLINTEND
 
 public:
+    // prevent constructor by default
+    // NOLINTBEGIN
+    IllagerBeast();
+    // NOLINTEND
+
+public:
     // constructor thunks
     // NOLINTBEGIN
-    MCNAPI void* $ctor(
+    MCNAPI void* $constructor(
         ::ActorDefinitionGroup*            definitions,
         ::ActorDefinitionIdentifier const& definitionName,
         ::EntityContext&                   entityContext
@@ -49,8 +55,6 @@ public:
     // virtual function thunks
     // NOLINTBEGIN
     MCNAPI void $blockedByShield(::ActorDamageSource const& source, ::Actor& blocker);
-
-
     // NOLINTEND
 
 public:

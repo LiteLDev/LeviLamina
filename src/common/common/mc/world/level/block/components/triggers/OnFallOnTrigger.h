@@ -11,23 +11,49 @@
 namespace BlockEvents { class BlockEntityFallOnEvent; }
 // clang-format on
 
-class OnFallOnTrigger : public ::DefinitionTrigger, public ::IBlockComponent {
+class OnFallOnTrigger : public LL_PLATVAL_CA(::DefinitionTrigger, ::IBlockComponent),
+                        public LL_PLATVAL_CA(::IBlockComponent, ::DefinitionTrigger) {
 public:
     // member variables
     // NOLINTBEGIN
-    ::ll::TypedStorage<4, 4, float> mMinimumFallDistance;
+    float mMinimumFallDistance;
     // NOLINTEND
 
 public:
     // virtual functions
     // NOLINTBEGIN
-    virtual ~OnFallOnTrigger() = default;
+    virtual ~OnFallOnTrigger();
     // NOLINTEND
 
 public:
     // member functions
     // NOLINTBEGIN
     MCNAPI void onEvent(::BlockEvents::BlockEntityFallOnEvent const& eventData) const;
+    // NOLINTEND
+
+public:
+    // special member functions without symbols
+    // NOLINTBEGIN
+    OnFallOnTrigger() = default;
+
+    OnFallOnTrigger(::OnFallOnTrigger&&) = default;
+
+    ::OnFallOnTrigger& operator=(::OnFallOnTrigger&&) = default;
+    // NOLINTEND
+
+public:
+    // prevent constructor by default
+    // NOLINTBEGIN
+    OnFallOnTrigger& operator=(OnFallOnTrigger const&);
+    OnFallOnTrigger(OnFallOnTrigger const&);
+    // NOLINTEND
+
+public:
+    // destructor thunk
+    // NOLINTBEGIN
+#if defined(LL_PLAT_A)
+    MCNAPI void $destructor();
+#endif
     // NOLINTEND
 
 public:

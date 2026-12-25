@@ -17,13 +17,17 @@ struct TrustComponent {
 public:
     // member variables
     // NOLINTBEGIN
-    ::ll::TypedStorage<8, 64, ::std::unordered_set<::ActorUniqueID>> mTrustedPlayerIDs;
+    ::std::unordered_set<::ActorUniqueID> mTrustedPlayerIDs;
     // NOLINTEND
 
 public:
     // member functions
     // NOLINTBEGIN
     MCNAPI void addAdditionalSaveData(::CompoundTag& tag) const;
+
+#if defined(LL_PLAT_A)
+    MCNAPI void assignTrustedPlayer(::ActorUniqueID const& playerID);
+#endif
 
     MCNAPI void readAdditionalSaveData(::Actor&, ::CompoundTag const& tag, ::DataLoadHelper&);
     // NOLINTEND

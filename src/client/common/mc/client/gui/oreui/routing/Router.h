@@ -14,6 +14,9 @@
 // clang-format off
 class AbstractScene;
 class ISceneStack;
+#if defined(LL_PLAT_A)
+namespace Bedrock::PubSub { class Subscription; }
+#endif
 namespace Bedrock::PubSub::ThreadModel { struct MultiThreaded; }
 namespace OreUI { class IRouteMatcher; }
 namespace OreUI { class IRoutePrerequisiteHandler; }
@@ -35,48 +38,74 @@ public:
         Flux   = 1,
     };
 
-    struct DeferredChangeNotification {
-    public:
-        // member variables
-        // NOLINTBEGIN
-        ::ll::TypedStorage<8, 160, ::std::optional<::OreUI::RouterLocation>> mOldLocation;
-        ::ll::TypedStorage<8, 160, ::std::optional<::OreUI::RouterLocation>> mCurrentLocation;
-        // NOLINTEND
-    };
-
+#if defined(LL_PLAT_C)
     using OnRouteChangedCallback = void(
         ::std::optional<::OreUI::RouterLocation> const&,
         ::std::optional<::OreUI::RouterLocation> const&,
         ::OreUI::RouterAction
     );
+#endif
+
+    struct DeferredChangeNotification {
+    public:
+        // member variables
+        // NOLINTBEGIN
+        ::std::optional<::OreUI::RouterLocation> mOldLocation;
+        ::std::optional<::OreUI::RouterLocation> mCurrentLocation;
+        // NOLINTEND
+
+    public:
+        // member functions
+        // NOLINTBEGIN
+#if defined(LL_PLAT_C)
+        MCNAPI ~DeferredChangeNotification();
+#endif
+        // NOLINTEND
+
+    public:
+        // special member functions without symbols
+        // NOLINTBEGIN
+        DeferredChangeNotification(
+            ::std::optional<::OreUI::RouterLocation> const&,
+            ::std::optional<::OreUI::RouterLocation> const&
+        );
+        // NOLINTEND
+
+    public:
+        // prevent constructor by default
+        // NOLINTBEGIN
+        DeferredChangeNotification();
+        // NOLINTEND
+
+    public:
+        // destructor thunk
+        // NOLINTBEGIN
+#if defined(LL_PLAT_C)
+        MCNAPI void $destructor();
+#endif
+        // NOLINTEND
+    };
 
 public:
     // member variables
     // NOLINTBEGIN
-    ::ll::TypedStorage<8, 128, ::OreUI::RouterHistory>                        mHistory;
-    ::ll::TypedStorage<8, 8, ::std::unique_ptr<::OreUI::IRouteMatcher const>> mRouteMatcher;
-    ::ll::TypedStorage<8, 24, ::Bedrock::NotNullNonOwnerPtr<::ISceneStack>>   mSceneStack;
-    ::ll::TypedStorage<
-        8,
-        128,
-        ::Bedrock::PubSub::Publisher<
-            void(
-                ::std::optional<::OreUI::RouterLocation> const&,
-                ::std::optional<::OreUI::RouterLocation> const&,
-                ::OreUI::RouterAction
-            ),
-            ::Bedrock::PubSub::ThreadModel::MultiThreaded,
-            0>>
-                                                                                          mOnRouteChangedPublisher;
-    ::ll::TypedStorage<8, 8, ::std::unique_ptr<::OreUI::IRoutePrerequisiteHandler>>       mPrerequisiteHandler;
-    ::ll::TypedStorage<8, 8, ::std::unique_ptr<::OreUI::RouterEventing>>                  mEventing;
-    ::ll::TypedStorage<1, 1, bool>                                                        mIsNotifyingListeners;
-    ::ll::TypedStorage<8, 24, ::std::vector<::OreUI::Router::DeferredChangeNotification>> mDeferredChangeNotifications;
+    ::OreUI::RouterHistory                          mHistory;
+    ::std::unique_ptr<::OreUI::IRouteMatcher const> mRouteMatcher;
+    ::Bedrock::NotNullNonOwnerPtr<::ISceneStack>    mSceneStack;
+    ::Bedrock::PubSub::Publisher<
+        void(
+            ::std::optional<::OreUI::RouterLocation> const&,
+            ::std::optional<::OreUI::RouterLocation> const&,
+            ::OreUI::RouterAction
+        ),
+        ::Bedrock::PubSub::ThreadModel::MultiThreaded,
+        0>
+                                                               mOnRouteChangedPublisher;
+    ::std::unique_ptr<::OreUI::IRoutePrerequisiteHandler>      mPrerequisiteHandler;
+    ::std::unique_ptr<::OreUI::RouterEventing>                 mEventing;
+    bool                                                       mIsNotifyingListeners;
+    ::std::vector<::OreUI::Router::DeferredChangeNotification> mDeferredChangeNotifications;
     // NOLINTEND
-
-public:
-    // prevent constructor by default
-    Router();
 
 public:
     // member functions
@@ -88,12 +117,19 @@ public:
         ::Bedrock::NotNullNonOwnerPtr<::ISceneStack> const&   sceneStack
     );
 
-    MCAPI void _onChange(
+    LL_PLATVAL_SC(MCNAPI, MCAPI) ~Router();
+
+#if defined(LL_PLAT_A)
+    MCNAPI ::std::vector<::OreUI::RouterLocation> _buildProjectedHistory() const;
+#endif
+
+    LL_PLATVAL_SC(MCNAPI, MCAPI)
+    void _onChange(
         ::std::optional<::OreUI::RouterLocation> const& oldLocation,
         ::std::optional<::OreUI::RouterLocation> const& currentLocation
     );
 
-    MCAPI bool _pushRoute(::std::string const& route, ::OreUI::Router::RouterPushMode mode);
+    LL_PLATVAL_SC(MCNAPI, MCAPI) bool _pushRoute(::std::string const& route, ::OreUI::Router::RouterPushMode mode);
 
     MCNAPI void _replaceCurrentRouteInHistory(
         ::std::string const&                      newRoute,
@@ -101,29 +137,69 @@ public:
         ::std::shared_ptr<::AbstractScene> const& scene
     );
 
-    MCAPI ::std::optional<::OreUI::RouterLocation> getCurrentLocation() const;
+#if defined(LL_PLAT_A)
+    MCNAPI ::Bedrock::PubSub::Subscription addObserver(
+        ::std::function<void(
+            ::std::optional<::OreUI::RouterLocation> const&,
+            ::std::optional<::OreUI::RouterLocation> const&,
+            ::OreUI::RouterAction
+        )> const& callback
+    );
 
-    MCAPI void goBack();
+    MCNAPI bool areRoutesCompatible(::std::string const& routeA, ::std::string const& routeB) const;
+#endif
+
+    LL_PLATVAL_SC(MCNAPI, MCAPI)::std::optional<::OreUI::RouterLocation> getCurrentLocation() const;
+
+#if defined(LL_PLAT_A)
+    MCNAPI ::std::vector<::std::string> getFullHistory() const;
+
+    MCNAPI ::std::vector<::OreUI::RouterLocation> const& getFullRouterLocationHistory() const;
+
+    MCNAPI uint64 getHistoryLength() const;
+
+    MCNAPI ::std::string const& getLastAction() const;
+#endif
+
+    LL_PLATVAL_SC(MCNAPI, MCAPI) void goBack();
 
     MCNAPI bool isCurrentRoute(::std::string_view route) const;
 
-    MCAPI bool replaceRoute(::std::string const& route);
+#if defined(LL_PLAT_A)
+    MCNAPI bool pushRoute(::std::string const& route);
+
+    MCNAPI bool pushRouteWithFlux(::std::string const& route);
+#endif
+
+    LL_PLATVAL_SC(MCNAPI, MCAPI) bool replaceRoute(::std::string const& route);
 
     MCNAPI void replaceRouteMatcher(::std::unique_ptr<::OreUI::IRouteMatcher> newRouteMatcher);
+    // NOLINTEND
 
-    MCAPI ~Router();
+public:
+    // special member functions without symbols
+    // NOLINTBEGIN
+    Router(::OreUI::Router const&) = default;
+
+    ::OreUI::Router& operator=(::OreUI::Router const&) = default;
+    // NOLINTEND
+
+public:
+    // prevent constructor by default
+    // NOLINTBEGIN
+    Router();
     // NOLINTEND
 
 public:
     // static variables
     // NOLINTBEGIN
-    MCNAPI static ::std::add_lvalue_reference_t<char const[]> BEDROCK_PREFIX();
+    MCNAPI static ::std::add_lvalue_reference_t<char const[14]> BEDROCK_PREFIX();
     // NOLINTEND
 
 public:
     // constructor thunks
     // NOLINTBEGIN
-    MCNAPI void* $ctor(
+    MCNAPI void* $constructor(
         ::std::unique_ptr<::OreUI::IRouteMatcher const>       routeMatcher,
         ::std::unique_ptr<::OreUI::IRoutePrerequisiteHandler> prerequisiteHandler,
         ::std::unique_ptr<::OreUI::RouterEventing>            routerEventing,
@@ -134,7 +210,7 @@ public:
 public:
     // destructor thunk
     // NOLINTBEGIN
-    MCAPI void $dtor();
+    LL_PLATVAL_SC(MCNAPI, MCAPI) void $destructor();
     // NOLINTEND
 };
 

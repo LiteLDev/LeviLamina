@@ -3,8 +3,14 @@
 #include "mc/_HeaderOutputPredefine.h"
 
 // auto generated inclusion list
-#include "mc/deps/script_core/lifetime_registry/scripting/StrongTypedObjectHandle.h"
-#include "mc/deps/script_core/runtime/scripting/Result.h"
+#if defined(LL_PLAT_A)
+#include "mc/common/SubClientId.h"
+#include "mc/scripting/modules/minecraft/ErrorMemberType.h"
+#include "mc/scripting/modules/minecraft/player/ScriptPlayerSplitScreenSlot.h"
+#endif
+#if !defined(LL_PLAT_A)
+#include "mc/world/level/block/actor/BlockActorType.h"
+#endif
 #include "mc/world/level/block/actor/component/EntityStorageBlockActorComponent.h"
 #include "mc/world/persistence/DynamicPropertyDefinePropertyError.h"
 
@@ -12,113 +18,122 @@
 // clang-format off
 class Actor;
 class Block;
+#if !defined(LL_PLAT_A)
 class Dimension;
+#endif
 class PropertyComponent;
 class PropertyMetadata;
-struct PlayerUpdateEntityOverridesPacketPayload;
+#if !defined(LL_PLAT_A)
+class ScriptBindingReleaseList;
+#endif
+#if defined(LL_PLAT_A)
+class Vec3;
+#endif
+#if !defined(LL_PLAT_A)
 namespace Editor::ScriptModule { class ScriptRelativeVolumeListBlockVolume; }
+#endif
 namespace ScriptModuleMinecraft { class ScriptActor; }
+#if !defined(LL_PLAT_A)
 namespace ScriptModuleMinecraft { class ScriptBiomeType; }
+#endif
 namespace ScriptModuleMinecraft { class ScriptBlockPermutation; }
 namespace ScriptModuleMinecraft { class ScriptBlockType; }
+#if !defined(LL_PLAT_A)
 namespace ScriptModuleMinecraft { class ScriptBlockVolumeBase; }
+#endif
 namespace ScriptModuleMinecraft { class ScriptScoreboardIdentity; }
 namespace ScriptModuleMinecraft { struct IScriptAfterEventSignalBuilder; }
+#if !defined(LL_PLAT_A)
 namespace ScriptModuleMinecraft { struct ScriptBiomeFillOptions; }
 namespace ScriptModuleMinecraft { struct ScriptUnloadedChunksError; }
+#endif
 namespace Scripting { class ModuleBindingBuilder; }
 namespace Scripting { struct ClassBinding; }
+#if !defined(LL_PLAT_A)
 namespace Scripting { struct EngineError; }
+#endif
 namespace Scripting { struct EnumBinding; }
 namespace Scripting { struct Error; }
+#if !defined(LL_PLAT_A)
 namespace Scripting { struct InvalidArgumentError; }
+namespace Scripting { template <typename T0, typename... T1> class Result; }
+#endif
+namespace Scripting { template <typename T0> class StrongTypedObjectHandle; }
+struct PlayerUpdateEntityOverridesPacketPayload;
 // clang-format on
 
 namespace ScriptModuleMinecraft {
+
 // functions
 // NOLINTBEGIN
-MCNAPI ::Scripting::Error
-_handleDefinePropertyError(::DynamicPropertyDefinePropertyError error, ::std::string const& identifier);
-
-MCNAPI ::std::optional<::Scripting::Error> _tryQueueUpdateForOverridenProperty(
-    ::Actor&                                          actor,
-    ::PropertyComponent const&                        props,
-    ::PlayerUpdateEntityOverridesPacketPayload&       payload,
-    ::PropertyMetadata const&                         propertyMetadata,
-    ::std::variant<float, bool, ::std::string> const& value
+MCNAPI ::Block const* extractBlockFromVariant(
+    ::std::variant<
+        ::std::string,
+        ::Scripting::StrongTypedObjectHandle<::ScriptModuleMinecraft::ScriptBlockType>,
+        ::Scripting::StrongTypedObjectHandle<::ScriptModuleMinecraft::ScriptBlockPermutation>> const& block
 );
-
-MCNAPI ::std::optional<::Scripting::Error> _tryQueueUpdateForRemovedOverride(
-    ::Actor&                   actor,
-    ::PropertyComponent const& props,
-    ::PropertyMetadata const&  propertyMetadata
-);
-
-MCNAPI ::std::optional<::Scripting::Error> _validatePropertyMetadata(
-    ::PropertyMetadata const* propertyMetadata,
-    ::Actor const*            actor,
-    ::std::string const&      identifier
-);
-
-MCNAPI ::Scripting::EnumBinding bindActorHealCause();
-
-MCNAPI ::Scripting::EnumBinding bindActorLocatorEnum();
-
-MCNAPI ::Scripting::EnumBinding bindActorSwingSource();
 
 MCNAPI ::Scripting::ClassBinding bindBlockLocation();
 
-MCNAPI ::Scripting::EnumBinding bindButtonInputAction();
-
-MCNAPI ::Scripting::EnumBinding bindButtonInputState();
-
-MCNAPI ::Scripting::EnumBinding bindCameraShakeTypeEnum();
-
 MCNAPI ::Scripting::EnumBinding bindCloneBlocksCloneMode();
-
-MCNAPI ::Scripting::EnumBinding bindCommandPermissionLevel();
-
-MCNAPI ::Scripting::EnumBinding bindCustomCommandParamTypes();
-
-MCNAPI ::Scripting::EnumBinding bindCustomCommandSource();
-
-MCNAPI ::Scripting::EnumBinding bindCustomCommandStatus();
-
-MCNAPI ::Scripting::EnumBinding bindEntitySpawnCategory();
-
-MCNAPI ::Scripting::EnumBinding bindEntitySpawnReason();
 
 MCNAPI ::Scripting::EnumBinding bindFacingEnumV010();
 
 MCNAPI ::Scripting::EnumBinding bindFacingEnumV1();
 
-MCNAPI ::Scripting::EnumBinding bindHeldItemOption();
-
 MCNAPI void bindHudElements(::Scripting::ModuleBindingBuilder& moduleBuilder);
 
 MCNAPI void bindHudVisibility(::Scripting::ModuleBindingBuilder& moduleBuilder);
 
-MCNAPI ::Scripting::EnumBinding bindItemLockMode();
-
-MCNAPI ::Scripting::EnumBinding bindLiquidTypeEnum();
-
 MCNAPI void bindMoonPhases(::Scripting::ModuleBindingBuilder& moduleBuilder);
-
-MCNAPI ::Scripting::EnumBinding bindPlayerPermissionLevel();
-
-MCNAPI ::Scripting::EnumBinding bindScriptDisplayObjectiveSlotId();
-
-MCNAPI ::Scripting::EnumBinding bindScriptEventSource();
-
-MCNAPI ::Scripting::EnumBinding bindScriptPlayerInventoryType();
-
-MCNAPI ::Scripting::EnumBinding bindScriptPlayerSplitScreenSlot();
 
 MCNAPI ::Scripting::EnumBinding bindTimeOfDay();
 
+MCNAPI ::Scripting::EnumBinding bindActorHealCause();
+
+MCNAPI ::Scripting::EnumBinding bindActorSwingSource();
+
+#if !defined(LL_PLAT_A)
+MCNAPI ::Scripting::Result<
+    void,
+    ::ScriptModuleMinecraft::ScriptUnloadedChunksError,
+    ::Scripting::InvalidArgumentError,
+    ::Scripting::EngineError>
+fillBiomes(
+    ::Dimension& dimension,
+    ::std::variant<
+        ::Scripting::StrongTypedObjectHandle<::ScriptModuleMinecraft::ScriptBlockVolumeBase>,
+        ::Scripting::StrongTypedObjectHandle<::Editor::ScriptModule::ScriptRelativeVolumeListBlockVolume>> const&
+                                                                                          volume,
+    ::Scripting::StrongTypedObjectHandle<::ScriptModuleMinecraft::ScriptBiomeType> const& biomeType,
+    ::ScriptModuleMinecraft::ScriptBiomeFillOptions const&                                options
+);
+#endif
+
+MCNAPI ::Scripting::EnumBinding bindLiquidTypeEnum();
+
 MCNAPI ::Scripting::EnumBinding bindTintMethodEnums();
 
+#if !defined(LL_PLAT_A)
 MCNAPI bool blockHasScriptableInventory(::Block const& block);
+#endif
+
+MCNAPI ::Scripting::Error entityStorageBlockActorComponentError(
+    ::EntityStorageBlockActorComponent::EntityStorageResult result,
+    char const*                                             operation
+);
+
+MCNAPI ::Scripting::EnumBinding bindCameraShakeTypeEnum();
+
+MCNAPI ::Scripting::EnumBinding bindCommandPermissionLevel();
+
+MCNAPI ::Scripting::EnumBinding bindCustomCommandParamTypes();
+
+MCNAPI ::Scripting::EnumBinding bindCustomCommandStatus();
+
+MCNAPI ::Scripting::EnumBinding bindCustomCommandSource();
+
+MCNAPI ::Scripting::EnumBinding bindScriptEventSource();
 
 MCNAPI ::std::unique_ptr<::ScriptModuleMinecraft::IScriptAfterEventSignalBuilder>
 createBlockContainerClosedAfterEventMetadata();
@@ -131,7 +146,36 @@ createBlockExplodeAfterEventMetadata();
 
 MCNAPI ::std::unique_ptr<::ScriptModuleMinecraft::IScriptAfterEventSignalBuilder> createButtonPushAfterEventMetadata();
 
-MCNAPI ::std::unique_ptr<::ScriptModuleMinecraft::IScriptAfterEventSignalBuilder> createChatSendAfterEventMetadata();
+MCNAPI ::std::unique_ptr<::ScriptModuleMinecraft::IScriptAfterEventSignalBuilder> createExplosionAfterEventMetadata();
+
+MCNAPI ::std::unique_ptr<::ScriptModuleMinecraft::IScriptAfterEventSignalBuilder> createLeverActionAfterEventMetadata();
+
+MCNAPI ::std::unique_ptr<::ScriptModuleMinecraft::IScriptAfterEventSignalBuilder>
+createPistonActivateAfterEventMetadata();
+
+MCNAPI ::std::unique_ptr<::ScriptModuleMinecraft::IScriptAfterEventSignalBuilder>
+createPlayerBreakBlockAfterEventMetadata();
+
+MCNAPI ::std::unique_ptr<::ScriptModuleMinecraft::IScriptAfterEventSignalBuilder>
+createPlayerCancelBreakingBlockAfterEventMetadata();
+
+MCNAPI ::std::unique_ptr<::ScriptModuleMinecraft::IScriptAfterEventSignalBuilder>
+createPlayerPlaceBlockAfterEventMetadata();
+
+MCNAPI ::std::unique_ptr<::ScriptModuleMinecraft::IScriptAfterEventSignalBuilder>
+createPlayerStartBreakingBlockAfterEventMetadata();
+
+MCNAPI ::std::unique_ptr<::ScriptModuleMinecraft::IScriptAfterEventSignalBuilder>
+createPressurePlatePopAfterEventMetadata();
+
+MCNAPI ::std::unique_ptr<::ScriptModuleMinecraft::IScriptAfterEventSignalBuilder>
+createPressurePlatePushAfterEventMetadata();
+
+MCNAPI ::std::unique_ptr<::ScriptModuleMinecraft::IScriptAfterEventSignalBuilder>
+createTargetBlockHitAfterEventMetadata();
+
+MCNAPI ::std::unique_ptr<::ScriptModuleMinecraft::IScriptAfterEventSignalBuilder>
+createTripWireTripAfterEventMetadata();
 
 MCNAPI ::std::unique_ptr<::ScriptModuleMinecraft::IScriptAfterEventSignalBuilder>
 createDataDrivenEntityTriggerAfterEventMetadata();
@@ -186,10 +230,11 @@ MCNAPI ::std::unique_ptr<::ScriptModuleMinecraft::IScriptAfterEventSignalBuilder
 MCNAPI ::std::unique_ptr<::ScriptModuleMinecraft::IScriptAfterEventSignalBuilder>
 createEntityUpgradeAfterEventMetadata();
 
-MCNAPI ::std::unique_ptr<::ScriptModuleMinecraft::IScriptAfterEventSignalBuilder> createExplosionAfterEventMetadata();
+MCNAPI ::std::unique_ptr<::ScriptModuleMinecraft::IScriptAfterEventSignalBuilder>
+createProjectileHitBlockAfterEventMetadata();
 
 MCNAPI ::std::unique_ptr<::ScriptModuleMinecraft::IScriptAfterEventSignalBuilder>
-createGameRuleChangeAfterEventMetadata();
+createProjectileHitEntityAfterEventMetadata();
 
 MCNAPI ::std::unique_ptr<::ScriptModuleMinecraft::IScriptAfterEventSignalBuilder>
 createItemCompleteUseAfterEventMetadata();
@@ -212,7 +257,10 @@ MCNAPI ::std::unique_ptr<::ScriptModuleMinecraft::IScriptAfterEventSignalBuilder
 
 MCNAPI ::std::unique_ptr<::ScriptModuleMinecraft::IScriptAfterEventSignalBuilder> createItemUseOnAfterEventMetadata();
 
-MCNAPI ::std::unique_ptr<::ScriptModuleMinecraft::IScriptAfterEventSignalBuilder> createLeverActionAfterEventMetadata();
+MCNAPI ::std::unique_ptr<::ScriptModuleMinecraft::IScriptAfterEventSignalBuilder> createChatSendAfterEventMetadata();
+
+MCNAPI ::std::unique_ptr<::ScriptModuleMinecraft::IScriptAfterEventSignalBuilder>
+createGameRuleChangeAfterEventMetadata();
 
 MCNAPI ::std::unique_ptr<::ScriptModuleMinecraft::IScriptAfterEventSignalBuilder>
 createMessageReceiveAfterEventMetadata();
@@ -221,16 +269,30 @@ MCNAPI ::std::unique_ptr<::ScriptModuleMinecraft::IScriptAfterEventSignalBuilder
 createPackSettingChangeAfterEventMetadata();
 
 MCNAPI ::std::unique_ptr<::ScriptModuleMinecraft::IScriptAfterEventSignalBuilder>
-createPistonActivateAfterEventMetadata();
+createSoundCompletedAfterEventMetadata();
 
 MCNAPI ::std::unique_ptr<::ScriptModuleMinecraft::IScriptAfterEventSignalBuilder>
-createPlayerBreakBlockAfterEventMetadata();
+createWeatherChangeAfterEventMetadata();
+
+MCNAPI ::std::unique_ptr<::ScriptModuleMinecraft::IScriptAfterEventSignalBuilder>
+createWorldClockPausedAfterEventMetadata();
+
+MCNAPI ::std::unique_ptr<::ScriptModuleMinecraft::IScriptAfterEventSignalBuilder>
+createWorldClockResumedAfterEventMetadata();
+
+MCNAPI ::std::unique_ptr<::ScriptModuleMinecraft::IScriptAfterEventSignalBuilder>
+createWorldClockTimeMarkerAfterEventMetadata();
+
+MCNAPI ::std::unique_ptr<::ScriptModuleMinecraft::IScriptAfterEventSignalBuilder>
+createWorldClockTimeModifiedAfterEventMetadata();
+
+MCNAPI ::std::unique_ptr<::ScriptModuleMinecraft::IScriptAfterEventSignalBuilder>
+createWorldInitializeAfterEventMetadata();
+
+MCNAPI ::std::unique_ptr<::ScriptModuleMinecraft::IScriptAfterEventSignalBuilder> createWorldLoadAfterEventMetadata();
 
 MCNAPI ::std::unique_ptr<::ScriptModuleMinecraft::IScriptAfterEventSignalBuilder>
 createPlayerButtonInputAfterEventMetadata();
-
-MCNAPI ::std::unique_ptr<::ScriptModuleMinecraft::IScriptAfterEventSignalBuilder>
-createPlayerCancelBreakingBlockAfterEventMetadata();
 
 MCNAPI ::std::unique_ptr<::ScriptModuleMinecraft::IScriptAfterEventSignalBuilder>
 createPlayerCraftedRecipeCraftingBlockAfterEventMetadata();
@@ -271,13 +333,7 @@ MCNAPI ::std::unique_ptr<::ScriptModuleMinecraft::IScriptAfterEventSignalBuilder
 
 MCNAPI ::std::unique_ptr<::ScriptModuleMinecraft::IScriptAfterEventSignalBuilder> createPlayerLeaveAfterEventMetadata();
 
-MCNAPI ::std::unique_ptr<::ScriptModuleMinecraft::IScriptAfterEventSignalBuilder>
-createPlayerPlaceBlockAfterEventMetadata();
-
 MCNAPI ::std::unique_ptr<::ScriptModuleMinecraft::IScriptAfterEventSignalBuilder> createPlayerSpawnAfterEventMetadata();
-
-MCNAPI ::std::unique_ptr<::ScriptModuleMinecraft::IScriptAfterEventSignalBuilder>
-createPlayerStartBreakingBlockAfterEventMetadata();
 
 MCNAPI ::std::unique_ptr<::ScriptModuleMinecraft::IScriptAfterEventSignalBuilder>
 createPlayerSwingStartAfterEventMetadata();
@@ -285,73 +341,46 @@ createPlayerSwingStartAfterEventMetadata();
 MCNAPI ::std::unique_ptr<::ScriptModuleMinecraft::IScriptAfterEventSignalBuilder>
 createPlayerUseNameTagAfterEventMetadata();
 
-MCNAPI ::std::unique_ptr<::ScriptModuleMinecraft::IScriptAfterEventSignalBuilder>
-createPressurePlatePopAfterEventMetadata();
+MCNAPI ::Scripting::EnumBinding bindButtonInputAction();
 
-MCNAPI ::std::unique_ptr<::ScriptModuleMinecraft::IScriptAfterEventSignalBuilder>
-createPressurePlatePushAfterEventMetadata();
+MCNAPI ::Scripting::EnumBinding bindButtonInputState();
 
-MCNAPI ::std::unique_ptr<::ScriptModuleMinecraft::IScriptAfterEventSignalBuilder>
-createProjectileHitBlockAfterEventMetadata();
+MCNAPI ::Scripting::EnumBinding bindHeldItemOption();
 
-MCNAPI ::std::unique_ptr<::ScriptModuleMinecraft::IScriptAfterEventSignalBuilder>
-createProjectileHitEntityAfterEventMetadata();
+MCNAPI ::Scripting::EnumBinding bindItemLockMode();
 
-MCNAPI ::std::unique_ptr<::ScriptModuleMinecraft::IScriptAfterEventSignalBuilder>
-createSoundCompletedAfterEventMetadata();
+MCNAPI ::Scripting::EnumBinding bindScriptPlayerInventoryType();
 
-MCNAPI ::std::unique_ptr<::ScriptModuleMinecraft::IScriptAfterEventSignalBuilder>
-createTargetBlockHitAfterEventMetadata();
+MCNAPI ::Scripting::EnumBinding bindActorLocatorEnum();
 
-MCNAPI ::std::unique_ptr<::ScriptModuleMinecraft::IScriptAfterEventSignalBuilder>
-createTripWireTripAfterEventMetadata();
+MCNAPI ::Scripting::Error
+_handleDefinePropertyError(::DynamicPropertyDefinePropertyError error, ::std::string const& identifier);
 
-MCNAPI ::std::unique_ptr<::ScriptModuleMinecraft::IScriptAfterEventSignalBuilder>
-createWeatherChangeAfterEventMetadata();
-
-MCNAPI ::std::unique_ptr<::ScriptModuleMinecraft::IScriptAfterEventSignalBuilder>
-createWorldClockPausedAfterEventMetadata();
-
-MCNAPI ::std::unique_ptr<::ScriptModuleMinecraft::IScriptAfterEventSignalBuilder>
-createWorldClockResumedAfterEventMetadata();
-
-MCNAPI ::std::unique_ptr<::ScriptModuleMinecraft::IScriptAfterEventSignalBuilder>
-createWorldClockTimeMarkerAfterEventMetadata();
-
-MCNAPI ::std::unique_ptr<::ScriptModuleMinecraft::IScriptAfterEventSignalBuilder>
-createWorldClockTimeModifiedAfterEventMetadata();
-
-MCNAPI ::std::unique_ptr<::ScriptModuleMinecraft::IScriptAfterEventSignalBuilder>
-createWorldInitializeAfterEventMetadata();
-
-MCNAPI ::std::unique_ptr<::ScriptModuleMinecraft::IScriptAfterEventSignalBuilder> createWorldLoadAfterEventMetadata();
-
-MCNAPI ::Scripting::Error entityStorageBlockActorComponentError(
-    ::EntityStorageBlockActorComponent::EntityStorageResult result,
-    char const*                                             operation
+MCNAPI ::std::optional<::Scripting::Error> _tryQueueUpdateForOverridenProperty(
+    ::Actor&                                          actor,
+    ::PropertyComponent const&                        props,
+    ::PlayerUpdateEntityOverridesPacketPayload&       payload,
+    ::PropertyMetadata const&                         propertyMetadata,
+    ::std::variant<float, bool, ::std::string> const& value
 );
 
-MCNAPI ::Block const* extractBlockFromVariant(
-    ::std::variant<
-        ::std::string,
-        ::Scripting::StrongTypedObjectHandle<::ScriptModuleMinecraft::ScriptBlockType>,
-        ::Scripting::StrongTypedObjectHandle<::ScriptModuleMinecraft::ScriptBlockPermutation>> const& block
+MCNAPI ::std::optional<::Scripting::Error> _tryQueueUpdateForRemovedOverride(
+    ::Actor&                   actor,
+    ::PropertyComponent const& props,
+    ::PropertyMetadata const&  propertyMetadata
 );
 
-MCNAPI ::Scripting::Result<
-    void,
-    ::ScriptModuleMinecraft::ScriptUnloadedChunksError,
-    ::Scripting::InvalidArgumentError,
-    ::Scripting::EngineError>
-fillBiomes(
-    ::Dimension& dimension,
-    ::std::variant<
-        ::Scripting::StrongTypedObjectHandle<::ScriptModuleMinecraft::ScriptBlockVolumeBase>,
-        ::Scripting::StrongTypedObjectHandle<::Editor::ScriptModule::ScriptRelativeVolumeListBlockVolume>> const&
-                                                                                          volume,
-    ::Scripting::StrongTypedObjectHandle<::ScriptModuleMinecraft::ScriptBiomeType> const& biomeType,
-    ::ScriptModuleMinecraft::ScriptBiomeFillOptions const&                                options
+MCNAPI ::std::optional<::Scripting::Error> _validatePropertyMetadata(
+    ::PropertyMetadata const* propertyMetadata,
+    ::Actor const*            actor,
+    ::std::string const&      identifier
 );
+
+MCNAPI ::Scripting::EnumBinding bindPlayerPermissionLevel();
+
+MCNAPI ::Scripting::EnumBinding bindScriptPlayerSplitScreenSlot();
+
+MCNAPI ::Scripting::EnumBinding bindScriptDisplayObjectiveSlotId();
 
 MCNAPI ::std::string getScriptScoreboardParticipantName(
     ::std::variant<
@@ -359,6 +388,50 @@ MCNAPI ::std::string getScriptScoreboardParticipantName(
         ::Scripting::StrongTypedObjectHandle<::ScriptModuleMinecraft::ScriptActor>,
         ::std::string> const& participant
 );
+
+MCNAPI ::Scripting::EnumBinding bindEntitySpawnCategory();
+
+MCNAPI ::Scripting::EnumBinding bindEntitySpawnReason();
+
+#if defined(LL_PLAT_A)
+MCNAPI ::Vec3 extractLocalBlockPosFromWorldHitPos(::Vec3 const& worldPos);
+
+MCNAPI ::std::string formatErrorMessage(
+    ::ScriptModuleMinecraft::ErrorMemberType memberType,
+    ::std::string_view                       propertyName,
+    ::std::string_view                       objectTypeName
+);
+
+MCNAPI bool blockHasScriptableInventory(::Block const& block);
+
+MCNAPI ::std::unique_ptr<::ScriptModuleMinecraft::IScriptAfterEventSignalBuilder>
+createButtonPushV1AfterEventMetadata();
+
+MCNAPI ::std::unique_ptr<::ScriptModuleMinecraft::IScriptAfterEventSignalBuilder>
+createLeverActionV1AfterEventMetadata();
+
+MCNAPI ::std::unique_ptr<::ScriptModuleMinecraft::IScriptAfterEventSignalBuilder>
+createPlayerJoinV1AfterEventMetadata();
+
+MCNAPI ::std::unique_ptr<::ScriptModuleMinecraft::IScriptAfterEventSignalBuilder>
+createPlayerLeaveV1AfterEventMetadata();
+
+MCNAPI ::std::unique_ptr<::ScriptModuleMinecraft::IScriptAfterEventSignalBuilder>
+createPlayerSpawnV1AfterEventMetadata();
+
+MCNAPI ::ScriptModuleMinecraft::ScriptPlayerSplitScreenSlot subClientIdToScriptPlayerSplitScreenSlot(::SubClientId id);
+#endif
+// NOLINTEND
+
+// static variables
+// NOLINTBEGIN
+#if !defined(LL_PLAT_A)
+MCNAPI ::std::vector<::BlockActorType> const& inventoryComponentBlockActorTypes();
+
+MCNAPI ::ScriptBindingReleaseList const& sEffectsReleases();
+#endif
+
+MCNAPI ::std::add_lvalue_reference_t<char const* const[10]> v010Effects();
 // NOLINTEND
 
 } // namespace ScriptModuleMinecraft

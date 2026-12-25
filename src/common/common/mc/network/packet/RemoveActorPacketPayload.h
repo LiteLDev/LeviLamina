@@ -9,6 +9,14 @@ struct RemoveActorPacketPayload {
 public:
     // member variables
     // NOLINTBEGIN
-    ::ll::TypedStorage<8, 8, ::ActorUniqueID> mEntityId;
+    ::ActorUniqueID mEntityId;
+    // NOLINTEND
+
+public:
+    // special member functions without symbols
+    // NOLINTBEGIN
+    RemoveActorPacketPayload() = default;
+
+    explicit RemoveActorPacketPayload(::ActorUniqueID);
     // NOLINTEND
 };

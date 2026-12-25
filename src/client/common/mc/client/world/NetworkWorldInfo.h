@@ -6,7 +6,13 @@
 #include "mc/certificates/identity/ServerSupportedAuthenticationTypes.h"
 #include "mc/client/game/ExternalServer.h"
 #include "mc/client/social/MultiplayerGameInfo.h"
+#if defined(LL_PLAT_A)
+#include "mc/client/world/NetworkWorldType.h"
+#endif
 #include "mc/client/world/WorldInfo.h"
+#if defined(LL_PLAT_A)
+#include "mc/client/world/WorldPingStatus.h"
+#endif
 #include "mc/network/PingedCompatibleServer.h"
 
 // auto generated forward declare list
@@ -18,68 +24,122 @@ struct NetworkWorldInfo : public ::WorldInfo {
 public:
     // member variables
     // NOLINTBEGIN
-    ::ll::TypedStorage<8, 32, ::std::string>                         mPlayerCount;
-    ::ll::TypedStorage<8, 32, ::std::string>                         mOwnerName;
-    ::ll::TypedStorage<8, 32, ::std::string>                         mOwnerXuid;
-    ::ll::TypedStorage<8, 32, ::std::string>                         mWorldName;
-    ::ll::TypedStorage<8, 32, ::std::string>                         mGameTypeString;
-    ::ll::TypedStorage<8, 32, ::std::string>                         mVersion;
-    ::ll::TypedStorage<1, 1, bool>                                   mWasDiscoveredOnLAN;
-    ::ll::TypedStorage<1, 1, bool>                                   mIsHardcore;
-    ::ll::TypedStorage<1, 2, ::ServerSupportedAuthenticationTypes>   mAuthNegotiation;
-    ::ll::TypedStorage<8, 232, ::ExternalServer>                     mExternalServer;
-    ::ll::TypedStorage<8, 400, ::PingedCompatibleServer>             mRemoteServer;
-    ::ll::TypedStorage<8, 680, ::Social::MultiplayerGameInfo>        mFriendGame;
-    ::ll::TypedStorage<8, 16, ::std::shared_ptr<::ThirdPartyServer>> mThirdPartyServer;
+    ::std::string                         mPlayerCount;
+    ::std::string                         mOwnerName;
+    ::std::string                         mOwnerXuid;
+    ::std::string                         mWorldName;
+    ::std::string                         mGameTypeString;
+    ::std::string                         mVersion;
+    bool                                  mWasDiscoveredOnLAN;
+    bool                                  mIsHardcore;
+    ::ServerSupportedAuthenticationTypes  mAuthNegotiation;
+    ::ExternalServer                      mExternalServer;
+    ::PingedCompatibleServer              mRemoteServer;
+    ::Social::MultiplayerGameInfo         mFriendGame;
+    ::std::shared_ptr<::ThirdPartyServer> mThirdPartyServer;
     // NOLINTEND
 
 public:
     // member functions
     // NOLINTBEGIN
-    MCAPI NetworkWorldInfo();
+    LL_PLATVAL_SC(MCNAPI, MCAPI) NetworkWorldInfo();
 
-    MCAPI explicit NetworkWorldInfo(::ExternalServer& externalServer);
+    LL_PLATVAL_SC(MCNAPI, MCAPI) explicit NetworkWorldInfo(::Social::MultiplayerGameInfo const& friendGame);
 
-    MCAPI explicit NetworkWorldInfo(::Social::MultiplayerGameInfo const& friendGame);
+    LL_PLATVAL_SC(MCNAPI, MCAPI) explicit NetworkWorldInfo(::std::shared_ptr<::ThirdPartyServer> const& server);
 
-    MCAPI explicit NetworkWorldInfo(::PingedCompatibleServer const& remoteServer);
+    LL_PLATVAL_SC(MCNAPI, MCAPI) explicit NetworkWorldInfo(::ExternalServer& externalServer);
 
-    MCAPI NetworkWorldInfo(::NetworkWorldInfo const& rhs);
+    LL_PLATVAL_SC(MCNAPI, MCAPI) NetworkWorldInfo(::NetworkWorldInfo const& rhs);
 
-    MCAPI explicit NetworkWorldInfo(::std::shared_ptr<::ThirdPartyServer> const& server);
+    LL_PLATVAL_SC(MCNAPI, MCAPI) explicit NetworkWorldInfo(::PingedCompatibleServer const& remoteServer);
+
+    LL_PLATVAL_SC(MCNAPI, MCAPI) ~NetworkWorldInfo();
+
+#if defined(LL_PLAT_A)
+    MCNAPI ::ExternalServer& getExternalServer();
+
+    MCNAPI ::ExternalServer const& getExternalServer() const;
+
+    MCNAPI int64 getExternalServerTimeStamp() const;
+
+    MCNAPI ::Social::MultiplayerGameInfo const& getFriendGame() const;
+
+    MCNAPI bool getIsHardcore() const;
+
+    MCNAPI ::std::string const& getOwnerName() const;
+
+    MCNAPI ::std::string const& getOwnerXuid() const;
+
+    MCNAPI ::std::string const getPingLatency() const;
+
+    MCNAPI ::WorldPingStatus getPingStatus() const;
+#endif
 
     MCNAPI ::std::string const getPingTextureName(bool isNetworkEnabled) const;
 
+#if defined(LL_PLAT_A)
+    MCNAPI ::std::string const& getPlayerCount() const;
+
+    MCNAPI ::PingedCompatibleServer& getRemoteServer();
+
+    MCNAPI ::PingedCompatibleServer const& getRemoteServer() const;
+
+    MCNAPI ::std::shared_ptr<::ThirdPartyServer> getThirdPartyServer() const;
+#endif
+
     MCNAPI ::std::string getUpdatedHeader() const;
 
+#if defined(LL_PLAT_C)
     MCNAPI ::std::string const getWorldName(bool versionRequired) const;
+#endif
+
+#if defined(LL_PLAT_A)
+    MCNAPI ::std::string const getWorldName(bool const versionRequired) const;
+
+    MCNAPI bool hasRoomForPlayers(::NetworkWorldType const worldType) const;
+#endif
 
     MCNAPI ::NetworkWorldInfo& operator=(::NetworkWorldInfo const& rhs);
 
+#if defined(LL_PLAT_A)
+    MCNAPI void setDiscoveredOnLAN();
+
+    MCNAPI void setOwnerName(::std::string const& name);
+
+    MCNAPI void setRemoteServer(::PingedCompatibleServer const& remoteServer);
+
+    MCNAPI void setWorldName(::std::string const& name);
+#endif
+
     MCNAPI void updateExternalServer();
 
-    MCAPI ~NetworkWorldInfo();
+#if defined(LL_PLAT_A)
+    MCNAPI void updateThirdPartyServer();
+
+    MCNAPI bool wasDiscoveredOnLAN() const;
+#endif
     // NOLINTEND
 
 public:
     // constructor thunks
     // NOLINTBEGIN
-    MCAPI void* $ctor();
+    LL_PLATVAL_SC(MCNAPI, MCAPI) void* $constructor();
 
-    MCAPI void* $ctor(::ExternalServer& externalServer);
+    LL_PLATVAL_SC(MCNAPI, MCAPI) void* $constructor(::Social::MultiplayerGameInfo const& friendGame);
 
-    MCAPI void* $ctor(::Social::MultiplayerGameInfo const& friendGame);
+    LL_PLATVAL_SC(MCNAPI, MCAPI) void* $constructor(::std::shared_ptr<::ThirdPartyServer> const& server);
 
-    MCAPI void* $ctor(::PingedCompatibleServer const& remoteServer);
+    LL_PLATVAL_SC(MCNAPI, MCAPI) void* $constructor(::ExternalServer& externalServer);
 
-    MCAPI void* $ctor(::NetworkWorldInfo const& rhs);
+    LL_PLATVAL_SC(MCNAPI, MCAPI) void* $constructor(::NetworkWorldInfo const& rhs);
 
-    MCAPI void* $ctor(::std::shared_ptr<::ThirdPartyServer> const& server);
+    LL_PLATVAL_SC(MCNAPI, MCAPI) void* $constructor(::PingedCompatibleServer const& remoteServer);
     // NOLINTEND
 
 public:
     // destructor thunk
     // NOLINTBEGIN
-    MCAPI void $dtor();
+    LL_PLATVAL_SC(MCNAPI, MCAPI) void $destructor();
     // NOLINTEND
 };

@@ -12,4 +12,10 @@ public:
     bool mAlphaMaskedTint           : 1;
     bool mDithering                 : 1;
     // NOLINTEND
+
+public:
+    // special member functions without symbols
+    // NOLINTBEGIN
+    ::BlockMaterialInstancePackedBools& operator=(::BlockMaterialInstancePackedBools const& rhs) = default;
+    // NOLINTEND
 };

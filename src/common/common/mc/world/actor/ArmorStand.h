@@ -26,13 +26,9 @@ class ArmorStand : public ::Mob {
 public:
     // member variables
     // NOLINTBEGIN
-    ::ll::TypedStorage<8, 8, uint64> mLastHit;
-    ::ll::TypedStorage<4, 4, int>    mLastCircuitStrength;
+    uint64 mLastHit;
+    int    mLastCircuitStrength;
     // NOLINTEND
-
-public:
-    // prevent constructor by default
-    ArmorStand();
 
 public:
     // virtual functions
@@ -57,6 +53,8 @@ public:
     virtual void pushActors() /*override*/;
 
     virtual bool isInvulnerableTo(::ActorDamageSource const& source) const /*override*/;
+
+    virtual ~ArmorStand() /*override*/ = default;
     // NOLINTEND
 
 public:
@@ -82,9 +80,15 @@ public:
     // NOLINTEND
 
 public:
+    // prevent constructor by default
+    // NOLINTBEGIN
+    ArmorStand();
+    // NOLINTEND
+
+public:
     // constructor thunks
     // NOLINTBEGIN
-    MCNAPI void* $ctor(
+    MCNAPI void* $constructor(
         ::ActorDefinitionGroup*            definitions,
         ::ActorDefinitionIdentifier const& definitionName,
         ::EntityContext&                   entityContext
@@ -100,7 +104,10 @@ public:
 
     MCNAPI void $readAdditionalSaveData(::CompoundTag const& tag, ::DataLoadHelper& dataLoadHelper);
 
-    MCAPI ::Interaction $getInteraction(::Player& player, ::Vec3 const& location, ::HandSlot handSlot);
+    LL_PLATVAL_CA(
+        MCAPI,
+        MCNAPI
+    )::Interaction $getInteraction(::Player& player, ::Vec3 const& location, ::HandSlot handSlot);
 
     MCNAPI void $kill();
 
@@ -114,7 +121,13 @@ public:
     MCNAPI void $pushActors();
 
     MCNAPI bool $isInvulnerableTo(::ActorDamageSource const& source) const;
+    // NOLINTEND
 
-
+public:
+    // vftables
+    // NOLINTBEGIN
+#if defined(LL_PLAT_A)
+    MCNAPI static void** $vftable();
+#endif
     // NOLINTEND
 };

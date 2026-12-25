@@ -9,36 +9,65 @@ struct ContainerValidationSlotData {
 public:
     // member variables
     // NOLINTBEGIN
-    ::ll::TypedStorage<4, 12, ::FullContainerName> mContainerEnumName;
-    ::ll::TypedStorage<4, 4, int>                  mSlotIndex;
+    ::FullContainerName mContainerEnumName;
+    int                 mSlotIndex;
     // NOLINTEND
 
-#ifdef LL_PLAT_S
-#else // LL_PLAT_C
-public:
-    // prevent constructor by default
-    ContainerValidationSlotData();
-
-#endif
 public:
     // member functions
     // NOLINTBEGIN
-#ifdef LL_PLAT_C
+#if defined(LL_PLAT_A)
+    MCNAPI ContainerValidationSlotData();
+#endif
+
+#if !defined(LL_PLAT_S)
     MCNAPI ContainerValidationSlotData(::std::string containerEnumNameString, int slotIndex);
+#endif
+
+#if defined(LL_PLAT_A)
+    MCNAPI ContainerValidationSlotData(::FullContainerName const& container, int slotIndex);
+
+    MCNAPI bool matches(::ContainerValidationSlotData const& other) const;
+#endif
+    // NOLINTEND
+
+public:
+    // special member functions without symbols
+    // NOLINTBEGIN
+#if !defined(LL_PLAT_A)
+    ContainerValidationSlotData() = default;
+#endif
+
+#if defined(LL_PLAT_S)
+    ContainerValidationSlotData(::std::string containerEnumNameString, int slotIndex);
+#endif
+
+#if !defined(LL_PLAT_A)
+    ContainerValidationSlotData(::FullContainerName const& container, int slotIndex);
 #endif
     // NOLINTEND
 
 public:
     // static variables
     // NOLINTBEGIN
+#if !defined(LL_PLAT_A)
     MCNAPI static ::ContainerValidationSlotData const& AUTOPLACE();
+#endif
     // NOLINTEND
 
 public:
     // constructor thunks
     // NOLINTBEGIN
-#ifdef LL_PLAT_C
-    MCNAPI void* $ctor(::std::string containerEnumNameString, int slotIndex);
+#if defined(LL_PLAT_A)
+    MCNAPI void* $constructor();
+#endif
+
+#if !defined(LL_PLAT_S)
+    MCNAPI void* $constructor(::std::string containerEnumNameString, int slotIndex);
+#endif
+
+#if defined(LL_PLAT_A)
+    MCNAPI void* $constructor(::FullContainerName const& container, int slotIndex);
 #endif
     // NOLINTEND
 };

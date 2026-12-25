@@ -22,12 +22,8 @@ class TurtleEggBlock : public ::BlockType {
 public:
     // member variables
     // NOLINTBEGIN
-    ::ll::TypedStorage<4, 4, float> mShapeOffset;
+    float mShapeOffset;
     // NOLINTEND
-
-public:
-    // prevent constructor by default
-    TurtleEggBlock();
 
 public:
     // virtual functions
@@ -48,6 +44,8 @@ public:
     virtual bool mayPlace(::BlockSource& region, ::BlockPos const& pos, uchar face) const /*override*/;
 
     virtual bool canProvideSupport(::Block const&, uchar face, ::BlockSupportType type) const /*override*/;
+
+    virtual ~TurtleEggBlock() /*override*/ = default;
     // NOLINTEND
 
 public:
@@ -63,6 +61,12 @@ public:
     // NOLINTEND
 
 public:
+    // prevent constructor by default
+    // NOLINTBEGIN
+    TurtleEggBlock();
+    // NOLINTEND
+
+public:
     // static functions
     // NOLINTBEGIN
     MCNAPI static ::Block const&
@@ -75,7 +79,7 @@ public:
 public:
     // constructor thunks
     // NOLINTBEGIN
-    MCNAPI void* $ctor(::std::string const& nameId, int id);
+    MCNAPI void* $constructor(::std::string const& nameId, int id);
     // NOLINTEND
 
 public:
@@ -95,8 +99,6 @@ public:
     MCNAPI bool $mayPlace(::BlockSource& region, ::BlockPos const& pos, uchar face) const;
 
     MCNAPI bool $canProvideSupport(::Block const&, uchar face, ::BlockSupportType type) const;
-
-
     // NOLINTEND
 
 public:

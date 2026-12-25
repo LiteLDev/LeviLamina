@@ -4,6 +4,9 @@
 
 namespace dragon::mesh {
 
-enum class IndexSize : uchar {};
+enum class IndexSize : uchar {
+    Bytes16 = 0,
+    Bytes32 = 1,
+};
 
 }

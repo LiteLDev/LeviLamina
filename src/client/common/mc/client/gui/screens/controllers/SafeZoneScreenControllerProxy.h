@@ -10,12 +10,40 @@ class SafeZoneScreenControllerProxy : public ::ScreenControllerProxy {
 public:
     // member variables
     // NOLINTBEGIN
-    ::ll::TypedStorage<8, 64, ::SafeZoneScreenControllerProxyCallbacks const> mCallbacks;
+    ::SafeZoneScreenControllerProxyCallbacks const mCallbacks;
     // NOLINTEND
 
 public:
     // virtual functions
     // NOLINTBEGIN
-    virtual ~SafeZoneScreenControllerProxy() /*override*/ = default;
+    virtual ~SafeZoneScreenControllerProxy() /*override*/;
+    // NOLINTEND
+
+public:
+    // special member functions without symbols
+    // NOLINTBEGIN
+    explicit SafeZoneScreenControllerProxy(::SafeZoneScreenControllerProxyCallbacks const&);
+    // NOLINTEND
+
+public:
+    // prevent constructor by default
+    // NOLINTBEGIN
+    SafeZoneScreenControllerProxy();
+    // NOLINTEND
+
+public:
+    // destructor thunk
+    // NOLINTBEGIN
+#if defined(LL_PLAT_A)
+    MCNAPI void $destructor();
+#endif
+    // NOLINTEND
+
+public:
+    // vftables
+    // NOLINTBEGIN
+#if defined(LL_PLAT_A)
+    MCNAPI static void** $vftable();
+#endif
     // NOLINTEND
 };

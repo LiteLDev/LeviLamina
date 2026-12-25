@@ -28,29 +28,17 @@ public:
     public:
         // member variables
         // NOLINTBEGIN
-        ::ll::UntypedStorage<4, 4> mUnkd2679f;
+        ::ll::UntypedStorage<4, 4> mUnkbcb342;
         // NOLINTEND
-
-    public:
-        // prevent constructor by default
-        PendingRequest& operator=(PendingRequest const&);
-        PendingRequest(PendingRequest const&);
-        PendingRequest();
     };
 
 public:
     // member variables
     // NOLINTBEGIN
-    ::ll::UntypedStorage<4, 4>  mUnka39c38;
-    ::ll::UntypedStorage<8, 64> mUnk69b6ba;
-    ::ll::UntypedStorage<8, 24> mUnkc1e6d7;
+    ::ll::UntypedStorage<4, 4>                     mUnk8c7a5c;
+    ::ll::UntypedStorage<8, LL_PLATVAL_CA(64, 40)> mUnk38fb6f;
+    ::ll::UntypedStorage<8, 24>                    mUnk410b56;
     // NOLINTEND
-
-public:
-    // prevent constructor by default
-    ScriptDebuggerBaseProfilerRequestHandler& operator=(ScriptDebuggerBaseProfilerRequestHandler const&);
-    ScriptDebuggerBaseProfilerRequestHandler(ScriptDebuggerBaseProfilerRequestHandler const&);
-    ScriptDebuggerBaseProfilerRequestHandler();
 
 public:
     // virtual functions
@@ -58,15 +46,19 @@ public:
     virtual void update(::ScriptDebugger& debugger) /*override*/;
 
     virtual void onDisconnect(::ScriptDebugger& debugger) /*override*/;
+
+    virtual ~ScriptDebuggerBaseProfilerRequestHandler() /*override*/ = default;
     // NOLINTEND
 
 public:
     // member functions
     // NOLINTBEGIN
+#if !defined(LL_PLAT_A)
     MCNAPI ScriptDebuggerBaseProfilerRequestHandler(
         ::Bedrock::NonOwnerPointer<::LocalProfilerControlBroker> profilerControlBroker,
         ::Bedrock::Profiling::Control::ProfilerControlTarget     profilerTarget
     );
+#endif
 
     MCNAPI void _queueControlRequest(
         ::ScriptDebuggerMessages::DebuggerRequestMessage const& request,
@@ -77,12 +69,39 @@ public:
     // NOLINTEND
 
 public:
-    // constructor thunks
+    // special member functions without symbols
     // NOLINTBEGIN
-    MCNAPI void* $ctor(
+#if defined(LL_PLAT_A)
+    ScriptDebuggerBaseProfilerRequestHandler(
         ::Bedrock::NonOwnerPointer<::LocalProfilerControlBroker> profilerControlBroker,
         ::Bedrock::Profiling::Control::ProfilerControlTarget     profilerTarget
     );
+#endif
+    // NOLINTEND
+
+public:
+    // prevent constructor by default
+    // NOLINTBEGIN
+    ScriptDebuggerBaseProfilerRequestHandler& operator=(ScriptDebuggerBaseProfilerRequestHandler const&);
+    ScriptDebuggerBaseProfilerRequestHandler();
+    ScriptDebuggerBaseProfilerRequestHandler(ScriptDebuggerBaseProfilerRequestHandler const&);
+    // NOLINTEND
+
+public:
+    // constructor thunks
+    // NOLINTBEGIN
+#if !defined(LL_PLAT_A)
+    MCNAPI void* $constructor(
+        ::Bedrock::NonOwnerPointer<::LocalProfilerControlBroker> profilerControlBroker,
+        ::Bedrock::Profiling::Control::ProfilerControlTarget     profilerTarget
+    );
+#endif
+    // NOLINTEND
+
+public:
+    // destructor thunk
+    // NOLINTBEGIN
+    MCNAPI void $destructor();
     // NOLINTEND
 
 public:
@@ -91,7 +110,13 @@ public:
     MCNAPI void $update(::ScriptDebugger& debugger);
 
     MCNAPI void $onDisconnect(::ScriptDebugger& debugger);
+    // NOLINTEND
 
-
+public:
+    // vftables
+    // NOLINTBEGIN
+#if defined(LL_PLAT_A)
+    MCNAPI static void** $vftable();
+#endif
     // NOLINTEND
 };

@@ -18,7 +18,7 @@ class NamespaceConstraint : public ::cereal::ConstraintHandle<::SharedTypes::Nam
 public:
     // member variables
     // NOLINTBEGIN
-    ::ll::TypedStorage<8, 40, ::std::optional<::std::string>> mDisallowedNamespace;
+    ::std::optional<::std::string> mDisallowedNamespace;
     // NOLINTEND
 
 public:
@@ -26,27 +26,31 @@ public:
     // NOLINTBEGIN
     virtual ::cereal::internal::ConstraintDescription doDescription(::cereal::ContextArea) const /*override*/;
 
-    virtual ~NamespaceConstraint() /*override*/;
+    virtual ~NamespaceConstraint() /*override*/ = default;
     // NOLINTEND
 
 public:
     // member functions
     // NOLINTBEGIN
+#if defined(LL_PLAT_A)
+    MCNAPI ::SharedTypes::NamespaceConstraint& disallowMinecraft();
+
+    MCNAPI ::SharedTypes::NamespaceConstraint& disallowNamespace(::std::string const& disallowedNamespace);
+#endif
+
     MCNAPI void validateValue(::std::string_view value, ::cereal::SerializerContext& context) const;
     // NOLINTEND
 
 public:
     // destructor thunk
     // NOLINTBEGIN
-    MCNAPI void $dtor();
+    MCNAPI void $destructor();
     // NOLINTEND
 
 public:
     // virtual function thunks
     // NOLINTBEGIN
     MCNAPI ::cereal::internal::ConstraintDescription $doDescription(::cereal::ContextArea) const;
-
-
     // NOLINTEND
 
 public:

@@ -10,7 +10,9 @@
 #include "mc/world/level/pathfinder/CanClimbIntoNode.h"
 #include "mc/world/level/pathfinder/CanJumpIntoNode.h"
 #include "mc/world/level/pathfinder/NodeType.h"
+#if !defined(LL_PLAT_A)
 #include "mc/world/level/pathfinder/PathCompletionType.h"
+#endif
 
 // auto generated forward declare list
 // clang-format off
@@ -24,8 +26,10 @@ class Path;
 class PathfinderNode;
 class Vec3;
 struct ActorPathingData;
+#if !defined(LL_PLAT_A)
 struct ActorUniqueID;
 struct PreferredPathComponent;
+#endif
 // clang-format on
 
 class PathFinder {
@@ -44,32 +48,30 @@ public:
 public:
     // member variables
     // NOLINTBEGIN
-    ::ll::TypedStorage<8, 48, ::CachedChunkBlockSource>                           mRegion;
-    ::ll::TypedStorage<8, 32, ::BinaryHeap>                                       mOpenSet;
-    ::ll::TypedStorage<8, 64, ::std::unordered_map<::BlockPos, ::PathfinderNode>> mNodes;
-    ::ll::TypedStorage<8, 256, ::std::array<::PathfinderNode*, 32>>               mNeighbors;
-    bool                                                                          mCanPassDoors      : 1;
-    bool                                                                          mCanOpenDoors      : 1;
-    bool                                                                          mCanOpenIronDoors  : 1;
-    bool                                                                          mAvoidWater        : 1;
-    bool                                                                          mAvoidDamageBlocks : 1;
-    bool                                                                          mCanFloat          : 1;
-    bool                                                                          mCanPathOverLava   : 1;
-    bool                                                                          mCanWalkInLava     : 1;
-    bool                                                                          mIsAmphibious      : 1;
-    bool                                                                          mAvoidPortals      : 1;
-    bool                                                                          mCanBreach         : 1;
-    bool                                                                          mCanJump           : 1;
+    ::CachedChunkBlockSource                           mRegion;
+    ::BinaryHeap                                       mOpenSet;
+    ::std::unordered_map<::BlockPos, ::PathfinderNode> mNodes;
+    ::std::array<::PathfinderNode*, 32>                mNeighbors;
+    bool                                               mCanPassDoors      : 1;
+    bool                                               mCanOpenDoors      : 1;
+    bool                                               mCanOpenIronDoors  : 1;
+    bool                                               mAvoidWater        : 1;
+    bool                                               mAvoidDamageBlocks : 1;
+    bool                                               mCanFloat          : 1;
+    bool                                               mCanPathOverLava   : 1;
+    bool                                               mCanWalkInLava     : 1;
+    bool                                               mIsAmphibious      : 1;
+    bool                                               mAvoidPortals      : 1;
+    bool                                               mCanBreach         : 1;
+    bool                                               mCanJump           : 1;
     // NOLINTEND
-
-public:
-    // prevent constructor by default
-    PathFinder();
 
 public:
     // member functions
     // NOLINTBEGIN
-    MCAPI PathFinder(::BlockSource& region, ::NavigationComponent const& navigation);
+    LL_PLATVAL_CA(MCAPI, MCNAPI) PathFinder(::BlockSource& region, ::NavigationComponent const& navigation);
+
+    LL_PLATVAL_CA(MCAPI, MCNAPI) ~PathFinder();
 
     MCNAPI bool _checkBlockAndNeighborsProperty(
         ::ActorPathingData const&                                data,
@@ -81,6 +83,16 @@ public:
         ::std::function<bool(::Block const&, ::BlockPos const&)> extraCondition
     );
 
+#if defined(LL_PLAT_A)
+    MCNAPI bool _checkForDamagingBlock(
+        ::ActorPathingData const&     data,
+        ::BlockPos const&             pos,
+        ::Block const&                block,
+        int                           radius,
+        ::BreakBlocksComponent const* breakBlocksComponent
+    );
+#endif
+
     MCNAPI ::NodeType _classifyDoorNode(
         ::ActorPathingData const& data,
         ::Block const&            testBlock,
@@ -88,7 +100,7 @@ public:
         ::BlockPos const&         lastPathPos
     );
 
-    MCAPI ::NodeType _classifyNode(
+    LL_PLATVAL_CA(MCAPI, MCNAPI)::NodeType _classifyNode(
         ::ActorPathingData const& data,
         ::BlockPos const&         lastPathPos,
         ::Block const&            testBlock,
@@ -100,10 +112,7 @@ public:
     MCNAPI bool
     _findNearestPathableNeighbor(::BlockPos& outPos, ::ActorPathingData const& data, ::BlockPos const& testPos);
 
-    MCNAPI ::std::unique_ptr<::Path>
-    _findPath(::ActorPathingData const& actorData, float xt, float yt, float zt, float maxDist);
-
-    MCAPI ::std::unique_ptr<::Path> _findPath(
+    LL_PLATVAL_CA(MCAPI, MCNAPI)::std::unique_ptr<::Path> _findPath(
         ::ActorPathingData const& data,
         ::PathfinderNode*         from,
         ::PathfinderNode*         to,
@@ -111,11 +120,26 @@ public:
         float                     maxDist
     );
 
+    LL_PLATVAL_CA(MCAPI, MCNAPI)::std::unique_ptr<
+        ::Path> _findPath(::ActorPathingData const& actorData, float xt, float yt, float zt, float maxDist);
+
     MCNAPI ::AABB _getAABBForHeightComputation(::BlockPos const& pos, ::Block const& block) const;
 
-    MCNAPI float _getHeightAboveBlock(::BlockPos const& blockPos, float const mobHeight) const;
+#if !defined(LL_PLAT_A)
+    MCNAPI float _getHeightAboveBlock(::BlockPos const& blockPos, float mobHeight) const;
+#endif
 
+#if defined(LL_PLAT_A)
+    MCNAPI float _getHeightAboveBlock(::BlockPos const& blockPos, float const mobHeight) const;
+#endif
+
+#if !defined(LL_PLAT_A)
+    MCNAPI float _getHeightBelowBlock(::BlockPos const& blockPos, float mobHeight) const;
+#endif
+
+#if defined(LL_PLAT_A)
     MCNAPI float _getHeightBelowBlock(::BlockPos const& blockPos, float const mobHeight) const;
+#endif
 
     MCNAPI ::PathfinderNode* _getNode(::BlockPos const& pos, ::NodeType nodeType);
 
@@ -155,12 +179,22 @@ public:
         uint                    maxDistSqr
     );
 
-    MCNAPI ::std::unique_ptr<::Path>
-    _reconstructPath(::PathfinderNode* to, ::PathCompletionType const completionType, ::ActorUniqueID const actorId);
+    LL_PLATVAL_CA(MCAPI, MCNAPI)::std::unique_ptr<::Path> findPath(::Actor& from, ::Actor const& to, float maxDist);
 
-    MCAPI ::std::unique_ptr<::Path> findPath(::Actor& from, ::Actor const& to, float maxDist);
+#if defined(LL_PLAT_A)
+    MCNAPI ::std::unique_ptr<::Path> findPath(::Actor& from, int x, int y, int z, float maxDist);
 
-    MCAPI ::NodeType isFree(
+    MCNAPI ::NodeType isFree(
+        ::Actor&           actor,
+        ::BlockPos const&  fromPos,
+        ::BlockPos const&  testPos,
+        ::BlockPos const&  size,
+        ::CanJumpIntoNode  jumpIntoNode,
+        ::CanClimbIntoNode climbIntoNode
+    );
+#endif
+
+    LL_PLATVAL_CA(MCAPI, MCNAPI)::NodeType isFree(
         ::ActorPathingData const& data,
         ::BlockPos const&         lastPathPos,
         ::BlockPos const&         testPos,
@@ -168,14 +202,24 @@ public:
         ::CanJumpIntoNode         jumpIntoNode,
         ::CanClimbIntoNode        climbIntoNode
     );
+    // NOLINTEND
 
-    MCAPI ~PathFinder();
+public:
+    // prevent constructor by default
+    // NOLINTBEGIN
+    PathFinder();
     // NOLINTEND
 
 public:
     // static functions
     // NOLINTBEGIN
-    MCAPI static ::ActorPathingData extractPathingData(
+#if !defined(LL_PLAT_A)
+    MCNAPI static ::std::unique_ptr<::Path>
+    _reconstructPath(::PathfinderNode* to, ::PathCompletionType completionType, ::ActorUniqueID actorId);
+#endif
+
+    LL_PLATVAL_CA(MCAPI, MCNAPI)
+    static ::ActorPathingData extractPathingData(
         ::Actor&                        mutableActor,
         ::PathFinder::ExtractionPurpose purpose,
         ::std::optional<::Vec3>         targetPos
@@ -185,18 +229,20 @@ public:
 public:
     // static variables
     // NOLINTBEGIN
+#if !defined(LL_PLAT_A)
     MCNAPI static ::PreferredPathComponent const& DEFAULT_DESC();
+#endif
     // NOLINTEND
 
 public:
     // constructor thunks
     // NOLINTBEGIN
-    MCAPI void* $ctor(::BlockSource& region, ::NavigationComponent const& navigation);
+    LL_PLATVAL_CA(MCAPI, MCNAPI) void* $constructor(::BlockSource& region, ::NavigationComponent const& navigation);
     // NOLINTEND
 
 public:
     // destructor thunk
     // NOLINTBEGIN
-    MCAPI void $dtor();
+    LL_PLATVAL_CA(MCAPI, MCNAPI) void $destructor();
     // NOLINTEND
 };

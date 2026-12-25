@@ -18,33 +18,54 @@ class Config {
 public:
     // member variables
     // NOLINTBEGIN
-    ::ll::TypedStorage<4, 4, int>                                  mWidth;
-    ::ll::TypedStorage<4, 4, int>                                  mHeight;
-    ::ll::TypedStorage<4, 4, float>                                mGuiScale;
-    ::ll::TypedStorage<4, 4, float>                                mInvGuiScale;
-    ::ll::TypedStorage<4, 4, int>                                  mGuiWidth;
-    ::ll::TypedStorage<4, 4, int>                                  mGuiHeight;
-    ::ll::TypedStorage<4, 8, ::PixelCalc>                          mDpadScale;
-    ::ll::TypedStorage<8, 8, ::IMinecraftGame*>                    mMinecraft;
-    ::ll::TypedStorage<8, 16, ::std::shared_ptr<::OptionRegistry>> mOptions;
-    ::ll::TypedStorage<4, 4, ::InputMode>                          mCurrentInputMode;
+    int                                 mWidth;
+    int                                 mHeight;
+    float                               mGuiScale;
+    float                               mInvGuiScale;
+    int                                 mGuiWidth;
+    int                                 mGuiHeight;
+    ::PixelCalc                         mDpadScale;
+    ::IMinecraftGame*                   mMinecraft;
+    ::std::shared_ptr<::OptionRegistry> mOptions;
+    ::InputMode                         mCurrentInputMode;
     // NOLINTEND
 
 public:
     // member functions
     // NOLINTBEGIN
-    MCAPI ~Config();
+    LL_PLATVAL_SC(MCNAPI, MCAPI) ~Config();
+
+#if defined(LL_PLAT_A)
+    MCNAPI ::InputMode getCurrentInputMode() const;
+
+    MCNAPI ::PixelCalc const& getDpadScale() const;
+
+    MCNAPI float getGuiScale() const;
+
+    MCNAPI int getHeight() const;
+
+    MCNAPI ::OptionRegistry& getOptions() const;
+
+    MCNAPI int getWidth() const;
+#endif
+    // NOLINTEND
+
+public:
+    // special member functions without symbols
+    // NOLINTBEGIN
+    Config() = default;
     // NOLINTEND
 
 public:
     // static functions
     // NOLINTBEGIN
-    MCAPI static ::Config createConfig(::Bedrock::NotNullNonOwnerPtr<::IClientInstance> const& client);
+    LL_PLATVAL_SC(MCNAPI, MCAPI)
+    static ::Config createConfig(::Bedrock::NotNullNonOwnerPtr<::IClientInstance> const& client);
     // NOLINTEND
 
 public:
     // destructor thunk
     // NOLINTBEGIN
-    MCAPI void $dtor();
+    LL_PLATVAL_SC(MCNAPI, MCFOLD) void $destructor();
     // NOLINTEND
 };

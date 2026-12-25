@@ -5,12 +5,18 @@
 // auto generated inclusion list
 #include "mc/world/actor/ai/goal/MeleeAttackGoal.h"
 
+// auto generated forward declare list
+// clang-format off
+class Mob;
+struct GoalId;
+// clang-format on
+
 class StompAttackGoal : public ::MeleeAttackGoal {
 public:
     // member variables
     // NOLINTBEGIN
-    ::ll::TypedStorage<4, 4, float> mStompRangeMultiplier;
-    ::ll::TypedStorage<4, 4, float> mNoDamageRangeMultiplier;
+    float mStompRangeMultiplier;
+    float mNoDamageRangeMultiplier;
     // NOLINTEND
 
 public:
@@ -27,6 +33,22 @@ public:
     virtual void tick() /*override*/;
 
     virtual void appendDebugInfo(::std::string& str) const /*override*/;
+
+    virtual ~StompAttackGoal() /*override*/ = default;
+    // NOLINTEND
+
+public:
+    // special member functions without symbols
+    // NOLINTBEGIN
+    explicit StompAttackGoal(::Mob&);
+
+    StompAttackGoal(::Mob& mob, ::std::string name, ::GoalId const& goalId);
+    // NOLINTEND
+
+public:
+    // prevent constructor by default
+    // NOLINTBEGIN
+    StompAttackGoal();
     // NOLINTEND
 
 public:
@@ -43,7 +65,13 @@ public:
     MCNAPI void $tick();
 
     MCNAPI void $appendDebugInfo(::std::string& str) const;
+    // NOLINTEND
 
-
+public:
+    // vftables
+    // NOLINTBEGIN
+#if defined(LL_PLAT_A)
+    MCNAPI static void** $vftable();
+#endif
     // NOLINTEND
 };

@@ -4,6 +4,7 @@
 
 // auto generated inclusion list
 #include "mc/deps/core/math/Vec3.h"
+#include "mc/deps/ecs/gamerefs_entity/GameRefsEntity.h"
 #include "mc/deps/game_refs/WeakRef.h"
 #include "mc/world/level/dimension/DimensionType.h"
 
@@ -16,10 +17,10 @@ struct PlayerDimensionChangeAfterEvent {
 public:
     // member variables
     // NOLINTBEGIN
-    ::ll::TypedStorage<8, 24, ::WeakRef<::EntityContext>> mPlayer;
-    ::ll::TypedStorage<4, 4, ::DimensionType>             mFromDimension;
-    ::ll::TypedStorage<4, 12, ::Vec3>                     mFromLocation;
-    ::ll::TypedStorage<4, 4, ::DimensionType>             mToDimension;
-    ::ll::TypedStorage<4, 12, ::Vec3>                     mToLocation;
+    ::WeakRef<::EntityContext> mPlayer;
+    ::DimensionType            mFromDimension;
+    ::Vec3                     mFromLocation;
+    ::DimensionType            mToDimension;
+    ::Vec3                     mToLocation;
     // NOLINTEND
 };

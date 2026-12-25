@@ -16,10 +16,18 @@ public:
     // NOLINTEND
 
 public:
+    // special member functions without symbols
+    // NOLINTBEGIN
+    EventMouseModifiersState() = default;
+    // NOLINTEND
+
+public:
     // prevent constructor by default
+    // NOLINTBEGIN
+#if defined(LL_PLAT_C)
     EventMouseModifiersState& operator=(EventMouseModifiersState const&);
-    EventMouseModifiersState(EventMouseModifiersState const&);
-    EventMouseModifiersState();
+#endif
+    // NOLINTEND
 };
 
 } // namespace cohtml

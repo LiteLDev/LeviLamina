@@ -10,6 +10,7 @@ class Vec3;
 // clang-format on
 
 namespace EyeblossomUtils {
+
 // functions
 // NOLINTBEGIN
 MCNAPI void emitEyeblossomSoundsAndRequestParticles(

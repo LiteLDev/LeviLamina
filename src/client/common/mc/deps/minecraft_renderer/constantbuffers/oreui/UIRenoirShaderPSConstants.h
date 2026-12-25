@@ -16,16 +16,42 @@ class UIRenoirShaderPSConstants : public ::mce::ConstantBufferConstantsBase {
 public:
     // member variables
     // NOLINTBEGIN
-    ::ll::TypedStorage<8, 8, ::mce::ShaderConstantFloat4*> RENOIR_SHADER_PS_PROPS_0;
-    ::ll::TypedStorage<8, 8, ::mce::ShaderConstantFloat4*> RENOIR_SHADER_PS_PROPS_1;
-    ::ll::TypedStorage<8, 8, ::mce::ShaderConstantFloat4*> RENOIR_SHADER_PS_PROPS_2;
-    ::ll::TypedStorage<8, 8, ::mce::ShaderConstantFloat4*> RENOIR_SHADER_PS_PROPS_3;
+    ::mce::ShaderConstantFloat4* RENOIR_SHADER_PS_PROPS_0;
+    ::mce::ShaderConstantFloat4* RENOIR_SHADER_PS_PROPS_1;
+    ::mce::ShaderConstantFloat4* RENOIR_SHADER_PS_PROPS_2;
+    ::mce::ShaderConstantFloat4* RENOIR_SHADER_PS_PROPS_3;
     // NOLINTEND
 
 public:
     // virtual functions
     // NOLINTBEGIN
     virtual void init() /*override*/;
+
+    virtual ~UIRenoirShaderPSConstants() /*override*/ = default;
+    // NOLINTEND
+
+public:
+    // member functions
+    // NOLINTBEGIN
+#if defined(LL_PLAT_A)
+    MCNAPI UIRenoirShaderPSConstants();
+#endif
+    // NOLINTEND
+
+public:
+    // special member functions without symbols
+    // NOLINTBEGIN
+#if defined(LL_PLAT_C)
+    UIRenoirShaderPSConstants() = default;
+#endif
+    // NOLINTEND
+
+public:
+    // constructor thunks
+    // NOLINTBEGIN
+#if defined(LL_PLAT_A)
+    MCNAPI void* $constructor();
+#endif
     // NOLINTEND
 
 public:

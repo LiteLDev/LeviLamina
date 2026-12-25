@@ -9,7 +9,7 @@ struct SupportedFeatureUpgrader {
 public:
     // member variables
     // NOLINTBEGIN
-    ::ll::TypedStorage<8, 24, ::SemVersion> mFromVersion;
-    ::ll::TypedStorage<8, 24, ::SemVersion> mToVersion;
+    ::SemVersion mFromVersion;
+    ::SemVersion mToVersion;
     // NOLINTEND
 };

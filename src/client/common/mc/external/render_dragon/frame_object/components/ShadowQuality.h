@@ -4,6 +4,10 @@
 
 namespace dragon::frameobject {
 
-enum class ShadowQuality : int {};
+enum class ShadowQuality : int {
+    Low    = 0,
+    Medium = 1,
+    High   = 2,
+};
 
 }

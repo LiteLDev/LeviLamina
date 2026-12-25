@@ -25,10 +25,10 @@ class ServerCommandOrigin : public ::CommandOrigin {
 public:
     // member variables
     // NOLINTBEGIN
-    ::ll::TypedStorage<8, 8, ::ServerLevel&>           mServerLevel;
-    ::ll::TypedStorage<8, 32, ::std::string>           mRequestId;
-    ::ll::TypedStorage<1, 1, ::CommandPermissionLevel> mCommandPermissionLevel;
-    ::ll::TypedStorage<4, 4, ::DimensionType>          mDimensionType;
+    ::ServerLevel&           mServerLevel;
+    ::std::string            mRequestId;
+    ::CommandPermissionLevel mCommandPermissionLevel;
+    ::DimensionType          mDimensionType;
     // NOLINTEND
 
 public:
@@ -80,9 +80,17 @@ public:
     // NOLINTEND
 
 public:
+    // prevent constructor by default
+    // NOLINTBEGIN
+    ServerCommandOrigin& operator=(ServerCommandOrigin const&);
+    ServerCommandOrigin();
+    ServerCommandOrigin(ServerCommandOrigin const&);
+    // NOLINTEND
+
+public:
     // constructor thunks
     // NOLINTBEGIN
-    MCNAPI void* $ctor(
+    MCNAPI void* $constructor(
         ::std::string const&     requestId,
         ::ServerLevel&           level,
         ::CommandPermissionLevel permission,
@@ -93,43 +101,41 @@ public:
 public:
     // destructor thunk
     // NOLINTBEGIN
-    MCAPI void $dtor();
+    LL_PLATVAL_CA(MCAPI, MCNAPI) void $destructor();
     // NOLINTEND
 
 public:
     // virtual function thunks
     // NOLINTBEGIN
-    MCFOLD ::std::string const& $getRequestId() const;
+    LL_PLATVAL_CA(MCFOLD, MCNAPI)::std::string const& $getRequestId() const;
 
-    MCAPI ::std::string $getName() const;
+    LL_PLATVAL_CA(MCAPI, MCNAPI)::std::string $getName() const;
 
-    MCFOLD ::BlockPos $getBlockPosition() const;
+    LL_PLATVAL_CA(MCFOLD, MCNAPI)::BlockPos $getBlockPosition() const;
 
-    MCFOLD ::Vec3 $getWorldPosition() const;
+    LL_PLATVAL_CA(MCFOLD, MCNAPI)::Vec3 $getWorldPosition() const;
 
-    MCFOLD ::std::optional<::Vec2> $getRotation() const;
+    LL_PLATVAL_CA(MCFOLD, MCNAPI)::std::optional<::Vec2> $getRotation() const;
 
-    MCFOLD ::Level* $getLevel() const;
+    LL_PLATVAL_CA(MCFOLD, MCNAPI)::Level* $getLevel() const;
 
-    MCAPI ::Dimension* $getDimension() const;
+    LL_PLATVAL_CA(MCAPI, MCNAPI)::Dimension* $getDimension() const;
 
-    MCFOLD ::Actor* $getEntity() const;
+    LL_PLATVAL_CA(MCFOLD, MCNAPI)::Actor* $getEntity() const;
 
-    MCFOLD ::CommandPermissionLevel $getPermissionsLevel() const;
+    LL_PLATVAL_CA(MCFOLD, MCNAPI)::CommandPermissionLevel $getPermissionsLevel() const;
 
-    MCAPI ::std::unique_ptr<::CommandOrigin> $clone() const;
+    LL_PLATVAL_CA(MCAPI, MCNAPI)::std::unique_ptr<::CommandOrigin> $clone() const;
 
-    MCFOLD bool $canUseCommandsWithoutCheatsEnabled() const;
+    LL_PLATVAL_CA(MCFOLD, MCNAPI) bool $canUseCommandsWithoutCheatsEnabled() const;
 
-    MCFOLD bool $isSelectorExpansionAllowed() const;
+    LL_PLATVAL_CA(MCFOLD, MCNAPI) bool $isSelectorExpansionAllowed() const;
 
-    MCFOLD ::CommandOriginType $getOriginType() const;
+    LL_PLATVAL_CA(MCFOLD, MCNAPI)::CommandOriginType $getOriginType() const;
 
-    MCAPI ::CompoundTag $serialize() const;
+    LL_PLATVAL_CA(MCAPI, MCNAPI)::CompoundTag $serialize() const;
 
-    MCFOLD bool $isValid() const;
-
-
+    LL_PLATVAL_CA(MCFOLD, MCNAPI) bool $isValid() const;
     // NOLINTEND
 
 public:

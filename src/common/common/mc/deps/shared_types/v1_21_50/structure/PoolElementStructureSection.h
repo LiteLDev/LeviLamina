@@ -19,26 +19,35 @@ struct PoolElementStructureSection {
 public:
     // member variables
     // NOLINTBEGIN
-    ::ll::TypedStorage<8, 32, ::std::string>                                          mElementID;
-    ::ll::TypedStorage<4, 4, int>                                                     mGroundOffset;
-    ::ll::TypedStorage<4, 24, ::SharedTypes::v1_21_50::BoundingBox>                   mBoundingBox;
-    ::ll::TypedStorage<4, 12, ::BlockPos>                                             mPosition;
-    ::ll::TypedStorage<1, 1, ::Rotation>                                              mRotation;
-    ::ll::TypedStorage<8, 24, ::std::vector<::SharedTypes::v1_21_50::JigsawJunction>> mJunctions;
+    ::std::string                                          mElementID;
+    int                                                    mGroundOffset;
+    ::SharedTypes::v1_21_50::BoundingBox                   mBoundingBox;
+    ::BlockPos                                             mPosition;
+    ::Rotation                                             mRotation;
+    ::std::vector<::SharedTypes::v1_21_50::JigsawJunction> mJunctions;
     // NOLINTEND
-
-public:
-    // prevent constructor by default
-    PoolElementStructureSection& operator=(PoolElementStructureSection const&);
-    PoolElementStructureSection();
 
 public:
     // member functions
     // NOLINTBEGIN
+#if !defined(LL_PLAT_A)
     MCNAPI PoolElementStructureSection(::SharedTypes::v1_21_50::PoolElementStructureSection const&);
+#endif
 
+    MCNAPI ~PoolElementStructureSection();
+
+#if !defined(LL_PLAT_A)
     MCNAPI ::SharedTypes::v1_21_50::PoolElementStructureSection&
     operator=(::SharedTypes::v1_21_50::PoolElementStructureSection&&);
+#endif
+    // NOLINTEND
+
+public:
+    // prevent constructor by default
+    // NOLINTBEGIN
+#if !defined(LL_PLAT_A)
+    PoolElementStructureSection& operator=(PoolElementStructureSection const&);
+#endif
     // NOLINTEND
 
 public:
@@ -50,7 +59,15 @@ public:
 public:
     // constructor thunks
     // NOLINTBEGIN
-    MCNAPI void* $ctor(::SharedTypes::v1_21_50::PoolElementStructureSection const&);
+#if !defined(LL_PLAT_A)
+    MCNAPI void* $constructor(::SharedTypes::v1_21_50::PoolElementStructureSection const&);
+#endif
+    // NOLINTEND
+
+public:
+    // destructor thunk
+    // NOLINTBEGIN
+    MCNAPI void $destructor();
     // NOLINTEND
 };
 

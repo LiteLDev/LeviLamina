@@ -3,6 +3,7 @@
 #include "mc/_HeaderOutputPredefine.h"
 
 namespace RapidJsonDataFixers::Block {
+
 // functions
 // NOLINTBEGIN
 MCNAPI void applyLambdaToComponentInBlockSection(
@@ -50,6 +51,7 @@ MCNAPI void legacyRemoveComponentIfMissingField(
     ::std::string const&            fieldName
 );
 
+#if !defined(LL_PLAT_A)
 MCNAPI void removeComponent(
     ::rapidjson::GenericDocument<
         ::rapidjson::UTF8<char>,
@@ -59,6 +61,19 @@ MCNAPI void removeComponent(
     bool                            contentErrorOnRemoval,
     ::std::string const&            errorMessage
 );
+#endif
+
+#if defined(LL_PLAT_A)
+MCNAPI void removeComponent(
+    ::rapidjson::GenericDocument<
+        ::rapidjson::UTF8<char>,
+        ::rapidjson::MemoryPoolAllocator<::rapidjson::CrtAllocator>,
+        ::rapidjson::CrtAllocator>& document,
+    ::std::string const&            componentName,
+    bool const                      contentErrorOnRemoval,
+    ::std::string const&            errorMessage
+);
+#endif
 
 MCNAPI void removeComponentField(
     ::rapidjson::GenericDocument<
@@ -109,6 +124,30 @@ MCNAPI void replaceComponentObjectWithFieldValue(
     ::std::string const&            componentName,
     ::std::string const&            fieldName
 );
+
+#if defined(LL_PLAT_A)
+MCNAPI void applyLambdaToComponent(
+    ::rapidjson::GenericDocument<
+        ::rapidjson::UTF8<char>,
+        ::rapidjson::MemoryPoolAllocator<::rapidjson::CrtAllocator>,
+        ::rapidjson::CrtAllocator>& document,
+    ::std::string const&            componentName,
+    ::std::function<void(
+        ::rapidjson::GenericValue<::rapidjson::UTF8<char>, ::rapidjson::MemoryPoolAllocator<::rapidjson::CrtAllocator>>&
+    )> const&                       callback
+);
+
+MCNAPI bool applyLambdaToComponentObject(
+    ::rapidjson::GenericDocument<
+        ::rapidjson::UTF8<char>,
+        ::rapidjson::MemoryPoolAllocator<::rapidjson::CrtAllocator>,
+        ::rapidjson::CrtAllocator>& document,
+    ::std::string const&            componentName,
+    ::std::function<void(
+        ::rapidjson::GenericValue<::rapidjson::UTF8<char>, ::rapidjson::MemoryPoolAllocator<::rapidjson::CrtAllocator>>&
+    )> const&                       callback
+);
+#endif
 // NOLINTEND
 
 } // namespace RapidJsonDataFixers::Block

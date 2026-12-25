@@ -12,7 +12,7 @@ struct BlockItemVisualComponent {
 public:
     // member variables
     // NOLINTBEGIN
-    ::ll::TypedStorage<8, 8, ::std::unique_ptr<::BlockGeometryComponent>>          mGeometryComponent;
-    ::ll::TypedStorage<8, 8, ::std::unique_ptr<::BlockMaterialInstancesComponent>> mMaterialInstanceComponent;
+    ::std::unique_ptr<::BlockGeometryComponent>          mGeometryComponent;
+    ::std::unique_ptr<::BlockMaterialInstancesComponent> mMaterialInstanceComponent;
     // NOLINTEND
 };

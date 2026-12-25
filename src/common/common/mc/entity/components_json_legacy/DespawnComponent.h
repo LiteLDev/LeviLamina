@@ -26,7 +26,13 @@ public:
     public:
         // virtual functions
         // NOLINTBEGIN
+#if !defined(LL_PLAT_A)
         virtual ~IWorldAccessor() = default;
+#endif
+
+#if defined(LL_PLAT_A)
+        virtual ~IWorldAccessor();
+#endif
 
         virtual ::Player* fetchAnyInteractablePlayer(::Vec3 const& searchPos, float maxDist) const = 0;
 
@@ -42,20 +48,22 @@ public:
 
         virtual void resetActorNoActionTime(::Actor& actor) = 0;
         // NOLINTEND
+
+    public:
+        // destructor thunk
+        // NOLINTBEGIN
+#if defined(LL_PLAT_A)
+        MCNAPI void $destructor();
+#endif
+        // NOLINTEND
     };
 
     class WorldAccessor : public ::DespawnComponent::IWorldAccessor {
     public:
         // member variables
         // NOLINTBEGIN
-        ::ll::TypedStorage<8, 8, ::Actor&> mActor;
+        ::Actor& mActor;
         // NOLINTEND
-
-    public:
-        // prevent constructor by default
-        WorldAccessor& operator=(WorldAccessor const&);
-        WorldAccessor(WorldAccessor const&);
-        WorldAccessor();
 
     public:
         // virtual functions
@@ -73,6 +81,22 @@ public:
         virtual ::std::optional<int> getActorNoActionTime(::Actor const& actor) const /*override*/;
 
         virtual void resetActorNoActionTime(::Actor& actor) /*override*/;
+
+        virtual ~WorldAccessor() /*override*/ = default;
+        // NOLINTEND
+
+    public:
+        // special member functions without symbols
+        // NOLINTBEGIN
+        explicit WorldAccessor(::Actor&);
+        // NOLINTEND
+
+    public:
+        // prevent constructor by default
+        // NOLINTBEGIN
+        WorldAccessor& operator=(WorldAccessor const&);
+        WorldAccessor();
+        WorldAccessor(WorldAccessor const&);
         // NOLINTEND
 
     public:
@@ -91,8 +115,6 @@ public:
         MCNAPI ::std::optional<int> $getActorNoActionTime(::Actor const& actor) const;
 
         MCNAPI void $resetActorNoActionTime(::Actor& actor);
-
-
         // NOLINTEND
 
     public:

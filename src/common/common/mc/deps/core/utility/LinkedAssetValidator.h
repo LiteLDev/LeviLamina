@@ -3,7 +3,6 @@
 #include "mc/_HeaderOutputPredefine.h"
 
 // auto generated inclusion list
-#include "mc/deps/core/threading/BasicLockbox.h"
 #include "mc/deps/core/utility/EnableNonOwnerReferences.h"
 
 class LinkedAssetValidator : public ::Bedrock::EnableNonOwnerReferences {
@@ -27,8 +26,8 @@ public:
     public:
         // member variables
         // NOLINTBEGIN
-        ::ll::TypedStorage<4, 4, int>            mAssetType;
-        ::ll::TypedStorage<8, 32, ::std::string> mIdentifier;
+        int           mAssetType;
+        ::std::string mIdentifier;
         // NOLINTEND
     };
 
@@ -38,9 +37,21 @@ public:
     public:
         // member variables
         // NOLINTBEGIN
-        ::ll::TypedStorage<4, 4, int>            mAssetType;
-        ::ll::TypedStorage<8, 32, ::std::string> mIdentifier;
-        ::ll::TypedStorage<8, 32, ::std::string> mReferencedFromContext;
+        int           mAssetType;
+        ::std::string mIdentifier;
+        ::std::string mReferencedFromContext;
+        // NOLINTEND
+
+    public:
+        // member functions
+        // NOLINTBEGIN
+        MCNAPI ~Reference();
+        // NOLINTEND
+
+    public:
+        // destructor thunk
+        // NOLINTBEGIN
+        MCNAPI void $destructor();
         // NOLINTEND
     };
 
@@ -48,49 +59,46 @@ public:
     public:
         // member variables
         // NOLINTBEGIN
-        ::ll::TypedStorage<1, 1, bool>                                              mIsClientAssetCollection;
-        ::ll::TypedStorage<8, 24, ::std::vector<::LinkedAssetValidator::Reference>> mAssetReferences;
-        ::ll::TypedStorage<8, 24, ::std::vector<::LinkedAssetValidator::Reference>> mFileReferences;
-        ::ll::TypedStorage<
-            8,
-            64,
-            ::std::unordered_set<
-                ::LinkedAssetValidator::KnownObject,
-                ::LinkedAssetValidator::KnownObjectHasher,
-                ::std::equal_to<::LinkedAssetValidator::KnownObject>>>
+        bool                                             mIsClientAssetCollection;
+        ::std::vector<::LinkedAssetValidator::Reference> mAssetReferences;
+        ::std::vector<::LinkedAssetValidator::Reference> mFileReferences;
+        ::std::unordered_set<
+            ::LinkedAssetValidator::KnownObject,
+            ::LinkedAssetValidator::KnownObjectHasher,
+            ::std::equal_to<::LinkedAssetValidator::KnownObject>>
             mAllIdentifiers;
-        ::ll::TypedStorage<
-            8,
-            64,
-            ::std::unordered_set<
-                ::LinkedAssetValidator::KnownObject,
-                ::LinkedAssetValidator::KnownObjectHasher,
-                ::std::equal_to<::LinkedAssetValidator::KnownObject>>>
+        ::std::unordered_set<
+            ::LinkedAssetValidator::KnownObject,
+            ::LinkedAssetValidator::KnownObjectHasher,
+            ::std::equal_to<::LinkedAssetValidator::KnownObject>>
             mAllFiles;
+        // NOLINTEND
+
+    public:
+        // special member functions without symbols
+        // NOLINTBEGIN
+        explicit AssetCollection(bool);
+        // NOLINTEND
+
+    public:
+        // prevent constructor by default
+        // NOLINTBEGIN
+        AssetCollection();
         // NOLINTEND
     };
 
 public:
     // member variables
     // NOLINTBEGIN
-    ::ll::TypedStorage<
-        8,
-        104,
-        ::Bedrock::Threading::
-            BasicLockbox<::std::vector<::std::shared_ptr<::LinkedAssetValidator::AssetCollection>>, ::std::mutex>>
-                                                                                     mAllAssetCollections;
-    ::ll::TypedStorage<1, 1, ::std::atomic<::LinkedAssetValidator::ValidatorStatus>> mIsLoadingReferences;
-    ::ll::TypedStorage<1, 1, bool const>                                             mIsClient;
+    ::ll::UntypedStorage<8, LL_PLATVAL_CA(104, 64)>        mAllAssetCollections;
+    ::std::atomic<::LinkedAssetValidator::ValidatorStatus> mIsLoadingReferences;
+    bool const                                             mIsClient;
     // NOLINTEND
-
-public:
-    // prevent constructor by default
-    LinkedAssetValidator();
 
 public:
     // virtual functions
     // NOLINTBEGIN
-    virtual ~LinkedAssetValidator() /*override*/;
+    virtual ~LinkedAssetValidator() /*override*/ = default;
     // NOLINTEND
 
 public:
@@ -100,39 +108,53 @@ public:
 
     MCNAPI void _initThreadAssetCollection();
 
-#ifdef LL_PLAT_C
+#if !defined(LL_PLAT_S)
     MCNAPI void addFile(int assetType, ::std::string const& filepath);
 #endif
 
     MCNAPI void addFileReference(int assetType, ::std::string const& filepath, ::std::string contextString);
 
-    MCNAPI void addIdentifier(int assetType, ::std::string const& identifier);
+    LL_PLATVAL_CA(MCAPI, MCNAPI) void addIdentifier(int assetType, ::std::string const& identifier);
 
     MCNAPI void addReference(int assetType, ::std::string const& identifier, ::std::string contextString);
 
+#if defined(LL_PLAT_A)
+    MCNAPI void finishLoading();
+
+    MCNAPI bool isClient() const;
+#endif
+
     MCNAPI void reset();
 
-#ifdef LL_PLAT_C
-    MCNAPI ::std::vector<::std::string> validateLinkedAssets();
+#if !defined(LL_PLAT_S)
+    LL_PLATVAL_CA(MCAPI, MCNAPI)::std::vector<::std::string> validateLinkedAssets();
 #endif
+    // NOLINTEND
+
+public:
+    // prevent constructor by default
+    // NOLINTBEGIN
+    LinkedAssetValidator();
     // NOLINTEND
 
 public:
     // static variables
     // NOLINTBEGIN
+#if !defined(LL_PLAT_A)
     MCNAPI static ::std::weak_ptr<::LinkedAssetValidator::AssetCollection>& mPerThreadAssetCollection();
+#endif
     // NOLINTEND
 
 public:
     // constructor thunks
     // NOLINTBEGIN
-    MCNAPI void* $ctor(bool isClient);
+    MCNAPI void* $constructor(bool isClient);
     // NOLINTEND
 
 public:
     // destructor thunk
     // NOLINTBEGIN
-    MCNAPI void $dtor();
+    MCNAPI void $destructor();
     // NOLINTEND
 
 public:

@@ -11,12 +11,22 @@ class ListTagFloatAdder {
 public:
     // member variables
     // NOLINTBEGIN
-    ::ll::TypedStorage<8, 8, ::std::unique_ptr<::ListTag>> mTag;
+    ::std::unique_ptr<::ListTag> mTag;
     // NOLINTEND
 
 public:
     // member functions
     // NOLINTBEGIN
     MCNAPI ::ListTagFloatAdder& operator()(float f);
+    // NOLINTEND
+
+public:
+    // special member functions without symbols
+    // NOLINTBEGIN
+    ListTagFloatAdder() = default;
+
+    explicit ListTagFloatAdder(::std::unique_ptr<::ListTag>);
+
+    explicit ListTagFloatAdder(float);
     // NOLINTEND
 };

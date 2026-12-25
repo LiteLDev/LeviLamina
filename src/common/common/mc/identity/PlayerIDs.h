@@ -8,48 +8,47 @@ struct PlayerIDs {
 public:
     // member variables
     // NOLINTBEGIN
-    ::ll::UntypedStorage<8, 32> mUnkdfe99d;
-    ::ll::UntypedStorage<8, 32> mUnkd4b5d1;
+    ::ll::UntypedStorage<8, LL_PLATVAL_CA(32, 24)> mUnk785e75;
+    ::ll::UntypedStorage<8, LL_PLATVAL_CA(32, 24)> mUnkaecc95;
     // NOLINTEND
 
-#ifdef LL_PLAT_S
-public:
-    // prevent constructor by default
-    PlayerIDs& operator=(PlayerIDs const&);
-    PlayerIDs(PlayerIDs const&);
-    PlayerIDs();
-
-#else // LL_PLAT_C
-public:
-    // prevent constructor by default
-    PlayerIDs& operator=(PlayerIDs const&);
-    PlayerIDs();
-
-#endif
 public:
     // member functions
     // NOLINTBEGIN
-#ifdef LL_PLAT_C
-    MCNAPI PlayerIDs(::Social::PlayerIDs const&);
-
     MCNAPI ~PlayerIDs();
+
+#if defined(LL_PLAT_C)
+    MCNAPI PlayerIDs(::Social::PlayerIDs const&);
+#endif
+    // NOLINTEND
+
+public:
+    // prevent constructor by default
+    // NOLINTBEGIN
+#if !defined(LL_PLAT_C)
+    PlayerIDs& operator=(PlayerIDs const&);
+    PlayerIDs();
+    PlayerIDs(PlayerIDs const&);
+#endif
+
+#if defined(LL_PLAT_C)
+    PlayerIDs& operator=(PlayerIDs const&);
+    PlayerIDs();
 #endif
     // NOLINTEND
 
 public:
     // constructor thunks
     // NOLINTBEGIN
-#ifdef LL_PLAT_C
-    MCNAPI void* $ctor(::Social::PlayerIDs const&);
+#if defined(LL_PLAT_C)
+    MCNAPI void* $constructor(::Social::PlayerIDs const&);
 #endif
     // NOLINTEND
 
 public:
     // destructor thunk
     // NOLINTBEGIN
-#ifdef LL_PLAT_C
-    MCNAPI void $dtor();
-#endif
+    MCNAPI void $destructor();
     // NOLINTEND
 };
 

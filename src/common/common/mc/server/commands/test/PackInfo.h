@@ -10,9 +10,35 @@ struct PackInfo {
 public:
     // member variables
     // NOLINTBEGIN
-    ::ll::TypedStorage<8, 32, ::std::string> name;
-    ::ll::TypedStorage<8, 32, ::std::string> uuid;
-    ::ll::TypedStorage<1, 1, ::PackType>     type;
-    ::ll::TypedStorage<8, 24, ::SemVersion>  version;
+    ::std::string name;
+    ::std::string uuid;
+    ::PackType    type;
+    ::SemVersion  version;
+    // NOLINTEND
+
+public:
+    // member functions
+    // NOLINTBEGIN
+    MCNAPI PackInfo(::PackInfo const&);
+
+    MCNAPI ~PackInfo();
+    // NOLINTEND
+
+public:
+    // prevent constructor by default
+    // NOLINTBEGIN
+    PackInfo& operator=(PackInfo const&);
+    // NOLINTEND
+
+public:
+    // constructor thunks
+    // NOLINTBEGIN
+    MCNAPI void* $constructor(::PackInfo const&);
+    // NOLINTEND
+
+public:
+    // destructor thunk
+    // NOLINTBEGIN
+    MCNAPI void $destructor();
     // NOLINTEND
 };

@@ -8,29 +8,51 @@ struct SampleInfo {
 public:
     // member variables
     // NOLINTBEGIN
-    ::ll::UntypedStorage<8, 32> mUnk16af47;
-    ::ll::UntypedStorage<4, 4>  mUnkcec79e;
-    ::ll::UntypedStorage<4, 4>  mUnk5f593d;
-    ::ll::UntypedStorage<8, 8>  mUnka21e13;
-    ::ll::UntypedStorage<8, 16> mUnk7c562f;
+    ::ll::UntypedStorage<8, LL_PLATVAL_CA(32, 24)> mUnkd96708;
+    ::ll::UntypedStorage<4, 4>                     mUnka87e7a;
+    ::ll::UntypedStorage<4, 4>                     mUnk321278;
+    ::ll::UntypedStorage<8, 8>                     mUnka21e13;
+    ::ll::UntypedStorage<8, LL_PLATVAL_CA(16, 24)> mUnkabc8b9;
     // NOLINTEND
-
-public:
-    // prevent constructor by default
-    SampleInfo& operator=(SampleInfo const&);
-    SampleInfo(SampleInfo const&);
-    SampleInfo();
 
 public:
     // member functions
     // NOLINTBEGIN
+#if defined(LL_PLAT_A)
+    MCNAPI SampleInfo(::std::string_view name, int min, int max, uint64 bucket_count);
+#endif
+
     MCNAPI ~SampleInfo();
+    // NOLINTEND
+
+public:
+    // special member functions without symbols
+    // NOLINTBEGIN
+#if !defined(LL_PLAT_A)
+    SampleInfo(::std::string_view name, int min, int max, uint64 bucket_count);
+#endif
+    // NOLINTEND
+
+public:
+    // prevent constructor by default
+    // NOLINTBEGIN
+    SampleInfo& operator=(SampleInfo const&);
+    SampleInfo();
+    SampleInfo(SampleInfo const&);
+    // NOLINTEND
+
+public:
+    // constructor thunks
+    // NOLINTBEGIN
+#if defined(LL_PLAT_A)
+    MCNAPI void* $constructor(::std::string_view name, int min, int max, uint64 bucket_count);
+#endif
     // NOLINTEND
 
 public:
     // destructor thunk
     // NOLINTBEGIN
-    MCNAPI void $dtor();
+    MCNAPI void $destructor();
     // NOLINTEND
 };
 

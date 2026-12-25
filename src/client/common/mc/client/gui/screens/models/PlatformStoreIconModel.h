@@ -17,22 +17,64 @@ public:
     public:
         // member variables
         // NOLINTBEGIN
-        ::ll::TypedStorage<1, 1, bool> mIsInGameBrowsing;
-        ::ll::TypedStorage<1, 1, bool> mIsCheckoutInProgress;
+        bool mIsInGameBrowsing;
+        bool mIsCheckoutInProgress;
         // NOLINTEND
     };
 
 public:
     // member variables
     // NOLINTBEGIN
-    ::ll::TypedStorage<1, 1, ::SubClientId>                                                            mSubClientId;
-    ::ll::TypedStorage<8, 8, ::std::unique_ptr<::PlatformStoreIconModel::PlatformStoreIconVisibility>> mIconVisibility;
+    ::SubClientId                                                            mSubClientId;
+    ::std::unique_ptr<::PlatformStoreIconModel::PlatformStoreIconVisibility> mIconVisibility;
     // NOLINTEND
 
 public:
     // member functions
     // NOLINTBEGIN
+#if defined(LL_PLAT_A)
+    MCNAPI explicit PlatformStoreIconModel(::SubClientId subClientId);
+#endif
+
+    MCNAPI ~PlatformStoreIconModel();
+
     MCNAPI void _updatePlatformStoreIcon();
+
+#if defined(LL_PLAT_A)
+    MCNAPI void setIsCheckoutInProgress(bool isCheckoutInProgress);
+
+    MCNAPI void setIsInGameBrowsing(bool isInGameBrowsing);
+#endif
+    // NOLINTEND
+
+public:
+    // special member functions without symbols
+    // NOLINTBEGIN
+    PlatformStoreIconModel(::PlatformStoreIconModel const&) = default;
+
+    PlatformStoreIconModel(::PlatformStoreIconModel&&) = default;
+
+#if defined(LL_PLAT_C)
+    explicit PlatformStoreIconModel(::SubClientId subClientId);
+#endif
+
+    ::PlatformStoreIconModel& operator=(::PlatformStoreIconModel const&) = default;
+
+    ::PlatformStoreIconModel& operator=(::PlatformStoreIconModel&&) = default;
+    // NOLINTEND
+
+public:
+    // prevent constructor by default
+    // NOLINTBEGIN
+    PlatformStoreIconModel();
+    // NOLINTEND
+
+public:
+    // static functions
+    // NOLINTBEGIN
+#if defined(LL_PLAT_A)
+    MCNAPI static bool isIconVisible();
+#endif
     // NOLINTEND
 
 public:
@@ -45,5 +87,19 @@ public:
         sPlatformStoreIconVisibilityStacks();
 
     MCNAPI static ::std::mutex& sStacksMutex();
+    // NOLINTEND
+
+public:
+    // constructor thunks
+    // NOLINTBEGIN
+#if defined(LL_PLAT_A)
+    MCNAPI void* $constructor(::SubClientId subClientId);
+#endif
+    // NOLINTEND
+
+public:
+    // destructor thunk
+    // NOLINTBEGIN
+    MCNAPI void $destructor();
     // NOLINTEND
 };

@@ -35,25 +35,28 @@ public:
 public:
     // member variables
     // NOLINTBEGIN
-    ::ll::TypedStorage<1, 1, bool>                                mIsEnabled;
-    ::ll::TypedStorage<1, 1, bool>                                mCtrlDown;
-    ::ll::TypedStorage<8, 32, ::std::string>                      mCurrentUtf8Text;
-    ::ll::TypedStorage<4, 4, int>                                 mCaret;
-    ::ll::TypedStorage<1, 1, bool>                                mHighlightSelection;
-    ::ll::TypedStorage<4, 4, int>                                 mMaxLength;
-    ::ll::TypedStorage<4, 8, ::TextRange>                         mSelection;
-    ::ll::TypedStorage<8, 8, ::IKeyboardProxy*>                   mKeyboard;
-    ::ll::TypedStorage<8, 8, ::std::unique_ptr<::IKeyboardProxy>> mKeyboardProxy;
+    bool                                mIsEnabled;
+    bool                                mCtrlDown;
+    ::std::string                       mCurrentUtf8Text;
+    int                                 mCaret;
+    bool                                mHighlightSelection;
+    int                                 mMaxLength;
+    ::TextRange                         mSelection;
+    ::IKeyboardProxy*                   mKeyboard;
+    ::std::unique_ptr<::IKeyboardProxy> mKeyboardProxy;
     // NOLINTEND
 
 public:
     // member functions
     // NOLINTBEGIN
+#if defined(LL_PLAT_C)
+    MCNAPI ~TextEditContext();
+
     MCNAPI void _onBackspace();
 
     MCNAPI void _onCopy();
 
-    MCNAPI void _setText(::std::string_view newUtf8Text);
+    MCAPI void _setText(::std::string_view newUtf8Text);
 
     MCNAPI void feedAction(::TextEditContext::TextEditAction action);
 
@@ -62,5 +65,20 @@ public:
     MCAPI void feedText(::std::string_view utf8Text);
 
     MCNAPI ::std::string const getText() const;
+#endif
+    // NOLINTEND
+
+public:
+    // special member functions without symbols
+    // NOLINTBEGIN
+    TextEditContext() = default;
+    // NOLINTEND
+
+public:
+    // destructor thunk
+    // NOLINTBEGIN
+#if defined(LL_PLAT_C)
+    MCNAPI void $destructor();
+#endif
     // NOLINTEND
 };

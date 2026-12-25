@@ -8,15 +8,39 @@ struct ActionDetails {
 public:
     // member variables
     // NOLINTBEGIN
-    ::ll::UntypedStorage<8, 32> mUnka60ca8;
-    ::ll::UntypedStorage<4, 4>  mUnka6f6b0;
+    ::ll::UntypedStorage<8, LL_PLATVAL_CA(32, 24)> mUnk85dfb3;
+    ::ll::UntypedStorage<4, 4>                     mUnkdab96e;
+    // NOLINTEND
+
+public:
+    // member functions
+    // NOLINTBEGIN
+#if defined(LL_PLAT_A)
+    MCNAPI ActionDetails();
+#endif
+    // NOLINTEND
+
+public:
+    // special member functions without symbols
+    // NOLINTBEGIN
+#if !defined(LL_PLAT_A)
+    ActionDetails() = default;
+#endif
     // NOLINTEND
 
 public:
     // prevent constructor by default
+    // NOLINTBEGIN
     ActionDetails& operator=(ActionDetails const&);
-    ActionDetails(ActionDetails const&);
-    ActionDetails();
+    // NOLINTEND
+
+public:
+    // constructor thunks
+    // NOLINTBEGIN
+#if defined(LL_PLAT_A)
+    MCNAPI void* $constructor();
+#endif
+    // NOLINTEND
 };
 
 } // namespace AgentComponents

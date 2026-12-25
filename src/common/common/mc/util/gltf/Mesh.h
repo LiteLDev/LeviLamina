@@ -16,77 +16,118 @@ public:
     public:
         // Primitive inner types define
         enum class Mode : int {
-            Point         = 0,
-            Lines         = 1,
-            LineLoop      = 2,
-            LineStrip     = 3,
-            Triangles     = 4,
-            TriangleStrip = 5,
-            TriangleFan   = 6,
+            POINT          = 0,
+            LINES          = 1,
+            LINE_LOOP      = 2,
+            LINE_STRIP     = 3,
+            TRIANGLES      = 4,
+            TRIANGLE_STRIP = 5,
+            TRIANGLE_FAN   = 6,
         };
 
     public:
         // member variables
         // NOLINTBEGIN
-        ::ll::UntypedStorage<8, 16> mUnk8eaeb1;
-        ::ll::UntypedStorage<4, 8>  mUnk15b52e;
-        ::ll::UntypedStorage<4, 8>  mUnkde91a6;
-        ::ll::UntypedStorage<4, 4>  mUnkb58e9b;
+        ::ll::UntypedStorage<8, 16> mUnk3fb400;
+        ::ll::UntypedStorage<4, 8>  mUnkcfc906;
+        ::ll::UntypedStorage<4, 8>  mUnka84e14;
+        ::ll::UntypedStorage<4, 4>  mUnkf1b7ae;
+        // NOLINTEND
+
+    public:
+        // member functions
+        // NOLINTBEGIN
+#if defined(LL_PLAT_A)
+        MCNAPI Primitive();
+#endif
+        // NOLINTEND
+
+    public:
+        // special member functions without symbols
+        // NOLINTBEGIN
+#if !defined(LL_PLAT_A)
+        Primitive() = default;
+#endif
         // NOLINTEND
 
     public:
         // prevent constructor by default
+        // NOLINTBEGIN
         Primitive& operator=(Primitive const&);
-        Primitive(Primitive const&);
-        Primitive();
+        // NOLINTEND
+
+    public:
+        // constructor thunks
+        // NOLINTBEGIN
+#if defined(LL_PLAT_A)
+        MCNAPI void* $constructor();
+#endif
+        // NOLINTEND
     };
 
 public:
     // member variables
     // NOLINTBEGIN
-    ::ll::UntypedStorage<8, 24> mUnk5cfc65;
-    ::ll::UntypedStorage<8, 32> mUnk53f3ae;
-    ::ll::UntypedStorage<4, 4>  mUnk895719;
-    ::ll::UntypedStorage<8, 16> mUnk2df7fb;
+    ::ll::UntypedStorage<8, 24>                    mUnkd6f521;
+    ::ll::UntypedStorage<8, LL_PLATVAL_CA(32, 24)> mUnkbf8db8;
+    ::ll::UntypedStorage<4, 4>                     mUnk7fadfa;
+    ::ll::UntypedStorage<8, 16>                    mUnkc99176;
     // NOLINTEND
 
-#ifdef LL_PLAT_S
-public:
-    // prevent constructor by default
-    Mesh& operator=(Mesh const&);
-    Mesh(Mesh const&);
-    Mesh();
-
-#else // LL_PLAT_C
-public:
-    // prevent constructor by default
-    Mesh& operator=(Mesh const&);
-    Mesh(Mesh const&);
-
-#endif
 public:
     // member functions
     // NOLINTBEGIN
-#ifdef LL_PLAT_C
+#if !defined(LL_PLAT_S)
     MCNAPI Mesh();
+#endif
 
+#if defined(LL_PLAT_C)
+    MCNAPI Mesh(::glTF::Mesh const&);
+#endif
+
+#if !defined(LL_PLAT_S)
     MCNAPI ~Mesh();
+#endif
+    // NOLINTEND
+
+public:
+    // special member functions without symbols
+    // NOLINTBEGIN
+#if defined(LL_PLAT_S)
+    Mesh() = default;
+#endif
+    // NOLINTEND
+
+public:
+    // prevent constructor by default
+    // NOLINTBEGIN
+#if !defined(LL_PLAT_A)
+    Mesh& operator=(Mesh const&);
+#endif
+
+#if defined(LL_PLAT_A)
+    Mesh& operator=(Mesh const&);
+    Mesh(Mesh const&);
 #endif
     // NOLINTEND
 
 public:
     // constructor thunks
     // NOLINTBEGIN
-#ifdef LL_PLAT_C
-    MCNAPI void* $ctor();
+#if !defined(LL_PLAT_S)
+    MCNAPI void* $constructor();
+#endif
+
+#if defined(LL_PLAT_C)
+    MCNAPI void* $constructor(::glTF::Mesh const&);
 #endif
     // NOLINTEND
 
 public:
     // destructor thunk
     // NOLINTBEGIN
-#ifdef LL_PLAT_C
-    MCNAPI void $dtor();
+#if !defined(LL_PLAT_S)
+    MCNAPI void $destructor();
 #endif
     // NOLINTEND
 };

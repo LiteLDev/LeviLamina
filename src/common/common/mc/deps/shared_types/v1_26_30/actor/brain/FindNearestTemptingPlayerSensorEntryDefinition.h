@@ -10,10 +10,10 @@
 
 // auto generated forward declare list
 // clang-format off
-struct WorldBlockPosition;
 namespace SharedTypes::Brain { struct EntityRef; }
 namespace SharedTypes::Legacy { struct ItemDescriptor; }
 namespace cereal { struct ReflectionCtx; }
+struct WorldBlockPosition;
 // clang-format on
 
 namespace SharedTypes::v1_26_30::Brain::MemorySensors {
@@ -28,25 +28,12 @@ public:
 public:
     // member variables
     // NOLINTBEGIN
-    ::ll::TypedStorage<
-        8,
-        48,
-        ::SharedTypes::v1_21_130::Brain::MemoryIdentifierDefinition<::SharedTypes::Brain::EntityRef>>
-        mTemptingPlayerMemory;
-    ::ll::TypedStorage<
-        8,
-        56,
-        ::std::optional<::SharedTypes::v1_21_130::Brain::MemoryIdentifierDefinition<::WorldBlockPosition>>>
-                                                                                    mSearchPosMemory;
-    ::ll::TypedStorage<8, 232, ::SharedTypes::v1_21_20::FilterGroupData>            mTargetFilters;
-    ::ll::TypedStorage<4, 12, ::Vec3>                                               mSearchRange;
-    ::ll::TypedStorage<8, 24, ::std::vector<::SharedTypes::Legacy::ItemDescriptor>> mTemptingItems;
+    ::SharedTypes::v1_21_130::Brain::MemoryIdentifierDefinition<::SharedTypes::Brain::EntityRef> mTemptingPlayerMemory;
+    ::std::optional<::SharedTypes::v1_21_130::Brain::MemoryIdentifierDefinition<::WorldBlockPosition>> mSearchPosMemory;
+    ::SharedTypes::v1_21_20::FilterGroupData                                                           mTargetFilters;
+    ::Vec3                                                                                             mSearchRange;
+    ::std::vector<::SharedTypes::Legacy::ItemDescriptor>                                               mTemptingItems;
     // NOLINTEND
-
-public:
-    // prevent constructor by default
-    FindNearestTemptingPlayerSensorEntryDefinition& operator=(FindNearestTemptingPlayerSensorEntryDefinition const&);
-    FindNearestTemptingPlayerSensorEntryDefinition();
 
 public:
     // member functions
@@ -55,11 +42,31 @@ public:
         ::SharedTypes::v1_26_30::Brain::MemorySensors::FindNearestTemptingPlayerSensorEntryDefinition const&
     );
 
+    MCNAPI FindNearestTemptingPlayerSensorEntryDefinition(
+        ::SharedTypes::v1_26_30::Brain::MemorySensors::FindNearestTemptingPlayerSensorEntryDefinition&&
+    );
+
+    MCNAPI ~FindNearestTemptingPlayerSensorEntryDefinition();
+
     MCNAPI bool operator==(
         ::SharedTypes::v1_26_30::Brain::MemorySensors::FindNearestTemptingPlayerSensorEntryDefinition const&
     ) const;
 
-    MCNAPI ~FindNearestTemptingPlayerSensorEntryDefinition();
+#if defined(LL_PLAT_A)
+    MCNAPI ::SharedTypes::v1_26_30::Brain::MemorySensors::FindNearestTemptingPlayerSensorEntryDefinition&
+    operator=(::SharedTypes::v1_26_30::Brain::MemorySensors::FindNearestTemptingPlayerSensorEntryDefinition const&);
+
+    MCNAPI ::SharedTypes::v1_26_30::Brain::MemorySensors::FindNearestTemptingPlayerSensorEntryDefinition&
+    operator=(::SharedTypes::v1_26_30::Brain::MemorySensors::FindNearestTemptingPlayerSensorEntryDefinition&&);
+#endif
+    // NOLINTEND
+
+public:
+    // prevent constructor by default
+    // NOLINTBEGIN
+#if !defined(LL_PLAT_A)
+    FindNearestTemptingPlayerSensorEntryDefinition& operator=(FindNearestTemptingPlayerSensorEntryDefinition const&);
+#endif
     // NOLINTEND
 
 public:
@@ -71,20 +78,25 @@ public:
 public:
     // static variables
     // NOLINTBEGIN
+#if !defined(LL_PLAT_A)
     MCNAPI static ::std::string_view const& TYPE_NAME();
+#endif
     // NOLINTEND
 
 public:
     // constructor thunks
     // NOLINTBEGIN
     MCNAPI void*
-    $ctor(::SharedTypes::v1_26_30::Brain::MemorySensors::FindNearestTemptingPlayerSensorEntryDefinition const&);
+    $constructor(::SharedTypes::v1_26_30::Brain::MemorySensors::FindNearestTemptingPlayerSensorEntryDefinition const&);
+
+    MCNAPI void*
+    $constructor(::SharedTypes::v1_26_30::Brain::MemorySensors::FindNearestTemptingPlayerSensorEntryDefinition&&);
     // NOLINTEND
 
 public:
     // destructor thunk
     // NOLINTBEGIN
-    MCNAPI void $dtor();
+    MCNAPI void $destructor();
     // NOLINTEND
 };
 

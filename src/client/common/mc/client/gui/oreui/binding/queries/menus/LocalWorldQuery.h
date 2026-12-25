@@ -19,11 +19,11 @@ class GenericEntitlementChangeListener;
 class IContentAccessibilityProvider;
 class IEntitlementManager;
 class ILevelListCache;
-struct LevelSummary;
 namespace OreUI { class GameDependencies; }
 namespace OreUI { class IResourceAllowList; }
 namespace World { class IWorldCloudSyncer; }
 namespace World { class LocalWorldList; }
+struct LevelSummary;
 // clang-format on
 
 namespace OreUI {
@@ -34,50 +34,39 @@ class LocalWorldQuery : public ::OreUI::QueryBase<::OreUI::LocalWorldQuery>,
 public:
     // member variables
     // NOLINTBEGIN
-    ::ll::TypedStorage<8, 8, ::ILevelListCache&>                                              mLevelListCache;
-    ::ll::TypedStorage<8, 16, ::std::shared_ptr<::World::LocalWorldList>>                     mLocalWorldList;
-    ::ll::TypedStorage<8, 8, ::World::IWorldCloudSyncer&>                                     mWorldCloudSyncer;
-    ::ll::TypedStorage<8, 24, ::Bedrock::NotNullNonOwnerPtr<::OreUI::IResourceAllowList>>     mResourceAllowList;
-    ::ll::TypedStorage<8, 24, ::Bedrock::NotNullNonOwnerPtr<::IContentAccessibilityProvider>> mAccessibilityProvider;
-    ::ll::TypedStorage<8, 24, ::Bedrock::NotNullNonOwnerPtr<::IEntitlementManager>>           mEntitlementManager;
-    ::ll::TypedStorage<8, 16, ::std::shared_ptr<::GenericEntitlementChangeListener>> mEntitlementChangeListener;
-    ::ll::TypedStorage<8, 200, ::OreUI::Property<::std::string, ::std::string>>      mId;
-    ::ll::TypedStorage<8, 200, ::OreUI::Property<::std::string, ::std::string>>      mName;
-    ::ll::TypedStorage<8, 176, ::OreUI::Property<int64, int64>>                      mLastSaved;
-    ::ll::TypedStorage<8, 176, ::OreUI::Property<::GameType, ::GameType>>            mGameMode;
-    ::ll::TypedStorage<8, 200, ::OreUI::Property<::std::string, ::std::string>>      mFileSize;
-    ::ll::TypedStorage<8, 200, ::OreUI::Property<::std::string, ::std::string>>      mPreviewImgPath;
-    ::ll::TypedStorage<8, 176, ::OreUI::Property<bool, bool>>                        mIsExperimental;
-    ::ll::TypedStorage<8, 176, ::OreUI::Property<bool, bool>>                        mIsHardcore;
-    ::ll::TypedStorage<8, 176, ::OreUI::Property<bool, bool>>                        mPlayerHasDied;
-    ::ll::TypedStorage<8, 176, ::OreUI::Property<int, int>>                          mDaysPlayed;
-    ::ll::TypedStorage<8, 176, ::OreUI::Property<bool, bool>>                        mShowDaysPlayed;
-    ::ll::TypedStorage<8, 1120, ::OreUI::GameVersionObject>                          mGameVersion;
-    ::ll::TypedStorage<8, 1120, ::OreUI::GameVersionObject>                          mTemplateVersion;
-    ::ll::TypedStorage<8, 176, ::OreUI::Property<bool, bool>> mIsTemplateCompatibleWithAnyVersion;
-    ::ll::TypedStorage<8, 176, ::OreUI::Property<bool, bool>> mAllContentOwned;
-    ::ll::TypedStorage<8, 176, ::OreUI::Property<bool, bool>> mRequiresCloudSync;
-    ::ll::TypedStorage<8, 176, ::OreUI::Property<bool, bool>> mIsMultiplayerEnabled;
-    ::ll::TypedStorage<8, 176, ::OreUI::Property<::Social::GamePublishSetting, ::Social::GamePublishSetting>>
-                                                              mXblBroadcastIntent;
-    ::ll::TypedStorage<8, 176, ::OreUI::Property<bool, bool>> mIsEditorWorld;
-    ::ll::TypedStorage<
-        8,
-        176,
-        ::OreUI::Property<::std::optional<::World::SyncState>, ::std::optional<::World::SyncState>>>
-        mCloudSyncState;
+    ::ILevelListCache&                                                            mLevelListCache;
+    ::std::shared_ptr<::World::LocalWorldList>                                    mLocalWorldList;
+    ::World::IWorldCloudSyncer&                                                   mWorldCloudSyncer;
+    ::Bedrock::NotNullNonOwnerPtr<::OreUI::IResourceAllowList>                    mResourceAllowList;
+    ::Bedrock::NotNullNonOwnerPtr<::IContentAccessibilityProvider>                mAccessibilityProvider;
+    ::Bedrock::NotNullNonOwnerPtr<::IEntitlementManager>                          mEntitlementManager;
+    ::std::shared_ptr<::GenericEntitlementChangeListener>                         mEntitlementChangeListener;
+    ::OreUI::Property<::std::string, ::std::string>                               mId;
+    ::OreUI::Property<::std::string, ::std::string>                               mName;
+    ::OreUI::Property<int64, int64>                                               mLastSaved;
+    ::OreUI::Property<::GameType, ::GameType>                                     mGameMode;
+    ::OreUI::Property<::std::string, ::std::string>                               mFileSize;
+    ::OreUI::Property<::std::string, ::std::string>                               mPreviewImgPath;
+    ::OreUI::Property<bool, bool>                                                 mIsExperimental;
+    ::OreUI::Property<bool, bool>                                                 mIsHardcore;
+    ::OreUI::Property<bool, bool>                                                 mPlayerHasDied;
+    ::OreUI::Property<int, int>                                                   mDaysPlayed;
+    ::OreUI::Property<bool, bool>                                                 mShowDaysPlayed;
+    ::OreUI::GameVersionObject                                                    mGameVersion;
+    ::OreUI::GameVersionObject                                                    mTemplateVersion;
+    ::OreUI::Property<bool, bool>                                                 mIsTemplateCompatibleWithAnyVersion;
+    ::OreUI::Property<bool, bool>                                                 mAllContentOwned;
+    ::OreUI::Property<bool, bool>                                                 mRequiresCloudSync;
+    ::OreUI::Property<bool, bool>                                                 mIsMultiplayerEnabled;
+    ::OreUI::Property<::Social::GamePublishSetting, ::Social::GamePublishSetting> mXblBroadcastIntent;
+    ::OreUI::Property<bool, bool>                                                 mIsEditorWorld;
+    ::OreUI::Property<::std::optional<::World::SyncState>, ::std::optional<::World::SyncState>> mCloudSyncState;
     // NOLINTEND
-
-public:
-    // prevent constructor by default
-    LocalWorldQuery& operator=(LocalWorldQuery const&);
-    LocalWorldQuery(LocalWorldQuery const&);
-    LocalWorldQuery();
 
 public:
     // virtual functions
     // NOLINTBEGIN
-    virtual ~LocalWorldQuery() /*override*/ = default;
+    virtual ~LocalWorldQuery() /*override*/;
 
     virtual void onLevelAdded(::std::string const& levelId, ::LevelListCacheObserver::LevelAddedType type) /*override*/;
 
@@ -103,9 +92,25 @@ public:
     // NOLINTEND
 
 public:
+    // prevent constructor by default
+    // NOLINTBEGIN
+    LocalWorldQuery& operator=(LocalWorldQuery const&);
+    LocalWorldQuery();
+    LocalWorldQuery(LocalWorldQuery const&);
+    // NOLINTEND
+
+public:
     // constructor thunks
     // NOLINTBEGIN
-    MCNAPI void* $ctor(::OreUI::GameDependencies const& game, ::std::string worldId);
+    MCNAPI void* $constructor(::OreUI::GameDependencies const& game, ::std::string worldId);
+    // NOLINTEND
+
+public:
+    // destructor thunk
+    // NOLINTBEGIN
+#if defined(LL_PLAT_A)
+    MCNAPI void $destructor();
+#endif
     // NOLINTEND
 
 public:
@@ -120,6 +125,20 @@ public:
     MCNAPI void $onSummaryUpdated(::std::string const& levelId);
 
     MCNAPI void $onStorageChanged();
+    // NOLINTEND
+
+public:
+    // vftables
+    // NOLINTBEGIN
+#if defined(LL_PLAT_A)
+    MCNAPI static void** $vftable();
+
+    MCNAPI static void** $vftableForEnableFIFOQueueForMainThread();
+
+    MCNAPI static void** $vftableForLevelListCacheObserver();
+
+    MCNAPI static void** $vftableForPropertyObject();
+#endif
     // NOLINTEND
 };
 

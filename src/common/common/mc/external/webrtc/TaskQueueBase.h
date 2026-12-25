@@ -2,11 +2,9 @@
 
 #include "mc/_HeaderOutputPredefine.h"
 
-// auto generated inclusion list
-#include "mc/external/absl/AnyInvocable.h"
-
 // auto generated forward declare list
 // clang-format off
+namespace absl { template <typename T0> class AnyInvocable; }
 namespace webrtc { class Location; }
 namespace webrtc { class TimeDelta; }
 // clang-format on
@@ -24,22 +22,16 @@ public:
 
     // TaskQueueBase inner types define
     enum class DelayPrecision : int {
-        KLow  = 0,
-        KHigh = 1,
+        kLow  = 0,
+        kHigh = 1,
     };
 
-    class CurrentTaskQueueSetter {
+    class CurrentTaskQueueSetter : public ::ll::IndirectReturn<CurrentTaskQueueSetter> {
     public:
         // member variables
         // NOLINTBEGIN
-        ::ll::UntypedStorage<8, 8> mUnk543d91;
+        ::ll::UntypedStorage<8, 8> mUnk175ce0;
         // NOLINTEND
-
-    public:
-        // prevent constructor by default
-        CurrentTaskQueueSetter& operator=(CurrentTaskQueueSetter const&);
-        CurrentTaskQueueSetter(CurrentTaskQueueSetter const&);
-        CurrentTaskQueueSetter();
 
     public:
         // member functions
@@ -50,15 +42,30 @@ public:
         // NOLINTEND
 
     public:
+        // special member functions without symbols
+        // NOLINTBEGIN
+        CurrentTaskQueueSetter(::webrtc::TaskQueueBase::CurrentTaskQueueSetter const&) = default;
+
+        ::webrtc::TaskQueueBase::CurrentTaskQueueSetter&
+        operator=(::webrtc::TaskQueueBase::CurrentTaskQueueSetter const&) = default;
+        // NOLINTEND
+
+    public:
+        // prevent constructor by default
+        // NOLINTBEGIN
+        CurrentTaskQueueSetter();
+        // NOLINTEND
+
+    public:
         // constructor thunks
         // NOLINTBEGIN
-        MCNAPI void* $ctor(::webrtc::TaskQueueBase* task_queue);
+        MCNAPI void* $constructor(::webrtc::TaskQueueBase* task_queue);
         // NOLINTEND
 
     public:
         // destructor thunk
         // NOLINTBEGIN
-        MCNAPI void $dtor();
+        MCNAPI void $destructor();
         // NOLINTEND
     };
 
@@ -68,12 +75,6 @@ public:
         // NOLINTBEGIN
         ::ll::UntypedStorage<1, 1> mUnk38e36a;
         // NOLINTEND
-
-    public:
-        // prevent constructor by default
-        PostDelayedTaskTraits& operator=(PostDelayedTaskTraits const&);
-        PostDelayedTaskTraits(PostDelayedTaskTraits const&);
-        PostDelayedTaskTraits();
     };
 
     struct PostTaskTraits {};
@@ -84,16 +85,16 @@ public:
     virtual void Delete() = 0;
 
     virtual void PostTaskImpl(
-        ::absl::AnyInvocable<void() &&>                task,
-        ::webrtc::TaskQueueBase::PostTaskTraits const& traits,
-        ::webrtc::Location const&                      location
+        ::absl::AnyInvocable<void() &&>,
+        ::webrtc::TaskQueueBase::PostTaskTraits const&,
+        ::webrtc::Location const&
     ) = 0;
 
     virtual void PostDelayedTaskImpl(
-        ::absl::AnyInvocable<void() &&>                       task,
-        ::webrtc::TimeDelta                                   delay,
-        ::webrtc::TaskQueueBase::PostDelayedTaskTraits const& traits,
-        ::webrtc::Location const&                             location
+        ::absl::AnyInvocable<void() &&>,
+        ::webrtc::TimeDelta,
+        ::webrtc::TaskQueueBase::PostDelayedTaskTraits const&,
+        ::webrtc::Location const&
     ) = 0;
 
     virtual ~TaskQueueBase() = default;
@@ -102,11 +103,9 @@ public:
 public:
     // member functions
     // NOLINTBEGIN
-    MCNAPI void PostDelayedTask(
-        ::absl::AnyInvocable<void() &&> task,
-        ::webrtc::TimeDelta             delay,
-        ::webrtc::Location const&       location
-    );
+#if !defined(LL_PLAT_A)
+    MCNAPI void PostDelayedTask(::absl::AnyInvocable<void() &&>, ::webrtc::TimeDelta, ::webrtc::Location const&);
+#endif
 
     MCNAPI void PostDelayedTaskWithPrecision(
         ::webrtc::TaskQueueBase::DelayPrecision precision,

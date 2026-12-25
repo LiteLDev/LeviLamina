@@ -4,6 +4,7 @@
 
 // auto generated inclusion list
 #include "mc/deps/shared_types/legacy/ExpressionNode.h"
+#include "mc/deps/shared_types/v1_20_80/particle/BezierChainNode.h"
 #include "mc/deps/shared_types/v1_20_80/particle/BezierChainNodeMap.h"
 #include "mc/deps/shared_types/v1_20_80/particle/ParticleCurveBase.h"
 
@@ -13,20 +14,15 @@ struct ParticleCurveBezierChain : public ::SharedTypes::v1_20_80::ParticleCurveB
 public:
     // member variables
     // NOLINTBEGIN
-    ::ll::TypedStorage<8, 32, ::std::string>                               mCurveType;
-    ::ll::TypedStorage<8, 24, ::SharedTypes::v1_20_80::BezierChainNodeMap> mNodeMap;
-    ::ll::TypedStorage<8, 48, ::SharedTypes::Legacy::ExpressionNode>       mInputExpr;
+    ::std::string                               mCurveType;
+    ::SharedTypes::v1_20_80::BezierChainNodeMap mNodeMap;
+    ::SharedTypes::Legacy::ExpressionNode       mInputExpr;
     // NOLINTEND
-
-public:
-    // prevent constructor by default
-    ParticleCurveBezierChain& operator=(ParticleCurveBezierChain const&);
-    ParticleCurveBezierChain();
 
 public:
     // virtual functions
     // NOLINTBEGIN
-    virtual ~ParticleCurveBezierChain() /*override*/;
+    virtual ~ParticleCurveBezierChain() /*override*/ = default;
     // NOLINTEND
 
 public:
@@ -34,19 +30,35 @@ public:
     // NOLINTBEGIN
     MCNAPI ParticleCurveBezierChain(::SharedTypes::v1_20_80::ParticleCurveBezierChain const&);
 
+#if !defined(LL_PLAT_A)
+    MCNAPI ::SharedTypes::v1_20_80::ParticleCurveBezierChain&
+    operator=(::SharedTypes::v1_20_80::ParticleCurveBezierChain const&);
+
+    MCNAPI ::SharedTypes::v1_20_80::ParticleCurveBezierChain&
+    operator=(::SharedTypes::v1_20_80::ParticleCurveBezierChain&&);
+#endif
+
     MCNAPI bool operator==(::SharedTypes::v1_20_80::ParticleCurveBezierChain const&) const;
+    // NOLINTEND
+
+public:
+    // prevent constructor by default
+    // NOLINTBEGIN
+#if defined(LL_PLAT_A)
+    ParticleCurveBezierChain& operator=(ParticleCurveBezierChain const&);
+#endif
     // NOLINTEND
 
 public:
     // constructor thunks
     // NOLINTBEGIN
-    MCNAPI void* $ctor(::SharedTypes::v1_20_80::ParticleCurveBezierChain const&);
+    MCNAPI void* $constructor(::SharedTypes::v1_20_80::ParticleCurveBezierChain const&);
     // NOLINTEND
 
 public:
     // destructor thunk
     // NOLINTBEGIN
-    MCNAPI void $dtor();
+    MCNAPI void $destructor();
     // NOLINTEND
 
 public:

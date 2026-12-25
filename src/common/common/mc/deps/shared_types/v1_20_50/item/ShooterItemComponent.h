@@ -24,26 +24,32 @@ public:
     public:
         // member variables
         // NOLINTBEGIN
-        ::ll::TypedStorage<8, 24, ::SharedTypes::Legacy::ItemDescriptor> mItem;
-        ::ll::TypedStorage<1, 1, bool>                                   mUseOffhand;
-        ::ll::TypedStorage<1, 1, bool>                                   mSearchInventory;
-        ::ll::TypedStorage<1, 1, bool>                                   mUseInCreative;
+        ::SharedTypes::Legacy::ItemDescriptor mItem;
+        bool                                  mUseOffhand;
+        bool                                  mSearchInventory;
+        bool                                  mUseInCreative;
         // NOLINTEND
     };
 
 public:
     // member variables
     // NOLINTBEGIN
-    ::ll::TypedStorage<8, 24, ::std::vector<::SharedTypes::v1_20_50::ShooterItemComponent::Ammunition>> mAmmunition;
-    ::ll::TypedStorage<4, 4, float> mMaxDrawDuration;
-    ::ll::TypedStorage<1, 1, bool>  mChargeOnDraw;
-    ::ll::TypedStorage<1, 1, bool>  mScalePowerByDrawDuration;
+    ::std::vector<::SharedTypes::v1_20_50::ShooterItemComponent::Ammunition> mAmmunition;
+    float                                                                    mMaxDrawDuration;
+    bool                                                                     mChargeOnDraw;
+    bool                                                                     mScalePowerByDrawDuration;
     // NOLINTEND
 
 public:
     // member functions
     // NOLINTBEGIN
-    MCNAPI bool operator==(::SharedTypes::v1_20_50::ShooterItemComponent const&) const;
+#if !defined(LL_PLAT_A)
+    MCAPI bool operator==(::SharedTypes::v1_20_50::ShooterItemComponent const&) const;
+#endif
+
+#if defined(LL_PLAT_A)
+    MCNAPI ~ShooterItemComponent();
+#endif
     // NOLINTEND
 
 public:
@@ -55,7 +61,17 @@ public:
 public:
     // static variables
     // NOLINTBEGIN
-    MCNAPI static ::std::string_view const& NAME();
+#if !defined(LL_PLAT_A)
+    MCAPI static ::std::string_view const& NAME();
+#endif
+    // NOLINTEND
+
+public:
+    // destructor thunk
+    // NOLINTBEGIN
+#if defined(LL_PLAT_A)
+    MCNAPI void $destructor();
+#endif
     // NOLINTEND
 };
 

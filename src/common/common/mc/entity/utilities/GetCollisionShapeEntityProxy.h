@@ -9,21 +9,17 @@
 // auto generated forward declare list
 // clang-format off
 class AABB;
+class StrictEntityContext;
+struct GetCollisionShapeViews;
 // clang-format on
 
 class GetCollisionShapeEntityProxy : public ::GetCollisionShapeInterface {
 public:
     // member variables
     // NOLINTBEGIN
-    ::ll::UntypedStorage<4, 8> mUnkeeb197;
-    ::ll::UntypedStorage<8, 8> mUnka19660;
+    ::ll::UntypedStorage<4, 8> mUnk669ba7;
+    ::ll::UntypedStorage<8, 8> mUnk522b9e;
     // NOLINTEND
-
-public:
-    // prevent constructor by default
-    GetCollisionShapeEntityProxy& operator=(GetCollisionShapeEntityProxy const&);
-    GetCollisionShapeEntityProxy(GetCollisionShapeEntityProxy const&);
-    GetCollisionShapeEntityProxy();
 
 public:
     // virtual functions
@@ -47,6 +43,40 @@ public:
     virtual bool isRiding() const /*override*/;
 
     virtual bool hasPassenger() const /*override*/;
+
+    virtual ~GetCollisionShapeEntityProxy() /*override*/ = default;
+    // NOLINTEND
+
+public:
+    // member functions
+    // NOLINTBEGIN
+#if defined(LL_PLAT_A)
+    MCNAPI GetCollisionShapeEntityProxy(::StrictEntityContext entity, ::GetCollisionShapeViews const& views);
+#endif
+    // NOLINTEND
+
+public:
+    // special member functions without symbols
+    // NOLINTBEGIN
+#if !defined(LL_PLAT_A)
+    GetCollisionShapeEntityProxy(::StrictEntityContext entity, ::GetCollisionShapeViews const& views);
+#endif
+    // NOLINTEND
+
+public:
+    // prevent constructor by default
+    // NOLINTBEGIN
+    GetCollisionShapeEntityProxy& operator=(GetCollisionShapeEntityProxy const&);
+    GetCollisionShapeEntityProxy();
+    GetCollisionShapeEntityProxy(GetCollisionShapeEntityProxy const&);
+    // NOLINTEND
+
+public:
+    // constructor thunks
+    // NOLINTBEGIN
+#if defined(LL_PLAT_A)
+    MCNAPI void* $constructor(::StrictEntityContext entity, ::GetCollisionShapeViews const& views);
+#endif
     // NOLINTEND
 
 public:
@@ -71,8 +101,6 @@ public:
     MCNAPI bool $isRiding() const;
 
     MCNAPI bool $hasPassenger() const;
-
-
     // NOLINTEND
 
 public:

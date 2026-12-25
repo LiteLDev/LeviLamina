@@ -12,6 +12,7 @@
 // clang-format off
 class BiomeTintCache;
 class Block;
+class ChunkViewSource;
 namespace mce { class Color; }
 // clang-format on
 
@@ -21,8 +22,8 @@ class PositionDependentTintResolver : public ::ClientBlockPipeline::ITintResolve
 public:
     // member variables
     // NOLINTBEGIN
-    ::ll::TypedStorage<8, 376, ::BlockSource>   mSource;
-    ::ll::TypedStorage<4, 12, ::BlockPos const> mMinPos;
+    ::BlockSource    mSource;
+    ::BlockPos const mMinPos;
     // NOLINTEND
 
 public:
@@ -34,13 +35,39 @@ public:
         ::TintMethod      tintMethod,
         ::BiomeTintCache* biomeTintCache
     ) /*override*/;
+
+    virtual ~PositionDependentTintResolver() /*override*/ = default;
+    // NOLINTEND
+
+public:
+    // special member functions without symbols
+    // NOLINTBEGIN
+    PositionDependentTintResolver(::ChunkViewSource&, ::BlockPos);
+    // NOLINTEND
+
+public:
+    // prevent constructor by default
+    // NOLINTBEGIN
+    PositionDependentTintResolver();
+    // NOLINTEND
+
+public:
+    // destructor thunk
+    // NOLINTBEGIN
+#if defined(LL_PLAT_A)
+    MCNAPI void $destructor();
+#endif
     // NOLINTEND
 
 public:
     // virtual function thunks
     // NOLINTBEGIN
-    MCAPI ::mce::Color
-    $_get(::Block const& block, ::BlockPos const& blockPos, ::TintMethod tintMethod, ::BiomeTintCache* biomeTintCache);
+    LL_PLATVAL_SC(MCNAPI, MCAPI)::mce::Color $_get(
+        ::Block const&    block,
+        ::BlockPos const& blockPos,
+        ::TintMethod      tintMethod,
+        ::BiomeTintCache* biomeTintCache
+    );
     // NOLINTEND
 
 public:

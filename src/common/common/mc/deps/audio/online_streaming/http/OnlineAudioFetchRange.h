@@ -14,9 +14,12 @@ public:
 
 public:
     // prevent constructor by default
+    // NOLINTBEGIN
+#if !defined(LL_PLAT_A)
     OnlineAudioFetchRange& operator=(OnlineAudioFetchRange const&);
-    OnlineAudioFetchRange(OnlineAudioFetchRange const&);
     OnlineAudioFetchRange();
+#endif
+    // NOLINTEND
 };
 
 } // namespace Audio

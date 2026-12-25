@@ -16,34 +16,40 @@ class CameraAimAssistRegistryComponent {
 public:
     // member variables
     // NOLINTBEGIN
-    ::ll::TypedStorage<8, 64, ::std::unordered_map<::HashedString, ::CameraAimAssist::PriorityPreset>> mPriorityPresets;
-    ::ll::TypedStorage<8, 64, ::std::unordered_map<::HashedString, ::CameraAimAssist::PriorityCategory>>
-        mPriorityCategoryList;
+    ::std::unordered_map<::HashedString, ::CameraAimAssist::PriorityPreset>   mPriorityPresets;
+    ::std::unordered_map<::HashedString, ::CameraAimAssist::PriorityCategory> mPriorityCategoryList;
     // NOLINTEND
 
 public:
     // member functions
     // NOLINTBEGIN
-#ifdef LL_PLAT_C
+    MCNAPI ~CameraAimAssistRegistryComponent();
+
+#if defined(LL_PLAT_A)
+    MCNAPI void addPriorityPreset(::HashedString const& id, ::CameraAimAssist::PriorityPreset&& preset);
+
+    MCNAPI ::std::unordered_map<::HashedString, ::CameraAimAssist::PriorityCategory> const&
+    getPriorityCategories() const;
+#endif
+
+#if !defined(LL_PLAT_S)
     MCNAPI ::CameraAimAssist::PriorityCategory const& getPriorityCategory(::HashedString const& id) const;
 #endif
 
     MCNAPI ::CameraAimAssist::PriorityPreset const& getPriorityPreset(::HashedString const& id) const;
 
-#ifdef LL_PLAT_C
+#if !defined(LL_PLAT_S)
     MCNAPI bool hasPriorityPreset(::HashedString const& id) const;
 
     MCNAPI void loadRegistryFromPacket(::CameraAimAssistPresetsPacket const& aimAssistPresetsPacket);
 #endif
 
     MCNAPI void updateRegistryFromPacket(::CameraAimAssistPresetsPacket const& aimAssistPresetsPacket);
-
-    MCNAPI ~CameraAimAssistRegistryComponent();
     // NOLINTEND
 
 public:
     // destructor thunk
     // NOLINTBEGIN
-    MCNAPI void $dtor();
+    MCNAPI void $destructor();
     // NOLINTEND
 };

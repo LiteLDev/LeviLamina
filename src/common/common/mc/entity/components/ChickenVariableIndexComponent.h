@@ -9,6 +9,12 @@ struct ChickenVariableIndexComponent {
 public:
     // member variables
     // NOLINTBEGIN
-    ::ll::TypedStorage<2, 2, ::MolangVariableIndex> mWingFlap;
+    ::MolangVariableIndex mWingFlap;
+    // NOLINTEND
+
+public:
+    // special member functions without symbols
+    // NOLINTBEGIN
+    ChickenVariableIndexComponent() = default;
     // NOLINTEND
 };

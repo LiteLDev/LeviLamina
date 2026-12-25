@@ -7,7 +7,7 @@ namespace bgfx {
 class CommandBuffer {
 public:
     // CommandBuffer inner types define
-    enum class Enum : int {
+    enum class Enum : LL_PLATVAL_SC(uint, int){
         RendererInit                           = 0,
         RendererShutdownBegin                  = 1,
         CreateVertexDecl                       = 2,
@@ -54,9 +54,19 @@ public:
 public:
     // member variables
     // NOLINTBEGIN
-    ::ll::TypedStorage<4, 4, uint>               m_pos;
-    ::ll::TypedStorage<4, 4, uint>               m_size;
-    ::ll::TypedStorage<1, 262144, uchar[262144]> m_buffer;
+    uint  m_pos;
+    uint  m_size;
+    uchar m_buffer[262144];
+    // NOLINTEND
+
+public:
+    // special member functions without symbols
+    // NOLINTBEGIN
+    CommandBuffer() = default;
+
+    CommandBuffer(::bgfx::CommandBuffer const&) = default;
+
+    ::bgfx::CommandBuffer& operator=(::bgfx::CommandBuffer const&) = default;
     // NOLINTEND
 };
 

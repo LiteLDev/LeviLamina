@@ -6,7 +6,7 @@ struct PersistentTickingAreaLimits {
 public:
     // member variables
     // NOLINTBEGIN
-    ::ll::TypedStorage<4, 8, ::std::optional<uint>> mMaximumAreas;
-    ::ll::TypedStorage<4, 8, ::std::optional<uint>> mMaximumChunkArea;
+    ::std::optional<uint> mMaximumAreas;
+    ::std::optional<uint> mMaximumChunkArea;
     // NOLINTEND
 };

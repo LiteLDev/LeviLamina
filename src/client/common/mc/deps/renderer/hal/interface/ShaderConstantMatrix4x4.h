@@ -4,6 +4,6 @@
 
 namespace mce {
 
-class ShaderConstantMatrix4x4 {};
+class ShaderConstantMatrix4x4 : public ::ll::UntypedStorage<8, LL_PLATVAL_SC(56, 72)> {};
 
 } // namespace mce

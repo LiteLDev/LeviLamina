@@ -5,7 +5,6 @@
 // auto generated inclusion list
 #include "mc/common/SubClientId.h"
 #include "mc/deps/core/utility/NonOwnerPointer.h"
-#include "mc/deps/script_core/runtime/scripting/Result.h"
 #include "mc/server/commands/CommandPermissionLevel.h"
 #include "mc/server/commands/PlayerPermissionLevel.h"
 
@@ -14,6 +13,7 @@
 class Player;
 class TextFilteringProcessor;
 namespace Scripting { struct EngineError; }
+namespace Scripting { template <typename T0, typename... T1> class Result; }
 // clang-format on
 
 class IScriptServerNetworkInterface {

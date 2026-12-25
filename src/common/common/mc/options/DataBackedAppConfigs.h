@@ -9,6 +9,7 @@
 // auto generated forward declare list
 // clang-format off
 class LevelData;
+struct AppConfigsDependencies;
 struct ConnectionDefinition;
 struct PackIdVersion;
 // clang-format on
@@ -27,72 +28,84 @@ public:
         // member variables
         // NOLINTBEGIN
         ::ll::UntypedStorage<1, 1> mUnk85dec8;
-        ::ll::UntypedStorage<8, 8> mUnkd7e679;
-        ::ll::UntypedStorage<8, 8> mUnkb3eef7;
+        ::ll::UntypedStorage<8, 8> mUnkad4b00;
+        ::ll::UntypedStorage<8, 8> mUnk400a4d;
         // NOLINTEND
 
     public:
         // prevent constructor by default
+        // NOLINTBEGIN
+#if !defined(LL_PLAT_A)
         EduDedicatedServerConfigData& operator=(EduDedicatedServerConfigData const&);
-        EduDedicatedServerConfigData(EduDedicatedServerConfigData const&);
         EduDedicatedServerConfigData();
+#endif
+        // NOLINTEND
     };
 
     struct Data {
     public:
         // member variables
         // NOLINTBEGIN
-        ::ll::UntypedStorage<1, 1>  mUnk33e408;
-        ::ll::UntypedStorage<1, 1>  mUnk2e69ac;
-        ::ll::UntypedStorage<1, 1>  mUnkaa6d31;
-        ::ll::UntypedStorage<1, 1>  mUnk713eeb;
-        ::ll::UntypedStorage<1, 1>  mUnkeb9391;
-        ::ll::UntypedStorage<1, 1>  mUnk556953;
-        ::ll::UntypedStorage<1, 1>  mUnke9b26e;
-        ::ll::UntypedStorage<1, 1>  mUnk2a2090;
-        ::ll::UntypedStorage<1, 1>  mUnk63e8b0;
-        ::ll::UntypedStorage<1, 1>  mUnk12099f;
-        ::ll::UntypedStorage<1, 1>  mUnk2989d6;
-        ::ll::UntypedStorage<1, 1>  mUnked6027;
-        ::ll::UntypedStorage<1, 1>  mUnk12a360;
-        ::ll::UntypedStorage<1, 1>  mUnk351487;
-        ::ll::UntypedStorage<1, 1>  mUnkd1f2c4;
-        ::ll::UntypedStorage<1, 1>  mUnkf0c77b;
-        ::ll::UntypedStorage<1, 1>  mUnk7a6716;
-        ::ll::UntypedStorage<8, 32> mUnk32a255;
-        ::ll::UntypedStorage<8, 24> mUnk3aaed8;
-        ::ll::UntypedStorage<1, 1>  mUnkeff0d7;
-        ::ll::UntypedStorage<1, 1>  mUnkafa516;
-        ::ll::UntypedStorage<1, 1>  mUnk4b7f87;
-        ::ll::UntypedStorage<1, 1>  mUnk227431;
-        ::ll::UntypedStorage<1, 1>  mUnk6b66c7;
-        ::ll::UntypedStorage<1, 1>  mUnk468138;
-        ::ll::UntypedStorage<4, 4>  mUnk241cfc;
-        ::ll::UntypedStorage<8, 8>  mUnkc1eb70;
-        ::ll::UntypedStorage<1, 1>  mUnkf20421;
-        ::ll::UntypedStorage<8, 8>  mUnkf78b2d;
-        ::ll::UntypedStorage<8, 8>  mUnk9f2779;
-        ::ll::UntypedStorage<8, 32> mUnkb97fe3;
+        ::ll::UntypedStorage<1, 1>                     mUnk33e408;
+        ::ll::UntypedStorage<1, 1>                     mUnk2e69ac;
+        ::ll::UntypedStorage<1, 1>                     mUnkaa6d31;
+        ::ll::UntypedStorage<1, 1>                     mUnk713eeb;
+        ::ll::UntypedStorage<1, 1>                     mUnkeb9391;
+        ::ll::UntypedStorage<1, 1>                     mUnk556953;
+        ::ll::UntypedStorage<1, 1>                     mUnke9b26e;
+        ::ll::UntypedStorage<1, 1>                     mUnk2a2090;
+        ::ll::UntypedStorage<1, 1>                     mUnk63e8b0;
+        ::ll::UntypedStorage<1, 1>                     mUnk12099f;
+        ::ll::UntypedStorage<1, 1>                     mUnk2989d6;
+        ::ll::UntypedStorage<1, 1>                     mUnked6027;
+        ::ll::UntypedStorage<1, 1>                     mUnk12a360;
+        ::ll::UntypedStorage<1, 1>                     mUnk351487;
+        ::ll::UntypedStorage<1, 1>                     mUnkd1f2c4;
+        ::ll::UntypedStorage<1, 1>                     mUnkf0c77b;
+        ::ll::UntypedStorage<1, 1>                     mUnk7a6716;
+        ::ll::UntypedStorage<8, 32>                    mUnkb5d2ac;
+        ::ll::UntypedStorage<8, 24>                    mUnk640717;
+        ::ll::UntypedStorage<1, 1>                     mUnkeff0d7;
+        ::ll::UntypedStorage<1, 1>                     mUnkafa516;
+        ::ll::UntypedStorage<1, 1>                     mUnk4b7f87;
+        ::ll::UntypedStorage<1, 1>                     mUnk227431;
+        ::ll::UntypedStorage<1, 1>                     mUnk6b66c7;
+        ::ll::UntypedStorage<1, 1>                     mUnk25e336;
+        ::ll::UntypedStorage<4, 4>                     mUnk3c226a;
+        ::ll::UntypedStorage<8, 8>                     mUnka097a4;
+        ::ll::UntypedStorage<1, 1>                     mUnkf20421;
+        ::ll::UntypedStorage<8, 8>                     mUnkec7313;
+        ::ll::UntypedStorage<8, 8>                     mUnk169822;
+        ::ll::UntypedStorage<8, LL_PLATVAL_CA(32, 24)> mUnk2de0fe;
+        // NOLINTEND
+
+    public:
+        // special member functions without symbols
+        // NOLINTBEGIN
+        Data() = default;
+
+        Data(::DataBackedAppConfigs::Data&&) = default;
+
+        ~Data() = default;
+
+        ::DataBackedAppConfigs::Data& operator=(::DataBackedAppConfigs::Data&&) = default;
         // NOLINTEND
 
     public:
         // prevent constructor by default
+        // NOLINTBEGIN
+#if !defined(LL_PLAT_A)
         Data& operator=(Data const&);
         Data(Data const&);
-        Data();
+#endif
+        // NOLINTEND
     };
 
 public:
     // member variables
     // NOLINTBEGIN
-    ::ll::UntypedStorage<8, 160> mUnk83fb84;
+    ::ll::UntypedStorage<8, LL_PLATVAL_CA(160, 152)> mUnk18e58d;
     // NOLINTEND
-
-public:
-    // prevent constructor by default
-    DataBackedAppConfigs& operator=(DataBackedAppConfigs const&);
-    DataBackedAppConfigs(DataBackedAppConfigs const&);
-    DataBackedAppConfigs();
 
 public:
     // virtual functions
@@ -169,5 +182,19 @@ public:
     virtual ::std::string getFeedbackURL() const /*override*/;
 
     virtual void applyLevelDataOverride(::LevelData&) const /*override*/;
+    // NOLINTEND
+
+public:
+    // special member functions without symbols
+    // NOLINTBEGIN
+    explicit DataBackedAppConfigs(::AppConfigsDependencies&& dependencies);
+    // NOLINTEND
+
+public:
+    // prevent constructor by default
+    // NOLINTBEGIN
+    DataBackedAppConfigs& operator=(DataBackedAppConfigs const&);
+    DataBackedAppConfigs();
+    DataBackedAppConfigs(DataBackedAppConfigs const&);
     // NOLINTEND
 };

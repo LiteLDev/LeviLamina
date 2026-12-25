@@ -12,39 +12,65 @@ struct Sound {
 public:
     // member variables
     // NOLINTBEGIN
-    ::ll::TypedStorage<8, 32, ::std::string> mName;
-    ::ll::TypedStorage<4, 4, float>          mVolumeMin;
-    ::ll::TypedStorage<4, 4, float>          mPitchMin;
-    ::ll::TypedStorage<4, 4, float>          mVolumeMax;
-    ::ll::TypedStorage<4, 4, float>          mPitchMax;
+    ::std::string mName;
+    float         mVolumeMin;
+    float         mPitchMin;
+    float         mVolumeMax;
+    float         mPitchMax;
     // NOLINTEND
-
-public:
-    // prevent constructor by default
-    Sound();
 
 public:
     // member functions
     // NOLINTBEGIN
     MCNAPI Sound(::Json::Value const& root, ::std::string const& name, float vmin, float vmax, float pmin, float pmax);
 
+    MCNAPI Sound(::Sound const&);
+
+#if defined(LL_PLAT_C)
+    MCNAPI ~Sound();
+#endif
+
     MCNAPI float getPitch(::Random& random) const;
 
     MCNAPI float getVolume(::Random& random) const;
 
-    MCNAPI ~Sound();
+#if defined(LL_PLAT_C)
+    MCNAPI ::Sound& operator=(::Sound const&);
+#endif
+    // NOLINTEND
+
+public:
+    // special member functions without symbols
+    // NOLINTBEGIN
+    Sound() = default;
+
+    Sound(::std::string const&, float, float);
+
+    Sound(::std::string const&, float, float, float, float);
+    // NOLINTEND
+
+public:
+    // prevent constructor by default
+    // NOLINTBEGIN
+#if defined(LL_PLAT_A)
+    Sound& operator=(Sound const&);
+#endif
     // NOLINTEND
 
 public:
     // constructor thunks
     // NOLINTBEGIN
     MCNAPI void*
-    $ctor(::Json::Value const& root, ::std::string const& name, float vmin, float vmax, float pmin, float pmax);
+    $constructor(::Json::Value const& root, ::std::string const& name, float vmin, float vmax, float pmin, float pmax);
+
+    MCNAPI void* $constructor(::Sound const&);
     // NOLINTEND
 
 public:
     // destructor thunk
     // NOLINTBEGIN
-    MCNAPI void $dtor();
+#if defined(LL_PLAT_C)
+    MCNAPI void $destructor();
+#endif
     // NOLINTEND
 };

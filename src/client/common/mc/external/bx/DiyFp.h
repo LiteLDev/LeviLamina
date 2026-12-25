@@ -8,8 +8,18 @@ struct DiyFp {
 public:
     // member variables
     // NOLINTBEGIN
-    ::ll::TypedStorage<8, 8, uint64> f;
-    ::ll::TypedStorage<4, 4, int>    e;
+    uint64 f;
+    int    e;
+    // NOLINTEND
+
+public:
+    // special member functions without symbols
+    // NOLINTBEGIN
+    DiyFp() = default;
+
+    explicit DiyFp(double);
+
+    DiyFp(uint64, int);
     // NOLINTEND
 };
 

@@ -8,31 +8,40 @@ struct Herd {
 public:
     // member variables
     // NOLINTBEGIN
-    ::ll::TypedStorage<4, 4, int>            mMin;
-    ::ll::TypedStorage<4, 4, int>            mMax;
-    ::ll::TypedStorage<4, 4, int>            mInitEventCount;
-    ::ll::TypedStorage<4, 4, int>            mEventSkipCount;
-    ::ll::TypedStorage<8, 32, ::std::string> mInitialEvent;
-    ::ll::TypedStorage<8, 32, ::std::string> mEvent;
+    int           mMin;
+    int           mMax;
+    int           mInitEventCount;
+    int           mEventSkipCount;
+    ::std::string mInitialEvent;
+    ::std::string mEvent;
     // NOLINTEND
-
-public:
-    // prevent constructor by default
-    Herd& operator=(Herd const&);
-    Herd();
 
 public:
     // member functions
     // NOLINTBEGIN
+#if !defined(LL_PLAT_A)
     MCNAPI Herd(::SharedTypes::Legacy::Spawn::Herd const&);
+
+    MCNAPI ::SharedTypes::Legacy::Spawn::Herd& operator=(::SharedTypes::Legacy::Spawn::Herd&&);
+#endif
 
     MCNAPI bool operator==(::SharedTypes::Legacy::Spawn::Herd const&) const;
     // NOLINTEND
 
 public:
+    // prevent constructor by default
+    // NOLINTBEGIN
+#if !defined(LL_PLAT_A)
+    Herd& operator=(Herd const&);
+#endif
+    // NOLINTEND
+
+public:
     // constructor thunks
     // NOLINTBEGIN
-    MCNAPI void* $ctor(::SharedTypes::Legacy::Spawn::Herd const&);
+#if !defined(LL_PLAT_A)
+    MCNAPI void* $constructor(::SharedTypes::Legacy::Spawn::Herd const&);
+#endif
     // NOLINTEND
 };
 

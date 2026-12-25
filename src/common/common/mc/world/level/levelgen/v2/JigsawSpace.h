@@ -11,8 +11,28 @@ struct JigsawSpace {
 public:
     // member variables
     // NOLINTBEGIN
-    ::ll::TypedStorage<4, 24, ::BoundingBox>                mMySpace;
-    ::ll::TypedStorage<8, 24, ::std::vector<::BoundingBox>> mChildrensSpace;
+    ::BoundingBox                mMySpace;
+    ::std::vector<::BoundingBox> mChildrensSpace;
+    // NOLINTEND
+
+public:
+    // member functions
+    // NOLINTBEGIN
+#if !defined(LL_PLAT_A)
+    MCNAPI ~JigsawSpace();
+#endif
+
+#if defined(LL_PLAT_A)
+    MCNAPI void addChild(::BoundingBox box);
+#endif
+    // NOLINTEND
+
+public:
+    // destructor thunk
+    // NOLINTBEGIN
+#if !defined(LL_PLAT_A)
+    MCNAPI void $destructor();
+#endif
     // NOLINTEND
 };
 

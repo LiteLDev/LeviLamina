@@ -21,17 +21,19 @@ class AnimationQuery : public ::OreUI::QueryBase<::OreUI::AnimationQuery> {
 public:
     // member variables
     // NOLINTBEGIN
-    ::ll::TypedStorage<8, 176, ::OreUI::Property<bool, bool>>             mScreenAnimationEnabled;
-    ::ll::TypedStorage<8, 8, ::Option*>                                   mAnimationOption;
-    ::ll::TypedStorage<8, 8, ::std::reference_wrapper<::IClientInstance>> mClient;
-    ::ll::TypedStorage<8, 16, ::Bedrock::PubSub::Subscription>            mAnimationOptionChangedToken;
-    ::ll::TypedStorage<8, 16, ::Bedrock::PubSub::Subscription>            mRouteChangedToken;
-    ::ll::TypedStorage<8, 16, ::Bedrock::PubSub::Subscription>            mSplitScreenChangedToken;
+    ::OreUI::Property<bool, bool>               mScreenAnimationEnabled;
+    ::Option*                                   mAnimationOption;
+    ::std::reference_wrapper<::IClientInstance> mClient;
+    ::Bedrock::PubSub::Subscription             mAnimationOptionChangedToken;
+    ::Bedrock::PubSub::Subscription             mRouteChangedToken;
+    ::Bedrock::PubSub::Subscription             mSplitScreenChangedToken;
     // NOLINTEND
 
 public:
-    // prevent constructor by default
-    AnimationQuery();
+    // virtual functions
+    // NOLINTBEGIN
+    virtual ~AnimationQuery() /*override*/ = default;
+    // NOLINTEND
 
 public:
     // member functions
@@ -42,9 +44,33 @@ public:
     // NOLINTEND
 
 public:
+    // prevent constructor by default
+    // NOLINTBEGIN
+    AnimationQuery();
+    // NOLINTEND
+
+public:
     // constructor thunks
     // NOLINTBEGIN
-    MCNAPI void* $ctor(::OreUI::ClientDependencies const& client, ::OreUI::GameDependencies const& game);
+    MCNAPI void* $constructor(::OreUI::ClientDependencies const& client, ::OreUI::GameDependencies const& game);
+    // NOLINTEND
+
+public:
+    // destructor thunk
+    // NOLINTBEGIN
+#if defined(LL_PLAT_A)
+    MCNAPI void $destructor();
+#endif
+    // NOLINTEND
+
+public:
+    // vftables
+    // NOLINTBEGIN
+#if defined(LL_PLAT_A)
+    MCNAPI static void** $vftable();
+
+    MCNAPI static void** $vftableForPropertyObject();
+#endif
     // NOLINTEND
 };
 

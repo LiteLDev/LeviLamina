@@ -34,6 +34,14 @@ public:
 
     virtual ::webrtc::SSLAdapter* CreateAdapter(::webrtc::Socket*) = 0;
     // NOLINTEND
+
+public:
+    // static functions
+    // NOLINTBEGIN
+#if defined(LL_PLAT_A)
+    MCNAPI static ::std::unique_ptr<::webrtc::SSLAdapterFactory> Create();
+#endif
+    // NOLINTEND
 };
 
 } // namespace webrtc

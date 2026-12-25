@@ -10,9 +10,25 @@ struct ChangeEntityScore {
 public:
     // member variables
     // NOLINTBEGIN
-    ::ll::TypedStorage<8, 16, ::ScoreboardId> mScoreboardId;
-    ::ll::TypedStorage<8, 32, ::std::string>  mObjectiveName;
-    ::ll::TypedStorage<4, 4, int>             mScoreValue;
-    ::ll::TypedStorage<8, 8, ::ActorUniqueID> mEntityId;
+    ::ScoreboardId  mScoreboardId;
+    ::std::string   mObjectiveName;
+    int             mScoreValue;
+    ::ActorUniqueID mEntityId;
+    // NOLINTEND
+
+public:
+    // member functions
+    // NOLINTBEGIN
+#if !defined(LL_PLAT_A)
+    MCNAPI ~ChangeEntityScore();
+#endif
+    // NOLINTEND
+
+public:
+    // destructor thunk
+    // NOLINTBEGIN
+#if !defined(LL_PLAT_A)
+    MCNAPI void $destructor();
+#endif
     // NOLINTEND
 };

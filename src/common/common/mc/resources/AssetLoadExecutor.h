@@ -14,6 +14,7 @@ struct AssetWorkExecutionPolicy;
 // clang-format on
 
 namespace AssetLoadExecutor {
+
 // functions
 // NOLINTBEGIN
 MCNAPI void executeImmediately(::gsl::not_null<::std::shared_ptr<::IAssetLoadWorkQueue>> work);

@@ -18,33 +18,26 @@ struct InputBindingGroupData {
 public:
     // member variables
     // NOLINTBEGIN
-    ::ll::TypedStorage<4, 4, ::InputMode>                                        mInputMode;
-    ::ll::TypedStorage<8, 64, ::std::function<::std::optional<::std::string>()>> mBindDescriptionCallback;
-    ::ll::TypedStorage<4, 8, ::std::optional<::KeyboardType>>                    mKeyboardType;
-    ::ll::TypedStorage<8, 64, ::std::function<::std::optional<::std::string>(::Settings::ActionComponent const&)>>
-                                                       mBindActionLabelProvider;
-    ::ll::TypedStorage<8, 64, ::std::function<void()>> mResetActionCallback;
-    ::ll::TypedStorage<
-        8,
-        64,
-        ::std::function<bool(
-            ::Settings::RegistryBuilder::IBuilderContext const&,
-            ::std::string_view,
-            ::std::optional<::KeyboardType>
-        )>>
+    ::InputMode                                                                         mInputMode;
+    ::std::function<::std::optional<::std::string>()>                                   mBindDescriptionCallback;
+    ::std::optional<::KeyboardType>                                                     mKeyboardType;
+    ::std::function<::std::optional<::std::string>(::Settings::ActionComponent const&)> mBindActionLabelProvider;
+    ::std::function<void()>                                                             mResetActionCallback;
+    ::std::function<
+        bool(::Settings::RegistryBuilder::IBuilderContext const&, ::std::string_view, ::std::optional<::KeyboardType>)>
         mGetterCaptureStateCallback;
     // NOLINTEND
 
 public:
     // member functions
     // NOLINTBEGIN
-    MCNAPI ~InputBindingGroupData();
+    LL_PLATVAL_SC(MCNAPI, MCAPI) ~InputBindingGroupData();
     // NOLINTEND
 
 public:
     // destructor thunk
     // NOLINTBEGIN
-    MCNAPI void $dtor();
+    LL_PLATVAL_SC(MCNAPI, MCAPI) void $destructor();
     // NOLINTEND
 };
 

@@ -17,19 +17,15 @@ class AsyncOptionsDataProvider : public ::Settings::IOptionsDataProvider {
 public:
     // member variables
     // NOLINTBEGIN
-    ::ll::TypedStorage<8, 16, ::std::shared_ptr<::Settings::IOptionsDataProvider>> mDelegateProvider;
-    ::ll::TypedStorage<8, 64, ::std::function<void()>>                             mChangeCallback;
-    ::ll::TypedStorage<4, 8, ::std::optional<int>>                                 mPendingValue;
+    ::std::shared_ptr<::Settings::IOptionsDataProvider> mDelegateProvider;
+    ::std::function<void()>                             mChangeCallback;
+    ::std::optional<int>                                mPendingValue;
     // NOLINTEND
-
-public:
-    // prevent constructor by default
-    AsyncOptionsDataProvider();
 
 public:
     // virtual functions
     // NOLINTBEGIN
-    virtual ~AsyncOptionsDataProvider() /*override*/ = default;
+    virtual ~AsyncOptionsDataProvider() /*override*/;
 
     virtual void setChangeListener(::std::function<void()> callback) /*override*/;
 
@@ -55,9 +51,23 @@ public:
     // NOLINTEND
 
 public:
+    // prevent constructor by default
+    // NOLINTBEGIN
+    AsyncOptionsDataProvider();
+    // NOLINTEND
+
+public:
     // constructor thunks
     // NOLINTBEGIN
-    MCNAPI void* $ctor(::std::unique_ptr<::Settings::IOptionsDataProvider> delegateProvider);
+    MCNAPI void* $constructor(::std::unique_ptr<::Settings::IOptionsDataProvider> delegateProvider);
+    // NOLINTEND
+
+public:
+    // destructor thunk
+    // NOLINTBEGIN
+#if defined(LL_PLAT_A)
+    MCNAPI void $destructor();
+#endif
     // NOLINTEND
 
 public:

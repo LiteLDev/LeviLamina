@@ -16,14 +16,8 @@ class ScriptActorCommandOrigin : public ::ScriptCommandOrigin {
 public:
     // member variables
     // NOLINTBEGIN
-    ::ll::UntypedStorage<8, 24> mUnk3b91a7;
+    ::ll::UntypedStorage<8, 24> mUnk8a251c;
     // NOLINTEND
-
-public:
-    // prevent constructor by default
-    ScriptActorCommandOrigin& operator=(ScriptActorCommandOrigin const&);
-    ScriptActorCommandOrigin(ScriptActorCommandOrigin const&);
-    ScriptActorCommandOrigin();
 
 public:
     // virtual functions
@@ -46,9 +40,17 @@ public:
     // NOLINTEND
 
 public:
+    // prevent constructor by default
+    // NOLINTBEGIN
+    ScriptActorCommandOrigin& operator=(ScriptActorCommandOrigin const&);
+    ScriptActorCommandOrigin();
+    ScriptActorCommandOrigin(ScriptActorCommandOrigin const&);
+    // NOLINTEND
+
+public:
     // constructor thunks
     // NOLINTBEGIN
-    MCNAPI void* $ctor(
+    MCNAPI void* $constructor(
         ::Actor const&                              actor,
         ::std::function<void(int, ::std::string&&)> outputCallback,
         ::std::optional<::CommandPermissionLevel>   permissionLevel
@@ -58,7 +60,7 @@ public:
 public:
     // destructor thunk
     // NOLINTBEGIN
-    MCNAPI void $dtor();
+    MCNAPI void $destructor();
     // NOLINTEND
 
 public:
@@ -67,8 +69,6 @@ public:
     MCNAPI ::Actor* $getEntity() const;
 
     MCNAPI ::std::unique_ptr<::CommandOrigin> $clone() const;
-
-
     // NOLINTEND
 
 public:

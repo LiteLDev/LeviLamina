@@ -17,14 +17,21 @@ class ScriptDamagedByActorCondition : public ::ScriptModuleMinecraft::ScriptLoot
 public:
     // member variables
     // NOLINTBEGIN
-    ::ll::TypedStorage<8, 8, ::LootItemDamagedByActorCondition const&> mCondition;
+    ::LootItemDamagedByActorCondition const& mCondition;
+    // NOLINTEND
+
+public:
+    // special member functions without symbols
+    // NOLINTBEGIN
+    explicit ScriptDamagedByActorCondition(::LootItemDamagedByActorCondition&);
     // NOLINTEND
 
 public:
     // prevent constructor by default
+    // NOLINTBEGIN
     ScriptDamagedByActorCondition& operator=(ScriptDamagedByActorCondition const&);
-    ScriptDamagedByActorCondition(ScriptDamagedByActorCondition const&);
     ScriptDamagedByActorCondition();
+    // NOLINTEND
 
 public:
     // static functions

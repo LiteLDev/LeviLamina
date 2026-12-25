@@ -5,21 +5,36 @@
 // auto generated inclusion list
 #include "mc/world/level/block/BaseBlockLocationIterator.h"
 
+// auto generated forward declare list
+// clang-format off
+class SimpleBlockVolume;
+// clang-format on
+
 class SimpleBlockVolumeIterator : public ::BaseBlockLocationIterator {
 public:
     // virtual functions
     // NOLINTBEGIN
-    virtual ~SimpleBlockVolumeIterator() /*override*/ = default;
+    virtual ~SimpleBlockVolumeIterator() /*override*/;
 
     virtual bool isValid() const /*override*/;
+    // NOLINTEND
+
+public:
+    // special member functions without symbols
+    // NOLINTBEGIN
+    SimpleBlockVolumeIterator(::SimpleBlockVolume const&, bool);
+    // NOLINTEND
+
+public:
+    // prevent constructor by default
+    // NOLINTBEGIN
+    SimpleBlockVolumeIterator();
     // NOLINTEND
 
 public:
     // virtual function thunks
     // NOLINTBEGIN
     MCNAPI bool $isValid() const;
-
-
     // NOLINTEND
 
 public:

@@ -26,20 +26,16 @@ public:
 public:
     // member variables
     // NOLINTBEGIN
-    ::ll::TypedStorage<4, 4, ::PanoramaRenderer::RotationStyle> mRotationStyle;
-    ::ll::TypedStorage<4, 4, float>                             mUVxOffset;
-    ::ll::TypedStorage<4, 4, float>                             mGestureVel;
-    ::ll::TypedStorage<1, 1, bool>                              mHasSetStartingPosition;
+    ::PanoramaRenderer::RotationStyle mRotationStyle;
+    float                             mUVxOffset;
+    float                             mGestureVel;
+    bool                              mHasSetStartingPosition;
     // NOLINTEND
-
-public:
-    // prevent constructor by default
-    PanoramaRenderer();
 
 public:
     // virtual functions
     // NOLINTBEGIN
-    virtual ~PanoramaRenderer() /*override*/ = default;
+    virtual ~PanoramaRenderer() /*override*/;
 
     virtual ::std::shared_ptr<::UICustomRenderer> clone() const /*override*/;
 
@@ -53,9 +49,15 @@ public:
     // NOLINTEND
 
 public:
+    // special member functions without symbols
+    // NOLINTBEGIN
+    PanoramaRenderer() = default;
+    // NOLINTEND
+
+public:
     // constructor thunks
     // NOLINTBEGIN
-    MCNAPI void* $ctor(::UIResolvedDef const& def);
+    MCNAPI void* $constructor(::UIResolvedDef const& def);
     // NOLINTEND
 
 public:
@@ -63,7 +65,8 @@ public:
     // NOLINTBEGIN
     MCNAPI ::std::shared_ptr<::UICustomRenderer> $clone() const;
 
-    MCAPI void $render(::MinecraftUIRenderContext&, ::IClientInstance& client, ::UIControl& owner, int);
+    LL_PLATVAL_SC(MCNAPI, MCAPI)
+    void $render(::MinecraftUIRenderContext&, ::IClientInstance& client, ::UIControl& owner, int);
     // NOLINTEND
 
 public:

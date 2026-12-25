@@ -4,7 +4,6 @@
 
 // auto generated inclusion list
 #include "mc/util/WorldChangeTransaction.h"
-#include "mc/world/level/BlockDataFetchResult.h"
 #include "mc/world/level/IBlockWorldGenAPI.h"
 
 // auto generated forward declare list
@@ -20,19 +19,20 @@ class Random;
 class StructureSettings;
 class StructureTemplate;
 struct WorldGenContext;
+template <typename T0> class BlockDataFetchResult;
 // clang-format on
 
 class TransactionalWorldBlockTarget : public ::IBlockWorldGenAPI {
 public:
     // member variables
     // NOLINTBEGIN
-    ::ll::TypedStorage<8, 16, ::WorldChangeTransaction> mTransaction;
+    ::WorldChangeTransaction mTransaction;
     // NOLINTEND
 
 public:
     // virtual functions
     // NOLINTBEGIN
-    virtual ~TransactionalWorldBlockTarget() /*override*/ = default;
+    virtual ~TransactionalWorldBlockTarget() /*override*/;
 
     virtual ::Block const& getBlock(::BlockPos const& pos) const /*override*/;
 
@@ -47,9 +47,17 @@ public:
 
     virtual bool hasBiomeTag(uint64 tagNameHash, ::BlockPos const& pos) const /*override*/;
 
+#if !defined(LL_PLAT_A)
     virtual bool hasAnyBiomeTags(::gsl::span<uint64 const> tagNameHashes, ::BlockPos const& pos) const /*override*/;
 
     virtual bool hasAllBiomeTags(::gsl::span<uint64 const> tagNameHashes, ::BlockPos const& pos) const /*override*/;
+#endif
+
+#if defined(LL_PLAT_A)
+    virtual bool hasAnyBiomeTags(::gsl::span<uint64 const> tagNameHashes, ::BlockPos const& pos) const /*override*/;
+
+    virtual bool hasAllBiomeTags(::gsl::span<uint64 const> tagNameHashes, ::BlockPos const& pos) const /*override*/;
+#endif
 
     virtual bool setBlock(::BlockPos const& pos, ::Block const& newBlock, int updateFlags) /*override*/;
 
@@ -92,6 +100,44 @@ public:
     // NOLINTEND
 
 public:
+    // member functions
+    // NOLINTBEGIN
+#if defined(LL_PLAT_A)
+    MCNAPI explicit TransactionalWorldBlockTarget(::IBlockWorldGenAPI& target);
+#endif
+    // NOLINTEND
+
+public:
+    // special member functions without symbols
+    // NOLINTBEGIN
+#if !defined(LL_PLAT_A)
+    explicit TransactionalWorldBlockTarget(::IBlockWorldGenAPI& target);
+#endif
+    // NOLINTEND
+
+public:
+    // prevent constructor by default
+    // NOLINTBEGIN
+    TransactionalWorldBlockTarget();
+    // NOLINTEND
+
+public:
+    // constructor thunks
+    // NOLINTBEGIN
+#if defined(LL_PLAT_A)
+    MCNAPI void* $constructor(::IBlockWorldGenAPI& target);
+#endif
+    // NOLINTEND
+
+public:
+    // destructor thunk
+    // NOLINTBEGIN
+#if defined(LL_PLAT_A)
+    MCNAPI void $destructor();
+#endif
+    // NOLINTEND
+
+public:
     // virtual function thunks
     // NOLINTBEGIN
     MCNAPI ::Block const& $getBlock(::BlockPos const& pos) const;
@@ -107,11 +153,19 @@ public:
 
     MCNAPI bool $hasBiomeTag(uint64 tagNameHash, ::BlockPos const& pos) const;
 
+#if !defined(LL_PLAT_A)
     MCNAPI bool $hasAnyBiomeTags(::gsl::span<uint64 const> tagNameHashes, ::BlockPos const& pos) const;
 
     MCNAPI bool $hasAllBiomeTags(::gsl::span<uint64 const> tagNameHashes, ::BlockPos const& pos) const;
+#endif
 
-    MCAPI bool $setBlock(::BlockPos const& pos, ::Block const& newBlock, int updateFlags);
+#if defined(LL_PLAT_A)
+    MCNAPI bool $hasAnyBiomeTags(::gsl::span<uint64 const> tagNameHashes, ::BlockPos const& pos) const;
+
+    MCNAPI bool $hasAllBiomeTags(::gsl::span<uint64 const> tagNameHashes, ::BlockPos const& pos) const;
+#endif
+
+    LL_PLATVAL_CA(MCAPI, MCNAPI) bool $setBlock(::BlockPos const& pos, ::Block const& newBlock, int updateFlags);
 
     MCNAPI bool $setBlockSimple(::BlockPos const& pos, ::Block const& block);
 
@@ -148,8 +202,6 @@ public:
     MCNAPI ::WorldGenContext const& $getContext();
 
     MCNAPI void $disableBlockSimple();
-
-
     // NOLINTEND
 
 public:

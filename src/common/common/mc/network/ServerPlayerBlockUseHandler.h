@@ -16,20 +16,24 @@ class TextFilteringProcessor;
 // clang-format on
 
 namespace ServerPlayerBlockUseHandler {
+
 // functions
 // NOLINTBEGIN
-MCAPI bool isValidSourceRequest(::ServerPlayer& player, ::ItemStackRequestActionMineBlock const& request);
+LL_PLATVAL_CA(MCAPI, MCNAPI)
+bool isValidSourceRequest(::ServerPlayer& player, ::ItemStackRequestActionMineBlock const& request);
 
-MCAPI void onBeforeMovementSimulation(
+LL_PLATVAL_CA(MCAPI, MCNAPI)
+void onBeforeMovementSimulation(
     ::ServerPlayer&                                      player,
     ::PlayerBlockActions const&                          blockActions,
     ::std::unique_ptr<::ItemStackRequestData>            itemStackRequest,
     ::Bedrock::NonOwnerPointer<::TextFilteringProcessor> textFilter
 );
 
-MCAPI void onStartDestroyBlock(::ServerPlayer& player, ::BlockPos const& pos, int face);
+LL_PLATVAL_CA(MCAPI, MCNAPI) void onStartDestroyBlock(::ServerPlayer& player, ::BlockPos const& pos, int face);
 
-MCAPI void serverTickBlockBreaking(::ServerPlayer& player, ::BlockPos const& destroyBlockPos, int facing);
+LL_PLATVAL_CA(MCAPI, MCNAPI)
+void serverTickBlockBreaking(::ServerPlayer& player, ::BlockPos const& destroyBlockPos, int facing);
 // NOLINTEND
 
 } // namespace ServerPlayerBlockUseHandler

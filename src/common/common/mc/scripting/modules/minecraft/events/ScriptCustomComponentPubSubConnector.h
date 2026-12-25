@@ -4,7 +4,7 @@
 
 namespace ScriptModuleMinecraft {
 
-template <typename... T0>
+template <typename T0, typename... T1>
 struct ScriptCustomComponentPubSubConnector {};
 
 } // namespace ScriptModuleMinecraft

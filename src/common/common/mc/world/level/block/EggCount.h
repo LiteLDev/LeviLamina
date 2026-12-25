@@ -7,5 +7,5 @@ enum class EggCount : uint {
     TwoEgg   = 1,
     ThreeEgg = 2,
     FourEgg  = 3,
-    Count    = 4,
+    _count   = 4,
 };

@@ -22,30 +22,34 @@ class HudLocatorBarRenderer : public ::MinecraftUICustomRenderer {
 public:
     // HudLocatorBarRenderer inner types declare
     // clang-format off
+#if defined(LL_PLAT_C)
     struct ActorUniqueIDCompare;
     struct PlayerData;
+#endif
     // clang-format on
 
     // HudLocatorBarRenderer inner types define
+#if defined(LL_PLAT_C)
     struct ActorUniqueIDCompare {};
 
     struct PlayerData {};
+#endif
 
 public:
     // member variables
     // NOLINTBEGIN
-    ::ll::TypedStorage<8, 8, ::std::unique_ptr<::NinePatchLayer>>     mBackgroundTexture;
-    ::ll::TypedStorage<1, 1, bool>                                    mHasLoadedIconTextures;
-    ::ll::TypedStorage<8, 192, ::std::array<::mce::TexturePtr, 6>>    mTextures;
-    ::ll::TypedStorage<8, 3648, ::std::array<::mce::Mesh, 6>>         mMeshes;
-    ::ll::TypedStorage<4, 8, ::Vec2>                                  mBackgroundSize;
-    ::ll::TypedStorage<8, 8, ::std::chrono::steady_clock::time_point> mLastRenderCall;
+    ::std::unique_ptr<::NinePatchLayer>     mBackgroundTexture;
+    bool                                    mHasLoadedIconTextures;
+    ::std::array<::mce::TexturePtr, 6>      mTextures;
+    ::std::array<::mce::Mesh, 6>            mMeshes;
+    ::Vec2                                  mBackgroundSize;
+    ::std::chrono::steady_clock::time_point mLastRenderCall;
     // NOLINTEND
 
 public:
     // virtual functions
     // NOLINTBEGIN
-    virtual ~HudLocatorBarRenderer() /*override*/ = default;
+    virtual ~HudLocatorBarRenderer() /*override*/;
 
     virtual ::std::shared_ptr<::UICustomRenderer> clone() const /*override*/;
 
@@ -64,7 +68,15 @@ public:
 public:
     // constructor thunks
     // NOLINTBEGIN
-    MCNAPI void* $ctor();
+    MCNAPI void* $constructor();
+    // NOLINTEND
+
+public:
+    // destructor thunk
+    // NOLINTBEGIN
+#if defined(LL_PLAT_A)
+    MCNAPI void $destructor();
+#endif
     // NOLINTEND
 
 public:

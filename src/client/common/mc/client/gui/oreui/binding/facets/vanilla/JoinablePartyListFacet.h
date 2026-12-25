@@ -24,29 +24,23 @@ class JoinablePartyListFacet : public ::OreUI::FacetBase_DEPRECATED<::OreUI::Joi
 public:
     // member variables
     // NOLINTBEGIN
-    ::ll::TypedStorage<8, 24, ::Bedrock::NonOwnerPointer<::Parties::JoinablePartyList>>   mJoinablePartyList;
-    ::ll::TypedStorage<8, 16, ::std::shared_ptr<::Social::ProfileSystem>>                 mProfileSystem;
-    ::ll::TypedStorage<8, 24, ::Bedrock::NotNullNonOwnerPtr<::OreUI::IResourceAllowList>> mResourceAllowList;
-    ::ll::TypedStorage<1, 1, bool>                                                        mIsDirty;
-    ::ll::TypedStorage<8, 24, ::Bedrock::NonOwnerPointer<::Parties::IPartyProvider>>      mPartyProvider;
-    ::ll::TypedStorage<8, 16, ::Bedrock::PubSub::Subscription>                            mPartySubscription;
-    ::ll::TypedStorage<8, 16, ::Bedrock::PubSub::Subscription>                            mUpdateSubscription;
-    ::ll::TypedStorage<8, 24, ::std::vector<::Bedrock::PubSub::Subscription>>             mPlayerProfileSubscriptions;
-    ::ll::TypedStorage<8, 8, ::World::WorldPlayerListTracker&>                            mWorldPlayerListTracker;
-    ::ll::TypedStorage<8, 16, ::std::map<::std::string, ::Social::PlayerProfile>>         mPlayerProfiles;
-    ::ll::TypedStorage<8, 24, ::std::vector<::OreUI::JoinablePartyFriend>>                mJoinablePartyFriendList;
+    ::Bedrock::NonOwnerPointer<::Parties::JoinablePartyList>   mJoinablePartyList;
+    ::std::shared_ptr<::Social::ProfileSystem>                 mProfileSystem;
+    ::Bedrock::NotNullNonOwnerPtr<::OreUI::IResourceAllowList> mResourceAllowList;
+    bool                                                       mIsDirty;
+    ::Bedrock::NonOwnerPointer<::Parties::IPartyProvider>      mPartyProvider;
+    ::Bedrock::PubSub::Subscription                            mPartySubscription;
+    ::Bedrock::PubSub::Subscription                            mUpdateSubscription;
+    ::std::vector<::Bedrock::PubSub::Subscription>             mPlayerProfileSubscriptions;
+    ::World::WorldPlayerListTracker&                           mWorldPlayerListTracker;
+    ::std::map<::std::string, ::Social::PlayerProfile>         mPlayerProfiles;
+    ::std::vector<::OreUI::JoinablePartyFriend>                mJoinablePartyFriendList;
     // NOLINTEND
-
-public:
-    // prevent constructor by default
-    JoinablePartyListFacet& operator=(JoinablePartyListFacet const&);
-    JoinablePartyListFacet(JoinablePartyListFacet const&);
-    JoinablePartyListFacet();
 
 public:
     // virtual functions
     // NOLINTBEGIN
-    virtual ~JoinablePartyListFacet() /*override*/ = default;
+    virtual ~JoinablePartyListFacet() /*override*/;
 
     virtual bool update() /*override*/;
     // NOLINTEND
@@ -68,15 +62,23 @@ public:
     // NOLINTEND
 
 public:
+    // prevent constructor by default
+    // NOLINTBEGIN
+    JoinablePartyListFacet& operator=(JoinablePartyListFacet const&);
+    JoinablePartyListFacet();
+    JoinablePartyListFacet(JoinablePartyListFacet const&);
+    // NOLINTEND
+
+public:
     // static variables
     // NOLINTBEGIN
-    MCNAPI static ::std::add_lvalue_reference_t<char const[]> NAME();
+    MCNAPI static ::std::add_lvalue_reference_t<char const[26]> NAME();
     // NOLINTEND
 
 public:
     // constructor thunks
     // NOLINTBEGIN
-    MCNAPI void* $ctor(
+    MCNAPI void* $constructor(
         ::Bedrock::NonOwnerPointer<::Parties::JoinablePartyList>   joinablePartyList,
         ::std::shared_ptr<::Social::ProfileSystem>                 profileSystem,
         ::Bedrock::NotNullNonOwnerPtr<::OreUI::IResourceAllowList> resourceAllowList,
@@ -86,9 +88,25 @@ public:
     // NOLINTEND
 
 public:
+    // destructor thunk
+    // NOLINTBEGIN
+#if defined(LL_PLAT_A)
+    MCNAPI void $destructor();
+#endif
+    // NOLINTEND
+
+public:
     // virtual function thunks
     // NOLINTBEGIN
     MCNAPI bool $update();
+    // NOLINTEND
+
+public:
+    // vftables
+    // NOLINTBEGIN
+#if defined(LL_PLAT_A)
+    MCNAPI static void** $vftable();
+#endif
     // NOLINTEND
 };
 

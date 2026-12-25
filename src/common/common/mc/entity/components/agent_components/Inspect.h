@@ -8,15 +8,18 @@ class Inspect {
 public:
     // member variables
     // NOLINTBEGIN
-    ::ll::UntypedStorage<1, 1> mUnk1d4a84;
-    ::ll::UntypedStorage<8, 8> mUnk3f1363;
+    ::ll::UntypedStorage<1, 1> mUnk91429c;
+    ::ll::UntypedStorage<8, 8> mUnkdc1b6b;
     // NOLINTEND
 
 public:
     // prevent constructor by default
+    // NOLINTBEGIN
+#if !defined(LL_PLAT_A)
     Inspect& operator=(Inspect const&);
-    Inspect(Inspect const&);
     Inspect();
+#endif
+    // NOLINTEND
 };
 
 } // namespace AgentComponents

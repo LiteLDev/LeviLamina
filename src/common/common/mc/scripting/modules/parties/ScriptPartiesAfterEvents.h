@@ -8,7 +8,11 @@
 
 // auto generated forward declare list
 // clang-format off
+class ScriptDeferredEventCoordinator;
 class ScriptDeferredFlushTracker;
+class ServerNetworkEventCoordinator;
+namespace Scripting { class WeakLifetimeScope; }
+namespace Scripting { template <typename T0> struct TypedObjectHandle; }
 // clang-format on
 
 namespace ScriptModuleParties {
@@ -30,24 +34,65 @@ public:
         // NOLINTBEGIN
         virtual void onFlushWorldAfterEvents(::ScriptDeferredFlushTracker&) /*override*/;
         // NOLINTEND
+
+    public:
+        // special member functions without symbols
+        // NOLINTBEGIN
+        ScriptPartiesAfterEventsDeferredEventListener(
+            ::Scripting::WeakLifetimeScope const&,
+            ::Scripting::TypedObjectHandle<::ScriptModuleParties::ScriptPartiesAfterEvents>
+        );
+        // NOLINTEND
+
+    public:
+        // prevent constructor by default
+        // NOLINTBEGIN
+        ScriptPartiesAfterEventsDeferredEventListener();
+        // NOLINTEND
     };
 
 public:
     // member variables
     // NOLINTBEGIN
-    ::ll::UntypedStorage<8, 16> mUnk1b47b3;
-    ::ll::UntypedStorage<8, 8>  mUnkeaac04;
-    ::ll::UntypedStorage<8, 8>  mUnked9ec5;
-    ::ll::UntypedStorage<8, 8>  mUnk4e55c8;
-    ::ll::UntypedStorage<8, 8>  mUnk85f972;
-    ::ll::UntypedStorage<8, 8>  mUnk1ea4e8;
+    ::ll::UntypedStorage<8, 16> mUnk5bd51b;
+    ::ll::UntypedStorage<8, 8>  mUnk556b9a;
+    ::ll::UntypedStorage<8, 8>  mUnk86b738;
+    ::ll::UntypedStorage<8, 8>  mUnk1c29ee;
+    ::ll::UntypedStorage<8, 8>  mUnke19691;
+    ::ll::UntypedStorage<8, 8>  mUnk999966;
+    // NOLINTEND
+
+public:
+    // special member functions without symbols
+    // NOLINTBEGIN
+    ScriptPartiesAfterEvents(::ScriptModuleParties::ScriptPartiesAfterEvents&&) = default;
+
+    ScriptPartiesAfterEvents(
+        ::Scripting::WeakLifetimeScope const&,
+        ::ServerNetworkEventCoordinator&,
+        ::ScriptDeferredEventCoordinator&
+    );
+
+    ~ScriptPartiesAfterEvents() = default;
+
+    ::ScriptModuleParties::ScriptPartiesAfterEvents&
+    operator=(::ScriptModuleParties::ScriptPartiesAfterEvents&&) = default;
     // NOLINTEND
 
 public:
     // prevent constructor by default
+    // NOLINTBEGIN
+#if !defined(LL_PLAT_A)
     ScriptPartiesAfterEvents& operator=(ScriptPartiesAfterEvents const&);
-    ScriptPartiesAfterEvents(ScriptPartiesAfterEvents const&);
     ScriptPartiesAfterEvents();
+    ScriptPartiesAfterEvents(ScriptPartiesAfterEvents const&);
+#endif
+
+#if defined(LL_PLAT_A)
+    ScriptPartiesAfterEvents& operator=(ScriptPartiesAfterEvents const&);
+    ScriptPartiesAfterEvents();
+#endif
+    // NOLINTEND
 };
 
 } // namespace ScriptModuleParties

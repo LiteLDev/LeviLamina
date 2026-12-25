@@ -18,36 +18,47 @@ namespace ScriptModuleMinecraft {
 struct ScriptServerMessageAfterEvent {
 public:
     // ScriptServerMessageAfterEvent inner types define
+#if !defined(LL_PLAT_A)
     using QueueType = ::ScriptModuleMinecraft::ScriptServerMessageIntermediateData;
+#endif
 
 public:
     // member variables
     // NOLINTBEGIN
-    ::ll::TypedStorage<8, 32, ::std::string> mId;
-    ::ll::TypedStorage<8, 32, ::std::string> mValue;
-    ::ll::TypedStorage<8, 32, ::Scripting::StrongTypedObjectHandle<::ScriptModuleMinecraft::ScriptPlayer>>
-        mPlayerHandle;
+    ::std::string                                                               mId;
+    ::std::string                                                               mValue;
+    ::Scripting::StrongTypedObjectHandle<::ScriptModuleMinecraft::ScriptPlayer> mPlayerHandle;
     // NOLINTEND
-
-public:
-    // prevent constructor by default
-    ScriptServerMessageAfterEvent& operator=(ScriptServerMessageAfterEvent const&);
-    ScriptServerMessageAfterEvent();
 
 public:
     // member functions
     // NOLINTBEGIN
-    MCNAPI ScriptServerMessageAfterEvent(::ScriptModuleMinecraft::ScriptServerMessageAfterEvent const&);
-
     MCNAPI ScriptServerMessageAfterEvent(
         ::std::shared_ptr<::ScriptModuleMinecraft::ScriptServerMessageIntermediateData> const& evtData,
         ::Scripting::WeakLifetimeScope const&                                                  scope
     );
 
-    MCNAPI ::ScriptModuleMinecraft::ScriptServerMessageAfterEvent&
-    operator=(::ScriptModuleMinecraft::ScriptServerMessageAfterEvent&&);
+#if !defined(LL_PLAT_A)
+    MCNAPI ScriptServerMessageAfterEvent(::ScriptModuleMinecraft::ScriptServerMessageAfterEvent const&);
 
     MCNAPI ~ScriptServerMessageAfterEvent();
+
+    MCNAPI ::ScriptModuleMinecraft::ScriptServerMessageAfterEvent&
+    operator=(::ScriptModuleMinecraft::ScriptServerMessageAfterEvent&&);
+#endif
+    // NOLINTEND
+
+public:
+    // prevent constructor by default
+    // NOLINTBEGIN
+#if !defined(LL_PLAT_A)
+    ScriptServerMessageAfterEvent& operator=(ScriptServerMessageAfterEvent const&);
+    ScriptServerMessageAfterEvent();
+#endif
+
+#if defined(LL_PLAT_A)
+    ScriptServerMessageAfterEvent();
+#endif
     // NOLINTEND
 
 public:
@@ -59,18 +70,22 @@ public:
 public:
     // constructor thunks
     // NOLINTBEGIN
-    MCNAPI void* $ctor(::ScriptModuleMinecraft::ScriptServerMessageAfterEvent const&);
-
-    MCNAPI void* $ctor(
+    MCNAPI void* $constructor(
         ::std::shared_ptr<::ScriptModuleMinecraft::ScriptServerMessageIntermediateData> const& evtData,
         ::Scripting::WeakLifetimeScope const&                                                  scope
     );
+
+#if !defined(LL_PLAT_A)
+    MCNAPI void* $constructor(::ScriptModuleMinecraft::ScriptServerMessageAfterEvent const&);
+#endif
     // NOLINTEND
 
 public:
     // destructor thunk
     // NOLINTBEGIN
-    MCNAPI void $dtor();
+#if !defined(LL_PLAT_A)
+    MCNAPI void $destructor();
+#endif
     // NOLINTEND
 };
 

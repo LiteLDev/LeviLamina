@@ -9,6 +9,7 @@ struct TextureAtlasItemTextureSetTranslation;
 // clang-format on
 
 namespace MissingTextureAtlasItem {
+
 // static variables
 // NOLINTBEGIN
 MCNAPI ::TextureAtlasItem const& missingTextureItem();

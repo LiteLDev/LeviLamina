@@ -2,32 +2,31 @@
 
 #include "mc/_HeaderOutputPredefine.h"
 
+// auto generated inclusion list
+#include "mc/deps/core/utility/NonOwnerPointer.h"
+
 // auto generated forward declare list
 // clang-format off
 class PacketSender;
+class WorldClock;
+struct DimensionType;
 // clang-format on
 
 class Timeline {
 public:
     // member variables
     // NOLINTBEGIN
-    ::ll::UntypedStorage<4, 4>  mUnkd68029;
-    ::ll::UntypedStorage<8, 32> mUnk3ce626;
-    ::ll::UntypedStorage<8, 24> mUnk53c1cb;
-    ::ll::UntypedStorage<4, 4>  mUnk55c571;
-    ::ll::UntypedStorage<8, 24> mUnka5ceb3;
-    ::ll::UntypedStorage<8, 24> mUnkacfbf6;
-    ::ll::UntypedStorage<8, 24> mUnk9b6f6f;
-    ::ll::UntypedStorage<8, 16> mUnk930d31;
-    ::ll::UntypedStorage<8, 32> mUnk1fd04e;
-    ::ll::UntypedStorage<4, 4>  mUnkf66ca5;
+    ::ll::UntypedStorage<4, 4>                     mUnk160938;
+    ::ll::UntypedStorage<8, LL_PLATVAL_CA(32, 24)> mUnk8e7f7e;
+    ::ll::UntypedStorage<8, 24>                    mUnk12eef2;
+    ::ll::UntypedStorage<4, 4>                     mUnkb36ded;
+    ::ll::UntypedStorage<8, 24>                    mUnk18464b;
+    ::ll::UntypedStorage<8, 24>                    mUnkfaf645;
+    ::ll::UntypedStorage<8, 24>                    mUnkde2d10;
+    ::ll::UntypedStorage<8, 16>                    mUnkf5fab8;
+    ::ll::UntypedStorage<8, LL_PLATVAL_CA(32, 24)> mUnk23efee;
+    ::ll::UntypedStorage<4, 4>                     mUnk7b9938;
     // NOLINTEND
-
-public:
-    // prevent constructor by default
-    Timeline& operator=(Timeline const&);
-    Timeline(Timeline const&);
-    Timeline();
 
 public:
     // virtual functions
@@ -43,5 +42,19 @@ public:
     virtual void _phaseTransitionStarted(::std::string const&, ::std::string const&, int, int);
 
     virtual void _phaseTransitionEnded(::std::string const&, ::std::string const&);
+    // NOLINTEND
+
+public:
+    // special member functions without symbols
+    // NOLINTBEGIN
+    Timeline(::std::string const&, ::Bedrock::NonOwnerPointer<::WorldClock>, ::DimensionType);
+    // NOLINTEND
+
+public:
+    // prevent constructor by default
+    // NOLINTBEGIN
+    Timeline& operator=(Timeline const&);
+    Timeline();
+    Timeline(Timeline const&);
     // NOLINTEND
 };

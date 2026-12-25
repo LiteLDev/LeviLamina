@@ -15,36 +15,30 @@ class PacketSequencer {
 public:
     // member variables
     // NOLINTBEGIN
-    ::ll::UntypedStorage<4, 4> mUnk8a5cd4;
-    ::ll::UntypedStorage<4, 8> mUnk538237;
+    ::ll::UntypedStorage<4, 4> mUnk6d59b5;
+    ::ll::UntypedStorage<4, 8> mUnkdcda80;
     ::ll::UntypedStorage<1, 1> mUnke2c324;
-    ::ll::UntypedStorage<8, 8> mUnke2aa8f;
-    ::ll::UntypedStorage<2, 2> mUnk373f06;
-    ::ll::UntypedStorage<2, 2> mUnk3e0879;
-    ::ll::UntypedStorage<1, 1> mUnk875ceb;
-    ::ll::UntypedStorage<4, 4> mUnk166c93;
-    ::ll::UntypedStorage<8, 8> mUnk93a3dd;
-    ::ll::UntypedStorage<8, 8> mUnk33f396;
+    ::ll::UntypedStorage<8, 8> mUnkc9af81;
+    ::ll::UntypedStorage<2, 2> mUnk566db4;
+    ::ll::UntypedStorage<2, 2> mUnk380cda;
+    ::ll::UntypedStorage<1, 1> mUnk5654d7;
+    ::ll::UntypedStorage<4, 4> mUnk4d29c9;
+    ::ll::UntypedStorage<8, 8> mUnkc8e8d9;
+    ::ll::UntypedStorage<8, 8> mUnke7e3ee;
     ::ll::UntypedStorage<1, 1> mUnk5d6b05;
     // NOLINTEND
 
 public:
-    // prevent constructor by default
-    PacketSequencer& operator=(PacketSequencer const&);
-    PacketSequencer(PacketSequencer const&);
-    PacketSequencer();
-
-public:
     // member functions
     // NOLINTBEGIN
-    MCNAPI bool CanSendPaddingOnMediaSsrc() const;
-
     MCNAPI PacketSequencer(
         uint                  media_ssrc,
         ::std::optional<uint> rtx_ssrc,
         bool                  require_marker_before_media_padding,
         ::webrtc::Clock*      clock
     );
+
+    MCNAPI bool CanSendPaddingOnMediaSsrc() const;
 
     MCNAPI void PopulatePaddingFields(::webrtc::RtpPacketToSend& packet);
 
@@ -53,12 +47,23 @@ public:
     MCNAPI void Sequence(::webrtc::RtpPacketToSend& packet);
 
     MCNAPI void SetRtpState(::webrtc::RtpState const& state);
+
+#if defined(LL_PLAT_A)
+    MCNAPI void UpdateLastPacketState(::webrtc::RtpPacketToSend const& packet);
+#endif
+    // NOLINTEND
+
+public:
+    // prevent constructor by default
+    // NOLINTBEGIN
+    PacketSequencer& operator=(PacketSequencer const&);
+    PacketSequencer();
     // NOLINTEND
 
 public:
     // constructor thunks
     // NOLINTBEGIN
-    MCNAPI void* $ctor(
+    MCNAPI void* $constructor(
         uint                  media_ssrc,
         ::std::optional<uint> rtx_ssrc,
         bool                  require_marker_before_media_padding,

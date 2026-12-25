@@ -18,13 +18,13 @@ class LoadOperation : public ::PositionTrackingDB::AsyncOperationBase {
 public:
     // member variables
     // NOLINTBEGIN
-    ::ll::TypedStorage<8, 16, ::Bedrock::Threading::Async<void>> mTaskHandle;
+    ::Bedrock::Threading::Async<void> mTaskHandle;
     // NOLINTEND
 
 public:
     // virtual functions
     // NOLINTBEGIN
-    virtual ~LoadOperation() /*override*/ = default;
+    virtual ~LoadOperation() /*override*/;
 
     virtual char const* getDescription() const /*override*/;
 
@@ -40,6 +40,20 @@ public:
     // NOLINTEND
 
 public:
+    // special member functions without symbols
+    // NOLINTBEGIN
+    LoadOperation() = default;
+    // NOLINTEND
+
+public:
+    // destructor thunk
+    // NOLINTBEGIN
+#if defined(LL_PLAT_A)
+    MCNAPI void $destructor();
+#endif
+    // NOLINTEND
+
+public:
     // virtual function thunks
     // NOLINTBEGIN
     MCNAPI char const* $getDescription() const;
@@ -51,8 +65,14 @@ public:
 
     MCNAPI bool
     $_tick(::std::weak_ptr<::PositionTrackingDB::PositionTrackingDBServer>, ::PositionTrackingDB::TrackingRecord&);
+    // NOLINTEND
 
-
+public:
+    // vftables
+    // NOLINTBEGIN
+#if defined(LL_PLAT_A)
+    MCNAPI static void** $vftable();
+#endif
     // NOLINTEND
 };
 

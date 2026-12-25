@@ -16,7 +16,7 @@ struct CssRemProperty : public ::OreUI::Styling::BaseCssProperty {
 public:
     // member variables
     // NOLINTBEGIN
-    ::ll::TypedStorage<4, 12, ::std::variant<::std::optional<int>, ::std::optional<float>>> mValue;
+    ::std::variant<::std::optional<int>, ::std::optional<float>> mValue;
     // NOLINTEND
 
 public:
@@ -26,6 +26,20 @@ public:
         ::OreUI::Styling::CssParsingOptions const& options,
         ::std::unordered_set<::std::string>&       addedProperties
     ) /*override*/;
+
+    virtual ~CssRemProperty() /*override*/ = default;
+    // NOLINTEND
+
+public:
+    // special member functions without symbols
+    // NOLINTBEGIN
+    CssRemProperty(::std::string const&, ::std::variant<::std::optional<int>, ::std::optional<float>> const&);
+    // NOLINTEND
+
+public:
+    // prevent constructor by default
+    // NOLINTBEGIN
+    CssRemProperty();
     // NOLINTEND
 
 public:
@@ -35,6 +49,14 @@ public:
         ::OreUI::Styling::CssParsingOptions const& options,
         ::std::unordered_set<::std::string>&       addedProperties
     );
+    // NOLINTEND
+
+public:
+    // vftables
+    // NOLINTBEGIN
+#if defined(LL_PLAT_A)
+    MCNAPI static void** $vftable();
+#endif
     // NOLINTEND
 };
 

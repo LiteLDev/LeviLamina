@@ -3,8 +3,8 @@
 #include "mc/_HeaderOutputPredefine.h"
 
 // auto generated inclusion list
-#include "mc/deps/core/threading/Async.h"
 #include "mc/deps/core/threading/TaskGroup.h"
+#include "mc/deps/core/utility/EnableNonOwnerReferences.h"
 #include "mc/events/TextProcessingEventOrigin.h"
 #include "mc/server/TextFilteringProcessor.h"
 #include "mc/server/safety/TextFilteringEvent.h"
@@ -14,6 +14,7 @@
 class BlockCommandOrigin;
 class CallbackToken;
 class Player;
+namespace Bedrock::Threading { template <typename T0> class Async; }
 namespace Safety { struct TextFilterResult; }
 // clang-format on
 
@@ -23,49 +24,40 @@ class MockTextFilteringProcessor : public ::TextFilteringProcessor {
 public:
     // member variables
     // NOLINTBEGIN
-    ::ll::TypedStorage<8, 336, ::TaskGroup> mTaskGroup;
-    ::ll::TypedStorage<
-        8,
-        64,
-        ::std::function<::CallbackToken(
-            ::TextProcessingEventOrigin,
+    ::TaskGroup mTaskGroup;
+    ::std::function<::CallbackToken(
+        ::TextProcessingEventOrigin,
+        ::std::vector<::std::string> const&,
+        ::std::function<void(
             ::std::vector<::std::string> const&,
-            ::std::function<void(
-                ::std::vector<::std::string> const&,
-                ::std::vector<::std::string> const&,
-                ::std::vector<::Safety::TextFilteringEvent> const&
-            )>
-        )>>
+            ::std::vector<::std::string> const&,
+            ::std::vector<::Safety::TextFilteringEvent> const&
+        )>
+    )>
         mProcessAnonymouseMessageFunc;
-    ::ll::TypedStorage<
-        8,
-        64,
-        ::std::function<::CallbackToken(
-            ::Player const&,
-            ::TextProcessingEventOrigin,
+    ::std::function<::CallbackToken(
+        ::Player const&,
+        ::TextProcessingEventOrigin,
+        ::std::vector<::std::string> const&,
+        ::std::function<void(
             ::std::vector<::std::string> const&,
-            ::std::function<void(
-                ::std::vector<::std::string> const&,
-                ::std::vector<::std::string> const&,
-                ::std::vector<::Safety::TextFilteringEvent> const&
-            )>
-        )>>
+            ::std::vector<::std::string> const&,
+            ::std::vector<::Safety::TextFilteringEvent> const&
+        )>
+    )>
         mProcessMessagesWithPlayerFunc;
-    ::ll::TypedStorage<
-        8,
-        64,
-        ::std::function<::CallbackToken(
-            ::BlockCommandOrigin const&,
-            ::TextProcessingEventOrigin,
+    ::std::function<::CallbackToken(
+        ::BlockCommandOrigin const&,
+        ::TextProcessingEventOrigin,
+        ::std::vector<::std::string> const&,
+        ::std::function<void(
             ::std::vector<::std::string> const&,
-            ::std::function<void(
-                ::std::vector<::std::string> const&,
-                ::std::vector<::std::string> const&,
-                ::std::vector<::Safety::TextFilteringEvent> const&
-            )>
-        )>>
-                                                       mProcessMessagesWithBlockOriginFunc;
-    ::ll::TypedStorage<8, 64, ::std::function<void()>> mOnStartShutdownFunc;
+            ::std::vector<::std::string> const&,
+            ::std::vector<::Safety::TextFilteringEvent> const&
+        )>
+    )>
+                            mProcessMessagesWithBlockOriginFunc;
+    ::std::function<void()> mOnStartShutdownFunc;
     // NOLINTEND
 
 public:
@@ -115,6 +107,12 @@ public:
     ) /*override*/;
 
     virtual void onStartShutdown() /*override*/;
+    // NOLINTEND
+
+public:
+    // special member functions without symbols
+    // NOLINTBEGIN
+    MockTextFilteringProcessor() = default;
     // NOLINTEND
 };
 

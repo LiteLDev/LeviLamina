@@ -18,14 +18,10 @@ class RaftModel : public ::BoatModel {
 public:
     // member variables
     // NOLINTBEGIN
-    ::ll::TypedStorage<8, 16, ::mce::MaterialPtr> mDefaultMaterial;
-    ::ll::TypedStorage<8, 576, ::ModelPart>       mBottomAbove;
-    ::ll::TypedStorage<8, 576, ::ModelPart>       mBottomBelow;
+    ::mce::MaterialPtr mDefaultMaterial;
+    ::ModelPart        mBottomAbove;
+    ::ModelPart        mBottomBelow;
     // NOLINTEND
-
-public:
-    // prevent constructor by default
-    RaftModel();
 
 public:
     // virtual functions
@@ -40,18 +36,44 @@ public:
         float            xRot,
         float            scale
     ) /*override*/;
+
+    virtual ~RaftModel() /*override*/ = default;
     // NOLINTEND
 
 public:
     // member functions
     // NOLINTBEGIN
+#if defined(LL_PLAT_C)
     MCNAPI explicit RaftModel(::GeometryPtr source);
+#endif
+
+#if defined(LL_PLAT_A)
+    MCNAPI explicit RaftModel(::GeometryPtr const source);
+#endif
+    // NOLINTEND
+
+public:
+    // prevent constructor by default
+    // NOLINTBEGIN
+    RaftModel();
     // NOLINTEND
 
 public:
     // constructor thunks
     // NOLINTBEGIN
-    MCNAPI void* $ctor(::GeometryPtr source);
+#if defined(LL_PLAT_C)
+    MCNAPI void* $constructor(::GeometryPtr source);
+#endif
+
+#if defined(LL_PLAT_A)
+    MCNAPI void* $constructor(::GeometryPtr const source);
+#endif
+    // NOLINTEND
+
+public:
+    // destructor thunk
+    // NOLINTBEGIN
+    MCNAPI void $destructor();
     // NOLINTEND
 
 public:

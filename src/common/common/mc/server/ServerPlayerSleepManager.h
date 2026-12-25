@@ -4,7 +4,6 @@
 
 // auto generated inclusion list
 #include "mc/deps/core/utility/NonOwnerPointer.h"
-#include "mc/deps/core/utility/pub_sub/Connector.h"
 #include "mc/deps/core/utility/pub_sub/Publisher.h"
 #include "mc/deps/core/utility/pub_sub/Subscription.h"
 #include "mc/server/IServerPlayerSleepManagerConnector.h"
@@ -16,6 +15,7 @@ class GameplayUserManager;
 class IPlayerSleepPercentageGetter;
 class LevelEventManager;
 class Player;
+namespace Bedrock::PubSub { template <typename T0> class Connector; }
 namespace Bedrock::PubSub::ThreadModel { struct MultiThreaded; }
 // clang-format on
 
@@ -23,30 +23,24 @@ class ServerPlayerSleepManager : public ::PlayerSleepManager, public ::IServerPl
 public:
     // member variables
     // NOLINTBEGIN
-    ::ll::TypedStorage<8, 24, ::Bedrock::NotNullNonOwnerPtr<::GameplayUserManager> const> mGameplayUserManager;
-    ::ll::TypedStorage<8, 8, ::gsl::not_null<::std::unique_ptr<::IPlayerSleepPercentageGetter>> const>
-                                                                                        mPlayerSleepPercentageGetter;
-    ::ll::TypedStorage<8, 24, ::Bedrock::NotNullNonOwnerPtr<::LevelEventManager> const> mLevelEventManager;
-    ::ll::TypedStorage<
-        8,
-        128,
-        ::Bedrock::PubSub::Publisher<void(::Player&), ::Bedrock::PubSub::ThreadModel::MultiThreaded, 0>>
-        mOnPlayerWakeUpPublisher;
-    ::ll::TypedStorage<8, 128, ::Bedrock::PubSub::Publisher<void(), ::Bedrock::PubSub::ThreadModel::MultiThreaded, 0>>
-                                                               mOnWakeUpAllPlayersPublisher;
-    ::ll::TypedStorage<8, 16, ::Bedrock::PubSub::Subscription> mOnPlayerDeathSubscription;
-    ::ll::TypedStorage<8, 16, ::Bedrock::PubSub::Subscription> mOnGameplayUserAddedSubscription;
-    ::ll::TypedStorage<8, 16, ::Bedrock::PubSub::Subscription> mOnGameplayUserRemovedSubscription;
-    ::ll::TypedStorage<8, 16, ::Bedrock::PubSub::Subscription>
-                                   mOnAnyPlayerChangeDimensionPrepareRegionCompleteSubscription;
-    ::ll::TypedStorage<1, 1, bool> mEnoughPlayersAreSleeping;
-    ::ll::TypedStorage<1, 1, bool> mShouldSendSleepMessage;
+    ::Bedrock::NotNullNonOwnerPtr<::GameplayUserManager> const               mGameplayUserManager;
+    ::gsl::not_null<::std::unique_ptr<::IPlayerSleepPercentageGetter>> const mPlayerSleepPercentageGetter;
+    ::Bedrock::NotNullNonOwnerPtr<::LevelEventManager> const                 mLevelEventManager;
+    ::Bedrock::PubSub::Publisher<void(::Player&), ::Bedrock::PubSub::ThreadModel::MultiThreaded, 0>
+                                                                                           mOnPlayerWakeUpPublisher;
+    ::Bedrock::PubSub::Publisher<void(), ::Bedrock::PubSub::ThreadModel::MultiThreaded, 0> mOnWakeUpAllPlayersPublisher;
+    ::Bedrock::PubSub::Subscription                                                        mOnPlayerDeathSubscription;
+    ::Bedrock::PubSub::Subscription mOnGameplayUserAddedSubscription;
+    ::Bedrock::PubSub::Subscription mOnGameplayUserRemovedSubscription;
+    ::Bedrock::PubSub::Subscription mOnAnyPlayerChangeDimensionPrepareRegionCompleteSubscription;
+    bool                            mEnoughPlayersAreSleeping;
+    bool                            mShouldSendSleepMessage;
     // NOLINTEND
 
 public:
     // virtual functions
     // NOLINTBEGIN
-    virtual ~ServerPlayerSleepManager() /*override*/ = default;
+    virtual ~ServerPlayerSleepManager() /*override*/;
 
     virtual void updateSleepingPlayerList() /*override*/;
 
@@ -62,6 +56,30 @@ public:
     // NOLINTEND
 
 public:
+    // special member functions without symbols
+    // NOLINTBEGIN
+    ServerPlayerSleepManager(
+        ::Bedrock::NotNullNonOwnerPtr<::GameplayUserManager>,
+        ::std::unique_ptr<::IPlayerSleepPercentageGetter>,
+        ::Bedrock::NotNullNonOwnerPtr<::LevelEventManager>
+    );
+    // NOLINTEND
+
+public:
+    // prevent constructor by default
+    // NOLINTBEGIN
+    ServerPlayerSleepManager();
+    // NOLINTEND
+
+public:
+    // destructor thunk
+    // NOLINTBEGIN
+#if defined(LL_PLAT_A)
+    MCNAPI void $destructor();
+#endif
+    // NOLINTEND
+
+public:
     // virtual function thunks
     // NOLINTBEGIN
     MCNAPI void $updateSleepingPlayerList();
@@ -69,7 +87,15 @@ public:
     MCNAPI ::Bedrock::PubSub::Connector<void(::Player&)>& $getPlayerWakeUpConnector();
 
     MCNAPI ::Bedrock::PubSub::Connector<void()>& $getOnWakeUpAllPlayersConnector();
+    // NOLINTEND
 
+public:
+    // vftables
+    // NOLINTBEGIN
+#if defined(LL_PLAT_A)
+    MCNAPI static void** $vftable();
 
+    MCNAPI static void** $vftableForIServerPlayerSleepManagerConnector();
+#endif
     // NOLINTEND
 };

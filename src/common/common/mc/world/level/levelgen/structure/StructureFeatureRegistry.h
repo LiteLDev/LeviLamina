@@ -24,15 +24,22 @@ public:
 public:
     // member variables
     // NOLINTBEGIN
-    ::ll::TypedStorage<8, 48, ::br::worldgen::ChunkGeneratorStructureState>         mGeneratorState;
-    ::ll::TypedStorage<8, 24, ::std::vector<::std::unique_ptr<::StructureFeature>>> mStructureFeatures;
-    ::ll::TypedStorage<8, 136, ::br::worldgen::StructureCache>                      mStructureCache;
+    ::br::worldgen::ChunkGeneratorStructureState         mGeneratorState;
+    ::std::vector<::std::unique_ptr<::StructureFeature>> mStructureFeatures;
+    ::br::worldgen::StructureCache                       mStructureCache;
     // NOLINTEND
 
 public:
     // member functions
     // NOLINTBEGIN
-    MCNAPI bool findNearestStructureFeature(
+#if defined(LL_PLAT_A)
+    MCNAPI StructureFeatureRegistry();
+#endif
+
+    MCNAPI ~StructureFeatureRegistry();
+
+    LL_PLATVAL_CA(MCAPI, MCNAPI)
+    bool findNearestStructureFeature(
         ::Dimension&                    dimension,
         ::IPreliminarySurfaceProvider&  surfaceProvider,
         ::HashedString                  feature,
@@ -44,20 +51,42 @@ public:
         int                             searchRadiusCells
     );
 
-    MCNAPI ::HashedString findStructureFeatureTypeAt(::BlockPos const& pos);
+    LL_PLATVAL_CA(MCAPI, MCNAPI)::HashedString findStructureFeatureTypeAt(::BlockPos const& pos);
 
-    MCAPI ::StructureFeature* getStructureFeatureOfType(::HashedString type) const;
+    LL_PLATVAL_CA(MCAPI, MCNAPI)::StructureFeature* getStructureFeatureOfType(::HashedString type) const;
 
-    MCNAPI bool isStructureFeatureTypeAt(::BlockPos const& pos, ::HashedString type) const;
+    LL_PLATVAL_CA(MCAPI, MCNAPI) bool isStructureFeatureTypeAt(::BlockPos const& pos, ::HashedString type) const;
 
-    MCNAPI void waitForBlueprints() const;
+#if defined(LL_PLAT_A)
+    MCNAPI ::br::worldgen::StructureCache& structureCache();
 
-    MCNAPI ~StructureFeatureRegistry();
+    MCNAPI void tick();
+#endif
+
+    LL_PLATVAL_CA(MCAPI, MCNAPI) void waitForBlueprints() const;
+    // NOLINTEND
+
+public:
+    // special member functions without symbols
+    // NOLINTBEGIN
+#if !defined(LL_PLAT_A)
+    StructureFeatureRegistry() = default;
+#endif
+
+    explicit StructureFeatureRegistry(::br::worldgen::ChunkGeneratorStructureState);
+    // NOLINTEND
+
+public:
+    // constructor thunks
+    // NOLINTBEGIN
+#if defined(LL_PLAT_A)
+    MCNAPI void* $constructor();
+#endif
     // NOLINTEND
 
 public:
     // destructor thunk
     // NOLINTBEGIN
-    MCNAPI void $dtor();
+    MCNAPI void $destructor();
     // NOLINTEND
 };

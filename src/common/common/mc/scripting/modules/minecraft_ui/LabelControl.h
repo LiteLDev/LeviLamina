@@ -3,7 +3,6 @@
 #include "mc/_HeaderOutputPredefine.h"
 
 // auto generated inclusion list
-#include "mc/deps/script_core/runtime/scripting/Result.h"
 #include "mc/scripting/modules/minecraft_ui/IControl.h"
 #include "mc/server/commands/CurrentCmdVersion.h"
 
@@ -12,6 +11,8 @@
 class Player;
 namespace Json { class Value; }
 namespace ScriptModuleMinecraft { struct ScriptRawMessageError; }
+namespace ScriptModuleMinecraft { struct ScriptRawMessageInterface; }
+namespace Scripting { template <typename T0, typename... T1> class Result; }
 // clang-format on
 
 namespace ScriptModuleMinecraftServerUI {
@@ -20,20 +21,38 @@ class LabelControl : public ::ScriptModuleMinecraftServerUI::IControl {
 public:
     // member variables
     // NOLINTBEGIN
-    ::ll::UntypedStorage<8, 216> mUnk5f6acb;
+    ::ll::UntypedStorage<8, LL_PLATVAL_CA(216, 192)> mUnkbef8af;
     // NOLINTEND
-
-public:
-    // prevent constructor by default
-    LabelControl& operator=(LabelControl const&);
-    LabelControl(LabelControl const&);
-    LabelControl();
 
 public:
     // virtual functions
     // NOLINTBEGIN
     virtual ::Scripting::Result<::Json::Value, ::ScriptModuleMinecraft::ScriptRawMessageError>
     buildJson(::Player& forPlayer, ::CurrentCmdVersion commandVersion) const /*override*/;
+
+    virtual ~LabelControl() /*override*/ = default;
+    // NOLINTEND
+
+public:
+    // special member functions without symbols
+    // NOLINTBEGIN
+    explicit LabelControl(::std::variant<::std::string, ::ScriptModuleMinecraft::ScriptRawMessageInterface>);
+    // NOLINTEND
+
+public:
+    // prevent constructor by default
+    // NOLINTBEGIN
+    LabelControl& operator=(LabelControl const&);
+    LabelControl();
+    LabelControl(LabelControl const&);
+    // NOLINTEND
+
+public:
+    // destructor thunk
+    // NOLINTBEGIN
+#if defined(LL_PLAT_A)
+    MCNAPI void $destructor();
+#endif
     // NOLINTEND
 
 public:
@@ -41,8 +60,14 @@ public:
     // NOLINTBEGIN
     MCNAPI ::Scripting::Result<::Json::Value, ::ScriptModuleMinecraft::ScriptRawMessageError>
     $buildJson(::Player& forPlayer, ::CurrentCmdVersion commandVersion) const;
+    // NOLINTEND
 
-
+public:
+    // vftables
+    // NOLINTBEGIN
+#if defined(LL_PLAT_A)
+    MCNAPI static void** $vftable();
+#endif
     // NOLINTEND
 };
 

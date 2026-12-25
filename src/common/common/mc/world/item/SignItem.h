@@ -22,22 +22,20 @@ class SignItem : public ::Item {
 public:
     // member variables
     // NOLINTBEGIN
-    ::ll::TypedStorage<
-        8,
-        16,
-        ::std::map<::SignBlock::SignType, ::std::tuple<::Block const*, ::Block const*, ::Block const*>>>
-                                                    mConvertMap;
-    ::ll::TypedStorage<4, 4, ::SignBlock::SignType> mType;
+    ::std::map<::SignBlock::SignType, ::std::tuple<::Block const*, ::Block const*, ::Block const*>> mConvertMap;
+    ::SignBlock::SignType                                                                           mType;
     // NOLINTEND
-
-public:
-    // prevent constructor by default
-    SignItem();
 
 public:
     // virtual functions
     // NOLINTBEGIN
+#if !defined(LL_PLAT_A)
+    virtual ::Block const* getBlockToPlace(uchar face, ::Actor const& entity, ::BlockPos pos) const;
+#endif
+
+#if defined(LL_PLAT_A)
     virtual ::Block const* getBlockToPlace(uchar const face, ::Actor const& entity, ::BlockPos const pos) const;
+#endif
 
     virtual bool _calculatePlacePos(::ItemStackBase const&, ::Actor const& entity, uchar& face, ::BlockPos& pos) const
         /*override*/;
@@ -51,13 +49,19 @@ public:
         ::Vec3 const& clickPos
     ) const /*override*/;
 
-    virtual ~SignItem() /*override*/;
+    virtual ~SignItem() /*override*/ = default;
     // NOLINTEND
 
 public:
     // member functions
     // NOLINTBEGIN
-    MCAPI SignItem(::std::string const& name, int id, ::SignBlock::SignType type);
+    LL_PLATVAL_CA(MCAPI, MCNAPI) SignItem(::std::string const& name, int id, ::SignBlock::SignType type);
+    // NOLINTEND
+
+public:
+    // prevent constructor by default
+    // NOLINTBEGIN
+    SignItem();
     // NOLINTEND
 
 public:
@@ -69,23 +73,29 @@ public:
 public:
     // constructor thunks
     // NOLINTBEGIN
-    MCAPI void* $ctor(::std::string const& name, int id, ::SignBlock::SignType type);
+    LL_PLATVAL_CA(MCAPI, MCNAPI) void* $constructor(::std::string const& name, int id, ::SignBlock::SignType type);
     // NOLINTEND
 
 public:
     // destructor thunk
     // NOLINTBEGIN
-    MCAPI void $dtor();
+    LL_PLATVAL_CA(MCAPI, MCNAPI) void $destructor();
     // NOLINTEND
 
 public:
     // virtual function thunks
     // NOLINTBEGIN
+#if !defined(LL_PLAT_A)
+    MCNAPI ::Block const* $getBlockToPlace(uchar face, ::Actor const& entity, ::BlockPos pos) const;
+#endif
+
+#if defined(LL_PLAT_A)
     MCNAPI ::Block const* $getBlockToPlace(uchar const face, ::Actor const& entity, ::BlockPos const pos) const;
+#endif
 
     MCNAPI bool $_calculatePlacePos(::ItemStackBase const&, ::Actor const& entity, uchar& face, ::BlockPos& pos) const;
 
-    MCAPI ::InteractionResult $_useOn(
+    LL_PLATVAL_CA(MCAPI, MCNAPI)::InteractionResult $_useOn(
         ::ItemStack&  instance,
         ::Actor&      entity,
         ::BlockPos    pos,
@@ -93,8 +103,6 @@ public:
         ::HandSlot    handSlot,
         ::Vec3 const& clickPos
     ) const;
-
-
     // NOLINTEND
 
 public:

@@ -4,7 +4,6 @@
 
 // auto generated inclusion list
 #include "mc/client/renderer/BaseActorRenderer.h"
-#include "mc/deps/core/container/small_vector_base.h"
 #include "mc/deps/minecraft_renderer/renderer/MaterialPtr.h"
 #include "mc/deps/minecraft_renderer/renderer/TexturePtr.h"
 #include "mc/world/phys/AABB.h"
@@ -18,11 +17,14 @@ class Model;
 class RenderParams;
 class Vec2;
 class Vec3;
+namespace Bedrock { template <typename T0> class small_vector_base; }
+#if defined(LL_PLAT_C)
+namespace mce { class Mesh; }
+#endif
+namespace mce { class TextureGroup; }
 struct ActorTextureInfo;
 struct ActorUniqueID;
 struct RopePoints;
-namespace mce { class Mesh; }
-namespace mce { class TextureGroup; }
 // clang-format on
 
 class ActorRenderer : public ::BaseActorRenderer, public ::std::enable_shared_from_this<::ActorRenderer> {
@@ -37,37 +39,36 @@ public:
     public:
         // member variables
         // NOLINTBEGIN
-        ::ll::UntypedStorage<4, 12> mUnkadd485;
-        ::ll::UntypedStorage<4, 12> mUnk9c3e04;
-        ::ll::UntypedStorage<4, 12> mUnk95cfb7;
-        ::ll::UntypedStorage<4, 12> mUnkc010bc;
-        ::ll::UntypedStorage<4, 12> mUnk8a6402;
+        ::ll::UntypedStorage<4, 12> mUnkc5b67d;
+        ::ll::UntypedStorage<4, 12> mUnk8e4a75;
+        ::ll::UntypedStorage<4, 12> mUnk76f2a7;
+        ::ll::UntypedStorage<4, 12> mUnk3be9f6;
+        ::ll::UntypedStorage<4, 12> mUnk65c09b;
         // NOLINTEND
 
     public:
         // prevent constructor by default
+        // NOLINTBEGIN
+#if defined(LL_PLAT_C)
         LeashPins& operator=(LeashPins const&);
-        LeashPins(LeashPins const&);
         LeashPins();
+#endif
+        // NOLINTEND
     };
 
 public:
     // member variables
     // NOLINTBEGIN
-    ::ll::TypedStorage<1, 1, bool>                                    mRenderingInventory;
-    ::ll::TypedStorage<1, 1, bool const>                              mHasWaterHole;
-    ::ll::TypedStorage<8, 16, ::mce::MaterialPtr>                     mEntityAlphatestMaterial;
-    ::ll::TypedStorage<8, 16, ::mce::MaterialPtr>                     mEntityAlphatestGlintMaterial;
-    ::ll::TypedStorage<8, 32, ::mce::TexturePtr>                      mGlintTexture;
-    ::ll::TypedStorage<8, 32, ::mce::TexturePtr>                      mAtlasTexture;
-    ::ll::TypedStorage<8, 16, ::std::shared_ptr<::mce::TextureGroup>> mTextureGroup;
-    ::ll::TypedStorage<4, 24, ::AABB>                                 mBaseRenderBounds;
-    ::ll::TypedStorage<8, 16, ::std::shared_ptr<::Model>>             mModel;
+    bool                                   mRenderingInventory;
+    bool const                             mHasWaterHole;
+    ::mce::MaterialPtr                     mEntityAlphatestMaterial;
+    ::mce::MaterialPtr                     mEntityAlphatestGlintMaterial;
+    ::mce::TexturePtr                      mGlintTexture;
+    ::mce::TexturePtr                      mAtlasTexture;
+    ::std::shared_ptr<::mce::TextureGroup> mTextureGroup;
+    ::AABB                                 mBaseRenderBounds;
+    ::std::shared_ptr<::Model>             mModel;
     // NOLINTEND
-
-public:
-    // prevent constructor by default
-    ActorRenderer();
 
 public:
     // virtual functions
@@ -97,7 +98,7 @@ public:
         ::Bedrock::small_vector_base<::Vec3>& output
     ) const;
 
-    virtual void setIsOnScreen(::Actor&, bool, float) const;
+    virtual void setIsOnScreen(::Actor& actor, bool isOnScreen, float distance) const;
 
     virtual bool shouldUpdateBonesAndEffectsIfOffScreen(::RenderParams& renderParams) const;
 
@@ -110,13 +111,6 @@ public:
     // member functions
     // NOLINTBEGIN
     MCNAPI ActorRenderer(
-        ::std::shared_ptr<::mce::TextureGroup> textureGroup,
-        ::Vec2 const&                          renderDim,
-        ::Vec3 const&                          renderDimOffset,
-        bool                                   hasWaterHole
-    );
-
-    MCNAPI ActorRenderer(
         ::std::shared_ptr<::Model>             model,
         ::std::shared_ptr<::mce::TextureGroup> textureGroup,
         ::Vec2 const&                          renderDim,
@@ -124,12 +118,46 @@ public:
         bool                                   hasWaterHole
     );
 
-    MCAPI void renderGui(::BaseActorRenderContext& renderContext, ::ActorRenderData& actorRenderData);
+    MCNAPI ActorRenderer(
+        ::std::shared_ptr<::mce::TextureGroup> textureGroup,
+        ::Vec2 const&                          renderDim,
+        ::Vec3 const&                          renderDimOffset,
+        bool                                   hasWaterHole
+    );
+
+#if defined(LL_PLAT_A)
+    MCNAPI ::mce::TexturePtr getAtlasTexture();
+
+    MCNAPI ::Model* getModel();
+#endif
+
+    LL_PLATVAL_SC(MCNAPI, MCAPI)
+    void renderGui(::BaseActorRenderContext& renderContext, ::ActorRenderData& actorRenderData);
+    // NOLINTEND
+
+public:
+    // prevent constructor by default
+    // NOLINTBEGIN
+    ActorRenderer();
     // NOLINTEND
 
 public:
     // static functions
     // NOLINTBEGIN
+#if defined(LL_PLAT_C)
+    MCNAPI static void _addLeashPinToOutput(
+        ::Vec3 const&                                             fromLeashes,
+        ::Vec3 const&                                             toLeashes,
+        ::Actor const&                                            actor,
+        ::Actor const*                                            roper,
+        ::ActorUniqueID                                           roperID,
+        uint64                                                    ropeIndex,
+        float                                                     actorFrameAlpha,
+        ::Bedrock::small_vector_base<::ActorRenderer::LeashPins>& output
+    );
+#endif
+
+#if defined(LL_PLAT_A)
     MCNAPI static void _addLeashPinToOutput(
         ::Vec3 const&                                             fromLeashes,
         ::Vec3 const&                                             toLeashes,
@@ -140,6 +168,7 @@ public:
         float const                                               actorFrameAlpha,
         ::Bedrock::small_vector_base<::ActorRenderer::LeashPins>& output
     );
+#endif
 
     MCNAPI static void _drawRopeRange(
         ::BaseActorRenderContext& renderContext,
@@ -155,6 +184,7 @@ public:
         ::Vec3*                   endPoint
     );
 
+#if defined(LL_PLAT_C)
     MCNAPI static void _getLeashPins(
         float                                                     actorFrameAlpha,
         ::BaseActorRenderContext&                                 renderContext,
@@ -162,6 +192,17 @@ public:
         ::Bedrock::small_vector_base<::ActorRenderer::LeashPins>& output,
         ::Bedrock::small_vector_base<::Vec3>&                     leashFromOffsets
     );
+#endif
+
+#if defined(LL_PLAT_A)
+    MCNAPI static void _getLeashPins(
+        float const                                               actorFrameAlpha,
+        ::BaseActorRenderContext&                                 renderContext,
+        ::Actor&                                                  actor,
+        ::Bedrock::small_vector_base<::ActorRenderer::LeashPins>& output,
+        ::Bedrock::small_vector_base<::Vec3>&                     leashFromOffsets
+    );
+#endif
 
     MCNAPI static bool isDitheringEnabled(::BaseActorRenderContext const& renderContext, ::Actor const& actor);
 
@@ -176,6 +217,10 @@ public:
     );
 
     MCNAPI static void resetTextures();
+
+#if defined(LL_PLAT_A)
+    MCNAPI static bool shouldRenderLeash(::Actor& entity, bool ignoreLighting);
+#endif
     // NOLINTEND
 
 public:
@@ -183,29 +228,33 @@ public:
     // NOLINTBEGIN
     MCNAPI static ::Vec2 const& DEFAULT_RENDER_BOUNDS();
 
+#if defined(LL_PLAT_C)
     MCNAPI static ::mce::MaterialPtr& mFlameMaterial();
 
     MCNAPI static ::mce::Mesh& mFlameMesh();
+#endif
 
     MCNAPI static ::ActorTextureInfo& mFlameTexture();
 
+#if defined(LL_PLAT_C)
     MCNAPI static ::mce::MaterialPtr& mLeashMat();
 
     MCNAPI static ::mce::TexturePtr& mLeashTexture();
+#endif
     // NOLINTEND
 
 public:
     // constructor thunks
     // NOLINTBEGIN
-    MCNAPI void* $ctor(
+    MCNAPI void* $constructor(
+        ::std::shared_ptr<::Model>             model,
         ::std::shared_ptr<::mce::TextureGroup> textureGroup,
         ::Vec2 const&                          renderDim,
         ::Vec3 const&                          renderDimOffset,
         bool                                   hasWaterHole
     );
 
-    MCNAPI void* $ctor(
-        ::std::shared_ptr<::Model>             model,
+    MCNAPI void* $constructor(
         ::std::shared_ptr<::mce::TextureGroup> textureGroup,
         ::Vec2 const&                          renderDim,
         ::Vec3 const&                          renderDimOffset,
@@ -216,7 +265,7 @@ public:
 public:
     // destructor thunk
     // NOLINTBEGIN
-    MCNAPI void $dtor();
+    MCNAPI void $destructor();
     // NOLINTEND
 
 public:
@@ -224,7 +273,8 @@ public:
     // NOLINTBEGIN
     MCNAPI void $renderDebug(::BaseActorRenderContext& renderContext, ::ActorRenderData& entityRenderData);
 
-    MCFOLD void $renderEffects(::BaseActorRenderContext& renderContext, ::ActorRenderData& actorRenderData);
+    LL_PLATVAL_SC(MCNAPI, MCFOLD)
+    void $renderEffects(::BaseActorRenderContext& renderContext, ::ActorRenderData& actorRenderData);
 
     MCNAPI void $renderLeash(::BaseActorRenderContext& renderContext, ::ActorRenderData& entityRenderData);
 
@@ -243,7 +293,7 @@ public:
         ::Bedrock::small_vector_base<::Vec3>& output
     ) const;
 
-    MCNAPI void $setIsOnScreen(::Actor&, bool, float) const;
+    MCNAPI void $setIsOnScreen(::Actor& actor, bool isOnScreen, float distance) const;
 
     MCNAPI bool $shouldUpdateBonesAndEffectsIfOffScreen(::RenderParams& renderParams) const;
 

@@ -5,10 +5,10 @@
 // auto generated inclusion list
 #include "mc/common/SubClientId.h"
 #include "mc/comprehensive/ParticleType.h"
-#include "mc/deps/core/file/PathBuffer.h"
 #include "mc/deps/core/utility/NonOwnerPointer.h"
 #include "mc/deps/core/utility/UniqueOwnerPointer.h"
 #include "mc/deps/core/utility/pub_sub/Subscription.h"
+#include "mc/deps/ecs/gamerefs_entity/GameRefsEntity.h"
 #include "mc/deps/game_refs/OwnerPtr.h"
 #include "mc/deps/game_refs/StackRefResult.h"
 #include "mc/deps/game_refs/WeakRef.h"
@@ -16,12 +16,8 @@
 #include "mc/deps/shared_types/legacy/LevelEvent.h"
 #include "mc/deps/shared_types/legacy/LevelSoundEvent.h"
 #include "mc/network/GamePublishSetting.h"
-#include "mc/platform/Result.h"
 #include "mc/server/commands/CurrentCmdVersion.h"
 #include "mc/util/Factory.h"
-#include "mc/util/IDType.h"
-#include "mc/util/OwnerPtrFactory.h"
-#include "mc/util/TagRegistry.h"
 #include "mc/world/actor/ActorEvent.h"
 #include "mc/world/item/registry/ItemRegistryRef.h"
 #include "mc/world/level/ActorValidationError.h"
@@ -55,8 +51,10 @@ class ActorManager;
 class ActorRuntimeID;
 class ActorRuntimeIDManager;
 class ActorSoundIdentifier;
+class ArmorTrimUnloader;
 class AutomationBehaviorTreeGroup;
 class AutonomousActorManager;
+class BaseLightTextureImageBuilder;
 class BehaviorFactory;
 class BiomeComponentFactory;
 class BiomeManager;
@@ -73,6 +71,7 @@ class BlockType;
 class BlockTypeRegistry;
 class BossEventSubscriptionManager;
 class CameraPresets;
+class CameraRegistry;
 class ChangeDimensionRequest;
 class ChunkGenerationManager;
 class ChunkPos;
@@ -111,8 +110,14 @@ class IContainerRegistryAccess;
 class IContainerRegistryTracker;
 class IDynamicContainerSerialization;
 class IEntityRegistryOwner;
+#if defined(LL_PLAT_A)
+class ILevelChunkEventManagerConnector;
+#endif
 class ILevelRandom;
 class IMinecraftEventing;
+#if defined(LL_PLAT_A)
+class IPlayerDimensionTransferConnector;
+#endif
 class IRandom;
 class ISubChunkLighter;
 class IUnknownBlockTypeRegistry;
@@ -147,7 +152,11 @@ class NavigationComponent;
 class NetEventCallback;
 class NetworkIdentifier;
 class NpcDialogueStorage;
+#if defined(LL_PLAT_A)
+class NpcEventCoordinator;
+#endif
 class PacketSender;
+class Particle;
 class ParticleProvider;
 class Path;
 class PauseManager;
@@ -192,7 +201,9 @@ class StartGamePacket;
 class StrictEntityContext;
 class StructureManager;
 class StructureSpawnRegistry;
+class SubChunkManager;
 class SubChunkPacket;
+class SubChunkRequestManager;
 class SurfaceBuilderRegistry;
 class TagCacheManager;
 class TaskGroup;
@@ -203,6 +214,7 @@ class TickingAreasManager;
 class TradeTables;
 class TrimMaterialRegistry;
 class TrimPatternRegistry;
+class TrustedSkinHelper;
 class UniqueIDManager;
 class UserEntityIdentifierComponent;
 class VanillaActorEventListenerManager;
@@ -212,6 +224,18 @@ class WeakEntityRef;
 class WeatherManager;
 class WorldClockRegistry;
 class _TickPtr;
+namespace Bedrock { template <typename T0, typename T1> class Result; }
+namespace Core { template <typename T0> class PathBuffer; }
+namespace PlayerCapabilities { struct ISharedController; }
+namespace PositionTrackingDB { class PositionTrackingDBClient; }
+namespace PositionTrackingDB { class PositionTrackingDBServer; }
+namespace ServerInitialization { class IServerInitializer; }
+namespace SharedTypes::v1_26_50 { struct CameraPreset; }
+namespace VoxelShapes { class VoxelShapeRegistry; }
+namespace cereal { struct ReflectionCtx; }
+namespace cg { class ImageBuffer; }
+namespace mce { class Color; }
+namespace mce { class UUID; }
 struct ActorDimensionTransferRequest;
 struct ActorUniqueID;
 struct AdventureSettings;
@@ -229,25 +253,11 @@ struct PlayerMovementSettings;
 struct PlayerSleepStatus;
 struct PlayerSpawnDimensionResolution;
 struct ResolvedItemIconInfo;
-struct Tick;
-namespace PlayerCapabilities { struct ISharedController; }
-namespace PositionTrackingDB { class PositionTrackingDBClient; }
-namespace PositionTrackingDB { class PositionTrackingDBServer; }
-namespace ServerInitialization { class IServerInitializer; }
-namespace SharedTypes::v1_26_50 { struct CameraPreset; }
-namespace VoxelShapes { class VoxelShapeRegistry; }
-namespace cereal { struct ReflectionCtx; }
-namespace cg { class ImageBuffer; }
-namespace mce { class Color; }
-namespace mce { class UUID; }
-class ArmorTrimUnloader;
-class BaseLightTextureImageBuilder;
-class CameraRegistry;
-class Particle;
-class SubChunkManager;
-class SubChunkRequestManager;
-class TrustedSkinHelper;
 struct ScreenshotOptions;
+struct Tick;
+template <typename T0, typename T1> class OwnerPtrFactory;
+template <typename T0, typename T1> class TagRegistry;
+template <typename T0> struct IDType;
 // clang-format on
 
 class ServerLevel;
@@ -263,174 +273,139 @@ public:
 public:
     // member variables
     // NOLINTBEGIN
-    ::ll::TypedStorage<8, 24, ::Bedrock::NotNullNonOwnerPtr<::PacketSender> const> mPacketSender;
-    ::ll::TypedStorage<
-        8,
-        16,
-        ::gsl::not_null<
-            ::Bedrock::UniqueOwnerPointer<::TagRegistry<::IDType<::LevelTagIDType>, ::IDType<::LevelTagSetIDType>>>>>
-                                                                                  mTagRegistry;
-    ::ll::TypedStorage<8, 16, ::std::shared_ptr<::ActorInfoRegistry>>             mActorInfoRegistry;
-    ::ll::TypedStorage<8, 24, ::std::vector<::LevelListener*>>                    mListeners;
-    ::ll::TypedStorage<8, 8, ::std::unique_ptr<::LevelStorageManager>>            mLevelStorageManager;
-    ::ll::TypedStorage<8, 24, ::Bedrock::NotNullNonOwnerPtr<::LevelData> const>   mLevelData;
-    ::ll::TypedStorage<1, 1, bool const>                                          mConstructedAsNewLevel;
-    ::ll::TypedStorage<8, 64, ::std::unordered_set<::BlockSource*>>               mRegions;
-    ::ll::TypedStorage<8, 24, ::Bedrock::NonOwnerPointer<::LinkedAssetValidator>> mLinkedAssetValidator;
-    ::ll::TypedStorage<8, 8, ::std::unique_ptr<::ActorDefinitionGroup>>           mEntityDefinitions;
-    ::ll::TypedStorage<8, 8, ::std::unique_ptr<::ActorAnimationGroup>>            mActorAnimationGroup;
-    ::ll::TypedStorage<8, 8, ::std::unique_ptr<::ActorAnimationControllerGroup>>  mActorAnimationControllerGroup;
-    ::ll::TypedStorage<8, 8, ::std::unique_ptr<::BlockDefinitionGroup>>           mBlockDefinitions;
-    ::ll::TypedStorage<8, 16, ::std::shared_ptr<::TrimPatternRegistry>>           mTrimPatternRegistry;
-    ::ll::TypedStorage<8, 16, ::std::shared_ptr<::TrimMaterialRegistry>>          mTrimMaterialRegistry;
-    ::ll::TypedStorage<8, 8, ::std::unique_ptr<::Spawner>>                        mMobSpawner;
-    ::ll::TypedStorage<8, 8, ::std::unique_ptr<::ProjectileFactory>>              mProjectileFactory;
-    ::ll::TypedStorage<8, 8, ::std::unique_ptr<::PropertyGroupManager>>           mActorPropertyGroups;
-    ::ll::TypedStorage<8, 8, ::std::unique_ptr<::CameraPresets>>                  mCameraPresets;
-    ::ll::TypedStorage<8, 8, ::std::unique_ptr<::BehaviorFactory>>                mBehaviorFactory;
-    ::ll::TypedStorage<8, 8, ::std::unique_ptr<::AutomationBehaviorTreeGroup>>    mAutomationBehaviorTreeDefinitions;
-    ::ll::TypedStorage<8, 8, ::std::unique_ptr<::BlockPalette>>                   mGlobalBlockPalette;
-    ::ll::TypedStorage<8, 8, ::std::unique_ptr<::Recipes>>                        mRecipes;
-    ::ll::TypedStorage<8, 8, ::std::unique_ptr<::BlockReducer>>                   mBlockReducer;
-    ::ll::TypedStorage<8, 8, ::std::unique_ptr<::NpcDialogueStorage>>             mNpcDialogueStorage;
-    ::ll::TypedStorage<8, 8, ::std::unique_ptr<::InternalComponentRegistry>>      mInternalComponentRegistry;
-    ::ll::TypedStorage<8, 16, ::gsl::not_null<::Bedrock::UniqueOwnerPointer<::PortalForcer>>> mPortalForcer;
-    ::ll::TypedStorage<8, 16, ::ItemRegistryRef const>                                        mItemRegistry;
-    ::ll::TypedStorage<8, 24, ::Bedrock::NotNullNonOwnerPtr<::BlockTypeRegistry>>             mBlockTypeRegistry;
-    ::ll::TypedStorage<8, 8, ::std::unique_ptr<::IUnknownBlockTypeRegistry>>                  mUnknownBlockTypeRegistry;
-    ::ll::TypedStorage<8, 8, ::std::unique_ptr<::BossEventSubscriptionManager>>       mBossEventSubscriptionManager;
-    ::ll::TypedStorage<8, 16, ::gsl::not_null<::OwnerPtr<::ContainerRegistry>> const> mContainerRegistry;
-    ::ll::TypedStorage<8, 16, ::gsl::not_null<::Bedrock::UniqueOwnerPointer<::HitResultWrapper>>> mHitResultWrapper;
-    ::ll::TypedStorage<8, 32, ::std::string>                                  mImmersiveReaderString;
-    ::ll::TypedStorage<8, 16, ::gsl::not_null<::OwnerPtr<::ILevelRandom>>>    mLevelRandom;
-    ::ll::TypedStorage<8, 24, ::Bedrock::NonOwnerPointer<::NetEventCallback>> mNetEventCallback;
-    ::ll::TypedStorage<1, 1, bool const>                                      mIsClientSide;
-    ::ll::TypedStorage<1, 1, bool const>                                      mIsTrialMode;
-    ::ll::TypedStorage<1, 1, ::SubClientId>                                   mSubClientId;
-    ::ll::TypedStorage<1, 1, bool>                                            mIsExporting;
-    ::ll::TypedStorage<1, 1, bool>                                            mDisablePlayerInteractions;
-    ::ll::TypedStorage<1, 1, bool>                                            mSimPaused;
-    ::ll::TypedStorage<8, 8, ::std::unique_ptr<::TaskGroup>>                  mMainThreadTaskGroup;
-    ::ll::TypedStorage<8, 8, ::std::unique_ptr<::TaskGroup>>                  mIOTaskGroup;
-    ::ll::TypedStorage<8, 8, ::Scheduler&>                                    mScheduler;
-    ::ll::TypedStorage<8, 32, ::std::string>                                  mLevelId;
-    ::ll::TypedStorage<8, 8, ::std::unique_ptr<::TickingAreasManager>>        mTickingAreasMgr;
-    ::ll::TypedStorage<8, 16, ::gsl::not_null<::Bedrock::UniqueOwnerPointer<::TempEPtrManager>>> mTempEPtrManager;
-    ::ll::TypedStorage<8, 8, ::std::unique_ptr<::PhotoItemSavedDataCollection>> mPhotoItemSavedDataCollection;
-    ::ll::TypedStorage<1, 1, bool>                                              mTearingDown;
-    ::ll::TypedStorage<8, 8, ::IMinecraftEventing&>                             mEventing;
-    ::ll::TypedStorage<8, 16, ::gsl::not_null<::Bedrock::UniqueOwnerPointer<::EventCoordinatorManager>>>
-                                                                                 mEventCoordinatorManager;
-    ::ll::TypedStorage<8, 8, ::std::unique_ptr<::LevelSoundManager>>             mLevelSoundManager;
-    ::ll::TypedStorage<8, 24, ::Bedrock::NotNullNonOwnerPtr<::StructureManager>> mStructureManager;
-    ::ll::TypedStorage<8, 16, ::gsl::not_null<::Bedrock::UniqueOwnerPointer<::LevelChunkPerformanceTelemetry>>>
-                                                              mLevelChunkPerformanceTelemetry;
-    ::ll::TypedStorage<8, 8, ::std::unique_ptr<::LootTables>> mLootTables;
-    ::ll::TypedStorage<8, 8, ::BlockType const*>              mRegisteredBorderBlock;
-    ::ll::TypedStorage<8, 16, ::gsl::not_null<::Bedrock::UniqueOwnerPointer<::JigsawStructureRegistry>>>
-        mJigsawStructureRegistry;
-    ::ll::TypedStorage<8, 16, ::gsl::not_null<::Bedrock::UniqueOwnerPointer<::StructureSpawnRegistry>>>
-        mStructureSpawnRegistry;
-    ::ll::TypedStorage<8, 8, ::gsl::not_null<::std::unique_ptr<::DimensionFactoryAndManager>>>
-                                                                                     mDimensionFactoryAndManager;
-    ::ll::TypedStorage<8, 24, ::WeakRef<::EntityContext>>                            mLevelEntity;
-    ::ll::TypedStorage<8, 24, ::Bedrock::NotNullNonOwnerPtr<::IEntityRegistryOwner>> mEntityRegistryOwner;
-    ::ll::TypedStorage<8, 16, ::OwnerPtr<::PauseManager>>                            mPauseManager;
-    ::ll::TypedStorage<8, 16, ::gsl::not_null<::OwnerPtr<::EntitySystemsManager>>>   mEntitySystemsManager;
-    ::ll::TypedStorage<8, 8, ::std::unique_ptr<::FeatureRegistry>>                   mFeatureRegistry;
-    ::ll::TypedStorage<8, 8, ::std::unique_ptr<::FeatureTypeFactory>>                mFeatureTypeFactory;
-    ::ll::TypedStorage<8, 64, ::Factory<::BaseLightTextureImageBuilder, ::Level&, ::Scheduler&>>
-        mLightTextureImageBuilderFactory;
-    ::ll::TypedStorage<8, 16, ::gsl::not_null<::Bedrock::UniqueOwnerPointer<::EducationSettingsManager>>>
-                                                                                         mEducationSettingsManager;
-    ::ll::TypedStorage<8, 8, ::std::unique_ptr<::PlayerCapabilities::ISharedController>> mCapabilities;
-    ::ll::TypedStorage<8, 8, ::std::unique_ptr<::BlockActorLevelListener>>               mBlockActorLevelListener;
-    ::ll::TypedStorage<8, 8, ::std::unique_ptr<::VanillaActorEventListenerManager>> mVanillaActorEventListenerManager;
-    ::ll::TypedStorage<8, 8, ::std::unique_ptr<::PositionTrackingDB::PositionTrackingDBClient>>
-                                                                mPositionTrackerDBClient;
-    ::ll::TypedStorage<1, 1, bool>                              mClientSideChunkGenEnabled;
-    ::ll::TypedStorage<1, 1, bool>                              mBlockNetworkIdsAreHashes;
-    ::ll::TypedStorage<8, 8, ::std::unique_ptr<::BiomeManager>> mBiomeManager;
-    ::ll::TypedStorage<8, 16, ::gsl::not_null<::Bedrock::UniqueOwnerPointer<::ActorGarbageCollector>>>
-                                                                                              mActorGarbageCollector;
-    ::ll::TypedStorage<8, 16, ::gsl::not_null<::Bedrock::UniqueOwnerPointer<::ActorManager>>> mActorManager;
-    ::ll::TypedStorage<8, 16, ::Bedrock::PubSub::Subscription> mOnRemoveActorEntityReferences;
-    ::ll::TypedStorage<8, 16, ::gsl::not_null<::Bedrock::UniqueOwnerPointer<::AutonomousActorManager>>>
-                                                                                              mAutonomousActorManager;
-    ::ll::TypedStorage<8, 16, ::gsl::not_null<::Bedrock::UniqueOwnerPointer<::ActorFetcher>>> mActorFetcher;
-    ::ll::TypedStorage<8, 16, ::gsl::not_null<::Bedrock::UniqueOwnerPointer<::GameplayUserManager>>>
-                                                                            mGameplayUserManager;
-    ::ll::TypedStorage<8, 16, ::Bedrock::PubSub::Subscription>              mOnGameplayUserAddedSubscription;
-    ::ll::TypedStorage<8, 16, ::Bedrock::PubSub::Subscription>              mOnGameplayUserRemovedSubscription;
-    ::ll::TypedStorage<8, 16, ::Bedrock::PubSub::Subscription>              mOnAnyGameplayUsersRemovedSubscription;
-    ::ll::TypedStorage<8, 8, ::std::unique_ptr<::Scoreboard>>               mScoreboard;
-    ::ll::TypedStorage<8, 16, ::std::shared_ptr<::MolangPackSettingsCache>> mMolangPackSettingsCache;
-    ::ll::TypedStorage<8, 16, ::gsl::not_null<::Bedrock::UniqueOwnerPointer<::ActorRuntimeIDManager>>>
-                                                                                       mActorRuntimeIDManager;
-    ::ll::TypedStorage<8, 16, ::Bedrock::UniqueOwnerPointer<::PlayerLocationReceiver>> mPlayerLocationReceiver;
-    ::ll::TypedStorage<8, 16, ::Bedrock::UniqueOwnerPointer<::PlayerLocationSender>>   mPlayerLocationSender;
-    ::ll::TypedStorage<8, 16, ::gsl::not_null<::Bedrock::UniqueOwnerPointer<::PlayerListManager>>> mPlayerListManager;
-    ::ll::TypedStorage<8, 16, ::gsl::not_null<::Bedrock::UniqueOwnerPointer<::PlayerTickManager>>> mPlayerTickManager;
-    ::ll::TypedStorage<8, 16, ::gsl::not_null<::Bedrock::UniqueOwnerPointer<::ServerParticleManager>>>
-        mServerParticleManager;
-    ::ll::TypedStorage<8, 16, ::gsl::not_null<::Bedrock::UniqueOwnerPointer<::ParticleProvider>>> mParticleProvider;
-    ::ll::TypedStorage<8, 16, ::Bedrock::PubSub::Subscription> mOnSendServerLegacyParticleSubscription;
-    ::ll::TypedStorage<8, 16, ::Bedrock::PubSub::Subscription> mOnAddTerrainParticleEffectSubscription;
-    ::ll::TypedStorage<8, 16, ::Bedrock::PubSub::Subscription> mOnAddTerrainSlideEffectSubscription;
-    ::ll::TypedStorage<8, 16, ::Bedrock::PubSub::Subscription> mOnAddBreakingItemParticleEffectSubscription;
-    ::ll::TypedStorage<8, 16, ::Bedrock::PubSub::Subscription> mOnAddBiomeTintedParticleEffectSubscription;
-    ::ll::TypedStorage<8, 16, ::gsl::not_null<::Bedrock::UniqueOwnerPointer<::ChunkTickRangeManager>>>
-        mChunkTickRangeManager;
-    ::ll::TypedStorage<8, 16, ::gsl::not_null<::Bedrock::UniqueOwnerPointer<::ChunkViewTrackerManager>>>
-                                                                                              mChunkViewTrackerManager;
-    ::ll::TypedStorage<8, 16, ::Bedrock::UniqueOwnerPointer<::ActorEventBroadcaster> const>   mActorEventBroadcaster;
-    ::ll::TypedStorage<8, 16, ::gsl::not_null<::OwnerPtr<::cereal::ReflectionCtx>>>           mCerealContext;
-    ::ll::TypedStorage<8, 16, ::gsl::not_null<::Bedrock::UniqueOwnerPointer<::ActorFactory>>> mActorFactory;
-    ::ll::TypedStorage<8, 16, ::Bedrock::UniqueOwnerPointer<::LoadingScreenIdManager>>        mLoadingScreenIdManager;
-    ::ll::TypedStorage<8, 16, ::gsl::not_null<::Bedrock::UniqueOwnerPointer<::PlayerDimensionTransferManager>>>
-        mPlayerDimensionTransferManager;
-    ::ll::TypedStorage<8, 16, ::gsl::not_null<::Bedrock::UniqueOwnerPointer<::LevelCrashDumpManager>> const>
-                                                                              mLevelCrashDumpManager;
-    ::ll::TypedStorage<8, 16, ::gsl::not_null<::OwnerPtr<::UniqueIDManager>>> mUniqueIDManager;
-    ::ll::TypedStorage<8, 16, ::Bedrock::PubSub::Subscription>                mOnPictureTakenSubscription;
-    ::ll::TypedStorage<8, 16, ::gsl::not_null<::Bedrock::UniqueOwnerPointer<::PhotoManager>>>      mPhotoManager;
-    ::ll::TypedStorage<8, 16, ::gsl::not_null<::Bedrock::UniqueOwnerPointer<::LevelEventManager>>> mLevelEventManager;
-    ::ll::TypedStorage<8, 16, ::Bedrock::PubSub::Subscription> mLevelEventDataSubscription;
-    ::ll::TypedStorage<8, 16, ::Bedrock::PubSub::Subscription> mLevelEventCompoundTagSubscription;
-    ::ll::TypedStorage<8, 16, ::gsl::not_null<::Bedrock::UniqueOwnerPointer<::ChunkTickOffsetManager>>>
-        mChunkTickOffsetManager;
-    ::ll::TypedStorage<8, 16, ::gsl::not_null<::Bedrock::UniqueOwnerPointer<::PlayerMovementSettingsManager>>>
-        mPlayerMovementSettingsManager;
-    ::ll::TypedStorage<8, 16, ::gsl::not_null<::Bedrock::UniqueOwnerPointer<::PlayerAbilitiesManager>>>
-        mPlayerAbilitiesManager;
-    ::ll::TypedStorage<8, 16, ::gsl::not_null<::Bedrock::UniqueOwnerPointer<::PlayerPermissionsManager>>>
-        mPlayerPermissionsManager;
-    ::ll::TypedStorage<8, 16, ::gsl::not_null<::Bedrock::UniqueOwnerPointer<::PlayerPermissionsSynchroniser>>>
-        mPlayerPermissionsSynchroniser;
-    ::ll::TypedStorage<8, 16, ::gsl::not_null<::Bedrock::UniqueOwnerPointer<::LevelChunkEventManager>>>
-                                                               mLevelChunkEventManager;
-    ::ll::TypedStorage<8, 16, ::Bedrock::PubSub::Subscription> mOnChunkLoadedSubscription;
-    ::ll::TypedStorage<8, 16, ::Bedrock::PubSub::Subscription> mOnChunkReloadedSubscription;
-    ::ll::TypedStorage<8, 16, ::Bedrock::PubSub::Subscription> mOnChunkDiscardedSubscription;
-    ::ll::TypedStorage<8, 16, ::gsl::not_null<::Bedrock::UniqueOwnerPointer<::ActorDimensionTransferManager>>>
-        mActorDimensionTransferManager;
-    ::ll::TypedStorage<8, 16, ::gsl::not_null<::Bedrock::UniqueOwnerPointer<::LevelBlockDestroyer>>>
-        mLevelBlockDestroyer;
-    ::ll::TypedStorage<8, 16, ::gsl::not_null<::Bedrock::UniqueOwnerPointer<::TickDeltaTimeManager>>>
-                                                                                      mTickDeltaTimeManager;
-    ::ll::TypedStorage<8, 16, ::OwnerPtr<::LevelChunkSaveManager>>                    mLevelChunkSaveManager;
-    ::ll::TypedStorage<8, 16, ::gsl::not_null<::OwnerPtr<::WeatherManager>>>          mWeatherManager;
-    ::ll::TypedStorage<1, 1, ::std::atomic<bool>>                                     mHandleLowMemoryOnTick;
-    ::ll::TypedStorage<8, 16, ::Bedrock::PubSub::Subscription>                        mLowMemorySubscription;
-    ::ll::TypedStorage<8, 16, ::std::shared_ptr<::VoxelShapes::VoxelShapeRegistry>>   mShapeRegistry;
-    ::ll::TypedStorage<8, 16, ::gsl::not_null<::OwnerPtr<::DensityFunctionRegistry>>> mDensityFunctionRegistry;
+    ::Bedrock::NotNullNonOwnerPtr<::PacketSender> const mPacketSender;
+    ::gsl::not_null<
+        ::Bedrock::UniqueOwnerPointer<::TagRegistry<::IDType<::LevelTagIDType>, ::IDType<::LevelTagSetIDType>>>>
+                                                                                     mTagRegistry;
+    ::std::shared_ptr<::ActorInfoRegistry>                                           mActorInfoRegistry;
+    ::std::vector<::LevelListener*>                                                  mListeners;
+    ::std::unique_ptr<::LevelStorageManager>                                         mLevelStorageManager;
+    ::Bedrock::NotNullNonOwnerPtr<::LevelData> const                                 mLevelData;
+    bool const                                                                       mConstructedAsNewLevel;
+    ::std::unordered_set<::BlockSource*>                                             mRegions;
+    ::Bedrock::NonOwnerPointer<::LinkedAssetValidator>                               mLinkedAssetValidator;
+    ::std::unique_ptr<::ActorDefinitionGroup>                                        mEntityDefinitions;
+    ::std::unique_ptr<::ActorAnimationGroup>                                         mActorAnimationGroup;
+    ::std::unique_ptr<::ActorAnimationControllerGroup>                               mActorAnimationControllerGroup;
+    ::std::unique_ptr<::BlockDefinitionGroup>                                        mBlockDefinitions;
+    ::std::shared_ptr<::TrimPatternRegistry>                                         mTrimPatternRegistry;
+    ::std::shared_ptr<::TrimMaterialRegistry>                                        mTrimMaterialRegistry;
+    ::std::unique_ptr<::Spawner>                                                     mMobSpawner;
+    ::std::unique_ptr<::ProjectileFactory>                                           mProjectileFactory;
+    ::std::unique_ptr<::PropertyGroupManager>                                        mActorPropertyGroups;
+    ::std::unique_ptr<::CameraPresets>                                               mCameraPresets;
+    ::std::unique_ptr<::BehaviorFactory>                                             mBehaviorFactory;
+    ::std::unique_ptr<::AutomationBehaviorTreeGroup>                                 mAutomationBehaviorTreeDefinitions;
+    ::std::unique_ptr<::BlockPalette>                                                mGlobalBlockPalette;
+    ::std::unique_ptr<::Recipes>                                                     mRecipes;
+    ::std::unique_ptr<::BlockReducer>                                                mBlockReducer;
+    ::std::unique_ptr<::NpcDialogueStorage>                                          mNpcDialogueStorage;
+    ::std::unique_ptr<::InternalComponentRegistry>                                   mInternalComponentRegistry;
+    ::gsl::not_null<::Bedrock::UniqueOwnerPointer<::PortalForcer>>                   mPortalForcer;
+    ::ItemRegistryRef const                                                          mItemRegistry;
+    ::Bedrock::NotNullNonOwnerPtr<::BlockTypeRegistry>                               mBlockTypeRegistry;
+    ::std::unique_ptr<::IUnknownBlockTypeRegistry>                                   mUnknownBlockTypeRegistry;
+    ::std::unique_ptr<::BossEventSubscriptionManager>                                mBossEventSubscriptionManager;
+    ::gsl::not_null<::OwnerPtr<::ContainerRegistry>> const                           mContainerRegistry;
+    ::gsl::not_null<::Bedrock::UniqueOwnerPointer<::HitResultWrapper>>               mHitResultWrapper;
+    ::std::string                                                                    mImmersiveReaderString;
+    ::gsl::not_null<::OwnerPtr<::ILevelRandom>>                                      mLevelRandom;
+    ::Bedrock::NonOwnerPointer<::NetEventCallback>                                   mNetEventCallback;
+    bool const                                                                       mIsClientSide;
+    bool const                                                                       mIsTrialMode;
+    ::SubClientId                                                                    mSubClientId;
+    bool                                                                             mIsExporting;
+    bool                                                                             mDisablePlayerInteractions;
+    bool                                                                             mSimPaused;
+    ::std::unique_ptr<::TaskGroup>                                                   mMainThreadTaskGroup;
+    ::std::unique_ptr<::TaskGroup>                                                   mIOTaskGroup;
+    ::Scheduler&                                                                     mScheduler;
+    ::std::string                                                                    mLevelId;
+    ::std::unique_ptr<::TickingAreasManager>                                         mTickingAreasMgr;
+    ::gsl::not_null<::Bedrock::UniqueOwnerPointer<::TempEPtrManager>>                mTempEPtrManager;
+    ::std::unique_ptr<::PhotoItemSavedDataCollection>                                mPhotoItemSavedDataCollection;
+    bool                                                                             mTearingDown;
+    ::IMinecraftEventing&                                                            mEventing;
+    ::gsl::not_null<::Bedrock::UniqueOwnerPointer<::EventCoordinatorManager>>        mEventCoordinatorManager;
+    ::std::unique_ptr<::LevelSoundManager>                                           mLevelSoundManager;
+    ::Bedrock::NotNullNonOwnerPtr<::StructureManager>                                mStructureManager;
+    ::gsl::not_null<::Bedrock::UniqueOwnerPointer<::LevelChunkPerformanceTelemetry>> mLevelChunkPerformanceTelemetry;
+    ::std::unique_ptr<::LootTables>                                                  mLootTables;
+    ::BlockType const*                                                               mRegisteredBorderBlock;
+    ::gsl::not_null<::Bedrock::UniqueOwnerPointer<::JigsawStructureRegistry>>        mJigsawStructureRegistry;
+    ::gsl::not_null<::Bedrock::UniqueOwnerPointer<::StructureSpawnRegistry>>         mStructureSpawnRegistry;
+    ::gsl::not_null<::std::unique_ptr<::DimensionFactoryAndManager>>                 mDimensionFactoryAndManager;
+    ::WeakRef<::EntityContext>                                                       mLevelEntity;
+    ::Bedrock::NotNullNonOwnerPtr<::IEntityRegistryOwner>                            mEntityRegistryOwner;
+    ::OwnerPtr<::PauseManager>                                                       mPauseManager;
+    ::gsl::not_null<::OwnerPtr<::EntitySystemsManager>>                              mEntitySystemsManager;
+    ::std::unique_ptr<::FeatureRegistry>                                             mFeatureRegistry;
+    ::std::unique_ptr<::FeatureTypeFactory>                                          mFeatureTypeFactory;
+    ::ll::UntypedStorage<8, LL_PLATVAL_CA(64, 40)>                                   mLightTextureImageBuilderFactory;
+    ::gsl::not_null<::Bedrock::UniqueOwnerPointer<::EducationSettingsManager>>       mEducationSettingsManager;
+    ::std::unique_ptr<::PlayerCapabilities::ISharedController>                       mCapabilities;
+    ::std::unique_ptr<::BlockActorLevelListener>                                     mBlockActorLevelListener;
+    ::std::unique_ptr<::VanillaActorEventListenerManager>                            mVanillaActorEventListenerManager;
+    ::std::unique_ptr<::PositionTrackingDB::PositionTrackingDBClient>                mPositionTrackerDBClient;
+    bool                                                                             mClientSideChunkGenEnabled;
+    bool                                                                             mBlockNetworkIdsAreHashes;
+    ::std::unique_ptr<::BiomeManager>                                                mBiomeManager;
+    ::gsl::not_null<::Bedrock::UniqueOwnerPointer<::ActorGarbageCollector>>          mActorGarbageCollector;
+    ::gsl::not_null<::Bedrock::UniqueOwnerPointer<::ActorManager>>                   mActorManager;
+    ::Bedrock::PubSub::Subscription                                                  mOnRemoveActorEntityReferences;
+    ::gsl::not_null<::Bedrock::UniqueOwnerPointer<::AutonomousActorManager>>         mAutonomousActorManager;
+    ::gsl::not_null<::Bedrock::UniqueOwnerPointer<::ActorFetcher>>                   mActorFetcher;
+    ::gsl::not_null<::Bedrock::UniqueOwnerPointer<::GameplayUserManager>>            mGameplayUserManager;
+    ::Bedrock::PubSub::Subscription                                                  mOnGameplayUserAddedSubscription;
+    ::Bedrock::PubSub::Subscription                                                  mOnGameplayUserRemovedSubscription;
+    ::Bedrock::PubSub::Subscription                                         mOnAnyGameplayUsersRemovedSubscription;
+    ::std::unique_ptr<::Scoreboard>                                         mScoreboard;
+    ::std::shared_ptr<::MolangPackSettingsCache>                            mMolangPackSettingsCache;
+    ::gsl::not_null<::Bedrock::UniqueOwnerPointer<::ActorRuntimeIDManager>> mActorRuntimeIDManager;
+    ::Bedrock::UniqueOwnerPointer<::PlayerLocationReceiver>                 mPlayerLocationReceiver;
+    ::Bedrock::UniqueOwnerPointer<::PlayerLocationSender>                   mPlayerLocationSender;
+    ::gsl::not_null<::Bedrock::UniqueOwnerPointer<::PlayerListManager>>     mPlayerListManager;
+    ::gsl::not_null<::Bedrock::UniqueOwnerPointer<::PlayerTickManager>>     mPlayerTickManager;
+    ::gsl::not_null<::Bedrock::UniqueOwnerPointer<::ServerParticleManager>> mServerParticleManager;
+    ::gsl::not_null<::Bedrock::UniqueOwnerPointer<::ParticleProvider>>      mParticleProvider;
+    ::Bedrock::PubSub::Subscription                                         mOnSendServerLegacyParticleSubscription;
+    ::Bedrock::PubSub::Subscription                                         mOnAddTerrainParticleEffectSubscription;
+    ::Bedrock::PubSub::Subscription                                         mOnAddTerrainSlideEffectSubscription;
+    ::Bedrock::PubSub::Subscription mOnAddBreakingItemParticleEffectSubscription;
+    ::Bedrock::PubSub::Subscription mOnAddBiomeTintedParticleEffectSubscription;
+    ::gsl::not_null<::Bedrock::UniqueOwnerPointer<::ChunkTickRangeManager>>          mChunkTickRangeManager;
+    ::gsl::not_null<::Bedrock::UniqueOwnerPointer<::ChunkViewTrackerManager>>        mChunkViewTrackerManager;
+    ::Bedrock::UniqueOwnerPointer<::ActorEventBroadcaster> const                     mActorEventBroadcaster;
+    ::gsl::not_null<::OwnerPtr<::cereal::ReflectionCtx>>                             mCerealContext;
+    ::gsl::not_null<::Bedrock::UniqueOwnerPointer<::ActorFactory>>                   mActorFactory;
+    ::Bedrock::UniqueOwnerPointer<::LoadingScreenIdManager>                          mLoadingScreenIdManager;
+    ::gsl::not_null<::Bedrock::UniqueOwnerPointer<::PlayerDimensionTransferManager>> mPlayerDimensionTransferManager;
+    ::gsl::not_null<::Bedrock::UniqueOwnerPointer<::LevelCrashDumpManager>> const    mLevelCrashDumpManager;
+    ::gsl::not_null<::OwnerPtr<::UniqueIDManager>>                                   mUniqueIDManager;
+    ::Bedrock::PubSub::Subscription                                                  mOnPictureTakenSubscription;
+    ::gsl::not_null<::Bedrock::UniqueOwnerPointer<::PhotoManager>>                   mPhotoManager;
+    ::gsl::not_null<::Bedrock::UniqueOwnerPointer<::LevelEventManager>>              mLevelEventManager;
+    ::Bedrock::PubSub::Subscription                                                  mLevelEventDataSubscription;
+    ::Bedrock::PubSub::Subscription                                                  mLevelEventCompoundTagSubscription;
+    ::gsl::not_null<::Bedrock::UniqueOwnerPointer<::ChunkTickOffsetManager>>         mChunkTickOffsetManager;
+    ::gsl::not_null<::Bedrock::UniqueOwnerPointer<::PlayerMovementSettingsManager>>  mPlayerMovementSettingsManager;
+    ::gsl::not_null<::Bedrock::UniqueOwnerPointer<::PlayerAbilitiesManager>>         mPlayerAbilitiesManager;
+    ::gsl::not_null<::Bedrock::UniqueOwnerPointer<::PlayerPermissionsManager>>       mPlayerPermissionsManager;
+    ::gsl::not_null<::Bedrock::UniqueOwnerPointer<::PlayerPermissionsSynchroniser>>  mPlayerPermissionsSynchroniser;
+    ::gsl::not_null<::Bedrock::UniqueOwnerPointer<::LevelChunkEventManager>>         mLevelChunkEventManager;
+    ::Bedrock::PubSub::Subscription                                                  mOnChunkLoadedSubscription;
+    ::Bedrock::PubSub::Subscription                                                  mOnChunkReloadedSubscription;
+    ::Bedrock::PubSub::Subscription                                                  mOnChunkDiscardedSubscription;
+    ::gsl::not_null<::Bedrock::UniqueOwnerPointer<::ActorDimensionTransferManager>>  mActorDimensionTransferManager;
+    ::gsl::not_null<::Bedrock::UniqueOwnerPointer<::LevelBlockDestroyer>>            mLevelBlockDestroyer;
+    ::gsl::not_null<::Bedrock::UniqueOwnerPointer<::TickDeltaTimeManager>>           mTickDeltaTimeManager;
+    ::OwnerPtr<::LevelChunkSaveManager>                                              mLevelChunkSaveManager;
+    ::gsl::not_null<::OwnerPtr<::WeatherManager>>                                    mWeatherManager;
+    ::std::atomic<bool>                                                              mHandleLowMemoryOnTick;
+    ::Bedrock::PubSub::Subscription                                                  mLowMemorySubscription;
+    ::std::shared_ptr<::VoxelShapes::VoxelShapeRegistry>                             mShapeRegistry;
+    ::gsl::not_null<::OwnerPtr<::DensityFunctionRegistry>>                           mDensityFunctionRegistry;
     // NOLINTEND
-
-public:
-    // prevent constructor by default
-    Level& operator=(Level const&);
-    Level(Level const&);
-    Level();
 
 public:
     // virtual functions
@@ -510,7 +485,13 @@ public:
 
     virtual bool getDisablePlayerInteractions() const /*override*/;
 
+#if !defined(LL_PLAT_A)
+    virtual void setDisablePlayerInteractions(bool disable) /*override*/;
+#endif
+
+#if defined(LL_PLAT_A)
     virtual void setDisablePlayerInteractions(bool const disable) /*override*/;
+#endif
 
     virtual ::AutomationBehaviorTreeGroup& getAutomationBehaviorTreeGroup() const /*override*/;
 
@@ -546,17 +527,9 @@ public:
 
     virtual void addUser(::OwnerPtr<::EntityContext> userEntity) /*override*/;
 
-#ifdef LL_PLAT_S
-    virtual ::Actor* addDisplayEntity(::BlockSource&, ::OwnerPtr<::EntityContext>) /*override*/;
-#else // LL_PLAT_C
     virtual ::Actor* addDisplayEntity(::BlockSource& region, ::OwnerPtr<::EntityContext> entity) /*override*/;
-#endif
 
-#ifdef LL_PLAT_S
-    virtual void removeDisplayEntity(::WeakEntityRef) /*override*/;
-#else // LL_PLAT_C
     virtual void removeDisplayEntity(::WeakEntityRef entity) /*override*/;
-#endif
 
     virtual ::Bedrock::NonOwnerPointer<::DisplayActorManager> getDisplayActorManager() /*override*/;
 
@@ -596,9 +569,15 @@ public:
 
     virtual ::Player* getPlayer(::mce::UUID const& uuid) const /*override*/;
 
+#if defined(LL_PLAT_A)
+    virtual ::Player* getPlayerByXuid(::std::string const& xuid) const /*override*/;
+#endif
+
     virtual ::Player* getPlayer(::ActorUniqueID entityID) const /*override*/;
 
+#if !defined(LL_PLAT_A)
     virtual ::Player* getPlayerByXuid(::std::string const& xuid) const /*override*/;
+#endif
 
     virtual ::Player* getPlatformPlayer(::std::string const& platformOnlineId) const /*override*/;
 
@@ -862,12 +841,19 @@ public:
         bool                                   isGlobal
     ) /*override*/;
 
+#if !defined(LL_PLAT_A)
+    virtual void
+    playSound(::SharedTypes::Legacy::LevelSoundEvent type, ::Vec3 const& pos, float volume, float pitch) /*override*/;
+#endif
+
+#if defined(LL_PLAT_A)
     virtual void playSound(
         ::SharedTypes::Legacy::LevelSoundEvent type,
         ::Vec3 const&                          pos,
         float const                            volume,
         float const                            pitch
     ) /*override*/;
+#endif
 
     virtual void playSound(::PlaySoundOptions const& options) /*override*/;
 
@@ -1151,17 +1137,41 @@ public:
 
     virtual ::SavedDataStorage& getSavedData() /*override*/;
 
+#if !defined(LL_PLAT_A)
+    virtual ::MapItemSavedData* getMapSavedData(::ActorUniqueID uuid) /*override*/;
+#endif
+
+#if defined(LL_PLAT_A)
     virtual ::MapItemSavedData* getMapSavedData(::ActorUniqueID const uuid) /*override*/;
+#endif
 
     virtual ::MapItemSavedData* getMapSavedData(::CompoundTag const& instance) /*override*/;
 
     virtual ::MapItemSavedData* getMapSavedData(::CompoundTag const* instance) /*override*/;
 
+#if !defined(LL_PLAT_A)
+    virtual void requestMapInfo(::ActorUniqueID uuid, bool forceUpdate) /*override*/;
+#endif
+
+#if defined(LL_PLAT_A)
     virtual void requestMapInfo(::ActorUniqueID const uuid, bool forceUpdate) /*override*/;
+#endif
 
+#if !defined(LL_PLAT_A)
+    virtual ::ActorUniqueID expandMapByID(::ActorUniqueID uuid, bool wasInit) /*override*/;
+#endif
+
+#if defined(LL_PLAT_A)
     virtual ::ActorUniqueID expandMapByID(::ActorUniqueID const uuid, bool wasInit) /*override*/;
+#endif
 
+#if !defined(LL_PLAT_A)
+    virtual bool copyAndLockMap(::ActorUniqueID originalMapUuid, ::ActorUniqueID newMapUuid) /*override*/;
+#endif
+
+#if defined(LL_PLAT_A)
     virtual bool copyAndLockMap(::ActorUniqueID const originalMapUuid, ::ActorUniqueID const newMapUuid) /*override*/;
+#endif
 
     virtual ::MapItemSavedData& createMapSavedData(
         ::ActorUniqueID const& uuid,
@@ -1226,12 +1236,23 @@ public:
     virtual ::Bedrock::NonOwnerPointer<::VolumeEntityManagerServer> tryGetVolumeEntityManagerServer() const
         /*override*/;
 
+#if !defined(LL_PLAT_A)
+    virtual void runCommand(
+        ::HashedString const& commandStr,
+        ::CommandOrigin&      origin,
+        ::CommandOriginSystem originSystem,
+        ::CurrentCmdVersion   commandVersion
+    ) /*override*/;
+#endif
+
+#if defined(LL_PLAT_A)
     virtual void runCommand(
         ::HashedString const&     commandStr,
         ::CommandOrigin&          origin,
         ::CommandOriginSystem     originSystem,
         ::CurrentCmdVersion const commandVersion
     ) /*override*/;
+#endif
 
     virtual void
     runCommand(::Command& command, ::CommandOrigin& origin, ::CommandOriginSystem originSystem) /*override*/;
@@ -1468,6 +1489,20 @@ public:
     // NOLINTBEGIN
     MCNAPI explicit Level(::LevelArguments&& args);
 
+#if defined(LL_PLAT_A)
+    MCNAPI ::Bedrock::NotNullNonOwnerPtr<::ActorGarbageCollector> _getActorGarbageCollector();
+
+    MCNAPI ::GameplayUserManager& _getGameplayUserManager();
+
+    MCNAPI ::ILevelChunkEventManagerConnector& _getLevelChunkEventManagerConnector();
+
+    MCNAPI ::LevelStorageManager* _getLevelStorageManager();
+
+    MCNAPI ::IPlayerDimensionTransferConnector& _getPlayerDimensionTransferConnector();
+
+    MCNAPI ::PlayerListManager& _getPlayerListManager();
+#endif
+
     MCNAPI void _onAddBreakingItemParticleEffect(
         ::Vec3 const&                     pos,
         ::BreakingItemParticleData const& data,
@@ -1523,9 +1558,35 @@ public:
     MCNAPI ::Bedrock::Result<::Actor*, ::ActorValidationError>
     addEntityWithError(::BlockSource& region, ::OwnerPtr<::EntityContext> entity);
 
+#if defined(LL_PLAT_A)
+    MCNAPI bool canChangeDimension(::Actor& actor, ::DimensionType toId);
+#endif
+
     MCNAPI void earlyShutdownMainthread();
 
+#if defined(LL_PLAT_A)
+    MCNAPI ::Bedrock::NotNullNonOwnerPtr<::ActorManager> getActorManager();
+
+    MCNAPI ::AutonomousActorManager const& getAutonomousActorManager() const;
+
+    MCNAPI ::Bedrock::NotNullNonOwnerPtr<::EventCoordinatorManager> getEventCoordinatorManager();
+
+    MCNAPI ::LinkedAssetValidator& getLinkedAssetValidator();
+
+    MCNAPI ::NpcDialogueStorage* getNpcDialogueStorage();
+
+    MCNAPI ::NpcEventCoordinator& getNpcEventCoordinator();
+
+    MCNAPI ::ParticleProvider& getParticleProvider();
+
+    MCNAPI ::PhotoItemSavedDataCollection& getPhotoItemSavedDataCollection();
+#endif
+
     MCNAPI ::ServerLevelEventCoordinator& getServerLevelEventCoordinator();
+
+#if defined(LL_PLAT_A)
+    MCNAPI double getTickDeltaTime() const;
+#endif
 
     MCNAPI ::NodeType isFree(
         ::NavigationComponent& navigation,
@@ -1538,7 +1599,23 @@ public:
 
     MCNAPI void loadShapeRegistry();
 
+#if defined(LL_PLAT_A)
+    MCNAPI void setMolangPackSettingsCache(::std::shared_ptr<::MolangPackSettingsCache> molangPackSettingsCache);
+#endif
+
     MCNAPI void setPerformanceTelemetryPeriodicCallback(::std::function<void()> callback);
+
+#if defined(LL_PLAT_A)
+    MCNAPI void transferActorToOwnedEntityLimbo(::Player const& player, ::Actor& actor);
+#endif
+    // NOLINTEND
+
+public:
+    // prevent constructor by default
+    // NOLINTBEGIN
+    Level& operator=(Level const&);
+    Level();
+    Level(Level const&);
     // NOLINTEND
 
 public:
@@ -1550,25 +1627,36 @@ public:
         ::IMinecraftEventing&                         eventing
     );
 
+#if defined(LL_PLAT_A)
+    MCNAPI static ::LevelSeed64 createLevelSeed64();
+
+    MCNAPI static uint createRandomSeed();
+
+    MCNAPI static ::std::string createUniqueLevelID(int modifier);
+
+    MCNAPI static bool isUsableLevel(::ILevel const& level);
+#endif
+
     MCNAPI static ::LevelSeed64 parseLevelSeed64(::std::string const& seedString);
     // NOLINTEND
 
 public:
     // constructor thunks
     // NOLINTBEGIN
-    MCNAPI void* $ctor(::LevelArguments&& args);
+    MCNAPI void* $constructor(::LevelArguments&& args);
     // NOLINTEND
 
 public:
     // destructor thunk
     // NOLINTBEGIN
-    MCAPI void $dtor();
+    LL_PLATVAL_CA(MCAPI, MCNAPI) void $destructor();
     // NOLINTEND
 
 public:
     // virtual function thunks
     // NOLINTBEGIN
-    MCAPI bool $initialize(
+    LL_PLATVAL_AS(MCNAPI, MCAPI)
+    bool $initialize(
         ::std::string const&   levelName,
         ::LevelSettings const& levelSettings,
         ::Experiments const&   experiments,
@@ -1583,11 +1671,11 @@ public:
 
     MCNAPI bool $isLeaveGameDone();
 
-    MCAPI bool $isDimensionTypeActive(::DimensionType dimensionType) const;
+    LL_PLATVAL_CA(MCAPI, MCNAPI) bool $isDimensionTypeActive(::DimensionType dimensionType) const;
 
-    MCAPI ::WeakRef<::Dimension> $getOrCreateDimension(::DimensionType dimensionType);
+    LL_PLATVAL_CA(MCAPI, MCNAPI)::WeakRef<::Dimension> $getOrCreateDimension(::DimensionType dimensionType);
 
-    MCAPI ::WeakRef<::Dimension> $getDimension(::DimensionType id) const;
+    LL_PLATVAL_CA(MCAPI, MCNAPI)::WeakRef<::Dimension> $getDimension(::DimensionType id) const;
 
     MCNAPI ::PlayerSpawnDimensionResolution $resolvePlayerSpawnDimension(::CompoundTag const* playerTag) const;
 
@@ -1601,12 +1689,13 @@ public:
 
     MCNAPI ::PortalForcer& $getPortalForcer();
 
-    MCAPI void $requestPlayerChangeDimension(::Player& player, ::ChangeDimensionRequest&& changeRequest);
+    LL_PLATVAL_CA(MCAPI, MCNAPI)
+    void $requestPlayerChangeDimension(::Player& player, ::ChangeDimensionRequest&& changeRequest);
 
     MCNAPI ::Bedrock::NotNullNonOwnerPtr<::PlayerDimensionTransferManager> $getPlayerDimensionTransferManager();
 
-    MCAPI void
-    $entityChangeDimension(::Actor& entity, ::ActorDimensionTransferRequest const& actorDimensionTransferRequest);
+    LL_PLATVAL_CA(MCAPI, MCNAPI)
+    void $entityChangeDimension(::Actor& entity, ::ActorDimensionTransferRequest const& actorDimensionTransferRequest);
 
     MCNAPI ::Bedrock::NotNullNonOwnerPtr<::ActorDimensionTransferManager> $getActorDimensionTransferManager();
 
@@ -1634,7 +1723,13 @@ public:
 
     MCNAPI bool $getDisablePlayerInteractions() const;
 
+#if !defined(LL_PLAT_A)
+    MCNAPI void $setDisablePlayerInteractions(bool disable);
+#endif
+
+#if defined(LL_PLAT_A)
     MCNAPI void $setDisablePlayerInteractions(bool const disable);
+#endif
 
     MCNAPI ::AutomationBehaviorTreeGroup& $getAutomationBehaviorTreeGroup() const;
 
@@ -1652,7 +1747,7 @@ public:
 
     MCNAPI void $setMsaGamertagsOnly(bool msaGamertagsOnly);
 
-    MCAPI ::Actor* $addEntity(::BlockSource& region, ::OwnerPtr<::EntityContext> entity);
+    LL_PLATVAL_CA(MCAPI, MCNAPI)::Actor* $addEntity(::BlockSource& region, ::OwnerPtr<::EntityContext> entity);
 
     MCNAPI ::Actor* $putEntity(
         ::BlockSource&              region,
@@ -1669,17 +1764,9 @@ public:
 
     MCNAPI void $addUser(::OwnerPtr<::EntityContext> userEntity);
 
-#ifdef LL_PLAT_S
-    MCNAPI ::Actor* $addDisplayEntity(::BlockSource&, ::OwnerPtr<::EntityContext>);
-#else // LL_PLAT_C
     MCNAPI ::Actor* $addDisplayEntity(::BlockSource& region, ::OwnerPtr<::EntityContext> entity);
-#endif
 
-#ifdef LL_PLAT_S
-    MCNAPI void $removeDisplayEntity(::WeakEntityRef);
-#else // LL_PLAT_C
     MCNAPI void $removeDisplayEntity(::WeakEntityRef entity);
-#endif
 
     MCNAPI ::Bedrock::NonOwnerPointer<::DisplayActorManager> $getDisplayActorManager();
 
@@ -1717,11 +1804,17 @@ public:
 
     MCNAPI ::Player* $getPlayer(::std::string const& name) const;
 
-    MCAPI ::Player* $getPlayer(::mce::UUID const& uuid) const;
+    LL_PLATVAL_CA(MCAPI, MCNAPI)::Player* $getPlayer(::mce::UUID const& uuid) const;
+
+#if defined(LL_PLAT_A)
+    MCNAPI ::Player* $getPlayerByXuid(::std::string const& xuid) const;
+#endif
 
     MCNAPI ::Player* $getPlayer(::ActorUniqueID entityID) const;
 
+#if !defined(LL_PLAT_A)
     MCNAPI ::Player* $getPlayerByXuid(::std::string const& xuid) const;
+#endif
 
     MCNAPI ::Player* $getPlatformPlayer(::std::string const& platformOnlineId) const;
 
@@ -1819,15 +1912,16 @@ public:
 
     MCNAPI void $removeListener(::LevelListener& listener);
 
-    MCAPI void $tickEntities();
+    LL_PLATVAL_CA(MCAPI, MCNAPI) void $tickEntities();
 
-    MCAPI void $tickEntitySystems();
+    LL_PLATVAL_CA(MCAPI, MCNAPI) void $tickEntitySystems();
 
     MCNAPI void $onPlayerDeath(::Player& player, ::ActorDamageSource const& source);
 
-    MCAPI void $tick();
+    LL_PLATVAL_CA(MCAPI, MCNAPI) void $tick();
 
-    MCAPI bool $explode(
+    LL_PLATVAL_CA(MCAPI, MCNAPI)
+    bool $explode(
         ::BlockSource& region,
         ::Actor*       source,
         ::Vec3 const&  pos,
@@ -1838,7 +1932,7 @@ public:
         bool           allowUnderwater
     );
 
-    MCAPI bool $explode(::Explosion& explosion);
+    LL_PLATVAL_CA(MCAPI, MCNAPI) bool $explode(::Explosion& explosion);
 
     MCNAPI void $denyEffect(::BlockSource& region, ::Vec3 const& pos);
 
@@ -1964,7 +2058,8 @@ public:
     MCNAPI void
     $addTickingAreaList(::DimensionType dimensionId, ::std::shared_ptr<::TickingAreaList> const& tickingAreas);
 
-    MCAPI void $playSound(
+    LL_PLATVAL_CA(MCAPI, MCNAPI)
+    void $playSound(
         ::SharedTypes::Legacy::LevelSoundEvent type,
         ::Vec3 const&                          pos,
         int                                    data,
@@ -1972,12 +2067,19 @@ public:
         bool                                   isGlobal
     );
 
-    MCAPI void
+#if !defined(LL_PLAT_A)
+    MCAPI void $playSound(::SharedTypes::Legacy::LevelSoundEvent type, ::Vec3 const& pos, float volume, float pitch);
+#endif
+
+#if defined(LL_PLAT_A)
+    MCNAPI void
     $playSound(::SharedTypes::Legacy::LevelSoundEvent type, ::Vec3 const& pos, float const volume, float const pitch);
+#endif
 
     MCNAPI void $playSound(::PlaySoundOptions const& options);
 
-    MCAPI void $playSound(
+    LL_PLATVAL_CA(MCAPI, MCNAPI)
+    void $playSound(
         ::IConstBlockSource const&             region,
         ::SharedTypes::Legacy::LevelSoundEvent type,
         ::Vec3 const&                          pos,
@@ -1986,7 +2088,8 @@ public:
         bool                                   isGlobal
     );
 
-    MCAPI void $playSound(
+    LL_PLATVAL_CA(MCAPI, MCNAPI)
+    void $playSound(
         ::DimensionType                        dimension,
         ::SharedTypes::Legacy::LevelSoundEvent type,
         ::Vec3 const&                          pos,
@@ -2093,7 +2196,7 @@ public:
 
     MCNAPI void $onChunkReload(::Bounds const& bound);
 
-    MCAPI int $getActivePlayerCount() const;
+    LL_PLATVAL_CA(MCAPI, MCNAPI) int $getActivePlayerCount() const;
 
     MCNAPI int $getActiveUsersCount() const;
 
@@ -2162,7 +2265,8 @@ public:
 
     MCNAPI ::Bedrock::NotNullNonOwnerPtr<::TempEPtrManager> $getTempEPtrManager();
 
-    MCAPI bool $destroyBlock(
+    LL_PLATVAL_CA(MCAPI, MCNAPI)
+    bool $destroyBlock(
         ::BlockSource&              region,
         ::BlockPos const&           pos,
         bool                        dropResources,
@@ -2178,7 +2282,7 @@ public:
 
     MCNAPI void $sendServerLegacyParticle(::ParticleType id, ::Vec3 const& pos, ::Vec3 const& dir, int data);
 
-    MCAPI ::Particle* $addParticle(
+    LL_PLATVAL_CA(MCAPI, MCNAPI)::Particle* $addParticle(
         ::ParticleType       id,
         ::Vec3 const&        pos,
         ::Vec3 const&        dir,
@@ -2192,7 +2296,8 @@ public:
 
     MCNAPI ::Bedrock::NotNullNonOwnerPtr<::ServerParticleManager> $getServerParticleManager();
 
-    MCAPI void $addParticleEffect(
+    LL_PLATVAL_CA(MCAPI, MCNAPI)
+    void $addParticleEffect(
         ::HashedString const&      effect,
         ::Vec3 const&              emitterPosition,
         ::MolangVariableMap const& molangVariables
@@ -2237,8 +2342,9 @@ public:
 
     MCNAPI ::std::vector<::ChunkPos> const& $getClientTickingOffsets() const;
 
-    MCAPI ::std::vector<::ChunkPos>
-    $getSortedPositionsFromClientOffsets(::std::vector<::ChunkPos> const& centers) const;
+    LL_PLATVAL_CA(MCAPI, MCNAPI)::std::vector<::ChunkPos> $getSortedPositionsFromClientOffsets(
+        ::std::vector<::ChunkPos> const& centers
+    ) const;
 
     MCNAPI ::Bedrock::NotNullNonOwnerPtr<::ChunkTickOffsetManager const> $getChunkTickOffsetManager() const;
 
@@ -2248,17 +2354,41 @@ public:
 
     MCNAPI ::SavedDataStorage& $getSavedData();
 
+#if !defined(LL_PLAT_A)
+    MCNAPI ::MapItemSavedData* $getMapSavedData(::ActorUniqueID uuid);
+#endif
+
+#if defined(LL_PLAT_A)
     MCNAPI ::MapItemSavedData* $getMapSavedData(::ActorUniqueID const uuid);
+#endif
 
     MCNAPI ::MapItemSavedData* $getMapSavedData(::CompoundTag const& instance);
 
     MCNAPI ::MapItemSavedData* $getMapSavedData(::CompoundTag const* instance);
 
+#if !defined(LL_PLAT_A)
+    MCNAPI void $requestMapInfo(::ActorUniqueID uuid, bool forceUpdate);
+#endif
+
+#if defined(LL_PLAT_A)
     MCNAPI void $requestMapInfo(::ActorUniqueID const uuid, bool forceUpdate);
+#endif
 
+#if !defined(LL_PLAT_A)
+    MCNAPI ::ActorUniqueID $expandMapByID(::ActorUniqueID uuid, bool wasInit);
+#endif
+
+#if defined(LL_PLAT_A)
     MCNAPI ::ActorUniqueID $expandMapByID(::ActorUniqueID const uuid, bool wasInit);
+#endif
 
+#if !defined(LL_PLAT_A)
+    MCNAPI bool $copyAndLockMap(::ActorUniqueID originalMapUuid, ::ActorUniqueID newMapUuid);
+#endif
+
+#if defined(LL_PLAT_A)
     MCNAPI bool $copyAndLockMap(::ActorUniqueID const originalMapUuid, ::ActorUniqueID const newMapUuid);
+#endif
 
     MCNAPI ::MapItemSavedData& $createMapSavedData(
         ::ActorUniqueID const& uuid,
@@ -2322,12 +2452,23 @@ public:
 
     MCNAPI ::Bedrock::NonOwnerPointer<::VolumeEntityManagerServer> $tryGetVolumeEntityManagerServer() const;
 
+#if !defined(LL_PLAT_A)
+    MCNAPI void $runCommand(
+        ::HashedString const& commandStr,
+        ::CommandOrigin&      origin,
+        ::CommandOriginSystem originSystem,
+        ::CurrentCmdVersion   commandVersion
+    );
+#endif
+
+#if defined(LL_PLAT_A)
     MCNAPI void $runCommand(
         ::HashedString const&     commandStr,
         ::CommandOrigin&          origin,
         ::CommandOriginSystem     originSystem,
         ::CurrentCmdVersion const commandVersion
     );
+#endif
 
     MCNAPI void $runCommand(::Command& command, ::CommandOrigin& origin, ::CommandOriginSystem originSystem);
 
@@ -2366,13 +2507,13 @@ public:
 
     MCNAPI ::std::weak_ptr<::ISubChunkLighter> $getSubChunkLighter() const;
 
-    MCAPI void $loadBlockDefinitionGroup(::Experiments const& experiments);
+    LL_PLATVAL_CA(MCAPI, MCNAPI) void $loadBlockDefinitionGroup(::Experiments const& experiments);
 
     MCNAPI void $initializeBlockDefinitionGroup();
 
     MCNAPI ::Bedrock::NonOwnerPointer<::IUnknownBlockTypeRegistry> $getUnknownBlockTypeRegistry();
 
-    MCAPI bool $isClientSideGenerationEnabled();
+    LL_PLATVAL_CA(MCAPI, MCNAPI) bool $isClientSideGenerationEnabled();
 
     MCNAPI bool $blockNetworkIdsAreHashes();
 
@@ -2494,7 +2635,8 @@ public:
 
     MCNAPI ::LootTables& $getLootTables();
 
-    MCAPI void $updateWeather(float rainLevel, int rainTime, float lightningLevel, int lightningTime);
+    LL_PLATVAL_CA(MCAPI, MCNAPI)
+    void $updateWeather(float rainLevel, int rainTime, float lightningLevel, int lightningTime);
 
     MCNAPI int $getNetherScale() const;
 
@@ -2553,7 +2695,17 @@ public:
     MCNAPI ::cereal::ReflectionCtx& $_cerealContext();
 
     MCNAPI void $_onLowMemory();
+    // NOLINTEND
 
+public:
+    // vftables
+    // NOLINTBEGIN
+#if defined(LL_PLAT_A)
+    MCNAPI static void** $vftable();
 
+    MCNAPI static void** $vftableForBlockSourceListener();
+
+    MCNAPI static void** $vftableForIWorldRegistriesProvider();
+#endif
     // NOLINTEND
 };

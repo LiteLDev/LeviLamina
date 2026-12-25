@@ -17,14 +17,10 @@ class SunsettingScreenController : public ::MainMenuScreenController {
 public:
     // member variables
     // NOLINTBEGIN
-    ::ll::TypedStorage<8, 32, ::std::string>                   mTitleText;
-    ::ll::TypedStorage<1, 1, bool>                             mDirty;
-    ::ll::TypedStorage<8, 16, ::Bedrock::PubSub::Subscription> mSunsetOptionSubscription;
+    ::std::string                   mTitleText;
+    bool                            mDirty;
+    ::Bedrock::PubSub::Subscription mSunsetOptionSubscription;
     // NOLINTEND
-
-public:
-    // prevent constructor by default
-    SunsettingScreenController();
 
 public:
     // virtual functions
@@ -36,6 +32,8 @@ public:
     virtual void onOpen() /*override*/;
 
     virtual ::ui::DirtyFlag tick() /*override*/;
+
+    virtual ~SunsettingScreenController() /*override*/ = default;
     // NOLINTEND
 
 public:
@@ -45,9 +43,23 @@ public:
     // NOLINTEND
 
 public:
+    // prevent constructor by default
+    // NOLINTBEGIN
+    SunsettingScreenController();
+    // NOLINTEND
+
+public:
     // constructor thunks
     // NOLINTBEGIN
-    MCNAPI void* $ctor(::std::shared_ptr<::MainMenuScreenModel> model, ::std::string& title);
+    MCNAPI void* $constructor(::std::shared_ptr<::MainMenuScreenModel> model, ::std::string& title);
+    // NOLINTEND
+
+public:
+    // destructor thunk
+    // NOLINTBEGIN
+#if defined(LL_PLAT_A)
+    MCNAPI void $destructor();
+#endif
     // NOLINTEND
 
 public:
@@ -65,8 +77,14 @@ public:
 public:
     // vftables
     // NOLINTBEGIN
-    MCNAPI static void** $vftableForScreenController();
-
     MCNAPI static void** $vftableForEnableNonOwnerReferences();
+
+#if defined(LL_PLAT_C)
+    MCNAPI static void** $vftableForScreenController();
+#endif
+
+#if defined(LL_PLAT_A)
+    MCNAPI static void** $vftable();
+#endif
     // NOLINTEND
 };

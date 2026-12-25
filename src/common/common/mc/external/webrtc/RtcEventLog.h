@@ -13,24 +13,24 @@ namespace webrtc {
 class RtcEventLog {
 public:
     // RtcEventLog inner types define
+#if !defined(LL_PLAT_A)
     enum class EncodingType : int {
         Legacy    = 0,
         NewFormat = 1,
         ProtoFree = 2,
     };
-
-    enum : int64 {
-        KImmediateOutput = 0,
-    };
-
-    enum : uint64 {
-        KUnlimitedOutput = 0,
-    };
+#endif
 
 public:
     // virtual functions
     // NOLINTBEGIN
+#if !defined(LL_PLAT_A)
     virtual ~RtcEventLog() = default;
+#endif
+
+#if defined(LL_PLAT_A)
+    virtual ~RtcEventLog();
+#endif
 
     virtual bool StartLogging(::std::unique_ptr<::webrtc::RtcEventLogOutput>, int64) = 0;
 
@@ -42,11 +42,17 @@ public:
     // NOLINTEND
 
 public:
+    // destructor thunk
+    // NOLINTBEGIN
+#if defined(LL_PLAT_A)
+    MCNAPI void $destructor();
+#endif
+    // NOLINTEND
+
+public:
     // virtual function thunks
     // NOLINTBEGIN
     MCNAPI void $StopLogging(::std::function<void()> callback);
-
-
     // NOLINTEND
 };
 

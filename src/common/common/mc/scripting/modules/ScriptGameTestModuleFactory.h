@@ -17,14 +17,14 @@ class ScriptGameTestModuleFactory : public ::Scripting::GenericModuleBindingFact
 public:
     // member variables
     // NOLINTBEGIN
-    ::ll::UntypedStorage<8, 8> mUnkc40654;
+    ::ll::UntypedStorage<8, 8> mUnk388ff2;
     // NOLINTEND
 
 public:
-    // prevent constructor by default
-    ScriptGameTestModuleFactory& operator=(ScriptGameTestModuleFactory const&);
-    ScriptGameTestModuleFactory(ScriptGameTestModuleFactory const&);
-    ScriptGameTestModuleFactory();
+    // virtual functions
+    // NOLINTBEGIN
+    virtual ~ScriptGameTestModuleFactory() /*override*/ = default;
+    // NOLINTEND
 
 public:
     // member functions
@@ -41,9 +41,27 @@ public:
     // NOLINTEND
 
 public:
+    // prevent constructor by default
+    // NOLINTBEGIN
+    ScriptGameTestModuleFactory& operator=(ScriptGameTestModuleFactory const&);
+    ScriptGameTestModuleFactory();
+    ScriptGameTestModuleFactory(ScriptGameTestModuleFactory const&);
+    // NOLINTEND
+
+public:
+    // static functions
+    // NOLINTBEGIN
+#if defined(LL_PLAT_A)
+    MCNAPI static ::mce::UUID getModuleUUID();
+#endif
+    // NOLINTEND
+
+public:
     // static variables
     // NOLINTBEGIN
+#if !defined(LL_PLAT_A)
     MCNAPI static char const*& ModuleName();
+#endif
 
     MCNAPI static ::mce::UUID& ModuleUUID();
     // NOLINTEND
@@ -51,7 +69,7 @@ public:
 public:
     // constructor thunks
     // NOLINTBEGIN
-    MCNAPI void* $ctor(::gametest::GameTestRegistry& gameTestRegistry);
+    MCNAPI void* $constructor(::gametest::GameTestRegistry& gameTestRegistry);
     // NOLINTEND
 
 public:

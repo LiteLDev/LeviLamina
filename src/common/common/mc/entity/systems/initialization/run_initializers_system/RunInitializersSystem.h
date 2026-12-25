@@ -9,6 +9,7 @@ struct TickingSystemWithInfo;
 // clang-format on
 
 namespace RunInitializersSystem {
+
 // functions
 // NOLINTBEGIN
 MCNAPI ::TickingSystemWithInfo create(::EntitySystems& systems);

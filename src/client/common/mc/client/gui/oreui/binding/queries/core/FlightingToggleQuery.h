@@ -6,6 +6,8 @@
 #include "mc/client/gui/oreui/binding/QueryBase.h"
 #include "mc/client/gui/oreui/binding/properties/Property.h"
 #include "mc/deps/core/minecraft/threading/EnableFIFOQueueForMainThread.h"
+#include "mc/deps/core/minecraft/threading/EnableQueueForMainThread.h"
+#include "mc/deps/core/threading/EnableQueueForThread.h"
 #include "mc/deps/core/utility/pub_sub/Subscription.h"
 
 // auto generated forward declare list
@@ -20,13 +22,15 @@ class FlightingToggleQuery : public ::OreUI::QueryBase<::OreUI::FlightingToggleQ
 public:
     // member variables
     // NOLINTBEGIN
-    ::ll::TypedStorage<8, 16, ::Bedrock::PubSub::Subscription> mToken;
-    ::ll::TypedStorage<8, 176, ::OreUI::Property<bool, bool>>  mEnabled;
+    ::Bedrock::PubSub::Subscription mToken;
+    ::OreUI::Property<bool, bool>   mEnabled;
     // NOLINTEND
 
 public:
-    // prevent constructor by default
-    FlightingToggleQuery();
+    // virtual functions
+    // NOLINTBEGIN
+    virtual ~FlightingToggleQuery() /*override*/ = default;
+    // NOLINTEND
 
 public:
     // member functions
@@ -35,9 +39,35 @@ public:
     // NOLINTEND
 
 public:
+    // prevent constructor by default
+    // NOLINTBEGIN
+    FlightingToggleQuery();
+    // NOLINTEND
+
+public:
     // constructor thunks
     // NOLINTBEGIN
-    MCNAPI void* $ctor(::OreUI::GameDependencies const& game, ::std::string const& tag);
+    MCNAPI void* $constructor(::OreUI::GameDependencies const& game, ::std::string const& tag);
+    // NOLINTEND
+
+public:
+    // destructor thunk
+    // NOLINTBEGIN
+#if defined(LL_PLAT_A)
+    MCNAPI void $destructor();
+#endif
+    // NOLINTEND
+
+public:
+    // vftables
+    // NOLINTBEGIN
+#if defined(LL_PLAT_A)
+    MCNAPI static void** $vftable();
+
+    MCNAPI static void** $vftableForEnableFIFOQueueForMainThread();
+
+    MCNAPI static void** $vftableForPropertyObject();
+#endif
     // NOLINTEND
 };
 

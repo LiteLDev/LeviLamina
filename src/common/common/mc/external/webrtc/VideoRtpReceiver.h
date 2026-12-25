@@ -7,7 +7,6 @@
 #include "mc/external/webrtc/MediaType.h"
 #include "mc/external/webrtc/RtpReceiverInternal.h"
 #include "mc/external/webrtc/VideoRtpTrackSource.h"
-#include "mc/external/webrtc/scoped_refptr.h"
 
 // auto generated forward declare list
 // clang-format off
@@ -20,7 +19,14 @@ namespace webrtc { class MediaStreamTrackInterface; }
 namespace webrtc { class RtpReceiverObserverInterface; }
 namespace webrtc { class RtpSource; }
 namespace webrtc { class Thread; }
+#if defined(LL_PLAT_A)
+namespace webrtc { class VideoFrame; }
+#endif
 namespace webrtc { struct RtpParameters; }
+#if defined(LL_PLAT_A)
+namespace webrtc { template <typename T0> class VideoSinkInterface; }
+#endif
+namespace webrtc { template <typename T0> class scoped_refptr; }
 // clang-format on
 
 namespace webrtc {
@@ -37,23 +43,31 @@ public:
     public:
         // member variables
         // NOLINTBEGIN
-        ::ll::UntypedStorage<8, 8> mUnk8f0419;
+        ::ll::UntypedStorage<8, 8> mUnk805d84;
         // NOLINTEND
-
-    public:
-        // prevent constructor by default
-        SourceCallback& operator=(SourceCallback const&);
-        SourceCallback(SourceCallback const&);
-        SourceCallback();
 
     public:
         // virtual functions
         // NOLINTBEGIN
-        virtual ~SourceCallback() /*override*/ = default;
+        virtual ~SourceCallback() /*override*/;
 
         virtual void OnGenerateKeyFrame() /*override*/;
 
         virtual void OnEncodedSinkEnabled(bool enable) /*override*/;
+        // NOLINTEND
+
+    public:
+        // special member functions without symbols
+        // NOLINTBEGIN
+        explicit SourceCallback(::webrtc::VideoRtpReceiver*);
+        // NOLINTEND
+
+    public:
+        // prevent constructor by default
+        // NOLINTBEGIN
+        SourceCallback& operator=(SourceCallback const&);
+        SourceCallback();
+        SourceCallback(SourceCallback const&);
         // NOLINTEND
 
     public:
@@ -62,8 +76,6 @@ public:
         MCNAPI void $OnGenerateKeyFrame();
 
         MCNAPI void $OnEncodedSinkEnabled(bool enable);
-
-
         // NOLINTEND
 
     public:
@@ -76,31 +88,31 @@ public:
 public:
     // member variables
     // NOLINTBEGIN
-    ::ll::UntypedStorage<8, 16> mUnkcde5a1;
-    ::ll::UntypedStorage<1, 1>  mUnk6ff6a3;
-    ::ll::UntypedStorage<8, 8>  mUnk77fe96;
-    ::ll::UntypedStorage<8, 32> mUnk59c068;
-    ::ll::UntypedStorage<8, 8>  mUnke22259;
-    ::ll::UntypedStorage<4, 8>  mUnk9acaf6;
-    ::ll::UntypedStorage<8, 8>  mUnk440670;
-    ::ll::UntypedStorage<8, 8>  mUnk8c5c73;
-    ::ll::UntypedStorage<8, 24> mUnk39efd1;
-    ::ll::UntypedStorage<8, 8>  mUnkb0dc91;
-    ::ll::UntypedStorage<1, 1>  mUnk195eca;
-    ::ll::UntypedStorage<4, 4>  mUnkc3d1fa;
-    ::ll::UntypedStorage<8, 8>  mUnkd0d634;
-    ::ll::UntypedStorage<8, 8>  mUnkac204d;
-    ::ll::UntypedStorage<8, 8>  mUnk708183;
-    ::ll::UntypedStorage<8, 24> mUnk450de9;
-    ::ll::UntypedStorage<1, 1>  mUnk7d9c00;
-    ::ll::UntypedStorage<1, 1>  mUnkdd0d2d;
+    ::ll::UntypedStorage<8, 16> mUnk40a047;
+#if !defined(LL_PLAT_A)
+    ::ll::UntypedStorage<1, 1> mUnk9f954a;
+#endif
+#if defined(LL_PLAT_A)
+    LL_NO_UNIQUE_ADDRESS struct {
+    } mUnk9f954a;
+#endif
+    ::ll::UntypedStorage<8, 8>                     mUnk2df213;
+    ::ll::UntypedStorage<8, LL_PLATVAL_CA(32, 24)> mUnkcc187c;
+    ::ll::UntypedStorage<8, 8>                     mUnkeeb0b6;
+    ::ll::UntypedStorage<4, 8>                     mUnk43cd64;
+    ::ll::UntypedStorage<8, 8>                     mUnkd89ba5;
+    ::ll::UntypedStorage<8, 8>                     mUnk455945;
+    ::ll::UntypedStorage<8, 24>                    mUnk89eca1;
+    ::ll::UntypedStorage<8, 8>                     mUnk36161a;
+    ::ll::UntypedStorage<1, 1>                     mUnk195eca;
+    ::ll::UntypedStorage<4, 4>                     mUnk7974f5;
+    ::ll::UntypedStorage<8, 8>                     mUnk919df3;
+    ::ll::UntypedStorage<8, 8>                     mUnkf9a3ac;
+    ::ll::UntypedStorage<8, 8>                     mUnkef0830;
+    ::ll::UntypedStorage<8, LL_PLATVAL_CA(24, 16)> mUnkda5336;
+    ::ll::UntypedStorage<1, 1>                     mUnk7d9c00;
+    ::ll::UntypedStorage<1, 1>                     mUnkdd0d2d;
     // NOLINTEND
-
-public:
-    // prevent constructor by default
-    VideoRtpReceiver& operator=(VideoRtpReceiver const&);
-    VideoRtpReceiver(VideoRtpReceiver const&);
-    VideoRtpReceiver();
 
 public:
     // virtual functions
@@ -160,6 +172,24 @@ public:
 public:
     // member functions
     // NOLINTBEGIN
+    MCNAPI VideoRtpReceiver(
+        ::webrtc::Thread*                                                             worker_thread,
+        ::std::string const&                                                          receiver_id,
+        ::std::vector<::webrtc::scoped_refptr<::webrtc::MediaStreamInterface>> const& streams
+    );
+
+    MCNAPI VideoRtpReceiver(
+        ::webrtc::Thread*            worker_thread,
+        ::std::string                receiver_id,
+        ::std::vector<::std::string> stream_ids
+    );
+
+#if defined(LL_PLAT_A)
+    MCNAPI void OnEncodedSinkEnabled(bool enable);
+
+    MCNAPI void OnGenerateKeyFrame();
+#endif
+
     MCNAPI void RestartMediaChannel(::std::optional<uint> ssrc);
 
     MCNAPI void RestartMediaChannel_w(::std::optional<uint> ssrc, ::webrtc::MediaSourceInterface::SourceState state);
@@ -168,38 +198,38 @@ public:
 
     MCNAPI void SetMediaChannel_w(::webrtc::MediaReceiveChannelInterface* media_channel);
 
+#if defined(LL_PLAT_A)
+    MCNAPI void SetSink(::webrtc::VideoSinkInterface<::webrtc::VideoFrame>* sink);
+#endif
+
     MCNAPI void SetupMediaChannel(::std::optional<uint> ssrc, ::webrtc::MediaReceiveChannelInterface* media_channel);
+    // NOLINTEND
 
-    MCNAPI VideoRtpReceiver(
-        ::webrtc::Thread*            worker_thread,
-        ::std::string                receiver_id,
-        ::std::vector<::std::string> stream_ids
-    );
-
-    MCNAPI VideoRtpReceiver(
-        ::webrtc::Thread*                                                             worker_thread,
-        ::std::string const&                                                          receiver_id,
-        ::std::vector<::webrtc::scoped_refptr<::webrtc::MediaStreamInterface>> const& streams
-    );
+public:
+    // prevent constructor by default
+    // NOLINTBEGIN
+    VideoRtpReceiver& operator=(VideoRtpReceiver const&);
+    VideoRtpReceiver();
+    VideoRtpReceiver(VideoRtpReceiver const&);
     // NOLINTEND
 
 public:
     // constructor thunks
     // NOLINTBEGIN
-    MCNAPI void*
-    $ctor(::webrtc::Thread* worker_thread, ::std::string receiver_id, ::std::vector<::std::string> stream_ids);
-
-    MCNAPI void* $ctor(
+    MCNAPI void* $constructor(
         ::webrtc::Thread*                                                             worker_thread,
         ::std::string const&                                                          receiver_id,
         ::std::vector<::webrtc::scoped_refptr<::webrtc::MediaStreamInterface>> const& streams
     );
+
+    MCNAPI void*
+    $constructor(::webrtc::Thread* worker_thread, ::std::string receiver_id, ::std::vector<::std::string> stream_ids);
     // NOLINTEND
 
 public:
     // destructor thunk
     // NOLINTBEGIN
-    MCNAPI void $dtor();
+    MCNAPI void $destructor();
     // NOLINTEND
 
 public:
@@ -219,11 +249,15 @@ public:
 
     MCNAPI ::webrtc::RtpParameters $GetParameters() const;
 
+#if !defined(LL_PLAT_A)
     MCNAPI void $SetFrameDecryptor(::webrtc::scoped_refptr<::webrtc::FrameDecryptorInterface> frame_decryptor);
+#endif
 
     MCNAPI ::webrtc::scoped_refptr<::webrtc::FrameDecryptorInterface> $GetFrameDecryptor() const;
 
+#if !defined(LL_PLAT_A)
     MCNAPI void $SetFrameTransformer(::webrtc::scoped_refptr<::webrtc::FrameTransformerInterface> frame_transformer);
+#endif
 
     MCNAPI void $Stop();
 
@@ -250,16 +284,20 @@ public:
     MCNAPI int $AttachmentId() const;
 
     MCNAPI ::std::vector<::webrtc::RtpSource> $GetSources() const;
-
-
     // NOLINTEND
 
 public:
     // vftables
     // NOLINTBEGIN
-    MCNAPI static void** $vftableForRefCountInterface();
-
+#if !defined(LL_PLAT_A)
     MCNAPI static void** $vftableForFrameTransformerHost();
+
+    MCNAPI static void** $vftableForRefCountInterface();
+#endif
+
+#if defined(LL_PLAT_A)
+    MCNAPI static void** $vftable();
+#endif
     // NOLINTEND
 };
 

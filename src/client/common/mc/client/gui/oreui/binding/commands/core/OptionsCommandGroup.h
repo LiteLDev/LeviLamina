@@ -18,24 +18,26 @@ class OptionsCommandGroup : public ::OreUI::CommandGroupBase<::OreUI::OptionsCom
 public:
     // member variables
     // NOLINTBEGIN
-    ::ll::TypedStorage<8, 8, ::IOptionRegistry&>                                                  mOptions;
-    ::ll::TypedStorage<8, 168, ::OreUI::Detail::CallableImpl<void, ::std::string, float>>         mSetFloatOption;
-    ::ll::TypedStorage<8, 168, ::OreUI::Detail::CallableImpl<void, ::std::string, bool>>          mSetBoolOption;
-    ::ll::TypedStorage<8, 168, ::OreUI::Detail::CallableImpl<void, ::std::string, int>>           mSetIntOption;
-    ::ll::TypedStorage<8, 168, ::OreUI::Detail::CallableImpl<void, ::std::string, ::std::string>> mSetStringOption;
-    ::ll::TypedStorage<8, 168, ::OreUI::Detail::CallableImpl<void, ::std::string>>                mResetOption;
+    ::IOptionRegistry&                                                mOptions;
+    ::OreUI::Detail::CallableImpl<void, ::std::string, float>         mSetFloatOption;
+    ::OreUI::Detail::CallableImpl<void, ::std::string, bool>          mSetBoolOption;
+    ::OreUI::Detail::CallableImpl<void, ::std::string, int>           mSetIntOption;
+    ::OreUI::Detail::CallableImpl<void, ::std::string, ::std::string> mSetStringOption;
+    ::OreUI::Detail::CallableImpl<void, ::std::string>                mResetOption;
     // NOLINTEND
 
 public:
-    // prevent constructor by default
-    OptionsCommandGroup& operator=(OptionsCommandGroup const&);
-    OptionsCommandGroup(OptionsCommandGroup const&);
-    OptionsCommandGroup();
+    // virtual functions
+    // NOLINTBEGIN
+    virtual ~OptionsCommandGroup() /*override*/ = default;
+    // NOLINTEND
 
 public:
     // member functions
     // NOLINTBEGIN
+#if defined(LL_PLAT_C)
     MCNAPI explicit OptionsCommandGroup(::OreUI::ClientDependencies const& client);
+#endif
 
     MCNAPI void _resetOption(::std::string const& name);
 
@@ -49,9 +51,35 @@ public:
     // NOLINTEND
 
 public:
+    // special member functions without symbols
+    // NOLINTBEGIN
+#if defined(LL_PLAT_A)
+    explicit OptionsCommandGroup(::OreUI::ClientDependencies const& client);
+#endif
+    // NOLINTEND
+
+public:
+    // prevent constructor by default
+    // NOLINTBEGIN
+    OptionsCommandGroup& operator=(OptionsCommandGroup const&);
+    OptionsCommandGroup();
+    OptionsCommandGroup(OptionsCommandGroup const&);
+    // NOLINTEND
+
+public:
     // constructor thunks
     // NOLINTBEGIN
-    MCNAPI void* $ctor(::OreUI::ClientDependencies const& client);
+#if defined(LL_PLAT_C)
+    MCNAPI void* $constructor(::OreUI::ClientDependencies const& client);
+#endif
+    // NOLINTEND
+
+public:
+    // destructor thunk
+    // NOLINTBEGIN
+#if defined(LL_PLAT_A)
+    MCNAPI void $destructor();
+#endif
     // NOLINTEND
 
 public:

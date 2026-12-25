@@ -10,17 +10,29 @@ struct LeashablePreset {
 public:
     // member variables
     // NOLINTBEGIN
-    ::ll::TypedStorage<8, 64, ::ActorFilterGroup> mFilter;
-    ::ll::TypedStorage<4, 4, float>               mSoftDistance;
-    ::ll::TypedStorage<4, 4, float>               mHardDistance;
-    ::ll::TypedStorage<4, 4, float>               mMaxDistance;
-    ::ll::TypedStorage<1, 1, ::SpringType>        mSpringType;
-    ::ll::TypedStorage<4, 4, float>               mRotationAdjustment;
+    ::ActorFilterGroup mFilter;
+    float              mSoftDistance;
+    float              mHardDistance;
+    float              mMaxDistance;
+    ::SpringType       mSpringType;
+    float              mRotationAdjustment;
     // NOLINTEND
 
 public:
     // member functions
     // NOLINTBEGIN
     MCNAPI void setSpringType(::std::string const& type);
+
+#if defined(LL_PLAT_A)
+    MCNAPI ~LeashablePreset();
+#endif
+    // NOLINTEND
+
+public:
+    // destructor thunk
+    // NOLINTBEGIN
+#if defined(LL_PLAT_A)
+    MCNAPI void $destructor();
+#endif
     // NOLINTEND
 };

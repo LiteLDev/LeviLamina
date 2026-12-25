@@ -10,8 +10,24 @@ struct WorldClockRegistrationError {
 public:
     // member variables
     // NOLINTBEGIN
-    ::ll::TypedStorage<4, 8, ::std::variant<::WorldClockErrorType, ::TimeMarkerErrorType>> mErrorType;
-    ::ll::TypedStorage<8, 32, ::std::string>                                               mClockName;
-    ::ll::TypedStorage<8, 32, ::std::string>                                               mTimeMarkerName;
+    ::std::variant<::WorldClockErrorType, ::TimeMarkerErrorType> mErrorType;
+    ::std::string                                                mClockName;
+    ::std::string                                                mTimeMarkerName;
+    // NOLINTEND
+
+public:
+    // member functions
+    // NOLINTBEGIN
+#if !defined(LL_PLAT_A)
+    MCNAPI ~WorldClockRegistrationError();
+#endif
+    // NOLINTEND
+
+public:
+    // destructor thunk
+    // NOLINTBEGIN
+#if !defined(LL_PLAT_A)
+    MCNAPI void $destructor();
+#endif
     // NOLINTEND
 };

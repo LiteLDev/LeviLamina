@@ -8,21 +8,37 @@
 
 // auto generated forward declare list
 // clang-format off
+#if !defined(LL_PLAT_A)
 class EntityContext;
+#endif
 // clang-format on
 
 class PlayerItemInUse {
 public:
     // member variables
     // NOLINTBEGIN
-    ::ll::TypedStorage<1, 1, bool>                      mShouldEmitGameEvents;
-    ::ll::TypedStorage<8, 152, ::ItemStack>             mItem;
-    ::ll::TypedStorage<4, 8, ::PlayerInventorySlotData> mSlot;
+    bool                      mShouldEmitGameEvents;
+    ::ItemStack               mItem;
+    ::PlayerInventorySlotData mSlot;
     // NOLINTEND
 
 public:
     // member functions
     // NOLINTBEGIN
+    MCNAPI ~PlayerItemInUse();
+
+#if defined(LL_PLAT_A)
+    MCNAPI ::ItemStack const& getItemInUse() const;
+#endif
+
+#if !defined(LL_PLAT_A)
     MCAPI int getUsedDuration(::EntityContext const& owner) const;
+#endif
+    // NOLINTEND
+
+public:
+    // destructor thunk
+    // NOLINTBEGIN
+    MCNAPI void $destructor();
     // NOLINTEND
 };

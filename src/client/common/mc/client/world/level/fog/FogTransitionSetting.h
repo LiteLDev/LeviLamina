@@ -9,11 +9,28 @@ struct FogTransitionSetting {
 public:
     // member variables
     // NOLINTBEGIN
-    ::ll::TypedStorage<4, 28, ::FogDistanceSetting> mInitialFog;
-    ::ll::TypedStorage<4, 4, float>                 mMinTransitionPercentage;
-    ::ll::TypedStorage<4, 4, float>                 mMidTransitionSeconds;
-    ::ll::TypedStorage<4, 4, float>                 mMidTransitionPercentage;
-    ::ll::TypedStorage<4, 4, float>                 mMaxTransitionSeconds;
+    ::FogDistanceSetting mInitialFog;
+    float                mMinTransitionPercentage;
+    float                mMidTransitionSeconds;
+    float                mMidTransitionPercentage;
+    float                mMaxTransitionSeconds;
+    // NOLINTEND
+
+public:
+    // special member functions without symbols
+    // NOLINTBEGIN
+    FogTransitionSetting() = default;
+
+    FogTransitionSetting(::FogDistanceSetting const&, float, float, float, float);
+    // NOLINTEND
+
+public:
+    // static functions
+    // NOLINTBEGIN
+#if defined(LL_PLAT_A)
+    MCNAPI static ::FogTransitionSetting
+    convertToFixedDistance(::FogTransitionSetting const& setting, float renderDistance);
+#endif
     // NOLINTEND
 
 public:

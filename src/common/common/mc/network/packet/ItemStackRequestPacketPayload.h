@@ -13,43 +13,56 @@ struct ItemStackRequestPacketPayload {
 public:
     // member variables
     // NOLINTBEGIN
-    ::ll::TypedStorage<8, 24, ::std::vector<::ItemStackRequestPacketData::RequestData>> mRequests;
+    ::std::vector<::ItemStackRequestPacketData::RequestData> mRequests;
     // NOLINTEND
 
-#ifdef LL_PLAT_S
-#else // LL_PLAT_C
-public:
-    // prevent constructor by default
-    ItemStackRequestPacketPayload();
-
-#endif
 public:
     // member functions
     // NOLINTBEGIN
-#ifdef LL_PLAT_C
+#if !defined(LL_PLAT_S)
     MCNAPI explicit ItemStackRequestPacketPayload(::ItemStackRequestBatch const& batch);
+
+    MCNAPI ~ItemStackRequestPacketPayload();
 #endif
 
     MCNAPI ::std::unique_ptr<::ItemStackRequestBatch> toRequestBatch() const;
+    // NOLINTEND
 
-#ifdef LL_PLAT_C
-    MCNAPI ~ItemStackRequestPacketPayload();
+public:
+    // special member functions without symbols
+    // NOLINTBEGIN
+    ItemStackRequestPacketPayload() = default;
+
+#if defined(LL_PLAT_S)
+    explicit ItemStackRequestPacketPayload(::ItemStackRequestBatch const& batch);
 #endif
+
+    ItemStackRequestPacketPayload(::ItemStackRequestPacketPayload const&) = default;
+
+    ItemStackRequestPacketPayload(::ItemStackRequestPacketPayload&&) = default;
+
+#if defined(LL_PLAT_S)
+    ~ItemStackRequestPacketPayload() = default;
+#endif
+
+    ::ItemStackRequestPacketPayload& operator=(::ItemStackRequestPacketPayload const&) = default;
+
+    ::ItemStackRequestPacketPayload& operator=(::ItemStackRequestPacketPayload&&) = default;
     // NOLINTEND
 
 public:
     // constructor thunks
     // NOLINTBEGIN
-#ifdef LL_PLAT_C
-    MCNAPI void* $ctor(::ItemStackRequestBatch const& batch);
+#if !defined(LL_PLAT_S)
+    MCNAPI void* $constructor(::ItemStackRequestBatch const& batch);
 #endif
     // NOLINTEND
 
 public:
     // destructor thunk
     // NOLINTBEGIN
-#ifdef LL_PLAT_C
-    MCNAPI void $dtor();
+#if !defined(LL_PLAT_S)
+    MCNAPI void $destructor();
 #endif
     // NOLINTEND
 };

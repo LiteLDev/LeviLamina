@@ -4,6 +4,14 @@
 
 // auto generated inclusion list
 #include "mc/client/gui/oreui/binding/facets/vanilla/data/MessageImage.h"
+#include "mc/deps/core/utility/NonOwnerPointer.h"
+
+// auto generated forward declare list
+// clang-format off
+namespace OreUI { class IResourceAllowList; }
+struct ImageData;
+struct MessagePatchnoteData;
+// clang-format on
 
 namespace OreUI {
 
@@ -11,15 +19,10 @@ struct MessagePatchnote {
 public:
     // member variables
     // NOLINTBEGIN
-    ::ll::TypedStorage<8, 32, ::std::string>          mTitle;
-    ::ll::TypedStorage<8, 32, ::std::string>          mBody;
-    ::ll::TypedStorage<8, 272, ::OreUI::MessageImage> mImage;
+    ::std::string         mTitle;
+    ::std::string         mBody;
+    ::OreUI::MessageImage mImage;
     // NOLINTEND
-
-public:
-    // prevent constructor by default
-    MessagePatchnote& operator=(MessagePatchnote const&);
-    MessagePatchnote();
 
 public:
     // member functions
@@ -30,15 +33,32 @@ public:
     // NOLINTEND
 
 public:
+    // special member functions without symbols
+    // NOLINTBEGIN
+    MessagePatchnote(
+        ::MessagePatchnoteData const&,
+        ::std::function<::ImageData(::std::string)>,
+        ::Bedrock::NotNullNonOwnerPtr<::OreUI::IResourceAllowList>
+    );
+    // NOLINTEND
+
+public:
+    // prevent constructor by default
+    // NOLINTBEGIN
+    MessagePatchnote& operator=(MessagePatchnote const&);
+    MessagePatchnote();
+    // NOLINTEND
+
+public:
     // constructor thunks
     // NOLINTBEGIN
-    MCNAPI void* $ctor(::OreUI::MessagePatchnote const&);
+    MCNAPI void* $constructor(::OreUI::MessagePatchnote const&);
     // NOLINTEND
 
 public:
     // destructor thunk
     // NOLINTBEGIN
-    MCNAPI void $dtor();
+    MCNAPI void $destructor();
     // NOLINTEND
 };
 

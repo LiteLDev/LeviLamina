@@ -18,38 +18,87 @@ class ActorAnimationEvent {
 public:
     // member variables
     // NOLINTBEGIN
-    ::ll::TypedStorage<8, 16, ::ExpressionNode>   mExpression;
-    ::ll::TypedStorage<8, 48, ::HashedString>     mCommand;
-    ::ll::TypedStorage<4, 4, ::CurrentCmdVersion> mCommandVersion;
-    ::ll::TypedStorage<8, 32, ::std::string>      mEvent;
-    ::ll::TypedStorage<4, 4, float>               mTime;
+    ::ExpressionNode    mExpression;
+    ::HashedString      mCommand;
+    ::CurrentCmdVersion mCommandVersion;
+    ::std::string       mEvent;
+    float               mTime;
     // NOLINTEND
-
-public:
-    // prevent constructor by default
-    ActorAnimationEvent();
 
 public:
     // member functions
     // NOLINTBEGIN
+#if !defined(LL_PLAT_A)
+    MCNAPI ActorAnimationEvent(
+        float                time,
+        ::std::string const& event,
+        ::CurrentCmdVersion  commandVersion,
+        ::MolangVersion      molangVersion
+    );
+#endif
+
+#if defined(LL_PLAT_A)
     MCNAPI ActorAnimationEvent(
         float                     time,
         ::std::string const&      event,
         ::CurrentCmdVersion const commandVersion,
         ::MolangVersion const     molangVersion
     );
+#endif
+
+#if !defined(LL_PLAT_A)
+    MCNAPI ~ActorAnimationEvent();
+#endif
 
     MCNAPI void fire(::RenderParams& renderParams, ::Actor* actor) const;
+
+#if !defined(LL_PLAT_A)
+    MCNAPI ::ActorAnimationEvent& operator=(::ActorAnimationEvent&&);
+#endif
+    // NOLINTEND
+
+public:
+    // special member functions without symbols
+    // NOLINTBEGIN
+    ActorAnimationEvent() = default;
+    // NOLINTEND
+
+public:
+    // prevent constructor by default
+    // NOLINTBEGIN
+#if !defined(LL_PLAT_A)
+    ActorAnimationEvent& operator=(ActorAnimationEvent const&);
+    ActorAnimationEvent(ActorAnimationEvent const&);
+#endif
     // NOLINTEND
 
 public:
     // constructor thunks
     // NOLINTBEGIN
-    MCNAPI void* $ctor(
+#if !defined(LL_PLAT_A)
+    MCNAPI void* $constructor(
+        float                time,
+        ::std::string const& event,
+        ::CurrentCmdVersion  commandVersion,
+        ::MolangVersion      molangVersion
+    );
+#endif
+
+#if defined(LL_PLAT_A)
+    MCNAPI void* $constructor(
         float                     time,
         ::std::string const&      event,
         ::CurrentCmdVersion const commandVersion,
         ::MolangVersion const     molangVersion
     );
+#endif
+    // NOLINTEND
+
+public:
+    // destructor thunk
+    // NOLINTBEGIN
+#if !defined(LL_PLAT_A)
+    MCNAPI void $destructor();
+#endif
     // NOLINTEND
 };

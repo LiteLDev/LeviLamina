@@ -4,9 +4,17 @@
 
 class LowMemoryWatcher {
 public:
+    // special member functions without symbols
+    // NOLINTBEGIN
+    LowMemoryWatcher() = default;
+
+    ~LowMemoryWatcher() = default;
+    // NOLINTEND
+
+public:
     // static functions
     // NOLINTBEGIN
-#ifdef LL_PLAT_C
+#if !defined(LL_PLAT_S)
     MCNAPI static void leakMemoryOnPurposeMB(uint64 memory);
 #endif
     // NOLINTEND

@@ -34,12 +34,23 @@ public:
 
     virtual void dataTutorial(::std::string const& requestId, ::std::string const& tutorialPath) = 0;
 
+#if !defined(LL_PLAT_A)
+    virtual void dataFile(
+        ::std::string const& requestId,
+        bool                 isRead,
+        ::std::string const& filePath,
+        ::std::string const& fileContents
+    ) = 0;
+#endif
+
+#if defined(LL_PLAT_A)
     virtual void dataFile(
         ::std::string const& requestId,
         bool const           isRead,
         ::std::string const& filePath,
         ::std::string const& fileContents
     ) = 0;
+#endif
 
     virtual void dataFilePath(::std::string const& requestId, ::std::string const& filePath) = 0;
 

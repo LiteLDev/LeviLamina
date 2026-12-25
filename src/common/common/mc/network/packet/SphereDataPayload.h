@@ -6,6 +6,6 @@ struct SphereDataPayload {
 public:
     // member variables
     // NOLINTBEGIN
-    ::ll::TypedStorage<1, 1, uchar> mNumSegments;
+    uchar mNumSegments;
     // NOLINTEND
 };

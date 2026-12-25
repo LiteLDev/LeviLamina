@@ -10,8 +10,8 @@ struct LevelBroadcastEvent {
 public:
     // member variables
     // NOLINTBEGIN
-    ::ll::TypedStorage<2, 2, ::SharedTypes::Legacy::LevelEvent const> mType;
-    ::ll::TypedStorage<4, 12, ::Vec3 const>                           mPos;
-    ::ll::TypedStorage<4, 4, int const>                               mData;
+    ::SharedTypes::Legacy::LevelEvent const mType;
+    ::Vec3 const                            mPos;
+    int const                               mData;
     // NOLINTEND
 };

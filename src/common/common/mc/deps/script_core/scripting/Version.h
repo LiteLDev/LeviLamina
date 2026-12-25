@@ -8,43 +8,68 @@ struct Version {
 public:
     // member variables
     // NOLINTBEGIN
-    ::ll::UntypedStorage<2, 2>  mUnk9c04c2;
-    ::ll::UntypedStorage<2, 2>  mUnk59edf9;
-    ::ll::UntypedStorage<2, 2>  mUnk82270a;
-    ::ll::UntypedStorage<8, 32> mUnk4a515e;
+    ::ll::UntypedStorage<2, 2>                     mUnk41188e;
+    ::ll::UntypedStorage<2, 2>                     mUnke29f1d;
+    ::ll::UntypedStorage<2, 2>                     mUnk9c42bc;
+    ::ll::UntypedStorage<8, LL_PLATVAL_CA(32, 24)> mUnkd4fb2e;
     // NOLINTEND
-
-public:
-    // prevent constructor by default
-    Version& operator=(Version const&);
-    Version();
 
 public:
     // member functions
     // NOLINTBEGIN
     MCNAPI Version(::Scripting::Version const&);
 
+    MCNAPI ~Version();
+
+#if defined(LL_PLAT_A)
+    MCNAPI bool isPreRelease() const;
+
+    MCNAPI bool isValid() const;
+
+    MCNAPI bool operator!=(::Scripting::Version const& rhs) const;
+#endif
+
     MCNAPI bool operator<(::Scripting::Version const& rhs) const;
 
     MCNAPI bool operator==(::Scripting::Version const& rhs) const;
 
+#if defined(LL_PLAT_A)
+    MCNAPI bool operator>=(::Scripting::Version const& rhs) const;
+#endif
+
     MCNAPI bool satisfies(::Scripting::Version const& other, bool strict) const;
 
     MCNAPI ::std::string toString() const;
+    // NOLINTEND
 
-    MCNAPI ~Version();
+public:
+    // special member functions without symbols
+    // NOLINTBEGIN
+    Version() = default;
+
+    explicit Version(ushort);
+
+    Version(ushort, ushort, ushort);
+
+    Version(ushort, ushort, ushort, ::std::string);
+    // NOLINTEND
+
+public:
+    // prevent constructor by default
+    // NOLINTBEGIN
+    Version& operator=(Version const&);
     // NOLINTEND
 
 public:
     // constructor thunks
     // NOLINTBEGIN
-    MCNAPI void* $ctor(::Scripting::Version const&);
+    MCNAPI void* $constructor(::Scripting::Version const&);
     // NOLINTEND
 
 public:
     // destructor thunk
     // NOLINTBEGIN
-    MCNAPI void $dtor();
+    MCNAPI void $destructor();
     // NOLINTEND
 };
 

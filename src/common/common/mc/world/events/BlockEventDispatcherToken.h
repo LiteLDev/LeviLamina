@@ -15,21 +15,67 @@ class BlockEventDispatcherToken {
 public:
     // member variables
     // NOLINTBEGIN
-    ::ll::TypedStorage<4, 4, int>                                                 mHandle;
-    ::ll::TypedStorage<8, 24, ::Bedrock::NonOwnerPointer<::BlockEventDispatcher>> mDispatcher;
+    int                                                mHandle;
+    ::Bedrock::NonOwnerPointer<::BlockEventDispatcher> mDispatcher;
     // NOLINTEND
-
-public:
-    // prevent constructor by default
-    BlockEventDispatcherToken& operator=(BlockEventDispatcherToken const&);
-    BlockEventDispatcherToken(BlockEventDispatcherToken const&);
-    BlockEventDispatcherToken();
 
 public:
     // member functions
     // NOLINTBEGIN
+#if defined(LL_PLAT_A)
+    MCNAPI BlockEventDispatcherToken();
+
+    MCNAPI BlockEventDispatcherToken(::BlockEventDispatcherToken&& rhs);
+
+    MCNAPI ~BlockEventDispatcherToken();
+
+    MCNAPI ::BlockEventDispatcher* getDispatcher() const;
+
+    MCNAPI int getHandle() const;
+
+    MCNAPI bool isValid() const;
+#endif
+
     MCNAPI ::BlockEventDispatcherToken& operator=(::BlockEventDispatcherToken&& rhs);
 
     MCNAPI void unregister();
+    // NOLINTEND
+
+public:
+    // special member functions without symbols
+    // NOLINTBEGIN
+#if !defined(LL_PLAT_A)
+    BlockEventDispatcherToken() = default;
+#endif
+
+    BlockEventDispatcherToken(::BlockEventDispatcher&, int);
+
+    BlockEventDispatcherToken(::BlockEventDispatcherToken const&) = default;
+
+#if !defined(LL_PLAT_A)
+    BlockEventDispatcherToken(::BlockEventDispatcherToken&& rhs) = default;
+
+    ~BlockEventDispatcherToken() = default;
+#endif
+
+    ::BlockEventDispatcherToken& operator=(::BlockEventDispatcherToken const&) = default;
+    // NOLINTEND
+
+public:
+    // constructor thunks
+    // NOLINTBEGIN
+#if defined(LL_PLAT_A)
+    MCNAPI void* $constructor();
+
+    MCNAPI void* $constructor(::BlockEventDispatcherToken&& rhs);
+#endif
+    // NOLINTEND
+
+public:
+    // destructor thunk
+    // NOLINTBEGIN
+#if defined(LL_PLAT_A)
+    MCNAPI void $destructor();
+#endif
     // NOLINTEND
 };

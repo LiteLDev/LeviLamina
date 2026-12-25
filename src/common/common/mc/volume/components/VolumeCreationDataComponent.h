@@ -6,37 +6,47 @@ class VolumeCreationDataComponent {
 public:
     // member variables
     // NOLINTBEGIN
-    ::ll::TypedStorage<8, 32, ::std::string> mJsonIdentifier;
-    ::ll::TypedStorage<8, 32, ::std::string> mInstanceName;
+    ::std::string mJsonIdentifier;
+    ::std::string mInstanceName;
     // NOLINTEND
 
-#ifdef LL_PLAT_S
-#else // LL_PLAT_C
-public:
-    // prevent constructor by default
-    VolumeCreationDataComponent& operator=(VolumeCreationDataComponent const&);
-    VolumeCreationDataComponent();
-
-#endif
 public:
     // member functions
     // NOLINTBEGIN
-#ifdef LL_PLAT_C
-    MCNAPI VolumeCreationDataComponent(::VolumeCreationDataComponent const&);
-
+#if defined(LL_PLAT_C)
     MCNAPI VolumeCreationDataComponent(::std::string const& identifier, ::std::string const& name);
+
+    MCNAPI VolumeCreationDataComponent(::VolumeCreationDataComponent const&);
 
     MCNAPI ::VolumeCreationDataComponent& operator=(::VolumeCreationDataComponent&&);
 #endif
     // NOLINTEND
 
 public:
+    // special member functions without symbols
+    // NOLINTBEGIN
+    VolumeCreationDataComponent() = default;
+
+#if !defined(LL_PLAT_C)
+    VolumeCreationDataComponent(::std::string const& identifier, ::std::string const& name);
+#endif
+    // NOLINTEND
+
+public:
+    // prevent constructor by default
+    // NOLINTBEGIN
+#if defined(LL_PLAT_C)
+    VolumeCreationDataComponent& operator=(VolumeCreationDataComponent const&);
+#endif
+    // NOLINTEND
+
+public:
     // constructor thunks
     // NOLINTBEGIN
-#ifdef LL_PLAT_C
-    MCNAPI void* $ctor(::VolumeCreationDataComponent const&);
+#if defined(LL_PLAT_C)
+    MCNAPI void* $constructor(::std::string const& identifier, ::std::string const& name);
 
-    MCNAPI void* $ctor(::std::string const& identifier, ::std::string const& name);
+    MCNAPI void* $constructor(::VolumeCreationDataComponent const&);
 #endif
     // NOLINTEND
 };

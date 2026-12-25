@@ -9,7 +9,10 @@
 // clang-format off
 class AttributeBuff;
 class AttributeInstance;
+class AttributeInstanceConstRef;
+#if defined(LL_PLAT_C)
 class AttributeInstanceRef;
+#endif
 struct AttributeModificationContext;
 // clang-format on
 
@@ -17,13 +20,13 @@ class AttributeInstanceDelegate {
 public:
     // member variables
     // NOLINTBEGIN
-    ::ll::TypedStorage<4, 4, ::AttributeInstanceHandle> mAttributeHandle;
+    ::AttributeInstanceHandle mAttributeHandle;
     // NOLINTEND
 
 public:
     // virtual functions
     // NOLINTBEGIN
-    virtual ~AttributeInstanceDelegate() = default;
+    virtual ~AttributeInstanceDelegate();
 
     virtual void tick(::AttributeInstance& mutableInstance, ::AttributeModificationContext& context);
 
@@ -39,8 +42,28 @@ public:
 public:
     // member functions
     // NOLINTBEGIN
-#ifdef LL_PLAT_C
+#if defined(LL_PLAT_C)
     MCNAPI ::AttributeInstanceRef _getMutableInstance(::AttributeModificationContext& context) const;
+#endif
+    // NOLINTEND
+
+public:
+    // special member functions without symbols
+    // NOLINTBEGIN
+    explicit AttributeInstanceDelegate(::AttributeInstanceConstRef);
+    // NOLINTEND
+
+public:
+    // prevent constructor by default
+    // NOLINTBEGIN
+    AttributeInstanceDelegate();
+    // NOLINTEND
+
+public:
+    // destructor thunk
+    // NOLINTBEGIN
+#if defined(LL_PLAT_A)
+    MCNAPI void $destructor();
 #endif
     // NOLINTEND
 
@@ -56,8 +79,6 @@ public:
     MCNAPI ::std::optional<float> $change(float oldValue, float newValue, ::AttributeBuff const& buff);
 
     MCNAPI float $getBuffValueWithModifiers(::AttributeBuff const& buff) const;
-
-
     // NOLINTEND
 
 public:

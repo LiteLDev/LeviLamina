@@ -15,8 +15,24 @@ class LevelBlockDestroyer {
 public:
     // member variables
     // NOLINTBEGIN
-    ::ll::TypedStorage<8, 24, ::Bedrock::NotNullNonOwnerPtr<::LevelEventManager> const> mLevelEventManager;
-    ::ll::TypedStorage<8, 8, ::gsl::not_null<::std::unique_ptr<::ILevelBlockDestroyerProxy>> const>
-        mLevelBlockDestroyerProxy;
+    ::Bedrock::NotNullNonOwnerPtr<::LevelEventManager> const              mLevelEventManager;
+    ::gsl::not_null<::std::unique_ptr<::ILevelBlockDestroyerProxy>> const mLevelBlockDestroyerProxy;
+    // NOLINTEND
+
+public:
+    // special member functions without symbols
+    // NOLINTBEGIN
+    LevelBlockDestroyer(
+        ::Bedrock::NotNullNonOwnerPtr<::LevelEventManager>,
+        ::std::unique_ptr<::ILevelBlockDestroyerProxy>
+    );
+
+    ~LevelBlockDestroyer() = default;
+    // NOLINTEND
+
+public:
+    // prevent constructor by default
+    // NOLINTBEGIN
+    LevelBlockDestroyer();
     // NOLINTEND
 };

@@ -6,6 +6,9 @@
 // clang-format off
 namespace astc_codec { class Footprint; }
 namespace astc_codec { struct IntermediateBlockData; }
+#if defined(LL_PLAT_A)
+namespace astc_codec { struct Partition; }
+#endif
 namespace astc_codec { struct VoidExtentData; }
 // clang-format on
 
@@ -23,62 +26,133 @@ public:
     public:
         // member variables
         // NOLINTBEGIN
-        ::ll::UntypedStorage<4, 4>  mUnk5cb817;
-        ::ll::UntypedStorage<8, 24> mUnk413548;
+        ::ll::UntypedStorage<4, 4>  mUnkb20707;
+        ::ll::UntypedStorage<8, 24> mUnkfb3000;
         // NOLINTEND
 
     public:
         // prevent constructor by default
+        // NOLINTBEGIN
+#if !defined(LL_PLAT_A)
         DualPlaneData& operator=(DualPlaneData const&);
-        DualPlaneData(DualPlaneData const&);
         DualPlaneData();
+#endif
+        // NOLINTEND
     };
 
 public:
     // member variables
     // NOLINTBEGIN
-    ::ll::UntypedStorage<8, 24> mUnk389206;
-    ::ll::UntypedStorage<8, 24> mUnk893cac;
-    ::ll::UntypedStorage<8, 48> mUnk36c6cf;
-    ::ll::UntypedStorage<8, 40> mUnk60f23e;
+    ::ll::UntypedStorage<8, 24> mUnkb2e592;
+    ::ll::UntypedStorage<8, 24> mUnkfc5b06;
+    ::ll::UntypedStorage<8, 48> mUnk4868b5;
+    ::ll::UntypedStorage<8, 40> mUnk68f137;
     // NOLINTEND
-
-public:
-    // prevent constructor by default
-    LogicalASTCBlock& operator=(LogicalASTCBlock const&);
-    LogicalASTCBlock(LogicalASTCBlock const&);
-    LogicalASTCBlock();
 
 public:
     // member functions
     // NOLINTBEGIN
-#ifdef LL_PLAT_C
+#if defined(LL_PLAT_A)
+    MCNAPI explicit LogicalASTCBlock(::astc_codec::Footprint const& footprint);
+
+    MCNAPI LogicalASTCBlock(::astc_codec::Footprint const& footprint, ::astc_codec::IntermediateBlockData const& block);
+#endif
+
+#if !defined(LL_PLAT_S)
+    MCNAPI LogicalASTCBlock(::astc_codec::Footprint const& footprint, ::astc_codec::VoidExtentData const& block);
+#endif
+
+#if defined(LL_PLAT_A)
+    MCNAPI LogicalASTCBlock(::astc_codec::LogicalASTCBlock const&);
+#endif
+
+#if !defined(LL_PLAT_S)
+    MCNAPI ~LogicalASTCBlock();
+
     MCNAPI void
     CalculateWeights(::astc_codec::Footprint const& footprint, ::astc_codec::IntermediateBlockData const& block);
-
-    MCNAPI ::std::array<int, 4> ColorAt(int x, int y) const;
-
-    MCNAPI LogicalASTCBlock(::astc_codec::Footprint const& footprint, ::astc_codec::VoidExtentData const& block);
-
-    MCNAPI void SetDualPlaneChannel(int channel);
-
-    MCNAPI ~LogicalASTCBlock();
 #endif
+
+#if defined(LL_PLAT_A)
+    MCNAPI void CalculateWeights(::astc_codec::Footprint const& footprint, ::astc_codec::VoidExtentData const&);
+#endif
+
+#if !defined(LL_PLAT_S)
+    MCNAPI ::std::array<int, 4> ColorAt(int x, int y) const;
+#endif
+
+#if defined(LL_PLAT_A)
+    MCNAPI int DualPlaneWeightAt(int channel, int x, int y) const;
+#endif
+
+#if !defined(LL_PLAT_S)
+    MCNAPI void SetDualPlaneChannel(int channel);
+#endif
+
+#if defined(LL_PLAT_A)
+    MCNAPI void SetDualPlaneWeightAt(int channel, int x, int y, int weight);
+
+    MCNAPI void SetEndpoints(::std::pair<::std::array<int, 4>, ::std::array<int, 4>> const& eps, int subset);
+
+    MCNAPI void SetPartition(::astc_codec::Partition const& p);
+
+    MCNAPI void SetWeightAt(int x, int y, int weight);
+
+    MCNAPI int WeightAt(int x, int y) const;
+#endif
+    // NOLINTEND
+
+public:
+    // special member functions without symbols
+    // NOLINTBEGIN
+#if !defined(LL_PLAT_A)
+    explicit LogicalASTCBlock(::astc_codec::Footprint const& footprint);
+
+    LogicalASTCBlock(::astc_codec::Footprint const& footprint, ::astc_codec::IntermediateBlockData const& block);
+#endif
+
+#if defined(LL_PLAT_S)
+    LogicalASTCBlock(::astc_codec::Footprint const& footprint, ::astc_codec::VoidExtentData const& block);
+#endif
+
+#if !defined(LL_PLAT_A)
+    LogicalASTCBlock(::astc_codec::LogicalASTCBlock const&) = default;
+#endif
+
+    LogicalASTCBlock(::astc_codec::LogicalASTCBlock&&) = default;
+    // NOLINTEND
+
+public:
+    // prevent constructor by default
+    // NOLINTBEGIN
+    LogicalASTCBlock& operator=(LogicalASTCBlock const&);
+    LogicalASTCBlock();
     // NOLINTEND
 
 public:
     // constructor thunks
     // NOLINTBEGIN
-#ifdef LL_PLAT_C
-    MCNAPI void* $ctor(::astc_codec::Footprint const& footprint, ::astc_codec::VoidExtentData const& block);
+#if defined(LL_PLAT_A)
+    MCNAPI void* $constructor(::astc_codec::Footprint const& footprint);
+
+    MCNAPI void*
+    $constructor(::astc_codec::Footprint const& footprint, ::astc_codec::IntermediateBlockData const& block);
+#endif
+
+#if !defined(LL_PLAT_S)
+    MCNAPI void* $constructor(::astc_codec::Footprint const& footprint, ::astc_codec::VoidExtentData const& block);
+#endif
+
+#if defined(LL_PLAT_A)
+    MCNAPI void* $constructor(::astc_codec::LogicalASTCBlock const&);
 #endif
     // NOLINTEND
 
 public:
     // destructor thunk
     // NOLINTBEGIN
-#ifdef LL_PLAT_C
-    MCNAPI void $dtor();
+#if !defined(LL_PLAT_S)
+    MCNAPI void $destructor();
 #endif
     // NOLINTEND
 };

@@ -11,7 +11,13 @@ class BindingFactory {
 public:
     // virtual functions
     // NOLINTBEGIN
+#if defined(LL_PLAT_C)
     virtual ~BindingFactory() = default;
+#endif
+
+#if defined(LL_PLAT_A)
+    virtual ~BindingFactory();
+#endif
 
     virtual ::std::function<bool()> getBooleanBinding(uint name) const = 0;
 
@@ -32,5 +38,27 @@ public:
     virtual void removeCustomAreaBinding(::std::string const& name) = 0;
 
     virtual ::std::vector<uint> getCustomAreaBindingNames() const = 0;
+    // NOLINTEND
+
+public:
+    // special member functions without symbols
+    // NOLINTBEGIN
+    BindingFactory() = default;
+
+    BindingFactory(::BindingFactory const&) = default;
+
+    BindingFactory(::BindingFactory&&) = default;
+
+    ::BindingFactory& operator=(::BindingFactory const&) = default;
+
+    ::BindingFactory& operator=(::BindingFactory&&) = default;
+    // NOLINTEND
+
+public:
+    // destructor thunk
+    // NOLINTBEGIN
+#if defined(LL_PLAT_A)
+    MCNAPI void $destructor();
+#endif
     // NOLINTEND
 };

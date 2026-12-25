@@ -3,12 +3,13 @@
 #include "mc/_HeaderOutputPredefine.h"
 
 // auto generated inclusion list
-#include "mc/external/webrtc/ArrayView.h"
-#include "mc/external/webrtc/FunctionView.h"
+#include "mc/external/webrtc/RtcpPacket.h"
 #include "mc/external/webrtc/Rtpfb.h"
 
 // auto generated forward declare list
 // clang-format off
+namespace webrtc { template <typename T0, ::std::ptrdiff_t T1> class ArrayView; }
+namespace webrtc { template <typename T0> class FunctionView; }
 namespace webrtc::rtcp { class CommonHeader; }
 // clang-format on
 
@@ -26,31 +27,28 @@ public:
     public:
         // member variables
         // NOLINTBEGIN
-        ::ll::UntypedStorage<4, 4> mUnkd7346a;
-        ::ll::UntypedStorage<2, 2> mUnk4deedc;
-        ::ll::UntypedStorage<8, 8> mUnk16d4b4;
-        ::ll::UntypedStorage<4, 4> mUnk52c465;
+        ::ll::UntypedStorage<4, 4> mUnkb192db;
+        ::ll::UntypedStorage<2, 2> mUnk260dd5;
+        ::ll::UntypedStorage<8, 8> mUnk2dadd0;
+        ::ll::UntypedStorage<4, 4> mUnkb08f92;
         // NOLINTEND
 
     public:
         // prevent constructor by default
+        // NOLINTBEGIN
+#if !defined(LL_PLAT_A)
         PacketInfo& operator=(PacketInfo const&);
-        PacketInfo(PacketInfo const&);
         PacketInfo();
+#endif
+        // NOLINTEND
     };
 
 public:
     // member variables
     // NOLINTBEGIN
-    ::ll::UntypedStorage<8, 24> mUnk629783;
-    ::ll::UntypedStorage<4, 4>  mUnk958e01;
+    ::ll::UntypedStorage<8, 24> mUnk590637;
+    ::ll::UntypedStorage<4, 4>  mUnk2f5ea7;
     // NOLINTEND
-
-public:
-    // prevent constructor by default
-    CongestionControlFeedback& operator=(CongestionControlFeedback const&);
-    CongestionControlFeedback(CongestionControlFeedback const&);
-    CongestionControlFeedback();
 
 public:
     // virtual functions
@@ -70,13 +68,51 @@ public:
 public:
     // member functions
     // NOLINTBEGIN
+#if defined(LL_PLAT_A)
+    MCNAPI CongestionControlFeedback(
+        ::std::vector<::webrtc::rtcp::CongestionControlFeedback::PacketInfo> packets,
+        uint                                                                 compact_ntp_timestamp
+    );
+#endif
+
     MCNAPI bool Parse(::webrtc::rtcp::CommonHeader const& packet);
+    // NOLINTEND
+
+public:
+    // special member functions without symbols
+    // NOLINTBEGIN
+    CongestionControlFeedback() = default;
+
+#if !defined(LL_PLAT_A)
+    CongestionControlFeedback(
+        ::std::vector<::webrtc::rtcp::CongestionControlFeedback::PacketInfo> packets,
+        uint                                                                 compact_ntp_timestamp
+    );
+#endif
+    // NOLINTEND
+
+public:
+    // prevent constructor by default
+    // NOLINTBEGIN
+    CongestionControlFeedback& operator=(CongestionControlFeedback const&);
+    CongestionControlFeedback(CongestionControlFeedback const&);
+    // NOLINTEND
+
+public:
+    // constructor thunks
+    // NOLINTBEGIN
+#if defined(LL_PLAT_A)
+    MCNAPI void* $constructor(
+        ::std::vector<::webrtc::rtcp::CongestionControlFeedback::PacketInfo> packets,
+        uint                                                                 compact_ntp_timestamp
+    );
+#endif
     // NOLINTEND
 
 public:
     // destructor thunk
     // NOLINTBEGIN
-    MCNAPI void $dtor();
+    MCNAPI void $destructor();
     // NOLINTEND
 
 public:
@@ -90,8 +126,6 @@ public:
     ) const;
 
     MCNAPI uint64 $BlockLength() const;
-
-
     // NOLINTEND
 
 public:

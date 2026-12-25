@@ -19,39 +19,41 @@ struct CommandRequestPacketPayload {
 public:
     // member variables
     // NOLINTBEGIN
-    ::ll::TypedStorage<8, 32, ::std::string>       mCommand;
-    ::ll::TypedStorage<8, 64, ::CommandOriginData> mOrigin;
-    ::ll::TypedStorage<4, 4, ::CurrentCmdVersion>  mVersion;
-    ::ll::TypedStorage<1, 1, bool>                 mInternalSource;
+    ::std::string       mCommand;
+    ::CommandOriginData mOrigin;
+    ::CurrentCmdVersion mVersion;
+    bool                mInternalSource;
     // NOLINTEND
-
-public:
-    // prevent constructor by default
-    CommandRequestPacketPayload();
 
 public:
     // member functions
     // NOLINTBEGIN
-    MCAPI CommandRequestPacketPayload(::CommandContext& context, bool internalSource);
+    LL_PLATVAL_CA(MCAPI, MCNAPI) CommandRequestPacketPayload(::CommandContext& context, bool internalSource);
+
+    LL_PLATVAL_CA(MCAPI, MCNAPI) ~CommandRequestPacketPayload();
 
     MCNAPI ::std::unique_ptr<::CommandContext> createCommandContext(
         ::NetworkIdentifier const&                  source,
         ::Bedrock::NonOwnerPointer<::ILevel> const& level,
         ::SubClientId                               senderSubId
     ) const;
+    // NOLINTEND
 
-    MCAPI ~CommandRequestPacketPayload();
+public:
+    // special member functions without symbols
+    // NOLINTBEGIN
+    CommandRequestPacketPayload() = default;
     // NOLINTEND
 
 public:
     // constructor thunks
     // NOLINTBEGIN
-    MCAPI void* $ctor(::CommandContext& context, bool internalSource);
+    LL_PLATVAL_CA(MCAPI, MCNAPI) void* $constructor(::CommandContext& context, bool internalSource);
     // NOLINTEND
 
 public:
     // destructor thunk
     // NOLINTBEGIN
-    MCFOLD void $dtor();
+    LL_PLATVAL_CA(MCFOLD, MCNAPI) void $destructor();
     // NOLINTEND
 };

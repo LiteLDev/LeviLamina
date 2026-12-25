@@ -9,6 +9,6 @@ struct BurnsInDaylightComponent {
 public:
     // member variables
     // NOLINTBEGIN
-    ::ll::TypedStorage<4, 4, ::SharedTypes::Legacy::EquipmentSlot> mProtectionSlot;
+    ::SharedTypes::Legacy::EquipmentSlot mProtectionSlot;
     // NOLINTEND
 };

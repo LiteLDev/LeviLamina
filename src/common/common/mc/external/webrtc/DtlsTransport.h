@@ -4,7 +4,9 @@
 
 // auto generated inclusion list
 #include "mc/external/webrtc/DtlsTransportInterface.h"
-#include "mc/external/webrtc/scoped_refptr.h"
+#if defined(LL_PLAT_A)
+#include "mc/external/webrtc/DtlsTransportState.h"
+#endif
 
 // auto generated forward declare list
 // clang-format off
@@ -12,6 +14,7 @@ namespace webrtc { class DtlsTransportInformation; }
 namespace webrtc { class DtlsTransportInternal; }
 namespace webrtc { class DtlsTransportObserverInterface; }
 namespace webrtc { class IceTransportInterface; }
+namespace webrtc { template <typename T0> class scoped_refptr; }
 // clang-format on
 
 namespace webrtc {
@@ -20,19 +23,13 @@ class DtlsTransport : public ::webrtc::DtlsTransportInterface {
 public:
     // member variables
     // NOLINTBEGIN
-    ::ll::UntypedStorage<8, 8>  mUnkf33c20;
-    ::ll::UntypedStorage<8, 8>  mUnke0da3a;
-    ::ll::UntypedStorage<8, 40> mUnk912461;
-    ::ll::UntypedStorage<8, 56> mUnk35d5aa;
-    ::ll::UntypedStorage<8, 8>  mUnk8ea1be;
-    ::ll::UntypedStorage<8, 8>  mUnka7df75;
+    ::ll::UntypedStorage<8, 8>                    mUnk30cb37;
+    ::ll::UntypedStorage<8, 8>                    mUnk9280a7;
+    ::ll::UntypedStorage<LL_PLATVAL_CA(8, 4), 40> mUnk1144c3;
+    ::ll::UntypedStorage<8, 56>                   mUnke22962;
+    ::ll::UntypedStorage<8, 8>                    mUnk55fbc9;
+    ::ll::UntypedStorage<8, 8>                    mUnk46cdcb;
     // NOLINTEND
-
-public:
-    // prevent constructor by default
-    DtlsTransport& operator=(DtlsTransport const&);
-    DtlsTransport(DtlsTransport const&);
-    DtlsTransport();
 
 public:
     // virtual functions
@@ -51,25 +48,39 @@ public:
 public:
     // member functions
     // NOLINTBEGIN
+    MCNAPI explicit DtlsTransport(::std::unique_ptr<::webrtc::DtlsTransportInternal> internal);
+
     MCNAPI void Clear();
 
-    MCNAPI explicit DtlsTransport(::std::unique_ptr<::webrtc::DtlsTransportInternal> internal);
+#if defined(LL_PLAT_A)
+    MCNAPI void OnInternalDtlsState(::webrtc::DtlsTransportInternal* transport, ::webrtc::DtlsTransportState state);
+#endif
 
     MCNAPI void UpdateInformation();
 
-    MCNAPI void set_info(::webrtc::DtlsTransportInformation&& info);
+#if !defined(LL_PLAT_A)
+    MCNAPI void set_info(::webrtc::DtlsTransportInformation&&);
+#endif
+    // NOLINTEND
+
+public:
+    // prevent constructor by default
+    // NOLINTBEGIN
+    DtlsTransport& operator=(DtlsTransport const&);
+    DtlsTransport();
+    DtlsTransport(DtlsTransport const&);
     // NOLINTEND
 
 public:
     // constructor thunks
     // NOLINTBEGIN
-    MCNAPI void* $ctor(::std::unique_ptr<::webrtc::DtlsTransportInternal> internal);
+    MCNAPI void* $constructor(::std::unique_ptr<::webrtc::DtlsTransportInternal> internal);
     // NOLINTEND
 
 public:
     // destructor thunk
     // NOLINTBEGIN
-    MCNAPI void $dtor();
+    MCNAPI void $destructor();
     // NOLINTEND
 
 public:
@@ -82,8 +93,6 @@ public:
     MCNAPI void $RegisterObserver(::webrtc::DtlsTransportObserverInterface* observer);
 
     MCNAPI void $UnregisterObserver();
-
-
     // NOLINTEND
 
 public:

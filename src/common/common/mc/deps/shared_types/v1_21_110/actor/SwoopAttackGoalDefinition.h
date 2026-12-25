@@ -17,9 +17,9 @@ struct SwoopAttackGoalDefinition : public ::SharedTypes::BaseGoalDefinition {
 public:
     // member variables
     // NOLINTBEGIN
-    ::ll::TypedStorage<4, 4, float>                     mDamageReach;
-    ::ll::TypedStorage<4, 4, float>                     mSpeedMultiplier;
-    ::ll::TypedStorage<4, 8, ::SharedTypes::FloatRange> mCooldownTime;
+    float                     mDamageReach;
+    float                     mSpeedMultiplier;
+    ::SharedTypes::FloatRange mCooldownTime;
     // NOLINTEND
 
 public:
@@ -31,7 +31,9 @@ public:
 public:
     // static variables
     // NOLINTBEGIN
-    MCNAPI static ::std::string_view const& NAME();
+#if !defined(LL_PLAT_A)
+    MCAPI static ::std::string_view const& NAME();
+#endif
     // NOLINTEND
 };
 

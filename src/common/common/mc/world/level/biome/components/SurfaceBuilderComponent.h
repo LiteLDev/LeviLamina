@@ -14,13 +14,55 @@ struct SurfaceBuilderComponent : public ::BiomeComponentBase {
 public:
     // member variables
     // NOLINTBEGIN
-    ::ll::TypedStorage<8, 8, ::gsl::not_null<::ISurfaceBuilder const*>> mSurfaceBuilder;
+    ::gsl::not_null<::ISurfaceBuilder const*> mSurfaceBuilder;
     // NOLINTEND
 
 public:
     // virtual functions
     // NOLINTBEGIN
-    virtual ~SurfaceBuilderComponent() /*override*/ = default;
+    virtual ~SurfaceBuilderComponent() /*override*/;
+    // NOLINTEND
+
+public:
+    // member functions
+    // NOLINTBEGIN
+#if defined(LL_PLAT_A)
+    MCNAPI explicit SurfaceBuilderComponent(::ISurfaceBuilder const& builder);
+#endif
+    // NOLINTEND
+
+public:
+    // special member functions without symbols
+    // NOLINTBEGIN
+    SurfaceBuilderComponent() = default;
+
+#if !defined(LL_PLAT_A)
+    explicit SurfaceBuilderComponent(::ISurfaceBuilder const& builder);
+#endif
+
+    SurfaceBuilderComponent(::SurfaceBuilderComponent const&) = default;
+
+    SurfaceBuilderComponent(::SurfaceBuilderComponent&&) = default;
+
+    ::SurfaceBuilderComponent& operator=(::SurfaceBuilderComponent const&) = default;
+
+    ::SurfaceBuilderComponent& operator=(::SurfaceBuilderComponent&&) = default;
+    // NOLINTEND
+
+public:
+    // constructor thunks
+    // NOLINTBEGIN
+#if defined(LL_PLAT_A)
+    MCNAPI void* $constructor(::ISurfaceBuilder const& builder);
+#endif
+    // NOLINTEND
+
+public:
+    // destructor thunk
+    // NOLINTBEGIN
+#if defined(LL_PLAT_A)
+    MCNAPI void $destructor();
+#endif
     // NOLINTEND
 
 public:

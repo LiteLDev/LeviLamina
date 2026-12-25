@@ -20,13 +20,13 @@ struct CustomGeometryBlock {
 public:
     // member variables
     // NOLINTBEGIN
-    ::ll::TypedStorage<4, 4, float>                                                        mPosRandom;
-    ::ll::TypedStorage<2, 2, ::ClientBlockPipeline::BlockLookupId>                         mBlockId;
-    ::ll::TypedStorage<8, 16, ::std::shared_ptr<::ClientBlockPipeline::IResolvedTint>>     mResolvedTint;
-    ::ll::TypedStorage<4, 12, ::Vec3>                                                      mOffset;
-    ::ll::TypedStorage<1, 3, ::ClientBlockPipeline::PackedPosition>                        mPosition;
-    ::ll::TypedStorage<1, 1, ::Flip>                                                       mFlipRotation;
-    ::ll::TypedStorage<8, 16, ::std::shared_ptr<::ClientBlockPipeline::ISchematicsMapper>> mSchematicsMapper;
+    float                                                       mPosRandom;
+    ::ClientBlockPipeline::BlockLookupId                        mBlockId;
+    ::std::shared_ptr<::ClientBlockPipeline::IResolvedTint>     mResolvedTint;
+    ::Vec3                                                      mOffset;
+    ::ClientBlockPipeline::PackedPosition                       mPosition;
+    ::Flip                                                      mFlipRotation;
+    ::std::shared_ptr<::ClientBlockPipeline::ISchematicsMapper> mSchematicsMapper;
     // NOLINTEND
 
 public:
@@ -38,7 +38,7 @@ public:
 public:
     // destructor thunk
     // NOLINTBEGIN
-    MCNAPI void $dtor();
+    MCNAPI void $destructor();
     // NOLINTEND
 };
 

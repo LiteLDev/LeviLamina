@@ -6,6 +6,9 @@
 // clang-format off
 struct AnyAccessStrategyOptions;
 struct DirectoryAccessStrategyOptions;
+#if defined(LL_PLAT_A)
+struct EncryptedAccessStrategyOptions;
+#endif
 struct EncryptedZipAccessStrategyOptions;
 struct PackAccessStrategies;
 struct ZipAccessStrategyOptions;
@@ -18,6 +21,10 @@ public:
     MCNAPI static ::PackAccessStrategies create(::AnyAccessStrategyOptions const& create);
 
     MCNAPI static ::PackAccessStrategies createForDirectory(::DirectoryAccessStrategyOptions const& create);
+
+#if defined(LL_PLAT_A)
+    MCNAPI static ::PackAccessStrategies createForEncrypted(::EncryptedAccessStrategyOptions const& create);
+#endif
 
     MCNAPI static ::PackAccessStrategies createForEncryptedZip(::EncryptedZipAccessStrategyOptions const& create);
 

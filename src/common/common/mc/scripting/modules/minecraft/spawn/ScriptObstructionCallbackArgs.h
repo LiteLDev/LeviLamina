@@ -7,10 +7,14 @@
 
 // auto generated forward declare list
 // clang-format off
+class BlockSource;
+class Mob;
 namespace ScriptModuleMinecraft { class ScriptActor; }
 namespace ScriptModuleMinecraft { class ScriptDimension; }
 namespace ScriptModuleMinecraft { class ScriptEntitySpawnType; }
+namespace Scripting { class WeakLifetimeScope; }
 namespace Scripting { struct ClassBinding; }
+namespace br::spawn { struct EntityType; }
 // clang-format on
 
 namespace ScriptModuleMinecraft {
@@ -19,11 +23,38 @@ class ScriptObstructionCallbackArgs {
 public:
     // member variables
     // NOLINTBEGIN
-    ::ll::TypedStorage<8, 32, ::Scripting::StrongTypedObjectHandle<::ScriptModuleMinecraft::ScriptEntitySpawnType>>
-        mEntitySpawnType;
-    ::ll::TypedStorage<8, 32, ::Scripting::StrongTypedObjectHandle<::ScriptModuleMinecraft::ScriptActor>> mEntity;
-    ::ll::TypedStorage<8, 32, ::Scripting::StrongTypedObjectHandle<::ScriptModuleMinecraft::ScriptDimension>>
-        mDimension;
+    ::Scripting::StrongTypedObjectHandle<::ScriptModuleMinecraft::ScriptEntitySpawnType> mEntitySpawnType;
+    ::Scripting::StrongTypedObjectHandle<::ScriptModuleMinecraft::ScriptActor>           mEntity;
+    ::Scripting::StrongTypedObjectHandle<::ScriptModuleMinecraft::ScriptDimension>       mDimension;
+    // NOLINTEND
+
+public:
+    // special member functions without symbols
+    // NOLINTBEGIN
+    ScriptObstructionCallbackArgs(::ScriptModuleMinecraft::ScriptObstructionCallbackArgs const&) = default;
+
+    ScriptObstructionCallbackArgs(::ScriptModuleMinecraft::ScriptObstructionCallbackArgs&&) = default;
+
+    ScriptObstructionCallbackArgs(
+        ::Scripting::WeakLifetimeScope,
+        ::br::spawn::EntityType const&,
+        ::BlockSource&,
+        ::Mob const&
+    );
+
+    ~ScriptObstructionCallbackArgs() = default;
+
+    ::ScriptModuleMinecraft::ScriptObstructionCallbackArgs&
+    operator=(::ScriptModuleMinecraft::ScriptObstructionCallbackArgs const&) = default;
+
+    ::ScriptModuleMinecraft::ScriptObstructionCallbackArgs&
+    operator=(::ScriptModuleMinecraft::ScriptObstructionCallbackArgs&&) = default;
+    // NOLINTEND
+
+public:
+    // prevent constructor by default
+    // NOLINTBEGIN
+    ScriptObstructionCallbackArgs();
     // NOLINTEND
 
 public:

@@ -8,6 +8,7 @@ class EntityContext;
 // clang-format on
 
 namespace IsSolidMobComponentUtility {
+
 // functions
 // NOLINTBEGIN
 MCNAPI void updateFromActorFlags(::EntityContext& entity);

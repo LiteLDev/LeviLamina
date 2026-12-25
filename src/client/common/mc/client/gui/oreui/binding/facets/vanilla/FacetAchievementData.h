@@ -13,30 +13,26 @@ struct FacetAchievementData {
 public:
     // member variables
     // NOLINTBEGIN
-    ::ll::TypedStorage<8, 32, ::std::string>                              mId;
-    ::ll::TypedStorage<8, 32, ::std::string>                              mPlatformIndependentId;
-    ::ll::TypedStorage<8, 32, ::std::string>                              mAchievementName;
-    ::ll::TypedStorage<8, 32, ::std::string>                              mDescription;
-    ::ll::TypedStorage<4, 4, int>                                         mGamerScore;
-    ::ll::TypedStorage<8, 8, int64>                                       mDateUnlocked;
-    ::ll::TypedStorage<8, 96, ::OreUI::AllowListPath>                     mAchievementImageURL;
-    ::ll::TypedStorage<1, 1, bool>                                        mIsLocked;
-    ::ll::TypedStorage<1, 1, bool>                                        mIsSecret;
-    ::ll::TypedStorage<4, 4, float>                                       mProgressCompleted;
-    ::ll::TypedStorage<4, 4, float>                                       mProgressTarget;
-    ::ll::TypedStorage<4, 4, ::ManualAchievementTracking::TrackedSetting> mTrackedByUser;
-    ::ll::TypedStorage<4, 4, int>                                         mSuggestedOrder;
-    ::ll::TypedStorage<8, 32, ::std::string>                              mPersonaRewardId;
-    ::ll::TypedStorage<1, 1, bool>                                        mHasPersonaReward;
-    ::ll::TypedStorage<1, 1, bool>                                        mIsPersonaRewardOwned;
-    ::ll::TypedStorage<8, 32, ::std::string>                              mPersonaRewardName;
-    ::ll::TypedStorage<8, 96, ::OreUI::AllowListPath>                     mPersonaRewardImageURL;
-    ::ll::TypedStorage<1, 1, ::persona::Rarity>                           mPersonaRewardRarity;
+    ::std::string                               mId;
+    ::std::string                               mPlatformIndependentId;
+    ::std::string                               mAchievementName;
+    ::std::string                               mDescription;
+    int                                         mGamerScore;
+    int64                                       mDateUnlocked;
+    ::OreUI::AllowListPath                      mAchievementImageURL;
+    bool                                        mIsLocked;
+    bool                                        mIsSecret;
+    float                                       mProgressCompleted;
+    float                                       mProgressTarget;
+    ::ManualAchievementTracking::TrackedSetting mTrackedByUser;
+    int                                         mSuggestedOrder;
+    ::std::string                               mPersonaRewardId;
+    bool                                        mHasPersonaReward;
+    bool                                        mIsPersonaRewardOwned;
+    ::std::string                               mPersonaRewardName;
+    ::OreUI::AllowListPath                      mPersonaRewardImageURL;
+    ::persona::Rarity                           mPersonaRewardRarity;
     // NOLINTEND
-
-public:
-    // prevent constructor by default
-    FacetAchievementData& operator=(FacetAchievementData const&);
 
 public:
     // member functions
@@ -49,17 +45,23 @@ public:
     // NOLINTEND
 
 public:
+    // prevent constructor by default
+    // NOLINTBEGIN
+    FacetAchievementData& operator=(FacetAchievementData const&);
+    // NOLINTEND
+
+public:
     // constructor thunks
     // NOLINTBEGIN
-    MCNAPI void* $ctor();
+    MCNAPI void* $constructor();
 
-    MCNAPI void* $ctor(::OreUI::FacetAchievementData const&);
+    MCNAPI void* $constructor(::OreUI::FacetAchievementData const&);
     // NOLINTEND
 
 public:
     // destructor thunk
     // NOLINTBEGIN
-    MCNAPI void $dtor();
+    MCNAPI void $destructor();
     // NOLINTEND
 };
 

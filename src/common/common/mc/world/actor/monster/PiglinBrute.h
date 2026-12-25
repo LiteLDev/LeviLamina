@@ -3,6 +3,10 @@
 #include "mc/_HeaderOutputPredefine.h"
 
 // auto generated inclusion list
+#include "mc/legacy/ActorUniqueID.h"
+#include "mc/world/actor/Mob.h"
+#include "mc/world/actor/monster/HumanoidMonster.h"
+#include "mc/world/actor/monster/Monster.h"
 #include "mc/world/actor/monster/Piglin.h"
 
 // auto generated forward declare list
@@ -14,8 +18,10 @@ struct ActorDefinitionIdentifier;
 
 class PiglinBrute : public ::Piglin {
 public:
-    // prevent constructor by default
-    PiglinBrute();
+    // virtual functions
+    // NOLINTBEGIN
+    virtual ~PiglinBrute() /*override*/ = default;
+    // NOLINTEND
 
 public:
     // member functions
@@ -28,9 +34,15 @@ public:
     // NOLINTEND
 
 public:
+    // prevent constructor by default
+    // NOLINTBEGIN
+    PiglinBrute();
+    // NOLINTEND
+
+public:
     // constructor thunks
     // NOLINTBEGIN
-    MCNAPI void* $ctor(
+    MCNAPI void* $constructor(
         ::ActorDefinitionGroup*            definitions,
         ::ActorDefinitionIdentifier const& definitionName,
         ::EntityContext&                   entityContext

@@ -29,24 +29,24 @@ public:
     public:
         // member variables
         // NOLINTBEGIN
-        ::ll::TypedStorage<8, 32, ::mce::TexturePtr> mTexture;
-        ::ll::TypedStorage<4, 8, ::glm::vec2>        mUV;
-        ::ll::TypedStorage<4, 8, ::glm::vec2>        mUVScale;
+        ::mce::TexturePtr mTexture;
+        ::glm::vec2       mUV;
+        ::glm::vec2       mUVScale;
         // NOLINTEND
     };
 
 public:
     // member variables
     // NOLINTBEGIN
-    ::ll::TypedStorage<1, 1, bool>                                                              mHasLoadedTextures;
-    ::ll::TypedStorage<8, 24, ::std::vector<::BannerPatternRenderer::BannerPatternTextureInfo>> mTextures;
-    ::ll::TypedStorage<8, 24, ::std::vector<::mce::Color>>                                      mColors;
+    bool                                                             mHasLoadedTextures;
+    ::std::vector<::BannerPatternRenderer::BannerPatternTextureInfo> mTextures;
+    ::std::vector<::mce::Color>                                      mColors;
     // NOLINTEND
 
 public:
     // virtual functions
     // NOLINTBEGIN
-    virtual ~BannerPatternRenderer() /*override*/ = default;
+    virtual ~BannerPatternRenderer() /*override*/;
 
     virtual ::std::shared_ptr<::UICustomRenderer> clone() const /*override*/;
 
@@ -54,6 +54,20 @@ public:
 
     virtual void
     render(::MinecraftUIRenderContext& renderContext, ::IClientInstance&, ::UIControl& owner, int) /*override*/;
+    // NOLINTEND
+
+public:
+    // special member functions without symbols
+    // NOLINTBEGIN
+    BannerPatternRenderer() = default;
+    // NOLINTEND
+
+public:
+    // destructor thunk
+    // NOLINTBEGIN
+#if defined(LL_PLAT_A)
+    MCNAPI void $destructor();
+#endif
     // NOLINTEND
 
 public:
@@ -71,6 +85,12 @@ public:
     // NOLINTBEGIN
     MCNAPI static void** $vftableForActorShaderManager();
 
+#if defined(LL_PLAT_C)
     MCNAPI static void** $vftableForMinecraftUICustomRenderer();
+#endif
+
+#if defined(LL_PLAT_A)
+    MCNAPI static void** $vftable();
+#endif
     // NOLINTEND
 };

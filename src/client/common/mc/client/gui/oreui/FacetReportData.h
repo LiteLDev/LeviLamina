@@ -6,10 +6,13 @@
 #include "mc/client/gui/oreui/resources/AllowListPath.h"
 #include "mc/client/realms/PostStatus.h"
 #include "mc/client/realms/stories/FetchStatus.h"
-#include "mc/client/services/clubs/ReportedItem.h"
+#include "mc/deps/core/utility/NonOwnerPointer.h"
 
 // auto generated forward declare list
 // clang-format off
+class DateManager;
+class ProfanityContext;
+namespace Clubs { struct ReportedItem; }
 namespace Realms::Stories { class RealmsFeedModeration; }
 // clang-format on
 
@@ -19,24 +22,30 @@ struct FacetReportData {
 public:
     // member variables
     // NOLINTBEGIN
-    ::ll::TypedStorage<8, 32, ::std::string>                                            mId;
-    ::ll::TypedStorage<8, 32, ::std::string>                                            mFeedItemId;
-    ::ll::TypedStorage<8, 32, ::std::string>                                            mBody;
-    ::ll::TypedStorage<8, 32, ::std::string>                                            mTimePosted;
-    ::ll::TypedStorage<8, 32, ::std::string>                                            mTimePostedNarration;
-    ::ll::TypedStorage<8, 96, ::OreUI::AllowListPath>                                   mImagePath;
-    ::ll::TypedStorage<1, 1, bool>                                                      mDirty;
-    ::ll::TypedStorage<4, 4, ::Realms::Stories::PostStatus>                             mDeletePrevStatus;
-    ::ll::TypedStorage<4, 4, ::Realms::Stories::PostStatus>                             mReportToXboxPrevStatus;
-    ::ll::TypedStorage<8, 24, ::std::vector<::std::string>>                             mReporterXuids;
-    ::ll::TypedStorage<8, 560, ::Clubs::ReportedItem>                                   mReportItem;
-    ::ll::TypedStorage<8, 16, ::std::weak_ptr<::Realms::Stories::RealmsFeedModeration>> mFeedModeration;
-    ::ll::TypedStorage<8, 24, ::std::vector<::std::string> const>                       NO_PLAYERS;
+    ::std::string                                            mId;
+    ::std::string                                            mFeedItemId;
+    ::std::string                                            mBody;
+    ::std::string                                            mTimePosted;
+    ::std::string                                            mTimePostedNarration;
+    ::OreUI::AllowListPath                                   mImagePath;
+    bool                                                     mDirty;
+    ::Realms::Stories::PostStatus                            mDeletePrevStatus;
+    ::Realms::Stories::PostStatus                            mReportToXboxPrevStatus;
+    ::std::vector<::std::string>                             mReporterXuids;
+    ::ll::UntypedStorage<8, LL_PLATVAL_SC(456, 560)>         mReportItem;
+    ::std::weak_ptr<::Realms::Stories::RealmsFeedModeration> mFeedModeration;
+    ::std::vector<::std::string> const                       NO_PLAYERS;
     // NOLINTEND
 
 public:
     // member functions
     // NOLINTBEGIN
+    MCNAPI FacetReportData(::OreUI::RealmsStories::FacetReportData const&);
+
+    MCNAPI FacetReportData(::OreUI::RealmsStories::FacetReportData&&);
+
+    MCNAPI ~FacetReportData();
+
     MCNAPI ::std::string const& getAuthorXuid() const;
 
     MCNAPI ::Realms::Stories::PostStatus getDeleteStatus() const;
@@ -75,9 +84,42 @@ public:
     // NOLINTEND
 
 public:
+    // special member functions without symbols
+    // NOLINTBEGIN
+    FacetReportData(
+        ::Clubs::ReportedItem,
+        ::Bedrock::NotNullNonOwnerPtr<::DateManager const>,
+        ::OreUI::AllowListPath,
+        ::std::weak_ptr<::Realms::Stories::RealmsFeedModeration>,
+        ::Bedrock::NotNullNonOwnerPtr<::ProfanityContext>
+    );
+    // NOLINTEND
+
+public:
+    // prevent constructor by default
+    // NOLINTBEGIN
+    FacetReportData& operator=(FacetReportData const&);
+    FacetReportData();
+    // NOLINTEND
+
+public:
     // static variables
     // NOLINTBEGIN
     MCNAPI static ::std::add_lvalue_reference_t<char const[29]> NAME();
+    // NOLINTEND
+
+public:
+    // constructor thunks
+    // NOLINTBEGIN
+    MCNAPI void* $constructor(::OreUI::RealmsStories::FacetReportData const&);
+
+    MCNAPI void* $constructor(::OreUI::RealmsStories::FacetReportData&&);
+    // NOLINTEND
+
+public:
+    // destructor thunk
+    // NOLINTBEGIN
+    MCNAPI void $destructor();
     // NOLINTEND
 };
 

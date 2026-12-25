@@ -10,17 +10,27 @@
 
 // auto generated forward declare list
 // clang-format off
+#if defined(LL_PLAT_A)
+class AABB;
+#endif
 class ActorDamageSource;
 class ActorDefinitionGroup;
 class ActorHurtResult;
+#if !defined(LL_PLAT_S)
 class BlockSource;
+#endif
 class CompoundTag;
 class DataLoadHelper;
 class EntityContext;
 class ListTag;
 class Packet;
 class Player;
+#if !defined(LL_PLAT_S)
 class Vec3;
+#endif
+#if defined(LL_PLAT_A)
+struct AABBShapeComponent;
+#endif
 struct ActorDefinitionIdentifier;
 struct ActorUniqueID;
 struct HurtParameters;
@@ -39,24 +49,24 @@ protected:
     public:
         // member variables
         // NOLINTBEGIN
-        ::ll::TypedStorage<1, 1, bool>  mUseAdjustments;
-        ::ll::TypedStorage<4, 4, float> mFirstRenderedYaw;
+        bool  mUseAdjustments;
+        float mFirstRenderedYaw;
         // NOLINTEND
     };
 
 public:
     // member variables
     // NOLINTBEGIN
-    ::ll::TypedStorage<8, 152, ::ItemStack>                                        mItem;
-    ::ll::TypedStorage<4, 4, int>                                                  mAge;
-    ::ll::TypedStorage<4, 4, int>                                                  mPickupDelay;
-    ::ll::TypedStorage<4, 4, int>                                                  mThrowTime;
-    ::ll::TypedStorage<4, 4, float>                                                mBobOffs;
-    ::ll::TypedStorage<4, 4, int>                                                  mHealth;
-    ::ll::TypedStorage<4, 4, int>                                                  mLifeTime;
-    ::ll::TypedStorage<1, 1, bool>                                                 mIsInItemFrame;
-    ::ll::TypedStorage<1, 1, bool>                                                 mIsFromFishing;
-    ::ll::TypedStorage<4, 12, ::std::optional<::ItemActor::ItemRenderAdjustments>> mRenderAdjustments;
+    ::ItemStack                                         mItem;
+    int                                                 mAge;
+    int                                                 mPickupDelay;
+    int                                                 mThrowTime;
+    float                                               mBobOffs;
+    int                                                 mHealth;
+    int                                                 mLifeTime;
+    bool                                                mIsInItemFrame;
+    bool                                                mIsFromFishing;
+    ::std::optional<::ItemActor::ItemRenderAdjustments> mRenderAdjustments;
     // NOLINTEND
 
 public:
@@ -85,7 +95,7 @@ public:
     // NOLINTBEGIN
     virtual void reloadHardcoded(::ActorInitializationMethod, ::VariantParameterList const&) /*override*/;
 
-    virtual ~ItemActor() /*override*/ = default;
+    virtual ~ItemActor() /*override*/;
 
     virtual void playerTouch(::Player& player) /*override*/;
 
@@ -123,7 +133,7 @@ public:
 
     MCNAPI void _validateItem();
 
-#ifdef LL_PLAT_C
+#if !defined(LL_PLAT_S)
     MCNAPI void clientInitialize(
         ::BlockSource&     region,
         ::Vec3 const&      pos,
@@ -134,13 +144,37 @@ public:
     );
 #endif
 
-    MCAPI void postNormalTick();
+#if defined(LL_PLAT_A)
+    MCNAPI ::std::optional<::ItemActor::ItemRenderAdjustments>& getRenderAdjustments();
+
+    MCNAPI ::std::optional<::ItemActor::ItemRenderAdjustments> const& getRenderAdjustments() const;
+#endif
+
+    LL_PLATVAL_CA(MCAPI, MCNAPI) void postNormalTick();
+
+#if defined(LL_PLAT_A)
+    MCNAPI void setSourceEntity(::Actor const* owner);
+#endif
+    // NOLINTEND
+
+public:
+    // prevent constructor by default
+    // NOLINTBEGIN
+    ItemActor();
+    // NOLINTEND
+
+public:
+    // static functions
+    // NOLINTBEGIN
+#if defined(LL_PLAT_A)
+    MCNAPI static ::AABB getLiquidAABB(::AABBShapeComponent const& aabbShapeComponent);
+#endif
     // NOLINTEND
 
 public:
     // constructor thunks
     // NOLINTBEGIN
-    MCNAPI void* $ctor(
+    MCNAPI void* $constructor(
         ::ActorDefinitionGroup*            definitions,
         ::ActorDefinitionIdentifier const& definitionName,
         ::EntityContext&                   entityContext
@@ -148,30 +182,47 @@ public:
     // NOLINTEND
 
 public:
+    // destructor thunk
+    // NOLINTBEGIN
+#if defined(LL_PLAT_A)
+    MCNAPI void $destructor();
+#endif
+    // NOLINTEND
+
+public:
     // virtual function thunks
     // NOLINTBEGIN
     MCNAPI void $reloadHardcoded(::ActorInitializationMethod, ::VariantParameterList const&);
 
-    MCAPI void $playerTouch(::Player& player);
+    LL_PLATVAL_CA(MCAPI, MCNAPI) void $playerTouch(::Player& player);
 
     MCNAPI ::std::unique_ptr<::Packet> $tryCreateAddActorPacket();
 
     MCNAPI ::ActorUniqueID $getSourceUniqueID() const;
 
-    MCAPI bool $isInvulnerableTo(::ActorDamageSource const& source) const;
+    LL_PLATVAL_CA(MCAPI, MCNAPI) bool $isInvulnerableTo(::ActorDamageSource const& source) const;
 
     MCNAPI bool $canSynchronizeNewEntity() const;
 
     MCNAPI void $handleEntityEvent(::ActorEvent eventId, int data);
 
-    MCAPI bool $isFireImmune() const;
+    LL_PLATVAL_CA(MCAPI, MCNAPI) bool $isFireImmune() const;
 
-    MCAPI ::ActorHurtResult $_hurt(::ActorDamageSource const&, float damage, ::HurtParameters const&);
+    LL_PLATVAL_CA(
+        MCAPI,
+        MCNAPI
+    )::ActorHurtResult $_hurt(::ActorDamageSource const&, float damage, ::HurtParameters const&);
 
     MCNAPI void $addAdditionalSaveData(::CompoundTag& entityTag) const;
 
     MCNAPI void $readAdditionalSaveData(::CompoundTag const& tag, ::DataLoadHelper& dataLoadHelper);
+    // NOLINTEND
 
-
+public:
+    // vftables
+    // NOLINTBEGIN
+#if defined(LL_PLAT_A)
+    MCNAPI static void** $vftable();
+#endif
     // NOLINTEND
 };

@@ -25,44 +25,39 @@ class SocialPlayerObject : public ::OreUI::PropertyObject<::OreUI::SocialPlayerO
 public:
     // member variables
     // NOLINTBEGIN
-    ::ll::TypedStorage<8, 208, ::OreUI::Property<::std::optional<::std::string>, ::std::optional<::std::string>>>
-        mMaybeActorId;
-    ::ll::TypedStorage<8, 208, ::OreUI::Property<::std::optional<::std::string>, ::std::optional<::std::string>>>
-        mMaybeXuid;
-    ::ll::TypedStorage<8, 208, ::OreUI::Property<::std::optional<::std::string>, ::std::optional<::std::string>>>
-                                                                                mMaybePlatformId;
-    ::ll::TypedStorage<8, 200, ::OreUI::Property<::std::string, ::std::string>> mGamerTag;
-    ::ll::TypedStorage<8, 200, ::OreUI::Property<::std::string, ::std::string>> mGamerIcon;
-    ::ll::TypedStorage<8, 208, ::OreUI::Property<::std::optional<::std::string>, ::std::optional<::std::string>>>
-        mPlayingOnServerId;
-    ::ll::TypedStorage<8, 208, ::OreUI::Property<::std::optional<::std::string>, ::std::optional<::std::string>>>
-                                                                                                    mPlayingOnRealmId;
-    ::ll::TypedStorage<8, 176, ::OreUI::Property<::OreUI::SocialPresence, ::OreUI::SocialPresence>> mPresence;
-    ::ll::TypedStorage<8, 176, ::OreUI::Property<::OreUI::PartyPresence, ::OreUI::PartyPresence>>   mPartyPresence;
-    ::ll::TypedStorage<8, 200, ::OreUI::Property<::std::string, ::std::string>>                     mPresenceTitleName;
-    ::ll::TypedStorage<8, 200, ::OreUI::Property<::std::string, ::std::string>>                     mPresenceMessage;
-    ::ll::TypedStorage<8, 176, ::OreUI::Property<::Social::TitleHistory, ::Social::TitleHistory>>   mTitleHistory;
-    ::ll::TypedStorage<8, 176, ::OreUI::Property<bool, bool>>                                       mIsCurrentlyPlaying;
-    ::ll::TypedStorage<8, 176, ::OreUI::Property<bool, bool>>                                       mIsInSameGame;
-    ::ll::TypedStorage<8, 176, ::OreUI::Property<::RelationshipStatus, ::RelationshipStatus>>       mFavoriteStatus;
-    ::ll::TypedStorage<
-        8,
-        176,
-        ::OreUI::Property<::std::optional<::PlayerPermissionLevel>, ::std::optional<::PlayerPermissionLevel>>>
-                                                                                                mPermissionLevel;
-    ::ll::TypedStorage<8, 176, ::OreUI::Property<::std::optional<bool>, ::std::optional<bool>>> mIsBlocked;
-    ::ll::TypedStorage<8, 176, ::OreUI::Property<::std::optional<bool>, ::std::optional<bool>>> mIsMuted;
-    ::ll::TypedStorage<8, 176, ::OreUI::Property<::Social::RelationToCurrentUser, ::Social::RelationToCurrentUser>>
-        mRelation;
+    ::OreUI::Property<::std::optional<::std::string>, ::std::optional<::std::string>> mMaybeActorId;
+    ::OreUI::Property<::std::optional<::std::string>, ::std::optional<::std::string>> mMaybeXuid;
+    ::OreUI::Property<::std::optional<::std::string>, ::std::optional<::std::string>> mMaybePlatformId;
+    ::OreUI::Property<::std::string, ::std::string>                                   mGamerTag;
+    ::OreUI::Property<::std::string, ::std::string>                                   mGamerIcon;
+    ::OreUI::Property<::std::optional<::std::string>, ::std::optional<::std::string>> mPlayingOnServerId;
+    ::OreUI::Property<::std::optional<::std::string>, ::std::optional<::std::string>> mPlayingOnRealmId;
+    ::OreUI::Property<::OreUI::SocialPresence, ::OreUI::SocialPresence>               mPresence;
+    ::OreUI::Property<::OreUI::PartyPresence, ::OreUI::PartyPresence>                 mPartyPresence;
+    ::OreUI::Property<::std::string, ::std::string>                                   mPresenceTitleName;
+    ::OreUI::Property<::std::string, ::std::string>                                   mPresenceMessage;
+    ::OreUI::Property<::Social::TitleHistory, ::Social::TitleHistory>                 mTitleHistory;
+    ::OreUI::Property<bool, bool>                                                     mIsCurrentlyPlaying;
+    ::OreUI::Property<bool, bool>                                                     mIsInSameGame;
+    ::OreUI::Property<::RelationshipStatus, ::RelationshipStatus>                     mFavoriteStatus;
+    ::OreUI::Property<::std::optional<::PlayerPermissionLevel>, ::std::optional<::PlayerPermissionLevel>>
+                                                                                        mPermissionLevel;
+    ::OreUI::Property<::std::optional<bool>, ::std::optional<bool>>                     mIsBlocked;
+    ::OreUI::Property<::std::optional<bool>, ::std::optional<bool>>                     mIsMuted;
+    ::OreUI::Property<::Social::RelationToCurrentUser, ::Social::RelationToCurrentUser> mRelation;
     // NOLINTEND
 
 public:
-    // prevent constructor by default
-    SocialPlayerObject();
+    // virtual functions
+    // NOLINTBEGIN
+    virtual ~SocialPlayerObject() /*override*/ = default;
+    // NOLINTEND
 
 public:
     // member functions
     // NOLINTBEGIN
+    MCNAPI SocialPlayerObject(::OreUI::SocialPlayerObject&&);
+
     MCNAPI SocialPlayerObject(
         ::std::string                     name,
         ::OreUI::Detail::IPropertyObject* parent,
@@ -71,10 +66,40 @@ public:
     // NOLINTEND
 
 public:
+    // special member functions without symbols
+    // NOLINTBEGIN
+    SocialPlayerObject(::OreUI::Detail::IPropertyObject*, ::OreUI::SocialPlayerData const&);
+    // NOLINTEND
+
+public:
+    // prevent constructor by default
+    // NOLINTBEGIN
+    SocialPlayerObject& operator=(SocialPlayerObject const&);
+    SocialPlayerObject();
+    SocialPlayerObject(SocialPlayerObject const&);
+    // NOLINTEND
+
+public:
     // constructor thunks
     // NOLINTBEGIN
+    MCNAPI void* $constructor(::OreUI::SocialPlayerObject&&);
+
     MCNAPI void*
-    $ctor(::std::string name, ::OreUI::Detail::IPropertyObject* parent, ::OreUI::SocialPlayerData const& data);
+    $constructor(::std::string name, ::OreUI::Detail::IPropertyObject* parent, ::OreUI::SocialPlayerData const& data);
+    // NOLINTEND
+
+public:
+    // destructor thunk
+    // NOLINTBEGIN
+    MCNAPI void $destructor();
+    // NOLINTEND
+
+public:
+    // vftables
+    // NOLINTBEGIN
+#if defined(LL_PLAT_A)
+    MCNAPI static void** $vftable();
+#endif
     // NOLINTEND
 };
 

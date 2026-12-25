@@ -3,6 +3,7 @@
 #include "mc/_HeaderOutputPredefine.h"
 
 // auto generated inclusion list
+#include "mc/deps/core/utility/EnableNonOwnerReferences.h"
 #include "mc/resources/pack_command/IPackCommandPipeline.h"
 
 // auto generated forward declare list
@@ -20,16 +21,10 @@ class PackCommandIntercept : public ::PackCommand::IPackCommandPipeline {
 public:
     // member variables
     // NOLINTBEGIN
-    ::ll::UntypedStorage<8, 8>  mUnkd8d66c;
-    ::ll::UntypedStorage<8, 24> mUnk688368;
-    ::ll::UntypedStorage<8, 24> mUnk216a5b;
+    ::ll::UntypedStorage<8, 8>  mUnk4f68f5;
+    ::ll::UntypedStorage<8, 24> mUnk982899;
+    ::ll::UntypedStorage<8, 24> mUnk6f2bd3;
     // NOLINTEND
-
-public:
-    // prevent constructor by default
-    PackCommandIntercept& operator=(PackCommandIntercept const&);
-    PackCommandIntercept(PackCommandIntercept const&);
-    PackCommandIntercept();
 
 public:
     // virtual functions
@@ -42,6 +37,28 @@ public:
     virtual ::PackCommand::PackCommandHandle submitRemove(::PackCommand::RemoveBatch&& commands) /*override*/;
 
     virtual ::TaskGroup& getTaskGroup() /*override*/;
+
+    virtual ~PackCommandIntercept() /*override*/ = default;
+    // NOLINTEND
+
+public:
+    // special member functions without symbols
+    // NOLINTBEGIN
+    explicit PackCommandIntercept(::TaskGroup&);
+    // NOLINTEND
+
+public:
+    // prevent constructor by default
+    // NOLINTBEGIN
+    PackCommandIntercept& operator=(PackCommandIntercept const&);
+    PackCommandIntercept();
+    PackCommandIntercept(PackCommandIntercept const&);
+    // NOLINTEND
+
+public:
+    // destructor thunk
+    // NOLINTBEGIN
+    MCNAPI void $destructor();
     // NOLINTEND
 
 public:
@@ -55,8 +72,14 @@ public:
     MCNAPI ::PackCommand::PackCommandHandle $submitRemove(::PackCommand::RemoveBatch&& commands);
 
     MCNAPI ::TaskGroup& $getTaskGroup();
+    // NOLINTEND
 
-
+public:
+    // vftables
+    // NOLINTBEGIN
+#if defined(LL_PLAT_A)
+    MCNAPI static void** $vftable();
+#endif
     // NOLINTEND
 };
 

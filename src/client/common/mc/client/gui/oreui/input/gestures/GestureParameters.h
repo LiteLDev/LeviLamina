@@ -13,9 +13,9 @@ struct GestureParameters {
 public:
     // member variables
     // NOLINTBEGIN
-    ::ll::TypedStorage<8, 24, ::OreUI::TapGestureParameters>   tapParameters;
-    ::ll::TypedStorage<8, 24, ::OreUI::FlingGestureParameters> flingParameters;
-    ::ll::TypedStorage<4, 12, ::OreUI::PanGestureParameters>   panParameters;
+    ::OreUI::TapGestureParameters   tapParameters;
+    ::OreUI::FlingGestureParameters flingParameters;
+    ::OreUI::PanGestureParameters   panParameters;
     // NOLINTEND
 };
 

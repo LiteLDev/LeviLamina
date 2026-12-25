@@ -12,12 +12,8 @@ struct BiomeJsonDocumentGlue {
 public:
     // member variables
     // NOLINTBEGIN
-    ::ll::TypedStorage<8, 16, ::std::map<::std::string, ::std::function<::std::shared_ptr<::IBiomeComponentGlue>()>>>
-        mComponentGlueFactories;
-    ::ll::TypedStorage<
-        8,
-        16,
-        ::std::map<::std::string, ::std::function<::std::shared_ptr<::IBiomeEnvironmentAttributeGlue>()>>>
+    ::std::map<::std::string, ::std::function<::std::shared_ptr<::IBiomeComponentGlue>()>> mComponentGlueFactories;
+    ::std::map<::std::string, ::std::function<::std::shared_ptr<::IBiomeEnvironmentAttributeGlue>()>>
         mEnvironmentAttributeGlueFactories;
     // NOLINTEND
 };

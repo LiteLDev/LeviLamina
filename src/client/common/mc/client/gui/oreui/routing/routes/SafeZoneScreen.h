@@ -20,14 +20,8 @@ class SafeZoneScreen : public ::OreUI::IEntryPoint {
 public:
     // member variables
     // NOLINTBEGIN
-    ::ll::TypedStorage<8, 8, ::ui::ScreenTechStackSelector const&> mScreenTechStackSelector;
+    ::ui::ScreenTechStackSelector const& mScreenTechStackSelector;
     // NOLINTEND
-
-public:
-    // prevent constructor by default
-    SafeZoneScreen& operator=(SafeZoneScreen const&);
-    SafeZoneScreen(SafeZoneScreen const&);
-    SafeZoneScreen();
 
 public:
     // virtual functions
@@ -39,12 +33,50 @@ public:
         ::SceneFactory&                                     sceneFactory,
         ::Bedrock::NotNullNonOwnerPtr<::ISceneStack> const& sceneStack
     ) const /*override*/;
+
+    virtual ~SafeZoneScreen() /*override*/ = default;
+    // NOLINTEND
+
+public:
+    // member functions
+    // NOLINTBEGIN
+#if defined(LL_PLAT_A)
+    MCNAPI explicit SafeZoneScreen(::ui::ScreenTechStackSelector const& screenTechStackSelector);
+#endif
+    // NOLINTEND
+
+public:
+    // special member functions without symbols
+    // NOLINTBEGIN
+#if defined(LL_PLAT_C)
+    explicit SafeZoneScreen(::ui::ScreenTechStackSelector const& screenTechStackSelector);
+#endif
+    // NOLINTEND
+
+public:
+    // prevent constructor by default
+    // NOLINTBEGIN
+    SafeZoneScreen& operator=(SafeZoneScreen const&);
+    SafeZoneScreen();
+    SafeZoneScreen(SafeZoneScreen const&);
     // NOLINTEND
 
 public:
     // static variables
     // NOLINTBEGIN
-    MCNAPI static ::std::add_lvalue_reference_t<char const[]> ROUTE();
+#if defined(LL_PLAT_A)
+    MCNAPI static ::std::add_lvalue_reference_t<char const[16]> BASE_SCREEN_ID();
+#endif
+
+    MCNAPI static ::std::add_lvalue_reference_t<char const[10]> ROUTE();
+    // NOLINTEND
+
+public:
+    // constructor thunks
+    // NOLINTBEGIN
+#if defined(LL_PLAT_A)
+    MCNAPI void* $constructor(::ui::ScreenTechStackSelector const& screenTechStackSelector);
+#endif
     // NOLINTEND
 
 public:

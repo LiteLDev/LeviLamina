@@ -14,27 +14,27 @@ class IClientInstance;
 class SerializedSkinRef;
 class Skin;
 class SkinPackPin;
-struct SkinImages;
 namespace mce { class UUID; }
+struct SkinImages;
 // clang-format on
 
 class PaperDollClientInstanceUpdateContext : public ::IPaperDollUpdateContext {
 public:
     // member variables
     // NOLINTBEGIN
-    ::ll::TypedStorage<8, 8, ::IClientInstance&> mClient;
+    ::IClientInstance& mClient;
     // NOLINTEND
-
-public:
-    // prevent constructor by default
-    PaperDollClientInstanceUpdateContext& operator=(PaperDollClientInstanceUpdateContext const&);
-    PaperDollClientInstanceUpdateContext(PaperDollClientInstanceUpdateContext const&);
-    PaperDollClientInstanceUpdateContext();
 
 public:
     // virtual functions
     // NOLINTBEGIN
+#if defined(LL_PLAT_C)
     virtual ::brstd::move_only_function<void(::std::string_view) const> getRemoveSkinFunction() /*override*/;
+#endif
+
+#if defined(LL_PLAT_A)
+    virtual ::brstd::move_only_function<void(::std::string_view) const> getRemoveSkinFunction() /*override*/;
+#endif
 
     virtual ::Skin const* getSelectedSkin() /*override*/;
 
@@ -61,12 +61,52 @@ public:
     virtual ::std::shared_ptr<::ActorAnimationGroup> getActorAnimationGroup() /*override*/;
 
     virtual void playUI(::std::string const& name, float volume, float pitch) /*override*/;
+
+    virtual ~PaperDollClientInstanceUpdateContext() /*override*/ = default;
+    // NOLINTEND
+
+public:
+    // member functions
+    // NOLINTBEGIN
+#if defined(LL_PLAT_A)
+    MCNAPI explicit PaperDollClientInstanceUpdateContext(::IClientInstance& client);
+#endif
+    // NOLINTEND
+
+public:
+    // special member functions without symbols
+    // NOLINTBEGIN
+#if defined(LL_PLAT_C)
+    explicit PaperDollClientInstanceUpdateContext(::IClientInstance& client);
+#endif
+    // NOLINTEND
+
+public:
+    // prevent constructor by default
+    // NOLINTBEGIN
+    PaperDollClientInstanceUpdateContext& operator=(PaperDollClientInstanceUpdateContext const&);
+    PaperDollClientInstanceUpdateContext();
+    PaperDollClientInstanceUpdateContext(PaperDollClientInstanceUpdateContext const&);
+    // NOLINTEND
+
+public:
+    // constructor thunks
+    // NOLINTBEGIN
+#if defined(LL_PLAT_A)
+    MCNAPI void* $constructor(::IClientInstance& client);
+#endif
     // NOLINTEND
 
 public:
     // virtual function thunks
     // NOLINTBEGIN
+#if defined(LL_PLAT_C)
     MCNAPI ::brstd::move_only_function<void(::std::string_view) const> $getRemoveSkinFunction();
+#endif
+
+#if defined(LL_PLAT_A)
+    MCNAPI ::brstd::move_only_function<void(::std::string_view) const> $getRemoveSkinFunction();
+#endif
 
     MCNAPI ::Skin const* $getSelectedSkin();
 

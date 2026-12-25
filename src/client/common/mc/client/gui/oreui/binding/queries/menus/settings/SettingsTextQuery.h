@@ -19,14 +19,16 @@ class SettingsTextQuery : public ::OreUI::QueryBase<::OreUI::SettingsTextQuery> 
 public:
     // member variables
     // NOLINTBEGIN
-    ::ll::TypedStorage<8, 16, ::std::shared_ptr<::Settings::IRegistry>> mSettingsRegistry;
-    ::ll::TypedStorage<8, 784, ::OreUI::CommonProperties>               mCommonProperties;
-    ::ll::TypedStorage<8, 16, ::Bedrock::PubSub::Subscription>          mSettingsChangedSubscription;
+    ::std::shared_ptr<::Settings::IRegistry> mSettingsRegistry;
+    ::OreUI::CommonProperties                mCommonProperties;
+    ::Bedrock::PubSub::Subscription          mSettingsChangedSubscription;
     // NOLINTEND
 
 public:
-    // prevent constructor by default
-    SettingsTextQuery();
+    // virtual functions
+    // NOLINTBEGIN
+    virtual ~SettingsTextQuery() /*override*/ = default;
+    // NOLINTEND
 
 public:
     // member functions
@@ -37,9 +39,33 @@ public:
     // NOLINTEND
 
 public:
+    // prevent constructor by default
+    // NOLINTBEGIN
+    SettingsTextQuery();
+    // NOLINTEND
+
+public:
     // constructor thunks
     // NOLINTBEGIN
-    MCNAPI void* $ctor(::OreUI::ClientDependencies const& client, ::std::string const& id);
+    MCNAPI void* $constructor(::OreUI::ClientDependencies const& client, ::std::string const& id);
+    // NOLINTEND
+
+public:
+    // destructor thunk
+    // NOLINTBEGIN
+#if defined(LL_PLAT_A)
+    MCNAPI void $destructor();
+#endif
+    // NOLINTEND
+
+public:
+    // vftables
+    // NOLINTBEGIN
+#if defined(LL_PLAT_A)
+    MCNAPI static void** $vftable();
+
+    MCNAPI static void** $vftableForPropertyObject();
+#endif
     // NOLINTEND
 };
 

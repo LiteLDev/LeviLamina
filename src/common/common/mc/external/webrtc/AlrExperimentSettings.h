@@ -13,19 +13,30 @@ struct AlrExperimentSettings {
 public:
     // member variables
     // NOLINTBEGIN
-    ::ll::UntypedStorage<4, 4> mUnk27f7c1;
+    ::ll::UntypedStorage<4, 4> mUnk4402e8;
     ::ll::UntypedStorage<8, 8> mUnkb93548;
-    ::ll::UntypedStorage<4, 4> mUnkd2a113;
-    ::ll::UntypedStorage<4, 4> mUnkdcdea0;
-    ::ll::UntypedStorage<4, 4> mUnkebc91e;
-    ::ll::UntypedStorage<4, 4> mUnk66003b;
+    ::ll::UntypedStorage<4, 4> mUnka785bd;
+    ::ll::UntypedStorage<4, 4> mUnkeea45c;
+    ::ll::UntypedStorage<4, 4> mUnk130d46;
+    ::ll::UntypedStorage<4, 4> mUnka160bf;
+    // NOLINTEND
+
+public:
+    // special member functions without symbols
+    // NOLINTBEGIN
+#if defined(LL_PLAT_A)
+    AlrExperimentSettings() = default;
+#endif
     // NOLINTEND
 
 public:
     // prevent constructor by default
+    // NOLINTBEGIN
+#if !defined(LL_PLAT_A)
     AlrExperimentSettings& operator=(AlrExperimentSettings const&);
-    AlrExperimentSettings(AlrExperimentSettings const&);
     AlrExperimentSettings();
+#endif
+    // NOLINTEND
 
 public:
     // static functions
@@ -39,9 +50,11 @@ public:
 public:
     // static variables
     // NOLINTBEGIN
+#if !defined(LL_PLAT_A)
     MCNAPI static ::std::string_view const& kScreenshareProbingBweExperimentName();
 
     MCNAPI static ::std::string_view const& kStrictPacingAndProbingExperimentName();
+#endif
     // NOLINTEND
 };
 

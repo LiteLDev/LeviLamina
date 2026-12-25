@@ -4,7 +4,6 @@
 
 // auto generated inclusion list
 #include "mc/client/gui/screens/BaseScreen.h"
-#include "mc/client/renderer/game/OnCameraEffectRenderer.h"
 #include "mc/deps/core/math/Vec2.h"
 #include "mc/deps/core/math/Vec3.h"
 #include "mc/deps/core/utility/NonOwnerPointer.h"
@@ -23,51 +22,45 @@ class LevelRenderer;
 class Player;
 class RectangleArea;
 class ScreenContext;
+namespace mce { class Camera; }
 struct FrameRenderObject;
 struct ScreenSizeData;
-namespace mce { class Camera; }
 // clang-format on
 
 class InGamePlayScreen : public ::BaseScreen {
 public:
     // member variables
     // NOLINTBEGIN
-    ::ll::TypedStorage<4, 12, ::Vec3>                                           mPickDirection;
-    ::ll::TypedStorage<4, 8, ::Vec2>                                            mTurnDelta;
-    ::ll::TypedStorage<4, 8, ::Vec2>                                            mLastPlayerRotation;
-    ::ll::TypedStorage<4, 8, ::Vec2>                                            mLastPlayerAngleVel;
-    ::ll::TypedStorage<4, 8, ::Vec2>                                            mLastHandRotation;
-    ::ll::TypedStorage<4, 8, ::Vec2>                                            mLastHandVel;
-    ::ll::TypedStorage<8, 8, double>                                            mLastTime;
-    ::ll::TypedStorage<8, 8, double>                                            mLastVRStepSoundTime;
-    ::ll::TypedStorage<4, 12, ::Vec3>                                           mPreviousDirectTurnVector;
-    ::ll::TypedStorage<4, 4, float>                                             mTapTurnAmountRadians;
-    ::ll::TypedStorage<4, 4, float>                                             mLastDirectTurnAmountRadians;
-    ::ll::TypedStorage<4, 4, float>                                             mRotXTouch;
-    ::ll::TypedStorage<4, 4, float>                                             mRotYTouch;
-    ::ll::TypedStorage<4, 4, float>                                             mRotXTouchLast;
-    ::ll::TypedStorage<4, 4, float>                                             mRotYTouchLast;
-    ::ll::TypedStorage<4, 4, float>                                             mLastTickT;
-    ::ll::TypedStorage<4, 4, int>                                               mTick;
-    ::ll::TypedStorage<1, 1, bool>                                              mTapTurnActive;
-    ::ll::TypedStorage<1, 1, bool>                                              mPrevTapTurnActive;
-    ::ll::TypedStorage<1, 1, bool>                                              mPrevAtBorder;
-    ::ll::TypedStorage<1, 1, bool>                                              mRollTurnTempActivation;
-    ::ll::TypedStorage<4, 4, float>                                             mDXLast;
-    ::ll::TypedStorage<4, 4, float>                                             mDYLast;
-    ::ll::TypedStorage<4, 12, ::Vec3>                                           mLastHitLocation;
-    ::ll::TypedStorage<1, 1, bool>                                              mbHitLocationRecorded;
-    ::ll::TypedStorage<8, 8, ::std::unique_ptr<::FullScreenEffectRenderer>>     mFullscreenEffectRenderer;
-    ::ll::TypedStorage<8, 224, ::OnCameraEffectRenderer>                        mOnCameraEffectRenderer;
-    ::ll::TypedStorage<8, 8, ::IMinecraftGame&>                                 mMinecraft;
-    ::ll::TypedStorage<8, 24, ::Bedrock::NotNullNonOwnerPtr<::IClientInstance>> mClient;
+    ::Vec3                                           mPickDirection;
+    ::Vec2                                           mTurnDelta;
+    ::Vec2                                           mLastPlayerRotation;
+    ::Vec2                                           mLastPlayerAngleVel;
+    ::Vec2                                           mLastHandRotation;
+    ::Vec2                                           mLastHandVel;
+    double                                           mLastTime;
+    double                                           mLastVRStepSoundTime;
+    ::Vec3                                           mPreviousDirectTurnVector;
+    float                                            mTapTurnAmountRadians;
+    float                                            mLastDirectTurnAmountRadians;
+    float                                            mRotXTouch;
+    float                                            mRotYTouch;
+    float                                            mRotXTouchLast;
+    float                                            mRotYTouchLast;
+    float                                            mLastTickT;
+    int                                              mTick;
+    bool                                             mTapTurnActive;
+    bool                                             mPrevTapTurnActive;
+    bool                                             mPrevAtBorder;
+    bool                                             mRollTurnTempActivation;
+    float                                            mDXLast;
+    float                                            mDYLast;
+    ::Vec3                                           mLastHitLocation;
+    bool                                             mbHitLocationRecorded;
+    ::std::unique_ptr<::FullScreenEffectRenderer>    mFullscreenEffectRenderer;
+    ::ll::UntypedStorage<8, LL_PLATVAL_SC(208, 224)> mOnCameraEffectRenderer;
+    ::IMinecraftGame&                                mMinecraft;
+    ::Bedrock::NotNullNonOwnerPtr<::IClientInstance> mClient;
     // NOLINTEND
-
-public:
-    // prevent constructor by default
-    InGamePlayScreen& operator=(InGamePlayScreen const&);
-    InGamePlayScreen(InGamePlayScreen const&);
-    InGamePlayScreen();
 
 public:
     // virtual functions
@@ -160,15 +153,24 @@ public:
     // NOLINTEND
 
 public:
+    // prevent constructor by default
+    // NOLINTBEGIN
+    InGamePlayScreen& operator=(InGamePlayScreen const&);
+    InGamePlayScreen();
+    InGamePlayScreen(InGamePlayScreen const&);
+    // NOLINTEND
+
+public:
     // constructor thunks
     // NOLINTBEGIN
-    MCNAPI void* $ctor(::IMinecraftGame& minecraftGame, ::Bedrock::NotNullNonOwnerPtr<::IClientInstance> const& client);
+    MCNAPI void*
+    $constructor(::IMinecraftGame& minecraftGame, ::Bedrock::NotNullNonOwnerPtr<::IClientInstance> const& client);
     // NOLINTEND
 
 public:
     // destructor thunk
     // NOLINTBEGIN
-    MCNAPI void $dtor();
+    MCNAPI void $destructor();
     // NOLINTEND
 
 public:
@@ -178,7 +180,7 @@ public:
 
     MCNAPI void $prepareFrame(::ScreenContext& screenContext);
 
-    MCAPI void $render(::ScreenContext& screenContext, ::FrameRenderObject const& renderObj);
+    LL_PLATVAL_SC(MCNAPI, MCAPI) void $render(::ScreenContext& screenContext, ::FrameRenderObject const& renderObj);
 
     MCNAPI void $postRenderUpdate(::ScreenContext& screenContext);
 
@@ -216,15 +218,17 @@ public:
 
     MCNAPI bool $_isPlayerSuspended() const;
 
-    MCAPI void $_renderLevelPrep(::ScreenContext& screenContext, ::LevelRenderer& levelRenderer, ::Actor& cameraEntity);
+    LL_PLATVAL_SC(MCNAPI, MCAPI)
+    void $_renderLevelPrep(::ScreenContext& screenContext, ::LevelRenderer& levelRenderer, ::Actor& cameraEntity);
 
-    MCAPI void $_renderLevel(::ScreenContext& screenContext, ::FrameRenderObject const& renderObj);
+    LL_PLATVAL_SC(MCNAPI, MCAPI)
+    void $_renderLevel(::ScreenContext& screenContext, ::FrameRenderObject const& renderObj);
 
     MCNAPI void $_preLevelRender(::ScreenContext& screenContext);
 
-    MCAPI void $_postLevelRender(::ScreenContext& screenContext, ::LevelRenderer& levelRenderer);
+    LL_PLATVAL_SC(MCNAPI, MCAPI) void $_postLevelRender(::ScreenContext& screenContext, ::LevelRenderer& levelRenderer);
 
-    MCAPI bool $_shouldRenderFirstPersonObjects(::LevelRenderer& levelRenderer) const;
+    LL_PLATVAL_SC(MCNAPI, MCAPI) bool $_shouldRenderFirstPersonObjects(::LevelRenderer& levelRenderer) const;
 
     MCNAPI bool $_updateFreeformPickDirection(
         float,
@@ -236,9 +240,10 @@ public:
 
     MCNAPI void $_saveMatrices(::mce::Camera& camera);
 
-    MCAPI void $_renderTransparentFirstPerson3DObjects(::ScreenContext& screenContext, ::LevelRenderer& levelRenderer);
+    LL_PLATVAL_SC(MCNAPI, MCAPI)
+    void $_renderTransparentFirstPerson3DObjects(::ScreenContext& screenContext, ::LevelRenderer& levelRenderer);
 
-    MCAPI void $_renderItemInHand(::ScreenContext& screenContext, ::Player& player);
+    LL_PLATVAL_SC(MCNAPI, MCAPI) void $_renderItemInHand(::ScreenContext& screenContext, ::Player& player);
 
     MCNAPI void $_prepareCuller(::mce::Camera& camera, ::Frustum& frustumData);
 
@@ -249,5 +254,13 @@ public:
     MCNAPI bool $_shouldPushHUD();
 
     MCNAPI void $_updateInGameCursor();
+    // NOLINTEND
+
+public:
+    // vftables
+    // NOLINTBEGIN
+#if defined(LL_PLAT_A)
+    MCNAPI static void** $vftable();
+#endif
     // NOLINTEND
 };

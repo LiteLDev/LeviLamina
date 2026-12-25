@@ -2,8 +2,10 @@
 
 #include "mc/_HeaderOutputPredefine.h"
 
-// auto generated inclusion list
-#include "mc/platform/Result.h"
+// auto generated forward declare list
+// clang-format off
+namespace Bedrock { template <typename T0, typename T1> class Result; }
+// clang-format on
 
 namespace Bedrock {
 
@@ -32,16 +34,25 @@ public:
 public:
     // member variables
     // NOLINTBEGIN
-    ::ll::UntypedStorage<8, 8>  mUnk51eb01;
-    ::ll::UntypedStorage<8, 8>  mUnk83ce55;
-    ::ll::UntypedStorage<8, 32> mUnk2702eb;
+    ::ll::UntypedStorage<8, 8>                     mUnkf14898;
+    ::ll::UntypedStorage<8, 8>                     mUnk83ce55;
+    ::ll::UntypedStorage<8, LL_PLATVAL_CA(32, 24)> mUnkd36c0e;
+    // NOLINTEND
+
+public:
+    // special member functions without symbols
+    // NOLINTBEGIN
+    DynamicLibrary(::std::unique_ptr<::Bedrock::DynamicLibrary::Impl>, void*, ::std::string);
+
+    ~DynamicLibrary() = default;
     // NOLINTEND
 
 public:
     // prevent constructor by default
+    // NOLINTBEGIN
     DynamicLibrary& operator=(DynamicLibrary const&);
-    DynamicLibrary(DynamicLibrary const&);
     DynamicLibrary();
+    // NOLINTEND
 };
 
 } // namespace Bedrock

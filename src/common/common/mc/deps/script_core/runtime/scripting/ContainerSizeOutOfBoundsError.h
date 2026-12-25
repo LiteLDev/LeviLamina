@@ -11,14 +11,8 @@ struct ContainerSizeOutOfBoundsError : public ::Scripting::BaseError {
 public:
     // member variables
     // NOLINTBEGIN
-    ::ll::UntypedStorage<4, 4> mUnkea5a69;
+    ::ll::UntypedStorage<4, 4> mUnkae7a7a;
     // NOLINTEND
-
-public:
-    // prevent constructor by default
-    ContainerSizeOutOfBoundsError& operator=(ContainerSizeOutOfBoundsError const&);
-    ContainerSizeOutOfBoundsError(ContainerSizeOutOfBoundsError const&);
-    ContainerSizeOutOfBoundsError();
 
 public:
     // member functions
@@ -27,9 +21,16 @@ public:
     // NOLINTEND
 
 public:
+    // prevent constructor by default
+    // NOLINTBEGIN
+    ContainerSizeOutOfBoundsError& operator=(ContainerSizeOutOfBoundsError const&);
+    ContainerSizeOutOfBoundsError();
+    // NOLINTEND
+
+public:
     // constructor thunks
     // NOLINTBEGIN
-    MCNAPI void* $ctor(::std::string const& propertyName, uint maxSize_);
+    MCNAPI void* $constructor(::std::string const& propertyName, uint maxSize_);
     // NOLINTEND
 };
 

@@ -9,6 +9,6 @@ struct PlayerLoadingScreenComponent {
 public:
     // member variables
     // NOLINTBEGIN
-    ::ll::TypedStorage<4, 8, ::LoadingScreenId> mLoadingScreenId;
+    ::LoadingScreenId mLoadingScreenId;
     // NOLINTEND
 };

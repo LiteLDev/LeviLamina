@@ -7,5 +7,5 @@ enum class TallGrassType : int {
     Tall    = 1,
     Fern    = 2,
     Snow    = 3,
-    Count   = 4,
+    _count  = 4,
 };

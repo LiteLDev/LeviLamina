@@ -1,0 +1,57 @@
+#pragma once
+
+#include "mc/_HeaderOutputPredefine.h"
+
+namespace webrtc {
+
+enum class SdpMungingType : LL_PLATVAL_CA(int, uint){
+    kNoModification                          = 0,
+    kUnknownModification                     = 1,
+    kWithoutCreateAnswer                     = 2,
+    kWithoutCreateOffer                      = 3,
+    kNumberOfContents                        = 4,
+    kCurrentDescriptionFailedToParse         = 5,
+    kIceOptions                              = 20,
+    kIcePwd                                  = 21,
+    kIceUfrag                                = 22,
+    kIceMode                                 = 23,
+    kDtlsSetup                               = 24,
+    kMid                                     = 25,
+    kPayloadTypes                            = 26,
+    kSsrcs                                   = 27,
+    kIceOptionsRenomination                  = 28,
+    kDirection                               = 29,
+    kRtcpMux                                 = 30,
+    kIceOptionsTrickle                       = 31,
+    kIceCandidateCount                       = 32,
+    kRtpHeaderExtensionRemoved               = 40,
+    kRtpHeaderExtensionAdded                 = 41,
+    kRtpHeaderExtensionModified              = 42,
+    kAudioCodecsRemoved                      = 60,
+    kAudioCodecsAdded                        = 61,
+    kAudioCodecsReordered                    = 62,
+    kAudioCodecsAddedMultiOpus               = 63,
+    kAudioCodecsAddedL16                     = 64,
+    kAudioCodecsRtcpFbAudioNack              = 65,
+    kAudioCodecsFmtpOpusFec                  = 66,
+    kAudioCodecsFmtpOpusCbr                  = 67,
+    kAudioCodecsFmtpOpusStereo               = 68,
+    kAudioCodecsFmtpOpusDtx                  = 69,
+    kAudioCodecsFmtp                         = 70,
+    kAudioCodecsRtcpFb                       = 71,
+    kAudioCodecsRtcpFbRrtr                   = 72,
+    kAudioCodecsRtcpReducedSize              = 73,
+    kVideoCodecsRemoved                      = 80,
+    kVideoCodecsAdded                        = 81,
+    kVideoCodecsReordered                    = 82,
+    kVideoCodecsLegacySimulcast              = 83,
+    kVideoCodecsFmtpH264SpsPpsIdrInKeyframe  = 84,
+    kVideoCodecsFmtp                         = 85,
+    kVideoCodecsRtcpFb                       = 86,
+    kVideoCodecsAddedWithRawPacketization    = 87,
+    kVideoCodecsModifiedWithRawPacketization = 88,
+    kVideoCodecsRtcpReducedSize              = 89,
+    kMaxValue                                = 90,
+};
+
+}

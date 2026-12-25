@@ -16,9 +16,9 @@ struct FindUnderwaterTreasureGoalDefinition : public ::SharedTypes::BaseGoalDefi
 public:
     // member variables
     // NOLINTBEGIN
-    ::ll::TypedStorage<4, 4, int>   mSearchRange;
-    ::ll::TypedStorage<4, 4, float> mSpeedModifier;
-    ::ll::TypedStorage<4, 4, float> mStopDistance;
+    int   mSearchRange;
+    float mSpeedModifier;
+    float mStopDistance;
     // NOLINTEND
 
 public:
@@ -30,7 +30,9 @@ public:
 public:
     // static variables
     // NOLINTBEGIN
-    MCNAPI static ::std::string_view const& NAME();
+#if !defined(LL_PLAT_A)
+    MCAPI static ::std::string_view const& NAME();
+#endif
     // NOLINTEND
 };
 

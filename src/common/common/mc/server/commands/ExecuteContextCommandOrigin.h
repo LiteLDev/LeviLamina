@@ -26,22 +26,16 @@ class ExecuteContextCommandOrigin : public ::CommandOrigin {
 public:
     // member variables
     // NOLINTBEGIN
-    ::ll::TypedStorage<8, 8, ::ActorUniqueID>                      mExecutionEntity;
-    ::ll::TypedStorage<4, 12, ::std::optional<::Vec2>>             mRotation;
-    ::ll::TypedStorage<4, 12, ::Vec3>                              mPosition;
-    ::ll::TypedStorage<8, 8, ::ActorUniqueID>                      mRotationEntity;
-    ::ll::TypedStorage<8, 8, ::ActorUniqueID>                      mPositionEntity;
-    ::ll::TypedStorage<4, 4, ::SharedTypes::Legacy::ActorLocation> mAnchor;
-    ::ll::TypedStorage<4, 4, ::DimensionType>                      mDimensionType;
-    ::ll::TypedStorage<8, 8, ::Level&>                             mLevel;
-    ::ll::TypedStorage<4, 4, int>                                  mVersion;
+    ::ActorUniqueID                      mExecutionEntity;
+    ::std::optional<::Vec2>              mRotation;
+    ::Vec3                               mPosition;
+    ::ActorUniqueID                      mRotationEntity;
+    ::ActorUniqueID                      mPositionEntity;
+    ::SharedTypes::Legacy::ActorLocation mAnchor;
+    ::DimensionType                      mDimensionType;
+    ::Level&                             mLevel;
+    int                                  mVersion;
     // NOLINTEND
-
-public:
-    // prevent constructor by default
-    ExecuteContextCommandOrigin& operator=(ExecuteContextCommandOrigin const&);
-    ExecuteContextCommandOrigin(ExecuteContextCommandOrigin const&);
-    ExecuteContextCommandOrigin();
 
 public:
     // virtual functions
@@ -76,6 +70,86 @@ public:
     virtual ::Level* getLevel() const /*override*/;
 
     virtual ::Dimension* getDimension() const /*override*/;
+
+    virtual ~ExecuteContextCommandOrigin() /*override*/ = default;
+    // NOLINTEND
+
+public:
+    // member functions
+    // NOLINTBEGIN
+#if defined(LL_PLAT_A)
+    MCNAPI ExecuteContextCommandOrigin(
+        ::ActorUniqueID                      executionEntity,
+        ::Vec3 const&                        position,
+        ::std::optional<::Vec2> const&       rotation,
+        ::ActorUniqueID                      rotationActor,
+        ::ActorUniqueID                      positionActor,
+        ::SharedTypes::Legacy::ActorLocation anchor,
+        ::DimensionType                      dimensionType,
+        ::Level&                             level,
+        int                                  version
+    );
+
+    MCNAPI ::Actor const* getPositionEntity();
+
+    MCNAPI void setDimension(::Dimension const& dimension);
+
+    MCNAPI void setDimension(::DimensionType const& dimensionType);
+
+    MCNAPI void setExecutionEntity(::Actor const& entity);
+
+    MCNAPI void setPosition(::Vec3 const& position);
+
+    MCNAPI void setPositionEntity(::Actor const& entity);
+
+    MCNAPI void setRotation(::Vec2 const& rotation);
+
+    MCNAPI void setRotationEntity(::Actor const& entity);
+#endif
+    // NOLINTEND
+
+public:
+    // special member functions without symbols
+    // NOLINTBEGIN
+#if !defined(LL_PLAT_A)
+    ExecuteContextCommandOrigin(
+        ::ActorUniqueID                      executionEntity,
+        ::Vec3 const&                        position,
+        ::std::optional<::Vec2> const&       rotation,
+        ::ActorUniqueID                      rotationActor,
+        ::ActorUniqueID                      positionActor,
+        ::SharedTypes::Legacy::ActorLocation anchor,
+        ::DimensionType                      dimensionType,
+        ::Level&                             level,
+        int                                  version
+    );
+#endif
+    // NOLINTEND
+
+public:
+    // prevent constructor by default
+    // NOLINTBEGIN
+    ExecuteContextCommandOrigin& operator=(ExecuteContextCommandOrigin const&);
+    ExecuteContextCommandOrigin();
+    ExecuteContextCommandOrigin(ExecuteContextCommandOrigin const&);
+    // NOLINTEND
+
+public:
+    // constructor thunks
+    // NOLINTBEGIN
+#if defined(LL_PLAT_A)
+    MCNAPI void* $constructor(
+        ::ActorUniqueID                      executionEntity,
+        ::Vec3 const&                        position,
+        ::std::optional<::Vec2> const&       rotation,
+        ::ActorUniqueID                      rotationActor,
+        ::ActorUniqueID                      positionActor,
+        ::SharedTypes::Legacy::ActorLocation anchor,
+        ::DimensionType                      dimensionType,
+        ::Level&                             level,
+        int                                  version
+    );
+#endif
     // NOLINTEND
 
 public:
@@ -110,8 +184,6 @@ public:
     MCNAPI ::Level* $getLevel() const;
 
     MCNAPI ::Dimension* $getDimension() const;
-
-
     // NOLINTEND
 
 public:

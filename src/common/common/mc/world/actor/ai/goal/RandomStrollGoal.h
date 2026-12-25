@@ -10,27 +10,22 @@
 // auto generated forward declare list
 // clang-format off
 class Mob;
+struct GoalId;
 // clang-format on
 
 class RandomStrollGoal : public ::BaseGoal {
 public:
     // member variables
     // NOLINTBEGIN
-    ::ll::TypedStorage<8, 8, ::Mob&>      mMob;
-    ::ll::TypedStorage<4, 4, float>       mSpeed;
-    ::ll::TypedStorage<4, 4, int>         mXZDist;
-    ::ll::TypedStorage<4, 4, int>         mYDist;
-    ::ll::TypedStorage<4, 4, int>         mInterval;
-    ::ll::TypedStorage<4, 12, ::Vec3>     mWantedPosition;
-    ::ll::TypedStorage<4, 12, ::BlockPos> mChosenEndPos;
-    ::ll::TypedStorage<1, 1, bool>        mReachedTarget;
+    ::Mob&     mMob;
+    float      mSpeed;
+    int        mXZDist;
+    int        mYDist;
+    int        mInterval;
+    ::Vec3     mWantedPosition;
+    ::BlockPos mChosenEndPos;
+    bool       mReachedTarget;
     // NOLINTEND
-
-public:
-    // prevent constructor by default
-    RandomStrollGoal& operator=(RandomStrollGoal const&);
-    RandomStrollGoal(RandomStrollGoal const&);
-    RandomStrollGoal();
 
 public:
     // virtual functions
@@ -48,12 +43,80 @@ public:
     virtual void appendDebugInfo(::std::string& str) const /*override*/;
 
     virtual bool _setWantedPosition();
+
+    virtual ~RandomStrollGoal() /*override*/ = default;
+    // NOLINTEND
+
+public:
+    // member functions
+    // NOLINTBEGIN
+#if defined(LL_PLAT_A)
+    MCNAPI RandomStrollGoal(::Mob& mob, ::std::string name, ::GoalId const& goalId);
+
+    MCNAPI RandomStrollGoal(
+        ::Mob&          mob,
+        ::std::string   name,
+        ::GoalId const& goalId,
+        float           speed,
+        int             xzDist,
+        int             yDist,
+        int             interval
+    );
+#endif
+    // NOLINTEND
+
+public:
+    // special member functions without symbols
+    // NOLINTBEGIN
+    explicit RandomStrollGoal(::Mob&);
+
+#if !defined(LL_PLAT_A)
+    RandomStrollGoal(::Mob& mob, ::std::string name, ::GoalId const& goalId);
+
+    RandomStrollGoal(
+        ::Mob&          mob,
+        ::std::string   name,
+        ::GoalId const& goalId,
+        float           speed,
+        int             xzDist,
+        int             yDist,
+        int             interval
+    );
+#endif
+
+    RandomStrollGoal(::Mob&, float, int, int, int);
+    // NOLINTEND
+
+public:
+    // prevent constructor by default
+    // NOLINTBEGIN
+    RandomStrollGoal& operator=(RandomStrollGoal const&);
+    RandomStrollGoal();
+    RandomStrollGoal(RandomStrollGoal const&);
+    // NOLINTEND
+
+public:
+    // constructor thunks
+    // NOLINTBEGIN
+#if defined(LL_PLAT_A)
+    MCNAPI void* $constructor(::Mob& mob, ::std::string name, ::GoalId const& goalId);
+
+    MCNAPI void* $constructor(
+        ::Mob&          mob,
+        ::std::string   name,
+        ::GoalId const& goalId,
+        float           speed,
+        int             xzDist,
+        int             yDist,
+        int             interval
+    );
+#endif
     // NOLINTEND
 
 public:
     // virtual function thunks
     // NOLINTBEGIN
-    MCAPI bool $canUse();
+    LL_PLATVAL_CA(MCAPI, MCNAPI) bool $canUse();
 
     MCNAPI bool $canContinueToUse();
 
@@ -66,8 +129,6 @@ public:
     MCNAPI void $appendDebugInfo(::std::string& str) const;
 
     MCNAPI bool $_setWantedPosition();
-
-
     // NOLINTEND
 
 public:

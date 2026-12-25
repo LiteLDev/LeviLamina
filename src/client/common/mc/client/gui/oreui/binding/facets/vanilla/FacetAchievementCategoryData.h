@@ -8,8 +8,20 @@ struct FacetAchievementCategoryData {
 public:
     // member variables
     // NOLINTBEGIN
-    ::ll::TypedStorage<8, 32, ::std::string>                mName;
-    ::ll::TypedStorage<8, 24, ::std::vector<::std::string>> mAchievements;
+    ::std::string                mName;
+    ::std::vector<::std::string> mAchievements;
+    // NOLINTEND
+
+public:
+    // member functions
+    // NOLINTBEGIN
+    MCNAPI ~FacetAchievementCategoryData();
+    // NOLINTEND
+
+public:
+    // destructor thunk
+    // NOLINTBEGIN
+    MCNAPI void $destructor();
     // NOLINTEND
 };
 

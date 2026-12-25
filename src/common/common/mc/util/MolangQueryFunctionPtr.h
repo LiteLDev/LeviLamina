@@ -17,12 +17,21 @@ struct MolangQueryFunctionPtr {
 public:
     // member variables
     // NOLINTBEGIN
-    ::ll::TypedStorage<8, 8, ::MolangQueryFunctionReturnType> mReturnType;
-    ::ll::TypedStorage<
-        8,
-        8,
-        ::std::function<::MolangScriptArg const&(::RenderParams&, ::std::vector<::ExpressionNode> const&)> const*>
-                                              mQueryFunctionPtr;
-    ::ll::TypedStorage<8, 48, ::HashedString> mName;
+    ::MolangQueryFunctionReturnType mReturnType;
+    ::std::function<::MolangScriptArg const&(::RenderParams&, ::std::vector<::ExpressionNode> const&)> const*
+                   mQueryFunctionPtr;
+    ::HashedString mName;
+    // NOLINTEND
+
+public:
+    // special member functions without symbols
+    // NOLINTBEGIN
+    MolangQueryFunctionPtr() = default;
+
+    MolangQueryFunctionPtr(
+        ::std::function<::MolangScriptArg const&(::RenderParams&, ::std::vector<::ExpressionNode> const&)> const*,
+        ::HashedString,
+        ::MolangQueryFunctionReturnType
+    );
     // NOLINTEND
 };

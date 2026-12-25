@@ -24,15 +24,37 @@ public:
     public:
         // member variables
         // NOLINTBEGIN
-        ::ll::TypedStorage<8, 16, ::std::shared_ptr<::LevelChunk>>                mChunk;
-        ::ll::TypedStorage<8, 16, ::Bedrock::Threading::UniqueLock<::std::mutex>> mChunkLock;
+        ::std::shared_ptr<::LevelChunk>                mChunk;
+        ::Bedrock::Threading::UniqueLock<::std::mutex> mChunkLock;
+        // NOLINTEND
+
+    public:
+        // special member functions without symbols
+        // NOLINTBEGIN
+        LockedChunk(::std::shared_ptr<::LevelChunk>, ::Bedrock::Threading::UniqueLock<::std::mutex>);
+        // NOLINTEND
+
+    public:
+        // prevent constructor by default
+        // NOLINTBEGIN
+        LockedChunk();
         // NOLINTEND
     };
 
 public:
     // member functions
     // NOLINTBEGIN
-    MCAPI ::std::optional<::std::vector<::PostprocessingManager::LockedChunk>>
-    tryLock(::ChunkPos const& center, ::ChunkSource& neighborhood);
+    LL_PLATVAL_CA(MCAPI, MCNAPI)::std::optional<::std::vector<::PostprocessingManager::LockedChunk>> tryLock(
+        ::ChunkPos const& center,
+        ::ChunkSource&    neighborhood
+    );
+    // NOLINTEND
+
+public:
+    // special member functions without symbols
+    // NOLINTBEGIN
+    PostprocessingManager() = default;
+
+    ~PostprocessingManager() = default;
     // NOLINTEND
 };

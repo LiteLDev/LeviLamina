@@ -17,15 +17,15 @@ class TickTimeManager {
 public:
     // member variables
     // NOLINTBEGIN
-    ::ll::TypedStorage<8, 24, ::Bedrock::NotNullNonOwnerPtr<::LevelData> const> mLevelData;
-    ::ll::TypedStorage<8, 24, ::Bedrock::NotNullNonOwnerPtr<::PacketSender>>    mPacketSender;
-    ::ll::TypedStorage<8, 24, ::std::vector<::Bedrock::PubSub::Subscription>>   mWorldClockSubscriptions;
+    ::Bedrock::NotNullNonOwnerPtr<::LevelData> const mLevelData;
+    ::Bedrock::NotNullNonOwnerPtr<::PacketSender>    mPacketSender;
+    ::std::vector<::Bedrock::PubSub::Subscription>   mWorldClockSubscriptions;
     // NOLINTEND
 
 public:
     // virtual functions
     // NOLINTBEGIN
-    virtual ~TickTimeManager() = default;
+    virtual ~TickTimeManager();
 
     virtual void update();
 
@@ -37,16 +37,47 @@ public:
 public:
     // member functions
     // NOLINTBEGIN
-#ifdef LL_PLAT_C
+#if !defined(LL_PLAT_S)
     MCNAPI void _initializeVanillaWorldClocks();
 #endif
+
+#if defined(LL_PLAT_A)
+    MCNAPI void incrementCurrentTick();
+#endif
+    // NOLINTEND
+
+public:
+    // special member functions without symbols
+    // NOLINTBEGIN
+    TickTimeManager(
+        ::Bedrock::NotNullNonOwnerPtr<::LevelData> const&,
+        ::Bedrock::NotNullNonOwnerPtr<::PacketSender> const&
+    );
+    // NOLINTEND
+
+public:
+    // prevent constructor by default
+    // NOLINTBEGIN
+    TickTimeManager();
+    // NOLINTEND
+
+public:
+    // destructor thunk
+    // NOLINTBEGIN
+    MCNAPI void $destructor();
     // NOLINTEND
 
 public:
     // virtual function thunks
     // NOLINTBEGIN
     MCNAPI void $update();
+    // NOLINTEND
 
-
+public:
+    // vftables
+    // NOLINTBEGIN
+#if defined(LL_PLAT_A)
+    MCNAPI static void** $vftable();
+#endif
     // NOLINTEND
 };

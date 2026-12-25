@@ -10,13 +10,44 @@
 // auto generated forward declare list
 // clang-format off
 struct CrackRenderObject;
+struct FrameRenderObject;
 // clang-format on
 
 struct CrackRenderObjectCollection {
 public:
     // member variables
     // NOLINTBEGIN
-    ::ll::TypedStorage<8, 40, ::std::vector<::CrackRenderObject, ::LinearAllocator<::CrackRenderObject>>> mCracks;
-    ::ll::TypedStorage<8, 32, ::mce::TexturePtr>                                                          mAtlasTexture;
+    ::std::vector<::CrackRenderObject, ::LinearAllocator<::CrackRenderObject>> mCracks;
+    ::mce::TexturePtr                                                          mAtlasTexture;
+    // NOLINTEND
+
+public:
+    // member functions
+    // NOLINTBEGIN
+    MCNAPI ~CrackRenderObjectCollection();
+    // NOLINTEND
+
+public:
+    // special member functions without symbols
+    // NOLINTBEGIN
+    explicit CrackRenderObjectCollection(::LinearAllocator<::FrameRenderObject>&);
+
+    CrackRenderObjectCollection(::CrackRenderObjectCollection&);
+
+    CrackRenderObjectCollection(::CrackRenderObjectCollection&&) = default;
+    // NOLINTEND
+
+public:
+    // prevent constructor by default
+    // NOLINTBEGIN
+    CrackRenderObjectCollection& operator=(CrackRenderObjectCollection const&);
+    CrackRenderObjectCollection();
+    CrackRenderObjectCollection(CrackRenderObjectCollection const&);
+    // NOLINTEND
+
+public:
+    // destructor thunk
+    // NOLINTBEGIN
+    MCNAPI void $destructor();
     // NOLINTEND
 };

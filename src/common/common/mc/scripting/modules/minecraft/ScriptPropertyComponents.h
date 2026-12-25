@@ -8,6 +8,7 @@ namespace ScriptModuleMinecraft { class IScriptActorComponentFactory; }
 // clang-format on
 
 namespace ScriptModuleMinecraft::ScriptPropertyComponents {
+
 // functions
 // NOLINTBEGIN
 MCNAPI void registerScriptPropertyComponents(

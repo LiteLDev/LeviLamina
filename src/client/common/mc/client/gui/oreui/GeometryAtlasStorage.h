@@ -23,7 +23,7 @@ namespace OreUI { struct LiveViewCollection; }
 
 namespace OreUI {
 
-class GeometryAtlasStorage {
+class GeometryAtlasStorage : public ::ll::IndirectReturn<GeometryAtlasStorage> {
 public:
     // GeometryAtlasStorage inner types declare
     // clang-format off
@@ -35,43 +35,57 @@ public:
     public:
         // member variables
         // NOLINTBEGIN
-        ::ll::TypedStorage<8, 16, ::std::shared_ptr<::GeometryAtlas::IGeometryAtlas>>               mGeometryAtlas;
-        ::ll::TypedStorage<8, 16, ::std::shared_ptr<::GeometryAtlas::IGeometryAtlasCaptureService>> mCaptureService;
-        ::ll::TypedStorage<8, 16, ::Bedrock::PubSub::Subscription>                            mTileChangeSubscription;
-        ::ll::TypedStorage<8, 16, ::std::shared_ptr<::OreUI::IGeometryAtlasKnownTilesReader>> mKnownItems;
-        ::ll::TypedStorage<8, 16, ::std::shared_ptr<::OreUI::IGeometryAtlasKnownTilesReader>> mKnownDolls;
-        ::ll::TypedStorage<8, 64, ::brstd::move_only_function<void()>>                        mClearItemCache;
+        ::std::shared_ptr<::GeometryAtlas::IGeometryAtlas>               mGeometryAtlas;
+        ::std::shared_ptr<::GeometryAtlas::IGeometryAtlasCaptureService> mCaptureService;
+        ::Bedrock::PubSub::Subscription                                  mTileChangeSubscription;
+        ::std::shared_ptr<::OreUI::IGeometryAtlasKnownTilesReader>       mKnownItems;
+        ::std::shared_ptr<::OreUI::IGeometryAtlasKnownTilesReader>       mKnownDolls;
+        ::brstd::move_only_function<void()>                              mClearItemCache;
         // NOLINTEND
-
-    public:
-        // prevent constructor by default
-        Impl();
 
     public:
         // member functions
         // NOLINTBEGIN
+#if defined(LL_PLAT_C)
         MCNAPI explicit Impl(::std::shared_ptr<::GeometryAtlas::IGeometryAtlas> atlas);
+#endif
 
         MCNAPI ~Impl();
         // NOLINTEND
 
     public:
+        // special member functions without symbols
+        // NOLINTBEGIN
+#if defined(LL_PLAT_A)
+        explicit Impl(::std::shared_ptr<::GeometryAtlas::IGeometryAtlas> atlas);
+#endif
+        // NOLINTEND
+
+    public:
+        // prevent constructor by default
+        // NOLINTBEGIN
+        Impl();
+        // NOLINTEND
+
+    public:
         // constructor thunks
         // NOLINTBEGIN
-        MCNAPI void* $ctor(::std::shared_ptr<::GeometryAtlas::IGeometryAtlas> atlas);
+#if defined(LL_PLAT_C)
+        MCNAPI void* $constructor(::std::shared_ptr<::GeometryAtlas::IGeometryAtlas> atlas);
+#endif
         // NOLINTEND
 
     public:
         // destructor thunk
         // NOLINTBEGIN
-        MCNAPI void $dtor();
+        MCNAPI void $destructor();
         // NOLINTEND
     };
 
 public:
     // member variables
     // NOLINTBEGIN
-    ::ll::TypedStorage<8, 8, ::std::unique_ptr<::OreUI::GeometryAtlasStorage::Impl>> mImpl;
+    ::std::unique_ptr<::OreUI::GeometryAtlasStorage::Impl> mImpl;
     // NOLINTEND
 
 public:
@@ -80,6 +94,12 @@ public:
     MCNAPI GeometryAtlasStorage();
 
     MCNAPI explicit GeometryAtlasStorage(::std::shared_ptr<::GeometryAtlas::IGeometryAtlas> atlas);
+
+#if defined(LL_PLAT_A)
+    MCNAPI ~GeometryAtlasStorage();
+
+    MCNAPI void clearCachedItems();
+#endif
 
     MCNAPI ::std::unique_ptr<::Gameface::IResourceHandler> createGeometryAtlasResourceHandler(
         ::std::unique_ptr<::OreUI::IItemHandleFactory>              itemFactory,
@@ -91,15 +111,37 @@ public:
 
     MCNAPI ::OreUI::LiveViewCollection createLiveViewCollection();
 
+#if defined(LL_PLAT_A)
+    MCNAPI ::gsl::not_null<::std::shared_ptr<::GeometryAtlas::IGeometryAtlasCaptureService>> getCaptureService();
+
+    MCNAPI ::gsl::not_null<::std::shared_ptr<::GeometryAtlas::IGeometryAtlas>> getGeometryAtlas();
+#endif
+
     MCNAPI ::std::unique_ptr<::OreUI::AllKnownTiles> getKnownTiles();
+    // NOLINTEND
+
+public:
+    // special member functions without symbols
+    // NOLINTBEGIN
+#if defined(LL_PLAT_C)
+    ~GeometryAtlasStorage() = default;
+#endif
     // NOLINTEND
 
 public:
     // constructor thunks
     // NOLINTBEGIN
-    MCNAPI void* $ctor();
+    MCNAPI void* $constructor();
 
-    MCNAPI void* $ctor(::std::shared_ptr<::GeometryAtlas::IGeometryAtlas> atlas);
+    MCNAPI void* $constructor(::std::shared_ptr<::GeometryAtlas::IGeometryAtlas> atlas);
+    // NOLINTEND
+
+public:
+    // destructor thunk
+    // NOLINTBEGIN
+#if defined(LL_PLAT_A)
+    MCNAPI void $destructor();
+#endif
     // NOLINTEND
 };
 

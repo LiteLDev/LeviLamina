@@ -9,14 +9,17 @@
 
 // auto generated forward declare list
 // clang-format off
+class Actor;
 class CommandOrigin;
+class Level;
+struct ActorUniqueID;
 // clang-format on
 
 class GameDirectorEntityServerCommandOrigin : public ::ActorServerCommandOrigin {
 public:
     // virtual functions
     // NOLINTBEGIN
-    virtual ~GameDirectorEntityServerCommandOrigin() /*override*/ = default;
+    virtual ~GameDirectorEntityServerCommandOrigin() /*override*/;
 
     virtual ::CommandPermissionLevel getPermissionsLevel() const /*override*/;
 
@@ -27,6 +30,40 @@ public:
     virtual ::CommandOriginType getOriginType() const /*override*/;
 
     virtual bool isSelectorExpansionAllowed() const /*override*/;
+    // NOLINTEND
+
+public:
+    // member functions
+    // NOLINTBEGIN
+#if defined(LL_PLAT_A)
+    MCNAPI explicit GameDirectorEntityServerCommandOrigin(::Actor& origin);
+#endif
+    // NOLINTEND
+
+public:
+    // special member functions without symbols
+    // NOLINTBEGIN
+#if !defined(LL_PLAT_A)
+    explicit GameDirectorEntityServerCommandOrigin(::Actor& origin);
+#endif
+
+    GameDirectorEntityServerCommandOrigin(::ActorUniqueID, ::Level&);
+
+    GameDirectorEntityServerCommandOrigin(::ActorUniqueID, ::ActorUniqueID, ::Level&);
+    // NOLINTEND
+
+public:
+    // prevent constructor by default
+    // NOLINTBEGIN
+    GameDirectorEntityServerCommandOrigin();
+    // NOLINTEND
+
+public:
+    // constructor thunks
+    // NOLINTBEGIN
+#if defined(LL_PLAT_A)
+    MCNAPI void* $constructor(::Actor& origin);
+#endif
     // NOLINTEND
 
 public:
@@ -41,8 +78,6 @@ public:
     MCNAPI ::CommandOriginType $getOriginType() const;
 
     MCNAPI bool $isSelectorExpansionAllowed() const;
-
-
     // NOLINTEND
 
 public:

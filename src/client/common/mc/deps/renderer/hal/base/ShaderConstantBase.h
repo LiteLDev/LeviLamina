@@ -11,11 +11,11 @@ class ShaderConstantBase {
 public:
     // member variables
     // NOLINTBEGIN
-    ::ll::TypedStorage<8, 32, ::std::string>              name;
-    ::ll::TypedStorage<4, 4, uint>                        numberOfElements;
-    ::ll::TypedStorage<4, 4, uint>                        byteOffset;
-    ::ll::TypedStorage<1, 1, ::mce::ShaderPrimitiveTypes> shaderPrimitiveType;
-    ::ll::TypedStorage<1, 1, bool>                        dirty;
+    ::std::string               name;
+    uint                        numberOfElements;
+    uint                        byteOffset;
+    ::mce::ShaderPrimitiveTypes shaderPrimitiveType;
+    bool                        dirty;
     // NOLINTEND
 
 public:
@@ -27,9 +27,39 @@ public:
     // NOLINTEND
 
 public:
+    // member functions
+    // NOLINTBEGIN
+#if defined(LL_PLAT_A)
+    MCNAPI ShaderConstantBase();
+
+    MCNAPI ::std::string const& getName() const;
+
+    MCNAPI ::mce::ShaderPrimitiveTypes getType() const;
+
+    MCNAPI void setDirty();
+#endif
+    // NOLINTEND
+
+public:
+    // special member functions without symbols
+    // NOLINTBEGIN
+#if defined(LL_PLAT_C)
+    ShaderConstantBase() = default;
+#endif
+    // NOLINTEND
+
+public:
+    // constructor thunks
+    // NOLINTBEGIN
+#if defined(LL_PLAT_A)
+    MCNAPI void* $constructor();
+#endif
+    // NOLINTEND
+
+public:
     // destructor thunk
     // NOLINTBEGIN
-    MCNAPI void $dtor();
+    MCNAPI void $destructor();
     // NOLINTEND
 
 public:

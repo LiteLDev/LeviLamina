@@ -14,6 +14,8 @@ public:
     virtual int getMaxCost(int level) const /*override*/;
 
     virtual int getMaxLevel() const /*override*/;
+
+    virtual ~TridentLoyaltyEnchant() /*override*/ = default;
     // NOLINTEND
 
 public:
@@ -23,8 +25,14 @@ public:
 
     MCNAPI int $getMaxCost(int level) const;
 
-    MCFOLD int $getMaxLevel() const;
+    LL_PLATVAL_CA(MCFOLD, MCNAPI) int $getMaxLevel() const;
+    // NOLINTEND
 
-
+public:
+    // vftables
+    // NOLINTBEGIN
+#if defined(LL_PLAT_A)
+    MCNAPI static void** $vftable();
+#endif
     // NOLINTEND
 };

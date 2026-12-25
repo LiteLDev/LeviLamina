@@ -3,7 +3,6 @@
 #include "mc/_HeaderOutputPredefine.h"
 
 // auto generated inclusion list
-#include "mc/external/webrtc/ArrayView.h"
 #include "mc/external/webrtc/RTPVideoFrameSenderInterface.h"
 #include "mc/external/webrtc/VideoCodecType.h"
 
@@ -17,6 +16,7 @@ namespace webrtc { class Timestamp; }
 namespace webrtc { struct FrameDependencyStructure; }
 namespace webrtc { struct RTPVideoHeader; }
 namespace webrtc { struct VideoLayersAllocation; }
+namespace webrtc { template <typename T0, ::std::ptrdiff_t T1> class ArrayView; }
 // clang-format on
 
 namespace webrtc {
@@ -31,44 +31,60 @@ public:
 
     // RTPSenderVideo inner types define
     enum class SendVideoLayersAllocation : int {
-        KSendWithResolution    = 0,
-        KSendWithoutResolution = 1,
-        KDontSend              = 2,
+        kSendWithResolution    = 0,
+        kSendWithoutResolution = 1,
+        kDontSend              = 2,
     };
 
     struct Config {
     public:
         // member variables
         // NOLINTBEGIN
-        ::ll::UntypedStorage<8, 8> mUnk1b08bb;
-        ::ll::UntypedStorage<8, 8> mUnk1339ea;
-        ::ll::UntypedStorage<4, 8> mUnkd3806b;
+        ::ll::UntypedStorage<8, 8> mUnkb13c67;
+        ::ll::UntypedStorage<8, 8> mUnkb66e87;
+        ::ll::UntypedStorage<4, 8> mUnk79dc8d;
         ::ll::UntypedStorage<8, 8> mUnkdb66f5;
-        ::ll::UntypedStorage<8, 8> mUnk80ae9d;
+        ::ll::UntypedStorage<8, 8> mUnk87cf20;
         ::ll::UntypedStorage<1, 1> mUnkf02cdb;
         ::ll::UntypedStorage<1, 1> mUnk504672;
-        ::ll::UntypedStorage<4, 8> mUnk83a346;
-        ::ll::UntypedStorage<8, 8> mUnk43f151;
-        ::ll::UntypedStorage<8, 8> mUnkab5022;
-        ::ll::UntypedStorage<8, 8> mUnk3b8af3;
+        ::ll::UntypedStorage<4, 8> mUnkfb21c6;
+        ::ll::UntypedStorage<8, 8> mUnkd1008c;
+        ::ll::UntypedStorage<8, 8> mUnkd93b05;
+        ::ll::UntypedStorage<8, 8> mUnkc66d7a;
         // NOLINTEND
-
-    public:
-        // prevent constructor by default
-        Config& operator=(Config const&);
-        Config(Config const&);
-        Config();
 
     public:
         // member functions
         // NOLINTBEGIN
+#if !defined(LL_PLAT_A)
         MCNAPI ~Config();
+#endif
+        // NOLINTEND
+
+    public:
+        // special member functions without symbols
+        // NOLINTBEGIN
+        Config() = default;
+
+        Config(::webrtc::RTPSenderVideo::Config const&) = default;
+
+        Config(::webrtc::RTPSenderVideo::Config&&) = default;
+        // NOLINTEND
+
+    public:
+        // prevent constructor by default
+        // NOLINTBEGIN
+#if !defined(LL_PLAT_A)
+        Config& operator=(Config const&);
+#endif
         // NOLINTEND
 
     public:
         // destructor thunk
         // NOLINTBEGIN
-        MCNAPI void $dtor();
+#if !defined(LL_PLAT_A)
+        MCNAPI void $destructor();
+#endif
         // NOLINTEND
     };
 
@@ -76,60 +92,57 @@ public:
     public:
         // member variables
         // NOLINTBEGIN
-        ::ll::UntypedStorage<8, 88> mUnke7c3fd;
-        ::ll::UntypedStorage<8, 8>  mUnkeb79b4;
+        ::ll::UntypedStorage<8, LL_PLATVAL_CA(88, 96)> mUnkbcd7ea;
+        ::ll::UntypedStorage<8, 8>                     mUnkf1847c;
         // NOLINTEND
 
     public:
         // prevent constructor by default
+        // NOLINTBEGIN
+#if !defined(LL_PLAT_A)
         TemporalLayerStats& operator=(TemporalLayerStats const&);
-        TemporalLayerStats(TemporalLayerStats const&);
         TemporalLayerStats();
+#endif
+        // NOLINTEND
     };
 
 public:
     // member variables
     // NOLINTBEGIN
-    ::ll::UntypedStorage<8, 8>   mUnke273bd;
-    ::ll::UntypedStorage<8, 8>   mUnka3b120;
-    ::ll::UntypedStorage<4, 8>   mUnkf995c4;
-    ::ll::UntypedStorage<4, 4>   mUnk1208b5;
-    ::ll::UntypedStorage<4, 4>   mUnk757e7f;
-    ::ll::UntypedStorage<4, 72>  mUnkf2ff94;
-    ::ll::UntypedStorage<1, 1>   mUnk8af92a;
-    ::ll::UntypedStorage<8, 8>   mUnk7445fd;
-    ::ll::UntypedStorage<8, 248> mUnkec5bb9;
-    ::ll::UntypedStorage<4, 4>   mUnk26e529;
-    ::ll::UntypedStorage<8, 248> mUnk218bd3;
-    ::ll::UntypedStorage<8, 24>  mUnk7d2a94;
-    ::ll::UntypedStorage<1, 1>   mUnkaed8f0;
-    ::ll::UntypedStorage<8, 24>  mUnkaa88e3;
-    ::ll::UntypedStorage<8, 40>  mUnkd07395;
-    ::ll::UntypedStorage<4, 8>   mUnk6359a8;
-    ::ll::UntypedStorage<4, 8>   mUnk3846cb;
-    ::ll::UntypedStorage<8, 8>   mUnkdb7a89;
-    ::ll::UntypedStorage<8, 40>  mUnk50cb76;
-    ::ll::UntypedStorage<8, 88>  mUnkd68b81;
-    ::ll::UntypedStorage<8, 16>  mUnkb472a4;
-    ::ll::UntypedStorage<8, 48>  mUnk8d25a4;
-    ::ll::UntypedStorage<8, 8>   mUnk7fef67;
-    ::ll::UntypedStorage<1, 1>   mUnk769b48;
-    ::ll::UntypedStorage<1, 1>   mUnkbde12f;
-    ::ll::UntypedStorage<8, 56>  mUnk90a691;
-    ::ll::UntypedStorage<8, 24>  mUnkdea71f;
-    ::ll::UntypedStorage<8, 8>   mUnke6aab3;
+    ::ll::UntypedStorage<8, 8>                                       mUnkc55e39;
+    ::ll::UntypedStorage<8, 8>                                       mUnkd6b054;
+    ::ll::UntypedStorage<LL_PLATVAL_CA(4, 8), LL_PLATVAL_CA(8, 16)>  mUnkfd5405;
+    ::ll::UntypedStorage<4, 4>                                       mUnkab74c9;
+    ::ll::UntypedStorage<4, 4>                                       mUnkfac7cc;
+    ::ll::UntypedStorage<4, 72>                                      mUnkb48506;
+    ::ll::UntypedStorage<1, 1>                                       mUnk8af92a;
+    ::ll::UntypedStorage<8, 8>                                       mUnkad245f;
+    ::ll::UntypedStorage<8, 248>                                     mUnk7ba76a;
+    ::ll::UntypedStorage<4, 4>                                       mUnke1fe2f;
+    ::ll::UntypedStorage<8, 248>                                     mUnka1abf6;
+    ::ll::UntypedStorage<8, 24>                                      mUnk34851f;
+    ::ll::UntypedStorage<1, 1>                                       mUnkaed8f0;
+    ::ll::UntypedStorage<8, 24>                                      mUnk762b46;
+    ::ll::UntypedStorage<LL_PLATVAL_CA(8, 4), 40>                    mUnkc487ca;
+    ::ll::UntypedStorage<4, 8>                                       mUnkfabb84;
+    ::ll::UntypedStorage<4, 8>                                       mUnkaf765d;
+    ::ll::UntypedStorage<8, 8>                                       mUnkdb7a89;
+    ::ll::UntypedStorage<LL_PLATVAL_CA(8, 4), 40>                    mUnk16fb6f;
+    ::ll::UntypedStorage<8, LL_PLATVAL_CA(88, 96)>                   mUnk71e14b;
+    ::ll::UntypedStorage<8, LL_PLATVAL_CA(16, 24)>                   mUnk23d072;
+    ::ll::UntypedStorage<LL_PLATVAL_CA(8, 4), LL_PLATVAL_CA(48, 44)> mUnk7ee251;
+    ::ll::UntypedStorage<8, 8>                                       mUnk318ca1;
+    ::ll::UntypedStorage<1, 1>                                       mUnk769b48;
+    ::ll::UntypedStorage<1, 1>                                       mUnkbde12f;
+    ::ll::UntypedStorage<8, 56>                                      mUnkedb558;
+    ::ll::UntypedStorage<8, LL_PLATVAL_CA(24, 32)>                   mUnk3793fc;
+    ::ll::UntypedStorage<8, 8>                                       mUnkf8abca;
     // NOLINTEND
-
-public:
-    // prevent constructor by default
-    RTPSenderVideo& operator=(RTPSenderVideo const&);
-    RTPSenderVideo(RTPSenderVideo const&);
-    RTPSenderVideo();
 
 public:
     // virtual functions
     // NOLINTBEGIN
-    virtual ~RTPSenderVideo() /*override*/ = default;
+    virtual ~RTPSenderVideo() /*override*/;
 
     virtual bool SendVideo(
         int                                       payload_type,
@@ -152,6 +165,8 @@ public:
 public:
     // member functions
     // NOLINTBEGIN
+    MCNAPI explicit RTPSenderVideo(::webrtc::RTPSenderVideo::Config const& config);
+
     MCNAPI void AddRtpHeaderExtensions(
         ::webrtc::RTPVideoHeader const& video_header,
         bool                            first_packet,
@@ -159,14 +174,26 @@ public:
         ::webrtc::RtpPacketToSend*      packet
     ) const;
 
+#if defined(LL_PLAT_A)
+    MCNAPI bool AllowRetransmission(
+        uchar               temporal_id,
+        int                 retransmission_settings,
+        ::webrtc::TimeDelta expected_retransmission_time
+    );
+
+    MCNAPI uint64 FecPacketOverhead() const;
+#endif
+
     MCNAPI void LogAndSendToNetwork(
         ::std::vector<::std::unique_ptr<::webrtc::RtpPacketToSend>> packets,
         uint64                                                      encoder_output_size
     );
 
-    MCNAPI ::webrtc::DataRate PostEncodeOverhead() const;
+#if defined(LL_PLAT_A)
+    MCNAPI void MaybeUpdateCurrentPlayoutDelay(::webrtc::RTPVideoHeader const& header);
+#endif
 
-    MCNAPI explicit RTPSenderVideo(::webrtc::RTPSenderVideo::Config const& config);
+    MCNAPI ::webrtc::DataRate PostEncodeOverhead() const;
 
     MCNAPI bool SendEncodedImage(
         int                                       payload_type,
@@ -192,15 +219,41 @@ public:
     // NOLINTEND
 
 public:
+    // prevent constructor by default
+    // NOLINTBEGIN
+    RTPSenderVideo& operator=(RTPSenderVideo const&);
+    RTPSenderVideo();
+    RTPSenderVideo(RTPSenderVideo const&);
+    // NOLINTEND
+
+public:
+    // static functions
+    // NOLINTBEGIN
+#if defined(LL_PLAT_A)
+    MCNAPI static uchar GetTemporalId(::webrtc::RTPVideoHeader const& header);
+#endif
+    // NOLINTEND
+
+public:
     // static variables
     // NOLINTBEGIN
+#if !defined(LL_PLAT_A)
     MCNAPI static ::webrtc::TimeDelta const& kTLRateWindowSize();
+#endif
     // NOLINTEND
 
 public:
     // constructor thunks
     // NOLINTBEGIN
-    MCNAPI void* $ctor(::webrtc::RTPSenderVideo::Config const& config);
+    MCNAPI void* $constructor(::webrtc::RTPSenderVideo::Config const& config);
+    // NOLINTEND
+
+public:
+    // destructor thunk
+    // NOLINTBEGIN
+#if defined(LL_PLAT_A)
+    MCNAPI void $destructor();
+#endif
     // NOLINTEND
 
 public:
@@ -221,8 +274,6 @@ public:
     MCNAPI void $SetVideoStructureAfterTransformation(::webrtc::FrameDependencyStructure const* video_structure);
 
     MCNAPI void $SetVideoLayersAllocationAfterTransformation(::webrtc::VideoLayersAllocation allocation);
-
-
     // NOLINTEND
 
 public:

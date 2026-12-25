@@ -3,13 +3,16 @@
 #include "mc/_HeaderOutputPredefine.h"
 
 // auto generated inclusion list
+#include "mc/deps/script_core/binding_type/scripting/Comparison.h"
+#include "mc/deps/script_core/binding_type/scripting/Release.h"
+#include "mc/deps/script_core/binding_type/scripting/RemovedInMajorVersion.h"
 #include "mc/deps/script_core/binding_type/scripting/TaggedBinding.h"
+#include "mc/deps/script_core/scripting/Version.h"
 #include "mc/scripting/modules/minecraft/events/metadata/IScriptAfterEventSignalBuilder.h"
 
 // auto generated forward declare list
 // clang-format off
 namespace ScriptModuleMinecraft { struct ScriptAfterEventBindingInfo; }
-namespace Scripting { class Release; }
 namespace Scripting { struct ClassBinding; }
 // clang-format on
 
@@ -19,19 +22,14 @@ class ScriptAfterEventSignalBuilderBase : public ::ScriptModuleMinecraft::IScrip
 public:
     // member variables
     // NOLINTBEGIN
-    ::ll::TypedStorage<8, 32, ::std::string>                                   mPropertyNameToBind;
-    ::ll::TypedStorage<8, 32, ::std::string>                                   mSignalTypeNameToBind;
-    ::ll::TypedStorage<8, 8, ::Scripting::ClassBinding (*)()>                  mMaybeOverrideBindFunction;
-    ::ll::TypedStorage<8, 8, ::gsl::not_null<::Scripting::ClassBinding (*)()>> mRawBindFunction;
-    ::ll::TypedStorage<8, 32, ::std::optional<::Scripting::TaggedBinding>>     mPropertyReleases;
-    ::ll::TypedStorage<8, 32, ::std::optional<::Scripting::TaggedBinding>>     mSignalReleases;
-    ::ll::TypedStorage<8, 8, uint64>                                           mHashCode;
+    ::std::string mPropertyNameToBind;
+    ::std::string mSignalTypeNameToBind;
+    ::Scripting::ClassBinding (*mMaybeOverrideBindFunction)();
+    ::gsl::not_null<::Scripting::ClassBinding (*)()> mRawBindFunction;
+    ::std::optional<::Scripting::TaggedBinding>      mPropertyReleases;
+    ::std::optional<::Scripting::TaggedBinding>      mSignalReleases;
+    uint64                                           mHashCode;
     // NOLINTEND
-
-public:
-    // prevent constructor by default
-    ScriptAfterEventSignalBuilderBase& operator=(ScriptAfterEventSignalBuilderBase const&);
-    ScriptAfterEventSignalBuilderBase();
 
 public:
     // virtual functions
@@ -44,7 +42,7 @@ public:
 
     virtual ::std::string getEventDataName() const /*override*/;
 
-    virtual ~ScriptAfterEventSignalBuilderBase() /*override*/;
+    virtual ~ScriptAfterEventSignalBuilderBase() /*override*/ = default;
     // NOLINTEND
 
 public:
@@ -62,11 +60,18 @@ public:
     // NOLINTEND
 
 public:
+    // prevent constructor by default
+    // NOLINTBEGIN
+    ScriptAfterEventSignalBuilderBase& operator=(ScriptAfterEventSignalBuilderBase const&);
+    ScriptAfterEventSignalBuilderBase();
+    // NOLINTEND
+
+public:
     // constructor thunks
     // NOLINTBEGIN
-    MCNAPI void* $ctor(::ScriptModuleMinecraft::ScriptAfterEventSignalBuilderBase const&);
+    MCNAPI void* $constructor(::ScriptModuleMinecraft::ScriptAfterEventSignalBuilderBase const&);
 
-    MCNAPI void* $ctor(
+    MCNAPI void* $constructor(
         ::ScriptModuleMinecraft::ScriptAfterEventBindingInfo&& bindingData,
         ::Scripting::ClassBinding (*maybeOverrideBindFunction)(),
         ::gsl::not_null<::Scripting::ClassBinding (*)()> rawBindFunction
@@ -76,7 +81,7 @@ public:
 public:
     // destructor thunk
     // NOLINTBEGIN
-    MCNAPI void $dtor();
+    MCNAPI void $destructor();
     // NOLINTEND
 
 public:
@@ -89,8 +94,6 @@ public:
     MCNAPI ::std::vector<::Scripting::Release> $getPropertyReleases() const;
 
     MCNAPI ::std::string $getEventDataName() const;
-
-
     // NOLINTEND
 
 public:

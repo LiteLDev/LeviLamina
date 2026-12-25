@@ -5,11 +5,11 @@
 namespace Puv {
 
 enum class InputFormat : uchar {
-    Binary       = 0,
-    JsonString   = 1,
-    JsonCpp      = 2,
-    JsonRapid    = 3,
-    DynamicValue = 4,
+    binary       = 0,
+    jsonString   = 1,
+    jsonCpp      = 2,
+    jsonRapid    = 3,
+    dynamicValue = 4,
 };
 
 }

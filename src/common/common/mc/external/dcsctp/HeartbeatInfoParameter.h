@@ -5,11 +5,11 @@
 // auto generated inclusion list
 #include "mc/external/dcsctp/Parameter.h"
 #include "mc/external/dcsctp/TLVTrait.h"
-#include "mc/external/webrtc/ArrayView.h"
 
 // auto generated forward declare list
 // clang-format off
 namespace dcsctp { struct HeartbeatInfoParameterConfig; }
+namespace webrtc { template <typename T0, ::std::ptrdiff_t T1> class ArrayView; }
 // clang-format on
 
 namespace dcsctp {
@@ -19,14 +19,8 @@ class HeartbeatInfoParameter : public ::dcsctp::Parameter,
 public:
     // member variables
     // NOLINTBEGIN
-    ::ll::UntypedStorage<8, 24> mUnk73d6ac;
+    ::ll::UntypedStorage<8, 24> mUnkff6fb2;
     // NOLINTEND
-
-public:
-    // prevent constructor by default
-    HeartbeatInfoParameter& operator=(HeartbeatInfoParameter const&);
-    HeartbeatInfoParameter(HeartbeatInfoParameter const&);
-    HeartbeatInfoParameter();
 
 public:
     // virtual functions
@@ -39,6 +33,20 @@ public:
     // NOLINTEND
 
 public:
+    // special member functions without symbols
+    // NOLINTBEGIN
+    explicit HeartbeatInfoParameter(::webrtc::ArrayView<uchar const>);
+    // NOLINTEND
+
+public:
+    // prevent constructor by default
+    // NOLINTBEGIN
+    HeartbeatInfoParameter& operator=(HeartbeatInfoParameter const&);
+    HeartbeatInfoParameter();
+    HeartbeatInfoParameter(HeartbeatInfoParameter const&);
+    // NOLINTEND
+
+public:
     // static functions
     // NOLINTBEGIN
     MCNAPI static ::std::optional<::dcsctp::HeartbeatInfoParameter> Parse(::webrtc::ArrayView<uchar const> data);
@@ -47,7 +55,7 @@ public:
 public:
     // destructor thunk
     // NOLINTBEGIN
-    MCNAPI void $dtor();
+    MCNAPI void $destructor();
     // NOLINTEND
 
 public:
@@ -56,8 +64,6 @@ public:
     MCNAPI void $SerializeTo(::std::vector<uchar>& out) const;
 
     MCNAPI ::std::string $ToString() const;
-
-
     // NOLINTEND
 
 public:

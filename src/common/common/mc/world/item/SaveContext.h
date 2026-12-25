@@ -2,7 +2,7 @@
 
 #include "mc/_HeaderOutputPredefine.h"
 
-class SaveContext {
+class SaveContext : public ::ll::IndirectReturn<SaveContext> {
 public:
     // SaveContext inner types define
     enum class SaveOperation : uchar {
@@ -22,5 +22,25 @@ public:
     // member variables
     // NOLINTBEGIN
     ::SaveContext::SaveUseCase mSaveUseCase{SaveUseCase::Clone};
+    // NOLINTEND
+
+public:
+    // member functions
+    // NOLINTBEGIN
+#if defined(LL_PLAT_A)
+    MCNAPI ::SaveContext::SaveOperation getOperation() const;
+
+    MCNAPI bool isBlockActorToItemUserDataContext() const;
+
+    MCNAPI bool isMoveContext() const;
+#endif
+    // NOLINTEND
+
+public:
+    // special member functions without symbols
+    // NOLINTBEGIN
+    SaveContext() = default;
+
+    explicit SaveContext(::SaveContext::SaveUseCase);
     // NOLINTEND
 };

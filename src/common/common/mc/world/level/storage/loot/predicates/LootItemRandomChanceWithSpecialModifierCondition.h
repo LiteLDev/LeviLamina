@@ -16,15 +16,8 @@ class LootItemRandomChanceWithSpecialModifierCondition : public ::LootItemCondit
 public:
     // member variables
     // NOLINTBEGIN
-    ::ll::UntypedStorage<4, 4> mUnk29d7c2;
+    ::ll::UntypedStorage<4, 4> mUnk8a4903;
     // NOLINTEND
-
-public:
-    // prevent constructor by default
-    LootItemRandomChanceWithSpecialModifierCondition&
-    operator=(LootItemRandomChanceWithSpecialModifierCondition const&);
-    LootItemRandomChanceWithSpecialModifierCondition(LootItemRandomChanceWithSpecialModifierCondition const&);
-    LootItemRandomChanceWithSpecialModifierCondition();
 
 public:
     // virtual functions
@@ -32,6 +25,31 @@ public:
     virtual ::LootItemCondition::ConditionType getConditionType() const /*override*/;
 
     virtual bool _applies(::Random& random, ::LootTableContext& context) /*override*/;
+
+    virtual ~LootItemRandomChanceWithSpecialModifierCondition() /*override*/ = default;
+    // NOLINTEND
+
+public:
+    // member functions
+    // NOLINTBEGIN
+#if defined(LL_PLAT_A)
+    MCNAPI float getMaxChance() const;
+#endif
+    // NOLINTEND
+
+public:
+    // special member functions without symbols
+    // NOLINTBEGIN
+    explicit LootItemRandomChanceWithSpecialModifierCondition(float);
+    // NOLINTEND
+
+public:
+    // prevent constructor by default
+    // NOLINTBEGIN
+    LootItemRandomChanceWithSpecialModifierCondition&
+    operator=(LootItemRandomChanceWithSpecialModifierCondition const&);
+    LootItemRandomChanceWithSpecialModifierCondition();
+    LootItemRandomChanceWithSpecialModifierCondition(LootItemRandomChanceWithSpecialModifierCondition const&);
     // NOLINTEND
 
 public:
@@ -46,7 +64,13 @@ public:
     MCNAPI ::LootItemCondition::ConditionType $getConditionType() const;
 
     MCNAPI bool $_applies(::Random& random, ::LootTableContext& context);
+    // NOLINTEND
 
-
+public:
+    // vftables
+    // NOLINTBEGIN
+#if defined(LL_PLAT_A)
+    MCNAPI static void** $vftable();
+#endif
     // NOLINTEND
 };

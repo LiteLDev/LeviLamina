@@ -18,9 +18,9 @@ class PoweredBlockComponent : public ::BaseCircuitComponent {
 public:
     // member variables
     // NOLINTBEGIN
-    ::ll::TypedStorage<1, 1, bool>                         mPromotedToProducer;
-    ::ll::TypedStorage<1, 1, bool>                         mAllowAsPowerSource;
-    ::ll::TypedStorage<8, 8, ::CircuitComponentType const> mCircuitComponentType;
+    bool                         mPromotedToProducer;
+    bool                         mAllowAsPowerSource;
+    ::CircuitComponentType const mCircuitComponentType;
     // NOLINTEND
 
 public:
@@ -45,6 +45,38 @@ public:
     virtual int getStrength() const /*override*/;
 
     virtual ::CircuitComponentType getCircuitComponentType() const /*override*/;
+
+    virtual ~PoweredBlockComponent() /*override*/ = default;
+    // NOLINTEND
+
+public:
+    // member functions
+    // NOLINTBEGIN
+#if defined(LL_PLAT_A)
+    MCNAPI explicit PoweredBlockComponent(uchar connections);
+#endif
+    // NOLINTEND
+
+public:
+    // special member functions without symbols
+    // NOLINTBEGIN
+#if !defined(LL_PLAT_A)
+    explicit PoweredBlockComponent(uchar connections);
+#endif
+    // NOLINTEND
+
+public:
+    // prevent constructor by default
+    // NOLINTBEGIN
+    PoweredBlockComponent();
+    // NOLINTEND
+
+public:
+    // constructor thunks
+    // NOLINTBEGIN
+#if defined(LL_PLAT_A)
+    MCNAPI void* $constructor(uchar connections);
+#endif
     // NOLINTEND
 
 public:
@@ -64,8 +96,6 @@ public:
     MCNAPI int $getStrength() const;
 
     MCNAPI ::CircuitComponentType $getCircuitComponentType() const;
-
-
     // NOLINTEND
 
 public:

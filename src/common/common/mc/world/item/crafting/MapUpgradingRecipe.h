@@ -3,13 +3,15 @@
 #include "mc/_HeaderOutputPredefine.h"
 
 // auto generated inclusion list
+#include "mc/world/item/ItemInstance.h"
+#include "mc/world/item/ItemStackBase.h"
 #include "mc/world/item/crafting/MultiRecipe.h"
+#include "mc/world/item/crafting/Recipe.h"
 
 // auto generated forward declare list
 // clang-format off
 class CraftingContainer;
 class CraftingContext;
-class ItemInstance;
 class RecipeIngredient;
 namespace mce { class UUID; }
 // clang-format on
@@ -18,12 +20,8 @@ class MapUpgradingRecipe : public ::MultiRecipe {
 public:
     // member variables
     // NOLINTBEGIN
-    ::ll::TypedStorage<8, 24, ::std::vector<::ItemInstance>> mResults;
+    ::std::vector<::ItemInstance> mResults;
     // NOLINTEND
-
-public:
-    // prevent constructor by default
-    MapUpgradingRecipe();
 
 public:
     // virtual functions
@@ -41,12 +39,20 @@ public:
     virtual ::RecipeIngredient const& getIngredient(int x, int y) const /*override*/;
 
     virtual int size() const /*override*/;
+
+    virtual ~MapUpgradingRecipe() /*override*/ = default;
     // NOLINTEND
 
 public:
     // member functions
     // NOLINTBEGIN
     MCNAPI MapUpgradingRecipe(::std::string const& recipeId, ::mce::UUID const& uuid);
+    // NOLINTEND
+
+public:
+    // prevent constructor by default
+    // NOLINTBEGIN
+    MapUpgradingRecipe();
     // NOLINTEND
 
 public:
@@ -60,7 +66,15 @@ public:
 public:
     // constructor thunks
     // NOLINTBEGIN
-    MCNAPI void* $ctor(::std::string const& recipeId, ::mce::UUID const& uuid);
+    MCNAPI void* $constructor(::std::string const& recipeId, ::mce::UUID const& uuid);
+    // NOLINTEND
+
+public:
+    // destructor thunk
+    // NOLINTBEGIN
+#if defined(LL_PLAT_A)
+    MCNAPI void $destructor();
+#endif
     // NOLINTEND
 
 public:
@@ -77,13 +91,11 @@ public:
     MCNAPI ::RecipeIngredient const& $getIngredient(int x, int y) const;
 
     MCNAPI int $size() const;
-
-
     // NOLINTEND
 
 public:
     // vftables
     // NOLINTBEGIN
-    MCAPI static void** $vftable();
+    LL_PLATVAL_CA(MCAPI, MCNAPI) static void** $vftable();
     // NOLINTEND
 };

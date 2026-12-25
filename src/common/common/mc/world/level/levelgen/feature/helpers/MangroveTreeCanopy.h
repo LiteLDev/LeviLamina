@@ -30,29 +30,29 @@ public:
     public:
         // member variables
         // NOLINTBEGIN
-        ::ll::TypedStorage<8, 176, ::BlockDescriptor> mBlockDescriptor;
-        ::ll::TypedStorage<4, 4, float>               mWeight;
+        ::BlockDescriptor mBlockDescriptor;
+        float             mWeight;
         // NOLINTEND
     };
 
 public:
     // member variables
     // NOLINTBEGIN
-    ::ll::TypedStorage<4, 4, int>                                                          mMinOffset;
-    ::ll::TypedStorage<4, 4, int>                                                          mMaxOffset;
-    ::ll::TypedStorage<4, 4, int>                                                          mMinWidth;
-    ::ll::TypedStorage<4, 4, float>                                                        mRiseInv;
-    ::ll::TypedStorage<4, 4, int>                                                          mRun;
-    ::ll::TypedStorage<4, 8, ::IntRange>                                                   mCanopyHeight;
-    ::ll::TypedStorage<4, 8, ::IntRange>                                                   mCanopyRadius;
-    ::ll::TypedStorage<4, 4, int>                                                          mLeafPlacementAttempts;
-    ::ll::TypedStorage<8, 24, ::std::vector<::MangroveTreeCanopy::WeightedBlockReference>> mLeavesBlockDescriptors;
-    ::ll::TypedStorage<8, 224, ::TreeHelper::AttachableDecoration>                         mCanopyDecoration;
-    ::ll::TypedStorage<8, 176, ::BlockDescriptor>                                          mHangingBlockDescriptor;
-    ::ll::TypedStorage<4, 12, ::ChanceInformation>                                         mHangingBlockPlacementChance;
-    ::ll::TypedStorage<4, 4, int>                                                          mRequiredEmptyBlocks;
-    ::ll::TypedStorage<4, 4, int>                                                          mExclusionRadiusXZ;
-    ::ll::TypedStorage<4, 4, int>                                                          mExclusionRadiusY;
+    int                                                         mMinOffset;
+    int                                                         mMaxOffset;
+    int                                                         mMinWidth;
+    float                                                       mRiseInv;
+    int                                                         mRun;
+    ::IntRange                                                  mCanopyHeight;
+    ::IntRange                                                  mCanopyRadius;
+    int                                                         mLeafPlacementAttempts;
+    ::std::vector<::MangroveTreeCanopy::WeightedBlockReference> mLeavesBlockDescriptors;
+    ::TreeHelper::AttachableDecoration                          mCanopyDecoration;
+    ::BlockDescriptor                                           mHangingBlockDescriptor;
+    ::ChanceInformation                                         mHangingBlockPlacementChance;
+    int                                                         mRequiredEmptyBlocks;
+    int                                                         mExclusionRadiusXZ;
+    int                                                         mExclusionRadiusY;
     // NOLINTEND
 
 public:
@@ -81,13 +81,13 @@ public:
 public:
     // constructor thunks
     // NOLINTBEGIN
-    MCNAPI void* $ctor();
+    MCNAPI void* $constructor();
     // NOLINTEND
 
 public:
     // destructor thunk
     // NOLINTBEGIN
-    MCNAPI void $dtor();
+    MCNAPI void $destructor();
     // NOLINTEND
 
 public:
@@ -103,8 +103,6 @@ public:
         int,
         ::std::vector<::ITreeCanopy::AttachmentInfo> const& attachmentInfos
     ) const;
-
-
     // NOLINTEND
 
 public:

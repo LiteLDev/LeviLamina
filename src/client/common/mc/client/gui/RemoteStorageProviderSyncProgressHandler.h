@@ -32,14 +32,10 @@ public:
     public:
         // member variables
         // NOLINTBEGIN
-        ::ll::TypedStorage<4, 4, ::std::atomic<::RemoteStorageProviderSyncProgressHandler::State>>   mState;
-        ::ll::TypedStorage<8, 72, ::nonstd::expected<void, ::Bedrock::ErrorInfo<::std::error_code>>> mSyncSuccess;
-        ::ll::TypedStorage<
-            8,
-            64,
-            ::std::function<void(::nonstd::expected<void, ::Bedrock::ErrorInfo<::std::error_code>>)>>
-                                                      mCompletedCallback;
-        ::ll::TypedStorage<1, 1, ::std::atomic<bool>> mCompletedCallbackCalled;
+        ::std::atomic<::RemoteStorageProviderSyncProgressHandler::State>                         mState;
+        ::nonstd::expected<void, ::Bedrock::ErrorInfo<::std::error_code>>                        mSyncSuccess;
+        ::std::function<void(::nonstd::expected<void, ::Bedrock::ErrorInfo<::std::error_code>>)> mCompletedCallback;
+        ::std::atomic<bool> mCompletedCallbackCalled;
         // NOLINTEND
 
     public:
@@ -48,33 +44,38 @@ public:
         MCNAPI void
         onCompleted(::nonstd::expected<void, ::Bedrock::ErrorInfo<::std::error_code>> result, bool canceled);
         // NOLINTEND
+
+    public:
+        // special member functions without symbols
+        // NOLINTBEGIN
+        explicit SyncState(::std::function<void(::nonstd::expected<void, ::Bedrock::ErrorInfo<::std::error_code>>)>&&);
+        // NOLINTEND
+
+    public:
+        // prevent constructor by default
+        // NOLINTBEGIN
+        SyncState();
+        // NOLINTEND
     };
 
 public:
     // member variables
     // NOLINTBEGIN
-    ::ll::TypedStorage<8, 16, ::std::shared_ptr<::RemoteStorageProviderSyncProgressHandler::SyncState>> mSyncState;
-    ::ll::TypedStorage<
-        8,
-        64,
-        ::std::function<
-            ::CallbackToken(::std::function<void(::nonstd::expected<void, ::Bedrock::ErrorInfo<::std::error_code>>)>)>>
+    ::std::shared_ptr<::RemoteStorageProviderSyncProgressHandler::SyncState> mSyncState;
+    ::std::function<
+        ::CallbackToken(::std::function<void(::nonstd::expected<void, ::Bedrock::ErrorInfo<::std::error_code>>)>)>
         mActionCallback;
-    ::ll::TypedStorage<8, 64, ::std::function<void(::nonstd::expected<void, ::Bedrock::ErrorInfo<::std::error_code>>)>>
-                                                                      mOnProgressHandlerCompletion;
-    ::ll::TypedStorage<8, 8, ::std::chrono::steady_clock::time_point> mStartTimestamp;
-    ::ll::TypedStorage<8, 16, ::CallbackToken>                        mSyncToken;
-    ::ll::TypedStorage<8, 32, ::std::string>                          mScreenName;
+    ::std::function<void(::nonstd::expected<void, ::Bedrock::ErrorInfo<::std::error_code>>)>
+                                            mOnProgressHandlerCompletion;
+    ::std::chrono::steady_clock::time_point mStartTimestamp;
+    ::CallbackToken                         mSyncToken;
+    ::std::string                           mScreenName;
     // NOLINTEND
-
-public:
-    // prevent constructor by default
-    RemoteStorageProviderSyncProgressHandler();
 
 public:
     // virtual functions
     // NOLINTBEGIN
-    virtual ~RemoteStorageProviderSyncProgressHandler() /*override*/ = default;
+    virtual ~RemoteStorageProviderSyncProgressHandler() /*override*/;
 
     virtual void onStart(::MinecraftScreenModel&) /*override*/;
 
@@ -108,9 +109,15 @@ public:
     // NOLINTEND
 
 public:
+    // prevent constructor by default
+    // NOLINTBEGIN
+    RemoteStorageProviderSyncProgressHandler();
+    // NOLINTEND
+
+public:
     // constructor thunks
     // NOLINTBEGIN
-    MCNAPI void* $ctor(
+    MCNAPI void* $constructor(
         ::std::function<
             ::CallbackToken(::std::function<void(::nonstd::expected<void, ::Bedrock::ErrorInfo<::std::error_code>>)>)>
                                                                                                  actionCallback,
@@ -119,6 +126,14 @@ public:
                              onProgressHandlerCompletion,
         ::std::string const& screenName
     );
+    // NOLINTEND
+
+public:
+    // destructor thunk
+    // NOLINTBEGIN
+#if defined(LL_PLAT_A)
+    MCNAPI void $destructor();
+#endif
     // NOLINTEND
 
 public:
@@ -139,5 +154,13 @@ public:
     MCNAPI ::std::string $getTitleText() const;
 
     MCNAPI ::std::string $getName() const;
+    // NOLINTEND
+
+public:
+    // vftables
+    // NOLINTBEGIN
+#if defined(LL_PLAT_A)
+    MCNAPI static void** $vftable();
+#endif
     // NOLINTEND
 };

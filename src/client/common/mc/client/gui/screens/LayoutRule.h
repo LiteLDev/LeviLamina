@@ -20,12 +20,23 @@ class LayoutRule {
 public:
     // member variables
     // NOLINTBEGIN
-    ::ll::TypedStorage<8, 24, ::std::vector<::LayoutRuleTerm>> mTerms;
+    ::std::vector<::LayoutRuleTerm> mTerms;
     // NOLINTEND
 
 public:
     // member functions
     // NOLINTBEGIN
+#if defined(LL_PLAT_C)
+    MCNAPI void addAnchorTerm(
+        ::UIControl&         relativeTo,
+        ::LayoutVariableType type,
+        ::ui::AnchorPoint    anchorPoint,
+        float                signFactor,
+        ::LayoutRuleTermType termType
+    );
+#endif
+
+#if defined(LL_PLAT_A)
     MCNAPI void addAnchorTerm(
         ::UIControl&               relativeTo,
         ::LayoutVariableType const type,
@@ -33,6 +44,7 @@ public:
         float const                signFactor,
         ::LayoutRuleTermType       termType
     );
+#endif
 
     MCNAPI void
     addAxisOffsetTerms(::UIControl& relativeTo, ::UIControl& control, ::std::vector<::ui::AxisOffset> const& offsets);
@@ -57,5 +69,13 @@ public:
         ::LayoutVariableType  dimensionType,
         ::ui::OrientationType rescalingType
     );
+    // NOLINTEND
+
+public:
+    // special member functions without symbols
+    // NOLINTBEGIN
+    LayoutRule() = default;
+
+    ~LayoutRule() = default;
     // NOLINTEND
 };

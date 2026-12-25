@@ -11,27 +11,26 @@ class HashedString;
 struct ActorTargetFilter {
 public:
     // ActorTargetFilter inner types define
-    enum class ConditionType : int {
-        Leaf    = 0,
-        And     = 1,
-        Or      = 2,
-        Invalid = 3,
+    enum class ConditionType : LL_PLATVAL_CA(int, uint){
+        LEAF    = 0,
+        AND     = 1,
+        OR      = 2,
+        INVALID = 3,
     };
 
 public:
     // member variables
     // NOLINTBEGIN
-    ::ll::TypedStorage<4, 4, ::ActorTargetFilter::ConditionType>  mType;
-    ::ll::TypedStorage<8, 32, ::std::string>                      mKey;
-    ::ll::TypedStorage<8, 24, ::std::vector<::HashedString>>      mConditions;
-    ::ll::TypedStorage<8, 24, ::std::vector<::ActorTargetFilter>> mChildrenConditions;
+    ::ActorTargetFilter::ConditionType mType;
+    ::std::string                      mKey;
+    ::std::vector<::HashedString>      mConditions;
+    ::std::vector<::ActorTargetFilter> mChildrenConditions;
     // NOLINTEND
 
 public:
     // static variables
     // NOLINTBEGIN
-    MCNAPI static ::std::add_lvalue_reference_t<
-        ::std::unordered_map<::HashedString, bool (*)(::ActorTargetFilter const&, ::Actor&)>>
+    MCNAPI static ::std::unordered_map<::HashedString, bool (*)(::ActorTargetFilter const&, ::Actor&)>&
     ConditionPredicates();
     // NOLINTEND
 };

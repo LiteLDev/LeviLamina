@@ -17,15 +17,35 @@ class NameableComponent {
 public:
     // member variables
     // NOLINTBEGIN
-    ::ll::TypedStorage<1, 1, bool> mAllowNameTagRenaming;
-    ::ll::TypedStorage<1, 1, bool> mAlwaysShow;
+    bool mAllowNameTagRenaming;
+    bool mAlwaysShow;
     // NOLINTEND
 
 public:
     // member functions
     // NOLINTBEGIN
+#if defined(LL_PLAT_A)
+    MCNAPI NameableComponent();
+#endif
+
     MCNAPI ::Interaction getInteraction(::Actor& owner, ::Player& player, ::HandSlot handSlot);
 
     MCNAPI void nameEntity(::Actor& owner, ::Bedrock::Safety::RedactableString const& name);
+    // NOLINTEND
+
+public:
+    // special member functions without symbols
+    // NOLINTBEGIN
+#if !defined(LL_PLAT_A)
+    NameableComponent() = default;
+#endif
+    // NOLINTEND
+
+public:
+    // constructor thunks
+    // NOLINTBEGIN
+#if defined(LL_PLAT_A)
+    MCNAPI void* $constructor();
+#endif
     // NOLINTEND
 };

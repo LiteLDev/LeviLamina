@@ -10,9 +10,10 @@
 #include "mc/deps/core/container/EnumSet.h"
 #include "mc/deps/core/math/Color.h"
 #include "mc/deps/core/string/HashedString.h"
-#include "mc/deps/core/utility/optional_ref.h"
 #include "mc/deps/shared_types/item/CreativeItemCategory.h"
+#if !defined(LL_PLAT_S)
 #include "mc/platform/brstd/function_ref.h"
+#endif
 #include "mc/util/BaseGameVersion.h"
 #include "mc/util/IntRange.h"
 #include "mc/world/Direction.h"
@@ -57,23 +58,35 @@ class ItemActor;
 class ItemInstance;
 class ItemStack;
 class MobSpawnerData;
+#if !defined(LL_PLAT_C)
 class NeighborBlockDirections;
+#endif
 class Player;
+#if defined(LL_PLAT_A)
+class Random;
+#endif
 class ScriptBlockCustomComponentsFinalizer;
 class SemVersion;
 class SpawnConditions;
 class Vec3;
+namespace BlockEvents { class BlockEntityFallOnEvent; }
+namespace BlockTrait { class IGetPlacementBlockCallback; }
+#if defined(LL_PLAT_A)
+namespace BlockTrait { class ITrait; }
+#endif
+namespace VoxelShapes { class VoxelShapeRegistry; }
+namespace br::spawn { struct EntityType; }
 struct ActorBlockSyncMessage;
 struct BlockAnimateTickData;
+#if defined(LL_PLAT_A)
+struct BlockComponentDescription;
+#endif
+struct BlockGraphicsModeChangeContext;
 struct CommandName;
 struct CopperBehavior;
 struct ResourceDrops;
 struct ResourceDropsContext;
-namespace BlockEvents { class BlockEntityFallOnEvent; }
-namespace BlockTrait { class IGetPlacementBlockCallback; }
-namespace VoxelShapes { class VoxelShapeRegistry; }
-namespace br::spawn { struct EntityType; }
-struct BlockGraphicsModeChangeContext;
+template <typename T0> class optional_ref;
 // clang-format on
 
 class BlockType {
@@ -181,7 +194,7 @@ public:
     public:
         // member variables
         // NOLINTBEGIN
-        ::ll::TypedStorage<8, 8, ::std::reference_wrapper<::BlockState const>> mBlockState;
+        ::std::reference_wrapper<::BlockState const> mBlockState;
         // NOLINTEND
 
     public:
@@ -195,6 +208,18 @@ public:
         // NOLINTEND
 
     public:
+        // special member functions without symbols
+        // NOLINTBEGIN
+        explicit AlteredStateCollection(::BlockState const&);
+        // NOLINTEND
+
+    public:
+        // prevent constructor by default
+        // NOLINTBEGIN
+        AlteredStateCollection();
+        // NOLINTEND
+
+    public:
         // static functions
         // NOLINTBEGIN
         MCNAPI static bool _checkVersioningRequirements(::SemVersion const& removedSupportVersion);
@@ -205,10 +230,10 @@ public:
     public:
         // member variables
         // NOLINTBEGIN
-        ::ll::TypedStorage<1, 1, bool> mNorth;
-        ::ll::TypedStorage<1, 1, bool> mEast;
-        ::ll::TypedStorage<1, 1, bool> mSouth;
-        ::ll::TypedStorage<1, 1, bool> mWest;
+        bool mNorth;
+        bool mEast;
+        bool mSouth;
+        bool mWest;
         // NOLINTEND
     };
 
@@ -216,22 +241,22 @@ public:
     public:
         // member variables
         // NOLINTBEGIN
-        ::ll::TypedStorage<8, 48, ::HashedString> mRawName;
-        ::ll::TypedStorage<8, 32, ::std::string>  mNamespaceName;
-        ::ll::TypedStorage<8, 48, ::HashedString> mFullName;
-        ::ll::TypedStorage<8, 32, ::std::string>  mPreFlatteningName;
+        ::HashedString mRawName;
+        ::std::string  mNamespaceName;
+        ::HashedString mFullName;
+        ::std::string  mPreFlatteningName;
         // NOLINTEND
 
     public:
         // member functions
         // NOLINTBEGIN
-        MCAPI ~NameInfo();
+        LL_PLATVAL_CA(MCAPI, MCNAPI) ~NameInfo();
         // NOLINTEND
 
     public:
         // destructor thunk
         // NOLINTBEGIN
-        MCAPI void $dtor();
+        LL_PLATVAL_CA(MCFOLD, MCNAPI) void $destructor();
         // NOLINTEND
     };
 
@@ -245,8 +270,8 @@ public:
     public:
         // member variables
         // NOLINTBEGIN
-        ::ll::TypedStorage<8, 64, ::std::function<::std::optional<int>(::BlockType const&, int)>> mGetter;
-        ::ll::TypedStorage<8, 64, ::std::function<::Block const*(::BlockType const&, int, int)>>  mSetter;
+        ::std::function<::std::optional<int>(::BlockType const&, int)> mGetter;
+        ::std::function<::Block const*(::BlockType const&, int, int)>  mSetter;
         // NOLINTEND
 
     public:
@@ -255,6 +280,24 @@ public:
         virtual ::std::optional<int> getState(::BlockType const& blockType, int blockData) const /*override*/;
 
         virtual ::Block const* setState(::BlockType const& blockType, int blockData, int stateData) const /*override*/;
+
+        virtual ~RearrangedStateCollection() /*override*/ = default;
+        // NOLINTEND
+
+    public:
+        // special member functions without symbols
+        // NOLINTBEGIN
+        RearrangedStateCollection(
+            ::BlockState const&,
+            ::std::function<::std::optional<int>(::BlockType const&, int)>,
+            ::std::function<::Block const*(::BlockType const&, int, int)>
+        );
+        // NOLINTEND
+
+    public:
+        // prevent constructor by default
+        // NOLINTBEGIN
+        RearrangedStateCollection();
         // NOLINTEND
 
     public:
@@ -269,13 +312,27 @@ public:
         // NOLINTEND
 
     public:
+        // destructor thunk
+        // NOLINTBEGIN
+#if defined(LL_PLAT_A)
+        MCNAPI void $destructor();
+#endif
+        // NOLINTEND
+
+    public:
         // virtual function thunks
         // NOLINTBEGIN
         MCNAPI ::std::optional<int> $getState(::BlockType const& blockType, int blockData) const;
 
         MCNAPI ::Block const* $setState(::BlockType const& blockType, int blockData, int stateData) const;
+        // NOLINTEND
 
-
+    public:
+        // vftables
+        // NOLINTBEGIN
+#if defined(LL_PLAT_A)
+        MCNAPI static void** $vftable();
+#endif
         // NOLINTEND
     };
 
@@ -291,15 +348,45 @@ public:
         public:
             // member variables
             // NOLINTBEGIN
-            ::ll::TypedStorage<4, 4, int>                                   mData;
-            ::ll::TypedStorage<8, 8, ::std::reference_wrapper<::BlockType>> mBlockType;
+            int                                   mData;
+            ::std::reference_wrapper<::BlockType> mBlockType;
+            // NOLINTEND
+
+        public:
+            // member functions
+            // NOLINTBEGIN
+#if defined(LL_PLAT_A)
+            MCNAPI SplitBlock(int data, ::BlockType& blockTypeRef);
+#endif
+            // NOLINTEND
+
+        public:
+            // special member functions without symbols
+            // NOLINTBEGIN
+#if !defined(LL_PLAT_A)
+            SplitBlock(int data, ::BlockType& blockTypeRef);
+#endif
+            // NOLINTEND
+
+        public:
+            // prevent constructor by default
+            // NOLINTBEGIN
+            SplitBlock();
+            // NOLINTEND
+
+        public:
+            // constructor thunks
+            // NOLINTBEGIN
+#if defined(LL_PLAT_A)
+            MCNAPI void* $constructor(int data, ::BlockType& blockTypeRef);
+#endif
             // NOLINTEND
         };
 
     public:
         // member variables
         // NOLINTBEGIN
-        ::ll::TypedStorage<8, 24, ::std::vector<::BlockType::RemovedStateCollection::SplitBlock>> mSplitBlocks;
+        ::std::vector<::BlockType::RemovedStateCollection::SplitBlock> mSplitBlocks;
         // NOLINTEND
 
     public:
@@ -308,6 +395,20 @@ public:
         virtual ::std::optional<int> getState(::BlockType const& blockType, int) const /*override*/;
 
         virtual ::Block const* setState(::BlockType const& blockType, int blockData, int stateData) const /*override*/;
+
+        virtual ~RemovedStateCollection() /*override*/ = default;
+        // NOLINTEND
+
+    public:
+        // special member functions without symbols
+        // NOLINTBEGIN
+        RemovedStateCollection(::BlockState const&, ::std::vector<::BlockType::RemovedStateCollection::SplitBlock>&&);
+        // NOLINTEND
+
+    public:
+        // prevent constructor by default
+        // NOLINTBEGIN
+        RemovedStateCollection();
         // NOLINTEND
 
     public:
@@ -320,13 +421,27 @@ public:
         // NOLINTEND
 
     public:
+        // destructor thunk
+        // NOLINTBEGIN
+#if defined(LL_PLAT_A)
+        MCNAPI void $destructor();
+#endif
+        // NOLINTEND
+
+    public:
         // virtual function thunks
         // NOLINTBEGIN
         MCNAPI ::std::optional<int> $getState(::BlockType const& blockType, int) const;
 
         MCNAPI ::Block const* $setState(::BlockType const& blockType, int blockData, int stateData) const;
+        // NOLINTEND
 
-
+    public:
+        // vftables
+        // NOLINTBEGIN
+#if defined(LL_PLAT_A)
+        MCNAPI static void** $vftable();
+#endif
         // NOLINTEND
     };
 
@@ -339,70 +454,65 @@ public:
 public:
     // member variables
     // NOLINTBEGIN
-    ::ll::TypedStorage<8, 32, ::std::string>                      mDescriptionId;
-    ::ll::TypedStorage<1, 2, ::Material>                          mMaterial;
-    ::ll::TypedStorage<8, 96, ::BlockComponentStorage>            mComponents;
-    ::ll::TypedStorage<8, 160, ::BlockType::NameInfo>             mNameInfo;
-    ::ll::TypedStorage<8, 8, ::BlockProperty>                     mProperties;
-    ::ll::TypedStorage<8, 32, ::std::string>                      mCreativeGroup;
-    ::ll::TypedStorage<4, 4, float>                               mThickness;
-    ::ll::TypedStorage<4, 4, float>                               mTranslucency;
-    ::ll::TypedStorage<1, 1, ::SharedTypes::CreativeItemCategory> mCreativeCategory;
-    ::ll::TypedStorage<1, 1, ::BlockActorType>                    mBlockEntityType;
-    ::ll::TypedStorage<1, 1, ::BlockRenderLayer>                  mRenderLayer;
-    bool                                                          mFancy                                      : 1;
-    bool                                                          mRenderLayerCanRenderAsOpaque               : 1;
-    bool                                                          mCanSlide                                   : 1;
-    bool                                                          mCanReactToNeighborsDuringInstatick         : 1;
-    bool                                                          mFalling                                    : 1;
-    bool                                                          mIsHiddenInCommands                         : 1;
-    bool                                                          mAllowsRunes                                : 1;
-    bool                                                          mCanBeBrokenFromFalling                     : 1;
-    bool                                                          mCanBeOriginalSurface                       : 1;
-    bool                                                          mSolid                                      : 1;
-    bool                                                          mPushesOutItems                             : 1;
-    bool                                                          mIgnoreBlockForInsideCubeRenderer           : 1;
-    bool                                                          mIsOpaqueFullBlock                          : 1;
-    bool                                                          mShouldRandomTickExtraLayer                 : 1;
-    bool                                                          mIsMobPiece                                 : 1;
-    bool                                                          mCanBeExtraBlock                            : 1;
-    bool                                                          mIsVanilla                                  : 1;
-    bool                                                          mDataDrivenVanillaBlocksAndItemsEnabled     : 1;
-    bool                                                          mRequiresCorrectToolForDrops                : 1;
-    bool                                                          mReturnDefaultBlockOnUnidentifiedBlockState : 1;
-    ::ll::TypedStorage<1, 1, ::Brightness>                        mLightBlock;
-    ::ll::TypedStorage<1, 1, ::Brightness>                        mLightEmission;
-    ::ll::TypedStorage<4, 16, ::mce::Color>                       mMapColor;
-    ::ll::TypedStorage<4, 4, float>                               mFriction;
-    ::ll::TypedStorage<1, 1, ::TintMethod>                        mTintMethod;
-    ::ll::TypedStorage<1, 1, ::Bedrock::EnumSet<::BlockClientPredictionOverrides, 7>> mClientPredictionOverrides;
-    ::ll::TypedStorage<2, 2, ::NewBlockID>                                            mID;
-    ::ll::TypedStorage<8, 32, ::BaseGameVersion>                                      mMinRequiredBaseGameVersion;
-    ::ll::TypedStorage<8, 24, ::std::vector<::HashedString>>                          mTags;
-    ::ll::TypedStorage<4, 24, ::AABB>                                                 mVisualShape;
-    ::ll::TypedStorage<4, 4, uint>                                                    mBitsUsed;
-    ::ll::TypedStorage<4, 4, uint>                                                    mTotalBitsUsed;
-    ::ll::TypedStorage<8, 16, ::std::map<uint64, ::BlockStateInstance>>               mStates;
-    ::ll::TypedStorage<8, 64, ::std::unordered_map<::HashedString, uint64>>           mStateNameMap;
-    ::ll::TypedStorage<8, 24, ::std::vector<::std::unique_ptr<::Block>>>              mBlockPermutations;
-    ::ll::TypedStorage<8, 8, ::Block const*>                                          mDefaultState;
-    ::ll::TypedStorage<8, 24, ::std::vector<::std::unique_ptr<::BlockTrait::IGetPlacementBlockCallback>>>
-                                                                                     mGetPlacementBlockCallbacks;
-    ::ll::TypedStorage<8, 72, ::Core::Cache<ushort, ::Block const*, ::Block const*>> mLegacyDataLookupTable;
-    ::ll::TypedStorage<8, 8, ::std::unique_ptr<::BlockStateGroup>>                   mBlockStateGroup;
-    ::ll::TypedStorage<8, 8, ::std::unique_ptr<::IResourceDropsStrategy>>            mResourceDropsStrategy;
-    ::ll::TypedStorage<4, 8, ::IntRange>                                             mExperienceDropRange;
-    ::ll::TypedStorage<8, 96, ::NetEaseBlockComponentStorage>                        mNetEaseComponentStorage;
-    ::ll::TypedStorage<8, 24, ::std::vector<::std::shared_ptr<::BlockType::AlteredStateCollection>>>
-                                                                                    mAlteredStateCollections;
-    ::ll::TypedStorage<8, 32, ::BlockEvents::BlockEventManager>                     mEventManager;
-    ::ll::TypedStorage<8, 16, ::std::shared_ptr<::BlockComponentEventSubscriber>>   mBlockComponentEventSubscriber;
-    ::ll::TypedStorage<8, 16, ::std::shared_ptr<::VoxelShapes::VoxelShapeRegistry>> mShapeRegistry;
+    ::std::string                       mDescriptionId;
+    ::Material                          mMaterial;
+    ::BlockComponentStorage             mComponents;
+    ::BlockType::NameInfo               mNameInfo;
+    ::BlockProperty                     mProperties;
+    ::std::string                       mCreativeGroup;
+    float                               mThickness;
+    float                               mTranslucency;
+    ::SharedTypes::CreativeItemCategory mCreativeCategory;
+    ::BlockActorType                    mBlockEntityType;
+    ::BlockRenderLayer                  mRenderLayer;
+    bool                                mFancy                                      : 1;
+    bool                                mRenderLayerCanRenderAsOpaque               : 1;
+    bool                                mCanSlide                                   : 1;
+    bool                                mCanReactToNeighborsDuringInstatick         : 1;
+    bool                                mFalling                                    : 1;
+    bool                                mIsHiddenInCommands                         : 1;
+    bool                                mAllowsRunes                                : 1;
+    bool                                mCanBeBrokenFromFalling                     : 1;
+    bool                                mCanBeOriginalSurface                       : 1;
+    bool                                mSolid                                      : 1;
+    bool                                mPushesOutItems                             : 1;
+    bool                                mIgnoreBlockForInsideCubeRenderer           : 1;
+    bool                                mIsOpaqueFullBlock                          : 1;
+    bool                                mShouldRandomTickExtraLayer                 : 1;
+    bool                                mIsMobPiece                                 : 1;
+    bool                                mCanBeExtraBlock                            : 1;
+    bool                                mIsVanilla                                  : 1;
+    bool                                mDataDrivenVanillaBlocksAndItemsEnabled     : 1;
+    bool                                mRequiresCorrectToolForDrops                : 1;
+    bool                                mReturnDefaultBlockOnUnidentifiedBlockState : 1;
+    ::Brightness                        mLightBlock;
+    ::Brightness                        mLightEmission;
+    ::mce::Color                        mMapColor;
+    float                               mFriction;
+    ::TintMethod                        mTintMethod;
+    ::Bedrock::EnumSet<::BlockClientPredictionOverrides, (::BlockClientPredictionOverrides)7>
+                                                                               mClientPredictionOverrides;
+    ::NewBlockID                                                               mID;
+    ::BaseGameVersion                                                          mMinRequiredBaseGameVersion;
+    ::std::vector<::HashedString>                                              mTags;
+    ::AABB                                                                     mVisualShape;
+    uint                                                                       mBitsUsed;
+    uint                                                                       mTotalBitsUsed;
+    ::std::map<uint64, ::BlockStateInstance>                                   mStates;
+    ::std::unordered_map<::HashedString, uint64>                               mStateNameMap;
+    ::std::vector<::std::unique_ptr<::Block>>                                  mBlockPermutations;
+    ::Block const*                                                             mDefaultState;
+    ::std::vector<::std::unique_ptr<::BlockTrait::IGetPlacementBlockCallback>> mGetPlacementBlockCallbacks;
+    ::Core::Cache<ushort, ::Block const*, ::Block const*>                      mLegacyDataLookupTable;
+    ::std::unique_ptr<::BlockStateGroup>                                       mBlockStateGroup;
+    ::std::unique_ptr<::IResourceDropsStrategy>                                mResourceDropsStrategy;
+    ::IntRange                                                                 mExperienceDropRange;
+    ::NetEaseBlockComponentStorage                                             mNetEaseComponentStorage;
+    ::std::vector<::std::shared_ptr<::BlockType::AlteredStateCollection>>      mAlteredStateCollections;
+    ::BlockEvents::BlockEventManager                                           mEventManager;
+    ::std::shared_ptr<::BlockComponentEventSubscriber>                         mBlockComponentEventSubscriber;
+    ::std::shared_ptr<::VoxelShapes::VoxelShapeRegistry>                       mShapeRegistry;
     // NOLINTEND
-
-public:
-    // prevent constructor by default
-    BlockType();
 
 public:
     // virtual functions
@@ -411,8 +521,10 @@ public:
 
     virtual ::Block const* getNextBlockPermutation(::Block const& currentBlock) const;
 
+#if !defined(LL_PLAT_A)
     virtual bool
     hasTag(::BlockSource& region, ::BlockPos const& pos, ::Block const& block, ::std::string const& tagName) const;
+#endif
 
     virtual ::HitResult clip(
         ::Block const&                                     block,
@@ -613,7 +725,13 @@ public:
         ::HandSlot        handSlot
     ) const;
 
+#if !defined(LL_PLAT_A)
+    virtual bool breaksFallingBlocks(::Block const& block, ::BaseGameVersion version) const;
+#endif
+
+#if defined(LL_PLAT_A)
     virtual bool breaksFallingBlocks(::Block const& block, ::BaseGameVersion const version) const;
+#endif
 
     virtual void
     destroy(::BlockSource& region, ::BlockPos const& pos, ::Block const& block, ::Actor* entitySource) const;
@@ -655,6 +773,11 @@ public:
     virtual bool canBeBuiltOver(::Block const& block, ::BlockSource const&, ::BlockPos const&) const;
 
     virtual void triggerEvent(::BlockSource& region, ::BlockPos const& pos, int b0, int b1) const;
+
+#if defined(LL_PLAT_A)
+    virtual bool
+    hasTag(::BlockSource& region, ::BlockPos const& pos, ::Block const& block, ::std::string const& tagName) const;
+#endif
 
     virtual ::MobSpawnerData const* getMobToSpawn(::SpawnConditions const& conditions, ::BlockSource& region) const;
 
@@ -703,7 +826,9 @@ public:
 
     virtual void animateTick(::BlockAnimateTickData const& tickData) const;
 
+#if !defined(LL_PLAT_A)
     virtual ::Brightness getLightEmission(::Block const& block) const;
+#endif
 
     virtual ::Block const* tryLegacyUpgrade(ushort extraData) const;
 
@@ -739,6 +864,10 @@ public:
 
     virtual ::Brightness getLight(::Block const& block) const;
 
+#if defined(LL_PLAT_A)
+    virtual ::Brightness getLightEmission(::Block const&) const;
+#endif
+
     virtual ::Brightness getEmissiveBrightness(::Block const& block) const;
 
     virtual ::mce::Color getMapColor(::BlockSource& source, ::BlockPos const& pos, ::Block const& block) const;
@@ -753,24 +882,48 @@ public:
 public:
     // member functions
     // NOLINTBEGIN
-    MCAPI BlockType(::std::string const& nameId, int id, ::Material const& material);
+    LL_PLATVAL_CA(MCAPI, MCNAPI) BlockType(::std::string const& nameId, int id, ::Material const& material);
 
     MCNAPI ::std::optional<int> _tryLookupAlteredStateCollection(uint64 stateId, ushort blockData) const;
 
     MCNAPI ::Block const* _trySetStateFromAlteredStateCollection(uint64 stateId, int val, ushort blockData) const;
 
+#if defined(LL_PLAT_A)
+    MCNAPI ::BlockType& addBlockProperties(::BlockProperty addedProperties);
+
+    MCNAPI ::BlockType& addComponent(::BlockComponentDescription const& blockComponentDescription);
+#endif
+
     MCNAPI void addGetPlacementBlockCallback(::std::unique_ptr<::BlockTrait::IGetPlacementBlockCallback> callback);
 
-    MCAPI ::BlockType& addState(::BlockState const& state, uint64 variationCount);
+#if defined(LL_PLAT_A)
+    MCNAPI ::BlockType& addState(::BlockState const& state);
+#endif
 
-    MCAPI ::BlockType& addTag(::HashedString const& tag);
+    LL_PLATVAL_CA(MCAPI, MCNAPI)::BlockType& addState(::BlockState const& state, uint64 variationCount);
+
+    LL_PLATVAL_CA(MCAPI, MCNAPI)::BlockType& addTag(::HashedString const& tag);
+
+#if defined(LL_PLAT_A)
+    MCNAPI ::BlockType& addTrait(::BlockTrait::ITrait const& trait);
+
+    MCNAPI bool anyOf(::std::initializer_list<::std::reference_wrapper<::HashedString const>> blockTypeIdList) const;
+#endif
 
     MCNAPI ::std::string buildDescriptionName(::Block const& block) const;
 
-    MCAPI bool canProvideFullSupport(::Block const& block, uchar face) const;
+#if defined(LL_PLAT_A)
+    MCNAPI bool canHurtAndBreakItem() const;
+#endif
 
-#ifdef LL_PLAT_S
-    MCAPI ::Block const& connectionUpdate(
+    LL_PLATVAL_CA(MCAPI, MCNAPI) bool canProvideFullSupport(::Block const& block, uchar face) const;
+
+#if defined(LL_PLAT_A)
+    MCNAPI bool canReactToNeighborsDuringInstatick() const;
+#endif
+
+#if !defined(LL_PLAT_C)
+    LL_PLATVAL_CA(MCAPI, MCNAPI)::Block const& connectionUpdate(
         ::BlockSource&                   region,
         ::Block const&                   block,
         ::BlockPos const&                pos,
@@ -778,53 +931,247 @@ public:
     ) const;
 #endif
 
-    MCAPI void createBlockPermutations(uint latestUpdaterVersion);
+    LL_PLATVAL_CA(MCAPI, MCNAPI) void createBlockPermutations(uint latestUpdaterVersion);
 
-    MCAPI void finalizeBlockComponentStorage();
+    LL_PLATVAL_CA(MCAPI, MCNAPI) void finalizeBlockComponentStorage();
 
     MCNAPI void finalizeScriptCustomComponents(::ScriptBlockCustomComponentsFinalizer& finalizer);
 
-#ifdef LL_PLAT_C
-    MCAPI void forEachBlockStateInstance(::brstd::function_ref<bool(::BlockStateInstance const&)> callback) const;
+#if defined(LL_PLAT_A)
+    MCNAPI void forEachAlteredBlockState(::brstd::function_ref<bool(::BlockState const&)> callback) const;
+
+    MCNAPI void forEachBlockPermutation(::brstd::function_ref<bool(::Block const&)> callback) const;
+
+    MCNAPI bool forEachBlockPermutationMutable(::brstd::function_ref<bool(::Block&)> callback);
 #endif
 
-    MCAPI ::BlockActorType getBlockEntityType() const;
+#if !defined(LL_PLAT_S)
+    LL_PLATVAL_CA(MCAPI, MCNAPI)
+    void forEachBlockStateInstance(::brstd::function_ref<bool(::BlockStateInstance const&)> callback) const;
+#endif
 
-    MCAPI ::BlockState const* getBlockState(::HashedString const& name) const;
+#if defined(LL_PLAT_A)
+    MCNAPI bool getAllowsRunes() const;
+#endif
+
+    LL_PLATVAL_CA(MCAPI, MCNAPI)::BlockActorType getBlockEntityType() const;
+
+#if defined(LL_PLAT_A)
+    MCNAPI short getBlockItemId() const;
+#endif
+
+    LL_PLATVAL_CA(MCAPI, MCNAPI)::BlockState const* getBlockState(::HashedString const& name) const;
+
+#if defined(LL_PLAT_A)
+    MCNAPI ::BlockStateGroup* getBlockStateGroup();
+
+    MCNAPI ::BlockStateGroup const* getBlockStateGroup() const;
+
+    MCNAPI bool getClientPredictionOverride(::BlockClientPredictionOverrides type) const;
+#endif
 
     MCNAPI ::std::vector<::CommandName> getCommandNames() const;
 
+#if defined(LL_PLAT_A)
+    MCNAPI ::SharedTypes::CreativeItemCategory getCreativeCategory() const;
+#endif
+
     MCNAPI void getDebugText(::std::vector<::std::string>& outputInfo, ::BlockPos const& debugPos) const;
 
-    MCAPI ::ResourceDrops
-    getResourceDrops(::Block const& block, ::IRandom& random, ::ResourceDropsContext const& resourceDropsContext) const;
+#if defined(LL_PLAT_A)
+    MCNAPI ::Block const& getDefaultState() const;
 
+    MCNAPI ::std::string const& getDescriptionId() const;
+
+    MCNAPI float getDestroySpeed() const;
+
+    MCNAPI ::BlockEvents::BlockEventManager& getEventManager();
+
+    MCNAPI int getExperienceDrop(::Random& random) const;
+
+    MCNAPI float getExplosionResistance() const;
+
+    MCNAPI float getFriction() const;
+
+    MCNAPI ::Material const& getMaterial() const;
+
+    MCNAPI ::std::string const& getNamespace() const;
+
+    MCNAPI ::HashedString const& getRawNameHash() const;
+
+    MCNAPI ::std::string const& getRawNameId() const;
+
+    MCNAPI ::BlockRenderLayer getRenderLayer() const;
+
+    MCNAPI ::BaseGameVersion const& getRequiredBaseGameVersion() const;
+#endif
+
+    LL_PLATVAL_CA(MCAPI, MCNAPI)::ResourceDrops getResourceDrops(
+        ::Block const&                block,
+        ::IRandom&                    random,
+        ::ResourceDropsContext const& resourceDropsContext
+    ) const;
+
+#if defined(LL_PLAT_A)
+    MCNAPI ::VoxelShapes::VoxelShapeRegistry const* getShapeRegistry() const;
+
+    MCNAPI ::Block const& getStateFromLegacyData(ushort data) const;
+
+    MCNAPI float getThickness() const;
+
+    MCNAPI ::TintMethod getTintMethod() const;
+
+    MCNAPI float getTranslucency() const;
+
+    MCNAPI uint64 getUniquePermutations() const;
+
+    MCNAPI bool hasAnyProperty(::BlockProperty typeBitset) const;
+
+    MCNAPI bool hasBlockEntity() const;
+#endif
+
+#if !defined(LL_PLAT_A)
     MCNAPI bool hasNonLegacyState(::HashedString const& name) const;
+#endif
 
-    MCAPI bool hasState(::HashedString const& name) const;
+#if defined(LL_PLAT_A)
+    MCNAPI bool hasNonLegacyState(uint64 const& stateType) const;
 
-    MCAPI bool hasState(::BlockState const& stateType) const;
+    MCNAPI bool hasProperty(::BlockProperty type) const;
 
-    MCAPI bool hasTag(::HashedString const& tag) const;
+    MCNAPI bool hasResourceDropsStrategy() const;
+#endif
 
-    MCAPI bool isValidSpawn(
+    LL_PLATVAL_CA(MCAPI, MCNAPI) bool hasState(::BlockState const& stateType) const;
+
+    LL_PLATVAL_CA(MCAPI, MCNAPI) bool hasState(::HashedString const& name) const;
+
+    LL_PLATVAL_CA(MCAPI, MCNAPI) bool hasTag(::HashedString const& tag) const;
+
+#if defined(LL_PLAT_A)
+    MCNAPI bool hasTag(uint64 const& tag) const;
+
+    MCNAPI void initializeBlockStateGroup();
+
+    MCNAPI bool isAir() const;
+
+    MCNAPI bool isCropBlock() const;
+
+    MCNAPI bool isDuplicatedAliasName() const;
+
+    MCNAPI bool isEmpty() const;
+
+    MCNAPI bool isFallingBlock() const;
+
+    MCNAPI bool isMotionBlockingBlock() const;
+
+    MCNAPI bool isOpaqueFullBlock() const;
+
+    MCNAPI bool isSolid() const;
+
+    MCNAPI bool isSolidBlockingBlock() const;
+#endif
+
+    LL_PLATVAL_CA(MCAPI, MCNAPI)
+    bool isValidSpawn(
         ::BlockSource&                 region,
         ::Block const&                 state,
         ::BlockPos                     pos,
         ::br::spawn::EntityType const& entityType
     ) const;
 
+#if defined(LL_PLAT_A)
+    MCNAPI bool isVanilla() const;
+#endif
+
     MCNAPI bool matchesStates(::BlockType const& blockType) const;
 
-    MCAPI void onFallOnBase(::BlockEvents::BlockEntityFallOnEvent& eventData) const;
+#if defined(LL_PLAT_A)
+    MCNAPI ::std::shared_ptr<::BlockActor> newBlockEntity(::BlockPos const& pos) const;
+#endif
+
+    LL_PLATVAL_CA(MCAPI, MCNAPI) void onFallOnBase(::BlockEvents::BlockEntityFallOnEvent& eventData) const;
+
+#if defined(LL_PLAT_A)
+    MCNAPI void onHitByActivatingAttack(::BlockSource& region, ::BlockPos const& pos, ::Actor* sourceActor) const;
+
+    MCNAPI ::BlockType& overrideBlockProperties(::BlockProperty newProperties);
+
+    MCNAPI bool requiresCorrectToolForDrops() const;
+
+    MCNAPI ::BlockType& setAllowsRunes(bool interference);
+
+    MCNAPI ::BlockType& setCanBeExtraBlock(bool state);
+
+    MCNAPI ::BlockType& setCanBeOriginalSurface(bool canBeOriginalSurface);
+
+    MCNAPI ::BlockType& setCategory(::SharedTypes::CreativeItemCategory creativeCategory);
+
+    MCNAPI void setClientPredictionOverride(::BlockClientPredictionOverrides type, bool val);
+
+    MCNAPI void setEnableDataDrivenVanillaBlocksAndItems(bool enabled);
+
+    MCNAPI ::BlockType& setExperienceDrop(::IntRange dropRange);
+
+    MCNAPI ::BlockType& setFriction(float friction);
+
+    MCNAPI void setIgnoreBlockForInsideCubeRenderer(bool ignoreBlockForInsideCubeRenderer);
+
+    MCNAPI ::BlockType& setIsHiddenInCommands(bool isHiddenInCommands);
+
+    MCNAPI ::BlockType& setIsValidSpawn(
+        bool (*predicate)(::BlockSource const&, ::Block const&, ::BlockPos, ::br::spawn::EntityType const&)
+    );
+
+    MCNAPI void setIsVanillaBlock(bool isVanilla);
+
+    MCNAPI ::BlockType& setLightBlock(::Brightness brightness);
+
+    MCNAPI ::BlockType& setLightEmission(::Brightness brightness);
+
+    MCNAPI ::BlockType& setMapColor(::mce::Color const& color);
+
+    MCNAPI ::BlockType& setMinRequiredBaseGameVersion(::BaseGameVersion const& baseGameVersion);
+#endif
 
     MCNAPI ::BlockType& setNameId(::std::string const& id);
 
+#if defined(LL_PLAT_A)
+    MCNAPI void setOnlyPermutationandDefaultState(::std::unique_ptr<::Block> block);
+
+    MCNAPI void setOpaqueFullBlock(bool opaqueFullBlock);
+#endif
+
     MCNAPI void setPreFlatteningName(::std::string preFlattenName);
 
-    MCAPI bool shouldTriggerOnStandOn(::Actor& entity, ::BlockPos const& pos) const;
+#if defined(LL_PLAT_A)
+    MCNAPI void setPushesOutItems(bool pushesOutItems);
 
-    MCAPI void spawnResources(
+    MCNAPI void setRandomTickingExtraLayer(bool tick);
+
+    MCNAPI ::BlockType& setRequiresCorrectToolForDrops();
+
+    MCNAPI void setResourceDropsStrategy(::std::unique_ptr<::IResourceDropsStrategy> dropsStrategy);
+
+    MCNAPI void setShapeRegistry(::std::shared_ptr<::VoxelShapes::VoxelShapeRegistry> shapeRegistry);
+
+    MCNAPI void setSolid(bool solid);
+
+    MCNAPI ::BlockType& setTintMethod(::TintMethod tintMethod);
+
+    MCNAPI ::BlockType& setTranslucency(float translucency);
+
+    MCNAPI void setVisualShape(::AABB const& shape);
+
+    MCNAPI void setVisualShape(::Vec3 const& min, ::Vec3 const& max);
+
+    MCNAPI bool shouldRandomTick() const;
+#endif
+
+    LL_PLATVAL_CA(MCAPI, MCNAPI) bool shouldTriggerOnStandOn(::Actor& entity, ::BlockPos const& pos) const;
+
+    LL_PLATVAL_CA(MCAPI, MCNAPI)
+    void spawnResources(
         ::BlockSource&                region,
         ::BlockPos const&             pos,
         ::Block const&                block,
@@ -833,7 +1180,7 @@ public:
         ::Actor const*                actorContext
     ) const;
 
-    MCAPI ::Block const* tryGetStateFromLegacyData(ushort data) const;
+    LL_PLATVAL_CA(MCAPI, MCNAPI)::Block const* tryGetStateFromLegacyData(ushort data) const;
 
     MCNAPI bool updateTallestCollisionShape(
         ::Block const&                                     block,
@@ -845,46 +1192,100 @@ public:
         ::Vec3 const&                                      posToMinimizeDistanceToIfMatchingHeight,
         float&                                             currentDistanceSqr
     ) const;
+
+#if defined(LL_PLAT_A)
+    MCNAPI bool anyOf(::gsl::span<::std::reference_wrapper<::HashedString const> const> const& blockTypeIdList) const;
+#endif
+    // NOLINTEND
+
+public:
+    // special member functions without symbols
+    // NOLINTBEGIN
+    BlockType(::BlockType const&) = default;
+
+    BlockType(::BlockType&&) = default;
+
+    ::BlockType& operator=(::BlockType const&) = default;
+
+    ::BlockType& operator=(::BlockType&&) = default;
+    // NOLINTEND
+
+public:
+    // prevent constructor by default
+    // NOLINTBEGIN
+    BlockType();
     // NOLINTEND
 
 public:
     // static functions
     // NOLINTBEGIN
+#if defined(LL_PLAT_A)
+    MCNAPI static void DEPRECATEDcallOnGraphicsModeChanged(::BlockGraphicsModeChangeContext const& context);
+
+    MCNAPI static bool addAABB(::AABB const& shape, ::AABB const* intersectTestBox, ::std::vector<::AABB>& inoutBoxes);
+#endif
+
     MCNAPI static ::std::string buildDescriptionIdFromNameInfo(::BlockType::NameInfo const& nameInfo);
 
-    MCAPI static ::BlockType::NameInfo extractBlockNameInfo(::std::string const& name);
+    LL_PLATVAL_CA(MCAPI, MCNAPI) static ::BlockType::NameInfo extractBlockNameInfo(::std::string const& name);
 
-    MCAPI static ::ItemActor*
-    popResource(::BlockSource& region, ::BlockPos const& pos, ::ItemStack const& item, ::Actor const* actorContext);
+#if defined(LL_PLAT_A)
+    MCNAPI static ::BlockType::HorizontalDirectionBits
+    getConnectedDirections(::Block const& thisBlock, ::BlockPos const& pos, ::IConstBlockSource const& region);
+
+    MCNAPI static uchar getPlacementFacingAll(::Actor const& entity, ::BlockPos const& pos, float yRotOffsetDegree);
+
+    MCNAPI static uchar
+    getPlacementFacingAllExceptAxisY(::Actor const& entity, ::BlockPos const& pos, float yRotOffsetDegree);
+
+    MCNAPI static ::ItemActor* popResource(
+        ::BlockSource&        region,
+        ::BlockPos const&     pos,
+        ::ItemInstance const& itemInstance,
+        ::Actor const*        actorContext
+    );
+#endif
+
+    LL_PLATVAL_CA(MCAPI, MCNAPI)
+    static ::ItemActor* popResource(
+        ::BlockSource&     region,
+        ::BlockPos const&  pos,
+        ::ItemStack const& item,
+        ::Actor const*     actorContext
+    );
     // NOLINTEND
 
 public:
     // static variables
     // NOLINTBEGIN
+#if !defined(LL_PLAT_A)
     MCNAPI static ::std::string_view const& BLOCK_DESCRIPTION_PREFIX();
+#endif
     // NOLINTEND
 
 public:
     // constructor thunks
     // NOLINTBEGIN
-    MCAPI void* $ctor(::std::string const& nameId, int id, ::Material const& material);
+    LL_PLATVAL_CA(MCAPI, MCNAPI) void* $constructor(::std::string const& nameId, int id, ::Material const& material);
     // NOLINTEND
 
 public:
     // destructor thunk
     // NOLINTBEGIN
-    MCAPI void $dtor();
+    LL_PLATVAL_CA(MCAPI, MCNAPI) void $destructor();
     // NOLINTEND
 
 public:
     // virtual function thunks
     // NOLINTBEGIN
-    MCAPI ::Block const* $getNextBlockPermutation(::Block const& currentBlock) const;
+    LL_PLATVAL_CA(MCAPI, MCNAPI)::Block const* $getNextBlockPermutation(::Block const& currentBlock) const;
 
+#if !defined(LL_PLAT_A)
     MCFOLD bool
     $hasTag(::BlockSource& region, ::BlockPos const& pos, ::Block const& block, ::std::string const& tagName) const;
+#endif
 
-    MCAPI ::HitResult $clip(
+    LL_PLATVAL_CA(MCAPI, MCNAPI)::HitResult $clip(
         ::Block const&                                     block,
         ::BlockSource const&                               region,
         ::BlockPos const&                                  pos,
@@ -894,21 +1295,23 @@ public:
         ::optional_ref<::GetCollisionShapeInterface const> entity
     ) const;
 
-    MCAPI ::AABB $getCollisionShape(
+    LL_PLATVAL_CA(MCAPI, MCNAPI)::AABB $getCollisionShape(
         ::Block const&                                     block,
         ::IConstBlockSource const&                         region,
         ::BlockPos const&                                  pos,
         ::optional_ref<::GetCollisionShapeInterface const> entity
     ) const;
 
-    MCAPI bool $getCollisionShapeForCamera(
+    LL_PLATVAL_CA(MCAPI, MCNAPI)
+    bool $getCollisionShapeForCamera(
         ::AABB&                    outAABB,
         ::Block const&             block,
         ::IConstBlockSource const& region,
         ::BlockPos const&          pos
     ) const;
 
-    MCAPI bool $addCollisionShapes(
+    LL_PLATVAL_CA(MCAPI, MCNAPI)
+    bool $addCollisionShapes(
         ::Block const&                                     block,
         ::IConstBlockSource const&                         region,
         ::BlockPos const&                                  pos,
@@ -917,7 +1320,8 @@ public:
         ::optional_ref<::GetCollisionShapeInterface const> entity
     ) const;
 
-    MCAPI void $addAABBs(
+    LL_PLATVAL_CA(MCAPI, MCNAPI)
+    void $addAABBs(
         ::Block const&             block,
         ::IConstBlockSource const& region,
         ::BlockPos const&          pos,
@@ -925,157 +1329,179 @@ public:
         ::std::vector<::AABB>&     inoutBoxes
     ) const;
 
-    MCAPI ::AABB const& $getOutline(
+    LL_PLATVAL_CA(MCAPI, MCNAPI)::AABB const& $getOutline(
         ::Block const&             block,
         ::IConstBlockSource const& region,
         ::BlockPos const&          pos,
         ::AABB&                    bufferValue
     ) const;
 
-    MCFOLD ::AABB const& $getVisualShapeInWorld(
+    LL_PLATVAL_CA(MCFOLD, MCNAPI)::AABB const& $getVisualShapeInWorld(
         ::Block const&             block,
         ::IConstBlockSource const& region,
         ::BlockPos const&          pos,
         ::AABB&                    bufferAABB
     ) const;
 
-    MCAPI ::AABB const& $getVisualShape(::Block const& block, ::AABB& bufferAABB) const;
+    LL_PLATVAL_CA(MCFOLD, MCNAPI)::AABB const& $getVisualShape(::Block const& block, ::AABB& bufferAABB) const;
 
-    MCAPI ::AABB const& $getUIShape(::Block const& block, ::AABB& bufferAABB) const;
+    LL_PLATVAL_CA(MCAPI, MCNAPI)::AABB const& $getUIShape(::Block const& block, ::AABB& bufferAABB) const;
 
-    MCAPI bool
-    $getLiquidClipVolume(::Block const& block, ::BlockSource& region, ::BlockPos const& pos, ::AABB& includeBox) const;
+    LL_PLATVAL_CA(MCAPI, MCNAPI)
+    bool $getLiquidClipVolume(
+        ::Block const&    block,
+        ::BlockSource&    region,
+        ::BlockPos const& pos,
+        ::AABB&           includeBox
+    ) const;
 
-    MCAPI bool $isObstructingChests(::BlockSource& region, ::BlockPos const& pos, ::Block const& thisBlock) const;
+    LL_PLATVAL_CA(MCAPI, MCNAPI)
+    bool $isObstructingChests(::BlockSource& region, ::BlockPos const& pos, ::Block const& thisBlock) const;
 
-    MCAPI ::Vec3 $randomlyModifyPosition(::BlockPos const& pos) const;
+    LL_PLATVAL_CA(MCAPI, MCNAPI)::Vec3 $randomlyModifyPosition(::BlockPos const& pos) const;
 
-    MCFOLD void $onProjectileHit(::BlockSource& region, ::BlockPos const& pos, ::Actor const& projectile) const;
+    LL_PLATVAL_CA(MCFOLD, MCNAPI)
+    void $onProjectileHit(::BlockSource& region, ::BlockPos const& pos, ::Actor const& projectile) const;
 
-    MCFOLD void $onLightningHit(::BlockSource& region, ::BlockPos const& pos) const;
+    LL_PLATVAL_CA(MCFOLD, MCNAPI) void $onLightningHit(::BlockSource& region, ::BlockPos const& pos) const;
 
-    MCFOLD bool $liquidCanFlowIntoFromDirection(
+    LL_PLATVAL_CA(MCFOLD, MCNAPI)
+    bool $liquidCanFlowIntoFromDirection(
         uchar                                                     flowIntoFacing,
         ::std::function<::Block const&(::BlockPos const&)> const& getBlock,
         ::BlockPos const&                                         pos
     ) const;
 
-    MCAPI bool $canProvideSupport(::Block const& block, uchar face, ::BlockSupportType type) const;
+    LL_PLATVAL_CA(MCAPI, MCNAPI)
+    bool $canProvideSupport(::Block const& block, uchar face, ::BlockSupportType type) const;
 
-    MCAPI bool $canProvideMultifaceSupport(::Block const& block, uchar face) const;
+    LL_PLATVAL_CA(MCAPI, MCNAPI) bool $canProvideMultifaceSupport(::Block const& block, uchar face) const;
 
-    MCFOLD bool $isMovingBlock() const;
+    LL_PLATVAL_CA(MCFOLD, MCNAPI) bool $isMovingBlock() const;
 
-    MCFOLD ::CopperBehavior const* $tryGetCopperBehavior() const;
+    LL_PLATVAL_CA(MCFOLD, MCNAPI)::CopperBehavior const* $tryGetCopperBehavior() const;
 
-    MCFOLD bool $isStemBlock() const;
+    LL_PLATVAL_CA(MCFOLD, MCNAPI) bool $isStemBlock() const;
 
-    MCFOLD bool $isContainerBlock() const;
+    LL_PLATVAL_CA(MCFOLD, MCNAPI) bool $isContainerBlock() const;
 
-    MCFOLD bool $isCraftingBlock() const;
+    LL_PLATVAL_CA(MCFOLD, MCNAPI) bool $isCraftingBlock() const;
 
-    MCAPI bool $isLavaBlocking() const;
+    LL_PLATVAL_CA(MCAPI, MCNAPI) bool $isLavaBlocking() const;
 
-    MCFOLD bool $isFenceBlock() const;
+    LL_PLATVAL_CA(MCFOLD, MCNAPI) bool $isFenceBlock() const;
 
-    MCFOLD bool $isThinFenceBlock() const;
+    LL_PLATVAL_CA(MCFOLD, MCNAPI) bool $isThinFenceBlock() const;
 
-    MCFOLD bool $isWallBlock() const;
+    LL_PLATVAL_CA(MCFOLD, MCNAPI) bool $isWallBlock() const;
 
-    MCFOLD bool $isSlabBlock() const;
+    LL_PLATVAL_CA(MCFOLD, MCNAPI) bool $isSlabBlock() const;
 
-    MCFOLD bool $isChestBlock() const;
+    LL_PLATVAL_CA(MCFOLD, MCNAPI) bool $isChestBlock() const;
 
-    MCFOLD bool $isRailBlock() const;
+    LL_PLATVAL_CA(MCFOLD, MCNAPI) bool $isRailBlock() const;
 
-    MCFOLD bool $isLeverBlock() const;
+    LL_PLATVAL_CA(MCFOLD, MCNAPI) bool $isLeverBlock() const;
 
-    MCFOLD bool $isCandleCakeBlock() const;
+    LL_PLATVAL_CA(MCFOLD, MCNAPI) bool $isCandleCakeBlock() const;
 
-    MCFOLD bool $isMultifaceBlock() const;
+    LL_PLATVAL_CA(MCFOLD, MCNAPI) bool $isMultifaceBlock() const;
 
-    MCFOLD bool $isSignalSource() const;
+    LL_PLATVAL_CA(MCFOLD, MCNAPI) bool $isSignalSource() const;
 
-    MCFOLD bool $isConsumerComponent() const;
+    LL_PLATVAL_CA(MCFOLD, MCNAPI) bool $isConsumerComponent() const;
 
-    MCAPI bool $canBeOriginalSurface(bool aboveSeaLevel) const;
+    LL_PLATVAL_CA(MCAPI, MCNAPI) bool $canBeOriginalSurface(bool aboveSeaLevel) const;
 
-    MCFOLD bool $isSilentWhenJumpingOff() const;
+    LL_PLATVAL_CA(MCFOLD, MCNAPI) bool $isSilentWhenJumpingOff() const;
 
-    MCFOLD bool $isValidAuxValue(int value) const;
+    LL_PLATVAL_CA(MCFOLD, MCNAPI) bool $isValidAuxValue(int value) const;
 
-    MCFOLD bool $canFillAtPos(::BlockSource& region, ::BlockPos const& pos, ::Block const& block) const;
+    LL_PLATVAL_CA(MCFOLD, MCNAPI)
+    bool $canFillAtPos(::BlockSource& region, ::BlockPos const& pos, ::Block const& block) const;
 
-    MCFOLD ::Block const& $sanitizeFillBlock(::Block const& block) const;
+    LL_PLATVAL_CA(MCFOLD, MCNAPI)::Block const& $sanitizeFillBlock(::Block const& block) const;
 
-    MCFOLD void $onFillBlock(::BlockSource& region, ::BlockPos const& pos, ::Block const& block) const;
+    LL_PLATVAL_CA(MCFOLD, MCNAPI)
+    void $onFillBlock(::BlockSource& region, ::BlockPos const& pos, ::Block const& block) const;
 
-    MCFOLD int $getDirectSignal(::BlockSource& region, ::BlockPos const& pos, int dir) const;
+    LL_PLATVAL_CA(MCFOLD, MCNAPI) int $getDirectSignal(::BlockSource& region, ::BlockPos const& pos, int dir) const;
 
-    MCAPI ::std::optional<::HashedString> $getRequiredMedium() const;
+    LL_PLATVAL_CA(MCAPI, MCNAPI)::std::optional<::HashedString> $getRequiredMedium() const;
 
-    MCFOLD bool
-    $shouldConnectToRedstone(::BlockSource& region, ::BlockPos const& pos, ::Direction::Type direction) const;
+    LL_PLATVAL_CA(MCFOLD, MCNAPI)
+    bool $shouldConnectToRedstone(::BlockSource& region, ::BlockPos const& pos, ::Direction::Type direction) const;
 
-    MCFOLD void
-    $handlePrecipitation(::BlockSource& region, ::BlockPos const& pos, float downfallAmount, float temperature) const;
+    LL_PLATVAL_CA(MCFOLD, MCNAPI)
+    void $handlePrecipitation(
+        ::BlockSource&    region,
+        ::BlockPos const& pos,
+        float             downfallAmount,
+        float             temperature
+    ) const;
 
-    MCAPI bool $canBeUsedInCommands(::BaseGameVersion const& baseGameVersion) const;
+    LL_PLATVAL_CA(MCAPI, MCNAPI) bool $canBeUsedInCommands(::BaseGameVersion const& baseGameVersion) const;
 
-    MCFOLD bool $checkIsPathable(::Actor& entity, ::BlockPos const& lastPathPos, ::BlockPos const& pathPos) const;
+    LL_PLATVAL_CA(MCFOLD, MCNAPI)
+    bool $checkIsPathable(::Actor& entity, ::BlockPos const& lastPathPos, ::BlockPos const& pathPos) const;
 
-    MCFOLD bool $shouldDispense(::BlockSource& region, ::Container& container) const;
+    LL_PLATVAL_CA(MCFOLD, MCNAPI) bool $shouldDispense(::BlockSource& region, ::Container& container) const;
 
-    MCFOLD bool $dispense(::BlockSource& region, ::Container& container, int slot, ::Vec3 const& pos, uchar face) const;
+    LL_PLATVAL_CA(MCFOLD, MCNAPI)
+    bool $dispense(::BlockSource& region, ::Container& container, int slot, ::Vec3 const& pos, uchar face) const;
 
-    MCFOLD void
-    $transformOnFall(::BlockSource& region, ::BlockPos const& pos, ::Actor* entity, float fallDistance) const;
+    LL_PLATVAL_CA(MCFOLD, MCNAPI)
+    void $transformOnFall(::BlockSource& region, ::BlockPos const& pos, ::Actor* entity, float fallDistance) const;
 
-    MCFOLD void $onMove(::BlockSource& region, ::BlockPos const& from, ::BlockPos const& to) const;
+    LL_PLATVAL_CA(MCFOLD, MCNAPI)
+    void $onMove(::BlockSource& region, ::BlockPos const& from, ::BlockPos const& to) const;
 
-    MCFOLD bool $detachesOnPistonMove(::BlockSource& region, ::BlockPos const& pos) const;
+    LL_PLATVAL_CA(MCFOLD, MCNAPI) bool $detachesOnPistonMove(::BlockSource& region, ::BlockPos const& pos) const;
 
-    MCFOLD void $movedByPiston(::BlockSource& region, ::BlockPos const& pos) const;
+    LL_PLATVAL_CA(MCFOLD, MCNAPI) void $movedByPiston(::BlockSource& region, ::BlockPos const& pos) const;
 
-    MCFOLD void $onStructureBlockPlace(::BlockSource& region, ::BlockPos const& pos) const;
+    LL_PLATVAL_CA(MCFOLD, MCNAPI) void $onStructureBlockPlace(::BlockSource& region, ::BlockPos const& pos) const;
 
-    MCFOLD void $setupRedstoneComponent(::BlockSource& region, ::BlockPos const& pos) const;
+    LL_PLATVAL_CA(MCFOLD, MCNAPI) void $setupRedstoneComponent(::BlockSource& region, ::BlockPos const& pos) const;
 
-    MCFOLD bool $requiresLegacyRedstoneSetup() const;
+    LL_PLATVAL_CA(MCFOLD, MCNAPI) bool $requiresLegacyRedstoneSetup() const;
 
-    MCFOLD bool $isPreservingMediumWhenPlaced(::BlockType const* medium) const;
+    LL_PLATVAL_CA(MCFOLD, MCNAPI) bool $isPreservingMediumWhenPlaced(::BlockType const* medium) const;
 
-    MCFOLD bool $isFilteredOut(::BlockRenderLayer heldItemRenderLayer) const;
+    LL_PLATVAL_CA(MCFOLD, MCNAPI) bool $isFilteredOut(::BlockRenderLayer heldItemRenderLayer) const;
 
-    MCFOLD bool $canRenderSelectionOverlay(::BlockRenderLayer heldItemRenderLayer) const;
+    LL_PLATVAL_CA(MCFOLD, MCNAPI) bool $canRenderSelectionOverlay(::BlockRenderLayer heldItemRenderLayer) const;
 
-    MCFOLD bool $ignoreEntitiesOnPistonMove(::Block const& block) const;
+    LL_PLATVAL_CA(MCFOLD, MCNAPI) bool $ignoreEntitiesOnPistonMove(::Block const& block) const;
 
-    MCFOLD bool
-    $onFertilized(::BlockSource& region, ::BlockPos const& pos, ::Actor* actor, ::FertilizerType fType) const;
+    LL_PLATVAL_CA(MCFOLD, MCNAPI)
+    bool $onFertilized(::BlockSource& region, ::BlockPos const& pos, ::Actor* actor, ::FertilizerType fType) const;
 
-    MCFOLD bool $mayConsumeFertilizer(::BlockSource& region) const;
+    LL_PLATVAL_CA(MCFOLD, MCNAPI) bool $mayConsumeFertilizer(::BlockSource& region) const;
 
-    MCFOLD bool $canBeFertilized(::BlockSource& region, ::BlockPos const& pos, ::Block const& aboveBlock) const;
+    LL_PLATVAL_CA(MCFOLD, MCNAPI)
+    bool $canBeFertilized(::BlockSource& region, ::BlockPos const& pos, ::Block const& aboveBlock) const;
 
-    MCFOLD bool $mayPick() const;
+    LL_PLATVAL_CA(MCFOLD, MCNAPI) bool $mayPick() const;
 
-    MCAPI bool $mayPick(::BlockSource const& region, ::Block const& block, bool liquid) const;
+    LL_PLATVAL_CA(MCAPI, MCNAPI) bool $mayPick(::BlockSource const& region, ::Block const& block, bool liquid) const;
 
-    MCFOLD bool $mayPlace(::BlockSource& region, ::BlockPos const& pos, uchar face) const;
+    LL_PLATVAL_CA(MCFOLD, MCNAPI) bool $mayPlace(::BlockSource& region, ::BlockPos const& pos, uchar face) const;
 
-    MCFOLD bool $mayPlace(::BlockSource& region, ::BlockPos const& pos) const;
+    LL_PLATVAL_CA(MCFOLD, MCNAPI) bool $mayPlace(::BlockSource& region, ::BlockPos const& pos) const;
 
-    MCFOLD bool $mayPlaceOn(::BlockSource& region, ::BlockPos const& pos) const;
+    LL_PLATVAL_CA(MCFOLD, MCNAPI) bool $mayPlaceOn(::BlockSource& region, ::BlockPos const& pos) const;
 
-    MCAPI bool $tryToPlace(
+    LL_PLATVAL_CA(MCAPI, MCNAPI)
+    bool $tryToPlace(
         ::BlockSource&                 region,
         ::BlockPos const&              pos,
         ::Block const&                 block,
         ::ActorBlockSyncMessage const* syncMsg
     ) const;
 
-    MCFOLD bool $tryToTill(
+    LL_PLATVAL_CA(MCFOLD, MCNAPI)
+    bool $tryToTill(
         ::BlockSource&    region,
         ::BlockPos const& pos,
         ::Actor&          entity,
@@ -1083,25 +1509,39 @@ public:
         ::HandSlot        handSlot
     ) const;
 
-    MCFOLD bool $breaksFallingBlocks(::Block const& block, ::BaseGameVersion const version) const;
+#if !defined(LL_PLAT_A)
+    MCFOLD bool $breaksFallingBlocks(::Block const& block, ::BaseGameVersion version) const;
+#endif
 
-    MCFOLD void
-    $destroy(::BlockSource& region, ::BlockPos const& pos, ::Block const& block, ::Actor* entitySource) const;
+#if defined(LL_PLAT_A)
+    MCNAPI bool $breaksFallingBlocks(::Block const& block, ::BaseGameVersion const version) const;
+#endif
 
-    MCFOLD bool $getIgnoresDestroyPermissions(::Actor& entity, ::BlockPos const& pos) const;
+    LL_PLATVAL_CA(MCFOLD, MCNAPI)
+    void $destroy(::BlockSource& region, ::BlockPos const& pos, ::Block const& block, ::Actor* entitySource) const;
 
-    MCAPI void $neighborChanged(::BlockSource& region, ::BlockPos const& pos, ::BlockPos const& neighborPos) const;
+    LL_PLATVAL_CA(MCFOLD, MCNAPI) bool $getIgnoresDestroyPermissions(::Actor& entity, ::BlockPos const& pos) const;
 
-    MCFOLD bool $getSecondPart(::IConstBlockSource const& region, ::BlockPos const& pos, ::BlockPos& out) const;
+    LL_PLATVAL_CA(MCAPI, MCNAPI)
+    void $neighborChanged(::BlockSource& region, ::BlockPos const& pos, ::BlockPos const& neighborPos) const;
 
-    MCAPI ::Block const* $playerWillDestroy(::Player& player, ::BlockPos const& pos, ::Block const& block) const;
+    LL_PLATVAL_CA(MCFOLD, MCNAPI)
+    bool $getSecondPart(::IConstBlockSource const& region, ::BlockPos const& pos, ::BlockPos& out) const;
 
-    MCAPI ::ItemInstance $asItemInstance(::Block const& block, ::BlockActor const* blockActor) const;
+    LL_PLATVAL_CA(
+        MCAPI,
+        MCNAPI
+    )::Block const* $playerWillDestroy(::Player& player, ::BlockPos const& pos, ::Block const& block) const;
 
-    MCFOLD void
-    $spawnAfterBreak(::BlockSource&, ::Block const&, ::BlockPos const&, ::ResourceDropsContext const&) const;
+    LL_PLATVAL_CA(MCAPI, MCNAPI)::ItemInstance $asItemInstance(
+        ::Block const&      block,
+        ::BlockActor const* blockActor
+    ) const;
 
-    MCAPI ::Block const& $getPlacementBlock(
+    LL_PLATVAL_CA(MCFOLD, MCNAPI)
+    void $spawnAfterBreak(::BlockSource&, ::Block const&, ::BlockPos const&, ::ResourceDropsContext const&) const;
+
+    LL_PLATVAL_CA(MCAPI, MCNAPI)::Block const& $getPlacementBlock(
         ::Actor const&    by,
         ::BlockPos const& pos,
         uchar             face,
@@ -1109,116 +1549,153 @@ public:
         int               itemValue
     ) const;
 
-    MCFOLD bool $isAttachedTo(::BlockSource& region, ::BlockPos const& pos, ::BlockPos& outAttachedTo) const;
+    LL_PLATVAL_CA(MCFOLD, MCNAPI)
+    bool $isAttachedTo(::BlockSource& region, ::BlockPos const& pos, ::BlockPos& outAttachedTo) const;
 
-    MCFOLD bool $attack(::Player* player, ::BlockPos const& pos) const;
+    LL_PLATVAL_CA(MCFOLD, MCNAPI) bool $attack(::Player* player, ::BlockPos const& pos) const;
 
-    MCAPI bool $shouldTriggerEntityInside(::BlockSource& region, ::BlockPos const& pos, ::Actor& entity) const;
+    LL_PLATVAL_CA(MCAPI, MCNAPI)
+    bool $shouldTriggerEntityInside(::BlockSource& region, ::BlockPos const& pos, ::Actor& entity) const;
 
-    MCAPI bool $canBeBuiltOver(
+    LL_PLATVAL_CA(MCAPI, MCNAPI)
+    bool $canBeBuiltOver(
         ::Block const&       block,
         ::BlockSource const& region,
         ::BlockPos const&    pos,
         ::BlockType const&   newBlock
     ) const;
 
-    MCAPI bool $canBeBuiltOver(::Block const& block, ::BlockSource const&, ::BlockPos const&) const;
+    LL_PLATVAL_CA(MCAPI, MCNAPI)
+    bool $canBeBuiltOver(::Block const& block, ::BlockSource const&, ::BlockPos const&) const;
 
-    MCFOLD void $triggerEvent(::BlockSource& region, ::BlockPos const& pos, int b0, int b1) const;
+    LL_PLATVAL_CA(MCFOLD, MCNAPI)
+    void $triggerEvent(::BlockSource& region, ::BlockPos const& pos, int b0, int b1) const;
 
-    MCAPI ::MobSpawnerData const* $getMobToSpawn(::SpawnConditions const& conditions, ::BlockSource& region) const;
+#if defined(LL_PLAT_A)
+    MCNAPI bool
+    $hasTag(::BlockSource& region, ::BlockPos const& pos, ::Block const& block, ::std::string const& tagName) const;
+#endif
 
-    MCAPI bool $shouldStopFalling(::Actor& entity) const;
+    LL_PLATVAL_CA(MCAPI, MCNAPI)::MobSpawnerData const* $getMobToSpawn(
+        ::SpawnConditions const& conditions,
+        ::BlockSource&           region
+    ) const;
 
-    MCFOLD bool $pushesUpFallingBlocks() const;
+    LL_PLATVAL_CA(MCAPI, MCNAPI) bool $shouldStopFalling(::Actor& entity) const;
 
-    MCFOLD bool $canHaveExtraData() const;
+    LL_PLATVAL_CA(MCFOLD, MCNAPI) bool $pushesUpFallingBlocks() const;
 
-    MCFOLD bool $hasComparatorSignal() const;
+    LL_PLATVAL_CA(MCFOLD, MCNAPI) bool $canHaveExtraData() const;
 
-    MCFOLD int
-    $getComparatorSignal(::BlockSource& region, ::BlockPos const& pos, ::Block const& block, uchar dir) const;
+    LL_PLATVAL_CA(MCFOLD, MCNAPI) bool $hasComparatorSignal() const;
 
-    MCAPI bool $canSlide(::BlockSource& region, ::BlockPos const& pos) const;
+    LL_PLATVAL_CA(MCFOLD, MCNAPI)
+    int $getComparatorSignal(::BlockSource& region, ::BlockPos const& pos, ::Block const& block, uchar dir) const;
 
-    MCFOLD bool $canInstatick() const;
+    LL_PLATVAL_CA(MCAPI, MCNAPI) bool $canSlide(::BlockSource& region, ::BlockPos const& pos) const;
 
-    MCFOLD bool $canSpawnAt(::BlockSource const& region, ::BlockPos const& pos) const;
+    LL_PLATVAL_CA(MCFOLD, MCNAPI) bool $canInstatick() const;
 
-    MCFOLD void $notifySpawnedAt(::BlockSource& region, ::BlockPos const& pos) const;
+    LL_PLATVAL_CA(MCFOLD, MCNAPI) bool $canSpawnAt(::BlockSource const& region, ::BlockPos const& pos) const;
 
-    MCFOLD bool $causesFreezeEffect() const;
+    LL_PLATVAL_CA(MCFOLD, MCNAPI) void $notifySpawnedAt(::BlockSource& region, ::BlockPos const& pos) const;
 
-    MCFOLD ::std::string $buildDescriptionId(::Block const& block) const;
+    LL_PLATVAL_CA(MCFOLD, MCNAPI) bool $causesFreezeEffect() const;
 
-    MCFOLD bool $isSeasonTinted(::Block const& block, ::BlockSource& region, ::BlockPos const& p) const;
+    LL_PLATVAL_CA(MCFOLD, MCNAPI)::std::string $buildDescriptionId(::Block const& block) const;
 
-    MCAPI void $onGraphicsModeChanged(::BlockGraphicsModeChangeContext const& context);
+    LL_PLATVAL_CA(MCFOLD, MCNAPI)
+    bool $isSeasonTinted(::Block const& block, ::BlockSource& region, ::BlockPos const& p) const;
 
-    MCAPI float $getShadeBrightness(::Block const& block) const;
+    LL_PLATVAL_CA(MCAPI, MCNAPI) void $onGraphicsModeChanged(::BlockGraphicsModeChangeContext const& context);
 
-    MCAPI int $telemetryVariant(::BlockSource& region, ::BlockPos const& pos) const;
+    LL_PLATVAL_CA(MCAPI, MCNAPI) float $getShadeBrightness(::Block const& block) const;
 
-    MCAPI int $getVariant(::Block const& block) const;
+    LL_PLATVAL_CA(MCAPI, MCNAPI) int $telemetryVariant(::BlockSource& region, ::BlockPos const& pos) const;
 
-    MCFOLD bool $canSpawnOn(::Actor* actor) const;
+    LL_PLATVAL_CA(MCAPI, MCNAPI) int $getVariant(::Block const& block) const;
 
-    MCFOLD ::Block const& $getRenderBlock() const;
+    LL_PLATVAL_CA(MCFOLD, MCNAPI) bool $canSpawnOn(::Actor* actor) const;
 
-    MCFOLD uchar $getMappedFace(uchar face, ::Block const& block) const;
+    LL_PLATVAL_CA(MCFOLD, MCNAPI)::Block const& $getRenderBlock() const;
 
-    MCFOLD ::Flip $getFaceFlip(uchar face, ::Block const& block) const;
+    LL_PLATVAL_CA(MCFOLD, MCNAPI) uchar $getMappedFace(uchar face, ::Block const& block) const;
 
-    MCFOLD void $animateTickBedrockLegacy(::BlockAnimateTickData const& tickData) const;
+    LL_PLATVAL_CA(MCFOLD, MCNAPI)::Flip $getFaceFlip(uchar face, ::Block const& block) const;
 
-    MCFOLD void $animateTick(::BlockAnimateTickData const& tickData) const;
+    LL_PLATVAL_CA(MCFOLD, MCNAPI) void $animateTickBedrockLegacy(::BlockAnimateTickData const& tickData) const;
 
+    LL_PLATVAL_CA(MCFOLD, MCNAPI) void $animateTick(::BlockAnimateTickData const& tickData) const;
+
+#if !defined(LL_PLAT_A)
     MCAPI ::Brightness $getLightEmission(::Block const& block) const;
+#endif
 
-    MCFOLD ::Block const* $tryLegacyUpgrade(ushort extraData) const;
+    LL_PLATVAL_CA(MCFOLD, MCNAPI)::Block const* $tryLegacyUpgrade(ushort extraData) const;
 
-    MCFOLD bool $dealsContactDamage(::Actor const& actor, ::Block const& block, bool isPathFinding) const;
+    LL_PLATVAL_CA(MCFOLD, MCNAPI)
+    bool $dealsContactDamage(::Actor const& actor, ::Block const& block, bool isPathFinding) const;
 
-    MCFOLD ::Block const* $tryGetInfested(::Block const& block) const;
+    LL_PLATVAL_CA(MCFOLD, MCNAPI)::Block const* $tryGetInfested(::Block const& block) const;
 
-    MCFOLD ::Block const* $tryGetUninfested(::Block const& block) const;
+    LL_PLATVAL_CA(MCFOLD, MCNAPI)::Block const* $tryGetUninfested(::Block const& block) const;
 
-    MCFOLD void $_addHardCodedBlockComponents(::Experiments const& experiments);
+    LL_PLATVAL_CA(MCFOLD, MCNAPI) void $_addHardCodedBlockComponents(::Experiments const& experiments);
 
-    MCFOLD void $onRemove(::BlockSource& region, ::BlockPos const& pos) const;
+    LL_PLATVAL_CA(MCFOLD, MCNAPI) void $onRemove(::BlockSource& region, ::BlockPos const& pos) const;
 
-    MCFOLD void $onExploded(::BlockSource& region, ::BlockPos const& pos, ::Actor* entitySource) const;
+    LL_PLATVAL_CA(MCFOLD, MCNAPI)
+    void $onExploded(::BlockSource& region, ::BlockPos const& pos, ::Actor* entitySource) const;
 
-    MCFOLD void $onStandOn(::EntityContext& entity, ::BlockPos const& pos) const;
+    LL_PLATVAL_CA(MCFOLD, MCNAPI) void $onStandOn(::EntityContext& entity, ::BlockPos const& pos) const;
 
-    MCFOLD bool $shouldTickOnSetBlock() const;
+    LL_PLATVAL_CA(MCFOLD, MCNAPI) bool $shouldTickOnSetBlock() const;
 
-    MCFOLD bool $isInteractiveBlock() const;
+    LL_PLATVAL_CA(MCFOLD, MCNAPI) bool $isInteractiveBlock() const;
 
-    MCFOLD bool $allowStateMismatchOnPlacement(::Block const& clientTarget, ::Block const& serverTarget) const;
+    LL_PLATVAL_CA(MCFOLD, MCNAPI)
+    bool $allowStateMismatchOnPlacement(::Block const& clientTarget, ::Block const& serverTarget) const;
 
-    MCFOLD bool $canSurvive(::BlockSource& region, ::BlockPos const& pos) const;
+    LL_PLATVAL_CA(MCFOLD, MCNAPI) bool $canSurvive(::BlockSource& region, ::BlockPos const& pos) const;
 
-    MCAPI ::BlockRenderLayer $getRenderLayer(::Block const& block, ::BlockSource&, ::BlockPos const& pos) const;
+    LL_PLATVAL_CA(
+        MCAPI,
+        MCNAPI
+    )::BlockRenderLayer $getRenderLayer(::Block const& block, ::BlockSource&, ::BlockPos const& pos) const;
 
-    MCFOLD int $getExtraRenderLayers() const;
+    LL_PLATVAL_CA(MCFOLD, MCNAPI) int $getExtraRenderLayers() const;
 
-    MCAPI ::HashedString const& $getCullingLayer() const;
+    LL_PLATVAL_CA(MCAPI, MCNAPI)::HashedString const& $getCullingLayer() const;
 
-    MCFOLD float $getBounciness(::IConstBlockSource const& region, ::BlockPos const& pos) const;
+    LL_PLATVAL_CA(MCFOLD, MCNAPI) float $getBounciness(::IConstBlockSource const& region, ::BlockPos const& pos) const;
 
-    MCAPI ::Brightness $getLight(::Block const& block) const;
+    LL_PLATVAL_CA(MCAPI, MCNAPI)::Brightness $getLight(::Block const& block) const;
 
-    MCFOLD ::Brightness $getEmissiveBrightness(::Block const& block) const;
+#if defined(LL_PLAT_A)
+    MCNAPI ::Brightness $getLightEmission(::Block const&) const;
+#endif
 
-    MCFOLD ::mce::Color $getMapColor(::BlockSource& source, ::BlockPos const& pos, ::Block const& block) const;
+    LL_PLATVAL_CA(MCFOLD, MCNAPI)::Brightness $getEmissiveBrightness(::Block const& block) const;
 
-    MCAPI ::Block const& $getInitialDefaultState();
+    LL_PLATVAL_CA(
+        MCFOLD,
+        MCNAPI
+    )::mce::Color $getMapColor(::BlockSource& source, ::BlockPos const& pos, ::Block const& block) const;
 
-    MCFOLD void $_onHitByActivatingAttack(::BlockSource& region, ::BlockPos const& pos, ::Actor* sourceActor) const;
+    LL_PLATVAL_CA(MCAPI, MCNAPI)::Block const& $getInitialDefaultState();
 
-    MCFOLD void $entityInside(::BlockSource& region, ::BlockPos const& pos, ::Actor& entity) const;
+    LL_PLATVAL_CA(MCFOLD, MCNAPI)
+    void $_onHitByActivatingAttack(::BlockSource& region, ::BlockPos const& pos, ::Actor* sourceActor) const;
 
+    LL_PLATVAL_CA(MCFOLD, MCNAPI)
+    void $entityInside(::BlockSource& region, ::BlockPos const& pos, ::Actor& entity) const;
+    // NOLINTEND
 
+public:
+    // vftables
+    // NOLINTBEGIN
+#if defined(LL_PLAT_A)
+    MCNAPI static void** $vftable();
+#endif
     // NOLINTEND
 };

@@ -7,7 +7,6 @@
 #include "mc/deps/core/utility/NonOwnerPointer.h"
 #include "mc/deps/core/utility/optional_ref.h"
 #include "mc/deps/game_refs/OwnerPtr.h"
-#include "mc/deps/resource_processing/category/CategoryMergeStrategyFactory.h"
 #include "mc/events/event_data/ServerTelemetryData.h"
 #include "mc/network/ClientOrServerNetworkSystemRef.h"
 #include "mc/platform/brstd/function_ref.h"
@@ -40,18 +39,19 @@ class PrivateKeyManager;
 class ResourcePackManager;
 class Scheduler;
 class ScriptPackSettingsCache;
+class ServerMetrics;
 class ServerNetworkHandler;
 class TextFilteringProcessor;
 class Timer;
+namespace Bedrock::Resources { class CategoryFileMapping; }
+namespace Bedrock::Resources { template <typename T0, typename T1> class CategoryMergeStrategyFactory; }
+namespace Core { class FilePathManager; }
+namespace mce { class UUID; }
 struct AutoCompleteInformation;
 struct NetworkServerConfig;
 struct PackIdVersion;
 struct ResourceMergeOptions;
 struct ServerNetworkHandlerDependencies;
-namespace Bedrock::Resources { class CategoryFileMapping; }
-namespace Core { class FilePathManager; }
-namespace mce { class UUID; }
-class ServerMetrics;
 // clang-format on
 
 struct MinecraftArguments {
@@ -65,78 +65,115 @@ public:
     // clang-format on
 
     // MinecraftArguments inner types define
+#if !defined(LL_PLAT_A)
+    using GetFileArchiver = ::brstd::move_only_function<::Bedrock::NotNullNonOwnerPtr<::FileArchiver>() const>;
+#endif
+#if defined(LL_PLAT_A)
+    using GetFileArchiver = ::brstd::move_only_function<::Bedrock::NotNullNonOwnerPtr<::FileArchiver>() const>;
+#endif
+
+#if !defined(LL_PLAT_A)
+    using MinecraftCommandsFactory = ::brstd::move_only_function<
+        ::std::unique_ptr<::MinecraftCommands>(::MinecraftArguments::CreateMinecraftCommandsArgs&&) const>;
+#endif
+#if defined(LL_PLAT_A)
+    using MinecraftCommandsFactory = ::brstd::move_only_function<
+        ::std::unique_ptr<::MinecraftCommands>(::MinecraftArguments::CreateMinecraftCommandsArgs&&) const>;
+#endif
+
+#if !defined(LL_PLAT_A)
+    using MinecraftServiceKeyManagerFactory = ::brstd::function_ref<
+        ::std::shared_ptr<::MinecraftServiceKeyManager>() const,
+        ::std::shared_ptr<::MinecraftServiceKeyManager>()>;
+#endif
+#if defined(LL_PLAT_A)
+    using MinecraftServiceKeyManagerFactory = ::brstd::function_ref<
+        ::std::shared_ptr<::MinecraftServiceKeyManager>() const,
+        ::std::shared_ptr<::MinecraftServiceKeyManager>()>;
+#endif
+
+#if !defined(LL_PLAT_A)
+    using RequestServerShutdownCallback = ::brstd::move_only_function<void() const>;
+#endif
+#if defined(LL_PLAT_A)
+    using RequestServerShutdownCallback = ::brstd::move_only_function<void() const>;
+#endif
+
+    using ServerNetworkHandlerFactory = ::brstd::move_only_function<
+        ::std::unique_ptr<::ServerNetworkHandler>(::MinecraftArguments::CreateServerNetworkHandlerArgs&&)>;
+
     struct CreateMinecraftCommandsArgs {
     public:
         // member variables
         // NOLINTBEGIN
-        ::ll::TypedStorage<8, 8, ::ICommandsContextProvider&> mContext;
+        ::ICommandsContextProvider& mContext;
         // NOLINTEND
-
-    public:
-        // prevent constructor by default
-        CreateMinecraftCommandsArgs& operator=(CreateMinecraftCommandsArgs const&);
-        CreateMinecraftCommandsArgs(CreateMinecraftCommandsArgs const&);
-        CreateMinecraftCommandsArgs();
     };
 
     struct CreateServerNetworkHandlerArgs {
     public:
         // member variables
         // NOLINTBEGIN
-        ::ll::TypedStorage<8, 8, ::ILevel&>                                                   mLevel;
-        ::ll::TypedStorage<8, 8, ::PrivateKeyManager&>                                        mServerKeys;
-        ::ll::TypedStorage<8, 8, ::MinecraftServiceKeyManager&>                               mMinecraftServiceKeys;
-        ::ll::TypedStorage<8, 8, ::KeyManager const&>                                         mHostPublicKey;
-        ::ll::TypedStorage<4, 4, int>                                                         mMaxChunkRadius;
-        ::ll::TypedStorage<4, 4, int>                                                         mMaxNumPlayers;
-        ::ll::TypedStorage<8, 8, ::MinecraftCommands&>                                        mCommands;
-        ::ll::TypedStorage<8, 8, ::std::unordered_map<::PackIdVersion, ::std::string> const&> mPackIdToContentKey;
-        ::ll::TypedStorage<8, 8, ::Scheduler&>                                                mScheduler;
-        ::ll::TypedStorage<8, 8, ::TextFilteringProcessor*>                                   mTextFilteringProcessor;
-        ::ll::TypedStorage<8, 8, ::NetworkServerConfig const&>                                mPacketHandlerConfig;
-        ::ll::TypedStorage<8, 16, ::std::shared_ptr<::ScriptPackSettingsCache>>               mPackSettingsCache;
-        ::ll::TypedStorage<8, 8, ::ServerNetworkHandlerDependencies&&>                        mServerNetworkOptions;
-        ::ll::TypedStorage<8, 8, ::optional_ref<::MinecraftGameTest>>                         mGameTest;
+        ::ILevel&                                                   mLevel;
+        ::PrivateKeyManager&                                        mServerKeys;
+        ::MinecraftServiceKeyManager&                               mMinecraftServiceKeys;
+        ::KeyManager const&                                         mHostPublicKey;
+        int                                                         mMaxChunkRadius;
+        int                                                         mMaxNumPlayers;
+        ::MinecraftCommands&                                        mCommands;
+        ::std::unordered_map<::PackIdVersion, ::std::string> const& mPackIdToContentKey;
+        ::Scheduler&                                                mScheduler;
+        ::TextFilteringProcessor*                                   mTextFilteringProcessor;
+        ::NetworkServerConfig const&                                mPacketHandlerConfig;
+        ::std::shared_ptr<::ScriptPackSettingsCache>                mPackSettingsCache;
+        ::ServerNetworkHandlerDependencies&&                        mServerNetworkOptions;
+        ::optional_ref<::MinecraftGameTest>                         mGameTest;
+        // NOLINTEND
+
+    public:
+        // member functions
+        // NOLINTBEGIN
+        MCNAPI ~CreateServerNetworkHandlerArgs();
         // NOLINTEND
 
     public:
         // prevent constructor by default
+        // NOLINTBEGIN
         CreateServerNetworkHandlerArgs& operator=(CreateServerNetworkHandlerArgs const&);
-        CreateServerNetworkHandlerArgs(CreateServerNetworkHandlerArgs const&);
         CreateServerNetworkHandlerArgs();
+        CreateServerNetworkHandlerArgs(CreateServerNetworkHandlerArgs const&);
+        // NOLINTEND
+
+    public:
+        // destructor thunk
+        // NOLINTBEGIN
+        MCNAPI void $destructor();
+        // NOLINTEND
     };
 
     struct MinecraftCommandsFactoryArguments {
     public:
         // member variables
         // NOLINTBEGIN
-        ::ll::TypedStorage<8, 8, ::IImGuiModuleConnector*> mConnector;
-        ::ll::TypedStorage<
-            8,
-            8,
-            ::std::string (*)(
-                ::std::string const&,
-                ::std::unordered_map<::mce::UUID, ::PlayerListEntry> const&,
-                ::AutoCompleteInformation&
-            )>
-                                                                                   mAutoCompletePlayerMention;
-        ::ll::TypedStorage<8, 24, ::Bedrock::NonOwnerPointer<::IEducationOptions>> mEducationOptions;
+        ::IImGuiModuleConnector* mConnector;
+        ::std::string (*mAutoCompletePlayerMention)(
+            ::std::string const&,
+            ::std::unordered_map<::mce::UUID, ::PlayerListEntry> const&,
+            ::AutoCompleteInformation&
+        );
+        ::Bedrock::NonOwnerPointer<::IEducationOptions> mEducationOptions;
         // NOLINTEND
 
     public:
         // member functions
         // NOLINTBEGIN
-#ifdef LL_PLAT_C
         MCNAPI ~MinecraftCommandsFactoryArguments();
-#endif
         // NOLINTEND
 
     public:
         // destructor thunk
         // NOLINTBEGIN
-#ifdef LL_PLAT_C
-        MCNAPI void $dtor();
-#endif
+        MCNAPI void $destructor();
         // NOLINTEND
     };
 
@@ -144,97 +181,128 @@ public:
     public:
         // member variables
         // NOLINTBEGIN
-        ::ll::TypedStorage<8, 8, ::AllowList&>       mAllowList;
-        ::ll::TypedStorage<8, 8, ::EditorAllowList&> mEditorAllowList;
-        ::ll::TypedStorage<8, 8, ::IMinecraftApp&>   mApp;
-        ::ll::TypedStorage<8, 384, ::std::optional<::ServerConfiguration::ServerConfigurationJoinInfo>>
-                                                                          mServerConfigurationJoinInfo;
-        ::ll::TypedStorage<8, 128, ::Social::Events::ServerTelemetryData> mServerTelemetryData;
+        ::AllowList&                                                        mAllowList;
+        ::EditorAllowList&                                                  mEditorAllowList;
+        ::IMinecraftApp&                                                    mApp;
+        ::std::optional<::ServerConfiguration::ServerConfigurationJoinInfo> mServerConfigurationJoinInfo;
+        ::Social::Events::ServerTelemetryData                               mServerTelemetryData;
+        // NOLINTEND
+
+    public:
+        // member functions
+        // NOLINTBEGIN
+#if defined(LL_PLAT_A)
+        MCNAPI ~ServerNetworkHandlerFactoryArguments();
+#endif
         // NOLINTEND
 
     public:
         // prevent constructor by default
+        // NOLINTBEGIN
+#if !defined(LL_PLAT_A)
         ServerNetworkHandlerFactoryArguments& operator=(ServerNetworkHandlerFactoryArguments const&);
-        ServerNetworkHandlerFactoryArguments(ServerNetworkHandlerFactoryArguments const&);
         ServerNetworkHandlerFactoryArguments();
+#endif
+
+#if defined(LL_PLAT_A)
+        ServerNetworkHandlerFactoryArguments& operator=(ServerNetworkHandlerFactoryArguments const&);
+        ServerNetworkHandlerFactoryArguments();
+        ServerNetworkHandlerFactoryArguments(ServerNetworkHandlerFactoryArguments const&);
+#endif
+        // NOLINTEND
+
+    public:
+        // destructor thunk
+        // NOLINTBEGIN
+#if defined(LL_PLAT_A)
+        MCNAPI void $destructor();
+#endif
+        // NOLINTEND
     };
-
-    using GetFileArchiver = ::brstd::move_only_function<::Bedrock::NotNullNonOwnerPtr<::FileArchiver>() const>;
-
-    using MinecraftCommandsFactory = ::brstd::move_only_function<
-        ::std::unique_ptr<::MinecraftCommands>(::MinecraftArguments::CreateMinecraftCommandsArgs&&) const>;
-
-    using MinecraftServiceKeyManagerFactory = ::brstd::function_ref<
-        ::std::shared_ptr<::MinecraftServiceKeyManager>() const,
-        ::std::shared_ptr<::MinecraftServiceKeyManager>()>;
-
-    using RequestServerShutdownCallback = ::brstd::move_only_function<void() const>;
-
-    using ServerNetworkHandlerFactory = ::brstd::move_only_function<
-        ::std::unique_ptr<::ServerNetworkHandler>(::MinecraftArguments::CreateServerNetworkHandlerArgs&&)>;
 
 public:
     // member variables
     // NOLINTBEGIN
-    ::ll::TypedStorage<8, 8, ::GameCallbacks&>                           mGameCallbacks;
-    ::ll::TypedStorage<8, 8, ::PermissionsFile*>                         mPermissionsFile;
-    ::ll::TypedStorage<8, 8, ::std::chrono::seconds>                     mMaxPlayerIdleTime;
-    ::ll::TypedStorage<8, 8, ::IMinecraftEventing&>                      mEventing;
-    ::ll::TypedStorage<8, 16, ::ClientOrServerNetworkSystemRef>          mNetwork;
-    ::ll::TypedStorage<8, 8, ::PacketSender&>                            mPacketSender;
-    ::ll::TypedStorage<1, 1, ::SubClientId>                              mClientSubId;
-    ::ll::TypedStorage<8, 8, ::Timer&>                                   mSimTimer;
-    ::ll::TypedStorage<8, 8, ::Timer&>                                   mRealTimer;
-    ::ll::TypedStorage<8, 8, ::ServerMetrics*>                           mServerMetrics;
-    ::ll::TypedStorage<8, 16, ::OwnerPtr<::ResourcePackManager>>         mResourcePackManager;
-    ::ll::TypedStorage<8, 16, ::std::shared_ptr<::PrivateKeyManager>>    mServerKeys;
-    ::ll::TypedStorage<8, 64, ::brstd::move_only_function<void() const>> mRequestServerShutdown;
-    ::ll::TypedStorage<
-        8,
-        64,
-        ::brstd::move_only_function<
-            ::std::unique_ptr<::ServerNetworkHandler>(::MinecraftArguments::CreateServerNetworkHandlerArgs&&)>>
-                                                                     mCreateServerNetworkHandler;
-    ::ll::TypedStorage<1, 1, bool>                                   mIsDedicatedServer;
-    ::ll::TypedStorage<8, 16, ::std::shared_ptr<::GameModuleServer>> mGameModuleServer;
-    ::ll::TypedStorage<
-        8,
-        16,
-        ::brstd::function_ref<
-            ::std::shared_ptr<::MinecraftServiceKeyManager>() const,
-            ::std::shared_ptr<::MinecraftServiceKeyManager>()>>
+    ::GameCallbacks&                       mGameCallbacks;
+    ::PermissionsFile*                     mPermissionsFile;
+    ::std::chrono::seconds                 mMaxPlayerIdleTime;
+    ::IMinecraftEventing&                  mEventing;
+    ::ClientOrServerNetworkSystemRef       mNetwork;
+    ::PacketSender&                        mPacketSender;
+    ::SubClientId                          mClientSubId;
+    ::Timer&                               mSimTimer;
+    ::Timer&                               mRealTimer;
+    ::ServerMetrics*                       mServerMetrics;
+    ::OwnerPtr<::ResourcePackManager>      mResourcePackManager;
+    ::std::shared_ptr<::PrivateKeyManager> mServerKeys;
+#if !defined(LL_PLAT_A)
+    ::brstd::move_only_function<void() const> mRequestServerShutdown;
+#endif
+#if defined(LL_PLAT_A)
+    ::brstd::move_only_function<void() const> mRequestServerShutdown;
+#endif
+    ::brstd::move_only_function<
+        ::std::unique_ptr<::ServerNetworkHandler>(::MinecraftArguments::CreateServerNetworkHandlerArgs&&)>
+                                          mCreateServerNetworkHandler;
+    bool                                  mIsDedicatedServer;
+    ::std::shared_ptr<::GameModuleServer> mGameModuleServer;
+#if !defined(LL_PLAT_A)
+    ::brstd::function_ref<
+        ::std::shared_ptr<::MinecraftServiceKeyManager>() const,
+        ::std::shared_ptr<::MinecraftServiceKeyManager>()>
         mCreateMinecraftServiceKeyManager;
-    ::ll::TypedStorage<8, 64, ::brstd::move_only_function<::Bedrock::NotNullNonOwnerPtr<::FileArchiver>() const>>
-        mGetFileArchiver;
-    ::ll::TypedStorage<
-        8,
-        64,
-        ::brstd::move_only_function<
-            ::std::unique_ptr<::MinecraftCommands>(::MinecraftArguments::CreateMinecraftCommandsArgs&&) const>>
+#endif
+#if defined(LL_PLAT_A)
+    ::brstd::function_ref<
+        ::std::shared_ptr<::MinecraftServiceKeyManager>() const,
+        ::std::shared_ptr<::MinecraftServiceKeyManager>()>
+        mCreateMinecraftServiceKeyManager;
+#endif
+#if !defined(LL_PLAT_A)
+    ::brstd::move_only_function<::Bedrock::NotNullNonOwnerPtr<::FileArchiver>() const> mGetFileArchiver;
+#endif
+#if defined(LL_PLAT_A)
+    ::brstd::move_only_function<::Bedrock::NotNullNonOwnerPtr<::FileArchiver>() const> mGetFileArchiver;
+#endif
+#if !defined(LL_PLAT_A)
+    ::brstd::move_only_function<
+        ::std::unique_ptr<::MinecraftCommands>(::MinecraftArguments::CreateMinecraftCommandsArgs&&) const>
         mCreateMinecraftCommands;
+#endif
+#if defined(LL_PLAT_A)
+    ::brstd::move_only_function<
+        ::std::unique_ptr<::MinecraftCommands>(::MinecraftArguments::CreateMinecraftCommandsArgs&&) const>
+        mCreateMinecraftCommands;
+#endif
     // NOLINTEND
-
-public:
-    // prevent constructor by default
-    MinecraftArguments& operator=(MinecraftArguments const&);
-    MinecraftArguments(MinecraftArguments const&);
-    MinecraftArguments();
 
 public:
     // member functions
     // NOLINTBEGIN
+    MCNAPI ~MinecraftArguments();
+
     MCNAPI ::brstd::move_only_function<
         ::std::unique_ptr<::ServerNetworkHandler>(::MinecraftArguments::CreateServerNetworkHandlerArgs&&)>
     createServerNetworkHandlerFactory(::MinecraftArguments::ServerNetworkHandlerFactoryArguments&& args);
+    // NOLINTEND
 
-#ifdef LL_PLAT_C
-    MCNAPI ~MinecraftArguments();
-#endif
+public:
+    // prevent constructor by default
+    // NOLINTBEGIN
+    MinecraftArguments& operator=(MinecraftArguments const&);
+    MinecraftArguments();
+    MinecraftArguments(MinecraftArguments const&);
     // NOLINTEND
 
 public:
     // static functions
     // NOLINTBEGIN
+#if defined(LL_PLAT_A)
+    MCNAPI static ::brstd::move_only_function<
+        ::std::unique_ptr<::MinecraftCommands>(::MinecraftArguments::CreateMinecraftCommandsArgs&&) const>
+    createMinecraftCommandsFactory(::MinecraftArguments::MinecraftCommandsFactoryArguments&& factoryArgs);
+#endif
+
     MCNAPI static ::OwnerPtr<::ResourcePackManager> createResourcePackManager(
         ::Core::FilePathManager const&            filePathManager,
         ::IContentTierManager const&              contentTierManager,
@@ -247,8 +315,6 @@ public:
 public:
     // destructor thunk
     // NOLINTBEGIN
-#ifdef LL_PLAT_C
-    MCNAPI void $dtor();
-#endif
+    MCNAPI void $destructor();
     // NOLINTEND
 };

@@ -5,6 +5,7 @@
 // auto generated inclusion list
 #include "mc/client/gui/oreui/binding/facets/vanilla/IResourceAwaiter.h"
 #include "mc/deps/core/threading/Async.h"
+#include "mc/deps/core/threading/AsyncImplBase.h"
 
 // auto generated forward declare list
 // clang-format off
@@ -17,16 +18,10 @@ class ResourceAwaiter : public ::OreUI::IResourceAwaiter {
 public:
     // member variables
     // NOLINTBEGIN
-    ::ll::TypedStorage<1, 1, bool>                               mWasLastDone;
-    ::ll::TypedStorage<8, 8, ::IContentManager&>                 mContentManager;
-    ::ll::TypedStorage<8, 16, ::Bedrock::Threading::Async<void>> mRefreshTask;
+    bool                              mWasLastDone;
+    ::IContentManager&                mContentManager;
+    ::Bedrock::Threading::Async<void> mRefreshTask;
     // NOLINTEND
-
-public:
-    // prevent constructor by default
-    ResourceAwaiter& operator=(ResourceAwaiter const&);
-    ResourceAwaiter(ResourceAwaiter const&);
-    ResourceAwaiter();
 
 public:
     // virtual functions
@@ -34,6 +29,30 @@ public:
     virtual ::OreUI::IResourceAwaiter::Status updateStatus() /*override*/;
 
     virtual void refreshResources() /*override*/;
+
+    virtual ~ResourceAwaiter() /*override*/ = default;
+    // NOLINTEND
+
+public:
+    // special member functions without symbols
+    // NOLINTBEGIN
+    explicit ResourceAwaiter(::IContentManager&);
+    // NOLINTEND
+
+public:
+    // prevent constructor by default
+    // NOLINTBEGIN
+    ResourceAwaiter& operator=(ResourceAwaiter const&);
+    ResourceAwaiter();
+    ResourceAwaiter(ResourceAwaiter const&);
+    // NOLINTEND
+
+public:
+    // destructor thunk
+    // NOLINTBEGIN
+#if defined(LL_PLAT_A)
+    MCNAPI void $destructor();
+#endif
     // NOLINTEND
 
 public:
@@ -42,6 +61,14 @@ public:
     MCNAPI ::OreUI::IResourceAwaiter::Status $updateStatus();
 
     MCNAPI void $refreshResources();
+    // NOLINTEND
+
+public:
+    // vftables
+    // NOLINTBEGIN
+#if defined(LL_PLAT_A)
+    MCNAPI static void** $vftable();
+#endif
     // NOLINTEND
 };
 

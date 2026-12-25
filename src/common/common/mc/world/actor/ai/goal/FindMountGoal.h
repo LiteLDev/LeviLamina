@@ -11,36 +11,31 @@
 class Actor;
 class Mob;
 class Path;
+struct GoalId;
 // clang-format on
 
 class FindMountGoal : public ::BaseGoal {
 public:
     // member variables
     // NOLINTBEGIN
-    ::ll::TypedStorage<8, 40, ::TempEPtr<::Actor>>      mTarget;
-    ::ll::TypedStorage<4, 4, float>                     mTargetDist;
-    ::ll::TypedStorage<4, 4, int>                       mTimeToRecalcPath;
-    ::ll::TypedStorage<4, 4, int>                       mStartCounter;
-    ::ll::TypedStorage<4, 4, int>                       mStartDelay;
-    ::ll::TypedStorage<1, 1, bool>                      mAvoidWater;
-    ::ll::TypedStorage<1, 1, bool>                      mTargetNeeded;
-    ::ll::TypedStorage<4, 4, float>                     mMountDistance;
-    ::ll::TypedStorage<4, 4, int>                       mFailedAttemptsCounter;
-    ::ll::TypedStorage<4, 4, int>                       mMaxFailedAttempts;
-    ::ll::TypedStorage<8, 8, ::Mob&>                    mMob;
-    ::ll::TypedStorage<8, 8, ::std::unique_ptr<::Path>> mPath;
+    ::TempEPtr<::Actor>       mTarget;
+    float                     mTargetDist;
+    int                       mTimeToRecalcPath;
+    int                       mStartCounter;
+    int                       mStartDelay;
+    bool                      mAvoidWater;
+    bool                      mTargetNeeded;
+    float                     mMountDistance;
+    int                       mFailedAttemptsCounter;
+    int                       mMaxFailedAttempts;
+    ::Mob&                    mMob;
+    ::std::unique_ptr<::Path> mPath;
     // NOLINTEND
-
-public:
-    // prevent constructor by default
-    FindMountGoal& operator=(FindMountGoal const&);
-    FindMountGoal(FindMountGoal const&);
-    FindMountGoal();
 
 public:
     // virtual functions
     // NOLINTBEGIN
-    virtual ~FindMountGoal() /*override*/ = default;
+    virtual ~FindMountGoal() /*override*/;
 
     virtual bool canUse() /*override*/;
 
@@ -58,7 +53,45 @@ public:
 public:
     // member functions
     // NOLINTBEGIN
+#if defined(LL_PLAT_A)
+    MCNAPI FindMountGoal(::Mob& mob, ::std::string name, ::GoalId const& goalId);
+#endif
+
     MCNAPI bool isInMountRange();
+    // NOLINTEND
+
+public:
+    // special member functions without symbols
+    // NOLINTBEGIN
+    explicit FindMountGoal(::Mob&);
+
+#if !defined(LL_PLAT_A)
+    FindMountGoal(::Mob& mob, ::std::string name, ::GoalId const& goalId);
+#endif
+    // NOLINTEND
+
+public:
+    // prevent constructor by default
+    // NOLINTBEGIN
+    FindMountGoal& operator=(FindMountGoal const&);
+    FindMountGoal();
+    FindMountGoal(FindMountGoal const&);
+    // NOLINTEND
+
+public:
+    // constructor thunks
+    // NOLINTBEGIN
+#if defined(LL_PLAT_A)
+    MCNAPI void* $constructor(::Mob& mob, ::std::string name, ::GoalId const& goalId);
+#endif
+    // NOLINTEND
+
+public:
+    // destructor thunk
+    // NOLINTBEGIN
+#if defined(LL_PLAT_A)
+    MCNAPI void $destructor();
+#endif
     // NOLINTEND
 
 public:
@@ -75,8 +108,6 @@ public:
     MCNAPI void $tick();
 
     MCNAPI void $appendDebugInfo(::std::string& str) const;
-
-
     // NOLINTEND
 
 public:

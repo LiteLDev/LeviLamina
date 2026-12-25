@@ -4,20 +4,20 @@
 
 // auto generated inclusion list
 #include "mc/deps/json/Value.h"
-#include "mc/util/json_util/JsonSchemaObjectNode.h"
 
 // auto generated forward declare list
 // clang-format off
 class EntityContext;
 class NpcComponent;
 namespace JsonUtil { class EmptyClass; }
+namespace JsonUtil { template <typename T0, typename T1> class JsonSchemaObjectNode; }
 // clang-format on
 
 class NpcDefinition {
 public:
     // member variables
     // NOLINTBEGIN
-    ::ll::TypedStorage<8, 16, ::Json::Value> mNPCData;
+    ::Json::Value mNPCData;
     // NOLINTEND
 
 public:

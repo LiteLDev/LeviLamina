@@ -19,22 +19,22 @@ struct BrainDefinition {
 public:
     // member variables
     // NOLINTBEGIN
-    ::ll::TypedStorage<
-        8,
-        64,
-        ::std::unordered_set<
-            ::SharedTypes::v1_21_130::Brain::MemoryDefinition,
-            ::SharedTypes::v1_21_130::Brain::MemoryDefinitionHash,
-            ::SharedTypes::v1_21_130::Brain::MemoryDefinitionEquality>>
-        mMemories;
-    ::ll::TypedStorage<8, 64, ::std::optional<::SharedTypes::v1_21_130::Brain::InternalAccessMapDefinition>>
-        mInternalAccessMap;
+    ::std::unordered_set<
+        ::SharedTypes::v1_21_130::Brain::MemoryDefinition,
+        ::SharedTypes::v1_21_130::Brain::MemoryDefinitionHash,
+        ::SharedTypes::v1_21_130::Brain::MemoryDefinitionEquality>
+                                                                                  mMemories;
+    ::std::optional<::SharedTypes::v1_21_130::Brain::InternalAccessMapDefinition> mInternalAccessMap;
     // NOLINTEND
 
 public:
     // member functions
     // NOLINTBEGIN
     MCNAPI ~BrainDefinition();
+
+#if defined(LL_PLAT_A)
+    MCNAPI bool operator==(::SharedTypes::v1_21_130::Brain::BrainDefinition const&) const;
+#endif
     // NOLINTEND
 
 public:
@@ -46,13 +46,15 @@ public:
 public:
     // static variables
     // NOLINTBEGIN
-    MCNAPI static ::std::string_view const& NAME();
+#if !defined(LL_PLAT_A)
+    MCAPI static ::std::string_view const& NAME();
+#endif
     // NOLINTEND
 
 public:
     // destructor thunk
     // NOLINTBEGIN
-    MCNAPI void $dtor();
+    MCNAPI void $destructor();
     // NOLINTEND
 };
 

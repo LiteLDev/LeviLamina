@@ -13,10 +13,10 @@ struct ContainerInteractionState {
 public:
     // member variables
     // NOLINTBEGIN
-    ::ll::TypedStorage<4, 12, ::std::optional<::GameplayUI::ContainerSlot>>   touchSelection;
-    ::ll::TypedStorage<4, 12, ::std::optional<::GameplayUI::BundleSelection>> bundleSelection;
-    ::ll::TypedStorage<4, 20, ::std::optional<::GameplayUI::CustomSplit>>     customSplit;
-    ::ll::TypedStorage<1, 1, bool>                                            customSplitIsActive;
+    ::std::optional<::GameplayUI::ContainerSlot>   touchSelection;
+    ::std::optional<::GameplayUI::BundleSelection> bundleSelection;
+    ::std::optional<::GameplayUI::CustomSplit>     customSplit;
+    bool                                           customSplitIsActive;
     // NOLINTEND
 };
 

@@ -18,15 +18,11 @@ class BlockIntersectionConstraint : public ::IStructureConstraint {
 public:
     // member variables
     // NOLINTBEGIN
-    ::ll::TypedStorage<8, 24, ::std::vector<::BlockDescriptor>> mBlockDescriptorAllowList;
-    ::ll::TypedStorage<1, 1, bool>                              mOnlyCheckIntersectionForMotionBlockingBlocks;
-    ::ll::TypedStorage<8, 24, ::std::vector<::BlockPos>>        mMotionBlockingVolumeOffsets;
-    ::ll::TypedStorage<8, 24, ::std::vector<::BlockPos>>        mNonMotionBlockingVolumeOffsets;
+    ::std::vector<::BlockDescriptor> mBlockDescriptorAllowList;
+    bool                             mOnlyCheckIntersectionForMotionBlockingBlocks;
+    ::std::vector<::BlockPos>        mMotionBlockingVolumeOffsets;
+    ::std::vector<::BlockPos>        mNonMotionBlockingVolumeOffsets;
     // NOLINTEND
-
-public:
-    // prevent constructor by default
-    BlockIntersectionConstraint();
 
 public:
     // virtual functions
@@ -48,15 +44,21 @@ public:
     // NOLINTEND
 
 public:
+    // prevent constructor by default
+    // NOLINTBEGIN
+    BlockIntersectionConstraint();
+    // NOLINTEND
+
+public:
     // constructor thunks
     // NOLINTBEGIN
-    MCNAPI void* $ctor(::StructureTemplate& structure);
+    MCNAPI void* $constructor(::StructureTemplate& structure);
     // NOLINTEND
 
 public:
     // destructor thunk
     // NOLINTBEGIN
-    MCNAPI void $dtor();
+    MCNAPI void $destructor();
     // NOLINTEND
 
 public:
@@ -68,7 +70,13 @@ public:
         ::Rotation const&          structureRot,
         ::BlockPos const&          centeringOffset
     ) const;
+    // NOLINTEND
 
-
+public:
+    // vftables
+    // NOLINTBEGIN
+#if defined(LL_PLAT_A)
+    MCNAPI static void** $vftable();
+#endif
     // NOLINTEND
 };

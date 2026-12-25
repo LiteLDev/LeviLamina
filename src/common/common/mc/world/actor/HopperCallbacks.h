@@ -12,7 +12,19 @@ struct HopperCallbacks {
 public:
     // member variables
     // NOLINTBEGIN
-    ::ll::TypedStorage<8, 64, ::std::function<bool(::ItemActor&, ::ItemStack const&, int)>> beforeAcquireItem;
-    ::ll::TypedStorage<8, 64, ::std::function<void(::ItemActor&, ::ItemStack const&, int)>> afterAcquireItem;
+    ::std::function<bool(::ItemActor&, ::ItemStack const&, int)> beforeAcquireItem;
+    ::std::function<void(::ItemActor&, ::ItemStack const&, int)> afterAcquireItem;
+    // NOLINTEND
+
+public:
+    // member functions
+    // NOLINTBEGIN
+    MCNAPI ~HopperCallbacks();
+    // NOLINTEND
+
+public:
+    // destructor thunk
+    // NOLINTBEGIN
+    MCNAPI void $destructor();
     // NOLINTEND
 };

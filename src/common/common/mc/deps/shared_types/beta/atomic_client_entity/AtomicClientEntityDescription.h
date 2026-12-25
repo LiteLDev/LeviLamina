@@ -7,8 +7,10 @@
 
 // auto generated forward declare list
 // clang-format off
+#if !defined(LL_PLAT_S)
 namespace SharedTypes::Beta::AtomicClientEntity { struct RenderDescription; }
 namespace cereal { struct ReflectionCtx; }
+#endif
 // clang-format on
 
 namespace SharedTypes::Beta::AtomicClientEntity {
@@ -17,43 +19,49 @@ struct AtomicClientEntityDescription {
 public:
     // member variables
     // NOLINTBEGIN
-    ::ll::TypedStorage<8, 32, ::std::string>                                              mIdentifier;
-    ::ll::TypedStorage<8, 16, ::std::map<::std::string, ::std::string>>                   mMaterials;
-    ::ll::TypedStorage<8, 16, ::std::map<::std::string, ::std::string>>                   mTextures;
-    ::ll::TypedStorage<8, 16, ::std::map<::std::string, ::std::string>>                   mGeometry;
-    ::ll::TypedStorage<8, 16, ::std::map<::std::string, ::std::string>>                   mAnimations;
-    ::ll::TypedStorage<8, 16, ::std::map<::std::string, ::std::string>>                   mParticleEffects;
-    ::ll::TypedStorage<8, 16, ::std::map<::std::string, ::std::string>>                   mSoundEffects;
-    ::ll::TypedStorage<8, 72, ::SharedTypes::Beta::AtomicClientEntity::ScriptDescription> mScripts;
-    ::ll::TypedStorage<8, 24, ::std::vector<::std::string>>                               mRenderControllers;
+    ::std::string                                              mIdentifier;
+    ::std::map<::std::string, ::std::string>                   mMaterials;
+    ::std::map<::std::string, ::std::string>                   mTextures;
+    ::std::map<::std::string, ::std::string>                   mGeometry;
+    ::std::map<::std::string, ::std::string>                   mAnimations;
+    ::std::map<::std::string, ::std::string>                   mParticleEffects;
+    ::std::map<::std::string, ::std::string>                   mSoundEffects;
+    ::SharedTypes::Beta::AtomicClientEntity::ScriptDescription mScripts;
+    ::std::vector<::std::string>                               mRenderControllers;
     // NOLINTEND
 
 public:
     // member functions
     // NOLINTBEGIN
+#if !defined(LL_PLAT_A)
     MCNAPI AtomicClientEntityDescription();
+#endif
 
     MCNAPI AtomicClientEntityDescription(::SharedTypes::Beta::AtomicClientEntity::AtomicClientEntityDescription const&);
 
-#ifdef LL_PLAT_C
+    MCNAPI ~AtomicClientEntityDescription();
+
+#if !defined(LL_PLAT_S)
     MCNAPI ::SharedTypes::Beta::AtomicClientEntity::RenderDescription getRenderDescription() const;
 #endif
 
-    MCNAPI ::SharedTypes::Beta::AtomicClientEntity::AtomicClientEntityDescription&
-    operator=(::SharedTypes::Beta::AtomicClientEntity::AtomicClientEntityDescription&&);
+#if defined(LL_PLAT_A)
+    MCNAPI bool hasRender() const;
+#endif
 
     MCNAPI ::SharedTypes::Beta::AtomicClientEntity::AtomicClientEntityDescription&
     operator=(::SharedTypes::Beta::AtomicClientEntity::AtomicClientEntityDescription const&);
 
-    MCNAPI bool operator==(::SharedTypes::Beta::AtomicClientEntity::AtomicClientEntityDescription const&) const;
+    MCNAPI ::SharedTypes::Beta::AtomicClientEntity::AtomicClientEntityDescription&
+    operator=(::SharedTypes::Beta::AtomicClientEntity::AtomicClientEntityDescription&&);
 
-    MCNAPI ~AtomicClientEntityDescription();
+    MCNAPI bool operator==(::SharedTypes::Beta::AtomicClientEntity::AtomicClientEntityDescription const&) const;
     // NOLINTEND
 
 public:
     // static functions
     // NOLINTBEGIN
-#ifdef LL_PLAT_C
+#if !defined(LL_PLAT_S)
     MCNAPI static void bindType(::cereal::ReflectionCtx& ctx);
 #endif
     // NOLINTEND
@@ -61,15 +69,17 @@ public:
 public:
     // constructor thunks
     // NOLINTBEGIN
-    MCNAPI void* $ctor();
+#if !defined(LL_PLAT_A)
+    MCNAPI void* $constructor();
+#endif
 
-    MCNAPI void* $ctor(::SharedTypes::Beta::AtomicClientEntity::AtomicClientEntityDescription const&);
+    MCNAPI void* $constructor(::SharedTypes::Beta::AtomicClientEntity::AtomicClientEntityDescription const&);
     // NOLINTEND
 
 public:
     // destructor thunk
     // NOLINTBEGIN
-    MCNAPI void $dtor();
+    MCNAPI void $destructor();
     // NOLINTEND
 };
 

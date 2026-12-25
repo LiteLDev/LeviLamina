@@ -4,10 +4,10 @@
 
 namespace RakNet {
 
-enum class PluginReceiveResult : int {
-    StopProcessingAndDeallocate = 0,
-    ContinueProcessing          = 1,
-    StopProcessing              = 2,
+enum class PluginReceiveResult : LL_PLATVAL_CA(int, uint){
+    RR_STOP_PROCESSING_AND_DEALLOCATE = 0,
+    RR_CONTINUE_PROCESSING            = 1,
+    RR_STOP_PROCESSING                = 2,
 };
 
 }

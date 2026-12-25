@@ -15,6 +15,15 @@ class FullCopyFileOperations {
 public:
     // static functions
     // NOLINTBEGIN
+#if defined(LL_PLAT_A)
+    MCNAPI static ::Core::Result copyDirectory(
+        ::Core::FileSystemImpl* pSourceTransaction,
+        ::Core::PathView        sourceDirectoryPath,
+        ::Core::FileSystemImpl* pTargetTransaction,
+        ::Core::PathView        targetDirectoryPath
+    );
+#endif
+
     MCNAPI static ::Core::Result copyFile(
         ::Core::FileSystemImpl* pSourceTransaction,
         ::Core::PathView        sourceFilePath,

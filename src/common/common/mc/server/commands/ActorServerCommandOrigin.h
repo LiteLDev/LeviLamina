@@ -10,21 +10,23 @@
 
 // auto generated forward declare list
 // clang-format off
+class Actor;
 class CommandOrigin;
 class CompoundTag;
+class Level;
 // clang-format on
 
 class ActorServerCommandOrigin : public ::ActorCommandOrigin {
 public:
     // member variables
     // NOLINTBEGIN
-    ::ll::TypedStorage<8, 8, ::ActorUniqueID> mTargetOther;
+    ::ActorUniqueID mTargetOther;
     // NOLINTEND
 
 public:
     // virtual functions
     // NOLINTBEGIN
-    virtual ~ActorServerCommandOrigin() /*override*/ = default;
+    virtual ~ActorServerCommandOrigin() /*override*/;
 
     virtual bool isSelectorExpansionAllowed() const /*override*/;
 
@@ -35,6 +37,32 @@ public:
     virtual ::CommandOriginType getOriginType() const /*override*/;
 
     virtual ::CompoundTag serialize() const /*override*/;
+    // NOLINTEND
+
+public:
+    // member functions
+    // NOLINTBEGIN
+#if defined(LL_PLAT_A)
+    MCNAPI ::ActorUniqueID getTargetOther() const;
+
+    MCNAPI void setTargetOther(::ActorUniqueID const targetOther);
+#endif
+    // NOLINTEND
+
+public:
+    // special member functions without symbols
+    // NOLINTBEGIN
+    explicit ActorServerCommandOrigin(::Actor&);
+
+    ActorServerCommandOrigin(::ActorUniqueID, ::Level&);
+
+    ActorServerCommandOrigin(::ActorUniqueID, ::ActorUniqueID, ::Level&);
+    // NOLINTEND
+
+public:
+    // prevent constructor by default
+    // NOLINTBEGIN
+    ActorServerCommandOrigin();
     // NOLINTEND
 
 public:
@@ -49,8 +77,6 @@ public:
     MCNAPI ::CommandOriginType $getOriginType() const;
 
     MCNAPI ::CompoundTag $serialize() const;
-
-
     // NOLINTEND
 
 public:

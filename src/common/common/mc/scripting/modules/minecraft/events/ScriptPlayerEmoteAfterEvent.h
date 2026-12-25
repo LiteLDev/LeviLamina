@@ -18,19 +18,16 @@ namespace ScriptModuleMinecraft {
 struct ScriptPlayerEmoteAfterEvent {
 public:
     // ScriptPlayerEmoteAfterEvent inner types define
+#if !defined(LL_PLAT_A)
     using QueueType = ::ScriptModuleMinecraft::ScriptPlayerEmoteIntermediateData;
+#endif
 
 public:
     // member variables
     // NOLINTBEGIN
-    ::ll::TypedStorage<8, 32, ::Scripting::StrongTypedObjectHandle<::ScriptModuleMinecraft::ScriptPlayer>>
-                                             mPlayerHandle;
-    ::ll::TypedStorage<8, 32, ::std::string> mEmotePieceId;
+    ::Scripting::StrongTypedObjectHandle<::ScriptModuleMinecraft::ScriptPlayer> mPlayerHandle;
+    ::std::string                                                               mEmotePieceId;
     // NOLINTEND
-
-public:
-    // prevent constructor by default
-    ScriptPlayerEmoteAfterEvent();
 
 public:
     // member functions
@@ -42,6 +39,12 @@ public:
     // NOLINTEND
 
 public:
+    // prevent constructor by default
+    // NOLINTBEGIN
+    ScriptPlayerEmoteAfterEvent();
+    // NOLINTEND
+
+public:
     // static functions
     // NOLINTBEGIN
     MCNAPI static ::Scripting::ClassBinding bind();
@@ -50,7 +53,7 @@ public:
 public:
     // constructor thunks
     // NOLINTBEGIN
-    MCNAPI void* $ctor(
+    MCNAPI void* $constructor(
         ::std::shared_ptr<::ScriptModuleMinecraft::ScriptPlayerEmoteIntermediateData> const& evtData,
         ::Scripting::WeakLifetimeScope const&                                                scope
     );

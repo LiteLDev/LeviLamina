@@ -20,7 +20,7 @@ class RealmsPlanPickerEntryPoint : public ::OreUI::IEntryPoint {
 public:
     // member variables
     // NOLINTBEGIN
-    ::ll::TypedStorage<8, 16, ::std::weak_ptr<::RealmsAPI>> mRealmsAPI;
+    ::std::weak_ptr<::RealmsAPI> mRealmsAPI;
     // NOLINTEND
 
 public:
@@ -33,14 +33,54 @@ public:
         ::SceneFactory&,
         ::Bedrock::NotNullNonOwnerPtr<::ISceneStack> const&
     ) const /*override*/;
+
+    virtual ~RealmsPlanPickerEntryPoint() /*override*/ = default;
+    // NOLINTEND
+
+public:
+    // member functions
+    // NOLINTBEGIN
+#if defined(LL_PLAT_A)
+    MCNAPI explicit RealmsPlanPickerEntryPoint(::std::weak_ptr<::RealmsAPI> realmsAPI);
+#endif
+    // NOLINTEND
+
+public:
+    // special member functions without symbols
+    // NOLINTBEGIN
+#if defined(LL_PLAT_C)
+    explicit RealmsPlanPickerEntryPoint(::std::weak_ptr<::RealmsAPI> realmsAPI);
+#endif
+    // NOLINTEND
+
+public:
+    // prevent constructor by default
+    // NOLINTBEGIN
+    RealmsPlanPickerEntryPoint();
     // NOLINTEND
 
 public:
     // static variables
     // NOLINTBEGIN
-    MCNAPI static ::std::add_lvalue_reference_t<char const[]> IN_GAME_ROUTE();
+    MCNAPI static ::std::add_lvalue_reference_t<char const[28]> IN_GAME_ROUTE();
 
-    MCNAPI static ::std::add_lvalue_reference_t<char const[]> ROUTE();
+    MCNAPI static ::std::add_lvalue_reference_t<char const[20]> ROUTE();
+    // NOLINTEND
+
+public:
+    // constructor thunks
+    // NOLINTBEGIN
+#if defined(LL_PLAT_A)
+    MCNAPI void* $constructor(::std::weak_ptr<::RealmsAPI> realmsAPI);
+#endif
+    // NOLINTEND
+
+public:
+    // destructor thunk
+    // NOLINTBEGIN
+#if defined(LL_PLAT_A)
+    MCNAPI void $destructor();
+#endif
     // NOLINTEND
 
 public:

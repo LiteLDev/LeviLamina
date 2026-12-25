@@ -11,9 +11,21 @@ struct UserPermissionsFEWrapper {
 public:
     // member variables
     // NOLINTBEGIN
-    ::ll::TypedStorage<8, 32, ::OreUI::UserPermissionFEWrapper> multiplayer;
-    ::ll::TypedStorage<8, 32, ::OreUI::UserPermissionFEWrapper> addFriends;
-    ::ll::TypedStorage<8, 32, ::OreUI::UserPermissionFEWrapper> viewProfiles;
+    ::OreUI::UserPermissionFEWrapper multiplayer;
+    ::OreUI::UserPermissionFEWrapper addFriends;
+    ::OreUI::UserPermissionFEWrapper viewProfiles;
+    // NOLINTEND
+
+public:
+    // member functions
+    // NOLINTBEGIN
+    MCNAPI ~UserPermissionsFEWrapper();
+    // NOLINTEND
+
+public:
+    // destructor thunk
+    // NOLINTBEGIN
+    MCNAPI void $destructor();
     // NOLINTEND
 };
 

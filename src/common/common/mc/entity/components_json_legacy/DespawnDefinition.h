@@ -4,27 +4,27 @@
 
 // auto generated inclusion list
 #include "mc/entity/components_json_legacy/DespawnFromDistanceData.h"
-#include "mc/util/json_util/JsonSchemaObjectNode.h"
 #include "mc/world/actor/ActorFilterGroup.h"
 
 // auto generated forward declare list
 // clang-format off
 namespace JsonUtil { class EmptyClass; }
+namespace JsonUtil { template <typename T0, typename T1> class JsonSchemaObjectNode; }
 // clang-format on
 
 class DespawnDefinition {
 public:
     // member variables
     // NOLINTBEGIN
-    ::ll::TypedStorage<8, 64, ::ActorFilterGroup>       mFilter;
-    ::ll::TypedStorage<1, 1, bool>                      mRemoveChildActors;
-    ::ll::TypedStorage<4, 4, int>                       mMinRangeInactivity;
-    ::ll::TypedStorage<1, 1, bool>                      mDespawnFromInactivity;
-    ::ll::TypedStorage<4, 4, int>                       mMinRangeDespawnChance;
-    ::ll::TypedStorage<1, 1, bool>                      mDespawnFromChance;
-    ::ll::TypedStorage<1, 1, bool>                      mDespawnFromSimulationEdge;
-    ::ll::TypedStorage<4, 8, ::DespawnFromDistanceData> mDespawnFromDistanceData;
-    ::ll::TypedStorage<1, 1, bool>                      mDespawnFromDistance;
+    ::ActorFilterGroup        mFilter;
+    bool                      mRemoveChildActors;
+    int                       mMinRangeInactivity;
+    bool                      mDespawnFromInactivity;
+    int                       mMinRangeDespawnChance;
+    bool                      mDespawnFromChance;
+    bool                      mDespawnFromSimulationEdge;
+    ::DespawnFromDistanceData mDespawnFromDistanceData;
+    bool                      mDespawnFromDistance;
     // NOLINTEND
 
 public:

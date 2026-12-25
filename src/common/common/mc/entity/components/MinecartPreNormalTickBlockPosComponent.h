@@ -9,6 +9,6 @@ struct MinecartPreNormalTickBlockPosComponent {
 public:
     // member variables
     // NOLINTBEGIN
-    ::ll::TypedStorage<4, 12, ::BlockPos> mBlockPos;
+    ::BlockPos mBlockPos;
     // NOLINTEND
 };

@@ -17,24 +17,20 @@ struct RegistrationOptions : public ::ECSModule::RegistrationOptions {
 public:
     // member variables
     // NOLINTBEGIN
-    ::ll::TypedStorage<8, 8, ::ECSModule::IECSModule*> mMoveModule;
-    ::ll::TypedStorage<8, 72, ::Experiments>           mExperiments;
+    ::ECSModule::IECSModule* mMoveModule;
+    ::Experiments            mExperiments;
     // NOLINTEND
 
 public:
     // member functions
     // NOLINTBEGIN
-#ifdef LL_PLAT_C
     MCNAPI ~RegistrationOptions();
-#endif
     // NOLINTEND
 
 public:
     // destructor thunk
     // NOLINTBEGIN
-#ifdef LL_PLAT_C
-    MCNAPI void $dtor();
-#endif
+    MCNAPI void $destructor();
     // NOLINTEND
 };
 

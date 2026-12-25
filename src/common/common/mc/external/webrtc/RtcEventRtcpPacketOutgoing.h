@@ -3,8 +3,12 @@
 #include "mc/_HeaderOutputPredefine.h"
 
 // auto generated inclusion list
-#include "mc/external/webrtc/ArrayView.h"
 #include "mc/external/webrtc/RtcEvent.h"
+
+// auto generated forward declare list
+// clang-format off
+namespace webrtc { template <typename T0, ::std::ptrdiff_t T1> class ArrayView; }
+// clang-format on
 
 namespace webrtc {
 
@@ -12,14 +16,8 @@ class RtcEventRtcpPacketOutgoing : public ::webrtc::RtcEvent {
 public:
     // member variables
     // NOLINTBEGIN
-    ::ll::UntypedStorage<8, 24> mUnk43671e;
+    ::ll::UntypedStorage<8, 24> mUnkf233b5;
     // NOLINTEND
-
-public:
-    // prevent constructor by default
-    RtcEventRtcpPacketOutgoing& operator=(RtcEventRtcpPacketOutgoing const&);
-    RtcEventRtcpPacketOutgoing(RtcEventRtcpPacketOutgoing const&);
-    RtcEventRtcpPacketOutgoing();
 
 public:
     // virtual functions
@@ -35,18 +33,43 @@ public:
     // member functions
     // NOLINTBEGIN
     MCNAPI explicit RtcEventRtcpPacketOutgoing(::webrtc::ArrayView<uchar const> packet);
+
+#if defined(LL_PLAT_A)
+    MCNAPI RtcEventRtcpPacketOutgoing(::webrtc::RtcEventRtcpPacketOutgoing const& other);
+
+    MCNAPI ::std::unique_ptr<::webrtc::RtcEventRtcpPacketOutgoing> Copy() const;
+#endif
+    // NOLINTEND
+
+public:
+    // special member functions without symbols
+    // NOLINTBEGIN
+#if !defined(LL_PLAT_A)
+    RtcEventRtcpPacketOutgoing(::webrtc::RtcEventRtcpPacketOutgoing const& other) = default;
+#endif
+    // NOLINTEND
+
+public:
+    // prevent constructor by default
+    // NOLINTBEGIN
+    RtcEventRtcpPacketOutgoing& operator=(RtcEventRtcpPacketOutgoing const&);
+    RtcEventRtcpPacketOutgoing();
     // NOLINTEND
 
 public:
     // constructor thunks
     // NOLINTBEGIN
-    MCNAPI void* $ctor(::webrtc::ArrayView<uchar const> packet);
+    MCNAPI void* $constructor(::webrtc::ArrayView<uchar const> packet);
+
+#if defined(LL_PLAT_A)
+    MCNAPI void* $constructor(::webrtc::RtcEventRtcpPacketOutgoing const& other);
+#endif
     // NOLINTEND
 
 public:
     // destructor thunk
     // NOLINTBEGIN
-    MCNAPI void $dtor();
+    MCNAPI void $destructor();
     // NOLINTEND
 
 public:
@@ -55,8 +78,6 @@ public:
     MCNAPI ::webrtc::RtcEvent::Type $GetType() const;
 
     MCNAPI bool $IsConfigEvent() const;
-
-
     // NOLINTEND
 
 public:

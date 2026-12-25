@@ -3,7 +3,6 @@
 #include "mc/_HeaderOutputPredefine.h"
 
 // auto generated inclusion list
-#include "mc/deps/core/utility/optional_ref.h"
 #include "mc/world/level/block/BlockType.h"
 #include "mc/world/level/block/WoodType.h"
 
@@ -22,13 +21,10 @@ namespace BlockEvents { class BlockPlaceEvent; }
 namespace BlockEvents { class BlockPlayerInteractEvent; }
 namespace BlockEvents { class BlockQueuedTickEvent; }
 namespace BlockEvents { class BlockRedstoneUpdateEvent; }
+template <typename T0> class optional_ref;
 // clang-format on
 
 class FenceGateBlock : public ::BlockType {
-public:
-    // prevent constructor by default
-    FenceGateBlock();
-
 public:
     // virtual functions
     // NOLINTBEGIN
@@ -53,6 +49,8 @@ public:
     virtual void _addHardCodedBlockComponents(::Experiments const&) /*override*/;
 
     virtual void _onHitByActivatingAttack(::BlockSource& region, ::BlockPos const& pos, ::Actor*) const /*override*/;
+
+    virtual ~FenceGateBlock() /*override*/ = default;
     // NOLINTEND
 
 public:
@@ -62,14 +60,6 @@ public:
 
     MCNAPI void _onRedstoneUpdate(::BlockEvents::BlockRedstoneUpdateEvent& blockEvent) const;
 
-    MCNAPI void _setOpen(
-        ::BlockSource&                  region,
-        ::gsl::not_null<::Block const*> block,
-        ::BlockPos const&               pos,
-        ::Player*                       player,
-        bool                            shouldBeOpen
-    ) const;
-
     MCNAPI void onPlace(::BlockEvents::BlockPlaceEvent& eventData) const;
 
     MCNAPI void resolveIsInWall(::BlockSource& region, ::BlockPos const& pos) const;
@@ -77,6 +67,22 @@ public:
     MCNAPI void tick(::BlockEvents::BlockQueuedTickEvent& eventData) const;
 
     MCNAPI void use(::BlockEvents::BlockPlayerInteractEvent& eventData) const;
+
+#if defined(LL_PLAT_A)
+    MCNAPI void _setOpen(
+        ::BlockSource&                  region,
+        ::gsl::not_null<::Block const*> block,
+        ::BlockPos const&               pos,
+        ::Player*                       player,
+        bool                            shouldBeOpen
+    ) const;
+#endif
+    // NOLINTEND
+
+public:
+    // prevent constructor by default
+    // NOLINTBEGIN
+    FenceGateBlock();
     // NOLINTEND
 
 public:
@@ -86,12 +92,22 @@ public:
     _getShape(::BlockPos const& pos, ::Block const& block, ::AABB& bufferValue, bool isCollisionShape);
 
     MCNAPI static void _onSetupRedstoneComponent(::BlockSource& region, ::BlockPos const& pos);
+
+#if !defined(LL_PLAT_A)
+    MCNAPI static void _setOpen(
+        ::BlockSource&                  region,
+        ::gsl::not_null<::Block const*> block,
+        ::BlockPos const&               pos,
+        ::Player*                       player,
+        bool                            shouldBeOpen
+    );
+#endif
     // NOLINTEND
 
 public:
     // constructor thunks
     // NOLINTBEGIN
-    MCNAPI void* $ctor(::std::string const& nameId, int id, ::WoodType);
+    MCNAPI void* $constructor(::std::string const& nameId, int id, ::WoodType);
     // NOLINTEND
 
 public:
@@ -116,13 +132,11 @@ public:
     MCNAPI void $_addHardCodedBlockComponents(::Experiments const&);
 
     MCNAPI void $_onHitByActivatingAttack(::BlockSource& region, ::BlockPos const& pos, ::Actor*) const;
-
-
     // NOLINTEND
 
 public:
     // vftables
     // NOLINTBEGIN
-    MCAPI static void** $vftable();
+    LL_PLATVAL_CA(MCAPI, MCNAPI) static void** $vftable();
     // NOLINTEND
 };

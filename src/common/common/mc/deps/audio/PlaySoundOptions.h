@@ -11,26 +11,52 @@ struct PlaySoundOptions {
 public:
     // member variables
     // NOLINTBEGIN
-    ::ll::TypedStorage<8, 32, ::std::string>                        mName;
-    ::ll::TypedStorage<4, 12, ::Vec3>                               mPosition;
-    ::ll::TypedStorage<4, 4, float>                                 mVolume;
-    ::ll::TypedStorage<4, 4, float>                                 mPitch;
-    ::ll::TypedStorage<4, 4, int>                                   mLoopCount;
-    ::ll::TypedStorage<8, 16, ::std::optional<::ServerSoundHandle>> mServerSoundHandle;
-    ::ll::TypedStorage<1, 1, bool>                                  mBypassListenerRangeCheck;
-    ::ll::TypedStorage<4, 8, ::std::optional<float>>                mPlaybackPositionSeconds;
-    ::ll::TypedStorage<4, 4, ::SoundPriority>                       mPriority;
+    ::std::string                        mName;
+    ::Vec3                               mPosition;
+    float                                mVolume;
+    float                                mPitch;
+    int                                  mLoopCount;
+    ::std::optional<::ServerSoundHandle> mServerSoundHandle;
+    bool                                 mBypassListenerRangeCheck;
+    ::std::optional<float>               mPlaybackPositionSeconds;
+    ::SoundPriority                      mPriority;
     // NOLINTEND
 
 public:
     // member functions
     // NOLINTBEGIN
+#if !defined(LL_PLAT_A)
     MCAPI ~PlaySoundOptions();
+#endif
+    // NOLINTEND
+
+public:
+    // special member functions without symbols
+    // NOLINTBEGIN
+    PlaySoundOptions(
+        ::std::string,
+        ::Vec3,
+        float,
+        float,
+        int,
+        ::std::optional<::ServerSoundHandle>,
+        bool,
+        ::std::optional<float>,
+        ::SoundPriority
+    );
+    // NOLINTEND
+
+public:
+    // prevent constructor by default
+    // NOLINTBEGIN
+    PlaySoundOptions();
     // NOLINTEND
 
 public:
     // destructor thunk
     // NOLINTBEGIN
-    MCFOLD void $dtor();
+#if !defined(LL_PLAT_A)
+    MCFOLD void $destructor();
+#endif
     // NOLINTEND
 };

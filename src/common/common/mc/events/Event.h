@@ -3,14 +3,26 @@
 #include "mc/_HeaderOutputPredefine.h"
 
 // auto generated inclusion list
+#include "mc/deps/core/utility/NonOwnerPointer.h"
 #include "mc/platform/brstd/flat_map.h"
+#if defined(LL_PLAT_A)
+#include "mc/platform/brstd/function_ref.h"
+#endif
 
 // auto generated forward declare list
 // clang-format off
+class AppPlatform;
+#if !defined(LL_PLAT_S)
 namespace Json { class Value; }
+#endif
+#if defined(LL_PLAT_A)
+namespace Social::Events { class CompoundMeasurement; }
+#endif
 namespace Social::Events { class Measurement; }
 namespace Social::Events { class Property; }
+#if !defined(LL_PLAT_S)
 namespace cereal { struct ReflectionCtx; }
+#endif
 // clang-format on
 
 namespace Social::Events {
@@ -27,25 +39,20 @@ public:
 public:
     // member variables
     // NOLINTBEGIN
-    ::ll::UntypedStorage<4, 4>  mUnk34803d;
-    ::ll::UntypedStorage<8, 32> mUnka3e2d1;
-    ::ll::UntypedStorage<4, 4>  mUnkb6490e;
-    ::ll::UntypedStorage<4, 4>  mUnk4d8050;
-    ::ll::UntypedStorage<8, 8>  mUnked1ee5;
-    ::ll::UntypedStorage<8, 8>  mUnk406331;
-    ::ll::UntypedStorage<4, 4>  mUnk510604;
-    ::ll::UntypedStorage<8, 48> mUnkf0c7bf;
-    ::ll::UntypedStorage<8, 64> mUnk1c9391;
-    ::ll::UntypedStorage<8, 24> mUnkcc0cdb;
-    ::ll::UntypedStorage<8, 24> mUnk3c667f;
-    ::ll::UntypedStorage<8, 48> mUnkfc2d75;
-    ::ll::UntypedStorage<1, 1>  mUnkab0bd8;
+    ::ll::UntypedStorage<4, 4>                     mUnk39b0bf;
+    ::ll::UntypedStorage<8, LL_PLATVAL_CA(32, 24)> mUnkf9d008;
+    ::ll::UntypedStorage<4, 4>                     mUnk9d92bf;
+    ::ll::UntypedStorage<4, 4>                     mUnk4f1d37;
+    ::ll::UntypedStorage<8, 8>                     mUnk7ba454;
+    ::ll::UntypedStorage<8, 8>                     mUnk406331;
+    ::ll::UntypedStorage<4, 4>                     mUnk1fb9e1;
+    ::ll::UntypedStorage<8, 48>                    mUnkfa9043;
+    ::ll::UntypedStorage<8, LL_PLATVAL_CA(64, 40)> mUnkce4f30;
+    ::ll::UntypedStorage<8, 24>                    mUnk9ed39b;
+    ::ll::UntypedStorage<8, 24>                    mUnk9a040d;
+    ::ll::UntypedStorage<8, 48>                    mUnk1ab60c;
+    ::ll::UntypedStorage<1, 1>                     mUnkab0bd8;
     // NOLINTEND
-
-public:
-    // prevent constructor by default
-    Event& operator=(Event const&);
-    Event();
 
 public:
     // member functions
@@ -59,38 +66,103 @@ public:
         int                                                               eventTags
     );
 
+    MCNAPI ~Event();
+
+#if defined(LL_PLAT_A)
+    MCNAPI void _addOrUpdateCompoundMeasurement(
+        ::std::string const&                    dynamicColumnName,
+        ::Social::Events::CompoundMeasurement&& compoundMeasurement
+    );
+#endif
+
+#if !defined(LL_PLAT_A)
     MCNAPI bool _areAllPropertiesEqual(::Social::Events::Event const& other) const;
 
     MCNAPI bool _areUniquePropertiesEqual(::Social::Events::Event const& other) const;
+#endif
 
     MCNAPI void addMeasurement(::Social::Events::Measurement const& measurement);
 
     MCNAPI void addProperty(::Social::Events::Property const& property, bool isUniqueProperty);
+
+#if defined(LL_PLAT_A)
+    MCNAPI bool deserialize(::cereal::ReflectionCtx const& ctx, ::std::string const& jsonString);
+
+    MCNAPI void forEachProperty(::brstd::function_ref<void(::Social::Events::Property const&)> fn) const;
+#endif
 
     MCNAPI ::brstd::flat_map<
         ::std::string,
         ::std::vector<::Social::Events::Property>,
         ::std::less<::std::string>,
         ::std::vector<::std::string>,
-        ::std::vector<::std::vector<::Social::Events::Property>>>
-    getCompoundsAsDynamicProperties() const;
+        ::std::vector<::std::vector<::Social::Events::Property>>> getCompoundsAsDynamicProperties() const;
 
     MCNAPI ::std::optional<::std::reference_wrapper<::Social::Events::Property const>>
     getProperty(::std::string const& propertyName) const;
 
-#ifdef LL_PLAT_C
-    MCNAPI ::Json::Value measurementsAsJsonValue() const;
+#if defined(LL_PLAT_A)
+    MCNAPI uint getUserId() const;
 
+    MCNAPI bool hasEventTags(int tags) const;
+
+    MCNAPI bool hasMeasurements() const;
+#endif
+
+#if !defined(LL_PLAT_S)
+    MCNAPI ::Json::Value measurementsAsJsonValue() const;
+#endif
+
+#if defined(LL_PLAT_A)
+    MCNAPI bool operator==(::Social::Events::Event const& other) const;
+
+    MCNAPI bool passesFilter(int tagsToExclude) const;
+#endif
+
+#if !defined(LL_PLAT_S)
     MCNAPI ::Json::Value propertiesAsJsonValue() const;
 #endif
 
-    MCNAPI ~Event();
+#if defined(LL_PLAT_A)
+    MCNAPI void removeEventTags(int tags);
+
+    MCNAPI ::std::optional<::std::string> serialize(::cereal::ReflectionCtx const& ctx) const;
+#endif
+
+#if !defined(LL_PLAT_S)
+    MCNAPI ::Social::Events::Event& operator=(::Social::Events::Event const&);
+#endif
+    // NOLINTEND
+
+public:
+    // special member functions without symbols
+    // NOLINTBEGIN
+    Event(
+        uint,
+        ::std::string const&,
+        ::std::unordered_map<::std::string, ::Social::Events::Property>&&,
+        ::Bedrock::NonOwnerPointer<::AppPlatform> const&,
+        int
+    );
+    // NOLINTEND
+
+public:
+    // prevent constructor by default
+    // NOLINTBEGIN
+#if defined(LL_PLAT_S)
+    Event& operator=(Event const&);
+    Event();
+#endif
+
+#if !defined(LL_PLAT_S)
+    Event();
+#endif
     // NOLINTEND
 
 public:
     // static functions
     // NOLINTBEGIN
-#ifdef LL_PLAT_C
+#if !defined(LL_PLAT_S)
     MCNAPI static void bindType(::cereal::ReflectionCtx& ctx);
 #endif
     // NOLINTEND
@@ -98,9 +170,9 @@ public:
 public:
     // constructor thunks
     // NOLINTBEGIN
-    MCNAPI void* $ctor(::Social::Events::Event const&);
+    MCNAPI void* $constructor(::Social::Events::Event const&);
 
-    MCNAPI void* $ctor(
+    MCNAPI void* $constructor(
         uint                                                              id,
         ::std::string const&                                              eventName,
         ::std::unordered_map<::std::string, ::Social::Events::Property>&& commonProperties,
@@ -111,7 +183,7 @@ public:
 public:
     // destructor thunk
     // NOLINTBEGIN
-    MCNAPI void $dtor();
+    MCNAPI void $destructor();
     // NOLINTEND
 };
 

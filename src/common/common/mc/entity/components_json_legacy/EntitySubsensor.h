@@ -11,31 +11,52 @@ class EntitySubsensor {
 public:
     // member variables
     // NOLINTBEGIN
-    ::ll::TypedStorage<4, 8, ::Vec2>                   mRange;
-    ::ll::TypedStorage<4, 4, float>                    mYOffset;
-    ::ll::TypedStorage<1, 1, bool>                     mRequireAll;
-    ::ll::TypedStorage<4, 4, int>                      mMinimumCount;
-    ::ll::TypedStorage<4, 4, int>                      mMaximumCount;
-    ::ll::TypedStorage<8, 8, uint64>                   mCooldownInTicks;
-    ::ll::TypedStorage<8, 32, ::std::string>           mEvent;
-    ::ll::TypedStorage<8, 64, ::ActorFilterGroup>      mFilter;
-    ::ll::TypedStorage<8, 16, ::std::optional<::Tick>> mNextSensingTick;
+    ::Vec2                  mRange;
+    float                   mYOffset;
+    bool                    mRequireAll;
+    int                     mMinimumCount;
+    int                     mMaximumCount;
+    uint64                  mCooldownInTicks;
+    ::std::string           mEvent;
+    ::ActorFilterGroup      mFilter;
+    ::std::optional<::Tick> mNextSensingTick;
     // NOLINTEND
-
-public:
-    // prevent constructor by default
-    EntitySubsensor& operator=(EntitySubsensor const&);
-    EntitySubsensor();
 
 public:
     // member functions
     // NOLINTBEGIN
+#if !defined(LL_PLAT_A)
     MCNAPI EntitySubsensor(::EntitySubsensor const&);
+#endif
+
+    MCNAPI ~EntitySubsensor();
+    // NOLINTEND
+
+public:
+    // special member functions without symbols
+    // NOLINTBEGIN
+    EntitySubsensor() = default;
+    // NOLINTEND
+
+public:
+    // prevent constructor by default
+    // NOLINTBEGIN
+#if !defined(LL_PLAT_A)
+    EntitySubsensor& operator=(EntitySubsensor const&);
+#endif
     // NOLINTEND
 
 public:
     // constructor thunks
     // NOLINTBEGIN
-    MCNAPI void* $ctor(::EntitySubsensor const&);
+#if !defined(LL_PLAT_A)
+    MCNAPI void* $constructor(::EntitySubsensor const&);
+#endif
+    // NOLINTEND
+
+public:
+    // destructor thunk
+    // NOLINTBEGIN
+    MCNAPI void $destructor();
     // NOLINTEND
 };

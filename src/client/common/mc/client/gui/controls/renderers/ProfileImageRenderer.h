@@ -5,7 +5,6 @@
 // auto generated inclusion list
 #include "mc/client/gui/controls/renderers/MinecraftUICustomRenderer.h"
 #include "mc/client/gui/screens/UIBatchType.h"
-#include "mc/client/social/ProfileImageOptions.h"
 #include "mc/deps/core/threading/TaskGroup.h"
 #include "mc/deps/core/utility/pub_sub/Subscription.h"
 #include "mc/deps/minecraft_renderer/resources/ClientTexture.h"
@@ -24,19 +23,19 @@ class ProfileImageRenderer : public ::MinecraftUICustomRenderer {
 public:
     // member variables
     // NOLINTBEGIN
-    ::ll::TypedStorage<8, 104, ::Social::ProfileImageOptions>                   mProfileImageOptions;
-    ::ll::TypedStorage<8, 336, ::TaskGroup>                                     mTaskGroup;
-    ::ll::TypedStorage<8, 24, ::std::optional<::Bedrock::PubSub::Subscription>> mProfileImageChangedSubscription;
-    ::ll::TypedStorage<1, 1, bool>                                              mIsLoadingImage;
-    ::ll::TypedStorage<8, 16, ::std::shared_ptr<::mce::Image>>                  mImage;
-    ::ll::TypedStorage<8, 16, ::mce::ClientTexture>                             mTexture;
-    ::ll::TypedStorage<1, 1, bool>                                              mFetchReturnedEmpty;
+    ::ll::UntypedStorage<8, LL_PLATVAL_SC(80, 104)>  mProfileImageOptions;
+    ::TaskGroup                                      mTaskGroup;
+    ::std::optional<::Bedrock::PubSub::Subscription> mProfileImageChangedSubscription;
+    bool                                             mIsLoadingImage;
+    ::std::shared_ptr<::mce::Image>                  mImage;
+    ::mce::ClientTexture                             mTexture;
+    bool                                             mFetchReturnedEmpty;
     // NOLINTEND
 
 public:
     // virtual functions
     // NOLINTBEGIN
-    virtual ~ProfileImageRenderer() /*override*/ = default;
+    virtual ~ProfileImageRenderer() /*override*/;
 
     virtual ::std::shared_ptr<::UICustomRenderer> clone() const /*override*/;
 
@@ -59,7 +58,15 @@ public:
 public:
     // constructor thunks
     // NOLINTBEGIN
-    MCNAPI void* $ctor();
+    MCNAPI void* $constructor();
+    // NOLINTEND
+
+public:
+    // destructor thunk
+    // NOLINTBEGIN
+#if defined(LL_PLAT_A)
+    MCNAPI void $destructor();
+#endif
     // NOLINTEND
 
 public:

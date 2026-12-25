@@ -22,24 +22,49 @@ class ParticleTrackingSystem : public ::ITickingSystem {
 public:
     // member variables
     // NOLINTBEGIN
-    ::ll::TypedStorage<8, 24, ::Bedrock::NotNullNonOwnerPtr<::IClientInstance>> mClientInstance;
+    ::Bedrock::NotNullNonOwnerPtr<::IClientInstance> mClientInstance;
     // NOLINTEND
 
 public:
     // virtual functions
     // NOLINTBEGIN
     virtual void tick(::EntityRegistry& registry) /*override*/;
+
+    virtual ~ParticleTrackingSystem() /*override*/ = default;
+    // NOLINTEND
+
+public:
+    // member functions
+    // NOLINTBEGIN
+#if defined(LL_PLAT_A)
+    MCNAPI explicit ParticleTrackingSystem(::Bedrock::NotNullNonOwnerPtr<::IClientInstance> const& clientInstance);
+#endif
+    // NOLINTEND
+
+public:
+    // special member functions without symbols
+    // NOLINTBEGIN
+#if defined(LL_PLAT_C)
+    explicit ParticleTrackingSystem(::Bedrock::NotNullNonOwnerPtr<::IClientInstance> const& clientInstance);
+#endif
+    // NOLINTEND
+
+public:
+    // prevent constructor by default
+    // NOLINTBEGIN
+    ParticleTrackingSystem();
     // NOLINTEND
 
 public:
     // static functions
     // NOLINTBEGIN
+#if defined(LL_PLAT_C)
     MCNAPI static void _tickClientParticleComponent(
-        ::EntityContext& entity,
-        ::ActorComponent const&,
+        ::EntityContext&                         entity,
         ::ClientParticleInitializationComponent& clientParticleComponent,
         ::ParticleSystemEngine&                  particleSystemEngine
     );
+#endif
 
     MCNAPI static void tickClientParticleTrackingComponent(
         ::EntityContext& entity,
@@ -48,6 +73,31 @@ public:
         ::ClientParticleTerminationComponent& clientParticleTerminationComponent,
         ::ParticleSystemEngine&               particleSystemEngine
     );
+
+#if defined(LL_PLAT_A)
+    MCNAPI static void _tickClientParticleComponent(
+        ::EntityContext& entity,
+        ::ActorComponent const&,
+        ::ClientParticleInitializationComponent& clientParticleComponent,
+        ::ParticleSystemEngine&                  particleSystemEngine
+    );
+#endif
+    // NOLINTEND
+
+public:
+    // constructor thunks
+    // NOLINTBEGIN
+#if defined(LL_PLAT_A)
+    MCNAPI void* $constructor(::Bedrock::NotNullNonOwnerPtr<::IClientInstance> const& clientInstance);
+#endif
+    // NOLINTEND
+
+public:
+    // destructor thunk
+    // NOLINTBEGIN
+#if defined(LL_PLAT_A)
+    MCNAPI void $destructor();
+#endif
     // NOLINTEND
 
 public:

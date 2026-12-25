@@ -8,8 +8,10 @@
 
 // auto generated forward declare list
 // clang-format off
-struct PrimitiveShapeDataPayload;
+class Vec3;
+namespace ScriptModuleMinecraft { struct ScriptDimensionLocation; }
 namespace Scripting { struct ClassBinding; }
+struct PrimitiveShapeDataPayload;
 // clang-format on
 
 namespace ScriptModuleMinecraft {
@@ -18,9 +20,9 @@ class ScriptConePrimitive : public ::ScriptModuleMinecraft::ScriptPrimitiveShape
 public:
     // member variables
     // NOLINTBEGIN
-    ::ll::TypedStorage<4, 8, ::Vec2> mRadii;
-    ::ll::TypedStorage<4, 4, float>  mHeight;
-    ::ll::TypedStorage<4, 4, int>    mSegments;
+    ::Vec2 mRadii;
+    float  mHeight;
+    int    mSegments;
     // NOLINTEND
 
 public:
@@ -29,6 +31,46 @@ public:
     virtual void populatePacketData(::PrimitiveShapeDataPayload& packetShapeData) const /*override*/;
 
     virtual void applyUpdatedData(::PrimitiveShapeDataPayload const& existing) /*override*/;
+
+    virtual ~ScriptConePrimitive() /*override*/ = default;
+    // NOLINTEND
+
+public:
+    // member functions
+    // NOLINTBEGIN
+#if defined(LL_PLAT_A)
+    MCNAPI ScriptConePrimitive();
+
+    MCNAPI ScriptConePrimitive(
+        ::std::variant<::ScriptModuleMinecraft::ScriptDimensionLocation, ::Vec3> const& location,
+        bool                                                                            isDebugShape
+    );
+
+    MCNAPI float getHeight() const;
+
+    MCNAPI int getNumSegments() const;
+
+    MCNAPI ::Vec2 const& getRadii() const;
+
+    MCNAPI void setHeight(float h);
+
+    MCNAPI void setNumSegments(int segments);
+
+    MCNAPI void setRadii(::Vec2 const& r);
+#endif
+    // NOLINTEND
+
+public:
+    // special member functions without symbols
+    // NOLINTBEGIN
+#if !defined(LL_PLAT_A)
+    ScriptConePrimitive() = default;
+
+    ScriptConePrimitive(
+        ::std::variant<::ScriptModuleMinecraft::ScriptDimensionLocation, ::Vec3> const& location,
+        bool                                                                            isDebugShape
+    );
+#endif
     // NOLINTEND
 
 public:
@@ -38,13 +80,24 @@ public:
     // NOLINTEND
 
 public:
+    // constructor thunks
+    // NOLINTBEGIN
+#if defined(LL_PLAT_A)
+    MCNAPI void* $constructor();
+
+    MCNAPI void* $constructor(
+        ::std::variant<::ScriptModuleMinecraft::ScriptDimensionLocation, ::Vec3> const& location,
+        bool                                                                            isDebugShape
+    );
+#endif
+    // NOLINTEND
+
+public:
     // virtual function thunks
     // NOLINTBEGIN
     MCNAPI void $populatePacketData(::PrimitiveShapeDataPayload& packetShapeData) const;
 
     MCNAPI void $applyUpdatedData(::PrimitiveShapeDataPayload const& existing);
-
-
     // NOLINTEND
 
 public:

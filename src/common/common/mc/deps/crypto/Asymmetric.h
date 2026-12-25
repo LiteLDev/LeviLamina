@@ -7,11 +7,12 @@
 #include "mc/deps/crypto/asymmetric/PrivateKeySigningFormat.h"
 #include "mc/deps/crypto/asymmetric/PubKeyFormat.h"
 #include "mc/deps/crypto/asymmetric/system/ISystemInterface.h"
+#include "mc/deps/crypto/asymmetric/system/System.h"
 #include "mc/deps/crypto/hash/HashType.h"
-#include "mc/platform/Result.h"
 
 // auto generated forward declare list
 // clang-format off
+namespace Bedrock { template <typename T0, typename T1> class Result; }
 namespace Crypto::Asymmetric { struct EcPublicKeyComponents; }
 namespace Crypto::Asymmetric { struct RsaPublicKeyComponents; }
 // clang-format on
@@ -22,20 +23,14 @@ class Asymmetric : public ::Crypto::Asymmetric::ISystemInterface {
 public:
     // member variables
     // NOLINTBEGIN
-    ::ll::UntypedStorage<4, 4> mUnkc59a46;
-    ::ll::UntypedStorage<8, 8> mUnkf0d693;
+    ::ll::UntypedStorage<4, 4> mUnkd97fe1;
+    ::ll::UntypedStorage<8, 8> mUnk8a9726;
     // NOLINTEND
-
-public:
-    // prevent constructor by default
-    Asymmetric& operator=(Asymmetric const&);
-    Asymmetric(Asymmetric const&);
-    Asymmetric();
 
 public:
     // virtual functions
     // NOLINTBEGIN
-    virtual ~Asymmetric() /*override*/ = default;
+    virtual ~Asymmetric() /*override*/;
 
     virtual bool generateKeyPair(::std::string& privateKey, ::std::string& publicKey) /*override*/;
 
@@ -86,6 +81,57 @@ public:
     // NOLINTEND
 
 public:
+    // member functions
+    // NOLINTBEGIN
+#if defined(LL_PLAT_A)
+    MCNAPI explicit Asymmetric(::Crypto::Asymmetric::System system);
+
+    MCNAPI bool canComputeSecret();
+#endif
+    // NOLINTEND
+
+public:
+    // special member functions without symbols
+    // NOLINTBEGIN
+#if !defined(LL_PLAT_A)
+    explicit Asymmetric(::Crypto::Asymmetric::System system);
+#endif
+    // NOLINTEND
+
+public:
+    // prevent constructor by default
+    // NOLINTBEGIN
+    Asymmetric& operator=(Asymmetric const&);
+    Asymmetric();
+    Asymmetric(Asymmetric const&);
+    // NOLINTEND
+
+public:
+    // static functions
+    // NOLINTBEGIN
+#if defined(LL_PLAT_A)
+    MCNAPI static ::Bedrock::Result<::Crypto::Asymmetric::System>
+    inferSystemFromPublicKey(::std::string const& publicKey);
+#endif
+    // NOLINTEND
+
+public:
+    // constructor thunks
+    // NOLINTBEGIN
+#if defined(LL_PLAT_A)
+    MCNAPI void* $constructor(::Crypto::Asymmetric::System system);
+#endif
+    // NOLINTEND
+
+public:
+    // destructor thunk
+    // NOLINTBEGIN
+#if defined(LL_PLAT_A)
+    MCNAPI void $destructor();
+#endif
+    // NOLINTEND
+
+public:
     // virtual function thunks
     // NOLINTBEGIN
     MCNAPI bool $generateKeyPair(::std::string& privateKey, ::std::string& publicKey);
@@ -130,8 +176,6 @@ public:
     );
 
     MCNAPI ::std::string $computeSharedSecret(::std::string const& myPrivateKey, ::std::string const& peerPublicKey);
-
-
     // NOLINTEND
 
 public:

@@ -9,9 +9,9 @@ struct BoostItem {
 public:
     // member variables
     // NOLINTBEGIN
-    ::ll::TypedStorage<8, 16, ::ItemDescriptor> mItemDescriptor;
-    ::ll::TypedStorage<8, 16, ::ItemDescriptor> mReplacementItemDescriptor;
-    ::ll::TypedStorage<4, 4, int>               mDamageAmount;
+    ::ItemDescriptor mItemDescriptor;
+    ::ItemDescriptor mReplacementItemDescriptor;
+    int              mDamageAmount;
     // NOLINTEND
 
 public:

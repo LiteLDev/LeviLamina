@@ -8,20 +8,20 @@ struct LocStringData {
 public:
     // member variables
     // NOLINTBEGIN
-    ::ll::TypedStorage<8, 32, ::std::string>                id;
-    ::ll::TypedStorage<8, 24, ::std::vector<::std::string>> parameters;
+    ::std::string                id;
+    ::std::vector<::std::string> parameters;
     // NOLINTEND
 
 public:
     // member functions
     // NOLINTBEGIN
-    MCNAPI ~LocStringData();
+    LL_PLATVAL_SC(MCNAPI, MCAPI) ~LocStringData();
     // NOLINTEND
 
 public:
     // destructor thunk
     // NOLINTBEGIN
-    MCNAPI void $dtor();
+    LL_PLATVAL_SC(MCNAPI, MCFOLD) void $destructor();
     // NOLINTEND
 };
 

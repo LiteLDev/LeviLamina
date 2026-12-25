@@ -11,9 +11,15 @@ struct AllocatorData {
 public:
     // member variables
     // NOLINTBEGIN
-    ::ll::TypedStorage<8, 8, uint64>                          mTotalBlocks;
-    ::ll::TypedStorage<8, 8, uint64>                          mTotalCapacity;
-    ::ll::TypedStorage<8, 8, uint64>                          mTotalSize;
-    ::ll::TypedStorage<8, 8, ::std::forward_list<::MemBlock>> mBlocks;
+    uint64                          mTotalBlocks;
+    uint64                          mTotalCapacity;
+    uint64                          mTotalSize;
+    ::std::forward_list<::MemBlock> mBlocks;
+    // NOLINTEND
+
+public:
+    // special member functions without symbols
+    // NOLINTBEGIN
+    AllocatorData() = default;
     // NOLINTEND
 };

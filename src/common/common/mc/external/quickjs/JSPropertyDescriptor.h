@@ -6,15 +6,18 @@ struct JSPropertyDescriptor {
 public:
     // member variables
     // NOLINTBEGIN
-    ::ll::UntypedStorage<4, 4>  mUnk7e7f86;
-    ::ll::UntypedStorage<8, 16> mUnk635a60;
-    ::ll::UntypedStorage<8, 16> mUnk3aceb7;
-    ::ll::UntypedStorage<8, 16> mUnkf16edb;
+    ::ll::UntypedStorage<4, 4>  mUnk5b9829;
+    ::ll::UntypedStorage<8, 16> mUnkc184d8;
+    ::ll::UntypedStorage<8, 16> mUnk40fd1a;
+    ::ll::UntypedStorage<8, 16> mUnkcb4b80;
     // NOLINTEND
 
 public:
     // prevent constructor by default
+    // NOLINTBEGIN
+#if !defined(LL_PLAT_A)
     JSPropertyDescriptor& operator=(JSPropertyDescriptor const&);
-    JSPropertyDescriptor(JSPropertyDescriptor const&);
     JSPropertyDescriptor();
+#endif
+    // NOLINTEND
 };

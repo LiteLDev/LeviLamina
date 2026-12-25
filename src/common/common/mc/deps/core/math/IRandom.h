@@ -11,15 +11,17 @@ class IRandom {
 public:
     // virtual functions
     // NOLINTBEGIN
+#if !defined(LL_PLAT_A)
     virtual ~IRandom() = default;
+#endif
+
+#if defined(LL_PLAT_A)
+    virtual ~IRandom();
+#endif
 
     virtual int nextInt() = 0;
 
-#ifdef LL_PLAT_S
     virtual int nextInt(int n) = 0;
-#else // LL_PLAT_C
-    virtual int nextInt(int bound) = 0;
-#endif
 
     virtual int64 nextLong() = 0;
 
@@ -31,11 +33,7 @@ public:
 
     virtual double nextGaussianDouble() = 0;
 
-#ifdef LL_PLAT_S
     virtual void consumeCount(uint count) = 0;
-#else // LL_PLAT_C
-    virtual void consumeCount(uint rounds) = 0;
-#endif
 
     virtual ::std::unique_ptr<::IPositionalRandomFactory> forkPositional();
 
@@ -61,24 +59,30 @@ public:
     // NOLINTEND
 
 public:
+    // destructor thunk
+    // NOLINTBEGIN
+#if defined(LL_PLAT_A)
+    MCNAPI void $destructor();
+#endif
+    // NOLINTEND
+
+public:
     // virtual function thunks
     // NOLINTBEGIN
-    MCFOLD ::std::unique_ptr<::IPositionalRandomFactory> $forkPositional();
+    LL_PLATVAL_CA(MCFOLD, MCNAPI)::std::unique_ptr<::IPositionalRandomFactory> $forkPositional();
 
-    MCAPI bool $chance(int likeliness, int possibilities);
+    LL_PLATVAL_CA(MCAPI, MCNAPI) bool $chance(int likeliness, int possibilities);
 
-    MCAPI bool $chanceOneIn(int possibilities);
+    LL_PLATVAL_CA(MCAPI, MCNAPI) bool $chanceOneIn(int possibilities);
 
-    MCAPI bool $chanceAllButOneIn(int possibilities);
+    LL_PLATVAL_CA(MCAPI, MCNAPI) bool $chanceAllButOneIn(int possibilities);
 
-    MCAPI bool $chanceFloatLessThan(float probability);
+    LL_PLATVAL_CA(MCAPI, MCNAPI) bool $chanceFloatLessThan(float probability);
 
-    MCAPI bool $chanceFloatLessOrEqual(float probability);
+    LL_PLATVAL_CA(MCAPI, MCNAPI) bool $chanceFloatLessOrEqual(float probability);
 
-    MCAPI bool $chanceFloatGreaterThan(float improbability);
+    LL_PLATVAL_CA(MCAPI, MCNAPI) bool $chanceFloatGreaterThan(float improbability);
 
-    MCAPI bool $chanceFloatGreaterOrEqual(float improbability);
-
-
+    LL_PLATVAL_CA(MCAPI, MCNAPI) bool $chanceFloatGreaterOrEqual(float improbability);
     // NOLINTEND
 };

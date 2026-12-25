@@ -26,56 +26,72 @@ public:
     public:
         // member variables
         // NOLINTBEGIN
-        ::ll::UntypedStorage<8, 32> mUnk4fb15a;
-        ::ll::UntypedStorage<8, 8>  mUnk857065;
-        ::ll::UntypedStorage<8, 8>  mUnkaa14a7;
+        ::ll::UntypedStorage<8, LL_PLATVAL_CA(32, 24)> mUnkad2269;
+        ::ll::UntypedStorage<8, 8>                     mUnk857065;
+        ::ll::UntypedStorage<8, 8>                     mUnkc07394;
         // NOLINTEND
-
-    public:
-        // prevent constructor by default
-        StreamFlusher& operator=(StreamFlusher const&);
-        StreamFlusher(StreamFlusher const&);
-        StreamFlusher();
 
     public:
         // virtual functions
         // NOLINTBEGIN
-        virtual ~StreamFlusher() /*override*/ = default;
+        virtual ~StreamFlusher() /*override*/;
 
         virtual ::Core::Result _flushBuffer(void const* data, uint64 amount) /*override*/;
+        // NOLINTEND
+
+    public:
+        // special member functions without symbols
+        // NOLINTBEGIN
+        explicit StreamFlusher(::Core::Path const&);
+        // NOLINTEND
+
+    public:
+        // prevent constructor by default
+        // NOLINTBEGIN
+        StreamFlusher& operator=(StreamFlusher const&);
+        StreamFlusher();
+        StreamFlusher(StreamFlusher const&);
+        // NOLINTEND
+
+    public:
+        // destructor thunk
+        // NOLINTBEGIN
+#if defined(LL_PLAT_A)
+        MCNAPI void $destructor();
+#endif
         // NOLINTEND
 
     public:
         // virtual function thunks
         // NOLINTBEGIN
         MCNAPI ::Core::Result $_flushBuffer(void const* data, uint64 amount);
+        // NOLINTEND
 
-
+    public:
+        // vftables
+        // NOLINTBEGIN
+#if defined(LL_PLAT_A)
+        MCNAPI static void** $vftable();
+#endif
         // NOLINTEND
     };
 
 public:
     // member variables
     // NOLINTBEGIN
-    ::ll::UntypedStorage<8, 8>  mUnk7508e8;
-    ::ll::UntypedStorage<4, 4>  mUnke24b69;
-    ::ll::UntypedStorage<4, 4>  mUnk54c986;
-    ::ll::UntypedStorage<8, 32> mUnkddd2f2;
-    ::ll::UntypedStorage<8, 32> mUnkab4715;
-    ::ll::UntypedStorage<8, 8>  mUnk19bd45;
-    ::ll::UntypedStorage<8, 8>  mUnkb3fcdb;
+    ::ll::UntypedStorage<8, 8>                     mUnk33e952;
+    ::ll::UntypedStorage<4, 4>                     mUnk67764e;
+    ::ll::UntypedStorage<4, 4>                     mUnk9b8c7e;
+    ::ll::UntypedStorage<8, LL_PLATVAL_CA(32, 24)> mUnkef1455;
+    ::ll::UntypedStorage<8, LL_PLATVAL_CA(32, 24)> mUnk565663;
+    ::ll::UntypedStorage<8, 8>                     mUnk365160;
+    ::ll::UntypedStorage<8, 8>                     mUnkcaf406;
     // NOLINTEND
-
-public:
-    // prevent constructor by default
-    DebuggerDiagnosticsPublishToFile& operator=(DebuggerDiagnosticsPublishToFile const&);
-    DebuggerDiagnosticsPublishToFile(DebuggerDiagnosticsPublishToFile const&);
-    DebuggerDiagnosticsPublishToFile();
 
 public:
     // virtual functions
     // NOLINTBEGIN
-    virtual ~DebuggerDiagnosticsPublishToFile() /*override*/ = default;
+    virtual ~DebuggerDiagnosticsPublishToFile() /*override*/;
 
     virtual bool isStatPublisherEnabled() const /*override*/;
 
@@ -104,9 +120,17 @@ public:
     // NOLINTEND
 
 public:
+    // prevent constructor by default
+    // NOLINTBEGIN
+    DebuggerDiagnosticsPublishToFile& operator=(DebuggerDiagnosticsPublishToFile const&);
+    DebuggerDiagnosticsPublishToFile();
+    DebuggerDiagnosticsPublishToFile(DebuggerDiagnosticsPublishToFile const&);
+    // NOLINTEND
+
+public:
     // constructor thunks
     // NOLINTBEGIN
-    MCNAPI void* $ctor(
+    MCNAPI void* $constructor(
         ::cereal::ReflectionCtx& ctx,
         bool                     autoStart,
         ::std::optional<uint>    maxCaptureFiles,
@@ -115,13 +139,19 @@ public:
     // NOLINTEND
 
 public:
+    // destructor thunk
+    // NOLINTBEGIN
+#if defined(LL_PLAT_A)
+    MCNAPI void $destructor();
+#endif
+    // NOLINTEND
+
+public:
     // virtual function thunks
     // NOLINTBEGIN
     MCNAPI bool $isStatPublisherEnabled() const;
 
     MCNAPI void $publishStats(uint64 collectedTick, ::std::vector<::DebuggerStat> const& stats);
-
-
     // NOLINTEND
 
 public:

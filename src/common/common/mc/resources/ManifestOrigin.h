@@ -2,7 +2,7 @@
 
 #include "mc/_HeaderOutputPredefine.h"
 
-enum class ManifestOrigin : schar {
+enum class ManifestOrigin : char {
     Directory    = 0,
     Archive      = 1,
     Realms       = 2,

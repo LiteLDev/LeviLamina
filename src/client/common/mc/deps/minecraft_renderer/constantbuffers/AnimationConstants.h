@@ -17,15 +17,43 @@ class AnimationConstants : public ::mce::ConstantBufferConstantsBase {
 public:
     // member variables
     // NOLINTBEGIN
-    ::ll::TypedStorage<8, 8, ::mce::ShaderConstantMatrix4x4*> BONES;
-    ::ll::TypedStorage<8, 8, ::mce::ShaderConstantMatrix4x4*> BONE;
-    ::ll::TypedStorage<8, 8, ::mce::ConstantBufferContainer*> legacyConstantBuffer;
+    ::mce::ShaderConstantMatrix4x4* BONES;
+    ::mce::ShaderConstantMatrix4x4* BONE;
+    ::mce::ConstantBufferContainer* legacyConstantBuffer;
     // NOLINTEND
 
 public:
     // virtual functions
     // NOLINTBEGIN
     virtual void init() /*override*/;
+
+    virtual ~AnimationConstants() /*override*/ = default;
+    // NOLINTEND
+
+public:
+    // member functions
+    // NOLINTBEGIN
+#if defined(LL_PLAT_A)
+    MCNAPI AnimationConstants();
+
+    MCNAPI void getShaderConstants();
+#endif
+    // NOLINTEND
+
+public:
+    // special member functions without symbols
+    // NOLINTBEGIN
+#if defined(LL_PLAT_C)
+    AnimationConstants() = default;
+#endif
+    // NOLINTEND
+
+public:
+    // constructor thunks
+    // NOLINTBEGIN
+#if defined(LL_PLAT_A)
+    MCNAPI void* $constructor();
+#endif
     // NOLINTEND
 
 public:

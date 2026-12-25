@@ -8,29 +8,38 @@ struct IntermediateEndpointData {
 public:
     // member variables
     // NOLINTBEGIN
-    ::ll::UntypedStorage<4, 4>  mUnkf2b9fd;
-    ::ll::UntypedStorage<8, 24> mUnk6f4e54;
+    ::ll::UntypedStorage<4, 4>  mUnk430b96;
+    ::ll::UntypedStorage<8, 24> mUnkd338aa;
     // NOLINTEND
-
-public:
-    // prevent constructor by default
-    IntermediateEndpointData& operator=(IntermediateEndpointData const&);
-    IntermediateEndpointData(IntermediateEndpointData const&);
-    IntermediateEndpointData();
 
 public:
     // member functions
     // NOLINTBEGIN
-#ifdef LL_PLAT_C
+#if defined(LL_PLAT_C)
     MCNAPI ~IntermediateEndpointData();
+#endif
+    // NOLINTEND
+
+public:
+    // prevent constructor by default
+    // NOLINTBEGIN
+#if defined(LL_PLAT_S)
+    IntermediateEndpointData& operator=(IntermediateEndpointData const&);
+    IntermediateEndpointData();
+#endif
+
+#if defined(LL_PLAT_C)
+    IntermediateEndpointData& operator=(IntermediateEndpointData const&);
+    IntermediateEndpointData();
+    IntermediateEndpointData(IntermediateEndpointData const&);
 #endif
     // NOLINTEND
 
 public:
     // destructor thunk
     // NOLINTBEGIN
-#ifdef LL_PLAT_C
-    MCNAPI void $dtor();
+#if defined(LL_PLAT_C)
+    MCNAPI void $destructor();
 #endif
     // NOLINTEND
 };

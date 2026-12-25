@@ -8,10 +8,10 @@
 // auto generated forward declare list
 // clang-format off
 class WorldTemplateCollectionView;
-struct PackIdVersion;
-struct WorldTemplateInfo;
 namespace Bedrock::PubSub { class Subscription; }
 namespace mce { class UUID; }
+struct PackIdVersion;
+struct WorldTemplateInfo;
 // clang-format on
 
 class IWorldTemplateManager : public ::Bedrock::EnableNonOwnerReferences {

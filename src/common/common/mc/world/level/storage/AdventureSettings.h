@@ -6,10 +6,36 @@ struct AdventureSettings {
 public:
     // member variables
     // NOLINTBEGIN
-    ::ll::TypedStorage<1, 1, bool> noPvM;
-    ::ll::TypedStorage<1, 1, bool> noMvP;
-    ::ll::TypedStorage<1, 1, bool> immutableWorld;
-    ::ll::TypedStorage<1, 1, bool> showNameTags;
-    ::ll::TypedStorage<1, 1, bool> autoJump;
+    bool noPvM;
+    bool noMvP;
+    bool immutableWorld;
+    bool showNameTags;
+    bool autoJump;
+    // NOLINTEND
+
+public:
+    // member functions
+    // NOLINTBEGIN
+#if defined(LL_PLAT_A)
+    MCNAPI AdventureSettings();
+
+    MCNAPI bool operator==(::AdventureSettings const& compareValue) const;
+#endif
+    // NOLINTEND
+
+public:
+    // special member functions without symbols
+    // NOLINTBEGIN
+#if !defined(LL_PLAT_A)
+    AdventureSettings() = default;
+#endif
+    // NOLINTEND
+
+public:
+    // constructor thunks
+    // NOLINTBEGIN
+#if defined(LL_PLAT_A)
+    MCNAPI void* $constructor();
+#endif
     // NOLINTEND
 };

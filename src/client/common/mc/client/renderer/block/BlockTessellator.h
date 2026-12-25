@@ -7,12 +7,12 @@
 #include "mc/client/renderer/block/BlockTessellatorBlockInWorld.h"
 #include "mc/client/renderer/block/BlockTessellatorCache.h"
 #include "mc/client/renderer/block/block_geo_type/GeoTypeResolver.h"
+#if defined(LL_PLAT_A)
+#include "mc/client/renderer/block/block_geometry/Axis.h"
+#endif
 #include "mc/client/renderer/block/block_tessellator_custom_extra_data/Map.h"
 #include "mc/client/renderer/texture/TextureUVCoordinateSet.h"
-#include "mc/client/world/level/biome/BiomeTintCache.h"
 #include "mc/deps/core/math/Color.h"
-#include "mc/deps/core/utility/buffer_span.h"
-#include "mc/deps/minecraft_renderer/framebuilder/FrameLightingModelCapabilities.h"
 #include "mc/deps/minecraft_renderer/renderer/MaterialPtr.h"
 #include "mc/legacy/facing/Rotation.h"
 #include "mc/world/Direction.h"
@@ -26,6 +26,9 @@
 
 // auto generated forward declare list
 // clang-format off
+#if defined(LL_PLAT_A)
+class BiomeTintCache;
+#endif
 class Block;
 class BlockGraphics;
 class BlockOccluder;
@@ -38,10 +41,15 @@ class ScreenContext;
 class Tessellator;
 class Vec2;
 class Vec3;
-struct AirAndSimpleBlockBits;
-struct OffscreenCaptureDescription;
 namespace mce { class Mesh; }
 namespace mce { class TexturePtr; }
+#if defined(LL_PLAT_A)
+namespace mce { struct Radian; }
+namespace mce::framebuilder { struct FrameLightingModelCapabilities; }
+#endif
+struct AirAndSimpleBlockBits;
+struct OffscreenCaptureDescription;
+template <typename T0> class buffer_span;
 // clang-format on
 
 class BlockTessellator {
@@ -53,20 +61,20 @@ public:
     // clang-format on
 
     // BlockTessellator inner types define
-    enum class CrossTextureWidth : uchar {
-        Normal = 0,
-        Wide   = 1,
-    };
-
-    enum class CrossTextureReverseSideMapping : uchar {
-        Mirrored = 0,
-        Normal   = 1,
-    };
-
     enum class BambooFenceSlatPieceType : int {
         LeftSidePiece  = 0,
         CenterPiece    = 1,
         RightSidePiece = 2,
+    };
+
+    enum class CrossTextureReverseSideMapping : bool {
+        Mirrored = 0,
+        Normal   = 1,
+    };
+
+    enum class CrossTextureWidth : bool {
+        Normal = 0,
+        Wide   = 1,
     };
 
     enum class FenceGatePieceType : int {
@@ -82,10 +90,10 @@ public:
     public:
         // member variables
         // NOLINTBEGIN
-        ::ll::TypedStorage<8, 8, ::BlockType const*> mFire;
-        ::ll::TypedStorage<8, 8, ::Block const*>     mRedstoneTorch;
-        ::ll::TypedStorage<8, 8, ::Block const*>     mUnlitRedstoneTorch;
-        ::ll::TypedStorage<8, 8, ::Block const*>     mObsidian;
+        ::BlockType const* mFire;
+        ::Block const*     mRedstoneTorch;
+        ::Block const*     mUnlitRedstoneTorch;
+        ::Block const*     mObsidian;
         // NOLINTEND
     };
 
@@ -93,73 +101,72 @@ public:
     public:
         // member variables
         // NOLINTBEGIN
-        ::ll::TypedStorage<2, 2, ushort> pbrTextureDataHandle;
-        ::ll::TypedStorage<4, 4, float>  u0;
-        ::ll::TypedStorage<4, 4, float>  u1;
-        ::ll::TypedStorage<4, 4, float>  v0;
-        ::ll::TypedStorage<4, 4, float>  v1;
+        ushort pbrTextureDataHandle;
+        float  u0;
+        float  u1;
+        float  v0;
+        float  v1;
         // NOLINTEND
     };
 
 public:
     // member variables
     // NOLINTBEGIN
-    ::ll::TypedStorage<1, 1, bool>                                                mRenderingExtra;
-    ::ll::TypedStorage<1, 1, bool>                                                mUseNormals;
-    ::ll::TypedStorage<1, 1, bool>                                                mTextureShiftEnabled;
-    ::ll::TypedStorage<8, 8, ::BlockSource*>                                      mRegion;
-    ::ll::TypedStorage<4, 8, ::mce::framebuilder::FrameLightingModelCapabilities> mLightingModelCapabilities;
-    ::ll::TypedStorage<8, 96, ::TextureUVCoordinateSet>                           mFixedTexture;
-    ::ll::TypedStorage<1, 1, bool>                                                mSupportsNewVertexFormat;
-    ::ll::TypedStorage<1, 1, bool>                                                mUseFixedTexture;
-    ::ll::TypedStorage<1, 1, bool>                                                mUseOccluder;
-    ::ll::TypedStorage<1, 1, bool>                                                _tmpUseRegion;
-    ::ll::TypedStorage<1, 1, bool>                                                mXFlipTexture;
-    ::ll::TypedStorage<4, 4, int>                                                 mRenderingLayer;
-    ::ll::TypedStorage<1, 1, bool>                                                mRenderingGUI;
-    ::ll::TypedStorage<1, 1, bool>                                                mVersionPreTrailsAndTales;
-    ::ll::TypedStorage<1, 1, bool>                                                mUseFixedColor;
-    ::ll::TypedStorage<4, 96, ::std::array<::mce::Color, 6>>                      mFixedColors;
-    ::ll::TypedStorage<1, 1, bool>                                                mApplyAmbientOcclusion;
-    ::ll::TypedStorage<4, 4, ::BakedBlockLightType>                               mBakedLighting;
-    ::ll::TypedStorage<1, 1, bool>                                                mForExport;
-    ::ll::TypedStorage<1, 1, bool>                                                mUseCachedCalculation;
-    ::ll::TypedStorage<4, 128, ::mce::Color[8]>                                   mAoColors;
-    ::ll::TypedStorage<1, 8, ::BrightnessPair[4]>                                 mTc;
-    ::ll::TypedStorage<1, 6, ::std::array<::Flip, 6>>                             mFlipFace;
-    ::ll::TypedStorage<4, 120, ::std::array<::BlockTessellator::UVOverride, 6>>   mTextureOverride;
-    ::ll::TypedStorage<8, 1000, ::Block const* [125]>                             mAmbientOcclusionCacheBlocks;
-    ::ll::TypedStorage<8, 16, ::mce::MaterialPtr>                                 mItemMat;
-    ::ll::TypedStorage<4, 24, ::AABB>                                             mCurrentShapeBB;
-    ::ll::TypedStorage<1, 1, bool>                                                mCurrentShapeSet;
-    ::ll::TypedStorage<8, 8, ::Block const*>                                      mCurrentShapeBlock;
-    ::ll::TypedStorage<4, 12, ::BlockPos>                                         mCurrentShapeBlockPos;
-    ::ll::TypedStorage<4, 4, float>                                               mCurrentScale;
-    ::ll::TypedStorage<8, 64, ::std::unordered_map<uint, ::mce::Mesh>>            mBlockMeshes;
-    ::ll::TypedStorage<8, 64, ::std::unordered_map<::BlockTessellatorBlockInWorld, ::mce::Mesh>> mInWorldBlockMeshes;
-    ::ll::TypedStorage<8, 272032, ::BlockTessellatorCache>                                       mBlockCache;
-    ::ll::TypedStorage<8, 64, ::std::function<::Block const&(::BlockPos const&)>>                mCachedGetBlock;
-    ::ll::TypedStorage<8, 19288, ::BiomeTintCache>                                               mBiomeWeights;
-    ::ll::TypedStorage<4, 20, ::std::optional<::mce::Color>>                                     mColorOverride;
-    ::ll::TypedStorage<1, 1, bool>                                                               mForceOpaque;
-    ::ll::TypedStorage<8, 128, ::BlockTessellatorCustomExtraData::Map>                           mBlockExtraDataMap;
-    ::ll::TypedStorage<8, 32, ::BlockTessellator::LocalRegistry>                                 mLocalRegistry;
-    ::ll::TypedStorage<8, 64, ::BlockGeoType::GeoTypeResolver>                                   mGeoTypeResolver;
+    bool                                                              mRenderingExtra;
+    bool                                                              mUseNormals;
+    bool                                                              mTextureShiftEnabled;
+    ::BlockSource*                                                    mRegion;
+    ::ll::UntypedStorage<4, 8>                                        mLightingModelCapabilities;
+    ::TextureUVCoordinateSet                                          mFixedTexture;
+    bool                                                              mSupportsNewVertexFormat;
+    bool                                                              mUseFixedTexture;
+    bool                                                              mUseOccluder;
+    bool                                                              _tmpUseRegion;
+    bool                                                              mXFlipTexture;
+    int                                                               mRenderingLayer;
+    bool                                                              mRenderingGUI;
+    bool                                                              mVersionPreTrailsAndTales;
+    bool                                                              mUseFixedColor;
+    ::std::array<::mce::Color, 6>                                     mFixedColors;
+    bool                                                              mApplyAmbientOcclusion;
+    ::BakedBlockLightType                                             mBakedLighting;
+    bool                                                              mForExport;
+    bool                                                              mUseCachedCalculation;
+    ::mce::Color                                                      mAoColors[8];
+    ::BrightnessPair                                                  mTc[4];
+    ::std::array<::Flip, 6>                                           mFlipFace;
+    ::std::array<::BlockTessellator::UVOverride, 6>                   mTextureOverride;
+    ::Block const*                                                    mAmbientOcclusionCacheBlocks[125];
+    ::mce::MaterialPtr                                                mItemMat;
+    ::AABB                                                            mCurrentShapeBB;
+    bool                                                              mCurrentShapeSet;
+    ::Block const*                                                    mCurrentShapeBlock;
+    ::BlockPos                                                        mCurrentShapeBlockPos;
+    float                                                             mCurrentScale;
+    ::std::unordered_map<uint, ::mce::Mesh>                           mBlockMeshes;
+    ::std::unordered_map<::BlockTessellatorBlockInWorld, ::mce::Mesh> mInWorldBlockMeshes;
+    ::BlockTessellatorCache                                           mBlockCache;
+    ::std::function<::Block const&(::BlockPos const&)>                mCachedGetBlock;
+    ::ll::UntypedStorage<8, 19288>                                    mBiomeWeights;
+    ::std::optional<::mce::Color>                                     mColorOverride;
+    bool                                                              mForceOpaque;
+    ::BlockTessellatorCustomExtraData::Map                            mBlockExtraDataMap;
+    ::BlockTessellator::LocalRegistry                                 mLocalRegistry;
+    ::BlockGeoType::GeoTypeResolver                                   mGeoTypeResolver;
     // NOLINTEND
-
-public:
-    // prevent constructor by default
-    BlockTessellator();
 
 public:
     // member functions
     // NOLINTBEGIN
-    MCAPI explicit BlockTessellator(::BlockSource* level);
+    LL_PLATVAL_SC(MCNAPI, MCAPI) explicit BlockTessellator(::BlockSource* level);
 
-    MCAPI void _flipAllFaces(::Facing::Rotation rotation);
+    LL_PLATVAL_SC(MCNAPI, MCAPI) ~BlockTessellator();
+
+    LL_PLATVAL_SC(MCNAPI, MCAPI) void _flipAllFaces(::Facing::Rotation rotation);
 
     MCNAPI float _getLiquidOwnHeight(::BlockPos const& pos, ::Material const& material);
 
+#if defined(LL_PLAT_C)
     MCNAPI ::TextureUVCoordinateSet const& _getTexture(
         ::BlockPos const&      pos,
         ::Block const&         block,
@@ -167,10 +174,20 @@ public:
         int                    forcedVariant,
         ::BlockGraphics const* graphicsHint
     ) const;
+#endif
 
     MCNAPI void _modifyCurrentShapeAccordingToAttachmentDirection(::Direction::Type attachmentDir);
 
     MCNAPI void _preparePolyCross(::Tessellator& tessellator, ::BlockPos const& p, ::Block const& block);
+
+#if defined(LL_PLAT_A)
+    MCNAPI void _rotateVertsAroundPoint(
+        ::std::array<::Vec3, 4>& vertices,
+        ::Vec3 const&            rotationPoint,
+        ::BlockGeometry::Axis    axis,
+        ::mce::Radian            angle
+    );
+#endif
 
     MCNAPI void _setBambooFencePostTexture(::TextureUVCoordinateSet const& bambooFenceTex);
 
@@ -199,6 +216,19 @@ public:
         uchar             facing
     );
 
+#if defined(LL_PLAT_C)
+    MCNAPI bool _tessellateBlockInWorldFlat(
+        ::Tessellator&      tessellator,
+        ::Block const&      block,
+        ::BlockPos const&   pos,
+        ::mce::Color const& base,
+        ::BlockOccluder*    occluder,
+        ::std::bitset<6>    faces,
+        int                 forcedVariant
+    );
+#endif
+
+#if defined(LL_PLAT_A)
     MCNAPI bool _tessellateBlockInWorldFlat(
         ::Tessellator&         tessellator,
         ::Block const&         block,
@@ -208,7 +238,21 @@ public:
         ::std::bitset<6> const faces,
         int                    forcedVariant
     );
+#endif
 
+#if defined(LL_PLAT_C)
+    MCNAPI bool _tessellateBlockInWorldWithAmbienceOcclusion(
+        ::Tessellator&      tessellator,
+        ::Block const&      block,
+        ::BlockPos          p,
+        ::mce::Color const& base,
+        ::BlockOccluder*    occluder,
+        ::std::bitset<6>    faces,
+        int                 forcedVariant
+    );
+#endif
+
+#if defined(LL_PLAT_A)
     MCNAPI bool _tessellateBlockInWorldWithAmbienceOcclusion(
         ::Tessellator&         tessellator,
         ::Block const&         block,
@@ -218,6 +262,7 @@ public:
         ::std::bitset<6> const faces,
         int                    forcedVariant
     );
+#endif
 
     MCNAPI void _tessellateCalibratedSculkSensorAmethystCrystalInWorld(
         ::Tessellator&    tessellator,
@@ -258,11 +303,23 @@ public:
     MCNAPI void
     _trySetFenceGateTexture(::Block const& block, ::BlockPos const& p, ::BlockTessellator::FenceGatePieceType type);
 
-    MCAPI void appendTessellatedBlock(::Tessellator& tessellator, ::Block const& block);
+    LL_PLATVAL_SC(MCNAPI, MCAPI) void appendTessellatedBlock(::Tessellator& tessellator, ::Block const& block);
+
+#if defined(LL_PLAT_A)
+    MCNAPI void buildBiomeWeights(::BlockPos const& pointPos);
+#endif
 
     MCNAPI void clearBlockCache();
 
-    MCAPI ::AABB const& getCurrentShape();
+#if defined(LL_PLAT_A)
+    MCNAPI ::BiomeTintCache& getBiomeTintCache();
+#endif
+
+    LL_PLATVAL_SC(MCNAPI, MCAPI)::AABB const& getCurrentShape();
+
+#if defined(LL_PLAT_A)
+    MCNAPI ::BrightnessPair getLightColor(::BlockPos const& pos);
+#endif
 
     MCNAPI ::mce::Mesh& getMeshForBlock(::Tessellator& tessellator, ::Block const& block);
 
@@ -277,11 +334,16 @@ public:
         ::LightTexture const& lightTexture
     );
 
+#if defined(LL_PLAT_A)
+    MCNAPI ::BlockSource& getRegion() const;
+#endif
+
     MCNAPI float getWaterHeight(::BlockPos const& pos, ::Material const& material, ::BlockPos const& originalBlockPos);
 
     MCNAPI void moveCurrentShape(::Vec3 const& offset);
 
-    MCAPI void renderGuiBlock(
+    LL_PLATVAL_SC(MCNAPI, MCAPI)
+    void renderGuiBlock(
         ::ScreenContext&                     screenContext,
         ::Block const&                       block,
         ::BlockGraphics const&               blockGraphics,
@@ -299,7 +361,24 @@ public:
 
     MCNAPI bool rotateCommandBlockFaces(::Block const& block);
 
-    MCAPI void setRegion(::BlockSource& region);
+#if defined(LL_PLAT_A)
+    MCNAPI void setBakedLighting(::BakedBlockLightType type);
+
+    MCNAPI void setBlockExtraDataMap(::BlockTessellatorCustomExtraData::Map map);
+
+    MCNAPI void setForceOpaque(bool forceOpaque);
+
+    MCNAPI void
+    setLightingModelCapabilities(::mce::framebuilder::FrameLightingModelCapabilities const& lightingModelCapabilities);
+#endif
+
+    LL_PLATVAL_SC(MCNAPI, MCAPI) void setRegion(::BlockSource& region);
+
+#if defined(LL_PLAT_A)
+    MCNAPI void setRenderLayer(int layer);
+
+    MCNAPI void setTextureShiftsEnabled(bool enabled);
+#endif
 
     MCNAPI void tessellateAll(
         ::Tessellator&                  tessellator,
@@ -344,6 +423,19 @@ public:
         bool              forFlowerPot
     );
 
+#if defined(LL_PLAT_C)
+    MCNAPI void tessellateBambooStemInWorld(
+        ::Tessellator&         tessellator,
+        ::Block const&         block,
+        ::BlockPos const&      pos,
+        ::BlockGraphics const& blockGraphics,
+        float                  diameter,
+        float                  sideVariantOffset,
+        float                  verticalPortion
+    );
+#endif
+
+#if defined(LL_PLAT_A)
     MCNAPI void tessellateBambooStemInWorld(
         ::Tessellator&         tessellator,
         ::Block const&         block,
@@ -353,11 +445,23 @@ public:
         float const            sideVariantOffset,
         float const            verticalPortion
     );
+#endif
 
     MCNAPI bool tessellateBeaconInWorld(::Tessellator& tessellator, ::Block const& block, ::BlockPos const& pos);
 
     MCNAPI bool tessellateBellBlockInWorld(::Tessellator& tessellator, ::Block const& block, ::BlockPos const& pos);
 
+#if defined(LL_PLAT_C)
+    MCNAPI void tessellateBellBlockStandingLegInWorld(
+        ::Tessellator&         tessellator,
+        ::Block const&         block,
+        ::BlockPos const&      pos,
+        ::BlockGraphics const& blockGraphics,
+        bool                   rotate
+    );
+#endif
+
+#if defined(LL_PLAT_A)
     MCNAPI void tessellateBellBlockStandingLegInWorld(
         ::Tessellator&         tessellator,
         ::Block const&         block,
@@ -365,21 +469,35 @@ public:
         ::BlockGraphics const& blockGraphics,
         bool const             rotate
     );
+#endif
 
     MCNAPI bool
     tessellateBigDripleafBlockInWorld(::Tessellator& tessellator, ::Block const& block, ::BlockPos const& p);
 
+#if defined(LL_PLAT_C)
     MCAPI bool tessellateBlockInWorld(
+        ::Tessellator&                 tessellator,
+        ::Block const&                 block,
+        ::BlockPos const&              pos,
+        ::std::bitset<6>               faces,
+        ::AirAndSimpleBlockBits const* airAndSimpleBlocks
+    );
+#endif
+
+#if defined(LL_PLAT_A)
+    MCNAPI bool tessellateBlockInWorld(
         ::Tessellator&                 tessellator,
         ::Block const&                 block,
         ::BlockPos const&              pos,
         ::std::bitset<6> const         faces,
         ::AirAndSimpleBlockBits const* airAndSimpleBlocks
     );
+#endif
 
     MCNAPI bool tessellateBrewingStandInWorld(::Tessellator& tessellator, ::Block const& block, ::BlockPos const& pos);
 
-    MCAPI bool tessellateBubbleColumnInWorld(::Tessellator& tessellator, ::Block const& block, ::BlockPos const& pos);
+    LL_PLATVAL_SC(MCNAPI, MCAPI)
+    bool tessellateBubbleColumnInWorld(::Tessellator& tessellator, ::Block const& block, ::BlockPos const& pos);
 
     MCNAPI bool tessellateCactusInWorld(::Tessellator& tessellator, ::Block const& block, ::BlockPos const& p);
 
@@ -421,22 +539,36 @@ public:
     MCNAPI bool
     tessellateComposterBlockInWorld(::Tessellator& tessellator, ::Block const& block, ::BlockPos const& pos);
 
+#if defined(LL_PLAT_C)
     MCNAPI void tessellateCompoundCreatorFace(
         ::Tessellator&                  tessellator,
-        ::Block const&                  block,
         ::Vec3 const&                   p,
         ::TextureUVCoordinateSet const& tex,
         ::Vec2                          uv0,
         ::Vec2                          uv1,
-        int const                       face,
+        int                             face,
         bool                            inward,
         ::Matrix*                       mat
     );
+#endif
 
     MCNAPI bool tessellateCoralFanHangInWorld(::Tessellator& tessellator, ::Block const& block, ::BlockPos const& pos);
 
     MCNAPI bool tessellateCoralFanInWorld(::Tessellator& tessellator, ::Block const& block, ::BlockPos const& pos);
 
+#if defined(LL_PLAT_C)
+    MCNAPI bool tessellateCrossInWorld(
+        ::Tessellator&                                     tessellator,
+        ::Block const&                                     block,
+        ::BlockPos const&                                  p,
+        bool                                               forceDoubleSide,
+        ::BlockTessellator::CrossTextureReverseSideMapping reverseSideMapping,
+        float                                              scale,
+        ::BlockTessellator::CrossTextureWidth              width
+    );
+#endif
+
+#if defined(LL_PLAT_A)
     MCNAPI bool tessellateCrossInWorld(
         ::Tessellator&                                     tessellator,
         ::Block const&                                     block,
@@ -446,8 +578,24 @@ public:
         float                                              scale,
         ::BlockTessellator::CrossTextureWidth              width
     );
+#endif
 
+#if defined(LL_PLAT_C)
     MCAPI void tessellateCrossTexture(
+        ::Tessellator&                                     tessellator,
+        ::TextureUVCoordinateSet const&                    tex1,
+        ::TextureUVCoordinateSet const&                    tex2,
+        ::Vec3 const&                                      pos,
+        ::Block const&                                     block,
+        float                                              scale,
+        ::BlockTessellator::CrossTextureWidth              width,
+        ::BlockTessellator::CrossTextureReverseSideMapping reverseSideMapping,
+        bool                                               forceDoubleSided
+    );
+#endif
+
+#if defined(LL_PLAT_A)
+    MCNAPI void tessellateCrossTexture(
         ::Tessellator&                                     tessellator,
         ::TextureUVCoordinateSet const&                    tex1,
         ::TextureUVCoordinateSet const&                    tex2,
@@ -458,7 +606,23 @@ public:
         ::BlockTessellator::CrossTextureReverseSideMapping reverseSideMapping,
         bool const                                         forceDoubleSided
     );
+#endif
 
+#if defined(LL_PLAT_C)
+    MCNAPI void tessellateCrossTextureUp(
+        ::Tessellator&                                     tessellator,
+        ::TextureUVCoordinateSet const&                    tex1,
+        ::TextureUVCoordinateSet const&                    tex2,
+        ::Vec3 const&                                      pos,
+        bool                                               renderBothSides,
+        ::Block const&                                     block,
+        float                                              scale,
+        ::BlockTessellator::CrossTextureWidth              width,
+        ::BlockTessellator::CrossTextureReverseSideMapping reverseSideMapping
+    );
+#endif
+
+#if defined(LL_PLAT_A)
     MCNAPI void tessellateCrossTextureUp(
         ::Tessellator&                                     tessellator,
         ::TextureUVCoordinateSet const&                    tex1,
@@ -470,6 +634,7 @@ public:
         ::BlockTessellator::CrossTextureWidth              width,
         ::BlockTessellator::CrossTextureReverseSideMapping reverseSideMapping
     );
+#endif
 
     MCNAPI bool tessellateCrystalCluster(::Tessellator& tessellator, ::Block const& block, ::BlockPos const& p);
 
@@ -477,6 +642,21 @@ public:
 
     MCNAPI bool tessellateDoorInWorld(::Tessellator& tessellator, ::Block const& block, ::BlockPos const& p);
 
+#if defined(LL_PLAT_C)
+    MCNAPI bool tessellateDoublePlantInWorld(
+        ::Tessellator&                                     tessellator,
+        ::Block const&                                     block,
+        ::BlockShape                                       blockShape,
+        ::BlockPos const&                                  p,
+        bool                                               forceDoubleSided,
+        ::Vec3                                             offset,
+        bool                                               applyAmbientOcclusion,
+        ::BlockTessellator::CrossTextureReverseSideMapping reverseSideMapping,
+        ::BlockTessellator::CrossTextureWidth              width
+    );
+#endif
+
+#if defined(LL_PLAT_A)
     MCNAPI bool tessellateDoublePlantInWorld(
         ::Tessellator&                                     tessellator,
         ::Block const&                                     block,
@@ -488,12 +668,22 @@ public:
         ::BlockTessellator::CrossTextureReverseSideMapping reverseSideMapping,
         ::BlockTessellator::CrossTextureWidth              width
     );
+#endif
 
-    MCAPI bool tessellateDoubleThinFenceInWorld(
+    LL_PLATVAL_SC(MCNAPI, MCAPI)
+    bool tessellateDoubleThinFenceInWorld(
         ::Tessellator&    tessellator,
         ::Block const&    block,
         ::BlockPos const& p,
         bool              singleSide
+    );
+
+    MCNAPI bool tessellateDragonEgg(
+        ::Tessellator&    tessellator,
+        ::Block const&    block,
+        ::BlockPos const& pos,
+        bool              render,
+        int               allowedFaces
     );
 
     MCNAPI bool
@@ -504,14 +694,13 @@ public:
 
     MCNAPI bool tessellateDustInWorld(::Tessellator& tessellator, ::Block const& b, ::BlockPos const& p);
 
-    MCAPI void tessellateEast(
+    LL_PLATVAL_SC(MCNAPI, MCAPI)
+    void tessellateEast(
         ::Tessellator&                  tessellator,
         ::Block const&                  block,
         ::Vec3 const&                   p,
         ::TextureUVCoordinateSet const& intex
     );
-
-    MCNAPI bool tessellateEndGatewayInWorld(::Tessellator& tessellator, ::Block const& block, ::BlockPos const& pos);
 
     MCNAPI bool
     tessellateEndPortalFrameInWorld(::Tessellator& tessellator, ::Block const& block, ::BlockPos const& pos);
@@ -528,20 +717,37 @@ public:
 
     MCNAPI bool tessellateEyeblossomInWorld(::Tessellator& tessellator, ::Block const& block, ::BlockPos const& p);
 
-    MCAPI void tessellateFaceDown(
+    LL_PLATVAL_SC(MCNAPI, MCAPI)
+    void tessellateFaceDown(
         ::Tessellator&                  tessellator,
         ::Block const&                  block,
         ::Vec3 const&                   p,
         ::TextureUVCoordinateSet const& intex
     );
 
-    MCAPI void tessellateFaceUp(
+    LL_PLATVAL_SC(MCNAPI, MCAPI)
+    void tessellateFaceUp(
         ::Tessellator&                  tessellator,
         ::Block const&                  block,
         ::Vec3 const&                   p,
         ::TextureUVCoordinateSet const& intex
     );
 
+#if defined(LL_PLAT_C)
+    MCNAPI void tessellateFaceWithUVs(
+        ::Tessellator&                  tessellator,
+        ::Block const&                  block,
+        ::Vec3 const&                   p,
+        ::TextureUVCoordinateSet const& tex,
+        float                           u0,
+        float                           v0,
+        float                           u1,
+        float                           v1,
+        int                             face
+    );
+#endif
+
+#if defined(LL_PLAT_A)
     MCNAPI void tessellateFaceWithUVs(
         ::Tessellator&                  tessellator,
         ::Block const&                  block,
@@ -553,6 +759,7 @@ public:
         float const                     v1,
         int const                       face
     );
+#endif
 
     MCNAPI bool tessellateFacingBlockInWorld(::Tessellator& tessellator, ::Block const& block, ::BlockPos const& pos);
 
@@ -594,9 +801,34 @@ public:
     MCNAPI bool
     tessellateHopperInWorld(::Tessellator& tessellator, ::Block const& block, ::BlockPos const& pos, bool render);
 
-    MCAPI bool
-    tessellateInWorld(::Tessellator& tessellator, ::Block const& block, ::BlockPos const& pos, bool useCalcWithCache);
+    LL_PLATVAL_SC(MCNAPI, MCAPI)
+    bool tessellateInWorld(
+        ::Tessellator&    tessellator,
+        ::Block const&    block,
+        ::BlockPos const& pos,
+        bool              useCalcWithCache
+    );
 
+#if defined(LL_PLAT_A)
+    MCNAPI void tessellateInWorld(
+        ::Tessellator&                  tessellator,
+        ::Block const&                  block,
+        ::BlockPos const&               pos,
+        ::TextureUVCoordinateSet const& fixedTexture
+    );
+#endif
+
+#if defined(LL_PLAT_C)
+    MCNAPI bool tessellateIndividualCandleInWorld(
+        ::Tessellator& tessellator,
+        ::Block const& block,
+        ::Vec3 const&  p,
+        float          height,
+        ::Vec3         offset
+    );
+#endif
+
+#if defined(LL_PLAT_A)
     MCNAPI bool tessellateIndividualCandleInWorld(
         ::Tessellator& tessellator,
         ::Block const& block,
@@ -604,7 +836,19 @@ public:
         float const    height,
         ::Vec3 const   offset
     );
+#endif
 
+#if defined(LL_PLAT_C)
+    MCNAPI bool tessellateIndividualSeaPickleInWorld(
+        ::Tessellator& tessellator,
+        ::Block const& block,
+        ::Vec3 const&  p,
+        double         height,
+        ::Vec3         offset
+    );
+#endif
+
+#if defined(LL_PLAT_A)
     MCNAPI bool tessellateIndividualSeaPickleInWorld(
         ::Tessellator& tessellator,
         ::Block const& block,
@@ -612,7 +856,20 @@ public:
         double const   height,
         ::Vec3 const   offset
     );
+#endif
 
+#if defined(LL_PLAT_C)
+    MCNAPI bool tessellateIndividualTurtleEggInWorld(
+        ::Tessellator& tessellator,
+        ::Block const& block,
+        ::Vec3 const&  p,
+        ::Vec3         from,
+        ::Vec3         to,
+        int            eggNum
+    );
+#endif
+
+#if defined(LL_PLAT_A)
     MCNAPI bool tessellateIndividualTurtleEggInWorld(
         ::Tessellator& tessellator,
         ::Block const& block,
@@ -621,13 +878,25 @@ public:
         ::Vec3 const   to,
         int const      eggNum
     );
+#endif
 
+#if defined(LL_PLAT_C)
+    MCNAPI bool tessellateItemFrameInWorld(
+        ::Tessellator&    tessellator,
+        ::Block const&    block,
+        ::BlockPos const& pos,
+        bool              ignoreLighting
+    );
+#endif
+
+#if defined(LL_PLAT_A)
     MCNAPI bool tessellateItemFrameInWorld(
         ::Tessellator&    tessellator,
         ::Block const&    block,
         ::BlockPos const& pos,
         bool const        ignoreLighting
     );
+#endif
 
     MCNAPI bool tessellateKelpInWorld(::Tessellator& tessellator, ::Block const& block, ::BlockPos const& p);
 
@@ -662,7 +931,8 @@ public:
 
     MCNAPI bool tessellateMultiFaceBlockInWorld(::Tessellator& tessellator, ::Block const& block, ::BlockPos const& p);
 
-    MCAPI void tessellateNorth(
+    LL_PLATVAL_SC(MCNAPI, MCAPI)
+    void tessellateNorth(
         ::Tessellator&                  tessellator,
         ::Block const&                  block,
         ::Vec3 const&                   p,
@@ -689,23 +959,30 @@ public:
 
     MCNAPI bool tessellateRepeaterInWorld(::Tessellator& tessellator, ::Block const& block, ::BlockPos const& p);
 
+#if defined(LL_PLAT_C)
+    MCNAPI bool
+    tessellateRowInWorld(::Tessellator& tessellator, ::Block const& block, ::BlockPos const& p, bool forceDoubleSide);
+#endif
+
+#if defined(LL_PLAT_A)
     MCNAPI bool tessellateRowInWorld(
         ::Tessellator&    tessellator,
         ::Block const&    block,
         ::BlockPos const& p,
         bool const        forceDoubleSide
     );
+#endif
 
+#if defined(LL_PLAT_C)
     MCNAPI void tessellateRowTexture(
         ::Tessellator&                  tessellator,
-        ::Block const&                  block,
-        ::BlockPos const&               p,
         ::TextureUVCoordinateSet const& tex,
         float                           x,
         float                           y,
         float                           z,
-        bool const                      forceDoubleSide
+        bool                            forceDoubleSide
     );
+#endif
 
     MCNAPI void tessellateRowTexture(
         ::Tessellator&                  tessellator,
@@ -721,6 +998,20 @@ public:
     MCNAPI bool
     tessellateScaffoldingBlockInWorld(::Tessellator& tessellator, ::Block const& block, ::BlockPos const& pos);
 
+#if defined(LL_PLAT_C)
+    MCNAPI void tessellateScaffoldingHorizontalPoleInWorld(
+        ::Tessellator&                  tessellator,
+        ::Block const&                  block,
+        ::TextureUVCoordinateSet const& side,
+        ::TextureUVCoordinateSet const& bottom,
+        ::BlockPos const&               blockPos,
+        ::Flip                          faceFlip,
+        ::Vec3 const&                   offset,
+        bool                            isSupportPole
+    );
+#endif
+
+#if defined(LL_PLAT_A)
     MCNAPI void tessellateScaffoldingHorizontalPoleInWorld(
         ::Tessellator&                  tessellator,
         ::Block const&                  block,
@@ -731,14 +1022,17 @@ public:
         ::Vec3 const&                   offset,
         bool const                      isSupportPole
     );
+#endif
 
+#if defined(LL_PLAT_C)
     MCNAPI void tessellateScaffoldingVerticalPoleInWorld(
         ::Tessellator&                  tessellator,
         ::Block const&                  block,
         ::TextureUVCoordinateSet const& tex,
         ::BlockPos const&               pos,
-        ::Flip const                    flip
+        ::Flip                          flip
     );
+#endif
 
     MCNAPI bool
     tessellateSculkSensorBlockInWorld(::Tessellator& tessellator, ::Block const& block, ::BlockPos const& p);
@@ -765,7 +1059,8 @@ public:
     MCNAPI bool
     tessellateSmallDripleafBlockInWorld(::Tessellator& tessellator, ::Block const& block, ::BlockPos const& p);
 
-    MCAPI void tessellateSouth(
+    LL_PLATVAL_SC(MCNAPI, MCAPI)
+    void tessellateSouth(
         ::Tessellator&                  tessellator,
         ::Block const&                  block,
         ::Vec3 const&                   p,
@@ -830,33 +1125,75 @@ public:
 
     MCNAPI bool tessellateWeepingVinesInWorld(::Tessellator& tessellator, ::Block const& block, ::BlockPos const& p);
 
-    MCAPI void tessellateWest(
+    LL_PLATVAL_SC(MCNAPI, MCAPI)
+    void tessellateWest(
         ::Tessellator&                  tessellator,
         ::Block const&                  block,
         ::Vec3 const&                   p,
         ::TextureUVCoordinateSet const& intex
     );
 
-    MCAPI ~BlockTessellator();
+#if defined(LL_PLAT_A)
+    MCNAPI void updateCache(::Block const& block, ::BlockPos const& pos);
+
+    MCNAPI ::TextureUVCoordinateSet const& _getMappedTexture(::Block const& block, uchar face) const;
+
+    MCNAPI void tessellateCompoundCreatorFace(
+        ::Tessellator&                  tessellator,
+        ::Block const&                  block,
+        ::Vec3 const&                   p,
+        ::TextureUVCoordinateSet const& tex,
+        ::Vec2                          uv0,
+        ::Vec2                          uv1,
+        int const                       face,
+        bool                            inward,
+        ::Matrix*                       mat
+    );
+
+    MCNAPI bool tessellateEndGatewayInWorld(::Tessellator& tessellator, ::Block const& block, ::BlockPos const& pos);
+
+    MCNAPI void tessellateRowTexture(
+        ::Tessellator&                  tessellator,
+        ::Block const&                  block,
+        ::BlockPos const&               p,
+        ::TextureUVCoordinateSet const& tex,
+        float                           x,
+        float                           y,
+        float                           z,
+        bool const                      forceDoubleSide
+    );
+#endif
+    // NOLINTEND
+
+public:
+    // prevent constructor by default
+    // NOLINTBEGIN
+    BlockTessellator();
     // NOLINTEND
 
 public:
     // static functions
     // NOLINTBEGIN
+#if defined(LL_PLAT_C)
     MCNAPI static ::TextureUVCoordinateSet const& _getMappedTexture(::Block const& block, uchar face);
+#endif
 
     MCNAPI static bool canRender(::BlockShape blockShape);
+
+#if defined(LL_PLAT_C)
+    MCNAPI static bool tessellateEndGatewayInWorld(::Tessellator& tessellator, ::BlockPos const& pos);
+#endif
     // NOLINTEND
 
 public:
     // constructor thunks
     // NOLINTBEGIN
-    MCAPI void* $ctor(::BlockSource* level);
+    LL_PLATVAL_SC(MCNAPI, MCAPI) void* $constructor(::BlockSource* level);
     // NOLINTEND
 
 public:
     // destructor thunk
     // NOLINTBEGIN
-    MCAPI void $dtor();
+    LL_PLATVAL_SC(MCNAPI, MCAPI) void $destructor();
     // NOLINTEND
 };

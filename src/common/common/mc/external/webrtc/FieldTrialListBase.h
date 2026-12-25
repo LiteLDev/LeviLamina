@@ -16,12 +16,6 @@ public:
     // NOLINTEND
 
 public:
-    // prevent constructor by default
-    FieldTrialListBase& operator=(FieldTrialListBase const&);
-    FieldTrialListBase(FieldTrialListBase const&);
-    FieldTrialListBase();
-
-public:
     // virtual functions
     // NOLINTBEGIN
     virtual int Size() = 0;
@@ -33,18 +27,34 @@ public:
     // member functions
     // NOLINTBEGIN
     MCNAPI explicit FieldTrialListBase(::std::string_view key);
+
+#if defined(LL_PLAT_A)
+    MCNAPI bool Failed() const;
+
+    MCNAPI bool Used() const;
+#endif
+    // NOLINTEND
+
+public:
+    // prevent constructor by default
+    // NOLINTBEGIN
+    FieldTrialListBase& operator=(FieldTrialListBase const&);
+    FieldTrialListBase();
+    FieldTrialListBase(FieldTrialListBase const&);
     // NOLINTEND
 
 public:
     // constructor thunks
     // NOLINTBEGIN
-    MCNAPI void* $ctor(::std::string_view key);
+    MCNAPI void* $constructor(::std::string_view key);
     // NOLINTEND
 
 public:
     // destructor thunk
     // NOLINTBEGIN
-    MCNAPI void $dtor();
+#if !defined(LL_PLAT_A)
+    MCNAPI void $destructor();
+#endif
     // NOLINTEND
 
 public:

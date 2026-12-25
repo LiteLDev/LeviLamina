@@ -3,6 +3,9 @@
 #include "mc/_HeaderOutputPredefine.h"
 
 // auto generated inclusion list
+#if defined(LL_PLAT_A)
+#include "mc/client/gui/oreui/interface/RouteMode.h"
+#endif
 #include "mc/deps/core/utility/EnableNonOwnerReferences.h"
 #include "mc/deps/core/utility/NonOwnerPointer.h"
 
@@ -17,23 +20,45 @@ class RouteModeInputHandler : public ::Bedrock::EnableNonOwnerReferences {
 public:
     // member variables
     // NOLINTBEGIN
-    ::ll::TypedStorage<8, 24, ::Bedrock::NotNullNonOwnerPtr<::IClientInstance>> mClientInstance;
+    ::Bedrock::NotNullNonOwnerPtr<::IClientInstance> mClientInstance;
     // NOLINTEND
 
 public:
-    // prevent constructor by default
-    RouteModeInputHandler();
+    // virtual functions
+    // NOLINTBEGIN
+    virtual ~RouteModeInputHandler() /*override*/ = default;
+    // NOLINTEND
 
 public:
     // member functions
     // NOLINTBEGIN
     MCNAPI explicit RouteModeInputHandler(::Bedrock::NotNullNonOwnerPtr<::IClientInstance> clientInstance);
+
+#if defined(LL_PLAT_A)
+    MCNAPI void onRouteDeactivated();
+
+    MCNAPI void onRouteModeChanged(::OreUI::RouteMode previousMode, ::OreUI::RouteMode currentMode);
+#endif
+    // NOLINTEND
+
+public:
+    // prevent constructor by default
+    // NOLINTBEGIN
+    RouteModeInputHandler();
     // NOLINTEND
 
 public:
     // constructor thunks
     // NOLINTBEGIN
-    MCNAPI void* $ctor(::Bedrock::NotNullNonOwnerPtr<::IClientInstance> clientInstance);
+    MCNAPI void* $constructor(::Bedrock::NotNullNonOwnerPtr<::IClientInstance> clientInstance);
+    // NOLINTEND
+
+public:
+    // destructor thunk
+    // NOLINTBEGIN
+#if defined(LL_PLAT_A)
+    MCNAPI void $destructor();
+#endif
     // NOLINTEND
 
 public:

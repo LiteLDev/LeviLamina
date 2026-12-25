@@ -19,30 +19,27 @@ struct ActorDocument {
 public:
     // member variables
     // NOLINTBEGIN
-    ::ll::TypedStorage<8, 72, ::cereal::DynamicValue>                                             mDescription;
-    ::ll::TypedStorage<8, 136, ::std::optional<::SharedTypes::v1_21_130::Brain::BrainDefinition>> mBrainDefinition;
-    ::ll::TypedStorage<8, 48, ::SharedTypes::v1_26_0::ActorDefinitions>                           mDefinitions;
-    ::ll::TypedStorage<8, 64, ::std::unordered_map<::std::string, ::SharedTypes::v1_26_0::ActorDefinitions>>
-                                                      mDefinitionGroups;
-    ::ll::TypedStorage<8, 72, ::cereal::DynamicValue> mEvents;
+    ::cereal::DynamicValue                                                        mDescription;
+    ::std::optional<::SharedTypes::v1_21_130::Brain::BrainDefinition>             mBrainDefinition;
+    ::SharedTypes::v1_26_0::ActorDefinitions                                      mDefinitions;
+    ::std::unordered_map<::std::string, ::SharedTypes::v1_26_0::ActorDefinitions> mDefinitionGroups;
+    ::cereal::DynamicValue                                                        mEvents;
     // NOLINTEND
-
-public:
-    // prevent constructor by default
-    ActorDocument();
 
 public:
     // member functions
     // NOLINTBEGIN
     MCNAPI ActorDocument(::SharedTypes::v1_26_0::ActorDocument const&);
 
-    MCNAPI ::SharedTypes::v1_26_0::ActorDocument& operator=(::SharedTypes::v1_26_0::ActorDocument&&);
+    MCNAPI ~ActorDocument();
 
     MCNAPI ::SharedTypes::v1_26_0::ActorDocument& operator=(::SharedTypes::v1_26_0::ActorDocument const&);
 
-    MCNAPI bool operator==(::SharedTypes::v1_26_0::ActorDocument const&) const;
+    MCNAPI ::SharedTypes::v1_26_0::ActorDocument& operator=(::SharedTypes::v1_26_0::ActorDocument&&);
 
-    MCNAPI ~ActorDocument();
+#if !defined(LL_PLAT_A)
+    MCNAPI bool operator==(::SharedTypes::v1_26_0::ActorDocument const&) const;
+#endif
     // NOLINTEND
 
 public:
@@ -60,13 +57,13 @@ public:
 public:
     // constructor thunks
     // NOLINTBEGIN
-    MCNAPI void* $ctor(::SharedTypes::v1_26_0::ActorDocument const&);
+    MCNAPI void* $constructor(::SharedTypes::v1_26_0::ActorDocument const&);
     // NOLINTEND
 
 public:
     // destructor thunk
     // NOLINTBEGIN
-    MCNAPI void $dtor();
+    MCNAPI void $destructor();
     // NOLINTEND
 };
 

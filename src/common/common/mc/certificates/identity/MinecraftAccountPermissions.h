@@ -10,8 +10,10 @@ public:
     // NOLINTEND
 
 public:
-    // prevent constructor by default
-    MinecraftAccountPermissions& operator=(MinecraftAccountPermissions const&);
-    MinecraftAccountPermissions(MinecraftAccountPermissions const&);
-    MinecraftAccountPermissions();
+    // member functions
+    // NOLINTBEGIN
+#if defined(LL_PLAT_A)
+    MCNAPI bool hasPermission(uchar permissionId) const;
+#endif
+    // NOLINTEND
 };

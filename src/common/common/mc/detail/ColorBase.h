@@ -7,6 +7,14 @@
 
 namespace Detail {
 
-struct ColorBase : public ::mce::Color {};
+struct ColorBase : public ::mce::Color {
+public:
+    // special member functions without symbols
+    // NOLINTBEGIN
+    ColorBase() = default;
+
+    explicit ColorBase(::mce::Color const&);
+    // NOLINTEND
+};
 
 } // namespace Detail

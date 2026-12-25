@@ -13,7 +13,7 @@ struct VanillaSystemsEventingComponent {
 public:
     // member variables
     // NOLINTBEGIN
-    ::ll::TypedStorage<8, 8, ::gsl::not_null<::VanillaSystems::IVanillaSystemsEventingAdapter*>> mEventing;
+    ::gsl::not_null<::VanillaSystems::IVanillaSystemsEventingAdapter*> mEventing;
     // NOLINTEND
 };
 

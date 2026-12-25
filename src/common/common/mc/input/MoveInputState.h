@@ -43,10 +43,22 @@ public:
 public:
     // member variables
     // NOLINTBEGIN
-    ::ll::TypedStorage<4, 4, ::brstd::bitset<27, uint>> mFlagValues;
-    ::ll::TypedStorage<4, 8, ::Vec2>                    mAnalogMoveVector;
-    ::ll::TypedStorage<1, 1, uchar>                     mLookSlightDirField;
-    ::ll::TypedStorage<1, 1, uchar>                     mLookNormalDirField;
-    ::ll::TypedStorage<1, 1, uchar>                     mLookSmoothDirField;
+    ::brstd::bitset<27, uint> mFlagValues;
+    ::Vec2                    mAnalogMoveVector;
+    uchar                     mLookSlightDirField;
+    uchar                     mLookNormalDirField;
+    uchar                     mLookSmoothDirField;
+    // NOLINTEND
+
+public:
+    // member functions
+    // NOLINTBEGIN
+#if defined(LL_PLAT_A)
+    MCNAPI bool checkFlag(::MoveInputState::Flag flag) const;
+
+    MCNAPI void setFlag(::MoveInputState::Flag flag, bool value);
+
+    MCNAPI bool wantsSneak() const;
+#endif
     // NOLINTEND
 };

@@ -9,6 +9,14 @@ struct CameraPresetsPacketPayload {
 public:
     // member variables
     // NOLINTBEGIN
-    ::ll::TypedStorage<8, 48, ::CameraPresets> mCameraPresets;
+    ::CameraPresets mCameraPresets;
+    // NOLINTEND
+
+public:
+    // special member functions without symbols
+    // NOLINTBEGIN
+    CameraPresetsPacketPayload() = default;
+
+    explicit CameraPresetsPacketPayload(::CameraPresets const&);
     // NOLINTEND
 };

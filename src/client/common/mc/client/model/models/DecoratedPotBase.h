@@ -16,12 +16,12 @@ class DecoratedPotBase : public ::Model {
 public:
     // member variables
     // NOLINTBEGIN
-    ::ll::TypedStorage<8, 16, ::mce::MaterialPtr> mDefaultMaterial;
-    ::ll::TypedStorage<8, 16, ::mce::MaterialPtr> mGuiMaterial;
-    ::ll::TypedStorage<8, 576, ::ModelPart>       mNeckOuter;
-    ::ll::TypedStorage<8, 576, ::ModelPart>       mNeckInner;
-    ::ll::TypedStorage<8, 576, ::ModelPart>       mBottom;
-    ::ll::TypedStorage<8, 576, ::ModelPart>       mTop;
+    ::mce::MaterialPtr mDefaultMaterial;
+    ::mce::MaterialPtr mGuiMaterial;
+    ::ModelPart        mNeckOuter;
+    ::ModelPart        mNeckInner;
+    ::ModelPart        mBottom;
+    ::ModelPart        mTop;
     // NOLINTEND
 
 public:
@@ -41,13 +41,13 @@ public:
 public:
     // constructor thunks
     // NOLINTBEGIN
-    MCNAPI void* $ctor();
+    MCNAPI void* $constructor();
     // NOLINTEND
 
 public:
     // destructor thunk
     // NOLINTBEGIN
-    MCNAPI void $dtor();
+    MCNAPI void $destructor();
     // NOLINTEND
 
 public:

@@ -7,7 +7,7 @@ namespace bgfx {
 struct ViewMode {
 public:
     // ViewMode inner types define
-    enum class Enum : int {
+    enum class Enum : LL_PLATVAL_SC(uint, int){
         Default         = 0,
         Sequential      = 1,
         DepthAscending  = 2,

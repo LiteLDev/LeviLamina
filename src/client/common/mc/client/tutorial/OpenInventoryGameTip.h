@@ -2,4 +2,7 @@
 
 #include "mc/_HeaderOutputPredefine.h"
 
-class OpenInventoryGameTip {};
+// auto generated inclusion list
+#include "mc/world/events/PlayerEventListener.h"
+
+class OpenInventoryGameTip : public ::ll::UntypedStorage<8, 96>, public ::PlayerEventListener {};

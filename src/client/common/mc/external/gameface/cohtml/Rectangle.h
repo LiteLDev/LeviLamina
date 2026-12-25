@@ -8,17 +8,20 @@ struct Rectangle {
 public:
     // member variables
     // NOLINTBEGIN
-    ::ll::UntypedStorage<4, 4> mUnk4c8922;
-    ::ll::UntypedStorage<4, 4> mUnk9e498f;
-    ::ll::UntypedStorage<4, 4> mUnkf91ddd;
-    ::ll::UntypedStorage<4, 4> mUnkc6401d;
+    ::ll::UntypedStorage<4, 4> mUnkba71bb;
+    ::ll::UntypedStorage<4, 4> mUnkc2c6cc;
+    ::ll::UntypedStorage<4, 4> mUnk7a1cdf;
+    ::ll::UntypedStorage<4, 4> mUnk7f3999;
     // NOLINTEND
 
 public:
     // prevent constructor by default
+    // NOLINTBEGIN
+#if defined(LL_PLAT_C)
     Rectangle& operator=(Rectangle const&);
-    Rectangle(Rectangle const&);
     Rectangle();
+#endif
+    // NOLINTEND
 };
 
 } // namespace cohtml::TextInput

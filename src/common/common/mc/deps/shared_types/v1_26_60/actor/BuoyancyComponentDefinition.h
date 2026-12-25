@@ -5,6 +5,13 @@
 // auto generated inclusion list
 #include "mc/deps/shared_types/legacy/BlockDescriptor.h"
 
+// auto generated forward declare list
+// clang-format off
+#if defined(LL_PLAT_A)
+namespace cereal { struct ReflectionCtx; }
+#endif
+// clang-format on
+
 namespace SharedTypes::v1_26_60 {
 
 struct BuoyancyComponentDefinition {
@@ -19,20 +26,56 @@ public:
 public:
     // member variables
     // NOLINTBEGIN
-    ::ll::TypedStorage<4, 4, float> mBaseBuoyancy;
-    ::ll::TypedStorage<4, 4, float> mDragDownOnRemoval;
-    ::ll::TypedStorage<4, 4, float> mBigWaveProbability;
-    ::ll::TypedStorage<4, 4, float> mBigWaveSpeedMultiplier;
-    ::ll::TypedStorage<4, 4, ::SharedTypes::v1_26_60::BuoyancyComponentDefinition::MovementType> mMovementType;
-    ::ll::TypedStorage<1, 1, bool>                                                               mApplyGravity;
-    ::ll::TypedStorage<1, 1, bool>                                                               mCanAutoStepFromLiquid;
-    ::ll::TypedStorage<8, 24, ::std::vector<::SharedTypes::Legacy::BlockDescriptor>>             mLiquidBlocks;
+    float                                                              mBaseBuoyancy;
+    float                                                              mDragDownOnRemoval;
+    float                                                              mBigWaveProbability;
+    float                                                              mBigWaveSpeedMultiplier;
+    ::SharedTypes::v1_26_60::BuoyancyComponentDefinition::MovementType mMovementType;
+    bool                                                               mApplyGravity;
+    bool                                                               mCanAutoStepFromLiquid;
+    ::std::vector<::SharedTypes::Legacy::BlockDescriptor>              mLiquidBlocks;
+    // NOLINTEND
+
+public:
+    // member functions
+    // NOLINTBEGIN
+    MCNAPI ~BuoyancyComponentDefinition();
+    // NOLINTEND
+
+public:
+    // static functions
+    // NOLINTBEGIN
+#if defined(LL_PLAT_A)
+    MCNAPI static void bindType(::cereal::ReflectionCtx& ctx);
+#endif
     // NOLINTEND
 
 public:
     // static variables
     // NOLINTBEGIN
-    MCNAPI static ::std::string_view const& NAME();
+#if defined(LL_PLAT_A)
+    MCNAPI static bool const& DEFAULT_APPLY_GRAVITY();
+
+    MCNAPI static float const& DEFAULT_BASE_BUOYANCY();
+
+    MCNAPI static float const& DEFAULT_BIG_WAVE_PROBABILITY();
+
+    MCNAPI static float const& DEFAULT_BIG_WAVE_SPEED_MULTIPLIER();
+
+    MCNAPI static bool const& DEFAULT_CAN_AUTO_STEP_FROM_LIQUID();
+
+    MCNAPI static float const& DEFAULT_DRAG_DOWN_ON_REMOVAL();
+#endif
+
+#if !defined(LL_PLAT_A)
+    MCAPI static ::std::string_view const& NAME();
+#endif
+    // NOLINTEND
+
+public:
+    // destructor thunk
+    // NOLINTBEGIN
+    MCNAPI void $destructor();
     // NOLINTEND
 };
 

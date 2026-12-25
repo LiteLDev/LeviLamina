@@ -11,9 +11,9 @@ namespace webrtc {
 class MediaStreamTrackInterface : public ::webrtc::RefCountInterface, public ::webrtc::NotifierInterface {
 public:
     // MediaStreamTrackInterface inner types define
-    enum class TrackState : int {
-        KLive  = 0,
-        KEnded = 1,
+    enum class TrackState : LL_PLATVAL_CA(int, uint){
+        kLive  = 0,
+        kEnded = 1,
     };
 
 public:
@@ -25,11 +25,17 @@ public:
 
     virtual bool enabled() const = 0;
 
-    virtual bool set_enabled(bool a1) = 0;
+    virtual bool set_enabled(bool) = 0;
 
     virtual ::webrtc::MediaStreamTrackInterface::TrackState state() const = 0;
 
+#if !defined(LL_PLAT_A)
     virtual ~MediaStreamTrackInterface() /*override*/ = default;
+#endif
+
+#if defined(LL_PLAT_A)
+    virtual ~MediaStreamTrackInterface() /*override*/;
+#endif
     // NOLINTEND
 
 public:
@@ -38,6 +44,14 @@ public:
     MCNAPI static char const* const& kAudioKind();
 
     MCNAPI static char const* const& kVideoKind();
+    // NOLINTEND
+
+public:
+    // destructor thunk
+    // NOLINTBEGIN
+#if defined(LL_PLAT_A)
+    MCNAPI void $destructor();
+#endif
     // NOLINTEND
 };
 

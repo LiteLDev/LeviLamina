@@ -2,27 +2,33 @@
 
 #include "mc/_HeaderOutputPredefine.h"
 
-// auto generated inclusion list
-#include "mc/util/json_util/JsonSchemaObjectNode.h"
-
 // auto generated forward declare list
 // clang-format off
+#if defined(LL_PLAT_A)
+class BribeableComponent;
+class EntityContext;
+#endif
 class ItemDescriptor;
 namespace JsonUtil { class EmptyClass; }
+namespace JsonUtil { template <typename T0, typename T1> class JsonSchemaObjectNode; }
 // clang-format on
 
 class BribeableDefinition {
 public:
     // member variables
     // NOLINTBEGIN
-    ::ll::TypedStorage<4, 4, float>                            mBribeCooldown;
-    ::ll::TypedStorage<8, 24, ::std::vector<::ItemDescriptor>> mBribeItems;
+    float                           mBribeCooldown;
+    ::std::vector<::ItemDescriptor> mBribeItems;
     // NOLINTEND
 
 public:
     // member functions
     // NOLINTBEGIN
     MCNAPI void addBribeItem(::ItemDescriptor const& itemDescriptor);
+
+#if defined(LL_PLAT_A)
+    MCNAPI void initialize(::EntityContext&, ::BribeableComponent& component) const;
+#endif
     // NOLINTEND
 
 public:

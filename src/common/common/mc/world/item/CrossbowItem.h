@@ -4,6 +4,8 @@
 
 // auto generated inclusion list
 #include "mc/world/item/HandSlot.h"
+#include "mc/world/item/Item.h"
+#include "mc/world/item/ItemIconInfoType.h"
 #include "mc/world/item/ItemUseMethod.h"
 #include "mc/world/item/RangedWeaponItem.h"
 #include "mc/world/item/ResolvedItemIconInfo.h"
@@ -11,7 +13,6 @@
 // auto generated forward declare list
 // clang-format off
 class Actor;
-class Item;
 class ItemStack;
 class ItemStackBase;
 class Level;
@@ -23,16 +24,12 @@ class CrossbowItem : public ::RangedWeaponItem {
 public:
     // member variables
     // NOLINTBEGIN
-    ::ll::TypedStorage<8, 320, ::ResolvedItemIconInfo[5]> mFrame;
-    ::ll::TypedStorage<4, 4, int const>                   mMaxDurability;
-    ::ll::TypedStorage<4, 4, int const>                   mMaxMultiShots;
-    ::ll::TypedStorage<4, 4, float const>                 mMultishotAngleDelta;
-    ::ll::TypedStorage<4, 4, float const>                 mDefaultArrowPower;
+    ::ResolvedItemIconInfo mFrame[5];
+    int const              mMaxDurability;
+    int const              mMaxMultiShots;
+    float const            mMultishotAngleDelta;
+    float const            mDefaultArrowPower;
     // NOLINTEND
-
-public:
-    // prevent constructor by default
-    CrossbowItem();
 
 public:
     // virtual functions
@@ -62,6 +59,8 @@ public:
     virtual int getMaxUseDuration(::ItemStack const* instance) const /*override*/;
 
     virtual void enchantProjectile(::ItemStackBase const& weapon, ::Actor& projectile) const /*override*/;
+
+    virtual ~CrossbowItem() /*override*/ = default;
     // NOLINTEND
 
 public:
@@ -71,9 +70,23 @@ public:
     // NOLINTEND
 
 public:
+    // prevent constructor by default
+    // NOLINTBEGIN
+    CrossbowItem();
+    // NOLINTEND
+
+public:
     // constructor thunks
     // NOLINTBEGIN
-    MCNAPI void* $ctor(::std::string const& name, int id);
+    MCNAPI void* $constructor(::std::string const& name, int id);
+    // NOLINTEND
+
+public:
+    // destructor thunk
+    // NOLINTBEGIN
+#if defined(LL_PLAT_A)
+    MCNAPI void $destructor();
+#endif
     // NOLINTEND
 
 public:
@@ -87,11 +100,11 @@ public:
     MCNAPI int
     $getAnimationFrameFor(::Mob* holder, bool asItemEntity, ::ItemStack const* item, bool shouldAnimate) const;
 
-    MCAPI ::ItemStack& $use(::ItemStack& instance, ::Player& player, ::HandSlot handSlot) const;
+    LL_PLATVAL_CA(MCAPI, MCNAPI)::ItemStack& $use(::ItemStack& instance, ::Player& player, ::HandSlot handSlot) const;
 
     MCNAPI ::ItemUseMethod $useTimeDepleted(::ItemStack& inoutInstance, ::Level* level, ::Player* player) const;
 
-    MCAPI void $releaseUsing(::ItemStack& item, ::Player* player, int durationLeft) const;
+    LL_PLATVAL_CA(MCAPI, MCNAPI) void $releaseUsing(::ItemStack& item, ::Player* player, int durationLeft) const;
 
     MCNAPI void $playSoundIncrementally(::ItemStack const& item, ::Mob& mob) const;
 
@@ -102,7 +115,13 @@ public:
     MCNAPI int $getMaxUseDuration(::ItemStack const* instance) const;
 
     MCNAPI void $enchantProjectile(::ItemStackBase const& weapon, ::Actor& projectile) const;
+    // NOLINTEND
 
-
+public:
+    // vftables
+    // NOLINTBEGIN
+#if defined(LL_PLAT_A)
+    MCNAPI static void** $vftable();
+#endif
     // NOLINTEND
 };

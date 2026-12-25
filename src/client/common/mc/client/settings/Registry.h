@@ -3,15 +3,19 @@
 #include "mc/_HeaderOutputPredefine.h"
 
 // auto generated inclusion list
-#include "mc/client/settings/ActionComponent.h"
-#include "mc/client/settings/BannerComponent.h"
-#include "mc/client/settings/BooleanComponent.h"
-#include "mc/client/settings/GroupInfoComponent.h"
 #include "mc/client/settings/IRegistry.h"
-#include "mc/client/settings/NumberComponent.h"
-#include "mc/client/settings/OptionComponent.h"
-#include "mc/client/settings/StringComponent.h"
-#include "mc/client/settings/TextComponent.h"
+
+// auto generated forward declare list
+// clang-format off
+namespace Settings { class ActionComponent; }
+namespace Settings { class BannerComponent; }
+namespace Settings { class BooleanComponent; }
+namespace Settings { class GroupInfoComponent; }
+namespace Settings { class OptionComponent; }
+namespace Settings { class StringComponent; }
+namespace Settings { class TextComponent; }
+namespace Settings { template <typename T0> class NumberComponent; }
+// clang-format on
 
 namespace Settings {
 
@@ -32,44 +36,38 @@ public:
 public:
     // member variables
     // NOLINTBEGIN
-    ::ll::TypedStorage<
-        8,
-        64,
-        ::std::unordered_map<
-            ::std::string,
-            ::std::function<::std::vector<::std::unique_ptr<::std::variant<
-                ::Settings::BooleanComponent,
-                ::Settings::NumberComponent<int>,
-                ::Settings::NumberComponent<float>,
-                ::Settings::OptionComponent,
-                ::Settings::StringComponent,
-                ::Settings::ActionComponent,
-                ::Settings::TextComponent,
-                ::Settings::GroupInfoComponent,
-                ::Settings::BannerComponent>>>()>>>
+    ::std::unordered_map<
+        ::std::string,
+        ::std::function<::std::vector<::std::unique_ptr<::std::variant<
+            ::Settings::BooleanComponent,
+            ::Settings::NumberComponent<int>,
+            ::Settings::NumberComponent<float>,
+            ::Settings::OptionComponent,
+            ::Settings::StringComponent,
+            ::Settings::ActionComponent,
+            ::Settings::TextComponent,
+            ::Settings::GroupInfoComponent,
+            ::Settings::BannerComponent>>>()>>
         mSettingsFactories;
-    ::ll::TypedStorage<
-        8,
-        64,
-        ::std::unordered_map<
-            ::std::string,
-            ::std::vector<::std::unique_ptr<::std::variant<
-                ::Settings::BooleanComponent,
-                ::Settings::NumberComponent<int>,
-                ::Settings::NumberComponent<float>,
-                ::Settings::OptionComponent,
-                ::Settings::StringComponent,
-                ::Settings::ActionComponent,
-                ::Settings::TextComponent,
-                ::Settings::GroupInfoComponent,
-                ::Settings::BannerComponent>>>>>
+    ::std::unordered_map<
+        ::std::string,
+        ::std::vector<::std::unique_ptr<::std::variant<
+            ::Settings::BooleanComponent,
+            ::Settings::NumberComponent<int>,
+            ::Settings::NumberComponent<float>,
+            ::Settings::OptionComponent,
+            ::Settings::StringComponent,
+            ::Settings::ActionComponent,
+            ::Settings::TextComponent,
+            ::Settings::GroupInfoComponent,
+            ::Settings::BannerComponent>>>>
         mSettingsMap;
     // NOLINTEND
 
 public:
     // virtual functions
     // NOLINTBEGIN
-    virtual ~Registry() /*override*/ = default;
+    virtual ~Registry() /*override*/;
 
     virtual ::std::vector<::std::string_view> getSettingsGroups() const /*override*/;
 
@@ -92,11 +90,14 @@ public:
 public:
     // member functions
     // NOLINTBEGIN
+#if defined(LL_PLAT_C)
     MCNAPI void refresh();
+#endif
 
     MCNAPI void refresh(::std::string_view id);
 
-    MCNAPI void registerSettingsFactory(
+    LL_PLATVAL_SC(MCNAPI, MCAPI)
+    void registerSettingsFactory(
         ::std::string_view                      key,
         ::std::function<::std::vector<::std::unique_ptr<::std::variant<
             ::Settings::BooleanComponent,
@@ -109,6 +110,18 @@ public:
             ::Settings::GroupInfoComponent,
             ::Settings::BannerComponent>>>()>&& factory
     );
+    // NOLINTEND
+
+public:
+    // special member functions without symbols
+    // NOLINTBEGIN
+    Registry() = default;
+    // NOLINTEND
+
+public:
+    // destructor thunk
+    // NOLINTBEGIN
+    MCNAPI void $destructor();
     // NOLINTEND
 
 public:
@@ -130,6 +143,14 @@ public:
         ::Settings::GroupInfoComponent,
         ::Settings::BannerComponent>>>
     $getSetting(::std::string_view settingId) const;
+    // NOLINTEND
+
+public:
+    // vftables
+    // NOLINTBEGIN
+#if defined(LL_PLAT_A)
+    MCNAPI static void** $vftable();
+#endif
     // NOLINTEND
 };
 

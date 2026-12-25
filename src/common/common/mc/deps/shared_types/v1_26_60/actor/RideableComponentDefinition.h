@@ -31,62 +31,89 @@ public:
     public:
         // member variables
         // NOLINTBEGIN
-        ::ll::TypedStorage<4, 12, ::Vec3>                                mPosition;
-        ::ll::TypedStorage<4, 4, int>                                    mMinSeatCount;
-        ::ll::TypedStorage<4, 8, ::std::optional<int>>                   mMaxSeatCount;
-        ::ll::TypedStorage<1, 1, bool>                                   mHasSeatRotation;
-        ::ll::TypedStorage<8, 48, ::SharedTypes::Legacy::ExpressionNode> mSeatRotation;
-        ::ll::TypedStorage<1, 1, bool>                                   mLockPassengerRotation;
-        ::ll::TypedStorage<4, 4, float>                                  mLockPassengerRotationDegrees;
-        ::ll::TypedStorage<4, 8, ::std::optional<float>>                 mThirdPersonCameraRadiusOverride;
-        ::ll::TypedStorage<4, 8, ::std::optional<float>>                 mCameraRelaxDistanceSmoothing;
+        ::Vec3                                mPosition;
+        int                                   mMinSeatCount;
+        ::std::optional<int>                  mMaxSeatCount;
+        bool                                  mHasSeatRotation;
+        ::SharedTypes::Legacy::ExpressionNode mSeatRotation;
+        bool                                  mLockPassengerRotation;
+        float                                 mLockPassengerRotationDegrees;
+        ::std::optional<float>                mThirdPersonCameraRadiusOverride;
+        ::std::optional<float>                mCameraRelaxDistanceSmoothing;
         // NOLINTEND
 
     public:
         // member functions
         // NOLINTBEGIN
+        MCNAPI ~SeatDescription();
+
         MCNAPI bool operator==(::SharedTypes::v1_26_60::RideableComponentDefinition::SeatDescription const& seat) const;
+        // NOLINTEND
+
+    public:
+        // static functions
+        // NOLINTBEGIN
+#if defined(LL_PLAT_A)
+        MCNAPI static void bindType(::cereal::ReflectionCtx& ctx);
+#endif
+        // NOLINTEND
+
+    public:
+        // destructor thunk
+        // NOLINTBEGIN
+        MCNAPI void $destructor();
         // NOLINTEND
     };
 
 public:
     // member variables
     // NOLINTBEGIN
-    ::ll::TypedStorage<4, 4, int>  mSeatCount;
-    ::ll::TypedStorage<4, 4, int>  mControllingSeat;
-    ::ll::TypedStorage<1, 1, bool> mSkipInteractIfCrouching;
-    ::ll::TypedStorage<8, 24, ::std::vector<::SharedTypes::v1_26_60::RideableComponentDefinition::SeatDescription>>
-                                                                                                 mSeats;
-    ::ll::TypedStorage<8, 24, ::std::vector<::std::string>>                                      mFamilyTypes;
-    ::ll::TypedStorage<8, 32, ::std::string>                                                     mInteractText;
-    ::ll::TypedStorage<1, 1, bool>                                                               mPullInEntities;
-    ::ll::TypedStorage<1, 1, bool>                                                               mPassengerCanPick;
-    ::ll::TypedStorage<4, 4, float>                                                              mPassengerMaxWidth;
-    ::ll::TypedStorage<1, 1, ::SharedTypes::v1_26_60::RideableComponentDefinition::DismountMode> mDismountMode;
-    ::ll::TypedStorage<8, 32, ::std::string>                                                     mOnRiderEnterEvent;
-    ::ll::TypedStorage<8, 32, ::std::string>                                                     mOnRiderExitEvent;
+    int                                                                                  mSeatCount;
+    int                                                                                  mControllingSeat;
+    bool                                                                                 mSkipInteractIfCrouching;
+    ::std::vector<::SharedTypes::v1_26_60::RideableComponentDefinition::SeatDescription> mSeats;
+    ::std::vector<::std::string>                                                         mFamilyTypes;
+    ::std::string                                                                        mInteractText;
+    bool                                                                                 mPullInEntities;
+    bool                                                                                 mPassengerCanPick;
+    float                                                                                mPassengerMaxWidth;
+    ::SharedTypes::v1_26_60::RideableComponentDefinition::DismountMode                   mDismountMode;
+    ::std::string                                                                        mOnRiderEnterEvent;
+    ::std::string                                                                        mOnRiderExitEvent;
     // NOLINTEND
-
-public:
-    // prevent constructor by default
-    RideableComponentDefinition();
 
 public:
     // member functions
     // NOLINTBEGIN
     MCNAPI RideableComponentDefinition(::SharedTypes::v1_26_60::RideableComponentDefinition const&);
 
+    MCNAPI ~RideableComponentDefinition();
+
     MCNAPI void addFamilyTypeByName(::std::string const& name);
+
+#if !defined(LL_PLAT_A)
+    MCNAPI ::SharedTypes::v1_26_60::RideableComponentDefinition&
+    operator=(::SharedTypes::v1_26_60::RideableComponentDefinition const&);
+#endif
 
     MCNAPI ::SharedTypes::v1_26_60::RideableComponentDefinition&
     operator=(::SharedTypes::v1_26_60::RideableComponentDefinition&&);
 
-    MCNAPI ::SharedTypes::v1_26_60::RideableComponentDefinition&
-    operator=(::SharedTypes::v1_26_60::RideableComponentDefinition const&);
-
     MCNAPI bool operator==(::SharedTypes::v1_26_60::RideableComponentDefinition const&) const;
 
-    MCNAPI ~RideableComponentDefinition();
+#if defined(LL_PLAT_A)
+    MCNAPI RideableComponentDefinition();
+
+    MCNAPI RideableComponentDefinition(::SharedTypes::v1_26_60::RideableComponentDefinition&&);
+#endif
+    // NOLINTEND
+
+public:
+    // prevent constructor by default
+    // NOLINTBEGIN
+#if defined(LL_PLAT_A)
+    RideableComponentDefinition& operator=(RideableComponentDefinition const&);
+#endif
     // NOLINTEND
 
 public:
@@ -98,19 +125,39 @@ public:
 public:
     // static variables
     // NOLINTBEGIN
-    MCNAPI static ::std::string_view const& NAME();
+#if defined(LL_PLAT_A)
+    MCNAPI static int const& DEFAULT_CONTROLLING_SEAT();
+
+    MCNAPI static bool const& DEFAULT_PASSENGER_CAN_PICK();
+
+    MCNAPI static bool const& DEFAULT_PULL_IN_ENTITIES();
+
+    MCNAPI static int const& DEFAULT_SEAT_COUNT();
+
+    MCNAPI static bool const& DEFAULT_SKIP_INTERACT_IF_CROUCHING();
+#endif
+
+#if !defined(LL_PLAT_A)
+    MCAPI static ::std::string_view const& NAME();
+#endif
     // NOLINTEND
 
 public:
     // constructor thunks
     // NOLINTBEGIN
-    MCNAPI void* $ctor(::SharedTypes::v1_26_60::RideableComponentDefinition const&);
+    MCNAPI void* $constructor(::SharedTypes::v1_26_60::RideableComponentDefinition const&);
+
+#if defined(LL_PLAT_A)
+    MCNAPI void* $constructor();
+
+    MCNAPI void* $constructor(::SharedTypes::v1_26_60::RideableComponentDefinition&&);
+#endif
     // NOLINTEND
 
 public:
     // destructor thunk
     // NOLINTBEGIN
-    MCNAPI void $dtor();
+    MCNAPI void $destructor();
     // NOLINTEND
 };
 

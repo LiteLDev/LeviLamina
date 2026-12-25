@@ -4,21 +4,20 @@
 
 struct JSExportEntry {
 public:
-// member variables
-// NOLINTBEGIN
-#ifdef LL_PLAT_S
-    ::ll::UntypedStorage<8, 16> mUnk77128f;
-#else // LL_PLAT_C
-    ::ll::UntypedStorage<8, 16> mUnk993748;
-#endif
-    ::ll::UntypedStorage<4, 4> mUnk478611;
-    ::ll::UntypedStorage<4, 4> mUnkade76c;
-    ::ll::UntypedStorage<4, 4> mUnk40f3bc;
+    // member variables
+    // NOLINTBEGIN
+    ::ll::UntypedStorage<8, 16> LL_PLATVAL_CA(mUnk50c1c0, mUnk6f3164);
+    ::ll::UntypedStorage<4, 4>  mUnk37ac22;
+    ::ll::UntypedStorage<4, 4>  mUnk9530b1;
+    ::ll::UntypedStorage<4, 4>  mUnk31b2da;
     // NOLINTEND
 
 public:
     // prevent constructor by default
+    // NOLINTBEGIN
+#if !defined(LL_PLAT_A)
     JSExportEntry& operator=(JSExportEntry const&);
-    JSExportEntry(JSExportEntry const&);
     JSExportEntry();
+#endif
+    // NOLINTEND
 };

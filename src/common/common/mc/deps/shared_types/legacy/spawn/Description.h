@@ -8,35 +8,44 @@ struct Description {
 public:
     // member variables
     // NOLINTBEGIN
-    ::ll::TypedStorage<8, 32, ::std::string> mIdentifier;
-    ::ll::TypedStorage<8, 32, ::std::string> mPopulationControl;
+    ::std::string mIdentifier;
+    ::std::string mPopulationControl;
     // NOLINTEND
-
-public:
-    // prevent constructor by default
-    Description& operator=(Description const&);
-    Description();
 
 public:
     // member functions
     // NOLINTBEGIN
+#if !defined(LL_PLAT_A)
     MCNAPI Description(::SharedTypes::Legacy::Spawn::Description const&);
-
-    MCNAPI ::SharedTypes::Legacy::Spawn::Description& operator=(::SharedTypes::Legacy::Spawn::Description&&);
+#endif
 
     MCNAPI ~Description();
+
+#if !defined(LL_PLAT_A)
+    MCNAPI ::SharedTypes::Legacy::Spawn::Description& operator=(::SharedTypes::Legacy::Spawn::Description&&);
+#endif
+    // NOLINTEND
+
+public:
+    // prevent constructor by default
+    // NOLINTBEGIN
+#if !defined(LL_PLAT_A)
+    Description& operator=(Description const&);
+#endif
     // NOLINTEND
 
 public:
     // constructor thunks
     // NOLINTBEGIN
-    MCNAPI void* $ctor(::SharedTypes::Legacy::Spawn::Description const&);
+#if !defined(LL_PLAT_A)
+    MCNAPI void* $constructor(::SharedTypes::Legacy::Spawn::Description const&);
+#endif
     // NOLINTEND
 
 public:
     // destructor thunk
     // NOLINTBEGIN
-    MCNAPI void $dtor();
+    MCNAPI void $destructor();
     // NOLINTEND
 };
 

@@ -19,22 +19,21 @@ public:
     // NOLINTBEGIN
     virtual ~DataChannelTransportInterface() = default;
 
-    virtual ::webrtc::RTCError OpenChannel(int channel_id, ::webrtc::PriorityValue priority) = 0;
+    virtual ::webrtc::RTCError OpenChannel(int, ::webrtc::PriorityValue) = 0;
 
-    virtual ::webrtc::RTCError
-    SendData(int channel_id, ::webrtc::SendDataParams const& params, ::webrtc::CopyOnWriteBuffer const& buffer) = 0;
+    virtual ::webrtc::RTCError SendData(int, ::webrtc::SendDataParams const&, ::webrtc::CopyOnWriteBuffer const&) = 0;
 
-    virtual ::webrtc::RTCError CloseChannel(int channel_id) = 0;
+    virtual ::webrtc::RTCError CloseChannel(int) = 0;
 
-    virtual void SetDataSink(::webrtc::DataChannelSink* sink) = 0;
+    virtual void SetDataSink(::webrtc::DataChannelSink*) = 0;
 
     virtual bool IsReadyToSend() const = 0;
 
-    virtual uint64 buffered_amount(int channel_id) const = 0;
+    virtual uint64 buffered_amount(int) const = 0;
 
-    virtual uint64 buffered_amount_low_threshold(int channel_id) const = 0;
+    virtual uint64 buffered_amount_low_threshold(int) const = 0;
 
-    virtual void SetBufferedAmountLowThreshold(int channel_id, uint64 bytes) = 0;
+    virtual void SetBufferedAmountLowThreshold(int, uint64) = 0;
     // NOLINTEND
 };
 

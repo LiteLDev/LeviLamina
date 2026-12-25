@@ -16,28 +16,52 @@ class MinecraftScriptSentryRequestSender : public ::ScriptModuleDiagnostics::ISc
 public:
     // member variables
     // NOLINTBEGIN
-    ::ll::UntypedStorage<8, 128> mUnkfa069e;
-    ::ll::UntypedStorage<8, 32>  mUnkbedda0;
+    ::ll::UntypedStorage<8, LL_PLATVAL_CA(128, 112)> mUnk1bbc88;
+    ::ll::UntypedStorage<8, LL_PLATVAL_CA(32, 24)>   mUnk78057e;
     // NOLINTEND
-
-public:
-    // prevent constructor by default
-    MinecraftScriptSentryRequestSender& operator=(MinecraftScriptSentryRequestSender const&);
-    MinecraftScriptSentryRequestSender(MinecraftScriptSentryRequestSender const&);
-    MinecraftScriptSentryRequestSender();
 
 public:
     // virtual functions
     // NOLINTBEGIN
     virtual void sendRequest(::SentryEnvelope sentryEvent) /*override*/;
+
+    virtual ~MinecraftScriptSentryRequestSender() /*override*/ = default;
+    // NOLINTEND
+
+public:
+    // special member functions without symbols
+    // NOLINTBEGIN
+    explicit MinecraftScriptSentryRequestSender(::std::string);
+    // NOLINTEND
+
+public:
+    // prevent constructor by default
+    // NOLINTBEGIN
+    MinecraftScriptSentryRequestSender& operator=(MinecraftScriptSentryRequestSender const&);
+    MinecraftScriptSentryRequestSender();
+    MinecraftScriptSentryRequestSender(MinecraftScriptSentryRequestSender const&);
+    // NOLINTEND
+
+public:
+    // destructor thunk
+    // NOLINTBEGIN
+#if defined(LL_PLAT_A)
+    MCNAPI void $destructor();
+#endif
     // NOLINTEND
 
 public:
     // virtual function thunks
     // NOLINTBEGIN
     MCNAPI void $sendRequest(::SentryEnvelope sentryEvent);
+    // NOLINTEND
 
-
+public:
+    // vftables
+    // NOLINTBEGIN
+#if defined(LL_PLAT_A)
+    MCNAPI static void** $vftable();
+#endif
     // NOLINTEND
 };
 

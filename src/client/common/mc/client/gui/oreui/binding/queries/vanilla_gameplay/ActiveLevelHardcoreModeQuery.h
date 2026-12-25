@@ -21,16 +21,18 @@ class ActiveLevelHardcoreModeQuery : public ::OreUI::QueryBase<::OreUI::ActiveLe
 public:
     // member variables
     // NOLINTBEGIN
-    ::ll::TypedStorage<8, 24, ::Bedrock::NotNullNonOwnerPtr<::Minecraft const>>                 mMinecraft;
-    ::ll::TypedStorage<8, 8, ::Level const*>                                                    mCurrentLevel;
-    ::ll::TypedStorage<8, 16, ::Bedrock::PubSub::Subscription>                                  mLevelSubscription;
-    ::ll::TypedStorage<8, 16, ::Bedrock::PubSub::Subscription>                                  mIsHardcoreSubscription;
-    ::ll::TypedStorage<8, 176, ::OreUI::Property<::std::optional<bool>, ::std::optional<bool>>> mIsHardcoreMode;
+    ::Bedrock::NotNullNonOwnerPtr<::Minecraft const>                mMinecraft;
+    ::Level const*                                                  mCurrentLevel;
+    ::Bedrock::PubSub::Subscription                                 mLevelSubscription;
+    ::Bedrock::PubSub::Subscription                                 mIsHardcoreSubscription;
+    ::OreUI::Property<::std::optional<bool>, ::std::optional<bool>> mIsHardcoreMode;
     // NOLINTEND
 
 public:
-    // prevent constructor by default
-    ActiveLevelHardcoreModeQuery();
+    // virtual functions
+    // NOLINTBEGIN
+    virtual ~ActiveLevelHardcoreModeQuery() /*override*/ = default;
+    // NOLINTEND
 
 public:
     // member functions
@@ -39,9 +41,33 @@ public:
     // NOLINTEND
 
 public:
+    // prevent constructor by default
+    // NOLINTBEGIN
+    ActiveLevelHardcoreModeQuery();
+    // NOLINTEND
+
+public:
     // constructor thunks
     // NOLINTBEGIN
-    MCNAPI void* $ctor(::OreUI::ClientDependencies const& client);
+    MCNAPI void* $constructor(::OreUI::ClientDependencies const& client);
+    // NOLINTEND
+
+public:
+    // destructor thunk
+    // NOLINTBEGIN
+#if defined(LL_PLAT_A)
+    MCNAPI void $destructor();
+#endif
+    // NOLINTEND
+
+public:
+    // vftables
+    // NOLINTBEGIN
+#if defined(LL_PLAT_A)
+    MCNAPI static void** $vftable();
+
+    MCNAPI static void** $vftableForPropertyObject();
+#endif
     // NOLINTEND
 };
 

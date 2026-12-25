@@ -17,16 +17,12 @@ class PackSettingsScreenController : public ::MainMenuScreenController {
 public:
     // member variables
     // NOLINTBEGIN
-    ::ll::TypedStorage<1, 1, bool>                           mHasOpened;
-    ::ll::TypedStorage<8, 192, ::PackSettingsInfo>           mPackSettingsInfo;
-    ::ll::TypedStorage<4, 4, int>                            mInitialSubpackIndex;
-    ::ll::TypedStorage<8, 8, ::PackSettings*>                mPackSettings;
-    ::ll::TypedStorage<8, 8, ::DynamicFormScreenController*> mDynamicFormScreenController;
+    bool                           mHasOpened;
+    ::PackSettingsInfo             mPackSettingsInfo;
+    int                            mInitialSubpackIndex;
+    ::PackSettings*                mPackSettings;
+    ::DynamicFormScreenController* mDynamicFormScreenController;
     // NOLINTEND
-
-public:
-    // prevent constructor by default
-    PackSettingsScreenController();
 
 public:
     // virtual functions
@@ -34,6 +30,8 @@ public:
     virtual void onOpen() /*override*/;
 
     virtual void onTerminate() /*override*/;
+
+    virtual ~PackSettingsScreenController() /*override*/ = default;
     // NOLINTEND
 
 public:
@@ -44,9 +42,23 @@ public:
     // NOLINTEND
 
 public:
+    // prevent constructor by default
+    // NOLINTBEGIN
+    PackSettingsScreenController();
+    // NOLINTEND
+
+public:
     // constructor thunks
     // NOLINTBEGIN
-    MCNAPI void* $ctor(::std::shared_ptr<::MainMenuScreenModel> model, ::PackSettingsInfo packSettingsInfo);
+    MCNAPI void* $constructor(::std::shared_ptr<::MainMenuScreenModel> model, ::PackSettingsInfo packSettingsInfo);
+    // NOLINTEND
+
+public:
+    // destructor thunk
+    // NOLINTBEGIN
+#if defined(LL_PLAT_A)
+    MCNAPI void $destructor();
+#endif
     // NOLINTEND
 
 public:
@@ -55,5 +67,15 @@ public:
     MCNAPI void $onOpen();
 
     MCNAPI void $onTerminate();
+    // NOLINTEND
+
+public:
+    // vftables
+    // NOLINTBEGIN
+#if defined(LL_PLAT_A)
+    MCNAPI static void** $vftable();
+
+    MCNAPI static void** $vftableForEnableNonOwnerReferences();
+#endif
     // NOLINTEND
 };

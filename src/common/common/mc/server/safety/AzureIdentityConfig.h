@@ -8,49 +8,36 @@ struct AzureIdentityConfig {
 public:
     // member variables
     // NOLINTBEGIN
-    ::ll::UntypedStorage<8, 32> mUnkdbc3f9;
-    ::ll::UntypedStorage<8, 32> mUnkf13a47;
-    ::ll::UntypedStorage<8, 32> mUnk8a183b;
+    ::ll::UntypedStorage<8, LL_PLATVAL_CA(32, 24)> mUnk7d826e;
+    ::ll::UntypedStorage<8, LL_PLATVAL_CA(32, 24)> mUnk19656f;
+    ::ll::UntypedStorage<8, LL_PLATVAL_CA(32, 24)> mUnk80d4ac;
     // NOLINTEND
 
-#ifdef LL_PLAT_S
-public:
-    // prevent constructor by default
-    AzureIdentityConfig& operator=(AzureIdentityConfig const&);
-    AzureIdentityConfig();
-
-#else // LL_PLAT_C
-public:
-    // prevent constructor by default
-    AzureIdentityConfig& operator=(AzureIdentityConfig const&);
-    AzureIdentityConfig(AzureIdentityConfig const&);
-    AzureIdentityConfig();
-
-#endif
 public:
     // member functions
     // NOLINTBEGIN
-#ifdef LL_PLAT_S
     MCNAPI AzureIdentityConfig(::Bedrock::Services::AzureIdentityConfig const&);
 
     MCNAPI ~AzureIdentityConfig();
-#endif
+    // NOLINTEND
+
+public:
+    // prevent constructor by default
+    // NOLINTBEGIN
+    AzureIdentityConfig& operator=(AzureIdentityConfig const&);
+    AzureIdentityConfig();
     // NOLINTEND
 
 public:
     // constructor thunks
     // NOLINTBEGIN
-#ifdef LL_PLAT_S
-    MCNAPI void* $ctor(::Bedrock::Services::AzureIdentityConfig const&);
-#endif
+    MCNAPI void* $constructor(::Bedrock::Services::AzureIdentityConfig const&);
     // NOLINTEND
 
 public:
     // destructor thunk
     // NOLINTBEGIN
-#ifdef LL_PLAT_S
-    MCNAPI void $dtor();
-#endif
+    MCNAPI void $destructor();
     // NOLINTEND
 };
 

@@ -3,10 +3,19 @@
 #include "mc/_HeaderOutputPredefine.h"
 
 // auto generated inclusion list
+#include "mc/deps/core/math/Vec3.h"
+#include "mc/deps/shared_types/legacy/FilterSubject.h"
 #include "mc/deps/shared_types/legacy/LevelSoundEvent.h"
 #include "mc/world/actor/ActorDefinitionTrigger.h"
+#include "mc/world/actor/ActorFilterGroup.h"
+#include "mc/world/actor/ai/goal/BaseGoal.h"
+#include "mc/world/actor/ai/goal/BaseMoveToGoal.h"
 #include "mc/world/actor/ai/goal/MoveToPOIGoal.h"
 #include "mc/world/actor/ai/village/POIType.h"
+#include "mc/world/filters/FilterGroup.h"
+#include "mc/world/level/BlockPos.h"
+#include "mc/world/level/pathfinder/Path.h"
+#include "mc/world/phys/AABB.h"
 
 // auto generated forward declare list
 // clang-format off
@@ -18,27 +27,23 @@ class WorkGoal : public ::MoveToPOIGoal {
 public:
     // member variables
     // NOLINTBEGIN
-    ::ll::TypedStorage<4, 4, ::POIType>                              mPOIType;
-    ::ll::TypedStorage<4, 4, int>                                    mMinSoundDelay;
-    ::ll::TypedStorage<4, 4, int>                                    mMaxSoundDelay;
-    ::ll::TypedStorage<4, 4, int>                                    mGoalCooldown;
-    ::ll::TypedStorage<4, 4, int>                                    mActiveTime;
-    ::ll::TypedStorage<1, 1, bool>                                   mCanWorkInRain;
-    ::ll::TypedStorage<4, 4, int>                                    mWorkInRainTolerance;
-    ::ll::TypedStorage<4, 4, int>                                    mCooldownTick;
-    ::ll::TypedStorage<4, 4, int>                                    mActiveTick;
-    ::ll::TypedStorage<4, 4, int>                                    mSoundTick;
-    ::ll::TypedStorage<4, 4, int>                                    mSoundTickMax;
-    ::ll::TypedStorage<1, 1, bool>                                   mCanRainAtLocation;
-    ::ll::TypedStorage<4, 4, int>                                    mRainCheckCooldownTick;
-    ::ll::TypedStorage<8, 104, ::ActorDefinitionTrigger>             mOnArrival;
-    ::ll::TypedStorage<1, 1, bool>                                   mHasEverReachedJobsite;
-    ::ll::TypedStorage<4, 4, ::SharedTypes::Legacy::LevelSoundEvent> mSoundEvent;
+    ::POIType                              mPOIType;
+    int                                    mMinSoundDelay;
+    int                                    mMaxSoundDelay;
+    int                                    mGoalCooldown;
+    int                                    mActiveTime;
+    bool                                   mCanWorkInRain;
+    int                                    mWorkInRainTolerance;
+    int                                    mCooldownTick;
+    int                                    mActiveTick;
+    int                                    mSoundTick;
+    int                                    mSoundTickMax;
+    bool                                   mCanRainAtLocation;
+    int                                    mRainCheckCooldownTick;
+    ::ActorDefinitionTrigger               mOnArrival;
+    bool                                   mHasEverReachedJobsite;
+    ::SharedTypes::Legacy::LevelSoundEvent mSoundEvent;
     // NOLINTEND
-
-public:
-    // prevent constructor by default
-    WorkGoal();
 
 public:
     // virtual functions
@@ -56,6 +61,8 @@ public:
     virtual void tick() /*override*/;
 
     virtual void useWorkstation();
+
+    virtual ~WorkGoal() /*override*/ = default;
     // NOLINTEND
 
 public:
@@ -67,9 +74,29 @@ public:
     // NOLINTEND
 
 public:
+    // special member functions without symbols
+    // NOLINTBEGIN
+    explicit WorkGoal(::Mob&);
+    // NOLINTEND
+
+public:
+    // prevent constructor by default
+    // NOLINTBEGIN
+    WorkGoal();
+    // NOLINTEND
+
+public:
     // constructor thunks
     // NOLINTBEGIN
-    MCNAPI void* $ctor(::Mob& mob, ::std::string name, ::GoalId const& goalId);
+    MCNAPI void* $constructor(::Mob& mob, ::std::string name, ::GoalId const& goalId);
+    // NOLINTEND
+
+public:
+    // destructor thunk
+    // NOLINTBEGIN
+#if defined(LL_PLAT_A)
+    MCNAPI void $destructor();
+#endif
     // NOLINTEND
 
 public:
@@ -77,7 +104,7 @@ public:
     // NOLINTBEGIN
     MCNAPI void $appendDebugInfo(::std::string& str) const;
 
-    MCAPI bool $canUse();
+    LL_PLATVAL_CA(MCAPI, MCNAPI) bool $canUse();
 
     MCNAPI bool $canContinueToUse();
 
@@ -85,11 +112,9 @@ public:
 
     MCNAPI void $stop();
 
-    MCAPI void $tick();
+    LL_PLATVAL_CA(MCAPI, MCNAPI) void $tick();
 
     MCNAPI void $useWorkstation();
-
-
     // NOLINTEND
 
 public:

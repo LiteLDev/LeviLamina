@@ -19,32 +19,80 @@ public:
     public:
         // member variables
         // NOLINTBEGIN
-        ::ll::TypedStorage<8, 32, ::std::string> mInnerMessage;
-        ::ll::TypedStorage<8, 32, ::std::string> mToPlayerId;
-        ::ll::TypedStorage<8, 32, ::std::string> mInnerId;
+        ::std::string mInnerMessage;
+        ::std::string mToPlayerId;
+        ::std::string mInnerId;
+        // NOLINTEND
+
+    public:
+        // member functions
+        // NOLINTBEGIN
+        MCNAPI Params(::JsonRpc::JsonWebRtcMessage::Params const&);
+
+        MCNAPI ~Params();
+
+#if !defined(LL_PLAT_A)
+        MCNAPI ::JsonRpc::JsonWebRtcMessage::Params& operator=(::JsonRpc::JsonWebRtcMessage::Params const&);
+
+        MCNAPI ::JsonRpc::JsonWebRtcMessage::Params& operator=(::JsonRpc::JsonWebRtcMessage::Params&&);
+#endif
+        // NOLINTEND
+
+    public:
+        // prevent constructor by default
+        // NOLINTBEGIN
+#if defined(LL_PLAT_A)
+        Params& operator=(Params const&);
+#endif
+        // NOLINTEND
+
+    public:
+        // constructor thunks
+        // NOLINTBEGIN
+        MCNAPI void* $constructor(::JsonRpc::JsonWebRtcMessage::Params const&);
+        // NOLINTEND
+
+    public:
+        // destructor thunk
+        // NOLINTBEGIN
+        MCNAPI void $destructor();
         // NOLINTEND
     };
 
 public:
     // member variables
     // NOLINTBEGIN
-    ::ll::TypedStorage<8, 96, ::JsonRpc::JsonWebRtcMessage::Params> mParams;
+    ::JsonRpc::JsonWebRtcMessage::Params mParams;
     // NOLINTEND
-
-public:
-    // prevent constructor by default
-    JsonWebRtcMessage();
 
 public:
     // member functions
     // NOLINTBEGIN
-    MCAPI JsonWebRtcMessage(::std::string const& toPlayerId, ::std::string const& innerMessage);
+    LL_PLATVAL_CA(MCAPI, MCNAPI) JsonWebRtcMessage(::std::string const& toPlayerId, ::std::string const& innerMessage);
+
+#if defined(LL_PLAT_A)
+    MCNAPI ~JsonWebRtcMessage();
+#endif
+    // NOLINTEND
+
+public:
+    // prevent constructor by default
+    // NOLINTBEGIN
+    JsonWebRtcMessage();
     // NOLINTEND
 
 public:
     // constructor thunks
     // NOLINTBEGIN
-    MCAPI void* $ctor(::std::string const& toPlayerId, ::std::string const& innerMessage);
+    LL_PLATVAL_CA(MCAPI, MCNAPI) void* $constructor(::std::string const& toPlayerId, ::std::string const& innerMessage);
+    // NOLINTEND
+
+public:
+    // destructor thunk
+    // NOLINTBEGIN
+#if defined(LL_PLAT_A)
+    MCNAPI void $destructor();
+#endif
     // NOLINTEND
 };
 

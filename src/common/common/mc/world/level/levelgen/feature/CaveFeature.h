@@ -41,54 +41,50 @@ public:
         public:
             // member variables
             // NOLINTBEGIN
-            ::ll::TypedStorage<4, 12, ::Vec3 const>                                mStartPos;
-            ::ll::TypedStorage<4, 4, float const>                                  mHorizontalRadius;
-            ::ll::TypedStorage<4, 4, float const>                                  mVerticalRadius;
-            ::ll::TypedStorage<4, 24, ::CaveFeatureUtils::CarvingParameters const> mCarvingParameters;
-            ::ll::TypedStorage<4, 4, int const>                                    mCurrentStep;
-            ::ll::TypedStorage<4, 4, int const>                                    mTotalSteps;
-            ::ll::TypedStorage<4, 4, float const>                                  mThickness;
+            ::Vec3 const                                mStartPos;
+            float const                                 mHorizontalRadius;
+            float const                                 mVerticalRadius;
+            ::CaveFeatureUtils::CarvingParameters const mCarvingParameters;
+            int const                                   mCurrentStep;
+            int const                                   mTotalSteps;
+            float const                                 mThickness;
             // NOLINTEND
         };
 
     public:
         // member variables
         // NOLINTBEGIN
-        ::ll::TypedStorage<4, 4, ::std::atomic<uint>> mUseCount;
-        ::ll::TypedStorage<8, 24, ::std::vector<::CaveFeature::CachedMetaData::CarveEllipsoidParams>>
-            mCarveEllipsoidParamsVector;
+        ::std::atomic<uint>                                                mUseCount;
+        ::std::vector<::CaveFeature::CachedMetaData::CarveEllipsoidParams> mCarveEllipsoidParamsVector;
         // NOLINTEND
     };
 
 public:
     // member variables
     // NOLINTBEGIN
-    ::ll::TypedStorage<8, 8, ::Block const*>       mFillWithBlock;
-    ::ll::TypedStorage<8, 16, ::ExpressionNode>    mWidthMod;
-    ::ll::TypedStorage<4, 4, int>                  mSkipCarveChance;
-    ::ll::TypedStorage<4, 4, int>                  mHeightLimit;
-    ::ll::TypedStorage<4, 8, ::FloatRange>         mYScale;
-    ::ll::TypedStorage<4, 8, ::FloatRange>         mHorizontalRadiusMultiplier;
-    ::ll::TypedStorage<4, 8, ::FloatRange>         mVerticalRadiusMultiplier;
-    ::ll::TypedStorage<4, 8, ::FloatRange>         mFloorLevel;
-    ::ll::TypedStorage<8, 32, ::std::string const> VALID_PASS;
-    ::ll::TypedStorage<4, 4, float const>          X_DAMPENING_FACTOR;
-    ::ll::TypedStorage<4, 4, float const>          Y_DAMPENING_FACTOR;
-    ::ll::TypedStorage<4, 4, float const>          STEEP_FLATTENING_FACTOR;
-    ::ll::TypedStorage<4, 4, float const>          FLATTENING_FACTOR;
-    ::ll::TypedStorage<4, 4, int const>            STEEP_CHANCE;
-    ::ll::TypedStorage<4, 4, int const>            TUNNEL_SKIP_CHANCE;
-    ::ll::TypedStorage<4, 4, int const>            CAVE_COUNT_BASE_FACTOR;
-    ::ll::TypedStorage<4, 4, int const>            ROOM_CARVE_CHANCE;
-    ::ll::TypedStorage<4, 4, int const>            MAX_NUM_TUNNELS_ADDED_ON_ROOM_CARVE;
-    ::ll::TypedStorage<1, 1, bool>                 mCacheEnabled;
-    ::ll::TypedStorage<
-        8,
-        64,
-        ::std::unordered_map<int, ::std::unordered_map<int, ::std::shared_ptr<::CaveFeature::CachedMetaData>>>>
-                                                  mCachedMetaDataMap;
-    ::ll::TypedStorage<8, 80, ::std::mutex>       mCacheMutex;
-    ::ll::TypedStorage<4, 4, ::std::atomic<uint>> mPlaceCount;
+    ::Block const*      mFillWithBlock;
+    ::ExpressionNode    mWidthMod;
+    int                 mSkipCarveChance;
+    int                 mHeightLimit;
+    ::FloatRange        mYScale;
+    ::FloatRange        mHorizontalRadiusMultiplier;
+    ::FloatRange        mVerticalRadiusMultiplier;
+    ::FloatRange        mFloorLevel;
+    ::std::string const VALID_PASS;
+    float const         X_DAMPENING_FACTOR;
+    float const         Y_DAMPENING_FACTOR;
+    float const         STEEP_FLATTENING_FACTOR;
+    float const         FLATTENING_FACTOR;
+    int const           STEEP_CHANCE;
+    int const           TUNNEL_SKIP_CHANCE;
+    int const           CAVE_COUNT_BASE_FACTOR;
+    int const           ROOM_CARVE_CHANCE;
+    int const           MAX_NUM_TUNNELS_ADDED_ON_ROOM_CARVE;
+    bool                mCacheEnabled;
+    ::std::unordered_map<int, ::std::unordered_map<int, ::std::shared_ptr<::CaveFeature::CachedMetaData>>>
+                        mCachedMetaDataMap;
+    ::std::mutex        mCacheMutex;
+    ::std::atomic<uint> mPlaceCount;
     // NOLINTEND
 
 public:
@@ -155,6 +151,20 @@ public:
     // NOLINTBEGIN
     MCNAPI CaveFeature();
 
+#if !defined(LL_PLAT_A)
+    MCNAPI bool carveEllipsoid(
+        ::IBlockWorldGenAPI&                           target,
+        ::CaveFeatureUtils::CarverConfiguration const& configuration,
+        ::Random&                                      random,
+        ::ChunkPos const&                              chunkPos,
+        ::Vec3 const&                                  startPos,
+        float                                          horizontalRadius,
+        float                                          verticalRadius,
+        ::CaveFeatureUtils::CarvingParameters const&   carvingParameters
+    ) const;
+#endif
+
+#if defined(LL_PLAT_A)
     MCNAPI bool carveEllipsoid(
         ::IBlockWorldGenAPI&                           target,
         ::CaveFeatureUtils::CarverConfiguration const& configuration,
@@ -165,24 +175,36 @@ public:
         float const                                    verticalRadius,
         ::CaveFeatureUtils::CarvingParameters const&   carvingParameters
     ) const;
+
+    MCNAPI float getWidthModifier(::RenderParams& renderParams) const;
+#endif
+    // NOLINTEND
+
+public:
+    // static functions
+    // NOLINTBEGIN
+#if defined(LL_PLAT_A)
+    MCNAPI static bool
+    shouldSkipCarving(float const yd, float const xd_sq, float const yd_sq, float const zd_sq, float const floorLevel);
+#endif
     // NOLINTEND
 
 public:
     // constructor thunks
     // NOLINTBEGIN
-    MCNAPI void* $ctor();
+    MCNAPI void* $constructor();
     // NOLINTEND
 
 public:
     // destructor thunk
     // NOLINTBEGIN
-    MCNAPI void $dtor();
+    MCNAPI void $destructor();
     // NOLINTEND
 
 public:
     // virtual function thunks
     // NOLINTBEGIN
-    MCNAPI ::std::optional<::BlockPos> $place(::IFeature::PlacementContext const& context) const;
+    LL_PLATVAL_CA(MCAPI, MCNAPI)::std::optional<::BlockPos> $place(::IFeature::PlacementContext const& context) const;
 
     MCNAPI bool $isValidPlacement(::std::string const& pass);
 
@@ -234,8 +256,6 @@ public:
         ::RenderParams&                                                     renderParams,
         ::std::vector<::CaveFeature::CachedMetaData::CarveEllipsoidParams>& carveParamsOperations
     ) const;
-
-
     // NOLINTEND
 
 public:

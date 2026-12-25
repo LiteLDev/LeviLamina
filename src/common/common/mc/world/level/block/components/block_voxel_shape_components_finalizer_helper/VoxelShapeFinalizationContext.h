@@ -15,18 +15,31 @@ struct VoxelShapeFinalizationContext {
 public:
     // member variables
     // NOLINTBEGIN
-    ::ll::TypedStorage<8, 8, ::BlockComponentStorage&>           mComponents;
-    ::ll::TypedStorage<8, 8, ::VoxelShapes::VoxelShapeRegistry&> mVoxelShapeRegistry;
-    ::ll::TypedStorage<1, 1, bool const>                         mIsVanillaBlock;
-    ::ll::TypedStorage<8, 8, ::BlockType const&>                 mBlockType;
-    ::ll::TypedStorage<1, 1, bool const>                         mIsPermutation;
+    ::BlockComponentStorage&           mComponents;
+    ::VoxelShapes::VoxelShapeRegistry& mVoxelShapeRegistry;
+    bool const                         mIsVanillaBlock;
+    ::BlockType const&                 mBlockType;
+    bool const                         mIsPermutation;
+    // NOLINTEND
+
+public:
+    // special member functions without symbols
+    // NOLINTBEGIN
+    VoxelShapeFinalizationContext(
+        ::BlockComponentStorage&,
+        ::VoxelShapes::VoxelShapeRegistry&,
+        bool,
+        ::BlockType const&,
+        bool
+    );
     // NOLINTEND
 
 public:
     // prevent constructor by default
+    // NOLINTBEGIN
     VoxelShapeFinalizationContext& operator=(VoxelShapeFinalizationContext const&);
-    VoxelShapeFinalizationContext(VoxelShapeFinalizationContext const&);
     VoxelShapeFinalizationContext();
+    // NOLINTEND
 };
 
 } // namespace BlockVoxelShapeComponentsFinalizerHelper

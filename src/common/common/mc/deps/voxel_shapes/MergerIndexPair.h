@@ -8,8 +8,20 @@ struct MergerIndexPair {
 public:
     // member variables
     // NOLINTBEGIN
-    ::ll::TypedStorage<1, 1, schar> first;
-    ::ll::TypedStorage<1, 1, schar> second;
+    schar first;
+    schar second;
+    // NOLINTEND
+
+public:
+    // special member functions without symbols
+    // NOLINTBEGIN
+    MergerIndexPair(schar, schar);
+    // NOLINTEND
+
+public:
+    // prevent constructor by default
+    // NOLINTBEGIN
+    MergerIndexPair();
     // NOLINTEND
 };
 

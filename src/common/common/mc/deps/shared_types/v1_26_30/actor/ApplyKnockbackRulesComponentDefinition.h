@@ -21,46 +21,74 @@ public:
     public:
         // member variables
         // NOLINTBEGIN
-        ::ll::TypedStorage<8, 232, ::SharedTypes::v1_21_20::FilterGroupData> mFilter;
-        ::ll::TypedStorage<4, 4, float>                                      mHorizontalPower;
-        ::ll::TypedStorage<4, 4, float>                                      mVerticalPower;
-        ::ll::TypedStorage<4, 4, float>                                      mVerticalVelocityCap;
-        ::ll::TypedStorage<1, 1, bool>                                       mCheckIfTargetIsImmersedInWater;
-        ::ll::TypedStorage<4, 4, float>                                      mSlowdownScale;
-        ::ll::TypedStorage<1, 1, bool>                                       mScaleWithDamage;
-        ::ll::TypedStorage<1, 1, ::SharedTypes::KnockbackMode>               mKnockbackMode;
-        ::ll::TypedStorage<1, 1, ::SharedTypes::ExtraKnockbackApproach>      mExtraKnockbackApproach;
+        ::SharedTypes::v1_21_20::FilterGroupData mFilter;
+        float                                    mHorizontalPower;
+        float                                    mVerticalPower;
+        float                                    mVerticalVelocityCap;
+        bool                                     mCheckIfTargetIsImmersedInWater;
+        float                                    mSlowdownScale;
+        bool                                     mScaleWithDamage;
+        ::SharedTypes::KnockbackMode             mKnockbackMode;
+        ::SharedTypes::ExtraKnockbackApproach    mExtraKnockbackApproach;
         // NOLINTEND
 
     public:
         // member functions
         // NOLINTBEGIN
+#if !defined(LL_PLAT_A)
+        MCNAPI ApplyKnockbackRulesPreset();
+
         MCNAPI bool operator==(
             ::SharedTypes::v1_26_30::ApplyKnockbackRulesComponentDefinition::ApplyKnockbackRulesPreset const& other
         ) const;
+#endif
         // NOLINTEND
 
     public:
         // static variables
         // NOLINTBEGIN
-        MCNAPI static ::std::string_view const& NAME();
+#if !defined(LL_PLAT_A)
+        MCAPI static ::std::string_view const& NAME();
+#endif
+        // NOLINTEND
+
+    public:
+        // constructor thunks
+        // NOLINTBEGIN
+#if !defined(LL_PLAT_A)
+        MCNAPI void* $constructor();
+#endif
         // NOLINTEND
     };
 
 public:
     // member variables
     // NOLINTBEGIN
-    ::ll::TypedStorage<
-        8,
-        24,
-        ::std::vector<::SharedTypes::v1_26_30::ApplyKnockbackRulesComponentDefinition::ApplyKnockbackRulesPreset>>
-        mPresets;
+    ::std::vector<::SharedTypes::v1_26_30::ApplyKnockbackRulesComponentDefinition::ApplyKnockbackRulesPreset> mPresets;
+    // NOLINTEND
+
+public:
+    // member functions
+    // NOLINTBEGIN
+#if defined(LL_PLAT_A)
+    MCNAPI ~ApplyKnockbackRulesComponentDefinition();
+#endif
     // NOLINTEND
 
 public:
     // static variables
     // NOLINTBEGIN
-    MCNAPI static ::std::string_view const& NAME();
+#if !defined(LL_PLAT_A)
+    MCAPI static ::std::string_view const& NAME();
+#endif
+    // NOLINTEND
+
+public:
+    // destructor thunk
+    // NOLINTBEGIN
+#if defined(LL_PLAT_A)
+    MCNAPI void $destructor();
+#endif
     // NOLINTEND
 };
 

@@ -3,8 +3,13 @@
 #include "mc/_HeaderOutputPredefine.h"
 
 // auto generated inclusion list
-#include "mc/external/webrtc/ArrayView.h"
+#if defined(LL_PLAT_A)
+#include "mc/external/webrtc/DiffServCodePoint.h"
+#endif
 #include "mc/external/webrtc/IceAgentInterface.h"
+#if defined(LL_PLAT_A)
+#include "mc/external/webrtc/IceCandidatePairConfigType.h"
+#endif
 #include "mc/external/webrtc/IceGatheringState.h"
 #include "mc/external/webrtc/IceMode.h"
 #include "mc/external/webrtc/IceRole.h"
@@ -35,8 +40,19 @@ namespace webrtc { class LocalNetworkAccessPermissionInterface; }
 namespace webrtc { class PortAllocator; }
 namespace webrtc { class PortAllocatorSession; }
 namespace webrtc { class PortInterface; }
+#if defined(LL_PLAT_A)
+namespace webrtc { class ReceivedIpPacket; }
+#endif
 namespace webrtc { class SocketAddress; }
+#if defined(LL_PLAT_A)
+namespace webrtc { class StunAttribute; }
+namespace webrtc { class StunByteStringAttribute; }
+#endif
 namespace webrtc { class StunDictionaryWriter; }
+#if defined(LL_PLAT_A)
+namespace webrtc { class StunUInt64Attribute; }
+namespace webrtc { class TimeDelta; }
+#endif
 namespace webrtc { struct AsyncSocketPacketOptions; }
 namespace webrtc { struct CandidatePair; }
 namespace webrtc { struct IceCandidateErrorEvent; }
@@ -45,6 +61,10 @@ namespace webrtc { struct IceParameters; }
 namespace webrtc { struct IceTransportStats; }
 namespace webrtc { struct NetworkRoute; }
 namespace webrtc { struct SentPacketInfo; }
+namespace webrtc { template <typename T0, ::std::ptrdiff_t T1> class ArrayView; }
+#if defined(LL_PLAT_A)
+namespace webrtc { template <typename T0> class RTCErrorOr; }
+#endif
 // clang-format on
 
 namespace webrtc {
@@ -58,95 +78,148 @@ public:
     // clang-format on
 
     // P2PTransportChannel inner types define
+    using OptionMap = ::std::map<::webrtc::Socket::Option, int>;
+
     struct CandidateAndPermission {
     public:
         // member variables
         // NOLINTBEGIN
-        ::ll::UntypedStorage<8, 528> mUnkdc9ac8;
-        ::ll::UntypedStorage<8, 8>   mUnk801293;
+        ::ll::UntypedStorage<8, LL_PLATVAL_CA(528, 432)> mUnk8cd4a0;
+        ::ll::UntypedStorage<8, 8>                       mUnk115792;
         // NOLINTEND
 
     public:
         // prevent constructor by default
+        // NOLINTBEGIN
+#if !defined(LL_PLAT_A)
         CandidateAndPermission& operator=(CandidateAndPermission const&);
-        CandidateAndPermission(CandidateAndPermission const&);
         CandidateAndPermission();
+#endif
+        // NOLINTEND
     };
 
     struct CandidateAndResolver {
     public:
         // member variables
         // NOLINTBEGIN
-        ::ll::UntypedStorage<8, 528> mUnk175a53;
-        ::ll::UntypedStorage<8, 8>   mUnk807731;
+        ::ll::UntypedStorage<8, LL_PLATVAL_CA(528, 432)> mUnk6e7647;
+        ::ll::UntypedStorage<8, 8>                       mUnk2492e6;
+        // NOLINTEND
+
+    public:
+        // member functions
+        // NOLINTBEGIN
+#if defined(LL_PLAT_A)
+        MCNAPI CandidateAndResolver(
+            ::webrtc::Candidate const&                               candidate,
+            ::std::unique_ptr<::webrtc::AsyncDnsResolverInterface>&& resolver
+        );
+
+        MCNAPI ~CandidateAndResolver();
+#endif
+        // NOLINTEND
+
+    public:
+        // special member functions without symbols
+        // NOLINTBEGIN
+#if !defined(LL_PLAT_A)
+        CandidateAndResolver(
+            ::webrtc::Candidate const&                               candidate,
+            ::std::unique_ptr<::webrtc::AsyncDnsResolverInterface>&& resolver
+        );
+#endif
+
+        CandidateAndResolver(::webrtc::P2PTransportChannel::CandidateAndResolver&&) = default;
+
+#if !defined(LL_PLAT_A)
+        ~CandidateAndResolver() = default;
+#endif
+
+        ::webrtc::P2PTransportChannel::CandidateAndResolver&
+        operator=(::webrtc::P2PTransportChannel::CandidateAndResolver&&) = default;
         // NOLINTEND
 
     public:
         // prevent constructor by default
+        // NOLINTBEGIN
         CandidateAndResolver& operator=(CandidateAndResolver const&);
-        CandidateAndResolver(CandidateAndResolver const&);
         CandidateAndResolver();
+        CandidateAndResolver(CandidateAndResolver const&);
+        // NOLINTEND
+
+    public:
+        // constructor thunks
+        // NOLINTBEGIN
+#if defined(LL_PLAT_A)
+        MCNAPI void* $constructor(
+            ::webrtc::Candidate const&                               candidate,
+            ::std::unique_ptr<::webrtc::AsyncDnsResolverInterface>&& resolver
+        );
+#endif
+        // NOLINTEND
+
+    public:
+        // destructor thunk
+        // NOLINTBEGIN
+#if defined(LL_PLAT_A)
+        MCNAPI void $destructor();
+#endif
+        // NOLINTEND
     };
 
 public:
     // member variables
     // NOLINTBEGIN
-    ::ll::UntypedStorage<8, 40>  mUnkc7c778;
-    ::ll::UntypedStorage<8, 32>  mUnkde92b6;
-    ::ll::UntypedStorage<4, 4>   mUnke0f315;
-    ::ll::UntypedStorage<8, 8>   mUnk1319a2;
-    ::ll::UntypedStorage<8, 8>   mUnka8eed9;
-    ::ll::UntypedStorage<8, 8>   mUnka07ab3;
-    ::ll::UntypedStorage<8, 8>   mUnkef0c93;
-    ::ll::UntypedStorage<8, 8>   mUnk1d74be;
-    ::ll::UntypedStorage<1, 1>   mUnk395f7d;
-    ::ll::UntypedStorage<4, 4>   mUnkc48560;
-    ::ll::UntypedStorage<8, 24>  mUnk2a5070;
-    ::ll::UntypedStorage<8, 24>  mUnk577d3a;
-    ::ll::UntypedStorage<8, 24>  mUnk8d628f;
-    ::ll::UntypedStorage<8, 8>   mUnk4c1e5c;
-    ::ll::UntypedStorage<8, 24>  mUnk1cd045;
-    ::ll::UntypedStorage<8, 24>  mUnke24ff9;
-    ::ll::UntypedStorage<1, 1>   mUnk6dbc24;
-    ::ll::UntypedStorage<8, 16>  mUnkc3f5d7;
-    ::ll::UntypedStorage<8, 72>  mUnkd3e9df;
-    ::ll::UntypedStorage<8, 24>  mUnk94e314;
-    ::ll::UntypedStorage<4, 4>   mUnkb1f848;
-    ::ll::UntypedStorage<4, 4>   mUnkf50505;
-    ::ll::UntypedStorage<4, 4>   mUnk8e4414;
-    ::ll::UntypedStorage<8, 8>   mUnk9a15d4;
-    ::ll::UntypedStorage<8, 8>   mUnk16867c;
-    ::ll::UntypedStorage<4, 4>   mUnkf14066;
-    ::ll::UntypedStorage<4, 4>   mUnkd04041;
-    ::ll::UntypedStorage<4, 4>   mUnkb4c889;
-    ::ll::UntypedStorage<4, 128> mUnk1cde3f;
-    ::ll::UntypedStorage<4, 4>   mUnk639e58;
-    ::ll::UntypedStorage<4, 4>   mUnk5e8551;
-    ::ll::UntypedStorage<1, 1>   mUnk973d78;
-    ::ll::UntypedStorage<1, 1>   mUnkf9a9c2;
-    ::ll::UntypedStorage<1, 1>   mUnk35118b;
-    ::ll::UntypedStorage<4, 40>  mUnkefe9e8;
-    ::ll::UntypedStorage<8, 72>  mUnk91b932;
-    ::ll::UntypedStorage<8, 8>   mUnkd629fc;
-    ::ll::UntypedStorage<8, 24>  mUnka78b59;
-    ::ll::UntypedStorage<8, 24>  mUnkcee33b;
-    ::ll::UntypedStorage<8, 8>   mUnk3b742d;
-    ::ll::UntypedStorage<8, 8>   mUnk15e299;
-    ::ll::UntypedStorage<8, 8>   mUnk9f5816;
-    ::ll::UntypedStorage<8, 8>   mUnka600bf;
-    ::ll::UntypedStorage<4, 4>   mUnke026d1;
-    ::ll::UntypedStorage<8, 8>   mUnk9e4e9b;
-    ::ll::UntypedStorage<4, 60>  mUnk702fd5;
-    ::ll::UntypedStorage<8, 64>  mUnk82a0c0;
-    ::ll::UntypedStorage<8, 40>  mUnkd3cde6;
-    ::ll::UntypedStorage<8, 64>  mUnka83f7a;
+    ::ll::UntypedStorage<8, 40>                    mUnka54fa7;
+    ::ll::UntypedStorage<8, LL_PLATVAL_CA(32, 24)> mUnkc6d5bd;
+    ::ll::UntypedStorage<4, 4>                     mUnk578fd4;
+    ::ll::UntypedStorage<8, 8>                     mUnkb172ea;
+    ::ll::UntypedStorage<8, 8>                     mUnke649ce;
+    ::ll::UntypedStorage<8, 8>                     mUnk984c1c;
+    ::ll::UntypedStorage<8, 8>                     mUnk4031c9;
+    ::ll::UntypedStorage<8, 8>                     mUnk64d8ee;
+    ::ll::UntypedStorage<1, 1>                     mUnk395f7d;
+    ::ll::UntypedStorage<4, 4>                     mUnk548035;
+    ::ll::UntypedStorage<8, 24>                    mUnke03198;
+    ::ll::UntypedStorage<8, 24>                    mUnk1f06d2;
+    ::ll::UntypedStorage<8, 24>                    mUnkc8e6f6;
+    ::ll::UntypedStorage<8, 8>                     mUnk96bfc1;
+    ::ll::UntypedStorage<8, 24>                    mUnkf06469;
+    ::ll::UntypedStorage<8, 24>                    mUnk361764;
+    ::ll::UntypedStorage<1, 1>                     mUnk6dbc24;
+    ::ll::UntypedStorage<8, LL_PLATVAL_CA(16, 24)> mUnk6b3be0;
+    ::ll::UntypedStorage<8, LL_PLATVAL_CA(72, 56)> mUnkfc3454;
+    ::ll::UntypedStorage<8, 24>                    mUnkdc4a19;
+    ::ll::UntypedStorage<4, 4>                     mUnk682cee;
+    ::ll::UntypedStorage<4, 4>                     mUnk282446;
+    ::ll::UntypedStorage<4, 4>                     mUnk2633be;
+    ::ll::UntypedStorage<8, 8>                     mUnkcf3373;
+    ::ll::UntypedStorage<8, 8>                     mUnkfc8352;
+    ::ll::UntypedStorage<4, 4>                     mUnka99943;
+    ::ll::UntypedStorage<4, 4>                     mUnkf38ffd;
+    ::ll::UntypedStorage<4, 4>                     mUnkfad076;
+    ::ll::UntypedStorage<4, 128>                   mUnk2630e3;
+    ::ll::UntypedStorage<4, 4>                     mUnk9eed46;
+    ::ll::UntypedStorage<4, 4>                     mUnk3bf22e;
+    ::ll::UntypedStorage<1, 1>                     mUnk973d78;
+    ::ll::UntypedStorage<1, 1>                     mUnkf9a9c2;
+    ::ll::UntypedStorage<1, 1>                     mUnk35118b;
+    ::ll::UntypedStorage<4, 40>                    mUnkc4b2ad;
+    ::ll::UntypedStorage<8, LL_PLATVAL_CA(72, 48)> mUnk6b5647;
+    ::ll::UntypedStorage<8, 8>                     mUnk587106;
+    ::ll::UntypedStorage<8, 24>                    mUnk6bf183;
+    ::ll::UntypedStorage<8, 24>                    mUnk7c67e0;
+    ::ll::UntypedStorage<8, 8>                     mUnk3b742d;
+    ::ll::UntypedStorage<8, 8>                     mUnk15e299;
+    ::ll::UntypedStorage<8, 8>                     mUnk9f5816;
+    ::ll::UntypedStorage<8, 8>                     mUnka600bf;
+    ::ll::UntypedStorage<4, 4>                     mUnkb719fa;
+    ::ll::UntypedStorage<8, 8>                     mUnk1ff998;
+    ::ll::UntypedStorage<4, 60>                    mUnk397bde;
+    ::ll::UntypedStorage<8, LL_PLATVAL_CA(64, 72)> mUnk646405;
+    ::ll::UntypedStorage<8, LL_PLATVAL_CA(40, 56)> mUnk96cb7e;
+    ::ll::UntypedStorage<LL_PLATVAL_CA(8, 16), 64> mUnka66162;
     // NOLINTEND
-
-public:
-    // prevent constructor by default
-    P2PTransportChannel& operator=(P2PTransportChannel const&);
-    P2PTransportChannel(P2PTransportChannel const&);
-    P2PTransportChannel();
 
 public:
     // virtual functions
@@ -243,6 +316,27 @@ public:
 public:
     // member functions
     // NOLINTBEGIN
+#if defined(LL_PLAT_A)
+    MCNAPI P2PTransportChannel(
+        ::webrtc::Environment const& env,
+        ::std::string_view           transport_name,
+        int                          component,
+        ::webrtc::PortAllocator*     allocator
+    );
+#endif
+
+    MCNAPI P2PTransportChannel(
+        ::webrtc::Environment const&                                  env,
+        ::std::string_view                                            transport_name,
+        int                                                           component,
+        ::webrtc::PortAllocator*                                      allocator,
+        ::webrtc::AsyncDnsResolverFactoryInterface*                   async_dns_resolver_factory,
+        ::std::unique_ptr<::webrtc::AsyncDnsResolverFactoryInterface> owned_dns_resolver_factory,
+        ::webrtc::LocalNetworkAccessPermissionFactoryInterface*       lna_permission_factory,
+        ::webrtc::IceControllerFactoryInterface*                      ice_controller_factory,
+        ::webrtc::ActiveIceControllerFactoryInterface*                active_ice_controller_factory
+    );
+
     MCNAPI void AddAllocatorSession(::std::unique_ptr<::webrtc::PortAllocatorSession> session);
 
     MCNAPI void AddConnection(::webrtc::Connection* connection);
@@ -250,7 +344,15 @@ public:
     MCNAPI void
     AddRemoteCandidateWithResult(::webrtc::Candidate candidate, ::webrtc::AsyncDnsResolverResult const& result);
 
+#if defined(LL_PLAT_A)
+    MCNAPI bool AllowedToPruneConnections() const;
+#endif
+
     MCNAPI void CheckLocalNetworkAccessPermission(::webrtc::Candidate const& candidate);
+
+#if defined(LL_PLAT_A)
+    MCNAPI ::webrtc::TimeDelta ComputeEstimatedDisconnectedTime(::webrtc::Connection* old_connection);
+#endif
 
     MCNAPI ::webrtc::IceTransportState ComputeIceTransportState() const;
 
@@ -264,11 +366,49 @@ public:
         ::webrtc::PortInterface*   origin_port
     );
 
+#if defined(LL_PLAT_A)
+    MCNAPI bool CreateConnections(::webrtc::Candidate const& remote_candidate, ::webrtc::PortInterface* origin_port);
+
+    MCNAPI ::webrtc::DiffServCodePoint DefaultDscpValue() const;
+
+    MCNAPI bool FindConnection(::webrtc::Connection const* connection) const;
+
+    MCNAPI ::webrtc::Connection* FindNextPingableConnection();
+
+    MCNAPI ::webrtc::IceParameters const* FindRemoteIceFromUfrag(::std::string_view ufrag, uint* generation) const;
+#endif
+
     MCNAPI void FinishAddingRemoteCandidate(::webrtc::Candidate const& new_remote_candidate);
+
+#if defined(LL_PLAT_A)
+    MCNAPI uint GetNominationAttr(::webrtc::Connection* conn) const;
+
+    MCNAPI uint GetRemoteCandidateGeneration(::webrtc::Candidate const& candidate);
+
+    MCNAPI bool GetUseCandidateAttr(::webrtc::Connection* conn) const;
+
+    MCNAPI void GoogDeltaAckReceived(::webrtc::RTCErrorOr<::webrtc::StunUInt64Attribute const*> error_or_ack);
+
+    MCNAPI ::std::unique_ptr<::webrtc::StunAttribute> GoogDeltaReceived(::webrtc::StunByteStringAttribute const* delta);
+#endif
 
     MCNAPI void HandleAllTimedOut();
 
     MCNAPI bool IsDuplicateRemoteCandidate(::webrtc::Candidate const& candidate);
+
+#if defined(LL_PLAT_A)
+    MCNAPI bool IsPortPruned(::webrtc::PortInterface const* port) const;
+
+    MCNAPI bool IsRemoteCandidatePruned(::webrtc::Candidate const& cand) const;
+
+    MCNAPI void LogCandidatePairConfig(::webrtc::Connection* conn, ::webrtc::IceCandidatePairConfigType type);
+
+    MCNAPI void MarkConnectionPinged(::webrtc::Connection* conn);
+
+    MCNAPI void MaybeStopPortAllocatorSessions();
+
+    MCNAPI void NotifyRoleConflict();
+#endif
 
     MCNAPI void OnCandidateError(::webrtc::PortAllocatorSession*, ::webrtc::IceCandidateErrorEvent const& event);
 
@@ -295,9 +435,17 @@ public:
 
     MCNAPI void OnNominated(::webrtc::Connection* conn);
 
+#if defined(LL_PLAT_A)
+    MCNAPI void OnPortDestroyed(::webrtc::PortInterface* port);
+#endif
+
     MCNAPI void OnPortReady(::webrtc::PortAllocatorSession*, ::webrtc::PortInterface* port);
 
     MCNAPI void OnPortsPruned(::webrtc::PortAllocatorSession*, ::std::vector<::webrtc::PortInterface*> const& ports);
+
+#if defined(LL_PLAT_A)
+    MCNAPI void OnReadPacket(::webrtc::Connection* connection, ::webrtc::ReceivedIpPacket const& packet);
+#endif
 
     MCNAPI void OnReadyToSend(::webrtc::Connection* connection);
 
@@ -314,38 +462,84 @@ public:
         bool                           port_muxed
     );
 
-    MCNAPI P2PTransportChannel(
-        ::webrtc::Environment const&                                  env,
-        ::std::string_view                                            transport_name,
-        int                                                           component,
-        ::webrtc::PortAllocator*                                      allocator,
-        ::webrtc::AsyncDnsResolverFactoryInterface*                   async_dns_resolver_factory,
-        ::std::unique_ptr<::webrtc::AsyncDnsResolverFactoryInterface> owned_dns_resolver_factory,
-        ::webrtc::LocalNetworkAccessPermissionFactoryInterface*       lna_permission_factory,
-        ::webrtc::IceControllerFactoryInterface*                      ice_controller_factory,
-        ::webrtc::ActiveIceControllerFactoryInterface*                active_ice_controller_factory
-    );
-
     MCNAPI void ParseFieldTrials(::webrtc::FieldTrialsView const& field_trials);
 
+#if defined(LL_PLAT_A)
+    MCNAPI uint64 PermissionQueriesOutstandingForTesting() const;
+
+    MCNAPI void PingConnection(::webrtc::Connection* conn);
+#endif
+
     MCNAPI bool PresumedWritable(::webrtc::Connection const* conn) const;
+
+#if defined(LL_PLAT_A)
+    MCNAPI void PruneAllPorts();
+
+    MCNAPI bool PrunePort(::webrtc::PortInterface* port);
+
+    MCNAPI bool ReadyToSend(::webrtc::Connection const* connection) const;
+#endif
 
     MCNAPI void
     RememberRemoteCandidate(::webrtc::Candidate const& remote_candidate, ::webrtc::PortInterface* origin_port);
 
     MCNAPI void RemoveConnection(::webrtc::Connection* connection);
 
+#if defined(LL_PLAT_A)
+    MCNAPI void RemoveConnectionForTest(::webrtc::Connection* connection);
+#endif
+
     MCNAPI void ResolveHostnameCandidate(::webrtc::Candidate const& candidate);
+
+#if defined(LL_PLAT_A)
+    MCNAPI ::webrtc::Candidate SanitizeLocalCandidate(::webrtc::Candidate const& c) const;
+#endif
 
     MCNAPI ::webrtc::Candidate SanitizeRemoteCandidate(::webrtc::Candidate const& c) const;
 
     MCNAPI void SendPingRequestInternal(::webrtc::Connection* connection);
 
-    MCAPI void SwitchSelectedConnectionInternal(::webrtc::Connection* conn, ::webrtc::IceSwitchReason reason);
+#if defined(LL_PLAT_A)
+    MCNAPI void SetReceiving(bool receiving);
+
+    MCNAPI void SetWritable(bool writable);
+#endif
+
+    LL_PLATVAL_CA(MCAPI, MCNAPI)
+    void SwitchSelectedConnectionInternal(::webrtc::Connection* conn, ::webrtc::IceSwitchReason reason);
 
     MCNAPI ::std::string ToString() const;
 
     MCNAPI void UpdateTransportState();
+
+#if defined(LL_PLAT_A)
+    MCNAPI int check_receiving_interval() const;
+
+    MCNAPI ::webrtc::ArrayView<::webrtc::Connection* const> connections() const;
+#endif
+    // NOLINTEND
+
+public:
+    // special member functions without symbols
+    // NOLINTBEGIN
+#if !defined(LL_PLAT_A)
+    P2PTransportChannel(
+        ::webrtc::Environment const& env,
+        ::std::string_view           transport_name,
+        int                          component,
+        ::webrtc::PortAllocator*     allocator
+    );
+#endif
+
+    P2PTransportChannel(::webrtc::P2PTransportChannel const&) = default;
+
+    ::webrtc::P2PTransportChannel& operator=(::webrtc::P2PTransportChannel const&) = default;
+    // NOLINTEND
+
+public:
+    // prevent constructor by default
+    // NOLINTBEGIN
+    P2PTransportChannel();
     // NOLINTEND
 
 public:
@@ -358,7 +552,16 @@ public:
 public:
     // constructor thunks
     // NOLINTBEGIN
-    MCNAPI void* $ctor(
+#if defined(LL_PLAT_A)
+    MCNAPI void* $constructor(
+        ::webrtc::Environment const& env,
+        ::std::string_view           transport_name,
+        int                          component,
+        ::webrtc::PortAllocator*     allocator
+    );
+#endif
+
+    MCNAPI void* $constructor(
         ::webrtc::Environment const&                                  env,
         ::std::string_view                                            transport_name,
         int                                                           component,
@@ -374,7 +577,7 @@ public:
 public:
     // destructor thunk
     // NOLINTBEGIN
-    MCNAPI void $dtor();
+    MCNAPI void $destructor();
     // NOLINTEND
 
 public:
@@ -461,16 +664,20 @@ public:
     MCNAPI ::webrtc::IceParameters const* $local_ice_parameters() const;
 
     MCNAPI ::webrtc::IceParameters const* $remote_ice_parameters() const;
-
-
     // NOLINTEND
 
 public:
     // vftables
     // NOLINTBEGIN
-    MCNAPI static void** $vftableForIceTransportInternal();
-
     MCNAPI static void** $vftableForIceAgentInterface();
+
+#if !defined(LL_PLAT_A)
+    MCNAPI static void** $vftableForIceTransportInternal();
+#endif
+
+#if defined(LL_PLAT_A)
+    MCNAPI static void** $vftable();
+#endif
     // NOLINTEND
 };
 

@@ -13,6 +13,18 @@ namespace dcsctp { class ZeroChecksumAlternateErrorDetectionMethodTag; }
 namespace dcsctp {
 
 class ZeroChecksumAlternateErrorDetectionMethod
-: public ::webrtc::StrongAlias<::dcsctp::ZeroChecksumAlternateErrorDetectionMethodTag, uint> {};
+: public ::webrtc::StrongAlias<::dcsctp::ZeroChecksumAlternateErrorDetectionMethodTag, uint> {
+public:
+    // special member functions without symbols
+    // NOLINTBEGIN
+    explicit ZeroChecksumAlternateErrorDetectionMethod(uint const&);
+    // NOLINTEND
+
+public:
+    // prevent constructor by default
+    // NOLINTBEGIN
+    ZeroChecksumAlternateErrorDetectionMethod();
+    // NOLINTEND
+};
 
 } // namespace dcsctp

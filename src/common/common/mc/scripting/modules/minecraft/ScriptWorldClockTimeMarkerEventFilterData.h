@@ -16,8 +16,56 @@ struct ScriptWorldClockTimeMarkerEventFilterData {
 public:
     // member variables
     // NOLINTBEGIN
-    ::ll::TypedStorage<8, 8, ::gsl::not_null<::WorldClock*>> mClock;
-    ::ll::TypedStorage<8, 48, ::HashedString>                mTimeMarkerName;
+    ::gsl::not_null<::WorldClock*> mClock;
+    ::HashedString                 mTimeMarkerName;
+    // NOLINTEND
+
+public:
+    // member functions
+    // NOLINTBEGIN
+#if defined(LL_PLAT_A)
+    MCNAPI ScriptWorldClockTimeMarkerEventFilterData(
+        ::gsl::not_null<::WorldClock*> clock,
+        ::HashedString const&          timeMarkerName
+    );
+#endif
+
+#if !defined(LL_PLAT_A)
+    MCNAPI ~ScriptWorldClockTimeMarkerEventFilterData();
+#endif
+    // NOLINTEND
+
+public:
+    // special member functions without symbols
+    // NOLINTBEGIN
+#if !defined(LL_PLAT_A)
+    ScriptWorldClockTimeMarkerEventFilterData(
+        ::gsl::not_null<::WorldClock*> clock,
+        ::HashedString const&          timeMarkerName
+    );
+#endif
+    // NOLINTEND
+
+public:
+    // prevent constructor by default
+    // NOLINTBEGIN
+    ScriptWorldClockTimeMarkerEventFilterData();
+    // NOLINTEND
+
+public:
+    // constructor thunks
+    // NOLINTBEGIN
+#if defined(LL_PLAT_A)
+    MCNAPI void* $constructor(::gsl::not_null<::WorldClock*> clock, ::HashedString const& timeMarkerName);
+#endif
+    // NOLINTEND
+
+public:
+    // destructor thunk
+    // NOLINTBEGIN
+#if !defined(LL_PLAT_A)
+    MCNAPI void $destructor();
+#endif
     // NOLINTEND
 };
 

@@ -6,6 +6,6 @@ struct ServerPlayerTeleportingFlagComponent {
 public:
     // member variables
     // NOLINTBEGIN
-    ::ll::TypedStorage<4, 4, int> mTick;
+    int mTick;
     // NOLINTEND
 };

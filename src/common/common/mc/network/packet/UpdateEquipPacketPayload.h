@@ -12,10 +12,44 @@ struct UpdateEquipPacketPayload {
 public:
     // member variables
     // NOLINTBEGIN
-    ::ll::TypedStorage<1, 1, ::ContainerID>                        mContainerId;
-    ::ll::TypedStorage<1, 1, ::SharedTypes::Legacy::ContainerType> mType;
-    ::ll::TypedStorage<4, 4, int>                                  mSize;
-    ::ll::TypedStorage<8, 8, ::ActorUniqueID>                      mEntityUniqueID;
-    ::ll::TypedStorage<8, 24, ::CompoundTag>                       mData;
+    ::ContainerID                        mContainerId;
+    ::SharedTypes::Legacy::ContainerType mType;
+    int                                  mSize;
+    ::ActorUniqueID                      mEntityUniqueID;
+    ::CompoundTag                        mData;
+    // NOLINTEND
+
+public:
+    // special member functions without symbols
+    // NOLINTBEGIN
+    UpdateEquipPacketPayload() = default;
+
+#if !defined(LL_PLAT_A)
+    UpdateEquipPacketPayload(
+        ::ContainerID,
+        ::SharedTypes::Legacy::ContainerType,
+        int,
+        ::CompoundTag&&,
+        ::ActorUniqueID const&
+    );
+#endif
+
+#if defined(LL_PLAT_A)
+    UpdateEquipPacketPayload(
+        ::ContainerID,
+        ::SharedTypes::Legacy::ContainerType,
+        int const,
+        ::CompoundTag&&,
+        ::ActorUniqueID const&
+    );
+#endif
+
+    UpdateEquipPacketPayload(::UpdateEquipPacketPayload const&) = default;
+
+    UpdateEquipPacketPayload(::UpdateEquipPacketPayload&&) = default;
+
+    ::UpdateEquipPacketPayload& operator=(::UpdateEquipPacketPayload const&) = default;
+
+    ::UpdateEquipPacketPayload& operator=(::UpdateEquipPacketPayload&&) = default;
     // NOLINTEND
 };

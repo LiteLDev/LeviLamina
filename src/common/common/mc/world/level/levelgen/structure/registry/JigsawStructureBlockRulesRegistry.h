@@ -17,38 +17,33 @@ public:
     using BlockRulesRegistryMap = ::std::vector<::std::unique_ptr<
         ::std::vector<::std::unique_ptr<::StructurePoolBlockRule, ::std::default_delete<::StructurePoolBlockRule>>>>>;
 
+#if !defined(LL_PLAT_A)
     using StructureProcessorList =
         ::std::vector<::gsl::not_null<::std::shared_ptr<::br::worldgen::StructureProcessor const>>>;
 
     using StructureProcessorPtr = ::gsl::not_null<::std::shared_ptr<::br::worldgen::StructureProcessor const>>;
+#endif
 
 public:
     // member variables
     // NOLINTBEGIN
-    ::ll::TypedStorage<
-        8,
-        24,
-        ::std::vector<::std::unique_ptr<::std::vector<
-            ::std::unique_ptr<::StructurePoolBlockRule, ::std::default_delete<::StructurePoolBlockRule>>>>>>
+    ::std::vector<::std::unique_ptr<
+        ::std::vector<::std::unique_ptr<::StructurePoolBlockRule, ::std::default_delete<::StructurePoolBlockRule>>>>>
         mBlockRulesRegistry;
-    ::ll::TypedStorage<
-        8,
-        64,
-        ::std::unordered_map<::std::string, ::std::vector<::std::unique_ptr<::StructurePoolBlockRule>> const*>>
+    ::std::unordered_map<::std::string, ::std::vector<::std::unique_ptr<::StructurePoolBlockRule>> const*>
         mBlockRuleLookupMap;
-    ::ll::TypedStorage<
-        8,
-        64,
-        ::std::unordered_map<
-            ::std::string,
-            ::gsl::not_null<::std::shared_ptr<
-                ::std::vector<::gsl::not_null<::std::shared_ptr<::br::worldgen::StructureProcessor const>>> const>>>>
+    ::std::unordered_map<
+        ::std::string,
+        ::gsl::not_null<::std::shared_ptr<
+            ::std::vector<::gsl::not_null<::std::shared_ptr<::br::worldgen::StructureProcessor const>>> const>>>
         mProcessors;
     // NOLINTEND
 
 public:
     // member functions
     // NOLINTBEGIN
+    MCNAPI ~JigsawStructureBlockRulesRegistry();
+
     MCNAPI ::std::optional<::gsl::not_null<::std::shared_ptr<
         ::std::vector<::gsl::not_null<::std::shared_ptr<::br::worldgen::StructureProcessor const>>> const>>>
     get(::std::string_view key) const;
@@ -60,10 +55,17 @@ public:
         ::std::vector<::gsl::not_null<::std::shared_ptr<::br::worldgen::StructureProcessor const>>> processors
     );
 
-    MCAPI void registerBlockRules(
+    LL_PLATVAL_CA(MCAPI, MCNAPI)
+    void registerBlockRules(
         ::std::string                                                                                        name,
         ::std::unique_ptr<::std::vector<
             ::std::unique_ptr<::StructurePoolBlockRule, ::std::default_delete<::StructurePoolBlockRule>>>>&& ruleList
     );
+    // NOLINTEND
+
+public:
+    // destructor thunk
+    // NOLINTBEGIN
+    MCNAPI void $destructor();
     // NOLINTEND
 };

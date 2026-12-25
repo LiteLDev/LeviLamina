@@ -4,6 +4,7 @@
 
 // auto generated inclusion list
 #include "mc/client/settings/IOptionPropertyHandler.h"
+#include "mc/client/settings/IPropertyHandler.h"
 
 // auto generated forward declare list
 // clang-format off
@@ -16,19 +17,27 @@ class IOptionLevelDataPropertyHandler : public ::Settings::IOptionPropertyHandle
 public:
     // member variables
     // NOLINTBEGIN
-    ::ll::TypedStorage<8, 8, ::Settings::RegistryBuilder::IBuilderContext&> mContext;
+    ::Settings::RegistryBuilder::IBuilderContext& mContext;
     // NOLINTEND
-
-public:
-    // prevent constructor by default
-    IOptionLevelDataPropertyHandler& operator=(IOptionLevelDataPropertyHandler const&);
-    IOptionLevelDataPropertyHandler(IOptionLevelDataPropertyHandler const&);
-    IOptionLevelDataPropertyHandler();
 
 public:
     // virtual functions
     // NOLINTBEGIN
     virtual ~IOptionLevelDataPropertyHandler() /*override*/ = default;
+    // NOLINTEND
+
+public:
+    // special member functions without symbols
+    // NOLINTBEGIN
+    explicit IOptionLevelDataPropertyHandler(::Settings::RegistryBuilder::IBuilderContext&);
+    // NOLINTEND
+
+public:
+    // prevent constructor by default
+    // NOLINTBEGIN
+    IOptionLevelDataPropertyHandler& operator=(IOptionLevelDataPropertyHandler const&);
+    IOptionLevelDataPropertyHandler();
+    IOptionLevelDataPropertyHandler(IOptionLevelDataPropertyHandler const&);
     // NOLINTEND
 };
 

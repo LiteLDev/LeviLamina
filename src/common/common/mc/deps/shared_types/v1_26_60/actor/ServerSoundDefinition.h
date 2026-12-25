@@ -18,32 +18,36 @@ struct ServerSoundDefinition {
 public:
     // member variables
     // NOLINTBEGIN
-    ::ll::TypedStorage<8, 32, ::std::string>                                                 mSoundEventName;
-    ::ll::TypedStorage<4, 12, ::std::optional<::SharedTypes::v1_26_60::Sound::DurationInfo>> mDurationInfo;
-    ::ll::TypedStorage<8, 152, ::std::optional<::SharedTypes::v1_26_60::Sound::MusicInfo>>   mMusicInfo;
-    ::ll::TypedStorage<
-        8,
-        72,
-        ::std::optional<::std::unordered_map<::std::string, ::SharedTypes::v1_26_60::Sound::TagValueList>>>
-                                                     mTags;
-    ::ll::TypedStorage<4, 8, ::std::optional<float>> mBroadcastRange;
+    ::std::string                                                                                      mSoundEventName;
+    ::std::optional<::SharedTypes::v1_26_60::Sound::DurationInfo>                                      mDurationInfo;
+    ::std::optional<::SharedTypes::v1_26_60::Sound::MusicInfo>                                         mMusicInfo;
+    ::std::optional<::std::unordered_map<::std::string, ::SharedTypes::v1_26_60::Sound::TagValueList>> mTags;
+    ::std::optional<float>                                                                             mBroadcastRange;
     // NOLINTEND
-
-public:
-    // prevent constructor by default
-    ServerSoundDefinition& operator=(ServerSoundDefinition const&);
-    ServerSoundDefinition();
 
 public:
     // member functions
     // NOLINTBEGIN
+    MCNAPI ServerSoundDefinition(::SharedTypes::v1_26_60::Sound::ServerSoundDefinition const&);
+
     MCNAPI ServerSoundDefinition(::SharedTypes::v1_26_60::Sound::ServerSoundDefinition&&);
 
-    MCNAPI ServerSoundDefinition(::SharedTypes::v1_26_60::Sound::ServerSoundDefinition const&);
+    MCNAPI ~ServerSoundDefinition();
 
     MCNAPI bool operator==(::SharedTypes::v1_26_60::Sound::ServerSoundDefinition const&) const;
 
-    MCNAPI ~ServerSoundDefinition();
+#if defined(LL_PLAT_A)
+    MCNAPI ::SharedTypes::v1_26_60::Sound::ServerSoundDefinition&
+    operator=(::SharedTypes::v1_26_60::Sound::ServerSoundDefinition const&);
+#endif
+    // NOLINTEND
+
+public:
+    // prevent constructor by default
+    // NOLINTBEGIN
+#if !defined(LL_PLAT_A)
+    ServerSoundDefinition& operator=(ServerSoundDefinition const&);
+#endif
     // NOLINTEND
 
 public:
@@ -55,15 +59,15 @@ public:
 public:
     // constructor thunks
     // NOLINTBEGIN
-    MCNAPI void* $ctor(::SharedTypes::v1_26_60::Sound::ServerSoundDefinition&&);
+    MCNAPI void* $constructor(::SharedTypes::v1_26_60::Sound::ServerSoundDefinition const&);
 
-    MCNAPI void* $ctor(::SharedTypes::v1_26_60::Sound::ServerSoundDefinition const&);
+    MCNAPI void* $constructor(::SharedTypes::v1_26_60::Sound::ServerSoundDefinition&&);
     // NOLINTEND
 
 public:
     // destructor thunk
     // NOLINTBEGIN
-    MCNAPI void $dtor();
+    MCNAPI void $destructor();
     // NOLINTEND
 };
 

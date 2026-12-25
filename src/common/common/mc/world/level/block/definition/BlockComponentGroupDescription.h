@@ -5,9 +5,9 @@
 // auto generated forward declare list
 // clang-format off
 class HashedString;
-struct BlockComponentDescription;
 namespace cereal { class DynamicValue; }
 namespace cereal { class SerializerContext; }
+struct BlockComponentDescription;
 // clang-format on
 
 struct BlockComponentGroupDescription {
@@ -21,18 +21,21 @@ public:
     struct Components {
     public:
         // Components inner types define
+#if !defined(LL_PLAT_A)
         using CerealDefaultValueOptOut = void;
+#endif
 
     public:
         // member variables
         // NOLINTBEGIN
-        ::ll::TypedStorage<8, 64, ::std::unordered_map<::std::string, ::std::shared_ptr<::BlockComponentDescription>>>
-            mMap;
+        ::std::unordered_map<::std::string, ::std::shared_ptr<::BlockComponentDescription>> mMap;
         // NOLINTEND
 
     public:
         // member functions
         // NOLINTBEGIN
+        MCNAPI ~Components();
+
         MCNAPI void _setCustomComponent(
             ::std::string_view                               compName,
             ::std::shared_ptr<::cereal::DynamicValue> const& compData,
@@ -42,44 +45,66 @@ public:
 
         MCNAPI ::std::shared_ptr<::cereal::DynamicValue>
         getCustomComponent(::cereal::SerializerContext const& context) const;
-
-        MCNAPI ~Components();
         // NOLINTEND
 
     public:
         // destructor thunk
         // NOLINTBEGIN
-        MCNAPI void $dtor();
+        MCNAPI void $destructor();
         // NOLINTEND
     };
 
 public:
     // member variables
     // NOLINTBEGIN
-    ::ll::TypedStorage<8, 64, ::BlockComponentGroupDescription::Components>                  mCerealDescriptions;
-    ::ll::TypedStorage<8, 24, ::std::vector<::HashedString>>                                 mTags;
-    ::ll::TypedStorage<8, 24, ::std::vector<::std::shared_ptr<::BlockComponentDescription>>> mDescriptions;
+    ::BlockComponentGroupDescription::Components                  mCerealDescriptions;
+    ::std::vector<::HashedString>                                 mTags;
+    ::std::vector<::std::shared_ptr<::BlockComponentDescription>> mDescriptions;
     // NOLINTEND
 
 public:
     LLNDAPI BlockComponentDescription* getComponentDescription(::std::string const& name) const;
 
 public:
-    // prevent constructor by default
-    BlockComponentGroupDescription(BlockComponentGroupDescription const&);
-    BlockComponentGroupDescription();
-
-public:
     // member functions
     // NOLINTBEGIN
-    MCNAPI ::BlockComponentGroupDescription& operator=(::BlockComponentGroupDescription const&);
-
     MCNAPI ~BlockComponentGroupDescription();
+
+#if !defined(LL_PLAT_A)
+    MCNAPI ::BlockComponentGroupDescription& operator=(::BlockComponentGroupDescription const&);
+#endif
+
+#if defined(LL_PLAT_A)
+    MCNAPI BlockComponentGroupDescription(::BlockComponentGroupDescription const&);
+
+    MCNAPI ::BlockComponentGroupDescription& operator=(::BlockComponentGroupDescription&&);
+#endif
+    // NOLINTEND
+
+public:
+    // prevent constructor by default
+    // NOLINTBEGIN
+#if !defined(LL_PLAT_A)
+    BlockComponentGroupDescription();
+    BlockComponentGroupDescription(BlockComponentGroupDescription const&);
+#endif
+
+#if defined(LL_PLAT_A)
+    BlockComponentGroupDescription& operator=(BlockComponentGroupDescription const&);
+#endif
+    // NOLINTEND
+
+public:
+    // constructor thunks
+    // NOLINTBEGIN
+#if defined(LL_PLAT_A)
+    MCNAPI void* $constructor(::BlockComponentGroupDescription const&);
+#endif
     // NOLINTEND
 
 public:
     // destructor thunk
     // NOLINTBEGIN
-    MCNAPI void $dtor();
+    MCNAPI void $destructor();
     // NOLINTEND
 };

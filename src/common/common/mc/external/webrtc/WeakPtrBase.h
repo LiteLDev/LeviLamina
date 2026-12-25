@@ -9,37 +9,55 @@ namespace webrtc::internal { class WeakReference; }
 
 namespace webrtc::internal {
 
-class WeakPtrBase {
+class WeakPtrBase : public ::ll::IndirectReturn<WeakPtrBase> {
 public:
     // member variables
     // NOLINTBEGIN
-    ::ll::UntypedStorage<8, 8> mUnk6d98ed;
+    ::ll::UntypedStorage<8, 8> mUnkcb21f0;
     // NOLINTEND
-
-public:
-    // prevent constructor by default
-    WeakPtrBase& operator=(WeakPtrBase const&);
-    WeakPtrBase(WeakPtrBase const&);
-    WeakPtrBase();
 
 public:
     // member functions
     // NOLINTBEGIN
+#if defined(LL_PLAT_A)
+    MCNAPI WeakPtrBase();
+#endif
+
     MCNAPI explicit WeakPtrBase(::webrtc::internal::WeakReference const& ref);
 
     MCNAPI ~WeakPtrBase();
     // NOLINTEND
 
 public:
+    // special member functions without symbols
+    // NOLINTBEGIN
+#if !defined(LL_PLAT_A)
+    WeakPtrBase() = default;
+#endif
+
+    WeakPtrBase(::webrtc::internal::WeakPtrBase const&) = default;
+
+    WeakPtrBase(::webrtc::internal::WeakPtrBase&&) = default;
+
+    ::webrtc::internal::WeakPtrBase& operator=(::webrtc::internal::WeakPtrBase const&) = default;
+
+    ::webrtc::internal::WeakPtrBase& operator=(::webrtc::internal::WeakPtrBase&&) = default;
+    // NOLINTEND
+
+public:
     // constructor thunks
     // NOLINTBEGIN
-    MCNAPI void* $ctor(::webrtc::internal::WeakReference const& ref);
+#if defined(LL_PLAT_A)
+    MCNAPI void* $constructor();
+#endif
+
+    MCNAPI void* $constructor(::webrtc::internal::WeakReference const& ref);
     // NOLINTEND
 
 public:
     // destructor thunk
     // NOLINTBEGIN
-    MCNAPI void $dtor();
+    MCNAPI void $destructor();
     // NOLINTEND
 };
 

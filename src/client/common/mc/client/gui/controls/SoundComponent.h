@@ -30,22 +30,19 @@ public:
     public:
         // member variables
         // NOLINTBEGIN
-        ::ll::TypedStorage<8, 32, ::std::string>                          mSoundName;
-        ::ll::TypedStorage<4, 4, float>                                   mVolume;
-        ::ll::TypedStorage<4, 4, float>                                   mPitch;
-        ::ll::TypedStorage<8, 8, ::std::chrono::steady_clock::time_point> mLastPlayTime;
-        ::ll::TypedStorage<8, 8, ::std::chrono::milliseconds>             mMinTimeBetweenPlays;
-        ::ll::TypedStorage<4, 4, ::ScreenEventType>                       mScreenEventType;
-        ::ll::TypedStorage<4, 8, ::SoundEventConditions>                  mEventConditions;
+        ::std::string                           mSoundName;
+        float                                   mVolume;
+        float                                   mPitch;
+        ::std::chrono::steady_clock::time_point mLastPlayTime;
+        ::std::chrono::milliseconds             mMinTimeBetweenPlays;
+        ::ScreenEventType                       mScreenEventType;
+        ::SoundEventConditions                  mEventConditions;
         // NOLINTEND
-
-    public:
-        // prevent constructor by default
-        SoundEventInfo();
 
     public:
         // member functions
         // NOLINTBEGIN
+#if defined(LL_PLAT_C)
         MCNAPI SoundEventInfo(
             ::std::string                 soundName,
             float                         volume,
@@ -54,12 +51,14 @@ public:
             ::ScreenEventType             screenEventType,
             ::SoundEventConditions const& screenEventConditions
         );
+#endif
         // NOLINTEND
 
     public:
-        // constructor thunks
+        // special member functions without symbols
         // NOLINTBEGIN
-        MCNAPI void* $ctor(
+#if defined(LL_PLAT_A)
+        SoundEventInfo(
             ::std::string                 soundName,
             float                         volume,
             float                         pitch,
@@ -67,23 +66,45 @@ public:
             ::ScreenEventType             screenEventType,
             ::SoundEventConditions const& screenEventConditions
         );
+#endif
+        // NOLINTEND
+
+    public:
+        // prevent constructor by default
+        // NOLINTBEGIN
+        SoundEventInfo();
+        // NOLINTEND
+
+    public:
+        // constructor thunks
+        // NOLINTBEGIN
+#if defined(LL_PLAT_C)
+        MCNAPI void* $constructor(
+            ::std::string                 soundName,
+            float                         volume,
+            float                         pitch,
+            ::std::chrono::milliseconds   minTimeBetweenPlays,
+            ::ScreenEventType             screenEventType,
+            ::SoundEventConditions const& screenEventConditions
+        );
+#endif
         // NOLINTEND
     };
 
 public:
     // member variables
     // NOLINTBEGIN
-    ::ll::TypedStorage<8, 8, ::UISoundPlayer const*>                           mSoundPlayer;
-    ::ll::TypedStorage<4, 4, float>                                            mVolume;
-    ::ll::TypedStorage<4, 4, float>                                            mPitch;
-    ::ll::TypedStorage<8, 32, ::std::string>                                   mSoundName;
-    ::ll::TypedStorage<8, 24, ::std::vector<::SoundComponent::SoundEventInfo>> mSoundEvents;
+    ::UISoundPlayer const*                          mSoundPlayer;
+    float                                           mVolume;
+    float                                           mPitch;
+    ::std::string                                   mSoundName;
+    ::std::vector<::SoundComponent::SoundEventInfo> mSoundEvents;
     // NOLINTEND
 
 public:
     // virtual functions
     // NOLINTBEGIN
-    virtual ~SoundComponent() /*override*/ = default;
+    virtual ~SoundComponent() /*override*/;
 
     virtual ::std::unique_ptr<::UIComponent> clone(::UIControl& cloneOwner) const /*override*/;
 
@@ -113,6 +134,26 @@ public:
     // NOLINTEND
 
 public:
+    // special member functions without symbols
+    // NOLINTBEGIN
+    explicit SoundComponent(::UIControl&);
+    // NOLINTEND
+
+public:
+    // prevent constructor by default
+    // NOLINTBEGIN
+    SoundComponent();
+    // NOLINTEND
+
+public:
+    // destructor thunk
+    // NOLINTBEGIN
+#if defined(LL_PLAT_A)
+    MCNAPI void $destructor();
+#endif
+    // NOLINTEND
+
+public:
     // virtual function thunks
     // NOLINTBEGIN
     MCNAPI ::std::unique_ptr<::UIComponent> $clone(::UIControl& cloneOwner) const;
@@ -127,5 +168,13 @@ public:
         ::UIAnimationController& animationController,
         ::ScreenEvent const&     screenEvent
     );
+    // NOLINTEND
+
+public:
+    // vftables
+    // NOLINTBEGIN
+#if defined(LL_PLAT_A)
+    MCNAPI static void** $vftable();
+#endif
     // NOLINTEND
 };

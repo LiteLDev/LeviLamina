@@ -17,24 +17,28 @@ struct NoiseBlockSpecifier {
 public:
     // member variables
     // NOLINTBEGIN
-    ::ll::TypedStorage<8, 32, ::std::string>                           mNoise;
-    ::ll::TypedStorage<4, 4, float>                                    mThreshold;
-    ::ll::TypedStorage<4, 8, ::SharedTypes::FloatRange>                mRange;
-    ::ll::TypedStorage<8, 96, ::SharedTypes::v1_20_60::BlockSpecifier> mBlock;
+    ::std::string                           mNoise;
+    float                                   mThreshold;
+    ::SharedTypes::FloatRange               mRange;
+    ::SharedTypes::v1_20_60::BlockSpecifier mBlock;
     // NOLINTEND
-
-public:
-    // prevent constructor by default
-    NoiseBlockSpecifier();
 
 public:
     // member functions
     // NOLINTBEGIN
+#if !defined(LL_PLAT_A)
     MCNAPI NoiseBlockSpecifier(::SharedTypes::v1_26_30::NoiseBlockSpecifier const&);
 
     MCNAPI ::SharedTypes::v1_26_30::NoiseBlockSpecifier& operator=(::SharedTypes::v1_26_30::NoiseBlockSpecifier const&);
 
+    MCNAPI ::SharedTypes::v1_26_30::NoiseBlockSpecifier& operator=(::SharedTypes::v1_26_30::NoiseBlockSpecifier&&);
+#endif
+
     MCNAPI bool operator==(::SharedTypes::v1_26_30::NoiseBlockSpecifier const&) const;
+
+#if defined(LL_PLAT_A)
+    MCNAPI ~NoiseBlockSpecifier();
+#endif
     // NOLINTEND
 
 public:
@@ -46,13 +50,25 @@ public:
 public:
     // static variables
     // NOLINTBEGIN
-    MCNAPI static ::std::string_view const& NAME();
+#if !defined(LL_PLAT_A)
+    MCAPI static ::std::string_view const& NAME();
+#endif
     // NOLINTEND
 
 public:
     // constructor thunks
     // NOLINTBEGIN
-    MCNAPI void* $ctor(::SharedTypes::v1_26_30::NoiseBlockSpecifier const&);
+#if !defined(LL_PLAT_A)
+    MCNAPI void* $constructor(::SharedTypes::v1_26_30::NoiseBlockSpecifier const&);
+#endif
+    // NOLINTEND
+
+public:
+    // destructor thunk
+    // NOLINTBEGIN
+#if defined(LL_PLAT_A)
+    MCNAPI void $destructor();
+#endif
     // NOLINTEND
 };
 

@@ -3,29 +3,38 @@
 #include "mc/_HeaderOutputPredefine.h"
 
 // auto generated inclusion list
+#include "mc/deps/core/math/Vec3.h"
+#include "mc/deps/core/string/HashedString.h"
 #include "mc/entity/components/MingleComponent.h"
 #include "mc/world/actor/ActorDefinitionIdentifier.h"
+#include "mc/world/actor/ai/goal/BaseGoal.h"
+#include "mc/world/actor/ai/goal/BaseMoveToGoal.h"
 #include "mc/world/actor/ai/goal/MoveToPOIGoal.h"
+#include "mc/world/actor/ai/village/POIType.h"
+#include "mc/world/level/BlockPos.h"
+#include "mc/world/level/pathfinder/Path.h"
+#include "mc/world/phys/AABB.h"
 
 // auto generated forward declare list
 // clang-format off
 class Actor;
-class MingleComponent;
+class Mob;
+struct GoalId;
 // clang-format on
 
 class MingleGoal : public ::MoveToPOIGoal {
 public:
     // member variables
     // NOLINTBEGIN
-    ::ll::TypedStorage<4, 4, int>                           mCooldownTicks;
-    ::ll::TypedStorage<4, 4, int>                           mCooldownTicksMax;
-    ::ll::TypedStorage<4, 4, int>                           mMingleTicks;
-    ::ll::TypedStorage<4, 4, int>                           mMingleTicksMax;
-    ::ll::TypedStorage<4, 4, int>                           mAvailableTicks;
-    ::ll::TypedStorage<4, 4, int>                           mAvailableTicksMax;
-    ::ll::TypedStorage<4, 4, int>                           mSpeakInterval;
-    ::ll::TypedStorage<8, 176, ::ActorDefinitionIdentifier> mDesiredPartnerType;
-    ::ll::TypedStorage<4, 4, float>                         mMingleDistanceSquared;
+    int                         mCooldownTicks;
+    int                         mCooldownTicksMax;
+    int                         mMingleTicks;
+    int                         mMingleTicksMax;
+    int                         mAvailableTicks;
+    int                         mAvailableTicksMax;
+    int                         mSpeakInterval;
+    ::ActorDefinitionIdentifier mDesiredPartnerType;
+    float                       mMingleDistanceSquared;
     // NOLINTEND
 
 public:
@@ -42,6 +51,8 @@ public:
     virtual void tick() /*override*/;
 
     virtual void appendDebugInfo(::std::string& str) const /*override*/;
+
+    virtual ~MingleGoal() /*override*/ = default;
     // NOLINTEND
 
 public:
@@ -59,6 +70,28 @@ public:
     // NOLINTEND
 
 public:
+    // special member functions without symbols
+    // NOLINTBEGIN
+    explicit MingleGoal(::Mob&);
+
+    MingleGoal(::Mob&, ::std::string, ::GoalId const&);
+    // NOLINTEND
+
+public:
+    // prevent constructor by default
+    // NOLINTBEGIN
+    MingleGoal();
+    // NOLINTEND
+
+public:
+    // destructor thunk
+    // NOLINTBEGIN
+#if defined(LL_PLAT_A)
+    MCNAPI void $destructor();
+#endif
+    // NOLINTEND
+
+public:
     // virtual function thunks
     // NOLINTBEGIN
     MCNAPI bool $canUse();
@@ -72,7 +105,13 @@ public:
     MCNAPI void $tick();
 
     MCNAPI void $appendDebugInfo(::std::string& str) const;
+    // NOLINTEND
 
-
+public:
+    // vftables
+    // NOLINTBEGIN
+#if defined(LL_PLAT_A)
+    MCNAPI static void** $vftable();
+#endif
     // NOLINTEND
 };

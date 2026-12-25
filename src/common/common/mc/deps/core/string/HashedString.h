@@ -146,21 +146,21 @@ public:
 public:
     // constructor thunks
     // NOLINTBEGIN
-    MCNAPI void* $ctor(::HashedString const& rhs);
+    MCNAPI void* $constructor(::HashedString const& rhs);
 
-    MCNAPI void* $ctor(::std::string const& str);
+    MCNAPI void* $constructor(::std::string const& str);
 
-    MCNAPI void* $ctor(char const* str);
+    MCNAPI void* $constructor(char const* str);
 
-    MCNAPI void* $ctor(::std::string_view str);
+    MCNAPI void* $constructor(::std::string_view str);
 
-    MCNAPI void* $ctor(uint64 hash, char const* str);
+    MCNAPI void* $constructor(uint64 hash, char const* str);
     // NOLINTEND
 
 public:
     // destructor thunk
     // NOLINTBEGIN
-    MCNAPI void $dtor();
+    MCNAPI void $destructor();
     // NOLINTEND
 };
 

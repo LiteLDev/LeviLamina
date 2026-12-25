@@ -8,8 +8,8 @@ struct Bounds {
 public:
     // member variables
     // NOLINTBEGIN
-    ::ll::TypedStorage<4, 4, int> mHeightMinimum;
-    ::ll::TypedStorage<4, 4, int> mHeightMaximum;
+    int mHeightMinimum;
+    int mHeightMaximum;
     // NOLINTEND
 };
 

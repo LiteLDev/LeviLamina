@@ -12,11 +12,35 @@ namespace Scripting { struct ClassBinding; }
 
 namespace ScriptModuleMinecraft {
 
-class ScriptPotionDeliveryType {
+class ScriptPotionDeliveryType : public ::ll::IndirectReturn<ScriptPotionDeliveryType> {
 public:
     // member variables
     // NOLINTBEGIN
-    ::ll::TypedStorage<4, 4, ::PotionType> mPotionType;
+    ::PotionType mPotionType;
+    // NOLINTEND
+
+public:
+    // special member functions without symbols
+    // NOLINTBEGIN
+    ScriptPotionDeliveryType(::ScriptModuleMinecraft::ScriptPotionDeliveryType const&) = default;
+
+    ScriptPotionDeliveryType(::ScriptModuleMinecraft::ScriptPotionDeliveryType&&) = default;
+
+    explicit ScriptPotionDeliveryType(::PotionType);
+
+    ~ScriptPotionDeliveryType() = default;
+
+    ::ScriptModuleMinecraft::ScriptPotionDeliveryType&
+    operator=(::ScriptModuleMinecraft::ScriptPotionDeliveryType const&) = default;
+
+    ::ScriptModuleMinecraft::ScriptPotionDeliveryType&
+    operator=(::ScriptModuleMinecraft::ScriptPotionDeliveryType&&) = default;
+    // NOLINTEND
+
+public:
+    // prevent constructor by default
+    // NOLINTBEGIN
+    ScriptPotionDeliveryType();
     // NOLINTEND
 
 public:

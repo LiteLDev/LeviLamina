@@ -5,7 +5,6 @@
 // auto generated inclusion list
 #include "mc/deps/core/string/HashedString.h"
 #include "mc/deps/core/utility/NonOwnerPointer.h"
-#include "mc/deps/resource_processing/category/CategoryLoader.h"
 
 // auto generated forward declare list
 // clang-format off
@@ -14,8 +13,10 @@ class LinkedAssetValidator;
 class ParticleEffectInfo;
 class ResourceLoadManager;
 class ResourcePackManager;
+namespace Bedrock::Resources { template <typename T0> class CategoryLoader; }
 namespace ParticleSystem { class ParticleEffectComponentRegistry; }
 namespace ParticleSystem { struct ParticleEffectLoaderTraits; }
+namespace cereal { struct ReflectionCtx; }
 // clang-format on
 
 class ParticleEffectGroup {
@@ -26,32 +27,63 @@ public:
 public:
     // member variables
     // NOLINTBEGIN
-    ::ll::TypedStorage<8, 64, ::std::unordered_map<::HashedString, ::std::shared_ptr<::ParticleEffectInfo>>>
-                                            mParticleEffectInfos;
-    ::ll::TypedStorage<8, 80, ::std::mutex> mParticleEffectInfoLock;
-    ::ll::TypedStorage<8, 272, ::Bedrock::Resources::CategoryLoader<::ParticleSystem::ParticleEffectLoaderTraits>>
-                                                    mLoader;
-    ::ll::TypedStorage<8, 8, ::IMinecraftEventing&> mEventing;
+    ::std::unordered_map<::HashedString, ::std::shared_ptr<::ParticleEffectInfo>> mParticleEffectInfos;
+    ::std::mutex                                                                  mParticleEffectInfoLock;
+    ::ll::UntypedStorage<LL_PLATVAL_SC(16, 8), LL_PLATVAL_SC(256, 272)>           mLoader;
+    ::IMinecraftEventing&                                                         mEventing;
     // NOLINTEND
-
-public:
-    // prevent constructor by default
-    ParticleEffectGroup& operator=(ParticleEffectGroup const&);
-    ParticleEffectGroup(ParticleEffectGroup const&);
-    ParticleEffectGroup();
 
 public:
     // member functions
     // NOLINTBEGIN
-    MCAPI ::std::shared_ptr<::ParticleEffectInfo> getParticleEffectInfo(::HashedString const& name);
+#if defined(LL_PLAT_A)
+    MCNAPI ParticleEffectGroup(::cereal::ReflectionCtx& ctx, ::IMinecraftEventing& eventing);
+#endif
 
-    MCAPI void loadParticleEffects(
+    MCNAPI ~ParticleEffectGroup();
+
+    LL_PLATVAL_SC(MCNAPI, MCAPI)::std::shared_ptr<::ParticleEffectInfo> getParticleEffectInfo(
+        ::HashedString const& name
+    );
+
+    LL_PLATVAL_SC(MCNAPI, MCAPI)
+    void loadParticleEffects(
         ::ResourcePackManager&                                   resourcePackManager,
         ::Bedrock::NotNullNonOwnerPtr<::ResourceLoadManager>     resourceLoadManager,
         ::ParticleSystem::ParticleEffectComponentRegistry const& particleComponentRegistry,
         ::LinkedAssetValidator&                                  validator
     );
 
-    MCAPI void unloadParticleEffects();
+    LL_PLATVAL_SC(MCNAPI, MCAPI) void unloadParticleEffects();
+    // NOLINTEND
+
+public:
+    // special member functions without symbols
+    // NOLINTBEGIN
+#if defined(LL_PLAT_C)
+    ParticleEffectGroup(::cereal::ReflectionCtx& ctx, ::IMinecraftEventing& eventing);
+#endif
+    // NOLINTEND
+
+public:
+    // prevent constructor by default
+    // NOLINTBEGIN
+    ParticleEffectGroup& operator=(ParticleEffectGroup const&);
+    ParticleEffectGroup();
+    ParticleEffectGroup(ParticleEffectGroup const&);
+    // NOLINTEND
+
+public:
+    // constructor thunks
+    // NOLINTBEGIN
+#if defined(LL_PLAT_A)
+    MCNAPI void* $constructor(::cereal::ReflectionCtx& ctx, ::IMinecraftEventing& eventing);
+#endif
+    // NOLINTEND
+
+public:
+    // destructor thunk
+    // NOLINTBEGIN
+    MCNAPI void $destructor();
     // NOLINTEND
 };

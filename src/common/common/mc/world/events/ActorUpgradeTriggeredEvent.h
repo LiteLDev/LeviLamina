@@ -11,13 +11,33 @@ struct ActorUpgradeTriggeredEvent {
 public:
     // member variables
     // NOLINTBEGIN
-    ::ll::TypedStorage<8, 8, ::Actor&>             mActor;
-    ::ll::TypedStorage<8, 32, ::std::string const> mUpgrade;
+    ::Actor&            mActor;
+    ::std::string const mUpgrade;
+    // NOLINTEND
+
+public:
+    // member functions
+    // NOLINTBEGIN
+#if !defined(LL_PLAT_A)
+    MCNAPI ~ActorUpgradeTriggeredEvent();
+#endif
     // NOLINTEND
 
 public:
     // prevent constructor by default
+    // NOLINTBEGIN
+#if !defined(LL_PLAT_A)
     ActorUpgradeTriggeredEvent& operator=(ActorUpgradeTriggeredEvent const&);
-    ActorUpgradeTriggeredEvent(ActorUpgradeTriggeredEvent const&);
     ActorUpgradeTriggeredEvent();
+    ActorUpgradeTriggeredEvent(ActorUpgradeTriggeredEvent const&);
+#endif
+    // NOLINTEND
+
+public:
+    // destructor thunk
+    // NOLINTBEGIN
+#if !defined(LL_PLAT_A)
+    MCNAPI void $destructor();
+#endif
+    // NOLINTEND
 };

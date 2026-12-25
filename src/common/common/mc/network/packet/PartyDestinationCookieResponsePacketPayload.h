@@ -6,7 +6,15 @@ struct PartyDestinationCookieResponsePacketPayload {
 public:
     // member variables
     // NOLINTBEGIN
-    ::ll::TypedStorage<8, 32, ::std::string> mCookie;
-    ::ll::TypedStorage<1, 1, bool>           mAccepted;
+    ::std::string mCookie;
+    bool          mAccepted;
+    // NOLINTEND
+
+public:
+    // special member functions without symbols
+    // NOLINTBEGIN
+    PartyDestinationCookieResponsePacketPayload() = default;
+
+    PartyDestinationCookieResponsePacketPayload(::std::string, bool);
     // NOLINTEND
 };

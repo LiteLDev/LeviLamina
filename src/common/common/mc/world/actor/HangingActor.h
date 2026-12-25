@@ -26,14 +26,10 @@ class HangingActor : public ::Actor {
 public:
     // member variables
     // NOLINTBEGIN
-    ::ll::TypedStorage<4, 4, int> mDirection;
-    ::ll::TypedStorage<4, 4, int> mTicksToWouldSurviveCheck;
-    ::ll::TypedStorage<4, 4, int> mWouldSurviveCheckCooldown;
+    int mDirection;
+    int mTicksToWouldSurviveCheck;
+    int mWouldSurviveCheckCooldown;
     // NOLINTEND
-
-public:
-    // prevent constructor by default
-    HangingActor();
 
 public:
     // virtual functions
@@ -63,6 +59,8 @@ public:
     virtual void addAdditionalSaveData(::CompoundTag& tag) const /*override*/;
 
     virtual void readAdditionalSaveData(::CompoundTag const& tag, ::DataLoadHelper& dataLoadHelper) /*override*/;
+
+    virtual ~HangingActor() /*override*/ = default;
     // NOLINTEND
 
 public:
@@ -81,27 +79,25 @@ public:
 
     MCNAPI void _calculateAABB();
 
-#ifdef LL_PLAT_S
     MCNAPI void _calculateActorPositionFromPlacementPosition(::BlockPos const& blockPos);
-#endif
 
-#ifdef LL_PLAT_C
-    MCNAPI void _calculateActorPositionFromPlacementPosition(::BlockPos const& blockPos);
-#endif
-
-#ifdef LL_PLAT_S
     MCNAPI bool _wouldSurvive(::BlockSource& region, ::BlockPos const& blockPos, bool beingPlaced);
-#endif
 
-#ifdef LL_PLAT_C
-    MCNAPI bool _wouldSurvive(::BlockSource& region, ::BlockPos const& blockPos, bool beingPlaced);
+#if defined(LL_PLAT_A)
+    MCNAPI int getDirection() const;
 #endif
+    // NOLINTEND
+
+public:
+    // prevent constructor by default
+    // NOLINTBEGIN
+    HangingActor();
     // NOLINTEND
 
 public:
     // constructor thunks
     // NOLINTBEGIN
-    MCNAPI void* $ctor(
+    MCNAPI void* $constructor(
         ::ActorDefinitionGroup*            definitions,
         ::ActorDefinitionIdentifier const& definitionName,
         ::EntityContext&                   entityContext,
@@ -131,7 +127,13 @@ public:
     MCNAPI void $addAdditionalSaveData(::CompoundTag& tag) const;
 
     MCNAPI void $readAdditionalSaveData(::CompoundTag const& tag, ::DataLoadHelper& dataLoadHelper);
+    // NOLINTEND
 
-
+public:
+    // vftables
+    // NOLINTBEGIN
+#if defined(LL_PLAT_A)
+    MCNAPI static void** $vftable();
+#endif
     // NOLINTEND
 };

@@ -14,6 +14,36 @@ class BlockStateRegistry {
 public:
     // member variables
     // NOLINTBEGIN
-    ::ll::TypedStorage<8, 64, ::std::unordered_map<::HashedString, ::BlockState const*>> mBlockStateMap;
+    ::std::unordered_map<::HashedString, ::BlockState const*> mBlockStateMap;
+    // NOLINTEND
+
+public:
+    // member functions
+    // NOLINTBEGIN
+#if defined(LL_PLAT_A)
+    MCNAPI ~BlockStateRegistry();
+#endif
+    // NOLINTEND
+
+public:
+    // special member functions without symbols
+    // NOLINTBEGIN
+    BlockStateRegistry() = default;
+
+    BlockStateRegistry(::BlockStateRegistry const&) = default;
+
+#if !defined(LL_PLAT_A)
+    ~BlockStateRegistry() = default;
+#endif
+
+    ::BlockStateRegistry& operator=(::BlockStateRegistry const&) = default;
+    // NOLINTEND
+
+public:
+    // destructor thunk
+    // NOLINTBEGIN
+#if defined(LL_PLAT_A)
+    MCNAPI void $destructor();
+#endif
     // NOLINTEND
 };

@@ -12,5 +12,5 @@ enum class DownloaderResult : int {
     FileTooBig             = 6,
     Unknown                = 7,
     Canceled               = 8,
-    Count                  = 9,
+    COUNT                  = 9,
 };

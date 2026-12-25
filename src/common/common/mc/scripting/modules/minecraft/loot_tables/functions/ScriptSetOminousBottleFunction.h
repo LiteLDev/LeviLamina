@@ -9,6 +9,7 @@
 // clang-format off
 class LootItemFunction;
 class SetOminousBottleFunction;
+namespace Scripting { class WeakLifetimeScope; }
 namespace Scripting { struct ClassBinding; }
 // clang-format on
 
@@ -18,19 +19,29 @@ class ScriptSetOminousBottleFunction : public ::ScriptModuleMinecraft::ScriptLoo
 public:
     // member variables
     // NOLINTBEGIN
-    ::ll::TypedStorage<8, 8, ::SetOminousBottleFunction const&> mFunction;
+    ::SetOminousBottleFunction const& mFunction;
     // NOLINTEND
-
-public:
-    // prevent constructor by default
-    ScriptSetOminousBottleFunction& operator=(ScriptSetOminousBottleFunction const&);
-    ScriptSetOminousBottleFunction(ScriptSetOminousBottleFunction const&);
-    ScriptSetOminousBottleFunction();
 
 public:
     // virtual functions
     // NOLINTBEGIN
     virtual ::LootItemFunction const& _getFunction() const /*override*/;
+
+    virtual ~ScriptSetOminousBottleFunction() /*override*/ = default;
+    // NOLINTEND
+
+public:
+    // special member functions without symbols
+    // NOLINTBEGIN
+    ScriptSetOminousBottleFunction(::Scripting::WeakLifetimeScope const&, ::SetOminousBottleFunction&);
+    // NOLINTEND
+
+public:
+    // prevent constructor by default
+    // NOLINTBEGIN
+    ScriptSetOminousBottleFunction& operator=(ScriptSetOminousBottleFunction const&);
+    ScriptSetOminousBottleFunction();
+    ScriptSetOminousBottleFunction(ScriptSetOminousBottleFunction const&);
     // NOLINTEND
 
 public:
@@ -43,8 +54,6 @@ public:
     // virtual function thunks
     // NOLINTBEGIN
     MCNAPI ::LootItemFunction const& $_getFunction() const;
-
-
     // NOLINTEND
 
 public:

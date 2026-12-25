@@ -18,13 +18,9 @@ class FunctionAction : public ::IRequestAction {
 public:
     // member variables
     // NOLINTBEGIN
-    ::ll::TypedStorage<8, 8, ::std::unique_ptr<::CommandOrigin>> mCommandOrigin;
-    ::ll::TypedStorage<8, 32, ::std::string>                     mFilePath;
+    ::std::unique_ptr<::CommandOrigin> mCommandOrigin;
+    ::std::string                      mFilePath;
     // NOLINTEND
-
-public:
-    // prevent constructor by default
-    FunctionAction();
 
 public:
     // virtual functions
@@ -42,6 +38,16 @@ public:
     // member functions
     // NOLINTBEGIN
     MCNAPI FunctionAction(::std::string const& filePath, ::std::unique_ptr<::CommandOrigin> commandOrigin);
+
+#if defined(LL_PLAT_A)
+    MCNAPI ::std::string const& getFilePath() const;
+#endif
+    // NOLINTEND
+
+public:
+    // prevent constructor by default
+    // NOLINTBEGIN
+    FunctionAction();
     // NOLINTEND
 
 public:
@@ -55,13 +61,13 @@ public:
 public:
     // constructor thunks
     // NOLINTBEGIN
-    MCNAPI void* $ctor(::std::string const& filePath, ::std::unique_ptr<::CommandOrigin> commandOrigin);
+    MCNAPI void* $constructor(::std::string const& filePath, ::std::unique_ptr<::CommandOrigin> commandOrigin);
     // NOLINTEND
 
 public:
     // destructor thunk
     // NOLINTBEGIN
-    MCNAPI void $dtor();
+    MCNAPI void $destructor();
     // NOLINTEND
 
 public:
@@ -71,7 +77,7 @@ public:
 
     MCNAPI void $serialize(::CompoundTag& tag);
 
-
+    MCNAPI bool $operator_eq(::IRequestAction const& action) const;
     // NOLINTEND
 
 public:

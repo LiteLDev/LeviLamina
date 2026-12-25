@@ -16,15 +16,11 @@ class DisconnectScreenController : public ::MinecraftScreenController {
 public:
     // member variables
     // NOLINTBEGIN
-    ::ll::TypedStorage<8, 32, ::std::string> mTitleMessage;
-    ::ll::TypedStorage<8, 32, ::std::string> mTelemetryOverride;
-    ::ll::TypedStorage<8, 32, ::std::string> mDisconnectString;
-    ::ll::TypedStorage<1, 1, bool>           mShowAccountSettingUriButton;
+    ::std::string mTitleMessage;
+    ::std::string mTelemetryOverride;
+    ::std::string mDisconnectString;
+    bool          mShowAccountSettingUriButton;
     // NOLINTEND
-
-public:
-    // prevent constructor by default
-    DisconnectScreenController();
 
 public:
     // virtual functions
@@ -56,9 +52,15 @@ public:
     // NOLINTEND
 
 public:
+    // prevent constructor by default
+    // NOLINTBEGIN
+    DisconnectScreenController();
+    // NOLINTEND
+
+public:
     // constructor thunks
     // NOLINTBEGIN
-    MCNAPI void* $ctor(
+    MCNAPI void* $constructor(
         ::std::shared_ptr<::MinecraftScreenModel> model,
         ::std::string const&                      titleMessage,
         ::std::string const&                      displayMessage,
@@ -69,7 +71,7 @@ public:
 public:
     // destructor thunk
     // NOLINTBEGIN
-    MCNAPI void $dtor();
+    MCNAPI void $destructor();
     // NOLINTEND
 
 public:
@@ -93,6 +95,12 @@ public:
     // NOLINTBEGIN
     MCNAPI static void** $vftableForEnableNonOwnerReferences();
 
+#if defined(LL_PLAT_C)
     MCNAPI static void** $vftableForScreenController();
+#endif
+
+#if defined(LL_PLAT_A)
+    MCNAPI static void** $vftable();
+#endif
     // NOLINTEND
 };

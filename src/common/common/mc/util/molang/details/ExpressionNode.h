@@ -4,23 +4,29 @@
 
 // auto generated inclusion list
 #include "mc/molang/MolangVersion.h"
-#include "mc/platform/brstd/bitset.h"
-#include "mc/platform/brstd/flat_set.h"
 #include "mc/platform/brstd/function_ref.h"
 #include "mc/util/MolangCompileResult.h"
+#if !defined(LL_PLAT_S)
 #include "mc/util/molang/ExpressionNode.h"
+#endif
 #include "mc/util/molang/ExpressionOp.h"
 
 // auto generated forward declare list
 // clang-format off
 class HashedString;
+#if defined(LL_PLAT_A)
 class RenderParams;
-struct MolangEvalParams;
-struct MolangParseConfig;
-struct MolangScriptArg;
+#endif
 namespace Json { class Value; }
 namespace Molang::details { class Program; }
 namespace Molang::details { struct MolangProgramBuildState; }
+#if !defined(LL_PLAT_S)
+namespace brstd { template <typename T0, typename T1, typename T2> class flat_set; }
+#endif
+namespace brstd { template <uint64 T0, typename T1> class bitset; }
+struct MolangEvalParams;
+struct MolangParseConfig;
+struct MolangScriptArg;
 // clang-format on
 
 namespace Molang::details {
@@ -29,40 +35,53 @@ class ExpressionNode {
 public:
     // member variables
     // NOLINTBEGIN
-    ::ll::UntypedStorage<2, 2> mUnkf560f0;
-    ::ll::UntypedStorage<4, 4> mUnk4e6e98;
-    ::ll::UntypedStorage<4, 4> mUnk56c08e;
-#ifdef LL_PLAT_S
-    ::ll::UntypedStorage<8, 88> mUnka6816f;
-#else // LL_PLAT_C
-    ::ll::UntypedStorage<8, 96> mUnka6816f;
-#endif
-    ::ll::UntypedStorage<8, 24> mUnk731c4e;
+    ::ll::UntypedStorage<2, 2>                     mUnk83eb95;
+    ::ll::UntypedStorage<4, 4>                     mUnk85a6b6;
+    ::ll::UntypedStorage<4, 4>                     mUnkf67aea;
+    ::ll::UntypedStorage<8, LL_PLATVAL_SC(88, 96)> mUnkbadde6;
+    ::ll::UntypedStorage<8, 24>                    mUnk30ab70;
     // NOLINTEND
-
-public:
-    // prevent constructor by default
-    ExpressionNode& operator=(ExpressionNode const&);
-    ExpressionNode();
 
 public:
     // member functions
     // NOLINTBEGIN
+    MCNAPI ExpressionNode(::Molang::details::ExpressionNode const& rhs);
+
     MCNAPI ExpressionNode(::Molang::details::ExpressionNode&& rhs);
 
-    MCNAPI ExpressionNode(::Molang::details::ExpressionNode const& rhs);
+#if defined(LL_PLAT_A)
+    MCNAPI explicit ExpressionNode(float value);
+
+    MCNAPI ExpressionNode(::MolangScriptArg value, ::ExpressionOp op);
+#endif
+
+    MCNAPI ~ExpressionNode();
 
     MCNAPI bool _checkAllOperationsAreValid() const;
 
-    MCNAPI bool _optimize(::MolangVersion const version, ::RenderParams& outRenderParams, int recursionDepth);
+#if !defined(LL_PLAT_A)
+    MCNAPI bool _optimize(::MolangVersion version, int recursionDepth);
+#endif
 
     MCNAPI bool _processBinaryExpressions(::brstd::function_ref<bool(::ExpressionOp)> predicate);
 
     MCNAPI bool _processTernaryAndConditionalExpressions();
 
-    MCNAPI bool _validate(::MolangVersion const version, bool inLoop, int inAssignmentLHSDepth) const;
+#if !defined(LL_PLAT_A)
+    MCNAPI bool _validate(::MolangVersion version, bool inLoop, int inAssignmentLHSDepth) const;
+#endif
 
+#if defined(LL_PLAT_A)
+    MCNAPI bool _validate(::MolangVersion const version, bool inLoop, int inAssignmentLHSDepth) const;
+#endif
+
+#if !defined(LL_PLAT_A)
+    MCNAPI bool _validateChildrenAreNumerical(::MolangVersion version) const;
+#endif
+
+#if defined(LL_PLAT_A)
     MCNAPI bool _validateChildrenAreNumerical(::MolangVersion const version) const;
+#endif
 
     MCNAPI bool areAllChildrenEqual() const;
 
@@ -73,6 +92,10 @@ public:
     MCNAPI uint64 getTreeHash(bool sideEffectsReturnZero) const;
 
     MCNAPI bool getTreeString(::std::string& dest, bool sideEffectsReturnZero) const;
+
+#if defined(LL_PLAT_A)
+    MCNAPI bool isInitialized() const;
+#endif
 
     MCNAPI bool isValid() const;
 
@@ -88,14 +111,14 @@ public:
 
     MCNAPI bool optimizeFunctionCallParams();
 
+    MCNAPI bool
+    parse(::Json::Value const& value, ::MolangParseConfig const& config, ::brstd::bitset<109, uint64>& usedTokenFlags);
+
     MCNAPI bool parse(
         ::std::string_view            inputExpression,
         ::MolangParseConfig const&    config,
         ::brstd::bitset<109, uint64>& usedTokenFlags
     );
-
-    MCNAPI bool
-    parse(::Json::Value const& value, ::MolangParseConfig const& config, ::brstd::bitset<109, uint64>& usedTokenFlags);
 
     MCNAPI bool processArrays();
 
@@ -115,14 +138,30 @@ public:
 
     MCNAPI void replaceArrayVariables(::std::unordered_map<::HashedString, ::Molang::details::ExpressionNode>& dataMap);
 
-#ifdef LL_PLAT_C
+#if !defined(LL_PLAT_S)
     MCNAPI ::brstd::flat_set<::HashedString, ::std::less<::HashedString>, ::std::vector<::HashedString>>
     replaceResourceVariables(::std::unordered_map<::HashedString, ::ExpressionNode::ResourceReference>& resourceTable);
 #endif
 
     MCNAPI void validateArrayVariables() const;
 
-    MCNAPI ~ExpressionNode();
+#if defined(LL_PLAT_A)
+    MCNAPI bool _optimize(::MolangVersion const version, ::RenderParams& outRenderParams, int recursionDepth);
+#endif
+    // NOLINTEND
+
+public:
+    // special member functions without symbols
+    // NOLINTBEGIN
+    ExpressionNode() = default;
+
+#if !defined(LL_PLAT_A)
+    explicit ExpressionNode(float value);
+
+    ExpressionNode(::MolangScriptArg value, ::ExpressionOp op);
+#endif
+
+    ::Molang::details::ExpressionNode& operator=(::Molang::details::ExpressionNode const&) = default;
     // NOLINTEND
 
 public:
@@ -149,20 +188,30 @@ public:
         ::Molang::details::ExpressionNode const& memberAccessorNode,
         ::MolangScriptArg const&                 value
     );
+
+#if defined(LL_PLAT_A)
+    MCNAPI static ::std::string& toLowerInPlaceExceptStrings(::std::string& expression);
+#endif
     // NOLINTEND
 
 public:
     // constructor thunks
     // NOLINTBEGIN
-    MCNAPI void* $ctor(::Molang::details::ExpressionNode&& rhs);
+    MCNAPI void* $constructor(::Molang::details::ExpressionNode const& rhs);
 
-    MCNAPI void* $ctor(::Molang::details::ExpressionNode const& rhs);
+    MCNAPI void* $constructor(::Molang::details::ExpressionNode&& rhs);
+
+#if defined(LL_PLAT_A)
+    MCNAPI void* $constructor(float value);
+
+    MCNAPI void* $constructor(::MolangScriptArg value, ::ExpressionOp op);
+#endif
     // NOLINTEND
 
 public:
     // destructor thunk
     // NOLINTBEGIN
-    MCNAPI void $dtor();
+    MCNAPI void $destructor();
     // NOLINTEND
 };
 

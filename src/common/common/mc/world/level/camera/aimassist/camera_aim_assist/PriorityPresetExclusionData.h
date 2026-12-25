@@ -5,7 +5,9 @@
 // auto generated forward declare list
 // clang-format off
 class Actor;
+#if !defined(LL_PLAT_S)
 class BlockType;
+#endif
 // clang-format on
 
 namespace CameraAimAssist {
@@ -14,36 +16,40 @@ struct PriorityPresetExclusionData {
 public:
     // member variables
     // NOLINTBEGIN
-    ::ll::UntypedStorage<8, 64> mUnkcdaf34;
-    ::ll::UntypedStorage<8, 64> mUnka6e6f7;
-    ::ll::UntypedStorage<8, 64> mUnk412e66;
-    ::ll::UntypedStorage<8, 64> mUnk1689d1;
+    ::ll::UntypedStorage<8, LL_PLATVAL_CA(64, 40)> mUnk40c828;
+    ::ll::UntypedStorage<8, LL_PLATVAL_CA(64, 40)> mUnkc3817f;
+    ::ll::UntypedStorage<8, LL_PLATVAL_CA(64, 40)> mUnk5f6ffb;
+    ::ll::UntypedStorage<8, LL_PLATVAL_CA(64, 40)> mUnk5a6b11;
     // NOLINTEND
-
-public:
-    // prevent constructor by default
-    PriorityPresetExclusionData& operator=(PriorityPresetExclusionData const&);
-    PriorityPresetExclusionData(PriorityPresetExclusionData const&);
-    PriorityPresetExclusionData();
 
 public:
     // member functions
     // NOLINTBEGIN
+    MCNAPI ~PriorityPresetExclusionData();
+
     MCNAPI bool isExcludedActor(::Actor const& actor) const;
 
-#ifdef LL_PLAT_C
+#if !defined(LL_PLAT_S)
     MCNAPI bool isExcludedBlock(::BlockType const& block) const;
-
-    MCNAPI ::CameraAimAssist::PriorityPresetExclusionData& operator=(::CameraAimAssist::PriorityPresetExclusionData&&);
 #endif
 
-    MCNAPI ~PriorityPresetExclusionData();
+#if defined(LL_PLAT_C)
+    MCNAPI ::CameraAimAssist::PriorityPresetExclusionData& operator=(::CameraAimAssist::PriorityPresetExclusionData&&);
+#endif
+    // NOLINTEND
+
+public:
+    // prevent constructor by default
+    // NOLINTBEGIN
+    PriorityPresetExclusionData& operator=(PriorityPresetExclusionData const&);
+    PriorityPresetExclusionData();
+    PriorityPresetExclusionData(PriorityPresetExclusionData const&);
     // NOLINTEND
 
 public:
     // destructor thunk
     // NOLINTBEGIN
-    MCNAPI void $dtor();
+    MCNAPI void $destructor();
     // NOLINTEND
 };
 

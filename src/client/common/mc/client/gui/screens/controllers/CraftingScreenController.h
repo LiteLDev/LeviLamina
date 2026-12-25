@@ -27,9 +27,9 @@ class ItemStackBase;
 class Player;
 class ToastMessage;
 class UIPropertyBag;
+namespace Json { class Value; }
 struct ActorUniqueID;
 struct AutoPlaceResult;
-namespace Json { class Value; }
 // clang-format on
 
 class CraftingScreenController : public ::ContainerScreenController, public ::IToastListener {
@@ -45,10 +45,26 @@ public:
     public:
         // member variables
         // NOLINTBEGIN
-        ::ll::TypedStorage<4, 4, ::InventoryLeftTabIndex>             tabIndex;
-        ::ll::TypedStorage<1, 1, ::SharedTypes::CreativeItemCategory> category;
-        ::ll::TypedStorage<1, 1, ::ContainerEnumName>                 container;
-        ::ll::TypedStorage<8, 32, ::std::string>                      tabName;
+        ::InventoryLeftTabIndex             tabIndex;
+        ::SharedTypes::CreativeItemCategory category;
+        ::ContainerEnumName                 container;
+        ::std::string                       tabName;
+        // NOLINTEND
+
+    public:
+        // member functions
+        // NOLINTBEGIN
+#if defined(LL_PLAT_C)
+        MCNAPI ~CategoryTabInfo();
+#endif
+        // NOLINTEND
+
+    public:
+        // destructor thunk
+        // NOLINTBEGIN
+#if defined(LL_PLAT_C)
+        MCNAPI void $destructor();
+#endif
         // NOLINTEND
     };
 
@@ -56,59 +72,76 @@ public:
     public:
         // member variables
         // NOLINTBEGIN
-        ::ll::TypedStorage<8, 40, ::SlotData> mSlot;
-        ::ll::TypedStorage<4, 4, int>         mNumExpandedItems;
+        ::SlotData mSlot;
+        int        mNumExpandedItems;
+        // NOLINTEND
+
+    public:
+        // member functions
+        // NOLINTBEGIN
+#if defined(LL_PLAT_C)
+        MCNAPI ~ScrollItemData();
+#endif
+        // NOLINTEND
+
+    public:
+        // special member functions without symbols
+        // NOLINTBEGIN
+        ScrollItemData() = default;
+        // NOLINTEND
+
+    public:
+        // destructor thunk
+        // NOLINTBEGIN
+#if defined(LL_PLAT_C)
+        MCNAPI void $destructor();
+#endif
         // NOLINTEND
     };
 
 public:
     // member variables
     // NOLINTBEGIN
-    ::ll::TypedStorage<4, 4, ::ui::DirtyFlag> mDirty;
-    ::ll::TypedStorage<8, 16, ::std::shared_ptr<::CraftingContainerManagerController>>
-                                                                          mCraftingContainerManagerController;
-    ::ll::TypedStorage<8, 40, ::std::optional<::std::string>>             mDelayedSearchString;
-    ::ll::TypedStorage<1, 1, bool>                                        mWorkbench;
-    ::ll::TypedStorage<1, 1, bool>                                        mPocket;
-    ::ll::TypedStorage<1, 1, bool>                                        mCraftableFilterOn;
-    ::ll::TypedStorage<4, 4, ::CraftingType>                              mCraftingType;
-    ::ll::TypedStorage<1, 1, bool>                                        mEntered;
-    ::ll::TypedStorage<4, 4, int>                                         mLayout;
-    ::ll::TypedStorage<4, 4, int>                                         mSavedLayout;
-    ::ll::TypedStorage<4, 4, int>                                         mCurrentlySelectedIndex;
-    ::ll::TypedStorage<8, 128, ::ItemInstance>                            mCurrentlySelectedItem;
-    ::ll::TypedStorage<1, 1, bool>                                        mNeedReselectRecipeIndex;
-    ::ll::TypedStorage<1, 1, bool>                                        mCanReselectRecipeIndex;
-    ::ll::TypedStorage<1, 1, bool>                                        mIngredientSetChanged;
-    ::ll::TypedStorage<1, 1, bool>                                        mNeedFirstTabSelection;
-    ::ll::TypedStorage<1, 1, bool>                                        mNeedDefaultFocusSet;
-    ::ll::TypedStorage<1, 1, bool>                                        mSearchBarSelected;
-    ::ll::TypedStorage<1, 1, bool>                                        mCanCreativeHotbarSwap;
-    ::ll::TypedStorage<1, 1, bool>                                        mRecipeLocked;
-    ::ll::TypedStorage<1, 1, bool>                                        mUseRecipeUnlocking;
-    ::ll::TypedStorage<4, 4, int>                                         mFocusRestorationContextSelectedTab;
-    ::ll::TypedStorage<8, 40, ::SlotData>                                 mFocusRestorationContext;
-    ::ll::TypedStorage<8, 32, ::std::string>                              mRepeatCollectionName;
-    ::ll::TypedStorage<4, 4, int>                                         mRepeatCollectionIndex;
-    ::ll::TypedStorage<4, 4, int>                                         mRepeatCraftStartTime;
-    ::ll::TypedStorage<4, 4, int>                                         mRepeatCraftLoopStartTime;
-    ::ll::TypedStorage<8, 48, ::CraftingScreenController::ScrollItemData> mNeedToScrollToItem;
-    ::ll::TypedStorage<8, 136, ::RepeatCraftButtonData>                   mRepeatCraftButton;
-    ::ll::TypedStorage<4, 4, int>                                         mTabFiltersDirty;
-    ::ll::TypedStorage<4, 4, int>                                         mSelectedLeftTab;
-    ::ll::TypedStorage<4, 4, int>                                         mSelectedRightTab;
-    ::ll::TypedStorage<8, 64, ::std::unordered_map<int, ::std::string>>   mRecipeHoverTextCache;
-    ::ll::TypedStorage<1, 1, bool>                                        mRecipeHoverTextCacheShowCategory;
+    ::ui::DirtyFlag                                         mDirty;
+    ::std::shared_ptr<::CraftingContainerManagerController> mCraftingContainerManagerController;
+    ::std::optional<::std::string>                          mDelayedSearchString;
+    bool                                                    mWorkbench;
+    bool                                                    mPocket;
+    bool                                                    mCraftableFilterOn;
+    ::CraftingType                                          mCraftingType;
+    bool                                                    mEntered;
+    int                                                     mLayout;
+    int                                                     mSavedLayout;
+    int                                                     mCurrentlySelectedIndex;
+    ::ItemInstance                                          mCurrentlySelectedItem;
+    bool                                                    mNeedReselectRecipeIndex;
+    bool                                                    mCanReselectRecipeIndex;
+    bool                                                    mIngredientSetChanged;
+    bool                                                    mNeedFirstTabSelection;
+    bool                                                    mNeedDefaultFocusSet;
+    bool                                                    mSearchBarSelected;
+    bool                                                    mCanCreativeHotbarSwap;
+    bool                                                    mRecipeLocked;
+    bool                                                    mUseRecipeUnlocking;
+    int                                                     mFocusRestorationContextSelectedTab;
+    ::SlotData                                              mFocusRestorationContext;
+    ::std::string                                           mRepeatCollectionName;
+    int                                                     mRepeatCollectionIndex;
+    int                                                     mRepeatCraftStartTime;
+    int                                                     mRepeatCraftLoopStartTime;
+    ::CraftingScreenController::ScrollItemData              mNeedToScrollToItem;
+    ::RepeatCraftButtonData                                 mRepeatCraftButton;
+    int                                                     mTabFiltersDirty;
+    int                                                     mSelectedLeftTab;
+    int                                                     mSelectedRightTab;
+    ::std::unordered_map<int, ::std::string>                mRecipeHoverTextCache;
+    bool                                                    mRecipeHoverTextCacheShowCategory;
     // NOLINTEND
-
-public:
-    // prevent constructor by default
-    CraftingScreenController();
 
 public:
     // virtual functions
     // NOLINTBEGIN
-    virtual ~CraftingScreenController() /*override*/ = default;
+    virtual ~CraftingScreenController() /*override*/;
 
     virtual void onOpen() /*override*/;
 
@@ -184,21 +217,33 @@ public:
 public:
     // member functions
     // NOLINTBEGIN
-    MCNAPI CraftingScreenController(
+#if defined(LL_PLAT_C)
+    MCAPI CraftingScreenController(
         ::std::shared_ptr<::ClientInstanceScreenModel> model,
         ::Player&                                      player,
         ::BlockPos const&                              pos,
         ::ActorUniqueID                                uniqueId,
         ::CraftingType                                 craftingType
     );
+#endif
+
+#if defined(LL_PLAT_A)
+    MCNAPI CraftingScreenController(
+        ::std::shared_ptr<::ClientInstanceScreenModel> model,
+        ::Player&                                      player,
+        ::BlockPos const&                              pos,
+        ::ActorUniqueID const                          uniqueId,
+        ::CraftingType                                 craftingType
+    );
+#endif
 
     MCNAPI bool _currentItemIsSelected(::std::string const& collectionName, int collectionIndex) const;
 
     MCNAPI void _cycleLayout(int dir);
 
-    MCAPI void _evacuateCraftingGrid();
+    LL_PLATVAL_SC(MCNAPI, MCAPI) void _evacuateCraftingGrid();
 
-    MCNAPI int _findNextLeftSideInventoryTab(int dir) const;
+    LL_PLATVAL_SC(MCNAPI, MCAPI) int _findNextLeftSideInventoryTab(int dir) const;
 
     MCNAPI void _focusCollectionItem(::std::string const& collectionName, int collectionIndex, bool forceFocus);
 
@@ -212,19 +257,34 @@ public:
 
     MCNAPI bool _isNatureTabVisible() const;
 
+#if defined(LL_PLAT_C)
     MCNAPI bool _isRecipeSlotCraftable(::SlotData const& slotData);
+#endif
 
     MCNAPI ::ui::ViewRequest
     _recipeAutoCraft(::std::string const& collectionName, int collectionIndex, ::ItemCraftType craftType);
 
     MCNAPI void _refreshFilters(::InventoryLeftTabIndex tab, bool forceRefresh);
 
+#if defined(LL_PLAT_A)
+    MCNAPI void _registerStateMachine();
+#endif
+
     MCNAPI void _savePlayerInventoryOptions();
 
     MCNAPI void _sendActiveLayoutInfo();
 
-    MCNAPI void _setLeftSideInventoryTab(int tabIndex, bool saveOptions);
+    LL_PLATVAL_SC(MCNAPI, MCAPI) void _setLeftSideInventoryTab(int tabIndex, bool saveOptions);
 
+#if defined(LL_PLAT_C)
+    MCNAPI int _tryAutoPlaceItemIntoContainer(
+        ::SlotData const&                 srcSlot,
+        ::ItemTakeType                    type,
+        ::std::vector<::AutoPlaceResult>& autoPlaceResults
+    );
+#endif
+
+#if defined(LL_PLAT_A)
     MCNAPI ::std::string _tabIndexToCollectionName(::InventoryLeftTabIndex index) const;
 
     MCNAPI int _tryAutoPlaceItemIntoContainer(
@@ -233,30 +293,63 @@ public:
         ::ContainerEnumName               containerName,
         ::std::vector<::AutoPlaceResult>& autoPlaceResults
     );
+#endif
+    // NOLINTEND
+
+public:
+    // prevent constructor by default
+    // NOLINTBEGIN
+    CraftingScreenController();
     // NOLINTEND
 
 public:
     // static functions
     // NOLINTBEGIN
+#if defined(LL_PLAT_C)
+    MCNAPI static ::std::string _tabIndexToCollectionName(::InventoryLeftTabIndex index);
+#endif
+
     MCNAPI static void addStaticScreenVars(::Json::Value& globalVars, bool pocket);
     // NOLINTEND
 
 public:
     // static variables
     // NOLINTBEGIN
-    MCNAPI static ::std::vector<::CraftingScreenController::CategoryTabInfo> const& mCategoryTabs();
+#if defined(LL_PLAT_C)
+    MCAPI static ::std::vector<::CraftingScreenController::CategoryTabInfo> const& mCategoryTabs();
+#endif
     // NOLINTEND
 
 public:
     // constructor thunks
     // NOLINTBEGIN
-    MCNAPI void* $ctor(
+#if defined(LL_PLAT_C)
+    MCAPI void* $constructor(
         ::std::shared_ptr<::ClientInstanceScreenModel> model,
         ::Player&                                      player,
         ::BlockPos const&                              pos,
         ::ActorUniqueID                                uniqueId,
         ::CraftingType                                 craftingType
     );
+#endif
+
+#if defined(LL_PLAT_A)
+    MCNAPI void* $constructor(
+        ::std::shared_ptr<::ClientInstanceScreenModel> model,
+        ::Player&                                      player,
+        ::BlockPos const&                              pos,
+        ::ActorUniqueID const                          uniqueId,
+        ::CraftingType                                 craftingType
+    );
+#endif
+    // NOLINTEND
+
+public:
+    // destructor thunk
+    // NOLINTBEGIN
+#if defined(LL_PLAT_A)
+    MCNAPI void $destructor();
+#endif
     // NOLINTEND
 
 public:
@@ -266,9 +359,9 @@ public:
 
     MCNAPI void $onEntered();
 
-    MCAPI void $onTerminate();
+    LL_PLATVAL_SC(MCNAPI, MCAPI) void $onTerminate();
 
-    MCAPI ::ui::DirtyFlag $tick();
+    LL_PLATVAL_SC(MCNAPI, MCAPI)::ui::DirtyFlag $tick();
 
     MCNAPI void $addStaticScreenVars(::Json::Value& globalVars);
 
@@ -282,12 +375,14 @@ public:
 
     MCNAPI void $_handlePlaceAll(::std::string const& collectionName, int index);
 
-    MCAPI void $_handlePlaceOne(::std::string const& collectionName, int index);
+    LL_PLATVAL_SC(MCNAPI, MCAPI) void $_handlePlaceOne(::std::string const& collectionName, int index);
 
     MCNAPI void $_handleSelectSlot(::std::string const& collectionName, int collectionIndex);
 
-    MCAPI ::ItemStackBase const&
-    $_getVisualItemStackImpl(::std::string const& collectionName, int collectionIndex) const;
+    LL_PLATVAL_SC(MCNAPI, MCAPI)::ItemStackBase const& $_getVisualItemStackImpl(
+        ::std::string const& collectionName,
+        int                  collectionIndex
+    ) const;
 
     MCNAPI ::std::string $_getButtonADescription();
 
@@ -297,7 +392,10 @@ public:
 
     MCNAPI ::std::string $_getButtonYDescription();
 
-    MCAPI ::ui::ViewRequest $_onContainerSlotHovered(::std::string const& collectionName, int index);
+    LL_PLATVAL_SC(MCNAPI, MCAPI)::ui::ViewRequest $_onContainerSlotHovered(
+        ::std::string const& collectionName,
+        int                  index
+    );
 
     MCNAPI ::ui::ViewRequest $_onContainerSlotPressed(::std::string const& collectionName, int index);
 
@@ -330,5 +428,17 @@ public:
     MCNAPI void $_registerAutoPlaceOrder();
 
     MCNAPI bool $_isInCreativeContainer(::std::string const& containerName) const;
+    // NOLINTEND
+
+public:
+    // vftables
+    // NOLINTBEGIN
+#if defined(LL_PLAT_A)
+    MCNAPI static void** $vftable();
+
+    MCNAPI static void** $vftableForEnableNonOwnerReferences();
+
+    MCNAPI static void** $vftableForIToastListener();
+#endif
     // NOLINTEND
 };

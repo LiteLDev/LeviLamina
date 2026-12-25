@@ -8,12 +8,12 @@
 // auto generated forward declare list
 // clang-format off
 class ResourceLocation;
-struct ActorTextureInfo;
-struct ParsedTextureSet;
-struct ParsedTextureSetLayer;
 namespace Json { class Value; }
 namespace mce { class Color; }
 namespace mce { class TextureGroup; }
+struct ActorTextureInfo;
+struct ParsedTextureSet;
+struct ParsedTextureSetLayer;
 // clang-format on
 
 class TextureJSONParser {

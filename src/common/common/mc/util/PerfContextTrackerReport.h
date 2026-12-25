@@ -9,36 +9,39 @@ class PerfContextTrackerReport : public ::PerfContextTrackerReportLite {
 public:
     // member variables
     // NOLINTBEGIN
-    ::ll::UntypedStorage<8, 8>  mUnk4f1672;
+    ::ll::UntypedStorage<8, 8>  mUnkb21afd;
     ::ll::UntypedStorage<8, 8>  mUnk8834c6;
     ::ll::UntypedStorage<8, 8>  mUnke069db;
-    ::ll::UntypedStorage<4, 4>  mUnk44ce11;
-    ::ll::UntypedStorage<4, 4>  mUnke4ca45;
-    ::ll::UntypedStorage<4, 4>  mUnk8d4fb1;
-    ::ll::UntypedStorage<4, 4>  mUnk32081e;
-    ::ll::UntypedStorage<4, 4>  mUnkfd22e1;
-    ::ll::UntypedStorage<4, 4>  mUnkc5b69c;
-    ::ll::UntypedStorage<4, 4>  mUnkd7a40a;
-    ::ll::UntypedStorage<4, 4>  mUnk1daeb0;
-    ::ll::UntypedStorage<4, 48> mUnk16eb14;
-    ::ll::UntypedStorage<4, 4>  mUnk1efb8e;
-    ::ll::UntypedStorage<4, 4>  mUnk417e2b;
-    ::ll::UntypedStorage<4, 4>  mUnk64a1a5;
-    ::ll::UntypedStorage<4, 4>  mUnk11f124;
-    ::ll::UntypedStorage<4, 4>  mUnkcdadd2;
-    ::ll::UntypedStorage<4, 4>  mUnkc6bfdf;
-    ::ll::UntypedStorage<4, 4>  mUnkce5a6c;
-    ::ll::UntypedStorage<8, 8>  mUnkae9e66;
-    ::ll::UntypedStorage<8, 8>  mUnkffb475;
-    ::ll::UntypedStorage<8, 8>  mUnk573c46;
-    ::ll::UntypedStorage<8, 8>  mUnk4ccb36;
-    ::ll::UntypedStorage<8, 56> mUnk299659;
-    ::ll::UntypedStorage<2, 2>  mUnka513d5;
+    ::ll::UntypedStorage<4, 4>  mUnkd7b83f;
+    ::ll::UntypedStorage<4, 4>  mUnke04d80;
+    ::ll::UntypedStorage<4, 4>  mUnk5d2c19;
+    ::ll::UntypedStorage<4, 4>  mUnke5ce87;
+    ::ll::UntypedStorage<4, 4>  mUnk1d2f8a;
+    ::ll::UntypedStorage<4, 4>  mUnkcff34b;
+    ::ll::UntypedStorage<4, 4>  mUnk1fc4b6;
+    ::ll::UntypedStorage<4, 4>  mUnkd9d0e5;
+    ::ll::UntypedStorage<4, 48> mUnk41b52e;
+    ::ll::UntypedStorage<4, 4>  mUnk6cf9a0;
+    ::ll::UntypedStorage<4, 4>  mUnkeb0676;
+    ::ll::UntypedStorage<4, 4>  mUnk8a5d36;
+    ::ll::UntypedStorage<4, 4>  mUnk19cada;
+    ::ll::UntypedStorage<4, 4>  mUnk20bd3a;
+    ::ll::UntypedStorage<4, 4>  mUnk337c68;
+    ::ll::UntypedStorage<4, 4>  mUnk639f39;
+    ::ll::UntypedStorage<8, 8>  mUnka7b54e;
+    ::ll::UntypedStorage<8, 8>  mUnk734e49;
+    ::ll::UntypedStorage<8, 8>  mUnk4d7415;
+    ::ll::UntypedStorage<8, 8>  mUnkc6cdda;
+    ::ll::UntypedStorage<8, 56> mUnkf6ca37;
+    ::ll::UntypedStorage<2, 2>  mUnk2c6cee;
     // NOLINTEND
 
 public:
     // prevent constructor by default
+    // NOLINTBEGIN
+#if !defined(LL_PLAT_A)
     PerfContextTrackerReport& operator=(PerfContextTrackerReport const&);
-    PerfContextTrackerReport(PerfContextTrackerReport const&);
     PerfContextTrackerReport();
+#endif
+    // NOLINTEND
 };

@@ -7,20 +7,22 @@ namespace NetherNet {
 struct StunRelayServer {
 public:
     // member variables
-    std::string mUri;
-    std::string mUsername;
-    std::string mPassword;
+    // NOLINTBEGIN
+    ::std::string mUri;
+    ::std::string mUsername;
+    ::std::string mPassword;
+    // NOLINTEND
 
 public:
     // member functions
     // NOLINTBEGIN
-    MCAPI ~StunRelayServer();
+    LL_PLATVAL_CA(MCAPI, MCNAPI) ~StunRelayServer();
     // NOLINTEND
 
 public:
     // destructor thunk
     // NOLINTBEGIN
-    MCFOLD void $dtor();
+    LL_PLATVAL_CA(MCFOLD, MCNAPI) void $destructor();
     // NOLINTEND
 };
 

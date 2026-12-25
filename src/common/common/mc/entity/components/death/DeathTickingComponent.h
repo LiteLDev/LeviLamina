@@ -9,8 +9,8 @@ struct DeathTickingComponent {
 public:
     // member variables
     // NOLINTBEGIN
-    ::ll::TypedStorage<2, 2, short>              mTicks;
-    ::ll::TypedStorage<1, 1, ::DeathTickingType> mType;
-    ::ll::TypedStorage<1, 1, bool>               mSpawnedXP;
+    short              mTicks;
+    ::DeathTickingType mType;
+    bool               mSpawnedXP;
     // NOLINTEND
 };

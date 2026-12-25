@@ -17,14 +17,35 @@ struct EmitterRateSteadyComponent : public ::SharedTypes::v1_20_80::ParticleEffe
 public:
     // member variables
     // NOLINTBEGIN
-    ::ll::TypedStorage<8, 48, ::SharedTypes::Legacy::ExpressionNode> mSpawnRateExpr;
-    ::ll::TypedStorage<8, 48, ::SharedTypes::Legacy::ExpressionNode> mMaxParticlesExpr;
+    ::SharedTypes::Legacy::ExpressionNode mSpawnRateExpr;
+    ::SharedTypes::Legacy::ExpressionNode mMaxParticlesExpr;
     // NOLINTEND
 
 public:
     // virtual functions
     // NOLINTBEGIN
     virtual ::HashedString const& getIdentifier() const /*override*/;
+
+    virtual ~EmitterRateSteadyComponent() /*override*/ = default;
+    // NOLINTEND
+
+public:
+    // member functions
+    // NOLINTBEGIN
+#if defined(LL_PLAT_A)
+    MCNAPI ::SharedTypes::v1_20_80::EmitterRateSteadyComponent&
+    operator=(::SharedTypes::v1_20_80::EmitterRateSteadyComponent&&);
+#endif
+    // NOLINTEND
+
+public:
+    // prevent constructor by default
+    // NOLINTBEGIN
+#if defined(LL_PLAT_A)
+    EmitterRateSteadyComponent& operator=(EmitterRateSteadyComponent const&);
+    EmitterRateSteadyComponent();
+    EmitterRateSteadyComponent(EmitterRateSteadyComponent const&);
+#endif
     // NOLINTEND
 
 public:
@@ -36,8 +57,8 @@ public:
 public:
     // destructor thunk
     // NOLINTBEGIN
-#ifdef LL_PLAT_C
-    MCNAPI void $dtor();
+#if !defined(LL_PLAT_S)
+    MCNAPI void $destructor();
 #endif
     // NOLINTEND
 
@@ -45,14 +66,14 @@ public:
     // virtual function thunks
     // NOLINTBEGIN
     MCNAPI ::HashedString const& $getIdentifier() const;
-
-
     // NOLINTEND
 
 public:
     // vftables
     // NOLINTBEGIN
+#if !defined(LL_PLAT_S)
     MCNAPI static void** $vftable();
+#endif
     // NOLINTEND
 };
 

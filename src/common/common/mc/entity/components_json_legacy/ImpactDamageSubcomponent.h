@@ -25,22 +25,21 @@ public:
 public:
     // member variables
     // NOLINTBEGIN
-    ::ll::TypedStorage<4, 8, ::FloatRange> mProjectileDamage;
-    ::ll::TypedStorage<4, 4, ::ActorType>  mFilter;
-    ::ll::TypedStorage<1, 1, bool>         mCatchFire;
-    ::ll::TypedStorage<1, 1, bool>         mSpreadFire;
-    ::ll::TypedStorage<1, 1, bool>         mChanneling;
-    ::ll::TypedStorage<1, 1, bool>         mKnockback;
-    ::ll::TypedStorage<1, 1, ::SharedTypes::v1_26_50::ImpactDamageSubcomponentDefinition::DifficultyRandomization>
-                                    mDifficultyRandomization;
-    ::ll::TypedStorage<1, 1, bool>  mCeilPreCriticalDamage;
-    ::ll::TypedStorage<1, 1, bool>  mDestroyOnHit;
-    ::ll::TypedStorage<1, 1, bool>  mRegisterLastHurtRequiresDamage;
-    ::ll::TypedStorage<1, 1, bool>  mDestroyOnHitRequiresDamage;
-    ::ll::TypedStorage<1, 1, bool>  mApplyKnockbackToBlockingTargets;
-    ::ll::TypedStorage<4, 4, int>   mMaxCriticalDamage;
-    ::ll::TypedStorage<4, 4, int>   mMinCriticalDamage;
-    ::ll::TypedStorage<4, 4, float> mPowerMultiplier;
+    ::FloatRange                                                                         mProjectileDamage;
+    ::ActorType                                                                          mFilter;
+    bool                                                                                 mCatchFire;
+    bool                                                                                 mSpreadFire;
+    bool                                                                                 mChanneling;
+    bool                                                                                 mKnockback;
+    ::SharedTypes::v1_26_50::ImpactDamageSubcomponentDefinition::DifficultyRandomization mDifficultyRandomization;
+    bool                                                                                 mCeilPreCriticalDamage;
+    bool                                                                                 mDestroyOnHit;
+    bool  mRegisterLastHurtRequiresDamage;
+    bool  mDestroyOnHitRequiresDamage;
+    bool  mApplyKnockbackToBlockingTargets;
+    int   mMaxCriticalDamage;
+    int   mMinCriticalDamage;
+    float mPowerMultiplier;
     // NOLINTEND
 
 public:
@@ -53,6 +52,8 @@ public:
     virtual void doOnHitEffect(::Actor& owner, ::ProjectileComponent& component) /*override*/;
 
     virtual char const* getName() const /*override*/;
+
+    virtual ~ImpactDamageSubcomponent() /*override*/ = default;
     // NOLINTEND
 
 public:
@@ -65,7 +66,13 @@ public:
     MCNAPI void $doOnHitEffect(::Actor& owner, ::ProjectileComponent& component);
 
     MCNAPI char const* $getName() const;
+    // NOLINTEND
 
-
+public:
+    // vftables
+    // NOLINTBEGIN
+#if defined(LL_PLAT_A)
+    MCNAPI static void** $vftable();
+#endif
     // NOLINTEND
 };

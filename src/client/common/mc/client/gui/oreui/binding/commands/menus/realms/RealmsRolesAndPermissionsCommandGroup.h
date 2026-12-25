@@ -21,25 +21,23 @@ class RealmsRolesAndPermissionsCommandGroup
 public:
     // member variables
     // NOLINTBEGIN
-    ::ll::TypedStorage<8, 16, ::std::shared_ptr<::Realms::RealmsRolesAndPermissions>> mRolesAndPermissions;
-    ::ll::TypedStorage<8, 168, ::OreUI::Detail::CallableImpl<void, ::std::string>>    mInitRolesAndActions;
-    ::ll::TypedStorage<
-        8,
-        168,
-        ::OreUI::Detail::CallableImpl<void, ::std::string, ::Realms::PlayerRole, ::Realms::PlayerPermission>>
-        mInitRealmsPlayerRoleAndPermission;
-    ::ll::TypedStorage<8, 168, ::OreUI::Detail::CallableImpl<void, ::std::string, ::Realms::PlayerRole>> mSetPlayerRole;
-    ::ll::TypedStorage<8, 168, ::OreUI::Detail::CallableImpl<void, ::std::string, ::std::string>> mSavePlayerRole;
-    ::ll::TypedStorage<8, 168, ::OreUI::Detail::CallableImpl<void, ::std::string, ::Realms::PlayerPermission>>
-                                                                                                  mSetPlayerPermission;
-    ::ll::TypedStorage<8, 168, ::OreUI::Detail::CallableImpl<void, ::std::string, ::std::string>> mSavePlayerPermission;
-    ::ll::TypedStorage<8, 168, ::OreUI::Detail::CallableImpl<void>>                               mResetState;
-    ::ll::TypedStorage<8, 168, ::OreUI::Detail::CallableImpl<void>> mRefreshUserRolesAndActions;
+    ::std::shared_ptr<::Realms::RealmsRolesAndPermissions> mRolesAndPermissions;
+    ::OreUI::Detail::CallableImpl<void, ::std::string>     mInitRolesAndActions;
+    ::OreUI::Detail::CallableImpl<void, ::std::string, ::Realms::PlayerRole, ::Realms::PlayerPermission>
+                                                                                   mInitRealmsPlayerRoleAndPermission;
+    ::OreUI::Detail::CallableImpl<void, ::std::string, ::Realms::PlayerRole>       mSetPlayerRole;
+    ::OreUI::Detail::CallableImpl<void, ::std::string, ::std::string>              mSavePlayerRole;
+    ::OreUI::Detail::CallableImpl<void, ::std::string, ::Realms::PlayerPermission> mSetPlayerPermission;
+    ::OreUI::Detail::CallableImpl<void, ::std::string, ::std::string>              mSavePlayerPermission;
+    ::OreUI::Detail::CallableImpl<void>                                            mResetState;
+    ::OreUI::Detail::CallableImpl<void>                                            mRefreshUserRolesAndActions;
     // NOLINTEND
 
 public:
-    // prevent constructor by default
-    RealmsRolesAndPermissionsCommandGroup();
+    // virtual functions
+    // NOLINTBEGIN
+    virtual ~RealmsRolesAndPermissionsCommandGroup() /*override*/ = default;
+    // NOLINTEND
 
 public:
     // member functions
@@ -48,15 +46,37 @@ public:
     // NOLINTEND
 
 public:
+    // prevent constructor by default
+    // NOLINTBEGIN
+    RealmsRolesAndPermissionsCommandGroup();
+    // NOLINTEND
+
+public:
     // static variables
     // NOLINTBEGIN
-    MCNAPI static ::std::add_lvalue_reference_t<char const[]> NAME();
+    MCNAPI static ::std::add_lvalue_reference_t<char const[45]> NAME();
     // NOLINTEND
 
 public:
     // constructor thunks
     // NOLINTBEGIN
-    MCNAPI void* $ctor(::OreUI::GameDependencies const& game);
+    MCNAPI void* $constructor(::OreUI::GameDependencies const& game);
+    // NOLINTEND
+
+public:
+    // destructor thunk
+    // NOLINTBEGIN
+#if defined(LL_PLAT_A)
+    MCNAPI void $destructor();
+#endif
+    // NOLINTEND
+
+public:
+    // vftables
+    // NOLINTBEGIN
+#if defined(LL_PLAT_A)
+    MCNAPI static void** $vftable();
+#endif
     // NOLINTEND
 };
 

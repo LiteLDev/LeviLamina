@@ -12,7 +12,45 @@ class SettingsGroupId : public ::OreUI::PropertyObject<::OreUI::SettingsGroupId>
 public:
     // member variables
     // NOLINTBEGIN
-    ::ll::TypedStorage<8, 200, ::OreUI::Property<::std::string, ::std::string>> mId;
+    ::OreUI::Property<::std::string, ::std::string> mId;
+    // NOLINTEND
+
+public:
+    // virtual functions
+    // NOLINTBEGIN
+    virtual ~SettingsGroupId() /*override*/ = default;
+    // NOLINTEND
+
+public:
+    // special member functions without symbols
+    // NOLINTBEGIN
+    SettingsGroupId(::OreUI::SettingsGroupId&&) = default;
+
+    explicit SettingsGroupId(::std::string_view);
+    // NOLINTEND
+
+public:
+    // prevent constructor by default
+    // NOLINTBEGIN
+    SettingsGroupId& operator=(SettingsGroupId const&);
+    SettingsGroupId();
+    SettingsGroupId(SettingsGroupId const&);
+    // NOLINTEND
+
+public:
+    // destructor thunk
+    // NOLINTBEGIN
+#if defined(LL_PLAT_A)
+    MCNAPI void $destructor();
+#endif
+    // NOLINTEND
+
+public:
+    // vftables
+    // NOLINTBEGIN
+#if defined(LL_PLAT_A)
+    MCNAPI static void** $vftable();
+#endif
     // NOLINTEND
 };
 

@@ -16,9 +16,15 @@ struct ClimateBiomeJsonComponent : public ::SharedTypes::v1_20_60::IBiomeJsonCom
 public:
     // member variables
     // NOLINTBEGIN
-    ::ll::TypedStorage<4, 8, ::std::optional<float>>                   mDownfall;
-    ::ll::TypedStorage<4, 12, ::std::optional<::std::array<float, 2>>> mSnowAccumulation;
-    ::ll::TypedStorage<4, 8, ::std::optional<float>>                   mTemperature;
+    ::std::optional<float>                  mDownfall;
+    ::std::optional<::std::array<float, 2>> mSnowAccumulation;
+    ::std::optional<float>                  mTemperature;
+    // NOLINTEND
+
+public:
+    // virtual functions
+    // NOLINTBEGIN
+    virtual ~ClimateBiomeJsonComponent() /*override*/ = default;
     // NOLINTEND
 
 public:

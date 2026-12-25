@@ -2,7 +2,7 @@
 
 #include "mc/_HeaderOutputPredefine.h"
 
-enum class InputEventType : schar {
+enum class InputEventType : char {
     Button                          = 0,
     PointerLocation                 = 1,
     TextChar                        = 2,

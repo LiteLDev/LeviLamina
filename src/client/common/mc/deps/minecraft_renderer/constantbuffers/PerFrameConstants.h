@@ -19,25 +19,47 @@ class PerFrameConstants : public ::mce::ConstantBufferConstantsBase {
 public:
     // member variables
     // NOLINTBEGIN
-    ::ll::TypedStorage<8, 8, ::mce::ShaderConstantFloat1*> TIME;
-    ::ll::TypedStorage<8, 8, ::mce::ShaderConstantFloat3*> VIEW_POS;
-    ::ll::TypedStorage<8, 8, ::mce::ShaderConstantFloat4*> FOG_COLOR;
-    ::ll::TypedStorage<8, 8, ::mce::ShaderConstantFloat2*> FOG_CONTROL;
-    ::ll::TypedStorage<8, 8, ::mce::ShaderConstantFloat1*> RENDER_DISTANCE;
-    ::ll::TypedStorage<8, 8, ::mce::ShaderConstantFloat1*> FAR_CHUNKS_DISTANCE;
-    ::ll::TypedStorage<8, 8, ::mce::ShaderConstantFloat1*> OCCLUSION_HEIGHT_OFFSET;
+    ::mce::ShaderConstantFloat1* TIME;
+    ::mce::ShaderConstantFloat3* VIEW_POS;
+    ::mce::ShaderConstantFloat4* FOG_COLOR;
+    ::mce::ShaderConstantFloat2* FOG_CONTROL;
+    ::mce::ShaderConstantFloat1* RENDER_DISTANCE;
+    ::mce::ShaderConstantFloat1* FAR_CHUNKS_DISTANCE;
+    ::mce::ShaderConstantFloat1* OCCLUSION_HEIGHT_OFFSET;
     // NOLINTEND
 
 public:
     // virtual functions
     // NOLINTBEGIN
     virtual void init() /*override*/;
+
+    virtual ~PerFrameConstants() /*override*/ = default;
     // NOLINTEND
 
 public:
     // member functions
     // NOLINTBEGIN
+#if defined(LL_PLAT_A)
+    MCNAPI PerFrameConstants();
+#endif
+
     MCNAPI void getShaderConstants();
+    // NOLINTEND
+
+public:
+    // special member functions without symbols
+    // NOLINTBEGIN
+#if defined(LL_PLAT_C)
+    PerFrameConstants() = default;
+#endif
+    // NOLINTEND
+
+public:
+    // constructor thunks
+    // NOLINTBEGIN
+#if defined(LL_PLAT_A)
+    MCNAPI void* $constructor();
+#endif
     // NOLINTEND
 
 public:

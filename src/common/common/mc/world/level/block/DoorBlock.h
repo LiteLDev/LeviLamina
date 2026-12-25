@@ -3,7 +3,6 @@
 #include "mc/_HeaderOutputPredefine.h"
 
 // auto generated inclusion list
-#include "mc/deps/core/utility/optional_ref.h"
 #include "mc/world/Direction.h"
 #include "mc/world/level/block/BlockType.h"
 
@@ -23,46 +22,43 @@ class Player;
 namespace BlockEvents { class BlockPlayerInteractEvent; }
 namespace BlockEvents { class BlockQueuedTickEvent; }
 namespace BlockEvents { class BlockRedstoneUpdateEvent; }
+template <typename T0> class optional_ref;
 // clang-format on
 
 class DoorBlock : public ::BlockType {
 public:
     // DoorBlock inner types define
-    enum class DoorType : int {
-        Oak                  = 0,
-        Spruce               = 1,
-        Birch                = 2,
-        Jungle               = 3,
-        Acacia               = 4,
-        Darkoak              = 5,
-        Iron                 = 6,
-        Crimson              = 7,
-        BlueNethershroom     = 8,
-        Mangrove             = 9,
-        Bamboo               = 10,
-        Cherry               = 11,
-        Copper               = 12,
-        ExposedCopper        = 13,
-        WeatheredCopper      = 14,
-        OxidizedCopper       = 15,
-        WaxedCopper          = 16,
-        WaxedExposedCopper   = 17,
-        WaxedWeatheredCopper = 18,
-        WaxedOxidizedCopper  = 19,
-        PaleOak              = 20,
-        Poplar               = 21,
-        Count                = 22,
+    enum class DoorType : LL_PLATVAL_CA(int, uint){
+        OAK                    = 0,
+        SPRUCE                 = 1,
+        BIRCH                  = 2,
+        JUNGLE                 = 3,
+        ACACIA                 = 4,
+        DARKOAK                = 5,
+        IRON                   = 6,
+        CRIMSON                = 7,
+        BLUE_NETHERSHROOM      = 8,
+        MANGROVE               = 9,
+        BAMBOO                 = 10,
+        CHERRY                 = 11,
+        COPPER                 = 12,
+        EXPOSED_COPPER         = 13,
+        WEATHERED_COPPER       = 14,
+        OXIDIZED_COPPER        = 15,
+        WAXED_COPPER           = 16,
+        WAXED_EXPOSED_COPPER   = 17,
+        WAXED_WEATHERED_COPPER = 18,
+        WAXED_OXIDIZED_COPPER  = 19,
+        PALE_OAK               = 20,
+        POPLAR                 = 21,
+        COUNT                  = 22,
     };
 
 public:
     // member variables
     // NOLINTBEGIN
-    ::ll::TypedStorage<4, 4, ::DoorBlock::DoorType> mType;
+    ::DoorBlock::DoorType mType;
     // NOLINTEND
-
-public:
-    // prevent constructor by default
-    DoorBlock();
 
 public:
     // virtual functions
@@ -124,6 +120,8 @@ public:
     virtual void _useDoor(::BlockEvents::BlockPlayerInteractEvent& eventData) const;
 
     virtual void _onHitByActivatingAttack(::BlockSource& region, ::BlockPos const& pos, ::Actor*) const /*override*/;
+
+    virtual ~DoorBlock() /*override*/ = default;
     // NOLINTEND
 
 public:
@@ -133,11 +131,31 @@ public:
 
     MCNAPI void _onRedstoneUpdate(::BlockEvents::BlockRedstoneUpdateEvent& blockEvent) const;
 
-    MCAPI ::Direction::Type getDir(::IConstBlockSource const& region, ::BlockPos const& pos) const;
+#if defined(LL_PLAT_A)
+    MCNAPI ::Direction::Type getBlockedDirection(::IConstBlockSource const& region, ::BlockPos const& pos) const;
+#endif
 
-    MCAPI bool hasRightHinge(::IConstBlockSource const& region, ::BlockPos const& pos) const;
+    LL_PLATVAL_CA(MCAPI, MCNAPI)::Direction::Type getDir(
+        ::IConstBlockSource const& region,
+        ::BlockPos const&          pos
+    ) const;
 
-    MCAPI void setToggled(::BlockSource& region, ::BlockPos const& pos, ::Actor* sourceActor, bool toggled) const;
+#if defined(LL_PLAT_A)
+    MCNAPI float getDoorThickness() const;
+#endif
+
+    LL_PLATVAL_CA(MCAPI, MCNAPI) bool hasRightHinge(::IConstBlockSource const& region, ::BlockPos const& pos) const;
+
+#if defined(LL_PLAT_A)
+    MCNAPI bool isToggled(::IConstBlockSource const& region, ::BlockPos const& pos) const;
+#endif
+
+    LL_PLATVAL_CA(MCAPI, MCNAPI)
+    void setToggled(::BlockSource& region, ::BlockPos const& pos, ::Actor* sourceActor, bool toggled) const;
+
+#if defined(LL_PLAT_A)
+    MCNAPI bool shouldFlipTexture(::BlockSource& region, ::BlockPos const& pos, uchar face) const;
+#endif
 
     MCNAPI void tick(::BlockEvents::BlockQueuedTickEvent& eventData) const;
 
@@ -145,26 +163,38 @@ public:
     // NOLINTEND
 
 public:
+    // prevent constructor by default
+    // NOLINTBEGIN
+    DoorBlock();
+    // NOLINTEND
+
+public:
     // static functions
     // NOLINTBEGIN
-    MCAPI static bool
-    _isDoorToggled(::IConstBlockSource const& region, ::BlockType const& blockType, ::BlockPos const& pos);
+    LL_PLATVAL_CA(MCAPI, MCNAPI)
+    static bool _isDoorToggled(::IConstBlockSource const& region, ::BlockType const& blockType, ::BlockPos const& pos);
 
     MCNAPI static void _onSetupRedstoneComponent(::BlockSource& region, ::BlockPos const& pos);
 
-    MCAPI static void getDoorBlocks(
+    LL_PLATVAL_CA(MCAPI, MCNAPI)
+    static void getDoorBlocks(
         ::IConstBlockSource const& region,
         ::BlockType const&         expectedDoorBlockType,
         ::BlockPos const&          pos,
         ::Block const*&            outLowerBlock,
         ::Block const*&            outUpperBlock
     );
+
+#if defined(LL_PLAT_A)
+    MCNAPI static uchar getDoorFacing(int facing);
+#endif
     // NOLINTEND
 
 public:
     // constructor thunks
     // NOLINTBEGIN
-    MCNAPI void* $ctor(::std::string const& nameId, int id, ::Material const& material, ::DoorBlock::DoorType type);
+    MCNAPI void*
+    $constructor(::std::string const& nameId, int id, ::Material const& material, ::DoorBlock::DoorType type);
     // NOLINTEND
 
 public:
@@ -221,13 +251,11 @@ public:
     MCNAPI void $_useDoor(::BlockEvents::BlockPlayerInteractEvent& eventData) const;
 
     MCNAPI void $_onHitByActivatingAttack(::BlockSource& region, ::BlockPos const& pos, ::Actor*) const;
-
-
     // NOLINTEND
 
 public:
     // vftables
     // NOLINTBEGIN
-    MCAPI static void** $vftable();
+    LL_PLATVAL_CA(MCAPI, MCNAPI) static void** $vftable();
     // NOLINTEND
 };

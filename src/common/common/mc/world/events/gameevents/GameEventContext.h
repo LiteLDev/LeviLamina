@@ -15,8 +15,22 @@ struct GameEventContext {
 public:
     // member variables
     // NOLINTBEGIN
-    ::ll::TypedStorage<4, 12, ::Vec3 const>        mOriginPos;
-    ::ll::TypedStorage<8, 8, ::Actor* const>       mSource;
-    ::ll::TypedStorage<8, 8, ::Block const* const> mAffectedBlock;
+    ::Vec3 const         mOriginPos;
+    ::Actor* const       mSource;
+    ::Block const* const mAffectedBlock;
+    // NOLINTEND
+
+public:
+    // special member functions without symbols
+    // NOLINTBEGIN
+    GameEventContext(::Vec3 const&, ::Actor*, ::Block const*);
+
+    GameEventContext(::Vec3 const&, ::Block const*);
+    // NOLINTEND
+
+public:
+    // prevent constructor by default
+    // NOLINTBEGIN
+    GameEventContext();
     // NOLINTEND
 };

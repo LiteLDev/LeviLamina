@@ -17,10 +17,22 @@ struct CompleteOpaqueFullBlock {
 public:
     // member variables
     // NOLINTBEGIN
-    ::ll::TypedStorage<1, 3, ::ClientBlockPipeline::PackedPosition>                    mPosition;
-    ::ll::TypedStorage<1, 1, ::Flip>                                                   mFlipRotation;
-    ::ll::TypedStorage<1, 1, bool>                                                     mHasTextureVariations;
-    ::ll::TypedStorage<8, 16, ::std::shared_ptr<::ClientBlockPipeline::IResolvedTint>> mResolvedTint;
+    ::ClientBlockPipeline::PackedPosition                   mPosition;
+    ::Flip                                                  mFlipRotation;
+    bool                                                    mHasTextureVariations;
+    ::std::shared_ptr<::ClientBlockPipeline::IResolvedTint> mResolvedTint;
+    // NOLINTEND
+
+public:
+    // member functions
+    // NOLINTBEGIN
+    MCNAPI ~CompleteOpaqueFullBlock();
+    // NOLINTEND
+
+public:
+    // destructor thunk
+    // NOLINTBEGIN
+    MCNAPI void $destructor();
     // NOLINTEND
 };
 

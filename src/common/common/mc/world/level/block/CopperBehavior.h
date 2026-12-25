@@ -15,16 +15,10 @@ struct CopperBehavior {
 public:
     // member variables
     // NOLINTBEGIN
-    ::ll::TypedStorage<8, 8, ::CopperBlockSet const&> mBlockSet;
-    ::ll::TypedStorage<1, 1, ::CopperType>            mType;
-    ::ll::TypedStorage<1, 1, bool>                    mIsWaxed;
+    ::CopperBlockSet const& mBlockSet;
+    ::CopperType            mType;
+    bool                    mIsWaxed;
     // NOLINTEND
-
-public:
-    // prevent constructor by default
-    CopperBehavior& operator=(CopperBehavior const&);
-    CopperBehavior(CopperBehavior const&);
-    CopperBehavior();
 
 public:
     // member functions
@@ -33,8 +27,15 @@ public:
     // NOLINTEND
 
 public:
+    // prevent constructor by default
+    // NOLINTBEGIN
+    CopperBehavior& operator=(CopperBehavior const&);
+    CopperBehavior();
+    // NOLINTEND
+
+public:
     // constructor thunks
     // NOLINTBEGIN
-    MCNAPI void* $ctor(::CopperBlockSet const& blockSet, ::HashedString const& thisBlock);
+    MCNAPI void* $constructor(::CopperBlockSet const& blockSet, ::HashedString const& thisBlock);
     // NOLINTEND
 };

@@ -24,7 +24,13 @@ public:
 
     virtual bool hasCommandsEnabled() const = 0;
 
+#if defined(LL_PLAT_C)
+    virtual ::std::string getFormattedHoverText(::ItemStackBase const& item, bool showCategory) = 0;
+#endif
+
+#if defined(LL_PLAT_A)
     virtual ::std::string getFormattedHoverText(::ItemStackBase const& item, bool const showCategory) = 0;
+#endif
 
     virtual ::std::string getFilteredItemName(::ItemStackBase const& item) = 0;
 
@@ -79,5 +85,11 @@ public:
     virtual ::FontHandle getFontHandle() const = 0;
 
     virtual void notifyForLeaveGame() = 0;
+    // NOLINTEND
+
+public:
+    // special member functions without symbols
+    // NOLINTBEGIN
+    ClientModel() = default;
     // NOLINTEND
 };

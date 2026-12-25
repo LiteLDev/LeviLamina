@@ -18,7 +18,7 @@ struct ScriptBlockCustomComponentNeighborChangedAfterEventIntermediateStorage
 public:
     // member variables
     // NOLINTBEGIN
-    ::ll::TypedStorage<8, 40, ::Bedrock::small_vector<::NeighborChange, 1>> mChanges;
+    ::Bedrock::small_vector<::NeighborChange, 1> mChanges;
     // NOLINTEND
 };
 

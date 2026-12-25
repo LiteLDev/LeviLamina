@@ -9,12 +9,34 @@ struct FogVolumetricHenyeyGreensteinGSetting {
 public:
     // member variables
     // NOLINTBEGIN
-    ::ll::TypedStorage<8, 32, ::Core::Keyframes<float, float>> mHenyeyGreensteinG;
+    ::Core::Keyframes<float, float> mHenyeyGreensteinG;
+    // NOLINTEND
+
+public:
+    // member functions
+    // NOLINTBEGIN
+    MCNAPI ~FogVolumetricHenyeyGreensteinGSetting();
+    // NOLINTEND
+
+public:
+    // special member functions without symbols
+    // NOLINTBEGIN
+    FogVolumetricHenyeyGreensteinGSetting() = default;
+
+    explicit FogVolumetricHenyeyGreensteinGSetting(::Core::Keyframes<float, float> const&);
     // NOLINTEND
 
 public:
     // static variables
     // NOLINTBEGIN
+#if defined(LL_PLAT_C)
     MCNAPI static ::FogVolumetricHenyeyGreensteinGSetting const& ZERO_SETTING();
+#endif
+    // NOLINTEND
+
+public:
+    // destructor thunk
+    // NOLINTBEGIN
+    MCNAPI void $destructor();
     // NOLINTEND
 };

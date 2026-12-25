@@ -2,6 +2,10 @@
 
 #include "mc/_HeaderOutputPredefine.h"
 
+// auto generated inclusion list
+#include "mc/world/level/poi/TagId.h"
+#include "mc/world/level/poi/TypeId.h"
+
 namespace Poi {
 
 class TagProvider {
@@ -16,36 +20,79 @@ public:
     public:
         // member variables
         // NOLINTBEGIN
-        ::ll::UntypedStorage<8, 16> mUnk223ba5;
-        ::ll::UntypedStorage<8, 8>  mUnk7a422e;
-        ::ll::UntypedStorage<2, 2>  mUnk536470;
+        ::ll::UntypedStorage<8, 16> mUnk25d045;
+        ::ll::UntypedStorage<8, 8>  mUnkc3891d;
+        ::ll::UntypedStorage<2, 2>  mUnkfc48bb;
+        // NOLINTEND
+
+    public:
+        // member functions
+        // NOLINTBEGIN
+#if defined(LL_PLAT_A)
+        MCNAPI Tag(::Poi::TagId id, ::std::vector<::Poi::TypeId> const& items, ::std::string_view name);
+
+        MCNAPI ::Poi::TagId id() const;
+
+        MCNAPI ::std::string_view name() const;
+#endif
+        // NOLINTEND
+
+    public:
+        // special member functions without symbols
+        // NOLINTBEGIN
+#if !defined(LL_PLAT_A)
+        Tag(::Poi::TagId id, ::std::vector<::Poi::TypeId> const& items, ::std::string_view name);
+#endif
         // NOLINTEND
 
     public:
         // prevent constructor by default
+        // NOLINTBEGIN
         Tag& operator=(Tag const&);
-        Tag(Tag const&);
         Tag();
+        // NOLINTEND
+
+    public:
+        // constructor thunks
+        // NOLINTBEGIN
+#if defined(LL_PLAT_A)
+        MCNAPI void* $constructor(::Poi::TagId id, ::std::vector<::Poi::TypeId> const& items, ::std::string_view name);
+#endif
+        // NOLINTEND
     };
 
 public:
     // member variables
     // NOLINTBEGIN
-    ::ll::UntypedStorage<8, 24> mUnkeaf59a;
-    ::ll::UntypedStorage<8, 64> mUnkcf66d1;
-    ::ll::UntypedStorage<8, 24> mUnk1f6218;
+    ::ll::UntypedStorage<8, 24>                    mUnk1e6319;
+    ::ll::UntypedStorage<8, LL_PLATVAL_CA(64, 40)> mUnke3bde5;
+    ::ll::UntypedStorage<8, 24>                    mUnk7e29a4;
     // NOLINTEND
-
-public:
-    // prevent constructor by default
-    TagProvider& operator=(TagProvider const&);
-    TagProvider(TagProvider const&);
-    TagProvider();
 
 public:
     // member functions
     // NOLINTBEGIN
+    MCNAPI ~TagProvider();
+
     MCNAPI ::Poi::TagProvider::Tag tag(::std::string_view name) const;
+
+#if defined(LL_PLAT_A)
+    MCNAPI ::Poi::TagProvider::Tag tag(::Poi::TagId id) const;
+#endif
+    // NOLINTEND
+
+public:
+    // prevent constructor by default
+    // NOLINTBEGIN
+    TagProvider& operator=(TagProvider const&);
+    TagProvider();
+    TagProvider(TagProvider const&);
+    // NOLINTEND
+
+public:
+    // destructor thunk
+    // NOLINTBEGIN
+    MCNAPI void $destructor();
     // NOLINTEND
 };
 

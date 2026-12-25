@@ -16,6 +16,13 @@ class ArmorContainerValidation : public ::ContainerValidationBase {
 public:
     // virtual functions
     // NOLINTBEGIN
+#if !defined(LL_PLAT_A)
+    virtual bool
+    isItemAllowedInSlot(::ContainerScreenContext const&, int slot, ::ItemStackBase const& item, int amount, bool) const
+        /*override*/;
+#endif
+
+#if defined(LL_PLAT_A)
     virtual bool isItemAllowedInSlot(
         ::ContainerScreenContext const&,
         int const              slot,
@@ -23,8 +30,15 @@ public:
         int const              amount,
         bool
     ) const /*override*/;
+#endif
 
+#if !defined(LL_PLAT_A)
+    virtual int getAvailableSetCount(int slot, ::ItemStackBase const& item) const /*override*/;
+#endif
+
+#if defined(LL_PLAT_A)
     virtual int getAvailableSetCount(int const slot, ::ItemStackBase const& item) const /*override*/;
+#endif
 
     virtual bool isItemAllowedToRemove(::ContainerScreenContext const& screenContext, ::ItemStackBase const& item) const
         /*override*/;
@@ -35,20 +49,40 @@ public:
 
     virtual int getContainerSize(::ContainerScreenContext const& screenContext, ::Container const& container) const
         /*override*/;
+
+    virtual ~ArmorContainerValidation() /*override*/ = default;
     // NOLINTEND
 
 public:
     // virtual function thunks
     // NOLINTBEGIN
+#if !defined(LL_PLAT_A)
     MCAPI bool $isItemAllowedInSlot(
+        ::ContainerScreenContext const&,
+        int                    slot,
+        ::ItemStackBase const& item,
+        int                    amount,
+        bool
+    ) const;
+#endif
+
+#if defined(LL_PLAT_A)
+    MCNAPI bool $isItemAllowedInSlot(
         ::ContainerScreenContext const&,
         int const              slot,
         ::ItemStackBase const& item,
         int const              amount,
         bool
     ) const;
+#endif
 
+#if !defined(LL_PLAT_A)
+    MCNAPI int $getAvailableSetCount(int slot, ::ItemStackBase const& item) const;
+#endif
+
+#if defined(LL_PLAT_A)
     MCNAPI int $getAvailableSetCount(int const slot, ::ItemStackBase const& item) const;
+#endif
 
     MCNAPI bool
     $isItemAllowedToRemove(::ContainerScreenContext const& screenContext, ::ItemStackBase const& item) const;
@@ -58,8 +92,6 @@ public:
     MCNAPI bool $canItemMoveToContainer(::ItemStackBase const& item) const;
 
     MCNAPI int $getContainerSize(::ContainerScreenContext const& screenContext, ::Container const& container) const;
-
-
     // NOLINTEND
 
 public:

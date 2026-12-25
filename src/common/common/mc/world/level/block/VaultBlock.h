@@ -5,16 +5,16 @@
 // auto generated inclusion list
 #include "mc/world/Flip.h"
 #include "mc/world/level/block/ActorBlockBase.h"
-#include "mc/world/level/block/BlockType.h"
 
 // auto generated forward declare list
 // clang-format off
 class Actor;
 class Block;
 class BlockPos;
+class BlockType;
 class Vec3;
-struct Brightness;
 namespace BlockEvents { class BlockPlayerInteractEvent; }
+struct Brightness;
 // clang-format on
 
 class VaultBlock : public ::ActorBlock {
@@ -36,12 +36,40 @@ public:
     virtual uchar getMappedFace(uchar face, ::Block const& block) const /*override*/;
 
     virtual ::Flip getFaceFlip(uchar face, ::Block const& block) const /*override*/;
+
+    virtual ~VaultBlock() /*override*/ = default;
     // NOLINTEND
 
 public:
     // member functions
     // NOLINTBEGIN
+#if defined(LL_PLAT_A)
+    MCNAPI VaultBlock(::std::string const& nameId, int id);
+#endif
+
     MCNAPI void use(::BlockEvents::BlockPlayerInteractEvent& eventData) const;
+    // NOLINTEND
+
+public:
+    // special member functions without symbols
+    // NOLINTBEGIN
+#if !defined(LL_PLAT_A)
+    VaultBlock(::std::string const& nameId, int id);
+#endif
+    // NOLINTEND
+
+public:
+    // prevent constructor by default
+    // NOLINTBEGIN
+    VaultBlock();
+    // NOLINTEND
+
+public:
+    // constructor thunks
+    // NOLINTBEGIN
+#if defined(LL_PLAT_A)
+    MCNAPI void* $constructor(::std::string const& nameId, int id);
+#endif
     // NOLINTEND
 
 public:
@@ -66,8 +94,6 @@ public:
     MCNAPI uchar $getMappedFace(uchar face, ::Block const& block) const;
 
     MCNAPI ::Flip $getFaceFlip(uchar face, ::Block const& block) const;
-
-
     // NOLINTEND
 
 public:

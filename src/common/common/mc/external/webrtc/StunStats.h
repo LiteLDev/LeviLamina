@@ -8,17 +8,33 @@ class StunStats {
 public:
     // member variables
     // NOLINTBEGIN
-    ::ll::UntypedStorage<4, 4> mUnk29f114;
-    ::ll::UntypedStorage<4, 4> mUnkb8839d;
-    ::ll::UntypedStorage<8, 8> mUnk391b00;
-    ::ll::UntypedStorage<8, 8> mUnk2059a3;
+    ::ll::UntypedStorage<4, 4> mUnk8faff4;
+    ::ll::UntypedStorage<4, 4> mUnk2fcc5f;
+    ::ll::UntypedStorage<8, 8> mUnk564d6a;
+    ::ll::UntypedStorage<8, 8> mUnk6afce4;
+    // NOLINTEND
+
+public:
+    // special member functions without symbols
+    // NOLINTBEGIN
+    StunStats() = default;
+
+#if defined(LL_PLAT_A)
+    StunStats(::webrtc::StunStats const&) = default;
+
+    ~StunStats() = default;
+
+    ::webrtc::StunStats& operator=(::webrtc::StunStats const&) = default;
+#endif
     // NOLINTEND
 
 public:
     // prevent constructor by default
+    // NOLINTBEGIN
+#if !defined(LL_PLAT_A)
     StunStats& operator=(StunStats const&);
-    StunStats(StunStats const&);
-    StunStats();
+#endif
+    // NOLINTEND
 };
 
 } // namespace webrtc

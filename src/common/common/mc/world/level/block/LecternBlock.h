@@ -6,7 +6,6 @@
 #include "mc/world/Direction.h"
 #include "mc/world/level/block/ActorBlockBase.h"
 #include "mc/world/level/block/BlockSupportType.h"
-#include "mc/world/level/block/BlockType.h"
 
 // auto generated forward declare list
 // clang-format off
@@ -14,6 +13,7 @@ class Actor;
 class Block;
 class BlockPos;
 class BlockSource;
+class BlockType;
 class Player;
 class Vec3;
 namespace BlockEvents { class BlockPlaceEvent; }
@@ -22,10 +22,6 @@ namespace BlockEvents { class BlockQueuedTickEvent; }
 // clang-format on
 
 class LecternBlock : public ::ActorBlock {
-public:
-    // prevent constructor by default
-    LecternBlock();
-
 public:
     // virtual functions
     // NOLINTBEGIN
@@ -59,6 +55,8 @@ public:
     virtual bool
     shouldConnectToRedstone(::BlockSource& region, ::BlockPos const& pos, ::Direction::Type direction) const
         /*override*/;
+
+    virtual ~LecternBlock() /*override*/ = default;
     // NOLINTEND
 
 public:
@@ -72,13 +70,19 @@ public:
 
     MCNAPI void tick(::BlockEvents::BlockQueuedTickEvent& eventData) const;
 
-    MCAPI void use(::BlockEvents::BlockPlayerInteractEvent& eventData) const;
+    LL_PLATVAL_CA(MCAPI, MCNAPI) void use(::BlockEvents::BlockPlayerInteractEvent& eventData) const;
+    // NOLINTEND
+
+public:
+    // prevent constructor by default
+    // NOLINTBEGIN
+    LecternBlock();
     // NOLINTEND
 
 public:
     // constructor thunks
     // NOLINTBEGIN
-    MCNAPI void* $ctor(::std::string const& nameId, int id);
+    MCNAPI void* $constructor(::std::string const& nameId, int id);
     // NOLINTEND
 
 public:
@@ -100,7 +104,7 @@ public:
 
     MCNAPI ::Block const* $playerWillDestroy(::Player& player, ::BlockPos const& pos, ::Block const& block) const;
 
-    MCAPI bool $attack(::Player* player, ::BlockPos const& pos) const;
+    LL_PLATVAL_CA(MCAPI, MCNAPI) bool $attack(::Player* player, ::BlockPos const& pos) const;
 
     MCNAPI bool $hasComparatorSignal() const;
 
@@ -115,8 +119,6 @@ public:
 
     MCNAPI bool
     $shouldConnectToRedstone(::BlockSource& region, ::BlockPos const& pos, ::Direction::Type direction) const;
-
-
     // NOLINTEND
 
 public:

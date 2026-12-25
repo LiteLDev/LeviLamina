@@ -11,36 +11,89 @@
 class ActorDefinitionDescriptor;
 class JumpControl;
 class Mob;
+#if defined(LL_PLAT_A)
+namespace SharedTypes::v1_26_40 { struct JumpControlComponentDefinition; }
+#endif
 // clang-format on
 
 class JumpControlComponent {
 public:
     // member variables
     // NOLINTBEGIN
-    ::ll::TypedStorage<1, 1, bool>                             mJumping;
-    ::ll::TypedStorage<1, 1, bool>                             mSwimming;
-    ::ll::TypedStorage<4, 4, float>                            mJumpPower;
-    ::ll::TypedStorage<4, 4, ::JumpType>                       mJumpType;
-    ::ll::TypedStorage<4, 64, ::JumpData[4]>                   mJumpData;
-    ::ll::TypedStorage<8, 8, ::std::unique_ptr<::JumpControl>> mJumpControl;
+    bool                             mJumping;
+    bool                             mSwimming;
+    float                            mJumpPower;
+    ::JumpType                       mJumpType;
+    ::JumpData                       mJumpData[4];
+    ::std::unique_ptr<::JumpControl> mJumpControl;
     // NOLINTEND
-
-public:
-    // prevent constructor by default
-    JumpControlComponent& operator=(JumpControlComponent const&);
-    JumpControlComponent();
 
 public:
     // member functions
     // NOLINTBEGIN
+#if defined(LL_PLAT_A)
+    MCNAPI JumpControlComponent();
+#endif
+
     MCNAPI JumpControlComponent(::JumpControlComponent const& other);
 
+#if defined(LL_PLAT_A)
+    MCNAPI float _getDelayInternal() const;
+
+    MCNAPI float _getHeightInternal() const;
+
+    MCNAPI int getAnimationDuration() const;
+
+    MCNAPI float getDistanceScale() const;
+
+    MCNAPI int getJumpDelay() const;
+
+    MCNAPI float getJumpPower() const;
+
+    MCNAPI bool getJumping() const;
+
+    MCNAPI bool getSwimming() const;
+#endif
+
     MCNAPI void initMultiTypeJumpComponent(::Mob& entity, ::ActorDefinitionDescriptor& initDescription);
+
+#if defined(LL_PLAT_A)
+    MCNAPI void
+    initializeFromDefinition(::Mob& owner, ::SharedTypes::v1_26_40::JumpControlComponentDefinition const* description);
+
+    MCNAPI ::JumpControlComponent& operator=(::JumpControlComponent const& other);
+
+    MCNAPI void resetSpeedModifier(::Mob& owner);
+
+    MCNAPI void setInternalType(::std::unique_ptr<::JumpControl> type);
+
+    MCNAPI void setJumpType(::JumpType type);
+
+    MCNAPI void setJumping(bool jumping);
+
+    MCNAPI void setSwimming(bool swimming);
+
+    MCNAPI void update(::Mob& owner);
+#endif
+    // NOLINTEND
+
+public:
+    // special member functions without symbols
+    // NOLINTBEGIN
+#if !defined(LL_PLAT_A)
+    JumpControlComponent() = default;
+
+    ::JumpControlComponent& operator=(::JumpControlComponent const& other) = default;
+#endif
     // NOLINTEND
 
 public:
     // constructor thunks
     // NOLINTBEGIN
-    MCNAPI void* $ctor(::JumpControlComponent const& other);
+#if defined(LL_PLAT_A)
+    MCNAPI void* $constructor();
+#endif
+
+    MCNAPI void* $constructor(::JumpControlComponent const& other);
     // NOLINTEND
 };

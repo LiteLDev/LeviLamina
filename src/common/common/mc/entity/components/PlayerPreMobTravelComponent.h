@@ -9,6 +9,6 @@ struct PlayerPreMobTravelComponent {
 public:
     // member variables
     // NOLINTBEGIN
-    ::ll::TypedStorage<4, 12, ::Vec3> mPos;
+    ::Vec3 mPos;
     // NOLINTEND
 };

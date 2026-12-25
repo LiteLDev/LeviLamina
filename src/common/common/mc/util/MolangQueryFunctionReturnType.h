@@ -3,7 +3,6 @@
 #include "mc/_HeaderOutputPredefine.h"
 
 enum class MolangQueryFunctionReturnType : uint64 {
-    // bitfield representation
     Float              = 1ull << 0,
     HashType64         = 1ull << 1,
     ActorPtr           = 1ull << 2,
@@ -23,10 +22,10 @@ enum class MolangQueryFunctionReturnType : uint64 {
     TextureVariable    = 1ull << 16,
     Bool               = 1ull << 17,
     Matrix             = 1ull << 18,
+    Number             = Float | Bool,
     ActorSingle        = ActorPtr | ActorIdPtr,
     ActorArray         = ActorArrayPtr | ActorIdArrayPtr,
     Actor              = ActorPtr | ActorIdPtr | ActorArrayPtr | ActorIdArrayPtr,
     Variable           = ContextVariable | EntityVariable | TempVariable,
     Resource           = ClientTexture | GeometryVariable | MaterialVariable | TextureVariable,
-    Number             = Float | Bool,
 };

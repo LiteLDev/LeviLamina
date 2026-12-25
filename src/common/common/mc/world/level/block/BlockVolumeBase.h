@@ -17,7 +17,13 @@ class BlockVolumeBase {
 public:
     // virtual functions
     // NOLINTBEGIN
+#if !defined(LL_PLAT_A)
     virtual ~BlockVolumeBase() = default;
+#endif
+
+#if defined(LL_PLAT_A)
+    virtual ~BlockVolumeBase();
+#endif
 
     virtual ::BoundingBox getBoundingBox() const = 0;
 
@@ -40,5 +46,13 @@ public:
     virtual ::std::unordered_set<::BlockPos> getFlattenedBlockPositions() const = 0;
 
     virtual ::std::unique_ptr<::BaseBlockLocationIterator> getIterator() const = 0;
+    // NOLINTEND
+
+public:
+    // destructor thunk
+    // NOLINTBEGIN
+#if defined(LL_PLAT_A)
+    MCNAPI void $destructor();
+#endif
     // NOLINTEND
 };

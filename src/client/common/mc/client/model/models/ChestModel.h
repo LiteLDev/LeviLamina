@@ -16,21 +16,17 @@ class ChestModel : public ::Model {
 public:
     // member variables
     // NOLINTBEGIN
-    ::ll::TypedStorage<8, 16, ::mce::MaterialPtr> mDefaultMaterial;
-    ::ll::TypedStorage<8, 576, ::ModelPart>       mLid;
-    ::ll::TypedStorage<8, 576, ::ModelPart>       mBottom;
-    ::ll::TypedStorage<8, 576, ::ModelPart>       mLock;
-    ::ll::TypedStorage<1, 1, bool>                mIsLarge;
+    ::mce::MaterialPtr mDefaultMaterial;
+    ::ModelPart        mLid;
+    ::ModelPart        mBottom;
+    ::ModelPart        mLock;
+    bool               mIsLarge;
     // NOLINTEND
-
-public:
-    // prevent constructor by default
-    ChestModel();
 
 public:
     // virtual functions
     // NOLINTBEGIN
-    virtual ~ChestModel() /*override*/ = default;
+    virtual ~ChestModel() /*override*/;
 
     virtual void render(::ScreenContext& screenContext) /*override*/;
     // NOLINTEND
@@ -42,14 +38,34 @@ public:
     // NOLINTEND
 
 public:
+    // prevent constructor by default
+    // NOLINTBEGIN
+    ChestModel();
+    // NOLINTEND
+
+public:
     // constructor thunks
     // NOLINTBEGIN
-    MCNAPI void* $ctor(bool large);
+    MCNAPI void* $constructor(bool large);
+    // NOLINTEND
+
+public:
+    // destructor thunk
+    // NOLINTBEGIN
+    MCNAPI void $destructor();
     // NOLINTEND
 
 public:
     // virtual function thunks
     // NOLINTBEGIN
     MCNAPI void $render(::ScreenContext& screenContext);
+    // NOLINTEND
+
+public:
+    // vftables
+    // NOLINTBEGIN
+#if defined(LL_PLAT_A)
+    MCNAPI static void** $vftable();
+#endif
     // NOLINTEND
 };

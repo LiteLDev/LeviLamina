@@ -22,9 +22,13 @@ class ItemStack;
 class Mob;
 class SimulatedPlayer;
 class Vec3;
-struct ActorDefinitionIdentifier;
 namespace ScriptModuleGameTest { class ScriptGameTestConnectivity; }
+namespace gametest { class BaseGameTestInstance; }
+#if defined(LL_PLAT_A)
+namespace gametest { class GameTestSequence; }
+#endif
 namespace gametest { struct GameTestError; }
+struct ActorDefinitionIdentifier;
 // clang-format on
 
 namespace gametest {
@@ -33,23 +37,23 @@ class BaseGameTestHelper : public ::Bedrock::EnableNonOwnerReferences {
 public:
     // member variables
     // NOLINTBEGIN
-    ::ll::UntypedStorage<8, 8> mUnke35c4d;
-    ::ll::UntypedStorage<4, 4> mUnkc5acb7;
-    ::ll::UntypedStorage<4, 4> mUnkb12e2a;
-    ::ll::UntypedStorage<4, 4> mUnkdc6962;
+    ::ll::UntypedStorage<8, 8> mUnk2c4a4c;
+    ::ll::UntypedStorage<4, 4> mUnke9c730;
+    ::ll::UntypedStorage<4, 4> mUnk5cedee;
+    ::ll::UntypedStorage<4, 4> mUnk298f38;
     ::ll::UntypedStorage<1, 1> mUnka5d88f;
     // NOLINTEND
 
 public:
-    // prevent constructor by default
-    BaseGameTestHelper& operator=(BaseGameTestHelper const&);
-    BaseGameTestHelper(BaseGameTestHelper const&);
-    BaseGameTestHelper();
-
-public:
     // virtual functions
     // NOLINTBEGIN
+#if !defined(LL_PLAT_A)
     virtual ~BaseGameTestHelper() /*override*/ = default;
+#endif
+
+#if defined(LL_PLAT_A)
+    virtual ~BaseGameTestHelper() /*override*/;
+#endif
 
     virtual void succeedWhenEntityPresent(
         ::ActorDefinitionIdentifier const& actorIdentifier,
@@ -140,12 +144,23 @@ public:
     virtual ::std::optional<::gametest::GameTestError>
     assertEntityPresent(::ActorDefinitionIdentifier const& actorIdentifier, ::BlockPos const& pos, bool isPresent) = 0;
 
+#if !defined(LL_PLAT_A)
+    virtual ::std::optional<::gametest::GameTestError> assertEntityPresent(
+        ::ActorDefinitionIdentifier const& actorIdentifier,
+        ::BlockPos const&                  pos,
+        float                              distance,
+        bool                               isPresent
+    ) = 0;
+#endif
+
+#if defined(LL_PLAT_A)
     virtual ::std::optional<::gametest::GameTestError> assertEntityPresent(
         ::ActorDefinitionIdentifier const& actorIdentifier,
         ::BlockPos const&                  pos,
         float const                        distance,
         bool                               isPresent
     ) = 0;
+#endif
 
     virtual ::std::optional<::gametest::GameTestError>
     assertEntityInstancePresent(::Actor const* actor, ::BlockPos const& pos, bool expectedPresent) = 0;
@@ -256,11 +271,23 @@ public:
 public:
     // member functions
     // NOLINTBEGIN
+#if defined(LL_PLAT_A)
+    MCNAPI explicit BaseGameTestHelper(::gametest::BaseGameTestInstance& testInstance);
+#endif
+
     MCNAPI ::BlockPos _absolutePos(::BlockPos const& relativePos) const;
 
     MCNAPI ::Vec3 _absoluteVec(::Vec3 const& relativeVec) const;
 
+#if defined(LL_PLAT_A)
+    MCNAPI void _relativeConnectivity(bool& north, bool& east, bool& south, bool& west) const;
+#endif
+
     MCNAPI ::BlockPos _relativePos(::BlockPos const& absolutePos) const;
+
+#if defined(LL_PLAT_A)
+    MCNAPI ::Vec3 _relativeVec(::Vec3 const& absolutePos) const;
+#endif
 
     MCNAPI ::std::optional<::gametest::GameTestError> assertCondition(bool condition, ::std::string const& message);
 
@@ -281,11 +308,39 @@ public:
         ::BlockPos const&             relativePos
     ) const;
 
+#if defined(LL_PLAT_A)
+    MCNAPI uchar getTestDirection() const;
+#endif
+
     MCNAPI ::std::string getTestName() const;
+
+#if defined(LL_PLAT_A)
+    MCNAPI float getTestRotationAngle() const;
+
+    MCNAPI bool isCleaningUp() const;
+
+    MCNAPI bool isTestInstanceDone() const;
+#endif
 
     MCNAPI ::std::variant<::gametest::GameTestError, uchar> rotateDirection(uchar direction) const;
 
+#if defined(LL_PLAT_A)
+    MCNAPI ::std::variant<::gametest::GameTestError, ::Vec3> rotateVector(::Vec3 const& vec) const;
+#endif
+
     MCNAPI void runAfterDelay(int ticksToDelay, ::std::function<::std::optional<::gametest::GameTestError>()> fn);
+
+#if defined(LL_PLAT_A)
+    MCNAPI void runAtTickTime(int tickTime, ::std::function<::std::optional<::gametest::GameTestError>()> fn);
+
+    MCNAPI void runOnFinish(::std::function<::std::optional<::gametest::GameTestError>()> fn);
+
+    MCNAPI ::std::optional<::gametest::GameTestError> setBlock(::BlockPos const& pos, ::Block const& block);
+
+    MCNAPI ::gametest::GameTestSequence& startSequence();
+
+    MCNAPI void succeed();
+#endif
 
     MCNAPI void succeedIf(::std::function<::std::optional<::gametest::GameTestError>()> fn);
 
@@ -299,6 +354,38 @@ public:
         ::std::function<::std::optional<::gametest::GameTestError>()> testFn,
         ::std::function<::std::optional<::gametest::GameTestError>()> doneFn
     );
+    // NOLINTEND
+
+public:
+    // special member functions without symbols
+    // NOLINTBEGIN
+#if !defined(LL_PLAT_A)
+    explicit BaseGameTestHelper(::gametest::BaseGameTestInstance& testInstance);
+#endif
+    // NOLINTEND
+
+public:
+    // prevent constructor by default
+    // NOLINTBEGIN
+    BaseGameTestHelper& operator=(BaseGameTestHelper const&);
+    BaseGameTestHelper();
+    BaseGameTestHelper(BaseGameTestHelper const&);
+    // NOLINTEND
+
+public:
+    // constructor thunks
+    // NOLINTBEGIN
+#if defined(LL_PLAT_A)
+    MCNAPI void* $constructor(::gametest::BaseGameTestInstance& testInstance);
+#endif
+    // NOLINTEND
+
+public:
+    // vftables
+    // NOLINTBEGIN
+#if defined(LL_PLAT_A)
+    MCNAPI static void** $vftable();
+#endif
     // NOLINTEND
 };
 

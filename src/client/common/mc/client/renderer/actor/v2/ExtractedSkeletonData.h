@@ -9,8 +9,20 @@ struct ExtractedSkeletonData {
 public:
     // member variables
     // NOLINTBEGIN
-    ::ll::TypedStorage<8, 48, ::SkeletonData>               mData;
-    ::ll::TypedStorage<8, 24, ::std::vector<uint>>          mBoneToModelPartIdx;
-    ::ll::TypedStorage<8, 24, ::std::vector<::std::string>> mBoneNames;
+    ::SkeletonData               mData;
+    ::std::vector<uint>          mBoneToModelPartIdx;
+    ::std::vector<::std::string> mBoneNames;
+    // NOLINTEND
+
+public:
+    // member functions
+    // NOLINTBEGIN
+    MCNAPI ~ExtractedSkeletonData();
+    // NOLINTEND
+
+public:
+    // destructor thunk
+    // NOLINTBEGIN
+    MCNAPI void $destructor();
     // NOLINTEND
 };

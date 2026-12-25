@@ -6,7 +6,17 @@ struct RequestChunkRadiusPacketPayload {
 public:
     // member variables
     // NOLINTBEGIN
-    ::ll::TypedStorage<4, 4, int>   mChunkRadius;
-    ::ll::TypedStorage<1, 1, uchar> mMaxChunkRadius;
+    int   mChunkRadius;
+    uchar mMaxChunkRadius;
+    // NOLINTEND
+
+public:
+    // special member functions without symbols
+    // NOLINTBEGIN
+    RequestChunkRadiusPacketPayload() = default;
+
+    explicit RequestChunkRadiusPacketPayload(int);
+
+    RequestChunkRadiusPacketPayload(int, uchar);
     // NOLINTEND
 };

@@ -10,6 +10,7 @@
 // clang-format off
 class Mob;
 struct ActorDefinitionIdentifier;
+struct GoalId;
 struct SummonSpellData;
 // clang-format on
 
@@ -17,23 +18,17 @@ class SummonActorGoal : public ::BaseGoal {
 public:
     // member variables
     // NOLINTBEGIN
-    ::ll::TypedStorage<8, 8, ::Mob&>                            mCaster;
-    ::ll::TypedStorage<8, 24, ::std::vector<::SummonSpellData>> mSpells;
-    ::ll::TypedStorage<4, 4, int>                               mCurrentTick;
-    ::ll::TypedStorage<4, 4, int>                               mCastTicksRemaining;
-    ::ll::TypedStorage<4, 4, int>                               mCurrentSpellIndex;
-    ::ll::TypedStorage<4, 4, int>                               mCurrentSpellStage;
-    ::ll::TypedStorage<4, 4, int>                               mCurrentSummonCount;
-    ::ll::TypedStorage<8, 8, uint64>                            mCooldownStopTick;
-    ::ll::TypedStorage<4, 12, ::Vec3>                           mTargetPos;
-    ::ll::TypedStorage<4, 12, ::Vec3>                           mCasterPos;
+    ::Mob&                           mCaster;
+    ::std::vector<::SummonSpellData> mSpells;
+    int                              mCurrentTick;
+    int                              mCastTicksRemaining;
+    int                              mCurrentSpellIndex;
+    int                              mCurrentSpellStage;
+    int                              mCurrentSummonCount;
+    uint64                           mCooldownStopTick;
+    ::Vec3                           mTargetPos;
+    ::Vec3                           mCasterPos;
     // NOLINTEND
-
-public:
-    // prevent constructor by default
-    SummonActorGoal& operator=(SummonActorGoal const&);
-    SummonActorGoal(SummonActorGoal const&);
-    SummonActorGoal();
 
 public:
     // virtual functions
@@ -49,11 +44,17 @@ public:
     virtual void stop() /*override*/;
 
     virtual void tick() /*override*/;
+
+    virtual ~SummonActorGoal() /*override*/ = default;
     // NOLINTEND
 
 public:
     // member functions
     // NOLINTBEGIN
+#if defined(LL_PLAT_A)
+    MCNAPI SummonActorGoal(::Mob& mob, ::std::string name, ::GoalId const& goalId);
+#endif
+
     MCNAPI void _createSpellEntity(
         float x,
         float z,
@@ -64,6 +65,40 @@ public:
         ::ActorDefinitionIdentifier summonType,
         ::std::string const&        summonEvent
     ) const;
+    // NOLINTEND
+
+public:
+    // special member functions without symbols
+    // NOLINTBEGIN
+    explicit SummonActorGoal(::Mob&);
+
+#if !defined(LL_PLAT_A)
+    SummonActorGoal(::Mob& mob, ::std::string name, ::GoalId const& goalId);
+#endif
+    // NOLINTEND
+
+public:
+    // prevent constructor by default
+    // NOLINTBEGIN
+    SummonActorGoal& operator=(SummonActorGoal const&);
+    SummonActorGoal();
+    SummonActorGoal(SummonActorGoal const&);
+    // NOLINTEND
+
+public:
+    // constructor thunks
+    // NOLINTBEGIN
+#if defined(LL_PLAT_A)
+    MCNAPI void* $constructor(::Mob& mob, ::std::string name, ::GoalId const& goalId);
+#endif
+    // NOLINTEND
+
+public:
+    // destructor thunk
+    // NOLINTBEGIN
+#if defined(LL_PLAT_A)
+    MCNAPI void $destructor();
+#endif
     // NOLINTEND
 
 public:
@@ -80,8 +115,6 @@ public:
     MCNAPI void $stop();
 
     MCNAPI void $tick();
-
-
     // NOLINTEND
 
 public:

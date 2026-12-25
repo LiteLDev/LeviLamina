@@ -9,6 +9,12 @@ struct VillagerVariableIndexComponent {
 public:
     // member variables
     // NOLINTBEGIN
-    ::ll::TypedStorage<2, 2, ::MolangVariableIndex> mRaiseArms;
+    ::MolangVariableIndex mRaiseArms;
+    // NOLINTEND
+
+public:
+    // special member functions without symbols
+    // NOLINTBEGIN
+    VillagerVariableIndexComponent() = default;
     // NOLINTEND
 };

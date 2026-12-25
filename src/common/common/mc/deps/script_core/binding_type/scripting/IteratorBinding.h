@@ -5,27 +5,26 @@
 // auto generated inclusion list
 #include "mc/deps/script_core/binding_type/scripting/TaggedBinding.h"
 
+// auto generated forward declare list
+// clang-format off
+namespace Scripting::Reflection { class IFunction; }
+// clang-format on
+
 namespace Scripting {
 
 struct IteratorBinding : public ::Scripting::TaggedBinding {
 public:
     // member variables
     // NOLINTBEGIN
-    ::ll::UntypedStorage<8, 16> mUnk1afcd4;
-    ::ll::UntypedStorage<8, 16> mUnkb3a8f1;
-    ::ll::UntypedStorage<8, 16> mUnk6d4a21;
-    ::ll::UntypedStorage<8, 16> mUnk947f9a;
-    ::ll::UntypedStorage<8, 16> mUnk5f052a;
-    ::ll::UntypedStorage<8, 8>  mUnke000b6;
-    ::ll::UntypedStorage<8, 16> mUnk54998d;
-    ::ll::UntypedStorage<8, 32> mUnk57ee14;
+    ::ll::UntypedStorage<8, 16>                    mUnka197e4;
+    ::ll::UntypedStorage<8, 16>                    mUnkb166ef;
+    ::ll::UntypedStorage<8, 16>                    mUnkd0ece8;
+    ::ll::UntypedStorage<8, 16>                    mUnk91737d;
+    ::ll::UntypedStorage<8, 16>                    mUnkb12391;
+    ::ll::UntypedStorage<8, 8>                     mUnk90c085;
+    ::ll::UntypedStorage<8, 16>                    mUnk90b652;
+    ::ll::UntypedStorage<8, LL_PLATVAL_CA(32, 24)> mUnkb489c5;
     // NOLINTEND
-
-public:
-    // prevent constructor by default
-    IteratorBinding& operator=(IteratorBinding const&);
-    IteratorBinding(IteratorBinding const&);
-    IteratorBinding();
 
 public:
     // virtual functions
@@ -34,9 +33,24 @@ public:
     // NOLINTEND
 
 public:
+    // special member functions without symbols
+    // NOLINTBEGIN
+    IteratorBinding() = default;
+
+    IteratorBinding(::std::string, ::std::shared_ptr<::Scripting::Reflection::IFunction>);
+    // NOLINTEND
+
+public:
+    // prevent constructor by default
+    // NOLINTBEGIN
+    IteratorBinding& operator=(IteratorBinding const&);
+    IteratorBinding(IteratorBinding const&);
+    // NOLINTEND
+
+public:
     // destructor thunk
     // NOLINTBEGIN
-    MCNAPI void $dtor();
+    MCNAPI void $destructor();
     // NOLINTEND
 
 public:

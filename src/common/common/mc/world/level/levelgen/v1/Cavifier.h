@@ -11,14 +11,29 @@ class Cavifier {
 public:
     // member variables
     // NOLINTBEGIN
-    ::ll::TypedStorage<8, 8, ::CavifierNoises const&> mCavifierNoises;
-    ::ll::TypedStorage<4, 4, float>                   mMinCellY;
-    ::ll::TypedStorage<4, 4, float>                   mDensityBoost;
+    ::CavifierNoises const& mCavifierNoises;
+    float                   mMinCellY;
+    float                   mDensityBoost;
+    // NOLINTEND
+
+public:
+    // special member functions without symbols
+    // NOLINTBEGIN
+#if !defined(LL_PLAT_A)
+    Cavifier(::CavifierNoises const&, float, float);
+#endif
+
+#if defined(LL_PLAT_A)
+    Cavifier(::CavifierNoises const&, float const, float const);
+#endif
+
+    ~Cavifier() = default;
     // NOLINTEND
 
 public:
     // prevent constructor by default
+    // NOLINTBEGIN
     Cavifier& operator=(Cavifier const&);
-    Cavifier(Cavifier const&);
     Cavifier();
+    // NOLINTEND
 };

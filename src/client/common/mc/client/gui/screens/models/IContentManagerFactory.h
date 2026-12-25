@@ -5,10 +5,8 @@
 // auto generated inclusion list
 #include "mc/client/gui/screens/models/ContentFlags.h"
 #include "mc/client/gui/screens/models/ContentType.h"
-#include "mc/deps/core/file/PathBuffer.h"
 #include "mc/deps/core/resource/PackOrigin.h"
 #include "mc/deps/core/resource/PackType.h"
-#include "mc/deps/core/threading/Async.h"
 #include "mc/deps/core/utility/NonOwnerPointer.h"
 
 // auto generated forward declare list
@@ -19,6 +17,14 @@ class CompositePackSource;
 class IContentCatalogPackSource;
 class Pack;
 class PackSource;
+namespace Bedrock::Threading { template <typename T0> class Async; }
+namespace ContentManagerUtils { class ISourcesAsyncReloader; }
+namespace Core { class Path; }
+namespace Core { template <typename T0> class PathBuffer; }
+namespace Realms { class RealmsServicePackSource; }
+namespace Realms { struct Content; }
+namespace Realms { struct RealmId; }
+namespace mce { class UUID; }
 struct ContentSource;
 struct InvalidPacksFilterGroup;
 struct InvalidResourceSource;
@@ -26,12 +32,6 @@ struct PackManagerContentSourceData;
 struct RealmsUnknownPackSources;
 struct WorldContentSource;
 struct WorldTemplateSource;
-namespace ContentManagerUtils { class ISourcesAsyncReloader; }
-namespace Core { class Path; }
-namespace Realms { class RealmsServicePackSource; }
-namespace Realms { struct Content; }
-namespace Realms { struct RealmId; }
-namespace mce { class UUID; }
 // clang-format on
 
 class IContentManagerFactory {

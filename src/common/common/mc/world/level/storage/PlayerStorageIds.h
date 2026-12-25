@@ -6,24 +6,34 @@ struct PlayerStorageIds {
 public:
     // member variables
     // NOLINTBEGIN
-    ::ll::TypedStorage<8, 32, ::std::string> MsaId;
-    ::ll::TypedStorage<8, 32, ::std::string> GuestId;
-    ::ll::TypedStorage<8, 32, ::std::string> PlatformId;
-    ::ll::TypedStorage<8, 32, ::std::string> PlatformOnlineId;
-    ::ll::TypedStorage<8, 32, ::std::string> PlatformOfflineId;
-    ::ll::TypedStorage<8, 32, ::std::string> SelfSignedId;
-    ::ll::TypedStorage<8, 32, ::std::string> RandomClientId;
+    ::std::string MsaId;
+    ::std::string GuestId;
+    ::std::string PlatformId;
+    ::std::string PlatformOnlineId;
+    ::std::string PlatformOfflineId;
+    ::std::string SelfSignedId;
+    ::std::string RandomClientId;
     // NOLINTEND
 
 public:
     // member functions
     // NOLINTBEGIN
     MCNAPI ~PlayerStorageIds();
+
+    MCNAPI ::PlayerStorageIds& operator=(::PlayerStorageIds&&);
+    // NOLINTEND
+
+public:
+    // prevent constructor by default
+    // NOLINTBEGIN
+    PlayerStorageIds& operator=(PlayerStorageIds const&);
+    PlayerStorageIds();
+    PlayerStorageIds(PlayerStorageIds const&);
     // NOLINTEND
 
 public:
     // destructor thunk
     // NOLINTBEGIN
-    MCNAPI void $dtor();
+    MCNAPI void $destructor();
     // NOLINTEND
 };

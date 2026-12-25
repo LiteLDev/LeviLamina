@@ -29,33 +29,29 @@ class ScriptPlugin : public ::Scripting::IDependencyLoader, public ::Scripting::
 public:
     // member variables
     // NOLINTBEGIN
-    ::ll::TypedStorage<8, 16, ::std::shared_ptr<::IScriptPluginSource>>       mPluginSource;
-    ::ll::TypedStorage<8, 96, ::Scripting::ModuleDescriptor>                  mModuleDescriptor;
-    ::ll::TypedStorage<8, 24, ::std::vector<::Scripting::ModuleDescriptor>>   mModuleDependencies;
-    ::ll::TypedStorage<1, 1, ::Scripting::Capabilities>                       mCapabilities;
-    ::ll::TypedStorage<8, 32, ::MinEngineVersion const>                       mMinEngineVersion;
-    ::ll::TypedStorage<8, 48, ::PackIdVersion>                                mPackId;
-    ::ll::TypedStorage<8, 32, ::std::string>                                  mRuntimeName;
-    ::ll::TypedStorage<4, 4, ::ScriptRuntimeType>                             mRuntimeType;
-    ::ll::TypedStorage<8, 32, ::std::string>                                  mRuntimeFileExt;
-    ::ll::TypedStorage<8, 32, ::std::string>                                  mMainScriptFilePath;
-    ::ll::TypedStorage<8, 24, ::std::vector<::std::string>>                   mScriptPaths;
-    ::ll::TypedStorage<8, 32, ::Scripting::ScriptContext>                     mContext;
-    ::ll::TypedStorage<1, 1, ::PackOrigin>                                    mPackOrigin;
-    ::ll::TypedStorage<1, 1, ::PluginExecutionGroup const>                    mExecutionGroup;
-    ::ll::TypedStorage<8, 16, ::std::shared_ptr<::ScriptPluginHandleCounter>> mHandleCounter;
-    ::ll::TypedStorage<8, 8, ::std::unique_ptr<::Scripting::IPrinter>>        mPrintLogger;
-    ::ll::TypedStorage<8, 8, ::std::unique_ptr<::ScriptSentryLogger>>         mSentryLogger;
+    ::std::shared_ptr<::IScriptPluginSource>       mPluginSource;
+    ::Scripting::ModuleDescriptor                  mModuleDescriptor;
+    ::std::vector<::Scripting::ModuleDescriptor>   mModuleDependencies;
+    ::Scripting::Capabilities                      mCapabilities;
+    ::MinEngineVersion const                       mMinEngineVersion;
+    ::PackIdVersion                                mPackId;
+    ::std::string                                  mRuntimeName;
+    ::ScriptRuntimeType                            mRuntimeType;
+    ::std::string                                  mRuntimeFileExt;
+    ::std::string                                  mMainScriptFilePath;
+    ::std::vector<::std::string>                   mScriptPaths;
+    ::Scripting::ScriptContext                     mContext;
+    ::PackOrigin                                   mPackOrigin;
+    ::PluginExecutionGroup const                   mExecutionGroup;
+    ::std::shared_ptr<::ScriptPluginHandleCounter> mHandleCounter;
+    ::std::unique_ptr<::Scripting::IPrinter>       mPrintLogger;
+    ::std::unique_ptr<::ScriptSentryLogger>        mSentryLogger;
     // NOLINTEND
-
-public:
-    // prevent constructor by default
-    ScriptPlugin();
 
 public:
     // virtual functions
     // NOLINTBEGIN
-    virtual ~ScriptPlugin() /*override*/ = default;
+    virtual ~ScriptPlugin() /*override*/;
 
     virtual ::std::optional<::Scripting::ScriptData> onLoadScript(::std::string const& name) /*override*/;
 
@@ -88,6 +84,7 @@ public:
 public:
     // member functions
     // NOLINTBEGIN
+#if !defined(LL_PLAT_A)
     MCNAPI ScriptPlugin(
         ::std::shared_ptr<::IScriptPluginSource>       pluginSource,
         ::Scripting::ModuleDescriptor&&                moduleDesc,
@@ -102,16 +99,36 @@ public:
         ::PluginExecutionGroup                         executionGroup,
         ::std::unique_ptr<::Scripting::IPrinter>       printLogger
     );
+#endif
 
     MCNAPI ::std::optional<::Scripting::ScriptData> _loadScript(::std::string const& fileName);
 
     MCNAPI void enableHandleCounter(bool enabled);
+
+#if defined(LL_PLAT_A)
+    MCNAPI ::Scripting::ModuleDescriptor const& getModuleDescriptor() const;
+
+    MCNAPI ::PackIdVersion const& getPackId() const;
+
+    MCNAPI ::Scripting::ScriptContext& getScriptContext();
+
+    MCNAPI ::std::vector<::std::string> const& getScriptFilePaths() const;
+
+    MCNAPI void setSentryLogger(::std::unique_ptr<::ScriptSentryLogger> sentryLogger);
+#endif
     // NOLINTEND
 
 public:
-    // constructor thunks
+    // special member functions without symbols
     // NOLINTBEGIN
-    MCNAPI void* $ctor(
+    ScriptPlugin() = default;
+
+    ScriptPlugin(::ScriptPlugin const&) = default;
+
+    ScriptPlugin(::ScriptPlugin&&) = default;
+
+#if defined(LL_PLAT_A)
+    ScriptPlugin(
         ::std::shared_ptr<::IScriptPluginSource>       pluginSource,
         ::Scripting::ModuleDescriptor&&                moduleDesc,
         ::std::vector<::Scripting::ModuleDescriptor>&& moduleDependencies,
@@ -125,6 +142,38 @@ public:
         ::PluginExecutionGroup                         executionGroup,
         ::std::unique_ptr<::Scripting::IPrinter>       printLogger
     );
+#endif
+
+    ::ScriptPlugin& operator=(::ScriptPlugin const&) = default;
+    // NOLINTEND
+
+public:
+    // constructor thunks
+    // NOLINTBEGIN
+#if !defined(LL_PLAT_A)
+    MCNAPI void* $constructor(
+        ::std::shared_ptr<::IScriptPluginSource>       pluginSource,
+        ::Scripting::ModuleDescriptor&&                moduleDesc,
+        ::std::vector<::Scripting::ModuleDescriptor>&& moduleDependencies,
+        ::Scripting::Capabilities&&                    capabilities,
+        ::MinEngineVersion const&                      minEngineVersion,
+        ::PackIdVersion const&                         packId,
+        ::PackOrigin                                   packOrigin,
+        ::std::string const&                           runtimeName,
+        ::std::string const&                           mainScriptFilePath,
+        ::ResourceInformation::ResourceType            pluginType,
+        ::PluginExecutionGroup                         executionGroup,
+        ::std::unique_ptr<::Scripting::IPrinter>       printLogger
+    );
+#endif
+    // NOLINTEND
+
+public:
+    // destructor thunk
+    // NOLINTBEGIN
+#if defined(LL_PLAT_A)
+    MCNAPI void $destructor();
+#endif
     // NOLINTEND
 
 public:
@@ -156,7 +205,15 @@ public:
         ::entt::meta_any const&       errorAny,
         bool                          isHandled
     ) const;
+    // NOLINTEND
 
+public:
+    // vftables
+    // NOLINTBEGIN
+#if defined(LL_PLAT_A)
+    MCNAPI static void** $vftable();
 
+    MCNAPI static void** $vftableForIPrinter();
+#endif
     // NOLINTEND
 };

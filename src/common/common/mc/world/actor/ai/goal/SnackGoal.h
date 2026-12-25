@@ -13,32 +13,27 @@ class ItemDescriptor;
 class ItemStack;
 class Mob;
 class Path;
+struct GoalId;
 // clang-format on
 
 class SnackGoal : public ::BaseGoal {
 public:
     // member variables
     // NOLINTBEGIN
-    ::ll::TypedStorage<8, 8, ::Mob&>                           mMob;
-    ::ll::TypedStorage<8, 24, ::std::vector<::ItemDescriptor>> mItems;
-    ::ll::TypedStorage<8, 8, uint64>                           mCooldown;
-    ::ll::TypedStorage<4, 4, int>                              mSnackCooldownTotal;
-    ::ll::TypedStorage<4, 4, int>                              mCooldownMin;
-    ::ll::TypedStorage<4, 4, int>                              mStopChance;
-    ::ll::TypedStorage<8, 40, ::TempEPtr<::Actor>>             mTarget;
-    ::ll::TypedStorage<8, 8, ::std::unique_ptr<::Path>>        mPath;
+    ::Mob&                          mMob;
+    ::std::vector<::ItemDescriptor> mItems;
+    uint64                          mCooldown;
+    int                             mSnackCooldownTotal;
+    int                             mCooldownMin;
+    int                             mStopChance;
+    ::TempEPtr<::Actor>             mTarget;
+    ::std::unique_ptr<::Path>       mPath;
     // NOLINTEND
-
-public:
-    // prevent constructor by default
-    SnackGoal& operator=(SnackGoal const&);
-    SnackGoal(SnackGoal const&);
-    SnackGoal();
 
 public:
     // virtual functions
     // NOLINTBEGIN
-    virtual ~SnackGoal() /*override*/ = default;
+    virtual ~SnackGoal() /*override*/;
 
     virtual bool canUse() /*override*/;
 
@@ -58,9 +53,47 @@ public:
 public:
     // member functions
     // NOLINTBEGIN
+#if defined(LL_PLAT_A)
+    MCNAPI SnackGoal(::Mob& mob, ::std::string name, ::GoalId const& goalId);
+#endif
+
     MCNAPI bool _hasSnackableItems();
 
     MCNAPI void _updateHand(::ItemStack const& item);
+    // NOLINTEND
+
+public:
+    // special member functions without symbols
+    // NOLINTBEGIN
+    explicit SnackGoal(::Mob&);
+
+#if !defined(LL_PLAT_A)
+    SnackGoal(::Mob& mob, ::std::string name, ::GoalId const& goalId);
+#endif
+    // NOLINTEND
+
+public:
+    // prevent constructor by default
+    // NOLINTBEGIN
+    SnackGoal& operator=(SnackGoal const&);
+    SnackGoal();
+    SnackGoal(SnackGoal const&);
+    // NOLINTEND
+
+public:
+    // constructor thunks
+    // NOLINTBEGIN
+#if defined(LL_PLAT_A)
+    MCNAPI void* $constructor(::Mob& mob, ::std::string name, ::GoalId const& goalId);
+#endif
+    // NOLINTEND
+
+public:
+    // destructor thunk
+    // NOLINTBEGIN
+#if defined(LL_PLAT_A)
+    MCNAPI void $destructor();
+#endif
     // NOLINTEND
 
 public:
@@ -79,8 +112,6 @@ public:
     MCNAPI void $appendDebugInfo(::std::string& str) const;
 
     MCNAPI int $getRandomEatingEnd() const;
-
-
     // NOLINTEND
 
 public:

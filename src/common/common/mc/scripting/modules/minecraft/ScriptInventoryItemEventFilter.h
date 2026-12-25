@@ -22,38 +22,35 @@ public:
 public:
     // member variables
     // NOLINTBEGIN
-    ::ll::TypedStorage<8, 240, ::ScriptModuleMinecraft::EventFilters::ScriptInventoryItemEventFilterProcessedData>
-                                                                                                  mProcessedData;
-    ::ll::TypedStorage<8, 32, ::std::optional<::std::vector<int>>>                                mAllowedSlots;
-    ::ll::TypedStorage<8, 32, ::std::optional<::std::vector<::std::string>>>                      mExcludeItems;
-    ::ll::TypedStorage<8, 32, ::std::optional<::std::vector<::std::string>>>                      mExcludeTags;
-    ::ll::TypedStorage<8, 32, ::std::optional<::std::vector<::std::string>>>                      mIncludeItems;
-    ::ll::TypedStorage<8, 32, ::std::optional<::std::vector<::std::string>>>                      mIncludeTags;
-    ::ll::TypedStorage<1, 2, ::std::optional<bool>>                                               mIgnoreQuantityChange;
-    ::ll::TypedStorage<4, 8, ::std::optional<::ScriptModuleMinecraft::ScriptPlayerInventoryType>> mPlayerInventoryType;
+    ::ScriptModuleMinecraft::EventFilters::ScriptInventoryItemEventFilterProcessedData mProcessedData;
+    ::std::optional<::std::vector<int>>                                                mAllowedSlots;
+    ::std::optional<::std::vector<::std::string>>                                      mExcludeItems;
+    ::std::optional<::std::vector<::std::string>>                                      mExcludeTags;
+    ::std::optional<::std::vector<::std::string>>                                      mIncludeItems;
+    ::std::optional<::std::vector<::std::string>>                                      mIncludeTags;
+    ::std::optional<bool>                                                              mIgnoreQuantityChange;
+    ::std::optional<::ScriptModuleMinecraft::ScriptPlayerInventoryType>                mPlayerInventoryType;
     // NOLINTEND
-
-public:
-    // prevent constructor by default
-    ScriptInventoryItemEventFilter();
 
 public:
     // member functions
     // NOLINTBEGIN
     MCNAPI ScriptInventoryItemEventFilter(::ScriptModuleMinecraft::EventFilters::ScriptInventoryItemEventFilter const&);
 
-    MCNAPI ::ScriptModuleMinecraft::EventFilters::ScriptInventoryItemEventFilter&
-    operator=(::ScriptModuleMinecraft::EventFilters::ScriptInventoryItemEventFilter&&);
+    MCNAPI ScriptInventoryItemEventFilter(::ScriptModuleMinecraft::EventFilters::ScriptInventoryItemEventFilter&&);
+
+    MCNAPI ~ScriptInventoryItemEventFilter();
 
     MCNAPI ::ScriptModuleMinecraft::EventFilters::ScriptInventoryItemEventFilter&
     operator=(::ScriptModuleMinecraft::EventFilters::ScriptInventoryItemEventFilter const&);
+
+    MCNAPI ::ScriptModuleMinecraft::EventFilters::ScriptInventoryItemEventFilter&
+    operator=(::ScriptModuleMinecraft::EventFilters::ScriptInventoryItemEventFilter&&);
 
     MCNAPI void process();
 
     MCNAPI bool
     shouldAllow(::ScriptModuleMinecraft::EventFilters::ScriptInventoryItemEventFilterData const& data) const;
-
-    MCNAPI ~ScriptInventoryItemEventFilter();
     // NOLINTEND
 
 public:
@@ -65,13 +62,15 @@ public:
 public:
     // constructor thunks
     // NOLINTBEGIN
-    MCNAPI void* $ctor(::ScriptModuleMinecraft::EventFilters::ScriptInventoryItemEventFilter const&);
+    MCNAPI void* $constructor(::ScriptModuleMinecraft::EventFilters::ScriptInventoryItemEventFilter const&);
+
+    MCNAPI void* $constructor(::ScriptModuleMinecraft::EventFilters::ScriptInventoryItemEventFilter&&);
     // NOLINTEND
 
 public:
     // destructor thunk
     // NOLINTBEGIN
-    MCNAPI void $dtor();
+    MCNAPI void $destructor();
     // NOLINTEND
 };
 

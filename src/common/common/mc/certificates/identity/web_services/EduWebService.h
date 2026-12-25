@@ -4,17 +4,26 @@
 
 // auto generated inclusion list
 #include "mc/certificates/identity/web_services/IEduWebService.h"
+#if !defined(LL_PLAT_S)
 #include "mc/certificates/identity/web_services/SigninContext.h"
+#endif
 #include "mc/deps/core/minecraft/threading/EnableQueueForMainThread.h"
+#if defined(LL_PLAT_S)
+#include "mc/deps/core/threading/EnableQueueForThread.h"
+#endif
 
 // auto generated forward declare list
 // clang-format off
-struct ServicePack;
+class ResponseVerifier;
+#if !defined(LL_PLAT_S)
 namespace Bedrock::Http { class Request; }
 namespace Bedrock::Http { class Response; }
+#endif
 namespace Json { class Value; }
 namespace WebServices::EduSignin { struct SigninError; }
 namespace WebServices::EduSignin { struct SigninResponse; }
+struct EduConfigData;
+struct ServicePack;
 // clang-format on
 
 namespace WebServices {
@@ -23,23 +32,23 @@ class EduWebService : public ::WebServices::IEduWebService, public ::Bedrock::Th
 public:
     // member variables
     // NOLINTBEGIN
-    ::ll::UntypedStorage<8, 8>  mUnkc8518d;
-    ::ll::UntypedStorage<8, 64> mUnk94a7fb;
-    ::ll::UntypedStorage<8, 64> mUnkfdac21;
-    ::ll::UntypedStorage<8, 32> mUnkc05d61;
-    ::ll::UntypedStorage<8, 8>  mUnkc67318;
+    ::ll::UntypedStorage<8, 8>                                        mUnk270bc4;
+    ::ll::UntypedStorage<LL_PLATVAL_CA(8, 16), LL_PLATVAL_CA(64, 48)> mUnkfed24d;
+    ::ll::UntypedStorage<LL_PLATVAL_CA(8, 16), LL_PLATVAL_CA(64, 48)> mUnk6993a3;
+    ::ll::UntypedStorage<8, LL_PLATVAL_CA(32, 24)>                    mUnk185057;
+    ::ll::UntypedStorage<8, 8>                                        mUnk7ea0c6;
     // NOLINTEND
-
-public:
-    // prevent constructor by default
-    EduWebService& operator=(EduWebService const&);
-    EduWebService(EduWebService const&);
-    EduWebService();
 
 public:
     // virtual functions
     // NOLINTBEGIN
+#if defined(LL_PLAT_S)
     virtual ~EduWebService() /*override*/ = default;
+#endif
+
+#if !defined(LL_PLAT_S)
+    virtual ~EduWebService() /*override*/;
+#endif
 
     virtual void setEula() /*override*/;
 
@@ -71,7 +80,7 @@ public:
 public:
     // member functions
     // NOLINTBEGIN
-#ifdef LL_PLAT_C
+#if !defined(LL_PLAT_S)
     MCNAPI void _authenticateWithService(
         ::Bedrock::Http::Response response,
         ::std::function<
@@ -86,9 +95,36 @@ public:
     // NOLINTEND
 
 public:
+    // special member functions without symbols
+    // NOLINTBEGIN
+    EduWebService(
+        ::std::unique_ptr<::ResponseVerifier>,
+        ::std::function<::std::string const()>,
+        ::std::function<::std::optional<::EduConfigData>(::Json::Value&)>,
+        ::std::string const&
+    );
+    // NOLINTEND
+
+public:
+    // prevent constructor by default
+    // NOLINTBEGIN
+    EduWebService& operator=(EduWebService const&);
+    EduWebService();
+    EduWebService(EduWebService const&);
+    // NOLINTEND
+
+public:
+    // destructor thunk
+    // NOLINTBEGIN
+#if defined(LL_PLAT_A)
+    MCNAPI void $destructor();
+#endif
+    // NOLINTEND
+
+public:
     // virtual function thunks
     // NOLINTBEGIN
-#ifdef LL_PLAT_C
+#if !defined(LL_PLAT_S)
     MCNAPI void $setEula();
 
     MCNAPI void $setPurchaseReceipt(
@@ -114,8 +150,16 @@ public:
 
     MCNAPI void $sendInitialPackRequest(::std::function<void(::std::vector<::ServicePack>)> packReturnCallback);
 #endif
+    // NOLINTEND
 
+public:
+    // vftables
+    // NOLINTBEGIN
+#if defined(LL_PLAT_A)
+    MCNAPI static void** $vftable();
 
+    MCNAPI static void** $vftableForEnableQueueForMainThread();
+#endif
     // NOLINTEND
 };
 

@@ -9,6 +9,7 @@
 // auto generated forward declare list
 // clang-format off
 class AppPlatform;
+namespace OreUI { class GameDependencies; }
 // clang-format on
 
 namespace OreUI {
@@ -17,15 +18,45 @@ class HapticsCommandGroup : public ::OreUI::CommandGroupBase<::OreUI::HapticsCom
 public:
     // member variables
     // NOLINTBEGIN
-    ::ll::TypedStorage<8, 8, ::AppPlatform&>                             mAppPlatform;
-    ::ll::TypedStorage<8, 168, ::OreUI::Detail::CallableImpl<void, int>> mVibrate;
+    ::AppPlatform&                           mAppPlatform;
+    ::OreUI::Detail::CallableImpl<void, int> mVibrate;
+    // NOLINTEND
+
+public:
+    // virtual functions
+    // NOLINTBEGIN
+    virtual ~HapticsCommandGroup() /*override*/ = default;
+    // NOLINTEND
+
+public:
+    // special member functions without symbols
+    // NOLINTBEGIN
+    explicit HapticsCommandGroup(::OreUI::GameDependencies const&);
     // NOLINTEND
 
 public:
     // prevent constructor by default
+    // NOLINTBEGIN
     HapticsCommandGroup& operator=(HapticsCommandGroup const&);
-    HapticsCommandGroup(HapticsCommandGroup const&);
     HapticsCommandGroup();
+    HapticsCommandGroup(HapticsCommandGroup const&);
+    // NOLINTEND
+
+public:
+    // destructor thunk
+    // NOLINTBEGIN
+#if defined(LL_PLAT_A)
+    MCNAPI void $destructor();
+#endif
+    // NOLINTEND
+
+public:
+    // vftables
+    // NOLINTBEGIN
+#if defined(LL_PLAT_A)
+    MCNAPI static void** $vftable();
+#endif
+    // NOLINTEND
 };
 
 } // namespace OreUI

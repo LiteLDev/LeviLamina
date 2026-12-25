@@ -4,6 +4,7 @@
 
 // auto generated inclusion list
 #include "mc/client/settings/IBooleanDataProvider.h"
+#include "mc/client/settings/IDataProvider.h"
 #include "mc/options/option_types/OptionID.h"
 
 // auto generated forward declare list
@@ -18,16 +19,10 @@ class TextureStreamingDataProvider : public ::Settings::IBooleanDataProvider {
 public:
     // member variables
     // NOLINTBEGIN
-    ::ll::TypedStorage<4, 4, ::OptionID>                                    mOptionId;
-    ::ll::TypedStorage<8, 8, ::IOptionRegistry&>                            mOptions;
-    ::ll::TypedStorage<8, 8, ::Settings::RegistryBuilder::IBuilderContext&> mContext;
+    ::OptionID                                    mOptionId;
+    ::IOptionRegistry&                            mOptions;
+    ::Settings::RegistryBuilder::IBuilderContext& mContext;
     // NOLINTEND
-
-public:
-    // prevent constructor by default
-    TextureStreamingDataProvider& operator=(TextureStreamingDataProvider const&);
-    TextureStreamingDataProvider(TextureStreamingDataProvider const&);
-    TextureStreamingDataProvider();
 
 public:
     // virtual functions
@@ -37,6 +32,40 @@ public:
     virtual void setValue(bool value) /*override*/;
 
     virtual bool canModify() const /*override*/;
+
+    virtual ~TextureStreamingDataProvider() /*override*/ = default;
+    // NOLINTEND
+
+public:
+    // member functions
+    // NOLINTBEGIN
+#if defined(LL_PLAT_A)
+    MCNAPI TextureStreamingDataProvider(::OptionID optionId, ::Settings::RegistryBuilder::IBuilderContext& context);
+#endif
+    // NOLINTEND
+
+public:
+    // special member functions without symbols
+    // NOLINTBEGIN
+#if defined(LL_PLAT_C)
+    TextureStreamingDataProvider(::OptionID optionId, ::Settings::RegistryBuilder::IBuilderContext& context);
+#endif
+    // NOLINTEND
+
+public:
+    // prevent constructor by default
+    // NOLINTBEGIN
+    TextureStreamingDataProvider& operator=(TextureStreamingDataProvider const&);
+    TextureStreamingDataProvider();
+    TextureStreamingDataProvider(TextureStreamingDataProvider const&);
+    // NOLINTEND
+
+public:
+    // constructor thunks
+    // NOLINTBEGIN
+#if defined(LL_PLAT_A)
+    MCNAPI void* $constructor(::OptionID optionId, ::Settings::RegistryBuilder::IBuilderContext& context);
+#endif
     // NOLINTEND
 
 public:
@@ -47,6 +76,14 @@ public:
     MCNAPI void $setValue(bool value);
 
     MCNAPI bool $canModify() const;
+    // NOLINTEND
+
+public:
+    // vftables
+    // NOLINTBEGIN
+#if defined(LL_PLAT_A)
+    MCNAPI static void** $vftable();
+#endif
     // NOLINTEND
 };
 

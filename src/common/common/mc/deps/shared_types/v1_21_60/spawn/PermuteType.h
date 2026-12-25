@@ -16,9 +16,17 @@ struct PermuteType {
 public:
     // member variables
     // NOLINTBEGIN
-    ::ll::TypedStorage<4, 4, int>                          mWeight;
-    ::ll::TypedStorage<4, 4, int>                          mMinGuaranteed;
-    ::ll::TypedStorage<8, 32, ::SharedTypes::Reference<1>> mEntityType;
+    int                                                   mWeight;
+    int                                                   mMinGuaranteed;
+    ::SharedTypes::Reference<(::SharedTypes::AssetType)1> mEntityType;
+    // NOLINTEND
+
+public:
+    // member functions
+    // NOLINTBEGIN
+#if !defined(LL_PLAT_A)
+    MCNAPI ~PermuteType();
+#endif
     // NOLINTEND
 
 public:
@@ -26,6 +34,14 @@ public:
     // NOLINTBEGIN
     MCNAPI static ::SharedTypes::v1_21_60::Spawn::PermuteType
     from(::SharedTypes::Legacy::Spawn::PermuteType const& val);
+    // NOLINTEND
+
+public:
+    // destructor thunk
+    // NOLINTBEGIN
+#if !defined(LL_PLAT_A)
+    MCNAPI void $destructor();
+#endif
     // NOLINTEND
 };
 

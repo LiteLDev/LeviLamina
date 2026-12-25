@@ -13,7 +13,7 @@ struct OnlineId : public ::std::variant<::Social::XUID, ::Social::PsnId, ::Socia
 public:
     // member functions
     // NOLINTBEGIN
-#ifdef LL_PLAT_C
+#if !defined(LL_PLAT_S)
     MCNAPI ::std::string toString() const;
 #endif
     // NOLINTEND

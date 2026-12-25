@@ -15,13 +15,14 @@ namespace DensitySplineEvaluation {
 class EvaluationControlPoints {
 public:
     // EvaluationControlPoints inner types define
+#if !defined(LL_PLAT_A)
     using OptionalBoundingIndex = ::std::optional<ushort>;
+#endif
 
 public:
     // member variables
     // NOLINTBEGIN
-    ::ll::TypedStorage<8, 128, ::Bedrock::small_vector<::DensitySplineEvaluation::EvaluationControlPoint, 7>>
-        mControlPoints;
+    ::Bedrock::small_vector<::DensitySplineEvaluation::EvaluationControlPoint, 7> mControlPoints;
     // NOLINTEND
 };
 

@@ -15,22 +15,54 @@ class StackPanelComponent : public ::UIComponent {
 public:
     // member variables
     // NOLINTBEGIN
-    ::ll::TypedStorage<1, 1, ::ui::OrientationType> mOrientation;
-    ::ll::TypedStorage<4, 4, int>                   mFirstRenderedChild;
-    ::ll::TypedStorage<1, 1, bool>                  mShouldUseChildAnchors;
-    ::ll::TypedStorage<1, 1, bool>                  mShouldUsePriority;
+    ::ui::OrientationType mOrientation;
+    int                   mFirstRenderedChild;
+    bool                  mShouldUseChildAnchors;
+    bool                  mShouldUsePriority;
     // NOLINTEND
 
 public:
     // virtual functions
     // NOLINTBEGIN
-    virtual ~StackPanelComponent() /*override*/ = default;
+    virtual ~StackPanelComponent() /*override*/;
 
     virtual ::std::unique_ptr<::UIComponent> clone(::UIControl& cloneOwner) const /*override*/;
 
     virtual void reset() /*override*/;
 
     virtual void onNotifyChildRemoved() /*override*/;
+    // NOLINTEND
+
+public:
+    // member functions
+    // NOLINTBEGIN
+#if defined(LL_PLAT_A)
+    MCNAPI ::ui::OrientationType getOrientation() const;
+
+    MCNAPI bool getUseChildAnchors() const;
+
+    MCNAPI bool getUsePriority() const;
+#endif
+    // NOLINTEND
+
+public:
+    // special member functions without symbols
+    // NOLINTBEGIN
+    explicit StackPanelComponent(::UIControl&);
+    // NOLINTEND
+
+public:
+    // prevent constructor by default
+    // NOLINTBEGIN
+    StackPanelComponent();
+    // NOLINTEND
+
+public:
+    // destructor thunk
+    // NOLINTBEGIN
+#if defined(LL_PLAT_A)
+    MCNAPI void $destructor();
+#endif
     // NOLINTEND
 
 public:
@@ -41,5 +73,13 @@ public:
     MCNAPI void $reset();
 
     MCNAPI void $onNotifyChildRemoved();
+    // NOLINTEND
+
+public:
+    // vftables
+    // NOLINTBEGIN
+#if defined(LL_PLAT_A)
+    MCNAPI static void** $vftable();
+#endif
     // NOLINTEND
 };

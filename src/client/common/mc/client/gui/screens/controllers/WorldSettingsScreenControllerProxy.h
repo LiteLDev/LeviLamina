@@ -9,6 +9,20 @@ class WorldSettingsScreenControllerProxy {
 public:
     // member variables
     // NOLINTBEGIN
-    ::ll::TypedStorage<8, 192, ::WorldSettingsScreenControllerProxyCallbacks const> mCallbacks;
+    ::WorldSettingsScreenControllerProxyCallbacks const mCallbacks;
+    // NOLINTEND
+
+public:
+    // special member functions without symbols
+    // NOLINTBEGIN
+    explicit WorldSettingsScreenControllerProxy(::WorldSettingsScreenControllerProxyCallbacks const&);
+
+    ~WorldSettingsScreenControllerProxy() = default;
+    // NOLINTEND
+
+public:
+    // prevent constructor by default
+    // NOLINTBEGIN
+    WorldSettingsScreenControllerProxy();
     // NOLINTEND
 };

@@ -8,9 +8,10 @@ union StringData {
 public:
     // member variables
     // NOLINTBEGIN
-    ::ll::UntypedStorage<1, 1> mUnka1f72a;
-    ::ll::UntypedStorage<1, 1> mUnk1a1baf;
-    ::ll::UntypedStorage<1, 1> mUnkc4d5dd;
+    uchar                      mUnkd2fba7 : 7;
+    uchar                      mUnkf27514 : 1;
+    ::ll::UntypedStorage<1, 1> mUnk571d39;
     // NOLINTEND
 };
+
 } // namespace Bedrock::StaticOptimizedStringDetail

@@ -9,6 +9,6 @@ struct CameraLookInputEvent {
 public:
     // member variables
     // NOLINTBEGIN
-    ::ll::TypedStorage<4, 8, ::Vec2> mTurnOffset;
+    ::Vec2 mTurnOffset;
     // NOLINTEND
 };

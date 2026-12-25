@@ -14,6 +14,7 @@ namespace World { class IWorldPackCollectionManager; }
 // clang-format on
 
 namespace World::WorldPackCollectionManager {
+
 // functions
 // NOLINTBEGIN
 MCNAPI ::std::unique_ptr<::World::IWorldPackCollectionManager> create(

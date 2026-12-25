@@ -16,14 +16,40 @@ class UIEffectsPixelConstants : public ::mce::ConstantBufferConstantsBase {
 public:
     // member variables
     // NOLINTBEGIN
-    ::ll::TypedStorage<8, 8, ::mce::ShaderConstantFloat4*> COEFFICIENTS;
-    ::ll::TypedStorage<8, 8, ::mce::ShaderConstantFloat4*> PIXEL_OFFSETS;
+    ::mce::ShaderConstantFloat4* COEFFICIENTS;
+    ::mce::ShaderConstantFloat4* PIXEL_OFFSETS;
     // NOLINTEND
 
 public:
     // virtual functions
     // NOLINTBEGIN
     virtual void init() /*override*/;
+
+    virtual ~UIEffectsPixelConstants() /*override*/ = default;
+    // NOLINTEND
+
+public:
+    // member functions
+    // NOLINTBEGIN
+#if defined(LL_PLAT_A)
+    MCNAPI UIEffectsPixelConstants();
+#endif
+    // NOLINTEND
+
+public:
+    // special member functions without symbols
+    // NOLINTBEGIN
+#if defined(LL_PLAT_C)
+    UIEffectsPixelConstants() = default;
+#endif
+    // NOLINTEND
+
+public:
+    // constructor thunks
+    // NOLINTBEGIN
+#if defined(LL_PLAT_A)
+    MCNAPI void* $constructor();
+#endif
     // NOLINTEND
 
 public:

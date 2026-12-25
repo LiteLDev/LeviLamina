@@ -9,8 +9,36 @@ class StructureTelemetryServerData {
 public:
     // member variables
     // NOLINTBEGIN
-    ::ll::TypedStorage<1, 1, bool>        mHasBeenActivatedByRedstone;
-    ::ll::TypedStorage<1, 1, bool>        mHasLoadedIntoUnloadedChunks;
-    ::ll::TypedStorage<4, 12, ::BlockPos> mLastOffsetWhenLoadingIntoUnloadedChunks;
+    bool       mHasBeenActivatedByRedstone;
+    bool       mHasLoadedIntoUnloadedChunks;
+    ::BlockPos mLastOffsetWhenLoadingIntoUnloadedChunks;
+    // NOLINTEND
+
+public:
+    // member functions
+    // NOLINTBEGIN
+#if defined(LL_PLAT_A)
+    MCNAPI StructureTelemetryServerData();
+
+    MCNAPI bool hasBeenActivatedByRedstone();
+
+    MCNAPI void setHasBeenActivedByRedstone();
+#endif
+    // NOLINTEND
+
+public:
+    // special member functions without symbols
+    // NOLINTBEGIN
+#if !defined(LL_PLAT_A)
+    StructureTelemetryServerData() = default;
+#endif
+    // NOLINTEND
+
+public:
+    // constructor thunks
+    // NOLINTBEGIN
+#if defined(LL_PLAT_A)
+    MCNAPI void* $constructor();
+#endif
     // NOLINTEND
 };

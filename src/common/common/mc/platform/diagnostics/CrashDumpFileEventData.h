@@ -7,20 +7,30 @@
 
 // auto generated forward declare list
 // clang-format off
+#if !defined(LL_PLAT_A)
 struct CrashDumpFormatEntryImpl;
+#endif
 // clang-format on
 
 struct CrashDumpFileEventData {
 public:
     // member variables
     // NOLINTBEGIN
-    ::ll::TypedStorage<2, 2, ::CrashDumpLogStringID> mTag;
-    ::ll::TypedStorage<1, 30, char[30]>              mFileName;
+    ::CrashDumpLogStringID mTag;
+    char                   mFileName[30];
+    // NOLINTEND
+
+public:
+    // special member functions without symbols
+    // NOLINTBEGIN
+    CrashDumpFileEventData() = default;
     // NOLINTEND
 
 public:
     // static variables
     // NOLINTBEGIN
+#if !defined(LL_PLAT_A)
     MCNAPI static ::std::add_lvalue_reference_t<::CrashDumpFormatEntryImpl const[2]> kFormat();
+#endif
     // NOLINTEND
 };

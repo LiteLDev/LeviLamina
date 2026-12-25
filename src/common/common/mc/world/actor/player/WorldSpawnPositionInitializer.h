@@ -9,6 +9,7 @@ class LevelData;
 // clang-format on
 
 namespace WorldSpawnPositionInitializer {
+
 // functions
 // NOLINTBEGIN
 MCNAPI void initializeSpawnPosition(::LevelData& levelData, ::DimensionManager& dimensionManager);

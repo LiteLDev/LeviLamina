@@ -13,6 +13,7 @@ struct ExternalDataInterface;
 // clang-format on
 
 namespace LevelProvider {
+
 // functions
 // NOLINTBEGIN
 MCNAPI void
@@ -28,6 +29,10 @@ MCNAPI void registerExternalDataComponent(
 MCNAPI void registerLevelGlobalComponents(::EntityRegistry& registry, ::ILevel& level);
 
 MCNAPI void removeGlobalComponents(::EntityRegistry& registry);
+
+#if defined(LL_PLAT_A)
+MCNAPI void unregisterLevelGlobalComponents(::EntityRegistry& registry);
+#endif
 // NOLINTEND
 
 } // namespace LevelProvider

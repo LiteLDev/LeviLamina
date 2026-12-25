@@ -21,23 +21,19 @@ class RealmsStoriesPlayersFacet : public ::OreUI::FacetBase_DEPRECATED<::OreUI::
 public:
     // member variables
     // NOLINTBEGIN
-    ::ll::TypedStorage<8, 24, ::std::vector<::OreUI::RealmsStories::FacetPlayerData>>  mPlayers;
-    ::ll::TypedStorage<4, 4, ::Realms::Stories::FetchStatus>                           mFetchMembersPrevStatus;
-    ::ll::TypedStorage<4, 4, ::Realms::Stories::FetchStatus>                           mFetchOnlineMembersPrevStatus;
-    ::ll::TypedStorage<4, 4, ::Realms::Stories::PostStatus>                            mManageMembersPrevState;
-    ::ll::TypedStorage<8, 16, ::std::shared_ptr<::Realms::Stories::FacetStateManager>> mStoriesFacetStateManager;
-    ::ll::TypedStorage<8, 24, ::Bedrock::NonOwnerPointer<::OreUI::IResourceAllowList>> mResourceAllowList;
-    ::ll::TypedStorage<1, 1, bool>                                                     mDirty;
+    ::std::vector<::OreUI::RealmsStories::FacetPlayerData>  mPlayers;
+    ::Realms::Stories::FetchStatus                          mFetchMembersPrevStatus;
+    ::Realms::Stories::FetchStatus                          mFetchOnlineMembersPrevStatus;
+    ::Realms::Stories::PostStatus                           mManageMembersPrevState;
+    ::std::shared_ptr<::Realms::Stories::FacetStateManager> mStoriesFacetStateManager;
+    ::Bedrock::NonOwnerPointer<::OreUI::IResourceAllowList> mResourceAllowList;
+    bool                                                    mDirty;
     // NOLINTEND
-
-public:
-    // prevent constructor by default
-    RealmsStoriesPlayersFacet();
 
 public:
     // virtual functions
     // NOLINTBEGIN
-    virtual ~RealmsStoriesPlayersFacet() /*override*/ = default;
+    virtual ~RealmsStoriesPlayersFacet() /*override*/;
 
     virtual bool update() /*override*/;
     // NOLINTEND
@@ -58,24 +54,46 @@ public:
     // NOLINTEND
 
 public:
+    // prevent constructor by default
+    // NOLINTBEGIN
+    RealmsStoriesPlayersFacet();
+    // NOLINTEND
+
+public:
     // static variables
     // NOLINTBEGIN
-    MCNAPI static ::std::add_lvalue_reference_t<char const[]> NAME();
+    MCNAPI static ::std::add_lvalue_reference_t<char const[30]> NAME();
     // NOLINTEND
 
 public:
     // constructor thunks
     // NOLINTBEGIN
-    MCNAPI void* $ctor(
+    MCNAPI void* $constructor(
         ::std::shared_ptr<::Realms::Stories::FacetStateManager> provider,
         ::Bedrock::NonOwnerPointer<::OreUI::IResourceAllowList> resourceAllowList
     );
     // NOLINTEND
 
 public:
+    // destructor thunk
+    // NOLINTBEGIN
+#if defined(LL_PLAT_A)
+    MCNAPI void $destructor();
+#endif
+    // NOLINTEND
+
+public:
     // virtual function thunks
     // NOLINTBEGIN
     MCNAPI bool $update();
+    // NOLINTEND
+
+public:
+    // vftables
+    // NOLINTBEGIN
+#if defined(LL_PLAT_A)
+    MCNAPI static void** $vftable();
+#endif
     // NOLINTEND
 };
 

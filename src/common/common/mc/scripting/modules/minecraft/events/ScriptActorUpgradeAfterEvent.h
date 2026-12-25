@@ -7,11 +7,11 @@
 
 // auto generated forward declare list
 // clang-format off
-struct ActorDefinitionModifier;
 namespace ScriptModuleMinecraft { class ScriptActor; }
 namespace ScriptModuleMinecraft { struct ScriptActorUpgradeAfterEventIntermediateData; }
 namespace Scripting { class WeakLifetimeScope; }
 namespace Scripting { struct ClassBinding; }
+struct ActorDefinitionModifier;
 // clang-format on
 
 namespace ScriptModuleMinecraft {
@@ -19,30 +19,42 @@ namespace ScriptModuleMinecraft {
 struct ScriptActorUpgradeAfterEvent {
 public:
     // ScriptActorUpgradeAfterEvent inner types define
+#if !defined(LL_PLAT_A)
     using QueueType = ::ScriptModuleMinecraft::ScriptActorUpgradeAfterEventIntermediateData;
+#endif
 
 public:
     // member variables
     // NOLINTBEGIN
-    ::ll::TypedStorage<8, 32, ::Scripting::StrongTypedObjectHandle<::ScriptModuleMinecraft::ScriptActor>> mActor;
-    ::ll::TypedStorage<8, 32, ::std::string>                                                              mUpgrade;
-    ::ll::TypedStorage<8, 24, ::std::vector<::ActorDefinitionModifier>>                                   mModifiers;
+    ::Scripting::StrongTypedObjectHandle<::ScriptModuleMinecraft::ScriptActor> mActor;
+    ::std::string                                                              mUpgrade;
+    ::std::vector<::ActorDefinitionModifier>                                   mModifiers;
     // NOLINTEND
-
-public:
-    // prevent constructor by default
-    ScriptActorUpgradeAfterEvent& operator=(ScriptActorUpgradeAfterEvent const&);
-    ScriptActorUpgradeAfterEvent();
 
 public:
     // member functions
     // NOLINTBEGIN
-    MCNAPI ScriptActorUpgradeAfterEvent(::ScriptModuleMinecraft::ScriptActorUpgradeAfterEvent const&);
-
     MCNAPI ScriptActorUpgradeAfterEvent(
         ::std::shared_ptr<::ScriptModuleMinecraft::ScriptActorUpgradeAfterEventIntermediateData> actorUpgradeEvent,
         ::Scripting::WeakLifetimeScope const&                                                    scope
     );
+
+#if !defined(LL_PLAT_A)
+    MCNAPI ScriptActorUpgradeAfterEvent(::ScriptModuleMinecraft::ScriptActorUpgradeAfterEvent const&);
+#endif
+    // NOLINTEND
+
+public:
+    // prevent constructor by default
+    // NOLINTBEGIN
+#if !defined(LL_PLAT_A)
+    ScriptActorUpgradeAfterEvent& operator=(ScriptActorUpgradeAfterEvent const&);
+    ScriptActorUpgradeAfterEvent();
+#endif
+
+#if defined(LL_PLAT_A)
+    ScriptActorUpgradeAfterEvent();
+#endif
     // NOLINTEND
 
 public:
@@ -54,12 +66,14 @@ public:
 public:
     // constructor thunks
     // NOLINTBEGIN
-    MCNAPI void* $ctor(::ScriptModuleMinecraft::ScriptActorUpgradeAfterEvent const&);
-
-    MCNAPI void* $ctor(
+    MCNAPI void* $constructor(
         ::std::shared_ptr<::ScriptModuleMinecraft::ScriptActorUpgradeAfterEventIntermediateData> actorUpgradeEvent,
         ::Scripting::WeakLifetimeScope const&                                                    scope
     );
+
+#if !defined(LL_PLAT_A)
+    MCNAPI void* $constructor(::ScriptModuleMinecraft::ScriptActorUpgradeAfterEvent const&);
+#endif
     // NOLINTEND
 };
 

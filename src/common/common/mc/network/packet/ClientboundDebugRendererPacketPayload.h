@@ -24,18 +24,64 @@ public:
     public:
         // member variables
         // NOLINTBEGIN
-        ::ll::TypedStorage<8, 32, ::std::string> text;
-        ::ll::TypedStorage<4, 12, ::Vec3>        position;
-        ::ll::TypedStorage<4, 16, ::mce::Color>  color;
-        ::ll::TypedStorage<8, 8, uint64>         durationMS;
+        ::std::string text;
+        ::Vec3        position;
+        ::mce::Color  color;
+        uint64        durationMS;
         // NOLINTEND
     };
 
 public:
     // member variables
     // NOLINTBEGIN
-    ::ll::TypedStorage<1, 1, ::ClientboundDebugRendererPacketPayload::PayloadType> mType;
-    ::ll::TypedStorage<8, 80, ::std::optional<::ClientboundDebugRendererPacketPayload::DebugMarkerData>>
-        mDebugMarkerData;
+    ::ClientboundDebugRendererPacketPayload::PayloadType                      mType;
+    ::std::optional<::ClientboundDebugRendererPacketPayload::DebugMarkerData> mDebugMarkerData;
+    // NOLINTEND
+
+public:
+    // member functions
+    // NOLINTBEGIN
+#if defined(LL_PLAT_A)
+    MCNAPI ClientboundDebugRendererPacketPayload(
+        ::std::string               text,
+        ::mce::Color const&         color,
+        ::Vec3 const&               position,
+        ::std::chrono::milliseconds duration
+    );
+
+    MCNAPI explicit ClientboundDebugRendererPacketPayload(::ClientboundDebugRendererPacketPayload::PayloadType type);
+#endif
+    // NOLINTEND
+
+public:
+    // special member functions without symbols
+    // NOLINTBEGIN
+    ClientboundDebugRendererPacketPayload() = default;
+
+#if !defined(LL_PLAT_A)
+    ClientboundDebugRendererPacketPayload(
+        ::std::string               text,
+        ::mce::Color const&         color,
+        ::Vec3 const&               position,
+        ::std::chrono::milliseconds duration
+    );
+
+    explicit ClientboundDebugRendererPacketPayload(::ClientboundDebugRendererPacketPayload::PayloadType type);
+#endif
+    // NOLINTEND
+
+public:
+    // constructor thunks
+    // NOLINTBEGIN
+#if defined(LL_PLAT_A)
+    MCNAPI void* $constructor(
+        ::std::string               text,
+        ::mce::Color const&         color,
+        ::Vec3 const&               position,
+        ::std::chrono::milliseconds duration
+    );
+
+    MCNAPI void* $constructor(::ClientboundDebugRendererPacketPayload::PayloadType type);
+#endif
     // NOLINTEND
 };

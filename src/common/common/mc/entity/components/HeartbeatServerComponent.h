@@ -10,23 +10,21 @@ struct HeartbeatServerComponent {
 public:
     // member variables
     // NOLINTBEGIN
-    ::ll::TypedStorage<8, 16, ::ExpressionNode> mHeartRateExpression;
-#ifdef LL_PLAT_S
-    ::ll::TypedStorage<8, 504, ::RenderParams> mRenderParams;
-#else // LL_PLAT_C
-    ::ll::TypedStorage<8, 520, ::RenderParams> mRenderParams;
-#endif
+    ::ExpressionNode mHeartRateExpression;
+    ::RenderParams   mRenderParams;
     // NOLINTEND
-
-public:
-    // prevent constructor by default
-    HeartbeatServerComponent& operator=(HeartbeatServerComponent const&);
-    HeartbeatServerComponent(HeartbeatServerComponent const&);
-    HeartbeatServerComponent();
 
 public:
     // member functions
     // NOLINTBEGIN
     MCNAPI ::HeartbeatServerComponent& operator=(::HeartbeatServerComponent&&);
+    // NOLINTEND
+
+public:
+    // prevent constructor by default
+    // NOLINTBEGIN
+    HeartbeatServerComponent& operator=(HeartbeatServerComponent const&);
+    HeartbeatServerComponent();
+    HeartbeatServerComponent(HeartbeatServerComponent const&);
     // NOLINTEND
 };

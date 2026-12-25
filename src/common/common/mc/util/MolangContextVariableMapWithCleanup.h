@@ -7,16 +7,26 @@
 struct MolangEvalParams;
 // clang-format on
 
-struct MolangContextVariableMapWithCleanup {
+struct MolangContextVariableMapWithCleanup : public ::ll::IndirectReturn<MolangContextVariableMapWithCleanup> {
 public:
     // member variables
     // NOLINTBEGIN
-    ::ll::TypedStorage<8, 8, ::MolangEvalParams&> mEvalParams;
+    ::MolangEvalParams& mEvalParams;
+    // NOLINTEND
+
+public:
+    // special member functions without symbols
+    // NOLINTBEGIN
+    MolangContextVariableMapWithCleanup() = default;
+
+    ~MolangContextVariableMapWithCleanup() = default;
     // NOLINTEND
 
 public:
     // prevent constructor by default
+    // NOLINTBEGIN
+#if !defined(LL_PLAT_A)
     MolangContextVariableMapWithCleanup& operator=(MolangContextVariableMapWithCleanup const&);
-    MolangContextVariableMapWithCleanup(MolangContextVariableMapWithCleanup const&);
-    MolangContextVariableMapWithCleanup();
+#endif
+    // NOLINTEND
 };

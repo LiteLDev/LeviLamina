@@ -19,20 +19,16 @@ class PartyChatMemberQuery : public ::OreUI::QueryBase<::OreUI::PartyChatMemberQ
 public:
     // member variables
     // NOLINTBEGIN
-    ::ll::TypedStorage<8, 200, ::OreUI::Property<::std::string, ::std::string>> mXuid;
-    ::ll::TypedStorage<8, 200, ::OreUI::Property<::std::string, ::std::string>> mGamerTag;
-    ::ll::TypedStorage<8, 200, ::OreUI::Property<::std::string, ::std::string>> mGamerIcon;
-    ::ll::TypedStorage<8, 336, ::TaskGroup>                                     mTaskGroup;
+    ::OreUI::Property<::std::string, ::std::string> mXuid;
+    ::OreUI::Property<::std::string, ::std::string> mGamerTag;
+    ::OreUI::Property<::std::string, ::std::string> mGamerIcon;
+    ::TaskGroup                                     mTaskGroup;
     // NOLINTEND
-
-public:
-    // prevent constructor by default
-    PartyChatMemberQuery();
 
 public:
     // virtual functions
     // NOLINTBEGIN
-    virtual ~PartyChatMemberQuery() /*override*/ = default;
+    virtual ~PartyChatMemberQuery() /*override*/;
     // NOLINTEND
 
 public:
@@ -46,10 +42,37 @@ public:
     // NOLINTEND
 
 public:
+    // prevent constructor by default
+    // NOLINTBEGIN
+    PartyChatMemberQuery();
+    // NOLINTEND
+
+public:
     // constructor thunks
     // NOLINTBEGIN
-    MCNAPI void*
-    $ctor(::OreUI::GameDependencies const& game, ::OreUI::ClientDependencies const& client, ::std::string const& xuid);
+    MCNAPI void* $constructor(
+        ::OreUI::GameDependencies const&   game,
+        ::OreUI::ClientDependencies const& client,
+        ::std::string const&               xuid
+    );
+    // NOLINTEND
+
+public:
+    // destructor thunk
+    // NOLINTBEGIN
+#if defined(LL_PLAT_A)
+    MCNAPI void $destructor();
+#endif
+    // NOLINTEND
+
+public:
+    // vftables
+    // NOLINTBEGIN
+#if defined(LL_PLAT_A)
+    MCNAPI static void** $vftable();
+
+    MCNAPI static void** $vftableForPropertyObject();
+#endif
     // NOLINTEND
 };
 

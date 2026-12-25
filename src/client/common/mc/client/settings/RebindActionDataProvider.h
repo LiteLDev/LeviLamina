@@ -4,6 +4,7 @@
 
 // auto generated inclusion list
 #include "mc/client/settings/IActionDataProvider.h"
+#include "mc/client/settings/IDataProvider.h"
 #include "mc/deps/core/utility/pub_sub/Subscription.h"
 #include "mc/deps/input/InputMode.h"
 
@@ -21,23 +22,17 @@ class RebindActionDataProvider : public ::Settings::IActionDataProvider {
 public:
     // member variables
     // NOLINTBEGIN
-    ::ll::TypedStorage<8, 8, uint64>                                        mIndex;
-    ::ll::TypedStorage<4, 4, ::InputMode>                                   mInputMode;
-    ::ll::TypedStorage<8, 8, ::RemappingLayout&>                            mLayout;
-    ::ll::TypedStorage<8, 8, ::IOptionRegistry&>                            mOptions;
-    ::ll::TypedStorage<8, 8, ::Settings::Eventing&>                         mEventing;
-    ::ll::TypedStorage<8, 8, ::Settings::RegistryBuilder::IBuilderContext&> mContext;
-    ::ll::TypedStorage<8, 16, ::Bedrock::PubSub::Subscription>              mRawInputEventSubscription;
-    ::ll::TypedStorage<8, 16, ::Bedrock::PubSub::Subscription>              mKeyboardTypeChangedSubscription;
-    ::ll::TypedStorage<8, 16, ::Bedrock::PubSub::Subscription>              mKeyChangedSubscription;
-    ::ll::TypedStorage<1, 1, bool>                                          mIsDirty;
+    uint64                                        mIndex;
+    ::InputMode                                   mInputMode;
+    ::RemappingLayout&                            mLayout;
+    ::IOptionRegistry&                            mOptions;
+    ::Settings::Eventing&                         mEventing;
+    ::Settings::RegistryBuilder::IBuilderContext& mContext;
+    ::Bedrock::PubSub::Subscription               mRawInputEventSubscription;
+    ::Bedrock::PubSub::Subscription               mKeyboardTypeChangedSubscription;
+    ::Bedrock::PubSub::Subscription               mKeyChangedSubscription;
+    bool                                          mIsDirty;
     // NOLINTEND
-
-public:
-    // prevent constructor by default
-    RebindActionDataProvider& operator=(RebindActionDataProvider const&);
-    RebindActionDataProvider(RebindActionDataProvider const&);
-    RebindActionDataProvider();
 
 public:
     // virtual functions
@@ -45,6 +40,30 @@ public:
     virtual bool flush() /*override*/;
 
     virtual bool canModify() const /*override*/;
+
+    virtual ~RebindActionDataProvider() /*override*/ = default;
+    // NOLINTEND
+
+public:
+    // special member functions without symbols
+    // NOLINTBEGIN
+    RebindActionDataProvider(uint64, ::InputMode, ::RemappingLayout&, ::Settings::RegistryBuilder::IBuilderContext&);
+    // NOLINTEND
+
+public:
+    // prevent constructor by default
+    // NOLINTBEGIN
+    RebindActionDataProvider& operator=(RebindActionDataProvider const&);
+    RebindActionDataProvider();
+    RebindActionDataProvider(RebindActionDataProvider const&);
+    // NOLINTEND
+
+public:
+    // destructor thunk
+    // NOLINTBEGIN
+#if defined(LL_PLAT_A)
+    MCNAPI void $destructor();
+#endif
     // NOLINTEND
 
 public:
@@ -53,6 +72,14 @@ public:
     MCNAPI bool $flush();
 
     MCNAPI bool $canModify() const;
+    // NOLINTEND
+
+public:
+    // vftables
+    // NOLINTBEGIN
+#if defined(LL_PLAT_A)
+    MCNAPI static void** $vftable();
+#endif
     // NOLINTEND
 };
 

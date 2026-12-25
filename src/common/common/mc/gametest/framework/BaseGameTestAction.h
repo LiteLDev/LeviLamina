@@ -13,14 +13,8 @@ class BaseGameTestAction {
 public:
     // member variables
     // NOLINTBEGIN
-    ::ll::UntypedStorage<4, 8> mUnkf1db7c;
+    ::ll::UntypedStorage<4, 8> mUnk62d94a;
     // NOLINTEND
-
-public:
-    // prevent constructor by default
-    BaseGameTestAction& operator=(BaseGameTestAction const&);
-    BaseGameTestAction(BaseGameTestAction const&);
-    BaseGameTestAction();
 
 public:
     // virtual functions
@@ -28,6 +22,21 @@ public:
     virtual ~BaseGameTestAction() = default;
 
     virtual ::std::optional<::gametest::GameTestError> run() = 0;
+    // NOLINTEND
+
+public:
+    // special member functions without symbols
+    // NOLINTBEGIN
+    BaseGameTestAction() = default;
+
+    explicit BaseGameTestAction(int);
+    // NOLINTEND
+
+public:
+    // prevent constructor by default
+    // NOLINTBEGIN
+    BaseGameTestAction& operator=(BaseGameTestAction const&);
+    BaseGameTestAction(BaseGameTestAction const&);
     // NOLINTEND
 };
 

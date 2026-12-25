@@ -2,22 +2,32 @@
 
 #include "mc/_HeaderOutputPredefine.h"
 
-// auto generated inclusion list
-#include "mc/util/json_util/JsonSchemaObjectNode.h"
-
 // auto generated forward declare list
 // clang-format off
-struct BoostItem;
+#if defined(LL_PLAT_A)
+class BoostableComponent;
+class EntityContext;
+#endif
 namespace JsonUtil { class EmptyClass; }
+namespace JsonUtil { template <typename T0, typename T1> class JsonSchemaObjectNode; }
+struct BoostItem;
 // clang-format on
 
 class BoostableDefinition {
 public:
     // member variables
     // NOLINTBEGIN
-    ::ll::TypedStorage<8, 24, ::std::vector<::BoostItem>> mBoostItems;
-    ::ll::TypedStorage<4, 4, float>                       mMaxBoostTime;
-    ::ll::TypedStorage<4, 4, float>                       mSpeedModifier;
+    ::std::vector<::BoostItem> mBoostItems;
+    float                      mMaxBoostTime;
+    float                      mSpeedModifier;
+    // NOLINTEND
+
+public:
+    // member functions
+    // NOLINTBEGIN
+#if defined(LL_PLAT_A)
+    MCNAPI void initialize(::EntityContext&, ::BoostableComponent& component) const;
+#endif
     // NOLINTEND
 
 public:

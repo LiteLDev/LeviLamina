@@ -3,7 +3,6 @@
 #include "mc/_HeaderOutputPredefine.h"
 
 // auto generated inclusion list
-#include "mc/deps/core/utility/optional_ref.h"
 #include "mc/world/item/FertilizerType.h"
 #include "mc/world/level/block/BigDripleafTilt.h"
 #include "mc/world/level/block/BlockType.h"
@@ -22,13 +21,10 @@ class Random;
 namespace BlockEvents { class BlockPlaceEvent; }
 namespace BlockEvents { class BlockQueuedTickEvent; }
 namespace BlockEvents { class BlockRedstoneUpdateEvent; }
+template <typename T0> class optional_ref;
 // clang-format on
 
 class BigDripleafBlock : public ::BlockType {
-public:
-    // prevent constructor by default
-    BigDripleafBlock();
-
 public:
     // virtual functions
     // NOLINTBEGIN
@@ -67,6 +63,8 @@ public:
     virtual ::Block const& getInitialDefaultState() /*override*/;
 
     virtual void _addHardCodedBlockComponents(::Experiments const&) /*override*/;
+
+    virtual ~BigDripleafBlock() /*override*/ = default;
     // NOLINTEND
 
 public:
@@ -79,15 +77,30 @@ public:
     MCNAPI void onPlace(::BlockEvents::BlockPlaceEvent& eventData) const;
 
     MCNAPI void tick(::BlockEvents::BlockQueuedTickEvent& eventData) const;
+
+#if defined(LL_PLAT_A)
+    MCNAPI void _resetTilt(::BlockSource& region, ::BlockPos const& pos) const;
+
+    MCNAPI void
+    _setTiltAndScheduleTick(::BigDripleafTilt bigDripleafTilt, ::BlockSource& region, ::BlockPos const& pos) const;
+#endif
+    // NOLINTEND
+
+public:
+    // prevent constructor by default
+    // NOLINTBEGIN
+    BigDripleafBlock();
     // NOLINTEND
 
 public:
     // static functions
     // NOLINTBEGIN
+#if !defined(LL_PLAT_A)
     MCNAPI static void _resetTilt(::BlockSource& region, ::BlockPos const& pos);
 
     MCNAPI static void
     _setTiltAndScheduleTick(::BigDripleafTilt bigDripleafTilt, ::BlockSource& region, ::BlockPos const& pos);
+#endif
 
     MCNAPI static void placeWithRandomHeight(::BlockSource& region, ::Random& random, ::BlockPos stemPos, int facing);
     // NOLINTEND
@@ -95,7 +108,7 @@ public:
 public:
     // constructor thunks
     // NOLINTBEGIN
-    MCNAPI void* $ctor(::std::string const& nameId, int id);
+    MCNAPI void* $constructor(::std::string const& nameId, int id);
     // NOLINTEND
 
 public:
@@ -123,7 +136,8 @@ public:
 
     MCNAPI void $neighborChanged(::BlockSource& region, ::BlockPos const& pos, ::BlockPos const& neighborPos) const;
 
-    MCAPI void $entityInside(::BlockSource& region, ::BlockPos const& pos, ::Actor& entity) const;
+    LL_PLATVAL_CA(MCAPI, MCNAPI)
+    void $entityInside(::BlockSource& region, ::BlockPos const& pos, ::Actor& entity) const;
 
     MCNAPI void $onProjectileHit(::BlockSource& region, ::BlockPos const& pos, ::Actor const&) const;
 
@@ -132,8 +146,6 @@ public:
     MCNAPI ::Block const& $getInitialDefaultState();
 
     MCNAPI void $_addHardCodedBlockComponents(::Experiments const&);
-
-
     // NOLINTEND
 
 public:

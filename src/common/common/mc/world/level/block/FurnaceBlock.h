@@ -4,7 +4,6 @@
 
 // auto generated inclusion list
 #include "mc/world/level/block/ActorBlockBase.h"
-#include "mc/world/level/block/BlockType.h"
 #include "mc/world/level/block/actor/BlockActorType.h"
 
 // auto generated forward declare list
@@ -13,16 +12,17 @@ class Block;
 class BlockActor;
 class BlockPos;
 class BlockSource;
+class BlockType;
 class ItemInstance;
-struct BlockAnimateTickData;
 namespace BlockEvents { class BlockPlayerInteractEvent; }
+struct BlockAnimateTickData;
 // clang-format on
 
 class FurnaceBlock : public ::ActorBlock {
 public:
     // member variables
     // NOLINTBEGIN
-    ::ll::TypedStorage<1, 1, bool const> mLit;
+    bool const mLit;
     // NOLINTEND
 
 public:
@@ -46,18 +46,39 @@ public:
 
     virtual int getComparatorSignal(::BlockSource& region, ::BlockPos const& pos, ::Block const& block, uchar dir) const
         /*override*/;
+
+    virtual ~FurnaceBlock() /*override*/ = default;
     // NOLINTEND
 
 public:
     // member functions
     // NOLINTBEGIN
+#if defined(LL_PLAT_A)
+    MCNAPI FurnaceBlock(::std::string const& nameId, int id, bool lit);
+#endif
+
     MCNAPI void use(::BlockEvents::BlockPlayerInteractEvent& eventData) const;
+    // NOLINTEND
+
+public:
+    // special member functions without symbols
+    // NOLINTBEGIN
+#if !defined(LL_PLAT_A)
+    FurnaceBlock(::std::string const& nameId, int id, bool lit);
+#endif
+    // NOLINTEND
+
+public:
+    // prevent constructor by default
+    // NOLINTBEGIN
+    FurnaceBlock();
     // NOLINTEND
 
 public:
     // static functions
     // NOLINTBEGIN
-    MCAPI static void setLit(
+    LL_PLATVAL_CA(MCAPI, MCNAPI)
+    static void setLit(
         bool              lit,
         ::BlockSource&    region,
         ::BlockPos const& pos,
@@ -65,6 +86,14 @@ public:
         ::Block const&    unlitFurnace,
         ::Block const&    litFurnace
     );
+    // NOLINTEND
+
+public:
+    // constructor thunks
+    // NOLINTBEGIN
+#if defined(LL_PLAT_A)
+    MCNAPI void* $constructor(::std::string const& nameId, int id, bool lit);
+#endif
     // NOLINTEND
 
 public:
@@ -88,13 +117,11 @@ public:
 
     MCNAPI int
     $getComparatorSignal(::BlockSource& region, ::BlockPos const& pos, ::Block const& block, uchar dir) const;
-
-
     // NOLINTEND
 
 public:
     // vftables
     // NOLINTBEGIN
-    MCAPI static void** $vftable();
+    LL_PLATVAL_CA(MCAPI, MCNAPI) static void** $vftable();
     // NOLINTEND
 };

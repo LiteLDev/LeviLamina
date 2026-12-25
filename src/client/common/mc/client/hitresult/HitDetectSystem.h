@@ -17,30 +17,24 @@ class HitDetectSystem {
 public:
     // member variables
     // NOLINTBEGIN
-    ::ll::TypedStorage<4, 4, float>                         mPickRange;
-    ::ll::TypedStorage<4, 4, float>                         mInteractRange;
-    ::ll::TypedStorage<1, 1, bool>                          mEvaluated;
-    ::ll::TypedStorage<8, 136, ::HitResult>                 mViewHitResult;
-    ::ll::TypedStorage<8, 136, ::HitResult>                 mViewLastHitResult;
-    ::ll::TypedStorage<8, 136, ::HitResult>                 mViewLiquidHitResult;
-    ::ll::TypedStorage<8, 136, ::HitResult>                 mViewLastLiquidHitResult;
-    ::ll::TypedStorage<8, 136, ::HitResult>                 mPickHitResult;
-    ::ll::TypedStorage<8, 136, ::HitResult>                 mPickLastHitResult;
-    ::ll::TypedStorage<8, 136, ::HitResult>                 mPickLiquidHitResult;
-    ::ll::TypedStorage<8, 136, ::HitResult>                 mPickLastLiquidHitResult;
-    ::ll::TypedStorage<8, 8, ::ClientHitDetectCoordinator&> mEventCoordinator;
+    float                         mPickRange;
+    float                         mInteractRange;
+    bool                          mEvaluated;
+    ::HitResult                   mViewHitResult;
+    ::HitResult                   mViewLastHitResult;
+    ::HitResult                   mViewLiquidHitResult;
+    ::HitResult                   mViewLastLiquidHitResult;
+    ::HitResult                   mPickHitResult;
+    ::HitResult                   mPickLastHitResult;
+    ::HitResult                   mPickLiquidHitResult;
+    ::HitResult                   mPickLastLiquidHitResult;
+    ::ClientHitDetectCoordinator& mEventCoordinator;
     // NOLINTEND
-
-public:
-    // prevent constructor by default
-    HitDetectSystem& operator=(HitDetectSystem const&);
-    HitDetectSystem(HitDetectSystem const&);
-    HitDetectSystem();
 
 public:
     // virtual functions
     // NOLINTBEGIN
-    virtual ~HitDetectSystem() = default;
+    virtual ~HitDetectSystem();
 
     virtual void reset();
 
@@ -66,9 +60,25 @@ public:
     // NOLINTEND
 
 public:
+    // prevent constructor by default
+    // NOLINTBEGIN
+    HitDetectSystem& operator=(HitDetectSystem const&);
+    HitDetectSystem();
+    HitDetectSystem(HitDetectSystem const&);
+    // NOLINTEND
+
+public:
     // constructor thunks
     // NOLINTBEGIN
-    MCNAPI void* $ctor(::ClientHitDetectCoordinator& eventCoordinator);
+    MCNAPI void* $constructor(::ClientHitDetectCoordinator& eventCoordinator);
+    // NOLINTEND
+
+public:
+    // destructor thunk
+    // NOLINTBEGIN
+#if defined(LL_PLAT_A)
+    MCNAPI void $destructor();
+#endif
     // NOLINTEND
 
 public:
@@ -89,5 +99,13 @@ public:
         ::HitResult&       hitResult,
         ::HitResult&       liquidHitResult
     );
+    // NOLINTEND
+
+public:
+    // vftables
+    // NOLINTBEGIN
+#if defined(LL_PLAT_A)
+    MCNAPI static void** $vftable();
+#endif
     // NOLINTEND
 };

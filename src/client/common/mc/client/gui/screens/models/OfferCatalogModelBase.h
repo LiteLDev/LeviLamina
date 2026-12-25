@@ -4,13 +4,15 @@
 
 // auto generated inclusion list
 #include "mc/client/gui/screens/models/OfferCatalogStatus.h"
-#include "mc/client/gui/screens/models/PlatformOfferModel.h"
 #include "mc/deps/core/utility/NonOwnerPointer.h"
 
 // auto generated forward declare list
 // clang-format off
+class DateManager;
 class FlightingService;
 class IOfferRepository;
+class PlatformOfferModel;
+namespace Social { class IUserManager; }
 struct ProductSku;
 // clang-format on
 
@@ -18,19 +20,19 @@ class OfferCatalogModelBase {
 public:
     // member variables
     // NOLINTBEGIN
-    ::ll::TypedStorage<8, 24, ::Bedrock::NotNullNonOwnerPtr<::IOfferRepository>> mOfferRepository;
-    ::ll::TypedStorage<8, 24, ::Bedrock::NotNullNonOwnerPtr<::FlightingService>> mFlightingService;
-    ::ll::TypedStorage<8, 16, ::std::shared_ptr<bool>>                           mExistenceTracker;
-    ::ll::TypedStorage<4, 4, ::OfferCatalogStatus>                               mCatalogStatus;
-    ::ll::TypedStorage<8, 24, ::std::vector<::PlatformOfferModel>>               mOfferModels;
-    ::ll::TypedStorage<8, 24, ::std::vector<::PlatformOfferModel>>               mActiveOfferModels;
-    ::ll::TypedStorage<8, 328, ::PlatformOfferModel>                             mInvalidOfferModel;
+    ::Bedrock::NotNullNonOwnerPtr<::IOfferRepository> mOfferRepository;
+    ::Bedrock::NotNullNonOwnerPtr<::FlightingService> mFlightingService;
+    ::std::shared_ptr<bool>                           mExistenceTracker;
+    ::OfferCatalogStatus                              mCatalogStatus;
+    ::std::vector<::PlatformOfferModel>               mOfferModels;
+    ::std::vector<::PlatformOfferModel>               mActiveOfferModels;
+    ::ll::UntypedStorage<8, LL_PLATVAL_SC(288, 328)>  mInvalidOfferModel;
     // NOLINTEND
 
 public:
     // virtual functions
     // NOLINTBEGIN
-    virtual ~OfferCatalogModelBase() = default;
+    virtual ~OfferCatalogModelBase();
 
     virtual ::OfferCatalogStatus update() = 0;
 
@@ -48,11 +50,70 @@ public:
 
     virtual ::PlatformOfferModel* findOfferModelByMinCoins(::std::string const& coinsNeeded);
 
+#if defined(LL_PLAT_C)
+    virtual ::PlatformOfferModel* findOfferModelByMinCoins(int coinsNeeded);
+#endif
+
+#if defined(LL_PLAT_A)
     virtual ::PlatformOfferModel* findOfferModelByMinCoins(int const coinsNeeded);
+#endif
 
     virtual ::PlatformOfferModel* _findActiveOfferModelByProductId(::std::string const& productId);
 
     virtual ::PlatformOfferModel* _findOfferModelByProductId(::std::string const& productId);
+    // NOLINTEND
+
+public:
+    // member functions
+    // NOLINTBEGIN
+#if defined(LL_PLAT_A)
+    MCNAPI OfferCatalogModelBase(
+        ::Bedrock::NotNullNonOwnerPtr<::FlightingService> const& flightingService,
+        ::Bedrock::NotNullNonOwnerPtr<::IOfferRepository> const& offerRepository,
+        ::Bedrock::NotNullNonOwnerPtr<::Social::IUserManager> const&,
+        ::Bedrock::NotNullNonOwnerPtr<::DateManager const> const
+    );
+
+    MCNAPI void _sortOfferModelListByCoinCount(::std::vector<::PlatformOfferModel>& modelListToSort);
+#endif
+    // NOLINTEND
+
+public:
+    // special member functions without symbols
+    // NOLINTBEGIN
+#if defined(LL_PLAT_C)
+    OfferCatalogModelBase(
+        ::Bedrock::NotNullNonOwnerPtr<::FlightingService> const& flightingService,
+        ::Bedrock::NotNullNonOwnerPtr<::IOfferRepository> const& offerRepository,
+        ::Bedrock::NotNullNonOwnerPtr<::Social::IUserManager> const&,
+        ::Bedrock::NotNullNonOwnerPtr<::DateManager const>
+    );
+#endif
+    // NOLINTEND
+
+public:
+    // prevent constructor by default
+    // NOLINTBEGIN
+    OfferCatalogModelBase();
+    // NOLINTEND
+
+public:
+    // constructor thunks
+    // NOLINTBEGIN
+#if defined(LL_PLAT_A)
+    MCNAPI void* $constructor(
+        ::Bedrock::NotNullNonOwnerPtr<::FlightingService> const& flightingService,
+        ::Bedrock::NotNullNonOwnerPtr<::IOfferRepository> const& offerRepository,
+        ::Bedrock::NotNullNonOwnerPtr<::Social::IUserManager> const&,
+        ::Bedrock::NotNullNonOwnerPtr<::DateManager const> const
+    );
+#endif
+    // NOLINTEND
+
+public:
+    // destructor thunk
+    // NOLINTBEGIN
+    MCNAPI void $destructor();
     // NOLINTEND
 
 public:
@@ -70,10 +131,24 @@ public:
 
     MCNAPI ::PlatformOfferModel* $findOfferModelByMinCoins(::std::string const& coinsNeeded);
 
+#if defined(LL_PLAT_C)
+    MCNAPI ::PlatformOfferModel* $findOfferModelByMinCoins(int coinsNeeded);
+#endif
+
+#if defined(LL_PLAT_A)
     MCNAPI ::PlatformOfferModel* $findOfferModelByMinCoins(int const coinsNeeded);
+#endif
 
     MCNAPI ::PlatformOfferModel* $_findActiveOfferModelByProductId(::std::string const& productId);
 
     MCNAPI ::PlatformOfferModel* $_findOfferModelByProductId(::std::string const& productId);
+    // NOLINTEND
+
+public:
+    // vftables
+    // NOLINTBEGIN
+#if defined(LL_PLAT_A)
+    MCNAPI static void** $vftable();
+#endif
     // NOLINTEND
 };

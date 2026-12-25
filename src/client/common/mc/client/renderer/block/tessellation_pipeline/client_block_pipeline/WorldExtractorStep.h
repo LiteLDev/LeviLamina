@@ -8,8 +8,10 @@
 #include "mc/client/renderer/block/tessellation_pipeline/helper/client_block_pipeline/BlockLookupId.h"
 #include "mc/client/renderer/block/tessellation_pipeline/helper/client_block_pipeline/CacheId.h"
 #include "mc/client/renderer/block/tessellation_pipeline/helper/client_block_pipeline/PackedPosition.h"
-#include "mc/client/renderer/block/tessellation_pipeline/helper/client_block_pipeline/VectorCache.h"
 #include "mc/world/level/BlockPos.h"
+#if defined(LL_PLAT_C)
+#include "mc/world/level/SubChunkPos.h"
+#endif
 
 // auto generated forward declare list
 // clang-format off
@@ -26,6 +28,7 @@ namespace ClientBlockPipeline { struct CustomGeometryBlock; }
 namespace ClientBlockPipeline { struct PipelineError; }
 namespace ClientBlockPipeline { struct PotentiallyFaceCulledBlock; }
 namespace ClientBlockPipeline { struct TextureShiftNoiseCache; }
+namespace ClientBlockPipeline { template <typename T0, typename T1> struct VectorCache; }
 namespace ClientBlockPipeline::WorldView { class Interface; }
 // clang-format on
 
@@ -35,19 +38,37 @@ class WorldExtractorStep : public ::ClientBlockPipeline::Step {
 public:
     // WorldExtractorStep inner types declare
     // clang-format off
+    struct BlockExtractionData;
     struct BlockIterationData;
     struct ExtractionData;
-    struct BlockExtractionData;
     // clang-format on
 
     // WorldExtractorStep inner types define
+    struct BlockExtractionData {
+    public:
+        // member variables
+        // NOLINTBEGIN
+        ::ClientBlockPipeline::BlockLookupId    mId;
+        ::ClientBlockPipeline::BlockLookupData& mData;
+        // NOLINTEND
+
+    public:
+        // prevent constructor by default
+        // NOLINTBEGIN
+#if defined(LL_PLAT_C)
+        BlockExtractionData& operator=(BlockExtractionData const&);
+        BlockExtractionData();
+#endif
+        // NOLINTEND
+    };
+
     struct BlockIterationData {
     public:
         // member variables
         // NOLINTBEGIN
-        ::ll::TypedStorage<4, 12, ::BlockPos>                           relativePos;
-        ::ll::TypedStorage<1, 3, ::ClientBlockPipeline::PackedPosition> packedPositon;
-        ::ll::TypedStorage<2, 2, ::ClientBlockPipeline::CacheId>        index;
+        ::BlockPos                            relativePos;
+        ::ClientBlockPipeline::PackedPosition packedPositon;
+        ::ClientBlockPipeline::CacheId        index;
         // NOLINTEND
     };
 
@@ -55,62 +76,59 @@ public:
     public:
         // member variables
         // NOLINTBEGIN
-        ::ll::TypedStorage<8, 8, ::std::unordered_map<::Block const*, ::ClientBlockPipeline::BlockLookupId>&>
-            blockLookupIds;
-        ::ll::TypedStorage<
-            8,
-            8,
-            ::ClientBlockPipeline::
-                VectorCache<::ClientBlockPipeline::BlockLookupData, ::ClientBlockPipeline::BlockLookupId>&>
-                                                                                                 blockLookupCache;
-        ::ll::TypedStorage<8, 8, ::std::vector<::ClientBlockPipeline::CompleteOpaqueFullBlock>&> unitCubes;
-        ::ll::TypedStorage<8, 8, ::ClientBlockPipeline::CompleteOpaqueFullBlockIds&>             unitCubeBlocksIds;
-        ::ll::TypedStorage<8, 8, ::std::vector<::ClientBlockPipeline::CustomGeometryBlock>&>     customGeometry;
-        ::ll::TypedStorage<8, 8, ::std::vector<::ClientBlockPipeline::PotentiallyFaceCulledBlock>*>
-                                                                                 potentiallyFaceCulledBlocks;
-        ::ll::TypedStorage<8, 8, ::ClientBlockPipeline::BitsetCache*>            opaqueFullBlockCache;
-        ::ll::TypedStorage<8, 8, ::ClientBlockPipeline::TextureShiftNoiseCache*> textureShiftNoiseCache;
+        ::std::unordered_map<::Block const*, ::ClientBlockPipeline::BlockLookupId>& blockLookupIds;
+        ::ClientBlockPipeline::
+            VectorCache<::ClientBlockPipeline::BlockLookupData, ::ClientBlockPipeline::BlockLookupId>& blockLookupCache;
+        ::std::vector<::ClientBlockPipeline::CompleteOpaqueFullBlock>&                                 unitCubes;
+        ::ClientBlockPipeline::CompleteOpaqueFullBlockIds&                unitCubeBlocksIds;
+        ::std::vector<::ClientBlockPipeline::CustomGeometryBlock>&        customGeometry;
+        ::std::vector<::ClientBlockPipeline::PotentiallyFaceCulledBlock>* potentiallyFaceCulledBlocks;
+        ::ClientBlockPipeline::BitsetCache*                               opaqueFullBlockCache;
+        ::ClientBlockPipeline::TextureShiftNoiseCache*                    textureShiftNoiseCache;
         // NOLINTEND
 
     public:
         // prevent constructor by default
-        ExtractionData& operator=(ExtractionData const&);
-        ExtractionData(ExtractionData const&);
-        ExtractionData();
-    };
-
-    struct BlockExtractionData {
-    public:
-        // member variables
         // NOLINTBEGIN
-        ::ll::TypedStorage<2, 2, ::ClientBlockPipeline::BlockLookupId>    mId;
-        ::ll::TypedStorage<8, 8, ::ClientBlockPipeline::BlockLookupData&> mData;
+#if defined(LL_PLAT_C)
+        ExtractionData& operator=(ExtractionData const&);
+        ExtractionData();
+#endif
         // NOLINTEND
-
-    public:
-        // prevent constructor by default
-        BlockExtractionData& operator=(BlockExtractionData const&);
-        BlockExtractionData(BlockExtractionData const&);
-        BlockExtractionData();
     };
 
 public:
     // member variables
     // NOLINTBEGIN
-    ::ll::TypedStorage<1, 1, bool>              mShouldGenerateFaceCulling;
-    ::ll::TypedStorage<1, 1, bool>              mTextureShiftsEnabled;
-    ::ll::TypedStorage<8, 8, ::BiomeTintCache*> mBiomeTintCache;
+    bool              mShouldGenerateFaceCulling;
+    bool              mTextureShiftsEnabled;
+    ::BiomeTintCache* mBiomeTintCache;
     // NOLINTEND
 
 public:
     // virtual functions
     // NOLINTBEGIN
     virtual ::ClientBlockPipeline::StepResult run(::ClientBlockPipeline::Inputs const& inputs) const /*override*/;
+
+    virtual ~WorldExtractorStep() /*override*/ = default;
+    // NOLINTEND
+
+public:
+    // special member functions without symbols
+    // NOLINTBEGIN
+    WorldExtractorStep(bool, ::BiomeTintCache*, bool);
+    // NOLINTEND
+
+public:
+    // prevent constructor by default
+    // NOLINTBEGIN
+    WorldExtractorStep();
     // NOLINTEND
 
 public:
     // static functions
     // NOLINTBEGIN
+#if defined(LL_PLAT_C)
     MCNAPI static ::std::optional<::ClientBlockPipeline::PipelineError> extractCustomBlock(
         ::Block const&                                                       block,
         ::ClientBlockPipeline::WorldExtractorStep::BlockIterationData const& iterData,
@@ -123,12 +141,36 @@ public:
         ::BlockPos const&                                                    chunkMinPos,
         bool                                                                 checkIgnoreBlockTransforms
     );
+#endif
+
+#if defined(LL_PLAT_A)
+    MCNAPI static ::std::optional<::ClientBlockPipeline::PipelineError> extractCustomBlock(
+        ::Block const&                                                       block,
+        ::ClientBlockPipeline::WorldExtractorStep::BlockIterationData const& iterData,
+        ::ClientBlockPipeline::WorldExtractorStep::ExtractionData&           extraction,
+        ::ClientBlockPipeline::WorldView::Interface*                         worldView,
+        bool                                                                 shouldGenerateFaceCulling,
+        ::ClientBlockPipeline::VisualReference const                         visualReference,
+        ::ClientBlockPipeline::ITintResolver&                                tintResolver,
+        ::BiomeTintCache*                                                    biomeTintCache,
+        ::BlockPos const&                                                    chunkMinPos,
+        bool                                                                 checkIgnoreBlockTransforms
+    );
+#endif
     // NOLINTEND
 
 public:
     // virtual function thunks
     // NOLINTBEGIN
     MCNAPI ::ClientBlockPipeline::StepResult $run(::ClientBlockPipeline::Inputs const& inputs) const;
+    // NOLINTEND
+
+public:
+    // vftables
+    // NOLINTBEGIN
+#if defined(LL_PLAT_A)
+    MCNAPI static void** $vftable();
+#endif
     // NOLINTEND
 };
 

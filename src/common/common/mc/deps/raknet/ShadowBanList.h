@@ -2,9 +2,6 @@
 
 #include "mc/_HeaderOutputPredefine.h"
 
-// auto generated inclusion list
-#include "mc/deps/raknet/RakPeer.h"
-
 // auto generated forward declare list
 // clang-format off
 namespace RakNet { struct SystemAddress; }
@@ -20,49 +17,108 @@ public:
     // clang-format on
 
     // ShadowBanList inner types define
-    struct Entry {
-    public:
-        // member variables
-        // NOLINTBEGIN
-        ::ll::UntypedStorage<1, 16> mUnkf16431;
-        ::ll::UntypedStorage<8, 8>  mUnke80799;
-        ::ll::UntypedStorage<2, 2>  mUnk309783;
-        // NOLINTEND
-
-    public:
-        // prevent constructor by default
-        Entry& operator=(Entry const&);
-        Entry(Entry const&);
-        Entry();
-    };
-
     using BanCallback = ::std::function<void(::std::string const&)>;
 
     using Ip = ::std::array<::std::byte, 16>;
 
+#if !defined(LL_PLAT_A)
     using LoggingFunctor = ::std::function<void(::std::string const&)>;
+#endif
 
     using Time = ::std::chrono::seconds;
+
+    struct Entry {
+    public:
+        // member variables
+        // NOLINTBEGIN
+        ::ll::UntypedStorage<1, 16> mUnkf3e635;
+        ::ll::UntypedStorage<8, 8>  mUnka6c14b;
+        ::ll::UntypedStorage<2, 2>  mUnk1a30db;
+        // NOLINTEND
+
+    public:
+        // prevent constructor by default
+        // NOLINTBEGIN
+#if !defined(LL_PLAT_A)
+        Entry& operator=(Entry const&);
+        Entry();
+#endif
+        // NOLINTEND
+    };
 
 public:
     // member variables
     // NOLINTBEGIN
-    ::ll::TypedStorage<8, 8, ::std::chrono::seconds> banExpiryDuration;
-    ::ll::TypedStorage<8, 8, ::std::chrono::seconds> appHandshakeGracePeriod;
-    ::ll::TypedStorage<8, 10240, ::std::array<::std::optional<::RakNet::ShadowBanList::Entry>, 256>> mEntries;
-    ::ll::TypedStorage<8, 64, ::std::function<void(::std::string const&)>>                           mBanCallback;
+    ::std::chrono::seconds                                             banExpiryDuration;
+    ::std::chrono::seconds                                             appHandshakeGracePeriod;
+    ::std::array<::std::optional<::RakNet::ShadowBanList::Entry>, 256> mEntries;
+    ::std::function<void(::std::string const&)>                        mBanCallback;
     // NOLINTEND
 
 public:
     // member functions
     // NOLINTBEGIN
-    MCNAPI ushort addBan(::RakNet::SystemAddress const& addr, ::std::chrono::seconds time);
-
-    MCNAPI ::RakNet::RakPeer::RemoteSystemStruct* shouldDisconnectConnection(
-        ::RakNet::SystemAddress                             srcAddr,
-        ::std::chrono::seconds                              now,
-        ::gsl::span<::RakNet::RakPeer::RemoteSystemStruct*> remotes
+#if defined(LL_PLAT_A)
+    MCNAPI ShadowBanList(
+        ::std::function<void(::std::string const&)> addBanCallback,
+        ::std::chrono::seconds                      banExpiryDuration,
+        ::std::chrono::seconds                      appHandshakeGracePeriod
     );
+
+    MCNAPI ~ShadowBanList();
+#endif
+
+#if !defined(LL_PLAT_A)
+    MCNAPI ushort addBan(::RakNet::SystemAddress const& addr, ::std::chrono::seconds time);
+#endif
+
+#if defined(LL_PLAT_A)
+    MCNAPI ushort addBan(::RakNet::SystemAddress const& addr, ::std::chrono::seconds const time);
+
+    MCNAPI bool tryUnban(::RakNet::SystemAddress const& addr);
+
+    MCNAPI uint64 updateBans(::std::chrono::seconds const now);
+#endif
+    // NOLINTEND
+
+public:
+    // special member functions without symbols
+    // NOLINTBEGIN
+#if !defined(LL_PLAT_A)
+    ShadowBanList(
+        ::std::function<void(::std::string const&)> addBanCallback,
+        ::std::chrono::seconds                      banExpiryDuration,
+        ::std::chrono::seconds                      appHandshakeGracePeriod
+    );
+
+    ~ShadowBanList() = default;
+#endif
+    // NOLINTEND
+
+public:
+    // prevent constructor by default
+    // NOLINTBEGIN
+    ShadowBanList();
+    // NOLINTEND
+
+public:
+    // constructor thunks
+    // NOLINTBEGIN
+#if defined(LL_PLAT_A)
+    MCNAPI void* $constructor(
+        ::std::function<void(::std::string const&)> addBanCallback,
+        ::std::chrono::seconds                      banExpiryDuration,
+        ::std::chrono::seconds                      appHandshakeGracePeriod
+    );
+#endif
+    // NOLINTEND
+
+public:
+    // destructor thunk
+    // NOLINTBEGIN
+#if defined(LL_PLAT_A)
+    MCNAPI void $destructor();
+#endif
     // NOLINTEND
 };
 

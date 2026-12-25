@@ -8,28 +8,41 @@ struct ComponentMap {
 public:
     // member variables
     // NOLINTBEGIN
-    ::ll::UntypedStorage<8, 16> mUnkf3ea7c;
+    ::ll::UntypedStorage<8, LL_PLATVAL_CA(16, 24)> mUnk52603c;
     // NOLINTEND
-
-public:
-    // prevent constructor by default
-    ComponentMap& operator=(ComponentMap const&);
-    ComponentMap(ComponentMap const&);
-    ComponentMap();
 
 public:
     // member functions
     // NOLINTBEGIN
-#ifdef LL_PLAT_C
+#if defined(LL_PLAT_A)
+    MCNAPI bool operator==(::ClientBiomeJsonDocumentHelper::ComponentMap const&) const;
+#endif
+
+#if defined(LL_PLAT_C)
     MCNAPI ~ComponentMap();
+#endif
+    // NOLINTEND
+
+public:
+    // prevent constructor by default
+    // NOLINTBEGIN
+#if defined(LL_PLAT_S)
+    ComponentMap& operator=(ComponentMap const&);
+    ComponentMap();
+#endif
+
+#if defined(LL_PLAT_C)
+    ComponentMap& operator=(ComponentMap const&);
+    ComponentMap();
+    ComponentMap(ComponentMap const&);
 #endif
     // NOLINTEND
 
 public:
     // destructor thunk
     // NOLINTBEGIN
-#ifdef LL_PLAT_C
-    MCNAPI void $dtor();
+#if defined(LL_PLAT_C)
+    MCNAPI void $destructor();
 #endif
     // NOLINTEND
 };

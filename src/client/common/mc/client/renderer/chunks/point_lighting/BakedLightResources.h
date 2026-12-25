@@ -8,7 +8,7 @@ struct BakedLightResources {
 public:
     // member variables
     // NOLINTBEGIN
-    ::ll::TypedStorage<4, 4, int> mColorARGB;
+    int mColorARGB;
     // NOLINTEND
 };
 

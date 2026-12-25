@@ -17,14 +17,8 @@ class TurnRefreshRequest : public ::webrtc::StunRequest {
 public:
     // member variables
     // NOLINTBEGIN
-    ::ll::UntypedStorage<8, 8> mUnk6c9eda;
+    ::ll::UntypedStorage<8, 8> mUnk81f650;
     // NOLINTEND
-
-public:
-    // prevent constructor by default
-    TurnRefreshRequest& operator=(TurnRefreshRequest const&);
-    TurnRefreshRequest(TurnRefreshRequest const&);
-    TurnRefreshRequest();
 
 public:
     // virtual functions
@@ -47,9 +41,17 @@ public:
     // NOLINTEND
 
 public:
+    // prevent constructor by default
+    // NOLINTBEGIN
+    TurnRefreshRequest& operator=(TurnRefreshRequest const&);
+    TurnRefreshRequest();
+    TurnRefreshRequest(TurnRefreshRequest const&);
+    // NOLINTEND
+
+public:
     // constructor thunks
     // NOLINTBEGIN
-    MCNAPI void* $ctor(::webrtc::TurnPort* port, int lifetime);
+    MCNAPI void* $constructor(::webrtc::TurnPort* port, int lifetime);
     // NOLINTEND
 
 public:
@@ -62,8 +64,6 @@ public:
     MCNAPI void $OnErrorResponse(::webrtc::StunMessage* response);
 
     MCNAPI void $OnTimeout();
-
-
     // NOLINTEND
 
 public:

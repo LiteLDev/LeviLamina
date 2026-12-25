@@ -39,46 +39,40 @@ public:
     public:
         // member variables
         // NOLINTBEGIN
-        ::ll::TypedStorage<4, 12, ::BlockPos> targetPos;
-        ::ll::TypedStorage<4, 12, ::Vec3>     velocityVector;
-        ::ll::TypedStorage<4, 4, int>         mWeight;
+        ::BlockPos targetPos;
+        ::Vec3     velocityVector;
+        int        mWeight;
         // NOLINTEND
     };
 
 public:
     // member variables
     // NOLINTBEGIN
-    ::ll::TypedStorage<8, 8, ::Mob&>                                                    mMob;
-    ::ll::TypedStorage<1, 1, bool>                                                      mDiscardFrictionDefault;
-    ::ll::TypedStorage<8, 8, ::Tick>                                                    mCooldownTimeout;
-    ::ll::TypedStorage<8, 8, ::Tick>                                                    mNextCandidateCheck;
-    ::ll::TypedStorage<4, 4, int>                                                       mCandidateAttemptCounter;
-    ::ll::TypedStorage<1, 1, ::JumpToBlockGoal::JumpState>                              mState;
-    ::ll::TypedStorage<8, 24, ::std::vector<::Vec3>>                                    mJumpCurve;
-    ::ll::TypedStorage<4, 12, ::BlockPos>                                               mTargetBlockPos;
-    ::ll::TypedStorage<8, 24, ::std::vector<::BlockPos>>                                mCandidateBlocksPositions;
-    ::ll::TypedStorage<4, 12, ::BlockPos>                                               mStartingPos;
-    ::ll::TypedStorage<8, 24, ::std::vector<::JumpToBlockGoal::WeightedJumpToBlockPos>> mJumpableBlocksPositions;
-    ::ll::TypedStorage<4, 12, ::Vec3>                                                   mVelocityVector;
-    ::ll::TypedStorage<8, 8, ::Tick>                                                    mFaceJumpTimer;
-    ::ll::TypedStorage<4, 24, ::AABB const>                                             mOriginalAabb;
-    ::ll::TypedStorage<4, 4, int>                                                       mSearchWidth;
-    ::ll::TypedStorage<4, 4, int>                                                       mSearchHeight;
-    ::ll::TypedStorage<4, 4, int>                                                       mMinPathLength;
-    ::ll::TypedStorage<4, 4, int>                                                       mMinDistance;
-    ::ll::TypedStorage<4, 8, ::SharedTypes::FloatRange>                                 mCooldownTime;
-    ::ll::TypedStorage<4, 4, float>                                                     mScaleFactor;
-    ::ll::TypedStorage<4, 4, float>                                                     mMaxVelocity;
-    ::ll::TypedStorage<8, 24, ::std::vector<::ItemDescriptor>>                          mPreferredBlocks;
-    ::ll::TypedStorage<4, 4, float>                                                     mPreferredBlocksChance;
-    ::ll::TypedStorage<8, 24, ::std::vector<::ItemDescriptor>>                          mForbiddenBlocks;
+    ::Mob&                                                   mMob;
+    bool                                                     mDiscardFrictionDefault;
+    ::Tick                                                   mCooldownTimeout;
+    ::Tick                                                   mNextCandidateCheck;
+    int                                                      mCandidateAttemptCounter;
+    ::JumpToBlockGoal::JumpState                             mState;
+    ::std::vector<::Vec3>                                    mJumpCurve;
+    ::BlockPos                                               mTargetBlockPos;
+    ::std::vector<::BlockPos>                                mCandidateBlocksPositions;
+    ::BlockPos                                               mStartingPos;
+    ::std::vector<::JumpToBlockGoal::WeightedJumpToBlockPos> mJumpableBlocksPositions;
+    ::Vec3                                                   mVelocityVector;
+    ::Tick                                                   mFaceJumpTimer;
+    ::AABB const                                             mOriginalAabb;
+    int                                                      mSearchWidth;
+    int                                                      mSearchHeight;
+    int                                                      mMinPathLength;
+    int                                                      mMinDistance;
+    ::SharedTypes::FloatRange                                mCooldownTime;
+    float                                                    mScaleFactor;
+    float                                                    mMaxVelocity;
+    ::std::vector<::ItemDescriptor>                          mPreferredBlocks;
+    float                                                    mPreferredBlocksChance;
+    ::std::vector<::ItemDescriptor>                          mForbiddenBlocks;
     // NOLINTEND
-
-public:
-    // prevent constructor by default
-    JumpToBlockGoal& operator=(JumpToBlockGoal const&);
-    JumpToBlockGoal(JumpToBlockGoal const&);
-    JumpToBlockGoal();
 
 public:
     // virtual functions
@@ -96,6 +90,8 @@ public:
     virtual bool canBeInterrupted() /*override*/;
 
     virtual void appendDebugInfo(::std::string& str) const /*override*/;
+
+    virtual ~JumpToBlockGoal() /*override*/ = default;
     // NOLINTEND
 
 public:
@@ -112,12 +108,38 @@ public:
     MCNAPI bool _findTargetBlock();
 
     MCNAPI bool _turnToTarget(::MoveControlComponent const& moveControl) const;
+
+#if defined(LL_PLAT_A)
+    MCNAPI void resetCooldown();
+#endif
+    // NOLINTEND
+
+public:
+    // special member functions without symbols
+    // NOLINTBEGIN
+    explicit JumpToBlockGoal(::Mob&);
+    // NOLINTEND
+
+public:
+    // prevent constructor by default
+    // NOLINTBEGIN
+    JumpToBlockGoal& operator=(JumpToBlockGoal const&);
+    JumpToBlockGoal();
+    JumpToBlockGoal(JumpToBlockGoal const&);
     // NOLINTEND
 
 public:
     // constructor thunks
     // NOLINTBEGIN
-    MCNAPI void* $ctor(::Mob& mob, ::std::string name, ::GoalId const& goalId);
+    MCNAPI void* $constructor(::Mob& mob, ::std::string name, ::GoalId const& goalId);
+    // NOLINTEND
+
+public:
+    // destructor thunk
+    // NOLINTBEGIN
+#if defined(LL_PLAT_A)
+    MCNAPI void $destructor();
+#endif
     // NOLINTEND
 
 public:
@@ -136,7 +158,13 @@ public:
     MCNAPI bool $canBeInterrupted();
 
     MCNAPI void $appendDebugInfo(::std::string& str) const;
+    // NOLINTEND
 
-
+public:
+    // vftables
+    // NOLINTBEGIN
+#if defined(LL_PLAT_A)
+    MCNAPI static void** $vftable();
+#endif
     // NOLINTEND
 };

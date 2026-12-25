@@ -18,22 +18,16 @@ class NapGoal : public ::BaseGoal {
 public:
     // member variables
     // NOLINTBEGIN
-    ::ll::TypedStorage<8, 8, ::Mob&>              mMob;
-    ::ll::TypedStorage<8, 8, ::Tick>              mCooldown;
-    ::ll::TypedStorage<8, 8, ::Tick>              mDetectMobsTimer;
-    ::ll::TypedStorage<1, 1, bool>                mInvalidCooldown;
-    ::ll::TypedStorage<4, 4, int>                 mNapCooldownMin;
-    ::ll::TypedStorage<4, 4, int>                 mNapCooldownMax;
-    ::ll::TypedStorage<4, 12, ::Vec3>             mDetectRange;
-    ::ll::TypedStorage<8, 64, ::ActorFilterGroup> mCanNapFilters;
-    ::ll::TypedStorage<8, 64, ::ActorFilterGroup> mWakeMobExceptions;
+    ::Mob&             mMob;
+    ::Tick             mCooldown;
+    ::Tick             mDetectMobsTimer;
+    bool               mInvalidCooldown;
+    int                mNapCooldownMin;
+    int                mNapCooldownMax;
+    ::Vec3             mDetectRange;
+    ::ActorFilterGroup mCanNapFilters;
+    ::ActorFilterGroup mWakeMobExceptions;
     // NOLINTEND
-
-public:
-    // prevent constructor by default
-    NapGoal& operator=(NapGoal const&);
-    NapGoal(NapGoal const&);
-    NapGoal();
 
 public:
     // virtual functions
@@ -47,6 +41,8 @@ public:
     virtual bool canContinueToUse() /*override*/;
 
     virtual void appendDebugInfo(::std::string& str) const /*override*/;
+
+    virtual ~NapGoal() /*override*/ = default;
     // NOLINTEND
 
 public:
@@ -55,12 +51,56 @@ public:
     MCNAPI NapGoal(::Mob& mob, ::std::string name, ::GoalId const& goalId);
 
     MCNAPI bool _detectsMobs() const;
+
+#if defined(LL_PLAT_A)
+    MCNAPI void _invalidCooldown();
+
+    MCNAPI void _setCooldown();
+#endif
+    // NOLINTEND
+
+public:
+    // special member functions without symbols
+    // NOLINTBEGIN
+    explicit NapGoal(::Mob&);
+
+#if !defined(LL_PLAT_A)
+    NapGoal(::Mob&, float, float, float, float, ::ActorFilterGroup const&, ::ActorFilterGroup const&);
+#endif
+
+#if defined(LL_PLAT_A)
+    NapGoal(
+        ::Mob&,
+        float const,
+        float const,
+        float const,
+        float const,
+        ::ActorFilterGroup const&,
+        ::ActorFilterGroup const&
+    );
+#endif
+    // NOLINTEND
+
+public:
+    // prevent constructor by default
+    // NOLINTBEGIN
+    NapGoal& operator=(NapGoal const&);
+    NapGoal();
+    NapGoal(NapGoal const&);
     // NOLINTEND
 
 public:
     // constructor thunks
     // NOLINTBEGIN
-    MCNAPI void* $ctor(::Mob& mob, ::std::string name, ::GoalId const& goalId);
+    MCNAPI void* $constructor(::Mob& mob, ::std::string name, ::GoalId const& goalId);
+    // NOLINTEND
+
+public:
+    // destructor thunk
+    // NOLINTBEGIN
+#if defined(LL_PLAT_A)
+    MCNAPI void $destructor();
+#endif
     // NOLINTEND
 
 public:
@@ -75,7 +115,13 @@ public:
     MCNAPI bool $canContinueToUse();
 
     MCNAPI void $appendDebugInfo(::std::string& str) const;
+    // NOLINTEND
 
-
+public:
+    // vftables
+    // NOLINTBEGIN
+#if defined(LL_PLAT_A)
+    MCNAPI static void** $vftable();
+#endif
     // NOLINTEND
 };

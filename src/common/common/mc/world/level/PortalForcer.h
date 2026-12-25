@@ -4,7 +4,6 @@
 
 // auto generated inclusion list
 #include "mc/util/Random.h"
-#include "mc/world/level/PortalRecord.h"
 #include "mc/world/level/dimension/DimensionType.h"
 #include "mc/world/level/saveddata/SavedData.h"
 
@@ -16,6 +15,7 @@ class BlockPos;
 class BlockSource;
 class CompoundTag;
 class Level;
+class PortalRecord;
 class PortalShape;
 struct DimensionTransitionComponent;
 // clang-format on
@@ -24,30 +24,29 @@ class PortalForcer : public ::SavedData {
 public:
     // PortalForcer inner types declare
     // clang-format off
+#if !defined(LL_PLAT_A)
     class PortalPosition;
+#endif
     // clang-format on
 
     // PortalForcer inner types define
-    class PortalPosition {};
-
+#if !defined(LL_PLAT_A)
     using CachedPortalMap = ::std::unordered_map<::BlockPos, ::PortalForcer::PortalPosition>;
+#endif
 
     using PortalRecordSet = ::std::unordered_set<::PortalRecord>;
+
+#if !defined(LL_PLAT_A)
+    class PortalPosition {};
+#endif
 
 public:
     // member variables
     // NOLINTBEGIN
-    ::ll::TypedStorage<8, 8, ::Level&>    mLevel;
-    ::ll::TypedStorage<8, 2560, ::Random> mRandom;
-    ::ll::TypedStorage<8, 64, ::std::unordered_map<::DimensionType, ::std::unordered_set<::PortalRecord>>>
-        mPortalRecords;
+    ::Level&                                                                    mLevel;
+    ::Random                                                                    mRandom;
+    ::std::unordered_map<::DimensionType, ::std::unordered_set<::PortalRecord>> mPortalRecords;
     // NOLINTEND
-
-public:
-    // prevent constructor by default
-    PortalForcer& operator=(PortalForcer const&);
-    PortalForcer(PortalForcer const&);
-    PortalForcer();
 
 public:
     // virtual functions
@@ -55,6 +54,8 @@ public:
     virtual void deserialize(::CompoundTag const& tag) /*override*/;
 
     virtual void serialize(::CompoundTag& tag) const /*override*/;
+
+    virtual ~PortalForcer() /*override*/ = default;
     // NOLINTEND
 
 public:
@@ -62,14 +63,40 @@ public:
     // NOLINTBEGIN
     MCNAPI explicit PortalForcer(::Level& level);
 
+#if !defined(LL_PLAT_A)
     MCNAPI ::std::optional<::PortalRecord> _findPortal(
         ::DimensionType   dimensionId,
         ::BlockPos const& centerBlockPos,
         int               radius,
         ::BlockPos&       targetBlockPos
     ) const;
+#endif
+
+#if defined(LL_PLAT_A)
+    MCNAPI ::std::optional<::PortalRecord> _findPortal(
+        ::DimensionType   dimensionId,
+        ::BlockPos const& centerBlockPos,
+        int const         radius,
+        ::BlockPos&       targetBlockPos
+    ) const;
+
+    MCNAPI ::PortalRecord const& addPortalRecord(::DimensionType dimensionType, ::PortalRecord toAdd);
+
+    MCNAPI ::PortalRecord const& addPortalRecord(::DimensionType dimensionType, ::PortalShape const& shape);
+
+    MCNAPI bool findPortal(
+        ::DimensionType   dimensionId,
+        ::BlockPos const& centerBlockPos,
+        int const         radius,
+        ::BlockPos&       targetBlockPos
+    ) const;
+#endif
 
     MCNAPI void force(::Actor& entity, ::DimensionTransitionComponent const& portalEntranceComponent);
+
+#if defined(LL_PLAT_A)
+    MCNAPI bool portalRecordExists(::DimensionType dimensionType, ::PortalRecord const& record) const;
+#endif
 
     MCNAPI void removeMisalignedPortalRecords(
         ::BlockSource&        region,
@@ -77,7 +104,15 @@ public:
         ::PortalRecord const& referenceRecord
     );
 
-    MCAPI void removePortalRecord(::BlockSource& source, ::BlockPos const& pos);
+    LL_PLATVAL_CA(MCAPI, MCNAPI) void removePortalRecord(::BlockSource& source, ::BlockPos const& pos);
+    // NOLINTEND
+
+public:
+    // prevent constructor by default
+    // NOLINTBEGIN
+    PortalForcer& operator=(PortalForcer const&);
+    PortalForcer();
+    PortalForcer(PortalForcer const&);
     // NOLINTEND
 
 public:
@@ -91,7 +126,15 @@ public:
 public:
     // constructor thunks
     // NOLINTBEGIN
-    MCNAPI void* $ctor(::Level& level);
+    MCNAPI void* $constructor(::Level& level);
+    // NOLINTEND
+
+public:
+    // destructor thunk
+    // NOLINTBEGIN
+#if defined(LL_PLAT_A)
+    MCNAPI void $destructor();
+#endif
     // NOLINTEND
 
 public:
@@ -100,8 +143,6 @@ public:
     MCNAPI void $deserialize(::CompoundTag const& tag);
 
     MCNAPI void $serialize(::CompoundTag& tag) const;
-
-
     // NOLINTEND
 
 public:

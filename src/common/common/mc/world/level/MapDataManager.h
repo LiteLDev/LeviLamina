@@ -33,36 +33,55 @@ public:
     public:
         // member variables
         // NOLINTBEGIN
-        ::ll::UntypedStorage<8, 80> mUnk1433ac;
-        ::ll::UntypedStorage<8, 64> mUnk15de5b;
-        ::ll::UntypedStorage<8, 64> mUnk948872;
+        ::ll::UntypedStorage<LL_PLATVAL_CA(8, 4), LL_PLATVAL_CA(80, 40)> mUnk630f80;
+        ::ll::UntypedStorage<8, LL_PLATVAL_CA(64, 40)>                   mUnkbd6d27;
+        ::ll::UntypedStorage<8, LL_PLATVAL_CA(64, 40)>                   mUnk965eca;
+        // NOLINTEND
+
+    public:
+        // member functions
+        // NOLINTBEGIN
+#if defined(LL_PLAT_A)
+        MCNAPI ~DeferredLoadData();
+#endif
         // NOLINTEND
 
     public:
         // prevent constructor by default
+        // NOLINTBEGIN
+#if !defined(LL_PLAT_A)
         DeferredLoadData& operator=(DeferredLoadData const&);
-        DeferredLoadData(DeferredLoadData const&);
         DeferredLoadData();
+#endif
+
+#if defined(LL_PLAT_A)
+        DeferredLoadData& operator=(DeferredLoadData const&);
+        DeferredLoadData();
+        DeferredLoadData(DeferredLoadData const&);
+#endif
+        // NOLINTEND
+
+    public:
+        // destructor thunk
+        // NOLINTBEGIN
+#if defined(LL_PLAT_A)
+        MCNAPI void $destructor();
+#endif
+        // NOLINTEND
     };
 
 public:
     // member variables
     // NOLINTBEGIN
-    ::ll::TypedStorage<8, 8, ::DimensionManager&>                                          mDimensionManager;
-    ::ll::TypedStorage<8, 8, ::LevelStorage*>                                              mLevelStorage;
-    ::ll::TypedStorage<8, 8, ::gsl::not_null<::std::unique_ptr<::IMapDataManagerOptions>>> mMapDataManagerOptions;
-    ::ll::TypedStorage<8, 64, ::std::function<::ActorUniqueID()>>                          mGetNewUniqueID;
-    ::ll::TypedStorage<8, 16, ::Bedrock::PubSub::Subscription>                             mOnSaveLevelData;
-    ::ll::TypedStorage<8, 64, ::std::unordered_map<::ActorUniqueID, ::std::unique_ptr<::MapItemSavedData>>> mMapData;
-    ::ll::TypedStorage<8, 24, ::Bedrock::NonOwnerPointer<::PacketSender>> mPacketSender;
-    ::ll::TypedStorage<8, 208, ::MapDataManager::DeferredLoadData>        mDeferredLoadData;
+    ::DimensionManager&                                                          mDimensionManager;
+    ::LevelStorage*                                                              mLevelStorage;
+    ::gsl::not_null<::std::unique_ptr<::IMapDataManagerOptions>>                 mMapDataManagerOptions;
+    ::std::function<::ActorUniqueID()>                                           mGetNewUniqueID;
+    ::Bedrock::PubSub::Subscription                                              mOnSaveLevelData;
+    ::std::unordered_map<::ActorUniqueID, ::std::unique_ptr<::MapItemSavedData>> mMapData;
+    ::Bedrock::NonOwnerPointer<::PacketSender>                                   mPacketSender;
+    ::MapDataManager::DeferredLoadData                                           mDeferredLoadData;
     // NOLINTEND
-
-public:
-    // prevent constructor by default
-    MapDataManager& operator=(MapDataManager const&);
-    MapDataManager(MapDataManager const&);
-    MapDataManager();
 
 public:
     // virtual functions
@@ -73,9 +92,21 @@ public:
 
     virtual ::MapItemSavedData& createMapSavedData(::ActorUniqueID const& uuid);
 
-    virtual void requestMapInfo(::ActorUniqueID const uuid, bool forceUpdate);
+#if !defined(LL_PLAT_A)
+    virtual void requestMapInfo(::ActorUniqueID uuid, bool forceUpdate);
+#endif
 
+#if defined(LL_PLAT_A)
+    virtual void requestMapInfo(::ActorUniqueID const uuid, bool forceUpdate);
+#endif
+
+#if !defined(LL_PLAT_A)
+    virtual void _copyAndLockMap(::ActorUniqueID originalMapUuid, ::ActorUniqueID newMapUuid);
+#endif
+
+#if defined(LL_PLAT_A)
     virtual void _copyAndLockMap(::ActorUniqueID const originalMapUuid, ::ActorUniqueID const newMapUuid);
+#endif
     // NOLINTEND
 
 public:
@@ -95,7 +126,9 @@ public:
     MCNAPI ::MapItemSavedData*
     _publishMapData(::ActorUniqueID const& uuid, ::std::unique_ptr<::MapItemSavedData> loadedMap);
 
+#if !defined(LL_PLAT_A)
     MCNAPI bool copyAndLockMap(::ActorUniqueID originalMapUuid, ::ActorUniqueID newMapUuid);
+#endif
 
     MCNAPI ::MapItemSavedData& createMapSavedData(
         ::std::vector<::ActorUniqueID> const& mapIds,
@@ -104,6 +137,7 @@ public:
         int                                   returnScaleLevel
     );
 
+#if !defined(LL_PLAT_A)
     MCNAPI ::MapItemSavedData& createMapSavedData(
         ::ActorUniqueID const& uuid,
         ::BlockPos const&      origin,
@@ -114,16 +148,37 @@ public:
     MCNAPI ::ActorUniqueID expandMapByID(::ActorUniqueID uuid, bool wasInit);
 
     MCNAPI ::MapItemSavedData* getMapSavedData(::ActorUniqueID uuid);
+#endif
+
+#if defined(LL_PLAT_A)
+    MCNAPI ::MapItemSavedData* getMapSavedData(::ActorUniqueID const uuid);
+#endif
 
     MCNAPI void loadMapDataForDeferredPublish(::ActorUniqueID uuid);
 
+#if !defined(LL_PLAT_A)
     MCNAPI void onStartLeaveGame();
 
     MCNAPI void publishDeferredMapData();
+#endif
 
     MCNAPI void registerOnSaveLevelDataSubscription(::ILevelStorageManagerConnector& levelStorageManagerConnector);
 
+#if defined(LL_PLAT_A)
+    MCNAPI void setPacketSender(::PacketSender& packetSender);
+#endif
+
+#if !defined(LL_PLAT_A)
     MCNAPI void tick();
+#endif
+    // NOLINTEND
+
+public:
+    // prevent constructor by default
+    // NOLINTBEGIN
+    MapDataManager& operator=(MapDataManager const&);
+    MapDataManager();
+    MapDataManager(MapDataManager const&);
     // NOLINTEND
 
 public:
@@ -135,7 +190,7 @@ public:
 public:
     // constructor thunks
     // NOLINTBEGIN
-    MCNAPI void* $ctor(
+    MCNAPI void* $constructor(
         ::DimensionManager&                         dimensionManager,
         ::LevelStorage*                             levelStorage,
         ::std::unique_ptr<::IMapDataManagerOptions> mapDataManagerOptions,
@@ -146,7 +201,7 @@ public:
 public:
     // destructor thunk
     // NOLINTBEGIN
-    MCNAPI void $dtor();
+    MCNAPI void $destructor();
     // NOLINTEND
 
 public:
@@ -156,10 +211,28 @@ public:
 
     MCNAPI ::MapItemSavedData& $createMapSavedData(::ActorUniqueID const& uuid);
 
+#if !defined(LL_PLAT_A)
+    MCNAPI void $requestMapInfo(::ActorUniqueID uuid, bool forceUpdate);
+#endif
+
+#if defined(LL_PLAT_A)
     MCNAPI void $requestMapInfo(::ActorUniqueID const uuid, bool forceUpdate);
+#endif
 
+#if !defined(LL_PLAT_A)
+    MCNAPI void $_copyAndLockMap(::ActorUniqueID originalMapUuid, ::ActorUniqueID newMapUuid);
+#endif
+
+#if defined(LL_PLAT_A)
     MCNAPI void $_copyAndLockMap(::ActorUniqueID const originalMapUuid, ::ActorUniqueID const newMapUuid);
+#endif
+    // NOLINTEND
 
-
+public:
+    // vftables
+    // NOLINTBEGIN
+#if defined(LL_PLAT_A)
+    MCNAPI static void** $vftable();
+#endif
     // NOLINTEND
 };

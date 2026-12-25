@@ -9,6 +9,18 @@ struct RecipeTypeKey {
 public:
     // member variables
     // NOLINTBEGIN
-    ::ll::TypedStorage<1, 1, ::RecipeType> mType;
+    ::RecipeType mType;
+    // NOLINTEND
+
+public:
+    // special member functions without symbols
+    // NOLINTBEGIN
+    explicit RecipeTypeKey(::RecipeType);
+    // NOLINTEND
+
+public:
+    // prevent constructor by default
+    // NOLINTBEGIN
+    RecipeTypeKey();
     // NOLINTEND
 };

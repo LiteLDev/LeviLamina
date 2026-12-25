@@ -9,9 +9,9 @@ struct AbsoluteSizeUpdateComponent {
 public:
     // member variables
     // NOLINTBEGIN
-    ::ll::TypedStorage<4, 16, ::std::optional<::Vec3>> mHeadOffset;
-    ::ll::TypedStorage<4, 16, ::std::optional<::Vec3>> mEyeOffset;
-    ::ll::TypedStorage<4, 16, ::std::optional<::Vec3>> mBreathingOffset;
-    ::ll::TypedStorage<4, 16, ::std::optional<::Vec3>> mMouthOffset;
+    ::std::optional<::Vec3> mHeadOffset;
+    ::std::optional<::Vec3> mEyeOffset;
+    ::std::optional<::Vec3> mBreathingOffset;
+    ::std::optional<::Vec3> mMouthOffset;
     // NOLINTEND
 };

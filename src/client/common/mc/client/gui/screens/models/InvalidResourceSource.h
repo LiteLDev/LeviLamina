@@ -17,15 +17,15 @@ struct InvalidResourceSource : public ::ContentSource {
 public:
     // member variables
     // NOLINTBEGIN
-    ::ll::TypedStorage<8, 8, ::IResourcePackRepository*>    mResourceRepository;
-    ::ll::TypedStorage<8, 24, ::InvalidPacksFilterGroup>    mFilter;
-    ::ll::TypedStorage<8, 24, ::std::vector<::InvalidPack>> mInvalidPacks;
+    ::IResourcePackRepository*   mResourceRepository;
+    ::InvalidPacksFilterGroup    mFilter;
+    ::std::vector<::InvalidPack> mInvalidPacks;
     // NOLINTEND
 
 public:
     // virtual functions
     // NOLINTBEGIN
-    virtual ~InvalidResourceSource() /*override*/ = default;
+    virtual ~InvalidResourceSource() /*override*/;
 
     virtual void load() /*override*/;
 
@@ -41,6 +41,26 @@ public:
     // NOLINTEND
 
 public:
+    // special member functions without symbols
+    // NOLINTBEGIN
+    InvalidResourceSource(::IResourcePackRepository&, ::InvalidPacksFilterGroup);
+    // NOLINTEND
+
+public:
+    // prevent constructor by default
+    // NOLINTBEGIN
+    InvalidResourceSource();
+    // NOLINTEND
+
+public:
+    // destructor thunk
+    // NOLINTBEGIN
+#if defined(LL_PLAT_A)
+    MCNAPI void $destructor();
+#endif
+    // NOLINTEND
+
+public:
     // virtual function thunks
     // NOLINTBEGIN
     MCNAPI void $load();
@@ -48,5 +68,13 @@ public:
     MCNAPI void $generateItems(::std::vector<::std::shared_ptr<::ContentItem>>& content);
 
     MCNAPI void $deleteContentFiles(::std::vector<::std::shared_ptr<::ContentItem const>> const& items);
+    // NOLINTEND
+
+public:
+    // vftables
+    // NOLINTBEGIN
+#if defined(LL_PLAT_A)
+    MCNAPI static void** $vftable();
+#endif
     // NOLINTEND
 };

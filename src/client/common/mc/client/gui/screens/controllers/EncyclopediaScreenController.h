@@ -17,20 +17,16 @@ class EncyclopediaScreenController : public ::MainMenuScreenController {
 public:
     // member variables
     // NOLINTBEGIN
-    ::ll::TypedStorage<8, 32, ::std::string>           mCurrentTabTitle;
-    ::ll::TypedStorage<4, 4, ::EncyclopediaTopicIndex> mCurrentTab;
-    ::ll::TypedStorage<4, 4, ::EncyclopediaTopicIndex> mInitialTab;
-    ::ll::TypedStorage<1, 1, bool>                     mInitialTabSelected;
+    ::std::string            mCurrentTabTitle;
+    ::EncyclopediaTopicIndex mCurrentTab;
+    ::EncyclopediaTopicIndex mInitialTab;
+    bool                     mInitialTabSelected;
     // NOLINTEND
-
-public:
-    // prevent constructor by default
-    EncyclopediaScreenController();
 
 public:
     // virtual functions
     // NOLINTBEGIN
-    virtual ~EncyclopediaScreenController() /*override*/ = default;
+    virtual ~EncyclopediaScreenController() /*override*/;
 
     virtual void onOpen() /*override*/;
 
@@ -51,13 +47,31 @@ public:
     // NOLINTBEGIN
     MCNAPI EncyclopediaScreenController(::std::shared_ptr<::MainMenuScreenModel> model, ::EncyclopediaTopicIndex topic);
 
+#if defined(LL_PLAT_A)
+    MCNAPI void _init();
+#endif
+
     MCNAPI void _registerBindings();
+    // NOLINTEND
+
+public:
+    // prevent constructor by default
+    // NOLINTBEGIN
+    EncyclopediaScreenController();
     // NOLINTEND
 
 public:
     // constructor thunks
     // NOLINTBEGIN
-    MCNAPI void* $ctor(::std::shared_ptr<::MainMenuScreenModel> model, ::EncyclopediaTopicIndex topic);
+    MCNAPI void* $constructor(::std::shared_ptr<::MainMenuScreenModel> model, ::EncyclopediaTopicIndex topic);
+    // NOLINTEND
+
+public:
+    // destructor thunk
+    // NOLINTBEGIN
+#if defined(LL_PLAT_A)
+    MCNAPI void $destructor();
+#endif
     // NOLINTEND
 
 public:
@@ -80,8 +94,14 @@ public:
 public:
     // vftables
     // NOLINTBEGIN
-    MCNAPI static void** $vftableForScreenController();
-
     MCNAPI static void** $vftableForEnableNonOwnerReferences();
+
+#if defined(LL_PLAT_C)
+    MCNAPI static void** $vftableForScreenController();
+#endif
+
+#if defined(LL_PLAT_A)
+    MCNAPI static void** $vftable();
+#endif
     // NOLINTEND
 };

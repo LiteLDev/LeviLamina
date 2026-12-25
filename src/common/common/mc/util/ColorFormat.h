@@ -25,71 +25,71 @@ MCNAPI ::std::string NameFromFormatCode(::std::string const& formatCode);
 
 // static variables
 // NOLINTBEGIN
-constexpr inline std::string_view AQUA = "§b";
+constexpr inline std::string_view AQUA = "搂b";
 
-constexpr inline std::string_view BLACK = "§0";
+constexpr inline std::string_view BLACK = "搂0";
 
-constexpr inline std::string_view BLUE = "§9";
+constexpr inline std::string_view BLUE = "搂9";
 
-constexpr inline std::string_view BOLD = "§l";
+constexpr inline std::string_view BOLD = "搂l";
 
-constexpr inline std::string_view DARK_AQUA = "§3";
+constexpr inline std::string_view DARK_AQUA = "搂3";
 
-constexpr inline std::string_view DARK_BLUE = "§1";
+constexpr inline std::string_view DARK_BLUE = "搂1";
 
-constexpr inline std::string_view DARK_GRAY = "§8";
+constexpr inline std::string_view DARK_GRAY = "搂8";
 
-constexpr inline std::string_view DARK_GREEN = "§2";
+constexpr inline std::string_view DARK_GREEN = "搂2";
 
-constexpr inline std::string_view DARK_PURPLE = "§5";
+constexpr inline std::string_view DARK_PURPLE = "搂5";
 
-constexpr inline std::string_view DARK_RED = "§4";
+constexpr inline std::string_view DARK_RED = "搂4";
 
-constexpr inline std::string_view ESCAPE = "§";
+constexpr inline std::string_view ESCAPE = "搂";
 
-constexpr inline std::string_view GOLD = "§6";
+constexpr inline std::string_view GOLD = "搂6";
 
-constexpr inline std::string_view GRAY = "§7";
+constexpr inline std::string_view GRAY = "搂7";
 
-constexpr inline std::string_view GREEN = "§a";
+constexpr inline std::string_view GREEN = "搂a";
 
-constexpr inline std::string_view ITALIC = "§o";
+constexpr inline std::string_view ITALIC = "搂o";
 
-constexpr inline std::string_view LIGHT_PURPLE = "§d";
+constexpr inline std::string_view LIGHT_PURPLE = "搂d";
 
-constexpr inline std::string_view MATERIAL_AMETHYST = "§u";
+constexpr inline std::string_view MATERIAL_AMETHYST = "搂u";
 
-constexpr inline std::string_view MATERIAL_COPPER = "§n";
+constexpr inline std::string_view MATERIAL_COPPER = "搂n";
 
-constexpr inline std::string_view MATERIAL_DIAMOND = "§s";
+constexpr inline std::string_view MATERIAL_DIAMOND = "搂s";
 
-constexpr inline std::string_view MATERIAL_EMERALD = "§q";
+constexpr inline std::string_view MATERIAL_EMERALD = "搂q";
 
-constexpr inline std::string_view MATERIAL_GOLD = "§p";
+constexpr inline std::string_view MATERIAL_GOLD = "搂p";
 
-constexpr inline std::string_view MATERIAL_IRON = "§i";
+constexpr inline std::string_view MATERIAL_IRON = "搂i";
 
-constexpr inline std::string_view MATERIAL_LAPIS = "§t";
+constexpr inline std::string_view MATERIAL_LAPIS = "搂t";
 
-constexpr inline std::string_view MATERIAL_NETHERITE = "§j";
+constexpr inline std::string_view MATERIAL_NETHERITE = "搂j";
 
-constexpr inline std::string_view MATERIAL_QUARTZ = "§h";
+constexpr inline std::string_view MATERIAL_QUARTZ = "搂h";
 
-constexpr inline std::string_view MATERIAL_REDSTONE = "§m";
+constexpr inline std::string_view MATERIAL_REDSTONE = "搂m";
 
-constexpr inline std::string_view MATERIAL_RESIN = "§v";
+constexpr inline std::string_view MATERIAL_RESIN = "搂v";
 
-constexpr inline std::string_view MINECOIN_GOLD = "§g";
+constexpr inline std::string_view MINECOIN_GOLD = "搂g";
 
-constexpr inline std::string_view OBFUSCATED = "§k";
+constexpr inline std::string_view OBFUSCATED = "搂k";
 
-constexpr inline std::string_view RED = "§c";
+constexpr inline std::string_view RED = "搂c";
 
-constexpr inline std::string_view RESET = "§r";
+constexpr inline std::string_view RESET = "搂r";
 
-constexpr inline std::string_view WHITE = "§f";
+constexpr inline std::string_view WHITE = "搂f";
 
-constexpr inline std::string_view YELLOW = "§e";
+constexpr inline std::string_view YELLOW = "搂e";
 // NOLINTEND
 
 } // namespace ColorFormat

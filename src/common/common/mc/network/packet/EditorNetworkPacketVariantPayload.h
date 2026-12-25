@@ -6,27 +6,34 @@ struct EditorNetworkPacketVariantPayload {
 public:
     // member variables
     // NOLINTBEGIN
-    ::ll::TypedStorage<8, 32, ::std::string> mRawVariantName;
-    ::ll::TypedStorage<8, 32, ::std::string> mRawVariantData;
-    ::ll::TypedStorage<1, 1, bool>           mRouteToManager;
+    ::std::string mRawVariantName;
+    ::std::string mRawVariantData;
+    bool          mRouteToManager;
     // NOLINTEND
-
-public:
-    // prevent constructor by default
-    EditorNetworkPacketVariantPayload& operator=(EditorNetworkPacketVariantPayload const&);
-    EditorNetworkPacketVariantPayload();
 
 public:
     // member functions
     // NOLINTBEGIN
+#if !defined(LL_PLAT_A)
     MCNAPI EditorNetworkPacketVariantPayload(::EditorNetworkPacketVariantPayload const&);
 
     MCNAPI ::EditorNetworkPacketVariantPayload& operator=(::EditorNetworkPacketVariantPayload&&);
+#endif
+    // NOLINTEND
+
+public:
+    // prevent constructor by default
+    // NOLINTBEGIN
+#if !defined(LL_PLAT_A)
+    EditorNetworkPacketVariantPayload& operator=(EditorNetworkPacketVariantPayload const&);
+#endif
     // NOLINTEND
 
 public:
     // constructor thunks
     // NOLINTBEGIN
-    MCNAPI void* $ctor(::EditorNetworkPacketVariantPayload const&);
+#if !defined(LL_PLAT_A)
+    MCNAPI void* $constructor(::EditorNetworkPacketVariantPayload const&);
+#endif
     // NOLINTEND
 };

@@ -14,13 +14,17 @@
 
 // auto generated forward declare list
 // clang-format off
+#if !defined(LL_PLAT_S)
 class ContainerModel;
+#endif
 class ContainerScreenContext;
 class ItemInstance;
 class ItemStack;
 class Player;
 class Recipe;
+#if !defined(LL_PLAT_S)
 struct IngredientSearchInfo;
+#endif
 // clang-format on
 
 class FurnaceContainerManagerModel : public ::ContainerManagerModel {
@@ -31,28 +35,24 @@ public:
 public:
     // member variables
     // NOLINTBEGIN
-    ::ll::TypedStorage<4, 12, ::BlockPos>                                 mBlockPos;
-    ::ll::TypedStorage<4, 4, int>                                         mLastTickCount;
-    ::ll::TypedStorage<4, 4, int>                                         mLastLitTime;
-    ::ll::TypedStorage<4, 4, int>                                         mLastLitDuration;
-    ::ll::TypedStorage<4, 4, int>                                         mLastStoredXP;
-    ::ll::TypedStorage<4, 4, int>                                         mLastInputId;
-    ::ll::TypedStorage<4, 4, int>                                         mLastInputAux;
-    ::ll::TypedStorage<1, 1, ::BlockActorType const>                      mBlockActorType;
-    ::ll::TypedStorage<1, 1, ::ContainerEnumName const>                   mIngredientContainerName;
-    ::ll::TypedStorage<8, 48, ::HashedString const>                       mRecipeTag;
-    ::ll::TypedStorage<8, 24, ::std::vector<::std::shared_ptr<::Recipe>>> mRecipeBook;
-    ::ll::TypedStorage<1, 1, bool>                                        mSmeltableFilterOn;
-    ::ll::TypedStorage<8, 32, ::std::string>                              mSearchString;
-    ::ll::TypedStorage<8, 32, ::std::string>                              mCaseFoldedSearchString;
-    ::ll::TypedStorage<4, 4, int>                                         mNumFoodRecipes;
-    ::ll::TypedStorage<4, 4, int>                                         mNumBlocksRecipes;
-    ::ll::TypedStorage<4, 4, int>                                         mNumItemsRecipes;
+    ::BlockPos                                 mBlockPos;
+    int                                        mLastTickCount;
+    int                                        mLastLitTime;
+    int                                        mLastLitDuration;
+    int                                        mLastStoredXP;
+    int                                        mLastInputId;
+    int                                        mLastInputAux;
+    ::BlockActorType const                     mBlockActorType;
+    ::ContainerEnumName const                  mIngredientContainerName;
+    ::HashedString const                       mRecipeTag;
+    ::std::vector<::std::shared_ptr<::Recipe>> mRecipeBook;
+    bool                                       mSmeltableFilterOn;
+    ::std::string                              mSearchString;
+    ::std::string                              mCaseFoldedSearchString;
+    int                                        mNumFoodRecipes;
+    int                                        mNumBlocksRecipes;
+    int                                        mNumItemsRecipes;
     // NOLINTEND
-
-public:
-    // prevent constructor by default
-    FurnaceContainerManagerModel();
 
 public:
     // virtual functions
@@ -79,14 +79,11 @@ public:
 public:
     // member functions
     // NOLINTBEGIN
-    MCAPI FurnaceContainerManagerModel(
-        ::HashedString const&                recipeTag,
-        ::SharedTypes::Legacy::ContainerType containerType,
-        ::BlockActorType                     blockActorType,
-        ::ContainerID                        containerId,
-        ::Player&                            player,
-        ::BlockPos const&                    blockPos
-    );
+    LL_PLATVAL_CA(MCAPI, MCNAPI) FurnaceContainerManagerModel(::HashedString const& recipeTag, ::SharedTypes::Legacy::ContainerType containerType, ::BlockActorType blockActorType, ::ContainerID containerId, ::Player& player, ::BlockPos const& blockPos);
+
+#if defined(LL_PLAT_A)
+    MCNAPI FurnaceContainerManagerModel(::ContainerID containerId, ::Player& player, ::BlockPos const& blockPos);
+#endif
 
     MCNAPI ::FilterResult _filterByInventory(::ItemInstance const& item, bool includeCursorItem) const;
 
@@ -94,7 +91,7 @@ public:
 
     MCNAPI void _populateRecipeBook();
 
-#ifdef LL_PLAT_C
+#if !defined(LL_PLAT_S)
     MCNAPI int getBurnProgress(int max);
 
     MCNAPI int getLitProgress(int max);
@@ -102,12 +99,16 @@ public:
     MCNAPI ::std::vector<::ItemInstance> getUnlockedRecipeIngredientsForResult(::ItemInstance const& item) const;
 
     MCNAPI bool isFinished(::std::string& outputName, int& outputId, int& outputAuxValue);
+#endif
 
+#if defined(LL_PLAT_A)
     MCNAPI ::IngredientSearchInfo searchIngredientInContainers(
         ::ItemInstance const&                   itemInstance,
         ::std::vector<::ContainerModel*> const& containers
     ) const;
+#endif
 
+#if !defined(LL_PLAT_S)
     MCNAPI void setIsFiltering(bool smeltableFilterOn);
 
     MCNAPI void setSearchString(::std::string const& searchString);
@@ -115,9 +116,35 @@ public:
     // NOLINTEND
 
 public:
+    // special member functions without symbols
+    // NOLINTBEGIN
+#if !defined(LL_PLAT_A)
+    FurnaceContainerManagerModel(::ContainerID containerId, ::Player& player, ::BlockPos const& blockPos);
+#endif
+    // NOLINTEND
+
+public:
+    // prevent constructor by default
+    // NOLINTBEGIN
+    FurnaceContainerManagerModel();
+    // NOLINTEND
+
+public:
+    // static functions
+    // NOLINTBEGIN
+#if defined(LL_PLAT_C)
+    MCNAPI static ::IngredientSearchInfo searchIngredientInContainers(
+        ::ItemInstance const&                   itemInstance,
+        ::std::vector<::ContainerModel*> const& containers
+    );
+#endif
+    // NOLINTEND
+
+public:
     // constructor thunks
     // NOLINTBEGIN
-    MCAPI void* $ctor(
+    LL_PLATVAL_CA(MCAPI, MCNAPI)
+    void* $constructor(
         ::HashedString const&                recipeTag,
         ::SharedTypes::Legacy::ContainerType containerType,
         ::BlockActorType                     blockActorType,
@@ -125,12 +152,16 @@ public:
         ::Player&                            player,
         ::BlockPos const&                    blockPos
     );
+
+#if defined(LL_PLAT_A)
+    MCNAPI void* $constructor(::ContainerID containerId, ::Player& player, ::BlockPos const& blockPos);
+#endif
     // NOLINTEND
 
 public:
     // destructor thunk
     // NOLINTBEGIN
-    MCNAPI void $dtor();
+    MCNAPI void $destructor();
     // NOLINTEND
 
 public:
@@ -151,8 +182,6 @@ public:
     MCNAPI ::ContainerScreenContext $_postInit();
 
     MCNAPI void $_onDynamicContainerContentsChanged();
-
-
     // NOLINTEND
 
 public:

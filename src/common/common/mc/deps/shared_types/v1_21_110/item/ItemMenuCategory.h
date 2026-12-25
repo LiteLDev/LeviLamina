@@ -17,9 +17,17 @@ struct ItemMenuCategory {
 public:
     // member variables
     // NOLINTBEGIN
-    ::ll::TypedStorage<1, 1, ::SharedTypes::v1_21_110::ItemCategory::CreativeItemCategory> mCreativeCategory;
-    ::ll::TypedStorage<8, 40, ::std::optional<::std::string>>                              mCreativeGroupName;
-    ::ll::TypedStorage<1, 2, ::std::optional<bool>>                                        mIsHiddenInCommands;
+    ::SharedTypes::v1_21_110::ItemCategory::CreativeItemCategory mCreativeCategory;
+    ::std::optional<::std::string>                               mCreativeGroupName;
+    ::std::optional<bool>                                        mIsHiddenInCommands;
+    // NOLINTEND
+
+public:
+    // member functions
+    // NOLINTBEGIN
+#if defined(LL_PLAT_A)
+    MCNAPI bool operator==(::SharedTypes::v1_21_110::ItemMenuCategory const&) const;
+#endif
     // NOLINTEND
 
 public:

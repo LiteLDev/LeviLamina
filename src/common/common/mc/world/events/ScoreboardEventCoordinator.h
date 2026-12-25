@@ -13,6 +13,12 @@ struct ScoreboardId;
 
 class ScoreboardEventCoordinator : public ::EventCoordinator<::ScoreboardEventListener> {
 public:
+    // virtual functions
+    // NOLINTBEGIN
+    virtual ~ScoreboardEventCoordinator() /*override*/ = default;
+    // NOLINTEND
+
+public:
     // member functions
     // NOLINTBEGIN
     MCNAPI void sendOnObjectiveAdded(::std::string const& objective);
@@ -20,5 +26,17 @@ public:
     MCNAPI void sendOnObjectiveRemoved(::std::string const& objective);
 
     MCNAPI void sendOnScoreChanged(::ScoreboardId const& id, ::std::string const& objective, int score);
+
+#if defined(LL_PLAT_A)
+    MCNAPI void sendOnScoreboardIdentityRemoved(::ScoreboardId const& id);
+#endif
+    // NOLINTEND
+
+public:
+    // vftables
+    // NOLINTBEGIN
+#if defined(LL_PLAT_A)
+    MCNAPI static void** $vftable();
+#endif
     // NOLINTEND
 };

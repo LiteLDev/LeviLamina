@@ -20,27 +20,29 @@ class DynamicPropertiesManager {
 public:
     // member variables
     // NOLINTBEGIN
-    ::ll::TypedStorage<8, 8, uint64>                                 mTotalBytesSaved;
-    ::ll::TypedStorage<4, 4, int>                                    mWatchdogTick;
-    ::ll::TypedStorage<8, 16, ::Bedrock::PubSub::Subscription>       mOnSaveLevelDataSubscription;
-    ::ll::TypedStorage<8, 8, ::std::unique_ptr<::DynamicProperties>> mLevelDynamicProperties;
-    ::ll::TypedStorage<8, 24, ::Bedrock::NotNullNonOwnerPtr<::cereal::ReflectionCtx const>> mCerealContext;
-    ::ll::TypedStorage<8, 8, ::std::unique_ptr<::DebuggerStatCollector>>                    mMemoryStatCollector;
-    ::ll::TypedStorage<8, 8, ::std::unique_ptr<::DebuggerStatCollector>>                    mPropertiesStatCollector;
+    uint64                                                       mTotalBytesSaved;
+    int                                                          mWatchdogTick;
+    ::Bedrock::PubSub::Subscription                              mOnSaveLevelDataSubscription;
+    ::std::unique_ptr<::DynamicProperties>                       mLevelDynamicProperties;
+    ::Bedrock::NotNullNonOwnerPtr<::cereal::ReflectionCtx const> mCerealContext;
+    ::std::unique_ptr<::DebuggerStatCollector>                   mMemoryStatCollector;
+    ::std::unique_ptr<::DebuggerStatCollector>                   mPropertiesStatCollector;
     // NOLINTEND
-
-public:
-    // prevent constructor by default
-    DynamicPropertiesManager();
 
 public:
     // member functions
     // NOLINTBEGIN
     MCNAPI explicit DynamicPropertiesManager(::cereal::ReflectionCtx const& ctx);
 
+    MCNAPI ~DynamicPropertiesManager();
+
     MCNAPI void _collectMemoryStats(::DebuggerStat& dynamicPropertiesStats);
 
     MCNAPI void _collectPropertiesStats(::DebuggerStat& dynamicProperties);
+
+#if defined(LL_PLAT_A)
+    MCNAPI void addBytesSaved(::DynamicProperties const& properties);
+#endif
 
     MCNAPI ::DynamicProperties& getOrAddLevelDynamicProperties();
 
@@ -48,20 +50,28 @@ public:
 
     MCNAPI void registerLevelStorageManagerListener(::ILevelStorageManagerConnector& levelStorageManagerConnector);
 
-    MCNAPI void writeToLevelStorage(::LevelStorage& levelStorage);
+#if defined(LL_PLAT_A)
+    MCNAPI void tick();
+#endif
 
-    MCNAPI ~DynamicPropertiesManager();
+    MCNAPI void writeToLevelStorage(::LevelStorage& levelStorage);
+    // NOLINTEND
+
+public:
+    // prevent constructor by default
+    // NOLINTBEGIN
+    DynamicPropertiesManager();
     // NOLINTEND
 
 public:
     // constructor thunks
     // NOLINTBEGIN
-    MCNAPI void* $ctor(::cereal::ReflectionCtx const& ctx);
+    MCNAPI void* $constructor(::cereal::ReflectionCtx const& ctx);
     // NOLINTEND
 
 public:
     // destructor thunk
     // NOLINTBEGIN
-    MCNAPI void $dtor();
+    MCNAPI void $destructor();
     // NOLINTEND
 };

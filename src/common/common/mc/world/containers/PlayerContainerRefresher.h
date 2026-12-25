@@ -14,7 +14,7 @@ struct PlayerContainerRefresher {
 public:
     // member variables
     // NOLINTBEGIN
-    ::ll::TypedStorage<8, 64, ::std::function<void(::Packet&)>> mSendNetworkPacket;
+    ::std::function<void(::Packet&)> mSendNetworkPacket;
     // NOLINTEND
 
 public:
@@ -24,5 +24,17 @@ public:
 
     MCNAPI void
     slotChanged(::DynamicContainerManager& menu, ::Container& container, int slot, ::ItemStack const& newItem) const;
+    // NOLINTEND
+
+public:
+    // special member functions without symbols
+    // NOLINTBEGIN
+    explicit PlayerContainerRefresher(::std::function<void(::Packet&)>&&);
+    // NOLINTEND
+
+public:
+    // prevent constructor by default
+    // NOLINTBEGIN
+    PlayerContainerRefresher();
     // NOLINTEND
 };

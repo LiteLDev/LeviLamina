@@ -3,6 +3,6 @@
 #include "mc/_HeaderOutputPredefine.h"
 
 enum class CreditsType : int {
-    EndPoem     = 0,
-    CreditsOnly = 1,
+    END_POEM     = 0,
+    CREDITS_ONLY = 1,
 };

@@ -3,16 +3,12 @@
 #include "mc/_HeaderOutputPredefine.h"
 
 // auto generated inclusion list
-#include "mc/deps/script_core/lifetime_registry/scripting/TypedObjectHandle.h"
 #include "mc/deps/script_core/reflection/scripting/Privilege.h"
 #include "mc/deps/script_core/runtime/scripting/FutureStatus.h"
-#include "mc/deps/script_core/runtime/scripting/Result_deprecated.h"
 #include "mc/deps/script_core/runtime/scripting/StringBasedRuntime.h"
 
 // auto generated forward declare list
 // clang-format off
-struct JSContext;
-struct JSModuleDef;
 namespace Scripting { class DependencyLocator; }
 namespace Scripting { class IBreakpointValidator; }
 namespace Scripting { class IDebuggerController; }
@@ -34,7 +30,11 @@ namespace Scripting { struct PromiseType; }
 namespace Scripting { struct RuntimeStats; }
 namespace Scripting { struct TypeNameInfo; }
 namespace Scripting { struct WatchdogSettings; }
+namespace Scripting { template <typename T0> class Result_deprecated; }
+namespace Scripting { template <typename T0> struct TypedObjectHandle; }
 namespace Scripting::QuickJS { struct MallocFunctions; }
+struct JSContext;
+struct JSModuleDef;
 // clang-format on
 
 namespace Scripting::QuickJS {
@@ -44,30 +44,24 @@ class QuickJSRuntime : public ::Scripting::StringBasedRuntime,
 public:
     // member variables
     // NOLINTBEGIN
-    ::ll::UntypedStorage<8, 8>  mUnk4a943c;
-    ::ll::UntypedStorage<8, 8>  mUnk2bae05;
-    ::ll::UntypedStorage<8, 8>  mUnk2d5711;
-    ::ll::UntypedStorage<8, 64> mUnk294ec9;
-    ::ll::UntypedStorage<8, 8>  mUnkf18e85;
-    ::ll::UntypedStorage<1, 1>  mUnk9e6cf4;
-    ::ll::UntypedStorage<8, 8>  mUnk60fff8;
-    ::ll::UntypedStorage<8, 8>  mUnk469f9b;
-    ::ll::UntypedStorage<8, 24> mUnkcbd710;
-    ::ll::UntypedStorage<8, 64> mUnke4ca00;
-    ::ll::UntypedStorage<8, 8>  mUnk299ca5;
-    ::ll::UntypedStorage<8, 8>  mUnk4de080;
+    ::ll::UntypedStorage<8, 8>                                        mUnkedfcb3;
+    ::ll::UntypedStorage<8, 8>                                        mUnk1e6a6d;
+    ::ll::UntypedStorage<8, 8>                                        mUnk778c80;
+    ::ll::UntypedStorage<LL_PLATVAL_CA(8, 16), LL_PLATVAL_CA(64, 48)> mUnk890dbd;
+    ::ll::UntypedStorage<8, 8>                                        mUnkbba441;
+    ::ll::UntypedStorage<1, 1>                                        mUnk9e6cf4;
+    ::ll::UntypedStorage<8, 8>                                        mUnkb5172f;
+    ::ll::UntypedStorage<8, 8>                                        mUnk4a3243;
+    ::ll::UntypedStorage<8, 24>                                       mUnkff2cc6;
+    ::ll::UntypedStorage<LL_PLATVAL_CA(8, 16), LL_PLATVAL_CA(64, 48)> mUnk9a35c8;
+    ::ll::UntypedStorage<8, 8>                                        mUnk65119b;
+    ::ll::UntypedStorage<8, 8>                                        mUnk517804;
     // NOLINTEND
-
-public:
-    // prevent constructor by default
-    QuickJSRuntime& operator=(QuickJSRuntime const&);
-    QuickJSRuntime(QuickJSRuntime const&);
-    QuickJSRuntime();
 
 public:
     // virtual functions
     // NOLINTBEGIN
-    virtual ~QuickJSRuntime() /*override*/ = default;
+    virtual ~QuickJSRuntime() /*override*/;
 
     virtual ::Scripting::IRuntimeMetadata* getMetadata() const /*override*/;
 
@@ -168,6 +162,14 @@ public:
     // NOLINTEND
 
 public:
+    // prevent constructor by default
+    // NOLINTBEGIN
+    QuickJSRuntime& operator=(QuickJSRuntime const&);
+    QuickJSRuntime();
+    QuickJSRuntime(QuickJSRuntime const&);
+    // NOLINTEND
+
+public:
     // static functions
     // NOLINTBEGIN
     MCNAPI static int
@@ -184,7 +186,7 @@ public:
 public:
     // constructor thunks
     // NOLINTBEGIN
-    MCNAPI void* $ctor(
+    MCNAPI void* $constructor(
         ::Scripting::RegistryManager&                            registryManager,
         ::std::unique_ptr<::Scripting::IRuntimeMetadata>         metadata,
         ::Scripting::DependencyLocator*                          locator,
@@ -193,6 +195,14 @@ public:
             ::std::string(::std::string_view const&, ::std::string const&, ::std::vector<::std::string> const&)>
             normalizerFn
     );
+    // NOLINTEND
+
+public:
+    // destructor thunk
+    // NOLINTBEGIN
+#if defined(LL_PLAT_A)
+    MCNAPI void $destructor();
+#endif
     // NOLINTEND
 
 public:
@@ -277,8 +287,14 @@ public:
     MCNAPI void $disableWatchdog();
 
     MCNAPI ::Scripting::IWatchdog* $getWatchdog() const;
+    // NOLINTEND
 
-
+public:
+    // vftables
+    // NOLINTBEGIN
+#if defined(LL_PLAT_A)
+    MCNAPI static void** $vftable();
+#endif
     // NOLINTEND
 };
 

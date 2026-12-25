@@ -9,6 +9,6 @@ struct ParticleEventRequestQueueComponent {
 public:
     // member variables
     // NOLINTBEGIN
-    ::ll::TypedStorage<8, 40, ::std::queue<::ParticleEventRequest, ::std::deque<::ParticleEventRequest>>> mRequests;
+    ::std::queue<::ParticleEventRequest, ::std::deque<::ParticleEventRequest>> mRequests;
     // NOLINTEND
 };

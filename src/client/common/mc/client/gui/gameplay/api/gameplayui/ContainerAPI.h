@@ -17,7 +17,12 @@
 #include "mc/deps/shared_types/legacy/LevelSoundEvent.h"
 #include "mc/legacy/ActorUniqueID.h"
 #include "mc/world/containers/ContainerEnumName.h"
+#if defined(LL_PLAT_C)
 #include "mc/world/containers/controllers/ItemCraftType.h"
+#endif
+#if defined(LL_PLAT_A)
+#include "mc/world/inventory/InventoryLeftTabIndex.h"
+#endif
 #include "mc/world/item/ItemInstance.h"
 #include "mc/world/level/BlockPos.h"
 
@@ -28,7 +33,9 @@ class BrewingStandContainerManagerModel;
 class ChestContainerManagerModel;
 class ContainerManagerController;
 class ContainerModel;
+#if defined(LL_PLAT_C)
 class CraftingContainerManagerController;
+#endif
 class CraftingContainerManagerModel;
 class DispenserContainerManagerModel;
 class DropperContainerManagerModel;
@@ -43,6 +50,9 @@ class Trade2ContainerManagerModel;
 namespace GameplayUI { struct BrewingStandInfo; }
 namespace GameplayUI { struct ContainerAction; }
 namespace GameplayUI { struct ContainerInputLegendEntry; }
+#if defined(LL_PLAT_A)
+namespace GameplayUI { struct ContainerInteractionState; }
+#endif
 namespace GameplayUI { struct ContainerInteractionsContext; }
 namespace GameplayUI { struct ContainerItem; }
 namespace GameplayUI { struct FurnaceInfo; }
@@ -58,33 +68,35 @@ class ContainerAPI {
 public:
     // member variables
     // NOLINTBEGIN
-    ::ll::TypedStorage<8, 8, ::LocalPlayer*>                                        mLocalPlayer;
-    ::ll::TypedStorage<8, 64, ::std::function<::ItemRegistryRef()>>                 mGetItemRegistryRef;
-    ::ll::TypedStorage<8, 24, ::Bedrock::NotNullNonOwnerPtr<::GuiData>>             mGuiData;
-    ::ll::TypedStorage<4, 76, ::GameplayUI::ContainerInteractionsHandler>           mInteractionsHandler;
-    ::ll::TypedStorage<8, 128, ::ItemInstance>                                      mSplitMultipleItemTemplate;
-    ::ll::TypedStorage<4, 4, int>                                                   mLastPlaceAllAmount;
-    ::ll::TypedStorage<8, 8, ::std::unique_ptr<::ContainerManagerController>>       mContainerManagerController;
-    ::ll::TypedStorage<8, 16, ::std::weak_ptr<::AnvilContainerManagerModel>>        mAnvilContainerManagerModel;
-    ::ll::TypedStorage<8, 16, ::std::weak_ptr<::BrewingStandContainerManagerModel>> mBrewingStandContainerManagerModel;
-    ::ll::TypedStorage<8, 16, ::std::weak_ptr<::ChestContainerManagerModel>>        mChestContainerManagerModel;
-    ::ll::TypedStorage<8, 16, ::std::weak_ptr<::CraftingContainerManagerModel>>     mCraftingContainerManagerModel;
-    ::ll::TypedStorage<8, 16, ::std::weak_ptr<::FurnaceContainerManagerModel>>      mFurnaceContainerManagerModel;
-    ::ll::TypedStorage<8, 16, ::std::weak_ptr<::GrindstoneContainerManagerModel>>   mGrindstoneContainerManagerModel;
-    ::ll::TypedStorage<8, 16, ::std::weak_ptr<::HopperContainerManagerModel>>       mHopperContainerManagerModel;
-    ::ll::TypedStorage<8, 16, ::std::weak_ptr<::DropperContainerManagerModel>>      mDropperContainerManagerModel;
-    ::ll::TypedStorage<8, 16, ::std::weak_ptr<::DispenserContainerManagerModel>>    mDispenserContainerManagerModel;
-    ::ll::TypedStorage<8, 16, ::std::weak_ptr<::Trade2ContainerManagerModel>>       mTrade2ContainerManagerModel;
-    ::ll::TypedStorage<4, 12, ::BlockPos>                                           mContainerBlockPos;
-    ::ll::TypedStorage<8, 8, ::ActorUniqueID>                                       mUniqueActorId;
-    ::ll::TypedStorage<8, 112, ::GameplayUI::AnvilInfo>                             mAnvilInfo;
-    ::ll::TypedStorage<8, 24, ::std::vector<::GameplayUI::ContainerInputLegendEntry>> mInputLegend;
-    ::ll::TypedStorage<4, 12, ::std::optional<::GameplayUI::ContainerSlot>>           mFocusedContainerSlot;
+    ::LocalPlayer*                                         mLocalPlayer;
+    ::std::function<::ItemRegistryRef()>                   mGetItemRegistryRef;
+    ::Bedrock::NotNullNonOwnerPtr<::GuiData>               mGuiData;
+    ::GameplayUI::ContainerInteractionsHandler             mInteractionsHandler;
+    ::ItemInstance                                         mSplitMultipleItemTemplate;
+    int                                                    mLastPlaceAllAmount;
+    ::std::unique_ptr<::ContainerManagerController>        mContainerManagerController;
+    ::std::weak_ptr<::AnvilContainerManagerModel>          mAnvilContainerManagerModel;
+    ::std::weak_ptr<::BrewingStandContainerManagerModel>   mBrewingStandContainerManagerModel;
+    ::std::weak_ptr<::ChestContainerManagerModel>          mChestContainerManagerModel;
+    ::std::weak_ptr<::CraftingContainerManagerModel>       mCraftingContainerManagerModel;
+    ::std::weak_ptr<::FurnaceContainerManagerModel>        mFurnaceContainerManagerModel;
+    ::std::weak_ptr<::GrindstoneContainerManagerModel>     mGrindstoneContainerManagerModel;
+    ::std::weak_ptr<::HopperContainerManagerModel>         mHopperContainerManagerModel;
+    ::std::weak_ptr<::DropperContainerManagerModel>        mDropperContainerManagerModel;
+    ::std::weak_ptr<::DispenserContainerManagerModel>      mDispenserContainerManagerModel;
+    ::std::weak_ptr<::Trade2ContainerManagerModel>         mTrade2ContainerManagerModel;
+    ::BlockPos                                             mContainerBlockPos;
+    ::ActorUniqueID                                        mUniqueActorId;
+    ::GameplayUI::AnvilInfo                                mAnvilInfo;
+    ::std::vector<::GameplayUI::ContainerInputLegendEntry> mInputLegend;
+    ::std::optional<::GameplayUI::ContainerSlot>           mFocusedContainerSlot;
     // NOLINTEND
 
 public:
     // member functions
     // NOLINTBEGIN
+    MCNAPI ~ContainerAPI();
+
     MCNAPI ::GameplayUI::ContainerItem
     _containerItemFromItemStack(::ItemStackBase const& item, ::GameplayUI::ContainerItemType containerItemType) const;
 
@@ -93,11 +105,17 @@ public:
     MCNAPI ::GameplayUI::ContainerInteractionsContext
     _getInteractionsContext(::ContainerEnumName container, int slot, bool isDoubleClick, bool isShiftClick) const;
 
-    MCNAPI void _playSound(::SharedTypes::Legacy::LevelSoundEvent eventName) const;
+#if defined(LL_PLAT_A)
+    MCNAPI ::std::string _lookupGamepadInputLegend(::OreUI::GamepadButton button) const;
+#endif
 
     MCNAPI void _playSound(::std::string const& soundName) const;
 
+    MCNAPI void _playSound(::SharedTypes::Legacy::LevelSoundEvent eventName) const;
+
+#if defined(LL_PLAT_C)
     MCNAPI void _recipeAutoCraft(::ContainerEnumName collectionName, int collectionIndex, ::ItemCraftType craftType);
+#endif
 
     MCNAPI void _refreshInputLegend();
 
@@ -107,9 +125,15 @@ public:
 
     MCNAPI ::std::shared_ptr<::ContainerModel> _tryGetContainerModel(::ContainerEnumName containerName) const;
 
+#if defined(LL_PLAT_C)
     MCNAPI ::CraftingContainerManagerController* _tryGetCraftingContainerManagerController() const;
+#endif
 
     MCNAPI void _tryUpdateCraftingContainer();
+
+#if defined(LL_PLAT_A)
+    MCNAPI bool canFilterCraftableRecipes() const;
+#endif
 
     MCNAPI void closeContainer();
 
@@ -127,10 +151,18 @@ public:
 
     MCNAPI ::std::optional<::GameplayUI::ContainerColorMode> getContainerColorMode();
 
+#if defined(LL_PLAT_A)
+    MCNAPI ::GameplayUI::ContainerInteractionState const& getContainerInteractionState() const;
+#endif
+
     MCNAPI ::std::optional<::GameplayUI::ContainerItem>
     getContainerItem(::ContainerEnumName containerName, int index) const;
 
     MCNAPI ::std::string getContainerName() const;
+
+#if defined(LL_PLAT_A)
+    MCNAPI ::std::optional<int> getContainerSize(::ContainerEnumName containerName) const;
+#endif
 
     MCNAPI ::std::optional<::GameplayUI::ContainerItem> getFocusedBundle() const;
 
@@ -138,15 +170,41 @@ public:
 
     MCNAPI ::std::optional<::GameplayUI::FurnaceInfo> getFurnaceInfo() const;
 
+#if defined(LL_PLAT_A)
+    MCNAPI ::std::vector<::GameplayUI::ContainerInputLegendEntry> const& getInputLegend() const;
+#endif
+
     MCNAPI ::std::string getRecipeBookSearchString() const;
 
     MCNAPI ::GameplayUI::ContainerItem getSelectedBundleItem() const;
+
+#if defined(LL_PLAT_A)
+    MCNAPI ::GameplayUI::RecipeBookTab getSelectedRecipeBookTab() const;
+
+    MCNAPI ::ContainerEnumName getSelectedRecipeContainer() const;
+#endif
 
     MCNAPI ::GameplayUI::TradeOfferInfo getTradeOfferInfo(int tradeTier, int tradeIndex) const;
 
     MCNAPI ::GameplayUI::TradeOverview getTradeOverview() const;
 
     MCNAPI ::GameplayUI::TradeTierInfo getTradeTierInfo(int tradeTier) const;
+
+#if defined(LL_PLAT_A)
+    MCNAPI void handleBackgroundMouseRelease(::OreUI::MouseButton button);
+
+    MCNAPI void handleBackgroundTouchTap();
+
+    MCNAPI void handleBundleSlotTouchTap(int bundleID, int index);
+
+    MCNAPI void handleFocusedSlotChanged(::ContainerEnumName container, int slot);
+
+    MCNAPI void handleFocusedSlotNone();
+
+    MCNAPI void handleGamepadRelease(::OreUI::GamepadButton button);
+
+    MCNAPI void handlePanelMouseRelease();
+#endif
 
     MCNAPI void handleSlotGamepadDrag(::OreUI::GamepadButton button, ::ContainerEnumName container, int slot);
 
@@ -175,7 +233,17 @@ public:
 
     MCNAPI void handleSlotTouchRelease(::ContainerEnumName container, int slot, bool isDoubleClick);
 
+#if defined(LL_PLAT_A)
+    MCNAPI void handleTouchEnd();
+#endif
+
     MCNAPI bool isRecipeBookAvailable() const;
+
+#if defined(LL_PLAT_A)
+    MCNAPI bool isRecipeBookFiltering() const;
+
+    MCNAPI bool isRecipeBookVisible() const;
+#endif
 
     MCNAPI void onPlayerOpenContainer(
         ::SharedTypes::Legacy::ContainerType containerType,
@@ -195,15 +263,29 @@ public:
 
     MCNAPI void setRecipeBookSearchString(::std::string const& searchText);
 
-    MCNAPI void setRecipeBookVisibility(bool visible);
+#if defined(LL_PLAT_A)
+    MCNAPI void setRecipeBookTab(::InventoryLeftTabIndex tabIndex);
+#endif
 
-    MCNAPI ~ContainerAPI();
+    MCNAPI void setRecipeBookVisibility(bool visible);
+    // NOLINTEND
+
+public:
+    // special member functions without symbols
+    // NOLINTBEGIN
+    ContainerAPI(::std::function<::ItemRegistryRef()>, ::Bedrock::NotNullNonOwnerPtr<::GuiData>);
+    // NOLINTEND
+
+public:
+    // prevent constructor by default
+    // NOLINTBEGIN
+    ContainerAPI();
     // NOLINTEND
 
 public:
     // destructor thunk
     // NOLINTBEGIN
-    MCNAPI void $dtor();
+    MCNAPI void $destructor();
     // NOLINTEND
 };
 

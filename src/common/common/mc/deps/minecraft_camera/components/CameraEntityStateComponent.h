@@ -8,8 +8,8 @@ struct CameraEntityStateComponent {
 public:
     // member variables
     // NOLINTBEGIN
-    ::ll::TypedStorage<1, 1, bool> mIsInWall;
-    ::ll::TypedStorage<1, 1, bool> mIsAlive;
+    bool mIsInWall;
+    bool mIsAlive;
     // NOLINTEND
 };
 

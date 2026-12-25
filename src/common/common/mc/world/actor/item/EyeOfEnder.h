@@ -21,15 +21,11 @@ class EyeOfEnder : public ::Actor {
 public:
     // member variables
     // NOLINTBEGIN
-    ::ll::TypedStorage<4, 12, ::BlockPos> mTarget;
-    ::ll::TypedStorage<1, 1, bool>        mSurviveAfterDeath;
-    ::ll::TypedStorage<4, 4, int>         mLife;
-    ::ll::TypedStorage<4, 12, ::Vec3>     mTargetPos;
+    ::BlockPos mTarget;
+    bool       mSurviveAfterDeath;
+    int        mLife;
+    ::Vec3     mTargetPos;
     // NOLINTEND
-
-public:
-    // prevent constructor by default
-    EyeOfEnder();
 
 public:
     // virtual functions
@@ -41,6 +37,8 @@ public:
     virtual void normalTick() /*override*/;
 
     virtual float getShadowRadius() const /*override*/;
+
+    virtual ~EyeOfEnder() /*override*/ = default;
     // NOLINTEND
 
 public:
@@ -58,9 +56,15 @@ public:
     // NOLINTEND
 
 public:
+    // prevent constructor by default
+    // NOLINTBEGIN
+    EyeOfEnder();
+    // NOLINTEND
+
+public:
     // constructor thunks
     // NOLINTBEGIN
-    MCNAPI void* $ctor(
+    MCNAPI void* $constructor(
         ::ActorDefinitionGroup*            definitions,
         ::ActorDefinitionIdentifier const& definitionName,
         ::EntityContext&                   entityContext
@@ -77,8 +81,6 @@ public:
     MCNAPI void $normalTick();
 
     MCNAPI float $getShadowRadius() const;
-
-
     // NOLINTEND
 
 public:

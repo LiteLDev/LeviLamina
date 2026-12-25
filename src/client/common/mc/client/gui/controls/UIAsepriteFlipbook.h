@@ -9,13 +9,14 @@
 // clang-format off
 class UIAnimationComponent;
 class UIControl;
+class UIResolvedDef;
 // clang-format on
 
 class UIAsepriteFlipbook : public ::UIAnim {
 public:
     // member variables
     // NOLINTBEGIN
-    ::ll::TypedStorage<4, 4, float> mTimeSoFar;
+    float mTimeSoFar;
     // NOLINTEND
 
 public:
@@ -25,11 +26,31 @@ public:
 
     virtual char const* getInitialValueKey() const /*override*/;
 
+#if defined(LL_PLAT_C)
+    virtual bool tick(::UIControl& ownerControl, float deltaTime) /*override*/;
+#endif
+
+#if defined(LL_PLAT_A)
     virtual bool tick(::UIControl& ownerControl, float const deltaTime) /*override*/;
+#endif
 
     virtual void onResourcesLoaded(::UIAnimationComponent& animComponent) /*override*/;
 
     virtual void _reset(::UIControl& ownerControl) /*override*/;
+
+    virtual ~UIAsepriteFlipbook() /*override*/ = default;
+    // NOLINTEND
+
+public:
+    // special member functions without symbols
+    // NOLINTBEGIN
+    explicit UIAsepriteFlipbook(::UIResolvedDef const&);
+    // NOLINTEND
+
+public:
+    // prevent constructor by default
+    // NOLINTBEGIN
+    UIAsepriteFlipbook();
     // NOLINTEND
 
 public:
@@ -39,10 +60,24 @@ public:
 
     MCNAPI char const* $getInitialValueKey() const;
 
+#if defined(LL_PLAT_C)
+    MCNAPI bool $tick(::UIControl& ownerControl, float deltaTime);
+#endif
+
+#if defined(LL_PLAT_A)
     MCNAPI bool $tick(::UIControl& ownerControl, float const deltaTime);
+#endif
 
     MCNAPI void $onResourcesLoaded(::UIAnimationComponent& animComponent);
 
     MCNAPI void $_reset(::UIControl& ownerControl);
+    // NOLINTEND
+
+public:
+    // vftables
+    // NOLINTBEGIN
+#if defined(LL_PLAT_A)
+    MCNAPI static void** $vftable();
+#endif
     // NOLINTEND
 };

@@ -5,7 +5,6 @@
 // auto generated inclusion list
 #include "mc/client/gui/FontHandle.h"
 #include "mc/deps/application/AppPlatformListener.h"
-#include "mc/deps/core/threading/Async.h"
 #include "mc/deps/core/utility/EnableNonOwnerReferences.h"
 #include "mc/deps/core/utility/NonOwnerPointer.h"
 
@@ -14,6 +13,7 @@
 class Font;
 class ResourceLoadManager;
 class ResourceLocation;
+namespace Bedrock::Threading { template <typename T0> class Async; }
 namespace Core { class Path; }
 namespace mce { class TextureGroup; }
 // clang-format on
@@ -26,40 +26,36 @@ public:
 public:
     // member variables
     // NOLINTBEGIN
-    ::ll::TypedStorage<1, 1, bool>                                                       mIsInitialized;
-    ::ll::TypedStorage<8, 24, ::std::vector<::gsl::not_null<::std::shared_ptr<::Font>>>> mLoadedFonts;
-    ::ll::TypedStorage<8, 64, ::std::unordered_map<::std::string, uint64>>               mFontNameToIdentifier;
-    ::ll::TypedStorage<8, 8, uint64>                                                     mDefaultFontId;
-    ::ll::TypedStorage<8, 8, uint64>                                                     mRuneFontId;
-    ::ll::TypedStorage<8, 8, uint64>                                                     mUnicodeFontId;
-    ::ll::TypedStorage<8, 8, uint64>                                                     mSmoothFontLatinFontId;
-    ::ll::TypedStorage<8, 8, uint64>        mSmoothFontWithHangulFallbackFontId;
-    ::ll::TypedStorage<8, 8, uint64>        mUIFontId;
-    ::ll::TypedStorage<8, 8, uint64>        mSmoothSmallFontID;
-    ::ll::TypedStorage<8, 80, ::FontHandle> mFontHandle;
-    ::ll::TypedStorage<8, 80, ::FontHandle> mRuneFontHandle;
-    ::ll::TypedStorage<8, 80, ::FontHandle> mUnicodeFontHandle;
-    ::ll::TypedStorage<8, 80, ::FontHandle> mSmoothFontLatinHandle;
-    ::ll::TypedStorage<8, 80, ::FontHandle> mUIFontHandle;
-    ::ll::TypedStorage<8, 64, ::std::unordered_map<uint64, ::std::shared_ptr<::Font>>> mOriginalMinecraftFonts;
-    ::ll::TypedStorage<8, 64, ::std::unordered_map<uint64, ::std::shared_ptr<::Font>>> mOverriddenFonts;
-    ::ll::TypedStorage<8, 24, ::std::vector<::Bedrock::Threading::Async<void>>>        mFontLoadingTaskTrackers;
-    ::ll::TypedStorage<8, 16, ::std::shared_ptr<::mce::TextureGroup>>                  mFontTextureGroup;
-    ::ll::TypedStorage<8, 32, ::std::string>                                           mLanguageCode;
-    ::ll::TypedStorage<8, 24, ::Bedrock::NotNullNonOwnerPtr<::ResourceLoadManager>>    mResourceLoadManager;
-    ::ll::TypedStorage<1, 1, bool>                                                     mIsOnLowMemoryDevice;
-    ::ll::TypedStorage<1, 1, bool>                                                     mHasLoggedFontLoadFailure;
-    ::ll::TypedStorage<1, 1, bool> mHasLoggedMissingSmoothFontWithHangulFallback;
+    bool                                                      mIsInitialized;
+    ::std::vector<::gsl::not_null<::std::shared_ptr<::Font>>> mLoadedFonts;
+    ::std::unordered_map<::std::string, uint64>               mFontNameToIdentifier;
+    uint64                                                    mDefaultFontId;
+    uint64                                                    mRuneFontId;
+    uint64                                                    mUnicodeFontId;
+    uint64                                                    mSmoothFontLatinFontId;
+    uint64                                                    mSmoothFontWithHangulFallbackFontId;
+    uint64                                                    mUIFontId;
+    uint64                                                    mSmoothSmallFontID;
+    ::FontHandle                                              mFontHandle;
+    ::FontHandle                                              mRuneFontHandle;
+    ::FontHandle                                              mUnicodeFontHandle;
+    ::FontHandle                                              mSmoothFontLatinHandle;
+    ::FontHandle                                              mUIFontHandle;
+    ::std::unordered_map<uint64, ::std::shared_ptr<::Font>>   mOriginalMinecraftFonts;
+    ::std::unordered_map<uint64, ::std::shared_ptr<::Font>>   mOverriddenFonts;
+    ::std::vector<::Bedrock::Threading::Async<void>>          mFontLoadingTaskTrackers;
+    ::std::shared_ptr<::mce::TextureGroup>                    mFontTextureGroup;
+    ::std::string                                             mLanguageCode;
+    ::Bedrock::NotNullNonOwnerPtr<::ResourceLoadManager>      mResourceLoadManager;
+    bool                                                      mIsOnLowMemoryDevice;
+    bool                                                      mHasLoggedFontLoadFailure;
+    bool                                                      mHasLoggedMissingSmoothFontWithHangulFallback;
     // NOLINTEND
-
-public:
-    // prevent constructor by default
-    FontRepository();
 
 public:
     // virtual functions
     // NOLINTBEGIN
-    virtual ~FontRepository() /*override*/ = default;
+    virtual ~FontRepository() /*override*/;
 
     virtual void onAppSuspended() /*override*/;
 
@@ -85,26 +81,66 @@ public:
         ::std::weak_ptr<::mce::TextureGroup> textureGroupWeakPtr
     );
 
-    MCNAPI void _setDefaultFont(::std::string const& fontName, uint64 const fontId, ::std::shared_ptr<::Font> font);
+#if defined(LL_PLAT_C)
+    MCNAPI void _setDefaultFont(::std::string const& fontName, uint64 fontId, ::std::shared_ptr<::Font> font);
+#endif
 
+#if defined(LL_PLAT_A)
+    MCNAPI void _setDefaultFont(::std::string const& fontName, uint64 const fontId, ::std::shared_ptr<::Font> font);
+#endif
+
+#if defined(LL_PLAT_C)
+    MCNAPI void _setFontIfOverride(uint64 fontId, ::std::shared_ptr<::Font> font);
+#endif
+
+#if defined(LL_PLAT_A)
     MCNAPI void _setFontIfOverride(uint64 const fontId, ::std::shared_ptr<::Font> font);
+#endif
 
     MCNAPI void
     _setMinecraftSmoothFontStyle(float guiScale, ::std::string const& languageCode, bool supportsCjkSmoothFont);
 
     MCNAPI uint64 addPreloadedFont(::std::string const& fontName, ::gsl::not_null<::std::shared_ptr<::Font>> font);
 
-    MCAPI ::FontHandle getFontFromFontType(::std::string const& fontType) const;
+#if defined(LL_PLAT_A)
+    MCNAPI void clearStringCache();
 
+    MCNAPI ::Font& getFont(uint64 fontId);
+#endif
+
+    LL_PLATVAL_SC(MCNAPI, MCAPI)::FontHandle getFontFromFontType(::std::string const& fontType) const;
+
+#if defined(LL_PLAT_A)
+    MCNAPI ::Bedrock::NotNullNonOwnerPtr<::FontHandle const> getFontHandle() const;
+#endif
+
+#if defined(LL_PLAT_C)
+    MCNAPI ::FontHandle getFontHandle(uint64 fontId);
+#endif
+
+#if defined(LL_PLAT_A)
     MCNAPI ::FontHandle getFontHandle(uint64 const fontId);
+#endif
 
     MCNAPI uint64 getFontIdentifier(::std::string const& fontName);
 
     MCNAPI ::std::vector<::ResourceLocation> getReloadFontTextures() const;
 
+#if defined(LL_PLAT_A)
+    MCNAPI ::Bedrock::NotNullNonOwnerPtr<::FontHandle const> getRuneFontHandle() const;
+
+    MCNAPI ::Bedrock::NotNullNonOwnerPtr<::FontHandle const> getUnicodeFontHandle() const;
+#endif
+
     MCNAPI bool haveDefaultFontsLoaded();
 
     MCNAPI void initDefaultFontHandles();
+
+#if defined(LL_PLAT_A)
+    MCNAPI bool isFontIdInRepository(uint64 const fontId);
+
+    MCNAPI bool isReloadingTextures();
+#endif
 
     MCNAPI bool isRepositoryInitialized();
 
@@ -116,21 +152,43 @@ public:
 
     MCNAPI void reloadFontTextures(bool blockingLoad);
 
+#if defined(LL_PLAT_A)
+    MCNAPI void resetPerFontData();
+
+    MCNAPI void setMinecraftSmoothFontStyle(float guiScale, ::std::string const& languageCode);
+#endif
+
+#if defined(LL_PLAT_C)
     MCNAPI void setMinecraftUIFontStyle(::std::string const& languageCode);
+#endif
 
     MCNAPI void setUseFontOverrides(bool useOverrides);
     // NOLINTEND
 
 public:
+    // prevent constructor by default
+    // NOLINTBEGIN
+    FontRepository();
+    // NOLINTEND
+
+public:
     // static variables
     // NOLINTBEGIN
-    MCAPI static uint64& INVALID_FONT();
+    LL_PLATVAL_SC(MCNAPI, MCAPI) static uint64& INVALID_FONT();
     // NOLINTEND
 
 public:
     // constructor thunks
     // NOLINTBEGIN
-    MCNAPI void* $ctor(::Bedrock::NotNullNonOwnerPtr<::ResourceLoadManager> manager, bool isOnLowMemoryDevice);
+    MCNAPI void* $constructor(::Bedrock::NotNullNonOwnerPtr<::ResourceLoadManager> manager, bool isOnLowMemoryDevice);
+    // NOLINTEND
+
+public:
+    // destructor thunk
+    // NOLINTBEGIN
+#if defined(LL_PLAT_A)
+    MCNAPI void $destructor();
+#endif
     // NOLINTEND
 
 public:
@@ -139,5 +197,15 @@ public:
     MCNAPI void $onAppSuspended();
 
     MCNAPI void $onDeviceLost();
+    // NOLINTEND
+
+public:
+    // vftables
+    // NOLINTBEGIN
+#if defined(LL_PLAT_A)
+    MCNAPI static void** $vftable();
+
+    MCNAPI static void** $vftableForEnableNonOwnerReferences();
+#endif
     // NOLINTEND
 };

@@ -2,12 +2,10 @@
 
 #include "mc/_HeaderOutputPredefine.h"
 
-// auto generated inclusion list
-#include "mc/deps/core/file/PathBuffer.h"
-
 // auto generated forward declare list
 // clang-format off
 namespace Core { class Path; }
+namespace Core { template <typename T0> class PathBuffer; }
 // clang-format on
 
 namespace Bedrock {

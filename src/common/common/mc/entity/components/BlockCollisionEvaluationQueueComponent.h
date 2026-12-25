@@ -14,20 +14,23 @@ public:
     public:
         // member variables
         // NOLINTBEGIN
-        ::ll::UntypedStorage<4, 12> mUnk683b92;
-        ::ll::UntypedStorage<4, 4>  mUnk4793ea;
+        ::ll::UntypedStorage<4, 12> mUnk5a5797;
+        ::ll::UntypedStorage<4, 4>  mUnk3da007;
         // NOLINTEND
 
     public:
         // prevent constructor by default
+        // NOLINTBEGIN
+#if !defined(LL_PLAT_A)
         Data& operator=(Data const&);
-        Data(Data const&);
         Data();
+#endif
+        // NOLINTEND
     };
 
 public:
     // member variables
     // NOLINTBEGIN
-    ::ll::TypedStorage<8, 24, ::std::vector<::BlockCollisionEvaluationQueueComponent::Data>> mToEvaluate;
+    ::std::vector<::BlockCollisionEvaluationQueueComponent::Data> mToEvaluate;
     // NOLINTEND
 };

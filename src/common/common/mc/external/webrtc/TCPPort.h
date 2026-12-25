@@ -14,6 +14,9 @@ namespace webrtc { class AsyncListenSocket; }
 namespace webrtc { class AsyncPacketSocket; }
 namespace webrtc { class Candidate; }
 namespace webrtc { class Connection; }
+#if defined(LL_PLAT_A)
+namespace webrtc { class ReceivedIpPacket; }
+#endif
 namespace webrtc { class SocketAddress; }
 namespace webrtc { struct AsyncSocketPacketOptions; }
 namespace webrtc { struct SentPacketInfo; }
@@ -33,49 +36,51 @@ public:
     public:
         // member variables
         // NOLINTBEGIN
-        ::ll::UntypedStorage<8, 80> mUnk46fed4;
-        ::ll::UntypedStorage<8, 8>  mUnkc345b2;
+        ::ll::UntypedStorage<8, LL_PLATVAL_CA(80, 72)> mUnkdb1392;
+        ::ll::UntypedStorage<8, 8>                     mUnk964f04;
         // NOLINTEND
-
-    public:
-        // prevent constructor by default
-        Incoming& operator=(Incoming const&);
-        Incoming(Incoming const&);
-        Incoming();
 
     public:
         // member functions
         // NOLINTBEGIN
+#if !defined(LL_PLAT_A)
         MCNAPI ~Incoming();
+#endif
+        // NOLINTEND
+
+    public:
+        // prevent constructor by default
+        // NOLINTBEGIN
+#if !defined(LL_PLAT_A)
+        Incoming& operator=(Incoming const&);
+        Incoming();
+        Incoming(Incoming const&);
+#endif
         // NOLINTEND
 
     public:
         // destructor thunk
         // NOLINTBEGIN
-        MCNAPI void $dtor();
+#if !defined(LL_PLAT_A)
+        MCNAPI void $destructor();
+#endif
         // NOLINTEND
     };
 
 public:
     // member variables
     // NOLINTBEGIN
-    ::ll::UntypedStorage<1, 1>  mUnkf9ba3b;
-    ::ll::UntypedStorage<8, 8>  mUnke1896a;
-    ::ll::UntypedStorage<8, 32> mUnk3bad36;
-    ::ll::UntypedStorage<4, 4>  mUnk8c961f;
-    ::ll::UntypedStorage<8, 16> mUnk7b2cd3;
+    ::ll::UntypedStorage<1, 1>                     mUnkf9ba3b;
+    ::ll::UntypedStorage<8, 8>                     mUnk6d5a7f;
+    ::ll::UntypedStorage<8, LL_PLATVAL_CA(32, 24)> mUnk368c72;
+    ::ll::UntypedStorage<4, 4>                     mUnk2b319f;
+    ::ll::UntypedStorage<8, LL_PLATVAL_CA(16, 24)> mUnkd81933;
     // NOLINTEND
-
-public:
-    // prevent constructor by default
-    TCPPort& operator=(TCPPort const&);
-    TCPPort(TCPPort const&);
-    TCPPort();
 
 public:
     // virtual functions
     // NOLINTBEGIN
-    virtual ~TCPPort() /*override*/ = default;
+    virtual ~TCPPort() /*override*/;
 
     virtual ::webrtc::Connection*
     CreateConnection(::webrtc::Candidate const& address, ::webrtc::PortInterface::CandidateOrigin origin) /*override*/;
@@ -107,22 +112,42 @@ public:
 public:
     // member functions
     // NOLINTBEGIN
+    MCNAPI TCPPort(::webrtc::Port::PortParametersRef const& args, ushort min_port, ushort max_port, bool allow_listen);
+
     MCNAPI ::webrtc::AsyncPacketSocket* GetIncoming(::webrtc::SocketAddress const& addr, bool remove);
 
     MCNAPI void OnNewConnection(::webrtc::AsyncListenSocket* socket, ::webrtc::AsyncPacketSocket* new_socket);
 
+#if defined(LL_PLAT_A)
+    MCNAPI void OnReadPacket(::webrtc::AsyncPacketSocket* socket, ::webrtc::ReceivedIpPacket const& packet);
+#endif
+
     MCNAPI void OnReadyToSend(::webrtc::AsyncPacketSocket* socket);
 
-    MCNAPI TCPPort(::webrtc::Port::PortParametersRef const& args, ushort min_port, ushort max_port, bool allow_listen);
-
     MCNAPI void TryCreateServerSocket();
+    // NOLINTEND
+
+public:
+    // prevent constructor by default
+    // NOLINTBEGIN
+    TCPPort& operator=(TCPPort const&);
+    TCPPort();
+    TCPPort(TCPPort const&);
     // NOLINTEND
 
 public:
     // constructor thunks
     // NOLINTBEGIN
     MCNAPI void*
-    $ctor(::webrtc::Port::PortParametersRef const& args, ushort min_port, ushort max_port, bool allow_listen);
+    $constructor(::webrtc::Port::PortParametersRef const& args, ushort min_port, ushort max_port, bool allow_listen);
+    // NOLINTEND
+
+public:
+    // destructor thunk
+    // NOLINTBEGIN
+#if defined(LL_PLAT_A)
+    MCNAPI void $destructor();
+#endif
     // NOLINTEND
 
 public:
@@ -152,16 +177,20 @@ public:
     );
 
     MCNAPI void $OnSentPacket(::webrtc::AsyncPacketSocket* socket, ::webrtc::SentPacketInfo const& sent_packet);
-
-
     // NOLINTEND
 
 public:
     // vftables
     // NOLINTBEGIN
-    MCNAPI static void** $vftableForPortInterface();
+    MCNAPI static void** $vftableForhas_slots();
 
-    MCNAPI static void** $vftableForHasSlots();
+#if !defined(LL_PLAT_A)
+    MCNAPI static void** $vftableForPortInterface();
+#endif
+
+#if defined(LL_PLAT_A)
+    MCNAPI static void** $vftable();
+#endif
     // NOLINTEND
 };
 

@@ -16,7 +16,7 @@ struct PrecipitationInteractionsComponent {
 public:
     // member variables
     // NOLINTBEGIN
-    ::ll::TypedStorage<1, 1, ::SharedTypes::v1_26_20::PrecipitationBehavior> mBehavior;
+    ::SharedTypes::v1_26_20::PrecipitationBehavior mBehavior;
     // NOLINTEND
 
 public:
@@ -28,9 +28,11 @@ public:
 public:
     // static variables
     // NOLINTBEGIN
-    MCNAPI static ::std::string_view const& NameId();
+    LL_PLATVAL_CA(MCAPI, MCNAPI) static ::std::string_view const& NameId();
 
+#if !defined(LL_PLAT_A)
     MCNAPI static ::std::string_view const& PrecipitationBehaviorId();
+#endif
     // NOLINTEND
 };
 

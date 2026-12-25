@@ -11,7 +11,7 @@ struct SkinImages {
 public:
     // member variables
     // NOLINTBEGIN
-    ::ll::TypedStorage<8, 8, ::mce::Image const*> mSkinImage;
-    ::ll::TypedStorage<8, 8, ::mce::Image const*> mCapeImage;
+    ::mce::Image const* mSkinImage;
+    ::mce::Image const* mCapeImage;
     // NOLINTEND
 };

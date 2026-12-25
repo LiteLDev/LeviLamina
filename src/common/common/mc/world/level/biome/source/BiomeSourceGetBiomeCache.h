@@ -15,7 +15,7 @@ struct BiomeSourceGetBiomeCache {
 public:
     // member variables
     // NOLINTBEGIN
-    ::ll::TypedStorage<8, 64, ::std::unordered_map<::BlockPos, ::Biome const*>> mMap;
-    ::ll::TypedStorage<8, 24, ::SpinLockImpl>                                   mLock;
+    ::std::unordered_map<::BlockPos, ::Biome const*> mMap;
+    ::SpinLockImpl                                   mLock;
     // NOLINTEND
 };

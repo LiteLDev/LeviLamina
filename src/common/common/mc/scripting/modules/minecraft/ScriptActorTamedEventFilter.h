@@ -21,16 +21,16 @@ public:
 public:
     // member variables
     // NOLINTBEGIN
-    ::ll::TypedStorage<8, 432, ::std::optional<::ScriptModuleMinecraft::ScriptActorFilter>> mActorFilter;
-    ::ll::TypedStorage<8, 432, ::std::optional<::ScriptModuleMinecraft::ScriptActorFilter>> mTamingActorFilter;
+    ::std::optional<::ScriptModuleMinecraft::ScriptActorFilter> mActorFilter;
+    ::std::optional<::ScriptModuleMinecraft::ScriptActorFilter> mTamingActorFilter;
     // NOLINTEND
 
 public:
     // member functions
     // NOLINTBEGIN
-    MCNAPI bool shouldAllow(::ScriptModuleMinecraft::EventFilters::ScriptActorTamedEventFilterData const& data) const;
-
     MCNAPI ~ScriptActorTamedEventFilter();
+
+    MCNAPI bool shouldAllow(::ScriptModuleMinecraft::EventFilters::ScriptActorTamedEventFilterData const& data) const;
     // NOLINTEND
 
 public:
@@ -42,7 +42,7 @@ public:
 public:
     // destructor thunk
     // NOLINTBEGIN
-    MCNAPI void $dtor();
+    MCNAPI void $destructor();
     // NOLINTEND
 };
 

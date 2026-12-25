@@ -18,6 +18,10 @@ struct GameRefs<EntityContext const>;
 class EntityId;
 template <>
 struct GameRefs<EntityId>;
+template <>
+struct GameRefs<EntityId const>;
 class IFeature;
 template <>
 struct GameRefs<IFeature>;
+template <>
+struct GameRefs<IFeature const>;

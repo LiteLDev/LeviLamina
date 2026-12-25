@@ -8,24 +8,18 @@
 // auto generated forward declare list
 // clang-format off
 class ItemStack;
+namespace Json { class Value; }
 struct FilterContext;
 struct FilterInputs;
-namespace Json { class Value; }
 // clang-format on
 
 class ActorHasEquipmentTest : public ::FilterTest {
 public:
     // member variables
     // NOLINTBEGIN
-    ::ll::UntypedStorage<8, 16> mUnkc85f7c;
-    ::ll::UntypedStorage<4, 4>  mUnk32c4a4;
+    ::ll::UntypedStorage<8, 16> mUnk3ea50e;
+    ::ll::UntypedStorage<4, 4>  mUnkde9d1a;
     // NOLINTEND
-
-public:
-    // prevent constructor by default
-    ActorHasEquipmentTest& operator=(ActorHasEquipmentTest const&);
-    ActorHasEquipmentTest(ActorHasEquipmentTest const&);
-    ActorHasEquipmentTest();
 
 public:
     // virtual functions
@@ -45,6 +39,24 @@ public:
     virtual ::Json::Value _serializeDomain() const /*override*/;
 
     virtual bool _isExpectedItem(::std::vector<::ItemStack const*> const& itemList) const;
+
+    virtual ~ActorHasEquipmentTest() /*override*/ = default;
+    // NOLINTEND
+
+public:
+    // prevent constructor by default
+    // NOLINTBEGIN
+    ActorHasEquipmentTest& operator=(ActorHasEquipmentTest const&);
+    ActorHasEquipmentTest();
+    ActorHasEquipmentTest(ActorHasEquipmentTest const&);
+    // NOLINTEND
+
+public:
+    // destructor thunk
+    // NOLINTBEGIN
+#if defined(LL_PLAT_A)
+    MCNAPI void $destructor();
+#endif
     // NOLINTEND
 
 public:
@@ -65,7 +77,13 @@ public:
     MCNAPI ::Json::Value $_serializeDomain() const;
 
     MCNAPI bool $_isExpectedItem(::std::vector<::ItemStack const*> const& itemList) const;
+    // NOLINTEND
 
-
+public:
+    // vftables
+    // NOLINTBEGIN
+#if defined(LL_PLAT_A)
+    MCNAPI static void** $vftable();
+#endif
     // NOLINTEND
 };

@@ -11,6 +11,7 @@ namespace PackCommand { struct RepositoriesOptions; }
 // clang-format on
 
 namespace PackCommand {
+
 // functions
 // NOLINTBEGIN
 MCNAPI ::std::unique_ptr<::PackCommand::IPackCommandPipeline> createPackCommandPipeline(

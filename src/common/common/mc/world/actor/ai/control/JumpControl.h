@@ -17,7 +17,7 @@ class JumpControl : public ::Control {
 public:
     // virtual functions
     // NOLINTBEGIN
-    virtual ~JumpControl() /*override*/ = default;
+    virtual ~JumpControl() /*override*/;
 
     virtual void
     initializeInternal(::Mob& mob, ::SharedTypes::v1_26_40::JumpControlComponentDefinition const* description);
@@ -35,6 +35,38 @@ public:
     virtual void setJumpType(::JumpControlComponent& parent, ::JumpType type);
 
     virtual void resetSpeedModifier(::JumpControlComponent const& parent, ::Mob& mob);
+    // NOLINTEND
+
+public:
+    // member functions
+    // NOLINTBEGIN
+#if defined(LL_PLAT_A)
+    MCNAPI JumpControl();
+#endif
+    // NOLINTEND
+
+public:
+    // special member functions without symbols
+    // NOLINTBEGIN
+#if !defined(LL_PLAT_A)
+    JumpControl() = default;
+#endif
+    // NOLINTEND
+
+public:
+    // constructor thunks
+    // NOLINTBEGIN
+#if defined(LL_PLAT_A)
+    MCNAPI void* $constructor();
+#endif
+    // NOLINTEND
+
+public:
+    // destructor thunk
+    // NOLINTBEGIN
+#if defined(LL_PLAT_A)
+    MCNAPI void $destructor();
+#endif
     // NOLINTEND
 
 public:
@@ -56,8 +88,6 @@ public:
     MCNAPI void $setJumpType(::JumpControlComponent& parent, ::JumpType type);
 
     MCNAPI void $resetSpeedModifier(::JumpControlComponent const& parent, ::Mob& mob);
-
-
     // NOLINTEND
 
 public:

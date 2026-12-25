@@ -11,44 +11,49 @@ struct OptionData {
 public:
     // member variables
     // NOLINTBEGIN
-    ::ll::TypedStorage<4, 4, int> value;
-    ::ll::
-        TypedStorage<8, 72, ::std::variant<::std::string, ::std::function<::std::string()>, ::Settings::LocStringData>>
-            label;
-    ::ll::TypedStorage<
-        8,
-        80,
-        ::std::optional<::std::variant<::std::string, ::std::function<::std::string()>, ::Settings::LocStringData>>>
-                                   description;
-    ::ll::TypedStorage<1, 1, bool> disabled;
+    int                                                                                        value;
+    ::std::variant<::std::string, ::std::function<::std::string()>, ::Settings::LocStringData> label;
+    ::std::optional<::std::variant<::std::string, ::std::function<::std::string()>, ::Settings::LocStringData>>
+         description;
+    bool disabled;
     // NOLINTEND
-
-public:
-    // prevent constructor by default
-    OptionData& operator=(OptionData const&);
-    OptionData(OptionData const&);
-    OptionData();
 
 public:
     // member functions
     // NOLINTBEGIN
-    MCNAPI OptionData(::Settings::OptionData&&);
+#if defined(LL_PLAT_C)
+    MCAPI OptionData(::Settings::OptionData&&);
+#endif
 
+    LL_PLATVAL_SC(MCNAPI, MCAPI) ~OptionData();
+
+#if defined(LL_PLAT_C)
     MCNAPI ::Settings::OptionData& operator=(::Settings::OptionData&&);
+#endif
+    // NOLINTEND
 
-    MCNAPI ~OptionData();
+public:
+    // prevent constructor by default
+    // NOLINTBEGIN
+#if defined(LL_PLAT_C)
+    OptionData& operator=(OptionData const&);
+    OptionData();
+    OptionData(OptionData const&);
+#endif
     // NOLINTEND
 
 public:
     // constructor thunks
     // NOLINTBEGIN
-    MCNAPI void* $ctor(::Settings::OptionData&&);
+#if defined(LL_PLAT_C)
+    MCAPI void* $constructor(::Settings::OptionData&&);
+#endif
     // NOLINTEND
 
 public:
     // destructor thunk
     // NOLINTBEGIN
-    MCNAPI void $dtor();
+    LL_PLATVAL_SC(MCNAPI, MCAPI) void $destructor();
     // NOLINTEND
 };
 

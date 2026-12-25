@@ -28,6 +28,8 @@ public:
     virtual bool isOwnedByTickingThread(::LevelChunk const& levelChunk) const /*override*/;
 
     virtual void onTickingStopped(::LevelChunk& levelChunk) /*override*/;
+
+    virtual ~LevelChunkEventManagerProxy() /*override*/ = default;
     // NOLINTEND
 
 public:
@@ -35,7 +37,7 @@ public:
     // NOLINTBEGIN
     MCNAPI bool $isReadOnly(::LevelChunk const& levelChunk) const;
 
-    MCAPI bool $setOnChunkLoadedCalled(::LevelChunk& levelChunk);
+    LL_PLATVAL_CA(MCAPI, MCNAPI) bool $setOnChunkLoadedCalled(::LevelChunk& levelChunk);
 
     MCNAPI void $onTickingStarted(::LevelChunk& levelChunk);
 
@@ -46,7 +48,13 @@ public:
     MCNAPI bool $isOwnedByTickingThread(::LevelChunk const& levelChunk) const;
 
     MCNAPI void $onTickingStopped(::LevelChunk& levelChunk);
+    // NOLINTEND
 
-
+public:
+    // vftables
+    // NOLINTBEGIN
+#if defined(LL_PLAT_A)
+    MCNAPI static void** $vftable();
+#endif
     // NOLINTEND
 };

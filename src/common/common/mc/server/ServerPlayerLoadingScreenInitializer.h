@@ -8,6 +8,7 @@ class EntityContext;
 // clang-format on
 
 namespace ServerPlayerLoadingScreenInitializer {
+
 // functions
 // NOLINTBEGIN
 MCNAPI void initializeWithActiveLoadingScreen(::EntityContext& entity);

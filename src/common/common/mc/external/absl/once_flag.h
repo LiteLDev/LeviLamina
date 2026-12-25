@@ -4,18 +4,22 @@
 
 namespace absl {
 
-class once_flag {
+class once_flag : public ::ll::IndirectReturn<once_flag> {
 public:
     // member variables
     // NOLINTBEGIN
-    ::ll::UntypedStorage<4, 4> mUnk314751;
+    ::ll::UntypedStorage<4, 4> mUnkadb8d0;
     // NOLINTEND
 
 public:
-    // prevent constructor by default
-    once_flag& operator=(once_flag const&);
-    once_flag(once_flag const&);
-    once_flag();
+    // special member functions without symbols
+    // NOLINTBEGIN
+    once_flag() = default;
+
+    once_flag(::absl::once_flag const&) = default;
+
+    ::absl::once_flag& operator=(::absl::once_flag const&) = default;
+    // NOLINTEND
 };
 
 } // namespace absl

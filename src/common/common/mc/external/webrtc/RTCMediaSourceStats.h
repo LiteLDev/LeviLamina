@@ -17,14 +17,9 @@ class RTCMediaSourceStats : public ::webrtc::RTCStats {
 public:
     // member variables
     // NOLINTBEGIN
-    ::ll::UntypedStorage<8, 40> mUnkefc653;
-    ::ll::UntypedStorage<8, 40> mUnk21585f;
+    ::ll::UntypedStorage<8, LL_PLATVAL_CA(40, 32)> mUnkb12a83;
+    ::ll::UntypedStorage<8, LL_PLATVAL_CA(40, 32)> mUnkb818a7;
     // NOLINTEND
-
-public:
-    // prevent constructor by default
-    RTCMediaSourceStats& operator=(RTCMediaSourceStats const&);
-    RTCMediaSourceStats();
 
 public:
     // virtual functions
@@ -35,15 +30,22 @@ public:
 
     virtual char const* type() const /*override*/;
 
-    virtual ~RTCMediaSourceStats() /*override*/ = default;
+    virtual ~RTCMediaSourceStats() /*override*/;
     // NOLINTEND
 
 public:
     // member functions
     // NOLINTBEGIN
-    MCNAPI RTCMediaSourceStats(::webrtc::RTCMediaSourceStats const&);
-
     MCNAPI RTCMediaSourceStats(::std::string id, ::webrtc::Timestamp timestamp);
+
+    MCNAPI RTCMediaSourceStats(::webrtc::RTCMediaSourceStats const&);
+    // NOLINTEND
+
+public:
+    // prevent constructor by default
+    // NOLINTBEGIN
+    RTCMediaSourceStats& operator=(RTCMediaSourceStats const&);
+    RTCMediaSourceStats();
     // NOLINTEND
 
 public:
@@ -55,9 +57,17 @@ public:
 public:
     // constructor thunks
     // NOLINTBEGIN
-    MCNAPI void* $ctor(::webrtc::RTCMediaSourceStats const&);
+    MCNAPI void* $constructor(::std::string id, ::webrtc::Timestamp timestamp);
 
-    MCNAPI void* $ctor(::std::string id, ::webrtc::Timestamp timestamp);
+    MCNAPI void* $constructor(::webrtc::RTCMediaSourceStats const&);
+    // NOLINTEND
+
+public:
+    // destructor thunk
+    // NOLINTBEGIN
+#if defined(LL_PLAT_A)
+    MCNAPI void $destructor();
+#endif
     // NOLINTEND
 
 public:
@@ -68,8 +78,6 @@ public:
     MCNAPI ::std::unique_ptr<::webrtc::RTCStats> $copy() const;
 
     MCNAPI char const* $type() const;
-
-
     // NOLINTEND
 
 public:

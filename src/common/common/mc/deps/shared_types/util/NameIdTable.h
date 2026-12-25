@@ -12,18 +12,32 @@ namespace SharedTypes::Util {
 struct NameIdTable {
 public:
     // NameIdTable inner types define
+#if !defined(LL_PLAT_A)
     using IdType = int;
+#endif
 
 public:
     // member variables
     // NOLINTBEGIN
-    ::ll::TypedStorage<8, 64, ::std::unordered_map<::std::string, int>> mEntries;
+    ::std::unordered_map<::std::string, int> mEntries;
+    // NOLINTEND
+
+public:
+    // member functions
+    // NOLINTBEGIN
+    MCNAPI ~NameIdTable();
     // NOLINTEND
 
 public:
     // static functions
     // NOLINTBEGIN
     MCNAPI static void bindType(::cereal::ReflectionCtx& ctx);
+    // NOLINTEND
+
+public:
+    // destructor thunk
+    // NOLINTBEGIN
+    MCNAPI void $destructor();
     // NOLINTEND
 };
 

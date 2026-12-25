@@ -3,31 +3,35 @@
 #include "mc/_HeaderOutputPredefine.h"
 
 // auto generated inclusion list
+#if !defined(LL_PLAT_S)
 #include "mc/certificates/identity/edu/Role.h"
 #include "mc/deps/core/utility/NonOwnerPointer.h"
 #include "mc/deps/input/InputMode.h"
+#endif
 #include "mc/network/BaseConnectionRequest.h"
 #include "mc/network/EditorConnectionJoinIntent.h"
-#include "mc/platform/Result.h"
 
 // auto generated forward declare list
 // clang-format off
+#if !defined(LL_PLAT_S)
 class AppPlatform;
+#endif
 class ILevel;
 class WebToken;
+namespace Bedrock { template <typename T0, typename T1> class Result; }
+namespace Json { class Value; }
+#if !defined(LL_PLAT_S)
+namespace Social { struct Nonce; }
 struct ConnectionAuthInfo;
 struct ConnectionSkinInfo;
+#endif
 struct PlayerPartyInfo;
+#if !defined(LL_PLAT_S)
 struct SyncedClientOptionsComponent;
-namespace Json { class Value; }
-namespace Social { struct Nonce; }
+#endif
 // clang-format on
 
 class ConnectionRequest : public ::BaseConnectionRequest {
-public:
-    // prevent constructor by default
-    ConnectionRequest();
-
 public:
     // virtual functions
     // NOLINTBEGIN
@@ -39,13 +43,17 @@ public:
 public:
     // member functions
     // NOLINTBEGIN
-    MCNAPI ConnectionRequest(::std::optional<::WebToken> rawToken, ::Json::Value const& authentication);
+#if defined(LL_PLAT_A)
+    MCNAPI ConnectionRequest(::ConnectionRequest const& other);
+#endif
+
+    LL_PLATVAL_CA(MCAPI, MCNAPI) ConnectionRequest(::std::optional<::WebToken> rawToken, ::Json::Value const& authentication);
 
     MCNAPI bool clientIsEditorCapable() const;
 
     MCNAPI ::EditorConnectionJoinIntent getClientEditorConnectionIntent() const;
 
-    MCAPI ::std::string getDeviceModel() const;
+    LL_PLATVAL_CA(MCAPI, MCNAPI)::std::string getDeviceModel() const;
 
     MCNAPI ::std::string getEduJoinerToHostNonce() const;
 
@@ -62,9 +70,24 @@ public:
     // NOLINTEND
 
 public:
+    // special member functions without symbols
+    // NOLINTBEGIN
+#if !defined(LL_PLAT_A)
+    ConnectionRequest(::ConnectionRequest const& other) = default;
+#endif
+    // NOLINTEND
+
+public:
+    // prevent constructor by default
+    // NOLINTBEGIN
+    ConnectionRequest& operator=(ConnectionRequest const&);
+    ConnectionRequest();
+    // NOLINTEND
+
+public:
     // static functions
     // NOLINTBEGIN
-#ifdef LL_PLAT_C
+#if !defined(LL_PLAT_S)
     MCNAPI static ::ConnectionRequest create(
         ::Bedrock::NonOwnerPointer<::AppPlatform> appPlatform,
         ::ConnectionAuthInfo const&               authInfo,
@@ -100,21 +123,24 @@ public:
 public:
     // constructor thunks
     // NOLINTBEGIN
-    MCNAPI void* $ctor(::std::optional<::WebToken> rawToken, ::Json::Value const& authentication);
+#if defined(LL_PLAT_A)
+    MCNAPI void* $constructor(::ConnectionRequest const& other);
+#endif
+
+    LL_PLATVAL_CA(MCAPI, MCNAPI)
+    void* $constructor(::std::optional<::WebToken> rawToken, ::Json::Value const& authentication);
     // NOLINTEND
 
 public:
     // destructor thunk
     // NOLINTBEGIN
-    MCAPI void $dtor();
+    LL_PLATVAL_CA(MCFOLD, MCNAPI) void $destructor();
     // NOLINTEND
 
 public:
     // virtual function thunks
     // NOLINTBEGIN
-    MCNAPI bool $_isAuthTypeWellFormed() const;
-
-
+    LL_PLATVAL_CA(LL_PLATVAL_SC(MCAPI, MCFOLD), MCNAPI) bool $_isAuthTypeWellFormed() const;
     // NOLINTEND
 
 public:

@@ -13,15 +13,18 @@ struct VisitedSampler {
 public:
     // member variables
     // NOLINTBEGIN
-    ::ll::TypedStorage<8, 8, ::mce::SamplerStateDescription const&> mSampler;
-    ::ll::TypedStorage<4, 4, int>                                   mTextureIndex;
+    ::mce::SamplerStateDescription const& mSampler;
+    int                                   mTextureIndex;
     // NOLINTEND
 
 public:
     // prevent constructor by default
+    // NOLINTBEGIN
+#if defined(LL_PLAT_C)
     VisitedSampler& operator=(VisitedSampler const&);
-    VisitedSampler(VisitedSampler const&);
     VisitedSampler();
+#endif
+    // NOLINTEND
 };
 
 } // namespace Gameface

@@ -15,43 +15,38 @@ class ActorDefinitionTrigger;
 class BlockSource;
 class ItemDescriptor;
 class Mob;
+struct GoalId;
 // clang-format on
 
 class MoveToBlockGoal : public ::BaseGoal {
 public:
     // member variables
     // NOLINTBEGIN
-    ::ll::TypedStorage<4, 4, int>                                      mGiveUpTicks;
-    ::ll::TypedStorage<4, 4, int>                                      mStayDurationTicks;
-    ::ll::TypedStorage<4, 4, float>                                    mSpeedMod;
-    ::ll::TypedStorage<4, 4, float>                                    mGoalRadiusSq;
-    ::ll::TypedStorage<4, 12, ::BlockPos>                              mTargetBlockPos;
-    ::ll::TypedStorage<4, 12, ::Vec3>                                  mTargetPositionOffset;
-    ::ll::TypedStorage<4, 4, float>                                    mChanceToStart;
-    ::ll::TypedStorage<4, 4, int>                                      mInterval;
-    ::ll::TypedStorage<4, 4, int>                                      mSearchRange;
-    ::ll::TypedStorage<4, 4, int>                                      mSearchHeight;
-    ::ll::TypedStorage<1, 1, ::TargetSelectionMethod>                  mMethod;
-    ::ll::TypedStorage<8, 24, ::std::vector<::ActorDefinitionTrigger>> mOnReachTriggers;
-    ::ll::TypedStorage<8, 24, ::std::vector<::ActorDefinitionTrigger>> mOnStayCompletedTriggers;
-    ::ll::TypedStorage<8, 24, ::std::vector<::ItemDescriptor>>         mTargetBlockDescriptors;
-    ::ll::TypedStorage<8, 8, uint64>                                   mCooldownCounter;
-    ::ll::TypedStorage<8, 8, uint64 const>                             mCooldownTimeoutTime;
-    ::ll::TypedStorage<1, 1, bool>                                     mReachedTarget;
-    ::ll::TypedStorage<4, 4, int>                                      mNextStartTick;
-    ::ll::TypedStorage<4, 4, int>                                      mStayTicks;
-    ::ll::TypedStorage<4, 4, int>                                      mTravelTicks;
-    ::ll::TypedStorage<4, 12, ::BlockPos>                              mStartPos;
-    ::ll::TypedStorage<8, 8, ::Mob&>                                   mMob;
-    ::ll::TypedStorage<1, 1, bool>                                     mHasSentOnReachEvent;
-    ::ll::TypedStorage<8, 64, ::ActorFilterGroup>                      mTargetBlockFilter;
+    int                                     mGiveUpTicks;
+    int                                     mStayDurationTicks;
+    float                                   mSpeedMod;
+    float                                   mGoalRadiusSq;
+    ::BlockPos                              mTargetBlockPos;
+    ::Vec3                                  mTargetPositionOffset;
+    float                                   mChanceToStart;
+    int                                     mInterval;
+    int                                     mSearchRange;
+    int                                     mSearchHeight;
+    ::TargetSelectionMethod                 mMethod;
+    ::std::vector<::ActorDefinitionTrigger> mOnReachTriggers;
+    ::std::vector<::ActorDefinitionTrigger> mOnStayCompletedTriggers;
+    ::std::vector<::ItemDescriptor>         mTargetBlockDescriptors;
+    uint64                                  mCooldownCounter;
+    uint64 const                            mCooldownTimeoutTime;
+    bool                                    mReachedTarget;
+    int                                     mNextStartTick;
+    int                                     mStayTicks;
+    int                                     mTravelTicks;
+    ::BlockPos                              mStartPos;
+    ::Mob&                                  mMob;
+    bool                                    mHasSentOnReachEvent;
+    ::ActorFilterGroup                      mTargetBlockFilter;
     // NOLINTEND
-
-public:
-    // prevent constructor by default
-    MoveToBlockGoal& operator=(MoveToBlockGoal const&);
-    MoveToBlockGoal(MoveToBlockGoal const&);
-    MoveToBlockGoal();
 
 public:
     // virtual functions
@@ -67,6 +62,8 @@ public:
     virtual void start() /*override*/;
 
     virtual void stop() /*override*/;
+
+    virtual ~MoveToBlockGoal() /*override*/ = default;
     // NOLINTEND
 
 public:
@@ -77,6 +74,30 @@ public:
     MCNAPI bool _isValidTarget(::BlockSource& region, ::BlockPos& pos) const;
 
     MCNAPI void _moveToBlock();
+    // NOLINTEND
+
+public:
+    // special member functions without symbols
+    // NOLINTBEGIN
+    explicit MoveToBlockGoal(::Mob&);
+
+    MoveToBlockGoal(::Mob&, ::std::string, ::GoalId const&);
+    // NOLINTEND
+
+public:
+    // prevent constructor by default
+    // NOLINTBEGIN
+    MoveToBlockGoal& operator=(MoveToBlockGoal const&);
+    MoveToBlockGoal();
+    MoveToBlockGoal(MoveToBlockGoal const&);
+    // NOLINTEND
+
+public:
+    // destructor thunk
+    // NOLINTBEGIN
+#if defined(LL_PLAT_A)
+    MCNAPI void $destructor();
+#endif
     // NOLINTEND
 
 public:
@@ -93,7 +114,13 @@ public:
     MCNAPI void $start();
 
     MCNAPI void $stop();
+    // NOLINTEND
 
-
+public:
+    // vftables
+    // NOLINTBEGIN
+#if defined(LL_PLAT_A)
+    MCNAPI static void** $vftable();
+#endif
     // NOLINTEND
 };

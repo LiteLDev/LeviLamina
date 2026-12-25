@@ -13,7 +13,7 @@ struct CustomComponentsItemComponent {
 public:
     // member variables
     // NOLINTBEGIN
-    ::ll::TypedStorage<8, 24, ::std::vector<::std::string>> mComponentNames;
+    ::std::vector<::std::string> mComponentNames;
     // NOLINTEND
 
 public:
@@ -25,7 +25,9 @@ public:
 public:
     // static variables
     // NOLINTBEGIN
-    MCNAPI static ::std::string_view const& NAME();
+#if !defined(LL_PLAT_A)
+    MCAPI static ::std::string_view const& NAME();
+#endif
     // NOLINTEND
 };
 

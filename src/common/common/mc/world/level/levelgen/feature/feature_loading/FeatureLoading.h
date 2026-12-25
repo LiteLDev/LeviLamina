@@ -8,9 +8,10 @@ namespace FeatureLoading { struct VersionInfo; }
 // clang-format on
 
 namespace FeatureLoading {
+
 // static variables
 // NOLINTBEGIN
-MCNAPI ::std::add_lvalue_reference_t<::FeatureLoading::VersionInfo const[]> FeatureVersionToFormatMap();
+MCNAPI ::std::add_lvalue_reference_t<::FeatureLoading::VersionInfo const[6]> FeatureVersionToFormatMap();
 // NOLINTEND
 
 } // namespace FeatureLoading

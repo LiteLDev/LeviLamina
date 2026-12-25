@@ -12,22 +12,46 @@ struct ItemRegistryPacketPayload {
 public:
     // member variables
     // NOLINTBEGIN
-    ::ll::TypedStorage<8, 24, ::std::vector<::ItemData>> mItems;
+    ::std::vector<::ItemData> mItems;
     // NOLINTEND
-
-public:
-    // prevent constructor by default
-    ItemRegistryPacketPayload();
 
 public:
     // member functions
     // NOLINTBEGIN
+#if !defined(LL_PLAT_A)
     MCNAPI explicit ItemRegistryPacketPayload(::ItemRegistryRef itemRegistry);
+#endif
+
+#if defined(LL_PLAT_A)
+    MCNAPI explicit ItemRegistryPacketPayload(::ItemRegistryRef const itemRegistry);
+
+    MCNAPI ~ItemRegistryPacketPayload();
+#endif
+    // NOLINTEND
+
+public:
+    // special member functions without symbols
+    // NOLINTBEGIN
+    ItemRegistryPacketPayload() = default;
     // NOLINTEND
 
 public:
     // constructor thunks
     // NOLINTBEGIN
-    MCNAPI void* $ctor(::ItemRegistryRef itemRegistry);
+#if !defined(LL_PLAT_A)
+    MCNAPI void* $constructor(::ItemRegistryRef itemRegistry);
+#endif
+
+#if defined(LL_PLAT_A)
+    MCNAPI void* $constructor(::ItemRegistryRef const itemRegistry);
+#endif
+    // NOLINTEND
+
+public:
+    // destructor thunk
+    // NOLINTBEGIN
+#if defined(LL_PLAT_A)
+    MCNAPI void $destructor();
+#endif
     // NOLINTEND
 };

@@ -4,18 +4,12 @@
 
 namespace renoir {
 
-struct DestroySamplerCmd {
+struct alignas(8) DestroySamplerCmd {
 public:
     // member variables
     // NOLINTBEGIN
-    ::ll::UntypedStorage<4, 8> mUnk988bbd;
+    ::ll::UntypedStorage<4, 4> mUnk6a6c5e;
     // NOLINTEND
-
-public:
-    // prevent constructor by default
-    DestroySamplerCmd& operator=(DestroySamplerCmd const&);
-    DestroySamplerCmd(DestroySamplerCmd const&);
-    DestroySamplerCmd();
 };
 
 } // namespace renoir

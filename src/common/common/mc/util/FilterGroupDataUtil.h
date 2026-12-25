@@ -9,6 +9,7 @@ namespace SharedTypes::v1_21_20 { struct FilterGroupData; }
 // clang-format on
 
 namespace FilterGroupDataUtil {
+
 // functions
 // NOLINTBEGIN
 MCNAPI void convertToFilterGroupData(

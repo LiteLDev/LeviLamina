@@ -3,7 +3,10 @@
 #include "mc/_HeaderOutputPredefine.h"
 
 // auto generated inclusion list
+#include "mc/deps/core/math/Vec3.h"
+#include "mc/world/actor/ai/goal/BaseGoal.h"
 #include "mc/world/actor/ai/goal/BaseMoveToGoal.h"
+#include "mc/world/level/BlockPos.h"
 
 // auto generated forward declare list
 // clang-format off
@@ -15,14 +18,10 @@ class BaseMoveToBlockGoal : public ::BaseMoveToGoal {
 public:
     // member variables
     // NOLINTBEGIN
-    ::ll::TypedStorage<4, 4, int> mSearchRange;
-    ::ll::TypedStorage<4, 4, int> mSearchHeight;
-    ::ll::TypedStorage<4, 4, int> mSearchCount;
+    int mSearchRange;
+    int mSearchHeight;
+    int mSearchCount;
     // NOLINTEND
-
-public:
-    // prevent constructor by default
-    BaseMoveToBlockGoal();
 
 public:
     // virtual functions
@@ -34,6 +33,8 @@ public:
     virtual bool canContinueToUse() /*override*/;
 
     virtual void _moveToBlock() /*override*/;
+
+    virtual ~BaseMoveToBlockGoal() /*override*/ = default;
     // NOLINTEND
 
 public:
@@ -53,9 +54,21 @@ public:
     // NOLINTEND
 
 public:
+    // special member functions without symbols
+    // NOLINTBEGIN
+    BaseMoveToBlockGoal(::Mob&, float, int, int, int, float, float);
+    // NOLINTEND
+
+public:
+    // prevent constructor by default
+    // NOLINTBEGIN
+    BaseMoveToBlockGoal();
+    // NOLINTEND
+
+public:
     // constructor thunks
     // NOLINTBEGIN
-    MCNAPI void* $ctor(
+    MCNAPI void* $constructor(
         ::Mob&          mob,
         ::std::string   name,
         ::GoalId const& goalId,
@@ -78,8 +91,6 @@ public:
     MCNAPI bool $canContinueToUse();
 
     MCNAPI void $_moveToBlock();
-
-
     // NOLINTEND
 
 public:

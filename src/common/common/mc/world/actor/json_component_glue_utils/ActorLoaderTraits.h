@@ -5,9 +5,12 @@
 // auto generated forward declare list
 // clang-format off
 class ActorMigratedDefinitionFactory;
+#if !defined(LL_PLAT_A)
 class BedrockLoadContext;
 namespace JsonComponentGlueUtils { struct CustomUpgradeData; }
+#endif
 namespace Puv { class Logger; }
+#if !defined(LL_PLAT_A)
 namespace SharedTypes::Beta { struct ActorDocument; }
 namespace SharedTypes::Legacy { struct ActorDocument; }
 namespace SharedTypes::Legacy { struct ActorDocumentCorrected; }
@@ -22,6 +25,7 @@ namespace SharedTypes::v1_26_20 { struct ActorDocument; }
 namespace SharedTypes::v1_26_30 { struct ActorDocument; }
 namespace SharedTypes::v1_26_40 { struct ActorDocument; }
 namespace SharedTypes::v1_26_50 { struct ActorDocument; }
+#endif
 namespace SharedTypes::v1_26_60 { struct ActorDocument; }
 // clang-format on
 
@@ -30,6 +34,7 @@ namespace JsonComponentGlueUtils {
 struct ActorLoaderTraits {
 public:
     // ActorLoaderTraits inner types define
+#if !defined(LL_PLAT_A)
     using CustomParseData = ::BedrockLoadContext;
 
     using CustomUpgradeData = ::JsonComponentGlueUtils::CustomUpgradeData;
@@ -50,17 +55,11 @@ public:
         ::SharedTypes::v1_26_50::ActorDocument,
         ::SharedTypes::v1_26_60::ActorDocument,
         ::SharedTypes::Beta::ActorDocument>;
+#endif
 
 public:
     // static functions
     // NOLINTBEGIN
-    MCNAPI static void upgrade_v1_26_40(
-        ::Puv::CerealUpgrader<
-            ::SharedTypes::v1_26_30::ActorDocument,
-            ::SharedTypes::v1_26_40::ActorDocument,
-            ::JsonComponentGlueUtils::CustomUpgradeData const&>& upgrader
-    );
-
     MCNAPI static void validateFunction(::SharedTypes::v1_26_60::ActorDocument const& doc, ::Puv::Logger& logger);
     // NOLINTEND
 

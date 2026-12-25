@@ -3,7 +3,6 @@
 #include "mc/_HeaderOutputPredefine.h"
 
 // auto generated inclusion list
-#include "mc/deps/ecs/Optional.h"
 #include "mc/platform/brstd/function_ref.h"
 
 // auto generated forward declare list
@@ -21,12 +20,15 @@ struct MoveInputComponent;
 struct OnGroundFlagComponent;
 struct StateVectorComponent;
 struct TickingSystemWithInfo;
+template <typename T0> class Optional;
 // clang-format on
 
 namespace DefaultMoveSystems {
+
 // functions
 // NOLINTBEGIN
-MCAPI void doDefaultMoveSystems(
+LL_PLATVAL_CA(MCAPI, MCNAPI)
+void doDefaultMoveSystems(
     ::StrictEntityContext const&,
     ::Optional<::OnGroundFlagComponent const>                      onGroundFlagComponent,
     ::Optional<::CanStandOnPowderSnowComponent const>              canStandOnPowderSnowComponent,
@@ -41,7 +43,8 @@ MCAPI void doDefaultMoveSystems(
     ::IConstBlockSource const&                                     region
 );
 
-MCAPI void doFlyingPlayerMoveSystems(
+LL_PLATVAL_CA(MCAPI, MCNAPI)
+void doFlyingPlayerMoveSystems(
     ::StrictEntityContext const&,
     ::Optional<::OnGroundFlagComponent const> onGroundFlagComponent,
     ::AABBShapeComponent const&               aabbShapeComponent,

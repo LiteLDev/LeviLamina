@@ -9,7 +9,9 @@
 // auto generated forward declare list
 // clang-format off
 class BlockPos;
+#if !defined(LL_PLAT_A)
 class CompoundTag;
+#endif
 class GameEvent;
 struct GameEventContext;
 // clang-format on
@@ -18,8 +20,8 @@ class VibrationSelector {
 public:
     // member variables
     // NOLINTBEGIN
-    ::ll::TypedStorage<8, 8, ::Tick>                            mFirstCandidateTick;
-    ::ll::TypedStorage<8, 64, ::std::optional<::VibrationInfo>> mCandidateVibrationInfo;
+    ::Tick                           mFirstCandidateTick;
+    ::std::optional<::VibrationInfo> mCandidateVibrationInfo;
     // NOLINTEND
 
 public:
@@ -32,6 +34,14 @@ public:
         ::BlockPos const&         destinationPos
     );
 
+#if !defined(LL_PLAT_A)
     MCNAPI void save(::CompoundTag& tag) const;
+#endif
+    // NOLINTEND
+
+public:
+    // special member functions without symbols
+    // NOLINTBEGIN
+    VibrationSelector() = default;
     // NOLINTEND
 };

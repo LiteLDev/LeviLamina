@@ -3,14 +3,17 @@
 #include "mc/_HeaderOutputPredefine.h"
 
 // auto generated inclusion list
+#if defined(LL_PLAT_C)
 #include "mc/external/gameface/cohtml/Actions.h"
 #include "mc/external/gameface/cohtml/ControlType.h"
 #include "mc/external/gameface/cohtml/Cursors.h"
 #include "mc/external/gameface/cohtml/InterceptRequestStatus.h"
 #include "mc/external/gameface/cohtml/PhaseType.h"
+#endif
 
 // auto generated forward declare list
 // clang-format off
+#if defined(LL_PLAT_C)
 namespace cohtml { class IClientSideSocket; }
 namespace cohtml { class INodeProxy; }
 namespace cohtml { class ISocketListener; }
@@ -18,6 +21,7 @@ namespace cohtml { struct KeyEventData; }
 namespace cohtml { struct MouseEventData; }
 namespace cohtml { struct ScreenInfo; }
 namespace cohtml { struct TouchEventData; }
+#endif
 // clang-format on
 
 namespace cohtml {
@@ -35,6 +39,7 @@ public:
 public:
     // virtual functions
     // NOLINTBEGIN
+#if defined(LL_PLAT_C)
     virtual ~IViewListener() = default;
 
     virtual bool OnNavigateTo(char const*);
@@ -59,21 +64,21 @@ public:
         ::cohtml::INodeProxy const*,
         ::cohtml::TouchEventData const*,
         void*,
-        ::cohtml::InputEventPhase::PhaseType const
+        ::cohtml::InputEventPhase::PhaseType
     );
 
     virtual ::cohtml::EventAction::Actions OnNodeMouseEvent(
         ::cohtml::INodeProxy const*,
         ::cohtml::MouseEventData const*,
         void*,
-        ::cohtml::InputEventPhase::PhaseType const
+        ::cohtml::InputEventPhase::PhaseType
     );
 
     virtual ::cohtml::EventAction::Actions OnNodeKeyEvent(
         ::cohtml::INodeProxy const*,
         ::cohtml::KeyEventData const*,
         void*,
-        ::cohtml::InputEventPhase::PhaseType const
+        ::cohtml::InputEventPhase::PhaseType
     );
 
     virtual void OnAudioStreamCreated(int id, int bitDepth, int channels, float samplingRate);
@@ -106,11 +111,21 @@ public:
         char const**               protocols,
         uint                       protocolsCount
     );
+#endif
+    // NOLINTEND
+
+public:
+    // special member functions without symbols
+    // NOLINTBEGIN
+#if defined(LL_PLAT_C)
+    IViewListener() = default;
+#endif
     // NOLINTEND
 
 public:
     // virtual function thunks
     // NOLINTBEGIN
+#if defined(LL_PLAT_C)
     MCNAPI bool $OnNavigateTo(char const*);
 
     MCNAPI ::cohtml::InterceptRequestStatus $OnResourceRequestIntercepted(char const*);
@@ -120,27 +135,7 @@ public:
     MCNAPI void $OnDOMBuilt();
 
     MCNAPI void $OnFinishLoad(char const*);
-
-    MCNAPI ::cohtml::EventAction::Actions $OnNodeTouched(
-        ::cohtml::INodeProxy const*,
-        ::cohtml::TouchEventData const*,
-        void*,
-        ::cohtml::InputEventPhase::PhaseType const
-    );
-
-    MCNAPI ::cohtml::EventAction::Actions $OnNodeMouseEvent(
-        ::cohtml::INodeProxy const*,
-        ::cohtml::MouseEventData const*,
-        void*,
-        ::cohtml::InputEventPhase::PhaseType const
-    );
-
-    MCNAPI ::cohtml::EventAction::Actions $OnNodeKeyEvent(
-        ::cohtml::INodeProxy const*,
-        ::cohtml::KeyEventData const*,
-        void*,
-        ::cohtml::InputEventPhase::PhaseType const
-    );
+#endif
     // NOLINTEND
 };
 

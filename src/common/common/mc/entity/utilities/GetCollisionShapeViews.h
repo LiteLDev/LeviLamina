@@ -4,7 +4,6 @@
 
 // auto generated inclusion list
 #include "mc/deps/ecs/ViewT.h"
-#include "mc/deps/ecs/strict/Include.h"
 #include "mc/deps/ecs/strict/OptionalGlobal.h"
 #include "mc/entity/utilities/GetAttachPositionViews.h"
 
@@ -23,30 +22,26 @@ struct FallDistanceComponent;
 struct MovementAbilitiesComponent;
 struct PassengerComponent;
 struct VehicleComponent;
+template <typename... T0> struct Include;
 // clang-format on
 
 struct GetCollisionShapeViews {
 public:
     // member variables
     // NOLINTBEGIN
-    ::ll::TypedStorage<8, 24, ::ViewT<::StrictEntityContext, ::ActorDataFlagComponent const>>     mActorDataFlags;
-    ::ll::TypedStorage<8, 24, ::ViewT<::StrictEntityContext, ::FallDistanceComponent const>>      mFallDistance;
-    ::ll::TypedStorage<8, 24, ::ViewT<::StrictEntityContext, ::ActorTypeComponent const>>         mActorType;
-    ::ll::TypedStorage<8, 24, ::ViewT<::StrictEntityContext, ::ActorGameTypeComponent const>>     mActorGameType;
-    ::ll::TypedStorage<8, 24, ::ViewT<::StrictEntityContext, ::MovementAbilitiesComponent const>> mMovementAbilities;
-    ::ll::TypedStorage<8, 24, ::ViewT<::StrictEntityContext, ::AABBShapeComponent const>>         mAABBShape;
-    ::ll::TypedStorage<8, 24, ::ViewT<::StrictEntityContext, ::PassengerComponent const>>         mPassengers;
-    ::ll::TypedStorage<8, 24, ::ViewT<::StrictEntityContext, ::VehicleComponent const>>           mVehicles;
-    ::ll::TypedStorage<8, 24, ::ViewT<::StrictEntityContext, ::Include<::CanStandOnPowderSnowFromEquipmentComponent>>>
-                                                                                                          mEquipment;
-    ::ll::TypedStorage<8, 24, ::ViewT<::StrictEntityContext, ::Include<::CanStandOnPowderSnowComponent>>> mPowderSnow;
-    ::ll::TypedStorage<8, 8, ::OptionalGlobal<::ExternalDataComponent const>>                             mExternalData;
-    ::ll::TypedStorage<8, 480, ::GetAttachPositionViews>                                                  mAttachViews;
+    ::ViewT<::StrictEntityContext, ::ActorDataFlagComponent const>                          mActorDataFlags;
+    ::ViewT<::StrictEntityContext, ::FallDistanceComponent const>                           mFallDistance;
+    ::ViewT<::StrictEntityContext, ::ActorTypeComponent const>                              mActorType;
+    ::ViewT<::StrictEntityContext, ::ActorGameTypeComponent const>                          mActorGameType;
+    ::ViewT<::StrictEntityContext, ::MovementAbilitiesComponent const>                      mMovementAbilities;
+    ::ViewT<::StrictEntityContext, ::AABBShapeComponent const>                              mAABBShape;
+    ::ViewT<::StrictEntityContext, ::PassengerComponent const>                              mPassengers;
+    ::ViewT<::StrictEntityContext, ::VehicleComponent const>                                mVehicles;
+    ::ViewT<::StrictEntityContext, ::Include<::CanStandOnPowderSnowFromEquipmentComponent>> mEquipment;
+    ::ViewT<::StrictEntityContext, ::Include<::CanStandOnPowderSnowComponent>>              mPowderSnow;
+    ::OptionalGlobal<::ExternalDataComponent const>                                         mExternalData;
+    ::GetAttachPositionViews                                                                mAttachViews;
     // NOLINTEND
-
-public:
-    // prevent constructor by default
-    GetCollisionShapeViews();
 
 public:
     // member functions
@@ -55,8 +50,14 @@ public:
     // NOLINTEND
 
 public:
+    // prevent constructor by default
+    // NOLINTBEGIN
+    GetCollisionShapeViews();
+    // NOLINTEND
+
+public:
     // constructor thunks
     // NOLINTBEGIN
-    MCNAPI void* $ctor(::StrictExecutionContextBase& context);
+    MCNAPI void* $constructor(::StrictExecutionContextBase& context);
     // NOLINTEND
 };

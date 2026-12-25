@@ -4,6 +4,8 @@
 
 // auto generated inclusion list
 #include "mc/client/gui/oreui/binding/FacetBase_DEPRECATED.h"
+#include "mc/client/gui/oreui/interface/IFacet.h"
+#include "mc/deps/core/utility/EnableNonOwnerReferences.h"
 
 // auto generated forward declare list
 // clang-format off
@@ -60,31 +62,26 @@ public:
         MinecraftHelpCenter                 = 43,
     };
 
-    using LaunchUri = ::std::function<void(::std::string const&)>;
-
     using LaunchBetaFeedbackQr = ::std::function<void()>;
+
+    using LaunchUri = ::std::function<void(::std::string const&)>;
 
 public:
     // member variables
     // NOLINTBEGIN
-    ::ll::TypedStorage<8, 64, ::std::function<void(::std::string const&)>> mLaunchUri;
-    ::ll::TypedStorage<8, 64, ::std::function<void()>>                     mLaunchBetaFeedbackQr;
-    ::ll::TypedStorage<8, 64, ::std::unordered_map<::OreUI::WebBrowserFacet::WebBrowserLink, ::std::string>>
-                                                 mAllowedURLs;
-    ::ll::TypedStorage<1, 1, bool>               mUseBetaFeedbackQr;
-    ::ll::TypedStorage<8, 8, ::IOptionRegistry&> mOptions;
+    ::std::function<void(::std::string const&)>                                   mLaunchUri;
+    ::std::function<void()>                                                       mLaunchBetaFeedbackQr;
+    ::std::unordered_map<::OreUI::WebBrowserFacet::WebBrowserLink, ::std::string> mAllowedURLs;
+    bool                                                                          mUseBetaFeedbackQr;
+    ::IOptionRegistry&                                                            mOptions;
     // NOLINTEND
-
-public:
-    // prevent constructor by default
-    WebBrowserFacet& operator=(WebBrowserFacet const&);
-    WebBrowserFacet(WebBrowserFacet const&);
-    WebBrowserFacet();
 
 public:
     // virtual functions
     // NOLINTBEGIN
     virtual bool update() /*override*/;
+
+    virtual ~WebBrowserFacet() /*override*/ = default;
     // NOLINTEND
 
 public:
@@ -107,9 +104,17 @@ public:
     // NOLINTEND
 
 public:
+    // prevent constructor by default
+    // NOLINTBEGIN
+    WebBrowserFacet& operator=(WebBrowserFacet const&);
+    WebBrowserFacet();
+    WebBrowserFacet(WebBrowserFacet const&);
+    // NOLINTEND
+
+public:
     // constructor thunks
     // NOLINTBEGIN
-    MCNAPI void* $ctor(
+    MCNAPI void* $constructor(
         ::std::function<void(::std::string const&)> launchUri,
         ::std::function<void()>                     launchBetaFeedbackQr,
         bool                                        useBetaFeedbackQr,
@@ -118,9 +123,25 @@ public:
     // NOLINTEND
 
 public:
+    // destructor thunk
+    // NOLINTBEGIN
+#if defined(LL_PLAT_A)
+    MCNAPI void $destructor();
+#endif
+    // NOLINTEND
+
+public:
     // virtual function thunks
     // NOLINTBEGIN
     MCNAPI bool $update();
+    // NOLINTEND
+
+public:
+    // vftables
+    // NOLINTBEGIN
+#if defined(LL_PLAT_A)
+    MCNAPI static void** $vftable();
+#endif
     // NOLINTEND
 };
 

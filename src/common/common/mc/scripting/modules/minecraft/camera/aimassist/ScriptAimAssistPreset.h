@@ -2,15 +2,13 @@
 
 #include "mc/_HeaderOutputPredefine.h"
 
-// auto generated inclusion list
-#include "mc/deps/script_core/runtime/scripting/Result.h"
-#include "mc/deps/script_core/runtime/scripting/Result_deprecated.h"
-
 // auto generated forward declare list
 // clang-format off
 class ServerLevel;
 namespace Scripting { struct ClassBinding; }
 namespace Scripting { struct EngineError; }
+namespace Scripting { template <typename T0, typename... T1> class Result; }
+namespace Scripting { template <typename T0> class Result_deprecated; }
 namespace SharedTypes::v1_21_120 { struct CameraAimAssistPresetDefinition; }
 // clang-format on
 
@@ -20,8 +18,8 @@ class ScriptAimAssistPreset {
 public:
     // member variables
     // NOLINTBEGIN
-    ::ll::TypedStorage<8, 8, ::gsl::not_null<::ServerLevel*>> mLevel;
-    ::ll::TypedStorage<8, 32, ::std::string>                  mIdentifier;
+    ::gsl::not_null<::ServerLevel*> mLevel;
+    ::std::string                   mIdentifier;
     // NOLINTEND
 
 public:
@@ -44,6 +42,18 @@ public:
     MCNAPI ::Scripting::Result_deprecated<::std::optional<::std::string>> getHandSettings() const;
 
     MCNAPI ::Scripting::Result_deprecated<::std::vector<::std::string>> getLiquidTargetingItems() const;
+    // NOLINTEND
+
+public:
+    // special member functions without symbols
+    // NOLINTBEGIN
+    ScriptAimAssistPreset(::gsl::not_null<::ServerLevel*>, ::std::string);
+    // NOLINTEND
+
+public:
+    // prevent constructor by default
+    // NOLINTBEGIN
+    ScriptAimAssistPreset();
     // NOLINTEND
 
 public:

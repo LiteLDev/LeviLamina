@@ -8,21 +8,30 @@ namespace mce { class PerFrameConstants; }
 namespace mce { class RenderChunkConstants; }
 namespace mce { class ShaderConstants; }
 namespace mce { class WorldConstants; }
+struct ThreadedFrameConstantsContainer;
 // clang-format on
 
 class CommandListTaskContext {
 public:
     // member variables
     // NOLINTBEGIN
-    ::ll::TypedStorage<8, 8, ::mce::PerFrameConstants&>    mThreadedPerFrameConstants;
-    ::ll::TypedStorage<8, 8, ::mce::ShaderConstants&>      mThreadedShaderConstants;
-    ::ll::TypedStorage<8, 8, ::mce::RenderChunkConstants&> mRenderChunkConstantBuffer;
-    ::ll::TypedStorage<8, 8, ::mce::WorldConstants&>       mThreadedWorldConstantBuffer;
+    ::mce::PerFrameConstants&    mThreadedPerFrameConstants;
+    ::mce::ShaderConstants&      mThreadedShaderConstants;
+    ::mce::RenderChunkConstants& mRenderChunkConstantBuffer;
+    ::mce::WorldConstants&       mThreadedWorldConstantBuffer;
+    // NOLINTEND
+
+public:
+    // special member functions without symbols
+    // NOLINTBEGIN
+    CommandListTaskContext() = default;
+
+    explicit CommandListTaskContext(::ThreadedFrameConstantsContainer&);
     // NOLINTEND
 
 public:
     // prevent constructor by default
+    // NOLINTBEGIN
     CommandListTaskContext& operator=(CommandListTaskContext const&);
-    CommandListTaskContext(CommandListTaskContext const&);
-    CommandListTaskContext();
+    // NOLINTEND
 };

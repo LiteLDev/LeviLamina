@@ -3,8 +3,6 @@
 #include "mc/_HeaderOutputPredefine.h"
 
 // auto generated inclusion list
-#include "mc/deps/core/threading/InstancedThreadLocal.h"
-#include "mc/util/MultidimensionalArray.h"
 #include "mc/util/Random.h"
 #include "mc/world/level/levelgen/WorldGenerator.h"
 
@@ -25,6 +23,7 @@ class Dimension;
 class LevelChunk;
 class PerlinNoise;
 class PerlinSimplexNoise;
+namespace Util { template <typename T0, uint64 T1, uint64 T2, uint64 T3> class MultidimensionalArray; }
 // clang-format on
 
 class NetherGenerator : public ::WorldGenerator {
@@ -35,45 +34,36 @@ public:
     // clang-format on
 
     // NetherGenerator inner types define
+    using NoiseBuffer = ::Util::MultidimensionalArray<float, 5, 5, 17>;
+
     struct ThreadData {
     public:
         // member variables
         // NOLINTBEGIN
-        ::ll::TypedStorage<8, 2560, ::Random>                              random;
-        ::ll::TypedStorage<8, 262144, ::std::array<::Block const*, 32768>> blockBuffer;
+        ::Random                            random;
+        ::std::array<::Block const*, 32768> blockBuffer;
         // NOLINTEND
     };
-
-    using NoiseBuffer = ::Util::MultidimensionalArray<float, 5, 5, 17>;
 
 public:
     // member variables
     // NOLINTBEGIN
-    ::ll::TypedStorage<8, 8, ::std::unique_ptr<::PerlinNoise>>        lperlinNoise1;
-    ::ll::TypedStorage<8, 8, ::std::unique_ptr<::PerlinNoise>>        lperlinNoise2;
-    ::ll::TypedStorage<8, 8, ::std::unique_ptr<::PerlinNoise>>        perlinNoise1;
-    ::ll::TypedStorage<8, 8, ::std::unique_ptr<::PerlinNoise>>        perlinNoise2;
-    ::ll::TypedStorage<8, 8, ::std::unique_ptr<::PerlinNoise>>        scaleNoise;
-    ::ll::TypedStorage<8, 8, ::std::unique_ptr<::PerlinNoise>>        depthNoise;
-    ::ll::TypedStorage<8, 8, ::std::unique_ptr<::PerlinSimplexNoise>> surfaceNoise;
-    ::ll::TypedStorage<8, 8, ::std::unique_ptr<::PerlinSimplexNoise>> mMaterialAdjNoise;
-    ::ll::TypedStorage<
-        8,
-        168,
-        ::Bedrock::Threading::
-            InstancedThreadLocal<::NetherGenerator::ThreadData, ::std::allocator<::NetherGenerator::ThreadData>>>
-                                                               generatorHelpersPool;
-    ::ll::TypedStorage<8, 8, ::std::unique_ptr<::BiomeSource>> mBiomeSource;
+    ::std::unique_ptr<::PerlinNoise>                                    lperlinNoise1;
+    ::std::unique_ptr<::PerlinNoise>                                    lperlinNoise2;
+    ::std::unique_ptr<::PerlinNoise>                                    perlinNoise1;
+    ::std::unique_ptr<::PerlinNoise>                                    perlinNoise2;
+    ::std::unique_ptr<::PerlinNoise>                                    scaleNoise;
+    ::std::unique_ptr<::PerlinNoise>                                    depthNoise;
+    ::std::unique_ptr<::PerlinSimplexNoise>                             surfaceNoise;
+    ::std::unique_ptr<::PerlinSimplexNoise>                             mMaterialAdjNoise;
+    ::ll::UntypedStorage<LL_PLATVAL_CA(8, 16), LL_PLATVAL_CA(168, 112)> generatorHelpersPool;
+    ::std::unique_ptr<::BiomeSource>                                    mBiomeSource;
     // NOLINTEND
-
-public:
-    // prevent constructor by default
-    NetherGenerator();
 
 public:
     // virtual functions
     // NOLINTBEGIN
-    virtual ~NetherGenerator() /*override*/ = default;
+    virtual ~NetherGenerator() /*override*/;
 
     virtual void loadChunk(::LevelChunk& levelChunk, bool forceImmediateReplacementDataLoad) /*override*/;
 
@@ -112,13 +102,27 @@ public:
 public:
     // member functions
     // NOLINTBEGIN
-    MCAPI NetherGenerator(::Dimension& dimension, uint seed, ::Biome const* biomeOverride);
+    LL_PLATVAL_CA(MCAPI, MCNAPI) NetherGenerator(::Dimension& dimension, uint seed, ::Biome const* biomeOverride);
+    // NOLINTEND
+
+public:
+    // prevent constructor by default
+    // NOLINTBEGIN
+    NetherGenerator();
     // NOLINTEND
 
 public:
     // constructor thunks
     // NOLINTBEGIN
-    MCAPI void* $ctor(::Dimension& dimension, uint seed, ::Biome const* biomeOverride);
+    LL_PLATVAL_CA(MCAPI, MCNAPI) void* $constructor(::Dimension& dimension, uint seed, ::Biome const* biomeOverride);
+    // NOLINTEND
+
+public:
+    // destructor thunk
+    // NOLINTBEGIN
+#if defined(LL_PLAT_A)
+    MCNAPI void $destructor();
+#endif
     // NOLINTEND
 
 public:
@@ -128,9 +132,10 @@ public:
 
     MCNAPI bool $structurePostProcessChunk(::ChunkViewSource& neighborhoodIn);
 
-    MCAPI bool $decorationPostProcessChunk(::ChunkViewSource& neighborhood);
+    LL_PLATVAL_CA(MCAPI, MCNAPI) bool $decorationPostProcessChunk(::ChunkViewSource& neighborhood);
 
-    MCAPI void $prepareHeights(
+    LL_PLATVAL_CA(MCAPI, MCNAPI)
+    void $prepareHeights(
         ::BlockVolume&        box,
         ::ChunkPos const&     chunkPos,
         ::std::vector<short>* ZXheights,
@@ -153,9 +158,22 @@ public:
         ::ChunkPos const&    pos
     ) const;
 
-    MCAPI void
-    $decorateWorldGenPostProcess(::Biome const& biome, ::LevelChunk& lc, ::BlockSource& source, ::Random& random) const;
+    LL_PLATVAL_CA(MCFOLD, MCNAPI)
+    void $decorateWorldGenPostProcess(
+        ::Biome const& biome,
+        ::LevelChunk&  lc,
+        ::BlockSource& source,
+        ::Random&      random
+    ) const;
+    // NOLINTEND
 
+public:
+    // vftables
+    // NOLINTBEGIN
+#if defined(LL_PLAT_A)
+    MCNAPI static void** $vftable();
 
+    MCNAPI static void** $vftableForIPreliminarySurfaceProvider();
+#endif
     // NOLINTEND
 };

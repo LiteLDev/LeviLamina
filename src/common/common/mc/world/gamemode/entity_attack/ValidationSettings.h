@@ -11,9 +11,17 @@ struct ValidationSettings {
 public:
     // member variables
     // NOLINTBEGIN
-    ::ll::TypedStorage<1, 1, ::EntityAttack::ValidationMode> mRequestCompatibilityMode;
-    ::ll::TypedStorage<1, 1, ::EntityAttack::ValidationMode> mTargetedActorRangeMode;
-    ::ll::TypedStorage<4, 4, float>                          mTargetedActorRangeTolerance;
+    ::EntityAttack::ValidationMode mRequestCompatibilityMode;
+    ::EntityAttack::ValidationMode mTargetedActorRangeMode;
+    float                          mTargetedActorRangeTolerance;
+    // NOLINTEND
+
+public:
+    // member functions
+    // NOLINTBEGIN
+#if defined(LL_PLAT_A)
+    MCNAPI bool operator==(::EntityAttack::ValidationSettings const&) const;
+#endif
     // NOLINTEND
 };
 

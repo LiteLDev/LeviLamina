@@ -16,11 +16,23 @@ struct MingleGoalDefinition : public ::SharedTypes::v1_26_20::MoveToPOIGoalDefin
 public:
     // member variables
     // NOLINTBEGIN
-    ::ll::TypedStorage<4, 4, float>                                                     mDuration;
-    ::ll::TypedStorage<4, 4, float>                                                     mCooldown;
-    ::ll::TypedStorage<8, 32, ::std::string>                                            mMinglePartnerType;
-    ::ll::TypedStorage<4, 4, float>                                                     mMingleDistance;
-    ::ll::TypedStorage<4, 4, ::SharedTypes::v1_26_20::MoveToPOIGoalDefinition::POIType> mPOIType;
+    float                                                     mDuration;
+    float                                                     mCooldown;
+    ::std::string                                             mMinglePartnerType;
+    float                                                     mMingleDistance;
+    ::SharedTypes::v1_26_20::MoveToPOIGoalDefinition::POIType mPOIType;
+    // NOLINTEND
+
+public:
+    // member functions
+    // NOLINTBEGIN
+#if !defined(LL_PLAT_A)
+    MCNAPI ~MingleGoalDefinition();
+#endif
+
+#if defined(LL_PLAT_A)
+    MCNAPI bool operator==(::SharedTypes::v1_26_20::MingleGoalDefinition const&) const;
+#endif
     // NOLINTEND
 
 public:
@@ -32,7 +44,17 @@ public:
 public:
     // static variables
     // NOLINTBEGIN
-    MCNAPI static ::std::string_view const& NAME();
+#if !defined(LL_PLAT_A)
+    MCAPI static ::std::string_view const& NAME();
+#endif
+    // NOLINTEND
+
+public:
+    // destructor thunk
+    // NOLINTBEGIN
+#if !defined(LL_PLAT_A)
+    MCNAPI void $destructor();
+#endif
     // NOLINTEND
 };
 

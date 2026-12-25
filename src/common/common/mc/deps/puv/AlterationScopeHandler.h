@@ -13,15 +13,9 @@ struct AlterationScopeHandler {
 public:
     // member variables
     // NOLINTBEGIN
-    ::ll::UntypedStorage<8, 8> mUnkd5b277;
-    ::ll::UntypedStorage<8, 8> mUnk48a1e1;
+    ::ll::UntypedStorage<8, 8> mUnke53e0f;
+    ::ll::UntypedStorage<8, 8> mUnkbe93fd;
     // NOLINTEND
-
-public:
-    // prevent constructor by default
-    AlterationScopeHandler& operator=(AlterationScopeHandler const&);
-    AlterationScopeHandler(AlterationScopeHandler const&);
-    AlterationScopeHandler();
 
 public:
     // member functions
@@ -30,9 +24,22 @@ public:
     // NOLINTEND
 
 public:
+    // special member functions without symbols
+    // NOLINTBEGIN
+    ~AlterationScopeHandler() = default;
+    // NOLINTEND
+
+public:
+    // prevent constructor by default
+    // NOLINTBEGIN
+    AlterationScopeHandler& operator=(AlterationScopeHandler const&);
+    AlterationScopeHandler();
+    // NOLINTEND
+
+public:
     // constructor thunks
     // NOLINTBEGIN
-    MCNAPI void* $ctor(::Puv::internal::AlterationNode const*& node, uint id);
+    MCNAPI void* $constructor(::Puv::internal::AlterationNode const*& node, uint id);
     // NOLINTEND
 };
 

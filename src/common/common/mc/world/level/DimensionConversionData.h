@@ -9,7 +9,27 @@ class DimensionConversionData {
 public:
     // member variables
     // NOLINTBEGIN
-    ::ll::TypedStorage<4, 12, ::Vec3> mOverworldSpawnPoint;
-    ::ll::TypedStorage<4, 4, int>     mNetherScale;
+    ::Vec3 mOverworldSpawnPoint;
+    int    mNetherScale;
+    // NOLINTEND
+
+public:
+    // member functions
+    // NOLINTBEGIN
+#if defined(LL_PLAT_A)
+    MCNAPI int getNetherScale() const;
+#endif
+    // NOLINTEND
+
+public:
+    // special member functions without symbols
+    // NOLINTBEGIN
+    DimensionConversionData(::Vec3 const&, int);
+    // NOLINTEND
+
+public:
+    // prevent constructor by default
+    // NOLINTBEGIN
+    DimensionConversionData();
     // NOLINTEND
 };

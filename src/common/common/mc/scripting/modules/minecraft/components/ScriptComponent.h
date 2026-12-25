@@ -16,13 +16,9 @@ class ScriptComponent {
 public:
     // member variables
     // NOLINTBEGIN
-    ::ll::TypedStorage<8, 16, ::Scripting::WeakLifetimeScope const> mScope;
-    ::ll::TypedStorage<8, 32, ::std::string>                        mId;
+    ::Scripting::WeakLifetimeScope const mScope;
+    ::std::string                        mId;
     // NOLINTEND
-
-public:
-    // prevent constructor by default
-    ScriptComponent();
 
 public:
     // virtual functions
@@ -36,6 +32,16 @@ public:
     // member functions
     // NOLINTBEGIN
     MCNAPI ScriptComponent(::Scripting::WeakLifetimeScope const& scope, ::std::string const& id);
+
+#if defined(LL_PLAT_A)
+    MCNAPI ::std::string const& getTypeId() const;
+#endif
+    // NOLINTEND
+
+public:
+    // prevent constructor by default
+    // NOLINTBEGIN
+    ScriptComponent();
     // NOLINTEND
 
 public:
@@ -47,13 +53,13 @@ public:
 public:
     // constructor thunks
     // NOLINTBEGIN
-    MCNAPI void* $ctor(::Scripting::WeakLifetimeScope const& scope, ::std::string const& id);
+    MCNAPI void* $constructor(::Scripting::WeakLifetimeScope const& scope, ::std::string const& id);
     // NOLINTEND
 
 public:
     // destructor thunk
     // NOLINTBEGIN
-    MCNAPI void $dtor();
+    MCNAPI void $destructor();
     // NOLINTEND
 
 public:

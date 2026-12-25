@@ -7,7 +7,6 @@
 #include "mc/deps/core/file/FileAccessType.h"
 #include "mc/deps/core/file/FileBufferingMode.h"
 #include "mc/deps/core/file/FileType.h"
-#include "mc/deps/core/file/PathBuffer.h"
 #include "mc/deps/core/file/file_system/CrossStorageCopyMode.h"
 #include "mc/deps/core/file/file_system/TransactionFlags.h"
 #include "mc/platform/brstd/function_ref.h"
@@ -23,6 +22,7 @@ namespace Core { class PathView; }
 namespace Core { class Result; }
 namespace Core { struct DirectoryIterationItem; }
 namespace Core { struct ExcludedPath; }
+namespace Core { template <typename T0> class PathBuffer; }
 // clang-format on
 
 namespace Core {
@@ -31,23 +31,17 @@ class FileSystemImpl {
 public:
     // member variables
     // NOLINTBEGIN
-    ::ll::UntypedStorage<8, 16> mUnkc9bc1f;
-    ::ll::UntypedStorage<1, 1>  mUnk26049b;
-    ::ll::UntypedStorage<1, 1>  mUnkf94830;
-    ::ll::UntypedStorage<1, 1>  mUnk9bcf95;
-    ::ll::UntypedStorage<4, 4>  mUnka1996d;
-    ::ll::UntypedStorage<4, 4>  mUnk906cc5;
-    ::ll::UntypedStorage<8, 64> mUnkdc96a2;
-    ::ll::UntypedStorage<8, 80> mUnkddc461;
-    ::ll::UntypedStorage<8, 24> mUnk104955;
-    ::ll::UntypedStorage<8, 24> mUnkaaf50d;
+    ::ll::UntypedStorage<8, 16>                                      mUnkb349ac;
+    ::ll::UntypedStorage<1, 1>                                       mUnk26049b;
+    ::ll::UntypedStorage<1, 1>                                       mUnkf94830;
+    ::ll::UntypedStorage<1, 1>                                       mUnk9bcf95;
+    ::ll::UntypedStorage<4, 4>                                       mUnk5e30e3;
+    ::ll::UntypedStorage<4, 4>                                       mUnkb64425;
+    ::ll::UntypedStorage<8, 64>                                      mUnk41bac7;
+    ::ll::UntypedStorage<LL_PLATVAL_CA(8, 4), LL_PLATVAL_CA(80, 40)> mUnk2c344a;
+    ::ll::UntypedStorage<8, 24>                                      mUnkf2a91d;
+    ::ll::UntypedStorage<8, 24>                                      mUnk3b766f;
     // NOLINTEND
-
-public:
-    // prevent constructor by default
-    FileSystemImpl& operator=(FileSystemImpl const&);
-    FileSystemImpl(FileSystemImpl const&);
-    FileSystemImpl();
 
 public:
     // virtual functions
@@ -212,23 +206,44 @@ public:
         ::std::shared_ptr<::Core::FlatFileManifestTracker> manifestTracker
     );
 
+#if !defined(LL_PLAT_A)
     MCNAPI FileSystemImpl(
         ::Core::FileAccessType                             accessType,
         ::std::shared_ptr<::Core::FileStorageArea>         storageArea,
         ::Core::TransactionFlags                           transactionFlags,
         ::std::shared_ptr<::Core::FlatFileManifestTracker> manifestTracker
     );
+#endif
 
     MCNAPI void _addFile(::Core::FileImpl* pFile);
 
+#if defined(LL_PLAT_A)
+    MCNAPI void _initialize();
+
+    MCNAPI ::Core::Result _readOperation(::Core::Result&& result, uint64 numBytesRead);
+#endif
+
+#if !defined(LL_PLAT_A)
     MCNAPI ::Core::Result _readWriteOperation(
         ::Core::Result&&                                result,
         ::std::function<void(::Core::FileStorageArea*)> observerCallOrNull,
         uint64                                          numBytesRead,
         uint64                                          numBytesWritten
     );
+#endif
+
+#if defined(LL_PLAT_A)
+    MCNAPI void _removeFile(::Core::FileImpl* pFile);
+
+    MCNAPI ::Core::Result addIgnoredThrottlePath(::Core::PathView path);
+#endif
 
     MCNAPI ::Core::Result commit();
+
+#if defined(LL_PLAT_A)
+    MCNAPI ::Core::Result
+    copyDirectoryAndContentsRecursively(::Core::PathView sourceDirectoryPath, ::Core::PathView targetDirectoryPath);
+#endif
 
     MCNAPI ::Core::Result copyFile(::Core::PathView sourceFilePath, ::Core::PathView targetFilePath);
 
@@ -240,9 +255,22 @@ public:
         uint64&          outBytesRemaining
     );
 
+#if defined(LL_PLAT_A)
+    MCNAPI ::Core::Result copyFlatFile(
+        ::Core::PathView                           flatFileParentDirectory,
+        ::Core::PathView                           targetDirectory,
+        ::std::vector<::Core::ExcludedPath> const& excludedDirectories,
+        ::std::vector<::Core::ExcludedPath> const& excludedFiles
+    );
+#endif
+
     MCNAPI ::Core::Result createDirectoryRecursively(::Core::PathView directoryPath);
 
     MCNAPI ::Core::Result createEmptyFile(::Core::PathView filePath);
+
+#if defined(LL_PLAT_A)
+    MCNAPI ::Core::Result createFlatFile(::Core::PathView sourceDirectoryPath, ::Core::PathView targetDirectoryPath);
+#endif
 
     MCNAPI ::Core::Result createOneDirectory(::Core::PathView directoryPath);
 
@@ -254,13 +282,49 @@ public:
 
     MCNAPI ::Core::Result deleteEmptyDirectory(::Core::PathView directoryPath);
 
+#if defined(LL_PLAT_A)
+    MCNAPI ::Core::Result deleteEmptyDirectoryRecursively(::Core::PathView directoryPath);
+#endif
+
     MCNAPI ::Core::Result deleteFile(::Core::PathView filePath);
 
+#if defined(LL_PLAT_A)
+    MCNAPI ::Core::Result deleteFilePriority(::Core::PathView filePath);
+#endif
+
     MCNAPI bool directoryExists(::Core::PathView directoryPath);
+
+#if defined(LL_PLAT_A)
+    MCNAPI void enumerateFiles(::std::function<void(::Core::FileImpl*)> const& fx);
+#endif
 
     MCNAPI bool fileExists(::Core::PathView filePath);
 
     MCNAPI bool fileOrDirectoryExists(::Core::PathView entryPath);
+
+#if defined(LL_PLAT_A)
+    MCNAPI ::Core::FileAccessType getAccessType() const;
+
+    MCNAPI ::Core::Result
+    getDirectoryFiles(::std::vector<::Core::PathBuffer<::std::string>>& files, ::Core::PathView directoryPath);
+
+    MCNAPI ::Core::Result getDirectoryFilesAllocatedSizeRecursively(
+        uint64&          totalSize,
+        uint64&          totalAllocatedSize,
+        ::Core::PathView directoryPath
+    );
+
+    MCNAPI ::Core::Result getDirectoryFilesRecursively(
+        ::std::vector<::Core::PathBuffer<::std::string>>& files,
+        ::Core::PathView                                  directoryPath
+    );
+
+    MCNAPI ::Core::Result getDirectoryFilesSizeRecursively(uint64& totalSize, ::Core::PathView directoryPath);
+
+    MCNAPI ::Core::Result getEntryType(::Core::PathView entryPath, ::Core::FileType& entryTypeOut);
+
+    MCNAPI ::Core::Result getFileOrDirectorySize(::Core::PathView entryPath, uint64* pFileSizeOut);
+#endif
 
     MCNAPI ::Core::Result getFileSize(::Core::PathView filePath, uint64* pFileSize);
 
@@ -279,9 +343,42 @@ public:
         ::Core::FileBufferingMode            fileBufferingMode
     );
 
+#if defined(LL_PLAT_A)
+    MCNAPI ::Core::Result readFileData(::Core::PathView filePath, ::brstd::function_ref<void*(uint64)> data);
+
+    MCNAPI ::Core::Result removeIgnoredThrottlePath(::Core::PathView path);
+#endif
+
     MCNAPI ::Core::Result renameDirectory(::Core::PathView sourceDirectoryPath, ::Core::PathView targetDirectoryPath);
 
     MCNAPI ::Core::Result renameFile(::Core::PathView sourceFilePath, ::Core::PathView targetFilePath);
+
+#if defined(LL_PLAT_A)
+    MCNAPI ::Core::Result writeFileData(::Core::PathView filePath, void const* data, uint64 size);
+#endif
+    // NOLINTEND
+
+public:
+    // special member functions without symbols
+    // NOLINTBEGIN
+    FileSystemImpl(::Core::FileSystemImpl const&) = default;
+
+#if defined(LL_PLAT_A)
+    FileSystemImpl(
+        ::Core::FileAccessType                             accessType,
+        ::std::shared_ptr<::Core::FileStorageArea>         storageArea,
+        ::Core::TransactionFlags                           transactionFlags,
+        ::std::shared_ptr<::Core::FlatFileManifestTracker> manifestTracker
+    );
+#endif
+
+    ::Core::FileSystemImpl& operator=(::Core::FileSystemImpl const&) = default;
+    // NOLINTEND
+
+public:
+    // prevent constructor by default
+    // NOLINTBEGIN
+    FileSystemImpl();
     // NOLINTEND
 
 public:
@@ -299,24 +396,26 @@ public:
 public:
     // constructor thunks
     // NOLINTBEGIN
-    MCNAPI void* $ctor(
+    MCNAPI void* $constructor(
         ::Core::FileAccessType                             accessType,
         ::std::shared_ptr<::Core::FileStorageArea>         storageArea,
         ::std::shared_ptr<::Core::FlatFileManifestTracker> manifestTracker
     );
 
-    MCNAPI void* $ctor(
+#if !defined(LL_PLAT_A)
+    MCNAPI void* $constructor(
         ::Core::FileAccessType                             accessType,
         ::std::shared_ptr<::Core::FileStorageArea>         storageArea,
         ::Core::TransactionFlags                           transactionFlags,
         ::std::shared_ptr<::Core::FlatFileManifestTracker> manifestTracker
     );
+#endif
     // NOLINTEND
 
 public:
     // destructor thunk
     // NOLINTBEGIN
-    MCNAPI void $dtor();
+    MCNAPI void $destructor();
     // NOLINTEND
 
 public:
@@ -430,8 +529,6 @@ public:
     );
 
     MCNAPI void $_initializeInternal();
-
-
     // NOLINTEND
 
 public:

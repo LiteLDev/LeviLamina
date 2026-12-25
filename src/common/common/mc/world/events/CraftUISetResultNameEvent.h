@@ -12,7 +12,23 @@ public:
 public:
     // member variables
     // NOLINTBEGIN
-    ::ll::TypedStorage<4, 4, ::CraftUISetResultNameEvent::BlockType const> mType;
-    ::ll::TypedStorage<8, 32, ::std::string const>                         mName;
+    ::CraftUISetResultNameEvent::BlockType const mType;
+    ::std::string const                          mName;
+    // NOLINTEND
+
+public:
+    // member functions
+    // NOLINTBEGIN
+#if defined(LL_PLAT_C)
+    MCNAPI ~CraftUISetResultNameEvent();
+#endif
+    // NOLINTEND
+
+public:
+    // destructor thunk
+    // NOLINTBEGIN
+#if defined(LL_PLAT_C)
+    MCNAPI void $destructor();
+#endif
     // NOLINTEND
 };

@@ -18,29 +18,23 @@ class BaseMoveToGoal : public ::BaseGoal {
 public:
     // member variables
     // NOLINTBEGIN
-    ::ll::TypedStorage<4, 4, int>         mTravelTicks;
-    ::ll::TypedStorage<4, 4, int>         mNextStartTick;
-    ::ll::TypedStorage<4, 4, int>         mGiveUpTicks;
-    ::ll::TypedStorage<4, 4, int>         mStayTicks;
-    ::ll::TypedStorage<4, 4, int>         mMaxStayTicks;
-    ::ll::TypedStorage<1, 1, bool>        mReachedTarget;
-    ::ll::TypedStorage<4, 4, float>       mSpeedMultiplier;
-    ::ll::TypedStorage<4, 4, float>       mGoalRadiusSq;
-    ::ll::TypedStorage<8, 8, uint64>      mCooldownCounter;
-    ::ll::TypedStorage<8, 8, uint64>      mCooldownTimeoutTime;
-    ::ll::TypedStorage<4, 12, ::BlockPos> mStartPos;
-    ::ll::TypedStorage<4, 12, ::Vec3>     mBlockPos;
-    ::ll::TypedStorage<4, 12, ::Vec3>     mTargetPositionOffset;
-    ::ll::TypedStorage<4, 4, float>       mChanceToStart;
-    ::ll::TypedStorage<8, 8, ::Mob&>      mMob;
-    ::ll::TypedStorage<4, 4, int>         mInterval;
+    int        mTravelTicks;
+    int        mNextStartTick;
+    int        mGiveUpTicks;
+    int        mStayTicks;
+    int        mMaxStayTicks;
+    bool       mReachedTarget;
+    float      mSpeedMultiplier;
+    float      mGoalRadiusSq;
+    uint64     mCooldownCounter;
+    uint64     mCooldownTimeoutTime;
+    ::BlockPos mStartPos;
+    ::Vec3     mBlockPos;
+    ::Vec3     mTargetPositionOffset;
+    float      mChanceToStart;
+    ::Mob&     mMob;
+    int        mInterval;
     // NOLINTEND
-
-public:
-    // prevent constructor by default
-    BaseMoveToGoal& operator=(BaseMoveToGoal const&);
-    BaseMoveToGoal(BaseMoveToGoal const&);
-    BaseMoveToGoal();
 
 public:
     // virtual functions
@@ -69,7 +63,15 @@ public:
 
     virtual uint64 _getRepathTime() const;
 
+#if !defined(LL_PLAT_A)
+    virtual void setInterval(int interval);
+#endif
+
+#if defined(LL_PLAT_A)
     virtual void setInterval(int const interval);
+#endif
+
+    virtual ~BaseMoveToGoal() /*override*/ = default;
     // NOLINTEND
 
 public:
@@ -83,12 +85,36 @@ public:
         float           cooldownTimeout,
         float           goalRadius
     );
+
+#if defined(LL_PLAT_A)
+    MCNAPI ::BlockPos _blockAboveTarget() const;
+
+    MCNAPI void _checkIfStuck();
+
+    MCNAPI bool _isCooldownActive() const;
+
+    MCNAPI void setTargetPositionOffset(::Vec3 const& offset);
+#endif
+    // NOLINTEND
+
+public:
+    // special member functions without symbols
+    // NOLINTBEGIN
+    BaseMoveToGoal(::Mob&, float, float, float);
+    // NOLINTEND
+
+public:
+    // prevent constructor by default
+    // NOLINTBEGIN
+    BaseMoveToGoal& operator=(BaseMoveToGoal const&);
+    BaseMoveToGoal();
+    BaseMoveToGoal(BaseMoveToGoal const&);
     // NOLINTEND
 
 public:
     // constructor thunks
     // NOLINTBEGIN
-    MCNAPI void* $ctor(
+    MCNAPI void* $constructor(
         ::Mob&          mob,
         ::std::string   name,
         ::GoalId const& goalId,
@@ -121,9 +147,13 @@ public:
 
     MCNAPI uint64 $_getRepathTime() const;
 
+#if !defined(LL_PLAT_A)
+    MCNAPI void $setInterval(int interval);
+#endif
+
+#if defined(LL_PLAT_A)
     MCNAPI void $setInterval(int const interval);
-
-
+#endif
     // NOLINTEND
 
 public:

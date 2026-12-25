@@ -6,14 +6,28 @@ struct AudioContentPlaybackRegistration {
 public:
     // member variables
     // NOLINTBEGIN
-    ::ll::UntypedStorage<8, 16> mUnka413a9;
-    ::ll::UntypedStorage<8, 32> mUnkdef73b;
-    ::ll::UntypedStorage<8, 32> mUnkbe53b8;
+    ::ll::UntypedStorage<8, 16>                    mUnkf29447;
+    ::ll::UntypedStorage<8, LL_PLATVAL_CA(32, 24)> mUnk84f2d4;
+    ::ll::UntypedStorage<8, LL_PLATVAL_CA(32, 24)> mUnk6659fd;
+    // NOLINTEND
+
+public:
+    // member functions
+    // NOLINTBEGIN
+    MCNAPI ~AudioContentPlaybackRegistration();
     // NOLINTEND
 
 public:
     // prevent constructor by default
+    // NOLINTBEGIN
     AudioContentPlaybackRegistration& operator=(AudioContentPlaybackRegistration const&);
-    AudioContentPlaybackRegistration(AudioContentPlaybackRegistration const&);
     AudioContentPlaybackRegistration();
+    AudioContentPlaybackRegistration(AudioContentPlaybackRegistration const&);
+    // NOLINTEND
+
+public:
+    // destructor thunk
+    // NOLINTBEGIN
+    MCNAPI void $destructor();
+    // NOLINTEND
 };

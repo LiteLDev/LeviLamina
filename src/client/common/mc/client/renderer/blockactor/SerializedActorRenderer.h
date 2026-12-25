@@ -14,10 +14,10 @@ class BlockType;
 class ItemStack;
 class SerializedActorBlockActor;
 class SerializedActorModel;
+namespace dragon { struct RenderMetadata; }
 struct ActorTextureInfo;
 struct BlockActorRenderData;
 struct Brightness;
-namespace dragon { struct RenderMetadata; }
 // clang-format on
 
 class SerializedActorRenderer : public ::BlockActorRenderer {
@@ -39,16 +39,19 @@ public:
     public:
         // member variables
         // NOLINTBEGIN
-        ::ll::TypedStorage<8, 8, ::ActorTextureInfo const&> mTexture;
-        ::ll::TypedStorage<8, 8, ::SerializedActorModel&>   mModel;
-        ::ll::TypedStorage<4, 4, float>                     yOffset;
+        ::ActorTextureInfo const& mTexture;
+        ::SerializedActorModel&   mModel;
+        float                     yOffset;
         // NOLINTEND
 
     public:
         // prevent constructor by default
+        // NOLINTBEGIN
+#if defined(LL_PLAT_C)
         RenderData& operator=(RenderData const&);
-        RenderData(RenderData const&);
         RenderData();
+#endif
+        // NOLINTEND
     };
 
 public:
@@ -86,6 +89,7 @@ public:
         bool                          isInHandItem
     );
 
+#if defined(LL_PLAT_C)
     MCNAPI void renderInItemFrame(
         ::BaseActorRenderContext&       renderContext,
         ::dragon::RenderMetadata const& renderMetadata,
@@ -95,6 +99,19 @@ public:
         bool                            ignoreLighting,
         ::Brightness                    lightEmission
     );
+#endif
+
+#if defined(LL_PLAT_A)
+    MCNAPI void renderInItemFrame(
+        ::BaseActorRenderContext&       renderContext,
+        ::dragon::RenderMetadata const& renderMetadata,
+        ::ItemStack const&              item,
+        ::BlockSource&                  region,
+        ::BlockPos const&               pos,
+        bool                            ignoreLighting,
+        ::Brightness const              lightEmission
+    );
+#endif
     // NOLINTEND
 
 public:

@@ -14,6 +14,9 @@
 class CommandOrigin;
 class RakWebSocketDataFrame;
 namespace Automation { class AutomationClient; }
+#if defined(LL_PLAT_A)
+namespace Automation { class AutomationObserver; }
+#endif
 namespace CodeBuilder { struct ChatSubscription; }
 namespace CodeBuilder { struct CommandRequest; }
 namespace CodeBuilder { struct EncryptionRequest; }
@@ -22,40 +25,45 @@ namespace CodeBuilder { struct ErrorMessage; }
 
 namespace Automation {
 
+#if !defined(LL_PLAT_A)
 class AutomationSession : public ::WebviewObserver,
                           public ::CodeBuilder::IRequestHandler,
-                          public ::std::enable_shared_from_this<::Automation::AutomationSession> {
+                          public ::std::enable_shared_from_this<::Automation::AutomationSession>
+#else
+class AutomationSession : public ::WebviewObserver,
+                          public ::std::enable_shared_from_this<::Automation::AutomationSession>,
+                          public ::CodeBuilder::IRequestHandler
+#endif
+{
+public:
+    // AutomationSession inner types define
+    using ChatHandler = ::std::function<void(::std::string const&)>;
+
 public:
     // member variables
     // NOLINTBEGIN
-    ::ll::UntypedStorage<8, 1248> mUnk75b341;
-    ::ll::UntypedStorage<8, 16>   mUnk9fe8d2;
-    ::ll::UntypedStorage<8, 64>   mUnkf0f0de;
-    ::ll::UntypedStorage<8, 64>   mUnk44d59e;
-    ::ll::UntypedStorage<8, 64>   mUnkeb22c5;
-    ::ll::UntypedStorage<8, 32>   mUnkc9dfaf;
-    ::ll::UntypedStorage<8, 32>   mUnkacf3a2;
-    ::ll::UntypedStorage<1, 1>    mUnk7dd1d3;
-    ::ll::UntypedStorage<4, 4>    mUnkf3b921;
-    ::ll::UntypedStorage<4, 4>    mUnk65741b;
-    ::ll::UntypedStorage<1, 1>    mUnkb724a5;
-    ::ll::UntypedStorage<8, 8>    mUnk8222ca;
-    ::ll::UntypedStorage<8, 32>   mUnkde3238;
-    ::ll::UntypedStorage<8, 64>   mUnk5c58a9;
-    ::ll::UntypedStorage<8, 8>    mUnkc5c47e;
-    ::ll::UntypedStorage<8, 24>   mUnk27d909;
+    ::ll::UntypedStorage<LL_PLATVAL_CA(8, 16), LL_PLATVAL_CA(1248, 1104)> mUnk92ca11;
+    ::ll::UntypedStorage<8, LL_PLATVAL_CA(16, 24)>                        mUnk1a8fbc;
+    ::ll::UntypedStorage<8, LL_PLATVAL_CA(64, 40)>                        mUnkea120e;
+    ::ll::UntypedStorage<8, LL_PLATVAL_CA(64, 40)>                        mUnk3303c4;
+    ::ll::UntypedStorage<8, LL_PLATVAL_CA(64, 40)>                        mUnk8e28f7;
+    ::ll::UntypedStorage<8, 32>                                           mUnkc089c8;
+    ::ll::UntypedStorage<8, LL_PLATVAL_CA(32, 24)>                        mUnk5103af;
+    ::ll::UntypedStorage<1, 1>                                            mUnk7dd1d3;
+    ::ll::UntypedStorage<4, 4>                                            mUnk6d7cff;
+    ::ll::UntypedStorage<4, 4>                                            mUnkc164d2;
+    ::ll::UntypedStorage<1, 1>                                            mUnkbc94ce;
+    ::ll::UntypedStorage<8, 8>                                            mUnkb1ed79;
+    ::ll::UntypedStorage<8, LL_PLATVAL_CA(32, 24)>                        mUnkc9eabc;
+    ::ll::UntypedStorage<LL_PLATVAL_CA(8, 16), LL_PLATVAL_CA(64, 48)>     mUnk5880b3;
+    ::ll::UntypedStorage<8, 8>                                            mUnk2e3907;
+    ::ll::UntypedStorage<8, 24>                                           mUnk3219e0;
     // NOLINTEND
-
-public:
-    // prevent constructor by default
-    AutomationSession& operator=(AutomationSession const&);
-    AutomationSession(AutomationSession const&);
-    AutomationSession();
 
 public:
     // virtual functions
     // NOLINTBEGIN
-    virtual ~AutomationSession() /*override*/ = default;
+    virtual ~AutomationSession() /*override*/;
 
     virtual void onMessageRecieved(::std::string const& message) /*override*/;
 
@@ -78,12 +86,23 @@ public:
 
     virtual void dataTutorial(::std::string const& requestId, ::std::string const& tutorialPath) /*override*/;
 
+#if !defined(LL_PLAT_A)
+    virtual void dataFile(
+        ::std::string const& requestId,
+        bool                 isRead,
+        ::std::string const& filePath,
+        ::std::string const& fileContents
+    ) /*override*/;
+#endif
+
+#if defined(LL_PLAT_A)
     virtual void dataFile(
         ::std::string const& requestId,
         bool const           isRead,
         ::std::string const& filePath,
         ::std::string const& fileContents
     ) /*override*/;
+#endif
 
     virtual void dataFilePath(::std::string const& requestId, ::std::string const& filePath) /*override*/;
 
@@ -102,7 +121,7 @@ public:
 public:
     // member functions
     // NOLINTBEGIN
-#ifdef LL_PLAT_C
+#if !defined(LL_PLAT_S)
     MCNAPI explicit AutomationSession(::Automation::AutomationClient& owner);
 #endif
 
@@ -120,6 +139,12 @@ public:
 
     MCNAPI void _send(::std::string const& messageBody);
 
+#if defined(LL_PLAT_A)
+    MCNAPI void addObserver(::Automation::AutomationObserver& observer);
+
+    MCNAPI ::WSConnectionResult connect(::std::string const& serverUri);
+#endif
+
     MCNAPI ::WSConnectionResult
     connect(::std::string const& serverUri, ::std::vector<::std::string> const& subProtocols);
 
@@ -131,16 +156,54 @@ public:
         ::std::string&
     );
 
-#ifdef LL_PLAT_C
+#if defined(LL_PLAT_A)
+    MCNAPI void disconnect();
+
+    MCNAPI bool isConnecting();
+
+    MCNAPI bool isReady();
+#endif
+
+#if !defined(LL_PLAT_S)
     MCNAPI void setLocalConnectionHandler(::std::function<void(::std::string const&)> sendHandler);
 #endif
     // NOLINTEND
 
 public:
+    // special member functions without symbols
+    // NOLINTBEGIN
+#if defined(LL_PLAT_S)
+    explicit AutomationSession(::Automation::AutomationClient& owner);
+#endif
+
+    AutomationSession(::Automation::AutomationSession const&) = default;
+
+    AutomationSession(::Automation::AutomationSession&&) = default;
+
+    ::Automation::AutomationSession& operator=(::Automation::AutomationSession const&) = default;
+
+    ::Automation::AutomationSession& operator=(::Automation::AutomationSession&&) = default;
+    // NOLINTEND
+
+public:
+    // prevent constructor by default
+    // NOLINTBEGIN
+    AutomationSession();
+    // NOLINTEND
+
+public:
     // constructor thunks
     // NOLINTBEGIN
-#ifdef LL_PLAT_C
-    MCNAPI void* $ctor(::Automation::AutomationClient& owner);
+#if !defined(LL_PLAT_S)
+    MCNAPI void* $constructor(::Automation::AutomationClient& owner);
+#endif
+    // NOLINTEND
+
+public:
+    // destructor thunk
+    // NOLINTBEGIN
+#if defined(LL_PLAT_A)
+    MCNAPI void $destructor();
 #endif
     // NOLINTEND
 
@@ -167,12 +230,23 @@ public:
 
     MCNAPI void $dataTutorial(::std::string const& requestId, ::std::string const& tutorialPath);
 
+#if !defined(LL_PLAT_A)
+    MCNAPI void $dataFile(
+        ::std::string const& requestId,
+        bool                 isRead,
+        ::std::string const& filePath,
+        ::std::string const& fileContents
+    );
+#endif
+
+#if defined(LL_PLAT_A)
     MCNAPI void $dataFile(
         ::std::string const& requestId,
         bool const           isRead,
         ::std::string const& filePath,
         ::std::string const& fileContents
     );
+#endif
 
     MCNAPI void $dataFilePath(::std::string const& requestId, ::std::string const& filePath);
 
@@ -185,8 +259,16 @@ public:
     MCNAPI void $error(::std::string const&, ::CodeBuilder::ErrorMessage const& message);
 
     MCNAPI bool $tutorialCached(::std::string const& tutorialPath);
+    // NOLINTEND
 
+public:
+    // vftables
+    // NOLINTBEGIN
+#if defined(LL_PLAT_A)
+    MCNAPI static void** $vftable();
 
+    MCNAPI static void** $vftableForIRequestHandler();
+#endif
     // NOLINTEND
 };
 

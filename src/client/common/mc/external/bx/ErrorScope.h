@@ -9,11 +9,29 @@ namespace bx { class Error; }
 
 namespace bx {
 
-class ErrorScope {
+class ErrorScope : public ::ll::IndirectReturn<ErrorScope> {
 public:
     // member variables
     // NOLINTBEGIN
-    ::ll::TypedStorage<8, 8, ::bx::Error*> m_err;
+    ::bx::Error* m_err;
+    // NOLINTEND
+
+public:
+    // special member functions without symbols
+    // NOLINTBEGIN
+    explicit ErrorScope(::bx::Error*);
+
+    ErrorScope(::bx::ErrorScope const&) = default;
+
+    ~ErrorScope() = default;
+
+    ::bx::ErrorScope& operator=(::bx::ErrorScope const&) = default;
+    // NOLINTEND
+
+public:
+    // prevent constructor by default
+    // NOLINTBEGIN
+    ErrorScope();
     // NOLINTEND
 };
 

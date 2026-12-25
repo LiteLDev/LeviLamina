@@ -16,8 +16,8 @@ class StorageAreaStateListener {
 public:
     // member variables
     // NOLINTBEGIN
-    ::ll::TypedStorage<8, 16, ::std::shared_ptr<::Core::FileStorageArea>> mFileStorageArea;
-    ::ll::TypedStorage<8, 80, ::std::mutex>                               mMutex;
+    ::std::shared_ptr<::Core::FileStorageArea> mFileStorageArea;
+    ::std::mutex                               mMutex;
     // NOLINTEND
 
 public:
@@ -25,10 +25,16 @@ public:
     // NOLINTBEGIN
     virtual ~StorageAreaStateListener();
 
-#ifdef LL_PLAT_S
-    virtual void
-    onExtendDiskSpace(bool const, ::std::weak_ptr<::Core::FileStorageArea> const&, uint64, ::std::function<void()>);
-#else // LL_PLAT_C
+#if !defined(LL_PLAT_A)
+    virtual void onExtendDiskSpace(
+        bool                                            bSet,
+        ::std::weak_ptr<::Core::FileStorageArea> const& storageAreaWeakPtr,
+        uint64                                          freeSpace,
+        ::std::function<void()>                         onHandledEventCallback
+    );
+#endif
+
+#if defined(LL_PLAT_A)
     virtual void onExtendDiskSpace(
         bool const                                      bSet,
         ::std::weak_ptr<::Core::FileStorageArea> const& storageAreaWeakPtr,
@@ -37,42 +43,78 @@ public:
     );
 #endif
 
-#ifdef LL_PLAT_S
-    virtual void onLowDiskSpace(bool const, uint64);
-#else // LL_PLAT_C
+#if !defined(LL_PLAT_A)
+    virtual void onLowDiskSpace(bool bSet, uint64 freeSpace);
+#endif
+
+#if defined(LL_PLAT_A)
     virtual void onLowDiskSpace(bool const bSet, uint64 freeSpace);
 #endif
 
-#ifdef LL_PLAT_S
-    virtual void onOutOfDiskSpace(bool const, uint64);
-#else // LL_PLAT_C
+#if !defined(LL_PLAT_A)
+    virtual void onOutOfDiskSpace(bool bSet, uint64 freeSpace);
+#endif
+
+#if defined(LL_PLAT_A)
     virtual void onOutOfDiskSpace(bool const bSet, uint64 freeSpace);
 #endif
 
+#if !defined(LL_PLAT_A)
+    virtual void onCriticalDiskError(bool bSet, ::Core::LevelStorageState const& errorCode);
+#endif
+
+#if defined(LL_PLAT_A)
     virtual void onCriticalDiskError(bool const bSet, ::Core::LevelStorageState const& errorCode);
+#endif
     // NOLINTEND
 
 public:
     // member functions
     // NOLINTBEGIN
+#if defined(LL_PLAT_A)
+    MCNAPI StorageAreaStateListener();
+#endif
+
     MCNAPI void initListener(::std::shared_ptr<::Core::FileStorageArea> fileStorageArea);
 
     MCNAPI void removeListener();
     // NOLINTEND
 
 public:
+    // special member functions without symbols
+    // NOLINTBEGIN
+#if !defined(LL_PLAT_A)
+    StorageAreaStateListener() = default;
+#endif
+    // NOLINTEND
+
+public:
+    // constructor thunks
+    // NOLINTBEGIN
+#if defined(LL_PLAT_A)
+    MCNAPI void* $constructor();
+#endif
+    // NOLINTEND
+
+public:
     // destructor thunk
     // NOLINTBEGIN
-    MCNAPI void $dtor();
+    MCNAPI void $destructor();
     // NOLINTEND
 
 public:
     // virtual function thunks
     // NOLINTBEGIN
-#ifdef LL_PLAT_S
-    MCNAPI void
-    $onExtendDiskSpace(bool const, ::std::weak_ptr<::Core::FileStorageArea> const&, uint64, ::std::function<void()>);
-#else // LL_PLAT_C
+#if !defined(LL_PLAT_A)
+    MCNAPI void $onExtendDiskSpace(
+        bool                                            bSet,
+        ::std::weak_ptr<::Core::FileStorageArea> const& storageAreaWeakPtr,
+        uint64                                          freeSpace,
+        ::std::function<void()>                         onHandledEventCallback
+    );
+#endif
+
+#if defined(LL_PLAT_A)
     MCNAPI void $onExtendDiskSpace(
         bool const                                      bSet,
         ::std::weak_ptr<::Core::FileStorageArea> const& storageAreaWeakPtr,
@@ -81,21 +123,29 @@ public:
     );
 #endif
 
-#ifdef LL_PLAT_S
-    MCNAPI void $onLowDiskSpace(bool const, uint64);
-#else // LL_PLAT_C
+#if !defined(LL_PLAT_A)
+    MCNAPI void $onLowDiskSpace(bool bSet, uint64 freeSpace);
+#endif
+
+#if defined(LL_PLAT_A)
     MCNAPI void $onLowDiskSpace(bool const bSet, uint64 freeSpace);
 #endif
 
-#ifdef LL_PLAT_S
-    MCNAPI void $onOutOfDiskSpace(bool const, uint64);
-#else // LL_PLAT_C
+#if !defined(LL_PLAT_A)
+    MCNAPI void $onOutOfDiskSpace(bool bSet, uint64 freeSpace);
+#endif
+
+#if defined(LL_PLAT_A)
     MCNAPI void $onOutOfDiskSpace(bool const bSet, uint64 freeSpace);
 #endif
 
+#if !defined(LL_PLAT_A)
+    MCNAPI void $onCriticalDiskError(bool bSet, ::Core::LevelStorageState const& errorCode);
+#endif
+
+#if defined(LL_PLAT_A)
     MCNAPI void $onCriticalDiskError(bool const bSet, ::Core::LevelStorageState const& errorCode);
-
-
+#endif
     // NOLINTEND
 
 public:

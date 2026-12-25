@@ -8,21 +8,29 @@ struct TestFileStorageAreaOptions {
 public:
     // member variables
     // NOLINTBEGIN
-    ::ll::UntypedStorage<8, 8>  mUnk1e9e56;
-    ::ll::UntypedStorage<8, 16> mUnkdfc54f;
-    ::ll::UntypedStorage<8, 16> mUnk195030;
-    ::ll::UntypedStorage<4, 8>  mUnkc202c7;
-    ::ll::UntypedStorage<8, 64> mUnk4221c8;
-    ::ll::UntypedStorage<8, 64> mUnkd4ea61;
-    ::ll::UntypedStorage<1, 1>  mUnk52c60d;
-    ::ll::UntypedStorage<1, 1>  mUnkd2fe15;
+    ::ll::UntypedStorage<8, 8>                                        mUnk1e9e56;
+    ::ll::UntypedStorage<8, 16>                                       mUnk881def;
+    ::ll::UntypedStorage<8, 16>                                       mUnk606ce5;
+    ::ll::UntypedStorage<4, 8>                                        mUnk99c3f4;
+    ::ll::UntypedStorage<LL_PLATVAL_CA(8, 16), LL_PLATVAL_CA(64, 48)> mUnk22e38c;
+    ::ll::UntypedStorage<LL_PLATVAL_CA(8, 16), LL_PLATVAL_CA(64, 48)> mUnkf07d67;
+    ::ll::UntypedStorage<1, 1>                                        mUnk52c60d;
+    ::ll::UntypedStorage<1, 1>                                        mUnkd2fe15;
+    // NOLINTEND
+
+public:
+    // special member functions without symbols
+    // NOLINTBEGIN
+    TestFileStorageAreaOptions() = default;
+
+    explicit TestFileStorageAreaOptions(uint64);
     // NOLINTEND
 
 public:
     // prevent constructor by default
+    // NOLINTBEGIN
     TestFileStorageAreaOptions& operator=(TestFileStorageAreaOptions const&);
-    TestFileStorageAreaOptions(TestFileStorageAreaOptions const&);
-    TestFileStorageAreaOptions();
+    // NOLINTEND
 };
 
 } // namespace Bedrock

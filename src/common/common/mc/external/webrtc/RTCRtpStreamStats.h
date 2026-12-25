@@ -17,16 +17,11 @@ class RTCRtpStreamStats : public ::webrtc::RTCStats {
 public:
     // member variables
     // NOLINTBEGIN
-    ::ll::UntypedStorage<4, 8>  mUnkbd3d4c;
-    ::ll::UntypedStorage<8, 40> mUnk99bd86;
-    ::ll::UntypedStorage<8, 40> mUnk97105b;
-    ::ll::UntypedStorage<8, 40> mUnk890d92;
+    ::ll::UntypedStorage<4, 8>                     mUnkaf64f2;
+    ::ll::UntypedStorage<8, LL_PLATVAL_CA(40, 32)> mUnk6da746;
+    ::ll::UntypedStorage<8, LL_PLATVAL_CA(40, 32)> mUnke937e5;
+    ::ll::UntypedStorage<8, LL_PLATVAL_CA(40, 32)> mUnk1396ba;
     // NOLINTEND
-
-public:
-    // prevent constructor by default
-    RTCRtpStreamStats& operator=(RTCRtpStreamStats const&);
-    RTCRtpStreamStats();
 
 public:
     // virtual functions
@@ -37,15 +32,22 @@ public:
 
     virtual char const* type() const /*override*/;
 
-    virtual ~RTCRtpStreamStats() /*override*/ = default;
+    virtual ~RTCRtpStreamStats() /*override*/;
     // NOLINTEND
 
 public:
     // member functions
     // NOLINTBEGIN
-    MCNAPI RTCRtpStreamStats(::webrtc::RTCRtpStreamStats const&);
-
     MCNAPI RTCRtpStreamStats(::std::string id, ::webrtc::Timestamp timestamp);
+
+    MCNAPI RTCRtpStreamStats(::webrtc::RTCRtpStreamStats const&);
+    // NOLINTEND
+
+public:
+    // prevent constructor by default
+    // NOLINTBEGIN
+    RTCRtpStreamStats& operator=(RTCRtpStreamStats const&);
+    RTCRtpStreamStats();
     // NOLINTEND
 
 public:
@@ -57,9 +59,17 @@ public:
 public:
     // constructor thunks
     // NOLINTBEGIN
-    MCNAPI void* $ctor(::webrtc::RTCRtpStreamStats const&);
+    MCNAPI void* $constructor(::std::string id, ::webrtc::Timestamp timestamp);
 
-    MCNAPI void* $ctor(::std::string id, ::webrtc::Timestamp timestamp);
+    MCNAPI void* $constructor(::webrtc::RTCRtpStreamStats const&);
+    // NOLINTEND
+
+public:
+    // destructor thunk
+    // NOLINTBEGIN
+#if defined(LL_PLAT_A)
+    MCNAPI void $destructor();
+#endif
     // NOLINTEND
 
 public:
@@ -70,8 +80,6 @@ public:
     MCNAPI ::std::unique_ptr<::webrtc::RTCStats> $copy() const;
 
     MCNAPI char const* $type() const;
-
-
     // NOLINTEND
 
 public:

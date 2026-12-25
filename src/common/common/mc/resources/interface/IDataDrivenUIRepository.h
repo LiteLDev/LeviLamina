@@ -38,7 +38,6 @@ namespace SharedTypes::v1_21_130::DataDrivenUI { struct PanelText; }
 namespace SharedTypes::v1_21_130::DataDrivenUI { struct ScrollableGridLayout; }
 namespace SharedTypes::v1_21_130::DataDrivenUI { struct Visibility; }
 namespace mce { class UUID; }
-class IStyleTextureInfoProvider;
 // clang-format on
 
 class IDataDrivenUIRepository : public ::Bedrock::EnableNonOwnerReferences {
@@ -49,7 +48,13 @@ public:
 
     virtual void setStyleTextureInfoProvider(::IStyleTextureInfoProvider& styleTextureInfoProvider) = 0;
 
+#if !defined(LL_PLAT_A)
+    virtual void load(::ResourcePackManager const& resourcePackManager, bool betaApis) = 0;
+#endif
+
+#if defined(LL_PLAT_A)
     virtual void load(::ResourcePackManager const& resourcePackManager, bool const betaApis) = 0;
+#endif
 
     virtual bool hasRootDefinition(::std::string const& identifier) const = 0;
 

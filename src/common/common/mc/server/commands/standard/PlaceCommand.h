@@ -3,7 +3,15 @@
 #include "mc/_HeaderOutputPredefine.h"
 
 // auto generated inclusion list
+#if !defined(LL_PLAT_A)
+#include "mc/deps/core/math/Vec3.h"
+#include "mc/server/commands/Command.h"
+#endif
 #include "mc/server/commands/CommandFilePath.h"
+#if !defined(LL_PLAT_A)
+#include "mc/server/commands/CommandFlag.h"
+#include "mc/server/commands/CommandPermissionLevel.h"
+#endif
 #include "mc/server/commands/CommandPosition.h"
 #include "mc/server/commands/ServerCommand.h"
 #include "mc/world/level/levelgen/v2/LiquidSettings.h"
@@ -39,24 +47,32 @@ public:
 public:
     // member variables
     // NOLINTBEGIN
-    ::ll::TypedStorage<4, 4, ::PlaceCommand::PlaceAction>    mPlaceAction;
-    ::ll::TypedStorage<8, 32, ::CommandFilePath>             mPool;
-    ::ll::TypedStorage<8, 32, ::std::string>                 mTarget;
-    ::ll::TypedStorage<4, 4, int>                            mMaxDepth;
-    ::ll::TypedStorage<4, 16, ::CommandPosition>             mPosition;
-    ::ll::TypedStorage<8, 32, ::std::string>                 mStructureOrFeatureName;
-    ::ll::TypedStorage<8, 8, ::IFeature const*>              mFeature;
-    ::ll::TypedStorage<1, 1, ::br::worldgen::LiquidSettings> mLiquidSettings;
-    ::ll::TypedStorage<1, 1, bool>                           mPosIsSet;
-    ::ll::TypedStorage<1, 1, bool>                           mIgnoreStartHeight;
-    ::ll::TypedStorage<1, 1, bool>                           mKeepJigsaws;
-    ::ll::TypedStorage<1, 1, bool>                           mIncludeEntities;
+    ::PlaceCommand::PlaceAction    mPlaceAction;
+    ::CommandFilePath              mPool;
+    ::std::string                  mTarget;
+    int                            mMaxDepth;
+    ::CommandPosition              mPosition;
+    ::std::string                  mStructureOrFeatureName;
+    ::IFeature const*              mFeature;
+    ::br::worldgen::LiquidSettings mLiquidSettings;
+    bool                           mPosIsSet;
+    bool                           mIgnoreStartHeight;
+    bool                           mKeepJigsaws;
+    bool                           mIncludeEntities;
     // NOLINTEND
 
 public:
     // virtual functions
     // NOLINTBEGIN
     virtual void execute(::CommandOrigin const& origin, ::CommandOutput& output) const /*override*/;
+
+    virtual ~PlaceCommand() /*override*/ = default;
+    // NOLINTEND
+
+public:
+    // special member functions without symbols
+    // NOLINTBEGIN
+    PlaceCommand() = default;
     // NOLINTEND
 
 public:
@@ -83,7 +99,8 @@ public:
         ::br::worldgen::LiquidSettings liquidSettings
     );
 
-    MCAPI static void setup(
+    LL_PLATVAL_CA(MCAPI, MCNAPI)
+    static void setup(
         ::CommandRegistry&                                                    registry,
         ::std::unordered_map<::HashedString, ::BiomeDecorationFeature> const& biomeDecorationFeatures,
         ::Experiments const&
@@ -91,10 +108,24 @@ public:
     // NOLINTEND
 
 public:
+    // destructor thunk
+    // NOLINTBEGIN
+#if defined(LL_PLAT_A)
+    MCNAPI void $destructor();
+#endif
+    // NOLINTEND
+
+public:
     // virtual function thunks
     // NOLINTBEGIN
     MCNAPI void $execute(::CommandOrigin const& origin, ::CommandOutput& output) const;
+    // NOLINTEND
 
-
+public:
+    // vftables
+    // NOLINTBEGIN
+#if defined(LL_PLAT_A)
+    MCNAPI static void** $vftable();
+#endif
     // NOLINTEND
 };

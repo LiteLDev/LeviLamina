@@ -19,31 +19,26 @@ class BlockType;
 class Dimension;
 class Item;
 class ItemStack;
+class MinecraftGameTestInstance;
 class Mob;
 class SimulatedPlayer;
 class Vec3;
-struct ActorDefinitionIdentifier;
 namespace ScriptModuleGameTest { class ScriptGameTestConnectivity; }
 namespace gametest { struct GameTestError; }
+struct ActorDefinitionIdentifier;
 // clang-format on
 
 class MinecraftGameTestHelper : public ::gametest::BaseGameTestHelper {
 public:
     // member variables
     // NOLINTBEGIN
-    ::ll::UntypedStorage<8, 8> mUnk5b6854;
+    ::ll::UntypedStorage<8, 8> mUnk9c4103;
     // NOLINTEND
-
-public:
-    // prevent constructor by default
-    MinecraftGameTestHelper& operator=(MinecraftGameTestHelper const&);
-    MinecraftGameTestHelper(MinecraftGameTestHelper const&);
-    MinecraftGameTestHelper();
 
 public:
     // virtual functions
     // NOLINTBEGIN
-    virtual ~MinecraftGameTestHelper() /*override*/ = default;
+    virtual ~MinecraftGameTestHelper() /*override*/;
 
     virtual void succeedWhenEntityPresent(
         ::ActorDefinitionIdentifier const& actorIdentifier,
@@ -145,12 +140,23 @@ public:
         bool                               isPresent
     ) /*override*/;
 
+#if !defined(LL_PLAT_A)
+    virtual ::std::optional<::gametest::GameTestError> assertEntityPresent(
+        ::ActorDefinitionIdentifier const& actorIdentifier,
+        ::BlockPos const&                  pos,
+        float                              distance,
+        bool                               isPresent
+    ) /*override*/;
+#endif
+
+#if defined(LL_PLAT_A)
     virtual ::std::optional<::gametest::GameTestError> assertEntityPresent(
         ::ActorDefinitionIdentifier const& actorIdentifier,
         ::BlockPos const&                  pos,
         float const                        distance,
         bool                               isPresent
     ) /*override*/;
+#endif
 
     virtual ::std::optional<::gametest::GameTestError>
     assertEntityInstancePresent(::Actor const* actor, ::BlockPos const& pos, bool expectedPresent) /*override*/;
@@ -295,6 +301,20 @@ public:
     // NOLINTEND
 
 public:
+    // special member functions without symbols
+    // NOLINTBEGIN
+    explicit MinecraftGameTestHelper(::MinecraftGameTestInstance& testInstance);
+    // NOLINTEND
+
+public:
+    // prevent constructor by default
+    // NOLINTBEGIN
+    MinecraftGameTestHelper& operator=(MinecraftGameTestHelper const&);
+    MinecraftGameTestHelper();
+    MinecraftGameTestHelper(MinecraftGameTestHelper const&);
+    // NOLINTEND
+
+public:
     // virtual function thunks
     // NOLINTBEGIN
     MCNAPI void
@@ -380,12 +400,23 @@ public:
     MCNAPI ::std::optional<::gametest::GameTestError>
     $assertEntityPresent(::ActorDefinitionIdentifier const& actorIdentifier, ::BlockPos const& pos, bool isPresent);
 
+#if !defined(LL_PLAT_A)
+    MCNAPI ::std::optional<::gametest::GameTestError> $assertEntityPresent(
+        ::ActorDefinitionIdentifier const& actorIdentifier,
+        ::BlockPos const&                  pos,
+        float                              distance,
+        bool                               isPresent
+    );
+#endif
+
+#if defined(LL_PLAT_A)
     MCNAPI ::std::optional<::gametest::GameTestError> $assertEntityPresent(
         ::ActorDefinitionIdentifier const& actorIdentifier,
         ::BlockPos const&                  pos,
         float const                        distance,
         bool                               isPresent
     );
+#endif
 
     MCNAPI ::std::optional<::gametest::GameTestError>
     $assertEntityInstancePresent(::Actor const* actor, ::BlockPos const& pos, bool expectedPresent);
@@ -480,16 +511,17 @@ public:
 
     MCNAPI ::std::optional<::gametest::GameTestError> $getBlockSource(::BlockSource*& blockSourceResult);
 
-    MCAPI ::std::variant<::gametest::GameTestError, ::SimulatedPlayer*>
-    $spawnSimulatedPlayer(::std::string const& name, ::BlockPos const& pos, ::GameType gameMode);
+    LL_PLATVAL_CA(MCAPI, MCNAPI)::std::variant<::gametest::GameTestError, ::SimulatedPlayer*> $spawnSimulatedPlayer(
+        ::std::string const& name,
+        ::BlockPos const&    pos,
+        ::GameType           gameMode
+    );
 
     MCNAPI void $removeSimulatedPlayer(::SimulatedPlayer& simulatedPlayer);
 
     MCNAPI ::std::variant<::gametest::GameTestError, ::Dimension*> $getDimension();
 
     MCNAPI ::std::optional<::gametest::GameTestError> $onPlayerJump(::Mob& mob, int jumpAmount);
-
-
     // NOLINTEND
 
 public:

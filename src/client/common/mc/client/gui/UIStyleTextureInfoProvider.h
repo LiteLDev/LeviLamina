@@ -14,22 +14,48 @@ class UIStyleTextureInfoProvider : public ::IStyleTextureInfoProvider {
 public:
     // member variables
     // NOLINTBEGIN
-    ::ll::TypedStorage<8, 8, ::IUIRepository&> mUIRepository;
+    ::IUIRepository& mUIRepository;
     // NOLINTEND
-
-public:
-    // prevent constructor by default
-    UIStyleTextureInfoProvider& operator=(UIStyleTextureInfoProvider const&);
-    UIStyleTextureInfoProvider(UIStyleTextureInfoProvider const&);
-    UIStyleTextureInfoProvider();
 
 public:
     // virtual functions
     // NOLINTBEGIN
-    virtual ~UIStyleTextureInfoProvider() /*override*/ = default;
+    virtual ~UIStyleTextureInfoProvider() /*override*/;
 
     virtual ::std::optional<::IStyleTextureInfoProvider::Info> getStyleTextureInfo(::std::string_view texturePath) const
         /*override*/;
+    // NOLINTEND
+
+public:
+    // member functions
+    // NOLINTBEGIN
+#if defined(LL_PLAT_A)
+    MCNAPI explicit UIStyleTextureInfoProvider(::IUIRepository& uiRepository);
+#endif
+    // NOLINTEND
+
+public:
+    // special member functions without symbols
+    // NOLINTBEGIN
+#if defined(LL_PLAT_C)
+    explicit UIStyleTextureInfoProvider(::IUIRepository& uiRepository);
+#endif
+    // NOLINTEND
+
+public:
+    // prevent constructor by default
+    // NOLINTBEGIN
+    UIStyleTextureInfoProvider& operator=(UIStyleTextureInfoProvider const&);
+    UIStyleTextureInfoProvider();
+    UIStyleTextureInfoProvider(UIStyleTextureInfoProvider const&);
+    // NOLINTEND
+
+public:
+    // constructor thunks
+    // NOLINTBEGIN
+#if defined(LL_PLAT_A)
+    MCNAPI void* $constructor(::IUIRepository& uiRepository);
+#endif
     // NOLINTEND
 
 public:

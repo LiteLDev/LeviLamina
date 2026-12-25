@@ -22,9 +22,8 @@ public:
     public:
         // member variables
         // NOLINTBEGIN
-        ::ll::TypedStorage<8, 64, ::std::function<::std::shared_ptr<::MainMenuScreenModel>()>>
-                                                                                           mCreateMainMenuScreenModel;
-        ::ll::TypedStorage<8, 64, ::std::function<::std::shared_ptr<::PlayScreenModel>()>> mCreatePlayScreenModel;
+        ::std::function<::std::shared_ptr<::MainMenuScreenModel>()> mCreateMainMenuScreenModel;
+        ::std::function<::std::shared_ptr<::PlayScreenModel>()>     mCreatePlayScreenModel;
         // NOLINTEND
 
     public:
@@ -36,16 +35,40 @@ public:
     public:
         // destructor thunk
         // NOLINTBEGIN
-        MCNAPI void $dtor();
+        MCNAPI void $destructor();
         // NOLINTEND
     };
 
 public:
     // member variables
     // NOLINTBEGIN
-    ::ll::TypedStorage<8, 128, ::OreUI::ScreenModelProvider::FactoryFunctions> mFactoryFunctions;
-    ::ll::TypedStorage<8, 16, ::std::weak_ptr<::MainMenuScreenModel>>          mMainMenuScreenModel;
-    ::ll::TypedStorage<8, 16, ::std::weak_ptr<::PlayScreenModel>>              mPlayScreenModel;
+    ::OreUI::ScreenModelProvider::FactoryFunctions mFactoryFunctions;
+    ::std::weak_ptr<::MainMenuScreenModel>         mMainMenuScreenModel;
+    ::std::weak_ptr<::PlayScreenModel>             mPlayScreenModel;
+    // NOLINTEND
+
+public:
+    // member functions
+    // NOLINTBEGIN
+    MCNAPI ~ScreenModelProvider();
+    // NOLINTEND
+
+public:
+    // special member functions without symbols
+    // NOLINTBEGIN
+    explicit ScreenModelProvider(::OreUI::ScreenModelProvider::FactoryFunctions);
+    // NOLINTEND
+
+public:
+    // prevent constructor by default
+    // NOLINTBEGIN
+    ScreenModelProvider();
+    // NOLINTEND
+
+public:
+    // destructor thunk
+    // NOLINTBEGIN
+    MCNAPI void $destructor();
     // NOLINTEND
 };
 

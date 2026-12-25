@@ -8,9 +8,9 @@ struct TransferItemTo {
 public:
     // member variables
     // NOLINTBEGIN
-    ::ll::TypedStorage<4, 4, int> src;
-    ::ll::TypedStorage<4, 4, int> dest;
-    ::ll::TypedStorage<4, 4, int> quantity;
+    int src;
+    int dest;
+    int quantity;
     // NOLINTEND
 };
 

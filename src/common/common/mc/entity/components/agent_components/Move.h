@@ -16,31 +16,28 @@ public:
     public:
         // member variables
         // NOLINTBEGIN
-        ::ll::UntypedStorage<1, 1> mUnka9e131;
+        ::ll::UntypedStorage<1, 1> mUnk8fb2d4;
         // NOLINTEND
-
-    public:
-        // prevent constructor by default
-        Definition& operator=(Definition const&);
-        Definition(Definition const&);
-        Definition();
     };
 
 public:
     // member variables
     // NOLINTBEGIN
-    ::ll::UntypedStorage<4, 4>  mUnk7fcffc;
-    ::ll::UntypedStorage<1, 1>  mUnk69ab68;
-    ::ll::UntypedStorage<4, 8>  mUnk391dee;
-    ::ll::UntypedStorage<4, 4>  mUnk7ccd6f;
-    ::ll::UntypedStorage<4, 12> mUnk88eb9e;
+    ::ll::UntypedStorage<4, 4>  mUnk40dc9b;
+    ::ll::UntypedStorage<1, 1>  mUnkeaeb78;
+    ::ll::UntypedStorage<4, 8>  mUnkfb4d6e;
+    ::ll::UntypedStorage<4, 4>  mUnk89e645;
+    ::ll::UntypedStorage<4, 12> mUnkd5ca27;
     // NOLINTEND
 
 public:
     // prevent constructor by default
+    // NOLINTBEGIN
+#if !defined(LL_PLAT_A)
     Move& operator=(Move const&);
-    Move(Move const&);
     Move();
+#endif
+    // NOLINTEND
 };
 
 } // namespace AgentComponents

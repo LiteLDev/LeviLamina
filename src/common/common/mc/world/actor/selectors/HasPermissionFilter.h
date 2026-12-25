@@ -9,7 +9,7 @@ struct HasPermissionFilter {
 public:
     // member variables
     // NOLINTBEGIN
-    ::ll::TypedStorage<1, 1, ::ClientInputLockCategory> lockCategory;
-    ::ll::TypedStorage<1, 1, bool>                      hasLockSet;
+    ::ClientInputLockCategory lockCategory;
+    bool                      hasLockSet;
     // NOLINTEND
 };

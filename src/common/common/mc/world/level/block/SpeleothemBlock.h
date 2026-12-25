@@ -3,6 +3,7 @@
 #include "mc/_HeaderOutputPredefine.h"
 
 // auto generated inclusion list
+#include "mc/world/level/block/BlockType.h"
 #include "mc/world/level/block/FallingBlock.h"
 #include "mc/world/level/block/SpeleothemThickness.h"
 
@@ -24,12 +25,12 @@ namespace mce { class Color; }
 class SpeleothemBlock : public ::FallingBlock {
 public:
     // SpeleothemBlock inner types define
-    enum class DealsFallDamage : uchar {
+    enum class DealsFallDamage : bool {
         No  = 0,
         Yes = 1,
     };
 
-    enum class GrowsStalagmite : uchar {
+    enum class GrowsStalagmite : bool {
         No  = 0,
         Yes = 1,
     };
@@ -37,17 +38,11 @@ public:
 public:
     // member variables
     // NOLINTBEGIN
-    ::ll::TypedStorage<8, 8, ::HashedString const&>              mBlockToGrowOn;
-    ::ll::TypedStorage<4, 4, int>                                mMaxLength;
-    ::ll::TypedStorage<1, 1, ::SpeleothemBlock::GrowsStalagmite> mGrowsStalagmite;
-    ::ll::TypedStorage<4, 4, float>                              mGrowthProbability;
+    ::HashedString const&              mBlockToGrowOn;
+    int                                mMaxLength;
+    ::SpeleothemBlock::GrowsStalagmite mGrowsStalagmite;
+    float                              mGrowthProbability;
     // NOLINTEND
-
-public:
-    // prevent constructor by default
-    SpeleothemBlock& operator=(SpeleothemBlock const&);
-    SpeleothemBlock(SpeleothemBlock const&);
-    SpeleothemBlock();
 
 public:
     // virtual functions
@@ -98,6 +93,8 @@ public:
         uchar                 direction,
         ::SpeleothemThickness thickness
     ) const;
+
+    virtual ~SpeleothemBlock() /*override*/ = default;
     // NOLINTEND
 
 public:
@@ -124,8 +121,15 @@ public:
 
     MCNAPI void _createMergedTips(::BlockSource& region, ::Block const& tipBlock, ::BlockPos const& tipPos) const;
 
+#if !defined(LL_PLAT_A)
     MCNAPI ::std::optional<::BlockPos>
     _findRootBlock(::BlockSource& region, ::BlockPos const& pos, int maxSearchLength) const;
+#endif
+
+#if defined(LL_PLAT_A)
+    MCNAPI ::std::optional<::BlockPos>
+    _findRootBlock(::BlockSource& region, ::BlockPos const& pos, int const maxSearchLength) const;
+#endif
 
     MCNAPI ::std::optional<::BlockPos>
     _findTip(::BlockSource& region, ::BlockPos const& pos, uchar searchDirection, int maxSearchLength, bool) const;
@@ -133,6 +137,10 @@ public:
     MCNAPI void _grow(::BlockSource& region, ::BlockPos const& growFromPos, uchar growToDirection) const;
 
     MCNAPI void _growStalagmiteBelow(::BlockSource& region, ::BlockPos const& growIntoPos) const;
+
+#if defined(LL_PLAT_A)
+    MCNAPI bool _isStalactiteBase(::BlockSource& region, ::BlockPos const& pos) const;
+#endif
 
     MCNAPI void growStalactite(::BlockSource& region, ::BlockPos const& pos) const;
 
@@ -144,8 +152,20 @@ public:
     // NOLINTEND
 
 public:
+    // prevent constructor by default
+    // NOLINTBEGIN
+    SpeleothemBlock& operator=(SpeleothemBlock const&);
+    SpeleothemBlock();
+    SpeleothemBlock(SpeleothemBlock const&);
+    // NOLINTEND
+
+public:
     // static functions
     // NOLINTBEGIN
+#if defined(LL_PLAT_A)
+    MCNAPI static bool _isStalactite(::Block const& block);
+#endif
+
     MCNAPI static bool _isTip(::Block const& block, bool includeMergedTip);
 
     MCNAPI static bool isSpeleothemWithDirection(::Block const& block, uchar tipDirection);
@@ -154,7 +174,7 @@ public:
 public:
     // constructor thunks
     // NOLINTBEGIN
-    MCNAPI void* $ctor(
+    MCNAPI void* $constructor(
         ::std::string const&               nameId,
         int                                id,
         ::HashedString const&              blockToGrowOn,
@@ -215,8 +235,6 @@ public:
         uchar                 direction,
         ::SpeleothemThickness thickness
     ) const;
-
-
     // NOLINTEND
 
 public:

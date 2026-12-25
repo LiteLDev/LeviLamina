@@ -17,27 +17,37 @@ public:
     public:
         // member variables
         // NOLINTBEGIN
-        ::ll::TypedStorage<4, 4, int>                      mHeightMin;
-        ::ll::TypedStorage<4, 4, int>                      mHeightMax;
-        ::ll::TypedStorage<8, 48, ::SurfaceMaterialBlocks> mSurfaceMaterialBlocks;
+        int                     mHeightMin;
+        int                     mHeightMax;
+        ::SurfaceMaterialBlocks mSurfaceMaterialBlocks;
         // NOLINTEND
     };
 
 public:
     // member variables
     // NOLINTBEGIN
-    ::ll::TypedStorage<8, 24, ::std::vector<::SurfaceMaterialAdjustmentEvaluated::Element>> mAdjustments;
+    ::std::vector<::SurfaceMaterialAdjustmentEvaluated::Element> mAdjustments;
     // NOLINTEND
 
 public:
     // member functions
     // NOLINTBEGIN
+#if !defined(LL_PLAT_A)
     MCNAPI ~SurfaceMaterialAdjustmentEvaluated();
+#endif
+
+#if defined(LL_PLAT_A)
+    MCNAPI bool empty() const;
+
+    MCNAPI void makeAdjustments(::SurfaceMaterialBlocks& blockPalette, int height) const;
+#endif
     // NOLINTEND
 
 public:
     // destructor thunk
     // NOLINTBEGIN
-    MCNAPI void $dtor();
+#if !defined(LL_PLAT_A)
+    MCNAPI void $destructor();
+#endif
     // NOLINTEND
 };

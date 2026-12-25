@@ -14,6 +14,8 @@ public:
     virtual int getMaxCost(int level) const /*override*/;
 
     virtual bool isTreasureOnly() const /*override*/;
+
+    virtual ~CurseVanishingEnchant() /*override*/ = default;
     // NOLINTEND
 
 public:
@@ -24,7 +26,13 @@ public:
     MCNAPI int $getMaxCost(int level) const;
 
     MCNAPI bool $isTreasureOnly() const;
+    // NOLINTEND
 
-
+public:
+    // vftables
+    // NOLINTBEGIN
+#if defined(LL_PLAT_A)
+    MCNAPI static void** $vftable();
+#endif
     // NOLINTEND
 };

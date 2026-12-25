@@ -16,9 +16,9 @@ public:
     public:
         // member variables
         // NOLINTBEGIN
-        ::ll::TypedStorage<8, 8, uint64> mPendingCount;
-        ::ll::TypedStorage<8, 8, uint64> mTotalCount;
-        ::ll::TypedStorage<1, 1, bool>   mHasPendingCount;
+        uint64 mPendingCount;
+        uint64 mTotalCount;
+        bool   mHasPendingCount;
         // NOLINTEND
     };
 
@@ -31,11 +31,15 @@ public:
     // NOLINTEND
 
 public:
+    // special member functions without symbols
+    // NOLINTBEGIN
+    AsyncBase() = default;
+    // NOLINTEND
+
+public:
     // virtual function thunks
     // NOLINTBEGIN
     MCNAPI ::Bedrock::Threading::AsyncBase::DiagnosticInfo $getAsyncDiagnosticInfo() const;
-
-
     // NOLINTEND
 };
 

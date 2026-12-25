@@ -14,7 +14,7 @@ struct PlacedConnectionBlock {
 public:
     // member variables
     // NOLINTBEGIN
-    ::ll::TypedStorage<8, 8, ::gsl::not_null<::Block const*>> mBlock;
-    ::ll::TypedStorage<4, 4, ::PlacementConnectionHandleType> mType;
+    ::gsl::not_null<::Block const*> mBlock;
+    ::PlacementConnectionHandleType mType;
     // NOLINTEND
 };

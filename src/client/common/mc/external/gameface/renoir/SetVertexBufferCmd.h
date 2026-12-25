@@ -4,18 +4,12 @@
 
 namespace renoir {
 
-struct SetVertexBufferCmd {
+struct alignas(8) SetVertexBufferCmd {
 public:
     // member variables
     // NOLINTBEGIN
-    ::ll::UntypedStorage<4, 8> mUnkac2450;
+    ::ll::UntypedStorage<4, 4> mUnkf93f28;
     // NOLINTEND
-
-public:
-    // prevent constructor by default
-    SetVertexBufferCmd& operator=(SetVertexBufferCmd const&);
-    SetVertexBufferCmd(SetVertexBufferCmd const&);
-    SetVertexBufferCmd();
 };
 
 } // namespace renoir

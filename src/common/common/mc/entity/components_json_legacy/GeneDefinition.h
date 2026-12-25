@@ -14,16 +14,38 @@ struct GeneDefinition {
 public:
     // member variables
     // NOLINTBEGIN
-    ::ll::TypedStorage<8, 32, ::std::string>                   mName;
-    ::ll::TypedStorage<4, 8, ::IntRange>                       mAlleleRange;
-    ::ll::TypedStorage<8, 24, ::std::vector<::GeneticVariant>> mGeneticVariants;
-    ::ll::TypedStorage<1, 1, bool>                             mUseSimplifiedBreeding;
-    ::ll::TypedStorage<4, 4, float>                            mMutationRateOverride;
+    ::std::string                   mName;
+    ::IntRange                      mAlleleRange;
+    ::std::vector<::GeneticVariant> mGeneticVariants;
+    bool                            mUseSimplifiedBreeding;
+    float                           mMutationRateOverride;
     // NOLINTEND
 
 public:
     // member functions
     // NOLINTBEGIN
+    MCNAPI GeneDefinition(::GeneDefinition const&);
+
+    MCNAPI ~GeneDefinition();
+
     MCNAPI void addGeneticVariant(::GeneticVariant const& geneticVariant);
+    // NOLINTEND
+
+public:
+    // prevent constructor by default
+    // NOLINTBEGIN
+    GeneDefinition& operator=(GeneDefinition const&);
+    // NOLINTEND
+
+public:
+    // constructor thunks
+    // NOLINTBEGIN
+    MCNAPI void* $constructor(::GeneDefinition const&);
+    // NOLINTEND
+
+public:
+    // destructor thunk
+    // NOLINTBEGIN
+    MCNAPI void $destructor();
     // NOLINTEND
 };

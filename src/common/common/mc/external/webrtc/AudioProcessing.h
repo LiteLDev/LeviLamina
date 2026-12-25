@@ -3,16 +3,19 @@
 #include "mc/_HeaderOutputPredefine.h"
 
 // auto generated inclusion list
-#include "mc/external/webrtc/ArrayView.h"
 #include "mc/external/webrtc/RefCountInterface.h"
 
 // auto generated forward declare list
 // clang-format off
+#if !defined(LL_PLAT_A)
 namespace webrtc { class AecDump; }
 namespace webrtc { class ProcessingConfig; }
 namespace webrtc { class StreamConfig; }
 namespace webrtc { class TaskQueueBase; }
 namespace webrtc { struct AudioProcessingStats; }
+namespace webrtc { template <typename T0, ::std::ptrdiff_t T1> class ArrayView; }
+struct _iobuf;
+#endif
 // clang-format on
 
 namespace webrtc {
@@ -21,33 +24,36 @@ class AudioProcessing : public ::webrtc::RefCountInterface {
 public:
     // AudioProcessing inner types declare
     // clang-format off
+#if !defined(LL_PLAT_A)
     struct Config;
     class RuntimeSetting;
+#endif
     // clang-format on
 
     // AudioProcessing inner types define
+#if !defined(LL_PLAT_A)
     enum class Error : int {
-        KNoError                    = 0,
-        KUnspecifiedError           = -1,
-        KCreationFailedError        = -2,
-        KUnsupportedComponentError  = -3,
-        KUnsupportedFunctionError   = -4,
-        KNullPointerError           = -5,
-        KBadParameterError          = -6,
-        KBadSampleRateError         = -7,
-        KBadDataLengthError         = -8,
-        KBadNumberChannelsError     = -9,
-        KFileError                  = -10,
-        KStreamParameterNotSetError = -11,
-        KNotEnabledError            = -12,
-        KBadStreamParameterWarning  = -13,
+        kNoError                    = 0,
+        kUnspecifiedError           = -1,
+        kCreationFailedError        = -2,
+        kUnsupportedComponentError  = -3,
+        kUnsupportedFunctionError   = -4,
+        kNullPointerError           = -5,
+        kBadParameterError          = -6,
+        kBadSampleRateError         = -7,
+        kBadDataLengthError         = -8,
+        kBadNumberChannelsError     = -9,
+        kFileError                  = -10,
+        kStreamParameterNotSetError = -11,
+        kNotEnabledError            = -12,
+        kBadStreamParameterWarning  = -13,
     };
 
     enum class NativeRate : int {
-        KSampleRate8kHz  = 8000,
-        KSampleRate16kHz = 16000,
-        KSampleRate32kHz = 32000,
-        KSampleRate48kHz = 48000,
+        kSampleRate8kHz  = 8000,
+        kSampleRate16kHz = 16000,
+        kSampleRate32kHz = 32000,
+        kSampleRate48kHz = 48000,
     };
 
     struct Config {
@@ -79,30 +85,25 @@ public:
                 // member variables
                 // NOLINTBEGIN
                 ::ll::UntypedStorage<1, 1> mUnkb81166;
-                ::ll::UntypedStorage<4, 4> mUnkc5352a;
+                ::ll::UntypedStorage<4, 4> mUnk50838d;
                 // NOLINTEND
-
-            public:
-                // prevent constructor by default
-                AnalogMicGainEmulation& operator=(AnalogMicGainEmulation const&);
-                AnalogMicGainEmulation(AnalogMicGainEmulation const&);
-                AnalogMicGainEmulation();
             };
 
         public:
             // member variables
             // NOLINTBEGIN
             ::ll::UntypedStorage<1, 1> mUnka287df;
-            ::ll::UntypedStorage<4, 4> mUnk6d6b4b;
-            ::ll::UntypedStorage<4, 4> mUnk153346;
-            ::ll::UntypedStorage<4, 8> mUnkd49fb4;
+            ::ll::UntypedStorage<4, 4> mUnk803cc9;
+            ::ll::UntypedStorage<4, 4> mUnkcec02b;
+            ::ll::UntypedStorage<4, 8> mUnkb6dfa6;
             // NOLINTEND
 
         public:
             // prevent constructor by default
+            // NOLINTBEGIN
             CaptureLevelAdjustment& operator=(CaptureLevelAdjustment const&);
-            CaptureLevelAdjustment(CaptureLevelAdjustment const&);
             CaptureLevelAdjustment();
+            // NOLINTEND
         };
 
         struct EchoCanceller {
@@ -114,12 +115,6 @@ public:
             ::ll::UntypedStorage<1, 1> mUnk6cdf68;
             ::ll::UntypedStorage<1, 1> mUnk2171df;
             // NOLINTEND
-
-        public:
-            // prevent constructor by default
-            EchoCanceller& operator=(EchoCanceller const&);
-            EchoCanceller(EchoCanceller const&);
-            EchoCanceller();
         };
 
         struct GainController1 {
@@ -131,9 +126,9 @@ public:
 
             // GainController1 inner types define
             enum class Mode : int {
-                KAdaptiveAnalog  = 0,
-                KAdaptiveDigital = 1,
-                KFixedDigital    = 2,
+                kAdaptiveAnalog  = 0,
+                kAdaptiveDigital = 1,
+                kFixedDigital    = 2,
             };
 
             struct AnalogGainController {
@@ -148,67 +143,70 @@ public:
                 public:
                     // ClippingPredictor inner types define
                     enum class Mode : int {
-                        KClippingEventPrediction            = 0,
-                        KAdaptiveStepClippingPeakPrediction = 1,
-                        KFixedStepClippingPeakPrediction    = 2,
+                        kClippingEventPrediction            = 0,
+                        kAdaptiveStepClippingPeakPrediction = 1,
+                        kFixedStepClippingPeakPrediction    = 2,
                     };
 
                 public:
                     // member variables
                     // NOLINTBEGIN
                     ::ll::UntypedStorage<1, 1> mUnkfbd79b;
-                    ::ll::UntypedStorage<4, 4> mUnk6c731f;
-                    ::ll::UntypedStorage<4, 4> mUnk561ac8;
-                    ::ll::UntypedStorage<4, 4> mUnkeda3fb;
-                    ::ll::UntypedStorage<4, 4> mUnk426854;
-                    ::ll::UntypedStorage<4, 4> mUnk990871;
-                    ::ll::UntypedStorage<4, 4> mUnk3e59d8;
+                    ::ll::UntypedStorage<4, 4> mUnk4c8693;
+                    ::ll::UntypedStorage<4, 4> mUnkceb802;
+                    ::ll::UntypedStorage<4, 4> mUnk22dfa0;
+                    ::ll::UntypedStorage<4, 4> mUnk430406;
+                    ::ll::UntypedStorage<4, 4> mUnka59292;
+                    ::ll::UntypedStorage<4, 4> mUnkebf976;
                     ::ll::UntypedStorage<1, 1> mUnka25776;
                     // NOLINTEND
 
                 public:
                     // prevent constructor by default
+                    // NOLINTBEGIN
                     ClippingPredictor& operator=(ClippingPredictor const&);
-                    ClippingPredictor(ClippingPredictor const&);
                     ClippingPredictor();
+                    // NOLINTEND
                 };
 
             public:
                 // member variables
                 // NOLINTBEGIN
                 ::ll::UntypedStorage<1, 1>  mUnk681a13;
-                ::ll::UntypedStorage<4, 4>  mUnk181d6f;
-                ::ll::UntypedStorage<4, 4>  mUnk2e6f45;
+                ::ll::UntypedStorage<4, 4>  mUnka6e3c4;
+                ::ll::UntypedStorage<4, 4>  mUnke7cf32;
                 ::ll::UntypedStorage<1, 1>  mUnkd13cea;
-                ::ll::UntypedStorage<4, 4>  mUnk1014a4;
-                ::ll::UntypedStorage<4, 4>  mUnk152fb6;
-                ::ll::UntypedStorage<4, 4>  mUnk9c4d36;
-                ::ll::UntypedStorage<4, 32> mUnkc4a29c;
+                ::ll::UntypedStorage<4, 4>  mUnkf86ea2;
+                ::ll::UntypedStorage<4, 4>  mUnk2536d1;
+                ::ll::UntypedStorage<4, 4>  mUnk5d4087;
+                ::ll::UntypedStorage<4, 32> mUnkd98840;
                 // NOLINTEND
 
             public:
                 // prevent constructor by default
+                // NOLINTBEGIN
                 AnalogGainController& operator=(AnalogGainController const&);
-                AnalogGainController(AnalogGainController const&);
                 AnalogGainController();
+                // NOLINTEND
             };
 
         public:
             // member variables
             // NOLINTBEGIN
             ::ll::UntypedStorage<1, 1>  mUnk39034a;
-            ::ll::UntypedStorage<4, 4>  mUnkae39cc;
-            ::ll::UntypedStorage<4, 4>  mUnk69ccfd;
-            ::ll::UntypedStorage<4, 4>  mUnkb9580d;
+            ::ll::UntypedStorage<4, 4>  mUnk2e0ad4;
+            ::ll::UntypedStorage<4, 4>  mUnk34aa63;
+            ::ll::UntypedStorage<4, 4>  mUnkc2a0b1;
             ::ll::UntypedStorage<1, 1>  mUnk9d8147;
-            ::ll::UntypedStorage<4, 60> mUnk1b2f78;
+            ::ll::UntypedStorage<4, 60> mUnkda8bd9;
             // NOLINTEND
 
         public:
             // prevent constructor by default
+            // NOLINTBEGIN
             GainController1& operator=(GainController1 const&);
-            GainController1(GainController1 const&);
             GainController1();
+            // NOLINTEND
         };
 
         struct GainController2 {
@@ -226,32 +224,27 @@ public:
                 // member variables
                 // NOLINTBEGIN
                 ::ll::UntypedStorage<1, 1> mUnk4a4de2;
-                ::ll::UntypedStorage<4, 4> mUnkbb4e0f;
-                ::ll::UntypedStorage<4, 4> mUnkb90bf1;
-                ::ll::UntypedStorage<4, 4> mUnk434c87;
-                ::ll::UntypedStorage<4, 4> mUnk56701e;
-                ::ll::UntypedStorage<4, 4> mUnk6f79c7;
+                ::ll::UntypedStorage<4, 4> mUnk62caf2;
+                ::ll::UntypedStorage<4, 4> mUnk4af7a9;
+                ::ll::UntypedStorage<4, 4> mUnk7f755d;
+                ::ll::UntypedStorage<4, 4> mUnk87b0fb;
+                ::ll::UntypedStorage<4, 4> mUnk8fc2c1;
                 // NOLINTEND
 
             public:
                 // prevent constructor by default
+                // NOLINTBEGIN
                 AdaptiveDigital& operator=(AdaptiveDigital const&);
-                AdaptiveDigital(AdaptiveDigital const&);
                 AdaptiveDigital();
+                // NOLINTEND
             };
 
             struct FixedDigital {
             public:
                 // member variables
                 // NOLINTBEGIN
-                ::ll::UntypedStorage<4, 4> mUnk4dfd34;
+                ::ll::UntypedStorage<4, 4> mUnkbd0401;
                 // NOLINTEND
-
-            public:
-                // prevent constructor by default
-                FixedDigital& operator=(FixedDigital const&);
-                FixedDigital(FixedDigital const&);
-                FixedDigital();
             };
 
             struct InputVolumeController {
@@ -260,28 +253,23 @@ public:
                 // NOLINTBEGIN
                 ::ll::UntypedStorage<1, 1> mUnkb10c80;
                 // NOLINTEND
-
-            public:
-                // prevent constructor by default
-                InputVolumeController& operator=(InputVolumeController const&);
-                InputVolumeController(InputVolumeController const&);
-                InputVolumeController();
             };
 
         public:
             // member variables
             // NOLINTBEGIN
             ::ll::UntypedStorage<1, 1>  mUnk77bbe3;
-            ::ll::UntypedStorage<1, 1>  mUnkf60b75;
-            ::ll::UntypedStorage<4, 24> mUnkbd6377;
-            ::ll::UntypedStorage<4, 4>  mUnk342986;
+            ::ll::UntypedStorage<1, 1>  mUnk7f858a;
+            ::ll::UntypedStorage<4, 24> mUnkf222af;
+            ::ll::UntypedStorage<4, 4>  mUnk9e51f9;
             // NOLINTEND
 
         public:
             // prevent constructor by default
+            // NOLINTBEGIN
             GainController2& operator=(GainController2 const&);
-            GainController2(GainController2 const&);
             GainController2();
+            // NOLINTEND
         };
 
         struct HighPassFilter {
@@ -291,61 +279,57 @@ public:
             ::ll::UntypedStorage<1, 1> mUnka88627;
             ::ll::UntypedStorage<1, 1> mUnk5aa257;
             // NOLINTEND
-
-        public:
-            // prevent constructor by default
-            HighPassFilter& operator=(HighPassFilter const&);
-            HighPassFilter(HighPassFilter const&);
-            HighPassFilter();
         };
 
         struct NoiseSuppression {
         public:
             // NoiseSuppression inner types define
             enum class Level : int {
-                KLow      = 0,
-                KModerate = 1,
-                KHigh     = 2,
-                KVeryHigh = 3,
+                kLow      = 0,
+                kModerate = 1,
+                kHigh     = 2,
+                kVeryHigh = 3,
             };
 
         public:
             // member variables
             // NOLINTBEGIN
             ::ll::UntypedStorage<1, 1> mUnkacd85c;
-            ::ll::UntypedStorage<4, 4> mUnk24b182;
+            ::ll::UntypedStorage<4, 4> mUnk2d1aa5;
             ::ll::UntypedStorage<1, 1> mUnke3c317;
             // NOLINTEND
 
         public:
             // prevent constructor by default
+            // NOLINTBEGIN
             NoiseSuppression& operator=(NoiseSuppression const&);
-            NoiseSuppression(NoiseSuppression const&);
             NoiseSuppression();
+            // NOLINTEND
         };
 
         struct Pipeline {
         public:
             // Pipeline inner types define
             enum class DownmixMethod : int {
-                KAverageChannels = 0,
-                KUseFirstChannel = 1,
+                kAverageChannels = 0,
+                kUseFirstChannel = 1,
             };
 
         public:
             // member variables
             // NOLINTBEGIN
-            ::ll::UntypedStorage<4, 4> mUnk6a1ac1;
+            ::ll::UntypedStorage<4, 4> mUnka566f5;
             ::ll::UntypedStorage<1, 1> mUnk774cfa;
             ::ll::UntypedStorage<1, 1> mUnkf45569;
-            ::ll::UntypedStorage<4, 4> mUnk7c87d2;
+            ::ll::UntypedStorage<4, 4> mUnkf3675b;
             // NOLINTEND
 
         public:
             // prevent constructor by default
+            // NOLINTBEGIN
             Pipeline& operator=(Pipeline const&);
-            Pipeline(Pipeline const&);
             Pipeline();
+            // NOLINTEND
         };
 
         struct PreAmplifier {
@@ -353,14 +337,8 @@ public:
             // member variables
             // NOLINTBEGIN
             ::ll::UntypedStorage<1, 1> mUnk278b7f;
-            ::ll::UntypedStorage<4, 4> mUnkddaf90;
+            ::ll::UntypedStorage<4, 4> mUnk7f1737;
             // NOLINTEND
-
-        public:
-            // prevent constructor by default
-            PreAmplifier& operator=(PreAmplifier const&);
-            PreAmplifier(PreAmplifier const&);
-            PreAmplifier();
         };
 
         struct TransientSuppression {
@@ -369,33 +347,28 @@ public:
             // NOLINTBEGIN
             ::ll::UntypedStorage<1, 1> mUnke6e9cd;
             // NOLINTEND
-
-        public:
-            // prevent constructor by default
-            TransientSuppression& operator=(TransientSuppression const&);
-            TransientSuppression(TransientSuppression const&);
-            TransientSuppression();
         };
 
     public:
         // member variables
         // NOLINTBEGIN
-        ::ll::UntypedStorage<4, 12> mUnkc32b4d;
-        ::ll::UntypedStorage<4, 8>  mUnk72deaa;
-        ::ll::UntypedStorage<4, 20> mUnk67ae26;
-        ::ll::UntypedStorage<1, 2>  mUnk6ee2da;
-        ::ll::UntypedStorage<1, 4>  mUnke928c4;
-        ::ll::UntypedStorage<4, 12> mUnk756123;
-        ::ll::UntypedStorage<1, 1>  mUnk1237fa;
-        ::ll::UntypedStorage<4, 80> mUnke1742d;
-        ::ll::UntypedStorage<4, 32> mUnk51a21f;
+        ::ll::UntypedStorage<4, 12> mUnke2710d;
+        ::ll::UntypedStorage<4, 8>  mUnke6fa4f;
+        ::ll::UntypedStorage<4, 20> mUnkfacf86;
+        ::ll::UntypedStorage<1, 2>  mUnk47e350;
+        ::ll::UntypedStorage<1, 4>  mUnk49d653;
+        ::ll::UntypedStorage<4, 12> mUnkbe98e5;
+        ::ll::UntypedStorage<1, 1>  mUnk93aa55;
+        ::ll::UntypedStorage<4, 80> mUnk60681b;
+        ::ll::UntypedStorage<4, 32> mUnk208166;
         // NOLINTEND
 
     public:
         // prevent constructor by default
+        // NOLINTBEGIN
         Config& operator=(Config const&);
-        Config(Config const&);
         Config();
+        // NOLINTEND
     };
 
     class RuntimeSetting {
@@ -403,64 +376,76 @@ public:
         // RuntimeSetting inner types declare
         // clang-format off
         struct PlayoutAudioDeviceInfo;
+        union U;
         // clang-format on
 
         // RuntimeSetting inner types define
         enum class Type : int {
-            KNotSpecified                         = 0,
-            KCapturePreGain                       = 1,
-            KCaptureCompressionGain               = 2,
-            KCaptureFixedPostGain                 = 3,
-            KPlayoutVolumeChange                  = 4,
-            KCustomRenderProcessingRuntimeSetting = 5,
-            KPlayoutAudioDeviceChange             = 6,
-            KCapturePostGain                      = 7,
-            KCaptureOutputUsed                    = 8,
+            kNotSpecified                         = 0,
+            kCapturePreGain                       = 1,
+            kCaptureCompressionGain               = 2,
+            kCaptureFixedPostGain                 = 3,
+            kPlayoutVolumeChange                  = 4,
+            kCustomRenderProcessingRuntimeSetting = 5,
+            kPlayoutAudioDeviceChange             = 6,
+            kCapturePostGain                      = 7,
+            kCaptureOutputUsed                    = 8,
         };
 
         struct PlayoutAudioDeviceInfo {
         public:
             // member variables
             // NOLINTBEGIN
-            ::ll::UntypedStorage<4, 4> mUnk419420;
-            ::ll::UntypedStorage<4, 4> mUnk76aa4a;
+            ::ll::UntypedStorage<4, 4> mUnk302a8e;
+            ::ll::UntypedStorage<4, 4> mUnk690dca;
             // NOLINTEND
-
-        public:
-            // prevent constructor by default
-            PlayoutAudioDeviceInfo& operator=(PlayoutAudioDeviceInfo const&);
-            PlayoutAudioDeviceInfo(PlayoutAudioDeviceInfo const&);
-            PlayoutAudioDeviceInfo();
         };
 
         union U {
         public:
             // member variables
             // NOLINTBEGIN
-            ::ll::UntypedStorage<1, 8> mUnk2e8ef6;
-            ::ll::UntypedStorage<4, 8> mUnk6147ee;
-            ::ll::UntypedStorage<4, 8> mUnk37edb9;
-            ::ll::UntypedStorage<4, 8> mUnk9852fd;
+            ::ll::UntypedStorage<4, 4> mUnk5d62eb;
+            ::ll::UntypedStorage<4, 4> mUnk844d19;
+            ::ll::UntypedStorage<1, 1> mUnk2e8ef6;
+            ::ll::UntypedStorage<4, 8> mUnk97869c;
             // NOLINTEND
         };
 
     public:
         // member variables
         // NOLINTBEGIN
-        ::ll::UntypedStorage<4, 4> mUnk3684bd;
-        ::ll::UntypedStorage<4, 8> mUnk7644ee;
+        ::ll::UntypedStorage<4, 4> mUnk42a3b4;
+        ::ll::UntypedStorage<4, 8> mUnk5d78ff;
+        // NOLINTEND
+
+    public:
+        // special member functions without symbols
+        // NOLINTBEGIN
+        RuntimeSetting() = default;
+
+        RuntimeSetting(::webrtc::AudioProcessing::RuntimeSetting::Type, float);
+
+        RuntimeSetting(::webrtc::AudioProcessing::RuntimeSetting::Type, int);
+
+        RuntimeSetting(
+            ::webrtc::AudioProcessing::RuntimeSetting::Type,
+            ::webrtc::AudioProcessing::RuntimeSetting::PlayoutAudioDeviceInfo
+        );
         // NOLINTEND
 
     public:
         // prevent constructor by default
+        // NOLINTBEGIN
         RuntimeSetting& operator=(RuntimeSetting const&);
-        RuntimeSetting(RuntimeSetting const&);
-        RuntimeSetting();
+        // NOLINTEND
     };
+#endif
 
 public:
     // virtual functions
     // NOLINTBEGIN
+#if !defined(LL_PLAT_A)
     virtual ~AudioProcessing() /*override*/ = default;
 
     virtual int Initialize() = 0;
@@ -534,6 +519,7 @@ public:
     virtual ::webrtc::AudioProcessingStats GetStatistics(bool) = 0;
 
     virtual ::webrtc::AudioProcessing::Config GetConfig() const = 0;
+#endif
     // NOLINTEND
 };
 

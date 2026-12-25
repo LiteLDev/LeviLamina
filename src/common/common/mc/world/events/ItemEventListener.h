@@ -97,7 +97,5 @@ public:
     MCNAPI ::EventResult $onItemSelected(::ItemStackBase const&);
 
     MCNAPI ::EventResult $onItemDefinitionEventTriggered(::ItemStackBase const& item, ::std::string const& event);
-
-
     // NOLINTEND
 };

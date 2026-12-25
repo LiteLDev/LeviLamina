@@ -6,15 +6,9 @@ struct JSOpCode {
 public:
     // member variables
     // NOLINTBEGIN
-    ::ll::UntypedStorage<1, 1> mUnkdd882a;
-    ::ll::UntypedStorage<1, 1> mUnkeb96ad;
-    ::ll::UntypedStorage<1, 1> mUnkb622da;
-    ::ll::UntypedStorage<1, 1> mUnk26fd7d;
+    ::ll::UntypedStorage<1, 1> mUnkc79068;
+    ::ll::UntypedStorage<1, 1> mUnka00282;
+    ::ll::UntypedStorage<1, 1> mUnkd743f1;
+    ::ll::UntypedStorage<1, 1> mUnk71535e;
     // NOLINTEND
-
-public:
-    // prevent constructor by default
-    JSOpCode& operator=(JSOpCode const&);
-    JSOpCode(JSOpCode const&);
-    JSOpCode();
 };

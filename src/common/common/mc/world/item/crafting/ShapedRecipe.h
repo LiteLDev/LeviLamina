@@ -17,13 +17,13 @@ class ShapedRecipe : public ::Recipe {
 public:
     // member variables
     // NOLINTBEGIN
-    ::ll::TypedStorage<1, 1, bool> mAssumeSymmetry;
+    bool mAssumeSymmetry;
     // NOLINTEND
 
 public:
     // virtual functions
     // NOLINTBEGIN
-    virtual ~ShapedRecipe() /*override*/ = default;
+    virtual ~ShapedRecipe() /*override*/;
 
     virtual ::std::vector<::ItemInstance> const& assemble(::CraftingContainer&, ::CraftingContext&) const /*override*/;
 
@@ -41,30 +41,72 @@ public:
 public:
     // member functions
     // NOLINTBEGIN
+#if defined(LL_PLAT_A)
+    MCNAPI ShapedRecipe(::Recipe::ConstructionContext&& context, int width, int height, bool assumeSymmetry);
+
+    MCNAPI bool assumeSymmetry() const;
+#endif
+
     MCNAPI bool matches(::CraftingContainer const& craftSlots, int xOffs, int yOffs, bool xFlip) const;
+    // NOLINTEND
+
+public:
+    // special member functions without symbols
+    // NOLINTBEGIN
+    ShapedRecipe(::ShapedRecipe const&) = default;
+
+    ShapedRecipe(::ShapedRecipe&&) = default;
+
+#if !defined(LL_PLAT_A)
+    ShapedRecipe(::Recipe::ConstructionContext&& context, int width, int height, bool assumeSymmetry);
+#endif
+    // NOLINTEND
+
+public:
+    // prevent constructor by default
+    // NOLINTBEGIN
+    ShapedRecipe& operator=(ShapedRecipe const&);
+    ShapedRecipe();
+    // NOLINTEND
+
+public:
+    // constructor thunks
+    // NOLINTBEGIN
+#if defined(LL_PLAT_A)
+    MCNAPI void* $constructor(::Recipe::ConstructionContext&& context, int width, int height, bool assumeSymmetry);
+#endif
+    // NOLINTEND
+
+public:
+    // destructor thunk
+    // NOLINTBEGIN
+#if defined(LL_PLAT_A)
+    MCNAPI void $destructor();
+#endif
     // NOLINTEND
 
 public:
     // virtual function thunks
     // NOLINTBEGIN
-    MCFOLD ::std::vector<::ItemInstance> const& $assemble(::CraftingContainer&, ::CraftingContext&) const;
+    LL_PLATVAL_CA(
+        MCFOLD,
+        MCNAPI
+    )::std::vector<::ItemInstance> const& $assemble(::CraftingContainer&, ::CraftingContext&) const;
 
-    MCAPI int $getCraftingSize() const;
+    LL_PLATVAL_CA(MCAPI, MCNAPI) int $getCraftingSize() const;
 
-    MCFOLD ::RecipeIngredient const& $getIngredient(int x, int y) const;
+    LL_PLATVAL_CA(MCFOLD, MCNAPI)::RecipeIngredient const& $getIngredient(int x, int y) const;
 
-    MCFOLD bool $isShapeless() const;
+    LL_PLATVAL_CA(MCFOLD, MCNAPI) bool $isShapeless() const;
 
-    MCAPI bool $matches(::CraftingContainer const& craftSlots, ::CraftingContext const&) const;
+    LL_PLATVAL_CA(MCAPI, MCNAPI) bool $matches(::CraftingContainer const& craftSlots, ::CraftingContext const&) const;
 
-    MCAPI int $size() const;
-
-
+    LL_PLATVAL_CA(MCAPI, MCNAPI) int $size() const;
     // NOLINTEND
 
 public:
     // vftables
     // NOLINTBEGIN
-    MCAPI static void** $vftable();
+    LL_PLATVAL_CA(MCAPI, MCNAPI) static void** $vftable();
     // NOLINTEND
 };

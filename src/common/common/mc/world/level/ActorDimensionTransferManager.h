@@ -19,14 +19,10 @@ class ActorDimensionTransferManager {
 public:
     // member variables
     // NOLINTBEGIN
-    ::ll::TypedStorage<8, 8, ::gsl::not_null<::std::unique_ptr<::IActorDimensionTransferer>>> mActorDimensionTransferer;
-    ::ll::TypedStorage<8, 24, ::Bedrock::NotNullNonOwnerPtr<::DimensionManager> const>        mDimensionManager;
-    ::ll::TypedStorage<8, 24, ::Bedrock::NotNullNonOwnerPtr<::PortalForcer> const>            mPortalForcer;
+    ::gsl::not_null<::std::unique_ptr<::IActorDimensionTransferer>> mActorDimensionTransferer;
+    ::Bedrock::NotNullNonOwnerPtr<::DimensionManager> const         mDimensionManager;
+    ::Bedrock::NotNullNonOwnerPtr<::PortalForcer> const             mPortalForcer;
     // NOLINTEND
-
-public:
-    // prevent constructor by default
-    ActorDimensionTransferManager();
 
 public:
     // member functions
@@ -37,18 +33,24 @@ public:
         ::Bedrock::NotNullNonOwnerPtr<::PortalForcer>     portalForcer
     );
 
-    MCAPI void
-    actorChangeDimension(::Actor& actor, ::ActorDimensionTransferRequest const& actorDimensionTransferRequest);
-
-    MCAPI bool canChangeDimension(::Actor const& actor, ::DimensionType toId);
-
     MCNAPI ~ActorDimensionTransferManager();
+
+    LL_PLATVAL_CA(MCAPI, MCNAPI)
+    void actorChangeDimension(::Actor& actor, ::ActorDimensionTransferRequest const& actorDimensionTransferRequest);
+
+    LL_PLATVAL_CA(MCAPI, MCNAPI) bool canChangeDimension(::Actor const& actor, ::DimensionType toId);
+    // NOLINTEND
+
+public:
+    // prevent constructor by default
+    // NOLINTBEGIN
+    ActorDimensionTransferManager();
     // NOLINTEND
 
 public:
     // constructor thunks
     // NOLINTBEGIN
-    MCNAPI void* $ctor(
+    MCNAPI void* $constructor(
         ::std::unique_ptr<::IActorDimensionTransferer>    actorDimensionTransferer,
         ::Bedrock::NotNullNonOwnerPtr<::DimensionManager> dimensionManager,
         ::Bedrock::NotNullNonOwnerPtr<::PortalForcer>     portalForcer
@@ -58,6 +60,6 @@ public:
 public:
     // destructor thunk
     // NOLINTBEGIN
-    MCNAPI void $dtor();
+    MCNAPI void $destructor();
     // NOLINTEND
 };

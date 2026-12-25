@@ -16,9 +16,9 @@ struct PiercingWeaponItemComponent {
 public:
     // member variables
     // NOLINTBEGIN
-    ::ll::TypedStorage<4, 8, ::SharedTypes::FloatRange>                   mReach;
-    ::ll::TypedStorage<4, 12, ::std::optional<::SharedTypes::FloatRange>> mCreativeReach;
-    ::ll::TypedStorage<4, 4, float>                                       mHitboxMargin;
+    ::SharedTypes::FloatRange                  mReach;
+    ::std::optional<::SharedTypes::FloatRange> mCreativeReach;
+    float                                      mHitboxMargin;
     // NOLINTEND
 
 public:
@@ -30,7 +30,9 @@ public:
 public:
     // static variables
     // NOLINTBEGIN
-    MCNAPI static ::std::string_view const& NAME();
+#if !defined(LL_PLAT_A)
+    MCAPI static ::std::string_view const& NAME();
+#endif
     // NOLINTEND
 };
 

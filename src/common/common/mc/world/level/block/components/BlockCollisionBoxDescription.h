@@ -18,13 +18,9 @@ struct BlockCollisionBoxDescription : public ::BlockComponentDescription {
 public:
     // member variables
     // NOLINTBEGIN
-    ::ll::TypedStorage<1, 1, bool>                   mEnabled;
-    ::ll::TypedStorage<8, 24, ::std::vector<::AABB>> mBoxes;
+    bool                  mEnabled;
+    ::std::vector<::AABB> mBoxes;
     // NOLINTEND
-
-public:
-    // prevent constructor by default
-    BlockCollisionBoxDescription();
 
 public:
     // virtual functions
@@ -40,12 +36,38 @@ public:
     virtual ::std::unique_ptr<::CompoundTag> buildNetworkTag(::cereal::ReflectionCtx const& ctx) const /*override*/;
 
     virtual void initializeFromNetwork(::CompoundTag const& tag, ::cereal::ReflectionCtx const& ctx) /*override*/;
+
+    virtual ~BlockCollisionBoxDescription() /*override*/ = default;
     // NOLINTEND
 
 public:
     // member functions
     // NOLINTBEGIN
+#if defined(LL_PLAT_A)
+    MCNAPI explicit BlockCollisionBoxDescription(bool enabled);
+#endif
+
+#if !defined(LL_PLAT_A)
     MCNAPI BlockCollisionBoxDescription(::Vec3 const& min, ::Vec3 const& max, bool hasLegacyCoordinates);
+#endif
+
+#if defined(LL_PLAT_A)
+    MCNAPI BlockCollisionBoxDescription(::Vec3 const& min, ::Vec3 const& max, bool const hasLegacyCoordinates);
+#endif
+    // NOLINTEND
+
+public:
+    // special member functions without symbols
+    // NOLINTBEGIN
+    BlockCollisionBoxDescription() = default;
+
+#if !defined(LL_PLAT_A)
+    explicit BlockCollisionBoxDescription(bool enabled);
+#endif
+
+    explicit BlockCollisionBoxDescription(::AABB const&);
+
+    explicit BlockCollisionBoxDescription(::std::vector<::AABB>);
     // NOLINTEND
 
 public:
@@ -57,7 +79,23 @@ public:
 public:
     // constructor thunks
     // NOLINTBEGIN
-    MCNAPI void* $ctor(::Vec3 const& min, ::Vec3 const& max, bool hasLegacyCoordinates);
+#if defined(LL_PLAT_A)
+    MCNAPI void* $constructor(bool enabled);
+#endif
+
+#if !defined(LL_PLAT_A)
+    MCNAPI void* $constructor(::Vec3 const& min, ::Vec3 const& max, bool hasLegacyCoordinates);
+#endif
+
+#if defined(LL_PLAT_A)
+    MCNAPI void* $constructor(::Vec3 const& min, ::Vec3 const& max, bool const hasLegacyCoordinates);
+#endif
+    // NOLINTEND
+
+public:
+    // destructor thunk
+    // NOLINTBEGIN
+    MCNAPI void $destructor();
     // NOLINTEND
 
 public:
@@ -74,8 +112,6 @@ public:
     MCNAPI ::std::unique_ptr<::CompoundTag> $buildNetworkTag(::cereal::ReflectionCtx const& ctx) const;
 
     MCNAPI void $initializeFromNetwork(::CompoundTag const& tag, ::cereal::ReflectionCtx const& ctx);
-
-
     // NOLINTEND
 
 public:

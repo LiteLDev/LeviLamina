@@ -4,19 +4,18 @@
 
 namespace renoir {
 
-struct SetPSTexturesCmd {
+#if defined(LL_PLAT_C)
+struct SetPSTexturesCmd
+#else
+struct alignas(8) SetPSTexturesCmd
+#endif
+{
 public:
     // member variables
     // NOLINTBEGIN
-    ::ll::UntypedStorage<4, 4> mUnkcab4d8;
-    ::ll::UntypedStorage<4, 4> mUnk9b77be;
+    ::ll::UntypedStorage<4, 4> mUnk835409;
+    ::ll::UntypedStorage<4, 4> mUnk8e5e12;
     // NOLINTEND
-
-public:
-    // prevent constructor by default
-    SetPSTexturesCmd& operator=(SetPSTexturesCmd const&);
-    SetPSTexturesCmd(SetPSTexturesCmd const&);
-    SetPSTexturesCmd();
 };
 
 } // namespace renoir

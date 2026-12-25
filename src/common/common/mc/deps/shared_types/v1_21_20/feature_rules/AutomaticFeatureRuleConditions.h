@@ -11,20 +11,40 @@ struct AutomaticFeatureRuleConditions {
 public:
     // member variables
     // NOLINTBEGIN
-    ::ll::TypedStorage<8, 240, ::std::optional<::SharedTypes::v1_21_20::FilterGroupData>> mBiomeFilter;
-    ::ll::TypedStorage<8, 32, ::std::string>                                              mPlacementPass;
+    ::std::optional<::SharedTypes::v1_21_20::FilterGroupData> mBiomeFilter;
+    ::std::string                                             mPlacementPass;
     // NOLINTEND
 
 public:
     // member functions
     // NOLINTBEGIN
+#if !defined(LL_PLAT_A)
+    MCNAPI AutomaticFeatureRuleConditions(::SharedTypes::v1_21_20::AutomaticFeatureRuleConditions const&);
+#endif
+
     MCNAPI ~AutomaticFeatureRuleConditions();
+
+#if !defined(LL_PLAT_A)
+    MCNAPI ::SharedTypes::v1_21_20::AutomaticFeatureRuleConditions&
+    operator=(::SharedTypes::v1_21_20::AutomaticFeatureRuleConditions const&);
+
+    MCNAPI ::SharedTypes::v1_21_20::AutomaticFeatureRuleConditions&
+    operator=(::SharedTypes::v1_21_20::AutomaticFeatureRuleConditions&&);
+#endif
+    // NOLINTEND
+
+public:
+    // constructor thunks
+    // NOLINTBEGIN
+#if !defined(LL_PLAT_A)
+    MCNAPI void* $constructor(::SharedTypes::v1_21_20::AutomaticFeatureRuleConditions const&);
+#endif
     // NOLINTEND
 
 public:
     // destructor thunk
     // NOLINTBEGIN
-    MCNAPI void $dtor();
+    MCNAPI void $destructor();
     // NOLINTEND
 };
 

@@ -17,7 +17,13 @@ class ClientMoveInputHandler {
 public:
     // virtual functions
     // NOLINTBEGIN
+#if defined(LL_PLAT_C)
     virtual ~ClientMoveInputHandler() = default;
+#endif
+
+#if defined(LL_PLAT_A)
+    virtual ~ClientMoveInputHandler();
+#endif
 
     virtual void registerInputHandlers(::InputHandler& inputHandler, ::IClientInstance const& client) = 0;
     // NOLINTEND
@@ -56,6 +62,14 @@ public:
 
     MCNAPI static void _updateClientMoveVector(float x, float y, ::FocusImpact, ::IClientInstance& client);
 
-    MCAPI static ::MoveInputComponent* getMoveInput(::IClientInstance& client);
+    LL_PLATVAL_SC(MCNAPI, MCAPI) static ::MoveInputComponent* getMoveInput(::IClientInstance& client);
+    // NOLINTEND
+
+public:
+    // destructor thunk
+    // NOLINTBEGIN
+#if defined(LL_PLAT_A)
+    MCNAPI void $destructor();
+#endif
     // NOLINTEND
 };

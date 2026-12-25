@@ -4,11 +4,11 @@
 
 namespace Scripting {
 
-enum class Plane : int {
+enum class Plane : LL_PLATVAL_CA(int, uint){
     NoPlane = 0,
-    Xy      = 1,
-    Xz      = 2,
-    Yz      = 4,
+    XY      = 1,
+    XZ      = 2,
+    YZ      = 4,
 };
 
 }

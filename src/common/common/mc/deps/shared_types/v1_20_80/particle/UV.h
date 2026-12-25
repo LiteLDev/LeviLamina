@@ -6,59 +6,72 @@
 #include "mc/deps/shared_types/legacy/ExpressionNode.h"
 #include "mc/deps/shared_types/v1_20_80/particle/FlipBook.h"
 
+// auto generated forward declare list
+// clang-format off
+#if defined(LL_PLAT_A)
+namespace cereal { struct ReflectionCtx; }
+#endif
+// clang-format on
+
 namespace SharedTypes::v1_20_80 {
 
 struct UV {
 public:
     // member variables
     // NOLINTBEGIN
-    ::ll::TypedStorage<4, 4, int>                                                     mWidth;
-    ::ll::TypedStorage<4, 4, int>                                                     mHeight;
-    ::ll::TypedStorage<8, 96, ::std::array<::SharedTypes::Legacy::ExpressionNode, 2>> mUVExpr;
-    ::ll::TypedStorage<8, 96, ::std::array<::SharedTypes::Legacy::ExpressionNode, 2>> mUVSizeExpr;
-    ::ll::TypedStorage<8, 184, ::std::optional<::SharedTypes::v1_20_80::FlipBook>>    mFlipBook;
+    int                                                    mWidth;
+    int                                                    mHeight;
+    ::std::array<::SharedTypes::Legacy::ExpressionNode, 2> mUVExpr;
+    ::std::array<::SharedTypes::Legacy::ExpressionNode, 2> mUVSizeExpr;
+    ::std::optional<::SharedTypes::v1_20_80::FlipBook>     mFlipBook;
     // NOLINTEND
 
-#ifdef LL_PLAT_S
-#else // LL_PLAT_C
-public:
-    // prevent constructor by default
-    UV& operator=(UV const&);
-    UV();
-
-#endif
 public:
     // member functions
     // NOLINTBEGIN
-#ifdef LL_PLAT_C
+    MCNAPI UV(::SharedTypes::v1_20_80::UV const&);
+
     MCNAPI UV(::SharedTypes::v1_20_80::UV&&);
 
-    MCNAPI UV(::SharedTypes::v1_20_80::UV const&);
-#endif
+    MCNAPI ~UV();
 
     MCNAPI bool operator==(::SharedTypes::v1_20_80::UV const&) const;
 
-#ifdef LL_PLAT_C
-    MCNAPI ~UV();
+#if defined(LL_PLAT_A)
+    MCNAPI ::SharedTypes::v1_20_80::UV& operator=(::SharedTypes::v1_20_80::UV const&);
+
+    MCNAPI ::SharedTypes::v1_20_80::UV& operator=(::SharedTypes::v1_20_80::UV&&);
+#endif
+    // NOLINTEND
+
+public:
+    // prevent constructor by default
+    // NOLINTBEGIN
+#if !defined(LL_PLAT_A)
+    UV& operator=(UV const&);
+#endif
+    // NOLINTEND
+
+public:
+    // static functions
+    // NOLINTBEGIN
+#if defined(LL_PLAT_A)
+    MCNAPI static void bindType(::cereal::ReflectionCtx& ctx);
 #endif
     // NOLINTEND
 
 public:
     // constructor thunks
     // NOLINTBEGIN
-#ifdef LL_PLAT_C
-    MCNAPI void* $ctor(::SharedTypes::v1_20_80::UV&&);
+    MCNAPI void* $constructor(::SharedTypes::v1_20_80::UV const&);
 
-    MCNAPI void* $ctor(::SharedTypes::v1_20_80::UV const&);
-#endif
+    MCNAPI void* $constructor(::SharedTypes::v1_20_80::UV&&);
     // NOLINTEND
 
 public:
     // destructor thunk
     // NOLINTBEGIN
-#ifdef LL_PLAT_C
-    MCNAPI void $dtor();
-#endif
+    MCNAPI void $destructor();
     // NOLINTEND
 };
 

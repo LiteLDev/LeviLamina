@@ -10,6 +10,12 @@ public:
     // NOLINTBEGIN
     virtual ~ScriptBlockVolumeIterable() = default;
     // NOLINTEND
+
+public:
+    // special member functions without symbols
+    // NOLINTBEGIN
+    ScriptBlockVolumeIterable() = default;
+    // NOLINTEND
 };
 
 } // namespace ScriptModuleMinecraft

@@ -18,31 +18,51 @@ struct SharedData : public ::PlayerCapabilities::ISharedData {
 public:
     // member variables
     // NOLINTBEGIN
-    ::ll::TypedStorage<8, 8, ::Level const&> mLevel;
+    ::Level const& mLevel;
     // NOLINTEND
-
-public:
-    // prevent constructor by default
-    SharedData& operator=(SharedData const&);
-    SharedData(SharedData const&);
-    SharedData();
 
 public:
     // virtual functions
     // NOLINTBEGIN
-    virtual ::std::optional<bool> isGameRuleEnabled(::GameRuleId const rule) const /*override*/;
+#if !defined(LL_PLAT_A)
+    virtual ::std::optional<bool> isGameRuleEnabled(::GameRuleId rule) const /*override*/;
+#endif
+
+#if defined(LL_PLAT_A)
+    virtual ::std::optional<bool> isGameRuleEnabled(::GameRuleId const rule) const;
+#endif
 
     virtual ::ChatRestrictionLevel getChatRestrictionLevel() const /*override*/;
+
+    virtual ~SharedData() /*override*/ = default;
+    // NOLINTEND
+
+public:
+    // special member functions without symbols
+    // NOLINTBEGIN
+    explicit SharedData(::Level const&);
+    // NOLINTEND
+
+public:
+    // prevent constructor by default
+    // NOLINTBEGIN
+    SharedData& operator=(SharedData const&);
+    SharedData();
+    SharedData(SharedData const&);
     // NOLINTEND
 
 public:
     // virtual function thunks
     // NOLINTBEGIN
+#if !defined(LL_PLAT_A)
+    MCNAPI ::std::optional<bool> $isGameRuleEnabled(::GameRuleId rule) const;
+#endif
+
+#if defined(LL_PLAT_A)
     MCNAPI ::std::optional<bool> $isGameRuleEnabled(::GameRuleId const rule) const;
+#endif
 
     MCNAPI ::ChatRestrictionLevel $getChatRestrictionLevel() const;
-
-
     // NOLINTEND
 
 public:

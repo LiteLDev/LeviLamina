@@ -17,15 +17,11 @@ class ScriptServerStateMonitor {
 public:
     // member variables
     // NOLINTBEGIN
-    ::ll::TypedStorage<4, 4, ::ScriptModuleMinecraft::ScriptServerState> mState;
-    ::ll::TypedStorage<8, 16, ::Bedrock::PubSub::Subscription>           mPreReloadSub;
-    ::ll::TypedStorage<8, 16, ::Bedrock::PubSub::Subscription>           mInitializeCompleteSub;
-    ::ll::TypedStorage<8, 16, ::Bedrock::PubSub::Subscription>           mStartupCompleteSub;
+    ::ScriptModuleMinecraft::ScriptServerState mState;
+    ::Bedrock::PubSub::Subscription            mPreReloadSub;
+    ::Bedrock::PubSub::Subscription            mInitializeCompleteSub;
+    ::Bedrock::PubSub::Subscription            mStartupCompleteSub;
     // NOLINTEND
-
-public:
-    // prevent constructor by default
-    ScriptServerStateMonitor();
 
 public:
     // virtual functions
@@ -43,18 +39,30 @@ public:
     // member functions
     // NOLINTBEGIN
     MCNAPI explicit ScriptServerStateMonitor(::ServerScriptManagerEvents& events);
+
+#if defined(LL_PLAT_A)
+    MCNAPI bool isReloading() const;
+
+    MCNAPI ::ScriptModuleMinecraft::ScriptServerState const& state() const;
+#endif
+    // NOLINTEND
+
+public:
+    // prevent constructor by default
+    // NOLINTBEGIN
+    ScriptServerStateMonitor();
     // NOLINTEND
 
 public:
     // constructor thunks
     // NOLINTBEGIN
-    MCNAPI void* $ctor(::ServerScriptManagerEvents& events);
+    MCNAPI void* $constructor(::ServerScriptManagerEvents& events);
     // NOLINTEND
 
 public:
     // destructor thunk
     // NOLINTBEGIN
-    MCNAPI void $dtor();
+    MCNAPI void $destructor();
     // NOLINTEND
 
 public:
@@ -65,8 +73,6 @@ public:
     MCNAPI void $_onScriptInitializationComplete();
 
     MCNAPI void $_onScriptModuleStartupComplete();
-
-
     // NOLINTEND
 
 public:

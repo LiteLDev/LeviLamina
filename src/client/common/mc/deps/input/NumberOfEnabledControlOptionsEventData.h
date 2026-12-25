@@ -6,6 +6,6 @@ struct NumberOfEnabledControlOptionsEventData {
 public:
     // member variables
     // NOLINTBEGIN
-    ::ll::TypedStorage<4, 4, int> numberOfEnabledConfigs;
+    int numberOfEnabledConfigs;
     // NOLINTEND
 };

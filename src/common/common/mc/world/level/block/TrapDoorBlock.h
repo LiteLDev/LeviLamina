@@ -27,10 +27,6 @@ namespace BlockEvents { class BlockRedstoneUpdateEvent; }
 
 class TrapDoorBlock : public ::BlockType {
 public:
-    // prevent constructor by default
-    TrapDoorBlock();
-
-public:
     // virtual functions
     // NOLINTBEGIN
     virtual ::AABB const& getVisualShape(::Block const& block, ::AABB& bufferAABB) const /*override*/;
@@ -52,13 +48,21 @@ public:
 
     virtual bool isInteractiveBlock() const /*override*/;
 
+#if !defined(LL_PLAT_A)
+    virtual bool breaksFallingBlocks(::Block const& block, ::BaseGameVersion version) const /*override*/;
+#endif
+
+#if defined(LL_PLAT_A)
     virtual bool breaksFallingBlocks(::Block const& block, ::BaseGameVersion const version) const /*override*/;
+#endif
 
     virtual void _addHardCodedBlockComponents(::Experiments const& experiments) /*override*/;
 
     virtual void _useTrapDoor(::BlockEvents::BlockPlayerInteractEvent& eventData) const;
 
     virtual void _onHitByActivatingAttack(::BlockSource& region, ::BlockPos const& pos, ::Actor*) const /*override*/;
+
+    virtual ~TrapDoorBlock() /*override*/ = default;
     // NOLINTEND
 
 public:
@@ -70,11 +74,15 @@ public:
 
     MCNAPI void onPlace(::BlockEvents::BlockPlaceEvent& eventData) const;
 
-    MCNAPI void setOpen(::BlockSource& region, ::BlockPos const& pos, bool shouldOpen) const;
-
     MCNAPI void toggleOpen(::BlockSource& region, ::Actor* user, ::BlockPos const& pos) const;
 
     MCNAPI void use(::BlockEvents::BlockPlayerInteractEvent& eventData) const;
+    // NOLINTEND
+
+public:
+    // prevent constructor by default
+    // NOLINTBEGIN
+    TrapDoorBlock();
     // NOLINTEND
 
 public:
@@ -83,6 +91,10 @@ public:
     MCNAPI static ::AABB const& _getShape(::Block const& block, ::AABB& bufferAABB, bool addBufferSpacing);
 
     MCNAPI static void _onSetupRedstoneComponent(::BlockSource& region, ::BlockPos const& pos);
+
+#if !defined(LL_PLAT_A)
+    MCNAPI static void setOpen(::BlockSource& region, ::BlockPos const& pos, bool shouldOpen);
+#endif
     // NOLINTEND
 
 public:
@@ -94,7 +106,7 @@ public:
 public:
     // constructor thunks
     // NOLINTBEGIN
-    MCNAPI void* $ctor(::std::string const& nameId, int id, ::Material const& material);
+    MCNAPI void* $constructor(::std::string const& nameId, int id, ::Material const& material);
     // NOLINTEND
 
 public:
@@ -121,20 +133,24 @@ public:
 
     MCNAPI bool $isInteractiveBlock() const;
 
+#if !defined(LL_PLAT_A)
+    MCNAPI bool $breaksFallingBlocks(::Block const& block, ::BaseGameVersion version) const;
+#endif
+
+#if defined(LL_PLAT_A)
     MCNAPI bool $breaksFallingBlocks(::Block const& block, ::BaseGameVersion const version) const;
+#endif
 
     MCNAPI void $_addHardCodedBlockComponents(::Experiments const& experiments);
 
     MCNAPI void $_useTrapDoor(::BlockEvents::BlockPlayerInteractEvent& eventData) const;
 
     MCNAPI void $_onHitByActivatingAttack(::BlockSource& region, ::BlockPos const& pos, ::Actor*) const;
-
-
     // NOLINTEND
 
 public:
     // vftables
     // NOLINTBEGIN
-    MCAPI static void** $vftable();
+    LL_PLATVAL_CA(MCAPI, MCNAPI) static void** $vftable();
     // NOLINTEND
 };

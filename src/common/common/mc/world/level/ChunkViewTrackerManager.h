@@ -17,14 +17,10 @@ class ChunkViewTrackerManager {
 public:
     // member variables
     // NOLINTBEGIN
-    ::ll::TypedStorage<8, 24, ::Bedrock::NotNullNonOwnerPtr<::DimensionManager> const>    mDimensionManager;
-    ::ll::TypedStorage<8, 24, ::Bedrock::NotNullNonOwnerPtr<::GameplayUserManager> const> mGameplayUserManager;
-    ::ll::TypedStorage<8, 24, ::std::vector<::std::weak_ptr<::ChunkViewSource>>>          mChunkViewTrackers;
+    ::Bedrock::NotNullNonOwnerPtr<::DimensionManager> const    mDimensionManager;
+    ::Bedrock::NotNullNonOwnerPtr<::GameplayUserManager> const mGameplayUserManager;
+    ::std::vector<::std::weak_ptr<::ChunkViewSource>>          mChunkViewTrackers;
     // NOLINTEND
-
-public:
-    // prevent constructor by default
-    ChunkViewTrackerManager();
 
 public:
     // member functions
@@ -34,17 +30,31 @@ public:
         ::Bedrock::NotNullNonOwnerPtr<::GameplayUserManager> gameplayUserManager
     );
 
+    MCNAPI ~ChunkViewTrackerManager();
+
     MCNAPI void addChunkViewTracker(::std::weak_ptr<::ChunkViewSource> chunkViewSource);
 
     MCNAPI void onChunkReload(::Bounds const& bound);
     // NOLINTEND
 
 public:
+    // prevent constructor by default
+    // NOLINTBEGIN
+    ChunkViewTrackerManager();
+    // NOLINTEND
+
+public:
     // constructor thunks
     // NOLINTBEGIN
-    MCNAPI void* $ctor(
+    MCNAPI void* $constructor(
         ::Bedrock::NotNullNonOwnerPtr<::DimensionManager>    dimensionManager,
         ::Bedrock::NotNullNonOwnerPtr<::GameplayUserManager> gameplayUserManager
     );
+    // NOLINTEND
+
+public:
+    // destructor thunk
+    // NOLINTBEGIN
+    MCNAPI void $destructor();
     // NOLINTEND
 };

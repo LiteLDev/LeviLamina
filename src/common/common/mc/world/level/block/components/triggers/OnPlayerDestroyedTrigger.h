@@ -12,11 +12,12 @@
 namespace BlockEvents { class BlockPlayerDestroyEvent; }
 // clang-format on
 
-class OnPlayerDestroyedTrigger : public ::DefinitionTrigger, public ::IBlockComponent {
+class OnPlayerDestroyedTrigger : public LL_PLATVAL_CA(::DefinitionTrigger, ::IBlockComponent),
+                                 public LL_PLATVAL_CA(::IBlockComponent, ::DefinitionTrigger) {
 public:
     // member variables
     // NOLINTBEGIN
-    ::ll::TypedStorage<8, 16, ::Bedrock::PubSub::Subscription> mEventSubscription;
+    ::Bedrock::PubSub::Subscription mEventSubscription;
     // NOLINTEND
 
 public:
@@ -29,12 +30,35 @@ public:
     // member functions
     // NOLINTBEGIN
     MCNAPI void onEvent(::BlockEvents::BlockPlayerDestroyEvent const& eventData) const;
+
+#if defined(LL_PLAT_A)
+    MCNAPI ::OnPlayerDestroyedTrigger& operator=(::OnPlayerDestroyedTrigger&& other);
+#endif
+    // NOLINTEND
+
+public:
+    // special member functions without symbols
+    // NOLINTBEGIN
+    OnPlayerDestroyedTrigger() = default;
+
+    OnPlayerDestroyedTrigger(::OnPlayerDestroyedTrigger&&) = default;
+
+#if !defined(LL_PLAT_A)
+    ::OnPlayerDestroyedTrigger& operator=(::OnPlayerDestroyedTrigger&& other) = default;
+#endif
+    // NOLINTEND
+
+public:
+    // prevent constructor by default
+    // NOLINTBEGIN
+    OnPlayerDestroyedTrigger& operator=(OnPlayerDestroyedTrigger const&);
+    OnPlayerDestroyedTrigger(OnPlayerDestroyedTrigger const&);
     // NOLINTEND
 
 public:
     // destructor thunk
     // NOLINTBEGIN
-    MCNAPI void $dtor();
+    MCNAPI void $destructor();
     // NOLINTEND
 
 public:

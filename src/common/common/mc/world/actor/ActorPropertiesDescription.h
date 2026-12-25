@@ -3,32 +3,38 @@
 #include "mc/_HeaderOutputPredefine.h"
 
 // auto generated inclusion list
+#if defined(LL_PLAT_C)
 #include "mc/molang/MolangVersion.h"
+#endif
 #include "mc/world/actor/DefintionDescription.h"
 
 // auto generated forward declare list
 // clang-format off
 class PropertyGroup;
+#if defined(LL_PLAT_C)
 namespace Json { class Value; }
+#endif
 // clang-format on
 
 struct ActorPropertiesDescription : public ::DefintionDescription {
 public:
     // member variables
     // NOLINTBEGIN
-    ::ll::TypedStorage<8, 16, ::std::shared_ptr<::PropertyGroup const>> mPropertyGroup;
+    ::std::shared_ptr<::PropertyGroup const> mPropertyGroup;
     // NOLINTEND
 
 public:
     // virtual functions
     // NOLINTBEGIN
     virtual char const* getJsonName() const /*override*/;
+
+    virtual ~ActorPropertiesDescription() /*override*/ = default;
     // NOLINTEND
 
 public:
     // member functions
     // NOLINTBEGIN
-#ifdef LL_PLAT_C
+#if defined(LL_PLAT_C)
     MCNAPI void parse(::Json::Value& root, ::MolangVersion molangVersion);
 #endif
     // NOLINTEND
@@ -36,17 +42,13 @@ public:
 public:
     // destructor thunk
     // NOLINTBEGIN
-#ifdef LL_PLAT_C
-    MCNAPI void $dtor();
-#endif
+    MCNAPI void $destructor();
     // NOLINTEND
 
 public:
     // virtual function thunks
     // NOLINTBEGIN
     MCNAPI char const* $getJsonName() const;
-
-
     // NOLINTEND
 
 public:

@@ -8,15 +8,9 @@ struct SneakingInfo {
 public:
     // member variables
     // NOLINTBEGIN
-    ::ll::UntypedStorage<4, 4> mUnk5ce826;
-    ::ll::UntypedStorage<4, 4> mUnk7e614b;
+    ::ll::UntypedStorage<4, 4> mUnk6709b7;
+    ::ll::UntypedStorage<4, 4> mUnkd11421;
     // NOLINTEND
-
-public:
-    // prevent constructor by default
-    SneakingInfo& operator=(SneakingInfo const&);
-    SneakingInfo(SneakingInfo const&);
-    SneakingInfo();
 };
 
 } // namespace SneakingComponentConstants

@@ -2,6 +2,11 @@
 
 #include "mc/_HeaderOutputPredefine.h"
 
+// auto generated forward declare list
+// clang-format off
+class ResolvedTextObject;
+// clang-format on
+
 struct SetTitlePacketPayload {
 public:
     // SetTitlePacketPayload inner types define
@@ -20,52 +25,114 @@ public:
 public:
     // member variables
     // NOLINTBEGIN
-    ::ll::TypedStorage<4, 4, ::SetTitlePacketPayload::TitleType> mType;
-    ::ll::TypedStorage<8, 32, ::std::string>                     mTitleText;
-    ::ll::TypedStorage<8, 32, ::std::string>                     mFilteredTitleText;
-    ::ll::TypedStorage<4, 4, int>                                mFadeInTime;
-    ::ll::TypedStorage<4, 4, int>                                mStayTime;
-    ::ll::TypedStorage<4, 4, int>                                mFadeOutTime;
-    ::ll::TypedStorage<8, 32, ::std::string>                     mXuid;
-    ::ll::TypedStorage<8, 32, ::std::string>                     mPlatformOnlineId;
+    ::SetTitlePacketPayload::TitleType mType;
+    ::std::string                      mTitleText;
+    ::std::string                      mFilteredTitleText;
+    int                                mFadeInTime;
+    int                                mStayTime;
+    int                                mFadeOutTime;
+    ::std::string                      mXuid;
+    ::std::string                      mPlatformOnlineId;
     // NOLINTEND
-
-public:
-    // prevent constructor by default
-    SetTitlePacketPayload& operator=(SetTitlePacketPayload const&);
-    SetTitlePacketPayload();
 
 public:
     // member functions
     // NOLINTBEGIN
-    MCAPI SetTitlePacketPayload(::SetTitlePacketPayload const&);
+#if defined(LL_PLAT_A)
+    MCNAPI SetTitlePacketPayload();
 
+    MCNAPI explicit SetTitlePacketPayload(::SetTitlePacketPayload::TitleType type);
+
+    MCNAPI
+    SetTitlePacketPayload(::SetTitlePacketPayload::TitleType type, ::ResolvedTextObject const& resolvedTextObject);
+#endif
+
+#if !defined(LL_PLAT_A)
     MCAPI SetTitlePacketPayload(
         ::SetTitlePacketPayload::TitleType type,
         ::std::string const&               titleText,
         ::std::optional<::std::string>     filteredTitleText
     );
+#endif
+
+#if defined(LL_PLAT_A)
+    MCNAPI SetTitlePacketPayload(
+        ::SetTitlePacketPayload::TitleType   type,
+        ::std::string const&                 titleText,
+        ::std::optional<::std::string> const filteredTitleText
+    );
+
+    MCNAPI SetTitlePacketPayload(int fadeInTime, int stayTime, int fadeOutTime);
+#endif
+
+    LL_PLATVAL_CA(MCAPI, MCNAPI) SetTitlePacketPayload(::SetTitlePacketPayload const&);
+
+    LL_PLATVAL_CA(MCAPI, MCNAPI) ~SetTitlePacketPayload();
+
+#if !defined(LL_PLAT_A)
+    MCNAPI ::SetTitlePacketPayload& operator=(::SetTitlePacketPayload const&);
 
     MCNAPI ::SetTitlePacketPayload& operator=(::SetTitlePacketPayload&&);
+#endif
+    // NOLINTEND
 
-    MCAPI ~SetTitlePacketPayload();
+public:
+    // special member functions without symbols
+    // NOLINTBEGIN
+#if !defined(LL_PLAT_A)
+    SetTitlePacketPayload() = default;
+
+    explicit SetTitlePacketPayload(::SetTitlePacketPayload::TitleType type);
+
+    SetTitlePacketPayload(::SetTitlePacketPayload::TitleType type, ::ResolvedTextObject const& resolvedTextObject);
+
+    SetTitlePacketPayload(int fadeInTime, int stayTime, int fadeOutTime);
+#endif
+    // NOLINTEND
+
+public:
+    // prevent constructor by default
+    // NOLINTBEGIN
+#if defined(LL_PLAT_A)
+    SetTitlePacketPayload& operator=(SetTitlePacketPayload const&);
+#endif
     // NOLINTEND
 
 public:
     // constructor thunks
     // NOLINTBEGIN
-    MCAPI void* $ctor(::SetTitlePacketPayload const&);
+#if defined(LL_PLAT_A)
+    MCNAPI void* $constructor();
 
-    MCAPI void* $ctor(
+    MCNAPI void* $constructor(::SetTitlePacketPayload::TitleType type);
+
+    MCNAPI void* $constructor(::SetTitlePacketPayload::TitleType type, ::ResolvedTextObject const& resolvedTextObject);
+#endif
+
+#if !defined(LL_PLAT_A)
+    MCAPI void* $constructor(
         ::SetTitlePacketPayload::TitleType type,
         ::std::string const&               titleText,
         ::std::optional<::std::string>     filteredTitleText
     );
+#endif
+
+#if defined(LL_PLAT_A)
+    MCNAPI void* $constructor(
+        ::SetTitlePacketPayload::TitleType   type,
+        ::std::string const&                 titleText,
+        ::std::optional<::std::string> const filteredTitleText
+    );
+
+    MCNAPI void* $constructor(int fadeInTime, int stayTime, int fadeOutTime);
+#endif
+
+    LL_PLATVAL_CA(MCAPI, MCNAPI) void* $constructor(::SetTitlePacketPayload const&);
     // NOLINTEND
 
 public:
     // destructor thunk
     // NOLINTBEGIN
-    MCAPI void $dtor();
+    LL_PLATVAL_CA(MCAPI, MCNAPI) void $destructor();
     // NOLINTEND
 };

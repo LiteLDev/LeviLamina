@@ -9,6 +9,9 @@
 
 // auto generated forward declare list
 // clang-format off
+#if defined(LL_PLAT_A)
+class CreativeGroupInfo;
+#endif
 class CreativeItemRegistry;
 struct CreativeItemNetIdTag;
 // clang-format on
@@ -17,24 +20,27 @@ class CreativeItemEntry : public ::Bedrock::EnableNonOwnerReferences {
 public:
     // member variables
     // NOLINTBEGIN
-    ::ll::TypedStorage<8, 8, ::CreativeItemRegistry*> mRegistry;
-    ::ll::TypedStorage<4, 4, uint>                    mGroupIndex;
-    ::ll::TypedStorage<4, 4, ::CreativeItemNetId>     mCreativeNetId;
-    ::ll::TypedStorage<8, 128, ::ItemInstance>        mItemInstance;
-    ::ll::TypedStorage<4, 4, uint>                    mIndex;
+    ::CreativeItemRegistry* mRegistry;
+    uint                    mGroupIndex;
+    ::CreativeItemNetId     mCreativeNetId;
+    ::ItemInstance          mItemInstance;
+    uint                    mIndex;
     // NOLINTEND
 
-#ifdef LL_PLAT_S
-#else // LL_PLAT_C
 public:
-    // prevent constructor by default
-    CreativeItemEntry();
+    // virtual functions
+    // NOLINTBEGIN
+    virtual ~CreativeItemEntry() /*override*/ = default;
+    // NOLINTEND
 
-#endif
 public:
     // member functions
     // NOLINTBEGIN
-#ifdef LL_PLAT_C
+#if defined(LL_PLAT_A)
+    MCNAPI CreativeItemEntry(::CreativeItemEntry&& rhs);
+#endif
+
+#if !defined(LL_PLAT_S)
     MCNAPI CreativeItemEntry(
         ::CreativeItemRegistry*    registry,
         ::CreativeItemNetId const& creativeNetId,
@@ -42,18 +48,73 @@ public:
         uint                       index
     );
 #endif
+
+#if defined(LL_PLAT_A)
+    MCNAPI ::CreativeItemNetId const& getCreativeNetId() const;
+
+    MCNAPI ::CreativeGroupInfo* getGroup() const;
+
+    MCNAPI uint getGroupIndex() const;
+
+    MCNAPI uint getIndex() const;
+
+    MCNAPI ::ItemInstance const& getItemInstance() const;
+#endif
     // NOLINTEND
 
 public:
-    // constructor thunks
+    // special member functions without symbols
     // NOLINTBEGIN
-#ifdef LL_PLAT_C
-    MCNAPI void* $ctor(
+    CreativeItemEntry(::CreativeItemEntry const&) = default;
+
+#if !defined(LL_PLAT_A)
+    CreativeItemEntry(::CreativeItemEntry&& rhs) = default;
+#endif
+
+    CreativeItemEntry(::CreativeItemRegistry*, ::ItemInstance const&, uint);
+
+#if defined(LL_PLAT_S)
+    CreativeItemEntry(
         ::CreativeItemRegistry*    registry,
         ::CreativeItemNetId const& creativeNetId,
         ::ItemInstance const&      item,
         uint                       index
     );
+#endif
+
+    ::CreativeItemEntry& operator=(::CreativeItemEntry const&) = default;
+
+    ::CreativeItemEntry& operator=(::CreativeItemEntry&&) = default;
+    // NOLINTEND
+
+public:
+    // prevent constructor by default
+    // NOLINTBEGIN
+    CreativeItemEntry();
+    // NOLINTEND
+
+public:
+    // constructor thunks
+    // NOLINTBEGIN
+#if defined(LL_PLAT_A)
+    MCNAPI void* $constructor(::CreativeItemEntry&& rhs);
+#endif
+
+#if !defined(LL_PLAT_S)
+    MCNAPI void* $constructor(
+        ::CreativeItemRegistry*    registry,
+        ::CreativeItemNetId const& creativeNetId,
+        ::ItemInstance const&      item,
+        uint                       index
+    );
+#endif
+    // NOLINTEND
+
+public:
+    // destructor thunk
+    // NOLINTBEGIN
+#if !defined(LL_PLAT_S)
+    MCNAPI void $destructor();
 #endif
     // NOLINTEND
 

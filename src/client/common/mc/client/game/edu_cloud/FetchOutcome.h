@@ -4,6 +4,10 @@
 
 namespace EduCloud {
 
-enum class FetchOutcome : int {};
+enum class FetchOutcome : int {
+    Success   = 0,
+    Failure   = 1,
+    Cancelled = 2,
+};
 
 }

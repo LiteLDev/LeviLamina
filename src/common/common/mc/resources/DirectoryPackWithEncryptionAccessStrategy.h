@@ -4,7 +4,6 @@
 
 // auto generated inclusion list
 #include "mc/deps/core/utility/NonOwnerPointer.h"
-#include "mc/platform/Result.h"
 #include "mc/resources/PackAccessAssetGenerationResult.h"
 #include "mc/resources/PackAccessStrategy.h"
 #include "mc/resources/PackAccessStrategyType.h"
@@ -16,36 +15,31 @@ class IContentKeyProvider;
 class IFileAccess;
 class IPackIOProvider;
 class ResourceLocation;
-struct StreamableAssetSource;
+namespace Bedrock { template <typename T0, typename T1> class Result; }
 namespace Core { class Path; }
 namespace Core { class PathView; }
+struct StreamableAssetSource;
 // clang-format on
 
 class DirectoryPackWithEncryptionAccessStrategy : public ::PackAccessStrategy {
 public:
     // member variables
     // NOLINTBEGIN
-    ::ll::UntypedStorage<8, 32> mUnkd15dc5;
-    ::ll::UntypedStorage<8, 56> mUnk863770;
-    ::ll::UntypedStorage<8, 32> mUnk5a317a;
-    ::ll::UntypedStorage<8, 56> mUnke45de1;
-    ::ll::UntypedStorage<8, 16> mUnk1b31b5;
-    ::ll::UntypedStorage<8, 24> mUnkdf74db;
-    ::ll::UntypedStorage<8, 24> mUnk9e54a2;
-    ::ll::UntypedStorage<8, 8>  mUnk8f7696;
-    ::ll::UntypedStorage<8, 8>  mUnk178f2b;
+    ::ll::UntypedStorage<8, LL_PLATVAL_CA(32, 24)> mUnk41e13e;
+    ::ll::UntypedStorage<8, LL_PLATVAL_CA(56, 48)> mUnk8d65ef;
+    ::ll::UntypedStorage<8, LL_PLATVAL_CA(32, 24)> mUnkbac0ea;
+    ::ll::UntypedStorage<8, LL_PLATVAL_CA(56, 48)> mUnk6294f0;
+    ::ll::UntypedStorage<8, 16>                    mUnk7b1342;
+    ::ll::UntypedStorage<8, 24>                    mUnkcbbe1c;
+    ::ll::UntypedStorage<8, 24>                    mUnkad57fb;
+    ::ll::UntypedStorage<8, 8>                     mUnkb9d1d0;
+    ::ll::UntypedStorage<8, 8>                     mUnk53a69d;
     // NOLINTEND
-
-public:
-    // prevent constructor by default
-    DirectoryPackWithEncryptionAccessStrategy& operator=(DirectoryPackWithEncryptionAccessStrategy const&);
-    DirectoryPackWithEncryptionAccessStrategy(DirectoryPackWithEncryptionAccessStrategy const&);
-    DirectoryPackWithEncryptionAccessStrategy();
 
 public:
     // virtual functions
     // NOLINTBEGIN
-    virtual ~DirectoryPackWithEncryptionAccessStrategy() /*override*/ = default;
+    virtual ~DirectoryPackWithEncryptionAccessStrategy() /*override*/;
 
     virtual uint64 getPackSize() const /*override*/;
 
@@ -97,15 +91,31 @@ public:
     // NOLINTEND
 
 public:
+    // prevent constructor by default
+    // NOLINTBEGIN
+    DirectoryPackWithEncryptionAccessStrategy& operator=(DirectoryPackWithEncryptionAccessStrategy const&);
+    DirectoryPackWithEncryptionAccessStrategy();
+    DirectoryPackWithEncryptionAccessStrategy(DirectoryPackWithEncryptionAccessStrategy const&);
+    // NOLINTEND
+
+public:
     // constructor thunks
     // NOLINTBEGIN
-    MCNAPI void* $ctor(
+    MCNAPI void* $constructor(
         ::ResourceLocation const&                                         packLocation,
         ::ResourceLocation const&                                         encryptedContentLocation,
         ::Bedrock::NotNullNonOwnerPtr<::IContentKeyProvider const> const& keyProvider,
         ::IFileAccess&                                                    fileAccess,
         ::IPackIOProvider const&                                          io
     );
+    // NOLINTEND
+
+public:
+    // destructor thunk
+    // NOLINTBEGIN
+#if defined(LL_PLAT_A)
+    MCNAPI void $destructor();
+#endif
     // NOLINTEND
 
 public:
@@ -143,7 +153,13 @@ public:
 
     MCNAPI ::Bedrock::Result<::StreamableAssetSource>
     $getStreamableSource(::Core::Path const&, ::std::optional<::Core::PathView>) const;
+    // NOLINTEND
 
-
+public:
+    // vftables
+    // NOLINTBEGIN
+#if defined(LL_PLAT_A)
+    MCNAPI static void** $vftable();
+#endif
     // NOLINTEND
 };

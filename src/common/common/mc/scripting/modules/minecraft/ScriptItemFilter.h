@@ -3,15 +3,20 @@
 #include "mc/_HeaderOutputPredefine.h"
 
 // auto generated inclusion list
-#include "mc/deps/script_core/lifetime_registry/scripting/StrongTypedObjectHandle.h"
 #include "mc/world/item/query/ItemQueryOptions.h"
 
 // auto generated forward declare list
 // clang-format off
+#if defined(LL_PLAT_A)
+class ItemStack;
+#endif
+#if !defined(LL_PLAT_A)
 namespace ScriptModuleMinecraft { class ScriptItemFilterError; }
+#endif
 namespace ScriptModuleMinecraft { class ScriptItemType; }
 namespace Scripting { class WeakLifetimeScope; }
 namespace Scripting { struct InterfaceBinding; }
+namespace Scripting { template <typename T0> class StrongTypedObjectHandle; }
 // clang-format on
 
 namespace ScriptModuleMinecraft {
@@ -20,34 +25,43 @@ class ScriptItemFilter {
 public:
     // member variables
     // NOLINTBEGIN
-    ::ll::TypedStorage<
-        8,
-        32,
-        ::std::optional<::std::vector<::std::variant<
-            ::Scripting::StrongTypedObjectHandle<::ScriptModuleMinecraft::ScriptItemType>,
-            ::std::string>>>>
-                                                                                         mAllowedItemTypes;
-    ::ll::TypedStorage<8, 40, ::std::optional<::std::variant<::ItemQueryOptions, bool>>> mProcessedItemQueryOptions;
+    ::std::optional<::std::vector<
+        ::std::variant<::Scripting::StrongTypedObjectHandle<::ScriptModuleMinecraft::ScriptItemType>, ::std::string>>>
+                                                              mAllowedItemTypes;
+    ::std::optional<::std::variant<::ItemQueryOptions, bool>> mProcessedItemQueryOptions;
     // NOLINTEND
-
-public:
-    // prevent constructor by default
-    ScriptItemFilter& operator=(ScriptItemFilter const&);
-    ScriptItemFilter();
 
 public:
     // member functions
     // NOLINTBEGIN
+#if !defined(LL_PLAT_A)
     MCNAPI ScriptItemFilter(::ScriptModuleMinecraft::ScriptItemFilter const&);
-
-    MCNAPI ::nonstd::expected<::ItemQueryOptions, ::std::vector<::ScriptModuleMinecraft::ScriptItemFilterError>>
-    getItemQueryOptions(::Scripting::WeakLifetimeScope const& scope) const;
-
-    MCNAPI ::ScriptModuleMinecraft::ScriptItemFilter& operator=(::ScriptModuleMinecraft::ScriptItemFilter&&);
-
-    MCNAPI void processItemQueryOptions(::Scripting::WeakLifetimeScope const& scope);
+#endif
 
     MCNAPI ~ScriptItemFilter();
+
+#if !defined(LL_PLAT_A)
+    MCNAPI ::nonstd::expected<::ItemQueryOptions, ::std::vector<::ScriptModuleMinecraft::ScriptItemFilterError>>
+    getItemQueryOptions(::Scripting::WeakLifetimeScope const& scope) const;
+#endif
+
+#if defined(LL_PLAT_A)
+    MCNAPI bool operator()(::ItemStack const& item) const;
+#endif
+
+#if !defined(LL_PLAT_A)
+    MCNAPI ::ScriptModuleMinecraft::ScriptItemFilter& operator=(::ScriptModuleMinecraft::ScriptItemFilter&&);
+#endif
+
+    MCNAPI void processItemQueryOptions(::Scripting::WeakLifetimeScope const& scope);
+    // NOLINTEND
+
+public:
+    // prevent constructor by default
+    // NOLINTBEGIN
+#if !defined(LL_PLAT_A)
+    ScriptItemFilter& operator=(ScriptItemFilter const&);
+#endif
     // NOLINTEND
 
 public:
@@ -59,13 +73,15 @@ public:
 public:
     // constructor thunks
     // NOLINTBEGIN
-    MCNAPI void* $ctor(::ScriptModuleMinecraft::ScriptItemFilter const&);
+#if !defined(LL_PLAT_A)
+    MCNAPI void* $constructor(::ScriptModuleMinecraft::ScriptItemFilter const&);
+#endif
     // NOLINTEND
 
 public:
     // destructor thunk
     // NOLINTBEGIN
-    MCNAPI void $dtor();
+    MCNAPI void $destructor();
     // NOLINTEND
 };
 

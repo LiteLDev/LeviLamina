@@ -17,16 +17,10 @@ class AddActorEntityProxy : public ::IAddActorEntityProxy {
 public:
     // member variables
     // NOLINTBEGIN
-    ::ll::TypedStorage<8, 8, ::Dimension&>     mDimension;
-    ::ll::TypedStorage<8, 8, ::ActorUniqueID>  mActorUniqueID;
-    ::ll::TypedStorage<8, 8, ::ActorRuntimeID> mActorRuntimeID;
+    ::Dimension&     mDimension;
+    ::ActorUniqueID  mActorUniqueID;
+    ::ActorRuntimeID mActorRuntimeID;
     // NOLINTEND
-
-public:
-    // prevent constructor by default
-    AddActorEntityProxy& operator=(AddActorEntityProxy const&);
-    AddActorEntityProxy(AddActorEntityProxy const&);
-    AddActorEntityProxy();
 
 public:
     // virtual functions
@@ -34,6 +28,42 @@ public:
     virtual void initializeActor(::Actor& actor) /*override*/;
 
     virtual void reloadActor(::Actor& actor) /*override*/;
+
+    virtual ~AddActorEntityProxy() /*override*/ = default;
+    // NOLINTEND
+
+public:
+    // member functions
+    // NOLINTBEGIN
+#if defined(LL_PLAT_A)
+    MCNAPI explicit AddActorEntityProxy(::Dimension& dimension);
+#endif
+    // NOLINTEND
+
+public:
+    // special member functions without symbols
+    // NOLINTBEGIN
+#if !defined(LL_PLAT_A)
+    explicit AddActorEntityProxy(::Dimension& dimension);
+#endif
+
+    AddActorEntityProxy(::Dimension&, ::ActorUniqueID, ::ActorRuntimeID);
+    // NOLINTEND
+
+public:
+    // prevent constructor by default
+    // NOLINTBEGIN
+    AddActorEntityProxy& operator=(AddActorEntityProxy const&);
+    AddActorEntityProxy();
+    AddActorEntityProxy(AddActorEntityProxy const&);
+    // NOLINTEND
+
+public:
+    // constructor thunks
+    // NOLINTBEGIN
+#if defined(LL_PLAT_A)
+    MCNAPI void* $constructor(::Dimension& dimension);
+#endif
     // NOLINTEND
 
 public:
@@ -41,9 +71,7 @@ public:
     // NOLINTBEGIN
     MCNAPI void $initializeActor(::Actor& actor);
 
-    MCAPI void $reloadActor(::Actor& actor);
-
-
+    LL_PLATVAL_CA(MCAPI, MCNAPI) void $reloadActor(::Actor& actor);
     // NOLINTEND
 
 public:

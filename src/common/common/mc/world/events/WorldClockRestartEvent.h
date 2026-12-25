@@ -11,7 +11,7 @@ struct WorldClockRestartEvent {
 public:
     // member variables
     // NOLINTBEGIN
-    ::ll::TypedStorage<8, 8, ::gsl::not_null<::WorldClock*>> mClock;
-    ::ll::TypedStorage<4, 4, int>                            mNewTime;
+    ::gsl::not_null<::WorldClock*> mClock;
+    int                            mNewTime;
     // NOLINTEND
 };

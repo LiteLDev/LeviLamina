@@ -20,6 +20,12 @@ namespace librarySearch { struct TelemetryData; }
 class LibraryScreenController : public ::MainMenuScreenController {
 public:
     // LibraryScreenController inner types define
+    enum class ErrorType : uchar {
+        None              = 0,
+        LibraryConnection = 1,
+        NoLessonsFound    = 2,
+    };
+
     enum class ItemType : uchar {
         Normal = 0,
         Large  = 1,
@@ -37,38 +43,28 @@ public:
         Library = 1,
     };
 
-    enum class ErrorType : uchar {
-        None              = 0,
-        LibraryConnection = 1,
-        NoLessonsFound    = 2,
-    };
-
 public:
     // member variables
     // NOLINTBEGIN
-    ::ll::TypedStorage<8, 16, ::std::shared_ptr<::librarySearch::TelemetryData>>     mSearchTelemetryData;
-    ::ll::TypedStorage<8, 16, ::std::shared_ptr<::LibraryCollection>>                mLibraryCollection;
-    ::ll::TypedStorage<8, 16, ::std::shared_ptr<::LibrarySearchBarScreenController>> mSearchBarSubController;
-    ::ll::TypedStorage<8, 32, ::std::string>                                         mLibraryTitle;
-    ::ll::TypedStorage<8, 32, ::std::string>                                         mLibraryIcon;
-    ::ll::TypedStorage<8, 32, ::std::string>                                         mLibraryPageDescription;
-    ::ll::TypedStorage<8, 32, ::std::string>                                         mCategoryTitle;
-    ::ll::TypedStorage<1, 1, ::LibraryScreenController::ItemType>                    mItemType;
-    ::ll::TypedStorage<1, 1, ::LibraryScreenController::OptionalFeature>             mOptionalFeatures;
-    ::ll::TypedStorage<1, 1, ::LibraryScreenController::ScreenType>                  mScreenType;
-    ::ll::TypedStorage<1, 1, ::LibraryScreenController::ErrorType>                   mCurrentError;
-    ::ll::TypedStorage<1, 1, bool>                                                   mFetchComplete;
-    ::ll::TypedStorage<1, 1, bool>                                                   mShowingWelcome;
+    ::std::shared_ptr<::librarySearch::TelemetryData>     mSearchTelemetryData;
+    ::std::shared_ptr<::LibraryCollection>                mLibraryCollection;
+    ::std::shared_ptr<::LibrarySearchBarScreenController> mSearchBarSubController;
+    ::std::string                                         mLibraryTitle;
+    ::std::string                                         mLibraryIcon;
+    ::std::string                                         mLibraryPageDescription;
+    ::std::string                                         mCategoryTitle;
+    ::LibraryScreenController::ItemType                   mItemType;
+    ::LibraryScreenController::OptionalFeature            mOptionalFeatures;
+    ::LibraryScreenController::ScreenType                 mScreenType;
+    ::LibraryScreenController::ErrorType                  mCurrentError;
+    bool                                                  mFetchComplete;
+    bool                                                  mShowingWelcome;
     // NOLINTEND
-
-public:
-    // prevent constructor by default
-    LibraryScreenController();
 
 public:
     // virtual functions
     // NOLINTBEGIN
-    virtual ~LibraryScreenController() /*override*/ = default;
+    virtual ~LibraryScreenController() /*override*/;
 
     virtual void addStaticScreenVars(::Json::Value& globalVars) /*override*/;
 
@@ -85,25 +81,25 @@ public:
     MCNAPI LibraryScreenController(
         ::std::shared_ptr<::MainMenuScreenModel>   model,
         ::std::shared_ptr<::LibraryCollection>     collection,
-        ::LibraryScreenController::OptionalFeature optionalFeatures
-    );
-
-    MCNAPI LibraryScreenController(
-        ::std::shared_ptr<::MainMenuScreenModel>   model,
-        ::std::shared_ptr<::LibraryCollection>     collection,
-        ::std::string const&                       title,
-        ::std::string const&                       icon,
-        ::std::string const&                       pageDescription,
-        ::LibraryScreenController::OptionalFeature optionalFeatures
-    );
-
-    MCNAPI LibraryScreenController(
-        ::std::shared_ptr<::MainMenuScreenModel>   model,
-        ::std::shared_ptr<::LibraryCollection>     collection,
         ::std::string const&                       title,
         ::std::string const&                       icon,
         ::std::string const&                       pageDescription,
         ::std::string const&                       categoryTitle,
+        ::LibraryScreenController::OptionalFeature optionalFeatures
+    );
+
+    MCNAPI LibraryScreenController(
+        ::std::shared_ptr<::MainMenuScreenModel>   model,
+        ::std::shared_ptr<::LibraryCollection>     collection,
+        ::std::string const&                       title,
+        ::std::string const&                       icon,
+        ::std::string const&                       pageDescription,
+        ::LibraryScreenController::OptionalFeature optionalFeatures
+    );
+
+    MCNAPI LibraryScreenController(
+        ::std::shared_ptr<::MainMenuScreenModel>   model,
+        ::std::shared_ptr<::LibraryCollection>     collection,
         ::LibraryScreenController::OptionalFeature optionalFeatures
     );
 
@@ -115,24 +111,15 @@ public:
     // NOLINTEND
 
 public:
+    // prevent constructor by default
+    // NOLINTBEGIN
+    LibraryScreenController();
+    // NOLINTEND
+
+public:
     // constructor thunks
     // NOLINTBEGIN
-    MCNAPI void* $ctor(
-        ::std::shared_ptr<::MainMenuScreenModel>   model,
-        ::std::shared_ptr<::LibraryCollection>     collection,
-        ::LibraryScreenController::OptionalFeature optionalFeatures
-    );
-
-    MCNAPI void* $ctor(
-        ::std::shared_ptr<::MainMenuScreenModel>   model,
-        ::std::shared_ptr<::LibraryCollection>     collection,
-        ::std::string const&                       title,
-        ::std::string const&                       icon,
-        ::std::string const&                       pageDescription,
-        ::LibraryScreenController::OptionalFeature optionalFeatures
-    );
-
-    MCNAPI void* $ctor(
+    MCNAPI void* $constructor(
         ::std::shared_ptr<::MainMenuScreenModel>   model,
         ::std::shared_ptr<::LibraryCollection>     collection,
         ::std::string const&                       title,
@@ -141,6 +128,29 @@ public:
         ::std::string const&                       categoryTitle,
         ::LibraryScreenController::OptionalFeature optionalFeatures
     );
+
+    MCNAPI void* $constructor(
+        ::std::shared_ptr<::MainMenuScreenModel>   model,
+        ::std::shared_ptr<::LibraryCollection>     collection,
+        ::std::string const&                       title,
+        ::std::string const&                       icon,
+        ::std::string const&                       pageDescription,
+        ::LibraryScreenController::OptionalFeature optionalFeatures
+    );
+
+    MCNAPI void* $constructor(
+        ::std::shared_ptr<::MainMenuScreenModel>   model,
+        ::std::shared_ptr<::LibraryCollection>     collection,
+        ::LibraryScreenController::OptionalFeature optionalFeatures
+    );
+    // NOLINTEND
+
+public:
+    // destructor thunk
+    // NOLINTBEGIN
+#if defined(LL_PLAT_A)
+    MCNAPI void $destructor();
+#endif
     // NOLINTEND
 
 public:
@@ -153,5 +163,15 @@ public:
     MCNAPI void $onInit();
 
     MCNAPI ::ui::DirtyFlag $tick();
+    // NOLINTEND
+
+public:
+    // vftables
+    // NOLINTBEGIN
+#if defined(LL_PLAT_A)
+    MCNAPI static void** $vftable();
+
+    MCNAPI static void** $vftableForEnableNonOwnerReferences();
+#endif
     // NOLINTEND
 };

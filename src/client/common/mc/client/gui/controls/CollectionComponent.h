@@ -14,9 +14,9 @@ class CollectionComponent : public ::UIComponent {
 public:
     // member variables
     // NOLINTBEGIN
-    ::ll::TypedStorage<4, 4, int>                           mCurrentLength;
-    ::ll::TypedStorage<8, 32, ::std::string>                mCollectionName;
-    ::ll::TypedStorage<8, 24, ::std::vector<::std::string>> mControlBindings;
+    int                          mCurrentLength;
+    ::std::string                mCollectionName;
+    ::std::vector<::std::string> mControlBindings;
     // NOLINTEND
 
 public:
@@ -25,6 +25,50 @@ public:
     virtual ::std::unique_ptr<::UIComponent> clone(::UIControl& cloneOwner) const /*override*/;
 
     virtual void reset() /*override*/;
+
+    virtual ~CollectionComponent() /*override*/ = default;
+    // NOLINTEND
+
+public:
+    // member functions
+    // NOLINTBEGIN
+#if defined(LL_PLAT_A)
+    MCNAPI explicit CollectionComponent(::UIControl& owner);
+
+    MCNAPI ::std::string const& getCollectionName() const;
+
+    MCNAPI void setCollectionName(::std::string const& collectionName);
+#endif
+    // NOLINTEND
+
+public:
+    // special member functions without symbols
+    // NOLINTBEGIN
+#if defined(LL_PLAT_C)
+    explicit CollectionComponent(::UIControl& owner);
+#endif
+    // NOLINTEND
+
+public:
+    // prevent constructor by default
+    // NOLINTBEGIN
+    CollectionComponent();
+    // NOLINTEND
+
+public:
+    // constructor thunks
+    // NOLINTBEGIN
+#if defined(LL_PLAT_A)
+    MCNAPI void* $constructor(::UIControl& owner);
+#endif
+    // NOLINTEND
+
+public:
+    // destructor thunk
+    // NOLINTBEGIN
+#if defined(LL_PLAT_A)
+    MCNAPI void $destructor();
+#endif
     // NOLINTEND
 
 public:

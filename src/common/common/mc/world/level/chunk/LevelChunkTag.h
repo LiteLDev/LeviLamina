@@ -2,7 +2,7 @@
 
 #include "mc/_HeaderOutputPredefine.h"
 
-enum class LevelChunkTag : schar {
+enum class LevelChunkTag : char {
     Data3D                             = 43,
     Version                            = 44,
     Data2D                             = 45,

@@ -3,7 +3,6 @@
 #include "mc/_HeaderOutputPredefine.h"
 
 // auto generated inclusion list
-#include "mc/deps/core/threading/Async.h"
 #include "mc/resources/ResourceLoadType.h"
 
 // auto generated forward declare list
@@ -12,8 +11,9 @@ class IAssetLoadWorkQueue;
 class ResourceLoadManager;
 class ServerNetworkSystem;
 class TaskGroup;
-struct AssetWorkExecutionPolicy;
+namespace Bedrock::Threading { template <typename T0> class Async; }
 namespace ServerInitialization { struct ServerInitResult; }
+struct AssetWorkExecutionPolicy;
 // clang-format on
 
 namespace ServerInitialization {
@@ -49,7 +49,7 @@ public:
 
     virtual void storeAbortToken(::std::shared_ptr<void> token) = 0;
 
-    virtual ::std::shared_ptr<void> _abort() = 0;
+    virtual ::std::shared_ptr<void> _abort() && = 0;
     // NOLINTEND
 };
 

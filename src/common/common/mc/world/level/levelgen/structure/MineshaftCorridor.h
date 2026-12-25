@@ -12,16 +12,17 @@ class BlockSource;
 class BoundingBox;
 class Random;
 class StructurePiece;
+struct MineshaftData;
 // clang-format on
 
 class MineshaftCorridor : public ::MineshaftPiece {
 public:
     // member variables
     // NOLINTBEGIN
-    ::ll::TypedStorage<1, 1, bool> hasRails;
-    ::ll::TypedStorage<1, 1, bool> spiderCorridor;
-    ::ll::TypedStorage<1, 1, bool> hasPlacedSpider;
-    ::ll::TypedStorage<4, 4, int>  numSections;
+    bool hasRails;
+    bool spiderCorridor;
+    bool hasPlacedSpider;
+    int  numSections;
     // NOLINTEND
 
 public:
@@ -38,20 +39,22 @@ public:
     virtual bool postProcess(::BlockSource& region, ::Random& random, ::BoundingBox const& chunkBB) /*override*/;
 
     virtual void postProcessMobsAt(::BlockSource& region, ::Random& random, ::BoundingBox const& chunkBB) /*override*/;
+
+    virtual ~MineshaftCorridor() /*override*/ = default;
     // NOLINTEND
 
 public:
     // member functions
     // NOLINTBEGIN
-    MCNAPI void _fillPillarDownOrChainUp(
-        ::BlockSource&       region,
-        int const            x,
-        int const            y,
-        int const            z,
-        ::BoundingBox const& chunkBB
-    );
+#if !defined(LL_PLAT_A)
+    MCNAPI void _fillPillarDownOrChainUp(::BlockSource& region, int x, int z, ::BoundingBox const& chunkBB);
 
-    MCAPI void _placeCobWeb(
+    MCAPI void
+    _placeCobWeb(::BlockSource& region, ::BoundingBox const& chunkBB, ::Random& random, float p, int x0, int y1, int z);
+#endif
+
+#if defined(LL_PLAT_A)
+    MCNAPI void _placeCobWeb(
         ::BlockSource&       region,
         ::BoundingBox const& chunkBB,
         ::Random&            random,
@@ -60,6 +63,29 @@ public:
         int const            y1,
         int                  z
     );
+
+    MCNAPI void _fillPillarDownOrChainUp(
+        ::BlockSource&       region,
+        int const            x,
+        int const            y,
+        int const            z,
+        ::BoundingBox const& chunkBB
+    );
+#endif
+    // NOLINTEND
+
+public:
+    // special member functions without symbols
+    // NOLINTBEGIN
+    explicit MineshaftCorridor(::MineshaftData&);
+
+    MineshaftCorridor(::MineshaftData&, int, ::Random&, ::BoundingBox const&, int);
+    // NOLINTEND
+
+public:
+    // prevent constructor by default
+    // NOLINTBEGIN
+    MineshaftCorridor();
     // NOLINTEND
 
 public:
@@ -76,7 +102,13 @@ public:
     MCNAPI bool $postProcess(::BlockSource& region, ::Random& random, ::BoundingBox const& chunkBB);
 
     MCNAPI void $postProcessMobsAt(::BlockSource& region, ::Random& random, ::BoundingBox const& chunkBB);
+    // NOLINTEND
 
-
+public:
+    // vftables
+    // NOLINTBEGIN
+#if defined(LL_PLAT_A)
+    MCNAPI static void** $vftable();
+#endif
     // NOLINTEND
 };

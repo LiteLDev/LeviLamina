@@ -19,40 +19,38 @@ struct MovePlayerPacketPayload {
 public:
     // member variables
     // NOLINTBEGIN
-    ::ll::TypedStorage<8, 8, ::ActorRuntimeID>                            mPlayerID;
-    ::ll::TypedStorage<4, 12, ::Vec3>                                     mPos;
-    ::ll::TypedStorage<4, 8, ::Vec2>                                      mRot;
-    ::ll::TypedStorage<4, 4, float>                                       mYHeadRot;
-    ::ll::TypedStorage<1, 1, ::PlayerPositionModeComponent::PositionMode> mResetPosition;
-    ::ll::TypedStorage<1, 1, bool>                                        mOnGround;
-    ::ll::TypedStorage<8, 8, ::ActorRuntimeID>                            mRidingID;
-    ::ll::TypedStorage<4, 12, ::std::optional<::MovePlayerTeleportData>>  mTeleportData;
-    ::ll::TypedStorage<8, 8, ::PlayerInputTick>                           mTick;
+    ::ActorRuntimeID                            mPlayerID;
+    ::Vec3                                      mPos;
+    ::Vec2                                      mRot;
+    float                                       mYHeadRot;
+    ::PlayerPositionModeComponent::PositionMode mResetPosition;
+    bool                                        mOnGround;
+    ::ActorRuntimeID                            mRidingID;
+    ::std::optional<::MovePlayerTeleportData>   mTeleportData;
+    ::PlayerInputTick                           mTick;
     // NOLINTEND
-
-public:
-    // prevent constructor by default
-    MovePlayerPacketPayload();
 
 public:
     // member functions
     // NOLINTBEGIN
     MCNAPI MovePlayerPacketPayload(::Player const& player, ::Vec3 const& pos);
 
-    MCAPI MovePlayerPacketPayload(
-        ::Player const&                             player,
-        ::PlayerPositionModeComponent::PositionMode resetPosition,
-        int                                         cause,
-        int                                         sourceEntityType
-    );
+    LL_PLATVAL_CA(MCAPI, MCNAPI) MovePlayerPacketPayload(::Player const& player, ::PlayerPositionModeComponent::PositionMode resetPosition, int cause, int sourceEntityType);
+    // NOLINTEND
+
+public:
+    // special member functions without symbols
+    // NOLINTBEGIN
+    MovePlayerPacketPayload() = default;
     // NOLINTEND
 
 public:
     // constructor thunks
     // NOLINTBEGIN
-    MCNAPI void* $ctor(::Player const& player, ::Vec3 const& pos);
+    MCNAPI void* $constructor(::Player const& player, ::Vec3 const& pos);
 
-    MCAPI void* $ctor(
+    LL_PLATVAL_CA(MCAPI, MCNAPI)
+    void* $constructor(
         ::Player const&                             player,
         ::PlayerPositionModeComponent::PositionMode resetPosition,
         int                                         cause,

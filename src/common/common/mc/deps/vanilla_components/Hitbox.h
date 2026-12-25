@@ -10,7 +10,7 @@ struct Hitbox {
 public:
     // member variables
     // NOLINTBEGIN
-    ::ll::TypedStorage<4, 12, ::Vec3> mPivot;
-    ::ll::TypedStorage<4, 24, ::AABB> mAabb;
+    ::Vec3 mPivot;
+    ::AABB mAabb;
     // NOLINTEND
 };

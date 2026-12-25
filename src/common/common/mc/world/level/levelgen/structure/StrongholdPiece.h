@@ -16,23 +16,81 @@ class SHStartPiece;
 class StrongholdPiece : public ::StructurePiece {
 public:
     // StrongholdPiece inner types define
-    enum class SmallDoorType : int {
-        Opening  = 0,
-        WoodDoor = 1,
-        Grates   = 2,
-        IronDoor = 3,
+    enum class SmallDoorType : LL_PLATVAL_CA(int, uint){
+        OPENING   = 0,
+        WOOD_DOOR = 1,
+        GRATES    = 2,
+        IRON_DOOR = 3,
     };
 
 public:
     // member variables
     // NOLINTBEGIN
-    ::ll::TypedStorage<4, 4, ::StrongholdPiece::SmallDoorType> entryDoor;
+    ::StrongholdPiece::SmallDoorType entryDoor;
     // NOLINTEND
 
 public:
     // member functions
     // NOLINTBEGIN
-    MCNAPI ::std::unique_ptr<::StructurePiece> findAndCreatePieceFactory(
+#if !defined(LL_PLAT_A)
+    MCAPI void generateSmallDoor(
+        ::BlockSource&                   region,
+        ::BoundingBox const&             chunkBB,
+        ::StrongholdPiece::SmallDoorType doorType,
+        int                              footX,
+        int                              footY,
+        int                              footZ
+    );
+#endif
+
+    LL_PLATVAL_CA(MCAPI, MCNAPI)::StructurePiece* generateSmallDoorChildForward(
+        ::SHStartPiece&                                     startPiece,
+        ::std::vector<::std::unique_ptr<::StructurePiece>>& pieces,
+        ::Random&                                           random,
+        int                                                 xOff,
+        int                                                 yOff
+    );
+
+    LL_PLATVAL_CA(MCAPI, MCNAPI)::StructurePiece* generateSmallDoorChildRight(
+        ::SHStartPiece&                                     startPiece,
+        ::std::vector<::std::unique_ptr<::StructurePiece>>& pieces,
+        ::Random&                                           random,
+        int                                                 yOff,
+        int                                                 zOff
+    );
+
+#if defined(LL_PLAT_A)
+    MCNAPI void generateSmallDoor(
+        ::BlockSource& region,
+        ::Random&,
+        ::BoundingBox const&             chunkBB,
+        ::StrongholdPiece::SmallDoorType doorType,
+        int                              footX,
+        int                              footY,
+        int                              footZ
+    );
+#endif
+    // NOLINTEND
+
+public:
+    // special member functions without symbols
+    // NOLINTBEGIN
+#if !defined(LL_PLAT_A)
+    StrongholdPiece() = default;
+#endif
+
+#if defined(LL_PLAT_A)
+    StrongholdPiece();
+#endif
+
+    explicit StrongholdPiece(int);
+    // NOLINTEND
+
+public:
+    // static functions
+    // NOLINTBEGIN
+    LL_PLATVAL_CA(MCAPI, MCNAPI)
+    static ::std::unique_ptr<::StructurePiece> findAndCreatePieceFactory(
         ::std::string const&                                pieceClass,
         ::std::vector<::std::unique_ptr<::StructurePiece>>& pieces,
         ::Random&                                           random,
@@ -43,37 +101,8 @@ public:
         int                                                 depth
     );
 
-    MCNAPI void generateSmallDoor(
-        ::BlockSource& region,
-        ::Random&,
-        ::BoundingBox const&             chunkBB,
-        ::StrongholdPiece::SmallDoorType doorType,
-        int                              footX,
-        int                              footY,
-        int                              footZ
-    );
-
-    MCNAPI ::StructurePiece* generateSmallDoorChildForward(
-        ::SHStartPiece&                                     startPiece,
-        ::std::vector<::std::unique_ptr<::StructurePiece>>& pieces,
-        ::Random&                                           random,
-        int                                                 xOff,
-        int                                                 yOff
-    );
-
-    MCNAPI ::StructurePiece* generateSmallDoorChildRight(
-        ::SHStartPiece&                                     startPiece,
-        ::std::vector<::std::unique_ptr<::StructurePiece>>& pieces,
-        ::Random&                                           random,
-        int                                                 yOff,
-        int                                                 zOff
-    );
-    // NOLINTEND
-
-public:
-    // static functions
-    // NOLINTBEGIN
-    MCNAPI static ::StructurePiece* generateAndAddPiece(
+    LL_PLATVAL_CA(MCAPI, MCNAPI)
+    static ::StructurePiece* generateAndAddPiece(
         ::SHStartPiece&                                     startPiece,
         ::std::vector<::std::unique_ptr<::StructurePiece>>& pieces,
         ::Random&                                           random,

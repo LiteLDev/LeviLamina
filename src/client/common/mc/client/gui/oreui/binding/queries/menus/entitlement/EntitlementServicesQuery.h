@@ -20,17 +20,19 @@ class EntitlementServicesQuery : public ::OreUI::QueryBase<::OreUI::EntitlementS
 public:
     // member variables
     // NOLINTBEGIN
-    ::ll::TypedStorage<8, 16, ::std::shared_ptr<::ISubscriptionStateManager>> mSubscriptionStateManager;
-    ::ll::TypedStorage<8, 176, ::OreUI::Property<bool, bool>>                 mHasAvailableRealmsTrial;
-    ::ll::TypedStorage<8, 176, ::OreUI::Property<bool, bool>>                 mHasAvailableMarketplacePassTrial;
-    ::ll::TypedStorage<8, 1600, ::std::optional<::OreUI::SubscriptionInfo>>   mNextAvailableRealmsCoreOffer;
-    ::ll::TypedStorage<8, 1600, ::std::optional<::OreUI::SubscriptionInfo>>   mNextAvailableRealmsPlusOffer;
-    ::ll::TypedStorage<8, 16, ::Bedrock::PubSub::Subscription>                mSubscriptionDataChangedSubscription;
+    ::std::shared_ptr<::ISubscriptionStateManager> mSubscriptionStateManager;
+    ::OreUI::Property<bool, bool>                  mHasAvailableRealmsTrial;
+    ::OreUI::Property<bool, bool>                  mHasAvailableMarketplacePassTrial;
+    ::std::optional<::OreUI::SubscriptionInfo>     mNextAvailableRealmsCoreOffer;
+    ::std::optional<::OreUI::SubscriptionInfo>     mNextAvailableRealmsPlusOffer;
+    ::Bedrock::PubSub::Subscription                mSubscriptionDataChangedSubscription;
     // NOLINTEND
 
 public:
-    // prevent constructor by default
-    EntitlementServicesQuery();
+    // virtual functions
+    // NOLINTBEGIN
+    virtual ~EntitlementServicesQuery() /*override*/ = default;
+    // NOLINTEND
 
 public:
     // member functions
@@ -41,23 +43,43 @@ public:
     // NOLINTEND
 
 public:
+    // prevent constructor by default
+    // NOLINTBEGIN
+    EntitlementServicesQuery();
+    // NOLINTEND
+
+public:
     // static variables
     // NOLINTBEGIN
-    MCNAPI static ::std::add_lvalue_reference_t<char const[]> NAME();
+    MCNAPI static ::std::add_lvalue_reference_t<char const[39]> NAME();
     // NOLINTEND
 
 public:
     // constructor thunks
     // NOLINTBEGIN
-    MCNAPI void* $ctor(::OreUI::GameDependencies const& game);
+    MCNAPI void* $constructor(::OreUI::GameDependencies const& game);
+    // NOLINTEND
+
+public:
+    // destructor thunk
+    // NOLINTBEGIN
+#if defined(LL_PLAT_A)
+    MCNAPI void $destructor();
+#endif
     // NOLINTEND
 
 public:
     // vftables
     // NOLINTBEGIN
+#if defined(LL_PLAT_C)
+    MCNAPI static void** $vftableForIQuery();
+#endif
+
     MCNAPI static void** $vftableForPropertyObject();
 
-    MCNAPI static void** $vftableForIQuery();
+#if defined(LL_PLAT_A)
+    MCNAPI static void** $vftable();
+#endif
     // NOLINTEND
 };
 

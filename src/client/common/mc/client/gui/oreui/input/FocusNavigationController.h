@@ -18,8 +18,8 @@ class FocusNavigationController : public ::Bedrock::EnableNonOwnerReferences {
 public:
     // FocusNavigationController inner types declare
     // clang-format off
-    struct FocusNodeDesc;
     struct FocusBinding;
+    struct FocusNodeDesc;
     struct Node;
     struct Placement;
     // clang-format on
@@ -30,33 +30,35 @@ public:
         Item = 1,
     };
 
-    struct FocusNodeDesc {
-    public:
-        // member variables
-        // NOLINTBEGIN
-        ::ll::TypedStorage<4, 4, uint>                                              id;
-        ::ll::TypedStorage<4, 4, uint>                                              parentId;
-        ::ll::TypedStorage<1, 1, ::OreUI::FocusNavigationController::FocusNodeKind> kind;
-        ::ll::TypedStorage<2, 2, ushort>                                            columns;
-        ::ll::TypedStorage<2, 2, ushort>                                            rows;
-        ::ll::TypedStorage<1, 1, bool>                                              hasExplicitCell;
-        ::ll::TypedStorage<2, 2, ushort>                                            cellRow;
-        ::ll::TypedStorage<2, 2, ushort>                                            cellCol;
-        ::ll::TypedStorage<2, 2, ushort>                                            colSpan;
-        ::ll::TypedStorage<2, 2, ushort>                                            rowSpan;
-        ::ll::TypedStorage<4, 4, int>                                               order;
-        ::ll::TypedStorage<1, 1, bool>                                              disabled;
-        ::ll::TypedStorage<1, 1, bool>                                              hidden;
-        ::ll::TypedStorage<1, 1, bool>                                              shouldBindFocus;
-        // NOLINTEND
-    };
+    using FocusNodeId = uint;
 
     struct FocusBinding {
     public:
         // member variables
         // NOLINTBEGIN
-        ::ll::TypedStorage<4, 4, uint> id;
-        ::ll::TypedStorage<4, 4, uint> restoreId;
+        uint id;
+        uint restoreId;
+        // NOLINTEND
+    };
+
+    struct FocusNodeDesc {
+    public:
+        // member variables
+        // NOLINTBEGIN
+        uint                                              id;
+        uint                                              parentId;
+        ::OreUI::FocusNavigationController::FocusNodeKind kind;
+        ushort                                            columns;
+        ushort                                            rows;
+        bool                                              hasExplicitCell;
+        ushort                                            cellRow;
+        ushort                                            cellCol;
+        ushort                                            colSpan;
+        ushort                                            rowSpan;
+        int                                               order;
+        bool                                              disabled;
+        bool                                              hidden;
+        bool                                              shouldBindFocus;
         // NOLINTEND
     };
 
@@ -64,8 +66,8 @@ public:
     public:
         // member variables
         // NOLINTBEGIN
-        ::ll::TypedStorage<4, 32, ::OreUI::FocusNavigationController::FocusNodeDesc> desc;
-        ::ll::TypedStorage<8, 8, uint64>                                             seq;
+        ::OreUI::FocusNavigationController::FocusNodeDesc desc;
+        uint64                                            seq;
         // NOLINTEND
     };
 
@@ -73,33 +75,33 @@ public:
     public:
         // member variables
         // NOLINTBEGIN
-        ::ll::TypedStorage<4, 4, uint>   id;
-        ::ll::TypedStorage<2, 2, ushort> row;
-        ::ll::TypedStorage<2, 2, ushort> col;
-        ::ll::TypedStorage<2, 2, ushort> colSpan;
-        ::ll::TypedStorage<2, 2, ushort> rowSpan;
+        uint   id;
+        ushort row;
+        ushort col;
+        ushort colSpan;
+        ushort rowSpan;
         // NOLINTEND
     };
-
-    using FocusNodeId = uint;
 
 public:
     // member variables
     // NOLINTBEGIN
-    ::ll::TypedStorage<8, 8, ::OreUI::FocusNavigationBinding*>                                      mBinding;
-    ::ll::TypedStorage<8, 64, ::std::unordered_map<uint, ::OreUI::FocusNavigationController::Node>> mNodes;
-    ::ll::TypedStorage<8, 64, ::std::unordered_map<uint, ::std::vector<uint>>>                      mChildren;
-    ::ll::TypedStorage<4, 4, uint>                                                                  mFocused;
-    ::ll::TypedStorage<4, 4, uint>                                                             mLastNotifiedFocused;
-    ::ll::TypedStorage<8, 24, ::std::vector<::OreUI::FocusNavigationController::FocusBinding>> mFocusBindingStack;
-    ::ll::TypedStorage<8, 8, uint64>                                                           mNextSeq;
-    ::ll::TypedStorage<2, 2, ushort>                                                           mDesiredRow;
-    ::ll::TypedStorage<2, 2, ushort>                                                           mDesiredCol;
+    ::OreUI::FocusNavigationBinding*                                     mBinding;
+    ::std::unordered_map<uint, ::OreUI::FocusNavigationController::Node> mNodes;
+    ::std::unordered_map<uint, ::std::vector<uint>>                      mChildren;
+    uint                                                                 mFocused;
+    uint                                                                 mLastNotifiedFocused;
+    ::std::vector<::OreUI::FocusNavigationController::FocusBinding>      mFocusBindingStack;
+    uint64                                                               mNextSeq;
+    ushort                                                               mDesiredRow;
+    ushort                                                               mDesiredCol;
     // NOLINTEND
 
 public:
-    // prevent constructor by default
-    FocusNavigationController();
+    // virtual functions
+    // NOLINTBEGIN
+    virtual ~FocusNavigationController() /*override*/ = default;
+    // NOLINTEND
 
 public:
     // member functions
@@ -109,6 +111,10 @@ public:
     MCNAPI ::std::vector<::OreUI::FocusNavigationController::Placement> _computePlacements(uint gridId) const;
 
     MCNAPI uint _descendToLeaf(uint nodeId, ::OreUI::FocusDirection enterDirection) const;
+
+#if defined(LL_PLAT_A)
+    MCNAPI bool _isDescendantOf(uint id, uint ancestor) const;
+#endif
 
     MCNAPI bool _isValidFocusPath(uint id) const;
 
@@ -124,13 +130,33 @@ public:
 
     MCNAPI void activate(::OreUI::GamepadButton button);
 
+#if defined(LL_PLAT_A)
+    MCNAPI void activateLongPress(::OreUI::GamepadButton button) const;
+
+    MCNAPI void activateRelease(::OreUI::GamepadButton button) const;
+#endif
+
     MCNAPI void addNode(::OreUI::FocusNavigationController::FocusNodeDesc const& desc);
 
     MCNAPI void clear();
 
+#if defined(LL_PLAT_A)
+    MCNAPI uint ensureFocus();
+#endif
+
     MCNAPI uint focusFirst();
 
+#if defined(LL_PLAT_A)
+    MCNAPI uint getFocusBinding() const;
+
+    MCNAPI bool hasFocus() const;
+
+    MCNAPI bool hasNodes() const;
+#endif
+
+#if defined(LL_PLAT_C)
     MCNAPI bool isWithinFocusBinding(uint id) const;
+#endif
 
     MCNAPI uint navigate(::OreUI::FocusDirection direction);
 
@@ -144,9 +170,23 @@ public:
     // NOLINTEND
 
 public:
+    // special member functions without symbols
+    // NOLINTBEGIN
+    FocusNavigationController() = default;
+    // NOLINTEND
+
+public:
     // constructor thunks
     // NOLINTBEGIN
-    MCNAPI void* $ctor(::OreUI::FocusNavigationBinding& binding);
+    MCNAPI void* $constructor(::OreUI::FocusNavigationBinding& binding);
+    // NOLINTEND
+
+public:
+    // destructor thunk
+    // NOLINTBEGIN
+#if defined(LL_PLAT_A)
+    MCNAPI void $destructor();
+#endif
     // NOLINTEND
 
 public:

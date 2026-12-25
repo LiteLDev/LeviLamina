@@ -7,7 +7,9 @@
 
 // auto generated forward declare list
 // clang-format off
+#if !defined(LL_PLAT_S)
 namespace cg { class ImageBuffer; }
+#endif
 namespace cg { class ImageResource; }
 // clang-format on
 
@@ -21,18 +23,26 @@ public:
 public:
     // member variables
     // NOLINTBEGIN
-    ::ll::TypedStorage<1, 1, ::cg::TextureSetLayerType>               mLayerType;
-    ::ll::TypedStorage<8, 16, ::std::shared_ptr<::cg::ImageResource>> mImageList;
+    ::cg::TextureSetLayerType              mLayerType;
+    ::std::shared_ptr<::cg::ImageResource> mImageList;
     // NOLINTEND
 
 public:
     // member functions
     // NOLINTBEGIN
-#ifdef LL_PLAT_C
-    MCNAPI void addImage(::std::shared_ptr<::cg::ImageResource> imageToAdd);
-
+#if !defined(LL_PLAT_S)
     MCNAPI void addImage(::cg::ImageBuffer imageToAdd);
+
+    MCNAPI void addImage(::std::shared_ptr<::cg::ImageResource> imageToAdd);
 #endif
+    // NOLINTEND
+
+public:
+    // special member functions without symbols
+    // NOLINTBEGIN
+    TextureSetLayerImageMipList() = default;
+
+    explicit TextureSetLayerImageMipList(::cg::TextureSetLayerType const&);
     // NOLINTEND
 };
 

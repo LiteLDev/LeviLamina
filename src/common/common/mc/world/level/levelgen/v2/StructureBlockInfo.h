@@ -17,10 +17,10 @@ struct StructureBlockInfo {
 public:
     // member variables
     // NOLINTBEGIN
-    ::ll::TypedStorage<4, 12, ::BlockPos>                       mPos;
-    ::ll::TypedStorage<8, 8, ::Block const*>                    mBlock;
-    ::ll::TypedStorage<8, 8, ::Block const*>                    mExtraBlock;
-    ::ll::TypedStorage<8, 16, ::std::shared_ptr<::CompoundTag>> mTag;
+    ::BlockPos                       mPos;
+    ::Block const*                   mBlock;
+    ::Block const*                   mExtraBlock;
+    ::std::shared_ptr<::CompoundTag> mTag;
     // NOLINTEND
 
 public:
@@ -30,9 +30,21 @@ public:
     // NOLINTEND
 
 public:
+    // static functions
+    // NOLINTBEGIN
+#if defined(LL_PLAT_A)
+    MCNAPI static ::br::worldgen::StructureBlockInfo
+    from(::BlockPos pos, ::Block const& state, ::Block const* extraBlockState);
+
+    MCNAPI static ::br::worldgen::StructureBlockInfo
+    from(::BlockPos pos, ::Block const& state, ::Block const* extraBlockState, ::std::unique_ptr<::CompoundTag>&& nbt);
+#endif
+    // NOLINTEND
+
+public:
     // destructor thunk
     // NOLINTBEGIN
-    MCNAPI void $dtor();
+    MCNAPI void $destructor();
     // NOLINTEND
 };
 

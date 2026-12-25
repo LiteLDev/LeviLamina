@@ -16,15 +16,19 @@ class SetRemoteDescriptionObserverInterface : public ::webrtc::RefCountInterface
 public:
     // virtual functions
     // NOLINTBEGIN
-    virtual void OnSetRemoteDescriptionComplete(::webrtc::RTCError error) = 0;
+    virtual void OnSetRemoteDescriptionComplete(::webrtc::RTCError result) = 0;
 
+#if !defined(LL_PLAT_A)
     virtual ~SetRemoteDescriptionObserverInterface() /*override*/ = default;
+#endif
     // NOLINTEND
 
 public:
     // destructor thunk
     // NOLINTBEGIN
-    MCNAPI void $dtor();
+#if !defined(LL_PLAT_A)
+    MCNAPI void $destructor();
+#endif
     // NOLINTEND
 };
 

@@ -15,8 +15,24 @@ struct TickingSystemWithInfo;
 // clang-format on
 
 namespace MobMovementFriction {
+
 // functions
 // NOLINTBEGIN
+#if !defined(LL_PLAT_A)
+MCNAPI void applyFrictionAndDrag(
+    ::ActorDataFlagComponent const&            actorDataFlagComponent,
+    ::MovementAttributesComponent const&       movementAttributesComponent,
+    ::FrictionModifierOverrideComponent const* frictionModifierOverrideComponent,
+    float                                      friction,
+    float                                      drag,
+    ::MobMovementFriction::ModifierType        modifierToUseForFriction,
+    bool                                       isVex,
+    bool                                       doesVerticalFriction,
+    ::StateVectorComponent&                    stateVectorComponent
+);
+#endif
+
+#if defined(LL_PLAT_A)
 MCNAPI void applyFrictionAndDrag(
     ::ActorDataFlagComponent const&            actorDataFlagComponent,
     ::MovementAttributesComponent const&       movementAttributesComponent,
@@ -28,6 +44,7 @@ MCNAPI void applyFrictionAndDrag(
     bool const                                 doesVerticalFriction,
     ::StateVectorComponent&                    stateVectorComponent
 );
+#endif
 
 MCNAPI void forSystems(::std::function<void(::TickingSystemWithInfo&&)> const& func);
 // NOLINTEND

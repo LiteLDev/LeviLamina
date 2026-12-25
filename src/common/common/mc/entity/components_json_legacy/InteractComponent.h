@@ -18,17 +18,29 @@ class InteractComponent {
 public:
     // member variables
     // NOLINTBEGIN
-    ::ll::TypedStorage<2, 2, short>                                    mCooldownCounter;
-    ::ll::TypedStorage<8, 24, ::std::vector<::InteractionDescription>> mInteractions;
+    short                                   mCooldownCounter;
+    ::std::vector<::InteractionDescription> mInteractions;
     // NOLINTEND
 
 public:
     // member functions
     // NOLINTBEGIN
+#if defined(LL_PLAT_A)
+    MCNAPI void _addInteraction(::InteractionDescription&& interaction);
+#endif
+
     MCNAPI ::Interaction
     _runInteraction(::Actor& owner, ::InteractionDescription const& desc, ::Player& player, ::HandSlot handSlot);
 
+#if defined(LL_PLAT_A)
+    MCNAPI short getCooldownCounter() const;
+#endif
+
     MCNAPI ::Interaction getInteraction(::Actor& owner, ::Player& player, ::HandSlot handSlot);
+
+#if defined(LL_PLAT_A)
+    MCNAPI void setCooldownCounter(short counter);
+#endif
     // NOLINTEND
 
 public:

@@ -8,6 +8,9 @@
 
 // auto generated forward declare list
 // clang-format off
+class ActorDefinitionGroup;
+class EntityContext;
+struct ActorDefinitionIdentifier;
 struct ActorUniqueID;
 // clang-format on
 
@@ -15,7 +18,7 @@ class EvocationFang : public ::Actor {
 public:
     // member variables
     // NOLINTBEGIN
-    ::ll::TypedStorage<1, 1, bool> mClientSideAttackStarted;
+    bool mClientSideAttackStarted;
     // NOLINTEND
 
 public:
@@ -28,6 +31,50 @@ public:
     virtual void handleEntityEvent(::ActorEvent id, int data) /*override*/;
 
     virtual float getShadowRadius() const /*override*/;
+
+    virtual ~EvocationFang() /*override*/ = default;
+    // NOLINTEND
+
+public:
+    // member functions
+    // NOLINTBEGIN
+#if defined(LL_PLAT_A)
+    MCNAPI EvocationFang(
+        ::ActorDefinitionGroup*            definitions,
+        ::ActorDefinitionIdentifier const& definitionName,
+        ::EntityContext&                   entityContext
+    );
+#endif
+    // NOLINTEND
+
+public:
+    // special member functions without symbols
+    // NOLINTBEGIN
+#if !defined(LL_PLAT_A)
+    EvocationFang(
+        ::ActorDefinitionGroup*            definitions,
+        ::ActorDefinitionIdentifier const& definitionName,
+        ::EntityContext&                   entityContext
+    );
+#endif
+    // NOLINTEND
+
+public:
+    // prevent constructor by default
+    // NOLINTBEGIN
+    EvocationFang();
+    // NOLINTEND
+
+public:
+    // constructor thunks
+    // NOLINTBEGIN
+#if defined(LL_PLAT_A)
+    MCNAPI void* $constructor(
+        ::ActorDefinitionGroup*            definitions,
+        ::ActorDefinitionIdentifier const& definitionName,
+        ::EntityContext&                   entityContext
+    );
+#endif
     // NOLINTEND
 
 public:
@@ -40,8 +87,6 @@ public:
     MCNAPI void $handleEntityEvent(::ActorEvent id, int data);
 
     MCNAPI float $getShadowRadius() const;
-
-
     // NOLINTEND
 
 public:

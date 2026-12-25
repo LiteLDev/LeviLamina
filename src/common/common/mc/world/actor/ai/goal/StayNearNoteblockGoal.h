@@ -9,25 +9,20 @@
 // clang-format off
 class BlockPos;
 class Mob;
+struct GoalId;
 // clang-format on
 
 class StayNearNoteblockGoal : public ::BaseGoal {
 public:
     // member variables
     // NOLINTBEGIN
-    ::ll::TypedStorage<8, 8, ::Mob&> mMob;
-    ::ll::TypedStorage<4, 4, float>  mSpeed;
-    ::ll::TypedStorage<4, 4, float>  mStartDistance;
-    ::ll::TypedStorage<4, 4, float>  mStopDistance;
-    ::ll::TypedStorage<4, 4, int>    mListenTime;
-    ::ll::TypedStorage<4, 4, int>    mTimeToRecalcPath;
+    ::Mob& mMob;
+    float  mSpeed;
+    float  mStartDistance;
+    float  mStopDistance;
+    int    mListenTime;
+    int    mTimeToRecalcPath;
     // NOLINTEND
-
-public:
-    // prevent constructor by default
-    StayNearNoteblockGoal& operator=(StayNearNoteblockGoal const&);
-    StayNearNoteblockGoal(StayNearNoteblockGoal const&);
-    StayNearNoteblockGoal();
 
 public:
     // virtual functions
@@ -43,12 +38,30 @@ public:
     virtual void tick() /*override*/;
 
     virtual void appendDebugInfo(::std::string& str) const /*override*/;
+
+    virtual ~StayNearNoteblockGoal() /*override*/ = default;
     // NOLINTEND
 
 public:
     // member functions
     // NOLINTBEGIN
     MCNAPI ::std::optional<::BlockPos> const _hasLastVibrationAtNoteblock();
+    // NOLINTEND
+
+public:
+    // special member functions without symbols
+    // NOLINTBEGIN
+    explicit StayNearNoteblockGoal(::Mob&);
+
+    StayNearNoteblockGoal(::Mob&, ::std::string, ::GoalId const&);
+    // NOLINTEND
+
+public:
+    // prevent constructor by default
+    // NOLINTBEGIN
+    StayNearNoteblockGoal& operator=(StayNearNoteblockGoal const&);
+    StayNearNoteblockGoal();
+    StayNearNoteblockGoal(StayNearNoteblockGoal const&);
     // NOLINTEND
 
 public:
@@ -65,7 +78,13 @@ public:
     MCNAPI void $tick();
 
     MCNAPI void $appendDebugInfo(::std::string& str) const;
+    // NOLINTEND
 
-
+public:
+    // vftables
+    // NOLINTBEGIN
+#if defined(LL_PLAT_A)
+    MCNAPI static void** $vftable();
+#endif
     // NOLINTEND
 };

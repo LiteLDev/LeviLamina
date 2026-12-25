@@ -3,7 +3,9 @@
 #include "mc/_HeaderOutputPredefine.h"
 
 // auto generated inclusion list
+#include "mc/legacy/ActorUniqueID.h"
 #include "mc/world/actor/ActorEvent.h"
+#include "mc/world/actor/Mob.h"
 #include "mc/world/actor/monster/Monster.h"
 
 // auto generated forward declare list
@@ -16,10 +18,6 @@ struct ActorDefinitionIdentifier;
 
 class Silverfish : public ::Monster {
 public:
-    // prevent constructor by default
-    Silverfish();
-
-public:
     // virtual functions
     // NOLINTBEGIN
     virtual void handleEntityEvent(::ActorEvent id, int data) /*override*/;
@@ -31,6 +29,8 @@ public:
     virtual float _getWalkTargetValue(::BlockPos const& pos) /*override*/;
 
     virtual bool checkSpawnRules(bool fromSpawner) /*override*/;
+
+    virtual ~Silverfish() /*override*/ = default;
     // NOLINTEND
 
 public:
@@ -44,9 +44,15 @@ public:
     // NOLINTEND
 
 public:
+    // prevent constructor by default
+    // NOLINTBEGIN
+    Silverfish();
+    // NOLINTEND
+
+public:
     // constructor thunks
     // NOLINTBEGIN
-    MCNAPI void* $ctor(
+    MCNAPI void* $constructor(
         ::ActorDefinitionGroup*            definitions,
         ::ActorDefinitionIdentifier const& definitionName,
         ::EntityContext&                   entityContext
@@ -64,9 +70,7 @@ public:
 
     MCNAPI float $_getWalkTargetValue(::BlockPos const& pos);
 
-    MCNAPI bool $checkSpawnRules(bool fromSpawner);
-
-
+    LL_PLATVAL_CA(MCAPI, MCNAPI) bool $checkSpawnRules(bool fromSpawner);
     // NOLINTEND
 
 public:

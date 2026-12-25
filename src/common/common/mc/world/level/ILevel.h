@@ -5,7 +5,6 @@
 // auto generated inclusion list
 #include "mc/common/SubClientId.h"
 #include "mc/comprehensive/ParticleType.h"
-#include "mc/deps/core/file/PathBuffer.h"
 #include "mc/deps/core/utility/EnableNonOwnerReferences.h"
 #include "mc/deps/core/utility/NonOwnerPointer.h"
 #include "mc/deps/game_refs/OwnerPtr.h"
@@ -17,9 +16,6 @@
 #include "mc/network/GamePublishSetting.h"
 #include "mc/server/commands/CurrentCmdVersion.h"
 #include "mc/util/Factory.h"
-#include "mc/util/IDType.h"
-#include "mc/util/OwnerPtrFactory.h"
-#include "mc/util/TagRegistry.h"
 #include "mc/world/actor/ActorEvent.h"
 #include "mc/world/level/BlockDestroySound.h"
 #include "mc/world/level/CommandOriginSystem.h"
@@ -44,6 +40,7 @@ class ActorRuntimeID;
 class ActorRuntimeIDManager;
 class ActorSoundIdentifier;
 class AutomationBehaviorTreeGroup;
+class BaseLightTextureImageBuilder;
 class BehaviorFactory;
 class BiomeComponentFactory;
 class BiomeManager;
@@ -60,6 +57,7 @@ class BlockType;
 class BlockTypeRegistry;
 class BossEventSubscriptionManager;
 class CameraPresets;
+class CameraRegistry;
 class ChangeDimensionRequest;
 class ChunkGenerationManager;
 class ChunkPos;
@@ -67,6 +65,7 @@ class ChunkSource;
 class ChunkTickOffsetManager;
 class ChunkTickRangeManager;
 class ChunkViewSource;
+class ClientLevel;
 class ClientPlayerEventCoordinator;
 class Command;
 class CommandOrigin;
@@ -127,6 +126,7 @@ class NavigationComponent;
 class NetEventCallback;
 class NetworkIdentifier;
 class PacketSender;
+class Particle;
 class Path;
 class PauseManager;
 class PermissionsHandler;
@@ -165,7 +165,9 @@ class StartGamePacket;
 class StrictEntityContext;
 class StructureManager;
 class StructureSpawnRegistry;
+class SubChunkManager;
 class SubChunkPacket;
+class SubChunkRequestManager;
 class SurfaceBuilderRegistry;
 class TagCacheManager;
 class TaskGroup;
@@ -177,12 +179,25 @@ class TickingAreasManager;
 class TradeTables;
 class TrimMaterialRegistry;
 class TrimPatternRegistry;
+class TrustedSkinHelper;
 class UserEntityIdentifierComponent;
 class Vec3;
 class VolumeEntityManagerServer;
 class WeakEntityRef;
 class WorldClockRegistry;
 class _TickPtr;
+namespace Core { template <typename T0> class PathBuffer; }
+namespace GameModeExt { struct MessengerFactory; }
+namespace PlayerCapabilities { struct ISharedController; }
+namespace PositionTrackingDB { class PositionTrackingDBClient; }
+namespace PositionTrackingDB { class PositionTrackingDBServer; }
+namespace ServerInitialization { class IServerInitializer; }
+namespace SharedTypes::v1_26_50 { struct CameraPreset; }
+namespace VoxelShapes { class VoxelShapeRegistry; }
+namespace cereal { struct ReflectionCtx; }
+namespace cg { class ImageBuffer; }
+namespace mce { class Color; }
+namespace mce { class UUID; }
 struct ActorDimensionTransferRequest;
 struct ActorUniqueID;
 struct AdventureSettings;
@@ -198,26 +213,11 @@ struct PlayerMovementSettings;
 struct PlayerSleepStatus;
 struct PlayerSpawnDimensionResolution;
 struct ResolvedItemIconInfo;
-struct Tick;
-namespace GameModeExt { struct MessengerFactory; }
-namespace PlayerCapabilities { struct ISharedController; }
-namespace PositionTrackingDB { class PositionTrackingDBClient; }
-namespace PositionTrackingDB { class PositionTrackingDBServer; }
-namespace ServerInitialization { class IServerInitializer; }
-namespace SharedTypes::v1_26_50 { struct CameraPreset; }
-namespace VoxelShapes { class VoxelShapeRegistry; }
-namespace cereal { struct ReflectionCtx; }
-namespace cg { class ImageBuffer; }
-namespace mce { class Color; }
-namespace mce { class UUID; }
-class BaseLightTextureImageBuilder;
-class CameraRegistry;
-class ClientLevel;
-class Particle;
-class SubChunkManager;
-class SubChunkRequestManager;
-class TrustedSkinHelper;
 struct ScreenshotOptions;
+struct Tick;
+template <typename T0, typename T1> class OwnerPtrFactory;
+template <typename T0, typename T1> class TagRegistry;
+template <typename T0> struct IDType;
 // clang-format on
 
 class ILevel : public ::Bedrock::EnableNonOwnerReferences {
@@ -300,7 +300,13 @@ public:
 
     virtual bool getDisablePlayerInteractions() const = 0;
 
+#if !defined(LL_PLAT_A)
+    virtual void setDisablePlayerInteractions(bool disable) = 0;
+#endif
+
+#if defined(LL_PLAT_A)
     virtual void setDisablePlayerInteractions(bool const disable) = 0;
+#endif
 
     virtual ::AutomationBehaviorTreeGroup& getAutomationBehaviorTreeGroup() const = 0;
 
@@ -379,9 +385,15 @@ public:
 
     virtual ::Player* getPlayer(::mce::UUID const& uuid) const = 0;
 
+#if defined(LL_PLAT_A)
+    virtual ::Player* getPlayerByXuid(::std::string const&) const = 0;
+#endif
+
     virtual ::Player* getPlayer(::ActorUniqueID entityID) const = 0;
 
+#if !defined(LL_PLAT_A)
     virtual ::Player* getPlayerByXuid(::std::string const& xuid) const = 0;
+#endif
 
     virtual ::Player* getPlatformPlayer(::std::string const& platformOnlineId) const = 0;
 
@@ -634,12 +646,19 @@ public:
         bool                                   isGlobal
     ) = 0;
 
+#if !defined(LL_PLAT_A)
+    virtual void
+    playSound(::SharedTypes::Legacy::LevelSoundEvent type, ::Vec3 const& pos, float volume, float pitch) = 0;
+#endif
+
+#if defined(LL_PLAT_A)
     virtual void playSound(
         ::SharedTypes::Legacy::LevelSoundEvent type,
         ::Vec3 const&                          pos,
         float const                            volume,
         float const                            pitch
     ) = 0;
+#endif
 
     virtual void playSound(::PlaySoundOptions const& options) = 0;
 
@@ -903,17 +922,41 @@ public:
 
     virtual ::SavedDataStorage& getSavedData() = 0;
 
+#if !defined(LL_PLAT_A)
+    virtual ::MapItemSavedData* getMapSavedData(::ActorUniqueID uuid) = 0;
+#endif
+
+#if defined(LL_PLAT_A)
     virtual ::MapItemSavedData* getMapSavedData(::ActorUniqueID const uuid) = 0;
+#endif
 
     virtual ::MapItemSavedData* getMapSavedData(::CompoundTag const& instance) = 0;
 
     virtual ::MapItemSavedData* getMapSavedData(::CompoundTag const* instance) = 0;
 
+#if !defined(LL_PLAT_A)
+    virtual void requestMapInfo(::ActorUniqueID uuid, bool forceUpdate) = 0;
+#endif
+
+#if defined(LL_PLAT_A)
     virtual void requestMapInfo(::ActorUniqueID const uuid, bool forceUpdate) = 0;
+#endif
 
+#if !defined(LL_PLAT_A)
+    virtual ::ActorUniqueID expandMapByID(::ActorUniqueID uuid, bool wasInit) = 0;
+#endif
+
+#if defined(LL_PLAT_A)
     virtual ::ActorUniqueID expandMapByID(::ActorUniqueID const uuid, bool wasInit) = 0;
+#endif
 
+#if !defined(LL_PLAT_A)
+    virtual bool copyAndLockMap(::ActorUniqueID originalMapUuid, ::ActorUniqueID newMapUuid) = 0;
+#endif
+
+#if defined(LL_PLAT_A)
     virtual bool copyAndLockMap(::ActorUniqueID const originalMapUuid, ::ActorUniqueID const newMapUuid) = 0;
+#endif
 
     virtual ::MapItemSavedData& createMapSavedData(
         ::ActorUniqueID const& uuid,
@@ -984,12 +1027,23 @@ public:
 
     virtual ::Bedrock::NonOwnerPointer<::VolumeEntityManagerServer> tryGetVolumeEntityManagerServer() const = 0;
 
+#if !defined(LL_PLAT_A)
+    virtual void runCommand(
+        ::HashedString const& commandStr,
+        ::CommandOrigin&      origin,
+        ::CommandOriginSystem originSystem,
+        ::CurrentCmdVersion   commandVersion
+    ) = 0;
+#endif
+
+#if defined(LL_PLAT_A)
     virtual void runCommand(
         ::HashedString const&     commandStr,
         ::CommandOrigin&          origin,
         ::CommandOriginSystem     originSystem,
         ::CurrentCmdVersion const commandVersion
     ) = 0;
+#endif
 
     virtual void runCommand(::Command& command, ::CommandOrigin& origin, ::CommandOriginSystem originSystem) = 0;
 
@@ -1214,14 +1268,17 @@ public:
 public:
     // member functions
     // NOLINTBEGIN
-    MCAPI void addParticleEffect(::HashedString const& effect, ::Vec3 const& emitterPosition);
+    LL_PLATVAL_CA(MCAPI, MCNAPI) void addParticleEffect(::HashedString const& effect, ::Vec3 const& emitterPosition);
+
+#if defined(LL_PLAT_A)
+    MCNAPI ::MapItemSavedData&
+    createMapSavedData(::ActorUniqueID const& uuid, ::BlockPos const& origin, ::DimensionType dimension);
+#endif
     // NOLINTEND
 
 public:
     // virtual function thunks
     // NOLINTBEGIN
     MCNAPI ::ClientLevel* $asClientLevel();
-
-
     // NOLINTEND
 };

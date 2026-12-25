@@ -11,9 +11,17 @@ class IConfigListener {
 public:
     // virtual functions
     // NOLINTBEGIN
-    virtual ~IConfigListener() = default;
+    virtual ~IConfigListener();
 
     virtual void onConfigChanged(::Config const& c) = 0;
+    // NOLINTEND
+
+public:
+    // destructor thunk
+    // NOLINTBEGIN
+#if defined(LL_PLAT_A)
+    MCNAPI void $destructor();
+#endif
     // NOLINTEND
 
 public:

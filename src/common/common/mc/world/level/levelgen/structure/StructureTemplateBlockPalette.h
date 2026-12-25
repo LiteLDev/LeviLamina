@@ -3,29 +3,58 @@
 #include "mc/_HeaderOutputPredefine.h"
 
 // auto generated inclusion list
+#if defined(LL_PLAT_A)
+#include "mc/deps/core/utility/NonOwnerPointer.h"
+#endif
 #include "mc/world/level/levelgen/structure/McStructureTemplateBlockPalette.h"
 #include "mc/world/level/levelgen/structure/NbtStructureTemplateBlockPalette.h"
+
+// auto generated forward declare list
+// clang-format off
+#if defined(LL_PLAT_A)
+class IUnknownBlockTypeRegistry;
+class StructureTemplateData;
+#endif
+// clang-format on
 
 namespace br::worldgen {
 
 struct StructureTemplateBlockPalette {
 public:
     // StructureTemplateBlockPalette inner types define
-    enum class Type : int {
-        Unset       = 0,
-        McStructure = 1,
-        Nbt         = 2,
+    enum class Type : LL_PLATVAL_CA(int, uint){
+        UNSET        = 0,
+        MC_STRUCTURE = 1,
+        NBT          = 2,
     };
 
 public:
     // member variables
     // NOLINTBEGIN
-    ::ll::TypedStorage<4, 4, ::br::worldgen::StructureTemplateBlockPalette::Type> mType;
+    ::br::worldgen::StructureTemplateBlockPalette::Type mType;
     union {
-        ::ll::TypedStorage<8, 32, ::br::worldgen::McStructureTemplateBlockPalette>  mcstructure;
-        ::ll::TypedStorage<8, 32, ::br::worldgen::NbtStructureTemplateBlockPalette> nbt;
-        ::ll::TypedStorage<8, 32, void*>                                            unset;
+        void*                                            unset;
+        ::br::worldgen::McStructureTemplateBlockPalette  mcstructure;
+        ::br::worldgen::NbtStructureTemplateBlockPalette nbt;
     } mData;
+    // NOLINTEND
+
+public:
+    // special member functions without symbols
+    // NOLINTBEGIN
+    StructureTemplateBlockPalette() = default;
+    // NOLINTEND
+
+public:
+    // static functions
+    // NOLINTBEGIN
+#if defined(LL_PLAT_A)
+    MCNAPI static ::br::worldgen::StructureTemplateBlockPalette mcstructure(
+        ::StructureTemplateData const&                                 data,
+        uint64                                                         paletteIndex,
+        ::Bedrock::NonOwnerPointer<::IUnknownBlockTypeRegistry> const& unknownBlockregistry
+    );
+#endif
     // NOLINTEND
 };
 

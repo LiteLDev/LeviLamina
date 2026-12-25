@@ -11,24 +11,19 @@
 // auto generated forward declare list
 // clang-format off
 class Mob;
+struct GoalId;
 // clang-format on
 
 class TeleportToOwnerGoal : public ::BaseGoal {
 public:
     // member variables
     // NOLINTBEGIN
-    ::ll::TypedStorage<8, 8, ::Mob&>              mMob;
-    ::ll::TypedStorage<8, 64, ::ActorFilterGroup> mFilters;
-    ::ll::TypedStorage<4, 4, int>                 mCooldownInTicks;
-    ::ll::TypedStorage<8, 8, ::Tick>              mCooldownEndTick;
-    ::ll::TypedStorage<4, 12, ::Vec3>             mTargetPosition;
+    ::Mob&             mMob;
+    ::ActorFilterGroup mFilters;
+    int                mCooldownInTicks;
+    ::Tick             mCooldownEndTick;
+    ::Vec3             mTargetPosition;
     // NOLINTEND
-
-public:
-    // prevent constructor by default
-    TeleportToOwnerGoal& operator=(TeleportToOwnerGoal const&);
-    TeleportToOwnerGoal(TeleportToOwnerGoal const&);
-    TeleportToOwnerGoal();
 
 public:
     // virtual functions
@@ -40,6 +35,32 @@ public:
     virtual bool canContinueToUse() /*override*/;
 
     virtual void appendDebugInfo(::std::string& str) const /*override*/;
+
+    virtual ~TeleportToOwnerGoal() /*override*/ = default;
+    // NOLINTEND
+
+public:
+    // special member functions without symbols
+    // NOLINTBEGIN
+    explicit TeleportToOwnerGoal(::Mob&);
+
+    TeleportToOwnerGoal(::Mob&, ::std::string, ::GoalId const&);
+    // NOLINTEND
+
+public:
+    // prevent constructor by default
+    // NOLINTBEGIN
+    TeleportToOwnerGoal& operator=(TeleportToOwnerGoal const&);
+    TeleportToOwnerGoal();
+    TeleportToOwnerGoal(TeleportToOwnerGoal const&);
+    // NOLINTEND
+
+public:
+    // destructor thunk
+    // NOLINTBEGIN
+#if defined(LL_PLAT_A)
+    MCNAPI void $destructor();
+#endif
     // NOLINTEND
 
 public:
@@ -52,7 +73,13 @@ public:
     MCNAPI bool $canContinueToUse();
 
     MCNAPI void $appendDebugInfo(::std::string& str) const;
+    // NOLINTEND
 
-
+public:
+    // vftables
+    // NOLINTBEGIN
+#if defined(LL_PLAT_A)
+    MCNAPI static void** $vftable();
+#endif
     // NOLINTEND
 };

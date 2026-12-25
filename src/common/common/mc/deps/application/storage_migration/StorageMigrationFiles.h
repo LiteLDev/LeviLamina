@@ -8,37 +8,50 @@ struct StorageMigrationFiles {
 public:
     // member variables
     // NOLINTBEGIN
-    ::ll::UntypedStorage<8, 32> mUnk1d307f;
-    ::ll::UntypedStorage<8, 32> mUnkf7917d;
+    ::ll::UntypedStorage<8, LL_PLATVAL_CA(32, 24)> mUnk33e836;
+    ::ll::UntypedStorage<8, LL_PLATVAL_CA(32, 24)> mUnkfc0eac;
     // NOLINTEND
 
-#ifdef LL_PLAT_S
-public:
-    // prevent constructor by default
-    StorageMigrationFiles& operator=(StorageMigrationFiles const&);
-    StorageMigrationFiles(StorageMigrationFiles const&);
-    StorageMigrationFiles();
-
-#else // LL_PLAT_C
-public:
-    // prevent constructor by default
-    StorageMigrationFiles& operator=(StorageMigrationFiles const&);
-    StorageMigrationFiles();
-
-#endif
 public:
     // member functions
     // NOLINTBEGIN
-#ifdef LL_PLAT_C
+#if defined(LL_PLAT_C)
     MCNAPI StorageMigrationFiles(::Bedrock::StorageMigration::StorageMigrationFiles const&);
+#endif
+
+#if defined(LL_PLAT_A)
+    MCNAPI ~StorageMigrationFiles();
+#endif
+    // NOLINTEND
+
+public:
+    // prevent constructor by default
+    // NOLINTBEGIN
+#if !defined(LL_PLAT_A)
+    StorageMigrationFiles& operator=(StorageMigrationFiles const&);
+    StorageMigrationFiles();
+#endif
+
+#if defined(LL_PLAT_A)
+    StorageMigrationFiles& operator=(StorageMigrationFiles const&);
+    StorageMigrationFiles();
+    StorageMigrationFiles(StorageMigrationFiles const&);
 #endif
     // NOLINTEND
 
 public:
     // constructor thunks
     // NOLINTBEGIN
-#ifdef LL_PLAT_C
-    MCNAPI void* $ctor(::Bedrock::StorageMigration::StorageMigrationFiles const&);
+#if defined(LL_PLAT_C)
+    MCNAPI void* $constructor(::Bedrock::StorageMigration::StorageMigrationFiles const&);
+#endif
+    // NOLINTEND
+
+public:
+    // destructor thunk
+    // NOLINTBEGIN
+#if defined(LL_PLAT_A)
+    MCNAPI void $destructor();
 #endif
     // NOLINTEND
 };

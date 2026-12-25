@@ -4,37 +4,41 @@
 
 // auto generated forward declare list
 // clang-format off
+#if defined(LL_PLAT_A)
+class BlockPos;
+#endif
 namespace gametest { class BaseGameTestHelper; }
 namespace gametest { class IGameTestFunctionContext; }
 namespace gametest { class IGameTestFunctionRunResult; }
+#if defined(LL_PLAT_A)
+struct DimensionType;
+#endif
 // clang-format on
 
 namespace gametest {
 
 class BaseGameTestFunction {
 public:
-    // member variables
-    // NOLINTBEGIN
-    ::ll::UntypedStorage<8, 24> mUnk103145;
-    ::ll::UntypedStorage<8, 32> mUnkd5830f;
-    ::ll::UntypedStorage<8, 32> mUnk5b45ab;
-    ::ll::UntypedStorage<8, 32> mUnkfb10aa;
-    ::ll::UntypedStorage<4, 16> mUnk5533a3;
-    ::ll::UntypedStorage<4, 8>  mUnke22e3d;
-    ::ll::UntypedStorage<1, 1>  mUnk42288f;
-    ::ll::UntypedStorage<4, 4>  mUnkf34e45;
-    ::ll::UntypedStorage<4, 4>  mUnk8b439f;
-    ::ll::UntypedStorage<4, 4>  mUnk3ffdca;
-    ::ll::UntypedStorage<4, 4>  mUnkedce45;
-    ::ll::UntypedStorage<4, 4>  mUnkb17bec;
-    ::ll::UntypedStorage<1, 1>  mUnka1ced5;
-    // NOLINTEND
+    // BaseGameTestFunction inner types define
+    using TagList = ::std::vector<::std::string>;
 
 public:
-    // prevent constructor by default
-    BaseGameTestFunction& operator=(BaseGameTestFunction const&);
-    BaseGameTestFunction(BaseGameTestFunction const&);
-    BaseGameTestFunction();
+    // member variables
+    // NOLINTBEGIN
+    ::ll::UntypedStorage<8, 24>                    mUnk7cc3dc;
+    ::ll::UntypedStorage<8, LL_PLATVAL_CA(32, 24)> mUnk9a48b6;
+    ::ll::UntypedStorage<8, LL_PLATVAL_CA(32, 24)> mUnk3d07a1;
+    ::ll::UntypedStorage<8, LL_PLATVAL_CA(32, 24)> mUnkd42286;
+    ::ll::UntypedStorage<4, 16>                    mUnkc5a802;
+    ::ll::UntypedStorage<4, 8>                     mUnk36aa10;
+    ::ll::UntypedStorage<1, 1>                     mUnk42288f;
+    ::ll::UntypedStorage<4, 4>                     mUnkd1202d;
+    ::ll::UntypedStorage<4, 4>                     mUnka1747a;
+    ::ll::UntypedStorage<4, 4>                     mUnk7a2cfe;
+    ::ll::UntypedStorage<4, 4>                     mUnkb9f09c;
+    ::ll::UntypedStorage<4, 4>                     mUnkdc3a4d;
+    ::ll::UntypedStorage<1, 1>                     mUnka1ced5;
+    // NOLINTEND
 
 public:
     // virtual functions
@@ -67,13 +71,51 @@ public:
 
     MCNAPI void _addTag(::std::string tag);
 
+#if defined(LL_PLAT_A)
+    MCNAPI ::std::string const& getBatchName() const;
+
+    MCNAPI bool getRotate() const;
+
+    MCNAPI ::std::optional<::DimensionType> getStructureDimension() const;
+
+    MCNAPI ::std::optional<::BlockPos> getStructureLocation() const;
+
+    MCNAPI ::std::string const& getStructureName() const;
+
+    MCNAPI ::std::string const& getTestName() const;
+#endif
+
     MCNAPI bool hasTag(::std::string const& tag) const;
+    // NOLINTEND
+
+public:
+    // special member functions without symbols
+    // NOLINTBEGIN
+    BaseGameTestFunction(
+        ::std::string,
+        ::std::string,
+        ::std::string,
+        int,
+        int,
+        int,
+        bool,
+        bool,
+        ::std::vector<::std::string>
+    );
+    // NOLINTEND
+
+public:
+    // prevent constructor by default
+    // NOLINTBEGIN
+    BaseGameTestFunction& operator=(BaseGameTestFunction const&);
+    BaseGameTestFunction();
+    BaseGameTestFunction(BaseGameTestFunction const&);
     // NOLINTEND
 
 public:
     // constructor thunks
     // NOLINTBEGIN
-    MCNAPI void* $ctor(
+    MCNAPI void* $constructor(
         ::std::string                batchName,
         ::std::string                testName,
         ::std::string                structureName,
@@ -91,7 +133,7 @@ public:
 public:
     // destructor thunk
     // NOLINTBEGIN
-    MCNAPI void $dtor();
+    MCNAPI void $destructor();
     // NOLINTEND
 
 public:

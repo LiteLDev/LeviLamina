@@ -5,6 +5,7 @@
 // auto generated inclusion list
 #include "mc/client/gui/screens/IScreenControllerFactory.h"
 #include "mc/client/gui/screens/screen_controller_factory/FactoryFunctions.h"
+#include "mc/platform/brstd/move_only_function.h"
 
 // auto generated forward declare list
 // clang-format off
@@ -23,7 +24,7 @@ class Impl : public ::IScreenControllerFactory {
 public:
     // member variables
     // NOLINTBEGIN
-    ::ll::TypedStorage<8, 192, ::ScreenControllerFactory::FactoryFunctions> mFactories;
+    ::ScreenControllerFactory::FactoryFunctions mFactories;
     // NOLINTEND
 
 public:
@@ -44,6 +45,28 @@ public:
         ::std::shared_ptr<::PersonaScreenModel> model,
         ::StoreDataDrivenScreenParams const&    params
     ) /*override*/;
+
+    virtual ~Impl() /*override*/ = default;
+    // NOLINTEND
+
+public:
+    // special member functions without symbols
+    // NOLINTBEGIN
+    explicit Impl(::ScreenControllerFactory::FactoryFunctions);
+    // NOLINTEND
+
+public:
+    // prevent constructor by default
+    // NOLINTBEGIN
+    Impl();
+    // NOLINTEND
+
+public:
+    // destructor thunk
+    // NOLINTBEGIN
+#if defined(LL_PLAT_A)
+    MCNAPI void $destructor();
+#endif
     // NOLINTEND
 
 public:
@@ -64,6 +87,14 @@ public:
         ::std::shared_ptr<::PersonaScreenModel> model,
         ::StoreDataDrivenScreenParams const&    params
     );
+    // NOLINTEND
+
+public:
+    // vftables
+    // NOLINTBEGIN
+#if defined(LL_PLAT_A)
+    MCNAPI static void** $vftable();
+#endif
     // NOLINTEND
 };
 

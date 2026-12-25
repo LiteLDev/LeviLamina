@@ -20,30 +20,30 @@ class HudBubblesRenderer : public ::MinecraftUICustomRenderer {
 public:
     // HudBubblesRenderer inner types define
     enum class BubbleType : int {
-        Full  = 0,
-        Pop   = 1,
-        Empty = 2,
-        Count = 3,
+        FULL  = 0,
+        POP   = 1,
+        EMPTY = 2,
+        COUNT = 3,
     };
 
 public:
     // member variables
     // NOLINTBEGIN
-    ::ll::TypedStorage<1, 1, bool>                                mHasLoadedTextures;
-    ::ll::TypedStorage<8, 8, uint64>                              mNumFullIcons;
-    ::ll::TypedStorage<8, 8, uint64>                              mNumPoppedIcons;
-    ::ll::TypedStorage<8, 8, uint64>                              mNumEmptyIcons;
-    ::ll::TypedStorage<1, 1, bool>                                mPopSoundReady;
-    ::ll::TypedStorage<1, 1, bool>                                mWobblingLastFrame;
-    ::ll::TypedStorage<8, 96, ::std::array<::mce::TexturePtr, 3>> mBubbleTextures;
-    ::ll::TypedStorage<8, 1824, ::std::array<::mce::Mesh, 3>>     mBubbleMeshes;
-    ::ll::TypedStorage<4, 120, ::std::array<::glm::vec3, 10>>     mIconPosition;
+    bool                               mHasLoadedTextures;
+    uint64                             mNumFullIcons;
+    uint64                             mNumPoppedIcons;
+    uint64                             mNumEmptyIcons;
+    bool                               mPopSoundReady;
+    bool                               mWobblingLastFrame;
+    ::std::array<::mce::TexturePtr, 3> mBubbleTextures;
+    ::std::array<::mce::Mesh, 3>       mBubbleMeshes;
+    ::std::array<::glm::vec3, 10>      mIconPosition;
     // NOLINTEND
 
 public:
     // virtual functions
     // NOLINTBEGIN
-    virtual ~HudBubblesRenderer() /*override*/ = default;
+    virtual ~HudBubblesRenderer() /*override*/;
 
     virtual ::std::shared_ptr<::UICustomRenderer> clone() const /*override*/;
 
@@ -60,9 +60,26 @@ public:
     // NOLINTEND
 
 public:
+    // static functions
+    // NOLINTBEGIN
+#if defined(LL_PLAT_A)
+    MCNAPI static ::std::tuple<int, int, int>
+    calculateBubbleData(bool isBreathing, bool isCreativeOrSpectator, short supply, short maxSupply);
+#endif
+    // NOLINTEND
+
+public:
     // constructor thunks
     // NOLINTBEGIN
-    MCNAPI void* $ctor();
+    MCNAPI void* $constructor();
+    // NOLINTEND
+
+public:
+    // destructor thunk
+    // NOLINTBEGIN
+#if defined(LL_PLAT_A)
+    MCNAPI void $destructor();
+#endif
     // NOLINTEND
 
 public:
@@ -73,5 +90,13 @@ public:
     MCNAPI void $render(::MinecraftUIRenderContext& renderContext, ::IClientInstance&, ::UIControl& owner, int);
 
     MCNAPI bool $update(::IClientInstance& client, ::UIControl& owner, ::UIScene const& scene);
+    // NOLINTEND
+
+public:
+    // vftables
+    // NOLINTBEGIN
+#if defined(LL_PLAT_A)
+    MCNAPI static void** $vftable();
+#endif
     // NOLINTEND
 };

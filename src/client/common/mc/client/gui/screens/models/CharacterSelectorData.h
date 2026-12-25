@@ -9,8 +9,20 @@ struct CharacterSelectorData {
 public:
     // member variables
     // NOLINTBEGIN
-    ::ll::TypedStorage<8, 32, ::std::string> mPreviewImageFilePath;
-    ::ll::TypedStorage<8, 112, ::SkinHandle> mSkinHandle;
-    ::ll::TypedStorage<4, 4, uint>           mDefaultIndex;
+    ::std::string mPreviewImageFilePath;
+    ::SkinHandle  mSkinHandle;
+    uint          mDefaultIndex;
+    // NOLINTEND
+
+public:
+    // member functions
+    // NOLINTBEGIN
+    MCNAPI ~CharacterSelectorData();
+    // NOLINTEND
+
+public:
+    // destructor thunk
+    // NOLINTBEGIN
+    MCNAPI void $destructor();
     // NOLINTEND
 };

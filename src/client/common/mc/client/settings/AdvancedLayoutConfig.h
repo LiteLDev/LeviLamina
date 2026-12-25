@@ -8,8 +8,8 @@ struct AdvancedLayoutConfig {
 public:
     // member variables
     // NOLINTBEGIN
-    ::ll::TypedStorage<8, 16, ::std::string_view> titleKey;
-    ::ll::TypedStorage<8, 16, ::std::string_view> descriptionKey;
+    ::std::string_view titleKey;
+    ::std::string_view descriptionKey;
     // NOLINTEND
 };
 

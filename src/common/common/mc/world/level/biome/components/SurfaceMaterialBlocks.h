@@ -5,17 +5,52 @@
 // auto generated forward declare list
 // clang-format off
 class Block;
+struct SurfaceMaterialAttributes;
 // clang-format on
 
 struct SurfaceMaterialBlocks {
 public:
     // member variables
     // NOLINTBEGIN
-    ::ll::TypedStorage<8, 8, ::Block const*> mTop;
-    ::ll::TypedStorage<8, 8, ::Block const*> mMid;
-    ::ll::TypedStorage<8, 8, ::Block const*> mSeaFloor;
-    ::ll::TypedStorage<8, 8, ::Block const*> mFoundation;
-    ::ll::TypedStorage<8, 8, ::Block const*> mSea;
-    ::ll::TypedStorage<4, 4, int>            mSeaFloorDepth;
+    ::Block const* mTop;
+    ::Block const* mMid;
+    ::Block const* mSeaFloor;
+    ::Block const* mFoundation;
+    ::Block const* mSea;
+    int            mSeaFloorDepth;
+    // NOLINTEND
+
+public:
+    // special member functions without symbols
+    // NOLINTBEGIN
+#if !defined(LL_PLAT_A)
+    SurfaceMaterialBlocks(
+        ::Block const* const,
+        ::Block const* const,
+        ::Block const* const,
+        ::Block const* const,
+        ::Block const* const,
+        int
+    );
+#endif
+
+#if defined(LL_PLAT_A)
+    SurfaceMaterialBlocks(
+        ::Block const* const,
+        ::Block const* const,
+        ::Block const* const,
+        ::Block const* const,
+        ::Block const* const,
+        int const
+    );
+#endif
+
+    explicit SurfaceMaterialBlocks(::SurfaceMaterialAttributes const&);
+    // NOLINTEND
+
+public:
+    // prevent constructor by default
+    // NOLINTBEGIN
+    SurfaceMaterialBlocks();
     // NOLINTEND
 };

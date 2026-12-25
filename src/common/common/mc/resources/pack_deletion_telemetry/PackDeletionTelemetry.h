@@ -11,6 +11,7 @@ namespace PackDeletionTelemetry { struct PackInfo; }
 // clang-format on
 
 namespace PackDeletionTelemetry {
+
 // functions
 // NOLINTBEGIN
 MCNAPI ::PackDeletionTelemetry::EventData createEventData(

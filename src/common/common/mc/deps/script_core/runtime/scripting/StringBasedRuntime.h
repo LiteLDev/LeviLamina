@@ -40,8 +40,6 @@ public:
         ::Scripting::IPayload*                  payload,
         ::std::optional<::Scripting::Privilege> privilege
     );
-
-
     // NOLINTEND
 };
 

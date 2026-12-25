@@ -15,7 +15,31 @@ struct OutgoingPacketEvent {
 public:
     // member variables
     // NOLINTBEGIN
-    ::ll::TypedStorage<8, 24, ::std::vector<::WeakRef<::EntityContext>>> mRecipients;
-    ::ll::TypedStorage<4, 4, ::MinecraftPacketIds>                       mPacketId;
+    ::std::vector<::WeakRef<::EntityContext>> mRecipients;
+    ::MinecraftPacketIds                      mPacketId;
+    // NOLINTEND
+
+public:
+    // member functions
+    // NOLINTBEGIN
+    MCNAPI ~OutgoingPacketEvent();
+    // NOLINTEND
+
+public:
+    // special member functions without symbols
+    // NOLINTBEGIN
+    OutgoingPacketEvent(::std::vector<::WeakRef<::EntityContext>>, ::MinecraftPacketIds);
+    // NOLINTEND
+
+public:
+    // prevent constructor by default
+    // NOLINTBEGIN
+    OutgoingPacketEvent();
+    // NOLINTEND
+
+public:
+    // destructor thunk
+    // NOLINTBEGIN
+    MCNAPI void $destructor();
     // NOLINTEND
 };

@@ -20,25 +20,21 @@ struct InputMapping {
 public:
     // member variables
     // NOLINTBEGIN
-    ::ll::TypedStorage<8, 88, ::KeyboardInputMapping>               keyboardMapping;
-    ::ll::TypedStorage<8, 80, ::MouseInputMapping>                  mouseMapping;
-    ::ll::TypedStorage<8, 352, ::TouchInputMapping>                 touchMapping;
-    ::ll::TypedStorage<8, 128, ::GameControllerInputMapping>        gamePadMapping;
-    ::ll::TypedStorage<8, 24, ::TestAutoInputMapping>               testAutoMapping;
-    ::ll::TypedStorage<8, 24, ::std::vector<::ChordButtonMapping>>  chordButtonMapping;
-    ::ll::TypedStorage<8, 24, ::std::vector<::DeviceButtonMapping>> deviceButtonMapping;
+    ::KeyboardInputMapping               keyboardMapping;
+    ::MouseInputMapping                  mouseMapping;
+    ::TouchInputMapping                  touchMapping;
+    ::GameControllerInputMapping         gamePadMapping;
+    ::TestAutoInputMapping               testAutoMapping;
+    ::std::vector<::ChordButtonMapping>  chordButtonMapping;
+    ::std::vector<::DeviceButtonMapping> deviceButtonMapping;
     // NOLINTEND
-
-public:
-    // prevent constructor by default
-    InputMapping& operator=(InputMapping const&);
 
 public:
     // member functions
     // NOLINTBEGIN
     MCNAPI InputMapping();
 
-    MCNAPI InputMapping(::InputMapping const&);
+    LL_PLATVAL_SC(MCNAPI, MCAPI) InputMapping(::InputMapping const&);
 
     MCNAPI InputMapping(
         ::KeyboardInputMapping&               aKeyboardMapping,
@@ -50,21 +46,27 @@ public:
         ::std::vector<::DeviceButtonMapping>& aDeviceButtonMapping
     );
 
+    LL_PLATVAL_SC(MCNAPI, MCAPI) ~InputMapping();
+
     MCNAPI ::std::vector<::std::string> getButtonDifference(::InputMapping const* otherMapping) const;
 
     MCNAPI ::std::vector<::DirectionId> getStickDifference(::InputMapping const* otherMapping) const;
+    // NOLINTEND
 
-    MCNAPI ~InputMapping();
+public:
+    // prevent constructor by default
+    // NOLINTBEGIN
+    InputMapping& operator=(InputMapping const&);
     // NOLINTEND
 
 public:
     // constructor thunks
     // NOLINTBEGIN
-    MCNAPI void* $ctor();
+    MCNAPI void* $constructor();
 
-    MCNAPI void* $ctor(::InputMapping const&);
+    LL_PLATVAL_SC(MCNAPI, MCAPI) void* $constructor(::InputMapping const&);
 
-    MCNAPI void* $ctor(
+    MCNAPI void* $constructor(
         ::KeyboardInputMapping&               aKeyboardMapping,
         ::MouseInputMapping&                  mouseMapping,
         ::TouchInputMapping&                  aTouchMapping,
@@ -78,6 +80,6 @@ public:
 public:
     // destructor thunk
     // NOLINTBEGIN
-    MCNAPI void $dtor();
+    LL_PLATVAL_SC(MCNAPI, MCAPI) void $destructor();
     // NOLINTEND
 };

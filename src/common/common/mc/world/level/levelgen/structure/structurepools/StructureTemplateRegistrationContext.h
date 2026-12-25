@@ -18,11 +18,11 @@ struct StructureTemplateRegistrationContext {
 public:
     // member variables
     // NOLINTBEGIN
-    ::ll::TypedStorage<8, 24, ::Bedrock::NotNullNonOwnerPtr<::IStructureTemplateManager>> mManager;
-    ::ll::TypedStorage<8, 8, ::JigsawStructureElementRegistry&>                           mStructureRegistry;
-    ::ll::TypedStorage<8, 8, ::FeatureRegistry&>                                          mFeatureRegistry;
-    ::ll::TypedStorage<8, 32, ::BaseGameVersion>                                          mBaseGameVersion;
-    ::ll::TypedStorage<8, 8, ::Experiments const&>                                        mExperiments;
+    ::Bedrock::NotNullNonOwnerPtr<::IStructureTemplateManager> mManager;
+    ::JigsawStructureElementRegistry&                          mStructureRegistry;
+    ::FeatureRegistry&                                         mFeatureRegistry;
+    ::BaseGameVersion                                          mBaseGameVersion;
+    ::Experiments const&                                       mExperiments;
     // NOLINTEND
 
 public:
@@ -40,20 +40,22 @@ public:
       mExperiments(experiments) {}
 
 public:
-    // prevent constructor by default
-    StructureTemplateRegistrationContext& operator=(StructureTemplateRegistrationContext const&);
-    StructureTemplateRegistrationContext(StructureTemplateRegistrationContext const&);
-    StructureTemplateRegistrationContext();
-
-public:
     // member functions
     // NOLINTBEGIN
     MCNAPI ~StructureTemplateRegistrationContext();
     // NOLINTEND
 
 public:
+    // prevent constructor by default
+    // NOLINTBEGIN
+    StructureTemplateRegistrationContext& operator=(StructureTemplateRegistrationContext const&);
+    StructureTemplateRegistrationContext();
+    StructureTemplateRegistrationContext(StructureTemplateRegistrationContext const&);
+    // NOLINTEND
+
+public:
     // destructor thunk
     // NOLINTBEGIN
-    MCNAPI void $dtor();
+    MCNAPI void $destructor();
     // NOLINTEND
 };

@@ -17,27 +17,34 @@ struct Style {
 public:
     // member variables
     // NOLINTBEGIN
-    ::ll::TypedStorage<8, 32, ::SharedTypes::Beta::DataDrivenUI::DocumentDescription>      mDescription;
-    ::ll::TypedStorage<8, 48, ::SharedTypes::Beta::DataDrivenUI::Styling::StyleComponents> mComponents;
+    ::SharedTypes::Beta::DataDrivenUI::DocumentDescription      mDescription;
+    ::SharedTypes::Beta::DataDrivenUI::Styling::StyleComponents mComponents;
     // NOLINTEND
-
-public:
-    // prevent constructor by default
-    Style& operator=(Style const&);
-    Style();
 
 public:
     // member functions
     // NOLINTBEGIN
+#if !defined(LL_PLAT_A)
     MCNAPI Style(::SharedTypes::Beta::DataDrivenUI::Styling::Style const&);
+#endif
 
     MCNAPI ~Style();
     // NOLINTEND
 
 public:
+    // prevent constructor by default
+    // NOLINTBEGIN
+#if !defined(LL_PLAT_A)
+    Style& operator=(Style const&);
+#endif
+    // NOLINTEND
+
+public:
     // static variables
     // NOLINTBEGIN
+#if !defined(LL_PLAT_A)
     MCNAPI static ::std::string_view const& UI_STYLE_PAYLOAD_KEY();
+#endif
 
     MCNAPI static ::SemVersionConstant const& VERSION();
     // NOLINTEND
@@ -45,13 +52,15 @@ public:
 public:
     // constructor thunks
     // NOLINTBEGIN
-    MCNAPI void* $ctor(::SharedTypes::Beta::DataDrivenUI::Styling::Style const&);
+#if !defined(LL_PLAT_A)
+    MCNAPI void* $constructor(::SharedTypes::Beta::DataDrivenUI::Styling::Style const&);
+#endif
     // NOLINTEND
 
 public:
     // destructor thunk
     // NOLINTBEGIN
-    MCNAPI void $dtor();
+    MCNAPI void $destructor();
     // NOLINTEND
 };
 

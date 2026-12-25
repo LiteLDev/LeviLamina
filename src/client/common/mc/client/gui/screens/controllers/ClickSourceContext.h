@@ -15,12 +15,8 @@ class ClickSourceContext {
 public:
     // member variables
     // NOLINTBEGIN
-    ::ll::TypedStorage<8, 64, ::std::function<void()>> mReset;
+    ::std::function<void()> mReset;
     // NOLINTEND
-
-public:
-    // prevent constructor by default
-    ClickSourceContext();
 
 public:
     // member functions
@@ -30,8 +26,21 @@ public:
     // NOLINTEND
 
 public:
+    // special member functions without symbols
+    // NOLINTBEGIN
+    ~ClickSourceContext() = default;
+    // NOLINTEND
+
+public:
+    // prevent constructor by default
+    // NOLINTBEGIN
+    ClickSourceContext();
+    // NOLINTEND
+
+public:
     // constructor thunks
     // NOLINTBEGIN
-    MCNAPI void* $ctor(::Bedrock::NotNullNonOwnerPtr<::ActiveDirectoryIdentity> identity, ::LastClickedSource source);
+    MCNAPI void*
+    $constructor(::Bedrock::NotNullNonOwnerPtr<::ActiveDirectoryIdentity> identity, ::LastClickedSource source);
     // NOLINTEND
 };

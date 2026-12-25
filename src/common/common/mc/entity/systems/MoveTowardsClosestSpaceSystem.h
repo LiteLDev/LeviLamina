@@ -8,6 +8,7 @@ struct TickingSystemWithInfo;
 // clang-format on
 
 namespace MoveTowardsClosestSpaceSystem {
+
 // functions
 // NOLINTBEGIN
 MCNAPI ::std::array<::TickingSystemWithInfo, 2> createSystems(bool isClientSide);

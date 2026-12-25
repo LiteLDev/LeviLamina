@@ -14,16 +14,20 @@ class DateManager;
 class IEntitlement;
 class IEntitlementManager;
 class MainMenuScreenModel;
-struct RealmsWorldInfo;
 namespace Json { class Value; }
 namespace Realms { class SubscriptionService; }
+#if defined(LL_PLAT_A)
+namespace Realms { struct RealmId; }
+#endif
 namespace Realms { struct SubscriptionInfo; }
 namespace Realms { struct World; }
 namespace RealmsScreenUtils { struct RealmsWorldLoadingDetails; }
 namespace RealmsScreenUtils { struct RealmsWorldLoadingDetailsGroup; }
+struct RealmsWorldInfo;
 // clang-format on
 
 namespace RealmsScreenUtils {
+
 // functions
 // NOLINTBEGIN
 MCNAPI ::std::optional<::std::string_view> getManageSubscriptionsLinkForStore(::std::string_view store);
@@ -54,10 +58,16 @@ MCNAPI void populateRealmsWorldLoadingDetailsGroup(
     ::std::function<void(bool)>                                          callback,
     ::std::function<bool(::RealmsWorldInfo&)>                            filter
 );
+
+#if defined(LL_PLAT_A)
+MCNAPI ::std::optional<::Realms::RealmId> stringToRealmId(::std::string_view realmIdView);
+#endif
 // NOLINTEND
 
 // static variables
 // NOLINTBEGIN
+MCNAPI ::std::map<int, ::RealmsOfferTier> const& OFFER_TIER_TO_MAX_PLAYER_MAP();
+
 MCNAPI ::std::array<::std::pair<::std::string_view, ::std::string_view>, 7> const& STORE_LINKS();
 // NOLINTEND
 

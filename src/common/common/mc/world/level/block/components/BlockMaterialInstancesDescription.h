@@ -16,9 +16,9 @@ class CompoundTag;
 class Experiments;
 class SemVersion;
 class SemVersionConstant;
-struct BlockMaterialInstance;
 namespace Json { class Value; }
 namespace cereal { struct ReflectionCtx; }
+struct BlockMaterialInstance;
 // clang-format on
 
 struct BlockMaterialInstancesDescription : public ::BlockComponentDescription {
@@ -34,11 +34,11 @@ public:
     public:
         // member variables
         // NOLINTBEGIN
-        ::ll::TypedStorage<8, 32, ::std::string>                     textureName;
-        ::ll::TypedStorage<4, 4, float>                              ambientOcclusion;
-        ::ll::TypedStorage<1, 1, ::BlockRenderLayer>                 renderLayer;
-        ::ll::TypedStorage<1, 1, ::TintMethod>                       tintMethod;
-        ::ll::TypedStorage<1, 1, ::BlockMaterialInstancePackedBools> packedBools;
+        ::std::string                      textureName;
+        float                              ambientOcclusion;
+        ::BlockRenderLayer                 renderLayer;
+        ::TintMethod                       tintMethod;
+        ::BlockMaterialInstancePackedBools packedBools;
         // NOLINTEND
     };
 
@@ -46,47 +46,49 @@ public:
     public:
         // member variables
         // NOLINTBEGIN
-        ::ll::TypedStorage<8, 32, ::std::string>                                                  materialName;
-        ::ll::TypedStorage<8, 40, ::BlockMaterialInstancesDescription::BlockMaterialInstanceData> materialInstanceData;
+        ::std::string                                                  materialName;
+        ::BlockMaterialInstancesDescription::BlockMaterialInstanceData materialInstanceData;
         // NOLINTEND
-
-    public:
-        // prevent constructor by default
-        BlockMaterialData& operator=(BlockMaterialData const&);
-        BlockMaterialData();
 
     public:
         // member functions
         // NOLINTBEGIN
+#if !defined(LL_PLAT_A)
         MCNAPI BlockMaterialData(::BlockMaterialInstancesDescription::BlockMaterialData const&);
+#endif
 
         MCNAPI ~BlockMaterialData();
         // NOLINTEND
 
     public:
+        // prevent constructor by default
+        // NOLINTBEGIN
+#if !defined(LL_PLAT_A)
+        BlockMaterialData& operator=(BlockMaterialData const&);
+#endif
+        // NOLINTEND
+
+    public:
         // constructor thunks
         // NOLINTBEGIN
-        MCNAPI void* $ctor(::BlockMaterialInstancesDescription::BlockMaterialData const&);
+#if !defined(LL_PLAT_A)
+        MCNAPI void* $constructor(::BlockMaterialInstancesDescription::BlockMaterialData const&);
+#endif
         // NOLINTEND
 
     public:
         // destructor thunk
         // NOLINTBEGIN
-        MCNAPI void $dtor();
+        MCNAPI void $destructor();
         // NOLINTEND
     };
 
 public:
     // member variables
     // NOLINTBEGIN
-    ::ll::TypedStorage<8, 64, ::std::unordered_map<::HashedString, ::BlockMaterialInstance>> mMaterials;
-    ::ll::TypedStorage<8, 64, ::std::unordered_map<::HashedString, ::std::string>>           mMaterialMappings;
+    ::std::unordered_map<::HashedString, ::BlockMaterialInstance> mMaterials;
+    ::std::unordered_map<::HashedString, ::std::string>           mMaterialMappings;
     // NOLINTEND
-
-public:
-    // prevent constructor by default
-    BlockMaterialInstancesDescription(BlockMaterialInstancesDescription const&);
-    BlockMaterialInstancesDescription();
 
 public:
     // virtual functions
@@ -105,16 +107,13 @@ public:
 
     virtual void handleVersionBasedInitialization(::SemVersion const& originalJsonVersion) /*override*/;
 
-    virtual ~BlockMaterialInstancesDescription() /*override*/;
+    virtual ~BlockMaterialInstancesDescription() /*override*/ = default;
     // NOLINTEND
 
 public:
     // member functions
     // NOLINTBEGIN
-    MCNAPI explicit BlockMaterialInstancesDescription(
-        ::std::vector<::BlockMaterialInstancesDescription::BlockMaterialData> const& materialDatas
-    );
-
+#if !defined(LL_PLAT_A)
     MCAPI BlockMaterialInstancesDescription(
         ::std::string const& textureName,
         ::BlockRenderLayer   renderLayer,
@@ -126,8 +125,47 @@ public:
         bool                 alphaMaskedTint,
         bool                 dithering
     );
+#endif
 
+#if defined(LL_PLAT_A)
+    MCNAPI BlockMaterialInstancesDescription(
+        ::std::string const&     textureName,
+        ::BlockRenderLayer const renderLayer,
+        float                    ambientOcclusion,
+        bool                     faceDimming,
+        ::TintMethod             tintMethod,
+        bool                     randomizeUVRotation,
+        bool                     supportsTextureVariations,
+        bool                     alphaMaskedTint,
+        bool                     dithering
+    );
+#endif
+
+    MCNAPI explicit BlockMaterialInstancesDescription(
+        ::std::vector<::BlockMaterialInstancesDescription::BlockMaterialData> const& materialDatas
+    );
+
+#if defined(LL_PLAT_A)
+    MCNAPI bool const isRenderLayerOpaque() const;
+#endif
+
+#if !defined(LL_PLAT_A)
     MCNAPI ::BlockMaterialInstancesDescription& operator=(::BlockMaterialInstancesDescription const&);
+#endif
+    // NOLINTEND
+
+public:
+    // special member functions without symbols
+    // NOLINTBEGIN
+    BlockMaterialInstancesDescription() = default;
+    // NOLINTEND
+
+public:
+    // prevent constructor by default
+    // NOLINTBEGIN
+#if !defined(LL_PLAT_A)
+    BlockMaterialInstancesDescription(BlockMaterialInstancesDescription const&);
+#endif
     // NOLINTEND
 
 public:
@@ -150,9 +188,8 @@ public:
 public:
     // constructor thunks
     // NOLINTBEGIN
-    MCNAPI void* $ctor(::std::vector<::BlockMaterialInstancesDescription::BlockMaterialData> const& materialDatas);
-
-    MCAPI void* $ctor(
+#if !defined(LL_PLAT_A)
+    MCAPI void* $constructor(
         ::std::string const& textureName,
         ::BlockRenderLayer   renderLayer,
         float                ambientOcclusion,
@@ -163,12 +200,30 @@ public:
         bool                 alphaMaskedTint,
         bool                 dithering
     );
+#endif
+
+#if defined(LL_PLAT_A)
+    MCNAPI void* $constructor(
+        ::std::string const&     textureName,
+        ::BlockRenderLayer const renderLayer,
+        float                    ambientOcclusion,
+        bool                     faceDimming,
+        ::TintMethod             tintMethod,
+        bool                     randomizeUVRotation,
+        bool                     supportsTextureVariations,
+        bool                     alphaMaskedTint,
+        bool                     dithering
+    );
+#endif
+
+    MCNAPI void*
+    $constructor(::std::vector<::BlockMaterialInstancesDescription::BlockMaterialData> const& materialDatas);
     // NOLINTEND
 
 public:
     // destructor thunk
     // NOLINTBEGIN
-    MCAPI void $dtor();
+    LL_PLATVAL_CA(MCAPI, MCNAPI) void $destructor();
     // NOLINTEND
 
 public:
@@ -187,8 +242,6 @@ public:
     MCNAPI void $initializeFromNetwork(::CompoundTag const& tag, ::cereal::ReflectionCtx const& ctx);
 
     MCNAPI void $handleVersionBasedInitialization(::SemVersion const& originalJsonVersion);
-
-
     // NOLINTEND
 
 public:

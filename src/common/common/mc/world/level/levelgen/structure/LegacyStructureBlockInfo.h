@@ -15,15 +15,34 @@ class LegacyStructureBlockInfo {
 public:
     // member variables
     // NOLINTBEGIN
-    ::ll::TypedStorage<4, 12, ::BlockPos>                      mPos;
-    ::ll::TypedStorage<8, 8, ::Block const&>                   mBlock;
-    ::ll::TypedStorage<8, 8, ::Block const&>                   mExtraBlock;
-    ::ll::TypedStorage<8, 8, ::std::unique_ptr<::CompoundTag>> mTag;
+    ::BlockPos                       mPos;
+    ::Block const&                   mBlock;
+    ::Block const&                   mExtraBlock;
+    ::std::unique_ptr<::CompoundTag> mTag;
+    // NOLINTEND
+
+public:
+    // special member functions without symbols
+    // NOLINTBEGIN
+    LegacyStructureBlockInfo(::BlockPos const&, ::std::unique_ptr<::CompoundTag>, ::Block const&);
+
+    LegacyStructureBlockInfo(::BlockPos const&, ::std::unique_ptr<::CompoundTag>, ::Block const&, ::Block const&);
+
+    LegacyStructureBlockInfo(::LegacyStructureBlockInfo&&) = default;
     // NOLINTEND
 
 public:
     // prevent constructor by default
+    // NOLINTBEGIN
+#if !defined(LL_PLAT_A)
     LegacyStructureBlockInfo& operator=(LegacyStructureBlockInfo const&);
-    LegacyStructureBlockInfo(LegacyStructureBlockInfo const&);
     LegacyStructureBlockInfo();
+    LegacyStructureBlockInfo(LegacyStructureBlockInfo const&);
+#endif
+
+#if defined(LL_PLAT_A)
+    LegacyStructureBlockInfo& operator=(LegacyStructureBlockInfo const&);
+    LegacyStructureBlockInfo();
+#endif
+    // NOLINTEND
 };

@@ -4,6 +4,9 @@
 
 // auto generated inclusion list
 #include "mc/world/item/ComplexItem.h"
+#if !defined(LL_PLAT_A)
+#include "mc/world/item/Item.h"
+#endif
 #include "mc/world/level/saveddata/maps/MapItemSavedData.h"
 
 // auto generated forward declare list
@@ -14,18 +17,19 @@ class BlockSource;
 class CompoundTag;
 class Dimension;
 class ILevel;
+#if defined(LL_PLAT_A)
 class Item;
+#endif
 class ItemDescriptor;
 class ItemStack;
 class ItemStackBase;
 class Level;
-class MapItemSavedData;
 class Packet;
+namespace Bedrock::Safety { class RedactableString; }
 struct ActorUniqueID;
 struct ClientTerrainPixel;
 struct MapSample;
 struct ResolvedItemIconInfo;
-namespace Bedrock::Safety { class RedactableString; }
 // clang-format on
 
 class MapItem : public ::ComplexItem {
@@ -43,12 +47,23 @@ public:
     virtual ::std::string
     buildDescriptionId(::ItemDescriptor const& itemDescriptor, ::CompoundTag const* userData) const /*override*/;
 
+#if !defined(LL_PLAT_A)
+    virtual void appendFormattedHovertext(
+        ::ItemStackBase const&               stack,
+        ::Level&                             level,
+        ::Bedrock::Safety::RedactableString& hovertext,
+        bool
+    ) const /*override*/;
+#endif
+
+#if defined(LL_PLAT_A)
     virtual void appendFormattedHovertext(
         ::ItemStackBase const&               stack,
         ::Level&                             level,
         ::Bedrock::Safety::RedactableString& hovertext,
         bool const
-    ) const /*override*/;
+    ) const;
+#endif
 
     virtual bool hasSameRelevantUserData(::ItemStackBase const& stack, ::ItemStackBase const& other) const /*override*/;
 
@@ -57,12 +72,33 @@ public:
     virtual ::Item& setIconInfo(::std::string const& name, int id) /*override*/;
 
     virtual void fixupCommon(::ItemStackBase& stack, ::ILevel& level) const /*override*/;
+
+    virtual ~MapItem() /*override*/ = default;
     // NOLINTEND
 
 public:
     // member functions
     // NOLINTBEGIN
-    MCAPI void blockTick(::ItemStackBase const& item, ::BlockSource& region, ::BlockPos const& pos) const;
+#if defined(LL_PLAT_A)
+    MCNAPI MapItem(::std::string const& nameId, short id);
+#endif
+
+    LL_PLATVAL_CA(MCAPI, MCNAPI)
+    void blockTick(::ItemStackBase const& item, ::BlockSource& region, ::BlockPos const& pos) const;
+    // NOLINTEND
+
+public:
+    // special member functions without symbols
+    // NOLINTBEGIN
+#if !defined(LL_PLAT_A)
+    MapItem(::std::string const& nameId, short id);
+#endif
+    // NOLINTEND
+
+public:
+    // prevent constructor by default
+    // NOLINTBEGIN
+    MapItem();
     // NOLINTEND
 
 public:
@@ -75,14 +111,15 @@ public:
         ::std::shared_ptr<bool>         chunksRefCount
     );
 
-    MCAPI static bool doesDisplayPlayerMarkers(::ItemStackBase const& item);
+    LL_PLATVAL_CA(MCAPI, MCNAPI) static bool doesDisplayPlayerMarkers(::ItemStackBase const& item);
 
     MCNAPI static ::ActorUniqueID getMapId(::CompoundTag const* tag);
 
     MCNAPI static void markForRegeneration(::ItemStackBase& item);
 
-    MCAPI static void renderBiomePreviewMap(::Dimension& dimension, ::MapItemSavedData& data);
+    LL_PLATVAL_CA(MCAPI, MCNAPI) static void renderBiomePreviewMap(::Dimension& dimension, ::MapItemSavedData& data);
 
+#if !defined(LL_PLAT_A)
     MCAPI static bool sampleMapData(
         ::BlockSource&                       region,
         int                                  blocksPerTexel,
@@ -94,10 +131,25 @@ public:
         ::MapItemSavedData*                  mapData,
         ::std::vector<::ClientTerrainPixel>* clientPixels
     );
+#endif
+
+#if defined(LL_PLAT_A)
+    MCNAPI static bool sampleMapData(
+        ::BlockSource&                       region,
+        int const                            blocksPerTexel,
+        ::BlockPos const&                    worldOrigin,
+        ::BlockPos const&                    updateOrigin,
+        int const                            imageWidth,
+        int const                            imageHeight,
+        ::std::vector<::MapSample>*          output,
+        ::MapItemSavedData*                  mapData,
+        ::std::vector<::ClientTerrainPixel>* clientPixels
+    );
+#endif
 
     MCNAPI static void serializeMapData(::std::vector<::MapSample> const& mapSamples, ::std::string& output);
 
-    MCAPI static void setItemInstanceInfo(::ItemStackBase& item, ::MapItemSavedData& savedData);
+    LL_PLATVAL_CA(MCAPI, MCNAPI) static void setItemInstanceInfo(::ItemStackBase& item, ::MapItemSavedData& savedData);
 
     MCNAPI static void setMapNameIndex(::ItemStack& item, int mapNameIndex);
     // NOLINTEND
@@ -117,7 +169,15 @@ public:
 
     MCNAPI static ::std::string const& TAG_MAP_SCALING();
 
-    MCAPI static ::std::string const& TAG_MAP_UUID();
+    LL_PLATVAL_CA(MCAPI, MCNAPI) static ::std::string const& TAG_MAP_UUID();
+    // NOLINTEND
+
+public:
+    // constructor thunks
+    // NOLINTBEGIN
+#if defined(LL_PLAT_A)
+    MCNAPI void* $constructor(::std::string const& nameId, short id);
+#endif
     // NOLINTEND
 
 public:
@@ -132,12 +192,23 @@ public:
     MCNAPI ::std::string
     $buildDescriptionId(::ItemDescriptor const& itemDescriptor, ::CompoundTag const* userData) const;
 
+#if !defined(LL_PLAT_A)
     MCAPI void $appendFormattedHovertext(
+        ::ItemStackBase const&               stack,
+        ::Level&                             level,
+        ::Bedrock::Safety::RedactableString& hovertext,
+        bool
+    ) const;
+#endif
+
+#if defined(LL_PLAT_A)
+    MCNAPI void $appendFormattedHovertext(
         ::ItemStackBase const&               stack,
         ::Level&                             level,
         ::Bedrock::Safety::RedactableString& hovertext,
         bool const
     ) const;
+#endif
 
     MCNAPI bool $hasSameRelevantUserData(::ItemStackBase const& stack, ::ItemStackBase const& other) const;
 
@@ -146,8 +217,6 @@ public:
     MCNAPI ::Item& $setIconInfo(::std::string const& name, int id);
 
     MCNAPI void $fixupCommon(::ItemStackBase& stack, ::ILevel& level) const;
-
-
     // NOLINTEND
 
 public:

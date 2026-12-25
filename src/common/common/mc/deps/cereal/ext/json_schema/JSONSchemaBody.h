@@ -15,55 +15,61 @@ namespace cereal::ext::internal {
 struct JSONSchemaBody {
 public:
     // JSONSchemaBody inner types define
+#if !defined(LL_PLAT_A)
     using Properties = ::std::map<::std::string, ::cereal::ext::internal::JSONSchemaDef>;
+#endif
 
 public:
     // member variables
     // NOLINTBEGIN
-    ::ll::TypedStorage<8, 40, ::std::optional<::std::string>>                            mType;
-    ::ll::TypedStorage<1, 2, ::std::optional<bool>>                                      mDeprecated;
-    ::ll::TypedStorage<8, 80, ::std::optional<::cereal::DynamicValue>>                   mDefaultValue;
-    ::ll::TypedStorage<8, 80, ::std::optional<::cereal::DynamicValue>>                   mConstValue;
-    ::ll::TypedStorage<8, 32, ::std::optional<::std::vector<::std::string>>>             mRequired;
-    ::ll::TypedStorage<8, 32, ::std::optional<::std::vector<::std::string>>>             mEnum;
-    ::ll::TypedStorage<8, 24, ::std::optional<::std::map<::std::string, ::std::string>>> mEnumDescription;
-    ::ll::TypedStorage<8, 24, ::std::optional<::std::map<::std::string, ::cereal::ext::internal::JSONSchemaDef>>>
-        mProperties;
-    ::ll::TypedStorage<8, 24, ::std::optional<::std::map<::std::string, ::cereal::ext::internal::JSONSchemaDef>>>
-                                                                                         mPatternProperties;
-    ::ll::TypedStorage<8, 16, ::std::shared_ptr<::cereal::ext::internal::JSONSchemaDef>> mAdditionalProperties;
-    ::ll::TypedStorage<8, 16, ::std::shared_ptr<::cereal::ext::internal::JSONSchemaDef>> mPropertyNames;
-    ::ll::TypedStorage<8, 16, ::std::shared_ptr<::cereal::ext::internal::JSONSchemaDef>> mItems;
-    ::ll::TypedStorage<8, 32, ::std::optional<::std::vector<::cereal::ext::internal::JSONSchemaDef>>> mOneOf;
-    ::ll::TypedStorage<8, 40, ::std::optional<::std::string>>                                         mRef;
+    ::std::optional<::std::string>                                                     mType;
+    ::std::optional<bool>                                                              mDeprecated;
+    ::std::optional<::cereal::DynamicValue>                                            mDefaultValue;
+    ::std::optional<::cereal::DynamicValue>                                            mConstValue;
+    ::std::optional<::std::vector<::std::string>>                                      mRequired;
+    ::std::optional<::std::vector<::std::string>>                                      mEnum;
+    ::std::optional<::std::map<::std::string, ::std::string>>                          mEnumDescription;
+    ::std::optional<::std::map<::std::string, ::cereal::ext::internal::JSONSchemaDef>> mProperties;
+    ::std::optional<::std::map<::std::string, ::cereal::ext::internal::JSONSchemaDef>> mPatternProperties;
+    ::std::shared_ptr<::cereal::ext::internal::JSONSchemaDef>                          mAdditionalProperties;
+    ::std::shared_ptr<::cereal::ext::internal::JSONSchemaDef>                          mPropertyNames;
+    ::std::shared_ptr<::cereal::ext::internal::JSONSchemaDef>                          mItems;
+    ::std::optional<::std::vector<::cereal::ext::internal::JSONSchemaDef>>             mOneOf;
+    ::std::optional<::std::string>                                                     mRef;
     // NOLINTEND
-
-public:
-    // prevent constructor by default
-    JSONSchemaBody();
 
 public:
     // member functions
     // NOLINTBEGIN
+#if !defined(LL_PLAT_A)
     MCNAPI JSONSchemaBody(::cereal::ext::internal::JSONSchemaBody const&);
 
-    MCNAPI ::cereal::ext::internal::JSONSchemaBody& operator=(::cereal::ext::internal::JSONSchemaBody&&);
+    MCNAPI JSONSchemaBody(::cereal::ext::internal::JSONSchemaBody&&);
+
+    MCNAPI ~JSONSchemaBody();
 
     MCNAPI ::cereal::ext::internal::JSONSchemaBody& operator=(::cereal::ext::internal::JSONSchemaBody const&);
 
-    MCNAPI ~JSONSchemaBody();
+    MCNAPI ::cereal::ext::internal::JSONSchemaBody& operator=(::cereal::ext::internal::JSONSchemaBody&&);
+#endif
     // NOLINTEND
 
 public:
     // constructor thunks
     // NOLINTBEGIN
-    MCNAPI void* $ctor(::cereal::ext::internal::JSONSchemaBody const&);
+#if !defined(LL_PLAT_A)
+    MCNAPI void* $constructor(::cereal::ext::internal::JSONSchemaBody const&);
+
+    MCNAPI void* $constructor(::cereal::ext::internal::JSONSchemaBody&&);
+#endif
     // NOLINTEND
 
 public:
     // destructor thunk
     // NOLINTBEGIN
-    MCNAPI void $dtor();
+#if !defined(LL_PLAT_A)
+    MCNAPI void $destructor();
+#endif
     // NOLINTEND
 };
 

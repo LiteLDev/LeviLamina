@@ -11,44 +11,60 @@ struct MolangScriptArg;
 
 struct ExpressionQueries {
 public:
+    // ExpressionQueries inner types define
+    using NotNullQueryFunction =
+        ::gsl::not_null<::MolangScriptArg const& (*)(::RenderParams&, ::std::vector<::ExpressionNode> const&)>;
+
+#if !defined(LL_PLAT_A)
+    using QueryFunction = ::MolangScriptArg const& (*)(::RenderParams&, ::std::vector<::ExpressionNode> const&);
+#endif
+
+public:
     // member variables
     // NOLINTBEGIN
-    ::ll::UntypedStorage<8, 8>  mUnk109a8d;
-    ::ll::UntypedStorage<8, 8>  mUnk753fcc;
-    ::ll::UntypedStorage<8, 16> mUnka0133a;
-    ::ll::UntypedStorage<8, 16> mUnk50efe3;
-    ::ll::UntypedStorage<8, 8>  mUnkb4cc38;
-    ::ll::UntypedStorage<8, 8>  mUnkeded20;
-    ::ll::UntypedStorage<8, 8>  mUnk1d5aef;
-    ::ll::UntypedStorage<8, 8>  mUnk4d7069;
-    ::ll::UntypedStorage<8, 8>  mUnkd58b35;
-    ::ll::UntypedStorage<8, 8>  mUnk404a9c;
-    ::ll::UntypedStorage<8, 8>  mUnk2cac58;
-    ::ll::UntypedStorage<8, 8>  mUnkaa55da;
-    ::ll::UntypedStorage<8, 8>  mUnkc9233e;
-    ::ll::UntypedStorage<8, 8>  mUnkda2734;
-    ::ll::UntypedStorage<8, 8>  mUnk4f57f3;
-    ::ll::UntypedStorage<8, 8>  mUnk673c27;
-    ::ll::UntypedStorage<8, 8>  mUnke63051;
-    ::ll::UntypedStorage<8, 8>  mUnk5eabe1;
-    ::ll::UntypedStorage<8, 8>  mUnkeae3f4;
-    ::ll::UntypedStorage<8, 8>  mUnk7b14d7;
-    ::ll::UntypedStorage<8, 8>  mUnkc84b4f;
-    ::ll::UntypedStorage<8, 8>  mUnk56a3e7;
-    ::ll::UntypedStorage<8, 8>  mUnk2cf68a;
-    ::ll::UntypedStorage<8, 8>  mUnka107c1;
+    ::ll::UntypedStorage<8, 8>  mUnk25108d;
+    ::ll::UntypedStorage<8, 8>  mUnkee0f22;
+    ::ll::UntypedStorage<8, 16> mUnk69b44c;
+    ::ll::UntypedStorage<8, 16> mUnkbaa9da;
+    ::ll::UntypedStorage<8, 8>  mUnkf96d4e;
+    ::ll::UntypedStorage<8, 8>  mUnkeba759;
+    ::ll::UntypedStorage<8, 8>  mUnk3b4809;
+    ::ll::UntypedStorage<8, 8>  mUnk156482;
+    ::ll::UntypedStorage<8, 8>  mUnk669701;
+    ::ll::UntypedStorage<8, 8>  mUnkaa6c5d;
+    ::ll::UntypedStorage<8, 8>  mUnkdfa826;
+    ::ll::UntypedStorage<8, 8>  mUnkf24fef;
+    ::ll::UntypedStorage<8, 8>  mUnk578c8e;
+    ::ll::UntypedStorage<8, 8>  mUnk8a2e9a;
+    ::ll::UntypedStorage<8, 8>  mUnk20e4f3;
+    ::ll::UntypedStorage<8, 8>  mUnk595e1d;
+    ::ll::UntypedStorage<8, 8>  mUnkfb50d9;
+    ::ll::UntypedStorage<8, 8>  mUnkc62f39;
+    ::ll::UntypedStorage<8, 8>  mUnk636d03;
+    ::ll::UntypedStorage<8, 8>  mUnk743a5f;
+    ::ll::UntypedStorage<8, 8>  mUnk6165d6;
+    ::ll::UntypedStorage<8, 8>  mUnk4584f8;
+    ::ll::UntypedStorage<8, 8>  mUnk6a86ed;
+    ::ll::UntypedStorage<8, 8>  mUnkc1ade2;
     // NOLINTEND
 
 public:
     // prevent constructor by default
+    // NOLINTBEGIN
+#if !defined(LL_PLAT_A)
     ExpressionQueries& operator=(ExpressionQueries const&);
-    ExpressionQueries(ExpressionQueries const&);
     ExpressionQueries();
+#endif
+    // NOLINTEND
 
 public:
     // static functions
     // NOLINTBEGIN
-#ifdef LL_PLAT_C
+#if defined(LL_PLAT_A)
+    MCNAPI static ::MolangScriptArg const* getTargetXRotationBase(::RenderParams& renderParams);
+#endif
+
+#if !defined(LL_PLAT_S)
     MCNAPI static ::MolangScriptArg const* getTargetYRotationBase(::RenderParams& renderParams);
 #endif
     // NOLINTEND

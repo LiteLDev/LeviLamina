@@ -9,17 +9,47 @@ class ShiftedDurationAmplifier : public ::Amplifier {
 public:
     // member variables
     // NOLINTBEGIN
-    ::ll::TypedStorage<4, 4, int> mShiftedValue;
+    int mShiftedValue;
     // NOLINTEND
 
 public:
     // virtual functions
     // NOLINTBEGIN
-    virtual ~ShiftedDurationAmplifier() /*override*/ = default;
+    virtual ~ShiftedDurationAmplifier() /*override*/;
 
     virtual bool shouldBuff(int remainingDuration, int amplification) const /*override*/;
 
     virtual int getTickInterval(int amplification) const /*override*/;
+    // NOLINTEND
+
+public:
+    // member functions
+    // NOLINTBEGIN
+#if defined(LL_PLAT_A)
+    MCNAPI explicit ShiftedDurationAmplifier(int shiftedDuration);
+#endif
+    // NOLINTEND
+
+public:
+    // special member functions without symbols
+    // NOLINTBEGIN
+#if !defined(LL_PLAT_A)
+    explicit ShiftedDurationAmplifier(int shiftedDuration);
+#endif
+    // NOLINTEND
+
+public:
+    // prevent constructor by default
+    // NOLINTBEGIN
+    ShiftedDurationAmplifier();
+    // NOLINTEND
+
+public:
+    // constructor thunks
+    // NOLINTBEGIN
+#if defined(LL_PLAT_A)
+    MCNAPI void* $constructor(int shiftedDuration);
+#endif
     // NOLINTEND
 
 public:
@@ -28,8 +58,6 @@ public:
     MCNAPI bool $shouldBuff(int remainingDuration, int amplification) const;
 
     MCNAPI int $getTickInterval(int amplification) const;
-
-
     // NOLINTEND
 
 public:

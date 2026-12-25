@@ -49,8 +49,24 @@ public:
     public:
         // member variables
         // NOLINTBEGIN
-        ::ll::TypedStorage<8, 24, ::std::vector<::std::string>> chatbuttonList;
-        ::ll::TypedStorage<8, 24, ::std::vector<::std::string>> ttsButtonList;
+        ::std::vector<::std::string> chatbuttonList;
+        ::std::vector<::std::string> ttsButtonList;
+        // NOLINTEND
+
+    public:
+        // member functions
+        // NOLINTBEGIN
+#if defined(LL_PLAT_A)
+        MCNAPI ~ButtonLists();
+#endif
+        // NOLINTEND
+
+    public:
+        // destructor thunk
+        // NOLINTBEGIN
+#if defined(LL_PLAT_A)
+        MCNAPI void $destructor();
+#endif
         // NOLINTEND
     };
 
@@ -66,73 +82,101 @@ public:
     public:
         // member variables
         // NOLINTBEGIN
-        ::ll::TypedStorage<4, 4, ::Remapping::ActionEnum>              action;
-        ::ll::TypedStorage<1, 1, ::HudScreenController::Tooltip::Type> type;
-        ::ll::TypedStorage<8, 64, ::std::function<::std::string()>>    generateTooltipDescription;
-        ::ll::TypedStorage<8, 32, ::std::string>                       keyPostfix;
+        ::Remapping::ActionEnum              action;
+        ::HudScreenController::Tooltip::Type type;
+        ::std::function<::std::string()>     generateTooltipDescription;
+        ::std::string                        keyPostfix;
+        // NOLINTEND
+
+    public:
+        // member functions
+        // NOLINTBEGIN
+#if defined(LL_PLAT_C)
+        MCNAPI Tooltip(::HudScreenController::Tooltip const&);
+#endif
+
+        MCNAPI ~Tooltip();
+        // NOLINTEND
+
+    public:
+        // prevent constructor by default
+        // NOLINTBEGIN
+#if defined(LL_PLAT_C)
+        Tooltip& operator=(Tooltip const&);
+#endif
+        // NOLINTEND
+
+    public:
+        // constructor thunks
+        // NOLINTBEGIN
+#if defined(LL_PLAT_C)
+        MCNAPI void* $constructor(::HudScreenController::Tooltip const&);
+#endif
+        // NOLINTEND
+
+    public:
+        // destructor thunk
+        // NOLINTBEGIN
+        MCNAPI void $destructor();
         // NOLINTEND
     };
 
 public:
     // member variables
     // NOLINTBEGIN
-    ::ll::TypedStorage<8, 16, ::Bedrock::PubSub::Subscription>                    mOnBossEventWithPacketSubscription;
-    ::ll::TypedStorage<8, 16, ::Bedrock::PubSub::Subscription>                    mOnBossEventSubscription;
-    ::ll::TypedStorage<8, 16, ::Bedrock::PubSub::Subscription>                    mOnLevelSoundEvent;
-    ::ll::TypedStorage<1, 1, bool>                                                mEduDiscoveryObserved;
-    ::ll::TypedStorage<4, 4, int>                                                 mInputDelayTimer;
-    ::ll::TypedStorage<8, 32, ::std::string>                                      mPopupItemText;
-    ::ll::TypedStorage<8, 32, ::std::string>                                      mPopupJukeboxText;
-    ::ll::TypedStorage<8, 32, ::std::string>                                      mTipText;
-    ::ll::TypedStorage<4, 12, ::BlockPos>                                         mPlayerPos;
-    ::ll::TypedStorage<4, 12, ::BlockPos>                                         mAgentPos;
-    ::ll::TypedStorage<4, 4, ::ui::DirtyFlag>                                     mRecordedDirtyState;
-    ::ll::TypedStorage<8, 16, ::std::shared_ptr<::HudContainerManagerController>> mHudScreenManagerController;
-    ::ll::TypedStorage<8, 16, ::std::shared_ptr<::ScoreboardScreenController>>    mScoreboardScreenController;
-    ::ll::TypedStorage<8, 16, ::std::shared_ptr<::GameTipScreenController>>       mGameTipScreenController;
-    ::ll::TypedStorage<1, 1, bool>                                                mIsPlayerRiding;
-    ::ll::TypedStorage<1, 1, bool>                                                mIsCreative;
-    ::ll::TypedStorage<1, 1, bool>                                                mIsSpectator;
-    ::ll::TypedStorage<1, 1, bool>                                                mIsExpediateEmoteActive;
-    ::ll::TypedStorage<1, 1, bool>                                                mHasPresentedInitialChat;
-    ::ll::TypedStorage<1, 1, bool>                                                mIsAutoSaving;
-    ::ll::TypedStorage<1, 1, bool>                                                mIsAutoSaveTimerDone;
-    ::ll::TypedStorage<8, 56, ::Stopwatch>                                        mAutoSaveTimer;
-    ::ll::TypedStorage<8, 56, ::Stopwatch>                                        mHUDOpacityTimer;
-    ::ll::TypedStorage<4, 4, float>                                               mHUDOpacityOverride;
-    ::ll::TypedStorage<1, 1, bool>                                                mOverrideHUDOpacity;
-    ::ll::TypedStorage<1, 1, bool>             mShouldFireInitialControlTipsActivationEvent;
-    ::ll::TypedStorage<1, 1, bool>             mIsDisplayingGameTip;
-    ::ll::TypedStorage<1, 1, bool>             mIsTitleOnDisplay;
-    ::ll::TypedStorage<1, 1, bool>             mIsActionBarMessageOnDisplay;
-    ::ll::TypedStorage<8, 232, ::TitleMessage> mTitleQueuedData;
-    ::ll::TypedStorage<8, 232, ::TitleMessage> mTitleOnDisplayData;
-    ::ll::TypedStorage<8, 24, ::std::vector<::HudScreenController::Tooltip>> mLeftTooltips;
-    ::ll::TypedStorage<8, 24, ::std::vector<::HudScreenController::Tooltip>> mRightTooltips;
-    ::ll::TypedStorage<8, 24, ::std::vector<::HudScreenController::Tooltip>> mEmoteTooltips;
-    ::ll::TypedStorage<1, 1, bool>                                           mOnNewDeathScreen;
-    ::ll::TypedStorage<1, 1, bool>                                           mShowCursor;
-    ::ll::TypedStorage<8, 16, ::std::map<::OptionID, float>>                 mCustomizableFloatOptions;
-    ::ll::TypedStorage<8, 16, ::std::set<uint>>                              mPreviouslyActiveControlOptions;
-    ::ll::TypedStorage<4, 4, ::ui::DirtyFlag>                                mOnNewDeathScreenDirtyFlag;
-    ::ll::TypedStorage<1, 1, bool>                                           mIsNewDeathScreenEnabled;
-    ::ll::TypedStorage<1, 1, bool>                                           mProfanityFilterChanged;
-    ::ll::TypedStorage<1, 1, bool>                                           mShouldUseFilteredMessage;
-    ::ll::TypedStorage<8, 16, ::Bedrock::PubSub::Subscription>               mProfanityToggleSubscription;
-    ::ll::TypedStorage<8, 16, ::Bedrock::PubSub::Subscription>               mOnRouteChangedSubscription;
-    ::ll::TypedStorage<1, 1, bool>                                           mShouldShowLocatorBarPrev;
-    ::ll::TypedStorage<8, 16, ::Bedrock::PubSub::Subscription>               mSubtitlePositionSubscription;
-    ::ll::TypedStorage<1, 1, bool>                                           mSubtitlePositionChanged;
+    ::Bedrock::PubSub::Subscription                    mOnBossEventWithPacketSubscription;
+    ::Bedrock::PubSub::Subscription                    mOnBossEventSubscription;
+    ::Bedrock::PubSub::Subscription                    mOnLevelSoundEvent;
+    bool                                               mEduDiscoveryObserved;
+    int                                                mInputDelayTimer;
+    ::std::string                                      mPopupItemText;
+    ::std::string                                      mPopupJukeboxText;
+    ::std::string                                      mTipText;
+    ::BlockPos                                         mPlayerPos;
+    ::BlockPos                                         mAgentPos;
+    ::ui::DirtyFlag                                    mRecordedDirtyState;
+    ::std::shared_ptr<::HudContainerManagerController> mHudScreenManagerController;
+    ::std::shared_ptr<::ScoreboardScreenController>    mScoreboardScreenController;
+    ::std::shared_ptr<::GameTipScreenController>       mGameTipScreenController;
+    bool                                               mIsPlayerRiding;
+    bool                                               mIsCreative;
+    bool                                               mIsSpectator;
+    bool                                               mIsExpediateEmoteActive;
+    bool                                               mHasPresentedInitialChat;
+    bool                                               mIsAutoSaving;
+    bool                                               mIsAutoSaveTimerDone;
+    ::Stopwatch                                        mAutoSaveTimer;
+    ::Stopwatch                                        mHUDOpacityTimer;
+    float                                              mHUDOpacityOverride;
+    bool                                               mOverrideHUDOpacity;
+    bool                                               mShouldFireInitialControlTipsActivationEvent;
+    bool                                               mIsDisplayingGameTip;
+    bool                                               mIsTitleOnDisplay;
+    bool                                               mIsActionBarMessageOnDisplay;
+    ::TitleMessage                                     mTitleQueuedData;
+    ::TitleMessage                                     mTitleOnDisplayData;
+    ::std::vector<::HudScreenController::Tooltip>      mLeftTooltips;
+    ::std::vector<::HudScreenController::Tooltip>      mRightTooltips;
+    ::std::vector<::HudScreenController::Tooltip>      mEmoteTooltips;
+    bool                                               mOnNewDeathScreen;
+    bool                                               mShowCursor;
+    ::std::map<::OptionID, float>                      mCustomizableFloatOptions;
+    ::std::set<uint>                                   mPreviouslyActiveControlOptions;
+    ::ui::DirtyFlag                                    mOnNewDeathScreenDirtyFlag;
+    bool                                               mIsNewDeathScreenEnabled;
+    bool                                               mProfanityFilterChanged;
+    bool                                               mShouldUseFilteredMessage;
+    ::Bedrock::PubSub::Subscription                    mProfanityToggleSubscription;
+    ::Bedrock::PubSub::Subscription                    mOnRouteChangedSubscription;
+    bool                                               mShouldShowLocatorBarPrev;
+    ::Bedrock::PubSub::Subscription                    mSubtitlePositionSubscription;
+    bool                                               mSubtitlePositionChanged;
     // NOLINTEND
-
-public:
-    // prevent constructor by default
-    HudScreenController();
 
 public:
     // virtual functions
     // NOLINTBEGIN
-    virtual ~HudScreenController() /*override*/ = default;
+    virtual ~HudScreenController() /*override*/;
 
     virtual ::ui::DirtyFlag tick() /*override*/;
 
@@ -171,7 +215,7 @@ public:
 public:
     // member functions
     // NOLINTBEGIN
-    MCAPI explicit HudScreenController(::std::shared_ptr<::ClientInstanceScreenModel> model);
+    LL_PLATVAL_SC(MCNAPI, MCAPI) explicit HudScreenController(::std::shared_ptr<::ClientInstanceScreenModel> model);
 
     MCNAPI void _bindActionIconForGamepad(
         ::Remapping::ActionEnum action,
@@ -208,10 +252,6 @@ public:
     _bindTooltipFlyout(uint bindingNameHash, ::std::string const& bindingNameOverride, ::UIPropertyBag& bag) const;
 
     MCNAPI void _fireInitialControlTipsActivationEvent() const;
-
-    MCNAPI ::std::string _formatButtonList(::std::vector<::std::string> buttonList) const;
-
-    MCNAPI ::mce::Color _getBossColorValue(::BossBarColor barColor) const;
 
     MCNAPI ::std::string _getContextAttackButton() const;
 
@@ -281,49 +321,84 @@ public:
 
     MCNAPI bool _showPocketUI() const;
 
-    MCAPI bool _showSurvivalUI() const;
+    LL_PLATVAL_SC(MCNAPI, MCAPI) bool _showSurvivalUI() const;
 
     MCNAPI void displayOpenEmoteInstructions(::HudScreenController::ButtonLists const& buttonLists) const;
 
     MCNAPI ::HudScreenController::ButtonLists const getButtonLists() const;
-
-    MCNAPI ::std::string const getFormattedOpenChatMessage(::std::vector<::std::string> const& buttonList) const;
-
-    MCNAPI ::std::string const getFormattedOpenEmoteMessage(::std::vector<::std::string> const& buttonList) const;
 
     MCNAPI ::HudScreenController::ButtonLists const getGamepadEmoteButtonLists() const;
 
     MCNAPI ::HudScreenController::ButtonLists const getKeyboardEmoteButtonLists() const;
 
     MCNAPI void setupControlCustomizationCallbacksForOptions(::ControlOptionType controlOptionType);
+
+#if defined(LL_PLAT_A)
+    MCNAPI ::std::string _formatButtonList(::std::vector<::std::string> buttonList) const;
+
+    MCNAPI ::mce::Color _getBossColorValue(::BossBarColor barColor) const;
+
+    MCNAPI ::std::string const getFormattedOpenChatMessage(::std::vector<::std::string> const& buttonList) const;
+
+    MCNAPI ::std::string const getFormattedOpenEmoteMessage(::std::vector<::std::string> const& buttonList) const;
+#endif
+    // NOLINTEND
+
+public:
+    // prevent constructor by default
+    // NOLINTBEGIN
+    HudScreenController();
     // NOLINTEND
 
 public:
     // static functions
     // NOLINTBEGIN
+#if defined(LL_PLAT_C)
+    MCNAPI static ::std::string _formatButtonList(::std::vector<::std::string> buttonList);
+
+    MCNAPI static ::mce::Color _getBossColorValue(::BossBarColor barColor);
+#endif
+
     MCNAPI static bool _shouldShowDefaultUseTooltip(::Block const& block);
+
+#if defined(LL_PLAT_C)
+    MCNAPI static ::std::string const getFormattedOpenChatMessage(::std::vector<::std::string> const& buttonList);
+
+    MCNAPI static ::std::string const getFormattedOpenEmoteMessage(::std::vector<::std::string> const& buttonList);
+#endif
     // NOLINTEND
 
 public:
     // static variables
     // NOLINTBEGIN
+#if defined(LL_PLAT_C)
     MCNAPI static char const*& ROOT_CONTROL_NAME();
 
     MCNAPI static char const*& ROOT_CONTROL_NAME_INCLUDING_NAMESPACE();
+#endif
     // NOLINTEND
 
 public:
     // constructor thunks
     // NOLINTBEGIN
-    MCAPI void* $ctor(::std::shared_ptr<::ClientInstanceScreenModel> model);
+    LL_PLATVAL_SC(MCNAPI, MCAPI) void* $constructor(::std::shared_ptr<::ClientInstanceScreenModel> model);
+    // NOLINTEND
+
+public:
+    // destructor thunk
+    // NOLINTBEGIN
+#if defined(LL_PLAT_A)
+    MCNAPI void $destructor();
+#endif
     // NOLINTEND
 
 public:
     // virtual function thunks
     // NOLINTBEGIN
-    MCAPI ::ui::DirtyFlag $tick();
+    LL_PLATVAL_SC(MCNAPI, MCAPI)::ui::DirtyFlag $tick();
 
-    MCAPI bool $bind(
+    LL_PLATVAL_SC(MCNAPI, MCAPI)
+    bool $bind(
         ::std::string const& collectionName,
         uint                 collectionNameHash,
         int                  collectionIndex,
@@ -353,5 +428,15 @@ public:
     MCNAPI ::ui::SceneType $getSceneType() const;
 
     MCNAPI bool $_isStillValid() const;
+    // NOLINTEND
+
+public:
+    // vftables
+    // NOLINTBEGIN
+#if defined(LL_PLAT_A)
+    MCNAPI static void** $vftable();
+
+    MCNAPI static void** $vftableForEnableNonOwnerReferences();
+#endif
     // NOLINTEND
 };

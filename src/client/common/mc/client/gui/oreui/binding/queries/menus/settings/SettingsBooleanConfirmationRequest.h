@@ -12,11 +12,47 @@ class SettingsBooleanConfirmationRequest : public ::OreUI::PropertyObject<::OreU
 public:
     // member variables
     // NOLINTBEGIN
-    ::ll::TypedStorage<8, 176, ::OreUI::Property<bool, bool>>                   mValue;
-    ::ll::TypedStorage<8, 200, ::OreUI::Property<::std::string, ::std::string>> mTitle;
-    ::ll::TypedStorage<8, 200, ::OreUI::Property<::std::string, ::std::string>> mDescription;
-    ::ll::TypedStorage<8, 200, ::OreUI::Property<::std::string, ::std::string>> mAcceptLabel;
-    ::ll::TypedStorage<8, 200, ::OreUI::Property<::std::string, ::std::string>> mCancelLabel;
+    ::OreUI::Property<bool, bool>                   mValue;
+    ::OreUI::Property<::std::string, ::std::string> mTitle;
+    ::OreUI::Property<::std::string, ::std::string> mDescription;
+    ::OreUI::Property<::std::string, ::std::string> mAcceptLabel;
+    ::OreUI::Property<::std::string, ::std::string> mCancelLabel;
+    // NOLINTEND
+
+public:
+    // virtual functions
+    // NOLINTBEGIN
+    virtual ~SettingsBooleanConfirmationRequest() /*override*/ = default;
+    // NOLINTEND
+
+public:
+    // special member functions without symbols
+    // NOLINTBEGIN
+    SettingsBooleanConfirmationRequest(bool, ::std::string, ::std::string, ::std::string, ::std::string);
+
+    SettingsBooleanConfirmationRequest(::OreUI::SettingsBooleanConfirmationRequest&&) = default;
+    // NOLINTEND
+
+public:
+    // prevent constructor by default
+    // NOLINTBEGIN
+    SettingsBooleanConfirmationRequest& operator=(SettingsBooleanConfirmationRequest const&);
+    SettingsBooleanConfirmationRequest();
+    SettingsBooleanConfirmationRequest(SettingsBooleanConfirmationRequest const&);
+    // NOLINTEND
+
+public:
+    // destructor thunk
+    // NOLINTBEGIN
+    MCNAPI void $destructor();
+    // NOLINTEND
+
+public:
+    // vftables
+    // NOLINTBEGIN
+#if defined(LL_PLAT_A)
+    MCNAPI static void** $vftable();
+#endif
     // NOLINTEND
 };
 

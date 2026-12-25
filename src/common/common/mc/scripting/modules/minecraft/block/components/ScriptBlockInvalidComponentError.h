@@ -14,13 +14,15 @@ namespace ScriptModuleMinecraft {
 
 struct ScriptBlockInvalidComponentError : public ::Scripting::BaseError {
 public:
-    // prevent constructor by default
-    ScriptBlockInvalidComponentError();
-
-public:
     // member functions
     // NOLINTBEGIN
     MCNAPI explicit ScriptBlockInvalidComponentError(::std::string_view blockComponentName);
+    // NOLINTEND
+
+public:
+    // prevent constructor by default
+    // NOLINTBEGIN
+    ScriptBlockInvalidComponentError();
     // NOLINTEND
 
 public:
@@ -32,7 +34,7 @@ public:
 public:
     // constructor thunks
     // NOLINTBEGIN
-    MCNAPI void* $ctor(::std::string_view blockComponentName);
+    MCNAPI void* $constructor(::std::string_view blockComponentName);
     // NOLINTEND
 };
 

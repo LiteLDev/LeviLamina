@@ -9,7 +9,9 @@
 
 // auto generated forward declare list
 // clang-format off
+namespace Bedrock::Services::layout::model { struct StandardMarketplaceItemListFab; }
 namespace OreUI { class LinksToObject; }
+namespace OreUI::Detail { class IPropertyObject; }
 // clang-format on
 
 namespace OreUI {
@@ -19,9 +21,46 @@ class StandardMarketplaceItemListFabObject
 public:
     // member variables
     // NOLINTBEGIN
-    ::ll::TypedStorage<8, 440, ::OreUI::LocalizedStringObject>                        mTitle;
-    ::ll::TypedStorage<8, 568, ::OreUI::PageableStandardMarketplaceItemPreviewObject> mPagedItems;
-    ::ll::TypedStorage<8, 8, ::std::unique_ptr<::OreUI::LinksToObject>>               mLinksTo;
+    ::OreUI::LocalizedStringObject                        mTitle;
+    ::OreUI::PageableStandardMarketplaceItemPreviewObject mPagedItems;
+    ::std::unique_ptr<::OreUI::LinksToObject>             mLinksTo;
+    // NOLINTEND
+
+public:
+    // virtual functions
+    // NOLINTBEGIN
+    virtual ~StandardMarketplaceItemListFabObject() /*override*/ = default;
+    // NOLINTEND
+
+public:
+    // special member functions without symbols
+    // NOLINTBEGIN
+    StandardMarketplaceItemListFabObject(
+        ::OreUI::Detail::IPropertyObject*,
+        ::Bedrock::Services::layout::model::StandardMarketplaceItemListFab const&
+    );
+    // NOLINTEND
+
+public:
+    // prevent constructor by default
+    // NOLINTBEGIN
+    StandardMarketplaceItemListFabObject();
+    // NOLINTEND
+
+public:
+    // destructor thunk
+    // NOLINTBEGIN
+#if defined(LL_PLAT_A)
+    MCNAPI void $destructor();
+#endif
+    // NOLINTEND
+
+public:
+    // vftables
+    // NOLINTBEGIN
+#if defined(LL_PLAT_A)
+    MCNAPI static void** $vftable();
+#endif
     // NOLINTEND
 };
 

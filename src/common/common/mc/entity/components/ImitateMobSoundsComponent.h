@@ -16,6 +16,10 @@ class ImitateMobSoundsComponent {
 public:
     // static functions
     // NOLINTBEGIN
+#if defined(LL_PLAT_A)
+    MCNAPI static ::SharedTypes::Legacy::LevelSoundEvent getRandomImitatedSound(::IRandom& random);
+#endif
+
     MCNAPI static bool imitateNearbyMobs(::Actor& actor, ::IRandom& random);
     // NOLINTEND
 

@@ -15,13 +15,13 @@ public:
     // NOLINTBEGIN
     virtual ~Writer();
 
-    virtual ::std::string write(::Json::Value const& root) = 0;
+    virtual ::std::string write(::Json::Value const&) = 0;
     // NOLINTEND
 
 public:
     // destructor thunk
     // NOLINTBEGIN
-    MCNAPI void $dtor();
+    MCNAPI void $destructor();
     // NOLINTEND
 
 public:

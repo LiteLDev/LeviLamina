@@ -3,13 +3,11 @@
 #include "mc/_HeaderOutputPredefine.h"
 
 // auto generated inclusion list
-#include "mc/external/webrtc/ArrayView.h"
 #include "mc/external/webrtc/EncodedImageCallback.h"
 #include "mc/external/webrtc/RtpSequenceNumberMap.h"
 #include "mc/external/webrtc/RtpVideoSenderInterface.h"
 #include "mc/external/webrtc/StreamFeedbackObserver.h"
 #include "mc/external/webrtc/VCMProtectionCallback.h"
-#include "mc/external/webrtc/scoped_refptr.h"
 
 // auto generated forward declare list
 // clang-format off
@@ -36,6 +34,8 @@ namespace webrtc { struct RtpPayloadState; }
 namespace webrtc { struct RtpSenderObservers; }
 namespace webrtc { struct RtpState; }
 namespace webrtc { struct VideoLayersAllocation; }
+namespace webrtc { template <typename T0, ::std::ptrdiff_t T1> class ArrayView; }
+namespace webrtc { template <typename T0> class scoped_refptr; }
 // clang-format on
 
 namespace webrtc {
@@ -46,42 +46,42 @@ class RtpVideoSender : public ::webrtc::RtpVideoSenderInterface,
 public:
     // member variables
     // NOLINTBEGIN
-    ::ll::UntypedStorage<8, 40>  mUnk456187;
-    ::ll::UntypedStorage<1, 1>   mUnkd26cd1;
-    ::ll::UntypedStorage<1, 1>   mUnkcae22e;
-    ::ll::UntypedStorage<1, 1>   mUnk1089b5;
-    ::ll::UntypedStorage<8, 8>   mUnk7f791d;
-    ::ll::UntypedStorage<8, 40>  mUnk42e501;
-    ::ll::UntypedStorage<1, 1>   mUnk922b4d;
-    ::ll::UntypedStorage<8, 8>   mUnkbe54e8;
-    ::ll::UntypedStorage<1, 1>   mUnk80a0fd;
-    ::ll::UntypedStorage<8, 24>  mUnkbeb5ce;
-    ::ll::UntypedStorage<8, 320> mUnk74c091;
-    ::ll::UntypedStorage<8, 8>   mUnkff5ef2;
-    ::ll::UntypedStorage<8, 24>  mUnk4509d4;
-    ::ll::UntypedStorage<8, 8>   mUnk808d3a;
-    ::ll::UntypedStorage<1, 1>   mUnk2f9f84;
-    ::ll::UntypedStorage<8, 24>  mUnk78885d;
-    ::ll::UntypedStorage<8, 8>   mUnk762d4c;
-    ::ll::UntypedStorage<4, 4>   mUnk34e69a;
-    ::ll::UntypedStorage<4, 4>   mUnk411a20;
-    ::ll::UntypedStorage<8, 32>  mUnk1c75bd;
-    ::ll::UntypedStorage<8, 24>  mUnk86c908;
-    ::ll::UntypedStorage<8, 8>   mUnkc028fd;
-    ::ll::UntypedStorage<8, 16>  mUnkaddf58;
-    ::ll::UntypedStorage<8, 8>   mUnkaa2b41;
+    ::ll::UntypedStorage<8, 40> mUnkd7f574;
+    ::ll::UntypedStorage<1, 1>  mUnkd26cd1;
+    ::ll::UntypedStorage<1, 1>  mUnkcae22e;
+#if !defined(LL_PLAT_A)
+    ::ll::UntypedStorage<1, 1> mUnkb39f2e;
+#endif
+#if defined(LL_PLAT_A)
+    LL_NO_UNIQUE_ADDRESS struct {
+    } mUnkb39f2e;
+#endif
+    ::ll::UntypedStorage<8, 8>                       mUnk3817b7;
+    ::ll::UntypedStorage<LL_PLATVAL_CA(8, 4), 40>    mUnk208abf;
+    ::ll::UntypedStorage<1, 1>                       mUnk922b4d;
+    ::ll::UntypedStorage<8, 8>                       mUnk6cb0a3;
+    ::ll::UntypedStorage<1, 1>                       mUnk80a0fd;
+    ::ll::UntypedStorage<8, 24>                      mUnkce8a1b;
+    ::ll::UntypedStorage<8, LL_PLATVAL_CA(320, 296)> mUnk200e6c;
+    ::ll::UntypedStorage<8, 8>                       mUnk697ffb;
+    ::ll::UntypedStorage<8, 24>                      mUnk766f44;
+    ::ll::UntypedStorage<8, 8>                       mUnk808d3a;
+    ::ll::UntypedStorage<1, 1>                       mUnk2f9f84;
+    ::ll::UntypedStorage<8, 24>                      mUnk63fe41;
+    ::ll::UntypedStorage<8, 8>                       mUnk762d4c;
+    ::ll::UntypedStorage<4, 4>                       mUnk56aa27;
+    ::ll::UntypedStorage<4, 4>                       mUnk1b435b;
+    ::ll::UntypedStorage<8, LL_PLATVAL_CA(32, 24)>   mUnkd8406c;
+    ::ll::UntypedStorage<8, 24>                      mUnk9c2bcc;
+    ::ll::UntypedStorage<8, 8>                       mUnk780df4;
+    ::ll::UntypedStorage<8, LL_PLATVAL_CA(16, 24)>   mUnk8771f9;
+    ::ll::UntypedStorage<8, 8>                       mUnkcc6f4f;
     // NOLINTEND
-
-public:
-    // prevent constructor by default
-    RtpVideoSender& operator=(RtpVideoSender const&);
-    RtpVideoSender(RtpVideoSender const&);
-    RtpVideoSender();
 
 public:
     // virtual functions
     // NOLINTBEGIN
-    virtual ~RtpVideoSender() /*override*/ = default;
+    virtual ~RtpVideoSender() /*override*/;
 
     virtual void SetSending(bool enabled) /*override*/;
 
@@ -139,15 +139,6 @@ public:
 public:
     // member functions
     // NOLINTBEGIN
-    MCNAPI ::webrtc::DataRate CalculateOverheadRate(
-        ::webrtc::DataRate  data_rate,
-        ::webrtc::DataSize  packet_size,
-        ::webrtc::DataSize  overhead_per_packet,
-        ::webrtc::Frequency framerate
-    ) const;
-
-    MCNAPI void ConfigureSsrcs(::std::map<uint, ::webrtc::RtpState> const& suspended_ssrcs);
-
     MCNAPI RtpVideoSender(
         ::webrtc::Environment const&                                 env,
         ::webrtc::TaskQueueBase*                                     transport_queue,
@@ -165,15 +156,46 @@ public:
         ::webrtc::scoped_refptr<::webrtc::FrameTransformerInterface> frame_transformer
     );
 
+    MCNAPI ::webrtc::DataRate CalculateOverheadRate(
+        ::webrtc::DataRate  data_rate,
+        ::webrtc::DataSize  packet_size,
+        ::webrtc::DataSize  overhead_per_packet,
+        ::webrtc::Frequency framerate
+    ) const;
+
+    MCNAPI void ConfigureSsrcs(::std::map<uint, ::webrtc::RtpState> const& suspended_ssrcs);
+
+#if defined(LL_PLAT_A)
+    MCNAPI ::webrtc::DataRate GetPostEncodeOverhead() const;
+
+    MCNAPI bool IsActiveLocked();
+
+    MCNAPI bool NackEnabled() const;
+#endif
+
     MCNAPI void SetActiveModulesLocked(bool sending);
 
     MCNAPI void SetModuleIsActive(bool sending, ::webrtc::RtpRtcpInterface& rtp_module);
     // NOLINTEND
 
 public:
+    // special member functions without symbols
+    // NOLINTBEGIN
+    RtpVideoSender(::webrtc::RtpVideoSender const&) = default;
+
+    ::webrtc::RtpVideoSender& operator=(::webrtc::RtpVideoSender const&) = default;
+    // NOLINTEND
+
+public:
+    // prevent constructor by default
+    // NOLINTBEGIN
+    RtpVideoSender();
+    // NOLINTEND
+
+public:
     // constructor thunks
     // NOLINTBEGIN
-    MCNAPI void* $ctor(
+    MCNAPI void* $constructor(
         ::webrtc::Environment const&                                 env,
         ::webrtc::TaskQueueBase*                                     transport_queue,
         ::std::map<uint, ::webrtc::RtpState> const&                  suspended_ssrcs,
@@ -189,6 +211,14 @@ public:
         ::webrtc::CryptoOptions const&                               crypto_options,
         ::webrtc::scoped_refptr<::webrtc::FrameTransformerInterface> frame_transformer
     );
+    // NOLINTEND
+
+public:
+    // destructor thunk
+    // NOLINTBEGIN
+#if defined(LL_PLAT_A)
+    MCNAPI void $destructor();
+#endif
     // NOLINTEND
 
 public:
@@ -244,20 +274,24 @@ public:
 
     MCNAPI void
     $OnPacketFeedbackVector(::std::vector<::webrtc::StreamFeedbackObserver::StreamPacketInfo> packet_feedback_vector);
-
-
     // NOLINTEND
 
 public:
     // vftables
     // NOLINTBEGIN
-    MCNAPI static void** $vftableForStreamFeedbackObserver();
-
+#if !defined(LL_PLAT_A)
     MCNAPI static void** $vftableForEncodedImageCallback();
+#endif
+
+    MCNAPI static void** $vftableForFecControllerOverride();
+
+    MCNAPI static void** $vftableForStreamFeedbackObserver();
 
     MCNAPI static void** $vftableForVCMProtectionCallback();
 
-    MCNAPI static void** $vftableForFecControllerOverride();
+#if defined(LL_PLAT_A)
+    MCNAPI static void** $vftable();
+#endif
     // NOLINTEND
 };
 

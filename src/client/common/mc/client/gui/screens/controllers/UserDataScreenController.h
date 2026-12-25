@@ -11,31 +11,27 @@
 // auto generated forward declare list
 // clang-format off
 class ClientInstanceScreenModel;
+namespace mce { class UUID; }
 struct ActorUniqueID;
 struct PlayerListInfo;
-namespace mce { class UUID; }
 // clang-format on
 
 class UserDataScreenController : public ::ClientInstanceScreenController {
 public:
     // member variables
     // NOLINTBEGIN
-    ::ll::TypedStorage<8, 336, ::TaskGroup>                    mTaskGroup;
-    ::ll::TypedStorage<1, 1, ::std::atomic<bool>>              mDirty;
-    ::ll::TypedStorage<1, 1, bool>                             mCanInvite;
-    ::ll::TypedStorage<8, 24, ::std::vector<::PlayerListInfo>> mPlayerList;
-    ::ll::TypedStorage<8, 24, ::std::vector<::mce::UUID>>      mPlayerLobbyList;
-    ::ll::TypedStorage<8, 24, ::std::vector<::std::string>>    mXuidList;
+    ::TaskGroup                     mTaskGroup;
+    ::std::atomic<bool>             mDirty;
+    bool                            mCanInvite;
+    ::std::vector<::PlayerListInfo> mPlayerList;
+    ::std::vector<::mce::UUID>      mPlayerLobbyList;
+    ::std::vector<::std::string>    mXuidList;
     // NOLINTEND
-
-public:
-    // prevent constructor by default
-    UserDataScreenController();
 
 public:
     // virtual functions
     // NOLINTBEGIN
-    virtual ~UserDataScreenController() /*override*/ = default;
+    virtual ~UserDataScreenController() /*override*/;
 
     virtual ::ui::DirtyFlag tick() /*override*/;
 
@@ -52,12 +48,30 @@ public:
     MCNAPI ::PlayerListInfo getLocalPlayer() const;
 
     MCNAPI ::PlayerListInfo getPlayerByAUID(::ActorUniqueID auid) const;
+
+#if defined(LL_PLAT_A)
+    MCNAPI ::std::vector<::PlayerListInfo> const& getPlayerList();
+#endif
+    // NOLINTEND
+
+public:
+    // prevent constructor by default
+    // NOLINTBEGIN
+    UserDataScreenController();
     // NOLINTEND
 
 public:
     // constructor thunks
     // NOLINTBEGIN
-    MCNAPI void* $ctor(::std::shared_ptr<::ClientInstanceScreenModel> model);
+    MCNAPI void* $constructor(::std::shared_ptr<::ClientInstanceScreenModel> model);
+    // NOLINTEND
+
+public:
+    // destructor thunk
+    // NOLINTBEGIN
+#if defined(LL_PLAT_A)
+    MCNAPI void $destructor();
+#endif
     // NOLINTEND
 
 public:
@@ -66,5 +80,15 @@ public:
     MCNAPI ::ui::DirtyFlag $tick();
 
     MCNAPI ::ui::DirtyFlag $handleGameEventNotification(::ui::GameEventNotification notification);
+    // NOLINTEND
+
+public:
+    // vftables
+    // NOLINTBEGIN
+#if defined(LL_PLAT_A)
+    MCNAPI static void** $vftable();
+
+    MCNAPI static void** $vftableForEnableNonOwnerReferences();
+#endif
     // NOLINTEND
 };

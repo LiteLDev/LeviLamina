@@ -4,6 +4,9 @@
 
 namespace dragon::rendering {
 
-enum class ClipSpaceDepthMode : uchar {};
+enum class ClipSpaceDepthMode : uchar {
+    NegativeOneToOne = 0,
+    ZeroToOne        = 1,
+};
 
 }

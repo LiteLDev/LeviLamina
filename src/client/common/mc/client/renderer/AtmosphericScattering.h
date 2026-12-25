@@ -6,18 +6,23 @@
 #include "mc/client/renderer/EditorRenderingModifiableConfig.h"
 #include "mc/client/renderer/RenderingResourcePackJsonConfig.h"
 #include "mc/deps/core/utility/NonOwnerPointer.h"
-#include "mc/deps/script_core/runtime/scripting/Result_deprecated.h"
 
 // auto generated forward declare list
 // clang-format off
 class HashedString;
 class IMinecraftEventing;
 class LinkedAssetValidator;
+#if defined(LL_PLAT_C)
 class LocalPlayer;
+#endif
 class ResourcePackManager;
-class SemVersionConstant;
+#if defined(LL_PLAT_C)
 namespace Editor::Services { class ClientDataTransferServiceProvider; }
+#endif
 namespace Puv { class LoadResultAny; }
+#if defined(LL_PLAT_C)
+namespace Scripting { template <typename T0> class Result_deprecated; }
+#endif
 namespace cereal { struct ReflectionCtx; }
 namespace dragon::framerenderer::modules { struct AtmosphericScatteringParameters; }
 // clang-format on
@@ -30,41 +35,57 @@ public:
     struct HorizonBlendKeyFrames;
     struct AtmosphericScatteringSettingsV0;
     struct AtmosphericScatteringSettingsV1;
-    template<int T0, int T1, int T2> struct AtmosphericScatteringConfigSettingsBase;
     struct AtmosphericScatteringConfigSettingsV0;
     struct AtmosphericScatteringConfigSettingsV1;
     // clang-format on
 
     // AtmosphericScattering inner types define
+    using AtmosphericScatteringConfigSettings = ::AtmosphericScattering::AtmosphericScatteringConfigSettingsV1;
+
     struct AtmosphericScatteringDescription {
     public:
         // member variables
         // NOLINTBEGIN
-        ::ll::UntypedStorage<8, 32> mUnk52a585;
+        ::ll::UntypedStorage<8, LL_PLATVAL_SC(24, 32)> mUnkfbd921;
         // NOLINTEND
-
-    public:
-        // prevent constructor by default
-        AtmosphericScatteringDescription& operator=(AtmosphericScatteringDescription const&);
-        AtmosphericScatteringDescription(AtmosphericScatteringDescription const&);
-        AtmosphericScatteringDescription();
 
     public:
         // member functions
         // NOLINTBEGIN
+#if defined(LL_PLAT_C)
         MCNAPI ~AtmosphericScatteringDescription();
+#endif
+        // NOLINTEND
+
+    public:
+        // special member functions without symbols
+        // NOLINTBEGIN
+        AtmosphericScatteringDescription() = default;
+        // NOLINTEND
+
+    public:
+        // prevent constructor by default
+        // NOLINTBEGIN
+#if defined(LL_PLAT_C)
+        AtmosphericScatteringDescription& operator=(AtmosphericScatteringDescription const&);
+        AtmosphericScatteringDescription(AtmosphericScatteringDescription const&);
+#endif
         // NOLINTEND
 
     public:
         // static functions
         // NOLINTBEGIN
+#if defined(LL_PLAT_C)
         MCNAPI static void bindType(::cereal::ReflectionCtx& ctx);
+#endif
         // NOLINTEND
 
     public:
         // destructor thunk
         // NOLINTBEGIN
-        MCNAPI void $dtor();
+#if defined(LL_PLAT_C)
+        MCNAPI void $destructor();
+#endif
         // NOLINTEND
     };
 
@@ -72,22 +93,48 @@ public:
     public:
         // member variables
         // NOLINTBEGIN
-        ::ll::UntypedStorage<8, 40> mUnkc4a38e;
-        ::ll::UntypedStorage<8, 40> mUnk709e9b;
-        ::ll::UntypedStorage<8, 40> mUnk38b4c9;
-        ::ll::UntypedStorage<8, 40> mUnk8c93e7;
+        ::ll::UntypedStorage<8, 40> mUnkf852d7;
+        ::ll::UntypedStorage<8, 40> mUnka03e92;
+        ::ll::UntypedStorage<8, 40> mUnk5adc49;
+        ::ll::UntypedStorage<8, 40> mUnk21cdd8;
         // NOLINTEND
-
-    public:
-        // prevent constructor by default
-        HorizonBlendKeyFrames& operator=(HorizonBlendKeyFrames const&);
-        HorizonBlendKeyFrames(HorizonBlendKeyFrames const&);
-        HorizonBlendKeyFrames();
 
     public:
         // member functions
         // NOLINTBEGIN
         MCNAPI ~HorizonBlendKeyFrames();
+
+#if defined(LL_PLAT_C)
+        MCNAPI ::AtmosphericScattering::HorizonBlendKeyFrames&
+        operator=(::AtmosphericScattering::HorizonBlendKeyFrames const&);
+
+        MCNAPI ::AtmosphericScattering::HorizonBlendKeyFrames&
+        operator=(::AtmosphericScattering::HorizonBlendKeyFrames&&);
+#endif
+
+#if defined(LL_PLAT_A)
+        MCNAPI HorizonBlendKeyFrames(::AtmosphericScattering::HorizonBlendKeyFrames const&);
+
+        MCNAPI HorizonBlendKeyFrames(::AtmosphericScattering::HorizonBlendKeyFrames&&);
+#endif
+        // NOLINTEND
+
+    public:
+        // special member functions without symbols
+        // NOLINTBEGIN
+        HorizonBlendKeyFrames() = default;
+        // NOLINTEND
+
+    public:
+        // prevent constructor by default
+        // NOLINTBEGIN
+#if defined(LL_PLAT_C)
+        HorizonBlendKeyFrames(HorizonBlendKeyFrames const&);
+#endif
+
+#if defined(LL_PLAT_A)
+        HorizonBlendKeyFrames& operator=(HorizonBlendKeyFrames const&);
+#endif
         // NOLINTEND
 
     public:
@@ -97,9 +144,19 @@ public:
         // NOLINTEND
 
     public:
+        // constructor thunks
+        // NOLINTBEGIN
+#if defined(LL_PLAT_A)
+        MCNAPI void* $constructor(::AtmosphericScattering::HorizonBlendKeyFrames const&);
+
+        MCNAPI void* $constructor(::AtmosphericScattering::HorizonBlendKeyFrames&&);
+#endif
+        // NOLINTEND
+
+    public:
         // destructor thunk
         // NOLINTBEGIN
-        MCNAPI void $dtor();
+        MCNAPI void $destructor();
         // NOLINTEND
     };
 
@@ -107,100 +164,157 @@ public:
     public:
         // member variables
         // NOLINTBEGIN
-        ::ll::UntypedStorage<8, 40>  mUnkaf0a30;
-        ::ll::UntypedStorage<8, 168> mUnk33b0b8;
-        ::ll::UntypedStorage<8, 40>  mUnk35cc9c;
-        ::ll::UntypedStorage<8, 40>  mUnkc80dc6;
-        ::ll::UntypedStorage<8, 40>  mUnkee9ad5;
-        ::ll::UntypedStorage<8, 40>  mUnk221ee7;
-        ::ll::UntypedStorage<8, 40>  mUnkcc3669;
-        ::ll::UntypedStorage<8, 40>  mUnk68e5c9;
+        ::ll::UntypedStorage<8, LL_PLATVAL_SC(32, 40)> mUnk45e8b9;
+        ::ll::UntypedStorage<8, 168>                   mUnk1ee04c;
+        ::ll::UntypedStorage<8, 40>                    mUnkb24469;
+        ::ll::UntypedStorage<8, 40>                    mUnk6aa7ab;
+        ::ll::UntypedStorage<8, 40>                    mUnk490135;
+        ::ll::UntypedStorage<8, 40>                    mUnka8a248;
+        ::ll::UntypedStorage<8, 40>                    mUnk3e0baa;
+        ::ll::UntypedStorage<8, 40>                    mUnk10fd3f;
         // NOLINTEND
 
     public:
-        // prevent constructor by default
-        AtmosphericScatteringSettingsV0& operator=(AtmosphericScatteringSettingsV0 const&);
-        AtmosphericScatteringSettingsV0(AtmosphericScatteringSettingsV0 const&);
-        AtmosphericScatteringSettingsV0();
+        // member functions
+        // NOLINTBEGIN
+        MCNAPI AtmosphericScatteringSettingsV0(::AtmosphericScattering::AtmosphericScatteringSettingsV0 const&);
+
+        MCNAPI AtmosphericScatteringSettingsV0(::AtmosphericScattering::AtmosphericScatteringSettingsV0&&);
+
+        MCNAPI ~AtmosphericScatteringSettingsV0();
+
+        MCNAPI ::AtmosphericScattering::AtmosphericScatteringSettingsV0&
+        operator=(::AtmosphericScattering::AtmosphericScatteringSettingsV0 const&);
+
+        MCNAPI ::AtmosphericScattering::AtmosphericScatteringSettingsV0&
+        operator=(::AtmosphericScattering::AtmosphericScatteringSettingsV0&&);
+        // NOLINTEND
+
+    public:
+        // special member functions without symbols
+        // NOLINTBEGIN
+        AtmosphericScatteringSettingsV0() = default;
+        // NOLINTEND
+
+    public:
+        // constructor thunks
+        // NOLINTBEGIN
+        MCNAPI void* $constructor(::AtmosphericScattering::AtmosphericScatteringSettingsV0 const&);
+
+        MCNAPI void* $constructor(::AtmosphericScattering::AtmosphericScatteringSettingsV0&&);
+        // NOLINTEND
+
+    public:
+        // destructor thunk
+        // NOLINTBEGIN
+        MCNAPI void $destructor();
+        // NOLINTEND
     };
 
     struct AtmosphericScatteringSettingsV1 {
     public:
         // member variables
         // NOLINTBEGIN
-        ::ll::UntypedStorage<8, 32>  mUnk454090;
-        ::ll::UntypedStorage<8, 168> mUnk7085e2;
-        ::ll::UntypedStorage<8, 40>  mUnka90ed5;
-        ::ll::UntypedStorage<8, 40>  mUnk6c3bef;
-        ::ll::UntypedStorage<8, 40>  mUnk54e796;
-        ::ll::UntypedStorage<8, 40>  mUnk2eb184;
-        ::ll::UntypedStorage<8, 40>  mUnk5dbb83;
-        ::ll::UntypedStorage<8, 40>  mUnk32817d;
+        ::ll::UntypedStorage<8, LL_PLATVAL_SC(24, 32)> mUnk242946;
+        ::ll::UntypedStorage<8, 168>                   mUnk69d7b1;
+        ::ll::UntypedStorage<8, 40>                    mUnkf9d1f8;
+        ::ll::UntypedStorage<8, 40>                    mUnke55b88;
+        ::ll::UntypedStorage<8, 40>                    mUnka18c54;
+        ::ll::UntypedStorage<8, 40>                    mUnkbb275b;
+        ::ll::UntypedStorage<8, 40>                    mUnk9147ad;
+        ::ll::UntypedStorage<8, 40>                    mUnkafaf08;
         // NOLINTEND
-
-    public:
-        // prevent constructor by default
-        AtmosphericScatteringSettingsV1& operator=(AtmosphericScatteringSettingsV1 const&);
-        AtmosphericScatteringSettingsV1();
 
     public:
         // member functions
         // NOLINTBEGIN
         MCNAPI AtmosphericScatteringSettingsV1(::AtmosphericScattering::AtmosphericScatteringSettingsV1 const&);
 
+        MCNAPI AtmosphericScatteringSettingsV1(::AtmosphericScattering::AtmosphericScatteringSettingsV1&&);
+
         MCNAPI ~AtmosphericScatteringSettingsV1();
+
+        MCNAPI ::AtmosphericScattering::AtmosphericScatteringSettingsV1&
+        operator=(::AtmosphericScattering::AtmosphericScatteringSettingsV1 const&);
+
+        MCNAPI ::AtmosphericScattering::AtmosphericScatteringSettingsV1&
+        operator=(::AtmosphericScattering::AtmosphericScatteringSettingsV1&&);
+        // NOLINTEND
+
+    public:
+        // special member functions without symbols
+        // NOLINTBEGIN
+        AtmosphericScatteringSettingsV1() = default;
         // NOLINTEND
 
     public:
         // constructor thunks
         // NOLINTBEGIN
-        MCNAPI void* $ctor(::AtmosphericScattering::AtmosphericScatteringSettingsV1 const&);
+        MCNAPI void* $constructor(::AtmosphericScattering::AtmosphericScatteringSettingsV1 const&);
+
+        MCNAPI void* $constructor(::AtmosphericScattering::AtmosphericScatteringSettingsV1&&);
         // NOLINTEND
 
     public:
         // destructor thunk
         // NOLINTBEGIN
-        MCNAPI void $dtor();
+        MCNAPI void $destructor();
         // NOLINTEND
     };
 
-    template <int T0, int T1, int T2>
+    template <ushort T0, ushort T1, ushort T2>
     struct AtmosphericScatteringConfigSettingsBase {};
 
-    struct AtmosphericScatteringConfigSettingsV0
-    : public ::AtmosphericScattering::AtmosphericScatteringConfigSettingsBase<1, 21, 40> {
+    struct AtmosphericScatteringConfigSettingsV0 : public ::ll::UntypedStorage<8, LL_PLATVAL_SC(24, 32)> {
+    public:
+        // AtmosphericScatteringConfigSettingsV0 inner types define
+#if defined(LL_PLAT_C)
+        using AtmosphericScatteringSettings = ::AtmosphericScattering::AtmosphericScatteringSettingsV0;
+#endif
+
     public:
         // member variables
         // NOLINTBEGIN
-        ::ll::UntypedStorage<8, 456> mUnk2263b0;
+        ::ll::UntypedStorage<8, LL_PLATVAL_SC(448, 456)> mUnkbda3f8;
+        // NOLINTEND
+
+    public:
+        // member functions
+        // NOLINTBEGIN
+        MCNAPI ~AtmosphericScatteringConfigSettingsV0();
         // NOLINTEND
 
     public:
         // prevent constructor by default
+        // NOLINTBEGIN
         AtmosphericScatteringConfigSettingsV0& operator=(AtmosphericScatteringConfigSettingsV0 const&);
-        AtmosphericScatteringConfigSettingsV0(AtmosphericScatteringConfigSettingsV0 const&);
         AtmosphericScatteringConfigSettingsV0();
+        AtmosphericScatteringConfigSettingsV0(AtmosphericScatteringConfigSettingsV0 const&);
+        // NOLINTEND
 
     public:
         // static functions
         // NOLINTBEGIN
         MCNAPI static void bindType(::cereal::ReflectionCtx& ctx);
         // NOLINTEND
+
+    public:
+        // destructor thunk
+        // NOLINTBEGIN
+        MCNAPI void $destructor();
+        // NOLINTEND
     };
 
-    struct AtmosphericScatteringConfigSettingsV1
-    : public ::AtmosphericScattering::AtmosphericScatteringConfigSettingsBase<1, 26, 20> {
+    struct AtmosphericScatteringConfigSettingsV1 : public ::ll::UntypedStorage<8, LL_PLATVAL_SC(24, 32)> {
+    public:
+        // AtmosphericScatteringConfigSettingsV1 inner types define
+        using AtmosphericScatteringSettings = ::AtmosphericScattering::AtmosphericScatteringSettingsV1;
+
     public:
         // member variables
         // NOLINTBEGIN
-        ::ll::UntypedStorage<8, 440> mUnk99308a;
+        ::ll::UntypedStorage<8, LL_PLATVAL_SC(432, 440)> mUnk7da369;
         // NOLINTEND
-
-    public:
-        // prevent constructor by default
-        AtmosphericScatteringConfigSettingsV1& operator=(AtmosphericScatteringConfigSettingsV1 const&);
-        AtmosphericScatteringConfigSettingsV1(AtmosphericScatteringConfigSettingsV1 const&);
-        AtmosphericScatteringConfigSettingsV1();
 
     public:
         // member functions
@@ -209,6 +323,14 @@ public:
         // NOLINTEND
 
     public:
+        // prevent constructor by default
+        // NOLINTBEGIN
+        AtmosphericScatteringConfigSettingsV1& operator=(AtmosphericScatteringConfigSettingsV1 const&);
+        AtmosphericScatteringConfigSettingsV1();
+        AtmosphericScatteringConfigSettingsV1(AtmosphericScatteringConfigSettingsV1 const&);
+        // NOLINTEND
+
+    public:
         // static functions
         // NOLINTBEGIN
         MCNAPI static void bindType(::cereal::ReflectionCtx& ctx);
@@ -217,22 +339,16 @@ public:
     public:
         // destructor thunk
         // NOLINTBEGIN
-        MCNAPI void $dtor();
+        MCNAPI void $destructor();
         // NOLINTEND
     };
 
 public:
     // member variables
     // NOLINTBEGIN
-    ::ll::UntypedStorage<8, 472> mUnkfde455;
-    ::ll::UntypedStorage<8, 64>  mUnkc7b1be;
+    ::ll::UntypedStorage<8, LL_PLATVAL_SC(456, 472)> mUnk252221;
+    ::ll::UntypedStorage<8, LL_PLATVAL_SC(40, 64)>   mUnkd58849;
     // NOLINTEND
-
-public:
-    // prevent constructor by default
-    AtmosphericScattering& operator=(AtmosphericScattering const&);
-    AtmosphericScattering(AtmosphericScattering const&);
-    AtmosphericScattering();
 
 public:
     // virtual functions
@@ -259,16 +375,34 @@ public:
     // NOLINTBEGIN
     MCNAPI explicit AtmosphericScattering(::IMinecraftEventing& eventing);
 
+#if defined(LL_PLAT_C)
     MCNAPI ::dragon::framerenderer::modules::AtmosphericScatteringParameters calculateAtmosphericScatteringParameters(
         ::AtmosphericScattering::AtmosphericScatteringConfigSettingsV1 const& atmosphereSettings,
         float                                                                 timeOfDay
     ) const;
+#endif
+
+#if defined(LL_PLAT_A)
+    MCNAPI ::dragon::framerenderer::modules::AtmosphericScatteringParameters calculateAtmosphericScatteringParameters(
+        ::AtmosphericScattering::AtmosphericScatteringConfigSettingsV1 const& atmosphereSettings,
+        float const                                                           timeOfDay
+    ) const;
+#endif
 
     MCNAPI bool containsAtmosphereSettings(::HashedString const& identifier) const;
 
     MCNAPI ::AtmosphericScattering::AtmosphericScatteringConfigSettingsV1 const&
     findAtmosphereSettings(::HashedString const& identifier) const;
 
+#if defined(LL_PLAT_A)
+    MCNAPI ::std::unordered_map<::HashedString, ::AtmosphericScattering::AtmosphericScatteringConfigSettingsV1> const&
+    getAtmosphereSettings() const;
+
+    MCNAPI ::dragon::framerenderer::modules::AtmosphericScatteringParameters
+    getAtmosphericScatteringParameters(float timeOfDay) const;
+#endif
+
+#if defined(LL_PLAT_C)
     MCNAPI bool setAtmosphereSettings(
         ::HashedString const&                                                 identifier,
         ::AtmosphericScattering::AtmosphericScatteringConfigSettingsV1 const& inAtmosphereSettings
@@ -277,11 +411,25 @@ public:
     MCNAPI void setDefaultAtmosphereSettings(
         ::AtmosphericScattering::AtmosphericScatteringConfigSettingsV1 const& inAtmosphereSettings
     );
+#endif
+    // NOLINTEND
+
+public:
+    // prevent constructor by default
+    // NOLINTBEGIN
+    AtmosphericScattering& operator=(AtmosphericScattering const&);
+    AtmosphericScattering();
+    AtmosphericScattering(AtmosphericScattering const&);
     // NOLINTEND
 
 public:
     // static functions
     // NOLINTBEGIN
+#if defined(LL_PLAT_A)
+    MCNAPI static void bindAtmosphericParameters(::cereal::ReflectionCtx& ctx);
+#endif
+
+#if defined(LL_PLAT_C)
     MCNAPI static ::Scripting::Result_deprecated<void> registerConfigMappingChangeHandler(
         ::Editor::Services::ClientDataTransferServiceProvider& dataTransferService,
         ::LocalPlayer&                                         localPlayer
@@ -292,24 +440,27 @@ public:
         ::LocalPlayer&                                         localPlayer,
         ::cereal::ReflectionCtx const&                         ctx
     );
+#endif
     // NOLINTEND
 
 public:
     // static variables
     // NOLINTBEGIN
+#if defined(LL_PLAT_C)
     MCNAPI static ::std::string_view const& PAYLOAD_KEY();
+#endif
     // NOLINTEND
 
 public:
     // constructor thunks
     // NOLINTBEGIN
-    MCNAPI void* $ctor(::IMinecraftEventing& eventing);
+    MCNAPI void* $constructor(::IMinecraftEventing& eventing);
     // NOLINTEND
 
 public:
     // destructor thunk
     // NOLINTBEGIN
-    MCNAPI void $dtor();
+    MCNAPI void $destructor();
     // NOLINTEND
 
 public:

@@ -28,25 +28,21 @@ public:
     public:
         // member variables
         // NOLINTBEGIN
-        ::ll::TypedStorage<4, 4, int>    id;
-        ::ll::TypedStorage<4, 8, ::Vec2> origin;
-        ::ll::TypedStorage<4, 8, ::Vec2> currentLocation;
-        ::ll::TypedStorage<1, 1, bool>   hasMoved;
+        int    id;
+        ::Vec2 origin;
+        ::Vec2 currentLocation;
+        bool   hasMoved;
         // NOLINTEND
     };
 
 public:
     // member variables
     // NOLINTBEGIN
-    ::ll::TypedStorage<8, 8, ::std::unique_ptr<::OreUI::ITouchSystem>>                mTouchSystem;
-    ::ll::TypedStorage<8, 16, ::Bedrock::PubSub::Subscription>                        mTTSOptionObserver;
-    ::ll::TypedStorage<8, 8, ::std::unique_ptr<::OreUI::GesturePolicy>>               mGesturePolicy;
-    ::ll::TypedStorage<8, 24, ::std::vector<::OreUI::TouchInputHandler::ActiveTouch>> mActiveTouches;
+    ::std::unique_ptr<::OreUI::ITouchSystem>               mTouchSystem;
+    ::Bedrock::PubSub::Subscription                        mTTSOptionObserver;
+    ::std::unique_ptr<::OreUI::GesturePolicy>              mGesturePolicy;
+    ::std::vector<::OreUI::TouchInputHandler::ActiveTouch> mActiveTouches;
     // NOLINTEND
-
-public:
-    // prevent constructor by default
-    TouchInputHandler();
 
 public:
     // member functions
@@ -57,15 +53,21 @@ public:
         ::Option*                                 ttsOption
     );
 
-    MCNAPI void handle(::std::vector<::OreUI::TouchEvent> const& rawTouchEvents);
-
     MCNAPI ~TouchInputHandler();
+
+    MCNAPI void handle(::std::vector<::OreUI::TouchEvent> const& rawTouchEvents);
+    // NOLINTEND
+
+public:
+    // prevent constructor by default
+    // NOLINTBEGIN
+    TouchInputHandler();
     // NOLINTEND
 
 public:
     // constructor thunks
     // NOLINTBEGIN
-    MCNAPI void* $ctor(
+    MCNAPI void* $constructor(
         ::std::unique_ptr<::OreUI::ITouchSystem>  touchSystem,
         ::std::unique_ptr<::OreUI::GesturePolicy> gesturePolicy,
         ::Option*                                 ttsOption
@@ -75,7 +77,7 @@ public:
 public:
     // destructor thunk
     // NOLINTBEGIN
-    MCNAPI void $dtor();
+    MCNAPI void $destructor();
     // NOLINTEND
 };
 

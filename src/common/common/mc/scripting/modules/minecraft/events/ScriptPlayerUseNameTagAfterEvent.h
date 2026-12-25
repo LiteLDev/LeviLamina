@@ -19,36 +19,52 @@ namespace ScriptModuleMinecraft {
 struct ScriptPlayerUseNameTagAfterEvent {
 public:
     // ScriptPlayerUseNameTagAfterEvent inner types define
+#if !defined(LL_PLAT_A)
     using QueueType = ::ScriptModuleMinecraft::ScriptPlayerUseNameTagIntermediateData;
+#endif
 
 public:
     // member variables
     // NOLINTBEGIN
-    ::ll::TypedStorage<8, 32, ::Scripting::StrongTypedObjectHandle<::ScriptModuleMinecraft::ScriptPlayer>>
-                                                                                                          mPlayerHandle;
-    ::ll::TypedStorage<8, 32, ::Scripting::StrongTypedObjectHandle<::ScriptModuleMinecraft::ScriptActor>> mEntityNamed;
-    ::ll::TypedStorage<8, 40, ::std::optional<::std::string>>                                             mPreviousName;
-    ::ll::TypedStorage<8, 32, ::std::string>                                                              mNewName;
+    ::Scripting::StrongTypedObjectHandle<::ScriptModuleMinecraft::ScriptPlayer> mPlayerHandle;
+    ::Scripting::StrongTypedObjectHandle<::ScriptModuleMinecraft::ScriptActor>  mEntityNamed;
+    ::std::optional<::std::string>                                              mPreviousName;
+    ::std::string                                                               mNewName;
     // NOLINTEND
-
-public:
-    // prevent constructor by default
-    ScriptPlayerUseNameTagAfterEvent();
 
 public:
     // member functions
     // NOLINTBEGIN
-    MCNAPI ScriptPlayerUseNameTagAfterEvent(::ScriptModuleMinecraft::ScriptPlayerUseNameTagAfterEvent const&);
-
     MCNAPI ScriptPlayerUseNameTagAfterEvent(
         ::std::shared_ptr<::ScriptModuleMinecraft::ScriptPlayerUseNameTagIntermediateData> const& evtData,
         ::Scripting::WeakLifetimeScope const&                                                     scope
     );
 
+    MCNAPI ScriptPlayerUseNameTagAfterEvent(::ScriptModuleMinecraft::ScriptPlayerUseNameTagAfterEvent const&);
+
+#if !defined(LL_PLAT_A)
+    MCNAPI ~ScriptPlayerUseNameTagAfterEvent();
+
     MCNAPI ::ScriptModuleMinecraft::ScriptPlayerUseNameTagAfterEvent&
     operator=(::ScriptModuleMinecraft::ScriptPlayerUseNameTagAfterEvent const&);
+#endif
 
-    MCNAPI ~ScriptPlayerUseNameTagAfterEvent();
+#if defined(LL_PLAT_A)
+    MCNAPI ScriptPlayerUseNameTagAfterEvent(::ScriptModuleMinecraft::ScriptPlayerUseNameTagAfterEvent&&);
+#endif
+    // NOLINTEND
+
+public:
+    // prevent constructor by default
+    // NOLINTBEGIN
+#if !defined(LL_PLAT_A)
+    ScriptPlayerUseNameTagAfterEvent();
+#endif
+
+#if defined(LL_PLAT_A)
+    ScriptPlayerUseNameTagAfterEvent& operator=(ScriptPlayerUseNameTagAfterEvent const&);
+    ScriptPlayerUseNameTagAfterEvent();
+#endif
     // NOLINTEND
 
 public:
@@ -60,18 +76,24 @@ public:
 public:
     // constructor thunks
     // NOLINTBEGIN
-    MCNAPI void* $ctor(::ScriptModuleMinecraft::ScriptPlayerUseNameTagAfterEvent const&);
-
-    MCNAPI void* $ctor(
+    MCNAPI void* $constructor(
         ::std::shared_ptr<::ScriptModuleMinecraft::ScriptPlayerUseNameTagIntermediateData> const& evtData,
         ::Scripting::WeakLifetimeScope const&                                                     scope
     );
+
+    MCNAPI void* $constructor(::ScriptModuleMinecraft::ScriptPlayerUseNameTagAfterEvent const&);
+
+#if defined(LL_PLAT_A)
+    MCNAPI void* $constructor(::ScriptModuleMinecraft::ScriptPlayerUseNameTagAfterEvent&&);
+#endif
     // NOLINTEND
 
 public:
     // destructor thunk
     // NOLINTBEGIN
-    MCNAPI void $dtor();
+#if !defined(LL_PLAT_A)
+    MCNAPI void $destructor();
+#endif
     // NOLINTEND
 };
 

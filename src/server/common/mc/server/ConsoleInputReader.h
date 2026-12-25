@@ -9,9 +9,17 @@ class ConsoleInputReader {
 public:
     // member variables
     // NOLINTBEGIN
-    ::ll::TypedStorage<8, 80, ::SPSCQueue<::std::string, 512>> mConsoleInput;
-    ::ll::TypedStorage<1, 1, ::std::atomic<bool>>              mReadConsole;
-    ::ll::TypedStorage<8, 16, ::std::thread>                   mConsoleThread;
-    ::ll::TypedStorage<4, 4, int>                              mWakeEvent;
+    ::SPSCQueue<::std::string, 512> mConsoleInput;
+    ::std::atomic<bool>             mReadConsole;
+    ::std::thread                   mConsoleThread;
+    int                             mWakeEvent;
+    // NOLINTEND
+
+public:
+    // special member functions without symbols
+    // NOLINTBEGIN
+    ConsoleInputReader() = default;
+
+    ~ConsoleInputReader() = default;
     // NOLINTEND
 };

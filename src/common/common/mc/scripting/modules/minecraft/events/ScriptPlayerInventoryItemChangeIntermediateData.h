@@ -7,18 +7,42 @@
 #include "mc/scripting/modules/minecraft/items/ScriptPlayerInventoryType.h"
 #include "mc/world/item/ItemStack.h"
 
+// auto generated forward declare list
+// clang-format off
+class Player;
+// clang-format on
+
 namespace ScriptModuleMinecraft {
 
 struct ScriptPlayerInventoryItemChangeIntermediateData {
 public:
     // member variables
     // NOLINTBEGIN
-    ::ll::TypedStorage<8, 96, ::ScriptModuleMinecraft::ScriptActorData>          mPlayer;
-    ::ll::TypedStorage<8, 152, ::ItemStack>                                      mBeforeItemStack;
-    ::ll::TypedStorage<8, 152, ::ItemStack>                                      mAfterItemStack;
-    ::ll::TypedStorage<4, 4, ::ScriptModuleMinecraft::ScriptPlayerInventoryType> mPlayerInventoryType;
-    ::ll::TypedStorage<4, 4, int>                                                mSlotNumber;
-    ::ll::TypedStorage<1, 1, bool>                                               mIsQuantityChanged;
+    ::ScriptModuleMinecraft::ScriptActorData           mPlayer;
+    ::ItemStack                                        mBeforeItemStack;
+    ::ItemStack                                        mAfterItemStack;
+    ::ScriptModuleMinecraft::ScriptPlayerInventoryType mPlayerInventoryType;
+    int                                                mSlotNumber;
+    bool                                               mIsQuantityChanged;
+    // NOLINTEND
+
+public:
+    // special member functions without symbols
+    // NOLINTBEGIN
+    ScriptPlayerInventoryItemChangeIntermediateData(
+        ::Player const&,
+        ::ItemStack const&,
+        ::ItemStack const&,
+        ::ScriptModuleMinecraft::ScriptPlayerInventoryType,
+        int,
+        bool
+    );
+    // NOLINTEND
+
+public:
+    // prevent constructor by default
+    // NOLINTBEGIN
+    ScriptPlayerInventoryItemChangeIntermediateData();
     // NOLINTEND
 };
 

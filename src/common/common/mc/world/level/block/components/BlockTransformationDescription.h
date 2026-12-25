@@ -10,6 +10,9 @@
 // auto generated forward declare list
 // clang-format off
 class BlockComponentStorage;
+#if defined(LL_PLAT_A)
+class CerealSchemaUpgradeSet;
+#endif
 class CompoundTag;
 class SemVersion;
 namespace cereal { struct ReflectionCtx; }
@@ -19,10 +22,10 @@ struct BlockTransformationDescription : public ::BlockComponentDescription {
 public:
     // member variables
     // NOLINTBEGIN
-    ::ll::TypedStorage<1, 1, bool>                                          mHasJsonVersionBeforeValidation;
-    ::ll::TypedStorage<4, 12, ::Vec3>                                       mTranslation;
-    ::ll::TypedStorage<4, 24, ::BlockTransformationComponent::RotationType> mRotation;
-    ::ll::TypedStorage<4, 24, ::BlockTransformationComponent::ScaleType>    mScale;
+    bool                                         mHasJsonVersionBeforeValidation;
+    ::Vec3                                       mTranslation;
+    ::BlockTransformationComponent::RotationType mRotation;
+    ::BlockTransformationComponent::ScaleType    mScale;
     // NOLINTEND
 
 public:
@@ -41,12 +44,28 @@ public:
     virtual void initializeFromNetwork(::CompoundTag const& tag, ::cereal::ReflectionCtx const& ctx) /*override*/;
 
     virtual void handleVersionBasedInitialization(::SemVersion const& originalJsonVersion) /*override*/;
+
+    virtual ~BlockTransformationDescription() /*override*/ = default;
+    // NOLINTEND
+
+public:
+    // member functions
+    // NOLINTBEGIN
+#if defined(LL_PLAT_A)
+    MCNAPI ::BlockTransformationDescription& setRotation(::BlockTransformationComponent::RotationType const& rotation);
+#endif
     // NOLINTEND
 
 public:
     // static functions
     // NOLINTBEGIN
     MCNAPI static void bindType(::cereal::ReflectionCtx& ctx);
+
+#if defined(LL_PLAT_A)
+    MCNAPI static ::BlockTransformationDescription makeCodeDescription();
+
+    MCNAPI static void registerVersionUpgrades(::CerealSchemaUpgradeSet& schemaUpgrades);
+#endif
     // NOLINTEND
 
 public:
@@ -71,8 +90,6 @@ public:
     MCNAPI void $initializeFromNetwork(::CompoundTag const& tag, ::cereal::ReflectionCtx const& ctx);
 
     MCNAPI void $handleVersionBasedInitialization(::SemVersion const& originalJsonVersion);
-
-
     // NOLINTEND
 
 public:

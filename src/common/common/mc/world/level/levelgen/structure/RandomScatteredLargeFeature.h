@@ -22,14 +22,10 @@ class RandomScatteredLargeFeature : public ::StructureFeature {
 public:
     // member variables
     // NOLINTBEGIN
-    ::ll::TypedStorage<8, 24, ::std::vector<::BiomeIdType>> mAllowedBiomes;
-    ::ll::TypedStorage<4, 4, int>                           mSpacing;
-    ::ll::TypedStorage<4, 4, int>                           mMinSeparation;
+    ::std::vector<::BiomeIdType> mAllowedBiomes;
+    int                          mSpacing;
+    int                          mMinSeparation;
     // NOLINTEND
-
-public:
-    // prevent constructor by default
-    RandomScatteredLargeFeature();
 
 public:
     // virtual functions
@@ -66,26 +62,43 @@ public:
         ::ChunkPos const&                    cp,
         ::IPreliminarySurfaceProvider const& preliminarySurfaceLevel
     ) /*override*/;
+
+    virtual ~RandomScatteredLargeFeature() /*override*/ = default;
     // NOLINTEND
 
 public:
     // member functions
     // NOLINTBEGIN
-    MCAPI explicit RandomScatteredLargeFeature(uint seed);
+    LL_PLATVAL_CA(MCAPI, MCNAPI) explicit RandomScatteredLargeFeature(uint seed);
+    // NOLINTEND
+
+public:
+    // prevent constructor by default
+    // NOLINTBEGIN
+    RandomScatteredLargeFeature();
     // NOLINTEND
 
 public:
     // constructor thunks
     // NOLINTBEGIN
-    MCAPI void* $ctor(uint seed);
+    LL_PLATVAL_CA(MCAPI, MCNAPI) void* $constructor(uint seed);
+    // NOLINTEND
+
+public:
+    // destructor thunk
+    // NOLINTBEGIN
+#if defined(LL_PLAT_A)
+    MCNAPI void $destructor();
+#endif
     // NOLINTEND
 
 public:
     // virtual function thunks
     // NOLINTBEGIN
-    MCFOLD ::gsl::span<::BiomeIdType const> $getRequiredBiomes() const;
+    LL_PLATVAL_CA(MCFOLD, MCNAPI)::gsl::span<::BiomeIdType const> $getRequiredBiomes() const;
 
-    MCAPI bool $getNearestGeneratedFeature(
+    LL_PLATVAL_CA(MCAPI, MCNAPI)
+    bool $getNearestGeneratedFeature(
         ::Dimension&                           dimension,
         ::BiomeSource const&                   biomeSource,
         ::BlockPos const&                      origin,
@@ -95,11 +108,12 @@ public:
         ::std::optional<::HashedString> const& biomeTag
     );
 
-    MCFOLD bool $shouldAddHardcodedSpawnAreas() const;
+    LL_PLATVAL_CA(MCFOLD, MCNAPI) bool $shouldAddHardcodedSpawnAreas() const;
 
-    MCFOLD bool $shouldPostProcessMobs() const;
+    LL_PLATVAL_CA(MCFOLD, MCNAPI) bool $shouldPostProcessMobs() const;
 
-    MCAPI bool $isFeatureChunk(
+    LL_PLATVAL_CA(MCAPI, MCNAPI)
+    bool $isFeatureChunk(
         ::BiomeSource const&                 biomeSource,
         ::Random&                            random,
         ::ChunkPos const&                    pos,
@@ -108,14 +122,20 @@ public:
         ::Dimension const&                   dimension
     );
 
-    MCAPI ::std::unique_ptr<::StructureStart> $createStructureStart(
+    LL_PLATVAL_CA(MCAPI, MCNAPI)::std::unique_ptr<::StructureStart> $createStructureStart(
         ::Dimension&                         dimension,
         ::BiomeSource const&                 biomeSource,
         ::Random&                            random,
         ::ChunkPos const&                    cp,
         ::IPreliminarySurfaceProvider const& preliminarySurfaceLevel
     );
+    // NOLINTEND
 
-
+public:
+    // vftables
+    // NOLINTBEGIN
+#if defined(LL_PLAT_A)
+    MCNAPI static void** $vftable();
+#endif
     // NOLINTEND
 };

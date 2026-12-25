@@ -7,23 +7,18 @@
 
 // auto generated forward declare list
 // clang-format off
-struct ResolveData;
+class TextObjectRoot;
 namespace Json { class Value; }
+struct ResolveData;
 // clang-format on
 
 class TextObjectLocalizedTextWithParams : public ::ITextObject {
 public:
     // member variables
     // NOLINTBEGIN
-    ::ll::UntypedStorage<8, 32> mUnkff954d;
-    ::ll::UntypedStorage<8, 8>  mUnkc4d1c3;
+    ::ll::UntypedStorage<8, LL_PLATVAL_CA(32, 24)> mUnk24a83a;
+    ::ll::UntypedStorage<8, 8>                     mUnk64fab7;
     // NOLINTEND
-
-public:
-    // prevent constructor by default
-    TextObjectLocalizedTextWithParams& operator=(TextObjectLocalizedTextWithParams const&);
-    TextObjectLocalizedTextWithParams(TextObjectLocalizedTextWithParams const&);
-    TextObjectLocalizedTextWithParams();
 
 public:
     // virtual functions
@@ -33,6 +28,8 @@ public:
     virtual ::Json::Value asJsonValue() const /*override*/;
 
     virtual ::Json::Value resolve(::ResolveData const& resolveData) const /*override*/;
+
+    virtual ~TextObjectLocalizedTextWithParams() /*override*/ = default;
     // NOLINTEND
 
 public:
@@ -42,9 +39,31 @@ public:
     // NOLINTEND
 
 public:
+    // special member functions without symbols
+    // NOLINTBEGIN
+    TextObjectLocalizedTextWithParams(::std::string, ::std::unique_ptr<::TextObjectRoot>);
+    // NOLINTEND
+
+public:
+    // prevent constructor by default
+    // NOLINTBEGIN
+    TextObjectLocalizedTextWithParams& operator=(TextObjectLocalizedTextWithParams const&);
+    TextObjectLocalizedTextWithParams();
+    TextObjectLocalizedTextWithParams(TextObjectLocalizedTextWithParams const&);
+    // NOLINTEND
+
+public:
     // constructor thunks
     // NOLINTBEGIN
-    MCNAPI void* $ctor(::std::string text, ::std::vector<::std::string> const& params);
+    MCNAPI void* $constructor(::std::string text, ::std::vector<::std::string> const& params);
+    // NOLINTEND
+
+public:
+    // destructor thunk
+    // NOLINTBEGIN
+#if defined(LL_PLAT_A)
+    MCNAPI void $destructor();
+#endif
     // NOLINTEND
 
 public:
@@ -55,8 +74,6 @@ public:
     MCNAPI ::Json::Value $asJsonValue() const;
 
     MCNAPI ::Json::Value $resolve(::ResolveData const& resolveData) const;
-
-
     // NOLINTEND
 
 public:

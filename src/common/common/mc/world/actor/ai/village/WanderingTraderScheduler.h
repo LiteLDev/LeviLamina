@@ -16,32 +16,57 @@ class WanderingTraderScheduler {
 public:
     // member variables
     // NOLINTBEGIN
-    ::ll::TypedStorage<8, 8, ::Level&>        mLevel;
-    ::ll::TypedStorage<8, 8, uint64>          mTickToCheckIfSpawning;
-    ::ll::TypedStorage<1, 1, bool>            mSpawnWanderingTrader;
-    ::ll::TypedStorage<4, 4, int>             mDaysSinceLastSpawn;
-    ::ll::TypedStorage<8, 8, ::ActorUniqueID> mWanderingTraderUUID;
+    ::Level&        mLevel;
+    uint64          mTickToCheckIfSpawning;
+    bool            mSpawnWanderingTrader;
+    int             mDaysSinceLastSpawn;
+    ::ActorUniqueID mWanderingTraderUUID;
     // NOLINTEND
-
-public:
-    // prevent constructor by default
-    WanderingTraderScheduler& operator=(WanderingTraderScheduler const&);
-    WanderingTraderScheduler(WanderingTraderScheduler const&);
-    WanderingTraderScheduler();
 
 public:
     // member functions
     // NOLINTBEGIN
-    MCNAPI ::std::optional<::BlockPos> _findValidSpawnPosUnder(::BlockPos const& pos, ::BlockSource& region) const;
+#if defined(LL_PLAT_A)
+    MCNAPI void readSaveData();
+#endif
 
     MCNAPI void tick();
 
     MCNAPI void writeSaveData() const;
+
+#if defined(LL_PLAT_A)
+    MCNAPI ::std::optional<::BlockPos> _findValidSpawnPosUnder(::BlockPos const& pos, ::BlockSource& region) const;
+#endif
+    // NOLINTEND
+
+public:
+    // special member functions without symbols
+    // NOLINTBEGIN
+    explicit WanderingTraderScheduler(::Level&);
+
+    ~WanderingTraderScheduler() = default;
+    // NOLINTEND
+
+public:
+    // prevent constructor by default
+    // NOLINTBEGIN
+    WanderingTraderScheduler& operator=(WanderingTraderScheduler const&);
+    WanderingTraderScheduler();
+    // NOLINTEND
+
+public:
+    // static functions
+    // NOLINTBEGIN
+#if !defined(LL_PLAT_A)
+    MCNAPI static ::std::optional<::BlockPos> _findValidSpawnPosUnder(::BlockPos const& pos, ::BlockSource& region);
+#endif
     // NOLINTEND
 
 public:
     // static variables
     // NOLINTBEGIN
+#if !defined(LL_PLAT_A)
     MCNAPI static ::std::vector<float> const& CHANCE_TO_SPAWN_PER_DAY();
+#endif
     // NOLINTEND
 };

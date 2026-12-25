@@ -3,13 +3,13 @@
 #include "mc/_HeaderOutputPredefine.h"
 
 // auto generated inclusion list
-#include "mc/external/absl/AnyInvocable.h"
 #include "mc/external/sigslot/has_slots.h"
-#include "mc/external/sigslot/single_threaded.h"
 #include "mc/external/webrtc/Socket.h"
 
 // auto generated forward declare list
 // clang-format off
+namespace absl { template <typename T0> class AnyInvocable; }
+namespace sigslot { class single_threaded; }
 namespace webrtc { class ReceivedIpPacket; }
 namespace webrtc { struct AsyncSocketPacketOptions; }
 namespace webrtc { struct NetworkRoute; }
@@ -21,20 +21,15 @@ class PacketTransportInternal : public ::sigslot::has_slots<::sigslot::single_th
 public:
     // member variables
     // NOLINTBEGIN
-    ::ll::UntypedStorage<8, 48> mUnk2b2297;
-    ::ll::UntypedStorage<8, 48> mUnk42e1b5;
-    ::ll::UntypedStorage<8, 48> mUnkc67bb0;
-    ::ll::UntypedStorage<8, 48> mUnk1d466e;
-    ::ll::UntypedStorage<8, 48> mUnkbdcd5f;
-    ::ll::UntypedStorage<1, 1>  mUnk479ec6;
-    ::ll::UntypedStorage<8, 32> mUnk358664;
-    ::ll::UntypedStorage<8, 32> mUnk6b66e6;
+    ::ll::UntypedStorage<8, LL_PLATVAL_CA(48, 56)> mUnk67fca7;
+    ::ll::UntypedStorage<8, LL_PLATVAL_CA(48, 56)> mUnk1785aa;
+    ::ll::UntypedStorage<8, LL_PLATVAL_CA(48, 56)> mUnka8854a;
+    ::ll::UntypedStorage<8, LL_PLATVAL_CA(48, 56)> mUnkba5b23;
+    ::ll::UntypedStorage<8, LL_PLATVAL_CA(48, 56)> mUnkd78e94;
+    ::ll::UntypedStorage<1, 1>                     mUnk419257;
+    ::ll::UntypedStorage<8, 32>                    mUnkf144d5;
+    ::ll::UntypedStorage<LL_PLATVAL_CA(8, 16), 32> mUnk613ef5;
     // NOLINTEND
-
-public:
-    // prevent constructor by default
-    PacketTransportInternal& operator=(PacketTransportInternal const&);
-    PacketTransportInternal(PacketTransportInternal const&);
 
 public:
     // virtual functions
@@ -45,12 +40,11 @@ public:
 
     virtual bool receiving() const = 0;
 
-    virtual int
-    SendPacket(char const* data, uint64 len, ::webrtc::AsyncSocketPacketOptions const& options, int flags) = 0;
+    virtual int SendPacket(char const*, uint64, ::webrtc::AsyncSocketPacketOptions const&, int) = 0;
 
-    virtual int SetOption(::webrtc::Socket::Option opt, int value) = 0;
+    virtual int SetOption(::webrtc::Socket::Option, int) = 0;
 
-    virtual bool GetOption(::webrtc::Socket::Option opt, int* value);
+    virtual bool GetOption(::webrtc::Socket::Option, int*);
 
     virtual int GetError() = 0;
 
@@ -62,13 +56,13 @@ public:
 public:
     // member functions
     // NOLINTBEGIN
+    MCNAPI PacketTransportInternal();
+
     MCNAPI void DeregisterReceivedPacketCallback(void* id);
 
     MCNAPI void NotifyOnClose();
 
     MCNAPI void NotifyPacketReceived(::webrtc::ReceivedIpPacket const& packet);
-
-    MCNAPI PacketTransportInternal();
 
     MCNAPI void RegisterReceivedPacketCallback(
         void*                                                                                             id,
@@ -79,25 +73,30 @@ public:
     // NOLINTEND
 
 public:
+    // prevent constructor by default
+    // NOLINTBEGIN
+    PacketTransportInternal& operator=(PacketTransportInternal const&);
+    PacketTransportInternal(PacketTransportInternal const&);
+    // NOLINTEND
+
+public:
     // constructor thunks
     // NOLINTBEGIN
-    MCNAPI void* $ctor();
+    MCNAPI void* $constructor();
     // NOLINTEND
 
 public:
     // destructor thunk
     // NOLINTBEGIN
-    MCNAPI void $dtor();
+    MCNAPI void $destructor();
     // NOLINTEND
 
 public:
     // virtual function thunks
     // NOLINTBEGIN
-    MCNAPI bool $GetOption(::webrtc::Socket::Option opt, int* value);
+    MCNAPI bool $GetOption(::webrtc::Socket::Option, int*);
 
     MCNAPI ::std::optional<::webrtc::NetworkRoute> $network_route() const;
-
-
     // NOLINTEND
 
 public:

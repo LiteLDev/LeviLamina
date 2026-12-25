@@ -12,16 +12,17 @@ class Actor;
 class EntityContext;
 class IActorManagerConnector;
 class IGameplayUserManagerConnector;
+class Vec3;
 // clang-format on
 
 class HitResultWrapper {
 public:
     // member variables
     // NOLINTBEGIN
-    ::ll::TypedStorage<8, 136, ::HitResult>                    mHitResult;
-    ::ll::TypedStorage<8, 136, ::HitResult>                    mLiquidHitResult;
-    ::ll::TypedStorage<8, 16, ::Bedrock::PubSub::Subscription> mOnRemoveActorEntityReferences;
-    ::ll::TypedStorage<8, 16, ::Bedrock::PubSub::Subscription> mOnGameplayUserRemoved;
+    ::HitResult                     mHitResult;
+    ::HitResult                     mLiquidHitResult;
+    ::Bedrock::PubSub::Subscription mOnRemoveActorEntityReferences;
+    ::Bedrock::PubSub::Subscription mOnGameplayUserRemoved;
     // NOLINTEND
 
 public:
@@ -31,9 +32,21 @@ public:
 
     MCNAPI void _onGameplayUserRemoved(::EntityContext const& entity);
 
+#if defined(LL_PLAT_A)
+    MCNAPI ::HitResult& getLiquidHitResult();
+#endif
+
     MCNAPI void initialize(
         ::IActorManagerConnector&        actorManagerConnector,
         ::IGameplayUserManagerConnector& gameplayUserManagerConnector
     );
+    // NOLINTEND
+
+public:
+    // special member functions without symbols
+    // NOLINTBEGIN
+    HitResultWrapper() = default;
+
+    HitResultWrapper(::Vec3 const&, ::Vec3 const&, ::Actor&);
     // NOLINTEND
 };

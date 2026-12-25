@@ -17,12 +17,6 @@ public:
     // NOLINTEND
 
 public:
-    // prevent constructor by default
-    ScriptObservableOptions& operator=(ScriptObservableOptions const&);
-    ScriptObservableOptions(ScriptObservableOptions const&);
-    ScriptObservableOptions();
-
-public:
     // static functions
     // NOLINTBEGIN
     MCNAPI static ::Scripting::InterfaceBinding bind();

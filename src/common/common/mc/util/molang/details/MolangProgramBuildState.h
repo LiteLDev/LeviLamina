@@ -4,6 +4,9 @@
 
 // auto generated forward declare list
 // clang-format off
+#if defined(LL_PLAT_A)
+namespace Molang::details { class IInstruction; }
+#endif
 namespace brstd { struct source_location; }
 // clang-format on
 
@@ -15,19 +18,19 @@ public:
     // NOLINTBEGIN
     ::ll::UntypedStorage<8, 8>  mUnk9b2202;
     ::ll::UntypedStorage<1, 1>  mUnkae9e01;
-    ::ll::UntypedStorage<8, 24> mUnkbfb61c;
+    ::ll::UntypedStorage<8, 24> mUnk28ad50;
     // NOLINTEND
-
-public:
-    // prevent constructor by default
-    MolangProgramBuildState& operator=(MolangProgramBuildState const&);
-    MolangProgramBuildState(MolangProgramBuildState const&);
-    MolangProgramBuildState();
 
 public:
     // member functions
     // NOLINTBEGIN
+    MCNAPI ~MolangProgramBuildState();
+
     MCNAPI uint64 allocateInstruction();
+
+#if defined(LL_PLAT_A)
+    MCNAPI void emplaceInstruction(::std::unique_ptr<::Molang::details::IInstruction> instruction);
+#endif
 
     MCNAPI void insertJumpWithMaddAtIndex(
         uint64                   instructionIndexToPutThisInstruction,
@@ -54,6 +57,20 @@ public:
     MCNAPI void pushValue(float value, ::brstd::source_location source);
 
     MCNAPI void setReturnValue(float value, ::brstd::source_location source);
+    // NOLINTEND
+
+public:
+    // prevent constructor by default
+    // NOLINTBEGIN
+    MolangProgramBuildState& operator=(MolangProgramBuildState const&);
+    MolangProgramBuildState();
+    MolangProgramBuildState(MolangProgramBuildState const&);
+    // NOLINTEND
+
+public:
+    // destructor thunk
+    // NOLINTBEGIN
+    MCNAPI void $destructor();
     // NOLINTEND
 };
 

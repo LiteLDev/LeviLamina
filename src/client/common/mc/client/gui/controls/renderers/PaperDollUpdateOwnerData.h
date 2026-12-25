@@ -11,12 +11,6 @@ struct PaperDollUpdateOwnerData {
 public:
     // member variables
     // NOLINTBEGIN
-    ::ll::TypedStorage<8, 8, ::PropertyBag&> mOwnerBag;
+    ::PropertyBag& mOwnerBag;
     // NOLINTEND
-
-public:
-    // prevent constructor by default
-    PaperDollUpdateOwnerData& operator=(PaperDollUpdateOwnerData const&);
-    PaperDollUpdateOwnerData(PaperDollUpdateOwnerData const&);
-    PaperDollUpdateOwnerData();
 };

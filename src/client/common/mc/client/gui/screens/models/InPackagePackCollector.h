@@ -20,20 +20,14 @@ class InPackagePackCollector : public ::SkinPackCollector {
 public:
     // member variables
     // NOLINTBEGIN
-    ::ll::TypedStorage<8, 8, ::SkinRepository&> mSkinRepo;
-    ::ll::TypedStorage<4, 4, int>               mInPackagePacks;
+    ::SkinRepository& mSkinRepo;
+    int               mInPackagePacks;
     // NOLINTEND
-
-public:
-    // prevent constructor by default
-    InPackagePackCollector& operator=(InPackagePackCollector const&);
-    InPackagePackCollector(InPackagePackCollector const&);
-    InPackagePackCollector();
 
 public:
     // virtual functions
     // NOLINTBEGIN
-    virtual ~InPackagePackCollector() /*override*/ = default;
+    virtual ~InPackagePackCollector() /*override*/;
 
     virtual bool exhausted() const /*override*/;
 
@@ -45,6 +39,20 @@ public:
         ::std::vector<::std::shared_ptr<::SkinPackModel>>&   skinPacks,
         ::std::unordered_set<::mce::UUID>&                   handledPackSet
     ) /*override*/;
+    // NOLINTEND
+
+public:
+    // special member functions without symbols
+    // NOLINTBEGIN
+    explicit InPackagePackCollector(::SkinRepository&);
+    // NOLINTEND
+
+public:
+    // prevent constructor by default
+    // NOLINTBEGIN
+    InPackagePackCollector& operator=(InPackagePackCollector const&);
+    InPackagePackCollector();
+    InPackagePackCollector(InPackagePackCollector const&);
     // NOLINTEND
 
 public:
@@ -60,5 +68,13 @@ public:
         ::std::vector<::std::shared_ptr<::SkinPackModel>>&   skinPacks,
         ::std::unordered_set<::mce::UUID>&                   handledPackSet
     );
+    // NOLINTEND
+
+public:
+    // vftables
+    // NOLINTBEGIN
+#if defined(LL_PLAT_A)
+    MCNAPI static void** $vftable();
+#endif
     // NOLINTEND
 };

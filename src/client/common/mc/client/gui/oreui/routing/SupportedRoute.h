@@ -12,9 +12,25 @@ struct SupportedRoute {
 public:
     // member variables
     // NOLINTBEGIN
-    ::ll::TypedStorage<8, 32, ::std::string>             mRoute;
-    ::ll::TypedStorage<4, 4, ::OreUI::RouteMode>         mModes;
-    ::ll::TypedStorage<4, 4, ::OreUI::RoutePrerequisite> mPrerequisites;
+    ::std::string              mRoute;
+    ::OreUI::RouteMode         mModes;
+    ::OreUI::RoutePrerequisite mPrerequisites;
+    // NOLINTEND
+
+public:
+    // member functions
+    // NOLINTBEGIN
+#if defined(LL_PLAT_C)
+    MCNAPI ~SupportedRoute();
+#endif
+    // NOLINTEND
+
+public:
+    // destructor thunk
+    // NOLINTBEGIN
+#if defined(LL_PLAT_C)
+    MCNAPI void $destructor();
+#endif
     // NOLINTEND
 };
 

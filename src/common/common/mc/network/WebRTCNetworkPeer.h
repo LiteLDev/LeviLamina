@@ -25,30 +25,33 @@ public:
     public:
         // member variables
         // NOLINTBEGIN
-        ::ll::UntypedStorage<4, 4> mUnk8e653d;
+        ::ll::UntypedStorage<4, 4> mUnk3f28f3;
         // NOLINTEND
 
     public:
         // prevent constructor by default
+        // NOLINTBEGIN
+#if !defined(LL_PLAT_A)
         WebRtcNetworkStatus& operator=(WebRtcNetworkStatus const&);
-        WebRtcNetworkStatus(WebRtcNetworkStatus const&);
         WebRtcNetworkStatus();
+#endif
+        // NOLINTEND
     };
 
 public:
     // member variables
     // NOLINTBEGIN
-    ::ll::TypedStorage<8, 24, ::Bedrock::NotNullNonOwnerPtr<::NetherNetConnector> const> mNetherNetConnector;
-    ::ll::TypedStorage<8, 24, ::NetherNet::NetworkID const>                              mPeerId;
-    ::ll::TypedStorage<8, 8, uint64 const>                                               mSessionId;
-    ::ll::TypedStorage<1, 1, bool const>                                                 mIsLan;
-    ::ll::TypedStorage<8, 80, ::WebRTCNetworkPeer::WebRtcNetworkStatus>                  mNetherNetNetworkStatus;
+    ::Bedrock::NotNullNonOwnerPtr<::NetherNetConnector> const mNetherNetConnector;
+    ::NetherNet::NetworkID const                              mPeerId;
+    uint64 const                                              mSessionId;
+    bool const                                                mIsLan;
+    ::WebRTCNetworkPeer::WebRtcNetworkStatus                  mNetherNetNetworkStatus;
     // NOLINTEND
 
 public:
     // virtual functions
     // NOLINTBEGIN
-    virtual ~WebRTCNetworkPeer() /*override*/ = default;
+    virtual ~WebRTCNetworkPeer() /*override*/;
 
     virtual void
     sendPacket(::std::string const& data, ::NetworkPeer::Reliability reliability, ::Compressibility) /*override*/;
@@ -70,6 +73,63 @@ public:
     // NOLINTEND
 
 public:
+    // member functions
+    // NOLINTBEGIN
+#if defined(LL_PLAT_A)
+    MCNAPI WebRTCNetworkPeer(
+        ::Bedrock::NonOwnerPointer<::NetherNetConnector>&& connector,
+        ::NetherNet::NetworkID const&                      peerId,
+        uint64                                             sessionId,
+        bool                                               isLan
+    );
+
+    MCNAPI ::NetherNet::NetworkID const& getPeerId() const;
+
+    MCNAPI uint64 getSessionId() const;
+#endif
+    // NOLINTEND
+
+public:
+    // special member functions without symbols
+    // NOLINTBEGIN
+#if !defined(LL_PLAT_A)
+    WebRTCNetworkPeer(
+        ::Bedrock::NonOwnerPointer<::NetherNetConnector>&& connector,
+        ::NetherNet::NetworkID const&                      peerId,
+        uint64                                             sessionId,
+        bool                                               isLan
+    );
+#endif
+    // NOLINTEND
+
+public:
+    // prevent constructor by default
+    // NOLINTBEGIN
+    WebRTCNetworkPeer();
+    // NOLINTEND
+
+public:
+    // constructor thunks
+    // NOLINTBEGIN
+#if defined(LL_PLAT_A)
+    MCNAPI void* $constructor(
+        ::Bedrock::NonOwnerPointer<::NetherNetConnector>&& connector,
+        ::NetherNet::NetworkID const&                      peerId,
+        uint64                                             sessionId,
+        bool                                               isLan
+    );
+#endif
+    // NOLINTEND
+
+public:
+    // destructor thunk
+    // NOLINTBEGIN
+#if defined(LL_PLAT_A)
+    MCNAPI void $destructor();
+#endif
+    // NOLINTEND
+
+public:
     // virtual function thunks
     // NOLINTBEGIN
     MCNAPI void $sendPacket(::std::string const& data, ::NetworkPeer::Reliability reliability, ::Compressibility);
@@ -88,8 +148,6 @@ public:
         ::std::string&                                                    outData,
         ::std::shared_ptr<::std::chrono::steady_clock::time_point> const& timepointPtr
     );
-
-
     // NOLINTEND
 
 public:

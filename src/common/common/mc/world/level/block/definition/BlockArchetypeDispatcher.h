@@ -3,21 +3,22 @@
 #include "mc/_HeaderOutputPredefine.h"
 
 // auto generated inclusion list
+#if !defined(LL_PLAT_S)
 #include "mc/world/level/block/BlockShape.h"
+#endif
 
-class BlockTypeRegistry;
-class CompoundTag;
-namespace cereal {
-struct ReflectionCtx;
-}
-
+// auto generated forward declare list
 // clang-format off
 class BlockType;
+class BlockTypeRegistry;
+class CompoundTag;
 class Material;
 namespace SharedTypes::v1_26_20::BlockDefinition { struct BlockArchetype; }
+namespace cereal { struct ReflectionCtx; }
 // clang-format on
 
 struct BlockArchetypeDispatcher {
+public:
 public:
     /// @return The newly registered block, or nullptr when no factory claims the archetype.
     [[nodiscard]] LLNDAPI static ::BlockType* tryRegisterBlock(
@@ -29,7 +30,7 @@ public:
 
     // static functions
     // NOLINTBEGIN
-#ifdef LL_PLAT_S
+#if defined(LL_PLAT_S)
     MCNAPI static void buildNetworkTag(
         ::SharedTypes::v1_26_20::BlockDefinition::BlockArchetype const& archetypeData,
         ::CompoundTag&                                                  tag,
@@ -37,11 +38,11 @@ public:
     );
 #endif
 
-#ifdef LL_PLAT_C
+#if !defined(LL_PLAT_S)
     MCNAPI static ::BlockShape getBlockShape(::std::string const& blockName);
 #endif
 
-#ifdef LL_PLAT_S
+#if defined(LL_PLAT_S)
     MCNAPI static void initializeFromNetwork(
         ::CompoundTag const&                                      tag,
         ::SharedTypes::v1_26_20::BlockDefinition::BlockArchetype& archetypeData,

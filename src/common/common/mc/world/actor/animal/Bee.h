@@ -17,19 +17,15 @@ class Bee : public ::Animal {
 public:
     // member variables
     // NOLINTBEGIN
-    ::ll::TypedStorage<8, 8, uint64> mNormalLoop;
-    ::ll::TypedStorage<8, 8, uint64> mAggressiveLoop;
-    ::ll::TypedStorage<4, 4, float>  mLoopSoundSpeed;
+    uint64 mNormalLoop;
+    uint64 mAggressiveLoop;
+    float  mLoopSoundSpeed;
     // NOLINTEND
-
-public:
-    // prevent constructor by default
-    Bee();
 
 public:
     // virtual functions
     // NOLINTBEGIN
-    virtual ~Bee() /*override*/ = default;
+    virtual ~Bee() /*override*/;
 
     virtual void reloadHardcodedClient(::ActorInitializationMethod method) /*override*/;
 
@@ -45,16 +41,34 @@ public:
         ::EntityContext&                   entityContext);
 
     MCNAPI void _registerLoopingSounds();
+
+#if defined(LL_PLAT_A)
+    MCNAPI void postNormalTick();
+#endif
+    // NOLINTEND
+
+public:
+    // prevent constructor by default
+    // NOLINTBEGIN
+    Bee();
     // NOLINTEND
 
 public:
     // constructor thunks
     // NOLINTBEGIN
-    MCNAPI void* $ctor(
+    MCNAPI void* $constructor(
         ::ActorDefinitionGroup*            definitions,
         ::ActorDefinitionIdentifier const& definitionName,
         ::EntityContext&                   entityContext
     );
+    // NOLINTEND
+
+public:
+    // destructor thunk
+    // NOLINTBEGIN
+#if defined(LL_PLAT_A)
+    MCNAPI void $destructor();
+#endif
     // NOLINTEND
 
 public:
@@ -63,7 +77,13 @@ public:
     MCNAPI void $reloadHardcodedClient(::ActorInitializationMethod method);
 
     MCNAPI void $onSynchedDataUpdate(int dataId);
+    // NOLINTEND
 
-
+public:
+    // vftables
+    // NOLINTBEGIN
+#if defined(LL_PLAT_A)
+    MCNAPI static void** $vftable();
+#endif
     // NOLINTEND
 };

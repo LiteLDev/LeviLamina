@@ -22,9 +22,9 @@ public:
     public:
         // member variables
         // NOLINTBEGIN
-        ::ll::TypedStorage<4, 12, ::std::array<float, 3>> mTranslation;
-        ::ll::TypedStorage<4, 12, ::std::array<float, 3>> mRotation;
-        ::ll::TypedStorage<4, 12, ::std::array<float, 3>> mScale;
+        ::std::array<float, 3> mTranslation;
+        ::std::array<float, 3> mRotation;
+        ::std::array<float, 3> mScale;
         // NOLINTEND
     };
 
@@ -32,16 +32,16 @@ public:
     public:
         // member variables
         // NOLINTBEGIN
-        ::ll::TypedStorage<4, 36, ::SharedTypes::Legacy::RenderOffsetsItemComponent::TRS> mFirstPerson;
-        ::ll::TypedStorage<4, 36, ::SharedTypes::Legacy::RenderOffsetsItemComponent::TRS> mThirdPerson;
+        ::SharedTypes::Legacy::RenderOffsetsItemComponent::TRS mFirstPerson;
+        ::SharedTypes::Legacy::RenderOffsetsItemComponent::TRS mThirdPerson;
         // NOLINTEND
     };
 
 public:
     // member variables
     // NOLINTBEGIN
-    ::ll::TypedStorage<4, 72, ::SharedTypes::Legacy::RenderOffsetsItemComponent::ItemTransforms> mMainHand;
-    ::ll::TypedStorage<4, 72, ::SharedTypes::Legacy::RenderOffsetsItemComponent::ItemTransforms> mOffhand;
+    ::SharedTypes::Legacy::RenderOffsetsItemComponent::ItemTransforms mMainHand;
+    ::SharedTypes::Legacy::RenderOffsetsItemComponent::ItemTransforms mOffhand;
     // NOLINTEND
 
 public:

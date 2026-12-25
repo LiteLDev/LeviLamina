@@ -5,6 +5,9 @@
 // auto generated forward declare list
 // clang-format off
 namespace webrtc { class FieldTrialsView; }
+#if defined(LL_PLAT_A)
+namespace webrtc { class StructParametersParser; }
+#endif
 // clang-format on
 
 namespace webrtc {
@@ -15,34 +18,44 @@ public:
     // NOLINTBEGIN
     ::ll::UntypedStorage<1, 1> mUnk9bba9f;
     ::ll::UntypedStorage<1, 1> mUnkfc7466;
-    ::ll::UntypedStorage<4, 4> mUnka61f5b;
-    ::ll::UntypedStorage<4, 4> mUnkb683e6;
-    ::ll::UntypedStorage<8, 8> mUnkefee6c;
-    ::ll::UntypedStorage<4, 4> mUnk3c0e2c;
+    ::ll::UntypedStorage<4, 4> mUnk48da49;
+    ::ll::UntypedStorage<4, 4> mUnk1285d9;
+    ::ll::UntypedStorage<8, 8> mUnk32af83;
+    ::ll::UntypedStorage<4, 4> mUnk3ce107;
     // NOLINTEND
-
-public:
-    // prevent constructor by default
-    TrendlineEstimatorSettings& operator=(TrendlineEstimatorSettings const&);
-    TrendlineEstimatorSettings(TrendlineEstimatorSettings const&);
-    TrendlineEstimatorSettings();
 
 public:
     // member functions
     // NOLINTBEGIN
     MCNAPI explicit TrendlineEstimatorSettings(::webrtc::FieldTrialsView const& key_value_config);
+
+#if defined(LL_PLAT_A)
+    MCNAPI ::std::unique_ptr<::webrtc::StructParametersParser> Parser();
+#endif
+    // NOLINTEND
+
+public:
+    // special member functions without symbols
+    // NOLINTBEGIN
+    TrendlineEstimatorSettings() = default;
+    // NOLINTEND
+
+public:
+    // prevent constructor by default
+    // NOLINTBEGIN
+    TrendlineEstimatorSettings& operator=(TrendlineEstimatorSettings const&);
     // NOLINTEND
 
 public:
     // static variables
     // NOLINTBEGIN
-    MCNAPI static ::std::add_lvalue_reference_t<char const[]> kKey();
+    MCNAPI static ::std::add_lvalue_reference_t<char const[38]> kKey();
     // NOLINTEND
 
 public:
     // constructor thunks
     // NOLINTBEGIN
-    MCNAPI void* $ctor(::webrtc::FieldTrialsView const& key_value_config);
+    MCNAPI void* $constructor(::webrtc::FieldTrialsView const& key_value_config);
     // NOLINTEND
 };
 

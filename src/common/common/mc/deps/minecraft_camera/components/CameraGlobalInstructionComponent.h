@@ -11,10 +11,10 @@ struct CameraGlobalInstructionComponent {
 public:
     // member variables
     // NOLINTBEGIN
-    ::ll::TypedStorage<4, 8, ::std::optional<uint>> mPresetIndex;
-    ::ll::TypedStorage<4, 8, ::std::optional<uint>> mDelayPresetIndex;
-    ::ll::TypedStorage<4, 4, ::EasingType>          mEasingType;
-    ::ll::TypedStorage<4, 4, float>                 mEasingTime;
+    ::std::optional<uint> mPresetIndex;
+    ::std::optional<uint> mDelayPresetIndex;
+    ::EasingType          mEasingType;
+    float                 mEasingTime;
     // NOLINTEND
 };
 

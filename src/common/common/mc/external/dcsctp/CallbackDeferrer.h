@@ -6,8 +6,6 @@
 #include "mc/external/dcsctp/DcSctpSocketCallbacks.h"
 #include "mc/external/dcsctp/ErrorKind.h"
 #include "mc/external/dcsctp/SendPacketStatus.h"
-#include "mc/external/webrtc/ArrayView.h"
-#include "mc/external/webrtc/StrongAlias.h"
 #include "mc/external/webrtc/TaskQueueBase.h"
 
 // auto generated forward declare list
@@ -18,6 +16,8 @@ namespace dcsctp { class StreamIDTag; }
 namespace dcsctp { class TimeMs; }
 namespace dcsctp { class Timeout; }
 namespace webrtc { class Timestamp; }
+namespace webrtc { template <typename T0, ::std::ptrdiff_t T1> class ArrayView; }
+namespace webrtc { template <typename T0, typename T1> class StrongAlias; }
 // clang-format on
 
 namespace dcsctp {
@@ -32,56 +32,98 @@ public:
     // clang-format on
 
     // CallbackDeferrer inner types define
+#if !defined(LL_PLAT_A)
+    using Callback = void (*)(
+        ::std::variant<
+            ::std::monostate,
+            ::dcsctp::DcSctpMessage,
+            ::dcsctp::CallbackDeferrer::Error,
+            ::dcsctp::CallbackDeferrer::StreamReset,
+            ::webrtc::StrongAlias<::dcsctp::StreamIDTag, ushort>>,
+        ::dcsctp::DcSctpSocketCallbacks&
+    );
+#endif
+
+    using CallbackData = ::std::variant<
+        ::std::monostate,
+        ::dcsctp::DcSctpMessage,
+        ::dcsctp::CallbackDeferrer::Error,
+        ::dcsctp::CallbackDeferrer::StreamReset,
+        ::webrtc::StrongAlias<::dcsctp::StreamIDTag, ushort>>;
+
     struct Error {
     public:
         // member variables
         // NOLINTBEGIN
-        ::ll::UntypedStorage<4, 4>  mUnk2946f5;
-        ::ll::UntypedStorage<8, 32> mUnkd2b988;
+        ::ll::UntypedStorage<4, 4>                     mUnk2c07aa;
+        ::ll::UntypedStorage<8, LL_PLATVAL_CA(32, 24)> mUnk8ffb93;
         // NOLINTEND
-
-    public:
-        // prevent constructor by default
-        Error& operator=(Error const&);
-        Error(Error const&);
-        Error();
 
     public:
         // member functions
         // NOLINTBEGIN
+#if !defined(LL_PLAT_A)
         MCNAPI ~Error();
+#endif
+        // NOLINTEND
+
+    public:
+        // prevent constructor by default
+        // NOLINTBEGIN
+#if !defined(LL_PLAT_A)
+        Error& operator=(Error const&);
+        Error();
+        Error(Error const&);
+#endif
         // NOLINTEND
 
     public:
         // destructor thunk
         // NOLINTBEGIN
-        MCNAPI void $dtor();
+#if !defined(LL_PLAT_A)
+        MCNAPI void $destructor();
+#endif
         // NOLINTEND
     };
 
-    class ScopedDeferrer {
+    class ScopedDeferrer : public ::ll::IndirectReturn<ScopedDeferrer> {
     public:
         // member variables
         // NOLINTBEGIN
-        ::ll::UntypedStorage<8, 8> mUnkb10993;
+        ::ll::UntypedStorage<8, 8> mUnk11429c;
         // NOLINTEND
-
-    public:
-        // prevent constructor by default
-        ScopedDeferrer& operator=(ScopedDeferrer const&);
-        ScopedDeferrer(ScopedDeferrer const&);
-        ScopedDeferrer();
 
     public:
         // member functions
         // NOLINTBEGIN
+#if !defined(LL_PLAT_A)
         MCNAPI ~ScopedDeferrer();
+#endif
+        // NOLINTEND
+
+    public:
+        // special member functions without symbols
+        // NOLINTBEGIN
+        explicit ScopedDeferrer(::dcsctp::CallbackDeferrer&);
+
+#if defined(LL_PLAT_A)
+        ~ScopedDeferrer() = default;
+#endif
+        // NOLINTEND
+
+    public:
+        // prevent constructor by default
+        // NOLINTBEGIN
+        ScopedDeferrer& operator=(ScopedDeferrer const&);
+        ScopedDeferrer();
         // NOLINTEND
 
     public:
         // destructor thunk
         // NOLINTBEGIN
-        MCNAPI void $dtor();
+#if !defined(LL_PLAT_A)
+        MCNAPI void $destructor();
+#endif
         // NOLINTEND
     };
 
@@ -89,15 +131,9 @@ public:
     public:
         // member variables
         // NOLINTBEGIN
-        ::ll::UntypedStorage<8, 24> mUnk84446b;
-        ::ll::UntypedStorage<8, 32> mUnk983a4c;
+        ::ll::UntypedStorage<8, 24>                    mUnke11c29;
+        ::ll::UntypedStorage<8, LL_PLATVAL_CA(32, 24)> mUnkb04463;
         // NOLINTEND
-
-    public:
-        // prevent constructor by default
-        StreamReset& operator=(StreamReset const&);
-        StreamReset(StreamReset const&);
-        StreamReset();
 
     public:
         // member functions
@@ -106,25 +142,27 @@ public:
         // NOLINTEND
 
     public:
+        // prevent constructor by default
+        // NOLINTBEGIN
+        StreamReset& operator=(StreamReset const&);
+        StreamReset();
+        StreamReset(StreamReset const&);
+        // NOLINTEND
+
+    public:
         // destructor thunk
         // NOLINTBEGIN
-        MCNAPI void $dtor();
+        MCNAPI void $destructor();
         // NOLINTEND
     };
 
 public:
     // member variables
     // NOLINTBEGIN
-    ::ll::UntypedStorage<8, 8>  mUnk87ee76;
+    ::ll::UntypedStorage<8, 8>  mUnk751815;
     ::ll::UntypedStorage<1, 1>  mUnk8cdd55;
-    ::ll::UntypedStorage<8, 24> mUnk909834;
+    ::ll::UntypedStorage<8, 24> mUnk2e7604;
     // NOLINTEND
-
-public:
-    // prevent constructor by default
-    CallbackDeferrer& operator=(CallbackDeferrer const&);
-    CallbackDeferrer(CallbackDeferrer const&);
-    CallbackDeferrer();
 
 public:
     // virtual functions
@@ -191,9 +229,23 @@ public:
     // NOLINTEND
 
 public:
+    // special member functions without symbols
+    // NOLINTBEGIN
+    explicit CallbackDeferrer(::dcsctp::DcSctpSocketCallbacks&);
+    // NOLINTEND
+
+public:
+    // prevent constructor by default
+    // NOLINTBEGIN
+    CallbackDeferrer& operator=(CallbackDeferrer const&);
+    CallbackDeferrer();
+    CallbackDeferrer(CallbackDeferrer const&);
+    // NOLINTEND
+
+public:
     // destructor thunk
     // NOLINTBEGIN
-    MCNAPI void $dtor();
+    MCNAPI void $destructor();
     // NOLINTEND
 
 public:
@@ -213,16 +265,19 @@ public:
 
     MCNAPI void $OnMessageReady();
 
+#if !defined(LL_PLAT_A)
     MCNAPI void $OnError(::dcsctp::ErrorKind error, ::std::string_view message);
 
     MCNAPI void $OnAborted(::dcsctp::ErrorKind error, ::std::string_view message);
 
     MCNAPI void $OnConnected();
+#endif
 
     MCNAPI void $OnClosed();
 
     MCNAPI void $OnConnectionRestarted();
 
+#if !defined(LL_PLAT_A)
     MCNAPI void $OnStreamsResetFailed(
         ::webrtc::ArrayView<::webrtc::StrongAlias<::dcsctp::StreamIDTag, ushort> const> outgoing_streams,
         ::std::string_view                                                              reason
@@ -235,20 +290,21 @@ public:
     MCNAPI void $OnIncomingStreamsReset(
         ::webrtc::ArrayView<::webrtc::StrongAlias<::dcsctp::StreamIDTag, ushort> const> incoming_streams
     );
+#endif
 
     MCNAPI void $OnBufferedAmountLow(::webrtc::StrongAlias<::dcsctp::StreamIDTag, ushort> stream_id);
 
     MCNAPI void $OnTotalBufferedAmountLow();
 
+#if !defined(LL_PLAT_A)
     MCNAPI void $OnLifecycleMessageExpired(::dcsctp::LifecycleId lifecycle_id, bool maybe_delivered);
 
     MCNAPI void $OnLifecycleMessageFullySent(::dcsctp::LifecycleId lifecycle_id);
 
     MCNAPI void $OnLifecycleMessageDelivered(::dcsctp::LifecycleId lifecycle_id);
+#endif
 
     MCNAPI void $OnLifecycleEnd(::dcsctp::LifecycleId lifecycle_id);
-
-
     // NOLINTEND
 
 public:

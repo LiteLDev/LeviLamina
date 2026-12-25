@@ -7,28 +7,25 @@
 
 // auto generated forward declare list
 // clang-format off
+#if !defined(LL_PLAT_S)
 class BaseGameVersion;
+#endif
 class EntitySystems;
+#if !defined(LL_PLAT_S)
 class Experiments;
+#endif
 class ILevel;
+namespace VanillaSystemsRegistration { struct RegistrationOptions; }
+#if !defined(LL_PLAT_S)
 struct PlayerMovementSettings;
 struct TickingSystemWithInfo;
-namespace VanillaSystemsRegistration { struct RegistrationOptions; }
+#endif
 // clang-format on
 
 namespace VanillaSystemsRegistration {
+
 // functions
 // NOLINTBEGIN
-#ifdef LL_PLAT_C
-MCNAPI ::VanillaSystemsRegistration::RegistrationOptions getDefault(
-    bool                            isClientSide,
-    bool                            connectedToThirdPartyServer,
-    ::PlayerMovementSettings const& movementSettings,
-    ::BaseGameVersion const&        baseGameVersion,
-    ::Experiments const&            experiments
-);
-#endif
-
 MCNAPI void registerActorAiStepSystems(
     ::EntitySystems&                                         systemRegistry,
     ::VanillaSystemsRegistration::RegistrationOptions const& options
@@ -47,7 +44,36 @@ MCNAPI void registerActorNormalTickSystems(
     ::VanillaSystemsRegistration::RegistrationOptions const& options
 );
 
-#ifdef LL_PLAT_C
+MCNAPI void registerMovementInputSystems(
+    ::EntitySystems&                                         systemRegistry,
+    ::VanillaSystemsRegistration::RegistrationOptions const& options
+);
+
+#if !defined(LL_PLAT_A)
+MCNAPI void registerVanillaServerTickingSystems(
+    ::EntitySystems& systemRegistry,
+    ::Bedrock::NotNullNonOwnerPtr<::ILevel const>,
+    ::VanillaSystemsRegistration::RegistrationOptions const& options
+);
+#endif
+
+#if defined(LL_PLAT_A)
+MCNAPI void registerVanillaServerTickingSystems(
+    ::EntitySystems& systemRegistry,
+    ::Bedrock::NotNullNonOwnerPtr<::ILevel const> const,
+    ::VanillaSystemsRegistration::RegistrationOptions const& options
+);
+#endif
+
+#if !defined(LL_PLAT_S)
+MCNAPI ::VanillaSystemsRegistration::RegistrationOptions getDefault(
+    bool                            isClientSide,
+    bool                            connectedToThirdPartyServer,
+    ::PlayerMovementSettings const& movementSettings,
+    ::BaseGameVersion const&        baseGameVersion,
+    ::Experiments const&            experiments
+);
+
 MCNAPI void registerBlockPosTrackerSystems(
     ::EntitySystems&                                         systemRegistry,
     ::VanillaSystemsRegistration::RegistrationOptions const& options
@@ -60,16 +86,13 @@ MCNAPI void registerClientVariableTickingSystems(
     ::std::vector<::TickingSystemWithInfo> systems5Hz,
     ::std::vector<::TickingSystemWithInfo> systems1Hz
 );
+#endif
 
+#if defined(LL_PLAT_C)
 MCNAPI void registerEditorPauseFilterSystems(::EntitySystems& systemRegistry);
 #endif
 
-MCNAPI void registerMovementInputSystems(
-    ::EntitySystems&                                         systemRegistry,
-    ::VanillaSystemsRegistration::RegistrationOptions const& options
-);
-
-#ifdef LL_PLAT_C
+#if !defined(LL_PLAT_S)
 MCNAPI void registerSharedVanillaPlayerInteractionSystems(
     ::EntitySystems&                                         systemRegistry,
     ::VanillaSystemsRegistration::RegistrationOptions const& options
@@ -83,11 +106,22 @@ MCNAPI void registerVanillaClientTickingSystems(
 );
 #endif
 
-MCNAPI void registerVanillaServerTickingSystems(
-    ::EntitySystems& systemRegistry,
-    ::Bedrock::NotNullNonOwnerPtr<::ILevel const> const,
+#if defined(LL_PLAT_A)
+MCNAPI void registerActorTravelSystems(
+    ::EntitySystems&                                         systemRegistry,
     ::VanillaSystemsRegistration::RegistrationOptions const& options
 );
+
+MCNAPI void registerEntityInsideSystems(
+    ::EntitySystems&                                         systemRegistry,
+    ::VanillaSystemsRegistration::RegistrationOptions const& options
+);
+
+MCNAPI void registerVehicleManagementSystems(
+    ::EntitySystems&                                         systemRegistry,
+    ::VanillaSystemsRegistration::RegistrationOptions const& options
+);
+#endif
 // NOLINTEND
 
 } // namespace VanillaSystemsRegistration

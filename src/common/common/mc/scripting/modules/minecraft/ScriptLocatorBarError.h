@@ -25,7 +25,19 @@ public:
 public:
     // member variables
     // NOLINTBEGIN
-    ::ll::TypedStorage<4, 4, ::ScriptModuleMinecraft::ScriptLocatorBarError::Reason> mReason;
+    ::ScriptModuleMinecraft::ScriptLocatorBarError::Reason mReason;
+    // NOLINTEND
+
+public:
+    // special member functions without symbols
+    // NOLINTBEGIN
+    ScriptLocatorBarError(::std::string const&, ::ScriptModuleMinecraft::ScriptLocatorBarError::Reason);
+    // NOLINTEND
+
+public:
+    // prevent constructor by default
+    // NOLINTBEGIN
+    ScriptLocatorBarError();
     // NOLINTEND
 
 public:

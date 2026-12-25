@@ -16,22 +16,18 @@ class GenericProgressHandler : public ::ProgressHandler {
 public:
     // member variables
     // NOLINTBEGIN
-    ::ll::TypedStorage<8, 64, ::brstd::move_only_function<void()>> mOnStart;
-    ::ll::TypedStorage<8, 64, ::brstd::move_only_function<void()>> mOnTick;
-    ::ll::TypedStorage<8, 64, ::brstd::move_only_function<void()>> mOnCancel;
-    ::ll::TypedStorage<1, 1, bool>                                 mIsCancellable;
-    ::ll::TypedStorage<8, 32, ::std::string>                       mTitleText;
-    ::ll::TypedStorage<8, 32, ::std::string>                       mMessageText;
+    ::brstd::move_only_function<void()> mOnStart;
+    ::brstd::move_only_function<void()> mOnTick;
+    ::brstd::move_only_function<void()> mOnCancel;
+    bool                                mIsCancellable;
+    ::std::string                       mTitleText;
+    ::std::string                       mMessageText;
     // NOLINTEND
-
-public:
-    // prevent constructor by default
-    GenericProgressHandler();
 
 public:
     // virtual functions
     // NOLINTBEGIN
-    virtual ~GenericProgressHandler() /*override*/ = default;
+    virtual ~GenericProgressHandler() /*override*/;
 
     virtual void onStart(::MinecraftScreenModel& minecraftScreenModel) /*override*/;
 
@@ -64,9 +60,15 @@ public:
     // NOLINTEND
 
 public:
+    // prevent constructor by default
+    // NOLINTBEGIN
+    GenericProgressHandler();
+    // NOLINTEND
+
+public:
     // constructor thunks
     // NOLINTBEGIN
-    MCNAPI void* $ctor(
+    MCNAPI void* $constructor(
         ::std::string                       title,
         ::std::string                       message,
         ::brstd::move_only_function<void()> startCallback,
@@ -74,6 +76,14 @@ public:
         ::brstd::move_only_function<void()> cancelCallback,
         bool                                isCancellable
     );
+    // NOLINTEND
+
+public:
+    // destructor thunk
+    // NOLINTBEGIN
+#if defined(LL_PLAT_A)
+    MCNAPI void $destructor();
+#endif
     // NOLINTEND
 
 public:
@@ -94,5 +104,13 @@ public:
     MCNAPI ::std::string $getTitleText() const;
 
     MCNAPI ::std::string $getName() const;
+    // NOLINTEND
+
+public:
+    // vftables
+    // NOLINTBEGIN
+#if defined(LL_PLAT_A)
+    MCNAPI static void** $vftable();
+#endif
     // NOLINTEND
 };

@@ -6,17 +6,20 @@ struct ZipAccessStrategyOptions {
 public:
     // member variables
     // NOLINTBEGIN
-    ::ll::UntypedStorage<8, 8> mUnkcf2934;
+    ::ll::UntypedStorage<8, 8> mUnk8742cf;
     ::ll::UntypedStorage<1, 1> mUnk885419;
     ::ll::UntypedStorage<1, 1> mUnk5674dd;
-    ::ll::UntypedStorage<8, 8> mUnkf62425;
-    ::ll::UntypedStorage<8, 8> mUnke6d013;
-    ::ll::UntypedStorage<8, 8> mUnk20e28f;
+    ::ll::UntypedStorage<8, 8> mUnk647f62;
+    ::ll::UntypedStorage<8, 8> mUnkeb7a64;
+    ::ll::UntypedStorage<8, 8> mUnk8a4151;
     // NOLINTEND
 
 public:
     // prevent constructor by default
+    // NOLINTBEGIN
+#if !defined(LL_PLAT_A)
     ZipAccessStrategyOptions& operator=(ZipAccessStrategyOptions const&);
-    ZipAccessStrategyOptions(ZipAccessStrategyOptions const&);
     ZipAccessStrategyOptions();
+#endif
+    // NOLINTEND
 };

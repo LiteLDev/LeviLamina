@@ -9,6 +9,6 @@ struct InputModeChangeScreenEventData {
 public:
     // member variables
     // NOLINTBEGIN
-    ::ll::TypedStorage<4, 4, ::InputMode> mode;
+    ::InputMode mode;
     // NOLINTEND
 };

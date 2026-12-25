@@ -18,34 +18,39 @@ struct SendEventChoice {
 public:
     // member variables
     // NOLINTBEGIN
-    ::ll::TypedStorage<4, 4, float>                                                   mMinActivationRange;
-    ::ll::TypedStorage<4, 4, float>                                                   mMaxActivationRange;
-    ::ll::TypedStorage<4, 4, float>                                                   mCooldownTime;
-    ::ll::TypedStorage<4, 4, float>                                                   mWeight;
-    ::ll::TypedStorage<1, 1, bool>                                                    mLookAtTarget;
-    ::ll::TypedStorage<1, 1, bool>                                                    mDoCastingAnimation;
-    ::ll::TypedStorage<8, 32, ::std::string>                                          mStartSoundEvent;
-    ::ll::TypedStorage<8, 232, ::SharedTypes::v1_21_20::FilterGroupData>              mFilters;
-    ::ll::TypedStorage<4, 4, float>                                                   mCastDuration;
-    ::ll::TypedStorage<8, 24, ::std::vector<::SharedTypes::v1_26_60::SendEventStage>> mSequence;
-    ::ll::TypedStorage<4, 16, ::SharedTypes::Color255RGBA>                            mParticleColor;
+    float                                                  mMinActivationRange;
+    float                                                  mMaxActivationRange;
+    float                                                  mCooldownTime;
+    float                                                  mWeight;
+    bool                                                   mLookAtTarget;
+    bool                                                   mDoCastingAnimation;
+    ::std::string                                          mStartSoundEvent;
+    ::SharedTypes::v1_21_20::FilterGroupData               mFilters;
+    float                                                  mCastDuration;
+    ::std::vector<::SharedTypes::v1_26_60::SendEventStage> mSequence;
+    ::SharedTypes::Color255RGBA                            mParticleColor;
     // NOLINTEND
-
-public:
-    // prevent constructor by default
-    SendEventChoice& operator=(SendEventChoice const&);
-    SendEventChoice();
 
 public:
     // member functions
     // NOLINTBEGIN
-    MCNAPI SendEventChoice(::SharedTypes::v1_26_60::SendEventChoice&&);
-
     MCNAPI SendEventChoice(::SharedTypes::v1_26_60::SendEventChoice const&);
 
-    MCNAPI bool operator==(::SharedTypes::v1_26_60::SendEventChoice const&) const;
+#if !defined(LL_PLAT_A)
+    MCNAPI SendEventChoice(::SharedTypes::v1_26_60::SendEventChoice&&);
+#endif
 
     MCNAPI ~SendEventChoice();
+
+    MCNAPI ::SharedTypes::v1_26_60::SendEventChoice& operator=(::SharedTypes::v1_26_60::SendEventChoice&&);
+
+    MCNAPI bool operator==(::SharedTypes::v1_26_60::SendEventChoice const&) const;
+    // NOLINTEND
+
+public:
+    // prevent constructor by default
+    // NOLINTBEGIN
+    SendEventChoice& operator=(SendEventChoice const&);
     // NOLINTEND
 
 public:
@@ -57,15 +62,17 @@ public:
 public:
     // constructor thunks
     // NOLINTBEGIN
-    MCNAPI void* $ctor(::SharedTypes::v1_26_60::SendEventChoice&&);
+    MCNAPI void* $constructor(::SharedTypes::v1_26_60::SendEventChoice const&);
 
-    MCNAPI void* $ctor(::SharedTypes::v1_26_60::SendEventChoice const&);
+#if !defined(LL_PLAT_A)
+    MCNAPI void* $constructor(::SharedTypes::v1_26_60::SendEventChoice&&);
+#endif
     // NOLINTEND
 
 public:
     // destructor thunk
     // NOLINTBEGIN
-    MCNAPI void $dtor();
+    MCNAPI void $destructor();
     // NOLINTEND
 };
 

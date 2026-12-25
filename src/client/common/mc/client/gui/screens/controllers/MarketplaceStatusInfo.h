@@ -6,11 +6,11 @@ struct MarketplaceStatusInfo {
 public:
     // member variables
     // NOLINTBEGIN
-    ::ll::TypedStorage<1, 1, bool> mIsEduMode;
-    ::ll::TypedStorage<1, 1, bool> mIsMarketplaceDisabled;
-    ::ll::TypedStorage<1, 1, bool> mIsOffline;
-    ::ll::TypedStorage<1, 1, bool> mIsSessionConfigInProgress;
-    ::ll::TypedStorage<1, 1, bool> mIsServicesManagerReady;
-    ::ll::TypedStorage<1, 1, bool> mIsPersonaOfflineEnabled;
+    bool mIsEduMode;
+    bool mIsMarketplaceDisabled;
+    bool mIsOffline;
+    bool mIsSessionConfigInProgress;
+    bool mIsServicesManagerReady;
+    bool mIsPersonaOfflineEnabled;
     // NOLINTEND
 };

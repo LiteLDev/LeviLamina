@@ -8,7 +8,13 @@ class IHash {
 public:
     // virtual functions
     // NOLINTBEGIN
+#if !defined(LL_PLAT_A)
     virtual ~IHash() = default;
+#endif
+
+#if defined(LL_PLAT_A)
+    virtual ~IHash();
+#endif
 
     virtual void reset() = 0;
 
@@ -17,6 +23,14 @@ public:
     virtual void final(uchar* result) = 0;
 
     virtual uint64 resultSize() const = 0;
+    // NOLINTEND
+
+public:
+    // destructor thunk
+    // NOLINTBEGIN
+#if defined(LL_PLAT_A)
+    MCNAPI void $destructor();
+#endif
     // NOLINTEND
 };
 

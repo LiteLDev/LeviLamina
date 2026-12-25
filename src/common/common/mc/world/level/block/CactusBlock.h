@@ -3,7 +3,6 @@
 #include "mc/_HeaderOutputPredefine.h"
 
 // auto generated inclusion list
-#include "mc/deps/core/utility/optional_ref.h"
 #include "mc/world/level/block/BlockType.h"
 
 // auto generated forward declare list
@@ -18,13 +17,14 @@ class IConstBlockSource;
 namespace BlockEvents { class BlockQueuedTickEvent; }
 namespace BlockEvents { class BlockRandomTickEvent; }
 struct BlockGraphicsModeChangeContext;
+template <typename T0> class optional_ref;
 // clang-format on
 
 class CactusBlock : public ::BlockType {
 public:
     // member variables
     // NOLINTBEGIN
-    ::ll::TypedStorage<1, 1, bool> mGrowCactusFlowers;
+    bool mGrowCactusFlowers;
     // NOLINTEND
 
 public:
@@ -53,14 +53,42 @@ public:
     virtual bool isValidAuxValue(int value) const /*override*/;
 
     virtual bool dealsContactDamage(::Actor const& actor, ::Block const& block, bool isPathFinding) const /*override*/;
+
+    virtual ~CactusBlock() /*override*/ = default;
     // NOLINTEND
 
 public:
     // member functions
     // NOLINTBEGIN
+#if defined(LL_PLAT_A)
+    MCNAPI CactusBlock(::std::string const& nameId, int id, bool growCactusFlowers);
+#endif
+
     MCNAPI void randomTick(::BlockEvents::BlockRandomTickEvent& eventData) const;
 
     MCNAPI void tick(::BlockEvents::BlockQueuedTickEvent& eventData) const;
+    // NOLINTEND
+
+public:
+    // special member functions without symbols
+    // NOLINTBEGIN
+#if !defined(LL_PLAT_A)
+    CactusBlock(::std::string const& nameId, int id, bool growCactusFlowers);
+#endif
+    // NOLINTEND
+
+public:
+    // prevent constructor by default
+    // NOLINTBEGIN
+    CactusBlock();
+    // NOLINTEND
+
+public:
+    // constructor thunks
+    // NOLINTBEGIN
+#if defined(LL_PLAT_A)
+    MCNAPI void* $constructor(::std::string const& nameId, int id, bool growCactusFlowers);
+#endif
     // NOLINTEND
 
 public:
@@ -87,8 +115,6 @@ public:
     MCNAPI bool $isValidAuxValue(int value) const;
 
     MCNAPI bool $dealsContactDamage(::Actor const& actor, ::Block const& block, bool isPathFinding) const;
-
-
     // NOLINTEND
 
 public:

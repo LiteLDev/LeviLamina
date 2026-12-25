@@ -15,19 +15,28 @@ namespace GeometryAtlas {
 
 class BaseTileImpl : public ::GeometryAtlas::CommandDispatcher {
 public:
-    // prevent constructor by default
-    BaseTileImpl();
-
-public:
     // member functions
     // NOLINTBEGIN
     MCNAPI BaseTileImpl(::GeometryAtlas::CommandDispatcherArgs&& args, ::GeometryAtlas::InsertTilePayload payload);
     // NOLINTEND
 
 public:
+    // special member functions without symbols
+    // NOLINTBEGIN
+    ~BaseTileImpl() = default;
+    // NOLINTEND
+
+public:
+    // prevent constructor by default
+    // NOLINTBEGIN
+    BaseTileImpl();
+    // NOLINTEND
+
+public:
     // constructor thunks
     // NOLINTBEGIN
-    MCNAPI void* $ctor(::GeometryAtlas::CommandDispatcherArgs&& args, ::GeometryAtlas::InsertTilePayload payload);
+    MCNAPI void*
+    $constructor(::GeometryAtlas::CommandDispatcherArgs&& args, ::GeometryAtlas::InsertTilePayload payload);
     // NOLINTEND
 };
 

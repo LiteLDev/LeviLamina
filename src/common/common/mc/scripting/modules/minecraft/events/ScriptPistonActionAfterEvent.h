@@ -19,19 +19,16 @@ namespace ScriptModuleMinecraft {
 struct ScriptPistonActionAfterEvent : public ::ScriptModuleMinecraft::ScriptBlockEvent {
 public:
     // ScriptPistonActionAfterEvent inner types define
+#if !defined(LL_PLAT_A)
     using QueueType = ::ScriptModuleMinecraft::ScriptPistonActionAfterEventIntermediateData;
+#endif
 
 public:
     // member variables
     // NOLINTBEGIN
-    ::ll::TypedStorage<8, 32, ::Scripting::StrongTypedObjectHandle<::ScriptModuleMinecraft::ScriptBlockPistonComponent>>
-                                   mPiston;
-    ::ll::TypedStorage<1, 1, bool> mIsExpanding;
+    ::Scripting::StrongTypedObjectHandle<::ScriptModuleMinecraft::ScriptBlockPistonComponent> mPiston;
+    bool                                                                                      mIsExpanding;
     // NOLINTEND
-
-public:
-    // prevent constructor by default
-    ScriptPistonActionAfterEvent();
 
 public:
     // member functions
@@ -43,6 +40,12 @@ public:
     // NOLINTEND
 
 public:
+    // prevent constructor by default
+    // NOLINTBEGIN
+    ScriptPistonActionAfterEvent();
+    // NOLINTEND
+
+public:
     // static functions
     // NOLINTBEGIN
     MCNAPI static ::Scripting::ClassBinding bind();
@@ -51,7 +54,7 @@ public:
 public:
     // constructor thunks
     // NOLINTBEGIN
-    MCNAPI void* $ctor(
+    MCNAPI void* $constructor(
         ::std::shared_ptr<::ScriptModuleMinecraft::ScriptPistonActionAfterEventIntermediateData> const& eventData,
         ::Scripting::WeakLifetimeScope const&                                                           scope
     );

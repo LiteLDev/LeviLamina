@@ -16,33 +16,33 @@ class ScreenSettings : public ::UIComponent, public ::IScreenSettings {
 public:
     // member variables
     // NOLINTBEGIN
-    bool                                      mNotFlushable                    : 1;
-    bool                                      mAlwaysAcceptsInput              : 1;
-    bool                                      mRenderGameBehind                : 1;
-    bool                                      mAbsorbsInput                    : 1;
-    bool                                      mIsShowingMenu                   : 1;
-    bool                                      mIsModal                         : 1;
-    bool                                      mShouldStealMouse                : 1;
-    bool                                      mDrawsLast                       : 1;
-    bool                                      mForceRenderBelow                : 1;
-    bool                                      mSendEvents                      : 1;
-    bool                                      mLowFreqRendering                : 1;
-    bool                                      mCloseOnPlayerHurt               : 1;
-    bool                                      mCustomPocketToast               : 1;
-    bool                                      mCacheScreen                     : 1;
-    bool                                      mGamepadCursor                   : 1;
-    bool                                      mGamepadCursorDeflectionMode     : 1;
-    bool                                      mLoadImmediately                 : 1;
-    bool                                      mRenderOnlyWhenTopmost           : 1;
-    bool                                      mShouldBeSkippedDuringAutomation : 1;
-    ::ll::TypedStorage<4, 4, float>           mVerticalScrollDelta;
-    ::ll::TypedStorage<4, 4, ::ui::SceneType> mSceneType;
+    bool            mNotFlushable                    : 1;
+    bool            mAlwaysAcceptsInput              : 1;
+    bool            mRenderGameBehind                : 1;
+    bool            mAbsorbsInput                    : 1;
+    bool            mIsShowingMenu                   : 1;
+    bool            mIsModal                         : 1;
+    bool            mShouldStealMouse                : 1;
+    bool            mDrawsLast                       : 1;
+    bool            mForceRenderBelow                : 1;
+    bool            mSendEvents                      : 1;
+    bool            mLowFreqRendering                : 1;
+    bool            mCloseOnPlayerHurt               : 1;
+    bool            mCustomPocketToast               : 1;
+    bool            mCacheScreen                     : 1;
+    bool            mGamepadCursor                   : 1;
+    bool            mGamepadCursorDeflectionMode     : 1;
+    bool            mLoadImmediately                 : 1;
+    bool            mRenderOnlyWhenTopmost           : 1;
+    bool            mShouldBeSkippedDuringAutomation : 1;
+    float           mVerticalScrollDelta;
+    ::ui::SceneType mSceneType;
     // NOLINTEND
 
 public:
     // virtual functions
     // NOLINTBEGIN
-    virtual ~ScreenSettings() /*override*/ = default;
+    virtual ~ScreenSettings() /*override*/;
 
     virtual ::std::unique_ptr<::UIComponent> clone(::UIControl& cloneOwner) const /*override*/;
 
@@ -89,6 +89,84 @@ public:
     virtual ::ui::SceneType getSceneType() const /*override*/;
 
     virtual bool getShouldBeSkippedDuringAutomation() const /*override*/;
+    // NOLINTEND
+
+public:
+    // member functions
+    // NOLINTBEGIN
+#if defined(LL_PLAT_A)
+    MCNAPI explicit ScreenSettings(::UIControl& owner);
+
+    MCNAPI void setAbsorbsInput(bool absorbsInput);
+
+    MCNAPI void setAlwaysAcceptsInput(bool alwaysAcceptsInput);
+
+    MCNAPI void setCacheScreen(bool cacheScreen);
+
+    MCNAPI void setCloseOnPlayerHurt(bool closeOnPlayerHurt);
+
+    MCNAPI void setCustomPocketToast(bool customPocketToast);
+
+    MCNAPI void setForceRenderBelow(bool ignoreAsTop);
+
+    MCNAPI void setGamepadCursor(bool enableCursor);
+
+    MCNAPI void setGamepadCursorDeflectionMode(bool cursorDeflectionMode);
+
+    MCNAPI void setIsModal(bool isModal);
+
+    MCNAPI void setIsShowingMenu(bool isShowingMenu);
+
+    MCNAPI void setLoadScreenImmediately(bool loadImmediately);
+
+    MCNAPI void setLowFreqRendering(bool lowFreqRendering);
+
+    MCNAPI void setRenderGameBehind(bool renderGameBehind);
+
+    MCNAPI void setRenderOnlyWhenTopmost(bool renderOnlyWhenTopmost);
+
+    MCNAPI void setScreenDrawsLast(bool drawsLast);
+
+    MCNAPI void setScreenIsNotFlushable(bool notFlushable);
+
+    MCNAPI void setShouldBeSkippedDuringAutomation(bool shouldBeSkippedDuringAutomation);
+
+    MCNAPI void setShouldSendEvents(bool sendEvents);
+
+    MCNAPI void setShouldStealMouse(bool shouldStealMouse);
+
+    MCNAPI void setVerticalScrollDelta(float delta);
+#endif
+    // NOLINTEND
+
+public:
+    // special member functions without symbols
+    // NOLINTBEGIN
+#if defined(LL_PLAT_C)
+    explicit ScreenSettings(::UIControl& owner);
+#endif
+    // NOLINTEND
+
+public:
+    // prevent constructor by default
+    // NOLINTBEGIN
+    ScreenSettings();
+    // NOLINTEND
+
+public:
+    // constructor thunks
+    // NOLINTBEGIN
+#if defined(LL_PLAT_A)
+    MCNAPI void* $constructor(::UIControl& owner);
+#endif
+    // NOLINTEND
+
+public:
+    // destructor thunk
+    // NOLINTBEGIN
+#if defined(LL_PLAT_A)
+    MCNAPI void $destructor();
+#endif
     // NOLINTEND
 
 public:
@@ -139,5 +217,15 @@ public:
     MCNAPI ::ui::SceneType $getSceneType() const;
 
     MCNAPI bool $getShouldBeSkippedDuringAutomation() const;
+    // NOLINTEND
+
+public:
+    // vftables
+    // NOLINTBEGIN
+#if defined(LL_PLAT_A)
+    MCNAPI static void** $vftable();
+
+    MCNAPI static void** $vftableForIScreenSettings();
+#endif
     // NOLINTEND
 };

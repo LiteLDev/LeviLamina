@@ -4,6 +4,6 @@
 
 enum class BlockActorVersion : short {
     Inception = 0,
-    Count     = 1,
+    _Count    = 1,
     Current   = 0,
 };

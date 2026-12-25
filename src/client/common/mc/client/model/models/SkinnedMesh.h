@@ -15,35 +15,42 @@ class ModelPart;
 class RenderController;
 class ScreenContext;
 class SortedMeshDrawList;
-struct MERSUniformData;
 namespace dragon { struct RenderMetadata; }
+struct MERSUniformData;
 // clang-format on
 
 class SkinnedMesh {
 public:
     // member variables
     // NOLINTBEGIN
-    ::ll::TypedStorage<1, 1, bool>                                   mShouldDrawThisFrame;
-    ::ll::TypedStorage<8, 24, ::std::vector<::ModelPart*>>           mSkinnedParts;
-    ::ll::TypedStorage<8, 608, ::mce::Mesh>                          mSkinnedMeshQuads;
-    ::ll::TypedStorage<8, 608, ::mce::Mesh>                          mSkinnedMeshTris;
-    ::ll::TypedStorage<8, 24, ::std::vector<::glm::mat4x4>>          mBoneMatrices;
-    ::ll::TypedStorage<8, 24, ::std::vector<::glm::mat4x4>>          mPreviousBoneMatrices;
-    ::ll::TypedStorage<4, 24, ::std::pair<::glm::vec3, ::glm::vec3>> mBounds;
-    ::ll::TypedStorage<4, 4, int>                                    mVertexCount;
-    ::ll::TypedStorage<4, 4, int>                                    mTotalVertices;
-    ::ll::TypedStorage<1, 1, bool>                                   mUseBones;
+    bool                                  mShouldDrawThisFrame;
+    ::std::vector<::ModelPart*>           mSkinnedParts;
+    ::mce::Mesh                           mSkinnedMeshQuads;
+    ::mce::Mesh                           mSkinnedMeshTris;
+    ::std::vector<::glm::mat4x4>          mBoneMatrices;
+    ::std::vector<::glm::mat4x4>          mPreviousBoneMatrices;
+    ::std::pair<::glm::vec3, ::glm::vec3> mBounds;
+    int                                   mVertexCount;
+    int                                   mTotalVertices;
+    bool                                  mUseBones;
     // NOLINTEND
 
 public:
     // member functions
     // NOLINTBEGIN
-    MCNAPI void constructMesh(::ScreenContext& screenContext);
+#if defined(LL_PLAT_A)
+    MCNAPI SkinnedMesh();
+#endif
+
+    MCNAPI ~SkinnedMesh();
 
     MCNAPI void
     constructMesh(::BaseActorRenderContext& baseActorRenderContext, ::MaterialVariants const& defaultMaterialVariants);
 
-    MCAPI void draw(
+    MCNAPI void constructMesh(::ScreenContext& screenContext);
+
+    LL_PLATVAL_SC(MCNAPI, MCAPI)
+    void draw(
         ::ScreenContext&                          screenContext,
         ::dragon::RenderMetadata const&           renderMetadata,
         ::RenderController const*                 renderController,
@@ -57,12 +64,43 @@ public:
         bool                                      isDitheringEnabled
     );
 
-    MCNAPI ~SkinnedMesh();
+#if defined(LL_PLAT_A)
+    MCNAPI ::mce::Mesh const& getMesh() const;
+#endif
+
+    MCNAPI ::SkinnedMesh& operator=(::SkinnedMesh&&);
+
+#if defined(LL_PLAT_A)
+    MCNAPI void setMesh(::mce::Mesh&& mesh);
+#endif
+    // NOLINTEND
+
+public:
+    // special member functions without symbols
+    // NOLINTBEGIN
+#if defined(LL_PLAT_C)
+    SkinnedMesh() = default;
+#endif
+    // NOLINTEND
+
+public:
+    // prevent constructor by default
+    // NOLINTBEGIN
+    SkinnedMesh& operator=(SkinnedMesh const&);
+    SkinnedMesh(SkinnedMesh const&);
+    // NOLINTEND
+
+public:
+    // constructor thunks
+    // NOLINTBEGIN
+#if defined(LL_PLAT_A)
+    MCNAPI void* $constructor();
+#endif
     // NOLINTEND
 
 public:
     // destructor thunk
     // NOLINTBEGIN
-    MCNAPI void $dtor();
+    MCNAPI void $destructor();
     // NOLINTEND
 };

@@ -3,18 +3,20 @@
 #include "mc/_HeaderOutputPredefine.h"
 
 // auto generated inclusion list
-#include "mc/deps/core/threading/Async.h"
 #include "mc/deps/core/threading/TaskGroup.h"
 #include "mc/deps/nether_net/ContextProxy.h"
 #include "mc/external/sigslot/has_slots.h"
-#include "mc/external/sigslot/single_threaded.h"
-#include "mc/platform/Result.h"
 
 // auto generated forward declare list
 // clang-format off
+class Scheduler;
+class WorkerPool;
+namespace Bedrock { template <typename T0, typename T1> class Result; }
+namespace Bedrock::Threading { template <typename T0> class Async; }
 namespace NetherNet { class HttpConnection; }
 namespace NetherNet { struct HttpRequest; }
 namespace NetherNet { struct HttpResponse; }
+namespace sigslot { class single_threaded; }
 namespace webrtc { class Socket; }
 // clang-format on
 
@@ -24,17 +26,17 @@ class HttpServer : public ::NetherNet::ContextProxy, public ::sigslot::has_slots
 public:
     // member variables
     // NOLINTBEGIN
-    ::ll::TypedStorage<2, 2, ushort>                                                         mPort;
-    ::ll::TypedStorage<8, 32, ::std::string>                                                 mBindAddress;
-    ::ll::TypedStorage<8, 8, ::std::unique_ptr<::webrtc::Socket>>                            mListenSocket;
-    ::ll::TypedStorage<8, 24, ::std::vector<::std::shared_ptr<::NetherNet::HttpConnection>>> mConnections;
-    ::ll::TypedStorage<8, 336, ::TaskGroup>                                                  mTaskGroup;
+    ushort                                                        mPort;
+    ::std::string                                                 mBindAddress;
+    ::std::unique_ptr<::webrtc::Socket>                           mListenSocket;
+    ::std::vector<::std::shared_ptr<::NetherNet::HttpConnection>> mConnections;
+    ::TaskGroup                                                   mTaskGroup;
     // NOLINTEND
 
 public:
     // virtual functions
     // NOLINTBEGIN
-    virtual ~HttpServer() /*override*/ = default;
+    virtual ~HttpServer() /*override*/;
 
     virtual ::Bedrock::Threading::Async<::Bedrock::Result<::NetherNet::HttpResponse>>
     onRequest(::NetherNet::HttpRequest request) = 0;
@@ -45,7 +47,39 @@ public:
     // NOLINTBEGIN
     MCNAPI void _onConnectionClosed(::NetherNet::HttpConnection* conn);
 
-    MCAPI void _onListenReadEvent(::webrtc::Socket*);
+    LL_PLATVAL_CA(MCAPI, MCNAPI) void _onListenReadEvent(::webrtc::Socket*);
+    // NOLINTEND
+
+public:
+    // special member functions without symbols
+    // NOLINTBEGIN
+    HttpServer(::NetherNet::ContextProxy const&, ::WorkerPool&, ::Scheduler&, ushort, ::std::string);
+
+    HttpServer(::NetherNet::HttpServer const&) = default;
+
+    ::NetherNet::HttpServer& operator=(::NetherNet::HttpServer const&) = default;
+    // NOLINTEND
+
+public:
+    // prevent constructor by default
+    // NOLINTBEGIN
+    HttpServer();
+    // NOLINTEND
+
+public:
+    // destructor thunk
+    // NOLINTBEGIN
+    MCNAPI void $destructor();
+    // NOLINTEND
+
+public:
+    // vftables
+    // NOLINTBEGIN
+#if defined(LL_PLAT_A)
+    MCNAPI static void** $vftable();
+
+    MCNAPI static void** $vftableForhas_slots();
+#endif
     // NOLINTEND
 };
 

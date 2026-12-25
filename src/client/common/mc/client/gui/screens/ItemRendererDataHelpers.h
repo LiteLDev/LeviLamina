@@ -9,9 +9,10 @@ struct ItemRendererData;
 // clang-format on
 
 namespace ItemRendererDataHelpers {
+
 // functions
 // NOLINTBEGIN
-MCAPI void setItemRendererBindings(::ItemRendererData& itemData, ::ItemStackBase const& item);
+LL_PLATVAL_SC(MCNAPI, MCAPI) void setItemRendererBindings(::ItemRendererData& itemData, ::ItemStackBase const& item);
 // NOLINTEND
 
 } // namespace ItemRendererDataHelpers

@@ -10,8 +10,38 @@ struct ContainerSplitControl {
 public:
     // member variables
     // NOLINTBEGIN
-    ::ll::TypedStorage<4, 16, ::ContainerValidationSlotData> containerSlot;
-    ::ll::TypedStorage<8, 40, ::SlotData>                    slot;
-    ::ll::TypedStorage<4, 4, int>                            addedCount;
+    ::ContainerValidationSlotData containerSlot;
+    ::SlotData                    slot;
+    int                           addedCount;
+    // NOLINTEND
+
+public:
+    // member functions
+    // NOLINTBEGIN
+#if defined(LL_PLAT_C)
+    MCNAPI ~ContainerSplitControl();
+#endif
+    // NOLINTEND
+
+public:
+    // special member functions without symbols
+    // NOLINTBEGIN
+    ContainerSplitControl(::ContainerValidationSlotData const&, int);
+
+    ContainerSplitControl(::SlotData const&, int);
+    // NOLINTEND
+
+public:
+    // prevent constructor by default
+    // NOLINTBEGIN
+    ContainerSplitControl();
+    // NOLINTEND
+
+public:
+    // destructor thunk
+    // NOLINTBEGIN
+#if defined(LL_PLAT_C)
+    MCNAPI void $destructor();
+#endif
     // NOLINTEND
 };

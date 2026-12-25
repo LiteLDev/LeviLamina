@@ -17,27 +17,65 @@ class FrameUpdateContext : public ::FrameUpdateContextBase {
 public:
     // member variables
     // NOLINTBEGIN
-    ::ll::TypedStorage<8, 8, ::mce::RenderContext&>                   mRenderContext;
-    ::ll::TypedStorage<8, 8, ::MinecraftGameplayGraphicsResources&>   mMinecraftGameplayGraphicsResources;
-    ::ll::TypedStorage<8, 16, ::std::shared_ptr<::mce::TextureGroup>> mTextureGroup;
-    ::ll::TypedStorage<8, 8, ::Tessellator&>                          mTessellator;
+    ::mce::RenderContext&                  mRenderContext;
+    ::MinecraftGameplayGraphicsResources&  mMinecraftGameplayGraphicsResources;
+    ::std::shared_ptr<::mce::TextureGroup> mTextureGroup;
+    ::Tessellator&                         mTessellator;
     // NOLINTEND
-
-public:
-    // prevent constructor by default
-    FrameUpdateContext& operator=(FrameUpdateContext const&);
-    FrameUpdateContext(FrameUpdateContext const&);
-    FrameUpdateContext();
 
 public:
     // member functions
     // NOLINTBEGIN
+#if defined(LL_PLAT_A)
+    MCNAPI FrameUpdateContext(
+        ::mce::RenderContext&                  renderContext,
+        ::MinecraftGameplayGraphicsResources&  minecraftGameplayGraphicsResources,
+        ::std::shared_ptr<::mce::TextureGroup> textureGroup,
+        ::Tessellator&                         tessellator
+    );
+#endif
+
     MCNAPI ~FrameUpdateContext();
+    // NOLINTEND
+
+public:
+    // special member functions without symbols
+    // NOLINTBEGIN
+    FrameUpdateContext(::FrameUpdateContext const&) = default;
+
+#if defined(LL_PLAT_C)
+    FrameUpdateContext(
+        ::mce::RenderContext&                  renderContext,
+        ::MinecraftGameplayGraphicsResources&  minecraftGameplayGraphicsResources,
+        ::std::shared_ptr<::mce::TextureGroup> textureGroup,
+        ::Tessellator&                         tessellator
+    );
+#endif
+    // NOLINTEND
+
+public:
+    // prevent constructor by default
+    // NOLINTBEGIN
+    FrameUpdateContext& operator=(FrameUpdateContext const&);
+    FrameUpdateContext();
+    // NOLINTEND
+
+public:
+    // constructor thunks
+    // NOLINTBEGIN
+#if defined(LL_PLAT_A)
+    MCNAPI void* $constructor(
+        ::mce::RenderContext&                  renderContext,
+        ::MinecraftGameplayGraphicsResources&  minecraftGameplayGraphicsResources,
+        ::std::shared_ptr<::mce::TextureGroup> textureGroup,
+        ::Tessellator&                         tessellator
+    );
+#endif
     // NOLINTEND
 
 public:
     // destructor thunk
     // NOLINTBEGIN
-    MCNAPI void $dtor();
+    MCNAPI void $destructor();
     // NOLINTEND
 };

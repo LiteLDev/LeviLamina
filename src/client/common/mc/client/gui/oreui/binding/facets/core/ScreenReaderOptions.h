@@ -8,17 +8,33 @@ struct ScreenReaderOptions {
 public:
     // member variables
     // NOLINTBEGIN
-    ::ll::TypedStorage<1, 1, bool>           canBeInterrupted;
-    ::ll::TypedStorage<8, 32, ::std::string> interruptibleId;
-    ::ll::TypedStorage<1, 1, bool>           isRequired;
-    ::ll::TypedStorage<1, 1, bool>           shouldPlayInBackground;
-    ::ll::TypedStorage<1, 1, bool>           shouldPlayWhenPlatformTTSEnabled;
+    bool          canBeInterrupted;
+    ::std::string interruptibleId;
+    bool          isRequired;
+    bool          shouldPlayInBackground;
+    bool          shouldPlayWhenPlatformTTSEnabled;
+    // NOLINTEND
+
+public:
+    // member functions
+    // NOLINTBEGIN
+#if defined(LL_PLAT_C)
+    MCNAPI ~ScreenReaderOptions();
+#endif
     // NOLINTEND
 
 public:
     // static variables
     // NOLINTBEGIN
     MCNAPI static ::std::add_lvalue_reference_t<char const[25]> NAME();
+    // NOLINTEND
+
+public:
+    // destructor thunk
+    // NOLINTBEGIN
+#if defined(LL_PLAT_C)
+    MCNAPI void $destructor();
+#endif
     // NOLINTEND
 };
 

@@ -11,6 +11,7 @@
 // clang-format off
 class Block;
 class BlockActor;
+class ChunkViewSource;
 namespace ClientBlockPipeline { struct BlockVolumeArea; }
 namespace ClientBlockPipeline::WorldView { struct LocalInfo; }
 // clang-format on
@@ -21,16 +22,10 @@ class SingleBlock : public ::ClientBlockPipeline::WorldView::Interface {
 public:
     // member variables
     // NOLINTBEGIN
-    ::ll::TypedStorage<8, 376, ::BlockSource> mSource;
-    ::ll::TypedStorage<4, 12, ::BlockPos>     mMinPos;
-    ::ll::TypedStorage<8, 8, ::Block const&>  mBlock;
+    ::BlockSource  mSource;
+    ::BlockPos     mMinPos;
+    ::Block const& mBlock;
     // NOLINTEND
-
-public:
-    // prevent constructor by default
-    SingleBlock& operator=(SingleBlock const&);
-    SingleBlock(SingleBlock const&);
-    SingleBlock();
 
 public:
     // virtual functions
@@ -50,6 +45,48 @@ public:
     virtual ::BlockPos getRelativeMax(::BlockPos const& worldMax) const /*override*/;
 
     virtual bool isInBounds(::BlockPos const& relativePos, ::BlockPos const& dimensions) const /*override*/;
+
+    virtual ~SingleBlock() /*override*/ = default;
+    // NOLINTEND
+
+public:
+    // member functions
+    // NOLINTBEGIN
+#if defined(LL_PLAT_A)
+    MCNAPI SingleBlock(::ChunkViewSource& viewSource, ::Block const& block, ::BlockPos minPos);
+#endif
+    // NOLINTEND
+
+public:
+    // special member functions without symbols
+    // NOLINTBEGIN
+#if defined(LL_PLAT_C)
+    SingleBlock(::ChunkViewSource& viewSource, ::Block const& block, ::BlockPos minPos);
+#endif
+    // NOLINTEND
+
+public:
+    // prevent constructor by default
+    // NOLINTBEGIN
+    SingleBlock& operator=(SingleBlock const&);
+    SingleBlock();
+    SingleBlock(SingleBlock const&);
+    // NOLINTEND
+
+public:
+    // constructor thunks
+    // NOLINTBEGIN
+#if defined(LL_PLAT_A)
+    MCNAPI void* $constructor(::ChunkViewSource& viewSource, ::Block const& block, ::BlockPos minPos);
+#endif
+    // NOLINTEND
+
+public:
+    // destructor thunk
+    // NOLINTBEGIN
+#if defined(LL_PLAT_A)
+    MCNAPI void $destructor();
+#endif
     // NOLINTEND
 
 public:

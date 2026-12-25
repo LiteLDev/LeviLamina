@@ -3,7 +3,6 @@
 #include "mc/_HeaderOutputPredefine.h"
 
 // auto generated inclusion list
-#include "mc/deps/script_core/lifetime_registry/scripting/StrongTypedObjectHandle.h"
 #include "mc/world/level/block/BlockDescriptor.h"
 
 // auto generated forward declare list
@@ -12,6 +11,7 @@ class Block;
 namespace ScriptModuleMinecraft { class ScriptBlockPermutation; }
 namespace ScriptModuleMinecraft::EventFilters { struct ScriptBlockFilterData; }
 namespace Scripting { struct InterfaceBinding; }
+namespace Scripting { template <typename T0> class StrongTypedObjectHandle; }
 // clang-format on
 
 namespace ScriptModuleMinecraft::EventFilters {
@@ -24,35 +24,44 @@ public:
 public:
     // member variables
     // NOLINTBEGIN
-    ::ll::TypedStorage<
-        8,
-        32,
-        ::std::optional<
-            ::std::vector<::Scripting::StrongTypedObjectHandle<::ScriptModuleMinecraft::ScriptBlockPermutation>>>>
-                                                                              mSpecificPermutations;
-    ::ll::TypedStorage<8, 32, ::std::optional<::std::vector<::std::string>>>  mBlockTypes;
-    ::ll::TypedStorage<8, 24, ::std::vector<::gsl::not_null<::Block const*>>> mProcessedSpecificPermutations;
-    ::ll::TypedStorage<8, 24, ::std::vector<::BlockDescriptor>>               mProcessedBlockTypes;
+    ::std::optional<
+        ::std::vector<::Scripting::StrongTypedObjectHandle<::ScriptModuleMinecraft::ScriptBlockPermutation>>>
+                                                   mSpecificPermutations;
+    ::std::optional<::std::vector<::std::string>>  mBlockTypes;
+    ::std::vector<::gsl::not_null<::Block const*>> mProcessedSpecificPermutations;
+    ::std::vector<::BlockDescriptor>               mProcessedBlockTypes;
     // NOLINTEND
-
-public:
-    // prevent constructor by default
-    ScriptBlockEventFilter();
 
 public:
     // member functions
     // NOLINTBEGIN
     MCNAPI ScriptBlockEventFilter(::ScriptModuleMinecraft::EventFilters::ScriptBlockEventFilter const&);
 
+    MCNAPI ~ScriptBlockEventFilter();
+
+#if !defined(LL_PLAT_A)
+    MCNAPI ::ScriptModuleMinecraft::EventFilters::ScriptBlockEventFilter&
+    operator=(::ScriptModuleMinecraft::EventFilters::ScriptBlockEventFilter const&);
+#endif
+
     MCNAPI ::ScriptModuleMinecraft::EventFilters::ScriptBlockEventFilter&
     operator=(::ScriptModuleMinecraft::EventFilters::ScriptBlockEventFilter&&);
 
-    MCNAPI ::ScriptModuleMinecraft::EventFilters::ScriptBlockEventFilter&
-    operator=(::ScriptModuleMinecraft::EventFilters::ScriptBlockEventFilter const&);
-
     MCNAPI void process();
 
-    MCNAPI ~ScriptBlockEventFilter();
+#if defined(LL_PLAT_A)
+    MCNAPI bool shouldAllow(::ScriptModuleMinecraft::EventFilters::ScriptBlockFilterData const& data);
+
+    MCNAPI ScriptBlockEventFilter(::ScriptModuleMinecraft::EventFilters::ScriptBlockEventFilter&&);
+#endif
+    // NOLINTEND
+
+public:
+    // prevent constructor by default
+    // NOLINTBEGIN
+#if defined(LL_PLAT_A)
+    ScriptBlockEventFilter& operator=(ScriptBlockEventFilter const&);
+#endif
     // NOLINTEND
 
 public:
@@ -64,13 +73,17 @@ public:
 public:
     // constructor thunks
     // NOLINTBEGIN
-    MCNAPI void* $ctor(::ScriptModuleMinecraft::EventFilters::ScriptBlockEventFilter const&);
+    MCNAPI void* $constructor(::ScriptModuleMinecraft::EventFilters::ScriptBlockEventFilter const&);
+
+#if defined(LL_PLAT_A)
+    MCNAPI void* $constructor(::ScriptModuleMinecraft::EventFilters::ScriptBlockEventFilter&&);
+#endif
     // NOLINTEND
 
 public:
     // destructor thunk
     // NOLINTBEGIN
-    MCNAPI void $dtor();
+    MCNAPI void $destructor();
     // NOLINTEND
 };
 

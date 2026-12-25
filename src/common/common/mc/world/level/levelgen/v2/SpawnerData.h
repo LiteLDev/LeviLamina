@@ -5,6 +5,9 @@
 // auto generated inclusion list
 #include "mc/util/WeightedRandom.h"
 #include "mc/world/actor/ActorDefinitionIdentifier.h"
+#if defined(LL_PLAT_A)
+#include "mc/world/actor/ActorType.h"
+#endif
 #include "mc/world/level/levelgen/v2/OverrideState.h"
 
 namespace br::worldgen {
@@ -22,9 +25,9 @@ public:
     public:
         // member variables
         // NOLINTBEGIN
-        ::ll::TypedStorage<2, 2, short> min;
-        ::ll::TypedStorage<2, 2, short> max;
-        ::ll::TypedStorage<1, 1, bool>  raw;
+        short min;
+        short max;
+        bool  raw;
         // NOLINTEND
     };
 
@@ -32,22 +35,62 @@ public:
     public:
         // member variables
         // NOLINTBEGIN
-        ::ll::TypedStorage<2, 2, short> surface;
-        ::ll::TypedStorage<2, 2, short> underground;
+        short surface;
+        short underground;
         // NOLINTEND
     };
 
 public:
     // member variables
     // NOLINTBEGIN
-    ::ll::TypedStorage<8, 176, ::ActorDefinitionIdentifier>                            entity;
-    ::ll::TypedStorage<2, 2, short>                                                    minCount;
-    ::ll::TypedStorage<2, 2, short>                                                    maxCount;
-    ::ll::TypedStorage<1, 1, ::br::worldgen::OverrideState>                            surface;
-    ::ll::TypedStorage<1, 1, ::br::worldgen::OverrideState>                            underground;
-    ::ll::TypedStorage<1, 1, ::br::worldgen::OverrideState>                            underwater;
-    ::ll::TypedStorage<2, 6, ::std::optional<::br::worldgen::SpawnerData::Population>> population;
-    ::ll::TypedStorage<2, 8, ::std::optional<::br::worldgen::SpawnerData::Brightness>> brightness;
+    ::ActorDefinitionIdentifier                              entity;
+    short                                                    minCount;
+    short                                                    maxCount;
+    ::br::worldgen::OverrideState                            surface;
+    ::br::worldgen::OverrideState                            underground;
+    ::br::worldgen::OverrideState                            underwater;
+    ::std::optional<::br::worldgen::SpawnerData::Population> population;
+    ::std::optional<::br::worldgen::SpawnerData::Brightness> brightness;
+    // NOLINTEND
+
+public:
+    // member functions
+    // NOLINTBEGIN
+#if defined(LL_PLAT_A)
+    MCNAPI ~SpawnerData();
+
+    MCNAPI ::br::worldgen::SpawnerData inBrightness(short minBrightness, short maxBrightness) const;
+
+    MCNAPI ::br::worldgen::SpawnerData inRawBrightness(short minBrightness, short maxBrightness) const;
+
+    MCNAPI ::br::worldgen::SpawnerData spawnsOnSurface(::br::worldgen::OverrideState state) const;
+
+    MCNAPI ::br::worldgen::SpawnerData spawnsUnderground(::br::worldgen::OverrideState state) const;
+
+    MCNAPI ::br::worldgen::SpawnerData spawnsUnderwater(::br::worldgen::OverrideState state) const;
+
+    MCNAPI ::br::worldgen::SpawnerData withPopulation(short surfacePop, short undergroundPop) const;
+#endif
+    // NOLINTEND
+
+public:
+    // special member functions without symbols
+    // NOLINTBEGIN
+    SpawnerData() = default;
+
+    SpawnerData(::ActorDefinitionIdentifier&&, short, short, short);
+
+    SpawnerData(::br::worldgen::SpawnerData const&) = default;
+
+    SpawnerData(::br::worldgen::SpawnerData&&) = default;
+
+#if !defined(LL_PLAT_A)
+    ~SpawnerData() = default;
+#endif
+
+    ::br::worldgen::SpawnerData& operator=(::br::worldgen::SpawnerData const&) = default;
+
+    ::br::worldgen::SpawnerData& operator=(::br::worldgen::SpawnerData&&) = default;
     // NOLINTEND
 
 public:
@@ -55,6 +98,22 @@ public:
     // NOLINTBEGIN
     MCNAPI static ::br::worldgen::SpawnerData
     make(::std::string_view id, short probabilityWeight, short minCount, short maxCount);
+
+#if defined(LL_PLAT_A)
+    MCNAPI static ::br::worldgen::SpawnerData
+    make(::ActorType id, short probabilityWeight, short minCount, short maxCount);
+
+    MCNAPI static ::br::worldgen::SpawnerData
+    make(::ActorDefinitionIdentifier entity, short probabilityWeight, short minCount, short maxCount);
+#endif
+    // NOLINTEND
+
+public:
+    // destructor thunk
+    // NOLINTBEGIN
+#if defined(LL_PLAT_A)
+    MCNAPI void $destructor();
+#endif
     // NOLINTEND
 };
 

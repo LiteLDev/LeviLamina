@@ -18,15 +18,9 @@ class ScriptServerSecrets {
 public:
     // member variables
     // NOLINTBEGIN
-    ::ll::UntypedStorage<8, 24>  mUnke9e6ed;
-    ::ll::UntypedStorage<8, 288> mUnk9bdcda;
+    ::ll::UntypedStorage<8, 24>                      mUnk36ea61;
+    ::ll::UntypedStorage<8, LL_PLATVAL_CA(288, 240)> mUnk7159b4;
     // NOLINTEND
-
-public:
-    // prevent constructor by default
-    ScriptServerSecrets& operator=(ScriptServerSecrets const&);
-    ScriptServerSecrets(ScriptServerSecrets const&);
-    ScriptServerSecrets();
 
 public:
     // member functions
@@ -35,6 +29,25 @@ public:
         ::Bedrock::NonOwnerPointer<::ScriptPackConfigurationManager> packConfigManager,
         ::Scripting::ContextConfig const&                            contextConfig
     );
+
+    MCNAPI ~ScriptServerSecrets();
+    // NOLINTEND
+
+public:
+    // special member functions without symbols
+    // NOLINTBEGIN
+    ScriptServerSecrets(::ScriptModuleServerAdmin::ScriptServerSecrets&&) = default;
+
+    ::ScriptModuleServerAdmin::ScriptServerSecrets&
+    operator=(::ScriptModuleServerAdmin::ScriptServerSecrets&&) = default;
+    // NOLINTEND
+
+public:
+    // prevent constructor by default
+    // NOLINTBEGIN
+    ScriptServerSecrets& operator=(ScriptServerSecrets const&);
+    ScriptServerSecrets();
+    ScriptServerSecrets(ScriptServerSecrets const&);
     // NOLINTEND
 
 public:
@@ -46,10 +59,16 @@ public:
 public:
     // constructor thunks
     // NOLINTBEGIN
-    MCNAPI void* $ctor(
+    MCNAPI void* $constructor(
         ::Bedrock::NonOwnerPointer<::ScriptPackConfigurationManager> packConfigManager,
         ::Scripting::ContextConfig const&                            contextConfig
     );
+    // NOLINTEND
+
+public:
+    // destructor thunk
+    // NOLINTBEGIN
+    MCNAPI void $destructor();
     // NOLINTEND
 };
 

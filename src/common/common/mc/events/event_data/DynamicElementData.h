@@ -8,31 +8,52 @@ struct DynamicElementData {
 public:
     // member variables
     // NOLINTBEGIN
-    ::ll::UntypedStorage<8, 32> mUnkfd879d;
-    ::ll::UntypedStorage<4, 4>  mUnk27dd3d;
-    ::ll::UntypedStorage<4, 8>  mUnkbf82fd;
-    ::ll::UntypedStorage<4, 8>  mUnkd11ceb;
+    ::ll::UntypedStorage<8, LL_PLATVAL_CA(32, 24)> mUnkad3abe;
+    ::ll::UntypedStorage<4, 4>                     mUnk15339f;
+    ::ll::UntypedStorage<4, 8>                     mUnk962a87;
+    ::ll::UntypedStorage<4, 8>                     mUnk2a2653;
     // NOLINTEND
-
-public:
-    // prevent constructor by default
-    DynamicElementData& operator=(DynamicElementData const&);
-    DynamicElementData(DynamicElementData const&);
-    DynamicElementData();
 
 public:
     // member functions
     // NOLINTBEGIN
-#ifdef LL_PLAT_C
+#if defined(LL_PLAT_C)
     MCNAPI ~DynamicElementData();
+#endif
+    // NOLINTEND
+
+public:
+    // special member functions without symbols
+    // NOLINTBEGIN
+#if defined(LL_PLAT_A)
+    DynamicElementData();
+#endif
+    // NOLINTEND
+
+public:
+    // prevent constructor by default
+    // NOLINTBEGIN
+#if defined(LL_PLAT_S)
+    DynamicElementData& operator=(DynamicElementData const&);
+    DynamicElementData();
+#endif
+
+#if defined(LL_PLAT_C)
+    DynamicElementData& operator=(DynamicElementData const&);
+    DynamicElementData();
+    DynamicElementData(DynamicElementData const&);
+#endif
+
+#if defined(LL_PLAT_A)
+    DynamicElementData& operator=(DynamicElementData const&);
 #endif
     // NOLINTEND
 
 public:
     // destructor thunk
     // NOLINTBEGIN
-#ifdef LL_PLAT_C
-    MCNAPI void $dtor();
+#if defined(LL_PLAT_C)
+    MCNAPI void $destructor();
 #endif
     // NOLINTEND
 };

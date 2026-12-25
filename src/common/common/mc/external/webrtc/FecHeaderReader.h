@@ -2,9 +2,6 @@
 
 #include "mc/_HeaderOutputPredefine.h"
 
-// auto generated inclusion list
-#include "mc/external/webrtc/ForwardErrorCorrection.h"
-
 namespace webrtc {
 
 class FecHeaderReader {
@@ -16,35 +13,43 @@ public:
     // NOLINTEND
 
 public:
-    // prevent constructor by default
-    FecHeaderReader& operator=(FecHeaderReader const&);
-    FecHeaderReader(FecHeaderReader const&);
-    FecHeaderReader();
-
-public:
     // virtual functions
     // NOLINTBEGIN
     virtual ~FecHeaderReader();
 
-    virtual bool ReadFecHeader(::webrtc::ForwardErrorCorrection::ReceivedFecPacket* fec_packet) const = 0;
+    virtual void __unk_vfn_1();
     // NOLINTEND
 
 public:
     // member functions
     // NOLINTBEGIN
     MCNAPI FecHeaderReader(uint64 max_media_packets, uint64 max_fec_packets);
+
+#if defined(LL_PLAT_A)
+    MCNAPI uint64 MaxFecPackets() const;
+
+    MCNAPI uint64 MaxMediaPackets() const;
+#endif
+    // NOLINTEND
+
+public:
+    // prevent constructor by default
+    // NOLINTBEGIN
+    FecHeaderReader& operator=(FecHeaderReader const&);
+    FecHeaderReader();
+    FecHeaderReader(FecHeaderReader const&);
     // NOLINTEND
 
 public:
     // constructor thunks
     // NOLINTBEGIN
-    MCNAPI void* $ctor(uint64 max_media_packets, uint64 max_fec_packets);
+    MCNAPI void* $constructor(uint64 max_media_packets, uint64 max_fec_packets);
     // NOLINTEND
 
 public:
     // destructor thunk
     // NOLINTBEGIN
-    MCNAPI void $dtor();
+    MCNAPI void $destructor();
     // NOLINTEND
 
 public:

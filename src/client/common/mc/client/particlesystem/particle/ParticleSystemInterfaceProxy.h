@@ -25,23 +25,19 @@ class ParticleSystemInterfaceProxy : public ::ParticleSystemInterface {
 public:
     // member variables
     // NOLINTBEGIN
-    ::ll::TypedStorage<8, 24, ::Bedrock::NonOwnerPointer<::LevelRendererPlayer const>> mLevelRendererPlayer;
-    ::ll::TypedStorage<8, 8, ::std::unique_ptr<::ParticleEngine>>                      mParticleEngine;
-    ::ll::TypedStorage<8, 8, ::std::unique_ptr<::ParticleSystemEngine>>                mParticleSystemEngine;
-    ::ll::TypedStorage<8, 16, ::Bedrock::PubSub::Subscription>                         mViewDistanceSubscription;
-    ::ll::TypedStorage<8, 16, ::Bedrock::PubSub::Subscription> mParticleViewDistanceSubscription;
-    ::ll::TypedStorage<4, 4, int>                              mViewDistance;
-    ::ll::TypedStorage<4, 4, float>                            mParticleViewDistance;
+    ::Bedrock::NonOwnerPointer<::LevelRendererPlayer const> mLevelRendererPlayer;
+    ::std::unique_ptr<::ParticleEngine>                     mParticleEngine;
+    ::std::unique_ptr<::ParticleSystemEngine>               mParticleSystemEngine;
+    ::Bedrock::PubSub::Subscription                         mViewDistanceSubscription;
+    ::Bedrock::PubSub::Subscription                         mParticleViewDistanceSubscription;
+    int                                                     mViewDistance;
+    float                                                   mParticleViewDistance;
     // NOLINTEND
-
-public:
-    // prevent constructor by default
-    ParticleSystemInterfaceProxy();
 
 public:
     // virtual functions
     // NOLINTBEGIN
-    virtual ~ParticleSystemInterfaceProxy() /*override*/ = default;
+    virtual ~ParticleSystemInterfaceProxy() /*override*/;
 
     virtual float getDistanceToCameraSqr(::Vec3 const& pos) const /*override*/;
 
@@ -76,14 +72,28 @@ public:
     // NOLINTEND
 
 public:
+    // prevent constructor by default
+    // NOLINTBEGIN
+    ParticleSystemInterfaceProxy();
+    // NOLINTEND
+
+public:
     // constructor thunks
     // NOLINTBEGIN
-    MCNAPI void* $ctor(
+    MCNAPI void* $constructor(
         ::LevelRendererPlayer const&              levelRendererPlayer,
         ::OptionRegistry&                         options,
         ::std::unique_ptr<::ParticleEngine>       particleEngine,
         ::std::unique_ptr<::ParticleSystemEngine> particleSystemEngine
     );
+    // NOLINTEND
+
+public:
+    // destructor thunk
+    // NOLINTBEGIN
+#if defined(LL_PLAT_A)
+    MCNAPI void $destructor();
+#endif
     // NOLINTEND
 
 public:
@@ -103,5 +113,13 @@ public:
         ::Vec3 const&              emitterPosition,
         ::MolangVariableMap const& molangVariables
     );
+    // NOLINTEND
+
+public:
+    // vftables
+    // NOLINTBEGIN
+#if defined(LL_PLAT_A)
+    MCNAPI static void** $vftable();
+#endif
     // NOLINTEND
 };

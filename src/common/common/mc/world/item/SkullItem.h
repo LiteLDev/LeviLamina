@@ -7,6 +7,7 @@
 #include "mc/deps/shared_types/legacy/actor/ActorLocation.h"
 #include "mc/world/item/BlockItem.h"
 #include "mc/world/item/HandSlot.h"
+#include "mc/world/item/Item.h"
 #include "mc/world/item/Rarity.h"
 #include "mc/world/level/block/BlockShape.h"
 
@@ -16,6 +17,7 @@ class Actor;
 class BlockPos;
 class BlockSource;
 class Container;
+class HashedString;
 class InteractionResult;
 class ItemStack;
 class ItemStackBase;
@@ -55,6 +57,38 @@ public:
 
     virtual bool _calculatePlacePos(::ItemStackBase const&, ::Actor const& entity, uchar& face, ::BlockPos& pos) const
         /*override*/;
+
+    virtual ~SkullItem() /*override*/ = default;
+    // NOLINTEND
+
+public:
+    // member functions
+    // NOLINTBEGIN
+#if defined(LL_PLAT_A)
+    MCNAPI SkullItem(::std::string const& name, int id, ::HashedString const& blockName);
+#endif
+    // NOLINTEND
+
+public:
+    // special member functions without symbols
+    // NOLINTBEGIN
+#if !defined(LL_PLAT_A)
+    SkullItem(::std::string const& name, int id, ::HashedString const& blockName);
+#endif
+    // NOLINTEND
+
+public:
+    // prevent constructor by default
+    // NOLINTBEGIN
+    SkullItem();
+    // NOLINTEND
+
+public:
+    // constructor thunks
+    // NOLINTBEGIN
+#if defined(LL_PLAT_A)
+    MCNAPI void* $constructor(::std::string const& name, int id, ::HashedString const& blockName);
+#endif
     // NOLINTEND
 
 public:
@@ -86,8 +120,6 @@ public:
     ) const;
 
     MCNAPI bool $_calculatePlacePos(::ItemStackBase const&, ::Actor const& entity, uchar& face, ::BlockPos& pos) const;
-
-
     // NOLINTEND
 
 public:

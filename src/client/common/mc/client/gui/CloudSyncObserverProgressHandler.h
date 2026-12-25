@@ -15,21 +15,17 @@ class CloudSyncObserverProgressHandler : public ::ProgressHandler {
 public:
     // member variables
     // NOLINTBEGIN
-    ::ll::TypedStorage<8, 64, ::std::function<bool()>>                      mIsSyncRunning;
-    ::ll::TypedStorage<8, 64, ::std::function<bool()>>                      mHasSyncFailed;
-    ::ll::TypedStorage<8, 64, ::std::function<void()>>                      mOnCancelRequested;
-    ::ll::TypedStorage<8, 8, ::std::chrono::steady_clock::time_point const> mStartTimestamp;
-    ::ll::TypedStorage<8, 32, ::std::string>                                mScreenName;
+    ::std::function<bool()>                       mIsSyncRunning;
+    ::std::function<bool()>                       mHasSyncFailed;
+    ::std::function<void()>                       mOnCancelRequested;
+    ::std::chrono::steady_clock::time_point const mStartTimestamp;
+    ::std::string                                 mScreenName;
     // NOLINTEND
-
-public:
-    // prevent constructor by default
-    CloudSyncObserverProgressHandler();
 
 public:
     // virtual functions
     // NOLINTBEGIN
-    virtual ~CloudSyncObserverProgressHandler() /*override*/ = default;
+    virtual ~CloudSyncObserverProgressHandler() /*override*/;
 
     virtual void onStart(::MinecraftScreenModel&) /*override*/;
 
@@ -60,14 +56,28 @@ public:
     // NOLINTEND
 
 public:
+    // prevent constructor by default
+    // NOLINTBEGIN
+    CloudSyncObserverProgressHandler();
+    // NOLINTEND
+
+public:
     // constructor thunks
     // NOLINTBEGIN
-    MCNAPI void* $ctor(
+    MCNAPI void* $constructor(
         ::std::function<bool()> isSyncRunning,
         ::std::function<bool()> hasSyncFailed,
         ::std::function<void()> onCancelRequested,
         ::std::string const&    screenName
     );
+    // NOLINTEND
+
+public:
+    // destructor thunk
+    // NOLINTBEGIN
+#if defined(LL_PLAT_A)
+    MCNAPI void $destructor();
+#endif
     // NOLINTEND
 
 public:
@@ -88,5 +98,13 @@ public:
     MCNAPI ::std::string $getTitleText() const;
 
     MCNAPI ::std::string $getName() const;
+    // NOLINTEND
+
+public:
+    // vftables
+    // NOLINTBEGIN
+#if defined(LL_PLAT_A)
+    MCNAPI static void** $vftable();
+#endif
     // NOLINTEND
 };

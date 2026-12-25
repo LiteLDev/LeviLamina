@@ -20,41 +20,46 @@ class CreativeItemInitializer {
 public:
     // member variables
     // NOLINTBEGIN
-    ::ll::TypedStorage<8, 16, ::ItemRegistryRef const>                                     mItemRegistry;
-    ::ll::TypedStorage<8, 24, ::Bedrock::NotNullNonOwnerPtr<::CreativeItemRegistry> const> mCreativeItemRegistry;
-    ::ll::TypedStorage<8, 16, ::std::set<short>> mServerItemsUsedInCreativeItems;
+    ::ItemRegistryRef const                                     mItemRegistry;
+    ::Bedrock::NotNullNonOwnerPtr<::CreativeItemRegistry> const mCreativeItemRegistry;
+    ::std::set<short>                                           mServerItemsUsedInCreativeItems;
     // NOLINTEND
-
-public:
-    // prevent constructor by default
-    CreativeItemInitializer();
 
 public:
     // member functions
     // NOLINTBEGIN
-    MCAPI CreativeItemInitializer(
-        ::ItemRegistryRef const&                              itemRegistry,
-        ::Bedrock::NotNullNonOwnerPtr<::CreativeItemRegistry> creativeItemRegistry
-    );
+    LL_PLATVAL_CA(MCAPI, MCNAPI) CreativeItemInitializer(::ItemRegistryRef const& itemRegistry, ::Bedrock::NotNullNonOwnerPtr<::CreativeItemRegistry> creativeItemRegistry);
 
-    MCAPI void _addCreativeItemServer(::CreativeGroupInfo& creativeGroupInfo, ::ItemInstance const& itemInstance);
+    LL_PLATVAL_CA(MCAPI, MCNAPI) ~CreativeItemInitializer();
 
-    MCAPI void _addLooseCreativeItem(::ItemInstance const& itemInstance);
+    LL_PLATVAL_CA(MCAPI, MCNAPI)
+    void _addCreativeItemServer(::CreativeGroupInfo& creativeGroupInfo, ::ItemInstance const& itemInstance);
+
+    LL_PLATVAL_CA(MCAPI, MCNAPI) void _addLooseCreativeItem(::ItemInstance const& itemInstance);
 
     MCNAPI void _addLooseCreativeItemsServer(::BaseGameVersion const& worldVersion);
 
     MCNAPI void addLooseBlocks(::std::vector<::BlockDefinition const*> const& blockDefinitions);
 
-    MCAPI void
-    initializeFromCraftingItemCatalog(::CraftingItemCatalogMergeResult const& craftingItemCatalogMergeResult);
+#if defined(LL_PLAT_A)
+    MCNAPI void addLooseCreativeItems(::BaseGameVersion const& worldVersion);
+#endif
 
-    MCAPI ~CreativeItemInitializer();
+    LL_PLATVAL_CA(MCAPI, MCNAPI)
+    void initializeFromCraftingItemCatalog(::CraftingItemCatalogMergeResult const& craftingItemCatalogMergeResult);
+    // NOLINTEND
+
+public:
+    // prevent constructor by default
+    // NOLINTBEGIN
+    CreativeItemInitializer();
     // NOLINTEND
 
 public:
     // constructor thunks
     // NOLINTBEGIN
-    MCAPI void* $ctor(
+    LL_PLATVAL_CA(MCAPI, MCNAPI)
+    void* $constructor(
         ::ItemRegistryRef const&                              itemRegistry,
         ::Bedrock::NotNullNonOwnerPtr<::CreativeItemRegistry> creativeItemRegistry
     );
@@ -63,6 +68,6 @@ public:
 public:
     // destructor thunk
     // NOLINTBEGIN
-    MCAPI void $dtor();
+    LL_PLATVAL_CA(MCAPI, MCNAPI) void $destructor();
     // NOLINTEND
 };

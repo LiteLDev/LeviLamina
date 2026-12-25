@@ -30,7 +30,5 @@ public:
     // virtual function thunks
     // NOLINTBEGIN
     MCNAPI void $onObserveeDestroyed();
-
-
     // NOLINTEND
 };

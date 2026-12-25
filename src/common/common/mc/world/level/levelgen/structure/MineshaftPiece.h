@@ -17,7 +17,7 @@ class MineshaftPiece : public ::StructurePiece {
 public:
     // member variables
     // NOLINTBEGIN
-    ::ll::TypedStorage<8, 32, ::MineshaftData> mMetadata;
+    ::MineshaftData mMetadata;
     // NOLINTEND
 
 public:
@@ -25,6 +25,11 @@ public:
     // NOLINTBEGIN
     virtual bool isInInvalidLocation(::BlockSource& region, ::BoundingBox const& chunkBB) /*override*/;
 
+#if !defined(LL_PLAT_A)
+    virtual bool canBeReplaced(::BlockSource& region, int x, int y, int z, ::BoundingBox const& chunkBB) /*override*/;
+#endif
+
+#if defined(LL_PLAT_A)
     virtual bool canBeReplaced(
         ::BlockSource&       region,
         int const            x,
@@ -32,12 +37,13 @@ public:
         int const            z,
         ::BoundingBox const& chunkBB
     ) /*override*/;
+#endif
     // NOLINTEND
 
 public:
     // member functions
     // NOLINTBEGIN
-    MCNAPI ::StructurePiece* generateAndAddPiece(
+    LL_PLATVAL_CA(MCAPI, MCNAPI)::StructurePiece* generateAndAddPiece(
         ::StructurePiece&                                   startPiece,
         ::std::vector<::std::unique_ptr<::StructurePiece>>& pieces,
         ::Random&                                           random,
@@ -50,13 +56,29 @@ public:
     // NOLINTEND
 
 public:
+    // special member functions without symbols
+    // NOLINTBEGIN
+    MineshaftPiece(int, ::MineshaftData&);
+    // NOLINTEND
+
+public:
+    // prevent constructor by default
+    // NOLINTBEGIN
+    MineshaftPiece();
+    // NOLINTEND
+
+public:
     // virtual function thunks
     // NOLINTBEGIN
     MCNAPI bool $isInInvalidLocation(::BlockSource& region, ::BoundingBox const& chunkBB);
 
+#if !defined(LL_PLAT_A)
+    MCNAPI bool $canBeReplaced(::BlockSource& region, int x, int y, int z, ::BoundingBox const& chunkBB);
+#endif
+
+#if defined(LL_PLAT_A)
     MCNAPI bool
     $canBeReplaced(::BlockSource& region, int const x, int const y, int const z, ::BoundingBox const& chunkBB);
-
-
+#endif
     // NOLINTEND
 };

@@ -9,30 +9,36 @@ struct DimensionDataPacketPayload {
 public:
     // member variables
     // NOLINTBEGIN
-    ::ll::TypedStorage<8, 16, ::DimensionDefinitionGroup> mDimensionDefinitionGroup;
+    ::DimensionDefinitionGroup mDimensionDefinitionGroup;
     // NOLINTEND
-
-public:
-    // prevent constructor by default
-    DimensionDataPacketPayload();
 
 public:
     // member functions
     // NOLINTBEGIN
     MCNAPI explicit DimensionDataPacketPayload(::DimensionDefinitionGroup&& dimensionDefinitionGroup);
 
+#if !defined(LL_PLAT_A)
     MCNAPI ~DimensionDataPacketPayload();
+#endif
+    // NOLINTEND
+
+public:
+    // special member functions without symbols
+    // NOLINTBEGIN
+    DimensionDataPacketPayload() = default;
     // NOLINTEND
 
 public:
     // constructor thunks
     // NOLINTBEGIN
-    MCNAPI void* $ctor(::DimensionDefinitionGroup&& dimensionDefinitionGroup);
+    MCNAPI void* $constructor(::DimensionDefinitionGroup&& dimensionDefinitionGroup);
     // NOLINTEND
 
 public:
     // destructor thunk
     // NOLINTBEGIN
-    MCNAPI void $dtor();
+#if !defined(LL_PLAT_A)
+    MCNAPI void $destructor();
+#endif
     // NOLINTEND
 };

@@ -8,9 +8,10 @@ class BlockDescriptor;
 // clang-format on
 
 namespace ScriptModuleMinecraft::ScriptBlockUtils {
+
 // functions
 // NOLINTBEGIN
-MCAPI ::BlockDescriptor createBlockDescriptor(
+LL_PLATVAL_CA(MCAPI, MCNAPI)::BlockDescriptor createBlockDescriptor(
     ::std::string                                                                                  blockName,
     ::std::optional<::std::unordered_map<::std::string, ::std::variant<int, ::std::string, bool>>> properties
 );

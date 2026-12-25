@@ -2,7 +2,7 @@
 
 #include "mc/_HeaderOutputPredefine.h"
 
-class Signal {
+class Signal : public ::ll::IndirectReturn<Signal> {
 public:
     // member variables
     // NOLINTBEGIN
@@ -11,7 +11,10 @@ public:
 
 public:
     // prevent constructor by default
+    // NOLINTBEGIN
+#if !defined(LL_PLAT_A)
     Signal& operator=(Signal const&);
-    Signal(Signal const&);
     Signal();
+#endif
+    // NOLINTEND
 };

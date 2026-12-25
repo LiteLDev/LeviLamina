@@ -3,7 +3,6 @@
 #include "mc/_HeaderOutputPredefine.h"
 
 // auto generated inclusion list
-#include "mc/deps/core/container/DenseEnumMap.h"
 #include "mc/deps/core/math/Color.h"
 #include "mc/deps/core/string/HashedString.h"
 #include "mc/deps/shared_types/legacy/LevelSoundEvent.h"
@@ -20,7 +19,11 @@ class AttributeModifier;
 class BaseAttributeMap;
 class BaseGameVersion;
 class Experiments;
+#if defined(LL_PLAT_A)
+class InstantaneousAttributeBuff;
+#endif
 class TemporalAttributeBuff;
+namespace Bedrock { template <typename T0, typename T1, T0 T2> class DenseEnumMap; }
 struct EffectDuration;
 // clang-format on
 
@@ -32,61 +35,70 @@ public:
     // clang-format on
 
     // MobEffect inner types define
+#if !defined(LL_PLAT_A)
+    using AttributeBuffPair = ::std::pair<::Attribute const*, ::std::shared_ptr<::AttributeBuff>>;
+
+    using AttributeModPair = ::std::pair<::Attribute const*, ::std::shared_ptr<::AttributeModifier>>;
+#endif
+
     struct FactorCalculationData {
     public:
         // member variables
         // NOLINTBEGIN
-        ::ll::TypedStorage<4, 4, int>   mPaddingDuration;
-        ::ll::TypedStorage<4, 4, float> mFactorStart;
-        ::ll::TypedStorage<4, 4, float> mFactorTarget;
-        ::ll::TypedStorage<4, 4, float> mFactorCurrent;
-        ::ll::TypedStorage<8, 64, ::std::function<void(::MobEffect::FactorCalculationData&, ::EffectDuration)>>
-                                        mUpdateFn;
-        ::ll::TypedStorage<4, 4, int>   mTicksActive;
-        ::ll::TypedStorage<4, 4, float> mFactorPreviousFrame;
-        ::ll::TypedStorage<1, 1, bool>  mHadEffectLastTick;
-        ::ll::TypedStorage<1, 1, bool>  mHadApplied;
+        int                                                                          mPaddingDuration;
+        float                                                                        mFactorStart;
+        float                                                                        mFactorTarget;
+        float                                                                        mFactorCurrent;
+        ::std::function<void(::MobEffect::FactorCalculationData&, ::EffectDuration)> mUpdateFn;
+        int                                                                          mTicksActive;
+        float                                                                        mFactorPreviousFrame;
+        bool                                                                         mHadEffectLastTick;
+        bool                                                                         mHadApplied;
+        // NOLINTEND
+
+    public:
+        // member functions
+        // NOLINTBEGIN
+#if defined(LL_PLAT_A)
+        MCNAPI float getFactor(float a) const;
+#endif
+        // NOLINTEND
+
+    public:
+        // special member functions without symbols
+        // NOLINTBEGIN
+        FactorCalculationData() = default;
         // NOLINTEND
     };
-
-    using AttributeBuffPair = ::std::pair<::Attribute const*, ::std::shared_ptr<::AttributeBuff>>;
-
-    using AttributeModPair = ::std::pair<::Attribute const*, ::std::shared_ptr<::AttributeModifier>>;
 
 public:
     // member variables
     // NOLINTBEGIN
-    ::ll::TypedStorage<4, 4, uint const>                                              mId;
-    ::ll::TypedStorage<1, 1, bool>                                                    mIsHarmful;
-    ::ll::TypedStorage<4, 16, ::mce::Color>                                           mColor;
-    ::ll::TypedStorage<8, 48, ::HashedString>                                         mParticleEffectId;
-    ::ll::TypedStorage<8, 48, ::HashedString>                                         mParticleEffectAmbientId;
-    ::ll::TypedStorage<8, 32, ::std::string>                                          mDescriptionId;
-    ::ll::TypedStorage<4, 4, int>                                                     mIcon;
-    ::ll::TypedStorage<4, 4, float>                                                   mDurationModifier;
-    ::ll::TypedStorage<1, 1, bool>                                                    mIsDisabled;
-    ::ll::TypedStorage<8, 32, ::std::string>                                          mResourceName;
-    ::ll::TypedStorage<8, 32, ::std::string>                                          mIconName;
-    ::ll::TypedStorage<1, 1, bool>                                                    mEffectVisible;
-    ::ll::TypedStorage<4, 8, ::std::optional<::SharedTypes::Legacy::LevelSoundEvent>> mOnApplySound;
-    ::ll::TypedStorage<8, 48, ::HashedString>                                         mComponentName;
-    ::ll::TypedStorage<8, 16, ::std::shared_ptr<::Amplifier>>                         mValueAmplifier;
-    ::ll::TypedStorage<8, 16, ::std::shared_ptr<::Amplifier>>                         mDurationAmplifier;
-    ::ll::TypedStorage<8, 24, ::std::vector<::std::pair<::Attribute const*, ::std::shared_ptr<::AttributeBuff>>>>
-        mAttributeBuffs;
-    ::ll::TypedStorage<8, 24, ::std::vector<::std::pair<::Attribute const*, ::std::shared_ptr<::AttributeModifier>>>>
-                                                                  mAttributeModifiers;
-    ::ll::TypedStorage<8, 96, ::MobEffect::FactorCalculationData> mFactorCalculationData;
+    uint const                                                                             mId;
+    bool                                                                                   mIsHarmful;
+    ::mce::Color                                                                           mColor;
+    ::HashedString                                                                         mParticleEffectId;
+    ::HashedString                                                                         mParticleEffectAmbientId;
+    ::std::string                                                                          mDescriptionId;
+    int                                                                                    mIcon;
+    float                                                                                  mDurationModifier;
+    bool                                                                                   mIsDisabled;
+    ::std::string                                                                          mResourceName;
+    ::std::string                                                                          mIconName;
+    bool                                                                                   mEffectVisible;
+    ::std::optional<::SharedTypes::Legacy::LevelSoundEvent>                                mOnApplySound;
+    ::HashedString                                                                         mComponentName;
+    ::std::shared_ptr<::Amplifier>                                                         mValueAmplifier;
+    ::std::shared_ptr<::Amplifier>                                                         mDurationAmplifier;
+    ::std::vector<::std::pair<::Attribute const*, ::std::shared_ptr<::AttributeBuff>>>     mAttributeBuffs;
+    ::std::vector<::std::pair<::Attribute const*, ::std::shared_ptr<::AttributeModifier>>> mAttributeModifiers;
+    ::MobEffect::FactorCalculationData                                                     mFactorCalculationData;
     // NOLINTEND
-
-public:
-    // prevent constructor by default
-    MobEffect();
 
 public:
     // virtual functions
     // NOLINTBEGIN
-    virtual ~MobEffect() = default;
+    virtual ~MobEffect();
 
     virtual void applyEffects(::Actor& target, ::EffectDuration durationTicks, int amplification) const;
 
@@ -120,14 +132,21 @@ public:
         bool                 drawParticles
     );
 
+#if defined(LL_PLAT_A)
+    MCNAPI ::InstantaneousAttributeBuff
+    _createInstantBuff(::AttributeBuff const& baseBuff, int amplification, float scale) const;
+#endif
+
     MCNAPI ::TemporalAttributeBuff
     _createTemporalBuff(::AttributeBuff const& baseBuff, ::EffectDuration duration, int amplification) const;
 
+#if !defined(LL_PLAT_A)
     MCNAPI void _setParticleEffectIds(char const* particleEffectId, char const* particleEffectAmbientId);
 
     MCNAPI void addAttributeBuff(::Attribute const& attribute, ::std::shared_ptr<::AttributeBuff> buff);
 
     MCNAPI void addAttributeModifier(::Attribute const& attribute, ::std::shared_ptr<::AttributeModifier> modifier);
+#endif
 
     MCNAPI void applyModsAndBuffs(
         ::BaseAttributeMap& attributeMapToRemoveFrom,
@@ -135,21 +154,64 @@ public:
         int                 amplification
     ) const;
 
+#if defined(LL_PLAT_A)
+    MCNAPI ::mce::Color const& getColor() const;
+
+    MCNAPI ::std::string const& getDescriptionId() const;
+
+    MCNAPI float getDurationModifier() const;
+
+    MCNAPI ::std::string const& getIconName() const;
+
+    MCNAPI uint getId() const;
+
+    MCNAPI ::HashedString const& getParticleEffect(bool isAmbient) const;
+
+    MCNAPI ::std::string const& getResourceName() const;
+
+    MCNAPI bool hasIcon() const;
+
+    MCNAPI bool isHarmful() const;
+
+    MCNAPI bool isVisible() const;
+#endif
+
     MCNAPI void updateModsAndBuffs(
         ::BaseAttributeMap& attributeMapToRemoveFrom,
         ::EffectDuration    durationTicks,
         int                 amplification
     ) const;
+
+#if defined(LL_PLAT_A)
+    MCNAPI ::std::vector<::std::pair<::Attribute const*, ::std::shared_ptr<::AttributeModifier>>> const&
+    viewAttributeModifiers() const;
+#endif
+    // NOLINTEND
+
+public:
+    // prevent constructor by default
+    // NOLINTBEGIN
+    MobEffect();
     // NOLINTEND
 
 public:
     // static functions
     // NOLINTBEGIN
-    MCAPI static ::MobEffect const* getByName(::std::string const& name);
+#if defined(LL_PLAT_A)
+    MCNAPI static ::MobEffect const* getById(::MobEffectIds effectId);
 
-    MCAPI static ::std::string getNameById(uint effectId);
+    MCNAPI static ::MobEffect const* getById(uint effectId);
+#endif
+
+    LL_PLATVAL_CA(MCAPI, MCNAPI) static ::MobEffect const* getByName(::std::string const& name);
+
+    LL_PLATVAL_CA(MCAPI, MCNAPI) static ::std::string getNameById(uint effectId);
 
     MCNAPI static void initEffects(::BaseGameVersion const& baseGameVersion, ::Experiments const& experiments);
+
+#if defined(LL_PLAT_A)
+    MCNAPI static void shutdownEffects();
+#endif
     // NOLINTEND
 
 public:
@@ -157,13 +219,14 @@ public:
     // NOLINTBEGIN
     MCNAPI static ::mce::Color const& DEFAULT_COLOR();
 
-    MCAPI static ::Bedrock::DenseEnumMap<::MobEffectIds, ::std::unique_ptr<::MobEffect>, 39>& mMobEffects();
+    LL_PLATVAL_CA(MCAPI, MCNAPI)
+    static ::Bedrock::DenseEnumMap<::MobEffectIds, ::std::unique_ptr<::MobEffect>, (::MobEffectIds)39>& mMobEffects();
     // NOLINTEND
 
 public:
     // constructor thunks
     // NOLINTBEGIN
-    MCNAPI void* $ctor(
+    MCNAPI void* $constructor(
         uint                 id,
         ::std::string const& resourceName,
         ::std::string const& locName,
@@ -173,6 +236,12 @@ public:
         ::std::string const& iconName,
         bool                 drawParticles
     );
+    // NOLINTEND
+
+public:
+    // destructor thunk
+    // NOLINTBEGIN
+    MCNAPI void $destructor();
     // NOLINTEND
 
 public:
@@ -188,13 +257,25 @@ public:
 
     MCNAPI void $onActorHurt(::Actor& target, int amplifier, ::ActorDamageSource const& source, float damage) const;
 
-    MCAPI void
-    $applyInstantaneousEffect(::Actor* source, ::Actor* owner, ::Actor* target, int amplification, float scale) const;
+    LL_PLATVAL_CA(MCAPI, MCNAPI)
+    void $applyInstantaneousEffect(
+        ::Actor* source,
+        ::Actor* owner,
+        ::Actor* target,
+        int      amplification,
+        float    scale
+    ) const;
 
     MCNAPI bool $isInstantaneous() const;
 
     MCNAPI float $getAttributeModifierValue(int amplifier, ::AttributeModifier const& modifier) const;
+    // NOLINTEND
 
-
+public:
+    // vftables
+    // NOLINTBEGIN
+#if defined(LL_PLAT_A)
+    MCNAPI static void** $vftable();
+#endif
     // NOLINTEND
 };

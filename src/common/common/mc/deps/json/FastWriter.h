@@ -16,8 +16,8 @@ class FastWriter : public ::Json::Writer {
 public:
     // member variables
     // NOLINTBEGIN
-    ::ll::TypedStorage<8, 32, ::std::string> document_;
-    ::ll::TypedStorage<1, 1, bool>           yamlCompatiblityEnabled_;
+    ::std::string document_;
+    bool          yamlCompatiblityEnabled_;
     // NOLINTEND
 
 public:
@@ -31,7 +31,11 @@ public:
 public:
     // member functions
     // NOLINTBEGIN
-    MCAPI FastWriter();
+    LL_PLATVAL_CA(MCAPI, MCNAPI) FastWriter();
+
+#if defined(LL_PLAT_A)
+    MCNAPI void enableYAMLCompatibility();
+#endif
 
     MCNAPI void writeValue(::Json::Value const& value);
     // NOLINTEND
@@ -39,21 +43,19 @@ public:
 public:
     // constructor thunks
     // NOLINTBEGIN
-    MCAPI void* $ctor();
+    LL_PLATVAL_CA(MCAPI, MCNAPI) void* $constructor();
     // NOLINTEND
 
 public:
     // destructor thunk
     // NOLINTBEGIN
-    MCAPI void $dtor();
+    LL_PLATVAL_CA(MCAPI, MCNAPI) void $destructor();
     // NOLINTEND
 
 public:
     // virtual function thunks
     // NOLINTBEGIN
-    MCAPI ::std::string $write(::Json::Value const& root);
-
-
+    LL_PLATVAL_CA(MCAPI, MCNAPI)::std::string $write(::Json::Value const& root);
     // NOLINTEND
 
 public:

@@ -8,9 +8,9 @@ struct CameraShakeSupportComponent {
 public:
     // member variables
     // NOLINTBEGIN
-    ::ll::TypedStorage<4, 4, float> mFrequency;
-    ::ll::TypedStorage<4, 4, float> mAmplitude;
-    ::ll::TypedStorage<4, 4, float> mNoiseMultiplier;
+    float mFrequency;
+    float mAmplitude;
+    float mNoiseMultiplier;
     // NOLINTEND
 };
 

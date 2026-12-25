@@ -15,16 +15,10 @@ class ServerLevelStatCollectors {
 public:
     // member variables
     // NOLINTBEGIN
-    ::ll::UntypedStorage<8, 24>  mUnkfe1225;
-    ::ll::UntypedStorage<8, 432> mUnkd18e0a;
-    ::ll::UntypedStorage<8, 432> mUnk64561d;
+    ::ll::UntypedStorage<8, 24>                                         mUnk1e56a9;
+    ::ll::UntypedStorage<LL_PLATVAL_CA(8, 16), LL_PLATVAL_CA(432, 368)> mUnk8166c3;
+    ::ll::UntypedStorage<LL_PLATVAL_CA(8, 16), LL_PLATVAL_CA(432, 368)> mUnk15e28d;
     // NOLINTEND
-
-public:
-    // prevent constructor by default
-    ServerLevelStatCollectors& operator=(ServerLevelStatCollectors const&);
-    ServerLevelStatCollectors(ServerLevelStatCollectors const&);
-    ServerLevelStatCollectors();
 
 public:
     // member functions
@@ -39,5 +33,18 @@ public:
         uint64,
         uint64
     );
+    // NOLINTEND
+
+public:
+    // special member functions without symbols
+    // NOLINTBEGIN
+    explicit ServerLevelStatCollectors(::Bedrock::NotNullNonOwnerPtr<::ServerLevel>);
+    // NOLINTEND
+
+public:
+    // prevent constructor by default
+    // NOLINTBEGIN
+    ServerLevelStatCollectors& operator=(ServerLevelStatCollectors const&);
+    ServerLevelStatCollectors();
     // NOLINTEND
 };

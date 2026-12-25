@@ -14,7 +14,58 @@ class ConstCompositeSceneStackView {
 public:
     // member variables
     // NOLINTBEGIN
-    ::ll::TypedStorage<8, 24, ::Bedrock::NotNullNonOwnerPtr<::ISceneStack const> const> mMainStack;
-    ::ll::TypedStorage<8, 24, ::Bedrock::NotNullNonOwnerPtr<::ISceneStack const> const> mClientInstanceStack;
+    ::Bedrock::NotNullNonOwnerPtr<::ISceneStack const> const mMainStack;
+    ::Bedrock::NotNullNonOwnerPtr<::ISceneStack const> const mClientInstanceStack;
+    // NOLINTEND
+
+public:
+    // member functions
+    // NOLINTBEGIN
+#if defined(LL_PLAT_A)
+    MCNAPI ConstCompositeSceneStackView(
+        ::Bedrock::NotNullNonOwnerPtr<::ISceneStack const> const& mainStack,
+        ::Bedrock::NotNullNonOwnerPtr<::ISceneStack const> const& clientInstanceStack
+    );
+#endif
+
+    MCNAPI ~ConstCompositeSceneStackView();
+
+#if defined(LL_PLAT_A)
+    MCNAPI ::std::string getTopScreenName() const;
+#endif
+    // NOLINTEND
+
+public:
+    // special member functions without symbols
+    // NOLINTBEGIN
+#if defined(LL_PLAT_C)
+    ConstCompositeSceneStackView(
+        ::Bedrock::NotNullNonOwnerPtr<::ISceneStack const> const& mainStack,
+        ::Bedrock::NotNullNonOwnerPtr<::ISceneStack const> const& clientInstanceStack
+    );
+#endif
+    // NOLINTEND
+
+public:
+    // prevent constructor by default
+    // NOLINTBEGIN
+    ConstCompositeSceneStackView();
+    // NOLINTEND
+
+public:
+    // constructor thunks
+    // NOLINTBEGIN
+#if defined(LL_PLAT_A)
+    MCNAPI void* $constructor(
+        ::Bedrock::NotNullNonOwnerPtr<::ISceneStack const> const& mainStack,
+        ::Bedrock::NotNullNonOwnerPtr<::ISceneStack const> const& clientInstanceStack
+    );
+#endif
+    // NOLINTEND
+
+public:
+    // destructor thunk
+    // NOLINTBEGIN
+    MCNAPI void $destructor();
     // NOLINTEND
 };

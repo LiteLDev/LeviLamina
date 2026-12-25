@@ -12,28 +12,41 @@ struct Member : public ::cereal::SchemaDescription {
 public:
     // member variables
     // NOLINTBEGIN
-    ::ll::TypedStorage<1, 1, bool>                                     mRequired;
-    ::ll::TypedStorage<1, 1, bool>                                     mDeprecated;
-    ::ll::TypedStorage<1, 1, bool>                                     mPatternMember;
-    ::ll::TypedStorage<8, 80, ::std::optional<::cereal::DynamicValue>> mDefaultValue;
-    ::ll::TypedStorage<8, 80, ::std::optional<::cereal::DynamicValue>> mConstValue;
+    bool                                    mRequired;
+    bool                                    mDeprecated;
+    bool                                    mPatternMember;
+    ::std::optional<::cereal::DynamicValue> mDefaultValue;
+    ::std::optional<::cereal::DynamicValue> mConstValue;
     // NOLINTEND
-
-public:
-    // prevent constructor by default
-    Member& operator=(Member const&);
-    Member();
 
 public:
     // member functions
     // NOLINTBEGIN
     MCNAPI Member(::cereal::internal::Member const&);
+
+    MCNAPI Member(::cereal::internal::Member&&);
+
+    MCNAPI ~Member();
+    // NOLINTEND
+
+public:
+    // prevent constructor by default
+    // NOLINTBEGIN
+    Member& operator=(Member const&);
     // NOLINTEND
 
 public:
     // constructor thunks
     // NOLINTBEGIN
-    MCNAPI void* $ctor(::cereal::internal::Member const&);
+    MCNAPI void* $constructor(::cereal::internal::Member const&);
+
+    MCNAPI void* $constructor(::cereal::internal::Member&&);
+    // NOLINTEND
+
+public:
+    // destructor thunk
+    // NOLINTBEGIN
+    MCNAPI void $destructor();
     // NOLINTEND
 };
 

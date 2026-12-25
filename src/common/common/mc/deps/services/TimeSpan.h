@@ -13,14 +13,8 @@ struct TimeSpan {
 public:
     // member variables
     // NOLINTBEGIN
-    ::ll::UntypedStorage<8, 8> mUnk818229;
+    ::ll::UntypedStorage<8, 8> mUnk13747f;
     // NOLINTEND
-
-public:
-    // prevent constructor by default
-    TimeSpan& operator=(TimeSpan const&);
-    TimeSpan(TimeSpan const&);
-    TimeSpan();
 
 public:
     // static functions

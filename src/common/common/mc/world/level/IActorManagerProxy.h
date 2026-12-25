@@ -3,12 +3,12 @@
 #include "mc/_HeaderOutputPredefine.h"
 
 // auto generated inclusion list
-#include "mc/platform/Result.h"
 #include "mc/world/level/ActorValidationError.h"
 
 // auto generated forward declare list
 // clang-format off
 class Actor;
+namespace Bedrock { template <typename T0, typename T1> class Result; }
 // clang-format on
 
 class IActorManagerProxy {

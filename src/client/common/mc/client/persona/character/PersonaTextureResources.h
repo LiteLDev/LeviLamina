@@ -6,16 +6,30 @@ struct PersonaTextureResources {
 public:
     // member variables
     // NOLINTBEGIN
-    ::ll::UntypedStorage<8, 24>  mUnk3ee7df;
-    ::ll::UntypedStorage<8, 64>  mUnkdbb7f6;
-    ::ll::UntypedStorage<8, 248> mUnk61a86e;
-    ::ll::UntypedStorage<8, 248> mUnk3e7b1d;
-    ::ll::UntypedStorage<8, 248> mUnk7b30c3;
+    ::ll::UntypedStorage<8, 24>                      mUnk745d6e;
+    ::ll::UntypedStorage<8, LL_PLATVAL_SC(40, 64)>   mUnkc724f9;
+    ::ll::UntypedStorage<8, LL_PLATVAL_SC(224, 248)> mUnk8d9d81;
+    ::ll::UntypedStorage<8, LL_PLATVAL_SC(224, 248)> mUnk817602;
+    ::ll::UntypedStorage<8, LL_PLATVAL_SC(224, 248)> mUnka688ba;
+    // NOLINTEND
+
+public:
+    // member functions
+    // NOLINTBEGIN
+    MCNAPI ~PersonaTextureResources();
     // NOLINTEND
 
 public:
     // prevent constructor by default
+    // NOLINTBEGIN
     PersonaTextureResources& operator=(PersonaTextureResources const&);
-    PersonaTextureResources(PersonaTextureResources const&);
     PersonaTextureResources();
+    PersonaTextureResources(PersonaTextureResources const&);
+    // NOLINTEND
+
+public:
+    // destructor thunk
+    // NOLINTBEGIN
+    MCNAPI void $destructor();
+    // NOLINTEND
 };

@@ -20,34 +20,42 @@ struct TakeBlockGoalDefinition : public ::SharedTypes::BaseGoalDefinition {
 public:
     // member variables
     // NOLINTBEGIN
-    ::ll::TypedStorage<8, 24, ::std::vector<::SharedTypes::Legacy::BlockDescriptor>> mValidBlocks;
-    ::ll::TypedStorage<8, 232, ::SharedTypes::v1_21_20::FilterGroupData>             mCanTake;
-    ::ll::TypedStorage<8, 272, ::SharedTypes::v1_21_120::ActorDefinitionTrigger>     mOnTake;
-    ::ll::TypedStorage<4, 8, ::SharedTypes::IntRange>                                mXZRange;
-    ::ll::TypedStorage<4, 8, ::SharedTypes::IntRange>                                mYRange;
-    ::ll::TypedStorage<4, 4, float>                                                  mChance;
-    ::ll::TypedStorage<1, 1, bool>                                                   mAffectedByGriefingRule;
-    ::ll::TypedStorage<1, 1, bool>                                                   mRequiresLineOfSight;
+    ::std::vector<::SharedTypes::Legacy::BlockDescriptor> mValidBlocks;
+    ::SharedTypes::v1_21_20::FilterGroupData              mCanTake;
+    ::SharedTypes::v1_21_120::ActorDefinitionTrigger      mOnTake;
+    ::SharedTypes::IntRange                               mXZRange;
+    ::SharedTypes::IntRange                               mYRange;
+    float                                                 mChance;
+    bool                                                  mAffectedByGriefingRule;
+    bool                                                  mRequiresLineOfSight;
     // NOLINTEND
-
-public:
-    // prevent constructor by default
-    TakeBlockGoalDefinition& operator=(TakeBlockGoalDefinition const&);
-    TakeBlockGoalDefinition();
 
 public:
     // member functions
     // NOLINTBEGIN
+    MCNAPI TakeBlockGoalDefinition(::SharedTypes::v1_26_30::TakeBlockGoalDefinition const&);
+
     MCNAPI TakeBlockGoalDefinition(::SharedTypes::v1_26_30::TakeBlockGoalDefinition&&);
 
-    MCNAPI TakeBlockGoalDefinition(::SharedTypes::v1_26_30::TakeBlockGoalDefinition const&);
+    MCNAPI ~TakeBlockGoalDefinition();
 
     MCNAPI ::SharedTypes::v1_26_30::TakeBlockGoalDefinition&
     operator=(::SharedTypes::v1_26_30::TakeBlockGoalDefinition&&);
 
     MCNAPI bool operator==(::SharedTypes::v1_26_30::TakeBlockGoalDefinition const&) const;
 
-    MCNAPI ~TakeBlockGoalDefinition();
+#if defined(LL_PLAT_A)
+    MCNAPI ::SharedTypes::v1_26_30::TakeBlockGoalDefinition&
+    operator=(::SharedTypes::v1_26_30::TakeBlockGoalDefinition const&);
+#endif
+    // NOLINTEND
+
+public:
+    // prevent constructor by default
+    // NOLINTBEGIN
+#if !defined(LL_PLAT_A)
+    TakeBlockGoalDefinition& operator=(TakeBlockGoalDefinition const&);
+#endif
     // NOLINTEND
 
 public:
@@ -59,21 +67,29 @@ public:
 public:
     // static variables
     // NOLINTBEGIN
-    MCNAPI static ::std::string_view const& NAME();
+#if defined(LL_PLAT_A)
+    MCNAPI static bool const& DEFAULT_AFFECTED_BY_GRIEFING_RULE();
+
+    MCNAPI static bool const& DEFAULT_REQUIRES_LINE_OF_SIGHT();
+#endif
+
+#if !defined(LL_PLAT_A)
+    MCAPI static ::std::string_view const& NAME();
+#endif
     // NOLINTEND
 
 public:
     // constructor thunks
     // NOLINTBEGIN
-    MCNAPI void* $ctor(::SharedTypes::v1_26_30::TakeBlockGoalDefinition&&);
+    MCNAPI void* $constructor(::SharedTypes::v1_26_30::TakeBlockGoalDefinition const&);
 
-    MCNAPI void* $ctor(::SharedTypes::v1_26_30::TakeBlockGoalDefinition const&);
+    MCNAPI void* $constructor(::SharedTypes::v1_26_30::TakeBlockGoalDefinition&&);
     // NOLINTEND
 
 public:
     // destructor thunk
     // NOLINTBEGIN
-    MCNAPI void $dtor();
+    MCNAPI void $destructor();
     // NOLINTEND
 };
 

@@ -23,19 +23,14 @@ class ActorDimensionTransferer : public ::IActorDimensionTransferer {
 public:
     // member variables
     // NOLINTBEGIN
-    ::ll::TypedStorage<8, 8, ::gsl::not_null<::std::unique_ptr<::IActorDimensionTransferProxy>>>
-                                                                                   mActorDimensionTransferProxy;
-    ::ll::TypedStorage<8, 24, ::Bedrock::NotNullNonOwnerPtr<::ActorManager> const> mActorManager;
+    ::gsl::not_null<::std::unique_ptr<::IActorDimensionTransferProxy>> mActorDimensionTransferProxy;
+    ::Bedrock::NotNullNonOwnerPtr<::ActorManager> const                mActorManager;
     // NOLINTEND
-
-public:
-    // prevent constructor by default
-    ActorDimensionTransferer();
 
 public:
     // virtual functions
     // NOLINTBEGIN
-    virtual ~ActorDimensionTransferer() /*override*/ = default;
+    virtual ~ActorDimensionTransferer() /*override*/;
 
     virtual void setupActorForTransfer(::Actor& actor) /*override*/;
 
@@ -59,12 +54,26 @@ public:
     // NOLINTEND
 
 public:
+    // prevent constructor by default
+    // NOLINTBEGIN
+    ActorDimensionTransferer();
+    // NOLINTEND
+
+public:
     // constructor thunks
     // NOLINTBEGIN
-    MCNAPI void* $ctor(
+    MCNAPI void* $constructor(
         ::std::unique_ptr<::IActorDimensionTransferProxy> actorDimensionTransferProxy,
         ::Bedrock::NotNullNonOwnerPtr<::ActorManager>     actorManager
     );
+    // NOLINTEND
+
+public:
+    // destructor thunk
+    // NOLINTBEGIN
+#if defined(LL_PLAT_A)
+    MCNAPI void $destructor();
+#endif
     // NOLINTEND
 
 public:
@@ -80,8 +89,6 @@ public:
     );
 
     MCNAPI void $transferActor(::Actor& actor, ::Dimension& toDimension, ::Vec3 const& targetPosition);
-
-
     // NOLINTEND
 
 public:

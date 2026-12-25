@@ -7,23 +7,17 @@
 
 namespace Bedrock {
 
-class PlatformBootstrap_Win32 : public ::Bedrock::PlatformBootstrap {
+class PlatformBootstrap_Win32 {
 public:
     // member variables
     // NOLINTBEGIN
-    ::ll::UntypedStorage<1, 1024> mUnkf4f4cd;
+    ::ll::UntypedStorage<8, 1024> mUnkf4f4cd;
     ::ll::UntypedStorage<1, 1024> mUnk13fc0c;
     ::ll::UntypedStorage<1, 1024> mUnka54ae3;
     ::ll::UntypedStorage<8, 8>    mUnk82acd3;
     ::ll::UntypedStorage<8, 8>    mUnk3b1aee;
     ::ll::UntypedStorage<8, 8>    mUnk60faae;
     // NOLINTEND
-
-public:
-    // prevent constructor by default
-    PlatformBootstrap_Win32& operator=(PlatformBootstrap_Win32 const&);
-    PlatformBootstrap_Win32(PlatformBootstrap_Win32 const&);
-    PlatformBootstrap_Win32();
 
 public:
     // virtual functions
@@ -69,6 +63,16 @@ public:
 
     virtual ::Bedrock::PlatformBootstrap::CreateDirectoryResult
     rawCreateDirectory(char const* path, char* errorBuffer, uint64 errorBufferSize) /*override*/;
+
+    virtual ~PlatformBootstrap_Win32() /*override*/ = default;
+    // NOLINTEND
+
+public:
+    // prevent constructor by default
+    // NOLINTBEGIN
+    PlatformBootstrap_Win32& operator=(PlatformBootstrap_Win32 const&);
+    PlatformBootstrap_Win32();
+    PlatformBootstrap_Win32(PlatformBootstrap_Win32 const&);
     // NOLINTEND
 
 public:

@@ -18,7 +18,13 @@ class DataDrivenRenderer_tempComponent {
 public:
     // virtual functions
     // NOLINTBEGIN
+#if defined(LL_PLAT_C)
     virtual ~DataDrivenRenderer_tempComponent() = default;
+#endif
+
+#if defined(LL_PLAT_A)
+    virtual ~DataDrivenRenderer_tempComponent();
+#endif
 
     virtual void preRender(
         ::BaseActorRenderContext& renderContext,
@@ -41,6 +47,14 @@ public:
     virtual ::AABB getRenderBounds(::Actor const& entity) const;
 
     virtual ::V2TempComponentRequirements getV2Requirements() const;
+    // NOLINTEND
+
+public:
+    // destructor thunk
+    // NOLINTBEGIN
+#if defined(LL_PLAT_A)
+    MCNAPI void $destructor();
+#endif
     // NOLINTEND
 
 public:

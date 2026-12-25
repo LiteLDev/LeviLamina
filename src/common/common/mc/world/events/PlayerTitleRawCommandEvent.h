@@ -15,21 +15,35 @@ struct PlayerTitleRawCommandEvent {
 public:
     // member variables
     // NOLINTBEGIN
-    ::ll::TypedStorage<8, 32, ::std::string>                             mSender;
-    ::ll::TypedStorage<8, 24, ::std::vector<::WeakRef<::EntityContext>>> mTargets;
-    ::ll::TypedStorage<8, 32, ::std::string>                             mMessage;
-    ::ll::TypedStorage<4, 4, ::SetTitlePacketPayload::TitleType>         mTitleType;
+    ::std::string                             mSender;
+    ::std::vector<::WeakRef<::EntityContext>> mTargets;
+    ::std::string                             mMessage;
+    ::SetTitlePacketPayload::TitleType        mTitleType;
     // NOLINTEND
 
 public:
     // member functions
     // NOLINTBEGIN
-    MCAPI ~PlayerTitleRawCommandEvent();
+    MCNAPI PlayerTitleRawCommandEvent(::PlayerTitleRawCommandEvent const&);
+
+    LL_PLATVAL_CA(MCAPI, MCNAPI) ~PlayerTitleRawCommandEvent();
+    // NOLINTEND
+
+public:
+    // prevent constructor by default
+    // NOLINTBEGIN
+    PlayerTitleRawCommandEvent& operator=(PlayerTitleRawCommandEvent const&);
+    // NOLINTEND
+
+public:
+    // constructor thunks
+    // NOLINTBEGIN
+    MCNAPI void* $constructor(::PlayerTitleRawCommandEvent const&);
     // NOLINTEND
 
 public:
     // destructor thunk
     // NOLINTBEGIN
-    MCFOLD void $dtor();
+    LL_PLATVAL_CA(MCFOLD, MCNAPI) void $destructor();
     // NOLINTEND
 };

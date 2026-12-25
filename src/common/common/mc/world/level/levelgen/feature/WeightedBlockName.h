@@ -11,13 +11,20 @@ struct WeightedBlockName {
 public:
     // member variables
     // NOLINTBEGIN
-    ::ll::TypedStorage<8, 8, ::HashedString const&> mBlockName;
-    ::ll::TypedStorage<4, 4, int const>             mWeight;
+    ::HashedString const& mBlockName;
+    int const             mWeight;
+    // NOLINTEND
+
+public:
+    // special member functions without symbols
+    // NOLINTBEGIN
+    WeightedBlockName(::HashedString const&, int);
     // NOLINTEND
 
 public:
     // prevent constructor by default
+    // NOLINTBEGIN
     WeightedBlockName& operator=(WeightedBlockName const&);
-    WeightedBlockName(WeightedBlockName const&);
     WeightedBlockName();
+    // NOLINTEND
 };

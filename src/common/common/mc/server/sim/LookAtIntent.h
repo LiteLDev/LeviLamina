@@ -15,16 +15,40 @@ struct LookAtIntent {
 public:
     // member variables
     // NOLINTBEGIN
-    ::ll::TypedStorage<
-        8,
-        40,
+    ::std::variant<
+        ::sim::VoidLookAtIntent,
+        ::sim::LookAtPositionIntent,
+        ::sim::ContinuousLookAtPositionIntent,
+        ::sim::LookAtEntityIntent,
+        ::sim::ContinuousLookAtEntityIntent>
+        mType;
+    // NOLINTEND
+
+public:
+    // member functions
+    // NOLINTBEGIN
+    MCNAPI ~LookAtIntent();
+    // NOLINTEND
+
+public:
+    // special member functions without symbols
+    // NOLINTBEGIN
+    LookAtIntent() = default;
+
+    explicit LookAtIntent(
         ::std::variant<
             ::sim::VoidLookAtIntent,
             ::sim::LookAtPositionIntent,
             ::sim::ContinuousLookAtPositionIntent,
             ::sim::LookAtEntityIntent,
-            ::sim::ContinuousLookAtEntityIntent>>
-        mType;
+            ::sim::ContinuousLookAtEntityIntent>
+    );
+    // NOLINTEND
+
+public:
+    // destructor thunk
+    // NOLINTBEGIN
+    MCNAPI void $destructor();
     // NOLINTEND
 };
 

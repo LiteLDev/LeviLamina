@@ -10,8 +10,28 @@ struct ItemChargeEvent {
 public:
     // member variables
     // NOLINTBEGIN
-    ::ll::TypedStorage<8, 128, ::ItemInstance> mItemInstance;
-    ::ll::TypedStorage<8, 24, ::WeakEntityRef> mActor;
-    ::ll::TypedStorage<4, 4, int>              mUseDuration;
+    ::ItemInstance  mItemInstance;
+    ::WeakEntityRef mActor;
+    int             mUseDuration;
+    // NOLINTEND
+
+public:
+    // member functions
+    // NOLINTBEGIN
+    MCNAPI ~ItemChargeEvent();
+    // NOLINTEND
+
+public:
+    // special member functions without symbols
+    // NOLINTBEGIN
+    ItemChargeEvent() = default;
+
+    ItemChargeEvent(::ItemInstance const&, ::WeakEntityRef, int);
+    // NOLINTEND
+
+public:
+    // destructor thunk
+    // NOLINTBEGIN
+    MCNAPI void $destructor();
     // NOLINTEND
 };

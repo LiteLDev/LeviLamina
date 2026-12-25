@@ -6,14 +6,14 @@
 #include "mc/deps/nether_net/ESessionError.h"
 #include "mc/deps/nether_net/PeerConnectionNegotiator.h"
 #include "mc/external/webrtc/PeerConnectionInterface.h"
-#include "mc/external/webrtc/RTCErrorOr.h"
-#include "mc/external/webrtc/scoped_refptr.h"
-#include "mc/platform/ErrorInfo.h"
-#include "mc/platform/Result.h"
 #include "mc/platform/brstd/move_only_function.h"
 
 // auto generated forward declare list
 // clang-format off
+namespace Bedrock { template <typename T0, typename T1> class Result; }
+#if !defined(LL_PLAT_A)
+namespace Bedrock { template <typename T0> struct ErrorInfo; }
+#endif
 namespace NetherNet { class CandidateAdd; }
 namespace NetherNet { class ConnectError; }
 namespace NetherNet { class ConnectRequest; }
@@ -22,29 +22,30 @@ namespace NetherNet { class ContextProxy; }
 namespace NetherNet { class PeerConnectionObserver; }
 namespace webrtc { class IceCandidate; }
 namespace webrtc { class PeerConnectionFactory; }
-namespace webrtc { class PeerConnectionInterface; }
 namespace webrtc { class RTCError; }
 namespace webrtc { class SessionDescriptionInterface; }
+namespace webrtc { template <typename T0> class RTCErrorOr; }
+namespace webrtc { template <typename T0> class scoped_refptr; }
 // clang-format on
 
 namespace NetherNet {
 
 class ClientNegotiator : public ::NetherNet::PeerConnectionNegotiator {
 public:
-    // member variables
-    // NOLINTBEGIN
-    ::ll::UntypedStorage<8, 16> mUnkb05a57;
-    ::ll::UntypedStorage<8, 16> mUnk72a7d5;
-    ::ll::UntypedStorage<8, 64> mUnkcec8f2;
-    ::ll::UntypedStorage<8, 24> mUnk353022;
-    ::ll::UntypedStorage<8, 16> mUnk94bb7c;
-    // NOLINTEND
+    // ClientNegotiator inner types define
+    using OnComplete = ::brstd::move_only_function<void(
+        ::Bedrock::Result<::webrtc::scoped_refptr<::webrtc::PeerConnectionInterface>, ::NetherNet::ESessionError>
+    )>;
 
 public:
-    // prevent constructor by default
-    ClientNegotiator& operator=(ClientNegotiator const&);
-    ClientNegotiator(ClientNegotiator const&);
-    ClientNegotiator();
+    // member variables
+    // NOLINTBEGIN
+    ::ll::UntypedStorage<8, 16>                    mUnke41342;
+    ::ll::UntypedStorage<8, 16>                    mUnkfd3815;
+    ::ll::UntypedStorage<LL_PLATVAL_CA(8, 16), 64> mUnke8ce7c;
+    ::ll::UntypedStorage<8, 24>                    mUnkab4441;
+    ::ll::UntypedStorage<8, 16>                    mUnk22cb9b;
+    // NOLINTEND
 
 public:
     // virtual functions
@@ -72,11 +73,14 @@ public:
     virtual void _onLocalIceCandidate(::webrtc::IceCandidate const* iceCandidate);
 
     virtual void onRemoteIceCandidate(::NetherNet::CandidateAdd const& candidate) /*override*/;
+
+    virtual ~ClientNegotiator() /*override*/ = default;
     // NOLINTEND
 
 public:
     // member functions
     // NOLINTBEGIN
+#if !defined(LL_PLAT_A)
     MCNAPI ClientNegotiator(
         ::NetherNet::ContextProxy const&                                           ctx,
         ::webrtc::scoped_refptr<::webrtc::PeerConnectionFactory>                   factory,
@@ -90,14 +94,12 @@ public:
     );
 
     MCNAPI void _completeWithError(::Bedrock::ErrorInfo<::NetherNet::ESessionError> error);
+#endif
 
     MCNAPI void _onIceConnectionChanged(::webrtc::PeerConnectionInterface::IceConnectionState newState);
-    // NOLINTEND
 
-public:
-    // constructor thunks
-    // NOLINTBEGIN
-    MCNAPI void* $ctor(
+#if defined(LL_PLAT_A)
+    MCNAPI ClientNegotiator(
         ::NetherNet::ContextProxy const&                                           ctx,
         ::webrtc::scoped_refptr<::webrtc::PeerConnectionFactory>                   factory,
         ::webrtc::scoped_refptr<::NetherNet::PeerConnectionObserver>               observer,
@@ -108,6 +110,55 @@ public:
                                          ::NetherNet::CandidateAdd> const&) const> sendMessage,
         uint64                                                                     sessionId
     );
+#endif
+    // NOLINTEND
+
+public:
+    // prevent constructor by default
+    // NOLINTBEGIN
+    ClientNegotiator& operator=(ClientNegotiator const&);
+    ClientNegotiator();
+    ClientNegotiator(ClientNegotiator const&);
+    // NOLINTEND
+
+public:
+    // constructor thunks
+    // NOLINTBEGIN
+#if !defined(LL_PLAT_A)
+    MCNAPI void* $constructor(
+        ::NetherNet::ContextProxy const&                                           ctx,
+        ::webrtc::scoped_refptr<::webrtc::PeerConnectionFactory>                   factory,
+        ::webrtc::scoped_refptr<::NetherNet::PeerConnectionObserver>               observer,
+        ::brstd::move_only_function<void(::std::variant<
+                                         ::NetherNet::ConnectRequest,
+                                         ::NetherNet::ConnectResponse,
+                                         ::NetherNet::ConnectError,
+                                         ::NetherNet::CandidateAdd> const&) const> sendMessage,
+        uint64                                                                     sessionId
+    );
+#endif
+
+#if defined(LL_PLAT_A)
+    MCNAPI void* $constructor(
+        ::NetherNet::ContextProxy const&                                           ctx,
+        ::webrtc::scoped_refptr<::webrtc::PeerConnectionFactory>                   factory,
+        ::webrtc::scoped_refptr<::NetherNet::PeerConnectionObserver>               observer,
+        ::brstd::move_only_function<void(::std::variant<
+                                         ::NetherNet::ConnectRequest,
+                                         ::NetherNet::ConnectResponse,
+                                         ::NetherNet::ConnectError,
+                                         ::NetherNet::CandidateAdd> const&) const> sendMessage,
+        uint64                                                                     sessionId
+    );
+#endif
+    // NOLINTEND
+
+public:
+    // destructor thunk
+    // NOLINTBEGIN
+#if defined(LL_PLAT_A)
+    MCNAPI void $destructor();
+#endif
     // NOLINTEND
 
 public:
@@ -135,8 +186,14 @@ public:
     MCNAPI void $_onLocalIceCandidate(::webrtc::IceCandidate const* iceCandidate);
 
     MCNAPI void $onRemoteIceCandidate(::NetherNet::CandidateAdd const& candidate);
+    // NOLINTEND
 
-
+public:
+    // vftables
+    // NOLINTBEGIN
+#if defined(LL_PLAT_A)
+    MCNAPI static void** $vftable();
+#endif
     // NOLINTEND
 };
 

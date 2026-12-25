@@ -3,7 +3,6 @@
 #include "mc/_HeaderOutputPredefine.h"
 
 // auto generated inclusion list
-#include "mc/deps/core/threading/InstancedThreadLocal.h"
 #include "mc/world/Pos.h"
 #include "mc/world/level/levelgen/density/DensityVolume.h"
 #include "mc/world/level/levelgen/density/calculators/IDensityCalculator.h"
@@ -12,7 +11,6 @@
 // clang-format off
 class DensityAllocator;
 class DensityCalculators;
-class DensityVolume;
 // clang-format on
 
 class CacheDensityCalculator : public ::IDensityCalculator {
@@ -27,24 +25,18 @@ public:
     public:
         // member variables
         // NOLINTBEGIN
-        ::ll::TypedStorage<4, 12, ::Pos>                      mPos;
-        ::ll::TypedStorage<4, 12, ::Pos>                      mStep;
-        ::ll::TypedStorage<2, 6, ::DensityVolume::Dimensions> mDimensions;
-        ::ll::TypedStorage<8, 24, ::std::vector<float>>       mData;
+        ::Pos                       mPos;
+        ::Pos                       mStep;
+        ::DensityVolume::Dimensions mDimensions;
+        ::std::vector<float>        mData;
         // NOLINTEND
     };
 
 public:
     // member variables
     // NOLINTBEGIN
-    ::ll::TypedStorage<2, 2, ushort> mInput;
-    ::ll::TypedStorage<
-        8,
-        168,
-        ::Bedrock::Threading::InstancedThreadLocal<
-            ::std::optional<::CacheDensityCalculator::CachedVolume const>,
-            ::std::allocator<::std::optional<::CacheDensityCalculator::CachedVolume const>>>>
-        mLocalCachedVolume;
+    ushort                                                              mInput;
+    ::ll::UntypedStorage<LL_PLATVAL_CA(8, 16), LL_PLATVAL_CA(168, 112)> mLocalCachedVolume;
     // NOLINTEND
 
 public:
@@ -53,5 +45,17 @@ public:
     virtual ~CacheDensityCalculator() /*override*/ = default;
 
     virtual void fill(::DensityVolume&, ::DensityAllocator&, ::DensityCalculators const&) const /*override*/;
+    // NOLINTEND
+
+public:
+    // special member functions without symbols
+    // NOLINTBEGIN
+    explicit CacheDensityCalculator(ushort);
+    // NOLINTEND
+
+public:
+    // prevent constructor by default
+    // NOLINTBEGIN
+    CacheDensityCalculator();
     // NOLINTEND
 };

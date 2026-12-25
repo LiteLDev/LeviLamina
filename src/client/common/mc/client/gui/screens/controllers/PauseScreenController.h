@@ -7,7 +7,6 @@
 #include "mc/client/gui/GameEventNotification.h"
 #include "mc/client/gui/SceneType.h"
 #include "mc/client/gui/screens/controllers/ClientInstanceScreenController.h"
-#include "mc/client/social/ProfileImageOptions.h"
 #include "mc/deps/core/utility/pub_sub/Subscription.h"
 #include "mc/legacy/ActorUniqueID.h"
 
@@ -27,36 +26,32 @@ class PauseScreenController : public ::ClientInstanceScreenController {
 public:
     // member variables
     // NOLINTBEGIN
-    ::ll::TypedStorage<8, 24, ::std::vector<::ActorUniqueID>>                    mClientIds;
-    ::ll::TypedStorage<8, 16, ::std::shared_ptr<::SocialButtonScreenController>> mSocialButtonScreenController;
-    ::ll::TypedStorage<8, 8, ::ActorUniqueID>                                    mCurrentClientId;
-    ::ll::TypedStorage<1, 1, bool>                                               mPlayerListInitialized;
-    ::ll::TypedStorage<8, 16, ::std::weak_ptr<::UserDataScreenController>>       mUserDataScreenController;
-    ::ll::TypedStorage<8, 16, ::std::weak_ptr<::PermissionsScreenController>>    mPermissionsScreenController;
-    ::ll::TypedStorage<8, 16, ::std::shared_ptr<::PauseScreenModel>>             mPauseScreenModel;
-    ::ll::TypedStorage<8, 104, ::Social::ProfileImageOptions>                    mProfileImage;
-    ::ll::TypedStorage<1, 1, bool>                                               mOldPauseStatus;
-    ::ll::TypedStorage<8, 16, ::Bedrock::PubSub::Subscription>                   mOnPlayerListEntryRemovedSub;
-    ::ll::TypedStorage<8, 16, ::Bedrock::PubSub::Subscription>                   mPauseOptionSubscription;
-    ::ll::TypedStorage<8, 16, ::Bedrock::PubSub::Subscription>                   mTrialModeUpdateSubscription;
-    ::ll::TypedStorage<1, 1, bool>                                               mScoreboardShowing;
-    ::ll::TypedStorage<1, 1, bool>                                               mErrorButtonHovered;
-    ::ll::TypedStorage<4, 4, int>                                                mPreviousMaxPlayerCount;
-    ::ll::TypedStorage<4, 4, int>                                                mFeedUnreadCount;
-    ::ll::TypedStorage<1, 1, bool>                                               mRefreshScreen;
-    ::ll::TypedStorage<1, 1, bool>                                               mIsTrialModeEnabled;
-    ::ll::TypedStorage<1, 1, bool>                                               mOverlaySocialDrawerOnce;
-    ::ll::TypedStorage<1, 1, bool>                                               mOldUnreadMessagesStatus;
+    ::std::vector<::ActorUniqueID>                    mClientIds;
+    ::std::shared_ptr<::SocialButtonScreenController> mSocialButtonScreenController;
+    ::ActorUniqueID                                   mCurrentClientId;
+    bool                                              mPlayerListInitialized;
+    ::std::weak_ptr<::UserDataScreenController>       mUserDataScreenController;
+    ::std::weak_ptr<::PermissionsScreenController>    mPermissionsScreenController;
+    ::std::shared_ptr<::PauseScreenModel>             mPauseScreenModel;
+    ::ll::UntypedStorage<8, LL_PLATVAL_SC(80, 104)>   mProfileImage;
+    bool                                              mOldPauseStatus;
+    ::Bedrock::PubSub::Subscription                   mOnPlayerListEntryRemovedSub;
+    ::Bedrock::PubSub::Subscription                   mPauseOptionSubscription;
+    ::Bedrock::PubSub::Subscription                   mTrialModeUpdateSubscription;
+    bool                                              mScoreboardShowing;
+    bool                                              mErrorButtonHovered;
+    int                                               mPreviousMaxPlayerCount;
+    int                                               mFeedUnreadCount;
+    bool                                              mRefreshScreen;
+    bool                                              mIsTrialModeEnabled;
+    bool                                              mOverlaySocialDrawerOnce;
+    bool                                              mOldUnreadMessagesStatus;
     // NOLINTEND
-
-public:
-    // prevent constructor by default
-    PauseScreenController();
 
 public:
     // virtual functions
     // NOLINTBEGIN
-    virtual ~PauseScreenController() /*override*/ = default;
+    virtual ~PauseScreenController() /*override*/;
 
     virtual void onOpen() /*override*/;
 
@@ -82,7 +77,7 @@ public:
 public:
     // member functions
     // NOLINTBEGIN
-    MCAPI PauseScreenController(::std::shared_ptr<::PauseScreenModel> model, bool overlaySocialDrawerOnce);
+    LL_PLATVAL_SC(MCNAPI, MCAPI) PauseScreenController(::std::shared_ptr<::PauseScreenModel> model, bool overlaySocialDrawerOnce);
 
     MCNAPI bool _isInviteButtonEnabled() const;
 
@@ -111,9 +106,24 @@ public:
     // NOLINTEND
 
 public:
+    // prevent constructor by default
+    // NOLINTBEGIN
+    PauseScreenController();
+    // NOLINTEND
+
+public:
     // constructor thunks
     // NOLINTBEGIN
-    MCAPI void* $ctor(::std::shared_ptr<::PauseScreenModel> model, bool overlaySocialDrawerOnce);
+    LL_PLATVAL_SC(MCNAPI, MCAPI)
+    void* $constructor(::std::shared_ptr<::PauseScreenModel> model, bool overlaySocialDrawerOnce);
+    // NOLINTEND
+
+public:
+    // destructor thunk
+    // NOLINTBEGIN
+#if defined(LL_PLAT_A)
+    MCNAPI void $destructor();
+#endif
     // NOLINTEND
 
 public:
@@ -138,5 +148,15 @@ public:
     MCNAPI ::ui::DirtyFlag $handleGameEventNotification(::ui::GameEventNotification notification);
 
     MCNAPI ::std::string $_getButtonADescription();
+    // NOLINTEND
+
+public:
+    // vftables
+    // NOLINTBEGIN
+#if defined(LL_PLAT_A)
+    MCNAPI static void** $vftable();
+
+    MCNAPI static void** $vftableForEnableNonOwnerReferences();
+#endif
     // NOLINTEND
 };

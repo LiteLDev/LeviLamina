@@ -25,8 +25,8 @@ public:
     public:
         // member variables
         // NOLINTBEGIN
-        ::ll::TypedStorage<8, 176, ::BlockDescriptor> mBlockDescriptor;
-        ::ll::TypedStorage<4, 4, float>               mWeight;
+        ::BlockDescriptor mBlockDescriptor;
+        float             mWeight;
         // NOLINTEND
     };
 
@@ -34,36 +34,66 @@ public:
     public:
         // member variables
         // NOLINTBEGIN
-        ::ll::TypedStorage<4, 8, ::IntRange> mRandomNumber;
-        ::ll::TypedStorage<4, 4, float>      mWeight;
+        ::IntRange mRandomNumber;
+        float      mWeight;
         // NOLINTEND
     };
 
 public:
     // member variables
     // NOLINTBEGIN
-    ::ll::TypedStorage<8, 24, ::std::vector<::GrowingPlantFeature::WeightedRandomNumberReference>> mHeightDistribution;
-    ::ll::TypedStorage<1, 1, uchar>                                                                mGrowthDirection;
-    ::ll::TypedStorage<4, 8, ::IntRange>                                                           mAge;
-    ::ll::TypedStorage<8, 24, ::std::vector<::GrowingPlantFeature::WeightedBlockReference>>        mBodyBlocks;
-    ::ll::TypedStorage<8, 24, ::std::vector<::GrowingPlantFeature::WeightedBlockReference>>        mHeadBlocks;
-    ::ll::TypedStorage<1, 1, bool>                                                                 mAllowWater;
+    ::std::vector<::GrowingPlantFeature::WeightedRandomNumberReference> mHeightDistribution;
+    uchar                                                               mGrowthDirection;
+    ::IntRange                                                          mAge;
+    ::std::vector<::GrowingPlantFeature::WeightedBlockReference>        mBodyBlocks;
+    ::std::vector<::GrowingPlantFeature::WeightedBlockReference>        mHeadBlocks;
+    bool                                                                mAllowWater;
     // NOLINTEND
 
 public:
     // virtual functions
     // NOLINTBEGIN
-    virtual ~GrowingPlantFeature() /*override*/ = default;
+    virtual ~GrowingPlantFeature() /*override*/;
 
     virtual ::std::optional<::BlockPos> place(::IFeature::PlacementContext const& context) const /*override*/;
     // NOLINTEND
 
 public:
+    // member functions
+    // NOLINTBEGIN
+#if defined(LL_PLAT_A)
+    MCNAPI GrowingPlantFeature();
+#endif
+    // NOLINTEND
+
+public:
+    // special member functions without symbols
+    // NOLINTBEGIN
+#if !defined(LL_PLAT_A)
+    GrowingPlantFeature() = default;
+#endif
+    // NOLINTEND
+
+public:
+    // constructor thunks
+    // NOLINTBEGIN
+#if defined(LL_PLAT_A)
+    MCNAPI void* $constructor();
+#endif
+    // NOLINTEND
+
+public:
+    // destructor thunk
+    // NOLINTBEGIN
+#if defined(LL_PLAT_A)
+    MCNAPI void $destructor();
+#endif
+    // NOLINTEND
+
+public:
     // virtual function thunks
     // NOLINTBEGIN
-    MCAPI ::std::optional<::BlockPos> $place(::IFeature::PlacementContext const& context) const;
-
-
+    LL_PLATVAL_CA(MCAPI, MCNAPI)::std::optional<::BlockPos> $place(::IFeature::PlacementContext const& context) const;
     // NOLINTEND
 
 public:

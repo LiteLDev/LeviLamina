@@ -13,12 +13,26 @@ class SimpleContainer;
 // clang-format on
 
 namespace DamageAbsorptionItemComponentUtils {
+
 // functions
 // NOLINTBEGIN
+#if !defined(LL_PLAT_A)
 MCNAPI bool canEquipmentAbsorbDamage(::Mob const& mob, ::SharedTypes::Legacy::ActorDamageCause cause);
+#endif
 
+#if defined(LL_PLAT_A)
+MCNAPI bool canEquipmentAbsorbDamage(::Mob const& mob, ::SharedTypes::Legacy::ActorDamageCause const cause);
+#endif
+
+#if !defined(LL_PLAT_A)
 MCNAPI bool tryAbsorbDamageWithEquipment(::Mob& mob, ::ActorDamageSource const& source, float damage);
+#endif
 
+#if defined(LL_PLAT_A)
+MCNAPI bool tryAbsorbDamageWithEquipment(::Mob& mob, ::ActorDamageSource const& source, float const damage);
+#endif
+
+#if !defined(LL_PLAT_A)
 MCNAPI bool tryAbsorbDamageWithItemInSlot(
     ::Mob&                     mob,
     ::SimpleContainer const&   armorContainer,
@@ -26,6 +40,17 @@ MCNAPI bool tryAbsorbDamageWithItemInSlot(
     ::ActorDamageSource const& source,
     float                      damage
 );
+#endif
+
+#if defined(LL_PLAT_A)
+MCNAPI bool tryAbsorbDamageWithItemInSlot(
+    ::Mob&                     mob,
+    ::SimpleContainer const&   armorContainer,
+    int const                  slot,
+    ::ActorDamageSource const& source,
+    float const                damage
+);
+#endif
 // NOLINTEND
 
 } // namespace DamageAbsorptionItemComponentUtils

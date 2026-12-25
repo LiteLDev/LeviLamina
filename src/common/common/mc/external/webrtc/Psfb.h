@@ -11,14 +11,8 @@ class Psfb : public ::webrtc::rtcp::RtcpPacket {
 public:
     // member variables
     // NOLINTBEGIN
-    ::ll::UntypedStorage<4, 4> mUnk3d8a02;
+    ::ll::UntypedStorage<4, 4> mUnka79f27;
     // NOLINTEND
-
-public:
-    // prevent constructor by default
-    Psfb& operator=(Psfb const&);
-    Psfb(Psfb const&);
-    Psfb();
 
 public:
     // virtual functions
@@ -32,6 +26,19 @@ public:
     MCNAPI void CreateCommonFeedback(uchar* payload) const;
 
     MCNAPI void ParseCommonFeedback(uchar const* payload);
+    // NOLINTEND
+
+public:
+    // special member functions without symbols
+    // NOLINTBEGIN
+    Psfb() = default;
+    // NOLINTEND
+
+public:
+    // prevent constructor by default
+    // NOLINTBEGIN
+    Psfb& operator=(Psfb const&);
+    Psfb(Psfb const&);
     // NOLINTEND
 };
 

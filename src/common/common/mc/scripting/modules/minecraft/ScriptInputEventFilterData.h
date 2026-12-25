@@ -12,8 +12,20 @@ struct ScriptInputEventFilterData {
 public:
     // member variables
     // NOLINTBEGIN
-    ::ll::TypedStorage<4, 4, ::ScriptingInputButton>      mInputButton;
-    ::ll::TypedStorage<4, 4, ::ScriptingInputButtonState> mNewState;
+    ::ScriptingInputButton      mInputButton;
+    ::ScriptingInputButtonState mNewState;
+    // NOLINTEND
+
+public:
+    // special member functions without symbols
+    // NOLINTBEGIN
+    ScriptInputEventFilterData(::ScriptingInputButton, ::ScriptingInputButtonState);
+    // NOLINTEND
+
+public:
+    // prevent constructor by default
+    // NOLINTBEGIN
+    ScriptInputEventFilterData();
     // NOLINTEND
 };
 

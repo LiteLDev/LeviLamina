@@ -9,6 +9,6 @@ struct InventoryMismatchData {
 public:
     // member variables
     // NOLINTBEGIN
-    ::ll::TypedStorage<8, 88, ::InventoryTransaction> mTransaction;
+    ::InventoryTransaction mTransaction;
     // NOLINTEND
 };

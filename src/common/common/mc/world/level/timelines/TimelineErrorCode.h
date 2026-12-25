@@ -2,7 +2,7 @@
 
 #include "mc/_HeaderOutputPredefine.h"
 
-enum class TimelineErrorCode : int {
+enum class TimelineErrorCode : LL_PLATVAL_CA(int, uint){
     NoKeyframes                      = 0,
     DuplicateKeyframeTicks           = 1,
     InvalidKeyframeTick              = 2,

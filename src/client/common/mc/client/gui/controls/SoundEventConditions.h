@@ -10,7 +10,7 @@ union SoundEventConditions {
 public:
     // member variables
     // NOLINTBEGIN
-    ::ll::TypedStorage<4, 8, ::ButtonSoundEventConditions>       button;
-    ::ll::TypedStorage<1, 8, ::SliderChangeSoundEventConditions> slider;
+    ::ButtonSoundEventConditions       button;
+    ::SliderChangeSoundEventConditions slider;
     // NOLINTEND
 };

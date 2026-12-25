@@ -5,25 +5,23 @@
 // auto generated inclusion list
 #include "mc/deps/cereal/schema/SchemaRWType.h"
 #include "mc/deps/cereal/schema/SchemaReader.h"
-#include "mc/platform/Result.h"
+#if !defined(LL_PLAT_A)
+#include "mc/deps/cereal/schema/SerializationTraits.h"
+#include "mc/deps/cereal/schema/SerializationTraitsSupport.h"
+#endif
 
 // auto generated forward declare list
 // clang-format off
 class ReadOnlyBinaryStream;
+namespace Bedrock { template <typename T0, typename T1> class Result; }
 // clang-format on
 
 class PacketSchemaReader : public ::cereal::SchemaReader {
 public:
     // member variables
     // NOLINTBEGIN
-    ::ll::TypedStorage<8, 8, ::ReadOnlyBinaryStream&> mStream;
+    ::ReadOnlyBinaryStream& mStream;
     // NOLINTEND
-
-public:
-    // prevent constructor by default
-    PacketSchemaReader& operator=(PacketSchemaReader const&);
-    PacketSchemaReader(PacketSchemaReader const&);
-    PacketSchemaReader();
 
 public:
     // virtual functions
@@ -60,8 +58,15 @@ public:
 
     virtual ::Bedrock::Result<::std::string> asString(uint64 maxInputLength) /*override*/;
 
+#if !defined(LL_PLAT_A)
     virtual ::Bedrock::Result<void>
     asRawBytes(::std::function<::gsl::span<uchar>(uint64)> storage, uint64 maxInputLength) /*override*/;
+#endif
+
+#if defined(LL_PLAT_A)
+    virtual ::Bedrock::Result<void>
+    asRawBytes(::std::function<::gsl::span<uchar>(uint64)> storage, uint64 maxInputLength) /*override*/;
+#endif
 
     virtual ::std::optional<bool> additionalDataAsBool() /*override*/;
 
@@ -73,13 +78,53 @@ public:
 
     virtual uint64 length(uint64 expectedSize) /*override*/;
 
+#if !defined(LL_PLAT_A)
+    virtual bool pushMember(::std::string_view) /*override*/;
+#endif
+
+#if defined(LL_PLAT_A)
     virtual bool pushMember(::std::string_view const) /*override*/;
+#endif
 
     virtual ::std::string_view pushNextMember() /*override*/;
 
     virtual void pushElement(uint64) /*override*/;
 
     virtual void pop() /*override*/;
+
+    virtual ~PacketSchemaReader() /*override*/ = default;
+    // NOLINTEND
+
+public:
+    // member functions
+    // NOLINTBEGIN
+#if defined(LL_PLAT_A)
+    MCNAPI explicit PacketSchemaReader(::ReadOnlyBinaryStream& stream);
+#endif
+    // NOLINTEND
+
+public:
+    // special member functions without symbols
+    // NOLINTBEGIN
+#if !defined(LL_PLAT_A)
+    explicit PacketSchemaReader(::ReadOnlyBinaryStream& stream);
+#endif
+    // NOLINTEND
+
+public:
+    // prevent constructor by default
+    // NOLINTBEGIN
+    PacketSchemaReader& operator=(PacketSchemaReader const&);
+    PacketSchemaReader();
+    PacketSchemaReader(PacketSchemaReader const&);
+    // NOLINTEND
+
+public:
+    // constructor thunks
+    // NOLINTBEGIN
+#if defined(LL_PLAT_A)
+    MCNAPI void* $constructor(::ReadOnlyBinaryStream& stream);
+#endif
     // NOLINTEND
 
 public:
@@ -117,8 +162,15 @@ public:
 
     MCNAPI ::Bedrock::Result<::std::string> $asString(uint64 maxInputLength);
 
+#if !defined(LL_PLAT_A)
     MCNAPI ::Bedrock::Result<void>
     $asRawBytes(::std::function<::gsl::span<uchar>(uint64)> storage, uint64 maxInputLength);
+#endif
+
+#if defined(LL_PLAT_A)
+    MCNAPI ::Bedrock::Result<void>
+    $asRawBytes(::std::function<::gsl::span<uchar>(uint64)> storage, uint64 maxInputLength);
+#endif
 
     MCNAPI ::std::optional<bool> $additionalDataAsBool();
 
@@ -130,15 +182,19 @@ public:
 
     MCNAPI uint64 $length(uint64 expectedSize);
 
+#if !defined(LL_PLAT_A)
+    MCNAPI bool $pushMember(::std::string_view);
+#endif
+
+#if defined(LL_PLAT_A)
     MCNAPI bool $pushMember(::std::string_view const);
+#endif
 
     MCNAPI ::std::string_view $pushNextMember();
 
     MCNAPI void $pushElement(uint64);
 
     MCNAPI void $pop();
-
-
     // NOLINTEND
 
 public:

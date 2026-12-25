@@ -4,7 +4,9 @@
 
 // auto generated inclusion list
 #include "mc/deps/core/minecraft/threading/EnableQueueForMainThread.h"
+#if defined(LL_PLAT_S)
 #include "mc/deps/core/utility/NonOwnerPointer.h"
+#endif
 #include "mc/network/IncomingPacketFilterResult.h"
 #include "mc/network/MinecraftPacketIds.h"
 #include "mc/network/NetEventCallback.h"
@@ -13,31 +15,27 @@
 // auto generated forward declare list
 // clang-format off
 class Packet;
-struct NetworkIdentifierWithSubId;
+#if defined(LL_PLAT_S)
 namespace Automation { class AutomationClient; }
+#endif
+struct NetworkIdentifierWithSubId;
 // clang-format on
 
 class ClassroomModeNetworkHandler : public ::NetEventCallback, public ::Bedrock::Threading::EnableQueueForMainThread {
 public:
     // member variables
     // NOLINTBEGIN
-    ::ll::UntypedStorage<8, 24> mUnkc48695;
-    ::ll::UntypedStorage<8, 8>  mUnk269115;
-    ::ll::UntypedStorage<8, 32> mUnkba2223;
-    ::ll::UntypedStorage<8, 32> mUnkb72773;
-    ::ll::UntypedStorage<1, 1>  mUnk7eb0cd;
+    ::ll::UntypedStorage<8, 24>                    mUnk800729;
+    ::ll::UntypedStorage<8, 8>                     mUnk10577f;
+    ::ll::UntypedStorage<8, LL_PLATVAL_CA(32, 24)> mUnke6a6ba;
+    ::ll::UntypedStorage<8, LL_PLATVAL_CA(32, 24)> mUnk7bb18e;
+    ::ll::UntypedStorage<1, 1>                     mUnk7eb0cd;
     // NOLINTEND
-
-public:
-    // prevent constructor by default
-    ClassroomModeNetworkHandler& operator=(ClassroomModeNetworkHandler const&);
-    ClassroomModeNetworkHandler(ClassroomModeNetworkHandler const&);
-    ClassroomModeNetworkHandler();
 
 public:
     // virtual functions
     // NOLINTBEGIN
-    virtual ~ClassroomModeNetworkHandler() /*override*/ = default;
+    virtual ~ClassroomModeNetworkHandler() /*override*/;
 
     virtual ::IncomingPacketFilterResult allowIncomingPacketId(
         ::NetworkIdentifierWithSubId const& id,
@@ -62,15 +60,31 @@ public:
 
     MCNAPI void _connect(::std::string const& address);
 
-#ifdef LL_PLAT_S
+#if defined(LL_PLAT_S)
     MCNAPI void setAutomationClient(::Bedrock::NonOwnerPointer<::Automation::AutomationClient> client);
 #endif
     // NOLINTEND
 
 public:
+    // prevent constructor by default
+    // NOLINTBEGIN
+    ClassroomModeNetworkHandler& operator=(ClassroomModeNetworkHandler const&);
+    ClassroomModeNetworkHandler();
+    ClassroomModeNetworkHandler(ClassroomModeNetworkHandler const&);
+    // NOLINTEND
+
+public:
     // constructor thunks
     // NOLINTBEGIN
-    MCNAPI void* $ctor(bool isDedicatedServer);
+    MCNAPI void* $constructor(bool isDedicatedServer);
+    // NOLINTEND
+
+public:
+    // destructor thunk
+    // NOLINTBEGIN
+#if defined(LL_PLAT_A)
+    MCNAPI void $destructor();
+#endif
     // NOLINTEND
 
 public:
@@ -87,8 +101,6 @@ public:
         ::std::string const&    payload,
         ::std::function<void()> errorCallback
     );
-
-
     // NOLINTEND
 
 public:
@@ -96,6 +108,12 @@ public:
     // NOLINTBEGIN
     MCNAPI static void** $vftableForEnableQueueForMainThread();
 
+#if !defined(LL_PLAT_A)
     MCNAPI static void** $vftableForNetEventCallback();
+#endif
+
+#if defined(LL_PLAT_A)
+    MCNAPI static void** $vftable();
+#endif
     // NOLINTEND
 };

@@ -15,10 +15,10 @@ class InteractActionNode : public ::BehaviorNode {
 public:
     // member variables
     // NOLINTBEGIN
-    ::ll::TypedStorage<4, 4, int>  mNumTicksToInteract;
-    ::ll::TypedStorage<4, 4, int>  mDelayCounter;
-    ::ll::TypedStorage<1, 1, bool> mRightMouseDown;
-    ::ll::TypedStorage<1, 1, bool> mPreActionDone;
+    int  mNumTicksToInteract;
+    int  mDelayCounter;
+    bool mRightMouseDown;
+    bool mPreActionDone;
     // NOLINTEND
 
 public:
@@ -27,6 +27,32 @@ public:
     virtual ::BehaviorStatus tick(::Actor& owner) /*override*/;
 
     virtual void initializeFromDefinition(::Actor& owner) /*override*/;
+
+    virtual ~InteractActionNode() /*override*/ = default;
+    // NOLINTEND
+
+public:
+    // member functions
+    // NOLINTBEGIN
+#if defined(LL_PLAT_A)
+    MCNAPI InteractActionNode();
+#endif
+    // NOLINTEND
+
+public:
+    // special member functions without symbols
+    // NOLINTBEGIN
+#if !defined(LL_PLAT_A)
+    InteractActionNode() = default;
+#endif
+    // NOLINTEND
+
+public:
+    // constructor thunks
+    // NOLINTBEGIN
+#if defined(LL_PLAT_A)
+    MCNAPI void* $constructor();
+#endif
     // NOLINTEND
 
 public:
@@ -35,8 +61,6 @@ public:
     MCNAPI ::BehaviorStatus $tick(::Actor& owner);
 
     MCNAPI void $initializeFromDefinition(::Actor& owner);
-
-
     // NOLINTEND
 
 public:

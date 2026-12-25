@@ -16,10 +16,18 @@ struct SwimUpForBreathGoalDefinition : public ::SharedTypes::BaseGoalDefinition 
 public:
     // member variables
     // NOLINTBEGIN
-    ::ll::TypedStorage<4, 4, float>          mSpeedMod;
-    ::ll::TypedStorage<4, 4, int>            mSearchRadius;
-    ::ll::TypedStorage<4, 4, int>            mSearchHeight;
-    ::ll::TypedStorage<8, 32, ::std::string> mMaterialTypeName;
+    float         mSpeedMod;
+    int           mSearchRadius;
+    int           mSearchHeight;
+    ::std::string mMaterialTypeName;
+    // NOLINTEND
+
+public:
+    // member functions
+    // NOLINTBEGIN
+#if !defined(LL_PLAT_A)
+    MCNAPI ~SwimUpForBreathGoalDefinition();
+#endif
     // NOLINTEND
 
 public:
@@ -31,7 +39,17 @@ public:
 public:
     // static variables
     // NOLINTBEGIN
-    MCNAPI static ::std::string_view const& NAME();
+#if !defined(LL_PLAT_A)
+    MCAPI static ::std::string_view const& NAME();
+#endif
+    // NOLINTEND
+
+public:
+    // destructor thunk
+    // NOLINTBEGIN
+#if !defined(LL_PLAT_A)
+    MCNAPI void $destructor();
+#endif
     // NOLINTEND
 };
 

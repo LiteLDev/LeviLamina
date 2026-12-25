@@ -16,17 +16,21 @@ struct MobEffectInstance {
 public:
     // member variables
     // NOLINTBEGIN
-    ::ll::TypedStorage<8, 32, ::std::string>                                         mEffect;
-    ::ll::TypedStorage<4, 4, ::SharedTypes::Legacy::EffectDuration>                  mDuration;
-    ::ll::TypedStorage<4, 8, ::std::optional<::SharedTypes::Legacy::EffectDuration>> mDurationEasy;
-    ::ll::TypedStorage<4, 8, ::std::optional<::SharedTypes::Legacy::EffectDuration>> mDurationNormal;
-    ::ll::TypedStorage<4, 8, ::std::optional<::SharedTypes::Legacy::EffectDuration>> mDurationHard;
-    ::ll::TypedStorage<4, 4, int>                                                    mAmplifier;
+    ::std::string                                          mEffect;
+    ::SharedTypes::Legacy::EffectDuration                  mDuration;
+    ::std::optional<::SharedTypes::Legacy::EffectDuration> mDurationEasy;
+    ::std::optional<::SharedTypes::Legacy::EffectDuration> mDurationNormal;
+    ::std::optional<::SharedTypes::Legacy::EffectDuration> mDurationHard;
+    int                                                    mAmplifier;
     // NOLINTEND
 
 public:
     // member functions
     // NOLINTBEGIN
+#if !defined(LL_PLAT_A)
+    MCNAPI ~MobEffectInstance();
+#endif
+
     MCNAPI bool operator==(::SharedTypes::Legacy::MobEffectInstance const&) const;
     // NOLINTEND
 
@@ -34,6 +38,14 @@ public:
     // static functions
     // NOLINTBEGIN
     MCNAPI static void bindType(::cereal::ReflectionCtx& ctx);
+    // NOLINTEND
+
+public:
+    // destructor thunk
+    // NOLINTBEGIN
+#if !defined(LL_PLAT_A)
+    MCNAPI void $destructor();
+#endif
     // NOLINTEND
 };
 

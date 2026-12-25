@@ -2,42 +2,38 @@
 
 #include "mc/_HeaderOutputPredefine.h"
 
-// auto generated inclusion list
-#include "mc/util/json_util/JsonSchemaObjectNode.h"
-
 // auto generated forward declare list
 // clang-format off
 class EntityContext;
 class ItemDescriptor;
+namespace JsonUtil { class EmptyClass; }
+namespace JsonUtil { template <typename T0, typename T1> class JsonSchemaObjectNode; }
 struct ActorDefinitionFeedItem;
 struct AgeableComponent;
-namespace JsonUtil { class EmptyClass; }
 // clang-format on
 
 class AgeableDefinition {
 public:
     // member variables
     // NOLINTBEGIN
-    ::ll::UntypedStorage<4, 4>   mUnk207183;
-    ::ll::UntypedStorage<8, 64>  mUnk1793dc;
-    ::ll::UntypedStorage<8, 24>  mUnk238b7c;
-    ::ll::UntypedStorage<8, 24>  mUnk921531;
-    ::ll::UntypedStorage<8, 104> mUnka52bbd;
-    ::ll::UntypedStorage<8, 24>  mUnk6f6d9a;
-    ::ll::UntypedStorage<8, 24>  mUnk16daff;
-    ::ll::UntypedStorage<8, 104> mUnk2ae021;
-    ::ll::UntypedStorage<8, 104> mUnk10292d;
+    ::ll::UntypedStorage<4, 4>                      mUnke422b3;
+    ::ll::UntypedStorage<8, 64>                     mUnk44eb7c;
+    ::ll::UntypedStorage<8, 24>                     mUnk5a8c41;
+    ::ll::UntypedStorage<8, 24>                     mUnk91fbb3;
+    ::ll::UntypedStorage<8, LL_PLATVAL_CA(104, 96)> mUnkdf3b77;
+    ::ll::UntypedStorage<8, 24>                     mUnk3c4fcb;
+    ::ll::UntypedStorage<8, 24>                     mUnkad2419;
+    ::ll::UntypedStorage<8, LL_PLATVAL_CA(104, 96)> mUnk99b26a;
+    ::ll::UntypedStorage<8, LL_PLATVAL_CA(104, 96)> mUnk2a50cb;
     // NOLINTEND
-
-public:
-    // prevent constructor by default
-    AgeableDefinition& operator=(AgeableDefinition const&);
-    AgeableDefinition(AgeableDefinition const&);
-    AgeableDefinition();
 
 public:
     // member functions
     // NOLINTBEGIN
+    MCNAPI AgeableDefinition(::AgeableDefinition const&);
+
+    MCNAPI ~AgeableDefinition();
+
     MCNAPI void addDropItem(::ItemDescriptor const& itemDescriptor);
 
     MCNAPI void addFeedItem(::ActorDefinitionFeedItem const& feedItem);
@@ -48,9 +44,20 @@ public:
 
     MCNAPI void addResetGrowthItem(::ItemDescriptor const& itemDescriptor);
 
-    MCNAPI void initialize(::EntityContext& entity, ::AgeableComponent& component) const;
+#if defined(LL_PLAT_A)
+    MCNAPI bool canGrowUp() const;
 
-    MCNAPI ~AgeableDefinition();
+    MCNAPI int getTicksAsBaby() const;
+#endif
+
+    MCNAPI void initialize(::EntityContext& entity, ::AgeableComponent& component) const;
+    // NOLINTEND
+
+public:
+    // prevent constructor by default
+    // NOLINTBEGIN
+    AgeableDefinition& operator=(AgeableDefinition const&);
+    AgeableDefinition();
     // NOLINTEND
 
 public:
@@ -61,8 +68,14 @@ public:
     // NOLINTEND
 
 public:
+    // constructor thunks
+    // NOLINTBEGIN
+    MCNAPI void* $constructor(::AgeableDefinition const&);
+    // NOLINTEND
+
+public:
     // destructor thunk
     // NOLINTBEGIN
-    MCNAPI void $dtor();
+    MCNAPI void $destructor();
     // NOLINTEND
 };

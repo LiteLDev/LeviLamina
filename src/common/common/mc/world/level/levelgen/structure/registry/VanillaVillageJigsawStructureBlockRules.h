@@ -11,6 +11,6 @@ class VanillaVillageJigsawStructureBlockRules {
 public:
     // static functions
     // NOLINTBEGIN
-    MCAPI static void initialize(::JigsawStructureRegistry& jigsawRegistry);
+    LL_PLATVAL_CA(MCAPI, MCNAPI) static void initialize(::JigsawStructureRegistry& jigsawRegistry);
     // NOLINTEND
 };

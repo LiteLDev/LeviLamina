@@ -16,7 +16,9 @@ class SharedAttributes {
 public:
     // static functions
     // NOLINTBEGIN
+#if !defined(LL_PLAT_A)
     MCNAPI static bool _isDefaultAttribute(::AttributeInstance const& instance, ::AttributeInstance const& defaults);
+#endif
 
     MCNAPI static ::AttributeInstanceRef
     _legacyGetInstance(::BaseAttributeMap& attributes, ::std::string const& attributeName);
@@ -35,30 +37,30 @@ public:
 public:
     // static variables
     // NOLINTBEGIN
-    MCAPI static ::Attribute const& ABSORPTION();
+    LL_PLATVAL_CA(MCAPI, MCNAPI) static ::Attribute const& ABSORPTION();
 
     MCNAPI static ::Attribute const& AIR_DRAG_MODIFIER();
 
-    MCAPI static ::Attribute const& ATTACK_DAMAGE();
+    LL_PLATVAL_CA(MCAPI, MCNAPI) static ::Attribute const& ATTACK_DAMAGE();
 
     MCNAPI static ::Attribute const& BOUNCINESS();
 
-    MCAPI static ::Attribute const& FOLLOW_RANGE();
+    LL_PLATVAL_CA(MCAPI, MCNAPI) static ::Attribute const& FOLLOW_RANGE();
 
     MCNAPI static ::Attribute const& FRICTION_MODIFIER();
 
-    MCAPI static ::Attribute const& HEALTH();
+    LL_PLATVAL_CA(MCAPI, MCNAPI) static ::Attribute const& HEALTH();
 
-    MCAPI static ::Attribute const& JUMP_STRENGTH();
+    LL_PLATVAL_CA(MCAPI, MCNAPI) static ::Attribute const& JUMP_STRENGTH();
 
-    MCAPI static ::Attribute const& KNOCKBACK_RESISTANCE();
+    LL_PLATVAL_CA(MCAPI, MCNAPI) static ::Attribute const& KNOCKBACK_RESISTANCE();
 
-    MCAPI static ::Attribute const& LAVA_MOVEMENT_SPEED();
+    LL_PLATVAL_CA(MCAPI, MCNAPI) static ::Attribute const& LAVA_MOVEMENT_SPEED();
 
-    MCAPI static ::Attribute const& LUCK();
+    LL_PLATVAL_CA(MCAPI, MCNAPI) static ::Attribute const& LUCK();
 
-    MCAPI static ::Attribute const& MOVEMENT_SPEED();
+    LL_PLATVAL_CA(MCAPI, MCNAPI) static ::Attribute const& MOVEMENT_SPEED();
 
-    MCAPI static ::Attribute const& UNDERWATER_MOVEMENT_SPEED();
+    LL_PLATVAL_CA(MCAPI, MCNAPI) static ::Attribute const& UNDERWATER_MOVEMENT_SPEED();
     // NOLINTEND
 };

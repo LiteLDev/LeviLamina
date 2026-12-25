@@ -8,7 +8,21 @@ class ScopedBlockingCheck {
 public:
     // member variables
     // NOLINTBEGIN
-    ::ll::TypedStorage<8, 64, ::std::function<void()>> mPriorCallback;
+    ::std::function<void()> mPriorCallback;
+    // NOLINTEND
+
+public:
+    // special member functions without symbols
+    // NOLINTBEGIN
+    explicit ScopedBlockingCheck(::std::function<void()>);
+
+    ~ScopedBlockingCheck() = default;
+    // NOLINTEND
+
+public:
+    // prevent constructor by default
+    // NOLINTBEGIN
+    ScopedBlockingCheck();
     // NOLINTEND
 };
 

@@ -10,12 +10,22 @@
 // auto generated forward declare list
 // clang-format off
 class BaseActorRenderContext;
+class IClientInstance;
+class Level;
+class LevelRenderer;
+class OptionRegistry;
 class Player;
 class ScreenContext;
+#if defined(LL_PLAT_C)
 class Vec3;
+#endif
+class WeakEntityRef;
+namespace mce::framebuilder { struct ShadowParameters; }
 struct LevelRenderPreRenderUpdateParameters;
 struct ShadowCascadeState;
-namespace mce::framebuilder { struct ShadowParameters; }
+#if defined(LL_PLAT_A)
+struct ShadowRenderingParameters;
+#endif
 // clang-format on
 
 class LevelRendererShadowCamera : public ::LevelRendererCameraListeners {
@@ -29,28 +39,28 @@ public:
 public:
     // member variables
     // NOLINTBEGIN
-    ::ll::UntypedStorage<8, 248> mUnk67b8c9;
-    ::ll::UntypedStorage<4, 12>  mUnk50eba9;
-    ::ll::UntypedStorage<4, 12>  mUnk99f048;
-    ::ll::UntypedStorage<4, 4>   mUnk5968ec;
-    ::ll::UntypedStorage<4, 4>   mUnka02294;
-    ::ll::UntypedStorage<8, 24>  mUnk411ff9;
-    ::ll::UntypedStorage<8, 8>   mUnk86c499;
-    ::ll::UntypedStorage<8, 8>   mUnk489cc3;
+    ::ll::UntypedStorage<8, 248> mUnk518a13;
+    ::ll::UntypedStorage<4, 12>  mUnk71d99f;
+    ::ll::UntypedStorage<4, 12>  mUnka2114d;
+    ::ll::UntypedStorage<4, 4>   mUnk73ff59;
+    ::ll::UntypedStorage<4, 4>   mUnk6ff6a6;
+    ::ll::UntypedStorage<8, 24>  mUnka0dbb8;
+    ::ll::UntypedStorage<8, 8>   mUnkfb2114;
+    ::ll::UntypedStorage<8, 8>   mUnk9bc700;
     // NOLINTEND
-
-public:
-    // prevent constructor by default
-    LevelRendererShadowCamera& operator=(LevelRendererShadowCamera const&);
-    LevelRendererShadowCamera(LevelRendererShadowCamera const&);
-    LevelRendererShadowCamera();
 
 public:
     // virtual functions
     // NOLINTBEGIN
     virtual ::LevelRendererCameraType getCameraType() const /*override*/;
 
+#if defined(LL_PLAT_C)
+    virtual void recalculateRenderDistance(float renderDistanceScalar) /*override*/;
+#endif
+
+#if defined(LL_PLAT_A)
     virtual void recalculateRenderDistance(float const renderDistanceScalar) /*override*/;
+#endif
 
     virtual void preRenderUpdate(
         ::ScreenContext&                        screenContext,
@@ -75,16 +85,30 @@ public:
 
     virtual void addCameraListenerToRenderChunkCoordinator() /*override*/;
 
+#if defined(LL_PLAT_C)
+    virtual void updateLevelCullerType(::LevelCullerType newLevelCullerType) /*override*/;
+#endif
+
+#if defined(LL_PLAT_A)
     virtual void updateLevelCullerType(::LevelCullerType const newLevelCullerType) /*override*/;
+#endif
+
+    virtual ~LevelRendererShadowCamera() /*override*/ = default;
     // NOLINTEND
 
 public:
     // member functions
     // NOLINTBEGIN
+#if defined(LL_PLAT_C)
     MCNAPI void _calculatePlayerShadowMap(
         ::mce::framebuilder::ShadowParameters const& shadowParameters,
         ::Vec3 const&                                lightSourceDir
     );
+#endif
+
+#if defined(LL_PLAT_A)
+    MCNAPI ::ShadowRenderingParameters const& getRenderingParameters() const;
+#endif
 
     MCNAPI void setupCamera(
         ::glm::vec3 const&                              direction,
@@ -112,13 +136,48 @@ public:
     // NOLINTEND
 
 public:
+    // special member functions without symbols
+    // NOLINTBEGIN
+    LevelRendererShadowCamera(
+        ::IClientInstance&,
+        ::std::shared_ptr<::OptionRegistry>,
+        ::Level&,
+        ::LevelRenderer&,
+        ::WeakEntityRef
+    );
+    // NOLINTEND
+
+public:
+    // prevent constructor by default
+    // NOLINTBEGIN
+    LevelRendererShadowCamera& operator=(LevelRendererShadowCamera const&);
+    LevelRendererShadowCamera();
+    LevelRendererShadowCamera(LevelRendererShadowCamera const&);
+    // NOLINTEND
+
+public:
+    // destructor thunk
+    // NOLINTBEGIN
+#if defined(LL_PLAT_A)
+    MCNAPI void $destructor();
+#endif
+    // NOLINTEND
+
+public:
     // virtual function thunks
     // NOLINTBEGIN
     MCNAPI ::LevelRendererCameraType $getCameraType() const;
 
-    MCNAPI void $recalculateRenderDistance(float const renderDistanceScalar);
+#if defined(LL_PLAT_C)
+    MCNAPI void $recalculateRenderDistance(float renderDistanceScalar);
+#endif
 
-    MCNAPI void $preRenderUpdate(
+#if defined(LL_PLAT_A)
+    MCNAPI void $recalculateRenderDistance(float const renderDistanceScalar);
+#endif
+
+    LL_PLATVAL_SC(MCNAPI, MCAPI)
+    void $preRenderUpdate(
         ::ScreenContext&                        screenContext,
         ::LevelRenderPreRenderUpdateParameters& levelRenderPreRenderUpdateParameters
     );
@@ -138,6 +197,26 @@ public:
 
     MCNAPI void $addCameraListenerToRenderChunkCoordinator();
 
+#if defined(LL_PLAT_C)
+    MCNAPI void $updateLevelCullerType(::LevelCullerType newLevelCullerType);
+#endif
+
+#if defined(LL_PLAT_A)
     MCNAPI void $updateLevelCullerType(::LevelCullerType const newLevelCullerType);
+#endif
+    // NOLINTEND
+
+public:
+    // vftables
+    // NOLINTBEGIN
+#if defined(LL_PLAT_A)
+    MCNAPI static void** $vftable();
+
+    MCNAPI static void** $vftableForLevelListener();
+
+    MCNAPI static void** $vftableForRegionListener();
+
+    MCNAPI static void** $vftableForPlayerListener();
+#endif
     // NOLINTEND
 };

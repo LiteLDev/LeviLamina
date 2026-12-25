@@ -8,18 +8,21 @@ struct VisitArgs {
 public:
     // member variables
     // NOLINTBEGIN
-    ::ll::UntypedStorage<8, 8> mUnk69567f;
-    ::ll::UntypedStorage<8, 8> mUnkc7768d;
-    ::ll::UntypedStorage<8, 8> mUnk6ab01e;
-    ::ll::UntypedStorage<8, 8> mUnkde3f12;
+    ::ll::UntypedStorage<8, 8> mUnk7d66c8;
+    ::ll::UntypedStorage<8, 8> mUnk67a04d;
+    ::ll::UntypedStorage<8, 8> mUnk9a11fc;
+    ::ll::UntypedStorage<8, 8> mUnk758253;
     ::ll::UntypedStorage<1, 1> mUnkf9bf25;
     // NOLINTEND
 
 public:
     // prevent constructor by default
+    // NOLINTBEGIN
+#if !defined(LL_PLAT_A)
     VisitArgs& operator=(VisitArgs const&);
-    VisitArgs(VisitArgs const&);
     VisitArgs();
+#endif
+    // NOLINTEND
 };
 
 } // namespace BlockSourceVisitor

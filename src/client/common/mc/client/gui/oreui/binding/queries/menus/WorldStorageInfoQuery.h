@@ -26,41 +26,29 @@ class WorldStorageInfoQuery : public ::OreUI::QueryBase<::OreUI::WorldStorageInf
 public:
     // member variables
     // NOLINTBEGIN
-    ::ll::TypedStorage<1, 1, ::StorageManager::ContentType>                               mType;
-    ::ll::TypedStorage<8, 8, ::std::unique_ptr<::StorageManager::IWorldProvider>>         mWorldProvider;
-    ::ll::TypedStorage<8, 16, ::Bedrock::PubSub::Subscription>                            mWorldDataChangedSubscription;
-    ::ll::TypedStorage<8, 24, ::Bedrock::NotNullNonOwnerPtr<::OreUI::IResourceAllowList>> mResourceAllowList;
-    ::ll::TypedStorage<8, 8, ::World::IWorldCloudSyncer&>                                 mWorldCloudSyncer;
-    ::ll::TypedStorage<8, 32, ::Core::PathBuffer<::std::string>>                          mWorldsBasePath;
-    ::ll::TypedStorage<8, 200, ::OreUI::Property<::std::string, ::std::string>>           mWorldId;
-    ::ll::TypedStorage<8, 200, ::OreUI::Property<::std::string, ::std::string>>           mName;
-    ::ll::TypedStorage<8, 200, ::OreUI::Property<::std::string, ::std::string>>           mSize;
-    ::ll::TypedStorage<8, 208, ::OreUI::Property<::std::optional<::std::string>, ::std::optional<::std::string>>>
-                                                                                mImagePath;
-    ::ll::TypedStorage<8, 200, ::OreUI::Property<::std::string, ::std::string>> mGameType;
-    ::ll::TypedStorage<8, 208, ::OreUI::Property<::std::optional<::std::string>, ::std::optional<::std::string>>>
-                                                                                mCreationDate;
-    ::ll::TypedStorage<8, 200, ::OreUI::Property<::std::string, ::std::string>> mLastSaveDate;
-    ::ll::TypedStorage<
-        8,
-        176,
-        ::OreUI::Property<::std::optional<::World::SyncState>, ::std::optional<::World::SyncState>>>
-                                                                                      mCloudSyncState;
-    ::ll::TypedStorage<8, 120, ::OreUI::PropertyVector<::std::string, ::std::string>> mStorageLocations;
+    ::StorageManager::ContentType                                                     mType;
+    ::std::unique_ptr<::StorageManager::IWorldProvider>                               mWorldProvider;
+    ::Bedrock::PubSub::Subscription                                                   mWorldDataChangedSubscription;
+    ::Bedrock::NotNullNonOwnerPtr<::OreUI::IResourceAllowList>                        mResourceAllowList;
+    ::World::IWorldCloudSyncer&                                                       mWorldCloudSyncer;
+    ::Core::PathBuffer<::std::string>                                                 mWorldsBasePath;
+    ::OreUI::Property<::std::string, ::std::string>                                   mWorldId;
+    ::OreUI::Property<::std::string, ::std::string>                                   mName;
+    ::OreUI::Property<::std::string, ::std::string>                                   mSize;
+    ::OreUI::Property<::std::optional<::std::string>, ::std::optional<::std::string>> mImagePath;
+    ::OreUI::Property<::std::string, ::std::string>                                   mGameType;
+    ::OreUI::Property<::std::optional<::std::string>, ::std::optional<::std::string>> mCreationDate;
+    ::OreUI::Property<::std::string, ::std::string>                                   mLastSaveDate;
+    ::OreUI::Property<::std::optional<::World::SyncState>, ::std::optional<::World::SyncState>> mCloudSyncState;
+    ::OreUI::PropertyVector<::std::string, ::std::string>                                       mStorageLocations;
     // NOLINTEND
-
-public:
-    // prevent constructor by default
-    WorldStorageInfoQuery& operator=(WorldStorageInfoQuery const&);
-    WorldStorageInfoQuery(WorldStorageInfoQuery const&);
-    WorldStorageInfoQuery();
 
 public:
     // virtual functions
     // NOLINTBEGIN
-    virtual ~WorldStorageInfoQuery() /*override*/ = default;
+    virtual ~WorldStorageInfoQuery() /*override*/;
 
-    virtual void update(double) /*override*/;
+    virtual void update(double time) /*override*/;
     // NOLINTEND
 
 public:
@@ -80,15 +68,42 @@ public:
     // NOLINTEND
 
 public:
+    // prevent constructor by default
+    // NOLINTBEGIN
+    WorldStorageInfoQuery& operator=(WorldStorageInfoQuery const&);
+    WorldStorageInfoQuery();
+    WorldStorageInfoQuery(WorldStorageInfoQuery const&);
+    // NOLINTEND
+
+public:
     // constructor thunks
     // NOLINTBEGIN
-    MCNAPI void* $ctor(::OreUI::GameDependencies const& game, ::std::string const& worldId, ::std::string const& type);
+    MCNAPI void*
+    $constructor(::OreUI::GameDependencies const& game, ::std::string const& worldId, ::std::string const& type);
+    // NOLINTEND
+
+public:
+    // destructor thunk
+    // NOLINTBEGIN
+#if defined(LL_PLAT_A)
+    MCNAPI void $destructor();
+#endif
     // NOLINTEND
 
 public:
     // virtual function thunks
     // NOLINTBEGIN
-    MCNAPI void $update(double);
+    MCNAPI void $update(double time);
+    // NOLINTEND
+
+public:
+    // vftables
+    // NOLINTBEGIN
+#if defined(LL_PLAT_A)
+    MCNAPI static void** $vftable();
+
+    MCNAPI static void** $vftableForPropertyObject();
+#endif
     // NOLINTEND
 };
 

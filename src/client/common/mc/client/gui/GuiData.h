@@ -16,10 +16,12 @@
 #include "mc/deps/core/utility/EnableNonOwnerReferences.h"
 #include "mc/deps/core/utility/NonOwnerPointer.h"
 #include "mc/deps/core/utility/pub_sub/Publisher.h"
-#include "mc/deps/core_graphics/math/Rect.h"
 #include "mc/deps/input/RectangleArea.h"
 #include "mc/deps/minecraft_renderer/renderer/MaterialPtr.h"
 #include "mc/deps/minecraft_renderer/renderer/Mesh.h"
+#if defined(LL_PLAT_A)
+#include "mc/util/HudElement.h"
+#endif
 #include "mc/util/HudVisibility.h"
 #include "mc/util/ProfanityFilterContext.h"
 #include "mc/world/ContainerID.h"
@@ -29,12 +31,19 @@
 // clang-format off
 class Config;
 class DevConsoleLogger;
-class GuiMessage;
 class IClientInstance;
+#if defined(LL_PLAT_A)
+class IOptionRegistry;
+class ItemStackBase;
+#endif
 class TextObjectRoot;
 class Vec2;
-struct ContentLogMessage;
+#if defined(LL_PLAT_A)
+namespace Bedrock::PubSub { class Subscription; }
+#endif
 namespace Bedrock::PubSub::ThreadModel { struct MultiThreaded; }
+namespace cg::math { template <typename T0> struct Rect; }
+struct ContentLogMessage;
 // clang-format on
 
 class GuiData : public ::IConfigListener, public ::AppPlatformListener, public ::Bedrock::EnableNonOwnerReferences {
@@ -54,29 +63,22 @@ public:
     public:
         // member variables
         // NOLINTBEGIN
-        ::ll::TypedStorage<4, 4, ::GuiMessage::MessageType>       messageType;
-        ::ll::TypedStorage<8, 32, ::std::string>                  username;
-        ::ll::TypedStorage<8, 32, ::std::string>                  message;
-        ::ll::TypedStorage<8, 40, ::std::optional<::std::string>> filteredMessage;
-        ::ll::TypedStorage<8, 32, ::std::string>                  ttsMessage;
-        ::ll::TypedStorage<4, 4, float>                           lifeTime;
-        ::ll::TypedStorage<1, 1, bool>                            forceVisible;
-        ::ll::TypedStorage<1, 1, bool>                            ttsRequired;
-        ::ll::TypedStorage<8, 32, ::std::string>                  xuid;
-        ::ll::TypedStorage<8, 32, ::std::string const>            platformId;
-        ::ll::TypedStorage<1, 1, bool>                            enableEmoticonify;
+        ::GuiMessage::MessageType      messageType;
+        ::std::string                  username;
+        ::std::string                  message;
+        ::std::optional<::std::string> filteredMessage;
+        ::std::string                  ttsMessage;
+        float                          lifeTime;
+        bool                           forceVisible;
+        bool                           ttsRequired;
+        ::std::string                  xuid;
+        ::std::string const            platformId;
+        bool                           enableEmoticonify;
         // NOLINTEND
-
-    public:
-        // prevent constructor by default
-        MessageConfig& operator=(MessageConfig const&);
-        MessageConfig();
 
     public:
         // member functions
         // NOLINTBEGIN
-        MCNAPI MessageConfig(::GuiData::MessageConfig const&);
-
         MCNAPI MessageConfig(
             ::GuiMessage::MessageType             _messageType,
             ::std::string const&                  _username,
@@ -90,15 +92,22 @@ public:
             ::std::string const&                  _platformId
         );
 
+        MCNAPI MessageConfig(::GuiData::MessageConfig const&);
+
         MCNAPI ~MessageConfig();
+        // NOLINTEND
+
+    public:
+        // prevent constructor by default
+        // NOLINTBEGIN
+        MessageConfig& operator=(MessageConfig const&);
+        MessageConfig();
         // NOLINTEND
 
     public:
         // constructor thunks
         // NOLINTBEGIN
-        MCNAPI void* $ctor(::GuiData::MessageConfig const&);
-
-        MCNAPI void* $ctor(
+        MCNAPI void* $constructor(
             ::GuiMessage::MessageType             _messageType,
             ::std::string const&                  _username,
             ::std::string const&                  _message,
@@ -110,94 +119,90 @@ public:
             ::std::string const&                  _xuid,
             ::std::string const&                  _platformId
         );
+
+        MCNAPI void* $constructor(::GuiData::MessageConfig const&);
         // NOLINTEND
 
     public:
         // destructor thunk
         // NOLINTBEGIN
-        MCNAPI void $dtor();
+        MCNAPI void $destructor();
         // NOLINTEND
     };
 
 public:
     // member variables
     // NOLINTBEGIN
-    ::ll::TypedStorage<4, 24, ::ScreenSizeData>                                       mScreenSizeData;
-    ::ll::TypedStorage<1, 1, bool>                                                    mScreenSizeDataValid;
-    ::ll::TypedStorage<4, 4, float>                                                   mGuiScale;
-    ::ll::TypedStorage<4, 4, float>                                                   mInvGuiScale;
-    ::ll::TypedStorage<1, 1, bool>                                                    mOverlappingControlsExist;
-    ::ll::TypedStorage<1, 1, bool>                                                    mIsCurrentlyActive;
-    ::ll::TypedStorage<8, 16, ::std::set<int>>                                        mPostedErrors;
-    ::ll::TypedStorage<1, 1, ::MenuPointer>                                           mMenuPointer;
-    ::ll::TypedStorage<2, 2, short>                                                   mPointerX;
-    ::ll::TypedStorage<2, 2, short>                                                   mPointerY;
-    ::ll::TypedStorage<1, 1, bool>                                                    mHasShowPreexistingMessages;
-    ::ll::TypedStorage<1, 1, bool>                                                    mToolbarWasRendered;
-    ::ll::TypedStorage<4, 4, int>                                                     mPrevSelectedSlot;
-    ::ll::TypedStorage<1, 1, ::ContainerID>                                           mPrevSelectedInventoryContainer;
-    ::ll::TypedStorage<4, 4, int>                                                     mFlashSlotId;
-    ::ll::TypedStorage<8, 8, double>                                                  mFlashSlotStartTime;
-    ::ll::TypedStorage<8, 8, ::IClientInstance&>                                      mClient;
-    ::ll::TypedStorage<4, 16, ::RectangleArea>                                        mToolbarArea;
-    ::ll::TypedStorage<4, 16, ::RectangleArea>                                        mToolbarAreaContainer;
-    ::ll::TypedStorage<8, 32, ::std::string>                                          mLastPopupText;
-    ::ll::TypedStorage<8, 32, ::std::string>                                          mLastPopupSubtitleText;
-    ::ll::TypedStorage<8, 32, ::std::string>                                          mLastJukeboxPopupText;
-    ::ll::TypedStorage<8, 32, ::std::string>                                          mLastJukeboxPopupSubtitleText;
-    ::ll::TypedStorage<4, 4, int>                                                     mTickCount;
-    ::ll::TypedStorage<4, 4, float>                                                   mItemNameOverlayTime;
-    ::ll::TypedStorage<4, 4, float>                                                   mJukeboxNameOverlayTime;
-    ::ll::TypedStorage<1, 1, bool>                                                    mPopupNoticeDirty;
-    ::ll::TypedStorage<1, 1, bool>                                                    mJukeboxPopupNoticeDirty;
-    ::ll::TypedStorage<8, 24, ::std::vector<::GuiMessage>>                            mGuiMessages;
-    ::ll::TypedStorage<8, 24, ::std::vector<::GuiMessage>>                            mSubtitleMessages;
-    ::ll::TypedStorage<8, 24, ::std::vector<::std::string>>                           mDevConsoleMessages;
-    ::ll::TypedStorage<4, 4, int>                                                     mMaxDevConsoleMessages;
-    ::ll::TypedStorage<8, 24, ::std::vector<::ContentLogMessage>>                     mContentLogMessages;
-    ::ll::TypedStorage<8, 8, uint64>                                                  mContentLogErrorCount;
-    ::ll::TypedStorage<8, 24, ::std::vector<::std::string>>                           mPerfTurtleMessages;
-    ::ll::TypedStorage<8, 376, ::std::optional<::ModalScreenData>>                    mModalScreenData;
-    ::ll::TypedStorage<8, 232, ::TitleMessage>                                        mTitleMessage;
-    ::ll::TypedStorage<4, 52, ::std::array<::HudVisibility, 13>>                      mHudVisibilityState;
-    ::ll::TypedStorage<4, 4, uint>                                                    mServerSettingsId;
-    ::ll::TypedStorage<8, 32, ::std::string>                                          mServerSettings;
-    ::ll::TypedStorage<1, 1, bool>                                                    mMuteChat;
-    ::ll::TypedStorage<4, 4, float>                                                   mCurrentDropTicks;
-    ::ll::TypedStorage<4, 8, ::PlayerInventorySlotData>                               mCurrentDropSlot;
-    ::ll::TypedStorage<4, 8, ::PlayerInventorySlotData>                               mLastSelectedSlot;
-    ::ll::TypedStorage<1, 1, bool>                                                    mShowProgress;
-    ::ll::TypedStorage<8, 32, ::std::string>                                          mTipMessage;
-    ::ll::TypedStorage<4, 4, float>                                                   mTipMessageLength;
-    ::ll::TypedStorage<8, 608, ::mce::Mesh>                                           mRcFeedbackOuter;
-    ::ll::TypedStorage<8, 608, ::mce::Mesh>                                           mRcFeedbackInner;
-    ::ll::TypedStorage<8, 608, ::mce::Mesh>                                           mVignette;
-    ::ll::TypedStorage<8, 16, ::mce::MaterialPtr>                                     mInvFillMat;
-    ::ll::TypedStorage<8, 16, ::mce::MaterialPtr>                                     mCursorMat;
-    ::ll::TypedStorage<8, 24, ::Bedrock::NotNullNonOwnerPtr<::DevConsoleLogger>>      mDevConsoleLogger;
-    ::ll::TypedStorage<8, 8, ::std::chrono::steady_clock::time_point>                 mLastTickTime;
-    ::ll::TypedStorage<8, 16, ::std::map<::std::string, ::std::vector<::GuiMessage>>> mDelayedMessages;
-    ::ll::TypedStorage<8, 24, ::std::vector<::std::string>>                           mQueuedDevConsoleMessages;
-    ::ll::TypedStorage<8, 80, ::std::mutex>                                           mQueuedDevMessagesMutex;
-    ::ll::TypedStorage<1, 1, bool>                                                    mUseEditorGuiScale;
-    ::ll::TypedStorage<4, 16, ::RectangleArea>                                        mHUDHotbarRectangle;
-    ::ll::TypedStorage<1, 1, ::CoordinateCaptureType>                                 mCoordinateCaptureType;
-    ::ll::TypedStorage<8, 128, ::Bedrock::PubSub::Publisher<void(), ::Bedrock::PubSub::ThreadModel::MultiThreaded, 0>>
-        mOnGuiScaleUpdatedPublisher;
-    ::ll::TypedStorage<8, 128, ::Bedrock::PubSub::Publisher<void(), ::Bedrock::PubSub::ThreadModel::MultiThreaded, 0>>
-        mServerFormDataAvailable;
+    ::ScreenSizeData                                       mScreenSizeData;
+    bool                                                   mScreenSizeDataValid;
+    float                                                  mGuiScale;
+    float                                                  mInvGuiScale;
+    bool                                                   mOverlappingControlsExist;
+    bool                                                   mIsCurrentlyActive;
+    ::std::set<int>                                        mPostedErrors;
+    ::MenuPointer                                          mMenuPointer;
+    short                                                  mPointerX;
+    short                                                  mPointerY;
+    bool                                                   mHasShowPreexistingMessages;
+    bool                                                   mToolbarWasRendered;
+    int                                                    mPrevSelectedSlot;
+    ::ContainerID                                          mPrevSelectedInventoryContainer;
+    int                                                    mFlashSlotId;
+    double                                                 mFlashSlotStartTime;
+    ::IClientInstance&                                     mClient;
+    ::RectangleArea                                        mToolbarArea;
+    ::RectangleArea                                        mToolbarAreaContainer;
+    ::std::string                                          mLastPopupText;
+    ::std::string                                          mLastPopupSubtitleText;
+    ::std::string                                          mLastJukeboxPopupText;
+    ::std::string                                          mLastJukeboxPopupSubtitleText;
+    int                                                    mTickCount;
+    float                                                  mItemNameOverlayTime;
+    float                                                  mJukeboxNameOverlayTime;
+    bool                                                   mPopupNoticeDirty;
+    bool                                                   mJukeboxPopupNoticeDirty;
+    ::std::vector<::GuiMessage>                            mGuiMessages;
+    ::std::vector<::GuiMessage>                            mSubtitleMessages;
+    ::std::vector<::std::string>                           mDevConsoleMessages;
+    int                                                    mMaxDevConsoleMessages;
+    ::std::vector<::ContentLogMessage>                     mContentLogMessages;
+    uint64                                                 mContentLogErrorCount;
+    ::std::vector<::std::string>                           mPerfTurtleMessages;
+    ::std::optional<::ModalScreenData>                     mModalScreenData;
+    ::TitleMessage                                         mTitleMessage;
+    ::std::array<::HudVisibility, 13>                      mHudVisibilityState;
+    uint                                                   mServerSettingsId;
+    ::std::string                                          mServerSettings;
+    bool                                                   mMuteChat;
+    float                                                  mCurrentDropTicks;
+    ::PlayerInventorySlotData                              mCurrentDropSlot;
+    ::PlayerInventorySlotData                              mLastSelectedSlot;
+    bool                                                   mShowProgress;
+    ::std::string                                          mTipMessage;
+    float                                                  mTipMessageLength;
+    ::mce::Mesh                                            mRcFeedbackOuter;
+    ::mce::Mesh                                            mRcFeedbackInner;
+    ::mce::Mesh                                            mVignette;
+    ::mce::MaterialPtr                                     mInvFillMat;
+    ::mce::MaterialPtr                                     mCursorMat;
+    ::Bedrock::NotNullNonOwnerPtr<::DevConsoleLogger>      mDevConsoleLogger;
+    ::std::chrono::steady_clock::time_point                mLastTickTime;
+    ::std::map<::std::string, ::std::vector<::GuiMessage>> mDelayedMessages;
+    ::std::vector<::std::string>                           mQueuedDevConsoleMessages;
+    ::std::mutex                                           mQueuedDevMessagesMutex;
+    bool                                                   mUseEditorGuiScale;
+    ::RectangleArea                                        mHUDHotbarRectangle;
+    ::CoordinateCaptureType                                mCoordinateCaptureType;
+    ::Bedrock::PubSub::Publisher<void(), ::Bedrock::PubSub::ThreadModel::MultiThreaded, 0> mOnGuiScaleUpdatedPublisher;
+    ::Bedrock::PubSub::Publisher<void(), ::Bedrock::PubSub::ThreadModel::MultiThreaded, 0> mServerFormDataAvailable;
     // NOLINTEND
-
-public:
-    // prevent constructor by default
-    GuiData& operator=(GuiData const&);
-    GuiData(GuiData const&);
-    GuiData();
 
 public:
     // virtual functions
     // NOLINTBEGIN
     virtual void onConfigChanged(::Config const& c) /*override*/;
+
+    virtual ~GuiData() /*override*/ = default;
     // NOLINTEND
 
 public:
@@ -209,13 +214,35 @@ public:
 
     MCNAPI void _addMessage(::GuiData::MessageConfig messageConfig, ::ProfanityFilterContext profanityFilterContext);
 
+#if defined(LL_PLAT_C)
     MCNAPI void _setSubtitleInternal(::std::string const& subtitle, ::std::optional<::std::string> filteredSubtitle);
+#endif
 
+#if defined(LL_PLAT_A)
+    MCNAPI void
+    _setSubtitleInternal(::std::string const& subtitle, ::std::optional<::std::string> const filteredSubtitle);
+#endif
+
+#if defined(LL_PLAT_C)
     MCNAPI void _setTitleInternal(::std::string const& title, ::std::optional<::std::string> filteredTitle);
+#endif
+
+#if defined(LL_PLAT_A)
+    MCNAPI void _setTitleInternal(::std::string const& title, ::std::optional<::std::string> const filteredTitle);
+
+    MCNAPI void _tickDelayedMessages();
+
+    MCNAPI void _tickItemDrop();
+
+    MCNAPI void addContentLogMessage(::ContentLogMessage const& message);
+
+    MCNAPI void addDevConsoleMessage(::std::string const& message);
+#endif
 
     MCNAPI void addSubtitle(::std::string const& message, ::SoundDirection direction, bool isLocalPlayer);
 
-    MCAPI float calculateGuiScale(
+    LL_PLATVAL_SC(MCNAPI, MCAPI)
+    float calculateGuiScale(
         ::Vec2 const&                  totalScreenSize,
         ::Vec2 const&                  safeZone,
         ::cg::math::Rect<float> const& clientViewportModifiers
@@ -225,9 +252,27 @@ public:
 
     MCNAPI int calculateOptimalGuiScaleIndex(::Vec2 const& safezoneClientScreenSize) const;
 
+#if defined(LL_PLAT_A)
+    MCNAPI float ceilAlignToScreenPixel(float v) const;
+
+    MCNAPI ::Vec2 ceilToGuiScale(::Vec2 const& screenSize) const;
+
+    MCNAPI void clearContentLogMessages();
+
+    MCNAPI void clearDevConsoleScreenMessages();
+#endif
+
     MCNAPI void clearPlayerMessages();
 
     MCNAPI void clearSessionState();
+
+#if defined(LL_PLAT_A)
+    MCNAPI void clearTitle();
+
+    MCNAPI void clearTitleMessages();
+
+    MCNAPI void consumeScreenModal(::ModalScreenData& modalData);
+#endif
 
     MCNAPI void displayAnnouncementMessage(
         ::std::string const&                  message,
@@ -244,7 +289,8 @@ public:
         ::std::string const&                  platformId
     );
 
-    MCAPI void displayClientMessage(
+    LL_PLATVAL_SC(MCNAPI, MCAPI)
+    void displayClientMessage(
         ::std::string const&                  message,
         ::std::optional<::std::string> const& filteredMessage,
         bool                                  ttsRequired
@@ -275,15 +321,15 @@ public:
     );
 
     MCNAPI void displayTextObjectWhisperMessage(
-        ::std::string const& message,
-        ::std::string const& xuid,
-        ::std::string const& platformId
-    );
-
-    MCNAPI void displayTextObjectWhisperMessage(
         ::TextObjectRoot const& textObject,
         ::std::string const&    xuid,
         ::std::string const&    platformId
+    );
+
+    MCNAPI void displayTextObjectWhisperMessage(
+        ::std::string const& message,
+        ::std::string const& xuid,
+        ::std::string const& platformId
     );
 
     MCNAPI void displayWhisperMessage(
@@ -294,51 +340,245 @@ public:
         ::std::string const&                  platformId
     );
 
+#if defined(LL_PLAT_A)
+    MCNAPI void flashSlot(int slotId);
+
+    MCNAPI float floorAlignToScreenPixel(float v) const;
+#endif
+
     MCNAPI void flushQueuedDevConsoleMessages();
 
     MCNAPI int getClampedGuiScaleOffset() const;
 
-    MCAPI float getGuiScale() const;
+#if defined(LL_PLAT_A)
+    MCNAPI ::Vec2 getClientWindowOffset() const;
+
+    MCNAPI ::std::vector<::ContentLogMessage> const& getContentLogMessages() const;
+
+    MCNAPI ::CoordinateCaptureType getCoordinateCaptureType() const;
+
+    MCNAPI ::PlayerInventorySlotData getCurrentDropSlot() const;
+
+    MCNAPI float getCurrentDropTicks() const;
+
+    MCNAPI ::mce::MaterialPtr const& getCursorMat() const;
+
+    MCNAPI ::std::vector<::std::string> const& getDevConsoleScreenMessages();
+#endif
+
+    LL_PLATVAL_SC(MCNAPI, MCAPI) float getGuiScale() const;
+
+#if defined(LL_PLAT_A)
+    MCNAPI ::RectangleArea const& getHUDHotbarRectangle() const;
+
+    MCNAPI ::std::array<::HudVisibility, 13> const& getHudVisibilityState() const;
+
+    MCNAPI ::mce::MaterialPtr const& getInvFillMat() const;
+
+    MCNAPI float getInvGuiScale() const;
+
+    MCNAPI ::std::string const& getLastChatMessage();
+
+    MCNAPI ::std::string const& getLastContentLogMessage() const;
+
+    MCNAPI ::std::string const& getLastDevConsoleMessage();
+#endif
 
     MCNAPI ::std::string const getLastFilteredChatMessage();
 
     MCNAPI ::RectangleArea getLayoutCustomizationMainPanelRectangle() const;
 
+#if defined(LL_PLAT_A)
+    MCNAPI ::RectangleArea getLayoutCustomizationSubPanelRectangle() const;
+
+    MCNAPI ::std::vector<::GuiMessage>& getMessageList();
+#endif
+
     MCNAPI bool getNewJukeboxPopupNotice(::std::string& message, ::std::string& subtitle);
 
     MCNAPI bool getNewPopupNotice(::std::string& message, ::std::string& subtitle);
 
-    MCAPI ::RectangleArea getSafeScreenZoneArea() const;
+#if defined(LL_PLAT_A)
+    MCNAPI uint64 getNumContentLogErrors() const;
+
+    MCNAPI int getNumSlots() const;
+
+    MCNAPI ::IOptionRegistry const& getOptions() const;
+
+    MCNAPI short getPointerX() const;
+
+    MCNAPI short getPointerY() const;
+
+    MCNAPI ::std::vector<::GuiMessage> getPreexistingMessages();
+
+    MCNAPI ::mce::Mesh& getRcFeedbackInner();
+
+    MCNAPI ::mce::Mesh& getRcFeedbackOuter();
+#endif
+
+    LL_PLATVAL_SC(MCNAPI, MCAPI)::RectangleArea getSafeScreenZoneArea() const;
+
+#if defined(LL_PLAT_A)
+    MCNAPI ::ScreenSizeData const& getScreenSizeData() const;
+
+    MCNAPI ::std::string const& getServerSettings();
+
+    MCNAPI uint getServerSettingsId();
+
+    MCNAPI bool getShowProgress() const;
+
+    MCNAPI ::std::vector<::GuiMessage>& getSubtitleList();
+
+    MCNAPI bool getTipMessage(::std::string& message);
+
+    MCNAPI ::TitleMessage const& getTitleMessage() const;
+
+    MCNAPI ::mce::Mesh& getVignette();
+#endif
 
     MCNAPI ::RectangleArea getWYSIWYGBottomHudReservedArea() const;
 
+#if defined(LL_PLAT_A)
+    MCNAPI ::RectangleArea getWYSIWYGBottomReservedArea() const;
+
+    MCNAPI ::RectangleArea getWYSIWYGLeftReservedArea() const;
+
+    MCNAPI ::RectangleArea getWYSIWYGRightReservedArea() const;
+
+    MCNAPI ::RectangleArea getWYSIWYGSafeScreenZoneArea() const;
+#endif
+
     MCNAPI ::RectangleArea getWYSIWYGTopReservedArea() const;
 
+#if defined(LL_PLAT_A)
+    MCNAPI float getXToScreenRatio(float x) const;
+
+    MCNAPI float getYToScreenRatio(float y) const;
+#endif
+
     MCNAPI bool handleClick();
+
+#if defined(LL_PLAT_A)
+    MCNAPI bool hasScreenModal() const;
+
+    MCNAPI bool isHudElementVisible(::HudElement hudElement) const;
+
+    MCNAPI bool isMuteChat() const;
+
+    MCNAPI bool isOddGuiScale() const;
+#endif
 
     MCNAPI void postError(int errCode);
 
     MCNAPI ::RectangleArea const& recomputeHUDHotbarRectangle(float scale);
 
-    MCAPI void setActionBarMessage(::std::string const& message, ::std::optional<::std::string> const& filteredMessage);
+#if defined(LL_PLAT_A)
+    MCNAPI ::Bedrock::PubSub::Subscription registerToGuiScaleChangedEvent(::std::function<void()> callback);
+
+    MCNAPI ::Bedrock::PubSub::Subscription registerToServerFormDataAvailableEvent(::std::function<void()> callback);
+
+    MCNAPI void resetTitle();
+
+    MCNAPI bool screenSizeDataValid() const;
+#endif
+
+    LL_PLATVAL_SC(MCNAPI, MCAPI)
+    void setActionBarMessage(::std::string const& message, ::std::optional<::std::string> const& filteredMessage);
+
+#if defined(LL_PLAT_A)
+    MCNAPI void setCoordinateCaptureType(::CoordinateCaptureType coordinateCaptureType);
+
+    MCNAPI void setHudVisibilityState(::std::vector<::HudElement> const& hudElements, ::HudVisibility hudVisibility);
+
+    MCNAPI void setLastSelectedSlot(int slot, ::ContainerID containerId);
+
+    MCNAPI void setMenuPointerPressed(bool pressed);
+
+    MCNAPI void setMuteChat(bool isMuted);
+
+    MCNAPI void setOverlappingControlsExist(bool overlappingControlsExist);
+#endif
 
     MCNAPI void setScreenSizeData(::ScreenSizeData const& screenSizeData);
 
+#if defined(LL_PLAT_A)
+    MCNAPI void setServerSettings(uint const id, ::std::string const& settings);
+
+    MCNAPI void setShowProgress(bool value);
+#endif
+
+#if defined(LL_PLAT_C)
     MCNAPI void setSubtitle(::std::string const& subtitle, ::std::optional<::std::string> filteredSubtitle);
+#endif
+
+#if defined(LL_PLAT_A)
+    MCNAPI void setSubtitle(::std::string const& subtitle, ::std::optional<::std::string> const filteredSubtitle);
+#endif
 
     MCNAPI void setTextToSpeechEnabled(bool enabled);
 
+#if defined(LL_PLAT_C)
     MCNAPI void setTitle(::std::string const& title, ::std::optional<::std::string> filteredTitle);
+#endif
+
+#if defined(LL_PLAT_A)
+    MCNAPI void setTitle(::std::string const& title, ::std::optional<::std::string> const filteredTitle);
+
+    MCNAPI void setTitleAnimationTimes(int fadeInTime, int stayTime, int fadeOutTime);
+#endif
 
     MCNAPI ::RectangleArea setTouchToolbarArea(::RectangleArea const& toolbarArea);
 
     MCNAPI void showJukeboxPopupNotice(::std::string const& message, ::std::string const& subtitle);
 
+#if defined(LL_PLAT_A)
+    MCNAPI void showPopupNotice(::ItemStackBase const& item);
+#endif
+
     MCNAPI void showPopupNotice(::std::string const& message, ::std::string const& subtitle);
+
+#if defined(LL_PLAT_A)
+    MCNAPI void showScreenModal(::ModalScreenData&& modalData);
+#endif
 
     MCNAPI void showTipMessage(::std::string const& message);
 
     MCNAPI void tick();
+
+#if defined(LL_PLAT_A)
+    MCNAPI void toggleMuteChat();
+
+    MCNAPI void updateGuiScaleAndScreenSize(
+        ::Vec2 const&                  totalScreenSize,
+        ::Vec2 const&                  safeZone,
+        ::Vec2 const&                  clientScreenSize,
+        ::cg::math::Rect<float> const& clientViewportModifiers
+    );
+
+    MCNAPI void updatePointerLocation(short x, short y);
+
+    MCNAPI void useEditorGuiScale(bool shouldUse);
+
+    MCNAPI bool wasToolbarClicked() const;
+#endif
+    // NOLINTEND
+
+public:
+    // prevent constructor by default
+    // NOLINTBEGIN
+    GuiData& operator=(GuiData const&);
+    GuiData();
+    GuiData(GuiData const&);
+    // NOLINTEND
+
+public:
+    // static functions
+    // NOLINTBEGIN
+#if defined(LL_PLAT_A)
+    MCNAPI static int calculateMinimumAllowedScale(int const maxScale);
+
+    MCNAPI static float resolveGuiScale(int index);
+#endif
     // NOLINTEND
 
 public:
@@ -350,12 +590,32 @@ public:
 public:
     // constructor thunks
     // NOLINTBEGIN
-    MCNAPI void* $ctor(::IClientInstance& client);
+    MCNAPI void* $constructor(::IClientInstance& client);
+    // NOLINTEND
+
+public:
+    // destructor thunk
+    // NOLINTBEGIN
+#if defined(LL_PLAT_A)
+    MCNAPI void $destructor();
+#endif
     // NOLINTEND
 
 public:
     // virtual function thunks
     // NOLINTBEGIN
     MCNAPI void $onConfigChanged(::Config const& c);
+    // NOLINTEND
+
+public:
+    // vftables
+    // NOLINTBEGIN
+#if defined(LL_PLAT_A)
+    MCNAPI static void** $vftable();
+
+    MCNAPI static void** $vftableForAppPlatformListener();
+
+    MCNAPI static void** $vftableForEnableNonOwnerReferences();
+#endif
     // NOLINTEND
 };

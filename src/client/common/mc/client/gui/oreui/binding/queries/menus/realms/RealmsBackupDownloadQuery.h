@@ -23,26 +23,24 @@ class RealmsBackupDownloadQuery : public ::OreUI::QueryBase<::OreUI::RealmsBacku
 public:
     // member variables
     // NOLINTBEGIN
-    ::ll::TypedStorage<8, 24, ::Bedrock::NotNullNonOwnerPtr<::Realms::RealmsBackupDownloader>> mBackupDownloader;
-    ::ll::TypedStorage<8, 176, ::OreUI::Property<::Realms::BackupDownloadState, ::Realms::BackupDownloadState>> mState;
-    ::ll::TypedStorage<8, 176, ::OreUI::Property<float, float>> mProgress;
-    ::ll::TypedStorage<8, 176, ::OreUI::Property<::Realms::DownloadBackupState, ::Realms::DownloadBackupState>>
-        mDownloadState;
-    ::ll::TypedStorage<
-        8,
-        176,
-        ::OreUI::Property<
-            ::std::optional<::Realms::DownloadBackupFailureReason>,
-            ::std::optional<::Realms::DownloadBackupFailureReason>>>
-                                                                mDownloadFailureReason;
-    ::ll::TypedStorage<8, 176, ::OreUI::Property<float, float>> mDownloadProgress;
-    ::ll::TypedStorage<8, 16, ::Bedrock::PubSub::Subscription>  mChangedSubscription;
-    ::ll::TypedStorage<8, 16, ::Bedrock::PubSub::Subscription>  mDownloadStateChangedSubscription;
+    ::Bedrock::NotNullNonOwnerPtr<::Realms::RealmsBackupDownloader>                 mBackupDownloader;
+    ::OreUI::Property<::Realms::BackupDownloadState, ::Realms::BackupDownloadState> mState;
+    ::OreUI::Property<float, float>                                                 mProgress;
+    ::OreUI::Property<::Realms::DownloadBackupState, ::Realms::DownloadBackupState> mDownloadState;
+    ::OreUI::Property<
+        ::std::optional<::Realms::DownloadBackupFailureReason>,
+        ::std::optional<::Realms::DownloadBackupFailureReason>>
+                                    mDownloadFailureReason;
+    ::OreUI::Property<float, float> mDownloadProgress;
+    ::Bedrock::PubSub::Subscription mChangedSubscription;
+    ::Bedrock::PubSub::Subscription mDownloadStateChangedSubscription;
     // NOLINTEND
 
 public:
-    // prevent constructor by default
-    RealmsBackupDownloadQuery();
+    // virtual functions
+    // NOLINTBEGIN
+    virtual ~RealmsBackupDownloadQuery() /*override*/ = default;
+    // NOLINTEND
 
 public:
     // member functions
@@ -53,15 +51,39 @@ public:
     // NOLINTEND
 
 public:
+    // prevent constructor by default
+    // NOLINTBEGIN
+    RealmsBackupDownloadQuery();
+    // NOLINTEND
+
+public:
     // static variables
     // NOLINTBEGIN
-    MCNAPI static ::std::add_lvalue_reference_t<char const[]> NAME();
+    MCNAPI static ::std::add_lvalue_reference_t<char const[47]> NAME();
     // NOLINTEND
 
 public:
     // constructor thunks
     // NOLINTBEGIN
-    MCNAPI void* $ctor(::OreUI::GameDependencies const& game);
+    MCNAPI void* $constructor(::OreUI::GameDependencies const& game);
+    // NOLINTEND
+
+public:
+    // destructor thunk
+    // NOLINTBEGIN
+#if defined(LL_PLAT_A)
+    MCNAPI void $destructor();
+#endif
+    // NOLINTEND
+
+public:
+    // vftables
+    // NOLINTBEGIN
+#if defined(LL_PLAT_A)
+    MCNAPI static void** $vftable();
+
+    MCNAPI static void** $vftableForPropertyObject();
+#endif
     // NOLINTEND
 };
 

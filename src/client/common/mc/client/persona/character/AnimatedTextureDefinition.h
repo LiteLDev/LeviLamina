@@ -9,34 +9,53 @@ struct AnimatedTextureDefinition {
 public:
     // member variables
     // NOLINTBEGIN
-    ::ll::UntypedStorage<4, 4>  mUnk15d258;
-    ::ll::UntypedStorage<4, 4>  mUnk82d7c8;
-    ::ll::UntypedStorage<8, 32> mUnke5ab4e;
-    ::ll::UntypedStorage<8, 32> mUnk77d307;
-    ::ll::UntypedStorage<4, 4>  mUnk1895ca;
-    ::ll::UntypedStorage<4, 4>  mUnk4ac7f6;
-    ::ll::UntypedStorage<4, 4>  mUnk79086d;
+    ::ll::UntypedStorage<4, 4>                     mUnk614a2c;
+    ::ll::UntypedStorage<4, 4>                     mUnk7d75f6;
+    ::ll::UntypedStorage<8, LL_PLATVAL_SC(24, 32)> mUnka0fafc;
+    ::ll::UntypedStorage<8, LL_PLATVAL_SC(24, 32)> mUnk6911e4;
+    ::ll::UntypedStorage<4, 4>                     mUnkd4efb4;
+    ::ll::UntypedStorage<4, 4>                     mUnk7ee207;
+    ::ll::UntypedStorage<4, 4>                     mUnk772235;
     // NOLINTEND
-
-public:
-    // prevent constructor by default
-    AnimatedTextureDefinition& operator=(AnimatedTextureDefinition const&);
-    AnimatedTextureDefinition(AnimatedTextureDefinition const&);
-    AnimatedTextureDefinition();
 
 public:
     // member functions
     // NOLINTBEGIN
+#if defined(LL_PLAT_C)
     MCNAPI AnimatedTextureDefinition(
         ::persona::AnimatedTextureType type,
         ::std::string const&           geoID,
         ::std::string const&           textureID
     );
+#endif
+    // NOLINTEND
+
+public:
+    // special member functions without symbols
+    // NOLINTBEGIN
+    AnimatedTextureDefinition() = default;
+
+#if defined(LL_PLAT_A)
+    AnimatedTextureDefinition(
+        ::persona::AnimatedTextureType type,
+        ::std::string const&           geoID,
+        ::std::string const&           textureID
+    );
+#endif
+    // NOLINTEND
+
+public:
+    // prevent constructor by default
+    // NOLINTBEGIN
+    AnimatedTextureDefinition& operator=(AnimatedTextureDefinition const&);
     // NOLINTEND
 
 public:
     // constructor thunks
     // NOLINTBEGIN
-    MCNAPI void* $ctor(::persona::AnimatedTextureType type, ::std::string const& geoID, ::std::string const& textureID);
+#if defined(LL_PLAT_C)
+    MCNAPI void*
+    $constructor(::persona::AnimatedTextureType type, ::std::string const& geoID, ::std::string const& textureID);
+#endif
     // NOLINTEND
 };

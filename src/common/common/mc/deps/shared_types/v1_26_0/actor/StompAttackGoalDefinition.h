@@ -16,14 +16,16 @@ struct StompAttackGoalDefinition : public ::SharedTypes::v1_26_0::MeleeAttackGoa
 public:
     // member variables
     // NOLINTBEGIN
-    ::ll::TypedStorage<4, 4, float> mStompRangeMultiplier;
-    ::ll::TypedStorage<4, 4, float> mNoDamageRangeMultiplier;
+    float mStompRangeMultiplier;
+    float mNoDamageRangeMultiplier;
     // NOLINTEND
 
 public:
     // member functions
     // NOLINTBEGIN
+#if !defined(LL_PLAT_A)
     MCNAPI StompAttackGoalDefinition();
+#endif
     // NOLINTEND
 
 public:
@@ -35,13 +37,17 @@ public:
 public:
     // static variables
     // NOLINTBEGIN
-    MCNAPI static ::std::string_view const& NAME();
+#if !defined(LL_PLAT_A)
+    MCAPI static ::std::string_view const& NAME();
+#endif
     // NOLINTEND
 
 public:
     // constructor thunks
     // NOLINTBEGIN
-    MCNAPI void* $ctor();
+#if !defined(LL_PLAT_A)
+    MCNAPI void* $constructor();
+#endif
     // NOLINTEND
 };
 

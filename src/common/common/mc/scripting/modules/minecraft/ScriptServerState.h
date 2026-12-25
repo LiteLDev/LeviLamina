@@ -5,11 +5,11 @@
 namespace ScriptModuleMinecraft {
 
 enum class ScriptServerState : int {
-    PreInit               = 0,
-    ScriptLoaded          = 1,
-    Finalized             = 2,
-    ReloadingPreInit      = 3,
-    ReloadingScriptLoaded = 4,
+    PreInit                = 0,
+    ScriptLoaded           = 1,
+    Finalized              = 2,
+    Reloading_PreInit      = 3,
+    Reloading_ScriptLoaded = 4,
 };
 
 }

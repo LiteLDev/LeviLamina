@@ -15,21 +15,21 @@ class ClientIdentityAssertionGenerator : public ::NetherNet::IIdentityAssertionG
 public:
     // member variables
     // NOLINTBEGIN
-    ::ll::UntypedStorage<8, 80> mUnkb3f8b7;
-    ::ll::UntypedStorage<8, 32> mUnk1c6413;
-    ::ll::UntypedStorage<8, 32> mUnk2ea050;
+    ::ll::UntypedStorage<8, LL_PLATVAL_CA(80, 64)> mUnkf90226;
+    ::ll::UntypedStorage<8, LL_PLATVAL_CA(32, 24)> mUnk62ebba;
+    ::ll::UntypedStorage<8, LL_PLATVAL_CA(32, 24)> mUnk9a0acb;
     // NOLINTEND
-
-public:
-    // prevent constructor by default
-    ClientIdentityAssertionGenerator& operator=(ClientIdentityAssertionGenerator const&);
-    ClientIdentityAssertionGenerator(ClientIdentityAssertionGenerator const&);
-    ClientIdentityAssertionGenerator();
 
 public:
     // virtual functions
     // NOLINTBEGIN
+#if defined(LL_PLAT_S)
     virtual ~ClientIdentityAssertionGenerator() /*override*/ = default;
+#endif
+
+#if !defined(LL_PLAT_S)
+    virtual ~ClientIdentityAssertionGenerator() /*override*/;
+#endif
 
     virtual ::std::optional<::std::string> createAssertion(::std::string const& fingerprints) /*override*/;
 
@@ -39,28 +39,58 @@ public:
 public:
     // member functions
     // NOLINTBEGIN
-#ifdef LL_PLAT_C
+#if !defined(LL_PLAT_S)
     MCNAPI ClientIdentityAssertionGenerator(::PrivateKeyManager const& signingKey, ::RawGameServerToken token);
 #endif
     // NOLINTEND
 
 public:
+    // special member functions without symbols
+    // NOLINTBEGIN
+#if defined(LL_PLAT_S)
+    ClientIdentityAssertionGenerator(::PrivateKeyManager const& signingKey, ::RawGameServerToken token);
+#endif
+    // NOLINTEND
+
+public:
+    // prevent constructor by default
+    // NOLINTBEGIN
+    ClientIdentityAssertionGenerator& operator=(ClientIdentityAssertionGenerator const&);
+    ClientIdentityAssertionGenerator();
+    ClientIdentityAssertionGenerator(ClientIdentityAssertionGenerator const&);
+    // NOLINTEND
+
+public:
     // constructor thunks
     // NOLINTBEGIN
-#ifdef LL_PLAT_C
-    MCNAPI void* $ctor(::PrivateKeyManager const& signingKey, ::RawGameServerToken token);
+#if !defined(LL_PLAT_S)
+    MCNAPI void* $constructor(::PrivateKeyManager const& signingKey, ::RawGameServerToken token);
+#endif
+    // NOLINTEND
+
+public:
+    // destructor thunk
+    // NOLINTBEGIN
+#if !defined(LL_PLAT_S)
+    MCNAPI void $destructor();
 #endif
     // NOLINTEND
 
 public:
     // virtual function thunks
     // NOLINTBEGIN
-#ifdef LL_PLAT_C
+#if !defined(LL_PLAT_S)
     MCNAPI ::std::optional<::std::string> $createAssertion(::std::string const& fingerprints);
 
     MCNAPI ::std::string_view $idpDomain() const;
 #endif
+    // NOLINTEND
 
-
+public:
+    // vftables
+    // NOLINTBEGIN
+#if defined(LL_PLAT_A)
+    MCNAPI static void** $vftable();
+#endif
     // NOLINTEND
 };

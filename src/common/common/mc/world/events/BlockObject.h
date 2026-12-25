@@ -14,7 +14,7 @@ struct BlockObject {
 public:
     // member variables
     // NOLINTBEGIN
-    ::ll::TypedStorage<8, 8, ::gsl::not_null<::BlockSource*>> mRegion;
-    ::ll::TypedStorage<4, 12, ::BlockPos>                     mPos;
+    ::gsl::not_null<::BlockSource*> mRegion;
+    ::BlockPos                      mPos;
     // NOLINTEND
 };

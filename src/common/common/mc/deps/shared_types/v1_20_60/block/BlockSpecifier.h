@@ -17,13 +17,15 @@ public:
     // BlockSpecifier inner types define
     using StateMap = ::std::unordered_map<::std::string, ::std::variant<int, bool, ::std::string>>;
 
+#if !defined(LL_PLAT_A)
     using StateMapValue = ::std::variant<int, bool, ::std::string>;
+#endif
 
 public:
     // member variables
     // NOLINTBEGIN
-    ::ll::TypedStorage<8, 32, ::SharedTypes::Reference<0>>                                                   mBlockName;
-    ::ll::TypedStorage<8, 64, ::std::unordered_map<::std::string, ::std::variant<int, bool, ::std::string>>> mStates;
+    ::SharedTypes::Reference<(::SharedTypes::AssetType)0>                         mBlockName;
+    ::std::unordered_map<::std::string, ::std::variant<int, bool, ::std::string>> mStates;
     // NOLINTEND
 
 public:
@@ -41,7 +43,7 @@ public:
 public:
     // destructor thunk
     // NOLINTBEGIN
-    MCNAPI void $dtor();
+    MCNAPI void $destructor();
     // NOLINTEND
 };
 

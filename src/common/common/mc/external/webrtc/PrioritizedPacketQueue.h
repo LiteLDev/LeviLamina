@@ -3,11 +3,11 @@
 #include "mc/_HeaderOutputPredefine.h"
 
 // auto generated inclusion list
-#include "mc/external/absl/InlinedVector.h"
 #include "mc/external/webrtc/RtpPacketMediaType.h"
 
 // auto generated forward declare list
 // clang-format off
+namespace absl { template <typename T0, uint64 T1, typename T2> class InlinedVector; }
 namespace webrtc { class DataSize; }
 namespace webrtc { class RtpPacketToSend; }
 namespace webrtc { class TimeDelta; }
@@ -30,27 +30,33 @@ public:
     public:
         // member variables
         // NOLINTBEGIN
-        ::ll::UntypedStorage<8, 8> mUnk3c7bfe;
-        ::ll::UntypedStorage<8, 8> mUnk92bd57;
-        ::ll::UntypedStorage<8, 8> mUnk885886;
+        ::ll::UntypedStorage<8, 8> mUnke89ea0;
+        ::ll::UntypedStorage<8, 8> mUnk242a6c;
+        ::ll::UntypedStorage<8, 8> LL_PLATVAL_CA(mUnkb48d38, mUnkf5b506);
         // NOLINTEND
-
-    public:
-        // prevent constructor by default
-        QueuedPacket& operator=(QueuedPacket const&);
-        QueuedPacket(QueuedPacket const&);
-        QueuedPacket();
 
     public:
         // member functions
         // NOLINTBEGIN
         MCNAPI ~QueuedPacket();
+
+#if defined(LL_PLAT_A)
+        MCNAPI ::webrtc::DataSize PacketSize() const;
+#endif
+        // NOLINTEND
+
+    public:
+        // prevent constructor by default
+        // NOLINTBEGIN
+        QueuedPacket& operator=(QueuedPacket const&);
+        QueuedPacket();
+        QueuedPacket(QueuedPacket const&);
         // NOLINTEND
 
     public:
         // destructor thunk
         // NOLINTBEGIN
-        MCNAPI void $dtor();
+        MCNAPI void $destructor();
         // NOLINTEND
     };
 
@@ -58,52 +64,108 @@ public:
     public:
         // member variables
         // NOLINTBEGIN
-        ::ll::UntypedStorage<8, 200> mUnk471ff8;
-        ::ll::UntypedStorage<8, 8>   mUnk27b62d;
-        ::ll::UntypedStorage<4, 4>   mUnk43db29;
+        ::ll::UntypedStorage<8, LL_PLATVAL_CA(200, 240)> mUnk3acf84;
+        ::ll::UntypedStorage<8, 8>                       mUnk8355d1;
+        ::ll::UntypedStorage<4, 4>                       mUnk65ae7f;
         // NOLINTEND
-
-    public:
-        // prevent constructor by default
-        StreamQueue& operator=(StreamQueue const&);
-        StreamQueue(StreamQueue const&);
-        StreamQueue();
 
     public:
         // member functions
         // NOLINTBEGIN
+#if defined(LL_PLAT_A)
+        MCNAPI explicit StreamQueue(::webrtc::Timestamp creation_time);
+
+        MCNAPI ~StreamQueue();
+
+        MCNAPI ::std::array<::std::deque<::webrtc::PrioritizedPacketQueue::QueuedPacket>, 5> DequeueAll();
+#endif
+
         MCNAPI ::webrtc::PrioritizedPacketQueue::QueuedPacket DequeuePacket(int priority_level);
+
+#if defined(LL_PLAT_A)
+        MCNAPI bool EnqueuePacket(::webrtc::PrioritizedPacketQueue::QueuedPacket packet, int priority_level);
+
+        MCNAPI bool HasPacketsAtPrio(int priority_level) const;
+
+        MCNAPI bool IsEmpty() const;
+
+        MCNAPI ::webrtc::Timestamp LastEnqueueTime() const;
+
+        MCNAPI ::webrtc::Timestamp LeadingPacketEnqueueTime(int priority_level) const;
+#endif
+        // NOLINTEND
+
+    public:
+        // special member functions without symbols
+        // NOLINTBEGIN
+        StreamQueue(::webrtc::PrioritizedPacketQueue::StreamQueue const&) = default;
+
+        StreamQueue(::webrtc::PrioritizedPacketQueue::StreamQueue&&) = default;
+
+#if !defined(LL_PLAT_A)
+        explicit StreamQueue(::webrtc::Timestamp creation_time);
+#endif
+
+        ::webrtc::PrioritizedPacketQueue::StreamQueue&
+        operator=(::webrtc::PrioritizedPacketQueue::StreamQueue const&) = default;
+
+        ::webrtc::PrioritizedPacketQueue::StreamQueue&
+        operator=(::webrtc::PrioritizedPacketQueue::StreamQueue&&) = default;
+        // NOLINTEND
+
+    public:
+        // prevent constructor by default
+        // NOLINTBEGIN
+        StreamQueue();
+        // NOLINTEND
+
+    public:
+        // constructor thunks
+        // NOLINTBEGIN
+#if defined(LL_PLAT_A)
+        MCNAPI void* $constructor(::webrtc::Timestamp creation_time);
+#endif
+        // NOLINTEND
+
+    public:
+        // destructor thunk
+        // NOLINTBEGIN
+#if defined(LL_PLAT_A)
+        MCNAPI void $destructor();
+#endif
         // NOLINTEND
     };
 
 public:
     // member variables
     // NOLINTBEGIN
-    ::ll::UntypedStorage<1, 1>   mUnk3309b2;
-    ::ll::UntypedStorage<8, 48>  mUnk5c7bb7;
-    ::ll::UntypedStorage<8, 8>   mUnka15ad9;
-    ::ll::UntypedStorage<8, 8>   mUnk33d378;
-    ::ll::UntypedStorage<4, 4>   mUnk54e8e5;
-    ::ll::UntypedStorage<4, 20>  mUnkee0614;
-    ::ll::UntypedStorage<8, 8>   mUnkf7e635;
-    ::ll::UntypedStorage<8, 8>   mUnk1d9a31;
-    ::ll::UntypedStorage<1, 1>   mUnkd68fd2;
-    ::ll::UntypedStorage<8, 8>   mUnk711dff;
-    ::ll::UntypedStorage<8, 64>  mUnk30bbbf;
-    ::ll::UntypedStorage<8, 200> mUnkb25208;
-    ::ll::UntypedStorage<4, 4>   mUnk9b20c7;
-    ::ll::UntypedStorage<8, 16>  mUnk578494;
+    ::ll::UntypedStorage<1, 1>                       mUnk3309b2;
+    ::ll::UntypedStorage<8, 48>                      mUnk5c9307;
+    ::ll::UntypedStorage<8, 8>                       mUnk652c1f;
+    ::ll::UntypedStorage<8, 8>                       mUnkc5ef6c;
+    ::ll::UntypedStorage<4, 4>                       mUnk172f62;
+    ::ll::UntypedStorage<4, 20>                      mUnk6e87e7;
+    ::ll::UntypedStorage<8, 8>                       mUnk5c8ae6;
+    ::ll::UntypedStorage<8, 8>                       mUnk1931a6;
+    ::ll::UntypedStorage<1, 1>                       mUnkd68fd2;
+    ::ll::UntypedStorage<8, 8>                       mUnk67ae4a;
+    ::ll::UntypedStorage<8, LL_PLATVAL_CA(64, 40)>   mUnk1c5e86;
+    ::ll::UntypedStorage<8, LL_PLATVAL_CA(200, 240)> mUnka31f5f;
+    ::ll::UntypedStorage<4, 4>                       mUnk832920;
+    ::ll::UntypedStorage<8, LL_PLATVAL_CA(16, 24)>   mUnk477510;
     // NOLINTEND
-
-public:
-    // prevent constructor by default
-    PrioritizedPacketQueue& operator=(PrioritizedPacketQueue const&);
-    PrioritizedPacketQueue(PrioritizedPacketQueue const&);
-    PrioritizedPacketQueue();
 
 public:
     // member functions
     // NOLINTBEGIN
+    MCNAPI PrioritizedPacketQueue(
+        ::webrtc::Timestamp      creation_time,
+        bool                     prioritize_audio_retransmission,
+        ::webrtc::PacketQueueTTL packet_queue_ttl
+    );
+
+    MCNAPI ~PrioritizedPacketQueue();
+
     MCNAPI ::webrtc::TimeDelta AverageQueueTime() const;
 
     MCNAPI void DequeuePacketInternal(::webrtc::PrioritizedPacketQueue::QueuedPacket& packet);
@@ -122,12 +184,6 @@ public:
 
     MCNAPI ::std::unique_ptr<::webrtc::RtpPacketToSend> Pop();
 
-    MCNAPI PrioritizedPacketQueue(
-        ::webrtc::Timestamp      creation_time,
-        bool                     prioritize_audio_retransmission,
-        ::webrtc::PacketQueueTTL packet_queue_ttl
-    );
-
     MCNAPI void PurgeOldPacketsAtPriorityLevel(int prio_level, ::webrtc::Timestamp now);
 
     MCNAPI void Push(::webrtc::Timestamp enqueue_time, ::std::unique_ptr<::webrtc::RtpPacketToSend> packet);
@@ -138,11 +194,27 @@ public:
 
     MCNAPI int SizeInPackets() const;
 
+#if defined(LL_PLAT_A)
+    MCNAPI ::std::array<int, 5> const& SizeInPacketsPerRtpPacketMediaType() const;
+#endif
+
     MCNAPI ::webrtc::DataSize SizeInPayloadBytes() const;
 
     MCNAPI void UpdateAverageQueueTime(::webrtc::Timestamp now);
+    // NOLINTEND
 
-    MCNAPI ~PrioritizedPacketQueue();
+public:
+    // special member functions without symbols
+    // NOLINTBEGIN
+    PrioritizedPacketQueue(::webrtc::PrioritizedPacketQueue const&) = default;
+
+    ::webrtc::PrioritizedPacketQueue& operator=(::webrtc::PrioritizedPacketQueue const&) = default;
+    // NOLINTEND
+
+public:
+    // prevent constructor by default
+    // NOLINTBEGIN
+    PrioritizedPacketQueue();
     // NOLINTEND
 
 public:
@@ -155,7 +227,7 @@ public:
 public:
     // constructor thunks
     // NOLINTBEGIN
-    MCNAPI void* $ctor(
+    MCNAPI void* $constructor(
         ::webrtc::Timestamp      creation_time,
         bool                     prioritize_audio_retransmission,
         ::webrtc::PacketQueueTTL packet_queue_ttl
@@ -165,7 +237,7 @@ public:
 public:
     // destructor thunk
     // NOLINTBEGIN
-    MCNAPI void $dtor();
+    MCNAPI void $destructor();
     // NOLINTEND
 };
 

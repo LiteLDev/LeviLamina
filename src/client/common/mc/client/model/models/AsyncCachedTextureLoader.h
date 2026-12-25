@@ -18,13 +18,9 @@ class AsyncCachedTextureLoader {
 public:
     // member variables
     // NOLINTBEGIN
-    ::ll::TypedStorage<8, 336, ::TaskGroup>                   mTaskGroup;
-    ::ll::TypedStorage<8, 16, ::std::set<::ResourceLocation>> mQueuedImages;
+    ::TaskGroup                    mTaskGroup;
+    ::std::set<::ResourceLocation> mQueuedImages;
     // NOLINTEND
-
-public:
-    // prevent constructor by default
-    AsyncCachedTextureLoader();
 
 public:
     // member functions
@@ -32,21 +28,27 @@ public:
     MCNAPI
     AsyncCachedTextureLoader(::WorkerPool& workerPool, ::Scheduler& scheduler, ::std::string const& taskGroupName);
 
+    MCNAPI ~AsyncCachedTextureLoader();
+
     MCNAPI ::cg::ImageBuffer*
     getCachedImageOrLoadAsync(::ResourceLocation const& imageToLoad, ::mce::TextureGroup& textureGroup);
+    // NOLINTEND
 
-    MCNAPI ~AsyncCachedTextureLoader();
+public:
+    // prevent constructor by default
+    // NOLINTBEGIN
+    AsyncCachedTextureLoader();
     // NOLINTEND
 
 public:
     // constructor thunks
     // NOLINTBEGIN
-    MCNAPI void* $ctor(::WorkerPool& workerPool, ::Scheduler& scheduler, ::std::string const& taskGroupName);
+    MCNAPI void* $constructor(::WorkerPool& workerPool, ::Scheduler& scheduler, ::std::string const& taskGroupName);
     // NOLINTEND
 
 public:
     // destructor thunk
     // NOLINTBEGIN
-    MCNAPI void $dtor();
+    MCNAPI void $destructor();
     // NOLINTEND
 };

@@ -6,6 +6,6 @@ class ItemStackNetManagerEnabledComponent {
 public:
     // member variables
     // NOLINTBEGIN
-    ::ll::TypedStorage<4, 4, ::std::atomic<int>> mManagerCounter;
+    ::std::atomic<int> mManagerCounter;
     // NOLINTEND
 };

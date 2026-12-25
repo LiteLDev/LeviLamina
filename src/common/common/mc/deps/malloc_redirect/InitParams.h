@@ -11,9 +11,9 @@ struct InitParams {
 public:
     // member variables
     // NOLINTBEGIN
-    ::ll::TypedStorage<8, 64, ::Bedrock::MallocRedirect::AllocationFunctions> redirectedAllocationFunctions;
-    ::ll::TypedStorage<8, 8, void (*)(char const*)>                           onFatalError;
-    ::ll::TypedStorage<1, 1, bool>                                            supportReentrancy;
+    ::Bedrock::MallocRedirect::AllocationFunctions redirectedAllocationFunctions;
+    void (*onFatalError)(char const*);
+    bool supportReentrancy;
     // NOLINTEND
 };
 

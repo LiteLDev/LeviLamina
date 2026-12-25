@@ -21,17 +21,13 @@ struct InvitableFriendBindings {
 public:
     // member variables
     // NOLINTBEGIN
-    ::ll::TypedStorage<1, 1, ::Social::FriendInviteType>       mFriendInviteType;
-    ::ll::TypedStorage<8, 32, ::std::string>                   mUserId;
-    ::ll::TypedStorage<8, 32, ::std::string>                   mPlayerName;
-    ::ll::TypedStorage<4, 4, ::Social::UserPresenceResult>     mPresence;
-    ::ll::TypedStorage<8, 176, ::OreUI::AllowListProfileImage> mProfileImage;
-    ::ll::TypedStorage<8, 96, ::OreUI::AllowListPath>          mPlatformImage;
+    ::Social::FriendInviteType     mFriendInviteType;
+    ::std::string                  mUserId;
+    ::std::string                  mPlayerName;
+    ::Social::UserPresenceResult   mPresence;
+    ::OreUI::AllowListProfileImage mProfileImage;
+    ::OreUI::AllowListPath         mPlatformImage;
     // NOLINTEND
-
-public:
-    // prevent constructor by default
-    InvitableFriendBindings();
 
 public:
     // member functions
@@ -42,17 +38,31 @@ public:
         ::Bedrock::NotNullNonOwnerPtr<::OreUI::IResourceAllowList> resourceAllowList
     );
 
+    MCNAPI ~InvitableFriendBindings();
+
     MCNAPI ::std::string const& getActiveProfileImage() const;
+    // NOLINTEND
+
+public:
+    // prevent constructor by default
+    // NOLINTBEGIN
+    InvitableFriendBindings();
     // NOLINTEND
 
 public:
     // constructor thunks
     // NOLINTBEGIN
-    MCNAPI void* $ctor(
+    MCNAPI void* $constructor(
         ::Social::FriendData const&                                friendData,
         ::Social::FriendInviteType                                 inviteEntryType,
         ::Bedrock::NotNullNonOwnerPtr<::OreUI::IResourceAllowList> resourceAllowList
     );
+    // NOLINTEND
+
+public:
+    // destructor thunk
+    // NOLINTBEGIN
+    MCNAPI void $destructor();
     // NOLINTEND
 };
 

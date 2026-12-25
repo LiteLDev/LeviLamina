@@ -17,8 +17,16 @@ struct ScriptCameraFixedBoomOptions {
 public:
     // member variables
     // NOLINTBEGIN
-    ::ll::TypedStorage<4, 12, ::std::optional<::Vec2>> mViewOffset;
-    ::ll::TypedStorage<4, 16, ::std::optional<::Vec3>> mEntityOffset;
+    ::std::optional<::Vec2> mViewOffset;
+    ::std::optional<::Vec3> mEntityOffset;
+    // NOLINTEND
+
+public:
+    // member functions
+    // NOLINTBEGIN
+#if defined(LL_PLAT_A)
+    MCNAPI bool operator==(::ScriptModuleMinecraft::ScriptCameraFixedBoomOptions const& other) const;
+#endif
     // NOLINTEND
 
 public:

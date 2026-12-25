@@ -19,13 +19,13 @@ class SculkSpreader {
 public:
     // member variables
     // NOLINTBEGIN
-    ::ll::TypedStorage<1, 1, bool>                                mIsWorldGen;
-    ::ll::TypedStorage<4, 4, int>                                 mGrowthSpawnCost;
-    ::ll::TypedStorage<4, 4, int>                                 mNoGrowthRadius;
-    ::ll::TypedStorage<4, 4, int>                                 mChargeDecayRate;
-    ::ll::TypedStorage<4, 4, int>                                 mAdditionalDecayRate;
-    ::ll::TypedStorage<8, 24, ::std::vector<::SculkChargeCursor>> mCursors;
-    ::ll::TypedStorage<8, 16, ::std::set<::Block const*>>         mSculkReplaceableBlocks;
+    bool                               mIsWorldGen;
+    int                                mGrowthSpawnCost;
+    int                                mNoGrowthRadius;
+    int                                mChargeDecayRate;
+    int                                mAdditionalDecayRate;
+    ::std::vector<::SculkChargeCursor> mCursors;
+    ::std::set<::Block const*>         mSculkReplaceableBlocks;
     // NOLINTEND
 
 public:
@@ -33,6 +33,7 @@ public:
     // NOLINTBEGIN
     MCNAPI SculkSpreader();
 
+#if !defined(LL_PLAT_A)
     MCNAPI SculkSpreader(
         bool isWorldGen,
         int  growthSpawnCost,
@@ -40,11 +41,39 @@ public:
         int  chargeDecayRate,
         int  additionalDecayRate
     );
+#endif
+
+#if defined(LL_PLAT_A)
+    MCNAPI SculkSpreader(
+        bool const isWorldGen,
+        int const  growthSpawnCost,
+        int const  noGrowthRadius,
+        int const  chargeDecayRate,
+        int const  additionalDecayRate
+    );
+#endif
+
+    MCNAPI ~SculkSpreader();
+
+#if defined(LL_PLAT_A)
+    MCNAPI void addCursors(::BlockPos const& pos, int charge);
+
+    MCNAPI void clearCursors();
+
+    MCNAPI ::BlockPos getCursorPosition(int index) const;
+
+    MCNAPI int getMaxCharge() const;
+
+    MCNAPI int getNumberOfCursors() const;
+
+    MCNAPI int getTotalCharge() const;
+#endif
 
     MCNAPI void load(::CompoundTag const& tag);
 
     MCNAPI void save(::CompoundTag& tag) const;
 
+#if !defined(LL_PLAT_A)
     MCNAPI void updateCursors(
         ::IBlockWorldGenAPI& target,
         ::BlockSource*       region,
@@ -52,14 +81,48 @@ public:
         ::Random&            random,
         bool                 spreadVeins
     );
+#endif
+
+#if defined(LL_PLAT_A)
+    MCNAPI void updateCursors(
+        ::IBlockWorldGenAPI& target,
+        ::BlockSource*       region,
+        ::BlockPos const&    originPos,
+        ::Random&            random,
+        bool const           spreadVeins
+    );
+#endif
     // NOLINTEND
 
 public:
     // constructor thunks
     // NOLINTBEGIN
-    MCNAPI void* $ctor();
+    MCNAPI void* $constructor();
 
-    MCNAPI void*
-    $ctor(bool isWorldGen, int growthSpawnCost, int noGrowthRadius, int chargeDecayRate, int additionalDecayRate);
+#if !defined(LL_PLAT_A)
+    MCNAPI void* $constructor(
+        bool isWorldGen,
+        int  growthSpawnCost,
+        int  noGrowthRadius,
+        int  chargeDecayRate,
+        int  additionalDecayRate
+    );
+#endif
+
+#if defined(LL_PLAT_A)
+    MCNAPI void* $constructor(
+        bool const isWorldGen,
+        int const  growthSpawnCost,
+        int const  noGrowthRadius,
+        int const  chargeDecayRate,
+        int const  additionalDecayRate
+    );
+#endif
+    // NOLINTEND
+
+public:
+    // destructor thunk
+    // NOLINTBEGIN
+    MCNAPI void $destructor();
     // NOLINTEND
 };

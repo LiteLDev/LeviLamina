@@ -17,7 +17,7 @@ public:
 
     virtual void OnMessage(::webrtc::DataBuffer const& buffer) = 0;
 
-    virtual void OnBufferedAmountChange(uint64 sent_data_size);
+    virtual void OnBufferedAmountChange(uint64);
 
     virtual bool IsOkToCallOnTheNetworkThread();
 

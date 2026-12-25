@@ -3,46 +3,78 @@
 #include "mc/_HeaderOutputPredefine.h"
 
 // auto generated inclusion list
-#include "mc/platform/Result.h"
+#include "mc/world/inventory/network/ItemStackRequestAction.h"
 #include "mc/world/inventory/network/TypedServerNetId.h"
 #include "mc/world/inventory/network/crafting/ItemStackRequestActionCraft.h"
+#include "mc/world/inventory/network/crafting/ItemStackRequestActionCraftBase.h"
+#include "mc/world/item/ItemDescriptor.h"
+#include "mc/world/item/ItemDescriptorCount.h"
+#include "mc/world/item/crafting/RecipeIngredient.h"
 
 // auto generated forward declare list
 // clang-format off
 class BinaryStream;
 class ReadOnlyBinaryStream;
-class RecipeIngredient;
+namespace Bedrock { template <typename T0, typename T1> class Result; }
 struct RecipeNetIdTag;
 // clang-format on
 
-class ItemStackRequestActionCraftRecipeAuto : public ::ItemStackRequestActionCraft<::RecipeNetId, 13> {
+class ItemStackRequestActionCraftRecipeAuto
+: public ::ItemStackRequestActionCraft<::RecipeNetId, (::ItemStackRequestActionType)13> {
 public:
     // member variables
     // NOLINTBEGIN
-    ::ll::TypedStorage<8, 24, ::std::vector<::RecipeIngredient>> mIngredients;
-    ::ll::TypedStorage<1, 1, uchar>                              mNumIngredients;
+    ::std::vector<::RecipeIngredient> mIngredients;
+    uchar                             mNumIngredients;
     // NOLINTEND
 
-#ifdef LL_PLAT_S
-#else // LL_PLAT_C
-public:
-    // prevent constructor by default
-    ItemStackRequestActionCraftRecipeAuto();
-
-#endif
 public:
     // virtual functions
     // NOLINTBEGIN
     virtual void _write(::BinaryStream& stream) const /*override*/;
 
     virtual ::Bedrock::Result<void> _read(::ReadOnlyBinaryStream& stream) /*override*/;
+
+    virtual ~ItemStackRequestActionCraftRecipeAuto() /*override*/ = default;
     // NOLINTEND
 
 public:
     // member functions
     // NOLINTBEGIN
-#ifdef LL_PLAT_C
+#if defined(LL_PLAT_A)
+    MCNAPI ItemStackRequestActionCraftRecipeAuto(::RecipeNetId const& recipeNetId, uchar const numCrafts);
+#endif
+
+#if defined(LL_PLAT_C)
     MCNAPI ItemStackRequestActionCraftRecipeAuto(
+        ::RecipeNetId const&                     recipeNetId,
+        uchar                                    numCrafts,
+        ::std::vector<::RecipeIngredient> const& ingredients
+    );
+#endif
+
+#if defined(LL_PLAT_A)
+    MCNAPI ItemStackRequestActionCraftRecipeAuto(
+        ::RecipeNetId const&                     recipeNetId,
+        uchar const                              numCrafts,
+        ::std::vector<::RecipeIngredient> const& ingredients
+    );
+
+    MCNAPI ::std::vector<::RecipeIngredient> const* getIngredients() const;
+#endif
+    // NOLINTEND
+
+public:
+    // special member functions without symbols
+    // NOLINTBEGIN
+    ItemStackRequestActionCraftRecipeAuto() = default;
+
+#if !defined(LL_PLAT_A)
+    ItemStackRequestActionCraftRecipeAuto(::RecipeNetId const& recipeNetId, uchar numCrafts);
+#endif
+
+#if defined(LL_PLAT_S)
+    ItemStackRequestActionCraftRecipeAuto(
         ::RecipeNetId const&                     recipeNetId,
         uchar                                    numCrafts,
         ::std::vector<::RecipeIngredient> const& ingredients
@@ -53,9 +85,32 @@ public:
 public:
     // constructor thunks
     // NOLINTBEGIN
-#ifdef LL_PLAT_C
-    MCNAPI void*
-    $ctor(::RecipeNetId const& recipeNetId, uchar numCrafts, ::std::vector<::RecipeIngredient> const& ingredients);
+#if defined(LL_PLAT_A)
+    MCNAPI void* $constructor(::RecipeNetId const& recipeNetId, uchar const numCrafts);
+#endif
+
+#if defined(LL_PLAT_C)
+    MCNAPI void* $constructor(
+        ::RecipeNetId const&                     recipeNetId,
+        uchar                                    numCrafts,
+        ::std::vector<::RecipeIngredient> const& ingredients
+    );
+#endif
+
+#if defined(LL_PLAT_A)
+    MCNAPI void* $constructor(
+        ::RecipeNetId const&                     recipeNetId,
+        uchar const                              numCrafts,
+        ::std::vector<::RecipeIngredient> const& ingredients
+    );
+#endif
+    // NOLINTEND
+
+public:
+    // destructor thunk
+    // NOLINTBEGIN
+#if defined(LL_PLAT_A)
+    MCNAPI void $destructor();
 #endif
     // NOLINTEND
 
@@ -65,8 +120,6 @@ public:
     MCNAPI void $_write(::BinaryStream& stream) const;
 
     MCNAPI ::Bedrock::Result<void> $_read(::ReadOnlyBinaryStream& stream);
-
-
     // NOLINTEND
 
 public:

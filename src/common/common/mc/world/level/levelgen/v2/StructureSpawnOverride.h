@@ -17,8 +17,20 @@ struct StructureSpawnOverride {
 public:
     // member variables
     // NOLINTBEGIN
-    ::ll::TypedStorage<1, 1, ::br::worldgen::StructureBoundingBoxType>           mBoundingBox;
-    ::ll::TypedStorage<8, 32, ::WeightedRandomList<::br::worldgen::SpawnerData>> mSpawnOverrides;
+    ::br::worldgen::StructureBoundingBoxType          mBoundingBox;
+    ::WeightedRandomList<::br::worldgen::SpawnerData> mSpawnOverrides;
+    // NOLINTEND
+
+public:
+    // member functions
+    // NOLINTBEGIN
+    MCNAPI ~StructureSpawnOverride();
+    // NOLINTEND
+
+public:
+    // destructor thunk
+    // NOLINTBEGIN
+    MCNAPI void $destructor();
     // NOLINTEND
 };
 

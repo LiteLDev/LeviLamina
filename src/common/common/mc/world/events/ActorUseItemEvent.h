@@ -37,12 +37,12 @@ public:
 public:
     // constructor thunks
     // NOLINTBEGIN
-    MCAPI void* $ctor(::ActorUseItemEvent const&);
+    MCAPI void* $constructor(::ActorUseItemEvent const&);
     // NOLINTEND
 
 public:
     // destructor thunk
     // NOLINTBEGIN
-    MCFOLD void $dtor();
+    MCFOLD void $destructor();
     // NOLINTEND
 };

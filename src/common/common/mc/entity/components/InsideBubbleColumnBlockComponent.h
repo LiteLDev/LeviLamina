@@ -11,49 +11,54 @@ public:
     // clang-format on
 
     // InsideBubbleColumnBlockComponent inner types define
+#if !defined(LL_PLAT_A)
+    using DataVariant = ::std::variant<
+        ::InsideBubbleColumnBlockComponent::AboveColumnData,
+        ::InsideBubbleColumnBlockComponent::InsideColumnData>;
+#endif
+
     struct AboveColumnData {
     public:
         // member variables
         // NOLINTBEGIN
-        ::ll::UntypedStorage<4, 12> mUnk5b361c;
+        ::ll::UntypedStorage<4, 12> mUnk511b76;
         ::ll::UntypedStorage<1, 1>  mUnkbf7308;
         // NOLINTEND
 
     public:
         // prevent constructor by default
+        // NOLINTBEGIN
+#if !defined(LL_PLAT_A)
         AboveColumnData& operator=(AboveColumnData const&);
-        AboveColumnData(AboveColumnData const&);
         AboveColumnData();
+#endif
+        // NOLINTEND
     };
 
     struct InsideColumnData {
     public:
         // member variables
         // NOLINTBEGIN
-        ::ll::UntypedStorage<4, 12> mUnkada1bd;
+        ::ll::UntypedStorage<4, 12> mUnkacc4da;
         ::ll::UntypedStorage<1, 1>  mUnk38a401;
         // NOLINTEND
 
     public:
         // prevent constructor by default
+        // NOLINTBEGIN
+#if !defined(LL_PLAT_A)
         InsideColumnData& operator=(InsideColumnData const&);
-        InsideColumnData(InsideColumnData const&);
         InsideColumnData();
+#endif
+        // NOLINTEND
     };
-
-    using DataVariant = ::std::variant<
-        ::InsideBubbleColumnBlockComponent::AboveColumnData,
-        ::InsideBubbleColumnBlockComponent::InsideColumnData>;
 
 public:
     // member variables
     // NOLINTBEGIN
-    ::ll::TypedStorage<
-        8,
-        24,
-        ::std::vector<::std::variant<
-            ::InsideBubbleColumnBlockComponent::AboveColumnData,
-            ::InsideBubbleColumnBlockComponent::InsideColumnData>>>
+    ::std::vector<::std::variant<
+        ::InsideBubbleColumnBlockComponent::AboveColumnData,
+        ::InsideBubbleColumnBlockComponent::InsideColumnData>>
         mData;
     // NOLINTEND
 };

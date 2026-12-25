@@ -17,16 +17,21 @@ namespace Bedrock::Detail {
 
 class GeneralSignalPublisher : public ::Bedrock::Detail::SignalPublisher {
 public:
-    // member variables
-    // NOLINTBEGIN
-    ::ll::UntypedStorage<8, 128> mUnk20b89b;
-    // NOLINTEND
+    // GeneralSignalPublisher inner types define
+    using PayloadType = ::std::shared_ptr<void>;
+
+    using PublisherType = ::Bedrock::PubSub::DeferredPublisher<
+        void(::std::shared_ptr<void>),
+        (::Bedrock::PubSub::DeferralType)0,
+        ::Bedrock::PubSub::ThreadModel::MultiThreaded,
+        0,
+        0>;
 
 public:
-    // prevent constructor by default
-    GeneralSignalPublisher& operator=(GeneralSignalPublisher const&);
-    GeneralSignalPublisher(GeneralSignalPublisher const&);
-    GeneralSignalPublisher();
+    // member variables
+    // NOLINTBEGIN
+    ::ll::UntypedStorage<8, LL_PLATVAL_CA(128, 88)> mUnkcf5685;
+    // NOLINTEND
 
 public:
     // virtual functions
@@ -35,25 +40,45 @@ public:
 
     virtual ::std::function<::Bedrock::PubSub::RawSubscription(::Bedrock::PubSub::DeferredSubscriptionHub&, int)>
     getConnectOp(::std::function<void(void const*)>&& handler) /*override*/;
+
+#if !defined(LL_PLAT_S)
+    virtual ~GeneralSignalPublisher() /*override*/ = default;
+#endif
+    // NOLINTEND
+
+public:
+    // prevent constructor by default
+    // NOLINTBEGIN
+    GeneralSignalPublisher& operator=(GeneralSignalPublisher const&);
+    GeneralSignalPublisher();
+    GeneralSignalPublisher(GeneralSignalPublisher const&);
+    // NOLINTEND
+
+public:
+    // destructor thunk
+    // NOLINTBEGIN
+#if defined(LL_PLAT_A)
+    MCNAPI void $destructor();
+#endif
     // NOLINTEND
 
 public:
     // virtual function thunks
     // NOLINTBEGIN
-#ifdef LL_PLAT_C
+#if !defined(LL_PLAT_S)
     MCNAPI void $send(void const* data);
 
     MCNAPI ::std::function<::Bedrock::PubSub::RawSubscription(::Bedrock::PubSub::DeferredSubscriptionHub&, int)>
     $getConnectOp(::std::function<void(void const*)>&& handler);
 #endif
-
-
     // NOLINTEND
 
 public:
     // vftables
     // NOLINTBEGIN
+#if !defined(LL_PLAT_S)
     MCNAPI static void** $vftable();
+#endif
     // NOLINTEND
 };
 

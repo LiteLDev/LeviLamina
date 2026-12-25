@@ -6,6 +6,9 @@
 #include "mc/client/renderer/block/tessellation_pipeline/client_block_pipeline/Step.h"
 #include "mc/client/renderer/block/tessellation_pipeline/client_block_pipeline/UvGenerationType.h"
 #include "mc/deps/core/utility/NonOwnerPointer.h"
+#if defined(LL_PLAT_C)
+#include "mc/world/level/SubChunkPos.h"
+#endif
 
 // auto generated forward declare list
 // clang-format off
@@ -28,14 +31,16 @@ public:
 public:
     // member variables
     // NOLINTBEGIN
-    ::ll::TypedStorage<8, 24, ::Bedrock::NonOwnerPointer<::ClientBlockPipeline::Material const>> mMaterialOverride;
-    ::ll::TypedStorage<4, 4, ::ClientBlockPipeline::UvGenerationType>                            mUvGenerationType;
+    ::Bedrock::NonOwnerPointer<::ClientBlockPipeline::Material const> mMaterialOverride;
+    ::ClientBlockPipeline::UvGenerationType                           mUvGenerationType;
     // NOLINTEND
 
 public:
     // virtual functions
     // NOLINTBEGIN
     virtual ::ClientBlockPipeline::StepResult run(::ClientBlockPipeline::Inputs const& inputs) const /*override*/;
+
+    virtual ~MaterialOverrideStep() /*override*/ = default;
     // NOLINTEND
 
 public:
@@ -50,9 +55,40 @@ public:
     // NOLINTEND
 
 public:
+    // special member functions without symbols
+    // NOLINTBEGIN
+    MaterialOverrideStep(
+        ::Bedrock::NonOwnerPointer<::ClientBlockPipeline::Material const>,
+        ::ClientBlockPipeline::UvGenerationType
+    );
+    // NOLINTEND
+
+public:
+    // prevent constructor by default
+    // NOLINTBEGIN
+    MaterialOverrideStep();
+    // NOLINTEND
+
+public:
+    // destructor thunk
+    // NOLINTBEGIN
+#if defined(LL_PLAT_A)
+    MCNAPI void $destructor();
+#endif
+    // NOLINTEND
+
+public:
     // virtual function thunks
     // NOLINTBEGIN
     MCNAPI ::ClientBlockPipeline::StepResult $run(::ClientBlockPipeline::Inputs const& inputs) const;
+    // NOLINTEND
+
+public:
+    // vftables
+    // NOLINTBEGIN
+#if defined(LL_PLAT_A)
+    MCNAPI static void** $vftable();
+#endif
     // NOLINTEND
 };
 

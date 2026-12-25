@@ -6,20 +6,23 @@ struct BlockEnv {
 public:
     // member variables
     // NOLINTBEGIN
-    ::ll::UntypedStorage<8, 8> mUnkff0a1a;
-    ::ll::UntypedStorage<4, 4> mUnk14060b;
-    ::ll::UntypedStorage<4, 4> mUnk7226b8;
-    ::ll::UntypedStorage<4, 4> mUnk129f12;
-    ::ll::UntypedStorage<4, 4> mUnkd7e083;
-    ::ll::UntypedStorage<4, 4> mUnk2f1556;
-    ::ll::UntypedStorage<4, 4> mUnkb7cd42;
-    uchar                      mUnkc1c6a7 : 1;
-    uchar                      mUnk84837b : 1;
+    ::ll::UntypedStorage<8, 8> mUnka9155d;
+    ::ll::UntypedStorage<4, 4> mUnkeb90bf;
+    ::ll::UntypedStorage<4, 4> mUnk612707;
+    ::ll::UntypedStorage<4, 4> mUnkde2b8a;
+    ::ll::UntypedStorage<4, 4> mUnkae2d8b;
+    ::ll::UntypedStorage<4, 4> mUnkd639db;
+    ::ll::UntypedStorage<4, 4> mUnk278814;
+    uchar                      mUnkbfd1f6 : 1;
+    uchar                      mUnkcf9382 : 1;
     // NOLINTEND
 
 public:
     // prevent constructor by default
+    // NOLINTBEGIN
+#if !defined(LL_PLAT_A)
     BlockEnv& operator=(BlockEnv const&);
-    BlockEnv(BlockEnv const&);
     BlockEnv();
+#endif
+    // NOLINTEND
 };

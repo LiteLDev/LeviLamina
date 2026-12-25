@@ -26,24 +26,24 @@ public:
     public:
         // member variables
         // NOLINTBEGIN
-        ::ll::TypedStorage<8, 32, ::std::string>                        mName;
-        ::ll::TypedStorage<8, 40, ::std::variant<float, ::std::string>> mDuration;
-        ::ll::TypedStorage<4, 4, int>                                   mAmplifier;
-        ::ll::TypedStorage<4, 4, float>                                 mChance;
+        ::std::string                        mName;
+        ::std::variant<float, ::std::string> mDuration;
+        int                                  mAmplifier;
+        float                                mChance;
         // NOLINTEND
 
     public:
         // member functions
         // NOLINTBEGIN
-        MCNAPI bool operator==(::SharedTypes::v1_26_60::HealableComponentDefinition::Effect const&) const;
-
         MCNAPI ~Effect();
+
+        MCNAPI bool operator==(::SharedTypes::v1_26_60::HealableComponentDefinition::Effect const&) const;
         // NOLINTEND
 
     public:
         // destructor thunk
         // NOLINTBEGIN
-        MCNAPI void $dtor();
+        MCNAPI void $destructor();
         // NOLINTEND
     };
 
@@ -51,56 +51,88 @@ public:
     public:
         // member variables
         // NOLINTBEGIN
-        ::ll::TypedStorage<8, 24, ::SharedTypes::Legacy::ItemDescriptor> mItemDescriptor;
-        ::ll::TypedStorage<8, 24, ::SharedTypes::Legacy::ItemDescriptor> mResultItem;
-        ::ll::TypedStorage<4, 4, int>                                    mHealAmount;
-        ::ll::TypedStorage<8, 24, ::std::vector<::SharedTypes::v1_26_60::HealableComponentDefinition::Effect>> mEffects;
+        ::SharedTypes::Legacy::ItemDescriptor                                       mItemDescriptor;
+        ::SharedTypes::Legacy::ItemDescriptor                                       mResultItem;
+        int                                                                         mHealAmount;
+        ::std::vector<::SharedTypes::v1_26_60::HealableComponentDefinition::Effect> mEffects;
         // NOLINTEND
-
-    public:
-        // prevent constructor by default
-        FeedItem(FeedItem const&);
-        FeedItem();
 
     public:
         // member functions
         // NOLINTBEGIN
+        MCNAPI ~FeedItem();
+
+#if !defined(LL_PLAT_A)
         MCNAPI ::SharedTypes::v1_26_60::HealableComponentDefinition::FeedItem&
         operator=(::SharedTypes::v1_26_60::HealableComponentDefinition::FeedItem const&);
+#endif
+
+        MCNAPI ::SharedTypes::v1_26_60::HealableComponentDefinition::FeedItem&
+        operator=(::SharedTypes::v1_26_60::HealableComponentDefinition::FeedItem&&);
 
         MCNAPI bool operator==(::SharedTypes::v1_26_60::HealableComponentDefinition::FeedItem const&) const;
 
-        MCNAPI ~FeedItem();
+#if defined(LL_PLAT_A)
+        MCNAPI FeedItem(::SharedTypes::v1_26_60::HealableComponentDefinition::FeedItem const&);
+#endif
+        // NOLINTEND
+
+    public:
+        // prevent constructor by default
+        // NOLINTBEGIN
+#if !defined(LL_PLAT_A)
+        FeedItem();
+        FeedItem(FeedItem const&);
+#endif
+
+#if defined(LL_PLAT_A)
+        FeedItem& operator=(FeedItem const&);
+#endif
+        // NOLINTEND
+
+    public:
+        // constructor thunks
+        // NOLINTBEGIN
+#if defined(LL_PLAT_A)
+        MCNAPI void* $constructor(::SharedTypes::v1_26_60::HealableComponentDefinition::FeedItem const&);
+#endif
         // NOLINTEND
 
     public:
         // destructor thunk
         // NOLINTBEGIN
-        MCNAPI void $dtor();
+        MCNAPI void $destructor();
         // NOLINTEND
     };
 
 public:
     // member variables
     // NOLINTBEGIN
-    ::ll::TypedStorage<8, 24, ::std::vector<::SharedTypes::v1_26_60::HealableComponentDefinition::FeedItem>> mHealItems;
-    ::ll::TypedStorage<1, 1, bool>                                                                           mForceUse;
-    ::ll::TypedStorage<8, 232, ::SharedTypes::v1_21_20::FilterGroupData>                                     mFilter;
+    ::std::vector<::SharedTypes::v1_26_60::HealableComponentDefinition::FeedItem> mHealItems;
+    bool                                                                          mForceUse;
+    ::SharedTypes::v1_21_20::FilterGroupData                                      mFilter;
     // NOLINTEND
-
-public:
-    // prevent constructor by default
-    HealableComponentDefinition& operator=(HealableComponentDefinition const&);
-    HealableComponentDefinition();
 
 public:
     // member functions
     // NOLINTBEGIN
+#if !defined(LL_PLAT_A)
     MCNAPI HealableComponentDefinition(::SharedTypes::v1_26_60::HealableComponentDefinition const&);
-
-    MCNAPI bool operator==(::SharedTypes::v1_26_60::HealableComponentDefinition const&) const;
+#endif
 
     MCNAPI ~HealableComponentDefinition();
+
+#if !defined(LL_PLAT_A)
+    MCNAPI bool operator==(::SharedTypes::v1_26_60::HealableComponentDefinition const&) const;
+#endif
+    // NOLINTEND
+
+public:
+    // prevent constructor by default
+    // NOLINTBEGIN
+#if !defined(LL_PLAT_A)
+    HealableComponentDefinition& operator=(HealableComponentDefinition const&);
+#endif
     // NOLINTEND
 
 public:
@@ -112,19 +144,23 @@ public:
 public:
     // static variables
     // NOLINTBEGIN
-    MCNAPI static ::std::string_view const& NAME();
+#if !defined(LL_PLAT_A)
+    MCAPI static ::std::string_view const& NAME();
+#endif
     // NOLINTEND
 
 public:
     // constructor thunks
     // NOLINTBEGIN
-    MCNAPI void* $ctor(::SharedTypes::v1_26_60::HealableComponentDefinition const&);
+#if !defined(LL_PLAT_A)
+    MCNAPI void* $constructor(::SharedTypes::v1_26_60::HealableComponentDefinition const&);
+#endif
     // NOLINTEND
 
 public:
     // destructor thunk
     // NOLINTBEGIN
-    MCNAPI void $dtor();
+    MCNAPI void $destructor();
     // NOLINTEND
 };
 

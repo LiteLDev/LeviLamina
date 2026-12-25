@@ -2,14 +2,12 @@
 
 #include "mc/_HeaderOutputPredefine.h"
 
-// auto generated inclusion list
-#include "mc/deps/ecs/ViewT.h"
-
 // auto generated forward declare list
 // clang-format off
 class StrictEntityContext;
 struct ActorUniqueID;
 struct SynchedActorDataComponent;
+template <typename T0, typename... T1> class ViewT;
 // clang-format on
 
 namespace FireworksMovementSystems {
@@ -18,15 +16,18 @@ struct IsRocketNotAttachedToThis {
 public:
     // member variables
     // NOLINTBEGIN
-    ::ll::TypedStorage<8, 8, ::ActorUniqueID const&>                                                   mThis;
-    ::ll::TypedStorage<8, 8, ::ViewT<::StrictEntityContext, ::SynchedActorDataComponent const> const&> mView;
+    ::ActorUniqueID const&                                                   mThis;
+    ::ViewT<::StrictEntityContext, ::SynchedActorDataComponent const> const& mView;
     // NOLINTEND
 
 public:
     // prevent constructor by default
+    // NOLINTBEGIN
+#if !defined(LL_PLAT_A)
     IsRocketNotAttachedToThis& operator=(IsRocketNotAttachedToThis const&);
-    IsRocketNotAttachedToThis(IsRocketNotAttachedToThis const&);
     IsRocketNotAttachedToThis();
+#endif
+    // NOLINTEND
 };
 
 } // namespace FireworksMovementSystems

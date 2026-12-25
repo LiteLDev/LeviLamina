@@ -16,41 +16,48 @@ struct MessageButton {
 public:
     // member variables
     // NOLINTBEGIN
-    ::ll::TypedStorage<8, 32, ::std::string>                      mId;
-    ::ll::TypedStorage<8, 32, ::std::string>                      mText;
-    ::ll::TypedStorage<8, 32, ::std::string>                      mDescription;
-    ::ll::TypedStorage<8, 32, ::std::string>                      mLink;
-    ::ll::TypedStorage<4, 4, ::PlayerMessaging::ButtonActionType> mAction;
+    ::std::string                       mId;
+    ::std::string                       mText;
+    ::std::string                       mDescription;
+    ::std::string                       mLink;
+    ::PlayerMessaging::ButtonActionType mAction;
     // NOLINTEND
-
-public:
-    // prevent constructor by default
-    MessageButton& operator=(MessageButton const&);
-    MessageButton(MessageButton const&);
-    MessageButton();
 
 public:
     // member functions
     // NOLINTBEGIN
     MCNAPI explicit MessageButton(::ButtonData const& button);
 
-    MCNAPI void openExternalLink();
-
-    MCNAPI ::OreUI::MessageButton& operator=(::OreUI::MessageButton&&);
+    MCNAPI MessageButton(::OreUI::MessageButton const&);
 
     MCNAPI ~MessageButton();
+
+    MCNAPI void openExternalLink();
+
+#if defined(LL_PLAT_C)
+    MCNAPI ::OreUI::MessageButton& operator=(::OreUI::MessageButton&&);
+#endif
+    // NOLINTEND
+
+public:
+    // prevent constructor by default
+    // NOLINTBEGIN
+    MessageButton& operator=(MessageButton const&);
+    MessageButton();
     // NOLINTEND
 
 public:
     // constructor thunks
     // NOLINTBEGIN
-    MCNAPI void* $ctor(::ButtonData const& button);
+    MCNAPI void* $constructor(::ButtonData const& button);
+
+    MCNAPI void* $constructor(::OreUI::MessageButton const&);
     // NOLINTEND
 
 public:
     // destructor thunk
     // NOLINTBEGIN
-    MCNAPI void $dtor();
+    MCNAPI void $destructor();
     // NOLINTEND
 };
 

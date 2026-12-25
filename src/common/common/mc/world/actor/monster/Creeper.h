@@ -3,6 +3,8 @@
 #include "mc/_HeaderOutputPredefine.h"
 
 // auto generated inclusion list
+#include "mc/legacy/ActorUniqueID.h"
+#include "mc/world/actor/Mob.h"
 #include "mc/world/actor/monster/Monster.h"
 
 // auto generated forward declare list
@@ -15,15 +17,13 @@ struct ActorDefinitionIdentifier;
 
 class Creeper : public ::Monster {
 public:
-    // prevent constructor by default
-    Creeper();
-
-public:
     // virtual functions
     // NOLINTBEGIN
     virtual void normalTick() /*override*/;
 
     virtual void die(::ActorDamageSource const& source) /*override*/;
+
+    virtual ~Creeper() /*override*/ = default;
     // NOLINTEND
 
 public:
@@ -37,9 +37,23 @@ public:
     // NOLINTEND
 
 public:
+    // prevent constructor by default
+    // NOLINTBEGIN
+    Creeper();
+    // NOLINTEND
+
+public:
+    // static functions
+    // NOLINTBEGIN
+#if defined(LL_PLAT_A)
+    MCNAPI static ::Creeper* tryGetFromEntity(::EntityContext& entity, bool const includeRemoved);
+#endif
+    // NOLINTEND
+
+public:
     // constructor thunks
     // NOLINTBEGIN
-    MCNAPI void* $ctor(
+    MCNAPI void* $constructor(
         ::ActorDefinitionGroup*            definitions,
         ::ActorDefinitionIdentifier const& definitionName,
         ::EntityContext&                   entityContext
@@ -52,8 +66,6 @@ public:
     MCNAPI void $normalTick();
 
     MCNAPI void $die(::ActorDamageSource const& source);
-
-
     // NOLINTEND
 
 public:

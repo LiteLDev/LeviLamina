@@ -6,7 +6,7 @@ struct StandAnimationComponent {
 public:
     // member variables
     // NOLINTBEGIN
-    ::ll::TypedStorage<4, 4, float> mStandAnim;
-    ::ll::TypedStorage<4, 4, float> mStandAnimO;
+    float mStandAnim;
+    float mStandAnimO;
     // NOLINTEND
 };

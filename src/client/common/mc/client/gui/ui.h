@@ -13,12 +13,20 @@ namespace ui { struct AxisOffsetContainer; }
 // clang-format on
 
 namespace ui {
+
 // functions
 // NOLINTBEGIN
-MCNAPI ::ui::TextAlignment getTextAlignmentFromString(::std::string const& alignment);
-
 MCNAPI ::ui::AxisOffsetContainer
 parseLayoutAxis(::Json::Value const& val, int index, ::ui::LayoutAxisType defaultRelativeAxis);
+
+MCNAPI ::ui::TextAlignment getTextAlignmentFromString(::std::string const& alignment);
+// NOLINTEND
+
+// static variables
+// NOLINTBEGIN
+#if defined(LL_PLAT_C)
+MCNAPI ::std::vector<::std::string> const& sLayoutDelimChars();
+#endif
 // NOLINTEND
 
 } // namespace ui

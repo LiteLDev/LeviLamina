@@ -4,7 +4,6 @@
 
 // auto generated inclusion list
 #include "mc/deps/ecs/ViewT.h"
-#include "mc/deps/ecs/strict/Include.h"
 
 // auto generated forward declare list
 // clang-format off
@@ -29,60 +28,34 @@ struct StandAnimationComponent;
 struct StateVectorComponent;
 struct VanillaOffsetComponent;
 struct VehicleComponent;
+template <typename... T0> struct Include;
 // clang-format on
 
 struct GetAttachPositionViews {
 public:
     // member variables
     // NOLINTBEGIN
-    ::ll::TypedStorage<
-        8,
-        80,
-        ::ViewT<
-            ::StrictEntityContext,
-            ::ActorRotationComponent const,
-            ::RenderRotationComponent const,
-            ::StateVectorComponent const,
-            ::ActorDataFlagComponent const,
-            ::ActorDataSeatOffsetComponent const>>
-                                                                                                mCommonData;
-    ::ll::TypedStorage<8, 24, ::ViewT<::StrictEntityContext, ::PassengerComponent const>>       mPassengers;
-    ::ll::TypedStorage<8, 24, ::ViewT<::StrictEntityContext, ::Include<::ParrotFlagComponent>>> mParrots;
-    ::ll::TypedStorage<8, 24, ::ViewT<::StrictEntityContext, ::Include<::VehicleComponent>>>    mVehicles;
-    ::ll::TypedStorage<
-        8,
-        56,
-        ::ViewT<::StrictEntityContext, ::Include<::HorseFlagComponent>, ::StandAnimationComponent const>>
-        mHorses;
-    ::ll::TypedStorage<
-        8,
-        56,
-        ::ViewT<::StrictEntityContext, ::Include<::MobFlagComponent>, ::MobBodyRotationComponent const>>
-        mMobs;
-    ::ll::TypedStorage<
-        8,
-        56,
-        ::ViewT<::StrictEntityContext, ::Include<::CamelFlagComponent>, ::ActorDataFlagComponent const>>
-                                                                                            mCamels;
-    ::ll::TypedStorage<8, 24, ::ViewT<::StrictEntityContext, ::Include<::PlayerComponent>>> mPlayers;
-    ::ll::TypedStorage<
-        8,
-        64,
-        ::ViewT<
-            ::StrictEntityContext,
-            ::AABBShapeComponent const,
-            ::ActorRotationComponent const,
-            ::OffsetsComponent const>>
-        mMainAttachView;
-    ::ll::TypedStorage<8, 24, ::ViewT<::StrictEntityContext, ::PassengerRenderingRidingOffsetComponent const>>
-                                                                                              mPassengerRenderingView;
-    ::ll::TypedStorage<8, 24, ::ViewT<::StrictEntityContext, ::VanillaOffsetComponent const>> mVanillaOffsetView;
-    ::ll::TypedStorage<8, 24, ::ViewT<::StrictEntityContext, ::ActorHeadRotationComponent const>> mRotationsView;
+    ::ViewT<
+        ::StrictEntityContext,
+        ::ActorRotationComponent const,
+        ::RenderRotationComponent const,
+        ::StateVectorComponent const,
+        ::ActorDataFlagComponent const,
+        ::ActorDataSeatOffsetComponent const>
+                                                                                                     mCommonData;
+    ::ViewT<::StrictEntityContext, ::PassengerComponent const>                                       mPassengers;
+    ::ViewT<::StrictEntityContext, ::Include<::ParrotFlagComponent>>                                 mParrots;
+    ::ViewT<::StrictEntityContext, ::Include<::VehicleComponent>>                                    mVehicles;
+    ::ViewT<::StrictEntityContext, ::Include<::HorseFlagComponent>, ::StandAnimationComponent const> mHorses;
+    ::ViewT<::StrictEntityContext, ::Include<::MobFlagComponent>, ::MobBodyRotationComponent const>  mMobs;
+    ::ViewT<::StrictEntityContext, ::Include<::CamelFlagComponent>, ::ActorDataFlagComponent const>  mCamels;
+    ::ViewT<::StrictEntityContext, ::Include<::PlayerComponent>>                                     mPlayers;
+    ::ViewT<::StrictEntityContext, ::AABBShapeComponent const, ::ActorRotationComponent const, ::OffsetsComponent const>
+                                                                                    mMainAttachView;
+    ::ViewT<::StrictEntityContext, ::PassengerRenderingRidingOffsetComponent const> mPassengerRenderingView;
+    ::ViewT<::StrictEntityContext, ::VanillaOffsetComponent const>                  mVanillaOffsetView;
+    ::ViewT<::StrictEntityContext, ::ActorHeadRotationComponent const>              mRotationsView;
     // NOLINTEND
-
-public:
-    // prevent constructor by default
-    GetAttachPositionViews();
 
 public:
     // member functions
@@ -91,8 +64,14 @@ public:
     // NOLINTEND
 
 public:
+    // prevent constructor by default
+    // NOLINTBEGIN
+    GetAttachPositionViews();
+    // NOLINTEND
+
+public:
     // constructor thunks
     // NOLINTBEGIN
-    MCNAPI void* $ctor(::StrictExecutionContextBase& c);
+    MCNAPI void* $constructor(::StrictExecutionContextBase& c);
     // NOLINTEND
 };

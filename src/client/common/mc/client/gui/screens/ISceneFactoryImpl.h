@@ -19,10 +19,10 @@ class UIControlFactory;
 class UIScene;
 class UISoundPlayer;
 class VisualTree;
-struct ScreenSizeData;
 namespace Json { class Value; }
 namespace SceneCreationUtils { class ScreenCreator; }
 namespace mce { class TextureGroup; }
+struct ScreenSizeData;
 // clang-format on
 
 class ISceneFactoryImpl {

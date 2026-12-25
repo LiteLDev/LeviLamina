@@ -6,7 +6,7 @@ struct GeometryResourceSpan {
 public:
     // member variables
     // NOLINTBEGIN
-    ::ll::TypedStorage<4, 4, uint> mGeometryOffset;
-    ::ll::TypedStorage<4, 4, uint> mGeometryCount;
+    uint mGeometryOffset;
+    uint mGeometryCount;
     // NOLINTEND
 };

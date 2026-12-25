@@ -19,18 +19,33 @@ class RecentlyPlayedStore {
 public:
     // member variables
     // NOLINTBEGIN
-    ::ll::TypedStorage<8, 8, ::std::unique_ptr<::World::IRecentlyPlayedStorePersistence>> mPersistence;
-    ::ll::TypedStorage<8, 8, uint64>                                                      mMaxEntryCount;
-    ::ll::TypedStorage<8, 24, ::std::vector<::World::RecentlyPlayedEntry>>                mEntries;
-    ::ll::TypedStorage<8, 24, ::std::vector<::World::RecentlyPlayedLoadError>>            mLoadErrors;
-    ::ll::TypedStorage<8, 48, ::Bedrock::PubSub::Publisher<void(), ::Bedrock::PubSub::ThreadModel::SingleThreaded, 0>>
-        mUpdatedPublisher;
+    ::std::unique_ptr<::World::IRecentlyPlayedStorePersistence>                             mPersistence;
+    uint64                                                                                  mMaxEntryCount;
+    ::std::vector<::World::RecentlyPlayedEntry>                                             mEntries;
+    ::std::vector<::World::RecentlyPlayedLoadError>                                         mLoadErrors;
+    ::Bedrock::PubSub::Publisher<void(), ::Bedrock::PubSub::ThreadModel::SingleThreaded, 0> mUpdatedPublisher;
     // NOLINTEND
 
 public:
     // member functions
     // NOLINTBEGIN
+#if defined(LL_PLAT_C)
     MCNAPI ::gsl::span<::World::RecentlyPlayedEntry const> getEntries() const;
+#endif
+    // NOLINTEND
+
+public:
+    // special member functions without symbols
+    // NOLINTBEGIN
+    RecentlyPlayedStore(uint64, ::std::unique_ptr<::World::IRecentlyPlayedStorePersistence>);
+
+    ~RecentlyPlayedStore() = default;
+    // NOLINTEND
+
+public:
+    // prevent constructor by default
+    // NOLINTBEGIN
+    RecentlyPlayedStore();
     // NOLINTEND
 };
 

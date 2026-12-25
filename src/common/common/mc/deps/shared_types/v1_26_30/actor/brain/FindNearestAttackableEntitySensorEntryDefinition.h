@@ -3,17 +3,17 @@
 #include "mc/_HeaderOutputPredefine.h"
 
 // auto generated inclusion list
-#include "mc/actor/utilities/AttackableTargetOptions.h"
 #include "mc/deps/core/math/Vec3.h"
 #include "mc/deps/shared_types/v1_21_130/actor/brain/MemoryIdentifierDefinition.h"
 #include "mc/deps/shared_types/v1_21_20/filter_groups/FilterGroupData.h"
 #include "mc/deps/shared_types/v1_26_0/actor/brain/ResultSensorEntryDefinition.h"
+#include "mc/world/actor/AttackableTargetOptions.h"
 
 // auto generated forward declare list
 // clang-format off
-struct WorldBlockPosition;
 namespace SharedTypes::Brain { struct EntityRef; }
 namespace cereal { struct ReflectionCtx; }
+struct WorldBlockPosition;
 // clang-format on
 
 namespace SharedTypes::v1_26_30::Brain::MemorySensors {
@@ -28,29 +28,15 @@ public:
 public:
     // member variables
     // NOLINTBEGIN
-    ::ll::TypedStorage<
-        8,
-        48,
-        ::SharedTypes::v1_21_130::Brain::MemoryIdentifierDefinition<::SharedTypes::Brain::EntityRef>>
-        mFoundEntityMemory;
-    ::ll::TypedStorage<
-        8,
-        56,
-        ::std::optional<::SharedTypes::v1_21_130::Brain::MemoryIdentifierDefinition<::WorldBlockPosition>>>
-                                                                         mSearchPosMemory;
-    ::ll::TypedStorage<8, 232, ::SharedTypes::v1_21_20::FilterGroupData> mTargetFilters;
-    ::ll::TypedStorage<4, 12, ::Vec3>                                    mSensingRange;
-    ::ll::TypedStorage<4, 20, ::AttackableTargetOptions>                 mAttackableTargetOptions;
-    ::ll::TypedStorage<4, 4, float>                                      mSecondsBeforeForgettingLostTarget;
-    ::ll::TypedStorage<4, 4, float>                                      mSensingFOVDegrees;
-    ::ll::TypedStorage<1, 1, bool>                                       mForgetLostTarget;
+    ::SharedTypes::v1_21_130::Brain::MemoryIdentifierDefinition<::SharedTypes::Brain::EntityRef> mFoundEntityMemory;
+    ::std::optional<::SharedTypes::v1_21_130::Brain::MemoryIdentifierDefinition<::WorldBlockPosition>> mSearchPosMemory;
+    ::SharedTypes::v1_21_20::FilterGroupData                                                           mTargetFilters;
+    ::Vec3                                                                                             mSensingRange;
+    ::AttackableTargetOptions mAttackableTargetOptions;
+    float                     mSecondsBeforeForgettingLostTarget;
+    float                     mSensingFOVDegrees;
+    bool                      mForgetLostTarget;
     // NOLINTEND
-
-public:
-    // prevent constructor by default
-    FindNearestAttackableEntitySensorEntryDefinition&
-    operator=(FindNearestAttackableEntitySensorEntryDefinition const&);
-    FindNearestAttackableEntitySensorEntryDefinition();
 
 public:
     // member functions
@@ -59,11 +45,32 @@ public:
         ::SharedTypes::v1_26_30::Brain::MemorySensors::FindNearestAttackableEntitySensorEntryDefinition const&
     );
 
+    MCNAPI FindNearestAttackableEntitySensorEntryDefinition(
+        ::SharedTypes::v1_26_30::Brain::MemorySensors::FindNearestAttackableEntitySensorEntryDefinition&&
+    );
+
+    MCNAPI ~FindNearestAttackableEntitySensorEntryDefinition();
+
     MCNAPI bool operator==(
         ::SharedTypes::v1_26_30::Brain::MemorySensors::FindNearestAttackableEntitySensorEntryDefinition const&
     ) const;
 
-    MCNAPI ~FindNearestAttackableEntitySensorEntryDefinition();
+#if defined(LL_PLAT_A)
+    MCNAPI ::SharedTypes::v1_26_30::Brain::MemorySensors::FindNearestAttackableEntitySensorEntryDefinition&
+    operator=(::SharedTypes::v1_26_30::Brain::MemorySensors::FindNearestAttackableEntitySensorEntryDefinition const&);
+
+    MCNAPI ::SharedTypes::v1_26_30::Brain::MemorySensors::FindNearestAttackableEntitySensorEntryDefinition&
+    operator=(::SharedTypes::v1_26_30::Brain::MemorySensors::FindNearestAttackableEntitySensorEntryDefinition&&);
+#endif
+    // NOLINTEND
+
+public:
+    // prevent constructor by default
+    // NOLINTBEGIN
+#if !defined(LL_PLAT_A)
+    FindNearestAttackableEntitySensorEntryDefinition&
+    operator=(FindNearestAttackableEntitySensorEntryDefinition const&);
+#endif
     // NOLINTEND
 
 public:
@@ -75,6 +82,7 @@ public:
 public:
     // static variables
     // NOLINTBEGIN
+#if !defined(LL_PLAT_A)
     MCNAPI static ::std::string_view const& ATTACKABLE_TARGET_OPTIONS_NAME();
 
     MCNAPI static ::std::string_view const& CAN_BE_IN_SUNLIGHT_NAME();
@@ -112,19 +120,24 @@ public:
     MCNAPI static ::std::string_view const& TARGET_SNEAKING_VISIBILITY_MULTIPLIER_NAME();
 
     MCNAPI static ::std::string_view const& TYPE_NAME();
+#endif
     // NOLINTEND
 
 public:
     // constructor thunks
     // NOLINTBEGIN
+    MCNAPI void* $constructor(
+        ::SharedTypes::v1_26_30::Brain::MemorySensors::FindNearestAttackableEntitySensorEntryDefinition const&
+    );
+
     MCNAPI void*
-    $ctor(::SharedTypes::v1_26_30::Brain::MemorySensors::FindNearestAttackableEntitySensorEntryDefinition const&);
+    $constructor(::SharedTypes::v1_26_30::Brain::MemorySensors::FindNearestAttackableEntitySensorEntryDefinition&&);
     // NOLINTEND
 
 public:
     // destructor thunk
     // NOLINTBEGIN
-    MCNAPI void $dtor();
+    MCNAPI void $destructor();
     // NOLINTEND
 };
 

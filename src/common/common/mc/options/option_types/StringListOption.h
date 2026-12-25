@@ -12,29 +12,26 @@ class StringListOption : public ::Option {
 public:
     // member variables
     // NOLINTBEGIN
-    ::ll::TypedStorage<8, 24, ::std::vector<::std::string>> mValue;
-    ::ll::TypedStorage<8, 24, ::std::vector<::std::string>> mDefaultValue;
+    ::std::vector<::std::string> mValue;
+    ::std::vector<::std::string> mDefaultValue;
     // NOLINTEND
 
-#ifdef LL_PLAT_S
-#else // LL_PLAT_C
-public:
-    // prevent constructor by default
-    StringListOption();
-
-#endif
 public:
     // virtual functions
     // NOLINTBEGIN
     virtual void save(::std::vector<::std::pair<::std::string, ::std::string>>& propertyVector) /*override*/;
 
     virtual void load(::std::string const& valueString) /*override*/;
+
+#if !defined(LL_PLAT_S)
+    virtual ~StringListOption() /*override*/ = default;
+#endif
     // NOLINTEND
 
 public:
     // member functions
     // NOLINTBEGIN
-#ifdef LL_PLAT_C
+#if !defined(LL_PLAT_S)
     MCNAPI StringListOption(
         ::OptionID                          id,
         ::OptionOwnerType                   ownerType,
@@ -49,10 +46,10 @@ public:
     // NOLINTEND
 
 public:
-    // constructor thunks
+    // special member functions without symbols
     // NOLINTBEGIN
-#ifdef LL_PLAT_C
-    MCNAPI void* $ctor(
+#if defined(LL_PLAT_S)
+    StringListOption(
         ::OptionID                          id,
         ::OptionOwnerType                   ownerType,
         ::OptionResetFlags                  resetFlags,
@@ -64,20 +61,49 @@ public:
     // NOLINTEND
 
 public:
+    // prevent constructor by default
+    // NOLINTBEGIN
+    StringListOption();
+    // NOLINTEND
+
+public:
+    // constructor thunks
+    // NOLINTBEGIN
+#if !defined(LL_PLAT_S)
+    MCNAPI void* $constructor(
+        ::OptionID                          id,
+        ::OptionOwnerType                   ownerType,
+        ::OptionResetFlags                  resetFlags,
+        ::std::string const&                captionId,
+        ::std::string const&                saveTag,
+        ::std::vector<::std::string> const& value
+    );
+#endif
+    // NOLINTEND
+
+public:
+    // destructor thunk
+    // NOLINTBEGIN
+#if defined(LL_PLAT_A)
+    MCNAPI void $destructor();
+#endif
+    // NOLINTEND
+
+public:
     // virtual function thunks
     // NOLINTBEGIN
-#ifdef LL_PLAT_C
+#if !defined(LL_PLAT_S)
     MCNAPI void $save(::std::vector<::std::pair<::std::string, ::std::string>>& propertyVector);
 
     MCNAPI void $load(::std::string const& valueString);
 #endif
-
-
     // NOLINTEND
 
 public:
     // vftables
     // NOLINTBEGIN
+#if !defined(LL_PLAT_S)
     MCNAPI static void** $vftable();
+#endif
     // NOLINTEND
 };

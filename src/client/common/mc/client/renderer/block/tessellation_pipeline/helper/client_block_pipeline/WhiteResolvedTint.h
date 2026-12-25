@@ -17,12 +17,22 @@ public:
     // virtual functions
     // NOLINTBEGIN
     virtual ::mce::Color const& get(int, uchar) const /*override*/;
+
+    virtual ~WhiteResolvedTint() /*override*/ = default;
     // NOLINTEND
 
 public:
     // virtual function thunks
     // NOLINTBEGIN
     MCNAPI ::mce::Color const& $get(int, uchar) const;
+    // NOLINTEND
+
+public:
+    // vftables
+    // NOLINTBEGIN
+#if defined(LL_PLAT_A)
+    MCNAPI static void** $vftable();
+#endif
     // NOLINTEND
 };
 

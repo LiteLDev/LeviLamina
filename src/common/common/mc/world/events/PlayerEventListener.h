@@ -15,18 +15,18 @@ class Actor;
 class Block;
 class BlockPos;
 class EntityContext;
+class IClientInstance;
 class ItemDescriptor;
 class ItemEnchants;
 class ItemInstance;
 class ItemStack;
+class LocalPlayer;
 class Player;
 class Vec2;
 struct ActorUniqueID;
 struct DealKineticDamageComponent;
 struct DimensionType;
 struct PlayerNotificationEvent;
-class IClientInstance;
-class LocalPlayer;
 // clang-format on
 
 class PlayerEventListener {
@@ -37,7 +37,13 @@ public:
 public:
     // virtual functions
     // NOLINTBEGIN
+#if !defined(LL_PLAT_A)
     virtual ~PlayerEventListener() = default;
+#endif
+
+#if defined(LL_PLAT_A)
+    virtual ~PlayerEventListener();
+#endif
 
     virtual ::EventResult onPlayerAwardAchievement(::Player& player, ::MinecraftEventing::AchievementIds achievement);
 
@@ -46,17 +52,19 @@ public:
     virtual ::EventResult
     onPlayerPortalUsed(::Player& player, ::DimensionType fromDimension, ::DimensionType toDimension);
 
+#if !defined(LL_PLAT_A)
+    virtual ::EventResult onPlayerPoweredBeacon(::Player const& player, int level);
+#endif
+
+#if defined(LL_PLAT_A)
     virtual ::EventResult onPlayerPoweredBeacon(::Player const& player, int const level);
+#endif
 
     virtual ::EventResult onPlayerCaravanChanged(::Actor const& mob, int caravanCount);
 
     virtual ::EventResult onPlayerSaved(::Player& player);
 
-#ifdef LL_PLAT_S
-    virtual ::EventResult onPlayerInput(::EntityContext&);
-#else // LL_PLAT_C
     virtual ::EventResult onPlayerInput(::EntityContext& entity);
-#endif
 
     virtual ::EventResult onPlayerAuthInputReceived(::Player&);
 
@@ -64,11 +72,7 @@ public:
 
     virtual ::EventResult onPlayerTurn(::Player& player, ::Vec2& turnDelta);
 
-#ifdef LL_PLAT_S
-    virtual ::EventResult onCameraSetPlayerRot(::Player&, ::Vec2 const&);
-#else // LL_PLAT_C
     virtual ::EventResult onCameraSetPlayerRot(::Player& player, ::Vec2 const& rotation);
-#endif
 
     virtual ::EventResult onStartDestroyBlock(::Player& player, ::BlockPos const& pos, uchar& face);
 
@@ -86,7 +90,13 @@ public:
 
     virtual ::EventResult onPlayerSlide(::Player& player);
 
+#if !defined(LL_PLAT_A)
+    virtual ::EventResult onPlayerTargetBlockHit(::Player& player, int signalStrength);
+#endif
+
+#if defined(LL_PLAT_A)
     virtual ::EventResult onPlayerTargetBlockHit(::Player& player, int const signalStrength);
+#endif
 
     virtual ::EventResult onPlayerTick(::Player& player);
 
@@ -95,6 +105,17 @@ public:
     virtual ::EventResult
     onPlayerStopRiding(::Player& player, bool exitFromPassenger, bool entityIsBeingDestroyed, bool switchingVehicles);
 
+#if !defined(LL_PLAT_A)
+    virtual ::EventResult onPlayerCreated(
+        ::LocalPlayer&         player,
+        ::persona::ProfileType personaSlot,
+        ::std::string const&   classicSkinId,
+        bool                   usingClassicSkin,
+        ::NetworkType          networkType
+    );
+#endif
+
+#if defined(LL_PLAT_A)
     virtual ::EventResult onPlayerCreated(
         ::LocalPlayer&               player,
         ::persona::ProfileType const personaSlot,
@@ -102,6 +123,7 @@ public:
         bool                         usingClassicSkin,
         ::NetworkType                networkType
     );
+#endif
 
     virtual ::EventResult onPlayerTeleported(::Player& player);
 
@@ -146,18 +168,19 @@ public:
     virtual ::EventResult
     onPlayerPiglinBarter(::Player& player, ::std::string const& item, bool wasTargetingBarteringPlayer);
 
-    virtual ::EventResult onPlayerWaxOnWaxOff(::Player& player, int const blockID);
+#if !defined(LL_PLAT_A)
+    virtual ::EventResult onPlayerWaxOnWaxOff(::Player& player, int blockID);
+#endif
 
-#ifdef LL_PLAT_S
-    virtual ::EventResult
-    onPlayerKineticDamageDealt(::Player&, ::ActorUniqueID const&, ::DealKineticDamageComponent const&);
-#else // LL_PLAT_C
+#if defined(LL_PLAT_A)
+    virtual ::EventResult onPlayerWaxOnWaxOff(::Player& player, int const blockID);
+#endif
+
     virtual ::EventResult onPlayerKineticDamageDealt(
         ::Player&                           player,
         ::ActorUniqueID const&              target,
         ::DealKineticDamageComponent const& dealKinematicDamageComponent
     );
-#endif
 
     virtual ::EventResult onEvent(::PlayerNotificationEvent const& event);
 
@@ -169,94 +192,142 @@ public:
     // NOLINTEND
 
 public:
+    // destructor thunk
+    // NOLINTBEGIN
+#if defined(LL_PLAT_A)
+    MCNAPI void $destructor();
+#endif
+    // NOLINTEND
+
+public:
     // virtual function thunks
     // NOLINTBEGIN
-    MCFOLD ::EventResult $onPlayerAwardAchievement(::Player& player, ::MinecraftEventing::AchievementIds achievement);
+    LL_PLATVAL_CA(MCFOLD, MCNAPI)::EventResult $onPlayerAwardAchievement(
+        ::Player&                           player,
+        ::MinecraftEventing::AchievementIds achievement
+    );
 
-    MCFOLD ::EventResult $onPlayerPortalBuilt(::Player& player, ::DimensionType dimensionBuiltIn);
+    LL_PLATVAL_CA(MCFOLD, MCNAPI)::EventResult $onPlayerPortalBuilt(::Player& player, ::DimensionType dimensionBuiltIn);
 
-    MCFOLD ::EventResult
-    $onPlayerPortalUsed(::Player& player, ::DimensionType fromDimension, ::DimensionType toDimension);
+    LL_PLATVAL_CA(
+        MCFOLD,
+        MCNAPI
+    )::EventResult $onPlayerPortalUsed(::Player& player, ::DimensionType fromDimension, ::DimensionType toDimension);
 
-    MCFOLD ::EventResult $onPlayerPoweredBeacon(::Player const& player, int const level);
-
-    MCFOLD ::EventResult $onPlayerCaravanChanged(::Actor const& mob, int caravanCount);
-
-    MCFOLD ::EventResult $onPlayerSaved(::Player& player);
-
-#ifdef LL_PLAT_S
-    MCFOLD ::EventResult $onPlayerInput(::EntityContext&);
-#else // LL_PLAT_C
-    MCFOLD ::EventResult $onPlayerInput(::EntityContext& entity);
+#if !defined(LL_PLAT_A)
+    MCFOLD ::EventResult $onPlayerPoweredBeacon(::Player const& player, int level);
 #endif
 
-    MCFOLD ::EventResult $onPlayerAuthInputReceived(::Player&);
-
-    MCFOLD ::EventResult $onPlayerAuthInputApplied(::Player&);
-
-    MCFOLD ::EventResult $onPlayerTurn(::Player& player, ::Vec2& turnDelta);
-
-#ifdef LL_PLAT_S
-    MCFOLD ::EventResult $onCameraSetPlayerRot(::Player&, ::Vec2 const&);
-#else // LL_PLAT_C
-    MCFOLD ::EventResult $onCameraSetPlayerRot(::Player& player, ::Vec2 const& rotation);
+#if defined(LL_PLAT_A)
+    MCNAPI ::EventResult $onPlayerPoweredBeacon(::Player const& player, int const level);
 #endif
 
-    MCFOLD ::EventResult $onStartDestroyBlock(::Player& player, ::BlockPos const& pos, uchar& face);
+    LL_PLATVAL_CA(MCFOLD, MCNAPI)::EventResult $onPlayerCaravanChanged(::Actor const& mob, int caravanCount);
 
-    MCFOLD ::EventResult $onPlayerAction(::Player& player, ::PlayerActionType type, ::BlockPos const& pos, int data);
+    LL_PLATVAL_CA(MCFOLD, MCNAPI)::EventResult $onPlayerSaved(::Player& player);
 
-    MCFOLD ::EventResult $onLocalPlayerDeath(::IClientInstance& client, ::LocalPlayer& player);
+    LL_PLATVAL_CA(MCFOLD, MCNAPI)::EventResult $onPlayerInput(::EntityContext& entity);
 
-    MCFOLD ::EventResult $onLocalPlayerRespawn(::IClientInstance& client, ::LocalPlayer& player);
+    LL_PLATVAL_CA(MCFOLD, MCNAPI)::EventResult $onPlayerAuthInputReceived(::Player&);
 
-    MCFOLD ::EventResult $onLocalPlayerOpenInventory(::IClientInstance&, ::LocalPlayer&);
+    LL_PLATVAL_CA(MCFOLD, MCNAPI)::EventResult $onPlayerAuthInputApplied(::Player&);
 
-    MCFOLD ::EventResult $onLocalPlayerOpenTrading(::IClientInstance&, ::LocalPlayer&, ::ActorUniqueID const&, bool);
+    LL_PLATVAL_CA(MCFOLD, MCNAPI)::EventResult $onPlayerTurn(::Player& player, ::Vec2& turnDelta);
 
-    MCFOLD ::EventResult $onPlayerMove(::Player& player);
+    LL_PLATVAL_CA(MCFOLD, MCNAPI)::EventResult $onCameraSetPlayerRot(::Player& player, ::Vec2 const& rotation);
 
-    MCFOLD ::EventResult $onPlayerSlide(::Player& player);
+    LL_PLATVAL_CA(
+        MCFOLD,
+        MCNAPI
+    )::EventResult $onStartDestroyBlock(::Player& player, ::BlockPos const& pos, uchar& face);
 
-    MCFOLD ::EventResult $onPlayerTargetBlockHit(::Player& player, int const signalStrength);
+    LL_PLATVAL_CA(
+        MCFOLD,
+        MCNAPI
+    )::EventResult $onPlayerAction(::Player& player, ::PlayerActionType type, ::BlockPos const& pos, int data);
 
-    MCFOLD ::EventResult $onPlayerTick(::Player& player);
+    LL_PLATVAL_CA(MCFOLD, MCNAPI)::EventResult $onLocalPlayerDeath(::IClientInstance& client, ::LocalPlayer& player);
 
-    MCFOLD ::EventResult $onPlayerStartRiding(::Player& player, ::Actor& vehicle);
+    LL_PLATVAL_CA(MCFOLD, MCNAPI)::EventResult $onLocalPlayerRespawn(::IClientInstance& client, ::LocalPlayer& player);
 
-    MCFOLD ::EventResult
-    $onPlayerStopRiding(::Player& player, bool exitFromPassenger, bool entityIsBeingDestroyed, bool switchingVehicles);
+    LL_PLATVAL_CA(MCFOLD, MCNAPI)::EventResult $onLocalPlayerOpenInventory(::IClientInstance&, ::LocalPlayer&);
 
+    LL_PLATVAL_CA(
+        MCFOLD,
+        MCNAPI
+    )::EventResult $onLocalPlayerOpenTrading(::IClientInstance&, ::LocalPlayer&, ::ActorUniqueID const&, bool);
+
+    LL_PLATVAL_CA(MCFOLD, MCNAPI)::EventResult $onPlayerMove(::Player& player);
+
+    LL_PLATVAL_CA(MCFOLD, MCNAPI)::EventResult $onPlayerSlide(::Player& player);
+
+#if !defined(LL_PLAT_A)
+    MCFOLD ::EventResult $onPlayerTargetBlockHit(::Player& player, int signalStrength);
+#endif
+
+#if defined(LL_PLAT_A)
+    MCNAPI ::EventResult $onPlayerTargetBlockHit(::Player& player, int const signalStrength);
+#endif
+
+    LL_PLATVAL_CA(MCFOLD, MCNAPI)::EventResult $onPlayerTick(::Player& player);
+
+    LL_PLATVAL_CA(MCFOLD, MCNAPI)::EventResult $onPlayerStartRiding(::Player& player, ::Actor& vehicle);
+
+    LL_PLATVAL_CA(MCFOLD, MCNAPI)::EventResult $onPlayerStopRiding(
+        ::Player& player,
+        bool      exitFromPassenger,
+        bool      entityIsBeingDestroyed,
+        bool      switchingVehicles
+    );
+
+#if !defined(LL_PLAT_A)
     MCFOLD ::EventResult $onPlayerCreated(
+        ::LocalPlayer&         player,
+        ::persona::ProfileType personaSlot,
+        ::std::string const&   classicSkinId,
+        bool                   usingClassicSkin,
+        ::NetworkType          networkType
+    );
+#endif
+
+#if defined(LL_PLAT_A)
+    MCNAPI ::EventResult $onPlayerCreated(
         ::LocalPlayer&               player,
         ::persona::ProfileType const personaSlot,
         ::std::string const&         classicSkinId,
         bool                         usingClassicSkin,
         ::NetworkType                networkType
     );
+#endif
 
-    MCFOLD ::EventResult $onPlayerTeleported(::Player& player);
+    LL_PLATVAL_CA(MCFOLD, MCNAPI)::EventResult $onPlayerTeleported(::Player& player);
 
-    MCFOLD ::EventResult $onPlayerTeleported(::Player&, float);
+    LL_PLATVAL_CA(MCFOLD, MCNAPI)::EventResult $onPlayerTeleported(::Player&, float);
 
-    MCFOLD ::EventResult $onPlayerAttackedActor(::Player& player, ::Actor& target);
+    LL_PLATVAL_CA(MCFOLD, MCNAPI)::EventResult $onPlayerAttackedActor(::Player& player, ::Actor& target);
 
-    MCFOLD ::EventResult $onPlayerDestroyedBlock(::Player& player, int x, int y, int z);
+    LL_PLATVAL_CA(MCFOLD, MCNAPI)::EventResult $onPlayerDestroyedBlock(::Player& player, int x, int y, int z);
 
-    MCFOLD ::EventResult $onPlayerDestroyedBlock(::Player& player, ::Block const& block);
+    LL_PLATVAL_CA(MCFOLD, MCNAPI)::EventResult $onPlayerDestroyedBlock(::Player& player, ::Block const& block);
 
-    MCFOLD ::EventResult $onPlayerEquippedArmor(::Player& player, ::ItemDescriptor const& item);
+    LL_PLATVAL_CA(MCFOLD, MCNAPI)::EventResult $onPlayerEquippedArmor(::Player& player, ::ItemDescriptor const& item);
 
     MCNAPI ::EventResult
     $onPlayerEnchantedItem(::Player& player, ::ItemStack const& item, ::ItemEnchants const& enchants);
 
-    MCFOLD ::EventResult $onPlayerNamedItem(::Player& player, ::ItemDescriptor const& item);
+    LL_PLATVAL_CA(MCFOLD, MCNAPI)::EventResult $onPlayerNamedItem(::Player& player, ::ItemDescriptor const& item);
 
-    MCFOLD ::EventResult $onPlayerItemUseInteraction(::Player& player, ::ItemInstance const& itemBeforeUse);
+    LL_PLATVAL_CA(MCFOLD, MCNAPI)::EventResult $onPlayerItemUseInteraction(
+        ::Player&             player,
+        ::ItemInstance const& itemBeforeUse
+    );
 
-    MCFOLD ::EventResult $onPlayerItemPlaceInteraction(::Player& player, ::ItemInstance const& itemBeforeUse);
+    LL_PLATVAL_CA(MCFOLD, MCNAPI)::EventResult $onPlayerItemPlaceInteraction(
+        ::Player&             player,
+        ::ItemInstance const& itemBeforeUse
+    );
 
-    MCFOLD ::EventResult $onPlayerCraftedItem(
+    LL_PLATVAL_CA(MCFOLD, MCNAPI)::EventResult $onPlayerCraftedItem(
         ::Player&                   player,
         ::ItemInstance const&       craftedItem,
         bool                        recipeBook,
@@ -270,37 +341,43 @@ public:
         ::std::vector<short> const& ingredientItemIDs
     );
 
-    MCFOLD ::EventResult $onPlayerSmithiedItem(::Player&, ::ItemDescriptor const&);
+    LL_PLATVAL_CA(MCFOLD, MCNAPI)::EventResult $onPlayerSmithiedItem(::Player&, ::ItemDescriptor const&);
 
-    MCFOLD ::EventResult
-    $onPlayerItemEquipped(::Player& player, ::ItemInstance const& equippedItem, int equipmentSlotId);
+    LL_PLATVAL_CA(
+        MCFOLD,
+        MCNAPI
+    )::EventResult $onPlayerItemEquipped(::Player& player, ::ItemInstance const& equippedItem, int equipmentSlotId);
 
-    MCFOLD ::EventResult
-    $onPlayerPiglinBarter(::Player& player, ::std::string const& item, bool wasTargetingBarteringPlayer);
+    LL_PLATVAL_CA(
+        MCFOLD,
+        MCNAPI
+    )::EventResult $onPlayerPiglinBarter(::Player& player, ::std::string const& item, bool wasTargetingBarteringPlayer);
 
-    MCFOLD ::EventResult $onPlayerWaxOnWaxOff(::Player& player, int const blockID);
+#if !defined(LL_PLAT_A)
+    MCFOLD ::EventResult $onPlayerWaxOnWaxOff(::Player& player, int blockID);
+#endif
 
-#ifdef LL_PLAT_S
-    MCFOLD ::EventResult
-    $onPlayerKineticDamageDealt(::Player&, ::ActorUniqueID const&, ::DealKineticDamageComponent const&);
-#else // LL_PLAT_C
-    MCFOLD ::EventResult $onPlayerKineticDamageDealt(
+#if defined(LL_PLAT_A)
+    MCNAPI ::EventResult $onPlayerWaxOnWaxOff(::Player& player, int const blockID);
+#endif
+
+    LL_PLATVAL_CA(MCFOLD, MCNAPI)::EventResult $onPlayerKineticDamageDealt(
         ::Player&                           player,
         ::ActorUniqueID const&              target,
         ::DealKineticDamageComponent const& dealKinematicDamageComponent
     );
+
+#if !defined(LL_PLAT_S)
+    LL_PLATVAL_CA(MCFOLD, MCNAPI)::EventResult $onEvent(::PlayerNotificationEvent const& event);
 #endif
 
-    MCFOLD ::EventResult $onShowDataDrivenScreen(::LocalPlayer&, ::std::string const&, uint, ::std::optional<uint>);
+    LL_PLATVAL_CA(
+        MCFOLD,
+        MCNAPI
+    )::EventResult $onShowDataDrivenScreen(::LocalPlayer&, ::std::string const&, uint, ::std::optional<uint>);
 
-    MCFOLD ::EventResult $onCloseDataDrivenScreen(::LocalPlayer&, uint);
+    LL_PLATVAL_CA(MCFOLD, MCNAPI)::EventResult $onCloseDataDrivenScreen(::LocalPlayer&, uint);
 
-    MCFOLD ::EventResult $onCloseAllDataDrivenScreens(::LocalPlayer&);
-
-#ifdef LL_PLAT_C
-    MCFOLD ::EventResult $onEvent(::PlayerNotificationEvent const& event);
-#endif
-
-
+    LL_PLATVAL_CA(MCFOLD, MCNAPI)::EventResult $onCloseAllDataDrivenScreens(::LocalPlayer&);
     // NOLINTEND
 };

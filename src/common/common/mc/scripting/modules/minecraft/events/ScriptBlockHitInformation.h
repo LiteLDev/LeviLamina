@@ -20,20 +20,18 @@ namespace ScriptModuleMinecraft {
 struct ScriptBlockHitInformation {
 public:
     // ScriptBlockHitInformation inner types define
+#if !defined(LL_PLAT_A)
     using QueueType = ::ScriptModuleMinecraft::ScriptProjectileHitIntermediateData;
+#endif
 
 public:
     // member variables
     // NOLINTBEGIN
-    ::ll::TypedStorage<4, 4, ::ScriptModuleMinecraft::ScriptFacing>                                       mFace;
-    ::ll::TypedStorage<8, 32, ::Scripting::StrongTypedObjectHandle<::ScriptModuleMinecraft::ScriptBlock>> mBlock;
-    ::ll::TypedStorage<4, 12, ::Vec3> mFaceLocationAbsolute;
-    ::ll::TypedStorage<4, 12, ::Vec3> mFaceLocationRelative;
+    ::ScriptModuleMinecraft::ScriptFacing                                      mFace;
+    ::Scripting::StrongTypedObjectHandle<::ScriptModuleMinecraft::ScriptBlock> mBlock;
+    ::Vec3                                                                     mFaceLocationAbsolute;
+    ::Vec3                                                                     mFaceLocationRelative;
     // NOLINTEND
-
-public:
-    // prevent constructor by default
-    ScriptBlockHitInformation();
 
 public:
     // member functions
@@ -45,6 +43,12 @@ public:
     // NOLINTEND
 
 public:
+    // special member functions without symbols
+    // NOLINTBEGIN
+    ScriptBlockHitInformation() = default;
+    // NOLINTEND
+
+public:
     // static functions
     // NOLINTBEGIN
     MCNAPI static ::Scripting::InterfaceBinding bind();
@@ -53,7 +57,7 @@ public:
 public:
     // constructor thunks
     // NOLINTBEGIN
-    MCNAPI void* $ctor(
+    MCNAPI void* $constructor(
         ::std::shared_ptr<::ScriptModuleMinecraft::ScriptProjectileHitIntermediateData> const& projectileHitEvent,
         ::Scripting::WeakLifetimeScope const&                                                  scope
     );

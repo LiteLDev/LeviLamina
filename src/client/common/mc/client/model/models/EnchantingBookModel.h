@@ -24,20 +24,16 @@ public:
         FlipPage1  = 4,
         FlipPage2  = 5,
         Seam       = 6,
-        NumParts   = 7,
+        _NUM_PARTS = 7,
     };
 
 public:
     // member variables
     // NOLINTBEGIN
-    ::ll::TypedStorage<1, 1, bool>                mIsOnLectern;
-    ::ll::TypedStorage<8, 16, ::mce::MaterialPtr> mDefaultMaterial;
-    ::ll::TypedStorage<8, 4032, ::ModelPart[7]>   mBook;
+    bool               mIsOnLectern;
+    ::mce::MaterialPtr mDefaultMaterial;
+    ::ModelPart        mBook[7];
     // NOLINTEND
-
-public:
-    // prevent constructor by default
-    EnchantingBookModel();
 
 public:
     // virtual functions
@@ -55,28 +51,56 @@ public:
 
     virtual void setupAnim(float time, float r, float bob, float yRot, float xRot, float scale) /*override*/;
 
-    virtual ~EnchantingBookModel() /*override*/;
+    virtual ~EnchantingBookModel() /*override*/ = default;
     // NOLINTEND
 
 public:
     // member functions
     // NOLINTBEGIN
+#if defined(LL_PLAT_A)
+    MCNAPI EnchantingBookModel();
+#endif
+
+#if defined(LL_PLAT_C)
     MCNAPI explicit EnchantingBookModel(bool isOnLectern);
+#endif
+
+#if defined(LL_PLAT_A)
+    MCNAPI explicit EnchantingBookModel(bool const isOnLectern);
+#endif
 
     MCNAPI void
     render(::ScreenContext& screenContext, float time, float r, float bob, float yRot, float xRot, float scale);
     // NOLINTEND
 
 public:
+    // special member functions without symbols
+    // NOLINTBEGIN
+#if defined(LL_PLAT_C)
+    EnchantingBookModel() = default;
+#endif
+    // NOLINTEND
+
+public:
     // constructor thunks
     // NOLINTBEGIN
-    MCNAPI void* $ctor(bool isOnLectern);
+#if defined(LL_PLAT_A)
+    MCNAPI void* $constructor();
+#endif
+
+#if defined(LL_PLAT_C)
+    MCNAPI void* $constructor(bool isOnLectern);
+#endif
+
+#if defined(LL_PLAT_A)
+    MCNAPI void* $constructor(bool const isOnLectern);
+#endif
     // NOLINTEND
 
 public:
     // destructor thunk
     // NOLINTBEGIN
-    MCNAPI void $dtor();
+    MCNAPI void $destructor();
     // NOLINTEND
 
 public:

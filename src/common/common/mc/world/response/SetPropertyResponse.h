@@ -4,28 +4,22 @@
 
 // auto generated inclusion list
 #include "mc/util/Factory.h"
-#include "mc/util/json_util/JsonSchemaObjectNode.h"
 #include "mc/world/response/ActorEventResponse.h"
 
 // auto generated forward declare list
 // clang-format off
 class RenderParams;
-struct ActorEventResponseCollection;
 namespace JsonUtil { class EmptyClass; }
+namespace JsonUtil { template <typename T0, typename T1> class JsonSchemaObjectNode; }
+struct ActorEventResponseCollection;
 // clang-format on
 
 class SetPropertyResponse : public ::ActorEventResponse {
 public:
     // member variables
     // NOLINTBEGIN
-    ::ll::UntypedStorage<8, 24> mUnk2a4e45;
+    ::ll::UntypedStorage<8, 24> mUnk6aa0a9;
     // NOLINTEND
-
-public:
-    // prevent constructor by default
-    SetPropertyResponse& operator=(SetPropertyResponse const&);
-    SetPropertyResponse(SetPropertyResponse const&);
-    SetPropertyResponse();
 
 public:
     // virtual functions
@@ -39,12 +33,30 @@ public:
                                                root,
         ::Factory<::ActorEventResponse> const& factory
     ) const /*override*/;
+
+    virtual ~SetPropertyResponse() /*override*/ = default;
+    // NOLINTEND
+
+public:
+    // prevent constructor by default
+    // NOLINTBEGIN
+    SetPropertyResponse& operator=(SetPropertyResponse const&);
+    SetPropertyResponse();
+    SetPropertyResponse(SetPropertyResponse const&);
     // NOLINTEND
 
 public:
     // static variables
     // NOLINTBEGIN
     MCNAPI static ::std::string const& NameID();
+    // NOLINTEND
+
+public:
+    // destructor thunk
+    // NOLINTBEGIN
+#if defined(LL_PLAT_A)
+    MCNAPI void $destructor();
+#endif
     // NOLINTEND
 
 public:
@@ -59,7 +71,13 @@ public:
                                                root,
         ::Factory<::ActorEventResponse> const& factory
     ) const;
+    // NOLINTEND
 
-
+public:
+    // vftables
+    // NOLINTBEGIN
+#if defined(LL_PLAT_A)
+    MCNAPI static void** $vftable();
+#endif
     // NOLINTEND
 };

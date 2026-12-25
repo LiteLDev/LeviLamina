@@ -11,6 +11,14 @@ struct ActorChangeContext {
 public:
     // member variables
     // NOLINTBEGIN
-    ::ll::TypedStorage<8, 8, ::Actor*> mActorContext;
+    ::Actor* mActorContext;
+    // NOLINTEND
+
+public:
+    // special member functions without symbols
+    // NOLINTBEGIN
+    ActorChangeContext() = default;
+
+    explicit ActorChangeContext(::Actor*);
     // NOLINTEND
 };

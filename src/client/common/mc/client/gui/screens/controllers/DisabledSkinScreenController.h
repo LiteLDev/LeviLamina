@@ -14,18 +14,14 @@ class DisabledSkinScreenController : public ::MinecraftScreenController {
 public:
     // member variables
     // NOLINTBEGIN
-    ::ll::TypedStorage<1, 1, bool>                     twoButtonMode;
-    ::ll::TypedStorage<8, 64, ::std::function<void()>> twoButtonCallback;
+    bool                    twoButtonMode;
+    ::std::function<void()> twoButtonCallback;
     // NOLINTEND
-
-public:
-    // prevent constructor by default
-    DisabledSkinScreenController();
 
 public:
     // virtual functions
     // NOLINTBEGIN
-    virtual ~DisabledSkinScreenController() /*override*/ = default;
+    virtual ~DisabledSkinScreenController() /*override*/;
 
     virtual ::std::string getTelemetryOverride() const /*override*/;
 
@@ -43,13 +39,27 @@ public:
     // NOLINTEND
 
 public:
+    // prevent constructor by default
+    // NOLINTBEGIN
+    DisabledSkinScreenController();
+    // NOLINTEND
+
+public:
     // constructor thunks
     // NOLINTBEGIN
-    MCNAPI void* $ctor(
+    MCNAPI void* $constructor(
         ::std::shared_ptr<::MinecraftScreenModel> model,
         bool                                      twoButtonWithCallback,
         ::std::function<void()>                   callback
     );
+    // NOLINTEND
+
+public:
+    // destructor thunk
+    // NOLINTBEGIN
+#if defined(LL_PLAT_A)
+    MCNAPI void $destructor();
+#endif
     // NOLINTEND
 
 public:
@@ -63,8 +73,14 @@ public:
 public:
     // vftables
     // NOLINTBEGIN
-    MCNAPI static void** $vftableForScreenController();
-
     MCNAPI static void** $vftableForEnableNonOwnerReferences();
+
+#if defined(LL_PLAT_C)
+    MCNAPI static void** $vftableForScreenController();
+#endif
+
+#if defined(LL_PLAT_A)
+    MCNAPI static void** $vftable();
+#endif
     // NOLINTEND
 };

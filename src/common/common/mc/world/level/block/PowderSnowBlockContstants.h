@@ -8,6 +8,7 @@ class AABB;
 // clang-format on
 
 namespace PowderSnowBlockContstants {
+
 // static variables
 // NOLINTBEGIN
 MCNAPI ::AABB const& FALL_INTO_COLLISION_SHAPE();

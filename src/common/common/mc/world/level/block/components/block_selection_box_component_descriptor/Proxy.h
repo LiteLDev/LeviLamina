@@ -11,8 +11,8 @@ struct Proxy {
 public:
     // member variables
     // NOLINTBEGIN
-    ::ll::TypedStorage<4, 12, ::Vec3> mOrigin;
-    ::ll::TypedStorage<4, 12, ::Vec3> mSize;
+    ::Vec3 mOrigin;
+    ::Vec3 mSize;
     // NOLINTEND
 };
 

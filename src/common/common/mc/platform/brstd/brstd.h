@@ -3,26 +3,23 @@
 #include "mc/_HeaderOutputPredefine.h"
 
 // auto generated inclusion list
-#include "mc/deps/core/debug/brstd/static_vector.h"
+#if !defined(LL_PLAT_A)
 #include "mc/platform/brstd/associative_adapter.h"
+#endif
 
 // auto generated forward declare list
 // clang-format off
+#if !defined(LL_PLAT_A)
 class HashedString;
 struct MovementAttributeEntry;
-namespace mce::framebuilder { struct PerCascadeParameters; }
+#endif
 // clang-format on
 
 namespace brstd {
+
 // functions
 // NOLINTBEGIN
-#ifdef LL_PLAT_C
-MCNAPI bool operator==(
-    ::brstd::static_vector<::brstd::static_vector<::mce::framebuilder::PerCascadeParameters, 8>, 4> const& lhs,
-    ::brstd::static_vector<::brstd::static_vector<::mce::framebuilder::PerCascadeParameters, 8>, 4> const& rhs
-);
-#endif
-
+#if !defined(LL_PLAT_A)
 MCNAPI void swap(
     ::brstd::associative_adapter<
         ::HashedString,
@@ -37,6 +34,7 @@ MCNAPI void swap(
         ::std::vector<::HashedString>,
         ::std::vector<::MovementAttributeEntry>>::zip_iterator::reference rhs
 );
+#endif
 // NOLINTEND
 
 } // namespace brstd

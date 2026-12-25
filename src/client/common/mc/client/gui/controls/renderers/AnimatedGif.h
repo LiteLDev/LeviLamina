@@ -4,7 +4,7 @@
 
 // auto generated inclusion list
 #include "mc/util/gif/FrameDisposalMethod.h"
-#include "mc/util/gif/Gif.h"
+#include "mc/util/gif/gif/Gif.h"
 
 // auto generated forward declare list
 // clang-format off
@@ -15,13 +15,13 @@ class AnimatedGif {
 public:
     // member variables
     // NOLINTBEGIN
-    ::ll::TypedStorage<8, 56, ::gif::Gif>                             mGifData;
-    ::ll::TypedStorage<4, 4, uint>                                    mFrameIndex;
-    ::ll::TypedStorage<1, 1, bool>                                    mFrameDirty;
-    ::ll::TypedStorage<8, 8, ::std::chrono::steady_clock::time_point> mLastRenderedTime;
-    ::ll::TypedStorage<4, 4, ::gif::FrameDisposalMethod>              mFrameDisposal;
-    ::ll::TypedStorage<8, 24, ::std::vector<::mce::Color>>            mFrameCache;
-    ::ll::TypedStorage<8, 24, ::std::vector<::mce::Color>>            mPrevFrameCache;
+    ::gif::Gif                              mGifData;
+    uint                                    mFrameIndex;
+    bool                                    mFrameDirty;
+    ::std::chrono::steady_clock::time_point mLastRenderedTime;
+    ::gif::FrameDisposalMethod              mFrameDisposal;
+    ::std::vector<::mce::Color>             mFrameCache;
+    ::std::vector<::mce::Color>             mPrevFrameCache;
     // NOLINTEND
 
 public:
@@ -31,8 +31,20 @@ public:
     // NOLINTEND
 
 public:
+    // special member functions without symbols
+    // NOLINTBEGIN
+    explicit AnimatedGif(::gif::Gif);
+    // NOLINTEND
+
+public:
+    // prevent constructor by default
+    // NOLINTBEGIN
+    AnimatedGif();
+    // NOLINTEND
+
+public:
     // destructor thunk
     // NOLINTBEGIN
-    MCNAPI void $dtor();
+    MCNAPI void $destructor();
     // NOLINTEND
 };

@@ -24,16 +24,16 @@ public:
     public:
         // member variables
         // NOLINTBEGIN
-        ::ll::TypedStorage<1, 1, ::ShadowContext> mShadowContext;
+        ::ShadowContext mShadowContext;
         // NOLINTEND
     };
 
 public:
     // member variables
     // NOLINTBEGIN
-    ::ll::TypedStorage<8, 24, ::std::vector<::DataDrivenRendererEntry>>                  mDataDrivenRenders;
-    ::ll::TypedStorage<8, 24, ::std::vector<::Actor*>>                                   mActorsToRender;
-    ::ll::TypedStorage<8, 24, ::std::vector<::RenderParams*>>                            mRenderParams;
-    ::ll::TypedStorage<8, 24, ::std::vector<::RequestedRenderEntries::ActorRelatedData>> mActorRenderData;
+    ::std::vector<::DataDrivenRendererEntry>                  mDataDrivenRenders;
+    ::std::vector<::Actor*>                                   mActorsToRender;
+    ::std::vector<::RenderParams*>                            mRenderParams;
+    ::std::vector<::RequestedRenderEntries::ActorRelatedData> mActorRenderData;
     // NOLINTEND
 };

@@ -4,9 +4,9 @@
 
 // auto generated forward declare list
 // clang-format off
+namespace World { struct WorldID; }
 struct LevelSummary;
 struct WorldTemplateInfo;
-namespace World { struct WorldID; }
 // clang-format on
 
 namespace World {

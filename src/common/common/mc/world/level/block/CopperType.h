@@ -7,5 +7,5 @@ enum class CopperType : uchar {
     Exposed   = 1,
     Weathered = 2,
     Oxidized  = 3,
-    Count     = 4,
+    _count    = 4,
 };

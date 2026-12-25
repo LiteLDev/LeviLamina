@@ -28,25 +28,18 @@ class HybridResourceHandler : public ::Gameface::IResourceHandler {
 public:
     // member variables
     // NOLINTBEGIN
-    ::ll::TypedStorage<8, 8, ::ResourcePackManager const&>                    mPackManager;
-    ::ll::TypedStorage<8, 24, ::Bedrock::NonOwnerPointer<::IFileAccess>>      mFileAccess;
-    ::ll::TypedStorage<8, 24, ::Bedrock::NonOwnerPointer<::Core::FileSystem>> mFileSystem;
-    ::ll::TypedStorage<8, 32, ::Core::PathBuffer<::std::string>>              mDataPath;
-    ::ll::TypedStorage<8, 64, ::std::function<::Gameface::ISyncStreamReader*(::IFileAccess&, ::Core::Path)>>
-                                                                  mSyncStreamReaderFactory;
-    ::ll::TypedStorage<8, 8, ::Gameface::TemporaryTextureHolder&> mTemporaryTextureHolder;
+    ::ResourcePackManager const&                                                  mPackManager;
+    ::Bedrock::NonOwnerPointer<::IFileAccess>                                     mFileAccess;
+    ::Bedrock::NonOwnerPointer<::Core::FileSystem>                                mFileSystem;
+    ::Core::PathBuffer<::std::string>                                             mDataPath;
+    ::std::function<::Gameface::ISyncStreamReader*(::IFileAccess&, ::Core::Path)> mSyncStreamReaderFactory;
+    ::Gameface::TemporaryTextureHolder&                                           mTemporaryTextureHolder;
     // NOLINTEND
-
-public:
-    // prevent constructor by default
-    HybridResourceHandler& operator=(HybridResourceHandler const&);
-    HybridResourceHandler(HybridResourceHandler const&);
-    HybridResourceHandler();
 
 public:
     // virtual functions
     // NOLINTBEGIN
-    virtual ~HybridResourceHandler() /*override*/ = default;
+    virtual ~HybridResourceHandler() /*override*/;
 
     virtual ::Gameface::ResourceHandlerStatus
     onResourceRequest(::Gameface::ResourceRequest const& request, ::Gameface::ResourceResponse& response) /*override*/;
@@ -76,9 +69,22 @@ public:
     // NOLINTEND
 
 public:
+    // special member functions without symbols
+    // NOLINTBEGIN
+    HybridResourceHandler(::OreUI::HybridResourceHandler const&) = default;
+    // NOLINTEND
+
+public:
+    // prevent constructor by default
+    // NOLINTBEGIN
+    HybridResourceHandler& operator=(HybridResourceHandler const&);
+    HybridResourceHandler();
+    // NOLINTEND
+
+public:
     // constructor thunks
     // NOLINTBEGIN
-    MCNAPI void* $ctor(
+    MCNAPI void* $constructor(
         ::ResourcePackManager const&                                                         packManager,
         ::Bedrock::NotNullNonOwnerPtr<::Core::FileSystem> const&                             fileSystem,
         ::Bedrock::NotNullNonOwnerPtr<::IFileAccess> const&                                  fileAccess,
@@ -89,15 +95,33 @@ public:
     // NOLINTEND
 
 public:
+    // destructor thunk
+    // NOLINTBEGIN
+#if defined(LL_PLAT_A)
+    MCNAPI void $destructor();
+#endif
+    // NOLINTEND
+
+public:
     // virtual function thunks
     // NOLINTBEGIN
-    MCAPI ::Gameface::ResourceHandlerStatus
-    $onResourceRequest(::Gameface::ResourceRequest const& request, ::Gameface::ResourceResponse& response);
+    LL_PLATVAL_SC(MCNAPI, MCAPI)::Gameface::ResourceHandlerStatus $onResourceRequest(
+        ::Gameface::ResourceRequest const& request,
+        ::Gameface::ResourceResponse&      response
+    );
 
     MCNAPI ::Gameface::ResourceHandlerStatus
     $onResourceStreamRequest(::Gameface::ResourceRequest const& request, ::Gameface::ResourceStreamResponse& response);
 
     MCNAPI void $update();
+    // NOLINTEND
+
+public:
+    // vftables
+    // NOLINTBEGIN
+#if defined(LL_PLAT_A)
+    MCNAPI static void** $vftable();
+#endif
     // NOLINTEND
 };
 

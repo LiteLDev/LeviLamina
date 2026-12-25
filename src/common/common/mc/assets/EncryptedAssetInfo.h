@@ -6,25 +6,33 @@ struct EncryptedAssetInfo {
 public:
     // member variables
     // NOLINTBEGIN
-    ::ll::UntypedStorage<8, 32> mUnk119f0b;
-    ::ll::UntypedStorage<1, 1>  mUnk7033fe;
+    ::ll::UntypedStorage<8, LL_PLATVAL_CA(32, 24)> mUnk6e8f23;
+    ::ll::UntypedStorage<1, 1>                     mUnkd6e57e;
     // NOLINTEND
-
-public:
-    // prevent constructor by default
-    EncryptedAssetInfo& operator=(EncryptedAssetInfo const&);
-    EncryptedAssetInfo(EncryptedAssetInfo const&);
-    EncryptedAssetInfo();
 
 public:
     // member functions
     // NOLINTBEGIN
+#if !defined(LL_PLAT_A)
     MCNAPI ~EncryptedAssetInfo();
+#endif
+    // NOLINTEND
+
+public:
+    // prevent constructor by default
+    // NOLINTBEGIN
+#if !defined(LL_PLAT_A)
+    EncryptedAssetInfo& operator=(EncryptedAssetInfo const&);
+    EncryptedAssetInfo();
+    EncryptedAssetInfo(EncryptedAssetInfo const&);
+#endif
     // NOLINTEND
 
 public:
     // destructor thunk
     // NOLINTBEGIN
-    MCNAPI void $dtor();
+#if !defined(LL_PLAT_A)
+    MCNAPI void $destructor();
+#endif
     // NOLINTEND
 };

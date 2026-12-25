@@ -13,22 +13,23 @@ struct FormTextField {
 public:
     // member variables
     // NOLINTBEGIN
-    ::ll::TypedStorage<4, 20, ::std::variant<::SharedTypes::Color255RGBA, ::SharedTypes::Color255RGB>> mColor;
-    ::ll::TypedStorage<4, 20, ::std::variant<::SharedTypes::Color255RGBA, ::SharedTypes::Color255RGB>> mCaretColor;
-    ::ll::TypedStorage<4, 20, ::std::variant<::SharedTypes::Color255RGBA, ::SharedTypes::Color255RGB>>
-        mSelectionBackgroundColor;
-    ::ll::TypedStorage<4, 20, ::std::variant<::SharedTypes::Color255RGBA, ::SharedTypes::Color255RGB>> mColorDisabled;
-    ::ll::TypedStorage<8, 40, ::std::optional<::SharedTypes::FileReference<21>>>                       mDefaultImage;
-    ::ll::TypedStorage<8, 40, ::std::optional<::SharedTypes::FileReference<21>>>                       mHoveredImage;
-    ::ll::TypedStorage<8, 40, ::std::optional<::SharedTypes::FileReference<21>>>                       mDisabledImage;
-    ::ll::TypedStorage<8, 40, ::std::optional<::SharedTypes::FileReference<21>>>                       mFocusedImage;
-    ::ll::TypedStorage<8, 40, ::std::optional<::SharedTypes::FileReference<21>>>                       mPanelImage;
+    ::std::variant<::SharedTypes::Color255RGBA, ::SharedTypes::Color255RGB>     mColor;
+    ::std::variant<::SharedTypes::Color255RGBA, ::SharedTypes::Color255RGB>     mCaretColor;
+    ::std::variant<::SharedTypes::Color255RGBA, ::SharedTypes::Color255RGB>     mSelectionBackgroundColor;
+    ::std::variant<::SharedTypes::Color255RGBA, ::SharedTypes::Color255RGB>     mColorDisabled;
+    ::std::optional<::SharedTypes::FileReference<(::SharedTypes::AssetType)21>> mDefaultImage;
+    ::std::optional<::SharedTypes::FileReference<(::SharedTypes::AssetType)21>> mHoveredImage;
+    ::std::optional<::SharedTypes::FileReference<(::SharedTypes::AssetType)21>> mDisabledImage;
+    ::std::optional<::SharedTypes::FileReference<(::SharedTypes::AssetType)21>> mFocusedImage;
+    ::std::optional<::SharedTypes::FileReference<(::SharedTypes::AssetType)21>> mPanelImage;
     // NOLINTEND
 
 public:
     // static variables
     // NOLINTBEGIN
-    MCNAPI static ::std::string_view const& NAME();
+#if !defined(LL_PLAT_A)
+    MCAPI static ::std::string_view const& NAME();
+#endif
     // NOLINTEND
 };
 

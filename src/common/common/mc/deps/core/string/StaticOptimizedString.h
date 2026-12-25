@@ -7,7 +7,7 @@
 
 namespace Bedrock {
 
-class StaticOptimizedString {
+class StaticOptimizedString : public ::ll::IndirectReturn<StaticOptimizedString> {
 public:
     // StaticOptimizedString inner types define
     enum class StorageType : int {
@@ -18,35 +18,65 @@ public:
 public:
     // member variables
     // NOLINTBEGIN
-    ::ll::TypedStorage<8, 8, ::Bedrock::PackedPointer::Packed<char const, 1, 0>> mData;
+    ::Bedrock::PackedPointer::Packed<char const, 1, 0> mData;
     // NOLINTEND
-
-public:
-    // prevent constructor by default
-    StaticOptimizedString();
 
 public:
     // member functions
     // NOLINTBEGIN
-    MCAPI StaticOptimizedString(::Bedrock::StaticOptimizedString const& other);
+    LL_PLATVAL_CA(MCAPI, MCNAPI) StaticOptimizedString(::Bedrock::StaticOptimizedString const& other);
 
-    MCAPI void _set(char const* data, uint64 length, ::Bedrock::StaticOptimizedString::StorageType storageType);
+#if defined(LL_PLAT_A)
+    MCNAPI StaticOptimizedString(::Bedrock::StaticOptimizedString&& other);
+#endif
 
-    MCAPI ::Bedrock::StaticOptimizedString& operator=(::Bedrock::StaticOptimizedString const& other);
+    LL_PLATVAL_CA(MCAPI, MCNAPI) ~StaticOptimizedString();
 
-    MCAPI ~StaticOptimizedString();
+    LL_PLATVAL_CA(MCAPI, MCNAPI)
+    void _set(char const* data, uint64 length, ::Bedrock::StaticOptimizedString::StorageType storageType);
+
+#if defined(LL_PLAT_A)
+    MCNAPI uint64 length() const;
+#endif
+
+    LL_PLATVAL_CA(MCAPI, MCNAPI)::Bedrock::StaticOptimizedString&
+    operator=(::Bedrock::StaticOptimizedString const& other);
+
+#if defined(LL_PLAT_A)
+    MCNAPI ::Bedrock::StaticOptimizedString& operator=(::Bedrock::StaticOptimizedString&& other);
+#endif
+    // NOLINTEND
+
+public:
+    // special member functions without symbols
+    // NOLINTBEGIN
+    StaticOptimizedString() = default;
+
+#if !defined(LL_PLAT_A)
+    StaticOptimizedString(::Bedrock::StaticOptimizedString&& other) = default;
+#endif
+
+    StaticOptimizedString(::std::string_view, ::Bedrock::StaticOptimizedString::StorageType);
+
+#if !defined(LL_PLAT_A)
+    ::Bedrock::StaticOptimizedString& operator=(::Bedrock::StaticOptimizedString&& other) = default;
+#endif
     // NOLINTEND
 
 public:
     // constructor thunks
     // NOLINTBEGIN
-    MCAPI void* $ctor(::Bedrock::StaticOptimizedString const& other);
+    LL_PLATVAL_CA(MCAPI, MCNAPI) void* $constructor(::Bedrock::StaticOptimizedString const& other);
+
+#if defined(LL_PLAT_A)
+    MCNAPI void* $constructor(::Bedrock::StaticOptimizedString&& other);
+#endif
     // NOLINTEND
 
 public:
     // destructor thunk
     // NOLINTBEGIN
-    MCAPI void $dtor();
+    LL_PLATVAL_CA(MCAPI, MCNAPI) void $destructor();
     // NOLINTEND
 };
 

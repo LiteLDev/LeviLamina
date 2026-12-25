@@ -3,11 +3,9 @@
 #include "mc/_HeaderOutputPredefine.h"
 
 // auto generated inclusion list
-#include "mc/external/webrtc/ArrayView.h"
 #include "mc/external/webrtc/NetworkLinkRtcpObserver.h"
 #include "mc/external/webrtc/NetworkStateEstimateObserver.h"
 #include "mc/external/webrtc/RtpTransportControllerSendInterface.h"
-#include "mc/external/webrtc/scoped_refptr.h"
 
 // auto generated forward declare list
 // clang-format off
@@ -18,6 +16,9 @@ namespace webrtc { class NetworkControllerInterface; }
 namespace webrtc { class PacketRouter; }
 namespace webrtc { class ReportBlockData; }
 namespace webrtc { class RtpPacketSender; }
+#if defined(LL_PLAT_A)
+namespace webrtc { class RtpPacketToSend; }
+#endif
 namespace webrtc { class RtpRtcpInterface; }
 namespace webrtc { class RtpVideoSenderInterface; }
 namespace webrtc { class StreamFeedbackProvider; }
@@ -32,6 +33,9 @@ namespace webrtc { struct BitrateSettings; }
 namespace webrtc { struct NetworkControlUpdate; }
 namespace webrtc { struct NetworkRoute; }
 namespace webrtc { struct NetworkStateEstimate; }
+#if defined(LL_PLAT_A)
+namespace webrtc { struct PacedPacketInfo; }
+#endif
 namespace webrtc { struct ReceivedPacket; }
 namespace webrtc { struct RtpConfig; }
 namespace webrtc { struct RtpPayloadState; }
@@ -42,6 +46,8 @@ namespace webrtc { struct RtpTransportConfig; }
 namespace webrtc { struct SentPacketInfo; }
 namespace webrtc { struct TargetRateConstraints; }
 namespace webrtc { struct TransportPacketsFeedback; }
+namespace webrtc { template <typename T0, ::std::ptrdiff_t T1> class ArrayView; }
+namespace webrtc { template <typename T0> class scoped_refptr; }
 namespace webrtc::rtcp { class CongestionControlFeedback; }
 namespace webrtc::rtcp { class TransportFeedback; }
 // clang-format on
@@ -62,65 +68,53 @@ public:
     public:
         // member variables
         // NOLINTBEGIN
-        ::ll::UntypedStorage<4, 4> mUnk902914;
-        ::ll::UntypedStorage<4, 4> mUnkf095fc;
+        ::ll::UntypedStorage<4, 4> mUnk41e53e;
+        ::ll::UntypedStorage<4, 4> mUnk100ab2;
         // NOLINTEND
-
-    public:
-        // prevent constructor by default
-        LossReport& operator=(LossReport const&);
-        LossReport(LossReport const&);
-        LossReport();
     };
 
 public:
     // member variables
     // NOLINTBEGIN
-    ::ll::UntypedStorage<8, 40>  mUnkc6453a;
-    ::ll::UntypedStorage<1, 1>   mUnk70273c;
-    ::ll::UntypedStorage<8, 8>   mUnk5feadf;
-    ::ll::UntypedStorage<8, 272> mUnkc4ccb7;
-    ::ll::UntypedStorage<8, 24>  mUnk54cb69;
-    ::ll::UntypedStorage<8, 56>  mUnk25fb43;
-    ::ll::UntypedStorage<8, 16>  mUnk507013;
-    ::ll::UntypedStorage<1, 1>   mUnk4acc8b;
-    ::ll::UntypedStorage<1, 1>   mUnk2af1ae;
-    ::ll::UntypedStorage<8, 952> mUnk33f103;
-    ::ll::UntypedStorage<8, 8>   mUnk9afb80;
-    ::ll::UntypedStorage<8, 40>  mUnk6a6f0b;
-    ::ll::UntypedStorage<8, 160> mUnk7c1ecc;
-    ::ll::UntypedStorage<8, 8>   mUnkf715ad;
-    ::ll::UntypedStorage<8, 8>   mUnk781f0e;
-    ::ll::UntypedStorage<8, 8>   mUnkde8f4a;
-    ::ll::UntypedStorage<8, 8>   mUnkdd0229;
-    ::ll::UntypedStorage<8, 8>   mUnk56e9e1;
-    ::ll::UntypedStorage<8, 16>  mUnkb564b9;
-    ::ll::UntypedStorage<8, 8>   mUnk8df24d;
-    ::ll::UntypedStorage<8, 176> mUnk76ebad;
-    ::ll::UntypedStorage<8, 80>  mUnkebfb3e;
-    ::ll::UntypedStorage<1, 1>   mUnk782b23;
-    ::ll::UntypedStorage<1, 1>   mUnk3e0443;
-    ::ll::UntypedStorage<1, 1>   mUnk8c2e35;
-    ::ll::UntypedStorage<8, 80>  mUnk7341dc;
-    ::ll::UntypedStorage<8, 8>   mUnk6073aa;
-    ::ll::UntypedStorage<1, 1>   mUnka9dac7;
-    ::ll::UntypedStorage<8, 8>   mUnk5926b7;
-    ::ll::UntypedStorage<8, 8>   mUnk5fbed4;
-    ::ll::UntypedStorage<8, 8>   mUnk826305;
-    ::ll::UntypedStorage<1, 1>   mUnk777a52;
-    ::ll::UntypedStorage<1, 1>   mUnk7185e9;
-    ::ll::UntypedStorage<1, 1>   mUnk199982;
-    ::ll::UntypedStorage<4, 4>   mUnk8b5f1e;
-    ::ll::UntypedStorage<4, 4>   mUnk5823de;
-    ::ll::UntypedStorage<8, 152> mUnkbbdc9a;
-    ::ll::UntypedStorage<8, 8>   mUnkd01d6f;
+    ::ll::UntypedStorage<8, 40>                      mUnk990af1;
+    ::ll::UntypedStorage<1, 1>                       mUnk20baee;
+    ::ll::UntypedStorage<8, 8>                       mUnk403389;
+    ::ll::UntypedStorage<LL_PLATVAL_CA(8, 16), 272>  mUnke6d507;
+    ::ll::UntypedStorage<8, 24>                      mUnk5680c1;
+    ::ll::UntypedStorage<8, 56>                      mUnk314ad3;
+    ::ll::UntypedStorage<8, LL_PLATVAL_CA(16, 24)>   mUnk714bcc;
+    ::ll::UntypedStorage<1, 1>                       mUnk10dd0e;
+    ::ll::UntypedStorage<1, 1>                       mUnk2af1ae;
+    ::ll::UntypedStorage<8, LL_PLATVAL_CA(952, 968)> mUnk87bf84;
+    ::ll::UntypedStorage<8, 8>                       mUnkcfa43c;
+    ::ll::UntypedStorage<8, LL_PLATVAL_CA(40, 32)>   mUnk22cd9e;
+    ::ll::UntypedStorage<8, LL_PLATVAL_CA(160, 184)> mUnkf81e41;
+    ::ll::UntypedStorage<8, 8>                       mUnkab9f79;
+    ::ll::UntypedStorage<8, 8>                       mUnk5c7d68;
+    ::ll::UntypedStorage<8, 8>                       mUnke641e7;
+    ::ll::UntypedStorage<8, 8>                       mUnk5db396;
+    ::ll::UntypedStorage<8, 8>                       mUnka6a099;
+    ::ll::UntypedStorage<8, LL_PLATVAL_CA(16, 24)>   mUnka3e3b1;
+    ::ll::UntypedStorage<8, 8>                       mUnk825d58;
+    ::ll::UntypedStorage<8, 176>                     mUnk6b711b;
+    ::ll::UntypedStorage<8, 80>                      mUnk1c2883;
+    ::ll::UntypedStorage<1, 1>                       mUnk782b23;
+    ::ll::UntypedStorage<1, 1>                       mUnk3e0443;
+    ::ll::UntypedStorage<1, 1>                       mUnk8c2e35;
+    ::ll::UntypedStorage<8, LL_PLATVAL_CA(80, 72)>   mUnkf79f56;
+    ::ll::UntypedStorage<8, 8>                       mUnk6073aa;
+    ::ll::UntypedStorage<1, 1>                       mUnka9dac7;
+    ::ll::UntypedStorage<8, 8>                       mUnkd73306;
+    ::ll::UntypedStorage<8, 8>                       mUnk86a24e;
+    ::ll::UntypedStorage<8, 8>                       mUnk3be992;
+    ::ll::UntypedStorage<1, 1>                       mUnk777a52;
+    ::ll::UntypedStorage<1, 1>                       mUnk7185e9;
+    ::ll::UntypedStorage<1, 1>                       mUnk199982;
+    ::ll::UntypedStorage<4, 4>                       mUnka29eec;
+    ::ll::UntypedStorage<4, 4>                       mUnkd43a53;
+    ::ll::UntypedStorage<8, LL_PLATVAL_CA(152, 160)> mUnk1bf702;
+    ::ll::UntypedStorage<8, 8>                       mUnkedfe9d;
     // NOLINTEND
-
-public:
-    // prevent constructor by default
-    RtpTransportControllerSend& operator=(RtpTransportControllerSend const&);
-    RtpTransportControllerSend(RtpTransportControllerSend const&);
-    RtpTransportControllerSend();
 
 public:
     // virtual functions
@@ -226,19 +220,45 @@ public:
 public:
     // member functions
     // NOLINTBEGIN
+    MCNAPI explicit RtpTransportControllerSend(::webrtc::RtpTransportConfig const& config);
+
+#if defined(LL_PLAT_A)
+    MCNAPI ::std::optional<::webrtc::BitrateConstraints> ApplyOrLiftRelayCap(bool is_relayed);
+
+    MCNAPI ::std::optional<bool> GetCongestedStateUpdate() const;
+#endif
+
     MCNAPI void HandleTransportPacketsFeedback(::webrtc::TransportPacketsFeedback const& feedback);
 
+#if defined(LL_PLAT_A)
+    MCNAPI bool
+    IsRelevantRouteChange(::webrtc::NetworkRoute const& old_route, ::webrtc::NetworkRoute const& new_route) const;
+#endif
+
     MCNAPI void MaybeCreateControllers();
+
+#if defined(LL_PLAT_A)
+    MCNAPI void
+    NotifyBweOfPacedSentPacket(::webrtc::RtpPacketToSend const& packet, ::webrtc::PacedPacketInfo const& pacing_info);
+#endif
 
     MCNAPI void PostUpdates(::webrtc::NetworkControlUpdate update);
 
     MCNAPI void ProcessSentPacket(::webrtc::SentPacketInfo const& sent_packet);
 
-    MCNAPI explicit RtpTransportControllerSend(::webrtc::RtpTransportConfig const& config);
+#if defined(LL_PLAT_A)
+    MCNAPI void ProcessSentPacketUpdates(::webrtc::NetworkControlUpdate updates);
+#endif
 
     MCNAPI void StartProcessPeriodicTasks();
 
     MCNAPI void UpdateBitrateConstraints(::webrtc::BitrateConstraints const& updated);
+
+#if defined(LL_PLAT_A)
+    MCNAPI void UpdateCongestedState();
+
+    MCNAPI void UpdateControlState();
+#endif
 
     MCNAPI void UpdateControllerWithTimeInterval();
 
@@ -250,15 +270,29 @@ public:
     // NOLINTEND
 
 public:
+    // special member functions without symbols
+    // NOLINTBEGIN
+    RtpTransportControllerSend(::webrtc::RtpTransportControllerSend const&) = default;
+
+    ::webrtc::RtpTransportControllerSend& operator=(::webrtc::RtpTransportControllerSend const&) = default;
+    // NOLINTEND
+
+public:
+    // prevent constructor by default
+    // NOLINTBEGIN
+    RtpTransportControllerSend();
+    // NOLINTEND
+
+public:
     // constructor thunks
     // NOLINTBEGIN
-    MCNAPI void* $ctor(::webrtc::RtpTransportConfig const& config);
+    MCNAPI void* $constructor(::webrtc::RtpTransportConfig const& config);
     // NOLINTEND
 
 public:
     // destructor thunk
     // NOLINTBEGIN
-    MCNAPI void $dtor();
+    MCNAPI void $destructor();
     // NOLINTEND
 
 public:
@@ -352,18 +386,22 @@ public:
     MCNAPI ::std::optional<int> $ReceivedCongestionControlFeedbackCount() const;
 
     MCNAPI ::std::optional<int> $ReceivedTransportCcFeedbackCount() const;
-
-
     // NOLINTEND
 
 public:
     // vftables
     // NOLINTBEGIN
-    MCNAPI static void** $vftableForRtpTransportControllerSendInterface();
-
     MCNAPI static void** $vftableForNetworkLinkRtcpObserver();
 
     MCNAPI static void** $vftableForNetworkStateEstimateObserver();
+
+#if !defined(LL_PLAT_A)
+    MCNAPI static void** $vftableForRtpTransportControllerSendInterface();
+#endif
+
+#if defined(LL_PLAT_A)
+    MCNAPI static void** $vftable();
+#endif
     // NOLINTEND
 };
 

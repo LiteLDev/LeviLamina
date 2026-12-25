@@ -5,25 +5,31 @@
 // auto generated inclusion list
 #include "mc/deps/profiler/ProfileClient.h"
 #include "mc/deps/profiler/ThreadFrameType.h"
-#include "mc/platform/brstd/basic_cstring_view.h"
 
 // auto generated forward declare list
 // clang-format off
 namespace Bedrock::Profile { class ScopeStackStorage; }
+#if !defined(LL_PLAT_S)
 namespace Bedrock::Profile::Whisker { struct ScopeData; }
+#endif
 namespace Bedrock::Profiler::details { struct StaticProfLabel; }
 namespace Bedrock::RefCount::details { struct KeepAlive; }
 namespace Core::Profile { class ScopeToken; }
 namespace brstd { struct source_location; }
+namespace brstd { template <typename T0, typename T1> class basic_cstring_view; }
 // clang-format on
 
 namespace Core::Profile {
 
 class Whisker_ProfileClient : public ::Core::Profile::ProfileClient {
 public:
+    // Whisker_ProfileClient inner types define
+    using KeepAliveHandle = ::std::shared_ptr<::Bedrock::RefCount::details::KeepAlive const>;
+
+public:
     // virtual functions
     // NOLINTBEGIN
-    virtual ~Whisker_ProfileClient() /*override*/ = default;
+    virtual ~Whisker_ProfileClient() /*override*/;
 
     virtual void onFrameTransition(uchar previousFrameType) /*override*/;
 
@@ -60,11 +66,21 @@ public:
 public:
     // member functions
     // NOLINTBEGIN
-#ifdef LL_PLAT_C
+#if defined(LL_PLAT_C)
     MCNAPI void fetchData(::gsl::span<::Bedrock::Profile::Whisker::ScopeData> output, ::std::thread::id thread) const;
+#endif
 
+#if defined(LL_PLAT_A)
+    MCNAPI ::std::shared_ptr<::Bedrock::RefCount::details::KeepAlive const> makeActive(::std::string_view consumerName);
+
+    MCNAPI void prepareForFetch(::Bedrock::Profile::Whisker::ScopeData& output, void const* key) const;
+#endif
+
+#if !defined(LL_PLAT_S)
     MCNAPI void purgeAllRecords();
+#endif
 
+#if defined(LL_PLAT_C)
     MCNAPI void
     queryThreadIDsByType(::std::vector<::std::thread::id>& output, ::Core::Profile::ThreadFrameType threadType) const;
 
@@ -73,6 +89,33 @@ public:
         ::gsl::span<::std::string_view const> names,
         ::std::thread::id                     thread
     ) const;
+#endif
+
+#if defined(LL_PLAT_A)
+    MCNAPI void fetchData(::gsl::span<::Bedrock::Profile::Whisker::ScopeData> output, ::std::__thread_id thread) const;
+
+    MCNAPI void
+    queryThreadIDsByType(::std::vector<::std::__thread_id>& output, ::Core::Profile::ThreadFrameType threadType) const;
+
+    MCNAPI void resolveUniqueKeysByName(
+        ::gsl::span<void const*>              output,
+        ::gsl::span<::std::string_view const> names,
+        ::std::__thread_id                    thread
+    ) const;
+#endif
+    // NOLINTEND
+
+public:
+    // special member functions without symbols
+    // NOLINTBEGIN
+    Whisker_ProfileClient() = default;
+    // NOLINTEND
+
+public:
+    // static functions
+    // NOLINTBEGIN
+#if defined(LL_PLAT_A)
+    MCNAPI static ::Core::Profile::Whisker_ProfileClient getInterface();
 #endif
     // NOLINTEND
 
@@ -105,8 +148,6 @@ public:
         uint                                          color,
         ::brstd::source_location const&               location
     );
-
-
     // NOLINTEND
 
 public:

@@ -5,7 +5,6 @@
 // auto generated inclusion list
 #include "mc/deps/core/string/HashedString.h"
 #include "mc/deps/ecs/WeakEntityRef.h"
-#include "mc/deps/script_core/lifetime_registry/scripting/StrongTypedObjectHandle.h"
 #include "mc/legacy/ActorUniqueID.h"
 #include "mc/scripting/modules/minecraft/actor/ScriptEntityRefType.h"
 
@@ -13,8 +12,12 @@
 // clang-format off
 class Actor;
 class ServerLevel;
+#if defined(LL_PLAT_A)
+namespace ScriptModuleMinecraft { class ScriptActor; }
+#endif
 namespace ScriptModuleMinecraft { class ScriptPlayer; }
 namespace Scripting { class WeakLifetimeScope; }
+namespace Scripting { template <typename T0> class StrongTypedObjectHandle; }
 // clang-format on
 
 namespace ScriptModuleMinecraft {
@@ -23,38 +26,45 @@ struct ScriptActorData {
 public:
     // member variables
     // NOLINTBEGIN
-    ::ll::TypedStorage<8, 24, ::WeakEntityRef>                             mRef;
-    ::ll::TypedStorage<4, 4, ::ScriptModuleMinecraft::ScriptEntityRefType> mActorType;
-    ::ll::TypedStorage<8, 8, ::ActorUniqueID>                              mId;
-    ::ll::TypedStorage<8, 48, ::HashedString>                              mTypeId;
-    ::ll::TypedStorage<8, 8, ::gsl::not_null<::ServerLevel*>>              mLevel;
+    ::WeakEntityRef                              mRef;
+    ::ScriptModuleMinecraft::ScriptEntityRefType mActorType;
+    ::ActorUniqueID                              mId;
+    ::HashedString                               mTypeId;
+    ::gsl::not_null<::ServerLevel*>              mLevel;
     // NOLINTEND
-
-public:
-    // prevent constructor by default
-    ScriptActorData();
 
 public:
     // member functions
     // NOLINTBEGIN
     MCNAPI explicit ScriptActorData(::Actor const& actor);
 
+    MCNAPI ~ScriptActorData();
+
+#if defined(LL_PLAT_A)
+    MCNAPI ::Scripting::StrongTypedObjectHandle<::ScriptModuleMinecraft::ScriptActor>
+    getActor(::Scripting::WeakLifetimeScope const& scope) const;
+#endif
+
     MCNAPI ::Scripting::StrongTypedObjectHandle<::ScriptModuleMinecraft::ScriptPlayer>
     getPlayer(::Scripting::WeakLifetimeScope const& scope) const;
+    // NOLINTEND
 
-    MCNAPI ~ScriptActorData();
+public:
+    // prevent constructor by default
+    // NOLINTBEGIN
+    ScriptActorData();
     // NOLINTEND
 
 public:
     // constructor thunks
     // NOLINTBEGIN
-    MCNAPI void* $ctor(::Actor const& actor);
+    MCNAPI void* $constructor(::Actor const& actor);
     // NOLINTEND
 
 public:
     // destructor thunk
     // NOLINTBEGIN
-    MCNAPI void $dtor();
+    MCNAPI void $destructor();
     // NOLINTEND
 };
 

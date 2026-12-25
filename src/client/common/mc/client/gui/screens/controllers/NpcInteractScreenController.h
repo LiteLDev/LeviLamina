@@ -15,11 +15,15 @@
 // clang-format off
 class ClientInstanceScreenModel;
 class Player;
+#if defined(LL_PLAT_C)
 class UIPropertyBag;
+#endif
+namespace Json { class Value; }
 struct ActorUniqueID;
 struct INpcDialogueData;
+#if defined(LL_PLAT_C)
 struct NpcGUIOffset;
-namespace Json { class Value; }
+#endif
 // clang-format on
 
 class NpcInteractScreenController : public ::ClientInstanceScreenController, public ::NpcEventListener {
@@ -30,14 +34,7 @@ public:
     // clang-format on
 
     // NpcInteractScreenController inner types define
-    enum class Section : uchar {
-        Basic               = 0,
-        Advanced            = 1,
-        MaximizedActionEdit = 2,
-        Student             = 3,
-    };
-
-    enum class NpcTextEdit : int {
+    enum class NpcTextEdit : LL_PLATVAL_SC(uint, int){
         Name             = 0,
         InteractText     = 1,
         ActionButtonName = 2,
@@ -51,50 +48,67 @@ public:
         Valid             = 3,
     };
 
+    enum class Section : uchar {
+        Basic               = 0,
+        Advanced            = 1,
+        MaximizedActionEdit = 2,
+        Student             = 3,
+    };
+
     struct NpcActionEditData {
     public:
         // member variables
         // NOLINTBEGIN
-        ::ll::TypedStorage<1, 1, ::npc::_ActionType::Enum>                          type;
-        ::ll::TypedStorage<8, 104, ::DeferredTextObject>                            name;
-        ::ll::TypedStorage<8, 104, ::DeferredTextObject>                            text;
-        ::ll::TypedStorage<1, 1, ::NpcInteractScreenController::NpcTextErrorStatus> state;
+        ::npc::_ActionType::Enum                          type;
+        ::DeferredTextObject                              name;
+        ::DeferredTextObject                              text;
+        ::NpcInteractScreenController::NpcTextErrorStatus state;
+        // NOLINTEND
+
+    public:
+        // member functions
+        // NOLINTBEGIN
+#if defined(LL_PLAT_C)
+        MCNAPI ~NpcActionEditData();
+#endif
+        // NOLINTEND
+
+    public:
+        // destructor thunk
+        // NOLINTBEGIN
+#if defined(LL_PLAT_C)
+        MCNAPI void $destructor();
+#endif
         // NOLINTEND
     };
 
 public:
     // member variables
     // NOLINTBEGIN
-    ::ll::TypedStorage<8, 8, ::Player&>                                                        mPlayer;
-    ::ll::TypedStorage<1, 1, ::NpcInteractScreenController::Section>                           mVisibleSection;
-    ::ll::TypedStorage<8, 16, ::std::shared_ptr<::INpcDialogueData>>                           mDialogueData;
-    ::ll::TypedStorage<1, 1, bool>                                                             mShouldRefresh;
-    ::ll::TypedStorage<1, 1, bool>                                                             mHasActionWarning;
-    ::ll::TypedStorage<1, 1, bool>                                                             mSaveToServer;
-    ::ll::TypedStorage<4, 4, int>                                                              mMaxSkinsPerRow;
-    ::ll::TypedStorage<4, 4, int>                                                              mStartSkinIndex;
-    ::ll::TypedStorage<4, 4, int>                                                              mMaxSkinButtonIndex;
-    ::ll::TypedStorage<4, 4, int>                                                              mMaxSkinIndex;
-    ::ll::TypedStorage<4, 4, int>                                                              mSelectedSkinIndex;
-    ::ll::TypedStorage<4, 4, int>                                                              mHoverSkin;
-    ::ll::TypedStorage<4, 4, int>                                                              mMaximizedEditIndex;
-    ::ll::TypedStorage<4, 4, int>                                                              mActionDeleteIndex;
-    ::ll::TypedStorage<4, 4, int>                                                              mActionCollectionIndex;
-    ::ll::TypedStorage<8, 8, ::std::unique_ptr<::DeferredTextObject>>                          mDeferredNameText;
-    ::ll::TypedStorage<8, 8, ::std::unique_ptr<::DeferredTextObject>>                          mDeferredInteractText;
-    ::ll::TypedStorage<8, 24, ::std::vector<::NpcInteractScreenController::NpcActionEditData>> mDeferredActionTexts;
+    ::Player&                                                       mPlayer;
+    ::NpcInteractScreenController::Section                          mVisibleSection;
+    ::std::shared_ptr<::INpcDialogueData>                           mDialogueData;
+    bool                                                            mShouldRefresh;
+    bool                                                            mHasActionWarning;
+    bool                                                            mSaveToServer;
+    int                                                             mMaxSkinsPerRow;
+    int                                                             mStartSkinIndex;
+    int                                                             mMaxSkinButtonIndex;
+    int                                                             mMaxSkinIndex;
+    int                                                             mSelectedSkinIndex;
+    int                                                             mHoverSkin;
+    int                                                             mMaximizedEditIndex;
+    int                                                             mActionDeleteIndex;
+    int                                                             mActionCollectionIndex;
+    ::std::unique_ptr<::DeferredTextObject>                         mDeferredNameText;
+    ::std::unique_ptr<::DeferredTextObject>                         mDeferredInteractText;
+    ::std::vector<::NpcInteractScreenController::NpcActionEditData> mDeferredActionTexts;
     // NOLINTEND
-
-public:
-    // prevent constructor by default
-    NpcInteractScreenController& operator=(NpcInteractScreenController const&);
-    NpcInteractScreenController(NpcInteractScreenController const&);
-    NpcInteractScreenController();
 
 public:
     // virtual functions
     // NOLINTBEGIN
-    virtual ~NpcInteractScreenController() /*override*/ = default;
+    virtual ~NpcInteractScreenController() /*override*/;
 
     virtual ::ui::DirtyFlag tick() /*override*/;
 
@@ -132,19 +146,37 @@ public:
     // NOLINTEND
 
 public:
+    // prevent constructor by default
+    // NOLINTBEGIN
+    NpcInteractScreenController& operator=(NpcInteractScreenController const&);
+    NpcInteractScreenController();
+    NpcInteractScreenController(NpcInteractScreenController const&);
+    // NOLINTEND
+
+public:
     // static functions
     // NOLINTBEGIN
+#if defined(LL_PLAT_C)
     MCNAPI static void _bagVecs(::UIPropertyBag& bag, ::NpcGUIOffset const& offsets);
+#endif
     // NOLINTEND
 
 public:
     // constructor thunks
     // NOLINTBEGIN
-    MCNAPI void* $ctor(
+    MCNAPI void* $constructor(
         ::std::shared_ptr<::ClientInstanceScreenModel> model,
         ::Player&                                      player,
         ::std::shared_ptr<::INpcDialogueData>          dialogueData
     );
+    // NOLINTEND
+
+public:
+    // destructor thunk
+    // NOLINTBEGIN
+#if defined(LL_PLAT_A)
+    MCNAPI void $destructor();
+#endif
     // NOLINTEND
 
 public:
@@ -163,5 +195,17 @@ public:
     MCNAPI ::EventResult $onNpcInteractScreenClose(::ActorUniqueID npcId, bool);
 
     MCNAPI bool $_isStillValid() const;
+    // NOLINTEND
+
+public:
+    // vftables
+    // NOLINTBEGIN
+#if defined(LL_PLAT_A)
+    MCNAPI static void** $vftable();
+
+    MCNAPI static void** $vftableForEnableNonOwnerReferences();
+
+    MCNAPI static void** $vftableForNpcEventListener();
+#endif
     // NOLINTEND
 };

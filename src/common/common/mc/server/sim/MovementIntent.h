@@ -15,25 +15,19 @@ struct MovementIntent {
 public:
     // member variables
     // NOLINTBEGIN
-    ::ll::TypedStorage<
-        8,
-        48,
-        ::std::variant<
-            ::sim::VoidMoveIntent,
-            ::sim::MoveInDirectionIntent,
-            ::sim::MoveToPositionIntent,
-            ::sim::NavigateToPositionsIntent,
-            ::sim::NavigateToEntityIntent>>
+    ::std::variant<
+        ::sim::VoidMoveIntent,
+        ::sim::MoveInDirectionIntent,
+        ::sim::MoveToPositionIntent,
+        ::sim::NavigateToPositionsIntent,
+        ::sim::NavigateToEntityIntent>
         mType;
     // NOLINTEND
 
 public:
-    // prevent constructor by default
-    MovementIntent();
-
-public:
     // member functions
     // NOLINTBEGIN
+#if !defined(LL_PLAT_A)
     MCNAPI explicit MovementIntent(
         ::std::variant<
             ::sim::VoidMoveIntent,
@@ -42,14 +36,18 @@ public:
             ::sim::NavigateToPositionsIntent,
             ::sim::NavigateToEntityIntent> type
     );
+#endif
 
     MCNAPI ~MovementIntent();
     // NOLINTEND
 
 public:
-    // constructor thunks
+    // special member functions without symbols
     // NOLINTBEGIN
-    MCNAPI void* $ctor(
+    MovementIntent() = default;
+
+#if defined(LL_PLAT_A)
+    explicit MovementIntent(
         ::std::variant<
             ::sim::VoidMoveIntent,
             ::sim::MoveInDirectionIntent,
@@ -57,12 +55,28 @@ public:
             ::sim::NavigateToPositionsIntent,
             ::sim::NavigateToEntityIntent> type
     );
+#endif
+    // NOLINTEND
+
+public:
+    // constructor thunks
+    // NOLINTBEGIN
+#if !defined(LL_PLAT_A)
+    MCNAPI void* $constructor(
+        ::std::variant<
+            ::sim::VoidMoveIntent,
+            ::sim::MoveInDirectionIntent,
+            ::sim::MoveToPositionIntent,
+            ::sim::NavigateToPositionsIntent,
+            ::sim::NavigateToEntityIntent> type
+    );
+#endif
     // NOLINTEND
 
 public:
     // destructor thunk
     // NOLINTBEGIN
-    MCNAPI void $dtor();
+    MCNAPI void $destructor();
     // NOLINTEND
 };
 

@@ -4,18 +4,21 @@
 #include "mc/world/level/block/BlockVolumeBase.h"
 
 // auto generated inclusion list
-#include "mc/deps/script_core/lifetime_registry/scripting/StrongTypedObjectHandle.h"
 #include "mc/deps/script_core/lifetime_registry/scripting/WeakHandleFromThis.h"
-#include "mc/deps/script_core/runtime/scripting/Result.h"
-#include "mc/deps/script_core/runtime/scripting/Result_deprecated.h"
 #include "mc/scripting/modules/minecraft/ScriptBlockVolumeIterable.h"
 
 // auto generated forward declare list
 // clang-format off
 class BaseBlockLocationIterator;
+#if defined(LL_PLAT_A)
+class BlockPos;
+#endif
 class BlockSource;
 class BlockVolumeBase;
 class BoundingBox;
+#if defined(LL_PLAT_A)
+class ChunkPos;
+#endif
 class Vec3;
 namespace ScriptModuleMinecraft { class ScriptBlockFilter; }
 namespace ScriptModuleMinecraft { class ScriptBlockLocationIterator; }
@@ -23,6 +26,9 @@ namespace ScriptModuleMinecraft { class ScriptChunkValidator; }
 namespace Scripting { class WeakLifetimeScope; }
 namespace Scripting { struct ArgumentOutOfBoundsError; }
 namespace Scripting { struct ClassBinding; }
+namespace Scripting { template <typename T0, typename... T1> class Result; }
+namespace Scripting { template <typename T0> class Result_deprecated; }
+namespace Scripting { template <typename T0> class StrongTypedObjectHandle; }
 // clang-format on
 
 namespace ScriptModuleMinecraft {
@@ -32,13 +38,13 @@ class ScriptBlockVolumeBase : public ::ScriptModuleMinecraft::ScriptBlockVolumeI
 public:
     // member variables
     // NOLINTBEGIN
-    ::ll::TypedStorage<8, 8, ::gsl::not_null<::std::unique_ptr<::BlockVolumeBase>>> mBlockVolumeBase;
+    ::gsl::not_null<::std::unique_ptr<::BlockVolumeBase>> mBlockVolumeBase;
     // NOLINTEND
 
 public:
     // virtual functions
     // NOLINTBEGIN
-    virtual ~ScriptBlockVolumeBase() /*override*/ = default;
+    virtual ~ScriptBlockVolumeBase() /*override*/;
 
     virtual ::Scripting::StrongTypedObjectHandle<::ScriptModuleMinecraft::ScriptBlockLocationIterator>
     getBlockLocationIterator(::Scripting::WeakLifetimeScope scope) = 0;
@@ -61,7 +67,17 @@ public:
 public:
     // member functions
     // NOLINTBEGIN
+#if defined(LL_PLAT_A)
+    MCNAPI explicit ScriptBlockVolumeBase(::std::unique_ptr<::BlockVolumeBase> blockVolumeBase);
+
+    MCNAPI void forEach(::std::function<bool(::BlockPos const&)> callback) const;
+#endif
+
     MCNAPI ::Scripting::Result_deprecated<::BoundingBox> getBoundingBox() const;
+
+#if defined(LL_PLAT_A)
+    MCNAPI ::std::set<::ChunkPos> getChunks() const;
+#endif
 
     MCNAPI ::Scripting::Result<::std::vector<::Vec3>, ::Scripting::ArgumentOutOfBoundsError>
     getClosest(uint count, ::Vec3 const& location) const;
@@ -75,9 +91,39 @@ public:
     // NOLINTEND
 
 public:
+    // special member functions without symbols
+    // NOLINTBEGIN
+#if !defined(LL_PLAT_A)
+    explicit ScriptBlockVolumeBase(::std::unique_ptr<::BlockVolumeBase> blockVolumeBase);
+#endif
+    // NOLINTEND
+
+public:
+    // prevent constructor by default
+    // NOLINTBEGIN
+    ScriptBlockVolumeBase();
+    // NOLINTEND
+
+public:
     // static functions
     // NOLINTBEGIN
     MCNAPI static ::Scripting::ClassBinding bind();
+    // NOLINTEND
+
+public:
+    // constructor thunks
+    // NOLINTBEGIN
+#if defined(LL_PLAT_A)
+    MCNAPI void* $constructor(::std::unique_ptr<::BlockVolumeBase> blockVolumeBase);
+#endif
+    // NOLINTEND
+
+public:
+    // destructor thunk
+    // NOLINTBEGIN
+#if defined(LL_PLAT_A)
+    MCNAPI void $destructor();
+#endif
     // NOLINTEND
 
 public:
@@ -94,8 +140,6 @@ public:
         ::BlockSource const&                                 region,
         ::ScriptModuleMinecraft::ScriptBlockFilter const&    filter
     ) const;
-
-
     // NOLINTEND
 
 public:

@@ -4,18 +4,26 @@
 
 namespace EAS {
 
-class AttributeHandle {
+class AttributeHandle : public ::ll::IndirectReturn<AttributeHandle> {
 public:
     // member variables
     // NOLINTBEGIN
-    ::ll::UntypedStorage<4, 4> mUnkb108e1;
+    ::ll::UntypedStorage<4, 4> mUnk58ecc9;
+    // NOLINTEND
+
+public:
+    // special member functions without symbols
+    // NOLINTBEGIN
+    AttributeHandle() = default;
+
+    explicit AttributeHandle(uint);
     // NOLINTEND
 
 public:
     // prevent constructor by default
+    // NOLINTBEGIN
     AttributeHandle& operator=(AttributeHandle const&);
-    AttributeHandle(AttributeHandle const&);
-    AttributeHandle();
+    // NOLINTEND
 };
 
 } // namespace EAS

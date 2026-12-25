@@ -2,4 +2,10 @@
 
 #include "mc/_HeaderOutputPredefine.h"
 
-struct ClientboundCloseFormPacketPayload {};
+struct ClientboundCloseFormPacketPayload {
+public:
+    // special member functions without symbols
+    // NOLINTBEGIN
+    ClientboundCloseFormPacketPayload() = default;
+    // NOLINTEND
+};

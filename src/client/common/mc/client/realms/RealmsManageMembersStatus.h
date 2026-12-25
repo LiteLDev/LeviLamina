@@ -4,6 +4,11 @@
 
 namespace Realms {
 
-enum class RealmsManageMembersStatus : int {};
+enum class RealmsManageMembersStatus : int {
+    Idle       = 0,
+    InProgress = 1,
+    Success    = 2,
+    Fail       = 3,
+};
 
 }

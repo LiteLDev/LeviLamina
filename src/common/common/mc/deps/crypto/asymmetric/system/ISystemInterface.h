@@ -7,10 +7,10 @@
 #include "mc/deps/crypto/asymmetric/PrivateKeySigningFormat.h"
 #include "mc/deps/crypto/asymmetric/PubKeyFormat.h"
 #include "mc/deps/crypto/hash/HashType.h"
-#include "mc/platform/Result.h"
 
 // auto generated forward declare list
 // clang-format off
+namespace Bedrock { template <typename T0, typename T1> class Result; }
 namespace Crypto::Asymmetric { struct EcPublicKeyComponents; }
 namespace Crypto::Asymmetric { struct RsaPublicKeyComponents; }
 // clang-format on
@@ -21,7 +21,13 @@ class ISystemInterface {
 public:
     // virtual functions
     // NOLINTBEGIN
+#if !defined(LL_PLAT_A)
     virtual ~ISystemInterface() = default;
+#endif
+
+#if defined(LL_PLAT_A)
+    virtual ~ISystemInterface();
+#endif
 
     virtual bool generateKeyPair(::std::string& privateKey, ::std::string& publicKey) = 0;
 
@@ -69,6 +75,14 @@ public:
 
     virtual ::std::string
     computeSharedSecret(::std::string const& myPrivateKey, ::std::string const& peerPublicKey) = 0;
+    // NOLINTEND
+
+public:
+    // destructor thunk
+    // NOLINTBEGIN
+#if defined(LL_PLAT_A)
+    MCNAPI void $destructor();
+#endif
     // NOLINTEND
 };
 

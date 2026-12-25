@@ -6,29 +6,72 @@ class Stopwatch {
 public:
     // member variables
     // NOLINTBEGIN
-    ::ll::UntypedStorage<8, 16> mUnka98630;
-    ::ll::UntypedStorage<8, 8>  mUnk81e7ba;
-    ::ll::UntypedStorage<8, 8>  mUnkacd501;
-    ::ll::UntypedStorage<8, 8>  mUnkec6ec1;
-    ::ll::UntypedStorage<4, 4>  mUnkc4d592;
+    ::ll::UntypedStorage<8, 16> mUnk9b124f;
+    ::ll::UntypedStorage<8, 8>  mUnkb71556;
+    ::ll::UntypedStorage<8, 8>  mUnkb90574;
+    ::ll::UntypedStorage<8, 8>  mUnkfa9da5;
+    ::ll::UntypedStorage<4, 4>  mUnkf84ba5;
     // NOLINTEND
-
-public:
-    // prevent constructor by default
-    Stopwatch& operator=(Stopwatch const&);
-    Stopwatch(Stopwatch const&);
-    Stopwatch();
 
 public:
     // virtual functions
     // NOLINTBEGIN
-    virtual ~Stopwatch() = default;
+    virtual ~Stopwatch();
 
     virtual double stop();
 
     virtual double stopContinue();
 
     virtual void print(::std::string const& prepend);
+    // NOLINTEND
+
+public:
+    // member functions
+    // NOLINTBEGIN
+#if defined(LL_PLAT_A)
+    MCNAPI Stopwatch();
+
+    MCNAPI double getLast();
+
+    MCNAPI bool isReset() const;
+
+    MCNAPI void reset();
+
+    MCNAPI void start();
+
+    MCNAPI double tick();
+#endif
+    // NOLINTEND
+
+public:
+    // special member functions without symbols
+    // NOLINTBEGIN
+#if !defined(LL_PLAT_A)
+    Stopwatch() = default;
+#endif
+    // NOLINTEND
+
+public:
+    // prevent constructor by default
+    // NOLINTBEGIN
+    Stopwatch& operator=(Stopwatch const&);
+    Stopwatch(Stopwatch const&);
+    // NOLINTEND
+
+public:
+    // constructor thunks
+    // NOLINTBEGIN
+#if defined(LL_PLAT_A)
+    MCNAPI void* $constructor();
+#endif
+    // NOLINTEND
+
+public:
+    // destructor thunk
+    // NOLINTBEGIN
+#if defined(LL_PLAT_A)
+    MCNAPI void $destructor();
+#endif
     // NOLINTEND
 
 public:
@@ -39,8 +82,6 @@ public:
     MCNAPI double $stopContinue();
 
     MCNAPI void $print(::std::string const& prepend);
-
-
     // NOLINTEND
 
 public:

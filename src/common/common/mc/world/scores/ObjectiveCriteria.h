@@ -9,8 +9,30 @@ class ObjectiveCriteria {
 public:
     // member variables
     // NOLINTBEGIN
-    ::ll::TypedStorage<8, 32, ::std::string const>        mName;
-    ::ll::TypedStorage<1, 1, bool const>                  mReadOnly;
-    ::ll::TypedStorage<1, 1, ::ObjectiveRenderType const> mRenderType;
+    ::std::string const         mName;
+    bool const                  mReadOnly;
+    ::ObjectiveRenderType const mRenderType;
+    // NOLINTEND
+
+public:
+    // member functions
+    // NOLINTBEGIN
+#if defined(LL_PLAT_A)
+    MCNAPI ::ObjectiveRenderType getRenderType() const;
+
+    MCNAPI bool isReadOnly() const;
+#endif
+    // NOLINTEND
+
+public:
+    // special member functions without symbols
+    // NOLINTBEGIN
+    ObjectiveCriteria(::std::string const&, bool, ::ObjectiveRenderType);
+    // NOLINTEND
+
+public:
+    // prevent constructor by default
+    // NOLINTBEGIN
+    ObjectiveCriteria();
     // NOLINTEND
 };

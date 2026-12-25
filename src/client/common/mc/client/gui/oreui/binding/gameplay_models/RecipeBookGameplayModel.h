@@ -11,6 +11,8 @@
 // clang-format off
 namespace GameplayUI { struct GameplayUIContext; }
 namespace GameplayUI { struct RecipeBookTabData; }
+namespace OreUI { class ClientDependencies; }
+namespace OreUI { class GameDependencies; }
 // clang-format on
 
 namespace OreUI {
@@ -19,24 +21,54 @@ class RecipeBookGameplayModel : public ::OreUI::Experimental::GameplayModelBase<
 public:
     // member variables
     // NOLINTBEGIN
-    ::ll::TypedStorage<1, 1, bool>                                                            mIsAvailable;
-    ::ll::TypedStorage<1, 1, bool>                                                            mIsVisible;
-    ::ll::TypedStorage<1, 1, bool>                                                            mIsFiltering;
-    ::ll::TypedStorage<4, 4, ::GameplayUI::RecipeBookTab>                                     mSelectedTab;
-    ::ll::TypedStorage<8, 24, ::std::vector<::GameplayUI::RecipeBookTabData>>                 mTabs;
-    ::ll::TypedStorage<8, 24, ::Bedrock::NotNullNonOwnerPtr<::GameplayUI::GameplayUIContext>> mContext;
+    bool                                                           mIsAvailable;
+    bool                                                           mIsVisible;
+    bool                                                           mIsFiltering;
+    ::GameplayUI::RecipeBookTab                                    mSelectedTab;
+    ::std::vector<::GameplayUI::RecipeBookTabData>                 mTabs;
+    ::Bedrock::NotNullNonOwnerPtr<::GameplayUI::GameplayUIContext> mContext;
     // NOLINTEND
 
 public:
     // virtual functions
     // NOLINTBEGIN
-    virtual void update(double) /*override*/;
+    virtual void update(double time) /*override*/;
+
+    virtual ~RecipeBookGameplayModel() /*override*/ = default;
+    // NOLINTEND
+
+public:
+    // special member functions without symbols
+    // NOLINTBEGIN
+    RecipeBookGameplayModel(::OreUI::GameDependencies const&, ::OreUI::ClientDependencies const&);
+    // NOLINTEND
+
+public:
+    // prevent constructor by default
+    // NOLINTBEGIN
+    RecipeBookGameplayModel();
+    // NOLINTEND
+
+public:
+    // destructor thunk
+    // NOLINTBEGIN
+#if defined(LL_PLAT_A)
+    MCNAPI void $destructor();
+#endif
     // NOLINTEND
 
 public:
     // virtual function thunks
     // NOLINTBEGIN
-    MCNAPI void $update(double);
+    MCNAPI void $update(double time);
+    // NOLINTEND
+
+public:
+    // vftables
+    // NOLINTBEGIN
+#if defined(LL_PLAT_A)
+    MCNAPI static void** $vftable();
+#endif
     // NOLINTEND
 };
 

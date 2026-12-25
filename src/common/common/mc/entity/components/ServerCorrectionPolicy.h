@@ -5,6 +5,10 @@
 // auto generated inclusion list
 #include "mc/entity/components/IReplayStatePolicy.h"
 #include "mc/entity/components/ReplayStateConfig.h"
+#if !defined(LL_PLAT_A)
+#include "mc/entity/components/ReplayStateConfigThresholds.h"
+#include "mc/entity/components/ReplayStateMode.h"
+#endif
 #include "mc/entity/utilities/AdvanceFrameResult.h"
 
 // auto generated forward declare list
@@ -18,43 +22,79 @@ class ServerCorrectionPolicy : public ::IReplayStatePolicy {
 public:
     // member variables
     // NOLINTBEGIN
-    ::ll::TypedStorage<8, 8, uint64>                   mLastCorrection;
-    ::ll::TypedStorage<8, 16, ::std::optional<uint64>> mLastExternalCorrection;
-    ::ll::TypedStorage<4, 20, ::ReplayStateConfig>     mConfig;
+    uint64                  mLastCorrection;
+    ::std::optional<uint64> mLastExternalCorrection;
+    ::ReplayStateConfig     mConfig;
     // NOLINTEND
 
 public:
     // virtual functions
     // NOLINTBEGIN
+#if !defined(LL_PLAT_A)
+    virtual ::MovementCorrection shouldCorrectMovement(
+        ::EntityContext&               entity,
+        ::PlayerAuthInputPacket const& packet,
+        uint64                         frame,
+        uchar                          currentCounter,
+        bool                           isStrictMovement
+    ) /*override*/;
+#endif
+
+#if defined(LL_PLAT_A)
     virtual ::MovementCorrection shouldCorrectMovement(
         ::EntityContext&               entity,
         ::PlayerAuthInputPacket const& packet,
         uint64                         frame,
         uchar const                    currentCounter,
         bool                           isStrictMovement
-    ) /*override*/;
+    );
+#endif
 
     virtual bool isReplayNeeded(::AdvanceFrameResult) const /*override*/;
 
     virtual void notifyOfExternalCorrection(uint64 frame) /*override*/;
+
+    virtual ~ServerCorrectionPolicy() /*override*/ = default;
+    // NOLINTEND
+
+public:
+    // special member functions without symbols
+    // NOLINTBEGIN
+    explicit ServerCorrectionPolicy(::ReplayStateConfig const&);
+    // NOLINTEND
+
+public:
+    // prevent constructor by default
+    // NOLINTBEGIN
+    ServerCorrectionPolicy();
     // NOLINTEND
 
 public:
     // virtual function thunks
     // NOLINTBEGIN
+#if !defined(LL_PLAT_A)
     MCAPI ::MovementCorrection $shouldCorrectMovement(
+        ::EntityContext&               entity,
+        ::PlayerAuthInputPacket const& packet,
+        uint64                         frame,
+        uchar                          currentCounter,
+        bool                           isStrictMovement
+    );
+#endif
+
+#if defined(LL_PLAT_A)
+    MCNAPI ::MovementCorrection $shouldCorrectMovement(
         ::EntityContext&               entity,
         ::PlayerAuthInputPacket const& packet,
         uint64                         frame,
         uchar const                    currentCounter,
         bool                           isStrictMovement
     );
+#endif
 
     MCNAPI bool $isReplayNeeded(::AdvanceFrameResult) const;
 
     MCNAPI void $notifyOfExternalCorrection(uint64 frame);
-
-
     // NOLINTEND
 
 public:

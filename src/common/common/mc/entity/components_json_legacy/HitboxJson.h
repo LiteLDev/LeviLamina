@@ -9,8 +9,8 @@ struct HitboxJson {
 public:
     // member variables
     // NOLINTBEGIN
-    ::ll::TypedStorage<4, 12, ::Vec3> mPivot;
-    ::ll::TypedStorage<4, 4, float>   mWidth;
-    ::ll::TypedStorage<4, 4, float>   mHeight;
+    ::Vec3 mPivot;
+    float  mWidth;
+    float  mHeight;
     // NOLINTEND
 };

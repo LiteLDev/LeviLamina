@@ -20,20 +20,24 @@ public:
     // clang-format on
 
     // ImageResource inner types define
+    using ImageData = ::std::variant<::std::vector<::cg::ImageBuffer>, ::cg::ImageResource::StreamedResource>;
+
+    using ImageHash = uint64;
+
     struct StreamedResource {
     public:
         // member variables
         // NOLINTBEGIN
-        ::ll::TypedStorage<8, 24, ::std::vector<::cg::ImageBuffer>> mLoadedMipData;
-        ::ll::TypedStorage<8, 24, ::std::vector<uchar>>             mLoadedMipLevels;
-        ::ll::TypedStorage<8, 8, uint64>                            mImageHash;
-        ::ll::TypedStorage<4, 20, ::cg::ImageDescription>           mSourceImageDescription;
+        ::std::vector<::cg::ImageBuffer> mLoadedMipData;
+        ::std::vector<uchar>             mLoadedMipLevels;
+        uint64                           mImageHash;
+        ::cg::ImageDescription           mSourceImageDescription;
         // NOLINTEND
 
     public:
         // member functions
         // NOLINTBEGIN
-#ifdef LL_PLAT_C
+#if defined(LL_PLAT_C)
         MCNAPI ~StreamedResource();
 #endif
         // NOLINTEND
@@ -41,15 +45,11 @@ public:
     public:
         // destructor thunk
         // NOLINTBEGIN
-#ifdef LL_PLAT_C
-        MCNAPI void $dtor();
+#if defined(LL_PLAT_C)
+        MCNAPI void $destructor();
 #endif
         // NOLINTEND
     };
-
-    using ImageData = ::std::variant<::std::vector<::cg::ImageBuffer>, ::cg::ImageResource::StreamedResource>;
-
-    using ImageHash = uint64;
 
 public:
     // virtual functions

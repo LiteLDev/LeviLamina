@@ -4,6 +4,6 @@
 
 namespace BlockDefinitionLoaderTraits {
 
-struct MergedTraits {};
+struct MergedTraits : public ::ll::UntypedStorage<1, 1> {};
 
 } // namespace BlockDefinitionLoaderTraits

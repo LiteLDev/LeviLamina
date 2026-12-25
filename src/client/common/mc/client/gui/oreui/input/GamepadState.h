@@ -3,7 +3,9 @@
 #include "mc/_HeaderOutputPredefine.h"
 
 // auto generated inclusion list
+#if defined(LL_PLAT_C)
 #include "mc/client/gui/oreui/input/GamepadInput.h"
+#endif
 
 namespace OreUI {
 
@@ -11,46 +13,48 @@ class GamepadState {
 public:
     // GamepadState inner types declare
     // clang-format off
-    struct JoystickValues;
     struct JoystickState;
+    struct JoystickValues;
     // clang-format on
 
     // GamepadState inner types define
-    struct JoystickValues {
-    public:
-        // member variables
-        // NOLINTBEGIN
-        ::ll::TypedStorage<4, 4, float> leftStickX;
-        ::ll::TypedStorage<4, 4, float> leftStickY;
-        ::ll::TypedStorage<4, 4, float> rightStickX;
-        ::ll::TypedStorage<4, 4, float> rightStickY;
-        // NOLINTEND
-    };
-
     struct JoystickState {
     public:
         // member variables
         // NOLINTBEGIN
-        ::ll::TypedStorage<1, 1, bool>     movingUp;
-        ::ll::TypedStorage<1, 1, bool>     movingRight;
-        ::ll::TypedStorage<1, 1, bool>     movingDown;
-        ::ll::TypedStorage<1, 1, bool>     movingLeft;
-        ::ll::TypedStorage<4, 8, float[2]> axes;
+        bool  movingUp;
+        bool  movingRight;
+        bool  movingDown;
+        bool  movingLeft;
+        float axes[2];
+        // NOLINTEND
+    };
+
+    struct JoystickValues {
+    public:
+        // member variables
+        // NOLINTBEGIN
+        float leftStickX;
+        float leftStickY;
+        float rightStickX;
+        float rightStickY;
         // NOLINTEND
     };
 
 public:
     // member variables
     // NOLINTBEGIN
-    ::ll::TypedStorage<4, 24, ::OreUI::GamepadState::JoystickState[2]> mJoystickStates;
-    ::ll::TypedStorage<1, 40, ::std::array<bool, 40>>                  mCurrentButtonPressedStates;
-    ::ll::TypedStorage<1, 1, bool>                                     mIsMovingDiagonally;
+    ::OreUI::GamepadState::JoystickState mJoystickStates[2];
+    ::std::array<bool, 40>               mCurrentButtonPressedStates;
+    bool                                 mIsMovingDiagonally;
     // NOLINTEND
 
 public:
     // member functions
     // NOLINTBEGIN
+#if defined(LL_PLAT_C)
     MCNAPI void _updateJoysticks(::std::vector<::OreUI::GamepadInput::StickEvent> const& stickEvents);
+#endif
     // NOLINTEND
 };
 

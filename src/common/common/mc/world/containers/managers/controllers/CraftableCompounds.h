@@ -9,6 +9,9 @@
 
 // auto generated forward declare list
 // clang-format off
+#if defined(LL_PLAT_A)
+class ItemDescriptor;
+#endif
 class ItemStack;
 struct ChemistryIngredient;
 // clang-format on
@@ -17,11 +20,10 @@ class CraftableCompounds {
 public:
     // member variables
     // NOLINTBEGIN
-    ::ll::TypedStorage<8, 64, ::std::unordered_map<::std::string, ::ItemStack>>            mComponentsToCompound;
-    ::ll::TypedStorage<8, 64, ::std::unordered_map<int, ::std::vector<::ItemStack>>>       mCompoundToComponents;
-    ::ll::TypedStorage<8, 64, ::std::unordered_map<::std::string, ::LabTableReactionType>> mComponentsToReaction;
-    ::ll::TypedStorage<8, 64, ::std::unordered_map<::std::string, ::CompoundContainerType>>
-        mComponentsToContainerOverride;
+    ::std::unordered_map<::std::string, ::ItemStack>             mComponentsToCompound;
+    ::std::unordered_map<int, ::std::vector<::ItemStack>>        mCompoundToComponents;
+    ::std::unordered_map<::std::string, ::LabTableReactionType>  mComponentsToReaction;
+    ::std::unordered_map<::std::string, ::CompoundContainerType> mComponentsToContainerOverride;
     // NOLINTEND
 
 public:
@@ -42,8 +44,6 @@ public:
     // NOLINTBEGIN
     MCNAPI CraftableCompounds();
 
-    MCNAPI ::std::string _getCompoundId(::std::vector<::ItemStack> const& input);
-
     MCNAPI void _registerCompound(
         ::std::vector<::ChemistryIngredient> const& input,
         ::ItemStack const&                          result,
@@ -59,9 +59,13 @@ public:
         int                                         stackCount
     );
 
+#if defined(LL_PLAT_A)
+    MCNAPI ::std::vector<::ItemStack> const* getComponents(::ItemDescriptor const& compound) const;
+#endif
+
     MCNAPI ::ItemStack const& getCompound(::std::vector<::ItemStack> const& components);
 
-#ifdef LL_PLAT_C
+#if !defined(LL_PLAT_S)
     MCNAPI ::CompoundContainerType getContainerType(::std::vector<::ItemStack> const& components);
 #endif
 
@@ -71,15 +75,21 @@ public:
     // NOLINTEND
 
 public:
+    // static functions
+    // NOLINTBEGIN
+    MCNAPI static ::std::string _getCompoundId(::std::vector<::ItemStack> const& input);
+    // NOLINTEND
+
+public:
     // constructor thunks
     // NOLINTBEGIN
-    MCNAPI void* $ctor();
+    MCNAPI void* $constructor();
     // NOLINTEND
 
 public:
     // destructor thunk
     // NOLINTBEGIN
-    MCNAPI void $dtor();
+    MCNAPI void $destructor();
     // NOLINTEND
 
 public:
@@ -91,8 +101,6 @@ public:
         ::LabTableReactionType            reaction,
         ::CompoundContainerType           containerOverride
     );
-
-
     // NOLINTEND
 
 public:

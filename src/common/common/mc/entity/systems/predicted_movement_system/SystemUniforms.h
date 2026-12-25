@@ -8,8 +8,8 @@ struct SystemUniforms {
 public:
     // member variables
     // NOLINTBEGIN
-    ::ll::TypedStorage<1, 1, bool>                                    mEnableMovementPredictionLogging;
-    ::ll::TypedStorage<8, 8, ::std::chrono::steady_clock::time_point> mNow;
+    bool                                    mEnableMovementPredictionLogging;
+    ::std::chrono::steady_clock::time_point mNow;
     // NOLINTEND
 };
 

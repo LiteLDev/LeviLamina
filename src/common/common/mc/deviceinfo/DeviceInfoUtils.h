@@ -12,9 +12,22 @@ class BaseGameVersion;
 
 class DeviceInfoUtils {
 public:
+    // special member functions without symbols
+    // NOLINTBEGIN
+    DeviceInfoUtils() = default;
+    // NOLINTEND
+
+public:
     // static functions
     // NOLINTBEGIN
     MCNAPI static ::DeviceMemoryTier determineMemoryTier(::BaseGameVersion const& version);
+
+#if defined(LL_PLAT_A)
+    MCNAPI static ::DeviceMemoryTier determineMemoryTier(
+        ::BaseGameVersion const&            version,
+        ::std::optional<::DeviceMemoryTier> optionalMemoryTierOverride
+    );
+#endif
     // NOLINTEND
 
 public:

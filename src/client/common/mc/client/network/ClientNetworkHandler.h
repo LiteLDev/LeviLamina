@@ -6,11 +6,8 @@
 #include "mc/world/level/storage/Experiments.h"
 
 // auto generated inclusion list
-#include "mc/client/network/ClientNetworkPackDependencies.h"
 #include "mc/common/SubClientId.h"
 #include "mc/deps/core/math/PairHash.h"
-#include "mc/deps/core/math/TupleHash.h"
-#include "mc/deps/core/threading/MPMCQueue.h"
 #include "mc/deps/core/utility/NonOwnerPointer.h"
 #include "mc/deps/core/utility/pub_sub/Subscription.h"
 #include "mc/network/IncomingPacketFilterResult.h"
@@ -21,6 +18,7 @@
 #include "mc/network/connection/DisconnectFailReason.h"
 #include "mc/network/connection/DisconnectionStage.h"
 #include "mc/network/packet/ShowStoreOfferRedirectType.h"
+#include "mc/world/level/ChunkPos.h"
 
 // auto generated forward declare list
 // clang-format off
@@ -47,7 +45,6 @@ class CameraPacket;
 class CameraPresetsPacket;
 class CameraShakePacket;
 class CameraSplinePacket;
-class ChunkPos;
 class ChunkRadiusUpdatedPacket;
 class ClientNetworkSystem;
 class ClientboundAttributeLayerSyncPacket;
@@ -178,12 +175,14 @@ class UpdateSubChunkBlocksPacket;
 class UpdateTradePacket;
 class VideoCaptureSessionManager;
 class VoxelShapesPacket;
-struct NetworkIdentifierWithSubId;
-struct ToastIconData;
 namespace ClientBlobCache { class Cache; }
 namespace SharedTypes::v1_21_20 { struct JigsawStructureData; }
 namespace Social::ManagedChat { class ManagedChatClient; }
 namespace VoxelShapes { class VoxelShapeRegistry; }
+struct ClientNetworkHandlerArguments;
+struct NetworkIdentifierWithSubId;
+struct ToastIconData;
+template <typename T0> class MPMCQueue;
 // clang-format on
 
 class ClientNetworkHandler : public ::NetEventCallback {
@@ -194,11 +193,13 @@ public:
     // clang-format on
 
     // ClientNetworkHandler inner types define
-    struct SubscribedHostPacks {};
+#if defined(LL_PLAT_C)
+    using ChunkCallbackKey = ::std::tuple<::NetworkIdentifier, ::Dimension const*, ::ChunkPos>;
+#endif
 
     using ChunkKey = ::std::pair<::Dimension const*, ::ChunkPos>;
 
-    using ChunkCallbackKey = ::std::tuple<::NetworkIdentifier, ::Dimension const*, ::ChunkPos>;
+    struct SubscribedHostPacks {};
 
 public:
     LLAPI void _disconnectFromServer(::NetworkIdentifier const& source);
@@ -221,62 +222,45 @@ public:
 public:
     // member variables
     // NOLINTBEGIN
-    ::ll::TypedStorage<8, 16, ::std::shared_ptr<::ClientBlobCache::Cache>>                    mBlobCache;
-    ::ll::TypedStorage<8, 16, ::std::shared_ptr<::MPMCQueue<uint64>>>                         mCacheMisses;
-    ::ll::TypedStorage<8, 16, ::std::shared_ptr<::MPMCQueue<uint64>>>                         mCacheHits;
-    ::ll::TypedStorage<8, 8, ::std::unique_ptr<::SharedTypes::v1_21_20::JigsawStructureData>> mJigsawStructureData;
-    ::ll::TypedStorage<8, 8, ::std::unique_ptr<::VoxelShapes::VoxelShapeRegistry>>            mVoxelShapeRegistry;
-    ::ll::TypedStorage<8, 8, ::IClientInstance&>                                              mClient;
-    ::ll::TypedStorage<8, 24, ::Bedrock::NotNullNonOwnerPtr<::IDataDrivenUIRepository const>> mDataDrivenUIRepository;
-    ::ll::TypedStorage<8, 8, ::PacketSender&>                                                 mPacketSender;
-    ::ll::TypedStorage<8, 16, ::std::weak_ptr<::IGameConnectionListener>>                     mGameConnectionListener;
-    ::ll::TypedStorage<8, 8, ::IGameServerStartup&>                                           mGameServerStartup;
-    ::ll::TypedStorage<8, 8, ::ClientNetworkSystem&>                                          mNetwork;
-    ::ll::TypedStorage<8, 8, ::PrivateKeyManager const&>                                      mClientKeys;
-    ::ll::TypedStorage<8, 8, ::MinecraftCommands&>                                            mMinecraftCommands;
-    ::ll::TypedStorage<8, 24, ::Bedrock::NonOwnerPointer<::ILevel>>                           mLevel;
-    ::ll::TypedStorage<1, 1, bool>                                                            mHasMessage;
-    ::ll::TypedStorage<1, 1, bool>                                                            mIsLoggedIn;
-    ::ll::TypedStorage<1, 1, bool>                                                            mHasHandshaked;
-    ::ll::TypedStorage<8, 16, ::std::shared_ptr<bool>>                                        mExistenceTracker;
-    ::ll::TypedStorage<1, 1, bool>                                                            mPacketTelemetryEnabled;
-    ::ll::TypedStorage<
-        8,
-        64,
-        ::std::unordered_map<
-            ::std::pair<::Dimension const*, ::ChunkPos>,
-            uint64,
-            ::mce::Math::PairHash,
-            ::std::equal_to<::std::pair<::Dimension const*, ::ChunkPos>>>>
-        mPendingChunks;
-    ::ll::TypedStorage<
-        8,
-        64,
-        ::std::unordered_map<
-            ::std::tuple<::NetworkIdentifier, ::Dimension const*, ::ChunkPos>,
-            ::std::function<void(::BlockSource&)>,
-            ::mce::Math::TupleHash,
-            ::std::equal_to<::std::tuple<::NetworkIdentifier, ::Dimension const*, ::ChunkPos>>>>
-                                                                                        mConnectionPausedCallbacks;
-    ::ll::TypedStorage<8, 8, ::std::unique_ptr<::TaskGroup>>                            mIOTaskGroup;
-    ::ll::TypedStorage<8, 24, ::Bedrock::NonOwnerPointer<::VideoCaptureSessionManager>> mVideoCaptureSessionManager;
-    ::ll::TypedStorage<8, 24, ::Bedrock::NotNullNonOwnerPtr<::TextureShiftManager>>     mTextureShiftManager;
-    ::ll::TypedStorage<8, 192, ::ClientNetworkPackDependencies>                         mPackDependencies;
-    ::ll::TypedStorage<8, 16, ::std::shared_ptr<::CachedHostPackIdProvider>>            mCachedHostPackIdProvider;
-    ::ll::TypedStorage<8, 16, ::Bedrock::PubSub::Subscription>                          mHostPacksReceivedSub;
-    ::ll::TypedStorage<8, 24, ::Bedrock::NonOwnerPointer<::Social::ManagedChat::ManagedChatClient>> mManagedChatClient;
+    ::std::shared_ptr<::ClientBlobCache::Cache>                     mBlobCache;
+    ::std::shared_ptr<::MPMCQueue<uint64>>                          mCacheMisses;
+    ::std::shared_ptr<::MPMCQueue<uint64>>                          mCacheHits;
+    ::std::unique_ptr<::SharedTypes::v1_21_20::JigsawStructureData> mJigsawStructureData;
+    ::std::unique_ptr<::VoxelShapes::VoxelShapeRegistry>            mVoxelShapeRegistry;
+    ::IClientInstance&                                              mClient;
+    ::Bedrock::NotNullNonOwnerPtr<::IDataDrivenUIRepository const>  mDataDrivenUIRepository;
+    ::PacketSender&                                                 mPacketSender;
+    ::std::weak_ptr<::IGameConnectionListener>                      mGameConnectionListener;
+    ::IGameServerStartup&                                           mGameServerStartup;
+    ::ClientNetworkSystem&                                          mNetwork;
+    ::PrivateKeyManager const&                                      mClientKeys;
+    ::MinecraftCommands&                                            mMinecraftCommands;
+    ::Bedrock::NonOwnerPointer<::ILevel>                            mLevel;
+    bool                                                            mHasMessage;
+    bool                                                            mIsLoggedIn;
+    bool                                                            mHasHandshaked;
+    ::std::shared_ptr<bool>                                         mExistenceTracker;
+    bool                                                            mPacketTelemetryEnabled;
+    ::std::unordered_map<
+        ::std::pair<::Dimension const*, ::ChunkPos>,
+        uint64,
+        ::mce::Math::PairHash,
+        ::std::equal_to<::std::pair<::Dimension const*, ::ChunkPos>>>
+                                                                         mPendingChunks;
+    ::ll::UntypedStorage<8, LL_PLATVAL_SC(40, 64)>                       mConnectionPausedCallbacks;
+    ::std::unique_ptr<::TaskGroup>                                       mIOTaskGroup;
+    ::Bedrock::NonOwnerPointer<::VideoCaptureSessionManager>             mVideoCaptureSessionManager;
+    ::Bedrock::NotNullNonOwnerPtr<::TextureShiftManager>                 mTextureShiftManager;
+    ::ll::UntypedStorage<LL_PLATVAL_SC(16, 8), 192>                      mPackDependencies;
+    ::std::shared_ptr<::CachedHostPackIdProvider>                        mCachedHostPackIdProvider;
+    ::Bedrock::PubSub::Subscription                                      mHostPacksReceivedSub;
+    ::Bedrock::NonOwnerPointer<::Social::ManagedChat::ManagedChatClient> mManagedChatClient;
     // NOLINTEND
-
-public:
-    // prevent constructor by default
-    ClientNetworkHandler& operator=(ClientNetworkHandler const&);
-    ClientNetworkHandler(ClientNetworkHandler const&);
-    ClientNetworkHandler();
 
 public:
     // virtual functions
     // NOLINTBEGIN
-    virtual ~ClientNetworkHandler() /*override*/ = default;
+    virtual ~ClientNetworkHandler() /*override*/;
 
     virtual void handle(::NetworkIdentifier const& source, ::ActorEventPacket const& packet) /*override*/;
 
@@ -553,9 +537,29 @@ public:
         ::SubClientId recipientSubId
     ) /*override*/;
 
+#if defined(LL_PLAT_C)
+    virtual void
+    onStoreOfferReceive(::ShowStoreOfferRedirectType redirectType, ::std::string const& offerID) /*override*/;
+#endif
+
+#if defined(LL_PLAT_A)
     virtual void
     onStoreOfferReceive(::ShowStoreOfferRedirectType const redirectType, ::std::string const& offerID) /*override*/;
+#endif
 
+#if defined(LL_PLAT_C)
+    virtual void onDisconnect(
+        ::NetworkIdentifier const&         source,
+        ::Connection::DisconnectFailReason discoReason,
+        ::Connection::DisconnectionStage   disconnectStage,
+        ::std::string const&               messageFromServer,
+        ::std::string const&               messageBodyOverride,
+        bool                               skipMessage,
+        ::std::string const&               telemetryOverride
+    ) /*override*/;
+#endif
+
+#if defined(LL_PLAT_A)
     virtual void onDisconnect(
         ::NetworkIdentifier const&               source,
         ::Connection::DisconnectFailReason const discoReason,
@@ -565,6 +569,7 @@ public:
         bool                                     skipMessage,
         ::std::string const&                     telemetryOverride
     ) /*override*/;
+#endif
 
     virtual ::IncomingPacketFilterResult allowIncomingPacketId(
         ::NetworkIdentifierWithSubId const& id,
@@ -575,6 +580,21 @@ public:
     virtual ::OutgoingPacketFilterResult
     allowOutgoingPacket(::std::vector<::NetworkIdentifierWithSubId> const& ids, ::Packet const& packet) /*override*/;
 
+#if defined(LL_PLAT_C)
+    virtual void handlePacketViolation(
+        ::std::shared_ptr<::IPacketSecurityController> const& packetSecurityController,
+        ::std::error_code const&                              errorCode,
+        ::PacketViolationResponse                             response,
+        ::MinecraftPacketIds                                  packetId,
+        ::std::string&&                                       context,
+        ::NetworkIdentifier const&                            netId,
+        ::SubClientId                                         clientSubId,
+        ::SubClientId                                         senderSubId,
+        uint                                                  packetSize
+    ) /*override*/;
+#endif
+
+#if defined(LL_PLAT_A)
     virtual void handlePacketViolation(
         ::std::shared_ptr<::IPacketSecurityController> const& packetSecurityController,
         ::std::error_code const&                              errorCode,
@@ -586,6 +606,7 @@ public:
         ::SubClientId const                                   senderSubId,
         uint const                                            packetSize
     ) /*override*/;
+#endif
 
     virtual void sendPacketViolationWarningPacket(
         ::std::error_code const&   errorCode,
@@ -602,11 +623,29 @@ public:
 public:
     // member functions
     // NOLINTBEGIN
+#if defined(LL_PLAT_A)
+    MCNAPI void onChunkHandleStarted(::ChunkPos const& cp, ::Dimension const& dimension);
+#endif
+
     MCNAPI void queueHandleWorldChangePacket(
         ::NetworkIdentifier const&              source,
         ::BlockPos const&                       requiredPos,
         ::std::function<void(::BlockSource&)>&& handler
     );
+    // NOLINTEND
+
+public:
+    // special member functions without symbols
+    // NOLINTBEGIN
+    explicit ClientNetworkHandler(::ClientNetworkHandlerArguments&&);
+    // NOLINTEND
+
+public:
+    // prevent constructor by default
+    // NOLINTBEGIN
+    ClientNetworkHandler& operator=(ClientNetworkHandler const&);
+    ClientNetworkHandler();
+    ClientNetworkHandler(ClientNetworkHandler const&);
     // NOLINTEND
 
 public:
@@ -625,17 +664,25 @@ public:
     // NOLINTEND
 
 public:
+    // destructor thunk
+    // NOLINTBEGIN
+    MCNAPI void $destructor();
+    // NOLINTEND
+
+public:
     // virtual function thunks
     // NOLINTBEGIN
-    MCAPI void $handle(::NetworkIdentifier const& source, ::ActorEventPacket const& packet);
+    LL_PLATVAL_SC(MCNAPI, MCAPI) void $handle(::NetworkIdentifier const& source, ::ActorEventPacket const& packet);
 
     MCNAPI void $handle(::NetworkIdentifier const&, ::AddBehaviorTreePacket const& packet);
 
     MCNAPI void $handle(::NetworkIdentifier const&, ::AnimateEntityPacket const& packet);
 
-    MCAPI void $handle(::NetworkIdentifier const&, ::AvailableActorIdentifiersPacket const& packet);
+    LL_PLATVAL_SC(MCNAPI, MCAPI)
+    void $handle(::NetworkIdentifier const&, ::AvailableActorIdentifiersPacket const& packet);
 
-    MCAPI void $handle(::NetworkIdentifier const& source, ::AvailableCommandsPacket const& packet);
+    LL_PLATVAL_SC(MCNAPI, MCAPI)
+    void $handle(::NetworkIdentifier const& source, ::AvailableCommandsPacket const& packet);
 
     MCNAPI void $handle(::NetworkIdentifier const&, ::AutomationClientConnectPacket const& packet);
 
@@ -669,7 +716,7 @@ public:
 
     MCNAPI void $handle(::NetworkIdentifier const&, ::ClientboundStonecutterSetRecipePacket const& packet);
 
-    MCAPI void $handle(::NetworkIdentifier const& source, ::CommandOutputPacket const& packet);
+    LL_PLATVAL_SC(MCNAPI, MCAPI) void $handle(::NetworkIdentifier const& source, ::CommandOutputPacket const& packet);
 
     MCNAPI void $handle(::NetworkIdentifier const& source, ::CommandRequestPacket const& packet);
 
@@ -689,13 +736,14 @@ public:
 
     MCNAPI void $handle(::NetworkIdentifier const&, ::LessonProgressPacket const& packet);
 
-    MCAPI void $handle(::NetworkIdentifier const& source, ::GuiDataPickItemPacket const& packet);
+    LL_PLATVAL_SC(MCNAPI, MCAPI) void $handle(::NetworkIdentifier const& source, ::GuiDataPickItemPacket const& packet);
 
-    MCAPI void $handle(::NetworkIdentifier const& source, ::ItemStackResponsePacket const& packet);
+    LL_PLATVAL_SC(MCNAPI, MCAPI)
+    void $handle(::NetworkIdentifier const& source, ::ItemStackResponsePacket const& packet);
 
     MCNAPI void $handle(::NetworkIdentifier const& source, ::LabTablePacket const& packet);
 
-    MCAPI void $handle(::NetworkIdentifier const& source, ::LevelEventPacket const& packet);
+    LL_PLATVAL_SC(MCNAPI, MCAPI) void $handle(::NetworkIdentifier const& source, ::LevelEventPacket const& packet);
 
     MCNAPI void $handle(::NetworkIdentifier const& source, ::LevelEventGenericPacket const& packet);
 
@@ -729,13 +777,15 @@ public:
 
     MCNAPI void $handle(::NetworkIdentifier const& source, ::ResourcePackDataInfoPacket const& packet);
 
-    MCAPI void $handle(::NetworkIdentifier const& source, ::ResourcePacksInfoPacket const& packet);
+    LL_PLATVAL_SC(MCNAPI, MCAPI)
+    void $handle(::NetworkIdentifier const& source, ::ResourcePacksInfoPacket const& packet);
 
-    MCAPI void $handle(::NetworkIdentifier const& source, ::ResourcePackStackPacket const& packet);
+    LL_PLATVAL_SC(MCNAPI, MCAPI)
+    void $handle(::NetworkIdentifier const& source, ::ResourcePackStackPacket const& packet);
 
     MCNAPI void $handle(::NetworkIdentifier const& source, ::RespawnPacket const& packet);
 
-    MCAPI void $handle(::NetworkIdentifier const&, ::ScriptMessagePacket const& packet);
+    LL_PLATVAL_SC(MCNAPI, MCAPI) void $handle(::NetworkIdentifier const&, ::ScriptMessagePacket const& packet);
 
     MCNAPI void $handle(::NetworkIdentifier const&, ::ServerPlayerPostMovePositionPacket const& packet);
 
@@ -767,9 +817,9 @@ public:
 
     MCNAPI void $handle(::NetworkIdentifier const&, ::StopSoundPacket const& packet);
 
-    MCAPI void $handle(::NetworkIdentifier const& source, ::SubChunkPacket const& packet);
+    LL_PLATVAL_SC(MCNAPI, MCAPI) void $handle(::NetworkIdentifier const& source, ::SubChunkPacket const& packet);
 
-    MCAPI void $handle(::NetworkIdentifier const&, ::TakeItemActorPacket const& packet);
+    LL_PLATVAL_SC(MCNAPI, MCAPI) void $handle(::NetworkIdentifier const&, ::TakeItemActorPacket const& packet);
 
     MCNAPI void $handle(::NetworkIdentifier const& source, ::TextPacket const& packet);
 
@@ -777,13 +827,14 @@ public:
 
     MCNAPI void $handle(::NetworkIdentifier const&, ::TransferPacket const& packet);
 
-    MCAPI void $handle(::NetworkIdentifier const&, ::std::shared_ptr<::UpdateAttributesPacket> packet);
+    LL_PLATVAL_SC(MCNAPI, MCAPI)
+    void $handle(::NetworkIdentifier const&, ::std::shared_ptr<::UpdateAttributesPacket> packet);
 
     MCNAPI void $handle(::NetworkIdentifier const&, ::UpdateEquipPacket const& packet);
 
     MCNAPI void $handle(::NetworkIdentifier const&, ::UpdateSoftEnumPacket const& packet);
 
-    MCAPI void $handle(::NetworkIdentifier const&, ::UpdateTradePacket const& packet);
+    LL_PLATVAL_SC(MCNAPI, MCAPI) void $handle(::NetworkIdentifier const&, ::UpdateTradePacket const& packet);
 
     MCNAPI void $handle(::NetworkIdentifier const&, ::StructureTemplateDataResponsePacket const& packet);
 
@@ -813,7 +864,8 @@ public:
 
     MCNAPI void $handle(::NetworkIdentifier const&, ::AgentActionEventPacket const& packet);
 
-    MCAPI void $handle(::NetworkIdentifier const& source, ::UpdateSubChunkBlocksPacket const& packet);
+    LL_PLATVAL_SC(MCNAPI, MCAPI)
+    void $handle(::NetworkIdentifier const& source, ::UpdateSubChunkBlocksPacket const& packet);
 
     MCNAPI void $handle(::NetworkIdentifier const&, ::DeathInfoPacket const& packet);
 
@@ -825,7 +877,7 @@ public:
 
     MCNAPI void $handle(::NetworkIdentifier const&, ::PlayerActionPacket const& packet);
 
-    MCAPI void $handle(::NetworkIdentifier const&, ::UnlockedRecipesPacket const& packet);
+    LL_PLATVAL_SC(MCNAPI, MCAPI) void $handle(::NetworkIdentifier const&, ::UnlockedRecipesPacket const& packet);
 
     MCNAPI void $handle(::NetworkIdentifier const&, ::TrimDataPacket const& packet);
 
@@ -851,7 +903,7 @@ public:
 
     MCNAPI void $handle(::NetworkIdentifier const& source, ::PlayerLocationPacket const& packet);
 
-    MCAPI void $handle(::NetworkIdentifier const&, ::PrimitiveShapesPacket const& packet);
+    LL_PLATVAL_SC(MCNAPI, MCAPI) void $handle(::NetworkIdentifier const&, ::PrimitiveShapesPacket const& packet);
 
     MCNAPI void $handle(::NetworkIdentifier const&, ::ClientboundDataStorePacket const& packet);
 
@@ -899,9 +951,28 @@ public:
         ::SubClientId recipientSubId
     );
 
-    MCNAPI void $onStoreOfferReceive(::ShowStoreOfferRedirectType const redirectType, ::std::string const& offerID);
+#if defined(LL_PLAT_C)
+    MCNAPI void $onStoreOfferReceive(::ShowStoreOfferRedirectType redirectType, ::std::string const& offerID);
+#endif
 
+#if defined(LL_PLAT_A)
+    MCNAPI void $onStoreOfferReceive(::ShowStoreOfferRedirectType const redirectType, ::std::string const& offerID);
+#endif
+
+#if defined(LL_PLAT_C)
     MCAPI void $onDisconnect(
+        ::NetworkIdentifier const&         source,
+        ::Connection::DisconnectFailReason discoReason,
+        ::Connection::DisconnectionStage   disconnectStage,
+        ::std::string const&               messageFromServer,
+        ::std::string const&               messageBodyOverride,
+        bool                               skipMessage,
+        ::std::string const&               telemetryOverride
+    );
+#endif
+
+#if defined(LL_PLAT_A)
+    MCNAPI void $onDisconnect(
         ::NetworkIdentifier const&               source,
         ::Connection::DisconnectFailReason const discoReason,
         ::Connection::DisconnectionStage const   disconnectStage,
@@ -910,6 +981,7 @@ public:
         bool                                     skipMessage,
         ::std::string const&                     telemetryOverride
     );
+#endif
 
     MCNAPI ::IncomingPacketFilterResult
     $allowIncomingPacketId(::NetworkIdentifierWithSubId const& id, ::MinecraftPacketIds packetId, uint64 packetSize);
@@ -917,6 +989,21 @@ public:
     MCNAPI ::OutgoingPacketFilterResult
     $allowOutgoingPacket(::std::vector<::NetworkIdentifierWithSubId> const& ids, ::Packet const& packet);
 
+#if defined(LL_PLAT_C)
+    MCAPI void $handlePacketViolation(
+        ::std::shared_ptr<::IPacketSecurityController> const& packetSecurityController,
+        ::std::error_code const&                              errorCode,
+        ::PacketViolationResponse                             response,
+        ::MinecraftPacketIds                                  packetId,
+        ::std::string&&                                       context,
+        ::NetworkIdentifier const&                            netId,
+        ::SubClientId                                         clientSubId,
+        ::SubClientId                                         senderSubId,
+        uint                                                  packetSize
+    );
+#endif
+
+#if defined(LL_PLAT_A)
     MCNAPI void $handlePacketViolation(
         ::std::shared_ptr<::IPacketSecurityController> const& packetSecurityController,
         ::std::error_code const&                              errorCode,
@@ -928,6 +1015,7 @@ public:
         ::SubClientId const                                   senderSubId,
         uint const                                            packetSize
     );
+#endif
 
     MCNAPI void $sendPacketViolationWarningPacket(
         ::std::error_code const&   errorCode,
@@ -939,5 +1027,13 @@ public:
     );
 
     MCNAPI void $onSuccessfulLogin(::NetworkIdentifier const& id);
+    // NOLINTEND
+
+public:
+    // vftables
+    // NOLINTBEGIN
+#if defined(LL_PLAT_A)
+    MCNAPI static void** $vftable();
+#endif
     // NOLINTEND
 };

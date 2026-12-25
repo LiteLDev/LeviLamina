@@ -22,15 +22,11 @@ class OceanMonumentFeature : public ::StructureFeature {
 public:
     // member variables
     // NOLINTBEGIN
-    ::ll::TypedStorage<4, 4, int>                           mMonumentSpacing;
-    ::ll::TypedStorage<4, 4, int>                           mMinMonumentSeparation;
-    ::ll::TypedStorage<8, 24, ::std::vector<::BiomeIdType>> allowedBiomes;
-    ::ll::TypedStorage<8, 24, ::std::vector<::BiomeIdType>> allowedSpawnBiomes;
+    int                          mMonumentSpacing;
+    int                          mMinMonumentSeparation;
+    ::std::vector<::BiomeIdType> allowedBiomes;
+    ::std::vector<::BiomeIdType> allowedSpawnBiomes;
     // NOLINTEND
-
-public:
-    // prevent constructor by default
-    OceanMonumentFeature();
 
 public:
     // virtual functions
@@ -67,18 +63,34 @@ public:
         ::ChunkPos const& lc,
         ::IPreliminarySurfaceProvider const&
     ) /*override*/;
+
+    virtual ~OceanMonumentFeature() /*override*/ = default;
     // NOLINTEND
 
 public:
     // member functions
     // NOLINTBEGIN
-    MCAPI explicit OceanMonumentFeature(uint seed);
+    LL_PLATVAL_CA(MCAPI, MCNAPI) explicit OceanMonumentFeature(uint seed);
+    // NOLINTEND
+
+public:
+    // prevent constructor by default
+    // NOLINTBEGIN
+    OceanMonumentFeature();
     // NOLINTEND
 
 public:
     // constructor thunks
     // NOLINTBEGIN
-    MCAPI void* $ctor(uint seed);
+    LL_PLATVAL_CA(MCAPI, MCNAPI) void* $constructor(uint seed);
+    // NOLINTEND
+
+public:
+    // destructor thunk
+    // NOLINTBEGIN
+#if defined(LL_PLAT_A)
+    MCNAPI void $destructor();
+#endif
     // NOLINTEND
 
 public:
@@ -86,7 +98,8 @@ public:
     // NOLINTBEGIN
     MCNAPI ::gsl::span<::BiomeIdType const> $getRequiredBiomes() const;
 
-    MCNAPI bool $getNearestGeneratedFeature(
+    LL_PLATVAL_CA(MCAPI, MCNAPI)
+    bool $getNearestGeneratedFeature(
         ::Dimension&                           dimension,
         ::BiomeSource const&                   biomeSource,
         ::BlockPos const&                      origin,
@@ -96,7 +109,8 @@ public:
         ::std::optional<::HashedString> const& biomeTag
     );
 
-    MCAPI bool $isFeatureChunk(
+    LL_PLATVAL_CA(MCAPI, MCNAPI)
+    bool $isFeatureChunk(
         ::BiomeSource const&                 biomeSource,
         ::Random&                            random,
         ::ChunkPos const&                    pos,
@@ -109,14 +123,20 @@ public:
 
     MCNAPI bool $shouldPostProcessMobs() const;
 
-    MCNAPI ::std::unique_ptr<::StructureStart> $createStructureStart(
+    LL_PLATVAL_CA(MCAPI, MCNAPI)::std::unique_ptr<::StructureStart> $createStructureStart(
         ::Dimension& generator,
         ::BiomeSource const&,
         ::Random&         random,
         ::ChunkPos const& lc,
         ::IPreliminarySurfaceProvider const&
     );
+    // NOLINTEND
 
-
+public:
+    // vftables
+    // NOLINTBEGIN
+#if defined(LL_PLAT_A)
+    MCNAPI static void** $vftable();
+#endif
     // NOLINTEND
 };

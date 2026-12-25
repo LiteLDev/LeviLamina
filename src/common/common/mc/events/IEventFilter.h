@@ -8,6 +8,6 @@ public:
     // NOLINTBEGIN
     virtual ~IEventFilter() = default;
 
-    virtual void setAcceptNewEvents(bool) = 0;
+    virtual void setAcceptNewEvents(bool accept) = 0;
     // NOLINTEND
 };

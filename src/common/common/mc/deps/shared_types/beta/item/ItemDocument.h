@@ -21,25 +21,34 @@ struct ItemDocument {
 public:
     // member variables
     // NOLINTBEGIN
-    ::ll::TypedStorage<8, 88, ::SharedTypes::v1_21_110::ItemDescription>              mDescription;
-    ::ll::TypedStorage<8, 48, ::SharedTypes::Beta::ItemComponents>                    mComponents;
-    ::ll::TypedStorage<8, 1048, ::SharedTypes::v1_26_30::ItemDeprecatedComponentData> mDeprecatedComponentData;
-    ::ll::TypedStorage<8, 264, ::SharedTypes::Legacy::ComponentItemData>              mLegacyData;
+    ::SharedTypes::v1_21_110::ItemDescription            mDescription;
+    ::SharedTypes::Beta::ItemComponents                  mComponents;
+    ::SharedTypes::v1_26_30::ItemDeprecatedComponentData mDeprecatedComponentData;
+    ::SharedTypes::Legacy::ComponentItemData             mLegacyData;
     // NOLINTEND
-
-public:
-    // prevent constructor by default
-    ItemDocument& operator=(ItemDocument const&);
-    ItemDocument();
 
 public:
     // member functions
     // NOLINTBEGIN
     MCNAPI ItemDocument(::SharedTypes::Beta::ItemDocument const&);
 
+    MCNAPI ~ItemDocument();
+
     MCNAPI ::SharedTypes::Beta::ItemDocument& operator=(::SharedTypes::Beta::ItemDocument&&);
 
-    MCNAPI ~ItemDocument();
+#if defined(LL_PLAT_A)
+    MCNAPI bool operator==(::SharedTypes::Beta::ItemDocument const&) const;
+
+    MCNAPI ::SharedTypes::Beta::ItemDocument& operator=(::SharedTypes::Beta::ItemDocument const&);
+#endif
+    // NOLINTEND
+
+public:
+    // prevent constructor by default
+    // NOLINTBEGIN
+#if !defined(LL_PLAT_A)
+    ItemDocument& operator=(ItemDocument const&);
+#endif
     // NOLINTEND
 
 public:
@@ -61,13 +70,13 @@ public:
 public:
     // constructor thunks
     // NOLINTBEGIN
-    MCNAPI void* $ctor(::SharedTypes::Beta::ItemDocument const&);
+    MCNAPI void* $constructor(::SharedTypes::Beta::ItemDocument const&);
     // NOLINTEND
 
 public:
     // destructor thunk
     // NOLINTBEGIN
-    MCNAPI void $dtor();
+    MCNAPI void $destructor();
     // NOLINTEND
 };
 

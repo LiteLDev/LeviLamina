@@ -3,6 +3,7 @@
 #include "mc/_HeaderOutputPredefine.h"
 
 // auto generated inclusion list
+#include "mc/deps/ecs/gamerefs_entity/GameRefsEntity.h"
 #include "mc/deps/game_refs/WeakRef.h"
 #include "mc/network/MinecraftPacketIds.h"
 
@@ -15,8 +16,20 @@ struct IncomingPacketEvent {
 public:
     // member variables
     // NOLINTBEGIN
-    ::ll::TypedStorage<8, 24, ::WeakRef<::EntityContext>> mSender;
-    ::ll::TypedStorage<4, 4, ::MinecraftPacketIds>        mPacketId;
-    ::ll::TypedStorage<8, 8, uint64>                      mPacketSize;
+    ::WeakRef<::EntityContext> mSender;
+    ::MinecraftPacketIds       mPacketId;
+    uint64                     mPacketSize;
+    // NOLINTEND
+
+public:
+    // special member functions without symbols
+    // NOLINTBEGIN
+    IncomingPacketEvent(::WeakRef<::EntityContext>, ::MinecraftPacketIds, uint64);
+    // NOLINTEND
+
+public:
+    // prevent constructor by default
+    // NOLINTBEGIN
+    IncomingPacketEvent();
     // NOLINTEND
 };

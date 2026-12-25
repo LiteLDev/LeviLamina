@@ -11,6 +11,6 @@ class ITreeCanopyWrapper {
 public:
     // member variables
     // NOLINTBEGIN
-    ::ll::TypedStorage<8, 8, ::std::unique_ptr<::ITreeCanopy>> mPtr;
+    ::std::unique_ptr<::ITreeCanopy> mPtr;
     // NOLINTEND
 };

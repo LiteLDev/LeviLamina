@@ -17,7 +17,7 @@ class RemovedBoolState : public ::FlatteningUtils::RemovedState {
 public:
     // member variables
     // NOLINTBEGIN
-    ::ll::TypedStorage<8, 24, ::std::vector<int>> mValues;
+    ::std::vector<int> mValues;
     // NOLINTEND
 
 public:
@@ -28,6 +28,16 @@ public:
     virtual void match(::CompoundTagUpdaterNodeBuilder& builder, uint64 index) const /*override*/;
 
     virtual uint64 valueCount() const /*override*/;
+
+    virtual ~RemovedBoolState() /*override*/ = default;
+    // NOLINTEND
+
+public:
+    // destructor thunk
+    // NOLINTBEGIN
+#if defined(LL_PLAT_A)
+    MCNAPI void $destructor();
+#endif
     // NOLINTEND
 
 public:
@@ -38,8 +48,14 @@ public:
     MCNAPI void $match(::CompoundTagUpdaterNodeBuilder& builder, uint64 index) const;
 
     MCNAPI uint64 $valueCount() const;
+    // NOLINTEND
 
-
+public:
+    // vftables
+    // NOLINTBEGIN
+#if defined(LL_PLAT_A)
+    MCNAPI static void** $vftable();
+#endif
     // NOLINTEND
 };
 

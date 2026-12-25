@@ -10,8 +10,8 @@
 // clang-format off
 class ISceneStack;
 class SceneFactory;
-struct PackSettingsInfo;
 namespace OreUI { class RouteMatcher; }
+struct PackSettingsInfo;
 // clang-format on
 
 namespace OreUI::EntryPoints {
@@ -24,8 +24,7 @@ public:
 public:
     // member variables
     // NOLINTBEGIN
-    ::ll::TypedStorage<8, 64, ::std::function<::std::optional<::PackSettingsInfo>(::std::string const&)>>
-        mGetPackSettingsCallback;
+    ::std::function<::std::optional<::PackSettingsInfo>(::std::string const&)> mGetPackSettingsCallback;
     // NOLINTEND
 
 public:
@@ -38,6 +37,34 @@ public:
         ::SceneFactory&                                     sceneFactory,
         ::Bedrock::NotNullNonOwnerPtr<::ISceneStack> const& sceneStack
     ) const /*override*/;
+
+    virtual ~RealmsPackSettings() /*override*/ = default;
+    // NOLINTEND
+
+public:
+    // member functions
+    // NOLINTBEGIN
+#if defined(LL_PLAT_A)
+    MCNAPI explicit RealmsPackSettings(
+        ::std::function<::std::optional<::PackSettingsInfo>(::std::string const&)> getPackSettingsCallback
+    );
+#endif
+    // NOLINTEND
+
+public:
+    // special member functions without symbols
+    // NOLINTBEGIN
+#if defined(LL_PLAT_C)
+    explicit RealmsPackSettings(
+        ::std::function<::std::optional<::PackSettingsInfo>(::std::string const&)> getPackSettingsCallback
+    );
+#endif
+    // NOLINTEND
+
+public:
+    // prevent constructor by default
+    // NOLINTBEGIN
+    RealmsPackSettings();
     // NOLINTEND
 
 public:
@@ -45,7 +72,24 @@ public:
     // NOLINTBEGIN
     MCNAPI static ::std::add_lvalue_reference_t<char const[21]> BASE_SCREEN_ID();
 
-    MCNAPI static ::std::add_lvalue_reference_t<char const[]> ROUTE();
+    MCNAPI static ::std::add_lvalue_reference_t<char const[22]> ROUTE();
+    // NOLINTEND
+
+public:
+    // constructor thunks
+    // NOLINTBEGIN
+#if defined(LL_PLAT_A)
+    MCNAPI void*
+    $constructor(::std::function<::std::optional<::PackSettingsInfo>(::std::string const&)> getPackSettingsCallback);
+#endif
+    // NOLINTEND
+
+public:
+    // destructor thunk
+    // NOLINTBEGIN
+#if defined(LL_PLAT_A)
+    MCNAPI void $destructor();
+#endif
     // NOLINTEND
 
 public:

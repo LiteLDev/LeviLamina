@@ -19,9 +19,20 @@ struct ScriptManager {
 public:
     // member variables
     // NOLINTBEGIN
-    ::ll::TypedStorage<8, 32, ::Scripting::StrongTypedObjectHandle<::ScriptModuleMinecraft::Poi::Block::ScriptManager>>
-                                                              mBlocksManager;
-    ::ll::TypedStorage<8, 16, ::Scripting::WeakLifetimeScope> mScope;
+    ::Scripting::StrongTypedObjectHandle<::ScriptModuleMinecraft::Poi::Block::ScriptManager> mBlocksManager;
+    ::Scripting::WeakLifetimeScope                                                           mScope;
+    // NOLINTEND
+
+public:
+    // special member functions without symbols
+    // NOLINTBEGIN
+    ScriptManager(::Dimension&, ::Scripting::WeakLifetimeScope);
+    // NOLINTEND
+
+public:
+    // prevent constructor by default
+    // NOLINTBEGIN
+    ScriptManager();
     // NOLINTEND
 
 public:

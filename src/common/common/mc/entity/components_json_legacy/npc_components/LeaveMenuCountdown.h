@@ -11,8 +11,8 @@ struct LeaveMenuCountdown {
 public:
     // member variables
     // NOLINTBEGIN
-    ::ll::TypedStorage<4, 4, int>              ticksRemaining;
-    ::ll::TypedStorage<8, 24, ::WeakEntityRef> npc;
+    int             ticksRemaining;
+    ::WeakEntityRef npc;
     // NOLINTEND
 };
 

@@ -3,20 +3,26 @@
 #include "mc/_HeaderOutputPredefine.h"
 
 // auto generated inclusion list
-#include "mc/deps/core/container/MovePriorityQueue.h"
+#if !defined(LL_PLAT_A)
 #include "mc/deps/core/threading/BackgroundTaskBase.h"
+#endif
 #include "mc/deps/core/threading/BackgroundTaskQueue.h"
 #include "mc/deps/core/threading/ITaskExecutionContext.h"
 #include "mc/deps/core/threading/ResetEventObj.h"
-#include "mc/deps/core/threading/SPSCQueue.h"
 #include "mc/deps/profiler/ThreadFrameType.h"
 #include "mc/platform/threading/OSThreadPriority.h"
 
 // auto generated forward declare list
 // clang-format off
+#if defined(LL_PLAT_A)
 class BackgroundTaskBase;
+#endif
 class WorkerPool;
 struct RunTaskOptions;
+#if !defined(LL_PLAT_A)
+template <typename T0, typename T1> class MovePriorityQueue;
+template <typename T0, uint64 T1> class SPSCQueue;
+#endif
 // clang-format on
 
 class BackgroundWorker : public ::ITaskExecutionContext {
@@ -34,42 +40,38 @@ public:
         Running      = 2,
     };
 
+#if !defined(LL_PLAT_A)
     using SortingJobQueue =
         ::MovePriorityQueue<::std::shared_ptr<::BackgroundTaskBase>, ::BackgroundTaskBase::PriorityComparer>;
 
     using TaskPipe = ::SPSCQueue<::std::shared_ptr<::BackgroundTaskBase>, 512>;
+#endif
 
 public:
     // member variables
     // NOLINTBEGIN
-    ::ll::TypedStorage<1, 1, bool const>                               mAsync;
-    ::ll::TypedStorage<4, 4, ::Bedrock::Threading::OSThreadPriority>   mPriority;
-    ::ll::TypedStorage<8, 16, ::std::optional<uint64>>                 mCoreAffinity;
-    ::ll::TypedStorage<4, 8, ::std::optional<int>>                     mIdealCore;
-    ::ll::TypedStorage<8, 32, ::std::string>                           mName;
-    ::ll::TypedStorage<1, 1, ::Core::Profile::ThreadFrameType>         mFrameType;
-    ::ll::TypedStorage<8, 16, ::std::thread>                           mThread;
-    ::ll::TypedStorage<4, 4, ::std::thread::id>                        mWorkerThreadID;
-    ::ll::TypedStorage<4, 4, ::std::atomic<::BackgroundWorker::State>> mState;
-    ::ll::TypedStorage<8, 160, ::ResetEventObj>                        mResetEvent;
-    ::ll::TypedStorage<1, 1, ::std::atomic<bool>>                      mIdle;
-    ::ll::TypedStorage<8, 8, ::std::chrono::steady_clock::time_point>  mIdleSinceTime;
-    ::ll::TypedStorage<8, 16, ::std::shared_ptr<::BackgroundTaskBase>> mCurrentTask;
-    ::ll::TypedStorage<8, 8, ::WorkerPool&>                            mWorkerPool;
-    ::ll::TypedStorage<8, 8, ::std::chrono::nanoseconds>               mMaxSpinlockDuration;
-    ::ll::TypedStorage<8, 360, ::BackgroundTaskQueue>                  mTaskQueue;
+    bool const                             mAsync;
+    ::Bedrock::Threading::OSThreadPriority mPriority;
+    ::std::optional<uint64>                mCoreAffinity;
+    ::std::optional<int>                   mIdealCore;
+    ::std::string                          mName;
+    ::Core::Profile::ThreadFrameType       mFrameType;
+    ::std::thread                          mThread;
+    LL_PLATVAL_CA(::std::thread::id, ::std::__thread_id) mWorkerThreadID;
+    ::std::atomic<::BackgroundWorker::State> mState;
+    ::ResetEventObj                          mResetEvent;
+    ::std::atomic<bool>                      mIdle;
+    ::std::chrono::steady_clock::time_point  mIdleSinceTime;
+    ::std::shared_ptr<::BackgroundTaskBase>  mCurrentTask;
+    ::WorkerPool&                            mWorkerPool;
+    ::std::chrono::nanoseconds               mMaxSpinlockDuration;
+    ::BackgroundTaskQueue                    mTaskQueue;
     // NOLINTEND
-
-public:
-    // prevent constructor by default
-    BackgroundWorker& operator=(BackgroundWorker const&);
-    BackgroundWorker(BackgroundWorker const&);
-    BackgroundWorker();
 
 public:
     // virtual functions
     // NOLINTBEGIN
-    virtual ~BackgroundWorker() /*override*/ = default;
+    virtual ~BackgroundWorker() /*override*/;
 
     virtual bool isAsync() const /*override*/;
 
@@ -79,6 +81,19 @@ public:
 public:
     // member functions
     // NOLINTBEGIN
+#if !defined(LL_PLAT_A)
+    MCNAPI BackgroundWorker(
+        ::std::string_view                            name,
+        ::Core::Profile::ThreadFrameType              frameType,
+        bool                                          async,
+        ::Bedrock::Threading::OSThreadPriority const& priority,
+        ::std::optional<uint64>                       coreAffinity,
+        ::std::optional<int>                          idealCore,
+        ::WorkerPool&                                 workerPool
+    );
+#endif
+
+#if defined(LL_PLAT_A)
     MCNAPI BackgroundWorker(
         ::std::string_view                            name,
         ::Core::Profile::ThreadFrameType              frameType,
@@ -88,20 +103,82 @@ public:
         ::std::optional<int> const                    idealCore,
         ::WorkerPool&                                 workerPool
     );
+#endif
 
     MCNAPI bool _processNextTask(::RunTaskOptions const& options);
+
+#if defined(LL_PLAT_A)
+    MCNAPI ::BackgroundWorker::RunOneResult _runOneTask(::RunTaskOptions const& options);
+
+    MCNAPI uint64 getApproximateTaskCount() const;
+
+    MCNAPI ::RunTaskOptions getRunOptions();
+
+    MCNAPI ::std::__thread_id getThreadId() const;
+
+    MCNAPI bool isIdle() const;
+
+    MCNAPI bool processTaskSync(::RunTaskOptions const& options);
+#endif
 
     MCNAPI void queue(::std::shared_ptr<::BackgroundTaskBase> task);
 
     MCNAPI void requestStop(bool wait);
 
     MCNAPI void start();
+
+#if defined(LL_PLAT_A)
+    MCNAPI void wake();
+#endif
+    // NOLINTEND
+
+public:
+    // special member functions without symbols
+    // NOLINTBEGIN
+    BackgroundWorker(::BackgroundWorker const&) = default;
+
+    ::BackgroundWorker& operator=(::BackgroundWorker const&) = default;
+    // NOLINTEND
+
+public:
+    // prevent constructor by default
+    // NOLINTBEGIN
+    BackgroundWorker();
+    // NOLINTEND
+
+public:
+    // static functions
+    // NOLINTBEGIN
+#if defined(LL_PLAT_A)
+    MCNAPI static ::BackgroundWorker* getLocal();
+#endif
+    // NOLINTEND
+
+public:
+    // static variables
+    // NOLINTBEGIN
+#if !defined(LL_PLAT_A)
+    MCNAPI static ::BackgroundWorker*& gLocalWorkerMappingSingleton();
+#endif
     // NOLINTEND
 
 public:
     // constructor thunks
     // NOLINTBEGIN
-    MCNAPI void* $ctor(
+#if !defined(LL_PLAT_A)
+    MCNAPI void* $constructor(
+        ::std::string_view                            name,
+        ::Core::Profile::ThreadFrameType              frameType,
+        bool                                          async,
+        ::Bedrock::Threading::OSThreadPriority const& priority,
+        ::std::optional<uint64>                       coreAffinity,
+        ::std::optional<int>                          idealCore,
+        ::WorkerPool&                                 workerPool
+    );
+#endif
+
+#if defined(LL_PLAT_A)
+    MCNAPI void* $constructor(
         ::std::string_view                            name,
         ::Core::Profile::ThreadFrameType              frameType,
         bool                                          async,
@@ -110,6 +187,15 @@ public:
         ::std::optional<int> const                    idealCore,
         ::WorkerPool&                                 workerPool
     );
+#endif
+    // NOLINTEND
+
+public:
+    // destructor thunk
+    // NOLINTBEGIN
+#if defined(LL_PLAT_A)
+    MCNAPI void $destructor();
+#endif
     // NOLINTEND
 
 public:
@@ -118,7 +204,13 @@ public:
     MCNAPI bool $isAsync() const;
 
     MCNAPI bool $canTaskRunAgain() const;
+    // NOLINTEND
 
-
+public:
+    // vftables
+    // NOLINTBEGIN
+#if defined(LL_PLAT_A)
+    MCNAPI static void** $vftable();
+#endif
     // NOLINTEND
 };

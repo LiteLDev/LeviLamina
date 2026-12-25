@@ -14,8 +14,8 @@ struct ClassroomSettingsScreenControllerCallbacks {
 public:
     // member variables
     // NOLINTBEGIN
-    ::ll::TypedStorage<8, 64, ::std::function<::LevelData&()>>         mGetLevelData;
-    ::ll::TypedStorage<8, 64, ::std::function<::SettingsScreenMode()>> mGetSettingsMode;
+    ::std::function<::LevelData&()>         mGetLevelData;
+    ::std::function<::SettingsScreenMode()> mGetSettingsMode;
     // NOLINTEND
 
 public:
@@ -27,6 +27,6 @@ public:
 public:
     // destructor thunk
     // NOLINTBEGIN
-    MCNAPI void $dtor();
+    MCNAPI void $destructor();
     // NOLINTEND
 };

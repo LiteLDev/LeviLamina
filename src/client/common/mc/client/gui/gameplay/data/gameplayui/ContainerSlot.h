@@ -11,8 +11,8 @@ struct ContainerSlot {
 public:
     // member variables
     // NOLINTBEGIN
-    ::ll::TypedStorage<1, 1, ::ContainerEnumName> container;
-    ::ll::TypedStorage<4, 4, int>                 slot;
+    ::ContainerEnumName container;
+    int                 slot;
     // NOLINTEND
 };
 

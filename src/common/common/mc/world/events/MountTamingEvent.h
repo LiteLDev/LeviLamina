@@ -9,7 +9,19 @@ struct MountTamingEvent {
 public:
     // member variables
     // NOLINTBEGIN
-    ::ll::TypedStorage<8, 24, ::WeakEntityRef> mPassenger;
-    ::ll::TypedStorage<8, 24, ::WeakEntityRef> mMount;
+    ::WeakEntityRef mPassenger;
+    ::WeakEntityRef mMount;
+    // NOLINTEND
+
+public:
+    // member functions
+    // NOLINTBEGIN
+    MCNAPI ~MountTamingEvent();
+    // NOLINTEND
+
+public:
+    // destructor thunk
+    // NOLINTBEGIN
+    MCNAPI void $destructor();
     // NOLINTEND
 };

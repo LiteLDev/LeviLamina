@@ -16,16 +16,18 @@ struct ItemDescriptor {
 public:
     // member variables
     // NOLINTBEGIN
-    ::ll::TypedStorage<8, 16, ::std::map<::std::string, ::std::string>> mMap;
-    ::ll::TypedStorage<2, 2, ::MolangVersion>                           mMolangVersion;
+    ::std::map<::std::string, ::std::string> mMap;
+    ::MolangVersion                          mMolangVersion;
     // NOLINTEND
 
 public:
     // member functions
     // NOLINTBEGIN
-    MCNAPI ::std::string const& getFullName() const;
+#if !defined(LL_PLAT_A)
+    MCAPI ~ItemDescriptor();
+#endif
 
-    MCNAPI ~ItemDescriptor();
+    MCNAPI ::std::string const& getFullName() const;
     // NOLINTEND
 
 public:
@@ -37,7 +39,9 @@ public:
 public:
     // destructor thunk
     // NOLINTBEGIN
-    MCNAPI void $dtor();
+#if !defined(LL_PLAT_A)
+    MCFOLD void $destructor();
+#endif
     // NOLINTEND
 };
 

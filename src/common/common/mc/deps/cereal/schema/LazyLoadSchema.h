@@ -52,14 +52,27 @@ public:
 public:
     // virtual function thunks
     // NOLINTBEGIN
+#if defined(LL_PLAT_A)
+    MCNAPI void $doLoad(
+        ::cereal::SchemaReader&              reader,
+        ::entt::meta_any&                    any,
+        ::entt::meta_any const&              udata,
+        ::cereal::internal::LoadState const& state
+    ) const;
+
+    MCNAPI void $doSave(
+        ::cereal::SchemaWriter&              writer,
+        ::entt::meta_any const&              any,
+        ::cereal::internal::SaveState const& state
+    ) const;
+#endif
+
     MCNAPI bool $doMap(::entt::meta_any& src, ::entt::meta_any& dst, ::cereal::MetaVisitor& visitor) const;
 
     MCNAPI ::cereal::SchemaDescription
     $makeDescription(::cereal::internal::ReflectionContext const& ctx, ::cereal::DescriptionConfig config) const;
 
     MCNAPI ::cereal::internal::VariantPriorityLevel $minVariantPriorityLevel(::entt::meta_ctx const& ctx) const;
-
-
     // NOLINTEND
 };
 

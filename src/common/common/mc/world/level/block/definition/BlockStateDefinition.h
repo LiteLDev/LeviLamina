@@ -14,44 +14,58 @@ struct BlockStateDefinition {
 public:
     // member variables
     // NOLINTBEGIN
-    ::ll::TypedStorage<8, 32, ::std::string>               mName;
-    ::ll::TypedStorage<1, 1, ::Tag::Type>                  mType;
-    ::ll::TypedStorage<8, 8, ::std::unique_ptr<::ListTag>> mEnumValues;
+    ::std::string                mName;
+    ::Tag::Type                  mType;
+    ::std::unique_ptr<::ListTag> mEnumValues;
     // NOLINTEND
 
-#ifdef LL_PLAT_S
-public:
-    // prevent constructor by default
-    BlockStateDefinition& operator=(BlockStateDefinition const&);
-    BlockStateDefinition();
-
-#else // LL_PLAT_C
-#endif
 public:
     // member functions
     // NOLINTBEGIN
-#ifdef LL_PLAT_S
+#if !defined(LL_PLAT_C)
     MCNAPI BlockStateDefinition(::BlockStateDefinition const& rhs);
 #endif
 
-#ifdef LL_PLAT_C
+    MCNAPI ~BlockStateDefinition();
+
+#if defined(LL_PLAT_C)
     MCNAPI void _copy(::BlockStateDefinition const& rhs);
 #endif
 
-    MCNAPI ~BlockStateDefinition();
+#if defined(LL_PLAT_A)
+    MCNAPI ::BlockStateDefinition& operator=(::BlockStateDefinition const& rhs);
+#endif
+    // NOLINTEND
+
+public:
+    // special member functions without symbols
+    // NOLINTBEGIN
+    BlockStateDefinition() = default;
+
+#if defined(LL_PLAT_C)
+    BlockStateDefinition(::BlockStateDefinition const& rhs) = default;
+#endif
+
+    BlockStateDefinition(::BlockStateDefinition&&) = default;
+
+#if !defined(LL_PLAT_A)
+    ::BlockStateDefinition& operator=(::BlockStateDefinition const& rhs) = default;
+#endif
+
+    ::BlockStateDefinition& operator=(::BlockStateDefinition&&) = default;
     // NOLINTEND
 
 public:
     // constructor thunks
     // NOLINTBEGIN
-#ifdef LL_PLAT_S
-    MCNAPI void* $ctor(::BlockStateDefinition const& rhs);
+#if !defined(LL_PLAT_C)
+    MCNAPI void* $constructor(::BlockStateDefinition const& rhs);
 #endif
     // NOLINTEND
 
 public:
     // destructor thunk
     // NOLINTBEGIN
-    MCNAPI void $dtor();
+    MCNAPI void $destructor();
     // NOLINTEND
 };

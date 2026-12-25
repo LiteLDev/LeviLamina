@@ -8,15 +8,18 @@ struct MutexShim {
 public:
     // member variables
     // NOLINTBEGIN
-    ::ll::UntypedStorage<8, 64> mUnk459236;
-    ::ll::UntypedStorage<8, 64> mUnk39b827;
+    ::ll::UntypedStorage<LL_PLATVAL_CA(8, 16), 64> mUnk544f4a;
+    ::ll::UntypedStorage<LL_PLATVAL_CA(8, 16), 64> mUnk5aa4ee;
     // NOLINTEND
 
 public:
     // prevent constructor by default
+    // NOLINTBEGIN
+#if !defined(LL_PLAT_A)
     MutexShim& operator=(MutexShim const&);
-    MutexShim(MutexShim const&);
     MutexShim();
+#endif
+    // NOLINTEND
 };
 
 } // namespace brstd::detail

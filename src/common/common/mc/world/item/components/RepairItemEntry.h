@@ -15,7 +15,38 @@ struct RepairItemEntry {
 public:
     // member variables
     // NOLINTBEGIN
-    ::ll::TypedStorage<8, 24, ::std::vector<::ItemDescriptor>> mItems;
-    ::ll::TypedStorage<8, 16, ::ExpressionNode>                mRepairAmount;
+    ::std::vector<::ItemDescriptor> mItems;
+    ::ExpressionNode                mRepairAmount;
+    // NOLINTEND
+
+public:
+    // member functions
+    // NOLINTBEGIN
+    MCNAPI ~RepairItemEntry();
+
+#if !defined(LL_PLAT_A)
+    MCNAPI ::RepairItemEntry& operator=(::RepairItemEntry&&);
+#endif
+    // NOLINTEND
+
+public:
+    // special member functions without symbols
+    // NOLINTBEGIN
+    RepairItemEntry() = default;
+    // NOLINTEND
+
+public:
+    // prevent constructor by default
+    // NOLINTBEGIN
+#if !defined(LL_PLAT_A)
+    RepairItemEntry& operator=(RepairItemEntry const&);
+    RepairItemEntry(RepairItemEntry const&);
+#endif
+    // NOLINTEND
+
+public:
+    // destructor thunk
+    // NOLINTBEGIN
+    MCNAPI void $destructor();
     // NOLINTEND
 };

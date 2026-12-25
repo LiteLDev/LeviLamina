@@ -4,7 +4,7 @@
 
 namespace webrtc {
 
-class Random {
+class Random : public ::ll::IndirectReturn<Random> {
 public:
     // member variables
     // NOLINTBEGIN
@@ -12,25 +12,39 @@ public:
     // NOLINTEND
 
 public:
-    // prevent constructor by default
-    Random& operator=(Random const&);
-    Random(Random const&);
-    Random();
-
-public:
     // member functions
     // NOLINTBEGIN
+    MCNAPI explicit Random(uint64 seed);
+
+#if defined(LL_PLAT_A)
+    MCNAPI double Exponential(double lambda);
+
+    MCNAPI double Gaussian(double mean, double standard_deviation);
+#endif
+
     MCNAPI int Rand(int low, int high);
 
-    MCNAPI uint Rand(uint low, uint high);
+#if defined(LL_PLAT_A)
+    MCNAPI uint Rand(uint t);
+#endif
 
-    MCNAPI explicit Random(uint64 seed);
+    MCNAPI uint Rand(uint low, uint high);
+    // NOLINTEND
+
+public:
+    // special member functions without symbols
+    // NOLINTBEGIN
+    Random() = default;
+
+    Random(::webrtc::Random const&) = default;
+
+    ::webrtc::Random& operator=(::webrtc::Random const&) = default;
     // NOLINTEND
 
 public:
     // constructor thunks
     // NOLINTBEGIN
-    MCNAPI void* $ctor(uint64 seed);
+    MCNAPI void* $constructor(uint64 seed);
     // NOLINTEND
 };
 

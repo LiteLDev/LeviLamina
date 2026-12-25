@@ -3,10 +3,7 @@
 #include "mc/_HeaderOutputPredefine.h"
 
 // auto generated inclusion list
-#include "mc/deps/script_core/lifetime_registry/scripting/StrongTypedObjectHandle.h"
 #include "mc/deps/script_core/lifetime_registry/scripting/WeakHandleFromThis.h"
-#include "mc/deps/script_core/runtime/scripting/Result.h"
-#include "mc/deps/script_core/script_engine/scripting/Promise.h"
 
 // auto generated forward declare list
 // clang-format off
@@ -30,30 +27,39 @@ namespace Scripting { class ScriptObjectFactory; }
 namespace Scripting { class WeakLifetimeScope; }
 namespace Scripting { struct ClassBinding; }
 namespace Scripting { struct EngineError; }
+namespace Scripting { template <typename T0, typename... T1> class Promise; }
+namespace Scripting { template <typename T0, typename... T1> class Result; }
+namespace Scripting { template <typename T0> class StrongTypedObjectHandle; }
 // clang-format on
 
 namespace ScriptModuleMinecraftServerUI {
 
 class ScriptMessageBox : public ::Scripting::WeakHandleFromThis<::ScriptModuleMinecraftServerUI::ScriptMessageBox> {
 public:
-    // member variables
-    // NOLINTBEGIN
-    ::ll::UntypedStorage<8, 8>   mUnkc31ed8;
-    ::ll::UntypedStorage<8, 32>  mUnk447b66;
-    ::ll::UntypedStorage<8, 216> mUnk852f39;
-    ::ll::UntypedStorage<8, 216> mUnkcd09d9;
-    ::ll::UntypedStorage<8, 48>  mUnkfe6b4b;
-    ::ll::UntypedStorage<8, 56>  mUnk57efdf;
-    ::ll::UntypedStorage<8, 632> mUnkd684d3;
-    ::ll::UntypedStorage<8, 632> mUnkb7893f;
-    ::ll::UntypedStorage<8, 632> mUnkd0d61e;
-    // NOLINTEND
+    // ScriptMessageBox inner types define
+    using ShowReturnType = ::Scripting::Result<
+        ::Scripting::Promise<
+            ::ScriptModuleMinecraftServerUI::ScriptMessageBoxResult,
+            ::ScriptModuleMinecraftServerUI::ScriptPlayerLeftError,
+            ::ScriptModuleMinecraftServerUI::ScriptInvalidFormError,
+            ::Scripting::EngineError>,
+        ::ScriptModuleMinecraft::ScriptInvalidActorError,
+        ::ScriptModuleMinecraftServerUI::ScriptFormVisibilityError,
+        ::Scripting::EngineError>;
 
 public:
-    // prevent constructor by default
-    ScriptMessageBox& operator=(ScriptMessageBox const&);
-    ScriptMessageBox(ScriptMessageBox const&);
-    ScriptMessageBox();
+    // member variables
+    // NOLINTBEGIN
+    ::ll::UntypedStorage<8, 8>                       mUnkad26a1;
+    ::ll::UntypedStorage<8, 32>                      mUnk2d3dd6;
+    ::ll::UntypedStorage<8, LL_PLATVAL_CA(216, 192)> mUnk7a316e;
+    ::ll::UntypedStorage<8, LL_PLATVAL_CA(216, 192)> mUnk314752;
+    ::ll::UntypedStorage<8, 48>                      mUnk80d253;
+    ::ll::UntypedStorage<8, 56>                      mUnk3ea6e9;
+    ::ll::UntypedStorage<8, LL_PLATVAL_CA(632, 584)> mUnk952b87;
+    ::ll::UntypedStorage<8, LL_PLATVAL_CA(632, 584)> mUnke07394;
+    ::ll::UntypedStorage<8, LL_PLATVAL_CA(632, 584)> mUnk5325b9;
+    // NOLINTEND
 
 public:
     // member functions
@@ -70,6 +76,10 @@ public:
         ::std::optional<::ScriptModuleMinecraftServerUI::ScriptMessageBoxOptions> options,
         ::Scripting::WeakLifetimeScope                                            scope
     );
+
+    MCNAPI ScriptMessageBox(::ScriptModuleMinecraftServerUI::ScriptMessageBox&&);
+
+    MCNAPI ~ScriptMessageBox();
 
     MCNAPI ::Scripting::Result<
         ::Scripting::StrongTypedObjectHandle<::ScriptModuleMinecraftServerUI::ScriptMessageBox>,
@@ -151,6 +161,9 @@ public:
         ::std::optional<::ScriptModuleMinecraftServerUI::ScriptMessageBoxButtonOptions> options
     );
 
+    MCNAPI ::ScriptModuleMinecraftServerUI::ScriptMessageBox&
+    operator=(::ScriptModuleMinecraftServerUI::ScriptMessageBox&&);
+
     MCNAPI ::Scripting::Result<
         ::Scripting::Promise<
             ::ScriptModuleMinecraftServerUI::ScriptMessageBoxResult,
@@ -168,6 +181,14 @@ public:
     // NOLINTEND
 
 public:
+    // prevent constructor by default
+    // NOLINTBEGIN
+    ScriptMessageBox& operator=(ScriptMessageBox const&);
+    ScriptMessageBox();
+    ScriptMessageBox(ScriptMessageBox const&);
+    // NOLINTEND
+
+public:
     // static functions
     // NOLINTBEGIN
     MCNAPI static ::Scripting::ClassBinding bind(::IGameplayUserManagerConnector& userManagerConnector);
@@ -176,13 +197,17 @@ public:
 public:
     // static variables
     // NOLINTBEGIN
+#if defined(LL_PLAT_A)
+    MCNAPI static ::std::add_lvalue_reference_t<char const[10]> DEFAULT_STYLE_ID();
+#endif
+
     MCNAPI static char const* const& FORM_ID();
     // NOLINTEND
 
 public:
     // constructor thunks
     // NOLINTBEGIN
-    MCNAPI void* $ctor(
+    MCNAPI void* $constructor(
         ::IGameplayUserManagerConnector&                                            userManagerConnector,
         ::Scripting::StrongTypedObjectHandle<::ScriptModuleMinecraft::ScriptPlayer> scriptPlayer,
         ::ServerPlayer&                                                             serverPlayer,
@@ -194,6 +219,14 @@ public:
         ::std::optional<::ScriptModuleMinecraftServerUI::ScriptMessageBoxOptions> options,
         ::Scripting::WeakLifetimeScope                                            scope
     );
+
+    MCNAPI void* $constructor(::ScriptModuleMinecraftServerUI::ScriptMessageBox&&);
+    // NOLINTEND
+
+public:
+    // destructor thunk
+    // NOLINTBEGIN
+    MCNAPI void $destructor();
     // NOLINTEND
 };
 

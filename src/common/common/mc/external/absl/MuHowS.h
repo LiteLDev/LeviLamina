@@ -17,9 +17,12 @@ public:
 
 public:
     // prevent constructor by default
+    // NOLINTBEGIN
+#if !defined(LL_PLAT_A)
     MuHowS& operator=(MuHowS const&);
-    MuHowS(MuHowS const&);
     MuHowS();
+#endif
+    // NOLINTEND
 };
 
 } // namespace absl

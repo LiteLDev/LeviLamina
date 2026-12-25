@@ -16,26 +16,26 @@ struct MobDescriptor {
 public:
     // member variables
     // NOLINTBEGIN
-    ::ll::TypedStorage<8, 232, ::SharedTypes::v1_21_20::FilterGroupData> mTargetFilter;
-    ::ll::TypedStorage<4, 4, float>                                      mMaxDistance;
-    ::ll::TypedStorage<4, 4, float>                                      mMaxHeight;
-    ::ll::TypedStorage<4, 4, float>                                      mMaxFlee;
-    ::ll::TypedStorage<4, 4, float>                                      mWalkSpeedModifier;
-    ::ll::TypedStorage<4, 4, float>                                      mSprintSpeedModifier;
-    ::ll::TypedStorage<1, 1, bool>                                       mCheckIfOutnumbered;
-    ::ll::TypedStorage<1, 1, bool>                                       mReevaluateDescription;
-    ::ll::TypedStorage<4, 4, int>                                        mPriority;
-    ::ll::TypedStorage<4, 4, int>                                        mCooldownInSeconds;
-    ::ll::TypedStorage<1, 2, ::std::optional<bool>>                      mMustSee;
-    ::ll::TypedStorage<4, 4, int>                                        mMustSeeForgetSeconds;
+    ::SharedTypes::v1_21_20::FilterGroupData mTargetFilter;
+    float                                    mMaxDistance;
+    float                                    mMaxHeight;
+    float                                    mMaxFlee;
+    float                                    mWalkSpeedModifier;
+    float                                    mSprintSpeedModifier;
+    bool                                     mCheckIfOutnumbered;
+    bool                                     mReevaluateDescription;
+    int                                      mPriority;
+    int                                      mCooldownInSeconds;
+    ::std::optional<bool>                    mMustSee;
+    int                                      mMustSeeForgetSeconds;
     // NOLINTEND
 
 public:
     // member functions
     // NOLINTBEGIN
-    MCNAPI bool operator==(::SharedTypes::v1_21_120::MobDescriptor const&) const;
-
     MCNAPI ~MobDescriptor();
+
+    MCNAPI bool operator==(::SharedTypes::v1_21_120::MobDescriptor const&) const;
     // NOLINTEND
 
 public:
@@ -47,7 +47,7 @@ public:
 public:
     // destructor thunk
     // NOLINTBEGIN
-    MCNAPI void $dtor();
+    MCNAPI void $destructor();
     // NOLINTEND
 };
 

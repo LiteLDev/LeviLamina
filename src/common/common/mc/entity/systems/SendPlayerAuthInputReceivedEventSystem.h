@@ -7,6 +7,9 @@
 class ActorOwnerComponent;
 class StrictEntityContext;
 struct PlayerComponent;
+#if defined(LL_PLAT_A)
+struct TickingSystemWithInfo;
+#endif
 // clang-format on
 
 class SendPlayerAuthInputReceivedEventSystem {
@@ -18,5 +21,9 @@ public:
         ::PlayerComponent const& playerComponent,
         ::ActorOwnerComponent&   actorOwnerComponent
     );
+
+#if defined(LL_PLAT_A)
+    MCNAPI static ::TickingSystemWithInfo create();
+#endif
     // NOLINTEND
 };

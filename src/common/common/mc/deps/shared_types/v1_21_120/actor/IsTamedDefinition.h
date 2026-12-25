@@ -7,13 +7,16 @@
 
 namespace SharedTypes::v1_21_120 {
 
-struct IsTamedDefinition : public ::SharedTypes::ActorFlagDefinition<::SharedTypes::v1_21_120::IsTamedDefinition, 28> {
+struct IsTamedDefinition
+: public ::SharedTypes::ActorFlagDefinition<::SharedTypes::v1_21_120::IsTamedDefinition, (::ActorFlags)28> {
 public:
     // static variables
     // NOLINTBEGIN
-    MCNAPI static ::std::string_view const& NAME();
+#if !defined(LL_PLAT_A)
+    MCAPI static ::std::string_view const& NAME();
 
     MCNAPI static ::std::string_view const& TITLE();
+#endif
     // NOLINTEND
 };
 

@@ -3,6 +3,7 @@
 #include "mc/_HeaderOutputPredefine.h"
 
 // auto generated inclusion list
+#include "mc/external/dcsctp/HandoverUnreadinessReason.h"
 #include "mc/external/webrtc/StrongAlias.h"
 
 // auto generated forward declare list
@@ -12,6 +13,14 @@ namespace dcsctp { class HandoverReadinessStatusTag; }
 
 namespace dcsctp {
 
-class HandoverReadinessStatus : public ::webrtc::StrongAlias<::dcsctp::HandoverReadinessStatusTag, uint> {};
+class HandoverReadinessStatus : public ::webrtc::StrongAlias<::dcsctp::HandoverReadinessStatusTag, uint> {
+public:
+    // special member functions without symbols
+    // NOLINTBEGIN
+    HandoverReadinessStatus() = default;
+
+    explicit HandoverReadinessStatus(::dcsctp::HandoverUnreadinessReason);
+    // NOLINTEND
+};
 
 } // namespace dcsctp

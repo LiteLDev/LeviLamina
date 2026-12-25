@@ -9,6 +9,9 @@
 // clang-format off
 class BlockPos;
 class IRandom;
+#if defined(LL_PLAT_A)
+class SimpleRandom;
+#endif
 // clang-format on
 
 class SimplePositionalRandomFactory : public ::IPositionalRandomFactory {
@@ -19,17 +22,47 @@ public:
     // NOLINTEND
 
 public:
-    // prevent constructor by default
-    SimplePositionalRandomFactory& operator=(SimplePositionalRandomFactory const&);
-    SimplePositionalRandomFactory(SimplePositionalRandomFactory const&);
-    SimplePositionalRandomFactory();
-
-public:
     // virtual functions
     // NOLINTBEGIN
     virtual ::std::unique_ptr<::IRandom> forBlockPos(::BlockPos const& blockPos) const /*override*/;
 
     virtual ::std::unique_ptr<::IRandom> forString(::std::string const& string) const /*override*/;
+
+    virtual ~SimplePositionalRandomFactory() /*override*/ = default;
+    // NOLINTEND
+
+public:
+    // member functions
+    // NOLINTBEGIN
+#if defined(LL_PLAT_A)
+    MCNAPI explicit SimplePositionalRandomFactory(int64 seed);
+
+    MCNAPI ::SimpleRandom forBlockPosImpl(::BlockPos const& blockPos) const;
+#endif
+    // NOLINTEND
+
+public:
+    // special member functions without symbols
+    // NOLINTBEGIN
+#if !defined(LL_PLAT_A)
+    explicit SimplePositionalRandomFactory(int64 seed);
+#endif
+    // NOLINTEND
+
+public:
+    // prevent constructor by default
+    // NOLINTBEGIN
+    SimplePositionalRandomFactory& operator=(SimplePositionalRandomFactory const&);
+    SimplePositionalRandomFactory();
+    SimplePositionalRandomFactory(SimplePositionalRandomFactory const&);
+    // NOLINTEND
+
+public:
+    // constructor thunks
+    // NOLINTBEGIN
+#if defined(LL_PLAT_A)
+    MCNAPI void* $constructor(int64 seed);
+#endif
     // NOLINTEND
 
 public:
@@ -38,8 +71,6 @@ public:
     MCNAPI ::std::unique_ptr<::IRandom> $forBlockPos(::BlockPos const& blockPos) const;
 
     MCNAPI ::std::unique_ptr<::IRandom> $forString(::std::string const& string) const;
-
-
     // NOLINTEND
 
 public:

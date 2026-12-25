@@ -23,57 +23,113 @@ public:
         public:
             // member variables
             // NOLINTBEGIN
-            ::ll::UntypedStorage<8, 16> mUnk5c0d4b;
-            ::ll::UntypedStorage<8, 16> mUnk2afd7a;
+            ::ll::UntypedStorage<8, 16> mUnkb4c64f;
+            ::ll::UntypedStorage<8, 16> mUnk77eb21;
+            // NOLINTEND
+
+        public:
+            // member functions
+            // NOLINTBEGIN
+            MCNAPI ~ResolvedComponent();
             // NOLINTEND
 
         public:
             // prevent constructor by default
+            // NOLINTBEGIN
             ResolvedComponent& operator=(ResolvedComponent const&);
-            ResolvedComponent(ResolvedComponent const&);
             ResolvedComponent();
+            ResolvedComponent(ResolvedComponent const&);
+            // NOLINTEND
+
+        public:
+            // destructor thunk
+            // NOLINTBEGIN
+            MCNAPI void $destructor();
+            // NOLINTEND
         };
 
         struct ResolvedEnvironmentAttribute {
         public:
             // member variables
             // NOLINTBEGIN
-            ::ll::UntypedStorage<8, 32> mUnk566e95;
-            ::ll::UntypedStorage<8, 16> mUnkae4184;
-            ::ll::UntypedStorage<8, 64> mUnk8ac22e;
+            ::ll::UntypedStorage<8, LL_PLATVAL_SC(24, 32)> mUnk386843;
+            ::ll::UntypedStorage<8, 16>                    mUnkbd6adc;
+            ::ll::UntypedStorage<8, 64>                    mUnk6ec66b;
+            // NOLINTEND
+
+        public:
+            // member functions
+            // NOLINTBEGIN
+            MCNAPI ~ResolvedEnvironmentAttribute();
             // NOLINTEND
 
         public:
             // prevent constructor by default
+            // NOLINTBEGIN
             ResolvedEnvironmentAttribute& operator=(ResolvedEnvironmentAttribute const&);
-            ResolvedEnvironmentAttribute(ResolvedEnvironmentAttribute const&);
             ResolvedEnvironmentAttribute();
+            ResolvedEnvironmentAttribute(ResolvedEnvironmentAttribute const&);
+            // NOLINTEND
+
+        public:
+            // destructor thunk
+            // NOLINTBEGIN
+            MCNAPI void $destructor();
+            // NOLINTEND
         };
 
     public:
         // member variables
         // NOLINTBEGIN
-        ::ll::UntypedStorage<8, 24> mUnkfe04c5;
-        ::ll::UntypedStorage<8, 24> mUnk4a3f30;
+        ::ll::UntypedStorage<8, 24> mUnke0cb1b;
+        ::ll::UntypedStorage<8, 24> mUnk32c9ff;
+        // NOLINTEND
+
+    public:
+        // member functions
+        // NOLINTBEGIN
+        MCNAPI ~ResolvedClientBiomeData();
         // NOLINTEND
 
     public:
         // prevent constructor by default
+        // NOLINTBEGIN
         ResolvedClientBiomeData& operator=(ResolvedClientBiomeData const&);
-        ResolvedClientBiomeData(ResolvedClientBiomeData const&);
         ResolvedClientBiomeData();
+        ResolvedClientBiomeData(ResolvedClientBiomeData const&);
+        // NOLINTEND
+
+    public:
+        // destructor thunk
+        // NOLINTBEGIN
+        MCNAPI void $destructor();
+        // NOLINTEND
     };
 
 public:
     // member variables
     // NOLINTBEGIN
-    ::ll::UntypedStorage<8, 16> mUnkfbd184;
-    ::ll::UntypedStorage<8, 16> mUnkadf5b0;
+    ::ll::UntypedStorage<8, LL_PLATVAL_SC(24, 16)> mUnkae8ccc;
+    ::ll::UntypedStorage<8, LL_PLATVAL_SC(24, 16)> mUnkb5a74f;
+    // NOLINTEND
+
+public:
+    // member functions
+    // NOLINTBEGIN
+    MCNAPI ~ClientBiomeJsonDocumentGlue();
     // NOLINTEND
 
 public:
     // prevent constructor by default
+    // NOLINTBEGIN
     ClientBiomeJsonDocumentGlue& operator=(ClientBiomeJsonDocumentGlue const&);
-    ClientBiomeJsonDocumentGlue(ClientBiomeJsonDocumentGlue const&);
     ClientBiomeJsonDocumentGlue();
+    ClientBiomeJsonDocumentGlue(ClientBiomeJsonDocumentGlue const&);
+    // NOLINTEND
+
+public:
+    // destructor thunk
+    // NOLINTBEGIN
+    MCNAPI void $destructor();
+    // NOLINTEND
 };

@@ -18,22 +18,42 @@ class MobEffectComponent {
 public:
     // member variables
     // NOLINTBEGIN
-    ::ll::TypedStorage<4, 4, float>                            mEffectRange;
-    ::ll::TypedStorage<4, 4, int>                              mEffectId;
-    ::ll::TypedStorage<4, 4, ::EffectDuration>                 mEffectTime;
-    ::ll::TypedStorage<2, 2, ushort>                           mCooldownTicks;
-    ::ll::TypedStorage<8, 64, ::ActorFilterGroup>              mEntityFilter;
-    ::ll::TypedStorage<1, 1, bool>                             mIsAmbient;
-    ::ll::TypedStorage<8, 24, ::std::optional<::ExpiringTick>> mCooldown;
+    float                           mEffectRange;
+    int                             mEffectId;
+    ::EffectDuration                mEffectTime;
+    ushort                          mCooldownTicks;
+    ::ActorFilterGroup              mEntityFilter;
+    bool                            mIsAmbient;
+    ::std::optional<::ExpiringTick> mCooldown;
     // NOLINTEND
 
 public:
     // member functions
     // NOLINTBEGIN
+#if defined(LL_PLAT_A)
+    MCNAPI MobEffectComponent();
+#endif
+
     MCNAPI void addAdditionalSaveData(::CompoundTag& tag, ::Actor const& owner) const;
 
     MCNAPI void readAdditionalSaveData(::Actor& owner, ::CompoundTag const& tag, ::DataLoadHelper&);
 
-    MCAPI void tick(::Actor& owner);
+    LL_PLATVAL_CA(MCAPI, MCNAPI) void tick(::Actor& owner);
+    // NOLINTEND
+
+public:
+    // special member functions without symbols
+    // NOLINTBEGIN
+#if !defined(LL_PLAT_A)
+    MobEffectComponent() = default;
+#endif
+    // NOLINTEND
+
+public:
+    // constructor thunks
+    // NOLINTBEGIN
+#if defined(LL_PLAT_A)
+    MCNAPI void* $constructor();
+#endif
     // NOLINTEND
 };

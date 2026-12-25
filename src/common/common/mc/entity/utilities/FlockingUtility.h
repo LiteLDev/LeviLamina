@@ -9,6 +9,7 @@ class Vec3;
 // clang-format on
 
 namespace FlockingUtility {
+
 // functions
 // NOLINTBEGIN
 MCNAPI bool checkForSteeringCollision(::Actor& owner, ::Vec3 const& direction, float distance, ::Vec3& vecOut);

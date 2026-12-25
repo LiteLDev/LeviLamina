@@ -16,9 +16,9 @@ struct SwingSoundsItemComponent {
 public:
     // member variables
     // NOLINTBEGIN
-    ::ll::TypedStorage<4, 8, ::std::optional<::SharedTypes::Legacy::LevelSoundEvent>> mAttackMissSound;
-    ::ll::TypedStorage<4, 8, ::std::optional<::SharedTypes::Legacy::LevelSoundEvent>> mAttackHitSound;
-    ::ll::TypedStorage<4, 8, ::std::optional<::SharedTypes::Legacy::LevelSoundEvent>> mAttackCriticalHitSound;
+    ::std::optional<::SharedTypes::Legacy::LevelSoundEvent> mAttackMissSound;
+    ::std::optional<::SharedTypes::Legacy::LevelSoundEvent> mAttackHitSound;
+    ::std::optional<::SharedTypes::Legacy::LevelSoundEvent> mAttackCriticalHitSound;
     // NOLINTEND
 
 public:
@@ -30,7 +30,9 @@ public:
 public:
     // static variables
     // NOLINTBEGIN
-    MCNAPI static ::std::string_view const& NAME();
+#if !defined(LL_PLAT_A)
+    MCAPI static ::std::string_view const& NAME();
+#endif
     // NOLINTEND
 };
 

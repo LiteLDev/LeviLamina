@@ -19,25 +19,21 @@ class ServerFormScreenController : public ::MainMenuScreenController {
 public:
     // member variables
     // NOLINTBEGIN
-    ::ll::TypedStorage<8, 32, ::std::string>                                     mInitialForm;
-    ::ll::TypedStorage<4, 8, ::std::optional<uint>>                              mFormId;
-    ::ll::TypedStorage<1, 1, bool>                                               mIsServerTab;
-    ::ll::TypedStorage<4, 4, ::ui::DirtyFlag>                                    mDirty;
-    ::ll::TypedStorage<1, 1, bool>                                               mCreatedScreen;
-    ::ll::TypedStorage<1, 1, bool>                                               mSentResponse;
-    ::ll::TypedStorage<1, 1, bool>                                               mUnhideTab;
-    ::ll::TypedStorage<8, 8, ::DynamicFormScreenController*>                     mDynamicFormScreenController;
-    ::ll::TypedStorage<8, 16, ::std::shared_ptr<::ServerFormBindingInformation>> mBindingData;
+    ::std::string                                     mInitialForm;
+    ::std::optional<uint>                             mFormId;
+    bool                                              mIsServerTab;
+    ::ui::DirtyFlag                                   mDirty;
+    bool                                              mCreatedScreen;
+    bool                                              mSentResponse;
+    bool                                              mUnhideTab;
+    ::DynamicFormScreenController*                    mDynamicFormScreenController;
+    ::std::shared_ptr<::ServerFormBindingInformation> mBindingData;
     // NOLINTEND
-
-public:
-    // prevent constructor by default
-    ServerFormScreenController();
 
 public:
     // virtual functions
     // NOLINTBEGIN
-    virtual ~ServerFormScreenController() /*override*/ = default;
+    virtual ~ServerFormScreenController() /*override*/;
 
     virtual void onOpen() /*override*/;
 
@@ -63,15 +59,29 @@ public:
     // NOLINTEND
 
 public:
+    // prevent constructor by default
+    // NOLINTBEGIN
+    ServerFormScreenController();
+    // NOLINTEND
+
+public:
     // constructor thunks
     // NOLINTBEGIN
-    MCNAPI void* $ctor(
+    MCNAPI void* $constructor(
         ::std::shared_ptr<::MainMenuScreenModel> model,
         ::std::optional<uint>                    formId,
         ::std::string const&                     formData,
         bool                                     isServerTab,
         bool                                     unhideTab
     );
+    // NOLINTEND
+
+public:
+    // destructor thunk
+    // NOLINTBEGIN
+#if defined(LL_PLAT_A)
+    MCNAPI void $destructor();
+#endif
     // NOLINTEND
 
 public:
@@ -82,5 +92,15 @@ public:
     MCNAPI ::ui::DirtyFlag $handleGameEventNotification(::ui::GameEventNotification event);
 
     MCNAPI void $onTerminate();
+    // NOLINTEND
+
+public:
+    // vftables
+    // NOLINTBEGIN
+#if defined(LL_PLAT_A)
+    MCNAPI static void** $vftable();
+
+    MCNAPI static void** $vftableForEnableNonOwnerReferences();
+#endif
     // NOLINTEND
 };

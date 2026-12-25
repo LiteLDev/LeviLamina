@@ -6,11 +6,14 @@
 #include "mc/deps/core/string/HashedString.h"
 #include "mc/world/item/BlockItem.h"
 #include "mc/world/item/HandSlot.h"
+#include "mc/world/item/Item.h"
 
 // auto generated forward declare list
 // clang-format off
 class Actor;
+#if !defined(LL_PLAT_A)
 class Block;
+#endif
 class BlockPos;
 class InteractionResult;
 class ItemStack;
@@ -22,12 +25,8 @@ class SlabBlockItem : public ::BlockItem {
 public:
     // member variables
     // NOLINTBEGIN
-    ::ll::TypedStorage<8, 48, ::HashedString> mDoubleSlabId;
+    ::HashedString mDoubleSlabId;
     // NOLINTEND
-
-public:
-    // prevent constructor by default
-    SlabBlockItem();
 
 public:
     // virtual functions
@@ -44,6 +43,8 @@ public:
     virtual bool
     _calculatePlacePos(::ItemStackBase const& instance, ::Actor const& actor, uchar& face, ::BlockPos& pos) const
         /*override*/;
+
+    virtual ~SlabBlockItem() /*override*/ = default;
     // NOLINTEND
 
 public:
@@ -51,14 +52,37 @@ public:
     // NOLINTBEGIN
     MCNAPI SlabBlockItem(::std::string const& name, int id, ::HashedString const& doubleSlabId);
 
-    MCNAPI bool
-    _canConvertToDoubleBlock(::ItemStackBase const& instance, ::Actor const&, uchar& face, ::Block const& block) const;
+#if defined(LL_PLAT_A)
+    MCNAPI void setDoubleSlabId(::HashedString const& doubleSlabId);
+#endif
+    // NOLINTEND
+
+public:
+    // prevent constructor by default
+    // NOLINTBEGIN
+    SlabBlockItem();
+    // NOLINTEND
+
+public:
+    // static functions
+    // NOLINTBEGIN
+#if !defined(LL_PLAT_A)
+    MCNAPI static bool _canConvertToDoubleBlock(::ItemStackBase const& instance, uchar& face, ::Block const& block);
+#endif
     // NOLINTEND
 
 public:
     // constructor thunks
     // NOLINTBEGIN
-    MCNAPI void* $ctor(::std::string const& name, int id, ::HashedString const& doubleSlabId);
+    MCNAPI void* $constructor(::std::string const& name, int id, ::HashedString const& doubleSlabId);
+    // NOLINTEND
+
+public:
+    // destructor thunk
+    // NOLINTBEGIN
+#if defined(LL_PLAT_A)
+    MCNAPI void $destructor();
+#endif
     // NOLINTEND
 
 public:
@@ -75,8 +99,6 @@ public:
 
     MCNAPI bool
     $_calculatePlacePos(::ItemStackBase const& instance, ::Actor const& actor, uchar& face, ::BlockPos& pos) const;
-
-
     // NOLINTEND
 
 public:

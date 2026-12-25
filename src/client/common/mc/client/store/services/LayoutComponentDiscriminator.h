@@ -1,0 +1,57 @@
+#pragma once
+
+#include "mc/_HeaderOutputPredefine.h"
+
+namespace Bedrock::Services::store::model {
+
+enum class LayoutComponentDiscriminator : int {
+    LayoutComponent                     = 0,
+    PlatformCoinOfferComponent          = 1,
+    ImageMessageComponent               = 2,
+    ItemDescriptionComponent            = 3,
+    ButtonListComponent                 = 4,
+    SkinPackOfferInteractionComponent   = 5,
+    LessonInfoComponent                 = 6,
+    BundleContentPreviewComponent       = 7,
+    PersonaHeightComponent              = 8,
+    ExpandedSkinPackComponent           = 9,
+    TextComponent                       = 10,
+    ItemSummaryComponent                = 11,
+    PersonaSideSelection                = 12,
+    NavButtonListComponent              = 13,
+    BundleSummaryBannerComponent        = 14,
+    CreatorSummaryComponent             = 15,
+    TopBarMinecoinComponent             = 16,
+    CarouselComponent                   = 17,
+    SkinViewerComponent                 = 18,
+    HeaderComponent                     = 19,
+    PersonaDefaultButton                = 20,
+    TopBarInventoryComponent            = 21,
+    OpenExpandedAppearanceViewComponent = 22,
+    AppearanceInteractionComponent      = 23,
+    PromoBannerComponent                = 24,
+    SkinPackListComponent               = 25,
+    TopBarSearchComponent               = 26,
+    PanoramaComponent                   = 27,
+    PromoTimelineComponent              = 28,
+    PurchaseInfoComponent               = 29,
+    SearchBarComponent                  = 30,
+    DropdownOptionComponent             = 31,
+    TextureComponent                    = 32,
+    ColorPickerComponent                = 33,
+    DropdownComponent                   = 34,
+    RatingComponent                     = 35,
+    PersonaOfferInteractionComponent    = 36,
+    RedirectComponent                   = 37,
+    DisplayPreviewedPieceOfferComponent = 38,
+    NavBarComponent                     = 39,
+    ImageGalleryComponent               = 40,
+    OpenColorPickerComponent            = 41,
+    PersonaArmSizeComponent             = 42,
+    ItemListComponent                   = 43,
+    CharacterSelectorComponent          = 44,
+    PagedItemListComponent              = 45,
+    UriNavButtonComponent               = 46,
+};
+
+}

@@ -10,6 +10,7 @@ struct ClientAcceptanceThresholdsComponent;
 // clang-format on
 
 namespace ServerMovement {
+
 // functions
 // NOLINTBEGIN
 MCNAPI void notifyOfServerInitiatedMotion(::EntityContext& entity);

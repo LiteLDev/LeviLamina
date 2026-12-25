@@ -8,38 +8,46 @@ struct Placement {
 public:
     // member variables
     // NOLINTBEGIN
-    ::ll::TypedStorage<8, 32, ::std::string> mType;
-    ::ll::TypedStorage<8, 32, ::std::string> mHeightmap;
-    ::ll::TypedStorage<8, 32, ::std::string> mEntitySpawnPredicate;
-    ::ll::TypedStorage<8, 32, ::std::string> mObstructionPredicate;
+    ::std::string mType;
+    ::std::string mHeightmap;
+    ::std::string mEntitySpawnPredicate;
+    ::std::string mObstructionPredicate;
     // NOLINTEND
-
-public:
-    // prevent constructor by default
-    Placement();
 
 public:
     // member functions
     // NOLINTBEGIN
     MCNAPI Placement(::SharedTypes::v1_21_60::Spawn::Placement const&);
 
-    MCNAPI ::SharedTypes::v1_21_60::Spawn::Placement& operator=(::SharedTypes::v1_21_60::Spawn::Placement&&);
+#if !defined(LL_PLAT_A)
+    MCNAPI ~Placement();
 
     MCNAPI ::SharedTypes::v1_21_60::Spawn::Placement& operator=(::SharedTypes::v1_21_60::Spawn::Placement const&);
 
-    MCNAPI ~Placement();
+    MCNAPI ::SharedTypes::v1_21_60::Spawn::Placement& operator=(::SharedTypes::v1_21_60::Spawn::Placement&&);
+#endif
+    // NOLINTEND
+
+public:
+    // prevent constructor by default
+    // NOLINTBEGIN
+#if defined(LL_PLAT_A)
+    Placement& operator=(Placement const&);
+#endif
     // NOLINTEND
 
 public:
     // constructor thunks
     // NOLINTBEGIN
-    MCNAPI void* $ctor(::SharedTypes::v1_21_60::Spawn::Placement const&);
+    MCNAPI void* $constructor(::SharedTypes::v1_21_60::Spawn::Placement const&);
     // NOLINTEND
 
 public:
     // destructor thunk
     // NOLINTBEGIN
-    MCNAPI void $dtor();
+#if !defined(LL_PLAT_A)
+    MCNAPI void $destructor();
+#endif
     // NOLINTEND
 };
 

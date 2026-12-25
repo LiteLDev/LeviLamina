@@ -14,13 +14,15 @@ namespace ScriptModuleMinecraftServerUI {
 
 class ScriptInvalidObservableError : public ::Scripting::BaseError {
 public:
-    // prevent constructor by default
-    ScriptInvalidObservableError();
-
-public:
     // member functions
     // NOLINTBEGIN
     MCNAPI explicit ScriptInvalidObservableError(::std::string fieldName);
+    // NOLINTEND
+
+public:
+    // prevent constructor by default
+    // NOLINTBEGIN
+    ScriptInvalidObservableError();
     // NOLINTEND
 
 public:
@@ -32,7 +34,7 @@ public:
 public:
     // constructor thunks
     // NOLINTBEGIN
-    MCNAPI void* $ctor(::std::string fieldName);
+    MCNAPI void* $constructor(::std::string fieldName);
     // NOLINTEND
 };
 

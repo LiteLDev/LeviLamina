@@ -55,90 +55,62 @@ struct ComponentItemComponentData {
 public:
     // member variables
     // NOLINTBEGIN
-    ::ll::TypedStorage<1, 2, ::std::optional<::SharedTypes::v1_20_50::AllowOffHandItemComponent>>
-        allowOffHandItemComponent;
-    ::ll::TypedStorage<4, 8, ::std::optional<::SharedTypes::v1_21_30::BundleInteractionItemComponent>>
-        bundleInteractionItemComponent;
-    ::ll::TypedStorage<1, 2, ::std::optional<::SharedTypes::v1_20_50::CanDestroyInCreativeItemComponent>>
-        canDestroyInCreativeItemComponent;
-    ::ll::TypedStorage<8, 48, ::std::optional<::SharedTypes::v1_20_50::CooldownItemComponent>> cooldownItemComponent;
-    ::ll::TypedStorage<1, 2, ::std::optional<::SharedTypes::v1_21_50::CompostableItemComponent>>
-        compostableItemComponent;
-    ::ll::TypedStorage<8, 40, ::std::optional<::SharedTypes::v1_21_60::CustomComponentsItemComponent>>
-        customComponentsItemComponent;
-    ::ll::TypedStorage<8, 32, ::std::optional<::SharedTypes::v1_21_10::DamageAbsorptionItemComponent>>
-        damageAbsorptionItemComponent;
-    ::ll::TypedStorage<2, 4, ::std::optional<::SharedTypes::v1_20_50::DamageItemComponent>>   damageItemComponent;
-    ::ll::TypedStorage<8, 136, ::std::optional<::SharedTypes::v1_20_50::DiggerItemComponent>> diggerItemComponent;
-    ::ll::TypedStorage<8, 40, ::std::optional<::SharedTypes::v1_20_50::DisplayNameItemComponent>>
-        displayNameItemComponent;
-    ::ll::TypedStorage<4, 16, ::std::optional<::SharedTypes::v1_20_50::DurabilityItemComponent>>
-        durabilityItemComponent;
-    ::ll::TypedStorage<8, 32, ::std::optional<::SharedTypes::v1_21_10::DurabilitySensorItemComponent>>
-        durabilitySensorItemComponent;
-    ::ll::TypedStorage<4, 20, ::std::optional<::SharedTypes::v1_21_30::DyeableItemComponent>> dyeableItemComponent;
-    ::ll::TypedStorage<8, 48, ::std::optional<::SharedTypes::v1_20_50::EnchantableItemComponent>>
-        enchantableItemComponent;
-    ::ll::TypedStorage<8, 88, ::std::optional<::SharedTypes::v1_20_50::EntityPlacerItemComponent>>
-                                                                                           entityPlacerItemComponent;
-    ::ll::TypedStorage<8, 48, ::std::optional<::SharedTypes::v1_20_50::FoodItemComponent>> foodItemComponent;
-    ::ll::TypedStorage<4, 8, ::std::optional<::SharedTypes::v1_20_50::FuelItemComponent>>  fuelItemComponent;
-    ::ll::TypedStorage<1, 2, ::std::optional<::SharedTypes::v1_20_50::GlintItemComponent>> glintItemComponent;
-    ::ll::TypedStorage<1, 2, ::std::optional<::SharedTypes::v1_20_50::HandEquippedItemComponent>>
-        handEquippedItemComponent;
-    ::ll::TypedStorage<8, 40, ::std::optional<::SharedTypes::v1_20_50::HoverTextColorItemComponent>>
-                                                                                           hoverTextColorItemComponent;
-    ::ll::TypedStorage<8, 72, ::std::optional<::SharedTypes::v1_20_60::IconItemComponent>> iconItemComponent;
-    ::ll::TypedStorage<8, 48, ::std::optional<::SharedTypes::v1_20_50::InteractButtonItemComponent>>
-        interactButtonItemComponent;
-    ::ll::TypedStorage<1, 2, ::std::optional<::SharedTypes::v1_20_50::LiquidClippedItemComponent>>
-        liquidClippedItemComponent;
-    ::ll::TypedStorage<2, 4, ::std::optional<::SharedTypes::v1_20_50::MaxStackSizeItemComponent>>
-                                                                                              maxStackSizeItemComponent;
-    ::ll::TypedStorage<8, 72, ::std::optional<::SharedTypes::v1_21_40::PlanterItemComponent>> planterItemComponent;
-    ::ll::TypedStorage<8, 48, ::std::optional<::SharedTypes::v1_20_50::ProjectileItemComponent>>
-                                                                                             projectileItemComponent;
-    ::ll::TypedStorage<8, 40, ::std::optional<::SharedTypes::v1_21_30::RarityItemComponent>> rarityItemComponent;
-    ::ll::TypedStorage<4, 16, ::std::optional<::SharedTypes::v1_20_50::RecordItemComponent>> recordItemComponent;
-    ::ll::TypedStorage<8, 32, ::std::optional<::SharedTypes::v1_20_50::RepairableItemComponent>>
-                                                                                              repairableItemComponent;
-    ::ll::TypedStorage<8, 40, ::std::optional<::SharedTypes::v1_20_50::ShooterItemComponent>> shooterItemComponent;
-    ::ll::TypedStorage<1, 2, ::std::optional<::SharedTypes::v1_20_50::ShouldDespawnItemComponent>>
-        shouldDespawnItemComponent;
-    ::ll::TypedStorage<1, 2, ::std::optional<::SharedTypes::v1_20_50::StackedByDataItemComponent>>
-        stackedByDataItemComponent;
-    ::ll::TypedStorage<8, 64, ::std::optional<::SharedTypes::v1_21_60::StorageItemComponent>> storageItemComponent;
-    ::ll::TypedStorage<4, 8, ::std::optional<::SharedTypes::v1_21_60::StorageWeightLimitItemComponent>>
-        storageWeightLimitItemComponent;
-    ::ll::TypedStorage<4, 8, ::std::optional<::SharedTypes::v1_21_60::StorageWeightModifierItemComponent>>
-        storageWeightModifierItemComponent;
-    ::ll::TypedStorage<8, 32, ::std::optional<::SharedTypes::v1_20_50::TagsItemComponent>>      tagsItemComponent;
-    ::ll::TypedStorage<4, 24, ::std::optional<::SharedTypes::v1_20_50::ThrowableItemComponent>> throwableItemComponent;
-    ::ll::TypedStorage<1, 2, ::std::optional<::SharedTypes::v1_20_50::UseAnimationItemComponent>>
-        useAnimationItemComponent;
-    ::ll::TypedStorage<4, 28, ::std::optional<::SharedTypes::v1_20_50::UseModifiersItemComponent>>
-        useModifiersItemComponent;
-    ::ll::TypedStorage<4, 12, ::std::optional<::SharedTypes::v1_20_50::WearableItemComponent>> wearableItemComponent;
+    ::std::optional<::SharedTypes::v1_20_50::AllowOffHandItemComponent>          allowOffHandItemComponent;
+    ::std::optional<::SharedTypes::v1_21_30::BundleInteractionItemComponent>     bundleInteractionItemComponent;
+    ::std::optional<::SharedTypes::v1_20_50::CanDestroyInCreativeItemComponent>  canDestroyInCreativeItemComponent;
+    ::std::optional<::SharedTypes::v1_20_50::CooldownItemComponent>              cooldownItemComponent;
+    ::std::optional<::SharedTypes::v1_21_50::CompostableItemComponent>           compostableItemComponent;
+    ::std::optional<::SharedTypes::v1_21_60::CustomComponentsItemComponent>      customComponentsItemComponent;
+    ::std::optional<::SharedTypes::v1_21_10::DamageAbsorptionItemComponent>      damageAbsorptionItemComponent;
+    ::std::optional<::SharedTypes::v1_20_50::DamageItemComponent>                damageItemComponent;
+    ::std::optional<::SharedTypes::v1_20_50::DiggerItemComponent>                diggerItemComponent;
+    ::std::optional<::SharedTypes::v1_20_50::DisplayNameItemComponent>           displayNameItemComponent;
+    ::std::optional<::SharedTypes::v1_20_50::DurabilityItemComponent>            durabilityItemComponent;
+    ::std::optional<::SharedTypes::v1_21_10::DurabilitySensorItemComponent>      durabilitySensorItemComponent;
+    ::std::optional<::SharedTypes::v1_21_30::DyeableItemComponent>               dyeableItemComponent;
+    ::std::optional<::SharedTypes::v1_20_50::EnchantableItemComponent>           enchantableItemComponent;
+    ::std::optional<::SharedTypes::v1_20_50::EntityPlacerItemComponent>          entityPlacerItemComponent;
+    ::std::optional<::SharedTypes::v1_20_50::FoodItemComponent>                  foodItemComponent;
+    ::std::optional<::SharedTypes::v1_20_50::FuelItemComponent>                  fuelItemComponent;
+    ::std::optional<::SharedTypes::v1_20_50::GlintItemComponent>                 glintItemComponent;
+    ::std::optional<::SharedTypes::v1_20_50::HandEquippedItemComponent>          handEquippedItemComponent;
+    ::std::optional<::SharedTypes::v1_20_50::HoverTextColorItemComponent>        hoverTextColorItemComponent;
+    ::std::optional<::SharedTypes::v1_20_60::IconItemComponent>                  iconItemComponent;
+    ::std::optional<::SharedTypes::v1_20_50::InteractButtonItemComponent>        interactButtonItemComponent;
+    ::std::optional<::SharedTypes::v1_20_50::LiquidClippedItemComponent>         liquidClippedItemComponent;
+    ::std::optional<::SharedTypes::v1_20_50::MaxStackSizeItemComponent>          maxStackSizeItemComponent;
+    ::std::optional<::SharedTypes::v1_21_40::PlanterItemComponent>               planterItemComponent;
+    ::std::optional<::SharedTypes::v1_20_50::ProjectileItemComponent>            projectileItemComponent;
+    ::std::optional<::SharedTypes::v1_21_30::RarityItemComponent>                rarityItemComponent;
+    ::std::optional<::SharedTypes::v1_20_50::RecordItemComponent>                recordItemComponent;
+    ::std::optional<::SharedTypes::v1_20_50::RepairableItemComponent>            repairableItemComponent;
+    ::std::optional<::SharedTypes::v1_20_50::ShooterItemComponent>               shooterItemComponent;
+    ::std::optional<::SharedTypes::v1_20_50::ShouldDespawnItemComponent>         shouldDespawnItemComponent;
+    ::std::optional<::SharedTypes::v1_20_50::StackedByDataItemComponent>         stackedByDataItemComponent;
+    ::std::optional<::SharedTypes::v1_21_60::StorageItemComponent>               storageItemComponent;
+    ::std::optional<::SharedTypes::v1_21_60::StorageWeightLimitItemComponent>    storageWeightLimitItemComponent;
+    ::std::optional<::SharedTypes::v1_21_60::StorageWeightModifierItemComponent> storageWeightModifierItemComponent;
+    ::std::optional<::SharedTypes::v1_20_50::TagsItemComponent>                  tagsItemComponent;
+    ::std::optional<::SharedTypes::v1_20_50::ThrowableItemComponent>             throwableItemComponent;
+    ::std::optional<::SharedTypes::v1_20_50::UseAnimationItemComponent>          useAnimationItemComponent;
+    ::std::optional<::SharedTypes::v1_20_50::UseModifiersItemComponent>          useModifiersItemComponent;
+    ::std::optional<::SharedTypes::v1_20_50::WearableItemComponent>              wearableItemComponent;
     // NOLINTEND
-
-public:
-    // prevent constructor by default
-    ComponentItemComponentData();
 
 public:
     // member functions
     // NOLINTBEGIN
     MCNAPI ComponentItemComponentData(::SharedTypes::v1_21_60::ComponentItemComponentData const&);
 
-    MCNAPI ::SharedTypes::v1_21_60::ComponentItemComponentData&
-    operator=(::SharedTypes::v1_21_60::ComponentItemComponentData&&);
+    MCNAPI ~ComponentItemComponentData();
 
     MCNAPI ::SharedTypes::v1_21_60::ComponentItemComponentData&
     operator=(::SharedTypes::v1_21_60::ComponentItemComponentData const&);
 
-    MCNAPI bool operator==(::SharedTypes::v1_21_60::ComponentItemComponentData const&) const;
+    MCNAPI ::SharedTypes::v1_21_60::ComponentItemComponentData&
+    operator=(::SharedTypes::v1_21_60::ComponentItemComponentData&&);
 
-    MCNAPI ~ComponentItemComponentData();
+    MCNAPI bool operator==(::SharedTypes::v1_21_60::ComponentItemComponentData const&) const;
     // NOLINTEND
 
 public:
@@ -150,13 +122,13 @@ public:
 public:
     // constructor thunks
     // NOLINTBEGIN
-    MCNAPI void* $ctor(::SharedTypes::v1_21_60::ComponentItemComponentData const&);
+    MCNAPI void* $constructor(::SharedTypes::v1_21_60::ComponentItemComponentData const&);
     // NOLINTEND
 
 public:
     // destructor thunk
     // NOLINTBEGIN
-    MCNAPI void $dtor();
+    MCNAPI void $destructor();
     // NOLINTEND
 };
 

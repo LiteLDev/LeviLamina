@@ -9,10 +9,42 @@ struct PlayerDestroyProgressCacheComponent {
 public:
     // member variables
     // NOLINTBEGIN
-    ::ll::TypedStorage<1, 2, ::std::optional<bool>>  mCurrentToolIsOptimalToolForMining;
-    ::ll::TypedStorage<4, 8, ::std::optional<float>> mCurrentToolBlockDestroySpeed;
-    ::ll::TypedStorage<8, 8, uint64>                 mLastBlockBeingDestroyed;
-    ::ll::TypedStorage<8, 16, ::ItemDescriptor>      mLastItemUsedToDestroy;
+    ::std::optional<bool>  mCurrentToolIsOptimalToolForMining;
+    ::std::optional<float> mCurrentToolBlockDestroySpeed;
+    uint64                 mLastBlockBeingDestroyed;
+    ::ItemDescriptor       mLastItemUsedToDestroy;
+    // NOLINTEND
+
+public:
+    // member functions
+    // NOLINTBEGIN
+#if defined(LL_PLAT_A)
+    MCNAPI explicit PlayerDestroyProgressCacheComponent(uint64 initBlock);
+
+    MCNAPI void reset();
+#endif
+    // NOLINTEND
+
+public:
+    // special member functions without symbols
+    // NOLINTBEGIN
+#if !defined(LL_PLAT_A)
+    explicit PlayerDestroyProgressCacheComponent(uint64 initBlock);
+#endif
+    // NOLINTEND
+
+public:
+    // prevent constructor by default
+    // NOLINTBEGIN
+    PlayerDestroyProgressCacheComponent();
+    // NOLINTEND
+
+public:
+    // constructor thunks
+    // NOLINTBEGIN
+#if defined(LL_PLAT_A)
+    MCNAPI void* $constructor(uint64 initBlock);
+#endif
     // NOLINTEND
 
 public:

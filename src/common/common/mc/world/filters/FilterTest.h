@@ -2,12 +2,18 @@
 
 #include "mc/_HeaderOutputPredefine.h"
 
+// auto generated inclusion list
+#if defined(LL_PLAT_A)
+#include "mc/deps/shared_types/legacy/FilterSubject.h"
+#include "mc/world/filters/FilterOperator.h"
+#endif
+
 // auto generated forward declare list
 // clang-format off
 class IWorldRegistriesProvider;
+namespace Json { class Value; }
 struct FilterContext;
 struct FilterInputs;
-namespace Json { class Value; }
 // clang-format on
 
 class FilterTest {
@@ -18,24 +24,20 @@ public:
     // clang-format on
 
     // FilterTest inner types define
+    using Ptr = ::std::shared_ptr<::FilterTest>;
+
     struct Definition {
     public:
         // member variables
         // NOLINTBEGIN
-        ::ll::UntypedStorage<8, 32> mUnk784197;
-        ::ll::UntypedStorage<8, 32> mUnkecefe1;
-        ::ll::UntypedStorage<8, 8>  mUnkedef7d;
-        ::ll::UntypedStorage<8, 8>  mUnke70633;
-        ::ll::UntypedStorage<8, 8>  mUnk411256;
-        ::ll::UntypedStorage<8, 8>  mUnkf594ea;
-        ::ll::UntypedStorage<8, 64> mUnka344a1;
+        ::ll::UntypedStorage<8, LL_PLATVAL_CA(32, 24)>                    mUnk2be184;
+        ::ll::UntypedStorage<8, LL_PLATVAL_CA(32, 24)>                    mUnkc488d7;
+        ::ll::UntypedStorage<8, 8>                                        mUnk3fec61;
+        ::ll::UntypedStorage<8, 8>                                        mUnkcf6df7;
+        ::ll::UntypedStorage<8, 8>                                        mUnk465d92;
+        ::ll::UntypedStorage<8, 8>                                        mUnk9c3a2a;
+        ::ll::UntypedStorage<LL_PLATVAL_CA(8, 16), LL_PLATVAL_CA(64, 48)> mUnke3f473;
         // NOLINTEND
-
-    public:
-        // prevent constructor by default
-        Definition& operator=(Definition const&);
-        Definition(Definition const&);
-        Definition();
 
     public:
         // member functions
@@ -44,30 +46,32 @@ public:
         // NOLINTEND
 
     public:
+        // prevent constructor by default
+        // NOLINTBEGIN
+        Definition& operator=(Definition const&);
+        Definition();
+        Definition(Definition const&);
+        // NOLINTEND
+
+    public:
         // destructor thunk
         // NOLINTBEGIN
-        MCNAPI void $dtor();
+        MCNAPI void $destructor();
         // NOLINTEND
     };
 
 public:
     // member variables
     // NOLINTBEGIN
-    ::ll::UntypedStorage<2, 2>  mUnk20eb73;
-    ::ll::UntypedStorage<2, 2>  mUnk995088;
-    ::ll::UntypedStorage<8, 40> mUnk4242cc;
+    ::ll::UntypedStorage<2, 2>                     mUnkcbe602;
+    ::ll::UntypedStorage<2, 2>                     mUnkb0149e;
+    ::ll::UntypedStorage<8, LL_PLATVAL_CA(40, 32)> mUnkfef7e1;
     // NOLINTEND
-
-public:
-    // prevent constructor by default
-    FilterTest& operator=(FilterTest const&);
-    FilterTest(FilterTest const&);
-    FilterTest();
 
 public:
     // virtual functions
     // NOLINTBEGIN
-    virtual ~FilterTest() = default;
+    virtual ~FilterTest();
 
     virtual bool setup(::FilterTest::Definition const& definition, ::FilterInputs const& inputs);
 
@@ -89,7 +93,29 @@ public:
 public:
     // member functions
     // NOLINTBEGIN
+#if defined(LL_PLAT_A)
+    MCNAPI ::FilterOperator getOperator() const;
+
+    MCNAPI ::SharedTypes::Legacy::FilterSubject getSubject() const;
+#endif
+
     MCNAPI ::Json::Value serialize() const;
+    // NOLINTEND
+
+public:
+    // prevent constructor by default
+    // NOLINTBEGIN
+    FilterTest& operator=(FilterTest const&);
+    FilterTest();
+    FilterTest(FilterTest const&);
+    // NOLINTEND
+
+public:
+    // destructor thunk
+    // NOLINTBEGIN
+#if defined(LL_PLAT_A)
+    MCNAPI void $destructor();
+#endif
     // NOLINTEND
 
 public:
@@ -102,7 +128,13 @@ public:
     MCNAPI ::std::optional<::std::variant<bool, int, float, ::std::string>> $getDomain() const;
 
     MCNAPI ::Json::Value $_serializeDomain() const;
+    // NOLINTEND
 
-
+public:
+    // vftables
+    // NOLINTBEGIN
+#if defined(LL_PLAT_A)
+    MCNAPI static void** $vftable();
+#endif
     // NOLINTEND
 };

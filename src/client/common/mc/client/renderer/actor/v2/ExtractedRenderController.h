@@ -15,14 +15,56 @@ struct ExtractedRenderController {
 public:
     // member variables
     // NOLINTBEGIN
-    ::ll::TypedStorage<8, 24, ::std::vector<::std::string>>                               mPartVisibilityRegex;
-    ::ll::TypedStorage<8, 24, ::std::vector<::ExpressionNode>>                            mPartVisibilityExpressionNode;
-    ::ll::TypedStorage<8, 24, ::std::vector<::std::string>>                               mMaterialRegex;
-    ::ll::TypedStorage<8, 24, ::std::vector<::ExpressionNode>>                            mMaterialExpressions;
-    ::ll::TypedStorage<8, 24, ::std::vector<::ExpressionNode>>                            mTextureExpressions;
-    ::ll::TypedStorage<8, 16, ::ExpressionNode>                                           mGeometryExpression;
-    ::ll::TypedStorage<8, 192, ::std::unordered_map<::HashedString, ::ExpressionNode>[3]> mResourceArrays;
-    ::ll::TypedStorage<8, 16, ::ExpressionNode>                                           mEnabledExpression;
-    ::ll::TypedStorage<8, 8, ::RenderController const*>                                   mOriginalController;
+    ::std::vector<::std::string>                           mPartVisibilityRegex;
+    ::std::vector<::ExpressionNode>                        mPartVisibilityExpressionNode;
+    ::std::vector<::std::string>                           mMaterialRegex;
+    ::std::vector<::ExpressionNode>                        mMaterialExpressions;
+    ::std::vector<::ExpressionNode>                        mTextureExpressions;
+    ::ExpressionNode                                       mGeometryExpression;
+    ::std::unordered_map<::HashedString, ::ExpressionNode> mResourceArrays[3];
+    ::ExpressionNode                                       mEnabledExpression;
+    ::RenderController const*                              mOriginalController;
+    // NOLINTEND
+
+public:
+    // member functions
+    // NOLINTBEGIN
+#if defined(LL_PLAT_C)
+    MCNAPI ExtractedRenderController(::ExtractedRenderController const&);
+#endif
+
+    MCNAPI ExtractedRenderController(::ExtractedRenderController&&);
+
+    MCNAPI ~ExtractedRenderController();
+    // NOLINTEND
+
+public:
+    // prevent constructor by default
+    // NOLINTBEGIN
+#if defined(LL_PLAT_C)
+    ExtractedRenderController& operator=(ExtractedRenderController const&);
+#endif
+
+#if defined(LL_PLAT_A)
+    ExtractedRenderController& operator=(ExtractedRenderController const&);
+    ExtractedRenderController();
+    ExtractedRenderController(ExtractedRenderController const&);
+#endif
+    // NOLINTEND
+
+public:
+    // constructor thunks
+    // NOLINTBEGIN
+#if defined(LL_PLAT_C)
+    MCNAPI void* $constructor(::ExtractedRenderController const&);
+#endif
+
+    MCNAPI void* $constructor(::ExtractedRenderController&&);
+    // NOLINTEND
+
+public:
+    // destructor thunk
+    // NOLINTBEGIN
+    MCNAPI void $destructor();
     // NOLINTEND
 };

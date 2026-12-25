@@ -16,11 +16,10 @@ struct ScriptAfterEventSignalHandle {
 public:
     // member variables
     // NOLINTBEGIN
-    ::ll::TypedStorage<8, 8, uint64> mSignalHashCode;
-    ::ll::TypedStorage<8, 32, ::Scripting::StrongTypedObjectHandle<::ScriptModuleMinecraft::IScriptAfterEventSignal>>
-                                                   mSignal;
-    ::ll::TypedStorage<8, 8, uint64>               mInstanceHashCode;
-    ::ll::TypedStorage<8, 32, ::std::string const> mEventTypeName;
+    uint64                                                                                 mSignalHashCode;
+    ::Scripting::StrongTypedObjectHandle<::ScriptModuleMinecraft::IScriptAfterEventSignal> mSignal;
+    uint64                                                                                 mInstanceHashCode;
+    ::std::string const                                                                    mEventTypeName;
     // NOLINTEND
 
 public:
@@ -32,7 +31,7 @@ public:
 public:
     // destructor thunk
     // NOLINTBEGIN
-    MCNAPI void $dtor();
+    MCNAPI void $destructor();
     // NOLINTEND
 };
 

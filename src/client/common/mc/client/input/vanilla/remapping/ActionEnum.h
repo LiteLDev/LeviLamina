@@ -86,7 +86,7 @@ enum class ActionEnum : int {
     CommandMacro8                          = 78,
     CommandMacro9                          = 79,
     DescribeBlock                          = 80,
-    Count                                  = 81,
+    COUNT                                  = 81,
 };
 
 }

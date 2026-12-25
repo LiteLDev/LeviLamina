@@ -23,63 +23,108 @@ public:
     // clang-format on
 
     // ValidatorRegistry inner types define
-    struct ValidatorRegisterer {};
+    using FNPackInstanceValidator =
+        ::std::function<::ContentTierIncompatibleReason(::PackInstance const&, ::ContentTierInfo const&)>;
+
+    using FNSubpackInfoValidator =
+        ::std::function<::ContentTierIncompatibleReason(::SubpackInfo const&, ::ContentTierInfo const&)>;
+
+    using ValidatorMap = ::std::unordered_map<::std::string, ::ValidatorRegistry::ValidatorRegistryValidators>;
+
+    struct ValidatorRegisterer {
+    public:
+        // special member functions without symbols
+        // NOLINTBEGIN
+        explicit ValidatorRegisterer(::std::function<void(::Bedrock::NonOwnerPointer<::ValidatorRegistry> const&)>);
+        // NOLINTEND
+
+    public:
+        // prevent constructor by default
+        // NOLINTBEGIN
+        ValidatorRegisterer();
+        // NOLINTEND
+    };
 
     class ValidatorRegistryValidators {
     public:
         // member variables
         // NOLINTBEGIN
-        ::ll::UntypedStorage<8, 64> mUnk25ba02;
-        ::ll::UntypedStorage<8, 64> mUnk317db0;
+        ::ll::UntypedStorage<LL_PLATVAL_CA(8, 16), LL_PLATVAL_CA(64, 48)> mUnkb7020c;
+        ::ll::UntypedStorage<LL_PLATVAL_CA(8, 16), LL_PLATVAL_CA(64, 48)> mUnk5ec10d;
+        // NOLINTEND
+
+    public:
+        // member functions
+        // NOLINTBEGIN
+        MCNAPI ~ValidatorRegistryValidators();
+
+#if defined(LL_PLAT_A)
+        MCNAPI ::std::function<::ContentTierIncompatibleReason(::PackInstance const&, ::ContentTierInfo const&)>
+        getPackInstanceValidatorFunction() const;
+
+        MCNAPI ::std::function<::ContentTierIncompatibleReason(::SubpackInfo const&, ::ContentTierInfo const&)>
+        getSubpackInfoValidatorFunction() const;
+#endif
+        // NOLINTEND
+
+    public:
+        // special member functions without symbols
+        // NOLINTBEGIN
+        ValidatorRegistryValidators() = default;
+
+        ValidatorRegistryValidators(
+            ::std::function<::ContentTierIncompatibleReason(::PackInstance const&, ::ContentTierInfo const&)>,
+            ::std::function<::ContentTierIncompatibleReason(::SubpackInfo const&, ::ContentTierInfo const&)>
+        );
         // NOLINTEND
 
     public:
         // prevent constructor by default
+        // NOLINTBEGIN
         ValidatorRegistryValidators& operator=(ValidatorRegistryValidators const&);
         ValidatorRegistryValidators(ValidatorRegistryValidators const&);
-        ValidatorRegistryValidators();
+        // NOLINTEND
+
+    public:
+        // destructor thunk
+        // NOLINTBEGIN
+        MCNAPI void $destructor();
+        // NOLINTEND
     };
 
 public:
     // member variables
     // NOLINTBEGIN
-    ::ll::UntypedStorage<8, 64> mUnk8ed098;
+    ::ll::UntypedStorage<8, LL_PLATVAL_CA(64, 40)> mUnk703f2c;
     // NOLINTEND
 
-#ifdef LL_PLAT_S
 public:
-    // prevent constructor by default
-    ValidatorRegistry& operator=(ValidatorRegistry const&);
-    ValidatorRegistry(ValidatorRegistry const&);
-    ValidatorRegistry();
+    // virtual functions
+    // NOLINTBEGIN
+    virtual ~ValidatorRegistry() /*override*/ = default;
+    // NOLINTEND
 
-#else // LL_PLAT_C
-public:
-    // prevent constructor by default
-    ValidatorRegistry& operator=(ValidatorRegistry const&);
-    ValidatorRegistry(ValidatorRegistry const&);
-
-#endif
 public:
     // member functions
     // NOLINTBEGIN
-#ifdef LL_PLAT_C
     MCNAPI ValidatorRegistry();
-#endif
+    // NOLINTEND
+
+public:
+    // prevent constructor by default
+    // NOLINTBEGIN
+    ValidatorRegistry& operator=(ValidatorRegistry const&);
+    ValidatorRegistry(ValidatorRegistry const&);
     // NOLINTEND
 
 public:
     // static functions
     // NOLINTBEGIN
-#ifdef LL_PLAT_C
+#if !defined(LL_PLAT_A)
     MCNAPI static ::Bedrock::NonOwnerPointer<::ValidatorRegistry> _get();
 #endif
 
-#ifdef LL_PLAT_S
-    MCNAPI static ::Bedrock::NonOwnerPointer<::ValidatorRegistry> _get();
-#endif
-
-#ifdef LL_PLAT_C
+#if !defined(LL_PLAT_S)
     MCNAPI static ::std::unordered_map<::std::string, ::ValidatorRegistry::ValidatorRegistryValidators> const&
     getValidatorMap();
 #endif
@@ -88,14 +133,24 @@ public:
 public:
     // constructor thunks
     // NOLINTBEGIN
-#ifdef LL_PLAT_C
-    MCNAPI void* $ctor();
+#if !defined(LL_PLAT_A)
+    MCNAPI void* $constructor();
+#endif
+    // NOLINTEND
+
+public:
+    // destructor thunk
+    // NOLINTBEGIN
+#if defined(LL_PLAT_A)
+    MCNAPI void $destructor();
 #endif
     // NOLINTEND
 
 public:
     // vftables
     // NOLINTBEGIN
+#if !defined(LL_PLAT_S)
     MCNAPI static void** $vftable();
+#endif
     // NOLINTEND
 };

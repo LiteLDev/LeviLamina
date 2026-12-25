@@ -14,8 +14,10 @@ enum class Difficulty : int {
 };
 
 }
+#if defined(LL_PLAT_S)
 
 // clang-format off
 template <>
 MCAPI ::ll::type_id_ref Bedrock::typeid_storage_impl<class CommandRegistry, ::SharedTypes::Legacy::Difficulty>();
 // clang-format on
+#endif

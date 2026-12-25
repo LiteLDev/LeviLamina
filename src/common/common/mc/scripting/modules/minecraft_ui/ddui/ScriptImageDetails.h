@@ -13,26 +13,43 @@ struct ScriptImageDetails {
 public:
     // member variables
     // NOLINTBEGIN
-    ::ll::UntypedStorage<8, 40> mUnk9afa45;
-    ::ll::UntypedStorage<8, 40> mUnked0aeb;
+    ::ll::UntypedStorage<8, 40> mUnk122474;
+    ::ll::UntypedStorage<8, 40> mUnk6bb706;
     // NOLINTEND
-
-public:
-    // prevent constructor by default
-    ScriptImageDetails& operator=(ScriptImageDetails const&);
-    ScriptImageDetails(ScriptImageDetails const&);
-    ScriptImageDetails();
 
 public:
     // member functions
     // NOLINTBEGIN
+    MCNAPI ~ScriptImageDetails();
+
+#if !defined(LL_PLAT_A)
     MCNAPI bool operator==(::ScriptModuleMinecraftServerUI::ScriptImageDetails const& other) const;
+#endif
+
+#if defined(LL_PLAT_A)
+    MCNAPI ::ScriptModuleMinecraftServerUI::ScriptImageDetails&
+    operator=(::ScriptModuleMinecraftServerUI::ScriptImageDetails&&);
+#endif
+    // NOLINTEND
+
+public:
+    // prevent constructor by default
+    // NOLINTBEGIN
+    ScriptImageDetails& operator=(ScriptImageDetails const&);
+    ScriptImageDetails();
+    ScriptImageDetails(ScriptImageDetails const&);
     // NOLINTEND
 
 public:
     // static functions
     // NOLINTBEGIN
     MCNAPI static ::Scripting::InterfaceBinding bind();
+    // NOLINTEND
+
+public:
+    // destructor thunk
+    // NOLINTBEGIN
+    MCNAPI void $destructor();
     // NOLINTEND
 };
 

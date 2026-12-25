@@ -9,8 +9,24 @@ struct LessonProgressPacketPayload {
 public:
     // member variables
     // NOLINTBEGIN
-    ::ll::TypedStorage<1, 1, ::LessonAction> mAction;
-    ::ll::TypedStorage<4, 4, int>            mScore;
-    ::ll::TypedStorage<8, 32, ::std::string> mActivityId;
+    ::LessonAction mAction;
+    int            mScore;
+    ::std::string  mActivityId;
+    // NOLINTEND
+
+public:
+    // member functions
+    // NOLINTBEGIN
+#if !defined(LL_PLAT_A)
+    MCNAPI ~LessonProgressPacketPayload();
+#endif
+    // NOLINTEND
+
+public:
+    // destructor thunk
+    // NOLINTBEGIN
+#if !defined(LL_PLAT_A)
+    MCNAPI void $destructor();
+#endif
     // NOLINTEND
 };

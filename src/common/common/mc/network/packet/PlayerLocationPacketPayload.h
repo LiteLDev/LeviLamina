@@ -16,16 +16,16 @@ public:
 
     // PlayerLocationPacketPayload inner types define
     enum class Type : int {
-        Coordinates = 0,
-        Hide        = 1,
+        PLAYER_LOCATION_COORDINATES = 0,
+        PLAYER_LOCATION_HIDE        = 1,
     };
 
     struct CoordinatesLocation {
     public:
         // member variables
         // NOLINTBEGIN
-        ::ll::TypedStorage<4, 4, ::PlayerLocationPacketPayload::Type> mType;
-        ::ll::TypedStorage<4, 12, ::Vec3>                             mPos;
+        ::PlayerLocationPacketPayload::Type mType;
+        ::Vec3                              mPos;
         // NOLINTEND
     };
 
@@ -33,19 +33,42 @@ public:
     public:
         // member variables
         // NOLINTBEGIN
-        ::ll::TypedStorage<4, 4, ::PlayerLocationPacketPayload::Type> mType;
+        ::PlayerLocationPacketPayload::Type mType;
         // NOLINTEND
     };
 
 public:
     // member variables
     // NOLINTBEGIN
-    ::ll::TypedStorage<8, 8, ::ActorUniqueID> mId;
-    ::ll::TypedStorage<
-        4,
-        20,
-        ::std::
-            variant<::PlayerLocationPacketPayload::CoordinatesLocation, ::PlayerLocationPacketPayload::HiddenLocation>>
+    ::ActorUniqueID mId;
+    ::std::variant<::PlayerLocationPacketPayload::CoordinatesLocation, ::PlayerLocationPacketPayload::HiddenLocation>
         mLocation;
+    // NOLINTEND
+
+public:
+    // member functions
+    // NOLINTBEGIN
+#if defined(LL_PLAT_A)
+    MCNAPI
+    PlayerLocationPacketPayload(::PlayerLocationPacketPayload::Type type, ::ActorUniqueID const& id, ::Vec3 const& pos);
+#endif
+    // NOLINTEND
+
+public:
+    // special member functions without symbols
+    // NOLINTBEGIN
+    PlayerLocationPacketPayload() = default;
+
+#if !defined(LL_PLAT_A)
+    PlayerLocationPacketPayload(::PlayerLocationPacketPayload::Type type, ::ActorUniqueID const& id, ::Vec3 const& pos);
+#endif
+    // NOLINTEND
+
+public:
+    // constructor thunks
+    // NOLINTBEGIN
+#if defined(LL_PLAT_A)
+    MCNAPI void* $constructor(::PlayerLocationPacketPayload::Type type, ::ActorUniqueID const& id, ::Vec3 const& pos);
+#endif
     // NOLINTEND
 };

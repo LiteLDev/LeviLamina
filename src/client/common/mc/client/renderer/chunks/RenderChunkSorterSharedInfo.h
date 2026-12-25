@@ -6,12 +6,12 @@ class RenderChunkSorterSharedInfo {
 public:
     // member variables
     // NOLINTBEGIN
-    ::ll::TypedStorage<4, 4, ::std::atomic<float>> x;
-    ::ll::TypedStorage<4, 4, ::std::atomic<float>> y;
-    ::ll::TypedStorage<4, 4, ::std::atomic<float>> z;
-    ::ll::TypedStorage<4, 4, ::std::atomic<float>> dx;
-    ::ll::TypedStorage<4, 4, ::std::atomic<float>> dy;
-    ::ll::TypedStorage<4, 4, ::std::atomic<float>> dz;
-    ::ll::TypedStorage<1, 1, ::std::atomic<bool>>  cameraIsOrthographic;
+    ::std::atomic<float> x;
+    ::std::atomic<float> y;
+    ::std::atomic<float> z;
+    ::std::atomic<float> dx;
+    ::std::atomic<float> dy;
+    ::std::atomic<float> dz;
+    ::std::atomic<bool>  cameraIsOrthographic;
     // NOLINTEND
 };

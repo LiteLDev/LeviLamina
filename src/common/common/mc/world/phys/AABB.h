@@ -150,6 +150,6 @@ public:
 public:
     // constructor thunks
     // NOLINTBEGIN
-    MCNAPI void* $ctor(::Vec3 const& min, ::Vec3 const& max);
+    MCNAPI void* $constructor(::Vec3 const& min, ::Vec3 const& max);
     // NOLINTEND
 };

@@ -10,6 +10,7 @@ namespace br::spawn { struct EntityType; }
 // clang-format on
 
 namespace br::spawn::ObstructionTypes {
+
 // functions
 // NOLINTBEGIN
 MCNAPI ::std::vector<

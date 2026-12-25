@@ -9,22 +9,36 @@ class SemVersionConstant;
 // clang-format on
 
 namespace SharedConstants {
+
+// functions
+// NOLINTBEGIN
+#if defined(LL_PLAT_A)
+MCNAPI int getVersionCode();
+
+MCNAPI ::SemVersionConstant getCurrentGameSemVersion();
+#endif
+// NOLINTEND
+
 // static variables
 // NOLINTBEGIN
-MCAPI ::SemVersionConstant const& CurrentGameSemVersion();
-
-#ifdef LL_PLAT_C
-MCAPI int const& MajorVersion();
-#endif
+LL_PLATVAL_CA(MCAPI, MCNAPI)::SemVersionConstant const& CurrentGameSemVersion();
 
 MCNAPI ::GameVersion const& MinimumCompatibleGameVersionForLevelData();
 
-#ifdef LL_PLAT_C
-MCAPI int const& MinorVersion();
+#if !defined(LL_PLAT_S)
+LL_PLATVAL_SC(MCNAPI, MCAPI) int const& MajorVersion();
+
+LL_PLATVAL_SC(MCNAPI, MCAPI) int const& MinorVersion();
 
 MCNAPI int const& NetworkProtocolVersion();
 
-MCAPI int const& PatchVersion();
+LL_PLATVAL_SC(MCNAPI, MCAPI) int const& PatchVersion();
+#endif
+
+#if defined(LL_PLAT_A)
+MCNAPI int const& EduDiscoveryProtocolVersion();
+
+MCNAPI bool const& IsAnyBeta();
 #endif
 // NOLINTEND
 

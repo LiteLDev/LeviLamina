@@ -19,19 +19,17 @@ class LocalPlayerWeatherLightningQuery : public ::OreUI::QueryBase<::OreUI::Loca
 public:
     // member variables
     // NOLINTBEGIN
-    ::ll::TypedStorage<8, 176, ::OreUI::Property<::std::optional<bool>, ::std::optional<bool>>> mIsLightning;
-    ::ll::TypedStorage<8, 8, ::LocalPlayer const*>                                              mLocalPlayer;
-    ::ll::TypedStorage<8, 16, ::Bedrock::PubSub::Subscription> mLocalPlayerSubscription;
+    ::OreUI::Property<::std::optional<bool>, ::std::optional<bool>> mIsLightning;
+    ::LocalPlayer const*                                            mLocalPlayer;
+    ::Bedrock::PubSub::Subscription                                 mLocalPlayerSubscription;
     // NOLINTEND
-
-public:
-    // prevent constructor by default
-    LocalPlayerWeatherLightningQuery();
 
 public:
     // virtual functions
     // NOLINTBEGIN
-    virtual void update(double) /*override*/;
+    virtual void update(double time) /*override*/;
+
+    virtual ~LocalPlayerWeatherLightningQuery() /*override*/ = default;
     // NOLINTEND
 
 public:
@@ -41,15 +39,39 @@ public:
     // NOLINTEND
 
 public:
+    // prevent constructor by default
+    // NOLINTBEGIN
+    LocalPlayerWeatherLightningQuery();
+    // NOLINTEND
+
+public:
     // constructor thunks
     // NOLINTBEGIN
-    MCNAPI void* $ctor(::OreUI::ClientDependencies const& client);
+    MCNAPI void* $constructor(::OreUI::ClientDependencies const& client);
+    // NOLINTEND
+
+public:
+    // destructor thunk
+    // NOLINTBEGIN
+#if defined(LL_PLAT_A)
+    MCNAPI void $destructor();
+#endif
     // NOLINTEND
 
 public:
     // virtual function thunks
     // NOLINTBEGIN
-    MCNAPI void $update(double);
+    MCNAPI void $update(double time);
+    // NOLINTEND
+
+public:
+    // vftables
+    // NOLINTBEGIN
+#if defined(LL_PLAT_A)
+    MCNAPI static void** $vftable();
+
+    MCNAPI static void** $vftableForPropertyObject();
+#endif
     // NOLINTEND
 };
 

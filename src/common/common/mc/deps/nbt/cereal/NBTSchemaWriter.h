@@ -5,9 +5,16 @@
 // auto generated inclusion list
 #include "mc/deps/cereal/schema/SchemaRWType.h"
 #include "mc/deps/cereal/schema/SchemaWriter.h"
+#if !defined(LL_PLAT_A)
+#include "mc/deps/cereal/schema/SerializationTraits.h"
+#include "mc/deps/cereal/schema/SerializationTraitsSupport.h"
+#endif
 
 // auto generated forward declare list
 // clang-format off
+#if defined(LL_PLAT_A)
+class CompoundTag;
+#endif
 class Tag;
 namespace cereal { struct NullType; }
 // clang-format on
@@ -24,15 +31,9 @@ public:
     public:
         // member variables
         // NOLINTBEGIN
-        ::ll::UntypedStorage<8, 8>  mUnkc1be29;
-        ::ll::UntypedStorage<8, 32> mUnk7ad4e4;
+        ::ll::UntypedStorage<8, 8>                     mUnk983bcb;
+        ::ll::UntypedStorage<8, LL_PLATVAL_CA(32, 24)> mUnk1380c9;
         // NOLINTEND
-
-    public:
-        // prevent constructor by default
-        StackNode& operator=(StackNode const&);
-        StackNode(StackNode const&);
-        StackNode();
 
     public:
         // member functions
@@ -41,22 +42,25 @@ public:
         // NOLINTEND
 
     public:
+        // prevent constructor by default
+        // NOLINTBEGIN
+        StackNode& operator=(StackNode const&);
+        StackNode();
+        StackNode(StackNode const&);
+        // NOLINTEND
+
+    public:
         // destructor thunk
         // NOLINTBEGIN
-        MCNAPI void $dtor();
+        MCNAPI void $destructor();
         // NOLINTEND
     };
 
 public:
     // member variables
     // NOLINTBEGIN
-    ::ll::UntypedStorage<8, 24> mUnkc969d0;
+    ::ll::UntypedStorage<8, 24> mUnkbee75c;
     // NOLINTEND
-
-public:
-    // prevent constructor by default
-    NBTSchemaWriter& operator=(NBTSchemaWriter const&);
-    NBTSchemaWriter(NBTSchemaWriter const&);
 
 public:
     // virtual functions
@@ -65,9 +69,9 @@ public:
 
     virtual bool write(bool value) /*override*/;
 
-    virtual bool write(schar) /*override*/;
+    virtual bool write(schar value) /*override*/;
 
-    virtual bool write(uchar) /*override*/;
+    virtual bool write(uchar value) /*override*/;
 
     virtual bool write(short value) /*override*/;
 
@@ -85,17 +89,41 @@ public:
 
     virtual bool write(double value) /*override*/;
 
-    virtual bool write(::std::string_view const value) /*override*/;
+#if !defined(LL_PLAT_A)
+    virtual bool write(::std::string_view value) /*override*/;
+#endif
 
+#if defined(LL_PLAT_A)
+    virtual bool write(::std::string_view const value) /*override*/;
+#endif
+
+#if !defined(LL_PLAT_A)
     virtual bool write(::gsl::span<uchar const> view) /*override*/;
+#endif
+
+#if defined(LL_PLAT_A)
+    virtual bool write(::gsl::span<uchar const> view) /*override*/;
+#endif
 
     virtual void writeAdditionalData(bool) /*override*/;
 
     virtual void writeAdditionalData(uint) /*override*/;
 
-    virtual void writeAdditionalData(::std::string_view const) /*override*/;
+#if !defined(LL_PLAT_A)
+    virtual void writeAdditionalData(::std::string_view) /*override*/;
+#endif
 
+#if defined(LL_PLAT_A)
+    virtual void writeAdditionalData(::std::string_view const) /*override*/;
+#endif
+
+#if !defined(LL_PLAT_A)
+    virtual bool pushMember(::std::string_view memberName) /*override*/;
+#endif
+
+#if defined(LL_PLAT_A)
     virtual bool pushMember(::std::string_view const memberName) /*override*/;
+#endif
 
     virtual void popMember() /*override*/;
 
@@ -104,6 +132,8 @@ public:
     virtual ::cereal::SchemaRWType openArray(bool isDynamicExtent, uint64 length) /*override*/;
 
     virtual void close() /*override*/;
+
+    virtual ~NBTSchemaWriter() /*override*/ = default;
     // NOLINTEND
 
 public:
@@ -111,13 +141,36 @@ public:
     // NOLINTBEGIN
     MCNAPI NBTSchemaWriter();
 
+#if !defined(LL_PLAT_A)
     MCNAPI bool _serializeTag(::std::unique_ptr<::Tag> tag);
+#endif
+
+#if defined(LL_PLAT_A)
+    MCNAPI ::CompoundTag getSavedCompoundTag();
+
+    MCNAPI ::std::unique_ptr<::Tag> getSavedTag();
+#endif
+    // NOLINTEND
+
+public:
+    // prevent constructor by default
+    // NOLINTBEGIN
+    NBTSchemaWriter& operator=(NBTSchemaWriter const&);
+    NBTSchemaWriter(NBTSchemaWriter const&);
     // NOLINTEND
 
 public:
     // constructor thunks
     // NOLINTBEGIN
-    MCNAPI void* $ctor();
+    MCNAPI void* $constructor();
+    // NOLINTEND
+
+public:
+    // destructor thunk
+    // NOLINTBEGIN
+#if defined(LL_PLAT_A)
+    MCNAPI void $destructor();
+#endif
     // NOLINTEND
 
 public:
@@ -127,9 +180,9 @@ public:
 
     MCNAPI bool $write(bool value);
 
-    MCNAPI bool $write(schar);
+    MCNAPI bool $write(schar value);
 
-    MCNAPI bool $write(uchar);
+    MCNAPI bool $write(uchar value);
 
     MCNAPI bool $write(short value);
 
@@ -147,17 +200,41 @@ public:
 
     MCNAPI bool $write(double value);
 
-    MCNAPI bool $write(::std::string_view const value);
+#if !defined(LL_PLAT_A)
+    MCNAPI bool $write(::std::string_view value);
+#endif
 
+#if defined(LL_PLAT_A)
+    MCNAPI bool $write(::std::string_view const value);
+#endif
+
+#if !defined(LL_PLAT_A)
     MCNAPI bool $write(::gsl::span<uchar const> view);
+#endif
+
+#if defined(LL_PLAT_A)
+    MCNAPI bool $write(::gsl::span<uchar const> view);
+#endif
 
     MCNAPI void $writeAdditionalData(bool);
 
     MCNAPI void $writeAdditionalData(uint);
 
-    MCNAPI void $writeAdditionalData(::std::string_view const);
+#if !defined(LL_PLAT_A)
+    MCNAPI void $writeAdditionalData(::std::string_view);
+#endif
 
+#if defined(LL_PLAT_A)
+    MCNAPI void $writeAdditionalData(::std::string_view const);
+#endif
+
+#if !defined(LL_PLAT_A)
+    MCNAPI bool $pushMember(::std::string_view memberName);
+#endif
+
+#if defined(LL_PLAT_A)
     MCNAPI bool $pushMember(::std::string_view const memberName);
+#endif
 
     MCNAPI void $popMember();
 
@@ -166,8 +243,6 @@ public:
     MCNAPI ::cereal::SchemaRWType $openArray(bool isDynamicExtent, uint64 length);
 
     MCNAPI void $close();
-
-
     // NOLINTEND
 
 public:

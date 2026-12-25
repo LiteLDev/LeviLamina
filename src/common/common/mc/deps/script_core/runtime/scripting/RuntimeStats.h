@@ -39,9 +39,12 @@ public:
 
 public:
     // prevent constructor by default
+    // NOLINTBEGIN
+#if !defined(LL_PLAT_A)
     RuntimeStats& operator=(RuntimeStats const&);
-    RuntimeStats(RuntimeStats const&);
     RuntimeStats();
+#endif
+    // NOLINTEND
 };
 
 } // namespace Scripting

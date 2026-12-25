@@ -3,6 +3,11 @@
 #include "mc/_HeaderOutputPredefine.h"
 
 // auto generated inclusion list
+#if !defined(LL_PLAT_A)
+#include "mc/deps/shared_types/legacy/FilterSubject.h"
+#include "mc/util/molang/ExpressionNode.h"
+#include "mc/util/molang/IComplexExpression.h"
+#endif
 #include "mc/world/actor/DefinitionTrigger.h"
 #include "mc/world/item/components/IItemComponentLegacyFactoryData.h"
 #include "mc/world/level/storage/AllExperiments.h"
@@ -18,19 +23,15 @@ struct WeaponItemComponent : public ::IItemComponentLegacyFactoryData {
 public:
     // member variables
     // NOLINTBEGIN
-    ::ll::TypedStorage<8, 56, ::DefinitionTrigger> mOnHurtActor;
-    ::ll::TypedStorage<8, 56, ::DefinitionTrigger> mOnHitActor;
-    ::ll::TypedStorage<8, 56, ::DefinitionTrigger> mOnHitBlock;
+    ::DefinitionTrigger mOnHurtActor;
+    ::DefinitionTrigger mOnHitActor;
+    ::DefinitionTrigger mOnHitBlock;
     // NOLINTEND
-
-public:
-    // prevent constructor by default
-    WeaponItemComponent();
 
 public:
     // virtual functions
     // NOLINTBEGIN
-    virtual ~WeaponItemComponent() /*override*/;
+    virtual ~WeaponItemComponent() /*override*/ = default;
     // NOLINTEND
 
 public:
@@ -38,7 +39,29 @@ public:
     // NOLINTBEGIN
     MCNAPI WeaponItemComponent(::WeaponItemComponent const&);
 
+#if !defined(LL_PLAT_A)
     MCNAPI ::WeaponItemComponent& operator=(::WeaponItemComponent const&);
+#endif
+
+#if defined(LL_PLAT_A)
+    MCNAPI WeaponItemComponent(::WeaponItemComponent&&);
+
+    MCNAPI ::WeaponItemComponent& operator=(::WeaponItemComponent&&);
+#endif
+    // NOLINTEND
+
+public:
+    // special member functions without symbols
+    // NOLINTBEGIN
+    WeaponItemComponent() = default;
+    // NOLINTEND
+
+public:
+    // prevent constructor by default
+    // NOLINTBEGIN
+#if defined(LL_PLAT_A)
+    WeaponItemComponent& operator=(WeaponItemComponent const&);
+#endif
     // NOLINTEND
 
 public:
@@ -49,18 +72,26 @@ public:
         ::std::vector<::AllExperiments> const& requiredToggles,
         ::std::optional<::SemVersion>          releasedMinFormatVersion
     );
+
+#if defined(LL_PLAT_A)
+    MCNAPI static ::HashedString const& getIdentifier();
+#endif
     // NOLINTEND
 
 public:
     // constructor thunks
     // NOLINTBEGIN
-    MCNAPI void* $ctor(::WeaponItemComponent const&);
+    MCNAPI void* $constructor(::WeaponItemComponent const&);
+
+#if defined(LL_PLAT_A)
+    MCNAPI void* $constructor(::WeaponItemComponent&&);
+#endif
     // NOLINTEND
 
 public:
     // destructor thunk
     // NOLINTBEGIN
-    MCNAPI void $dtor();
+    MCNAPI void $destructor();
     // NOLINTEND
 
 public:

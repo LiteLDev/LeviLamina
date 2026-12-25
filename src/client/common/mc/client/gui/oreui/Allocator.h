@@ -3,16 +3,23 @@
 #include "mc/_HeaderOutputPredefine.h"
 
 // auto generated inclusion list
+#if defined(LL_PLAT_C)
 #include "mc/external/gameface/cohtml/IAllocator.h"
+#endif
 #include "mc/external/gameface/cohtml/MemTagsType.h"
 
 namespace OreUI {
 
-class Allocator : public ::cohtml::IAllocator {
+#if defined(LL_PLAT_C)
+class Allocator : public ::cohtml::IAllocator
+#else
+class Allocator
+#endif
+{
 public:
     // virtual functions
     // NOLINTBEGIN
-    virtual ~Allocator() /*override*/ = default;
+    virtual ~Allocator() /*override*/;
 
     virtual void* Allocate(uint size, ::cohtml::MemTags::MemTagsType tag) /*override*/;
 
@@ -27,6 +34,20 @@ public:
     virtual void* VirtualAllocate(void*, uint, int, int, ::cohtml::MemTags::MemTagsType) /*override*/;
 
     virtual bool VirtualFree(void*, uint, int, ::cohtml::MemTags::MemTagsType) /*override*/;
+    // NOLINTEND
+
+public:
+    // special member functions without symbols
+    // NOLINTBEGIN
+    Allocator() = default;
+
+    Allocator(::OreUI::Allocator const&) = default;
+
+    Allocator(::OreUI::Allocator&&) = default;
+
+    ::OreUI::Allocator& operator=(::OreUI::Allocator const&) = default;
+
+    ::OreUI::Allocator& operator=(::OreUI::Allocator&&) = default;
     // NOLINTEND
 
 public:

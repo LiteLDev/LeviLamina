@@ -12,6 +12,7 @@ class PackCapabilityRegistry;
 // clang-format on
 
 namespace PackCapabilities {
+
 // functions
 // NOLINTBEGIN
 MCNAPI ::PackCapabilityRegistry createRegistry(

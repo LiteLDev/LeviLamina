@@ -25,42 +25,58 @@ public:
     public:
         // member variables
         // NOLINTBEGIN
-        ::ll::TypedStorage<8, 32, ::std::string>          name;
-        ::ll::TypedStorage<8, 72, ::cereal::DynamicValue> data;
+        ::std::string          name;
+        ::cereal::DynamicValue data;
         // NOLINTEND
-
-    public:
-        // prevent constructor by default
-        ComponentData& operator=(ComponentData const&);
-        ComponentData();
 
     public:
         // member functions
         // NOLINTBEGIN
+#if !defined(LL_PLAT_A)
         MCNAPI ComponentData(::SharedTypes::v1_21_60::CustomComponentsItemComponent::ComponentData const&);
+#endif
 
         MCNAPI ~ComponentData();
         // NOLINTEND
 
     public:
+        // prevent constructor by default
+        // NOLINTBEGIN
+#if !defined(LL_PLAT_A)
+        ComponentData& operator=(ComponentData const&);
+#endif
+        // NOLINTEND
+
+    public:
         // constructor thunks
         // NOLINTBEGIN
-        MCNAPI void* $ctor(::SharedTypes::v1_21_60::CustomComponentsItemComponent::ComponentData const&);
+#if !defined(LL_PLAT_A)
+        MCNAPI void* $constructor(::SharedTypes::v1_21_60::CustomComponentsItemComponent::ComponentData const&);
+#endif
         // NOLINTEND
 
     public:
         // destructor thunk
         // NOLINTBEGIN
-        MCNAPI void $dtor();
+        MCNAPI void $destructor();
         // NOLINTEND
     };
 
 public:
     // member variables
     // NOLINTBEGIN
-    ::ll::TypedStorage<1, 1, bool> mCreatedFromJsonDescription;
-    ::ll::TypedStorage<8, 24, ::std::vector<::SharedTypes::v1_21_60::CustomComponentsItemComponent::ComponentData>>
-        mComponents;
+    bool                                                                                 mCreatedFromJsonDescription;
+    ::std::vector<::SharedTypes::v1_21_60::CustomComponentsItemComponent::ComponentData> mComponents;
+    // NOLINTEND
+
+public:
+    // member functions
+    // NOLINTBEGIN
+#if defined(LL_PLAT_A)
+    MCNAPI bool operator==(::SharedTypes::v1_21_60::CustomComponentsItemComponent const&) const;
+
+    MCNAPI ~CustomComponentsItemComponent();
+#endif
     // NOLINTEND
 
 public:
@@ -77,7 +93,17 @@ public:
 public:
     // static variables
     // NOLINTBEGIN
-    MCNAPI static ::std::string_view const& NAME();
+#if !defined(LL_PLAT_A)
+    MCAPI static ::std::string_view const& NAME();
+#endif
+    // NOLINTEND
+
+public:
+    // destructor thunk
+    // NOLINTBEGIN
+#if defined(LL_PLAT_A)
+    MCNAPI void $destructor();
+#endif
     // NOLINTEND
 };
 

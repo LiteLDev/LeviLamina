@@ -18,18 +18,12 @@ public:
 public:
     // member variables
     // NOLINTBEGIN
-    ::ll::UntypedStorage<8, 16> mUnkfc1c4a;
-    ::ll::UntypedStorage<8, 24> mUnk2030c1;
-    ::ll::UntypedStorage<8, 24> mUnkcaa17b;
-    ::ll::UntypedStorage<8, 16> mUnk947d91;
-    ::ll::UntypedStorage<8, 16> mUnk921702;
+    ::ll::UntypedStorage<8, 16> mUnk4cd293;
+    ::ll::UntypedStorage<8, 24> mUnk53236f;
+    ::ll::UntypedStorage<8, 24> mUnkc8e984;
+    ::ll::UntypedStorage<8, 16> mUnk88aebb;
+    ::ll::UntypedStorage<8, 16> mUnkea58df;
     // NOLINTEND
-
-public:
-    // prevent constructor by default
-    ServerPBRTextureData& operator=(ServerPBRTextureData const&);
-    ServerPBRTextureData(ServerPBRTextureData const&);
-    ServerPBRTextureData();
 
 public:
     // member functions
@@ -38,8 +32,16 @@ public:
     // NOLINTEND
 
 public:
+    // prevent constructor by default
+    // NOLINTBEGIN
+    ServerPBRTextureData& operator=(ServerPBRTextureData const&);
+    ServerPBRTextureData();
+    ServerPBRTextureData(ServerPBRTextureData const&);
+    // NOLINTEND
+
+public:
     // destructor thunk
     // NOLINTBEGIN
-    MCNAPI void $dtor();
+    MCNAPI void $destructor();
     // NOLINTEND
 };

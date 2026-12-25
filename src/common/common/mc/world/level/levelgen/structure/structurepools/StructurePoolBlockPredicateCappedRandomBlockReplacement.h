@@ -4,13 +4,18 @@
 
 // auto generated inclusion list
 #include "mc/deps/core/string/HashedString.h"
+#if !defined(LL_PLAT_A)
+#include "mc/world/level/BlockPos.h"
+#endif
 #include "mc/world/level/levelgen/structure/structurepools/IStructurePoolBlockPredicate.h"
 #include "mc/world/level/levelgen/structure/structurepools/StructurePoolBlockPredicateType.h"
 
 // auto generated forward declare list
 // clang-format off
 class Block;
+#if defined(LL_PLAT_A)
 class BlockPos;
+#endif
 class BlockSource;
 class IRandom;
 class Randomize;
@@ -22,10 +27,10 @@ class StructurePoolBlockPredicateCappedRandomBlockReplacement : public ::IStruct
 public:
     // member variables
     // NOLINTBEGIN
-    ::ll::TypedStorage<4, 4, uint const>                                        mMaximumAmount;
-    ::ll::TypedStorage<8, 16, ::std::map<::HashedString, ::HashedString> const> mBlockMappings;
-    ::ll::TypedStorage<8, 24, ::std::vector<::BlockPos>>                        mCandidatePositions;
-    ::ll::TypedStorage<8, 80, ::std::mutex>                                     mCandidatePositionsLock;
+    uint const                                       mMaximumAmount;
+    ::std::map<::HashedString, ::HashedString> const mBlockMappings;
+    ::std::vector<::BlockPos>                        mCandidatePositions;
+    ::std::mutex                                     mCandidatePositionsLock;
     // NOLINTEND
 
 public:
@@ -45,7 +50,7 @@ public:
 
     virtual bool operator!=(::StructurePoolBlockPredicateCappedRandomBlockReplacement const& other) const;
 
-    virtual ~StructurePoolBlockPredicateCappedRandomBlockReplacement() /*override*/;
+    virtual ~StructurePoolBlockPredicateCappedRandomBlockReplacement() /*override*/ = default;
     // NOLINTEND
 
 public:
@@ -55,9 +60,30 @@ public:
     // NOLINTEND
 
 public:
+    // special member functions without symbols
+    // NOLINTBEGIN
+#if !defined(LL_PLAT_A)
+    StructurePoolBlockPredicateCappedRandomBlockReplacement(::std::map<::HashedString, ::HashedString> const&, uint);
+#endif
+
+#if defined(LL_PLAT_A)
+    StructurePoolBlockPredicateCappedRandomBlockReplacement(
+        ::std::map<::HashedString, ::HashedString> const&,
+        uint const
+    );
+#endif
+    // NOLINTEND
+
+public:
+    // prevent constructor by default
+    // NOLINTBEGIN
+    StructurePoolBlockPredicateCappedRandomBlockReplacement();
+    // NOLINTEND
+
+public:
     // destructor thunk
     // NOLINTBEGIN
-    MCNAPI void $dtor();
+    MCNAPI void $destructor();
     // NOLINTEND
 
 public:
@@ -73,7 +99,9 @@ public:
 
     MCNAPI void $appendMetadataKey(::Util::XXHash& hash) const;
 
+    MCNAPI bool $operator_eq(::StructurePoolBlockPredicateCappedRandomBlockReplacement const& other) const;
 
+    MCNAPI bool $operator_ne(::StructurePoolBlockPredicateCappedRandomBlockReplacement const& other) const;
     // NOLINTEND
 
 public:

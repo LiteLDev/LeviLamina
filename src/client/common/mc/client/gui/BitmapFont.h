@@ -20,29 +20,24 @@ class BitmapFont : public ::Font {
 public:
     // member variables
     // NOLINTBEGIN
-    ::ll::TypedStorage<8, 32, ::Core::PathBuffer<::std::string>>                          mAsciiFontName;
-    ::ll::TypedStorage<8, 32, ::Core::PathBuffer<::std::string>>                          mUnicodeFontName;
-    ::ll::TypedStorage<1, 1, uchar>                                                       mAsciiSheetCount;
-    ::ll::TypedStorage<1, 1, uchar>                                                       mAsciiCharacterHeight;
-    ::ll::TypedStorage<4, 4, int>                                                         mAsciiCharacterYOffset;
-    ::ll::TypedStorage<1, 1, bool>                                                        mUseExtendedAscii;
-    ::ll::TypedStorage<8, 64, ::std::unordered_map<int, ::std::array<float, 256>>>        mCharWidths;
-    ::ll::TypedStorage<8, 64, ::std::unordered_map<int, ::std::shared_ptr<::mce::Image>>> mBitmapFontImages;
-    ::ll::TypedStorage<8, 64, ::std::unordered_map<int, float>>                           mUnicodeWidths;
-    ::ll::TypedStorage<8, 64, ::std::unordered_map<int, float>>                           mUnicodeOffsets;
-    ::ll::TypedStorage<8, 64, ::std::unordered_map<int, float>>                           mUnicodePageGlyphWidths;
-    ::ll::TypedStorage<8, 64, ::std::unordered_set<int>> mSheetScannedForWidthsAndOffsets;
+    ::Core::PathBuffer<::std::string>                          mAsciiFontName;
+    ::Core::PathBuffer<::std::string>                          mUnicodeFontName;
+    uchar                                                      mAsciiSheetCount;
+    uchar                                                      mAsciiCharacterHeight;
+    int                                                        mAsciiCharacterYOffset;
+    bool                                                       mUseExtendedAscii;
+    ::std::unordered_map<int, ::std::array<float, 256>>        mCharWidths;
+    ::std::unordered_map<int, ::std::shared_ptr<::mce::Image>> mBitmapFontImages;
+    ::std::unordered_map<int, float>                           mUnicodeWidths;
+    ::std::unordered_map<int, float>                           mUnicodeOffsets;
+    ::std::unordered_map<int, float>                           mUnicodePageGlyphWidths;
+    ::std::unordered_set<int>                                  mSheetScannedForWidthsAndOffsets;
     // NOLINTEND
-
-public:
-    // prevent constructor by default
-    BitmapFont& operator=(BitmapFont const&);
-    BitmapFont();
 
 public:
     // virtual functions
     // NOLINTBEGIN
-    virtual ~BitmapFont() /*override*/ = default;
+    virtual ~BitmapFont() /*override*/;
 
     virtual float _getCharWidth(int uniChar, bool forceUnicode) /*override*/;
 
@@ -82,8 +77,15 @@ public:
         bool                              unicode
     ) /*override*/;
 
+#if defined(LL_PLAT_C)
+    virtual ::Core::PathBuffer<::std::string>
+    getUnicodeFontNameWithPage(::Core::Path const& fontName, uchar page) const;
+#endif
+
+#if defined(LL_PLAT_A)
     virtual ::Core::PathBuffer<::std::string>
     getUnicodeFontNameWithPage(::Core::Path const& fontName, uchar const page) const;
+#endif
 
     virtual void switchFontsource(::Core::Path const& asciiName, ::Core::Path const& unicodeName) /*override*/;
 
@@ -110,21 +112,42 @@ public:
         bool                                   uploadOnConstruction
     );
 
+#if defined(LL_PLAT_C)
+    MCNAPI ::Core::PathBuffer<::std::string> getAsciiFontNameWithPage(uchar page) const;
+#endif
+
+#if defined(LL_PLAT_A)
     MCNAPI ::Core::PathBuffer<::std::string> getAsciiFontNameWithPage(uchar const page) const;
+#endif
+    // NOLINTEND
+
+public:
+    // prevent constructor by default
+    // NOLINTBEGIN
+    BitmapFont& operator=(BitmapFont const&);
+    BitmapFont();
     // NOLINTEND
 
 public:
     // constructor thunks
     // NOLINTBEGIN
-    MCNAPI void* $ctor(::BitmapFont const& rhs);
+    MCNAPI void* $constructor(::BitmapFont const& rhs);
 
-    MCNAPI void* $ctor(
+    MCNAPI void* $constructor(
         ::Core::Path const&                    asciiName,
         ::Core::Path const&                    unicodeName,
         ::std::shared_ptr<::mce::TextureGroup> textureGroup,
         uchar                                  asciiSheetCount,
         bool                                   uploadOnConstruction
     );
+    // NOLINTEND
+
+public:
+    // destructor thunk
+    // NOLINTBEGIN
+#if defined(LL_PLAT_A)
+    MCNAPI void $destructor();
+#endif
     // NOLINTEND
 
 public:
@@ -168,8 +191,15 @@ public:
         bool                              unicode
     );
 
+#if defined(LL_PLAT_C)
+    MCNAPI ::Core::PathBuffer<::std::string>
+    $getUnicodeFontNameWithPage(::Core::Path const& fontName, uchar page) const;
+#endif
+
+#if defined(LL_PLAT_A)
     MCNAPI ::Core::PathBuffer<::std::string>
     $getUnicodeFontNameWithPage(::Core::Path const& fontName, uchar const page) const;
+#endif
 
     MCNAPI void $switchFontsource(::Core::Path const& asciiName, ::Core::Path const& unicodeName);
 
@@ -181,5 +211,13 @@ public:
     MCNAPI int $_getAsciiGlyphsPerPage() const;
 
     MCNAPI bool $_usesLegacyAsciiMapping() const;
+    // NOLINTEND
+
+public:
+    // vftables
+    // NOLINTBEGIN
+#if defined(LL_PLAT_A)
+    MCNAPI static void** $vftable();
+#endif
     // NOLINTEND
 };

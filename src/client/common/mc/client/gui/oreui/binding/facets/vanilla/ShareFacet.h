@@ -4,11 +4,17 @@
 
 // auto generated inclusion list
 #include "mc/client/gui/oreui/binding/FacetBase_DEPRECATED.h"
+#include "mc/client/gui/oreui/interface/IFacet.h"
+#include "mc/deps/core/utility/EnableNonOwnerReferences.h"
+#include "mc/deps/core/utility/NonOwnerPointer.h"
 #include "mc/deps/core/utility/ServiceReference.h"
+#include "mc/platform/threading/SharedLock.h"
 
 // auto generated forward declare list
 // clang-format off
 class AppPlatform;
+namespace Bedrock::Threading { class PrioritizeSharedOwnership; }
+namespace Bedrock::Threading { template <typename T0> class PrioritySharedMutex; }
 // clang-format on
 
 namespace OreUI {
@@ -17,13 +23,15 @@ class ShareFacet : public ::OreUI::FacetBase_DEPRECATED<::OreUI::ShareFacet> {
 public:
     // member variables
     // NOLINTBEGIN
-    ::ll::TypedStorage<8, 40, ::ServiceReference<::AppPlatform>> mAppPlatform;
+    ::ServiceReference<::AppPlatform> mAppPlatform;
     // NOLINTEND
 
 public:
     // virtual functions
     // NOLINTBEGIN
     virtual bool update() /*override*/;
+
+    virtual ~ShareFacet() /*override*/ = default;
     // NOLINTEND
 
 public:
@@ -42,13 +50,21 @@ public:
 public:
     // static variables
     // NOLINTBEGIN
-    MCNAPI static ::std::add_lvalue_reference_t<char const[]> NAME();
+    MCNAPI static ::std::add_lvalue_reference_t<char const[14]> NAME();
     // NOLINTEND
 
 public:
     // constructor thunks
     // NOLINTBEGIN
-    MCNAPI void* $ctor();
+    MCNAPI void* $constructor();
+    // NOLINTEND
+
+public:
+    // destructor thunk
+    // NOLINTBEGIN
+#if defined(LL_PLAT_A)
+    MCNAPI void $destructor();
+#endif
     // NOLINTEND
 
 public:

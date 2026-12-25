@@ -2,8 +2,19 @@
 
 #include "mc/_HeaderOutputPredefine.h"
 
+// auto generated inclusion list
+#if defined(LL_PLAT_A)
+#include "mc/external/dcsctp/ChunkConfig.h"
+#endif
+
 namespace dcsctp {
 
-struct ShutdownCompleteChunkConfig {};
+#if !defined(LL_PLAT_A)
+struct ShutdownCompleteChunkConfig
+#else
+struct ShutdownCompleteChunkConfig : public ::dcsctp::ChunkConfig
+#endif
+{
+};
 
 } // namespace dcsctp

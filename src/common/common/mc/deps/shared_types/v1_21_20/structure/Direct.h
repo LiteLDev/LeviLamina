@@ -11,25 +11,34 @@ struct Direct {
 public:
     // member variables
     // NOLINTBEGIN
-    ::ll::TypedStorage<8, 32, ::std::string>                mAlias;
-    ::ll::TypedStorage<8, 32, ::SharedTypes::Reference<15>> mTarget;
+    ::std::string                                          mAlias;
+    ::SharedTypes::Reference<(::SharedTypes::AssetType)15> mTarget;
     // NOLINTEND
-
-public:
-    // prevent constructor by default
-    Direct& operator=(Direct const&);
-    Direct();
 
 public:
     // member functions
     // NOLINTBEGIN
+#if !defined(LL_PLAT_A)
     MCNAPI Direct(::SharedTypes::v1_21_20::PoolAliases::Direct const&);
+
+    MCNAPI ::SharedTypes::v1_21_20::PoolAliases::Direct& operator=(::SharedTypes::v1_21_20::PoolAliases::Direct&&);
+#endif
+    // NOLINTEND
+
+public:
+    // prevent constructor by default
+    // NOLINTBEGIN
+#if !defined(LL_PLAT_A)
+    Direct& operator=(Direct const&);
+#endif
     // NOLINTEND
 
 public:
     // constructor thunks
     // NOLINTBEGIN
-    MCNAPI void* $ctor(::SharedTypes::v1_21_20::PoolAliases::Direct const&);
+#if !defined(LL_PLAT_A)
+    MCNAPI void* $constructor(::SharedTypes::v1_21_20::PoolAliases::Direct const&);
+#endif
     // NOLINTEND
 };
 

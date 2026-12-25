@@ -3,13 +3,15 @@
 #include "mc/_HeaderOutputPredefine.h"
 
 // auto generated inclusion list
+#include "mc/client/settings/IDataProvider.h"
+#include "mc/client/settings/IPropertyHandler.h"
 #include "mc/client/settings/IStringDataProvider.h"
+#include "mc/client/settings/IStringPropertyHandler.h"
 #include "mc/deps/core/utility/pub_sub/Subscription.h"
 
 // auto generated forward declare list
 // clang-format off
 class LevelDataWrapper;
-namespace Settings { class IStringPropertyHandler; }
 // clang-format on
 
 namespace Settings {
@@ -17,22 +19,19 @@ namespace Settings {
 class LevelStringDataProvider : public ::Settings::IStringDataProvider {
 public:
     // LevelStringDataProvider inner types define
+#if defined(LL_PLAT_C)
     using SubscriptionConnector = ::std::function<::Bedrock::PubSub::Subscription(::std::function<void()>)>;
+#endif
 
 public:
     // member variables
     // NOLINTBEGIN
-    ::ll::TypedStorage<8, 8, ::std::unique_ptr<::Settings::IStringPropertyHandler>> mDelegate;
-    ::ll::TypedStorage<8, 24, ::std::vector<::std::function<::Bedrock::PubSub::Subscription(::std::function<void()>)>>>
-                                                                              mSubscriptionConnectors;
-    ::ll::TypedStorage<8, 40, ::std::optional<::std::string>>                 mCachedValue;
-    ::ll::TypedStorage<8, 16, ::Bedrock::PubSub::Subscription>                mLevelChangedSubscription;
-    ::ll::TypedStorage<8, 24, ::std::vector<::Bedrock::PubSub::Subscription>> mSubscriptions;
+    ::std::unique_ptr<::Settings::IStringPropertyHandler>                                    mDelegate;
+    ::std::vector<::std::function<::Bedrock::PubSub::Subscription(::std::function<void()>)>> mSubscriptionConnectors;
+    ::std::optional<::std::string>                                                           mCachedValue;
+    ::Bedrock::PubSub::Subscription                                                          mLevelChangedSubscription;
+    ::std::vector<::Bedrock::PubSub::Subscription>                                           mSubscriptions;
     // NOLINTEND
-
-public:
-    // prevent constructor by default
-    LevelStringDataProvider();
 
 public:
     // virtual functions
@@ -44,6 +43,8 @@ public:
     virtual void setValue(::std::string_view value) /*override*/;
 
     virtual void commitValue() /*override*/;
+
+    virtual ~LevelStringDataProvider() /*override*/ = default;
     // NOLINTEND
 
 public:
@@ -58,14 +59,28 @@ public:
     // NOLINTEND
 
 public:
+    // prevent constructor by default
+    // NOLINTBEGIN
+    LevelStringDataProvider();
+    // NOLINTEND
+
+public:
     // constructor thunks
     // NOLINTBEGIN
-    MCNAPI void* $ctor(
+    MCNAPI void* $constructor(
         ::std::function<::Bedrock::PubSub::Subscription(::std::function<void(::LevelDataWrapper&)>)>
             registerLevelChangeCallback,
         ::std::vector<::std::function<::Bedrock::PubSub::Subscription(::std::function<void()>)>> subscriptionConnectors,
         ::std::unique_ptr<::Settings::IStringPropertyHandler>                                    delegate
     );
+    // NOLINTEND
+
+public:
+    // destructor thunk
+    // NOLINTBEGIN
+#if defined(LL_PLAT_A)
+    MCNAPI void $destructor();
+#endif
     // NOLINTEND
 
 public:
@@ -78,6 +93,14 @@ public:
     MCNAPI void $setValue(::std::string_view value);
 
     MCNAPI void $commitValue();
+    // NOLINTEND
+
+public:
+    // vftables
+    // NOLINTBEGIN
+#if defined(LL_PLAT_A)
+    MCNAPI static void** $vftable();
+#endif
     // NOLINTEND
 };
 

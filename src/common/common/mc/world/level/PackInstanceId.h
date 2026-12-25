@@ -9,36 +9,53 @@ struct PackInstanceId {
 public:
     // member variables
     // NOLINTBEGIN
-    ::ll::TypedStorage<8, 48, ::PackIdVersion> mPackId;
-    ::ll::TypedStorage<8, 32, ::std::string>   mSubpackName;
+    ::PackIdVersion mPackId;
+    ::std::string   mSubpackName;
     // NOLINTEND
-
-public:
-    // prevent constructor by default
-    PackInstanceId& operator=(PackInstanceId const&);
-    PackInstanceId();
 
 public:
     // member functions
     // NOLINTBEGIN
+    LL_PLATVAL_CA(MCAPI, MCNAPI) PackInstanceId(::PackIdVersion const& packId, ::std::string const& subpackName);
+
+#if !defined(LL_PLAT_A)
     MCAPI PackInstanceId(::PackInstanceId const&);
+#endif
 
-    MCAPI PackInstanceId(::PackIdVersion const& packId, ::std::string const& subpackName);
+    LL_PLATVAL_CA(MCAPI, MCNAPI) ~PackInstanceId();
 
-    MCAPI ~PackInstanceId();
+#if defined(LL_PLAT_A)
+    MCNAPI bool operator==(::PackInstanceId const& rhs) const;
+#endif
+    // NOLINTEND
+
+public:
+    // special member functions without symbols
+    // NOLINTBEGIN
+    PackInstanceId() = default;
+    // NOLINTEND
+
+public:
+    // prevent constructor by default
+    // NOLINTBEGIN
+#if !defined(LL_PLAT_A)
+    PackInstanceId& operator=(PackInstanceId const&);
+#endif
     // NOLINTEND
 
 public:
     // constructor thunks
     // NOLINTBEGIN
-    MCFOLD void* $ctor(::PackInstanceId const&);
+    LL_PLATVAL_CA(MCAPI, MCNAPI) void* $constructor(::PackIdVersion const& packId, ::std::string const& subpackName);
 
-    MCAPI void* $ctor(::PackIdVersion const& packId, ::std::string const& subpackName);
+#if !defined(LL_PLAT_A)
+    LL_PLATVAL_AS(MCFOLD, MCAPI) void* $constructor(::PackInstanceId const&);
+#endif
     // NOLINTEND
 
 public:
     // destructor thunk
     // NOLINTBEGIN
-    MCAPI void $dtor();
+    LL_PLATVAL_CA(MCAPI, MCNAPI) void $destructor();
     // NOLINTEND
 };

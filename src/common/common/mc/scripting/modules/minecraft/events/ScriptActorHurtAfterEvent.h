@@ -20,45 +20,51 @@ namespace ScriptModuleMinecraft {
 struct ScriptActorHurtAfterEvent {
 public:
     // ScriptActorHurtAfterEvent inner types define
+#if !defined(LL_PLAT_A)
     using QueueType = ::ScriptModuleMinecraft::ScriptActorHurtAfterEventIntermediateData;
+#endif
 
 public:
     // member variables
     // NOLINTBEGIN
-    ::ll::TypedStorage<8, 32, ::Scripting::StrongTypedObjectHandle<::ScriptModuleMinecraft::ScriptActor>> mHurtActor;
-    ::ll::TypedStorage<8, 88, ::ScriptModuleMinecraft::ScriptActorDamageSource>                           mDamageSource;
-    ::ll::TypedStorage<4, 4, float>                                                                       mDamage;
-    ::ll::
-        TypedStorage<8, 40, ::std::optional<::Scripting::StrongTypedObjectHandle<::ScriptModuleMinecraft::ScriptActor>>>
-            mDamagingActor;
-    ::ll::
-        TypedStorage<8, 40, ::std::optional<::Scripting::StrongTypedObjectHandle<::ScriptModuleMinecraft::ScriptActor>>>
-                                                                      mProjectile;
-    ::ll::TypedStorage<4, 4, ::SharedTypes::Legacy::ActorDamageCause> mCause;
-    ::ll::TypedStorage<8, 32, ::std::string>                          mStringCause;
+    ::Scripting::StrongTypedObjectHandle<::ScriptModuleMinecraft::ScriptActor>                  mHurtActor;
+    ::ScriptModuleMinecraft::ScriptActorDamageSource                                            mDamageSource;
+    float                                                                                       mDamage;
+    ::std::optional<::Scripting::StrongTypedObjectHandle<::ScriptModuleMinecraft::ScriptActor>> mDamagingActor;
+    ::std::optional<::Scripting::StrongTypedObjectHandle<::ScriptModuleMinecraft::ScriptActor>> mProjectile;
+    ::SharedTypes::Legacy::ActorDamageCause                                                     mCause;
+    ::std::string                                                                               mStringCause;
     // NOLINTEND
-
-public:
-    // prevent constructor by default
-    ScriptActorHurtAfterEvent();
 
 public:
     // member functions
     // NOLINTBEGIN
-    MCNAPI ScriptActorHurtAfterEvent(::ScriptModuleMinecraft::ScriptActorHurtAfterEvent const&);
-
     MCNAPI ScriptActorHurtAfterEvent(
         ::std::shared_ptr<::ScriptModuleMinecraft::ScriptActorHurtAfterEventIntermediateData> const& eventData,
         ::Scripting::WeakLifetimeScope const&                                                        scope
     );
 
-    MCNAPI ::ScriptModuleMinecraft::ScriptActorHurtAfterEvent&
-    operator=(::ScriptModuleMinecraft::ScriptActorHurtAfterEvent&&);
+    MCNAPI ScriptActorHurtAfterEvent(::ScriptModuleMinecraft::ScriptActorHurtAfterEvent const&);
+
+#if !defined(LL_PLAT_A)
+    MCNAPI ~ScriptActorHurtAfterEvent();
+#endif
 
     MCNAPI ::ScriptModuleMinecraft::ScriptActorHurtAfterEvent&
     operator=(::ScriptModuleMinecraft::ScriptActorHurtAfterEvent const&);
 
-    MCNAPI ~ScriptActorHurtAfterEvent();
+    MCNAPI ::ScriptModuleMinecraft::ScriptActorHurtAfterEvent&
+    operator=(::ScriptModuleMinecraft::ScriptActorHurtAfterEvent&&);
+
+#if defined(LL_PLAT_A)
+    MCNAPI ScriptActorHurtAfterEvent(::ScriptModuleMinecraft::ScriptActorHurtAfterEvent&&);
+#endif
+    // NOLINTEND
+
+public:
+    // prevent constructor by default
+    // NOLINTBEGIN
+    ScriptActorHurtAfterEvent();
     // NOLINTEND
 
 public:
@@ -72,18 +78,24 @@ public:
 public:
     // constructor thunks
     // NOLINTBEGIN
-    MCNAPI void* $ctor(::ScriptModuleMinecraft::ScriptActorHurtAfterEvent const&);
-
-    MCNAPI void* $ctor(
+    MCNAPI void* $constructor(
         ::std::shared_ptr<::ScriptModuleMinecraft::ScriptActorHurtAfterEventIntermediateData> const& eventData,
         ::Scripting::WeakLifetimeScope const&                                                        scope
     );
+
+    MCNAPI void* $constructor(::ScriptModuleMinecraft::ScriptActorHurtAfterEvent const&);
+
+#if defined(LL_PLAT_A)
+    MCNAPI void* $constructor(::ScriptModuleMinecraft::ScriptActorHurtAfterEvent&&);
+#endif
     // NOLINTEND
 
 public:
     // destructor thunk
     // NOLINTBEGIN
-    MCNAPI void $dtor();
+#if !defined(LL_PLAT_A)
+    MCNAPI void $destructor();
+#endif
     // NOLINTEND
 };
 

@@ -12,19 +12,27 @@ class GeoTypeResolver {
 public:
     // member variables
     // NOLINTBEGIN
-    ::ll::TypedStorage<8, 64, ::std::unordered_map<::HashedString, ::BlockGeoType::GeoType>> mGeoTypeMap;
+    ::std::unordered_map<::HashedString, ::BlockGeoType::GeoType> mGeoTypeMap;
     // NOLINTEND
 
 public:
     // member functions
     // NOLINTBEGIN
     MCNAPI GeoTypeResolver();
+
+    MCNAPI ~GeoTypeResolver();
     // NOLINTEND
 
 public:
     // constructor thunks
     // NOLINTBEGIN
-    MCNAPI void* $ctor();
+    MCNAPI void* $constructor();
+    // NOLINTEND
+
+public:
+    // destructor thunk
+    // NOLINTBEGIN
+    MCNAPI void $destructor();
     // NOLINTEND
 };
 

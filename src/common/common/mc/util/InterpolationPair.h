@@ -6,13 +6,7 @@ struct InterpolationPair {
 public:
     // member variables
     // NOLINTBEGIN
-    ::ll::UntypedStorage<4, 4> mUnkd23e2c;
-    ::ll::UntypedStorage<4, 4> mUnk41f2e3;
+    ::ll::UntypedStorage<4, 4> mUnkaec201;
+    ::ll::UntypedStorage<4, 4> mUnkbd2d2c;
     // NOLINTEND
-
-public:
-    // prevent constructor by default
-    InterpolationPair& operator=(InterpolationPair const&);
-    InterpolationPair(InterpolationPair const&);
-    InterpolationPair();
 };

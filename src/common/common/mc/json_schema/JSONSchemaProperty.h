@@ -15,22 +15,15 @@ struct JSONSchemaProperty {
 public:
     // member variables
     // NOLINTBEGIN
-    ::ll::UntypedStorage<8, 32> mUnk110567;
-    ::ll::UntypedStorage<1, 1>  mUnk4e5112;
-    ::ll::UntypedStorage<1, 1>  mUnk8eba3a;
-    ::ll::UntypedStorage<8, 24> mUnkfb161b;
+    ::ll::UntypedStorage<8, LL_PLATVAL_CA(32, 24)> mUnk4458eb;
+    ::ll::UntypedStorage<1, 1>                     mUnk1e3918;
+    ::ll::UntypedStorage<1, 1>                     mUnk6a8244;
+    ::ll::UntypedStorage<8, 24>                    mUnk1233e4;
     // NOLINTEND
-
-public:
-    // prevent constructor by default
-    JSONSchemaProperty& operator=(JSONSchemaProperty const&);
-    JSONSchemaProperty();
 
 public:
     // member functions
     // NOLINTBEGIN
-    MCNAPI JSONSchemaProperty(::JSONSchemaProperty const&);
-
     MCNAPI JSONSchemaProperty(
         ::std::string    filename,
         ::JSONSchemaArea areaType,
@@ -38,23 +31,49 @@ public:
         ::SemVersion     optionalVersion
     );
 
-    MCNAPI ::JSONSchemaProperty& operator=(::JSONSchemaProperty&&);
+    MCNAPI JSONSchemaProperty(::JSONSchemaProperty const&);
 
     MCNAPI ~JSONSchemaProperty();
+
+#if !defined(LL_PLAT_A)
+    MCNAPI ::JSONSchemaProperty& operator=(::JSONSchemaProperty&&);
+#endif
+    // NOLINTEND
+
+public:
+    // special member functions without symbols
+    // NOLINTBEGIN
+    JSONSchemaProperty(::JSONSchemaProperty&&) = default;
+
+    ::JSONSchemaProperty& operator=(::JSONSchemaProperty const&) = default;
+
+#if defined(LL_PLAT_A)
+    ::JSONSchemaProperty& operator=(::JSONSchemaProperty&&) = default;
+#endif
+    // NOLINTEND
+
+public:
+    // prevent constructor by default
+    // NOLINTBEGIN
+    JSONSchemaProperty();
     // NOLINTEND
 
 public:
     // constructor thunks
     // NOLINTBEGIN
-    MCNAPI void* $ctor(::JSONSchemaProperty const&);
+    MCNAPI void* $constructor(
+        ::std::string    filename,
+        ::JSONSchemaArea areaType,
+        ::JSONSchemaPath pathType,
+        ::SemVersion     optionalVersion
+    );
 
-    MCNAPI void*
-    $ctor(::std::string filename, ::JSONSchemaArea areaType, ::JSONSchemaPath pathType, ::SemVersion optionalVersion);
+    MCNAPI void* $constructor(::JSONSchemaProperty const&);
     // NOLINTEND
 
 public:
     // destructor thunk
     // NOLINTBEGIN
-    MCNAPI void $dtor();
+    MCNAPI void $destructor();
     // NOLINTEND
 };

@@ -4,7 +4,7 @@
 
 namespace cereal {
 
-enum class JSONSchemaOutput : uchar {
+enum class JSONSchemaOutput : bool {
     Exclude = 0,
     Include = 1,
 };

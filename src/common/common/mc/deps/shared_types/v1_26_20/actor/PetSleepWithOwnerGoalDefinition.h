@@ -16,10 +16,10 @@ struct PetSleepWithOwnerGoalDefinition : public ::SharedTypes::BaseGoalDefinitio
 public:
     // member variables
     // NOLINTBEGIN
-    ::ll::TypedStorage<4, 4, float> mSpeedModifier;
-    ::ll::TypedStorage<4, 4, int>   mSearchRange;
-    ::ll::TypedStorage<4, 4, int>   mSearchHeight;
-    ::ll::TypedStorage<4, 4, float> mGoalRadius;
+    float mSpeedModifier;
+    int   mSearchRange;
+    int   mSearchHeight;
+    float mGoalRadius;
     // NOLINTEND
 
 public:
@@ -31,7 +31,9 @@ public:
 public:
     // static variables
     // NOLINTBEGIN
-    MCNAPI static ::std::string_view const& NAME();
+#if !defined(LL_PLAT_A)
+    MCAPI static ::std::string_view const& NAME();
+#endif
     // NOLINTEND
 };
 

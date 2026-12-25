@@ -3,8 +3,10 @@
 #include "mc/_HeaderOutputPredefine.h"
 
 // auto generated inclusion list
+#include "mc/world/actor/Mob.h"
 #include "mc/world/actor/ai/util/ExpiringTick.h"
 #include "mc/world/actor/animal/Animal.h"
+#include "mc/world/level/Tick.h"
 
 // auto generated forward declare list
 // clang-format off
@@ -28,14 +30,10 @@ public:
 public:
     // member variables
     // NOLINTBEGIN
-    ::ll::TypedStorage<1, 1, ::Camel::SittingState>            mLastSittingState;
-    ::ll::TypedStorage<8, 24, ::std::optional<::ExpiringTick>> mDashCooldown;
-    ::ll::TypedStorage<1, 1, bool>                             mWasInCooldown;
+    ::Camel::SittingState           mLastSittingState;
+    ::std::optional<::ExpiringTick> mDashCooldown;
+    bool                            mWasInCooldown;
     // NOLINTEND
-
-public:
-    // prevent constructor by default
-    Camel();
 
 public:
     // virtual functions
@@ -44,9 +42,17 @@ public:
 
     virtual void normalTick() /*override*/;
 
+#if !defined(LL_PLAT_A)
+    virtual ::Vec3 getInterpolatedRidingOffset(float, int) const /*override*/;
+#endif
+
+#if defined(LL_PLAT_A)
     virtual ::Vec3 getInterpolatedRidingOffset(float, int const) const /*override*/;
+#endif
 
     virtual float _getWalkTargetValue(::BlockPos const& pos) /*override*/;
+
+    virtual ~Camel() /*override*/ = default;
     // NOLINTEND
 
 public:
@@ -57,12 +63,22 @@ public:
         ::ActorDefinitionIdentifier const& definitionName,
         ::EntityContext&                   entityContext
     );
+
+#if defined(LL_PLAT_A)
+    MCNAPI ::std::optional<::ExpiringTick> getDashCooldown() const;
+#endif
+    // NOLINTEND
+
+public:
+    // prevent constructor by default
+    // NOLINTBEGIN
+    Camel();
     // NOLINTEND
 
 public:
     // constructor thunks
     // NOLINTBEGIN
-    MCNAPI void* $ctor(
+    MCNAPI void* $constructor(
         ::ActorDefinitionGroup*            definitions,
         ::ActorDefinitionIdentifier const& definitionName,
         ::EntityContext&                   entityContext
@@ -76,10 +92,22 @@ public:
 
     MCNAPI void $normalTick();
 
+#if !defined(LL_PLAT_A)
+    MCNAPI ::Vec3 $getInterpolatedRidingOffset(float, int) const;
+#endif
+
+#if defined(LL_PLAT_A)
     MCNAPI ::Vec3 $getInterpolatedRidingOffset(float, int const) const;
+#endif
 
     MCNAPI float $_getWalkTargetValue(::BlockPos const& pos);
+    // NOLINTEND
 
-
+public:
+    // vftables
+    // NOLINTBEGIN
+#if defined(LL_PLAT_A)
+    MCNAPI static void** $vftable();
+#endif
     // NOLINTEND
 };

@@ -4,15 +4,19 @@
 
 // auto generated inclusion list
 #include "mc/external/webrtc/MediaReceiveChannelInterface.h"
+#if !defined(LL_PLAT_A)
 #include "mc/external/webrtc/RtcpMode.h"
+#endif
 
 // auto generated forward declare list
 // clang-format off
+#if !defined(LL_PLAT_A)
 namespace webrtc { class AudioSinkInterface; }
 namespace webrtc { class RtpSource; }
 namespace webrtc { struct AudioReceiverParameters; }
 namespace webrtc { struct RtpParameters; }
 namespace webrtc { struct VoiceMediaReceiveInfo; }
+#endif
 // clang-format on
 
 namespace webrtc {
@@ -21,6 +25,7 @@ class VoiceMediaReceiveChannelInterface : public ::webrtc::MediaReceiveChannelIn
 public:
     // virtual functions
     // NOLINTBEGIN
+#if !defined(LL_PLAT_A)
     virtual bool SetReceiverParameters(::webrtc::AudioReceiverParameters const&) = 0;
 
     virtual ::webrtc::RtpParameters GetRtpReceiverParameters(uint) const = 0;
@@ -50,6 +55,7 @@ public:
     virtual void SetReceiveNonSenderRttEnabled(bool) = 0;
 
     virtual ~VoiceMediaReceiveChannelInterface() /*override*/ = default;
+#endif
     // NOLINTEND
 };
 

@@ -18,21 +18,17 @@ class SuggestedContentOffersScreenController : public ::MainMenuScreenController
 public:
     // member variables
     // NOLINTBEGIN
-    ::ll::TypedStorage<4, 4, ::StoreNavigationOrigin>                              mStoreOrigin;
-    ::ll::TypedStorage<8, 32, ::std::string const>                                 mOptionalBindingSuffix;
-    ::ll::TypedStorage<8, 32, ::std::string const>                                 mDefaultTitleString;
-    ::ll::TypedStorage<8, 32, ::std::string const>                                 mUpsellQueryName;
-    ::ll::TypedStorage<8, 16, ::std::shared_ptr<::SuggestedContentOffersProvider>> mOffersProvider;
+    ::StoreNavigationOrigin                             mStoreOrigin;
+    ::std::string const                                 mOptionalBindingSuffix;
+    ::std::string const                                 mDefaultTitleString;
+    ::std::string const                                 mUpsellQueryName;
+    ::std::shared_ptr<::SuggestedContentOffersProvider> mOffersProvider;
     // NOLINTEND
-
-public:
-    // prevent constructor by default
-    SuggestedContentOffersScreenController();
 
 public:
     // virtual functions
     // NOLINTBEGIN
-    virtual ~SuggestedContentOffersScreenController() /*override*/ = default;
+    virtual ~SuggestedContentOffersScreenController() /*override*/;
 
     virtual void onCreation() /*override*/;
 
@@ -56,15 +52,29 @@ public:
     // NOLINTEND
 
 public:
+    // prevent constructor by default
+    // NOLINTBEGIN
+    SuggestedContentOffersScreenController();
+    // NOLINTEND
+
+public:
     // constructor thunks
     // NOLINTBEGIN
-    MCNAPI void* $ctor(
+    MCNAPI void* $constructor(
         ::std::shared_ptr<::MainMenuScreenModel> model,
         ::std::string const&                     upsellQueryName,
         ::StoreNavigationOrigin                  storeOrigin,
         ::std::string const&                     defaultTitleString,
         ::std::string const&                     optionalBindingSuffix
     );
+    // NOLINTEND
+
+public:
+    // destructor thunk
+    // NOLINTBEGIN
+#if defined(LL_PLAT_A)
+    MCNAPI void $destructor();
+#endif
     // NOLINTEND
 
 public:
@@ -75,5 +85,15 @@ public:
     MCNAPI ::ui::DirtyFlag $tick();
 
     MCNAPI ::ui::DirtyFlag $handleGameEventNotification(::ui::GameEventNotification notification);
+    // NOLINTEND
+
+public:
+    // vftables
+    // NOLINTBEGIN
+#if defined(LL_PLAT_A)
+    MCNAPI static void** $vftable();
+
+    MCNAPI static void** $vftableForEnableNonOwnerReferences();
+#endif
     // NOLINTEND
 };

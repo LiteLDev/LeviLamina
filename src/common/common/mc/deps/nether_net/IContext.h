@@ -19,7 +19,7 @@ class IContext : public ::Bedrock::EnableNonOwnerReferences {
 public:
     // virtual functions
     // NOLINTBEGIN
-    virtual ~IContext() /*override*/ = default;
+    virtual ~IContext() /*override*/;
 
     virtual ::NetherNet::RtcThreadManager const& getSignalThread() const = 0;
 
@@ -35,7 +35,13 @@ public:
 
     virtual ::NetherNet::GlobalConfiguration const& getGlobalConfig() const = 0;
 
+#if !defined(LL_PLAT_A)
     virtual void _logMessage(::NetherNet::LogSeverity level, char const* fmt, char* args) const = 0;
+#endif
+
+#if defined(LL_PLAT_A)
+    virtual void _logMessage(::NetherNet::LogSeverity, char const*, __builtin_va_list) const = 0;
+#endif
 
     virtual void setLoggingLevel(::NetherNet::LogSeverity min) = 0;
     // NOLINTEND
@@ -44,6 +50,14 @@ public:
     // member functions
     // NOLINTBEGIN
     MCNAPI void logMessage(::NetherNet::LogSeverity level, char const* fmt, ...) const;
+    // NOLINTEND
+
+public:
+    // vftables
+    // NOLINTBEGIN
+#if defined(LL_PLAT_A)
+    MCNAPI static void** $vftable();
+#endif
     // NOLINTEND
 };
 

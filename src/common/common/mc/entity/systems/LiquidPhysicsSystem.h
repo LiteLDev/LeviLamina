@@ -2,9 +2,6 @@
 
 #include "mc/_HeaderOutputPredefine.h"
 
-// auto generated inclusion list
-#include "mc/deps/ecs/Optional.h"
-
 // auto generated forward declare list
 // clang-format off
 class IConstBlockSource;
@@ -16,9 +13,11 @@ struct StateVectorComponent;
 struct SubBBsComponent;
 struct TickingSystemWithInfo;
 struct UpdateWaterStateRequestComponent;
+template <typename T0> class Optional;
 // clang-format on
 
 namespace LiquidPhysicsSystem {
+
 // functions
 // NOLINTBEGIN
 MCNAPI void _liquidBlockFetch(
@@ -32,7 +31,15 @@ MCNAPI void _liquidBlockFetch(
     ::IConstBlockSource const&                 region
 );
 
+#if !defined(LL_PLAT_A)
 MCNAPI ::TickingSystemWithInfo createFilterSystem(bool isClientSide);
+#endif
+
+#if defined(LL_PLAT_A)
+MCNAPI ::TickingSystemWithInfo createFilterSystem(bool const isClientSide);
+
+MCNAPI ::TickingSystemWithInfo createLiquidFetchingSystem();
+#endif
 // NOLINTEND
 
 } // namespace LiquidPhysicsSystem

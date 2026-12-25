@@ -21,25 +21,17 @@ class RealmsPurchaseQuery : public ::OreUI::QueryBase<::OreUI::RealmsPurchaseQue
 public:
     // member variables
     // NOLINTBEGIN
-    ::ll::TypedStorage<8, 16, ::std::weak_ptr<::Realms::RealmsPurchase>> mRealmsPurchase;
-    ::ll::TypedStorage<8, 16, ::Bedrock::PubSub::Subscription>           mStateChangedSubscription;
-    ::ll::TypedStorage<8, 176, ::OreUI::Property<::Realms::RealmsPurchaseState, ::Realms::RealmsPurchaseState>> mState;
-    ::ll::TypedStorage<
-        8,
-        176,
-        ::OreUI::Property<::Realms::RealmsPurchaseFailureReason, ::Realms::RealmsPurchaseFailureReason>>
-                                                              mFailureReason;
-    ::ll::TypedStorage<8, 176, ::OreUI::Property<bool, bool>> mPurchaseDisabledDueToStoreVersion;
+    ::std::weak_ptr<::Realms::RealmsPurchase>                                       mRealmsPurchase;
+    ::Bedrock::PubSub::Subscription                                                 mStateChangedSubscription;
+    ::OreUI::Property<::Realms::RealmsPurchaseState, ::Realms::RealmsPurchaseState> mState;
+    ::OreUI::Property<::Realms::RealmsPurchaseFailureReason, ::Realms::RealmsPurchaseFailureReason> mFailureReason;
+    ::OreUI::Property<bool, bool> mPurchaseDisabledDueToStoreVersion;
     // NOLINTEND
-
-public:
-    // prevent constructor by default
-    RealmsPurchaseQuery();
 
 public:
     // virtual functions
     // NOLINTBEGIN
-    virtual ~RealmsPurchaseQuery() /*override*/ = default;
+    virtual ~RealmsPurchaseQuery() /*override*/;
     // NOLINTEND
 
 public:
@@ -49,15 +41,39 @@ public:
     // NOLINTEND
 
 public:
+    // prevent constructor by default
+    // NOLINTBEGIN
+    RealmsPurchaseQuery();
+    // NOLINTEND
+
+public:
     // static variables
     // NOLINTBEGIN
-    MCNAPI static ::std::add_lvalue_reference_t<char const[]> NAME();
+    MCNAPI static ::std::add_lvalue_reference_t<char const[49]> NAME();
     // NOLINTEND
 
 public:
     // constructor thunks
     // NOLINTBEGIN
-    MCNAPI void* $ctor(::OreUI::GameDependencies const& game);
+    MCNAPI void* $constructor(::OreUI::GameDependencies const& game);
+    // NOLINTEND
+
+public:
+    // destructor thunk
+    // NOLINTBEGIN
+#if defined(LL_PLAT_A)
+    MCNAPI void $destructor();
+#endif
+    // NOLINTEND
+
+public:
+    // vftables
+    // NOLINTBEGIN
+#if defined(LL_PLAT_A)
+    MCNAPI static void** $vftable();
+
+    MCNAPI static void** $vftableForPropertyObject();
+#endif
     // NOLINTEND
 };
 

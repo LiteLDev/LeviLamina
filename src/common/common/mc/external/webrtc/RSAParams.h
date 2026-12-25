@@ -8,15 +8,9 @@ struct RSAParams {
 public:
     // member variables
     // NOLINTBEGIN
-    ::ll::UntypedStorage<4, 4> mUnkddc7cf;
-    ::ll::UntypedStorage<4, 4> mUnk61a0c3;
+    ::ll::UntypedStorage<4, 4> mUnkee8946;
+    ::ll::UntypedStorage<4, 4> mUnk6dee4b;
     // NOLINTEND
-
-public:
-    // prevent constructor by default
-    RSAParams& operator=(RSAParams const&);
-    RSAParams(RSAParams const&);
-    RSAParams();
 };
 
 } // namespace webrtc

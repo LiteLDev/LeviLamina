@@ -4,6 +4,9 @@
 
 namespace mce {
 
-enum class AllowDroppingMips : uchar {};
+enum class AllowDroppingMips : uchar {
+    Yes = 0,
+    No  = 1,
+};
 
 }

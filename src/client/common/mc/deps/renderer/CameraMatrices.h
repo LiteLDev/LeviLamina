@@ -8,16 +8,19 @@ struct CameraMatrices {
 public:
     // member variables
     // NOLINTBEGIN
-    ::ll::UntypedStorage<4, 64> mUnkefc815;
-    ::ll::UntypedStorage<4, 64> mUnka1265e;
-    ::ll::UntypedStorage<4, 64> mUnk421921;
+    ::ll::UntypedStorage<4, 64> mUnk262b9c;
+    ::ll::UntypedStorage<4, 64> mUnke3e6b1;
+    ::ll::UntypedStorage<4, 64> mUnkca0228;
     // NOLINTEND
 
 public:
     // prevent constructor by default
+    // NOLINTBEGIN
+#if defined(LL_PLAT_C)
     CameraMatrices& operator=(CameraMatrices const&);
-    CameraMatrices(CameraMatrices const&);
     CameraMatrices();
+#endif
+    // NOLINTEND
 };
 
 } // namespace mce

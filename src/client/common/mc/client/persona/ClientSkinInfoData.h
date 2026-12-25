@@ -10,6 +10,9 @@
 
 // auto generated forward declare list
 // clang-format off
+#if defined(LL_PLAT_A)
+class AnimatedImageData;
+#endif
 class SerializedSkinRef;
 // clang-format on
 
@@ -17,14 +20,14 @@ class ClientSkinInfoData : public ::SkinInfoData {
 public:
     // member variables
     // NOLINTBEGIN
-    ::ll::TypedStorage<1, 1, ::SubClientId>                    mSubClientId;
-    ::ll::TypedStorage<8, 48, ::BedrockTexture>                mSkinTexture;
-    ::ll::TypedStorage<8, 24, ::std::vector<::BedrockTexture>> mSkinAnimatedTextures;
-    ::ll::TypedStorage<8, 48, ::BedrockTexture>                mCapeTexture;
-    ::ll::TypedStorage<8, 48, ::mce::Image>                    mLodSkinImage;
-    ::ll::TypedStorage<8, 48, ::BedrockTexture>                mLodSkinTexture;
-    ::ll::TypedStorage<8, 32, ::std::string>                   mLodSkinProfileHash;
-    ::ll::TypedStorage<1, 1, bool>                             mValid;
+    ::SubClientId                   mSubClientId;
+    ::BedrockTexture                mSkinTexture;
+    ::std::vector<::BedrockTexture> mSkinAnimatedTextures;
+    ::BedrockTexture                mCapeTexture;
+    ::mce::Image                    mLodSkinImage;
+    ::BedrockTexture                mLodSkinTexture;
+    ::std::string                   mLodSkinProfileHash;
+    bool                            mValid;
     // NOLINTEND
 
 public:
@@ -44,33 +47,80 @@ public:
 public:
     // member functions
     // NOLINTBEGIN
-    MCAPI ClientSkinInfoData();
+    LL_PLATVAL_SC(MCNAPI, MCAPI) ClientSkinInfoData();
 
-    MCAPI void setSkinAnimatedTextures(::std::vector<::BedrockTexture>&& newTextures);
+#if defined(LL_PLAT_A)
+    MCNAPI ::mce::Image const* getCapeImage() const;
 
-    MCAPI bool trySetLodSkinImage(::mce::Image&& image, ::std::string const& profileHash);
+    MCNAPI ::BedrockTexture const& getCapeTexture();
 
-    MCAPI void unload();
+    MCNAPI ::mce::Image const* getLodSkinImage() const;
+
+    MCNAPI ::BedrockTexture const& getLodSkinTexture() const;
+
+    MCNAPI ::std::vector<::AnimatedImageData> const& getSkinAnimatedImages() const;
+
+    MCNAPI ::std::vector<::BedrockTexture> const& getSkinAnimatedTextures() const;
+
+    MCNAPI ::mce::Image const* getSkinImage() const;
+
+    MCNAPI ::BedrockTexture const& getSkinTexture();
+
+    MCNAPI void setCapeTexture(::BedrockTexture&& newTexture);
+
+    MCNAPI void setLodSkinTexture(::BedrockTexture&& newTexture);
+#endif
+
+    LL_PLATVAL_SC(MCNAPI, MCAPI) void setSkinAnimatedTextures(::std::vector<::BedrockTexture>&& newTextures);
+
+#if defined(LL_PLAT_A)
+    MCNAPI void setSkinTexture(::BedrockTexture&& newTexture);
+#endif
+
+    LL_PLATVAL_SC(MCNAPI, MCAPI) bool trySetLodSkinImage(::mce::Image&& image, ::std::string const& profileHash);
+
+    LL_PLATVAL_SC(MCNAPI, MCAPI) void unload();
+    // NOLINTEND
+
+public:
+    // special member functions without symbols
+    // NOLINTBEGIN
+    ClientSkinInfoData(::ClientSkinInfoData const&) = default;
+
+#if defined(LL_PLAT_C)
+    explicit ClientSkinInfoData(::SubClientId);
+#endif
+
+#if defined(LL_PLAT_A)
+    explicit ClientSkinInfoData(::SubClientId const);
+#endif
+    // NOLINTEND
+
+public:
+    // prevent constructor by default
+    // NOLINTBEGIN
+    ClientSkinInfoData& operator=(ClientSkinInfoData const&);
     // NOLINTEND
 
 public:
     // constructor thunks
     // NOLINTBEGIN
-    MCAPI void* $ctor();
+    LL_PLATVAL_SC(MCNAPI, MCAPI) void* $constructor();
     // NOLINTEND
 
 public:
     // destructor thunk
     // NOLINTBEGIN
-    MCAPI void $dtor();
+    LL_PLATVAL_SC(MCNAPI, MCAPI) void $destructor();
     // NOLINTEND
 
 public:
     // virtual function thunks
     // NOLINTBEGIN
-    MCAPI void $updateSkin(::SerializedSkinRef const& skin, ::mce::Image const* skinData, ::mce::Image const* capeData);
+    LL_PLATVAL_SC(MCNAPI, MCAPI)
+    void $updateSkin(::SerializedSkinRef const& skin, ::mce::Image const* skinData, ::mce::Image const* capeData);
 
-    MCAPI bool $hasValidTexture();
+    LL_PLATVAL_SC(MCNAPI, MCAPI) bool $hasValidTexture();
     // NOLINTEND
 
 public:

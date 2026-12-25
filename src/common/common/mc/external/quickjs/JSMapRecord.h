@@ -6,17 +6,20 @@ struct JSMapRecord {
 public:
     // member variables
     // NOLINTBEGIN
-    ::ll::UntypedStorage<4, 4>  mUnkbaed45;
-    int                         mUnk9816e4 : 8;
-    ::ll::UntypedStorage<8, 16> mUnkec432e;
-    ::ll::UntypedStorage<8, 8>  mUnk6d3622;
-    ::ll::UntypedStorage<8, 16> mUnk88818f;
-    ::ll::UntypedStorage<8, 16> mUnk4c0fa0;
+    ::ll::UntypedStorage<4, 4>  mUnke8e065;
+    int                         mUnk6664cc : 8;
+    ::ll::UntypedStorage<8, 16> mUnk91083c;
+    ::ll::UntypedStorage<8, 8>  mUnkc7b8ce;
+    ::ll::UntypedStorage<8, 16> mUnk9c42b3;
+    ::ll::UntypedStorage<8, 16> mUnk94e15e;
     // NOLINTEND
 
 public:
     // prevent constructor by default
+    // NOLINTBEGIN
+#if !defined(LL_PLAT_A)
     JSMapRecord& operator=(JSMapRecord const&);
-    JSMapRecord(JSMapRecord const&);
     JSMapRecord();
+#endif
+    // NOLINTEND
 };

@@ -18,14 +18,8 @@ class CameraClientInstance : public ::ICameraClientInstance {
 public:
     // member variables
     // NOLINTBEGIN
-    ::ll::TypedStorage<8, 8, ::IClientInstance&> mClient;
+    ::IClientInstance& mClient;
     // NOLINTEND
-
-public:
-    // prevent constructor by default
-    CameraClientInstance& operator=(CameraClientInstance const&);
-    CameraClientInstance(CameraClientInstance const&);
-    CameraClientInstance();
 
 public:
     // virtual functions
@@ -43,6 +37,22 @@ public:
     virtual ::Vec2 getLookDelta() /*override*/;
 
     virtual float getSecondsSinceProgramStart() /*override*/;
+
+    virtual ~CameraClientInstance() /*override*/ = default;
+    // NOLINTEND
+
+public:
+    // special member functions without symbols
+    // NOLINTBEGIN
+    explicit CameraClientInstance(::IClientInstance&);
+    // NOLINTEND
+
+public:
+    // prevent constructor by default
+    // NOLINTBEGIN
+    CameraClientInstance& operator=(CameraClientInstance const&);
+    CameraClientInstance();
+    CameraClientInstance(CameraClientInstance const&);
     // NOLINTEND
 
 public:
@@ -61,5 +71,13 @@ public:
     MCNAPI ::Vec2 $getLookDelta();
 
     MCNAPI float $getSecondsSinceProgramStart();
+    // NOLINTEND
+
+public:
+    // vftables
+    // NOLINTBEGIN
+#if defined(LL_PLAT_A)
+    MCNAPI static void** $vftable();
+#endif
     // NOLINTEND
 };

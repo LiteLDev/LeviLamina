@@ -17,22 +17,36 @@ struct DimensionDocument {
 public:
     // member variables
     // NOLINTBEGIN
-    ::ll::TypedStorage<8, 32, ::std::string>                                           mFormatVersion;
-    ::ll::TypedStorage<8, 72, ::SharedTypes::v1_21_60::DimensionDefinition::Dimension> mDimension;
+    ::std::string                                           mFormatVersion;
+    ::SharedTypes::v1_21_60::DimensionDefinition::Dimension mDimension;
     // NOLINTEND
-
-public:
-    // prevent constructor by default
-    DimensionDocument(DimensionDocument const&);
-    DimensionDocument();
 
 public:
     // member functions
     // NOLINTBEGIN
+    MCNAPI ~DimensionDocument();
+
+#if !defined(LL_PLAT_A)
     MCNAPI ::SharedTypes::v1_21_60::DimensionDefinition::DimensionDocument&
     operator=(::SharedTypes::v1_21_60::DimensionDefinition::DimensionDocument const&);
+#endif
 
-    MCNAPI ~DimensionDocument();
+#if defined(LL_PLAT_A)
+    MCNAPI DimensionDocument(::SharedTypes::v1_21_60::DimensionDefinition::DimensionDocument const&);
+#endif
+    // NOLINTEND
+
+public:
+    // prevent constructor by default
+    // NOLINTBEGIN
+#if !defined(LL_PLAT_A)
+    DimensionDocument();
+    DimensionDocument(DimensionDocument const&);
+#endif
+
+#if defined(LL_PLAT_A)
+    DimensionDocument& operator=(DimensionDocument const&);
+#endif
     // NOLINTEND
 
 public:
@@ -48,9 +62,17 @@ public:
     // NOLINTEND
 
 public:
+    // constructor thunks
+    // NOLINTBEGIN
+#if defined(LL_PLAT_A)
+    MCNAPI void* $constructor(::SharedTypes::v1_21_60::DimensionDefinition::DimensionDocument const&);
+#endif
+    // NOLINTEND
+
+public:
     // destructor thunk
     // NOLINTBEGIN
-    MCNAPI void $dtor();
+    MCNAPI void $destructor();
     // NOLINTEND
 };
 

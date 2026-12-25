@@ -16,13 +16,19 @@ public:
     // clang-format on
 
     // PlayerUpdateEntityOverridesPacketPayload inner types define
+    using Update = ::std::variant<
+        ::PlayerUpdateEntityOverridesPacketPayload::ClearOverride,
+        ::PlayerUpdateEntityOverridesPacketPayload::RemoveOverride,
+        ::PlayerUpdateEntityOverridesPacketPayload::IntOverride,
+        ::PlayerUpdateEntityOverridesPacketPayload::FloatOverride>;
+
     struct ClearOverride {};
 
     struct FloatOverride {
     public:
         // member variables
         // NOLINTBEGIN
-        ::ll::TypedStorage<4, 4, float> mValue;
+        float mValue;
         // NOLINTEND
     };
 
@@ -30,31 +36,72 @@ public:
     public:
         // member variables
         // NOLINTBEGIN
-        ::ll::TypedStorage<4, 4, int> mValue;
+        int mValue;
         // NOLINTEND
     };
 
     struct RemoveOverride {};
 
-    using Update = ::std::variant<
-        ::PlayerUpdateEntityOverridesPacketPayload::ClearOverride,
-        ::PlayerUpdateEntityOverridesPacketPayload::RemoveOverride,
-        ::PlayerUpdateEntityOverridesPacketPayload::IntOverride,
-        ::PlayerUpdateEntityOverridesPacketPayload::FloatOverride>;
-
 public:
     // member variables
     // NOLINTBEGIN
-    ::ll::TypedStorage<8, 8, ::ActorUniqueID> mId;
-    ::ll::TypedStorage<4, 4, uint>            mPropertyIndex;
-    ::ll::TypedStorage<
-        4,
-        8,
+    ::ActorUniqueID mId;
+    uint            mPropertyIndex;
+    ::std::variant<
+        ::PlayerUpdateEntityOverridesPacketPayload::ClearOverride,
+        ::PlayerUpdateEntityOverridesPacketPayload::RemoveOverride,
+        ::PlayerUpdateEntityOverridesPacketPayload::IntOverride,
+        ::PlayerUpdateEntityOverridesPacketPayload::FloatOverride>
+        mUpdate;
+    // NOLINTEND
+
+public:
+    // member functions
+    // NOLINTBEGIN
+#if defined(LL_PLAT_A)
+    MCNAPI PlayerUpdateEntityOverridesPacketPayload(
+        ::ActorUniqueID id,
+        uint            propertyIndex,
         ::std::variant<
             ::PlayerUpdateEntityOverridesPacketPayload::ClearOverride,
             ::PlayerUpdateEntityOverridesPacketPayload::RemoveOverride,
             ::PlayerUpdateEntityOverridesPacketPayload::IntOverride,
-            ::PlayerUpdateEntityOverridesPacketPayload::FloatOverride>>
-        mUpdate;
+            ::PlayerUpdateEntityOverridesPacketPayload::FloatOverride> update
+    );
+#endif
+    // NOLINTEND
+
+public:
+    // special member functions without symbols
+    // NOLINTBEGIN
+    PlayerUpdateEntityOverridesPacketPayload() = default;
+
+#if !defined(LL_PLAT_A)
+    PlayerUpdateEntityOverridesPacketPayload(
+        ::ActorUniqueID id,
+        uint            propertyIndex,
+        ::std::variant<
+            ::PlayerUpdateEntityOverridesPacketPayload::ClearOverride,
+            ::PlayerUpdateEntityOverridesPacketPayload::RemoveOverride,
+            ::PlayerUpdateEntityOverridesPacketPayload::IntOverride,
+            ::PlayerUpdateEntityOverridesPacketPayload::FloatOverride> update
+    );
+#endif
+    // NOLINTEND
+
+public:
+    // constructor thunks
+    // NOLINTBEGIN
+#if defined(LL_PLAT_A)
+    MCNAPI void* $constructor(
+        ::ActorUniqueID id,
+        uint            propertyIndex,
+        ::std::variant<
+            ::PlayerUpdateEntityOverridesPacketPayload::ClearOverride,
+            ::PlayerUpdateEntityOverridesPacketPayload::RemoveOverride,
+            ::PlayerUpdateEntityOverridesPacketPayload::IntOverride,
+            ::PlayerUpdateEntityOverridesPacketPayload::FloatOverride> update
+    );
+#endif
     // NOLINTEND
 };

@@ -6,7 +6,6 @@
 #include "mc/deps/core/math/Vec3.h"
 #include "mc/server/commands/CommandPosition.h"
 #include "mc/world/actor/selectors/ActorSelectorType.h"
-#include "mc/world/actor/selectors/InvertableFilter.h"
 #include "mc/world/level/GameType.h"
 
 // auto generated forward declare list
@@ -16,33 +15,34 @@ struct CodeBuilderSelectorFilter;
 struct HasItemFilter;
 struct HasPermissionFilter;
 struct HasPropertyFilter;
+template <typename T0> struct InvertableFilter;
 // clang-format on
 
 struct ActorSelectorArgs {
 public:
     // member variables
     // NOLINTBEGIN
-    ::ll::TypedStorage<4, 4, ::ActorSelectorType>                               mSelectionType;
-    ::ll::TypedStorage<8, 40, ::std::optional<::std::string>>                   mExplicitId;
-    ::ll::TypedStorage<8, 24, ::std::vector<::InvertableFilter<::std::string>>> mTypeFilters;
-    ::ll::TypedStorage<8, 24, ::std::vector<::InvertableFilter<::std::string>>> mTagFilters;
-    ::ll::TypedStorage<8, 24, ::std::vector<::InvertableFilter<::std::string>>> mNameFilters;
-    ::ll::TypedStorage<8, 24, ::std::vector<::InvertableFilter<::std::string>>> mFamilyFilters;
-    ::ll::TypedStorage<8, 24, ::std::vector<::InvertableFilter<::GameType>>>    mGameModeFilters;
-    ::ll::TypedStorage<4, 8, ::std::optional<int>>                              mCount;
-    ::ll::TypedStorage<4, 8, ::std::optional<float>>                            mRadiusMax;
-    ::ll::TypedStorage<4, 8, ::std::optional<float>>                            mRadiusMin;
-    ::ll::TypedStorage<4, 20, ::std::optional<::CommandPosition>>               mPosition;
-    ::ll::TypedStorage<4, 16, ::std::optional<::Vec3>>                          mDeltas;
-    ::ll::TypedStorage<4, 12, ::std::optional<::std::pair<float, float>>>       mXRotation;
-    ::ll::TypedStorage<4, 12, ::std::optional<::std::pair<float, float>>>       mYRotation;
-    ::ll::TypedStorage<4, 12, ::std::optional<::std::pair<int, int>>>           mLevel;
-    ::ll::TypedStorage<1, 2, ::std::optional<bool>>                             mForceDimensionFiltering;
-    ::ll::TypedStorage<8, 24, ::std::vector<::std::pair<::std::string, ::CommandIntegerRange>>> mScoreFilters;
-    ::ll::TypedStorage<8, 24, ::std::vector<::HasItemFilter>>                                   mHasItemFilters;
-    ::ll::TypedStorage<8, 24, ::std::vector<::HasPermissionFilter>>                             mHasPermissionFilters;
-    ::ll::TypedStorage<8, 24, ::std::vector<::HasPropertyFilter>>                               mHasPropertyFilters;
-    ::ll::TypedStorage<8, 24, ::std::vector<::CodeBuilderSelectorFilter>>                       mCodeBuilderFilters;
+    ::ActorSelectorType                                              mSelectionType;
+    ::std::optional<::std::string>                                   mExplicitId;
+    ::std::vector<::InvertableFilter<::std::string>>                 mTypeFilters;
+    ::std::vector<::InvertableFilter<::std::string>>                 mTagFilters;
+    ::std::vector<::InvertableFilter<::std::string>>                 mNameFilters;
+    ::std::vector<::InvertableFilter<::std::string>>                 mFamilyFilters;
+    ::std::vector<::InvertableFilter<::GameType>>                    mGameModeFilters;
+    ::std::optional<int>                                             mCount;
+    ::std::optional<float>                                           mRadiusMax;
+    ::std::optional<float>                                           mRadiusMin;
+    ::std::optional<::CommandPosition>                               mPosition;
+    ::std::optional<::Vec3>                                          mDeltas;
+    ::std::optional<::std::pair<float, float>>                       mXRotation;
+    ::std::optional<::std::pair<float, float>>                       mYRotation;
+    ::std::optional<::std::pair<int, int>>                           mLevel;
+    ::std::optional<bool>                                            mForceDimensionFiltering;
+    ::std::vector<::std::pair<::std::string, ::CommandIntegerRange>> mScoreFilters;
+    ::std::vector<::HasItemFilter>                                   mHasItemFilters;
+    ::std::vector<::HasPermissionFilter>                             mHasPermissionFilters;
+    ::std::vector<::HasPropertyFilter>                               mHasPropertyFilters;
+    ::std::vector<::CodeBuilderSelectorFilter>                       mCodeBuilderFilters;
     // NOLINTEND
 
 public:
@@ -54,6 +54,6 @@ public:
 public:
     // destructor thunk
     // NOLINTBEGIN
-    MCNAPI void $dtor();
+    MCNAPI void $destructor();
     // NOLINTEND
 };

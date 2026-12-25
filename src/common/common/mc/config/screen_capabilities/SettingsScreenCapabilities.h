@@ -20,19 +20,29 @@ public:
     ::ll::UntypedStorage<1, 1>  mUnkabbfbd;
     ::ll::UntypedStorage<1, 1>  mUnk2c7724;
     ::ll::UntypedStorage<1, 1>  mUnk1ac17b;
-    ::ll::UntypedStorage<8, 24> mUnkd5d7d9;
+    ::ll::UntypedStorage<8, 24> mUnkce9b99;
     // NOLINTEND
-
-public:
-    // prevent constructor by default
-    SettingsScreenCapabilities& operator=(SettingsScreenCapabilities const&);
-    SettingsScreenCapabilities(SettingsScreenCapabilities const&);
-    SettingsScreenCapabilities();
 
 public:
     // virtual functions
     // NOLINTBEGIN
-    virtual ~SettingsScreenCapabilities() /*override*/ = default;
+    virtual ~SettingsScreenCapabilities() /*override*/;
+    // NOLINTEND
+
+public:
+    // prevent constructor by default
+    // NOLINTBEGIN
+    SettingsScreenCapabilities& operator=(SettingsScreenCapabilities const&);
+    SettingsScreenCapabilities();
+    SettingsScreenCapabilities(SettingsScreenCapabilities const&);
+    // NOLINTEND
+
+public:
+    // destructor thunk
+    // NOLINTBEGIN
+#if defined(LL_PLAT_A)
+    MCNAPI void $destructor();
+#endif
     // NOLINTEND
 
 public:

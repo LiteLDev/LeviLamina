@@ -10,26 +10,22 @@
 // clang-format off
 class ClientInstanceScreenModel;
 class TradeContainerManagerController;
-struct ActorUniqueID;
 namespace Json { class Value; }
+struct ActorUniqueID;
 // clang-format on
 
 class TradeScreenController : public ::ContainerScreenController {
 public:
     // member variables
     // NOLINTBEGIN
-    ::ll::TypedStorage<4, 4, int>                                                   mCurrentIndex;
-    ::ll::TypedStorage<8, 16, ::std::shared_ptr<::TradeContainerManagerController>> mTradeContainerManagerController;
+    int                                                  mCurrentIndex;
+    ::std::shared_ptr<::TradeContainerManagerController> mTradeContainerManagerController;
     // NOLINTEND
-
-public:
-    // prevent constructor by default
-    TradeScreenController();
 
 public:
     // virtual functions
     // NOLINTBEGIN
-    virtual ~TradeScreenController() /*override*/ = default;
+    virtual ~TradeScreenController() /*override*/;
 
     virtual void addStaticScreenVars(::Json::Value& globalVars) /*override*/;
 
@@ -45,21 +41,55 @@ public:
 public:
     // member functions
     // NOLINTBEGIN
+#if defined(LL_PLAT_C)
     MCNAPI TradeScreenController(
         ::std::shared_ptr<::ClientInstanceScreenModel> pModel,
         ::ActorUniqueID                                uniqueID,
         ::InteractionModel                             interactionModel
     );
+#endif
+
+#if defined(LL_PLAT_A)
+    MCNAPI TradeScreenController(
+        ::std::shared_ptr<::ClientInstanceScreenModel> pModel,
+        ::ActorUniqueID const                          uniqueID,
+        ::InteractionModel                             interactionModel
+    );
+#endif
+    // NOLINTEND
+
+public:
+    // prevent constructor by default
+    // NOLINTBEGIN
+    TradeScreenController();
     // NOLINTEND
 
 public:
     // constructor thunks
     // NOLINTBEGIN
-    MCNAPI void* $ctor(
+#if defined(LL_PLAT_C)
+    MCNAPI void* $constructor(
         ::std::shared_ptr<::ClientInstanceScreenModel> pModel,
         ::ActorUniqueID                                uniqueID,
         ::InteractionModel                             interactionModel
     );
+#endif
+
+#if defined(LL_PLAT_A)
+    MCNAPI void* $constructor(
+        ::std::shared_ptr<::ClientInstanceScreenModel> pModel,
+        ::ActorUniqueID const                          uniqueID,
+        ::InteractionModel                             interactionModel
+    );
+#endif
+    // NOLINTEND
+
+public:
+    // destructor thunk
+    // NOLINTBEGIN
+#if defined(LL_PLAT_A)
+    MCNAPI void $destructor();
+#endif
     // NOLINTEND
 
 public:
@@ -74,5 +104,15 @@ public:
     MCNAPI void $_registerCoalesceOrder();
 
     MCNAPI void $_registerAutoPlaceOrder();
+    // NOLINTEND
+
+public:
+    // vftables
+    // NOLINTBEGIN
+#if defined(LL_PLAT_A)
+    MCNAPI static void** $vftable();
+
+    MCNAPI static void** $vftableForEnableNonOwnerReferences();
+#endif
     // NOLINTEND
 };

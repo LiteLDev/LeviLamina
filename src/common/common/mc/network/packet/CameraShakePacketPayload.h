@@ -10,9 +10,19 @@ struct CameraShakePacketPayload {
 public:
     // member variables
     // NOLINTBEGIN
-    ::ll::TypedStorage<4, 4, float>               mIntensity;
-    ::ll::TypedStorage<4, 4, float>               mSeconds;
-    ::ll::TypedStorage<1, 1, ::CameraShakeType>   mShakeType;
-    ::ll::TypedStorage<1, 1, ::CameraShakeAction> mShakeAction;
+    float               mIntensity;
+    float               mSeconds;
+    ::CameraShakeType   mShakeType;
+    ::CameraShakeAction mShakeAction;
+    // NOLINTEND
+
+public:
+    // special member functions without symbols
+    // NOLINTBEGIN
+    CameraShakePacketPayload() = default;
+
+    explicit CameraShakePacketPayload(::CameraShakeAction);
+
+    CameraShakePacketPayload(float, float, ::CameraShakeType);
     // NOLINTEND
 };

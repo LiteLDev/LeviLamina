@@ -11,8 +11,8 @@ struct OverrideState {
 public:
     // member variables
     // NOLINTBEGIN
-    ::ll::TypedStorage<4, 4, uint>                             mId;
-    ::ll::TypedStorage<4, 4, ::cereal::internal::OverrideType> mType;
+    uint                             mId;
+    ::cereal::internal::OverrideType mType;
     // NOLINTEND
 };
 

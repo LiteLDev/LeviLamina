@@ -10,6 +10,7 @@
 
 // auto generated forward declare list
 // clang-format off
+class MainMenuScreenModel;
 class StoreCatalogItem;
 // clang-format on
 
@@ -17,19 +18,13 @@ class ScreenshotCarouselPurchaseScreen : public ::MainMenuScreenController {
 public:
     // member variables
     // NOLINTBEGIN
-    ::ll::TypedStorage<4, 4, ::StoreNavigationOrigin>   mNavigationOrigin;
-    ::ll::TypedStorage<4, 4, int>                       mMaxScreenshots;
-    ::ll::TypedStorage<4, 4, int>                       mScreenshotsPerRow;
-    ::ll::TypedStorage<8, 8, ::StoreCatalogItem const&> mCatalogItem;
-    ::ll::TypedStorage<4, 4, int>                       mSelectedScreenShotIndex;
-    ::ll::TypedStorage<4, 4, int>                       mCollectionIndexOffset;
+    ::StoreNavigationOrigin   mNavigationOrigin;
+    int                       mMaxScreenshots;
+    int                       mScreenshotsPerRow;
+    ::StoreCatalogItem const& mCatalogItem;
+    int                       mSelectedScreenShotIndex;
+    int                       mCollectionIndexOffset;
     // NOLINTEND
-
-public:
-    // prevent constructor by default
-    ScreenshotCarouselPurchaseScreen& operator=(ScreenshotCarouselPurchaseScreen const&);
-    ScreenshotCarouselPurchaseScreen(ScreenshotCarouselPurchaseScreen const&);
-    ScreenshotCarouselPurchaseScreen();
 
 public:
     // virtual functions
@@ -49,5 +44,25 @@ public:
     virtual bool _polymorphicButtonEnabled() const;
 
     virtual ::ui::DirtyFlag handleGameEventNotification(::ui::GameEventNotification notification) /*override*/;
+    // NOLINTEND
+
+public:
+    // special member functions without symbols
+    // NOLINTBEGIN
+    ScreenshotCarouselPurchaseScreen(
+        ::std::shared_ptr<::MainMenuScreenModel>,
+        ::StoreCatalogItem const&,
+        ::StoreNavigationOrigin,
+        int,
+        int
+    );
+    // NOLINTEND
+
+public:
+    // prevent constructor by default
+    // NOLINTBEGIN
+    ScreenshotCarouselPurchaseScreen& operator=(ScreenshotCarouselPurchaseScreen const&);
+    ScreenshotCarouselPurchaseScreen();
+    ScreenshotCarouselPurchaseScreen(ScreenshotCarouselPurchaseScreen const&);
     // NOLINTEND
 };

@@ -8,8 +8,8 @@ struct FlowerBedArchetype {
 public:
     // member variables
     // NOLINTBEGIN
-    ::ll::TypedStorage<1, 1, bool>                 mHasStems;
-    ::ll::TypedStorage<4, 8, ::std::optional<int>> mVisualHeight;
+    bool                 mHasStems;
+    ::std::optional<int> mVisualHeight;
     // NOLINTEND
 };
 

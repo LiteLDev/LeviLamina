@@ -8,8 +8,8 @@ struct CraftDiscPressActionData {
 public:
     // member variables
     // NOLINTBEGIN
-    ::ll::TypedStorage<8, 32, ::std::string> mTrackSoundEventId;
-    ::ll::TypedStorage<1, 1, uchar>          mNumCrafts;
+    ::std::string mTrackSoundEventId;
+    uchar         mNumCrafts;
     // NOLINTEND
 };
 

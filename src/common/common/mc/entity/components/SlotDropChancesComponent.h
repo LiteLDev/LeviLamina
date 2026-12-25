@@ -15,9 +15,9 @@ struct SlotDropChancesComponent {
 public:
     // member variables
     // NOLINTBEGIN
-    ::ll::TypedStorage<4, 48, ::std::array<::EquipmentTableDropChance, 6>> mDropChances;
-    ::ll::TypedStorage<4, 4, float>                                        mDefaultChance;
-    ::ll::TypedStorage<4, 4, float>                                        mDefaultChanceForInvalidSlots;
+    ::std::array<::EquipmentTableDropChance, 6> mDropChances;
+    float                                       mDefaultChance;
+    float                                       mDefaultChanceForInvalidSlots;
     // NOLINTEND
 
 public:

@@ -16,21 +16,15 @@ class StunRequest {
 public:
     // member variables
     // NOLINTBEGIN
-    ::ll::UntypedStorage<8, 40> mUnkc34d62;
-    ::ll::UntypedStorage<8, 8>  mUnk29f66e;
-    ::ll::UntypedStorage<8, 8>  mUnk81e988;
-    ::ll::UntypedStorage<8, 8>  mUnk62cb0c;
-    ::ll::UntypedStorage<4, 4>  mUnk1c8a21;
+    ::ll::UntypedStorage<8, 40> mUnkcc03ba;
+    ::ll::UntypedStorage<8, 8>  mUnkbc8229;
+    ::ll::UntypedStorage<8, 8>  mUnkfc7168;
+    ::ll::UntypedStorage<8, 8>  mUnk54de3c;
+    ::ll::UntypedStorage<4, 4>  mUnkbf3ccb;
     ::ll::UntypedStorage<1, 1>  mUnk9ce65a;
-    ::ll::UntypedStorage<8, 8>  mUnk3040dc;
+    ::ll::UntypedStorage<8, 8>  mUnkad8f56;
     ::ll::UntypedStorage<1, 1>  mUnk96ad03;
     // NOLINTEND
-
-public:
-    // prevent constructor by default
-    StunRequest& operator=(StunRequest const&);
-    StunRequest(StunRequest const&);
-    StunRequest();
 
 public:
     // virtual functions
@@ -39,9 +33,9 @@ public:
 
     virtual bool CheckSkip();
 
-    virtual void OnResponse(::webrtc::StunMessage* response);
+    virtual void OnResponse(::webrtc::StunMessage*);
 
-    virtual void OnErrorResponse(::webrtc::StunMessage* response);
+    virtual void OnErrorResponse(::webrtc::StunMessage*);
 
     virtual void OnSkip();
 
@@ -55,13 +49,9 @@ public:
 public:
     // member functions
     // NOLINTBEGIN
-    MCNAPI ::webrtc::TimeDelta Elapsed() const;
-
-    MCNAPI void Send(::webrtc::TimeDelta delay);
-
-    MCNAPI void SendDelayed(::webrtc::TimeDelta delay);
-
-    MCNAPI void SendInternal();
+#if defined(LL_PLAT_A)
+    MCNAPI StunRequest(::webrtc::Environment const& env, ::webrtc::StunRequestManager& manager);
+#endif
 
     MCNAPI StunRequest(
         ::webrtc::Environment const&             env,
@@ -69,15 +59,51 @@ public:
         ::std::unique_ptr<::webrtc::StunMessage> message
     );
 
+    MCNAPI ::webrtc::TimeDelta Elapsed() const;
+
+#if defined(LL_PLAT_A)
+    MCNAPI void ResetTasksForTest();
+#endif
+
+    MCNAPI void Send(::webrtc::TimeDelta delay);
+
+    MCNAPI void SendDelayed(::webrtc::TimeDelta delay);
+
+    MCNAPI void SendInternal();
+
     MCNAPI ::webrtc::StunMessage const* msg() const;
 
     MCNAPI void set_timed_out();
+
+#if defined(LL_PLAT_A)
+    MCNAPI int type();
+#endif
+    // NOLINTEND
+
+public:
+    // special member functions without symbols
+    // NOLINTBEGIN
+#if !defined(LL_PLAT_A)
+    StunRequest(::webrtc::Environment const& env, ::webrtc::StunRequestManager& manager);
+#endif
+    // NOLINTEND
+
+public:
+    // prevent constructor by default
+    // NOLINTBEGIN
+    StunRequest& operator=(StunRequest const&);
+    StunRequest();
+    StunRequest(StunRequest const&);
     // NOLINTEND
 
 public:
     // constructor thunks
     // NOLINTBEGIN
-    MCNAPI void* $ctor(
+#if defined(LL_PLAT_A)
+    MCNAPI void* $constructor(::webrtc::Environment const& env, ::webrtc::StunRequestManager& manager);
+#endif
+
+    MCNAPI void* $constructor(
         ::webrtc::Environment const&             env,
         ::webrtc::StunRequestManager&            manager,
         ::std::unique_ptr<::webrtc::StunMessage> message
@@ -87,7 +113,7 @@ public:
 public:
     // destructor thunk
     // NOLINTBEGIN
-    MCNAPI void $dtor();
+    MCNAPI void $destructor();
     // NOLINTEND
 
 public:
@@ -95,9 +121,9 @@ public:
     // NOLINTBEGIN
     MCNAPI bool $CheckSkip();
 
-    MCNAPI void $OnResponse(::webrtc::StunMessage* response);
+    MCNAPI void $OnResponse(::webrtc::StunMessage*);
 
-    MCNAPI void $OnErrorResponse(::webrtc::StunMessage* response);
+    MCNAPI void $OnErrorResponse(::webrtc::StunMessage*);
 
     MCNAPI void $OnSkip();
 
@@ -106,8 +132,6 @@ public:
     MCNAPI void $OnSent();
 
     MCNAPI int $resend_delay();
-
-
     // NOLINTEND
 
 public:

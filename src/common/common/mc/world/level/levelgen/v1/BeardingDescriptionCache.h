@@ -9,10 +9,40 @@ class BeardingDescriptionCache {
 public:
     // member variables
     // NOLINTBEGIN
-    ::ll::TypedStorage<4, 24, ::BoundingBox> mPieceBounds;
-    ::ll::TypedStorage<4, 4, int>            mPieceBaseY;
-    ::ll::TypedStorage<4, 4, int>            mXCenter;
-    ::ll::TypedStorage<4, 4, int>            mZCenter;
-    ::ll::TypedStorage<4, 4, float>          mMaxRadius;
+    ::BoundingBox mPieceBounds;
+    int           mPieceBaseY;
+    int           mXCenter;
+    int           mZCenter;
+    float         mMaxRadius;
+    // NOLINTEND
+
+public:
+    // member functions
+    // NOLINTBEGIN
+#if defined(LL_PLAT_A)
+    MCNAPI BeardingDescriptionCache(::BoundingBox const& bb, int deltaY);
+#endif
+    // NOLINTEND
+
+public:
+    // special member functions without symbols
+    // NOLINTBEGIN
+#if !defined(LL_PLAT_A)
+    BeardingDescriptionCache(::BoundingBox const& bb, int deltaY);
+#endif
+    // NOLINTEND
+
+public:
+    // prevent constructor by default
+    // NOLINTBEGIN
+    BeardingDescriptionCache();
+    // NOLINTEND
+
+public:
+    // constructor thunks
+    // NOLINTBEGIN
+#if defined(LL_PLAT_A)
+    MCNAPI void* $constructor(::BoundingBox const& bb, int deltaY);
+#endif
     // NOLINTEND
 };

@@ -1,13 +1,17 @@
 #pragma once
 
 #include "mc/_HeaderOutputPredefine.h"
+#include "mc/world/level/chunk/SubChunkStorage.h"
 
 // auto generated inclusion list
+#if defined(LL_PLAT_A)
+#include "mc/platform/brstd/function_ref.h"
+#endif
 #include "mc/platform/threading/SpinLockImpl.h"
-#include "mc/world/level/block/chunk_volume/SubVolumeViewOf.h"
 #include "mc/world/level/chunk/DirtyTicksCounter.h"
+#if !defined(LL_PLAT_S)
 #include "mc/world/level/chunk/SubChunkBrightnessStorage.h"
-#include "mc/world/level/chunk/SubChunkStorage.h"
+#endif
 #include "mc/world/level/chunk/sub_chunk_storage_unit/PruneType.h"
 
 // auto generated forward declare list
@@ -16,11 +20,21 @@ class Block;
 class BlockPalette;
 class BlockPos;
 class BlockVolume;
+#if defined(LL_PLAT_A)
+class BoundingBox;
+#endif
 class IDataInput;
 class IDataOutput;
+#if defined(LL_PLAT_S)
 class SubChunkBrightnessStorage;
+#endif
 class SubChunkPos;
+namespace ChunkVolume { template <typename T0> class SubVolumeViewOf; }
 struct DeserializationChanges;
+#if defined(LL_PLAT_A)
+template <typename T0> class BlockDataFetchResult;
+#endif
+template <typename T0> class SubChunkStorage;
 // clang-format on
 
 struct SubChunk {
@@ -49,22 +63,22 @@ public:
 public:
     // member variables
     // NOLINTBEGIN
-    ::ll::TypedStorage<4, 8, ::DirtyTicksCounter>                               mDirtyTicksCounter;
-    ::ll::TypedStorage<8, 8, ::std::unique_ptr<::SubChunkBrightnessStorage>>    mSkyLight;
-    ::ll::TypedStorage<8, 8, ::std::unique_ptr<::SubChunkBrightnessStorage>>    mBlockLight;
-    ::ll::TypedStorage<4, 4, ::SubChunk::SubChunkState>                         mSubChunkState;
-    ::ll::TypedStorage<1, 1, bool>                                              mHasMaxSkyLight;
-    ::ll::TypedStorage<1, 1, bool>                                              mNeedsInitLighting;
-    ::ll::TypedStorage<1, 1, bool>                                              mNeedsClientLighting;
-    ::ll::TypedStorage<8, 16, ::std::unique_ptr<::SubChunkStorage<::Block>>[2]> mBlocks;
-    ::ll::TypedStorage<8, 16, ::SubChunkStorage<::Block>* [2]>                  mBlocksReadPtr;
-    ::ll::TypedStorage<8, 24, ::SpinLockImpl>                                   mWriteLock;
-    ::ll::TypedStorage<8, 8, uint64>                                            mHash;
-    ::ll::TypedStorage<1, 1, bool>                                              mHashDirty;
-    ::ll::TypedStorage<1, 1, schar>                                             mAbsoluteIndex;
-    ::ll::TypedStorage<1, 1, bool>                                              mIsReplacementSubChunk;
-    ::ll::TypedStorage<1, 1, uchar>                                             mRenderChunkTrackingVersionNumber;
-    ::ll::TypedStorage<1, 1, bool>                                              mIsInitialized;
+    ::DirtyTicksCounter                            mDirtyTicksCounter;
+    ::std::unique_ptr<::SubChunkBrightnessStorage> mSkyLight;
+    ::std::unique_ptr<::SubChunkBrightnessStorage> mBlockLight;
+    ::SubChunk::SubChunkState                      mSubChunkState;
+    bool                                           mHasMaxSkyLight;
+    bool                                           mNeedsInitLighting;
+    bool                                           mNeedsClientLighting;
+    ::std::unique_ptr<::SubChunkStorage<::Block>>  mBlocks[2];
+    ::SubChunkStorage<::Block>*                    mBlocksReadPtr[2];
+    ::SpinLockImpl                                 mWriteLock;
+    uint64                                         mHash;
+    bool                                           mHashDirty;
+    schar                                          mAbsoluteIndex;
+    bool                                           mIsReplacementSubChunk;
+    uchar                                          mRenderChunkTrackingVersionNumber;
+    bool                                           mIsInitialized;
     // NOLINTEND
 
 public:
@@ -80,29 +94,29 @@ public:
     }
 
 public:
-    // prevent constructor by default
-    SubChunk& operator=(SubChunk const&);
-    SubChunk(SubChunk const&);
-    SubChunk();
-
-public:
     // member functions
     // NOLINTBEGIN
-    MCNAPI SubChunk(::SubChunk&& rhs);
+#if defined(LL_PLAT_A)
+    MCNAPI SubChunk();
+#endif
 
     MCNAPI SubChunk(::Block const* initBlock, bool maxSkyLight, bool maxLight, schar absoluteIndex);
 
-#ifdef LL_PLAT_C
+    MCNAPI SubChunk(::SubChunk&& rhs);
+
+    MCNAPI ~SubChunk();
+
+#if defined(LL_PLAT_C)
     MCNAPI void _createBlockLightStorage();
 
     MCNAPI void _createSkyLightStorage();
 #endif
 
-#ifdef LL_PLAT_S
+#if !defined(LL_PLAT_C)
     MCNAPI void _resetLight(bool maxSkyLight, bool maxLight);
 #endif
 
-    MCNAPI void _setBlock(uchar layer, ushort index, ::Block const& block);
+    LL_PLATVAL_CA(MCAPI, MCNAPI) void _setBlock(uchar layer, ushort index, ::Block const& block);
 
     MCNAPI void deserialize(
         ::IDataInput&                              stream,
@@ -111,34 +125,121 @@ public:
         ::std::optional<::DeserializationChanges*> deserializationChanges
     );
 
-    MCAPI void fetchBlocks(
+    LL_PLATVAL_CA(MCAPI, MCNAPI)
+    void fetchBlocks(
         ::BlockPos const& subChunkOrigin,
         ::BlockPos const& volumeOrigin,
         short             dimensionMinHeight,
         ::BlockVolume&    volume
     ) const;
 
+#if defined(LL_PLAT_A)
+    MCNAPI void fetchBlocksInBox(
+        ::BlockPos const&                                  positionOfSubChunk,
+        ::BoundingBox const&                               box,
+        ::brstd::function_ref<bool(::Block const&)> const& predicate,
+        ::std::vector<::BlockDataFetchResult<::Block>>&    output
+    ) const;
+
+    MCNAPI void fetchBlocksInCylinder(
+        ::BlockPos const&                                  positionOfSubChunk,
+        ::BlockPos const&                                  pos,
+        uint                                               radius,
+        uint                                               height,
+        ::brstd::function_ref<bool(::Block const&)> const& predicate,
+        ::std::vector<::BlockDataFetchResult<::Block>>&    output
+    ) const;
+
+    MCNAPI schar getAbsoluteIndex() const;
+
+    MCNAPI ::Block const& getBlock(ushort index) const;
+
+    MCNAPI ::Block const& getExtraBlock(ushort index) const;
+
+    MCNAPI ::SubChunkBrightnessStorage::LightPair getLight(ushort idx) const;
+
+    MCNAPI ::SpinLockImpl& getLock();
+
+    MCNAPI ::SubChunk::SubChunkState getSubChunkState() const;
+
+    MCNAPI bool hasAnyBlockInBox(
+        ::BlockPos const&                                  positionOfSubChunk,
+        ::BoundingBox const&                               box,
+        ::brstd::function_ref<bool(::Block const&)> const& predicate
+    ) const;
+
+    MCNAPI bool hasAnyBlockMatchingFilter(::std::function<bool(::Block const&)> const& predicate) const;
+#endif
+
     MCNAPI void initialize(::Block const* initBlock, bool maxSkyLight, bool maxLight, schar absoluteIndex);
 
-#ifdef LL_PLAT_C
-    MCAPI bool isPlaceHolderSubChunk() const;
+#if defined(LL_PLAT_A)
+    MCNAPI bool isEmpty() const;
+
+    MCNAPI bool isEmpty(::SubChunk::BlockLayer layer) const;
+
+    MCNAPI bool isPaletteUniform(::Block const& block) const;
+#endif
+
+#if !defined(LL_PLAT_S)
+    LL_PLATVAL_CA(MCAPI, MCNAPI) bool isPlaceHolderSubChunk() const;
+#endif
+
+#if defined(LL_PLAT_A)
+    MCNAPI bool isReadPtrEmpty(::SubChunk::BlockLayer layer) const;
+
+    MCNAPI bool isReplacementSubChunk() const;
+
+    MCNAPI bool isUniform(::Block const& block) const;
+
+    MCNAPI bool likelyHasNonUniformBlockLight() const;
+
+    MCNAPI bool needsClientLighting() const;
+
+    MCNAPI bool needsInitLighting() const;
 #endif
 
     MCNAPI ::SubChunk& operator=(::SubChunk&& rhs);
 
+#if defined(LL_PLAT_A)
+    MCNAPI void prune();
+#endif
+
     MCNAPI void prune(::SubChunkStorageUnit::PruneType pruneType);
+
+#if defined(LL_PLAT_A)
+    MCNAPI void recalculateHash(bool network);
+#endif
 
     MCNAPI ::std::string recalculateHashAndSerialize(bool network);
 
     MCNAPI void reset(::Block const* resetBlock, bool maxSkyLight, bool fullyLit);
 
-    MCAPI void serialize(::IDataOutput& stream, bool network) const;
+#if defined(LL_PLAT_A)
+    MCNAPI bool safeToModify() const;
+#endif
 
-#ifdef LL_PLAT_S
+    LL_PLATVAL_CA(MCAPI, MCNAPI) void serialize(::IDataOutput& stream, bool network) const;
+
+#if defined(LL_PLAT_A)
+    MCNAPI void setAbsoluteIndex(schar index);
+
+    MCNAPI void setAllIsMaxSkyLight();
+
+    MCNAPI void setAllIsNoSkyLight();
+
+    MCNAPI void setBlock(ushort index, ::Block const& block);
+#endif
+
+#if defined(LL_PLAT_S)
     MCNAPI void setBlockLight(ushort index, uchar lightValue);
 #endif
 
-    MCAPI void setBlocksToUniform(::Block const& initBlock, bool maxSkyLight, bool fullyLit);
+    LL_PLATVAL_CA(MCAPI, MCNAPI) void setBlocksToUniform(::Block const& initBlock, bool maxSkyLight, bool fullyLit);
+
+#if defined(LL_PLAT_A)
+    MCNAPI void setExtraBlock(ushort index, ::Block const& block);
+#endif
 
     MCNAPI void setFromBlockVolume(
         ::BlockVolume const&                           box,
@@ -146,28 +247,66 @@ public:
         ::ChunkVolume::SubVolumeViewOf<::Block const*> scratchVolume
     );
 
-#ifdef LL_PLAT_C
+#if defined(LL_PLAT_A)
+    MCNAPI void setIsReplacementSubChunk(bool isReplacement);
+#endif
+
+#if !defined(LL_PLAT_S)
     MCNAPI void setLight(ushort idx, ::SubChunkBrightnessStorage::LightPair pair);
 #endif
 
-#ifdef LL_PLAT_S
+#if defined(LL_PLAT_A)
+    MCNAPI void setNeedsClientLighting(bool state);
+
+    MCNAPI void setNeedsInitLighting(bool state);
+
+    MCNAPI void setRenderChunkTrackingVersionNumber(uchar versionNumber);
+#endif
+
+#if !defined(LL_PLAT_C)
     MCNAPI void setSkyLight(ushort index, uchar lightValue);
 #endif
 
-    MCNAPI ~SubChunk();
+#if defined(LL_PLAT_A)
+    MCNAPI void setSubChunkState(::SubChunk::SubChunkState subChunkState);
+#endif
+    // NOLINTEND
+
+public:
+    // special member functions without symbols
+    // NOLINTBEGIN
+#if !defined(LL_PLAT_A)
+    SubChunk() = default;
+#endif
+
+    SubChunk(::SubChunk const&) = default;
+
+    ::SubChunk& operator=(::SubChunk const&) = default;
+    // NOLINTEND
+
+public:
+    // static functions
+    // NOLINTBEGIN
+#if defined(LL_PLAT_A)
+    MCNAPI static void const flushGarbageCollectors();
+#endif
     // NOLINTEND
 
 public:
     // constructor thunks
     // NOLINTBEGIN
-    MCNAPI void* $ctor(::SubChunk&& rhs);
+#if defined(LL_PLAT_A)
+    MCNAPI void* $constructor();
+#endif
 
-    MCNAPI void* $ctor(::Block const* initBlock, bool maxSkyLight, bool maxLight, schar absoluteIndex);
+    MCNAPI void* $constructor(::Block const* initBlock, bool maxSkyLight, bool maxLight, schar absoluteIndex);
+
+    MCNAPI void* $constructor(::SubChunk&& rhs);
     // NOLINTEND
 
 public:
     // destructor thunk
     // NOLINTBEGIN
-    MCNAPI void $dtor();
+    MCNAPI void $destructor();
     // NOLINTEND
 };

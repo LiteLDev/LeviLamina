@@ -2,11 +2,19 @@
 
 #include "mc/_HeaderOutputPredefine.h"
 
-class DimensionHeightRange {
+class DimensionHeightRange : public ::ll::IndirectReturn<DimensionHeightRange> {
 public:
     // member variables
     // NOLINTBEGIN
-    ::ll::TypedStorage<2, 2, short> mMin;
-    ::ll::TypedStorage<2, 2, short> mMax;
+    short mMin;
+    short mMax;
+    // NOLINTEND
+
+public:
+    // special member functions without symbols
+    // NOLINTBEGIN
+    DimensionHeightRange() = default;
+
+    DimensionHeightRange(short, short);
     // NOLINTEND
 };

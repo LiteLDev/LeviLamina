@@ -15,16 +15,55 @@ public:
     // PotionBrewing inner types declare
     // clang-format off
     class Ingredient;
-    template<typename T0> class Mix;
     // clang-format on
 
     // PotionBrewing inner types define
-    class Ingredient {
+    class Ingredient : public ::ll::IndirectReturn<Ingredient> {
     public:
         // member variables
         // NOLINTBEGIN
-        ::ll::TypedStorage<4, 4, int> mItemId;
-        ::ll::TypedStorage<4, 4, int> mData;
+        int mItemId;
+        int mData;
+        // NOLINTEND
+
+    public:
+        // member functions
+        // NOLINTBEGIN
+#if defined(LL_PLAT_A)
+        MCNAPI Ingredient(::Item const& item, int data);
+
+        MCNAPI explicit Ingredient(::ItemInstance const& item);
+
+        MCNAPI int getData() const;
+
+        MCNAPI int getItemId() const;
+#endif
+        // NOLINTEND
+
+    public:
+        // special member functions without symbols
+        // NOLINTBEGIN
+#if !defined(LL_PLAT_A)
+        Ingredient(::Item const& item, int data);
+
+        explicit Ingredient(::ItemInstance const& item);
+#endif
+        // NOLINTEND
+
+    public:
+        // prevent constructor by default
+        // NOLINTBEGIN
+        Ingredient();
+        // NOLINTEND
+
+    public:
+        // constructor thunks
+        // NOLINTBEGIN
+#if defined(LL_PLAT_A)
+        MCNAPI void* $constructor(::Item const& item, int data);
+
+        MCNAPI void* $constructor(::ItemInstance const& item);
+#endif
         // NOLINTEND
     };
 
@@ -34,10 +73,11 @@ public:
 public:
     // static functions
     // NOLINTBEGIN
-    MCAPI static void
-    addContainerRecipe(::Item const& from, ::PotionBrewing::Ingredient const& ingredient, ::Item const& to);
+    LL_PLATVAL_CA(MCAPI, MCNAPI)
+    static void addContainerRecipe(::Item const& from, ::PotionBrewing::Ingredient const& ingredient, ::Item const& to);
 
-    MCAPI static void addPotionMix(
+    LL_PLATVAL_CA(MCAPI, MCNAPI)
+    static void addPotionMix(
         ::ItemDescriptor const&            from,
         ::PotionBrewing::Ingredient const& ingredient,
         ::ItemDescriptor const&            to
@@ -47,19 +87,20 @@ public:
 
     MCNAPI static int getFuelValue(::ItemDescriptor const& item);
 
-    MCAPI static bool hasMix(::ItemInstance const& source, ::ItemDescriptor const& ingredient);
+    LL_PLATVAL_CA(MCAPI, MCNAPI) static bool hasMix(::ItemInstance const& source, ::ItemDescriptor const& ingredient);
 
-    MCAPI static void initPotionBrewing(::IEducationOptions const& educationOptions);
+    LL_PLATVAL_CA(MCAPI, MCNAPI) static void initPotionBrewing(::IEducationOptions const& educationOptions);
 
     MCNAPI static bool isFuel(::ItemDescriptor const& item);
 
-    MCAPI static bool isIngredient(::ItemDescriptor const& item);
+    LL_PLATVAL_CA(MCAPI, MCNAPI) static bool isIngredient(::ItemDescriptor const& item);
 
-    MCAPI static bool isPotionIngredient(::ItemDescriptor const& item);
+    LL_PLATVAL_CA(MCAPI, MCNAPI) static bool isPotionIngredient(::ItemDescriptor const& item);
 
-    MCAPI static bool isPotionRecipeInput(::ItemDescriptor const& item);
+    LL_PLATVAL_CA(MCAPI, MCNAPI) static bool isPotionRecipeInput(::ItemDescriptor const& item);
 
-    MCAPI static ::ItemInstance mix(::ItemDescriptor const& ingredient, ::ItemInstance const& source);
+    LL_PLATVAL_CA(MCAPI, MCNAPI)
+    static ::ItemInstance mix(::ItemDescriptor const& ingredient, ::ItemInstance const& source);
 
     MCNAPI static void shutdown();
     // NOLINTEND
@@ -71,9 +112,13 @@ public:
 
     MCNAPI static ::std::vector<::PotionBrewing::Mix<::Item const&>>& mContainerMixes();
 
-    MCAPI static ::std::vector<::PotionBrewing::Mix<::ItemDescriptor>>& mPotionMixes();
+#if defined(LL_PLAT_A)
+    MCNAPI static bool& mIsInitialized();
+#endif
 
-    MCAPI static ::std::vector<::PotionBrewing::Ingredient>& mValidContainers();
+    LL_PLATVAL_CA(MCAPI, MCNAPI) static ::std::vector<::PotionBrewing::Mix<::ItemDescriptor>>& mPotionMixes();
+
+    LL_PLATVAL_CA(MCAPI, MCNAPI) static ::std::vector<::PotionBrewing::Ingredient>& mValidContainers();
 
     MCNAPI static ::std::unordered_set<::PotionBrewing::Ingredient>& mValidIngredients();
 

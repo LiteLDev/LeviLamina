@@ -3,7 +3,9 @@
 #include "mc/_HeaderOutputPredefine.h"
 
 // auto generated inclusion list
-#include "mc/deps/core/threading/Async.h"
+#if defined(LL_PLAT_S)
+#include "mc/network/IIdentityAssertionVerifier.h"
+#endif
 #include "mc/network/ServerIdentityAssertionVerifier.h"
 #include "mc/platform/brstd/move_only_function.h"
 
@@ -12,27 +14,32 @@
 class Scheduler;
 class TrustStore;
 class WorkerPool;
+namespace Bedrock::Threading { template <typename T0> class Async; }
 // clang-format on
 
 class TofuServerIdentityVerifier : public ::ServerIdentityAssertionVerifier {
 public:
-    // member variables
-    // NOLINTBEGIN
-    ::ll::UntypedStorage<8, 16> mUnk4e87cc;
-    ::ll::UntypedStorage<8, 64> mUnkf6c670;
-    ::ll::UntypedStorage<8, 8>  mUnk5dc89c;
-    // NOLINTEND
+    // TofuServerIdentityVerifier inner types define
+    using PromptCallback = ::brstd::move_only_function<::Bedrock::Threading::Async<bool>()>;
 
 public:
-    // prevent constructor by default
-    TofuServerIdentityVerifier& operator=(TofuServerIdentityVerifier const&);
-    TofuServerIdentityVerifier(TofuServerIdentityVerifier const&);
-    TofuServerIdentityVerifier();
+    // member variables
+    // NOLINTBEGIN
+    ::ll::UntypedStorage<8, 16>                    mUnkdd0689;
+    ::ll::UntypedStorage<LL_PLATVAL_CA(8, 16), 64> mUnk93bfb4;
+    ::ll::UntypedStorage<8, 8>                     mUnka6bee3;
+    // NOLINTEND
 
 public:
     // virtual functions
     // NOLINTBEGIN
+#if defined(LL_PLAT_S)
     virtual ~TofuServerIdentityVerifier() /*override*/ = default;
+#endif
+
+#if !defined(LL_PLAT_S)
+    virtual ~TofuServerIdentityVerifier() /*override*/;
+#endif
 
     virtual ::Bedrock::Threading::Async<bool>
     verify(::std::string_view assertion, ::std::string_view fingerprintJson) /*override*/;
@@ -41,7 +48,7 @@ public:
 public:
     // member functions
     // NOLINTBEGIN
-#ifdef LL_PLAT_C
+#if !defined(LL_PLAT_S)
     MCNAPI TofuServerIdentityVerifier(
         ::gsl::not_null<::std::shared_ptr<::TrustStore>>                 trustStore,
         ::brstd::move_only_function<::Bedrock::Threading::Async<bool>()> prompt
@@ -57,30 +64,70 @@ public:
     // NOLINTEND
 
 public:
-    // constructor thunks
+    // special member functions without symbols
     // NOLINTBEGIN
-#ifdef LL_PLAT_C
-    MCNAPI void* $ctor(
+#if defined(LL_PLAT_S)
+    TofuServerIdentityVerifier(
         ::gsl::not_null<::std::shared_ptr<::TrustStore>>                 trustStore,
         ::brstd::move_only_function<::Bedrock::Threading::Async<bool>()> prompt
     );
 
-    MCNAPI void* $ctor(
+    TofuServerIdentityVerifier(
         ::gsl::not_null<::std::shared_ptr<::TrustStore>>                 trustStore,
         ::brstd::move_only_function<::Bedrock::Threading::Async<bool>()> prompt,
         ::WorkerPool&                                                    workerPool,
         ::Scheduler&                                                     scheduler
     );
+#endif
+    // NOLINTEND
+
+public:
+    // prevent constructor by default
+    // NOLINTBEGIN
+    TofuServerIdentityVerifier& operator=(TofuServerIdentityVerifier const&);
+    TofuServerIdentityVerifier();
+    TofuServerIdentityVerifier(TofuServerIdentityVerifier const&);
+    // NOLINTEND
+
+public:
+    // constructor thunks
+    // NOLINTBEGIN
+#if !defined(LL_PLAT_S)
+    MCNAPI void* $constructor(
+        ::gsl::not_null<::std::shared_ptr<::TrustStore>>                 trustStore,
+        ::brstd::move_only_function<::Bedrock::Threading::Async<bool>()> prompt
+    );
+
+    MCNAPI void* $constructor(
+        ::gsl::not_null<::std::shared_ptr<::TrustStore>>                 trustStore,
+        ::brstd::move_only_function<::Bedrock::Threading::Async<bool>()> prompt,
+        ::WorkerPool&                                                    workerPool,
+        ::Scheduler&                                                     scheduler
+    );
+#endif
+    // NOLINTEND
+
+public:
+    // destructor thunk
+    // NOLINTBEGIN
+#if defined(LL_PLAT_A)
+    MCNAPI void $destructor();
 #endif
     // NOLINTEND
 
 public:
     // virtual function thunks
     // NOLINTBEGIN
-#ifdef LL_PLAT_C
+#if !defined(LL_PLAT_S)
     MCNAPI ::Bedrock::Threading::Async<bool> $verify(::std::string_view assertion, ::std::string_view fingerprintJson);
 #endif
+    // NOLINTEND
 
-
+public:
+    // vftables
+    // NOLINTBEGIN
+#if defined(LL_PLAT_A)
+    MCNAPI static void** $vftable();
+#endif
     // NOLINTEND
 };

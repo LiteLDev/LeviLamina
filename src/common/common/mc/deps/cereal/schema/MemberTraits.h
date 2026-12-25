@@ -5,15 +5,14 @@
 namespace cereal::internal {
 
 enum class MemberTraits : ushort {
-    // bitfield representation
-    NoTraits                  = 0,
-    IsRequired                = 1 << 0,
-    IsDefaultSetter           = 1 << 1,
-    IsMemberLevelSetterGetter = 1 << 2,
-    IsConstSelector           = 1 << 3,
-    HasDefaultValue           = 1 << 4,
-    IsPatternMember           = 1 << 5,
-    EnttEnumAsBitmask         = IsRequired | IsPatternMember,
+    noTraits                  = 0,
+    isRequired                = 1 << 0,
+    isDefaultSetter           = 1 << 1,
+    isMemberLevelSetterGetter = 1 << 2,
+    isConstSelector           = 1 << 3,
+    hasDefaultValue           = 1 << 4,
+    isPatternMember           = 1 << 5,
+    _entt_enum_as_bitmask     = isRequired | isPatternMember,
 };
 
 }

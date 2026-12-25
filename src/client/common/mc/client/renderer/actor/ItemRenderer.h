@@ -23,68 +23,67 @@ class ItemGraphics;
 class ItemStack;
 class ShulkerBoxBlockActor;
 class SkullBlockActor;
-struct TextureUVCoordinateSet;
 namespace mce { class TextureGroup; }
 namespace mce { class TexturePtr; }
+struct TextureUVCoordinateSet;
 // clang-format on
 
 class ItemRenderer : public ::ActorRenderer {
 public:
     // ItemRenderer inner types declare
     // clang-format off
-    struct GuiItemPopTransform;
     struct GuiBlockDefaultTransform;
+    struct GuiItemPopTransform;
     // clang-format on
 
     // ItemRenderer inner types define
+    struct GuiBlockDefaultTransform {};
+
     struct GuiItemPopTransform {
     public:
         // member variables
         // NOLINTBEGIN
-        ::ll::UntypedStorage<4, 12> mUnkcd7850;
-        ::ll::UntypedStorage<4, 4>  mUnkf1067b;
-        ::ll::UntypedStorage<4, 4>  mUnk5e0da4;
+        ::ll::UntypedStorage<4, 12> mUnkbcc0e0;
+        ::ll::UntypedStorage<4, 4>  mUnk55759d;
+        ::ll::UntypedStorage<4, 4>  mUnk81ea3b;
         // NOLINTEND
 
     public:
         // prevent constructor by default
+        // NOLINTBEGIN
+#if defined(LL_PLAT_C)
         GuiItemPopTransform& operator=(GuiItemPopTransform const&);
-        GuiItemPopTransform(GuiItemPopTransform const&);
         GuiItemPopTransform();
+#endif
+        // NOLINTEND
     };
-
-    struct GuiBlockDefaultTransform {};
 
 public:
     // member variables
     // NOLINTBEGIN
-    ::ll::TypedStorage<8, 8, ::std::unique_ptr<::BlockTessellator>>        mBlockTessellator;
-    ::ll::TypedStorage<4, 64, float[16]>                                   mRandomFloats;
-    ::ll::TypedStorage<8, 64, ::std::unordered_map<short, ::ItemGraphics>> mItemGraphics;
-    ::ll::TypedStorage<8, 16, ::mce::MaterialPtr>                          mUIBlitMaterial;
-    ::ll::TypedStorage<8, 16, ::mce::MaterialPtr>                          mUIIconBlitMaterial;
-    ::ll::TypedStorage<8, 16, ::mce::MaterialPtr>                          mUIIconBlitMaterialMultiColorTint;
-    ::ll::TypedStorage<8, 16, ::mce::MaterialPtr>                          mUIIconUnblitMaterial;
-    ::ll::TypedStorage<8, 16, ::mce::MaterialPtr>                          mUIIconBlitGlintMaterial;
-    ::ll::TypedStorage<8, 16, ::mce::MaterialPtr>                          mEntityAlphatestChangeColorMaterial;
-    ::ll::TypedStorage<8, 16, ::mce::MaterialPtr>                          mEntityAlphatestChangeColorGlintMaterial;
-    ::ll::TypedStorage<8, 16, ::mce::MaterialPtr>                          mEntityAlphatestMultiColorTintMaterial;
-    ::ll::TypedStorage<8, 8, ::std::unique_ptr<::BannerBlockActor>>        mBannerEntity;
-    ::ll::TypedStorage<8, 8, ::std::unique_ptr<::DecoratedPotBlockActor>>  mDecoratedPotBlockEntity;
-    ::ll::TypedStorage<8, 8, ::std::unique_ptr<::SkullBlockActor>>         mSkullEntity;
-    ::ll::TypedStorage<8, 8, ::std::unique_ptr<::ConduitBlockActor>>       mConduitEntity;
-    ::ll::TypedStorage<8, 8, ::std::unique_ptr<::ShulkerBoxBlockActor>>    mShulkerBoxEntity;
-    ::ll::TypedStorage<1, 1, bool>                                         mSupportsNewVertexFormat;
+    ::std::unique_ptr<::BlockTessellator>       mBlockTessellator;
+    float                                       mRandomFloats[16];
+    ::std::unordered_map<short, ::ItemGraphics> mItemGraphics;
+    ::mce::MaterialPtr                          mUIBlitMaterial;
+    ::mce::MaterialPtr                          mUIIconBlitMaterial;
+    ::mce::MaterialPtr                          mUIIconBlitMaterialMultiColorTint;
+    ::mce::MaterialPtr                          mUIIconUnblitMaterial;
+    ::mce::MaterialPtr                          mUIIconBlitGlintMaterial;
+    ::mce::MaterialPtr                          mEntityAlphatestChangeColorMaterial;
+    ::mce::MaterialPtr                          mEntityAlphatestChangeColorGlintMaterial;
+    ::mce::MaterialPtr                          mEntityAlphatestMultiColorTintMaterial;
+    ::std::unique_ptr<::BannerBlockActor>       mBannerEntity;
+    ::std::unique_ptr<::DecoratedPotBlockActor> mDecoratedPotBlockEntity;
+    ::std::unique_ptr<::SkullBlockActor>        mSkullEntity;
+    ::std::unique_ptr<::ConduitBlockActor>      mConduitEntity;
+    ::std::unique_ptr<::ShulkerBoxBlockActor>   mShulkerBoxEntity;
+    bool                                        mSupportsNewVertexFormat;
     // NOLINTEND
-
-public:
-    // prevent constructor by default
-    ItemRenderer();
 
 public:
     // virtual functions
     // NOLINTBEGIN
-    virtual ~ItemRenderer() /*override*/ = default;
+    virtual ~ItemRenderer() /*override*/;
 
     virtual void render(::BaseActorRenderContext& renderContext, ::ActorRenderData& entityRenderData) /*override*/;
     // NOLINTEND
@@ -109,6 +108,23 @@ public:
         bool                      isItem
     );
 
+#if defined(LL_PLAT_C)
+    MCNAPI void _renderGuiBlockTypeItem(
+        ::BaseActorRenderContext& renderContext,
+        ::ItemStack const&        item,
+        ::BlockGraphics const*    blockGraphics,
+        ::mce::TexturePtr const&  texture,
+        float                     x,
+        float                     y,
+        float                     lightMultiplier,
+        float                     alphaMultiplier,
+        float                     scale,
+        float                     pickupPopPercentage,
+        int                       zOrder
+    );
+#endif
+
+#if defined(LL_PLAT_A)
     MCNAPI void _renderGuiBlockTypeItem(
         ::BaseActorRenderContext& renderContext,
         ::ItemStack const&        item,
@@ -122,7 +138,21 @@ public:
         float const               pickupPopPercentage,
         int const                 zOrder
     );
+#endif
 
+#if defined(LL_PLAT_C)
+    MCNAPI void _renderGuiDataDrivenBlockItem(
+        ::BaseActorRenderContext& renderContext,
+        ::Block const*            block,
+        float                     x,
+        float                     y,
+        float                     scale,
+        float                     squeezeAmount,
+        int                       zOrder
+    );
+#endif
+
+#if defined(LL_PLAT_A)
     MCNAPI void _renderGuiDataDrivenBlockItem(
         ::BaseActorRenderContext& renderContext,
         ::Block const*            block,
@@ -132,8 +162,21 @@ public:
         float const               squeezeAmount,
         int const                 zOrder
     );
+#endif
 
+#if defined(LL_PLAT_C)
     MCAPI void _renderItemGroup(
+        ::BaseActorRenderContext& renderContext,
+        ::ItemActor&              itemEntity,
+        int                       itemCount,
+        float                     scaleValue,
+        float                     frameAlpha,
+        bool                      useMatrixAsIs
+    ) const;
+#endif
+
+#if defined(LL_PLAT_A)
+    MCNAPI void _renderItemGroup(
         ::BaseActorRenderContext& renderContext,
         ::ItemActor&              itemEntity,
         int                       itemCount,
@@ -142,11 +185,36 @@ public:
         bool const                useMatrixAsIs
     ) const;
 
+    MCNAPI void clearDataDrivenRenderers();
+#endif
+
     MCNAPI void forceGraphicsLoad();
 
     MCNAPI ::ItemGraphics& getGraphics(::ItemStack const& item);
 
+#if defined(LL_PLAT_C)
     MCAPI void iconBlit(
+        ::BaseActorRenderContext&       renderContext,
+        ::mce::TexturePtr const&        texture,
+        float                           x,
+        float                           y,
+        float                           z,
+        ::TextureUVCoordinateSet const& iconTextureCoord,
+        float                           w,
+        float                           h,
+        float                           lightMultiplier,
+        float                           alphaMultiplier,
+        int                             colorMultiplier,
+        int                             secondaryColorMultiplier,
+        float                           xscale,
+        float                           yscale,
+        ::IconBlitGlint                 iconBlitGlint,
+        bool                            useMultiColorTextureTinting
+    );
+#endif
+
+#if defined(LL_PLAT_A)
+    MCNAPI void iconBlit(
         ::BaseActorRenderContext&       renderContext,
         ::mce::TexturePtr const&        texture,
         float                           x,
@@ -164,8 +232,10 @@ public:
         ::IconBlitGlint const           iconBlitGlint,
         bool const                      useMultiColorTextureTinting
     );
+#endif
 
-    MCAPI void renderGuiItemInChunk(
+    LL_PLATVAL_SC(MCNAPI, MCAPI)
+    void renderGuiItemInChunk(
         ::BaseActorRenderContext&                        renderContext,
         ::ItemRenderChunkType                            itemRenderChunkType,
         ::ItemStack const&                               item,
@@ -180,7 +250,8 @@ public:
         ::std::optional<::TextureUVCoordinateSet> const& customIconUVCoords
     );
 
-    MCAPI void renderGuiItemNew(
+    LL_PLATVAL_SC(MCNAPI, MCAPI)
+    void renderGuiItemNew(
         ::BaseActorRenderContext& renderContext,
         ::ItemStack const&        item,
         int                       frame,
@@ -195,6 +266,12 @@ public:
     // NOLINTEND
 
 public:
+    // prevent constructor by default
+    // NOLINTBEGIN
+    ItemRenderer();
+    // NOLINTEND
+
+public:
     // static functions
     // NOLINTBEGIN
     MCNAPI static void _renderShieldItem(
@@ -203,17 +280,39 @@ public:
         ::ItemActor&              itemEntity,
         float                     actorFrameAlpha
     );
+
+#if defined(LL_PLAT_A)
+    MCNAPI static ::ItemRenderer::GuiItemPopTransform
+    computeGuiItemPopTransform(float x, float y, float scale, float pickupPopPercentage);
+#endif
     // NOLINTEND
 
 public:
     // constructor thunks
     // NOLINTBEGIN
-    MCNAPI void* $ctor(::std::shared_ptr<::mce::TextureGroup> textureGroup, bool supportsNewVertexFormat);
+    MCNAPI void* $constructor(::std::shared_ptr<::mce::TextureGroup> textureGroup, bool supportsNewVertexFormat);
+    // NOLINTEND
+
+public:
+    // destructor thunk
+    // NOLINTBEGIN
+#if defined(LL_PLAT_A)
+    MCNAPI void $destructor();
+#endif
     // NOLINTEND
 
 public:
     // virtual function thunks
     // NOLINTBEGIN
-    MCAPI void $render(::BaseActorRenderContext& renderContext, ::ActorRenderData& entityRenderData);
+    LL_PLATVAL_SC(MCNAPI, MCAPI)
+    void $render(::BaseActorRenderContext& renderContext, ::ActorRenderData& entityRenderData);
+    // NOLINTEND
+
+public:
+    // vftables
+    // NOLINTBEGIN
+#if defined(LL_PLAT_A)
+    MCNAPI static void** $vftable();
+#endif
     // NOLINTEND
 };

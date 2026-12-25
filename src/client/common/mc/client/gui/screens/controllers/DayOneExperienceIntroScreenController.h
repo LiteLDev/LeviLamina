@@ -17,17 +17,13 @@ class DayOneExperienceIntroScreenController : public ::MainMenuScreenController 
 public:
     // member variables
     // NOLINTBEGIN
-    ::ll::TypedStorage<4, 4, ::DayOneExperienceIntroScreenTabs> mActiveTabIndex;
+    ::DayOneExperienceIntroScreenTabs mActiveTabIndex;
     // NOLINTEND
-
-public:
-    // prevent constructor by default
-    DayOneExperienceIntroScreenController();
 
 public:
     // virtual functions
     // NOLINTBEGIN
-    virtual ~DayOneExperienceIntroScreenController() /*override*/ = default;
+    virtual ~DayOneExperienceIntroScreenController() /*override*/;
 
     virtual ::std::string getAdditionalScreenInfo() const /*override*/;
 
@@ -45,9 +41,15 @@ public:
     // NOLINTEND
 
 public:
+    // prevent constructor by default
+    // NOLINTBEGIN
+    DayOneExperienceIntroScreenController();
+    // NOLINTEND
+
+public:
     // constructor thunks
     // NOLINTBEGIN
-    MCNAPI void* $ctor(::std::shared_ptr<::MainMenuScreenModel> model);
+    MCNAPI void* $constructor(::std::shared_ptr<::MainMenuScreenModel> model);
     // NOLINTEND
 
 public:
@@ -65,8 +67,14 @@ public:
 public:
     // vftables
     // NOLINTBEGIN
-    MCNAPI static void** $vftableForScreenController();
-
     MCNAPI static void** $vftableForEnableNonOwnerReferences();
+
+#if defined(LL_PLAT_C)
+    MCNAPI static void** $vftableForScreenController();
+#endif
+
+#if defined(LL_PLAT_A)
+    MCNAPI static void** $vftable();
+#endif
     // NOLINTEND
 };

@@ -3,7 +3,6 @@
 #include "mc/_HeaderOutputPredefine.h"
 
 // auto generated inclusion list
-#include "mc/external/webrtc/ArrayView.h"
 #include "mc/external/webrtc/DecodeTargetIndication.h"
 #include "mc/external/webrtc/VideoCodecType.h"
 #include "mc/external/webrtc/VideoContentType.h"
@@ -15,6 +14,7 @@
 namespace webrtc { struct RTPVideoHeaderH264; }
 namespace webrtc { struct RTPVideoHeaderVP8; }
 namespace webrtc { struct RTPVideoHeaderVP9; }
+namespace webrtc { template <typename T0, ::std::ptrdiff_t T1> class ArrayView; }
 // clang-format on
 
 namespace webrtc {
@@ -23,32 +23,31 @@ class VideoFrameMetadata {
 public:
     // member variables
     // NOLINTBEGIN
-    ::ll::UntypedStorage<4, 4>    mUnkff2514;
-    ::ll::UntypedStorage<2, 2>    mUnk27790b;
-    ::ll::UntypedStorage<2, 2>    mUnkc44e66;
-    ::ll::UntypedStorage<4, 4>    mUnke4d394;
-    ::ll::UntypedStorage<1, 1>    mUnkb5d5b6;
-    ::ll::UntypedStorage<8, 16>   mUnkf2b551;
-    ::ll::UntypedStorage<4, 4>    mUnk6330cf;
-    ::ll::UntypedStorage<4, 4>    mUnkc14eee;
-    ::ll::UntypedStorage<8, 48>   mUnka483dc;
-    ::ll::UntypedStorage<8, 48>   mUnk430c4a;
+    ::ll::UntypedStorage<4, 4>    mUnk4c2322;
+    ::ll::UntypedStorage<2, 2>    mUnk44ff92;
+    ::ll::UntypedStorage<2, 2>    mUnk4d80f4;
+    ::ll::UntypedStorage<4, 4>    mUnk8178f4;
+    ::ll::UntypedStorage<1, 1>    mUnk2f8638;
+    ::ll::UntypedStorage<8, 16>   mUnkd8b817;
+    ::ll::UntypedStorage<4, 4>    mUnkb78996;
+    ::ll::UntypedStorage<4, 4>    mUnka85ba8;
+    ::ll::UntypedStorage<8, 48>   mUnk3ccc03;
+    ::ll::UntypedStorage<8, 48>   mUnke4d83c;
     ::ll::UntypedStorage<1, 1>    mUnk861a48;
-    ::ll::UntypedStorage<1, 1>    mUnkb071ed;
-    ::ll::UntypedStorage<4, 4>    mUnk3f825f;
-    ::ll::UntypedStorage<8, 1648> mUnk5b8abb;
-    ::ll::UntypedStorage<4, 4>    mUnk377efc;
-    ::ll::UntypedStorage<8, 24>   mUnkde17cb;
+    ::ll::UntypedStorage<1, 1>    mUnk298bf8;
+    ::ll::UntypedStorage<4, 4>    mUnkf99364;
+    ::ll::UntypedStorage<8, 1648> mUnk6c0c74;
+    ::ll::UntypedStorage<4, 4>    mUnk672600;
+    ::ll::UntypedStorage<8, 24>   mUnkd8f7ce;
     // NOLINTEND
-
-public:
-    // prevent constructor by default
-    VideoFrameMetadata& operator=(VideoFrameMetadata const&);
-    VideoFrameMetadata(VideoFrameMetadata const&);
 
 public:
     // member functions
     // NOLINTBEGIN
+    MCNAPI VideoFrameMetadata();
+
+    MCNAPI ~VideoFrameMetadata();
+
     MCNAPI ::webrtc::VideoCodecType GetCodec() const;
 
     MCNAPI ::webrtc::VideoContentType GetContentType() const;
@@ -124,23 +123,40 @@ public:
     MCNAPI void SetTemporalIndex(int temporal_index);
 
     MCNAPI void SetWidth(ushort width);
+    // NOLINTEND
 
-    MCNAPI VideoFrameMetadata();
+public:
+    // special member functions without symbols
+    // NOLINTBEGIN
+    VideoFrameMetadata(::webrtc::VideoFrameMetadata const&) = default;
 
-    MCNAPI ~VideoFrameMetadata();
+    ::webrtc::VideoFrameMetadata& operator=(::webrtc::VideoFrameMetadata const&) = default;
     // NOLINTEND
 
 public:
     // constructor thunks
     // NOLINTBEGIN
-    MCNAPI void* $ctor();
+    MCNAPI void* $constructor();
     // NOLINTEND
 
 public:
     // destructor thunk
     // NOLINTBEGIN
-    MCNAPI void $dtor();
+    MCNAPI void $destructor();
     // NOLINTEND
 };
+
+} // namespace webrtc
+
+namespace webrtc {
+
+// free functions
+// NOLINTBEGIN
+#if defined(LL_PLAT_A)
+MCNAPI bool operator!=(::webrtc::VideoFrameMetadata const& lhs, ::webrtc::VideoFrameMetadata const& rhs);
+
+MCNAPI bool operator==(::webrtc::VideoFrameMetadata const& lhs, ::webrtc::VideoFrameMetadata const& rhs);
+#endif
+// NOLINTEND
 
 } // namespace webrtc

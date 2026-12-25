@@ -5,7 +5,6 @@
 namespace ServerPlayerBlockUseHandler {
 
 enum class PredictionValidationError : uchar {
-    // bitfield representation
     None                           = 0,
     ClientPredictionMissing        = 1 << 0,
     ClientBlockPredictionIncorrect = 1 << 1,

@@ -4,7 +4,7 @@
 
 namespace Bedrock {
 
-class LogLevel {
+class LogLevel : public ::ll::IndirectReturn<LogLevel> {
 public:
     // LogLevel inner types declare
     // clang-format off
@@ -13,11 +13,10 @@ public:
 
     // LogLevel inner types define
     enum class Type : uchar {
-        // bitfield representation
-        Verbose = 1 << 0,
-        Info    = 1 << 1,
-        Warning = 1 << 2,
         Error   = 1 << 3,
+        Warning = 1 << 2,
+        Info    = 1 << 1,
+        Verbose = 1 << 0,
     };
 
     struct InPublishT {};
@@ -25,8 +24,20 @@ public:
 public:
     // member variables
     // NOLINTBEGIN
-    ::ll::TypedStorage<1, 1, ::Bedrock::LogLevel::Type> mType;
-    ::ll::TypedStorage<1, 1, bool>                      mLogInPublish;
+    ::Bedrock::LogLevel::Type mType;
+    bool                      mLogInPublish;
+    // NOLINTEND
+
+public:
+    // special member functions without symbols
+    // NOLINTBEGIN
+    explicit LogLevel(::Bedrock::LogLevel::Type);
+    // NOLINTEND
+
+public:
+    // prevent constructor by default
+    // NOLINTBEGIN
+    LogLevel();
     // NOLINTEND
 };
 

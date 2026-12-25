@@ -14,19 +14,15 @@ class SignInErrorModalScreenController : public ::MinecraftScreenController {
 public:
     // member variables
     // NOLINTBEGIN
-    ::ll::TypedStorage<8, 32, ::std::string>           mErrorMessage;
-    ::ll::TypedStorage<8, 64, ::std::function<void()>> mOnDismiss;
-    ::ll::TypedStorage<1, 1, bool>                     mDisplayedPopup;
+    ::std::string           mErrorMessage;
+    ::std::function<void()> mOnDismiss;
+    bool                    mDisplayedPopup;
     // NOLINTEND
-
-public:
-    // prevent constructor by default
-    SignInErrorModalScreenController();
 
 public:
     // virtual functions
     // NOLINTBEGIN
-    virtual ~SignInErrorModalScreenController() /*override*/ = default;
+    virtual ~SignInErrorModalScreenController() /*override*/;
 
     virtual void onOpen() /*override*/;
     // NOLINTEND
@@ -42,9 +38,15 @@ public:
     // NOLINTEND
 
 public:
+    // prevent constructor by default
+    // NOLINTBEGIN
+    SignInErrorModalScreenController();
+    // NOLINTEND
+
+public:
     // constructor thunks
     // NOLINTBEGIN
-    MCNAPI void* $ctor(
+    MCNAPI void* $constructor(
         ::std::shared_ptr<::MinecraftScreenModel> model,
         ::std::string                             errorMessage,
         ::std::function<void()>                   onDismiss
@@ -52,8 +54,26 @@ public:
     // NOLINTEND
 
 public:
+    // destructor thunk
+    // NOLINTBEGIN
+#if defined(LL_PLAT_A)
+    MCNAPI void $destructor();
+#endif
+    // NOLINTEND
+
+public:
     // virtual function thunks
     // NOLINTBEGIN
     MCNAPI void $onOpen();
+    // NOLINTEND
+
+public:
+    // vftables
+    // NOLINTBEGIN
+#if defined(LL_PLAT_A)
+    MCNAPI static void** $vftable();
+
+    MCNAPI static void** $vftableForEnableNonOwnerReferences();
+#endif
     // NOLINTEND
 };

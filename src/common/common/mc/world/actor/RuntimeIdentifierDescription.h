@@ -7,26 +7,30 @@
 
 // auto generated forward declare list
 // clang-format off
+#if defined(LL_PLAT_C)
 namespace Json { class Value; }
+#endif
 // clang-format on
 
 struct RuntimeIdentifierDescription : public ::DefintionDescription {
 public:
     // member variables
     // NOLINTBEGIN
-    ::ll::TypedStorage<8, 32, ::std::string> mRuntimeId;
+    ::std::string mRuntimeId;
     // NOLINTEND
 
 public:
     // virtual functions
     // NOLINTBEGIN
     virtual char const* getJsonName() const /*override*/;
+
+    virtual ~RuntimeIdentifierDescription() /*override*/ = default;
     // NOLINTEND
 
 public:
     // member functions
     // NOLINTBEGIN
-#ifdef LL_PLAT_C
+#if defined(LL_PLAT_C)
     MCNAPI void parse(::Json::Value const& root);
 #endif
     // NOLINTEND
@@ -34,17 +38,13 @@ public:
 public:
     // destructor thunk
     // NOLINTBEGIN
-#ifdef LL_PLAT_C
-    MCNAPI void $dtor();
-#endif
+    MCNAPI void $destructor();
     // NOLINTEND
 
 public:
     // virtual function thunks
     // NOLINTBEGIN
     MCNAPI char const* $getJsonName() const;
-
-
     // NOLINTEND
 
 public:

@@ -11,6 +11,6 @@ class VanillaBastionJigsawStructureBlockRules {
 public:
     // static functions
     // NOLINTBEGIN
-    MCNAPI static void initialize(::JigsawStructureRegistry& jigsawRegistry);
+    LL_PLATVAL_CA(MCAPI, MCNAPI) static void initialize(::JigsawStructureRegistry& jigsawRegistry);
     // NOLINTEND
 };

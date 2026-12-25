@@ -2,6 +2,13 @@
 
 #include "mc/_HeaderOutputPredefine.h"
 
+// auto generated forward declare list
+// clang-format off
+#if defined(LL_PLAT_A)
+namespace cereal { struct ReflectionCtx; }
+#endif
+// clang-format on
+
 namespace SharedTypes::v1_26_20::BlockDefinition {
 
 struct States {
@@ -13,31 +20,6 @@ public:
     // clang-format on
 
     // States inner types define
-    struct IntegerRange {
-    public:
-        // member variables
-        // NOLINTBEGIN
-        ::ll::TypedStorage<4, 4, int> mMin;
-        ::ll::TypedStorage<4, 4, int> mMax;
-        // NOLINTEND
-    };
-
-    struct Values {
-    public:
-        // member variables
-        // NOLINTBEGIN
-        ::ll::TypedStorage<
-            8,
-            40,
-            ::std::variant<
-                ::std::vector<::std::string>,
-                ::std::vector<bool>,
-                ::std::vector<int>,
-                ::SharedTypes::v1_26_20::BlockDefinition::States::IntegerRange>>
-            mValues;
-        // NOLINTEND
-    };
-
     using BooleanState = ::std::vector<bool>;
 
     using DataType = ::std::unordered_map<
@@ -52,11 +34,13 @@ public:
 
     using IntegerState = ::std::vector<int>;
 
+#if !defined(LL_PLAT_A)
     using StatesVariant = ::std::variant<
         ::std::vector<::std::string>,
         ::std::vector<bool>,
         ::std::vector<int>,
         ::SharedTypes::v1_26_20::BlockDefinition::States::Values>;
+#endif
 
     using StringState = ::std::vector<::std::string>;
 
@@ -68,47 +52,114 @@ public:
         ::std::vector<int>,
         ::SharedTypes::v1_26_20::BlockDefinition::States::IntegerRange>;
 
+    struct IntegerRange {
+    public:
+        // member variables
+        // NOLINTBEGIN
+        int mMin;
+        int mMax;
+        // NOLINTEND
+    };
+
+    struct Values {
+    public:
+        // member variables
+        // NOLINTBEGIN
+        ::std::variant<
+            ::std::vector<::std::string>,
+            ::std::vector<bool>,
+            ::std::vector<int>,
+            ::SharedTypes::v1_26_20::BlockDefinition::States::IntegerRange>
+            mValues;
+        // NOLINTEND
+
+    public:
+        // member functions
+        // NOLINTBEGIN
+#if defined(LL_PLAT_A)
+        MCNAPI ~Values();
+#endif
+        // NOLINTEND
+
+    public:
+        // destructor thunk
+        // NOLINTBEGIN
+#if defined(LL_PLAT_A)
+        MCNAPI void $destructor();
+#endif
+        // NOLINTEND
+    };
+
 public:
     // member variables
     // NOLINTBEGIN
-    ::ll::TypedStorage<8, 64, ::std::unordered_map<::std::string, ::std::vector<::std::string>>> mStringStates;
-    ::ll::TypedStorage<8, 64, ::std::unordered_map<::std::string, ::std::vector<bool>>>          mBooleanStates;
-    ::ll::TypedStorage<8, 64, ::std::unordered_map<::std::string, ::std::vector<int>>>           mIntegerStates;
-    ::ll::TypedStorage<
-        8,
-        64,
-        ::std::unordered_map<::std::string, ::SharedTypes::v1_26_20::BlockDefinition::States::IntegerRange>>
+    ::std::unordered_map<::std::string, ::std::vector<::std::string>> mStringStates;
+    ::std::unordered_map<::std::string, ::std::vector<bool>>          mBooleanStates;
+    ::std::unordered_map<::std::string, ::std::vector<int>>           mIntegerStates;
+    ::std::unordered_map<::std::string, ::SharedTypes::v1_26_20::BlockDefinition::States::IntegerRange>
         mIntegerRangeStates;
     // NOLINTEND
 
 public:
-    // prevent constructor by default
-    States(States const&);
-
-public:
     // member functions
     // NOLINTBEGIN
-    MCNAPI States();
+#if !defined(LL_PLAT_A)
+    MCAPI States();
+#endif
 
-    MCNAPI ::SharedTypes::v1_26_20::BlockDefinition::States&
-    operator=(::SharedTypes::v1_26_20::BlockDefinition::States&&);
+    LL_PLATVAL_CA(MCAPI, MCNAPI) ~States();
 
+#if !defined(LL_PLAT_A)
     MCNAPI ::SharedTypes::v1_26_20::BlockDefinition::States&
     operator=(::SharedTypes::v1_26_20::BlockDefinition::States const&);
 
-    MCNAPI ~States();
+    MCNAPI ::SharedTypes::v1_26_20::BlockDefinition::States&
+    operator=(::SharedTypes::v1_26_20::BlockDefinition::States&&);
+#endif
+
+#if defined(LL_PLAT_A)
+    MCNAPI States(::SharedTypes::v1_26_20::BlockDefinition::States&&);
+#endif
+    // NOLINTEND
+
+public:
+    // prevent constructor by default
+    // NOLINTBEGIN
+#if !defined(LL_PLAT_A)
+    States(States const&);
+#endif
+
+#if defined(LL_PLAT_A)
+    States& operator=(States const&);
+    States();
+    States(States const&);
+#endif
+    // NOLINTEND
+
+public:
+    // static functions
+    // NOLINTBEGIN
+#if defined(LL_PLAT_A)
+    MCNAPI static void bindType(::cereal::ReflectionCtx& ctx);
+#endif
     // NOLINTEND
 
 public:
     // constructor thunks
     // NOLINTBEGIN
-    MCNAPI void* $ctor();
+#if !defined(LL_PLAT_A)
+    MCAPI void* $constructor();
+#endif
+
+#if defined(LL_PLAT_A)
+    MCNAPI void* $constructor(::SharedTypes::v1_26_20::BlockDefinition::States&&);
+#endif
     // NOLINTEND
 
 public:
     // destructor thunk
     // NOLINTBEGIN
-    MCNAPI void $dtor();
+    LL_PLATVAL_CA(MCAPI, MCNAPI) void $destructor();
     // NOLINTEND
 };
 

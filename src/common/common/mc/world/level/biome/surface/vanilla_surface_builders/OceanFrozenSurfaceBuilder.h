@@ -3,13 +3,23 @@
 #include "mc/_HeaderOutputPredefine.h"
 
 // auto generated inclusion list
+#if !defined(LL_PLAT_A)
+#include "mc/deps/core/math/IPositionalRandomFactory.h"
+#include "mc/util/random/XoroshiroPositionalRandomFactory.h"
+#endif
 #include "mc/world/level/biome/surface/ISurfaceBuilder.h"
+#if !defined(LL_PLAT_A)
 #include "mc/world/level/levelgen/synth/FrozenOceanBuilderNoises.h"
+#include "mc/world/level/levelgen/synth/MultiOctaveNoiseImpl.h"
+#include "mc/world/level/levelgen/synth/NormalNoiseImpl.h"
+#endif
 
 // auto generated forward declare list
 // clang-format off
 class Block;
+#if defined(LL_PLAT_A)
 class FrozenOceanBuilderNoises;
+#endif
 class LevelSeed64;
 class SurfaceBuilderData;
 // clang-format on
@@ -20,15 +30,10 @@ class OceanFrozenSurfaceBuilder : public ::ISurfaceBuilder {
 public:
     // member variables
     // NOLINTBEGIN
-    ::ll::TypedStorage<8, 8, ::std::unique_ptr<::FrozenOceanBuilderNoises>> mNoises;
-    ::ll::TypedStorage<8, 8, ::Block const&>                                mPackedIceBlock;
-    ::ll::TypedStorage<8, 8, ::Block const&>                                mSnowBlock;
+    ::std::unique_ptr<::FrozenOceanBuilderNoises> mNoises;
+    ::Block const&                                mPackedIceBlock;
+    ::Block const&                                mSnowBlock;
     // NOLINTEND
-
-public:
-    // prevent constructor by default
-    OceanFrozenSurfaceBuilder& operator=(OceanFrozenSurfaceBuilder const&);
-    OceanFrozenSurfaceBuilder(OceanFrozenSurfaceBuilder const&);
 
 public:
     // virtual functions
@@ -46,6 +51,8 @@ public:
     ) const /*override*/;
 
     virtual bool getUsesDepthValue() const /*override*/;
+
+    virtual ~OceanFrozenSurfaceBuilder() /*override*/ = default;
     // NOLINTEND
 
 public:
@@ -55,9 +62,24 @@ public:
     // NOLINTEND
 
 public:
+    // prevent constructor by default
+    // NOLINTBEGIN
+    OceanFrozenSurfaceBuilder& operator=(OceanFrozenSurfaceBuilder const&);
+    OceanFrozenSurfaceBuilder(OceanFrozenSurfaceBuilder const&);
+    // NOLINTEND
+
+public:
     // constructor thunks
     // NOLINTBEGIN
-    MCNAPI void* $ctor();
+    MCNAPI void* $constructor();
+    // NOLINTEND
+
+public:
+    // destructor thunk
+    // NOLINTBEGIN
+#if defined(LL_PLAT_A)
+    MCNAPI void $destructor();
+#endif
     // NOLINTEND
 
 public:
@@ -76,8 +98,6 @@ public:
     ) const;
 
     MCNAPI bool $getUsesDepthValue() const;
-
-
     // NOLINTEND
 
 public:

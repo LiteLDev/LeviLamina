@@ -7,6 +7,12 @@
 
 namespace BedrockLog {
 
-struct CategoryLogs : public ::std::array<::BedrockLog::CategoryLogFile, 7> {};
+struct CategoryLogs : public ::std::array<::BedrockLog::CategoryLogFile, 7> {
+public:
+    // special member functions without symbols
+    // NOLINTBEGIN
+    CategoryLogs() = default;
+    // NOLINTEND
+};
 
 } // namespace BedrockLog

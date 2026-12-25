@@ -21,17 +21,11 @@ public:
 public:
     // member variables
     // NOLINTBEGIN
-    ::ll::TypedStorage<8, 8, ::CloudSyncTrigger&>                                               mCloudSyncTrigger;
-    ::ll::TypedStorage<8, 64, ::std::function<::Bedrock::NonOwnerPointer<::IClientInstance>()>> mClientProvider;
-    ::ll::TypedStorage<8, 64, ::std::function<bool()>>                                          mShouldDisplay;
-    ::ll::TypedStorage<1, 1, bool>                                                              mHasPresentedThisSync;
+    ::CloudSyncTrigger&                                              mCloudSyncTrigger;
+    ::std::function<::Bedrock::NonOwnerPointer<::IClientInstance>()> mClientProvider;
+    ::std::function<bool()>                                          mShouldDisplay;
+    bool                                                             mHasPresentedThisSync;
     // NOLINTEND
-
-public:
-    // prevent constructor by default
-    CloudSyncJsonUiPresenter& operator=(CloudSyncJsonUiPresenter const&);
-    CloudSyncJsonUiPresenter(CloudSyncJsonUiPresenter const&);
-    CloudSyncJsonUiPresenter();
 
 public:
     // member functions
@@ -46,9 +40,16 @@ public:
     // NOLINTEND
 
 public:
+    // prevent constructor by default
+    // NOLINTBEGIN
+    CloudSyncJsonUiPresenter& operator=(CloudSyncJsonUiPresenter const&);
+    CloudSyncJsonUiPresenter();
+    // NOLINTEND
+
+public:
     // constructor thunks
     // NOLINTBEGIN
-    MCNAPI void* $ctor(
+    MCNAPI void* $constructor(
         ::CloudSyncTrigger&                                              cloudSyncTrigger,
         ::std::function<::Bedrock::NonOwnerPointer<::IClientInstance>()> clientProvider,
         ::std::function<bool()>                                          shouldDisplay

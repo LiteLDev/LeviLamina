@@ -9,6 +9,7 @@ class BlockSource;
 // clang-format on
 
 namespace ClipDefaults {
+
 // static variables
 // NOLINTBEGIN
 MCNAPI ::std::function<bool(::BlockSource const&, ::Block const&, bool)> const& CHECK_ALL_PICKABLE_BLOCKS();

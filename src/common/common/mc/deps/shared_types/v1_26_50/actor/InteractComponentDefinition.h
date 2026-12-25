@@ -14,12 +14,14 @@ struct InteractComponentDefinition {
 public:
     // member variables
     // NOLINTBEGIN
-    ::ll::TypedStorage<8, 24, ::std::vector<::SharedTypes::v1_26_50::InteractionData>> mInteractions;
+    ::std::vector<::SharedTypes::v1_26_50::InteractionData> mInteractions;
     // NOLINTEND
 
 public:
     // member functions
     // NOLINTBEGIN
+    MCNAPI ~InteractComponentDefinition();
+
     MCNAPI void addInteraction(::SharedTypes::v1_26_50::InteractionData const& interaction);
     // NOLINTEND
 
@@ -32,7 +34,15 @@ public:
 public:
     // static variables
     // NOLINTBEGIN
-    MCNAPI static ::std::string_view const& NAME();
+#if !defined(LL_PLAT_A)
+    MCAPI static ::std::string_view const& NAME();
+#endif
+    // NOLINTEND
+
+public:
+    // destructor thunk
+    // NOLINTBEGIN
+    MCNAPI void $destructor();
     // NOLINTEND
 };
 

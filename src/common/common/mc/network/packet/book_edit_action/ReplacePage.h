@@ -8,26 +8,39 @@ struct ReplacePage {
 public:
     // member variables
     // NOLINTBEGIN
-    ::ll::TypedStorage<4, 4, int>            mPageIndex;
-    ::ll::TypedStorage<8, 32, ::std::string> mPageText;
-    ::ll::TypedStorage<8, 32, ::std::string> mPhotoName;
+    int           mPageIndex;
+    ::std::string mPageText;
+    ::std::string mPhotoName;
     // NOLINTEND
-
-public:
-    // prevent constructor by default
-    ReplacePage& operator=(ReplacePage const&);
-    ReplacePage();
 
 public:
     // member functions
     // NOLINTBEGIN
+#if !defined(LL_PLAT_A)
     MCNAPI ReplacePage(::BookEditAction::ReplacePage const&);
+
+    MCNAPI ::BookEditAction::ReplacePage& operator=(::BookEditAction::ReplacePage&&);
+#endif
+
+#if defined(LL_PLAT_A)
+    MCNAPI bool operator==(::BookEditAction::ReplacePage const&) const;
+#endif
+    // NOLINTEND
+
+public:
+    // prevent constructor by default
+    // NOLINTBEGIN
+#if !defined(LL_PLAT_A)
+    ReplacePage& operator=(ReplacePage const&);
+#endif
     // NOLINTEND
 
 public:
     // constructor thunks
     // NOLINTBEGIN
-    MCNAPI void* $ctor(::BookEditAction::ReplacePage const&);
+#if !defined(LL_PLAT_A)
+    MCNAPI void* $constructor(::BookEditAction::ReplacePage const&);
+#endif
     // NOLINTEND
 };
 

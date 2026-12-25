@@ -7,10 +7,22 @@
 class ItemStackBase;
 // clang-format on
 
-struct MolangItemStackBasePtr {
+struct MolangItemStackBasePtr : public ::ll::IndirectReturn<MolangItemStackBasePtr> {
 public:
     // member variables
     // NOLINTBEGIN
-    ::ll::TypedStorage<8, 8, ::ItemStackBase*> mItemStackBasePtr;
+    ::ItemStackBase* mItemStackBasePtr;
+    // NOLINTEND
+
+public:
+    // special member functions without symbols
+    // NOLINTBEGIN
+    explicit MolangItemStackBasePtr(::ItemStackBase*);
+    // NOLINTEND
+
+public:
+    // prevent constructor by default
+    // NOLINTBEGIN
+    MolangItemStackBasePtr();
     // NOLINTEND
 };

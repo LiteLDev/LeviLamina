@@ -15,7 +15,13 @@ class IInventoryItemRendererRenderContext {
 public:
     // virtual functions
     // NOLINTBEGIN
+#if defined(LL_PLAT_C)
     virtual ~IInventoryItemRendererRenderContext() = default;
+#endif
+
+#if defined(LL_PLAT_A)
+    virtual ~IInventoryItemRendererRenderContext();
+#endif
 
     virtual void setHUDOpacity(float opacity) = 0;
 
@@ -32,5 +38,13 @@ public:
         int                                              zOrder,
         ::std::optional<::TextureUVCoordinateSet> const& customIconUVCoords
     ) = 0;
+    // NOLINTEND
+
+public:
+    // destructor thunk
+    // NOLINTBEGIN
+#if defined(LL_PLAT_A)
+    MCNAPI void $destructor();
+#endif
     // NOLINTEND
 };

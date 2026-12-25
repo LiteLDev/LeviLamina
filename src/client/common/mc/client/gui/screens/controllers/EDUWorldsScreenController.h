@@ -14,16 +14,16 @@ class IContentManager;
 class PlayScreenModel;
 class UIPropertyBag;
 class WorldsClipboardScreenController;
-struct LocalWorldInfo;
-struct PackManagerContentSource;
 namespace EduCloud { struct IEduCloudSaveSystem; }
 namespace Json { class Value; }
+struct LocalWorldInfo;
+struct PackManagerContentSource;
 // clang-format on
 
 class EduWorldsScreenController : public ::SettingsScreenControllerBase {
 public:
     // EduWorldsScreenController inner types define
-    enum class StartWorldCaller : int {
+    enum class StartWorldCaller : LL_PLATVAL_SC(uint, int){
         Play     = 0,
         Host     = 1,
         Download = 2,
@@ -32,35 +32,29 @@ public:
 public:
     // member variables
     // NOLINTBEGIN
-    ::ll::TypedStorage<8, 16, ::std::shared_ptr<::PlayScreenModel>>                 mPlayScreenModel;
-    ::ll::TypedStorage<8, 16, ::std::shared_ptr<::WorldsClipboardScreenController>> mWorldsClipboardScreenController;
-    ::ll::TypedStorage<8, 24, ::Bedrock::NonOwnerPointer<::EduCloud::IEduCloudSaveSystem>> mEduCloudSaveSystem;
-    ::ll::TypedStorage<1, 1, bool>                                                         mManageActive;
-    ::ll::TypedStorage<1, 1, bool>                                                         mMatchedWorldsNeedsRefresh;
-    ::ll::TypedStorage<1, 1, bool>                                                         mPlaceholderSelected;
-    ::ll::TypedStorage<1, 1, bool>                                                         mChangingScreen;
-    ::ll::TypedStorage<1, 1, bool>                                                         mHandlingConflict;
-    ::ll::TypedStorage<1, 1, bool>                                                         mSkipNextFetch;
-    ::ll::TypedStorage<1, 1, bool>                                                         mWaitingOnWorldCloudChecks;
-    ::ll::TypedStorage<1, 1, bool>                              mWaitingOnSettingsCloudChecks;
-    ::ll::TypedStorage<8, 32, ::std::string>                    mSearchString;
-    ::ll::TypedStorage<8, 24, ::std::vector<uint64>>            mMatchedWorlds;
-    ::ll::TypedStorage<8, 8, ::std::unique_ptr<::DlcUIWrapper>> mDlcUIWrapper;
-    ::ll::TypedStorage<8, 8, ::PackManagerContentSource*>       mWorldContentSource;
-    ::ll::TypedStorage<8, 8, ::IContentManager&>                mContentManager;
-    ::ll::TypedStorage<4, 4, int>                               mLastSelectedWorldIndex;
+    ::std::shared_ptr<::PlayScreenModel>                        mPlayScreenModel;
+    ::std::shared_ptr<::WorldsClipboardScreenController>        mWorldsClipboardScreenController;
+    ::Bedrock::NonOwnerPointer<::EduCloud::IEduCloudSaveSystem> mEduCloudSaveSystem;
+    bool                                                        mManageActive;
+    bool                                                        mMatchedWorldsNeedsRefresh;
+    bool                                                        mPlaceholderSelected;
+    bool                                                        mChangingScreen;
+    bool                                                        mHandlingConflict;
+    bool                                                        mSkipNextFetch;
+    bool                                                        mWaitingOnWorldCloudChecks;
+    bool                                                        mWaitingOnSettingsCloudChecks;
+    ::std::string                                               mSearchString;
+    ::std::vector<uint64>                                       mMatchedWorlds;
+    ::std::unique_ptr<::DlcUIWrapper>                           mDlcUIWrapper;
+    ::PackManagerContentSource*                                 mWorldContentSource;
+    ::IContentManager&                                          mContentManager;
+    int                                                         mLastSelectedWorldIndex;
     // NOLINTEND
-
-public:
-    // prevent constructor by default
-    EduWorldsScreenController& operator=(EduWorldsScreenController const&);
-    EduWorldsScreenController(EduWorldsScreenController const&);
-    EduWorldsScreenController();
 
 public:
     // virtual functions
     // NOLINTBEGIN
-    virtual ~EduWorldsScreenController() /*override*/ = default;
+    virtual ~EduWorldsScreenController() /*override*/;
 
     virtual void onOpen() /*override*/;
 
@@ -86,6 +80,7 @@ public:
 
     MCNAPI void _openWorldSettings(::LocalWorldInfo* worldInfo);
 
+#if defined(LL_PLAT_C)
     MCNAPI void _registerBindings();
 
     MCNAPI void _registerControllerCallbacks();
@@ -93,24 +88,47 @@ public:
     MCNAPI void _registerEventHandlers();
 
     MCNAPI void _registerSubControllers();
+#endif
 
     MCNAPI void _showEduCloudConflictPopup();
 
     MCNAPI void _startWorld(::std::string const& levelId, ::EduWorldsScreenController::StartWorldCaller caller);
 
     MCNAPI void _startWorld(::LocalWorldInfo* worldInfo, ::EduWorldsScreenController::StartWorldCaller caller);
+
+#if defined(LL_PLAT_A)
+    MCNAPI uint64 _getTileIndex(::UIPropertyBag& bag) const;
+#endif
+    // NOLINTEND
+
+public:
+    // prevent constructor by default
+    // NOLINTBEGIN
+    EduWorldsScreenController& operator=(EduWorldsScreenController const&);
+    EduWorldsScreenController();
+    EduWorldsScreenController(EduWorldsScreenController const&);
     // NOLINTEND
 
 public:
     // static functions
     // NOLINTBEGIN
+#if defined(LL_PLAT_C)
     MCNAPI static uint64 _getTileIndex(::UIPropertyBag& bag);
+#endif
     // NOLINTEND
 
 public:
     // constructor thunks
     // NOLINTBEGIN
-    MCNAPI void* $ctor(::std::shared_ptr<::PlayScreenModel> model);
+    MCNAPI void* $constructor(::std::shared_ptr<::PlayScreenModel> model);
+    // NOLINTEND
+
+public:
+    // destructor thunk
+    // NOLINTBEGIN
+#if defined(LL_PLAT_A)
+    MCNAPI void $destructor();
+#endif
     // NOLINTEND
 
 public:
@@ -132,8 +150,14 @@ public:
 public:
     // vftables
     // NOLINTBEGIN
-    MCNAPI static void** $vftableForScreenController();
-
     MCNAPI static void** $vftableForEnableNonOwnerReferences();
+
+#if defined(LL_PLAT_C)
+    MCNAPI static void** $vftableForScreenController();
+#endif
+
+#if defined(LL_PLAT_A)
+    MCNAPI static void** $vftable();
+#endif
     // NOLINTEND
 };

@@ -9,11 +9,23 @@ struct TouchPoint {
 public:
     // member variables
     // NOLINTBEGIN
-    ::ll::TypedStorage<4, 4, int>          id;
-    ::ll::TypedStorage<4, 4, ::TouchState> state;
-    ::ll::TypedStorage<4, 4, float>        x;
-    ::ll::TypedStorage<4, 4, float>        y;
-    ::ll::TypedStorage<1, 1, bool>         mCaptured;
-    ::ll::TypedStorage<1, 1, bool>         mStartedInactive;
+    int          id;
+    ::TouchState state;
+    float        x;
+    float        y;
+    bool         mCaptured;
+    bool         mStartedInactive;
+    // NOLINTEND
+
+public:
+    // special member functions without symbols
+    // NOLINTBEGIN
+    TouchPoint(::TouchState, float, float, int, bool, bool);
+    // NOLINTEND
+
+public:
+    // prevent constructor by default
+    // NOLINTBEGIN
+    TouchPoint();
     // NOLINTEND
 };

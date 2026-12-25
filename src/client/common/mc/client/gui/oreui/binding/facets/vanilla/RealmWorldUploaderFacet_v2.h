@@ -6,7 +6,9 @@
 #include "mc/client/gui/oreui/binding/FacetBase_DEPRECATED.h"
 #include "mc/client/gui/oreui/binding/FacetTaskState.h"
 #include "mc/client/gui/oreui/binding/FacetTaskTracker.h"
+#include "mc/client/gui/oreui/interface/IFacet.h"
 #include "mc/client/realms/UploadToRealmsError.h"
+#include "mc/deps/core/utility/EnableNonOwnerReferences.h"
 #include "mc/deps/core/utility/pub_sub/Subscription.h"
 
 // auto generated forward declare list
@@ -21,20 +23,18 @@ class RealmWorldUploaderFacet_v2 : public ::OreUI::FacetBase_DEPRECATED<::OreUI:
 public:
     // member variables
     // NOLINTBEGIN
-    ::ll::TypedStorage<4, 16, ::OreUI::FacetTaskTracker<::Realms::UploadToRealmsError>> mUploadRealmWorldTask;
-    ::ll::TypedStorage<8, 16, ::std::shared_ptr<::Realms::RealmsUploader>>              mRealmsUploader;
-    ::ll::TypedStorage<8, 16, ::std::shared_ptr<::Realms::RealmsList>>                  mRealmsList;
-    ::ll::TypedStorage<8, 16, ::Bedrock::PubSub::Subscription>                          mRealmsListSubscription;
+    ::OreUI::FacetTaskTracker<::Realms::UploadToRealmsError> mUploadRealmWorldTask;
+    ::std::shared_ptr<::Realms::RealmsUploader>              mRealmsUploader;
+    ::std::shared_ptr<::Realms::RealmsList>                  mRealmsList;
+    ::Bedrock::PubSub::Subscription                          mRealmsListSubscription;
     // NOLINTEND
-
-public:
-    // prevent constructor by default
-    RealmWorldUploaderFacet_v2();
 
 public:
     // virtual functions
     // NOLINTBEGIN
     virtual bool update() /*override*/;
+
+    virtual ~RealmWorldUploaderFacet_v2() /*override*/ = default;
     // NOLINTEND
 
 public:
@@ -55,24 +55,46 @@ public:
     // NOLINTEND
 
 public:
+    // prevent constructor by default
+    // NOLINTBEGIN
+    RealmWorldUploaderFacet_v2();
+    // NOLINTEND
+
+public:
     // static variables
     // NOLINTBEGIN
-    MCNAPI static ::std::add_lvalue_reference_t<char const[]> NAME();
+    MCNAPI static ::std::add_lvalue_reference_t<char const[35]> NAME();
     // NOLINTEND
 
 public:
     // constructor thunks
     // NOLINTBEGIN
-    MCNAPI void* $ctor(
+    MCNAPI void* $constructor(
         ::std::shared_ptr<::Realms::RealmsUploader> realmsUploader,
         ::std::shared_ptr<::Realms::RealmsList>     realmsList
     );
     // NOLINTEND
 
 public:
+    // destructor thunk
+    // NOLINTBEGIN
+#if defined(LL_PLAT_A)
+    MCNAPI void $destructor();
+#endif
+    // NOLINTEND
+
+public:
     // virtual function thunks
     // NOLINTBEGIN
     MCNAPI bool $update();
+    // NOLINTEND
+
+public:
+    // vftables
+    // NOLINTBEGIN
+#if defined(LL_PLAT_A)
+    MCNAPI static void** $vftable();
+#endif
     // NOLINTEND
 };
 

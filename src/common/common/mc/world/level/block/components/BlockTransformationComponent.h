@@ -19,10 +19,10 @@ public:
     public:
         // member variables
         // NOLINTBEGIN
-        ::ll::TypedStorage<4, 4, int>     x;
-        ::ll::TypedStorage<4, 4, int>     y;
-        ::ll::TypedStorage<4, 4, int>     z;
-        ::ll::TypedStorage<4, 12, ::Vec3> pivot;
+        int    x;
+        int    y;
+        int    z;
+        ::Vec3 pivot;
         // NOLINTEND
     };
 
@@ -30,18 +30,72 @@ public:
     public:
         // member variables
         // NOLINTBEGIN
-        ::ll::TypedStorage<4, 12, ::Vec3> value;
-        ::ll::TypedStorage<4, 12, ::Vec3> pivot;
+        ::Vec3 value;
+        ::Vec3 pivot;
         // NOLINTEND
     };
 
 public:
     // member variables
     // NOLINTBEGIN
-    ::ll::TypedStorage<1, 1, bool>                                          mShouldHandleSchematicValidation;
-    ::ll::TypedStorage<4, 12, ::Vec3>                                       mTranslation;
-    ::ll::TypedStorage<4, 24, ::BlockTransformationComponent::RotationType> mRotation;
-    ::ll::TypedStorage<4, 24, ::BlockTransformationComponent::ScaleType>    mScale;
-    ::ll::TypedStorage<4, 64, ::Matrix>                                     mTransformationMatrix;
+    bool                                         mShouldHandleSchematicValidation;
+    ::Vec3                                       mTranslation;
+    ::BlockTransformationComponent::RotationType mRotation;
+    ::BlockTransformationComponent::ScaleType    mScale;
+    ::Matrix                                     mTransformationMatrix;
+    // NOLINTEND
+
+public:
+    // member functions
+    // NOLINTBEGIN
+#if defined(LL_PLAT_A)
+    MCNAPI BlockTransformationComponent(
+        ::Vec3 const&                                       translation,
+        ::BlockTransformationComponent::RotationType const& rotation,
+        ::BlockTransformationComponent::ScaleType const&    scale
+    );
+
+    MCNAPI ::Vec3 getRotationDegrees() const;
+
+    MCNAPI ::BlockTransformationComponent::RotationType const& getRotationType() const;
+
+    MCNAPI ::Vec3 const& getScale() const;
+
+    MCNAPI ::Matrix const& getTransformationMatrix() const;
+
+    MCNAPI ::Vec3 const& getTranslation() const;
+
+    MCNAPI bool shouldHandleSchematicValidation() const;
+#endif
+    // NOLINTEND
+
+public:
+    // special member functions without symbols
+    // NOLINTBEGIN
+#if !defined(LL_PLAT_A)
+    BlockTransformationComponent(
+        ::Vec3 const&                                       translation,
+        ::BlockTransformationComponent::RotationType const& rotation,
+        ::BlockTransformationComponent::ScaleType const&    scale
+    );
+#endif
+    // NOLINTEND
+
+public:
+    // prevent constructor by default
+    // NOLINTBEGIN
+    BlockTransformationComponent();
+    // NOLINTEND
+
+public:
+    // constructor thunks
+    // NOLINTBEGIN
+#if defined(LL_PLAT_A)
+    MCNAPI void* $constructor(
+        ::Vec3 const&                                       translation,
+        ::BlockTransformationComponent::RotationType const& rotation,
+        ::BlockTransformationComponent::ScaleType const&    scale
+    );
+#endif
     // NOLINTEND
 };

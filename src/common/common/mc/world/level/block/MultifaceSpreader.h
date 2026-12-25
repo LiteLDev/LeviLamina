@@ -24,26 +24,39 @@ public:
 public:
     // member variables
     // NOLINTBEGIN
-    ::ll::TypedStorage<8, 24, ::std::vector<::MultifaceSpreader::SpreadType>> mSpreadTypes;
+    ::std::vector<::MultifaceSpreader::SpreadType> mSpreadTypes;
     // NOLINTEND
-
-public:
-    // prevent constructor by default
-    MultifaceSpreader();
 
 public:
     // virtual functions
     // NOLINTBEGIN
-    virtual ~MultifaceSpreader() = default;
+    virtual ~MultifaceSpreader();
 
+#if !defined(LL_PLAT_A)
+    virtual bool _canSpreadFrom(::Block const& block, uchar facing) const;
+#endif
+
+#if defined(LL_PLAT_A)
     virtual bool _canSpreadFrom(::Block const& block, uchar const facing) const;
+#endif
 
+#if !defined(LL_PLAT_A)
+    virtual bool _canSpreadInto(
+        ::IBlockWorldGenAPI& target,
+        ::Block const&       self,
+        ::BlockPos const&    pos,
+        uchar                placementDirection
+    ) const;
+#endif
+
+#if defined(LL_PLAT_A)
     virtual bool _canSpreadInto(
         ::IBlockWorldGenAPI& target,
         ::Block const&       self,
         ::BlockPos const&    pos,
         uchar const          placementDirection
     ) const;
+#endif
 
     virtual bool _isOtherBlockValidAsSource(::Block const& block) const;
     // NOLINTEND
@@ -53,6 +66,7 @@ public:
     // NOLINTBEGIN
     MCNAPI explicit MultifaceSpreader(::std::vector<::MultifaceSpreader::SpreadType> const& spreadTypes);
 
+#if !defined(LL_PLAT_A)
     MCAPI ::std::optional<::std::pair<::BlockPos const, uchar const>> getSpreadFromFaceTowardDirection(
         ::IBlockWorldGenAPI& target,
         ::Block const&       self,
@@ -61,7 +75,27 @@ public:
         uchar                startingFace,
         uchar                spreadDirection
     ) const;
+#endif
 
+#if defined(LL_PLAT_A)
+    MCNAPI ::std::optional<::std::pair<::BlockPos const, uchar const>> getSpreadFromFaceTowardDirection(
+        ::IBlockWorldGenAPI& target,
+        ::Block const&       self,
+        ::Block const&       block,
+        ::BlockPos const&    pos,
+        uchar const          startingFace,
+        uchar const          spreadDirection
+    ) const;
+
+    MCNAPI int spreadFromAllFacesTowardAllDirections(
+        ::IBlockWorldGenAPI& target,
+        ::Block const&       self,
+        ::Block const&       block,
+        ::BlockPos const&    pos
+    ) const;
+#endif
+
+#if !defined(LL_PLAT_A)
     MCNAPI int spreadFromFaceTowardAllDirections(
         ::IBlockWorldGenAPI& target,
         ::Block const&       self,
@@ -69,7 +103,19 @@ public:
         ::BlockPos const&    pos,
         uchar                startingFace
     ) const;
+#endif
 
+#if defined(LL_PLAT_A)
+    MCNAPI int spreadFromFaceTowardAllDirections(
+        ::IBlockWorldGenAPI& target,
+        ::Block const&       self,
+        ::Block const&       block,
+        ::BlockPos const&    pos,
+        uchar const          startingFace
+    ) const;
+#endif
+
+#if !defined(LL_PLAT_A)
     MCNAPI bool spreadFromFaceTowardDirection(
         ::BlockSource&    region,
         ::Block const&    self,
@@ -78,7 +124,20 @@ public:
         uchar             startingFace,
         uchar             spreadDirection
     ) const;
+#endif
 
+#if defined(LL_PLAT_A)
+    MCNAPI bool spreadFromFaceTowardDirection(
+        ::BlockSource&    region,
+        ::Block const&    self,
+        ::Block const&    block,
+        ::BlockPos const& pos,
+        uchar const       startingFace,
+        uchar const       spreadDirection
+    ) const;
+#endif
+
+#if !defined(LL_PLAT_A)
     MCNAPI bool spreadFromFaceTowardRandomDirection(
         ::IBlockWorldGenAPI& target,
         ::Block const&       self,
@@ -86,6 +145,17 @@ public:
         ::BlockPos const&    pos,
         uchar                startingFace
     ) const;
+#endif
+
+#if defined(LL_PLAT_A)
+    MCNAPI bool spreadFromFaceTowardRandomDirection(
+        ::IBlockWorldGenAPI& target,
+        ::Block const&       self,
+        ::Block const&       block,
+        ::BlockPos const&    pos,
+        uchar const          startingFace
+    ) const;
+#endif
 
     MCNAPI bool spreadFromRandomFaceTowardRandomDirection(
         ::IBlockWorldGenAPI& target,
@@ -93,6 +163,12 @@ public:
         ::Block const&       block,
         ::BlockPos const&    pos
     ) const;
+    // NOLINTEND
+
+public:
+    // prevent constructor by default
+    // NOLINTBEGIN
+    MultifaceSpreader();
     // NOLINTEND
 
 public:
@@ -106,24 +182,45 @@ public:
 public:
     // constructor thunks
     // NOLINTBEGIN
-    MCNAPI void* $ctor(::std::vector<::MultifaceSpreader::SpreadType> const& spreadTypes);
+    MCNAPI void* $constructor(::std::vector<::MultifaceSpreader::SpreadType> const& spreadTypes);
+    // NOLINTEND
+
+public:
+    // destructor thunk
+    // NOLINTBEGIN
+    MCNAPI void $destructor();
     // NOLINTEND
 
 public:
     // virtual function thunks
     // NOLINTBEGIN
-    MCNAPI bool $_canSpreadFrom(::Block const& block, uchar const facing) const;
+#if !defined(LL_PLAT_A)
+    MCNAPI bool $_canSpreadFrom(::Block const& block, uchar facing) const;
+#endif
 
+#if defined(LL_PLAT_A)
+    MCNAPI bool $_canSpreadFrom(::Block const& block, uchar const facing) const;
+#endif
+
+#if !defined(LL_PLAT_A)
+    MCNAPI bool $_canSpreadInto(
+        ::IBlockWorldGenAPI& target,
+        ::Block const&       self,
+        ::BlockPos const&    pos,
+        uchar                placementDirection
+    ) const;
+#endif
+
+#if defined(LL_PLAT_A)
     MCNAPI bool $_canSpreadInto(
         ::IBlockWorldGenAPI& target,
         ::Block const&       self,
         ::BlockPos const&    pos,
         uchar const          placementDirection
     ) const;
+#endif
 
     MCNAPI bool $_isOtherBlockValidAsSource(::Block const& block) const;
-
-
     // NOLINTEND
 
 public:

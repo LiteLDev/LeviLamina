@@ -35,7 +35,7 @@ public:
 public:
     // virtual function thunks
     // NOLINTBEGIN
-    MCNAPI bool $flush();
+    LL_PLATVAL_SC(MCNAPI, MCFOLD) bool $flush();
     // NOLINTEND
 };
 

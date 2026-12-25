@@ -31,7 +31,7 @@ enum class MaterialType : uchar {
     Solid                    = 23,
     NonSolid                 = 24,
     Any                      = 25,
-    Size                     = 26,
+    _Size                    = 26,
 };
 
 }

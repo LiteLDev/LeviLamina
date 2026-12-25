@@ -16,14 +16,30 @@ struct ScriptCustomCommandResult {
 public:
     // member variables
     // NOLINTBEGIN
-    ::ll::TypedStorage<4, 4, ::ScriptModuleMinecraft::ScriptCustomCommandStatus> mStatus;
-    ::ll::TypedStorage<8, 40, ::std::optional<::std::string>>                    mMessage;
+    ::ScriptModuleMinecraft::ScriptCustomCommandStatus mStatus;
+    ::std::optional<::std::string>                     mMessage;
+    // NOLINTEND
+
+public:
+    // member functions
+    // NOLINTBEGIN
+#if !defined(LL_PLAT_A)
+    MCNAPI ~ScriptCustomCommandResult();
+#endif
     // NOLINTEND
 
 public:
     // static functions
     // NOLINTBEGIN
     MCNAPI static ::Scripting::InterfaceBinding bind();
+    // NOLINTEND
+
+public:
+    // destructor thunk
+    // NOLINTBEGIN
+#if !defined(LL_PLAT_A)
+    MCNAPI void $destructor();
+#endif
     // NOLINTEND
 };
 

@@ -9,25 +9,37 @@ public:
     // member variables
     // NOLINTBEGIN
     ::ll::UntypedStorage<1, 1>  mUnk92ee80;
-    ::ll::UntypedStorage<8, 64> mUnk3edf86;
+    ::ll::UntypedStorage<8, 64> mUnk683977;
     // NOLINTEND
-
-public:
-    // prevent constructor by default
-    ResultAny(ResultAny const&);
 
 public:
     // member functions
     // NOLINTBEGIN
     MCNAPI ResultAny();
 
-    MCNAPI ::Scripting::ResultAny& operator=(::Scripting::ResultAny&& rhs);
+#if defined(LL_PLAT_A)
+    MCNAPI ::entt::meta_type getType() const;
+#endif
 
     MCNAPI ::Scripting::ResultAny& operator=(::Scripting::ResultAny const& rhs);
+
+    MCNAPI ::Scripting::ResultAny& operator=(::Scripting::ResultAny&& rhs);
 
     MCNAPI ::entt::meta_any toAny() const;
 
     MCNAPI ::entt::meta_any toErrorAny() const;
+    // NOLINTEND
+
+public:
+    // special member functions without symbols
+    // NOLINTBEGIN
+    ResultAny(::Scripting::ResultAny const&) = default;
+
+    ResultAny(::Scripting::ResultAny&&) = default;
+
+    explicit ResultAny(::entt::meta_any const&);
+
+    explicit ResultAny(::entt::meta_any&&);
     // NOLINTEND
 
 public:
@@ -41,7 +53,7 @@ public:
 public:
     // constructor thunks
     // NOLINTBEGIN
-    MCNAPI void* $ctor();
+    MCNAPI void* $constructor();
     // NOLINTEND
 };
 

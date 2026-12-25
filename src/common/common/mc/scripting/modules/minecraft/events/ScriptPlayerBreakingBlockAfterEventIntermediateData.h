@@ -11,6 +11,7 @@
 // clang-format off
 class Block;
 class Dimension;
+class Player;
 // clang-format on
 
 namespace ScriptModuleMinecraft {
@@ -19,21 +20,30 @@ struct ScriptPlayerBreakingBlockAfterEventIntermediateData {
 public:
     // member variables
     // NOLINTBEGIN
-    ::ll::TypedStorage<8, 96, ::ScriptModuleMinecraft::ScriptActorData> mPlayer;
-    ::ll::TypedStorage<8, 8, ::Dimension&>                              mDimension;
-    ::ll::TypedStorage<4, 12, ::BlockPos>                               mPos;
-    ::ll::TypedStorage<8, 8, ::Block const&>                            mBlock;
-    ::ll::TypedStorage<8, 152, ::ItemStack>                             mHeldItemStack;
-    ::ll::TypedStorage<1, 1, uchar>                                     mFace;
-    ::ll::TypedStorage<4, 4, float>                                     mBreakProgress;
+    ::ScriptModuleMinecraft::ScriptActorData mPlayer;
+    ::Dimension&                             mDimension;
+    ::BlockPos                               mPos;
+    ::Block const&                           mBlock;
+    ::ItemStack                              mHeldItemStack;
+    uchar                                    mFace;
+    float                                    mBreakProgress;
+    // NOLINTEND
+
+public:
+    // special member functions without symbols
+    // NOLINTBEGIN
+    ScriptPlayerBreakingBlockAfterEventIntermediateData(::Player&, ::BlockPos, ::Block const&, uchar);
+
+    ScriptPlayerBreakingBlockAfterEventIntermediateData(::Player&, ::BlockPos, ::Block const&, uchar, float);
     // NOLINTEND
 
 public:
     // prevent constructor by default
+    // NOLINTBEGIN
     ScriptPlayerBreakingBlockAfterEventIntermediateData&
     operator=(ScriptPlayerBreakingBlockAfterEventIntermediateData const&);
-    ScriptPlayerBreakingBlockAfterEventIntermediateData(ScriptPlayerBreakingBlockAfterEventIntermediateData const&);
     ScriptPlayerBreakingBlockAfterEventIntermediateData();
+    // NOLINTEND
 };
 
 } // namespace ScriptModuleMinecraft

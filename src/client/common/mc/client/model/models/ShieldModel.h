@@ -17,41 +17,63 @@ class ShieldModel : public ::Model {
 public:
     // member variables
     // NOLINTBEGIN
-    ::ll::TypedStorage<8, 16, ::mce::MaterialPtr> mGlintMaterial;
-    ::ll::TypedStorage<8, 16, ::mce::MaterialPtr> mDefaultMaterial;
-    ::ll::TypedStorage<8, 16, ::mce::MaterialPtr> mPatternMaterial;
-    ::ll::TypedStorage<8, 16, ::mce::MaterialPtr> mGlintPatternMaterial;
-    ::ll::TypedStorage<8, 576, ::ModelPart>       mShield;
+    ::mce::MaterialPtr mGlintMaterial;
+    ::mce::MaterialPtr mDefaultMaterial;
+    ::mce::MaterialPtr mPatternMaterial;
+    ::mce::MaterialPtr mGlintPatternMaterial;
+    ::ModelPart        mShield;
     // NOLINTEND
-
-public:
-    // prevent constructor by default
-    ShieldModel();
 
 public:
     // virtual functions
     // NOLINTBEGIN
     virtual void render(::ScreenContext& screenContext) /*override*/;
 
-    virtual ~ShieldModel() /*override*/;
+    virtual ~ShieldModel() /*override*/ = default;
     // NOLINTEND
 
 public:
     // member functions
     // NOLINTBEGIN
+#if defined(LL_PLAT_C)
     MCNAPI explicit ShieldModel(::GeometryPtr source);
+#endif
+
+#if defined(LL_PLAT_A)
+    MCNAPI explicit ShieldModel(::GeometryPtr const source);
+
+    MCNAPI void setDefaultMaterial();
+
+    MCNAPI void setGlintMaterial();
+
+    MCNAPI void setGlintPatternMaterial();
+
+    MCNAPI void setPatternMaterial();
+#endif
+    // NOLINTEND
+
+public:
+    // prevent constructor by default
+    // NOLINTBEGIN
+    ShieldModel();
     // NOLINTEND
 
 public:
     // constructor thunks
     // NOLINTBEGIN
-    MCNAPI void* $ctor(::GeometryPtr source);
+#if defined(LL_PLAT_C)
+    MCNAPI void* $constructor(::GeometryPtr source);
+#endif
+
+#if defined(LL_PLAT_A)
+    MCNAPI void* $constructor(::GeometryPtr const source);
+#endif
     // NOLINTEND
 
 public:
     // destructor thunk
     // NOLINTBEGIN
-    MCNAPI void $dtor();
+    MCNAPI void $destructor();
     // NOLINTEND
 
 public:

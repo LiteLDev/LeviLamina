@@ -11,6 +11,9 @@
 // auto generated forward declare list
 // clang-format off
 class ComponentItem;
+#if defined(LL_PLAT_A)
+class HashedString;
+#endif
 class SemVersion;
 namespace SharedTypes::v1_26_50 { struct UseModifiersItemComponent; }
 namespace cereal { struct ReflectionCtx; }
@@ -27,28 +30,38 @@ public:
 public:
     // member variables
     // NOLINTBEGIN
-    ::ll::TypedStorage<4, 4, float>                                    mUseDuration;
-    ::ll::TypedStorage<1, 1, bool>                                     mEmitVibrations;
-    ::ll::TypedStorage<8, 48, ::std::optional<::SoundEventIdentifier>> mStartSound;
-    ::ll::TypedStorage<4, 8, ::std::optional<float>>                   mMovementModifier;
-    ::ll::TypedStorage<1, 1, ::UseModifiersItemComponent::StartUsing>  mStartUsing;
-    ::ll::TypedStorage<8, 16, ::Bedrock::PubSub::Subscription>         mOnUseSubscription;
+    float                                   mUseDuration;
+    bool                                    mEmitVibrations;
+    ::std::optional<::SoundEventIdentifier> mStartSound;
+    ::std::optional<float>                  mMovementModifier;
+    ::UseModifiersItemComponent::StartUsing mStartUsing;
+    ::Bedrock::PubSub::Subscription         mOnUseSubscription;
     // NOLINTEND
-
-public:
-    // prevent constructor by default
-    UseModifiersItemComponent();
 
 public:
     // virtual functions
     // NOLINTBEGIN
     virtual void _initializeComponent(::ComponentItem& owner) /*override*/;
+
+    virtual ~UseModifiersItemComponent() /*override*/ = default;
     // NOLINTEND
 
 public:
     // member functions
     // NOLINTBEGIN
     MCNAPI explicit UseModifiersItemComponent(::SharedTypes::v1_26_50::UseModifiersItemComponent component);
+
+#if defined(LL_PLAT_A)
+    MCNAPI bool getEmitVibrations() const;
+
+    MCNAPI float getMovementModifier() const;
+#endif
+    // NOLINTEND
+
+public:
+    // special member functions without symbols
+    // NOLINTBEGIN
+    UseModifiersItemComponent() = default;
     // NOLINTEND
 
 public:
@@ -59,20 +72,30 @@ public:
         ::std::vector<::AllExperiments> const& requiredToggles,
         ::std::optional<::SemVersion>          releasedMinFormatVersion
     );
+
+#if defined(LL_PLAT_A)
+    MCNAPI static ::HashedString const& getIdentifier();
+#endif
     // NOLINTEND
 
 public:
     // constructor thunks
     // NOLINTBEGIN
-    MCNAPI void* $ctor(::SharedTypes::v1_26_50::UseModifiersItemComponent component);
+    MCNAPI void* $constructor(::SharedTypes::v1_26_50::UseModifiersItemComponent component);
+    // NOLINTEND
+
+public:
+    // destructor thunk
+    // NOLINTBEGIN
+#if defined(LL_PLAT_A)
+    MCNAPI void $destructor();
+#endif
     // NOLINTEND
 
 public:
     // virtual function thunks
     // NOLINTBEGIN
     MCNAPI void $_initializeComponent(::ComponentItem& owner);
-
-
     // NOLINTEND
 
 public:

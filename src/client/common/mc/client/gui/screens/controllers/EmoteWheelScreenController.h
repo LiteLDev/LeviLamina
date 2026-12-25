@@ -18,18 +18,14 @@ class EmoteWheelScreenController : public ::ClientInstanceScreenController {
 public:
     // member variables
     // NOLINTBEGIN
-    ::ll::TypedStorage<8, 8, ::LocalPlayer*>            mLocalPlayer;
-    ::ll::TypedStorage<8, 144, ::EmoteWheelCommonModel> mEmoteWheelCommonModel;
+    ::LocalPlayer*          mLocalPlayer;
+    ::EmoteWheelCommonModel mEmoteWheelCommonModel;
     // NOLINTEND
-
-public:
-    // prevent constructor by default
-    EmoteWheelScreenController();
 
 public:
     // virtual functions
     // NOLINTBEGIN
-    virtual ~EmoteWheelScreenController() /*override*/ = default;
+    virtual ~EmoteWheelScreenController() /*override*/;
 
     virtual void onOpen() /*override*/;
 
@@ -56,12 +52,26 @@ public:
     // NOLINTEND
 
 public:
+    // prevent constructor by default
+    // NOLINTBEGIN
+    EmoteWheelScreenController();
+    // NOLINTEND
+
+public:
     // constructor thunks
     // NOLINTBEGIN
-    MCNAPI void* $ctor(
+    MCNAPI void* $constructor(
         ::std::shared_ptr<::ClientInstanceScreenModel> clientModel,
         ::std::shared_ptr<::PersonaScreenModelCommon>  model
     );
+    // NOLINTEND
+
+public:
+    // destructor thunk
+    // NOLINTBEGIN
+#if defined(LL_PLAT_A)
+    MCNAPI void $destructor();
+#endif
     // NOLINTEND
 
 public:
@@ -72,5 +82,15 @@ public:
     MCNAPI ::ui::DirtyFlag $tick();
 
     MCNAPI ::std::string $_getButtonStartDescription();
+    // NOLINTEND
+
+public:
+    // vftables
+    // NOLINTBEGIN
+#if defined(LL_PLAT_A)
+    MCNAPI static void** $vftable();
+
+    MCNAPI static void** $vftableForEnableNonOwnerReferences();
+#endif
     // NOLINTEND
 };

@@ -17,9 +17,9 @@ struct ScriptBlockRaycastOptions : public ::ScriptModuleMinecraft::ScriptBlockFi
 public:
     // member variables
     // NOLINTBEGIN
-    ::ll::TypedStorage<4, 8, ::std::optional<int>>  mMaxDistance;
-    ::ll::TypedStorage<1, 2, ::std::optional<bool>> mIncludePassableBlocks;
-    ::ll::TypedStorage<1, 2, ::std::optional<bool>> mIncludeLiquidBlocks;
+    ::std::optional<int>  mMaxDistance;
+    ::std::optional<bool> mIncludePassableBlocks;
+    ::std::optional<bool> mIncludeLiquidBlocks;
     // NOLINTEND
 
 public:

@@ -18,7 +18,21 @@ public:
 
     virtual int StrideA() const = 0;
 
+#if !defined(LL_PLAT_A)
     virtual ~I420ABufferInterface() /*override*/ = default;
+#endif
+
+#if defined(LL_PLAT_A)
+    virtual ~I420ABufferInterface() /*override*/;
+#endif
+    // NOLINTEND
+
+public:
+    // virtual function thunks
+    // NOLINTBEGIN
+#if defined(LL_PLAT_A)
+    MCNAPI ::webrtc::VideoFrameBuffer::Type $type() const;
+#endif
     // NOLINTEND
 };
 

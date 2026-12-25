@@ -11,8 +11,8 @@ struct BlockReference {
 public:
     // member variables
     // NOLINTBEGIN
-    ::ll::TypedStorage<8, 32, ::std::string> mBlockType;
-    ::ll::TypedStorage<8, 24, ::CompoundTag> mStates;
+    ::std::string mBlockType;
+    ::CompoundTag mStates;
     // NOLINTEND
 
 public:
@@ -24,7 +24,7 @@ public:
 public:
     // destructor thunk
     // NOLINTBEGIN
-    MCNAPI void $dtor();
+    MCNAPI void $destructor();
     // NOLINTEND
 };
 

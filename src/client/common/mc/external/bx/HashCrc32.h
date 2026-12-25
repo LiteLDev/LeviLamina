@@ -7,7 +7,7 @@ namespace bx {
 class HashCrc32 {
 public:
     // HashCrc32 inner types define
-    enum class Enum : int {
+    enum class Enum : LL_PLATVAL_SC(uint, int){
         Ieee       = 0,
         Castagnoli = 1,
         Koopman    = 2,
@@ -17,8 +17,18 @@ public:
 public:
     // member variables
     // NOLINTBEGIN
-    ::ll::TypedStorage<8, 8, uint const*> m_table;
-    ::ll::TypedStorage<4, 4, uint>        m_hash;
+    uint const* m_table;
+    uint        m_hash;
+    // NOLINTEND
+
+public:
+    // member functions
+    // NOLINTBEGIN
+#if defined(LL_PLAT_A)
+    MCNAPI void add(void const* _data, int _len);
+
+    MCNAPI void begin(::bx::HashCrc32::Enum _type);
+#endif
     // NOLINTEND
 };
 

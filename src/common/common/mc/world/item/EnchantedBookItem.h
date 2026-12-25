@@ -14,7 +14,7 @@ class EnchantedBookItem : public ::Item {
 public:
     // member variables
     // NOLINTBEGIN
-    ::ll::TypedStorage<1, 1, bool> mIsGlint;
+    bool mIsGlint;
     // NOLINTEND
 
 public:
@@ -25,6 +25,38 @@ public:
     virtual int getEnchantValue() const /*override*/;
 
     virtual bool isGlint(::ItemStackBase const& stack) const /*override*/;
+
+    virtual ~EnchantedBookItem() /*override*/ = default;
+    // NOLINTEND
+
+public:
+    // member functions
+    // NOLINTBEGIN
+#if defined(LL_PLAT_A)
+    MCNAPI EnchantedBookItem(::std::string const& name, int id, bool isGlint);
+#endif
+    // NOLINTEND
+
+public:
+    // special member functions without symbols
+    // NOLINTBEGIN
+#if !defined(LL_PLAT_A)
+    EnchantedBookItem(::std::string const& name, int id, bool isGlint);
+#endif
+    // NOLINTEND
+
+public:
+    // prevent constructor by default
+    // NOLINTBEGIN
+    EnchantedBookItem();
+    // NOLINTEND
+
+public:
+    // constructor thunks
+    // NOLINTBEGIN
+#if defined(LL_PLAT_A)
+    MCNAPI void* $constructor(::std::string const& name, int id, bool isGlint);
+#endif
     // NOLINTEND
 
 public:
@@ -35,8 +67,6 @@ public:
     MCNAPI int $getEnchantValue() const;
 
     MCNAPI bool $isGlint(::ItemStackBase const& stack) const;
-
-
     // NOLINTEND
 
 public:

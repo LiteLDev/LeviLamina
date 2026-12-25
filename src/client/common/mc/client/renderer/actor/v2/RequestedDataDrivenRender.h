@@ -16,8 +16,8 @@ struct RequestedDataDrivenRender {
 public:
     // member variables
     // NOLINTBEGIN
-    ::ll::TypedStorage<8, 8, ::ddrv2::PoolItemHandle<::DataDrivenRendererPool>> mHandle;
-    ::ll::TypedStorage<1, 1, ::ShadowContext>                                   mShadowContext;
-    ::ll::TypedStorage<8, 8, ::Actor*>                                          mActor;
+    ::ddrv2::PoolItemHandle<::DataDrivenRendererPool> mHandle;
+    ::ShadowContext                                   mShadowContext;
+    ::Actor*                                          mActor;
     // NOLINTEND
 };

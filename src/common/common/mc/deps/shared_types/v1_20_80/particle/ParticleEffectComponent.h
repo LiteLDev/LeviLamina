@@ -13,7 +13,13 @@ struct ParticleEffectComponent {
 public:
     // virtual functions
     // NOLINTBEGIN
+#if !defined(LL_PLAT_A)
     virtual ~ParticleEffectComponent() = default;
+#endif
+
+#if defined(LL_PLAT_A)
+    virtual ~ParticleEffectComponent();
+#endif
 
     virtual ::HashedString const& getIdentifier() const;
     // NOLINTEND
@@ -21,7 +27,17 @@ public:
 public:
     // static variables
     // NOLINTBEGIN
+#if !defined(LL_PLAT_A)
     MCNAPI static ::HashedString const& EmptyID();
+#endif
+    // NOLINTEND
+
+public:
+    // destructor thunk
+    // NOLINTBEGIN
+#if defined(LL_PLAT_A)
+    MCNAPI void $destructor();
+#endif
     // NOLINTEND
 };
 

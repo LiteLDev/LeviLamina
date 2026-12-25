@@ -6,7 +6,7 @@ struct PeekComponent {
 public:
     // member variables
     // NOLINTBEGIN
-    ::ll::TypedStorage<1, 1, bool> mHadTarget;
-    ::ll::TypedStorage<4, 4, int>  mDuration;
+    bool mHadTarget;
+    int  mDuration;
     // NOLINTEND
 };

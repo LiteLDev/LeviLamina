@@ -19,14 +19,14 @@ class ScriptMinecraftServerUIBindingsModuleFactory : public ::Scripting::Generic
 public:
     // member variables
     // NOLINTBEGIN
-    ::ll::UntypedStorage<8, 8> mUnk14071d;
+    ::ll::UntypedStorage<8, 8> mUnk9352dc;
     // NOLINTEND
 
 public:
-    // prevent constructor by default
-    ScriptMinecraftServerUIBindingsModuleFactory& operator=(ScriptMinecraftServerUIBindingsModuleFactory const&);
-    ScriptMinecraftServerUIBindingsModuleFactory(ScriptMinecraftServerUIBindingsModuleFactory const&);
-    ScriptMinecraftServerUIBindingsModuleFactory();
+    // virtual functions
+    // NOLINTBEGIN
+    virtual ~ScriptMinecraftServerUIBindingsModuleFactory() /*override*/ = default;
+    // NOLINTEND
 
 public:
     // member functions
@@ -43,6 +43,14 @@ public:
     // NOLINTEND
 
 public:
+    // prevent constructor by default
+    // NOLINTBEGIN
+    ScriptMinecraftServerUIBindingsModuleFactory& operator=(ScriptMinecraftServerUIBindingsModuleFactory const&);
+    ScriptMinecraftServerUIBindingsModuleFactory();
+    ScriptMinecraftServerUIBindingsModuleFactory(ScriptMinecraftServerUIBindingsModuleFactory const&);
+    // NOLINTEND
+
+public:
     // static functions
     // NOLINTBEGIN
     MCNAPI static ::Scripting::ModuleDependency makeModuleDependencyFor(::Scripting::Version version);
@@ -51,7 +59,9 @@ public:
 public:
     // static variables
     // NOLINTBEGIN
+#if !defined(LL_PLAT_A)
     MCNAPI static char const*& ModuleName();
+#endif
 
     MCNAPI static ::mce::UUID const& ModuleUUID();
     // NOLINTEND
@@ -59,7 +69,7 @@ public:
 public:
     // constructor thunks
     // NOLINTBEGIN
-    MCNAPI void* $ctor(::IGameplayUserManagerConnector* userManagerConnector);
+    MCNAPI void* $constructor(::IGameplayUserManagerConnector* userManagerConnector);
     // NOLINTEND
 
 public:

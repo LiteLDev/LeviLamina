@@ -19,7 +19,13 @@ class IGetPlacementBlockCallback {
 public:
     // virtual functions
     // NOLINTBEGIN
+#if !defined(LL_PLAT_A)
     virtual ~IGetPlacementBlockCallback() = default;
+#endif
+
+#if defined(LL_PLAT_A)
+    virtual ~IGetPlacementBlockCallback();
+#endif
 
     virtual ::gsl::not_null<::Block const*> getPlacementBlock(
         ::gsl::not_null<::Block const*>,
@@ -30,6 +36,14 @@ public:
     ) const = 0;
 
     virtual ::BlockTrait::PlacementCallbackOrder getCallbackOrder() const = 0;
+    // NOLINTEND
+
+public:
+    // destructor thunk
+    // NOLINTBEGIN
+#if defined(LL_PLAT_A)
+    MCNAPI void $destructor();
+#endif
     // NOLINTEND
 };
 

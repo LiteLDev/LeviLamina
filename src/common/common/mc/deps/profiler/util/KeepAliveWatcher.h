@@ -12,41 +12,64 @@ namespace Bedrock::RefCount {
 
 class KeepAliveWatcher {
 public:
-    // member variables
-    // NOLINTBEGIN
-    ::ll::UntypedStorage<8, 8>  mUnk5f2995;
-    ::ll::UntypedStorage<8, 64> mUnke7b80f;
-    ::ll::UntypedStorage<8, 80> mUnk323263;
-    // NOLINTEND
+    // KeepAliveWatcher inner types define
+    using KeepAliveCount = uint64;
+
+    using KeepAlives = ::std::
+        unordered_map<::Bedrock::RefCount::details::KeepAlive const*, ::Bedrock::RefCount::details::KeepAliveRecord>;
+
+    using Lock = ::std::lock_guard<::std::mutex>;
 
 public:
-    // prevent constructor by default
-    KeepAliveWatcher& operator=(KeepAliveWatcher const&);
-    KeepAliveWatcher(KeepAliveWatcher const&);
+    // member variables
+    // NOLINTBEGIN
+    ::ll::UntypedStorage<8, 8>                                       mUnke120b9;
+    ::ll::UntypedStorage<8, LL_PLATVAL_CA(64, 40)>                   mUnk8b30df;
+    ::ll::UntypedStorage<LL_PLATVAL_CA(8, 4), LL_PLATVAL_CA(80, 40)> mUnke51c53;
+    // NOLINTEND
 
 public:
     // member functions
     // NOLINTBEGIN
+#if !defined(LL_PLAT_A)
     MCNAPI KeepAliveWatcher();
-
-#ifdef LL_PLAT_C
-    MCNAPI ::std::shared_ptr<::Bedrock::RefCount::details::KeepAlive const>
-    addKeepAlive(::std::string_view consumerName);
 #endif
 
     MCNAPI ~KeepAliveWatcher();
+
+#if !defined(LL_PLAT_S)
+    MCNAPI ::std::shared_ptr<::Bedrock::RefCount::details::KeepAlive const>
+    addKeepAlive(::std::string_view consumerName);
+#endif
+    // NOLINTEND
+
+public:
+    // prevent constructor by default
+    // NOLINTBEGIN
+#if !defined(LL_PLAT_A)
+    KeepAliveWatcher& operator=(KeepAliveWatcher const&);
+    KeepAliveWatcher(KeepAliveWatcher const&);
+#endif
+
+#if defined(LL_PLAT_A)
+    KeepAliveWatcher& operator=(KeepAliveWatcher const&);
+    KeepAliveWatcher();
+    KeepAliveWatcher(KeepAliveWatcher const&);
+#endif
     // NOLINTEND
 
 public:
     // constructor thunks
     // NOLINTBEGIN
-    MCNAPI void* $ctor();
+#if !defined(LL_PLAT_A)
+    MCNAPI void* $constructor();
+#endif
     // NOLINTEND
 
 public:
     // destructor thunk
     // NOLINTBEGIN
-    MCNAPI void $dtor();
+    MCNAPI void $destructor();
     // NOLINTEND
 };
 

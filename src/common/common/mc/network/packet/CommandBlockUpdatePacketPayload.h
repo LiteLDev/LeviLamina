@@ -24,14 +24,18 @@ public:
     // clang-format on
 
     // CommandBlockUpdatePacketPayload inner types define
+    using TargetVariant = ::std::variant<
+        ::CommandBlockUpdatePacketPayload::EntityCommandTarget,
+        ::CommandBlockUpdatePacketPayload::BlockCommandData>;
+
     struct BlockCommandData {
     public:
         // member variables
         // NOLINTBEGIN
-        ::ll::TypedStorage<4, 12, ::BlockPos>        mBlockPos;
-        ::ll::TypedStorage<2, 2, ::CommandBlockMode> mMode;
-        ::ll::TypedStorage<1, 1, bool>               mRedstoneMode;
-        ::ll::TypedStorage<1, 1, bool>               mIsConditional;
+        ::BlockPos         mBlockPos;
+        ::CommandBlockMode mMode;
+        bool               mRedstoneMode;
+        bool               mIsConditional;
         // NOLINTEND
     };
 
@@ -39,70 +43,92 @@ public:
     public:
         // member variables
         // NOLINTBEGIN
-        ::ll::TypedStorage<8, 8, ::ActorRuntimeID> mEntityId;
+        ::ActorRuntimeID mEntityId;
         // NOLINTEND
     };
-
-    using TargetVariant = ::std::variant<
-        ::CommandBlockUpdatePacketPayload::EntityCommandTarget,
-        ::CommandBlockUpdatePacketPayload::BlockCommandData>;
 
 public:
     // member variables
     // NOLINTBEGIN
-    ::ll::TypedStorage<
-        8,
-        24,
-        ::std::variant<
-            ::CommandBlockUpdatePacketPayload::EntityCommandTarget,
-            ::CommandBlockUpdatePacketPayload::BlockCommandData>>
-                                                                   mTarget;
-    ::ll::TypedStorage<8, 32, ::std::string>                       mCommand;
-    ::ll::TypedStorage<8, 32, ::std::string>                       mLastOutput;
-    ::ll::TypedStorage<8, 72, ::Bedrock::Safety::RedactableString> mName;
-    ::ll::TypedStorage<1, 1, bool>                                 mTrackOutput;
-    ::ll::TypedStorage<4, 4, int>                                  mTickDelay;
-    ::ll::TypedStorage<1, 1, bool>                                 mExecuteOnFirstTick;
+    ::std::variant<
+        ::CommandBlockUpdatePacketPayload::EntityCommandTarget,
+        ::CommandBlockUpdatePacketPayload::BlockCommandData>
+                                        mTarget;
+    ::std::string                       mCommand;
+    ::std::string                       mLastOutput;
+    ::Bedrock::Safety::RedactableString mName;
+    bool                                mTrackOutput;
+    int                                 mTickDelay;
+    bool                                mExecuteOnFirstTick;
     // NOLINTEND
-
-public:
-    // prevent constructor by default
-    CommandBlockUpdatePacketPayload& operator=(CommandBlockUpdatePacketPayload const&);
-    CommandBlockUpdatePacketPayload();
 
 public:
     // member functions
     // NOLINTBEGIN
-    MCNAPI CommandBlockUpdatePacketPayload(::CommandBlockUpdatePacketPayload const&);
-
-#ifdef LL_PLAT_C
+#if !defined(LL_PLAT_S)
     MCNAPI CommandBlockUpdatePacketPayload(::ActorRuntimeID entityId, ::BaseCommandBlock const& baseCmdBlock);
 
     MCNAPI CommandBlockUpdatePacketPayload(::BlockSource& region, ::CommandBlockActor const& cmdBlock);
 #endif
 
+#if !defined(LL_PLAT_A)
+    MCNAPI CommandBlockUpdatePacketPayload(::CommandBlockUpdatePacketPayload const&);
+#endif
+
+    MCNAPI ~CommandBlockUpdatePacketPayload();
+
     MCNAPI ::std::string getRedactedName() const;
 
     MCNAPI ::std::string getUnredactedName() const;
 
-    MCNAPI ~CommandBlockUpdatePacketPayload();
+#if !defined(LL_PLAT_A)
+    MCNAPI ::CommandBlockUpdatePacketPayload& operator=(::CommandBlockUpdatePacketPayload&&);
+#endif
+
+#if defined(LL_PLAT_A)
+    MCNAPI ::CommandBlockUpdatePacketPayload::BlockCommandData const* tryGetBlockData() const;
+
+    MCNAPI ::CommandBlockUpdatePacketPayload::EntityCommandTarget const* tryGetEntityTarget() const;
+#endif
+    // NOLINTEND
+
+public:
+    // special member functions without symbols
+    // NOLINTBEGIN
+    CommandBlockUpdatePacketPayload() = default;
+
+#if defined(LL_PLAT_S)
+    CommandBlockUpdatePacketPayload(::ActorRuntimeID entityId, ::BaseCommandBlock const& baseCmdBlock);
+
+    CommandBlockUpdatePacketPayload(::BlockSource& region, ::CommandBlockActor const& cmdBlock);
+#endif
+    // NOLINTEND
+
+public:
+    // prevent constructor by default
+    // NOLINTBEGIN
+#if !defined(LL_PLAT_A)
+    CommandBlockUpdatePacketPayload& operator=(CommandBlockUpdatePacketPayload const&);
+#endif
     // NOLINTEND
 
 public:
     // constructor thunks
     // NOLINTBEGIN
-    MCNAPI void* $ctor(::CommandBlockUpdatePacketPayload const&);
+#if !defined(LL_PLAT_S)
+    MCNAPI void* $constructor(::ActorRuntimeID entityId, ::BaseCommandBlock const& baseCmdBlock);
 
-#ifdef LL_PLAT_C
-    MCNAPI void* $ctor(::ActorRuntimeID entityId, ::BaseCommandBlock const& baseCmdBlock);
+    MCNAPI void* $constructor(::BlockSource& region, ::CommandBlockActor const& cmdBlock);
+#endif
 
-    MCNAPI void* $ctor(::BlockSource& region, ::CommandBlockActor const& cmdBlock);
+#if !defined(LL_PLAT_A)
+    MCNAPI void* $constructor(::CommandBlockUpdatePacketPayload const&);
 #endif
     // NOLINTEND
 
 public:
     // destructor thunk
     // NOLINTBEGIN
-    MCNAPI void $dtor();
+    MCNAPI void $destructor();
     // NOLINTEND
 };

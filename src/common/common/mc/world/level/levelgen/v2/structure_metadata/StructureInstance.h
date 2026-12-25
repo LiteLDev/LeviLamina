@@ -17,17 +17,29 @@ struct StructureInstance {
 public:
     // member variables
     // NOLINTBEGIN
-    ::ll::TypedStorage<4, 12, ::BlockPos>                                                          mPos;
-    ::ll::TypedStorage<4, 12, ::BlockPos>                                                          mMinBounds;
-    ::ll::TypedStorage<4, 12, ::BlockPos>                                                          mMaxBounds;
-    ::ll::TypedStorage<8, 32, ::std::string>                                                       mStructure;
-    ::ll::TypedStorage<8, 24, ::std::vector<::SharedTypes::v1_21_50::PoolElementStructureSection>> mSections;
+    ::BlockPos                                                          mPos;
+    ::BlockPos                                                          mMinBounds;
+    ::BlockPos                                                          mMaxBounds;
+    ::std::string                                                       mStructure;
+    ::std::vector<::SharedTypes::v1_21_50::PoolElementStructureSection> mSections;
+    // NOLINTEND
+
+public:
+    // member functions
+    // NOLINTBEGIN
+    MCNAPI ~StructureInstance();
     // NOLINTEND
 
 public:
     // static functions
     // NOLINTBEGIN
     MCNAPI static void bindType(::cereal::ReflectionCtx& ctx);
+    // NOLINTEND
+
+public:
+    // destructor thunk
+    // NOLINTBEGIN
+    MCNAPI void $destructor();
     // NOLINTEND
 };
 

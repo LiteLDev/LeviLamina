@@ -6,13 +6,7 @@ struct ItemCooldown {
 public:
     // member variables
     // NOLINTBEGIN
-    ::ll::UntypedStorage<4, 4> mUnkd1085c;
-    ::ll::UntypedStorage<4, 4> mUnk4b6336;
+    ::ll::UntypedStorage<4, 4> mUnk7a91f8;
+    ::ll::UntypedStorage<4, 4> mUnk16a2cd;
     // NOLINTEND
-
-public:
-    // prevent constructor by default
-    ItemCooldown& operator=(ItemCooldown const&);
-    ItemCooldown(ItemCooldown const&);
-    ItemCooldown();
 };

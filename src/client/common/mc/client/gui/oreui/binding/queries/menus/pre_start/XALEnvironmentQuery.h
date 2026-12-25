@@ -19,16 +19,18 @@ class XALEnvironmentQuery : public ::OreUI::QueryBase<::OreUI::XALEnvironmentQue
 public:
     // member variables
     // NOLINTBEGIN
-    ::ll::TypedStorage<8, 8, ::std::reference_wrapper<::IOptionRegistry>>       mOptions;
-    ::ll::TypedStorage<8, 200, ::OreUI::Property<::std::string, ::std::string>> mCurrentSandbox;
-    ::ll::TypedStorage<8, 200, ::OreUI::Property<::std::string, ::std::string>> mTargetSandbox;
-    ::ll::TypedStorage<8, 176, ::OreUI::Property<bool, bool>>                   mIsRetailSandbox;
-    ::ll::TypedStorage<8, 16, ::Bedrock::PubSub::Subscription>                  mSubscription;
+    ::std::reference_wrapper<::IOptionRegistry>     mOptions;
+    ::OreUI::Property<::std::string, ::std::string> mCurrentSandbox;
+    ::OreUI::Property<::std::string, ::std::string> mTargetSandbox;
+    ::OreUI::Property<bool, bool>                   mIsRetailSandbox;
+    ::Bedrock::PubSub::Subscription                 mSubscription;
     // NOLINTEND
 
 public:
-    // prevent constructor by default
-    XALEnvironmentQuery();
+    // virtual functions
+    // NOLINTBEGIN
+    virtual ~XALEnvironmentQuery() /*override*/ = default;
+    // NOLINTEND
 
 public:
     // member functions
@@ -39,9 +41,33 @@ public:
     // NOLINTEND
 
 public:
+    // prevent constructor by default
+    // NOLINTBEGIN
+    XALEnvironmentQuery();
+    // NOLINTEND
+
+public:
     // constructor thunks
     // NOLINTBEGIN
-    MCNAPI void* $ctor(::OreUI::ClientDependencies const& client);
+    MCNAPI void* $constructor(::OreUI::ClientDependencies const& client);
+    // NOLINTEND
+
+public:
+    // destructor thunk
+    // NOLINTBEGIN
+#if defined(LL_PLAT_A)
+    MCNAPI void $destructor();
+#endif
+    // NOLINTEND
+
+public:
+    // vftables
+    // NOLINTBEGIN
+#if defined(LL_PLAT_A)
+    MCNAPI static void** $vftable();
+
+    MCNAPI static void** $vftableForPropertyObject();
+#endif
     // NOLINTEND
 };
 

@@ -8,10 +8,10 @@ struct GpuStreamDescription {
 public:
     // member variables
     // NOLINTBEGIN
-    ::ll::TypedStorage<4, 4, uint>         width;
-    ::ll::TypedStorage<4, 4, uint>         height;
-    ::ll::TypedStorage<8, 8, uchar const*> pixelData;
-    ::ll::TypedStorage<4, 4, uint>         pixelDatasize;
+    uint         width;
+    uint         height;
+    uchar const* pixelData;
+    uint         pixelDatasize;
     // NOLINTEND
 };
 

@@ -21,20 +21,20 @@ public:
 public:
     // member variables
     // NOLINTBEGIN
-    ::ll::TypedStorage<8, 32, ::mce::TexturePtr>                  mColorTexture;
-    ::ll::TypedStorage<8, 40, ::PBRTexturePtrs::MERSTexturePtr>   mMERSTexture;
-    ::ll::TypedStorage<8, 40, ::PBRTexturePtrs::NormalTexturePtr> mNormalTexture;
+    ::mce::TexturePtr           mColorTexture;
+    ::ll::UntypedStorage<8, 40> mMERSTexture;
+    ::ll::UntypedStorage<8, 40> mNormalTexture;
     // NOLINTEND
 
 public:
     // member functions
     // NOLINTBEGIN
-    MCAPI ~PBRTexturePtrs();
+    LL_PLATVAL_SC(MCNAPI, MCAPI) ~PBRTexturePtrs();
     // NOLINTEND
 
 public:
     // destructor thunk
     // NOLINTBEGIN
-    MCAPI void $dtor();
+    LL_PLATVAL_SC(MCNAPI, MCFOLD) void $destructor();
     // NOLINTEND
 };

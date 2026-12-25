@@ -4,13 +4,15 @@
 
 // auto generated inclusion list
 #include "mc/client/gui/oreui/binding/FacetBase_DEPRECATED.h"
+#include "mc/client/gui/oreui/interface/IFacet.h"
 #include "mc/client/options/oreui/GameplayUIMode.h"
 #include "mc/client/options/oreui/PlayScreenWorldLayoutMode.h"
+#include "mc/deps/core/utility/EnableNonOwnerReferences.h"
+#include "mc/deps/core/utility/pub_sub/Subscription.h"
 
 // auto generated forward declare list
 // clang-format off
 class IOptionRegistry;
-namespace Bedrock::PubSub { class Subscription; }
 // clang-format on
 
 namespace OreUI {
@@ -19,21 +21,17 @@ class ScreenSpecificOptionsFacet : public ::OreUI::FacetBase_DEPRECATED<::OreUI:
 public:
     // member variables
     // NOLINTBEGIN
-    ::ll::TypedStorage<8, 8, ::IOptionRegistry&>                              mOptions;
-    ::ll::TypedStorage<1, 1, bool>                                            mIsDirty;
-    ::ll::TypedStorage<8, 24, ::std::vector<::Bedrock::PubSub::Subscription>> mOptionSubscriptions;
+    ::IOptionRegistry&                             mOptions;
+    bool                                           mIsDirty;
+    ::std::vector<::Bedrock::PubSub::Subscription> mOptionSubscriptions;
     // NOLINTEND
-
-public:
-    // prevent constructor by default
-    ScreenSpecificOptionsFacet& operator=(ScreenSpecificOptionsFacet const&);
-    ScreenSpecificOptionsFacet(ScreenSpecificOptionsFacet const&);
-    ScreenSpecificOptionsFacet();
 
 public:
     // virtual functions
     // NOLINTBEGIN
     virtual bool update() /*override*/;
+
+    virtual ~ScreenSpecificOptionsFacet() /*override*/ = default;
     // NOLINTEND
 
 public:
@@ -55,15 +53,31 @@ public:
     // NOLINTEND
 
 public:
+    // prevent constructor by default
+    // NOLINTBEGIN
+    ScreenSpecificOptionsFacet& operator=(ScreenSpecificOptionsFacet const&);
+    ScreenSpecificOptionsFacet();
+    ScreenSpecificOptionsFacet(ScreenSpecificOptionsFacet const&);
+    // NOLINTEND
+
+public:
     // static variables
     // NOLINTBEGIN
-    MCNAPI static ::std::add_lvalue_reference_t<char const[]> NAME();
+    MCNAPI static ::std::add_lvalue_reference_t<char const[30]> NAME();
     // NOLINTEND
 
 public:
     // constructor thunks
     // NOLINTBEGIN
-    MCNAPI void* $ctor(::IOptionRegistry& options);
+    MCNAPI void* $constructor(::IOptionRegistry& options);
+    // NOLINTEND
+
+public:
+    // destructor thunk
+    // NOLINTBEGIN
+#if defined(LL_PLAT_A)
+    MCNAPI void $destructor();
+#endif
     // NOLINTEND
 
 public:

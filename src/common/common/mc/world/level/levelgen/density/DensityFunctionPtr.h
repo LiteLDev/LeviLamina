@@ -11,6 +11,18 @@ struct DensityFunctionPtr {
 public:
     // member variables
     // NOLINTBEGIN
-    ::ll::TypedStorage<8, 16, ::gsl::not_null<::std::shared_ptr<::IDensityFunction>>> mDensityFunction;
+    ::gsl::not_null<::std::shared_ptr<::IDensityFunction>> mDensityFunction;
+    // NOLINTEND
+
+public:
+    // special member functions without symbols
+    // NOLINTBEGIN
+    explicit DensityFunctionPtr(::gsl::not_null<::std::shared_ptr<::IDensityFunction>>);
+    // NOLINTEND
+
+public:
+    // prevent constructor by default
+    // NOLINTBEGIN
+    DensityFunctionPtr();
     // NOLINTEND
 };

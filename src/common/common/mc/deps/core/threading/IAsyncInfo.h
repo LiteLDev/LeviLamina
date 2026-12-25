@@ -19,6 +19,20 @@ public:
 
     virtual void cancel() = 0;
     // NOLINTEND
+
+public:
+    // special member functions without symbols
+    // NOLINTBEGIN
+    IAsyncInfo() = default;
+
+    IAsyncInfo(::Bedrock::Threading::IAsyncInfo const&) = default;
+
+    IAsyncInfo(::Bedrock::Threading::IAsyncInfo&&) = default;
+
+    ::Bedrock::Threading::IAsyncInfo& operator=(::Bedrock::Threading::IAsyncInfo const&) = default;
+
+    ::Bedrock::Threading::IAsyncInfo& operator=(::Bedrock::Threading::IAsyncInfo&&) = default;
+    // NOLINTEND
 };
 
 } // namespace Bedrock::Threading

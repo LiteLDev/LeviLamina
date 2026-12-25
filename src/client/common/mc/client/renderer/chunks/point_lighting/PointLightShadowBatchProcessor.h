@@ -15,15 +15,21 @@ namespace PointLighting {
 class PointLightShadowBatchProcessor {
 public:
     // PointLightShadowBatchProcessor inner types define
-    using ProbeMap = ::std::unordered_map<::BlockPos, ::PointLighting::PointLightShadowProbe>;
-
     using IsRenderedPredicate = ::std::function<bool(::PointLighting::PointLightShadowProbe const&)>;
+
+    using ProbeMap = ::std::unordered_map<::BlockPos, ::PointLighting::PointLightShadowProbe>;
 
 public:
     // member variables
     // NOLINTBEGIN
-    ::ll::TypedStorage<8, 24, ::std::vector<::BlockPos>>        mPendingProbes;
-    ::ll::TypedStorage<8, 64, ::std::unordered_set<::BlockPos>> mPendingSet;
+    ::std::vector<::BlockPos>        mPendingProbes;
+    ::std::unordered_set<::BlockPos> mPendingSet;
+    // NOLINTEND
+
+public:
+    // special member functions without symbols
+    // NOLINTBEGIN
+    PointLightShadowBatchProcessor() = default;
     // NOLINTEND
 };
 

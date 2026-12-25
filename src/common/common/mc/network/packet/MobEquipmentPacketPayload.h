@@ -16,33 +16,65 @@ struct MobEquipmentPacketPayload {
 public:
     // member variables
     // NOLINTBEGIN
-    ::ll::TypedStorage<8, 8, ::ActorRuntimeID>              mRuntimeId;
-    ::ll::TypedStorage<8, 96, ::NetworkItemStackDescriptor> mItem;
-    ::ll::TypedStorage<4, 4, int>                           mSlot;
-    ::ll::TypedStorage<4, 4, int>                           mSelectedSlot;
-    ::ll::TypedStorage<1, 1, ::ContainerID>                 mContainerId;
+    ::ActorRuntimeID             mRuntimeId;
+    ::NetworkItemStackDescriptor mItem;
+    int                          mSlot;
+    int                          mSelectedSlot;
+    ::ContainerID                mContainerId;
     // NOLINTEND
-
-public:
-    // prevent constructor by default
-    MobEquipmentPacketPayload();
 
 public:
     // member functions
     // NOLINTBEGIN
-    MCAPI MobEquipmentPacketPayload(
+    LL_PLATVAL_CA(MCAPI, MCNAPI) MobEquipmentPacketPayload(::ActorRuntimeID runtimeId, ::ItemStack const& item, int slot, int selectedSlot, ::ContainerID containerId);
+
+#if defined(LL_PLAT_A)
+    MCNAPI MobEquipmentPacketPayload(
+        ::ActorRuntimeID                    runtimeId,
+        ::NetworkItemStackDescriptor const& item,
+        int                                 slot,
+        int                                 selectedSlot,
+        ::ContainerID                       containerId
+    );
+#endif
+    // NOLINTEND
+
+public:
+    // special member functions without symbols
+    // NOLINTBEGIN
+    MobEquipmentPacketPayload() = default;
+
+#if !defined(LL_PLAT_A)
+    MobEquipmentPacketPayload(
+        ::ActorRuntimeID                    runtimeId,
+        ::NetworkItemStackDescriptor const& item,
+        int                                 slot,
+        int                                 selectedSlot,
+        ::ContainerID                       containerId
+    );
+#endif
+    // NOLINTEND
+
+public:
+    // constructor thunks
+    // NOLINTBEGIN
+    LL_PLATVAL_CA(MCAPI, MCNAPI)
+    void* $constructor(
         ::ActorRuntimeID   runtimeId,
         ::ItemStack const& item,
         int                slot,
         int                selectedSlot,
         ::ContainerID      containerId
     );
-    // NOLINTEND
 
-public:
-    // constructor thunks
-    // NOLINTBEGIN
-    MCAPI void*
-    $ctor(::ActorRuntimeID runtimeId, ::ItemStack const& item, int slot, int selectedSlot, ::ContainerID containerId);
+#if defined(LL_PLAT_A)
+    MCNAPI void* $constructor(
+        ::ActorRuntimeID                    runtimeId,
+        ::NetworkItemStackDescriptor const& item,
+        int                                 slot,
+        int                                 selectedSlot,
+        ::ContainerID                       containerId
+    );
+#endif
     // NOLINTEND
 };

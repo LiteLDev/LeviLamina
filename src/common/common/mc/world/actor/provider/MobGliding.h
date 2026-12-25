@@ -8,9 +8,16 @@ class EntityContext;
 // clang-format on
 
 namespace MobGliding {
+
 // functions
 // NOLINTBEGIN
-MCAPI int getFallFlyTicks(::EntityContext const& provider);
+LL_PLATVAL_CA(MCAPI, MCNAPI) int getFallFlyTicks(::EntityContext const& provider);
+
+#if defined(LL_PLAT_A)
+MCNAPI void initializeMob(::EntityContext& provider);
+
+MCNAPI void setArmorFlyEnabled(::EntityContext& provider, bool value);
+#endif
 // NOLINTEND
 
 } // namespace MobGliding

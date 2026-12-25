@@ -11,6 +11,6 @@ struct InsideOnewayBlockComponent {
 public:
     // member variables
     // NOLINTBEGIN
-    ::ll::TypedStorage<8, 24, ::std::vector<::AABB>> mData;
+    ::std::vector<::AABB> mData;
     // NOLINTEND
 };

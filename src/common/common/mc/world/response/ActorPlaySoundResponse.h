@@ -4,28 +4,22 @@
 
 // auto generated inclusion list
 #include "mc/util/Factory.h"
-#include "mc/util/json_util/JsonSchemaObjectNode.h"
 #include "mc/world/response/ActorEventResponse.h"
 
 // auto generated forward declare list
 // clang-format off
 class RenderParams;
-struct ActorEventResponseCollection;
 namespace JsonUtil { class EmptyClass; }
+namespace JsonUtil { template <typename T0, typename T1> class JsonSchemaObjectNode; }
+struct ActorEventResponseCollection;
 // clang-format on
 
 class ActorPlaySoundResponse : public ::ActorEventResponse {
 public:
     // member variables
     // NOLINTBEGIN
-    ::ll::UntypedStorage<4, 4> mUnka1d99c;
+    ::ll::UntypedStorage<4, 4> mUnkadf395;
     // NOLINTEND
-
-public:
-    // prevent constructor by default
-    ActorPlaySoundResponse& operator=(ActorPlaySoundResponse const&);
-    ActorPlaySoundResponse(ActorPlaySoundResponse const&);
-    ActorPlaySoundResponse();
 
 public:
     // virtual functions
@@ -39,6 +33,16 @@ public:
                                                root,
         ::Factory<::ActorEventResponse> const& factory
     ) const /*override*/;
+
+    virtual ~ActorPlaySoundResponse() /*override*/ = default;
+    // NOLINTEND
+
+public:
+    // prevent constructor by default
+    // NOLINTBEGIN
+    ActorPlaySoundResponse& operator=(ActorPlaySoundResponse const&);
+    ActorPlaySoundResponse();
+    ActorPlaySoundResponse(ActorPlaySoundResponse const&);
     // NOLINTEND
 
 public:
@@ -59,7 +63,13 @@ public:
                                                root,
         ::Factory<::ActorEventResponse> const& factory
     ) const;
+    // NOLINTEND
 
-
+public:
+    // vftables
+    // NOLINTBEGIN
+#if defined(LL_PLAT_A)
+    MCNAPI static void** $vftable();
+#endif
     // NOLINTEND
 };

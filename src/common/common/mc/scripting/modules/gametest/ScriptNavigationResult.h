@@ -14,14 +14,16 @@ struct ScriptNavigationResult {
 public:
     // member variables
     // NOLINTBEGIN
-    ::ll::TypedStorage<1, 1, bool>                       mIsFullPath;
-    ::ll::TypedStorage<8, 24, ::std::vector<::BlockPos>> mPath;
+    bool                      mIsFullPath;
+    ::std::vector<::BlockPos> mPath;
     // NOLINTEND
 
 public:
     // member functions
     // NOLINTBEGIN
+#if !defined(LL_PLAT_A)
     MCAPI ~ScriptNavigationResult();
+#endif
     // NOLINTEND
 
 public:
@@ -33,7 +35,9 @@ public:
 public:
     // destructor thunk
     // NOLINTBEGIN
-    MCFOLD void $dtor();
+#if !defined(LL_PLAT_A)
+    MCFOLD void $destructor();
+#endif
     // NOLINTEND
 };
 

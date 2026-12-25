@@ -8,21 +8,23 @@ struct CompanionVisibilityBoundaryDefinition {
 public:
     // member variables
     // NOLINTBEGIN
-    ::ll::TypedStorage<4, 4, float> mMargin;
-    ::ll::TypedStorage<4, 4, float> mLookaheadPerSpeed;
-    ::ll::TypedStorage<4, 4, float> mLookaheadMax;
+    float mMargin;
+    float mLookaheadPerSpeed;
+    float mLookaheadMax;
     // NOLINTEND
 
 public:
     // static variables
     // NOLINTBEGIN
+#if !defined(LL_PLAT_A)
     MCNAPI static ::std::string_view const& LOOKAHEAD_MAX();
 
     MCNAPI static ::std::string_view const& LOOKAHEAD_PER_SPEED();
 
     MCNAPI static ::std::string_view const& MARGIN();
 
-    MCNAPI static ::std::string_view const& NAME();
+    MCAPI static ::std::string_view const& NAME();
+#endif
     // NOLINTEND
 };
 

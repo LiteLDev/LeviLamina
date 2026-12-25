@@ -56,8 +56,6 @@ public:
         ::Scripting::BaseError const& error,
         ::entt::meta_any const&       errorAny
     ) const;
-
-
     // NOLINTEND
 };
 

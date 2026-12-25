@@ -16,5 +16,5 @@ enum class ClientInputLockCategory : uchar {
     MoveBackward    = 10,
     MoveLeft        = 11,
     MoveRight       = 12,
-    Count           = 13,
+    _Count          = 13,
 };

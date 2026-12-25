@@ -17,14 +17,21 @@ class ScriptActorHasMarkVariantCondition : public ::ScriptModuleMinecraft::Scrip
 public:
     // member variables
     // NOLINTBEGIN
-    ::ll::TypedStorage<8, 8, ::LootItemActorHasMarkVariantCondition const&> mCondition;
+    ::LootItemActorHasMarkVariantCondition const& mCondition;
+    // NOLINTEND
+
+public:
+    // special member functions without symbols
+    // NOLINTBEGIN
+    explicit ScriptActorHasMarkVariantCondition(::LootItemActorHasMarkVariantCondition&);
     // NOLINTEND
 
 public:
     // prevent constructor by default
+    // NOLINTBEGIN
     ScriptActorHasMarkVariantCondition& operator=(ScriptActorHasMarkVariantCondition const&);
-    ScriptActorHasMarkVariantCondition(ScriptActorHasMarkVariantCondition const&);
     ScriptActorHasMarkVariantCondition();
+    // NOLINTEND
 
 public:
     // static functions

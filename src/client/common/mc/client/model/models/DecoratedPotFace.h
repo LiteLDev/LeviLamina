@@ -25,27 +25,25 @@ public:
     public:
         // member variables
         // NOLINTBEGIN
-        ::ll::TypedStorage<4, 12, ::Vec3> mRotation;
-        ::ll::TypedStorage<4, 12, ::Vec3> mPosition;
+        ::Vec3 mRotation;
+        ::Vec3 mPosition;
         // NOLINTEND
     };
 
 public:
     // member variables
     // NOLINTBEGIN
-    ::ll::TypedStorage<8, 16, ::mce::MaterialPtr> mDefaultMaterial;
-    ::ll::TypedStorage<8, 16, ::mce::MaterialPtr> mGuiMaterial;
-    ::ll::TypedStorage<8, 576, ::ModelPart>       mModel;
+    ::mce::MaterialPtr mDefaultMaterial;
+    ::mce::MaterialPtr mGuiMaterial;
+    ::ModelPart        mModel;
     // NOLINTEND
-
-public:
-    // prevent constructor by default
-    DecoratedPotFace();
 
 public:
     // virtual functions
     // NOLINTBEGIN
     virtual void render(::ScreenContext& screenContext) /*override*/;
+
+    virtual ~DecoratedPotFace() /*override*/ = default;
     // NOLINTEND
 
 public:
@@ -55,9 +53,21 @@ public:
     // NOLINTEND
 
 public:
+    // prevent constructor by default
+    // NOLINTBEGIN
+    DecoratedPotFace();
+    // NOLINTEND
+
+public:
     // constructor thunks
     // NOLINTBEGIN
-    MCNAPI void* $ctor(::DecoratedPotFace::Alignment const& alignment);
+    MCNAPI void* $constructor(::DecoratedPotFace::Alignment const& alignment);
+    // NOLINTEND
+
+public:
+    // destructor thunk
+    // NOLINTBEGIN
+    MCNAPI void $destructor();
     // NOLINTEND
 
 public:

@@ -4,6 +4,10 @@
 
 namespace GameTipConstants {
 
-enum class Animation : int {};
+enum class Animation : int {
+    None    = 0,
+    FadeIn  = 1,
+    FadeOut = 2,
+};
 
 }

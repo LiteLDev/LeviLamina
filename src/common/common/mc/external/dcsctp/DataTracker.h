@@ -4,16 +4,16 @@
 
 // auto generated inclusion list
 #include "mc/external/dcsctp/SackChunk.h"
-#include "mc/external/dcsctp/UnwrappedSequenceNumber.h"
-#include "mc/external/webrtc/StrongAlias.h"
 
 // auto generated forward declare list
 // clang-format off
 namespace dcsctp { class HandoverReadinessStatus; }
 namespace dcsctp { class ImmediateAckFlagTag; }
-namespace dcsctp { class SackChunk; }
 namespace dcsctp { class TSNTag; }
+namespace dcsctp { class Timer; }
 namespace dcsctp { struct DcSctpSocketHandoverState; }
+namespace dcsctp { template <typename T0> class UnwrappedSequenceNumber; }
+namespace webrtc { template <typename T0, typename T1> class StrongAlias; }
 // clang-format on
 
 namespace dcsctp {
@@ -27,10 +27,10 @@ public:
 
     // DataTracker inner types define
     enum class AckState : int {
-        KIdle            = 0,
-        KBecomingDelayed = 1,
-        KDelayed         = 2,
-        KImmediate       = 3,
+        kIdle            = 0,
+        kBecomingDelayed = 1,
+        kDelayed         = 2,
+        kImmediate       = 3,
     };
 
     class AdditionalTsnBlocks {
@@ -45,66 +45,86 @@ public:
         public:
             // member variables
             // NOLINTBEGIN
-            ::ll::UntypedStorage<8, 8> mUnka88998;
-            ::ll::UntypedStorage<8, 8> mUnk4f0067;
+            ::ll::UntypedStorage<8, 8> mUnk549796;
+            ::ll::UntypedStorage<8, 8> mUnkb50ade;
+            // NOLINTEND
+
+        public:
+            // special member functions without symbols
+            // NOLINTBEGIN
+            TsnRange(
+                ::dcsctp::UnwrappedSequenceNumber<::webrtc::StrongAlias<::dcsctp::TSNTag, uint>>,
+                ::dcsctp::UnwrappedSequenceNumber<::webrtc::StrongAlias<::dcsctp::TSNTag, uint>>
+            );
             // NOLINTEND
 
         public:
             // prevent constructor by default
+            // NOLINTBEGIN
             TsnRange& operator=(TsnRange const&);
-            TsnRange(TsnRange const&);
             TsnRange();
+            // NOLINTEND
         };
 
     public:
         // member variables
         // NOLINTBEGIN
-        ::ll::UntypedStorage<8, 24> mUnked88d9;
+        ::ll::UntypedStorage<8, 24> mUnkab8fb4;
         // NOLINTEND
-
-    public:
-        // prevent constructor by default
-        AdditionalTsnBlocks& operator=(AdditionalTsnBlocks const&);
-        AdditionalTsnBlocks(AdditionalTsnBlocks const&);
-        AdditionalTsnBlocks();
 
     public:
         // member functions
         // NOLINTBEGIN
+#if !defined(LL_PLAT_A)
+        MCNAPI ~AdditionalTsnBlocks();
+#endif
+
         MCNAPI bool Add(::dcsctp::UnwrappedSequenceNumber<::webrtc::StrongAlias<::dcsctp::TSNTag, uint>> tsn);
 
-        MCNAPI ~AdditionalTsnBlocks();
+#if defined(LL_PLAT_A)
+        MCNAPI void EraseTo(::dcsctp::UnwrappedSequenceNumber<::webrtc::StrongAlias<::dcsctp::TSNTag, uint>> tsn);
+
+        MCNAPI void PopFront();
+#endif
+        // NOLINTEND
+
+    public:
+        // prevent constructor by default
+        // NOLINTBEGIN
+#if !defined(LL_PLAT_A)
+        AdditionalTsnBlocks& operator=(AdditionalTsnBlocks const&);
+        AdditionalTsnBlocks();
+        AdditionalTsnBlocks(AdditionalTsnBlocks const&);
+#endif
         // NOLINTEND
 
     public:
         // destructor thunk
         // NOLINTBEGIN
-        MCNAPI void $dtor();
+#if !defined(LL_PLAT_A)
+        MCNAPI void $destructor();
+#endif
         // NOLINTEND
     };
 
 public:
     // member variables
     // NOLINTBEGIN
-    ::ll::UntypedStorage<8, 16> mUnk8c0fc6;
-    ::ll::UntypedStorage<1, 1>  mUnk4300fa;
-    ::ll::UntypedStorage<8, 8>  mUnkf94dae;
-    ::ll::UntypedStorage<4, 4>  mUnkad29d7;
-    ::ll::UntypedStorage<8, 16> mUnkeba3aa;
-    ::ll::UntypedStorage<8, 8>  mUnk87420d;
-    ::ll::UntypedStorage<8, 24> mUnk415778;
-    ::ll::UntypedStorage<8, 16> mUnk200792;
+    ::ll::UntypedStorage<8, 16>                    mUnk42cab8;
+    ::ll::UntypedStorage<1, 1>                     mUnk4300fa;
+    ::ll::UntypedStorage<8, 8>                     mUnk5196a1;
+    ::ll::UntypedStorage<4, 4>                     mUnk5107bb;
+    ::ll::UntypedStorage<8, 16>                    mUnk974ca3;
+    ::ll::UntypedStorage<8, 8>                     mUnkbb9c82;
+    ::ll::UntypedStorage<8, 24>                    mUnked1a8a;
+    ::ll::UntypedStorage<8, LL_PLATVAL_CA(16, 24)> mUnk71bddc;
     // NOLINTEND
-
-public:
-    // prevent constructor by default
-    DataTracker& operator=(DataTracker const&);
-    DataTracker(DataTracker const&);
-    DataTracker();
 
 public:
     // member functions
     // NOLINTBEGIN
+    MCNAPI ~DataTracker();
+
     MCNAPI void AddHandoverState(::dcsctp::DcSctpSocketHandoverState& state);
 
     MCNAPI ::std::vector<::dcsctp::SackChunk::GapAckBlock> CreateGapAckBlocks() const;
@@ -132,15 +152,39 @@ public:
 
     MCNAPI bool ShouldSendAck(bool also_if_delayed);
 
-    MCNAPI bool will_increase_cum_ack_tsn(::webrtc::StrongAlias<::dcsctp::TSNTag, uint> tsn) const;
+#if defined(LL_PLAT_A)
+    MCNAPI void UpdateAckState(::dcsctp::DataTracker::AckState new_state, ::std::string_view reason);
+#endif
 
-    MCNAPI ~DataTracker();
+    MCNAPI bool will_increase_cum_ack_tsn(::webrtc::StrongAlias<::dcsctp::TSNTag, uint> tsn) const;
+    // NOLINTEND
+
+public:
+    // special member functions without symbols
+    // NOLINTBEGIN
+    DataTracker(::std::string_view, ::dcsctp::Timer*, ::webrtc::StrongAlias<::dcsctp::TSNTag, uint>);
+    // NOLINTEND
+
+public:
+    // prevent constructor by default
+    // NOLINTBEGIN
+    DataTracker& operator=(DataTracker const&);
+    DataTracker();
+    DataTracker(DataTracker const&);
+    // NOLINTEND
+
+public:
+    // static functions
+    // NOLINTBEGIN
+#if defined(LL_PLAT_A)
+    MCNAPI static ::std::string_view ToString(::dcsctp::DataTracker::AckState ack_state);
+#endif
     // NOLINTEND
 
 public:
     // destructor thunk
     // NOLINTBEGIN
-    MCNAPI void $dtor();
+    MCNAPI void $destructor();
     // NOLINTEND
 };
 

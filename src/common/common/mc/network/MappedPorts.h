@@ -6,14 +6,17 @@ struct MappedPorts {
 public:
     // member variables
     // NOLINTBEGIN
-    ::ll::UntypedStorage<2, 2> mUnked9ea7;
-    ::ll::UntypedStorage<2, 2> mUnkf404a5;
-    ::ll::UntypedStorage<2, 2> mUnk372384;
+    ::ll::UntypedStorage<2, 2> mUnkf54423;
+    ::ll::UntypedStorage<2, 2> mUnka23250;
+    ::ll::UntypedStorage<2, 2> mUnkd76924;
     // NOLINTEND
 
 public:
     // prevent constructor by default
+    // NOLINTBEGIN
+#if !defined(LL_PLAT_A)
     MappedPorts& operator=(MappedPorts const&);
-    MappedPorts(MappedPorts const&);
     MappedPorts();
+#endif
+    // NOLINTEND
 };

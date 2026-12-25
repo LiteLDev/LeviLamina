@@ -18,12 +18,8 @@ class CoralBlock : public ::BlockType {
 public:
     // member variables
     // NOLINTBEGIN
-    ::ll::TypedStorage<8, 48, ::HashedString const> mDeadVersion;
+    ::HashedString const mDeadVersion;
     // NOLINTEND
-
-public:
-    // prevent constructor by default
-    CoralBlock();
 
 public:
     // virtual functions
@@ -32,6 +28,8 @@ public:
         /*override*/;
 
     virtual bool mayPlaceOn(::BlockSource& region, ::BlockPos const& pos) const /*override*/;
+
+    virtual ~CoralBlock() /*override*/ = default;
     // NOLINTEND
 
 public:
@@ -45,9 +43,23 @@ public:
     // NOLINTEND
 
 public:
+    // prevent constructor by default
+    // NOLINTBEGIN
+    CoralBlock();
+    // NOLINTEND
+
+public:
     // constructor thunks
     // NOLINTBEGIN
-    MCNAPI void* $ctor(::std::string const& nameId, int id, ::HashedString const& deadVersion);
+    MCNAPI void* $constructor(::std::string const& nameId, int id, ::HashedString const& deadVersion);
+    // NOLINTEND
+
+public:
+    // destructor thunk
+    // NOLINTBEGIN
+#if defined(LL_PLAT_A)
+    MCNAPI void $destructor();
+#endif
     // NOLINTEND
 
 public:
@@ -56,8 +68,6 @@ public:
     MCNAPI void $neighborChanged(::BlockSource& region, ::BlockPos const& pos, ::BlockPos const& neighborPos) const;
 
     MCNAPI bool $mayPlaceOn(::BlockSource& region, ::BlockPos const& pos) const;
-
-
     // NOLINTEND
 
 public:

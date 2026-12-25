@@ -19,7 +19,15 @@ public:
 public:
     // member variables
     // NOLINTBEGIN
-    ::ll::TypedStorage<1, 1, ::SetPlayerFurnaceOptionsPacketPayload::FurnaceType> mFurnaceType;
-    ::ll::TypedStorage<4, 12, ::FurnaceOptions>                                   mFurnaceOptions;
+    ::SetPlayerFurnaceOptionsPacketPayload::FurnaceType mFurnaceType;
+    ::FurnaceOptions                                    mFurnaceOptions;
+    // NOLINTEND
+
+public:
+    // special member functions without symbols
+    // NOLINTBEGIN
+    SetPlayerFurnaceOptionsPacketPayload() = default;
+
+    SetPlayerFurnaceOptionsPacketPayload(::SetPlayerFurnaceOptionsPacketPayload::FurnaceType, ::FurnaceOptions const&);
     // NOLINTEND
 };

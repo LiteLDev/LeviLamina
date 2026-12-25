@@ -10,11 +10,12 @@
 #include "mc/deps/core/threading/TaskGroup.h"
 #include "mc/deps/core/utility/NonOwnerPointer.h"
 #include "mc/deps/core/utility/pub_sub/Subscription.h"
-#include "mc/deps/services/Discriminated.h"
 
 // auto generated forward declare list
 // clang-format off
 class ILocalHydratingLayoutServiceCache;
+#if defined(LL_PLAT_C)
+namespace Bedrock::Services { template <typename T0, auto T1> struct Discriminated; }
 namespace Bedrock::Services::layout::model { struct ClientDrivenMarketplaceBannerFab; }
 namespace Bedrock::Services::layout::model { struct ClientDrivenRealmsUpsellBannerFab; }
 namespace Bedrock::Services::layout::model { struct ClientDrivenRecentlyPlayedFab; }
@@ -28,7 +29,9 @@ namespace Bedrock::Services::layout::model { struct SimpleCalloutBannerFab; }
 namespace Bedrock::Services::layout::model { struct StandardMarketplaceItemListFab; }
 namespace Bedrock::Services::layout::model { struct StandardMarketplaceSearchBarFab; }
 namespace Bedrock::Services::layout::model { struct TileListFab; }
+#endif
 namespace OreUI { class FabObject; }
+namespace OreUI { class GameDependencies; }
 // clang-format on
 
 namespace OreUI {
@@ -37,28 +40,27 @@ class FabQuery : public ::OreUI::QueryBase<::OreUI::FabQuery> {
 public:
     // member variables
     // NOLINTBEGIN
-    ::ll::TypedStorage<8, 176, ::OreUI::Property<::OreUI::FetchStatus, ::OreUI::FetchStatus>> mFetchStatus;
-    ::ll::TypedStorage<8, 8, ::std::unique_ptr<::OreUI::FabObject>>                           mFab;
-    ::ll::TypedStorage<8, 24, ::Bedrock::NotNullNonOwnerPtr<::ILocalHydratingLayoutServiceCache>>
-                                                                       mLocalHydratingLayoutServiceCache;
-    ::ll::TypedStorage<8, 336, ::TaskGroup>                            mTaskGroup;
-    ::ll::TypedStorage<8, 16, ::Bedrock::Threading::SharedAsync<void>> mFetchTask;
-    ::ll::TypedStorage<8, 16, ::Bedrock::PubSub::Subscription>         mRefreshSubscription;
+    ::OreUI::Property<::OreUI::FetchStatus, ::OreUI::FetchStatus>      mFetchStatus;
+    ::std::unique_ptr<::OreUI::FabObject>                              mFab;
+    ::Bedrock::NotNullNonOwnerPtr<::ILocalHydratingLayoutServiceCache> mLocalHydratingLayoutServiceCache;
+    ::TaskGroup                                                        mTaskGroup;
+    ::Bedrock::Threading::SharedAsync<void>                            mFetchTask;
+    ::Bedrock::PubSub::Subscription                                    mRefreshSubscription;
     // NOLINTEND
-
-public:
-    // prevent constructor by default
-    FabQuery();
 
 public:
     // virtual functions
     // NOLINTBEGIN
-    virtual ~FabQuery() /*override*/ = default;
+    virtual ~FabQuery() /*override*/;
     // NOLINTEND
 
 public:
     // member functions
     // NOLINTBEGIN
+#if defined(LL_PLAT_A)
+    MCNAPI FabQuery(::OreUI::GameDependencies const& game, ::std::string const& fabId);
+#endif
+
     MCNAPI FabQuery(
         ::Bedrock::NotNullNonOwnerPtr<::ILocalHydratingLayoutServiceCache> localHydratingLayoutServiceCache,
         ::std::string const&                                               fabId
@@ -68,6 +70,7 @@ public:
 
     MCNAPI void _fetchFab(::std::string const& fabId);
 
+#if defined(LL_PLAT_C)
     MCNAPI void _publishFab(
         ::std::variant<::std::variant<
             ::Bedrock::Services::Discriminated<::Bedrock::Services::layout::model::FabBase, 0>,
@@ -86,15 +89,52 @@ public:
             ::Bedrock::Services::
                 Discriminated<::Bedrock::Services::layout::model::StandardMarketplaceSearchBarFab, 12>>> const& fab
     );
+#endif
+    // NOLINTEND
+
+public:
+    // special member functions without symbols
+    // NOLINTBEGIN
+#if defined(LL_PLAT_C)
+    FabQuery(::OreUI::GameDependencies const& game, ::std::string const& fabId);
+#endif
+    // NOLINTEND
+
+public:
+    // prevent constructor by default
+    // NOLINTBEGIN
+    FabQuery();
     // NOLINTEND
 
 public:
     // constructor thunks
     // NOLINTBEGIN
-    MCNAPI void* $ctor(
+#if defined(LL_PLAT_A)
+    MCNAPI void* $constructor(::OreUI::GameDependencies const& game, ::std::string const& fabId);
+#endif
+
+    MCNAPI void* $constructor(
         ::Bedrock::NotNullNonOwnerPtr<::ILocalHydratingLayoutServiceCache> localHydratingLayoutServiceCache,
         ::std::string const&                                               fabId
     );
+    // NOLINTEND
+
+public:
+    // destructor thunk
+    // NOLINTBEGIN
+#if defined(LL_PLAT_A)
+    MCNAPI void $destructor();
+#endif
+    // NOLINTEND
+
+public:
+    // vftables
+    // NOLINTBEGIN
+#if defined(LL_PLAT_A)
+    MCNAPI static void** $vftable();
+
+    MCNAPI static void** $vftableForPropertyObject();
+#endif
     // NOLINTEND
 };
 

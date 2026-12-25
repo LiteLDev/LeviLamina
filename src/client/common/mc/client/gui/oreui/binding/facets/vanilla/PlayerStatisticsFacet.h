@@ -19,59 +19,84 @@ class PlayerStatisticsFacet : public ::OreUI::FacetBase_DEPRECATED<::OreUI::Play
 public:
     // PlayerStatisticsFacet inner types declare
     // clang-format off
-    struct Statistic;
+#if defined(LL_PLAT_C)
     struct FacetPlayerStatisticData;
+#endif
+    struct Statistic;
     // clang-format on
 
     // PlayerStatisticsFacet inner types define
-    enum class StatisticIcon : int {
+    enum class StatisticIcon : LL_PLATVAL_SC(uint, int){
         Clock   = 0,
         Boots   = 1,
         Pickaxe = 2,
         Sword   = 3,
     };
 
+#if defined(LL_PLAT_C)
+    struct FacetPlayerStatisticData {};
+#endif
+
     struct Statistic {
     public:
         // member variables
         // NOLINTBEGIN
-        ::ll::TypedStorage<8, 32, ::std::string>                                name;
-        ::ll::TypedStorage<8, 32, ::std::string>                                label;
-        ::ll::TypedStorage<4, 4, ::OreUI::PlayerStatisticsFacet::StatisticIcon> icon;
-        ::ll::TypedStorage<8, 8, double>                                        valueRaw;
-        ::ll::TypedStorage<8, 32, ::std::string>                                valueDisplay;
-        ::ll::TypedStorage<8, 32, ::std::string>                                valueNarration;
-        ::ll::TypedStorage<8, 8, double>                                        currentUserValueRaw;
-        ::ll::TypedStorage<8, 32, ::std::string>                                currentUserValueDisplay;
-        ::ll::TypedStorage<8, 32, ::std::string>                                currentUserValueNarration;
+        ::std::string                                 name;
+        ::std::string                                 label;
+        ::OreUI::PlayerStatisticsFacet::StatisticIcon icon;
+        double                                        valueRaw;
+        ::std::string                                 valueDisplay;
+        ::std::string                                 valueNarration;
+        double                                        currentUserValueRaw;
+        ::std::string                                 currentUserValueDisplay;
+        ::std::string                                 currentUserValueNarration;
+        // NOLINTEND
+
+    public:
+        // member functions
+        // NOLINTBEGIN
+        MCNAPI Statistic(::OreUI::PlayerStatisticsFacet::Statistic const&);
+
+        MCNAPI ~Statistic();
+        // NOLINTEND
+
+    public:
+        // prevent constructor by default
+        // NOLINTBEGIN
+        Statistic& operator=(Statistic const&);
+        // NOLINTEND
+
+    public:
+        // constructor thunks
+        // NOLINTBEGIN
+        MCNAPI void* $constructor(::OreUI::PlayerStatisticsFacet::Statistic const&);
+        // NOLINTEND
+
+    public:
+        // destructor thunk
+        // NOLINTBEGIN
+        MCNAPI void $destructor();
         // NOLINTEND
     };
-
-    struct FacetPlayerStatisticData {};
 
 public:
     // member variables
     // NOLINTBEGIN
-    ::ll::TypedStorage<8, 64, ::std::unordered_map<::std::string, ::OreUI::PlayerStatisticsFacet::StatisticIcon>>
-                                                                                           mStatisticIconMap;
-    ::ll::TypedStorage<1, 1, bool>                                                         mLoaded;
-    ::ll::TypedStorage<8, 16, ::std::optional<::Social::XUID>>                             mXuid;
-    ::ll::TypedStorage<8, 24, ::std::vector<::OreUI::PlayerStatisticsFacet::Statistic>>    mData;
-    ::ll::TypedStorage<8, 16, ::std::shared_ptr<::Social::XboxLiveUserStatistics>>         mStatistics;
-    ::ll::TypedStorage<8, 24, ::Bedrock::NotNullNonOwnerPtr<::Social::IUserManager> const> mUserManager;
-    ::ll::TypedStorage<1, 1, bool>                                                         mDirty;
-    ::ll::TypedStorage<4, 4, int> mLoadedUserStatisticsUpdateToken;
-    ::ll::TypedStorage<4, 4, int> mCurrentUserStatisticsUpdateToken;
+    ::std::unordered_map<::std::string, ::OreUI::PlayerStatisticsFacet::StatisticIcon> mStatisticIconMap;
+    bool                                                                               mLoaded;
+    ::std::optional<::Social::XUID>                                                    mXuid;
+    ::std::vector<::OreUI::PlayerStatisticsFacet::Statistic>                           mData;
+    ::std::shared_ptr<::Social::XboxLiveUserStatistics>                                mStatistics;
+    ::Bedrock::NotNullNonOwnerPtr<::Social::IUserManager> const                        mUserManager;
+    bool                                                                               mDirty;
+    int                                                                                mLoadedUserStatisticsUpdateToken;
+    int mCurrentUserStatisticsUpdateToken;
     // NOLINTEND
-
-public:
-    // prevent constructor by default
-    PlayerStatisticsFacet();
 
 public:
     // virtual functions
     // NOLINTBEGIN
-    virtual ~PlayerStatisticsFacet() /*override*/ = default;
+    virtual ~PlayerStatisticsFacet() /*override*/;
 
     virtual bool update() /*override*/;
     // NOLINTEND
@@ -79,7 +104,13 @@ public:
 public:
     // member functions
     // NOLINTBEGIN
+#if defined(LL_PLAT_C)
     MCNAPI explicit PlayerStatisticsFacet(::Bedrock::NotNullNonOwnerPtr<::Social::IUserManager> userManager);
+#endif
+
+#if defined(LL_PLAT_A)
+    MCNAPI explicit PlayerStatisticsFacet(::Bedrock::NotNullNonOwnerPtr<::Social::IUserManager> const userManager);
+#endif
 
     MCNAPI ::std::vector<::OreUI::PlayerStatisticsFacet::Statistic> const& getData();
 
@@ -89,21 +120,49 @@ public:
     // NOLINTEND
 
 public:
+    // prevent constructor by default
+    // NOLINTBEGIN
+    PlayerStatisticsFacet();
+    // NOLINTEND
+
+public:
     // static variables
     // NOLINTBEGIN
-    MCNAPI static ::std::add_lvalue_reference_t<char const[]> NAME();
+    MCNAPI static ::std::add_lvalue_reference_t<char const[25]> NAME();
     // NOLINTEND
 
 public:
     // constructor thunks
     // NOLINTBEGIN
-    MCNAPI void* $ctor(::Bedrock::NotNullNonOwnerPtr<::Social::IUserManager> userManager);
+#if defined(LL_PLAT_C)
+    MCNAPI void* $constructor(::Bedrock::NotNullNonOwnerPtr<::Social::IUserManager> userManager);
+#endif
+
+#if defined(LL_PLAT_A)
+    MCNAPI void* $constructor(::Bedrock::NotNullNonOwnerPtr<::Social::IUserManager> const userManager);
+#endif
+    // NOLINTEND
+
+public:
+    // destructor thunk
+    // NOLINTBEGIN
+#if defined(LL_PLAT_A)
+    MCNAPI void $destructor();
+#endif
     // NOLINTEND
 
 public:
     // virtual function thunks
     // NOLINTBEGIN
     MCNAPI bool $update();
+    // NOLINTEND
+
+public:
+    // vftables
+    // NOLINTBEGIN
+#if defined(LL_PLAT_A)
+    MCNAPI static void** $vftable();
+#endif
     // NOLINTEND
 };
 

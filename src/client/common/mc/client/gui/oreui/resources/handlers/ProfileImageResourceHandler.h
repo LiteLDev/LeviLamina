@@ -6,8 +6,6 @@
 #include "mc/client/gui/oreui/interface/IResourceHandler.h"
 #include "mc/client/gui/oreui/interface/ResourceHandlerStatus.h"
 #include "mc/client/gui/oreui/resources/ResourceResponse.h"
-#include "mc/client/social/ProfileImageOptions.h"
-#include "mc/deps/core/threading/MPMCQueue.h"
 #include "mc/deps/core/threading/TaskGroup.h"
 #include "mc/deps/core/utility/NonOwnerPointer.h"
 
@@ -18,6 +16,7 @@ namespace Gameface { class TemporaryTextureHolder; }
 namespace Gameface { struct ResourceRequest; }
 namespace OreUI { class ResourceAllowList; }
 namespace Social { class IUserManager; }
+namespace Social { class ProfileImageOptions; }
 // clang-format on
 
 namespace OreUI {
@@ -34,61 +33,81 @@ public:
     public:
         // member variables
         // NOLINTBEGIN
-        ::ll::TypedStorage<8, 8, ::Gameface::ResourceResponse>    response;
-        ::ll::TypedStorage<8, 32, ::std::string>                  requestUrl;
-        ::ll::TypedStorage<8, 104, ::Social::ProfileImageOptions> imageOptions;
-        ::ll::TypedStorage<1, 1, bool>                            succeeded;
+        ::Gameface::ResourceResponse                    response;
+        ::std::string                                   requestUrl;
+        ::ll::UntypedStorage<8, LL_PLATVAL_SC(80, 104)> imageOptions;
+        bool                                            succeeded;
         // NOLINTEND
-
-    public:
-        // prevent constructor by default
-        FinishedRequest();
 
     public:
         // member functions
         // NOLINTBEGIN
+#if defined(LL_PLAT_C)
         MCNAPI FinishedRequest(
+            ::Gameface::ResourceResponse         response,
+            ::std::string const&                 requestUrl,
+            ::Social::ProfileImageOptions const& imageOptions,
+            bool                                 succeeded
+        );
+#endif
+
+        MCNAPI ~FinishedRequest();
+        // NOLINTEND
+
+    public:
+        // special member functions without symbols
+        // NOLINTBEGIN
+#if defined(LL_PLAT_A)
+        FinishedRequest(
             ::Gameface::ResourceResponse         response,
             ::std::string const&                 requestUrl,
             ::Social::ProfileImageOptions const& imageOptions,
             bool const                           succeeded
         );
+#endif
+        // NOLINTEND
+
+    public:
+        // prevent constructor by default
+        // NOLINTBEGIN
+        FinishedRequest();
         // NOLINTEND
 
     public:
         // constructor thunks
         // NOLINTBEGIN
-        MCNAPI void* $ctor(
+#if defined(LL_PLAT_C)
+        MCNAPI void* $constructor(
             ::Gameface::ResourceResponse         response,
             ::std::string const&                 requestUrl,
             ::Social::ProfileImageOptions const& imageOptions,
-            bool const                           succeeded
+            bool                                 succeeded
         );
+#endif
+        // NOLINTEND
+
+    public:
+        // destructor thunk
+        // NOLINTBEGIN
+        MCNAPI void $destructor();
         // NOLINTEND
     };
 
 public:
     // member variables
     // NOLINTBEGIN
-    ::ll::TypedStorage<8, 616, ::MPMCQueue<::std::pair<::Gameface::ResourceRequest, ::Gameface::ResourceResponse>>>
-                                                                                                   mRequestQueue;
-    ::ll::TypedStorage<8, 616, ::MPMCQueue<::OreUI::ProfileImageResourceHandler::FinishedRequest>> mFinishedRequests;
-    ::ll::TypedStorage<8, 24, ::Bedrock::NonOwnerPointer<::OreUI::ResourceAllowList> const>        mResourceAllowList;
-    ::ll::TypedStorage<8, 8, ::Gameface::TemporaryTextureHolder&>                    mTemporaryTextureHolder;
-    ::ll::TypedStorage<8, 336, ::TaskGroup>                                          mTaskGroup;
-    ::ll::TypedStorage<8, 24, ::Bedrock::NotNullNonOwnerPtr<::Social::IUserManager>> mUserManager;
+    ::ll::UntypedStorage<8, 616>                                 mRequestQueue;
+    ::ll::UntypedStorage<8, 616>                                 mFinishedRequests;
+    ::Bedrock::NonOwnerPointer<::OreUI::ResourceAllowList> const mResourceAllowList;
+    ::Gameface::TemporaryTextureHolder&                          mTemporaryTextureHolder;
+    ::TaskGroup                                                  mTaskGroup;
+    ::Bedrock::NotNullNonOwnerPtr<::Social::IUserManager>        mUserManager;
     // NOLINTEND
-
-public:
-    // prevent constructor by default
-    ProfileImageResourceHandler& operator=(ProfileImageResourceHandler const&);
-    ProfileImageResourceHandler(ProfileImageResourceHandler const&);
-    ProfileImageResourceHandler();
 
 public:
     // virtual functions
     // NOLINTBEGIN
-    virtual ~ProfileImageResourceHandler() /*override*/ = default;
+    virtual ~ProfileImageResourceHandler() /*override*/;
 
     virtual ::Gameface::ResourceHandlerStatus
     onResourceRequest(::Gameface::ResourceRequest const& request, ::Gameface::ResourceResponse& response) /*override*/;
@@ -112,13 +131,29 @@ public:
     // NOLINTEND
 
 public:
+    // prevent constructor by default
+    // NOLINTBEGIN
+    ProfileImageResourceHandler& operator=(ProfileImageResourceHandler const&);
+    ProfileImageResourceHandler();
+    ProfileImageResourceHandler(ProfileImageResourceHandler const&);
+    // NOLINTEND
+
+public:
     // constructor thunks
     // NOLINTBEGIN
-    MCNAPI void* $ctor(
+    MCNAPI void* $constructor(
         ::Bedrock::NotNullNonOwnerPtr<::OreUI::ResourceAllowList> const& resourceAllowList,
         ::Gameface::TemporaryTextureHolder&                              temporaryTextureHolder,
         ::Bedrock::NotNullNonOwnerPtr<::Social::IUserManager>            userManager
     );
+    // NOLINTEND
+
+public:
+    // destructor thunk
+    // NOLINTBEGIN
+#if defined(LL_PLAT_A)
+    MCNAPI void $destructor();
+#endif
     // NOLINTEND
 
 public:
@@ -131,6 +166,14 @@ public:
     $onResourceStreamRequest(::Gameface::ResourceRequest const& request, ::Gameface::ResourceStreamResponse&);
 
     MCNAPI void $update();
+    // NOLINTEND
+
+public:
+    // vftables
+    // NOLINTBEGIN
+#if defined(LL_PLAT_A)
+    MCNAPI static void** $vftable();
+#endif
     // NOLINTEND
 };
 

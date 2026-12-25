@@ -25,7 +25,7 @@ public:
 public:
     // static functions
     // NOLINTBEGIN
-#ifdef LL_PLAT_C
+#if !defined(LL_PLAT_S)
     MCNAPI static ::std::unique_ptr<::Bedrock::Detail::SignalPublisher>
     makePublisher(bool isWrapped, uint64 unwrappedSize);
 #endif

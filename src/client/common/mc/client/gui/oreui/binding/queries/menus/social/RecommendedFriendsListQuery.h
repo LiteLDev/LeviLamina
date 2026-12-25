@@ -6,13 +6,13 @@
 #include "mc/client/gui/oreui/binding/QueryBase.h"
 #include "mc/client/gui/oreui/binding/properties/Property.h"
 #include "mc/client/gui/oreui/binding/properties/PropertyVector.h"
+#include "mc/client/gui/oreui/binding/properties/menus/AddFriendObject.h"
 #include "mc/client/social/XboxAPICallResult.h"
 #include "mc/deps/core/utility/NonOwnerPointer.h"
 #include "mc/deps/core/utility/pub_sub/Subscription.h"
 
 // auto generated forward declare list
 // clang-format off
-namespace OreUI { class AddFriendObject; }
 namespace OreUI { class GameDependencies; }
 namespace OreUI { class IResourceAllowList; }
 namespace Social { class RecommendedFriendsList; }
@@ -24,17 +24,19 @@ class RecommendedFriendsListQuery : public ::OreUI::QueryBase<::OreUI::Recommend
 public:
     // member variables
     // NOLINTBEGIN
-    ::ll::TypedStorage<8, 176, ::OreUI::Property<bool, bool>>                                               mIsLoading;
-    ::ll::TypedStorage<8, 120, ::OreUI::PropertyVector<::OreUI::AddFriendObject, ::OreUI::AddFriendObject>> mPlayerList;
-    ::ll::TypedStorage<8, 176, ::OreUI::Property<::XboxAPICallResult, ::XboxAPICallResult>> mXboxAPICallResult;
-    ::ll::TypedStorage<8, 16, ::std::shared_ptr<::Social::RecommendedFriendsList>>          mRecommendedFriendsList;
-    ::ll::TypedStorage<8, 24, ::Bedrock::NotNullNonOwnerPtr<::OreUI::IResourceAllowList>>   mResourceAllowList;
-    ::ll::TypedStorage<8, 16, ::Bedrock::PubSub::Subscription> mRecommendedFriendsListSubscriber;
+    ::OreUI::Property<bool, bool>                                               mIsLoading;
+    ::OreUI::PropertyVector<::OreUI::AddFriendObject, ::OreUI::AddFriendObject> mPlayerList;
+    ::OreUI::Property<::XboxAPICallResult, ::XboxAPICallResult>                 mXboxAPICallResult;
+    ::std::shared_ptr<::Social::RecommendedFriendsList>                         mRecommendedFriendsList;
+    ::Bedrock::NotNullNonOwnerPtr<::OreUI::IResourceAllowList>                  mResourceAllowList;
+    ::Bedrock::PubSub::Subscription                                             mRecommendedFriendsListSubscriber;
     // NOLINTEND
 
 public:
-    // prevent constructor by default
-    RecommendedFriendsListQuery();
+    // virtual functions
+    // NOLINTBEGIN
+    virtual ~RecommendedFriendsListQuery() /*override*/ = default;
+    // NOLINTEND
 
 public:
     // member functions
@@ -45,9 +47,33 @@ public:
     // NOLINTEND
 
 public:
+    // prevent constructor by default
+    // NOLINTBEGIN
+    RecommendedFriendsListQuery();
+    // NOLINTEND
+
+public:
     // constructor thunks
     // NOLINTBEGIN
-    MCNAPI void* $ctor(::OreUI::GameDependencies const& game);
+    MCNAPI void* $constructor(::OreUI::GameDependencies const& game);
+    // NOLINTEND
+
+public:
+    // destructor thunk
+    // NOLINTBEGIN
+#if defined(LL_PLAT_A)
+    MCNAPI void $destructor();
+#endif
+    // NOLINTEND
+
+public:
+    // vftables
+    // NOLINTBEGIN
+#if defined(LL_PLAT_A)
+    MCNAPI static void** $vftable();
+
+    MCNAPI static void** $vftableForPropertyObject();
+#endif
     // NOLINTEND
 };
 

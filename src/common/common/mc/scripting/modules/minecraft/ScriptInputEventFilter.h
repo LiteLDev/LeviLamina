@@ -22,14 +22,34 @@ public:
 public:
     // member variables
     // NOLINTBEGIN
-    ::ll::TypedStorage<8, 32, ::std::optional<::std::vector<::ScriptingInputButton>>> mInputButtons;
-    ::ll::TypedStorage<4, 8, ::std::optional<::ScriptingInputButtonState>>            mInputState;
+    ::std::optional<::std::vector<::ScriptingInputButton>> mInputButtons;
+    ::std::optional<::ScriptingInputButtonState>           mInputState;
+    // NOLINTEND
+
+public:
+    // member functions
+    // NOLINTBEGIN
+#if !defined(LL_PLAT_A)
+    MCNAPI ~ScriptInputEventFilter();
+#endif
+
+#if defined(LL_PLAT_A)
+    MCNAPI bool shouldAllow(::ScriptModuleMinecraft::EventFilters::ScriptInputEventFilterData const& data) const;
+#endif
     // NOLINTEND
 
 public:
     // static functions
     // NOLINTBEGIN
     MCNAPI static ::Scripting::InterfaceBinding bind();
+    // NOLINTEND
+
+public:
+    // destructor thunk
+    // NOLINTBEGIN
+#if !defined(LL_PLAT_A)
+    MCNAPI void $destructor();
+#endif
     // NOLINTEND
 };
 

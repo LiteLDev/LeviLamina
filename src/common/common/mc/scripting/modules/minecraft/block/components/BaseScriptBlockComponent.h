@@ -10,6 +10,7 @@
 // clang-format off
 class Block;
 class BlockSource;
+namespace Scripting { class WeakLifetimeScope; }
 namespace Scripting { struct ClassBinding; }
 // clang-format on
 
@@ -19,17 +20,49 @@ class BaseScriptBlockComponent : public ::ScriptModuleMinecraft::ScriptComponent
 public:
     // member variables
     // NOLINTBEGIN
-    ::ll::TypedStorage<8, 8, ::BlockSource*> mBlockSource;
-    ::ll::TypedStorage<8, 8, ::Block const*> mBlock;
-    ::ll::TypedStorage<4, 12, ::BlockPos>    mPosition;
+    ::BlockSource* mBlockSource;
+    ::Block const* mBlock;
+    ::BlockPos     mPosition;
     // NOLINTEND
 
 public:
     // virtual functions
     // NOLINTBEGIN
-    virtual ~BaseScriptBlockComponent() /*override*/ = default;
+    virtual ~BaseScriptBlockComponent() /*override*/;
 
     virtual bool _isValid() const /*override*/;
+    // NOLINTEND
+
+public:
+    // member functions
+    // NOLINTBEGIN
+#if defined(LL_PLAT_A)
+    MCNAPI BaseScriptBlockComponent(
+        ::BlockSource&                        region,
+        ::BlockPos                            position,
+        ::Scripting::WeakLifetimeScope const& scope,
+        ::std::string const&                  id
+    );
+#endif
+    // NOLINTEND
+
+public:
+    // special member functions without symbols
+    // NOLINTBEGIN
+#if !defined(LL_PLAT_A)
+    BaseScriptBlockComponent(
+        ::BlockSource&                        region,
+        ::BlockPos                            position,
+        ::Scripting::WeakLifetimeScope const& scope,
+        ::std::string const&                  id
+    );
+#endif
+    // NOLINTEND
+
+public:
+    // prevent constructor by default
+    // NOLINTBEGIN
+    BaseScriptBlockComponent();
     // NOLINTEND
 
 public:
@@ -39,11 +72,22 @@ public:
     // NOLINTEND
 
 public:
+    // constructor thunks
+    // NOLINTBEGIN
+#if defined(LL_PLAT_A)
+    MCNAPI void* $constructor(
+        ::BlockSource&                        region,
+        ::BlockPos                            position,
+        ::Scripting::WeakLifetimeScope const& scope,
+        ::std::string const&                  id
+    );
+#endif
+    // NOLINTEND
+
+public:
     // virtual function thunks
     // NOLINTBEGIN
     MCNAPI bool $_isValid() const;
-
-
     // NOLINTEND
 
 public:

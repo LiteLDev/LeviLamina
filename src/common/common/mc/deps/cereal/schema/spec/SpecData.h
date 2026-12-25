@@ -12,24 +12,21 @@ namespace cereal::internal {
 struct SpecData {
 public:
     // SpecData inner types define
+#if !defined(LL_PLAT_A)
     using ConstraintFunc = ::std::function<void(::entt::meta_any const&, ::cereal::SerializerContext&)>;
 
     using GetterFunc = ::std::function<::entt::meta_any(::entt::meta_any const&)>;
 
     using SetterFunc = ::std::function<void(::entt::meta_any&, ::entt::meta_any&)>;
+#endif
 
 public:
     // member variables
     // NOLINTBEGIN
-    ::ll::TypedStorage<
-        8,
-        64,
-        ::std::unordered_map<uint, ::std::function<void(::entt::meta_any const&, ::cereal::SerializerContext&)>>>
-        mConstraintMap;
-    ::ll::TypedStorage<8, 64, ::std::unordered_map<uint, ::std::function<void(::entt::meta_any&, ::entt::meta_any&)>>>
-        mSetterMap;
-    ::ll::TypedStorage<8, 64, ::std::unordered_map<uint, ::std::function<::entt::meta_any(::entt::meta_any const&)>>>
-        mGetterMap;
+    ::std::unordered_map<uint, ::std::function<void(::entt::meta_any const&, ::cereal::SerializerContext&)>>
+                                                                                            mConstraintMap;
+    ::std::unordered_map<uint, ::std::function<void(::entt::meta_any&, ::entt::meta_any&)>> mSetterMap;
+    ::std::unordered_map<uint, ::std::function<::entt::meta_any(::entt::meta_any const&)>>  mGetterMap;
     // NOLINTEND
 };
 

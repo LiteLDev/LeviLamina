@@ -30,6 +30,14 @@ public:
         bool                    mDirectlyPowered;
         int                     mData;
         // NOLINTEND
+
+    public:
+        // special member functions without symbols
+        // NOLINTBEGIN
+        Item() = default;
+
+        Item(::BaseCircuitComponent*, int, ::BlockPos);
+        // NOLINTEND
     };
 
 public:
@@ -41,12 +49,20 @@ public:
 public:
     // member functions
     // NOLINTBEGIN
+#if !defined(LL_PLAT_A)
     MCNAPI ~CircuitComponentList();
+#endif
+
+#if defined(LL_PLAT_A)
+    MCNAPI void add(::BaseCircuitComponent* component, int dampening, ::BlockPos pos);
+#endif
     // NOLINTEND
 
 public:
     // destructor thunk
     // NOLINTBEGIN
-    MCNAPI void $dtor();
+#if !defined(LL_PLAT_A)
+    MCNAPI void $destructor();
+#endif
     // NOLINTEND
 };

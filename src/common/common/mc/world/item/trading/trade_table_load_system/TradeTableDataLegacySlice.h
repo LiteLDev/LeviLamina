@@ -11,7 +11,23 @@ struct TradeTableDataLegacySlice {
 public:
     // member variables
     // NOLINTBEGIN
-    ::ll::TypedStorage<8, 24, ::SharedTypes::v1_21_30::TradeTableData> mData;
+    ::SharedTypes::v1_21_30::TradeTableData mData;
+    // NOLINTEND
+
+public:
+    // member functions
+    // NOLINTBEGIN
+#if defined(LL_PLAT_A)
+    MCNAPI ~TradeTableDataLegacySlice();
+#endif
+    // NOLINTEND
+
+public:
+    // special member functions without symbols
+    // NOLINTBEGIN
+    TradeTableDataLegacySlice() = default;
+
+    explicit TradeTableDataLegacySlice(::SharedTypes::v1_21_30::TradeTableData&&);
     // NOLINTEND
 
 public:
@@ -19,6 +35,14 @@ public:
     // NOLINTBEGIN
     MCNAPI static ::SharedTypes::v1_21_30::TradeTableData
     upgrade(::TradeTableLoadSystem::TradeTableDataLegacySlice&& legacySlice);
+    // NOLINTEND
+
+public:
+    // destructor thunk
+    // NOLINTBEGIN
+#if defined(LL_PLAT_A)
+    MCNAPI void $destructor();
+#endif
     // NOLINTEND
 };
 

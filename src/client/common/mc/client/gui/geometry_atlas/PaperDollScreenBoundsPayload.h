@@ -11,7 +11,7 @@ struct PaperDollScreenBoundsPayload {
 public:
     // member variables
     // NOLINTBEGIN
-    ::ll::TypedStorage<4, 16, ::GeometryAtlas::Rect> mScreenBounds;
+    ::GeometryAtlas::Rect mScreenBounds;
     // NOLINTEND
 };
 

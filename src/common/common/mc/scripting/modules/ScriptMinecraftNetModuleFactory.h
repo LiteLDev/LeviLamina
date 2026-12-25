@@ -12,38 +12,41 @@ class Scheduler;
 class ScriptPackConfigurationManager;
 class ServerLevel;
 namespace ScriptModuleMinecraftNet { class ScriptNativeWebSocketFactory; }
+#if !defined(LL_PLAT_A)
 namespace Scripting { class ModuleBindingBuilder; }
 namespace Scripting { struct ContextConfig; }
 namespace Scripting { struct ModuleBinding; }
 namespace mce { class UUID; }
+#endif
 // clang-format on
 
 class ScriptMinecraftNetModuleFactory : public ::Scripting::GenericModuleBindingFactory {
 public:
     // member variables
     // NOLINTBEGIN
-    ::ll::UntypedStorage<8, 24> mUnk7f2275;
-    ::ll::UntypedStorage<8, 24> mUnkc9f7d9;
-    ::ll::UntypedStorage<8, 8>  mUnk4fb1f9;
-    ::ll::UntypedStorage<8, 16> mUnk167a04;
-    ::ll::UntypedStorage<8, 16> mUnkc2b23c;
+    ::ll::UntypedStorage<8, 24> mUnkfa295a;
+    ::ll::UntypedStorage<8, 24> mUnk2bfead;
+    ::ll::UntypedStorage<8, 8>  mUnk5c4a99;
+    ::ll::UntypedStorage<8, 16> mUnkf8250b;
+    ::ll::UntypedStorage<8, 16> mUnkdf6f3d;
     // NOLINTEND
-
-public:
-    // prevent constructor by default
-    ScriptMinecraftNetModuleFactory& operator=(ScriptMinecraftNetModuleFactory const&);
-    ScriptMinecraftNetModuleFactory(ScriptMinecraftNetModuleFactory const&);
-    ScriptMinecraftNetModuleFactory();
 
 public:
     // virtual functions
     // NOLINTBEGIN
+#if !defined(LL_PLAT_A)
+    virtual ~ScriptMinecraftNetModuleFactory() /*override*/;
+#endif
+
+#if defined(LL_PLAT_A)
     virtual ~ScriptMinecraftNetModuleFactory() /*override*/ = default;
+#endif
     // NOLINTEND
 
 public:
     // member functions
     // NOLINTBEGIN
+#if !defined(LL_PLAT_A)
     MCNAPI ScriptMinecraftNetModuleFactory(
         ::Bedrock::NonOwnerPointer<::Scheduler>                                     serverScheduler,
         ::Bedrock::NonOwnerPointer<::ScriptPackConfigurationManager>                packConfigManager,
@@ -57,22 +60,48 @@ public:
         bool                                        allowUntagged,
         ::std::vector<::std::string> const&         allowedTags
     );
+#endif
     // NOLINTEND
 
 public:
-    // static variables
+    // special member functions without symbols
     // NOLINTBEGIN
-    MCNAPI static ::mce::UUID const& ModuleUUID();
-    // NOLINTEND
-
-public:
-    // constructor thunks
-    // NOLINTBEGIN
-    MCNAPI void* $ctor(
+#if defined(LL_PLAT_A)
+    ScriptMinecraftNetModuleFactory(
         ::Bedrock::NonOwnerPointer<::Scheduler>                                     serverScheduler,
         ::Bedrock::NonOwnerPointer<::ScriptPackConfigurationManager>                packConfigManager,
         ::ServerLevel*                                                              level,
         ::std::shared_ptr<::ScriptModuleMinecraftNet::ScriptNativeWebSocketFactory> webSocketFactory
     );
+#endif
+    // NOLINTEND
+
+public:
+    // prevent constructor by default
+    // NOLINTBEGIN
+    ScriptMinecraftNetModuleFactory& operator=(ScriptMinecraftNetModuleFactory const&);
+    ScriptMinecraftNetModuleFactory();
+    ScriptMinecraftNetModuleFactory(ScriptMinecraftNetModuleFactory const&);
+    // NOLINTEND
+
+public:
+    // static variables
+    // NOLINTBEGIN
+#if !defined(LL_PLAT_A)
+    MCNAPI static ::mce::UUID const& ModuleUUID();
+#endif
+    // NOLINTEND
+
+public:
+    // constructor thunks
+    // NOLINTBEGIN
+#if !defined(LL_PLAT_A)
+    MCNAPI void* $constructor(
+        ::Bedrock::NonOwnerPointer<::Scheduler>                                     serverScheduler,
+        ::Bedrock::NonOwnerPointer<::ScriptPackConfigurationManager>                packConfigManager,
+        ::ServerLevel*                                                              level,
+        ::std::shared_ptr<::ScriptModuleMinecraftNet::ScriptNativeWebSocketFactory> webSocketFactory
+    );
+#endif
     // NOLINTEND
 };

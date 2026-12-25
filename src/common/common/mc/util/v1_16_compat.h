@@ -10,6 +10,7 @@ struct BiomeIdType;
 // clang-format on
 
 namespace BiomeSourceUtil::v1_16_compat {
+
 // functions
 // NOLINTBEGIN
 MCNAPI ::std::optional<::BlockPos>

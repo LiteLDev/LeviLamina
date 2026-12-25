@@ -19,55 +19,60 @@ struct SocialPlayerData {
 public:
     // member variables
     // NOLINTBEGIN
-    ::ll::TypedStorage<8, 32, ::std::string>                           xuid;
-    ::ll::TypedStorage<8, 32, ::std::string>                           platformId;
-    ::ll::TypedStorage<8, 16, ::std::optional<::ActorUniqueID>>        mActorUniqueID;
-    ::ll::TypedStorage<8, 32, ::std::string>                           gamerTag;
-    ::ll::TypedStorage<8, 40, ::std::optional<::std::string>>          playingOnServerId;
-    ::ll::TypedStorage<8, 40, ::std::optional<::std::string>>          playingOnRealmId;
-    ::ll::TypedStorage<8, 176, ::OreUI::AllowListProfileImage>         profileImage;
-    ::ll::TypedStorage<8, 96, ::OreUI::AllowListPath>                  platformProfileImage;
-    ::ll::TypedStorage<4, 4, ::OreUI::SocialPresence>                  presence;
-    ::ll::TypedStorage<4, 4, ::OreUI::PartyPresence>                   partyPresence;
-    ::ll::TypedStorage<8, 32, ::std::string>                           titleName;
-    ::ll::TypedStorage<1, 1, bool>                                     isInSameGame;
-    ::ll::TypedStorage<8, 32, ::std::string>                           presenceMessage;
-    ::ll::TypedStorage<4, 4, ::Social::TitleHistory>                   titleHistory;
-    ::ll::TypedStorage<1, 1, bool>                                     isCurrentlyPlaying;
-    ::ll::TypedStorage<4, 4, ::RelationshipStatus>                     favoriteStatus;
-    ::ll::TypedStorage<1, 2, ::std::optional<::PlayerPermissionLevel>> permissionLevel;
-    ::ll::TypedStorage<1, 2, ::std::optional<bool>>                    isBlocked;
-    ::ll::TypedStorage<1, 2, ::std::optional<bool>>                    isMuted;
-    ::ll::TypedStorage<4, 4, ::Social::RelationToCurrentUser>          relation;
+    ::std::string                            xuid;
+    ::std::string                            platformId;
+    ::std::optional<::ActorUniqueID>         mActorUniqueID;
+    ::std::string                            gamerTag;
+    ::std::optional<::std::string>           playingOnServerId;
+    ::std::optional<::std::string>           playingOnRealmId;
+    ::OreUI::AllowListProfileImage           profileImage;
+    ::OreUI::AllowListPath                   platformProfileImage;
+    ::OreUI::SocialPresence                  presence;
+    ::OreUI::PartyPresence                   partyPresence;
+    ::std::string                            titleName;
+    bool                                     isInSameGame;
+    ::std::string                            presenceMessage;
+    ::Social::TitleHistory                   titleHistory;
+    bool                                     isCurrentlyPlaying;
+    ::RelationshipStatus                     favoriteStatus;
+    ::std::optional<::PlayerPermissionLevel> permissionLevel;
+    ::std::optional<bool>                    isBlocked;
+    ::std::optional<bool>                    isMuted;
+    ::Social::RelationToCurrentUser          relation;
     // NOLINTEND
-
-public:
-    // prevent constructor by default
-    SocialPlayerData& operator=(SocialPlayerData const&);
-    SocialPlayerData();
 
 public:
     // member functions
     // NOLINTBEGIN
-    MCNAPI SocialPlayerData(::OreUI::SocialPlayerData&&);
-
     MCNAPI SocialPlayerData(::OreUI::SocialPlayerData const& data);
+
+#if defined(LL_PLAT_C)
+    MCNAPI SocialPlayerData(::OreUI::SocialPlayerData&&);
+#endif
 
     MCNAPI ~SocialPlayerData();
     // NOLINTEND
 
 public:
+    // prevent constructor by default
+    // NOLINTBEGIN
+    SocialPlayerData& operator=(SocialPlayerData const&);
+    // NOLINTEND
+
+public:
     // constructor thunks
     // NOLINTBEGIN
-    MCNAPI void* $ctor(::OreUI::SocialPlayerData&&);
+    MCNAPI void* $constructor(::OreUI::SocialPlayerData const& data);
 
-    MCNAPI void* $ctor(::OreUI::SocialPlayerData const& data);
+#if defined(LL_PLAT_C)
+    MCNAPI void* $constructor(::OreUI::SocialPlayerData&&);
+#endif
     // NOLINTEND
 
 public:
     // destructor thunk
     // NOLINTBEGIN
-    MCNAPI void $dtor();
+    MCNAPI void $destructor();
     // NOLINTEND
 };
 

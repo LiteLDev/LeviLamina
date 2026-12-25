@@ -8,6 +8,7 @@ namespace cereal { struct ReflectionCtx; }
 // clang-format on
 
 namespace SharedTypes::Util {
+
 // functions
 // NOLINTBEGIN
 MCNAPI void bindRotationAndMirror(::cereal::ReflectionCtx& ctx);

@@ -37,14 +37,8 @@ public:
     public:
         // member variables
         // NOLINTBEGIN
-        ::ll::UntypedStorage<4, 4> mUnk1dc224;
+        ::ll::UntypedStorage<4, 4> mUnkf838ef;
         // NOLINTEND
-
-    public:
-        // prevent constructor by default
-        CreateDirectoryResult& operator=(CreateDirectoryResult const&);
-        CreateDirectoryResult(CreateDirectoryResult const&);
-        CreateDirectoryResult();
     };
 
     struct LoadResult {
@@ -52,14 +46,17 @@ public:
         // member variables
         // NOLINTBEGIN
         ::ll::UntypedStorage<8, 8> mUnk74cb47;
-        ::ll::UntypedStorage<4, 4> mUnk32effc;
+        ::ll::UntypedStorage<4, 4> mUnkc7ad5a;
         // NOLINTEND
 
     public:
         // prevent constructor by default
+        // NOLINTBEGIN
+#if !defined(LL_PLAT_A)
         LoadResult& operator=(LoadResult const&);
-        LoadResult(LoadResult const&);
         LoadResult();
+#endif
+        // NOLINTEND
     };
 
     struct SaveResult {
@@ -67,20 +64,31 @@ public:
         // member variables
         // NOLINTBEGIN
         ::ll::UntypedStorage<8, 8> mUnk2df4c8;
-        ::ll::UntypedStorage<4, 4> mUnkff834a;
+        ::ll::UntypedStorage<4, 4> mUnka0cd60;
         // NOLINTEND
 
     public:
         // prevent constructor by default
+        // NOLINTBEGIN
+#if !defined(LL_PLAT_A)
         SaveResult& operator=(SaveResult const&);
-        SaveResult(SaveResult const&);
         SaveResult();
+#endif
+        // NOLINTEND
     };
 
 public:
     // virtual functions
     // NOLINTBEGIN
-#ifdef LL_PLAT_C
+#if defined(LL_PLAT_C)
+    virtual ~PlatformBootstrap() = default;
+#endif
+
+#if defined(LL_PLAT_A)
+    virtual ~PlatformBootstrap();
+#endif
+
+#if !defined(LL_PLAT_S)
     virtual void initialize() = 0;
 
     virtual ::std::string_view getAssetRoot() = 0;
@@ -107,14 +115,15 @@ public:
     virtual ::Bedrock::PlatformBootstrap::CreateDirectoryResult
     rawCreateDirectory(char const* path, char* errorBuffer, uint64 errorBufferSize) = 0;
 #endif
-
     // NOLINTEND
 
 public:
     // member functions
     // NOLINTBEGIN
+#if !defined(LL_PLAT_A)
     MCNAPI ::Bedrock::PlatformBootstrap::CreateDirectoryResult
     _rawCreateDirectory_std(char const* path, char* errorBuffer, uint64 errorBufferSize);
+#endif
 
     MCNAPI ::Bedrock::PlatformBootstrap::LoadResult _rawLoadFile_cstdio(
         char*              buffer,
@@ -161,6 +170,18 @@ public:
         char const*                                  errorFormat,
         ...
     );
+
+#if defined(LL_PLAT_A)
+    MCNAPI static ::Bedrock::PlatformBootstrap& getSharedInstance();
+#endif
+    // NOLINTEND
+
+public:
+    // destructor thunk
+    // NOLINTBEGIN
+#if defined(LL_PLAT_A)
+    MCNAPI void $destructor();
+#endif
     // NOLINTEND
 };
 

@@ -8,14 +8,16 @@
 // auto generated forward declare list
 // clang-format off
 class BlockComponentStorage;
+#if !defined(LL_PLAT_S)
 namespace cereal { struct ReflectionCtx; }
+#endif
 // clang-format on
 
 class BlockEntityFallOnConfigurationComponentDescription : public ::BlockComponentDescription {
 public:
     // member variables
     // NOLINTBEGIN
-    ::ll::TypedStorage<4, 4, float> mMinimumFallDistance;
+    float mMinimumFallDistance;
     // NOLINTEND
 
 public:
@@ -24,12 +26,14 @@ public:
     virtual ::std::string const& getName() const /*override*/;
 
     virtual void initializeComponent(::BlockComponentStorage& blockComponentStorage) const /*override*/;
+
+    virtual ~BlockEntityFallOnConfigurationComponentDescription() /*override*/ = default;
     // NOLINTEND
 
 public:
     // static functions
     // NOLINTBEGIN
-#ifdef LL_PLAT_C
+#if !defined(LL_PLAT_S)
     MCNAPI static void bindType(::cereal::ReflectionCtx& ctx);
 #endif
     // NOLINTEND
@@ -46,8 +50,6 @@ public:
     MCNAPI ::std::string const& $getName() const;
 
     MCNAPI void $initializeComponent(::BlockComponentStorage& blockComponentStorage) const;
-
-
     // NOLINTEND
 
 public:

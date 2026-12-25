@@ -23,37 +23,60 @@ public:
     public:
         // member variables
         // NOLINTBEGIN
-        ::ll::TypedStorage<8, 8, ::Block const*> mBlock;
-        ::ll::TypedStorage<4, 12, ::BlockPos>    mBlockPos;
+        ::Block const* mBlock;
+        ::BlockPos     mBlockPos;
+        // NOLINTEND
+
+    public:
+        // special member functions without symbols
+        // NOLINTBEGIN
+        BlockAndBlockPos() = default;
+
+        BlockAndBlockPos(::Block const&, ::BlockPos const&);
         // NOLINTEND
     };
 
 public:
     // member variables
     // NOLINTBEGIN
-    ::ll::TypedStorage<8, 24, ::std::vector<::AABB>>                              mShapes;
-    ::ll::TypedStorage<8, 24, ::std::vector<::CollisionShapes::BlockAndBlockPos>> mBlocks;
-    ::ll::TypedStorage<1, 1, bool>                                                mNearUnloadedChunk;
+    ::std::vector<::AABB>                              mShapes;
+    ::std::vector<::CollisionShapes::BlockAndBlockPos> mBlocks;
+    bool                                               mNearUnloadedChunk;
     // NOLINTEND
-
-public:
-    // prevent constructor by default
-    CollisionShapes& operator=(CollisionShapes const&);
-    CollisionShapes();
 
 public:
     // member functions
     // NOLINTBEGIN
     MCNAPI CollisionShapes(::CollisionShapes const&);
 
+#if defined(LL_PLAT_A)
+    MCNAPI void addCollisionShape(::AABB const& aabb);
+
+    MCNAPI void addCollisionShape(::AABB const& aabb, ::Block const& block, ::BlockPos const& blockPos);
+#endif
+
     MCNAPI ::std::pair<::BlockPos, ::Block const*> getBlockPosCurrentlyStandingOn(::AABB box) const;
 
+#if !defined(LL_PLAT_A)
     MCNAPI ::CollisionShapes& operator=(::CollisionShapes&&);
+#endif
+
+#if defined(LL_PLAT_A)
+    MCNAPI void reserve(uint64 size);
+
+    MCNAPI uint64 size() const;
+#endif
+    // NOLINTEND
+
+public:
+    // prevent constructor by default
+    // NOLINTBEGIN
+    CollisionShapes& operator=(CollisionShapes const&);
     // NOLINTEND
 
 public:
     // constructor thunks
     // NOLINTBEGIN
-    MCNAPI void* $ctor(::CollisionShapes const&);
+    MCNAPI void* $constructor(::CollisionShapes const&);
     // NOLINTEND
 };

@@ -4,54 +4,80 @@
 
 // auto generated forward declare list
 // clang-format off
+#if defined(LL_PLAT_C)
 class AtomicClientEntityDefinitionDescriptor;
+#endif
 // clang-format on
 
 class AtomicClientEntityDefinition {
 public:
     // member variables
     // NOLINTBEGIN
-    ::ll::UntypedStorage<8, 136> mUnk4263e1;
-    ::ll::UntypedStorage<8, 48>  mUnk9cdcdb;
-    ::ll::UntypedStorage<8, 32>  mUnk5fd314;
-    ::ll::UntypedStorage<8, 200> mUnk549a20;
+    ::ll::UntypedStorage<8, LL_PLATVAL_CA(136, 96)>  mUnka35ad0;
+    ::ll::UntypedStorage<8, 48>                      mUnk2639f6;
+    ::ll::UntypedStorage<8, LL_PLATVAL_CA(32, 24)>   mUnk66ebd1;
+    ::ll::UntypedStorage<8, LL_PLATVAL_CA(200, 248)> mUnkedc3cf;
     // NOLINTEND
-
-public:
-    // prevent constructor by default
-    AtomicClientEntityDefinition& operator=(AtomicClientEntityDefinition const&);
-    AtomicClientEntityDefinition(AtomicClientEntityDefinition const&);
-    AtomicClientEntityDefinition();
 
 public:
     // member functions
     // NOLINTBEGIN
-#ifdef LL_PLAT_C
-    MCNAPI explicit AtomicClientEntityDefinition(::std::string const& identifier);
-
+#if defined(LL_PLAT_C)
     MCNAPI AtomicClientEntityDefinition(::AtomicClientEntityDefinition&& other);
 
-    MCNAPI void parse(::std::string const& identifier, ::AtomicClientEntityDefinitionDescriptor descriptor);
+    MCNAPI explicit AtomicClientEntityDefinition(::std::string const& identifier);
+#endif
 
+#if !defined(LL_PLAT_S)
     MCNAPI ~AtomicClientEntityDefinition();
 #endif
+
+#if defined(LL_PLAT_C)
+    MCNAPI void parse(::std::string const& identifier, ::AtomicClientEntityDefinitionDescriptor descriptor);
+#endif
+    // NOLINTEND
+
+public:
+    // special member functions without symbols
+    // NOLINTBEGIN
+    AtomicClientEntityDefinition(::AtomicClientEntityDefinition const&) = default;
+
+#if !defined(LL_PLAT_C)
+    AtomicClientEntityDefinition(::AtomicClientEntityDefinition&& other) = default;
+
+    explicit AtomicClientEntityDefinition(::std::string const& identifier);
+#endif
+
+#if defined(LL_PLAT_S)
+    ~AtomicClientEntityDefinition() = default;
+#endif
+
+    ::AtomicClientEntityDefinition& operator=(::AtomicClientEntityDefinition const&) = default;
+
+    ::AtomicClientEntityDefinition& operator=(::AtomicClientEntityDefinition&&) = default;
+    // NOLINTEND
+
+public:
+    // prevent constructor by default
+    // NOLINTBEGIN
+    AtomicClientEntityDefinition();
     // NOLINTEND
 
 public:
     // constructor thunks
     // NOLINTBEGIN
-#ifdef LL_PLAT_C
-    MCNAPI void* $ctor(::std::string const& identifier);
+#if defined(LL_PLAT_C)
+    MCNAPI void* $constructor(::AtomicClientEntityDefinition&& other);
 
-    MCNAPI void* $ctor(::AtomicClientEntityDefinition&& other);
+    MCNAPI void* $constructor(::std::string const& identifier);
 #endif
     // NOLINTEND
 
 public:
     // destructor thunk
     // NOLINTBEGIN
-#ifdef LL_PLAT_C
-    MCNAPI void $dtor();
+#if !defined(LL_PLAT_S)
+    MCNAPI void $destructor();
 #endif
     // NOLINTEND
 };

@@ -12,33 +12,56 @@ class ChemistryTableBlockActor;
 class ContainerScreenContext;
 class ItemStack;
 class ItemStackRequestAction;
+class ItemStackRequestActionHandler;
 // clang-format on
 
 class ScreenHandlerLabTable : public ::ScreenHandlerBase {
 public:
     // member variables
     // NOLINTBEGIN
-    ::ll::TypedStorage<8, 8, ::ContainerScreenContext const&> mScreenContext;
-    ::ll::TypedStorage<8, 8, ::ChemistryTableBlockActor*>     mChemistryTableBlockActor;
-    ::ll::TypedStorage<8, 24, ::std::vector<::ItemStack>>     mConsumedInput;
+    ::ContainerScreenContext const& mScreenContext;
+    ::ChemistryTableBlockActor*     mChemistryTableBlockActor;
+    ::std::vector<::ItemStack>      mConsumedInput;
     // NOLINTEND
-
-public:
-    // prevent constructor by default
-    ScreenHandlerLabTable& operator=(ScreenHandlerLabTable const&);
-    ScreenHandlerLabTable(ScreenHandlerLabTable const&);
-    ScreenHandlerLabTable();
 
 public:
     // virtual functions
     // NOLINTBEGIN
-    virtual ~ScreenHandlerLabTable() /*override*/ = default;
+    virtual ~ScreenHandlerLabTable() /*override*/;
 
     virtual ::ItemStackNetResult handleAction(::ItemStackRequestAction const& requestAction) /*override*/;
 
     virtual ::ItemStackNetResult endRequest() /*override*/;
 
+#if !defined(LL_PLAT_A)
+    virtual void postRequest(bool wasSuccess) /*override*/;
+#endif
+
+#if defined(LL_PLAT_A)
     virtual void postRequest(bool const wasSuccess) /*override*/;
+#endif
+    // NOLINTEND
+
+public:
+    // special member functions without symbols
+    // NOLINTBEGIN
+    ScreenHandlerLabTable(::ContainerScreenContext const&, ::ItemStackRequestActionHandler&);
+    // NOLINTEND
+
+public:
+    // prevent constructor by default
+    // NOLINTBEGIN
+    ScreenHandlerLabTable& operator=(ScreenHandlerLabTable const&);
+    ScreenHandlerLabTable();
+    ScreenHandlerLabTable(ScreenHandlerLabTable const&);
+    // NOLINTEND
+
+public:
+    // destructor thunk
+    // NOLINTBEGIN
+#if defined(LL_PLAT_A)
+    MCNAPI void $destructor();
+#endif
     // NOLINTEND
 
 public:
@@ -48,9 +71,13 @@ public:
 
     MCNAPI ::ItemStackNetResult $endRequest();
 
+#if !defined(LL_PLAT_A)
+    MCNAPI void $postRequest(bool wasSuccess);
+#endif
+
+#if defined(LL_PLAT_A)
     MCNAPI void $postRequest(bool const wasSuccess);
-
-
+#endif
     // NOLINTEND
 
 public:

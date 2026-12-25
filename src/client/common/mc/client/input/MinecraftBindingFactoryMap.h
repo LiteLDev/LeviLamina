@@ -44,6 +44,8 @@ public:
         virtual void removeCustomAreaBinding(::std::string const&) /*override*/;
 
         virtual ::std::vector<uint> getCustomAreaBindingNames() const /*override*/;
+
+        virtual ~NullBindingFactory() /*override*/ = default;
         // NOLINTEND
 
     public:
@@ -69,24 +71,62 @@ public:
 
         MCNAPI ::std::vector<uint> $getCustomAreaBindingNames() const;
         // NOLINTEND
+
+    public:
+        // vftables
+        // NOLINTBEGIN
+#if defined(LL_PLAT_A)
+        MCNAPI static void** $vftable();
+#endif
+        // NOLINTEND
     };
 
 public:
     // member variables
     // NOLINTBEGIN
-    ::ll::TypedStorage<8, 24, ::Bedrock::NotNullNonOwnerPtr<::ControllerIDtoClientMap const>> mCIDToClientMap;
-    ::ll::TypedStorage<8, 8, ::MinecraftBindingFactoryMap::NullBindingFactory const>          mNullBindingFactory;
+    ::Bedrock::NotNullNonOwnerPtr<::ControllerIDtoClientMap const> mCIDToClientMap;
+    ::MinecraftBindingFactoryMap::NullBindingFactory const         mNullBindingFactory;
     // NOLINTEND
 
 public:
     // virtual functions
     // NOLINTBEGIN
     virtual ::BindingFactory const& getBindingFactory(int controllerId) const /*override*/;
+
+    virtual ~MinecraftBindingFactoryMap() /*override*/ = default;
+    // NOLINTEND
+
+public:
+    // special member functions without symbols
+    // NOLINTBEGIN
+    explicit MinecraftBindingFactoryMap(::Bedrock::NotNullNonOwnerPtr<::ControllerIDtoClientMap const> const&);
+    // NOLINTEND
+
+public:
+    // prevent constructor by default
+    // NOLINTBEGIN
+    MinecraftBindingFactoryMap();
+    // NOLINTEND
+
+public:
+    // destructor thunk
+    // NOLINTBEGIN
+#if defined(LL_PLAT_A)
+    MCNAPI void $destructor();
+#endif
     // NOLINTEND
 
 public:
     // virtual function thunks
     // NOLINTBEGIN
     MCNAPI ::BindingFactory const& $getBindingFactory(int controllerId) const;
+    // NOLINTEND
+
+public:
+    // vftables
+    // NOLINTBEGIN
+#if defined(LL_PLAT_A)
+    MCNAPI static void** $vftable();
+#endif
     // NOLINTEND
 };

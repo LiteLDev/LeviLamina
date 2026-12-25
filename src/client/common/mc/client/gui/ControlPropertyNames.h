@@ -8,8 +8,8 @@ struct ControlPropertyNames {
 public:
     // member variables
     // NOLINTBEGIN
-    ::ll::TypedStorage<8, 24, ::std::vector<::std::string> const> controlTextures;
-    ::ll::TypedStorage<8, 24, ::std::vector<::std::string> const> controlProperties;
+    ::std::vector<::std::string> const controlTextures;
+    ::std::vector<::std::string> const controlProperties;
     // NOLINTEND
 };
 

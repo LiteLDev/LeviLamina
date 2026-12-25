@@ -3,7 +3,9 @@
 #include "mc/_HeaderOutputPredefine.h"
 
 // auto generated inclusion list
-#include "mc/external/webrtc/ArrayView.h"
+#if defined(LL_PLAT_A)
+#include "mc/external/webrtc/RTPExtensionType.h"
+#endif
 #include "mc/external/webrtc/RtpRtcpInterface.h"
 
 // auto generated forward declare list
@@ -14,6 +16,7 @@ namespace webrtc { class RtpPacketSender; }
 namespace webrtc { class RtpPacketToSend; }
 namespace webrtc { struct RtpExtensionSize; }
 namespace webrtc { struct RtpState; }
+namespace webrtc { template <typename T0, ::std::ptrdiff_t T1> class ArrayView; }
 // clang-format on
 
 namespace webrtc {
@@ -22,42 +25,45 @@ class RTPSender {
 public:
     // member variables
     // NOLINTBEGIN
-    ::ll::UntypedStorage<8, 8>  mUnkb8c322;
-    ::ll::UntypedStorage<8, 8>  mUnk82998e;
-    ::ll::UntypedStorage<1, 1>  mUnk3529d4;
-    ::ll::UntypedStorage<4, 4>  mUnk81b43f;
-    ::ll::UntypedStorage<4, 8>  mUnkf173b1;
-    ::ll::UntypedStorage<4, 8>  mUnk4ef568;
-    ::ll::UntypedStorage<8, 8>  mUnkab67c9;
-    ::ll::UntypedStorage<8, 8>  mUnk10a5d8;
-    ::ll::UntypedStorage<8, 40> mUnkd12327;
-    ::ll::UntypedStorage<1, 1>  mUnkf05150;
-    ::ll::UntypedStorage<8, 8>  mUnke60a01;
-    ::ll::UntypedStorage<1, 23> mUnkbb36b0;
-    ::ll::UntypedStorage<8, 8>  mUnk1283be;
-    ::ll::UntypedStorage<8, 8>  mUnk5fcfe2;
-    ::ll::UntypedStorage<4, 4>  mUnk6d952f;
-    ::ll::UntypedStorage<8, 32> mUnkf7da01;
-    ::ll::UntypedStorage<8, 32> mUnkf82aa9;
-    ::ll::UntypedStorage<1, 1>  mUnk84766b;
-    ::ll::UntypedStorage<1, 1>  mUnk4e9458;
-    ::ll::UntypedStorage<1, 1>  mUnk749893;
-    ::ll::UntypedStorage<8, 8>  mUnk898527;
-    ::ll::UntypedStorage<4, 4>  mUnka63a43;
-    ::ll::UntypedStorage<8, 16> mUnk4ba1f1;
-    ::ll::UntypedStorage<1, 1>  mUnk101f40;
-    ::ll::UntypedStorage<8, 8>  mUnk701427;
+    ::ll::UntypedStorage<8, 8>                     mUnked587e;
+    ::ll::UntypedStorage<8, 8>                     mUnka04fed;
+    ::ll::UntypedStorage<1, 1>                     mUnk3529d4;
+    ::ll::UntypedStorage<4, 4>                     mUnk73c2f5;
+    ::ll::UntypedStorage<4, 8>                     mUnk61736d;
+    ::ll::UntypedStorage<4, 8>                     mUnka870d3;
+    ::ll::UntypedStorage<8, 8>                     mUnk100f4c;
+    ::ll::UntypedStorage<8, 8>                     mUnke1baeb;
+    ::ll::UntypedStorage<LL_PLATVAL_CA(8, 4), 40>  mUnk62b094;
+    ::ll::UntypedStorage<1, 1>                     mUnkf05150;
+    ::ll::UntypedStorage<8, 8>                     mUnke60a01;
+    ::ll::UntypedStorage<1, 23>                    mUnk17b4d0;
+    ::ll::UntypedStorage<8, 8>                     mUnk1283be;
+    ::ll::UntypedStorage<8, 8>                     mUnk5fcfe2;
+    ::ll::UntypedStorage<4, 4>                     mUnkdd1add;
+    ::ll::UntypedStorage<8, LL_PLATVAL_CA(32, 24)> mUnk400ecb;
+    ::ll::UntypedStorage<8, LL_PLATVAL_CA(32, 24)> mUnk19f66e;
+    ::ll::UntypedStorage<1, 1>                     mUnk84766b;
+    ::ll::UntypedStorage<1, 1>                     mUnk4e9458;
+    ::ll::UntypedStorage<1, 1>                     mUnk749893;
+    ::ll::UntypedStorage<8, 8>                     mUnk898527;
+    ::ll::UntypedStorage<4, 4>                     mUnk1121f5;
+    ::ll::UntypedStorage<8, LL_PLATVAL_CA(16, 24)> mUnk752346;
+    ::ll::UntypedStorage<1, 1>                     mUnk101f40;
+    ::ll::UntypedStorage<8, 8>                     mUnk3b7fc7;
     // NOLINTEND
-
-public:
-    // prevent constructor by default
-    RTPSender& operator=(RTPSender const&);
-    RTPSender(RTPSender const&);
-    RTPSender();
 
 public:
     // member functions
     // NOLINTBEGIN
+    MCNAPI RTPSender(
+        ::webrtc::Environment const&                     env,
+        ::webrtc::RtpRtcpInterface::Configuration const& config,
+        ::webrtc::RtpPacketHistory*                      packet_history,
+        ::webrtc::RtpPacketSender*                       packet_sender
+    );
+
+    MCNAPI ~RTPSender();
+
     MCNAPI ::std::unique_ptr<::webrtc::RtpPacketToSend> AllocatePacket(::webrtc::ArrayView<uint const> csrcs);
 
     MCNAPI ::std::unique_ptr<::webrtc::RtpPacketToSend> BuildRtxPacket(::webrtc::RtpPacketToSend const& packet);
@@ -79,6 +85,10 @@ public:
 
     MCNAPI bool IsAudioConfigured() const;
 
+#if defined(LL_PLAT_A)
+    MCNAPI bool IsRtpHeaderExtensionRegistered(::webrtc::RTPExtensionType type) const;
+#endif
+
     MCNAPI uint64 MaxRtpPacketSize() const;
 
     MCNAPI void OnReceivedAckOnRtxSsrc(int64);
@@ -86,13 +96,6 @@ public:
     MCNAPI void OnReceivedAckOnSsrc(int64);
 
     MCNAPI void OnReceivedNack(::std::vector<ushort> const& nack_sequence_numbers, int64 avg_rtt);
-
-    MCNAPI RTPSender(
-        ::webrtc::Environment const&                     env,
-        ::webrtc::RtpRtcpInterface::Configuration const& config,
-        ::webrtc::RtpPacketHistory*                      packet_history,
-        ::webrtc::RtpPacketSender*                       packet_sender
-    );
 
     MCNAPI int ReSendPacket(ushort packet_id);
 
@@ -129,20 +132,40 @@ public:
     MCNAPI uint TimestampOffset() const;
 
     MCNAPI void UpdateHeaderSizes();
+    // NOLINTEND
 
-    MCNAPI ~RTPSender();
+public:
+    // special member functions without symbols
+    // NOLINTBEGIN
+    RTPSender(::webrtc::RTPSender const&) = default;
+
+    ::webrtc::RTPSender& operator=(::webrtc::RTPSender const&) = default;
+    // NOLINTEND
+
+public:
+    // prevent constructor by default
+    // NOLINTBEGIN
+    RTPSender();
     // NOLINTEND
 
 public:
     // static functions
     // NOLINTBEGIN
+#if defined(LL_PLAT_A)
+    MCNAPI static ::webrtc::ArrayView<::webrtc::RtpExtensionSize const> AudioExtensionSizes();
+#endif
+
     MCNAPI static ::webrtc::ArrayView<::webrtc::RtpExtensionSize const> FecExtensionSizes();
+
+#if defined(LL_PLAT_A)
+    MCNAPI static ::webrtc::ArrayView<::webrtc::RtpExtensionSize const> VideoExtensionSizes();
+#endif
     // NOLINTEND
 
 public:
     // constructor thunks
     // NOLINTBEGIN
-    MCNAPI void* $ctor(
+    MCNAPI void* $constructor(
         ::webrtc::Environment const&                     env,
         ::webrtc::RtpRtcpInterface::Configuration const& config,
         ::webrtc::RtpPacketHistory*                      packet_history,
@@ -153,7 +176,7 @@ public:
 public:
     // destructor thunk
     // NOLINTBEGIN
-    MCNAPI void $dtor();
+    MCNAPI void $destructor();
     // NOLINTEND
 };
 

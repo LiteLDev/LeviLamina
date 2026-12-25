@@ -19,33 +19,39 @@ struct PanicGoalDefinition : public ::SharedTypes::v1_26_10::Brain::BaseGenericG
 public:
     // member variables
     // NOLINTBEGIN
-    ::ll::TypedStorage<8, 24, ::std::vector<::SharedTypes::Legacy::ActorDamageCause>> mPanicCauses;
-    ::ll::TypedStorage<
-        8,
-        48,
-        ::SharedTypes::v1_21_130::Brain::MemoryIdentifierDefinition<::SharedTypes::Legacy::ActorDamageCause>>
+    ::std::vector<::SharedTypes::Legacy::ActorDamageCause> mPanicCauses;
+    ::SharedTypes::v1_21_130::Brain::MemoryIdentifierDefinition<::SharedTypes::Legacy::ActorDamageCause>
         mHurtByCauseMemory;
-    ::ll::TypedStorage<
-        8,
-        56,
-        ::std::optional<::SharedTypes::v1_21_130::Brain::MemoryIdentifierDefinition<::SharedTypes::Brain::EntityRef>>>
+    ::std::optional<::SharedTypes::v1_21_130::Brain::MemoryIdentifierDefinition<::SharedTypes::Brain::EntityRef>>
         mHurtByEntityMemory;
     // NOLINTEND
-
-public:
-    // prevent constructor by default
-    PanicGoalDefinition& operator=(PanicGoalDefinition const&);
-    PanicGoalDefinition();
 
 public:
     // member functions
     // NOLINTBEGIN
     MCNAPI PanicGoalDefinition(::SharedTypes::v1_26_30::Brain::MemoryGoals::PanicGoalDefinition const&);
 
+    MCNAPI PanicGoalDefinition(::SharedTypes::v1_26_30::Brain::MemoryGoals::PanicGoalDefinition&&);
+
+#if !defined(LL_PLAT_A)
+    MCNAPI ~PanicGoalDefinition();
+#endif
+
     MCNAPI ::SharedTypes::v1_26_30::Brain::MemoryGoals::PanicGoalDefinition&
     operator=(::SharedTypes::v1_26_30::Brain::MemoryGoals::PanicGoalDefinition&&);
 
-    MCNAPI ~PanicGoalDefinition();
+#if defined(LL_PLAT_A)
+    MCNAPI ::SharedTypes::v1_26_30::Brain::MemoryGoals::PanicGoalDefinition&
+    operator=(::SharedTypes::v1_26_30::Brain::MemoryGoals::PanicGoalDefinition const&);
+#endif
+    // NOLINTEND
+
+public:
+    // prevent constructor by default
+    // NOLINTBEGIN
+#if !defined(LL_PLAT_A)
+    PanicGoalDefinition& operator=(PanicGoalDefinition const&);
+#endif
     // NOLINTEND
 
 public:
@@ -57,19 +63,25 @@ public:
 public:
     // static variables
     // NOLINTBEGIN
-    MCNAPI static ::std::string_view const& NAME();
+#if !defined(LL_PLAT_A)
+    MCAPI static ::std::string_view const& NAME();
+#endif
     // NOLINTEND
 
 public:
     // constructor thunks
     // NOLINTBEGIN
-    MCNAPI void* $ctor(::SharedTypes::v1_26_30::Brain::MemoryGoals::PanicGoalDefinition const&);
+    MCNAPI void* $constructor(::SharedTypes::v1_26_30::Brain::MemoryGoals::PanicGoalDefinition const&);
+
+    MCNAPI void* $constructor(::SharedTypes::v1_26_30::Brain::MemoryGoals::PanicGoalDefinition&&);
     // NOLINTEND
 
 public:
     // destructor thunk
     // NOLINTBEGIN
-    MCNAPI void $dtor();
+#if !defined(LL_PLAT_A)
+    MCNAPI void $destructor();
+#endif
     // NOLINTEND
 };
 

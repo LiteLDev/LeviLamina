@@ -25,27 +25,26 @@ public:
     // clang-format on
 
     // GenericModuleBindingFactory inner types define
+    using CreatorFn = ::std::function<::std::optional<::Scripting::ModuleBinding>(
+        ::Scripting::ModuleBindingBuilder&,
+        ::std::optional<::Scripting::ContextConfig> const&
+    )>;
+
     struct ModuleData {
     public:
         // member variables
         // NOLINTBEGIN
-        ::ll::UntypedStorage<8, 32> mUnk679200;
-        ::ll::UntypedStorage<8, 40> mUnk8aa486;
-        ::ll::UntypedStorage<8, 64> mUnk339eb2;
-        ::ll::UntypedStorage<8, 24> mUnk734249;
-        ::ll::UntypedStorage<1, 1>  mUnk6b9ccf;
+        ::ll::UntypedStorage<8, LL_PLATVAL_CA(32, 24)>                    mUnk8ac036;
+        ::ll::UntypedStorage<8, LL_PLATVAL_CA(40, 32)>                    mUnk1ea136;
+        ::ll::UntypedStorage<LL_PLATVAL_CA(8, 16), LL_PLATVAL_CA(64, 48)> mUnkc73082;
+        ::ll::UntypedStorage<8, 24>                                       mUnk634f77;
+        ::ll::UntypedStorage<1, 1>                                        mUnk6b9ccf;
         // NOLINTEND
-
-    public:
-        // prevent constructor by default
-        ModuleData& operator=(ModuleData const&);
-        ModuleData();
 
     public:
         // member functions
         // NOLINTBEGIN
-        MCNAPI ModuleData(::Scripting::GenericModuleBindingFactory::ModuleData const&);
-
+#if !defined(LL_PLAT_A)
         MCNAPI ModuleData(
             ::std::string                                  _alias,
             ::Scripting::Version&&                         _version,
@@ -57,15 +56,19 @@ public:
             bool                                           _importRestricted
         );
 
+        MCNAPI ModuleData(::Scripting::GenericModuleBindingFactory::ModuleData const&);
+
         MCNAPI ~ModuleData();
+#endif
         // NOLINTEND
 
     public:
-        // constructor thunks
+        // special member functions without symbols
         // NOLINTBEGIN
-        MCNAPI void* $ctor(::Scripting::GenericModuleBindingFactory::ModuleData const&);
+        ModuleData() = default;
 
-        MCNAPI void* $ctor(
+#if defined(LL_PLAT_A)
+        ModuleData(
             ::std::string                                  _alias,
             ::Scripting::Version&&                         _version,
             ::std::function<::std::optional<::Scripting::ModuleBinding>(
@@ -75,28 +78,54 @@ public:
             ::std::vector<::Scripting::ModuleDependency>&& _dependencies,
             bool                                           _importRestricted
         );
+
+        ModuleData(::Scripting::GenericModuleBindingFactory::ModuleData const&) = default;
+#endif
+
+        ModuleData(::Scripting::GenericModuleBindingFactory::ModuleData&&) = default;
+        // NOLINTEND
+
+    public:
+        // prevent constructor by default
+        // NOLINTBEGIN
+        ModuleData& operator=(ModuleData const&);
+        // NOLINTEND
+
+    public:
+        // constructor thunks
+        // NOLINTBEGIN
+#if !defined(LL_PLAT_A)
+        MCNAPI void* $constructor(
+            ::std::string                                  _alias,
+            ::Scripting::Version&&                         _version,
+            ::std::function<::std::optional<::Scripting::ModuleBinding>(
+                ::Scripting::ModuleBindingBuilder&,
+                ::std::optional<::Scripting::ContextConfig> const&
+            )>&&                                           _moduleCreatorFn,
+            ::std::vector<::Scripting::ModuleDependency>&& _dependencies,
+            bool                                           _importRestricted
+        );
+
+        MCNAPI void* $constructor(::Scripting::GenericModuleBindingFactory::ModuleData const&);
+#endif
         // NOLINTEND
 
     public:
         // destructor thunk
         // NOLINTBEGIN
-        MCNAPI void $dtor();
+#if !defined(LL_PLAT_A)
+        MCNAPI void $destructor();
+#endif
         // NOLINTEND
     };
 
 public:
     // member variables
     // NOLINTBEGIN
-    ::ll::UntypedStorage<8, 32> mUnkb046b8;
-    ::ll::UntypedStorage<8, 16> mUnk13b033;
-    ::ll::UntypedStorage<8, 24> mUnk89d8eb;
+    ::ll::UntypedStorage<8, LL_PLATVAL_CA(32, 24)> mUnkd1ab52;
+    ::ll::UntypedStorage<8, 16>                    mUnk518178;
+    ::ll::UntypedStorage<8, 24>                    mUnk4394f5;
     // NOLINTEND
-
-public:
-    // prevent constructor by default
-    GenericModuleBindingFactory& operator=(GenericModuleBindingFactory const&);
-    GenericModuleBindingFactory(GenericModuleBindingFactory const&);
-    GenericModuleBindingFactory();
 
 public:
     // virtual functions
@@ -124,20 +153,13 @@ public:
 public:
     // member functions
     // NOLINTBEGIN
+#if defined(LL_PLAT_A)
+    MCNAPI GenericModuleBindingFactory(::std::string moduleName, ::mce::UUID moduleUUID);
+#endif
+
     MCNAPI void _addRuntimeDependency(
         ::std::vector<::Scripting::ModuleDependency>& dependencies,
         ::Scripting::Version                          runtimeVersion
-    );
-
-    MCNAPI void addVersionedModuleBinding(
-        ::Scripting::Version                         version,
-        ::std::function<::std::optional<::Scripting::ModuleBinding>(
-            ::Scripting::ModuleBindingBuilder&,
-            ::std::optional<::Scripting::ContextConfig> const&
-        )>                                           moduleCreatorFn,
-        ::Scripting::Version                         runtimeVersion,
-        ::std::vector<::Scripting::ModuleDependency> dependencies,
-        bool                                         importRestricted
     );
 
     MCNAPI void addVersionedModuleBinding(
@@ -151,12 +173,47 @@ public:
         ::std::vector<::Scripting::ModuleDependency> dependencies,
         bool                                         importRestricted
     );
+
+    MCNAPI void addVersionedModuleBinding(
+        ::Scripting::Version                         version,
+        ::std::function<::std::optional<::Scripting::ModuleBinding>(
+            ::Scripting::ModuleBindingBuilder&,
+            ::std::optional<::Scripting::ContextConfig> const&
+        )>                                           moduleCreatorFn,
+        ::Scripting::Version                         runtimeVersion,
+        ::std::vector<::Scripting::ModuleDependency> dependencies,
+        bool                                         importRestricted
+    );
+    // NOLINTEND
+
+public:
+    // special member functions without symbols
+    // NOLINTBEGIN
+#if !defined(LL_PLAT_A)
+    GenericModuleBindingFactory(::std::string moduleName, ::mce::UUID moduleUUID);
+#endif
+    // NOLINTEND
+
+public:
+    // prevent constructor by default
+    // NOLINTBEGIN
+    GenericModuleBindingFactory& operator=(GenericModuleBindingFactory const&);
+    GenericModuleBindingFactory();
+    GenericModuleBindingFactory(GenericModuleBindingFactory const&);
+    // NOLINTEND
+
+public:
+    // constructor thunks
+    // NOLINTBEGIN
+#if defined(LL_PLAT_A)
+    MCNAPI void* $constructor(::std::string moduleName, ::mce::UUID moduleUUID);
+#endif
     // NOLINTEND
 
 public:
     // destructor thunk
     // NOLINTBEGIN
-    MCNAPI void $dtor();
+    MCNAPI void $destructor();
     // NOLINTEND
 
 public:
@@ -177,8 +234,6 @@ public:
         ::std::optional<::Scripting::ContextConfig> const& config,
         bool                                               requireDynamicImport
     );
-
-
     // NOLINTEND
 
 public:

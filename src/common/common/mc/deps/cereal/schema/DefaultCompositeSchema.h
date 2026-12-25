@@ -19,16 +19,30 @@ class DefaultCompositeSchema : public ::cereal::internal::BasicSchema {
 public:
     // member functions
     // NOLINTBEGIN
+    MCNAPI ::cereal::internal::VariantPriorityLevel
+    findMinVariantPriorityLevel(::entt::meta_ctx const& ctx, ::entt::meta_type const& type) const;
+
+    MCNAPI bool isGreedyCheck(::entt::meta_ctx const& ctx, ::entt::meta_type const& type) const;
+
+#if defined(LL_PLAT_A)
     MCNAPI void constraintDescriptionIfAny(
         ::cereal::SchemaDescription& description,
         ::cereal::Constraint const*  constraint,
         ::cereal::DescriptionConfig  config
     ) const;
+#endif
+    // NOLINTEND
 
-    MCNAPI ::cereal::internal::VariantPriorityLevel
-    findMinVariantPriorityLevel(::entt::meta_ctx const& ctx, ::entt::meta_type const& type) const;
-
-    MCNAPI bool isGreedyCheck(::entt::meta_ctx const& ctx, ::entt::meta_type const& type) const;
+public:
+    // static functions
+    // NOLINTBEGIN
+#if !defined(LL_PLAT_A)
+    MCNAPI static void constraintDescriptionIfAny(
+        ::cereal::SchemaDescription& description,
+        ::cereal::Constraint const*  constraint,
+        ::cereal::DescriptionConfig  config
+    );
+#endif
     // NOLINTEND
 };
 

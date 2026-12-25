@@ -14,21 +14,35 @@ struct PlayerTellCommandEvent {
 public:
     // member variables
     // NOLINTBEGIN
-    ::ll::TypedStorage<8, 32, ::std::string>                             mSender;
-    ::ll::TypedStorage<8, 24, ::std::vector<::WeakRef<::EntityContext>>> mTargets;
-    ::ll::TypedStorage<8, 32, ::std::string>                             mMessage;
-    ::ll::TypedStorage<8, 40, ::std::optional<::std::string>>            mFilteredMessage;
+    ::std::string                             mSender;
+    ::std::vector<::WeakRef<::EntityContext>> mTargets;
+    ::std::string                             mMessage;
+    ::std::optional<::std::string>            mFilteredMessage;
     // NOLINTEND
 
 public:
     // member functions
     // NOLINTBEGIN
-    MCAPI ~PlayerTellCommandEvent();
+    MCNAPI PlayerTellCommandEvent(::PlayerTellCommandEvent const&);
+
+    LL_PLATVAL_CA(MCAPI, MCNAPI) ~PlayerTellCommandEvent();
+    // NOLINTEND
+
+public:
+    // prevent constructor by default
+    // NOLINTBEGIN
+    PlayerTellCommandEvent& operator=(PlayerTellCommandEvent const&);
+    // NOLINTEND
+
+public:
+    // constructor thunks
+    // NOLINTBEGIN
+    MCNAPI void* $constructor(::PlayerTellCommandEvent const&);
     // NOLINTEND
 
 public:
     // destructor thunk
     // NOLINTBEGIN
-    MCFOLD void $dtor();
+    LL_PLATVAL_CA(MCFOLD, MCNAPI) void $destructor();
     // NOLINTEND
 };

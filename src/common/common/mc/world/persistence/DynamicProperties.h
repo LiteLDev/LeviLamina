@@ -2,15 +2,13 @@
 
 #include "mc/_HeaderOutputPredefine.h"
 
-// auto generated inclusion list
-#include "mc/deps/core/math/Vec3.h"
-
 // auto generated forward declare list
 // clang-format off
 class CompoundTag;
-struct DynamicPropertyDefinition;
+class Vec3;
 namespace Scripting { struct ArgumentOutOfBoundsError; }
 namespace cereal { struct ReflectionCtx; }
+struct DynamicPropertyDefinition;
 // clang-format on
 
 class DynamicProperties {
@@ -21,34 +19,47 @@ public:
     // clang-format on
 
     // DynamicProperties inner types define
+    using PropertyVariant = ::std::variant<double, float, bool, ::std::string, ::Vec3>;
+
     struct PropertyCollection {
     public:
         // member variables
         // NOLINTBEGIN
-        ::ll::TypedStorage<8, 8, uint64> mByteCount;
-        ::ll::TypedStorage<
-            8,
-            64,
-            ::std::unordered_map<::std::string, ::std::variant<double, float, bool, ::std::string, ::Vec3>>>
-            mProperties;
+        uint64                                                                                          mByteCount;
+        ::std::unordered_map<::std::string, ::std::variant<double, float, bool, ::std::string, ::Vec3>> mProperties;
+        // NOLINTEND
+
+    public:
+        // member functions
+        // NOLINTBEGIN
+        MCNAPI ~PropertyCollection();
+        // NOLINTEND
+
+    public:
+        // destructor thunk
+        // NOLINTBEGIN
+        MCNAPI void $destructor();
         // NOLINTEND
     };
-
-    using PropertyVariant = ::std::variant<double, float, bool, ::std::string, ::Vec3>;
 
 public:
     // member variables
     // NOLINTBEGIN
-    ::ll::TypedStorage<8, 64, ::std::unordered_map<::std::string, ::DynamicProperties::PropertyCollection>>
-        mPropertyCollections;
+    ::std::unordered_map<::std::string, ::DynamicProperties::PropertyCollection> mPropertyCollections;
     // NOLINTEND
 
 public:
     // member functions
     // NOLINTBEGIN
+    MCNAPI ~DynamicProperties();
+
     MCNAPI void clearCollection(::std::string const& collectionName);
 
     MCNAPI void deserialize(::CompoundTag const& root, ::cereal::ReflectionCtx const& ctx);
+
+#if defined(LL_PLAT_A)
+    MCNAPI uint64 getCollectionCount() const;
+#endif
 
     MCNAPI ::std::variant<double, float, bool, ::std::string, ::Vec3> const*
     getDynamicProperty(::std::string const& key, ::std::string const& collectionName) const;
@@ -91,5 +102,11 @@ public:
     // static variables
     // NOLINTBEGIN
     MCNAPI static ::std::string const& STORAGE_TAG();
+    // NOLINTEND
+
+public:
+    // destructor thunk
+    // NOLINTBEGIN
+    MCNAPI void $destructor();
     // NOLINTEND
 };

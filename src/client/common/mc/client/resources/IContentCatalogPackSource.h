@@ -17,5 +17,17 @@ public:
     virtual void refreshCatalogItems(::IPackManifestFactory&) = 0;
 
     virtual void setEnabled(bool enabled) = 0;
+
+#if defined(LL_PLAT_A)
+    virtual ~IContentCatalogPackSource() /*override*/ = default;
+#endif
+    // NOLINTEND
+
+public:
+    // vftables
+    // NOLINTBEGIN
+#if defined(LL_PLAT_A)
+    MCNAPI static void** $vftable();
+#endif
     // NOLINTEND
 };

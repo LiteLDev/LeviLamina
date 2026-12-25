@@ -4,27 +4,36 @@
 
 // auto generated inclusion list
 #include "mc/world/level/biome/source/BiomeSourceType.h"
-#include "mc/world/level/block/chunk_volume/VolumeOf.h"
-#include "mc/world/level/newbiome/OperationGraphResult.h"
 
 // auto generated forward declare list
 // clang-format off
 class Biome;
 class BiomeArea;
 class BlockPos;
+#if defined(LL_PLAT_A)
+class BlockPosIterator;
+#endif
 class BoundingBox;
 class ChunkLocalNoiseCache;
 class LevelChunk;
+namespace ChunkVolume { template <typename T0> class VolumeOf; }
 struct BiomeHashType;
 struct BiomeIdType;
 struct GetBiomeOptions;
+template <typename T0> class OperationGraphResult;
 // clang-format on
 
 class BiomeSource {
 public:
     // virtual functions
     // NOLINTBEGIN
+#if !defined(LL_PLAT_A)
     virtual ~BiomeSource() = default;
+#endif
+
+#if defined(LL_PLAT_A)
+    virtual ~BiomeSource();
+#endif
 
     virtual ::ChunkVolume::VolumeOf<::Biome> getBiomeVolumeToFill(
         short                         chunkHeight,
@@ -40,15 +49,16 @@ public:
 
     virtual ::BiomeArea getBiomeArea(::BoundingBox const& area, uint scale) const = 0;
 
-#ifdef LL_PLAT_S
     virtual ::BiomeArea
     getBiomeArea(::BoundingBox const& area, uint scale, ::GetBiomeOptions const& getBiomeOptions) const = 0;
-#else // LL_PLAT_C
-    virtual ::BiomeArea
-    getBiomeArea(::BoundingBox const& area, uint scale, ::GetBiomeOptions const& getBiomeOptionsIn) const = 0;
+
+#if !defined(LL_PLAT_A)
+    virtual bool containsOnly(int xo, int yo, int zo, int r, ::gsl::span<::BiomeIdType const> allowed) const = 0;
 #endif
 
-    virtual bool containsOnly(int xo, int yo, int zo, int r, ::gsl::span<::BiomeIdType const> allowed) const = 0;
+#if defined(LL_PLAT_A)
+    virtual bool containsOnly(int, int, int, int, ::gsl::span<::BiomeIdType const>) const = 0;
+#endif
 
     virtual bool collectBiomesInColumn(int x, int z, int minY, int maxY, ::std::vector<::BiomeIdType>& out) const;
 
@@ -62,29 +72,46 @@ public:
     // NOLINTEND
 
 public:
+    // member functions
+    // NOLINTBEGIN
+#if defined(LL_PLAT_A)
+    MCNAPI ::Biome const* getBiome(::BlockPos const& blockPos) const;
+
+    MCNAPI ::Biome const* getBiome(::GetBiomeOptions const& getBiomeOptions) const;
+#endif
+    // NOLINTEND
+
+public:
+    // static functions
+    // NOLINTBEGIN
+#if defined(LL_PLAT_A)
+    MCNAPI static ::BlockPosIterator getAreaIterator(::BoundingBox const& areaBounds, uint scale);
+#endif
+    // NOLINTEND
+
+public:
+    // destructor thunk
+    // NOLINTBEGIN
+#if defined(LL_PLAT_A)
+    MCNAPI void $destructor();
+#endif
+    // NOLINTEND
+
+public:
     // virtual function thunks
     // NOLINTBEGIN
-#ifdef LL_PLAT_S
-    MCAPI ::ChunkVolume::VolumeOf<::Biome> $getBiomeVolumeToFill(
+    LL_PLATVAL_CA(LL_PLATVAL_SC(MCAPI, MCFOLD), MCNAPI)::ChunkVolume::VolumeOf<::Biome> $getBiomeVolumeToFill(
         short                         chunkHeight,
         ::BlockPos                    chunkMin,
         uint                          levelSeed,
         ::ChunkLocalNoiseCache const* chunkLocalNoiseCache
     ) const;
-#else // LL_PLAT_C
-    MCFOLD ::ChunkVolume::VolumeOf<::Biome> $getBiomeVolumeToFill(
-        short                         chunkHeight,
-        ::BlockPos                    chunkMin,
-        uint                          levelSeed,
-        ::ChunkLocalNoiseCache const* chunkLocalNoiseCache
+
+    LL_PLATVAL_CA(MCFOLD, MCNAPI)::std::optional<::OperationGraphResult<::Biome const*> const> $getBiomeAreaToFill(
+        ::LevelChunk const& levelChunk
     ) const;
-#endif
 
-    MCFOLD ::std::optional<::OperationGraphResult<::Biome const*> const>
-    $getBiomeAreaToFill(::LevelChunk const& levelChunk) const;
-
-    MCFOLD bool $collectBiomesInColumn(int x, int z, int minY, int maxY, ::std::vector<::BiomeIdType>& out) const;
-
-
+    LL_PLATVAL_CA(MCFOLD, MCNAPI)
+    bool $collectBiomesInColumn(int x, int z, int minY, int maxY, ::std::vector<::BiomeIdType>& out) const;
     // NOLINTEND
 };

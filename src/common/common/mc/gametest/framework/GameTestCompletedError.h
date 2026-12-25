@@ -17,14 +17,8 @@ struct GameTestCompletedError : public ::Scripting::BaseError {
 public:
     // member variables
     // NOLINTBEGIN
-    ::ll::UntypedStorage<4, 4> mUnk67b4d9;
+    ::ll::UntypedStorage<4, 4> mUnkb895c5;
     // NOLINTEND
-
-public:
-    // prevent constructor by default
-    GameTestCompletedError& operator=(GameTestCompletedError const&);
-    GameTestCompletedError(GameTestCompletedError const&);
-    GameTestCompletedError();
 
 public:
     // member functions
@@ -37,6 +31,13 @@ public:
     // NOLINTEND
 
 public:
+    // prevent constructor by default
+    // NOLINTBEGIN
+    GameTestCompletedError& operator=(GameTestCompletedError const&);
+    GameTestCompletedError();
+    // NOLINTEND
+
+public:
     // static functions
     // NOLINTBEGIN
     MCNAPI static ::Scripting::ErrorBinding bind();
@@ -45,7 +46,7 @@ public:
 public:
     // constructor thunks
     // NOLINTBEGIN
-    MCNAPI void* $ctor(
+    MCNAPI void* $constructor(
         ::gametest::GameTestCompletedErrorReason type_,
         ::std::string const&                     gameTestName_,
         ::std::string const&                     methodName_

@@ -17,13 +17,19 @@ struct LookAtEntityGoalDefinition : public ::SharedTypes::v1_26_0::LookAtActorBa
 public:
     // member variables
     // NOLINTBEGIN
-    ::ll::TypedStorage<8, 232, ::SharedTypes::v1_21_20::FilterGroupData> mFilters;
+    ::SharedTypes::v1_21_20::FilterGroupData mFilters;
     // NOLINTEND
 
 public:
     // member functions
     // NOLINTBEGIN
+#if !defined(LL_PLAT_A)
     MCNAPI bool operator==(::SharedTypes::v1_26_0::LookAtEntityGoalDefinition const&) const;
+#endif
+
+#if defined(LL_PLAT_A)
+    MCNAPI ~LookAtEntityGoalDefinition();
+#endif
     // NOLINTEND
 
 public:
@@ -35,7 +41,17 @@ public:
 public:
     // static variables
     // NOLINTBEGIN
-    MCNAPI static ::std::string_view const& NAME();
+#if !defined(LL_PLAT_A)
+    MCAPI static ::std::string_view const& NAME();
+#endif
+    // NOLINTEND
+
+public:
+    // destructor thunk
+    // NOLINTBEGIN
+#if defined(LL_PLAT_A)
+    MCNAPI void $destructor();
+#endif
     // NOLINTEND
 };
 

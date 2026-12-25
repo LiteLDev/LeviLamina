@@ -14,21 +14,21 @@ class MinecraftUIRenderContext;
 class UIControl;
 class UICustomRenderer;
 class UIScene;
-struct UIItemRenderInfo;
 namespace ui { struct FlyingItem; }
+struct UIItemRenderInfo;
 // clang-format on
 
 class FlyingItemRenderer : public ::MinecraftUICustomRenderer {
 public:
     // member variables
     // NOLINTBEGIN
-    ::ll::TypedStorage<8, 24, ::std::vector<::ui::FlyingItem>> mFlyingItems;
+    ::std::vector<::ui::FlyingItem> mFlyingItems;
     // NOLINTEND
 
 public:
     // virtual functions
     // NOLINTBEGIN
-    virtual ~FlyingItemRenderer() /*override*/ = default;
+    virtual ~FlyingItemRenderer() /*override*/;
 
     virtual ::std::shared_ptr<::UICustomRenderer> clone() const /*override*/;
 
@@ -41,9 +41,26 @@ public:
     // NOLINTEND
 
 public:
+    // member functions
+    // NOLINTBEGIN
+#if defined(LL_PLAT_A)
+    MCNAPI FlyingItemRenderer();
+#endif
+    // NOLINTEND
+
+public:
+    // special member functions without symbols
+    // NOLINTBEGIN
+#if defined(LL_PLAT_C)
+    FlyingItemRenderer() = default;
+#endif
+    // NOLINTEND
+
+public:
     // static functions
     // NOLINTBEGIN
-    MCAPI static void _renderGuiIcon(
+    LL_PLATVAL_SC(MCNAPI, MCAPI)
+    static void _renderGuiIcon(
         ::MinecraftUIRenderContext& renderContext,
         ::IClientInstance&          client,
         ::ui::FlyingItem&           item,
@@ -59,6 +76,22 @@ public:
         ::BaseActorRenderContext&   entityRenderContext,
         ::UIItemRenderInfo const&   itemRenderInfo
     );
+    // NOLINTEND
+
+public:
+    // constructor thunks
+    // NOLINTBEGIN
+#if defined(LL_PLAT_A)
+    MCNAPI void* $constructor();
+#endif
+    // NOLINTEND
+
+public:
+    // destructor thunk
+    // NOLINTBEGIN
+#if defined(LL_PLAT_A)
+    MCNAPI void $destructor();
+#endif
     // NOLINTEND
 
 public:

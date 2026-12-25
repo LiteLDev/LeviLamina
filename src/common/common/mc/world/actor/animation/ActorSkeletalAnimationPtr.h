@@ -9,6 +9,9 @@
 // clang-format off
 class ActorAnimationGroup;
 class ActorAnimationInfo;
+#if defined(LL_PLAT_A)
+class ActorSkeletalAnimation;
+#endif
 class HashedString;
 // clang-format on
 
@@ -16,12 +19,8 @@ class ActorSkeletalAnimationPtr {
 public:
     // member variables
     // NOLINTBEGIN
-    ::ll::TypedStorage<8, 16, ::std::shared_ptr<::ActorAnimationInfo>> mActorAnimationInfoPtr;
+    ::std::shared_ptr<::ActorAnimationInfo> mActorAnimationInfoPtr;
     // NOLINTEND
-
-public:
-    // prevent constructor by default
-    ActorSkeletalAnimationPtr();
 
 public:
     // member functions
@@ -32,24 +31,56 @@ public:
     );
 
     MCNAPI ~ActorSkeletalAnimationPtr();
+
+#if defined(LL_PLAT_A)
+    MCNAPI ::ActorSkeletalAnimation* get();
+
+    MCNAPI ::ActorSkeletalAnimation const* get() const;
+
+    MCNAPI ::HashedString const& getName() const;
+
+    MCNAPI bool isNull() const;
+
+    MCNAPI ::ActorSkeletalAnimation* operator->();
+
+    MCNAPI ::ActorSkeletalAnimation const* operator->() const;
+#endif
+    // NOLINTEND
+
+public:
+    // special member functions without symbols
+    // NOLINTBEGIN
+    ActorSkeletalAnimationPtr() = default;
+
+    ActorSkeletalAnimationPtr(::ActorSkeletalAnimationPtr const&) = default;
+    // NOLINTEND
+
+public:
+    // prevent constructor by default
+    // NOLINTBEGIN
+    ActorSkeletalAnimationPtr& operator=(ActorSkeletalAnimationPtr const&);
     // NOLINTEND
 
 public:
     // static variables
     // NOLINTBEGIN
+#if !defined(LL_PLAT_A)
     MCNAPI static ::ActorSkeletalAnimationPtr const& NONE();
+#endif
     // NOLINTEND
 
 public:
     // constructor thunks
     // NOLINTBEGIN
-    MCNAPI void*
-    $ctor(::Bedrock::NotNullNonOwnerPtr<::ActorAnimationGroup> const& animationGroup, ::HashedString const& name);
+    MCNAPI void* $constructor(
+        ::Bedrock::NotNullNonOwnerPtr<::ActorAnimationGroup> const& animationGroup,
+        ::HashedString const&                                       name
+    );
     // NOLINTEND
 
 public:
     // destructor thunk
     // NOLINTBEGIN
-    MCNAPI void $dtor();
+    MCNAPI void $destructor();
     // NOLINTEND
 };

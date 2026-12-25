@@ -8,5 +8,5 @@ enum class CoralColor : int {
     Purple = 2,
     Red    = 3,
     Yellow = 4,
-    Count  = 5,
+    _count = 5,
 };

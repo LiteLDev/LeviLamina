@@ -6,8 +6,10 @@
 #include "mc/external/webrtc/BaseChannel.h"
 #include "mc/external/webrtc/MediaType.h"
 #include "mc/external/webrtc/SdpType.h"
+#if !defined(LL_PLAT_A)
 #include "mc/external/webrtc/VideoMediaReceiveChannelInterface.h"
 #include "mc/external/webrtc/VideoMediaSendChannelInterface.h"
+#endif
 
 // auto generated forward declare list
 // clang-format off
@@ -15,6 +17,10 @@ namespace webrtc { class MediaContentDescription; }
 namespace webrtc { class TaskQueueBase; }
 namespace webrtc { class Thread; }
 namespace webrtc { class UniqueRandomIdGenerator; }
+#if defined(LL_PLAT_A)
+namespace webrtc { class VideoMediaReceiveChannelInterface; }
+namespace webrtc { class VideoMediaSendChannelInterface; }
+#endif
 namespace webrtc { class VoiceChannel; }
 namespace webrtc { struct CryptoOptions; }
 // clang-format on
@@ -25,30 +31,36 @@ class VideoChannel : public ::webrtc::BaseChannel {
 public:
     // member variables
     // NOLINTBEGIN
-    ::ll::UntypedStorage<8, 120> mUnkf336ba;
-    ::ll::UntypedStorage<8, 104> mUnk1c577d;
+    ::ll::UntypedStorage<8, LL_PLATVAL_CA(120, 104)> mUnk627a6f;
+    ::ll::UntypedStorage<8, LL_PLATVAL_CA(104, 96)>  mUnk832f15;
     // NOLINTEND
-
-public:
-    // prevent constructor by default
-    VideoChannel& operator=(VideoChannel const&);
-    VideoChannel(VideoChannel const&);
-    VideoChannel();
 
 public:
     // virtual functions
     // NOLINTBEGIN
-    virtual ~VideoChannel() /*override*/ = default;
+    virtual ~VideoChannel() /*override*/;
 
     virtual ::webrtc::VideoChannel* AsVideoChannel() /*override*/;
 
     virtual ::webrtc::VoiceChannel* AsVoiceChannel() /*override*/;
 
+#if !defined(LL_PLAT_A)
     virtual ::webrtc::VideoMediaSendChannelInterface* media_send_channel() /*override*/;
+#endif
+
+#if defined(LL_PLAT_A)
+    virtual void __unk_vfn_3();
+#endif
 
     virtual ::webrtc::VideoMediaSendChannelInterface* video_media_send_channel() /*override*/;
 
+#if !defined(LL_PLAT_A)
     virtual ::webrtc::VideoMediaReceiveChannelInterface* media_receive_channel() /*override*/;
+#endif
+
+#if defined(LL_PLAT_A)
+    virtual void __unk_vfn_5();
+#endif
 
     virtual ::webrtc::VideoMediaReceiveChannelInterface* video_media_receive_channel() /*override*/;
 
@@ -86,9 +98,17 @@ public:
     // NOLINTEND
 
 public:
+    // prevent constructor by default
+    // NOLINTBEGIN
+    VideoChannel& operator=(VideoChannel const&);
+    VideoChannel();
+    VideoChannel(VideoChannel const&);
+    // NOLINTEND
+
+public:
     // constructor thunks
     // NOLINTBEGIN
-    MCNAPI void* $ctor(
+    MCNAPI void* $constructor(
         ::webrtc::TaskQueueBase*                                       worker_thread,
         ::webrtc::Thread*                                              network_thread,
         ::webrtc::TaskQueueBase*                                       signaling_thread,
@@ -99,6 +119,14 @@ public:
         ::webrtc::CryptoOptions                                        crypto_options,
         ::webrtc::UniqueRandomIdGenerator*                             ssrc_generator
     );
+    // NOLINTEND
+
+public:
+    // destructor thunk
+    // NOLINTBEGIN
+#if defined(LL_PLAT_A)
+    MCNAPI void $destructor();
+#endif
     // NOLINTEND
 
 public:
@@ -131,18 +159,22 @@ public:
         ::webrtc::SdpType                        type,
         ::std::string&                           error_desc
     );
-
-
     // NOLINTEND
 
 public:
     // vftables
     // NOLINTBEGIN
+#if !defined(LL_PLAT_A)
     MCNAPI static void** $vftableForChannelInterface();
+#endif
+
+    MCNAPI static void** $vftableForMediaChannelNetworkInterface();
 
     MCNAPI static void** $vftableForRtpPacketSinkInterface();
 
-    MCNAPI static void** $vftableForMediaChannelNetworkInterface();
+#if defined(LL_PLAT_A)
+    MCNAPI static void** $vftable();
+#endif
     // NOLINTEND
 };
 

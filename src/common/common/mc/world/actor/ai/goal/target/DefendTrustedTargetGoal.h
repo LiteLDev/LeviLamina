@@ -3,14 +3,22 @@
 #include "mc/_HeaderOutputPredefine.h"
 
 // auto generated inclusion list
+#include "mc/deps/shared_types/legacy/FilterSubject.h"
 #include "mc/deps/shared_types/legacy/LevelSoundEvent.h"
+#include "mc/legacy/ActorUniqueID.h"
+#include "mc/util/IntRange.h"
 #include "mc/world/actor/ActorDefinitionTrigger.h"
+#include "mc/world/actor/ActorFilterGroup.h"
+#include "mc/world/actor/ai/goal/BaseGoal.h"
+#include "mc/world/actor/ai/goal/MobDescriptor.h"
 #include "mc/world/actor/ai/goal/target/NearestAttackableTargetGoal.h"
+#include "mc/world/actor/ai/goal/target/TargetGoal.h"
+#include "mc/world/filters/FilterGroup.h"
+#include "mc/world/level/Tick.h"
 
 // auto generated forward declare list
 // clang-format off
 class Mob;
-struct ActorUniqueID;
 struct GoalId;
 struct TrustComponent;
 // clang-format on
@@ -19,13 +27,9 @@ class DefendTrustedTargetGoal : public ::NearestAttackableTargetGoal {
 public:
     // member variables
     // NOLINTBEGIN
-    ::ll::TypedStorage<4, 4, ::SharedTypes::Legacy::LevelSoundEvent> mAggroSound;
-    ::ll::TypedStorage<8, 104, ::ActorDefinitionTrigger>             mOnStartEvent;
+    ::SharedTypes::Legacy::LevelSoundEvent mAggroSound;
+    ::ActorDefinitionTrigger               mOnStartEvent;
     // NOLINTEND
-
-public:
-    // prevent constructor by default
-    DefendTrustedTargetGoal();
 
 public:
     // virtual functions
@@ -35,6 +39,8 @@ public:
     virtual void start() /*override*/;
 
     virtual void appendDebugInfo(::std::string& str) const /*override*/;
+
+    virtual ~DefendTrustedTargetGoal() /*override*/ = default;
     // NOLINTEND
 
 public:
@@ -46,9 +52,29 @@ public:
     // NOLINTEND
 
 public:
+    // special member functions without symbols
+    // NOLINTBEGIN
+    explicit DefendTrustedTargetGoal(::Mob&);
+    // NOLINTEND
+
+public:
+    // prevent constructor by default
+    // NOLINTBEGIN
+    DefendTrustedTargetGoal();
+    // NOLINTEND
+
+public:
     // constructor thunks
     // NOLINTBEGIN
-    MCNAPI void* $ctor(::Mob& mob, ::std::string name, ::GoalId const& goalId);
+    MCNAPI void* $constructor(::Mob& mob, ::std::string name, ::GoalId const& goalId);
+    // NOLINTEND
+
+public:
+    // destructor thunk
+    // NOLINTBEGIN
+#if defined(LL_PLAT_A)
+    MCNAPI void $destructor();
+#endif
     // NOLINTEND
 
 public:
@@ -59,8 +85,6 @@ public:
     MCNAPI void $start();
 
     MCNAPI void $appendDebugInfo(::std::string& str) const;
-
-
     // NOLINTEND
 
 public:

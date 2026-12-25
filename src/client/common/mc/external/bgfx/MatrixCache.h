@@ -7,12 +7,23 @@
 
 namespace bgfx {
 
-struct MatrixCache {
+#if defined(LL_PLAT_C)
+struct alignas(16) MatrixCache
+#else
+struct MatrixCache
+#endif
+{
 public:
     // member variables
     // NOLINTBEGIN
-    ::ll::TypedStorage<4, 4194304, ::bgfx::Matrix4[65536]> m_cache;
-    ::ll::TypedStorage<4, 16, uint>                        m_num;
+    ::bgfx::Matrix4 m_cache[65536];
+    uint            m_num;
+    // NOLINTEND
+
+public:
+    // special member functions without symbols
+    // NOLINTBEGIN
+    MatrixCache() = default;
     // NOLINTEND
 };
 

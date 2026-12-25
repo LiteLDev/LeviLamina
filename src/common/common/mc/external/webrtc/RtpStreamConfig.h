@@ -16,51 +16,71 @@ public:
     public:
         // member variables
         // NOLINTBEGIN
-        ::ll::UntypedStorage<4, 4> mUnk3ae5c4;
-        ::ll::UntypedStorage<4, 4> mUnk75289d;
+        ::ll::UntypedStorage<4, 4> mUnkf91b21;
+        ::ll::UntypedStorage<4, 4> mUnk82389a;
         // NOLINTEND
 
     public:
-        // prevent constructor by default
-        Rtx& operator=(Rtx const&);
-        Rtx(Rtx const&);
-        Rtx();
+        // member functions
+        // NOLINTBEGIN
+#if defined(LL_PLAT_A)
+        MCNAPI ::std::string ToString() const;
+#endif
+        // NOLINTEND
     };
 
 public:
     // member variables
     // NOLINTBEGIN
-    ::ll::UntypedStorage<4, 4>  mUnk9b1bf0;
-    ::ll::UntypedStorage<8, 32> mUnk805f60;
-    ::ll::UntypedStorage<8, 32> mUnk81b74a;
-    ::ll::UntypedStorage<4, 4>  mUnk5fd306;
-    ::ll::UntypedStorage<1, 1>  mUnkdfd9ac;
-    ::ll::UntypedStorage<4, 12> mUnk7178de;
+    ::ll::UntypedStorage<4, 4>                     mUnkcc1486;
+    ::ll::UntypedStorage<8, LL_PLATVAL_CA(32, 24)> mUnk50d816;
+    ::ll::UntypedStorage<8, LL_PLATVAL_CA(32, 24)> mUnkc9999d;
+    ::ll::UntypedStorage<4, 4>                     mUnk219f26;
+    ::ll::UntypedStorage<1, 1>                     mUnkdfd9ac;
+    ::ll::UntypedStorage<4, 12>                    mUnkaac2d0;
     // NOLINTEND
-
-public:
-    // prevent constructor by default
-    RtpStreamConfig& operator=(RtpStreamConfig const&);
-    RtpStreamConfig();
 
 public:
     // member functions
     // NOLINTBEGIN
+#if !defined(LL_PLAT_A)
     MCNAPI RtpStreamConfig(::webrtc::RtpStreamConfig const&);
+#endif
 
     MCNAPI ~RtpStreamConfig();
+
+#if defined(LL_PLAT_A)
+    MCNAPI ::std::string ToString() const;
+#endif
+    // NOLINTEND
+
+public:
+    // prevent constructor by default
+    // NOLINTBEGIN
+#if !defined(LL_PLAT_A)
+    RtpStreamConfig& operator=(RtpStreamConfig const&);
+    RtpStreamConfig();
+#endif
+
+#if defined(LL_PLAT_A)
+    RtpStreamConfig& operator=(RtpStreamConfig const&);
+    RtpStreamConfig();
+    RtpStreamConfig(RtpStreamConfig const&);
+#endif
     // NOLINTEND
 
 public:
     // constructor thunks
     // NOLINTBEGIN
-    MCNAPI void* $ctor(::webrtc::RtpStreamConfig const&);
+#if !defined(LL_PLAT_A)
+    MCNAPI void* $constructor(::webrtc::RtpStreamConfig const&);
+#endif
     // NOLINTEND
 
 public:
     // destructor thunk
     // NOLINTBEGIN
-    MCNAPI void $dtor();
+    MCNAPI void $destructor();
     // NOLINTEND
 };
 

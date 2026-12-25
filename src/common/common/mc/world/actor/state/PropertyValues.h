@@ -6,36 +6,37 @@ struct PropertyValues {
 public:
     // member variables
     // NOLINTBEGIN
-    ::ll::TypedStorage<8, 24, ::std::vector<int>>    mIntValues;
-    ::ll::TypedStorage<8, 24, ::std::vector<float>>  mFloatValues;
-    ::ll::TypedStorage<8, 32, ::std::vector<bool>>   mBoolValues;
-    ::ll::TypedStorage<8, 24, ::std::vector<uint64>> mEnumIndexValues;
+    ::std::vector<int>    mIntValues;
+    ::std::vector<float>  mFloatValues;
+    ::std::vector<bool>   mBoolValues;
+    ::std::vector<uint64> mEnumIndexValues;
     // NOLINTEND
-
-public:
-    // prevent constructor by default
-    PropertyValues& operator=(PropertyValues const&);
-    PropertyValues();
 
 public:
     // member functions
     // NOLINTBEGIN
     MCNAPI PropertyValues(::PropertyValues const&);
 
-    MCNAPI ::PropertyValues& operator=(::PropertyValues&&);
-
     MCNAPI ~PropertyValues();
+
+    MCNAPI ::PropertyValues& operator=(::PropertyValues&&);
+    // NOLINTEND
+
+public:
+    // prevent constructor by default
+    // NOLINTBEGIN
+    PropertyValues& operator=(PropertyValues const&);
     // NOLINTEND
 
 public:
     // constructor thunks
     // NOLINTBEGIN
-    MCNAPI void* $ctor(::PropertyValues const&);
+    MCNAPI void* $constructor(::PropertyValues const&);
     // NOLINTEND
 
 public:
     // destructor thunk
     // NOLINTBEGIN
-    MCNAPI void $dtor();
+    MCNAPI void $destructor();
     // NOLINTEND
 };

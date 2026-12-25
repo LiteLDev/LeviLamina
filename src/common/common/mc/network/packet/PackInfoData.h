@@ -16,35 +16,21 @@ struct PackInfoData {
 public:
     // member variables
     // NOLINTBEGIN
-    ::ll::TypedStorage<8, 48, ::PackIdVersion>   mPackIdVersion;
-    ::ll::TypedStorage<8, 8, uint64>             mPackSize;
-    ::ll::TypedStorage<8, 32, ::std::string>     mContentKey;
-    ::ll::TypedStorage<8, 32, ::std::string>     mSubpackName;
-    ::ll::TypedStorage<8, 24, ::ContentIdentity> mContentIdentity;
-    ::ll::TypedStorage<1, 1, bool>               mHasScripts;
-    ::ll::TypedStorage<1, 1, bool>               mIsAddonPack;
-    ::ll::TypedStorage<1, 1, bool>               mIsRayTracingCapable;
-    ::ll::TypedStorage<1, 1, bool>               mHasExceptions;
-    ::ll::TypedStorage<8, 32, ::std::string>     mCDNUrl;
+    ::PackIdVersion   mPackIdVersion;
+    uint64            mPackSize;
+    ::std::string     mContentKey;
+    ::std::string     mSubpackName;
+    ::ContentIdentity mContentIdentity;
+    bool              mHasScripts;
+    bool              mIsAddonPack;
+    bool              mIsRayTracingCapable;
+    bool              mHasExceptions;
+    ::std::string     mCDNUrl;
     // NOLINTEND
 
-#ifdef LL_PLAT_S
-public:
-    // prevent constructor by default
-    PackInfoData& operator=(PackInfoData const&);
-    PackInfoData();
-
-#else // LL_PLAT_C
-public:
-    // prevent constructor by default
-    PackInfoData();
-
-#endif
 public:
     // member functions
     // NOLINTBEGIN
-    MCNAPI PackInfoData(::PackInfoData const&);
-
     MCNAPI PackInfoData(
         ::mce::UUID const&       guid,
         ::SemVersion const&      version,
@@ -58,23 +44,37 @@ public:
         ::std::string const&     cdnUrl
     );
 
-#ifdef LL_PLAT_C
-    MCNAPI ::PackInfoData& operator=(::PackInfoData&&);
+    MCNAPI PackInfoData(::PackInfoData const&);
 
+    LL_PLATVAL_CA(MCAPI, MCNAPI) ~PackInfoData();
+
+#if !defined(LL_PLAT_A)
     MCNAPI ::PackInfoData& operator=(::PackInfoData const&);
+
+    MCNAPI ::PackInfoData& operator=(::PackInfoData&&);
 #endif
 
     MCNAPI bool operator==(::PackInfoData const& info) const;
+    // NOLINTEND
 
-    MCAPI ~PackInfoData();
+public:
+    // special member functions without symbols
+    // NOLINTBEGIN
+    PackInfoData() = default;
+    // NOLINTEND
+
+public:
+    // prevent constructor by default
+    // NOLINTBEGIN
+#if defined(LL_PLAT_A)
+    PackInfoData& operator=(PackInfoData const&);
+#endif
     // NOLINTEND
 
 public:
     // constructor thunks
     // NOLINTBEGIN
-    MCNAPI void* $ctor(::PackInfoData const&);
-
-    MCNAPI void* $ctor(
+    MCNAPI void* $constructor(
         ::mce::UUID const&       guid,
         ::SemVersion const&      version,
         uint64                   packSize,
@@ -86,11 +86,13 @@ public:
         bool                     isRayTracingCapable,
         ::std::string const&     cdnUrl
     );
+
+    MCNAPI void* $constructor(::PackInfoData const&);
     // NOLINTEND
 
 public:
     // destructor thunk
     // NOLINTBEGIN
-    MCAPI void $dtor();
+    LL_PLATVAL_CA(MCAPI, MCNAPI) void $destructor();
     // NOLINTEND
 };

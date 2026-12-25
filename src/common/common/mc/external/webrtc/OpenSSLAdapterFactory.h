@@ -21,36 +21,101 @@ class OpenSSLAdapterFactory : public ::webrtc::SSLAdapterFactory {
 public:
     // member variables
     // NOLINTBEGIN
-    ::ll::UntypedStorage<4, 4> mUnk58c2f3;
-    ::ll::UntypedStorage<4, 4> mUnk823901;
+    ::ll::UntypedStorage<4, 4> mUnk30651f;
+    ::ll::UntypedStorage<4, 4> mUnkd9e547;
     ::ll::UntypedStorage<1, 1> mUnkbc28b2;
-    ::ll::UntypedStorage<8, 8> mUnk15306c;
-    ::ll::UntypedStorage<8, 8> mUnk721341;
-    ::ll::UntypedStorage<8, 8> mUnkdb85ea;
+    ::ll::UntypedStorage<8, 8> mUnk262ed6;
+    ::ll::UntypedStorage<8, 8> mUnkcbcbd8;
+    ::ll::UntypedStorage<8, 8> mUnk351b94;
     // NOLINTEND
-
-public:
-    // prevent constructor by default
-    OpenSSLAdapterFactory& operator=(OpenSSLAdapterFactory const&);
-    OpenSSLAdapterFactory(OpenSSLAdapterFactory const&);
-    OpenSSLAdapterFactory();
 
 public:
     // virtual functions
     // NOLINTBEGIN
+#if !defined(LL_PLAT_A)
     virtual ~OpenSSLAdapterFactory() /*override*/ = default;
+#endif
 
-    virtual void SetMode(::webrtc::SSLMode) /*override*/;
+#if defined(LL_PLAT_A)
+    virtual ~OpenSSLAdapterFactory() /*override*/;
+#endif
 
-    virtual void SetCertVerifier(::webrtc::SSLCertificateVerifier*) /*override*/;
+    virtual void SetMode(::webrtc::SSLMode mode) /*override*/;
 
-    virtual void SetIdentity(::std::unique_ptr<::webrtc::SSLIdentity>) /*override*/;
+    virtual void SetCertVerifier(::webrtc::SSLCertificateVerifier* ssl_cert_verifier) /*override*/;
 
-    virtual void SetRole(::webrtc::SSLRole) /*override*/;
+    virtual void SetIdentity(::std::unique_ptr<::webrtc::SSLIdentity> identity) /*override*/;
 
-    virtual void SetIgnoreBadCert(bool) /*override*/;
+    virtual void SetRole(::webrtc::SSLRole role) /*override*/;
 
-    virtual ::webrtc::OpenSSLAdapter* CreateAdapter(::webrtc::Socket*) /*override*/;
+    virtual void SetIgnoreBadCert(bool ignore) /*override*/;
+
+    virtual ::webrtc::OpenSSLAdapter* CreateAdapter(::webrtc::Socket* socket) /*override*/;
+    // NOLINTEND
+
+public:
+    // member functions
+    // NOLINTBEGIN
+#if defined(LL_PLAT_A)
+    MCNAPI OpenSSLAdapterFactory();
+#endif
+    // NOLINTEND
+
+public:
+    // special member functions without symbols
+    // NOLINTBEGIN
+#if !defined(LL_PLAT_A)
+    OpenSSLAdapterFactory() = default;
+#endif
+    // NOLINTEND
+
+public:
+    // prevent constructor by default
+    // NOLINTBEGIN
+    OpenSSLAdapterFactory& operator=(OpenSSLAdapterFactory const&);
+    OpenSSLAdapterFactory(OpenSSLAdapterFactory const&);
+    // NOLINTEND
+
+public:
+    // constructor thunks
+    // NOLINTBEGIN
+#if defined(LL_PLAT_A)
+    MCNAPI void* $constructor();
+#endif
+    // NOLINTEND
+
+public:
+    // destructor thunk
+    // NOLINTBEGIN
+#if defined(LL_PLAT_A)
+    MCNAPI void $destructor();
+#endif
+    // NOLINTEND
+
+public:
+    // virtual function thunks
+    // NOLINTBEGIN
+#if defined(LL_PLAT_A)
+    MCNAPI void $SetMode(::webrtc::SSLMode mode);
+
+    MCNAPI void $SetCertVerifier(::webrtc::SSLCertificateVerifier* ssl_cert_verifier);
+
+    MCNAPI void $SetIdentity(::std::unique_ptr<::webrtc::SSLIdentity> identity);
+
+    MCNAPI void $SetRole(::webrtc::SSLRole role);
+
+    MCNAPI void $SetIgnoreBadCert(bool ignore);
+
+    MCNAPI ::webrtc::OpenSSLAdapter* $CreateAdapter(::webrtc::Socket* socket);
+#endif
+    // NOLINTEND
+
+public:
+    // vftables
+    // NOLINTBEGIN
+#if defined(LL_PLAT_A)
+    MCNAPI static void** $vftable();
+#endif
     // NOLINTEND
 };
 

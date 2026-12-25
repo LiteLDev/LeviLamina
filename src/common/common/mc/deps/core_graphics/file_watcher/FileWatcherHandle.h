@@ -13,22 +13,42 @@ class FileWatcherHandle {
 public:
     // member variables
     // NOLINTBEGIN
-    ::ll::TypedStorage<8, 16, ::std::shared_ptr<::mce::detail::FileWatcherHandleInternal>> mFileWatcherHandleInternal;
+    ::std::shared_ptr<::mce::detail::FileWatcherHandleInternal> mFileWatcherHandleInternal;
     // NOLINTEND
 
 public:
     // member functions
     // NOLINTBEGIN
-#ifdef LL_PLAT_C
+#if !defined(LL_PLAT_S)
     MCNAPI ~FileWatcherHandle();
 #endif
     // NOLINTEND
 
 public:
+    // special member functions without symbols
+    // NOLINTBEGIN
+    FileWatcherHandle() = default;
+
+    FileWatcherHandle(::mce::FileWatcherHandle const&) = default;
+
+    FileWatcherHandle(::mce::FileWatcherHandle&&) = default;
+
+    explicit FileWatcherHandle(::std::shared_ptr<::mce::detail::FileWatcherHandleInternal>&&);
+
+#if defined(LL_PLAT_S)
+    ~FileWatcherHandle() = default;
+#endif
+
+    ::mce::FileWatcherHandle& operator=(::mce::FileWatcherHandle const&) = default;
+
+    ::mce::FileWatcherHandle& operator=(::mce::FileWatcherHandle&&) = default;
+    // NOLINTEND
+
+public:
     // destructor thunk
     // NOLINTBEGIN
-#ifdef LL_PLAT_C
-    MCNAPI void $dtor();
+#if !defined(LL_PLAT_S)
+    MCNAPI void $destructor();
 #endif
     // NOLINTEND
 };

@@ -28,27 +28,19 @@ public:
     public:
         // member variables
         // NOLINTBEGIN
-        ::ll::TypedStorage<1, 1, bool>         mInitialized;
-        ::ll::TypedStorage<8, 16, ::mce::UUID> mPackId;
+        bool        mInitialized;
+        ::mce::UUID mPackId;
         // NOLINTEND
     };
 
 public:
     // member variables
     // NOLINTBEGIN
-    ::ll::TypedStorage<8, 16, ::Bedrock::PubSub::Subscription> mOnReadyForCustomDimensionRegistrationSubscription;
-    ::ll::TypedStorage<
-        8,
-        64,
-        ::std::unordered_map<
-            ::HashedString,
-            ::ScriptModuleMinecraft::ScriptCustomDimensionRegistry::ScriptCustomDimensionData>>
-        mDimensions;
+    ::Bedrock::PubSub::Subscription mOnReadyForCustomDimensionRegistrationSubscription;
+    ::std::
+        unordered_map<::HashedString, ::ScriptModuleMinecraft::ScriptCustomDimensionRegistry::ScriptCustomDimensionData>
+            mDimensions;
     // NOLINTEND
-
-public:
-    // prevent constructor by default
-    ScriptCustomDimensionRegistry();
 
 public:
     // virtual functions
@@ -56,6 +48,8 @@ public:
     virtual void _onReload() /*override*/;
 
     virtual void _onScriptModuleStartupComplete() /*override*/;
+
+    virtual ~ScriptCustomDimensionRegistry() /*override*/ = default;
     // NOLINTEND
 
 public:
@@ -67,9 +61,32 @@ public:
     // NOLINTEND
 
 public:
+    // special member functions without symbols
+    // NOLINTBEGIN
+    ScriptCustomDimensionRegistry(::ScriptModuleMinecraft::ScriptCustomDimensionRegistry const&) = default;
+
+    ::ScriptModuleMinecraft::ScriptCustomDimensionRegistry&
+    operator=(::ScriptModuleMinecraft::ScriptCustomDimensionRegistry const&) = default;
+    // NOLINTEND
+
+public:
+    // prevent constructor by default
+    // NOLINTBEGIN
+    ScriptCustomDimensionRegistry();
+    // NOLINTEND
+
+public:
     // constructor thunks
     // NOLINTBEGIN
-    MCNAPI void* $ctor(::ServerScriptManagerEvents& events, ::DimensionManager& dimensionManager);
+    MCNAPI void* $constructor(::ServerScriptManagerEvents& events, ::DimensionManager& dimensionManager);
+    // NOLINTEND
+
+public:
+    // destructor thunk
+    // NOLINTBEGIN
+#if defined(LL_PLAT_A)
+    MCNAPI void $destructor();
+#endif
     // NOLINTEND
 
 public:
@@ -78,8 +95,14 @@ public:
     MCNAPI void $_onReload();
 
     MCNAPI void $_onScriptModuleStartupComplete();
+    // NOLINTEND
 
-
+public:
+    // vftables
+    // NOLINTBEGIN
+#if defined(LL_PLAT_A)
+    MCNAPI static void** $vftable();
+#endif
     // NOLINTEND
 };
 

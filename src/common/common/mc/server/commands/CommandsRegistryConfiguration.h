@@ -8,15 +8,23 @@
 
 // auto generated forward declare list
 // clang-format off
+#if defined(LL_PLAT_S)
 namespace cereal { struct ReflectionCtx; }
+#endif
 // clang-format on
 
 class CommandsRegistryConfiguration : public ::Bedrock::EnableNonOwnerReferences {
 public:
     // member variables
     // NOLINTBEGIN
-    ::ll::TypedStorage<8, 64, ::std::unordered_map<::std::string, ::CommandPermissionLevel>> mCommandPermissionLevels;
-    ::ll::TypedStorage<1, 2, ::std::optional<::CommandPermissionLevel>> mDefaultCommandPermissionLevel;
+    ::std::unordered_map<::std::string, ::CommandPermissionLevel> mCommandPermissionLevels;
+    ::std::optional<::CommandPermissionLevel>                     mDefaultCommandPermissionLevel;
+    // NOLINTEND
+
+public:
+    // virtual functions
+    // NOLINTBEGIN
+    virtual ~CommandsRegistryConfiguration() /*override*/ = default;
     // NOLINTEND
 
 public:
@@ -28,8 +36,16 @@ public:
 public:
     // static functions
     // NOLINTBEGIN
-#ifdef LL_PLAT_S
+#if defined(LL_PLAT_S)
     MCNAPI static void bindType(::cereal::ReflectionCtx& ctx);
+#endif
+    // NOLINTEND
+
+public:
+    // destructor thunk
+    // NOLINTBEGIN
+#if !defined(LL_PLAT_C)
+    MCNAPI void $destructor();
 #endif
     // NOLINTEND
 

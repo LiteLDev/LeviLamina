@@ -23,22 +23,22 @@ class MangroveTreeTrunk : public ::ITreeTrunk {
 public:
     // member variables
     // NOLINTBEGIN
-    ::ll::TypedStorage<4, 4, int>                                  mBaseHeight;
-    ::ll::TypedStorage<4, 4, int>                                  mTrunkWidth;
-    ::ll::TypedStorage<4, 4, int>                                  mHeightRandA;
-    ::ll::TypedStorage<4, 4, int>                                  mHeightRandB;
-    ::ll::TypedStorage<4, 8, ::IntRange>                           mBranchLength;
-    ::ll::TypedStorage<4, 8, ::IntRange>                           mBranchSteps;
-    ::ll::TypedStorage<4, 12, ::ChanceInformation>                 mBranchChance;
-    ::ll::TypedStorage<8, 176, ::BlockDescriptor>                  mTrunkBlockDescriptor;
-    ::ll::TypedStorage<8, 224, ::TreeHelper::AttachableDecoration> mDecoration;
-    ::ll::TypedStorage<8, 24, ::std::vector<int>>                  mHeightIntervals;
+    int                                mBaseHeight;
+    int                                mTrunkWidth;
+    int                                mHeightRandA;
+    int                                mHeightRandB;
+    ::IntRange                         mBranchLength;
+    ::IntRange                         mBranchSteps;
+    ::ChanceInformation                mBranchChance;
+    ::BlockDescriptor                  mTrunkBlockDescriptor;
+    ::TreeHelper::AttachableDecoration mDecoration;
+    ::std::vector<int>                 mHeightIntervals;
     // NOLINTEND
 
 public:
     // virtual functions
     // NOLINTBEGIN
-    virtual ~MangroveTreeTrunk() /*override*/ = default;
+    virtual ~MangroveTreeTrunk() /*override*/;
 
     virtual int getTreeHeight(::Random& random) const /*override*/;
 
@@ -51,6 +51,12 @@ public:
         ::TreeHelper::TreeParams const& treeParams,
         ::ITreeCanopy const*            canopy
     ) const /*override*/;
+    // NOLINTEND
+
+public:
+    // destructor thunk
+    // NOLINTBEGIN
+    MCNAPI void $destructor();
     // NOLINTEND
 
 public:
@@ -67,7 +73,13 @@ public:
         ::TreeHelper::TreeParams const& treeParams,
         ::ITreeCanopy const*            canopy
     ) const;
+    // NOLINTEND
 
-
+public:
+    // vftables
+    // NOLINTBEGIN
+#if defined(LL_PLAT_A)
+    MCNAPI static void** $vftable();
+#endif
     // NOLINTEND
 };

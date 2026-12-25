@@ -9,14 +9,14 @@ struct FileChunk {
 public:
     // member variables
     // NOLINTBEGIN
-    ::ll::TypedStorage<8, 24, ::std::vector<uchar>> data;
-    ::ll::TypedStorage<8, 24, ::FileChunkInfo>      info;
+    ::std::vector<uchar> data;
+    ::FileChunkInfo      info;
     // NOLINTEND
 
 public:
     // member functions
     // NOLINTBEGIN
-#ifdef LL_PLAT_C
+#if defined(LL_PLAT_C)
     MCNAPI ~FileChunk();
 #endif
     // NOLINTEND
@@ -24,8 +24,8 @@ public:
 public:
     // destructor thunk
     // NOLINTBEGIN
-#ifdef LL_PLAT_C
-    MCNAPI void $dtor();
+#if defined(LL_PLAT_C)
+    MCNAPI void $destructor();
 #endif
     // NOLINTEND
 };

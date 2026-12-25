@@ -6,14 +6,17 @@ struct DemoConfig {
 public:
     // member variables
     // NOLINTBEGIN
-    ::ll::UntypedStorage<8, 32> mUnk62cbe8;
-    ::ll::UntypedStorage<4, 8>  mUnk2851fc;
-    ::ll::UntypedStorage<4, 8>  mUnke51b1a;
+    ::ll::UntypedStorage<8, LL_PLATVAL_CA(32, 24)> mUnkba1086;
+    ::ll::UntypedStorage<4, 8>                     mUnk97873b;
+    ::ll::UntypedStorage<4, 8>                     mUnkf8aa62;
     // NOLINTEND
 
 public:
     // prevent constructor by default
+    // NOLINTBEGIN
+#if !defined(LL_PLAT_A)
     DemoConfig& operator=(DemoConfig const&);
-    DemoConfig(DemoConfig const&);
     DemoConfig();
+#endif
+    // NOLINTEND
 };

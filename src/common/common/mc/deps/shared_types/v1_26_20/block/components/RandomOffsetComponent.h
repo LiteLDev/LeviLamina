@@ -24,17 +24,17 @@ public:
     public:
         // member variables
         // NOLINTBEGIN
-        ::ll::TypedStorage<4, 8, ::SharedTypes::FloatRange> mRange;
-        ::ll::TypedStorage<4, 4, uint>                      mSteps;
+        ::SharedTypes::FloatRange mRange;
+        uint                      mSteps;
         // NOLINTEND
     };
 
 public:
     // member variables
     // NOLINTBEGIN
-    ::ll::TypedStorage<4, 12, ::SharedTypes::v1_26_20::BlockDefinition::RandomOffsetComponent::RangeAndSteps> mRangeX;
-    ::ll::TypedStorage<4, 12, ::SharedTypes::v1_26_20::BlockDefinition::RandomOffsetComponent::RangeAndSteps> mRangeY;
-    ::ll::TypedStorage<4, 12, ::SharedTypes::v1_26_20::BlockDefinition::RandomOffsetComponent::RangeAndSteps> mRangeZ;
+    ::SharedTypes::v1_26_20::BlockDefinition::RandomOffsetComponent::RangeAndSteps mRangeX;
+    ::SharedTypes::v1_26_20::BlockDefinition::RandomOffsetComponent::RangeAndSteps mRangeY;
+    ::SharedTypes::v1_26_20::BlockDefinition::RandomOffsetComponent::RangeAndSteps mRangeZ;
     // NOLINTEND
 
 public:
@@ -46,8 +46,9 @@ public:
 public:
     // static variables
     // NOLINTBEGIN
-    MCNAPI static ::std::string_view const& NameId();
+    LL_PLATVAL_CA(MCAPI, MCNAPI) static ::std::string_view const& NameId();
 
+#if !defined(LL_PLAT_A)
     MCNAPI static ::std::string_view const& RangeId();
 
     MCNAPI static ::std::string_view const& StepsId();
@@ -57,6 +58,7 @@ public:
     MCNAPI static ::std::string_view const& YId();
 
     MCNAPI static ::std::string_view const& ZId();
+#endif
     // NOLINTEND
 };
 

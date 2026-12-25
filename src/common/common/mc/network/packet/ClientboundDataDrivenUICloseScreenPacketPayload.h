@@ -6,6 +6,14 @@ struct ClientboundDataDrivenUICloseScreenPacketPayload {
 public:
     // member variables
     // NOLINTBEGIN
-    ::ll::TypedStorage<4, 8, ::std::optional<uint>> mFormId;
+    ::std::optional<uint> mFormId;
+    // NOLINTEND
+
+public:
+    // special member functions without symbols
+    // NOLINTBEGIN
+    ClientboundDataDrivenUICloseScreenPacketPayload() = default;
+
+    explicit ClientboundDataDrivenUICloseScreenPacketPayload(::std::optional<uint>);
     // NOLINTEND
 };

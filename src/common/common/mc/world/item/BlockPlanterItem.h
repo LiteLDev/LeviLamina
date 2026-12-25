@@ -12,15 +12,11 @@ class CompoundTag;
 class Item;
 class ItemDescriptor;
 class ItemStackBase;
-struct ResolvedItemIconInfo;
 namespace cereal { struct ReflectionCtx; }
+struct ResolvedItemIconInfo;
 // clang-format on
 
 class BlockPlanterItem : public ::ComponentItem {
-public:
-    // prevent constructor by default
-    BlockPlanterItem();
-
 public:
     // virtual functions
     // NOLINTBEGIN
@@ -33,6 +29,8 @@ public:
     buildDescriptionId(::ItemDescriptor const& itemDescriptor, ::CompoundTag const* userData) const /*override*/;
 
     virtual ::BlockPlanterItem& setDescriptionId(::std::string const& descriptionId) /*override*/;
+
+    virtual ~BlockPlanterItem() /*override*/ = default;
     // NOLINTEND
 
 public:
@@ -48,9 +46,15 @@ public:
     // NOLINTEND
 
 public:
+    // prevent constructor by default
+    // NOLINTBEGIN
+    BlockPlanterItem();
+    // NOLINTEND
+
+public:
     // constructor thunks
     // NOLINTBEGIN
-    MCNAPI void* $ctor(
+    MCNAPI void* $constructor(
         ::std::string const&     name,
         int                      id,
         ::cereal::ReflectionCtx& ctx,
@@ -71,7 +75,13 @@ public:
     $buildDescriptionId(::ItemDescriptor const& itemDescriptor, ::CompoundTag const* userData) const;
 
     MCNAPI ::BlockPlanterItem& $setDescriptionId(::std::string const& descriptionId);
+    // NOLINTEND
 
-
+public:
+    // vftables
+    // NOLINTBEGIN
+#if defined(LL_PLAT_A)
+    MCNAPI static void** $vftable();
+#endif
     // NOLINTEND
 };

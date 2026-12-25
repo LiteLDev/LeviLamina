@@ -14,30 +14,42 @@ class ParticlesBlockExplosionEvent {
 public:
     // member variables
     // NOLINTBEGIN
-    ::ll::TypedStorage<4, 4, float>                  mRadius;
-    ::ll::TypedStorage<4, 12, ::Vec3>                mOrigin;
-    ::ll::TypedStorage<8, 24, ::std::vector<::Vec3>> mPositions;
+    float                 mRadius;
+    ::Vec3                mOrigin;
+    ::std::vector<::Vec3> mPositions;
     // NOLINTEND
 
 public:
     // member functions
     // NOLINTBEGIN
-#ifdef LL_PLAT_C
+#if !defined(LL_PLAT_A)
+    MCNAPI ~ParticlesBlockExplosionEvent();
+#endif
+
+#if defined(LL_PLAT_A)
+    MCNAPI void addExplodePosition(::Vec3 const& position);
+#endif
+
+#if !defined(LL_PLAT_S)
     MCNAPI void load(::CompoundTag const& data);
 #endif
 
     MCNAPI ::std::unique_ptr<::CompoundTag> save() const;
+    // NOLINTEND
 
-#ifdef LL_PLAT_C
-    MCNAPI ~ParticlesBlockExplosionEvent();
-#endif
+public:
+    // special member functions without symbols
+    // NOLINTBEGIN
+    ParticlesBlockExplosionEvent() = default;
+
+    ParticlesBlockExplosionEvent(::Vec3 const&, float);
     // NOLINTEND
 
 public:
     // destructor thunk
     // NOLINTBEGIN
-#ifdef LL_PLAT_C
-    MCNAPI void $dtor();
+#if !defined(LL_PLAT_A)
+    MCNAPI void $destructor();
 #endif
     // NOLINTEND
 };

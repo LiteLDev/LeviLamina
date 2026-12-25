@@ -11,15 +11,17 @@ struct LeapAtTargetGoalDefinition : public ::SharedTypes::BaseGoalDefinition {
 public:
     // member variables
     // NOLINTBEGIN
-    ::ll::TypedStorage<4, 4, float> mYd;
-    ::ll::TypedStorage<1, 1, bool>  mMustBeOnGround;
-    ::ll::TypedStorage<1, 1, bool>  mSetPersistent;
+    float mYd;
+    bool  mMustBeOnGround;
+    bool  mSetPersistent;
     // NOLINTEND
 
 public:
     // static variables
     // NOLINTBEGIN
-    MCNAPI static ::std::string_view const& NAME();
+#if !defined(LL_PLAT_A)
+    MCAPI static ::std::string_view const& NAME();
+#endif
     // NOLINTEND
 };
 

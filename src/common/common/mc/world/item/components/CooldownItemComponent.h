@@ -6,48 +6,84 @@
 #include "mc/deps/core/string/HashedString.h"
 #include "mc/deps/shared_types/item/ItemCooldownType.h"
 #include "mc/world/item/components/NetworkedItemComponent.h"
+#if !defined(LL_PLAT_A)
 #include "mc/world/level/storage/AllExperiments.h"
+#endif
 
 // auto generated forward declare list
 // clang-format off
+#if !defined(LL_PLAT_A)
 class SemVersion;
+#endif
 namespace SharedTypes::v1_20_50 { struct CooldownItemComponent; }
+#if !defined(LL_PLAT_A)
 namespace cereal { struct ReflectionCtx; }
+#endif
 // clang-format on
 
 class CooldownItemComponent : public ::NetworkedItemComponent<::CooldownItemComponent> {
 public:
     // member variables
     // NOLINTBEGIN
-    ::ll::TypedStorage<4, 4, float>                           mDuration;
-    ::ll::TypedStorage<1, 1, ::SharedTypes::ItemCooldownType> mType;
-    ::ll::TypedStorage<8, 48, ::HashedString>                 mCategory;
+    float                           mDuration;
+    ::SharedTypes::ItemCooldownType mType;
+    ::HashedString                  mCategory;
     // NOLINTEND
 
 public:
-    // prevent constructor by default
-    CooldownItemComponent();
+    // virtual functions
+    // NOLINTBEGIN
+    virtual ~CooldownItemComponent() /*override*/ = default;
+    // NOLINTEND
 
 public:
     // member functions
     // NOLINTBEGIN
+#if !defined(LL_PLAT_A)
     MCNAPI explicit CooldownItemComponent(::SharedTypes::v1_20_50::CooldownItemComponent component);
+#endif
+    // NOLINTEND
+
+public:
+    // special member functions without symbols
+    // NOLINTBEGIN
+    CooldownItemComponent() = default;
+
+#if defined(LL_PLAT_A)
+    explicit CooldownItemComponent(::SharedTypes::v1_20_50::CooldownItemComponent component);
+#endif
     // NOLINTEND
 
 public:
     // static functions
     // NOLINTBEGIN
+#if !defined(LL_PLAT_A)
     MCNAPI static void bindType(
         ::cereal::ReflectionCtx&               ctx,
         ::std::vector<::AllExperiments> const& requiredToggles,
         ::std::optional<::SemVersion>          releasedMinFormatVersion
     );
+#endif
+
+#if defined(LL_PLAT_A)
+    MCNAPI static ::HashedString const& getIdentifier();
+#endif
     // NOLINTEND
 
 public:
     // constructor thunks
     // NOLINTBEGIN
-    MCNAPI void* $ctor(::SharedTypes::v1_20_50::CooldownItemComponent component);
+#if !defined(LL_PLAT_A)
+    MCNAPI void* $constructor(::SharedTypes::v1_20_50::CooldownItemComponent component);
+#endif
+    // NOLINTEND
+
+public:
+    // destructor thunk
+    // NOLINTBEGIN
+#if defined(LL_PLAT_A)
+    MCNAPI void $destructor();
+#endif
     // NOLINTEND
 
 public:

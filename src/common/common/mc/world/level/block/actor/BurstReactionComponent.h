@@ -18,29 +18,55 @@ class BurstReactionComponent : public ::LabTableReactionComponent {
 public:
     // member variables
     // NOLINTBEGIN
-    ::ll::TypedStorage<4, 4, ::ParticleType>  mParticleType;
-    ::ll::TypedStorage<8, 48, ::HashedString> mNewParticleType;
-    ::ll::TypedStorage<4, 12, ::Vec3>         mDims;
-    ::ll::TypedStorage<4, 12, ::Vec3>         mDirRange;
-    ::ll::TypedStorage<4, 4, int>             mCount;
-    ::ll::TypedStorage<4, 4, int>             mDataMin;
-    ::ll::TypedStorage<4, 4, int>             mDataMax;
-    ::ll::TypedStorage<1, 1, bool>            mDirOneWay;
+    ::ParticleType mParticleType;
+    ::HashedString mNewParticleType;
+    ::Vec3         mDims;
+    ::Vec3         mDirRange;
+    int            mCount;
+    int            mDataMin;
+    int            mDataMax;
+    bool           mDirOneWay;
     // NOLINTEND
 
 public:
     // virtual functions
     // NOLINTBEGIN
-    virtual ~BurstReactionComponent() /*override*/ = default;
+    virtual ~BurstReactionComponent() /*override*/;
 
     virtual void _onEnd(::LabTableReaction& owner, ::BlockSource& region) /*override*/;
+    // NOLINTEND
+
+public:
+    // special member functions without symbols
+    // NOLINTBEGIN
+    BurstReactionComponent(::ParticleType, ::Vec3 const&, ::Vec3 const&, int, int, int, bool, ::HashedString const&);
+    // NOLINTEND
+
+public:
+    // prevent constructor by default
+    // NOLINTBEGIN
+    BurstReactionComponent();
+    // NOLINTEND
+
+public:
+    // destructor thunk
+    // NOLINTBEGIN
+#if defined(LL_PLAT_A)
+    MCNAPI void $destructor();
+#endif
     // NOLINTEND
 
 public:
     // virtual function thunks
     // NOLINTBEGIN
     MCNAPI void $_onEnd(::LabTableReaction& owner, ::BlockSource& region);
+    // NOLINTEND
 
-
+public:
+    // vftables
+    // NOLINTBEGIN
+#if defined(LL_PLAT_A)
+    MCNAPI static void** $vftable();
+#endif
     // NOLINTEND
 };

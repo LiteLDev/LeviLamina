@@ -12,11 +12,37 @@ class LanguageCommandGroup : public ::OreUI::CommandGroupBase<::OreUI::LanguageC
 public:
     // member variables
     // NOLINTBEGIN
-    ::ll::
-        TypedStorage<8, 168, ::OreUI::Detail::CallableImpl<::std::string, ::std::string, ::std::vector<::std::string>>>
-                                                                                    mTranslate;
-    ::ll::TypedStorage<8, 168, ::OreUI::Detail::CallableImpl<::std::string, int64>> mFormatDate;
-    ::ll::TypedStorage<8, 168, ::OreUI::Detail::CallableImpl<::std::string, int64>> mGetHowLongAgoAsString;
+    ::OreUI::Detail::CallableImpl<::std::string, ::std::string, ::std::vector<::std::string>> mTranslate;
+    ::OreUI::Detail::CallableImpl<::std::string, int64>                                       mFormatDate;
+    ::OreUI::Detail::CallableImpl<::std::string, int64>                                       mGetHowLongAgoAsString;
+    // NOLINTEND
+
+public:
+    // virtual functions
+    // NOLINTBEGIN
+    virtual ~LanguageCommandGroup() /*override*/ = default;
+    // NOLINTEND
+
+public:
+    // special member functions without symbols
+    // NOLINTBEGIN
+    LanguageCommandGroup() = default;
+    // NOLINTEND
+
+public:
+    // destructor thunk
+    // NOLINTBEGIN
+#if defined(LL_PLAT_A)
+    MCNAPI void $destructor();
+#endif
+    // NOLINTEND
+
+public:
+    // vftables
+    // NOLINTBEGIN
+#if defined(LL_PLAT_A)
+    MCNAPI static void** $vftable();
+#endif
     // NOLINTEND
 };
 

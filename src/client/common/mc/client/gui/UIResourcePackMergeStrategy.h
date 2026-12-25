@@ -3,6 +3,9 @@
 #include "mc/_HeaderOutputPredefine.h"
 
 // auto generated inclusion list
+#if defined(LL_PLAT_C)
+#include "mc/platform/brstd/move_only_function.h"
+#endif
 #include "mc/resources/ResourceMergeOptions.h"
 #include "mc/resources/ResourcePackMergeStrategy.h"
 
@@ -16,20 +19,56 @@ class UIResourcePackMergeStrategy : public ::ResourcePackMergeStrategy {
 public:
     // member variables
     // NOLINTBEGIN
-    ::ll::TypedStorage<8, 8, ::Json::Value&>           mRoot;
-    ::ll::TypedStorage<8, 128, ::ResourceMergeOptions> mOptions;
+    ::Json::Value&         mRoot;
+    ::ResourceMergeOptions mOptions;
     // NOLINTEND
-
-public:
-    // prevent constructor by default
-    UIResourcePackMergeStrategy& operator=(UIResourcePackMergeStrategy const&);
-    UIResourcePackMergeStrategy(UIResourcePackMergeStrategy const&);
-    UIResourcePackMergeStrategy();
 
 public:
     // virtual functions
     // NOLINTBEGIN
     virtual void mergeFiles(::std::vector<::LoadedResourceData> const& fileStack) /*override*/;
+
+    virtual ~UIResourcePackMergeStrategy() /*override*/ = default;
+    // NOLINTEND
+
+public:
+    // member functions
+    // NOLINTBEGIN
+#if defined(LL_PLAT_A)
+    MCNAPI UIResourcePackMergeStrategy(::Json::Value& root, ::ResourceMergeOptions options);
+#endif
+    // NOLINTEND
+
+public:
+    // special member functions without symbols
+    // NOLINTBEGIN
+#if defined(LL_PLAT_C)
+    UIResourcePackMergeStrategy(::Json::Value& root, ::ResourceMergeOptions options);
+#endif
+    // NOLINTEND
+
+public:
+    // prevent constructor by default
+    // NOLINTBEGIN
+    UIResourcePackMergeStrategy& operator=(UIResourcePackMergeStrategy const&);
+    UIResourcePackMergeStrategy();
+    UIResourcePackMergeStrategy(UIResourcePackMergeStrategy const&);
+    // NOLINTEND
+
+public:
+    // constructor thunks
+    // NOLINTBEGIN
+#if defined(LL_PLAT_A)
+    MCNAPI void* $constructor(::Json::Value& root, ::ResourceMergeOptions options);
+#endif
+    // NOLINTEND
+
+public:
+    // destructor thunk
+    // NOLINTBEGIN
+#if defined(LL_PLAT_A)
+    MCNAPI void $destructor();
+#endif
     // NOLINTEND
 
 public:

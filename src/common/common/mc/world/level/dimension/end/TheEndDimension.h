@@ -17,24 +17,25 @@ class EndDragonFight;
 class LevelChunk;
 class Vec3;
 class WorldGenerator;
-struct BiomeIdType;
-struct DimensionType;
 namespace br::worldgen { class StructureSetRegistry; }
+struct BiomeIdType;
+struct DerivedDimensionArguments;
+struct DimensionType;
 // clang-format on
 
 class TheEndDimension : public ::Dimension {
 public:
     // member variables
     // NOLINTBEGIN
-    ::ll::TypedStorage<8, 8, ::std::unique_ptr<::EndDragonFight>>       mDragonFight;
-    ::ll::TypedStorage<8, 8, ::std::unique_ptr<::EndChaosLightManager>> mEndChaosLightManager;
-    ::ll::TypedStorage<1, 1, bool>                                      mEnderDragonExists;
+    ::std::unique_ptr<::EndDragonFight>       mDragonFight;
+    ::std::unique_ptr<::EndChaosLightManager> mEndChaosLightManager;
+    bool                                      mEnderDragonExists;
     // NOLINTEND
 
 public:
     // virtual functions
     // NOLINTBEGIN
-    virtual ~TheEndDimension() /*override*/ = default;
+    virtual ~TheEndDimension() /*override*/;
 
     virtual void startLeaveGame() /*override*/;
 
@@ -88,13 +89,33 @@ public:
     // NOLINTEND
 
 public:
+    // special member functions without symbols
+    // NOLINTBEGIN
+    explicit TheEndDimension(::DerivedDimensionArguments&&);
+    // NOLINTEND
+
+public:
+    // prevent constructor by default
+    // NOLINTBEGIN
+    TheEndDimension();
+    // NOLINTEND
+
+public:
+    // destructor thunk
+    // NOLINTBEGIN
+#if defined(LL_PLAT_A)
+    MCNAPI void $destructor();
+#endif
+    // NOLINTEND
+
+public:
     // virtual function thunks
     // NOLINTBEGIN
     MCNAPI void $startLeaveGame();
 
     MCNAPI void $init(::br::worldgen::StructureSetRegistry const& structureSetRegistry);
 
-    MCAPI void $tick();
+    LL_PLATVAL_CA(MCAPI, MCNAPI) void $tick();
 
     MCNAPI ::BiomeIdType $getDefaultBiomeId() const;
 
@@ -121,11 +142,11 @@ public:
     MCNAPI ::std::unique_ptr<::WorldGenerator>
     $createGenerator(::br::worldgen::StructureSetRegistry const& structureSetRegistry);
 
-    MCAPI bool $levelChunkNeedsUpgrade(::LevelChunk const& lc) const;
+    LL_PLATVAL_CA(MCFOLD, MCNAPI) bool $levelChunkNeedsUpgrade(::LevelChunk const& lc) const;
 
     MCNAPI void $upgradeLevelChunk(::ChunkSource& source, ::LevelChunk& lc, ::LevelChunk& generatedChunk);
 
-    MCAPI void $fixWallChunk(::ChunkSource& source, ::LevelChunk& lc);
+    LL_PLATVAL_CA(MCFOLD, MCNAPI) void $fixWallChunk(::ChunkSource& source, ::LevelChunk& lc);
 
     MCNAPI ::Dimension::DirectionalLightState $getDimensionDirectionalLightSourceState(float a) const;
 
@@ -133,11 +154,23 @@ public:
         ::std::variant<::Dimension::ChaoticDirectionalLightControls> const& directionalLightControls
     );
 
-    MCAPI void $_upgradeOldLimboEntity(::CompoundTag& tag, ::LimboEntitiesVersion vers);
+    LL_PLATVAL_CA(MCFOLD, MCNAPI) void $_upgradeOldLimboEntity(::CompoundTag& tag, ::LimboEntitiesVersion vers);
 
     MCNAPI ::std::unique_ptr<::ChunkSource>
     $_wrapStorageForVersionCompatibility(::std::unique_ptr<::ChunkSource> storageSource, ::StorageVersion levelVersion);
+    // NOLINTEND
 
+public:
+    // vftables
+    // NOLINTBEGIN
+#if defined(LL_PLAT_A)
+    MCNAPI static void** $vftable();
 
+    MCNAPI static void** $vftableForEnableNonOwnerReferences();
+
+    MCNAPI static void** $vftableForLevelListener();
+
+    MCNAPI static void** $vftableForSavedData();
+#endif
     // NOLINTEND
 };

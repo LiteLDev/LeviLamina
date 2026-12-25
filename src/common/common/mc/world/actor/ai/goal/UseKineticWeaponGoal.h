@@ -33,11 +33,11 @@ public:
 public:
     // member variables
     // NOLINTBEGIN
-    ::ll::TypedStorage<4, 36, ::UseKineticWeaponGoalSettings> mSettings;
-    ::ll::TypedStorage<4, 84, ::KineticDamageSettings>        mCachedDamageSettings;
-    ::ll::TypedStorage<8, 16, ::std::optional<::Tick>>        mCooldownEndTick;
-    ::ll::TypedStorage<4, 16, ::std::optional<::BlockPos>>    mRetreatPosition;
-    ::ll::TypedStorage<4, 4, ::UseKineticWeaponGoal::State>   mState;
+    ::UseKineticWeaponGoalSettings mSettings;
+    ::KineticDamageSettings        mCachedDamageSettings;
+    ::std::optional<::Tick>        mCooldownEndTick;
+    ::std::optional<::BlockPos>    mRetreatPosition;
+    ::UseKineticWeaponGoal::State  mState;
     // NOLINTEND
 
 public:
@@ -54,6 +54,8 @@ public:
     virtual void tick() /*override*/;
 
     virtual void appendDebugInfo(::std::string& str) const /*override*/;
+
+    virtual ~UseKineticWeaponGoal() /*override*/ = default;
     // NOLINTEND
 
 public:
@@ -86,7 +88,13 @@ public:
     MCNAPI void $tick();
 
     MCNAPI void $appendDebugInfo(::std::string& str) const;
+    // NOLINTEND
 
-
+public:
+    // vftables
+    // NOLINTBEGIN
+#if defined(LL_PLAT_A)
+    MCNAPI static void** $vftable();
+#endif
     // NOLINTEND
 };

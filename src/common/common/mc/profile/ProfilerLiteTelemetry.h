@@ -6,36 +6,44 @@ struct ProfilerLiteTelemetry {
 public:
     // member variables
     // NOLINTBEGIN
-    ::ll::UntypedStorage<4, 4>  mUnk59d788;
-    ::ll::UntypedStorage<4, 4>  mUnka94057;
-    ::ll::UntypedStorage<4, 4>  mUnka18e9f;
-    ::ll::UntypedStorage<4, 4>  mUnk556856;
-    ::ll::UntypedStorage<4, 4>  mUnka2d2dd;
-    ::ll::UntypedStorage<4, 4>  mUnk9ad6c9;
-    ::ll::UntypedStorage<4, 4>  mUnk98e3a1;
-    ::ll::UntypedStorage<4, 4>  mUnkcda221;
-    ::ll::UntypedStorage<4, 4>  mUnk3e12c9;
-    ::ll::UntypedStorage<4, 4>  mUnk251a13;
-    ::ll::UntypedStorage<4, 4>  mUnkf6e934;
-    ::ll::UntypedStorage<4, 4>  mUnk2d5a53;
-    ::ll::UntypedStorage<8, 24> mUnk1db9cf;
+    ::ll::UntypedStorage<4, 4>  mUnk2cd730;
+    ::ll::UntypedStorage<4, 4>  mUnk347423;
+    ::ll::UntypedStorage<4, 4>  mUnk688c3c;
+    ::ll::UntypedStorage<4, 4>  mUnkd27b6e;
+    ::ll::UntypedStorage<4, 4>  mUnk703a97;
+    ::ll::UntypedStorage<4, 4>  mUnk4fc90f;
+    ::ll::UntypedStorage<4, 4>  mUnk15323b;
+    ::ll::UntypedStorage<4, 4>  mUnk1ece8b;
+    ::ll::UntypedStorage<4, 4>  mUnkb04b3b;
+    ::ll::UntypedStorage<4, 4>  mUnk9a6e68;
+    ::ll::UntypedStorage<4, 4>  mUnk31f8f1;
+    ::ll::UntypedStorage<4, 4>  mUnk48e1fd;
+    ::ll::UntypedStorage<8, 24> mUnke97c4b;
     // NOLINTEND
-
-public:
-    // prevent constructor by default
-    ProfilerLiteTelemetry& operator=(ProfilerLiteTelemetry const&);
-    ProfilerLiteTelemetry(ProfilerLiteTelemetry const&);
-    ProfilerLiteTelemetry();
 
 public:
     // member functions
     // NOLINTBEGIN
+#if !defined(LL_PLAT_A)
     MCNAPI ~ProfilerLiteTelemetry();
+#endif
+    // NOLINTEND
+
+public:
+    // prevent constructor by default
+    // NOLINTBEGIN
+#if !defined(LL_PLAT_A)
+    ProfilerLiteTelemetry& operator=(ProfilerLiteTelemetry const&);
+    ProfilerLiteTelemetry();
+    ProfilerLiteTelemetry(ProfilerLiteTelemetry const&);
+#endif
     // NOLINTEND
 
 public:
     // destructor thunk
     // NOLINTBEGIN
-    MCNAPI void $dtor();
+#if !defined(LL_PLAT_A)
+    MCNAPI void $destructor();
+#endif
     // NOLINTEND
 };

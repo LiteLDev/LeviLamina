@@ -16,8 +16,8 @@ class RenderMaterialInfo : public ::std::enable_shared_from_this<::mce::RenderMa
 public:
     // member variables
     // NOLINTBEGIN
-    ::ll::TypedStorage<8, 48, ::HashedString>                          mHashedName;
-    ::ll::TypedStorage<8, 8, ::std::unique_ptr<::mce::RenderMaterial>> mPtr;
+    ::HashedString                           mHashedName;
+    ::std::unique_ptr<::mce::RenderMaterial> mPtr;
     // NOLINTEND
 };
 

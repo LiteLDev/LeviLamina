@@ -1,0 +1,36 @@
+#pragma once
+
+#include "mc/_HeaderOutputPredefine.h"
+
+enum class REOPCodeEnum : int {
+    REOP_invalid                 = 0,
+    REOP_char                    = 1,
+    REOP_char32                  = 2,
+    REOP_dot                     = 3,
+    REOP_any                     = 4,
+    REOP_line_start              = 5,
+    REOP_line_end                = 6,
+    REOP_goto                    = 7,
+    REOP_split_goto_first        = 8,
+    REOP_split_next_first        = 9,
+    REOP_match                   = 10,
+    REOP_save_start              = 11,
+    REOP_save_end                = 12,
+    REOP_save_reset              = 13,
+    REOP_loop                    = 14,
+    REOP_push_i32                = 15,
+    REOP_drop                    = 16,
+    REOP_word_boundary           = 17,
+    REOP_not_word_boundary       = 18,
+    REOP_back_reference          = 19,
+    REOP_backward_back_reference = 20,
+    REOP_range                   = 21,
+    REOP_range32                 = 22,
+    REOP_lookahead               = 23,
+    REOP_negative_lookahead      = 24,
+    REOP_push_char_pos           = 25,
+    REOP_check_advance           = 26,
+    REOP_prev                    = 27,
+    REOP_simple_greedy_quant     = 28,
+    REOP_COUNT                   = 29,
+};

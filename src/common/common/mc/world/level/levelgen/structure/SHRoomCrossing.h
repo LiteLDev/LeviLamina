@@ -18,7 +18,7 @@ class SHRoomCrossing : public ::StrongholdPiece {
 public:
     // member variables
     // NOLINTBEGIN
-    ::ll::TypedStorage<4, 4, int> type;
+    int type;
     // NOLINTEND
 
 public:
@@ -33,6 +33,16 @@ public:
         ::std::vector<::std::unique_ptr<::StructurePiece>>& pieces,
         ::Random&                                           random
     ) /*override*/;
+
+    virtual ~SHRoomCrossing() /*override*/ = default;
+    // NOLINTEND
+
+public:
+    // special member functions without symbols
+    // NOLINTBEGIN
+    SHRoomCrossing() = default;
+
+    SHRoomCrossing(int, ::Random&, ::BoundingBox const&, int);
     // NOLINTEND
 
 public:
@@ -47,7 +57,13 @@ public:
         ::std::vector<::std::unique_ptr<::StructurePiece>>& pieces,
         ::Random&                                           random
     );
+    // NOLINTEND
 
-
+public:
+    // vftables
+    // NOLINTBEGIN
+#if defined(LL_PLAT_A)
+    MCNAPI static void** $vftable();
+#endif
     // NOLINTEND
 };

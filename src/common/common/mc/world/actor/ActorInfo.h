@@ -14,12 +14,12 @@ struct ActorInfo {
 public:
     // member variables
     // NOLINTBEGIN
-    ::ll::TypedStorage<4, 4, uint>                          mRuntimeId;
-    ::ll::TypedStorage<8, 176, ::ActorDefinitionIdentifier> mIdentifier;
-    ::ll::TypedStorage<8, 176, ::ActorDefinitionIdentifier> mBaseIdentifier;
-    ::ll::TypedStorage<1, 1, bool>                          mHasSpawnEgg;
-    ::ll::TypedStorage<1, 1, bool>                          mIsSummonable;
-    ::ll::TypedStorage<4, 8, ::std::optional<int>>          mExperimentIndex;
+    uint                        mRuntimeId;
+    ::ActorDefinitionIdentifier mIdentifier;
+    ::ActorDefinitionIdentifier mBaseIdentifier;
+    bool                        mHasSpawnEgg;
+    bool                        mIsSummonable;
+    ::std::optional<int>        mExperimentIndex;
     // NOLINTEND
 
 public:
@@ -30,11 +30,23 @@ public:
     MCNAPI void load(::CompoundTag const* tag);
 
     MCNAPI ::std::unique_ptr<::CompoundTag> save() const;
+
+#if defined(LL_PLAT_A)
+    MCNAPI ~ActorInfo();
+#endif
     // NOLINTEND
 
 public:
     // constructor thunks
     // NOLINTBEGIN
-    MCNAPI void* $ctor();
+    MCNAPI void* $constructor();
+    // NOLINTEND
+
+public:
+    // destructor thunk
+    // NOLINTBEGIN
+#if defined(LL_PLAT_A)
+    MCNAPI void $destructor();
+#endif
     // NOLINTEND
 };

@@ -20,39 +20,33 @@ public:
     // clang-format on
 
     // OreVeinifier inner types define
+    using InterpolatorArray = ::std::array<::NoiseCellInterpolator*, 3>;
+
     struct OreVein {
     public:
         // member variables
         // NOLINTBEGIN
-        ::ll::TypedStorage<8, 8, ::Block const*> oreBlock;
-        ::ll::TypedStorage<8, 8, ::Block const*> rawOreBlock;
-        ::ll::TypedStorage<8, 8, ::Block const*> fillerBlock;
-        ::ll::TypedStorage<4, 4, int const>      minY;
-        ::ll::TypedStorage<4, 4, int const>      maxY;
+        ::Block const* oreBlock;
+        ::Block const* rawOreBlock;
+        ::Block const* fillerBlock;
+        int const      minY;
+        int const      maxY;
         // NOLINTEND
     };
-
-    using InterpolatorArray = ::std::array<::NoiseCellInterpolator*, 3>;
 
 public:
     // member variables
     // NOLINTBEGIN
-    ::ll::TypedStorage<4, 4100, ::Util::MultidimensionalArray<float, 5, 5, 41>> mVeininessNoise;
-    ::ll::TypedStorage<4, 4100, ::Util::MultidimensionalArray<float, 5, 5, 41>> mVeinNoiseA;
-    ::ll::TypedStorage<4, 4100, ::Util::MultidimensionalArray<float, 5, 5, 41>> mVeinNoiseB;
-    ::ll::TypedStorage<8, 88, ::NoiseCellInterpolator>                          mVeininessNoiseInterpolator;
-    ::ll::TypedStorage<8, 88, ::NoiseCellInterpolator>                          mVeinNoiseInterpolatorA;
-    ::ll::TypedStorage<8, 88, ::NoiseCellInterpolator>                          mVeinNoiseInterpolatorB;
-    ::ll::TypedStorage<8, 8, ::OreVeinifierNoises const&>                       mNoiseSource;
-    ::ll::TypedStorage<8, 32, ::OreVeinifier::OreVein const>                    mCopperVein;
-    ::ll::TypedStorage<8, 32, ::OreVeinifier::OreVein const>                    mIronVein;
+    ::Util::MultidimensionalArray<float, 5, 5, 41> mVeininessNoise;
+    ::Util::MultidimensionalArray<float, 5, 5, 41> mVeinNoiseA;
+    ::Util::MultidimensionalArray<float, 5, 5, 41> mVeinNoiseB;
+    ::NoiseCellInterpolator                        mVeininessNoiseInterpolator;
+    ::NoiseCellInterpolator                        mVeinNoiseInterpolatorA;
+    ::NoiseCellInterpolator                        mVeinNoiseInterpolatorB;
+    ::OreVeinifierNoises const&                    mNoiseSource;
+    ::OreVeinifier::OreVein const                  mCopperVein;
+    ::OreVeinifier::OreVein const                  mIronVein;
     // NOLINTEND
-
-public:
-    // prevent constructor by default
-    OreVeinifier& operator=(OreVeinifier const&);
-    OreVeinifier(OreVeinifier const&);
-    OreVeinifier();
 
 public:
     // member functions
@@ -61,8 +55,15 @@ public:
     // NOLINTEND
 
 public:
+    // prevent constructor by default
+    // NOLINTBEGIN
+    OreVeinifier& operator=(OreVeinifier const&);
+    OreVeinifier();
+    // NOLINTEND
+
+public:
     // constructor thunks
     // NOLINTBEGIN
-    MCNAPI void* $ctor(::OreVeinifierNoises const& noiseSource);
+    MCNAPI void* $constructor(::OreVeinifierNoises const& noiseSource);
     // NOLINTEND
 };

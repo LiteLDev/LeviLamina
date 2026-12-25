@@ -4,6 +4,11 @@
 
 // auto generated inclusion list
 #include "mc/deps/core/math/Color.h"
+#include "mc/deps/core/string/HashedString.h"
+#include "mc/deps/shared_types/legacy/BlockDescriptor.h"
+#include "mc/platform/threading/SpinLockImpl.h"
+#include "mc/world/level/block/BlockDescriptor.h"
+#include "mc/world/level/block/BlockType.h"
 #include "mc/world/level/block/GrassBlockBase.h"
 #include "mc/world/level/levelgen/synth/PerlinSimplexNoise.h"
 
@@ -18,13 +23,9 @@ class GrassBlock : public ::GrassBlockBase {
 public:
     // member variables
     // NOLINTBEGIN
-    ::ll::TypedStorage<8, 40, ::PerlinSimplexNoise const>  mBiomeInfoNoise;
-    ::ll::TypedStorage<8, 24, ::std::vector<::mce::Color>> mSideColors;
+    ::PerlinSimplexNoise const  mBiomeInfoNoise;
+    ::std::vector<::mce::Color> mSideColors;
     // NOLINTEND
-
-public:
-    // prevent constructor by default
-    GrassBlock();
 
 public:
     // virtual functions
@@ -32,6 +33,8 @@ public:
     virtual bool _plantGrass(::BlockSource& region, ::BlockPos const& abovePos, ::IRandom& random) const /*override*/;
 
     virtual bool _shouldStopRandomWalk(::BlockSource& region, ::BlockPos& pos) const /*override*/;
+
+    virtual ~GrassBlock() /*override*/ = default;
     // NOLINTEND
 
 public:
@@ -39,7 +42,7 @@ public:
     // NOLINTBEGIN
     MCNAPI GrassBlock(::std::string const& nameId, int id);
 
-#ifdef LL_PLAT_C
+#if !defined(LL_PLAT_S)
     MCNAPI int calcVariant(::BlockSource& region, ::BlockPos const& pos, ::mce::Color const& baseColor) const;
 
     MCNAPI void initSideColorsFromAtlas(::std::vector<::mce::Color> colors) const;
@@ -47,9 +50,23 @@ public:
     // NOLINTEND
 
 public:
+    // prevent constructor by default
+    // NOLINTBEGIN
+    GrassBlock();
+    // NOLINTEND
+
+public:
     // constructor thunks
     // NOLINTBEGIN
-    MCNAPI void* $ctor(::std::string const& nameId, int id);
+    MCNAPI void* $constructor(::std::string const& nameId, int id);
+    // NOLINTEND
+
+public:
+    // destructor thunk
+    // NOLINTBEGIN
+#if defined(LL_PLAT_A)
+    MCNAPI void $destructor();
+#endif
     // NOLINTEND
 
 public:
@@ -58,8 +75,6 @@ public:
     MCNAPI bool $_plantGrass(::BlockSource& region, ::BlockPos const& abovePos, ::IRandom& random) const;
 
     MCNAPI bool $_shouldStopRandomWalk(::BlockSource& region, ::BlockPos& pos) const;
-
-
     // NOLINTEND
 
 public:

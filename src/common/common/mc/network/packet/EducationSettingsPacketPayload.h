@@ -9,6 +9,14 @@ struct EducationSettingsPacketPayload {
 public:
     // member variables
     // NOLINTBEGIN
-    ::ll::TypedStorage<8, 320, ::EducationLevelSettings> mEducationLevelSettings;
+    ::EducationLevelSettings mEducationLevelSettings;
+    // NOLINTEND
+
+public:
+    // special member functions without symbols
+    // NOLINTBEGIN
+    EducationSettingsPacketPayload() = default;
+
+    explicit EducationSettingsPacketPayload(::EducationLevelSettings);
     // NOLINTEND
 };

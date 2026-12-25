@@ -3,6 +3,9 @@
 #include "mc/_HeaderOutputPredefine.h"
 
 // auto generated inclusion list
+#if defined(LL_PLAT_S)
+#include "mc/deps/core/utility/EnableNonOwnerReferences.h"
+#endif
 #include "mc/deps/core/utility/NonOwnerPointer.h"
 #include "mc/resources/IStyleTextureInfoProvider.h"
 #include "mc/resources/ResourcePackListener.h"
@@ -10,13 +13,14 @@
 
 // auto generated forward declare list
 // clang-format off
-class BedrockLoadContext;
 class IMinecraftEventing;
 class LinkedAssetValidator;
 class ResourceLoadManager;
 class ResourcePackManager;
 namespace Bedrock::PubSub { class Subscription; }
+#if !defined(LL_PLAT_S)
 namespace PuvLoadData { struct TelemetryEventData; }
+#endif
 namespace SharedTypes::Beta::DataDrivenUI::Styling { struct Style; }
 namespace SharedTypes::v1_21_130::DataDrivenUI { struct ContainerFixedGridLayout; }
 namespace SharedTypes::v1_21_130::DataDrivenUI { struct ContainerLayout; }
@@ -43,45 +47,42 @@ namespace SharedTypes::v1_21_130::DataDrivenUI { struct PanelDecoration; }
 namespace SharedTypes::v1_21_130::DataDrivenUI { struct PanelSpacing; }
 namespace SharedTypes::v1_21_130::DataDrivenUI { struct PanelText; }
 namespace SharedTypes::v1_21_130::DataDrivenUI { struct ScrollableGridLayout; }
-namespace SharedTypes::v1_21_130::DataDrivenUI { struct UIComposition; }
-namespace SharedTypes::v1_21_130::DataDrivenUI { struct UIRoot; }
 namespace SharedTypes::v1_21_130::DataDrivenUI { struct Visibility; }
 namespace mce { class UUID; }
-class IStyleTextureInfoProvider;
 // clang-format on
 
 class DataDrivenUIRepository : public ::IDataDrivenUIRepository, public ::ResourcePackListener {
 public:
     // member variables
     // NOLINTBEGIN
-    ::ll::UntypedStorage<8, 24>  mUnkf7c36c;
-    ::ll::UntypedStorage<8, 24>  mUnka0c594;
-    ::ll::UntypedStorage<8, 8>   mUnk565d9e;
-    ::ll::UntypedStorage<8, 8>   mUnk93c79f;
-    ::ll::UntypedStorage<8, 24>  mUnkeed427;
-    ::ll::UntypedStorage<8, 8>   mUnk45cd72;
-    ::ll::UntypedStorage<8, 264> mUnk45c653;
-    ::ll::UntypedStorage<8, 264> mUnk952e0d;
-    ::ll::UntypedStorage<8, 264> mUnk7fd127;
-    ::ll::UntypedStorage<8, 264> mUnk37444b;
-    ::ll::UntypedStorage<8, 264> mUnka0c47b;
-    ::ll::UntypedStorage<8, 264> mUnk4cc14d;
-    ::ll::UntypedStorage<8, 24>  mUnk1ec5f7;
-    ::ll::UntypedStorage<8, 24>  mUnk64ee12;
-    ::ll::UntypedStorage<8, 24>  mUnk3f106d;
-    ::ll::UntypedStorage<8, 128> mUnkb4c13b;
+    ::ll::UntypedStorage<8, 24>                                         mUnk396a25;
+    ::ll::UntypedStorage<8, 24>                                         mUnke5db57;
+    ::ll::UntypedStorage<8, 8>                                          mUnk3e2bd4;
+    ::ll::UntypedStorage<8, 8>                                          mUnk89604c;
+    ::ll::UntypedStorage<8, 24>                                         mUnk4742af;
+    ::ll::UntypedStorage<8, 8>                                          mUnk7f9b4e;
+    ::ll::UntypedStorage<LL_PLATVAL_CA(8, 16), LL_PLATVAL_CA(264, 240)> mUnk25e97d;
+    ::ll::UntypedStorage<LL_PLATVAL_CA(8, 16), LL_PLATVAL_CA(264, 240)> mUnkb250be;
+    ::ll::UntypedStorage<LL_PLATVAL_CA(8, 16), LL_PLATVAL_CA(264, 240)> mUnk81cf20;
+    ::ll::UntypedStorage<LL_PLATVAL_CA(8, 16), LL_PLATVAL_CA(264, 240)> mUnkebf21d;
+    ::ll::UntypedStorage<LL_PLATVAL_CA(8, 16), LL_PLATVAL_CA(264, 240)> mUnk164be7;
+    ::ll::UntypedStorage<LL_PLATVAL_CA(8, 16), LL_PLATVAL_CA(264, 240)> mUnkb24a4c;
+    ::ll::UntypedStorage<8, 24>                                         mUnka3057c;
+    ::ll::UntypedStorage<8, 24>                                         mUnk631acd;
+    ::ll::UntypedStorage<8, 24>                                         mUnk617028;
+    ::ll::UntypedStorage<8, LL_PLATVAL_CA(128, 88)>                     mUnk9ce370;
     // NOLINTEND
-
-public:
-    // prevent constructor by default
-    DataDrivenUIRepository& operator=(DataDrivenUIRepository const&);
-    DataDrivenUIRepository(DataDrivenUIRepository const&);
-    DataDrivenUIRepository();
 
 public:
     // virtual functions
     // NOLINTBEGIN
+#if defined(LL_PLAT_S)
     virtual ~DataDrivenUIRepository() /*override*/ = default;
+#endif
+
+#if !defined(LL_PLAT_S)
+    virtual ~DataDrivenUIRepository() /*override*/;
+#endif
 
     virtual void setStyleTextureInfoProvider(::IStyleTextureInfoProvider& styleTextureInfoProvider) /*override*/;
 
@@ -89,7 +90,13 @@ public:
 
     virtual void onJsonResourcesChanged(::ResourcePackManager& resourcePackManager) /*override*/;
 
+#if !defined(LL_PLAT_A)
+    virtual void load(::ResourcePackManager const& resourcePackManager, bool betaApis) /*override*/;
+#endif
+
+#if defined(LL_PLAT_A)
     virtual void load(::ResourcePackManager const& resourcePackManager, bool const betaApis) /*override*/;
+#endif
 
     virtual bool hasRootDefinition(::std::string const& identifier) const /*override*/;
 
@@ -166,7 +173,7 @@ public:
 public:
     // member functions
     // NOLINTBEGIN
-#ifdef LL_PLAT_C
+#if !defined(LL_PLAT_S)
     MCNAPI DataDrivenUIRepository(
         ::Bedrock::NotNullNonOwnerPtr<::ResourceLoadManager> resourceLoadManager,
         ::ResourcePackManager&                               resourcePackManager,
@@ -174,45 +181,20 @@ public:
         ::Bedrock::NonOwnerPointer<::LinkedAssetValidator>   linkedAssetValidator
     );
 
-    MCNAPI void _initializeLoaders(
-        ::Puv::SlicedLoader<
-            ::SharedTypes::v1_21_130::DataDrivenUI::UIRoot,
-            nullptr_t,
-            nullptr_t,
-            nullptr_t,
-            ::SharedTypes::v1_21_130::DataDrivenUI::UIRoot>& rootLoader,
-        ::Puv::SlicedLoader<
-            ::SharedTypes::v1_21_130::DataDrivenUI::UIComposition,
-            nullptr_t,
-            nullptr_t,
-            nullptr_t,
-            ::SharedTypes::v1_21_130::DataDrivenUI::UIComposition>& compositionLoader,
-        bool const                                                  isBuiltinPack
-    );
-
-    MCNAPI void _initializeStyleContext(
-        ::Puv::SlicedLoader<
-            ::SharedTypes::Beta::DataDrivenUI::Styling::Style,
-            ::BedrockLoadContext,
-            nullptr_t,
-            ::SharedTypes::Beta::DataDrivenUI::Styling::Style,
-            ::SharedTypes::Beta::DataDrivenUI::Styling::Style>& styleLoader,
-        bool const                                              isBuiltinPack,
-        bool const                                              betaApis
-    );
-
-    MCNAPI void _initializeStyleLoader(
-        ::Puv::SlicedLoader<
-            ::SharedTypes::Beta::DataDrivenUI::Styling::Style,
-            ::BedrockLoadContext,
-            nullptr_t,
-            ::SharedTypes::Beta::DataDrivenUI::Styling::Style,
-            ::SharedTypes::Beta::DataDrivenUI::Styling::Style>& styleLoader,
-        bool const                                              isBuiltinPack
-    );
-
     MCNAPI void _loadAllDataDrivenUIData(::ResourcePackManager const& resourcePackManager);
+#endif
 
+#if defined(LL_PLAT_C)
+    MCNAPI bool _parseAndLoadUICompositionData(
+        char const*                        filenameStr,
+        ::std::string const&               fileData,
+        bool                               isBuiltinPack,
+        ::PuvLoadData::TelemetryEventData& eventData,
+        ::mce::UUID                        packId
+    );
+#endif
+
+#if defined(LL_PLAT_A)
     MCNAPI bool _parseAndLoadUICompositionData(
         char const*                        filenameStr,
         ::std::string const&               fileData,
@@ -220,7 +202,19 @@ public:
         ::PuvLoadData::TelemetryEventData& eventData,
         ::mce::UUID const                  packId
     );
+#endif
 
+#if defined(LL_PLAT_C)
+    MCNAPI bool _parseAndLoadUIRootData(
+        char const*                        filenameStr,
+        ::std::string const&               fileData,
+        bool                               isBuiltinPack,
+        ::PuvLoadData::TelemetryEventData& eventData,
+        ::mce::UUID                        packId
+    );
+#endif
+
+#if defined(LL_PLAT_A)
     MCNAPI bool _parseAndLoadUIRootData(
         char const*                        filenameStr,
         ::std::string const&               fileData,
@@ -228,7 +222,19 @@ public:
         ::PuvLoadData::TelemetryEventData& eventData,
         ::mce::UUID const                  packId
     );
+#endif
 
+#if defined(LL_PLAT_C)
+    MCNAPI bool _parseAndLoadUIStyleData(
+        char const*                        filenameStr,
+        ::std::string const&               fileData,
+        bool                               isBuiltinPack,
+        ::PuvLoadData::TelemetryEventData& eventData,
+        ::mce::UUID                        packId
+    );
+#endif
+
+#if defined(LL_PLAT_A)
     MCNAPI bool _parseAndLoadUIStyleData(
         char const*                        filenameStr,
         ::std::string const&               fileData,
@@ -240,10 +246,10 @@ public:
     // NOLINTEND
 
 public:
-    // constructor thunks
+    // special member functions without symbols
     // NOLINTBEGIN
-#ifdef LL_PLAT_C
-    MCNAPI void* $ctor(
+#if defined(LL_PLAT_S)
+    DataDrivenUIRepository(
         ::Bedrock::NotNullNonOwnerPtr<::ResourceLoadManager> resourceLoadManager,
         ::ResourcePackManager&                               resourcePackManager,
         ::IMinecraftEventing&                                eventing,
@@ -253,17 +259,54 @@ public:
     // NOLINTEND
 
 public:
+    // prevent constructor by default
+    // NOLINTBEGIN
+    DataDrivenUIRepository& operator=(DataDrivenUIRepository const&);
+    DataDrivenUIRepository();
+    DataDrivenUIRepository(DataDrivenUIRepository const&);
+    // NOLINTEND
+
+public:
+    // constructor thunks
+    // NOLINTBEGIN
+#if !defined(LL_PLAT_S)
+    MCNAPI void* $constructor(
+        ::Bedrock::NotNullNonOwnerPtr<::ResourceLoadManager> resourceLoadManager,
+        ::ResourcePackManager&                               resourcePackManager,
+        ::IMinecraftEventing&                                eventing,
+        ::Bedrock::NonOwnerPointer<::LinkedAssetValidator>   linkedAssetValidator
+    );
+#endif
+    // NOLINTEND
+
+public:
+    // destructor thunk
+    // NOLINTBEGIN
+#if defined(LL_PLAT_A)
+    MCNAPI void $destructor();
+#endif
+    // NOLINTEND
+
+public:
     // virtual function thunks
     // NOLINTBEGIN
-#ifdef LL_PLAT_C
+#if !defined(LL_PLAT_S)
     MCNAPI void $setStyleTextureInfoProvider(::IStyleTextureInfoProvider& styleTextureInfoProvider);
 
     MCNAPI void $onActiveResourcePacksChanged(::ResourcePackManager&);
 
     MCNAPI void $onJsonResourcesChanged(::ResourcePackManager& resourcePackManager);
+#endif
 
+#if defined(LL_PLAT_C)
+    MCNAPI void $load(::ResourcePackManager const& resourcePackManager, bool betaApis);
+#endif
+
+#if defined(LL_PLAT_A)
     MCNAPI void $load(::ResourcePackManager const& resourcePackManager, bool const betaApis);
+#endif
 
+#if !defined(LL_PLAT_S)
     MCNAPI bool $hasRootDefinition(::std::string const& identifier) const;
 
     MCNAPI ::std::vector<::std::variant<
@@ -335,7 +378,15 @@ public:
     MCNAPI ::std::optional<::IStyleTextureInfoProvider::Info>
     $getStyleTextureInfo(::std::string_view texturePath) const;
 #endif
+    // NOLINTEND
 
+public:
+    // vftables
+    // NOLINTBEGIN
+#if defined(LL_PLAT_A)
+    MCNAPI static void** $vftable();
 
+    MCNAPI static void** $vftableForResourcePackListener();
+#endif
     // NOLINTEND
 };

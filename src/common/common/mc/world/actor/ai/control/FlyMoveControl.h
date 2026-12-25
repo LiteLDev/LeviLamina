@@ -16,14 +16,38 @@ public:
     // virtual functions
     // NOLINTBEGIN
     virtual void tick(::MoveControlComponent& parent, ::Mob& mob) /*override*/;
+
+    virtual ~FlyMoveControl() /*override*/ = default;
+    // NOLINTEND
+
+public:
+    // member functions
+    // NOLINTBEGIN
+#if defined(LL_PLAT_A)
+    MCNAPI FlyMoveControl();
+#endif
+    // NOLINTEND
+
+public:
+    // special member functions without symbols
+    // NOLINTBEGIN
+#if !defined(LL_PLAT_A)
+    FlyMoveControl() = default;
+#endif
+    // NOLINTEND
+
+public:
+    // constructor thunks
+    // NOLINTBEGIN
+#if defined(LL_PLAT_A)
+    MCNAPI void* $constructor();
+#endif
     // NOLINTEND
 
 public:
     // virtual function thunks
     // NOLINTBEGIN
     MCNAPI void $tick(::MoveControlComponent& parent, ::Mob& mob);
-
-
     // NOLINTEND
 
 public:

@@ -4,19 +4,18 @@
 
 namespace renoir {
 
-struct SetIndexBufferCmd {
+#if defined(LL_PLAT_C)
+struct SetIndexBufferCmd
+#else
+struct alignas(8) SetIndexBufferCmd
+#endif
+{
 public:
     // member variables
     // NOLINTBEGIN
-    ::ll::UntypedStorage<4, 4> mUnke20410;
-    ::ll::UntypedStorage<4, 4> mUnkc7e157;
+    ::ll::UntypedStorage<4, 4> mUnk30de5e;
+    ::ll::UntypedStorage<4, 4> mUnkb276b0;
     // NOLINTEND
-
-public:
-    // prevent constructor by default
-    SetIndexBufferCmd& operator=(SetIndexBufferCmd const&);
-    SetIndexBufferCmd(SetIndexBufferCmd const&);
-    SetIndexBufferCmd();
 };
 
 } // namespace renoir

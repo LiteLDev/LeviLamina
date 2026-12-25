@@ -18,7 +18,13 @@ class ILevelBlockDestroyerProxy {
 public:
     // virtual functions
     // NOLINTBEGIN
+#if !defined(LL_PLAT_A)
     virtual ~ILevelBlockDestroyerProxy() = default;
+#endif
+
+#if defined(LL_PLAT_A)
+    virtual ~ILevelBlockDestroyerProxy();
+#endif
 
     virtual void sendEvents(
         ::LevelEventManager& levelEventManager,
@@ -30,5 +36,13 @@ public:
 
     virtual void
     dropResources(::BlockSource& region, ::BlockPos const& pos, ::Block const& block, ::Actor const* actorContext) = 0;
+    // NOLINTEND
+
+public:
+    // destructor thunk
+    // NOLINTBEGIN
+#if defined(LL_PLAT_A)
+    MCNAPI void $destructor();
+#endif
     // NOLINTEND
 };

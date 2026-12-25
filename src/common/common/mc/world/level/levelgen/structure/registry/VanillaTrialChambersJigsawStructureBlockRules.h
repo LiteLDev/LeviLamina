@@ -9,9 +9,11 @@ struct StructureTemplateRegistrationContext;
 // clang-format on
 
 namespace VanillaTrialChambersJigsawStructureBlockRules {
+
 // functions
 // NOLINTBEGIN
-MCNAPI void initialize(::StructureTemplateRegistrationContext&, ::JigsawStructureRegistry& registry);
+LL_PLATVAL_CA(MCAPI, MCNAPI)
+void initialize(::StructureTemplateRegistrationContext&, ::JigsawStructureRegistry& registry);
 // NOLINTEND
 
 } // namespace VanillaTrialChambersJigsawStructureBlockRules

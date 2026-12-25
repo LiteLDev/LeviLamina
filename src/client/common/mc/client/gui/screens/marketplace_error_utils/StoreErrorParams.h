@@ -11,14 +11,26 @@ struct StoreErrorParams {
 public:
     // member variables
     // NOLINTBEGIN
-    ::ll::TypedStorage<1, 1, bool>              isMarketplaceDisabled;
-    ::ll::TypedStorage<1, 1, ::StoreErrorCodes> marketplaceDisabledErrorCode;
-    ::ll::TypedStorage<8, 32, ::std::string>    marketplaceDisabledErrorText;
-    ::ll::TypedStorage<1, 1, bool>              doesServicesManagerHaveErrorStatus;
-    ::ll::TypedStorage<8, 32, ::std::string>    servicesManagerErrorStatusCode;
-    ::ll::TypedStorage<1, 1, bool>              canAccessStoreScreen;
-    ::ll::TypedStorage<1, 1, bool>              isNetworkAvailable;
-    ::ll::TypedStorage<1, 1, bool>              requiresNetworkOutageMessaging;
+    bool              isMarketplaceDisabled;
+    ::StoreErrorCodes marketplaceDisabledErrorCode;
+    ::std::string     marketplaceDisabledErrorText;
+    bool              doesServicesManagerHaveErrorStatus;
+    ::std::string     servicesManagerErrorStatusCode;
+    bool              canAccessStoreScreen;
+    bool              isNetworkAvailable;
+    bool              requiresNetworkOutageMessaging;
+    // NOLINTEND
+
+public:
+    // member functions
+    // NOLINTBEGIN
+    MCNAPI ~StoreErrorParams();
+    // NOLINTEND
+
+public:
+    // destructor thunk
+    // NOLINTBEGIN
+    MCNAPI void $destructor();
     // NOLINTEND
 };
 

@@ -6,7 +6,7 @@ struct HorizontalCollisionFlagComponent {
 public:
     // member variables
     // NOLINTBEGIN
-    ::ll::TypedStorage<1, 1, bool> mCollidedOnXAxis;
-    ::ll::TypedStorage<1, 1, bool> mCollidedOnZAxis;
+    bool mCollidedOnXAxis;
+    bool mCollidedOnZAxis;
     // NOLINTEND
 };

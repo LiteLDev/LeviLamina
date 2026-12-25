@@ -13,42 +13,43 @@ class InputEventQueue;
 class InputRenderContext;
 class RectangleArea;
 class TouchPointResults;
+struct TouchControlConfig;
 // clang-format on
 
 class TouchMoveAndTurnInteractControl : public ::TouchControl {
 public:
     // member variables
     // NOLINTBEGIN
-    ::ll::TypedStorage<8, 64, ::std::function<bool()>>                           mCondition;
-    ::ll::TypedStorage<8, 64, ::std::function<bool()>>                           mIsLeftHanded;
-    ::ll::TypedStorage<8, 64, ::std::function<bool()>>                           mJoystickAlwaysVisible;
-    ::ll::TypedStorage<8, 64, ::std::function<bool()>>                           mAltJoystickAlwaysVisible;
-    ::ll::TypedStorage<8, 64, ::std::function<bool()>>                           mAltStickEnabled;
-    ::ll::TypedStorage<8, 64, ::std::function<float()>>                          mThumbstickOpacity;
-    ::ll::TypedStorage<8, 64, ::std::function<bool()>>                           mStaticJoystick;
-    ::ll::TypedStorage<8, 64, ::std::function<bool()>>                           mStaticAltJoystick;
-    ::ll::TypedStorage<8, 64, ::std::function<::RectangleArea()>>                mDefaultMoveStickArea;
-    ::ll::TypedStorage<8, 64, ::std::function<::RectangleArea()>>                mDefaultAltStickArea;
-    ::ll::TypedStorage<8, 64, ::std::function<::RectangleArea()>>                mHotbarArea;
-    ::ll::TypedStorage<8, 64, ::std::function<bool()>>                           mJoystickVisibleWhenUnused;
-    ::ll::TypedStorage<8, 64, ::std::function<bool()>>                           mAltJoystickVisibleWhenUnused;
-    ::ll::TypedStorage<8, 64, ::std::function<bool()>>                           mShowActionButton;
-    ::ll::TypedStorage<8, 64, ::std::function<bool()>>                           mSprintOnMovement;
-    ::ll::TypedStorage<8, 64, ::std::function<bool()>>                           mIsInputSprinting;
-    ::ll::TypedStorage<8, 64, ::std::function<float()>>                          mClientActivePointer;
-    ::ll::TypedStorage<8, 64, ::std::function<bool()>>                           mIsInControlEditMode;
-    ::ll::TypedStorage<8, 64, ::std::function<::std::vector<::RectangleArea>()>> mGetInactiveAreasCallback;
-    ::ll::TypedStorage<4, 4, uint const>                                         mTurnInteractButtonId;
-    ::ll::TypedStorage<4, 4, uint const>                                         mTapButtonId;
-    ::ll::TypedStorage<4, 4, uint const>                                         mHoldButtonId;
-    ::ll::TypedStorage<4, 4, uint const>                                         mSprintButtonId;
-    ::ll::TypedStorage<8, 152, ::TouchMoveAndTurnControlState>                   mState;
+    ::std::function<bool()>                           mCondition;
+    ::std::function<bool()>                           mIsLeftHanded;
+    ::std::function<bool()>                           mJoystickAlwaysVisible;
+    ::std::function<bool()>                           mAltJoystickAlwaysVisible;
+    ::std::function<bool()>                           mAltStickEnabled;
+    ::std::function<float()>                          mThumbstickOpacity;
+    ::std::function<bool()>                           mStaticJoystick;
+    ::std::function<bool()>                           mStaticAltJoystick;
+    ::std::function<::RectangleArea()>                mDefaultMoveStickArea;
+    ::std::function<::RectangleArea()>                mDefaultAltStickArea;
+    ::std::function<::RectangleArea()>                mHotbarArea;
+    ::std::function<bool()>                           mJoystickVisibleWhenUnused;
+    ::std::function<bool()>                           mAltJoystickVisibleWhenUnused;
+    ::std::function<bool()>                           mShowActionButton;
+    ::std::function<bool()>                           mSprintOnMovement;
+    ::std::function<bool()>                           mIsInputSprinting;
+    ::std::function<float()>                          mClientActivePointer;
+    ::std::function<bool()>                           mIsInControlEditMode;
+    ::std::function<::std::vector<::RectangleArea>()> mGetInactiveAreasCallback;
+    uint const                                        mTurnInteractButtonId;
+    uint const                                        mTapButtonId;
+    uint const                                        mHoldButtonId;
+    uint const                                        mSprintButtonId;
+    ::TouchMoveAndTurnControlState                    mState;
     // NOLINTEND
 
 public:
     // virtual functions
     // NOLINTBEGIN
-    virtual ~TouchMoveAndTurnInteractControl() /*override*/ = default;
+    virtual ~TouchMoveAndTurnInteractControl() /*override*/;
 
     virtual void
     tick(::InputEventQueue& eventQueue, ::TouchPointResults& touchPointResults, int yAxisInversionFactor) /*override*/;
@@ -59,7 +60,9 @@ public:
 public:
     // member functions
     // NOLINTBEGIN
+#if defined(LL_PLAT_C)
     MCNAPI bool _isClientCurrentActivePointer(int processedPointerId) const;
+#endif
 
     MCNAPI void _renderJoystick(
         ::InputRenderContext&  context,
@@ -79,6 +82,18 @@ public:
 
     MCNAPI void _setPreviousActionPointer(int processedPointerId);
 
+#if defined(LL_PLAT_A)
+    MCNAPI void calculateTouchDeltaFromLastFrame(
+        float  x,
+        float  y,
+        float& prevX,
+        float& prevY,
+        float& dx,
+        float& dy,
+        int    yAxisInversionFactor
+    );
+#endif
+
     MCNAPI void drawJoystick(
         ::InputRenderContext& context,
         ::JoystickState       joystickState,
@@ -91,9 +106,32 @@ public:
     // NOLINTEND
 
 public:
+    // special member functions without symbols
+    // NOLINTBEGIN
+    TouchMoveAndTurnInteractControl(::TouchControlConfig const&, ::std::function<::std::vector<::RectangleArea>()>);
+
+    ::TouchMoveAndTurnInteractControl& operator=(::TouchMoveAndTurnInteractControl const&) = default;
+    // NOLINTEND
+
+public:
+    // prevent constructor by default
+    // NOLINTBEGIN
+    TouchMoveAndTurnInteractControl();
+    TouchMoveAndTurnInteractControl(TouchMoveAndTurnInteractControl const&);
+    // NOLINTEND
+
+public:
     // static functions
     // NOLINTBEGIN
     MCNAPI static void calibrateMoveDelta(float& dx, float& dy);
+    // NOLINTEND
+
+public:
+    // destructor thunk
+    // NOLINTBEGIN
+#if defined(LL_PLAT_A)
+    MCNAPI void $destructor();
+#endif
     // NOLINTEND
 
 public:
@@ -102,5 +140,13 @@ public:
     MCNAPI void $tick(::InputEventQueue& eventQueue, ::TouchPointResults& touchPointResults, int yAxisInversionFactor);
 
     MCNAPI void $render(::InputRenderContext& context) const;
+    // NOLINTEND
+
+public:
+    // vftables
+    // NOLINTBEGIN
+#if defined(LL_PLAT_A)
+    MCNAPI static void** $vftable();
+#endif
     // NOLINTEND
 };

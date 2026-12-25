@@ -26,7 +26,13 @@ namespace webrtc { class VoiceMediaReceiveChannelInterface; }
 namespace webrtc { class VoiceMediaSendChannelInterface; }
 namespace webrtc { struct AsyncSocketPacketOptions; }
 namespace webrtc { struct CryptoOptions; }
+#if defined(LL_PLAT_A)
+namespace webrtc { struct NetworkRoute; }
+#endif
 namespace webrtc { struct RtpExtension; }
+#if defined(LL_PLAT_A)
+namespace webrtc { struct SentPacketInfo; }
+#endif
 namespace webrtc { struct StreamParams; }
 // clang-format on
 
@@ -38,40 +44,34 @@ class BaseChannel : public ::webrtc::ChannelInterface,
 public:
     // member variables
     // NOLINTBEGIN
-    ::ll::UntypedStorage<8, 8>   mUnk117f8c;
-    ::ll::UntypedStorage<8, 8>   mUnk8da9d2;
-    ::ll::UntypedStorage<8, 8>   mUnkc323d3;
-    ::ll::UntypedStorage<8, 8>   mUnk5c7572;
-    ::ll::UntypedStorage<8, 8>   mUnk8c71db;
-    ::ll::UntypedStorage<8, 8>   mUnk35c471;
-    ::ll::UntypedStorage<8, 64>  mUnk8a4672;
-    ::ll::UntypedStorage<8, 64>  mUnk382937;
-    ::ll::UntypedStorage<8, 8>   mUnkb2a9f1;
-    ::ll::UntypedStorage<8, 24>  mUnka3ed7b;
-    ::ll::UntypedStorage<8, 24>  mUnkdf42f6;
-    ::ll::UntypedStorage<1, 1>   mUnk21901e;
-    ::ll::UntypedStorage<1, 1>   mUnk3de49a;
-    ::ll::UntypedStorage<1, 1>   mUnk6a591e;
-    ::ll::UntypedStorage<1, 1>   mUnk94ad59;
-    ::ll::UntypedStorage<4, 4>   mUnkbc057e;
-    ::ll::UntypedStorage<1, 1>   mUnke0e696;
-    ::ll::UntypedStorage<1, 1>   mUnk94a9ba;
-    ::ll::UntypedStorage<1, 1>   mUnkbe9cc1;
-    ::ll::UntypedStorage<8, 24>  mUnk16a138;
-    ::ll::UntypedStorage<8, 24>  mUnkb9f3f2;
-    ::ll::UntypedStorage<4, 4>   mUnkf8395f;
-    ::ll::UntypedStorage<4, 4>   mUnkaea4ec;
-    ::ll::UntypedStorage<8, 32>  mUnk345786;
-    ::ll::UntypedStorage<8, 24>  mUnk10a28a;
-    ::ll::UntypedStorage<8, 128> mUnk7306cf;
-    ::ll::UntypedStorage<8, 8>   mUnk908d87;
+    ::ll::UntypedStorage<8, 8>                                        mUnk5dd8e6;
+    ::ll::UntypedStorage<8, 8>                                        mUnkf10217;
+    ::ll::UntypedStorage<8, 8>                                        mUnkf59555;
+    ::ll::UntypedStorage<8, 8>                                        mUnk992a0b;
+    ::ll::UntypedStorage<8, 8>                                        mUnkb730d4;
+    ::ll::UntypedStorage<8, 8>                                        mUnk60aa2b;
+    ::ll::UntypedStorage<LL_PLATVAL_CA(8, 16), LL_PLATVAL_CA(64, 48)> mUnkc87d93;
+    ::ll::UntypedStorage<LL_PLATVAL_CA(8, 16), LL_PLATVAL_CA(64, 48)> mUnk1e7620;
+    ::ll::UntypedStorage<8, 8>                                        mUnkd99d21;
+    ::ll::UntypedStorage<8, 24>                                       mUnk3a791e;
+    ::ll::UntypedStorage<8, 24>                                       mUnkfa9e81;
+    ::ll::UntypedStorage<1, 1>                                        mUnk21901e;
+    ::ll::UntypedStorage<1, 1>                                        mUnk3de49a;
+    ::ll::UntypedStorage<1, 1>                                        mUnk6a591e;
+    ::ll::UntypedStorage<1, 1>                                        mUnk94ad59;
+    ::ll::UntypedStorage<4, 4>                                        mUnkefb705;
+    ::ll::UntypedStorage<1, 1>                                        mUnke0e696;
+    ::ll::UntypedStorage<1, 1>                                        mUnk94a9ba;
+    ::ll::UntypedStorage<1, 1>                                        mUnkbe9cc1;
+    ::ll::UntypedStorage<8, 24>                                       mUnkd94681;
+    ::ll::UntypedStorage<8, 24>                                       mUnkeab0fe;
+    ::ll::UntypedStorage<4, 4>                                        mUnk3f2580;
+    ::ll::UntypedStorage<4, 4>                                        mUnka92e4e;
+    ::ll::UntypedStorage<8, LL_PLATVAL_CA(32, 24)>                    mUnk7b987b;
+    ::ll::UntypedStorage<8, 24>                                       mUnk184969;
+    ::ll::UntypedStorage<8, LL_PLATVAL_CA(128, 96)>                   mUnkca919c;
+    ::ll::UntypedStorage<8, 8>                                        mUnk54a990;
     // NOLINTEND
-
-public:
-    // prevent constructor by default
-    BaseChannel& operator=(BaseChannel const&);
-    BaseChannel(BaseChannel const&);
-    BaseChannel();
 
 public:
     // virtual functions
@@ -132,17 +132,9 @@ public:
 
     virtual void UpdateMediaSendRecvState_w() = 0;
 
-    virtual bool SetLocalContent_w(
-        ::webrtc::MediaContentDescription const* content,
-        ::webrtc::SdpType                        type,
-        ::std::string&                           error_desc
-    ) = 0;
+    virtual bool SetLocalContent_w(::webrtc::MediaContentDescription const*, ::webrtc::SdpType, ::std::string&) = 0;
 
-    virtual bool SetRemoteContent_w(
-        ::webrtc::MediaContentDescription const* content,
-        ::webrtc::SdpType                        type,
-        ::std::string&                           error_desc
-    ) = 0;
+    virtual bool SetRemoteContent_w(::webrtc::MediaContentDescription const*, ::webrtc::SdpType, ::std::string&) = 0;
     // NOLINTEND
 
 public:
@@ -164,9 +156,24 @@ public:
 
     MCNAPI void ChannelWritable_n();
 
+#if defined(LL_PLAT_A)
+    MCNAPI bool ClearHandledPayloadTypes();
+#endif
+
     MCNAPI bool ConnectToRtpTransport_n();
 
     MCNAPI void DisableMedia_w();
+
+#if defined(LL_PLAT_A)
+    MCNAPI void DisconnectFromRtpTransport_n();
+
+    MCNAPI void EnableMedia_w();
+
+    MCNAPI ::std::vector<::webrtc::RtpExtension>
+    GetDeduplicatedRtpHeaderExtensions(::std::vector<::webrtc::RtpExtension> const& extensions);
+
+    MCNAPI bool IsReadyToSendMedia_w() const;
+#endif
 
     MCNAPI bool MaybeAddHandledPayloadType(int payload_type);
 
@@ -176,10 +183,24 @@ public:
         ::std::string&                                         error_desc
     );
 
+#if defined(LL_PLAT_A)
+    MCNAPI void OnNetworkRouteChanged(::std::optional<::webrtc::NetworkRoute> network_route);
+
+    MCNAPI void OnTransportReadyToSend(bool ready);
+
+    MCNAPI void OnWritableState(bool writable);
+#endif
+
     MCNAPI bool RegisterRtpDemuxerSink_w();
 
     MCNAPI bool
     SendPacket(bool rtcp, ::webrtc::CopyOnWriteBuffer* packet, ::webrtc::AsyncSocketPacketOptions const& options);
+
+#if defined(LL_PLAT_A)
+    MCNAPI bool SetPayloadTypeDemuxingEnabled_w(bool enabled);
+
+    MCNAPI void SignalSentPacket_n(::webrtc::SentPacketInfo const& sent_packet);
+#endif
 
     MCNAPI ::std::string ToString() const;
 
@@ -195,13 +216,27 @@ public:
         ::std::string&                           error_desc
     );
 
+#if defined(LL_PLAT_A)
+    MCNAPI void UpdateWritableState_n();
+#endif
+
+#if !defined(LL_PLAT_A)
     MCNAPI bool srtp_active() const;
+#endif
+    // NOLINTEND
+
+public:
+    // prevent constructor by default
+    // NOLINTBEGIN
+    BaseChannel& operator=(BaseChannel const&);
+    BaseChannel();
+    BaseChannel(BaseChannel const&);
     // NOLINTEND
 
 public:
     // constructor thunks
     // NOLINTBEGIN
-    MCNAPI void* $ctor(
+    MCNAPI void* $constructor(
         ::webrtc::TaskQueueBase*                                  worker_thread,
         ::webrtc::Thread*                                         network_thread,
         ::webrtc::TaskQueueBase*                                  signaling_thread,
@@ -217,7 +252,7 @@ public:
 public:
     // destructor thunk
     // NOLINTBEGIN
-    MCNAPI void $dtor();
+    MCNAPI void $destructor();
     // NOLINTEND
 
 public:
@@ -269,18 +304,22 @@ public:
     MCNAPI bool $SendPacket(::webrtc::CopyOnWriteBuffer* packet, ::webrtc::AsyncSocketPacketOptions const& options);
 
     MCNAPI bool $SendRtcp(::webrtc::CopyOnWriteBuffer* packet, ::webrtc::AsyncSocketPacketOptions const& options);
-
-
     // NOLINTEND
 
 public:
     // vftables
     // NOLINTBEGIN
-    MCNAPI static void** $vftableForRtpPacketSinkInterface();
+#if !defined(LL_PLAT_A)
+    MCNAPI static void** $vftableForChannelInterface();
+#endif
 
     MCNAPI static void** $vftableForMediaChannelNetworkInterface();
 
-    MCNAPI static void** $vftableForChannelInterface();
+    MCNAPI static void** $vftableForRtpPacketSinkInterface();
+
+#if defined(LL_PLAT_A)
+    MCNAPI static void** $vftable();
+#endif
     // NOLINTEND
 };
 

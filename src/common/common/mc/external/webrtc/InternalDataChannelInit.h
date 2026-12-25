@@ -10,45 +10,62 @@ namespace webrtc {
 struct InternalDataChannelInit : public ::webrtc::DataChannelInit {
 public:
     // InternalDataChannelInit inner types define
-    enum class OpenHandshakeRole : int {
-        KOpener = 0,
-        KAcker  = 1,
-        KNone   = 2,
+    enum class OpenHandshakeRole : LL_PLATVAL_CA(int, uint){
+        kOpener = 0,
+        kAcker  = 1,
+        kNone   = 2,
     };
 
 public:
     // member variables
     // NOLINTBEGIN
-    ::ll::UntypedStorage<4, 4> mUnkd3938c;
-    ::ll::UntypedStorage<4, 8> mUnk78fa4b;
+    ::ll::UntypedStorage<4, 4> mUnk11506a;
+    ::ll::UntypedStorage<4, 8> mUnk2129fd;
     // NOLINTEND
-
-public:
-    // prevent constructor by default
-    InternalDataChannelInit& operator=(InternalDataChannelInit const&);
-    InternalDataChannelInit(InternalDataChannelInit const&);
-    InternalDataChannelInit();
 
 public:
     // member functions
     // NOLINTBEGIN
     MCNAPI explicit InternalDataChannelInit(::webrtc::DataChannelInit const& base);
 
-    MCNAPI bool IsValid() const;
-
+#if !defined(LL_PLAT_A)
     MCNAPI ~InternalDataChannelInit();
+#endif
+
+    MCNAPI bool IsValid() const;
+    // NOLINTEND
+
+public:
+    // special member functions without symbols
+    // NOLINTBEGIN
+    InternalDataChannelInit() = default;
+    // NOLINTEND
+
+public:
+    // prevent constructor by default
+    // NOLINTBEGIN
+#if !defined(LL_PLAT_A)
+    InternalDataChannelInit& operator=(InternalDataChannelInit const&);
+    InternalDataChannelInit(InternalDataChannelInit const&);
+#endif
+
+#if defined(LL_PLAT_A)
+    InternalDataChannelInit& operator=(InternalDataChannelInit const&);
+#endif
     // NOLINTEND
 
 public:
     // constructor thunks
     // NOLINTBEGIN
-    MCNAPI void* $ctor(::webrtc::DataChannelInit const& base);
+    MCNAPI void* $constructor(::webrtc::DataChannelInit const& base);
     // NOLINTEND
 
 public:
     // destructor thunk
     // NOLINTBEGIN
-    MCNAPI void $dtor();
+#if !defined(LL_PLAT_A)
+    MCNAPI void $destructor();
+#endif
     // NOLINTEND
 };
 

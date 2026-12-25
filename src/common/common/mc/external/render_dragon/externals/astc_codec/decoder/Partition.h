@@ -8,31 +8,40 @@ struct Partition {
 public:
     // member variables
     // NOLINTBEGIN
-    ::ll::UntypedStorage<4, 12> mUnk6cea3b;
-    ::ll::UntypedStorage<4, 4>  mUnkd65059;
-    ::ll::UntypedStorage<4, 8>  mUnk501dd2;
-    ::ll::UntypedStorage<8, 24> mUnkb9ac60;
+    ::ll::UntypedStorage<4, 12> mUnk835a81;
+    ::ll::UntypedStorage<4, 4>  mUnkf5ec43;
+    ::ll::UntypedStorage<4, 8>  mUnk26f534;
+    ::ll::UntypedStorage<8, 24> mUnk68ea4f;
     // NOLINTEND
-
-public:
-    // prevent constructor by default
-    Partition& operator=(Partition const&);
-    Partition(Partition const&);
-    Partition();
 
 public:
     // member functions
     // NOLINTBEGIN
-#ifdef LL_PLAT_C
+#if defined(LL_PLAT_C)
     MCNAPI ~Partition();
+#endif
+    // NOLINTEND
+
+public:
+    // prevent constructor by default
+    // NOLINTBEGIN
+#if defined(LL_PLAT_S)
+    Partition& operator=(Partition const&);
+    Partition();
+#endif
+
+#if defined(LL_PLAT_C)
+    Partition& operator=(Partition const&);
+    Partition();
+    Partition(Partition const&);
 #endif
     // NOLINTEND
 
 public:
     // destructor thunk
     // NOLINTBEGIN
-#ifdef LL_PLAT_C
-    MCNAPI void $dtor();
+#if defined(LL_PLAT_C)
+    MCNAPI void $destructor();
 #endif
     // NOLINTEND
 };

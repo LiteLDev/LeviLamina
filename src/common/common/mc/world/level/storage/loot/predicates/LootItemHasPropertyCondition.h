@@ -7,6 +7,7 @@
 
 // auto generated forward declare list
 // clang-format off
+class HashedString;
 class LootTableContext;
 class Random;
 namespace Json { class Value; }
@@ -16,14 +17,8 @@ class LootItemHasPropertyCondition : public ::LootItemCondition {
 public:
     // member variables
     // NOLINTBEGIN
-    ::ll::UntypedStorage<8, 48> mUnkf8b73d;
+    ::ll::UntypedStorage<8, LL_PLATVAL_CA(48, 40)> mUnkeae570;
     // NOLINTEND
-
-public:
-    // prevent constructor by default
-    LootItemHasPropertyCondition& operator=(LootItemHasPropertyCondition const&);
-    LootItemHasPropertyCondition(LootItemHasPropertyCondition const&);
-    LootItemHasPropertyCondition();
 
 public:
     // virtual functions
@@ -31,6 +26,22 @@ public:
     virtual ::LootItemCondition::ConditionType getConditionType() const /*override*/;
 
     virtual bool _applies(::Random&, ::LootTableContext& context) /*override*/;
+
+    virtual ~LootItemHasPropertyCondition() /*override*/ = default;
+    // NOLINTEND
+
+public:
+    // special member functions without symbols
+    // NOLINTBEGIN
+    explicit LootItemHasPropertyCondition(::HashedString);
+    // NOLINTEND
+
+public:
+    // prevent constructor by default
+    // NOLINTBEGIN
+    LootItemHasPropertyCondition& operator=(LootItemHasPropertyCondition const&);
+    LootItemHasPropertyCondition();
+    LootItemHasPropertyCondition(LootItemHasPropertyCondition const&);
     // NOLINTEND
 
 public:
@@ -40,12 +51,26 @@ public:
     // NOLINTEND
 
 public:
+    // destructor thunk
+    // NOLINTBEGIN
+#if defined(LL_PLAT_A)
+    MCNAPI void $destructor();
+#endif
+    // NOLINTEND
+
+public:
     // virtual function thunks
     // NOLINTBEGIN
     MCNAPI ::LootItemCondition::ConditionType $getConditionType() const;
 
     MCNAPI bool $_applies(::Random&, ::LootTableContext& context);
+    // NOLINTEND
 
-
+public:
+    // vftables
+    // NOLINTBEGIN
+#if defined(LL_PLAT_A)
+    MCNAPI static void** $vftable();
+#endif
     // NOLINTEND
 };

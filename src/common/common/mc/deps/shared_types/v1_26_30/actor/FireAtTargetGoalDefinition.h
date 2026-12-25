@@ -9,6 +9,13 @@
 #include "mc/deps/shared_types/shared_types/FloatRange.h"
 #include "mc/deps/shared_types/v1_21_20/filter_groups/FilterGroupData.h"
 
+// auto generated forward declare list
+// clang-format off
+#if defined(LL_PLAT_A)
+namespace cereal { struct ReflectionCtx; }
+#endif
+// clang-format on
+
 namespace SharedTypes::v1_26_30 {
 
 struct FireAtTargetGoalDefinition : public ::SharedTypes::BaseGoalDefinition {
@@ -23,34 +30,62 @@ public:
     public:
         // member variables
         // NOLINTBEGIN
-        ::ll::TypedStorage<4, 4, ::SharedTypes::Legacy::ProjectileAnchor> mAnchor;
+        ::SharedTypes::Legacy::ProjectileAnchor mAnchor;
+        // NOLINTEND
+
+    public:
+        // special member functions without symbols
+        // NOLINTBEGIN
+        ProjectileAnchorProxy() = default;
+
+        explicit ProjectileAnchorProxy(::SharedTypes::Legacy::ProjectileAnchor);
         // NOLINTEND
     };
 
 public:
     // member variables
     // NOLINTBEGIN
-    ::ll::TypedStorage<8, 232, ::SharedTypes::v1_21_20::FilterGroupData> mFilters;
-    ::ll::TypedStorage<4, 8, ::SharedTypes::FloatRange>                  mAttackRange;
-    ::ll::TypedStorage<4, 4, float>                                      mAttackCooldownInSeconds;
-    ::ll::TypedStorage<4, 4, float>                                      mPreShootDelayInSeconds;
-    ::ll::TypedStorage<4, 4, float>                                      mPostShootDelayInSeconds;
-    ::ll::TypedStorage<4, 4, float>                                      mMaxHeadRotationX;
-    ::ll::TypedStorage<4, 4, float>                                      mMaxHeadRotationY;
-    ::ll::TypedStorage<4, 4, float>                                      mRangedFOV;
-    ::ll::TypedStorage<8, 32, ::std::string>                             mProjectileDefinition;
-    ::ll::TypedStorage<4, 4, ::SharedTypes::v1_26_30::FireAtTargetGoalDefinition::ProjectileAnchorProxy>
-                                      mOwnerAnchorProxy;
-    ::ll::TypedStorage<4, 12, ::Vec3> mOwnerOffset;
-    ::ll::TypedStorage<4, 4, ::SharedTypes::v1_26_30::FireAtTargetGoalDefinition::ProjectileAnchorProxy>
-                                      mTargetAnchorProxy;
-    ::ll::TypedStorage<4, 12, ::Vec3> mTargetOffset;
+    ::SharedTypes::v1_21_20::FilterGroupData                                   mFilters;
+    ::SharedTypes::FloatRange                                                  mAttackRange;
+    float                                                                      mAttackCooldownInSeconds;
+    float                                                                      mPreShootDelayInSeconds;
+    float                                                                      mPostShootDelayInSeconds;
+    float                                                                      mMaxHeadRotationX;
+    float                                                                      mMaxHeadRotationY;
+    float                                                                      mRangedFOV;
+    ::std::string                                                              mProjectileDefinition;
+    ::SharedTypes::v1_26_30::FireAtTargetGoalDefinition::ProjectileAnchorProxy mOwnerAnchorProxy;
+    ::Vec3                                                                     mOwnerOffset;
+    ::SharedTypes::v1_26_30::FireAtTargetGoalDefinition::ProjectileAnchorProxy mTargetAnchorProxy;
+    ::Vec3                                                                     mTargetOffset;
+    // NOLINTEND
+
+public:
+    // member functions
+    // NOLINTBEGIN
+    MCNAPI ~FireAtTargetGoalDefinition();
+    // NOLINTEND
+
+public:
+    // static functions
+    // NOLINTBEGIN
+#if defined(LL_PLAT_A)
+    MCNAPI static void bindType(::cereal::ReflectionCtx& ctx);
+#endif
     // NOLINTEND
 
 public:
     // static variables
     // NOLINTBEGIN
-    MCNAPI static ::std::string_view const& NAME();
+#if !defined(LL_PLAT_A)
+    MCAPI static ::std::string_view const& NAME();
+#endif
+    // NOLINTEND
+
+public:
+    // destructor thunk
+    // NOLINTBEGIN
+    MCNAPI void $destructor();
     // NOLINTEND
 };
 

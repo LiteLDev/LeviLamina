@@ -16,16 +16,17 @@ class BlockPos;
 class BlockSource;
 class Tessellator;
 class Vec3;
-struct DimensionType;
 namespace ClientBlockPipeline { class Description; }
 namespace ClientBlockPipeline { class Material; }
 namespace ClientBlockPipeline { class MaterialRepository; }
 namespace ClientBlockPipeline { class TessellatorContext; }
 namespace VanillaBlockTessellation { struct Config; }
 namespace mce::framebuilder { struct FrameLightingModelCapabilities; }
+struct DimensionType;
 // clang-format on
 
 namespace VanillaBlockTessellation {
+
 // functions
 // NOLINTBEGIN
 MCNAPI ::std::unique_ptr<::ClientBlockPipeline::Description> _createMaterialOverridePipelineDescription(
@@ -39,6 +40,19 @@ _createSingleBlockPipelineDescription(::VanillaBlockTessellation::Config const& 
 MCNAPI ::std::unique_ptr<::ClientBlockPipeline::Description>
 _createWorldPipelineDescription(::VanillaBlockTessellation::Config const& config);
 
+#if defined(LL_PLAT_C)
+MCNAPI void _tessellateBlockWithPipeline(
+    ::Tessellator&                         tessellator,
+    ::Block const&                         block,
+    ::VanillaBlockTessellation::Config&&   config,
+    ::ClientBlockPipeline::VisualReference visualReference,
+    ::Vec3                                 postTransformOffset,
+    ::BlockSource*                         region,
+    ::BlockPos const&                      blockPos
+);
+#endif
+
+#if defined(LL_PLAT_A)
 MCNAPI void _tessellateBlockWithPipeline(
     ::Tessellator&                               tessellator,
     ::Block const&                               block,
@@ -48,6 +62,7 @@ MCNAPI void _tessellateBlockWithPipeline(
     ::BlockSource*                               region,
     ::BlockPos const&                            blockPos
 );
+#endif
 
 MCNAPI ::VanillaBlockTessellation::Config createCrackPipelineConfig(
     ::std::shared_ptr<::ClientBlockPipeline::MaterialRepository>      materialRepository,
@@ -79,6 +94,19 @@ MCNAPI void tessellateBlockInWorld(
     ::mce::framebuilder::FrameLightingModelCapabilities const& lightingModelCaps,
     ::Vec3 const&                                              postTransformOffset
 );
+
+#if defined(LL_PLAT_A)
+MCNAPI ::VanillaBlockTessellation::Config createGuiPipelineConfig(
+    ::std::shared_ptr<::ClientBlockPipeline::MaterialRepository> materialRepository,
+    ::std::array<float, 6> const&                                dimensionDimmingScalars
+);
+
+MCNAPI ::VanillaBlockTessellation::Config
+createHighlightPipelineConfig(::std::shared_ptr<::ClientBlockPipeline::MaterialRepository> materialRepository);
+
+MCNAPI ::std::unique_ptr<::ClientBlockPipeline::Description>
+createPipelineFromConfig(::VanillaBlockTessellation::Config&& config);
+#endif
 // NOLINTEND
 
 // static variables

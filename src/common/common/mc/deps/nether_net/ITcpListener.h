@@ -16,10 +16,23 @@ class ITcpListener {
 public:
     // virtual functions
     // NOLINTBEGIN
-    virtual ~ITcpListener() = default;
+#if !defined(LL_PLAT_A)
+    virtual ~ITcpListener();
+#endif
 
+#if defined(LL_PLAT_A)
+    virtual ~ITcpListener() = default;
+#endif
+
+#if !defined(LL_PLAT_A)
     virtual void
     setAcceptHandler(::brstd::move_only_function<void(::std::unique_ptr<::NetherNet::ITcpSocket>) const> handler) = 0;
+#endif
+
+#if defined(LL_PLAT_A)
+    virtual void
+        setAcceptHandler(::brstd::move_only_function<void(::std::unique_ptr<::NetherNet::ITcpSocket>) const>) = 0;
+#endif
 
     virtual ushort getLocalPort() const = 0;
     // NOLINTEND

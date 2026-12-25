@@ -23,14 +23,10 @@ public:
 public:
     // member variables
     // NOLINTBEGIN
-    ::ll::TypedStorage<8, 432, ::std::optional<::ScriptModuleMinecraft::ScriptActorFilter>> mPlayerFilter;
-    ::ll::TypedStorage<8, 168, ::std::optional<::ScriptModuleMinecraft::ScriptBlockFilter>> mBlockFilter;
-    ::ll::TypedStorage<8, 80, ::std::optional<::ScriptModuleMinecraft::ScriptItemFilter>>   mItemFilter;
+    ::std::optional<::ScriptModuleMinecraft::ScriptActorFilter> mPlayerFilter;
+    ::std::optional<::ScriptModuleMinecraft::ScriptBlockFilter> mBlockFilter;
+    ::std::optional<::ScriptModuleMinecraft::ScriptItemFilter>  mItemFilter;
     // NOLINTEND
-
-public:
-    // prevent constructor by default
-    ScriptPlayerCraftRecipeEventFilter();
 
 public:
     // member functions
@@ -39,10 +35,17 @@ public:
         ::ScriptModuleMinecraft::EventFilters::ScriptPlayerCraftRecipeEventFilter const&
     );
 
+    MCNAPI ~ScriptPlayerCraftRecipeEventFilter();
+
     MCNAPI ::ScriptModuleMinecraft::EventFilters::ScriptPlayerCraftRecipeEventFilter&
     operator=(::ScriptModuleMinecraft::EventFilters::ScriptPlayerCraftRecipeEventFilter const&);
 
     MCNAPI bool shouldAllow(::ScriptModuleMinecraft::EventFilters::ScriptPlayerCraftRecipeEventFilterData const& data);
+
+#if defined(LL_PLAT_A)
+    MCNAPI
+    ScriptPlayerCraftRecipeEventFilter(::ScriptModuleMinecraft::EventFilters::ScriptPlayerCraftRecipeEventFilter&&);
+#endif
     // NOLINTEND
 
 public:
@@ -54,7 +57,17 @@ public:
 public:
     // constructor thunks
     // NOLINTBEGIN
-    MCNAPI void* $ctor(::ScriptModuleMinecraft::EventFilters::ScriptPlayerCraftRecipeEventFilter const&);
+    MCNAPI void* $constructor(::ScriptModuleMinecraft::EventFilters::ScriptPlayerCraftRecipeEventFilter const&);
+
+#if defined(LL_PLAT_A)
+    MCNAPI void* $constructor(::ScriptModuleMinecraft::EventFilters::ScriptPlayerCraftRecipeEventFilter&&);
+#endif
+    // NOLINTEND
+
+public:
+    // destructor thunk
+    // NOLINTBEGIN
+    MCNAPI void $destructor();
     // NOLINTEND
 };
 

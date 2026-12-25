@@ -6,12 +6,12 @@
 #include "mc/deps/nether_net/ContextProxy.h"
 #include "mc/external/sigslot/has_slots.h"
 #include "mc/external/sigslot/signal_with_thread_policy.h"
-#include "mc/external/sigslot/single_threaded.h"
 #include "mc/external/webrtc/scoped_refptr.h"
 
 // auto generated forward declare list
 // clang-format off
 namespace NetherNet { class HttpServer; }
+namespace sigslot { class single_threaded; }
 namespace webrtc { class PendingTaskSafetyFlag; }
 namespace webrtc { class Socket; }
 // clang-format on
@@ -19,32 +19,28 @@ namespace webrtc { class Socket; }
 namespace NetherNet {
 
 class HttpConnection : public ::NetherNet::ContextProxy,
-                       public ::sigslot::has_slots<::sigslot::single_threaded>,
-                       public ::std::enable_shared_from_this<::NetherNet::HttpConnection> {
+                       public LL_PLATVAL_CA(
+                           ::sigslot::has_slots,
+                           ::std::enable_shared_from_this
+                       )<LL_PLATVAL_CA(::sigslot::single_threaded, ::NetherNet::HttpConnection)>,
+                       public LL_PLATVAL_CA(
+                           ::std::enable_shared_from_this,
+                           ::sigslot::has_slots
+                       )<LL_PLATVAL_CA(::NetherNet::HttpConnection, ::sigslot::single_threaded)> {
 public:
     // member variables
     // NOLINTBEGIN
-    ::ll::TypedStorage<
-        8,
-        48,
-        ::sigslot::signal_with_thread_policy<::sigslot::single_threaded, ::NetherNet::HttpConnection*>>
-                                                                                       SignalClosed;
-    ::ll::TypedStorage<8, 8, ::NetherNet::HttpServer&>                                 mServer;
-    ::ll::TypedStorage<8, 8, ::std::unique_ptr<::webrtc::Socket>>                      mSocket;
-    ::ll::TypedStorage<8, 32, ::std::string>                                           mBuffer;
-    ::ll::TypedStorage<8, 8, ::webrtc::scoped_refptr<::webrtc::PendingTaskSafetyFlag>> mSafetyFlag;
+    ::sigslot::signal_with_thread_policy<::sigslot::single_threaded, ::NetherNet::HttpConnection*> SignalClosed;
+    ::NetherNet::HttpServer&                                                                       mServer;
+    ::std::unique_ptr<::webrtc::Socket>                                                            mSocket;
+    ::std::string                                                                                  mBuffer;
+    ::webrtc::scoped_refptr<::webrtc::PendingTaskSafetyFlag>                                       mSafetyFlag;
     // NOLINTEND
-
-public:
-    // prevent constructor by default
-    HttpConnection& operator=(HttpConnection const&);
-    HttpConnection(HttpConnection const&);
-    HttpConnection();
 
 public:
     // virtual functions
     // NOLINTBEGIN
-    virtual ~HttpConnection() /*override*/ = default;
+    virtual ~HttpConnection() /*override*/;
     // NOLINTEND
 
 public:
@@ -52,7 +48,39 @@ public:
     // NOLINTBEGIN
     MCNAPI void _onCloseEvent(::webrtc::Socket*, int);
 
-    MCAPI void _onReadEvent(::webrtc::Socket*);
+    LL_PLATVAL_CA(MCAPI, MCNAPI) void _onReadEvent(::webrtc::Socket*);
+    // NOLINTEND
+
+public:
+    // special member functions without symbols
+    // NOLINTBEGIN
+    HttpConnection(::NetherNet::HttpServer&, ::std::unique_ptr<::webrtc::Socket>);
+    // NOLINTEND
+
+public:
+    // prevent constructor by default
+    // NOLINTBEGIN
+    HttpConnection& operator=(HttpConnection const&);
+    HttpConnection();
+    HttpConnection(HttpConnection const&);
+    // NOLINTEND
+
+public:
+    // destructor thunk
+    // NOLINTBEGIN
+#if defined(LL_PLAT_A)
+    MCNAPI void $destructor();
+#endif
+    // NOLINTEND
+
+public:
+    // vftables
+    // NOLINTBEGIN
+#if defined(LL_PLAT_A)
+    MCNAPI static void** $vftable();
+
+    MCNAPI static void** $vftableForhas_slots();
+#endif
     // NOLINTEND
 };
 

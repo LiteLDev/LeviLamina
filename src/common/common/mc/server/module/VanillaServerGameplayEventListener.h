@@ -4,19 +4,19 @@
 
 // auto generated inclusion list
 #include "mc/world/actor/ActorInitializationMethod.h"
-#include "mc/world/events/ActorEventListener.h"
-#include "mc/world/events/BlockEventListener.h"
 #include "mc/world/events/EventListenerDispatcher.h"
 #include "mc/world/events/EventResult.h"
-#include "mc/world/events/LevelEventListener.h"
-#include "mc/world/events/PlayerEventListener.h"
 
 // auto generated forward declare list
 // clang-format off
 class Actor;
+class ActorEventListener;
 class Block;
+class BlockEventListener;
 class BlockPos;
+class LevelEventListener;
 class Player;
+class PlayerEventListener;
 struct ActorHurtEvent;
 struct PlayerDamageEvent;
 struct PlayerOpenContainerEvent;
@@ -31,9 +31,11 @@ public:
     // NOLINTBEGIN
     virtual ::EventResult onEvent(::ActorHurtEvent const& actorHurtEvent) /*override*/;
 
+#if !defined(LL_PLAT_A)
     virtual ::EventResult onEvent(::PlayerDamageEvent const& playerDamageEvent) /*override*/;
 
     virtual ::EventResult onEvent(::PlayerOpenContainerEvent const& playerOpenContainerEvent) /*override*/;
+#endif
 
     virtual ::EventResult onActorCreationAttemptFailed(::Actor& actor, ::std::string_view message) /*override*/;
 
@@ -47,6 +49,22 @@ public:
         ::BlockPos const& pos,
         bool              isUnderwater
     ) /*override*/;
+
+#if defined(LL_PLAT_A)
+    virtual ::EventResult onEvent(::PlayerDamageEvent const& playerDamageEvent) /*override*/;
+
+    virtual ::EventResult onEvent(::PlayerOpenContainerEvent const& playerOpenContainerEvent) /*override*/;
+#endif
+
+    virtual ~VanillaServerGameplayEventListener() /*override*/ = default;
+    // NOLINTEND
+
+public:
+    // destructor thunk
+    // NOLINTBEGIN
+#if defined(LL_PLAT_A)
+    MCNAPI void $destructor();
+#endif
     // NOLINTEND
 
 public:
@@ -54,9 +72,11 @@ public:
     // NOLINTBEGIN
     MCNAPI ::EventResult $onEvent(::ActorHurtEvent const& actorHurtEvent);
 
+#if !defined(LL_PLAT_A)
     MCNAPI ::EventResult $onEvent(::PlayerDamageEvent const& playerDamageEvent);
 
     MCAPI ::EventResult $onEvent(::PlayerOpenContainerEvent const& playerOpenContainerEvent);
+#endif
 
     MCNAPI ::EventResult $onActorCreationAttemptFailed(::Actor& actor, ::std::string_view message);
 
@@ -67,18 +87,27 @@ public:
     MCNAPI ::EventResult
     $onBlockPlacedByPlayer(::Player& player, ::Block const& placedBlock, ::BlockPos const& pos, bool isUnderwater);
 
+#if defined(LL_PLAT_A)
+    MCNAPI ::EventResult $onEvent(::PlayerDamageEvent const& playerDamageEvent);
 
+    MCNAPI ::EventResult $onEvent(::PlayerOpenContainerEvent const& playerOpenContainerEvent);
+#endif
     // NOLINTEND
 
 public:
     // vftables
     // NOLINTBEGIN
-    MCNAPI static void** $vftableForEventListenerDispatcherLevelEventListener();
-
-    MCNAPI static void** $vftableForEventListenerDispatcherActorEventListener();
-
-    MCNAPI static void** $vftableForEventListenerDispatcherBlockEventListener();
-
-    MCNAPI static void** $vftableForEventListenerDispatcherPlayerEventListener();
+#if defined(LL_PLAT_A)
+    MCNAPI static void** $vftable();
+#endif
     // NOLINTEND
 };
+
+// virtual function this bases
+// NOLINTBEGIN
+// clang-format off
+#if !defined(LL_PLAT_A)
+LL_VIRTUAL_THIS_BASE(::VanillaServerGameplayEventListener, $onEvent, ::EventResult(::PlayerOpenContainerEvent const&), ::EventListenerDispatcher<::PlayerEventListener>);
+#endif
+// clang-format on
+// NOLINTEND

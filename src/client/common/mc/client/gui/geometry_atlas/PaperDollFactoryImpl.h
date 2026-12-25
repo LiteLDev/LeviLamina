@@ -19,6 +19,8 @@ public:
     // NOLINTBEGIN
     virtual ::std::shared_ptr<::GeometryAtlas::PaperDollHandle> createDoll(::std::unique_ptr<::PropertyBag> bag) const
         /*override*/;
+
+    virtual ~PaperDollFactoryImpl() /*override*/ = default;
     // NOLINTEND
 
 public:

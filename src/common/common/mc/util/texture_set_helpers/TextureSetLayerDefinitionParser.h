@@ -3,14 +3,18 @@
 #include "mc/_HeaderOutputPredefine.h"
 
 // auto generated inclusion list
+#if !defined(LL_PLAT_S)
 #include "mc/deps/core_graphics/TextureSetLayerType.h"
-#include "mc/util/json_util/JsonParseState.h"
-#include "mc/util/json_util/JsonSchemaObjectNode.h"
+#endif
 
 // auto generated forward declare list
 // clang-format off
+#if !defined(LL_PLAT_S)
 namespace JsonUtil { class EmptyClass; }
+namespace JsonUtil { template <typename T0, typename T1> class JsonParseState; }
+namespace JsonUtil { template <typename T0, typename T1> class JsonSchemaObjectNode; }
 namespace cg { class TextureSetDefinition; }
+#endif
 // clang-format on
 
 namespace TextureSetHelpers {
@@ -19,7 +23,7 @@ class TextureSetLayerDefinitionParser {
 public:
     // static functions
     // NOLINTBEGIN
-#ifdef LL_PLAT_C
+#if !defined(LL_PLAT_S)
     MCNAPI static void _buildTextureSetLayerSchema_v1_16_100(
         ::JsonUtil::JsonSchemaObjectNode<
             ::JsonUtil::JsonParseState<::JsonUtil::EmptyClass, ::cg::TextureSetDefinition>,

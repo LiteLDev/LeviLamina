@@ -17,6 +17,7 @@ class ScreenContext;
 namespace Core { class Path; }
 namespace cg { class ImageBuffer; }
 namespace mce { class Color; }
+namespace mce { class TextureGroup; }
 // clang-format on
 
 class TrueTypeFont : public ::Font {
@@ -32,12 +33,28 @@ public:
     public:
         // member variables
         // NOLINTBEGIN
-        ::ll::TypedStorage<8, 160, ::stbtt_fontinfo> info;
-        ::ll::TypedStorage<4, 4, float>              scale;
-        ::ll::TypedStorage<4, 4, int>                ascent;
-        ::ll::TypedStorage<4, 4, int>                descent;
-        ::ll::TypedStorage<4, 4, int>                lineGap;
-        ::ll::TypedStorage<8, 32, ::std::string>     resourceData;
+        ::ll::UntypedStorage<8, 160> info;
+        float                        scale;
+        int                          ascent;
+        int                          descent;
+        int                          lineGap;
+        ::std::string                resourceData;
+        // NOLINTEND
+
+    public:
+        // member functions
+        // NOLINTBEGIN
+#if defined(LL_PLAT_C)
+        MCNAPI ~LoadedFontInformation();
+#endif
+        // NOLINTEND
+
+    public:
+        // destructor thunk
+        // NOLINTBEGIN
+#if defined(LL_PLAT_C)
+        MCNAPI void $destructor();
+#endif
         // NOLINTEND
     };
 
@@ -45,33 +62,37 @@ public:
     public:
         // member variables
         // NOLINTBEGIN
-        ::ll::TypedStorage<4, 7168, ::stbtt_packedchar[256]> characterInfo;
-        ::ll::TypedStorage<4, 4, int>                        atlasPageSize;
+        ::ll::UntypedStorage<4, 7168> characterInfo;
+        int                           atlasPageSize;
         // NOLINTEND
     };
 
 public:
     // member variables
     // NOLINTBEGIN
-    ::ll::TypedStorage<8, 64, ::std::unordered_map<int, ::TrueTypeFont::PageOfGlyphs>> mGlyphSheets;
-    ::ll::TypedStorage<8, 64, ::std::unordered_set<int>>                               mSheetsThatFailedToRender;
-    ::ll::TypedStorage<8, 208, ::TrueTypeFont::LoadedFontInformation>                  mLoadedFontInformation;
-    ::ll::TypedStorage<8, 32, ::Core::PathBuffer<::std::string>>                       mFontFile;
-    ::ll::TypedStorage<4, 4, uint>                                                     mVersion;
-    ::ll::TypedStorage<1, 1, uchar>                                                    mDefaultRenderSize;
-    ::ll::TypedStorage<2, 2, ushort>                                                   mDefaultAtlasPageSize;
-    ::ll::TypedStorage<4, 4, float>                                                    mRenderSizeToGameSizeScalar;
-    ::ll::TypedStorage<8, 24, ::std::vector<::std::pair<::ResourceLocation, ::std::shared_ptr<::cg::ImageBuffer>>>>
-                                                  mTexturesToUpload;
-    ::ll::TypedStorage<1, 1, bool>                mIsReloading;
-    ::ll::TypedStorage<8, 8, ::std::shared_mutex> mGlyphSheetMutex;
-    ::ll::TypedStorage<1, 1, bool>                mIsGlyphSheetBuilt;
+    ::std::unordered_map<int, ::TrueTypeFont::PageOfGlyphs>                              mGlyphSheets;
+    ::std::unordered_set<int>                                                            mSheetsThatFailedToRender;
+    ::TrueTypeFont::LoadedFontInformation                                                mLoadedFontInformation;
+    ::Core::PathBuffer<::std::string>                                                    mFontFile;
+    uint                                                                                 mVersion;
+    uchar                                                                                mDefaultRenderSize;
+    ushort                                                                               mDefaultAtlasPageSize;
+    float                                                                                mRenderSizeToGameSizeScalar;
+    ::std::vector<::std::pair<::ResourceLocation, ::std::shared_ptr<::cg::ImageBuffer>>> mTexturesToUpload;
+    bool                                                                                 mIsReloading;
+#if defined(LL_PLAT_C)
+    ::std::shared_mutex mGlyphSheetMutex;
+#endif
+#if defined(LL_PLAT_A)
+    alignas(4)::std::shared_timed_mutex mGlyphSheetMutex;
+#endif
+    bool mIsGlyphSheetBuilt;
     // NOLINTEND
 
 public:
     // virtual functions
     // NOLINTBEGIN
-    virtual ~TrueTypeFont() /*override*/ = default;
+    virtual ~TrueTypeFont() /*override*/;
 
     virtual void loadFontData(bool uploadTextureImmediately) /*override*/;
 
@@ -125,8 +146,15 @@ public:
         bool                              unicode
     ) /*override*/;
 
+#if defined(LL_PLAT_C)
+    virtual ::Core::PathBuffer<::std::string>
+    getUnicodeFontNameWithPage(::Core::Path const& fontName, uchar page) const;
+#endif
+
+#if defined(LL_PLAT_A)
     virtual ::Core::PathBuffer<::std::string>
     getUnicodeFontNameWithPage(::Core::Path const& fontName, uchar const page) const;
+#endif
 
     virtual void switchFontsource(::Core::Path const&, ::Core::Path const&) /*override*/;
 
@@ -144,9 +172,39 @@ public:
     // NOLINTEND
 
 public:
+    // special member functions without symbols
+    // NOLINTBEGIN
+#if defined(LL_PLAT_C)
+    TrueTypeFont(::std::string const&, uint, uchar, ushort, ::std::shared_ptr<::mce::TextureGroup>, bool);
+#endif
+
+#if defined(LL_PLAT_A)
+    TrueTypeFont(::std::string const&, uint, uchar const, ushort const, ::std::shared_ptr<::mce::TextureGroup>, bool);
+#endif
+    // NOLINTEND
+
+public:
+    // prevent constructor by default
+    // NOLINTBEGIN
+    TrueTypeFont();
+    // NOLINTEND
+
+public:
     // static variables
     // NOLINTBEGIN
     MCNAPI static uint const& CACHE_VERSION();
+
+#if defined(LL_PLAT_A)
+    MCNAPI static ushort const& DEFAULT_ATLAS_PAGE_SIZE();
+#endif
+    // NOLINTEND
+
+public:
+    // destructor thunk
+    // NOLINTBEGIN
+#if defined(LL_PLAT_A)
+    MCNAPI void $destructor();
+#endif
     // NOLINTEND
 
 public:
@@ -203,12 +261,27 @@ public:
         bool                              unicode
     );
 
+#if defined(LL_PLAT_C)
+    MCNAPI ::Core::PathBuffer<::std::string>
+    $getUnicodeFontNameWithPage(::Core::Path const& fontName, uchar page) const;
+#endif
+
+#if defined(LL_PLAT_A)
     MCNAPI ::Core::PathBuffer<::std::string>
     $getUnicodeFontNameWithPage(::Core::Path const& fontName, uchar const page) const;
+#endif
 
     MCNAPI void $switchFontsource(::Core::Path const&, ::Core::Path const&);
 
     MCNAPI ::std::pair<::Core::PathBuffer<::std::string> const&, ::Core::PathBuffer<::std::string> const&>
     $getFontSources() const;
+    // NOLINTEND
+
+public:
+    // vftables
+    // NOLINTBEGIN
+#if defined(LL_PLAT_A)
+    MCNAPI static void** $vftable();
+#endif
     // NOLINTEND
 };

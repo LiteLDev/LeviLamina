@@ -5,12 +5,12 @@
 // auto generated inclusion list
 #include "mc/world/item/ChemistryItem.h"
 #include "mc/world/item/HandSlot.h"
+#include "mc/world/item/Item.h"
 #include "mc/world/item/ItemUseMethod.h"
 
 // auto generated forward declare list
 // clang-format off
 class CompoundTag;
-class Item;
 class ItemDescriptor;
 class ItemStack;
 class ItemStackBase;
@@ -36,6 +36,46 @@ public:
     virtual ::Item& setIconInfo(::std::string const& name, int id) /*override*/;
 
     virtual ::ResolvedItemIconInfo getIconInfo(::ItemStackBase const& item, int, bool) const /*override*/;
+
+    virtual ~MedicineItem() /*override*/ = default;
+    // NOLINTEND
+
+public:
+    // member functions
+    // NOLINTBEGIN
+#if defined(LL_PLAT_A)
+    MCNAPI MedicineItem(::std::string const& name, int id, bool isChemistryEnabled);
+#endif
+    // NOLINTEND
+
+public:
+    // special member functions without symbols
+    // NOLINTBEGIN
+#if !defined(LL_PLAT_A)
+    MedicineItem(::std::string const& name, int id, bool isChemistryEnabled);
+#endif
+    // NOLINTEND
+
+public:
+    // prevent constructor by default
+    // NOLINTBEGIN
+    MedicineItem();
+    // NOLINTEND
+
+public:
+    // static functions
+    // NOLINTBEGIN
+#if defined(LL_PLAT_A)
+    MCNAPI static bool canPlayerDrink(::ItemStack const& item, ::Player const& player);
+#endif
+    // NOLINTEND
+
+public:
+    // constructor thunks
+    // NOLINTBEGIN
+#if defined(LL_PLAT_A)
+    MCNAPI void* $constructor(::std::string const& name, int id, bool isChemistryEnabled);
+#endif
     // NOLINTEND
 
 public:
@@ -53,8 +93,6 @@ public:
     MCNAPI ::Item& $setIconInfo(::std::string const& name, int id);
 
     MCNAPI ::ResolvedItemIconInfo $getIconInfo(::ItemStackBase const& item, int, bool) const;
-
-
     // NOLINTEND
 
 public:

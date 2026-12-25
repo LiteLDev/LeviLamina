@@ -47,14 +47,9 @@ public:
     // NOLINTEND
 
 public:
-    // prevent constructor by default
-    RtcEvent& operator=(RtcEvent const&);
-    RtcEvent(RtcEvent const&);
-
-public:
     // virtual functions
     // NOLINTBEGIN
-    virtual ~RtcEvent() = default;
+    virtual ~RtcEvent();
 
     virtual ::webrtc::RtcEvent::Type GetType() const = 0;
 
@@ -70,17 +65,33 @@ public:
     // NOLINTEND
 
 public:
+    // special member functions without symbols
+    // NOLINTBEGIN
+    RtcEvent(::webrtc::RtcEvent const&) = default;
+
+    explicit RtcEvent(int64);
+
+    ::webrtc::RtcEvent& operator=(::webrtc::RtcEvent const&) = default;
+    // NOLINTEND
+
+public:
     // constructor thunks
     // NOLINTBEGIN
-    MCNAPI void* $ctor();
+    MCNAPI void* $constructor();
+    // NOLINTEND
+
+public:
+    // destructor thunk
+    // NOLINTBEGIN
+#if defined(LL_PLAT_A)
+    MCNAPI void $destructor();
+#endif
     // NOLINTEND
 
 public:
     // virtual function thunks
     // NOLINTBEGIN
     MCNAPI uint $GetGroupKey() const;
-
-
     // NOLINTEND
 
 public:

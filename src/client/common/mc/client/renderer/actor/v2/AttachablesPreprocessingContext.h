@@ -15,7 +15,7 @@ struct AttachablesPreprocessingContext {
 public:
     // member variables
     // NOLINTBEGIN
-    ::ll::TypedStorage<8, 8, ::std::reference_wrapper<::DataDrivenRendererRegistry>> mResources;
-    ::ll::TypedStorage<8, 8, ::ddrv2::PoolHandle<::AttachableRendererPool>>          mTargetPool;
+    ::std::reference_wrapper<::DataDrivenRendererRegistry> mResources;
+    ::ddrv2::PoolHandle<::AttachableRendererPool>          mTargetPool;
     // NOLINTEND
 };

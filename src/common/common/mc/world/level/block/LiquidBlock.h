@@ -3,6 +3,7 @@
 #include "mc/_HeaderOutputPredefine.h"
 
 // auto generated inclusion list
+#include "mc/world/level/block/BlockType.h"
 #include "mc/world/level/block/LiquidBlockBase.h"
 
 // auto generated forward declare list
@@ -18,16 +19,14 @@ namespace BlockEvents { class BlockRandomTickEvent; }
 
 class LiquidBlock : public ::LiquidBlockBase {
 public:
-    // prevent constructor by default
-    LiquidBlock();
-
-public:
     // virtual functions
     // NOLINTBEGIN
     virtual void neighborChanged(::BlockSource& region, ::BlockPos const& pos, ::BlockPos const& neighborPos) const
         /*override*/;
 
     virtual void entityInside(::BlockSource& region, ::BlockPos const& pos, ::Actor& entity) const /*override*/;
+
+    virtual ~LiquidBlock() /*override*/ = default;
     // NOLINTEND
 
 public:
@@ -35,11 +34,17 @@ public:
     // NOLINTBEGIN
     MCNAPI LiquidBlock(::std::string const& nameId, int id, ::Material const& material);
 
+#if defined(LL_PLAT_A)
+    MCNAPI int _getHighest(::BlockSource& region, ::BlockPos const& neighborPos, int current, int& outMaxCount) const;
+#endif
+
     MCNAPI int _getSlopeDistance(::BlockSource& region, ::BlockPos const& pos, int pass, int from) const;
 
-    MCNAPI bool _tick(::BlockSource& region, ::BlockPos const& pos, ::Random& random, bool onlyDetectStatic) const;
+    LL_PLATVAL_CA(MCAPI, MCNAPI)
+    bool _tick(::BlockSource& region, ::BlockPos const& pos, ::Random& random, bool onlyDetectStatic) const;
 
-    MCAPI void _trySpreadTo(
+    LL_PLATVAL_CA(MCAPI, MCNAPI)
+    void _trySpreadTo(
         ::BlockSource&    region,
         ::BlockPos const& pos,
         int               neighbor,
@@ -47,36 +52,57 @@ public:
         uchar             flowFromDirection
     ) const;
 
-    MCAPI void randomTick(::BlockEvents::BlockRandomTickEvent& eventData) const;
+    LL_PLATVAL_CA(MCAPI, MCNAPI) void randomTick(::BlockEvents::BlockRandomTickEvent& eventData) const;
 
-    MCAPI void tick(::BlockEvents::BlockQueuedTickEvent& eventData) const;
+#if defined(LL_PLAT_A)
+    MCNAPI bool shouldBecomeStatic(::BlockSource& region, ::BlockPos const& pos, ::Random& random) const;
+#endif
+
+    LL_PLATVAL_CA(MCAPI, MCNAPI) void tick(::BlockEvents::BlockQueuedTickEvent& eventData) const;
+
+#if defined(LL_PLAT_A)
+    MCNAPI bool _isLiquidBlocking(
+        ::BlockSource&    region,
+        ::BlockPos const& pos,
+        ::BlockPos const& flowFromPos,
+        uchar             flowFromDirection
+    ) const;
+#endif
+    // NOLINTEND
+
+public:
+    // prevent constructor by default
+    // NOLINTBEGIN
+    LiquidBlock();
     // NOLINTEND
 
 public:
     // static functions
     // NOLINTBEGIN
+#if !defined(LL_PLAT_A)
     MCAPI static bool _isLiquidBlocking(
         ::BlockSource&    region,
         ::BlockPos const& pos,
         ::BlockPos const& flowFromPos,
         uchar             flowFromDirection
     );
+#endif
     // NOLINTEND
 
 public:
     // constructor thunks
     // NOLINTBEGIN
-    MCNAPI void* $ctor(::std::string const& nameId, int id, ::Material const& material);
+    MCNAPI void* $constructor(::std::string const& nameId, int id, ::Material const& material);
     // NOLINTEND
 
 public:
     // virtual function thunks
     // NOLINTBEGIN
-    MCAPI void $neighborChanged(::BlockSource& region, ::BlockPos const& pos, ::BlockPos const& neighborPos) const;
+    LL_PLATVAL_CA(MCAPI, MCNAPI)
+    void $neighborChanged(::BlockSource& region, ::BlockPos const& pos, ::BlockPos const& neighborPos) const;
 
-    MCFOLD void $entityInside(::BlockSource& region, ::BlockPos const& pos, ::Actor& entity) const;
-
-
+    LL_PLATVAL_CA(MCFOLD, MCNAPI)
+    void $entityInside(::BlockSource& region, ::BlockPos const& pos, ::Actor& entity) const;
     // NOLINTEND
 
 public:

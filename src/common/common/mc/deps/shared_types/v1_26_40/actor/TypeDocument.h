@@ -17,28 +17,39 @@ struct TypeDocument {
 public:
     // member variables
     // NOLINTBEGIN
-    ::ll::TypedStorage<8, 32, ::SharedTypes::v1_26_40::Poi::Description> mDescription;
-    ::ll::TypedStorage<1, 1, uchar>                                      mTickets;
-    ::ll::TypedStorage<1, 1, uchar>                                      mUsableDistance;
-    ::ll::TypedStorage<8, 24, ::std::vector<::std::string>>              mBlocks;
-    ::ll::TypedStorage<8, 24, ::std::vector<::std::string>>              mTags;
+    ::SharedTypes::v1_26_40::Poi::Description mDescription;
+    uchar                                     mTickets;
+    uchar                                     mUsableDistance;
+    ::std::vector<::std::string>              mBlocks;
+    ::std::vector<::std::string>              mTags;
     // NOLINTEND
-
-public:
-    // prevent constructor by default
-    TypeDocument& operator=(TypeDocument const&);
-    TypeDocument();
 
 public:
     // member functions
     // NOLINTBEGIN
+#if !defined(LL_PLAT_A)
     MCNAPI TypeDocument(::SharedTypes::v1_26_40::Poi::TypeDocument const&);
+#endif
+
+    MCNAPI ~TypeDocument();
 
     MCNAPI ::SharedTypes::v1_26_40::Poi::TypeDocument& operator=(::SharedTypes::v1_26_40::Poi::TypeDocument&&);
 
     MCNAPI bool operator==(::SharedTypes::v1_26_40::Poi::TypeDocument const& rhs) const;
+    // NOLINTEND
 
-    MCNAPI ~TypeDocument();
+public:
+    // prevent constructor by default
+    // NOLINTBEGIN
+#if !defined(LL_PLAT_A)
+    TypeDocument& operator=(TypeDocument const&);
+#endif
+
+#if defined(LL_PLAT_A)
+    TypeDocument& operator=(TypeDocument const&);
+    TypeDocument();
+    TypeDocument(TypeDocument const&);
+#endif
     // NOLINTEND
 
 public:
@@ -56,13 +67,15 @@ public:
 public:
     // constructor thunks
     // NOLINTBEGIN
-    MCNAPI void* $ctor(::SharedTypes::v1_26_40::Poi::TypeDocument const&);
+#if !defined(LL_PLAT_A)
+    MCNAPI void* $constructor(::SharedTypes::v1_26_40::Poi::TypeDocument const&);
+#endif
     // NOLINTEND
 
 public:
     // destructor thunk
     // NOLINTBEGIN
-    MCNAPI void $dtor();
+    MCNAPI void $destructor();
     // NOLINTEND
 };
 

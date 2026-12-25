@@ -11,10 +11,10 @@ struct TouchEvent {
 public:
     // member variables
     // NOLINTBEGIN
-    ::ll::TypedStorage<4, 4, int>    mId;
-    ::ll::TypedStorage<4, 8, ::Vec2> mPosition;
-    ::ll::TypedStorage<1, 1, bool>   mIsPressed;
-    ::ll::TypedStorage<1, 1, bool>   mIsPointerDown;
+    int    mId;
+    ::Vec2 mPosition;
+    bool   mIsPressed;
+    bool   mIsPointerDown;
     // NOLINTEND
 };
 

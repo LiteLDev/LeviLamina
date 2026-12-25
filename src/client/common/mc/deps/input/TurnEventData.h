@@ -6,7 +6,7 @@ struct TurnEventData {
 public:
     // member variables
     // NOLINTBEGIN
-    ::ll::TypedStorage<4, 4, float> dx;
-    ::ll::TypedStorage<4, 4, float> dy;
+    float dx;
+    float dy;
     // NOLINTEND
 };

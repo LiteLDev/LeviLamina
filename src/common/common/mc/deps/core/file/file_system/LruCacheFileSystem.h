@@ -4,16 +4,20 @@
 
 // auto generated inclusion list
 #include "mc/deps/core/file/DirectoryIterationFlags.h"
+#include "mc/deps/core/file/FileAccessType.h"
 #include "mc/deps/core/file/FileBufferingMode.h"
 #include "mc/deps/core/file/FileType.h"
 #include "mc/deps/core/file/file_system/CrossStorageCopyMode.h"
 #include "mc/deps/core/file/file_system/FileSystemImpl.h"
+#include "mc/deps/core/file/file_system/TransactionFlags.h"
 #include "mc/platform/brstd/function_ref.h"
 
 // auto generated forward declare list
 // clang-format off
 namespace Core { class FileImpl; }
 namespace Core { class FileOpenMode; }
+namespace Core { class FileStorageArea; }
+namespace Core { class FlatFileManifestTracker; }
 namespace Core { class PathView; }
 namespace Core { class Result; }
 namespace Core { struct DirectoryIterationItem; }
@@ -25,14 +29,8 @@ class LruCacheFileSystem : public ::Core::FileSystemImpl {
 public:
     // member variables
     // NOLINTBEGIN
-    ::ll::UntypedStorage<8, 8> mUnk1199a3;
+    ::ll::UntypedStorage<8, 8> mUnk1e6502;
     // NOLINTEND
-
-public:
-    // prevent constructor by default
-    LruCacheFileSystem& operator=(LruCacheFileSystem const&);
-    LruCacheFileSystem(LruCacheFileSystem const&);
-    LruCacheFileSystem();
 
 public:
     // virtual functions
@@ -82,6 +80,31 @@ public:
     virtual ::Core::Result _copyTimeAndAccessRights(::Core::PathView, ::Core::PathView) /*override*/;
 
     virtual ::Core::Result _endTransaction() /*override*/;
+    // NOLINTEND
+
+public:
+    // special member functions without symbols
+    // NOLINTBEGIN
+    LruCacheFileSystem(
+        ::Core::FileAccessType                             accessType,
+        ::std::shared_ptr<::Core::FileStorageArea>         storageArea,
+        ::std::shared_ptr<::Core::FlatFileManifestTracker> manifestTracker
+    );
+
+    LruCacheFileSystem(
+        ::Core::FileAccessType                             accessType,
+        ::std::shared_ptr<::Core::FileStorageArea>         storageArea,
+        ::Core::TransactionFlags                           transactionFlags,
+        ::std::shared_ptr<::Core::FlatFileManifestTracker> manifestTracker
+    );
+    // NOLINTEND
+
+public:
+    // prevent constructor by default
+    // NOLINTBEGIN
+    LruCacheFileSystem& operator=(LruCacheFileSystem const&);
+    LruCacheFileSystem();
+    LruCacheFileSystem(LruCacheFileSystem const&);
     // NOLINTEND
 };
 

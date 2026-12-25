@@ -9,7 +9,33 @@ struct DebugInfoPacketPayload {
 public:
     // member variables
     // NOLINTBEGIN
-    ::ll::TypedStorage<8, 32, ::std::string>  mData;
-    ::ll::TypedStorage<8, 8, ::ActorUniqueID> mActorId;
+    ::std::string   mData;
+    ::ActorUniqueID mActorId;
+    // NOLINTEND
+
+public:
+    // member functions
+    // NOLINTBEGIN
+#if !defined(LL_PLAT_A)
+    MCNAPI ~DebugInfoPacketPayload();
+#endif
+    // NOLINTEND
+
+public:
+    // special member functions without symbols
+    // NOLINTBEGIN
+    DebugInfoPacketPayload() = default;
+
+    explicit DebugInfoPacketPayload(::std::string const&);
+
+    DebugInfoPacketPayload(::std::string const&, ::ActorUniqueID);
+    // NOLINTEND
+
+public:
+    // destructor thunk
+    // NOLINTBEGIN
+#if !defined(LL_PLAT_A)
+    MCNAPI void $destructor();
+#endif
     // NOLINTEND
 };

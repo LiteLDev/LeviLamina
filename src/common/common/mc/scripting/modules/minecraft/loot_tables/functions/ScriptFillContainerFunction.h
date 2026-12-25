@@ -9,6 +9,7 @@
 // clang-format off
 class FillContainerFunction;
 class LootItemFunction;
+namespace Scripting { class WeakLifetimeScope; }
 namespace Scripting { struct ClassBinding; }
 // clang-format on
 
@@ -18,19 +19,29 @@ class ScriptFillContainerFunction : public ::ScriptModuleMinecraft::ScriptLootIt
 public:
     // member variables
     // NOLINTBEGIN
-    ::ll::TypedStorage<8, 8, ::FillContainerFunction const&> mFunction;
+    ::FillContainerFunction const& mFunction;
     // NOLINTEND
-
-public:
-    // prevent constructor by default
-    ScriptFillContainerFunction& operator=(ScriptFillContainerFunction const&);
-    ScriptFillContainerFunction(ScriptFillContainerFunction const&);
-    ScriptFillContainerFunction();
 
 public:
     // virtual functions
     // NOLINTBEGIN
     virtual ::LootItemFunction const& _getFunction() const /*override*/;
+
+    virtual ~ScriptFillContainerFunction() /*override*/ = default;
+    // NOLINTEND
+
+public:
+    // special member functions without symbols
+    // NOLINTBEGIN
+    ScriptFillContainerFunction(::Scripting::WeakLifetimeScope const&, ::FillContainerFunction&);
+    // NOLINTEND
+
+public:
+    // prevent constructor by default
+    // NOLINTBEGIN
+    ScriptFillContainerFunction& operator=(ScriptFillContainerFunction const&);
+    ScriptFillContainerFunction();
+    ScriptFillContainerFunction(ScriptFillContainerFunction const&);
     // NOLINTEND
 
 public:
@@ -43,8 +54,6 @@ public:
     // virtual function thunks
     // NOLINTBEGIN
     MCNAPI ::LootItemFunction const& $_getFunction() const;
-
-
     // NOLINTEND
 
 public:

@@ -12,7 +12,9 @@ namespace Bedrock {
 struct LevelChunkTimingData {
 public:
     // LevelChunkTimingData inner types define
+#if !defined(LL_PLAT_A)
     using Clock = ::Bedrock::Profiling::PerfClock;
+#endif
 
     using StateTimes = ::std::array<
         ::std::chrono::time_point<
@@ -23,14 +25,11 @@ public:
 public:
     // member variables
     // NOLINTBEGIN
-    ::ll::TypedStorage<
-        8,
-        96,
-        ::std::array<
-            ::std::chrono::time_point<
-                ::Bedrock::Profiling::PerfClock,
-                ::std::chrono::duration<int64, ::std::ratio<1, 1000000000000000000>>>,
-            12>>
+    ::std::array<
+        ::std::chrono::time_point<
+            ::Bedrock::Profiling::PerfClock,
+            ::std::chrono::duration<int64, ::std::ratio<1, 1000000000000000000>>>,
+        12>
         mStateTimes;
     // NOLINTEND
 };

@@ -13,25 +13,33 @@ class UiExpression {
 public:
     // member variables
     // NOLINTBEGIN
-    ::ll::TypedStorage<8, 24, ::std::vector<::ExprToken>> mTokens;
-    ::ll::TypedStorage<1, 1, bool>                        mIsStatic;
+    ::std::vector<::ExprToken> mTokens;
+    bool                       mIsStatic;
     // NOLINTEND
 
 public:
     // member functions
     // NOLINTBEGIN
+    MCNAPI ~UiExpression();
+
+#if defined(LL_PLAT_A)
+    MCNAPI bool empty() const;
+#endif
+
     MCNAPI ::Json::Value evaluate(::UIPropertyBag* bag) const;
 
     MCNAPI uint64 forEachPropertyName(::std::function<void(::std::string const&)> callback) const;
 
     MCNAPI uint64 forEachPropertyToken(::std::function<void(::ExprToken&)> callback);
 
-    MCNAPI ~UiExpression();
+#if defined(LL_PLAT_A)
+    MCNAPI bool isStatic() const;
+#endif
     // NOLINTEND
 
 public:
     // destructor thunk
     // NOLINTBEGIN
-    MCNAPI void $dtor();
+    MCNAPI void $destructor();
     // NOLINTEND
 };

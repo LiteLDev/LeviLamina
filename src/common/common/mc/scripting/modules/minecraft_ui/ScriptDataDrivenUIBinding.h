@@ -2,4 +2,19 @@
 
 #include "mc/_HeaderOutputPredefine.h"
 
-struct ScriptDataDrivenUIBinding {};
+// auto generated forward declare list
+// clang-format off
+#if defined(LL_PLAT_A)
+namespace Scripting { struct ClassBinding; }
+#endif
+// clang-format on
+
+struct ScriptDataDrivenUIBinding {
+public:
+    // static functions
+    // NOLINTBEGIN
+#if defined(LL_PLAT_A)
+    MCNAPI static ::Scripting::ClassBinding bind();
+#endif
+    // NOLINTEND
+};

@@ -18,19 +18,23 @@ struct MoveAroundTargetGoalDefinition : public ::SharedTypes::BaseGoalDefinition
 public:
     // member variables
     // NOLINTBEGIN
-    ::ll::TypedStorage<8, 232, ::SharedTypes::v1_21_20::FilterGroupData> mFilters;
-    ::ll::TypedStorage<4, 4, float>                                      mSpeed;
-    ::ll::TypedStorage<4, 4, float>                                      mSpreadDegrees;
-    ::ll::TypedStorage<4, 8, ::SharedTypes::FloatRange>                  mDestinationRange;
-    ::ll::TypedStorage<4, 4, float>                                      mHeightDifferenceLimit;
-    ::ll::TypedStorage<4, 4, int>                                        mHorizontalSearchDistance;
-    ::ll::TypedStorage<4, 4, int>                                        mVerticalSearchDistance;
+    ::SharedTypes::v1_21_20::FilterGroupData mFilters;
+    float                                    mSpeed;
+    float                                    mSpreadDegrees;
+    ::SharedTypes::FloatRange                mDestinationRange;
+    float                                    mHeightDifferenceLimit;
+    int                                      mHorizontalSearchDistance;
+    int                                      mVerticalSearchDistance;
     // NOLINTEND
 
 public:
     // member functions
     // NOLINTBEGIN
+    MCNAPI ~MoveAroundTargetGoalDefinition();
+
+#if !defined(LL_PLAT_A)
     MCNAPI bool operator==(::SharedTypes::v1_26_20::MoveAroundTargetGoalDefinition const&) const;
+#endif
     // NOLINTEND
 
 public:
@@ -42,7 +46,15 @@ public:
 public:
     // static variables
     // NOLINTBEGIN
-    MCNAPI static ::std::string_view const& NAME();
+#if !defined(LL_PLAT_A)
+    MCAPI static ::std::string_view const& NAME();
+#endif
+    // NOLINTEND
+
+public:
+    // destructor thunk
+    // NOLINTBEGIN
+    MCNAPI void $destructor();
     // NOLINTEND
 };
 

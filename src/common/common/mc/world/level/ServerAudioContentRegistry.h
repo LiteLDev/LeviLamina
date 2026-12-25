@@ -8,10 +8,10 @@
 // auto generated forward declare list
 // clang-format off
 class ServerSoundDefinitionRegistry;
-struct AudioContentRegistration;
-struct ServerSoundDefinitionPlayer;
 namespace Audio { class IAudioContentVerifier; }
 namespace cereal { struct ReflectionCtx; }
+struct AudioContentRegistration;
+struct ServerSoundDefinitionPlayer;
 // clang-format on
 
 class ServerAudioContentRegistry {
@@ -34,17 +34,11 @@ public:
     public:
         // member variables
         // NOLINTBEGIN
-        ::ll::UntypedStorage<8, 16> mUnk48c903;
-        ::ll::UntypedStorage<8, 32> mUnk9cd471;
-        ::ll::UntypedStorage<8, 24> mUnk858cde;
-        ::ll::UntypedStorage<8, 24> mUnk408133;
+        ::ll::UntypedStorage<8, 16>                    mUnk6615d7;
+        ::ll::UntypedStorage<8, LL_PLATVAL_CA(32, 24)> mUnk98c605;
+        ::ll::UntypedStorage<8, 24>                    mUnk33c726;
+        ::ll::UntypedStorage<8, 24>                    mUnk8f9bfe;
         // NOLINTEND
-
-    public:
-        // prevent constructor by default
-        RegisteredAudioContent& operator=(RegisteredAudioContent const&);
-        RegisteredAudioContent(RegisteredAudioContent const&);
-        RegisteredAudioContent();
 
     public:
         // member functions
@@ -53,26 +47,28 @@ public:
         // NOLINTEND
 
     public:
+        // prevent constructor by default
+        // NOLINTBEGIN
+        RegisteredAudioContent& operator=(RegisteredAudioContent const&);
+        RegisteredAudioContent();
+        RegisteredAudioContent(RegisteredAudioContent const&);
+        // NOLINTEND
+
+    public:
         // destructor thunk
         // NOLINTBEGIN
-        MCNAPI void $dtor();
+        MCNAPI void $destructor();
         // NOLINTEND
     };
 
 public:
     // member variables
     // NOLINTBEGIN
-    ::ll::UntypedStorage<8, 24> mUnk5fa103;
-    ::ll::UntypedStorage<8, 64> mUnk807100;
-    ::ll::UntypedStorage<8, 64> mUnkaa65f2;
-    ::ll::UntypedStorage<8, 16> mUnk552830;
+    ::ll::UntypedStorage<8, 24>                    mUnkd27eb5;
+    ::ll::UntypedStorage<8, LL_PLATVAL_CA(64, 40)> mUnk38d42f;
+    ::ll::UntypedStorage<8, LL_PLATVAL_CA(64, 40)> mUnka2159e;
+    ::ll::UntypedStorage<8, LL_PLATVAL_CA(16, 24)> mUnk31d9ac;
     // NOLINTEND
-
-public:
-    // prevent constructor by default
-    ServerAudioContentRegistry& operator=(ServerAudioContentRegistry const&);
-    ServerAudioContentRegistry(ServerAudioContentRegistry const&);
-    ServerAudioContentRegistry();
 
 public:
     // member functions
@@ -80,6 +76,8 @@ public:
     MCNAPI explicit ServerAudioContentRegistry(
         ::Bedrock::NotNullNonOwnerPtr<::ServerSoundDefinitionRegistry> const& serverSoundDefinitionRegistry
     );
+
+    MCNAPI ~ServerAudioContentRegistry();
 
     MCNAPI bool
     _removeAudioContentOwner(::ServerSoundDefinitionPlayer const& owner, ::std::string const& audioContentId);
@@ -95,9 +93,23 @@ public:
     // NOLINTEND
 
 public:
+    // prevent constructor by default
+    // NOLINTBEGIN
+    ServerAudioContentRegistry& operator=(ServerAudioContentRegistry const&);
+    ServerAudioContentRegistry();
+    ServerAudioContentRegistry(ServerAudioContentRegistry const&);
+    // NOLINTEND
+
+public:
     // constructor thunks
     // NOLINTBEGIN
     MCNAPI void*
-    $ctor(::Bedrock::NotNullNonOwnerPtr<::ServerSoundDefinitionRegistry> const& serverSoundDefinitionRegistry);
+    $constructor(::Bedrock::NotNullNonOwnerPtr<::ServerSoundDefinitionRegistry> const& serverSoundDefinitionRegistry);
+    // NOLINTEND
+
+public:
+    // destructor thunk
+    // NOLINTBEGIN
+    MCNAPI void $destructor();
     // NOLINTEND
 };

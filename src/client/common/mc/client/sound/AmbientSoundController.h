@@ -17,43 +17,40 @@ class Player;
 class SoundMapping;
 class Vec3;
 struct BrightnessPair;
+#if defined(LL_PLAT_A)
+struct Sound;
+#endif
 // clang-format on
 
 class AmbientSoundController : public ::PlayerListener {
 public:
     // AmbientSoundController inner types define
-    using PlaySoundFunc = ::brstd::function_ref<void(::HashedString const&, ::Vec3 const&)>;
-
     using LightThresholdFunc = ::brstd::function_ref<bool(::BrightnessPair, ::BlockPos const&, ::BrightnessPair)>;
+
+    using PlaySoundFunc = ::brstd::function_ref<void(::HashedString const&, ::Vec3 const&)>;
 
 public:
     // member variables
     // NOLINTBEGIN
-    ::ll::TypedStorage<4, 4, ::LoopSoundStage>                        mLoopSoundStage;
-    ::ll::TypedStorage<8, 24, ::WeakEntityRef>                        mLocalUser;
-    ::ll::TypedStorage<8, 8, ::SoundMapping const&>                   mSoundMap;
-    ::ll::TypedStorage<8, 8, ::std::chrono::steady_clock::time_point> mNextSoundChangeTime;
-    ::ll::TypedStorage<4, 4, int>                                     mDelayUntilNextMoodSound;
-    ::ll::TypedStorage<2, 2, ::BiomeIdType>                           mTargetLoopBiomeId;
-    ::ll::TypedStorage<8, 48, ::HashedString>                         mTargetAmbientLoopSound;
-    ::ll::TypedStorage<2, 2, ::BiomeIdType>                           mCurrentLoopBiomeId;
-    ::ll::TypedStorage<8, 48, ::HashedString>                         mCurrentAmbientLoopSound;
-    ::ll::TypedStorage<8, 8, uint64>                                  mCurrentLoop;
-    ::ll::TypedStorage<8, 8, uint64>                                  mPreviousLoop;
-    ::ll::TypedStorage<4, 4, float>                                   mCurrentVolume;
-    ::ll::TypedStorage<4, 4, float>                                   mCurrentPitch;
+    ::LoopSoundStage                        mLoopSoundStage;
+    ::WeakEntityRef                         mLocalUser;
+    ::SoundMapping const&                   mSoundMap;
+    ::std::chrono::steady_clock::time_point mNextSoundChangeTime;
+    int                                     mDelayUntilNextMoodSound;
+    ::BiomeIdType                           mTargetLoopBiomeId;
+    ::HashedString                          mTargetAmbientLoopSound;
+    ::BiomeIdType                           mCurrentLoopBiomeId;
+    ::HashedString                          mCurrentAmbientLoopSound;
+    uint64                                  mCurrentLoop;
+    uint64                                  mPreviousLoop;
+    float                                   mCurrentVolume;
+    float                                   mCurrentPitch;
     // NOLINTEND
-
-public:
-    // prevent constructor by default
-    AmbientSoundController& operator=(AmbientSoundController const&);
-    AmbientSoundController(AmbientSoundController const&);
-    AmbientSoundController();
 
 public:
     // virtual functions
     // NOLINTBEGIN
-    virtual ~AmbientSoundController() /*override*/ = default;
+    virtual ~AmbientSoundController() /*override*/;
 
     virtual void onWillChangeDimension(::Player& player) /*override*/;
 
@@ -69,9 +66,19 @@ public:
 
     MCNAPI void _addDelayOrTransitioningToNewStage();
 
+#if defined(LL_PLAT_A)
+    MCNAPI void _playLoopSound(::Sound const& sound);
+#endif
+
     MCNAPI void _startLoopSound();
 
+#if defined(LL_PLAT_C)
     MCNAPI void _stopLoopSound(bool hard);
+#endif
+
+#if defined(LL_PLAT_A)
+    MCNAPI void _stopLoopSound(bool const hard);
+#endif
 
     MCNAPI void _tryPlayAdditionSounds(
         ::Vec3 const&                                                            listenerPos,
@@ -85,12 +92,42 @@ public:
         ::brstd::function_ref<void(::HashedString const&, ::Vec3 const&)> const&           playSoundFunc,
         ::brstd::function_ref<bool(::BrightnessPair, ::BlockPos const&, ::BrightnessPair)> lightThresholdFunc
     );
+
+#if defined(LL_PLAT_A)
+    MCNAPI void tryPlayAmbientSounds(
+        ::Vec3 const&                                                                      listenerPos,
+        ::brstd::function_ref<void(::HashedString const&, ::Vec3 const&)> const&           playSoundFunc,
+        ::brstd::function_ref<bool(::BrightnessPair, ::BlockPos const&, ::BrightnessPair)> lightThresholdFunc
+    );
+#endif
+    // NOLINTEND
+
+public:
+    // special member functions without symbols
+    // NOLINTBEGIN
+    AmbientSoundController(::AmbientSoundController const&) = default;
+
+    ::AmbientSoundController& operator=(::AmbientSoundController const&) = default;
+    // NOLINTEND
+
+public:
+    // prevent constructor by default
+    // NOLINTBEGIN
+    AmbientSoundController();
     // NOLINTEND
 
 public:
     // constructor thunks
     // NOLINTBEGIN
-    MCNAPI void* $ctor(::WeakEntityRef localUser, ::SoundMapping const& soundMap);
+    MCNAPI void* $constructor(::WeakEntityRef localUser, ::SoundMapping const& soundMap);
+    // NOLINTEND
+
+public:
+    // destructor thunk
+    // NOLINTBEGIN
+#if defined(LL_PLAT_A)
+    MCNAPI void $destructor();
+#endif
     // NOLINTEND
 
 public:
@@ -101,5 +138,13 @@ public:
     MCNAPI void $onDimensionChanged(::Player& player);
 
     MCNAPI void $onPlayerDestruction(::Player& player);
+    // NOLINTEND
+
+public:
+    // vftables
+    // NOLINTBEGIN
+#if defined(LL_PLAT_A)
+    MCNAPI static void** $vftable();
+#endif
     // NOLINTEND
 };

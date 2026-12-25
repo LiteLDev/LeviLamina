@@ -16,9 +16,9 @@
 // clang-format off
 class ClientInstanceScreenModel;
 class StringHash;
-struct HostOptionSubCommand;
 namespace AppExtensions { class IDevConsoleScreenExtension; }
 namespace Json { class Value; }
+struct HostOptionSubCommand;
 // clang-format on
 
 class ChatScreenController : public ::ClientInstanceScreenController {
@@ -32,45 +32,41 @@ public:
 public:
     // member variables
     // NOLINTBEGIN
-    ::ll::TypedStorage<8, 32, ::std::string>                mCurrentMessage;
-    ::ll::TypedStorage<8, 32, ::std::string>                mCurrentHistoryPrefix;
-    ::ll::TypedStorage<1, 1, bool>                          mRefreshChatMessages;
-    ::ll::TypedStorage<1, 1, bool>                          mLockMessagesUpdates;
-    ::ll::TypedStorage<1, 1, bool>                          mScrollChatToBottom;
-    ::ll::TypedStorage<1, 1, bool>                          mHasUnreadMessages;
-    ::ll::TypedStorage<8, 8, uint64>                        mCurrentSentMessageIndex;
-    ::ll::TypedStorage<1, 1, bool>                          mNeedsLayoutUpdate;
-    ::ll::TypedStorage<1, 1, bool>                          mLastKeyboardActive;
-    ::ll::TypedStorage<1, 1, bool>                          mUpdateCoordinateUI;
-    ::ll::TypedStorage<1, 1, bool>                          mIsDevConsole;
-    ::ll::TypedStorage<1, 1, bool>                          mSendMessage;
-    ::ll::TypedStorage<1, 1, bool>                          mUpdateIntellisense;
-    ::ll::TypedStorage<8, 104, ::IntellisenseHandler>       mIntellisense;
-    ::ll::TypedStorage<4, 4, ::HostOptionStates>            mCurrentHostOption;
-    ::ll::TypedStorage<8, 24, ::std::vector<::std::string>> mHostCommands;
-    ::ll::TypedStorage<4, 4, uint>                          mExpectedCommandDepth;
-    ::ll::TypedStorage<8, 32, ::std::string>                mTeleportWhoName;
-    ::ll::TypedStorage<8, 32, ::std::string>                mTeleportWhereName;
-    ::ll::TypedStorage<8, 32, ::std::string>                mDeferedCollectionFocusName;
-    ::ll::TypedStorage<4, 4, int>                           mDeferedCollectionFocusIndex;
-    ::ll::TypedStorage<1, 1, bool>                          mWaitOneTick;
-    ::ll::TypedStorage<1, 1, bool>                          mChatTextBoxNeedsUpdate;
-    ::ll::TypedStorage<4, 12, ::Vec3>                       mPositionCoordinates;
-    ::ll::TypedStorage<4, 16, ::std::optional<::BlockPos>>  mFacingCoordinates;
-    ::ll::TypedStorage<8, 24, ::std::vector<::std::pair<::HostOptionStates, ::std::string>>> mMainHostButtons;
-    ::ll::TypedStorage<8, 16, ::Bedrock::PubSub::Subscription> mProfanityToggleSubscription;
-    ::ll::TypedStorage<1, 1, bool>                             mShouldUseFilteredMessage;
-    ::ll::TypedStorage<8, 8, ::std::unique_ptr<::AppExtensions::IDevConsoleScreenExtension>> mDevConsoleScreenExtension;
+    ::std::string                                                  mCurrentMessage;
+    ::std::string                                                  mCurrentHistoryPrefix;
+    bool                                                           mRefreshChatMessages;
+    bool                                                           mLockMessagesUpdates;
+    bool                                                           mScrollChatToBottom;
+    bool                                                           mHasUnreadMessages;
+    uint64                                                         mCurrentSentMessageIndex;
+    bool                                                           mNeedsLayoutUpdate;
+    bool                                                           mLastKeyboardActive;
+    bool                                                           mUpdateCoordinateUI;
+    bool                                                           mIsDevConsole;
+    bool                                                           mSendMessage;
+    bool                                                           mUpdateIntellisense;
+    ::IntellisenseHandler                                          mIntellisense;
+    ::HostOptionStates                                             mCurrentHostOption;
+    ::std::vector<::std::string>                                   mHostCommands;
+    uint                                                           mExpectedCommandDepth;
+    ::std::string                                                  mTeleportWhoName;
+    ::std::string                                                  mTeleportWhereName;
+    ::std::string                                                  mDeferedCollectionFocusName;
+    int                                                            mDeferedCollectionFocusIndex;
+    bool                                                           mWaitOneTick;
+    bool                                                           mChatTextBoxNeedsUpdate;
+    ::Vec3                                                         mPositionCoordinates;
+    ::std::optional<::BlockPos>                                    mFacingCoordinates;
+    ::std::vector<::std::pair<::HostOptionStates, ::std::string>>  mMainHostButtons;
+    ::Bedrock::PubSub::Subscription                                mProfanityToggleSubscription;
+    bool                                                           mShouldUseFilteredMessage;
+    ::std::unique_ptr<::AppExtensions::IDevConsoleScreenExtension> mDevConsoleScreenExtension;
     // NOLINTEND
-
-public:
-    // prevent constructor by default
-    ChatScreenController();
 
 public:
     // virtual functions
     // NOLINTBEGIN
-    virtual ~ChatScreenController() /*override*/ = default;
+    virtual ~ChatScreenController() /*override*/;
 
     virtual void onInit() /*override*/;
 
@@ -107,7 +103,13 @@ public:
 
     MCNAPI void _handleSelectSentMessage(::ChatScreenController::SelectionDirection direction);
 
+#if defined(LL_PLAT_C)
     MCNAPI void _registerBindings();
+#endif
+
+#if defined(LL_PLAT_A)
+    MCNAPI void _registerBindingsHostOptions();
+#endif
 
     MCNAPI void _registerBindingsSubCommand(
         ::std::vector<::HostOptionSubCommand>& subCommandButtons,
@@ -115,7 +117,9 @@ public:
         ::StringHash const&                    collectionName
     );
 
+#if defined(LL_PLAT_C)
     MCNAPI void _registerSubControllers();
+#endif
 
     MCNAPI void _sendChatMessage();
 
@@ -125,14 +129,28 @@ public:
     // NOLINTEND
 
 public:
+    // prevent constructor by default
+    // NOLINTBEGIN
+    ChatScreenController();
+    // NOLINTEND
+
+public:
     // constructor thunks
     // NOLINTBEGIN
-    MCNAPI void* $ctor(
+    MCNAPI void* $constructor(
         ::std::shared_ptr<::ClientInstanceScreenModel>                 model,
         bool                                                           openWithCommand,
         bool                                                           isDevConsole,
         ::std::unique_ptr<::AppExtensions::IDevConsoleScreenExtension> devConsoleScreenExtension
     );
+    // NOLINTEND
+
+public:
+    // destructor thunk
+    // NOLINTBEGIN
+#if defined(LL_PLAT_A)
+    MCNAPI void $destructor();
+#endif
     // NOLINTEND
 
 public:
@@ -149,5 +167,15 @@ public:
     MCNAPI ::ui::DirtyFlag $handleGameEventNotification(::ui::GameEventNotification notification);
 
     MCNAPI ::ui::DirtyFlag $tick();
+    // NOLINTEND
+
+public:
+    // vftables
+    // NOLINTBEGIN
+#if defined(LL_PLAT_A)
+    MCNAPI static void** $vftable();
+
+    MCNAPI static void** $vftableForEnableNonOwnerReferences();
+#endif
     // NOLINTEND
 };

@@ -10,10 +10,38 @@ struct ReplayStateConfig {
 public:
     // member variables
     // NOLINTBEGIN
-    ::ll::TypedStorage<4, 12, ::ReplayStateConfigThresholds> mSupportedThresholds;
-    ::ll::TypedStorage<1, 1, ::ReplayStateMode>              mMode;
-    ::ll::TypedStorage<1, 1, uchar>                          mMinCorrectionDelay;
-    ::ll::TypedStorage<1, 1, uchar>                          mMaxCorrectionDelay;
-    ::ll::TypedStorage<2, 2, ushort>                         mHistorySize;
+    ::ReplayStateConfigThresholds mSupportedThresholds;
+    ::ReplayStateMode             mMode;
+    uchar                         mMinCorrectionDelay;
+    uchar                         mMaxCorrectionDelay;
+    ushort                        mHistorySize;
+    // NOLINTEND
+
+public:
+    // member functions
+    // NOLINTBEGIN
+#if defined(LL_PLAT_A)
+    MCNAPI explicit ReplayStateConfig(::ReplayStateMode mode);
+
+    MCNAPI uint64 getSanitizedHistorySize() const;
+#endif
+    // NOLINTEND
+
+public:
+    // special member functions without symbols
+    // NOLINTBEGIN
+    ReplayStateConfig() = default;
+
+#if !defined(LL_PLAT_A)
+    explicit ReplayStateConfig(::ReplayStateMode mode);
+#endif
+    // NOLINTEND
+
+public:
+    // constructor thunks
+    // NOLINTBEGIN
+#if defined(LL_PLAT_A)
+    MCNAPI void* $constructor(::ReplayStateMode mode);
+#endif
     // NOLINTEND
 };

@@ -12,22 +12,51 @@ class LootTables {
 public:
     // member variables
     // NOLINTBEGIN
-    ::ll::TypedStorage<8, 64, ::std::unordered_map<::std::string, ::std::unique_ptr<::LootTable>>> mLootTables;
-    ::ll::TypedStorage<8, 80, ::std::mutex>                                                        mLootTableMutex;
-    ::ll::TypedStorage<1, 1, bool const> mUsingUpcomingCreatorFeaturesExperiment;
+    ::std::unordered_map<::std::string, ::std::unique_ptr<::LootTable>> mLootTables;
+    ::std::mutex                                                        mLootTableMutex;
+    bool const                                                          mUsingUpcomingCreatorFeaturesExperiment;
     // NOLINTEND
 
 public:
     // member functions
     // NOLINTBEGIN
-    MCAPI ::LootTable* lookupByName(::std::string const& dir, ::ResourcePackManager& resourceLoader);
+#if defined(LL_PLAT_A)
+    MCNAPI explicit LootTables(bool usingUpcomingCreatorFeaturesExperiment);
+#endif
 
     MCNAPI ~LootTables();
+
+    LL_PLATVAL_CA(MCAPI, MCNAPI)::LootTable* lookupByName(
+        ::std::string const&   dir,
+        ::ResourcePackManager& resourceLoader
+    );
+    // NOLINTEND
+
+public:
+    // special member functions without symbols
+    // NOLINTBEGIN
+#if !defined(LL_PLAT_A)
+    explicit LootTables(bool usingUpcomingCreatorFeaturesExperiment);
+#endif
+    // NOLINTEND
+
+public:
+    // prevent constructor by default
+    // NOLINTBEGIN
+    LootTables();
+    // NOLINTEND
+
+public:
+    // constructor thunks
+    // NOLINTBEGIN
+#if defined(LL_PLAT_A)
+    MCNAPI void* $constructor(bool usingUpcomingCreatorFeaturesExperiment);
+#endif
     // NOLINTEND
 
 public:
     // destructor thunk
     // NOLINTBEGIN
-    MCNAPI void $dtor();
+    MCNAPI void $destructor();
     // NOLINTEND
 };

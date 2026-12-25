@@ -3,8 +3,12 @@
 #include "mc/_HeaderOutputPredefine.h"
 
 // auto generated inclusion list
-#include "mc/deps/minecraft_renderer/framebuilder/CustomSurfaceShaderMetadata.h"
 #include "mc/deps/minecraft_renderer/resources/OffscreenCaptureDescription.h"
+
+// auto generated forward declare list
+// clang-format off
+namespace mce::framebuilder { struct CustomSurfaceShaderMetadata; }
+// clang-format on
 
 namespace dragon {
 
@@ -12,35 +16,60 @@ struct RenderMetadata {
 public:
     // member variables
     // NOLINTBEGIN
-    ::ll::TypedStorage<8, 8, int64 const>                                            mID;
-    ::ll::TypedStorage<4, 8, ::mce::framebuilder::CustomSurfaceShaderMetadata const> mCSSMetadata;
-    ::ll::TypedStorage<1, 1, bool const>                                             mIsItem;
-    ::ll::TypedStorage<8, 32, ::OffscreenCaptureDescription>                         mOffscreenCaptureDescription;
+    int64 const                   mID;
+    ::ll::UntypedStorage<4, 8>    mCSSMetadata;
+    bool const                    mIsItem;
+    ::OffscreenCaptureDescription mOffscreenCaptureDescription;
     // NOLINTEND
-
-public:
-    // prevent constructor by default
-    RenderMetadata& operator=(RenderMetadata const&);
-    RenderMetadata();
 
 public:
     // member functions
     // NOLINTBEGIN
-    MCAPI RenderMetadata(::dragon::RenderMetadata const&);
+    LL_PLATVAL_SC(MCNAPI, MCAPI) RenderMetadata(::dragon::RenderMetadata const&);
 
-    MCAPI ~RenderMetadata();
+    LL_PLATVAL_SC(MCNAPI, MCAPI) ~RenderMetadata();
+    // NOLINTEND
+
+public:
+    // special member functions without symbols
+    // NOLINTBEGIN
+    RenderMetadata() = default;
+
+#if defined(LL_PLAT_C)
+    RenderMetadata(
+        int64,
+        ::mce::framebuilder::CustomSurfaceShaderMetadata const&,
+        bool,
+        ::OffscreenCaptureDescription const&
+    );
+#endif
+
+#if defined(LL_PLAT_A)
+    RenderMetadata(
+        int64 const,
+        ::mce::framebuilder::CustomSurfaceShaderMetadata const&,
+        bool const,
+        ::OffscreenCaptureDescription const&
+    );
+#endif
+    // NOLINTEND
+
+public:
+    // prevent constructor by default
+    // NOLINTBEGIN
+    RenderMetadata& operator=(RenderMetadata const&);
     // NOLINTEND
 
 public:
     // constructor thunks
     // NOLINTBEGIN
-    MCAPI void* $ctor(::dragon::RenderMetadata const&);
+    LL_PLATVAL_SC(MCNAPI, MCAPI) void* $constructor(::dragon::RenderMetadata const&);
     // NOLINTEND
 
 public:
     // destructor thunk
     // NOLINTBEGIN
-    MCAPI void $dtor();
+    LL_PLATVAL_SC(MCNAPI, MCAPI) void $destructor();
     // NOLINTEND
 };
 

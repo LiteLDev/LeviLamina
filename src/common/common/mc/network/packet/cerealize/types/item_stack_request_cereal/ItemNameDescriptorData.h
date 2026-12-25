@@ -8,8 +8,8 @@ struct ItemNameDescriptorData {
 public:
     // member variables
     // NOLINTBEGIN
-    ::ll::TypedStorage<8, 32, ::std::string> mFullName;
-    ::ll::TypedStorage<4, 4, int>            mAuxValue;
+    ::std::string mFullName;
+    int           mAuxValue;
     // NOLINTEND
 };
 

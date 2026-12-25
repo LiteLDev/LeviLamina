@@ -20,22 +20,16 @@ class WorldCloudSyncFacet : public ::OreUI::FacetBase_DEPRECATED<::OreUI::WorldC
 public:
     // member variables
     // NOLINTBEGIN
-    ::ll::TypedStorage<1, 1, bool>                                                      mIsDirty;
-    ::ll::TypedStorage<8, 8, ::World::IWorldCloudSyncer&>                               mWorldCloudSyncer;
-    ::ll::TypedStorage<8, 8, ::IContentManager&>                                        mContentManager;
-    ::ll::TypedStorage<4, 16, ::OreUI::FacetTaskTracker<::World::WorldCloudSyncResult>> mSyncWorldTask;
+    bool                                                     mIsDirty;
+    ::World::IWorldCloudSyncer&                              mWorldCloudSyncer;
+    ::IContentManager&                                       mContentManager;
+    ::OreUI::FacetTaskTracker<::World::WorldCloudSyncResult> mSyncWorldTask;
     // NOLINTEND
-
-public:
-    // prevent constructor by default
-    WorldCloudSyncFacet& operator=(WorldCloudSyncFacet const&);
-    WorldCloudSyncFacet(WorldCloudSyncFacet const&);
-    WorldCloudSyncFacet();
 
 public:
     // virtual functions
     // NOLINTBEGIN
-    virtual ~WorldCloudSyncFacet() /*override*/ = default;
+    virtual ~WorldCloudSyncFacet() /*override*/;
 
     virtual bool update() /*override*/;
     // NOLINTEND
@@ -43,6 +37,10 @@ public:
 public:
     // member functions
     // NOLINTBEGIN
+#if defined(LL_PLAT_A)
+    MCNAPI WorldCloudSyncFacet(::World::IWorldCloudSyncer& worldCloudSyncer, ::IContentManager& contentManager);
+#endif
+
     MCNAPI void clearSyncWorldTaskState();
 
     MCNAPI ::std::optional<::World::WorldCloudSyncResult> const& getSyncWorldResult() const;
@@ -53,9 +51,33 @@ public:
     // NOLINTEND
 
 public:
+    // special member functions without symbols
+    // NOLINTBEGIN
+#if defined(LL_PLAT_C)
+    WorldCloudSyncFacet(::World::IWorldCloudSyncer& worldCloudSyncer, ::IContentManager& contentManager);
+#endif
+    // NOLINTEND
+
+public:
+    // prevent constructor by default
+    // NOLINTBEGIN
+    WorldCloudSyncFacet& operator=(WorldCloudSyncFacet const&);
+    WorldCloudSyncFacet();
+    WorldCloudSyncFacet(WorldCloudSyncFacet const&);
+    // NOLINTEND
+
+public:
     // static variables
     // NOLINTBEGIN
-    MCNAPI static ::std::add_lvalue_reference_t<char const[]> NAME();
+    MCNAPI static ::std::add_lvalue_reference_t<char const[28]> NAME();
+    // NOLINTEND
+
+public:
+    // constructor thunks
+    // NOLINTBEGIN
+#if defined(LL_PLAT_A)
+    MCNAPI void* $constructor(::World::IWorldCloudSyncer& worldCloudSyncer, ::IContentManager& contentManager);
+#endif
     // NOLINTEND
 
 public:

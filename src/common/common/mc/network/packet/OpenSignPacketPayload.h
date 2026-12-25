@@ -9,7 +9,15 @@ struct OpenSignPacketPayload {
 public:
     // member variables
     // NOLINTBEGIN
-    ::ll::TypedStorage<4, 12, ::BlockPos> mPos;
-    ::ll::TypedStorage<1, 1, bool>        mIsFrontSide;
+    ::BlockPos mPos;
+    bool       mIsFrontSide;
+    // NOLINTEND
+
+public:
+    // special member functions without symbols
+    // NOLINTBEGIN
+    OpenSignPacketPayload() = default;
+
+    OpenSignPacketPayload(::BlockPos const&, bool);
     // NOLINTEND
 };

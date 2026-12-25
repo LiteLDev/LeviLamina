@@ -9,8 +9,8 @@ struct TrimPattern {
 public:
     // member variables
     // NOLINTBEGIN
-    ::ll::TypedStorage<8, 48, ::HashedString> mPatternId;
-    ::ll::TypedStorage<8, 48, ::HashedString> mItemName;
+    ::HashedString mPatternId;
+    ::HashedString mItemName;
     // NOLINTEND
 
 public:
@@ -22,6 +22,6 @@ public:
 public:
     // destructor thunk
     // NOLINTBEGIN
-    MCNAPI void $dtor();
+    MCNAPI void $destructor();
     // NOLINTEND
 };

@@ -14,18 +14,12 @@ class FlatFileManifest {
 public:
     // member variables
     // NOLINTBEGIN
-    ::ll::UntypedStorage<8, 64> mUnk15f051;
-    ::ll::UntypedStorage<8, 24> mUnk4b8622;
-    ::ll::UntypedStorage<8, 8>  mUnk77e960;
-    ::ll::UntypedStorage<8, 8>  mUnk2f7b1d;
-    ::ll::UntypedStorage<8, 32> mUnkcac0b2;
+    ::ll::UntypedStorage<8, LL_PLATVAL_CA(64, 40)> mUnk478279;
+    ::ll::UntypedStorage<8, 24>                    mUnk8cbaf3;
+    ::ll::UntypedStorage<8, 8>                     mUnk77e960;
+    ::ll::UntypedStorage<8, 8>                     mUnk2f7b1d;
+    ::ll::UntypedStorage<8, LL_PLATVAL_CA(32, 24)> mUnkd849b3;
     // NOLINTEND
-
-public:
-    // prevent constructor by default
-    FlatFileManifest& operator=(FlatFileManifest const&);
-    FlatFileManifest(FlatFileManifest const&);
-    FlatFileManifest();
 
 public:
     // member functions
@@ -39,8 +33,24 @@ public:
         bool                                               validatePaths
     );
 
+#if !defined(LL_PLAT_A)
     MCNAPI ::Core::FlatFileManifestInfo const*
     findFileOrDirectoryEntry(::Core::PathView filePath, bool skipDeleted) const;
+#endif
+    // NOLINTEND
+
+public:
+    // special member functions without symbols
+    // NOLINTBEGIN
+    FlatFileManifest() = default;
+
+    FlatFileManifest(::Core::FlatFileManifest const&) = default;
+
+    FlatFileManifest(::Core::FlatFileManifest&&) = default;
+
+    ::Core::FlatFileManifest& operator=(::Core::FlatFileManifest const&) = default;
+
+    ::Core::FlatFileManifest& operator=(::Core::FlatFileManifest&&) = default;
     // NOLINTEND
 };
 

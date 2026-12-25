@@ -26,25 +26,25 @@ public:
     public:
         // member variables
         // NOLINTBEGIN
-        ::ll::TypedStorage<8, 8, ::ChunkPos>                        position;
-        ::ll::TypedStorage<4, 12, ::Vec3>                           parameter;
-        ::ll::TypedStorage<4, 4, ::ChunkBuildOrderPolicy::HintType> type;
+        ::ChunkPos                        position;
+        ::Vec3                            parameter;
+        ::ChunkBuildOrderPolicy::HintType type;
         // NOLINTEND
     };
 
 public:
     // member variables
     // NOLINTBEGIN
-    ::ll::TypedStorage<8, 64, ::std::unordered_map<uint, ::ChunkBuildOrderPolicy::Influence>> mPositionMap;
-    ::ll::TypedStorage<8, 24, ::SpinLockImpl>                                                 mChunkPosAsyncSpinLock;
-    ::ll::TypedStorage<8, 24, ::std::vector<::ChunkBuildOrderPolicy::Influence>> mChunkPosAndDirectionAsync;
-    ::ll::TypedStorage<4, 4, uint>                                               mLastHandle;
+    ::std::unordered_map<uint, ::ChunkBuildOrderPolicy::Influence> mPositionMap;
+    ::SpinLockImpl                                                 mChunkPosAsyncSpinLock;
+    ::std::vector<::ChunkBuildOrderPolicy::Influence>              mChunkPosAndDirectionAsync;
+    uint                                                           mLastHandle;
     // NOLINTEND
 
 public:
     // virtual functions
     // NOLINTBEGIN
-    virtual ~ChunkBuildOrderPolicy() /*override*/ = default;
+    virtual ~ChunkBuildOrderPolicy() /*override*/;
 
     virtual int getChunkRebuildPriority(::ChunkPos const& cp) const /*override*/;
 
@@ -71,9 +71,23 @@ public:
     // NOLINTEND
 
 public:
+    // special member functions without symbols
+    // NOLINTBEGIN
+    ChunkBuildOrderPolicy() = default;
+    // NOLINTEND
+
+public:
+    // destructor thunk
+    // NOLINTBEGIN
+#if defined(LL_PLAT_A)
+    MCNAPI void $destructor();
+#endif
+    // NOLINTEND
+
+public:
     // virtual function thunks
     // NOLINTBEGIN
-    MCAPI int $getChunkRebuildPriority(::ChunkPos const& cp) const;
+    LL_PLATVAL_CA(MCAPI, MCNAPI) int $getChunkRebuildPriority(::ChunkPos const& cp) const;
 
     MCNAPI uint $registerForUpdates();
 
@@ -91,8 +105,14 @@ public:
         bool              preload
     );
 
-    MCAPI void $updateInfluences();
+    LL_PLATVAL_CA(MCAPI, MCNAPI) void $updateInfluences();
+    // NOLINTEND
 
-
+public:
+    // vftables
+    // NOLINTBEGIN
+#if !defined(LL_PLAT_C)
+    MCNAPI static void** $vftable();
+#endif
     // NOLINTEND
 };

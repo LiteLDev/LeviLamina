@@ -15,15 +15,18 @@ class ItemStack;
 class ItemStackBase;
 class Level;
 class Player;
-struct PageContent;
 namespace Bedrock::Safety { class RedactableString; }
+#if defined(LL_PLAT_A)
+struct ActorUniqueID;
+#endif
+struct PageContent;
 // clang-format on
 
 class WrittenBookItem : public ::Item {
 public:
     // member variables
     // NOLINTBEGIN
-    ::ll::TypedStorage<1, 1, bool> mShouldFilterText;
+    bool mShouldFilterText;
     // NOLINTEND
 
 public:
@@ -38,12 +41,23 @@ public:
     virtual ::std::string buildDescriptionId(::ItemDescriptor const& item, ::CompoundTag const* userData) const
         /*override*/;
 
+#if !defined(LL_PLAT_A)
+    virtual void appendFormattedHovertext(
+        ::ItemStackBase const&               stack,
+        ::Level&                             level,
+        ::Bedrock::Safety::RedactableString& hovertext,
+        bool                                 showCategory
+    ) const /*override*/;
+#endif
+
+#if defined(LL_PLAT_A)
     virtual void appendFormattedHovertext(
         ::ItemStackBase const&               stack,
         ::Level&                             level,
         ::Bedrock::Safety::RedactableString& hovertext,
         bool const                           showCategory
-    ) const /*override*/;
+    ) const;
+#endif
 
     virtual ::Bedrock::Safety::RedactableString getRedactedCustomName(::ItemStackBase const& stack) const /*override*/;
 
@@ -52,35 +66,66 @@ public:
     virtual bool inventoryTick(::ItemStack&, ::Level& level, ::Actor& owner, int, bool) const /*override*/;
 
     virtual bool isGlint(::ItemStackBase const& stack) const /*override*/;
+
+    virtual ~WrittenBookItem() /*override*/ = default;
+    // NOLINTEND
+
+public:
+    // special member functions without symbols
+    // NOLINTBEGIN
+    WrittenBookItem(::std::string const&, int);
+    // NOLINTEND
+
+public:
+    // prevent constructor by default
+    // NOLINTBEGIN
+    WrittenBookItem();
     // NOLINTEND
 
 public:
     // static functions
     // NOLINTBEGIN
+#if defined(LL_PLAT_A)
+    MCNAPI static bool canBeCopied(::CompoundTag const* tag);
+#endif
+
     MCNAPI static ::std::string const& getAuthor(::ItemStackBase const& book);
 
-#ifdef LL_PLAT_C
+#if defined(LL_PLAT_A)
+    MCNAPI static ::ActorUniqueID getBookId(::ItemStack const& book);
+#endif
+
+#if !defined(LL_PLAT_S)
     MCNAPI static ::std::optional<::std::string> getFilteredAuthor(::ItemStack const& book);
 
     MCNAPI static ::std::optional<::std::string> getFilteredTitle(::ItemStack const& book);
+#endif
+
+#if defined(LL_PLAT_A)
+    MCNAPI static int getGeneration(::CompoundTag const* tag);
 #endif
 
     MCNAPI static ::PageContent getPage(::ItemStackBase const& book, int index);
 
     MCNAPI static int getPageCount(::ItemStackBase const& book);
 
-#ifdef LL_PLAT_C
+#if !defined(LL_PLAT_S)
     MCNAPI static ::std::vector<int> getPageCountByType(::ItemStack const& book);
 #endif
 
     MCNAPI static ::std::vector<::PageContent> getPages(::ItemStackBase const& book);
 
     MCNAPI static ::std::string const& getTitle(::ItemStackBase const& book);
+
+#if defined(LL_PLAT_A)
+    MCNAPI static ::std::string const& getXUID(::ItemStackBase const& book);
+#endif
     // NOLINTEND
 
 public:
     // static variables
     // NOLINTBEGIN
+#if !defined(LL_PLAT_A)
     MCNAPI static ::std::string_view const& TAG_AUTHOR();
 
     MCNAPI static ::std::string_view const& TAG_FILTERED_AUTHOR();
@@ -100,8 +145,9 @@ public:
     MCNAPI static ::std::string_view const& TAG_PAGE_TEXT();
 
     MCNAPI static ::std::string_view const& TAG_TITLE();
+#endif
 
-#ifdef LL_PLAT_C
+#if defined(LL_PLAT_C)
     MCNAPI static ::std::string_view const& TAG_XUID();
 #endif
     // NOLINTEND
@@ -117,12 +163,23 @@ public:
 
     MCNAPI ::std::string $buildDescriptionId(::ItemDescriptor const& item, ::CompoundTag const* userData) const;
 
+#if !defined(LL_PLAT_A)
     MCAPI void $appendFormattedHovertext(
+        ::ItemStackBase const&               stack,
+        ::Level&                             level,
+        ::Bedrock::Safety::RedactableString& hovertext,
+        bool                                 showCategory
+    ) const;
+#endif
+
+#if defined(LL_PLAT_A)
+    MCNAPI void $appendFormattedHovertext(
         ::ItemStackBase const&               stack,
         ::Level&                             level,
         ::Bedrock::Safety::RedactableString& hovertext,
         bool const                           showCategory
     ) const;
+#endif
 
     MCNAPI ::Bedrock::Safety::RedactableString $getRedactedCustomName(::ItemStackBase const& stack) const;
 
@@ -131,7 +188,13 @@ public:
     MCNAPI bool $inventoryTick(::ItemStack&, ::Level& level, ::Actor& owner, int, bool) const;
 
     MCNAPI bool $isGlint(::ItemStackBase const& stack) const;
+    // NOLINTEND
 
-
+public:
+    // vftables
+    // NOLINTBEGIN
+#if defined(LL_PLAT_A)
+    MCNAPI static void** $vftable();
+#endif
     // NOLINTEND
 };

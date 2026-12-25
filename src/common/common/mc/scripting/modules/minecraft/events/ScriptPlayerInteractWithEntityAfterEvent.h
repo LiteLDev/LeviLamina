@@ -19,43 +19,44 @@ namespace ScriptModuleMinecraft {
 struct ScriptPlayerInteractWithEntityAfterEvent : public ::ScriptModuleMinecraft::ScriptPlayerInteractWithEntityEvent {
 public:
     // ScriptPlayerInteractWithEntityAfterEvent inner types define
+#if !defined(LL_PLAT_A)
     using QueueType = ::ScriptModuleMinecraft::ScriptPlayerInteractWithEntityIntermediateData;
+#endif
 
 public:
     // member variables
     // NOLINTBEGIN
-    ::ll::TypedStorage<
-        8,
-        40,
-        ::std::optional<::Scripting::StrongTypedObjectHandle<::ScriptModuleMinecraft::ScriptItemStack>>>
-        mBeforeItemStack;
-    ::ll::TypedStorage<
-        8,
-        40,
-        ::std::optional<::Scripting::StrongTypedObjectHandle<::ScriptModuleMinecraft::ScriptItemStack>>>
-        mAfterItemStack;
+    ::std::optional<::Scripting::StrongTypedObjectHandle<::ScriptModuleMinecraft::ScriptItemStack>> mBeforeItemStack;
+    ::std::optional<::Scripting::StrongTypedObjectHandle<::ScriptModuleMinecraft::ScriptItemStack>> mAfterItemStack;
     // NOLINTEND
-
-public:
-    // prevent constructor by default
-    ScriptPlayerInteractWithEntityAfterEvent();
 
 public:
     // member functions
     // NOLINTBEGIN
-    MCNAPI
-    ScriptPlayerInteractWithEntityAfterEvent(::ScriptModuleMinecraft::ScriptPlayerInteractWithEntityAfterEvent const&);
-
     MCNAPI ScriptPlayerInteractWithEntityAfterEvent(
         ::std::shared_ptr<::ScriptModuleMinecraft::ScriptPlayerInteractWithEntityIntermediateData> const& evtData,
         ::Scripting::WeakLifetimeScope&                                                                   scope
     );
 
-    MCNAPI ::ScriptModuleMinecraft::ScriptPlayerInteractWithEntityAfterEvent&
-    operator=(::ScriptModuleMinecraft::ScriptPlayerInteractWithEntityAfterEvent&&);
+    MCNAPI
+    ScriptPlayerInteractWithEntityAfterEvent(::ScriptModuleMinecraft::ScriptPlayerInteractWithEntityAfterEvent const&);
 
     MCNAPI ::ScriptModuleMinecraft::ScriptPlayerInteractWithEntityAfterEvent&
     operator=(::ScriptModuleMinecraft::ScriptPlayerInteractWithEntityAfterEvent const&);
+
+    MCNAPI ::ScriptModuleMinecraft::ScriptPlayerInteractWithEntityAfterEvent&
+    operator=(::ScriptModuleMinecraft::ScriptPlayerInteractWithEntityAfterEvent&&);
+
+#if defined(LL_PLAT_A)
+    MCNAPI
+    ScriptPlayerInteractWithEntityAfterEvent(::ScriptModuleMinecraft::ScriptPlayerInteractWithEntityAfterEvent&&);
+#endif
+    // NOLINTEND
+
+public:
+    // prevent constructor by default
+    // NOLINTBEGIN
+    ScriptPlayerInteractWithEntityAfterEvent();
     // NOLINTEND
 
 public:
@@ -67,12 +68,16 @@ public:
 public:
     // constructor thunks
     // NOLINTBEGIN
-    MCNAPI void* $ctor(::ScriptModuleMinecraft::ScriptPlayerInteractWithEntityAfterEvent const&);
-
-    MCNAPI void* $ctor(
+    MCNAPI void* $constructor(
         ::std::shared_ptr<::ScriptModuleMinecraft::ScriptPlayerInteractWithEntityIntermediateData> const& evtData,
         ::Scripting::WeakLifetimeScope&                                                                   scope
     );
+
+    MCNAPI void* $constructor(::ScriptModuleMinecraft::ScriptPlayerInteractWithEntityAfterEvent const&);
+
+#if defined(LL_PLAT_A)
+    MCNAPI void* $constructor(::ScriptModuleMinecraft::ScriptPlayerInteractWithEntityAfterEvent&&);
+#endif
     // NOLINTEND
 };
 

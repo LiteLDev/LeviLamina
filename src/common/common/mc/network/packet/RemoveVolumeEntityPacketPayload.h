@@ -6,11 +6,24 @@
 #include "mc/deps/ecs/EntityNetId.h"
 #include "mc/world/level/dimension/DimensionType.h"
 
+// auto generated forward declare list
+// clang-format off
+class EntityContext;
+// clang-format on
+
 struct RemoveVolumeEntityPacketPayload {
 public:
     // member variables
     // NOLINTBEGIN
-    ::ll::TypedStorage<4, 4, ::DimensionType> mDimensionType;
-    ::ll::TypedStorage<4, 4, ::EntityNetId>   mEntityNetId;
+    ::DimensionType mDimensionType;
+    ::EntityNetId   mEntityNetId;
+    // NOLINTEND
+
+public:
+    // special member functions without symbols
+    // NOLINTBEGIN
+    RemoveVolumeEntityPacketPayload() = default;
+
+    explicit RemoveVolumeEntityPacketPayload(::EntityContext&);
     // NOLINTEND
 };

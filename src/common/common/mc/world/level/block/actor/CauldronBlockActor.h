@@ -25,21 +25,17 @@ class CauldronBlockActor : public ::VanillaBlockActor, public ::Container {
 public:
     // member variables
     // NOLINTBEGIN
-    ::ll::TypedStorage<4, 4, int>                mPotionId;
-    ::ll::TypedStorage<4, 4, ::PotionType>       mPotionType;
-    ::ll::TypedStorage<1, 1, bool>               mHasCustomColor;
-    ::ll::TypedStorage<4, 4, int>                mCustomColor;
-    ::ll::TypedStorage<8, 1520, ::ItemStack[10]> mItems;
+    int          mPotionId;
+    ::PotionType mPotionType;
+    bool         mHasCustomColor;
+    int          mCustomColor;
+    ::ItemStack  mItems[10];
     // NOLINTEND
-
-public:
-    // prevent constructor by default
-    CauldronBlockActor();
 
 public:
     // virtual functions
     // NOLINTBEGIN
-    virtual ~CauldronBlockActor() /*override*/ = default;
+    virtual ~CauldronBlockActor() /*override*/;
 
     virtual ::ItemStack const& getItem(int slot) const /*override*/;
 
@@ -83,13 +79,33 @@ public:
     // NOLINTBEGIN
     MCNAPI explicit CauldronBlockActor(::BlockPos const& pos);
 
+#if defined(LL_PLAT_A)
+    MCNAPI ::mce::Color getColor() const;
+
+    MCNAPI ::mce::Color getCustomColor() const;
+#endif
+
     MCNAPI ::mce::Color getMixDyeColor();
 
     MCNAPI ::mce::Color getPotionColor() const;
 
+#if defined(LL_PLAT_A)
+    MCNAPI ::PotionType getPotionType() const;
+#endif
+
     MCNAPI void mixDyes();
 
-    MCAPI void setCustomColor(::mce::Color const& color);
+    LL_PLATVAL_CA(MCAPI, MCNAPI) void setCustomColor(::mce::Color const& color);
+
+#if defined(LL_PLAT_A)
+    MCNAPI void setPotionType(::PotionType type);
+#endif
+    // NOLINTEND
+
+public:
+    // prevent constructor by default
+    // NOLINTBEGIN
+    CauldronBlockActor();
     // NOLINTEND
 
 public:
@@ -101,7 +117,15 @@ public:
 public:
     // constructor thunks
     // NOLINTBEGIN
-    MCNAPI void* $ctor(::BlockPos const& pos);
+    MCNAPI void* $constructor(::BlockPos const& pos);
+    // NOLINTEND
+
+public:
+    // destructor thunk
+    // NOLINTBEGIN
+#if defined(LL_PLAT_A)
+    MCNAPI void $destructor();
+#endif
     // NOLINTEND
 
 public:
@@ -142,21 +166,25 @@ public:
     MCNAPI ::std::unique_ptr<::BlockActorDataPacket> $_getUpdatePacket(::BlockSource&);
 
     MCNAPI void $_onUpdatePacket(::CompoundTag const& data, ::BlockSource& region);
-
-
     // NOLINTEND
 
 public:
     // vftables
     // NOLINTBEGIN
-    MCNAPI static void** $vftableForIVanillaMainBlockActorComponent();
-
     MCNAPI static void** $vftable();
 
+#if !defined(LL_PLAT_A)
     MCNAPI static void** $vftableForBlockActor();
+#endif
+
+    MCNAPI static void** $vftableForIVanillaMainBlockActorComponent();
+
+    MCNAPI static void** $vftableForIVanillaRenderBlockActorComponent();
 
     MCNAPI static void** $vftableForIVanillaTickBlockActorComponent();
 
-    MCNAPI static void** $vftableForIVanillaRenderBlockActorComponent();
+#if defined(LL_PLAT_A)
+    MCNAPI static void** $vftableForContainer();
+#endif
     // NOLINTEND
 };

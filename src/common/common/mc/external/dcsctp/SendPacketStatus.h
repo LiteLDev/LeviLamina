@@ -5,9 +5,9 @@
 namespace dcsctp {
 
 enum class SendPacketStatus : int {
-    KSuccess          = 0,
-    KTemporaryFailure = 1,
-    KError            = 2,
+    kSuccess          = 0,
+    kTemporaryFailure = 1,
+    kError            = 2,
 };
 
 }

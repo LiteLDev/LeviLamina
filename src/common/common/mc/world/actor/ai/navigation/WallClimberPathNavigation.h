@@ -21,7 +21,7 @@ class WallClimberPathNavigation : public ::PathNavigation {
 public:
     // member variables
     // NOLINTBEGIN
-    ::ll::TypedStorage<4, 12, ::BlockPos> mPathToPosition;
+    ::BlockPos mPathToPosition;
     // NOLINTEND
 
 public:
@@ -38,12 +38,24 @@ public:
     virtual bool moveTo(::NavigationComponent& parent, ::Mob& mob, ::Actor const& target, float speed) /*override*/;
 
     virtual bool canUpdatePath(::Mob const& mob) const /*override*/;
+
+    virtual ~WallClimberPathNavigation() /*override*/ = default;
     // NOLINTEND
 
 public:
     // member functions
     // NOLINTBEGIN
+#if defined(LL_PLAT_A)
     MCNAPI bool _isInsideBorderBlock(::AABB const& aabb, ::BlockSource const& region, float grow) const;
+#endif
+    // NOLINTEND
+
+public:
+    // static functions
+    // NOLINTBEGIN
+#if !defined(LL_PLAT_A)
+    MCNAPI static bool _isInsideBorderBlock(::AABB const& aabb, ::BlockSource const& region, float grow);
+#endif
     // NOLINTEND
 
 public:
@@ -58,8 +70,6 @@ public:
     MCNAPI bool $moveTo(::NavigationComponent& parent, ::Mob& mob, ::Actor const& target, float speed);
 
     MCNAPI bool $canUpdatePath(::Mob const& mob) const;
-
-
     // NOLINTEND
 
 public:

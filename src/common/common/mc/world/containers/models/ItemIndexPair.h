@@ -9,7 +9,19 @@ struct ItemIndexPair {
 public:
     // member variables
     // NOLINTBEGIN
-    ::ll::TypedStorage<8, 152, ::ItemStack> item;
-    ::ll::TypedStorage<4, 4, int>           index;
+    ::ItemStack item;
+    int         index;
+    // NOLINTEND
+
+public:
+    // special member functions without symbols
+    // NOLINTBEGIN
+    ItemIndexPair(::ItemStack const&, int);
+    // NOLINTEND
+
+public:
+    // prevent constructor by default
+    // NOLINTBEGIN
+    ItemIndexPair();
     // NOLINTEND
 };

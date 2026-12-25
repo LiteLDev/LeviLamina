@@ -19,9 +19,9 @@ struct ScriptCameraSetFacingOptions {
 public:
     // member variables
     // NOLINTBEGIN
-    ::ll::TypedStorage<8, 32, ::Scripting::StrongTypedObjectHandle<::ScriptModuleMinecraft::ScriptActor>> mFacingEntity;
-    ::ll::TypedStorage<4, 16, ::std::optional<::Vec3>>                                                    mLocation;
-    ::ll::TypedStorage<4, 20, ::std::optional<::ScriptModuleMinecraft::ScriptEaseOptions>>                mEaseOptions;
+    ::Scripting::StrongTypedObjectHandle<::ScriptModuleMinecraft::ScriptActor> mFacingEntity;
+    ::std::optional<::Vec3>                                                    mLocation;
+    ::std::optional<::ScriptModuleMinecraft::ScriptEaseOptions>                mEaseOptions;
     // NOLINTEND
 
 public:

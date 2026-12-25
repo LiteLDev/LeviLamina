@@ -14,11 +14,17 @@ class RealmsStoriesRouteHandler {
 public:
     // RealmsStoriesRouteHandler inner types define
     enum class Tab : uint64 {
-        StoryFeed = 0,
-        Members   = 1,
-        Timeline  = 2,
-        Count     = 3,
+        STORY_FEED = 0,
+        MEMBERS    = 1,
+        TIMELINE   = 2,
+        COUNT      = 3,
     };
+
+public:
+    // special member functions without symbols
+    // NOLINTBEGIN
+    RealmsStoriesRouteHandler() = default;
+    // NOLINTEND
 
 public:
     // static functions
@@ -41,11 +47,11 @@ public:
 
     MCNAPI static ::std::add_lvalue_reference_t<char const[33]> REPORT_ROUTE();
 
-    MCNAPI static ::std::add_lvalue_reference_t<char const[]> ROUTE();
+    MCNAPI static ::std::add_lvalue_reference_t<char const[26]> ROUTE();
 
     MCNAPI static ::std::add_lvalue_reference_t<char const[25]> SETTINGS_ROUTE();
 
-    MCNAPI static ::std::add_lvalue_reference_t<char const[]> SHARELINK_ROUTE();
+    MCNAPI static ::std::add_lvalue_reference_t<char const[37]> SHARELINK_ROUTE();
 
     MCNAPI static ::std::add_lvalue_reference_t<char const[16]> STORIES_ROUTE();
 

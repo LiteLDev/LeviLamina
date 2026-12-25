@@ -20,22 +20,52 @@ public:
     public:
         // member variables
         // NOLINTBEGIN
-        uchar                          bits : 4;
-        ::ll::TypedStorage<1, 1, bool> enabled;
+        uchar bits : 4;
+        bool  enabled;
+        // NOLINTEND
+
+    public:
+        // special member functions without symbols
+        // NOLINTBEGIN
+        StencilOverride() = default;
         // NOLINTEND
     };
 
 public:
     // member variables
     // NOLINTBEGIN
-    ::ll::TypedStorage<1, 2, ::mce::RenderTargetState::StencilOverride> highStencilBitsOverride;
-    ::ll::TypedStorage<4, 32, ::std::array<::mce::TextureFormat, 8>>    renderTargetFormat;
-    ::ll::TypedStorage<4, 4, ::mce::TextureFormat>                      depthTextureFormat;
-    ::ll::TypedStorage<4, 4, uint>                                      currentRenderTargetsBound;
-    ::ll::TypedStorage<4, 4, uint>                                      currentRenderTargetMSAACount;
-    ::ll::TypedStorage<1, 1, ::mce::PrimitiveMode>                      lastPrimitiveMode;
-    ::ll::TypedStorage<1, 1, uchar>                                     lastStencilRef;
-    ::ll::TypedStorage<1, 1, uchar>                                     stencilRef;
+    ::mce::RenderTargetState::StencilOverride highStencilBitsOverride;
+    ::std::array<::mce::TextureFormat, 8>     renderTargetFormat;
+    ::mce::TextureFormat                      depthTextureFormat;
+    uint                                      currentRenderTargetsBound;
+    uint                                      currentRenderTargetMSAACount;
+    ::mce::PrimitiveMode                      lastPrimitiveMode;
+    uchar                                     lastStencilRef;
+    uchar                                     stencilRef;
+    // NOLINTEND
+
+public:
+    // member functions
+    // NOLINTBEGIN
+#if defined(LL_PLAT_A)
+    MCNAPI RenderTargetState();
+#endif
+    // NOLINTEND
+
+public:
+    // special member functions without symbols
+    // NOLINTBEGIN
+#if defined(LL_PLAT_C)
+    RenderTargetState() = default;
+#endif
+    // NOLINTEND
+
+public:
+    // constructor thunks
+    // NOLINTBEGIN
+#if defined(LL_PLAT_A)
+    MCNAPI void* $constructor();
+#endif
     // NOLINTEND
 };
 

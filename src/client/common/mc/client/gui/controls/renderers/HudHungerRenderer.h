@@ -20,34 +20,34 @@ class HudHungerRenderer : public ::MinecraftUICustomRenderer {
 public:
     // HudHungerRenderer inner types define
     enum class HungerType : int {
-        Background       = 0,
-        BackgroundEffect = 1,
-        Full             = 2,
-        FullEffect       = 3,
-        Half             = 4,
-        HalfEffect       = 5,
-        Count            = 6,
+        BACKGROUND        = 0,
+        BACKGROUND_EFFECT = 1,
+        FULL              = 2,
+        FULL_EFFECT       = 3,
+        HALF              = 4,
+        HALF_EFFECT       = 5,
+        COUNT             = 6,
     };
 
 public:
     // member variables
     // NOLINTBEGIN
-    ::ll::TypedStorage<4, 4, int>                                  mTickCount;
-    ::ll::TypedStorage<1, 1, bool>                                 mHasLoadedTextures;
-    ::ll::TypedStorage<1, 1, bool>                                 mShouldRender;
-    ::ll::TypedStorage<1, 1, bool>                                 mUseHungerEffect;
-    ::ll::TypedStorage<1, 1, bool>                                 mAnimatedLastFrame;
-    ::ll::TypedStorage<8, 8, uint64>                               mNumFullIcons;
-    ::ll::TypedStorage<8, 8, uint64>                               mNumHalfIcons;
-    ::ll::TypedStorage<8, 192, ::std::array<::mce::TexturePtr, 6>> mHungerTextures;
-    ::ll::TypedStorage<8, 3648, ::std::array<::mce::Mesh, 6>>      mHungerMeshes;
-    ::ll::TypedStorage<4, 120, ::std::array<::glm::vec3, 10>>      mIconPosition;
+    int                                mTickCount;
+    bool                               mHasLoadedTextures;
+    bool                               mShouldRender;
+    bool                               mUseHungerEffect;
+    bool                               mAnimatedLastFrame;
+    uint64                             mNumFullIcons;
+    uint64                             mNumHalfIcons;
+    ::std::array<::mce::TexturePtr, 6> mHungerTextures;
+    ::std::array<::mce::Mesh, 6>       mHungerMeshes;
+    ::std::array<::glm::vec3, 10>      mIconPosition;
     // NOLINTEND
 
 public:
     // virtual functions
     // NOLINTBEGIN
-    virtual ~HudHungerRenderer() /*override*/ = default;
+    virtual ~HudHungerRenderer() /*override*/;
 
     virtual ::std::shared_ptr<::UICustomRenderer> clone() const /*override*/;
 
@@ -66,7 +66,15 @@ public:
 public:
     // constructor thunks
     // NOLINTBEGIN
-    MCNAPI void* $ctor();
+    MCNAPI void* $constructor();
+    // NOLINTEND
+
+public:
+    // destructor thunk
+    // NOLINTBEGIN
+#if defined(LL_PLAT_A)
+    MCNAPI void $destructor();
+#endif
     // NOLINTEND
 
 public:
@@ -74,8 +82,17 @@ public:
     // NOLINTBEGIN
     MCNAPI ::std::shared_ptr<::UICustomRenderer> $clone() const;
 
-    MCAPI void $render(::MinecraftUIRenderContext& renderContext, ::IClientInstance&, ::UIControl& owner, int);
+    LL_PLATVAL_SC(MCNAPI, MCAPI)
+    void $render(::MinecraftUIRenderContext& renderContext, ::IClientInstance&, ::UIControl& owner, int);
 
     MCNAPI bool $update(::IClientInstance& client, ::UIControl& owner, ::UIScene const& scene);
+    // NOLINTEND
+
+public:
+    // vftables
+    // NOLINTBEGIN
+#if defined(LL_PLAT_A)
+    MCNAPI static void** $vftable();
+#endif
     // NOLINTEND
 };

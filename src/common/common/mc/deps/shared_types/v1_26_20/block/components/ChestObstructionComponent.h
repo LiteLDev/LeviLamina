@@ -16,7 +16,7 @@ struct ChestObstructionComponent {
 public:
     // member variables
     // NOLINTBEGIN
-    ::ll::TypedStorage<1, 1, ::SharedTypes::v1_26_20::ChestObstructionRule> mChestObstructionRule;
+    ::SharedTypes::v1_26_20::ChestObstructionRule mChestObstructionRule;
     // NOLINTEND
 
 public:
@@ -28,7 +28,7 @@ public:
 public:
     // static variables
     // NOLINTBEGIN
-    MCNAPI static ::std::string_view const& NameId();
+    LL_PLATVAL_CA(MCAPI, MCNAPI) static ::std::string_view const& NameId();
     // NOLINTEND
 };
 

@@ -10,7 +10,9 @@
 // clang-format off
 class BlockSource;
 class IRandom;
+#if !defined(LL_PLAT_A)
 class MobSpawnerData;
+#endif
 class MobSpawnerPermutation;
 class Random;
 class SpawnConditions;
@@ -21,93 +23,204 @@ struct MobSpawnHerdInfo;
 class MobSpawnRules {
 public:
     // MobSpawnRules inner types define
+#if !defined(LL_PLAT_A)
     using OnGetSpawnCountCallback =
         ::std::function<int(::SpawnConditions const&, ::BlockSource&, ::Random&, ::MobSpawnerData const&)>;
+#endif
 
 public:
     // member variables
     // NOLINTBEGIN
-    ::ll::TypedStorage<8, 64, ::std::function<bool(::SpawnConditions const&, ::BlockSource&)>> mHardcodedCallbackRule;
-    ::ll::TypedStorage<4, 4, int>                                                              mMinBrightness;
-    ::ll::TypedStorage<4, 4, int>                                                              mMaxBrightness;
-    ::ll::TypedStorage<4, 4, float>                                                            mMinMoonBrightness;
-    ::ll::TypedStorage<4, 4, float>                                                            mMaxMoonBrightness;
-    ::ll::TypedStorage<1, 1, bool>                                                             mAdjustForWeather;
-    ::ll::TypedStorage<4, 4, int>                                                              mMinHeight;
-    ::ll::TypedStorage<4, 4, int>                                                              mMaxHeight;
-    ::ll::TypedStorage<4, 4, int>                                                              mRarity;
-    ::ll::TypedStorage<4, 4, int>                                                              mSurfaceCap;
-    ::ll::TypedStorage<4, 4, int>                                                              mUndergroundCap;
-    ::ll::TypedStorage<4, 4, ::SharedTypes::Legacy::Difficulty>                                mMinDifficulty;
-    ::ll::TypedStorage<4, 4, ::SharedTypes::Legacy::Difficulty>                                mMaxDifficulty;
-    ::ll::TypedStorage<4, 4, int>                                                              mMinSpawnDistance;
-    ::ll::TypedStorage<4, 4, int>                                                              mMaxSpawnDistance;
-    ::ll::TypedStorage<4, 4, int>                                                              mSpawnDistanceCap;
-    ::ll::TypedStorage<1, 1, bool>                                                             mSurfaceSpawner;
-    ::ll::TypedStorage<1, 1, bool>                                                             mUndergroundSpawner;
-    ::ll::TypedStorage<1, 1, bool>                                                             mWaterSpawner;
-    ::ll::TypedStorage<1, 1, bool>                                                             mBubbleSpawner;
-    ::ll::TypedStorage<1, 1, bool>                                                             mLavaSpawner;
-    ::ll::TypedStorage<4, 4, uint>                                                             mPlayerInVillageDistance;
-    ::ll::TypedStorage<4, 4, uint>                                    mPlayerInVillageBorderTolerance;
-    ::ll::TypedStorage<1, 1, bool>                                    mExperimentalSpawner;
-    ::ll::TypedStorage<8, 8, uint64>                                  mMinWorldAge;
-    ::ll::TypedStorage<8, 8, uint64>                                  mMaxWorldAge;
-    ::ll::TypedStorage<4, 4, int>                                     mMinDelay;
-    ::ll::TypedStorage<4, 4, int>                                     mMaxDelay;
-    ::ll::TypedStorage<8, 24, ::std::vector<::MobSpawnHerdInfo>>      mHerdList;
-    ::ll::TypedStorage<8, 24, ::std::vector<::MobSpawnerPermutation>> mPermutationList;
-    ::ll::TypedStorage<8, 32, ::std::string>                          mMobEventName;
-    ::ll::TypedStorage<8, 24, ::std::vector<::BlockDescriptor>>       mSpawnOnBlockList;
-    ::ll::TypedStorage<8, 24, ::std::vector<::BlockDescriptor>>       mSpawnAboveBlockList;
-    ::ll::TypedStorage<8, 24, ::std::vector<::BlockDescriptor>>       mSpawnOnBlockPreventedList;
-    ::ll::TypedStorage<4, 4, int>                                     mAboveBlockDistance;
-    ::ll::TypedStorage<8, 24, ::std::vector<::MobSpawnerPermutation>> mGuaranteedList;
-    ::ll::TypedStorage<8, 32, ::std::string>                          mMobToDelayId;
-    ::ll::TypedStorage<4, 4, int>                                     mDelaySpawnChance;
-    ::ll::TypedStorage<1, 1, bool>                                    mPersistence;
+    ::std::function<bool(::SpawnConditions const&, ::BlockSource&)> mHardcodedCallbackRule;
+    int                                                             mMinBrightness;
+    int                                                             mMaxBrightness;
+    float                                                           mMinMoonBrightness;
+    float                                                           mMaxMoonBrightness;
+    bool                                                            mAdjustForWeather;
+    int                                                             mMinHeight;
+    int                                                             mMaxHeight;
+    int                                                             mRarity;
+    int                                                             mSurfaceCap;
+    int                                                             mUndergroundCap;
+    ::SharedTypes::Legacy::Difficulty                               mMinDifficulty;
+    ::SharedTypes::Legacy::Difficulty                               mMaxDifficulty;
+    int                                                             mMinSpawnDistance;
+    int                                                             mMaxSpawnDistance;
+    int                                                             mSpawnDistanceCap;
+    bool                                                            mSurfaceSpawner;
+    bool                                                            mUndergroundSpawner;
+    bool                                                            mWaterSpawner;
+    bool                                                            mBubbleSpawner;
+    bool                                                            mLavaSpawner;
+    uint                                                            mPlayerInVillageDistance;
+    uint                                                            mPlayerInVillageBorderTolerance;
+    bool                                                            mExperimentalSpawner;
+    uint64                                                          mMinWorldAge;
+    uint64                                                          mMaxWorldAge;
+    int                                                             mMinDelay;
+    int                                                             mMaxDelay;
+    ::std::vector<::MobSpawnHerdInfo>                               mHerdList;
+    ::std::vector<::MobSpawnerPermutation>                          mPermutationList;
+    ::std::string                                                   mMobEventName;
+    ::std::vector<::BlockDescriptor>                                mSpawnOnBlockList;
+    ::std::vector<::BlockDescriptor>                                mSpawnAboveBlockList;
+    ::std::vector<::BlockDescriptor>                                mSpawnOnBlockPreventedList;
+    int                                                             mAboveBlockDistance;
+    ::std::vector<::MobSpawnerPermutation>                          mGuaranteedList;
+    ::std::string                                                   mMobToDelayId;
+    int                                                             mDelaySpawnChance;
+    bool                                                            mPersistence;
     // NOLINTEND
-
-public:
-    // prevent constructor by default
-    MobSpawnRules();
 
 public:
     // member functions
     // NOLINTBEGIN
-    MCNAPI MobSpawnRules(::MobSpawnRules&&);
+#if defined(LL_PLAT_A)
+    MCNAPI MobSpawnRules();
+#endif
 
     MCNAPI MobSpawnRules(::MobSpawnRules const&);
 
-    MCNAPI ::MobSpawnRules& addPermutation(int weight, int guaranteedCount, ::ActorDefinitionIdentifier const& id);
+    MCNAPI MobSpawnRules(::MobSpawnRules&&);
 
-    MCAPI bool canSpawnInConditions(::SpawnConditions const& conditions, ::BlockSource& region) const;
+    MCNAPI ~MobSpawnRules();
+
+    LL_PLATVAL_CA(
+        MCAPI,
+        MCNAPI
+    )::MobSpawnRules& addPermutation(int weight, int guaranteedCount, ::ActorDefinitionIdentifier const& id);
+
+    LL_PLATVAL_CA(MCAPI, MCNAPI)
+    bool canSpawnInConditions(::SpawnConditions const& conditions, ::BlockSource& region) const;
+
+#if defined(LL_PLAT_A)
+    MCNAPI int getAboveBlockDistance() const;
+
+    MCNAPI ::std::pair<int, int> const getDelayRange() const;
+
+    MCNAPI int getDelaySpawnChance() const;
+
+    MCNAPI ::std::vector<::MobSpawnerPermutation> const& getGuaranteedPermutations() const;
+
+    MCNAPI ::std::vector<::MobSpawnHerdInfo>& getHerdListMutable();
+#endif
 
     MCNAPI ::std::string const getMobToDelayId() const;
 
-    MCNAPI ::MobSpawnRules& operator=(::MobSpawnRules&&);
+#if defined(LL_PLAT_A)
+    MCNAPI ::std::vector<::MobSpawnerPermutation> const& getPermutations() const;
+
+    MCNAPI bool getPersistence() const;
+
+    MCNAPI int getPopulationCap(::SpawnConditions const& conditions) const;
+
+    MCNAPI ::std::vector<::BlockDescriptor> const& getSpawnAboveBlockList() const;
+
+    MCNAPI ::std::vector<::BlockDescriptor>& getSpawnAboveBlockListMutable();
+
+    MCNAPI int getSpawnCount(
+        ::SpawnConditions const&  conditions,
+        ::BlockSource&            region,
+        ::Random&                 random,
+        ::MobSpawnHerdInfo const& herdInfo
+    ) const;
+
+    MCNAPI ::std::vector<::BlockDescriptor> const& getSpawnOnBlockList() const;
+
+    MCNAPI ::std::vector<::BlockDescriptor>& getSpawnOnBlockListMutable();
+
+    MCNAPI ::std::vector<::BlockDescriptor> const& getSpawnOnBlockPreventedList() const;
+
+    MCNAPI ::std::vector<::BlockDescriptor>& getSpawnOnBlockPreventedListMutable();
+
+    MCNAPI bool isLavaSpawner() const;
+
+    MCNAPI bool isUnderwaterSpawner() const;
+#endif
 
     MCNAPI ::MobSpawnRules& operator=(::MobSpawnRules const&);
 
-    MCAPI ::MobSpawnHerdInfo const& selectRandomHerd(::IRandom& random) const;
+    MCNAPI ::MobSpawnRules& operator=(::MobSpawnRules&&);
 
-    MCNAPI ::MobSpawnRules&
-    setHardcodedSpawnRuleCallback(::std::function<bool(::SpawnConditions const&, ::BlockSource&)> callback);
+    LL_PLATVAL_CA(MCAPI, MCNAPI)::MobSpawnHerdInfo const& selectRandomHerd(::IRandom& random) const;
 
-    MCNAPI ~MobSpawnRules();
+#if defined(LL_PLAT_A)
+    MCNAPI ::MobSpawnRules& setAboveBlockDistance(int distance);
+
+    MCNAPI ::MobSpawnRules& setBrightnessRange(int minBrightness, int maxBrightness, bool adjustForWeather);
+
+    MCNAPI ::MobSpawnRules& setBubbleSpawner(bool isBubbleSpawner);
+
+    MCNAPI ::MobSpawnRules& setDelayRange(int min, int max, ::std::string const& id);
+
+    MCNAPI ::MobSpawnRules& setDelaySpawnChance(int chance);
+
+    MCNAPI ::MobSpawnRules& setDifficultyRange(
+        ::SharedTypes::Legacy::Difficulty minDifficulty,
+        ::SharedTypes::Legacy::Difficulty maxDifficulty
+    );
+
+    MCNAPI ::MobSpawnRules& setExperimentalGameplay();
+#endif
+
+    LL_PLATVAL_CA(MCAPI, MCNAPI)::MobSpawnRules& setHardcodedSpawnRuleCallback(
+        ::std::function<bool(::SpawnConditions const&, ::BlockSource&)> callback
+    );
+
+#if defined(LL_PLAT_A)
+    MCNAPI ::MobSpawnRules& setHeightRange(int minHeight, int maxHeight);
+
+    MCNAPI ::MobSpawnRules& setLavaSpawner();
+
+    MCNAPI ::MobSpawnRules& setMobEventType(::std::string const& eventName);
+
+    MCNAPI ::MobSpawnRules& setPersistence(bool persistence);
+
+    MCNAPI ::MobSpawnRules& setPlayerInVillageBorderTolerance(uint const tolerance);
+
+    MCNAPI ::MobSpawnRules& setPlayerInVillageDistance(uint const distance);
+
+    MCNAPI ::MobSpawnRules& setPopulationCap(int surfaceCap, int undergroundCap);
+
+    MCNAPI ::MobSpawnRules& setRarity(int rarity);
+
+    MCNAPI ::MobSpawnRules& setSpawnDistanceCap(int max);
+
+    MCNAPI ::MobSpawnRules& setSpawnDistances(int min, int max);
+
+    MCNAPI ::MobSpawnRules& setSurfaceSpawner();
+
+    MCNAPI ::MobSpawnRules& setUndergroundSpawner();
+
+    MCNAPI ::MobSpawnRules& setUnderwaterSpawner();
+
+    MCNAPI ::MobSpawnRules& setWorldAgeRange(uint64 min, uint64 max);
+#endif
+    // NOLINTEND
+
+public:
+    // special member functions without symbols
+    // NOLINTBEGIN
+#if !defined(LL_PLAT_A)
+    MobSpawnRules() = default;
+#endif
     // NOLINTEND
 
 public:
     // constructor thunks
     // NOLINTBEGIN
-    MCNAPI void* $ctor(::MobSpawnRules&&);
+#if defined(LL_PLAT_A)
+    MCNAPI void* $constructor();
+#endif
 
-    MCNAPI void* $ctor(::MobSpawnRules const&);
+    MCNAPI void* $constructor(::MobSpawnRules const&);
+
+    MCNAPI void* $constructor(::MobSpawnRules&&);
     // NOLINTEND
 
 public:
     // destructor thunk
     // NOLINTBEGIN
-    MCNAPI void $dtor();
+    MCNAPI void $destructor();
     // NOLINTEND
 };

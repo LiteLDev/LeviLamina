@@ -17,14 +17,26 @@ public:
 public:
     // member variables
     // NOLINTBEGIN
-    ::ll::TypedStorage<4, 4, int>                                                  mValue;
-    ::ll::TypedStorage<8, 8, int (*)(::br::worldgen::WorldGenContext const&, int)> mHandler;
+    int mValue;
+    int (*mHandler)(::br::worldgen::WorldGenContext const&, int);
     // NOLINTEND
 
 public:
     // member functions
     // NOLINTBEGIN
+#if defined(LL_PLAT_A)
+    MCNAPI int resolveY(::br::worldgen::WorldGenContext const& heightAccessor) const;
+#endif
+
     MCNAPI ::std::string toString() const;
+    // NOLINTEND
+
+public:
+    // static functions
+    // NOLINTBEGIN
+#if defined(LL_PLAT_A)
+    MCNAPI static ::br::worldgen::VerticalAnchor absolute(int value);
+#endif
     // NOLINTEND
 };
 

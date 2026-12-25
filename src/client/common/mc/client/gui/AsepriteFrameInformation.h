@@ -6,8 +6,14 @@ struct AsepriteFrameInformation {
 public:
     // member variables
     // NOLINTBEGIN
-    ::ll::TypedStorage<4, 4, int> xSource;
-    ::ll::TypedStorage<4, 4, int> ySource;
-    ::ll::TypedStorage<4, 4, int> msDuration;
+    int xSource;
+    int ySource;
+    int msDuration;
+    // NOLINTEND
+
+public:
+    // special member functions without symbols
+    // NOLINTBEGIN
+    AsepriteFrameInformation() = default;
     // NOLINTEND
 };

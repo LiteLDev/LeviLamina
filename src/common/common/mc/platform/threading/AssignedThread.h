@@ -19,27 +19,69 @@ public:
     public:
         // member variables
         // NOLINTBEGIN
-        ::ll::TypedStorage<8, 8, ::Bedrock::Threading::AssignedThread*>         mParent;
-        ::ll::TypedStorage<4, 4, ::Bedrock::Threading::AssignedThreadDefaultId> mDefaultId;
+        ::Bedrock::Threading::AssignedThread*         mParent;
+        ::Bedrock::Threading::AssignedThreadDefaultId mDefaultId;
+        // NOLINTEND
+
+    public:
+        // special member functions without symbols
+        // NOLINTBEGIN
+        explicit ThreadIdInitializer(::Bedrock::Threading::AssignedThread*);
+
+        explicit ThreadIdInitializer(::Bedrock::Threading::AssignedThreadDefaultId);
+        // NOLINTEND
+
+    public:
+        // prevent constructor by default
+        // NOLINTBEGIN
+        ThreadIdInitializer();
         // NOLINTEND
     };
 
 public:
     // member variables
     // NOLINTBEGIN
-    ::ll::TypedStorage<4, 4, ::std::thread::id>                          mThreadId;
-    ::ll::TypedStorage<8, 64, ::Bedrock::Threading::AssignedThread* [8]> mChildren;
-    ::ll::TypedStorage<8, 8, ::std::atomic<uint64>>                      mChildCount;
+    LL_PLATVAL_CA(::std::thread::id, ::std::__thread_id) mThreadId;
+    ::Bedrock::Threading::AssignedThread* mChildren[8];
+    ::std::atomic<uint64>                 mChildCount;
     // NOLINTEND
 
 public:
     // member functions
     // NOLINTBEGIN
+#if !defined(LL_PLAT_A)
     MCNAPI void assign(::std::thread::id const& thread);
+#endif
 
-#ifdef LL_PLAT_C
+#if defined(LL_PLAT_A)
+    MCNAPI ::std::__thread_id getId() const;
+#endif
+
+#if !defined(LL_PLAT_S)
     MCNAPI bool isOnThread() const;
 #endif
+
+#if defined(LL_PLAT_A)
+    MCNAPI void assign(::std::__thread_id const& thread);
+#endif
+    // NOLINTEND
+
+public:
+    // special member functions without symbols
+    // NOLINTBEGIN
+    explicit AssignedThread(::Bedrock::Threading::AssignedThread*);
+
+    explicit AssignedThread(::Bedrock::Threading::AssignedThreadDefaultId);
+
+    explicit AssignedThread(::std::nullptr_t);
+
+    explicit AssignedThread(::Bedrock::Threading::AssignedThread::ThreadIdInitializer);
+    // NOLINTEND
+
+public:
+    // prevent constructor by default
+    // NOLINTBEGIN
+    AssignedThread();
     // NOLINTEND
 };
 

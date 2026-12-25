@@ -24,32 +24,46 @@ public:
 public:
     // member variables
     // NOLINTBEGIN
-    ::ll::TypedStorage<8, 432, ::std::optional<::ScriptModuleMinecraft::ScriptActorFilter>> mActorFilter;
-    ::ll::TypedStorage<8, 32, ::std::optional<::std::vector<::SharedTypes::Legacy::ActorDamageCause>>>
-        mAllowedDamageCauses;
+    ::std::optional<::ScriptModuleMinecraft::ScriptActorFilter>             mActorFilter;
+    ::std::optional<::std::vector<::SharedTypes::Legacy::ActorDamageCause>> mAllowedDamageCauses;
     // NOLINTEND
-
-public:
-    // prevent constructor by default
-    ScriptActorHurtAfterEventFilter();
 
 public:
     // virtual functions
     // NOLINTBEGIN
     virtual bool
     shouldAllow(::ScriptModuleMinecraft::EventFilters::ScriptActorEventFilterData const& filterData) /*override*/;
+
+    virtual ~ScriptActorHurtAfterEventFilter() /*override*/ = default;
     // NOLINTEND
 
 public:
     // member functions
     // NOLINTBEGIN
+#if !defined(LL_PLAT_A)
     MCNAPI
     ScriptActorHurtAfterEventFilter(::ScriptModuleMinecraft::EventFilters::ScriptActorHurtAfterEventFilter const&);
 
     MCNAPI ::ScriptModuleMinecraft::EventFilters::ScriptActorHurtAfterEventFilter&
     operator=(::ScriptModuleMinecraft::EventFilters::ScriptActorHurtAfterEventFilter const&);
+#endif
 
     MCNAPI bool shouldAllow(::ScriptModuleMinecraft::EventFilters::ScriptActorHurtAfterEventFilterData const& data);
+
+#if defined(LL_PLAT_A)
+    MCNAPI ::ScriptModuleMinecraft::EventFilters::ScriptActorHurtAfterEventFilter&
+    operator=(::ScriptModuleMinecraft::EventFilters::ScriptActorHurtAfterEventFilter&&);
+#endif
+    // NOLINTEND
+
+public:
+    // prevent constructor by default
+    // NOLINTBEGIN
+#if defined(LL_PLAT_A)
+    ScriptActorHurtAfterEventFilter& operator=(ScriptActorHurtAfterEventFilter const&);
+    ScriptActorHurtAfterEventFilter();
+    ScriptActorHurtAfterEventFilter(ScriptActorHurtAfterEventFilter const&);
+#endif
     // NOLINTEND
 
 public:
@@ -61,15 +75,21 @@ public:
 public:
     // constructor thunks
     // NOLINTBEGIN
-    MCNAPI void* $ctor(::ScriptModuleMinecraft::EventFilters::ScriptActorHurtAfterEventFilter const&);
+#if !defined(LL_PLAT_A)
+    MCNAPI void* $constructor(::ScriptModuleMinecraft::EventFilters::ScriptActorHurtAfterEventFilter const&);
+#endif
+    // NOLINTEND
+
+public:
+    // destructor thunk
+    // NOLINTBEGIN
+    MCNAPI void $destructor();
     // NOLINTEND
 
 public:
     // virtual function thunks
     // NOLINTBEGIN
     MCNAPI bool $shouldAllow(::ScriptModuleMinecraft::EventFilters::ScriptActorEventFilterData const& filterData);
-
-
     // NOLINTEND
 
 public:

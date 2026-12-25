@@ -11,14 +11,40 @@ struct FertilizeFarmBlockGoalDefinition : public ::SharedTypes::BaseMoveToBlockG
 public:
     // member variables
     // NOLINTBEGIN
-    ::ll::TypedStorage<4, 4, int>   mMaxFertilizerUsage;
-    ::ll::TypedStorage<4, 4, float> mSearchCooldownMaximumSeconds;
+    int   mMaxFertilizerUsage;
+    float mSearchCooldownMaximumSeconds;
+    // NOLINTEND
+
+public:
+    // member functions
+    // NOLINTBEGIN
+#if defined(LL_PLAT_A)
+    MCNAPI FertilizeFarmBlockGoalDefinition();
+#endif
+    // NOLINTEND
+
+public:
+    // special member functions without symbols
+    // NOLINTBEGIN
+#if !defined(LL_PLAT_A)
+    FertilizeFarmBlockGoalDefinition() = default;
+#endif
     // NOLINTEND
 
 public:
     // static variables
     // NOLINTBEGIN
-    MCNAPI static ::std::string_view const& NAME();
+#if !defined(LL_PLAT_A)
+    MCAPI static ::std::string_view const& NAME();
+#endif
+    // NOLINTEND
+
+public:
+    // constructor thunks
+    // NOLINTBEGIN
+#if defined(LL_PLAT_A)
+    MCNAPI void* $constructor();
+#endif
     // NOLINTEND
 };
 

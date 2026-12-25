@@ -11,10 +11,10 @@ struct MouseInputMapping {
 public:
     // member variables
     // NOLINTBEGIN
-    ::ll::TypedStorage<8, 24, ::std::vector<::MouseButtonBinding>> buttonBindings;
-    ::ll::TypedStorage<8, 24, ::std::vector<::std::string>>        wheelUpButtonNames;
-    ::ll::TypedStorage<8, 24, ::std::vector<::std::string>>        wheelDownButtonNames;
-    ::ll::TypedStorage<1, 1, bool>                                 invertYAxis;
+    ::std::vector<::MouseButtonBinding> buttonBindings;
+    ::std::vector<::std::string>        wheelUpButtonNames;
+    ::std::vector<::std::string>        wheelDownButtonNames;
+    bool                                invertYAxis;
     // NOLINTEND
 
 public:
@@ -26,6 +26,6 @@ public:
 public:
     // destructor thunk
     // NOLINTBEGIN
-    MCNAPI void $dtor();
+    MCNAPI void $destructor();
     // NOLINTEND
 };

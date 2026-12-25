@@ -17,13 +17,13 @@ class MainChunkSource : public ::ChunkSource {
 public:
     // member variables
     // NOLINTBEGIN
-    ::ll::TypedStorage<8, 64, ::std::unordered_map<::ChunkPos, ::std::weak_ptr<::LevelChunk>>> mChunkMap;
+    ::std::unordered_map<::ChunkPos, ::std::weak_ptr<::LevelChunk>> mChunkMap;
     // NOLINTEND
 
 public:
     // virtual functions
     // NOLINTBEGIN
-    virtual ~MainChunkSource() /*override*/ = default;
+    virtual ~MainChunkSource() /*override*/;
 
     virtual ::std::shared_ptr<::LevelChunk> getExistingChunk(::ChunkPos const& cp) /*override*/;
 
@@ -48,13 +48,51 @@ public:
     // NOLINTEND
 
 public:
+    // member functions
+    // NOLINTBEGIN
+#if defined(LL_PLAT_A)
+    MCNAPI explicit MainChunkSource(::std::unique_ptr<::ChunkSource> parent);
+#endif
+    // NOLINTEND
+
+public:
+    // special member functions without symbols
+    // NOLINTBEGIN
+#if !defined(LL_PLAT_A)
+    explicit MainChunkSource(::std::unique_ptr<::ChunkSource> parent);
+#endif
+    // NOLINTEND
+
+public:
+    // prevent constructor by default
+    // NOLINTBEGIN
+    MainChunkSource();
+    // NOLINTEND
+
+public:
+    // constructor thunks
+    // NOLINTBEGIN
+#if defined(LL_PLAT_A)
+    MCNAPI void* $constructor(::std::unique_ptr<::ChunkSource> parent);
+#endif
+    // NOLINTEND
+
+public:
+    // destructor thunk
+    // NOLINTBEGIN
+#if defined(LL_PLAT_A)
+    MCNAPI void $destructor();
+#endif
+    // NOLINTEND
+
+public:
     // virtual function thunks
     // NOLINTBEGIN
     MCNAPI ::std::shared_ptr<::LevelChunk> $getExistingChunk(::ChunkPos const& cp);
 
     MCNAPI bool $isChunkKnown(::ChunkPos const& chunkPos);
 
-    MCAPI ::std::shared_ptr<::LevelChunk> $getRandomChunk(::Random& random);
+    LL_PLATVAL_CA(MCAPI, MCNAPI)::std::shared_ptr<::LevelChunk> $getRandomChunk(::Random& random);
 
     MCNAPI ::std::shared_ptr<::LevelChunk>
     $createNewChunk(::ChunkPos const& cp, ::ChunkSource::LoadMode lm, bool readOnly);
@@ -70,8 +108,6 @@ public:
     MCNAPI bool $canCreateViews() const;
 
     MCNAPI void $setLevelChunk(::std::shared_ptr<::LevelChunk> lc);
-
-
     // NOLINTEND
 
 public:

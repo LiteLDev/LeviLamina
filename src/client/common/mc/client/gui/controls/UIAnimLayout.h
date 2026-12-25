@@ -23,24 +23,28 @@ public:
 public:
     // member variables
     // NOLINTBEGIN
-    ::ll::TypedStorage<4, 4, ::UIAnimLayout::ApplyTo> mApplyTo;
-    ::ll::TypedStorage<8, 56, ::ui::LayoutOffset>     mInterpolatedOffset;
-    ::ll::TypedStorage<8, 56, ::ui::LayoutOffset>     mFromOffset;
-    ::ll::TypedStorage<8, 56, ::ui::LayoutOffset>     mToOffset;
+    ::UIAnimLayout::ApplyTo mApplyTo;
+    ::ui::LayoutOffset      mInterpolatedOffset;
+    ::ui::LayoutOffset      mFromOffset;
+    ::ui::LayoutOffset      mToOffset;
     // NOLINTEND
-
-public:
-    // prevent constructor by default
-    UIAnimLayout();
 
 public:
     // virtual functions
     // NOLINTBEGIN
     virtual ::std::shared_ptr<::UIAnim> clone() /*override*/;
 
+#if defined(LL_PLAT_C)
+    virtual bool tick(::UIControl& ownerControl, float deltaTime) /*override*/;
+#endif
+
+#if defined(LL_PLAT_A)
     virtual bool tick(::UIControl& ownerControl, float const deltaTime) /*override*/;
+#endif
 
     virtual void _reset(::UIControl& ownerControl) /*override*/;
+
+    virtual ~UIAnimLayout() /*override*/ = default;
     // NOLINTEND
 
 public:
@@ -50,9 +54,23 @@ public:
     // NOLINTEND
 
 public:
+    // prevent constructor by default
+    // NOLINTBEGIN
+    UIAnimLayout();
+    // NOLINTEND
+
+public:
     // constructor thunks
     // NOLINTBEGIN
-    MCNAPI void* $ctor(::UIResolvedDef const& def, ::UIAnimLayout::ApplyTo applyTo);
+    MCNAPI void* $constructor(::UIResolvedDef const& def, ::UIAnimLayout::ApplyTo applyTo);
+    // NOLINTEND
+
+public:
+    // destructor thunk
+    // NOLINTBEGIN
+#if defined(LL_PLAT_A)
+    MCNAPI void $destructor();
+#endif
     // NOLINTEND
 
 public:
@@ -60,8 +78,22 @@ public:
     // NOLINTBEGIN
     MCNAPI ::std::shared_ptr<::UIAnim> $clone();
 
+#if defined(LL_PLAT_C)
+    MCNAPI bool $tick(::UIControl& ownerControl, float deltaTime);
+#endif
+
+#if defined(LL_PLAT_A)
     MCNAPI bool $tick(::UIControl& ownerControl, float const deltaTime);
+#endif
 
     MCNAPI void $_reset(::UIControl& ownerControl);
+    // NOLINTEND
+
+public:
+    // vftables
+    // NOLINTBEGIN
+#if defined(LL_PLAT_A)
+    MCNAPI static void** $vftable();
+#endif
     // NOLINTEND
 };

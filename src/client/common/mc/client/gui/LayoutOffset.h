@@ -18,49 +18,84 @@ struct LayoutOffset {
 public:
     // member variables
     // NOLINTBEGIN
-    ::ll::TypedStorage<8, 24, ::std::vector<::ui::AxisOffset>>    x;
-    ::ll::TypedStorage<8, 24, ::std::vector<::ui::AxisOffset>>    y;
-    ::ll::TypedStorage<4, 4, ::ui::LayoutAxisOffsetContainerType> xType;
-    ::ll::TypedStorage<4, 4, ::ui::LayoutAxisOffsetContainerType> yType;
+    ::std::vector<::ui::AxisOffset>     x;
+    ::std::vector<::ui::AxisOffset>     y;
+    ::ui::LayoutAxisOffsetContainerType xType;
+    ::ui::LayoutAxisOffsetContainerType yType;
     // NOLINTEND
-
-public:
-    // prevent constructor by default
-    LayoutOffset& operator=(LayoutOffset const&);
-    LayoutOffset();
 
 public:
     // member functions
     // NOLINTBEGIN
-    MCNAPI LayoutOffset(::ui::LayoutOffset const&);
-
-    MCNAPI explicit LayoutOffset(::glm::vec2 const size);
+#if defined(LL_PLAT_A)
+    MCNAPI LayoutOffset();
+#endif
 
     MCNAPI explicit LayoutOffset(::Json::Value const& val);
 
     MCNAPI LayoutOffset(::ui::LayoutAxisType xType, float xValue, ::ui::LayoutAxisType yType, float yValue);
 
-    MCNAPI bool operator!=(::ui::LayoutOffset const& other) const;
+#if defined(LL_PLAT_C)
+    MCNAPI explicit LayoutOffset(::glm::vec2 size);
+#endif
+
+#if defined(LL_PLAT_A)
+    MCNAPI explicit LayoutOffset(::glm::vec2 const size);
+#endif
+
+    MCNAPI LayoutOffset(::ui::LayoutOffset const&);
 
     MCNAPI ~LayoutOffset();
+
+    MCNAPI bool operator!=(::ui::LayoutOffset const& other) const;
+
+#if defined(LL_PLAT_C)
+    MCNAPI ::ui::LayoutOffset& operator=(::ui::LayoutOffset&&);
+#endif
+    // NOLINTEND
+
+public:
+    // special member functions without symbols
+    // NOLINTBEGIN
+#if defined(LL_PLAT_C)
+    LayoutOffset() = default;
+#endif
+
+    LayoutOffset(::std::string const&, ::std::string const&);
+    // NOLINTEND
+
+public:
+    // prevent constructor by default
+    // NOLINTBEGIN
+    LayoutOffset& operator=(LayoutOffset const&);
     // NOLINTEND
 
 public:
     // constructor thunks
     // NOLINTBEGIN
-    MCNAPI void* $ctor(::ui::LayoutOffset const&);
+#if defined(LL_PLAT_A)
+    MCNAPI void* $constructor();
+#endif
 
-    MCNAPI void* $ctor(::glm::vec2 const size);
+    MCNAPI void* $constructor(::Json::Value const& val);
 
-    MCNAPI void* $ctor(::Json::Value const& val);
+    MCNAPI void* $constructor(::ui::LayoutAxisType xType, float xValue, ::ui::LayoutAxisType yType, float yValue);
 
-    MCNAPI void* $ctor(::ui::LayoutAxisType xType, float xValue, ::ui::LayoutAxisType yType, float yValue);
+#if defined(LL_PLAT_C)
+    MCNAPI void* $constructor(::glm::vec2 size);
+#endif
+
+#if defined(LL_PLAT_A)
+    MCNAPI void* $constructor(::glm::vec2 const size);
+#endif
+
+    MCNAPI void* $constructor(::ui::LayoutOffset const&);
     // NOLINTEND
 
 public:
     // destructor thunk
     // NOLINTBEGIN
-    MCNAPI void $dtor();
+    MCNAPI void $destructor();
     // NOLINTEND
 };
 

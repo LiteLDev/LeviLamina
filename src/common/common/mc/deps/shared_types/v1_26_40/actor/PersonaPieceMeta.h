@@ -8,11 +8,15 @@
 
 // auto generated forward declare list
 // clang-format off
+#if !defined(LL_PLAT_S)
 class SemVersionConstant;
+#endif
 namespace SharedTypes::v1_26_40::PersonaPieceMetaDef { struct AnimationSource; }
 namespace SharedTypes::v1_26_40::PersonaPieceMetaDef { struct GeometrySource; }
 namespace SharedTypes::v1_26_40::PersonaPieceMetaDef { struct TextureSource; }
+#if !defined(LL_PLAT_S)
 namespace cereal { struct ReflectionCtx; }
+#endif
 // clang-format on
 
 namespace SharedTypes::v1_26_40::PersonaPieceMetaDef {
@@ -21,69 +25,47 @@ struct PersonaPieceMeta {
 public:
     // member variables
     // NOLINTBEGIN
-    ::ll::TypedStorage<8, 32, ::std::string>                    mPieceId;
-    ::ll::TypedStorage<8, 32, ::std::string>                    mPieceName;
-    ::ll::TypedStorage<4, 4, ::SharedTypes::persona::PieceType> mPieceType;
-    ::ll::TypedStorage<8, 40, ::std::optional<::std::string>>   mPieceSubType;
-    ::ll::TypedStorage<8, 40, ::std::optional<::std::string>>   mBodyVariant;
-    ::ll::TypedStorage<8, 40, ::std::optional<::std::string>>   mClothingMap;
-    ::ll::TypedStorage<8, 40, ::std::optional<::std::string>>   mFaceClothingMap;
-    ::ll::TypedStorage<8, 48, ::std::optional<::std::variant<::std::vector<::std::string>, ::std::string>>> mZone;
-    ::ll::
-        TypedStorage<8, 32, ::std::optional<::std::vector<::SharedTypes::v1_26_40::PersonaPieceMetaDef::TextureSource>>>
-            mTextureSources;
-    ::ll::TypedStorage<
-        8,
-        32,
-        ::std::optional<::std::vector<::SharedTypes::v1_26_40::PersonaPieceMetaDef::GeometrySource>>>
-        mGeometrySources;
-    ::ll::TypedStorage<
-        8,
-        32,
-        ::std::optional<::std::vector<::SharedTypes::v1_26_40::PersonaPieceMetaDef::AnimationSource>>>
-        mAnimationSources;
-    ::ll::TypedStorage<
-        8,
-        144,
-        ::std::optional<::std::variant<::SharedTypes::v1_26_40::PersonaPieceMetaDef::TintColor, ::std::string>>>
-        mTintColor;
-    ::ll::TypedStorage<
-        8,
-        144,
-        ::std::optional<::std::variant<::SharedTypes::v1_26_40::PersonaPieceMetaDef::TintColor, ::std::string>>>
-                                                    mTintBaseColor;
-    ::ll::TypedStorage<1, 2, ::std::optional<bool>> mAllowTintOverride;
+    ::std::string                                                                                 mPieceId;
+    ::std::string                                                                                 mPieceName;
+    ::SharedTypes::persona::PieceType                                                             mPieceType;
+    ::std::optional<::std::string>                                                                mPieceSubType;
+    ::std::optional<::std::string>                                                                mBodyVariant;
+    ::std::optional<::std::string>                                                                mClothingMap;
+    ::std::optional<::std::string>                                                                mFaceClothingMap;
+    ::std::optional<::std::variant<::std::vector<::std::string>, ::std::string>>                  mZone;
+    ::std::optional<::std::vector<::SharedTypes::v1_26_40::PersonaPieceMetaDef::TextureSource>>   mTextureSources;
+    ::std::optional<::std::vector<::SharedTypes::v1_26_40::PersonaPieceMetaDef::GeometrySource>>  mGeometrySources;
+    ::std::optional<::std::vector<::SharedTypes::v1_26_40::PersonaPieceMetaDef::AnimationSource>> mAnimationSources;
+    ::std::optional<::std::variant<::SharedTypes::v1_26_40::PersonaPieceMetaDef::TintColor, ::std::string>> mTintColor;
+    ::std::optional<::std::variant<::SharedTypes::v1_26_40::PersonaPieceMetaDef::TintColor, ::std::string>>
+                          mTintBaseColor;
+    ::std::optional<bool> mAllowTintOverride;
     // NOLINTEND
 
-#ifdef LL_PLAT_S
-#else // LL_PLAT_C
-public:
-    // prevent constructor by default
-    PersonaPieceMeta();
-
-#endif
 public:
     // member functions
     // NOLINTBEGIN
-#ifdef LL_PLAT_C
+#if !defined(LL_PLAT_S)
+    MCNAPI bool operator==(::SharedTypes::v1_26_40::PersonaPieceMetaDef::PersonaPieceMeta const&) const;
+
     MCNAPI PersonaPieceMeta(::SharedTypes::v1_26_40::PersonaPieceMetaDef::PersonaPieceMeta const&);
 
-    MCNAPI ::SharedTypes::v1_26_40::PersonaPieceMetaDef::PersonaPieceMeta&
-    operator=(::SharedTypes::v1_26_40::PersonaPieceMetaDef::PersonaPieceMeta&&);
+    MCNAPI PersonaPieceMeta(::SharedTypes::v1_26_40::PersonaPieceMetaDef::PersonaPieceMeta&&);
+
+    MCNAPI ~PersonaPieceMeta();
 
     MCNAPI ::SharedTypes::v1_26_40::PersonaPieceMetaDef::PersonaPieceMeta&
     operator=(::SharedTypes::v1_26_40::PersonaPieceMetaDef::PersonaPieceMeta const&);
 
-    MCNAPI bool operator==(::SharedTypes::v1_26_40::PersonaPieceMetaDef::PersonaPieceMeta const&) const;
-
-    MCNAPI ~PersonaPieceMeta();
+    MCNAPI ::SharedTypes::v1_26_40::PersonaPieceMetaDef::PersonaPieceMeta&
+    operator=(::SharedTypes::v1_26_40::PersonaPieceMetaDef::PersonaPieceMeta&&);
 #endif
     // NOLINTEND
 
 public:
     // static functions
     // NOLINTBEGIN
-#ifdef LL_PLAT_C
+#if !defined(LL_PLAT_S)
     MCNAPI static void bindType(::cereal::ReflectionCtx& ctx);
 #endif
     // NOLINTEND
@@ -91,9 +73,11 @@ public:
 public:
     // static variables
     // NOLINTBEGIN
-#ifdef LL_PLAT_C
+#if defined(LL_PLAT_C)
     MCNAPI static ::std::string_view const& NAME();
+#endif
 
+#if !defined(LL_PLAT_S)
     MCNAPI static ::SemVersionConstant const& VERSION();
 #endif
     // NOLINTEND
@@ -101,16 +85,18 @@ public:
 public:
     // constructor thunks
     // NOLINTBEGIN
-#ifdef LL_PLAT_C
-    MCNAPI void* $ctor(::SharedTypes::v1_26_40::PersonaPieceMetaDef::PersonaPieceMeta const&);
+#if !defined(LL_PLAT_S)
+    MCNAPI void* $constructor(::SharedTypes::v1_26_40::PersonaPieceMetaDef::PersonaPieceMeta const&);
+
+    MCNAPI void* $constructor(::SharedTypes::v1_26_40::PersonaPieceMetaDef::PersonaPieceMeta&&);
 #endif
     // NOLINTEND
 
 public:
     // destructor thunk
     // NOLINTBEGIN
-#ifdef LL_PLAT_C
-    MCNAPI void $dtor();
+#if !defined(LL_PLAT_S)
+    MCNAPI void $destructor();
 #endif
     // NOLINTEND
 };

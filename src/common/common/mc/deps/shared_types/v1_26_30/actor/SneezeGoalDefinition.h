@@ -17,34 +17,44 @@ struct SneezeGoalDefinition : public ::SharedTypes::BaseGoalDefinition {
 public:
     // member variables
     // NOLINTBEGIN
-    ::ll::TypedStorage<4, 4, float>                                  mCooldownTime;
-    ::ll::TypedStorage<4, 4, float>                                  mProbability;
-    ::ll::TypedStorage<4, 4, float>                                  mDropItemChance;
-    ::ll::TypedStorage<8, 32, ::std::string>                         mLootTable;
-    ::ll::TypedStorage<8, 32, ::std::string>                         mSound;
-    ::ll::TypedStorage<8, 32, ::std::string>                         mPrepareSound;
-    ::ll::TypedStorage<4, 4, float>                                  mPrepareTime;
-    ::ll::TypedStorage<8, 24, ::SharedTypes::v1_21_120::EntityTypes> mEntityTypes;
-    ::ll::TypedStorage<4, 4, float>                                  mWithinRadius;
+    float                                 mCooldownTime;
+    float                                 mProbability;
+    float                                 mDropItemChance;
+    ::std::string                         mLootTable;
+    ::std::string                         mSound;
+    ::std::string                         mPrepareSound;
+    float                                 mPrepareTime;
+    ::SharedTypes::v1_21_120::EntityTypes mEntityTypes;
+    float                                 mWithinRadius;
     // NOLINTEND
-
-public:
-    // prevent constructor by default
-    SneezeGoalDefinition();
 
 public:
     // member functions
     // NOLINTBEGIN
     MCNAPI SneezeGoalDefinition(::SharedTypes::v1_26_30::SneezeGoalDefinition const&);
 
-    MCNAPI ::SharedTypes::v1_26_30::SneezeGoalDefinition& operator=(::SharedTypes::v1_26_30::SneezeGoalDefinition&&);
+    MCNAPI ~SneezeGoalDefinition();
 
+#if !defined(LL_PLAT_A)
     MCNAPI ::SharedTypes::v1_26_30::SneezeGoalDefinition&
     operator=(::SharedTypes::v1_26_30::SneezeGoalDefinition const&);
+#endif
+
+    MCNAPI ::SharedTypes::v1_26_30::SneezeGoalDefinition& operator=(::SharedTypes::v1_26_30::SneezeGoalDefinition&&);
 
     MCNAPI bool operator==(::SharedTypes::v1_26_30::SneezeGoalDefinition const&) const;
 
-    MCNAPI ~SneezeGoalDefinition();
+#if defined(LL_PLAT_A)
+    MCNAPI SneezeGoalDefinition(::SharedTypes::v1_26_30::SneezeGoalDefinition&&);
+#endif
+    // NOLINTEND
+
+public:
+    // prevent constructor by default
+    // NOLINTBEGIN
+#if defined(LL_PLAT_A)
+    SneezeGoalDefinition& operator=(SneezeGoalDefinition const&);
+#endif
     // NOLINTEND
 
 public:
@@ -56,19 +66,25 @@ public:
 public:
     // static variables
     // NOLINTBEGIN
-    MCNAPI static ::std::string_view const& NAME();
+#if !defined(LL_PLAT_A)
+    MCAPI static ::std::string_view const& NAME();
+#endif
     // NOLINTEND
 
 public:
     // constructor thunks
     // NOLINTBEGIN
-    MCNAPI void* $ctor(::SharedTypes::v1_26_30::SneezeGoalDefinition const&);
+    MCNAPI void* $constructor(::SharedTypes::v1_26_30::SneezeGoalDefinition const&);
+
+#if defined(LL_PLAT_A)
+    MCNAPI void* $constructor(::SharedTypes::v1_26_30::SneezeGoalDefinition&&);
+#endif
     // NOLINTEND
 
 public:
     // destructor thunk
     // NOLINTBEGIN
-    MCNAPI void $dtor();
+    MCNAPI void $destructor();
     // NOLINTEND
 };
 

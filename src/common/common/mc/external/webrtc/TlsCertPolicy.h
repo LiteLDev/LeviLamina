@@ -5,8 +5,8 @@
 namespace webrtc {
 
 enum class TlsCertPolicy : int {
-    Secure          = 0,
-    InsecureNoCheck = 1,
+    TLS_CERT_POLICY_SECURE            = 0,
+    TLS_CERT_POLICY_INSECURE_NO_CHECK = 1,
 };
 
 }

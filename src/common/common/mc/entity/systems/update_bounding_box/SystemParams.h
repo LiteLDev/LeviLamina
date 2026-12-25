@@ -3,18 +3,8 @@
 #include "mc/_HeaderOutputPredefine.h"
 
 // auto generated inclusion list
-#include "mc/deps/ecs/Optional.h"
 #include "mc/deps/ecs/ViewT.h"
-#include "mc/deps/ecs/strict/AddRemove.h"
-#include "mc/deps/ecs/strict/EntityFactoryT.h"
 #include "mc/deps/ecs/strict/EntityModifier.h"
-#include "mc/deps/ecs/strict/Filter.h"
-#include "mc/deps/ecs/strict/GlobalRead.h"
-#include "mc/deps/ecs/strict/GlobalWrite.h"
-#include "mc/deps/ecs/strict/Include.h"
-#include "mc/deps/ecs/strict/Read.h"
-#include "mc/deps/ecs/strict/StrictExecutionContext.h"
-#include "mc/deps/ecs/strict/Write.h"
 
 // auto generated forward declare list
 // clang-format off
@@ -37,6 +27,16 @@ struct ShouldUpdateBoundingBoxRequestComponent;
 struct ShulkerFlagComponent;
 struct StateVectorComponent;
 struct SynchedActorDataComponent;
+template <typename T0, typename T1, typename T2, typename T3, typename T4, typename T5, typename T6> class StrictExecutionContext;
+template <typename T0> class Optional;
+template <typename... T0> struct AddRemove;
+template <typename... T0> struct EntityFactoryT;
+template <typename... T0> struct Filter;
+template <typename... T0> struct GlobalRead;
+template <typename... T0> struct GlobalWrite;
+template <typename... T0> struct Include;
+template <typename... T0> struct Read;
+template <typename... T0> struct Write;
 // clang-format on
 
 namespace UpdateBoundingBox {
@@ -45,96 +45,67 @@ struct SystemParams {
 public:
     // member variables
     // NOLINTBEGIN
-    ::ll::TypedStorage<8, 24, ::ViewT<::StrictEntityContext, ::Include<::ShouldUpdateBoundingBoxRequestComponent>>>
-        mAnyView;
-    ::ll::TypedStorage<
-        8,
-        56,
-        ::ViewT<
-            ::StrictEntityContext,
-            ::Include<::ShouldUpdateBoundingBoxRequestComponent, ::NeverChangesSizeFlagComponent>>>
+    ::ViewT<::StrictEntityContext, ::Include<::ShouldUpdateBoundingBoxRequestComponent>> mAnyView;
+    ::ViewT<
+        ::StrictEntityContext,
+        ::Include<::ShouldUpdateBoundingBoxRequestComponent, ::NeverChangesSizeFlagComponent>>
         mExcludeView;
-    ::ll::TypedStorage<
-        8,
-        72,
-        ::ViewT<
-            ::StrictEntityContext,
-            ::Include<::PlayerComponent>,
-            ::ShouldUpdateBoundingBoxRequestComponent,
-            ::CollisionBoxComponent const,
-            ::Optional<::IsHorizontalPoseFlagComponent const>,
-            ::ActorDataFlagComponent const>>
+    ::ViewT<
+        ::StrictEntityContext,
+        ::Include<::PlayerComponent>,
+        ::ShouldUpdateBoundingBoxRequestComponent,
+        ::CollisionBoxComponent const,
+        ::Optional<::IsHorizontalPoseFlagComponent const>,
+        ::ActorDataFlagComponent const>
         mPlayerView;
-    ::ll::TypedStorage<
-        8,
-        88,
-        ::ViewT<
-            ::StrictEntityContext,
-            ::ShouldUpdateBoundingBoxRequestComponent const,
-            ::StateVectorComponent const,
-            ::ActorDataDirtyFlagsComponent,
-            ::ActorDataBoundingBoxComponent,
-            ::AABBShapeComponent,
-            ::DepenetrationComponent,
-            ::Optional<::CollisionBoxComponent const>>>
+    ::ViewT<
+        ::StrictEntityContext,
+        ::ShouldUpdateBoundingBoxRequestComponent const,
+        ::StateVectorComponent const,
+        ::ActorDataDirtyFlagsComponent,
+        ::ActorDataBoundingBoxComponent,
+        ::AABBShapeComponent,
+        ::DepenetrationComponent,
+        ::Optional<::CollisionBoxComponent const>>
         mAllView;
-    ::ll::TypedStorage<
-        8,
-        72,
-        ::ViewT<
-            ::StrictEntityContext,
-            ::Include<::ShouldUpdateBoundingBoxRequestComponent>,
-            ::AABBRelativeSizeUpdateComponent const,
-            ::AABBShapeComponent const,
-            ::OffsetsComponent>>
+    ::ViewT<
+        ::StrictEntityContext,
+        ::Include<::ShouldUpdateBoundingBoxRequestComponent>,
+        ::AABBRelativeSizeUpdateComponent const,
+        ::AABBShapeComponent const,
+        ::OffsetsComponent>
         mAabbRelativeView;
-    ::ll::TypedStorage<
-        8,
-        64,
-        ::ViewT<
-            ::StrictEntityContext,
-            ::Include<::ShouldUpdateBoundingBoxRequestComponent>,
-            ::AbsoluteSizeUpdateComponent const,
-            ::OffsetsComponent>>
+    ::ViewT<
+        ::StrictEntityContext,
+        ::Include<::ShouldUpdateBoundingBoxRequestComponent>,
+        ::AbsoluteSizeUpdateComponent const,
+        ::OffsetsComponent>
         mAbsoluteView;
-    ::ll::TypedStorage<
-        8,
-        80,
-        ::ViewT<
-            ::StrictEntityContext,
-            ::Include<::ShouldUpdateBoundingBoxRequestComponent, ::ShulkerFlagComponent>,
-            ::SynchedActorDataComponent const,
-            ::AABBShapeComponent const,
-            ::OffsetsComponent>>
+    ::ViewT<
+        ::StrictEntityContext,
+        ::Include<::ShouldUpdateBoundingBoxRequestComponent, ::ShulkerFlagComponent>,
+        ::SynchedActorDataComponent const,
+        ::AABBShapeComponent const,
+        ::OffsetsComponent>
         mShulkerView;
-    ::ll::TypedStorage<
-        8,
-        80,
-        ::ViewT<
-            ::StrictEntityContext,
-            ::Include<::ShouldUpdateBoundingBoxRequestComponent, ::MinecartFlagComponent>,
-            ::StateVectorComponent const,
-            ::AABBShapeComponent,
-            ::OffsetsComponent>>
+    ::ViewT<
+        ::StrictEntityContext,
+        ::Include<::ShouldUpdateBoundingBoxRequestComponent, ::MinecartFlagComponent>,
+        ::StateVectorComponent const,
+        ::AABBShapeComponent,
+        ::OffsetsComponent>
         mMinecartsView;
-    ::ll::TypedStorage<
-        8,
-        72,
-        ::ViewT<
-            ::StrictEntityContext,
-            ::Include<::ShouldUpdateBoundingBoxRequestComponent>,
-            ::CustomSizeUpdateComponent const,
-            ::AABBShapeComponent const,
-            ::OffsetsComponent>>
-                                                                                          mCustomView;
-    ::ll::TypedStorage<8, 8, ::EntityModifier<::ShouldUpdateBoundingBoxRequestComponent>> mModifier;
-    ::ll::TypedStorage<4, 4, float>                                                       mSneakHeight;
-    ::ll::TypedStorage<1, 1, bool>                                                        mIsClientSide;
+    ::ViewT<
+        ::StrictEntityContext,
+        ::Include<::ShouldUpdateBoundingBoxRequestComponent>,
+        ::CustomSizeUpdateComponent const,
+        ::AABBShapeComponent const,
+        ::OffsetsComponent>
+                                                                mCustomView;
+    ::EntityModifier<::ShouldUpdateBoundingBoxRequestComponent> mModifier;
+    float                                                       mSneakHeight;
+    bool                                                        mIsClientSide;
     // NOLINTEND
-
-public:
-    // prevent constructor by default
-    SystemParams();
 
 public:
     // member functions
@@ -159,9 +130,15 @@ public:
     // NOLINTEND
 
 public:
+    // prevent constructor by default
+    // NOLINTBEGIN
+    SystemParams();
+    // NOLINTEND
+
+public:
     // constructor thunks
     // NOLINTBEGIN
-    MCNAPI void* $ctor(
+    MCNAPI void* $constructor(
         ::StrictExecutionContext<
             ::Filter<::PlayerComponent, ::MinecartFlagComponent, ::ShulkerFlagComponent>,
             ::Read<>,

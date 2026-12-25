@@ -4,7 +4,6 @@
 
 // auto generated inclusion list
 #include "mc/world/level/block/ActorBlockBase.h"
-#include "mc/world/level/block/BlockType.h"
 #include "mc/world/level/block/CommandBlockMode.h"
 
 // auto generated forward declare list
@@ -14,6 +13,7 @@ class Block;
 class BlockActor;
 class BlockPos;
 class BlockSource;
+class BlockType;
 class CommandBlockActor;
 class ItemInstance;
 class Vec3;
@@ -26,7 +26,7 @@ class CommandBlock : public ::ActorBlock {
 public:
     // member variables
     // NOLINTBEGIN
-    ::ll::TypedStorage<2, 2, ::CommandBlockMode> mCBMode;
+    ::CommandBlockMode mCBMode;
     // NOLINTEND
 
 public:
@@ -53,19 +53,22 @@ public:
 
     virtual int getComparatorSignal(::BlockSource& region, ::BlockPos const& pos, ::Block const& block, uchar dir) const
         /*override*/;
+
+    virtual ~CommandBlock() /*override*/ = default;
     // NOLINTEND
 
 public:
     // member functions
     // NOLINTBEGIN
-    MCAPI bool _executeChainBlock(
-        ::BlockSource&       region,
-        ::BlockPos const&    pos,
-        ::CommandBlockActor& blockActor,
-        bool                 fromTickQueue
-    ) const;
+#if defined(LL_PLAT_A)
+    MCNAPI CommandBlock(::std::string const& nameId, int id, ::CommandBlockMode mode);
+#endif
 
-    MCNAPI void _onRedstoneUpdate(::BlockEvents::BlockRedstoneUpdateEvent& blockEvent) const;
+    LL_PLATVAL_CA(MCAPI, MCNAPI) void _onRedstoneUpdate(::BlockEvents::BlockRedstoneUpdateEvent& blockEvent) const;
+
+#if defined(LL_PLAT_A)
+    MCNAPI ::CommandBlockMode getMode() const;
+#endif
 
     MCNAPI void tick(::BlockEvents::BlockQueuedTickEvent& eventData) const;
 
@@ -73,18 +76,60 @@ public:
     updateBlock(::BlockSource& region, ::BlockPos const& pos, ::CommandBlockMode newMode, bool conditional) const;
 
     MCNAPI void use(::BlockEvents::BlockPlayerInteractEvent& eventData) const;
+
+#if defined(LL_PLAT_A)
+    MCNAPI void _executeChain(::BlockSource& region, ::BlockPos const& pos) const;
+
+    MCNAPI bool _executeChainBlock(
+        ::BlockSource&       region,
+        ::BlockPos const&    pos,
+        ::CommandBlockActor& blockActor,
+        bool                 fromTickQueue
+    ) const;
+#endif
+    // NOLINTEND
+
+public:
+    // special member functions without symbols
+    // NOLINTBEGIN
+#if !defined(LL_PLAT_A)
+    CommandBlock(::std::string const& nameId, int id, ::CommandBlockMode mode);
+#endif
+    // NOLINTEND
+
+public:
+    // prevent constructor by default
+    // NOLINTBEGIN
+    CommandBlock();
     // NOLINTEND
 
 public:
     // static functions
     // NOLINTBEGIN
+#if !defined(LL_PLAT_A)
     MCNAPI static void _executeChain(::BlockSource& region, ::BlockPos const& pos);
+
+    MCAPI static bool _executeChainBlock(
+        ::BlockSource&       region,
+        ::BlockPos const&    pos,
+        ::CommandBlockActor& blockActor,
+        bool                 fromTickQueue
+    );
+#endif
     // NOLINTEND
 
 public:
     // static variables
     // NOLINTBEGIN
-    MCNAPI static ::std::add_lvalue_reference_t<int[]> mCBModeMap();
+    MCNAPI static ::std::add_lvalue_reference_t<int[3]> mCBModeMap();
+    // NOLINTEND
+
+public:
+    // constructor thunks
+    // NOLINTBEGIN
+#if defined(LL_PLAT_A)
+    MCNAPI void* $constructor(::std::string const& nameId, int id, ::CommandBlockMode mode);
+#endif
     // NOLINTEND
 
 public:
@@ -114,8 +159,6 @@ public:
 
     MCNAPI int
     $getComparatorSignal(::BlockSource& region, ::BlockPos const& pos, ::Block const& block, uchar dir) const;
-
-
     // NOLINTEND
 
 public:

@@ -9,6 +9,7 @@ class PermissionsFile;
 // clang-format on
 
 namespace ServerCommands {
+
 // functions
 // NOLINTBEGIN
 MCAPI void setupStandardServer(
@@ -17,6 +18,10 @@ MCAPI void setupStandardServer(
     ::std::string const& networkTestCommands,
     ::PermissionsFile*   permissionsFile
 );
+
+#if defined(LL_PLAT_A)
+MCNAPI void shutdown();
+#endif
 // NOLINTEND
 
 } // namespace ServerCommands

@@ -11,6 +11,7 @@ struct ExplorationMapData;
 // clang-format on
 
 namespace ExplorationMapUtils {
+
 // functions
 // NOLINTBEGIN
 MCNAPI void makeNewExplorationMapFromFeatureName(

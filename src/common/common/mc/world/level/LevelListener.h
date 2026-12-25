@@ -18,10 +18,10 @@ class HashedString;
 class LevelChunk;
 class MolangVariableMap;
 class Vec3;
-struct BreakingItemParticleData;
-struct ResolvedItemIconInfo;
 namespace cg { class ImageBuffer; }
 namespace mce { class Color; }
+struct BreakingItemParticleData;
+struct ResolvedItemIconInfo;
 struct ScreenshotOptions;
 // clang-format on
 
@@ -29,7 +29,7 @@ class LevelListener : public ::BlockSourceListener {
 public:
     // virtual functions
     // NOLINTBEGIN
-    virtual ~LevelListener() /*override*/ = default;
+    virtual ~LevelListener() /*override*/;
 
     virtual void allChanged();
 
@@ -43,9 +43,6 @@ public:
         ::MolangVariableMap const&
     );
 
-#ifdef LL_PLAT_S
-    virtual void addTerrainParticleEffect(::BlockPos const&, ::Block const&, ::Vec3 const&, float, float, float);
-#else // LL_PLAT_C
     virtual void addTerrainParticleEffect(
         ::BlockPos const& pos,
         ::Block const&    block,
@@ -54,11 +51,7 @@ public:
         float             velocityScalar,
         float             emitterRadius
     );
-#endif
 
-#ifdef LL_PLAT_S
-    virtual void addTerrainSlideEffect(::BlockPos const&, ::Block const&, ::Vec3 const&, float, float, float);
-#else // LL_PLAT_C
     virtual void addTerrainSlideEffect(
         ::BlockPos const& pos,
         ::Block const&    block,
@@ -67,44 +60,25 @@ public:
         float             velocityScalar,
         float             emitterRadius
     );
-#endif
 
-#ifdef LL_PLAT_S
-    virtual void
-    addBreakingItemParticleEffect(::Vec3 const&, ::BreakingItemParticleData const&, ::ResolvedItemIconInfo const&);
-#else // LL_PLAT_C
     virtual void addBreakingItemParticleEffect(
         ::Vec3 const&                     pos,
         ::BreakingItemParticleData const& data,
         ::ResolvedItemIconInfo const&     textureInfo
     );
-#endif
 
-#ifdef LL_PLAT_S
-    virtual void addBiomeTintedParticleEffect(
-        ::HashedString const&,
-        ::BlockPos const&,
-        ::Block const&,
-        ::std::optional<::mce::Color>
-    );
-#else // LL_PLAT_C
     virtual void addBiomeTintedParticleEffect(
         ::HashedString const&         effect,
         ::BlockPos const&             pos,
         ::Block const&                block,
         ::std::optional<::mce::Color> overrideColor
     );
-#endif
 
     virtual void playMusic(::std::string const&, ::Vec3 const&, float, float);
 
     virtual void playStreamingMusic(::std::string const&, int, int, int);
 
-#ifdef LL_PLAT_S
     virtual void onEntityAdded(::Actor& entity);
-#else // LL_PLAT_C
-    virtual void onEntityAdded(::Actor&);
-#endif
 
     virtual void onEntityRemoved(::Actor& entity);
 
@@ -112,46 +86,21 @@ public:
 
     virtual void onChunkReloaded(::ChunkSource&, ::LevelChunk&);
 
-#ifdef LL_PLAT_S
-    virtual void onSubChunkLoaded(::ChunkSource&, ::LevelChunk&, short, bool);
-#else // LL_PLAT_C
     virtual void onSubChunkLoaded(
         ::ChunkSource& source,
         ::LevelChunk&  lc,
         short          absoluteSubChunkIndex,
         bool           subChunkVisibilityChanged
     );
-#endif
 
     virtual void onChunkUnloaded(::LevelChunk& lc);
 
-#ifdef LL_PLAT_S
-    virtual void onLevelDestruction(::std::string const&);
-#else // LL_PLAT_C
     virtual void onLevelDestruction(::std::string const& levelId);
-#endif
 
-#ifdef LL_PLAT_S
-    virtual void levelEvent(::SharedTypes::Legacy::LevelEvent, ::Vec3 const&, int);
-#else // LL_PLAT_C
     virtual void levelEvent(::SharedTypes::Legacy::LevelEvent type, ::Vec3 const& pos, int data);
-#endif
 
-#ifdef LL_PLAT_S
-    virtual void levelEvent(::SharedTypes::Legacy::LevelEvent, ::CompoundTag const&);
-#else // LL_PLAT_C
     virtual void levelEvent(::SharedTypes::Legacy::LevelEvent type, ::CompoundTag const& data);
-#endif
 
-#ifdef LL_PLAT_S
-    virtual void takePicture(
-        ::cg::ImageBuffer&,
-        ::Actor*,
-        ::Actor*,
-        ::ScreenshotOptions&,
-        ::std::function<void(::cg::ImageBuffer&, ::ScreenshotOptions&)>
-    );
-#else // LL_PLAT_C
     virtual void takePicture(
         ::cg::ImageBuffer&                                              outImage,
         ::Actor*                                                        camera,
@@ -159,15 +108,10 @@ public:
         ::ScreenshotOptions&                                            screenshotOptions,
         ::std::function<void(::cg::ImageBuffer&, ::ScreenshotOptions&)> completedScreenshotCallback
     );
-#endif
 
     virtual void playerListChanged();
 
-#ifdef LL_PLAT_S
-    virtual void onLevelDataCommandsChanged(bool);
-#else // LL_PLAT_C
     virtual void onLevelDataCommandsChanged(bool commandsEnabeld);
-#endif
 
     virtual void onLevelDataWorldTemplateOptionsUnlocked();
     // NOLINTEND
@@ -175,11 +119,12 @@ public:
 public:
     // virtual function thunks
     // NOLINTBEGIN
-    MCFOLD void $allChanged();
+    LL_PLATVAL_CA(MCFOLD, MCNAPI) void $allChanged();
 
-    MCFOLD void $sendServerLegacyParticle(::ParticleType, ::Vec3 const&, ::Vec3 const&, int);
+    LL_PLATVAL_CA(MCFOLD, MCNAPI) void $sendServerLegacyParticle(::ParticleType, ::Vec3 const&, ::Vec3 const&, int);
 
-    MCFOLD void $addParticleEffect(
+    LL_PLATVAL_CA(MCFOLD, MCNAPI)
+    void $addParticleEffect(
         ::HashedString const&,
         ::Actor const&,
         ::HashedString const&,
@@ -187,10 +132,8 @@ public:
         ::MolangVariableMap const&
     );
 
-#ifdef LL_PLAT_S
-    MCFOLD void $addTerrainParticleEffect(::BlockPos const&, ::Block const&, ::Vec3 const&, float, float, float);
-#else // LL_PLAT_C
-    MCFOLD void $addTerrainParticleEffect(
+    LL_PLATVAL_CA(MCFOLD, MCNAPI)
+    void $addTerrainParticleEffect(
         ::BlockPos const& pos,
         ::Block const&    block,
         ::Vec3 const&     emitterPosition,
@@ -198,12 +141,9 @@ public:
         float             velocityScalar,
         float             emitterRadius
     );
-#endif
 
-#ifdef LL_PLAT_S
-    MCFOLD void $addTerrainSlideEffect(::BlockPos const&, ::Block const&, ::Vec3 const&, float, float, float);
-#else // LL_PLAT_C
-    MCFOLD void $addTerrainSlideEffect(
+    LL_PLATVAL_CA(MCFOLD, MCNAPI)
+    void $addTerrainSlideEffect(
         ::BlockPos const& pos,
         ::Block const&    block,
         ::Vec3 const&     emitterPosition,
@@ -211,116 +151,71 @@ public:
         float             velocityScalar,
         float             emitterRadius
     );
-#endif
 
-#ifdef LL_PLAT_S
-    MCFOLD void
-    $addBreakingItemParticleEffect(::Vec3 const&, ::BreakingItemParticleData const&, ::ResolvedItemIconInfo const&);
-#else // LL_PLAT_C
-    MCFOLD void $addBreakingItemParticleEffect(
+    LL_PLATVAL_CA(MCFOLD, MCNAPI)
+    void $addBreakingItemParticleEffect(
         ::Vec3 const&                     pos,
         ::BreakingItemParticleData const& data,
         ::ResolvedItemIconInfo const&     textureInfo
     );
-#endif
 
-#ifdef LL_PLAT_S
-    MCFOLD void $addBiomeTintedParticleEffect(
-        ::HashedString const&,
-        ::BlockPos const&,
-        ::Block const&,
-        ::std::optional<::mce::Color>
-    );
-#else // LL_PLAT_C
-    MCFOLD void $addBiomeTintedParticleEffect(
+    LL_PLATVAL_CA(MCFOLD, MCNAPI)
+    void $addBiomeTintedParticleEffect(
         ::HashedString const&         effect,
         ::BlockPos const&             pos,
         ::Block const&                block,
         ::std::optional<::mce::Color> overrideColor
     );
-#endif
 
-    MCFOLD void $playMusic(::std::string const&, ::Vec3 const&, float, float);
+    LL_PLATVAL_CA(MCFOLD, MCNAPI) void $playMusic(::std::string const&, ::Vec3 const&, float, float);
 
-    MCFOLD void $playStreamingMusic(::std::string const&, int, int, int);
+    LL_PLATVAL_CA(MCFOLD, MCNAPI) void $playStreamingMusic(::std::string const&, int, int, int);
 
-#ifdef LL_PLAT_S
-    MCFOLD void $onEntityAdded(::Actor& entity);
-#else // LL_PLAT_C
-    MCFOLD void $onEntityAdded(::Actor&);
-#endif
+    LL_PLATVAL_CA(MCFOLD, MCNAPI) void $onEntityAdded(::Actor& entity);
 
-    MCFOLD void $onEntityRemoved(::Actor& entity);
+    LL_PLATVAL_CA(MCFOLD, MCNAPI) void $onEntityRemoved(::Actor& entity);
 
-    MCFOLD void $onChunkLoaded(::ChunkSource& source, ::LevelChunk& lc);
+    LL_PLATVAL_CA(MCFOLD, MCNAPI) void $onChunkLoaded(::ChunkSource& source, ::LevelChunk& lc);
 
-    MCFOLD void $onChunkReloaded(::ChunkSource&, ::LevelChunk&);
+    LL_PLATVAL_CA(MCFOLD, MCNAPI) void $onChunkReloaded(::ChunkSource&, ::LevelChunk&);
 
-#ifdef LL_PLAT_S
-    MCFOLD void $onSubChunkLoaded(::ChunkSource&, ::LevelChunk&, short, bool);
-#else // LL_PLAT_C
-    MCFOLD void $onSubChunkLoaded(
+    LL_PLATVAL_CA(MCFOLD, MCNAPI)
+    void $onSubChunkLoaded(
         ::ChunkSource& source,
         ::LevelChunk&  lc,
         short          absoluteSubChunkIndex,
         bool           subChunkVisibilityChanged
     );
-#endif
 
-    MCFOLD void $onChunkUnloaded(::LevelChunk& lc);
+    LL_PLATVAL_CA(MCFOLD, MCNAPI) void $onChunkUnloaded(::LevelChunk& lc);
 
-#ifdef LL_PLAT_S
-    MCFOLD void $onLevelDestruction(::std::string const&);
-#else // LL_PLAT_C
-    MCFOLD void $onLevelDestruction(::std::string const& levelId);
-#endif
+    LL_PLATVAL_CA(MCFOLD, MCNAPI) void $onLevelDestruction(::std::string const& levelId);
 
-#ifdef LL_PLAT_S
-    MCFOLD void $levelEvent(::SharedTypes::Legacy::LevelEvent, ::Vec3 const&, int);
-#else // LL_PLAT_C
-    MCFOLD void $levelEvent(::SharedTypes::Legacy::LevelEvent type, ::Vec3 const& pos, int data);
-#endif
+    LL_PLATVAL_CA(MCFOLD, MCNAPI) void $levelEvent(::SharedTypes::Legacy::LevelEvent type, ::Vec3 const& pos, int data);
 
-#ifdef LL_PLAT_S
-    MCFOLD void $levelEvent(::SharedTypes::Legacy::LevelEvent, ::CompoundTag const&);
-#else // LL_PLAT_C
-    MCFOLD void $levelEvent(::SharedTypes::Legacy::LevelEvent type, ::CompoundTag const& data);
-#endif
+    LL_PLATVAL_CA(MCFOLD, MCNAPI) void $levelEvent(::SharedTypes::Legacy::LevelEvent type, ::CompoundTag const& data);
 
-#ifdef LL_PLAT_S
-    MCAPI void $takePicture(
-        ::cg::ImageBuffer&,
-        ::Actor*,
-        ::Actor*,
-        ::ScreenshotOptions&,
-        ::std::function<void(::cg::ImageBuffer&, ::ScreenshotOptions&)>
-    );
-#else // LL_PLAT_C
-    MCAPI void $takePicture(
+    LL_PLATVAL_CA(MCAPI, MCNAPI)
+    void $takePicture(
         ::cg::ImageBuffer&                                              outImage,
         ::Actor*                                                        camera,
         ::Actor*                                                        target,
         ::ScreenshotOptions&                                            screenshotOptions,
         ::std::function<void(::cg::ImageBuffer&, ::ScreenshotOptions&)> completedScreenshotCallback
     );
-#endif
 
-    MCFOLD void $playerListChanged();
+    LL_PLATVAL_CA(MCFOLD, MCNAPI) void $playerListChanged();
 
-#ifdef LL_PLAT_S
-    MCFOLD void $onLevelDataCommandsChanged(bool);
-#else // LL_PLAT_C
-    MCFOLD void $onLevelDataCommandsChanged(bool commandsEnabeld);
-#endif
+    LL_PLATVAL_CA(MCFOLD, MCNAPI) void $onLevelDataCommandsChanged(bool commandsEnabeld);
 
-    MCFOLD void $onLevelDataWorldTemplateOptionsUnlocked();
-
-
+    LL_PLATVAL_CA(MCFOLD, MCNAPI) void $onLevelDataWorldTemplateOptionsUnlocked();
     // NOLINTEND
 
 public:
     // vftables
     // NOLINTBEGIN
+#if !defined(LL_PLAT_S)
     MCNAPI static void** $vftable();
+#endif
     // NOLINTEND
 };

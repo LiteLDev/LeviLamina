@@ -14,16 +14,29 @@ struct RecipeIngredientData {
 public:
     // member variables
     // NOLINTBEGIN
-    ::ll::TypedStorage<
-        8,
-        48,
-        ::std::variant<
-            ::ItemStackRequestCereal::EmptyItemDescriptorData,
-            ::ItemStackRequestCereal::ItemNameDescriptorData,
-            ::ItemStackRequestCereal::MolangItemDescriptorData,
-            ::ItemStackRequestCereal::ItemTagDescriptorData>>
-                                     mItemDescriptor;
-    ::ll::TypedStorage<2, 2, ushort> mStackSize;
+    ::std::variant<
+        ::ItemStackRequestCereal::EmptyItemDescriptorData,
+        ::ItemStackRequestCereal::ItemNameDescriptorData,
+        ::ItemStackRequestCereal::MolangItemDescriptorData,
+        ::ItemStackRequestCereal::ItemTagDescriptorData>
+           mItemDescriptor;
+    ushort mStackSize;
+    // NOLINTEND
+
+public:
+    // member functions
+    // NOLINTBEGIN
+#if defined(LL_PLAT_A)
+    MCNAPI ~RecipeIngredientData();
+#endif
+    // NOLINTEND
+
+public:
+    // destructor thunk
+    // NOLINTBEGIN
+#if defined(LL_PLAT_A)
+    MCNAPI void $destructor();
+#endif
     // NOLINTEND
 };
 

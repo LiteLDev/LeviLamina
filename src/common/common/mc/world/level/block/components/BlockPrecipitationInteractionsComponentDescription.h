@@ -17,7 +17,7 @@ struct BlockPrecipitationInteractionsComponentDescription
 public:
     // member variables
     // NOLINTBEGIN
-    ::ll::TypedStorage<1, 1, ::PrecipitationBehavior> mBehavior;
+    ::PrecipitationBehavior mBehavior;
     // NOLINTEND
 
 public:
@@ -28,6 +28,28 @@ public:
     virtual void initializeComponent(::BlockComponentStorage& blockComponentStorage) const /*override*/;
 
     virtual void initializeComponentFromCode(::BlockComponentStorage& blockComponentStorage) const /*override*/;
+
+    virtual ~BlockPrecipitationInteractionsComponentDescription() /*override*/ = default;
+    // NOLINTEND
+
+public:
+    // member functions
+    // NOLINTBEGIN
+#if defined(LL_PLAT_A)
+    MCNAPI BlockPrecipitationInteractionsComponentDescription();
+
+    MCNAPI explicit BlockPrecipitationInteractionsComponentDescription(::PrecipitationBehavior behavior);
+#endif
+    // NOLINTEND
+
+public:
+    // special member functions without symbols
+    // NOLINTBEGIN
+#if !defined(LL_PLAT_A)
+    BlockPrecipitationInteractionsComponentDescription() = default;
+
+    explicit BlockPrecipitationInteractionsComponentDescription(::PrecipitationBehavior behavior);
+#endif
     // NOLINTEND
 
 public:
@@ -47,6 +69,16 @@ public:
     // NOLINTEND
 
 public:
+    // constructor thunks
+    // NOLINTBEGIN
+#if defined(LL_PLAT_A)
+    MCNAPI void* $constructor();
+
+    MCNAPI void* $constructor(::PrecipitationBehavior behavior);
+#endif
+    // NOLINTEND
+
+public:
     // virtual function thunks
     // NOLINTBEGIN
     MCNAPI ::std::string const& $getName() const;
@@ -54,8 +86,6 @@ public:
     MCNAPI void $initializeComponent(::BlockComponentStorage& blockComponentStorage) const;
 
     MCNAPI void $initializeComponentFromCode(::BlockComponentStorage& blockComponentStorage) const;
-
-
     // NOLINTEND
 
 public:

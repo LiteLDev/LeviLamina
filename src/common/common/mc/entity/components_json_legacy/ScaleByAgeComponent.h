@@ -11,13 +11,33 @@ class ScaleByAgeComponent {
 public:
     // member variables
     // NOLINTBEGIN
-    ::ll::TypedStorage<4, 4, float> mStartScale;
-    ::ll::TypedStorage<4, 4, float> mEndScale;
+    float mStartScale;
+    float mEndScale;
     // NOLINTEND
 
 public:
     // member functions
     // NOLINTBEGIN
+#if defined(LL_PLAT_A)
+    MCNAPI ScaleByAgeComponent();
+#endif
+
     MCNAPI void _initializeScale(::EntityContext& entity);
+    // NOLINTEND
+
+public:
+    // special member functions without symbols
+    // NOLINTBEGIN
+#if !defined(LL_PLAT_A)
+    ScaleByAgeComponent() = default;
+#endif
+    // NOLINTEND
+
+public:
+    // constructor thunks
+    // NOLINTBEGIN
+#if defined(LL_PLAT_A)
+    MCNAPI void* $constructor();
+#endif
     // NOLINTEND
 };

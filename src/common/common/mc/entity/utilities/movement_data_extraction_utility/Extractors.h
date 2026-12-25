@@ -8,28 +8,37 @@ struct Extractors {
 public:
     // member variables
     // NOLINTBEGIN
-    ::ll::UntypedStorage<8, 24> mUnk183981;
+    ::ll::UntypedStorage<8, 24> mUnkd3990c;
     // NOLINTEND
-
-public:
-    // prevent constructor by default
-    Extractors& operator=(Extractors const&);
-    Extractors(Extractors const&);
-    Extractors();
 
 public:
     // member functions
     // NOLINTBEGIN
-#ifdef LL_PLAT_C
+#if !defined(LL_PLAT_S)
     MCNAPI ~Extractors();
+#endif
+    // NOLINTEND
+
+public:
+    // prevent constructor by default
+    // NOLINTBEGIN
+#if defined(LL_PLAT_S)
+    Extractors& operator=(Extractors const&);
+    Extractors();
+#endif
+
+#if !defined(LL_PLAT_S)
+    Extractors& operator=(Extractors const&);
+    Extractors();
+    Extractors(Extractors const&);
 #endif
     // NOLINTEND
 
 public:
     // destructor thunk
     // NOLINTBEGIN
-#ifdef LL_PLAT_C
-    MCNAPI void $dtor();
+#if !defined(LL_PLAT_S)
+    MCNAPI void $destructor();
 #endif
     // NOLINTEND
 };

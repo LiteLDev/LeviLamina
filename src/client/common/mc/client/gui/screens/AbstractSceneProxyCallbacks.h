@@ -13,27 +13,36 @@ struct AbstractSceneProxyCallbacks {
 public:
     // member variables
     // NOLINTBEGIN
-    ::ll::TypedStorage<8, 64, ::std::function<::std::string()>>             mGetScreenName;
-    ::ll::TypedStorage<8, 64, ::std::function<::ScreenControllerProxy*()>>  mGetController;
-    ::ll::TypedStorage<8, 64, ::std::function<::ScreenViewProxy*()>>        mGetScreenView;
-    ::ll::TypedStorage<8, 64, ::std::function<::OreUI::IViewTestHelper*()>> mGetOreUIViewTestHelper;
-    ::ll::TypedStorage<8, 64, ::std::function<::std::string()>>             mGetRoute;
+    ::std::function<::std::string()>             mGetScreenName;
+    ::std::function<::ScreenControllerProxy*()>  mGetController;
+    ::std::function<::ScreenViewProxy*()>        mGetScreenView;
+    ::std::function<::OreUI::IViewTestHelper*()> mGetOreUIViewTestHelper;
+    ::std::function<::std::string()>             mGetRoute;
     // NOLINTEND
-
-public:
-    // prevent constructor by default
-    AbstractSceneProxyCallbacks& operator=(AbstractSceneProxyCallbacks const&);
-    AbstractSceneProxyCallbacks();
 
 public:
     // member functions
     // NOLINTBEGIN
     MCNAPI AbstractSceneProxyCallbacks(::AbstractSceneProxyCallbacks const&);
+
+    MCNAPI ~AbstractSceneProxyCallbacks();
+    // NOLINTEND
+
+public:
+    // prevent constructor by default
+    // NOLINTBEGIN
+    AbstractSceneProxyCallbacks& operator=(AbstractSceneProxyCallbacks const&);
     // NOLINTEND
 
 public:
     // constructor thunks
     // NOLINTBEGIN
-    MCNAPI void* $ctor(::AbstractSceneProxyCallbacks const&);
+    MCNAPI void* $constructor(::AbstractSceneProxyCallbacks const&);
+    // NOLINTEND
+
+public:
+    // destructor thunk
+    // NOLINTBEGIN
+    MCNAPI void $destructor();
     // NOLINTEND
 };

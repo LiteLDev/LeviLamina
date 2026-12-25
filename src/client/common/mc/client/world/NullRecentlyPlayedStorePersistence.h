@@ -20,8 +20,8 @@ class NullRecentlyPlayedStorePersistence : public ::World::IRecentlyPlayedStoreP
 public:
     // member variables
     // NOLINTBEGIN
-    ::ll::TypedStorage<8, 32, ::Core::PathBuffer<::std::string>> mEmptyPath;
-    ::ll::TypedStorage<8, 32, ::std::string>                     mEmptyAccountKey;
+    ::Core::PathBuffer<::std::string> mEmptyPath;
+    ::std::string                     mEmptyAccountKey;
     // NOLINTEND
 
 public:
@@ -40,7 +40,23 @@ public:
 
     virtual void clearLoadedProfile() /*override*/;
 
+#if defined(LL_PLAT_C)
     virtual void persist(::gsl::span<::World::RecentlyPlayedEntry const>) /*override*/;
+#endif
+
+#if defined(LL_PLAT_A)
+    virtual void persist(::gsl::span<::World::RecentlyPlayedEntry const>) /*override*/;
+#endif
+
+    virtual ~NullRecentlyPlayedStorePersistence() /*override*/ = default;
+    // NOLINTEND
+
+public:
+    // destructor thunk
+    // NOLINTBEGIN
+#if defined(LL_PLAT_A)
+    MCNAPI void $destructor();
+#endif
     // NOLINTEND
 
 public:
@@ -59,7 +75,21 @@ public:
 
     MCNAPI void $clearLoadedProfile();
 
+#if defined(LL_PLAT_C)
     MCNAPI void $persist(::gsl::span<::World::RecentlyPlayedEntry const>);
+#endif
+
+#if defined(LL_PLAT_A)
+    MCNAPI void $persist(::gsl::span<::World::RecentlyPlayedEntry const>);
+#endif
+    // NOLINTEND
+
+public:
+    // vftables
+    // NOLINTBEGIN
+#if defined(LL_PLAT_A)
+    MCNAPI static void** $vftable();
+#endif
     // NOLINTEND
 };
 

@@ -4,6 +4,7 @@
 
 // auto generated inclusion list
 #include "mc/deps/shared_types/legacy/LevelSoundEvent.h"
+#include "mc/world/level/block/actor/BlockActorRendererId.h"
 #include "mc/world/level/block/actor/ChestBlockActor.h"
 
 // auto generated forward declare list
@@ -17,7 +18,9 @@ class CompoundTag;
 class DataLoadHelper;
 class ILevel;
 class ItemStack;
+#if !defined(LL_PLAT_S)
 class ItemStackBase;
+#endif
 class SaveContext;
 // clang-format on
 
@@ -25,14 +28,14 @@ class ShulkerBoxBlockActor : public ::ChestBlockActor {
 public:
     // member variables
     // NOLINTBEGIN
-    ::ll::TypedStorage<1, 1, uchar> mFacing;
-    ::ll::TypedStorage<1, 1, bool>  mFacingChanged;
+    uchar mFacing;
+    bool  mFacingChanged;
     // NOLINTEND
 
 public:
     // virtual functions
     // NOLINTBEGIN
-    virtual ~ShulkerBoxBlockActor() /*override*/ = default;
+    virtual ~ShulkerBoxBlockActor() /*override*/;
 
     virtual ::std::string getName() const /*override*/;
 
@@ -66,12 +69,48 @@ public:
     // NOLINTEND
 
 public:
+    // member functions
+    // NOLINTBEGIN
+#if defined(LL_PLAT_A)
+    MCNAPI uchar getFacingDir();
+
+    MCNAPI void setFacingDir(uchar facing);
+
+    MCNAPI void setupRedstoneComponent(::BlockSource& region) const;
+#endif
+    // NOLINTEND
+
+public:
+    // special member functions without symbols
+    // NOLINTBEGIN
+    ShulkerBoxBlockActor(::BlockActorRendererId, ::BlockPos const&);
+    // NOLINTEND
+
+public:
+    // prevent constructor by default
+    // NOLINTBEGIN
+    ShulkerBoxBlockActor();
+    // NOLINTEND
+
+public:
     // static functions
     // NOLINTBEGIN
     MCNAPI static ::std::unique_ptr<::ShulkerBoxBlockActor> createShulkerBoxBlockEntity(::BlockPos const& pos);
 
-#ifdef LL_PLAT_C
+#if defined(LL_PLAT_A)
+    MCNAPI static bool itemAllowed(::ItemStackBase const& item);
+#endif
+
+#if !defined(LL_PLAT_S)
     MCNAPI static bool itemAllowedInSlot(int, ::ItemStackBase const& item, int);
+#endif
+    // NOLINTEND
+
+public:
+    // destructor thunk
+    // NOLINTBEGIN
+#if defined(LL_PLAT_A)
+    MCNAPI void $destructor();
 #endif
     // NOLINTEND
 
@@ -90,7 +129,7 @@ public:
 
     MCNAPI void $tick(::BlockSource& region);
 
-    MCAPI bool $canPushInItem(int slot, int face, ::ItemStack const& item) const;
+    LL_PLATVAL_CA(MCAPI, MCNAPI) bool $canPushInItem(int slot, int face, ::ItemStack const& item) const;
 
     MCNAPI void $startOpen(::Actor& actor);
 
@@ -107,21 +146,34 @@ public:
     MCNAPI ::AABB $getObstructionAABB() const;
 
     MCNAPI bool $_detectEntityObstruction(::BlockSource& region) const;
-
-
     // NOLINTEND
 
 public:
     // vftables
     // NOLINTBEGIN
+    MCNAPI static void** $vftable();
+
+#if !defined(LL_PLAT_A)
+    MCNAPI static void** $vftableForBlockActor();
+#endif
+
     MCNAPI static void** $vftableForIVanillaMainBlockActorComponent();
 
     MCNAPI static void** $vftableForIVanillaRenderBlockActorComponent();
 
-    MCNAPI static void** $vftable();
-
-    MCNAPI static void** $vftableForBlockActor();
-
     MCNAPI static void** $vftableForIVanillaTickBlockActorComponent();
+
+#if defined(LL_PLAT_A)
+    MCNAPI static void** $vftableForFillingContainer();
+#endif
     // NOLINTEND
 };
+
+// virtual function this bases
+// NOLINTBEGIN
+// clang-format off
+#if !defined(LL_PLAT_A)
+LL_VIRTUAL_THIS_BASE(::ShulkerBoxBlockActor, $canPushInItem, bool(int, int, ::ItemStack const&) const, ::FillingContainer);
+#endif
+// clang-format on
+// NOLINTEND

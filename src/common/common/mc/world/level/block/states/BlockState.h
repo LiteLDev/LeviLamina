@@ -4,6 +4,9 @@
 
 // auto generated inclusion list
 #include "mc/deps/core/string/HashedString.h"
+#if defined(LL_PLAT_A)
+#include "mc/platform/brstd/function_ref.h"
+#endif
 
 // auto generated forward declare list
 // clang-format off
@@ -23,25 +26,39 @@ public:
     public:
         // member variables
         // NOLINTBEGIN
-        ::ll::TypedStorage<8, 8, ::BlockState::StateListNode*> mNext;
-        ::ll::TypedStorage<8, 8, ::BlockState::StateListNode*> mPrev;
-        ::ll::TypedStorage<8, 8, ::BlockState const*>          mState;
+        ::BlockState::StateListNode* mNext;
+        ::BlockState::StateListNode* mPrev;
+        ::BlockState const*          mState;
+        // NOLINTEND
+
+    public:
+        // special member functions without symbols
+        // NOLINTBEGIN
+        explicit StateListNode(::BlockState const*);
+
+        ~StateListNode() = default;
+        // NOLINTEND
+
+    public:
+        // prevent constructor by default
+        // NOLINTBEGIN
+        StateListNode();
         // NOLINTEND
 
     public:
         // static variables
         // NOLINTBEGIN
-        MCAPI static ::BlockState::StateListNode*& mHead();
+        LL_PLATVAL_CA(MCAPI, MCNAPI) static ::BlockState::StateListNode*& mHead();
         // NOLINTEND
     };
 
 public:
     // member variables
     // NOLINTBEGIN
-    ::ll::TypedStorage<8, 8, uint64 const>                 mID;
-    ::ll::TypedStorage<8, 8, uint64 const>                 mVariationCount;
-    ::ll::TypedStorage<8, 48, ::HashedString const>        mName;
-    ::ll::TypedStorage<8, 24, ::BlockState::StateListNode> mNode;
+    uint64 const                mID;
+    uint64 const                mVariationCount;
+    ::HashedString const        mName;
+    ::BlockState::StateListNode mNode;
     // NOLINTEND
 
 public:
@@ -59,7 +76,7 @@ public:
 public:
     // virtual functions
     // NOLINTBEGIN
-    virtual ~BlockState() = default;
+    virtual ~BlockState();
 
     virtual ::std::unique_ptr<::Tag> _toNBT(int val) const = 0;
 
@@ -69,6 +86,44 @@ public:
 public:
     // member functions
     // NOLINTBEGIN
+#if defined(LL_PLAT_A)
+    MCNAPI ::std::optional<int> fromNBT(::CompoundTag const& tag) const;
+#endif
+
     MCNAPI void toNBT(::CompoundTag& tag, int val) const;
+    // NOLINTEND
+
+public:
+    // special member functions without symbols
+    // NOLINTBEGIN
+    BlockState(uint64, ::HashedString const&, uint64);
+    // NOLINTEND
+
+public:
+    // prevent constructor by default
+    // NOLINTBEGIN
+    BlockState();
+    // NOLINTEND
+
+public:
+    // static functions
+    // NOLINTBEGIN
+#if defined(LL_PLAT_A)
+    MCNAPI static void forEachState(::brstd::function_ref<bool(::BlockState const&)> callback);
+#endif
+    // NOLINTEND
+
+public:
+    // destructor thunk
+    // NOLINTBEGIN
+    MCNAPI void $destructor();
+    // NOLINTEND
+
+public:
+    // vftables
+    // NOLINTBEGIN
+#if defined(LL_PLAT_A)
+    MCNAPI static void** $vftable();
+#endif
     // NOLINTEND
 };

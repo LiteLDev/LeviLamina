@@ -9,6 +9,7 @@
 // clang-format off
 class LootItemFunction;
 class SetPotionFunction;
+namespace Scripting { class WeakLifetimeScope; }
 namespace Scripting { struct ClassBinding; }
 // clang-format on
 
@@ -18,19 +19,29 @@ class ScriptSetPotionFunction : public ::ScriptModuleMinecraft::ScriptLootItemFu
 public:
     // member variables
     // NOLINTBEGIN
-    ::ll::TypedStorage<8, 8, ::SetPotionFunction const&> mFunction;
+    ::SetPotionFunction const& mFunction;
     // NOLINTEND
-
-public:
-    // prevent constructor by default
-    ScriptSetPotionFunction& operator=(ScriptSetPotionFunction const&);
-    ScriptSetPotionFunction(ScriptSetPotionFunction const&);
-    ScriptSetPotionFunction();
 
 public:
     // virtual functions
     // NOLINTBEGIN
     virtual ::LootItemFunction const& _getFunction() const /*override*/;
+
+    virtual ~ScriptSetPotionFunction() /*override*/ = default;
+    // NOLINTEND
+
+public:
+    // special member functions without symbols
+    // NOLINTBEGIN
+    ScriptSetPotionFunction(::Scripting::WeakLifetimeScope const&, ::SetPotionFunction&);
+    // NOLINTEND
+
+public:
+    // prevent constructor by default
+    // NOLINTBEGIN
+    ScriptSetPotionFunction& operator=(ScriptSetPotionFunction const&);
+    ScriptSetPotionFunction();
+    ScriptSetPotionFunction(ScriptSetPotionFunction const&);
     // NOLINTEND
 
 public:
@@ -43,8 +54,6 @@ public:
     // virtual function thunks
     // NOLINTBEGIN
     MCNAPI ::LootItemFunction const& $_getFunction() const;
-
-
     // NOLINTEND
 
 public:

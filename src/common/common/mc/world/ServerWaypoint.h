@@ -25,7 +25,6 @@ public:
 
     // ServerWaypoint inner types define
     enum class UpdateFlags : uint {
-        // bitfield representation
         Position                = 1u << 0,
         Visibility              = 1u << 1,
         TexturePath             = 1u << 2,
@@ -39,28 +38,32 @@ public:
     public:
         // member variables
         // NOLINTBEGIN
-        ::ll::TypedStorage<4, 4, uint>                              mUpdateFlag;
-        ::ll::TypedStorage<1, 2, ::std::optional<bool>>             mIsVisible;
-        ::ll::TypedStorage<4, 20, ::std::optional<::WorldPosition>> mWorldPosition;
-        ::ll::TypedStorage<8, 40, ::std::optional<::std::string>>   mTexturePath;
-        ::ll::TypedStorage<4, 12, ::std::optional<::Vec2>>          mIconSize;
-        ::ll::TypedStorage<4, 20, ::std::optional<::mce::Color>>    mColor;
-        ::ll::TypedStorage<1, 2, ::std::optional<bool>>             mClientPositionAuthority;
-        ::ll::TypedStorage<8, 16, ::std::optional<::ActorUniqueID>> mActorID;
+        uint                             mUpdateFlag;
+        ::std::optional<bool>            mIsVisible;
+        ::std::optional<::WorldPosition> mWorldPosition;
+        ::std::optional<::std::string>   mTexturePath;
+        ::std::optional<::Vec2>          mIconSize;
+        ::std::optional<::mce::Color>    mColor;
+        ::std::optional<bool>            mClientPositionAuthority;
+        ::std::optional<::ActorUniqueID> mActorID;
         // NOLINTEND
 
     public:
         // member functions
         // NOLINTBEGIN
-        MCNAPI bool operator==(::ServerWaypoint::Payload const&) const;
-
+#if !defined(LL_PLAT_A)
         MCAPI ~Payload();
+#endif
+
+        MCNAPI bool operator==(::ServerWaypoint::Payload const&) const;
         // NOLINTEND
 
     public:
         // destructor thunk
         // NOLINTBEGIN
-        MCAPI void $dtor();
+#if !defined(LL_PLAT_A)
+        MCFOLD void $destructor();
+#endif
         // NOLINTEND
     };
 
@@ -68,10 +71,26 @@ public:
     public:
         // member variables
         // NOLINTBEGIN
-        ::ll::TypedStorage<4, 4, int>                  mLowerBound;
-        ::ll::TypedStorage<4, 8, ::std::optional<int>> mUpperBound;
-        ::ll::TypedStorage<8, 32, ::std::string>       mTexturePath;
-        ::ll::TypedStorage<4, 8, ::Vec2>               mIconSize;
+        int                  mLowerBound;
+        ::std::optional<int> mUpperBound;
+        ::std::string        mTexturePath;
+        ::Vec2               mIconSize;
+        // NOLINTEND
+
+    public:
+        // member functions
+        // NOLINTBEGIN
+#if !defined(LL_PLAT_A)
+        MCNAPI ~Texture();
+#endif
+        // NOLINTEND
+
+    public:
+        // destructor thunk
+        // NOLINTBEGIN
+#if !defined(LL_PLAT_A)
+        MCNAPI void $destructor();
+#endif
         // NOLINTEND
     };
 
@@ -79,16 +98,32 @@ public:
     public:
         // member variables
         // NOLINTBEGIN
-        ::ll::TypedStorage<8, 24, ::std::vector<::ServerWaypoint::Texture>> mTextures;
+        ::std::vector<::ServerWaypoint::Texture> mTextures;
+        // NOLINTEND
+
+    public:
+        // member functions
+        // NOLINTBEGIN
+#if defined(LL_PLAT_A)
+        MCNAPI ~TextureSelector();
+#endif
+        // NOLINTEND
+
+    public:
+        // destructor thunk
+        // NOLINTBEGIN
+#if defined(LL_PLAT_A)
+        MCNAPI void $destructor();
+#endif
         // NOLINTEND
     };
 
 public:
     // member variables
     // NOLINTBEGIN
-    ::ll::TypedStorage<1, 1, bool>                               mIsEnabled;
-    ::ll::TypedStorage<8, 24, ::ServerWaypoint::TextureSelector> mTextureSelector;
-    ::ll::TypedStorage<4, 4, uint>                               mUpdateFlags;
+    bool                              mIsEnabled;
+    ::ServerWaypoint::TextureSelector mTextureSelector;
+    uint                              mUpdateFlags;
     // NOLINTEND
 
 public:
@@ -111,12 +146,66 @@ public:
     virtual bool calculateIsVisible(::Player const& viewingPlayer) const;
 
     virtual void update(::Player const& viewingPlayer) /*override*/;
+
+    virtual ~ServerWaypoint() /*override*/ = default;
     // NOLINTEND
 
 public:
     // member functions
     // NOLINTBEGIN
+#if defined(LL_PLAT_A)
+    MCNAPI ServerWaypoint(
+        ::ServerWaypoint::TextureSelector const& textureSelector,
+        ::std::optional<::mce::Color> const&     color,
+        ::WorldPosition                          worldPosition
+    );
+#endif
+
     MCNAPI ::ServerWaypoint::Payload generatePayload(uint updateFlag);
+
+#if defined(LL_PLAT_A)
+    MCNAPI void setIsEnabled(bool isEnabled);
+
+    MCNAPI void setTextureSelector(::ServerWaypoint::TextureSelector const& textureSelector);
+#endif
+    // NOLINTEND
+
+public:
+    // special member functions without symbols
+    // NOLINTBEGIN
+#if !defined(LL_PLAT_A)
+    ServerWaypoint(
+        ::ServerWaypoint::TextureSelector const& textureSelector,
+        ::std::optional<::mce::Color> const&     color,
+        ::WorldPosition                          worldPosition
+    );
+#endif
+    // NOLINTEND
+
+public:
+    // prevent constructor by default
+    // NOLINTBEGIN
+    ServerWaypoint();
+    // NOLINTEND
+
+public:
+    // constructor thunks
+    // NOLINTBEGIN
+#if defined(LL_PLAT_A)
+    MCNAPI void* $constructor(
+        ::ServerWaypoint::TextureSelector const& textureSelector,
+        ::std::optional<::mce::Color> const&     color,
+        ::WorldPosition                          worldPosition
+    );
+#endif
+    // NOLINTEND
+
+public:
+    // destructor thunk
+    // NOLINTBEGIN
+#if defined(LL_PLAT_A)
+    MCNAPI void $destructor();
+#endif
     // NOLINTEND
 
 public:
@@ -138,9 +227,7 @@ public:
 
     MCNAPI bool $calculateIsVisible(::Player const& viewingPlayer) const;
 
-    MCAPI void $update(::Player const& viewingPlayer);
-
-
+    LL_PLATVAL_CA(MCAPI, MCNAPI) void $update(::Player const& viewingPlayer);
     // NOLINTEND
 
 public:

@@ -6,6 +6,14 @@ struct ChunkRadiusUpdatedPacketPayload {
 public:
     // member variables
     // NOLINTBEGIN
-    ::ll::TypedStorage<4, 4, int> mChunkRadius;
+    int mChunkRadius;
+    // NOLINTEND
+
+public:
+    // special member functions without symbols
+    // NOLINTBEGIN
+    ChunkRadiusUpdatedPacketPayload() = default;
+
+    explicit ChunkRadiusUpdatedPacketPayload(int);
     // NOLINTEND
 };

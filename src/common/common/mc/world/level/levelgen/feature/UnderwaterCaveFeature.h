@@ -21,7 +21,7 @@ class UnderwaterCaveFeature : public ::CaveFeature {
 public:
     // member variables
     // NOLINTBEGIN
-    ::ll::TypedStorage<8, 8, ::Block const*> mAirReplacementBlock;
+    ::Block const* mAirReplacementBlock;
     // NOLINTEND
 
 public:
@@ -38,6 +38,14 @@ public:
         float                                        yRad,
         ::CaveFeatureUtils::CarvingParameters const& carveValues
     ) const /*override*/;
+
+    virtual ~UnderwaterCaveFeature() /*override*/ = default;
+    // NOLINTEND
+
+public:
+    // special member functions without symbols
+    // NOLINTBEGIN
+    UnderwaterCaveFeature() = default;
     // NOLINTEND
 
 public:
@@ -54,7 +62,13 @@ public:
         float                                        yRad,
         ::CaveFeatureUtils::CarvingParameters const& carveValues
     ) const;
+    // NOLINTEND
 
-
+public:
+    // vftables
+    // NOLINTBEGIN
+#if defined(LL_PLAT_A)
+    MCNAPI static void** $vftable();
+#endif
     // NOLINTEND
 };

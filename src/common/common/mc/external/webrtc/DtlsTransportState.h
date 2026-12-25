@@ -5,12 +5,12 @@
 namespace webrtc {
 
 enum class DtlsTransportState : int {
-    KNew        = 0,
-    KConnecting = 1,
-    KConnected  = 2,
-    KClosed     = 3,
-    KFailed     = 4,
-    KNumValues  = 5,
+    kNew        = 0,
+    kConnecting = 1,
+    kConnected  = 2,
+    kClosed     = 3,
+    kFailed     = 4,
+    kNumValues  = 5,
 };
 
 }

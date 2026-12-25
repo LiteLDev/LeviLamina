@@ -8,6 +8,7 @@ class IBreakIterator {
 public:
     // virtual functions
     // NOLINTBEGIN
+#if defined(LL_PLAT_C)
     virtual ~IBreakIterator() = default;
 
     virtual void Destroy() = 0;
@@ -31,11 +32,21 @@ public:
     virtual void SetText(char const*, uint);
 
     virtual void SetTextRef(char const* utfBuffer) = 0;
+#endif
+    // NOLINTEND
+
+public:
+    // special member functions without symbols
+    // NOLINTBEGIN
+#if defined(LL_PLAT_C)
+    IBreakIterator() = default;
+#endif
     // NOLINTEND
 
 public:
     // virtual function thunks
     // NOLINTBEGIN
+#if defined(LL_PLAT_C)
     MCNAPI void $ClearText();
 
     MCNAPI int $GetCurrentPosition();
@@ -51,6 +62,7 @@ public:
     MCNAPI int $ResetToEnd();
 
     MCNAPI void $SetText(char const*, uint);
+#endif
     // NOLINTEND
 };
 

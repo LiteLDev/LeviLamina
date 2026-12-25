@@ -11,9 +11,17 @@ struct PlaceActionData {
 public:
     // member variables
     // NOLINTBEGIN
-    ::ll::TypedStorage<1, 1, uchar>                                   mAmount;
-    ::ll::TypedStorage<8, 40, ::ItemStackRequestCereal::SlotInfoData> mSource;
-    ::ll::TypedStorage<8, 40, ::ItemStackRequestCereal::SlotInfoData> mDestination;
+    uchar                                  mAmount;
+    ::ItemStackRequestCereal::SlotInfoData mSource;
+    ::ItemStackRequestCereal::SlotInfoData mDestination;
+    // NOLINTEND
+
+public:
+    // member functions
+    // NOLINTBEGIN
+#if defined(LL_PLAT_A)
+    MCNAPI bool operator==(::ItemStackRequestCereal::PlaceActionData const&) const;
+#endif
     // NOLINTEND
 };
 

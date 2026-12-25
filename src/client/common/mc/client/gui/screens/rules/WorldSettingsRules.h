@@ -4,6 +4,10 @@
 
 // auto generated inclusion list
 #include "mc/deps/core/utility/NonOwnerPointer.h"
+#if defined(LL_PLAT_A)
+#include "mc/server/commands/CommandPermissionLevel.h"
+#include "mc/server/commands/PlayerPermissionLevel.h"
+#endif
 
 // auto generated forward declare list
 // clang-format off
@@ -35,39 +39,106 @@ public:
 public:
     // member variables
     // NOLINTBEGIN
-    ::ll::TypedStorage<8, 24, ::Bedrock::NotNullNonOwnerPtr<::TrialManager>>         mTrialManager;
-    ::ll::TypedStorage<8, 24, ::Bedrock::NotNullNonOwnerPtr<::Social::IUserManager>> mUserManager;
-    ::ll::TypedStorage<8, 24, ::Bedrock::NotNullNonOwnerPtr<::Social::MultiplayerServiceManager>>
-                                                                 mMultiplayerServiceManager;
-    ::ll::TypedStorage<8, 16, ::std::shared_ptr<::Social::User>> mUser;
-    ::ll::TypedStorage<8, 8, ::MinecraftCommands&>               mCommands;
-    ::ll::TypedStorage<8, 8, ::PersonaClient&>                   mPersonaClient;
-    ::ll::TypedStorage<1, 1, bool>                               mIsEditorModeEnabled;
+    ::Bedrock::NotNullNonOwnerPtr<::TrialManager>                      mTrialManager;
+    ::Bedrock::NotNullNonOwnerPtr<::Social::IUserManager>              mUserManager;
+    ::Bedrock::NotNullNonOwnerPtr<::Social::MultiplayerServiceManager> mMultiplayerServiceManager;
+    ::std::shared_ptr<::Social::User>                                  mUser;
+    ::MinecraftCommands&                                               mCommands;
+    ::PersonaClient&                                                   mPersonaClient;
+    bool                                                               mIsEditorModeEnabled;
     // NOLINTEND
-
-public:
-    // prevent constructor by default
-    WorldSettingsRules& operator=(WorldSettingsRules const&);
-    WorldSettingsRules(WorldSettingsRules const&);
-    WorldSettingsRules();
 
 public:
     // member functions
     // NOLINTBEGIN
+#if defined(LL_PLAT_A)
+    MCNAPI WorldSettingsRules(
+        ::MinecraftCommands&                                                      commands,
+        ::PersonaClient&                                                          personaClient,
+        ::Bedrock::NotNullNonOwnerPtr<::TrialManager> const&                      trialManager,
+        ::Bedrock::NotNullNonOwnerPtr<::Social::IUserManager> const&              userManager,
+        ::Bedrock::NotNullNonOwnerPtr<::Social::MultiplayerServiceManager> const& multiplayerServiceManager,
+        ::std::shared_ptr<::Social::User>                                         user,
+        bool                                                                      isEditorModeEnabled
+    );
+#endif
+
+    MCNAPI ~WorldSettingsRules();
+
     MCNAPI bool _isCrossPlatformPlayEnabled() const;
 
     MCNAPI bool _isPlatformServiceMultiplayerConnected() const;
+
+#if defined(LL_PLAT_A)
+    MCNAPI ::CommandPermissionLevel getCommandPermissionLevel(::PlayerPermissionLevel playerPermission) const;
+
+    MCNAPI ::WorldSettingsRules::GeneralMultiplayerWarningState getGeneralMultiplayerWarningState() const;
+
+    MCNAPI bool isEditorModeEnabled() const;
+#endif
 
     MCNAPI bool isLanMultiplayerAvailable() const;
 
     MCNAPI bool isMultiplayerSupported() const;
 
-    MCNAPI ~WorldSettingsRules();
+#if defined(LL_PLAT_A)
+    MCNAPI bool isPlatformBroadcastFriendsOfFriendsOptionSupported() const;
+
+    MCNAPI bool isPlatformBroadcastInviteOptionSupported() const;
+
+    MCNAPI bool isPlatformBroadcastOptionModifiable() const;
+
+    MCNAPI bool isPlatformBroadcastingSupported() const;
+
+    MCNAPI bool isUsingSwitchAdHocMode() const;
+
+    MCNAPI bool shouldShowMultiplayerWarningMessages() const;
+#endif
+    // NOLINTEND
+
+public:
+    // special member functions without symbols
+    // NOLINTBEGIN
+#if defined(LL_PLAT_C)
+    WorldSettingsRules(
+        ::MinecraftCommands&                                                      commands,
+        ::PersonaClient&                                                          personaClient,
+        ::Bedrock::NotNullNonOwnerPtr<::TrialManager> const&                      trialManager,
+        ::Bedrock::NotNullNonOwnerPtr<::Social::IUserManager> const&              userManager,
+        ::Bedrock::NotNullNonOwnerPtr<::Social::MultiplayerServiceManager> const& multiplayerServiceManager,
+        ::std::shared_ptr<::Social::User>                                         user,
+        bool                                                                      isEditorModeEnabled
+    );
+#endif
+    // NOLINTEND
+
+public:
+    // prevent constructor by default
+    // NOLINTBEGIN
+    WorldSettingsRules& operator=(WorldSettingsRules const&);
+    WorldSettingsRules();
+    WorldSettingsRules(WorldSettingsRules const&);
+    // NOLINTEND
+
+public:
+    // constructor thunks
+    // NOLINTBEGIN
+#if defined(LL_PLAT_A)
+    MCNAPI void* $constructor(
+        ::MinecraftCommands&                                                      commands,
+        ::PersonaClient&                                                          personaClient,
+        ::Bedrock::NotNullNonOwnerPtr<::TrialManager> const&                      trialManager,
+        ::Bedrock::NotNullNonOwnerPtr<::Social::IUserManager> const&              userManager,
+        ::Bedrock::NotNullNonOwnerPtr<::Social::MultiplayerServiceManager> const& multiplayerServiceManager,
+        ::std::shared_ptr<::Social::User>                                         user,
+        bool                                                                      isEditorModeEnabled
+    );
+#endif
     // NOLINTEND
 
 public:
     // destructor thunk
     // NOLINTBEGIN
-    MCNAPI void $dtor();
+    MCNAPI void $destructor();
     // NOLINTEND
 };

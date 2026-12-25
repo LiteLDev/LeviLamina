@@ -11,8 +11,8 @@ struct ColorFrame {
 public:
     // member variables
     // NOLINTBEGIN
-    ::ll::TypedStorage<4, 4, float>                              mValue;
-    ::ll::TypedStorage<8, 64, ::std::array<::ExpressionNode, 4>> mColorExpr;
+    float                             mValue;
+    ::std::array<::ExpressionNode, 4> mColorExpr;
     // NOLINTEND
 };
 

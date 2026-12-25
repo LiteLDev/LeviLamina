@@ -15,13 +15,13 @@ class MinecraftGameShimComponent {
 public:
     // member variables
     // NOLINTBEGIN
-    ::ll::TypedStorage<8, 8, ::gsl::not_null<::IMinecraftGame*>> mGame;
+    ::gsl::not_null<::IMinecraftGame*> mGame;
     // NOLINTEND
 
 public:
     // virtual functions
     // NOLINTBEGIN
-    virtual ~MinecraftGameShimComponent() = default;
+    virtual ~MinecraftGameShimComponent();
 
     virtual bool isInGame() const;
 
@@ -30,6 +30,51 @@ public:
     virtual void quit(::std::string const& src, ::std::string const& reason);
 
     virtual ::Bedrock::NotNullNonOwnerPtr<::ControllerIDtoClientMap> retrieveCIDToClientMap() const;
+    // NOLINTEND
+
+public:
+    // member functions
+    // NOLINTBEGIN
+#if defined(LL_PLAT_A)
+    MCNAPI explicit MinecraftGameShimComponent(::gsl::not_null<::IMinecraftGame*> game);
+#endif
+    // NOLINTEND
+
+public:
+    // special member functions without symbols
+    // NOLINTBEGIN
+    MinecraftGameShimComponent() = default;
+
+    MinecraftGameShimComponent(::MinecraftGameShimComponent&&) = default;
+
+#if defined(LL_PLAT_C)
+    explicit MinecraftGameShimComponent(::gsl::not_null<::IMinecraftGame*> game);
+#endif
+
+    ::MinecraftGameShimComponent& operator=(::MinecraftGameShimComponent&&) = default;
+    // NOLINTEND
+
+public:
+    // prevent constructor by default
+    // NOLINTBEGIN
+    MinecraftGameShimComponent& operator=(MinecraftGameShimComponent const&);
+    MinecraftGameShimComponent(MinecraftGameShimComponent const&);
+    // NOLINTEND
+
+public:
+    // constructor thunks
+    // NOLINTBEGIN
+#if defined(LL_PLAT_A)
+    MCNAPI void* $constructor(::gsl::not_null<::IMinecraftGame*> game);
+#endif
+    // NOLINTEND
+
+public:
+    // destructor thunk
+    // NOLINTBEGIN
+#if defined(LL_PLAT_A)
+    MCNAPI void $destructor();
+#endif
     // NOLINTEND
 
 public:

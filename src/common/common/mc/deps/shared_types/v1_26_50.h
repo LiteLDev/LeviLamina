@@ -4,21 +4,37 @@
 
 // auto generated forward declare list
 // clang-format off
-struct DeserializeDataParams;
 namespace Json { class Value; }
+#if defined(LL_PLAT_A)
+namespace SharedTypes::v1_26_50 { struct FollowMobGoalDefinition; }
+#endif
 namespace SharedTypes::v1_26_50 { struct MobEffectSubcomponentDefinition; }
 namespace SharedTypes::v1_26_50 { struct OnHitCommandsStorage; }
 namespace SharedTypes::v1_26_50 { struct PreferredPathComponentDefinition; }
 namespace SharedTypes::v1_26_50 { struct ProjectileComponentDefinition; }
+#if !defined(LL_PLAT_A)
 namespace cereal { struct ReflectionCtx; }
+#endif
+struct DeserializeDataParams;
+#if defined(LL_PLAT_A)
+struct LegacyGoalDefinition;
+#endif
 // clang-format on
 
 namespace SharedTypes::v1_26_50 {
+
 // functions
 // NOLINTBEGIN
-MCNAPI void _addEffectFromJSON(::SharedTypes::v1_26_50::MobEffectSubcomponentDefinition& def, ::Json::Value& component);
-
+#if !defined(LL_PLAT_A)
 MCNAPI void bindAll(::cereal::ReflectionCtx& ctx);
+#endif
+
+MCNAPI void deserializeLegacyDescription(
+    ::SharedTypes::v1_26_50::PreferredPathComponentDefinition& desc,
+    ::DeserializeDataParams                                    deserializeDataParams
+);
+
+MCNAPI void _addEffectFromJSON(::SharedTypes::v1_26_50::MobEffectSubcomponentDefinition& def, ::Json::Value& component);
 
 MCNAPI void deserializeActorDefinitionEventSubcomponent(
     ::Json::Value&                                 component,
@@ -51,11 +67,6 @@ MCNAPI void deserializeHurtOwnerSubcomponent(
 MCNAPI void deserializeImpactDamageSubcomponent(
     ::Json::Value&                                 component,
     ::SharedTypes::v1_26_50::OnHitCommandsStorage& onHitCommands
-);
-
-MCNAPI void deserializeLegacyDescription(
-    ::SharedTypes::v1_26_50::PreferredPathComponentDefinition& desc,
-    ::DeserializeDataParams                                    deserializeDataParams
 );
 
 MCNAPI void deserializeLegacyDescription(
@@ -92,6 +103,11 @@ MCNAPI void deserializeThrownPotionEffectSubcomponent(
     ::Json::Value&                                 component,
     ::SharedTypes::v1_26_50::OnHitCommandsStorage& onHitCommands
 );
+
+#if defined(LL_PLAT_A)
+MCNAPI void
+transformToVersioned(::LegacyGoalDefinition&& legacyGoal, ::SharedTypes::v1_26_50::FollowMobGoalDefinition& sharedGoal);
+#endif
 // NOLINTEND
 
 } // namespace SharedTypes::v1_26_50

@@ -13,45 +13,53 @@ struct AdmireItemGoalDefinition : public ::SharedTypes::BaseGoalDefinition {
 public:
     // member variables
     // NOLINTBEGIN
-    ::ll::TypedStorage<8, 32, ::std::string>                                     mAdmireItemSound;
-    ::ll::TypedStorage<4, 8, ::SharedTypes::FloatRange>                          mSoundInterval;
-    ::ll::TypedStorage<8, 272, ::SharedTypes::v1_21_120::ActorDefinitionTrigger> mOnAdmireItemStart;
-    ::ll::TypedStorage<8, 272, ::SharedTypes::v1_21_120::ActorDefinitionTrigger> mOnAdmireItemStop;
+    ::std::string                                    mAdmireItemSound;
+    ::SharedTypes::FloatRange                        mSoundInterval;
+    ::SharedTypes::v1_21_120::ActorDefinitionTrigger mOnAdmireItemStart;
+    ::SharedTypes::v1_21_120::ActorDefinitionTrigger mOnAdmireItemStop;
     // NOLINTEND
-
-public:
-    // prevent constructor by default
-    AdmireItemGoalDefinition& operator=(AdmireItemGoalDefinition const&);
-    AdmireItemGoalDefinition(AdmireItemGoalDefinition const&);
-    AdmireItemGoalDefinition();
 
 public:
     // member functions
     // NOLINTBEGIN
+#if !defined(LL_PLAT_A)
     MCNAPI AdmireItemGoalDefinition(::SharedTypes::v1_26_20::AdmireItemGoalDefinition&&);
+#endif
+
+    MCNAPI ~AdmireItemGoalDefinition();
 
     MCNAPI ::SharedTypes::v1_26_20::AdmireItemGoalDefinition&
     operator=(::SharedTypes::v1_26_20::AdmireItemGoalDefinition&&);
+    // NOLINTEND
 
-    MCNAPI ~AdmireItemGoalDefinition();
+public:
+    // prevent constructor by default
+    // NOLINTBEGIN
+    AdmireItemGoalDefinition& operator=(AdmireItemGoalDefinition const&);
+    AdmireItemGoalDefinition();
+    AdmireItemGoalDefinition(AdmireItemGoalDefinition const&);
     // NOLINTEND
 
 public:
     // static variables
     // NOLINTBEGIN
-    MCNAPI static ::std::string_view const& NAME();
+#if !defined(LL_PLAT_A)
+    MCAPI static ::std::string_view const& NAME();
+#endif
     // NOLINTEND
 
 public:
     // constructor thunks
     // NOLINTBEGIN
-    MCNAPI void* $ctor(::SharedTypes::v1_26_20::AdmireItemGoalDefinition&&);
+#if !defined(LL_PLAT_A)
+    MCNAPI void* $constructor(::SharedTypes::v1_26_20::AdmireItemGoalDefinition&&);
+#endif
     // NOLINTEND
 
 public:
     // destructor thunk
     // NOLINTBEGIN
-    MCNAPI void $dtor();
+    MCNAPI void $destructor();
     // NOLINTEND
 };
 

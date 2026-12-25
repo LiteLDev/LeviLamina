@@ -15,15 +15,12 @@ struct IsSolidMobNearbyComponent {
 public:
     // member variables
     // NOLINTBEGIN
-    ::ll::TypedStorage<4, 12, ::Vec3> mMaxDepenetrationMagnitude;
-    ::ll::TypedStorage<
-        8,
-        64,
-        ::std::unordered_map<
-            ::StrictEntityContext,
-            ::AABB,
-            ::StrictEntityContext::Hash,
-            ::std::equal_to<::StrictEntityContext>>>
+    ::Vec3 mMaxDepenetrationMagnitude;
+    ::std::unordered_map<
+        ::StrictEntityContext,
+        ::AABB,
+        ::StrictEntityContext::Hash,
+        ::std::equal_to<::StrictEntityContext>>
         mNearbyColliders;
     // NOLINTEND
 };

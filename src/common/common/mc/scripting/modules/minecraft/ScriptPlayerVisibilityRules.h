@@ -17,12 +17,18 @@ struct ScriptPlayerVisibilityRules : public ::ScriptModuleMinecraft::ScriptEntit
 public:
     // member variables
     // NOLINTBEGIN
-    ::ll::TypedStorage<1, 1, ::PlayerWaypointVisibilityRules> mPlayerRules;
+    ::PlayerWaypointVisibilityRules mPlayerRules;
     // NOLINTEND
 
 public:
     // member functions
     // NOLINTBEGIN
+#if defined(LL_PLAT_A)
+    MCNAPI ::std::optional<bool> getShowHidden() const;
+
+    MCNAPI ::std::optional<bool> getShowSpectator() const;
+#endif
+
     MCNAPI void setShowHidden(::std::optional<bool> showHidden);
 
     MCNAPI void setShowSpectator(::std::optional<bool> showSpectator);

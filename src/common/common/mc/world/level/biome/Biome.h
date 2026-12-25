@@ -8,6 +8,9 @@
 #include "mc/world/level/biome/BiomeIdType.h"
 #include "mc/world/level/biome/OceanRuinConfiguration.h"
 #include "mc/world/level/biome/components/BiomeComponentStorage.h"
+#if defined(LL_PLAT_A)
+#include "mc/world/level/biome/components/vanilla/VanillaBiomeTypes.h"
+#endif
 
 // auto generated forward declare list
 // clang-format off
@@ -18,57 +21,53 @@ class MobSpawnerData;
 namespace EAS { class IEnvironmentAttribute; }
 namespace br::worldgen { struct SpawnerData; }
 namespace mce { class Color; }
+#if defined(LL_PLAT_A)
+struct BiomeHeight;
+#endif
 // clang-format on
 
 class Biome {
 public:
     // Biome inner types define
     enum class BiomeTempCategory : int {
-        Ocean  = 0,
-        Cold   = 1,
-        Medium = 2,
-        Warm   = 3,
+        OCEAN  = 0,
+        COLD   = 1,
+        MEDIUM = 2,
+        WARM   = 3,
     };
 
 public:
     // member variables
     // NOLINTBEGIN
-    ::ll::TypedStorage<4, 4, float>                                               mTemperature;
-    ::ll::TypedStorage<4, 4, float>                                               mDownfall;
-    ::ll::TypedStorage<4, 4, float>                                               mRedSporeDensity;
-    ::ll::TypedStorage<4, 4, float>                                               mBlueSporeDensity;
-    ::ll::TypedStorage<4, 4, float>                                               mAshDensity;
-    ::ll::TypedStorage<4, 4, float>                                               mWhiteAshDensity;
-    ::ll::TypedStorage<4, 4, float>                                               mSnowAccumulation;
-    ::ll::TypedStorage<4, 4, float>                                               mFoliageSnow;
-    ::ll::TypedStorage<4, 4, float>                                               mMinSnowLevel;
-    ::ll::TypedStorage<4, 4, float>                                               mMaxSnowLevel;
-    ::ll::TypedStorage<4, 4, float>                                               mDepth;
-    ::ll::TypedStorage<4, 4, float>                                               mScale;
-    ::ll::TypedStorage<4, 4, int>                                                 mMapWaterColor;
-    ::ll::TypedStorage<4, 4, float const>                                         mMapWaterTransparency;
-    ::ll::TypedStorage<1, 1, bool>                                                mRain;
-    ::ll::TypedStorage<4, 12, ::OceanRuinConfiguration>                           mOceanRuinConfig;
-    ::ll::TypedStorage<8, 24, ::std::vector<::std::shared_ptr<::MobSpawnerData>>> mMobs;
-    ::ll::TypedStorage<8, 256, ::std::array<::WeightedRandomList<::br::worldgen::SpawnerData>, 8>> mMobsMap;
-    ::ll::TypedStorage<2, 2, ::BiomeIdType const>                                                  mId;
-    ::ll::TypedStorage<8, 32, ::BiomeComponentStorage> mBiomeComponentStorage;
-    ::ll::TypedStorage<8, 48, ::HashedString const>    mHash;
-    ::ll::TypedStorage<
-        8,
-        16,
-        ::std::map<::std::string, ::std::unique_ptr<::EAS::IEnvironmentAttribute>, ::std::less<void>>>
+    float                                                              mTemperature;
+    float                                                              mDownfall;
+    float                                                              mRedSporeDensity;
+    float                                                              mBlueSporeDensity;
+    float                                                              mAshDensity;
+    float                                                              mWhiteAshDensity;
+    float                                                              mSnowAccumulation;
+    float                                                              mFoliageSnow;
+    float                                                              mMinSnowLevel;
+    float                                                              mMaxSnowLevel;
+    float                                                              mDepth;
+    float                                                              mScale;
+    int                                                                mMapWaterColor;
+    float const                                                        mMapWaterTransparency;
+    bool                                                               mRain;
+    ::OceanRuinConfiguration                                           mOceanRuinConfig;
+    ::std::vector<::std::shared_ptr<::MobSpawnerData>>                 mMobs;
+    ::std::array<::WeightedRandomList<::br::worldgen::SpawnerData>, 8> mMobsMap;
+    ::BiomeIdType const                                                mId;
+    ::BiomeComponentStorage                                            mBiomeComponentStorage;
+    ::HashedString const                                               mHash;
+    ::std::map<::std::string, ::std::unique_ptr<::EAS::IEnvironmentAttribute>, ::std::less<void>>
         mEnvironmentAttributes;
     // NOLINTEND
 
 public:
-    // prevent constructor by default
-    Biome();
-
-public:
     // virtual functions
     // NOLINTBEGIN
-    virtual ~Biome() = default;
+    virtual ~Biome();
     // NOLINTEND
 
 public:
@@ -76,13 +75,61 @@ public:
     // NOLINTBEGIN
     MCNAPI Biome(::BiomeIdType id, ::std::string_view name);
 
-#ifdef LL_PLAT_S
+#if defined(LL_PLAT_A)
+    MCNAPI bool canHaveSnowfall(::BlockSource const& region, ::BlockPos const& pos) const;
+
+    MCNAPI ::VanillaBiomeTypes getBiomeType() const;
+
+    MCNAPI float getDefaultBiomeTemperature() const;
+
+    MCNAPI float getDownfall() const;
+#endif
+
+#if defined(LL_PLAT_S)
     MCNAPI int getMapFoliageColor() const;
 
     MCNAPI int getMapGrassColor(::BlockPos const& pos) const;
 #endif
 
-    MCAPI float getTemperature(::BlockSource const& region, ::BlockPos const& pos) const;
+#if defined(LL_PLAT_A)
+    MCNAPI ::std::array<::WeightedRandomList<::br::worldgen::SpawnerData>, 8>& getMobMapMutable();
+
+    MCNAPI ::std::vector<::std::shared_ptr<::MobSpawnerData>> const& getMobs() const;
+
+    MCNAPI ::std::vector<::std::shared_ptr<::MobSpawnerData>>& getMobsMutable();
+
+    MCNAPI int getSnowAccumulationLayers() const;
+#endif
+
+    LL_PLATVAL_CA(MCAPI, MCNAPI) float getTemperature(::BlockSource const& region, ::BlockPos const& pos) const;
+
+#if defined(LL_PLAT_A)
+    MCNAPI ::Biome::BiomeTempCategory getTemperatureCategory() const;
+
+    MCNAPI float getTemperatureWorldGen(::BlockPos const& pos, short seaLevel) const;
+
+    MCNAPI bool isHumid() const;
+
+    MCNAPI bool isSnowCovered() const;
+
+    MCNAPI ::Biome& setDepthAndScale(::BiomeHeight const& heightData);
+
+    MCNAPI ::Biome& setMapWaterColor(int color);
+
+    MCNAPI ::Biome& setNoRain();
+
+    MCNAPI ::Biome& setOceanRuinConfig(::OceanRuinConfiguration const& config);
+
+    MCNAPI ::Biome& setSnowAccumulation(float minSnowLevel, float maxSnowLevel);
+
+    MCNAPI ::Biome& setTemperatureAndDownfall(float temperature, float downfall);
+#endif
+    // NOLINTEND
+
+public:
+    // prevent constructor by default
+    // NOLINTBEGIN
+    Biome();
     // NOLINTEND
 
 public:
@@ -101,12 +148,12 @@ public:
 public:
     // static variables
     // NOLINTBEGIN
-#ifdef LL_PLAT_C
+#if !defined(LL_PLAT_S)
     MCNAPI static ::mce::Color const& BIRCH_FOLIAGE_TINT();
 
     MCNAPI static ::mce::Color const& DEFAULT_FOLIAGE_TINT();
 
-    MCAPI static ::mce::Color const& DEFAULT_GRASS_TINT();
+    LL_PLATVAL_CA(MCAPI, MCNAPI) static ::mce::Color const& DEFAULT_GRASS_TINT();
 
     MCNAPI static ::mce::Color const& DEFAULT_WATER_COLOR();
 
@@ -121,6 +168,22 @@ public:
 public:
     // constructor thunks
     // NOLINTBEGIN
-    MCNAPI void* $ctor(::BiomeIdType id, ::std::string_view name);
+    MCNAPI void* $constructor(::BiomeIdType id, ::std::string_view name);
+    // NOLINTEND
+
+public:
+    // destructor thunk
+    // NOLINTBEGIN
+#if defined(LL_PLAT_A)
+    MCNAPI void $destructor();
+#endif
+    // NOLINTEND
+
+public:
+    // vftables
+    // NOLINTBEGIN
+#if !defined(LL_PLAT_C)
+    MCNAPI static void** $vftable();
+#endif
     // NOLINTEND
 };

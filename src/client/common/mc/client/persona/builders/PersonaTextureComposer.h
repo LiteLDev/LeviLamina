@@ -7,13 +7,17 @@
 
 // auto generated forward declare list
 // clang-format off
+#if defined(LL_PLAT_C)
 class AnimatedTextureContainer;
+#endif
 class IImageCache;
 class PackAccessStrategy;
-struct TextureUVCoordinateSet;
 namespace cg { class ImageBuffer; }
 namespace persona { struct TextureTint; }
+#if defined(LL_PLAT_C)
 namespace persona { struct TextureTintCollection; }
+#endif
+struct TextureUVCoordinateSet;
 // clang-format on
 
 class PersonaTextureComposer {
@@ -40,10 +44,12 @@ public:
     MCNAPI static bool
     _validateAnimatedTextureType(::persona::AnimatedTextureType type, uint width, uint height, int frames);
 
+#if defined(LL_PLAT_C)
     MCNAPI static ::std::vector<::AnimatedTextureContainer> buildAnimatedTexture(
         ::std::string const&                                    skinName,
         ::std::vector<::persona::TextureTintCollection*> const& textureCollections,
         ::IImageCache&                                          imageCache
     );
+#endif
     // NOLINTEND
 };

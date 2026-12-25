@@ -8,9 +8,11 @@
 
 // auto generated forward declare list
 // clang-format off
-struct JSONSchemaProperty;
 namespace Core { class PathView; }
 namespace cereal { struct ReflectionCtx; }
+#if defined(LL_PLAT_S)
+struct JSONSchemaProperty;
+#endif
 // clang-format on
 
 namespace SharedTypes {
@@ -23,16 +25,18 @@ public:
 public:
     // member variables
     // NOLINTBEGIN
-    ::ll::TypedStorage<8, 8, ::gsl::not_null<::cereal::ReflectionCtx const*>> mCerealContext;
-    ::ll::TypedStorage<8, 32, ::Core::Path>                                   mBaseFolder;
-    ::ll::TypedStorage<4, 16, ::cereal::DescriptionConfig>                    mDescriptionConfig;
-    ::ll::TypedStorage<8, 32, ::std::string>                                  mMinecraftVersion;
+    ::gsl::not_null<::cereal::ReflectionCtx const*> mCerealContext;
+    ::Core::Path                                    mBaseFolder;
+    ::cereal::DescriptionConfig                     mDescriptionConfig;
+    ::std::string                                   mMinecraftVersion;
     // NOLINTEND
 
 public:
     // member functions
     // NOLINTBEGIN
-#ifdef LL_PLAT_S
+#if defined(LL_PLAT_S)
+    MCNAPI ~JSONSchemaDumper();
+
     MCNAPI void dump(::std::function<void(::Core::PathView const&, ::std::string_view)> func);
 
     MCNAPI ::SharedTypes::JSONSchemaDumper& minecraftVersion(::std::string version);
@@ -40,11 +44,30 @@ public:
     // NOLINTEND
 
 public:
+    // special member functions without symbols
+    // NOLINTBEGIN
+    JSONSchemaDumper(::cereal::ReflectionCtx const&, ::Core::Path);
+    // NOLINTEND
+
+public:
+    // prevent constructor by default
+    // NOLINTBEGIN
+    JSONSchemaDumper();
+    // NOLINTEND
+
+public:
     // static functions
     // NOLINTBEGIN
-#ifdef LL_PLAT_S
-    MCNAPI static ::Core::Path
-    buildSchemaOutputPath(::Core::PathView const baseFolder, ::JSONSchemaProperty const& property);
+#if defined(LL_PLAT_S)
+    MCNAPI static ::Core::Path buildSchemaOutputPath(::Core::PathView baseFolder, ::JSONSchemaProperty const& property);
+#endif
+    // NOLINTEND
+
+public:
+    // destructor thunk
+    // NOLINTBEGIN
+#if defined(LL_PLAT_S)
+    MCNAPI void $destructor();
 #endif
     // NOLINTEND
 };

@@ -4,6 +4,12 @@
 
 namespace Realms {
 
-enum class PlayerPermission : int {};
+enum class PlayerPermission : int {
+    NonMember = 0,
+    Visitor   = 1,
+    Member    = 2,
+    Operator  = 3,
+    Owner     = 4,
+};
 
 }

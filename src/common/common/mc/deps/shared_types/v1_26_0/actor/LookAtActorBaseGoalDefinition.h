@@ -17,11 +17,11 @@ struct LookAtActorBaseGoalDefinition : public ::SharedTypes::BaseGoalDefinition 
 public:
     // member variables
     // NOLINTBEGIN
-    ::ll::TypedStorage<4, 8, ::SharedTypes::FloatRange> mLookTime;
-    ::ll::TypedStorage<4, 4, float>                     mLookDistance;
-    ::ll::TypedStorage<4, 4, float>                     mProbability;
-    ::ll::TypedStorage<4, 4, int>                       mAngleOfViewX;
-    ::ll::TypedStorage<4, 4, int>                       mAngleOfViewY;
+    ::SharedTypes::FloatRange mLookTime;
+    float                     mLookDistance;
+    float                     mProbability;
+    int                       mAngleOfViewX;
+    int                       mAngleOfViewY;
     // NOLINTEND
 
 public:
@@ -33,7 +33,9 @@ public:
 public:
     // static variables
     // NOLINTBEGIN
-    MCNAPI static ::std::string_view const& NAME();
+#if !defined(LL_PLAT_A)
+    MCAPI static ::std::string_view const& NAME();
+#endif
     // NOLINTEND
 };
 

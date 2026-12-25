@@ -9,6 +9,7 @@
 // clang-format off
 class ExplorationMapFunction;
 class LootItemFunction;
+namespace Scripting { class WeakLifetimeScope; }
 namespace Scripting { struct ClassBinding; }
 // clang-format on
 
@@ -18,19 +19,29 @@ class ScriptExplorationMapFunction : public ::ScriptModuleMinecraft::ScriptLootI
 public:
     // member variables
     // NOLINTBEGIN
-    ::ll::TypedStorage<8, 8, ::ExplorationMapFunction const&> mFunction;
+    ::ExplorationMapFunction const& mFunction;
     // NOLINTEND
-
-public:
-    // prevent constructor by default
-    ScriptExplorationMapFunction& operator=(ScriptExplorationMapFunction const&);
-    ScriptExplorationMapFunction(ScriptExplorationMapFunction const&);
-    ScriptExplorationMapFunction();
 
 public:
     // virtual functions
     // NOLINTBEGIN
     virtual ::LootItemFunction const& _getFunction() const /*override*/;
+
+    virtual ~ScriptExplorationMapFunction() /*override*/ = default;
+    // NOLINTEND
+
+public:
+    // special member functions without symbols
+    // NOLINTBEGIN
+    ScriptExplorationMapFunction(::Scripting::WeakLifetimeScope const&, ::ExplorationMapFunction&);
+    // NOLINTEND
+
+public:
+    // prevent constructor by default
+    // NOLINTBEGIN
+    ScriptExplorationMapFunction& operator=(ScriptExplorationMapFunction const&);
+    ScriptExplorationMapFunction();
+    ScriptExplorationMapFunction(ScriptExplorationMapFunction const&);
     // NOLINTEND
 
 public:
@@ -43,8 +54,6 @@ public:
     // virtual function thunks
     // NOLINTBEGIN
     MCNAPI ::LootItemFunction const& $_getFunction() const;
-
-
     // NOLINTEND
 
 public:

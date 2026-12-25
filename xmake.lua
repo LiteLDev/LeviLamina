@@ -71,6 +71,10 @@ else
     end
 end
 
+if is_server and is_plat("android") then
+    error("Android platform has no server")
+end
+
 option("levimc_repo")
     set_default("https://github.com/LiteLDev/xmake-repo.git")
     set_showmenu(true)
@@ -99,7 +103,7 @@ if is_server then
     set_allowedarchs("windows|x64")
 else
     set_defaultarchs("windows|x64")
-    set_allowedarchs("windows|x64")
+    set_allowedarchs("windows|x64", "android|arm64-v8a")
 end
 
 if is_windows and not has_config("vs_runtime") then
@@ -227,12 +231,16 @@ target("LeviLamina")
     if is_server then
         add_defines("LL_PLAT_S")
     else
-        if is_windows then
-            add_syslinks("dxgi", "runtimeobject", "gdi32")
+        if is_plat("android") then
+            add_defines("LL_PLAT_A")
+        else
+            if is_windows then
+                add_syslinks("dxgi", "runtimeobject", "gdi32")
+                add_cxflags("/wd4273")
+                add_shflags("/IGNORE:4217")
+            end
+            add_defines("LL_PLAT_C")
         end
-        add_defines("LL_PLAT_C")
-        add_cxflags("/wd4273")
-        add_shflags("/IGNORE:4217")
     end
 
     if has_config("tests") then

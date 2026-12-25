@@ -5,6 +5,9 @@
 // auto generated inclusion list
 #include "mc/deps/core/utility/EnableNonOwnerReferences.h"
 #include "mc/network/NetworkIdentifier.h"
+#if defined(LL_PLAT_A)
+#include "mc/platform/brstd/function_ref.h"
+#endif
 
 // auto generated forward declare list
 // clang-format off
@@ -24,46 +27,66 @@ public:
     // clang-format on
 
     // ActiveTransfersManager inner types define
+    using CacheMap = ::std::map<uint64, ::std::weak_ptr<::ClientBlobCache::Server::Blob>>;
+
+#if !defined(LL_PLAT_A)
+    using CacheMapIterator = ::std::_Tree_iterator<::std::_Tree_val<
+        ::std::_Tree_simple_types<::std::pair<uint64 const, ::std::weak_ptr<::ClientBlobCache::Server::Blob>>>>>;
+#endif
+
     class TransferTracker {
     public:
         // member variables
         // NOLINTBEGIN
-        ::ll::TypedStorage<8, 8, ::ClientBlobCache::Server::ActiveTransfersManager&>        mCache;
-        ::ll::TypedStorage<8, 176, ::NetworkIdentifier const>                               mOwner;
-        ::ll::TypedStorage<8, 24, ::std::vector<::ClientBlobCache::Server::ActiveTransfer>> mTransfers;
-        ::ll::TypedStorage<4, 4, uint>                                                      mMaxConcurrentTransfers;
+        ::ClientBlobCache::Server::ActiveTransfersManager&       mCache;
+        ::NetworkIdentifier const                                mOwner;
+        ::std::vector<::ClientBlobCache::Server::ActiveTransfer> mTransfers;
+        uint                                                     mMaxConcurrentTransfers;
         // NOLINTEND
-
-    public:
-        // prevent constructor by default
-        TransferTracker& operator=(TransferTracker const&);
-        TransferTracker(TransferTracker const&);
-        TransferTracker();
 
     public:
         // member functions
         // NOLINTBEGIN
+#if defined(LL_PLAT_A)
+        MCNAPI uint64 getMaximumConcurrentTransfers() const;
+
+        MCNAPI uint64 getNumberOfActiveTransfers() const;
+
+        MCNAPI ::std::vector<::ClientBlobCache::Server::ActiveTransfer> const& getTransfers() const;
+#endif
+
         MCNAPI void onAckReceived(uint64 acked);
         // NOLINTEND
+
+    public:
+        // special member functions without symbols
+        // NOLINTBEGIN
+        TransferTracker(::ClientBlobCache::Server::ActiveTransfersManager::TransferTracker const&) = default;
+
+        TransferTracker(::NetworkIdentifier const&, ::ClientBlobCache::Server::ActiveTransfersManager&);
+
+        ~TransferTracker() = default;
+
+        ::ClientBlobCache::Server::ActiveTransfersManager::TransferTracker&
+        operator=(::ClientBlobCache::Server::ActiveTransfersManager::TransferTracker const&) = default;
+        // NOLINTEND
+
+    public:
+        // prevent constructor by default
+        // NOLINTBEGIN
+        TransferTracker();
+        // NOLINTEND
     };
-
-    using CacheMap = ::std::map<uint64, ::std::weak_ptr<::ClientBlobCache::Server::Blob>>;
-
-    using CacheMapIterator = ::std::_Tree_iterator<::std::_Tree_val<
-        ::std::_Tree_simple_types<::std::pair<uint64 const, ::std::weak_ptr<::ClientBlobCache::Server::Blob>>>>>;
 
 public:
     // member variables
     // NOLINTBEGIN
-    ::ll::TypedStorage<
-        8,
-        64,
-        ::std::unordered_map<
-            ::NetworkIdentifier,
-            ::std::unique_ptr<::ClientBlobCache::Server::ActiveTransfersManager::TransferTracker>>>
-                                                                                                    mTransferTrackerMap;
-    ::ll::TypedStorage<8, 16, ::std::map<uint64, ::std::weak_ptr<::ClientBlobCache::Server::Blob>>> mSentBlobs;
-    ::ll::TypedStorage<8, 8, uint64>                                                                mCacheSizeBytes;
+    ::std::unordered_map<
+        ::NetworkIdentifier,
+        ::std::unique_ptr<::ClientBlobCache::Server::ActiveTransfersManager::TransferTracker>>
+                                                                         mTransferTrackerMap;
+    ::std::map<uint64, ::std::weak_ptr<::ClientBlobCache::Server::Blob>> mSentBlobs;
+    uint64                                                               mCacheSizeBytes;
     // NOLINTEND
 
 public:
@@ -77,7 +100,13 @@ public:
     // NOLINTBEGIN
     MCNAPI ::std::shared_ptr<::ClientBlobCache::Server::Blob> dropBlobFor(::NetworkIdentifier const& client, uint64 id);
 
-    MCAPI void enableCacheFor(::NetworkIdentifier const& client);
+    LL_PLATVAL_CA(MCAPI, MCNAPI) void enableCacheFor(::NetworkIdentifier const& client);
+
+#if defined(LL_PLAT_A)
+    MCNAPI bool isCacheEnabledFor(::NetworkIdentifier const& client) const;
+
+    MCNAPI void onPeerDisconnected(::NetworkIdentifier const& client);
+#endif
 
     MCNAPI ::std::shared_ptr<::ClientBlobCache::Server::Blob>
     rememberBlob(uint64 id, ::std::string& data, bool isChunkInTickRange);
@@ -87,12 +116,26 @@ public:
     MCNAPI ::ClientBlobCache::Server::TransferBuilder tryStartTransfer(::NetworkIdentifier const& client) const;
 
     MCNAPI void updateNetworkConditions(::ServerNetworkSystem& handler);
+
+#if defined(LL_PLAT_A)
+    MCNAPI void visitTransfers(
+        ::brstd::function_ref<
+            void(::NetworkIdentifier const&, ::ClientBlobCache::Server::ActiveTransfersManager::TransferTracker const&)>
+            visitor
+    ) const;
+#endif
+    // NOLINTEND
+
+public:
+    // special member functions without symbols
+    // NOLINTBEGIN
+    ActiveTransfersManager() = default;
     // NOLINTEND
 
 public:
     // destructor thunk
     // NOLINTBEGIN
-    MCNAPI void $dtor();
+    MCNAPI void $destructor();
     // NOLINTEND
 
 public:

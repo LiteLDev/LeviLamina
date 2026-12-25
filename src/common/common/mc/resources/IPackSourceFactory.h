@@ -16,14 +16,16 @@ class IWorldTemplateManager;
 class InPackagePackSource;
 class Pack;
 class PackSource;
+#if !defined(LL_PLAT_S)
 class TreatmentPackSource;
+#endif
 class WorldHistoryPackSource;
 class WorldTemplateCollectionView;
 class WorldTemplatePackSource;
-struct PackIdVersion;
 namespace Core { class Path; }
 namespace Realms { class RealmsServicePackSource; }
 namespace mce { class UUID; }
+struct PackIdVersion;
 // clang-format on
 
 class IPackSourceFactory : public ::Bedrock::EnableNonOwnerReferences {
@@ -32,14 +34,14 @@ public:
     // NOLINTBEGIN
     virtual ~IPackSourceFactory() /*override*/ = default;
 
-#ifdef LL_PLAT_C
+#if !defined(LL_PLAT_S)
     virtual ::TreatmentPackSource& createTreatmentPackSource(::Core::Path const& path, ::PackType packType) = 0;
 
     virtual ::TreatmentPackSource* getTreatmentPackSource(::Core::Path const& path, ::PackType packType) const = 0;
 
     virtual void removeFromTreatmentPackSource(::Core::Path const& fullPathToPack) = 0;
-
 #endif
+
     virtual ::WorldTemplatePackSource& createWorldTemplatePackSource(
         ::Bedrock::NotNullNonOwnerPtr<::IWorldTemplateManager const> const& worldTemplateManager,
         ::mce::UUID const&                                                  worldTemplateId,

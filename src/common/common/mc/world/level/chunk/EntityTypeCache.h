@@ -13,12 +13,18 @@ namespace br::spawn {
 class EntityTypeCache {
 public:
     // EntityTypeCache inner types define
-    enum class Token : uint {};
+    enum class Token : int {};
 
 public:
     // member variables
     // NOLINTBEGIN
-    ::ll::TypedStorage<8, 24, ::std::vector<::br::spawn::EntityType>> mEntityTypes;
+    ::std::vector<::br::spawn::EntityType> mEntityTypes;
+    // NOLINTEND
+
+public:
+    // special member functions without symbols
+    // NOLINTBEGIN
+    EntityTypeCache() = default;
     // NOLINTEND
 
 public:

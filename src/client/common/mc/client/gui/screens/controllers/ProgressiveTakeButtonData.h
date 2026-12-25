@@ -16,24 +16,48 @@ struct ProgressiveTakeButtonData {
 public:
     // member variables
     // NOLINTBEGIN
-    ::ll::TypedStorage<8, 40, ::SlotData>                                     mSlotData;
-    ::ll::TypedStorage<8, 16, ::std::shared_ptr<::ClientInstanceScreenModel>> mScreenModel;
-    ::ll::TypedStorage<4, 4, int>                                             mHeldTime;
-    ::ll::TypedStorage<4, 4, int>                                             mStartHeldTime;
-    ::ll::TypedStorage<4, 4, int>                                             mLastTouchTime;
-    ::ll::TypedStorage<4, 4, float>                                           mStartX;
-    ::ll::TypedStorage<4, 4, float>                                           mStoredValue;
-    ::ll::TypedStorage<4, 4, float>                                           mFinalPercent;
-    ::ll::TypedStorage<1, 1, bool>                                            mHolding;
-    ::ll::TypedStorage<1, 1, bool>                                            mFinalized;
-    ::ll::TypedStorage<1, 1, bool>                                            mTimeProgress;
-    ::ll::TypedStorage<4, 4, ::ProgressiveTakeBarLocation>                    mCurrentBarLocation;
-    ::ll::TypedStorage<4, 8, ::Vec2>                                          mBarOnScreenPosition;
+    ::SlotData                                     mSlotData;
+    ::std::shared_ptr<::ClientInstanceScreenModel> mScreenModel;
+    int                                            mHeldTime;
+    int                                            mStartHeldTime;
+    int                                            mLastTouchTime;
+    float                                          mStartX;
+    float                                          mStoredValue;
+    float                                          mFinalPercent;
+    bool                                           mHolding;
+    bool                                           mFinalized;
+    bool                                           mTimeProgress;
+    ::ProgressiveTakeBarLocation                   mCurrentBarLocation;
+    ::Vec2                                         mBarOnScreenPosition;
     // NOLINTEND
 
 public:
     // member functions
     // NOLINTBEGIN
+    MCNAPI ~ProgressiveTakeButtonData();
+
     MCNAPI bool isActiveContainerSlot(::std::string const& collectionName, int collectionIndex) const;
+
+#if defined(LL_PLAT_A)
+    MCNAPI void reset();
+#endif
+    // NOLINTEND
+
+public:
+    // special member functions without symbols
+    // NOLINTBEGIN
+    explicit ProgressiveTakeButtonData(::std::shared_ptr<::ClientInstanceScreenModel>);
+    // NOLINTEND
+
+public:
+    // prevent constructor by default
+    // NOLINTBEGIN
+    ProgressiveTakeButtonData();
+    // NOLINTEND
+
+public:
+    // destructor thunk
+    // NOLINTBEGIN
+    MCNAPI void $destructor();
     // NOLINTEND
 };

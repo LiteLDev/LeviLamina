@@ -4,13 +4,10 @@
 
 // auto generated inclusion list
 #include "mc/client/gui/oreui/binding/FacetBase_DEPRECATED.h"
+#include "mc/client/gui/oreui/interface/IFacet.h"
 #include "mc/client/realms/OpenAndCloseRealmManager.h"
+#include "mc/deps/core/utility/EnableNonOwnerReferences.h"
 #include "mc/deps/core/utility/pub_sub/Subscription.h"
-
-// auto generated forward declare list
-// clang-format off
-namespace Realms { class OpenAndCloseRealmManager; }
-// clang-format on
 
 namespace OreUI {
 
@@ -18,19 +15,17 @@ class OpenAndCloseRealmCommandsFacet : public ::OreUI::FacetBase_DEPRECATED<::Or
 public:
     // member variables
     // NOLINTBEGIN
-    ::ll::TypedStorage<8, 16, ::std::shared_ptr<::Realms::OpenAndCloseRealmManager>> mOpenAndCloseRealmManager;
-    ::ll::TypedStorage<8, 16, ::Bedrock::PubSub::Subscription>                       mRealmOpenCloseStateSubscriber;
-    ::ll::TypedStorage<1, 1, bool>                                                   mIsDirty;
+    ::std::shared_ptr<::Realms::OpenAndCloseRealmManager> mOpenAndCloseRealmManager;
+    ::Bedrock::PubSub::Subscription                       mRealmOpenCloseStateSubscriber;
+    bool                                                  mIsDirty;
     // NOLINTEND
-
-public:
-    // prevent constructor by default
-    OpenAndCloseRealmCommandsFacet();
 
 public:
     // virtual functions
     // NOLINTBEGIN
     virtual bool update() /*override*/;
+
+    virtual ~OpenAndCloseRealmCommandsFacet() /*override*/ = default;
     // NOLINTEND
 
 public:
@@ -48,21 +43,43 @@ public:
     // NOLINTEND
 
 public:
+    // prevent constructor by default
+    // NOLINTBEGIN
+    OpenAndCloseRealmCommandsFacet();
+    // NOLINTEND
+
+public:
     // static variables
     // NOLINTBEGIN
-    MCNAPI static ::std::add_lvalue_reference_t<char const[]> NAME();
+    MCNAPI static ::std::add_lvalue_reference_t<char const[39]> NAME();
     // NOLINTEND
 
 public:
     // constructor thunks
     // NOLINTBEGIN
-    MCNAPI void* $ctor(::std::shared_ptr<::Realms::OpenAndCloseRealmManager> openAndCloseRealmManager);
+    MCNAPI void* $constructor(::std::shared_ptr<::Realms::OpenAndCloseRealmManager> openAndCloseRealmManager);
+    // NOLINTEND
+
+public:
+    // destructor thunk
+    // NOLINTBEGIN
+#if defined(LL_PLAT_A)
+    MCNAPI void $destructor();
+#endif
     // NOLINTEND
 
 public:
     // virtual function thunks
     // NOLINTBEGIN
     MCNAPI bool $update();
+    // NOLINTEND
+
+public:
+    // vftables
+    // NOLINTBEGIN
+#if defined(LL_PLAT_A)
+    MCNAPI static void** $vftable();
+#endif
     // NOLINTEND
 };
 

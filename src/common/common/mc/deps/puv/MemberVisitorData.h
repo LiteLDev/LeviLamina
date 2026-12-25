@@ -8,14 +8,17 @@ struct MemberVisitorData {
 public:
     // member variables
     // NOLINTBEGIN
-    ::ll::UntypedStorage<8, 40> mUnkf9853d;
+    ::ll::UntypedStorage<8, LL_PLATVAL_CA(40, 32)> mUnk76e1eb;
     // NOLINTEND
 
 public:
     // prevent constructor by default
+    // NOLINTBEGIN
+#if !defined(LL_PLAT_A)
     MemberVisitorData& operator=(MemberVisitorData const&);
-    MemberVisitorData(MemberVisitorData const&);
     MemberVisitorData();
+#endif
+    // NOLINTEND
 };
 
 } // namespace Puv::internal

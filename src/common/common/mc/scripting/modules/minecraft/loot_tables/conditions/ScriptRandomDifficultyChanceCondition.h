@@ -17,14 +17,21 @@ class ScriptRandomDifficultyChanceCondition : public ::ScriptModuleMinecraft::Sc
 public:
     // member variables
     // NOLINTBEGIN
-    ::ll::TypedStorage<8, 8, ::LootItemRandomDifficultyChanceCondition const&> mCondition;
+    ::LootItemRandomDifficultyChanceCondition const& mCondition;
+    // NOLINTEND
+
+public:
+    // special member functions without symbols
+    // NOLINTBEGIN
+    explicit ScriptRandomDifficultyChanceCondition(::LootItemRandomDifficultyChanceCondition&);
     // NOLINTEND
 
 public:
     // prevent constructor by default
+    // NOLINTBEGIN
     ScriptRandomDifficultyChanceCondition& operator=(ScriptRandomDifficultyChanceCondition const&);
-    ScriptRandomDifficultyChanceCondition(ScriptRandomDifficultyChanceCondition const&);
     ScriptRandomDifficultyChanceCondition();
+    // NOLINTEND
 
 public:
     // static functions

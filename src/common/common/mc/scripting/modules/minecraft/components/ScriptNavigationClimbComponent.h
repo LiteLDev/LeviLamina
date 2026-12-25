@@ -7,22 +7,41 @@
 
 // auto generated forward declare list
 // clang-format off
+#if !defined(LL_PLAT_A)
 namespace Scripting { struct ClassBinding; }
+#endif
 // clang-format on
 
 namespace ScriptModuleMinecraft {
 
-class ScriptNavigationClimbComponent : public ::ScriptModuleMinecraft::DerivedNavigationScriptActorComponent<848> {
+class ScriptNavigationClimbComponent : public ::ScriptModuleMinecraft::DerivedNavigationScriptActorComponent<
+                                           &ActorDefinitionDescriptor::mWallClimberNavigation> {
+public:
+    // virtual functions
+    // NOLINTBEGIN
+    virtual ~ScriptNavigationClimbComponent() /*override*/ = default;
+    // NOLINTEND
+
 public:
     // static functions
     // NOLINTBEGIN
+#if !defined(LL_PLAT_A)
     MCNAPI static ::Scripting::ClassBinding bind();
+#endif
     // NOLINTEND
 
 public:
     // static variables
     // NOLINTBEGIN
     MCNAPI static char const*& ComponentId();
+    // NOLINTEND
+
+public:
+    // vftables
+    // NOLINTBEGIN
+#if defined(LL_PLAT_A)
+    MCNAPI static void** $vftable();
+#endif
     // NOLINTEND
 };
 

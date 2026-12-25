@@ -15,19 +15,21 @@ public:
     // ContentSource inner types define
     using ConstContentItemPtr = ::std::shared_ptr<::ContentItem const>;
 
+#if defined(LL_PLAT_C)
     using ContentItemPtr = ::std::shared_ptr<::ContentItem>;
+#endif
 
 public:
     // member variables
     // NOLINTBEGIN
-    ::ll::TypedStorage<8, 24, ::std::vector<::std::shared_ptr<::ContentItem>>> mLoadedItems;
-    ::ll::TypedStorage<4, 4, ::ContentSourceType>                              mType;
+    ::std::vector<::std::shared_ptr<::ContentItem>> mLoadedItems;
+    ::ContentSourceType                             mType;
     // NOLINTEND
 
 public:
     // virtual functions
     // NOLINTBEGIN
-    virtual ~ContentSource() = default;
+    virtual ~ContentSource();
 
     virtual void load();
 
@@ -40,6 +42,24 @@ public:
     virtual void deleteContentFiles(::std::vector<::std::shared_ptr<::ContentItem const>> const& items);
 
     virtual void postDeleteContent(::std::vector<::std::shared_ptr<::ContentItem const>> const& items);
+    // NOLINTEND
+
+public:
+    // special member functions without symbols
+    // NOLINTBEGIN
+    explicit ContentSource(::ContentSourceType);
+    // NOLINTEND
+
+public:
+    // prevent constructor by default
+    // NOLINTBEGIN
+    ContentSource();
+    // NOLINTEND
+
+public:
+    // destructor thunk
+    // NOLINTBEGIN
+    MCNAPI void $destructor();
     // NOLINTEND
 
 public:
@@ -56,5 +76,13 @@ public:
     MCNAPI void $deleteContentFiles(::std::vector<::std::shared_ptr<::ContentItem const>> const& items);
 
     MCNAPI void $postDeleteContent(::std::vector<::std::shared_ptr<::ContentItem const>> const& items);
+    // NOLINTEND
+
+public:
+    // vftables
+    // NOLINTBEGIN
+#if defined(LL_PLAT_A)
+    MCNAPI static void** $vftable();
+#endif
     // NOLINTEND
 };

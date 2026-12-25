@@ -19,17 +19,47 @@ public:
 public:
     // member variables
     // NOLINTBEGIN
-    ::ll::TypedStorage<4, 4, uint>                                 mVariationCount;
-    ::ll::TypedStorage<4, 4, uint>                                 mNumBits;
-    ::ll::TypedStorage<4, 4, uint>                                 mEndBit;
-    ::ll::TypedStorage<4, 4, uint>                                 mMask;
-    ::ll::TypedStorage<8, 8, ::gsl::not_null<::BlockState const*>> mState;
+    uint                                 mVariationCount;
+    uint                                 mNumBits;
+    uint                                 mEndBit;
+    uint                                 mMask;
+    ::gsl::not_null<::BlockState const*> mState;
     // NOLINTEND
 
 public:
     // member functions
     // NOLINTBEGIN
+#if defined(LL_PLAT_A)
+    MCNAPI BlockStateInstance(uint& startBit, uint numBits, uint variationCount, ::BlockState const& state);
+#endif
+
     MCNAPI ::Block const*
     _trySet(ushort data, uint value, ::std::vector<::std::unique_ptr<::Block>> const& blockPermutations) const;
+
+#if defined(LL_PLAT_A)
+    MCNAPI bool isValidData(uint data) const;
+#endif
+    // NOLINTEND
+
+public:
+    // special member functions without symbols
+    // NOLINTBEGIN
+#if !defined(LL_PLAT_A)
+    BlockStateInstance(uint& startBit, uint numBits, uint variationCount, ::BlockState const& state);
+#endif
+    // NOLINTEND
+
+public:
+    // prevent constructor by default
+    // NOLINTBEGIN
+    BlockStateInstance();
+    // NOLINTEND
+
+public:
+    // constructor thunks
+    // NOLINTBEGIN
+#if defined(LL_PLAT_A)
+    MCNAPI void* $constructor(uint& startBit, uint numBits, uint variationCount, ::BlockState const& state);
+#endif
     // NOLINTEND
 };

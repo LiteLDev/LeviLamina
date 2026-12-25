@@ -12,8 +12,8 @@ class IContentKeyProvider;
 class ISceneStack;
 class PackManifestFactory;
 class SceneFactory;
-struct PackContentItem;
 namespace OreUI { class RouteMatcher; }
+struct PackContentItem;
 // clang-format on
 
 namespace OreUI::EntryPoints {
@@ -22,17 +22,10 @@ class RealmsManifestValidation : public ::OreUI::IEntryPoint {
 public:
     // member variables
     // NOLINTBEGIN
-    ::ll::TypedStorage<8, 8, ::PackManifestFactory&>                                      mManifestFactory;
-    ::ll::TypedStorage<8, 24, ::Bedrock::NotNullNonOwnerPtr<::IContentKeyProvider const>> mKeyProvider;
-    ::ll::TypedStorage<8, 64, ::std::function<::std::shared_ptr<::PackContentItem const>(::std::string_view)>>
-        mGetPackItemFromId;
+    ::PackManifestFactory&                                                          mManifestFactory;
+    ::Bedrock::NotNullNonOwnerPtr<::IContentKeyProvider const>                      mKeyProvider;
+    ::std::function<::std::shared_ptr<::PackContentItem const>(::std::string_view)> mGetPackItemFromId;
     // NOLINTEND
-
-public:
-    // prevent constructor by default
-    RealmsManifestValidation& operator=(RealmsManifestValidation const&);
-    RealmsManifestValidation(RealmsManifestValidation const&);
-    RealmsManifestValidation();
 
 public:
     // virtual functions
@@ -44,6 +37,40 @@ public:
         ::SceneFactory&                                     sceneFactory,
         ::Bedrock::NotNullNonOwnerPtr<::ISceneStack> const& sceneStack
     ) const /*override*/;
+
+    virtual ~RealmsManifestValidation() /*override*/ = default;
+    // NOLINTEND
+
+public:
+    // member functions
+    // NOLINTBEGIN
+#if defined(LL_PLAT_A)
+    MCNAPI RealmsManifestValidation(
+        ::PackManifestFactory&                                                            manifestFactory,
+        ::Bedrock::NotNullNonOwnerPtr<::IContentKeyProvider const> const&                 keyProvider,
+        ::std::function<::std::shared_ptr<::PackContentItem const>(::std::string_view)>&& getPackItemFromId
+    );
+#endif
+    // NOLINTEND
+
+public:
+    // special member functions without symbols
+    // NOLINTBEGIN
+#if defined(LL_PLAT_C)
+    RealmsManifestValidation(
+        ::PackManifestFactory&                                                            manifestFactory,
+        ::Bedrock::NotNullNonOwnerPtr<::IContentKeyProvider const> const&                 keyProvider,
+        ::std::function<::std::shared_ptr<::PackContentItem const>(::std::string_view)>&& getPackItemFromId
+    );
+#endif
+    // NOLINTEND
+
+public:
+    // prevent constructor by default
+    // NOLINTBEGIN
+    RealmsManifestValidation& operator=(RealmsManifestValidation const&);
+    RealmsManifestValidation();
+    RealmsManifestValidation(RealmsManifestValidation const&);
     // NOLINTEND
 
 public:
@@ -51,7 +78,27 @@ public:
     // NOLINTBEGIN
     MCNAPI static ::std::add_lvalue_reference_t<char const[27]> BASE_SCREEN_ID();
 
-    MCNAPI static ::std::add_lvalue_reference_t<char const[]> ROUTE();
+    MCNAPI static ::std::add_lvalue_reference_t<char const[28]> ROUTE();
+    // NOLINTEND
+
+public:
+    // constructor thunks
+    // NOLINTBEGIN
+#if defined(LL_PLAT_A)
+    MCNAPI void* $constructor(
+        ::PackManifestFactory&                                                            manifestFactory,
+        ::Bedrock::NotNullNonOwnerPtr<::IContentKeyProvider const> const&                 keyProvider,
+        ::std::function<::std::shared_ptr<::PackContentItem const>(::std::string_view)>&& getPackItemFromId
+    );
+#endif
+    // NOLINTEND
+
+public:
+    // destructor thunk
+    // NOLINTBEGIN
+#if defined(LL_PLAT_A)
+    MCNAPI void $destructor();
+#endif
     // NOLINTEND
 
 public:

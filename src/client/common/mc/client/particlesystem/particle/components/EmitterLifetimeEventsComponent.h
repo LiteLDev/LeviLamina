@@ -3,15 +3,16 @@
 #include "mc/_HeaderOutputPredefine.h"
 
 // auto generated inclusion list
+#include "mc/client/particlesystem/particle/components/DistanceEvents.h"
+#include "mc/client/particlesystem/particle/components/EffectComponentBase.h"
 #include "mc/client/particlesystem/particle/components/EmitterLifetimeComponentBase.h"
 #include "mc/deps/core/string/HashedString.h"
 
 // auto generated forward declare list
 // clang-format off
-struct ConstDeserializeDataParams;
 namespace ParticleSystem { class ComponentAccessParticleEmitter; }
-namespace ParticleSystem { struct DistanceEvents; }
 namespace SharedTypes::v1_20_80 { struct ParticleEffectComponent; }
+struct ConstDeserializeDataParams;
 // clang-format on
 
 namespace ParticleSystem {
@@ -20,12 +21,11 @@ class EmitterLifetimeEventsComponent : public ::ParticleSystem::EmitterLifetimeC
 public:
     // member variables
     // NOLINTBEGIN
-    ::ll::TypedStorage<8, 24, ::std::vector<::HashedString>> mCreationEvents;
-    ::ll::TypedStorage<8, 24, ::std::vector<::HashedString>> mExpirationEvents;
-    ::ll::TypedStorage<8, 24, ::std::vector<::std::pair<::std::chrono::nanoseconds, ::std::vector<::HashedString>>>>
-                                                                                                mTimelineEvents;
-    ::ll::TypedStorage<8, 24, ::std::vector<::std::pair<float, ::std::vector<::HashedString>>>> mTravelDistanceEvents;
-    ::ll::TypedStorage<8, 24, ::std::vector<::ParticleSystem::DistanceEvents>> mLoopingTravelDistanceEvents;
+    ::std::vector<::HashedString>                                                         mCreationEvents;
+    ::std::vector<::HashedString>                                                         mExpirationEvents;
+    ::std::vector<::std::pair<::std::chrono::nanoseconds, ::std::vector<::HashedString>>> mTimelineEvents;
+    ::std::vector<::std::pair<float, ::std::vector<::HashedString>>>                      mTravelDistanceEvents;
+    ::std::vector<::ParticleSystem::DistanceEvents>                                       mLoopingTravelDistanceEvents;
     // NOLINTEND
 
 public:
@@ -41,17 +41,29 @@ public:
 
     virtual void handleExpiration(::ParticleSystem::ComponentAccessParticleEmitter& emitter) /*override*/;
 
+#if defined(LL_PLAT_C)
+    virtual void handleTimelineEvents(
+        ::ParticleSystem::ComponentAccessParticleEmitter& emitter,
+        ::std::chrono::nanoseconds                        lastAge,
+        ::std::chrono::nanoseconds                        age
+    ) /*override*/;
+#endif
+
+#if defined(LL_PLAT_A)
     virtual void handleTimelineEvents(
         ::ParticleSystem::ComponentAccessParticleEmitter& emitter,
         ::std::chrono::nanoseconds const                  lastAge,
         ::std::chrono::nanoseconds                        age
     ) /*override*/;
+#endif
 
     virtual void handleTravelDistanceEvents(
         ::ParticleSystem::ComponentAccessParticleEmitter& emitter,
         float                                             lastDistance,
         float                                             distance
     ) /*override*/;
+
+    virtual ~EmitterLifetimeEventsComponent() /*override*/ = default;
     // NOLINTEND
 
 public:
@@ -59,6 +71,14 @@ public:
     // NOLINTBEGIN
     MCNAPI static void
     _parseEvent(::ConstDeserializeDataParams const& deserializeDataParams, ::std::vector<::HashedString>& eventList);
+    // NOLINTEND
+
+public:
+    // destructor thunk
+    // NOLINTBEGIN
+#if defined(LL_PLAT_A)
+    MCNAPI void $destructor();
+#endif
     // NOLINTEND
 
 public:
@@ -74,17 +94,35 @@ public:
 
     MCNAPI void $handleExpiration(::ParticleSystem::ComponentAccessParticleEmitter& emitter);
 
+#if defined(LL_PLAT_C)
+    MCNAPI void $handleTimelineEvents(
+        ::ParticleSystem::ComponentAccessParticleEmitter& emitter,
+        ::std::chrono::nanoseconds                        lastAge,
+        ::std::chrono::nanoseconds                        age
+    );
+#endif
+
+#if defined(LL_PLAT_A)
     MCNAPI void $handleTimelineEvents(
         ::ParticleSystem::ComponentAccessParticleEmitter& emitter,
         ::std::chrono::nanoseconds const                  lastAge,
         ::std::chrono::nanoseconds                        age
     );
+#endif
 
     MCNAPI void $handleTravelDistanceEvents(
         ::ParticleSystem::ComponentAccessParticleEmitter& emitter,
         float                                             lastDistance,
         float                                             distance
     );
+    // NOLINTEND
+
+public:
+    // vftables
+    // NOLINTBEGIN
+#if defined(LL_PLAT_A)
+    MCNAPI static void** $vftable();
+#endif
     // NOLINTEND
 };
 

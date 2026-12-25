@@ -25,26 +25,22 @@ class Squid : public ::Mob {
 public:
     // member variables
     // NOLINTBEGIN
-    ::ll::TypedStorage<4, 16, ::mce::Color> mInkColor;
-    ::ll::TypedStorage<4, 4, float>         mSpeed;
-    ::ll::TypedStorage<4, 4, float>         mTentacleSpeed;
-    ::ll::TypedStorage<4, 4, float>         mRotateSpeed;
-    ::ll::TypedStorage<4, 4, float>         mXBodyRot;
-    ::ll::TypedStorage<4, 4, float>         mXBodyRotO;
-    ::ll::TypedStorage<4, 4, float>         mZBodyRot;
-    ::ll::TypedStorage<4, 4, float>         mZBodyRotO;
-    ::ll::TypedStorage<4, 4, float>         mTx;
-    ::ll::TypedStorage<4, 4, float>         mTy;
-    ::ll::TypedStorage<4, 4, float>         mTz;
-    ::ll::TypedStorage<4, 4, float>         mTentacleMovement;
-    ::ll::TypedStorage<4, 4, float>         mOldTentacleMovement;
-    ::ll::TypedStorage<4, 4, float>         mTentacleAngle;
-    ::ll::TypedStorage<4, 4, float>         mOldTentacleAngle;
+    ::mce::Color mInkColor;
+    float        mSpeed;
+    float        mTentacleSpeed;
+    float        mRotateSpeed;
+    float        mXBodyRot;
+    float        mXBodyRotO;
+    float        mZBodyRot;
+    float        mZBodyRotO;
+    float        mTx;
+    float        mTy;
+    float        mTz;
+    float        mTentacleMovement;
+    float        mOldTentacleMovement;
+    float        mTentacleAngle;
+    float        mOldTentacleAngle;
     // NOLINTEND
-
-public:
-    // prevent constructor by default
-    Squid();
 
 public:
     // virtual functions
@@ -61,6 +57,8 @@ public:
     virtual ::SharedTypes::Legacy::LevelSoundEvent _getInkSquirtSoundEvent() const;
 
     virtual void reloadHardcoded(::ActorInitializationMethod method, ::VariantParameterList const& params) /*override*/;
+
+    virtual ~Squid() /*override*/ = default;
     // NOLINTEND
 
 public:
@@ -75,15 +73,37 @@ public:
 
     MCNAPI ::Vec3 _randomInkDir();
 
+#if defined(LL_PLAT_A)
+    MCNAPI float getTentacleAngle() const;
+
+    MCNAPI float getTy();
+
+    MCNAPI float getZBodyRot() const;
+#endif
+
     MCNAPI void postAiStep();
+
+#if defined(LL_PLAT_A)
+    MCNAPI void setTx(float val);
+
+    MCNAPI void setTy(float val);
+
+    MCNAPI void setTz(float val);
+#endif
 
     MCNAPI void spawnInkParticles();
     // NOLINTEND
 
 public:
+    // prevent constructor by default
+    // NOLINTBEGIN
+    Squid();
+    // NOLINTEND
+
+public:
     // constructor thunks
     // NOLINTBEGIN
-    MCNAPI void* $ctor(
+    MCNAPI void* $constructor(
         ::ActorDefinitionGroup*            definitions,
         ::ActorDefinitionIdentifier const& definitionName,
         ::EntityContext&                   entityContext,
@@ -98,7 +118,7 @@ public:
 
     MCNAPI bool $checkSpawnObstruction() const;
 
-    MCNAPI bool $checkSpawnRules(bool fromSpawner);
+    LL_PLATVAL_CA(MCAPI, MCNAPI) bool $checkSpawnRules(bool fromSpawner);
 
     MCNAPI ::ActorHurtResult
     $_hurt(::ActorDamageSource const& source, float damage, ::HurtParameters const& hurtParameters);
@@ -106,8 +126,6 @@ public:
     MCNAPI ::SharedTypes::Legacy::LevelSoundEvent $_getInkSquirtSoundEvent() const;
 
     MCNAPI void $reloadHardcoded(::ActorInitializationMethod method, ::VariantParameterList const& params);
-
-
     // NOLINTEND
 
 public:

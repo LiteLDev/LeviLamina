@@ -59,12 +59,12 @@ public:
 public:
     // member variables
     // NOLINTBEGIN
-    ::ll::TypedStorage<4, 12, ::BlockPos>                                                   mPosition;
-    ::ll::TypedStorage<1, 1, ::BlockActorType const>                                        mType;
-    ::ll::TypedStorage<8, 8, ::std::unique_ptr<::DynamicPropertiesBlockActorComponent>>     mDynamicProperties;
-    ::ll::TypedStorage<8, 8, ::std::unique_ptr<::EntityStorageBlockActorComponent>>         mEntityStorage;
-    ::ll::TypedStorage<8, 8, ::std::unique_ptr<::RandomizableContainerBlockActorComponent>> mRandomizableContainer;
-    ::ll::TypedStorage<8, 8, ::std::unique_ptr<::ContainerBlockActorComponent>>             mContainer;
+    ::BlockPos                                                    mPosition;
+    ::BlockActorType const                                        mType;
+    ::std::unique_ptr<::DynamicPropertiesBlockActorComponent>     mDynamicProperties;
+    ::std::unique_ptr<::EntityStorageBlockActorComponent>         mEntityStorage;
+    ::std::unique_ptr<::RandomizableContainerBlockActorComponent> mRandomizableContainer;
+    ::std::unique_ptr<::ContainerBlockActorComponent>             mContainer;
     // NOLINTEND
 
 public:
@@ -132,13 +132,65 @@ public:
 public:
     // member functions
     // NOLINTBEGIN
-    MCAPI bool onUpdatePacket(::CompoundTag const& data, ::BlockSource& region, ::Player const* fromPlayer);
+#if defined(LL_PLAT_A)
+    MCNAPI BlockActor(::BlockActorType type, ::BlockPos const& pos);
+
+    MCNAPI ::std::unique_ptr<::BlockActorDataPacket> getClientUpdatePacket(::BlockSource& region);
+
+    MCNAPI ::BlockPos const& getPosition() const;
+
+    MCNAPI ::std::unique_ptr<::BlockActorDataPacket> getServerUpdatePacket(::BlockSource& region);
+
+    MCNAPI ::BlockActorType getType() const;
+
+    MCNAPI bool isType(::BlockActorType type) const;
+#endif
+
+    LL_PLATVAL_CA(MCAPI, MCNAPI)
+    bool onUpdatePacket(::CompoundTag const& data, ::BlockSource& region, ::Player const* fromPlayer);
+
+#if defined(LL_PLAT_A)
+    MCNAPI bool playerCanUpdate(::Player const* fromPlayer) const;
+
+    MCNAPI void setPosition(::BlockPos const& newPos);
+#endif
+    // NOLINTEND
+
+public:
+    // special member functions without symbols
+    // NOLINTBEGIN
+    BlockActor(::BlockActor const&) = default;
+
+    BlockActor(::BlockActor&&) = default;
+
+#if !defined(LL_PLAT_A)
+    BlockActor(::BlockActorType type, ::BlockPos const& pos);
+#endif
+
+    ::BlockActor& operator=(::BlockActor const&) = default;
+
+    ::BlockActor& operator=(::BlockActor&&) = default;
+    // NOLINTEND
+
+public:
+    // prevent constructor by default
+    // NOLINTBEGIN
+    BlockActor();
     // NOLINTEND
 
 public:
     // static functions
     // NOLINTBEGIN
-    MCAPI static ::std::shared_ptr<::BlockActor> loadStatic(
+#if defined(LL_PLAT_A)
+    MCNAPI static ::BlockActor* _getBlockActor(::BlockSource& region, ::BlockPos const& pos);
+
+    MCNAPI static ::BlockPos getPosition(::CompoundTag const& tag, ::DataLoadHelper& dataLoadHelper);
+
+    MCNAPI static bool isType(::BlockActor& blockActor, ::BlockActorType type);
+#endif
+
+    LL_PLATVAL_CA(MCAPI, MCNAPI)
+    static ::std::shared_ptr<::BlockActor> loadStatic(
         ::BlockType const&   block,
         ::BlockPos const&    pos,
         ::ILevel&            level,
@@ -154,47 +206,57 @@ public:
     // NOLINTEND
 
 public:
+    // constructor thunks
+    // NOLINTBEGIN
+#if defined(LL_PLAT_A)
+    MCNAPI void* $constructor(::BlockActorType type, ::BlockPos const& pos);
+#endif
+    // NOLINTEND
+
+public:
     // destructor thunk
     // NOLINTBEGIN
-    MCAPI void $dtor();
+    LL_PLATVAL_CA(MCAPI, MCNAPI) void $destructor();
     // NOLINTEND
 
 public:
     // virtual function thunks
     // NOLINTBEGIN
-    MCAPI void $load(::ILevel& level, ::CompoundTag const& tag, ::DataLoadHelper& helper);
+    LL_PLATVAL_CA(MCAPI, MCNAPI) void $load(::ILevel& level, ::CompoundTag const& tag, ::DataLoadHelper& helper);
 
-    MCAPI bool $save(::CompoundTag& tag, ::SaveContext const& saveContext) const;
+    LL_PLATVAL_CA(MCAPI, MCNAPI) bool $save(::CompoundTag& tag, ::SaveContext const& saveContext) const;
 
-    MCAPI bool $saveItemInstanceData(::CompoundTag& tag) const;
+    LL_PLATVAL_CA(MCAPI, MCNAPI) bool $saveItemInstanceData(::CompoundTag& tag) const;
 
-    MCFOLD void $saveBlockData(::CompoundTag& tag, ::BlockSource& region) const;
+    LL_PLATVAL_CA(MCFOLD, MCNAPI) void $saveBlockData(::CompoundTag& tag, ::BlockSource& region) const;
 
-    MCFOLD void $loadBlockData(::CompoundTag const& tag, ::BlockSource& region, ::DataLoadHelper& dataLoadHelper);
+    LL_PLATVAL_CA(MCFOLD, MCNAPI)
+    void $loadBlockData(::CompoundTag const& tag, ::BlockSource& region, ::DataLoadHelper& dataLoadHelper);
 
-    MCFOLD void $onCustomTagLoadDone(::BlockSource& region);
+    LL_PLATVAL_CA(MCFOLD, MCNAPI) void $onCustomTagLoadDone(::BlockSource& region);
 
     MCNAPI void $loadStatic();
 
     MCNAPI void $onPlace(::BlockSource& region);
 
-    MCFOLD void $onMove();
+    LL_PLATVAL_CA(MCFOLD, MCNAPI) void $onMove();
 
     MCNAPI void $onRemoved(::BlockSource& region);
 
-    MCFOLD void $onChunkLoaded(::LevelChunk& lc);
+    LL_PLATVAL_CA(MCFOLD, MCNAPI) void $onChunkLoaded(::LevelChunk& lc);
 
     MCNAPI void $onChunkUnloaded(::LevelChunk& lc);
 
-    MCFOLD void $onSubChunkLoaded(::LevelChunk&, short, bool);
+    LL_PLATVAL_CA(MCFOLD, MCNAPI) void $onSubChunkLoaded(::LevelChunk&, short, bool);
 
-    MCFOLD void $onNeighborChanged(::BlockSource& region, ::BlockPos const& position);
+    LL_PLATVAL_CA(MCFOLD, MCNAPI) void $onNeighborChanged(::BlockSource& region, ::BlockPos const& position);
 
-    MCFOLD void $triggerEvent(int b0, int b1);
+    LL_PLATVAL_CA(MCFOLD, MCNAPI) void $triggerEvent(int b0, int b1);
 
-    MCAPI bool $isTypeOrDerived(::BlockActorType type) const;
+    LL_PLATVAL_CA(MCAPI, MCNAPI) bool $isTypeOrDerived(::BlockActorType type) const;
 
-    MCAPI void $getDebugText(
+    LL_PLATVAL_CA(MCAPI, MCNAPI)
+    void $getDebugText(
         ::std::vector<::std::string>& outputInfo,
         ::BlockPos const&             debugPos,
         ::BlockSource const*          region
@@ -204,7 +266,7 @@ public:
 
     MCNAPI void $_onUpdatePacket(::CompoundTag const& data, ::BlockSource& region);
 
-    MCFOLD bool $_playerCanUpdate(::Player const& player) const;
+    LL_PLATVAL_CA(MCFOLD, MCNAPI) bool $_playerCanUpdate(::Player const& player) const;
 
     MCNAPI ::IVanillaRenderBlockActorComponent const* $_getRenderComponent() const;
 
@@ -217,8 +279,6 @@ public:
     MCNAPI ::IVanillaMainBlockActorComponent const* $_getMainComponent() const;
 
     MCNAPI ::IVanillaMainBlockActorComponent* $_getMainComponent();
-
-
     // NOLINTEND
 
 public:

@@ -11,7 +11,19 @@ struct BlockDifference {
 public:
     // member variables
     // NOLINTBEGIN
-    ::ll::TypedStorage<8, 8, ::Block const*> before;
-    ::ll::TypedStorage<8, 8, ::Block const*> after;
+    ::Block const* before;
+    ::Block const* after;
+    // NOLINTEND
+
+public:
+    // special member functions without symbols
+    // NOLINTBEGIN
+    BlockDifference(::Block const*, ::Block const*);
+    // NOLINTEND
+
+public:
+    // prevent constructor by default
+    // NOLINTBEGIN
+    BlockDifference();
     // NOLINTEND
 };

@@ -12,5 +12,9 @@ public:
     // member functions
     // NOLINTBEGIN
     MCNAPI void onDespawn(::Actor& actor);
+
+#if defined(LL_PLAT_A)
+    MCNAPI void tick(::Actor& actor);
+#endif
     // NOLINTEND
 };

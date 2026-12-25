@@ -18,13 +18,15 @@ struct LightingIdentifierClientBiomeJsonComponent : public ::SharedTypes::v1_21_
 public:
     // member variables
     // NOLINTBEGIN
-    ::ll::TypedStorage<8, 32, ::SharedTypes::Reference<16>> mLightingIdentifier;
+    ::SharedTypes::Reference<(::SharedTypes::AssetType)16> mLightingIdentifier;
     // NOLINTEND
 
 public:
     // virtual functions
     // NOLINTBEGIN
     virtual ::ClientBiomeComponentVersion getType() const /*override*/;
+
+    virtual ~LightingIdentifierClientBiomeJsonComponent() /*override*/ = default;
     // NOLINTEND
 
 public:
@@ -40,11 +42,17 @@ public:
     // NOLINTEND
 
 public:
+    // destructor thunk
+    // NOLINTBEGIN
+#if defined(LL_PLAT_A)
+    MCNAPI void $destructor();
+#endif
+    // NOLINTEND
+
+public:
     // virtual function thunks
     // NOLINTBEGIN
     MCNAPI ::ClientBiomeComponentVersion $getType() const;
-
-
     // NOLINTEND
 
 public:

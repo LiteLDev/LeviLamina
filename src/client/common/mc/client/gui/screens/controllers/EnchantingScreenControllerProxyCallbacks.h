@@ -11,7 +11,19 @@ struct EnchantingScreenControllerProxyCallbacks {
 public:
     // member variables
     // NOLINTBEGIN
-    ::ll::TypedStorage<8, 64, ::std::function<void(int)>>                mPlaceAllToInputSlot;
-    ::ll::TypedStorage<8, 64, ::std::function<::ItemStackBase const&()>> mGetInputItem;
+    ::std::function<void(int)>                mPlaceAllToInputSlot;
+    ::std::function<::ItemStackBase const&()> mGetInputItem;
+    // NOLINTEND
+
+public:
+    // member functions
+    // NOLINTBEGIN
+    MCNAPI ~EnchantingScreenControllerProxyCallbacks();
+    // NOLINTEND
+
+public:
+    // destructor thunk
+    // NOLINTBEGIN
+    MCNAPI void $destructor();
     // NOLINTEND
 };

@@ -4,19 +4,18 @@
 
 namespace renoir {
 
-struct SetVSConstantBuffersCmd {
+#if defined(LL_PLAT_C)
+struct SetVSConstantBuffersCmd
+#else
+struct alignas(8) SetVSConstantBuffersCmd
+#endif
+{
 public:
     // member variables
     // NOLINTBEGIN
-    ::ll::UntypedStorage<4, 4> mUnk96f76e;
-    ::ll::UntypedStorage<4, 4> mUnk4332a5;
+    ::ll::UntypedStorage<4, 4> mUnkbb05cc;
+    ::ll::UntypedStorage<4, 4> mUnk789d0d;
     // NOLINTEND
-
-public:
-    // prevent constructor by default
-    SetVSConstantBuffersCmd& operator=(SetVSConstantBuffersCmd const&);
-    SetVSConstantBuffersCmd(SetVSConstantBuffersCmd const&);
-    SetVSConstantBuffersCmd();
 };
 
 } // namespace renoir

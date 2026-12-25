@@ -17,10 +17,19 @@ public:
     virtual void
     enqueueMessage(::brstd::move_only_function<void()> message, ::ServerInstanceMessenger::MessageAction action) = 0;
 
+#if !defined(LL_PLAT_A)
     virtual void enqueueAndAwaitExecution(
         ::brstd::move_only_function<void(::brstd::move_only_function<void() const>)> message,
         ::ServerInstanceMessenger::MessageAction                                     action
     ) = 0;
+#endif
+
+#if defined(LL_PLAT_A)
+    virtual void enqueueAndAwaitExecution(
+        ::brstd::move_only_function<void(::brstd::move_only_function<void() const>)>,
+        ::ServerInstanceMessenger::MessageAction
+    ) = 0;
+#endif
     // NOLINTEND
 };
 

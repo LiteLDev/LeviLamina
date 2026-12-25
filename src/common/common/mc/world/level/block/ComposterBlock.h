@@ -3,7 +3,6 @@
 #include "mc/_HeaderOutputPredefine.h"
 
 // auto generated inclusion list
-#include "mc/deps/core/utility/optional_ref.h"
 #include "mc/world/level/ShapeType.h"
 #include "mc/world/level/block/BlockSupportType.h"
 #include "mc/world/level/block/BlockType.h"
@@ -21,26 +20,25 @@ class HitResult;
 class IConstBlockSource;
 class ItemStack;
 class ItemStackBase;
+#if defined(LL_PLAT_A)
 class Level;
+#endif
 class Vec3;
 namespace BlockEvents { class BlockPlaceEvent; }
 namespace BlockEvents { class BlockPlayerInteractEvent; }
 namespace BlockEvents { class BlockQueuedTickEvent; }
+template <typename T0> class optional_ref;
 // clang-format on
 
 class ComposterBlock : public ::BlockType {
 public:
     // ComposterBlock inner types define
     enum class FillLevel : int {
-        Min   = 0,
-        Max   = 7,
-        Ready = 8,
-        Count = 9,
+        Min    = 0,
+        Max    = 7,
+        Ready  = 8,
+        _count = 9,
     };
-
-public:
-    // prevent constructor by default
-    ComposterBlock();
 
 public:
     // virtual functions
@@ -87,7 +85,15 @@ public:
 
     virtual int getVariant(::Block const& block) const /*override*/;
 
+#if !defined(LL_PLAT_A)
+    virtual bool breaksFallingBlocks(::Block const& block, ::BaseGameVersion version) const /*override*/;
+#endif
+
+#if defined(LL_PLAT_A)
     virtual bool breaksFallingBlocks(::Block const& block, ::BaseGameVersion const version) const /*override*/;
+#endif
+
+    virtual ~ComposterBlock() /*override*/ = default;
     // NOLINTEND
 
 public:
@@ -95,19 +101,42 @@ public:
     // NOLINTBEGIN
     MCNAPI ComposterBlock(::std::string const& nameId, int id);
 
-    MCNAPI void _emitBoneMeal(::Level&, ::BlockSource& region, ::BlockPos const& pos) const;
-
     MCNAPI void onPlace(::BlockEvents::BlockPlaceEvent& eventData) const;
 
     MCNAPI void tick(::BlockEvents::BlockQueuedTickEvent& eventData) const;
 
     MCNAPI void use(::BlockEvents::BlockPlayerInteractEvent& eventData) const;
+
+#if defined(LL_PLAT_A)
+    MCNAPI void _emitBoneMeal(::Level&, ::BlockSource& region, ::BlockPos const& pos) const;
+#endif
+    // NOLINTEND
+
+public:
+    // prevent constructor by default
+    // NOLINTBEGIN
+    ComposterBlock();
     // NOLINTEND
 
 public:
     // static functions
     // NOLINTBEGIN
-    MCAPI static ::std::unordered_map<uint64, schar> const& _getCompostableItems();
+#if !defined(LL_PLAT_A)
+    MCNAPI static void _emitBoneMeal(::BlockSource& region, ::BlockPos const& pos);
+#endif
+
+    LL_PLATVAL_CA(MCAPI, MCNAPI) static ::std::unordered_map<uint64, schar> const& _getCompostableItems();
+
+#if defined(LL_PLAT_A)
+    MCNAPI static bool addItem(
+        ::Container&      fromContainer,
+        int               slot,
+        ::ItemStack&      item,
+        ::BlockSource&    region,
+        ::Block const&    block,
+        ::BlockPos const& pos
+    );
+#endif
 
     MCNAPI static bool addItems(
         ::Container&      fromContainer,
@@ -119,14 +148,24 @@ public:
         ::BlockPos const& pos
     );
 
-    MCAPI static int
-    addItems(::ItemStack const& item, int amount, ::BlockSource& region, ::Block const& block, ::BlockPos const& pos);
+    LL_PLATVAL_CA(MCAPI, MCNAPI)
+    static int addItems(
+        ::ItemStack const& item,
+        int                amount,
+        ::BlockSource&     region,
+        ::Block const&     block,
+        ::BlockPos const&  pos
+    );
 
     MCNAPI static void empty(::BlockSource& region, ::Block const& composter, ::BlockPos const& pos);
 
     MCNAPI static ::ItemStack extractItem(::BlockSource& region, ::Block const& composter, ::BlockPos const& pos);
 
-    MCAPI static schar getFillChance(::ItemStackBase const& item);
+#if defined(LL_PLAT_A)
+    MCNAPI static ::Block const* getComposterAt(::BlockSource& region, ::BlockPos const& pos);
+#endif
+
+    LL_PLATVAL_CA(MCAPI, MCNAPI) static schar getFillChance(::ItemStackBase const& item);
     // NOLINTEND
 
 public:
@@ -138,7 +177,7 @@ public:
 public:
     // constructor thunks
     // NOLINTBEGIN
-    MCNAPI void* $ctor(::std::string const& nameId, int id);
+    MCNAPI void* $constructor(::std::string const& nameId, int id);
     // NOLINTEND
 
 public:
@@ -186,9 +225,13 @@ public:
 
     MCNAPI int $getVariant(::Block const& block) const;
 
+#if !defined(LL_PLAT_A)
+    MCNAPI bool $breaksFallingBlocks(::Block const& block, ::BaseGameVersion version) const;
+#endif
+
+#if defined(LL_PLAT_A)
     MCNAPI bool $breaksFallingBlocks(::Block const& block, ::BaseGameVersion const version) const;
-
-
+#endif
     // NOLINTEND
 
 public:

@@ -3,40 +3,36 @@
 #include "mc/_HeaderOutputPredefine.h"
 
 // auto generated inclusion list
-#include "mc/deps/core/file/PathBuffer.h"
+#include "mc/deps/core/resource/ContentIdentity.h"
 #include "mc/deps/core/utility/NonOwnerPointer.h"
-#include "mc/platform/Result.h"
+#include "mc/platform/UUID.h"
+#include "mc/resources/DirectoryPackAccessStrategy.h"
 #include "mc/resources/EncryptedFileAccessStrategy.h"
+#include "mc/resources/IPackIOProvider.h"
 #include "mc/resources/PackAccessStrategyType.h"
 
 // auto generated forward declare list
 // clang-format off
-class ContentIdentity;
 class IContentKeyProvider;
-class IPackIOProvider;
 class PackAccessStrategy;
 class ResourceLocation;
-struct EncryptedAssetInfo;
-struct StreamableAssetSource;
+namespace Bedrock { template <typename T0, typename T1> class Result; }
 namespace Bedrock::Resources { class PreloadedPathHandle; }
 namespace Core { class Path; }
 namespace Core { class PathView; }
+namespace Core { template <typename T0> class PathBuffer; }
+struct EncryptedAssetInfo;
+struct StreamableAssetSource;
 // clang-format on
 
 class ZippedEncryptedFilesAccessStrategy : public ::EncryptedFileAccessStrategy {
 public:
     // member variables
     // NOLINTBEGIN
-    ::ll::UntypedStorage<8, 32> mUnk8b98ee;
-    ::ll::UntypedStorage<8, 8>  mUnk75a4be;
-    ::ll::UntypedStorage<8, 72> mUnk2ceea3;
+    ::ll::UntypedStorage<8, LL_PLATVAL_CA(32, 24)>  mUnk3f137c;
+    ::ll::UntypedStorage<8, 8>                      mUnke24159;
+    ::ll::UntypedStorage<8, LL_PLATVAL_CA(72, 184)> LL_PLATVAL_CA(mUnke6fc24, mUnk9f1e55);
     // NOLINTEND
-
-public:
-    // prevent constructor by default
-    ZippedEncryptedFilesAccessStrategy& operator=(ZippedEncryptedFilesAccessStrategy const&);
-    ZippedEncryptedFilesAccessStrategy(ZippedEncryptedFilesAccessStrategy const&);
-    ZippedEncryptedFilesAccessStrategy();
 
 public:
     // virtual functions
@@ -81,6 +77,8 @@ public:
 
     virtual ::std::vector<::Bedrock::Resources::PreloadedPathHandle>
     _preloadSubFolders(::Core::Path const& packRelativePath) const /*override*/;
+
+    virtual ~ZippedEncryptedFilesAccessStrategy() /*override*/ = default;
     // NOLINTEND
 
 public:
@@ -97,6 +95,14 @@ public:
     // NOLINTEND
 
 public:
+    // prevent constructor by default
+    // NOLINTBEGIN
+    ZippedEncryptedFilesAccessStrategy& operator=(ZippedEncryptedFilesAccessStrategy const&);
+    ZippedEncryptedFilesAccessStrategy();
+    ZippedEncryptedFilesAccessStrategy(ZippedEncryptedFilesAccessStrategy const&);
+    // NOLINTEND
+
+public:
     // static functions
     // NOLINTBEGIN
     MCNAPI static bool isValidZippedEncryptedPack(
@@ -110,7 +116,7 @@ public:
 public:
     // constructor thunks
     // NOLINTBEGIN
-    MCNAPI void* $ctor(
+    MCNAPI void* $constructor(
         ::ResourceLocation const&                                         archiveLocation,
         ::ContentIdentity const&                                          contentIdentity,
         ::Bedrock::NotNullNonOwnerPtr<::IContentKeyProvider const> const& keyProvider,
@@ -118,6 +124,14 @@ public:
         ::Core::Path const&                                               subPath,
         ::std::unique_ptr<::PackAccessStrategy>                           zipSubPack
     );
+    // NOLINTEND
+
+public:
+    // destructor thunk
+    // NOLINTBEGIN
+#if defined(LL_PLAT_A)
+    MCNAPI void $destructor();
+#endif
     // NOLINTEND
 
 public:
@@ -161,7 +175,13 @@ public:
 
     MCNAPI ::std::vector<::Bedrock::Resources::PreloadedPathHandle>
     $_preloadSubFolders(::Core::Path const& packRelativePath) const;
+    // NOLINTEND
 
-
+public:
+    // vftables
+    // NOLINTBEGIN
+#if defined(LL_PLAT_A)
+    MCNAPI static void** $vftable();
+#endif
     // NOLINTEND
 };

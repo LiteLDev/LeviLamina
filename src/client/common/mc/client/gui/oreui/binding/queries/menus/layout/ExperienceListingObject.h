@@ -19,13 +19,15 @@ class ExperienceListingObject : public ::OreUI::PropertyObject<::OreUI::Experien
 public:
     // member variables
     // NOLINTBEGIN
-    ::ll::TypedStorage<8, 440, ::OreUI::ImageObject>                            mDisplayImage;
-    ::ll::TypedStorage<8, 8, ::std::unique_ptr<::OreUI::LocalizedStringObject>> mMotd;
+    ::OreUI::ImageObject                              mDisplayImage;
+    ::std::unique_ptr<::OreUI::LocalizedStringObject> mMotd;
     // NOLINTEND
 
 public:
-    // prevent constructor by default
-    ExperienceListingObject();
+    // virtual functions
+    // NOLINTBEGIN
+    virtual ~ExperienceListingObject() /*override*/ = default;
+    // NOLINTEND
 
 public:
     // member functions
@@ -38,13 +40,33 @@ public:
     // NOLINTEND
 
 public:
+    // prevent constructor by default
+    // NOLINTBEGIN
+    ExperienceListingObject();
+    // NOLINTEND
+
+public:
     // constructor thunks
     // NOLINTBEGIN
-    MCNAPI void* $ctor(
+    MCNAPI void* $constructor(
         ::std::string const&                                         name,
         ::OreUI::Detail::IPropertyObject*                            parent,
         ::Bedrock::Services::layout::model::ExperienceListing const& src
     );
+    // NOLINTEND
+
+public:
+    // destructor thunk
+    // NOLINTBEGIN
+    MCNAPI void $destructor();
+    // NOLINTEND
+
+public:
+    // vftables
+    // NOLINTBEGIN
+#if defined(LL_PLAT_A)
+    MCNAPI static void** $vftable();
+#endif
     // NOLINTEND
 };
 

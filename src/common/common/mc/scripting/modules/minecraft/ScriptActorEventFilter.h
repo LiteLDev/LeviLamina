@@ -2,16 +2,14 @@
 
 #include "mc/_HeaderOutputPredefine.h"
 
-// auto generated inclusion list
-#include "mc/deps/script_core/lifetime_registry/scripting/StrongTypedObjectHandle.h"
-
 // auto generated forward declare list
 // clang-format off
-struct ActorUniqueID;
 namespace ScriptModuleMinecraft { class ScriptActor; }
 namespace ScriptModuleMinecraft::EventFilters { struct ScriptActorEventFilterData; }
 namespace Scripting { struct ClassBinding; }
 namespace Scripting { struct InterfaceBinding; }
+namespace Scripting { template <typename T0> class StrongTypedObjectHandle; }
+struct ActorUniqueID;
 // clang-format on
 
 namespace ScriptModuleMinecraft::EventFilters {
@@ -26,18 +24,11 @@ public:
 public:
     // member variables
     // NOLINTBEGIN
-    ::ll::TypedStorage<
-        8,
-        32,
-        ::std::optional<::std::vector<::Scripting::StrongTypedObjectHandle<::ScriptModuleMinecraft::ScriptActor>>>>
-                                                                               mSpecificActors;
-    ::ll::TypedStorage<8, 32, ::std::optional<::std::vector<::std::string>>>   mActorTypes;
-    ::ll::TypedStorage<8, 32, ::std::optional<::std::vector<::ActorUniqueID>>> mProcessedUniqueIds;
+    ::std::optional<::std::vector<::Scripting::StrongTypedObjectHandle<::ScriptModuleMinecraft::ScriptActor>>>
+                                                    mSpecificActors;
+    ::std::optional<::std::vector<::std::string>>   mActorTypes;
+    ::std::optional<::std::vector<::ActorUniqueID>> mProcessedUniqueIds;
     // NOLINTEND
-
-public:
-    // prevent constructor by default
-    ScriptActorEventFilter();
 
 public:
     // virtual functions
@@ -52,10 +43,24 @@ public:
     // NOLINTBEGIN
     MCNAPI ScriptActorEventFilter(::ScriptModuleMinecraft::EventFilters::ScriptActorEventFilter const&);
 
+#if defined(LL_PLAT_A)
+    MCNAPI bool isInvalidated(::ActorUniqueID const& actorId);
+#endif
+
+#if !defined(LL_PLAT_A)
     MCNAPI ::ScriptModuleMinecraft::EventFilters::ScriptActorEventFilter&
     operator=(::ScriptModuleMinecraft::EventFilters::ScriptActorEventFilter const&);
+#endif
 
     MCNAPI void process();
+    // NOLINTEND
+
+public:
+    // prevent constructor by default
+    // NOLINTBEGIN
+#if defined(LL_PLAT_A)
+    ScriptActorEventFilter& operator=(ScriptActorEventFilter const&);
+#endif
     // NOLINTEND
 
 public:
@@ -69,21 +74,19 @@ public:
 public:
     // constructor thunks
     // NOLINTBEGIN
-    MCNAPI void* $ctor(::ScriptModuleMinecraft::EventFilters::ScriptActorEventFilter const&);
+    MCNAPI void* $constructor(::ScriptModuleMinecraft::EventFilters::ScriptActorEventFilter const&);
     // NOLINTEND
 
 public:
     // destructor thunk
     // NOLINTBEGIN
-    MCNAPI void $dtor();
+    MCNAPI void $destructor();
     // NOLINTEND
 
 public:
     // virtual function thunks
     // NOLINTBEGIN
     MCNAPI bool $shouldAllow(::ScriptModuleMinecraft::EventFilters::ScriptActorEventFilterData const& filterData);
-
-
     // NOLINTEND
 
 public:

@@ -16,14 +16,8 @@ class LootItemBiomeHasTagCondition : public ::LootItemCondition {
 public:
     // member variables
     // NOLINTBEGIN
-    ::ll::UntypedStorage<8, 48> mUnk9edbd8;
+    ::ll::UntypedStorage<8, LL_PLATVAL_CA(48, 40)> mUnkd18536;
     // NOLINTEND
-
-public:
-    // prevent constructor by default
-    LootItemBiomeHasTagCondition& operator=(LootItemBiomeHasTagCondition const&);
-    LootItemBiomeHasTagCondition(LootItemBiomeHasTagCondition const&);
-    LootItemBiomeHasTagCondition();
 
 public:
     // virtual functions
@@ -31,6 +25,22 @@ public:
     virtual ::LootItemCondition::ConditionType getConditionType() const /*override*/;
 
     virtual bool _applies(::Random&, ::LootTableContext& context) /*override*/;
+
+    virtual ~LootItemBiomeHasTagCondition() /*override*/ = default;
+    // NOLINTEND
+
+public:
+    // special member functions without symbols
+    // NOLINTBEGIN
+    explicit LootItemBiomeHasTagCondition(::std::string);
+    // NOLINTEND
+
+public:
+    // prevent constructor by default
+    // NOLINTBEGIN
+    LootItemBiomeHasTagCondition& operator=(LootItemBiomeHasTagCondition const&);
+    LootItemBiomeHasTagCondition();
+    LootItemBiomeHasTagCondition(LootItemBiomeHasTagCondition const&);
     // NOLINTEND
 
 public:
@@ -40,12 +50,26 @@ public:
     // NOLINTEND
 
 public:
+    // destructor thunk
+    // NOLINTBEGIN
+#if defined(LL_PLAT_A)
+    MCNAPI void $destructor();
+#endif
+    // NOLINTEND
+
+public:
     // virtual function thunks
     // NOLINTBEGIN
     MCNAPI ::LootItemCondition::ConditionType $getConditionType() const;
 
     MCNAPI bool $_applies(::Random&, ::LootTableContext& context);
+    // NOLINTEND
 
-
+public:
+    // vftables
+    // NOLINTBEGIN
+#if defined(LL_PLAT_A)
+    MCNAPI static void** $vftable();
+#endif
     // NOLINTEND
 };

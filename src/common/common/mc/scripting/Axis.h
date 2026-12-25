@@ -4,7 +4,7 @@
 
 namespace Scripting {
 
-enum class Axis : int {
+enum class Axis : LL_PLATVAL_CA(int, uint){
     NoAxis = 0,
     X      = 1,
     Y      = 2,

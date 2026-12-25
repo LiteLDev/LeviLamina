@@ -18,19 +18,27 @@ class BehaviorDefinition {
 public:
     // member variables
     // NOLINTBEGIN
-    ::ll::TypedStorage<8, 32, ::std::string>               mName;
-    ::ll::TypedStorage<8, 16, ::BehaviorTreeDefinitionPtr> mTreeDefinition;
+    ::std::string               mName;
+    ::BehaviorTreeDefinitionPtr mTreeDefinition;
     // NOLINTEND
 
 public:
     // virtual functions
     // NOLINTBEGIN
-    virtual ~BehaviorDefinition() = default;
+    virtual ~BehaviorDefinition();
 
     virtual void load(::Json::Value value, ::BehaviorFactory const& factory);
 
     virtual ::std::unique_ptr<::BehaviorNode>
     createNode(::Actor& owner, ::BehaviorFactory const& factory, ::BehaviorNode* parent, ::BehaviorData* data) const;
+    // NOLINTEND
+
+public:
+    // destructor thunk
+    // NOLINTBEGIN
+#if defined(LL_PLAT_A)
+    MCNAPI void $destructor();
+#endif
     // NOLINTEND
 
 public:
@@ -40,13 +48,13 @@ public:
 
     MCNAPI ::std::unique_ptr<::BehaviorNode>
     $createNode(::Actor& owner, ::BehaviorFactory const& factory, ::BehaviorNode* parent, ::BehaviorData* data) const;
-
-
     // NOLINTEND
 
 public:
     // vftables
     // NOLINTBEGIN
+#if !defined(LL_PLAT_S)
     MCNAPI static void** $vftable();
+#endif
     // NOLINTEND
 };

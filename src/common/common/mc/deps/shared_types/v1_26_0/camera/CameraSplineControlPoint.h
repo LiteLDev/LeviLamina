@@ -11,7 +11,7 @@ struct CameraSplineControlPoint {
 public:
     // member variables
     // NOLINTBEGIN
-    ::ll::TypedStorage<4, 12, ::Vec3> mPosition;
+    ::Vec3 mPosition;
     // NOLINTEND
 };
 

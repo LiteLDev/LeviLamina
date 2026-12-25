@@ -6,6 +6,12 @@
 #include "mc/deps/core/string/HashedString.h"
 #include "mc/util/molang/ExpressionNode.h"
 
+// auto generated forward declare list
+// clang-format off
+namespace SharedTypes::v1_20_80 { struct ParticleVisualEffectEvent; }
+struct ConstDeserializeDataParams;
+// clang-format on
+
 namespace ParticleSystem {
 
 class ParticleVisualEffectEvent {
@@ -22,9 +28,31 @@ public:
 public:
     // member variables
     // NOLINTBEGIN
-    ::ll::TypedStorage<4, 4, ::ParticleSystem::ParticleVisualEffectEvent::ParticleEffectType> mParticleEffectType;
-    ::ll::TypedStorage<8, 48, ::HashedString>                                                 mEffect;
-    ::ll::TypedStorage<8, 16, ::ExpressionNode>                                               mEffectExpression;
+    ::ParticleSystem::ParticleVisualEffectEvent::ParticleEffectType mParticleEffectType;
+    ::HashedString                                                  mEffect;
+    ::ExpressionNode                                                mEffectExpression;
+    // NOLINTEND
+
+public:
+    // member functions
+    // NOLINTBEGIN
+    MCNAPI ~ParticleVisualEffectEvent();
+    // NOLINTEND
+
+public:
+    // special member functions without symbols
+    // NOLINTBEGIN
+    ParticleVisualEffectEvent() = default;
+
+    explicit ParticleVisualEffectEvent(::ConstDeserializeDataParams const&);
+
+    explicit ParticleVisualEffectEvent(::SharedTypes::v1_20_80::ParticleVisualEffectEvent const&);
+    // NOLINTEND
+
+public:
+    // destructor thunk
+    // NOLINTBEGIN
+    MCNAPI void $destructor();
     // NOLINTEND
 };
 

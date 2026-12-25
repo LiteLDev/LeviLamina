@@ -15,28 +15,48 @@ class SpeleothemFeature : public ::IFeature {
 public:
     // member variables
     // NOLINTBEGIN
-    ::ll::TypedStorage<8, 8, ::HashedString const&>                                                mBaseBlock;
-    ::ll::TypedStorage<8, 8, ::HashedString const&>                                                mSpeleothemBlock;
-    ::ll::TypedStorage<8, 8, ::std::vector<::std::reference_wrapper<::HashedString const>> const&> mReplaceableBlocks;
+    ::HashedString const&                                                mBaseBlock;
+    ::HashedString const&                                                mSpeleothemBlock;
+    ::std::vector<::std::reference_wrapper<::HashedString const>> const& mReplaceableBlocks;
     // NOLINTEND
-
-public:
-    // prevent constructor by default
-    SpeleothemFeature& operator=(SpeleothemFeature const&);
-    SpeleothemFeature(SpeleothemFeature const&);
-    SpeleothemFeature();
 
 public:
     // virtual functions
     // NOLINTBEGIN
     virtual ::std::optional<::BlockPos> place(::IFeature::PlacementContext const& context) const /*override*/;
+
+    virtual ~SpeleothemFeature() /*override*/ = default;
+    // NOLINTEND
+
+public:
+    // special member functions without symbols
+    // NOLINTBEGIN
+    SpeleothemFeature(
+        ::HashedString const&,
+        ::HashedString const&,
+        ::std::vector<::std::reference_wrapper<::HashedString const>> const&
+    );
+    // NOLINTEND
+
+public:
+    // prevent constructor by default
+    // NOLINTBEGIN
+    SpeleothemFeature& operator=(SpeleothemFeature const&);
+    SpeleothemFeature();
+    SpeleothemFeature(SpeleothemFeature const&);
     // NOLINTEND
 
 public:
     // virtual function thunks
     // NOLINTBEGIN
     MCNAPI ::std::optional<::BlockPos> $place(::IFeature::PlacementContext const& context) const;
+    // NOLINTEND
 
-
+public:
+    // vftables
+    // NOLINTBEGIN
+#if defined(LL_PLAT_A)
+    MCNAPI static void** $vftable();
+#endif
     // NOLINTEND
 };

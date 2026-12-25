@@ -9,50 +9,77 @@
 
 // auto generated forward declare list
 // clang-format off
+#if !defined(LL_PLAT_A)
 class BlockPalette;
+#endif
 // clang-format on
 
 class InventoryAction {
 public:
     // member variables
     // NOLINTBEGIN
-    ::ll::TypedStorage<4, 12, ::InventorySource>            mSource;
-    ::ll::TypedStorage<4, 4, uint>                          mSlot;
-    ::ll::TypedStorage<8, 96, ::NetworkItemStackDescriptor> mFromItemDescriptor;
-    ::ll::TypedStorage<8, 96, ::NetworkItemStackDescriptor> mToItemDescriptor;
-    ::ll::TypedStorage<8, 152, ::ItemStack>                 mFromItem;
-    ::ll::TypedStorage<8, 152, ::ItemStack>                 mToItem;
+    ::InventorySource            mSource;
+    uint                         mSlot;
+    ::NetworkItemStackDescriptor mFromItemDescriptor;
+    ::NetworkItemStackDescriptor mToItemDescriptor;
+    ::ItemStack                  mFromItem;
+    ::ItemStack                  mToItem;
     // NOLINTEND
-
-public:
-    // prevent constructor by default
-    InventoryAction(InventoryAction const&);
 
 public:
     // member functions
     // NOLINTBEGIN
     MCNAPI InventoryAction();
 
-    MCAPI InventoryAction(::InventorySource source, uint slot, ::ItemStack const& fromItem, ::ItemStack const& toItem);
+    LL_PLATVAL_CA(MCAPI, MCNAPI) InventoryAction(::InventorySource source, uint slot, ::ItemStack const& fromItem, ::ItemStack const& toItem);
 
+    LL_PLATVAL_CA(MCAPI, MCNAPI) ~InventoryAction();
+
+#if !defined(LL_PLAT_A)
     MCNAPI ::InventoryAction& operator=(::InventoryAction const&);
 
     MCNAPI void postLoadItems(::BlockPalette& blockPalette, bool isClientSide);
+#endif
 
-    MCAPI ~InventoryAction();
+#if defined(LL_PLAT_A)
+    MCNAPI InventoryAction(::InventoryAction const&);
+#endif
+    // NOLINTEND
+
+public:
+    // special member functions without symbols
+    // NOLINTBEGIN
+    InventoryAction(::InventorySource, uint, ::NetworkItemStackDescriptor const&, ::NetworkItemStackDescriptor const&);
+    // NOLINTEND
+
+public:
+    // prevent constructor by default
+    // NOLINTBEGIN
+#if !defined(LL_PLAT_A)
+    InventoryAction(InventoryAction const&);
+#endif
+
+#if defined(LL_PLAT_A)
+    InventoryAction& operator=(InventoryAction const&);
+#endif
     // NOLINTEND
 
 public:
     // constructor thunks
     // NOLINTBEGIN
-    MCNAPI void* $ctor();
+    MCNAPI void* $constructor();
 
-    MCAPI void* $ctor(::InventorySource source, uint slot, ::ItemStack const& fromItem, ::ItemStack const& toItem);
+    LL_PLATVAL_CA(MCAPI, MCNAPI)
+    void* $constructor(::InventorySource source, uint slot, ::ItemStack const& fromItem, ::ItemStack const& toItem);
+
+#if defined(LL_PLAT_A)
+    MCNAPI void* $constructor(::InventoryAction const&);
+#endif
     // NOLINTEND
 
 public:
     // destructor thunk
     // NOLINTBEGIN
-    MCAPI void $dtor();
+    LL_PLATVAL_CA(MCAPI, MCNAPI) void $destructor();
     // NOLINTEND
 };

@@ -14,14 +14,36 @@ class AuthLoadingMessages {
 public:
     // member variables
     // NOLINTBEGIN
-    ::ll::TypedStorage<8, 24, ::Bedrock::NotNullNonOwnerPtr<::Progress::ProgressTips>> mProgressTips;
-    ::ll::TypedStorage<8, 32, ::std::string>                                           mCurrentMessage;
-    ::ll::TypedStorage<8, 8, int64>                                                    mUpdateTime;
+    ::Bedrock::NotNullNonOwnerPtr<::Progress::ProgressTips> mProgressTips;
+    ::std::string                                           mCurrentMessage;
+    int64                                                   mUpdateTime;
     // NOLINTEND
 
 public:
     // member functions
     // NOLINTBEGIN
+    MCNAPI ~AuthLoadingMessages();
+
+#if defined(LL_PLAT_C)
     MCNAPI void update();
+#endif
+    // NOLINTEND
+
+public:
+    // special member functions without symbols
+    // NOLINTBEGIN
+    explicit AuthLoadingMessages(::Bedrock::NotNullNonOwnerPtr<::Progress::ProgressTips>);
+    // NOLINTEND
+
+public:
+    // prevent constructor by default
+    // NOLINTBEGIN
+    AuthLoadingMessages();
+    // NOLINTEND
+
+public:
+    // destructor thunk
+    // NOLINTBEGIN
+    MCNAPI void $destructor();
     // NOLINTEND
 };

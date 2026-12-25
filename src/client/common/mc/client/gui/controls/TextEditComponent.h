@@ -16,6 +16,9 @@ class RectangleArea;
 class ScreenInputContext;
 class UIAnimationController;
 class UIControl;
+#if defined(LL_PLAT_A)
+class UIPropertyBag;
+#endif
 class VisualTree;
 struct ScreenEvent;
 // clang-format on
@@ -24,33 +27,29 @@ class TextEditComponent : public ::UIComponent {
 public:
     // member variables
     // NOLINTBEGIN
-    ::ll::TypedStorage<4, 4, uint>                          mMaxLength;
-    ::ll::TypedStorage<1, 1, bool>                          mConstrainToRect;
-    ::ll::TypedStorage<1, 1, bool>                          mEnabledNewline;
-    ::ll::TypedStorage<4, 4, ::TextType>                    mTextType;
-    ::ll::TypedStorage<8, 80, ::FontHandle>                 mFontHandle;
-    ::ll::TypedStorage<4, 16, ::mce::Color>                 mPlaceHolderHoverColor;
-    ::ll::TypedStorage<4, 16, ::mce::Color>                 mPlaceHolderDefaultColor;
-    ::ll::TypedStorage<1, 1, bool>                          mHover;
-    ::ll::TypedStorage<8, 16, ::std::weak_ptr<::UIControl>> mVirtualKeyboardBufferControl;
-    ::ll::TypedStorage<8, 16, ::std::weak_ptr<::UIControl>> mLabelControl;
-    ::ll::TypedStorage<8, 16, ::std::weak_ptr<::UIControl>> mPlaceHolderControl;
-    ::ll::TypedStorage<8, 32, ::std::string>                mGridCollectionName;
-    ::ll::TypedStorage<4, 4, uint>                          mTextEditComponentId;
-    ::ll::TypedStorage<1, 1, bool>                          mCanBeDeselected;
-    ::ll::TypedStorage<1, 1, bool>                          mSelected;
-    ::ll::TypedStorage<1, 1, bool>                          mFocused;
-    ::ll::TypedStorage<1, 1, bool>                          mAlwaysListening;
+    uint                         mMaxLength;
+    bool                         mConstrainToRect;
+    bool                         mEnabledNewline;
+    ::TextType                   mTextType;
+    ::FontHandle                 mFontHandle;
+    ::mce::Color                 mPlaceHolderHoverColor;
+    ::mce::Color                 mPlaceHolderDefaultColor;
+    bool                         mHover;
+    ::std::weak_ptr<::UIControl> mVirtualKeyboardBufferControl;
+    ::std::weak_ptr<::UIControl> mLabelControl;
+    ::std::weak_ptr<::UIControl> mPlaceHolderControl;
+    ::std::string                mGridCollectionName;
+    uint                         mTextEditComponentId;
+    bool                         mCanBeDeselected;
+    bool                         mSelected;
+    bool                         mFocused;
+    bool                         mAlwaysListening;
     // NOLINTEND
-
-public:
-    // prevent constructor by default
-    TextEditComponent();
 
 public:
     // virtual functions
     // NOLINTBEGIN
-    virtual ~TextEditComponent() /*override*/ = default;
+    virtual ~TextEditComponent() /*override*/;
 
     virtual ::std::unique_ptr<::UIComponent> clone(::UIControl& cloneOwner) const /*override*/;
 
@@ -75,13 +74,33 @@ public:
     // NOLINTBEGIN
     MCNAPI explicit TextEditComponent(::UIControl& owner);
 
+#if defined(LL_PLAT_C)
     MCNAPI void _hidePlaceHolderControl();
 
     MCNAPI void _showPlaceHolderControl();
+#endif
 
-    MCNAPI bool _textFitsInControl(::std::string const& text) const;
+    LL_PLATVAL_SC(MCNAPI, MCAPI) bool _textFitsInControl(::std::string const& text) const;
+
+#if defined(LL_PLAT_A)
+    MCNAPI bool canBeDeselected() const;
+#endif
 
     MCNAPI void deselectControl();
+
+#if defined(LL_PLAT_A)
+    MCNAPI bool getAlwaysListening() const;
+
+    MCNAPI int getCollectionIndex() const;
+
+    MCNAPI bool getEnabledNewline() const;
+
+    MCNAPI ::FontHandle getFontHandle() const;
+
+    MCNAPI ::UIPropertyBag* getLabelPropertyBag() const;
+
+    MCNAPI int getMaxLength() const;
+#endif
 
     MCNAPI ::RectangleArea getMinTextArea() const;
 
@@ -89,25 +108,55 @@ public:
 
     MCNAPI ::RectangleArea getTextArea() const;
 
-    MCAPI void handleFocusSet(bool focused);
+#if defined(LL_PLAT_A)
+    MCNAPI uint getTextEditComponentId() const;
+
+    MCNAPI void handleFocusGained();
+
+    MCNAPI void handleFocusLost();
+#endif
+
+    LL_PLATVAL_SC(MCNAPI, MCAPI) void handleFocusSet(bool focused);
 
     MCNAPI ::TextCharEventResult handleTextCharEvent(::VisualTree& visualTree, ::std::string const& inputUtf8);
+
+#if defined(LL_PLAT_A)
+    MCNAPI bool isNumbersOnly() const;
+#endif
 
     MCNAPI void registerPropertyChangedNotifications();
 
     MCNAPI void selectControl();
 
+#if defined(LL_PLAT_A)
+    MCNAPI void setCanBeDeselected(bool deselected);
+#endif
+
     MCNAPI void setText(::std::string const& text);
 
-    MCAPI bool trySetText(::std::string text);
+    LL_PLATVAL_SC(MCNAPI, MCAPI) bool trySetText(::std::string text);
 
     MCNAPI void updateCaretBlink(float dt);
     // NOLINTEND
 
 public:
+    // prevent constructor by default
+    // NOLINTBEGIN
+    TextEditComponent();
+    // NOLINTEND
+
+public:
     // constructor thunks
     // NOLINTBEGIN
-    MCNAPI void* $ctor(::UIControl& owner);
+    MCNAPI void* $constructor(::UIControl& owner);
+    // NOLINTEND
+
+public:
+    // destructor thunk
+    // NOLINTBEGIN
+#if defined(LL_PLAT_A)
+    MCNAPI void $destructor();
+#endif
     // NOLINTEND
 
 public:
@@ -129,5 +178,13 @@ public:
     MCNAPI void $onVisibilityChanged(bool visible);
 
     MCNAPI ::std::string const& $getTextToSpeechComponentValue() const;
+    // NOLINTEND
+
+public:
+    // vftables
+    // NOLINTBEGIN
+#if defined(LL_PLAT_A)
+    MCNAPI static void** $vftable();
+#endif
     // NOLINTEND
 };

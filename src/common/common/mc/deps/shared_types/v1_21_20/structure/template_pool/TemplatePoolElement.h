@@ -13,15 +13,12 @@ struct TemplatePoolElement {
 public:
     // member variables
     // NOLINTBEGIN
-    ::ll::TypedStorage<
-        8,
-        80,
-        ::std::variant<
-            ::SharedTypes::v1_21_20::JigsawStructureTemplatePool::EmptyPoolElement,
-            ::SharedTypes::v1_21_20::JigsawStructureTemplatePool::SinglePoolElement,
-            ::SharedTypes::v1_21_20::JigsawStructureTemplatePool::FeaturePoolElement>>
-                                    mElement;
-    ::ll::TypedStorage<1, 1, uchar> mWeight;
+    ::std::variant<
+        ::SharedTypes::v1_21_20::JigsawStructureTemplatePool::EmptyPoolElement,
+        ::SharedTypes::v1_21_20::JigsawStructureTemplatePool::SinglePoolElement,
+        ::SharedTypes::v1_21_20::JigsawStructureTemplatePool::FeaturePoolElement>
+          mElement;
+    uchar mWeight;
     // NOLINTEND
 };
 

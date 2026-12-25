@@ -19,19 +19,15 @@ class CommandBlockManager : public ::MinecartCommandBlockManager {
 public:
     // member variables
     // NOLINTBEGIN
-    ::ll::TypedStorage<2, 2, ::CommandBlockMode> mCBMode;
-    ::ll::TypedStorage<1, 1, bool>               mIsConditionalMode;
-    ::ll::TypedStorage<1, 1, bool>               mIsRedstoneMode;
+    ::CommandBlockMode mCBMode;
+    bool               mIsConditionalMode;
+    bool               mIsRedstoneMode;
     // NOLINTEND
-
-public:
-    // prevent constructor by default
-    CommandBlockManager();
 
 public:
     // virtual functions
     // NOLINTBEGIN
-    virtual ~CommandBlockManager() /*override*/ = default;
+    virtual ~CommandBlockManager() /*override*/;
 
     virtual void init() /*override*/;
 
@@ -71,9 +67,23 @@ public:
     // NOLINTEND
 
 public:
+    // prevent constructor by default
+    // NOLINTBEGIN
+    CommandBlockManager();
+    // NOLINTEND
+
+public:
     // constructor thunks
     // NOLINTBEGIN
-    MCNAPI void* $ctor(::Player& player, ::BlockPos pos, ::ActorUniqueID entityUniqueID);
+    MCNAPI void* $constructor(::Player& player, ::BlockPos pos, ::ActorUniqueID entityUniqueID);
+    // NOLINTEND
+
+public:
+    // destructor thunk
+    // NOLINTBEGIN
+#if defined(LL_PLAT_A)
+    MCNAPI void $destructor();
+#endif
     // NOLINTEND
 
 public:
@@ -106,5 +116,13 @@ public:
     MCNAPI ::std::unique_ptr<::CommandOrigin> $getCommandOrigin() const;
 
     MCNAPI bool $isMinecartCommandBlock() const;
+    // NOLINTEND
+
+public:
+    // vftables
+    // NOLINTBEGIN
+#if defined(LL_PLAT_A)
+    MCNAPI static void** $vftable();
+#endif
     // NOLINTEND
 };

@@ -15,7 +15,7 @@ class CompoundTag;
 class BlockStateCommandParam {
 public:
     // BlockStateCommandParam inner types define
-    enum class Type : int {
+    enum class Type : LL_PLATVAL_CA(int, uint){
         Integer = 0,
         Float   = 1,
         Bool    = 2,
@@ -39,13 +39,54 @@ public:
 public:
     // member functions
     // NOLINTBEGIN
+#if !defined(LL_PLAT_A)
+    MCNAPI BlockStateCommandParam(::BlockStateCommandParam const&);
+#endif
+
+    LL_PLATVAL_CA(MCNAPI, MCAPI) ~BlockStateCommandParam();
+
     MCNAPI bool _createCompoundTag(::CompoundTag& tag, ::CommandOutput& output) const;
 
     MCNAPI ::BlockState const* getBlockState(::Block const& block) const;
     // NOLINTEND
+
+public:
+    // special member functions without symbols
+    // NOLINTBEGIN
+    BlockStateCommandParam(::std::string, ::std::string, ::BlockStateCommandParam::Type);
+    // NOLINTEND
+
+public:
+    // prevent constructor by default
+    // NOLINTBEGIN
+#if !defined(LL_PLAT_A)
+    BlockStateCommandParam& operator=(BlockStateCommandParam const&);
+    BlockStateCommandParam();
+#endif
+
+#if defined(LL_PLAT_A)
+    BlockStateCommandParam();
+#endif
+    // NOLINTEND
+
+public:
+    // constructor thunks
+    // NOLINTBEGIN
+#if !defined(LL_PLAT_A)
+    MCNAPI void* $constructor(::BlockStateCommandParam const&);
+#endif
+    // NOLINTEND
+
+public:
+    // destructor thunk
+    // NOLINTBEGIN
+    LL_PLATVAL_CA(MCNAPI, MCAPI) void $destructor();
+    // NOLINTEND
 };
+#if !defined(LL_PLAT_A)
 
 // clang-format off
 template <>
-MCAPI ::ll::type_id_ref Bedrock::typeid_storage_impl<class CommandRegistry, ::std::vector<::BlockStateCommandParam, ::std::allocator<::BlockStateCommandParam> >>();
+MCAPI ::ll::type_id_ref Bedrock::typeid_storage_impl<class CommandRegistry, ::std::vector<::BlockStateCommandParam>>();
 // clang-format on
+#endif

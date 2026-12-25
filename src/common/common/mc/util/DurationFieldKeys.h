@@ -6,21 +6,15 @@ struct DurationFieldKeys {
 public:
     // member variables
     // NOLINTBEGIN
-    ::ll::UntypedStorage<8, 32> mUnkf68457;
-    ::ll::UntypedStorage<8, 32> mUnkbcb79a;
-    ::ll::UntypedStorage<8, 32> mUnkd5cc90;
-    ::ll::UntypedStorage<8, 32> mUnk25b82e;
-    ::ll::UntypedStorage<8, 32> mUnk507db7;
-    ::ll::UntypedStorage<8, 32> mUnk62919f;
-    ::ll::UntypedStorage<8, 32> mUnk39e877;
-    ::ll::UntypedStorage<8, 32> mUnk7c5a2d;
+    ::ll::UntypedStorage<8, LL_PLATVAL_CA(32, 24)> mUnk972030;
+    ::ll::UntypedStorage<8, LL_PLATVAL_CA(32, 24)> mUnk9b7e88;
+    ::ll::UntypedStorage<8, LL_PLATVAL_CA(32, 24)> mUnk1530d0;
+    ::ll::UntypedStorage<8, LL_PLATVAL_CA(32, 24)> mUnk3512c1;
+    ::ll::UntypedStorage<8, LL_PLATVAL_CA(32, 24)> mUnka99004;
+    ::ll::UntypedStorage<8, LL_PLATVAL_CA(32, 24)> mUnk64166a;
+    ::ll::UntypedStorage<8, LL_PLATVAL_CA(32, 24)> mUnk3323c8;
+    ::ll::UntypedStorage<8, LL_PLATVAL_CA(32, 24)> mUnk2ea7ae;
     // NOLINTEND
-
-public:
-    // prevent constructor by default
-    DurationFieldKeys& operator=(DurationFieldKeys const&);
-    DurationFieldKeys(DurationFieldKeys const&);
-    DurationFieldKeys();
 
 public:
     // member functions
@@ -37,14 +31,35 @@ public:
         ::std::string minute,
         ::std::string second
     );
+
+    MCNAPI ~DurationFieldKeys();
+
+#if defined(LL_PLAT_C)
+    MCNAPI ::DurationFieldKeys& operator=(::DurationFieldKeys const&);
+#endif
+    // NOLINTEND
+
+public:
+    // prevent constructor by default
+    // NOLINTBEGIN
+#if !defined(LL_PLAT_C)
+    DurationFieldKeys& operator=(DurationFieldKeys const&);
+    DurationFieldKeys();
+    DurationFieldKeys(DurationFieldKeys const&);
+#endif
+
+#if defined(LL_PLAT_C)
+    DurationFieldKeys();
+    DurationFieldKeys(DurationFieldKeys const&);
+#endif
     // NOLINTEND
 
 public:
     // constructor thunks
     // NOLINTBEGIN
-    MCNAPI void* $ctor(::std::string days, ::std::string hours, ::std::string minutes, ::std::string seconds);
+    MCNAPI void* $constructor(::std::string days, ::std::string hours, ::std::string minutes, ::std::string seconds);
 
-    MCNAPI void* $ctor(
+    MCNAPI void* $constructor(
         ::std::string days,
         ::std::string hours,
         ::std::string minutes,
@@ -54,5 +69,11 @@ public:
         ::std::string minute,
         ::std::string second
     );
+    // NOLINTEND
+
+public:
+    // destructor thunk
+    // NOLINTBEGIN
+    MCNAPI void $destructor();
     // NOLINTEND
 };

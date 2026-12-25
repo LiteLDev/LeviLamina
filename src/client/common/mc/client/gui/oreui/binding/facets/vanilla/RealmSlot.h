@@ -8,12 +8,44 @@ struct RealmSlot {
 public:
     // member variables
     // NOLINTBEGIN
-    ::ll::TypedStorage<4, 4, int>            id;
-    ::ll::TypedStorage<8, 32, ::std::string> worldName;
-    ::ll::TypedStorage<8, 32, ::std::string> slotImage;
-    ::ll::TypedStorage<1, 1, bool>           empty;
-    ::ll::TypedStorage<4, 4, int>            gameMode;
-    ::ll::TypedStorage<1, 1, bool>           hardcore;
+    int           id;
+    ::std::string worldName;
+    ::std::string slotImage;
+    bool          empty;
+    int           gameMode;
+    bool          hardcore;
+    // NOLINTEND
+
+public:
+    // member functions
+    // NOLINTBEGIN
+#if defined(LL_PLAT_C)
+    MCNAPI RealmSlot(::OreUI::RealmSlot const&);
+#endif
+
+    MCNAPI ~RealmSlot();
+    // NOLINTEND
+
+public:
+    // prevent constructor by default
+    // NOLINTBEGIN
+#if defined(LL_PLAT_C)
+    RealmSlot& operator=(RealmSlot const&);
+#endif
+    // NOLINTEND
+
+public:
+    // constructor thunks
+    // NOLINTBEGIN
+#if defined(LL_PLAT_C)
+    MCNAPI void* $constructor(::OreUI::RealmSlot const&);
+#endif
+    // NOLINTEND
+
+public:
+    // destructor thunk
+    // NOLINTBEGIN
+    MCNAPI void $destructor();
     // NOLINTEND
 };
 

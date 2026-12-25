@@ -5,6 +5,10 @@
 // auto generated inclusion list
 #include "mc/deps/core/utility/NonOwnerPointer.h"
 #include "mc/server/commands/Command.h"
+#if !defined(LL_PLAT_A)
+#include "mc/server/commands/CommandFlag.h"
+#include "mc/server/commands/CommandPermissionLevel.h"
+#endif
 #include "mc/server/commands/standard/ClockTimeMarkerNameCommandParam.h"
 
 // auto generated forward declare list
@@ -12,6 +16,7 @@
 class CommandOrigin;
 class CommandOutput;
 class CommandRegistry;
+class Level;
 class WorldClock;
 class WorldClockRegistry;
 // clang-format on
@@ -59,25 +64,65 @@ public:
     public:
         // member variables
         // NOLINTBEGIN
-        ::ll::TypedStorage<8, 24, ::Bedrock::NotNullNonOwnerPtr<::WorldClockRegistry const>> mWorldClockRegistry;
+        ::Bedrock::NotNullNonOwnerPtr<::WorldClockRegistry const> mWorldClockRegistry;
+        // NOLINTEND
+
+    public:
+        // member functions
+        // NOLINTBEGIN
+#if defined(LL_PLAT_A)
+        MCNAPI explicit InitProxy(::Level const& level);
+#endif
+
+        MCNAPI ~InitProxy();
+        // NOLINTEND
+
+    public:
+        // special member functions without symbols
+        // NOLINTBEGIN
+#if !defined(LL_PLAT_A)
+        explicit InitProxy(::Level const& level);
+#endif
+        // NOLINTEND
+
+    public:
+        // prevent constructor by default
+        // NOLINTBEGIN
+        InitProxy();
+        // NOLINTEND
+
+    public:
+        // constructor thunks
+        // NOLINTBEGIN
+#if defined(LL_PLAT_A)
+        MCNAPI void* $constructor(::Level const& level);
+#endif
+        // NOLINTEND
+
+    public:
+        // destructor thunk
+        // NOLINTBEGIN
+        MCNAPI void $destructor();
         // NOLINTEND
     };
 
 public:
     // member variables
     // NOLINTBEGIN
-    ::ll::TypedStorage<4, 4, ::TimeCommand::Mode>                 mMode;
-    ::ll::TypedStorage<4, 4, int>                                 mValue;
-    ::ll::TypedStorage<8, 32, ::ClockTimeMarkerNameCommandParam>  mTimeMarkerName;
-    ::ll::TypedStorage<4, 4, ::TimeCommand::TimeMarkerOccurrence> mTimeMarkerOccurrence;
-    ::ll::TypedStorage<4, 4, ::TimeCommand::Query>                mQuery;
-    ::ll::TypedStorage<4, 4, ::TimeCommand::TimeSpec>             mSpec;
+    ::TimeCommand::Mode                 mMode;
+    int                                 mValue;
+    ::ClockTimeMarkerNameCommandParam   mTimeMarkerName;
+    ::TimeCommand::TimeMarkerOccurrence mTimeMarkerOccurrence;
+    ::TimeCommand::Query                mQuery;
+    ::TimeCommand::TimeSpec             mSpec;
     // NOLINTEND
 
 public:
     // virtual functions
     // NOLINTBEGIN
     virtual void execute(::CommandOrigin const& origin, ::CommandOutput& output) const /*override*/;
+
+    virtual ~TimeCommand() /*override*/ = default;
     // NOLINTEND
 
 public:
@@ -91,16 +136,42 @@ public:
     // NOLINTEND
 
 public:
+    // special member functions without symbols
+    // NOLINTBEGIN
+#if !defined(LL_PLAT_A)
+    TimeCommand() = default;
+#endif
+
+#if defined(LL_PLAT_A)
+    TimeCommand();
+#endif
+    // NOLINTEND
+
+public:
     // static functions
     // NOLINTBEGIN
     MCNAPI static void setup(::CommandRegistry& registry, ::TimeCommand::InitProxy&& dependencies);
     // NOLINTEND
 
 public:
+    // destructor thunk
+    // NOLINTBEGIN
+#if defined(LL_PLAT_A)
+    MCNAPI void $destructor();
+#endif
+    // NOLINTEND
+
+public:
     // virtual function thunks
     // NOLINTBEGIN
     MCNAPI void $execute(::CommandOrigin const& origin, ::CommandOutput& output) const;
+    // NOLINTEND
 
-
+public:
+    // vftables
+    // NOLINTBEGIN
+#if defined(LL_PLAT_A)
+    MCNAPI static void** $vftable();
+#endif
     // NOLINTEND
 };

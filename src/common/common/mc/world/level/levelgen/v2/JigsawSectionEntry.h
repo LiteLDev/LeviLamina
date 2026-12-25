@@ -19,19 +19,22 @@ struct JigsawSectionEntry {
 public:
     // member variables
     // NOLINTBEGIN
-    ::ll::TypedStorage<8, 8, ::StructurePoolElement const*>                        mElement;
-    ::ll::TypedStorage<8, 8, int const&>                                           mGroundOffset;
-    ::ll::TypedStorage<8, 8, ::Rotation const&>                                    mRot;
-    ::ll::TypedStorage<8, 8, ::BlockPos const&>                                    mPos;
-    ::ll::TypedStorage<8, 8, ::std::vector<::br::worldgen::JigsawJunction> const&> mJunctions;
-    ::ll::TypedStorage<8, 8, ::BoundingBox const&>                                 mBox;
+    ::StructurePoolElement const*                        mElement;
+    int const&                                           mGroundOffset;
+    ::Rotation const&                                    mRot;
+    ::BlockPos const&                                    mPos;
+    ::std::vector<::br::worldgen::JigsawJunction> const& mJunctions;
+    ::BoundingBox const&                                 mBox;
     // NOLINTEND
 
 public:
     // prevent constructor by default
+    // NOLINTBEGIN
+#if !defined(LL_PLAT_A)
     JigsawSectionEntry& operator=(JigsawSectionEntry const&);
-    JigsawSectionEntry(JigsawSectionEntry const&);
     JigsawSectionEntry();
+#endif
+    // NOLINTEND
 };
 
 } // namespace br::worldgen

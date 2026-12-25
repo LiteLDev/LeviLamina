@@ -6,17 +6,11 @@ struct ServerNetworkHandlerDependencies {
 public:
     // member variables
     // NOLINTBEGIN
-    ::ll::UntypedStorage<8, 64> mUnkf3d96f;
-    ::ll::UntypedStorage<8, 64> mUnkfd17ee;
-    ::ll::UntypedStorage<8, 64> mUnkd1ecc1;
-    ::ll::UntypedStorage<8, 64> mUnk8bf486;
+    ::ll::UntypedStorage<LL_PLATVAL_CA(8, 16), 64> LL_PLATVAL_CA(mUnk73bacd, mUnkf0d8aa);
+    ::ll::UntypedStorage<LL_PLATVAL_CA(8, 16), 64> LL_PLATVAL_CA(mUnkeace85, mUnk89ccba);
+    ::ll::UntypedStorage<LL_PLATVAL_CA(8, 16), 64> LL_PLATVAL_CA(mUnke72630, mUnk24ef9a);
+    ::ll::UntypedStorage<LL_PLATVAL_CA(8, 16), 64> LL_PLATVAL_CA(mUnkae90e2, mUnkbfec32);
     // NOLINTEND
-
-public:
-    // prevent constructor by default
-    ServerNetworkHandlerDependencies& operator=(ServerNetworkHandlerDependencies const&);
-    ServerNetworkHandlerDependencies(ServerNetworkHandlerDependencies const&);
-    ServerNetworkHandlerDependencies();
 
 public:
     // member functions
@@ -25,8 +19,16 @@ public:
     // NOLINTEND
 
 public:
+    // prevent constructor by default
+    // NOLINTBEGIN
+    ServerNetworkHandlerDependencies& operator=(ServerNetworkHandlerDependencies const&);
+    ServerNetworkHandlerDependencies();
+    ServerNetworkHandlerDependencies(ServerNetworkHandlerDependencies const&);
+    // NOLINTEND
+
+public:
     // destructor thunk
     // NOLINTBEGIN
-    MCNAPI void $dtor();
+    MCNAPI void $destructor();
     // NOLINTEND
 };

@@ -4,19 +4,22 @@
 
 namespace renoir {
 
-struct CreatePSOCmd {
+struct alignas(LL_PLATVAL_SC(8, 4)) CreatePSOCmd {
 public:
     // member variables
     // NOLINTBEGIN
-    ::ll::UntypedStorage<1, 148> mUnkc8f9ea;
-    ::ll::UntypedStorage<1, 4>   mUnk7b4074;
+    ::ll::UntypedStorage<4, 148> mUnkc5b8b1;
+    ::ll::UntypedStorage<4, 4>   mUnk68c0ad;
     // NOLINTEND
 
 public:
     // prevent constructor by default
+    // NOLINTBEGIN
+#if defined(LL_PLAT_C)
     CreatePSOCmd& operator=(CreatePSOCmd const&);
-    CreatePSOCmd(CreatePSOCmd const&);
     CreatePSOCmd();
+#endif
+    // NOLINTEND
 };
 
 } // namespace renoir

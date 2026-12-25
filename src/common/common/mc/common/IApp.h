@@ -9,7 +9,13 @@ class IApp : public ::Bedrock::EnableNonOwnerReferences {
 public:
     // virtual functions
     // NOLINTBEGIN
+#if !defined(LL_PLAT_A)
     virtual ~IApp() /*override*/ = default;
+#endif
+
+#if defined(LL_PLAT_A)
+    virtual ~IApp() /*override*/;
+#endif
 
     virtual void init() = 0;
 
@@ -32,5 +38,13 @@ public:
     virtual void audioEngineOn() = 0;
 
     virtual void audioEngineOff() = 0;
+    // NOLINTEND
+
+public:
+    // vftables
+    // NOLINTBEGIN
+#if defined(LL_PLAT_A)
+    MCNAPI static void** $vftable();
+#endif
     // NOLINTEND
 };

@@ -17,23 +17,23 @@ class LayoutRuleTerm {
 public:
     // member variables
     // NOLINTBEGIN
-    ::ll::TypedStorage<4, 4, ::LayoutRuleTermType> mType;
+    ::LayoutRuleTermType mType;
     union {
-        ::ll::TypedStorage<4, 16, float> mConstant;
+        float mConstant;
         struct {
-            ::ll::TypedStorage<4, 4, float>        mFactor;
-            ::ll::TypedStorage<8, 8, ::UIControl*> mParent;
+            float        mFactor;
+            ::UIControl* mParent;
         } mFactorAndParent;
         struct {
-            ::ll::TypedStorage<1, 1, ::ui::OrientationType> mRescalingType;
-            ::ll::TypedStorage<4, 4, int>                   mCollectionIndex;
+            ::ui::OrientationType mRescalingType;
+            int                   mCollectionIndex;
         } mRescalingAndIndex;
         struct {
-            ::ll::TypedStorage<1, 1, ::ui::OrientationType> mRescalingType;
-            ::ll::TypedStorage<1, 1, ::LayoutVariableType>  mDimensionType;
+            ::ui::OrientationType mRescalingType;
+            ::LayoutVariableType  mDimensionType;
         } mRescalingAndDimension;
     } mData;
-    ::ll::TypedStorage<8, 24, ::std::vector<::VariableRef>> mDependentVariables;
+    ::std::vector<::VariableRef> mDependentVariables;
     // NOLINTEND
 
 public:
@@ -42,5 +42,39 @@ public:
     MCNAPI float compute(::UIControl& control, ::LayoutVariableType sizeType) const;
 
     MCNAPI void removeDependsOnMeEntries();
+    // NOLINTEND
+
+public:
+    // special member functions without symbols
+    // NOLINTBEGIN
+    LayoutRuleTerm(::LayoutRuleTerm const&) = default;
+
+    LayoutRuleTerm(::LayoutRuleTerm&&) = default;
+
+    LayoutRuleTerm(::VariableRef const&, float, ::LayoutRuleTermType);
+
+    LayoutRuleTerm(::std::vector<::VariableRef>, ::LayoutRuleTermType);
+
+    LayoutRuleTerm(::std::vector<::VariableRef>, ::LayoutVariableType, ::ui::OrientationType, ::LayoutRuleTermType);
+
+    LayoutRuleTerm(::std::vector<::VariableRef>, float, ::UIControl&, ::LayoutRuleTermType);
+
+    LayoutRuleTerm(::std::vector<::VariableRef>, float, ::LayoutRuleTermType);
+
+    LayoutRuleTerm(::std::vector<::VariableRef>, int, ::ui::OrientationType, ::LayoutRuleTermType);
+
+    LayoutRuleTerm(float, ::LayoutRuleTermType);
+
+    ~LayoutRuleTerm() = default;
+
+    ::LayoutRuleTerm& operator=(::LayoutRuleTerm const&) = default;
+
+    ::LayoutRuleTerm& operator=(::LayoutRuleTerm&&) = default;
+    // NOLINTEND
+
+public:
+    // prevent constructor by default
+    // NOLINTBEGIN
+    LayoutRuleTerm();
     // NOLINTEND
 };

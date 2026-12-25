@@ -11,7 +11,7 @@ struct CurrentlyStandingOnBlockComponent {
 public:
     // member variables
     // NOLINTBEGIN
-    ::ll::TypedStorage<8, 8, ::Block const*> mBlock;
-    ::ll::TypedStorage<8, 8, ::Block const*> mBlockAbove;
+    ::Block const* mBlock;
+    ::Block const* mBlockAbove;
     // NOLINTEND
 };

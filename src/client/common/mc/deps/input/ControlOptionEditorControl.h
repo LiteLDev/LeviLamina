@@ -19,27 +19,23 @@ class ControlOptionEditorControl : public ::TouchControl {
 public:
     // member variables
     // NOLINTBEGIN
-    ::ll::TypedStorage<8, 64, ::std::function<float()>>                                 mWYSIWYGHUDState;
-    ::ll::TypedStorage<8, 64, ::std::function<bool()>>                                  mCondition;
-    ::ll::TypedStorage<8, 64, ::std::function<::RectangleArea()>>                       mMainPanelArea;
-    ::ll::TypedStorage<8, 64, ::std::function<::RectangleArea()>>                       mSubPanelArea;
-    ::ll::TypedStorage<8, 24, ::std::vector<::std::function<::RectangleArea()>>>        mReservedAreas;
-    ::ll::TypedStorage<8, 24, ::std::vector<::std::unique_ptr<::ControlConfiguration>>> mConfigurations;
-    ::ll::TypedStorage<4, 4, ::TouchControlEditorState>                                 mEditorState;
-    ::ll::TypedStorage<4, 4, int>                                                       mActivePointer;
-    ::ll::TypedStorage<8, 8, double>                                                    mStartMoveTime;
-    ::ll::TypedStorage<4, 4, float>                                                     mStartX;
-    ::ll::TypedStorage<4, 4, float>                                                     mStartY;
-    ::ll::TypedStorage<4, 4, uint>                                                      mSelectedConfigId;
-    ::ll::TypedStorage<4, 4, int>                                                       mSelectAllPointer;
-    ::ll::TypedStorage<4, 4, int>    mActiveInteractingWithScaleSliderPointer;
-    ::ll::TypedStorage<8, 8, double> mLastBumpSoundTime;
-    ::ll::TypedStorage<1, 1, bool>   mHasDoneInitialCollisionCheck;
+    ::std::function<float()>                                 mWYSIWYGHUDState;
+    ::std::function<bool()>                                  mCondition;
+    ::std::function<::RectangleArea()>                       mMainPanelArea;
+    ::std::function<::RectangleArea()>                       mSubPanelArea;
+    ::std::vector<::std::function<::RectangleArea()>>        mReservedAreas;
+    ::std::vector<::std::unique_ptr<::ControlConfiguration>> mConfigurations;
+    ::TouchControlEditorState                                mEditorState;
+    int                                                      mActivePointer;
+    double                                                   mStartMoveTime;
+    float                                                    mStartX;
+    float                                                    mStartY;
+    uint                                                     mSelectedConfigId;
+    int                                                      mSelectAllPointer;
+    int                                                      mActiveInteractingWithScaleSliderPointer;
+    double                                                   mLastBumpSoundTime;
+    bool                                                     mHasDoneInitialCollisionCheck;
     // NOLINTEND
-
-public:
-    // prevent constructor by default
-    ControlOptionEditorControl();
 
 public:
     // virtual functions
@@ -48,6 +44,8 @@ public:
     tick(::InputEventQueue& eventQueue, ::TouchPointResults& touchPointResults, int yAxisInversionFactor) /*override*/;
 
     virtual void render(::InputRenderContext& context) const /*override*/;
+
+    virtual ~ControlOptionEditorControl() /*override*/ = default;
     // NOLINTEND
 
 public:
@@ -69,7 +67,9 @@ public:
 
     MCNAPI bool _isColliding(::RectangleArea const& rect, uint excludedId) const;
 
+#if defined(LL_PLAT_C)
     MCNAPI void _playBumpingSound(::InputEventQueue& eventQueue);
+#endif
 
     MCNAPI void _pushControlsInsideSafeArea();
 
@@ -79,9 +79,23 @@ public:
     // NOLINTEND
 
 public:
+    // special member functions without symbols
+    // NOLINTBEGIN
+    ControlOptionEditorControl(::ControlOptionEditorControl const&) = default;
+
+    ::ControlOptionEditorControl& operator=(::ControlOptionEditorControl const&) = default;
+    // NOLINTEND
+
+public:
+    // prevent constructor by default
+    // NOLINTBEGIN
+    ControlOptionEditorControl();
+    // NOLINTEND
+
+public:
     // constructor thunks
     // NOLINTBEGIN
-    MCNAPI void* $ctor(
+    MCNAPI void* $constructor(
         ::std::function<float()>                                 wysiwygState,
         ::std::function<::RectangleArea()>                       area,
         ::std::function<::RectangleArea()>                       mainPanelArea,
@@ -93,10 +107,26 @@ public:
     // NOLINTEND
 
 public:
+    // destructor thunk
+    // NOLINTBEGIN
+#if defined(LL_PLAT_A)
+    MCNAPI void $destructor();
+#endif
+    // NOLINTEND
+
+public:
     // virtual function thunks
     // NOLINTBEGIN
     MCNAPI void $tick(::InputEventQueue& eventQueue, ::TouchPointResults& touchPointResults, int yAxisInversionFactor);
 
     MCNAPI void $render(::InputRenderContext& context) const;
+    // NOLINTEND
+
+public:
+    // vftables
+    // NOLINTBEGIN
+#if defined(LL_PLAT_A)
+    MCNAPI static void** $vftable();
+#endif
     // NOLINTEND
 };

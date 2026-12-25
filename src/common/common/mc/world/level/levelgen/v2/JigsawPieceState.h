@@ -11,9 +11,9 @@ struct JigsawPieceState {
 public:
     // member variables
     // NOLINTBEGIN
-    ::ll::TypedStorage<8, 8, ::br::worldgen::JigsawSectionDataKey> mPieceKey;
-    ::ll::TypedStorage<8, 8, uint64>                               mSpaceKey;
-    ::ll::TypedStorage<4, 4, int>                                  mDepth;
+    ::br::worldgen::JigsawSectionDataKey mPieceKey;
+    uint64                               mSpaceKey;
+    int                                  mDepth;
     // NOLINTEND
 };
 

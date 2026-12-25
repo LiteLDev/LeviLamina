@@ -4,6 +4,9 @@
 
 namespace catalog {
 
-enum class SortDirection : uint {};
+enum class SortDirection : uint {
+    Ascending  = 0,
+    Descending = 1,
+};
 
 }

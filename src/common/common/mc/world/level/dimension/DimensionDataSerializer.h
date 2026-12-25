@@ -9,11 +9,11 @@ class LevelStorage;
 struct DimensionType;
 // clang-format on
 
-class DimensionDataSerializer {
+class DimensionDataSerializer : public ::ll::IndirectReturn<DimensionDataSerializer> {
 public:
     // member variables
     // NOLINTBEGIN
-    ::ll::TypedStorage<4, 4, uint> mSaveCounter;
+    uint mSaveCounter;
     // NOLINTEND
 
 public:
@@ -27,6 +27,10 @@ public:
 
     MCNAPI ::std::string createSaveID(::std::string const& savePrefix, ::std::string const& dimensionPrefix);
 
+#if defined(LL_PLAT_A)
+    MCNAPI void deleteDataWithID(::std::string const& levelStorageId, ::LevelStorage& levelStorage);
+#endif
+
     MCNAPI void forEachKeyWithDimensionPrefix(
         ::std::string const&                                                     savePrefix,
         ::std::string const&                                                     dimensionPrefix,
@@ -34,5 +38,10 @@ public:
         ::LevelStorage&                                                          levelStorage,
         ::std::function<void(::std::string const&, ::CompoundTag const&)> const& callback
     );
+
+#if defined(LL_PLAT_A)
+    MCNAPI void
+    saveDataWithID(::std::string const& levelStorageId, ::CompoundTag const& tag, ::LevelStorage& levelStorage);
+#endif
     // NOLINTEND
 };

@@ -7,8 +7,15 @@
 
 // auto generated forward declare list
 // clang-format off
+#if !defined(LL_PLAT_S)
 class Block;
+#endif
+#if defined(LL_PLAT_C)
 namespace Poi { class TagProvider; }
+#endif
+#if defined(LL_PLAT_A)
+namespace Poi { struct Type; }
+#endif
 // clang-format on
 
 namespace Poi {
@@ -17,23 +24,23 @@ struct Registry {
 public:
     // member variables
     // NOLINTBEGIN
-    ::ll::UntypedStorage<8, 72> mUnk873d81;
-    ::ll::UntypedStorage<8, 72> mUnkd5eaad;
-    ::ll::UntypedStorage<8, 24> mUnk6f9e5d;
+    ::ll::UntypedStorage<8, LL_PLATVAL_CA(72, 56)> mUnke3973d;
+    ::ll::UntypedStorage<8, LL_PLATVAL_CA(72, 56)> mUnk39eef0;
+    ::ll::UntypedStorage<8, 24>                    mUnk56e342;
     // NOLINTEND
-
-public:
-    // prevent constructor by default
-    Registry& operator=(Registry const&);
-    Registry(Registry const&);
-    Registry();
 
 public:
     // member functions
     // NOLINTBEGIN
+    MCNAPI ~Registry();
+
     MCNAPI ::Poi::TypeId find(::std::string_view name) const;
 
-#ifdef LL_PLAT_C
+#if defined(LL_PLAT_A)
+    MCNAPI ::Poi::Type const* get(::Poi::TypeId id) const;
+#endif
+
+#if defined(LL_PLAT_C)
     MCNAPI ::Poi::TypeId push(
         ::std::string_view                   id,
         ::std::unordered_set<::Block const*> blocks,
@@ -44,6 +51,24 @@ public:
 
     MCNAPI void reserveId(::std::string id, ::Poi::TypeId token, ::Poi::TagProvider const& tagProvider);
 #endif
+
+#if defined(LL_PLAT_A)
+    MCNAPI ::Poi::TypeId typeOf(::Block const& block) const;
+#endif
+    // NOLINTEND
+
+public:
+    // prevent constructor by default
+    // NOLINTBEGIN
+    Registry& operator=(Registry const&);
+    Registry();
+    Registry(Registry const&);
+    // NOLINTEND
+
+public:
+    // destructor thunk
+    // NOLINTBEGIN
+    MCNAPI void $destructor();
     // NOLINTEND
 };
 

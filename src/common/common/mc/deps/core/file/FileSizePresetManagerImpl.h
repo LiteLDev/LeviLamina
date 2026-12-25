@@ -18,15 +18,9 @@ class FileSizePresetManagerImpl : public ::Core::FileSizePresetManager, public :
 public:
     // member variables
     // NOLINTBEGIN
-    ::ll::UntypedStorage<8, 80> mUnkea1e36;
-    ::ll::UntypedStorage<8, 16> mUnkbcb807;
+    ::ll::UntypedStorage<LL_PLATVAL_CA(8, 4), LL_PLATVAL_CA(80, 40)> mUnk151ce7;
+    ::ll::UntypedStorage<8, 16>                                      mUnk4d8a4f;
     // NOLINTEND
-
-public:
-    // prevent constructor by default
-    FileSizePresetManagerImpl& operator=(FileSizePresetManagerImpl const&);
-    FileSizePresetManagerImpl(FileSizePresetManagerImpl const&);
-    FileSizePresetManagerImpl();
 
 public:
     // virtual functions
@@ -35,6 +29,24 @@ public:
     presetInitialSizeForFile(::Core::PathView filePath, uint64 initialFileSize) /*override*/;
 
     virtual ::std::optional<uint64> checkFileInitialSize(::Core::PathView filePath) /*override*/;
+
+    virtual ~FileSizePresetManagerImpl() /*override*/ = default;
+    // NOLINTEND
+
+public:
+    // prevent constructor by default
+    // NOLINTBEGIN
+    FileSizePresetManagerImpl& operator=(FileSizePresetManagerImpl const&);
+    FileSizePresetManagerImpl();
+    FileSizePresetManagerImpl(FileSizePresetManagerImpl const&);
+    // NOLINTEND
+
+public:
+    // destructor thunk
+    // NOLINTBEGIN
+#if defined(LL_PLAT_A)
+    MCNAPI void $destructor();
+#endif
     // NOLINTEND
 
 public:
@@ -44,16 +56,20 @@ public:
     $presetInitialSizeForFile(::Core::PathView filePath, uint64 initialFileSize);
 
     MCNAPI ::std::optional<uint64> $checkFileInitialSize(::Core::PathView filePath);
-
-
     // NOLINTEND
 
 public:
     // vftables
     // NOLINTBEGIN
-    MCNAPI static void** $vftableForFileSizePresetManager();
-
     MCNAPI static void** $vftableForEnableNonOwnerReferences();
+
+#if !defined(LL_PLAT_A)
+    MCNAPI static void** $vftableForFileSizePresetManager();
+#endif
+
+#if defined(LL_PLAT_A)
+    MCNAPI static void** $vftable();
+#endif
     // NOLINTEND
 };
 

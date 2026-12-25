@@ -28,52 +28,47 @@ public:
     // clang-format on
 
     // TransportFeedbackAdapter inner types define
+#if !defined(LL_PLAT_A)
     enum class SendTimeHistoryStatus : int {
-        KNotAdded  = 0,
-        KOk        = 1,
-        KDuplicate = 2,
+        kNotAdded  = 0,
+        kOk        = 1,
+        kDuplicate = 2,
     };
+#endif
 
     struct SsrcAndRtpSequencenumber {
     public:
         // member variables
         // NOLINTBEGIN
-        ::ll::UntypedStorage<4, 4> mUnk79bef8;
-        ::ll::UntypedStorage<2, 2> mUnkd6c514;
+        ::ll::UntypedStorage<4, 4> mUnk585f2c;
+        ::ll::UntypedStorage<2, 2> mUnk4e8d49;
         // NOLINTEND
-
-    public:
-        // prevent constructor by default
-        SsrcAndRtpSequencenumber& operator=(SsrcAndRtpSequencenumber const&);
-        SsrcAndRtpSequencenumber(SsrcAndRtpSequencenumber const&);
-        SsrcAndRtpSequencenumber();
     };
 
 public:
     // member variables
     // NOLINTBEGIN
-    ::ll::UntypedStorage<8, 8>  mUnk13b400;
-    ::ll::UntypedStorage<8, 8>  mUnk6447c9;
-    ::ll::UntypedStorage<8, 8>  mUnk6f337e;
-    ::ll::UntypedStorage<8, 16> mUnk6a6fe9;
-    ::ll::UntypedStorage<8, 8>  mUnk1e1c45;
-    ::ll::UntypedStorage<8, 16> mUnk4b5a36;
-    ::ll::UntypedStorage<4, 36> mUnk8d42f7;
-    ::ll::UntypedStorage<8, 8>  mUnkf19fd4;
-    ::ll::UntypedStorage<8, 8>  mUnkd2c4f8;
-    ::ll::UntypedStorage<4, 8>  mUnk7f5039;
-    ::ll::UntypedStorage<8, 16> mUnkd55dc9;
-    ::ll::UntypedStorage<8, 16> mUnk6e1c5d;
+    ::ll::UntypedStorage<8, 8>                     mUnkc37042;
+    ::ll::UntypedStorage<8, 8>                     mUnk75079a;
+    ::ll::UntypedStorage<8, 8>                     mUnkf4b8c4;
+    ::ll::UntypedStorage<8, 16>                    mUnkb2341c;
+    ::ll::UntypedStorage<8, 8>                     mUnk1e1c45;
+    ::ll::UntypedStorage<8, LL_PLATVAL_CA(16, 24)> mUnk9f13ed;
+    ::ll::UntypedStorage<4, 36>                    mUnk645052;
+    ::ll::UntypedStorage<8, 8>                     mUnk55b4b9;
+    ::ll::UntypedStorage<8, 8>                     mUnk478ca7;
+    ::ll::UntypedStorage<4, 8>                     mUnk274331;
+    ::ll::UntypedStorage<8, LL_PLATVAL_CA(16, 24)> mUnka49b24;
+    ::ll::UntypedStorage<8, LL_PLATVAL_CA(16, 24)> mUnka7a66c;
     // NOLINTEND
-
-public:
-    // prevent constructor by default
-    TransportFeedbackAdapter& operator=(TransportFeedbackAdapter const&);
-    TransportFeedbackAdapter(TransportFeedbackAdapter const&);
 
 public:
     // member functions
     // NOLINTBEGIN
+    MCNAPI TransportFeedbackAdapter();
+
+    MCNAPI ~TransportFeedbackAdapter();
+
     MCNAPI void AddPacket(
         ::webrtc::RtpPacketToSend const& packet_to_send,
         ::webrtc::PacedPacketInfo const& pacing_info,
@@ -97,6 +92,11 @@ public:
 
     MCNAPI ::std::optional<::webrtc::PacketFeedback> RetrievePacketFeedback(int64 transport_seq_num, bool received);
 
+#if defined(LL_PLAT_A)
+    MCNAPI ::std::optional<::webrtc::PacketFeedback>
+    RetrievePacketFeedback(::webrtc::TransportFeedbackAdapter::SsrcAndRtpSequencenumber const& key, bool received);
+#endif
+
     MCNAPI void SetNetworkRoute(::webrtc::NetworkRoute const& network_route);
 
     MCNAPI ::std::optional<::webrtc::TransportPacketsFeedback> ToTransportFeedback(
@@ -104,22 +104,25 @@ public:
         ::webrtc::Timestamp                   feedback_receive_time,
         bool                                  supports_ecn
     );
+    // NOLINTEND
 
-    MCNAPI TransportFeedbackAdapter();
-
-    MCNAPI ~TransportFeedbackAdapter();
+public:
+    // prevent constructor by default
+    // NOLINTBEGIN
+    TransportFeedbackAdapter& operator=(TransportFeedbackAdapter const&);
+    TransportFeedbackAdapter(TransportFeedbackAdapter const&);
     // NOLINTEND
 
 public:
     // constructor thunks
     // NOLINTBEGIN
-    MCNAPI void* $ctor();
+    MCNAPI void* $constructor();
     // NOLINTEND
 
 public:
     // destructor thunk
     // NOLINTBEGIN
-    MCNAPI void $dtor();
+    MCNAPI void $destructor();
     // NOLINTEND
 };
 

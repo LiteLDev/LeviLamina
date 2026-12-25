@@ -3,7 +3,6 @@
 #include "mc/_HeaderOutputPredefine.h"
 
 // auto generated inclusion list
-#include "mc/deps/script_core/lifetime_registry/scripting/StrongTypedObjectHandle.h"
 #include "mc/scripting/modules/minecraft/loot_tables/functions/ScriptLootItemFunction.h"
 
 // auto generated forward declare list
@@ -11,7 +10,9 @@
 class LootItemFunction;
 class SetBannerDetailsFunction;
 namespace ScriptModuleMinecraft { class ScriptBannerPattern; }
+namespace Scripting { class WeakLifetimeScope; }
 namespace Scripting { struct ClassBinding; }
+namespace Scripting { template <typename T0> class StrongTypedObjectHandle; }
 // clang-format on
 
 namespace ScriptModuleMinecraft {
@@ -20,26 +21,47 @@ class ScriptSetBannerDetailsFunction : public ::ScriptModuleMinecraft::ScriptLoo
 public:
     // member variables
     // NOLINTBEGIN
-    ::ll::TypedStorage<8, 8, ::SetBannerDetailsFunction const&> mFunction;
-    ::ll::TypedStorage<4, 8, ::std::optional<int>>              tester;
-    ::ll::TypedStorage<
-        8,
-        32,
-        ::std::optional<
-            ::std::vector<::Scripting::StrongTypedObjectHandle<::ScriptModuleMinecraft::ScriptBannerPattern>>>>
+    ::SetBannerDetailsFunction const& mFunction;
+    ::std::optional<int>              tester;
+    ::std::optional<::std::vector<::Scripting::StrongTypedObjectHandle<::ScriptModuleMinecraft::ScriptBannerPattern>>>
         mPatterns;
     // NOLINTEND
-
-public:
-    // prevent constructor by default
-    ScriptSetBannerDetailsFunction& operator=(ScriptSetBannerDetailsFunction const&);
-    ScriptSetBannerDetailsFunction(ScriptSetBannerDetailsFunction const&);
-    ScriptSetBannerDetailsFunction();
 
 public:
     // virtual functions
     // NOLINTBEGIN
     virtual ::LootItemFunction const& _getFunction() const /*override*/;
+
+    virtual ~ScriptSetBannerDetailsFunction() /*override*/ = default;
+    // NOLINTEND
+
+public:
+    // member functions
+    // NOLINTBEGIN
+#if defined(LL_PLAT_A)
+    MCNAPI ScriptSetBannerDetailsFunction(::ScriptModuleMinecraft::ScriptSetBannerDetailsFunction const&);
+#endif
+    // NOLINTEND
+
+public:
+    // special member functions without symbols
+    // NOLINTBEGIN
+    ScriptSetBannerDetailsFunction(::Scripting::WeakLifetimeScope const&, ::SetBannerDetailsFunction&);
+    // NOLINTEND
+
+public:
+    // prevent constructor by default
+    // NOLINTBEGIN
+#if !defined(LL_PLAT_A)
+    ScriptSetBannerDetailsFunction& operator=(ScriptSetBannerDetailsFunction const&);
+    ScriptSetBannerDetailsFunction();
+    ScriptSetBannerDetailsFunction(ScriptSetBannerDetailsFunction const&);
+#endif
+
+#if defined(LL_PLAT_A)
+    ScriptSetBannerDetailsFunction& operator=(ScriptSetBannerDetailsFunction const&);
+    ScriptSetBannerDetailsFunction();
+#endif
     // NOLINTEND
 
 public:
@@ -49,11 +71,25 @@ public:
     // NOLINTEND
 
 public:
+    // constructor thunks
+    // NOLINTBEGIN
+#if defined(LL_PLAT_A)
+    MCNAPI void* $constructor(::ScriptModuleMinecraft::ScriptSetBannerDetailsFunction const&);
+#endif
+    // NOLINTEND
+
+public:
+    // destructor thunk
+    // NOLINTBEGIN
+#if defined(LL_PLAT_A)
+    MCNAPI void $destructor();
+#endif
+    // NOLINTEND
+
+public:
     // virtual function thunks
     // NOLINTBEGIN
     MCNAPI ::LootItemFunction const& $_getFunction() const;
-
-
     // NOLINTEND
 
 public:

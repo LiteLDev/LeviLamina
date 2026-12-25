@@ -12,8 +12,8 @@ struct ExpressionValue {
 public:
     // member variables
     // NOLINTBEGIN
-    ::ll::TypedStorage<8, 8, ::ExpressionNode const*> mExpression;
-    ::ll::TypedStorage<8, 8, ::RenderParams*>         mRenderParams;
-    ::ll::TypedStorage<8, 8, uint*>                   mOutput;
+    ::ExpressionNode const* mExpression;
+    ::RenderParams*         mRenderParams;
+    uint*                   mOutput;
     // NOLINTEND
 };

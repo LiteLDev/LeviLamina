@@ -4,7 +4,7 @@
 
 namespace Bedrock::PackedPointer::Detail {
 
-template <int T0>
+template <uint64 T0>
 struct Packed64Config {};
 
 } // namespace Bedrock::PackedPointer::Detail

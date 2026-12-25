@@ -6,16 +6,19 @@ struct zip_extra_field {
 public:
     // member variables
     // NOLINTBEGIN
-    ::ll::UntypedStorage<8, 8> mUnk80da83;
-    ::ll::UntypedStorage<4, 4> mUnk6034cb;
-    ::ll::UntypedStorage<2, 2> mUnk969f91;
-    ::ll::UntypedStorage<2, 2> mUnkd28338;
-    ::ll::UntypedStorage<8, 8> mUnk37fd8a;
+    ::ll::UntypedStorage<8, 8> mUnk3c857a;
+    ::ll::UntypedStorage<4, 4> mUnkc06f38;
+    ::ll::UntypedStorage<2, 2> mUnk3a9225;
+    ::ll::UntypedStorage<2, 2> mUnk8d6612;
+    ::ll::UntypedStorage<8, 8> mUnk8fa718;
     // NOLINTEND
 
 public:
     // prevent constructor by default
+    // NOLINTBEGIN
+#if !defined(LL_PLAT_A)
     zip_extra_field& operator=(zip_extra_field const&);
-    zip_extra_field(zip_extra_field const&);
     zip_extra_field();
+#endif
+    // NOLINTEND
 };

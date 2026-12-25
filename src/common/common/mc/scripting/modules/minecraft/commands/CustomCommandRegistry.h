@@ -10,10 +10,10 @@
 // auto generated forward declare list
 // clang-format off
 class CommandRegistry;
-struct ServerScriptManagerEvents;
 namespace ScriptModuleMinecraft { class CommandClosureStorage; }
 namespace ScriptModuleMinecraft { struct ScriptCustomCommandError; }
 namespace ScriptModuleMinecraft { struct ScriptCustomCommandResult; }
+struct ServerScriptManagerEvents;
 // clang-format on
 
 namespace ScriptModuleMinecraft {
@@ -34,39 +34,46 @@ public:
         // clang-format on
 
         // PendingRegistrations inner types define
-        struct CommandData {
-        public:
-            // member variables
-            // NOLINTBEGIN
-            ::ll::TypedStorage<8, 40, ::std::optional<::std::string>>                         mAliasOpt;
-            ::ll::TypedStorage<8, 136, ::ScriptModuleMinecraft::ScriptCustomCommandInterface> mCommandInterface;
-            ::ll::TypedStorage<
-                8,
-                104,
-                ::Scripting::ClosureGeneric<::std::optional<::ScriptModuleMinecraft::ScriptCustomCommandResult>>>
-                mClosure;
-            // NOLINTEND
-        };
-
         using CommandMap = ::std::unordered_map<
             ::std::string,
             ::ScriptModuleMinecraft::CustomCommandRegistry::PendingRegistrations::CommandData>;
 
         using EnumNameValuesMap = ::std::unordered_map<::std::string, ::std::vector<::std::string>>;
 
+#if !defined(LL_PLAT_A)
         using EnumValues = ::std::vector<::std::string>;
+#endif
+
+        struct CommandData {
+        public:
+            // member variables
+            // NOLINTBEGIN
+            ::std::optional<::std::string>                        mAliasOpt;
+            ::ScriptModuleMinecraft::ScriptCustomCommandInterface mCommandInterface;
+            ::Scripting::ClosureGeneric<::std::optional<::ScriptModuleMinecraft::ScriptCustomCommandResult>> mClosure;
+            // NOLINTEND
+
+        public:
+            // member functions
+            // NOLINTBEGIN
+            MCNAPI ~CommandData();
+            // NOLINTEND
+
+        public:
+            // destructor thunk
+            // NOLINTBEGIN
+            MCNAPI void $destructor();
+            // NOLINTEND
+        };
 
     public:
         // member variables
         // NOLINTBEGIN
-        ::ll::TypedStorage<8, 32, ::std::string>                                                     mNamespace;
-        ::ll::TypedStorage<8, 64, ::std::unordered_map<::std::string, ::std::vector<::std::string>>> mEnums;
-        ::ll::TypedStorage<
-            8,
-            64,
-            ::std::unordered_map<
-                ::std::string,
-                ::ScriptModuleMinecraft::CustomCommandRegistry::PendingRegistrations::CommandData>>
+        ::std::string                                                     mNamespace;
+        ::std::unordered_map<::std::string, ::std::vector<::std::string>> mEnums;
+        ::std::unordered_map<
+            ::std::string,
+            ::ScriptModuleMinecraft::CustomCommandRegistry::PendingRegistrations::CommandData>
             mCommands;
         // NOLINTEND
 
@@ -79,38 +86,26 @@ public:
     public:
         // destructor thunk
         // NOLINTBEGIN
-        MCNAPI void $dtor();
+        MCNAPI void $destructor();
         // NOLINTEND
     };
 
 public:
     // member variables
     // NOLINTBEGIN
-    ::ll::TypedStorage<8, 8, ::CommandRegistry&> mCommandRegistry;
-    ::ll::TypedStorage<
-        8,
-        64,
-        ::std::unordered_map<::std::string, ::ScriptModuleMinecraft::CustomCommandRegistry::PendingRegistrations>>
+    ::CommandRegistry& mCommandRegistry;
+    ::std::unordered_map<::std::string, ::ScriptModuleMinecraft::CustomCommandRegistry::PendingRegistrations>
         mPendingRegistrationsByPack;
-    ::ll::TypedStorage<
-        8,
-        64,
-        ::std::unordered_map<::std::string, ::std::shared_ptr<::ScriptModuleMinecraft::CommandClosureStorage>>>
-                                                                               mRegisteredClosures;
-    ::ll::TypedStorage<8, 24, ::std::vector<::std::unique_ptr<::std::string>>> mEnumNameStorage;
-    ::ll::TypedStorage<8, 64, ::std::unordered_set<::std::string>>             mClaimedAliases;
+    ::std::unordered_map<::std::string, ::std::shared_ptr<::ScriptModuleMinecraft::CommandClosureStorage>>
+                                                    mRegisteredClosures;
+    ::std::vector<::std::unique_ptr<::std::string>> mEnumNameStorage;
+    ::std::unordered_set<::std::string>             mClaimedAliases;
     // NOLINTEND
-
-public:
-    // prevent constructor by default
-    CustomCommandRegistry& operator=(CustomCommandRegistry const&);
-    CustomCommandRegistry(CustomCommandRegistry const&);
-    CustomCommandRegistry();
 
 public:
     // virtual functions
     // NOLINTBEGIN
-    virtual ~CustomCommandRegistry() /*override*/ = default;
+    virtual ~CustomCommandRegistry() /*override*/;
 
     virtual void _onScriptInitializationComplete() /*override*/;
     // NOLINTEND
@@ -120,29 +115,63 @@ public:
     // NOLINTBEGIN
     MCNAPI CustomCommandRegistry(::ServerScriptManagerEvents& events, ::CommandRegistry& commandRegistry);
 
+#if !defined(LL_PLAT_A)
+    MCNAPI ::ScriptModuleMinecraft::CustomCommandRegistry::PendingRegistrations&
+    _getOrCreatePendingRegistrationsForPack(::std::string const& packUUID, ::std::string_view newNamespace);
+#endif
+
+#if defined(LL_PLAT_A)
+    MCNAPI ::ScriptModuleMinecraft::CustomCommandRegistry::PendingRegistrations&
+    _getOrCreatePendingRegistrationsForPack(::std::string const& packUUID, ::std::string_view const newNamespace);
+#endif
+
+    MCNAPI ::std::optional<::std::string> _tryClaimAlias(::std::string const& commandName);
+
+#if defined(LL_PLAT_A)
     MCNAPI ::std::optional<::ScriptModuleMinecraft::ScriptCustomCommandError> _checkNamespaceConsistency(
         ::ScriptModuleMinecraft::CustomCommandRegistry::PendingRegistrations const& registrations,
         ::std::string_view const                                                    newNamespace
     ) const;
+#endif
+    // NOLINTEND
 
-    MCNAPI ::ScriptModuleMinecraft::CustomCommandRegistry::PendingRegistrations&
-    _getOrCreatePendingRegistrationsForPack(::std::string const& packUUID, ::std::string_view const newNamespace);
+public:
+    // prevent constructor by default
+    // NOLINTBEGIN
+    CustomCommandRegistry& operator=(CustomCommandRegistry const&);
+    CustomCommandRegistry();
+    CustomCommandRegistry(CustomCommandRegistry const&);
+    // NOLINTEND
 
-    MCNAPI ::std::optional<::std::string> _tryClaimAlias(::std::string const& commandName);
+public:
+    // static functions
+    // NOLINTBEGIN
+#if !defined(LL_PLAT_A)
+    MCNAPI static ::std::optional<::ScriptModuleMinecraft::ScriptCustomCommandError> _checkNamespaceConsistency(
+        ::ScriptModuleMinecraft::CustomCommandRegistry::PendingRegistrations const& registrations,
+        ::std::string_view                                                          newNamespace
+    );
+#endif
     // NOLINTEND
 
 public:
     // constructor thunks
     // NOLINTBEGIN
-    MCNAPI void* $ctor(::ServerScriptManagerEvents& events, ::CommandRegistry& commandRegistry);
+    MCNAPI void* $constructor(::ServerScriptManagerEvents& events, ::CommandRegistry& commandRegistry);
+    // NOLINTEND
+
+public:
+    // destructor thunk
+    // NOLINTBEGIN
+#if defined(LL_PLAT_A)
+    MCNAPI void $destructor();
+#endif
     // NOLINTEND
 
 public:
     // virtual function thunks
     // NOLINTBEGIN
     MCNAPI void $_onScriptInitializationComplete();
-
-
     // NOLINTEND
 
 public:

@@ -5,13 +5,11 @@
 // auto generated inclusion list
 #include "mc/client/sound/SoundMapping.h"
 #include "mc/client/sound/VolumeMultipliers.h"
-#include "mc/deps/audio/SoundEventRepository.h"
 #include "mc/deps/audio/SoundPauseSource.h"
 #include "mc/deps/audio/SoundPlayerInterface.h"
 #include "mc/deps/core/file/PathBuffer.h"
 #include "mc/deps/core/utility/NonOwnerPointer.h"
 #include "mc/deps/core/utility/UniqueOwnerPointer.h"
-#include "mc/deps/core/utility/pub_sub/Connector.h"
 #include "mc/deps/core/utility/pub_sub/Subscription.h"
 #include "mc/deps/game_refs/WeakRef.h"
 
@@ -30,6 +28,14 @@ class SoundSystemBase;
 class StreamingAudioExperiment;
 class TextToSpeechClient;
 class Vec3;
+namespace Audio { class OnlineAudioStream; }
+namespace Audio { class OnlineAudioStreamManager; }
+namespace Audio { class SoundStartOptions; }
+namespace Bedrock::PubSub { template <typename T0> class Connector; }
+namespace Bedrock::Resources { class PreloadedPathHandle; }
+namespace Core { class FileSystem; }
+namespace Core { class Path; }
+namespace Core { class PathView; }
 struct ListenerState;
 struct LoopingSoundAttributes;
 struct LoopingSoundState;
@@ -37,13 +43,7 @@ struct PlayMusicOptions;
 struct PlaySoundOptions;
 struct PlayingSoundAttributes;
 struct SoundInstanceProperties;
-namespace Audio { class OnlineAudioStream; }
-namespace Audio { class OnlineAudioStreamManager; }
-namespace Audio { class SoundStartOptions; }
-namespace Bedrock::Resources { class PreloadedPathHandle; }
-namespace Core { class FileSystem; }
-namespace Core { class Path; }
-namespace Core { class PathView; }
+struct SoundSystemGUID;
 // clang-format on
 
 class SoundEngine : public ::SoundPlayerInterface {
@@ -58,47 +58,47 @@ public:
         Count        = 5,
     };
 
-    using SoundEventQueue = ::std::vector<::std::pair<::std::string, ::std::shared_ptr<::SoundEvent>>>;
-
     using ListenerStatesSpan = ::gsl::span<::std::pair<int, ::ListenerState>>;
+
+    using SoundEventQueue = ::std::vector<::std::pair<::std::string, ::std::shared_ptr<::SoundEvent>>>;
 
 public:
     // member variables
     // NOLINTBEGIN
-    ::ll::TypedStorage<8, 8, ::gsl::not_null<::std::unique_ptr<::SoundSystemBase>> const> mSoundSystem;
-    ::ll::TypedStorage<8, 64, ::std::unordered_set<uint64>>                               mFrameUniqueSoundSet;
-    ::ll::TypedStorage<8, 144, ::SoundEventRepository>                                    mSoundEventRepository;
-    ::ll::TypedStorage<8, 16, ::std::shared_ptr<::IReadWriteOptions>>                     mOptions;
-    ::ll::TypedStorage<8, 16, ::std::shared_ptr<::TextToSpeechClient>>                    mTTSClient;
-    ::ll::TypedStorage<8, 16, ::Bedrock::PubSub::Subscription>                            mMainVolumeOptionSubscription;
-    ::ll::TypedStorage<8, 16, ::Bedrock::PubSub::Subscription>                mSoundVolumeOptionSubscription;
-    ::ll::TypedStorage<8, 16, ::Bedrock::PubSub::Subscription>                mMusicVolumeOptionSubscription;
-    ::ll::TypedStorage<8, 16, ::Bedrock::PubSub::Subscription>                mTextToSpeechVolumeOptionSubscription;
-    ::ll::TypedStorage<8, 16, ::Bedrock::PubSub::Subscription>                mOnPauseStateChangeSubscription;
-    ::ll::TypedStorage<8, 24, ::std::vector<::Bedrock::PubSub::Subscription>> mSoundCategoryVolumeOptionSubscriptions;
-    ::ll::TypedStorage<8, 24, ::Bedrock::NonOwnerPointer<::ResourcePackManager>>                mResourceManager;
-    ::ll::TypedStorage<8, 24, ::Bedrock::NonOwnerPointer<::LinkedAssetValidator>>               mLinkedAssetValidator;
-    ::ll::TypedStorage<4, 140, ::VolumeMultipliers<5>>                                          mMusicVolumeMultipliers;
-    ::ll::TypedStorage<4, 4, float>                                                             mMainVolume;
-    ::ll::TypedStorage<4, 4, float>                                                             mTTSVolume;
-    ::ll::TypedStorage<1, 1, bool>                                                              mMuted;
-    ::ll::TypedStorage<1, 1, bool>                                                              mFadeToStopMusic;
-    ::ll::TypedStorage<1, 1, bool>                                                              mSoundsReady;
-    ::ll::TypedStorage<8, 392, ::SoundMapping>                                                  mSounds;
-    ::ll::TypedStorage<8, 16, ::Bedrock::UniqueOwnerPointer<::Audio::OnlineAudioStreamManager>> mOnlineStreamManager;
-    ::ll::TypedStorage<8, 8, ::std::unique_ptr<::StreamingAudioExperiment> const>               mStreamingExperiment;
-    ::ll::TypedStorage<8, 24, ::Bedrock::NonOwnerPointer<::Core::FileSystem>>                   mFileSystem;
-    ::ll::TypedStorage<8, 24, ::Bedrock::NonOwnerPointer<::IFileAccess>>                        mFileAccess;
-    ::ll::TypedStorage<8, 32, ::Core::PathBuffer<::std::string>>                                mDataPath;
-    ::ll::TypedStorage<8, 8, ::gsl::not_null<::std::unique_ptr<::SoundLoadScheduler>> const>    mSoundLoadScheduler;
-    ::ll::TypedStorage<8, 8, ::std::shared_mutex>                                mResourceLoadManagerMutex;
-    ::ll::TypedStorage<8, 24, ::Bedrock::NonOwnerPointer<::ResourceLoadManager>> mResourceLoadManager;
+    ::gsl::not_null<::std::unique_ptr<::SoundSystemBase>> const      mSoundSystem;
+    ::std::unordered_set<uint64>                                     mFrameUniqueSoundSet;
+    ::ll::UntypedStorage<8, LL_PLATVAL_SC(80, 144)>                  mSoundEventRepository;
+    ::std::shared_ptr<::IReadWriteOptions>                           mOptions;
+    ::std::shared_ptr<::TextToSpeechClient>                          mTTSClient;
+    ::Bedrock::PubSub::Subscription                                  mMainVolumeOptionSubscription;
+    ::Bedrock::PubSub::Subscription                                  mSoundVolumeOptionSubscription;
+    ::Bedrock::PubSub::Subscription                                  mMusicVolumeOptionSubscription;
+    ::Bedrock::PubSub::Subscription                                  mTextToSpeechVolumeOptionSubscription;
+    ::Bedrock::PubSub::Subscription                                  mOnPauseStateChangeSubscription;
+    ::std::vector<::Bedrock::PubSub::Subscription>                   mSoundCategoryVolumeOptionSubscriptions;
+    ::Bedrock::NonOwnerPointer<::ResourcePackManager>                mResourceManager;
+    ::Bedrock::NonOwnerPointer<::LinkedAssetValidator>               mLinkedAssetValidator;
+    ::VolumeMultipliers<5>                                           mMusicVolumeMultipliers;
+    float                                                            mMainVolume;
+    float                                                            mTTSVolume;
+    bool                                                             mMuted;
+    bool                                                             mFadeToStopMusic;
+    bool                                                             mSoundsReady;
+    ::SoundMapping                                                   mSounds;
+    ::Bedrock::UniqueOwnerPointer<::Audio::OnlineAudioStreamManager> mOnlineStreamManager;
+    ::std::unique_ptr<::StreamingAudioExperiment> const              mStreamingExperiment;
+    ::Bedrock::NonOwnerPointer<::Core::FileSystem>                   mFileSystem;
+    ::Bedrock::NonOwnerPointer<::IFileAccess>                        mFileAccess;
+    ::Core::PathBuffer<::std::string>                                mDataPath;
+    ::gsl::not_null<::std::unique_ptr<::SoundLoadScheduler>> const   mSoundLoadScheduler;
+    LL_PLATVAL_SC(::std::shared_timed_mutex, ::std::shared_mutex) mResourceLoadManagerMutex;
+    ::Bedrock::NonOwnerPointer<::ResourceLoadManager> mResourceLoadManager;
     // NOLINTEND
 
 public:
     // virtual functions
     // NOLINTBEGIN
-    virtual ~SoundEngine() /*override*/ = default;
+    virtual ~SoundEngine() /*override*/;
 
     virtual void pauseMusic(bool state) /*override*/;
 
@@ -200,12 +200,37 @@ public:
     // NOLINTBEGIN
     MCNAPI void _playMusic(::PlayMusicOptions options, ::SoundItem soundItem);
 
+#if defined(LL_PLAT_A)
+    MCNAPI bool addListener(int handle);
+
+    MCNAPI void closeRawUISoundStream(uint64 handle);
+
+    MCNAPI uint64 createRawUISoundStream(int bitDepth, int channels, float samplingRate);
+
+    MCNAPI void enable(bool status);
+
+    MCNAPI void endRawUISoundStream(uint64 handle);
+
+    MCNAPI void feedRawUISoundStream(uint64 handle, int samples, float** pcm, int channels);
+
+    MCNAPI void flushRawUISoundStreamData(uint64 handle);
+
+    MCNAPI ::SoundMapping const& getSounds() const;
+#endif
+
     MCNAPI void load(
         bool,
         ::Bedrock::NonOwnerPointer<::LinkedAssetValidator>                          validator,
         ::std::shared_ptr<::std::vector<::Bedrock::Resources::PreloadedPathHandle>> preloadHandles
     );
 
+#if defined(LL_PLAT_A)
+    MCNAPI void mute();
+
+    MCNAPI void pauseRawUISoundStream(uint64 handle);
+#endif
+
+#if defined(LL_PLAT_C)
     MCAPI uint64 playFromMemory(
         ::Core::Path const& soundName,
         char const*         data,
@@ -218,6 +243,7 @@ public:
         bool                useLegacyMaxDistance,
         bool                isTTS
     );
+#endif
 
     MCNAPI uint64 playOnlineMusic(
         ::std::string const&                  eventName,
@@ -226,15 +252,75 @@ public:
         ::Audio::SoundStartOptions            startOptions
     );
 
+#if defined(LL_PLAT_A)
+    MCNAPI void playRawUISoundStream(uint64 handle);
+#endif
+
     MCNAPI void registerPauseManagerCallback(::Bedrock::PubSub::Connector<void(bool)>& connector);
 
     MCNAPI void releaseSoundFileHandles();
 
+#if defined(LL_PLAT_A)
+    MCNAPI void removeListener(int handle);
+
+    MCNAPI void resetBiomeMusicVolumeMultiplier();
+
+    MCNAPI void resetJukeboxMusicVolumeMultiplier();
+
+    MCNAPI void setBiomeMusicVolumeMultiplier(float volumeMultiplier);
+
+    MCNAPI void setJukeboxMusicVolumeMultiplier(float volumeMultiplier);
+#endif
+
     MCNAPI void setOptions(::std::shared_ptr<::IReadWriteOptions> options);
+
+#if defined(LL_PLAT_A)
+    MCNAPI void setRawUISoundStreamVolume(uint64 handle, float volume);
+#endif
 
     MCNAPI void setTTSClient(::std::shared_ptr<::TextToSpeechClient> ttsClient);
 
+#if defined(LL_PLAT_A)
+    MCNAPI ::SoundMapping const* tryGetReadySounds() const;
+
+    MCNAPI void unMute();
+#endif
+
+#if defined(LL_PLAT_C)
     MCNAPI void update(::gsl::span<::std::pair<int, ::ListenerState>> listenerStates, float elapsedTime);
+#endif
+
+#if defined(LL_PLAT_A)
+    MCNAPI void update(::gsl::span<::std::pair<int, ::ListenerState>> listenerStates, float elapsedTime);
+#endif
+    // NOLINTEND
+
+public:
+    // special member functions without symbols
+    // NOLINTBEGIN
+    SoundEngine(
+        ::std::unique_ptr<::SoundSystemBase>,
+        ::std::unique_ptr<::Audio::OnlineAudioStreamManager>,
+        ::SoundSystemGUID&,
+        ::Bedrock::NotNullNonOwnerPtr<::Core::FileSystem> const&,
+        ::ResourcePackManager&,
+        ::Bedrock::NotNullNonOwnerPtr<::ResourceLoadManager> const&,
+        ::std::unique_ptr<::StreamingAudioExperiment>
+    );
+    // NOLINTEND
+
+public:
+    // prevent constructor by default
+    // NOLINTBEGIN
+    SoundEngine();
+    // NOLINTEND
+
+public:
+    // destructor thunk
+    // NOLINTBEGIN
+#if defined(LL_PLAT_A)
+    MCNAPI void $destructor();
+#endif
     // NOLINTEND
 
 public:
@@ -242,15 +328,9 @@ public:
     // NOLINTBEGIN
     MCNAPI void $pauseMusic(bool state);
 
-    MCAPI uint64 $play(
-        ::std::string const&                 name,
-        ::Vec3 const&                        pos,
-        float                                volume,
-        float                                pitch,
-        ::std::optional<::ServerSoundHandle> serverSoundHandle
-    );
+    LL_PLATVAL_SC(MCNAPI, MCAPI) uint64 $play(::std::string const& name, ::Vec3 const& pos, float volume, float pitch, ::std::optional<::ServerSoundHandle> serverSoundHandle);
 
-    MCAPI uint64 $play(::PlaySoundOptions options);
+    LL_PLATVAL_SC(MCNAPI, MCAPI) uint64 $play(::PlaySoundOptions options);
 
     MCNAPI void $stop(::std::string const& name);
 
@@ -278,7 +358,7 @@ public:
 
     MCNAPI ::std::optional<::std::string> $getSubtitle(::std::string const& name) const;
 
-    MCAPI uint64 $playUI(::std::string const& name, float volume, float pitch);
+    LL_PLATVAL_SC(MCNAPI, MCAPI) uint64 $playUI(::std::string const& name, float volume, float pitch);
 
     MCNAPI void $playMusic(::PlayMusicOptions options);
 
@@ -298,12 +378,7 @@ public:
 
     MCNAPI void $stopMusic();
 
-    MCAPI uint64 $registerLoop(
-        ::std::string const&                        name,
-        ::std::function<void(::LoopingSoundState&)> getSoundState,
-        float                                       fadeInDuration,
-        float                                       fadeOutDuration
-    );
+    LL_PLATVAL_SC(MCNAPI, MCAPI) uint64 $registerLoop(::std::string const& name, ::std::function<void(::LoopingSoundState&)> getSoundState, float fadeInDuration, float fadeOutDuration);
 
     MCNAPI void $unregisterLoop(uint64 handle, bool hard);
 
@@ -332,5 +407,13 @@ public:
     $tryGetPlayingSoundAttributes(::ServerSoundHandle serverSoundHandle) const;
 
     MCNAPI ::std::optional<::LoopingSoundAttributes> $tryGetLoopingSoundAttributes(uint64 handle) const;
+    // NOLINTEND
+
+public:
+    // vftables
+    // NOLINTBEGIN
+#if defined(LL_PLAT_A)
+    MCNAPI static void** $vftable();
+#endif
     // NOLINTEND
 };

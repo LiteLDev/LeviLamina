@@ -14,13 +14,9 @@ class Player;
 
 class PlayerUIContainerModel : public ::PlayerUIContainerModelBase {
 public:
-    // prevent constructor by default
-    PlayerUIContainerModel();
-
-public:
     // virtual functions
     // NOLINTBEGIN
-    virtual ~PlayerUIContainerModel() /*override*/ = default;
+    virtual ~PlayerUIContainerModel() /*override*/;
 
     virtual int _getContainerOffset() const /*override*/;
     // NOLINTEND
@@ -28,29 +24,53 @@ public:
 public:
     // member functions
     // NOLINTBEGIN
-    MCAPI PlayerUIContainerModel(::ContainerEnumName containerName, ::Player& player);
+    LL_PLATVAL_CA(MCAPI, MCNAPI) PlayerUIContainerModel(::ContainerEnumName containerName, ::Player& player);
+    // NOLINTEND
+
+public:
+    // prevent constructor by default
+    // NOLINTBEGIN
+    PlayerUIContainerModel();
     // NOLINTEND
 
 public:
     // static functions
     // NOLINTBEGIN
+#if !defined(LL_PLAT_A)
     MCNAPI static ::ContainerCategory _getContainerCategory(::ContainerEnumName containerName);
+#endif
 
+#if defined(LL_PLAT_A)
+    MCNAPI static ::ContainerCategory _getContainerCategory(::ContainerEnumName const containerName);
+#endif
+
+#if !defined(LL_PLAT_A)
     MCNAPI static int _getContainerSize(::ContainerEnumName containerName);
+#endif
+
+#if defined(LL_PLAT_A)
+    MCNAPI static int _getContainerSize(::ContainerEnumName const containerName);
+#endif
     // NOLINTEND
 
 public:
     // constructor thunks
     // NOLINTBEGIN
-    MCAPI void* $ctor(::ContainerEnumName containerName, ::Player& player);
+    LL_PLATVAL_CA(MCAPI, MCNAPI) void* $constructor(::ContainerEnumName containerName, ::Player& player);
+    // NOLINTEND
+
+public:
+    // destructor thunk
+    // NOLINTBEGIN
+#if defined(LL_PLAT_A)
+    MCNAPI void $destructor();
+#endif
     // NOLINTEND
 
 public:
     // virtual function thunks
     // NOLINTBEGIN
     MCNAPI int $_getContainerOffset() const;
-
-
     // NOLINTEND
 
 public:

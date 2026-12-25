@@ -16,18 +16,14 @@ class ConduitWindModel : public ::Model {
 public:
     // member variables
     // NOLINTBEGIN
-    ::ll::TypedStorage<8, 16, ::mce::MaterialPtr> mDefaultMaterial;
-    ::ll::TypedStorage<8, 576, ::ModelPart>       mWind;
+    ::mce::MaterialPtr mDefaultMaterial;
+    ::ModelPart        mWind;
     // NOLINTEND
-
-public:
-    // prevent constructor by default
-    ConduitWindModel();
 
 public:
     // virtual functions
     // NOLINTBEGIN
-    virtual ~ConduitWindModel() /*override*/ = default;
+    virtual ~ConduitWindModel() /*override*/;
 
     virtual void render(::ScreenContext& screenContext) /*override*/;
     // NOLINTEND
@@ -39,14 +35,36 @@ public:
     // NOLINTEND
 
 public:
+    // prevent constructor by default
+    // NOLINTBEGIN
+    ConduitWindModel();
+    // NOLINTEND
+
+public:
     // constructor thunks
     // NOLINTBEGIN
-    MCNAPI void* $ctor(int u, int v, int tw, int th);
+    MCNAPI void* $constructor(int u, int v, int tw, int th);
+    // NOLINTEND
+
+public:
+    // destructor thunk
+    // NOLINTBEGIN
+#if defined(LL_PLAT_A)
+    MCNAPI void $destructor();
+#endif
     // NOLINTEND
 
 public:
     // virtual function thunks
     // NOLINTBEGIN
     MCNAPI void $render(::ScreenContext& screenContext);
+    // NOLINTEND
+
+public:
+    // vftables
+    // NOLINTBEGIN
+#if defined(LL_PLAT_A)
+    MCNAPI static void** $vftable();
+#endif
     // NOLINTEND
 };

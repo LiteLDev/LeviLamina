@@ -11,33 +11,63 @@ class BannerModel : public ::Model {
 public:
     // member variables
     // NOLINTBEGIN
-    ::ll::TypedStorage<8, 576, ::ModelPart>       mFlag;
-    ::ll::TypedStorage<8, 576, ::ModelPart>       mPole;
-    ::ll::TypedStorage<8, 576, ::ModelPart>       mLongPole;
-    ::ll::TypedStorage<8, 576, ::ModelPart>       mBar;
-    ::ll::TypedStorage<8, 16, ::mce::MaterialPtr> mBannerMaterial;
-    ::ll::TypedStorage<8, 16, ::mce::MaterialPtr> mBannerPoleMaterial;
+    ::ModelPart        mFlag;
+    ::ModelPart        mPole;
+    ::ModelPart        mLongPole;
+    ::ModelPart        mBar;
+    ::mce::MaterialPtr mBannerMaterial;
+    ::mce::MaterialPtr mBannerPoleMaterial;
     // NOLINTEND
-
-public:
-    // prevent constructor by default
-    BannerModel();
 
 public:
     // virtual functions
     // NOLINTBEGIN
-    virtual ~BannerModel() /*override*/ = default;
+    virtual ~BannerModel() /*override*/;
     // NOLINTEND
 
 public:
     // member functions
     // NOLINTBEGIN
+#if defined(LL_PLAT_C)
     MCNAPI BannerModel(uint textureWidth, uint textureHeight);
+#endif
+
+#if defined(LL_PLAT_A)
+    MCNAPI BannerModel(uint const textureWidth, uint const textureHeight);
+#endif
+    // NOLINTEND
+
+public:
+    // prevent constructor by default
+    // NOLINTBEGIN
+    BannerModel();
     // NOLINTEND
 
 public:
     // constructor thunks
     // NOLINTBEGIN
-    MCNAPI void* $ctor(uint textureWidth, uint textureHeight);
+#if defined(LL_PLAT_C)
+    MCNAPI void* $constructor(uint textureWidth, uint textureHeight);
+#endif
+
+#if defined(LL_PLAT_A)
+    MCNAPI void* $constructor(uint const textureWidth, uint const textureHeight);
+#endif
+    // NOLINTEND
+
+public:
+    // destructor thunk
+    // NOLINTBEGIN
+#if defined(LL_PLAT_A)
+    MCNAPI void $destructor();
+#endif
+    // NOLINTEND
+
+public:
+    // vftables
+    // NOLINTBEGIN
+#if defined(LL_PLAT_A)
+    MCNAPI static void** $vftable();
+#endif
     // NOLINTEND
 };

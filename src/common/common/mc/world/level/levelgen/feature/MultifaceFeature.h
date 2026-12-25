@@ -3,7 +3,11 @@
 #include "mc/_HeaderOutputPredefine.h"
 
 // auto generated inclusion list
-#include "mc/deps/core/container/small_vector.h"
+#if !defined(LL_PLAT_A)
+#include "mc/deps/core/string/HashedString.h"
+#include "mc/deps/shared_types/legacy/BlockDescriptor.h"
+#include "mc/platform/threading/SpinLockImpl.h"
+#endif
 #include "mc/world/level/block/BlockDescriptor.h"
 #include "mc/world/level/levelgen/feature/IFeature.h"
 
@@ -12,6 +16,7 @@
 class BlockPos;
 class BlockSource;
 class Random;
+namespace Bedrock { template <typename T0, uint T1> class small_vector; }
 // clang-format on
 
 class MultifaceFeature : public ::IFeature {
@@ -22,39 +27,78 @@ public:
 public:
     // member variables
     // NOLINTBEGIN
-    ::ll::TypedStorage<8, 176, ::BlockDescriptor>               mBlock;
-    ::ll::TypedStorage<4, 4, int>                               mSearchRange;
-    ::ll::TypedStorage<1, 1, bool>                              mCanPlaceOnFloor;
-    ::ll::TypedStorage<1, 1, bool>                              mCanPlaceOnCeiling;
-    ::ll::TypedStorage<1, 1, bool>                              mCanPlaceOnWall;
-    ::ll::TypedStorage<4, 4, float>                             mChanceOfSpreading;
-    ::ll::TypedStorage<8, 24, ::std::vector<::BlockDescriptor>> mCanBePlacedOn;
-    ::ll::TypedStorage<8, 24, ::std::vector<uchar>>             mValidDirections;
+    ::BlockDescriptor                mBlock;
+    int                              mSearchRange;
+    bool                             mCanPlaceOnFloor;
+    bool                             mCanPlaceOnCeiling;
+    bool                             mCanPlaceOnWall;
+    float                            mChanceOfSpreading;
+    ::std::vector<::BlockDescriptor> mCanBePlacedOn;
+    ::std::vector<uchar>             mValidDirections;
     // NOLINTEND
 
 public:
     // virtual functions
     // NOLINTBEGIN
     virtual ::std::optional<::BlockPos> place(::IFeature::PlacementContext const& context) const /*override*/;
+
+    virtual ~MultifaceFeature() /*override*/ = default;
     // NOLINTEND
 
 public:
     // member functions
     // NOLINTBEGIN
+#if defined(LL_PLAT_A)
+    MCNAPI MultifaceFeature();
+#endif
+
+#if !defined(LL_PLAT_A)
+    MCNAPI ::std::optional<::BlockPos> _placeBlockIfPossible(
+        ::BlockSource&           region,
+        ::BlockPos const&        pos,
+        ::Random&                random,
+        ::gsl::span<uchar const> placementDirections
+    ) const;
+#endif
+
+#if defined(LL_PLAT_A)
     MCNAPI ::std::optional<::BlockPos> _placeBlockIfPossible(
         ::BlockSource&                 region,
         ::BlockPos const&              pos,
         ::Random&                      random,
         ::gsl::span<uchar const> const placementDirections
     ) const;
+#endif
+    // NOLINTEND
+
+public:
+    // special member functions without symbols
+    // NOLINTBEGIN
+#if !defined(LL_PLAT_A)
+    MultifaceFeature() = default;
+#endif
+    // NOLINTEND
+
+public:
+    // constructor thunks
+    // NOLINTBEGIN
+#if defined(LL_PLAT_A)
+    MCNAPI void* $constructor();
+#endif
+    // NOLINTEND
+
+public:
+    // destructor thunk
+    // NOLINTBEGIN
+#if defined(LL_PLAT_A)
+    MCNAPI void $destructor();
+#endif
     // NOLINTEND
 
 public:
     // virtual function thunks
     // NOLINTBEGIN
     MCNAPI ::std::optional<::BlockPos> $place(::IFeature::PlacementContext const& context) const;
-
-
     // NOLINTEND
 
 public:

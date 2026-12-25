@@ -17,29 +17,36 @@ struct RiverInit : public ::OperationNodeFilters::FilterBase<1, 1, int, ::Biome 
 public:
     // member variables
     // NOLINTBEGIN
-    ::ll::TypedStorage<8, 24, ::std::vector<::Biome const*>> mNoRiverBiomes;
+    ::std::vector<::Biome const*> mNoRiverBiomes;
     // NOLINTEND
 
-#ifdef LL_PLAT_S
-#else // LL_PLAT_C
-public:
-    // prevent constructor by default
-    RiverInit();
-
-#endif
 public:
     // member functions
     // NOLINTBEGIN
-#ifdef LL_PLAT_C
+#if !defined(LL_PLAT_S)
     MCNAPI explicit RiverInit(::BiomeRegistry const& biomeRegistry);
 #endif
     // NOLINTEND
 
 public:
+    // special member functions without symbols
+    // NOLINTBEGIN
+#if defined(LL_PLAT_S)
+    explicit RiverInit(::BiomeRegistry const& biomeRegistry);
+#endif
+    // NOLINTEND
+
+public:
+    // prevent constructor by default
+    // NOLINTBEGIN
+    RiverInit();
+    // NOLINTEND
+
+public:
     // constructor thunks
     // NOLINTBEGIN
-#ifdef LL_PLAT_C
-    MCNAPI void* $ctor(::BiomeRegistry const& biomeRegistry);
+#if !defined(LL_PLAT_S)
+    MCNAPI void* $constructor(::BiomeRegistry const& biomeRegistry);
 #endif
     // NOLINTEND
 };

@@ -13,16 +13,12 @@ struct ScriptInventoryItemEventFilterProcessedData {
 public:
     // member variables
     // NOLINTBEGIN
-    ::ll::TypedStorage<8, 64, ::std::unordered_set<int>>           mProcessedAllowedSlots;
-    ::ll::TypedStorage<8, 64, ::std::unordered_set<::std::string>> mProcessedExcludeItems;
-    ::ll::TypedStorage<8, 24, ::std::vector<::HashedString>>       mProcessedExcludeTags;
-    ::ll::TypedStorage<8, 64, ::std::unordered_set<::std::string>> mProcessedIncludeItems;
-    ::ll::TypedStorage<8, 24, ::std::vector<::HashedString>>       mProcessedIncludeTags;
+    ::std::unordered_set<int>           mProcessedAllowedSlots;
+    ::std::unordered_set<::std::string> mProcessedExcludeItems;
+    ::std::vector<::HashedString>       mProcessedExcludeTags;
+    ::std::unordered_set<::std::string> mProcessedIncludeItems;
+    ::std::vector<::HashedString>       mProcessedIncludeTags;
     // NOLINTEND
-
-public:
-    // prevent constructor by default
-    ScriptInventoryItemEventFilterProcessedData();
 
 public:
     // member functions
@@ -31,25 +27,46 @@ public:
         ::ScriptModuleMinecraft::EventFilters::ScriptInventoryItemEventFilterProcessedData const&
     );
 
+    MCNAPI ~ScriptInventoryItemEventFilterProcessedData();
+
+#if !defined(LL_PLAT_A)
+    MCNAPI ::ScriptModuleMinecraft::EventFilters::ScriptInventoryItemEventFilterProcessedData&
+    operator=(::ScriptModuleMinecraft::EventFilters::ScriptInventoryItemEventFilterProcessedData const&);
+#endif
+
     MCNAPI ::ScriptModuleMinecraft::EventFilters::ScriptInventoryItemEventFilterProcessedData&
     operator=(::ScriptModuleMinecraft::EventFilters::ScriptInventoryItemEventFilterProcessedData&&);
 
-    MCNAPI ::ScriptModuleMinecraft::EventFilters::ScriptInventoryItemEventFilterProcessedData&
-    operator=(::ScriptModuleMinecraft::EventFilters::ScriptInventoryItemEventFilterProcessedData const&);
+#if defined(LL_PLAT_A)
+    MCNAPI ScriptInventoryItemEventFilterProcessedData(
+        ::ScriptModuleMinecraft::EventFilters::ScriptInventoryItemEventFilterProcessedData&&
+    );
+#endif
+    // NOLINTEND
 
-    MCNAPI ~ScriptInventoryItemEventFilterProcessedData();
+public:
+    // prevent constructor by default
+    // NOLINTBEGIN
+#if defined(LL_PLAT_A)
+    ScriptInventoryItemEventFilterProcessedData& operator=(ScriptInventoryItemEventFilterProcessedData const&);
+#endif
     // NOLINTEND
 
 public:
     // constructor thunks
     // NOLINTBEGIN
-    MCNAPI void* $ctor(::ScriptModuleMinecraft::EventFilters::ScriptInventoryItemEventFilterProcessedData const&);
+    MCNAPI void*
+    $constructor(::ScriptModuleMinecraft::EventFilters::ScriptInventoryItemEventFilterProcessedData const&);
+
+#if defined(LL_PLAT_A)
+    MCNAPI void* $constructor(::ScriptModuleMinecraft::EventFilters::ScriptInventoryItemEventFilterProcessedData&&);
+#endif
     // NOLINTEND
 
 public:
     // destructor thunk
     // NOLINTBEGIN
-    MCNAPI void $dtor();
+    MCNAPI void $destructor();
     // NOLINTEND
 };
 

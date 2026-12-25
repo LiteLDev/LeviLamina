@@ -3,7 +3,6 @@
 #include "mc/_HeaderOutputPredefine.h"
 
 // auto generated inclusion list
-#include "mc/external/webrtc/BufferT.h"
 #include "mc/external/webrtc/RtpTransport.h"
 
 // auto generated forward declare list
@@ -15,6 +14,7 @@ namespace webrtc { class ReceivedIpPacket; }
 namespace webrtc { class RtpPacketSinkInterface; }
 namespace webrtc { struct AsyncSocketPacketOptions; }
 namespace webrtc { struct NetworkRoute; }
+namespace webrtc { template <typename T0, bool T1> class BufferT; }
 // clang-format on
 
 namespace webrtc {
@@ -23,27 +23,21 @@ class SrtpTransport : public ::webrtc::RtpTransport {
 public:
     // member variables
     // NOLINTBEGIN
-    ::ll::UntypedStorage<8, 32> mUnkfda4b5;
-    ::ll::UntypedStorage<8, 8>  mUnk1d3d3a;
-    ::ll::UntypedStorage<8, 8>  mUnkd8ecff;
-    ::ll::UntypedStorage<8, 8>  mUnkd64893;
-    ::ll::UntypedStorage<8, 8>  mUnkc48ed5;
-    ::ll::UntypedStorage<4, 8>  mUnk69d279;
-    ::ll::UntypedStorage<4, 8>  mUnk129ed6;
-    ::ll::UntypedStorage<8, 24> mUnk96fea3;
-    ::ll::UntypedStorage<8, 24> mUnk24ab60;
-    ::ll::UntypedStorage<1, 1>  mUnkcc3a05;
-    ::ll::UntypedStorage<1, 1>  mUnke5116d;
-    ::ll::UntypedStorage<4, 4>  mUnkc2972a;
-    ::ll::UntypedStorage<4, 4>  mUnk917354;
-    ::ll::UntypedStorage<8, 8>  mUnkd42084;
+    ::ll::UntypedStorage<8, LL_PLATVAL_CA(32, 24)> mUnkc91683;
+    ::ll::UntypedStorage<8, 8>                     mUnkffd8c7;
+    ::ll::UntypedStorage<8, 8>                     mUnk3ee8b9;
+    ::ll::UntypedStorage<8, 8>                     mUnkfdf960;
+    ::ll::UntypedStorage<8, 8>                     mUnk279b99;
+    ::ll::UntypedStorage<4, 8>                     mUnkcdb0dc;
+    ::ll::UntypedStorage<4, 8>                     mUnkdf8e6c;
+    ::ll::UntypedStorage<8, 24>                    mUnk4dfc1f;
+    ::ll::UntypedStorage<8, 24>                    mUnk6942aa;
+    ::ll::UntypedStorage<1, 1>                     mUnkcc3a05;
+    ::ll::UntypedStorage<1, 1>                     mUnke5116d;
+    ::ll::UntypedStorage<4, 4>                     mUnk63ddd3;
+    ::ll::UntypedStorage<4, 4>                     mUnk122ee5;
+    ::ll::UntypedStorage<8, 8>                     mUnk247297;
     // NOLINTEND
-
-public:
-    // prevent constructor by default
-    SrtpTransport& operator=(SrtpTransport const&);
-    SrtpTransport(SrtpTransport const&);
-    SrtpTransport();
 
 public:
     // virtual functions
@@ -80,9 +74,33 @@ public:
 public:
     // member functions
     // NOLINTBEGIN
+    MCNAPI SrtpTransport(bool rtcp_mux_enabled, ::webrtc::FieldTrialsView const& field_trials);
+
+#if defined(LL_PLAT_A)
+    MCNAPI void CreateSrtpSessions();
+#endif
+
     MCNAPI void EnableExternalAuth();
 
+#if defined(LL_PLAT_A)
+    MCNAPI bool GetRtpAuthParams(uchar** key, int* key_len, int* tag_len);
+
+    MCNAPI bool GetSrtpOverhead(int* srtp_overhead) const;
+
+    MCNAPI bool IsExternalAuthActive() const;
+
+    MCNAPI bool IsExternalAuthEnabled() const;
+#endif
+
     MCNAPI void MaybeUpdateWritableState();
+
+#if defined(LL_PLAT_A)
+    MCNAPI bool ProtectRtcp(::webrtc::CopyOnWriteBuffer& buffer);
+
+    MCNAPI bool ProtectRtp(::webrtc::CopyOnWriteBuffer& buffer);
+
+    MCNAPI bool ProtectRtp(::webrtc::CopyOnWriteBuffer& buffer, int64* index);
+#endif
 
     MCNAPI void ResetParams();
 
@@ -104,19 +122,31 @@ public:
         ::std::vector<int> const&          recv_extension_ids
     );
 
-    MCNAPI SrtpTransport(bool rtcp_mux_enabled, ::webrtc::FieldTrialsView const& field_trials);
+#if defined(LL_PLAT_A)
+    MCNAPI bool UnprotectRtcp(::webrtc::CopyOnWriteBuffer& buffer);
+
+    MCNAPI bool UnprotectRtp(::webrtc::CopyOnWriteBuffer& buffer);
+#endif
+    // NOLINTEND
+
+public:
+    // prevent constructor by default
+    // NOLINTBEGIN
+    SrtpTransport& operator=(SrtpTransport const&);
+    SrtpTransport();
+    SrtpTransport(SrtpTransport const&);
     // NOLINTEND
 
 public:
     // constructor thunks
     // NOLINTBEGIN
-    MCNAPI void* $ctor(bool rtcp_mux_enabled, ::webrtc::FieldTrialsView const& field_trials);
+    MCNAPI void* $constructor(bool rtcp_mux_enabled, ::webrtc::FieldTrialsView const& field_trials);
     // NOLINTEND
 
 public:
     // destructor thunk
     // NOLINTBEGIN
-    MCNAPI void $dtor();
+    MCNAPI void $destructor();
     // NOLINTEND
 
 public:
@@ -141,8 +171,6 @@ public:
     MCNAPI void $OnNetworkRouteChanged(::std::optional<::webrtc::NetworkRoute> network_route);
 
     MCNAPI void $OnWritableState(::webrtc::PacketTransportInternal* packet_transport);
-
-
     // NOLINTEND
 
 public:

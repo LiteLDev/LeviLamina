@@ -11,10 +11,26 @@ struct CameraAimAssistSettingsComponent {
 public:
     // member variables
     // NOLINTBEGIN
-    ::ll::TypedStorage<4, 8, ::Vec2>                        mViewFrustumAngle;
-    ::ll::TypedStorage<4, 4, float>                         mViewFrustumDistance;
-    ::ll::TypedStorage<1, 1, ::CameraAimAssist::TargetMode> mTargetMode;
-    ::ll::TypedStorage<8, 48, ::HashedString>               mPriorityPresetId;
-    ::ll::TypedStorage<1, 1, bool>                          mShowDebugRender;
+    ::Vec2                        mViewFrustumAngle;
+    float                         mViewFrustumDistance;
+    ::CameraAimAssist::TargetMode mTargetMode;
+    ::HashedString                mPriorityPresetId;
+    bool                          mShowDebugRender;
+    // NOLINTEND
+
+public:
+    // member functions
+    // NOLINTBEGIN
+#if !defined(LL_PLAT_A)
+    MCNAPI ~CameraAimAssistSettingsComponent();
+#endif
+    // NOLINTEND
+
+public:
+    // destructor thunk
+    // NOLINTBEGIN
+#if !defined(LL_PLAT_A)
+    MCNAPI void $destructor();
+#endif
     // NOLINTEND
 };

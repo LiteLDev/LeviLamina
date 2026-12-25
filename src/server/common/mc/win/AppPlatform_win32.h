@@ -10,7 +10,6 @@
 #include "mc/deps/core/platform/FullscreenMode.h"
 #include "mc/deps/core/platform/UIScalingRules.h"
 #include "mc/platform/OSInformation.h"
-#include "mc/platform/Result.h"
 #include "mc/win/AppPlatformWindows.h"
 
 // auto generated forward declare list
@@ -20,33 +19,32 @@ class IAppPlatformImpl;
 class SecureStorage;
 class SecureStorageKey;
 class WebviewInterface;
+namespace Bedrock { template <typename T0, typename T1> class Result; }
 namespace Core { class Path; }
 namespace Core { class PathView; }
 namespace Webview { class PlatformArguments; }
 namespace dragon::platform { struct SurfaceParameters; }
+struct HICON__;
+struct HWND__;
 // clang-format on
 
 class AppPlatform_win32 : public ::AppPlatformWindows {
 public:
     // member variables
     // NOLINTBEGIN
-    ::ll::TypedStorage<8, 16, ::std::shared_ptr<::HIDController>> mHIDController;
-    ::ll::TypedStorage<8, 8, ::HWND__*>                           mHWnd;
-    ::ll::TypedStorage<8, 8, ::HICON__*>                          mCursor;
-    ::ll::TypedStorage<8, 32, ::Core::PathBuffer<::std::string>>  mDataFolder;
-    ::ll::TypedStorage<8, 32, ::Core::PathBuffer<::std::string>>  mLoggingFolder;
-    ::ll::TypedStorage<1, 1, bool>                                mSimulateTouchWithMouse;
-    ::ll::TypedStorage<1, 1, bool>                                mMouseCapture;
-    ::ll::TypedStorage<8, 8, uint64>                              mPhysicalMemory;
-    ::ll::TypedStorage<8, 8, uint64>                              mVirtualMemory;
-    ::ll::TypedStorage<4, 16, ::tagRECT>                          mSavedWindowSize;
-    ::ll::TypedStorage<4, 4, long>                                mDefaultStyle;
-    ::ll::TypedStorage<8, 40, ::OSInformation>                    mOSInfo;
+    ::std::shared_ptr<::HIDController> mHIDController;
+    ::HWND__*                          mHWnd;
+    ::HICON__*                         mCursor;
+    ::Core::PathBuffer<::std::string>  mDataFolder;
+    ::Core::PathBuffer<::std::string>  mLoggingFolder;
+    bool                               mSimulateTouchWithMouse;
+    bool                               mMouseCapture;
+    uint64                             mPhysicalMemory;
+    uint64                             mVirtualMemory;
+    ::ll::UntypedStorage<4, 16>        mSavedWindowSize;
+    int                                mDefaultStyle;
+    ::OSInformation                    mOSInfo;
     // NOLINTEND
-
-public:
-    // prevent constructor by default
-    AppPlatform_win32();
 
 public:
     // virtual functions
@@ -130,7 +128,7 @@ public:
 
     virtual ::std::string getModelName() /*override*/;
 
-    virtual void setFullscreenMode(::FullscreenMode const fullscreenMode) /*override*/;
+    virtual void setFullscreenMode(::FullscreenMode fullscreenMode) /*override*/;
 
     virtual bool isWebviewSupported() const /*override*/;
 
@@ -164,6 +162,12 @@ public:
     // NOLINTEND
 
 public:
+    // prevent constructor by default
+    // NOLINTBEGIN
+    AppPlatform_win32();
+    // NOLINTEND
+
+public:
     // static functions
     // NOLINTBEGIN
     MCNAPI static void setupWorkingDirectory();
@@ -172,7 +176,7 @@ public:
 public:
     // constructor thunks
     // NOLINTBEGIN
-    MCNAPI void* $ctor(
+    MCNAPI void* $constructor(
         ::std::unique_ptr<::IAppPlatformImpl> impl,
         ::HWND__*                             hWnd,
         ::std::string const&                  dataFolder,
@@ -186,7 +190,7 @@ public:
 public:
     // destructor thunk
     // NOLINTBEGIN
-    MCNAPI void $dtor();
+    MCNAPI void $destructor();
     // NOLINTEND
 
 public:
@@ -268,7 +272,7 @@ public:
 
     MCNAPI ::std::string $getModelName();
 
-    MCNAPI void $setFullscreenMode(::FullscreenMode const fullscreenMode);
+    MCNAPI void $setFullscreenMode(::FullscreenMode fullscreenMode);
 
     MCNAPI bool $isWebviewSupported() const;
 

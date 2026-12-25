@@ -6,6 +6,20 @@ struct OnScreenTextureAnimationPacketPayload {
 public:
     // member variables
     // NOLINTBEGIN
-    ::ll::TypedStorage<4, 4, uint> mEffectID;
+    uint mEffectID;
+    // NOLINTEND
+
+public:
+    // special member functions without symbols
+    // NOLINTBEGIN
+    OnScreenTextureAnimationPacketPayload() = default;
+
+#if !defined(LL_PLAT_A)
+    explicit OnScreenTextureAnimationPacketPayload(uint);
+#endif
+
+#if defined(LL_PLAT_A)
+    explicit OnScreenTextureAnimationPacketPayload(uint const);
+#endif
     // NOLINTEND
 };

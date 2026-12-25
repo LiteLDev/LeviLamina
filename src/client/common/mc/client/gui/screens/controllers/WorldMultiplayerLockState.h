@@ -14,25 +14,33 @@ class WorldMultiplayerLockState : public ::MultiplayerLockState {
 public:
     // member variables
     // NOLINTBEGIN
-    ::ll::TypedStorage<8, 8, ::LevelDataWrapper&> mLevelData;
+    ::LevelDataWrapper& mLevelData;
     // NOLINTEND
-
-public:
-    // prevent constructor by default
-    WorldMultiplayerLockState& operator=(WorldMultiplayerLockState const&);
-    WorldMultiplayerLockState(WorldMultiplayerLockState const&);
-    WorldMultiplayerLockState();
 
 public:
     // virtual functions
     // NOLINTBEGIN
-    virtual ~WorldMultiplayerLockState() /*override*/ = default;
+    virtual ~WorldMultiplayerLockState() /*override*/;
 
     virtual bool isLocked() const /*override*/;
 
     virtual void setLockedByBehaviorPack(bool isLocked) /*override*/;
 
     virtual void setLockedByResourcePack(bool isLocked) /*override*/;
+    // NOLINTEND
+
+public:
+    // special member functions without symbols
+    // NOLINTBEGIN
+    explicit WorldMultiplayerLockState(::LevelDataWrapper&);
+    // NOLINTEND
+
+public:
+    // prevent constructor by default
+    // NOLINTBEGIN
+    WorldMultiplayerLockState& operator=(WorldMultiplayerLockState const&);
+    WorldMultiplayerLockState();
+    WorldMultiplayerLockState(WorldMultiplayerLockState const&);
     // NOLINTEND
 
 public:
@@ -43,5 +51,13 @@ public:
     MCNAPI void $setLockedByBehaviorPack(bool isLocked);
 
     MCNAPI void $setLockedByResourcePack(bool isLocked);
+    // NOLINTEND
+
+public:
+    // vftables
+    // NOLINTBEGIN
+#if defined(LL_PLAT_A)
+    MCNAPI static void** $vftable();
+#endif
     // NOLINTEND
 };

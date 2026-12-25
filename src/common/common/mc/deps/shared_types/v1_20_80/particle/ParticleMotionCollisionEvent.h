@@ -11,8 +11,16 @@ struct ParticleMotionCollisionEvent {
 public:
     // member variables
     // NOLINTBEGIN
-    ::ll::TypedStorage<4, 4, float>           mMinSpeed;
-    ::ll::TypedStorage<8, 48, ::HashedString> mEventName;
+    float          mMinSpeed;
+    ::HashedString mEventName;
+    // NOLINTEND
+
+public:
+    // special member functions without symbols
+    // NOLINTBEGIN
+    ParticleMotionCollisionEvent() = default;
+
+    ParticleMotionCollisionEvent(float, ::HashedString);
     // NOLINTEND
 };
 

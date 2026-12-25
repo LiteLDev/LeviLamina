@@ -3,8 +3,23 @@
 #include "mc/_HeaderOutputPredefine.h"
 
 // auto generated inclusion list
+#include "mc/deps/core/container/EnumSet.h"
+#include "mc/deps/core/math/Vec3.h"
+#include "mc/safety/RedactableString.h"
 #include "mc/world/Container.h"
+#include "mc/world/actor/ActorTerrainInterlockData.h"
+#include "mc/world/inventory/network/ItemStackNetIdVariant.h"
+#include "mc/world/inventory/network/TypedClientNetId.h"
+#include "mc/world/inventory/network/TypedServerNetId.h"
+#include "mc/world/item/ItemStack.h"
+#include "mc/world/item/ItemStackBase.h"
+#include "mc/world/level/block/actor/BlockActor.h"
+#include "mc/world/level/block/actor/BlockActorRendererId.h"
 #include "mc/world/level/block/actor/VanillaBlockActor.h"
+#include "mc/world/level/block/actor/component/IVanillaMainBlockActorComponent.h"
+#include "mc/world/level/block/actor/component/IVanillaRenderBlockActorComponent.h"
+#include "mc/world/level/block/actor/component/IVanillaTickBlockActorComponent.h"
+#include "mc/world/phys/AABB.h"
 
 // auto generated forward declare list
 // clang-format off
@@ -15,21 +30,17 @@ class BlockSource;
 class CompoundTag;
 class DataLoadHelper;
 class ILevel;
-class ItemStack;
 class SaveContext;
+struct ItemStackNetIdTag;
 // clang-format on
 
 class ChiseledBookshelfBlockActor : public ::VanillaBlockActor, public ::Container {
 public:
     // member variables
     // NOLINTBEGIN
-    ::ll::TypedStorage<8, 24, ::std::vector<::ItemStack>> mItems;
-    ::ll::TypedStorage<4, 4, uint>                        mLastInteractedSlot;
+    ::std::vector<::ItemStack> mItems;
+    uint                       mLastInteractedSlot;
     // NOLINTEND
-
-public:
-    // prevent constructor by default
-    ChiseledBookshelfBlockActor();
 
 public:
     // virtual functions
@@ -75,6 +86,8 @@ public:
     virtual ::std::unique_ptr<::BlockActorDataPacket> _getUpdatePacket(::BlockSource&) /*override*/;
 
     virtual void _onUpdatePacket(::CompoundTag const& data, ::BlockSource& region) /*override*/;
+
+    virtual ~ChiseledBookshelfBlockActor() /*override*/ = default;
     // NOLINTEND
 
 public:
@@ -83,18 +96,42 @@ public:
     MCNAPI explicit ChiseledBookshelfBlockActor(::BlockPos const& pos);
 
     MCNAPI void _setItemInternal(int slot, ::ItemStack const& item, bool isLoading);
+
+#if defined(LL_PLAT_A)
+    MCNAPI uint getLastInteractedSlot() const;
+
+    MCNAPI ::ItemStack retrieveBook(int slot);
+#endif
+    // NOLINTEND
+
+public:
+    // prevent constructor by default
+    // NOLINTBEGIN
+    ChiseledBookshelfBlockActor();
     // NOLINTEND
 
 public:
     // static functions
     // NOLINTBEGIN
     MCNAPI static bool allowedItem(::ItemStack const& item);
+
+#if defined(LL_PLAT_A)
+    MCNAPI static ::ChiseledBookshelfBlockActor* tryGet(::BlockSource& region, ::BlockPos const& pos);
+#endif
     // NOLINTEND
 
 public:
     // constructor thunks
     // NOLINTBEGIN
-    MCNAPI void* $ctor(::BlockPos const& pos);
+    MCNAPI void* $constructor(::BlockPos const& pos);
+    // NOLINTEND
+
+public:
+    // destructor thunk
+    // NOLINTBEGIN
+#if defined(LL_PLAT_A)
+    MCNAPI void $destructor();
+#endif
     // NOLINTEND
 
 public:
@@ -141,7 +178,21 @@ public:
     MCNAPI ::std::unique_ptr<::BlockActorDataPacket> $_getUpdatePacket(::BlockSource&);
 
     MCNAPI void $_onUpdatePacket(::CompoundTag const& data, ::BlockSource& region);
+    // NOLINTEND
 
+public:
+    // vftables
+    // NOLINTBEGIN
+#if defined(LL_PLAT_A)
+    MCNAPI static void** $vftable();
 
+    MCNAPI static void** $vftableForContainer();
+
+    MCNAPI static void** $vftableForIVanillaMainBlockActorComponent();
+
+    MCNAPI static void** $vftableForIVanillaRenderBlockActorComponent();
+
+    MCNAPI static void** $vftableForIVanillaTickBlockActorComponent();
+#endif
     // NOLINTEND
 };

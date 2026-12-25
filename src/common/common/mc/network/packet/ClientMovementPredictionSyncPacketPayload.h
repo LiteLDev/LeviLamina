@@ -8,14 +8,33 @@
 #include "mc/deps/vanilla_components/MovementAttributesComponent.h"
 #include "mc/legacy/ActorUniqueID.h"
 
+// auto generated forward declare list
+// clang-format off
+struct ActorUniqueIDComponent;
+// clang-format on
+
 struct ClientMovementPredictionSyncPacketPayload {
 public:
     // member variables
     // NOLINTBEGIN
-    ::ll::TypedStorage<8, 24, ::ActorDataFlagComponent>        mActorDataFlag;
-    ::ll::TypedStorage<4, 12, ::ActorDataBoundingBoxComponent> mActorBoundingBox;
-    ::ll::TypedStorage<4, 72, ::MovementAttributesComponent>   mMovementAttributes;
-    ::ll::TypedStorage<8, 8, ::ActorUniqueID>                  mActorID;
-    ::ll::TypedStorage<1, 1, bool>                             mIsFlying;
+    ::ActorDataFlagComponent        mActorDataFlag;
+    ::ActorDataBoundingBoxComponent mActorBoundingBox;
+    ::MovementAttributesComponent   mMovementAttributes;
+    ::ActorUniqueID                 mActorID;
+    bool                            mIsFlying;
+    // NOLINTEND
+
+public:
+    // special member functions without symbols
+    // NOLINTBEGIN
+    ClientMovementPredictionSyncPacketPayload() = default;
+
+    ClientMovementPredictionSyncPacketPayload(
+        ::ActorDataFlagComponent const&,
+        ::ActorDataBoundingBoxComponent const&,
+        ::MovementAttributesComponent const&,
+        ::ActorUniqueIDComponent const&,
+        bool
+    );
     // NOLINTEND
 };

@@ -3,6 +3,11 @@
 #include "mc/_HeaderOutputPredefine.h"
 
 // auto generated inclusion list
+#if !defined(LL_PLAT_A)
+#include "mc/deps/core/string/HashedString.h"
+#include "mc/deps/shared_types/legacy/BlockDescriptor.h"
+#include "mc/platform/threading/SpinLockImpl.h"
+#endif
 #include "mc/world/level/block/BlockDescriptor.h"
 #include "mc/world/level/levelgen/feature/IFeature.h"
 
@@ -25,40 +30,62 @@ public:
 public:
     // member variables
     // NOLINTBEGIN
-    ::ll::TypedStorage<8, 176, ::BlockDescriptor>               mFiller;
-    ::ll::TypedStorage<8, 176, ::BlockDescriptor>               mInnerLayer;
-    ::ll::TypedStorage<8, 176, ::BlockDescriptor>               mAlternateInnerLayer;
-    ::ll::TypedStorage<8, 176, ::BlockDescriptor>               mMiddleLayer;
-    ::ll::TypedStorage<8, 176, ::BlockDescriptor>               mOuterLayer;
-    ::ll::TypedStorage<8, 24, ::std::vector<::BlockDescriptor>> mInnerPlacements;
-    ::ll::TypedStorage<4, 4, int>                               mMinOuterWallDistance;
-    ::ll::TypedStorage<4, 4, int>                               mMaxOuterWallDistance;
-    ::ll::TypedStorage<4, 4, int>                               mMinDistributionPoints;
-    ::ll::TypedStorage<4, 4, int>                               mMaxDistributionPoints;
-    ::ll::TypedStorage<4, 4, int>                               mMinPointOffset;
-    ::ll::TypedStorage<4, 4, int>                               mMaxPointOffset;
-    ::ll::TypedStorage<4, 4, int>                               mMaxRadius;
-    ::ll::TypedStorage<4, 4, int>                               mCrackPointOffset;
-    ::ll::TypedStorage<4, 4, float>                             mGenerateCrackChance;
-    ::ll::TypedStorage<4, 4, float>                             mBaseCrackSize;
-    ::ll::TypedStorage<4, 4, float>                             mNoiseMultiplier;
-    ::ll::TypedStorage<4, 4, float>                             mUsePotentialPlacementsChance;
-    ::ll::TypedStorage<4, 4, float>                             mUseAlternateLayer0Chance;
-    ::ll::TypedStorage<1, 1, bool>                              mPlacementsRequireLayer0Alternate;
-    ::ll::TypedStorage<4, 4, int>                               mInvalidBlocksThreshold;
+    ::BlockDescriptor                mFiller;
+    ::BlockDescriptor                mInnerLayer;
+    ::BlockDescriptor                mAlternateInnerLayer;
+    ::BlockDescriptor                mMiddleLayer;
+    ::BlockDescriptor                mOuterLayer;
+    ::std::vector<::BlockDescriptor> mInnerPlacements;
+    int                              mMinOuterWallDistance;
+    int                              mMaxOuterWallDistance;
+    int                              mMinDistributionPoints;
+    int                              mMaxDistributionPoints;
+    int                              mMinPointOffset;
+    int                              mMaxPointOffset;
+    int                              mMaxRadius;
+    int                              mCrackPointOffset;
+    float                            mGenerateCrackChance;
+    float                            mBaseCrackSize;
+    float                            mNoiseMultiplier;
+    float                            mUsePotentialPlacementsChance;
+    float                            mUseAlternateLayer0Chance;
+    bool                             mPlacementsRequireLayer0Alternate;
+    int                              mInvalidBlocksThreshold;
     // NOLINTEND
 
 public:
     // virtual functions
     // NOLINTBEGIN
     virtual ::std::optional<::BlockPos> place(::IFeature::PlacementContext const& context) const /*override*/;
+
+    virtual ~GeodeFeature() /*override*/ = default;
+    // NOLINTEND
+
+public:
+    // special member functions without symbols
+    // NOLINTBEGIN
+    GeodeFeature() = default;
+    // NOLINTEND
+
+public:
+    // destructor thunk
+    // NOLINTBEGIN
+#if defined(LL_PLAT_A)
+    MCNAPI void $destructor();
+#endif
     // NOLINTEND
 
 public:
     // virtual function thunks
     // NOLINTBEGIN
-    MCNAPI ::std::optional<::BlockPos> $place(::IFeature::PlacementContext const& context) const;
+    LL_PLATVAL_CA(MCAPI, MCNAPI)::std::optional<::BlockPos> $place(::IFeature::PlacementContext const& context) const;
+    // NOLINTEND
 
-
+public:
+    // vftables
+    // NOLINTBEGIN
+#if defined(LL_PLAT_A)
+    MCNAPI static void** $vftable();
+#endif
     // NOLINTEND
 };

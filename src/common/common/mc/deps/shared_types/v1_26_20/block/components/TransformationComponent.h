@@ -16,17 +16,18 @@ struct TransformationComponent {
 public:
     // member variables
     // NOLINTBEGIN
-    ::ll::TypedStorage<4, 12, ::Vec3> mTranslation;
-    ::ll::TypedStorage<4, 12, ::Vec3> mScale;
-    ::ll::TypedStorage<4, 12, ::Vec3> mScalePivot;
-    ::ll::TypedStorage<4, 12, ::Vec3> mRotation;
-    ::ll::TypedStorage<4, 12, ::Vec3> mRotationPivot;
+    ::Vec3 mTranslation;
+    ::Vec3 mScale;
+    ::Vec3 mScalePivot;
+    ::Vec3 mRotation;
+    ::Vec3 mRotationPivot;
     // NOLINTEND
 
 public:
     // member functions
     // NOLINTBEGIN
-    MCNAPI bool operator==(::SharedTypes::v1_26_20::BlockDefinition::TransformationComponent const&) const;
+    LL_PLATVAL_CA(LL_PLATVAL_SC(MCAPI, MCFOLD), MCNAPI)
+    bool operator==(::SharedTypes::v1_26_20::BlockDefinition::TransformationComponent const&) const;
     // NOLINTEND
 
 public:
@@ -38,8 +39,9 @@ public:
 public:
     // static variables
     // NOLINTBEGIN
-    MCNAPI static ::std::string_view const& NameId();
+    LL_PLATVAL_CA(MCAPI, MCNAPI) static ::std::string_view const& NameId();
 
+#if !defined(LL_PLAT_A)
     MCNAPI static ::std::string_view const& RotationId();
 
     MCNAPI static ::std::string_view const& RotationPivotId();
@@ -49,6 +51,7 @@ public:
     MCNAPI static ::std::string_view const& ScalePivotId();
 
     MCNAPI static ::std::string_view const& TranslationId();
+#endif
     // NOLINTEND
 };
 

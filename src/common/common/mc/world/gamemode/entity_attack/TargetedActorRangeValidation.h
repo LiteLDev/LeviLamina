@@ -8,8 +8,16 @@ struct TargetedActorRangeValidation {
 public:
     // member variables
     // NOLINTBEGIN
-    ::ll::TypedStorage<4, 4, float> mDistance;
-    ::ll::TypedStorage<4, 4, float> mMaximumDistance;
+    float mDistance;
+    float mMaximumDistance;
+    // NOLINTEND
+
+public:
+    // member functions
+    // NOLINTBEGIN
+#if defined(LL_PLAT_A)
+    MCNAPI bool isWithinRange() const;
+#endif
     // NOLINTEND
 };
 

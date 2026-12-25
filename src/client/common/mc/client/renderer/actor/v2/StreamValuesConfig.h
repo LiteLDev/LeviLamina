@@ -14,11 +14,11 @@ struct StreamValuesConfig {
 public:
     // member variables
     // NOLINTBEGIN
-    ::ll::TypedStorage<4, 4, uint>                                   mControllerCount;
-    ::ll::TypedStorage<4, 4, uint>                                   mControllerOffset;
-    ::ll::TypedStorage<8, 8, ::std::vector<::RenderParams*> const*>  mRenderParams;
-    ::ll::TypedStorage<8, 8, ::std::vector<::ActorIndex> const*>     mRenderControllerToActorIndex;
-    ::ll::TypedStorage<8, 8, ::std::vector<::ExpressionNode> const*> mDynamicResources;
-    ::ll::TypedStorage<8, 8, ::std::vector<::ExpressionValue>*>      outputExpressions;
+    uint                                   mControllerCount;
+    uint                                   mControllerOffset;
+    ::std::vector<::RenderParams*> const*  mRenderParams;
+    ::std::vector<::ActorIndex> const*     mRenderControllerToActorIndex;
+    ::std::vector<::ExpressionNode> const* mDynamicResources;
+    ::std::vector<::ExpressionValue>*      outputExpressions;
     // NOLINTEND
 };

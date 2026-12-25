@@ -5,6 +5,9 @@
 // auto generated inclusion list
 #include "mc/deps/core/math/Vec3.h"
 #include "mc/deps/minecraft_renderer/game/ShadowContext.h"
+#if defined(LL_PLAT_A)
+#include "mc/deps/shared_types/legacy/FilterSubject.h"
+#endif
 #include "mc/util/MolangScriptArg.h"
 #include "mc/world/actor/animation/AttachableSlotIndex.h"
 #include "mc/world/level/BlockPos.h"
@@ -13,16 +16,16 @@
 // auto generated forward declare list
 // clang-format off
 class Actor;
+class ActorRenderData;
 class AnimationComponent;
+class BaseActorRenderContext;
 class Block;
 class BlockSource;
+class DataDrivenModel;
 class IBlockWorldGenAPI;
 class ILevel;
 class ItemStackBase;
 class MolangVariableMap;
-class ActorRenderData;
-class BaseActorRenderContext;
-class DataDrivenModel;
 namespace ParticleSystem { class ParticleEmitter; }
 // clang-format on
 
@@ -38,71 +41,69 @@ public:
     public:
         // member variables
         // NOLINTBEGIN
-        ::ll::TypedStorage<4, 4, uint> mIsChild;
+        uint mIsChild;
         // NOLINTEND
     };
 
 public:
     // member variables
     // NOLINTBEGIN
-    ::ll::TypedStorage<8, 8, ::BaseActorRenderContext*>           mBaseActorRenderContext;
-    ::ll::TypedStorage<8, 8, ::MolangVariableMap*>                mVariables;
-    ::ll::TypedStorage<8, 8, ::AnimationComponent*>               mAnimationComponent;
-    ::ll::TypedStorage<8, 8, ::AnimationComponent*>               mRootAnimationComponent;
-    ::ll::TypedStorage<8, 16, ::std::weak_ptr<::DataDrivenModel>> mModel;
-    ::ll::TypedStorage<4, 4, ::ResponseParameterContext>          mSourceContext;
-    ::ll::TypedStorage<8, 8, ::Actor*>                            mActor;
-    ::ll::TypedStorage<8, 8, ::Actor*>                            mOther;
-    ::ll::TypedStorage<8, 8, ::Actor*>                            mPlayer;
-    ::ll::TypedStorage<8, 8, ::Actor*>                            mTarget;
-    ::ll::TypedStorage<8, 8, ::Actor*>                            mParent;
-    ::ll::TypedStorage<8, 8, ::Actor*>                            mBaby;
-    ::ll::TypedStorage<8, 8, ::Actor*>                            mDamager;
-    ::ll::TypedStorage<8, 8, ::ILevel*>                           mLevel;
-    ::ll::TypedStorage<8, 8, ::ItemStackBase*>                    mItemStackBasePtr;
-    ::ll::TypedStorage<8, 8, ::Block const*>                      mBlock;
-    ::ll::TypedStorage<4, 12, ::BlockPos>                         mBlockPos;
-    ::ll::TypedStorage<8, 8, ::BlockSource*>                      mBlockSource;
-    ::ll::TypedStorage<8, 8, ::ActorRenderData*>                  mActorRenderData;
-    ::ll::TypedStorage<8, 8, ::ParticleSystem::ParticleEmitter*>  mParticleEmitter;
-    ::ll::TypedStorage<8, 8, ::IBlockWorldGenAPI*>                mBlockPlacementTarget;
-    ::ll::TypedStorage<2, 2, ushort>                              mSubRenderLayerIndex;
-    ::ll::TypedStorage<8, 64, ::std::function<float()>>           mRandomFunction;
-    ::ll::TypedStorage<4, 4, float>                               mCameraDistance;
-    ::ll::TypedStorage<1, 1, ::ShadowContext>                     mShadowContext;
-    ::ll::TypedStorage<4, 32, float[8]>                           mParams;
-#ifdef LL_PLAT_S
-    ::ll::TypedStorage<8, 88, ::MolangScriptArg> mThisValue;
-    ::ll::TypedStorage<8, 88, ::MolangScriptArg> mScratchValue;
-#else // LL_PLAT_C
-    ::ll::TypedStorage<8, 96, ::MolangScriptArg> mThisValue;
-    ::ll::TypedStorage<8, 96, ::MolangScriptArg> mScratchValue;
-#endif
-    ::ll::TypedStorage<4, 4, float>                 mHeldItemScale;
-    ::ll::TypedStorage<4, 4, ::RenderParams::Flags> mFlags;
-    ::ll::TypedStorage<4, 12, ::Vec3>               mClickPos;
-    ::ll::TypedStorage<4, 4, ::AttachableSlotIndex> mSlotIndex;
-    ::ll::TypedStorage<1, 1, bool>                  mIsDitheringEnabled;
+    ::BaseActorRenderContext*          mBaseActorRenderContext;
+    ::MolangVariableMap*               mVariables;
+    ::AnimationComponent*              mAnimationComponent;
+    ::AnimationComponent*              mRootAnimationComponent;
+    ::std::weak_ptr<::DataDrivenModel> mModel;
+    ::ResponseParameterContext         mSourceContext;
+    ::Actor*                           mActor;
+    ::Actor*                           mOther;
+    ::Actor*                           mPlayer;
+    ::Actor*                           mTarget;
+    ::Actor*                           mParent;
+    ::Actor*                           mBaby;
+    ::Actor*                           mDamager;
+    ::ILevel*                          mLevel;
+    ::ItemStackBase*                   mItemStackBasePtr;
+    ::Block const*                     mBlock;
+    ::BlockPos                         mBlockPos;
+    ::BlockSource*                     mBlockSource;
+    ::ActorRenderData*                 mActorRenderData;
+    ::ParticleSystem::ParticleEmitter* mParticleEmitter;
+    ::IBlockWorldGenAPI*               mBlockPlacementTarget;
+    ushort                             mSubRenderLayerIndex;
+    ::std::function<float()>           mRandomFunction;
+    float                              mCameraDistance;
+    ::ShadowContext                    mShadowContext;
+    float                              mParams[8];
+    ::MolangScriptArg                  mThisValue;
+    ::MolangScriptArg                  mScratchValue;
+    float                              mHeldItemScale;
+    ::RenderParams::Flags              mFlags;
+    ::Vec3                             mClickPos;
+    ::AttachableSlotIndex              mSlotIndex;
+    bool                               mIsDitheringEnabled;
     // NOLINTEND
 
-#ifdef LL_PLAT_S
+#if defined(LL_PLAT_S)
 public:
-    // prevent constructor by default
     RenderParams& operator=(RenderParams const&) = default;
-    RenderParams()                               = default;
-
-#else // LL_PLAT_C
-public:
-    // prevent constructor by default
-    RenderParams() = default;
-
 #endif
+
 public:
     // member functions
     // NOLINTBEGIN
+#if defined(LL_PLAT_A)
+    MCNAPI RenderParams();
+#endif
+
     MCNAPI RenderParams(::RenderParams const&);
 
-    MCAPI ::RenderParams& init(
+    LL_PLATVAL_CA(MCAPI, MCNAPI) ~RenderParams();
+
+#if defined(LL_PLAT_A)
+    MCNAPI ::Actor* getActorTarget(::SharedTypes::Legacy::FilterSubject const subject) const;
+#endif
+
+    LL_PLATVAL_CA(MCAPI, MCNAPI)::RenderParams& init(
         ::BaseActorRenderContext*            baseActorRenderContext,
         ::Actor*                             actor,
         ::AnimationComponent*                animationComponent,
@@ -113,22 +114,62 @@ public:
         bool                                 isDitheringEnabled
     );
 
-#ifdef LL_PLAT_C
+#if defined(LL_PLAT_A)
+    MCNAPI float& operator[](uint64 i);
+
+    MCNAPI void setDefaultRandomNumberFunction();
+#endif
+
+#if defined(LL_PLAT_C)
     MCNAPI ::RenderParams& operator=(::RenderParams const&);
 #endif
 
-    MCAPI ~RenderParams();
+#if defined(LL_PLAT_A)
+    MCNAPI RenderParams(::RenderParams&&);
+#endif
+    // NOLINTEND
+
+public:
+    // special member functions without symbols
+    // NOLINTBEGIN
+#if !defined(LL_PLAT_A)
+    RenderParams() = default;
+#endif
+    // NOLINTEND
+
+public:
+    // prevent constructor by default
+    // NOLINTBEGIN
+#if defined(LL_PLAT_A)
+    RenderParams& operator=(RenderParams const&);
+#endif
+    // NOLINTEND
+
+public:
+    // static functions
+    // NOLINTBEGIN
+#if defined(LL_PLAT_A)
+    MCNAPI static ::RenderParams& getRenderParams(::Actor& actor);
+#endif
     // NOLINTEND
 
 public:
     // constructor thunks
     // NOLINTBEGIN
-    MCNAPI void* $ctor(::RenderParams const&);
+#if defined(LL_PLAT_A)
+    MCNAPI void* $constructor();
+#endif
+
+    MCNAPI void* $constructor(::RenderParams const&);
+
+#if defined(LL_PLAT_A)
+    MCNAPI void* $constructor(::RenderParams&&);
+#endif
     // NOLINTEND
 
 public:
     // destructor thunk
     // NOLINTBEGIN
-    MCAPI void $dtor();
+    LL_PLATVAL_CA(MCAPI, MCNAPI) void $destructor();
     // NOLINTEND
 };

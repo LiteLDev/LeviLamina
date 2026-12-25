@@ -9,18 +9,17 @@
 // clang-format off
 class DataDrivenRendererRegistry;
 class MinecraftGameplayGraphicsResources;
-struct DataDrivenRendererPool;
 namespace mce { struct BufferResourceService; }
+struct DataDrivenRendererPool;
 // clang-format on
 
 struct DataDrivenRendererPreprocessingContext {
 public:
     // member variables
     // NOLINTBEGIN
-    ::ll::TypedStorage<8, 8, ::std::reference_wrapper<::DataDrivenRendererRegistry>> mResources;
-    ::ll::TypedStorage<8, 8, ::ddrv2::PoolHandle<::DataDrivenRendererPool>>          mTargetPool;
-    ::ll::TypedStorage<8, 16, ::std::weak_ptr<::mce::BufferResourceService>>         mBufferResourceService;
-    ::ll::TypedStorage<8, 8, ::std::reference_wrapper<::MinecraftGameplayGraphicsResources>>
-        mMinecraftGameplayGraphicsResources;
+    ::std::reference_wrapper<::DataDrivenRendererRegistry>         mResources;
+    ::ddrv2::PoolHandle<::DataDrivenRendererPool>                  mTargetPool;
+    ::std::weak_ptr<::mce::BufferResourceService>                  mBufferResourceService;
+    ::std::reference_wrapper<::MinecraftGameplayGraphicsResources> mMinecraftGameplayGraphicsResources;
     // NOLINTEND
 };

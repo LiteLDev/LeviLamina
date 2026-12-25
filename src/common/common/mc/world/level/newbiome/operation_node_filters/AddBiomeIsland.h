@@ -17,22 +17,15 @@ class AddBiomeIsland : public ::OperationNodeFilters::FilterBase<3, 3, ::Biome c
 public:
     // member variables
     // NOLINTBEGIN
-    ::ll::TypedStorage<8, 8, ::Biome const*>                 mDefaultIsland;
-    ::ll::TypedStorage<8, 8, ::Biome const*>                 mSpecialIsland;
-    ::ll::TypedStorage<8, 24, ::std::vector<::Biome const*>> mShallowOceanBiomes;
+    ::Biome const*                mDefaultIsland;
+    ::Biome const*                mSpecialIsland;
+    ::std::vector<::Biome const*> mShallowOceanBiomes;
     // NOLINTEND
 
-#ifdef LL_PLAT_S
-#else // LL_PLAT_C
-public:
-    // prevent constructor by default
-    AddBiomeIsland();
-
-#endif
 public:
     // member functions
     // NOLINTBEGIN
-#ifdef LL_PLAT_C
+#if !defined(LL_PLAT_S)
     MCNAPI AddBiomeIsland(
         ::BiomeRegistry const& biomeRegistry,
         ::Biome const&         defaultIslandBiome,
@@ -42,11 +35,32 @@ public:
     // NOLINTEND
 
 public:
+    // special member functions without symbols
+    // NOLINTBEGIN
+#if defined(LL_PLAT_S)
+    AddBiomeIsland(
+        ::BiomeRegistry const& biomeRegistry,
+        ::Biome const&         defaultIslandBiome,
+        ::Biome const&         specialIslandBiome
+    );
+#endif
+    // NOLINTEND
+
+public:
+    // prevent constructor by default
+    // NOLINTBEGIN
+    AddBiomeIsland();
+    // NOLINTEND
+
+public:
     // constructor thunks
     // NOLINTBEGIN
-#ifdef LL_PLAT_C
-    MCNAPI void*
-    $ctor(::BiomeRegistry const& biomeRegistry, ::Biome const& defaultIslandBiome, ::Biome const& specialIslandBiome);
+#if !defined(LL_PLAT_S)
+    MCNAPI void* $constructor(
+        ::BiomeRegistry const& biomeRegistry,
+        ::Biome const&         defaultIslandBiome,
+        ::Biome const&         specialIslandBiome
+    );
 #endif
     // NOLINTEND
 };

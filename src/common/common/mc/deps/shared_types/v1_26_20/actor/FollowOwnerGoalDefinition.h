@@ -16,13 +16,13 @@ struct FollowOwnerGoalDefinition : public ::SharedTypes::BaseGoalDefinition {
 public:
     // member variables
     // NOLINTBEGIN
-    ::ll::TypedStorage<4, 4, float> mSpeedMultiplier;
-    ::ll::TypedStorage<4, 4, float> mStartDistance;
-    ::ll::TypedStorage<4, 4, float> mStopDistance;
-    ::ll::TypedStorage<1, 1, bool>  mCanTeleport;
-    ::ll::TypedStorage<4, 4, int>   mPostTeleportDistance;
-    ::ll::TypedStorage<1, 1, bool>  mIgnoreVibrations;
-    ::ll::TypedStorage<4, 4, float> mMaxDistance;
+    float mSpeedMultiplier;
+    float mStartDistance;
+    float mStopDistance;
+    bool  mCanTeleport;
+    int   mPostTeleportDistance;
+    bool  mIgnoreVibrations;
+    float mMaxDistance;
     // NOLINTEND
 
 public:
@@ -34,7 +34,9 @@ public:
 public:
     // static variables
     // NOLINTBEGIN
-    MCNAPI static ::std::string_view const& NAME();
+#if !defined(LL_PLAT_A)
+    MCAPI static ::std::string_view const& NAME();
+#endif
     // NOLINTEND
 };
 

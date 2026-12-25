@@ -7,13 +7,16 @@
 
 namespace SharedTypes::v1_21_120 {
 
-struct IsBabyDefinition : public ::SharedTypes::ActorFlagDefinition<::SharedTypes::v1_21_120::IsBabyDefinition, 11> {
+struct IsBabyDefinition
+: public ::SharedTypes::ActorFlagDefinition<::SharedTypes::v1_21_120::IsBabyDefinition, (::ActorFlags)11> {
 public:
     // static variables
     // NOLINTBEGIN
-    MCNAPI static ::std::string_view const& NAME();
+#if !defined(LL_PLAT_A)
+    MCAPI static ::std::string_view const& NAME();
 
     MCNAPI static ::std::string_view const& TITLE();
+#endif
     // NOLINTEND
 };
 

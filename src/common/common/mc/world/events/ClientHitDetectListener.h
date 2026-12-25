@@ -28,14 +28,12 @@ public:
 public:
     // virtual function thunks
     // NOLINTBEGIN
-#ifdef LL_PLAT_C
+#if !defined(LL_PLAT_S)
     MCNAPI ::EventResult $onChangedHitResult(::HitResult&);
 
     MCNAPI ::EventResult $onChangedPickHitResult(::HitResult&);
 
     MCNAPI ::EventResult $onContinuousPickHitResult(::HitResult& hitResult);
 #endif
-
-
     // NOLINTEND
 };

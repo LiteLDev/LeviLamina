@@ -9,6 +9,6 @@ struct PlayerSkinLoadedClientEvent {
 public:
     // member variables
     // NOLINTBEGIN
-    ::ll::TypedStorage<8, 24, ::WeakEntityRef> mPlayer;
+    ::WeakEntityRef mPlayer;
     // NOLINTEND
 };

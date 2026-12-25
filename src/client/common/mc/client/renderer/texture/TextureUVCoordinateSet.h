@@ -10,29 +10,25 @@ struct TextureUVCoordinateSet {
 public:
     // member variables
     // NOLINTBEGIN
-    ::ll::TypedStorage<4, 4, float>               weight;
-    ::ll::TypedStorage<4, 4, float>               _u0;
-    ::ll::TypedStorage<4, 4, float>               _v0;
-    ::ll::TypedStorage<4, 4, float>               _u1;
-    ::ll::TypedStorage<4, 4, float>               _v1;
-    ::ll::TypedStorage<2, 2, ushort>              _texSizeW;
-    ::ll::TypedStorage<2, 2, ushort>              _texSizeH;
-    ::ll::TypedStorage<2, 2, ushort>              _sourceImageWidth;
-    ::ll::TypedStorage<2, 2, ushort>              _sourceImageHeight;
-    ::ll::TypedStorage<8, 56, ::ResourceLocation> sourceFileLocation;
-    ::ll::TypedStorage<1, 1, ::IsotropicFaceData> mIsotropicFaceData;
-    ::ll::TypedStorage<2, 2, short>               textureSetTranslationIndex;
-    ::ll::TypedStorage<2, 2, ushort>              mPBRTextureDataHandle;
+    float               weight;
+    float               _u0;
+    float               _v0;
+    float               _u1;
+    float               _v1;
+    ushort              _texSizeW;
+    ushort              _texSizeH;
+    ushort              _sourceImageWidth;
+    ushort              _sourceImageHeight;
+    ::ResourceLocation  sourceFileLocation;
+    ::IsotropicFaceData mIsotropicFaceData;
+    short               textureSetTranslationIndex;
+    ushort              mPBRTextureDataHandle;
     // NOLINTEND
-
-public:
-    // prevent constructor by default
-    TextureUVCoordinateSet(TextureUVCoordinateSet const&);
 
 public:
     // member functions
     // NOLINTBEGIN
-    MCAPI TextureUVCoordinateSet();
+    LL_PLATVAL_SC(MCNAPI, MCAPI) TextureUVCoordinateSet();
 
     MCNAPI TextureUVCoordinateSet(
         float              u0,
@@ -48,25 +44,59 @@ public:
         ushort             sourceImageHeight
     );
 
+    LL_PLATVAL_SC(MCNAPI, MCAPI) TextureUVCoordinateSet(::TextureUVCoordinateSet const&);
+
+    LL_PLATVAL_SC(MCNAPI, MCAPI) ~TextureUVCoordinateSet();
+
     MCNAPI ::TextureUVCoordinateSet getFlippedHorizontal() const;
 
     MCNAPI ::TextureUVCoordinateSet getFlippedVertically() const;
 
-    MCAPI ::TextureUVCoordinateSet& operator=(::TextureUVCoordinateSet const&);
+#if defined(LL_PLAT_A)
+    MCNAPI float offsetHeight(float percent, float startHeight) const;
+
+    MCNAPI float offsetHeightPixel(float pixels, float startHeight) const;
+
+    MCNAPI float offsetWidthPixel(float pixels, float startWidth) const;
+#endif
+
+#if defined(LL_PLAT_C)
+    MCFOLD ::TextureUVCoordinateSet& operator=(::TextureUVCoordinateSet const&);
+
+    MCNAPI ::TextureUVCoordinateSet& operator=(::TextureUVCoordinateSet&&);
+#endif
 
     MCNAPI bool operator==(::TextureUVCoordinateSet const& other) const;
 
-    MCNAPI ::TextureUVCoordinateSet subTexture(float u0ffset, float v0ffset, int sizeW, int sizeH) const;
+#if defined(LL_PLAT_A)
+    MCNAPI void setTextureFrom(::TextureUVCoordinateSet const& source, float u0, float u1, float v0, float v1);
+#endif
 
-    MCAPI ~TextureUVCoordinateSet();
+    MCNAPI ::TextureUVCoordinateSet subTexture(float u0ffset, float v0ffset, int sizeW, int sizeH) const;
+    // NOLINTEND
+
+public:
+    // prevent constructor by default
+    // NOLINTBEGIN
+#if defined(LL_PLAT_A)
+    TextureUVCoordinateSet& operator=(TextureUVCoordinateSet const&);
+#endif
+    // NOLINTEND
+
+public:
+    // static functions
+    // NOLINTBEGIN
+#if defined(LL_PLAT_A)
+    MCNAPI static ::TextureUVCoordinateSet fromOldSystem(int tex);
+#endif
     // NOLINTEND
 
 public:
     // constructor thunks
     // NOLINTBEGIN
-    MCAPI void* $ctor();
+    LL_PLATVAL_SC(MCNAPI, MCAPI) void* $constructor();
 
-    MCNAPI void* $ctor(
+    MCNAPI void* $constructor(
         float              u0,
         float              v0,
         float              u1,
@@ -79,11 +109,13 @@ public:
         ushort             sourceImageWidth,
         ushort             sourceImageHeight
     );
+
+    LL_PLATVAL_SC(MCNAPI, MCAPI) void* $constructor(::TextureUVCoordinateSet const&);
     // NOLINTEND
 
 public:
     // destructor thunk
     // NOLINTBEGIN
-    MCFOLD void $dtor();
+    LL_PLATVAL_SC(MCNAPI, MCFOLD) void $destructor();
     // NOLINTEND
 };

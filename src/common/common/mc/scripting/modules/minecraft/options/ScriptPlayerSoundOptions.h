@@ -7,6 +7,7 @@
 
 // auto generated forward declare list
 // clang-format off
+namespace ScriptModuleMinecraft { struct ScriptSoundOptions; }
 namespace Scripting { struct Error; }
 namespace Scripting { struct InterfaceBinding; }
 // clang-format on
@@ -17,22 +18,50 @@ struct ScriptPlayerSoundOptions {
 public:
     // member variables
     // NOLINTBEGIN
-    ::ll::TypedStorage<4, 16, ::std::optional<::Vec3>> mLocation;
-    ::ll::TypedStorage<4, 8, ::std::optional<float>>   mVolume;
-    ::ll::TypedStorage<4, 8, ::std::optional<float>>   mPitch;
-    ::ll::TypedStorage<4, 8, ::std::optional<int>>     mLoopCount;
+    ::std::optional<::Vec3> mLocation;
+    ::std::optional<float>  mVolume;
+    ::std::optional<float>  mPitch;
+    ::std::optional<int>    mLoopCount;
     // NOLINTEND
 
 public:
     // member functions
     // NOLINTBEGIN
+#if defined(LL_PLAT_A)
+    MCNAPI explicit ScriptPlayerSoundOptions(::ScriptModuleMinecraft::ScriptSoundOptions const& soundOptions);
+
+    MCNAPI int getLoopCount() const;
+
+    MCNAPI float getPitch() const;
+
+    MCNAPI float getVolume() const;
+#endif
+
     MCNAPI ::std::optional<::Scripting::Error> validate() const;
+    // NOLINTEND
+
+public:
+    // special member functions without symbols
+    // NOLINTBEGIN
+    ScriptPlayerSoundOptions() = default;
+
+#if !defined(LL_PLAT_A)
+    explicit ScriptPlayerSoundOptions(::ScriptModuleMinecraft::ScriptSoundOptions const& soundOptions);
+#endif
     // NOLINTEND
 
 public:
     // static functions
     // NOLINTBEGIN
     MCNAPI static ::Scripting::InterfaceBinding bind();
+    // NOLINTEND
+
+public:
+    // constructor thunks
+    // NOLINTBEGIN
+#if defined(LL_PLAT_A)
+    MCNAPI void* $constructor(::ScriptModuleMinecraft::ScriptSoundOptions const& soundOptions);
+#endif
     // NOLINTEND
 };
 

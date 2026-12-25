@@ -23,18 +23,17 @@ public:
     public:
         // member variables
         // NOLINTBEGIN
-        ::ll::TypedStorage<8, 8, ::ddrv2::PoolHandle<::DataDrivenRendererPool>> mPool;
-        ::ll::TypedStorage<4, 4, uint>                                          mRenderControllerIdx;
-        ::ll::TypedStorage<4, 4, uint>                                          mSubRenderLayerIndex;
-        ::ll::TypedStorage<4, 4, uint>                                          mCount;
+        ::ddrv2::PoolHandle<::DataDrivenRendererPool> mPool;
+        uint                                          mRenderControllerIdx;
+        uint                                          mSubRenderLayerIndex;
+        uint                                          mCount;
         // NOLINTEND
     };
 
 public:
     // member variables
     // NOLINTBEGIN
-    ::ll::TypedStorage<8, 24, ::std::vector<::DataDrivenRendererDerivitiveData::RenderControllerEntry>>
-                                                           mRenderControllers;
-    ::ll::TypedStorage<8, 24, ::std::vector<::ActorIndex>> mRenderControllerToActorIdx;
+    ::std::vector<::DataDrivenRendererDerivitiveData::RenderControllerEntry> mRenderControllers;
+    ::std::vector<::ActorIndex>                                              mRenderControllerToActorIdx;
     // NOLINTEND
 };

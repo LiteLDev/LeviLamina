@@ -23,11 +23,11 @@ public:
     public:
         // member variables
         // NOLINTBEGIN
-        ::ll::TypedStorage<8, 8, ::Block const*> mSteep;
-        ::ll::TypedStorage<1, 1, bool>           mNorthSlopes;
-        ::ll::TypedStorage<1, 1, bool>           mSouthSlopes;
-        ::ll::TypedStorage<1, 1, bool>           mWestSlopes;
-        ::ll::TypedStorage<1, 1, bool>           mEastSlopes;
+        ::Block const* mSteep;
+        bool           mNorthSlopes;
+        bool           mSouthSlopes;
+        bool           mWestSlopes;
+        bool           mEastSlopes;
         // NOLINTEND
     };
 
@@ -35,15 +35,21 @@ public:
     public:
         // member variables
         // NOLINTBEGIN
-        ::ll::TypedStorage<1, 1, bool> mEnabled;
+        bool mEnabled;
         // NOLINTEND
     };
 
 public:
     // member variables
     // NOLINTBEGIN
-    ::ll::TypedStorage<8, 16, ::MountainAttributes::SteepMaterial>   mSteepMaterial;
-    ::ll::TypedStorage<1, 1, ::MountainAttributes::TopSlideSettings> mTopSlideSettings;
+    ::MountainAttributes::SteepMaterial    mSteepMaterial;
+    ::MountainAttributes::TopSlideSettings mTopSlideSettings;
+    // NOLINTEND
+
+public:
+    // virtual functions
+    // NOLINTBEGIN
+    virtual ~MountainAttributes() /*override*/ = default;
     // NOLINTEND
 
 public:

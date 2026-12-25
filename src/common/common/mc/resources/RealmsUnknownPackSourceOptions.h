@@ -6,14 +6,17 @@ struct RealmsUnknownPackSourceOptions {
 public:
     // member variables
     // NOLINTBEGIN
-    ::ll::UntypedStorage<8, 8> mUnkd77a80;
-    ::ll::UntypedStorage<1, 1> mUnke94baa;
-    ::ll::UntypedStorage<1, 1> mUnka19a6f;
+    ::ll::UntypedStorage<8, 8> mUnkb4c0fe;
+    ::ll::UntypedStorage<1, 1> mUnkc11163;
+    ::ll::UntypedStorage<1, 1> mUnk419e32;
     // NOLINTEND
 
 public:
     // prevent constructor by default
+    // NOLINTBEGIN
+#if !defined(LL_PLAT_A)
     RealmsUnknownPackSourceOptions& operator=(RealmsUnknownPackSourceOptions const&);
-    RealmsUnknownPackSourceOptions(RealmsUnknownPackSourceOptions const&);
     RealmsUnknownPackSourceOptions();
+#endif
+    // NOLINTEND
 };

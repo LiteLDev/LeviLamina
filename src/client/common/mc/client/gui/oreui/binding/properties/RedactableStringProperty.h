@@ -24,10 +24,39 @@ public:
 public:
     // member variables
     // NOLINTBEGIN
-    ::ll::TypedStorage<8, 200, ::OreUI::Property<::std::string, ::std::string>>  mProperty;
-    ::ll::TypedStorage<8, 72, ::Bedrock::Safety::RedactableString>               mRedactableString;
-    ::ll::TypedStorage<8, 24, ::Bedrock::NotNullNonOwnerPtr<::ProfanityContext>> mProfanityContext;
-    ::ll::TypedStorage<8, 16, ::Bedrock::PubSub::Subscription>                   mProfanityToggleSubscription;
+    ::OreUI::Property<::std::string, ::std::string>   mProperty;
+    ::Bedrock::Safety::RedactableString               mRedactableString;
+    ::Bedrock::NotNullNonOwnerPtr<::ProfanityContext> mProfanityContext;
+    ::Bedrock::PubSub::Subscription                   mProfanityToggleSubscription;
+    // NOLINTEND
+
+public:
+    // member functions
+    // NOLINTBEGIN
+    MCNAPI ~RedactableStringProperty();
+    // NOLINTEND
+
+public:
+    // special member functions without symbols
+    // NOLINTBEGIN
+    RedactableStringProperty(
+        ::std::string,
+        ::OreUI::Detail::IPropertyObject* const,
+        ::Bedrock::NotNullNonOwnerPtr<::ProfanityContext>,
+        ::Bedrock::Safety::RedactableString
+    );
+    // NOLINTEND
+
+public:
+    // prevent constructor by default
+    // NOLINTBEGIN
+    RedactableStringProperty();
+    // NOLINTEND
+
+public:
+    // destructor thunk
+    // NOLINTBEGIN
+    MCNAPI void $destructor();
     // NOLINTEND
 };
 

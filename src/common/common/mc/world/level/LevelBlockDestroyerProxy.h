@@ -33,6 +33,8 @@ public:
         ::Block const&    block,
         ::Actor const*    actorContext
     ) /*override*/;
+
+    virtual ~LevelBlockDestroyerProxy() /*override*/ = default;
     // NOLINTEND
 
 public:
@@ -48,7 +50,13 @@ public:
 
     MCNAPI void
     $dropResources(::BlockSource& region, ::BlockPos const& pos, ::Block const& block, ::Actor const* actorContext);
+    // NOLINTEND
 
-
+public:
+    // vftables
+    // NOLINTBEGIN
+#if defined(LL_PLAT_A)
+    MCNAPI static void** $vftable();
+#endif
     // NOLINTEND
 };

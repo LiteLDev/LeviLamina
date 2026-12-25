@@ -13,7 +13,7 @@ struct RegionRegistry {
 public:
     // member variables
     // NOLINTBEGIN
-    ::ll::TypedStorage<8, 64, ::std::unordered_map<::std::string, ::glm::ivec2>> mRegions;
+    ::std::unordered_map<::std::string, ::glm::ivec2> mRegions;
     // NOLINTEND
 
 public:

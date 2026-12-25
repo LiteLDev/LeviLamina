@@ -11,8 +11,8 @@ struct SampledLightValues {
 public:
     // member variables
     // NOLINTBEGIN
-    ::ll::TypedStorage<4, 8, ::Vec2> mLightUvs;
-    ::ll::TypedStorage<4, 4, float>  mAoValue;
+    ::Vec2 mLightUvs;
+    float  mAoValue;
     // NOLINTEND
 };
 

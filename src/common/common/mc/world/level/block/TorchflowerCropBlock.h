@@ -3,8 +3,17 @@
 #include "mc/_HeaderOutputPredefine.h"
 
 // auto generated inclusion list
+#include "mc/deps/core/string/HashedString.h"
+#include "mc/deps/shared_types/legacy/BlockDescriptor.h"
+#include "mc/platform/threading/SpinLockImpl.h"
 #include "mc/world/item/FertilizerType.h"
+#include "mc/world/level/block/BlockDescriptor.h"
+#include "mc/world/level/block/BlockType.h"
 #include "mc/world/level/block/CropBlock.h"
+#include "mc/world/level/block/CropGrowthTarget.h"
+#include "mc/world/level/block/CropParams.h"
+#include "mc/world/level/block/CropPlacementSurface.h"
+#include "mc/world/level/block/FoliageBlock.h"
 
 // auto generated forward declare list
 // clang-format off
@@ -18,10 +27,6 @@ class ItemInstance;
 // clang-format on
 
 class TorchflowerCropBlock : public ::CropBlock {
-public:
-    // prevent constructor by default
-    TorchflowerCropBlock();
-
 public:
     // virtual functions
     // NOLINTBEGIN
@@ -47,6 +52,8 @@ public:
     virtual bool
     onFertilized(::BlockSource& region, ::BlockPos const& pos, ::Actor* actor, ::FertilizerType fType) const
         /*override*/;
+
+    virtual ~TorchflowerCropBlock() /*override*/ = default;
     // NOLINTEND
 
 public:
@@ -56,9 +63,15 @@ public:
     // NOLINTEND
 
 public:
+    // prevent constructor by default
+    // NOLINTBEGIN
+    TorchflowerCropBlock();
+    // NOLINTEND
+
+public:
     // constructor thunks
     // NOLINTBEGIN
-    MCNAPI void* $ctor(::std::string const& nameId, int id);
+    MCNAPI void* $constructor(::std::string const& nameId, int id);
     // NOLINTEND
 
 public:
@@ -85,8 +98,6 @@ public:
 
     MCNAPI bool
     $onFertilized(::BlockSource& region, ::BlockPos const& pos, ::Actor* actor, ::FertilizerType fType) const;
-
-
     // NOLINTEND
 
 public:

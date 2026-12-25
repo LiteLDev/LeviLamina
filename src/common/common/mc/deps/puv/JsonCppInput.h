@@ -4,6 +4,8 @@
 
 // auto generated inclusion list
 #include "mc/deps/core/sem_ver/SemVersion.h"
+#include "mc/deps/core/sem_ver/SemVersionBase.h"
+#include "mc/deps/core/string/StaticOptimizedString.h"
 #include "mc/deps/json/Value.h"
 #include "mc/deps/puv/Input.h"
 
@@ -13,13 +15,9 @@ class JsonCppInput : public ::Puv::Input {
 public:
     // member variables
     // NOLINTBEGIN
-    ::ll::TypedStorage<8, 16, ::Json::Value> mData;
-    ::ll::TypedStorage<8, 24, ::SemVersion>  mVersion;
+    ::Json::Value mData;
+    ::SemVersion  mVersion;
     // NOLINTEND
-
-public:
-    // prevent constructor by default
-    JsonCppInput();
 
 public:
     // virtual functions
@@ -28,25 +26,47 @@ public:
 
     virtual ::Puv::Input::Data data() const /*override*/;
 
-    virtual ~JsonCppInput() /*override*/;
+    virtual ~JsonCppInput() /*override*/ = default;
     // NOLINTEND
 
 public:
     // member functions
     // NOLINTBEGIN
+#if defined(LL_PLAT_A)
+    MCNAPI explicit JsonCppInput(::Json::Value json);
+#endif
+
     MCNAPI JsonCppInput(::Json::Value json, ::SemVersion version);
+    // NOLINTEND
+
+public:
+    // special member functions without symbols
+    // NOLINTBEGIN
+#if !defined(LL_PLAT_A)
+    explicit JsonCppInput(::Json::Value json);
+#endif
+    // NOLINTEND
+
+public:
+    // prevent constructor by default
+    // NOLINTBEGIN
+    JsonCppInput();
     // NOLINTEND
 
 public:
     // constructor thunks
     // NOLINTBEGIN
-    MCNAPI void* $ctor(::Json::Value json, ::SemVersion version);
+#if defined(LL_PLAT_A)
+    MCNAPI void* $constructor(::Json::Value json);
+#endif
+
+    MCNAPI void* $constructor(::Json::Value json, ::SemVersion version);
     // NOLINTEND
 
 public:
     // destructor thunk
     // NOLINTBEGIN
-    MCNAPI void $dtor();
+    MCNAPI void $destructor();
     // NOLINTEND
 
 public:
@@ -55,8 +75,6 @@ public:
     MCNAPI ::SemVersion $version() const;
 
     MCNAPI ::Puv::Input::Data $data() const;
-
-
     // NOLINTEND
 
 public:

@@ -14,15 +14,18 @@ class RenderContext {
 public:
     // member variables
     // NOLINTBEGIN
-    ::ll::TypedStorage<8, 8, ::BaseActorRenderContext&>  mEntityContext;
-    ::ll::TypedStorage<8, 8, ::FrameRenderObject const&> mFrameRenderObject;
+    ::BaseActorRenderContext&  mEntityContext;
+    ::FrameRenderObject const& mFrameRenderObject;
     // NOLINTEND
 
 public:
     // prevent constructor by default
+    // NOLINTBEGIN
+#if defined(LL_PLAT_C)
     RenderContext& operator=(RenderContext const&);
-    RenderContext(RenderContext const&);
     RenderContext();
+#endif
+    // NOLINTEND
 };
 
 } // namespace rendergraph

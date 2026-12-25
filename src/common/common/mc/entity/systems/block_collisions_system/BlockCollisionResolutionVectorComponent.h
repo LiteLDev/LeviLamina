@@ -11,7 +11,7 @@ struct BlockCollisionResolutionVectorComponent {
 public:
     // member variables
     // NOLINTBEGIN
-    ::ll::TypedStorage<4, 12, ::Vec3> mValue;
+    ::Vec3 mValue;
     // NOLINTEND
 };
 

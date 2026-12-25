@@ -8,16 +8,19 @@ struct ScriptNetSerializeResult {
 public:
     // member variables
     // NOLINTBEGIN
-    ::ll::UntypedStorage<8, 32> mUnk6a61e5;
-    ::ll::UntypedStorage<8, 32> mUnkd7a2e3;
-    ::ll::UntypedStorage<4, 8>  mUnk4f9996;
+    ::ll::UntypedStorage<8, LL_PLATVAL_CA(32, 24)> mUnkbedf62;
+    ::ll::UntypedStorage<8, LL_PLATVAL_CA(32, 24)> mUnk717a81;
+    ::ll::UntypedStorage<4, 8>                     mUnk7ccde9;
     // NOLINTEND
 
 public:
     // prevent constructor by default
+    // NOLINTBEGIN
+#if !defined(LL_PLAT_A)
     ScriptNetSerializeResult& operator=(ScriptNetSerializeResult const&);
-    ScriptNetSerializeResult(ScriptNetSerializeResult const&);
     ScriptNetSerializeResult();
+#endif
+    // NOLINTEND
 };
 
 } // namespace ScriptModuleMinecraftNet

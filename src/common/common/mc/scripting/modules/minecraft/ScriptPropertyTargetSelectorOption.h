@@ -33,36 +33,34 @@ public:
 public:
     // member variables
     // NOLINTBEGIN
-    ::ll::TypedStorage<8, 32, ::std::string>        mPropertyId;
-    ::ll::TypedStorage<1, 2, ::std::optional<bool>> mExclude;
-    ::ll::TypedStorage<
-        8,
-        64,
-        ::std::optional<::std::variant<
-            bool,
-            ::std::string,
-            ::std::variant<
-                ::ScriptModuleMinecraft::LessThanComparison,
-                ::ScriptModuleMinecraft::LessThanOrEqualsComparison,
-                ::ScriptModuleMinecraft::GreaterThanComparison,
-                ::ScriptModuleMinecraft::GreaterThanOrEqualsComparison,
-                ::ScriptModuleMinecraft::EqualsComparison,
-                ::ScriptModuleMinecraft::NotEqualsComparison,
-                ::ScriptModuleMinecraft::RangeComparison>>>>
+    ::std::string         mPropertyId;
+    ::std::optional<bool> mExclude;
+    ::std::optional<::std::variant<
+        bool,
+        ::std::string,
+        ::std::variant<
+            ::ScriptModuleMinecraft::LessThanComparison,
+            ::ScriptModuleMinecraft::LessThanOrEqualsComparison,
+            ::ScriptModuleMinecraft::GreaterThanComparison,
+            ::ScriptModuleMinecraft::GreaterThanOrEqualsComparison,
+            ::ScriptModuleMinecraft::EqualsComparison,
+            ::ScriptModuleMinecraft::NotEqualsComparison,
+            ::ScriptModuleMinecraft::RangeComparison>>>
         mValue;
     // NOLINTEND
 
 public:
-    // prevent constructor by default
-    ScriptPropertyTargetSelectorOption();
-
-public:
     // member functions
     // NOLINTBEGIN
+#if !defined(LL_PLAT_A)
     MCNAPI ScriptPropertyTargetSelectorOption(::ScriptModuleMinecraft::ScriptPropertyTargetSelectorOption const&);
 
     MCNAPI ::ScriptModuleMinecraft::ScriptPropertyTargetSelectorOption&
     operator=(::ScriptModuleMinecraft::ScriptPropertyTargetSelectorOption const&);
+
+    MCNAPI ::ScriptModuleMinecraft::ScriptPropertyTargetSelectorOption&
+    operator=(::ScriptModuleMinecraft::ScriptPropertyTargetSelectorOption&&);
+#endif
     // NOLINTEND
 
 public:
@@ -74,7 +72,9 @@ public:
 public:
     // constructor thunks
     // NOLINTBEGIN
-    MCNAPI void* $ctor(::ScriptModuleMinecraft::ScriptPropertyTargetSelectorOption const&);
+#if !defined(LL_PLAT_A)
+    MCNAPI void* $constructor(::ScriptModuleMinecraft::ScriptPropertyTargetSelectorOption const&);
+#endif
     // NOLINTEND
 };
 

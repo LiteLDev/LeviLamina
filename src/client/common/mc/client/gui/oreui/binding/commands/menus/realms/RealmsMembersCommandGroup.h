@@ -20,20 +20,15 @@ class RealmsMembersCommandGroup : public ::OreUI::CommandGroupBase<::OreUI::Real
 public:
     // member variables
     // NOLINTBEGIN
-    ::ll::TypedStorage<8, 24, ::Bedrock::NotNullNonOwnerPtr<::Realms::IRealmsMembers>> mRealmsMembers;
-    ::ll::TypedStorage<8, 336, ::TaskGroup>                                            mTaskGroup;
-    ::ll::TypedStorage<8, 168, ::OreUI::Detail::CallableImpl<void, int64, ::std::string, ::std::vector<::std::string>>>
-        mAddRealmMembers;
+    ::Bedrock::NotNullNonOwnerPtr<::Realms::IRealmsMembers>                                 mRealmsMembers;
+    ::TaskGroup                                                                             mTaskGroup;
+    ::OreUI::Detail::CallableImpl<void, int64, ::std::string, ::std::vector<::std::string>> mAddRealmMembers;
     // NOLINTEND
-
-public:
-    // prevent constructor by default
-    RealmsMembersCommandGroup();
 
 public:
     // virtual functions
     // NOLINTBEGIN
-    virtual ~RealmsMembersCommandGroup() /*override*/ = default;
+    virtual ~RealmsMembersCommandGroup() /*override*/;
     // NOLINTEND
 
 public:
@@ -43,15 +38,37 @@ public:
     // NOLINTEND
 
 public:
+    // prevent constructor by default
+    // NOLINTBEGIN
+    RealmsMembersCommandGroup();
+    // NOLINTEND
+
+public:
     // static variables
     // NOLINTBEGIN
-    MCNAPI static ::std::add_lvalue_reference_t<char const[]> NAME();
+    MCNAPI static ::std::add_lvalue_reference_t<char const[33]> NAME();
     // NOLINTEND
 
 public:
     // constructor thunks
     // NOLINTBEGIN
-    MCNAPI void* $ctor(::OreUI::GameDependencies const& game);
+    MCNAPI void* $constructor(::OreUI::GameDependencies const& game);
+    // NOLINTEND
+
+public:
+    // destructor thunk
+    // NOLINTBEGIN
+#if defined(LL_PLAT_A)
+    MCNAPI void $destructor();
+#endif
+    // NOLINTEND
+
+public:
+    // vftables
+    // NOLINTBEGIN
+#if defined(LL_PLAT_A)
+    MCNAPI static void** $vftable();
+#endif
     // NOLINTEND
 };
 

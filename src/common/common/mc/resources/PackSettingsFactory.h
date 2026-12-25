@@ -5,19 +5,26 @@
 // auto generated inclusion list
 #include "mc/deps/cereal/ReflectionCtx.h"
 #include "mc/deps/core/file/PathBuffer.h"
-#include "mc/deps/core/utility/pub_sub/Publisher.h"
-#include "mc/platform/UUID.h"
-#include "mc/platform/brstd/basic_cstring_view.h"
 
 // auto generated forward declare list
 // clang-format off
 class PackManifest;
 class PackSettings;
-struct PackSettingValueAndDefault;
+#if defined(LL_PLAT_A)
+namespace Bedrock::PubSub { class Subscription; }
+#endif
+namespace Bedrock::PubSub { template <typename T0, typename T1, auto T2> class Publisher; }
 namespace Bedrock::PubSub::ThreadModel { struct MultiThreaded; }
 namespace Core { class Path; }
 namespace Core { class PathView; }
 namespace SharedTypes::v1_26_40::PackSettingsDefinition { struct Document; }
+#if !defined(LL_PLAT_A)
+namespace brstd { template <typename T0, typename T1> class basic_cstring_view; }
+#endif
+namespace mce { class UUID; }
+#if !defined(LL_PLAT_S)
+struct PackSettingValueAndDefault;
+#endif
 // clang-format on
 
 class PackSettingsFactory {
@@ -28,84 +35,59 @@ public:
     // clang-format on
 
     // PackSettingsFactory inner types define
+    using PackIdToSettingsMap = ::std::unordered_map<::mce::UUID, ::std::unique_ptr<::PackSettings>>;
+
     struct Stats {
     public:
         // member variables
         // NOLINTBEGIN
-        ::ll::UntypedStorage<4, 4> mUnkb937a5;
-        ::ll::UntypedStorage<4, 4> mUnk914b4a;
-        ::ll::UntypedStorage<4, 4> mUnk458fcb;
-        ::ll::UntypedStorage<4, 4> mUnk3d0772;
+        ::ll::UntypedStorage<4, 4> mUnk8c22de;
+        ::ll::UntypedStorage<4, 4> mUnkbb6885;
+        ::ll::UntypedStorage<4, 4> mUnk63c315;
+        ::ll::UntypedStorage<4, 4> mUnk448b1c;
         // NOLINTEND
 
     public:
         // prevent constructor by default
+        // NOLINTBEGIN
+#if !defined(LL_PLAT_A)
         Stats& operator=(Stats const&);
-        Stats(Stats const&);
         Stats();
+#endif
+        // NOLINTEND
     };
-
-    using PackIdToSettingsMap = ::std::unordered_map<::mce::UUID, ::std::unique_ptr<::PackSettings>>;
 
 public:
     // member variables
     // NOLINTBEGIN
-    ::ll::TypedStorage<8, 8, uint64 const>                       mMaxGlobalPackSettingEntriesPerFile;
-    ::ll::TypedStorage<8, 32, ::Core::PathBuffer<::std::string>> mGlobalPackSettingsPath;
-    ::ll::TypedStorage<4, 16, ::PackSettingsFactory::Stats>      mStats;
-    ::ll::TypedStorage<8, 128, ::cereal::ReflectionCtx>          mReflectionCtx;
-    ::ll::TypedStorage<
-        8,
-        264,
-        ::Puv::SlicedLoader<
-            ::SharedTypes::v1_26_40::PackSettingsDefinition::Document,
-            nullptr_t,
-            nullptr_t,
-            nullptr_t,
-            ::SharedTypes::v1_26_40::PackSettingsDefinition::Document>>
-        mLoader;
-    ::ll::TypedStorage<
-        8,
-        16,
-        ::std::shared_ptr<::Bedrock::PubSub::Publisher<
-            void(
-                ::mce::UUID const&,
-                ::std::string const&,
-                ::std::variant<float, bool, ::std::string, ::std::vector<::std::string>> const&
-            ),
-            ::Bedrock::PubSub::ThreadModel::MultiThreaded,
-            0>>>
+    uint64 const                                                        mMaxGlobalPackSettingEntriesPerFile;
+    ::Core::PathBuffer<::std::string>                                   mGlobalPackSettingsPath;
+    ::PackSettingsFactory::Stats                                        mStats;
+    ::cereal::ReflectionCtx                                             mReflectionCtx;
+    ::ll::UntypedStorage<LL_PLATVAL_CA(8, 16), LL_PLATVAL_CA(264, 240)> mLoader;
+    ::std::shared_ptr<::Bedrock::PubSub::Publisher<
+        void(
+            ::mce::UUID const&,
+            ::std::string const&,
+            ::std::variant<float, bool, ::std::string, ::std::vector<::std::string>> const&
+        ),
+        ::Bedrock::PubSub::ThreadModel::MultiThreaded,
+        0>>
         mOnChangePublisher;
-    ::ll::TypedStorage<
-        8,
-        8,
-        ::std::unique_ptr<::std::unordered_map<
-            ::mce::UUID,
-            ::std::unique_ptr<::PackSettings, ::std::default_delete<::PackSettings>>>>>
+    ::std::unique_ptr<
+        ::std::unordered_map<::mce::UUID, ::std::unique_ptr<::PackSettings, ::std::default_delete<::PackSettings>>>>
         mGlobalPackSettings;
-    ::ll::TypedStorage<
-        8,
-        64,
-        ::std::unordered_map<::std::string, ::std::unordered_map<::mce::UUID, ::std::unique_ptr<::PackSettings>>>>
-        mWorldPackSettings;
-    ::ll::TypedStorage<8, 8, ::std::unique_ptr<::SharedTypes::v1_26_40::PackSettingsDefinition::Document>>
-        mGlobalUserOverrides;
-    ::ll::TypedStorage<
-        8,
-        64,
-        ::std::
-            unordered_map<::std::string, ::std::unique_ptr<::SharedTypes::v1_26_40::PackSettingsDefinition::Document>>>
+    ::std::unordered_map<::std::string, ::std::unordered_map<::mce::UUID, ::std::unique_ptr<::PackSettings>>>
+                                                                                 mWorldPackSettings;
+    ::std::unique_ptr<::SharedTypes::v1_26_40::PackSettingsDefinition::Document> mGlobalUserOverrides;
+    ::std::unordered_map<::std::string, ::std::unique_ptr<::SharedTypes::v1_26_40::PackSettingsDefinition::Document>>
         mPerWorldUserOverrides;
     // NOLINTEND
 
 public:
-    // prevent constructor by default
-    PackSettingsFactory();
-
-public:
     // virtual functions
     // NOLINTBEGIN
-    virtual ~PackSettingsFactory() = default;
+    virtual ~PackSettingsFactory();
 
     virtual uint64 getAccessTimestamp() const;
     // NOLINTEND
@@ -124,12 +106,14 @@ public:
     MCNAPI ::std::unique_ptr<::SharedTypes::v1_26_40::PackSettingsDefinition::Document>
     _loadUserOverridesFromFile(::Core::Path const& path) const;
 
-#ifdef LL_PLAT_C
+#if !defined(LL_PLAT_S)
     MCNAPI bool _saveUserOverridesToFile(
         ::SharedTypes::v1_26_40::PackSettingsDefinition::Document doc,
         ::Core::Path const&                                       path
     ) const;
+#endif
 
+#if defined(LL_PLAT_A)
     MCNAPI void _syncPackSettingsToSaveDoc(
         ::mce::UUID                                                packId,
         ::PackSettings const&                                      packSettings,
@@ -142,7 +126,17 @@ public:
 
     MCNAPI bool loadPerWorldUserOverrides(::std::string const& worldId, ::Core::Path const& worldPath);
 
-#ifdef LL_PLAT_C
+#if defined(LL_PLAT_A)
+    MCNAPI ::Bedrock::PubSub::Subscription registerObserver(
+        ::std::function<void(
+            ::mce::UUID const&,
+            ::std::string const&,
+            ::std::variant<float, bool, ::std::string, ::std::vector<::std::string>> const&
+        )> callback
+    );
+#endif
+
+#if !defined(LL_PLAT_S)
     MCNAPI bool saveGlobalUserOverrides();
 
     MCNAPI bool savePerWorldUserOverrides(::std::string const& worldId, ::Core::Path const& worldPath);
@@ -154,26 +148,74 @@ public:
     // NOLINTEND
 
 public:
+    // special member functions without symbols
+    // NOLINTBEGIN
+    PackSettingsFactory(::PackSettingsFactory const&) = default;
+
+    PackSettingsFactory(::PackSettingsFactory&&) = default;
+
+    ::PackSettingsFactory& operator=(::PackSettingsFactory const&) = default;
+
+    ::PackSettingsFactory& operator=(::PackSettingsFactory&&) = default;
+    // NOLINTEND
+
+public:
+    // prevent constructor by default
+    // NOLINTBEGIN
+    PackSettingsFactory();
+    // NOLINTEND
+
+public:
+    // static functions
+    // NOLINTBEGIN
+#if defined(LL_PLAT_C)
+    MCNAPI static void _syncPackSettingsToSaveDoc(
+        ::mce::UUID                                                packId,
+        ::PackSettings const&                                      packSettings,
+        ::SharedTypes::v1_26_40::PackSettingsDefinition::Document& userOverrides,
+        bool                                                       includeTimestamp
+    );
+#endif
+    // NOLINTEND
+
+public:
     // static variables
     // NOLINTBEGIN
+#if !defined(LL_PLAT_A)
     MCNAPI static ::brstd::basic_cstring_view<char, ::std::char_traits<char>> const&
     GLOBAL_RESOURCE_PACK_SETTINGS_FILENAME();
 
     MCNAPI static ::brstd::basic_cstring_view<char, ::std::char_traits<char>> const&
     WORLD_BEHAVIOR_PACK_SETTINGS_FILENAME();
+#endif
     // NOLINTEND
 
 public:
     // constructor thunks
     // NOLINTBEGIN
-    MCNAPI void* $ctor(uint64 maxGlobalPackSettingEntriesPerFile, ::std::optional<::Core::PathView> globalPathRoot);
+    MCNAPI void*
+    $constructor(uint64 maxGlobalPackSettingEntriesPerFile, ::std::optional<::Core::PathView> globalPathRoot);
+    // NOLINTEND
+
+public:
+    // destructor thunk
+    // NOLINTBEGIN
+#if defined(LL_PLAT_A)
+    MCNAPI void $destructor();
+#endif
     // NOLINTEND
 
 public:
     // virtual function thunks
     // NOLINTBEGIN
     MCNAPI uint64 $getAccessTimestamp() const;
+    // NOLINTEND
 
-
+public:
+    // vftables
+    // NOLINTBEGIN
+#if defined(LL_PLAT_A)
+    MCNAPI static void** $vftable();
+#endif
     // NOLINTEND
 };

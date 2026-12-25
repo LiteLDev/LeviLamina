@@ -11,16 +11,26 @@ struct StayNearNoteblockGoalDefinition : public ::SharedTypes::BaseGoalDefinitio
 public:
     // member variables
     // NOLINTBEGIN
-    ::ll::TypedStorage<4, 4, float> mSpeed;
-    ::ll::TypedStorage<4, 4, float> mStartDistance;
-    ::ll::TypedStorage<4, 4, float> mStopDistance;
-    ::ll::TypedStorage<4, 4, int>   mListenTime;
+    float mSpeed;
+    float mStartDistance;
+    float mStopDistance;
+    int   mListenTime;
     // NOLINTEND
 
 public:
     // static variables
     // NOLINTBEGIN
-    MCNAPI static ::std::string_view const& NAME();
+#if defined(LL_PLAT_A)
+    MCNAPI static float const& DEFAULT_SPEED();
+
+    MCNAPI static float const& DEFAULT_START_DISTANCE();
+
+    MCNAPI static float const& DEFAULT_STOP_DISTANCE();
+#endif
+
+#if !defined(LL_PLAT_A)
+    MCAPI static ::std::string_view const& NAME();
+#endif
     // NOLINTEND
 };
 

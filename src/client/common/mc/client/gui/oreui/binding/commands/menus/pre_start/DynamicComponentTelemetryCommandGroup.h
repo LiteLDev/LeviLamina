@@ -19,33 +19,24 @@ class DynamicComponentTelemetryCommandGroup
 public:
     // member variables
     // NOLINTBEGIN
-    ::ll::TypedStorage<8, 8, ::OreUI::TelemetryManager&>            mTelemetryManager;
-    ::ll::TypedStorage<8, 168, ::OreUI::Detail::CallableImpl<void>> mRecordDynamicComponentOpened;
-    ::ll::TypedStorage<8, 168, ::OreUI::Detail::CallableImpl<void>> mRecordDynamicComponentClosed;
-    ::ll::TypedStorage<
-        8,
-        168,
-        ::OreUI::Detail::CallableImpl<void, ::std::string, int, ::std::optional<int>, ::std::optional<int>>>
+    ::OreUI::TelemetryManager&          mTelemetryManager;
+    ::OreUI::Detail::CallableImpl<void> mRecordDynamicComponentOpened;
+    ::OreUI::Detail::CallableImpl<void> mRecordDynamicComponentClosed;
+    ::OreUI::Detail::CallableImpl<void, ::std::string, int, ::std::optional<int>, ::std::optional<int>>
         mRecordDynamicElementHoveredOrFocused;
-    ::ll::TypedStorage<
-        8,
-        168,
-        ::OreUI::Detail::CallableImpl<void, ::std::string, int, ::std::optional<int>, ::std::optional<int>>>
+    ::OreUI::Detail::CallableImpl<void, ::std::string, int, ::std::optional<int>, ::std::optional<int>>
         mRecordDynamicElementPressed;
-    ::ll::TypedStorage<
-        8,
-        168,
-        ::OreUI::Detail::CallableImpl<void, ::std::string, int, ::std::optional<int>, ::std::optional<int>>>
-                                                                                   mRecordDynamicElementInView;
-    ::ll::TypedStorage<8, 168, ::OreUI::Detail::CallableImpl<void, ::std::string>> mRecordDynamicElementOutOfView;
-    ::ll::TypedStorage<8, 168, ::OreUI::Detail::CallableImpl<void, float, float>>  mRecordScrollDepth;
+    ::OreUI::Detail::CallableImpl<void, ::std::string, int, ::std::optional<int>, ::std::optional<int>>
+                                                       mRecordDynamicElementInView;
+    ::OreUI::Detail::CallableImpl<void, ::std::string> mRecordDynamicElementOutOfView;
+    ::OreUI::Detail::CallableImpl<void, float, float>  mRecordScrollDepth;
     // NOLINTEND
 
 public:
-    // prevent constructor by default
-    DynamicComponentTelemetryCommandGroup& operator=(DynamicComponentTelemetryCommandGroup const&);
-    DynamicComponentTelemetryCommandGroup(DynamicComponentTelemetryCommandGroup const&);
-    DynamicComponentTelemetryCommandGroup();
+    // virtual functions
+    // NOLINTBEGIN
+    virtual ~DynamicComponentTelemetryCommandGroup() /*override*/ = default;
+    // NOLINTEND
 
 public:
     // member functions
@@ -54,9 +45,33 @@ public:
     // NOLINTEND
 
 public:
+    // prevent constructor by default
+    // NOLINTBEGIN
+    DynamicComponentTelemetryCommandGroup& operator=(DynamicComponentTelemetryCommandGroup const&);
+    DynamicComponentTelemetryCommandGroup();
+    DynamicComponentTelemetryCommandGroup(DynamicComponentTelemetryCommandGroup const&);
+    // NOLINTEND
+
+public:
     // constructor thunks
     // NOLINTBEGIN
-    MCNAPI void* $ctor(::OreUI::GameDependencies const& game);
+    MCNAPI void* $constructor(::OreUI::GameDependencies const& game);
+    // NOLINTEND
+
+public:
+    // destructor thunk
+    // NOLINTBEGIN
+#if defined(LL_PLAT_A)
+    MCNAPI void $destructor();
+#endif
+    // NOLINTEND
+
+public:
+    // vftables
+    // NOLINTBEGIN
+#if defined(LL_PLAT_A)
+    MCNAPI static void** $vftable();
+#endif
     // NOLINTEND
 };
 

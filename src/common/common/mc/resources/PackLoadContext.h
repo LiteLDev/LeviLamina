@@ -21,25 +21,17 @@ class PackLoadContext : public ::PackLoadInfo, public ::BedrockLoadContext {
 public:
     // member variables
     // NOLINTBEGIN
-    ::ll::TypedStorage<8, 32, ::MinEngineVersion> mMinEngineVersion;
-    ::ll::TypedStorage<1, 1, ::PackType>          mPackType;
-    ::ll::TypedStorage<8, 64, ::PackLoadStorage>  mStorage;
+    ::MinEngineVersion mMinEngineVersion;
+    ::PackType         mPackType;
+    ::PackLoadStorage  mStorage;
     // NOLINTEND
-
-public:
-    // prevent constructor by default
-    PackLoadContext();
 
 public:
     // member functions
     // NOLINTBEGIN
-    MCAPI PackLoadContext(
-        ::PackInstance const&                              pack,
-        ::Experiments const&                               experiments,
-        ::Bedrock::NonOwnerPointer<::LinkedAssetValidator> validator
-    );
+    LL_PLATVAL_CA(MCAPI, MCNAPI) PackLoadContext(::PackInstance const& pack, ::Experiments const& experiments, ::Bedrock::NonOwnerPointer<::LinkedAssetValidator> validator);
 
-#ifdef LL_PLAT_C
+#if defined(LL_PLAT_C)
     MCNAPI PackLoadContext(
         ::PackLoadInfo const&                              packLoadInfo,
         ::MinEngineVersion const&                          minEngineVersion,
@@ -47,20 +39,51 @@ public:
     );
 #endif
 
-    MCAPI ~PackLoadContext();
+    LL_PLATVAL_CA(MCAPI, MCNAPI) ~PackLoadContext();
+
+#if defined(LL_PLAT_A)
+    MCNAPI ::BedrockLoadContext const& getBedrockLoadContext() const;
+
+    MCNAPI ::Experiments const& getExperiments() const;
+
+    MCNAPI ::MinEngineVersion const& getMinEngineVersion() const;
+
+    MCNAPI ::PackLoadStorage& getStorage();
+
+    MCNAPI bool isBaseGamePack() const;
+#endif
+    // NOLINTEND
+
+public:
+    // special member functions without symbols
+    // NOLINTBEGIN
+#if !defined(LL_PLAT_C)
+    PackLoadContext(
+        ::PackLoadInfo const&                              packLoadInfo,
+        ::MinEngineVersion const&                          minEngineVersion,
+        ::Bedrock::NonOwnerPointer<::LinkedAssetValidator> validator
+    );
+#endif
+    // NOLINTEND
+
+public:
+    // prevent constructor by default
+    // NOLINTBEGIN
+    PackLoadContext();
     // NOLINTEND
 
 public:
     // constructor thunks
     // NOLINTBEGIN
-    MCAPI void* $ctor(
+    LL_PLATVAL_CA(MCAPI, MCNAPI)
+    void* $constructor(
         ::PackInstance const&                              pack,
         ::Experiments const&                               experiments,
         ::Bedrock::NonOwnerPointer<::LinkedAssetValidator> validator
     );
 
-#ifdef LL_PLAT_C
-    MCNAPI void* $ctor(
+#if defined(LL_PLAT_C)
+    MCNAPI void* $constructor(
         ::PackLoadInfo const&                              packLoadInfo,
         ::MinEngineVersion const&                          minEngineVersion,
         ::Bedrock::NonOwnerPointer<::LinkedAssetValidator> validator
@@ -71,6 +94,6 @@ public:
 public:
     // destructor thunk
     // NOLINTBEGIN
-    MCAPI void $dtor();
+    LL_PLATVAL_CA(MCAPI, MCNAPI) void $destructor();
     // NOLINTEND
 };

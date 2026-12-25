@@ -11,12 +11,22 @@ struct GeneralSettingsScreenControllerProxyCallbacks {
 public:
     // member variables
     // NOLINTBEGIN
-    ::ll::TypedStorage<8, 64, ::std::function<int()>> mGetCurrentLanguageIndex;
-    ::ll::TypedStorage<8, 64, ::std::function<int()>> mGetNumLanguages;
-    ::ll::TypedStorage<8, 64, ::std::function<::std::vector<::std::pair<::std::string, ::std::string>>()>>
-        mGetLanguages;
-    ::ll::TypedStorage<8, 64, ::std::function<::StorageManagementScreenControllerProxy*()>>
-                                                       mGetStorageManagementScreenController;
-    ::ll::TypedStorage<8, 64, ::std::function<void()>> mPushSafeZoneScreen;
+    ::std::function<int()>                                                      mGetCurrentLanguageIndex;
+    ::std::function<int()>                                                      mGetNumLanguages;
+    ::std::function<::std::vector<::std::pair<::std::string, ::std::string>>()> mGetLanguages;
+    ::std::function<::StorageManagementScreenControllerProxy*()>                mGetStorageManagementScreenController;
+    ::std::function<void()>                                                     mPushSafeZoneScreen;
+    // NOLINTEND
+
+public:
+    // member functions
+    // NOLINTBEGIN
+    MCNAPI ~GeneralSettingsScreenControllerProxyCallbacks();
+    // NOLINTEND
+
+public:
+    // destructor thunk
+    // NOLINTBEGIN
+    MCNAPI void $destructor();
     // NOLINTEND
 };

@@ -11,12 +11,15 @@
 
 // auto generated forward declare list
 // clang-format off
+#if defined(LL_PLAT_A)
+class BlockPos;
+#endif
 class PoolAliasBinding;
-struct BiomeIdType;
 namespace br::worldgen { class GenerationStub; }
 namespace br::worldgen { class StructureInstance; }
 namespace br::worldgen { struct GenerationContext; }
 namespace br::worldgen { struct StructureSpawnOverride; }
+struct BiomeIdType;
 // clang-format on
 
 namespace br::worldgen {
@@ -25,21 +28,15 @@ struct Structure {
 public:
     // member variables
     // NOLINTBEGIN
-    ::ll::TypedStorage<1, 1, ::br::worldgen::TerrainAdjustment::Type> mAdjustment;
-    ::ll::TypedStorage<8, 24, ::std::vector<::BiomeIdType>>           mBiomes;
-    ::ll::TypedStorage<8, 32, ::std::string>                          mKey;
-    ::ll::TypedStorage<8, 64, ::std::unordered_map<::SpawnCategory::Type, ::br::worldgen::StructureSpawnOverride>>
-                                                                                    mMobs;
-    ::ll::TypedStorage<1, 1, ::br::worldgen::GenerationStep::Type>                  mStep;
-    ::ll::TypedStorage<8, 48, ::HashedString>                                       mType;
-    ::ll::TypedStorage<4, 4, ::br::worldgen::OnStructurePlacedToken>                mOnPlaced;
-    ::ll::TypedStorage<8, 24, ::std::vector<::std::shared_ptr<::PoolAliasBinding>>> mPoolAliases;
+    ::br::worldgen::TerrainAdjustment::Type                                             mAdjustment;
+    ::std::vector<::BiomeIdType>                                                        mBiomes;
+    ::std::string                                                                       mKey;
+    ::std::unordered_map<::SpawnCategory::Type, ::br::worldgen::StructureSpawnOverride> mMobs;
+    ::br::worldgen::GenerationStep::Type                                                mStep;
+    ::HashedString                                                                      mType;
+    ::br::worldgen::OnStructurePlacedToken                                              mOnPlaced;
+    ::std::vector<::std::shared_ptr<::PoolAliasBinding>>                                mPoolAliases;
     // NOLINTEND
-
-public:
-    // prevent constructor by default
-    Structure& operator=(Structure const&);
-    Structure();
 
 public:
     // virtual functions
@@ -55,20 +52,31 @@ public:
     // NOLINTBEGIN
     MCNAPI Structure(::br::worldgen::Structure const&);
 
-    MCAPI ::std::shared_ptr<::br::worldgen::StructureInstance>
-    generate(::br::worldgen::GenerationContext& context) const;
+    LL_PLATVAL_CA(MCAPI, MCNAPI)::std::shared_ptr<::br::worldgen::StructureInstance> generate(
+        ::br::worldgen::GenerationContext& context
+    ) const;
+
+#if defined(LL_PLAT_A)
+    MCNAPI bool isValidBiome(::br::worldgen::GenerationContext const& context, ::BlockPos pos) const;
+#endif
+    // NOLINTEND
+
+public:
+    // prevent constructor by default
+    // NOLINTBEGIN
+    Structure& operator=(Structure const&);
     // NOLINTEND
 
 public:
     // constructor thunks
     // NOLINTBEGIN
-    MCNAPI void* $ctor(::br::worldgen::Structure const&);
+    MCNAPI void* $constructor(::br::worldgen::Structure const&);
     // NOLINTEND
 
 public:
     // destructor thunk
     // NOLINTBEGIN
-    MCNAPI void $dtor();
+    MCNAPI void $destructor();
     // NOLINTEND
 
 public:

@@ -14,6 +14,7 @@ struct StateVectorComponent;
 // clang-format on
 
 namespace SwimControlSystemImpl {
+
 // functions
 // NOLINTBEGIN
 MCNAPI void doSwimControl(

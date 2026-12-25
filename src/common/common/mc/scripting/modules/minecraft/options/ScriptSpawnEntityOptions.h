@@ -13,15 +13,31 @@ struct ScriptSpawnEntityOptions {
 public:
     // member variables
     // NOLINTBEGIN
-    ::ll::TypedStorage<1, 2, ::std::optional<bool>>           mInitialPersistence;
-    ::ll::TypedStorage<4, 8, ::std::optional<float>>          mInitialRotation;
-    ::ll::TypedStorage<8, 40, ::std::optional<::std::string>> mSpawnEvent;
+    ::std::optional<bool>          mInitialPersistence;
+    ::std::optional<float>         mInitialRotation;
+    ::std::optional<::std::string> mSpawnEvent;
+    // NOLINTEND
+
+public:
+    // member functions
+    // NOLINTBEGIN
+#if !defined(LL_PLAT_A)
+    MCNAPI ~ScriptSpawnEntityOptions();
+#endif
     // NOLINTEND
 
 public:
     // static functions
     // NOLINTBEGIN
     MCNAPI static ::Scripting::InterfaceBinding bind();
+    // NOLINTEND
+
+public:
+    // destructor thunk
+    // NOLINTBEGIN
+#if !defined(LL_PLAT_A)
+    MCNAPI void $destructor();
+#endif
     // NOLINTEND
 };
 

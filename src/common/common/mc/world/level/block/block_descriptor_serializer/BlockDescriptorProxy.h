@@ -19,23 +19,37 @@ struct BlockDescriptorProxy {
 public:
     // member variables
     // NOLINTBEGIN
-    ::ll::TypedStorage<8, 32, ::std::string>                            mName;
-    ::ll::TypedStorage<8, 24, ::BlockDescriptorSerializer::StatesProxy> mStates;
-    ::ll::TypedStorage<8, 32, ::BlockDescriptorSerializer::TagsProxy>   mTags;
+    ::std::string                            mName;
+    ::BlockDescriptorSerializer::StatesProxy mStates;
+    ::BlockDescriptorSerializer::TagsProxy   mTags;
     // NOLINTEND
-
-public:
-    // prevent constructor by default
-    BlockDescriptorProxy();
 
 public:
     // member functions
     // NOLINTBEGIN
-    MCNAPI explicit BlockDescriptorProxy(::SharedTypes::Legacy::BlockDescriptor desc);
-
+#if !defined(LL_PLAT_A)
     MCNAPI BlockDescriptorProxy(::std::string name, ::std::vector<::BlockDescriptor::State> states, ::std::string tags);
 
+    MCNAPI explicit BlockDescriptorProxy(::SharedTypes::Legacy::BlockDescriptor desc);
+#endif
+
     MCNAPI ~BlockDescriptorProxy();
+    // NOLINTEND
+
+public:
+    // special member functions without symbols
+    // NOLINTBEGIN
+#if defined(LL_PLAT_A)
+    BlockDescriptorProxy(::std::string name, ::std::vector<::BlockDescriptor::State> states, ::std::string tags);
+
+    explicit BlockDescriptorProxy(::SharedTypes::Legacy::BlockDescriptor desc);
+#endif
+    // NOLINTEND
+
+public:
+    // prevent constructor by default
+    // NOLINTBEGIN
+    BlockDescriptorProxy();
     // NOLINTEND
 
 public:
@@ -47,15 +61,17 @@ public:
 public:
     // constructor thunks
     // NOLINTBEGIN
-    MCNAPI void* $ctor(::SharedTypes::Legacy::BlockDescriptor desc);
+#if !defined(LL_PLAT_A)
+    MCNAPI void* $constructor(::std::string name, ::std::vector<::BlockDescriptor::State> states, ::std::string tags);
 
-    MCNAPI void* $ctor(::std::string name, ::std::vector<::BlockDescriptor::State> states, ::std::string tags);
+    MCNAPI void* $constructor(::SharedTypes::Legacy::BlockDescriptor desc);
+#endif
     // NOLINTEND
 
 public:
     // destructor thunk
     // NOLINTBEGIN
-    MCNAPI void $dtor();
+    MCNAPI void $destructor();
     // NOLINTEND
 };
 

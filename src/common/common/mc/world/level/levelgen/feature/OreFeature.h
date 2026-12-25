@@ -33,9 +33,25 @@ public:
     public:
         // member variables
         // NOLINTBEGIN
-        ::ll::TypedStorage<8, 8, ::Block const*>                     mBlock;
-        ::ll::TypedStorage<8, 24, ::std::vector<::BlockType const*>> mReplaceableTypes;
-        ::ll::TypedStorage<1, 1, bool>                               mReplaceAny;
+        ::Block const*                    mBlock;
+        ::std::vector<::BlockType const*> mReplaceableTypes;
+        bool                              mReplaceAny;
+        // NOLINTEND
+
+    public:
+        // member functions
+        // NOLINTBEGIN
+#if !defined(LL_PLAT_A)
+        MCNAPI ~AcceleratedRule();
+#endif
+        // NOLINTEND
+
+    public:
+        // destructor thunk
+        // NOLINTBEGIN
+#if !defined(LL_PLAT_A)
+        MCNAPI void $destructor();
+#endif
         // NOLINTEND
     };
 
@@ -43,7 +59,13 @@ public:
     public:
         // member variables
         // NOLINTBEGIN
-        ::ll::TypedStorage<8, 24, ::std::vector<::OreFeature::AcceleratedRule>> mRules;
+        ::std::vector<::OreFeature::AcceleratedRule> mRules;
+        // NOLINTEND
+
+    public:
+        // special member functions without symbols
+        // NOLINTBEGIN
+        ReplaceRulesAccelerator() = default;
         // NOLINTEND
     };
 
@@ -51,9 +73,15 @@ public:
     public:
         // member variables
         // NOLINTBEGIN
-        ::ll::TypedStorage<4, 12, ::Vec3> mCenter;
-        ::ll::TypedStorage<4, 4, float>   mHalfRSqr;
-        ::ll::TypedStorage<4, 4, float>   mHalfR;
+        ::Vec3 mCenter;
+        float  mHalfRSqr;
+        float  mHalfR;
+        // NOLINTEND
+
+    public:
+        // special member functions without symbols
+        // NOLINTBEGIN
+        SphereData() = default;
         // NOLINTEND
     };
 
@@ -61,38 +89,90 @@ public:
     public:
         // member variables
         // NOLINTBEGIN
-        ::ll::TypedStorage<8, 24, ::std::vector<::OreFeature::SphereData>>  mAllSpheres;
-        ::ll::TypedStorage<8, 24, ::std::vector<::OreFeature::SphereData*>> mSpheres;
-        ::ll::TypedStorage<4, 4, uint>                                      mActiveSpheres;
+        ::std::vector<::OreFeature::SphereData>  mAllSpheres;
+        ::std::vector<::OreFeature::SphereData*> mSpheres;
+        uint                                     mActiveSpheres;
+        // NOLINTEND
+
+    public:
+        // member functions
+        // NOLINTBEGIN
+#if defined(LL_PLAT_A)
+        MCNAPI ~ScratchData();
+#endif
+        // NOLINTEND
+
+    public:
+        // destructor thunk
+        // NOLINTBEGIN
+#if defined(LL_PLAT_A)
+        MCNAPI void $destructor();
+#endif
         // NOLINTEND
     };
 
 public:
     // member variables
     // NOLINTBEGIN
-    ::ll::TypedStorage<4, 4, int>                                    mCount;
-    ::ll::TypedStorage<4, 4, float>                                  mCountf;
-    ::ll::TypedStorage<4, 4, float>                                  mCountfInv;
-    ::ll::TypedStorage<4, 4, float>                                  mDiscardChanceOnAirExposure;
-    ::ll::TypedStorage<8, 24, ::std::vector<::ReplaceRule>>          mReplaceRules;
-    ::ll::TypedStorage<4, 4, ::brstd::once_flag>                     mRulesAcceleratorInitFlag;
-    ::ll::TypedStorage<8, 24, ::OreFeature::ReplaceRulesAccelerator> mRulesAccelerator;
+    int                                   mCount;
+    float                                 mCountf;
+    float                                 mCountfInv;
+    float                                 mDiscardChanceOnAirExposure;
+    ::std::vector<::ReplaceRule>          mReplaceRules;
+    ::brstd::once_flag                    mRulesAcceleratorInitFlag;
+    ::OreFeature::ReplaceRulesAccelerator mRulesAccelerator;
     // NOLINTEND
 
 public:
     // virtual functions
     // NOLINTBEGIN
-    virtual ~OreFeature() /*override*/ = default;
+    virtual ~OreFeature() /*override*/;
 
     virtual ::std::optional<::BlockPos> place(::IFeature::PlacementContext const& context) const /*override*/;
     // NOLINTEND
 
 public:
+    // member functions
+    // NOLINTBEGIN
+#if defined(LL_PLAT_A)
+    MCNAPI OreFeature();
+
+    MCNAPI OreFeature(int count, ::std::vector<::ReplaceRule>&& replaceRules);
+#endif
+    // NOLINTEND
+
+public:
+    // special member functions without symbols
+    // NOLINTBEGIN
+#if !defined(LL_PLAT_A)
+    OreFeature() = default;
+
+    OreFeature(int count, ::std::vector<::ReplaceRule>&& replaceRules);
+#endif
+    // NOLINTEND
+
+public:
+    // constructor thunks
+    // NOLINTBEGIN
+#if defined(LL_PLAT_A)
+    MCNAPI void* $constructor();
+
+    MCNAPI void* $constructor(int count, ::std::vector<::ReplaceRule>&& replaceRules);
+#endif
+    // NOLINTEND
+
+public:
+    // destructor thunk
+    // NOLINTBEGIN
+#if defined(LL_PLAT_A)
+    MCNAPI void $destructor();
+#endif
+    // NOLINTEND
+
+public:
     // virtual function thunks
     // NOLINTBEGIN
-    MCAPI ::std::optional<::BlockPos> $place(::IFeature::PlacementContext const& context) const;
-
-
+    LL_PLATVAL_CA(MCAPI, MCNAPI)::std::optional<::BlockPos> $place(::IFeature::PlacementContext const& context) const;
     // NOLINTEND
 
 public:

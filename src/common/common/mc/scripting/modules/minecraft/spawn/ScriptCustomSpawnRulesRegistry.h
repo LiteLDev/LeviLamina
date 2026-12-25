@@ -14,6 +14,7 @@ class IRandom;
 class Mob;
 class ServerLevel;
 namespace br::spawn { struct EntityType; }
+struct ServerScriptManagerEvents;
 // clang-format on
 
 namespace ScriptModuleMinecraft {
@@ -29,27 +30,53 @@ public:
 public:
     // member variables
     // NOLINTBEGIN
-    ::ll::TypedStorage<8, 8, ::ServerLevel&> mLevel;
+    ::ServerLevel& mLevel;
     // NOLINTEND
-
-public:
-    // prevent constructor by default
-    ScriptCustomSpawnRulesRegistry& operator=(ScriptCustomSpawnRulesRegistry const&);
-    ScriptCustomSpawnRulesRegistry(ScriptCustomSpawnRulesRegistry const&);
-    ScriptCustomSpawnRulesRegistry();
 
 public:
     // virtual functions
     // NOLINTBEGIN
     virtual void _onReload() /*override*/;
+
+    virtual ~ScriptCustomSpawnRulesRegistry() /*override*/ = default;
+    // NOLINTEND
+
+public:
+    // member functions
+    // NOLINTBEGIN
+#if defined(LL_PLAT_A)
+    MCNAPI ScriptCustomSpawnRulesRegistry(::ServerScriptManagerEvents& events, ::ServerLevel& level);
+#endif
+    // NOLINTEND
+
+public:
+    // special member functions without symbols
+    // NOLINTBEGIN
+#if !defined(LL_PLAT_A)
+    ScriptCustomSpawnRulesRegistry(::ServerScriptManagerEvents& events, ::ServerLevel& level);
+#endif
+    // NOLINTEND
+
+public:
+    // prevent constructor by default
+    // NOLINTBEGIN
+    ScriptCustomSpawnRulesRegistry& operator=(ScriptCustomSpawnRulesRegistry const&);
+    ScriptCustomSpawnRulesRegistry();
+    ScriptCustomSpawnRulesRegistry(ScriptCustomSpawnRulesRegistry const&);
+    // NOLINTEND
+
+public:
+    // constructor thunks
+    // NOLINTBEGIN
+#if defined(LL_PLAT_A)
+    MCNAPI void* $constructor(::ServerScriptManagerEvents& events, ::ServerLevel& level);
+#endif
     // NOLINTEND
 
 public:
     // virtual function thunks
     // NOLINTBEGIN
     MCNAPI void $_onReload();
-
-
     // NOLINTEND
 
 public:

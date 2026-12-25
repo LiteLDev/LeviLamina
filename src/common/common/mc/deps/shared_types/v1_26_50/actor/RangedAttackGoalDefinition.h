@@ -8,6 +8,9 @@
 
 // auto generated forward declare list
 // clang-format off
+#if defined(LL_PLAT_A)
+namespace SharedTypes::v1_26_40 { struct RangedAttackGoalDefinition; }
+#endif
 namespace cereal { struct ReflectionCtx; }
 // clang-format on
 
@@ -24,21 +27,20 @@ public:
 public:
     // member variables
     // NOLINTBEGIN
-    ::ll::TypedStorage<4, 4, int>                       mBurstShots;
-    ::ll::TypedStorage<4, 4, float>                     mTargetInSightTime;
-    ::ll::TypedStorage<4, 4, float>                     mBurstCooldownTime;
-    ::ll::TypedStorage<4, 4, float>                     mChargeReadyTime;
-    ::ll::TypedStorage<4, 4, float>                     mChargeReloadTime;
-    ::ll::TypedStorage<4, 8, ::SharedTypes::FloatRange> mReloadTime;
-    ::ll::TypedStorage<4, 8, ::SharedTypes::FloatRange> mAttackRange;
-    ::ll::TypedStorage<4, 4, float>                     mMaxRotationX;
-    ::ll::TypedStorage<4, 4, float>                     mMaxHeadRotationY;
-    ::ll::TypedStorage<4, 4, float>                     mRangedFov;
-    ::ll::TypedStorage<4, 4, float>                     mSpeedMultiplier;
-    ::ll::TypedStorage<1, 1, bool>                      mSetPersistent;
-    ::ll::TypedStorage<1, 1, bool>                      mSwing;
-    ::ll::TypedStorage<4, 4, ::SharedTypes::v1_26_50::RangedAttackGoalDefinition::InRangeMovementMode>
-        mInRangeMovementMode;
+    int                                                                      mBurstShots;
+    float                                                                    mTargetInSightTime;
+    float                                                                    mBurstCooldownTime;
+    float                                                                    mChargeReadyTime;
+    float                                                                    mChargeReloadTime;
+    ::SharedTypes::FloatRange                                                mReloadTime;
+    ::SharedTypes::FloatRange                                                mAttackRange;
+    float                                                                    mMaxRotationX;
+    float                                                                    mMaxHeadRotationY;
+    float                                                                    mRangedFov;
+    float                                                                    mSpeedMultiplier;
+    bool                                                                     mSetPersistent;
+    bool                                                                     mSwing;
+    ::SharedTypes::v1_26_50::RangedAttackGoalDefinition::InRangeMovementMode mInRangeMovementMode;
     // NOLINTEND
 
 public:
@@ -51,12 +53,21 @@ public:
     // static functions
     // NOLINTBEGIN
     MCNAPI static void bindType(::cereal::ReflectionCtx& ctx);
+
+#if defined(LL_PLAT_A)
+    MCNAPI static void upgrade(
+        ::SharedTypes::v1_26_40::RangedAttackGoalDefinition const& oldDef,
+        ::SharedTypes::v1_26_50::RangedAttackGoalDefinition&       newDef
+    );
+#endif
     // NOLINTEND
 
 public:
     // static variables
     // NOLINTBEGIN
-    MCNAPI static ::std::string_view const& NAME();
+#if !defined(LL_PLAT_A)
+    MCAPI static ::std::string_view const& NAME();
+#endif
     // NOLINTEND
 };
 

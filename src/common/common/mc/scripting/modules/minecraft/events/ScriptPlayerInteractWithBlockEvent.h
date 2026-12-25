@@ -20,16 +20,12 @@ struct ScriptPlayerInteractWithBlockEvent : public ::ScriptModuleMinecraft::Scri
 public:
     // member variables
     // NOLINTBEGIN
-    ::ll::TypedStorage<8, 32, ::Scripting::StrongTypedObjectHandle<::ScriptModuleMinecraft::ScriptBlock>> mBlock;
-    ::ll::TypedStorage<4, 4, ::ScriptModuleMinecraft::ScriptFacing>                                       mBlockFace;
-    ::ll::TypedStorage<4, 12, ::Vec3> mFaceLocationAbsolute;
-    ::ll::TypedStorage<4, 12, ::Vec3> mFaceLocationRelative;
-    ::ll::TypedStorage<1, 1, bool>    mIsFirstEvent;
+    ::Scripting::StrongTypedObjectHandle<::ScriptModuleMinecraft::ScriptBlock> mBlock;
+    ::ScriptModuleMinecraft::ScriptFacing                                      mBlockFace;
+    ::Vec3                                                                     mFaceLocationAbsolute;
+    ::Vec3                                                                     mFaceLocationRelative;
+    bool                                                                       mIsFirstEvent;
     // NOLINTEND
-
-public:
-    // prevent constructor by default
-    ScriptPlayerInteractWithBlockEvent();
 
 public:
     // member functions
@@ -44,9 +40,15 @@ public:
     // NOLINTEND
 
 public:
+    // prevent constructor by default
+    // NOLINTBEGIN
+    ScriptPlayerInteractWithBlockEvent();
+    // NOLINTEND
+
+public:
     // constructor thunks
     // NOLINTBEGIN
-    MCNAPI void* $ctor(
+    MCNAPI void* $constructor(
         ::Scripting::StrongTypedObjectHandle<::ScriptModuleMinecraft::ScriptPlayer> player,
         ::Scripting::StrongTypedObjectHandle<::ScriptModuleMinecraft::ScriptBlock>  block,
         ::ScriptModuleMinecraft::ScriptFacing                                       blockFace,

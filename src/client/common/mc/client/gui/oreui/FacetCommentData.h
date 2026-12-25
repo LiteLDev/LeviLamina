@@ -4,9 +4,12 @@
 
 // auto generated inclusion list
 #include "mc/client/realms/PostStatus.h"
+#include "mc/deps/core/utility/NonOwnerPointer.h"
 
 // auto generated forward declare list
 // clang-format off
+class DateManager;
+class ProfanityContext;
 namespace Clubs { struct FeedItem; }
 namespace Realms::Stories { class FacetStateManager; }
 // clang-format on
@@ -17,27 +20,23 @@ struct FacetCommentData {
 public:
     // member variables
     // NOLINTBEGIN
-    ::ll::TypedStorage<8, 32, ::std::string>                                         mTimePosted;
-    ::ll::TypedStorage<8, 32, ::std::string>                                         mTimePostedNarration;
-    ::ll::TypedStorage<8, 32, ::std::string>                                         mBody;
-    ::ll::TypedStorage<4, 4, ::Realms::Stories::PostStatus>                          mSetViewedPrevStatus;
-    ::ll::TypedStorage<4, 4, ::Realms::Stories::PostStatus>                          mToggleLikePrevStatus;
-    ::ll::TypedStorage<4, 4, ::Realms::Stories::PostStatus>                          mDeletePrevStatus;
-    ::ll::TypedStorage<4, 4, ::Realms::Stories::PostStatus>                          mReportToClubOwnerPrevStatus;
-    ::ll::TypedStorage<4, 4, ::Realms::Stories::PostStatus>                          mReportToXboxPrevStatus;
-    ::ll::TypedStorage<8, 8, ::Clubs::FeedItem&>                                     mFeedItem;
-    ::ll::TypedStorage<8, 16, ::std::weak_ptr<::Realms::Stories::FacetStateManager>> mStoriesFacetStateManager;
+    ::std::string                                         mTimePosted;
+    ::std::string                                         mTimePostedNarration;
+    ::std::string                                         mBody;
+    ::Realms::Stories::PostStatus                         mSetViewedPrevStatus;
+    ::Realms::Stories::PostStatus                         mToggleLikePrevStatus;
+    ::Realms::Stories::PostStatus                         mDeletePrevStatus;
+    ::Realms::Stories::PostStatus                         mReportToClubOwnerPrevStatus;
+    ::Realms::Stories::PostStatus                         mReportToXboxPrevStatus;
+    ::Clubs::FeedItem&                                    mFeedItem;
+    ::std::weak_ptr<::Realms::Stories::FacetStateManager> mStoriesFacetStateManager;
     // NOLINTEND
-
-public:
-    // prevent constructor by default
-    FacetCommentData& operator=(FacetCommentData const&);
-    FacetCommentData(FacetCommentData const&);
-    FacetCommentData();
 
 public:
     // member functions
     // NOLINTBEGIN
+    MCNAPI ~FacetCommentData();
+
     MCNAPI ::std::string const& getAuthorXuid() const;
 
     MCNAPI ::Realms::Stories::PostStatus getDeleteStatus() const;
@@ -62,9 +61,34 @@ public:
     // NOLINTEND
 
 public:
+    // special member functions without symbols
+    // NOLINTBEGIN
+    FacetCommentData(
+        ::Clubs::FeedItem&,
+        ::Bedrock::NotNullNonOwnerPtr<::DateManager const>,
+        ::std::weak_ptr<::Realms::Stories::FacetStateManager>,
+        ::Bedrock::NotNullNonOwnerPtr<::ProfanityContext>
+    );
+    // NOLINTEND
+
+public:
+    // prevent constructor by default
+    // NOLINTBEGIN
+    FacetCommentData& operator=(FacetCommentData const&);
+    FacetCommentData();
+    FacetCommentData(FacetCommentData const&);
+    // NOLINTEND
+
+public:
     // static variables
     // NOLINTBEGIN
     MCNAPI static ::std::add_lvalue_reference_t<char const[30]> NAME();
+    // NOLINTEND
+
+public:
+    // destructor thunk
+    // NOLINTBEGIN
+    MCNAPI void $destructor();
     // NOLINTEND
 };
 

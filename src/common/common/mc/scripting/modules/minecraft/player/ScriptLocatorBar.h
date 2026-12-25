@@ -11,6 +11,7 @@
 
 // auto generated forward declare list
 // clang-format off
+class Player;
 namespace ScriptModuleMinecraft { class ScriptRGB; }
 namespace ScriptModuleMinecraft { class ScriptWaypoint; }
 namespace ScriptModuleMinecraft { struct ScriptDimensionLocation; }
@@ -32,26 +33,45 @@ public:
     public:
         // member variables
         // NOLINTBEGIN
-        ::ll::TypedStorage<8, 32, ::Scripting::StrongTypedObjectHandle<::ScriptModuleMinecraft::ScriptWaypoint>>
-                                                                   mScriptWaypoint;
-        ::ll::TypedStorage<8, 16, ::Bedrock::PubSub::Subscription> mOnWaypointSetProperty;
-        ::ll::TypedStorage<8, 16, ::Bedrock::PubSub::Subscription> mOnRemove;
+        ::Scripting::StrongTypedObjectHandle<::ScriptModuleMinecraft::ScriptWaypoint> mScriptWaypoint;
+        ::Bedrock::PubSub::Subscription                                               mOnWaypointSetProperty;
+        ::Bedrock::PubSub::Subscription                                               mOnRemove;
+        // NOLINTEND
+
+    public:
+        // member functions
+        // NOLINTBEGIN
+        MCNAPI ~WaypointEntry();
+        // NOLINTEND
+
+    public:
+        // special member functions without symbols
+        // NOLINTBEGIN
+        explicit WaypointEntry(::Scripting::StrongTypedObjectHandle<::ScriptModuleMinecraft::ScriptWaypoint>);
+        // NOLINTEND
+
+    public:
+        // prevent constructor by default
+        // NOLINTBEGIN
+        WaypointEntry();
+        // NOLINTEND
+
+    public:
+        // destructor thunk
+        // NOLINTBEGIN
+        MCNAPI void $destructor();
         // NOLINTEND
     };
 
 public:
     // member variables
     // NOLINTBEGIN
-    ::ll::TypedStorage<8, 24, ::WeakEntityRef>                       mPlayerRef;
-    ::ll::TypedStorage<8, 16, ::ServerLocatorBar::GroupStrongHandle> mWaypointGroupHandle;
-    ::ll::TypedStorage<1, 1, bool>                                   mHandleInitialized;
-    ::ll::TypedStorage<
-        8,
-        16,
-        ::std::map<::WaypointGroup::WaypointHandle, ::ScriptModuleMinecraft::ScriptLocatorBar::WaypointEntry>>
-                                                               mWaypoints;
-    ::ll::TypedStorage<4, 4, int const>                        mMaxCount;
-    ::ll::TypedStorage<8, 16, ::Bedrock::PubSub::Subscription> mOnInvalidWaypointRemoved;
+    ::WeakEntityRef                       mPlayerRef;
+    ::ServerLocatorBar::GroupStrongHandle mWaypointGroupHandle;
+    bool                                  mHandleInitialized;
+    ::std::map<::WaypointGroup::WaypointHandle, ::ScriptModuleMinecraft::ScriptLocatorBar::WaypointEntry> mWaypoints;
+    int const                                                                                             mMaxCount;
+    ::Bedrock::PubSub::Subscription mOnInvalidWaypointRemoved;
     // NOLINTEND
 
 public:
@@ -71,6 +91,20 @@ public:
     MCNAPI void _onWaypointRemoveEvent(::WaypointGroup::WaypointHandle handle);
 
     MCNAPI void _removeInvalidWaypoints(::std::vector<::WaypointGroup::WaypointHandle> const& handles);
+    // NOLINTEND
+
+public:
+    // special member functions without symbols
+    // NOLINTBEGIN
+    explicit ScriptLocatorBar(::Player const&);
+
+    explicit ScriptLocatorBar(::WeakEntityRef);
+    // NOLINTEND
+
+public:
+    // prevent constructor by default
+    // NOLINTBEGIN
+    ScriptLocatorBar();
     // NOLINTEND
 
 public:

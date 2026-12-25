@@ -13,27 +13,36 @@ struct LegacyTradeableComponentDefinition {
 public:
     // member variables
     // NOLINTBEGIN
-    ::ll::TypedStorage<8, 32, ::std::string> mDisplayName;
-    ::ll::TypedStorage<8, 32, ::std::string> mTradeTablePath;
-    ::ll::TypedStorage<1, 1, bool>           mUseNewTradeScreen;
-    ::ll::TypedStorage<1, 1, bool>           mPersistTrades;
-    ::ll::TypedStorage<1, 1, bool>           mConvertTradesEconomy;
+    ::std::string mDisplayName;
+    ::std::string mTradeTablePath;
+    bool          mUseNewTradeScreen;
+    bool          mPersistTrades;
+    bool          mConvertTradesEconomy;
     // NOLINTEND
-
-public:
-    // prevent constructor by default
-    LegacyTradeableComponentDefinition& operator=(LegacyTradeableComponentDefinition const&);
-    LegacyTradeableComponentDefinition();
 
 public:
     // member functions
     // NOLINTBEGIN
+#if !defined(LL_PLAT_A)
     MCNAPI LegacyTradeableComponentDefinition(::SharedTypes::v1_26_50::LegacyTradeableComponentDefinition const&);
+#endif
 
+    MCNAPI ~LegacyTradeableComponentDefinition();
+
+#if !defined(LL_PLAT_A)
     MCNAPI ::SharedTypes::v1_26_50::LegacyTradeableComponentDefinition&
     operator=(::SharedTypes::v1_26_50::LegacyTradeableComponentDefinition&&);
+#endif
 
     MCNAPI bool operator==(::SharedTypes::v1_26_50::LegacyTradeableComponentDefinition const&) const;
+    // NOLINTEND
+
+public:
+    // prevent constructor by default
+    // NOLINTBEGIN
+#if !defined(LL_PLAT_A)
+    LegacyTradeableComponentDefinition& operator=(LegacyTradeableComponentDefinition const&);
+#endif
     // NOLINTEND
 
 public:
@@ -45,13 +54,31 @@ public:
 public:
     // static variables
     // NOLINTBEGIN
-    MCNAPI static ::std::string_view const& NAME();
+#if defined(LL_PLAT_A)
+    MCNAPI static bool const& DEFAULT_CONVERT_TRADES_ECONOMY();
+
+    MCNAPI static bool const& DEFAULT_NEW_SCREEN();
+
+    MCNAPI static bool const& DEFAULT_PERSIST_TRADES();
+#endif
+
+#if !defined(LL_PLAT_A)
+    MCAPI static ::std::string_view const& NAME();
+#endif
     // NOLINTEND
 
 public:
     // constructor thunks
     // NOLINTBEGIN
-    MCNAPI void* $ctor(::SharedTypes::v1_26_50::LegacyTradeableComponentDefinition const&);
+#if !defined(LL_PLAT_A)
+    MCNAPI void* $constructor(::SharedTypes::v1_26_50::LegacyTradeableComponentDefinition const&);
+#endif
+    // NOLINTEND
+
+public:
+    // destructor thunk
+    // NOLINTBEGIN
+    MCNAPI void $destructor();
     // NOLINTEND
 };
 

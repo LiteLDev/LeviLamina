@@ -16,16 +16,35 @@ class BlockEventManager {
 public:
     // member variables
     // NOLINTBEGIN
-    ::ll::TypedStorage<1, 1, bool>                                                                  mFinalized;
-    ::ll::TypedStorage<8, 24, ::std::vector<::std::unique_ptr<::BlockEvents::IBlockEventExecutor>>> mEventExecutors;
+    bool                                                                 mFinalized;
+    ::std::vector<::std::unique_ptr<::BlockEvents::IBlockEventExecutor>> mEventExecutors;
     // NOLINTEND
 
 public:
     // member functions
     // NOLINTBEGIN
-    MCAPI ::BlockEvents::IBlockEventExecutor* _tryGetExecutor(::BlockEvents::EventType type) const;
+    MCNAPI ~BlockEventManager();
 
-    MCAPI bool hasExecutor(::BlockEvents::EventType type) const;
+#if defined(LL_PLAT_A)
+    MCNAPI ::std::unique_ptr<::BlockEvents::IBlockEventExecutor>
+    _createSpecializedExecutor(::BlockEvents::EventType type) const;
+#endif
+
+    LL_PLATVAL_CA(MCAPI, MCNAPI)::BlockEvents::IBlockEventExecutor* _tryGetExecutor(
+        ::BlockEvents::EventType type
+    ) const;
+
+#if defined(LL_PLAT_A)
+    MCNAPI void finalize();
+#endif
+
+    LL_PLATVAL_CA(MCAPI, MCNAPI) bool hasExecutor(::BlockEvents::EventType type) const;
+    // NOLINTEND
+
+public:
+    // destructor thunk
+    // NOLINTBEGIN
+    MCNAPI void $destructor();
     // NOLINTEND
 };
 

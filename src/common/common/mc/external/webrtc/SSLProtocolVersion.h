@@ -5,15 +5,14 @@
 namespace webrtc {
 
 enum class SSLProtocolVersion : int {
-    // bitfield representation
-    NotGiven = -1,
-    Tls10    = 0,
-    Tls11    = 1 << 0,
-    Dtls10   = 1 << 0,
-    Tls12    = 1 << 1,
-    Dtls12   = 1 << 1,
-    Dtls13   = Dtls10 | Dtls12,
-    Tls13    = Dtls10 | Dtls12,
+    SSL_PROTOCOL_NOT_GIVEN = -1,
+    SSL_PROTOCOL_TLS_10    = 0,
+    SSL_PROTOCOL_TLS_11    = 1,
+    SSL_PROTOCOL_TLS_12    = 2,
+    SSL_PROTOCOL_TLS_13    = 3,
+    SSL_PROTOCOL_DTLS_10   = 1,
+    SSL_PROTOCOL_DTLS_12   = 2,
+    SSL_PROTOCOL_DTLS_13   = 3,
 };
 
 }

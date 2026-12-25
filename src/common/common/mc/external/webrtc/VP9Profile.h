@@ -5,10 +5,10 @@
 namespace webrtc {
 
 enum class VP9Profile : int {
-    KProfile0 = 0,
-    KProfile1 = 1,
-    KProfile2 = 2,
-    KProfile3 = 3,
+    kProfile0 = 0,
+    kProfile1 = 1,
+    kProfile2 = 2,
+    kProfile3 = 3,
 };
 
 }

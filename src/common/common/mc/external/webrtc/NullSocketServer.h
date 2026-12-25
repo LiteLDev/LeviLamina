@@ -17,18 +17,13 @@ class NullSocketServer : public ::webrtc::SocketServer {
 public:
     // member variables
     // NOLINTBEGIN
-    ::ll::UntypedStorage<8, 8> mUnk196cf1;
+    ::ll::UntypedStorage<LL_PLATVAL_CA(8, 4), LL_PLATVAL_CA(8, 92)> mUnkadda4c;
     // NOLINTEND
-
-public:
-    // prevent constructor by default
-    NullSocketServer& operator=(NullSocketServer const&);
-    NullSocketServer(NullSocketServer const&);
 
 public:
     // virtual functions
     // NOLINTBEGIN
-    virtual ~NullSocketServer() /*override*/ = default;
+    virtual ~NullSocketServer() /*override*/;
 
     virtual bool Wait(::webrtc::TimeDelta max_wait_duration, bool) /*override*/;
 
@@ -44,9 +39,24 @@ public:
     // NOLINTEND
 
 public:
+    // prevent constructor by default
+    // NOLINTBEGIN
+    NullSocketServer& operator=(NullSocketServer const&);
+    NullSocketServer(NullSocketServer const&);
+    // NOLINTEND
+
+public:
     // constructor thunks
     // NOLINTBEGIN
-    MCNAPI void* $ctor();
+    MCNAPI void* $constructor();
+    // NOLINTEND
+
+public:
+    // destructor thunk
+    // NOLINTBEGIN
+#if defined(LL_PLAT_A)
+    MCNAPI void $destructor();
+#endif
     // NOLINTEND
 
 public:
@@ -57,8 +67,6 @@ public:
     MCNAPI void $WakeUp();
 
     MCNAPI ::webrtc::Socket* $CreateSocket(int, int);
-
-
     // NOLINTEND
 
 public:

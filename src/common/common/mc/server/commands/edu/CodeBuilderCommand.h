@@ -3,9 +3,27 @@
 #include "mc/_HeaderOutputPredefine.h"
 
 // auto generated inclusion list
+#if !defined(LL_PLAT_A)
+#include "mc/deps/core/math/Vec3.h"
+#include "mc/deps/core/string/HashedString.h"
+#endif
 #include "mc/server/commands/Command.h"
+#if !defined(LL_PLAT_A)
+#include "mc/server/commands/CommandFlag.h"
+#include "mc/server/commands/CommandPermissionLevel.h"
+#include "mc/server/commands/CommandPosition.h"
+#endif
 #include "mc/server/commands/CommandRawText.h"
+#if !defined(LL_PLAT_A)
+#include "mc/server/commands/CommandSelectionOrder.h"
+#include "mc/server/commands/CommandSelectionType.h"
+#endif
 #include "mc/server/commands/CommandSelector.h"
+#if !defined(LL_PLAT_A)
+#include "mc/server/commands/CommandSelectorBase.h"
+#include "mc/world/actor/ActorDefinitionIdentifier.h"
+#include "mc/world/actor/selectors/InvertableFilter.h"
+#endif
 #include "mc/world/level/code_builder_execution_state/CodeStatus.h"
 
 // auto generated forward declare list
@@ -49,35 +67,57 @@ public:
 public:
     // member variables
     // NOLINTBEGIN
-    ::ll::TypedStorage<4, 4, ::CodeBuilderCommand::Action>                   mAction;
-    ::ll::TypedStorage<4, 4, ::CodeBuilderCommand::CodeBuilderRuntimeAction> mRuntimeAction;
-    ::ll::TypedStorage<4, 4, ::CodeBuilderCommand::SubscriptionType>         mSubscriptionType;
-    ::ll::TypedStorage<1, 1, ::CodeBuilderCommand::CommandKeyword>           mCode;
-    ::ll::TypedStorage<1, 1, ::CodeBuilderCommand::CommandKeyword>           mCodeStatus;
-    ::ll::TypedStorage<8, 200, ::CommandSelector<::Player>>                  mPlayerTargets;
-    ::ll::TypedStorage<8, 32, ::CommandRawText>                              mURL;
-    ::ll::TypedStorage<1, 1, bool>                                           mShouldOpenWindow;
-    ::ll::TypedStorage<1, 1, ::CodeBuilderExecutionState::CodeStatus>        mCodeExecStatus;
-    ::ll::TypedStorage<8, 32, ::std::string>                                 mScoreboardObjective;
+    ::CodeBuilderCommand::Action                   mAction;
+    ::CodeBuilderCommand::CodeBuilderRuntimeAction mRuntimeAction;
+    ::CodeBuilderCommand::SubscriptionType         mSubscriptionType;
+    ::CodeBuilderCommand::CommandKeyword           mCode;
+    ::CodeBuilderCommand::CommandKeyword           mCodeStatus;
+    ::CommandSelector<::Player>                    mPlayerTargets;
+    ::CommandRawText                               mURL;
+    bool                                           mShouldOpenWindow;
+    ::CodeBuilderExecutionState::CodeStatus        mCodeExecStatus;
+    ::std::string                                  mScoreboardObjective;
     // NOLINTEND
 
 public:
     // virtual functions
     // NOLINTBEGIN
     virtual void execute(::CommandOrigin const& origin, ::CommandOutput& output) const /*override*/;
+
+    virtual ~CodeBuilderCommand() /*override*/ = default;
+    // NOLINTEND
+
+public:
+    // special member functions without symbols
+    // NOLINTBEGIN
+    CodeBuilderCommand() = default;
     // NOLINTEND
 
 public:
     // static functions
     // NOLINTBEGIN
-    MCAPI static void setup(::CommandRegistry& registry);
+    LL_PLATVAL_CA(MCAPI, MCNAPI) static void setup(::CommandRegistry& registry);
+    // NOLINTEND
+
+public:
+    // destructor thunk
+    // NOLINTBEGIN
+#if defined(LL_PLAT_A)
+    MCNAPI void $destructor();
+#endif
     // NOLINTEND
 
 public:
     // virtual function thunks
     // NOLINTBEGIN
     MCNAPI void $execute(::CommandOrigin const& origin, ::CommandOutput& output) const;
+    // NOLINTEND
 
-
+public:
+    // vftables
+    // NOLINTBEGIN
+#if defined(LL_PLAT_A)
+    MCNAPI static void** $vftable();
+#endif
     // NOLINTEND
 };

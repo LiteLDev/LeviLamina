@@ -4,7 +4,6 @@
 
 // auto generated inclusion list
 #include "mc/client/gui/oreui/binding/QueryBase.h"
-#include "mc/client/gui/oreui/binding/properties/Property.h"
 #include "mc/client/gui/oreui/binding/properties/PropertyVector.h"
 #include "mc/client/gui/oreui/input/InputMethod.h"
 #include "mc/deps/application/AppPlatformListener.h"
@@ -24,17 +23,17 @@ class DevicePlatformQuery : public ::OreUI::QueryBase<::OreUI::DevicePlatformQue
 public:
     // DevicePlatformQuery inner types define
     enum class PlatformType : uchar {
-        IOS             = 0,
+        iOS             = 0,
         Google          = 1,
         AmazonHandheld  = 2,
-        UwpGdkPc        = 3,
+        UWP_GDK_PC      = 3,
         Xbox            = 4,
         NxHandheld      = 5,
-        Ps4             = 6,
+        PS4             = 6,
         Win32           = 7,
-        MacOS           = 8,
+        macOS           = 8,
         NxConsole       = 9,
-        Ps5             = 10,
+        PS5             = 10,
         Switch2Handheld = 11,
         Switch2Console  = 12,
         Unknown         = 13,
@@ -43,24 +42,16 @@ public:
 public:
     // member variables
     // NOLINTBEGIN
-    ::ll::TypedStorage<8, 8, ::std::reference_wrapper<::IClientInstance>> mClient;
-    ::ll::TypedStorage<8, 8, ::std::reference_wrapper<::AppPlatform>>     mAppPlatform;
-    ::ll::TypedStorage<
-        8,
-        176,
-        ::OreUI::Property<::OreUI::DevicePlatformQuery::PlatformType, ::OreUI::DevicePlatformQuery::PlatformType>>
-                                                                                                    mPlatformType;
-    ::ll::TypedStorage<8, 120, ::OreUI::PropertyVector<::OreUI::InputMethod, ::OreUI::InputMethod>> mInputMethods;
+    ::std::reference_wrapper<::IClientInstance>                         mClient;
+    ::std::reference_wrapper<::AppPlatform>                             mAppPlatform;
+    ::ll::UntypedStorage<8, LL_PLATVAL_SC(152, 176)>                    mPlatformType;
+    ::OreUI::PropertyVector<::OreUI::InputMethod, ::OreUI::InputMethod> mInputMethods;
     // NOLINTEND
-
-public:
-    // prevent constructor by default
-    DevicePlatformQuery();
 
 public:
     // virtual functions
     // NOLINTBEGIN
-    virtual ~DevicePlatformQuery() /*override*/ = default;
+    virtual ~DevicePlatformQuery() /*override*/;
 
     virtual void onOperationModeChanged(::OperationMode operationMode) /*override*/;
     // NOLINTEND
@@ -70,13 +61,41 @@ public:
     // NOLINTBEGIN
     MCNAPI DevicePlatformQuery(::OreUI::ClientDependencies const& client, ::OreUI::GameDependencies const& game);
 
+#if defined(LL_PLAT_C)
     MCNAPI void _updateInputMethods();
+#endif
+    // NOLINTEND
+
+public:
+    // special member functions without symbols
+    // NOLINTBEGIN
+    DevicePlatformQuery(::OreUI::DevicePlatformQuery const&) = default;
+
+    DevicePlatformQuery(::OreUI::DevicePlatformQuery&&) = default;
+
+    ::OreUI::DevicePlatformQuery& operator=(::OreUI::DevicePlatformQuery const&) = default;
+
+    ::OreUI::DevicePlatformQuery& operator=(::OreUI::DevicePlatformQuery&&) = default;
+    // NOLINTEND
+
+public:
+    // prevent constructor by default
+    // NOLINTBEGIN
+    DevicePlatformQuery();
     // NOLINTEND
 
 public:
     // constructor thunks
     // NOLINTBEGIN
-    MCNAPI void* $ctor(::OreUI::ClientDependencies const& client, ::OreUI::GameDependencies const& game);
+    MCNAPI void* $constructor(::OreUI::ClientDependencies const& client, ::OreUI::GameDependencies const& game);
+    // NOLINTEND
+
+public:
+    // destructor thunk
+    // NOLINTBEGIN
+#if defined(LL_PLAT_A)
+    MCNAPI void $destructor();
+#endif
     // NOLINTEND
 
 public:
@@ -88,11 +107,17 @@ public:
 public:
     // vftables
     // NOLINTBEGIN
-    MCNAPI static void** $vftableForPropertyObject();
-
     MCNAPI static void** $vftable();
 
+#if defined(LL_PLAT_C)
     MCNAPI static void** $vftableForIQuery();
+#endif
+
+    MCNAPI static void** $vftableForPropertyObject();
+
+#if defined(LL_PLAT_A)
+    MCNAPI static void** $vftableForAppPlatformListener();
+#endif
     // NOLINTEND
 };
 

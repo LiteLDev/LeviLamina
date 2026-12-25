@@ -16,9 +16,9 @@ struct RiseToLiquidLevelGoalDefinition : public ::SharedTypes::BaseGoalDefinitio
 public:
     // member variables
     // NOLINTBEGIN
-    ::ll::TypedStorage<4, 4, float> mLiquidYOffset;
-    ::ll::TypedStorage<4, 4, float> mRiseDelta;
-    ::ll::TypedStorage<4, 4, float> mSinkDelta;
+    float mLiquidYOffset;
+    float mRiseDelta;
+    float mSinkDelta;
     // NOLINTEND
 
 public:
@@ -30,7 +30,9 @@ public:
 public:
     // static variables
     // NOLINTBEGIN
-    MCNAPI static ::std::string_view const& NAME();
+#if !defined(LL_PLAT_A)
+    MCAPI static ::std::string_view const& NAME();
+#endif
     // NOLINTEND
 };
 

@@ -24,8 +24,8 @@ class FertilizerItem : public ::Item {
 public:
     // member variables
     // NOLINTBEGIN
-    ::ll::TypedStorage<1, 1, ::FertilizerType> mType;
-    ::ll::TypedStorage<1, 1, bool>             mIsChemistryEnabled;
+    ::FertilizerType mType;
+    bool             mIsChemistryEnabled;
     // NOLINTEND
 
 public:
@@ -48,19 +48,56 @@ public:
         ::HandSlot    handSlot,
         ::Vec3 const& clickPos
     ) const /*override*/;
+
+#if defined(LL_PLAT_A)
+    virtual ~FertilizerItem() /*override*/ = default;
+#endif
+    // NOLINTEND
+
+public:
+    // member functions
+    // NOLINTBEGIN
+#if defined(LL_PLAT_A)
+    MCNAPI FertilizerItem(::std::string const& name, int id, ::FertilizerType type, bool isChemistryEnabled);
+
+    MCNAPI ::FertilizerType getFertilizerType() const;
+#endif
+    // NOLINTEND
+
+public:
+    // special member functions without symbols
+    // NOLINTBEGIN
+#if !defined(LL_PLAT_A)
+    FertilizerItem(::std::string const& name, int id, ::FertilizerType type, bool isChemistryEnabled);
+#endif
+    // NOLINTEND
+
+public:
+    // prevent constructor by default
+    // NOLINTBEGIN
+    FertilizerItem();
+    // NOLINTEND
+
+public:
+    // constructor thunks
+    // NOLINTBEGIN
+#if defined(LL_PLAT_A)
+    MCNAPI void* $constructor(::std::string const& name, int id, ::FertilizerType type, bool isChemistryEnabled);
+#endif
     // NOLINTEND
 
 public:
     // virtual function thunks
     // NOLINTBEGIN
-    MCAPI bool $dispense(::BlockSource& region, ::Container& container, int slot, ::Vec3 const& pos, uchar) const;
+    LL_PLATVAL_CA(MCAPI, MCNAPI)
+    bool $dispense(::BlockSource& region, ::Container& container, int slot, ::Vec3 const& pos, uchar) const;
 
     MCNAPI bool $isFertilizer() const;
 
     MCNAPI void
     $executeEvent(::ItemStackBase& item, ::std::string const& name, ::HandSlot handSlot, ::RenderParams& params) const;
 
-    MCAPI ::InteractionResult $_useOn(
+    LL_PLATVAL_CA(MCAPI, MCNAPI)::InteractionResult $_useOn(
         ::ItemStack&  instance,
         ::Actor&      entity,
         ::BlockPos    pos,
@@ -68,7 +105,13 @@ public:
         ::HandSlot    handSlot,
         ::Vec3 const& clickPos
     ) const;
+    // NOLINTEND
 
-
+public:
+    // vftables
+    // NOLINTBEGIN
+#if defined(LL_PLAT_A)
+    MCNAPI static void** $vftable();
+#endif
     // NOLINTEND
 };

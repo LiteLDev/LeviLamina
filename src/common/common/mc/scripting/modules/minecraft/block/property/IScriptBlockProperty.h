@@ -18,17 +18,10 @@ class IScriptBlockProperty {
 public:
     // member variables
     // NOLINTBEGIN
-    ::ll::TypedStorage<8, 32, ::std::string> mName;
-    ::ll::TypedStorage<8, 32, ::Scripting::StrongTypedObjectHandle<::ScriptModuleMinecraft::ScriptBlockPermutation>>
-                                                  mBlockData;
-    ::ll::TypedStorage<8, 8, ::BlockState const*> mBlockState;
+    ::std::string                                                                         mName;
+    ::Scripting::StrongTypedObjectHandle<::ScriptModuleMinecraft::ScriptBlockPermutation> mBlockData;
+    ::BlockState const*                                                                   mBlockState;
     // NOLINTEND
-
-public:
-    // prevent constructor by default
-    IScriptBlockProperty& operator=(IScriptBlockProperty const&);
-    IScriptBlockProperty(IScriptBlockProperty const&);
-    IScriptBlockProperty();
 
 public:
     // virtual functions
@@ -39,7 +32,33 @@ public:
 public:
     // member functions
     // NOLINTBEGIN
+#if !defined(LL_PLAT_A)
     MCNAPI ::ScriptModuleMinecraft::IScriptBlockProperty& operator=(::ScriptModuleMinecraft::IScriptBlockProperty&&);
+#endif
+    // NOLINTEND
+
+public:
+    // special member functions without symbols
+    // NOLINTBEGIN
+    IScriptBlockProperty(::ScriptModuleMinecraft::IScriptBlockProperty&&) = default;
+
+    IScriptBlockProperty(
+        ::std::string,
+        ::BlockState const&,
+        ::Scripting::StrongTypedObjectHandle<::ScriptModuleMinecraft::ScriptBlockPermutation>
+    );
+
+#if defined(LL_PLAT_A)
+    ::ScriptModuleMinecraft::IScriptBlockProperty& operator=(::ScriptModuleMinecraft::IScriptBlockProperty&&) = default;
+#endif
+    // NOLINTEND
+
+public:
+    // prevent constructor by default
+    // NOLINTBEGIN
+    IScriptBlockProperty& operator=(IScriptBlockProperty const&);
+    IScriptBlockProperty();
+    IScriptBlockProperty(IScriptBlockProperty const&);
     // NOLINTEND
 
 public:
@@ -51,7 +70,7 @@ public:
 public:
     // destructor thunk
     // NOLINTBEGIN
-    MCNAPI void $dtor();
+    MCNAPI void $destructor();
     // NOLINTEND
 
 public:

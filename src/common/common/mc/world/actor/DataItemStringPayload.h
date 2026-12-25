@@ -6,6 +6,6 @@ struct DataItemStringPayload {
 public:
     // member variables
     // NOLINTBEGIN
-    ::ll::TypedStorage<8, 32, ::std::string> mValue;
+    ::std::string mValue;
     // NOLINTEND
 };

@@ -17,26 +17,32 @@ class DanceComponentListener {
 public:
     // member variables
     // NOLINTBEGIN
-    ::ll::TypedStorage<8, 8, ::ActorUniqueID>                       mOwnerID;
-    ::ll::TypedStorage<4, 4, float>                                 mListenDistance;
-    ::ll::TypedStorage<8, 8, ::ILevel*>                             mLevel;
-    ::ll::TypedStorage<4, 12, ::Vec3>                               mSoundPos;
-    ::ll::TypedStorage<8, 16, ::std::optional<::ServerSoundHandle>> mActiveRecordHandle;
-    ::ll::TypedStorage<8, 16, ::Bedrock::PubSub::Subscription>      mRecordStartedSubscription;
-    ::ll::TypedStorage<8, 16, ::Bedrock::PubSub::Subscription>      mRecordStoppedSubscription;
+    ::ActorUniqueID                      mOwnerID;
+    float                                mListenDistance;
+    ::ILevel*                            mLevel;
+    ::Vec3                               mSoundPos;
+    ::std::optional<::ServerSoundHandle> mActiveRecordHandle;
+    ::Bedrock::PubSub::Subscription      mRecordStartedSubscription;
+    ::Bedrock::PubSub::Subscription      mRecordStoppedSubscription;
     // NOLINTEND
 
 public:
     // member functions
     // NOLINTBEGIN
-    MCNAPI void setLevel(::ILevel& level);
-
     MCNAPI ~DanceComponentListener();
+
+    MCNAPI void setLevel(::ILevel& level);
+    // NOLINTEND
+
+public:
+    // special member functions without symbols
+    // NOLINTBEGIN
+    DanceComponentListener() = default;
     // NOLINTEND
 
 public:
     // destructor thunk
     // NOLINTBEGIN
-    MCNAPI void $dtor();
+    MCNAPI void $destructor();
     // NOLINTEND
 };

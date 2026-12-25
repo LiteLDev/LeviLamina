@@ -22,9 +22,12 @@ public:
 
     public:
         // prevent constructor by default
+        // NOLINTBEGIN
+#if !defined(LL_PLAT_A)
         ReadResult& operator=(ReadResult const&);
-        ReadResult(ReadResult const&);
         ReadResult();
+#endif
+        // NOLINTEND
     };
 
 public:
@@ -32,7 +35,13 @@ public:
     // NOLINTBEGIN
     virtual ~IRequestBody() = default;
 
+#if !defined(LL_PLAT_A)
     virtual ::Bedrock::Http::Internal::IRequestBody::ReadResult read(::gsl::span<uchar> destination) = 0;
+#endif
+
+#if defined(LL_PLAT_A)
+    virtual ::Bedrock::Http::Internal::IRequestBody::ReadResult read(::gsl::span<uchar>) = 0;
+#endif
 
     virtual uint64 getSize() = 0;
 

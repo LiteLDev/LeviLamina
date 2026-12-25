@@ -8,8 +8,8 @@ struct InputConstraintData {
 public:
     // member variables
     // NOLINTBEGIN
-    ::ll::TypedStorage<8, 8, uint64> mMaxLength;
-    ::ll::TypedStorage<8, 8, uint64> mMinLength;
+    uint64 mMaxLength;
+    uint64 mMinLength;
     // NOLINTEND
 };
 

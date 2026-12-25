@@ -2,22 +2,21 @@
 
 #include "mc/_HeaderOutputPredefine.h"
 
-// auto generated inclusion list
-#include "mc/deps/script_core/lifetime_registry/scripting/StrongTypedObjectHandle.h"
-#include "mc/deps/script_core/runtime/scripting/Result.h"
-
 // auto generated forward declare list
 // clang-format off
+class IScriptDedicatedServerUtils;
 namespace ScriptModuleMinecraft { class ScriptPlayer; }
 namespace ScriptModuleMinecraft { struct ScriptInvalidActorError; }
 namespace ScriptModuleServerAdmin { class ScriptAllowListModificationError; }
 namespace Scripting { class ModuleBindingBuilder; }
 namespace Scripting { struct InvalidArgumentError; }
+namespace Scripting { template <typename T0, typename... T1> class Result; }
+namespace Scripting { template <typename T0> class StrongTypedObjectHandle; }
 // clang-format on
 
 namespace ScriptModuleServerAdmin {
 
-class ScriptAllowList {
+class ScriptAllowList : public ::ll::IndirectReturn<ScriptAllowList> {
 public:
     // ScriptAllowList inner types declare
     // clang-format off
@@ -26,25 +25,65 @@ public:
     // clang-format on
 
     // ScriptAllowList inner types define
+    using AllowListEntryArgument = ::std::variant<
+        ::Scripting::StrongTypedObjectHandle<::ScriptModuleMinecraft::ScriptPlayer>,
+        ::ScriptModuleServerAdmin::ScriptAllowList::AllowListEntryNameInfo>;
+
+    using AllowListModificationResult = ::Scripting::Result<
+        void,
+        ::ScriptModuleServerAdmin::ScriptAllowListModificationError,
+        ::ScriptModuleMinecraft::ScriptInvalidActorError,
+        ::Scripting::InvalidArgumentError>;
+
     struct AllowListEntry {
     public:
         // member variables
         // NOLINTBEGIN
-        ::ll::UntypedStorage<8, 40> mUnke6d784;
-        ::ll::UntypedStorage<8, 40> mUnkabf489;
-        ::ll::UntypedStorage<1, 1>  mUnk1004a0;
+        ::ll::UntypedStorage<8, LL_PLATVAL_CA(40, 32)> mUnk1794e3;
+        ::ll::UntypedStorage<8, LL_PLATVAL_CA(40, 32)> mUnkeabd74;
+        ::ll::UntypedStorage<1, 1>                     mUnk1004a0;
         // NOLINTEND
-
-    public:
-        // prevent constructor by default
-        AllowListEntry& operator=(AllowListEntry const&);
-        AllowListEntry(AllowListEntry const&);
-        AllowListEntry();
 
     public:
         // member functions
         // NOLINTBEGIN
+        MCNAPI ~AllowListEntry();
+
+        MCNAPI ::ScriptModuleServerAdmin::ScriptAllowList::AllowListEntry&
+        operator=(::ScriptModuleServerAdmin::ScriptAllowList::AllowListEntry const&);
+
         MCNAPI bool operator==(::ScriptModuleServerAdmin::ScriptAllowList::AllowListEntry const&) const;
+
+#if defined(LL_PLAT_A)
+        MCNAPI AllowListEntry(::ScriptModuleServerAdmin::ScriptAllowList::AllowListEntry const&);
+#endif
+        // NOLINTEND
+
+    public:
+        // prevent constructor by default
+        // NOLINTBEGIN
+#if !defined(LL_PLAT_A)
+        AllowListEntry();
+        AllowListEntry(AllowListEntry const&);
+#endif
+
+#if defined(LL_PLAT_A)
+        AllowListEntry();
+#endif
+        // NOLINTEND
+
+    public:
+        // constructor thunks
+        // NOLINTBEGIN
+#if defined(LL_PLAT_A)
+        MCNAPI void* $constructor(::ScriptModuleServerAdmin::ScriptAllowList::AllowListEntry const&);
+#endif
+        // NOLINTEND
+
+    public:
+        // destructor thunk
+        // NOLINTBEGIN
+        MCNAPI void $destructor();
         // NOLINTEND
     };
 
@@ -52,34 +91,71 @@ public:
     public:
         // member variables
         // NOLINTBEGIN
-        ::ll::UntypedStorage<8, 40> mUnk124b6a;
-        ::ll::UntypedStorage<8, 40> mUnk598775;
+        ::ll::UntypedStorage<8, LL_PLATVAL_CA(40, 32)> mUnk71cf9b;
+        ::ll::UntypedStorage<8, LL_PLATVAL_CA(40, 32)> mUnk3db722;
         // NOLINTEND
-
-    public:
-        // prevent constructor by default
-        AllowListEntryNameInfo& operator=(AllowListEntryNameInfo const&);
-        AllowListEntryNameInfo(AllowListEntryNameInfo const&);
-        AllowListEntryNameInfo();
 
     public:
         // member functions
         // NOLINTBEGIN
+        MCNAPI ~AllowListEntryNameInfo();
+
+        MCNAPI ::ScriptModuleServerAdmin::ScriptAllowList::AllowListEntryNameInfo&
+        operator=(::ScriptModuleServerAdmin::ScriptAllowList::AllowListEntryNameInfo const&);
+
         MCNAPI bool operator==(::ScriptModuleServerAdmin::ScriptAllowList::AllowListEntryNameInfo const&) const;
+
+#if defined(LL_PLAT_A)
+        MCNAPI AllowListEntryNameInfo(::ScriptModuleServerAdmin::ScriptAllowList::AllowListEntryNameInfo const&);
+#endif
+        // NOLINTEND
+
+    public:
+        // prevent constructor by default
+        // NOLINTBEGIN
+#if !defined(LL_PLAT_A)
+        AllowListEntryNameInfo();
+        AllowListEntryNameInfo(AllowListEntryNameInfo const&);
+#endif
+
+#if defined(LL_PLAT_A)
+        AllowListEntryNameInfo();
+#endif
+        // NOLINTEND
+
+    public:
+        // constructor thunks
+        // NOLINTBEGIN
+#if defined(LL_PLAT_A)
+        MCNAPI void* $constructor(::ScriptModuleServerAdmin::ScriptAllowList::AllowListEntryNameInfo const&);
+#endif
+        // NOLINTEND
+
+    public:
+        // destructor thunk
+        // NOLINTBEGIN
+        MCNAPI void $destructor();
         // NOLINTEND
     };
 
 public:
     // member variables
     // NOLINTBEGIN
-    ::ll::UntypedStorage<8, 8> mUnkba978c;
+    ::ll::UntypedStorage<8, 8> mUnkd732a7;
+    // NOLINTEND
+
+public:
+    // special member functions without symbols
+    // NOLINTBEGIN
+    explicit ScriptAllowList(::IScriptDedicatedServerUtils&);
     // NOLINTEND
 
 public:
     // prevent constructor by default
+    // NOLINTBEGIN
     ScriptAllowList& operator=(ScriptAllowList const&);
-    ScriptAllowList(ScriptAllowList const&);
     ScriptAllowList();
+    // NOLINTEND
 
 public:
     // static functions

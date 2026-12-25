@@ -9,6 +9,7 @@ class Mob;
 // clang-format on
 
 namespace UseItemGoalUtilityInternal {
+
 // functions
 // NOLINTBEGIN
 MCNAPI void updateEquipment(::Mob& mob, ::ItemStack const& item);

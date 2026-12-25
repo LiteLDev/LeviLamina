@@ -6,6 +6,7 @@
 #include "mc/platform/brstd/function_ref.h"
 #include "mc/world/level/block/AbstractCandleBlock.h"
 #include "mc/world/level/block/BlockSupportType.h"
+#include "mc/world/level/block/BlockType.h"
 
 // auto generated forward declare list
 // clang-format off
@@ -21,10 +22,6 @@ namespace BlockEvents { class BlockPlayerInteractEvent; }
 // clang-format on
 
 class CandleBlock : public ::AbstractCandleBlock {
-public:
-    // prevent constructor by default
-    CandleBlock();
-
 public:
     // virtual functions
     // NOLINTBEGIN
@@ -45,6 +42,8 @@ public:
     ) const /*override*/;
 
     virtual void _tryLightOnFire(::BlockSource& region, ::BlockPos const& pos, ::Actor* sourceActor) const /*override*/;
+
+    virtual ~CandleBlock() /*override*/ = default;
     // NOLINTEND
 
 public:
@@ -53,6 +52,12 @@ public:
     MCNAPI CandleBlock(::std::string const& nameId, int id);
 
     MCNAPI void use(::BlockEvents::BlockPlayerInteractEvent& eventData) const;
+    // NOLINTEND
+
+public:
+    // prevent constructor by default
+    // NOLINTBEGIN
+    CandleBlock();
     // NOLINTEND
 
 public:
@@ -70,7 +75,7 @@ public:
 public:
     // constructor thunks
     // NOLINTBEGIN
-    MCNAPI void* $ctor(::std::string const& nameId, int id);
+    MCNAPI void* $constructor(::std::string const& nameId, int id);
     // NOLINTEND
 
 public:
@@ -93,8 +98,6 @@ public:
     ) const;
 
     MCNAPI void $_tryLightOnFire(::BlockSource& region, ::BlockPos const& pos, ::Actor* sourceActor) const;
-
-
     // NOLINTEND
 
 public:

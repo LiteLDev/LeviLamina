@@ -14,17 +14,20 @@ struct PaperDollRenderOwnerData {
 public:
     // member variables
     // NOLINTBEGIN
-    ::ll::TypedStorage<4, 8, ::glm::vec2>                                  mSize;
-    ::ll::TypedStorage<4, 8, ::glm::vec2>                                  mPosition;
-    ::ll::TypedStorage<4, 4, int>                                          mLayer;
-    ::ll::TypedStorage<1, 1, bool>                                         mReturnIfTooSmall;
-    ::ll::TypedStorage<4, 20, ::std::optional<::PaperDollFitting::Bounds>> mFitBounds;
-    ::ll::TypedStorage<8, 8, ::PropertyBag&>                               mOwnerBag;
+    ::glm::vec2                                 mSize;
+    ::glm::vec2                                 mPosition;
+    int                                         mLayer;
+    bool                                        mReturnIfTooSmall;
+    ::std::optional<::PaperDollFitting::Bounds> mFitBounds;
+    ::PropertyBag&                              mOwnerBag;
     // NOLINTEND
 
 public:
     // prevent constructor by default
+    // NOLINTBEGIN
+#if defined(LL_PLAT_C)
     PaperDollRenderOwnerData& operator=(PaperDollRenderOwnerData const&);
-    PaperDollRenderOwnerData(PaperDollRenderOwnerData const&);
     PaperDollRenderOwnerData();
+#endif
+    // NOLINTEND
 };

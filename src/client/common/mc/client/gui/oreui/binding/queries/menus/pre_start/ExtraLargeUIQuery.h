@@ -17,12 +17,14 @@ class ExtraLargeUIQuery : public ::OreUI::QueryBase<::OreUI::ExtraLargeUIQuery> 
 public:
     // member variables
     // NOLINTBEGIN
-    ::ll::TypedStorage<8, 120, ::OreUI::OptionProperty<bool>> mEnabled;
+    ::OreUI::OptionProperty<bool> mEnabled;
     // NOLINTEND
 
 public:
-    // prevent constructor by default
-    ExtraLargeUIQuery();
+    // virtual functions
+    // NOLINTBEGIN
+    virtual ~ExtraLargeUIQuery() /*override*/ = default;
+    // NOLINTEND
 
 public:
     // member functions
@@ -31,17 +33,37 @@ public:
     // NOLINTEND
 
 public:
+    // prevent constructor by default
+    // NOLINTBEGIN
+    ExtraLargeUIQuery();
+    // NOLINTEND
+
+public:
     // constructor thunks
     // NOLINTBEGIN
-    MCNAPI void* $ctor(::OreUI::ClientDependencies const& client);
+    MCNAPI void* $constructor(::OreUI::ClientDependencies const& client);
+    // NOLINTEND
+
+public:
+    // destructor thunk
+    // NOLINTBEGIN
+#if defined(LL_PLAT_A)
+    MCNAPI void $destructor();
+#endif
     // NOLINTEND
 
 public:
     // vftables
     // NOLINTBEGIN
+#if defined(LL_PLAT_C)
+    MCNAPI static void** $vftableForIQuery();
+#endif
+
     MCNAPI static void** $vftableForPropertyObject();
 
-    MCNAPI static void** $vftableForIQuery();
+#if defined(LL_PLAT_A)
+    MCNAPI static void** $vftable();
+#endif
     // NOLINTEND
 };
 

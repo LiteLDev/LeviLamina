@@ -7,6 +7,7 @@
 #include "mc/deps/shared_types/v1_21_10/scatter_params/CoordinateEvaluationOrder.h"
 #include "mc/world/level/ScatterParams.h"
 #include "mc/world/level/levelgen/feature/IFeature.h"
+#include "mc/world/level/levelgen/feature/gamerefs_feature/GameRefsFeature.h"
 
 // auto generated forward declare list
 // clang-format off
@@ -21,15 +22,15 @@ class ScatterFeature : public ::IFeature {
 public:
     // member variables
     // NOLINTBEGIN
-    ::ll::TypedStorage<8, 24, ::WeakRef<::IFeature>> mFeatureToScatter;
-    ::ll::TypedStorage<8, 216, ::ScatterParams>      mScatterParams;
-    ::ll::TypedStorage<1, 1, bool>                   mProjectInputToFloor;
+    ::WeakRef<::IFeature> mFeatureToScatter;
+    ::ScatterParams       mScatterParams;
+    bool                  mProjectInputToFloor;
     // NOLINTEND
 
 public:
     // virtual functions
     // NOLINTBEGIN
-    virtual ~ScatterFeature() /*override*/ = default;
+    virtual ~ScatterFeature() /*override*/;
 
     virtual ::std::optional<::BlockPos> place(::IFeature::PlacementContext const& context) const /*override*/;
     // NOLINTEND
@@ -37,6 +38,13 @@ public:
 public:
     // member functions
     // NOLINTBEGIN
+#if defined(LL_PLAT_A)
+    MCNAPI ScatterFeature();
+
+    MCNAPI ::SharedTypes::v1_21_10::CoordinateRangeData
+    _createCoordinateRangeDataFromExpression(::SharedTypes::Legacy::ExpressionNode const& expressionNode);
+#endif
+
     MCNAPI void addCoordinateEvaluationOrder(
         ::SharedTypes::v1_21_10::ScatterParamsData&               scatterParamsData,
         ::SharedTypes::v1_21_10::CoordinateEvaluationOrder const& coordinateEvaluationOrder
@@ -72,12 +80,14 @@ public:
         ::SharedTypes::Legacy::ExpressionNode const& expressionNode
     );
 
-    MCAPI void addIterations(
+    LL_PLATVAL_CA(MCAPI, MCNAPI)
+    void addIterations(
         ::SharedTypes::v1_21_10::ScatterParamsData&  scatterParamsData,
         ::SharedTypes::Legacy::ExpressionNode const& iterations
     );
 
-    MCAPI void addScatterChance(
+    LL_PLATVAL_CA(MCAPI, MCNAPI)
+    void addScatterChance(
         ::SharedTypes::v1_21_10::ScatterParamsData&       scatterParamsData,
         ::SharedTypes::v1_21_10::ScatterChanceData const& scatterChance
     );
@@ -87,15 +97,37 @@ public:
         ::SharedTypes::Legacy::ExpressionNode const& scatterChance
     );
 
-    MCAPI void addScatterParams(::ScatterParams const& scatterParams);
+    LL_PLATVAL_CA(MCAPI, MCNAPI) void addScatterParams(::ScatterParams const& scatterParams);
+    // NOLINTEND
+
+public:
+    // special member functions without symbols
+    // NOLINTBEGIN
+#if !defined(LL_PLAT_A)
+    ScatterFeature() = default;
+#endif
+    // NOLINTEND
+
+public:
+    // constructor thunks
+    // NOLINTBEGIN
+#if defined(LL_PLAT_A)
+    MCNAPI void* $constructor();
+#endif
+    // NOLINTEND
+
+public:
+    // destructor thunk
+    // NOLINTBEGIN
+#if defined(LL_PLAT_A)
+    MCNAPI void $destructor();
+#endif
     // NOLINTEND
 
 public:
     // virtual function thunks
     // NOLINTBEGIN
-    MCAPI ::std::optional<::BlockPos> $place(::IFeature::PlacementContext const& context) const;
-
-
+    LL_PLATVAL_CA(MCAPI, MCNAPI)::std::optional<::BlockPos> $place(::IFeature::PlacementContext const& context) const;
     // NOLINTEND
 
 public:

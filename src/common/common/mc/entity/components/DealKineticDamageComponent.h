@@ -15,17 +15,14 @@ struct DealKineticDamageComponent {
 public:
     // member variables
     // NOLINTBEGIN
-    ::ll::TypedStorage<4, 84, ::KineticDamageSettings> mSettings;
-    ::ll::TypedStorage<4, 4, uint>                     mTicks;
-    ::ll::TypedStorage<
-        8,
-        48,
-        ::brstd::flat_map<
-            ::ActorUniqueID,
-            uint,
-            ::std::less<::ActorUniqueID>,
-            ::std::vector<::ActorUniqueID>,
-            ::std::vector<uint>>>
+    ::KineticDamageSettings mSettings;
+    uint                    mTicks;
+    ::brstd::flat_map<
+        ::ActorUniqueID,
+        uint,
+        ::std::less<::ActorUniqueID>,
+        ::std::vector<::ActorUniqueID>,
+        ::std::vector<uint>>
         mHitEntities;
     // NOLINTEND
 };

@@ -3,6 +3,7 @@
 #include "mc/_HeaderOutputPredefine.h"
 
 namespace RapidJsonDataFixers {
+
 // functions
 // NOLINTBEGIN
 MCNAPI void applyLambdaToChild(

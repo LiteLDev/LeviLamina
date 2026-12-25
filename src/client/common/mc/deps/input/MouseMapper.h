@@ -18,19 +18,21 @@ struct InputMapping;
 class MouseMapper : public ::InputDeviceMapper {
 public:
     // MouseMapper inner types define
+#if defined(LL_PLAT_C)
     using MouseButtonId = int;
+#endif
 
     using MouseButtonToButtonMap = ::std::unordered_multimap<int, uint>;
 
 public:
     // member variables
     // NOLINTBEGIN
-    ::ll::TypedStorage<4, 4, int>                                   mYAxisInversionFactor;
-    ::ll::TypedStorage<8, 64, ::std::unordered_multimap<int, uint>> mMouseButtonToButtonIdMap;
-    ::ll::TypedStorage<8, 24, ::std::vector<uint>>                  mMouseWheelUpButtonIds;
-    ::ll::TypedStorage<8, 24, ::std::vector<uint>>                  mMouseWheelDownButtonIds;
-    ::ll::TypedStorage<4, 4, int>                                   mPrimaryGameControllerId;
-    ::ll::TypedStorage<8, 64, ::std::function<bool()>>              mIsClientUsingMouseInputMode;
+    int                                  mYAxisInversionFactor;
+    ::std::unordered_multimap<int, uint> mMouseButtonToButtonIdMap;
+    ::std::vector<uint>                  mMouseWheelUpButtonIds;
+    ::std::vector<uint>                  mMouseWheelDownButtonIds;
+    int                                  mPrimaryGameControllerId;
+    ::std::function<bool()>              mIsClientUsingMouseInputMode;
     // NOLINTEND
 
 public:
@@ -57,6 +59,40 @@ public:
     virtual void getCursorPos(float& xCursor, float& yCursor) const /*override*/;
 
     virtual void changeControllerId(int oldId, int newId) /*override*/;
+
+    virtual ~MouseMapper() /*override*/ = default;
+    // NOLINTEND
+
+public:
+    // member functions
+    // NOLINTBEGIN
+#if defined(LL_PLAT_A)
+    MCNAPI MouseMapper();
+#endif
+    // NOLINTEND
+
+public:
+    // special member functions without symbols
+    // NOLINTBEGIN
+#if defined(LL_PLAT_C)
+    MouseMapper() = default;
+#endif
+    // NOLINTEND
+
+public:
+    // constructor thunks
+    // NOLINTBEGIN
+#if defined(LL_PLAT_A)
+    MCNAPI void* $constructor();
+#endif
+    // NOLINTEND
+
+public:
+    // destructor thunk
+    // NOLINTBEGIN
+#if defined(LL_PLAT_A)
+    MCNAPI void $destructor();
+#endif
     // NOLINTEND
 
 public:
@@ -71,8 +107,8 @@ public:
 
     MCNAPI void $clearMapping(int controllerId);
 
-    MCAPI bool
-    $tick(::InputEventQueue& eventQueue, ::Bedrock::NotNullNonOwnerPtr<::ControllerIDtoClientMap> const& map);
+    LL_PLATVAL_SC(MCNAPI, MCAPI)
+    bool $tick(::InputEventQueue& eventQueue, ::Bedrock::NotNullNonOwnerPtr<::ControllerIDtoClientMap> const& map);
 
     MCNAPI void $clearInputDeviceQueue();
 

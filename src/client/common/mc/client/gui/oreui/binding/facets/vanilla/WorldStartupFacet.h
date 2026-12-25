@@ -4,7 +4,6 @@
 
 // auto generated inclusion list
 #include "mc/client/gui/ProgressContentType.h"
-#include "mc/client/gui/oreui/binding/AsyncStatefulFunction_DEPRECATED.h"
 #include "mc/client/gui/oreui/binding/FacetBase_DEPRECATED.h"
 #include "mc/client/gui/oreui/binding/FacetTaskState.h"
 #include "mc/client/gui/oreui/binding/FacetTaskTracker.h"
@@ -20,6 +19,7 @@
 class ContentAcquisition;
 class ILevelListCache;
 class TaskGroup;
+namespace OreUI { template <typename T0> class AsyncStatefulFunction_DEPRECATED; }
 namespace World { class IWorldCloudSyncer; }
 namespace World { class IWorldResourcePackHandler; }
 namespace World { class LocalWorldStarter; }
@@ -41,47 +41,35 @@ public:
     public:
         // member variables
         // NOLINTBEGIN
-        ::ll::TypedStorage<1, 1, ::World::IWorldStorageHandler::DuplicateWorldResult> duplicateWorldResult;
-        ::ll::TypedStorage<4, 8, ::std::optional<::World::StartLocalWorldResult>>     startLocalWorldResult;
+        ::World::IWorldStorageHandler::DuplicateWorldResult duplicateWorldResult;
+        ::std::optional<::World::StartLocalWorldResult>     startLocalWorldResult;
         // NOLINTEND
     };
 
 public:
     // member variables
     // NOLINTBEGIN
-    ::ll::TypedStorage<8, 8, ::World::LocalWorldStarter&>                          mLocalWorldStarter;
-    ::ll::TypedStorage<8, 8, ::World::IWorldCloudSyncer&>                          mWorldCloudSyncer;
-    ::ll::TypedStorage<8, 8, ::World::IWorldResourcePackHandler&>                  mWorldResourcePackHandler;
-    ::ll::TypedStorage<8, 104, ::ui::ProgressScreenNavigation>                     mProgressScreenNavigation;
-    ::ll::TypedStorage<8, 8, ::ILevelListCache&>                                   mLevelListCache;
-    ::ll::TypedStorage<8, 24, ::Bedrock::NotNullNonOwnerPtr<::ContentAcquisition>> mContentAcquisition;
-    ::ll::TypedStorage<8, 24, ::Bedrock::NotNullNonOwnerPtr<::World::OwnedWorldTemplateManager>>
-        mOwnedWorldTemplateManager;
-    ::ll::TypedStorage<
-        8,
-        160,
-        ::OreUI::AsyncStatefulFunction_DEPRECATED<
-            ::OreUI::WorldStartupFacet::BackupThenStartLocalWorldResult(::std::string const&)>>
-                                                             mBackupThenStartLocalWorldFunctor;
-    ::ll::TypedStorage<8, 8, ::std::unique_ptr<::TaskGroup>> mStartLocalWorldTaskGroup;
-    ::ll::TypedStorage<4, 16, ::OreUI::FacetTaskTracker<::World::StartLocalWorldResult>> mStartLocalWorldTaskTracker;
-    ::ll::TypedStorage<8, 32, ::std::string>                                             mMissingTemplatesToStart;
-    ::ll::TypedStorage<8, 24, ::std::vector<::World::PackDetails>>                       mMissingPacksToStart;
-    ::ll::TypedStorage<8, 24, ::std::vector<::World::PackDetails>>                       mBrokenPacksToStart;
-    ::ll::TypedStorage<8, 32, ::std::string>                                             mMissingPacksSize;
-    ::ll::TypedStorage<1, 1, bool>                                                       mIsDirty;
+    ::World::LocalWorldStarter&                                         mLocalWorldStarter;
+    ::World::IWorldCloudSyncer&                                         mWorldCloudSyncer;
+    ::World::IWorldResourcePackHandler&                                 mWorldResourcePackHandler;
+    ::ui::ProgressScreenNavigation                                      mProgressScreenNavigation;
+    ::ILevelListCache&                                                  mLevelListCache;
+    ::Bedrock::NotNullNonOwnerPtr<::ContentAcquisition>                 mContentAcquisition;
+    ::Bedrock::NotNullNonOwnerPtr<::World::OwnedWorldTemplateManager>   mOwnedWorldTemplateManager;
+    ::ll::UntypedStorage<LL_PLATVAL_SC(16, 8), LL_PLATVAL_SC(144, 160)> mBackupThenStartLocalWorldFunctor;
+    ::std::unique_ptr<::TaskGroup>                                      mStartLocalWorldTaskGroup;
+    ::OreUI::FacetTaskTracker<::World::StartLocalWorldResult>           mStartLocalWorldTaskTracker;
+    ::std::string                                                       mMissingTemplatesToStart;
+    ::std::vector<::World::PackDetails>                                 mMissingPacksToStart;
+    ::std::vector<::World::PackDetails>                                 mBrokenPacksToStart;
+    ::std::string                                                       mMissingPacksSize;
+    bool                                                                mIsDirty;
     // NOLINTEND
-
-public:
-    // prevent constructor by default
-    WorldStartupFacet& operator=(WorldStartupFacet const&);
-    WorldStartupFacet(WorldStartupFacet const&);
-    WorldStartupFacet();
 
 public:
     // virtual functions
     // NOLINTBEGIN
-    virtual ~WorldStartupFacet() /*override*/ = default;
+    virtual ~WorldStartupFacet() /*override*/;
 
     virtual bool update() /*override*/;
     // NOLINTEND
@@ -131,15 +119,23 @@ public:
     // NOLINTEND
 
 public:
+    // prevent constructor by default
+    // NOLINTBEGIN
+    WorldStartupFacet& operator=(WorldStartupFacet const&);
+    WorldStartupFacet();
+    WorldStartupFacet(WorldStartupFacet const&);
+    // NOLINTEND
+
+public:
     // static variables
     // NOLINTBEGIN
-    MCNAPI static ::std::add_lvalue_reference_t<char const[]> NAME();
+    MCNAPI static ::std::add_lvalue_reference_t<char const[21]> NAME();
     // NOLINTEND
 
 public:
     // constructor thunks
     // NOLINTBEGIN
-    MCNAPI void* $ctor(
+    MCNAPI void* $constructor(
         ::World::LocalWorldStarter&                                       localWorldStarter,
         ::World::IWorldCloudSyncer&                                       worldCloudSyncer,
         ::World::IWorldResourcePackHandler&                               worldResourcePackHandler,
@@ -151,9 +147,25 @@ public:
     // NOLINTEND
 
 public:
+    // destructor thunk
+    // NOLINTBEGIN
+#if defined(LL_PLAT_A)
+    MCNAPI void $destructor();
+#endif
+    // NOLINTEND
+
+public:
     // virtual function thunks
     // NOLINTBEGIN
     MCNAPI bool $update();
+    // NOLINTEND
+
+public:
+    // vftables
+    // NOLINTBEGIN
+#if defined(LL_PLAT_A)
+    MCNAPI static void** $vftable();
+#endif
     // NOLINTEND
 };
 

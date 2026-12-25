@@ -14,8 +14,20 @@ struct GeometryAtlasKnownTiles {
 public:
     // member variables
     // NOLINTBEGIN
-    ::ll::TypedStorage<8, 16, ::std::shared_ptr<::OreUI::IGeometryAtlasKnownTilesWriter>> mWriter;
-    ::ll::TypedStorage<8, 16, ::std::shared_ptr<::OreUI::IGeometryAtlasKnownTilesReader>> mReader;
+    ::std::shared_ptr<::OreUI::IGeometryAtlasKnownTilesWriter> mWriter;
+    ::std::shared_ptr<::OreUI::IGeometryAtlasKnownTilesReader> mReader;
+    // NOLINTEND
+
+public:
+    // member functions
+    // NOLINTBEGIN
+    MCNAPI ~GeometryAtlasKnownTiles();
+    // NOLINTEND
+
+public:
+    // destructor thunk
+    // NOLINTBEGIN
+    MCNAPI void $destructor();
     // NOLINTEND
 };
 

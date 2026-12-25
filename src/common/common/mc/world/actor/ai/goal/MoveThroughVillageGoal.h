@@ -9,22 +9,17 @@
 // clang-format off
 class Mob;
 class Path;
+struct GoalId;
 // clang-format on
 
 class MoveThroughVillageGoal : public ::BaseGoal {
 public:
     // member variables
     // NOLINTBEGIN
-    ::ll::TypedStorage<4, 4, float>                     mSpeedModifier;
-    ::ll::TypedStorage<8, 8, ::std::unique_ptr<::Path>> mPath;
-    ::ll::TypedStorage<8, 8, ::Mob&>                    mMob;
+    float                     mSpeedModifier;
+    ::std::unique_ptr<::Path> mPath;
+    ::Mob&                    mMob;
     // NOLINTEND
-
-public:
-    // prevent constructor by default
-    MoveThroughVillageGoal& operator=(MoveThroughVillageGoal const&);
-    MoveThroughVillageGoal(MoveThroughVillageGoal const&);
-    MoveThroughVillageGoal();
 
 public:
     // virtual functions
@@ -38,6 +33,32 @@ public:
     virtual void stop() /*override*/;
 
     virtual void appendDebugInfo(::std::string& str) const /*override*/;
+
+    virtual ~MoveThroughVillageGoal() /*override*/ = default;
+    // NOLINTEND
+
+public:
+    // special member functions without symbols
+    // NOLINTBEGIN
+    explicit MoveThroughVillageGoal(::Mob&);
+
+    MoveThroughVillageGoal(::Mob&, ::std::string, ::GoalId const&);
+    // NOLINTEND
+
+public:
+    // prevent constructor by default
+    // NOLINTBEGIN
+    MoveThroughVillageGoal& operator=(MoveThroughVillageGoal const&);
+    MoveThroughVillageGoal();
+    MoveThroughVillageGoal(MoveThroughVillageGoal const&);
+    // NOLINTEND
+
+public:
+    // destructor thunk
+    // NOLINTBEGIN
+#if defined(LL_PLAT_A)
+    MCNAPI void $destructor();
+#endif
     // NOLINTEND
 
 public:
@@ -52,7 +73,13 @@ public:
     MCNAPI void $stop();
 
     MCNAPI void $appendDebugInfo(::std::string& str) const;
+    // NOLINTEND
 
-
+public:
+    // vftables
+    // NOLINTBEGIN
+#if defined(LL_PLAT_A)
+    MCNAPI static void** $vftable();
+#endif
     // NOLINTEND
 };

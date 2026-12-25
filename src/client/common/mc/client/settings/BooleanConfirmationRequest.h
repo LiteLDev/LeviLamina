@@ -11,7 +11,7 @@ struct BooleanConfirmationRequest : public ::Settings::ConfirmationRequest {
 public:
     // member variables
     // NOLINTBEGIN
-    ::ll::TypedStorage<1, 1, bool> mValue;
+    bool mValue;
     // NOLINTEND
 };
 

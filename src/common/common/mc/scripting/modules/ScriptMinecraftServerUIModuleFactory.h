@@ -17,14 +17,14 @@ class ScriptMinecraftServerUIModuleFactory : public ::Scripting::GenericModuleBi
 public:
     // member variables
     // NOLINTBEGIN
-    ::ll::UntypedStorage<8, 8> mUnkbccd08;
+    ::ll::UntypedStorage<8, 8> mUnk948f80;
     // NOLINTEND
 
 public:
-    // prevent constructor by default
-    ScriptMinecraftServerUIModuleFactory& operator=(ScriptMinecraftServerUIModuleFactory const&);
-    ScriptMinecraftServerUIModuleFactory(ScriptMinecraftServerUIModuleFactory const&);
-    ScriptMinecraftServerUIModuleFactory();
+    // virtual functions
+    // NOLINTBEGIN
+    virtual ~ScriptMinecraftServerUIModuleFactory() /*override*/ = default;
+    // NOLINTEND
 
 public:
     // member functions
@@ -38,9 +38,19 @@ public:
     // NOLINTEND
 
 public:
+    // prevent constructor by default
+    // NOLINTBEGIN
+    ScriptMinecraftServerUIModuleFactory& operator=(ScriptMinecraftServerUIModuleFactory const&);
+    ScriptMinecraftServerUIModuleFactory();
+    ScriptMinecraftServerUIModuleFactory(ScriptMinecraftServerUIModuleFactory const&);
+    // NOLINTEND
+
+public:
     // static variables
     // NOLINTBEGIN
+#if !defined(LL_PLAT_A)
     MCNAPI static char const*& ModuleName();
+#endif
 
     MCNAPI static ::mce::UUID const& ModuleUUID();
     // NOLINTEND
@@ -48,7 +58,7 @@ public:
 public:
     // constructor thunks
     // NOLINTBEGIN
-    MCNAPI void* $ctor(::ServerLevel* level);
+    MCNAPI void* $constructor(::ServerLevel* level);
     // NOLINTEND
 
 public:

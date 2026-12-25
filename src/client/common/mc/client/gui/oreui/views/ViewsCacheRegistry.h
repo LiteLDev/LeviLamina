@@ -20,29 +20,45 @@ public:
     public:
         // member variables
         // NOLINTBEGIN
-        ::ll::TypedStorage<4, 4, ::OreUI::ViewId> viewId;
-        ::ll::TypedStorage<8, 32, ::std::string>  path;
+        ::OreUI::ViewId viewId;
+        ::std::string   path;
+        // NOLINTEND
+
+    public:
+        // special member functions without symbols
+        // NOLINTBEGIN
+        CachedView(::OreUI::ViewId, ::std::string_view);
+        // NOLINTEND
+
+    public:
+        // prevent constructor by default
+        // NOLINTBEGIN
+        CachedView();
         // NOLINTEND
     };
 
 public:
     // member variables
     // NOLINTBEGIN
-    ::ll::TypedStorage<8, 96, ::std::array<::std::vector<::OreUI::ViewsCacheRegistry::CachedView>, 4>> mCachedViews;
+    ::std::array<::std::vector<::OreUI::ViewsCacheRegistry::CachedView>, 4> mCachedViews;
     // NOLINTEND
 
 public:
     // member functions
     // NOLINTBEGIN
-    MCNAPI void add(::SubClientId subClientId, ::OreUI::ViewId viewId, ::std::string_view path);
-
+#if defined(LL_PLAT_C)
     MCNAPI ~ViewsCacheRegistry();
+#endif
+
+    MCNAPI void add(::SubClientId subClientId, ::OreUI::ViewId viewId, ::std::string_view path);
     // NOLINTEND
 
 public:
     // destructor thunk
     // NOLINTBEGIN
-    MCNAPI void $dtor();
+#if defined(LL_PLAT_C)
+    MCNAPI void $destructor();
+#endif
     // NOLINTEND
 };
 

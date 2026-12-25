@@ -12,12 +12,34 @@ namespace Scripting { struct ClassBinding; }
 
 namespace ScriptModuleMinecraft {
 
-class ScriptBannerPattern {
+class ScriptBannerPattern : public ::ll::IndirectReturn<ScriptBannerPattern> {
 public:
     // member variables
     // NOLINTBEGIN
-    ::ll::TypedStorage<1, 1, uchar const>       mPatternId;
-    ::ll::TypedStorage<1, 1, ::ItemColor const> mColor;
+    uchar const       mPatternId;
+    ::ItemColor const mColor;
+    // NOLINTEND
+
+public:
+    // member functions
+    // NOLINTBEGIN
+#if defined(LL_PLAT_A)
+    MCNAPI ::std::string const& getColor() const;
+
+    MCNAPI ::std::string const& getPattern() const;
+#endif
+    // NOLINTEND
+
+public:
+    // special member functions without symbols
+    // NOLINTBEGIN
+    ScriptBannerPattern(uchar, ::ItemColor);
+    // NOLINTEND
+
+public:
+    // prevent constructor by default
+    // NOLINTBEGIN
+    ScriptBannerPattern();
     // NOLINTEND
 
 public:

@@ -19,12 +19,12 @@ class DataDrivenRenderer_tempComponent_EnderDragonAdditionalRendering : public :
 public:
     // member variables
     // NOLINTBEGIN
-    ::ll::TypedStorage<4, 4, uint const>                             DEATH_EFFECT_SEED;
-    ::ll::TypedStorage<4, 4, float const>                            DEATH_EFFECT_DURATION;
-    ::ll::TypedStorage<8, 16, ::mce::MaterialPtr>                    mBeamMaterial;
-    ::ll::TypedStorage<8, 32, ::mce::TexturePtr>                     mBeamTexture;
-    ::ll::TypedStorage<8, 16, ::mce::MaterialPtr>                    mDeathEffectMaterial;
-    ::ll::TypedStorage<8, 16, ::std::weak_ptr<::DataDrivenRenderer>> mRenderer;
+    uint const                            DEATH_EFFECT_SEED;
+    float const                           DEATH_EFFECT_DURATION;
+    ::mce::MaterialPtr                    mBeamMaterial;
+    ::mce::TexturePtr                     mBeamTexture;
+    ::mce::MaterialPtr                    mDeathEffectMaterial;
+    ::std::weak_ptr<::DataDrivenRenderer> mRenderer;
     // NOLINTEND
 
 public:
@@ -43,6 +43,28 @@ public:
         ::ActorRenderData&        actorRenderData,
         ::RenderParams&           renderParams
     ) /*override*/;
+
+    virtual ~DataDrivenRenderer_tempComponent_EnderDragonAdditionalRendering() /*override*/ = default;
+    // NOLINTEND
+
+public:
+    // special member functions without symbols
+    // NOLINTBEGIN
+    explicit DataDrivenRenderer_tempComponent_EnderDragonAdditionalRendering(::std::shared_ptr<::DataDrivenRenderer>);
+    // NOLINTEND
+
+public:
+    // prevent constructor by default
+    // NOLINTBEGIN
+    DataDrivenRenderer_tempComponent_EnderDragonAdditionalRendering();
+    // NOLINTEND
+
+public:
+    // destructor thunk
+    // NOLINTBEGIN
+#if defined(LL_PLAT_A)
+    MCNAPI void $destructor();
+#endif
     // NOLINTEND
 
 public:
@@ -61,5 +83,13 @@ public:
         ::ActorRenderData&        actorRenderData,
         ::RenderParams&           renderParams
     );
+    // NOLINTEND
+
+public:
+    // vftables
+    // NOLINTBEGIN
+#if defined(LL_PLAT_A)
+    MCNAPI static void** $vftable();
+#endif
     // NOLINTEND
 };

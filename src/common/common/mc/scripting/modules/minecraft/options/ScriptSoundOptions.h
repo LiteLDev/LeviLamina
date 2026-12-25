@@ -16,9 +16,17 @@ struct ScriptSoundOptions {
 public:
     // member variables
     // NOLINTBEGIN
-    ::ll::TypedStorage<4, 16, ::std::optional<::Vec3>> mLocation;
-    ::ll::TypedStorage<4, 8, ::std::optional<float>>   mVolume;
-    ::ll::TypedStorage<4, 8, ::std::optional<float>>   mPitch;
+    ::std::optional<::Vec3> mLocation;
+    ::std::optional<float>  mVolume;
+    ::std::optional<float>  mPitch;
+    // NOLINTEND
+
+public:
+    // member functions
+    // NOLINTBEGIN
+#if defined(LL_PLAT_A)
+    MCNAPI ::Vec3 getLocation() const;
+#endif
     // NOLINTEND
 
 public:

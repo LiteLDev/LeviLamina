@@ -8,8 +8,8 @@
 
 // auto generated forward declare list
 // clang-format off
-struct WorldBlockPosition;
 namespace cereal { struct ReflectionCtx; }
+struct WorldBlockPosition;
 // clang-format on
 
 namespace SharedTypes::v1_26_30::Brain::MemoryGoals {
@@ -18,8 +18,7 @@ struct TurnToBlockGoalDefinition : public ::SharedTypes::v1_26_10::Brain::BaseGe
 public:
     // member variables
     // NOLINTBEGIN
-    ::ll::TypedStorage<8, 48, ::SharedTypes::v1_21_130::Brain::MemoryIdentifierDefinition<::WorldBlockPosition>>
-        mTargetBlockMemory;
+    ::SharedTypes::v1_21_130::Brain::MemoryIdentifierDefinition<::WorldBlockPosition> mTargetBlockMemory;
     // NOLINTEND
 
 public:
@@ -31,7 +30,9 @@ public:
 public:
     // static variables
     // NOLINTBEGIN
-    MCNAPI static ::std::string_view const& NAME();
+#if !defined(LL_PLAT_A)
+    MCAPI static ::std::string_view const& NAME();
+#endif
     // NOLINTEND
 };
 

@@ -8,6 +8,7 @@ class Vec3;
 // clang-format on
 
 namespace TeleportDefaults {
+
 // static variables
 // NOLINTBEGIN
 MCNAPI ::Vec3 const& RANDOM_TELEPORT_CUBE();

@@ -21,27 +21,29 @@ class PermissionsFile {
 public:
     // member variables
     // NOLINTBEGIN
-    ::ll::TypedStorage<8, 32, ::Core::PathBuffer<::std::string> const>                      mFilePath;
-    ::ll::TypedStorage<8, 64, ::std::unordered_map<::std::string, ::PlayerPermissionLevel>> mPermissions;
+    ::Core::PathBuffer<::std::string> const                      mFilePath;
+    ::std::unordered_map<::std::string, ::PlayerPermissionLevel> mPermissions;
     // NOLINTEND
 
-#ifdef LL_PLAT_S
-public:
-    // prevent constructor by default
-    PermissionsFile();
-
-#else // LL_PLAT_C
-#endif
 public:
     // member functions
     // NOLINTBEGIN
-#ifdef LL_PLAT_S
+#if defined(LL_PLAT_S)
     MCNAPI explicit PermissionsFile(::Core::Path const& filePath);
+
+    MCNAPI ~PermissionsFile();
 #endif
 
     MCNAPI void applyPlayerPermissionsFromDisk(::Player& player, ::CommandPermissionLevel opCommandPermissionLevel);
 
-    MCAPI void persistPlayerPermissionsToDisk(::Player& player, ::PlayerPermissionLevel permission);
+#if defined(LL_PLAT_A)
+    MCNAPI ::std::vector<::std::string> getIdsByPermission(::PlayerPermissionLevel permission) const;
+
+    MCNAPI ::std::unordered_map<::std::string, ::PlayerPermissionLevel> const& getPermissions() const;
+#endif
+
+    LL_PLATVAL_CA(MCAPI, MCNAPI)
+    void persistPlayerPermissionsToDisk(::Player& player, ::PlayerPermissionLevel permission);
 
     MCNAPI void persistPlayerPermissionsToDisk(::std::string const& playerId, ::PlayerPermissionLevel permission);
 
@@ -56,6 +58,20 @@ public:
     // NOLINTEND
 
 public:
+    // special member functions without symbols
+    // NOLINTBEGIN
+#if !defined(LL_PLAT_S)
+    explicit PermissionsFile(::Core::Path const& filePath);
+#endif
+    // NOLINTEND
+
+public:
+    // prevent constructor by default
+    // NOLINTBEGIN
+    PermissionsFile();
+    // NOLINTEND
+
+public:
     // static functions
     // NOLINTBEGIN
     MCNAPI static ::std::string _getPermissionIdForPlayer(::Player& player);
@@ -64,8 +80,16 @@ public:
 public:
     // constructor thunks
     // NOLINTBEGIN
-#ifdef LL_PLAT_S
-    MCNAPI void* $ctor(::Core::Path const& filePath);
+#if defined(LL_PLAT_S)
+    MCNAPI void* $constructor(::Core::Path const& filePath);
+#endif
+    // NOLINTEND
+
+public:
+    // destructor thunk
+    // NOLINTBEGIN
+#if defined(LL_PLAT_S)
+    MCNAPI void $destructor();
 #endif
     // NOLINTEND
 };

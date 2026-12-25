@@ -21,25 +21,19 @@ class RealmsServerSettingsCommandGroup : public ::OreUI::CommandGroupBase<::OreU
 public:
     // member variables
     // NOLINTBEGIN
-    ::ll::TypedStorage<8, 24, ::Bedrock::NotNullNonOwnerPtr<::Realms::RealmsServerSettingsManager>>
-                                                                           mRealmsServerSettingsManager;
-    ::ll::TypedStorage<8, 336, ::TaskGroup>                                mTaskGroup;
-    ::ll::TypedStorage<8, 168, ::OreUI::Detail::CallableImpl<void, int64>> mFetchRealmsServerMode;
-    ::ll::TypedStorage<8, 168, ::OreUI::Detail::CallableImpl<void, int64, ::Realms::RealmsServerMode>>
-                                                                                mSetRealmsServerMode;
-    ::ll::TypedStorage<8, 168, ::OreUI::Detail::CallableImpl<void, int64, int>> mSetRealmsServerMaxPlayerCount;
-    ::ll::TypedStorage<8, 168, ::OreUI::Detail::CallableImpl<void, int64, int>> mSetRealmsServerRenderDist;
-    ::ll::TypedStorage<8, 168, ::OreUI::Detail::CallableImpl<void, int64, int>> mSetRealmsServerSimDist;
+    ::Bedrock::NotNullNonOwnerPtr<::Realms::RealmsServerSettingsManager>   mRealmsServerSettingsManager;
+    ::TaskGroup                                                            mTaskGroup;
+    ::OreUI::Detail::CallableImpl<void, int64>                             mFetchRealmsServerMode;
+    ::OreUI::Detail::CallableImpl<void, int64, ::Realms::RealmsServerMode> mSetRealmsServerMode;
+    ::OreUI::Detail::CallableImpl<void, int64, int>                        mSetRealmsServerMaxPlayerCount;
+    ::OreUI::Detail::CallableImpl<void, int64, int>                        mSetRealmsServerRenderDist;
+    ::OreUI::Detail::CallableImpl<void, int64, int>                        mSetRealmsServerSimDist;
     // NOLINTEND
-
-public:
-    // prevent constructor by default
-    RealmsServerSettingsCommandGroup();
 
 public:
     // virtual functions
     // NOLINTBEGIN
-    virtual ~RealmsServerSettingsCommandGroup() /*override*/ = default;
+    virtual ~RealmsServerSettingsCommandGroup() /*override*/;
     // NOLINTEND
 
 public:
@@ -49,15 +43,37 @@ public:
     // NOLINTEND
 
 public:
+    // prevent constructor by default
+    // NOLINTBEGIN
+    RealmsServerSettingsCommandGroup();
+    // NOLINTEND
+
+public:
     // static variables
     // NOLINTBEGIN
-    MCNAPI static ::std::add_lvalue_reference_t<char const[]> NAME();
+    MCNAPI static ::std::add_lvalue_reference_t<char const[33]> NAME();
     // NOLINTEND
 
 public:
     // constructor thunks
     // NOLINTBEGIN
-    MCNAPI void* $ctor(::OreUI::GameDependencies const& game);
+    MCNAPI void* $constructor(::OreUI::GameDependencies const& game);
+    // NOLINTEND
+
+public:
+    // destructor thunk
+    // NOLINTBEGIN
+#if defined(LL_PLAT_A)
+    MCNAPI void $destructor();
+#endif
+    // NOLINTEND
+
+public:
+    // vftables
+    // NOLINTBEGIN
+#if defined(LL_PLAT_A)
+    MCNAPI static void** $vftable();
+#endif
     // NOLINTEND
 };
 

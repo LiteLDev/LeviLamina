@@ -13,8 +13,8 @@ struct ScriptBlockCustomComponentEntityFallOnAfterEventIntermediateStorage
 public:
     // member variables
     // NOLINTBEGIN
-    ::ll::TypedStorage<8, 24, ::WeakEntityRef const> mEntity;
-    ::ll::TypedStorage<4, 4, float const>            mFallDistance;
+    ::WeakEntityRef const mEntity;
+    float const           mFallDistance;
     // NOLINTEND
 };
 

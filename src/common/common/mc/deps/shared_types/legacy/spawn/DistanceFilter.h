@@ -8,8 +8,8 @@ struct DistanceFilter {
 public:
     // member variables
     // NOLINTBEGIN
-    ::ll::TypedStorage<4, 4, int> mMin;
-    ::ll::TypedStorage<4, 4, int> mMax;
+    int mMin;
+    int mMax;
     // NOLINTEND
 };
 

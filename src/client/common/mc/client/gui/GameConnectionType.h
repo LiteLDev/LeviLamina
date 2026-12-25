@@ -4,7 +4,7 @@
 
 enum class GameConnectionType : int {
     Local                     = 0,
-    Lan                       = 1,
+    LAN                       = 1,
     External                  = 2,
     Realms                    = 3,
     CreativeOnlineMultiplayer = 4,

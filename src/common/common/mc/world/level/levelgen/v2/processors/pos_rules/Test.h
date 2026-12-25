@@ -3,6 +3,9 @@
 #include "mc/_HeaderOutputPredefine.h"
 
 // auto generated inclusion list
+#if !defined(LL_PLAT_A)
+#include "mc/legacy/facing/Axis.h"
+#endif
 #include "mc/world/level/levelgen/v2/processors/pos_rules/AlwaysTrue.h"
 #include "mc/world/level/levelgen/v2/processors/pos_rules/AxisAlignedLinear.h"
 #include "mc/world/level/levelgen/v2/processors/pos_rules/TestType.h"
@@ -26,12 +29,9 @@ public:
 public:
     // member variables
     // NOLINTBEGIN
-    ::ll::TypedStorage<
-        8,
-        40,
-        ::std::variant<
-            ::br::worldgen::processors::PosRules::AlwaysTrue,
-            ::br::worldgen::processors::PosRules::AxisAlignedLinear>>
+    ::std::variant<
+        ::br::worldgen::processors::PosRules::AlwaysTrue,
+        ::br::worldgen::processors::PosRules::AxisAlignedLinear>
         mData;
     // NOLINTEND
 
@@ -42,6 +42,44 @@ public:
         /*override*/;
 
     virtual void appendMetadataKey(::Util::XXHash& hash) const /*override*/;
+
+    virtual ~Test() /*override*/ = default;
+    // NOLINTEND
+
+public:
+    // member functions
+    // NOLINTBEGIN
+#if defined(LL_PLAT_A)
+    MCNAPI Test();
+#endif
+    // NOLINTEND
+
+public:
+    // special member functions without symbols
+    // NOLINTBEGIN
+#if !defined(LL_PLAT_A)
+    Test() = default;
+#endif
+
+    explicit Test(::br::worldgen::processors::PosRules::AlwaysTrue);
+
+    explicit Test(::br::worldgen::processors::PosRules::AxisAlignedLinear);
+    // NOLINTEND
+
+public:
+    // constructor thunks
+    // NOLINTBEGIN
+#if defined(LL_PLAT_A)
+    MCNAPI void* $constructor();
+#endif
+    // NOLINTEND
+
+public:
+    // destructor thunk
+    // NOLINTBEGIN
+#if defined(LL_PLAT_A)
+    MCNAPI void $destructor();
+#endif
     // NOLINTEND
 
 public:
@@ -51,8 +89,6 @@ public:
     $test(::BlockPos inTemplatePos, ::BlockPos worldPos, ::BlockPos worldReference, ::IRandom& random) const;
 
     MCNAPI void $appendMetadataKey(::Util::XXHash& hash) const;
-
-
     // NOLINTEND
 
 public:

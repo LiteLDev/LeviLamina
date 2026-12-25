@@ -14,20 +14,20 @@ class OpenSSLCertificateInterface : public ::Crypto::Certificate::ISystemInterfa
 public:
     // member variables
     // NOLINTBEGIN
-    ::ll::UntypedStorage<8, 8> mUnk9401d9;
-    ::ll::UntypedStorage<8, 8> mUnke827dd;
+    ::ll::UntypedStorage<8, 8> mUnk88e278;
+    ::ll::UntypedStorage<8, 8> mUnk319c25;
     // NOLINTEND
-
-public:
-    // prevent constructor by default
-    OpenSSLCertificateInterface& operator=(OpenSSLCertificateInterface const&);
-    OpenSSLCertificateInterface(OpenSSLCertificateInterface const&);
-    OpenSSLCertificateInterface();
 
 public:
     // virtual functions
     // NOLINTBEGIN
+#if defined(LL_PLAT_S)
+    virtual ~OpenSSLCertificateInterface() /*override*/;
+#endif
+
+#if !defined(LL_PLAT_S)
     virtual ~OpenSSLCertificateInterface() /*override*/ = default;
+#endif
 
     virtual ::std::string serialize(::Crypto::Certificate::Encoding encoding) const /*override*/;
 
@@ -53,15 +53,31 @@ public:
 public:
     // member functions
     // NOLINTBEGIN
-#ifdef LL_PLAT_S
+#if defined(LL_PLAT_S)
     MCNAPI OpenSSLCertificateInterface(::Crypto::Certificate::Encoding encoding, ::std::string const& certificateData);
 #endif
     // NOLINTEND
 
 public:
+    // special member functions without symbols
+    // NOLINTBEGIN
+#if !defined(LL_PLAT_S)
+    OpenSSLCertificateInterface(::Crypto::Certificate::Encoding encoding, ::std::string const& certificateData);
+#endif
+    // NOLINTEND
+
+public:
+    // prevent constructor by default
+    // NOLINTBEGIN
+    OpenSSLCertificateInterface& operator=(OpenSSLCertificateInterface const&);
+    OpenSSLCertificateInterface();
+    OpenSSLCertificateInterface(OpenSSLCertificateInterface const&);
+    // NOLINTEND
+
+public:
     // static functions
     // NOLINTBEGIN
-#ifdef LL_PLAT_S
+#if defined(LL_PLAT_S)
     MCNAPI static ::std::string
     _formatThumbprint(::std::string const& rawThumbprint, ::Crypto::Certificate::ThumbprintFormat formatting);
 #endif
@@ -70,15 +86,15 @@ public:
 public:
     // constructor thunks
     // NOLINTBEGIN
-#ifdef LL_PLAT_S
-    MCNAPI void* $ctor(::Crypto::Certificate::Encoding encoding, ::std::string const& certificateData);
+#if defined(LL_PLAT_S)
+    MCNAPI void* $constructor(::Crypto::Certificate::Encoding encoding, ::std::string const& certificateData);
 #endif
     // NOLINTEND
 
 public:
     // virtual function thunks
     // NOLINTBEGIN
-#ifdef LL_PLAT_S
+#if defined(LL_PLAT_S)
     MCNAPI ::std::string $serialize(::Crypto::Certificate::Encoding encoding) const;
 
     MCNAPI ::std::string $extractPublicKey(::Crypto::Certificate::Encoding encoding) const;
@@ -99,8 +115,6 @@ public:
         ::Crypto::Certificate::ThumbprintFormat formatting
     ) const;
 #endif
-
-
     // NOLINTEND
 };
 

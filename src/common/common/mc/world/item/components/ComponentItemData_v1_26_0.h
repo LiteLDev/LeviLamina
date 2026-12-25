@@ -17,26 +17,35 @@ struct ComponentItemData_v1_26_0 {
 public:
     // member variables
     // NOLINTBEGIN
-    ::ll::TypedStorage<8, 88, ::SharedTypes::v1_21_110::ItemDescription>             mDescription;
-    ::ll::TypedStorage<8, 1344, ::SharedTypes::v1_26_0::ComponentItemComponentData>  mItemComponents;
-    ::ll::TypedStorage<8, 872, ::SharedTypes::v1_20_50::ItemDeprecatedComponentData> mDeprecatedItemComponents;
+    ::SharedTypes::v1_21_110::ItemDescription            mDescription;
+    ::SharedTypes::v1_26_0::ComponentItemComponentData   mItemComponents;
+    ::SharedTypes::v1_20_50::ItemDeprecatedComponentData mDeprecatedItemComponents;
     // NOLINTEND
-
-public:
-    // prevent constructor by default
-    ComponentItemData_v1_26_0& operator=(ComponentItemData_v1_26_0 const&);
-    ComponentItemData_v1_26_0();
 
 public:
     // member functions
     // NOLINTBEGIN
-    MCNAPI ComponentItemData_v1_26_0(::ComponentItemData_v1_26_0&&);
-
     MCNAPI ComponentItemData_v1_26_0(::ComponentItemData_v1_26_0 const&);
+
+#if !defined(LL_PLAT_A)
+    MCNAPI ComponentItemData_v1_26_0(::ComponentItemData_v1_26_0&&);
+#endif
+
+    MCNAPI ~ComponentItemData_v1_26_0();
 
     MCNAPI ::ComponentItemData_v1_26_0& operator=(::ComponentItemData_v1_26_0&&);
 
-    MCNAPI ~ComponentItemData_v1_26_0();
+#if defined(LL_PLAT_A)
+    MCNAPI ::ComponentItemData_v1_26_0& operator=(::ComponentItemData_v1_26_0 const&);
+#endif
+    // NOLINTEND
+
+public:
+    // prevent constructor by default
+    // NOLINTBEGIN
+#if !defined(LL_PLAT_A)
+    ComponentItemData_v1_26_0& operator=(ComponentItemData_v1_26_0 const&);
+#endif
     // NOLINTEND
 
 public:
@@ -54,14 +63,16 @@ public:
 public:
     // constructor thunks
     // NOLINTBEGIN
-    MCNAPI void* $ctor(::ComponentItemData_v1_26_0&&);
+    MCNAPI void* $constructor(::ComponentItemData_v1_26_0 const&);
 
-    MCNAPI void* $ctor(::ComponentItemData_v1_26_0 const&);
+#if !defined(LL_PLAT_A)
+    MCNAPI void* $constructor(::ComponentItemData_v1_26_0&&);
+#endif
     // NOLINTEND
 
 public:
     // destructor thunk
     // NOLINTBEGIN
-    MCNAPI void $dtor();
+    MCNAPI void $destructor();
     // NOLINTEND
 };

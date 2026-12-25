@@ -10,8 +10,16 @@ struct ContainerClosePacketPayload {
 public:
     // member variables
     // NOLINTBEGIN
-    ::ll::TypedStorage<1, 1, ::ContainerID>                        mContainerId;
-    ::ll::TypedStorage<1, 1, ::SharedTypes::Legacy::ContainerType> mContainerType;
-    ::ll::TypedStorage<1, 1, bool>                                 mServerInitiatedClose;
+    ::ContainerID                        mContainerId;
+    ::SharedTypes::Legacy::ContainerType mContainerType;
+    bool                                 mServerInitiatedClose;
+    // NOLINTEND
+
+public:
+    // special member functions without symbols
+    // NOLINTBEGIN
+    ContainerClosePacketPayload() = default;
+
+    ContainerClosePacketPayload(::ContainerID, ::SharedTypes::Legacy::ContainerType, bool);
     // NOLINTEND
 };

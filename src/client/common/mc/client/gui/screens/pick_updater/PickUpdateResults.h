@@ -12,14 +12,14 @@ struct PickUpdateResults {
 public:
     // member variables
     // NOLINTBEGIN
-    ::ll::TypedStorage<1, 1, bool>          mIsPicking;
-    ::ll::TypedStorage<1, 1, bool>          mUpdateHitResults;
-    ::ll::TypedStorage<1, 1, bool>          mUpdateDirection;
-    ::ll::TypedStorage<1, 1, bool>          mComputePickResult;
-    ::ll::TypedStorage<4, 12, ::Vec3>       mCameraPos;
-    ::ll::TypedStorage<4, 12, ::Vec3>       mNewPickDirection;
-    ::ll::TypedStorage<8, 136, ::HitResult> mHitResult;
-    ::ll::TypedStorage<8, 136, ::HitResult> mLiquidHitResult;
+    bool        mIsPicking;
+    bool        mUpdateHitResults;
+    bool        mUpdateDirection;
+    bool        mComputePickResult;
+    ::Vec3      mCameraPos;
+    ::Vec3      mNewPickDirection;
+    ::HitResult mHitResult;
+    ::HitResult mLiquidHitResult;
     // NOLINTEND
 
 public:
@@ -31,7 +31,7 @@ public:
 public:
     // destructor thunk
     // NOLINTBEGIN
-    MCNAPI void $dtor();
+    MCNAPI void $destructor();
     // NOLINTEND
 };
 

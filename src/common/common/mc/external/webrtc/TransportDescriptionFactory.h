@@ -20,19 +20,17 @@ public:
     // member variables
     // NOLINTBEGIN
     ::ll::UntypedStorage<1, 1> mUnk5459fd;
-    ::ll::UntypedStorage<8, 8> mUnkf5f226;
-    ::ll::UntypedStorage<8, 8> mUnk9e4eea;
+    ::ll::UntypedStorage<8, 8> mUnk2ff031;
+    ::ll::UntypedStorage<8, 8> mUnkb37cd5;
     // NOLINTEND
-
-public:
-    // prevent constructor by default
-    TransportDescriptionFactory& operator=(TransportDescriptionFactory const&);
-    TransportDescriptionFactory(TransportDescriptionFactory const&);
-    TransportDescriptionFactory();
 
 public:
     // member functions
     // NOLINTBEGIN
+    MCNAPI explicit TransportDescriptionFactory(::webrtc::FieldTrialsView const& field_trials);
+
+    MCNAPI ~TransportDescriptionFactory();
+
     MCNAPI ::std::unique_ptr<::webrtc::TransportDescription> CreateAnswer(
         ::webrtc::TransportDescription const* offer,
         ::webrtc::TransportOptions const&     options,
@@ -48,22 +46,26 @@ public:
     ) const;
 
     MCNAPI bool SetSecurityInfo(::webrtc::TransportDescription* desc, ::webrtc::ConnectionRole role) const;
+    // NOLINTEND
 
-    MCNAPI explicit TransportDescriptionFactory(::webrtc::FieldTrialsView const& field_trials);
-
-    MCNAPI ~TransportDescriptionFactory();
+public:
+    // prevent constructor by default
+    // NOLINTBEGIN
+    TransportDescriptionFactory& operator=(TransportDescriptionFactory const&);
+    TransportDescriptionFactory();
+    TransportDescriptionFactory(TransportDescriptionFactory const&);
     // NOLINTEND
 
 public:
     // constructor thunks
     // NOLINTBEGIN
-    MCNAPI void* $ctor(::webrtc::FieldTrialsView const& field_trials);
+    MCNAPI void* $constructor(::webrtc::FieldTrialsView const& field_trials);
     // NOLINTEND
 
 public:
     // destructor thunk
     // NOLINTBEGIN
-    MCNAPI void $dtor();
+    MCNAPI void $destructor();
     // NOLINTEND
 };
 

@@ -20,36 +20,32 @@ namespace webrtc {
 class MediaContentDescription {
 public:
     // MediaContentDescription inner types define
-    enum class ExtmapAllowMixed : int {
-        KNo      = 0,
-        KSession = 1,
-        KMedia   = 2,
+    enum class ExtmapAllowMixed : LL_PLATVAL_CA(int, uint){
+        kNo      = 0,
+        kSession = 1,
+        kMedia   = 2,
     };
 
 public:
     // member variables
     // NOLINTBEGIN
-    ::ll::UntypedStorage<8, 32> mUnk72cf01;
-    ::ll::UntypedStorage<1, 1>  mUnkc2a690;
-    ::ll::UntypedStorage<1, 1>  mUnkf870f8;
-    ::ll::UntypedStorage<1, 1>  mUnk9bc2fd;
-    ::ll::UntypedStorage<1, 1>  mUnka1cf1c;
-    ::ll::UntypedStorage<4, 4>  mUnk56842a;
-    ::ll::UntypedStorage<8, 32> mUnk3dddb9;
-    ::ll::UntypedStorage<8, 24> mUnk1421db;
-    ::ll::UntypedStorage<8, 24> mUnk28bbd2;
-    ::ll::UntypedStorage<1, 1>  mUnk532198;
-    ::ll::UntypedStorage<4, 4>  mUnk45fe95;
-    ::ll::UntypedStorage<8, 80> mUnkceff53;
-    ::ll::UntypedStorage<4, 4>  mUnke9cafb;
-    ::ll::UntypedStorage<8, 48> mUnk60995e;
-    ::ll::UntypedStorage<8, 24> mUnk931503;
-    ::ll::UntypedStorage<8, 24> mUnkfad35f;
+    ::ll::UntypedStorage<8, LL_PLATVAL_CA(32, 24)> mUnk12e22a;
+    ::ll::UntypedStorage<1, 1>                     mUnkc2a690;
+    ::ll::UntypedStorage<1, 1>                     mUnkf870f8;
+    ::ll::UntypedStorage<1, 1>                     mUnk9bc2fd;
+    ::ll::UntypedStorage<1, 1>                     mUnka1cf1c;
+    ::ll::UntypedStorage<4, 4>                     mUnkce63c4;
+    ::ll::UntypedStorage<8, LL_PLATVAL_CA(32, 24)> mUnk5610b6;
+    ::ll::UntypedStorage<8, 24>                    mUnk993f4a;
+    ::ll::UntypedStorage<8, 24>                    mUnk905ced;
+    ::ll::UntypedStorage<1, 1>                     mUnk532198;
+    ::ll::UntypedStorage<4, 4>                     mUnka1d990;
+    ::ll::UntypedStorage<8, LL_PLATVAL_CA(80, 72)> mUnk88d1c3;
+    ::ll::UntypedStorage<4, 4>                     mUnk1119c1;
+    ::ll::UntypedStorage<8, 48>                    mUnk5005a8;
+    ::ll::UntypedStorage<8, 24>                    mUnk9e88f9;
+    ::ll::UntypedStorage<8, 24>                    mUnkbb9ded;
     // NOLINTEND
-
-public:
-    // prevent constructor by default
-    MediaContentDescription& operator=(MediaContentDescription const&);
 
 public:
     // virtual functions
@@ -84,29 +80,37 @@ public:
 public:
     // member functions
     // NOLINTBEGIN
-    MCNAPI void AddRtpHeaderExtension(::webrtc::RtpExtension const& ext);
-
     MCNAPI MediaContentDescription();
 
     MCNAPI MediaContentDescription(::webrtc::MediaContentDescription const&);
 
+    MCNAPI void AddRtpHeaderExtension(::webrtc::RtpExtension const& ext);
+
     MCNAPI ::std::optional<::webrtc::RtcpFeedbackType> preferred_rtcp_cc_ack_type() const;
 
-    MCNAPI void set_extmap_allow_mixed_enum(::webrtc::MediaContentDescription::ExtmapAllowMixed new_extmap_allow_mixed);
+#if !defined(LL_PLAT_A)
+    MCNAPI void set_extmap_allow_mixed_enum(::webrtc::MediaContentDescription::ExtmapAllowMixed);
+#endif
+    // NOLINTEND
+
+public:
+    // prevent constructor by default
+    // NOLINTBEGIN
+    MediaContentDescription& operator=(MediaContentDescription const&);
     // NOLINTEND
 
 public:
     // constructor thunks
     // NOLINTBEGIN
-    MCNAPI void* $ctor();
+    MCNAPI void* $constructor();
 
-    MCNAPI void* $ctor(::webrtc::MediaContentDescription const&);
+    MCNAPI void* $constructor(::webrtc::MediaContentDescription const&);
     // NOLINTEND
 
 public:
     // destructor thunk
     // NOLINTBEGIN
-    MCNAPI void $dtor();
+    MCNAPI void $destructor();
     // NOLINTEND
 
 public:
@@ -131,8 +135,6 @@ public:
     MCNAPI void $set_protocol(::std::string_view protocol);
 
     MCNAPI bool $has_codecs() const;
-
-
     // NOLINTEND
 
 public:

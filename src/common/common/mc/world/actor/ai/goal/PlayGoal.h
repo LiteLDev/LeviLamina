@@ -10,6 +10,7 @@
 // auto generated forward declare list
 // clang-format off
 class Mob;
+struct GoalId;
 struct MobDescriptor;
 // clang-format on
 
@@ -17,24 +18,18 @@ class PlayGoal : public ::BaseGoal {
 public:
     // member variables
     // NOLINTBEGIN
-    ::ll::TypedStorage<4, 4, float>                           mSpeedModifier;
-    ::ll::TypedStorage<4, 4, int>                             mMaxPlayDurationTicks;
-    ::ll::TypedStorage<4, 4, float>                           mChanceToStart;
-    ::ll::TypedStorage<8, 24, ::std::vector<::MobDescriptor>> mFriendTypes;
-    ::ll::TypedStorage<4, 12, ::Vec3>                         mFriendSearchArea;
-    ::ll::TypedStorage<4, 4, int>                             mRandomPosSearchRange;
-    ::ll::TypedStorage<4, 4, int>                             mRandomPosSearchHeight;
-    ::ll::TypedStorage<4, 4, int>                             mFollowDistanceInBlocksSquared;
-    ::ll::TypedStorage<4, 4, int>                             mCurrentPlayDurationTicks;
-    ::ll::TypedStorage<8, 8, ::Mob&>                          mMob;
-    ::ll::TypedStorage<8, 40, ::TempEPtr<::Mob>>              mFollowFriend;
+    float                          mSpeedModifier;
+    int                            mMaxPlayDurationTicks;
+    float                          mChanceToStart;
+    ::std::vector<::MobDescriptor> mFriendTypes;
+    ::Vec3                         mFriendSearchArea;
+    int                            mRandomPosSearchRange;
+    int                            mRandomPosSearchHeight;
+    int                            mFollowDistanceInBlocksSquared;
+    int                            mCurrentPlayDurationTicks;
+    ::Mob&                         mMob;
+    ::TempEPtr<::Mob>              mFollowFriend;
     // NOLINTEND
-
-public:
-    // prevent constructor by default
-    PlayGoal& operator=(PlayGoal const&);
-    PlayGoal(PlayGoal const&);
-    PlayGoal();
 
 public:
     // virtual functions
@@ -50,6 +45,50 @@ public:
     virtual void tick() /*override*/;
 
     virtual void appendDebugInfo(::std::string& str) const /*override*/;
+
+    virtual ~PlayGoal() /*override*/ = default;
+    // NOLINTEND
+
+public:
+    // member functions
+    // NOLINTBEGIN
+#if defined(LL_PLAT_A)
+    MCNAPI PlayGoal(::Mob& mob, ::std::string name, ::GoalId const& goalId);
+#endif
+    // NOLINTEND
+
+public:
+    // special member functions without symbols
+    // NOLINTBEGIN
+    explicit PlayGoal(::Mob&);
+
+#if !defined(LL_PLAT_A)
+    PlayGoal(::Mob& mob, ::std::string name, ::GoalId const& goalId);
+#endif
+    // NOLINTEND
+
+public:
+    // prevent constructor by default
+    // NOLINTBEGIN
+    PlayGoal& operator=(PlayGoal const&);
+    PlayGoal();
+    PlayGoal(PlayGoal const&);
+    // NOLINTEND
+
+public:
+    // constructor thunks
+    // NOLINTBEGIN
+#if defined(LL_PLAT_A)
+    MCNAPI void* $constructor(::Mob& mob, ::std::string name, ::GoalId const& goalId);
+#endif
+    // NOLINTEND
+
+public:
+    // destructor thunk
+    // NOLINTBEGIN
+#if defined(LL_PLAT_A)
+    MCNAPI void $destructor();
+#endif
     // NOLINTEND
 
 public:
@@ -66,8 +105,6 @@ public:
     MCNAPI void $tick();
 
     MCNAPI void $appendDebugInfo(::std::string& str) const;
-
-
     // NOLINTEND
 
 public:

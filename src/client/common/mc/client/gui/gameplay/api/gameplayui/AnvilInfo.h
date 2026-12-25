@@ -8,23 +8,27 @@ struct AnvilInfo {
 public:
     // member variables
     // NOLINTBEGIN
-    ::ll::TypedStorage<8, 32, ::std::string> costText;
-    ::ll::TypedStorage<8, 32, ::std::string> costSentiment;
-    ::ll::TypedStorage<1, 1, bool>           shouldCrossOutIconBeVisible;
-    ::ll::TypedStorage<8, 32, ::std::string> previewItemName;
-    ::ll::TypedStorage<1, 1, bool>           hasInputItem;
+    ::std::string costText;
+    ::std::string costSentiment;
+    bool          shouldCrossOutIconBeVisible;
+    ::std::string previewItemName;
+    bool          hasInputItem;
     // NOLINTEND
 
 public:
     // member functions
     // NOLINTBEGIN
+#if defined(LL_PLAT_C)
     MCNAPI ~AnvilInfo();
+#endif
     // NOLINTEND
 
 public:
     // destructor thunk
     // NOLINTBEGIN
-    MCNAPI void $dtor();
+#if defined(LL_PLAT_C)
+    MCNAPI void $destructor();
+#endif
     // NOLINTEND
 };
 

@@ -17,19 +17,15 @@ class ChalkboardScreenController : public ::ClientInstanceScreenController {
 public:
     // member variables
     // NOLINTBEGIN
-    ::ll::TypedStorage<8, 32, ::std::string> mMessage;
-    ::ll::TypedStorage<4, 12, ::BlockPos>    mBlockPosition;
-    ::ll::TypedStorage<1, 1, bool>           mLockVisible;
+    ::std::string mMessage;
+    ::BlockPos    mBlockPosition;
+    bool          mLockVisible;
     // NOLINTEND
-
-public:
-    // prevent constructor by default
-    ChalkboardScreenController();
 
 public:
     // virtual functions
     // NOLINTBEGIN
-    virtual ~ChalkboardScreenController() /*override*/ = default;
+    virtual ~ChalkboardScreenController() /*override*/;
 
     virtual void addStaticScreenVars(::Json::Value& globalVars) /*override*/;
 
@@ -55,10 +51,24 @@ public:
     // NOLINTEND
 
 public:
+    // prevent constructor by default
+    // NOLINTBEGIN
+    ChalkboardScreenController();
+    // NOLINTEND
+
+public:
     // constructor thunks
     // NOLINTBEGIN
     MCNAPI void*
-    $ctor(::std::shared_ptr<::ClientInstanceScreenModel> model, ::BlockPos const& blockPos, bool lockVisible);
+    $constructor(::std::shared_ptr<::ClientInstanceScreenModel> model, ::BlockPos const& blockPos, bool lockVisible);
+    // NOLINTEND
+
+public:
+    // destructor thunk
+    // NOLINTBEGIN
+#if defined(LL_PLAT_A)
+    MCNAPI void $destructor();
+#endif
     // NOLINTEND
 
 public:
@@ -75,5 +85,15 @@ public:
     MCNAPI void $onTerminate();
 
     MCNAPI bool $_isStillValid() const;
+    // NOLINTEND
+
+public:
+    // vftables
+    // NOLINTBEGIN
+#if defined(LL_PLAT_A)
+    MCNAPI static void** $vftable();
+
+    MCNAPI static void** $vftableForEnableNonOwnerReferences();
+#endif
     // NOLINTEND
 };

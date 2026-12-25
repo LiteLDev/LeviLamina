@@ -18,7 +18,8 @@ public:
     // NOLINTBEGIN
     MCNAPI static void bindNoteBlockInstrument(::cereal::ReflectionCtx& ctx);
 
-    MCAPI static ::std::string noteBlockInstrumentToString(::SharedTypes::v1_26_20::NoteBlockInstrument instrument);
+    LL_PLATVAL_CA(MCAPI, MCNAPI)
+    static ::std::string noteBlockInstrumentToString(::SharedTypes::v1_26_20::NoteBlockInstrument instrument);
     // NOLINTEND
 };
 

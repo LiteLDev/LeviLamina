@@ -8,10 +8,10 @@ struct TextureAtlasTileUVs {
 public:
     // member variables
     // NOLINTBEGIN
-    ::ll::TypedStorage<4, 4, float> u0;
-    ::ll::TypedStorage<4, 4, float> v0;
-    ::ll::TypedStorage<4, 4, float> u1;
-    ::ll::TypedStorage<4, 4, float> v1;
+    float u0;
+    float v0;
+    float u1;
+    float v1;
     // NOLINTEND
 };
 

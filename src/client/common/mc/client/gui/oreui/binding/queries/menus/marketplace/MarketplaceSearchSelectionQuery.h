@@ -22,20 +22,21 @@ class MarketplaceSearchSelectionQuery : public ::OreUI::QueryBase<::OreUI::Marke
 public:
     // member variables
     // NOLINTBEGIN
-    ::ll::TypedStorage<8, 24, ::Bedrock::NotNullNonOwnerPtr<::MarketplaceSearchState>> mSearchState;
-    ::ll::TypedStorage<8, 176, ::OreUI::Property<int, int>>                            mSelectedSortId;
-    ::ll::TypedStorage<8, 120, ::OreUI::PropertyVector<::std::string, ::std::string>>  mSelectedFilterTags;
-    ::ll::TypedStorage<8, 120, ::OreUI::PropertyVector<::std::string, ::std::string>>  mAppliedFilterTags;
-    ::ll::TypedStorage<8, 176, ::OreUI::Property<uint, uint>>                          mSelectedFilterCount;
-    ::ll::TypedStorage<8, 176, ::OreUI::Property<bool, bool>>                          mHasUnappliedFilterChanges;
-    ::ll::TypedStorage<8, 176, ::OreUI::Property<::MarketplaceSearchDropdown, ::MarketplaceSearchDropdown>>
-                                                               mExpandedDropdown;
-    ::ll::TypedStorage<8, 16, ::Bedrock::PubSub::Subscription> mSelectionChangedSubscription;
+    ::Bedrock::NotNullNonOwnerPtr<::MarketplaceSearchState>                     mSearchState;
+    ::OreUI::Property<int, int>                                                 mSelectedSortId;
+    ::OreUI::PropertyVector<::std::string, ::std::string>                       mSelectedFilterTags;
+    ::OreUI::PropertyVector<::std::string, ::std::string>                       mAppliedFilterTags;
+    ::OreUI::Property<uint, uint>                                               mSelectedFilterCount;
+    ::OreUI::Property<bool, bool>                                               mHasUnappliedFilterChanges;
+    ::OreUI::Property<::MarketplaceSearchDropdown, ::MarketplaceSearchDropdown> mExpandedDropdown;
+    ::Bedrock::PubSub::Subscription                                             mSelectionChangedSubscription;
     // NOLINTEND
 
 public:
-    // prevent constructor by default
-    MarketplaceSearchSelectionQuery();
+    // virtual functions
+    // NOLINTBEGIN
+    virtual ~MarketplaceSearchSelectionQuery() /*override*/ = default;
+    // NOLINTEND
 
 public:
     // member functions
@@ -46,9 +47,33 @@ public:
     // NOLINTEND
 
 public:
+    // prevent constructor by default
+    // NOLINTBEGIN
+    MarketplaceSearchSelectionQuery();
+    // NOLINTEND
+
+public:
     // constructor thunks
     // NOLINTBEGIN
-    MCNAPI void* $ctor(::OreUI::GameDependencies const& game);
+    MCNAPI void* $constructor(::OreUI::GameDependencies const& game);
+    // NOLINTEND
+
+public:
+    // destructor thunk
+    // NOLINTBEGIN
+#if defined(LL_PLAT_A)
+    MCNAPI void $destructor();
+#endif
+    // NOLINTEND
+
+public:
+    // vftables
+    // NOLINTBEGIN
+#if defined(LL_PLAT_A)
+    MCNAPI static void** $vftable();
+
+    MCNAPI static void** $vftableForPropertyObject();
+#endif
     // NOLINTEND
 };
 

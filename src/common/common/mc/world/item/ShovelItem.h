@@ -5,6 +5,7 @@
 // auto generated inclusion list
 #include "mc/world/item/DiggerItem.h"
 #include "mc/world/item/HandSlot.h"
+#include "mc/world/item/Item.h"
 
 // auto generated forward declare list
 // clang-format off
@@ -17,10 +18,6 @@ struct ItemTier;
 // clang-format on
 
 class ShovelItem : public ::DiggerItem {
-public:
-    // prevent constructor by default
-    ShovelItem();
-
 public:
     // virtual functions
     // NOLINTBEGIN
@@ -36,12 +33,20 @@ public:
     ) const /*override*/;
 
     virtual ::std::string_view getEfficiencyLocalization() const /*override*/;
+
+    virtual ~ShovelItem() /*override*/ = default;
     // NOLINTEND
 
 public:
     // member functions
     // NOLINTBEGIN
     MCNAPI ShovelItem(::std::string const& name, int id, ::ItemTier const& tier);
+    // NOLINTEND
+
+public:
+    // prevent constructor by default
+    // NOLINTBEGIN
+    ShovelItem();
     // NOLINTEND
 
 public:
@@ -53,7 +58,7 @@ public:
 public:
     // constructor thunks
     // NOLINTBEGIN
-    MCNAPI void* $ctor(::std::string const& name, int id, ::ItemTier const& tier);
+    MCNAPI void* $constructor(::std::string const& name, int id, ::ItemTier const& tier);
     // NOLINTEND
 
 public:
@@ -61,7 +66,7 @@ public:
     // NOLINTBEGIN
     MCNAPI int $getEnchantSlot() const;
 
-    MCNAPI ::InteractionResult $_useOn(
+    LL_PLATVAL_CA(MCAPI, MCNAPI)::InteractionResult $_useOn(
         ::ItemStack&  instance,
         ::Actor&      entity,
         ::BlockPos    pos,
@@ -71,13 +76,11 @@ public:
     ) const;
 
     MCNAPI ::std::string_view $getEfficiencyLocalization() const;
-
-
     // NOLINTEND
 
 public:
     // vftables
     // NOLINTBEGIN
-    MCAPI static void** $vftable();
+    LL_PLATVAL_CA(MCAPI, MCNAPI) static void** $vftable();
     // NOLINTEND
 };

@@ -9,20 +9,20 @@
 #include "mc/world/actor/player/persona/ProfileType.h"
 #include "mc/world/events/EventListenerDispatcher.h"
 #include "mc/world/events/EventResult.h"
-#include "mc/world/events/ItemEventListener.h"
-#include "mc/world/events/PlayerEventListener.h"
 
 // auto generated forward declare list
 // clang-format off
 class IClientInstance;
 class IOptionRegistry;
 class ISceneStack;
+class ItemEventListener;
 class LocalPlayer;
+class PlayerEventListener;
+namespace GameplayUI { struct GameplayUIContext; }
+namespace OreUI { class Router; }
 struct ActorUniqueID;
 struct GameConnectionConnector;
 struct PlayerNotificationEvent;
-namespace GameplayUI { struct GameplayUIContext; }
-namespace OreUI { class Router; }
 // clang-format on
 
 namespace GameplayUI {
@@ -32,29 +32,23 @@ class GameplayUIClient : public ::EventListenerDispatcher<::PlayerEventListener>
 public:
     // member variables
     // NOLINTBEGIN
-    ::ll::TypedStorage<8, 8, ::GameplayUI::GameplayUIContext&>                    mContext;
-    ::ll::TypedStorage<8, 8, ::OreUI::Router&>                                    mRouter;
-    ::ll::TypedStorage<8, 8, ::IOptionRegistry&>                                  mOptions;
-    ::ll::TypedStorage<8, 24, ::Bedrock::NotNullNonOwnerPtr<::ISceneStack const>> mSceneStack;
-    ::ll::TypedStorage<8, 16, ::Bedrock::PubSub::Subscription>                    mConnectedSubscription;
-    ::ll::TypedStorage<8, 16, ::Bedrock::PubSub::Subscription>                    mClientSideCloseSubscription;
+    ::GameplayUI::GameplayUIContext&                   mContext;
+    ::OreUI::Router&                                   mRouter;
+    ::IOptionRegistry&                                 mOptions;
+    ::Bedrock::NotNullNonOwnerPtr<::ISceneStack const> mSceneStack;
+    ::Bedrock::PubSub::Subscription                    mConnectedSubscription;
+    ::Bedrock::PubSub::Subscription                    mClientSideCloseSubscription;
     // NOLINTEND
-
-public:
-    // prevent constructor by default
-    GameplayUIClient& operator=(GameplayUIClient const&);
-    GameplayUIClient(GameplayUIClient const&);
-    GameplayUIClient();
 
 public:
     // virtual functions
     // NOLINTBEGIN
     virtual ::EventResult onPlayerCreated(
-        ::LocalPlayer& player,
-        ::persona::ProfileType,
-        ::std::string const&,
-        bool,
-        ::NetworkType
+        ::LocalPlayer&         player,
+        ::persona::ProfileType personaSlot,
+        ::std::string const&   classicSkinId,
+        bool                   usingClassicSkin,
+        ::NetworkType          networkType
     ) /*override*/;
 
     virtual ::EventResult onEvent(::PlayerNotificationEvent const& event) /*override*/;
@@ -78,11 +72,22 @@ public:
     virtual ::EventResult onCloseDataDrivenScreen(::LocalPlayer&, uint formId) /*override*/;
 
     virtual ::EventResult onCloseAllDataDrivenScreens(::LocalPlayer&) /*override*/;
+
+    virtual ~GameplayUIClient() /*override*/ = default;
     // NOLINTEND
 
 public:
     // member functions
     // NOLINTBEGIN
+#if defined(LL_PLAT_A)
+    MCNAPI GameplayUIClient(
+        ::GameplayUI::GameplayUIContext&                   context,
+        ::OreUI::Router&                                   router,
+        ::IOptionRegistry&                                 options,
+        ::Bedrock::NotNullNonOwnerPtr<::ISceneStack const> sceneStack
+    );
+#endif
+
     MCNAPI void onJoinWorld(::IClientInstance& client);
 
     MCNAPI void onLeaveWorld();
@@ -93,10 +98,57 @@ public:
     // NOLINTEND
 
 public:
+    // special member functions without symbols
+    // NOLINTBEGIN
+#if defined(LL_PLAT_C)
+    GameplayUIClient(
+        ::GameplayUI::GameplayUIContext&                   context,
+        ::OreUI::Router&                                   router,
+        ::IOptionRegistry&                                 options,
+        ::Bedrock::NotNullNonOwnerPtr<::ISceneStack const> sceneStack
+    );
+#endif
+    // NOLINTEND
+
+public:
+    // prevent constructor by default
+    // NOLINTBEGIN
+    GameplayUIClient& operator=(GameplayUIClient const&);
+    GameplayUIClient();
+    GameplayUIClient(GameplayUIClient const&);
+    // NOLINTEND
+
+public:
+    // constructor thunks
+    // NOLINTBEGIN
+#if defined(LL_PLAT_A)
+    MCNAPI void* $constructor(
+        ::GameplayUI::GameplayUIContext&                   context,
+        ::OreUI::Router&                                   router,
+        ::IOptionRegistry&                                 options,
+        ::Bedrock::NotNullNonOwnerPtr<::ISceneStack const> sceneStack
+    );
+#endif
+    // NOLINTEND
+
+public:
+    // destructor thunk
+    // NOLINTBEGIN
+#if defined(LL_PLAT_A)
+    MCNAPI void $destructor();
+#endif
+    // NOLINTEND
+
+public:
     // virtual function thunks
     // NOLINTBEGIN
-    MCNAPI ::EventResult
-    $onPlayerCreated(::LocalPlayer& player, ::persona::ProfileType, ::std::string const&, bool, ::NetworkType);
+    MCNAPI ::EventResult $onPlayerCreated(
+        ::LocalPlayer&         player,
+        ::persona::ProfileType personaSlot,
+        ::std::string const&   classicSkinId,
+        bool                   usingClassicSkin,
+        ::NetworkType          networkType
+    );
 
     MCNAPI ::EventResult $onEvent(::PlayerNotificationEvent const& event);
 
@@ -124,9 +176,11 @@ public:
 public:
     // vftables
     // NOLINTBEGIN
-    MCNAPI static void** $vftableForEventListenerDispatcherPlayerEventListener();
+#if defined(LL_PLAT_A)
+    MCNAPI static void** $vftable();
 
-    MCNAPI static void** $vftableForEventListenerDispatcherItemEventListener();
+    MCNAPI static void** $vftableForEventListenerDispatcher();
+#endif
     // NOLINTEND
 };
 

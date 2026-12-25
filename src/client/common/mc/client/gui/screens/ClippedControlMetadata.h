@@ -13,8 +13,20 @@ struct ClippedControlMetadata {
 public:
     // member variables
     // NOLINTBEGIN
-    ::ll::TypedStorage<8, 24, ::std::vector<::RenderControlMetadata>>        controlsToUpdate;
-    ::ll::TypedStorage<8, 24, ::std::vector<::std::shared_ptr<::UIControl>>> clippedGrids;
-    ::ll::TypedStorage<8, 24, ::std::vector<::ScreenEvent>>                  clipStateChangeEvents;
+    ::std::vector<::RenderControlMetadata>        controlsToUpdate;
+    ::std::vector<::std::shared_ptr<::UIControl>> clippedGrids;
+    ::std::vector<::ScreenEvent>                  clipStateChangeEvents;
+    // NOLINTEND
+
+public:
+    // member functions
+    // NOLINTBEGIN
+    MCNAPI ~ClippedControlMetadata();
+    // NOLINTEND
+
+public:
+    // destructor thunk
+    // NOLINTBEGIN
+    MCNAPI void $destructor();
     // NOLINTEND
 };

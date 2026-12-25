@@ -5,6 +5,7 @@
 // auto generated inclusion list
 #include "mc/world/item/BlockItem.h"
 #include "mc/world/item/HandSlot.h"
+#include "mc/world/item/Item.h"
 
 // auto generated forward declare list
 // clang-format off
@@ -33,6 +34,38 @@ public:
         /*override*/;
 
     virtual bool isLiquidClipItem() const /*override*/;
+
+    virtual ~FrogSpawnBlockItem() /*override*/ = default;
+    // NOLINTEND
+
+public:
+    // member functions
+    // NOLINTBEGIN
+#if defined(LL_PLAT_A)
+    MCNAPI FrogSpawnBlockItem(::std::string const& name, int blockId);
+#endif
+    // NOLINTEND
+
+public:
+    // special member functions without symbols
+    // NOLINTBEGIN
+#if !defined(LL_PLAT_A)
+    FrogSpawnBlockItem(::std::string const& name, int blockId);
+#endif
+    // NOLINTEND
+
+public:
+    // prevent constructor by default
+    // NOLINTBEGIN
+    FrogSpawnBlockItem();
+    // NOLINTEND
+
+public:
+    // constructor thunks
+    // NOLINTBEGIN
+#if defined(LL_PLAT_A)
+    MCNAPI void* $constructor(::std::string const& name, int blockId);
+#endif
     // NOLINTEND
 
 public:
@@ -50,8 +83,6 @@ public:
     MCNAPI bool $_calculatePlacePos(::ItemStackBase const&, ::Actor const&, uchar& face, ::BlockPos& pos) const;
 
     MCNAPI bool $isLiquidClipItem() const;
-
-
     // NOLINTEND
 
 public:

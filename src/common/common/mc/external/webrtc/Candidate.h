@@ -13,26 +13,26 @@ class Candidate {
 public:
     // member variables
     // NOLINTBEGIN
-    ::ll::TypedStorage<8, 32, ::std::string>             id_;
-    ::ll::TypedStorage<4, 4, int>                        component_;
-    ::ll::TypedStorage<8, 32, ::std::string>             protocol_;
-    ::ll::TypedStorage<8, 32, ::std::string>             relay_protocol_;
-    ::ll::TypedStorage<8, 80, ::webrtc::SocketAddress>   address_;
-    ::ll::TypedStorage<4, 4, uint>                       priority_;
-    ::ll::TypedStorage<8, 32, ::std::string>             username_;
-    ::ll::TypedStorage<8, 32, ::std::string>             password_;
-    ::ll::TypedStorage<4, 4, ::webrtc::IceCandidateType> type_;
-    ::ll::TypedStorage<8, 32, ::std::string>             network_name_;
-    ::ll::TypedStorage<4, 4, ::webrtc::AdapterType>      network_type_;
-    ::ll::TypedStorage<4, 4, ::webrtc::AdapterType>      underlying_type_for_vpn_;
-    ::ll::TypedStorage<4, 4, uint>                       generation_;
-    ::ll::TypedStorage<8, 32, ::std::string>             foundation_;
-    ::ll::TypedStorage<8, 80, ::webrtc::SocketAddress>   related_address_;
-    ::ll::TypedStorage<8, 32, ::std::string>             tcptype_;
-    ::ll::TypedStorage<8, 32, ::std::string>             transport_name_;
-    ::ll::TypedStorage<2, 2, ushort>                     network_id_;
-    ::ll::TypedStorage<2, 2, ushort>                     network_cost_;
-    ::ll::TypedStorage<8, 32, ::std::string>             url_;
+    ::std::string              id_;
+    int                        component_;
+    ::std::string              protocol_;
+    ::std::string              relay_protocol_;
+    ::webrtc::SocketAddress    address_;
+    uint                       priority_;
+    ::std::string              username_;
+    ::std::string              password_;
+    ::webrtc::IceCandidateType type_;
+    ::std::string              network_name_;
+    ::webrtc::AdapterType      network_type_;
+    ::webrtc::AdapterType      underlying_type_for_vpn_;
+    uint                       generation_;
+    ::std::string              foundation_;
+    ::webrtc::SocketAddress    related_address_;
+    ::std::string              tcptype_;
+    ::std::string              transport_name_;
+    ushort                     network_id_;
+    ushort                     network_cost_;
+    ::std::string              url_;
     // NOLINTEND
 
 public:
@@ -55,6 +55,8 @@ public:
         ushort                         network_id,
         ushort                         network_cost
     );
+
+    MCNAPI ~Candidate();
 
     MCNAPI void ComputeFoundation(::webrtc::SocketAddress const& base_address, uint64 tie_breaker);
 
@@ -93,8 +95,6 @@ public:
     MCNAPI bool operator==(::webrtc::Candidate const& o) const;
 
     MCNAPI ::std::string_view type_name() const;
-
-    MCNAPI ~Candidate();
     // NOLINTEND
 
 public:
@@ -106,11 +106,11 @@ public:
 public:
     // constructor thunks
     // NOLINTBEGIN
-    MCNAPI void* $ctor();
+    MCNAPI void* $constructor();
 
-    MCNAPI void* $ctor(::webrtc::Candidate const&);
+    MCNAPI void* $constructor(::webrtc::Candidate const&);
 
-    MCNAPI void* $ctor(
+    MCNAPI void* $constructor(
         int                            component,
         ::std::string_view             protocol,
         ::webrtc::SocketAddress const& address,
@@ -128,7 +128,7 @@ public:
 public:
     // destructor thunk
     // NOLINTBEGIN
-    MCNAPI void $dtor();
+    MCNAPI void $destructor();
     // NOLINTEND
 };
 

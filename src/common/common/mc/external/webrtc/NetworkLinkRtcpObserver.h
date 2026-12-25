@@ -2,15 +2,13 @@
 
 #include "mc/_HeaderOutputPredefine.h"
 
-// auto generated inclusion list
-#include "mc/external/webrtc/ArrayView.h"
-
 // auto generated forward declare list
 // clang-format off
 namespace webrtc { class DataRate; }
 namespace webrtc { class ReportBlockData; }
 namespace webrtc { class TimeDelta; }
 namespace webrtc { class Timestamp; }
+namespace webrtc { template <typename T0, ::std::ptrdiff_t T1> class ArrayView; }
 namespace webrtc::rtcp { class CongestionControlFeedback; }
 namespace webrtc::rtcp { class TransportFeedback; }
 // clang-format on
@@ -23,20 +21,15 @@ public:
     // NOLINTBEGIN
     virtual ~NetworkLinkRtcpObserver() = default;
 
-    virtual void
-    OnTransportFeedback(::webrtc::Timestamp receive_time, ::webrtc::rtcp::TransportFeedback const& feedback);
+    virtual void OnTransportFeedback(::webrtc::Timestamp, ::webrtc::rtcp::TransportFeedback const&);
 
-    virtual void OnCongestionControlFeedback(
-        ::webrtc::Timestamp                              receive_time,
-        ::webrtc::rtcp::CongestionControlFeedback const& feedback
-    );
+    virtual void OnCongestionControlFeedback(::webrtc::Timestamp, ::webrtc::rtcp::CongestionControlFeedback const&);
 
-    virtual void OnReceiverEstimatedMaxBitrate(::webrtc::Timestamp receive_time, ::webrtc::DataRate bitrate);
+    virtual void OnReceiverEstimatedMaxBitrate(::webrtc::Timestamp, ::webrtc::DataRate);
 
-    virtual void
-    OnReport(::webrtc::Timestamp receive_time, ::webrtc::ArrayView<::webrtc::ReportBlockData const> report_blocks);
+    virtual void OnReport(::webrtc::Timestamp, ::webrtc::ArrayView<::webrtc::ReportBlockData const>);
 
-    virtual void OnRttUpdate(::webrtc::Timestamp receive_time, ::webrtc::TimeDelta rtt);
+    virtual void OnRttUpdate(::webrtc::Timestamp, ::webrtc::TimeDelta);
     // NOLINTEND
 };
 

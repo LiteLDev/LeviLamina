@@ -16,12 +16,12 @@ class ItemStack;
 class Player;
 // clang-format on
 
-struct AgeableComponent {
+struct AgeableComponent : public ::ll::IndirectReturn<AgeableComponent> {
 public:
     // member variables
     // NOLINTBEGIN
-    ::ll::TypedStorage<4, 4, int>  mAge;
-    ::ll::TypedStorage<1, 1, bool> mGrowthPaused;
+    int  mAge;
+    bool mGrowthPaused;
     // NOLINTEND
 
 public:
@@ -38,8 +38,20 @@ public:
 
     MCNAPI void addAdditionalSaveData(::CompoundTag& tag) const;
 
+#if defined(LL_PLAT_A)
+    MCNAPI int getAge() const;
+#endif
+
     MCNAPI ::Interaction getInteraction(::Actor& actor, ::Player& player, ::HandSlot handSlot);
 
+#if defined(LL_PLAT_A)
+    MCNAPI bool isGrowthPaused() const;
+#endif
+
     MCNAPI void readAdditionalSaveData(::Actor&, ::CompoundTag const& tag, ::DataLoadHelper&);
+
+#if defined(LL_PLAT_A)
+    MCNAPI void setAge(int age);
+#endif
     // NOLINTEND
 };

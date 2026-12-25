@@ -6,18 +6,31 @@
 #include "mc/deps/core/math/Vec3.h"
 #include "mc/util/random/XoroshiroRandom.h"
 #include "mc/world/actor/player/PlayerRespawnBlockRadiusRandomizer.h"
+#include "mc/world/level/GeneratorType.h"
 
 class PlayerRespawnRandomizer {
 public:
     // member variables
     // NOLINTBEGIN
-    ::ll::TypedStorage<8, 40, ::XoroshiroRandom>                    mRandom;
-    ::ll::TypedStorage<4, 4, uint>                                  mSpawnRadius;
-    ::ll::TypedStorage<4, 4, uint>                                  mSquaredRadius;
-    ::ll::TypedStorage<4, 24, ::PlayerRespawnBlockRadiusRandomizer> mSecondaryRandomizer;
-    ::ll::TypedStorage<4, 24, ::PlayerRespawnBlockRadiusRandomizer> mPrimaryRandomizer;
-    ::ll::TypedStorage<4, 12, ::Vec3>                               mSpawnCenter;
-    ::ll::TypedStorage<4, 12, ::Vec3>                               mPrimaryOffset;
-    ::ll::TypedStorage<4, 12, ::Vec3>                               mPrimaryScale;
+    ::XoroshiroRandom                    mRandom;
+    uint                                 mSpawnRadius;
+    uint                                 mSquaredRadius;
+    ::PlayerRespawnBlockRadiusRandomizer mSecondaryRandomizer;
+    ::PlayerRespawnBlockRadiusRandomizer mPrimaryRandomizer;
+    ::Vec3                               mSpawnCenter;
+    ::Vec3                               mPrimaryOffset;
+    ::Vec3                               mPrimaryScale;
+    // NOLINTEND
+
+public:
+    // special member functions without symbols
+    // NOLINTBEGIN
+    PlayerRespawnRandomizer(uint, ::GeneratorType const&);
+    // NOLINTEND
+
+public:
+    // prevent constructor by default
+    // NOLINTBEGIN
+    PlayerRespawnRandomizer();
     // NOLINTEND
 };

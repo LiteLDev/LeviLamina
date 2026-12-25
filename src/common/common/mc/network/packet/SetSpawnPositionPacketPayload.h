@@ -11,9 +11,51 @@ struct SetSpawnPositionPacketPayload {
 public:
     // member variables
     // NOLINTBEGIN
-    ::ll::TypedStorage<4, 12, ::BlockPos>         mPos;
-    ::ll::TypedStorage<4, 4, ::SpawnPositionType> mSpawnPosType;
-    ::ll::TypedStorage<4, 4, ::DimensionType>     mDimensionType;
-    ::ll::TypedStorage<4, 12, ::BlockPos>         mSpawnBlockPos;
+    ::BlockPos          mPos;
+    ::SpawnPositionType mSpawnPosType;
+    ::DimensionType     mDimensionType;
+    ::BlockPos          mSpawnBlockPos;
+    // NOLINTEND
+
+public:
+    // member functions
+    // NOLINTBEGIN
+#if defined(LL_PLAT_A)
+    MCNAPI
+    SetSpawnPositionPacketPayload(::SpawnPositionType spawnPosType, ::DimensionType dimension, ::BlockPos const& pos);
+
+    MCNAPI SetSpawnPositionPacketPayload(
+        ::DimensionType   dimension,
+        ::BlockPos const& playerPosition,
+        ::BlockPos const& spawnBlockPos
+    );
+#endif
+    // NOLINTEND
+
+public:
+    // special member functions without symbols
+    // NOLINTBEGIN
+    SetSpawnPositionPacketPayload() = default;
+
+#if !defined(LL_PLAT_A)
+    SetSpawnPositionPacketPayload(::SpawnPositionType spawnPosType, ::DimensionType dimension, ::BlockPos const& pos);
+
+    SetSpawnPositionPacketPayload(
+        ::DimensionType   dimension,
+        ::BlockPos const& playerPosition,
+        ::BlockPos const& spawnBlockPos
+    );
+#endif
+    // NOLINTEND
+
+public:
+    // constructor thunks
+    // NOLINTBEGIN
+#if defined(LL_PLAT_A)
+    MCNAPI void* $constructor(::SpawnPositionType spawnPosType, ::DimensionType dimension, ::BlockPos const& pos);
+
+    MCNAPI void*
+    $constructor(::DimensionType dimension, ::BlockPos const& playerPosition, ::BlockPos const& spawnBlockPos);
+#endif
     // NOLINTEND
 };

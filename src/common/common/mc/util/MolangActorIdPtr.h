@@ -5,10 +5,22 @@
 // auto generated inclusion list
 #include "mc/legacy/ActorUniqueID.h"
 
-struct MolangActorIdPtr {
+struct MolangActorIdPtr : public ::ll::IndirectReturn<MolangActorIdPtr> {
 public:
     // member variables
     // NOLINTBEGIN
-    ::ll::TypedStorage<8, 8, ::ActorUniqueID> mActorId;
+    ::ActorUniqueID mActorId;
+    // NOLINTEND
+
+public:
+    // special member functions without symbols
+    // NOLINTBEGIN
+    explicit MolangActorIdPtr(::ActorUniqueID);
+    // NOLINTEND
+
+public:
+    // prevent constructor by default
+    // NOLINTBEGIN
+    MolangActorIdPtr();
     // NOLINTEND
 };

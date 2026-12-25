@@ -9,7 +9,7 @@ class FormJsonValidator {
 public:
     // static functions
     // NOLINTBEGIN
-#ifdef LL_PLAT_C
+#if !defined(LL_PLAT_S)
     MCNAPI static ::JsonValidator::Property getContentItemProperty(
         ::JsonValidator::Property const& labelType,
         ::JsonValidator::Property const& toggleType,
@@ -25,7 +25,7 @@ public:
 
     MCNAPI static ::JsonValidator::Property getControlLockedProperty();
 
-#ifdef LL_PLAT_C
+#if !defined(LL_PLAT_S)
     MCNAPI static ::JsonValidator::Property getDropdownProperty(bool requiresDefault);
 
     MCNAPI static ::JsonValidator::Property getMultiselectProperty(bool requiresDefault);
@@ -35,9 +35,11 @@ public:
     MCNAPI static ::JsonValidator::Property getStepSliderProperty(bool requiresDefault);
 #endif
 
+#if !defined(LL_PLAT_A)
     MCNAPI static ::JsonValidator::Property getStringOrObjectProperty();
+#endif
 
-#ifdef LL_PLAT_C
+#if !defined(LL_PLAT_S)
     MCNAPI static ::JsonValidator::Property getTextInputProperty(bool requiresDefault);
 
     MCNAPI static ::JsonValidator::Property getToggleProperty(bool requiresDefault);

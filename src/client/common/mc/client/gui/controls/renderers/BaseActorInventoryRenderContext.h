@@ -17,14 +17,8 @@ class BaseActorInventoryRenderContext : public ::IInventoryItemRendererRenderCon
 public:
     // member variables
     // NOLINTBEGIN
-    ::ll::TypedStorage<8, 8, ::BaseActorRenderContext&> mContext;
+    ::BaseActorRenderContext& mContext;
     // NOLINTEND
-
-public:
-    // prevent constructor by default
-    BaseActorInventoryRenderContext& operator=(BaseActorInventoryRenderContext const&);
-    BaseActorInventoryRenderContext(BaseActorInventoryRenderContext const&);
-    BaseActorInventoryRenderContext();
 
 public:
     // virtual functions
@@ -44,6 +38,40 @@ public:
         int                                              zOrder,
         ::std::optional<::TextureUVCoordinateSet> const& customIconUVCoords
     ) /*override*/;
+
+    virtual ~BaseActorInventoryRenderContext() /*override*/ = default;
+    // NOLINTEND
+
+public:
+    // member functions
+    // NOLINTBEGIN
+#if defined(LL_PLAT_A)
+    MCNAPI explicit BaseActorInventoryRenderContext(::BaseActorRenderContext& context);
+#endif
+    // NOLINTEND
+
+public:
+    // special member functions without symbols
+    // NOLINTBEGIN
+#if defined(LL_PLAT_C)
+    explicit BaseActorInventoryRenderContext(::BaseActorRenderContext& context);
+#endif
+    // NOLINTEND
+
+public:
+    // prevent constructor by default
+    // NOLINTBEGIN
+    BaseActorInventoryRenderContext& operator=(BaseActorInventoryRenderContext const&);
+    BaseActorInventoryRenderContext();
+    BaseActorInventoryRenderContext(BaseActorInventoryRenderContext const&);
+    // NOLINTEND
+
+public:
+    // constructor thunks
+    // NOLINTBEGIN
+#if defined(LL_PLAT_A)
+    MCNAPI void* $constructor(::BaseActorRenderContext& context);
+#endif
     // NOLINTEND
 
 public:
@@ -51,7 +79,8 @@ public:
     // NOLINTBEGIN
     MCNAPI void $setHUDOpacity(float opacity);
 
-    MCAPI void $renderGuiItemInChunk(
+    LL_PLATVAL_SC(MCNAPI, MCAPI)
+    void $renderGuiItemInChunk(
         ::ItemRenderChunkType                            itemRenderChunkType,
         ::ItemStack const&                               item,
         float                                            x,

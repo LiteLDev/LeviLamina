@@ -12,8 +12,8 @@
 // clang-format off
 class Actor;
 class FilterInput;
-struct VariantParameterListConst;
 namespace Json { class Value; }
+struct VariantParameterListConst;
 // clang-format on
 
 class ActorFilterGroup : public ::FilterGroup {
@@ -24,7 +24,7 @@ public:
     // clang-format on
 
     // ActorFilterGroup inner types define
-    enum class Processing : int {
+    enum class Processing : LL_PLATVAL_CA(int, uint){
         Default     = 0,
         ReadValue   = 1,
         ReadString  = 2,
@@ -38,18 +38,31 @@ public:
     public:
         // member variables
         // NOLINTBEGIN
-        ::ll::TypedStorage<1, 1, ::FilterGroup::CollectionType>        mType;
-        ::ll::TypedStorage<8, 8, ::FilterTest::Definition const&>      mFilterDef;
-        ::ll::TypedStorage<2, 2, ::SharedTypes::Legacy::FilterSubject> mSubject;
-        ::ll::TypedStorage<2, 2, ::FilterOperator>                     mOperator;
-        ::ll::TypedStorage<4, 4, ::ActorFilterGroup::Processing>       mProcess;
+        ::FilterGroup::CollectionType        mType;
+        ::FilterTest::Definition const&      mFilterDef;
+        ::SharedTypes::Legacy::FilterSubject mSubject;
+        ::FilterOperator                     mOperator;
+        ::ActorFilterGroup::Processing       mProcess;
+        // NOLINTEND
+
+    public:
+        // special member functions without symbols
+        // NOLINTBEGIN
+        LegacyMapping(
+            ::FilterGroup::CollectionType,
+            ::FilterTest::Definition const&,
+            ::SharedTypes::Legacy::FilterSubject,
+            ::FilterOperator,
+            ::ActorFilterGroup::Processing
+        );
         // NOLINTEND
 
     public:
         // prevent constructor by default
+        // NOLINTBEGIN
         LegacyMapping& operator=(LegacyMapping const&);
-        LegacyMapping(LegacyMapping const&);
         LegacyMapping();
+        // NOLINTEND
     };
 
 public:
@@ -58,6 +71,8 @@ public:
     virtual bool parse(::Json::Value const& jsonVal) /*override*/;
 
     virtual ::std::shared_ptr<::FilterGroup> _createSubgroup(::FilterGroup::CollectionType type) const /*override*/;
+
+    virtual ~ActorFilterGroup() /*override*/ = default;
     // NOLINTEND
 
 public:
@@ -86,7 +101,19 @@ public:
         ::ActorFilterGroup::LegacyMapping const& legacy
     );
 
-    MCAPI bool evaluateActor(::Actor const& e, ::VariantParameterListConst const& params) const;
+    LL_PLATVAL_CA(MCAPI, MCNAPI) bool evaluateActor(::Actor const& e, ::VariantParameterListConst const& params) const;
+    // NOLINTEND
+
+public:
+    // special member functions without symbols
+    // NOLINTBEGIN
+    explicit ActorFilterGroup(::FilterGroup::CollectionType);
+    // NOLINTEND
+
+public:
+    // prevent constructor by default
+    // NOLINTBEGIN
+    ActorFilterGroup();
     // NOLINTEND
 
 public:
@@ -98,11 +125,11 @@ public:
 public:
     // virtual function thunks
     // NOLINTBEGIN
-    MCAPI bool $parse(::Json::Value const& jsonVal);
+    LL_PLATVAL_CA(MCAPI, MCNAPI) bool $parse(::Json::Value const& jsonVal);
 
-    MCAPI ::std::shared_ptr<::FilterGroup> $_createSubgroup(::FilterGroup::CollectionType type) const;
-
-
+    LL_PLATVAL_CA(MCAPI, MCNAPI)::std::shared_ptr<::FilterGroup> $_createSubgroup(
+        ::FilterGroup::CollectionType type
+    ) const;
     // NOLINTEND
 
 public:

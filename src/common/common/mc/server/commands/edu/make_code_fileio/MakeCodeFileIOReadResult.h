@@ -11,8 +11,24 @@ struct MakeCodeFileIOReadResult {
 public:
     // member variables
     // NOLINTBEGIN
-    ::ll::TypedStorage<4, 4, ::MakeCodeFileIO::MakeCodeFileResult> mResult;
-    ::ll::TypedStorage<8, 32, ::std::string>                       mFileContents;
+    ::MakeCodeFileIO::MakeCodeFileResult mResult;
+    ::std::string                        mFileContents;
+    // NOLINTEND
+
+public:
+    // member functions
+    // NOLINTBEGIN
+#if !defined(LL_PLAT_A)
+    MCNAPI ~MakeCodeFileIOReadResult();
+#endif
+    // NOLINTEND
+
+public:
+    // destructor thunk
+    // NOLINTBEGIN
+#if !defined(LL_PLAT_A)
+    MCNAPI void $destructor();
+#endif
     // NOLINTEND
 };
 

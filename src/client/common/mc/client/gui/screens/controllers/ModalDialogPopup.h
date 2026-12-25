@@ -15,22 +15,18 @@ class ModalDialogPopup : public ::MinecraftScreenController {
 public:
     // member variables
     // NOLINTBEGIN
-    ::ll::TypedStorage<8, 32, ::std::string const>               messageOverride;
-    ::ll::TypedStorage<8, 32, ::std::string const>               message;
-    ::ll::TypedStorage<8, 64, ::std::function<void(bool)> const> mCallback;
-    ::ll::TypedStorage<8, 32, ::std::string const>               mTitle;
-    ::ll::TypedStorage<4, 4, ::ModalScreenButtonMode>            mButtonMode;
-    ::ll::TypedStorage<1, 1, bool>                               mDisplayedPopup;
+    ::std::string const               messageOverride;
+    ::std::string const               message;
+    ::std::function<void(bool)> const mCallback;
+    ::std::string const               mTitle;
+    ::ModalScreenButtonMode           mButtonMode;
+    bool                              mDisplayedPopup;
     // NOLINTEND
-
-public:
-    // prevent constructor by default
-    ModalDialogPopup();
 
 public:
     // virtual functions
     // NOLINTBEGIN
-    virtual ~ModalDialogPopup() /*override*/ = default;
+    virtual ~ModalDialogPopup() /*override*/;
 
     virtual void onOpen() /*override*/;
     // NOLINTEND
@@ -49,9 +45,15 @@ public:
     // NOLINTEND
 
 public:
+    // prevent constructor by default
+    // NOLINTBEGIN
+    ModalDialogPopup();
+    // NOLINTEND
+
+public:
     // constructor thunks
     // NOLINTBEGIN
-    MCNAPI void* $ctor(
+    MCNAPI void* $constructor(
         ::std::shared_ptr<::MinecraftScreenModel> model,
         ::std::string const&                      mainMessage,
         ::std::string const&                      overrideMessage,
@@ -62,8 +64,26 @@ public:
     // NOLINTEND
 
 public:
+    // destructor thunk
+    // NOLINTBEGIN
+#if defined(LL_PLAT_A)
+    MCNAPI void $destructor();
+#endif
+    // NOLINTEND
+
+public:
     // virtual function thunks
     // NOLINTBEGIN
     MCNAPI void $onOpen();
+    // NOLINTEND
+
+public:
+    // vftables
+    // NOLINTBEGIN
+#if defined(LL_PLAT_A)
+    MCNAPI static void** $vftable();
+
+    MCNAPI static void** $vftableForEnableNonOwnerReferences();
+#endif
     // NOLINTEND
 };

@@ -23,28 +23,22 @@ class ScriptTickListener : public ::LevelEventListener, public ::ScriptDeferredE
 public:
     // member variables
     // NOLINTBEGIN
-    ::ll::TypedStorage<8, 16, ::Bedrock::PubSub::Subscription>        mFlushingCoroutineSubscription;
-    ::ll::TypedStorage<8, 8, ::ScriptDeferredEventCoordinator&>       mDeferredEventCoordinator;
-    ::ll::TypedStorage<8, 8, ::LevelEventCoordinator&>                mLevelEventCoordinator;
-    ::ll::TypedStorage<8, 8, ::ScriptPluginManager&>                  mPluginManager;
-    ::ll::TypedStorage<8, 8, ::DebuggerDiagnostics&>                  mDiagnostics;
-    ::ll::TypedStorage<8, 8, ::ScriptAsyncJobCoordinator&>            mAsyncJobCoordinator;
-    ::ll::TypedStorage<8, 8, uint64>                                  mCurrentTick;
-    ::ll::TypedStorage<8, 8, ::std::chrono::steady_clock::time_point> mLevelTickStartTime;
-    ::ll::TypedStorage<8, 8, ::std::chrono::steady_clock::time_point> mScriptTickStartTime;
-    ::ll::TypedStorage<8, 8, ::std::chrono::nanoseconds>              mScriptCoroutineDuration;
+    ::Bedrock::PubSub::Subscription         mFlushingCoroutineSubscription;
+    ::ScriptDeferredEventCoordinator&       mDeferredEventCoordinator;
+    ::LevelEventCoordinator&                mLevelEventCoordinator;
+    ::ScriptPluginManager&                  mPluginManager;
+    ::DebuggerDiagnostics&                  mDiagnostics;
+    ::ScriptAsyncJobCoordinator&            mAsyncJobCoordinator;
+    uint64                                  mCurrentTick;
+    ::std::chrono::steady_clock::time_point mLevelTickStartTime;
+    ::std::chrono::steady_clock::time_point mScriptTickStartTime;
+    ::std::chrono::nanoseconds              mScriptCoroutineDuration;
     // NOLINTEND
-
-public:
-    // prevent constructor by default
-    ScriptTickListener& operator=(ScriptTickListener const&);
-    ScriptTickListener(ScriptTickListener const&);
-    ScriptTickListener();
 
 public:
     // virtual functions
     // NOLINTBEGIN
-    virtual ~ScriptTickListener() /*override*/ = default;
+    virtual ~ScriptTickListener() /*override*/;
 
     virtual ::EventResult onLevelTickStart(::Level& level) /*override*/;
 
@@ -62,6 +56,34 @@ public:
     // NOLINTEND
 
 public:
+    // special member functions without symbols
+    // NOLINTBEGIN
+    ScriptTickListener(
+        ::ScriptDeferredEventCoordinator&,
+        ::LevelEventCoordinator&,
+        ::ScriptPluginManager&,
+        ::DebuggerDiagnostics&,
+        ::ScriptAsyncJobCoordinator&
+    );
+    // NOLINTEND
+
+public:
+    // prevent constructor by default
+    // NOLINTBEGIN
+    ScriptTickListener& operator=(ScriptTickListener const&);
+    ScriptTickListener();
+    ScriptTickListener(ScriptTickListener const&);
+    // NOLINTEND
+
+public:
+    // destructor thunk
+    // NOLINTBEGIN
+#if defined(LL_PLAT_A)
+    MCNAPI void $destructor();
+#endif
+    // NOLINTEND
+
+public:
     // virtual function thunks
     // NOLINTBEGIN
     MCNAPI ::EventResult $onLevelTickStart(::Level& level);
@@ -71,7 +93,15 @@ public:
     MCNAPI void $onScriptTickStart();
 
     MCNAPI void $onScriptTickEnd();
+    // NOLINTEND
 
+public:
+    // vftables
+    // NOLINTBEGIN
+#if defined(LL_PLAT_A)
+    MCNAPI static void** $vftable();
 
+    MCNAPI static void** $vftableForScriptDeferredEventListener();
+#endif
     // NOLINTEND
 };

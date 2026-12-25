@@ -3,12 +3,16 @@
 #include "mc/_HeaderOutputPredefine.h"
 
 // auto generated inclusion list
+#if !defined(LL_PLAT_S)
 #include "mc/external/render_dragon/externals/astc_codec/decoder/ColorEndpointMode.h"
-#include "mc/external/render_dragon/externals/astc_codec/decoder/Optional.h"
+#endif
 
 // auto generated forward declare list
 // clang-format off
 namespace astc_codec::base { class UInt128; }
+#if !defined(LL_PLAT_S)
+namespace astc_codec::base { template <typename T0> class Optional; }
+#endif
 // clang-format on
 
 namespace astc_codec {
@@ -17,19 +21,23 @@ class PhysicalASTCBlock {
 public:
     // member variables
     // NOLINTBEGIN
-    ::ll::UntypedStorage<8, 16> mUnkc9ec2d;
+    ::ll::UntypedStorage<8, 16> mUnkbe3c71;
     // NOLINTEND
-
-public:
-    // prevent constructor by default
-    PhysicalASTCBlock& operator=(PhysicalASTCBlock const&);
-    PhysicalASTCBlock(PhysicalASTCBlock const&);
-    PhysicalASTCBlock();
 
 public:
     // member functions
     // NOLINTBEGIN
-#ifdef LL_PLAT_C
+#if defined(LL_PLAT_C)
+    MCNAPI explicit PhysicalASTCBlock(::astc_codec::base::UInt128 astc_block);
+#endif
+
+#if defined(LL_PLAT_A)
+    MCNAPI explicit PhysicalASTCBlock(::astc_codec::base::UInt128 const astc_block);
+
+    MCNAPI explicit PhysicalASTCBlock(::std::string const& encoded_block);
+#endif
+
+#if !defined(LL_PLAT_S)
     MCNAPI ::astc_codec::base::Optional<int> ColorStartBit() const;
 
     MCNAPI ::astc_codec::base::Optional<int> ColorValuesRange() const;
@@ -56,21 +64,48 @@ public:
 
     MCNAPI ::astc_codec::base::Optional<int> PartitionID() const;
 
-    MCNAPI explicit PhysicalASTCBlock(::astc_codec::base::UInt128 astc_block);
-
     MCNAPI ::astc_codec::base::Optional<::std::array<int, 4>> VoidExtentCoords() const;
 
     MCNAPI ::astc_codec::base::Optional<::std::array<int, 2>> WeightGridDims() const;
 
     MCNAPI ::astc_codec::base::Optional<int> WeightRange() const;
 #endif
+
+#if defined(LL_PLAT_A)
+    MCNAPI ::astc_codec::base::Optional<int> WeightStartBit() const;
+#endif
+    // NOLINTEND
+
+public:
+    // special member functions without symbols
+    // NOLINTBEGIN
+#if defined(LL_PLAT_S)
+    explicit PhysicalASTCBlock(::astc_codec::base::UInt128 astc_block);
+#endif
+
+#if !defined(LL_PLAT_A)
+    explicit PhysicalASTCBlock(::std::string const& encoded_block);
+#endif
+    // NOLINTEND
+
+public:
+    // prevent constructor by default
+    // NOLINTBEGIN
+    PhysicalASTCBlock& operator=(PhysicalASTCBlock const&);
+    PhysicalASTCBlock();
     // NOLINTEND
 
 public:
     // constructor thunks
     // NOLINTBEGIN
-#ifdef LL_PLAT_C
-    MCNAPI void* $ctor(::astc_codec::base::UInt128 astc_block);
+#if defined(LL_PLAT_C)
+    MCNAPI void* $constructor(::astc_codec::base::UInt128 astc_block);
+#endif
+
+#if defined(LL_PLAT_A)
+    MCNAPI void* $constructor(::astc_codec::base::UInt128 const astc_block);
+
+    MCNAPI void* $constructor(::std::string const& encoded_block);
 #endif
     // NOLINTEND
 };

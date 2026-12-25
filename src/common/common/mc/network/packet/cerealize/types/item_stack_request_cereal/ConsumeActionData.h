@@ -11,8 +11,8 @@ struct ConsumeActionData {
 public:
     // member variables
     // NOLINTBEGIN
-    ::ll::TypedStorage<1, 1, uchar>                                   mAmount;
-    ::ll::TypedStorage<8, 40, ::ItemStackRequestCereal::SlotInfoData> mSource;
+    uchar                                  mAmount;
+    ::ItemStackRequestCereal::SlotInfoData mSource;
     // NOLINTEND
 };
 

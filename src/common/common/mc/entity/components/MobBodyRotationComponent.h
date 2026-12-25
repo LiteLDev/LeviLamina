@@ -6,7 +6,19 @@ struct MobBodyRotationComponent {
 public:
     // member variables
     // NOLINTBEGIN
-    ::ll::TypedStorage<4, 4, float> mYBodyRot;
-    ::ll::TypedStorage<4, 4, float> mYBodyRotO;
+    float mYBodyRot;
+    float mYBodyRotO;
+    // NOLINTEND
+
+public:
+    // special member functions without symbols
+    // NOLINTBEGIN
+    MobBodyRotationComponent(float, float);
+    // NOLINTEND
+
+public:
+    // prevent constructor by default
+    // NOLINTBEGIN
+    MobBodyRotationComponent();
     // NOLINTEND
 };

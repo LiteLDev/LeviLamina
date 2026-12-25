@@ -6,7 +6,25 @@ struct BiomeHeight {
 public:
     // member variables
     // NOLINTBEGIN
-    ::ll::TypedStorage<4, 4, float> mDepth;
-    ::ll::TypedStorage<4, 4, float> mScale;
+    float mDepth;
+    float mScale;
+    // NOLINTEND
+
+public:
+    // special member functions without symbols
+    // NOLINTBEGIN
+#if !defined(LL_PLAT_A)
+    BiomeHeight(float, float);
+#endif
+
+#if defined(LL_PLAT_A)
+    BiomeHeight(float const, float const);
+#endif
+    // NOLINTEND
+
+public:
+    // prevent constructor by default
+    // NOLINTBEGIN
+    BiomeHeight();
     // NOLINTEND
 };

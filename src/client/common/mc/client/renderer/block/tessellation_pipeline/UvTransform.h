@@ -12,16 +12,16 @@ class UvTransform {
 public:
     // UvTransform inner types define
     enum class BoxType : uchar {
-        CustomBoxWithLegacyTopRotation = 0,
-        CustomBoxNoLegacyTopRotation   = 1,
-        MinecraftFullBlockV1           = 2,
-        MinecraftFullBlock             = 3,
+        CUSTOM_BOX_WITH_LEGACY_TOP_ROTATION = 0,
+        CUSTOM_BOX_NO_LEGACY_TOP_ROTATION   = 1,
+        MINECRAFT_FULL_BLOCK_V1             = 2,
+        MINECRAFT_FULL_BLOCK                = 3,
     };
 
 public:
     // member variables
     // NOLINTBEGIN
-    ::ll::TypedStorage<4, 32, ::std::array<::Vec2, 4>> mUVs;
+    ::std::array<::Vec2, 4> mUVs;
     // NOLINTEND
 
 public:
@@ -36,6 +36,20 @@ public:
         uchar                                       face,
         ::ClientBlockPipeline::UvTransform::BoxType orientationType
     );
+
+#if defined(LL_PLAT_A)
+    MCNAPI void setFromStartAndEnd(::Vec2 start, ::Vec2 end);
+
+    MCNAPI void setFromStartAndSize(::Vec2 start, ::Vec2 size);
+#endif
+    // NOLINTEND
+
+public:
+    // special member functions without symbols
+    // NOLINTBEGIN
+    UvTransform() = default;
+
+    explicit UvTransform(::Flip);
     // NOLINTEND
 };
 

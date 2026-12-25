@@ -6,8 +6,8 @@
 // clang-format off
 class BlockSource;
 class GameEvent;
-struct GameEventContext;
 namespace GameEvents { class PositionSource; }
+struct GameEventContext;
 // clang-format on
 
 class IGameEventListener {
@@ -40,7 +40,5 @@ public:
     // virtual function thunks
     // NOLINTBEGIN
     MCNAPI ::IGameEventListener::DeliveryMode $getDeliveryMode() const;
-
-
     // NOLINTEND
 };

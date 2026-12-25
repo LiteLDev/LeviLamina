@@ -3,31 +3,53 @@
 #include "mc/_HeaderOutputPredefine.h"
 
 // auto generated inclusion list
+#include "mc/deps/core/container/EnumSet.h"
+#include "mc/deps/core/math/Vec3.h"
+#include "mc/legacy/ActorUniqueID.h"
+#include "mc/safety/RedactableString.h"
+#include "mc/util/AnimationMode.h"
+#include "mc/util/Mirror.h"
+#include "mc/util/Rotation.h"
+#include "mc/world/actor/ActorTerrainInterlockData.h"
+#include "mc/world/level/BlockPos.h"
+#include "mc/world/level/block/StructureBlockType.h"
+#include "mc/world/level/block/actor/BlockActor.h"
+#include "mc/world/level/block/actor/BlockActorRendererId.h"
 #include "mc/world/level/block/actor/VanillaBlockActor.h"
+#include "mc/world/level/block/actor/component/IVanillaMainBlockActorComponent.h"
+#include "mc/world/level/block/actor/component/IVanillaRenderBlockActorComponent.h"
+#include "mc/world/level/block/actor/component/IVanillaTickBlockActorComponent.h"
 #include "mc/world/level/levelgen/structure/StructureEditorData.h"
+#include "mc/world/level/levelgen/structure/StructureRedstoneSaveMode.h"
+#include "mc/world/level/levelgen/structure/StructureSettings.h"
 #include "mc/world/level/levelgen/structure/StructureTelemetryServerData.h"
+#include "mc/world/phys/AABB.h"
 
 // auto generated forward declare list
 // clang-format off
 class BaseGameVersion;
 class BlockActorDataPacket;
-class BlockPos;
 class BlockSource;
 class CompoundTag;
 class DataLoadHelper;
 class ILevel;
+#if !defined(LL_PLAT_S)
+class IStructureWireframeQueue;
+#endif
 class LevelChunk;
 class SaveContext;
-class IStructureWireframeQueue;
+#if defined(LL_PLAT_A)
+namespace mce { class Color; }
+#endif
 // clang-format on
 
 class StructureBlockActor : public ::VanillaBlockActor {
 public:
     // member variables
     // NOLINTBEGIN
-    ::ll::TypedStorage<8, 216, ::StructureEditorData>         mStructureEditorData;
-    ::ll::TypedStorage<4, 16, ::StructureTelemetryServerData> mTelemetryServerData;
-    ::ll::TypedStorage<1, 1, bool>                            mIsPowered;
+    ::StructureEditorData          mStructureEditorData;
+    ::StructureTelemetryServerData mTelemetryServerData;
+    bool                           mIsPowered;
     // NOLINTEND
 
 public:
@@ -52,23 +74,85 @@ public:
     virtual ::std::unique_ptr<::BlockActorDataPacket> _getUpdatePacket(::BlockSource& region) /*override*/;
 
     virtual void _onUpdatePacket(::CompoundTag const& data, ::BlockSource& region) /*override*/;
+
+    virtual ~StructureBlockActor() /*override*/ = default;
     // NOLINTEND
 
 public:
     // member functions
     // NOLINTBEGIN
+#if defined(LL_PLAT_A)
+    MCNAPI explicit StructureBlockActor(::BlockPos const& pos);
+#endif
+
     MCNAPI bool _loadStructure(::BlockSource& region, ::BlockPos const& position, ::BaseGameVersion const& version);
+
+#if defined(LL_PLAT_A)
+    MCNAPI void _queueStructure(::IStructureWireframeQueue& wireframeQueue, ::StructureEditorData const& dataToQueue);
+#endif
 
     MCNAPI bool _saveStructure(::BlockSource& region, ::BlockPos const& position, bool redstoneTriggered);
 
-#ifdef LL_PLAT_C
+#if defined(LL_PLAT_A)
+    MCNAPI void _triggerLoad(::BlockSource& region, ::BlockPos const& pos, ::BaseGameVersion const& version);
+
+    MCNAPI ::StructureEditorData const& getStructureData() const;
+#endif
+
+#if !defined(LL_PLAT_S)
     MCNAPI void
     onBoundsChanged(::IStructureWireframeQueue& wireframeQueue, ::StructureEditorData const& newStructureData);
+#endif
+
+#if defined(LL_PLAT_A)
+    MCNAPI void setIsWaterlogged(bool waterlogged);
 #endif
 
     MCNAPI void setPowered(::BlockSource& region, ::BlockPos const& pos, bool shouldTrigger, bool redstoneTriggered);
 
     MCNAPI void setStructureData(::StructureEditorData const& data);
+    // NOLINTEND
+
+public:
+    // special member functions without symbols
+    // NOLINTBEGIN
+#if !defined(LL_PLAT_A)
+    explicit StructureBlockActor(::BlockPos const& pos);
+#endif
+    // NOLINTEND
+
+public:
+    // prevent constructor by default
+    // NOLINTBEGIN
+    StructureBlockActor();
+    // NOLINTEND
+
+public:
+    // static variables
+    // NOLINTBEGIN
+#if defined(LL_PLAT_A)
+    MCNAPI static ::mce::Color const& X_AXIS_COLOR();
+
+    MCNAPI static ::mce::Color const& Y_AXIS_COLOR();
+
+    MCNAPI static ::mce::Color const& Z_AXIS_COLOR();
+#endif
+    // NOLINTEND
+
+public:
+    // constructor thunks
+    // NOLINTBEGIN
+#if defined(LL_PLAT_A)
+    MCNAPI void* $constructor(::BlockPos const& pos);
+#endif
+    // NOLINTEND
+
+public:
+    // destructor thunk
+    // NOLINTBEGIN
+#if defined(LL_PLAT_A)
+    MCNAPI void $destructor();
+#endif
     // NOLINTEND
 
 public:
@@ -93,19 +177,23 @@ public:
     MCNAPI ::std::unique_ptr<::BlockActorDataPacket> $_getUpdatePacket(::BlockSource& region);
 
     MCNAPI void $_onUpdatePacket(::CompoundTag const& data, ::BlockSource& region);
-
-
     // NOLINTEND
 
 public:
     // vftables
     // NOLINTBEGIN
+#if !defined(LL_PLAT_A)
+    MCNAPI static void** $vftableForBlockActor();
+#endif
+
+    MCNAPI static void** $vftableForIVanillaMainBlockActorComponent();
+
     MCNAPI static void** $vftableForIVanillaRenderBlockActorComponent();
 
     MCNAPI static void** $vftableForIVanillaTickBlockActorComponent();
 
-    MCNAPI static void** $vftableForIVanillaMainBlockActorComponent();
-
-    MCNAPI static void** $vftableForBlockActor();
+#if defined(LL_PLAT_A)
+    MCNAPI static void** $vftable();
+#endif
     // NOLINTEND
 };

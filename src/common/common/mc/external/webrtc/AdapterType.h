@@ -4,19 +4,18 @@
 
 namespace webrtc {
 
-enum class AdapterType : int {
-    // bitfield representation
-    Unknown    = 0,
-    Ethernet   = 1 << 0,
-    Wifi       = 1 << 1,
-    Cellular   = 1 << 2,
-    Vpn        = 1 << 3,
-    Loopback   = 1 << 4,
-    Any        = 1 << 5,
-    Cellular2g = 1 << 6,
-    Cellular3g = 1 << 7,
-    Cellular4g = 1 << 8,
-    Cellular5g = 1 << 9,
+enum class AdapterType : LL_PLATVAL_CA(int, uint){
+    ADAPTER_TYPE_UNKNOWN     = 0,
+    ADAPTER_TYPE_ETHERNET    = LL_PLATVAL_CA(1, 1u) << 0,
+    ADAPTER_TYPE_WIFI        = LL_PLATVAL_CA(1, 1u) << 1,
+    ADAPTER_TYPE_CELLULAR    = LL_PLATVAL_CA(1, 1u) << 2,
+    ADAPTER_TYPE_VPN         = LL_PLATVAL_CA(1, 1u) << 3,
+    ADAPTER_TYPE_LOOPBACK    = LL_PLATVAL_CA(1, 1u) << 4,
+    ADAPTER_TYPE_ANY         = LL_PLATVAL_CA(1, 1u) << 5,
+    ADAPTER_TYPE_CELLULAR_2G = LL_PLATVAL_CA(1, 1u) << 6,
+    ADAPTER_TYPE_CELLULAR_3G = LL_PLATVAL_CA(1, 1u) << 7,
+    ADAPTER_TYPE_CELLULAR_4G = LL_PLATVAL_CA(1, 1u) << 8,
+    ADAPTER_TYPE_CELLULAR_5G = LL_PLATVAL_CA(1, 1u) << 9,
 };
 
 }

@@ -3,12 +3,17 @@
 #include "mc/_HeaderOutputPredefine.h"
 
 // auto generated inclusion list
+#if !defined(LL_PLAT_A)
+#include "mc/world/level/BlockPos.h"
+#endif
 #include "mc/world/level/Tick.h"
 #include "mc/world/level/block/block_events/BlockEventBase.h"
 
 // auto generated forward declare list
 // clang-format off
+#if defined(LL_PLAT_A)
 class BlockPos;
+#endif
 class BlockSource;
 class BlockType;
 // clang-format on
@@ -23,24 +28,20 @@ public:
 public:
     // member variables
     // NOLINTBEGIN
-    ::ll::TypedStorage<8, 8, ::BlockSource const&> mRegion;
-    ::ll::TypedStorage<8, 8, ::BlockType const&>   mCreationBlockType;
-    ::ll::TypedStorage<8, 32, ::std::string>       mNamespace;
-    ::ll::TypedStorage<8, 32, ::std::string>       mEventName;
-    ::ll::TypedStorage<8, 8, ::Tick>               mCreationTime;
-    ::ll::TypedStorage<8, 8, ::Tick>               mTriggerTime;
+    ::BlockSource const& mRegion;
+    ::BlockType const&   mCreationBlockType;
+    ::std::string        mNamespace;
+    ::std::string        mEventName;
+    ::Tick               mCreationTime;
+    ::Tick               mTriggerTime;
     // NOLINTEND
-
-public:
-    // prevent constructor by default
-    NamedTickEvent& operator=(NamedTickEvent const&);
-    NamedTickEvent(NamedTickEvent const&);
-    NamedTickEvent();
 
 public:
     // virtual functions
     // NOLINTBEGIN
     virtual ::BlockSource const& getBlockSource() const /*override*/;
+
+    virtual ~NamedTickEvent() /*override*/ = default;
     // NOLINTEND
 
 public:
@@ -55,12 +56,26 @@ public:
         ::Tick               creationTime,
         ::Tick               triggerTime
     );
+
+#if defined(LL_PLAT_A)
+    MCNAPI ::std::string const& getEventName() const;
+
+    MCNAPI ::std::string const& getNamespace() const;
+#endif
+    // NOLINTEND
+
+public:
+    // prevent constructor by default
+    // NOLINTBEGIN
+    NamedTickEvent& operator=(NamedTickEvent const&);
+    NamedTickEvent();
+    NamedTickEvent(NamedTickEvent const&);
     // NOLINTEND
 
 public:
     // constructor thunks
     // NOLINTBEGIN
-    MCNAPI void* $ctor(
+    MCNAPI void* $constructor(
         ::BlockSource const& region,
         ::BlockPos           blockPos,
         ::BlockType const&   blockType,
@@ -72,11 +87,15 @@ public:
     // NOLINTEND
 
 public:
+    // destructor thunk
+    // NOLINTBEGIN
+    MCNAPI void $destructor();
+    // NOLINTEND
+
+public:
     // virtual function thunks
     // NOLINTBEGIN
     MCNAPI ::BlockSource const& $getBlockSource() const;
-
-
     // NOLINTEND
 
 public:

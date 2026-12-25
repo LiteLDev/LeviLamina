@@ -8,39 +8,55 @@ struct ScopeDataSummary {
 public:
     // member variables
     // NOLINTBEGIN
-    ::ll::UntypedStorage<8, 32> mUnk85fd77;
-    ::ll::UntypedStorage<8, 32> mUnk29e3f2;
-    ::ll::UntypedStorage<8, 8>  mUnk5168a6;
-    ::ll::UntypedStorage<8, 8>  mUnkde1660;
-    ::ll::UntypedStorage<8, 8>  mUnk49620f;
+    ::ll::UntypedStorage<8, LL_PLATVAL_CA(32, 24)> mUnk429f5f;
+    ::ll::UntypedStorage<8, LL_PLATVAL_CA(32, 24)> mUnk1af15c;
+    ::ll::UntypedStorage<8, 8>                     mUnk5168a6;
+    ::ll::UntypedStorage<8, 8>                     mUnkde1660;
+    ::ll::UntypedStorage<8, 8>                     mUnk49620f;
     // NOLINTEND
-
-public:
-    // prevent constructor by default
-    ScopeDataSummary& operator=(ScopeDataSummary const&);
-    ScopeDataSummary();
 
 public:
     // member functions
     // NOLINTBEGIN
+#if !defined(LL_PLAT_A)
     MCNAPI ScopeDataSummary(::Bedrock::Profile::Whisker::Diagnostics::ScopeDataSummary const&);
-
-    MCNAPI ::Bedrock::Profile::Whisker::Diagnostics::ScopeDataSummary&
-    operator=(::Bedrock::Profile::Whisker::Diagnostics::ScopeDataSummary&&);
+#endif
 
     MCNAPI ~ScopeDataSummary();
+
+#if !defined(LL_PLAT_A)
+    MCNAPI ::Bedrock::Profile::Whisker::Diagnostics::ScopeDataSummary&
+    operator=(::Bedrock::Profile::Whisker::Diagnostics::ScopeDataSummary&&);
+#endif
+    // NOLINTEND
+
+public:
+    // prevent constructor by default
+    // NOLINTBEGIN
+#if !defined(LL_PLAT_A)
+    ScopeDataSummary& operator=(ScopeDataSummary const&);
+    ScopeDataSummary();
+#endif
+
+#if defined(LL_PLAT_A)
+    ScopeDataSummary& operator=(ScopeDataSummary const&);
+    ScopeDataSummary();
+    ScopeDataSummary(ScopeDataSummary const&);
+#endif
     // NOLINTEND
 
 public:
     // constructor thunks
     // NOLINTBEGIN
-    MCNAPI void* $ctor(::Bedrock::Profile::Whisker::Diagnostics::ScopeDataSummary const&);
+#if !defined(LL_PLAT_A)
+    MCNAPI void* $constructor(::Bedrock::Profile::Whisker::Diagnostics::ScopeDataSummary const&);
+#endif
     // NOLINTEND
 
 public:
     // destructor thunk
     // NOLINTBEGIN
-    MCNAPI void $dtor();
+    MCNAPI void $destructor();
     // NOLINTEND
 };
 

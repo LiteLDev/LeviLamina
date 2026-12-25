@@ -26,53 +26,54 @@ public:
     public:
         // member variables
         // NOLINTBEGIN
-        ::ll::UntypedStorage<8, 8> mUnkfed16e;
-        ::ll::UntypedStorage<8, 8> mUnk79b52f;
-        ::ll::UntypedStorage<8, 8> mUnk9826d8;
+        ::ll::UntypedStorage<8, 8> mUnke69a57;
+        ::ll::UntypedStorage<8, 8> mUnk80f780;
+        ::ll::UntypedStorage<8, 8> mUnk7cc81d;
+        // NOLINTEND
+
+    public:
+        // special member functions without symbols
+        // NOLINTBEGIN
+        PacketTiming(double, double, double);
         // NOLINTEND
 
     public:
         // prevent constructor by default
+        // NOLINTBEGIN
         PacketTiming& operator=(PacketTiming const&);
-        PacketTiming(PacketTiming const&);
         PacketTiming();
+        // NOLINTEND
     };
 
 public:
     // member variables
     // NOLINTBEGIN
-    ::ll::UntypedStorage<8, 32> mUnk9333f3;
-    ::ll::UntypedStorage<8, 8>  mUnk851040;
-    ::ll::UntypedStorage<8, 8>  mUnka2b82a;
-    ::ll::UntypedStorage<4, 4>  mUnkd5f16a;
-    ::ll::UntypedStorage<8, 8>  mUnk8752be;
-    ::ll::UntypedStorage<8, 8>  mUnk75a92d;
-    ::ll::UntypedStorage<8, 8>  mUnk84f8af;
-    ::ll::UntypedStorage<8, 40> mUnk4da0b9;
-    ::ll::UntypedStorage<8, 8>  mUnk56335e;
-    ::ll::UntypedStorage<8, 8>  mUnk383e8e;
-    ::ll::UntypedStorage<8, 8>  mUnk99a461;
-    ::ll::UntypedStorage<8, 8>  mUnkb8ba62;
-    ::ll::UntypedStorage<8, 8>  mUnke3e019;
-    ::ll::UntypedStorage<8, 8>  mUnk57c52f;
-    ::ll::UntypedStorage<8, 8>  mUnkef169c;
-    ::ll::UntypedStorage<8, 8>  mUnka111c0;
-    ::ll::UntypedStorage<4, 4>  mUnkee0cb6;
-    ::ll::UntypedStorage<4, 4>  mUnk323047;
-    ::ll::UntypedStorage<4, 4>  mUnk65bffc;
-    ::ll::UntypedStorage<8, 8>  mUnk4103ef;
+    ::ll::UntypedStorage<8, 32>                    mUnk6fb0cb;
+    ::ll::UntypedStorage<8, 8>                     mUnk520a47;
+    ::ll::UntypedStorage<8, 8>                     mUnkc318f1;
+    ::ll::UntypedStorage<4, 4>                     mUnk6db249;
+    ::ll::UntypedStorage<8, 8>                     mUnk8752be;
+    ::ll::UntypedStorage<8, 8>                     mUnkf3a321;
+    ::ll::UntypedStorage<8, 8>                     mUnk6abf67;
+    ::ll::UntypedStorage<8, LL_PLATVAL_CA(40, 48)> mUnk93397b;
+    ::ll::UntypedStorage<8, 8>                     mUnkd8dc3c;
+    ::ll::UntypedStorage<8, 8>                     mUnk2353b6;
+    ::ll::UntypedStorage<8, 8>                     mUnke91974;
+    ::ll::UntypedStorage<8, 8>                     mUnk7003bf;
+    ::ll::UntypedStorage<8, 8>                     mUnk1da332;
+    ::ll::UntypedStorage<8, 8>                     mUnk57c52f;
+    ::ll::UntypedStorage<8, 8>                     mUnkbfd83f;
+    ::ll::UntypedStorage<8, 8>                     mUnk37fd64;
+    ::ll::UntypedStorage<4, 4>                     mUnk36c965;
+    ::ll::UntypedStorage<4, 4>                     mUnk6091a9;
+    ::ll::UntypedStorage<4, 4>                     mUnkde7120;
+    ::ll::UntypedStorage<8, 8>                     mUnk9eb42c;
     // NOLINTEND
-
-public:
-    // prevent constructor by default
-    TrendlineEstimator& operator=(TrendlineEstimator const&);
-    TrendlineEstimator(TrendlineEstimator const&);
-    TrendlineEstimator();
 
 public:
     // virtual functions
     // NOLINTBEGIN
-    virtual ~TrendlineEstimator() /*override*/ = default;
+    virtual ~TrendlineEstimator() /*override*/;
 
     virtual void Update(
         double recv_delta_ms,
@@ -89,21 +90,49 @@ public:
 public:
     // member functions
     // NOLINTBEGIN
-    MCNAPI void Detect(double trend, double ts_delta, int64 now_ms);
-
     MCNAPI TrendlineEstimator(
         ::webrtc::FieldTrialsView const& key_value_config,
         ::webrtc::NetworkStatePredictor* network_state_predictor
     );
 
+    MCNAPI void Detect(double trend, double ts_delta, int64 now_ms);
+
+#if defined(LL_PLAT_A)
+    MCNAPI void UpdateThreshold(double modified_trend, int64 now_ms);
+#endif
+
     MCNAPI void UpdateTrendline(double recv_delta_ms, double send_delta_ms, int64, int64 arrival_time_ms, uint64);
+    // NOLINTEND
+
+public:
+    // special member functions without symbols
+    // NOLINTBEGIN
+    TrendlineEstimator(::webrtc::TrendlineEstimator const&) = default;
+
+    ::webrtc::TrendlineEstimator& operator=(::webrtc::TrendlineEstimator const&) = default;
+    // NOLINTEND
+
+public:
+    // prevent constructor by default
+    // NOLINTBEGIN
+    TrendlineEstimator();
     // NOLINTEND
 
 public:
     // constructor thunks
     // NOLINTBEGIN
-    MCNAPI void*
-    $ctor(::webrtc::FieldTrialsView const& key_value_config, ::webrtc::NetworkStatePredictor* network_state_predictor);
+    MCNAPI void* $constructor(
+        ::webrtc::FieldTrialsView const& key_value_config,
+        ::webrtc::NetworkStatePredictor* network_state_predictor
+    );
+    // NOLINTEND
+
+public:
+    // destructor thunk
+    // NOLINTBEGIN
+#if defined(LL_PLAT_A)
+    MCNAPI void $destructor();
+#endif
     // NOLINTEND
 
 public:
@@ -119,8 +148,6 @@ public:
     );
 
     MCNAPI ::webrtc::BandwidthUsage $State() const;
-
-
     // NOLINTEND
 
 public:

@@ -16,7 +16,7 @@ struct UpdateAttributeLayersData {
 public:
     // member variables
     // NOLINTBEGIN
-    ::ll::TypedStorage<8, 24, ::std::vector<::EAS::AttributeLayerData>> mAttributeLayers;
+    ::std::vector<::EAS::AttributeLayerData> mAttributeLayers;
     // NOLINTEND
 
 public:

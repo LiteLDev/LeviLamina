@@ -3,16 +3,13 @@
 #include "mc/_HeaderOutputPredefine.h"
 
 // auto generated inclusion list
-#include "mc/client/renderer/game/DirectionalLightRenderData.h"
 #include "mc/client/renderer/game/LevelRendererCameraListeners.h"
 #include "mc/client/renderer/game/LevelRendererCameraType.h"
 #include "mc/client/renderer/game/PlayerRenderingParameters.h"
-#include "mc/client/renderer/scripting/ServerGraphicsOverrideManager.h"
 #include "mc/client/renderer/texture/TextureAtlasItem.h"
 #include "mc/client/sound/ListenerState.h"
 #include "mc/common/SubClientId.h"
 #include "mc/comprehensive/ParticleType.h"
-#include "mc/deps/core/container/slot_map_handle.h"
 #include "mc/deps/core/math/Color.h"
 #include "mc/deps/core/math/Vec3.h"
 #include "mc/deps/core/string/HashedString.h"
@@ -20,7 +17,6 @@
 #include "mc/deps/core/utility/NonOwnerPointer.h"
 #include "mc/deps/core/utility/pub_sub/Publisher.h"
 #include "mc/deps/core/utility/pub_sub/Subscription.h"
-#include "mc/deps/core_graphics/ImageBuffer.h"
 #include "mc/deps/ecs/WeakEntityRef.h"
 #include "mc/deps/minecraft_renderer/renderer/MaterialPtr.h"
 #include "mc/deps/shared_types/legacy/LevelEvent.h"
@@ -46,32 +42,44 @@ class Level;
 class LevelAnimateTickHelper;
 class LevelRenderer;
 class Matrix;
+#if defined(LL_PLAT_A)
+class Mob;
+#endif
 class OptionRegistry;
 class Player;
 class Random;
 class RenderChunkShared;
 class ScreenContext;
+#if defined(LL_PLAT_A)
+class ServerGraphicsOverrideManager;
+#endif
 class ServerSoundHandle;
 class SoundMapping;
 class SoundPlayerInterface;
 class Tessellator;
 class TextureAtlas;
 class TextureTessellator;
+namespace Bedrock { template <typename T0, uint64 T1, uint64 T2> struct slot_map_handle; }
+#if defined(LL_PLAT_A)
+namespace Bedrock::PubSub { template <typename T0> class Connector; }
+#endif
+namespace Bedrock::PubSub::ThreadModel { struct MultiThreaded; }
+namespace ParticleSystem { class ParticleEmitter; }
+namespace cg { class ImageBuffer; }
+namespace mce { class Camera; }
+namespace mce { class Mesh; }
 struct BlockDestructInfo;
 struct BreakingItemParticleData;
 struct CrackRenderObject;
 struct CrackRenderObjectCollection;
 struct DeferredSound;
+struct DirectionalLightRenderData;
 struct LevelRenderPreRenderUpdateParameters;
 struct NameTagRenderObjectCollection;
 struct ResolvedItemIconInfo;
 struct Sound;
 struct TextureUVCoordinateSet;
 struct ViewRenderObject;
-namespace Bedrock::PubSub::ThreadModel { struct MultiThreaded; }
-namespace ParticleSystem { class ParticleEmitter; }
-namespace mce { class Camera; }
-namespace mce { class Mesh; }
 // clang-format on
 
 class LevelRendererPlayer : public ::LevelRendererCameraListeners, public ::Bedrock::EnableNonOwnerReferences {
@@ -84,12 +92,30 @@ public:
     // clang-format on
 
     // LevelRendererPlayer inner types define
+    using DeferredSoundList = ::std::vector<::DeferredSound>;
+
     struct BiomeParticleKey {
     public:
         // member variables
         // NOLINTBEGIN
-        ::ll::TypedStorage<8, 48, ::HashedString> mEffect;
-        ::ll::TypedStorage<4, 16, ::mce::Color>   mColor;
+        ::HashedString mEffect;
+        ::mce::Color   mColor;
+        // NOLINTEND
+
+    public:
+        // member functions
+        // NOLINTBEGIN
+#if defined(LL_PLAT_C)
+        MCNAPI ~BiomeParticleKey();
+#endif
+        // NOLINTEND
+
+    public:
+        // destructor thunk
+        // NOLINTBEGIN
+#if defined(LL_PLAT_C)
+        MCNAPI void $destructor();
+#endif
         // NOLINTEND
     };
 
@@ -99,127 +125,113 @@ public:
     public:
         // member variables
         // NOLINTBEGIN
-        ::ll::TypedStorage<4, 16, ::mce::Color> mStartColor;
-        ::ll::TypedStorage<4, 16, ::mce::Color> mTargetColor;
-        ::ll::TypedStorage<4, 16, ::mce::Color> mCurrentColor;
-        ::ll::TypedStorage<4, 4, float>         mTime;
+        ::mce::Color mStartColor;
+        ::mce::Color mTargetColor;
+        ::mce::Color mCurrentColor;
+        float        mTime;
         // NOLINTEND
     };
-
-    using DeferredSoundList = ::std::vector<::DeferredSound>;
 
 public:
     // member variables
     // NOLINTBEGIN
-    ::ll::TypedStorage<4, 4, float const>                                            WATER_VISION_QUICK_TIME;
-    ::ll::TypedStorage<4, 4, float const>                                            WATER_VISION_MAX_TIME;
-    ::ll::TypedStorage<4, 4, float const>                                            WATER_VISION_QUICK_PERCENT;
-    ::ll::TypedStorage<8, 16, ::std::weak_ptr<::cg::ImageBuffer>>                    mCloudsImage;
-    ::ll::TypedStorage<8, 16, ::std::shared_ptr<::std::vector<::mce::Mesh>>>         mCloudMeshes;
-    ::ll::TypedStorage<8, 16, ::std::shared_ptr<::std::vector<::mce::Mesh>>>         mCloudMeshesCurrentlyTessellating;
-    ::ll::TypedStorage<8, 8, ::std::unique_ptr<::Tessellator>>                       mCloudTessellator;
-    ::ll::TypedStorage<8, 8, ::std::unique_ptr<::TextureTessellator>>                mCloudTextureTessellator;
-    ::ll::TypedStorage<1, 1, bool>                                                   mUpdatingClouds;
-    ::ll::TypedStorage<4, 12, ::Vec3>                                                mLastCloudUpdatePosition;
-    ::ll::TypedStorage<1, 1, uchar>                                                  mLastCloudSide;
-    ::ll::TypedStorage<4, 4, int>                                                    mLastCloudMeshSize;
-    ::ll::TypedStorage<4, 4, int>                                                    mLastCloudGridSize;
-    ::ll::TypedStorage<4, 336, ::std::array<::DirectionalLightRenderData, 3>>        mDirectionalLightRenderData;
-    ::ll::TypedStorage<8, 64, ::std::unordered_map<::BlockPos, ::ServerSoundHandle>> mRecordServerSoundMap;
-    ::ll::TypedStorage<8, 64, ::std::unordered_map<::BlockPos, ::BlockDestructInfo>> mDestroyingBlockList;
-    ::ll::TypedStorage<8, 8, double>                                                 mLastDestroyRenderTime;
-    ::ll::TypedStorage<4, 4, float>                                                  mFov;
-    ::ll::TypedStorage<4, 4, float>                                                  mOFov;
-    ::ll::TypedStorage<4, 280, ::PlayerRenderingParameters>                          mRenderingParameters;
-    ::ll::TypedStorage<4, 4, float>                                                  thirdDistance;
-    ::ll::TypedStorage<4, 4, float>                                                  thirdDistanceO;
-    ::ll::TypedStorage<4, 4, float>                                                  thirdRotation;
-    ::ll::TypedStorage<4, 4, float>                                                  thirdRotationO;
-    ::ll::TypedStorage<4, 4, float>                                                  thirdTilt;
-    ::ll::TypedStorage<4, 4, float>                                                  thirdTiltO;
-    ::ll::TypedStorage<4, 4, float>                                                  cameraRoll;
-    ::ll::TypedStorage<4, 4, float>                                                  cameraRollO;
-    ::ll::TypedStorage<4, 4, float>                                                  currentCameraDist;
-    ::ll::TypedStorage<4, 4, float>                                                  prevHeightOffset;
-    ::ll::TypedStorage<4, 4, float>                                                  mHeightOffsetAdjustment;
-    ::ll::TypedStorage<4, 4, float>                                                  mUnderwaterVisionTime;
-    ::ll::TypedStorage<4, 4, float>                                                  mUnderwaterVisionTimePrevious;
-    ::ll::TypedStorage<4, 4, float>                                                  mUnderwaterVisionClarity;
-    ::ll::TypedStorage<4, 4, float>                                                  mUnderwaterVisionScale;
-    ::ll::TypedStorage<4, 4, float>                                                  mUnderwaterLightLevel;
-    ::ll::TypedStorage<8, 16, ::mce::MaterialPtr>             selectionBlockEntityOverlayMaterial;
-    ::ll::TypedStorage<8, 16, ::mce::MaterialPtr>             selectionBlockEntityOverlayColorMaterial;
-    ::ll::TypedStorage<8, 16, ::mce::MaterialPtr>             selectionOverlayMaterial;
-    ::ll::TypedStorage<8, 16, ::mce::MaterialPtr>             selectionOpaqueMaterial;
-    ::ll::TypedStorage<8, 16, ::mce::MaterialPtr>             selectionTwoSidedMaterial;
-    ::ll::TypedStorage<8, 16, ::mce::MaterialPtr>             cracksOverlayMaterial;
-    ::ll::TypedStorage<8, 16, ::mce::MaterialPtr>             cracksOverlayAlphaTestMaterial;
-    ::ll::TypedStorage<8, 16, ::mce::MaterialPtr>             cracksOverlayBlockEntityMaterial;
-    ::ll::TypedStorage<8, 16, ::mce::MaterialPtr>             mOutlineSelectionMaterial;
-    ::ll::TypedStorage<8, 8, ::SoundMapping const&>           mSounds;
-    ::ll::TypedStorage<8, 24, ::std::vector<::DeferredSound>> mDeferredSounds;
-    ::ll::TypedStorage<8, 72, ::TextureAtlasItem>             uvBreakBlockItem;
-    ::ll::TypedStorage<8, 8, ::IClientInstance&>              mClientInstance;
-    ::ll::TypedStorage<8, 24, ::WeakEntityRef>                mLocalUser;
-    ::ll::TypedStorage<8, 8, ::LevelRenderer&>                mLevelRenderer;
-    ::ll::TypedStorage<8, 24, ::Bedrock::NonOwnerPointer<::SoundPlayerInterface>> mSoundPlayer;
-    ::ll::TypedStorage<8, 8, ::Level&>                                            mLevel;
-    ::ll::TypedStorage<8, 8, ::std::unique_ptr<::AmbientSoundController>>         mAmbientSoundController;
-    ::ll::TypedStorage<4, 48, ::ListenerState>                                    mListenerState;
-    ::ll::TypedStorage<4, 12, ::Vec3>                                             mCameraForward;
-    ::ll::TypedStorage<4, 12, ::Vec3>                                             mCameraUp;
-    ::ll::TypedStorage<4, 12, ::Vec3>                                             mLastListenerPos;
-    ::ll::TypedStorage<8, 8, double>                                              mLastListenerUpdateTime;
-    ::ll::TypedStorage<
-        8,
-        64,
-        ::std::unordered_map<
-            ::LevelRendererPlayer::BiomeParticleKey,
-            ::Bedrock::slot_map_handle<::std::unique_ptr<::ParticleSystem::ParticleEmitter>, 64, 32>,
-            ::LevelRendererPlayer::BiomeParticleKeyHash,
-            ::std::equal_to<::LevelRendererPlayer::BiomeParticleKey>>>
-                                                                                    mBiomeTintedParticleEffects;
-    ::ll::TypedStorage<4, 56, ::std::optional<::LevelRendererPlayer::SkyColorLerp>> mSkyColorLerp;
-    ::ll::TypedStorage<4, 4, int>                                                   mRainSoundTime;
-    ::ll::TypedStorage<8, 16, ::Bedrock::PubSub::Subscription>                      mOnLevelSoundEvent;
-    ::ll::TypedStorage<8, 16, ::Bedrock::PubSub::Subscription>            mOnLevelSoundEventWithVolumeAndPitch;
-    ::ll::TypedStorage<8, 16, ::Bedrock::PubSub::Subscription>            mOnStopLevelSoundEvent;
-    ::ll::TypedStorage<8, 16, ::Bedrock::PubSub::Subscription>            mOnStopAllLevelSoundsEvent;
-    ::ll::TypedStorage<8, 16, ::Bedrock::PubSub::Subscription>            mOnStopMusicEvent;
-    ::ll::TypedStorage<8, 16, ::Bedrock::PubSub::Subscription>            mOnRecordStartedEvent;
-    ::ll::TypedStorage<8, 16, ::Bedrock::PubSub::Subscription>            mOnRecordStoppedEvent;
-    ::ll::TypedStorage<8, 16, ::Bedrock::PubSub::Subscription>            mSubtitlesOptionSubscription;
-    ::ll::TypedStorage<1, 1, bool>                                        mSubtitlesEnabled;
-    ::ll::TypedStorage<8, 8, ::std::unique_ptr<::LevelAnimateTickHelper>> mLevelAnimateTickHelper;
-    ::ll::TypedStorage<
-        8,
-        128,
-        ::Bedrock::PubSub::Publisher<
-            void(
-                ::std::string const&,
-                ::std::optional<::std::string>,
-                ::Vec3 const&,
-                float,
-                ::Vec3 const&,
-                ::Vec3 const&,
-                bool
-            ),
-            ::Bedrock::PubSub::ThreadModel::MultiThreaded,
-            0>>
-                                                                 mOnSoundPlayed;
-    ::ll::TypedStorage<8, 3360, ::ServerGraphicsOverrideManager> mScriptGraphicsOverrideManager;
+    float const                                           WATER_VISION_QUICK_TIME;
+    float const                                           WATER_VISION_MAX_TIME;
+    float const                                           WATER_VISION_QUICK_PERCENT;
+    ::std::weak_ptr<::cg::ImageBuffer>                    mCloudsImage;
+    ::std::shared_ptr<::std::vector<::mce::Mesh>>         mCloudMeshes;
+    ::std::shared_ptr<::std::vector<::mce::Mesh>>         mCloudMeshesCurrentlyTessellating;
+    ::std::unique_ptr<::Tessellator>                      mCloudTessellator;
+    ::std::unique_ptr<::TextureTessellator>               mCloudTextureTessellator;
+    bool                                                  mUpdatingClouds;
+    ::Vec3                                                mLastCloudUpdatePosition;
+    uchar                                                 mLastCloudSide;
+    int                                                   mLastCloudMeshSize;
+    int                                                   mLastCloudGridSize;
+    ::ll::UntypedStorage<4, 336>                          mDirectionalLightRenderData;
+    ::std::unordered_map<::BlockPos, ::ServerSoundHandle> mRecordServerSoundMap;
+    ::std::unordered_map<::BlockPos, ::BlockDestructInfo> mDestroyingBlockList;
+    double                                                mLastDestroyRenderTime;
+    float                                                 mFov;
+    float                                                 mOFov;
+    ::PlayerRenderingParameters                           mRenderingParameters;
+    float                                                 thirdDistance;
+    float                                                 thirdDistanceO;
+    float                                                 thirdRotation;
+    float                                                 thirdRotationO;
+    float                                                 thirdTilt;
+    float                                                 thirdTiltO;
+    float                                                 cameraRoll;
+    float                                                 cameraRollO;
+    float                                                 currentCameraDist;
+    float                                                 prevHeightOffset;
+    float                                                 mHeightOffsetAdjustment;
+    float                                                 mUnderwaterVisionTime;
+    float                                                 mUnderwaterVisionTimePrevious;
+    float                                                 mUnderwaterVisionClarity;
+    float                                                 mUnderwaterVisionScale;
+    float                                                 mUnderwaterLightLevel;
+    ::mce::MaterialPtr                                    selectionBlockEntityOverlayMaterial;
+    ::mce::MaterialPtr                                    selectionBlockEntityOverlayColorMaterial;
+    ::mce::MaterialPtr                                    selectionOverlayMaterial;
+    ::mce::MaterialPtr                                    selectionOpaqueMaterial;
+    ::mce::MaterialPtr                                    selectionTwoSidedMaterial;
+    ::mce::MaterialPtr                                    cracksOverlayMaterial;
+    ::mce::MaterialPtr                                    cracksOverlayAlphaTestMaterial;
+    ::mce::MaterialPtr                                    cracksOverlayBlockEntityMaterial;
+    ::mce::MaterialPtr                                    mOutlineSelectionMaterial;
+    ::SoundMapping const&                                 mSounds;
+    ::std::vector<::DeferredSound>                        mDeferredSounds;
+    ::TextureAtlasItem                                    uvBreakBlockItem;
+    ::IClientInstance&                                    mClientInstance;
+    ::WeakEntityRef                                       mLocalUser;
+    ::LevelRenderer&                                      mLevelRenderer;
+    ::Bedrock::NonOwnerPointer<::SoundPlayerInterface>    mSoundPlayer;
+    ::Level&                                              mLevel;
+    ::std::unique_ptr<::AmbientSoundController>           mAmbientSoundController;
+    ::ListenerState                                       mListenerState;
+    ::Vec3                                                mCameraForward;
+    ::Vec3                                                mCameraUp;
+    ::Vec3                                                mLastListenerPos;
+    double                                                mLastListenerUpdateTime;
+    ::std::unordered_map<
+        ::LevelRendererPlayer::BiomeParticleKey,
+        ::Bedrock::slot_map_handle<::std::unique_ptr<::ParticleSystem::ParticleEmitter>, 64, 32>,
+        ::LevelRendererPlayer::BiomeParticleKeyHash,
+        ::std::equal_to<::LevelRendererPlayer::BiomeParticleKey>>
+                                                         mBiomeTintedParticleEffects;
+    ::std::optional<::LevelRendererPlayer::SkyColorLerp> mSkyColorLerp;
+    int                                                  mRainSoundTime;
+    ::Bedrock::PubSub::Subscription                      mOnLevelSoundEvent;
+    ::Bedrock::PubSub::Subscription                      mOnLevelSoundEventWithVolumeAndPitch;
+    ::Bedrock::PubSub::Subscription                      mOnStopLevelSoundEvent;
+    ::Bedrock::PubSub::Subscription                      mOnStopAllLevelSoundsEvent;
+    ::Bedrock::PubSub::Subscription                      mOnStopMusicEvent;
+    ::Bedrock::PubSub::Subscription                      mOnRecordStartedEvent;
+    ::Bedrock::PubSub::Subscription                      mOnRecordStoppedEvent;
+    ::Bedrock::PubSub::Subscription                      mSubtitlesOptionSubscription;
+    bool                                                 mSubtitlesEnabled;
+    ::std::unique_ptr<::LevelAnimateTickHelper>          mLevelAnimateTickHelper;
+    ::Bedrock::PubSub::Publisher<
+        void(
+            ::std::string const&,
+            ::std::optional<::std::string>,
+            ::Vec3 const&,
+            float,
+            ::Vec3 const&,
+            ::Vec3 const&,
+            bool
+        ),
+        ::Bedrock::PubSub::ThreadModel::MultiThreaded,
+        0>
+                                                       mOnSoundPlayed;
+    ::ll::UntypedStorage<8, LL_PLATVAL_SC(2104, 3360)> mScriptGraphicsOverrideManager;
     // NOLINTEND
-
-public:
-    // prevent constructor by default
-    LevelRendererPlayer& operator=(LevelRendererPlayer const&);
-    LevelRendererPlayer(LevelRendererPlayer const&);
-    LevelRendererPlayer();
 
 public:
     // virtual functions
     // NOLINTBEGIN
-    virtual ~LevelRendererPlayer() /*override*/ = default;
+    virtual ~LevelRendererPlayer() /*override*/;
 
     virtual ::LevelRendererCameraType getCameraType() const /*override*/;
 
@@ -233,7 +245,13 @@ public:
 
     virtual void onDimensionChanged(::Player& player) /*override*/;
 
+#if defined(LL_PLAT_C)
+    virtual void recalculateRenderDistance(float renderDistanceScalar) /*override*/;
+#endif
+
+#if defined(LL_PLAT_A)
     virtual void recalculateRenderDistance(float const renderDistanceScalar) /*override*/;
+#endif
 
     virtual void preRenderUpdate(
         ::ScreenContext&                        screenContext,
@@ -257,7 +275,13 @@ public:
 
     virtual bool getForceFog(::Actor const& cameraActor) const /*override*/;
 
+#if defined(LL_PLAT_C)
+    virtual void setupFog(::ScreenContext& screenContext, float skyIntensityOverride) /*override*/;
+#endif
+
+#if defined(LL_PLAT_A)
     virtual void setupFog(::ScreenContext& screenContext, float const skyIntensityOverride) /*override*/;
+#endif
 
     virtual void levelEvent(::SharedTypes::Legacy::LevelEvent type, ::Vec3 const& pos, int data) /*override*/;
 
@@ -317,6 +341,7 @@ public:
 public:
     // member functions
     // NOLINTBEGIN
+#if defined(LL_PLAT_C)
     MCNAPI LevelRendererPlayer(
         ::IClientInstance&                                           clientInstance,
         ::std::shared_ptr<::OptionRegistry>                          options,
@@ -327,6 +352,7 @@ public:
         ::Bedrock::NotNullNonOwnerPtr<::TextureAtlas const> const&   terrainTexture,
         ::SoundMapping const&                                        sounds
     );
+#endif
 
     MCNAPI void _addTerrainEffect(
         ::HashedString const& effectName,
@@ -340,6 +366,7 @@ public:
 
     MCNAPI void _crack(::BlockSource& region, ::Block const& block, ::BlockPos const& inPos, uchar face);
 
+#if defined(LL_PLAT_C)
     MCNAPI void _renderHighlightSelection(
         ::BaseActorRenderContext& renderContext,
         ::BlockSource&            region,
@@ -348,8 +375,21 @@ public:
         bool                      renderSecondPart,
         bool                      fancyGraphics
     ) const;
+#endif
 
-    MCNAPI void _renderOutlineSelection(
+#if defined(LL_PLAT_A)
+    MCNAPI void _renderHighlightSelection(
+        ::BaseActorRenderContext& renderContext,
+        ::BlockSource&            region,
+        ::Block const&            block,
+        ::BlockPos const&         pos,
+        bool                      renderSecondPart,
+        bool const                fancyGraphics
+    ) const;
+#endif
+
+    LL_PLATVAL_SC(MCNAPI, MCAPI)
+    void _renderOutlineSelection(
         ::BaseActorRenderContext& renderContext,
         ::Block const&            block,
         ::BlockSource&            region,
@@ -364,7 +404,11 @@ public:
 
     MCNAPI void bobHurt(::Matrix& mv, float a);
 
-    MCAPI void bobView(::Matrix& mv, float a);
+    LL_PLATVAL_SC(MCNAPI, MCAPI) void bobView(::Matrix& mv, float a);
+
+#if defined(LL_PLAT_A)
+    MCNAPI void clearDestroyProgress();
+#endif
 
     MCNAPI ::CrackRenderObject createCrackRenderObject(
         ::ScreenContext&  screenContext,
@@ -374,17 +418,53 @@ public:
         float             destroyProgress
     ) const;
 
-    MCAPI ::ViewRenderObject createViewRenderObject(::ScreenContext& screenContext, ::SubClientId clientSubId);
+    LL_PLATVAL_SC(MCNAPI, MCAPI)::ViewRenderObject createViewRenderObject(
+        ::ScreenContext& screenContext,
+        ::SubClientId    clientSubId
+    );
 
     MCNAPI void emitGrowthParticles(::Vec3 const& pos);
 
+#if defined(LL_PLAT_A)
+    MCNAPI void ensureItemInHandRenderingParametersInitialized(::mce::Camera& camera);
+#endif
+
     MCNAPI ::DirectionalLightRenderData getActiveDirectionalLight() const;
 
-    MCAPI float getFov(float a, bool enableVariableFOV) const;
+    LL_PLATVAL_SC(MCNAPI, MCAPI) float getFov(float a, bool enableVariableFOV) const;
 
-    MCAPI void playDeferredSound(::std::string const& name, ::Vec3 const& pos, float volume, float pitch);
+#if defined(LL_PLAT_A)
+    MCNAPI float getFovWithoutGameplay() const;
 
-    MCAPI void playSound(
+    MCNAPI ::ListenerState const& getListenerState() const;
+
+    MCNAPI ::Bedrock::PubSub::Connector<void(
+        ::std::string const&,
+        ::std::optional<::std::string>,
+        ::Vec3 const&,
+        float,
+        ::Vec3 const&,
+        ::Vec3 const&,
+        bool
+    )>&
+    getOnSoundPlayedConnector();
+
+    MCNAPI float getProjectionAspectRatio() const;
+
+    MCNAPI ::PlayerRenderingParameters const& getRenderingParameters() const;
+
+    MCNAPI ::ServerGraphicsOverrideManager& getScriptGraphicsOverrideManager();
+
+    MCNAPI float getUnderWaterVisionScale() const;
+
+    MCNAPI void insertFrameParameters();
+#endif
+
+    LL_PLATVAL_SC(MCNAPI, MCAPI)
+    void playDeferredSound(::std::string const& name, ::Vec3 const& pos, float volume, float pitch);
+
+    LL_PLATVAL_SC(MCNAPI, MCAPI)
+    void playSound(
         ::std::string const&                 name,
         ::Vec3 const&                        pos,
         float                                volume,
@@ -393,16 +473,43 @@ public:
         ::std::optional<::ServerSoundHandle> serverSoundHandle
     ) const;
 
+#if defined(LL_PLAT_A)
+    MCNAPI void rebuildClouds();
+#endif
+
     MCNAPI void reinit(::Bedrock::NotNullNonOwnerPtr<::TextureAtlas const> const& terrainTexture);
 
+#if defined(LL_PLAT_A)
+    MCNAPI void removeDestroyBlock(::BlockPos const& tp);
+#endif
+
+#if defined(LL_PLAT_C)
     MCAPI void renderHitSelect(
         ::BaseActorRenderContext& renderContext,
         ::BlockSource&            region,
         ::BlockPos const&         pos,
         bool                      fancyGraphics
     ) const;
+#endif
 
+#if defined(LL_PLAT_A)
+    MCNAPI void renderHitSelect(
+        ::BaseActorRenderContext& renderContext,
+        ::BlockSource&            region,
+        ::BlockPos const&         pos,
+        bool const                fancyGraphics
+    ) const;
+
+    MCNAPI void setItemInHandRenderingParameters(::mce::Camera& camera);
+#endif
+
+#if defined(LL_PLAT_C)
     MCAPI void setupCamera(::mce::Camera& camera, float);
+#endif
+
+#if defined(LL_PLAT_A)
+    MCNAPI void setupCamera(::mce::Camera& camera, float const);
+#endif
 
     MCNAPI void stopMusic();
 
@@ -410,7 +517,9 @@ public:
 
     MCNAPI void stopSounds();
 
+#if defined(LL_PLAT_C)
     MCNAPI void tryReassignSoundEventToVariant(::SharedTypes::Legacy::LevelSoundEvent& eventType, ::Vec3 const& pos);
+#endif
 
     MCNAPI void tryReassignSoundToFallback(
         ::SharedTypes::Legacy::LevelSoundEvent& eventType,
@@ -426,17 +535,10 @@ public:
     // NOLINTEND
 
 public:
-    // static functions
+    // special member functions without symbols
     // NOLINTBEGIN
-    MCNAPI static float getActorShadowOffset(::EntityContext const& entity);
-
-    MCAPI static ::TextureUVCoordinateSet getDestructionParticlesTexture(::IRandom& random, ::Block const& block);
-    // NOLINTEND
-
-public:
-    // constructor thunks
-    // NOLINTBEGIN
-    MCNAPI void* $ctor(
+#if defined(LL_PLAT_A)
+    LevelRendererPlayer(
         ::IClientInstance&                                           clientInstance,
         ::std::shared_ptr<::OptionRegistry>                          options,
         ::Level&                                                     level,
@@ -446,6 +548,53 @@ public:
         ::Bedrock::NotNullNonOwnerPtr<::TextureAtlas const> const&   terrainTexture,
         ::SoundMapping const&                                        sounds
     );
+#endif
+    // NOLINTEND
+
+public:
+    // prevent constructor by default
+    // NOLINTBEGIN
+    LevelRendererPlayer& operator=(LevelRendererPlayer const&);
+    LevelRendererPlayer();
+    LevelRendererPlayer(LevelRendererPlayer const&);
+    // NOLINTEND
+
+public:
+    // static functions
+    // NOLINTBEGIN
+    MCNAPI static float getActorShadowOffset(::EntityContext const& entity);
+
+    LL_PLATVAL_SC(MCNAPI, MCAPI)
+    static ::TextureUVCoordinateSet getDestructionParticlesTexture(::IRandom& random, ::Block const& block);
+
+#if defined(LL_PLAT_A)
+    MCNAPI static float getNightVisionScale(::Mob const& camera, float a);
+#endif
+    // NOLINTEND
+
+public:
+    // constructor thunks
+    // NOLINTBEGIN
+#if defined(LL_PLAT_C)
+    MCNAPI void* $constructor(
+        ::IClientInstance&                                           clientInstance,
+        ::std::shared_ptr<::OptionRegistry>                          options,
+        ::Level&                                                     level,
+        ::LevelRenderer&                                             levelRenderer,
+        ::WeakEntityRef                                              localUser,
+        ::Bedrock::NotNullNonOwnerPtr<::SoundPlayerInterface> const& soundPlayer,
+        ::Bedrock::NotNullNonOwnerPtr<::TextureAtlas const> const&   terrainTexture,
+        ::SoundMapping const&                                        sounds
+    );
+#endif
+    // NOLINTEND
+
+public:
+    // destructor thunk
+    // NOLINTBEGIN
+#if defined(LL_PLAT_A)
+    MCNAPI void $destructor();
+#endif
     // NOLINTEND
 
 public:
@@ -457,20 +606,28 @@ public:
 
     MCNAPI void $tickLevelRendererCamera();
 
-    MCAPI void $tickRain();
+    LL_PLATVAL_SC(MCNAPI, MCAPI) void $tickRain();
 
-    MCAPI void $onWillChangeDimension(::Player& player);
+    LL_PLATVAL_SC(MCNAPI, MCAPI) void $onWillChangeDimension(::Player& player);
 
     MCNAPI void $onDimensionChanged(::Player& player);
 
-    MCNAPI void $recalculateRenderDistance(float const renderDistanceScalar);
+#if defined(LL_PLAT_C)
+    MCNAPI void $recalculateRenderDistance(float renderDistanceScalar);
+#endif
 
-    MCAPI void $preRenderUpdate(
+#if defined(LL_PLAT_A)
+    MCNAPI void $recalculateRenderDistance(float const renderDistanceScalar);
+#endif
+
+    LL_PLATVAL_SC(MCNAPI, MCAPI)
+    void $preRenderUpdate(
         ::ScreenContext&                        screenContext,
         ::LevelRenderPreRenderUpdateParameters& levelRenderPreRenderUpdateParameters
     );
 
-    MCAPI void $renderBlockEntities(::BaseActorRenderContext& renderContext, bool renderAlphaLayer);
+    LL_PLATVAL_SC(MCNAPI, MCFOLD)
+    void $renderBlockEntities(::BaseActorRenderContext& renderContext, bool renderAlphaLayer);
 
     MCNAPI void $updateViewArea(::LevelRenderPreRenderUpdateParameters const& levelRenderPreRenderUpdateParameters);
 
@@ -484,7 +641,13 @@ public:
 
     MCNAPI bool $getForceFog(::Actor const& cameraActor) const;
 
-    MCAPI void $setupFog(::ScreenContext& screenContext, float const skyIntensityOverride);
+#if defined(LL_PLAT_C)
+    MCAPI void $setupFog(::ScreenContext& screenContext, float skyIntensityOverride);
+#endif
+
+#if defined(LL_PLAT_A)
+    MCNAPI void $setupFog(::ScreenContext& screenContext, float const skyIntensityOverride);
+#endif
 
     MCNAPI void $levelEvent(::SharedTypes::Legacy::LevelEvent type, ::Vec3 const& pos, int data);
 
@@ -533,8 +696,34 @@ public:
 
     MCNAPI void $_releaseRespectiveResources();
 
-    MCAPI void $queueRenderEntities(::LevelRenderPreRenderUpdateParameters const& levelRenderPreRenderUpdateParameters);
+    LL_PLATVAL_SC(MCNAPI, MCAPI)
+    void $queueRenderEntities(::LevelRenderPreRenderUpdateParameters const& levelRenderPreRenderUpdateParameters);
 
-    MCAPI void $renderEntityEffects(::BaseActorRenderContext& renderContext);
+    LL_PLATVAL_SC(MCNAPI, MCAPI) void $renderEntityEffects(::BaseActorRenderContext& renderContext);
+    // NOLINTEND
+
+public:
+    // vftables
+    // NOLINTBEGIN
+#if defined(LL_PLAT_A)
+    MCNAPI static void** $vftable();
+
+    MCNAPI static void** $vftableForEnableNonOwnerReferences();
+
+    MCNAPI static void** $vftableForLevelListener();
+
+    MCNAPI static void** $vftableForRegionListener();
+
+    MCNAPI static void** $vftableForPlayerListener();
+#endif
     // NOLINTEND
 };
+
+// virtual function this bases
+// NOLINTBEGIN
+// clang-format off
+#if defined(LL_PLAT_C)
+LL_VIRTUAL_THIS_BASE(::LevelRendererPlayer, $onWillChangeDimension, void(::Player&), ::PlayerListener);
+#endif
+// clang-format on
+// NOLINTEND

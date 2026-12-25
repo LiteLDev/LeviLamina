@@ -5,6 +5,8 @@
 // auto generated inclusion list
 #include "mc/client/gui/oreui/binding/FacetBase_DEPRECATED.h"
 #include "mc/client/gui/oreui/binding/facets/vanilla/data/GameVersionBindings.h"
+#include "mc/client/gui/oreui/interface/IFacet.h"
+#include "mc/deps/core/utility/EnableNonOwnerReferences.h"
 
 namespace OreUI {
 
@@ -12,14 +14,16 @@ class BuildSettingsFacet : public ::OreUI::FacetBase_DEPRECATED<::OreUI::BuildSe
 public:
     // member variables
     // NOLINTBEGIN
-    ::ll::TypedStorage<4, 20, ::OreUI::GameVersionBindings>   mCurrentGameVersion;
-    ::ll::TypedStorage<8, 40, ::std::optional<::std::string>> mDevelopmentVersion;
+    ::OreUI::GameVersionBindings   mCurrentGameVersion;
+    ::std::optional<::std::string> mDevelopmentVersion;
     // NOLINTEND
 
 public:
     // virtual functions
     // NOLINTBEGIN
     virtual bool update() /*override*/;
+
+    virtual ~BuildSettingsFacet() /*override*/ = default;
     // NOLINTEND
 
 public:
@@ -43,13 +47,21 @@ public:
 public:
     // static variables
     // NOLINTBEGIN
-    MCNAPI static ::std::add_lvalue_reference_t<char const[]> NAME();
+    MCNAPI static ::std::add_lvalue_reference_t<char const[22]> NAME();
     // NOLINTEND
 
 public:
     // constructor thunks
     // NOLINTBEGIN
-    MCNAPI void* $ctor();
+    MCNAPI void* $constructor();
+    // NOLINTEND
+
+public:
+    // destructor thunk
+    // NOLINTBEGIN
+#if defined(LL_PLAT_A)
+    MCNAPI void $destructor();
+#endif
     // NOLINTEND
 
 public:

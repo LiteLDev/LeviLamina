@@ -9,9 +9,9 @@ struct AABBRelativeSizeUpdateComponent {
 public:
     // member variables
     // NOLINTBEGIN
-    ::ll::TypedStorage<4, 12, ::std::optional<::Vec2>> mHeadScalar;
-    ::ll::TypedStorage<4, 12, ::std::optional<::Vec2>> mEyeScalar;
-    ::ll::TypedStorage<4, 12, ::std::optional<::Vec2>> mBreathingScalar;
-    ::ll::TypedStorage<4, 12, ::std::optional<::Vec2>> mMouthScalar;
+    ::std::optional<::Vec2> mHeadScalar;
+    ::std::optional<::Vec2> mEyeScalar;
+    ::std::optional<::Vec2> mBreathingScalar;
+    ::std::optional<::Vec2> mMouthScalar;
     // NOLINTEND
 };

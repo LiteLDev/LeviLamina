@@ -19,13 +19,15 @@ class StorageCommandGroup : public ::OreUI::CommandGroupBase<::OreUI::StorageCom
 public:
     // member variables
     // NOLINTBEGIN
-    ::ll::TypedStorage<8, 8, ::std::reference_wrapper<::IOptionRegistry>>                   mOptions;
-    ::ll::TypedStorage<8, 168, ::OreUI::Detail::CallableImpl<void, ::FileStorageDirectory>> mChangeStorage;
+    ::std::reference_wrapper<::IOptionRegistry>                 mOptions;
+    ::OreUI::Detail::CallableImpl<void, ::FileStorageDirectory> mChangeStorage;
     // NOLINTEND
 
 public:
-    // prevent constructor by default
-    StorageCommandGroup();
+    // virtual functions
+    // NOLINTBEGIN
+    virtual ~StorageCommandGroup() /*override*/ = default;
+    // NOLINTEND
 
 public:
     // member functions
@@ -34,9 +36,31 @@ public:
     // NOLINTEND
 
 public:
+    // prevent constructor by default
+    // NOLINTBEGIN
+    StorageCommandGroup();
+    // NOLINTEND
+
+public:
     // constructor thunks
     // NOLINTBEGIN
-    MCNAPI void* $ctor(::OreUI::ClientDependencies const& client);
+    MCNAPI void* $constructor(::OreUI::ClientDependencies const& client);
+    // NOLINTEND
+
+public:
+    // destructor thunk
+    // NOLINTBEGIN
+#if defined(LL_PLAT_A)
+    MCNAPI void $destructor();
+#endif
+    // NOLINTEND
+
+public:
+    // vftables
+    // NOLINTBEGIN
+#if defined(LL_PLAT_A)
+    MCNAPI static void** $vftable();
+#endif
     // NOLINTEND
 };
 

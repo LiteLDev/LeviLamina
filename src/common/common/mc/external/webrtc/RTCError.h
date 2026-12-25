@@ -11,32 +11,52 @@ class RTCError {
 public:
     // member variables
     // NOLINTBEGIN
-    ::ll::UntypedStorage<4, 4>  mUnkc8df31;
-    ::ll::UntypedStorage<8, 32> mUnkda46f8;
-    ::ll::UntypedStorage<4, 4>  mUnk7df56b;
-    ::ll::UntypedStorage<2, 4>  mUnk86fbc8;
+    ::ll::UntypedStorage<4, 4>                     mUnk16f863;
+    ::ll::UntypedStorage<8, LL_PLATVAL_CA(32, 24)> mUnk60c398;
+    ::ll::UntypedStorage<4, 4>                     mUnk762de0;
+    ::ll::UntypedStorage<2, 4>                     mUnk2cc8f8;
     // NOLINTEND
-
-public:
-    // prevent constructor by default
-    RTCError& operator=(RTCError const&);
-    RTCError(RTCError const&);
-    RTCError();
 
 public:
     // member functions
     // NOLINTBEGIN
-    MCNAPI explicit RTCError(::webrtc::RTCErrorType type);
+#if !defined(LL_PLAT_A)
+    MCNAPI explicit RTCError(::webrtc::RTCErrorType);
+#endif
 
     MCNAPI RTCError(::webrtc::RTCErrorType type, ::std::string_view message);
 
+#if !defined(LL_PLAT_A)
+    MCNAPI ~RTCError();
+#endif
+
     MCNAPI char const* message() const;
 
+#if !defined(LL_PLAT_A)
     MCNAPI ::webrtc::RTCError& operator=(::webrtc::RTCError&&);
+#endif
 
     MCNAPI void set_message(::std::string_view message);
+    // NOLINTEND
 
-    MCNAPI ~RTCError();
+public:
+    // special member functions without symbols
+    // NOLINTBEGIN
+    RTCError() = default;
+
+    RTCError(::webrtc::RTCError const&) = default;
+
+    RTCError(::webrtc::RTCError&&) = default;
+
+#if defined(LL_PLAT_A)
+    explicit RTCError(::webrtc::RTCErrorType);
+#endif
+
+    ::webrtc::RTCError& operator=(::webrtc::RTCError const&) = default;
+
+#if defined(LL_PLAT_A)
+    ::webrtc::RTCError& operator=(::webrtc::RTCError&&) = default;
+#endif
     // NOLINTEND
 
 public:
@@ -48,15 +68,19 @@ public:
 public:
     // constructor thunks
     // NOLINTBEGIN
-    MCNAPI void* $ctor(::webrtc::RTCErrorType type);
+#if !defined(LL_PLAT_A)
+    MCNAPI void* $constructor(::webrtc::RTCErrorType);
+#endif
 
-    MCNAPI void* $ctor(::webrtc::RTCErrorType type, ::std::string_view message);
+    MCNAPI void* $constructor(::webrtc::RTCErrorType type, ::std::string_view message);
     // NOLINTEND
 
 public:
     // destructor thunk
     // NOLINTBEGIN
-    MCNAPI void $dtor();
+#if !defined(LL_PLAT_A)
+    MCNAPI void $destructor();
+#endif
     // NOLINTEND
 };
 

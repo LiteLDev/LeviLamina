@@ -9,6 +9,7 @@ namespace BlockDescriptorSerializer { struct BlockDescriptorProxy; }
 // clang-format on
 
 namespace BlockDescriptorSerializer {
+
 // functions
 // NOLINTBEGIN
 MCNAPI ::BlockDescriptor _validateAndCreateFromString(::std::string const& str);

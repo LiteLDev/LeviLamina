@@ -16,6 +16,10 @@ public:
     // NOLINTBEGIN
     virtual ~IResourceDropsStrategy() = default;
 
-    virtual ::ResourceDrops getResourceDrops(::Block const&, ::IRandom&, ::ResourceDropsContext const&) const = 0;
+    virtual ::ResourceDrops getResourceDrops(
+        ::Block const&                block,
+        ::IRandom&                    random,
+        ::ResourceDropsContext const& resourceDropsContext
+    ) const = 0;
     // NOLINTEND
 };

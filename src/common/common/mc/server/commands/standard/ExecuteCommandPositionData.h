@@ -9,6 +9,6 @@ struct ExecuteCommandPositionData {
 public:
     // member variables
     // NOLINTBEGIN
-    ::ll::TypedStorage<4, 12, ::BlockPos> mDetectPosition;
+    ::BlockPos mDetectPosition;
     // NOLINTEND
 };

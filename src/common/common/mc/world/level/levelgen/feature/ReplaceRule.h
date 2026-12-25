@@ -9,23 +9,43 @@ struct ReplaceRule {
 public:
     // member variables
     // NOLINTBEGIN
-    ::ll::TypedStorage<8, 176, ::BlockDescriptor>               mBlock;
-    ::ll::TypedStorage<8, 24, ::std::vector<::BlockDescriptor>> mMayReplace;
+    ::BlockDescriptor                mBlock;
+    ::std::vector<::BlockDescriptor> mMayReplace;
     // NOLINTEND
-
-public:
-    // prevent constructor by default
-    ReplaceRule();
 
 public:
     // member functions
     // NOLINTBEGIN
+#if !defined(LL_PLAT_A)
     MCNAPI ReplaceRule(::BlockDescriptor block, ::std::vector<::BlockDescriptor> mayReplace);
+#endif
+
+    MCNAPI ~ReplaceRule();
+    // NOLINTEND
+
+public:
+    // special member functions without symbols
+    // NOLINTBEGIN
+    ReplaceRule() = default;
+
+    explicit ReplaceRule(::BlockDescriptor);
+
+#if defined(LL_PLAT_A)
+    ReplaceRule(::BlockDescriptor block, ::std::vector<::BlockDescriptor> mayReplace);
+#endif
     // NOLINTEND
 
 public:
     // constructor thunks
     // NOLINTBEGIN
-    MCNAPI void* $ctor(::BlockDescriptor block, ::std::vector<::BlockDescriptor> mayReplace);
+#if !defined(LL_PLAT_A)
+    MCNAPI void* $constructor(::BlockDescriptor block, ::std::vector<::BlockDescriptor> mayReplace);
+#endif
+    // NOLINTEND
+
+public:
+    // destructor thunk
+    // NOLINTBEGIN
+    MCNAPI void $destructor();
     // NOLINTEND
 };

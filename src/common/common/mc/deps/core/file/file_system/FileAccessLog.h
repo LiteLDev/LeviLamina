@@ -4,18 +4,26 @@
 
 namespace Core {
 
-class FileAccessLog {
+class FileAccessLog : public ::ll::IndirectReturn<FileAccessLog> {
 public:
     // member variables
     // NOLINTBEGIN
-    ::ll::UntypedStorage<8, 8> mUnk635fb3;
+    ::ll::UntypedStorage<8, 8> mUnk7a2a0d;
+    // NOLINTEND
+
+public:
+    // special member functions without symbols
+    // NOLINTBEGIN
+    FileAccessLog() = default;
     // NOLINTEND
 
 public:
     // prevent constructor by default
+    // NOLINTBEGIN
+#if !defined(LL_PLAT_A)
     FileAccessLog& operator=(FileAccessLog const&);
-    FileAccessLog(FileAccessLog const&);
-    FileAccessLog();
+#endif
+    // NOLINTEND
 };
 
 } // namespace Core

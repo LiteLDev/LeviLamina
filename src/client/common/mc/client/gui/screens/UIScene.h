@@ -29,6 +29,9 @@ class ScreenContext;
 class ScreenController;
 class ScreenView;
 class TaskGroup;
+#if defined(LL_PLAT_A)
+class UIControl;
+#endif
 class UIControlFactory;
 class UIMeasureStrategy;
 class VisualTree;
@@ -43,15 +46,11 @@ class UIScene : public ::BaseScreen {
 public:
     // member variables
     // NOLINTBEGIN
-    ::ll::TypedStorage<8, 24, ::Bedrock::NotNullNonOwnerPtr<::IClientInstance>> mClientInstance;
-    ::ll::TypedStorage<8, 8, ::std::unique_ptr<::ScreenView>>                   mScreenView;
-    ::ll::TypedStorage<8, 64, ::std::function<void()>>                          mOnInitializedCallback;
-    ::ll::TypedStorage<8, 16, ::std::shared_ptr<::AbstractSceneProxy>>          mProxy;
+    ::Bedrock::NotNullNonOwnerPtr<::IClientInstance> mClientInstance;
+    ::std::unique_ptr<::ScreenView>                  mScreenView;
+    ::std::function<void()>                          mOnInitializedCallback;
+    ::std::shared_ptr<::AbstractSceneProxy>          mProxy;
     // NOLINTEND
-
-public:
-    // prevent constructor by default
-    UIScene();
 
 public:
     // virtual functions
@@ -233,13 +232,31 @@ public:
         ::std::weak_ptr<::ITTSEventManager>                     ttsEventManager
     );
 
+#if defined(LL_PLAT_A)
+    MCNAPI ::ScreenController& getController();
+
+    MCNAPI ::std::shared_ptr<::UIControl> getFocusedControl() const;
+#endif
+
+#if defined(LL_PLAT_C)
     MCNAPI void setInitializedCallback(::std::function<void()> initializedCallback);
+#endif
+
+#if defined(LL_PLAT_A)
+    MCNAPI bool wasDirectionalButtonPressed() const;
+#endif
+    // NOLINTEND
+
+public:
+    // prevent constructor by default
+    // NOLINTBEGIN
+    UIScene();
     // NOLINTEND
 
 public:
     // constructor thunks
     // NOLINTBEGIN
-    MCNAPI void* $ctor(
+    MCNAPI void* $constructor(
         ::Bedrock::NotNullNonOwnerPtr<::IClientInstance> const& client,
         ::KeyboardManager&                                      keyboardManager,
         ::std::shared_ptr<::ScreenController>                   controller,
@@ -255,7 +272,7 @@ public:
 public:
     // destructor thunk
     // NOLINTBEGIN
-    MCNAPI void $dtor();
+    MCNAPI void $destructor();
     // NOLINTEND
 
 public:
@@ -281,9 +298,10 @@ public:
 
     MCNAPI bool $canBeTransitioned() const;
 
-    MCAPI void $onScreenExit(bool isPopping, bool doScreenTransitions, ::std::shared_ptr<::AbstractScene> pushedScene);
+    LL_PLATVAL_SC(MCNAPI, MCAPI)
+    void $onScreenExit(bool isPopping, bool doScreenTransitions, ::std::shared_ptr<::AbstractScene> pushedScene);
 
-    MCAPI void $onScreenEntrance(bool isRevisiting, bool doScreenTransitions);
+    LL_PLATVAL_SC(MCNAPI, MCAPI) void $onScreenEntrance(bool isRevisiting, bool doScreenTransitions);
 
     MCNAPI bool $isEntering() const;
 
@@ -306,13 +324,13 @@ public:
 
     MCNAPI void $onSetKeyboardHeight(float keyboardHeight);
 
-    MCAPI void $onFocusLost();
+    LL_PLATVAL_SC(MCNAPI, MCAPI) void $onFocusLost();
 
     MCNAPI void $onInternetUpdate();
 
-    MCAPI bool $renderGameBehind() const;
+    LL_PLATVAL_SC(MCNAPI, MCAPI) bool $renderGameBehind() const;
 
-    MCAPI bool $closeOnPlayerHurt() const;
+    LL_PLATVAL_SC(MCNAPI, MCAPI) bool $closeOnPlayerHurt() const;
 
     MCNAPI bool $useCustomPocketToast() const;
 
@@ -322,8 +340,8 @@ public:
 
     MCNAPI void $handleButtonRelease(uint buttonId, ::FocusImpact focusImpact);
 
-    MCNAPI bool
-    $handlePointerLocation(::PointerLocationEventData const& pointerLocationData, ::FocusImpact focusImpact);
+    LL_PLATVAL_SC(MCNAPI, MCAPI)
+    bool $handlePointerLocation(::PointerLocationEventData const& pointerLocationData, ::FocusImpact focusImpact);
 
     MCNAPI void $handlePointerPressed(bool pressed);
 
@@ -343,7 +361,7 @@ public:
 
     MCNAPI void $frameUpdate(::MinecraftUIFrameUpdateContext& frameUpdateContext);
 
-    MCAPI void $render(::ScreenContext& screenContext, ::FrameRenderObject const& renderObj);
+    LL_PLATVAL_SC(MCNAPI, MCAPI) void $render(::ScreenContext& screenContext, ::FrameRenderObject const& renderObj);
 
     MCNAPI void $applyInput(float a);
 
@@ -353,7 +371,7 @@ public:
 
     MCNAPI void $handleDirection(::DirectionId directionId, float x, float y, ::FocusImpact focusImpact);
 
-    MCAPI void $handleTextChar(::std::string const& inputUtf8, ::FocusImpact focusImpact);
+    LL_PLATVAL_SC(MCNAPI, MCAPI) void $handleTextChar(::std::string const& inputUtf8, ::FocusImpact focusImpact);
 
     MCNAPI void $handleTouchPadTouch(::TouchPadTouchEventData const& touchEventData, ::FocusImpact focusImpact);
 
@@ -412,5 +430,13 @@ public:
     MCNAPI int $getScreenVersion() const;
 
     MCNAPI void $onDelete(::CachedScenes& cache, ::TaskGroup& taskGroup);
+    // NOLINTEND
+
+public:
+    // vftables
+    // NOLINTBEGIN
+#if defined(LL_PLAT_A)
+    MCNAPI static void** $vftable();
+#endif
     // NOLINTEND
 };

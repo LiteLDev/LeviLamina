@@ -11,41 +11,42 @@ class RecentlyPlayedTarget {
 public:
     // member variables
     // NOLINTBEGIN
-    ::ll::TypedStorage<1, 1, ::World::RecentlyPlayedTargetType> mType;
-    ::ll::TypedStorage<8, 32, ::std::string>                    mCanonicalId;
-    ::ll::TypedStorage<8, 40, ::std::optional<::std::string>>   mLevelId;
-    ::ll::TypedStorage<1, 2, ::std::optional<bool>>             mIsEditorWorld;
-    ::ll::TypedStorage<8, 40, ::std::optional<::std::string>>   mNetherNetId;
-    ::ll::TypedStorage<8, 40, ::std::optional<::std::string>>   mRakNetGuid;
-    ::ll::TypedStorage<8, 40, ::std::optional<::std::string>>   mWebRtcNetworkId;
-    ::ll::TypedStorage<8, 40, ::std::optional<::std::string>>   mHostGuid;
-    ::ll::TypedStorage<8, 40, ::std::optional<::std::string>>   mRealmId;
-    ::ll::TypedStorage<8, 40, ::std::optional<::std::string>>   mExternalServerAddress;
-    ::ll::TypedStorage<8, 40, ::std::optional<::std::string>>   mThirdPartyServerId;
-    ::ll::TypedStorage<8, 40, ::std::optional<::std::string>>   mExperienceId;
-    ::ll::TypedStorage<8, 40, ::std::optional<::std::string>>   mWorldId;
-    ::ll::TypedStorage<8, 40, ::std::optional<::std::string>>   mFriendId;
+    ::World::RecentlyPlayedTargetType mType;
+    ::std::string                     mCanonicalId;
+    ::std::optional<::std::string>    mLevelId;
+    ::std::optional<bool>             mIsEditorWorld;
+    ::std::optional<::std::string>    mNetherNetId;
+    ::std::optional<::std::string>    mRakNetGuid;
+    ::std::optional<::std::string>    mWebRtcNetworkId;
+    ::std::optional<::std::string>    mHostGuid;
+    ::std::optional<::std::string>    mRealmId;
+    ::std::optional<::std::string>    mExternalServerAddress;
+    ::std::optional<::std::string>    mThirdPartyServerId;
+    ::std::optional<::std::string>    mExperienceId;
+    ::std::optional<::std::string>    mWorldId;
+    ::std::optional<::std::string>    mFriendId;
     // NOLINTEND
-
-public:
-    // prevent constructor by default
-    RecentlyPlayedTarget& operator=(RecentlyPlayedTarget const&);
-    RecentlyPlayedTarget();
 
 public:
     // member functions
     // NOLINTBEGIN
+    MCNAPI RecentlyPlayedTarget(::World::RecentlyPlayedTarget const&);
+
     MCNAPI RecentlyPlayedTarget(::World::RecentlyPlayedTarget&&);
 
-    MCNAPI RecentlyPlayedTarget(::World::RecentlyPlayedTarget const&);
+    MCNAPI ~RecentlyPlayedTarget();
 
     MCNAPI bool isSameDestination(::World::RecentlyPlayedTarget const& other) const;
 
     MCNAPI ::World::RecentlyPlayedTarget mergeDestinationIdentity(::World::RecentlyPlayedTarget const& other) const;
 
     MCNAPI ::World::RecentlyPlayedTarget& operator=(::World::RecentlyPlayedTarget&&);
+    // NOLINTEND
 
-    MCNAPI ~RecentlyPlayedTarget();
+public:
+    // prevent constructor by default
+    // NOLINTBEGIN
+    RecentlyPlayedTarget& operator=(RecentlyPlayedTarget const&);
     // NOLINTEND
 
 public:
@@ -57,7 +58,9 @@ public:
         ::std::optional<::std::string> friendId
     );
 
+#if defined(LL_PLAT_C)
     MCNAPI static ::World::RecentlyPlayedTarget externalServer(::std::string address, int port);
+#endif
 
     MCNAPI static ::World::RecentlyPlayedTarget friendWorld(
         ::std::string                  levelId,
@@ -79,15 +82,15 @@ public:
 public:
     // constructor thunks
     // NOLINTBEGIN
-    MCNAPI void* $ctor(::World::RecentlyPlayedTarget&&);
+    MCNAPI void* $constructor(::World::RecentlyPlayedTarget const&);
 
-    MCNAPI void* $ctor(::World::RecentlyPlayedTarget const&);
+    MCNAPI void* $constructor(::World::RecentlyPlayedTarget&&);
     // NOLINTEND
 
 public:
     // destructor thunk
     // NOLINTBEGIN
-    MCNAPI void $dtor();
+    MCNAPI void $destructor();
     // NOLINTEND
 };
 

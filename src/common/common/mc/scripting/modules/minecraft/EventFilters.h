@@ -8,6 +8,7 @@ namespace Scripting { class ModuleBindingBuilder; }
 // clang-format on
 
 namespace ScriptModuleMinecraft::EventFilters {
+
 // functions
 // NOLINTBEGIN
 MCNAPI void bindFilters(::Scripting::ModuleBindingBuilder& moduleBuilder);

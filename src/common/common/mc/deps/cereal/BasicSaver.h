@@ -9,6 +9,10 @@
 
 // auto generated forward declare list
 // clang-format off
+#if defined(LL_PLAT_A)
+namespace cereal { class BasicSerializerContext; }
+#endif
+namespace cereal { struct ReflectionCtx; }
 namespace cereal { struct SchemaWriter; }
 namespace cereal::internal { class BasicSchema; }
 // clang-format on
@@ -19,8 +23,8 @@ class BasicSaver : public ::cereal::BasicContextOwner {
 public:
     // member variables
     // NOLINTBEGIN
-    ::ll::TypedStorage<8, 704, ::cereal::internal::Schema> mSchema;
-    ::ll::TypedStorage<1, 2, ::cereal::SaverConfig>        mConfig;
+    ::cereal::internal::Schema mSchema;
+    ::cereal::SaverConfig      mConfig;
     // NOLINTEND
 
 public:
@@ -32,6 +36,12 @@ public:
 public:
     // member functions
     // NOLINTBEGIN
+#if defined(LL_PLAT_A)
+    MCNAPI BasicSaver(::cereal::ReflectionCtx const& reflectionCtx, ::cereal::SaverConfig const& config);
+
+    MCNAPI ::cereal::BasicSerializerContext& getLog();
+#endif
+
     MCNAPI bool saveImpl(
         ::cereal::SchemaWriter&                writer,
         ::entt::meta_handle                    handle,
@@ -40,9 +50,31 @@ public:
     // NOLINTEND
 
 public:
+    // special member functions without symbols
+    // NOLINTBEGIN
+#if !defined(LL_PLAT_A)
+    BasicSaver(::cereal::ReflectionCtx const& reflectionCtx, ::cereal::SaverConfig const& config);
+#endif
+    // NOLINTEND
+
+public:
+    // prevent constructor by default
+    // NOLINTBEGIN
+    BasicSaver();
+    // NOLINTEND
+
+public:
+    // constructor thunks
+    // NOLINTBEGIN
+#if defined(LL_PLAT_A)
+    MCNAPI void* $constructor(::cereal::ReflectionCtx const& reflectionCtx, ::cereal::SaverConfig const& config);
+#endif
+    // NOLINTEND
+
+public:
     // destructor thunk
     // NOLINTBEGIN
-    MCNAPI void $dtor();
+    MCNAPI void $destructor();
     // NOLINTEND
 
 public:

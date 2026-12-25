@@ -18,8 +18,16 @@ struct PushableByEntityComponentDefinition : public ::SharedTypes::v1_26_20::Pus
 public:
     // member variables
     // NOLINTBEGIN
-    ::ll::TypedStorage<8, 24, ::std::vector<::SharedTypes::v1_26_40::PushableByEntityPreset>> mPresets;
-    ::ll::TypedStorage<1, 1, bool> mUseDefaultWithOverlapCheck;
+    ::std::vector<::SharedTypes::v1_26_40::PushableByEntityPreset> mPresets;
+    bool                                                           mUseDefaultWithOverlapCheck;
+    // NOLINTEND
+
+public:
+    // member functions
+    // NOLINTBEGIN
+#if defined(LL_PLAT_A)
+    MCNAPI ~PushableByEntityComponentDefinition();
+#endif
     // NOLINTEND
 
 public:
@@ -36,7 +44,17 @@ public:
 public:
     // static variables
     // NOLINTBEGIN
-    MCNAPI static ::std::string_view const& NAME();
+#if !defined(LL_PLAT_A)
+    MCAPI static ::std::string_view const& NAME();
+#endif
+    // NOLINTEND
+
+public:
+    // destructor thunk
+    // NOLINTBEGIN
+#if defined(LL_PLAT_A)
+    MCNAPI void $destructor();
+#endif
     // NOLINTEND
 };
 

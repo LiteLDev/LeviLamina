@@ -11,18 +11,14 @@ struct ExplorationMapData {
 public:
     // member variables
     // NOLINTBEGIN
-    ::ll::TypedStorage<4, 4, ::MapType>                        mMapType;
-    ::ll::TypedStorage<1, 1, ::MapDecoration::Type>            mMarkerType;
-    ::ll::TypedStorage<8, 32, ::std::string>                   mFeatureName;
-    ::ll::TypedStorage<8, 48, ::HashedString>                  mStructureType;
-    ::ll::TypedStorage<1, 1, bool>                             mFeatureMustBeInNewChunks;
-    ::ll::TypedStorage<8, 56, ::std::optional<::HashedString>> mBiomeTag;
-    ::ll::TypedStorage<4, 4, int>                              mSearchRadiusCells;
+    ::MapType                       mMapType;
+    ::MapDecoration::Type           mMarkerType;
+    ::std::string                   mFeatureName;
+    ::HashedString                  mStructureType;
+    bool                            mFeatureMustBeInNewChunks;
+    ::std::optional<::HashedString> mBiomeTag;
+    int                             mSearchRadiusCells;
     // NOLINTEND
-
-public:
-    // prevent constructor by default
-    ExplorationMapData();
 
 public:
     // member functions
@@ -41,9 +37,15 @@ public:
     // NOLINTEND
 
 public:
+    // prevent constructor by default
+    // NOLINTBEGIN
+    ExplorationMapData();
+    // NOLINTEND
+
+public:
     // constructor thunks
     // NOLINTBEGIN
-    MCNAPI void* $ctor(
+    MCNAPI void* $constructor(
         ::MapType                              mapType,
         ::MapDecoration::Type                  markerType,
         ::std::string const&                   featureName,
@@ -57,6 +59,6 @@ public:
 public:
     // destructor thunk
     // NOLINTBEGIN
-    MCNAPI void $dtor();
+    MCNAPI void $destructor();
     // NOLINTEND
 };

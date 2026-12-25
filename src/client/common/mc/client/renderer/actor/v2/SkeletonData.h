@@ -6,7 +6,33 @@ struct SkeletonData {
 public:
     // member variables
     // NOLINTBEGIN
-    ::ll::TypedStorage<8, 24, ::std::vector<uint64>> mParentIndices;
-    ::ll::TypedStorage<8, 24, ::std::vector<uint>>   mBoneOrientationIndices;
+    ::std::vector<uint64> mParentIndices;
+    ::std::vector<uint>   mBoneOrientationIndices;
+    // NOLINTEND
+
+public:
+    // member functions
+    // NOLINTBEGIN
+    MCNAPI SkeletonData(::SkeletonData const&);
+
+    MCNAPI ~SkeletonData();
+    // NOLINTEND
+
+public:
+    // prevent constructor by default
+    // NOLINTBEGIN
+    SkeletonData& operator=(SkeletonData const&);
+    // NOLINTEND
+
+public:
+    // constructor thunks
+    // NOLINTBEGIN
+    MCNAPI void* $constructor(::SkeletonData const&);
+    // NOLINTEND
+
+public:
+    // destructor thunk
+    // NOLINTBEGIN
+    MCNAPI void $destructor();
     // NOLINTEND
 };

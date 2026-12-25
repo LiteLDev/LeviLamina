@@ -18,40 +18,65 @@ namespace br::worldgen {
 class StructureRegistry {
 public:
     // StructureRegistry inner types define
+#if !defined(LL_PLAT_A)
     using Map = ::entt::dense_map<::std::string, ::std::shared_ptr<::br::worldgen::JigsawStructure>>;
+#endif
 
 public:
     // member variables
     // NOLINTBEGIN
-    ::ll::TypedStorage<8, 72, ::entt::dense_map<::std::string, ::std::shared_ptr<::br::worldgen::JigsawStructure>>>
-                                                                         mStructures;
-    ::ll::TypedStorage<8, 24, ::std::vector<::std::unique_ptr<char[0]>>> mOnStructurePlacedNames;
-    ::ll::TypedStorage<
-        8,
-        24,
-        ::std::vector<::std::function<void(::Dimension&, ::br::worldgen::StructureInstance const&)>>>
-        mOnStructurePlaced;
-    ::ll::TypedStorage<
-        8,
-        48,
-        ::brstd::flat_map<
-            ::std::string_view,
-            ::br::worldgen::OnStructurePlacedToken,
-            ::std::less<::std::string_view>,
-            ::std::vector<::std::string_view>,
-            ::std::vector<::br::worldgen::OnStructurePlacedToken>>>
+    ::entt::dense_map<::std::string, ::std::shared_ptr<::br::worldgen::JigsawStructure>> mStructures;
+    ::std::vector<::std::unique_ptr<char[]>>                                             mOnStructurePlacedNames;
+    ::std::vector<::std::function<void(::Dimension&, ::br::worldgen::StructureInstance const&)>> mOnStructurePlaced;
+    ::brstd::flat_map<
+        ::std::string_view,
+        ::br::worldgen::OnStructurePlacedToken,
+        ::std::less<::std::string_view>,
+        ::std::vector<::std::string_view>,
+        ::std::vector<::br::worldgen::OnStructurePlacedToken>>
         mOnStructurePlacedMap;
     // NOLINTEND
 
 public:
     // member functions
     // NOLINTBEGIN
-    MCAPI ::std::shared_ptr<::br::worldgen::JigsawStructure const> get(::std::string_view key) const;
+    MCNAPI ~StructureRegistry();
 
-    MCNAPI ::br::worldgen::OnStructurePlacedToken
-    record(::std::string_view name, ::std::function<void(::Dimension&, ::br::worldgen::StructureInstance const&)>&& cb);
+#if defined(LL_PLAT_A)
+    MCNAPI ::entt::internal::dense_map_iterator<
+        ::entt::internal::dense_map_node<::std::string, ::std::shared_ptr<::br::worldgen::JigsawStructure>> const*>
+    begin() const;
 
-    MCNAPI ::br::worldgen::OnStructurePlacedToken reserveOnPlaced(::std::string_view name);
+    MCNAPI ::entt::internal::dense_map_iterator<
+        ::entt::internal::dense_map_node<::std::string, ::std::shared_ptr<::br::worldgen::JigsawStructure>> const*>
+    end() const;
+#endif
+
+    LL_PLATVAL_CA(MCAPI, MCNAPI)::std::shared_ptr<::br::worldgen::JigsawStructure const> get(
+        ::std::string_view key
+    ) const;
+
+#if defined(LL_PLAT_A)
+    MCNAPI void
+    notifyOnStructurePlaced(::Dimension& dimension, ::br::worldgen::StructureInstance const& instance) const;
+#endif
+
+    LL_PLATVAL_CA(MCAPI, MCNAPI)::br::worldgen::OnStructurePlacedToken record(
+        ::std::string_view                                                              name,
+        ::std::function<void(::Dimension&, ::br::worldgen::StructureInstance const&)>&& cb
+    );
+
+    LL_PLATVAL_CA(MCAPI, MCNAPI)::br::worldgen::OnStructurePlacedToken reserveOnPlaced(::std::string_view name);
+
+#if defined(LL_PLAT_A)
+    MCNAPI uint64 size() const;
+#endif
+    // NOLINTEND
+
+public:
+    // destructor thunk
+    // NOLINTBEGIN
+    MCNAPI void $destructor();
     // NOLINTEND
 };
 

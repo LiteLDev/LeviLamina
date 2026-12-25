@@ -11,27 +11,40 @@ struct DamageSensorTrigger {
 public:
     // member variables
     // NOLINTBEGIN
-    ::ll::TypedStorage<8, 32, ::std::string>                          mOnDamageSound;
-    ::ll::TypedStorage<8, 104, ::ActorDefinitionTrigger>              mOnDamage;
-    ::ll::TypedStorage<4, 4, ::SharedTypes::Legacy::ActorDamageCause> mCause;
-    ::ll::TypedStorage<4, 4, float>                                   mDamageMultipler;
-    ::ll::TypedStorage<4, 4, float>                                   mDamageModifier;
-    ::ll::TypedStorage<1, 1, ::SharedTypes::Legacy::DealsDamage>      mDealsDamage;
+    ::std::string                           mOnDamageSound;
+    ::ActorDefinitionTrigger                mOnDamage;
+    ::SharedTypes::Legacy::ActorDamageCause mCause;
+    float                                   mDamageMultipler;
+    float                                   mDamageModifier;
+    ::SharedTypes::Legacy::DealsDamage      mDealsDamage;
     // NOLINTEND
 
 public:
     // member functions
     // NOLINTBEGIN
+    MCNAPI ~DamageSensorTrigger();
+
+#if !defined(LL_PLAT_A)
+    MCNAPI ::DamageSensorTrigger& operator=(::DamageSensorTrigger const&);
+#endif
+
     MCNAPI void setCause(::std::string const& causeName);
 
     MCNAPI void setDealsDamage(::std::string const& value);
+    // NOLINTEND
 
-    MCNAPI ~DamageSensorTrigger();
+public:
+    // prevent constructor by default
+    // NOLINTBEGIN
+#if !defined(LL_PLAT_A)
+    DamageSensorTrigger();
+    DamageSensorTrigger(DamageSensorTrigger const&);
+#endif
     // NOLINTEND
 
 public:
     // destructor thunk
     // NOLINTBEGIN
-    MCNAPI void $dtor();
+    MCNAPI void $destructor();
     // NOLINTEND
 };

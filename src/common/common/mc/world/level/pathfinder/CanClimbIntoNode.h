@@ -2,7 +2,7 @@
 
 #include "mc/_HeaderOutputPredefine.h"
 
-enum class CanClimbIntoNode : uchar {
-    Climbable    = 1,
-    Nonclimbable = 0,
+enum class CanClimbIntoNode : bool {
+    CLIMBABLE    = 1,
+    NONCLIMBABLE = 0,
 };

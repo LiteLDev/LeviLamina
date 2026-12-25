@@ -18,15 +18,17 @@ struct MusicClientBiomeJsonComponent : public ::SharedTypes::v1_21_40::IClientBi
 public:
     // member variables
     // NOLINTBEGIN
-    ::ll::TypedStorage<4, 8, ::std::optional<float>>                         mVolumeMultiplier;
-    ::ll::TypedStorage<8, 40, ::std::optional<::SharedTypes::Reference<18>>> mMusicDefinition;
-    ::ll::TypedStorage<1, 1, bool>                                           mUnderwaterMusic;
+    ::std::optional<float>                                                  mVolumeMultiplier;
+    ::std::optional<::SharedTypes::Reference<(::SharedTypes::AssetType)18>> mMusicDefinition;
+    bool                                                                    mUnderwaterMusic;
     // NOLINTEND
 
 public:
     // virtual functions
     // NOLINTBEGIN
     virtual ::ClientBiomeComponentVersion getType() const /*override*/;
+
+    virtual ~MusicClientBiomeJsonComponent() /*override*/ = default;
     // NOLINTEND
 
 public:
@@ -42,11 +44,17 @@ public:
     // NOLINTEND
 
 public:
+    // destructor thunk
+    // NOLINTBEGIN
+#if !defined(LL_PLAT_S)
+    MCNAPI void $destructor();
+#endif
+    // NOLINTEND
+
+public:
     // virtual function thunks
     // NOLINTBEGIN
     MCNAPI ::ClientBiomeComponentVersion $getType() const;
-
-
     // NOLINTEND
 
 public:

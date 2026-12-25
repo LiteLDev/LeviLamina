@@ -21,12 +21,8 @@ class Allay : public ::Mob {
 public:
     // member variables
     // NOLINTBEGIN
-    ::ll::TypedStorage<8, 8, ::Tick> mDuplicationCooldownCompleteTick;
+    ::Tick mDuplicationCooldownCompleteTick;
     // NOLINTEND
-
-public:
-    // prevent constructor by default
-    Allay();
 
 public:
     // virtual functions
@@ -38,6 +34,8 @@ public:
     virtual void addAdditionalSaveData(::CompoundTag& tag) const /*override*/;
 
     virtual void reloadHardcoded(::ActorInitializationMethod method, ::VariantParameterList const& params) /*override*/;
+
+    virtual ~Allay() /*override*/ = default;
     // NOLINTEND
 
 public:
@@ -48,12 +46,24 @@ public:
         ::ActorDefinitionIdentifier const& definitionName,
         ::EntityContext&                   entityId
     );
+
+#if defined(LL_PLAT_A)
+    MCNAPI bool hasDuplicationCooldown();
+
+    MCNAPI void setNewDuplicationCooldown();
+#endif
+    // NOLINTEND
+
+public:
+    // prevent constructor by default
+    // NOLINTBEGIN
+    Allay();
     // NOLINTEND
 
 public:
     // constructor thunks
     // NOLINTBEGIN
-    MCNAPI void* $ctor(
+    MCNAPI void* $constructor(
         ::ActorDefinitionGroup*            definitions,
         ::ActorDefinitionIdentifier const& definitionName,
         ::EntityContext&                   entityId
@@ -70,8 +80,6 @@ public:
     MCNAPI void $addAdditionalSaveData(::CompoundTag& tag) const;
 
     MCNAPI void $reloadHardcoded(::ActorInitializationMethod method, ::VariantParameterList const& params);
-
-
     // NOLINTEND
 
 public:

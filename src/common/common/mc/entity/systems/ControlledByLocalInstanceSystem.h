@@ -2,6 +2,13 @@
 
 #include "mc/_HeaderOutputPredefine.h"
 
+// auto generated forward declare list
+// clang-format off
+#if defined(LL_PLAT_A)
+struct TickingSystemWithInfo;
+#endif
+// clang-format on
+
 struct ControlledByLocalInstanceSystem {
 public:
     // ControlledByLocalInstanceSystem inner types declare
@@ -21,8 +28,19 @@ public:
     public:
         // member variables
         // NOLINTBEGIN
-        ::ll::TypedStorage<1, 1, bool>                                               mIsClientSide;
-        ::ll::TypedStorage<4, 4, ::ControlledByLocalInstanceSystem::Config::ApplyTo> mApplyTo;
+        bool                                               mIsClientSide;
+        ::ControlledByLocalInstanceSystem::Config::ApplyTo mApplyTo;
         // NOLINTEND
     };
+
+public:
+    // static functions
+    // NOLINTBEGIN
+#if defined(LL_PLAT_A)
+    MCNAPI static ::TickingSystemWithInfo
+    createCalculateControlledByLocalInstanceSystem(::ControlledByLocalInstanceSystem::Config const& config);
+
+    MCNAPI static ::TickingSystemWithInfo createWasControlledByLocalInstanceSystem();
+#endif
+    // NOLINTEND
 };

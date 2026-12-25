@@ -38,30 +38,6 @@ public:
     // clang-format on
 
     // ExternalContentManager inner types define
-    struct ImportRequestData {
-    public:
-        // member variables
-        // NOLINTBEGIN
-        ::ll::TypedStorage<8, 16, ::std::shared_ptr<::ImportContext>>      mContext;
-        ::ll::TypedStorage<8, 32, ::Core::PathBuffer<::std::string> const> mMcContentPath;
-        ::ll::TypedStorage<1, 1, bool>                                     mFromTemp;
-        ::ll::TypedStorage<4, 4, ::LoadImportedLevelData>                  mLoadLevelData;
-        ::ll::TypedStorage<1, 1, bool>                                     mTitleLocked;
-        ::ll::TypedStorage<8, 32, ::std::string>                           mLevelId;
-        // NOLINTEND
-    };
-
-    struct LoadingContentData {
-    public:
-        // member variables
-        // NOLINTBEGIN
-        ::ll::TypedStorage<1, 1, ::PackType>          packType;
-        ::ll::TypedStorage<8, 56, ::ResourceLocation> packLocation;
-        // NOLINTEND
-    };
-
-    struct LoadingContentDataHasher {};
-
     using Importer = ::std::function<void(
         ::std::shared_ptr<::ImportContext>,
         ::Core::PathBuffer<::std::string> const&,
@@ -71,52 +47,122 @@ public:
         bool
     )>;
 
+    struct ImportRequestData {
+    public:
+        // member variables
+        // NOLINTBEGIN
+        ::std::shared_ptr<::ImportContext>      mContext;
+        ::Core::PathBuffer<::std::string> const mMcContentPath;
+        bool                                    mFromTemp;
+        ::LoadImportedLevelData                 mLoadLevelData;
+        bool                                    mTitleLocked;
+        ::std::string                           mLevelId;
+        // NOLINTEND
+
+    public:
+        // member functions
+        // NOLINTBEGIN
+        MCNAPI ~ImportRequestData();
+        // NOLINTEND
+
+    public:
+        // special member functions without symbols
+        // NOLINTBEGIN
+#if defined(LL_PLAT_C)
+        ImportRequestData(
+            ::std::shared_ptr<::ImportContext>,
+            ::Core::Path,
+            bool,
+            ::LoadImportedLevelData,
+            bool,
+            ::std::string const&
+        );
+#endif
+
+#if defined(LL_PLAT_A)
+        ImportRequestData(
+            ::std::shared_ptr<::ImportContext>,
+            ::Core::Path const,
+            bool,
+            ::LoadImportedLevelData,
+            bool,
+            ::std::string const&
+        );
+#endif
+        // NOLINTEND
+
+    public:
+        // prevent constructor by default
+        // NOLINTBEGIN
+        ImportRequestData();
+        // NOLINTEND
+
+    public:
+        // destructor thunk
+        // NOLINTBEGIN
+        MCNAPI void $destructor();
+        // NOLINTEND
+    };
+
+    struct LoadingContentData {
+    public:
+        // member variables
+        // NOLINTBEGIN
+        ::PackType         packType;
+        ::ResourceLocation packLocation;
+        // NOLINTEND
+
+    public:
+        // member functions
+        // NOLINTBEGIN
+#if defined(LL_PLAT_C)
+        MCNAPI ~LoadingContentData();
+#endif
+        // NOLINTEND
+
+    public:
+        // destructor thunk
+        // NOLINTBEGIN
+#if defined(LL_PLAT_C)
+        MCNAPI void $destructor();
+#endif
+        // NOLINTEND
+    };
+
+    struct LoadingContentDataHasher {};
+
 public:
     // member variables
     // NOLINTBEGIN
-    ::ll::TypedStorage<8, 24, ::Bedrock::NotNullNonOwnerPtr<::LevelLoader>>               mLevelLoader;
-    ::ll::TypedStorage<1, 1, bool>                                                        mIsEditorModeEnabled;
-    ::ll::TypedStorage<8, 8, ::IResourcePackRepository&>                                  mPackRepository;
-    ::ll::TypedStorage<8, 8, ::ResourcePackManager&>                                      mPackManager;
-    ::ll::TypedStorage<8, 24, ::Bedrock::NotNullNonOwnerPtr<::WorldTemplateManager>>      mTemplateManager;
-    ::ll::TypedStorage<8, 8, ::PackManifestFactory&>                                      mManifestFactory;
-    ::ll::TypedStorage<8, 24, ::Bedrock::NotNullNonOwnerPtr<::IContentKeyProvider const>> mKeyProvider;
-    ::ll::TypedStorage<8, 16, ::std::shared_ptr<::SkinRepository>>                        mSkinRepository;
-    ::ll::TypedStorage<8, 8, ::PersonaRepository&>                                        mPersonaRepository;
-    ::ll::TypedStorage<8, 8, ::PackSourceFactory&>                                        mPackSourceFactory;
-    ::ll::TypedStorage<8, 24, ::Bedrock::NotNullNonOwnerPtr<::ResourceLoadManager>>       mResourceLoadManager;
-    ::ll::TypedStorage<1, 1, bool>                                                        mContentInTransit;
-    ::ll::TypedStorage<
-        8,
-        40,
-        ::std::queue<
-            ::ExternalContentManager::ImportRequestData,
-            ::std::deque<::ExternalContentManager::ImportRequestData>>>
-                                                                 mQueuedContent;
-    ::ll::TypedStorage<8, 32, ::Core::PathBuffer<::std::string>> mTempImportFolder;
-    ::ll::TypedStorage<
-        8,
-        64,
-        ::std::unordered_set<
-            ::ExternalContentManager::LoadingContentData,
-            ::ExternalContentManager::LoadingContentDataHasher,
-            ::std::equal_to<::ExternalContentManager::LoadingContentData>>>
-                                                                               mLoadingContent;
-    ::ll::TypedStorage<8, 8, ::std::unique_ptr<::TaskGroup>>                   mIOTaskGroup;
-    ::ll::TypedStorage<8, 8, ::std::unique_ptr<::ExternalContentManagerProxy>> mProxy;
-    ::ll::TypedStorage<8, 16, ::std::shared_ptr<void>>                         mExistence;
+    ::Bedrock::NotNullNonOwnerPtr<::LevelLoader>               mLevelLoader;
+    bool                                                       mIsEditorModeEnabled;
+    ::IResourcePackRepository&                                 mPackRepository;
+    ::ResourcePackManager&                                     mPackManager;
+    ::Bedrock::NotNullNonOwnerPtr<::WorldTemplateManager>      mTemplateManager;
+    ::PackManifestFactory&                                     mManifestFactory;
+    ::Bedrock::NotNullNonOwnerPtr<::IContentKeyProvider const> mKeyProvider;
+    ::std::shared_ptr<::SkinRepository>                        mSkinRepository;
+    ::PersonaRepository&                                       mPersonaRepository;
+    ::PackSourceFactory&                                       mPackSourceFactory;
+    ::Bedrock::NotNullNonOwnerPtr<::ResourceLoadManager>       mResourceLoadManager;
+    bool                                                       mContentInTransit;
+    ::std::queue<::ExternalContentManager::ImportRequestData, ::std::deque<::ExternalContentManager::ImportRequestData>>
+                                      mQueuedContent;
+    ::Core::PathBuffer<::std::string> mTempImportFolder;
+    ::std::unordered_set<
+        ::ExternalContentManager::LoadingContentData,
+        ::ExternalContentManager::LoadingContentDataHasher,
+        ::std::equal_to<::ExternalContentManager::LoadingContentData>>
+                                                     mLoadingContent;
+    ::std::unique_ptr<::TaskGroup>                   mIOTaskGroup;
+    ::std::unique_ptr<::ExternalContentManagerProxy> mProxy;
+    ::std::shared_ptr<void>                          mExistence;
     // NOLINTEND
-
-public:
-    // prevent constructor by default
-    ExternalContentManager& operator=(ExternalContentManager const&);
-    ExternalContentManager(ExternalContentManager const&);
-    ExternalContentManager();
 
 public:
     // virtual functions
     // NOLINTBEGIN
-    virtual ~ExternalContentManager() /*override*/ = default;
+    virtual ~ExternalContentManager() /*override*/;
 
     virtual void importContent(
         ::std::shared_ptr<::ImportContext>       context,
@@ -155,12 +201,33 @@ public:
     );
 
     MCNAPI void _packImportCompleted();
+
+#if defined(LL_PLAT_A)
+    MCNAPI ::std::function<void(
+        ::std::shared_ptr<::ImportContext>,
+        ::Core::PathBuffer<::std::string> const&,
+        bool,
+        ::LoadImportedLevelData,
+        bool,
+        bool
+    )> createWeakImporter();
+
+    MCNAPI ::std::vector<::ResourceLocation> getLoadingPacks(::PackType type) const;
+#endif
+    // NOLINTEND
+
+public:
+    // prevent constructor by default
+    // NOLINTBEGIN
+    ExternalContentManager& operator=(ExternalContentManager const&);
+    ExternalContentManager();
+    ExternalContentManager(ExternalContentManager const&);
     // NOLINTEND
 
 public:
     // constructor thunks
     // NOLINTBEGIN
-    MCNAPI void* $ctor(
+    MCNAPI void* $constructor(
         ::Bedrock::NotNullNonOwnerPtr<::LevelLoader> const&               levelLoader,
         ::IResourcePackRepository&                                        packRepository,
         ::ResourcePackManager&                                            packManager,
@@ -176,6 +243,14 @@ public:
     // NOLINTEND
 
 public:
+    // destructor thunk
+    // NOLINTBEGIN
+#if defined(LL_PLAT_A)
+    MCNAPI void $destructor();
+#endif
+    // NOLINTEND
+
+public:
     // virtual function thunks
     // NOLINTBEGIN
     MCNAPI void $importContent(
@@ -187,5 +262,13 @@ public:
         bool                                     isTitleLocked,
         ::std::string const&                     levelId
     );
+    // NOLINTEND
+
+public:
+    // vftables
+    // NOLINTBEGIN
+#if defined(LL_PLAT_A)
+    MCNAPI static void** $vftable();
+#endif
     // NOLINTEND
 };

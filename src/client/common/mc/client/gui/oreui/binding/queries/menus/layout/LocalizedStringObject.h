@@ -17,12 +17,14 @@ class LocalizedStringObject : public ::OreUI::PropertyObject<::OreUI::LocalizedS
 public:
     // member variables
     // NOLINTBEGIN
-    ::ll::TypedStorage<8, 200, ::OreUI::Property<::std::string, ::std::string>> mValue;
+    ::OreUI::Property<::std::string, ::std::string> mValue;
     // NOLINTEND
 
 public:
-    // prevent constructor by default
-    LocalizedStringObject();
+    // virtual functions
+    // NOLINTBEGIN
+    virtual ~LocalizedStringObject() /*override*/ = default;
+    // NOLINTEND
 
 public:
     // member functions
@@ -32,9 +34,31 @@ public:
     // NOLINTEND
 
 public:
+    // prevent constructor by default
+    // NOLINTBEGIN
+    LocalizedStringObject();
+    // NOLINTEND
+
+public:
     // constructor thunks
     // NOLINTBEGIN
-    MCNAPI void* $ctor(::std::string const& name, ::OreUI::Detail::IPropertyObject* parent, ::std::string value);
+    MCNAPI void* $constructor(::std::string const& name, ::OreUI::Detail::IPropertyObject* parent, ::std::string value);
+    // NOLINTEND
+
+public:
+    // destructor thunk
+    // NOLINTBEGIN
+#if defined(LL_PLAT_A)
+    MCNAPI void $destructor();
+#endif
+    // NOLINTEND
+
+public:
+    // vftables
+    // NOLINTBEGIN
+#if defined(LL_PLAT_A)
+    MCNAPI static void** $vftable();
+#endif
     // NOLINTEND
 };
 

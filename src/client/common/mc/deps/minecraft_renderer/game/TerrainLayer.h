@@ -5,7 +5,7 @@
 struct TerrainLayer {
 public:
     // TerrainLayer inner types define
-    enum class Transparency : uchar {
+    enum class Transparency : bool {
         None   = 0,
         Sorted = 1,
     };
@@ -13,8 +13,8 @@ public:
 public:
     // member variables
     // NOLINTBEGIN
-    ::ll::TypedStorage<8, 8, uint64 const>                       id;
-    ::ll::TypedStorage<8, 16, ::std::string_view const>          name;
-    ::ll::TypedStorage<1, 1, ::TerrainLayer::Transparency const> transparency;
+    uint64 const                       id;
+    ::std::string_view const           name;
+    ::TerrainLayer::Transparency const transparency;
     // NOLINTEND
 };

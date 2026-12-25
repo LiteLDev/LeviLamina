@@ -24,21 +24,17 @@ class FeaturedWorldTemplateManager : public ::Bedrock::EnableNonOwnerReferences 
 public:
     // member variables
     // NOLINTBEGIN
-    ::ll::TypedStorage<1, 1, bool>                                                      mIsDirty;
-    ::ll::TypedStorage<8, 24, ::Bedrock::NotNullNonOwnerPtr<::IStoreCatalogRepository>> mStoreCatalogRepository;
-    ::ll::TypedStorage<8, 16, ::std::shared_ptr<::IMarketplaceContentOffersProvider>>   mSuggestedContentOffersProvider;
-    ::ll::TypedStorage<8, 16, ::Bedrock::PubSub::Subscription>                      mOfferPurchaseSuccessSubscription;
-    ::ll::TypedStorage<8, 24, ::std::vector<::World::MarketplaceWorldTemplateData>> mFeaturedWorldTemplateList;
+    bool                                                     mIsDirty;
+    ::Bedrock::NotNullNonOwnerPtr<::IStoreCatalogRepository> mStoreCatalogRepository;
+    ::std::shared_ptr<::IMarketplaceContentOffersProvider>   mSuggestedContentOffersProvider;
+    ::Bedrock::PubSub::Subscription                          mOfferPurchaseSuccessSubscription;
+    ::std::vector<::World::MarketplaceWorldTemplateData>     mFeaturedWorldTemplateList;
     // NOLINTEND
-
-public:
-    // prevent constructor by default
-    FeaturedWorldTemplateManager();
 
 public:
     // virtual functions
     // NOLINTBEGIN
-    virtual ~FeaturedWorldTemplateManager() /*override*/ = default;
+    virtual ~FeaturedWorldTemplateManager() /*override*/;
     // NOLINTEND
 
 public:
@@ -57,15 +53,55 @@ public:
 
     MCNAPI void _onOfferPurchased(::std::string const& productId);
 
+#if defined(LL_PLAT_C)
     MCNAPI void _prepareOffers();
+#endif
+
+#if defined(LL_PLAT_A)
+    MCNAPI bool areSuggestedOffersLoaded() const;
+
+    MCNAPI ::std::vector<::World::MarketplaceWorldTemplateData> const& getFeaturedWorldTemplateList() const;
+
+    MCNAPI ::std::string getSeeMorePageId() const;
+
+    MCNAPI ::std::optional<::std::string> getSuggestedOffersTitle() const;
+
+    MCNAPI bool isDirty() const;
+
+    MCNAPI void refreshOffers();
+#endif
 
     MCNAPI void update(double);
     // NOLINTEND
 
 public:
+    // special member functions without symbols
+    // NOLINTBEGIN
+    FeaturedWorldTemplateManager(
+        ::std::shared_ptr<::IMarketplaceContentOffersProvider>,
+        ::Bedrock::NotNullNonOwnerPtr<::IStoreCatalogRepository>,
+        ::Bedrock::NotNullNonOwnerPtr<::IEntitlementManager>
+    );
+    // NOLINTEND
+
+public:
+    // prevent constructor by default
+    // NOLINTBEGIN
+    FeaturedWorldTemplateManager();
+    // NOLINTEND
+
+public:
+    // static variables
+    // NOLINTBEGIN
+#if defined(LL_PLAT_A)
+    MCNAPI static ::std::add_lvalue_reference_t<char const[11]> UPSELL_QUERY_NAME();
+#endif
+    // NOLINTEND
+
+public:
     // constructor thunks
     // NOLINTBEGIN
-    MCNAPI void* $ctor(
+    MCNAPI void* $constructor(
         ::Bedrock::NotNullNonOwnerPtr<::IStoreCatalogRepository> storeCatalogRepository,
         ::Bedrock::NotNullNonOwnerPtr<::DateManager>             dateManager,
         ::Bedrock::NotNullNonOwnerPtr<::IEntitlementManager>     entitlementManager,
@@ -73,6 +109,22 @@ public:
         ::ServicesManager&                                       servicesManager,
         ::MarketplaceServicesManager&                            marketplaceServicesManager
     );
+    // NOLINTEND
+
+public:
+    // destructor thunk
+    // NOLINTBEGIN
+#if defined(LL_PLAT_A)
+    MCNAPI void $destructor();
+#endif
+    // NOLINTEND
+
+public:
+    // vftables
+    // NOLINTBEGIN
+#if defined(LL_PLAT_A)
+    MCNAPI static void** $vftable();
+#endif
     // NOLINTEND
 };
 

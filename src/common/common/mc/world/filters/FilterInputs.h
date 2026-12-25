@@ -6,17 +6,11 @@ struct FilterInputs {
 public:
     // member variables
     // NOLINTBEGIN
-    ::ll::UntypedStorage<2, 2>  mUnke637f5;
-    ::ll::UntypedStorage<8, 48> mUnk260a64;
-    ::ll::UntypedStorage<2, 2>  mUnkf5bc24;
-    ::ll::UntypedStorage<8, 48> mUnk6920e4;
+    ::ll::UntypedStorage<2, 2>                     mUnkd8a64a;
+    ::ll::UntypedStorage<8, LL_PLATVAL_CA(48, 40)> mUnk816a20;
+    ::ll::UntypedStorage<2, 2>                     mUnk7f848f;
+    ::ll::UntypedStorage<8, LL_PLATVAL_CA(48, 40)> mUnk27f51d;
     // NOLINTEND
-
-public:
-    // prevent constructor by default
-    FilterInputs& operator=(FilterInputs const&);
-    FilterInputs(FilterInputs const&);
-    FilterInputs();
 
 public:
     // member functions
@@ -25,8 +19,16 @@ public:
     // NOLINTEND
 
 public:
+    // prevent constructor by default
+    // NOLINTBEGIN
+    FilterInputs& operator=(FilterInputs const&);
+    FilterInputs();
+    FilterInputs(FilterInputs const&);
+    // NOLINTEND
+
+public:
     // destructor thunk
     // NOLINTBEGIN
-    MCNAPI void $dtor();
+    MCNAPI void $destructor();
     // NOLINTEND
 };

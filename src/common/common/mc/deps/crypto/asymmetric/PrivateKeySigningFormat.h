@@ -6,7 +6,7 @@ namespace Crypto::Asymmetric {
 
 enum class PrivateKeySigningFormat : int {
     AutoDetect = 0,
-    Pem        = 1,
+    PEM        = 1,
 };
 
 }

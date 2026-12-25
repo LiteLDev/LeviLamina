@@ -16,14 +16,17 @@ class ScriptActionFormResponse : public ::ScriptModuleMinecraftServerUI::BaseScr
 public:
     // member variables
     // NOLINTBEGIN
-    ::ll::UntypedStorage<4, 8> mUnk582e77;
+    ::ll::UntypedStorage<4, 8> mUnkb289d5;
     // NOLINTEND
 
 public:
     // prevent constructor by default
+    // NOLINTBEGIN
+#if !defined(LL_PLAT_A)
     ScriptActionFormResponse& operator=(ScriptActionFormResponse const&);
-    ScriptActionFormResponse(ScriptActionFormResponse const&);
     ScriptActionFormResponse();
+#endif
+    // NOLINTEND
 
 public:
     // static functions

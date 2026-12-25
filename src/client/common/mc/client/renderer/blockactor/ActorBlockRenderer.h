@@ -17,15 +17,19 @@ class ActorBlockRenderer {
 public:
     // member variables
     // NOLINTBEGIN
-    ::ll::TypedStorage<8, 8, ::std::unique_ptr<::ChestBlockActor>>      mChest;
-    ::ll::TypedStorage<8, 8, ::std::unique_ptr<::ChestBlockActor>>      mEnderChest;
-    ::ll::TypedStorage<8, 8, ::std::unique_ptr<::ShulkerBoxBlockActor>> mShulkerBox;
+    ::std::unique_ptr<::ChestBlockActor>      mChest;
+    ::std::unique_ptr<::ChestBlockActor>      mEnderChest;
+    ::std::unique_ptr<::ShulkerBoxBlockActor> mShulkerBox;
     // NOLINTEND
 
 public:
     // member functions
     // NOLINTBEGIN
     MCNAPI ActorBlockRenderer();
+
+#if defined(LL_PLAT_A)
+    MCNAPI ~ActorBlockRenderer();
+#endif
 
     MCNAPI void render(
         ::BaseActorRenderContext&       renderContext,
@@ -38,8 +42,24 @@ public:
     // NOLINTEND
 
 public:
+    // special member functions without symbols
+    // NOLINTBEGIN
+#if defined(LL_PLAT_C)
+    ~ActorBlockRenderer() = default;
+#endif
+    // NOLINTEND
+
+public:
     // constructor thunks
     // NOLINTBEGIN
-    MCNAPI void* $ctor();
+    MCNAPI void* $constructor();
+    // NOLINTEND
+
+public:
+    // destructor thunk
+    // NOLINTBEGIN
+#if defined(LL_PLAT_A)
+    MCNAPI void $destructor();
+#endif
     // NOLINTEND
 };

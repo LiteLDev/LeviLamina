@@ -17,11 +17,11 @@ class BreakBlockNode : public ::BehaviorNode {
 public:
     // member variables
     // NOLINTBEGIN
-    ::ll::TypedStorage<4, 12, ::BlockPos>                     mBlockPos;
-    ::ll::TypedStorage<4, 4, int>                             mNumTicksToBreak;
-    ::ll::TypedStorage<8, 8, ::gsl::not_null<::Block const*>> mStartingBlock;
-    ::ll::TypedStorage<4, 4, int>                             mNumTicksBreaking;
-    ::ll::TypedStorage<1, 1, bool>                            mPreActionDone;
+    ::BlockPos                      mBlockPos;
+    int                             mNumTicksToBreak;
+    ::gsl::not_null<::Block const*> mStartingBlock;
+    int                             mNumTicksBreaking;
+    bool                            mPreActionDone;
     // NOLINTEND
 
 public:
@@ -30,6 +30,8 @@ public:
     virtual ::BehaviorStatus tick(::Actor& owner) /*override*/;
 
     virtual void initializeFromDefinition(::Actor& owner) /*override*/;
+
+    virtual ~BreakBlockNode() /*override*/ = default;
     // NOLINTEND
 
 public:
@@ -41,7 +43,7 @@ public:
 public:
     // constructor thunks
     // NOLINTBEGIN
-    MCNAPI void* $ctor();
+    MCNAPI void* $constructor();
     // NOLINTEND
 
 public:
@@ -50,8 +52,6 @@ public:
     MCNAPI ::BehaviorStatus $tick(::Actor& owner);
 
     MCNAPI void $initializeFromDefinition(::Actor& owner);
-
-
     // NOLINTEND
 
 public:

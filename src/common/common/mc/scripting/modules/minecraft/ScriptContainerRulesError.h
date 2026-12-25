@@ -22,13 +22,25 @@ public:
         BannedItem        = 2,
         NestedStorageItem = 3,
         ZeroWeightItem    = 4,
-        Invalid           = 5,
+        _Invalid          = 5,
     };
 
 public:
     // member variables
     // NOLINTBEGIN
-    ::ll::TypedStorage<4, 4, ::ScriptModuleMinecraft::ScriptContainerRulesError::Reason> mReason;
+    ::ScriptModuleMinecraft::ScriptContainerRulesError::Reason mReason;
+    // NOLINTEND
+
+public:
+    // special member functions without symbols
+    // NOLINTBEGIN
+    explicit ScriptContainerRulesError(::std::string const&);
+    // NOLINTEND
+
+public:
+    // prevent constructor by default
+    // NOLINTBEGIN
+    ScriptContainerRulesError();
     // NOLINTEND
 
 public:

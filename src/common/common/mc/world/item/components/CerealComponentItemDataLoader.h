@@ -5,7 +5,6 @@
 // auto generated forward declare list
 // clang-format off
 class BedrockLoadContext;
-struct ComponentItemData_v1_26_0;
 namespace cereal { struct ReflectionCtx; }
 // clang-format on
 
@@ -13,21 +12,8 @@ class CerealComponentItemDataLoader {
 public:
     // member variables
     // NOLINTBEGIN
-    ::ll::TypedStorage<
-        8,
-        264,
-        ::Puv::SlicedLoader<
-            ::ComponentItemData_v1_26_0,
-            ::BedrockLoadContext,
-            nullptr_t,
-            nullptr_t,
-            ::ComponentItemData_v1_26_0>>
-        mLoader;
+    ::ll::UntypedStorage<LL_PLATVAL_CA(8, 16), LL_PLATVAL_CA(264, 240)> mLoader;
     // NOLINTEND
-
-public:
-    // prevent constructor by default
-    CerealComponentItemDataLoader();
 
 public:
     // member functions
@@ -37,8 +23,14 @@ public:
     // NOLINTEND
 
 public:
+    // prevent constructor by default
+    // NOLINTBEGIN
+    CerealComponentItemDataLoader();
+    // NOLINTEND
+
+public:
     // constructor thunks
     // NOLINTBEGIN
-    MCNAPI void* $ctor(::BedrockLoadContext const& bedrockLoadContext, ::cereal::ReflectionCtx const& ctx);
+    MCNAPI void* $constructor(::BedrockLoadContext const& bedrockLoadContext, ::cereal::ReflectionCtx const& ctx);
     // NOLINTEND
 };

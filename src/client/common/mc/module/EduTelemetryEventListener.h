@@ -2,4 +2,7 @@
 
 #include "mc/_HeaderOutputPredefine.h"
 
-class EduTelemetryEventListener {};
+// auto generated inclusion list
+#include "mc/world/events/PlayerEventListener.h"
+
+class EduTelemetryEventListener : public ::PlayerEventListener {};

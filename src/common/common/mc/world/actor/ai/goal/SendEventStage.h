@@ -9,20 +9,24 @@ struct SendEventStage {
 public:
     // member variables
     // NOLINTBEGIN
-    ::ll::TypedStorage<4, 4, int>                                    delay;
-    ::ll::TypedStorage<8, 32, ::std::string>                         eventName;
-    ::ll::TypedStorage<4, 4, ::SharedTypes::Legacy::LevelSoundEvent> stageSoundEvent;
+    int                                    delay;
+    ::std::string                          eventName;
+    ::SharedTypes::Legacy::LevelSoundEvent stageSoundEvent;
     // NOLINTEND
 
 public:
     // member functions
     // NOLINTBEGIN
+#if !defined(LL_PLAT_A)
     MCNAPI ~SendEventStage();
+#endif
     // NOLINTEND
 
 public:
     // destructor thunk
     // NOLINTBEGIN
-    MCNAPI void $dtor();
+#if !defined(LL_PLAT_A)
+    MCNAPI void $destructor();
+#endif
     // NOLINTEND
 };

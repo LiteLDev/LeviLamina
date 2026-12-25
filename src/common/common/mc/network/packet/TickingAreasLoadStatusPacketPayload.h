@@ -6,6 +6,14 @@ struct TickingAreasLoadStatusPacketPayload {
 public:
     // member variables
     // NOLINTBEGIN
-    ::ll::TypedStorage<1, 1, bool> mWaitingForPreload;
+    bool mWaitingForPreload;
+    // NOLINTEND
+
+public:
+    // special member functions without symbols
+    // NOLINTBEGIN
+    TickingAreasLoadStatusPacketPayload() = default;
+
+    explicit TickingAreasLoadStatusPacketPayload(bool);
     // NOLINTEND
 };

@@ -2,49 +2,72 @@
 
 #include "mc/_HeaderOutputPredefine.h"
 
-// auto generated inclusion list
-#include "mc/deps/core/utility/pub_sub/Publisher.h"
-
 // auto generated forward declare list
 // clang-format off
 class Keymapping;
-struct DuplicateKey;
+namespace Bedrock::PubSub { template <typename T0, typename T1, auto T2> class Publisher; }
 namespace Bedrock::PubSub::ThreadModel { struct SingleThreaded; }
+struct DuplicateKey;
 // clang-format on
 
 class RemappingLayoutRawIndex {
 public:
     // RemappingLayoutRawIndex inner types define
+#if defined(LL_PLAT_C)
     using RefreshKeymappingPublisher =
         ::Bedrock::PubSub::Publisher<void(::std::optional<uint64>), ::Bedrock::PubSub::ThreadModel::SingleThreaded, 0>;
+#endif
 
 public:
     // member variables
     // NOLINTBEGIN
-    ::ll::TypedStorage<8, 8, ::std::vector<::Keymapping>&> mKeymappings;
-    ::ll::TypedStorage<8, 8, ::std::vector<::Keymapping>&> mDefaultMappings;
-    ::ll::TypedStorage<
-        8,
-        16,
-        ::std::shared_ptr<
-            ::Bedrock::PubSub::
-                Publisher<void(::std::optional<uint64>), ::Bedrock::PubSub::ThreadModel::SingleThreaded, 0>>>
+    ::std::vector<::Keymapping>& mKeymappings;
+    ::std::vector<::Keymapping>& mDefaultMappings;
+    ::std::shared_ptr<
+        ::Bedrock::PubSub::Publisher<void(::std::optional<uint64>), ::Bedrock::PubSub::ThreadModel::SingleThreaded, 0>>
         mRefreshKeymappingsPublisher;
     // NOLINTEND
 
 public:
-    // prevent constructor by default
-    RemappingLayoutRawIndex& operator=(RemappingLayoutRawIndex const&);
-    RemappingLayoutRawIndex(RemappingLayoutRawIndex const&);
-    RemappingLayoutRawIndex();
-
-public:
     // member functions
     // NOLINTBEGIN
-    MCNAPI ::std::vector<::DuplicateKey> generateIndicesOfDuplicates() const;
+#if defined(LL_PLAT_A)
+    MCNAPI void defaultKeyAtIndex(uint64 index);
+#endif
 
-    MCNAPI bool isKeymappingDefault(uint64 index) const;
+    LL_PLATVAL_SC(MCNAPI, MCAPI)::std::vector<::DuplicateKey> generateIndicesOfDuplicates() const;
+
+#if defined(LL_PLAT_A)
+    MCNAPI ::Keymapping const& getKeymappingByIndex(uint64 index) const;
+
+    MCNAPI uint64 getNumKeymappings() const;
+#endif
+
+    LL_PLATVAL_SC(MCNAPI, MCAPI) bool isKeymappingDefault(uint64 index) const;
 
     MCNAPI void unassignDuplicateKeys(uint64 index);
+
+#if defined(LL_PLAT_A)
+    MCNAPI void unassignKeyAtIndex(uint64 index);
+#endif
+    // NOLINTEND
+
+public:
+    // special member functions without symbols
+    // NOLINTBEGIN
+    RemappingLayoutRawIndex(
+        ::std::vector<::Keymapping>&,
+        ::std::vector<::Keymapping>&,
+        ::std::shared_ptr<
+            ::Bedrock::PubSub::
+                Publisher<void(::std::optional<uint64>), ::Bedrock::PubSub::ThreadModel::SingleThreaded, 0>>&
+    );
+    // NOLINTEND
+
+public:
+    // prevent constructor by default
+    // NOLINTBEGIN
+    RemappingLayoutRawIndex& operator=(RemappingLayoutRawIndex const&);
+    RemappingLayoutRawIndex();
     // NOLINTEND
 };

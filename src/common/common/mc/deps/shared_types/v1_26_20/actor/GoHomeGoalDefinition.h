@@ -17,28 +17,44 @@ struct GoHomeGoalDefinition : public ::SharedTypes::BaseGoalDefinition {
 public:
     // member variables
     // NOLINTBEGIN
-    ::ll::TypedStorage<4, 4, float>                                                            mSpeedMultiplier;
-    ::ll::TypedStorage<4, 4, int>                                                              mInterval;
-    ::ll::TypedStorage<4, 4, float>                                                            mGoalRadius;
-    ::ll::TypedStorage<4, 4, float>                                                            mCalculateNewPathRadius;
-    ::ll::TypedStorage<8, 24, ::std::vector<::SharedTypes::v1_21_120::ActorDefinitionTrigger>> mOnHomeTriggers;
-    ::ll::TypedStorage<8, 24, ::std::vector<::SharedTypes::v1_21_120::ActorDefinitionTrigger>> mOnFailedTriggers;
+    float                                                           mSpeedMultiplier;
+    int                                                             mInterval;
+    float                                                           mGoalRadius;
+    float                                                           mCalculateNewPathRadius;
+    ::std::vector<::SharedTypes::v1_21_120::ActorDefinitionTrigger> mOnHomeTriggers;
+    ::std::vector<::SharedTypes::v1_21_120::ActorDefinitionTrigger> mOnFailedTriggers;
     // NOLINTEND
-
-public:
-    // prevent constructor by default
-    GoHomeGoalDefinition& operator=(GoHomeGoalDefinition const&);
-    GoHomeGoalDefinition(GoHomeGoalDefinition const&);
-    GoHomeGoalDefinition();
 
 public:
     // member functions
     // NOLINTBEGIN
+    MCNAPI ~GoHomeGoalDefinition();
+
     MCNAPI ::SharedTypes::v1_26_20::GoHomeGoalDefinition& operator=(::SharedTypes::v1_26_20::GoHomeGoalDefinition&&);
 
+#if !defined(LL_PLAT_A)
     MCNAPI bool operator==(::SharedTypes::v1_26_20::GoHomeGoalDefinition const&) const;
+#endif
 
-    MCNAPI ~GoHomeGoalDefinition();
+#if defined(LL_PLAT_A)
+    MCNAPI GoHomeGoalDefinition(::SharedTypes::v1_26_20::GoHomeGoalDefinition const&);
+
+    MCNAPI GoHomeGoalDefinition(::SharedTypes::v1_26_20::GoHomeGoalDefinition&&);
+#endif
+    // NOLINTEND
+
+public:
+    // prevent constructor by default
+    // NOLINTBEGIN
+#if !defined(LL_PLAT_A)
+    GoHomeGoalDefinition& operator=(GoHomeGoalDefinition const&);
+    GoHomeGoalDefinition();
+    GoHomeGoalDefinition(GoHomeGoalDefinition const&);
+#endif
+
+#if defined(LL_PLAT_A)
+    GoHomeGoalDefinition& operator=(GoHomeGoalDefinition const&);
+#endif
     // NOLINTEND
 
 public:
@@ -50,13 +66,33 @@ public:
 public:
     // static variables
     // NOLINTBEGIN
-    MCNAPI static ::std::string_view const& NAME();
+#if defined(LL_PLAT_A)
+    MCNAPI static float const& DEFAULT_CALCULATE_NEW_PATH_RADIUS();
+
+    MCNAPI static float const& DEFAULT_GOAL_RADIUS();
+
+    MCNAPI static float const& DEFAULT_SPEED_MULTIPLIER();
+#endif
+
+#if !defined(LL_PLAT_A)
+    MCAPI static ::std::string_view const& NAME();
+#endif
+    // NOLINTEND
+
+public:
+    // constructor thunks
+    // NOLINTBEGIN
+#if defined(LL_PLAT_A)
+    MCNAPI void* $constructor(::SharedTypes::v1_26_20::GoHomeGoalDefinition const&);
+
+    MCNAPI void* $constructor(::SharedTypes::v1_26_20::GoHomeGoalDefinition&&);
+#endif
     // NOLINTEND
 
 public:
     // destructor thunk
     // NOLINTBEGIN
-    MCNAPI void $dtor();
+    MCNAPI void $destructor();
     // NOLINTEND
 };
 

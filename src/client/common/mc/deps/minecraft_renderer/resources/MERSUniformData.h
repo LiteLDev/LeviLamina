@@ -6,9 +6,23 @@ struct MERSUniformData {
 public:
     // member variables
     // NOLINTBEGIN
-    ::ll::TypedStorage<4, 4, float> mMetalness;
-    ::ll::TypedStorage<4, 4, float> mEmissive;
-    ::ll::TypedStorage<4, 4, float> mRoughness;
-    ::ll::TypedStorage<4, 4, float> mSubsurface;
+    float mMetalness;
+    float mEmissive;
+    float mRoughness;
+    float mSubsurface;
+    // NOLINTEND
+
+public:
+    // special member functions without symbols
+    // NOLINTBEGIN
+    MERSUniformData() = default;
+
+#if defined(LL_PLAT_C)
+    MERSUniformData(float, float, float, float);
+#endif
+
+#if defined(LL_PLAT_A)
+    MERSUniformData(float const, float const, float const, float const);
+#endif
     // NOLINTEND
 };

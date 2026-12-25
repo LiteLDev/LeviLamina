@@ -6,17 +6,20 @@ struct ReplayStateTrackerDiff {
 public:
     // member variables
     // NOLINTBEGIN
-    ::ll::UntypedStorage<8, 48> mUnk5c9bba;
-    ::ll::UntypedStorage<8, 16> mUnk49779f;
-    ::ll::UntypedStorage<1, 2>  mUnk9e9943;
-    ::ll::UntypedStorage<4, 16> mUnke8275a;
-    ::ll::UntypedStorage<4, 16> mUnk58f400;
-    ::ll::UntypedStorage<1, 2>  mUnk395446;
+    ::ll::UntypedStorage<8, 48> mUnkdbbec1;
+    ::ll::UntypedStorage<8, 16> mUnk84ebb2;
+    ::ll::UntypedStorage<1, 2>  mUnka1ed47;
+    ::ll::UntypedStorage<4, 16> mUnk7a94bd;
+    ::ll::UntypedStorage<4, 16> mUnk6d3447;
+    ::ll::UntypedStorage<1, 2>  mUnk9ceae7;
     // NOLINTEND
 
 public:
     // prevent constructor by default
+    // NOLINTBEGIN
+#if !defined(LL_PLAT_A)
     ReplayStateTrackerDiff& operator=(ReplayStateTrackerDiff const&);
-    ReplayStateTrackerDiff(ReplayStateTrackerDiff const&);
     ReplayStateTrackerDiff();
+#endif
+    // NOLINTEND
 };

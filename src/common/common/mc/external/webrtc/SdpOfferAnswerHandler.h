@@ -8,44 +8,70 @@
 #include "mc/external/webrtc/CreateSessionDescriptionObserver.h"
 #include "mc/external/webrtc/MediaType.h"
 #include "mc/external/webrtc/PeerConnectionInterface.h"
-#include "mc/external/webrtc/RTCErrorOr.h"
 #include "mc/external/webrtc/RTCErrorType.h"
+#if !defined(LL_PLAT_A)
+#include "mc/external/webrtc/RefCountInterface.h"
+#endif
 #include "mc/external/webrtc/RtpTransceiverDirection.h"
-#include "mc/external/webrtc/RtpTransceiverProxyWithInternal.h"
 #include "mc/external/webrtc/SSLRole.h"
 #include "mc/external/webrtc/SdpStateProvider.h"
 #include "mc/external/webrtc/SdpType.h"
 #include "mc/external/webrtc/SetLocalDescriptionObserverInterface.h"
 #include "mc/external/webrtc/SetRemoteDescriptionObserverInterface.h"
-#include "mc/external/webrtc/scoped_refptr.h"
 
 // auto generated forward declare list
 // clang-format off
 namespace webrtc { class AudioContentDescription; }
+#if defined(LL_PLAT_A)
+namespace webrtc { class AudioTrackInterface; }
+#endif
 namespace webrtc { class Candidate; }
 namespace webrtc { class CodecLookupHelper; }
 namespace webrtc { class ConnectionContext; }
 namespace webrtc { class ContentGroup; }
 namespace webrtc { class ContentInfo; }
+#if defined(LL_PLAT_A)
+namespace webrtc { class DataChannelController; }
+#endif
 namespace webrtc { class IceCandidate; }
+#if defined(LL_PLAT_A)
+namespace webrtc { class JsepTransportController; }
+namespace webrtc { class MediaEngineInterface; }
+#endif
 namespace webrtc { class MediaStreamInterface; }
 namespace webrtc { class PeerConnectionSdpMethods; }
+#if defined(LL_PLAT_A)
+namespace webrtc { class PortAllocator; }
+#endif
 namespace webrtc { class RTCCertificateGeneratorInterface; }
 namespace webrtc { class RTCError; }
 namespace webrtc { class RtpReceiverInternal; }
 namespace webrtc { class RtpTransceiver; }
 namespace webrtc { class RtpTransceiverInterface; }
+#if defined(LL_PLAT_A)
+namespace webrtc { class RtpTransmissionManager; }
+#endif
 namespace webrtc { class SessionDescription; }
 namespace webrtc { class SessionDescriptionInterface; }
 namespace webrtc { class SetSessionDescriptionObserver; }
 namespace webrtc { class StreamCollection; }
 namespace webrtc { class StreamCollectionInterface; }
+#if defined(LL_PLAT_A)
+namespace webrtc { class Thread; }
+#endif
 namespace webrtc { class TransceiverList; }
 namespace webrtc { class VideoBitrateAllocatorFactory; }
 namespace webrtc { class VideoContentDescription; }
+#if defined(LL_PLAT_A)
+namespace webrtc { class VideoTrackInterface; }
+#endif
 namespace webrtc { struct MediaDescriptionOptions; }
 namespace webrtc { struct MediaSessionOptions; }
 namespace webrtc { struct StreamParams; }
+namespace webrtc { template <typename T0> class RTCErrorOr; }
+namespace webrtc { template <typename T0> class RtpTransceiverProxyWithInternal; }
+namespace webrtc { template <typename T0> class WeakPtr; }
+namespace webrtc { template <typename T0> class scoped_refptr; }
 // clang-format on
 
 namespace webrtc {
@@ -62,26 +88,20 @@ public:
 
     // SdpOfferAnswerHandler inner types define
     enum class SessionError : int {
-        KNone      = 0,
-        KContent   = 1,
-        KTransport = 2,
+        kNone      = 0,
+        kContent   = 1,
+        kTransport = 2,
     };
 
     class ImplicitCreateSessionDescriptionObserver : public ::webrtc::CreateSessionDescriptionObserver {
     public:
         // member variables
         // NOLINTBEGIN
-        ::ll::UntypedStorage<1, 1>  mUnk1972e1;
-        ::ll::UntypedStorage<8, 16> mUnk8d5e92;
-        ::ll::UntypedStorage<8, 8>  mUnkcb15ee;
-        ::ll::UntypedStorage<8, 64> mUnk801993;
+        ::ll::UntypedStorage<1, 1>                                        mUnk1972e1;
+        ::ll::UntypedStorage<8, 16>                                       mUnke4ab58;
+        ::ll::UntypedStorage<8, 8>                                        mUnkdf95b8;
+        ::ll::UntypedStorage<LL_PLATVAL_CA(8, 16), LL_PLATVAL_CA(64, 48)> mUnka12b48;
         // NOLINTEND
-
-    public:
-        // prevent constructor by default
-        ImplicitCreateSessionDescriptionObserver& operator=(ImplicitCreateSessionDescriptionObserver const&);
-        ImplicitCreateSessionDescriptionObserver(ImplicitCreateSessionDescriptionObserver const&);
-        ImplicitCreateSessionDescriptionObserver();
 
     public:
         // virtual functions
@@ -94,9 +114,26 @@ public:
         // NOLINTEND
 
     public:
+        // special member functions without symbols
+        // NOLINTBEGIN
+        ImplicitCreateSessionDescriptionObserver(
+            ::webrtc::WeakPtr<::webrtc::SdpOfferAnswerHandler>,
+            ::webrtc::scoped_refptr<::webrtc::SetLocalDescriptionObserverInterface>
+        );
+        // NOLINTEND
+
+    public:
+        // prevent constructor by default
+        // NOLINTBEGIN
+        ImplicitCreateSessionDescriptionObserver& operator=(ImplicitCreateSessionDescriptionObserver const&);
+        ImplicitCreateSessionDescriptionObserver();
+        ImplicitCreateSessionDescriptionObserver(ImplicitCreateSessionDescriptionObserver const&);
+        // NOLINTEND
+
+    public:
         // destructor thunk
         // NOLINTBEGIN
-        MCNAPI void $dtor();
+        MCNAPI void $destructor();
         // NOLINTEND
 
     public:
@@ -105,8 +142,6 @@ public:
         MCNAPI void $OnSuccess(::webrtc::SessionDescriptionInterface* desc_ptr);
 
         MCNAPI void $OnFailure(::webrtc::RTCError error);
-
-
         // NOLINTEND
 
     public:
@@ -120,23 +155,28 @@ public:
     public:
         // member variables
         // NOLINTBEGIN
-        ::ll::UntypedStorage<8, 16> mUnk67736f;
+        ::ll::UntypedStorage<8, LL_PLATVAL_CA(16, 24)> mUnk75c540;
         // NOLINTEND
-
-    public:
-        // prevent constructor by default
-        LocalIceCredentialsToReplace& operator=(LocalIceCredentialsToReplace const&);
-        LocalIceCredentialsToReplace(LocalIceCredentialsToReplace const&);
-        LocalIceCredentialsToReplace();
 
     public:
         // member functions
         // NOLINTBEGIN
         MCNAPI void AppendIceCredentialsFromSessionDescription(::webrtc::SessionDescriptionInterface const& desc);
 
+#if !defined(LL_PLAT_A)
         MCNAPI void ClearIceCredentials();
+#endif
 
         MCNAPI bool SatisfiesIceRestart(::webrtc::SessionDescriptionInterface const& local_description) const;
+        // NOLINTEND
+
+    public:
+        // prevent constructor by default
+        // NOLINTBEGIN
+#if !defined(LL_PLAT_A)
+        LocalIceCredentialsToReplace& operator=(LocalIceCredentialsToReplace const&);
+        LocalIceCredentialsToReplace();
+#endif
         // NOLINTEND
     };
 
@@ -144,32 +184,20 @@ public:
     public:
         // member variables
         // NOLINTBEGIN
-        ::ll::UntypedStorage<8, 8>  mUnk38d8f1;
-        ::ll::UntypedStorage<8, 8>  mUnk2e176c;
-        ::ll::UntypedStorage<8, 8>  mUnk83a877;
-        ::ll::UntypedStorage<8, 8>  mUnk86d150;
-        ::ll::UntypedStorage<8, 64> mUnk938da2;
-        ::ll::UntypedStorage<8, 48> mUnk557ac8;
-        ::ll::UntypedStorage<8, 16> mUnk870953;
-        ::ll::UntypedStorage<4, 4>  mUnkc659ff;
-        ::ll::UntypedStorage<1, 1>  mUnkbd8877;
+        ::ll::UntypedStorage<8, 8>                                        mUnka4a61a;
+        ::ll::UntypedStorage<8, 8>                                        mUnkb797d1;
+        ::ll::UntypedStorage<8, 8>                                        mUnke6f2ea;
+        ::ll::UntypedStorage<8, 8>                                        mUnk1fec32;
+        ::ll::UntypedStorage<LL_PLATVAL_CA(8, 16), LL_PLATVAL_CA(64, 48)> mUnk5c77e0;
+        ::ll::UntypedStorage<8, LL_PLATVAL_CA(48, 40)>                    mUnk2f47e1;
+        ::ll::UntypedStorage<8, LL_PLATVAL_CA(16, 24)>                    mUnkcf29d9;
+        ::ll::UntypedStorage<4, 4>                                        mUnk6771bd;
+        ::ll::UntypedStorage<1, 1>                                        mUnkbd8877;
         // NOLINTEND
-
-    public:
-        // prevent constructor by default
-        RemoteDescriptionOperation& operator=(RemoteDescriptionOperation const&);
-        RemoteDescriptionOperation(RemoteDescriptionOperation const&);
-        RemoteDescriptionOperation();
 
     public:
         // member functions
         // NOLINTBEGIN
-        MCNAPI bool HaveSessionError();
-
-        MCNAPI void InvalidParam(::std::string message);
-
-        MCNAPI bool MaybeRollback();
-
         MCNAPI RemoteDescriptionOperation(
             ::webrtc::SdpOfferAnswerHandler*                                         handler,
             ::std::unique_ptr<::webrtc::SessionDescriptionInterface>                 desc,
@@ -177,22 +205,79 @@ public:
             ::std::function<void()>                                                  operations_chain_callback
         );
 
+#if defined(LL_PLAT_A)
+        MCNAPI ~RemoteDescriptionOperation();
+#endif
+
+#if !defined(LL_PLAT_A)
+        MCNAPI bool HaveSessionError();
+
+        MCNAPI void InvalidParam(::std::string);
+#endif
+
+#if defined(LL_PLAT_A)
+        MCNAPI bool IsDescriptionValid();
+#endif
+
+        MCNAPI bool MaybeRollback();
+
+#if defined(LL_PLAT_A)
+        MCNAPI bool ReplaceRemoteDescriptionAndCheckError();
+#endif
+
         MCNAPI void SetAsSessionError();
 
         MCNAPI void SetError(::webrtc::RTCErrorType type, ::std::string message);
 
         MCNAPI void SignalCompletion();
+
+#if defined(LL_PLAT_A)
+        MCNAPI bool UpdateChannels();
+
+        MCNAPI bool UseCandidatesInRemoteDescription();
+#endif
+        // NOLINTEND
+
+    public:
+        // special member functions without symbols
+        // NOLINTBEGIN
+#if !defined(LL_PLAT_A)
+        ~RemoteDescriptionOperation() = default;
+#endif
+        // NOLINTEND
+
+    public:
+        // prevent constructor by default
+        // NOLINTBEGIN
+#if !defined(LL_PLAT_A)
+        RemoteDescriptionOperation& operator=(RemoteDescriptionOperation const&);
+        RemoteDescriptionOperation();
+#endif
+
+#if defined(LL_PLAT_A)
+        RemoteDescriptionOperation& operator=(RemoteDescriptionOperation const&);
+        RemoteDescriptionOperation();
+        RemoteDescriptionOperation(RemoteDescriptionOperation const&);
+#endif
         // NOLINTEND
 
     public:
         // constructor thunks
         // NOLINTBEGIN
-        MCNAPI void* $ctor(
+        MCNAPI void* $constructor(
             ::webrtc::SdpOfferAnswerHandler*                                         handler,
             ::std::unique_ptr<::webrtc::SessionDescriptionInterface>                 desc,
             ::webrtc::scoped_refptr<::webrtc::SetRemoteDescriptionObserverInterface> observer,
             ::std::function<void()>                                                  operations_chain_callback
         );
+        // NOLINTEND
+
+    public:
+        // destructor thunk
+        // NOLINTBEGIN
+#if defined(LL_PLAT_A)
+        MCNAPI void $destructor();
+#endif
         // NOLINTEND
     };
 
@@ -201,15 +286,9 @@ public:
     public:
         // member variables
         // NOLINTBEGIN
-        ::ll::UntypedStorage<8, 16> mUnk609451;
-        ::ll::UntypedStorage<8, 8>  mUnkd32ec5;
+        ::ll::UntypedStorage<8, 16> mUnk2797e3;
+        ::ll::UntypedStorage<8, 8>  mUnkbbf1c9;
         // NOLINTEND
-
-    public:
-        // prevent constructor by default
-        SetSessionDescriptionObserverAdapter& operator=(SetSessionDescriptionObserverAdapter const&);
-        SetSessionDescriptionObserverAdapter(SetSessionDescriptionObserverAdapter const&);
-        SetSessionDescriptionObserverAdapter();
 
     public:
         // virtual functions
@@ -224,7 +303,34 @@ public:
     public:
         // member functions
         // NOLINTBEGIN
-        MCNAPI void OnSetDescriptionComplete(::webrtc::RTCError error);
+#if !defined(LL_PLAT_A)
+        MCNAPI void OnSetDescriptionComplete(::webrtc::RTCError);
+#endif
+        // NOLINTEND
+
+    public:
+        // special member functions without symbols
+        // NOLINTBEGIN
+        SetSessionDescriptionObserverAdapter(
+            ::webrtc::WeakPtr<::webrtc::SdpOfferAnswerHandler>,
+            ::webrtc::scoped_refptr<::webrtc::SetSessionDescriptionObserver>
+        );
+        // NOLINTEND
+
+    public:
+        // prevent constructor by default
+        // NOLINTBEGIN
+        SetSessionDescriptionObserverAdapter& operator=(SetSessionDescriptionObserverAdapter const&);
+        SetSessionDescriptionObserverAdapter();
+        SetSessionDescriptionObserverAdapter(SetSessionDescriptionObserverAdapter const&);
+        // NOLINTEND
+
+    public:
+        // destructor thunk
+        // NOLINTBEGIN
+#if defined(LL_PLAT_A)
+        MCNAPI void $destructor();
+#endif
         // NOLINTEND
 
     public:
@@ -233,66 +339,64 @@ public:
         MCNAPI void $OnSetLocalDescriptionComplete(::webrtc::RTCError error);
 
         MCNAPI void $OnSetRemoteDescriptionComplete(::webrtc::RTCError error);
-
-
         // NOLINTEND
 
     public:
         // vftables
         // NOLINTBEGIN
+#if !defined(LL_PLAT_A)
         MCNAPI static void** $vftableForSetLocalDescriptionObserverInterface();
+#endif
 
         MCNAPI static void** $vftableForSetRemoteDescriptionObserverInterface();
+
+#if defined(LL_PLAT_A)
+        MCNAPI static void** $vftable();
+#endif
         // NOLINTEND
     };
 
 public:
     // member variables
     // NOLINTBEGIN
-    ::ll::UntypedStorage<8, 8>  mUnk6fb1a0;
-    ::ll::UntypedStorage<8, 8>  mUnk83b177;
-    ::ll::UntypedStorage<8, 8>  mUnk8a13be;
-    ::ll::UntypedStorage<8, 8>  mUnk47cc47;
-    ::ll::UntypedStorage<8, 8>  mUnk5081f0;
-    ::ll::UntypedStorage<8, 8>  mUnk3ada8c;
-    ::ll::UntypedStorage<8, 8>  mUnkcd2bb1;
-    ::ll::UntypedStorage<8, 8>  mUnk735b23;
-    ::ll::UntypedStorage<8, 8>  mUnk46d322;
-    ::ll::UntypedStorage<4, 4>  mUnkdc8e98;
-    ::ll::UntypedStorage<4, 4>  mUnk2e91d1;
-    ::ll::UntypedStorage<1, 2>  mUnk9c155c;
-    ::ll::UntypedStorage<8, 8>  mUnk4b7776;
-    ::ll::UntypedStorage<8, 8>  mUnk5ebabb;
-    ::ll::UntypedStorage<8, 24> mUnk4861a7;
-    ::ll::UntypedStorage<8, 8>  mUnke52101;
-    ::ll::UntypedStorage<8, 32> mUnk3e6a79;
-    ::ll::UntypedStorage<8, 24> mUnkfc0de0;
-    ::ll::UntypedStorage<8, 16> mUnke6dc0d;
-    ::ll::UntypedStorage<8, 8>  mUnk411625;
-    ::ll::UntypedStorage<1, 1>  mUnkfcbc5f;
-    ::ll::UntypedStorage<1, 1>  mUnk80521a;
-    ::ll::UntypedStorage<4, 4>  mUnk59d611;
-    ::ll::UntypedStorage<1, 1>  mUnk778248;
-    ::ll::UntypedStorage<1, 1>  mUnkc0d07e;
-    ::ll::UntypedStorage<1, 1>  mUnk4415fe;
-    ::ll::UntypedStorage<8, 8>  mUnk5dcc6c;
-    ::ll::UntypedStorage<4, 4>  mUnk8004ed;
-    ::ll::UntypedStorage<8, 32> mUnk4a7265;
-    ::ll::UntypedStorage<8, 88> mUnka69930;
-    ::ll::UntypedStorage<4, 20> mUnk1e4ad8;
-    ::ll::UntypedStorage<8, 8>  mUnkaf7ed5;
-    ::ll::UntypedStorage<1, 2>  mUnkba7369;
-    ::ll::UntypedStorage<1, 1>  mUnk7a1efe;
-    ::ll::UntypedStorage<8, 8>  mUnk91844e;
-    ::ll::UntypedStorage<1, 1>  mUnk6acd3e;
-    ::ll::UntypedStorage<8, 16> mUnk2985b9;
+    ::ll::UntypedStorage<8, 8>                     mUnke10b87;
+    ::ll::UntypedStorage<8, 8>                     mUnkfa50fa;
+    ::ll::UntypedStorage<8, 8>                     mUnk52c909;
+    ::ll::UntypedStorage<8, 8>                     mUnk5d60f6;
+    ::ll::UntypedStorage<8, 8>                     mUnk305239;
+    ::ll::UntypedStorage<8, 8>                     mUnk81d8f1;
+    ::ll::UntypedStorage<8, 8>                     mUnkdb88c7;
+    ::ll::UntypedStorage<8, 8>                     mUnkb11297;
+    ::ll::UntypedStorage<8, 8>                     mUnkc38c5e;
+    ::ll::UntypedStorage<4, 4>                     mUnka7a14d;
+    ::ll::UntypedStorage<4, 4>                     mUnkb19f87;
+    ::ll::UntypedStorage<1, 2>                     mUnk88b17a;
+    ::ll::UntypedStorage<8, 8>                     mUnk2a8779;
+    ::ll::UntypedStorage<8, 8>                     mUnkb0469d;
+    ::ll::UntypedStorage<8, 24>                    mUnk980e25;
+    ::ll::UntypedStorage<8, 8>                     mUnk7917ab;
+    ::ll::UntypedStorage<8, LL_PLATVAL_CA(32, 24)> mUnke869ee;
+    ::ll::UntypedStorage<8, LL_PLATVAL_CA(24, 32)> mUnk2542cd;
+    ::ll::UntypedStorage<8, LL_PLATVAL_CA(16, 24)> mUnk934129;
+    ::ll::UntypedStorage<8, 8>                     mUnk158857;
+    ::ll::UntypedStorage<1, 1>                     mUnkfcbc5f;
+    ::ll::UntypedStorage<1, 1>                     mUnk80521a;
+    ::ll::UntypedStorage<4, 4>                     mUnkce6c6e;
+    ::ll::UntypedStorage<1, 1>                     mUnk778248;
+    ::ll::UntypedStorage<1, 1>                     mUnkc0d07e;
+    ::ll::UntypedStorage<1, 1>                     mUnk4415fe;
+    ::ll::UntypedStorage<8, 8>                     mUnkcf8ff5;
+    ::ll::UntypedStorage<4, 4>                     mUnkea090a;
+    ::ll::UntypedStorage<8, LL_PLATVAL_CA(32, 24)> mUnkfb1682;
+    ::ll::UntypedStorage<8, LL_PLATVAL_CA(88, 80)> mUnk5c10df;
+    ::ll::UntypedStorage<4, 20>                    mUnk64d813;
+    ::ll::UntypedStorage<8, 8>                     mUnk199882;
+    ::ll::UntypedStorage<1, 2>                     mUnkfe248c;
+    ::ll::UntypedStorage<1, 1>                     mUnk7a1efe;
+    ::ll::UntypedStorage<8, 8>                     mUnkde9dba;
+    ::ll::UntypedStorage<1, 1>                     mUnk6acd3e;
+    ::ll::UntypedStorage<8, 16>                    mUnkf1c33e;
     // NOLINTEND
-
-public:
-    // prevent constructor by default
-    SdpOfferAnswerHandler& operator=(SdpOfferAnswerHandler const&);
-    SdpOfferAnswerHandler(SdpOfferAnswerHandler const&);
-    SdpOfferAnswerHandler();
 
 public:
     // virtual functions
@@ -323,12 +427,14 @@ public:
 public:
     // member functions
     // NOLINTBEGIN
-    MCNAPI bool AddIceCandidate(::webrtc::IceCandidate const* ice_candidate);
+    MCNAPI SdpOfferAnswerHandler(::webrtc::PeerConnectionSdpMethods* pc, ::webrtc::ConnectionContext* context);
 
     MCNAPI void AddIceCandidate(
         ::std::unique_ptr<::webrtc::IceCandidate> candidate,
         ::std::function<void(::webrtc::RTCError)> callback
     );
+
+    MCNAPI bool AddIceCandidate(::webrtc::IceCandidate const* ice_candidate);
 
     MCNAPI ::webrtc::AddIceCandidateResult AddIceCandidateInternal(::webrtc::IceCandidate const* ice_candidate);
 
@@ -367,6 +473,10 @@ public:
 
     MCNAPI void Close();
 
+#if defined(LL_PLAT_A)
+    MCNAPI bool ConfiguredForMedia() const;
+#endif
+
     MCNAPI void CreateAnswer(
         ::webrtc::CreateSessionDescriptionObserver*                     observer,
         ::webrtc::PeerConnectionInterface::RTCOfferAnswerOptions const& options
@@ -400,6 +510,12 @@ public:
     DoSetRemoteDescription(::std::unique_ptr<::webrtc::SdpOfferAnswerHandler::RemoteDescriptionOperation> operation);
 
     MCNAPI void EnableSending();
+
+#if defined(LL_PLAT_A)
+    MCNAPI bool ExpectSetLocalDescription(::webrtc::SdpType type);
+
+    MCNAPI bool ExpectSetRemoteDescription(::webrtc::SdpType type);
+#endif
 
     MCNAPI void FillInMissingRemoteMids(::webrtc::SessionDescription* new_remote_description);
 
@@ -470,6 +586,10 @@ public:
     MCNAPI ::webrtc::RTCError
     HandleLegacyOfferOptions(::webrtc::PeerConnectionInterface::RTCOfferAnswerOptions const& options);
 
+#if defined(LL_PLAT_A)
+    MCNAPI bool HasNewIceCredentials();
+#endif
+
     MCNAPI void Initialize(
         ::webrtc::PeerConnectionInterface::RTCConfiguration const&    configuration,
         ::std::unique_ptr<::webrtc::RTCCertificateGeneratorInterface> cert_generator,
@@ -477,6 +597,20 @@ public:
         ::webrtc::ConnectionContext*                                  context,
         ::webrtc::CodecLookupHelper*                                  codec_lookup_helper
     );
+
+#if defined(LL_PLAT_A)
+    MCNAPI bool IsUnifiedPlan() const;
+
+    MCNAPI void OnAudioTrackAdded(::webrtc::AudioTrackInterface* track, ::webrtc::MediaStreamInterface* stream);
+
+    MCNAPI void OnAudioTrackRemoved(::webrtc::AudioTrackInterface* track, ::webrtc::MediaStreamInterface* stream);
+
+    MCNAPI void OnOperationsChainEmpty();
+
+    MCNAPI void OnVideoTrackAdded(::webrtc::VideoTrackInterface* track, ::webrtc::MediaStreamInterface* stream);
+
+    MCNAPI void OnVideoTrackRemoved(::webrtc::VideoTrackInterface* track, ::webrtc::MediaStreamInterface* stream);
+#endif
 
     MCNAPI void PlanBUpdateSendersAndReceivers(
         ::webrtc::ContentInfo const*             audio_content,
@@ -487,11 +621,21 @@ public:
 
     MCNAPI void PrepareForShutdown();
 
+#if !defined(LL_PLAT_A)
     MCNAPI void ProcessRemovalOfRemoteTrack(
         ::webrtc::scoped_refptr<::webrtc::RtpTransceiverProxyWithInternal<::webrtc::RtpTransceiver>> transceiver,
         ::std::vector<::webrtc::scoped_refptr<::webrtc::RtpTransceiverInterface>>*                   remove_list,
         ::std::vector<::webrtc::scoped_refptr<::webrtc::MediaStreamInterface>>*                      removed_streams
     );
+#endif
+
+#if defined(LL_PLAT_A)
+    MCNAPI void ProcessRemovalOfRemoteTrack(
+        ::webrtc::scoped_refptr<::webrtc::RtpTransceiverProxyWithInternal<::webrtc::RtpTransceiver>> const transceiver,
+        ::std::vector<::webrtc::scoped_refptr<::webrtc::RtpTransceiverInterface>>*                         remove_list,
+        ::std::vector<::webrtc::scoped_refptr<::webrtc::MediaStreamInterface>>* removed_streams
+    );
+#endif
 
     MCNAPI ::webrtc::RTCError PushdownMediaDescription(
         ::webrtc::SdpType                                               type,
@@ -540,7 +684,9 @@ public:
 
     MCNAPI ::webrtc::RTCError Rollback(::webrtc::SdpType desc_type);
 
-    MCNAPI SdpOfferAnswerHandler(::webrtc::PeerConnectionSdpMethods* pc, ::webrtc::ConnectionContext* context);
+#if defined(LL_PLAT_A)
+    MCNAPI char const* SessionErrorToString(::webrtc::SdpOfferAnswerHandler::SessionError error) const;
+#endif
 
     MCNAPI void SetAssociatedRemoteStreams(
         ::webrtc::scoped_refptr<::webrtc::RtpReceiverInternal>                  receiver,
@@ -549,19 +695,19 @@ public:
         ::std::vector<::webrtc::scoped_refptr<::webrtc::MediaStreamInterface>>* removed_streams
     );
 
-    MCNAPI void SetLocalDescription(::webrtc::SetSessionDescriptionObserver* observer);
-
-    MCNAPI void SetLocalDescription(::webrtc::scoped_refptr<::webrtc::SetLocalDescriptionObserverInterface> observer);
-
     MCNAPI void SetLocalDescription(
         ::std::unique_ptr<::webrtc::SessionDescriptionInterface>                desc,
         ::webrtc::scoped_refptr<::webrtc::SetLocalDescriptionObserverInterface> observer
     );
 
+    MCNAPI void SetLocalDescription(::webrtc::SetSessionDescriptionObserver* observer);
+
     MCNAPI void SetLocalDescription(
         ::webrtc::SetSessionDescriptionObserver* observer,
         ::webrtc::SessionDescriptionInterface*   desc_ptr
     );
+
+    MCNAPI void SetLocalDescription(::webrtc::scoped_refptr<::webrtc::SetLocalDescriptionObserverInterface> observer);
 
     MCNAPI void SetRemoteDescription(
         ::std::unique_ptr<::webrtc::SessionDescriptionInterface>                 desc,
@@ -572,6 +718,12 @@ public:
         ::webrtc::SetSessionDescriptionObserver* observer,
         ::webrtc::SessionDescriptionInterface*   desc_ptr
     );
+
+#if defined(LL_PLAT_A)
+    MCNAPI void SetRemoteDescriptionPostProcess(bool was_answer);
+
+    MCNAPI void SetSessionError(::webrtc::SdpOfferAnswerHandler::SessionError error, ::std::string const& error_desc);
+#endif
 
     MCNAPI bool ShouldFireNegotiationNeededEvent(uint event_id);
 
@@ -631,11 +783,57 @@ public:
         ::std::map<::std::string, ::webrtc::ContentGroup const*> const& bundle_groups_by_mid
     );
 
+#if defined(LL_PLAT_A)
+    MCNAPI ::webrtc::DataChannelController const* data_channel_controller() const;
+
+    MCNAPI ::webrtc::DataChannelController* data_channel_controller();
+
+    MCNAPI ::std::optional<bool> is_caller() const;
+#endif
+
     MCNAPI ::webrtc::scoped_refptr<::webrtc::StreamCollectionInterface> local_streams();
+
+#if defined(LL_PLAT_A)
+    MCNAPI ::webrtc::MediaEngineInterface* media_engine() const;
+
+    MCNAPI ::webrtc::Thread* network_thread() const;
+
+    MCNAPI ::webrtc::PortAllocator const* port_allocator() const;
+
+    MCNAPI ::webrtc::PortAllocator* port_allocator();
+#endif
 
     MCNAPI ::webrtc::scoped_refptr<::webrtc::StreamCollectionInterface> remote_streams();
 
+#if defined(LL_PLAT_A)
+    MCNAPI ::webrtc::RtpTransmissionManager const* rtp_manager() const;
+
+    MCNAPI ::webrtc::RtpTransmissionManager* rtp_manager();
+
+    MCNAPI ::webrtc::Thread* signaling_thread() const;
+
+    MCNAPI ::webrtc::TransceiverList const* transceivers() const;
+#endif
+
     MCNAPI ::webrtc::TransceiverList* transceivers();
+
+#if defined(LL_PLAT_A)
+    MCNAPI ::webrtc::JsepTransportController const* transport_controller_n() const;
+
+    MCNAPI ::webrtc::JsepTransportController* transport_controller_n();
+
+    MCNAPI ::webrtc::JsepTransportController const* transport_controller_s() const;
+
+    MCNAPI ::webrtc::JsepTransportController* transport_controller_s();
+#endif
+    // NOLINTEND
+
+public:
+    // prevent constructor by default
+    // NOLINTBEGIN
+    SdpOfferAnswerHandler& operator=(SdpOfferAnswerHandler const&);
+    SdpOfferAnswerHandler();
+    SdpOfferAnswerHandler(SdpOfferAnswerHandler const&);
     // NOLINTEND
 
 public:
@@ -654,13 +852,13 @@ public:
 public:
     // constructor thunks
     // NOLINTBEGIN
-    MCNAPI void* $ctor(::webrtc::PeerConnectionSdpMethods* pc, ::webrtc::ConnectionContext* context);
+    MCNAPI void* $constructor(::webrtc::PeerConnectionSdpMethods* pc, ::webrtc::ConnectionContext* context);
     // NOLINTEND
 
 public:
     // destructor thunk
     // NOLINTBEGIN
-    MCNAPI void $dtor();
+    MCNAPI void $destructor();
     // NOLINTEND
 
 public:
@@ -685,8 +883,6 @@ public:
     MCNAPI bool $IceRestartPending(::std::string const& content_name) const;
 
     MCNAPI ::std::optional<::webrtc::SSLRole> $GetDtlsRole(::std::string const& mid) const;
-
-
     // NOLINTEND
 
 public:

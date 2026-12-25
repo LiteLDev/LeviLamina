@@ -13,6 +13,7 @@ struct RuntimeIDComponent;
 // clang-format on
 
 namespace MovementEffects {
+
 // functions
 // NOLINTBEGIN
 MCNAPI ::std::optional<::MovementEffectPacket>
@@ -25,6 +26,11 @@ MCNAPI ::std::optional<::MovementEffectPacket> addToEntity(
     ::MovementEffect            movementEffect,
     bool                        isClientSide
 );
+// NOLINTEND
+
+// static variables
+// NOLINTBEGIN
+MCNAPI ::MovementEffect const& INVALID_EFFECT();
 // NOLINTEND
 
 } // namespace MovementEffects

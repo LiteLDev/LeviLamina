@@ -16,12 +16,12 @@ struct SleepGoalDefinition : public ::SharedTypes::v1_26_20::MoveToPOIGoalDefini
 public:
     // member variables
     // NOLINTBEGIN
-    ::ll::TypedStorage<4, 4, float>                                                     mSleepColliderHeight;
-    ::ll::TypedStorage<4, 4, float>                                                     mSleepColliderWidth;
-    ::ll::TypedStorage<1, 1, bool>                                                      mCanSleepWhileRiding;
-    ::ll::TypedStorage<4, 4, float>                                                     mSleepYOffset;
-    ::ll::TypedStorage<4, 4, ::SharedTypes::v1_26_20::MoveToPOIGoalDefinition::POIType> mPOIType;
-    ::ll::TypedStorage<4, 4, float>                                                     mCooldown;
+    float                                                     mSleepColliderHeight;
+    float                                                     mSleepColliderWidth;
+    bool                                                      mCanSleepWhileRiding;
+    float                                                     mSleepYOffset;
+    ::SharedTypes::v1_26_20::MoveToPOIGoalDefinition::POIType mPOIType;
+    float                                                     mCooldown;
     // NOLINTEND
 
 public:
@@ -33,7 +33,9 @@ public:
 public:
     // static variables
     // NOLINTBEGIN
-    MCNAPI static ::std::string_view const& NAME();
+#if !defined(LL_PLAT_A)
+    MCAPI static ::std::string_view const& NAME();
+#endif
     // NOLINTEND
 };
 

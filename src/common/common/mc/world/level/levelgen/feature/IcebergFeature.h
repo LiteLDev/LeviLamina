@@ -17,28 +17,44 @@ class IcebergFeature : public ::Feature {
 public:
     // member variables
     // NOLINTBEGIN
-    ::ll::TypedStorage<8, 8, ::Block const&> mAirBlock;
-    ::ll::TypedStorage<8, 8, ::Block const&> mWaterBlock;
-    ::ll::TypedStorage<8, 8, ::Block const&> mSnowBlock;
-    ::ll::TypedStorage<8, 8, ::Block const&> mPackedIceBlock;
-    ::ll::TypedStorage<8, 8, ::Block const&> mBlueIceBlock;
+    ::Block const& mAirBlock;
+    ::Block const& mWaterBlock;
+    ::Block const& mSnowBlock;
+    ::Block const& mPackedIceBlock;
+    ::Block const& mBlueIceBlock;
     // NOLINTEND
-
-public:
-    // prevent constructor by default
-    IcebergFeature& operator=(IcebergFeature const&);
-    IcebergFeature(IcebergFeature const&);
 
 public:
     // virtual functions
     // NOLINTBEGIN
     virtual bool place(::BlockSource& region, ::BlockPos const& pos, ::Random& random) const /*override*/;
+
+    virtual ~IcebergFeature() /*override*/ = default;
     // NOLINTEND
 
 public:
     // member functions
     // NOLINTBEGIN
     MCNAPI IcebergFeature();
+
+#if defined(LL_PLAT_A)
+    MCNAPI void _generateIcebergBlock(
+        ::BlockSource&    region,
+        ::Random&         random,
+        ::BlockPos const& origin,
+        int               height,
+        int               xo,
+        int               yOff,
+        int               zo,
+        int               radius,
+        int               a,
+        bool              snowOnTop,
+        bool              isEllipse,
+        float             shapeAngle,
+        int               ellipseC,
+        ::Block const&    blockToPlace
+    ) const;
+#endif
 
     MCNAPI void carve(
         int               radius,
@@ -54,17 +70,22 @@ public:
     // NOLINTEND
 
 public:
+    // prevent constructor by default
+    // NOLINTBEGIN
+    IcebergFeature& operator=(IcebergFeature const&);
+    IcebergFeature(IcebergFeature const&);
+    // NOLINTEND
+
+public:
     // constructor thunks
     // NOLINTBEGIN
-    MCNAPI void* $ctor();
+    MCNAPI void* $constructor();
     // NOLINTEND
 
 public:
     // virtual function thunks
     // NOLINTBEGIN
     MCNAPI bool $place(::BlockSource& region, ::BlockPos const& pos, ::Random& random) const;
-
-
     // NOLINTEND
 
 public:

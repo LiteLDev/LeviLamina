@@ -18,40 +18,50 @@ struct AddItemActorPacketPayload {
 public:
     // member variables
     // NOLINTBEGIN
-    ::ll::TypedStorage<8, 24, ::std::vector<::std::unique_ptr<::DataItem>>> mData;
-    ::ll::TypedStorage<8, 8, ::ActorUniqueID>                               mId;
-    ::ll::TypedStorage<8, 8, ::ActorRuntimeID>                              mRuntimeId;
-    ::ll::TypedStorage<8, 96, ::NetworkItemStackDescriptor>                 mItem;
-    ::ll::TypedStorage<4, 12, ::Vec3>                                       mPos;
-    ::ll::TypedStorage<4, 12, ::Vec3>                                       mVelocity;
-    ::ll::TypedStorage<1, 1, bool>                                          mIsFromFishing;
+    ::std::vector<::std::unique_ptr<::DataItem>> mData;
+    ::ActorUniqueID                              mId;
+    ::ActorRuntimeID                             mRuntimeId;
+    ::NetworkItemStackDescriptor                 mItem;
+    ::Vec3                                       mPos;
+    ::Vec3                                       mVelocity;
+    bool                                         mIsFromFishing;
     // NOLINTEND
-
-public:
-    // prevent constructor by default
-    AddItemActorPacketPayload& operator=(AddItemActorPacketPayload const&);
-    AddItemActorPacketPayload(AddItemActorPacketPayload const&);
-    AddItemActorPacketPayload();
 
 public:
     // member functions
     // NOLINTBEGIN
-    MCAPI explicit AddItemActorPacketPayload(::ItemActor& itemEntity);
+    LL_PLATVAL_CA(MCAPI, MCNAPI) explicit AddItemActorPacketPayload(::ItemActor& itemEntity);
+
+#if !defined(LL_PLAT_A)
+    MCAPI ~AddItemActorPacketPayload();
+#endif
 
     MCNAPI ::AddItemActorPacketPayload& operator=(::AddItemActorPacketPayload&&);
+    // NOLINTEND
 
-    MCAPI ~AddItemActorPacketPayload();
+public:
+    // special member functions without symbols
+    // NOLINTBEGIN
+    AddItemActorPacketPayload() = default;
+
+    AddItemActorPacketPayload(::AddItemActorPacketPayload const&) = default;
+
+    AddItemActorPacketPayload(::AddItemActorPacketPayload&&) = default;
+
+    ::AddItemActorPacketPayload& operator=(::AddItemActorPacketPayload const&) = default;
     // NOLINTEND
 
 public:
     // constructor thunks
     // NOLINTBEGIN
-    MCAPI void* $ctor(::ItemActor& itemEntity);
+    LL_PLATVAL_CA(MCAPI, MCNAPI) void* $constructor(::ItemActor& itemEntity);
     // NOLINTEND
 
 public:
     // destructor thunk
     // NOLINTBEGIN
-    MCAPI void $dtor();
+#if !defined(LL_PLAT_A)
+    MCAPI void $destructor();
+#endif
     // NOLINTEND
 };

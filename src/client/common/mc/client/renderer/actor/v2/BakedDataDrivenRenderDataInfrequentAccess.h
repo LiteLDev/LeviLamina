@@ -12,7 +12,33 @@ struct BakedDataDrivenRenderDataInfrequentAccess {
 public:
     // member variables
     // NOLINTBEGIN
-    ::ll::TypedStorage<8, 24, ::std::vector<::TextureResourceSpan>>  mTextureResourceSpans;
-    ::ll::TypedStorage<8, 24, ::std::vector<::GeometryResourceSpan>> mGeometryResourceSpans;
+    ::std::vector<::TextureResourceSpan>  mTextureResourceSpans;
+    ::std::vector<::GeometryResourceSpan> mGeometryResourceSpans;
+    // NOLINTEND
+
+public:
+    // member functions
+    // NOLINTBEGIN
+    MCNAPI BakedDataDrivenRenderDataInfrequentAccess(::BakedDataDrivenRenderDataInfrequentAccess const&);
+
+    MCNAPI ~BakedDataDrivenRenderDataInfrequentAccess();
+    // NOLINTEND
+
+public:
+    // prevent constructor by default
+    // NOLINTBEGIN
+    BakedDataDrivenRenderDataInfrequentAccess& operator=(BakedDataDrivenRenderDataInfrequentAccess const&);
+    // NOLINTEND
+
+public:
+    // constructor thunks
+    // NOLINTBEGIN
+    MCNAPI void* $constructor(::BakedDataDrivenRenderDataInfrequentAccess const&);
+    // NOLINTEND
+
+public:
+    // destructor thunk
+    // NOLINTBEGIN
+    MCNAPI void $destructor();
     // NOLINTEND
 };

@@ -7,7 +7,6 @@
 
 // auto generated forward declare list
 // clang-format off
-struct MCRESULT;
 namespace CodeBuilder { struct AgentMessage; }
 namespace CodeBuilder { struct ChatMessage; }
 namespace CodeBuilder { struct CommandMessage; }
@@ -17,9 +16,11 @@ namespace CodeBuilder { struct ErrorMessage; }
 namespace CodeBuilder { struct EventMessage; }
 namespace CodeBuilder { struct RequestHeader; }
 namespace Json { class Value; }
+struct MCRESULT;
 // clang-format on
 
 namespace CodeBuilder {
+
 // functions
 // NOLINTBEGIN
 MCNAPI ::MCRESULT deserialize(::Json::Value const& json, ::CodeBuilder::RequestHeader& result);

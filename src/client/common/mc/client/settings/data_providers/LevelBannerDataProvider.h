@@ -16,25 +16,24 @@ namespace Settings {
 class LevelBannerDataProvider : public ::Settings::IDataProvider {
 public:
     // LevelBannerDataProvider inner types define
+#if defined(LL_PLAT_C)
     using SubscriptionConnector = ::std::function<::Bedrock::PubSub::Subscription(::std::function<void()>)>;
+#endif
 
 public:
     // member variables
     // NOLINTBEGIN
-    ::ll::TypedStorage<8, 24, ::std::vector<::std::function<::Bedrock::PubSub::Subscription(::std::function<void()>)>>>
-                                                                              mSubscriptionConnectors;
-    ::ll::TypedStorage<8, 16, ::Bedrock::PubSub::Subscription>                mLevelChangedSubscription;
-    ::ll::TypedStorage<8, 24, ::std::vector<::Bedrock::PubSub::Subscription>> mSubscriptions;
+    ::std::vector<::std::function<::Bedrock::PubSub::Subscription(::std::function<void()>)>> mSubscriptionConnectors;
+    ::Bedrock::PubSub::Subscription                                                          mLevelChangedSubscription;
+    ::std::vector<::Bedrock::PubSub::Subscription>                                           mSubscriptions;
     // NOLINTEND
-
-public:
-    // prevent constructor by default
-    LevelBannerDataProvider();
 
 public:
     // virtual functions
     // NOLINTBEGIN
     virtual bool canModify() const /*override*/;
+
+    virtual ~LevelBannerDataProvider() /*override*/ = default;
     // NOLINTEND
 
 public:
@@ -48,9 +47,15 @@ public:
     // NOLINTEND
 
 public:
+    // prevent constructor by default
+    // NOLINTBEGIN
+    LevelBannerDataProvider();
+    // NOLINTEND
+
+public:
     // constructor thunks
     // NOLINTBEGIN
-    MCNAPI void* $ctor(
+    MCNAPI void* $constructor(
         ::std::function<::Bedrock::PubSub::Subscription(::std::function<void(::LevelDataWrapper&)>)>
             registerLevelChangeCallback,
         ::std::vector<::std::function<::Bedrock::PubSub::Subscription(::std::function<void()>)>> subscriptionConnectors
@@ -58,9 +63,25 @@ public:
     // NOLINTEND
 
 public:
+    // destructor thunk
+    // NOLINTBEGIN
+#if defined(LL_PLAT_A)
+    MCNAPI void $destructor();
+#endif
+    // NOLINTEND
+
+public:
     // virtual function thunks
     // NOLINTBEGIN
     MCNAPI bool $canModify() const;
+    // NOLINTEND
+
+public:
+    // vftables
+    // NOLINTBEGIN
+#if defined(LL_PLAT_A)
+    MCNAPI static void** $vftable();
+#endif
     // NOLINTEND
 };
 

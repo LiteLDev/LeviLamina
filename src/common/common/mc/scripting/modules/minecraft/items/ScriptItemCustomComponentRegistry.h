@@ -6,9 +6,6 @@
 #include "mc/deps/core/string/HashedString.h"
 #include "mc/deps/core/utility/NonOwnerPointer.h"
 #include "mc/deps/core/utility/pub_sub/Subscription.h"
-#include "mc/deps/script_core/lifetime_registry/scripting/StrongTypedObjectHandle.h"
-#include "mc/deps/script_core/lifetime_registry/scripting/WeakTypedObjectHandle.h"
-#include "mc/deps/script_core/runtime/scripting/Result.h"
 #include "mc/deps/script_core/scripting/Version.h"
 #include "mc/scripting/modules/minecraft/events/ScriptItemCustomComponentClosureFlags.h"
 #include "mc/scripting/modules/minecraft/items/IScriptItemCustomComponentRegistry.h"
@@ -18,7 +15,6 @@
 // clang-format off
 class ScriptDeferredEventCoordinator;
 class ScriptDeferredEventListener;
-struct ServerScriptManagerEvents;
 namespace ScriptModuleMinecraft { class IScriptItemCustomComponentSignalCollection; }
 namespace ScriptModuleMinecraft { class ScriptCustomComponentParameterCache; }
 namespace ScriptModuleMinecraft { class ScriptItemCustomComponentInterface; }
@@ -30,7 +26,11 @@ namespace ScriptModuleMinecraft { struct ScriptItemCustomComponentReloadNewCompo
 namespace ScriptModuleMinecraft { struct ScriptItemCustomComponentReloadNewEventError; }
 namespace ScriptModuleMinecraft { struct ScriptItemCustomComponentReloadVersionError; }
 namespace Scripting { class WeakLifetimeScope; }
+namespace Scripting { template <typename T0, typename... T1> class Result; }
+namespace Scripting { template <typename T0> class StrongTypedObjectHandle; }
+namespace Scripting { template <typename T0> class WeakTypedObjectHandle; }
 namespace cereal { struct ReflectionCtx; }
+struct ServerScriptManagerEvents;
 // clang-format on
 
 namespace ScriptModuleMinecraft {
@@ -47,39 +47,45 @@ public:
     public:
         // member variables
         // NOLINTBEGIN
-        ::ll::TypedStorage<1, 1, bool>                                                           mRegistered;
-        ::ll::TypedStorage<8, 40, ::Scripting::Version>                                          mClosureFlagsVersion;
-        ::ll::TypedStorage<2, 2, ::ScriptModuleMinecraft::ScriptItemCustomComponentClosureFlags> mClosureFlags;
+        bool                                                           mRegistered;
+        ::Scripting::Version                                           mClosureFlagsVersion;
+        ::ScriptModuleMinecraft::ScriptItemCustomComponentClosureFlags mClosureFlags;
+        // NOLINTEND
+
+    public:
+        // member functions
+        // NOLINTBEGIN
+#if !defined(LL_PLAT_A)
+        MCNAPI ~ComponentInfo();
+#endif
+        // NOLINTEND
+
+    public:
+        // destructor thunk
+        // NOLINTBEGIN
+#if !defined(LL_PLAT_A)
+        MCNAPI void $destructor();
+#endif
         // NOLINTEND
     };
 
 public:
     // member variables
     // NOLINTBEGIN
-    ::ll::TypedStorage<
-        8,
-        64,
-        ::std::unordered_map<::HashedString, ::ScriptModuleMinecraft::ScriptItemCustomComponentRegistry::ComponentInfo>>
-                                                                mKnownComponents;
-    ::ll::TypedStorage<8, 8, ::ScriptDeferredEventCoordinator&> mDeferredEventCoordinator;
-    ::ll::TypedStorage<8, 16, ::ItemRegistryRef const>          mItemRegistry;
-    ::ll::TypedStorage<8, 16, ::Bedrock::PubSub::Subscription>  mItemRegistryInitSubscription;
-    ::ll::TypedStorage<8, 8, ::ScriptModuleMinecraft::ScriptCustomComponentParameterCache&> mParameterCache;
-    ::ll::TypedStorage<8, 8, ::std::unique_ptr<::ScriptModuleMinecraft::IScriptItemCustomComponentSignalCollection>>
-                                                                                   mSignals;
-    ::ll::TypedStorage<8, 24, ::Bedrock::NonOwnerPointer<::cereal::ReflectionCtx>> mCerealContext;
+    ::std::unordered_map<::HashedString, ::ScriptModuleMinecraft::ScriptItemCustomComponentRegistry::ComponentInfo>
+                                                                  mKnownComponents;
+    ::ScriptDeferredEventCoordinator&                             mDeferredEventCoordinator;
+    ::ItemRegistryRef const                                       mItemRegistry;
+    ::Bedrock::PubSub::Subscription                               mItemRegistryInitSubscription;
+    ::ScriptModuleMinecraft::ScriptCustomComponentParameterCache& mParameterCache;
+    ::std::unique_ptr<::ScriptModuleMinecraft::IScriptItemCustomComponentSignalCollection> mSignals;
+    ::Bedrock::NonOwnerPointer<::cereal::ReflectionCtx>                                    mCerealContext;
     // NOLINTEND
-
-public:
-    // prevent constructor by default
-    ScriptItemCustomComponentRegistry& operator=(ScriptItemCustomComponentRegistry const&);
-    ScriptItemCustomComponentRegistry(ScriptItemCustomComponentRegistry const&);
-    ScriptItemCustomComponentRegistry();
 
 public:
     // virtual functions
     // NOLINTBEGIN
-    virtual ~ScriptItemCustomComponentRegistry() /*override*/ = default;
+    virtual ~ScriptItemCustomComponentRegistry() /*override*/;
 
     virtual ::Scripting::Result<
         void,
@@ -128,6 +134,7 @@ public:
 public:
     // member functions
     // NOLINTBEGIN
+#if !defined(LL_PLAT_A)
     MCNAPI ScriptItemCustomComponentRegistry(
         ::ServerScriptManagerEvents&      events,
         ::ScriptDeferredEventCoordinator& deferredEventCoordinator,
@@ -135,6 +142,17 @@ public:
         ::std::unique_ptr<::ScriptModuleMinecraft::IScriptItemCustomComponentSignalCollection>&& signals,
         ::ScriptModuleMinecraft::ScriptCustomComponentParameterCache&                            parameterCache
     );
+#endif
+
+#if defined(LL_PLAT_A)
+    MCNAPI ScriptItemCustomComponentRegistry(
+        ::ServerScriptManagerEvents&      events,
+        ::ScriptDeferredEventCoordinator& deferredEventCoordinator,
+        ::ItemRegistryRef const           itemRegistry,
+        ::std::unique_ptr<::ScriptModuleMinecraft::IScriptItemCustomComponentSignalCollection>&& signals,
+        ::ScriptModuleMinecraft::ScriptCustomComponentParameterCache&                            parameterCache
+    );
+#endif
 
     MCNAPI void _subscribeItemsToComponents();
 
@@ -152,15 +170,50 @@ public:
     // NOLINTEND
 
 public:
+    // special member functions without symbols
+    // NOLINTBEGIN
+    ScriptItemCustomComponentRegistry(::ScriptModuleMinecraft::ScriptItemCustomComponentRegistry const&) = default;
+
+    ::ScriptModuleMinecraft::ScriptItemCustomComponentRegistry&
+    operator=(::ScriptModuleMinecraft::ScriptItemCustomComponentRegistry const&) = default;
+    // NOLINTEND
+
+public:
+    // prevent constructor by default
+    // NOLINTBEGIN
+    ScriptItemCustomComponentRegistry();
+    // NOLINTEND
+
+public:
     // constructor thunks
     // NOLINTBEGIN
-    MCNAPI void* $ctor(
+#if !defined(LL_PLAT_A)
+    MCNAPI void* $constructor(
         ::ServerScriptManagerEvents&      events,
         ::ScriptDeferredEventCoordinator& deferredEventCoordinator,
         ::ItemRegistryRef                 itemRegistry,
         ::std::unique_ptr<::ScriptModuleMinecraft::IScriptItemCustomComponentSignalCollection>&& signals,
         ::ScriptModuleMinecraft::ScriptCustomComponentParameterCache&                            parameterCache
     );
+#endif
+
+#if defined(LL_PLAT_A)
+    MCNAPI void* $constructor(
+        ::ServerScriptManagerEvents&      events,
+        ::ScriptDeferredEventCoordinator& deferredEventCoordinator,
+        ::ItemRegistryRef const           itemRegistry,
+        ::std::unique_ptr<::ScriptModuleMinecraft::IScriptItemCustomComponentSignalCollection>&& signals,
+        ::ScriptModuleMinecraft::ScriptCustomComponentParameterCache&                            parameterCache
+    );
+#endif
+    // NOLINTEND
+
+public:
+    // destructor thunk
+    // NOLINTBEGIN
+#if defined(LL_PLAT_A)
+    MCNAPI void $destructor();
+#endif
     // NOLINTEND
 
 public:
@@ -208,8 +261,18 @@ public:
     MCNAPI void $_onReload();
 
     MCNAPI void $_onScriptInitializationComplete();
+    // NOLINTEND
 
+public:
+    // vftables
+    // NOLINTBEGIN
+#if defined(LL_PLAT_A)
+    MCNAPI static void** $vftable();
 
+    MCNAPI static void** $vftableForIScriptItemCustomComponentWriter();
+
+    MCNAPI static void** $vftableForScriptCustomComponentRegistry();
+#endif
     // NOLINTEND
 };
 

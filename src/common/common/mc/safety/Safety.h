@@ -8,6 +8,7 @@ namespace Bedrock::Safety { class RedactableString; }
 // clang-format on
 
 namespace Bedrock::Safety {
+
 // static variables
 // NOLINTBEGIN
 MCNAPI ::Bedrock::Safety::RedactableString const& EMPTY_REDACTABLE_STRING();

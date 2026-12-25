@@ -20,25 +20,24 @@ class CreateWorldUpsellScreenController : public ::MainMenuScreenController {
 public:
     // member variables
     // NOLINTBEGIN
-    ::ll::TypedStorage<8, 24, ::std::vector<::std::string>>                        mWorldSellingPoints;
-    ::ll::TypedStorage<8, 24, ::std::vector<::std::string>>                        mRealmSellingPoints;
-    ::ll::TypedStorage<4, 4, ::RealmsOfferType>                                    mOfferType;
-    ::ll::TypedStorage<4, 4, ::RealmsOfferPeriod>                                  mOfferPeriod;
-    ::ll::TypedStorage<4, 4, ::RealmsOfferTier>                                    mOfferTier;
-    ::ll::TypedStorage<1, 1, bool>                                                 mFirstTimeShown;
-    ::ll::TypedStorage<1, 1, bool>                                                 mCalledFromPlayScreen;
-    ::ll::TypedStorage<1, 1, bool>                                                 mDirty;
-    ::ll::TypedStorage<1, 1, bool>                                                 mWorldsLoaded;
-    ::ll::TypedStorage<8, 32, ::std::string const>                                 mAdditionalScreenInfo;
-    ::ll::TypedStorage<8, 8, ::std::unique_ptr<::PlatformMultiplayerRestrictions>> mPlatformMultiplayerRestrictions;
-    ::ll::TypedStorage<8, 16, ::std::shared_ptr<::RealmsScreenUtils::RealmsWorldLoadingDetailsGroup>>
-        mRealmsWorldLoadingDetailsGroup;
+    ::std::vector<::std::string>                                           mWorldSellingPoints;
+    ::std::vector<::std::string>                                           mRealmSellingPoints;
+    ::RealmsOfferType                                                      mOfferType;
+    ::RealmsOfferPeriod                                                    mOfferPeriod;
+    ::RealmsOfferTier                                                      mOfferTier;
+    bool                                                                   mFirstTimeShown;
+    bool                                                                   mCalledFromPlayScreen;
+    bool                                                                   mDirty;
+    bool                                                                   mWorldsLoaded;
+    ::std::string const                                                    mAdditionalScreenInfo;
+    ::std::unique_ptr<::PlatformMultiplayerRestrictions>                   mPlatformMultiplayerRestrictions;
+    ::std::shared_ptr<::RealmsScreenUtils::RealmsWorldLoadingDetailsGroup> mRealmsWorldLoadingDetailsGroup;
     // NOLINTEND
 
 public:
     // virtual functions
     // NOLINTBEGIN
-    virtual ~CreateWorldUpsellScreenController() /*override*/ = default;
+    virtual ~CreateWorldUpsellScreenController() /*override*/;
 
     virtual void addStaticScreenVars(::Json::Value& globalVars) /*override*/;
 
@@ -47,6 +46,20 @@ public:
     virtual void onCreation() /*override*/;
 
     virtual ::ui::DirtyFlag tick() /*override*/;
+    // NOLINTEND
+
+public:
+    // prevent constructor by default
+    // NOLINTBEGIN
+    CreateWorldUpsellScreenController();
+    // NOLINTEND
+
+public:
+    // destructor thunk
+    // NOLINTBEGIN
+#if defined(LL_PLAT_A)
+    MCNAPI void $destructor();
+#endif
     // NOLINTEND
 
 public:
@@ -59,5 +72,15 @@ public:
     MCNAPI void $onCreation();
 
     MCNAPI ::ui::DirtyFlag $tick();
+    // NOLINTEND
+
+public:
+    // vftables
+    // NOLINTBEGIN
+#if defined(LL_PLAT_A)
+    MCNAPI static void** $vftable();
+
+    MCNAPI static void** $vftableForEnableNonOwnerReferences();
+#endif
     // NOLINTEND
 };

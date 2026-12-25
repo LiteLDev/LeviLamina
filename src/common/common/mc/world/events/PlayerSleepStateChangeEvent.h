@@ -6,6 +6,6 @@ struct PlayerSleepStateChangeEvent {
 public:
     // member variables
     // NOLINTBEGIN
-    ::ll::TypedStorage<1, 1, bool> mIsSleeping;
+    bool mIsSleeping;
     // NOLINTEND
 };

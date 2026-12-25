@@ -16,7 +16,7 @@ class FlatSurfaceDensityCalculator : public ::IDensityCalculator {
 public:
     // member variables
     // NOLINTBEGIN
-    ::ll::TypedStorage<4, 4, int const> mSurfaceHeight;
+    int const mSurfaceHeight;
     // NOLINTEND
 
 public:
@@ -25,5 +25,17 @@ public:
     virtual ~FlatSurfaceDensityCalculator() /*override*/ = default;
 
     virtual void fill(::DensityVolume&, ::DensityAllocator&, ::DensityCalculators const&) const /*override*/;
+    // NOLINTEND
+
+public:
+    // special member functions without symbols
+    // NOLINTBEGIN
+    explicit FlatSurfaceDensityCalculator(int);
+    // NOLINTEND
+
+public:
+    // prevent constructor by default
+    // NOLINTBEGIN
+    FlatSurfaceDensityCalculator();
     // NOLINTEND
 };

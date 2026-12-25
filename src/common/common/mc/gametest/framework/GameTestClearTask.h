@@ -12,18 +12,12 @@ class GameTestClearTask {
 public:
     // member variables
     // NOLINTBEGIN
-    ::ll::UntypedStorage<4, 24> mUnk5c35f4;
-    ::ll::UntypedStorage<8, 16> mUnkac810e;
-    ::ll::UntypedStorage<1, 1>  mUnkf34dd1;
-    ::ll::UntypedStorage<1, 1>  mUnk142d9b;
-    ::ll::UntypedStorage<8, 96> mUnk4af5fa;
+    ::ll::UntypedStorage<4, 24>                    mUnk6aed2b;
+    ::ll::UntypedStorage<8, 16>                    mUnke738d0;
+    ::ll::UntypedStorage<1, 1>                     mUnkf34dd1;
+    ::ll::UntypedStorage<1, 1>                     mUnk142d9b;
+    ::ll::UntypedStorage<8, LL_PLATVAL_CA(96, 80)> mUnk82aaed;
     // NOLINTEND
-
-public:
-    // prevent constructor by default
-    GameTestClearTask& operator=(GameTestClearTask const&);
-    GameTestClearTask(GameTestClearTask const&);
-    GameTestClearTask();
 
 public:
     // member functions
@@ -32,8 +26,15 @@ public:
     // NOLINTEND
 
 public:
+    // prevent constructor by default
+    // NOLINTBEGIN
+    GameTestClearTask& operator=(GameTestClearTask const&);
+    GameTestClearTask();
+    // NOLINTEND
+
+public:
     // constructor thunks
     // NOLINTBEGIN
-    MCNAPI void* $ctor(::Dimension& dimension, ::BoundingBox const& bounds);
+    MCNAPI void* $constructor(::Dimension& dimension, ::BoundingBox const& bounds);
     // NOLINTEND
 };

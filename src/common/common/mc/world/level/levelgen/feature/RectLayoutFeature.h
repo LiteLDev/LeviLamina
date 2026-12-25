@@ -5,6 +5,7 @@
 // auto generated inclusion list
 #include "mc/deps/game_refs/WeakRef.h"
 #include "mc/world/level/levelgen/feature/IFeature.h"
+#include "mc/world/level/levelgen/feature/gamerefs_feature/GameRefsFeature.h"
 
 // auto generated forward declare list
 // clang-format off
@@ -23,32 +24,48 @@ public:
     public:
         // member variables
         // NOLINTBEGIN
-        ::ll::TypedStorage<8, 24, ::WeakRef<::IFeature>> mFeatureRef;
-        ::ll::TypedStorage<4, 4, int>                    mX;
-        ::ll::TypedStorage<4, 4, int>                    mY;
-        ::ll::TypedStorage<4, 4, int>                    mWidth;
-        ::ll::TypedStorage<4, 4, int>                    mHeight;
+        ::WeakRef<::IFeature> mFeatureRef;
+        int                   mX;
+        int                   mY;
+        int                   mWidth;
+        int                   mHeight;
         // NOLINTEND
     };
 
 public:
     // member variables
     // NOLINTBEGIN
-    ::ll::TypedStorage<8, 24, ::std::vector<::RectLayoutFeature::FeatureArea>> mFeatureAreaCollection;
-    ::ll::TypedStorage<4, 4, float>                                            mPercentageEmptySpace;
+    ::std::vector<::RectLayoutFeature::FeatureArea> mFeatureAreaCollection;
+    float                                           mPercentageEmptySpace;
     // NOLINTEND
 
 public:
     // virtual functions
     // NOLINTBEGIN
     virtual ::std::optional<::BlockPos> place(::IFeature::PlacementContext const& context) const /*override*/;
+
+    virtual ~RectLayoutFeature() /*override*/ = default;
+    // NOLINTEND
+
+public:
+    // destructor thunk
+    // NOLINTBEGIN
+#if defined(LL_PLAT_A)
+    MCNAPI void $destructor();
+#endif
     // NOLINTEND
 
 public:
     // virtual function thunks
     // NOLINTBEGIN
     MCNAPI ::std::optional<::BlockPos> $place(::IFeature::PlacementContext const& context) const;
+    // NOLINTEND
 
-
+public:
+    // vftables
+    // NOLINTBEGIN
+#if defined(LL_PLAT_A)
+    MCNAPI static void** $vftable();
+#endif
     // NOLINTEND
 };

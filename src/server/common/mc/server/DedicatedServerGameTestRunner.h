@@ -2,40 +2,64 @@
 
 #include "mc/_HeaderOutputPredefine.h"
 
+// auto generated forward declare list
+// clang-format off
+class Level;
+class MinecraftGameTest;
+class ServerInstance;
+class TestConfig;
+// clang-format on
+
 class DedicatedServerGameTestRunner {
 public:
     // member variables
     // NOLINTBEGIN
-    ::ll::UntypedStorage<8, 120> mUnk67324a;
-    ::ll::UntypedStorage<8, 152> mUnkd3a2d2;
-    ::ll::UntypedStorage<8, 64>  mUnk3ffb72;
-    ::ll::UntypedStorage<8, 64>  mUnk32e7ac;
-    ::ll::UntypedStorage<1, 1>   mUnka6cf52;
-    ::ll::UntypedStorage<8, 8>   mUnka26d55;
-    ::ll::UntypedStorage<8, 16>  mUnk8dd78f;
-    ::ll::UntypedStorage<8, 8>   mUnkf8a851;
-    ::ll::UntypedStorage<8, 8>   mUnkc340eb;
-    ::ll::UntypedStorage<8, 8>   mUnk7247f6;
+    ::ll::UntypedStorage<8, 120> mUnkec49a5;
+    ::ll::UntypedStorage<8, 152> mUnka9f54f;
+    ::ll::UntypedStorage<8, 64>  mUnk608d9a;
+    ::ll::UntypedStorage<8, 64>  mUnkc4512b;
+    ::ll::UntypedStorage<1, 1>   mUnkbd05c0;
+    ::ll::UntypedStorage<8, 8>   mUnke1e4b6;
+    ::ll::UntypedStorage<8, 16>  mUnk277af4;
+    ::ll::UntypedStorage<8, 8>   mUnkbeb63a;
+    ::ll::UntypedStorage<8, 8>   mUnkd0b4b1;
+    ::ll::UntypedStorage<8, 8>   mUnk2dc78f;
     ::ll::UntypedStorage<1, 1>   mUnke03888;
     ::ll::UntypedStorage<1, 1>   mUnkdb76a0;
-    ::ll::UntypedStorage<4, 4>   mUnk1da246;
+    ::ll::UntypedStorage<4, 4>   mUnk68671a;
     // NOLINTEND
-
-public:
-    // prevent constructor by default
-    DedicatedServerGameTestRunner& operator=(DedicatedServerGameTestRunner const&);
-    DedicatedServerGameTestRunner(DedicatedServerGameTestRunner const&);
-    DedicatedServerGameTestRunner();
 
 public:
     // member functions
     // NOLINTBEGIN
+    MCNAPI ~DedicatedServerGameTestRunner();
+
     MCNAPI bool _saveReport();
+    // NOLINTEND
+
+public:
+    // special member functions without symbols
+    // NOLINTBEGIN
+    DedicatedServerGameTestRunner(::TestConfig const&, ::MinecraftGameTest&, ::ServerInstance&, ::Level&);
+    // NOLINTEND
+
+public:
+    // prevent constructor by default
+    // NOLINTBEGIN
+    DedicatedServerGameTestRunner& operator=(DedicatedServerGameTestRunner const&);
+    DedicatedServerGameTestRunner();
+    DedicatedServerGameTestRunner(DedicatedServerGameTestRunner const&);
     // NOLINTEND
 
 public:
     // static functions
     // NOLINTBEGIN
     MCNAPI static bool _writeFile(::std::string const& fileName, ::std::string const& contents);
+    // NOLINTEND
+
+public:
+    // destructor thunk
+    // NOLINTBEGIN
+    MCNAPI void $destructor();
     // NOLINTEND
 };

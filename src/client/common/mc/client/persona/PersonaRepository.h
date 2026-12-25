@@ -7,11 +7,8 @@
 #include "mc/client/persona/IPersonaRepository.h"
 #include "mc/client/persona/character/ICharacterCollection.h"
 #include "mc/client/persona/character/IPersonaCharacterEditor.h"
-#include "mc/client/persona/defaults/DefaultAppearanceManager.h"
 #include "mc/client/persona/piece_loading/IPersonaPiecePackLoader.h"
 #include "mc/deps/core/file/PathBuffer.h"
-#include "mc/deps/core/threading/Async.h"
-#include "mc/deps/core/threading/AsyncPromise.h"
 #include "mc/deps/core/utility/NonOwnerPointer.h"
 #include "mc/deps/shared_types/persona/ArmSizeType.h"
 #include "mc/deps/shared_types/persona/BodySizeType.h"
@@ -55,13 +52,13 @@ class SkinHandle;
 class StoreCatalogRepository;
 class TaskGroup;
 class TintMapColor;
-struct PersonaCharacter;
-struct TextureHotReloader;
+namespace Bedrock::Threading { template <typename T0> class Async; }
 namespace Json { class Value; }
 namespace Social { class XboxLiveUser; }
 namespace mce { class Color; }
 namespace persona { class AchievementOfferCollectionManager; }
 namespace persona { class CharacterCollection; }
+namespace persona { class DefaultAppearanceManager; }
 namespace persona { class PendingAppearance; }
 namespace persona { class PersonaCharacterHandleArray; }
 namespace persona { class PieceHandle; }
@@ -73,6 +70,8 @@ namespace persona { struct PieceToChange; }
 namespace persona::color { class ColorInfo; }
 namespace persona::debug { class PersonaDebugApi; }
 namespace splitscreen { class SplitscreenJsonAppearanceManager; }
+struct PersonaCharacter;
+struct TextureHotReloader;
 // clang-format on
 
 class PersonaRepository : public ::IPersonaRepository,
@@ -83,24 +82,45 @@ class PersonaRepository : public ::IPersonaRepository,
 public:
     // PersonaRepository inner types declare
     // clang-format off
-    struct StartupParams;
     struct PendingPieceDownloadBatch;
+    struct StartupParams;
     // clang-format on
 
     // PersonaRepository inner types define
+    struct PendingPieceDownloadBatch {
+    public:
+        // member variables
+        // NOLINTBEGIN
+        ::std::vector<::std::string>       mPieceIds;
+        ::std::shared_ptr<::DlcBatchModel> mDlcBatch;
+        // NOLINTEND
+
+    public:
+        // member functions
+        // NOLINTBEGIN
+        MCNAPI ~PendingPieceDownloadBatch();
+        // NOLINTEND
+
+    public:
+        // destructor thunk
+        // NOLINTBEGIN
+        MCNAPI void $destructor();
+        // NOLINTEND
+    };
+
     struct StartupParams {
     public:
         // member variables
         // NOLINTBEGIN
-        ::ll::TypedStorage<8, 32, ::Core::PathBuffer<::std::string>>                     mPersonaDefaultPath;
-        ::ll::TypedStorage<8, 32, ::Core::PathBuffer<::std::string>>                     mPersonaPremiumPath;
-        ::ll::TypedStorage<8, 32, ::Core::PathBuffer<::std::string>>                     mPersonaPremiumDevPath;
-        ::ll::TypedStorage<8, 32, ::Core::PathBuffer<::std::string>>                     mDevelopmentPacksPath;
-        ::ll::TypedStorage<8, 24, ::std::vector<::Core::PathBuffer<::std::string>>>      mLegacyPersonaPremiumPaths;
-        ::ll::TypedStorage<8, 24, ::Bedrock::NotNullNonOwnerPtr<::IPackSourceFactory>>   mSourceFactory;
-        ::ll::TypedStorage<8, 24, ::Bedrock::NotNullNonOwnerPtr<::IPackManifestFactory>> mManifestFactory;
-        ::ll::TypedStorage<8, 24, ::Bedrock::NotNullNonOwnerPtr<::IContentKeyProvider const>> mKeyProvider;
-        ::ll::TypedStorage<8, 16, ::std::shared_ptr<::ActorAnimationGroup>>                   mActorAnimationGroup;
+        ::Core::PathBuffer<::std::string>                          mPersonaDefaultPath;
+        ::Core::PathBuffer<::std::string>                          mPersonaPremiumPath;
+        ::Core::PathBuffer<::std::string>                          mPersonaPremiumDevPath;
+        ::Core::PathBuffer<::std::string>                          mDevelopmentPacksPath;
+        ::std::vector<::Core::PathBuffer<::std::string>>           mLegacyPersonaPremiumPaths;
+        ::Bedrock::NotNullNonOwnerPtr<::IPackSourceFactory>        mSourceFactory;
+        ::Bedrock::NotNullNonOwnerPtr<::IPackManifestFactory>      mManifestFactory;
+        ::Bedrock::NotNullNonOwnerPtr<::IContentKeyProvider const> mKeyProvider;
+        ::std::shared_ptr<::ActorAnimationGroup>                   mActorAnimationGroup;
         // NOLINTEND
 
     public:
@@ -112,62 +132,46 @@ public:
     public:
         // destructor thunk
         // NOLINTBEGIN
-        MCNAPI void $dtor();
-        // NOLINTEND
-    };
-
-    struct PendingPieceDownloadBatch {
-    public:
-        // member variables
-        // NOLINTBEGIN
-        ::ll::TypedStorage<8, 24, ::std::vector<::std::string>>       mPieceIds;
-        ::ll::TypedStorage<8, 16, ::std::shared_ptr<::DlcBatchModel>> mDlcBatch;
+        MCNAPI void $destructor();
         // NOLINTEND
     };
 
 public:
     // member variables
     // NOLINTBEGIN
-    ::ll::TypedStorage<8, 8, ::std::unique_ptr<::IPersonaImageProvider>>                         mImageProvider;
-    ::ll::TypedStorage<8, 16, ::gsl::not_null<::std::shared_ptr<::ISkinRepository>>>             mSkinRepository;
-    ::ll::TypedStorage<8, 24, ::Bedrock::NotNullNonOwnerPtr<::ResourceLoadManager>>              mResourceLoadManager;
-    ::ll::TypedStorage<8, 24, ::Bedrock::NotNullNonOwnerPtr<::IMinecraftEventing>>               mEventing;
-    ::ll::TypedStorage<8, 24, ::Bedrock::NonOwnerPointer<::StoreCatalogRepository>>              mStoreCatalog;
-    ::ll::TypedStorage<8, 24, ::Bedrock::NonOwnerPointer<::IContentAcquisition>>                 mContentAcquisition;
-    ::ll::TypedStorage<8, 8, ::gsl::not_null<::std::unique_ptr<::TaskGroup>>>                    mTaskGroup;
-    ::ll::TypedStorage<8, 8, ::gsl::not_null<::std::unique_ptr<::PersonaPiecePackLoader>>>       mPiecePackLoader;
-    ::ll::TypedStorage<8, 8, ::gsl::not_null<::std::unique_ptr<::PersonaGeometryBuilder>>>       mGeometryBuilder;
-    ::ll::TypedStorage<8, 8, ::gsl::not_null<::std::unique_ptr<::PersonaTextureBuilder>>>        mTextureBuilder;
-    ::ll::TypedStorage<8, 8, ::gsl::not_null<::std::unique_ptr<::PersonaOfflineCache>>>          mOfflineCache;
-    ::ll::TypedStorage<8, 8, ::gsl::not_null<::std::unique_ptr<::PersonaSkinRegistrar>>>         mSkinRegistrar;
-    ::ll::TypedStorage<8, 8, ::gsl::not_null<::std::unique_ptr<::persona::CharacterCollection>>> mCharacterRepository;
-    ::ll::TypedStorage<8, 8, ::gsl::not_null<::std::unique_ptr<::PersonaCharacterEditor>>>       mCharacterEditor;
-    ::ll::TypedStorage<8, 16, ::std::shared_ptr<::persona::debug::PersonaDebugApi>>              mDebugApi;
-    ::ll::TypedStorage<8, 8, ::std::unique_ptr<::splitscreen::SplitscreenJsonAppearanceManager>>
-        mSplitscreenAppearanceManager;
-    ::ll::TypedStorage<8, 16, ::std::shared_ptr<::persona::AchievementOfferCollectionManager>>
-                                                                   mAchievementOfferCollectionManager;
-    ::ll::TypedStorage<8, 48, ::persona::DefaultAppearanceManager> mPersonaDefaults;
-    ::ll::TypedStorage<8, 64, ::std::unordered_map<uint, ::persona::PendingAppearance>> mLoadingPersonaAppearances;
-    ::ll::TypedStorage<8, 80, ::std::mutex>                                             mLoadingPersonaAppearancesLock;
-    ::ll::TypedStorage<8, 24, ::std::vector<::PersonaRepository::PendingPieceDownloadBatch>>
-                                                                        mPendingPieceDownloadBatches;
-    ::ll::TypedStorage<8, 64, ::std::unordered_set<::mce::UUID>>        mAllQueuedPieceDownloads;
-    ::ll::TypedStorage<8, 80, ::std::mutex>                             mEmoteParseLock;
-    ::ll::TypedStorage<8, 24, ::std::vector<uint>>                      mGeneralErrorQueue;
-    ::ll::TypedStorage<8, 8, int64>                                     mGeneralErrorTimer;
-    ::ll::TypedStorage<1, 1, bool>                                      mInitialized;
-    ::ll::TypedStorage<8, 24, ::Bedrock::Threading::AsyncPromise<void>> mInitPromise;
+    ::std::unique_ptr<::IPersonaImageProvider>                         mImageProvider;
+    ::gsl::not_null<::std::shared_ptr<::ISkinRepository>>              mSkinRepository;
+    ::Bedrock::NotNullNonOwnerPtr<::ResourceLoadManager>               mResourceLoadManager;
+    ::Bedrock::NotNullNonOwnerPtr<::IMinecraftEventing>                mEventing;
+    ::Bedrock::NonOwnerPointer<::StoreCatalogRepository>               mStoreCatalog;
+    ::Bedrock::NonOwnerPointer<::IContentAcquisition>                  mContentAcquisition;
+    ::gsl::not_null<::std::unique_ptr<::TaskGroup>>                    mTaskGroup;
+    ::gsl::not_null<::std::unique_ptr<::PersonaPiecePackLoader>>       mPiecePackLoader;
+    ::gsl::not_null<::std::unique_ptr<::PersonaGeometryBuilder>>       mGeometryBuilder;
+    ::gsl::not_null<::std::unique_ptr<::PersonaTextureBuilder>>        mTextureBuilder;
+    ::gsl::not_null<::std::unique_ptr<::PersonaOfflineCache>>          mOfflineCache;
+    ::gsl::not_null<::std::unique_ptr<::PersonaSkinRegistrar>>         mSkinRegistrar;
+    ::gsl::not_null<::std::unique_ptr<::persona::CharacterCollection>> mCharacterRepository;
+    ::gsl::not_null<::std::unique_ptr<::PersonaCharacterEditor>>       mCharacterEditor;
+    ::std::shared_ptr<::persona::debug::PersonaDebugApi>               mDebugApi;
+    ::std::unique_ptr<::splitscreen::SplitscreenJsonAppearanceManager> mSplitscreenAppearanceManager;
+    ::std::shared_ptr<::persona::AchievementOfferCollectionManager>    mAchievementOfferCollectionManager;
+    ::ll::UntypedStorage<8, 48>                                        mPersonaDefaults;
+    ::std::unordered_map<uint, ::persona::PendingAppearance>           mLoadingPersonaAppearances;
+    ::std::mutex                                                       mLoadingPersonaAppearancesLock;
+    ::std::vector<::PersonaRepository::PendingPieceDownloadBatch>      mPendingPieceDownloadBatches;
+    ::std::unordered_set<::mce::UUID>                                  mAllQueuedPieceDownloads;
+    ::std::mutex                                                       mEmoteParseLock;
+    ::std::vector<uint>                                                mGeneralErrorQueue;
+    int64                                                              mGeneralErrorTimer;
+    bool                                                               mInitialized;
+    ::ll::UntypedStorage<8, 24>                                        mInitPromise;
     // NOLINTEND
-
-public:
-    // prevent constructor by default
-    PersonaRepository();
 
 public:
     // virtual functions
     // NOLINTBEGIN
-    virtual ~PersonaRepository() /*override*/ = default;
+    virtual ~PersonaRepository() /*override*/;
 
     virtual bool isInitialized() const /*override*/;
 
@@ -205,12 +209,23 @@ public:
         ::std::function<void(::std::string const&)> callback
     ) /*override*/;
 
+#if defined(LL_PLAT_C)
+    virtual ::SkinHandle createAStartingPersona(
+        ::persona::ProfileType                      profileType,
+        ::std::string const&                        playFabId,
+        uint                                        defaultAppearanceIndex,
+        ::std::function<void(::std::string const&)> callback
+    ) /*override*/;
+#endif
+
+#if defined(LL_PLAT_A)
     virtual ::SkinHandle createAStartingPersona(
         ::persona::ProfileType                      profileType,
         ::std::string const&                        playFabId,
         uint const                                  defaultAppearanceIndex,
         ::std::function<void(::std::string const&)> callback
     ) /*override*/;
+#endif
 
     virtual ::SkinHandle createAStartingPersona(
         ::persona::ProfileType                      profileType,
@@ -240,8 +255,15 @@ public:
     virtual void
     createSplitscreenUser(::std::string xuid, int splitscreenID, ::Json::Value&& appearanceData) /*override*/;
 
+#if defined(LL_PLAT_C)
+    virtual ::PersonaAppearance const
+    getSplitscreenAppearance(::std::string const& xuid, int controllerID) /*override*/;
+#endif
+
+#if defined(LL_PLAT_A)
     virtual ::PersonaAppearance const
     getSplitscreenAppearance(::std::string const& xuid, int const controllerID) /*override*/;
+#endif
 
     virtual void saveSplitscreenAppearanceData(
         ::std::string const& xuid,
@@ -251,10 +273,19 @@ public:
 
     virtual void loadDefaultCharactersIfNeeded() /*override*/;
 
+#if defined(LL_PLAT_C)
+    virtual void addToOfflinePersonaCatalogMap(
+        ::persona::PieceOfferWrapper const& personaOffer,
+        ::std::string                       playfabId
+    ) /*override*/;
+#endif
+
+#if defined(LL_PLAT_A)
     virtual void addToOfflinePersonaCatalogMap(
         ::persona::PieceOfferWrapper const& personaOffer,
         ::std::string const                 playfabId
     ) /*override*/;
+#endif
 
     virtual ::std::vector<::std::string> const
     getAllPiecesFromOfflineMapForPlayfabId(::std::string const& playfabId) const /*override*/;
@@ -281,6 +312,19 @@ public:
 
     virtual void removeCharacter(::persona::PersonaCharacterHandle const& handle) /*override*/;
 
+#if defined(LL_PLAT_C)
+    virtual void changePiece(
+        ::persona::PersonaCharacterHandle const& currentCharacter,
+        ::SharedTypes::persona::PieceType        pieceType,
+        ::mce::UUID const&                       pieceId,
+        ::std::string const&                     productId,
+        ::persona::FreeItemState const&          freeItemState,
+        ::SharedTypes::persona::PieceSide        side,
+        ::std::function<void(bool)>              callback
+    ) /*override*/;
+#endif
+
+#if defined(LL_PLAT_A)
     virtual void changePiece(
         ::persona::PersonaCharacterHandle const& currentCharacter,
         ::SharedTypes::persona::PieceType const  pieceType,
@@ -290,6 +334,7 @@ public:
         ::SharedTypes::persona::PieceSide        side,
         ::std::function<void(bool)>              callback
     ) /*override*/;
+#endif
 
     virtual void changePieces(
         ::persona::PersonaCharacterHandle const&       currentCharacter,
@@ -297,12 +342,23 @@ public:
         ::std::function<void(bool)>                    callback
     ) /*override*/;
 
+#if defined(LL_PLAT_C)
+    virtual void removePieceByType(
+        ::persona::PersonaCharacterHandle const& currentCharacter,
+        ::SharedTypes::persona::PieceType        pieceTypeToRemove,
+        ::SharedTypes::persona::PieceSide        side,
+        ::std::function<void(bool)>              callback
+    ) /*override*/;
+#endif
+
+#if defined(LL_PLAT_A)
     virtual void removePieceByType(
         ::persona::PersonaCharacterHandle const& currentCharacter,
         ::SharedTypes::persona::PieceType const  pieceTypeToRemove,
         ::SharedTypes::persona::PieceSide const  side,
         ::std::function<void(bool)>              callback
     ) /*override*/;
+#endif
 
     virtual void changeEmote(
         ::persona::PersonaCharacterHandle const& currentCharacter,
@@ -339,6 +395,17 @@ public:
         ::std::function<void(bool)>                 callback
     ) /*override*/;
 
+#if defined(LL_PLAT_C)
+    virtual void changePersonaTintColor(
+        ::persona::PersonaCharacterHandle const& currentCharacter,
+        ::SharedTypes::persona::PieceType        pieceType,
+        ::mce::Color const&                      color,
+        ushort                                   channel,
+        ::std::function<void(bool)>              callback
+    ) /*override*/;
+#endif
+
+#if defined(LL_PLAT_A)
     virtual void changePersonaTintColor(
         ::persona::PersonaCharacterHandle const& currentCharacter,
         ::SharedTypes::persona::PieceType const  pieceType,
@@ -346,13 +413,25 @@ public:
         ushort                                   channel,
         ::std::function<void(bool)>              callback
     ) /*override*/;
+#endif
 
+#if defined(LL_PLAT_C)
+    virtual void changePersonaTintColors(
+        ::persona::PersonaCharacterHandle const&          currentCharacter,
+        ::SharedTypes::persona::PieceType                 pieceType,
+        ::std::vector<::persona::color::ColorInfo> const& tintColors,
+        ::std::function<void(bool)>                       callback
+    ) /*override*/;
+#endif
+
+#if defined(LL_PLAT_A)
     virtual void changePersonaTintColors(
         ::persona::PersonaCharacterHandle const&          currentCharacter,
         ::SharedTypes::persona::PieceType const           pieceType,
         ::std::vector<::persona::color::ColorInfo> const& tintColors,
         ::std::function<void(bool)>                       callback
     ) /*override*/;
+#endif
 
     virtual void savePersonaItems(::persona::PersonaCharacterHandle const& characterHandle) /*override*/;
 
@@ -379,8 +458,15 @@ public:
         ::std::function<void(bool)> callback
     ) /*override*/;
 
+#if defined(LL_PLAT_C)
+    virtual ::PersonaPiece const&
+    getPieceFromClassicSkin(::std::string const& skinSerializedName, bool reportFailure) const /*override*/;
+#endif
+
+#if defined(LL_PLAT_A)
     virtual ::PersonaPiece const&
     getPieceFromClassicSkin(::std::string const& skinSerializedName, bool const reportFailure) const /*override*/;
+#endif
 
     virtual ::persona::PieceHandle getPieceHandle(::std::string const& pieceId) const /*override*/;
 
@@ -436,11 +522,13 @@ public:
 
     MCNAPI ::PersonaAppearance _createAppearanceFromJson(::Json::Value const& valueAppearance);
 
+#if defined(LL_PLAT_C)
     MCNAPI ::persona::AchievementOfferCollectionManager& _initializeAchievementCollectionOfferManagerIfNeeded(
         ::Bedrock::NotNullNonOwnerPtr<::StoreCatalogRepository> storeRepo,
         ::Social::XboxLiveUser&                                 xboxLiveUser,
         ::IOptionRegistry&                                      options
     );
+#endif
 
     MCNAPI void _processEmotesFromLoadedPieces(
         ::std::vector<::std::string> const&      loadedPieces,
@@ -462,6 +550,16 @@ public:
     MCNAPI ::persona::AchievementOfferCollectionManager&
     getAchievementOfferCollectionManager(::Social::XboxLiveUser& xboxLiveUser, ::IOptionRegistry& options);
 
+#if defined(LL_PLAT_A)
+    MCNAPI ::std::optional<::std::string> getCoCoEntityIdentifier(::mce::UUID const& pieceId) const;
+
+    MCNAPI bool isSplitscreenAppearanceManagerReady();
+
+    MCNAPI void onAppResumed();
+
+    MCNAPI void onAppSuspended();
+#endif
+
     MCNAPI void onStoreCatalogReady(
         ::Bedrock::NotNullNonOwnerPtr<::StoreCatalogRepository> storeCatalog,
         ::Bedrock::NotNullNonOwnerPtr<::IContentAcquisition>    contentAcquisition,
@@ -470,9 +568,33 @@ public:
     // NOLINTEND
 
 public:
+    // special member functions without symbols
+    // NOLINTBEGIN
+    PersonaRepository(::PersonaRepository const&) = default;
+
+    ::PersonaRepository& operator=(::PersonaRepository const&) = default;
+    // NOLINTEND
+
+public:
+    // prevent constructor by default
+    // NOLINTBEGIN
+    PersonaRepository();
+    // NOLINTEND
+
+public:
+    // static functions
+    // NOLINTBEGIN
+#if defined(LL_PLAT_A)
+    MCNAPI static ::Core::PathBuffer<::std::string> getPersonaDevPath();
+
+    MCNAPI static ::Core::PathBuffer<::std::string> getPersonaPath();
+#endif
+    // NOLINTEND
+
+public:
     // constructor thunks
     // NOLINTBEGIN
-    MCNAPI void* $ctor(
+    MCNAPI void* $constructor(
         ::std::unique_ptr<::IPersonaImageProvider>                imageProvider,
         ::std::unique_ptr<::IPersonaRenderResourceProvider>       renderResourceProvider,
         ::std::shared_ptr<::ISkinRepository>                      skinRepository,
@@ -487,6 +609,14 @@ public:
     // NOLINTEND
 
 public:
+    // destructor thunk
+    // NOLINTBEGIN
+#if defined(LL_PLAT_A)
+    MCNAPI void $destructor();
+#endif
+    // NOLINTEND
+
+public:
     // virtual function thunks
     // NOLINTBEGIN
     MCNAPI bool $isInitialized() const;
@@ -497,7 +627,7 @@ public:
 
     MCNAPI bool $isLoadingAppearance(::persona::PersonaCharacterHandle const& handle) const;
 
-    MCNAPI ::persona::PersonaCharacterHandle $createPersonaOnUser(
+    LL_PLATVAL_SC(MCNAPI, MCAPI)::persona::PersonaCharacterHandle $createPersonaOnUser(
         ::persona::ProfileType                      profileType,
         ::PersonaAppearance const&                  appearance,
         ::std::string const&                        playFabId,
@@ -518,19 +648,30 @@ public:
         ::SharedTypes::persona::ArmSizeType const&                                     armSize
     );
 
-    MCNAPI ::SkinHandle $createPersona(
+    LL_PLATVAL_SC(MCNAPI, MCAPI)::SkinHandle $createPersona(
         ::persona::ProfileType                      profileType,
         ::PersonaAppearance const&                  newAppearance,
         ::std::string const&                        playFabId,
         ::std::function<void(::std::string const&)> callback
     );
 
+#if defined(LL_PLAT_C)
+    MCNAPI ::SkinHandle $createAStartingPersona(
+        ::persona::ProfileType                      profileType,
+        ::std::string const&                        playFabId,
+        uint                                        defaultAppearanceIndex,
+        ::std::function<void(::std::string const&)> callback
+    );
+#endif
+
+#if defined(LL_PLAT_A)
     MCNAPI ::SkinHandle $createAStartingPersona(
         ::persona::ProfileType                      profileType,
         ::std::string const&                        playFabId,
         uint const                                  defaultAppearanceIndex,
         ::std::function<void(::std::string const&)> callback
     );
+#endif
 
     MCNAPI ::SkinHandle $createAStartingPersona(
         ::persona::ProfileType                      profileType,
@@ -557,17 +698,31 @@ public:
 
     MCNAPI ::persona::DefaultAppearanceManager const& $getDefaultAppearanceManager() const;
 
-    MCNAPI void $createSplitscreenUser(::std::string xuid, int splitscreenID, ::Json::Value&& appearanceData);
+    LL_PLATVAL_SC(MCNAPI, MCAPI)
+    void $createSplitscreenUser(::std::string xuid, int splitscreenID, ::Json::Value&& appearanceData);
 
+#if defined(LL_PLAT_C)
+    MCAPI ::PersonaAppearance const $getSplitscreenAppearance(::std::string const& xuid, int controllerID);
+#endif
+
+#if defined(LL_PLAT_A)
     MCNAPI ::PersonaAppearance const $getSplitscreenAppearance(::std::string const& xuid, int const controllerID);
+#endif
 
     MCNAPI void
     $saveSplitscreenAppearanceData(::std::string const& xuid, int splitscreenID, ::Json::Value&& appearanceData);
 
     MCNAPI void $loadDefaultCharactersIfNeeded();
 
+#if defined(LL_PLAT_C)
+    MCNAPI void
+    $addToOfflinePersonaCatalogMap(::persona::PieceOfferWrapper const& personaOffer, ::std::string playfabId);
+#endif
+
+#if defined(LL_PLAT_A)
     MCNAPI void
     $addToOfflinePersonaCatalogMap(::persona::PieceOfferWrapper const& personaOffer, ::std::string const playfabId);
+#endif
 
     MCNAPI ::std::vector<::std::string> const
     $getAllPiecesFromOfflineMapForPlayfabId(::std::string const& playfabId) const;
@@ -593,6 +748,19 @@ public:
 
     MCNAPI void $removeCharacter(::persona::PersonaCharacterHandle const& handle);
 
+#if defined(LL_PLAT_C)
+    MCNAPI void $changePiece(
+        ::persona::PersonaCharacterHandle const& currentCharacter,
+        ::SharedTypes::persona::PieceType        pieceType,
+        ::mce::UUID const&                       pieceId,
+        ::std::string const&                     productId,
+        ::persona::FreeItemState const&          freeItemState,
+        ::SharedTypes::persona::PieceSide        side,
+        ::std::function<void(bool)>              callback
+    );
+#endif
+
+#if defined(LL_PLAT_A)
     MCNAPI void $changePiece(
         ::persona::PersonaCharacterHandle const& currentCharacter,
         ::SharedTypes::persona::PieceType const  pieceType,
@@ -602,6 +770,7 @@ public:
         ::SharedTypes::persona::PieceSide        side,
         ::std::function<void(bool)>              callback
     );
+#endif
 
     MCNAPI void $changePieces(
         ::persona::PersonaCharacterHandle const&       currentCharacter,
@@ -609,12 +778,23 @@ public:
         ::std::function<void(bool)>                    callback
     );
 
+#if defined(LL_PLAT_C)
+    MCNAPI void $removePieceByType(
+        ::persona::PersonaCharacterHandle const& currentCharacter,
+        ::SharedTypes::persona::PieceType        pieceTypeToRemove,
+        ::SharedTypes::persona::PieceSide        side,
+        ::std::function<void(bool)>              callback
+    );
+#endif
+
+#if defined(LL_PLAT_A)
     MCNAPI void $removePieceByType(
         ::persona::PersonaCharacterHandle const& currentCharacter,
         ::SharedTypes::persona::PieceType const  pieceTypeToRemove,
         ::SharedTypes::persona::PieceSide const  side,
         ::std::function<void(bool)>              callback
     );
+#endif
 
     MCNAPI void $changeEmote(
         ::persona::PersonaCharacterHandle const& currentCharacter,
@@ -646,6 +826,17 @@ public:
         ::std::function<void(bool)>                 callback
     );
 
+#if defined(LL_PLAT_C)
+    MCNAPI void $changePersonaTintColor(
+        ::persona::PersonaCharacterHandle const& currentCharacter,
+        ::SharedTypes::persona::PieceType        pieceType,
+        ::mce::Color const&                      color,
+        ushort                                   channel,
+        ::std::function<void(bool)>              callback
+    );
+#endif
+
+#if defined(LL_PLAT_A)
     MCNAPI void $changePersonaTintColor(
         ::persona::PersonaCharacterHandle const& currentCharacter,
         ::SharedTypes::persona::PieceType const  pieceType,
@@ -653,13 +844,25 @@ public:
         ushort                                   channel,
         ::std::function<void(bool)>              callback
     );
+#endif
 
+#if defined(LL_PLAT_C)
+    MCNAPI void $changePersonaTintColors(
+        ::persona::PersonaCharacterHandle const&          currentCharacter,
+        ::SharedTypes::persona::PieceType                 pieceType,
+        ::std::vector<::persona::color::ColorInfo> const& tintColors,
+        ::std::function<void(bool)>                       callback
+    );
+#endif
+
+#if defined(LL_PLAT_A)
     MCNAPI void $changePersonaTintColors(
         ::persona::PersonaCharacterHandle const&          currentCharacter,
         ::SharedTypes::persona::PieceType const           pieceType,
         ::std::vector<::persona::color::ColorInfo> const& tintColors,
         ::std::function<void(bool)>                       callback
     );
+#endif
 
     MCNAPI void $savePersonaItems(::persona::PersonaCharacterHandle const& characterHandle);
 
@@ -684,8 +887,15 @@ public:
         ::std::function<void(bool)> callback
     );
 
+#if defined(LL_PLAT_C)
+    MCNAPI ::PersonaPiece const&
+    $getPieceFromClassicSkin(::std::string const& skinSerializedName, bool reportFailure) const;
+#endif
+
+#if defined(LL_PLAT_A)
     MCNAPI ::PersonaPiece const&
     $getPieceFromClassicSkin(::std::string const& skinSerializedName, bool const reportFailure) const;
+#endif
 
     MCNAPI ::persona::PieceHandle $getPieceHandle(::std::string const& pieceId) const;
 
@@ -719,5 +929,21 @@ public:
     MCNAPI ::std::shared_ptr<::persona::debug::PersonaDebugApi> $getPersonaDebugApi();
 
     MCNAPI ::PersonaCharacter& $_addCharacter(::persona::ProfileType profileType, ::std::string const& playFabId);
+    // NOLINTEND
+
+public:
+    // vftables
+    // NOLINTBEGIN
+#if defined(LL_PLAT_A)
+    MCNAPI static void** $vftable();
+
+    MCNAPI static void** $vftableForIPersonaCharacterEditor();
+
+    MCNAPI static void** $vftableForIPersonaPiecePackLoader();
+
+    MCNAPI static void** $vftableForIPersonaPieceProvider();
+
+    MCNAPI static void** $vftableForICharacterCollection();
+#endif
     // NOLINTEND
 };

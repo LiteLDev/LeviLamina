@@ -8,7 +8,7 @@ struct ErrorResult {
 public:
     // member variables
     // NOLINTBEGIN
-    ::ll::TypedStorage<4, 4, uint> code;
+    uint code;
     // NOLINTEND
 };
 

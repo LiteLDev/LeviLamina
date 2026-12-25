@@ -9,7 +9,15 @@ struct TakeItemActorPacketPayload {
 public:
     // member variables
     // NOLINTBEGIN
-    ::ll::TypedStorage<8, 8, ::ActorRuntimeID> mItemId;
-    ::ll::TypedStorage<8, 8, ::ActorRuntimeID> mActorId;
+    ::ActorRuntimeID mItemId;
+    ::ActorRuntimeID mActorId;
+    // NOLINTEND
+
+public:
+    // special member functions without symbols
+    // NOLINTBEGIN
+    TakeItemActorPacketPayload() = default;
+
+    TakeItemActorPacketPayload(::ActorRuntimeID, ::ActorRuntimeID);
     // NOLINTEND
 };

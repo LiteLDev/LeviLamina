@@ -6,6 +6,13 @@
 #include "mc/deps/shared_types/shared_types/FloatRange.h"
 #include "mc/deps/shared_types/v1_26_50/actor/ProjectileOnHitSubcomponent.h"
 
+// auto generated forward declare list
+// clang-format off
+#if defined(LL_PLAT_A)
+namespace cereal { struct ReflectionCtx; }
+#endif
+// clang-format on
+
 namespace SharedTypes::v1_26_50 {
 
 struct ImpactDamageSubcomponentDefinition : public ::SharedTypes::v1_26_50::ProjectileOnHitSubcomponent {
@@ -20,27 +27,28 @@ public:
 public:
     // member variables
     // NOLINTBEGIN
-    ::ll::TypedStorage<4, 8, ::SharedTypes::FloatRange> mProjectileDamage;
-    ::ll::TypedStorage<8, 32, ::std::string>            mFilter;
-    ::ll::TypedStorage<1, 1, bool>                      mCatchFire;
-    ::ll::TypedStorage<1, 1, bool>                      mChanneling;
-    ::ll::TypedStorage<1, 1, bool>                      mKnockback;
-    ::ll::TypedStorage<1, 1, ::SharedTypes::v1_26_50::ImpactDamageSubcomponentDefinition::DifficultyRandomization>
-                                    mDifficultyRandomization;
-    ::ll::TypedStorage<1, 1, bool>  mCeilPreCriticalDamage;
-    ::ll::TypedStorage<1, 1, bool>  mDestroyOnHit;
-    ::ll::TypedStorage<1, 1, bool>  mSetLastHurtRequiresDamage;
-    ::ll::TypedStorage<1, 1, bool>  mDestroyOnHitRequiresDamage;
-    ::ll::TypedStorage<1, 1, bool>  mApplyKnockbackToBlockingTargets;
-    ::ll::TypedStorage<4, 4, int>   mMaxCriticalDamage;
-    ::ll::TypedStorage<4, 4, int>   mMinCriticalDamage;
-    ::ll::TypedStorage<4, 4, float> mPowerMultiplier;
+    ::SharedTypes::FloatRange                                                            mProjectileDamage;
+    ::std::string                                                                        mFilter;
+    bool                                                                                 mCatchFire;
+    bool                                                                                 mChanneling;
+    bool                                                                                 mKnockback;
+    ::SharedTypes::v1_26_50::ImpactDamageSubcomponentDefinition::DifficultyRandomization mDifficultyRandomization;
+    bool                                                                                 mCeilPreCriticalDamage;
+    bool                                                                                 mDestroyOnHit;
+    bool                                                                                 mSetLastHurtRequiresDamage;
+    bool                                                                                 mDestroyOnHitRequiresDamage;
+    bool  mApplyKnockbackToBlockingTargets;
+    int   mMaxCriticalDamage;
+    int   mMinCriticalDamage;
+    float mPowerMultiplier;
     // NOLINTEND
 
 public:
     // virtual functions
     // NOLINTBEGIN
     virtual ::std::string_view const getName() const /*override*/;
+
+    virtual ~ImpactDamageSubcomponentDefinition() /*override*/ = default;
     // NOLINTEND
 
 public:
@@ -50,17 +58,29 @@ public:
     // NOLINTEND
 
 public:
+    // static functions
+    // NOLINTBEGIN
+#if defined(LL_PLAT_A)
+    MCNAPI static void bindType(::cereal::ReflectionCtx& ctx);
+#endif
+    // NOLINTEND
+
+public:
     // static variables
     // NOLINTBEGIN
-    MCNAPI static ::std::string_view const& NAME();
+    LL_PLATVAL_CA(MCAPI, MCNAPI) static ::std::string_view const& NAME();
+    // NOLINTEND
+
+public:
+    // destructor thunk
+    // NOLINTBEGIN
+    MCNAPI void $destructor();
     // NOLINTEND
 
 public:
     // virtual function thunks
     // NOLINTBEGIN
     MCNAPI ::std::string_view const $getName() const;
-
-
     // NOLINTEND
 
 public:

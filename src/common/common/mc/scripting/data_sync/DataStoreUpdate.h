@@ -8,42 +8,48 @@ struct DataStoreUpdate {
 public:
     // member variables
     // NOLINTBEGIN
-    ::ll::TypedStorage<8, 32, ::std::string>                               mDataStoreName;
-    ::ll::TypedStorage<8, 32, ::std::string>                               mProperty;
-    ::ll::TypedStorage<4, 4, uint>                                         mPropertyUpdateCount;
-    ::ll::TypedStorage<4, 4, uint>                                         mPathUpdateCount;
-    ::ll::TypedStorage<8, 32, ::std::string>                               mPath;
-    ::ll::TypedStorage<8, 40, ::std::variant<double, bool, ::std::string>> mData;
+    ::std::string                               mDataStoreName;
+    ::std::string                               mProperty;
+    uint                                        mPropertyUpdateCount;
+    uint                                        mPathUpdateCount;
+    ::std::string                               mPath;
+    ::std::variant<double, bool, ::std::string> mData;
     // NOLINTEND
-
-public:
-    // prevent constructor by default
-    DataStoreUpdate();
 
 public:
     // member functions
     // NOLINTBEGIN
-    MCAPI DataStoreUpdate(::Bedrock::DDUI::DataStoreUpdate const&);
+    LL_PLATVAL_CA(MCAPI, MCNAPI) DataStoreUpdate(::Bedrock::DDUI::DataStoreUpdate const&);
 
-    MCNAPI ::Bedrock::DDUI::DataStoreUpdate& operator=(::Bedrock::DDUI::DataStoreUpdate&&);
+    LL_PLATVAL_CA(MCAPI, MCNAPI) ~DataStoreUpdate();
 
+#if !defined(LL_PLAT_A)
     MCNAPI ::Bedrock::DDUI::DataStoreUpdate& operator=(::Bedrock::DDUI::DataStoreUpdate const&);
 
-    MCNAPI bool operator==(::Bedrock::DDUI::DataStoreUpdate const& rhs) const;
+    MCNAPI ::Bedrock::DDUI::DataStoreUpdate& operator=(::Bedrock::DDUI::DataStoreUpdate&&);
+#endif
 
-    MCAPI ~DataStoreUpdate();
+    MCNAPI bool operator==(::Bedrock::DDUI::DataStoreUpdate const& rhs) const;
+    // NOLINTEND
+
+public:
+    // prevent constructor by default
+    // NOLINTBEGIN
+#if defined(LL_PLAT_A)
+    DataStoreUpdate& operator=(DataStoreUpdate const&);
+#endif
     // NOLINTEND
 
 public:
     // constructor thunks
     // NOLINTBEGIN
-    MCAPI void* $ctor(::Bedrock::DDUI::DataStoreUpdate const&);
+    LL_PLATVAL_CA(MCAPI, MCNAPI) void* $constructor(::Bedrock::DDUI::DataStoreUpdate const&);
     // NOLINTEND
 
 public:
     // destructor thunk
     // NOLINTBEGIN
-    MCAPI void $dtor();
+    LL_PLATVAL_CA(MCAPI, MCNAPI) void $destructor();
     // NOLINTEND
 };
 

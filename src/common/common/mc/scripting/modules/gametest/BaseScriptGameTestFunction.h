@@ -18,17 +18,13 @@ class BaseScriptGameTestFunction : public ::gametest::BaseGameTestFunction {
 public:
     // member variables
     // NOLINTBEGIN
-    ::ll::TypedStorage<8, 16, ::Scripting::WeakLifetimeScope> mScope;
+    ::Scripting::WeakLifetimeScope mScope;
     // NOLINTEND
-
-public:
-    // prevent constructor by default
-    BaseScriptGameTestFunction();
 
 public:
     // virtual functions
     // NOLINTBEGIN
-    virtual ~BaseScriptGameTestFunction() /*override*/ = default;
+    virtual ~BaseScriptGameTestFunction() /*override*/;
 
     virtual ::std::unique_ptr<::gametest::IGameTestFunctionContext>
     createContext(::gametest::BaseGameTestHelper& helper) const /*override*/;
@@ -41,9 +37,23 @@ public:
     // NOLINTEND
 
 public:
+    // prevent constructor by default
+    // NOLINTBEGIN
+    BaseScriptGameTestFunction();
+    // NOLINTEND
+
+public:
     // constructor thunks
     // NOLINTBEGIN
-    MCNAPI void* $ctor(::Scripting::WeakLifetimeScope scope, ::std::string const& testName);
+    MCNAPI void* $constructor(::Scripting::WeakLifetimeScope scope, ::std::string const& testName);
+    // NOLINTEND
+
+public:
+    // destructor thunk
+    // NOLINTBEGIN
+#if defined(LL_PLAT_A)
+    MCNAPI void $destructor();
+#endif
     // NOLINTEND
 
 public:
@@ -51,8 +61,14 @@ public:
     // NOLINTBEGIN
     MCNAPI ::std::unique_ptr<::gametest::IGameTestFunctionContext>
     $createContext(::gametest::BaseGameTestHelper& helper) const;
+    // NOLINTEND
 
-
+public:
+    // vftables
+    // NOLINTBEGIN
+#if defined(LL_PLAT_A)
+    MCNAPI static void** $vftable();
+#endif
     // NOLINTEND
 };
 

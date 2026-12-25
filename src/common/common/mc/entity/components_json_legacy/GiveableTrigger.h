@@ -14,22 +14,44 @@ struct GiveableTrigger {
 public:
     // member variables
     // NOLINTBEGIN
-    ::ll::TypedStorage<8, 24, ::std::vector<::ItemDescriptor>> mGiveableItems;
-    ::ll::TypedStorage<8, 104, ::ActorDefinitionTrigger>       mOnGive;
-    ::ll::TypedStorage<4, 4, float>                            mCooldown;
+    ::std::vector<::ItemDescriptor> mGiveableItems;
+    ::ActorDefinitionTrigger        mOnGive;
+    float                           mCooldown;
     // NOLINTEND
 
 public:
     // member functions
     // NOLINTBEGIN
-    MCNAPI void addItem(::ItemDescriptor const& itemDescriptor);
+#if !defined(LL_PLAT_A)
+    MCNAPI GiveableTrigger(::GiveableTrigger&&);
+#endif
 
     MCNAPI ~GiveableTrigger();
+
+    MCNAPI void addItem(::ItemDescriptor const& itemDescriptor);
+    // NOLINTEND
+
+public:
+    // prevent constructor by default
+    // NOLINTBEGIN
+#if !defined(LL_PLAT_A)
+    GiveableTrigger& operator=(GiveableTrigger const&);
+    GiveableTrigger();
+    GiveableTrigger(GiveableTrigger const&);
+#endif
+    // NOLINTEND
+
+public:
+    // constructor thunks
+    // NOLINTBEGIN
+#if !defined(LL_PLAT_A)
+    MCNAPI void* $constructor(::GiveableTrigger&&);
+#endif
     // NOLINTEND
 
 public:
     // destructor thunk
     // NOLINTBEGIN
-    MCNAPI void $dtor();
+    MCNAPI void $destructor();
     // NOLINTEND
 };

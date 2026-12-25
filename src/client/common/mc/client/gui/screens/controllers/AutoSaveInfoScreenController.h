@@ -13,13 +13,9 @@ class MinecraftScreenModel;
 
 class AutoSaveInfoScreenController : public ::MinecraftScreenController {
 public:
-    // prevent constructor by default
-    AutoSaveInfoScreenController();
-
-public:
     // virtual functions
     // NOLINTBEGIN
-    virtual ~AutoSaveInfoScreenController() /*override*/ = default;
+    virtual ~AutoSaveInfoScreenController() /*override*/;
 
     virtual ::std::string _getButtonADescription() /*override*/;
 
@@ -33,9 +29,23 @@ public:
     // NOLINTEND
 
 public:
+    // prevent constructor by default
+    // NOLINTBEGIN
+    AutoSaveInfoScreenController();
+    // NOLINTEND
+
+public:
     // constructor thunks
     // NOLINTBEGIN
-    MCNAPI void* $ctor(::std::shared_ptr<::MinecraftScreenModel> model);
+    MCNAPI void* $constructor(::std::shared_ptr<::MinecraftScreenModel> model);
+    // NOLINTEND
+
+public:
+    // destructor thunk
+    // NOLINTBEGIN
+#if defined(LL_PLAT_A)
+    MCNAPI void $destructor();
+#endif
     // NOLINTEND
 
 public:
@@ -49,8 +59,14 @@ public:
 public:
     // vftables
     // NOLINTBEGIN
-    MCNAPI static void** $vftableForScreenController();
-
     MCNAPI static void** $vftableForEnableNonOwnerReferences();
+
+#if defined(LL_PLAT_C)
+    MCNAPI static void** $vftableForScreenController();
+#endif
+
+#if defined(LL_PLAT_A)
+    MCNAPI static void** $vftable();
+#endif
     // NOLINTEND
 };

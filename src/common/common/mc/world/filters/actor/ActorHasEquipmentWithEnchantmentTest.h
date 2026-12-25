@@ -3,6 +3,7 @@
 #include "mc/_HeaderOutputPredefine.h"
 
 // auto generated inclusion list
+#include "mc/deps/core/string/HashedString.h"
 #include "mc/world/filters/FilterTest.h"
 #include "mc/world/filters/SimpleHashStringFilterTest.h"
 
@@ -16,14 +17,8 @@ class ActorHasEquipmentWithEnchantmentTest : public ::SimpleHashStringFilterTest
 public:
     // member variables
     // NOLINTBEGIN
-    ::ll::UntypedStorage<4, 4> mUnk7c3c9e;
+    ::ll::UntypedStorage<4, 4> mUnk3050d6;
     // NOLINTEND
-
-public:
-    // prevent constructor by default
-    ActorHasEquipmentWithEnchantmentTest& operator=(ActorHasEquipmentWithEnchantmentTest const&);
-    ActorHasEquipmentWithEnchantmentTest(ActorHasEquipmentWithEnchantmentTest const&);
-    ActorHasEquipmentWithEnchantmentTest();
 
 public:
     // virtual functions
@@ -33,6 +28,16 @@ public:
     virtual bool evaluate(::FilterContext const& context) const /*override*/;
 
     virtual ::std::string_view getName() const /*override*/;
+
+    virtual ~ActorHasEquipmentWithEnchantmentTest() /*override*/ = default;
+    // NOLINTEND
+
+public:
+    // prevent constructor by default
+    // NOLINTBEGIN
+    ActorHasEquipmentWithEnchantmentTest& operator=(ActorHasEquipmentWithEnchantmentTest const&);
+    ActorHasEquipmentWithEnchantmentTest();
+    ActorHasEquipmentWithEnchantmentTest(ActorHasEquipmentWithEnchantmentTest const&);
     // NOLINTEND
 
 public:
@@ -43,7 +48,13 @@ public:
     MCNAPI bool $evaluate(::FilterContext const& context) const;
 
     MCNAPI ::std::string_view $getName() const;
+    // NOLINTEND
 
-
+public:
+    // vftables
+    // NOLINTBEGIN
+#if defined(LL_PLAT_A)
+    MCNAPI static void** $vftable();
+#endif
     // NOLINTEND
 };

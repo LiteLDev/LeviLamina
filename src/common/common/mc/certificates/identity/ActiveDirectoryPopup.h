@@ -3,68 +3,146 @@
 #include "mc/_HeaderOutputPredefine.h"
 
 // auto generated inclusion list
+#include "mc/certificates/identity/ActiveDirectoryAction.h"
 #include "mc/certificates/identity/ActiveDirectoryExperience.h"
+#if !defined(LL_PLAT_S)
 #include "mc/certificates/identity/edu/Role.h"
 #include "mc/deps/core/utility/NonOwnerPointer.h"
+#endif
 
 // auto generated forward declare list
 // clang-format off
+#if defined(LL_PLAT_A)
+class ADPopupButtonAction;
+class ADPopupTelemetryEvent;
+#endif
+#if !defined(LL_PLAT_S)
 class ActiveDirectoryIdentity;
+#endif
 // clang-format on
 
 class ActiveDirectoryPopup {
 public:
     // member variables
     // NOLINTBEGIN
-    ::ll::UntypedStorage<8, 32>  mUnk803624;
-    ::ll::UntypedStorage<8, 32>  mUnk11cf0b;
-    ::ll::UntypedStorage<8, 32>  mUnk776762;
-    ::ll::UntypedStorage<8, 32>  mUnkcb880a;
-    ::ll::UntypedStorage<8, 32>  mUnk9b9552;
-    ::ll::UntypedStorage<8, 32>  mUnkddff22;
-    ::ll::UntypedStorage<8, 104> mUnkf21cae;
-    ::ll::UntypedStorage<8, 112> mUnk95126a;
-    ::ll::UntypedStorage<8, 32>  mUnke37b6c;
-    ::ll::UntypedStorage<8, 32>  mUnk2ff568;
-    ::ll::UntypedStorage<8, 32>  mUnkb95c78;
-    ::ll::UntypedStorage<8, 32>  mUnk3cdf1a;
-    ::ll::UntypedStorage<1, 1>   mUnkff7bc8;
-    ::ll::UntypedStorage<1, 1>   mUnk80ef59;
+    ::ll::UntypedStorage<8, LL_PLATVAL_CA(32, 24)>  mUnk340127;
+    ::ll::UntypedStorage<8, LL_PLATVAL_CA(32, 24)>  mUnkdc475d;
+    ::ll::UntypedStorage<8, LL_PLATVAL_CA(32, 24)>  mUnk48a1d4;
+    ::ll::UntypedStorage<8, LL_PLATVAL_CA(32, 24)>  mUnkc8c882;
+    ::ll::UntypedStorage<8, LL_PLATVAL_CA(32, 24)>  mUnkdab757;
+    ::ll::UntypedStorage<8, LL_PLATVAL_CA(32, 24)>  mUnk3806e4;
+    ::ll::UntypedStorage<8, LL_PLATVAL_CA(104, 80)> mUnk2f1bff;
+    ::ll::UntypedStorage<8, LL_PLATVAL_CA(112, 88)> mUnkcf636b;
+    ::ll::UntypedStorage<8, LL_PLATVAL_CA(32, 24)>  mUnk3a97e5;
+    ::ll::UntypedStorage<8, LL_PLATVAL_CA(32, 24)>  mUnk603690;
+    ::ll::UntypedStorage<8, LL_PLATVAL_CA(32, 24)>  mUnk83ace9;
+    ::ll::UntypedStorage<8, LL_PLATVAL_CA(32, 24)>  mUnk565757;
+    ::ll::UntypedStorage<1, 1>                      mUnkf2ce37;
+    ::ll::UntypedStorage<1, 1>                      mUnk2871bf;
     // NOLINTEND
 
-#ifdef LL_PLAT_S
-public:
-    // prevent constructor by default
-    ActiveDirectoryPopup& operator=(ActiveDirectoryPopup const&);
-    ActiveDirectoryPopup(ActiveDirectoryPopup const&);
-    ActiveDirectoryPopup();
-
-#else // LL_PLAT_C
-public:
-    // prevent constructor by default
-    ActiveDirectoryPopup();
-
-#endif
 public:
     // member functions
     // NOLINTBEGIN
-#ifdef LL_PLAT_C
-    MCNAPI ActiveDirectoryPopup(::ActiveDirectoryPopup&&);
-
+#if !defined(LL_PLAT_S)
     MCNAPI ActiveDirectoryPopup(::ActiveDirectoryPopup const&);
+#endif
 
+#if defined(LL_PLAT_C)
+    MCNAPI ActiveDirectoryPopup(::ActiveDirectoryPopup&&);
+#endif
+
+#if defined(LL_PLAT_A)
+    MCNAPI ActiveDirectoryPopup(
+        ::std::string&&             id,
+        ::std::string&&             title,
+        ::std::string&&             popupText,
+        ::std::string&&             hyperlinkIntroText,
+        ::std::string&&             hyperlinkLabelText,
+        ::std::string&&             hyperlinkUri,
+        ::ActiveDirectoryAction     postPopupAction,
+        ::ActiveDirectoryExperience experienceType
+    );
+
+    MCNAPI ::std::string const& getDemoLinkText() const;
+
+    MCNAPI ::ActiveDirectoryExperience getExperienceType() const;
+
+    MCNAPI ::ADPopupButtonAction const& getFirstLowerButton() const;
+
+    MCNAPI ::std::string const& getHyperlinkIntroText() const;
+
+    MCNAPI ::std::string const& getHyperlinkLabelText() const;
+
+    MCNAPI ::std::string const& getHyperlinkUri() const;
+
+    MCNAPI ::std::string const& getLearnMoreText() const;
+
+    MCNAPI ::std::string const& getLearnMoreUri() const;
+
+    MCNAPI ::std::string const& getPopupText() const;
+
+    MCNAPI ::std::string const& getPopupTitle() const;
+
+    MCNAPI ::std::optional<::ADPopupButtonAction> const& getSecondLowerButton() const;
+#endif
+
+#if !defined(LL_PLAT_S)
     MCNAPI ::std::string getTTSMessageBody() const;
+#endif
 
+#if defined(LL_PLAT_A)
+    MCNAPI ::ADPopupTelemetryEvent const& getTelemetryEvent() const;
+#endif
+
+#if !defined(LL_PLAT_S)
     MCNAPI ::ActiveDirectoryPopup& operator=(::ActiveDirectoryPopup const&);
+#endif
 
+#if defined(LL_PLAT_A)
+    MCNAPI ::ActiveDirectoryAction postAction() const;
+#endif
+
+#if !defined(LL_PLAT_S)
     MCNAPI ~ActiveDirectoryPopup();
+#endif
+    // NOLINTEND
+
+public:
+    // special member functions without symbols
+    // NOLINTBEGIN
+    ActiveDirectoryPopup() = default;
+
+#if defined(LL_PLAT_S)
+    ActiveDirectoryPopup(::ActiveDirectoryPopup const&) = default;
+#endif
+
+#if !defined(LL_PLAT_C)
+    ActiveDirectoryPopup(::ActiveDirectoryPopup&&) = default;
+#endif
+
+#if !defined(LL_PLAT_A)
+    ActiveDirectoryPopup(
+        ::std::string&&             id,
+        ::std::string&&             title,
+        ::std::string&&             popupText,
+        ::std::string&&             hyperlinkIntroText,
+        ::std::string&&             hyperlinkLabelText,
+        ::std::string&&             hyperlinkUri,
+        ::ActiveDirectoryAction     postPopupAction,
+        ::ActiveDirectoryExperience experienceType
+    );
+#endif
+
+#if defined(LL_PLAT_S)
+    ::ActiveDirectoryPopup& operator=(::ActiveDirectoryPopup const&) = default;
 #endif
     // NOLINTEND
 
 public:
     // static functions
     // NOLINTBEGIN
-#ifdef LL_PLAT_C
+#if !defined(LL_PLAT_S)
     MCNAPI static ::ActiveDirectoryPopup
     get(::Bedrock::NotNullNonOwnerPtr<::ActiveDirectoryIdentity const> identity,
         ::ActiveDirectoryExperience                                    experience);
@@ -79,18 +157,33 @@ public:
 public:
     // constructor thunks
     // NOLINTBEGIN
-#ifdef LL_PLAT_C
-    MCNAPI void* $ctor(::ActiveDirectoryPopup&&);
+#if !defined(LL_PLAT_S)
+    MCNAPI void* $constructor(::ActiveDirectoryPopup const&);
+#endif
 
-    MCNAPI void* $ctor(::ActiveDirectoryPopup const&);
+#if defined(LL_PLAT_C)
+    MCNAPI void* $constructor(::ActiveDirectoryPopup&&);
+#endif
+
+#if defined(LL_PLAT_A)
+    MCNAPI void* $constructor(
+        ::std::string&&             id,
+        ::std::string&&             title,
+        ::std::string&&             popupText,
+        ::std::string&&             hyperlinkIntroText,
+        ::std::string&&             hyperlinkLabelText,
+        ::std::string&&             hyperlinkUri,
+        ::ActiveDirectoryAction     postPopupAction,
+        ::ActiveDirectoryExperience experienceType
+    );
 #endif
     // NOLINTEND
 
 public:
     // destructor thunk
     // NOLINTBEGIN
-#ifdef LL_PLAT_C
-    MCNAPI void $dtor();
+#if !defined(LL_PLAT_S)
+    MCNAPI void $destructor();
 #endif
     // NOLINTEND
 };

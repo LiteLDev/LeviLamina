@@ -27,6 +27,8 @@ public:
     virtual bool isMeleeDamageEnchant() const /*override*/;
 
     virtual bool _isValidEnchantmentTypeForCategory(::Enchant::Type type) const /*override*/;
+
+    virtual ~MeleeWeaponEnchant() /*override*/ = default;
     // NOLINTEND
 
 public:
@@ -42,7 +44,7 @@ public:
 
     MCNAPI int $getMaxCost(int level) const;
 
-    MCAPI int $getMaxLevel() const;
+    LL_PLATVAL_CA(MCAPI, MCNAPI) int $getMaxLevel() const;
 
     MCNAPI float $getDamageBonus(int level, ::Actor const& target, ::Actor const&) const;
 
@@ -51,7 +53,13 @@ public:
     MCNAPI bool $isMeleeDamageEnchant() const;
 
     MCNAPI bool $_isValidEnchantmentTypeForCategory(::Enchant::Type type) const;
+    // NOLINTEND
 
-
+public:
+    // vftables
+    // NOLINTBEGIN
+#if defined(LL_PLAT_A)
+    MCNAPI static void** $vftable();
+#endif
     // NOLINTEND
 };

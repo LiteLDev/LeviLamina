@@ -7,9 +7,17 @@
 #include "mc/deps/renderer/hal/enums/FrameBufferAttachmentType.h"
 
 namespace mce::TextureHelper {
+
 // functions
 // NOLINTBEGIN
+#if defined(LL_PLAT_C)
 MCNAPI ::mce::FrameBufferAttachmentType frameBufferAttachmentTypeFromTextureFormat(::mce::TextureFormat textureFormat);
+#endif
+
+#if defined(LL_PLAT_A)
+MCNAPI ::mce::FrameBufferAttachmentType
+frameBufferAttachmentTypeFromTextureFormat(::mce::TextureFormat const textureFormat);
+#endif
 // NOLINTEND
 
 } // namespace mce::TextureHelper

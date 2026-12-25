@@ -9,7 +9,21 @@ struct ArmorSlotAndDamagePair {
 public:
     // member variables
     // NOLINTBEGIN
-    ::ll::TypedStorage<4, 4, ::SharedTypes::Legacy::ArmorSlot> mArmorSlot;
-    ::ll::TypedStorage<2, 2, short>                            mDamage;
+    ::SharedTypes::Legacy::ArmorSlot mArmorSlot;
+    short                            mDamage;
+    // NOLINTEND
+
+public:
+    // special member functions without symbols
+    // NOLINTBEGIN
+    ArmorSlotAndDamagePair() = default;
+
+#if !defined(LL_PLAT_A)
+    ArmorSlotAndDamagePair(::SharedTypes::Legacy::ArmorSlot, short);
+#endif
+
+#if defined(LL_PLAT_A)
+    ArmorSlotAndDamagePair(::SharedTypes::Legacy::ArmorSlot const, short const);
+#endif
     // NOLINTEND
 };

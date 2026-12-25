@@ -3,8 +3,10 @@
 #include "mc/_HeaderOutputPredefine.h"
 
 // auto generated inclusion list
+#include "mc/deps/core/math/Color.h"
 #include "mc/deps/shared_types/legacy/LevelSoundEvent.h"
 #include "mc/world/actor/ActorEvent.h"
+#include "mc/world/actor/Mob.h"
 #include "mc/world/actor/animal/Squid.h"
 
 // auto generated forward declare list
@@ -22,13 +24,9 @@ class GlowSquid : public ::Squid {
 public:
     // member variables
     // NOLINTBEGIN
-    ::ll::TypedStorage<8, 8, ::std::chrono::steady_clock::time_point> mStartTime;
-    ::ll::TypedStorage<1, 1, bool>                                    mGoingDark;
+    ::std::chrono::steady_clock::time_point mStartTime;
+    bool                                    mGoingDark;
     // NOLINTEND
-
-public:
-    // prevent constructor by default
-    GlowSquid();
 
 public:
     // virtual functions
@@ -43,6 +41,8 @@ public:
     _hurt(::ActorDamageSource const& source, float damage, ::HurtParameters const& hurtParameters) /*override*/;
 
     virtual ::SharedTypes::Legacy::LevelSoundEvent _getInkSquirtSoundEvent() const /*override*/;
+
+    virtual ~GlowSquid() /*override*/ = default;
     // NOLINTEND
 
 public:
@@ -56,9 +56,15 @@ public:
     // NOLINTEND
 
 public:
+    // prevent constructor by default
+    // NOLINTBEGIN
+    GlowSquid();
+    // NOLINTEND
+
+public:
     // constructor thunks
     // NOLINTBEGIN
-    MCNAPI void* $ctor(
+    MCNAPI void* $constructor(
         ::ActorDefinitionGroup*            definitions,
         ::ActorDefinitionIdentifier const& definitionName,
         ::EntityContext&                   entityContext
@@ -78,8 +84,6 @@ public:
     $_hurt(::ActorDamageSource const& source, float damage, ::HurtParameters const& hurtParameters);
 
     MCNAPI ::SharedTypes::Legacy::LevelSoundEvent $_getInkSquirtSoundEvent() const;
-
-
     // NOLINTEND
 
 public:

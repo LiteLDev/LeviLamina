@@ -9,7 +9,7 @@ struct CodeScreenCapabilities : public ::TypedScreenCapabilities<::CodeScreenCap
 public:
     // virtual functions
     // NOLINTBEGIN
-    virtual ~CodeScreenCapabilities() /*override*/ = default;
+    virtual ~CodeScreenCapabilities() /*override*/;
     // NOLINTEND
 
 public:

@@ -4,11 +4,11 @@
 
 // auto generated inclusion list
 #include "mc/external/sigslot/has_slots.h"
-#include "mc/external/sigslot/single_threaded.h"
 #include "mc/external/webrtc/Socket.h"
 
 // auto generated forward declare list
 // clang-format off
+namespace sigslot { class single_threaded; }
 namespace webrtc { class SocketAddress; }
 // clang-format on
 
@@ -18,14 +18,8 @@ class AsyncSocketAdapter : public ::webrtc::Socket, public ::sigslot::has_slots<
 public:
     // member variables
     // NOLINTBEGIN
-    ::ll::UntypedStorage<8, 8> mUnk12d4dc;
+    ::ll::UntypedStorage<8, 8> mUnk12e042;
     // NOLINTEND
-
-public:
-    // prevent constructor by default
-    AsyncSocketAdapter& operator=(AsyncSocketAdapter const&);
-    AsyncSocketAdapter(AsyncSocketAdapter const&);
-    AsyncSocketAdapter();
 
 public:
     // virtual functions
@@ -80,15 +74,23 @@ public:
     // NOLINTEND
 
 public:
+    // prevent constructor by default
+    // NOLINTBEGIN
+    AsyncSocketAdapter& operator=(AsyncSocketAdapter const&);
+    AsyncSocketAdapter();
+    AsyncSocketAdapter(AsyncSocketAdapter const&);
+    // NOLINTEND
+
+public:
     // constructor thunks
     // NOLINTBEGIN
-    MCNAPI void* $ctor(::webrtc::Socket* socket);
+    MCNAPI void* $constructor(::webrtc::Socket* socket);
     // NOLINTEND
 
 public:
     // destructor thunk
     // NOLINTBEGIN
-    MCNAPI void $dtor();
+    MCNAPI void $destructor();
     // NOLINTEND
 
 public:
@@ -133,16 +135,20 @@ public:
     MCNAPI void $OnWriteEvent(::webrtc::Socket* socket);
 
     MCNAPI void $OnCloseEvent(::webrtc::Socket* socket, int err);
-
-
     // NOLINTEND
 
 public:
     // vftables
     // NOLINTBEGIN
-    MCNAPI static void** $vftableForSocket();
+    MCNAPI static void** $vftableForhas_slots();
 
-    MCNAPI static void** $vftableForHasSlots();
+#if !defined(LL_PLAT_A)
+    MCNAPI static void** $vftableForSocket();
+#endif
+
+#if defined(LL_PLAT_A)
+    MCNAPI static void** $vftable();
+#endif
     // NOLINTEND
 };
 

@@ -8,26 +8,32 @@
 
 // auto generated forward declare list
 // clang-format off
+#if !defined(LL_PLAT_S)
 class NpcComponent;
 class NpcDialoguePacket;
+#endif
 // clang-format on
 
 struct NPCDialogueData {
 public:
     // member variables
     // NOLINTBEGIN
-    ::ll::TypedStorage<8, 24, ::WeakEntityRef>        npcActor;
-    ::ll::TypedStorage<1, 1, bool>                    isRemoteFire;
-    ::ll::TypedStorage<8, 32, ::std::string>          overrideDialogue;
-    ::ll::TypedStorage<8, 32, ::std::string>          sceneName;
-    ::ll::TypedStorage<8, 32, ::std::string>          npcName;
-    ::ll::TypedStorage<8, 48, ::npc::ActionContainer> overrideActions;
+    ::WeakEntityRef        npcActor;
+    bool                   isRemoteFire;
+    ::std::string          overrideDialogue;
+    ::std::string          sceneName;
+    ::std::string          npcName;
+    ::npc::ActionContainer overrideActions;
     // NOLINTEND
 
 public:
     // member functions
     // NOLINTBEGIN
-#ifdef LL_PLAT_C
+#if defined(LL_PLAT_A)
+    MCNAPI explicit NPCDialogueData(::WeakEntityRef npc);
+#endif
+
+#if !defined(LL_PLAT_S)
     MCNAPI void parsePacket(::NpcDialoguePacket const& packet, ::NpcComponent* component);
 
     MCNAPI ~NPCDialogueData();
@@ -35,10 +41,36 @@ public:
     // NOLINTEND
 
 public:
+    // special member functions without symbols
+    // NOLINTBEGIN
+#if !defined(LL_PLAT_A)
+    explicit NPCDialogueData(::WeakEntityRef npc);
+#endif
+
+    NPCDialogueData(::NPCDialogueData&&) = default;
+    // NOLINTEND
+
+public:
+    // prevent constructor by default
+    // NOLINTBEGIN
+    NPCDialogueData& operator=(NPCDialogueData const&);
+    NPCDialogueData();
+    NPCDialogueData(NPCDialogueData const&);
+    // NOLINTEND
+
+public:
+    // constructor thunks
+    // NOLINTBEGIN
+#if defined(LL_PLAT_A)
+    MCNAPI void* $constructor(::WeakEntityRef npc);
+#endif
+    // NOLINTEND
+
+public:
     // destructor thunk
     // NOLINTBEGIN
-#ifdef LL_PLAT_C
-    MCNAPI void $dtor();
+#if !defined(LL_PLAT_S)
+    MCNAPI void $destructor();
 #endif
     // NOLINTEND
 };

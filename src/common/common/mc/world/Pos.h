@@ -6,8 +6,16 @@ class Pos {
 public:
     // member variables
     // NOLINTBEGIN
-    ::ll::TypedStorage<4, 4, int> x;
-    ::ll::TypedStorage<4, 4, int> y;
-    ::ll::TypedStorage<4, 4, int> z;
+    int x;
+    int y;
+    int z;
+    // NOLINTEND
+
+public:
+    // special member functions without symbols
+    // NOLINTBEGIN
+    Pos() = default;
+
+    Pos(int, int, int);
     // NOLINTEND
 };

@@ -14,6 +14,7 @@ namespace br::spawn { struct EntityType; }
 // clang-format on
 
 namespace br::spawn::EntityPredicateTypes {
+
 // functions
 // NOLINTBEGIN
 MCNAPI ::std::vector<::std::tuple<

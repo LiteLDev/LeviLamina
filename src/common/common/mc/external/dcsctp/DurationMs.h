@@ -15,19 +15,35 @@ namespace dcsctp {
 
 class DurationMs : public ::webrtc::StrongAlias<::dcsctp::DurationMsTag, int> {
 public:
-    // prevent constructor by default
-    DurationMs();
-
-public:
     // member functions
     // NOLINTBEGIN
-    MCNAPI explicit DurationMs(::webrtc::TimeDelta v);
+#if !defined(LL_PLAT_A)
+    MCNAPI explicit DurationMs(::webrtc::TimeDelta);
+#endif
+    // NOLINTEND
+
+public:
+    // special member functions without symbols
+    // NOLINTBEGIN
+#if defined(LL_PLAT_A)
+    explicit DurationMs(::webrtc::TimeDelta);
+#endif
+
+    explicit DurationMs(int const&);
+    // NOLINTEND
+
+public:
+    // prevent constructor by default
+    // NOLINTBEGIN
+    DurationMs();
     // NOLINTEND
 
 public:
     // constructor thunks
     // NOLINTBEGIN
-    MCNAPI void* $ctor(::webrtc::TimeDelta v);
+#if !defined(LL_PLAT_A)
+    MCNAPI void* $constructor(::webrtc::TimeDelta);
+#endif
     // NOLINTEND
 };
 

@@ -25,7 +25,19 @@ public:
 public:
     // member variables
     // NOLINTBEGIN
-    ::ll::TypedStorage<4, 4, ::ScriptModuleDebugUtilities::ScriptDiagnosticsError::Reason> mReason;
+    ::ScriptModuleDebugUtilities::ScriptDiagnosticsError::Reason mReason;
+    // NOLINTEND
+
+public:
+    // special member functions without symbols
+    // NOLINTBEGIN
+    ScriptDiagnosticsError(::std::string const&, ::ScriptModuleDebugUtilities::ScriptDiagnosticsError::Reason);
+    // NOLINTEND
+
+public:
+    // prevent constructor by default
+    // NOLINTBEGIN
+    ScriptDiagnosticsError();
     // NOLINTEND
 
 public:

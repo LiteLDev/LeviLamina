@@ -7,24 +7,18 @@
 
 // auto generated forward declare list
 // clang-format off
+namespace Json { class Value; }
 struct FilterContext;
 struct FilterInputs;
-namespace Json { class Value; }
 // clang-format on
 
 class ActorIntPropertyTest : public ::FilterTest {
 public:
     // member variables
     // NOLINTBEGIN
-    ::ll::UntypedStorage<4, 4>  mUnk95a519;
-    ::ll::UntypedStorage<8, 48> mUnke3c128;
+    ::ll::UntypedStorage<4, 4>                     mUnk9c500c;
+    ::ll::UntypedStorage<8, LL_PLATVAL_CA(48, 40)> mUnk316e71;
     // NOLINTEND
-
-public:
-    // prevent constructor by default
-    ActorIntPropertyTest& operator=(ActorIntPropertyTest const&);
-    ActorIntPropertyTest(ActorIntPropertyTest const&);
-    ActorIntPropertyTest();
 
 public:
     // virtual functions
@@ -42,6 +36,24 @@ public:
     virtual ::Json::Value _serializeValue() const /*override*/;
 
     virtual ::Json::Value _serializeDomain() const /*override*/;
+
+    virtual ~ActorIntPropertyTest() /*override*/ = default;
+    // NOLINTEND
+
+public:
+    // prevent constructor by default
+    // NOLINTBEGIN
+    ActorIntPropertyTest& operator=(ActorIntPropertyTest const&);
+    ActorIntPropertyTest();
+    ActorIntPropertyTest(ActorIntPropertyTest const&);
+    // NOLINTEND
+
+public:
+    // destructor thunk
+    // NOLINTBEGIN
+#if defined(LL_PLAT_A)
+    MCNAPI void $destructor();
+#endif
     // NOLINTEND
 
 public:
@@ -60,7 +72,13 @@ public:
     MCNAPI ::Json::Value $_serializeValue() const;
 
     MCNAPI ::Json::Value $_serializeDomain() const;
+    // NOLINTEND
 
-
+public:
+    // vftables
+    // NOLINTBEGIN
+#if defined(LL_PLAT_A)
+    MCNAPI static void** $vftable();
+#endif
     // NOLINTEND
 };

@@ -9,6 +9,6 @@ struct ActorRemovedEvent {
 public:
     // member variables
     // NOLINTBEGIN
-    ::ll::TypedStorage<8, 24, ::WeakEntityRef> mEntity;
+    ::WeakEntityRef mEntity;
     // NOLINTEND
 };

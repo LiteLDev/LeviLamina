@@ -2,7 +2,11 @@
 
 #include "mc/_HeaderOutputPredefine.h"
 
-class PurchaseEnabledScreenController {
+// auto generated inclusion list
+#include "mc/deps/core/minecraft/threading/EnableQueueForMainThread.h"
+
+class PurchaseEnabledScreenController : public ::ll::UntypedStorage<8, LL_PLATVAL_SC(2768, 3704)>,
+                                        public ::Bedrock::Threading::EnableQueueForMainThread {
 public:
     // PurchaseEnabledScreenController inner types declare
     // clang-format off
@@ -19,5 +23,6 @@ public:
         PurchaseInProgress          = 5,
     };
 
-    class PurchaseEnabledEntitlementChangeListener {};
+    class PurchaseEnabledEntitlementChangeListener
+    : public ::ll::UntypedStorage<LL_PLATVAL_SC(1, 8), LL_PLATVAL_SC(17, 24)> {};
 };

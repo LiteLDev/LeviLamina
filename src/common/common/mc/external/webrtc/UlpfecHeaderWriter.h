@@ -3,9 +3,13 @@
 #include "mc/_HeaderOutputPredefine.h"
 
 // auto generated inclusion list
-#include "mc/external/webrtc/ArrayView.h"
 #include "mc/external/webrtc/FecHeaderWriter.h"
 #include "mc/external/webrtc/ForwardErrorCorrection.h"
+
+// auto generated forward declare list
+// clang-format off
+namespace webrtc { template <typename T0, ::std::ptrdiff_t T1> class ArrayView; }
+// clang-format on
 
 namespace webrtc {
 
@@ -13,7 +17,7 @@ class UlpfecHeaderWriter : public ::webrtc::FecHeaderWriter {
 public:
     // virtual functions
     // NOLINTBEGIN
-    virtual ~UlpfecHeaderWriter() /*override*/ = default;
+    virtual ~UlpfecHeaderWriter() /*override*/;
 
     virtual uint64 MinPacketMaskSize(uchar const*, uint64 packet_mask_size) const /*override*/;
 
@@ -34,7 +38,15 @@ public:
 public:
     // constructor thunks
     // NOLINTBEGIN
-    MCNAPI void* $ctor();
+    MCNAPI void* $constructor();
+    // NOLINTEND
+
+public:
+    // destructor thunk
+    // NOLINTBEGIN
+#if defined(LL_PLAT_A)
+    MCNAPI void $destructor();
+#endif
     // NOLINTEND
 
 public:
@@ -48,8 +60,6 @@ public:
         ::webrtc::ArrayView<::webrtc::FecHeaderWriter::ProtectedStream const> protected_streams,
         ::webrtc::ForwardErrorCorrection::Packet&                             fec_packet
     ) const;
-
-
     // NOLINTEND
 
 public:

@@ -12,6 +12,18 @@ namespace dcsctp { class MaxRetransmitsTag; }
 
 namespace dcsctp {
 
-class MaxRetransmits : public ::webrtc::StrongAlias<::dcsctp::MaxRetransmitsTag, ushort> {};
+class MaxRetransmits : public ::webrtc::StrongAlias<::dcsctp::MaxRetransmitsTag, ushort> {
+public:
+    // special member functions without symbols
+    // NOLINTBEGIN
+    explicit MaxRetransmits(ushort const&);
+    // NOLINTEND
+
+public:
+    // prevent constructor by default
+    // NOLINTBEGIN
+    MaxRetransmits();
+    // NOLINTEND
+};
 
 } // namespace dcsctp

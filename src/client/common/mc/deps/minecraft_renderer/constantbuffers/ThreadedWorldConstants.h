@@ -3,8 +3,8 @@
 #include "mc/_HeaderOutputPredefine.h"
 
 // auto generated inclusion list
+#include "mc/deps/minecraft_renderer/constantbuffers/ConstantBufferConstantsBase.h"
 #include "mc/deps/minecraft_renderer/constantbuffers/WorldConstants.h"
-#include "mc/deps/renderer/hal/interface/ConstantBufferContainer.h"
 
 namespace mce {
 
@@ -12,13 +12,29 @@ class ThreadedWorldConstants : public ::mce::WorldConstants {
 public:
     // member variables
     // NOLINTBEGIN
-    ::ll::TypedStorage<8, 120, ::mce::ConstantBufferContainer> mWorldConstantsContainer;
+    ::ll::UntypedStorage<8, LL_PLATVAL_SC(112, 120)> mWorldConstantsContainer;
     // NOLINTEND
 
 public:
     // virtual functions
     // NOLINTBEGIN
     virtual void init() /*override*/;
+
+    virtual ~ThreadedWorldConstants() /*override*/ = default;
+    // NOLINTEND
+
+public:
+    // special member functions without symbols
+    // NOLINTBEGIN
+    ThreadedWorldConstants() = default;
+    // NOLINTEND
+
+public:
+    // destructor thunk
+    // NOLINTBEGIN
+#if defined(LL_PLAT_A)
+    MCNAPI void $destructor();
+#endif
     // NOLINTEND
 
 public:

@@ -4,12 +4,12 @@
 
 // auto generated inclusion list
 #include "mc/common/app_platform_impl/IDependencies.h"
-#include "mc/deps/core/utility/ServiceReference.h"
 
 // auto generated forward declare list
 // clang-format off
 class FeatureToggles;
 class I18n;
+template <typename T0> class ServiceReference;
 // clang-format on
 
 namespace AppPlatformImpl {
@@ -21,6 +21,8 @@ public:
     virtual ::ServiceReference<::FeatureToggles> getFeatureToggles() /*override*/;
 
     virtual ::I18n& getI18n() /*override*/;
+
+    virtual ~GlobalDependencies() /*override*/ = default;
     // NOLINTEND
 
 public:
@@ -29,8 +31,6 @@ public:
     MCNAPI ::ServiceReference<::FeatureToggles> $getFeatureToggles();
 
     MCNAPI ::I18n& $getI18n();
-
-
     // NOLINTEND
 
 public:

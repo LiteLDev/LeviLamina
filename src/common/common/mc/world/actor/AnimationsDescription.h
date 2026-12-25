@@ -5,6 +5,9 @@
 // auto generated inclusion list
 #include "mc/deps/core/string/HashedString.h"
 #include "mc/world/actor/ActorComponentDescription.h"
+#if !defined(LL_PLAT_A)
+#include "mc/world/actor/Description.h"
+#endif
 
 // auto generated forward declare list
 // clang-format off
@@ -15,7 +18,7 @@ struct AnimationsDescription : public ::ActorComponentDescription {
 public:
     // member variables
     // NOLINTBEGIN
-    ::ll::TypedStorage<8, 64, ::std::unordered_map<::HashedString, ::HashedString>> mActorAnimationMap;
+    ::std::unordered_map<::HashedString, ::HashedString> mActorAnimationMap;
     // NOLINTEND
 
 public:
@@ -24,14 +27,14 @@ public:
     virtual void deserializeData(::DeserializeDataParams deserializeDataParams) /*override*/;
 
     virtual char const* getJsonName() const /*override*/;
+
+    virtual ~AnimationsDescription() /*override*/ = default;
     // NOLINTEND
 
 public:
     // destructor thunk
     // NOLINTBEGIN
-#ifdef LL_PLAT_C
-    MCNAPI void $dtor();
-#endif
+    MCNAPI void $destructor();
     // NOLINTEND
 
 public:
@@ -40,8 +43,6 @@ public:
     MCNAPI void $deserializeData(::DeserializeDataParams deserializeDataParams);
 
     MCNAPI char const* $getJsonName() const;
-
-
     // NOLINTEND
 
 public:

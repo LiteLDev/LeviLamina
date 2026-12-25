@@ -18,33 +18,41 @@ namespace ScriptModuleMinecraft {
 struct ScriptProjectileHitEntityAfterEvent : public ::ScriptModuleMinecraft::ScriptProjectileHitInfoAfterEvent {
 public:
     // ScriptProjectileHitEntityAfterEvent inner types define
+#if !defined(LL_PLAT_A)
     using QueueType = ::ScriptModuleMinecraft::ScriptProjectileHitIntermediateData;
+#endif
 
 public:
     // member variables
     // NOLINTBEGIN
-    ::ll::TypedStorage<8, 40, ::ScriptModuleMinecraft::ScriptEntityHitInformation> mEntityHitInfo;
+    ::ScriptModuleMinecraft::ScriptEntityHitInformation mEntityHitInfo;
     // NOLINTEND
-
-public:
-    // prevent constructor by default
-    ScriptProjectileHitEntityAfterEvent();
 
 public:
     // member functions
     // NOLINTBEGIN
-    MCNAPI ScriptProjectileHitEntityAfterEvent(::ScriptModuleMinecraft::ScriptProjectileHitEntityAfterEvent const&);
-
     MCNAPI ScriptProjectileHitEntityAfterEvent(
         ::std::shared_ptr<::ScriptModuleMinecraft::ScriptProjectileHitIntermediateData> const& projectileHitEvent,
         ::Scripting::WeakLifetimeScope const&                                                  scope
     );
 
-    MCNAPI ::ScriptModuleMinecraft::ScriptProjectileHitEntityAfterEvent&
-    operator=(::ScriptModuleMinecraft::ScriptProjectileHitEntityAfterEvent&&);
+    MCNAPI ScriptProjectileHitEntityAfterEvent(::ScriptModuleMinecraft::ScriptProjectileHitEntityAfterEvent const&);
 
     MCNAPI ::ScriptModuleMinecraft::ScriptProjectileHitEntityAfterEvent&
     operator=(::ScriptModuleMinecraft::ScriptProjectileHitEntityAfterEvent const&);
+
+    MCNAPI ::ScriptModuleMinecraft::ScriptProjectileHitEntityAfterEvent&
+    operator=(::ScriptModuleMinecraft::ScriptProjectileHitEntityAfterEvent&&);
+
+#if defined(LL_PLAT_A)
+    MCNAPI ScriptProjectileHitEntityAfterEvent(::ScriptModuleMinecraft::ScriptProjectileHitEntityAfterEvent&&);
+#endif
+    // NOLINTEND
+
+public:
+    // prevent constructor by default
+    // NOLINTBEGIN
+    ScriptProjectileHitEntityAfterEvent();
     // NOLINTEND
 
 public:
@@ -56,12 +64,16 @@ public:
 public:
     // constructor thunks
     // NOLINTBEGIN
-    MCNAPI void* $ctor(::ScriptModuleMinecraft::ScriptProjectileHitEntityAfterEvent const&);
-
-    MCNAPI void* $ctor(
+    MCNAPI void* $constructor(
         ::std::shared_ptr<::ScriptModuleMinecraft::ScriptProjectileHitIntermediateData> const& projectileHitEvent,
         ::Scripting::WeakLifetimeScope const&                                                  scope
     );
+
+    MCNAPI void* $constructor(::ScriptModuleMinecraft::ScriptProjectileHitEntityAfterEvent const&);
+
+#if defined(LL_PLAT_A)
+    MCNAPI void* $constructor(::ScriptModuleMinecraft::ScriptProjectileHitEntityAfterEvent&&);
+#endif
     // NOLINTEND
 };
 

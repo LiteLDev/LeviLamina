@@ -12,17 +12,29 @@ struct FacetResourcePack {
 public:
     // member variables
     // NOLINTBEGIN
-    ::ll::TypedStorage<8, 32, ::OreUI::FacetResourcePackId> mId;
-    ::ll::TypedStorage<8, 32, ::std::string>                mName;
-    ::ll::TypedStorage<8, 32, ::std::string>                mType;
-    ::ll::TypedStorage<8, 32, ::std::string>                mDescription;
-    ::ll::TypedStorage<8, 32, ::std::string>                mSize;
-    ::ll::TypedStorage<8, 32, ::std::string>                mContentId;
-    ::ll::TypedStorage<8, 96, ::OreUI::AllowListPath>       mImageURL;
-    ::ll::TypedStorage<1, 1, bool>                          mIsMarketplaceItem;
-    ::ll::TypedStorage<1, 1, bool>                          mIsPlatformLocked;
-    ::ll::TypedStorage<1, 1, bool>                          mHasSettings;
-    ::ll::TypedStorage<1, 1, bool>                          mIsAddon;
+    ::OreUI::FacetResourcePackId mId;
+    ::std::string                mName;
+    ::std::string                mType;
+    ::std::string                mDescription;
+    ::std::string                mSize;
+    ::std::string                mContentId;
+    ::OreUI::AllowListPath       mImageURL;
+    bool                         mIsMarketplaceItem;
+    bool                         mIsPlatformLocked;
+    bool                         mHasSettings;
+    bool                         mIsAddon;
+    // NOLINTEND
+
+public:
+    // member functions
+    // NOLINTBEGIN
+    MCNAPI ~FacetResourcePack();
+    // NOLINTEND
+
+public:
+    // destructor thunk
+    // NOLINTBEGIN
+    MCNAPI void $destructor();
     // NOLINTEND
 };
 

@@ -10,6 +10,7 @@ namespace SharedTypes::v1_20_60 { struct BlockSpecifier; }
 // clang-format on
 
 namespace BlockSpecifierGlue {
+
 // functions
 // NOLINTBEGIN
 MCNAPI ::Block const* getResolvedBlock(::SharedTypes::v1_20_60::BlockSpecifier const& blockSpecifier);

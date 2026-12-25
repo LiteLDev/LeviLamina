@@ -27,6 +27,12 @@ public:
 
     virtual bool isComplete() const;
     // NOLINTEND
+
+public:
+    // special member functions without symbols
+    // NOLINTBEGIN
+    OperationBase() = default;
+    // NOLINTEND
 };
 
 } // namespace PositionTrackingDB

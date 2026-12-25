@@ -8,18 +8,12 @@ struct ModuleResolveResult {
 public:
     // member variables
     // NOLINTBEGIN
-    ::ll::UntypedStorage<8, 24> mUnk89d9eb;
-    ::ll::UntypedStorage<8, 24> mUnk885506;
-    ::ll::UntypedStorage<8, 24> mUnk687eb0;
-    ::ll::UntypedStorage<8, 24> mUnk120dd9;
-    ::ll::UntypedStorage<8, 24> mUnk7020a3;
+    ::ll::UntypedStorage<8, 24> mUnk261b22;
+    ::ll::UntypedStorage<8, 24> mUnk618fe8;
+    ::ll::UntypedStorage<8, 24> mUnk639c4c;
+    ::ll::UntypedStorage<8, 24> mUnkf6e7d1;
+    ::ll::UntypedStorage<8, 24> mUnkb6fb57;
     // NOLINTEND
-
-public:
-    // prevent constructor by default
-    ModuleResolveResult& operator=(ModuleResolveResult const&);
-    ModuleResolveResult(ModuleResolveResult const&);
-    ModuleResolveResult();
 
 public:
     // member functions
@@ -28,9 +22,17 @@ public:
     // NOLINTEND
 
 public:
+    // prevent constructor by default
+    // NOLINTBEGIN
+    ModuleResolveResult& operator=(ModuleResolveResult const&);
+    ModuleResolveResult();
+    ModuleResolveResult(ModuleResolveResult const&);
+    // NOLINTEND
+
+public:
     // destructor thunk
     // NOLINTBEGIN
-    MCNAPI void $dtor();
+    MCNAPI void $destructor();
     // NOLINTEND
 };
 

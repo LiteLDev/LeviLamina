@@ -21,24 +21,24 @@ class ScreenReaderCommandGroup : public ::OreUI::CommandGroupBase<::OreUI::Scree
 public:
     // member variables
     // NOLINTBEGIN
-    ::ll::TypedStorage<8, 16, ::std::weak_ptr<::ITTSEventManager>>    mTTSEventManager;
-    ::ll::TypedStorage<8, 8, ::std::reference_wrapper<::AppPlatform>> mAppPlatform;
-    ::ll::TypedStorage<8, 168, ::OreUI::Detail::CallableImpl<void>>   mClear;
-    ::ll::TypedStorage<
-        8,
-        168,
-        ::OreUI::Detail::CallableImpl<void, ::std::string, ::ProfanityFilterContext, bool, bool, bool, bool>>
-        mRead;
+    ::std::weak_ptr<::ITTSEventManager>     mTTSEventManager;
+    ::std::reference_wrapper<::AppPlatform> mAppPlatform;
+    ::OreUI::Detail::CallableImpl<void>     mClear;
+    ::OreUI::Detail::CallableImpl<void, ::std::string, ::ProfanityFilterContext, bool, bool, bool, bool> mRead;
     // NOLINTEND
 
 public:
-    // prevent constructor by default
-    ScreenReaderCommandGroup();
+    // virtual functions
+    // NOLINTBEGIN
+    virtual ~ScreenReaderCommandGroup() /*override*/ = default;
+    // NOLINTEND
 
 public:
     // member functions
     // NOLINTBEGIN
+#if defined(LL_PLAT_C)
     MCNAPI ScreenReaderCommandGroup(::OreUI::ClientDependencies const& client, ::OreUI::GameDependencies const& game);
+#endif
 
     MCNAPI void _clear() const;
 
@@ -53,9 +53,33 @@ public:
     // NOLINTEND
 
 public:
+    // special member functions without symbols
+    // NOLINTBEGIN
+#if defined(LL_PLAT_A)
+    ScreenReaderCommandGroup(::OreUI::ClientDependencies const& client, ::OreUI::GameDependencies const& game);
+#endif
+    // NOLINTEND
+
+public:
+    // prevent constructor by default
+    // NOLINTBEGIN
+    ScreenReaderCommandGroup();
+    // NOLINTEND
+
+public:
     // constructor thunks
     // NOLINTBEGIN
-    MCNAPI void* $ctor(::OreUI::ClientDependencies const& client, ::OreUI::GameDependencies const& game);
+#if defined(LL_PLAT_C)
+    MCNAPI void* $constructor(::OreUI::ClientDependencies const& client, ::OreUI::GameDependencies const& game);
+#endif
+    // NOLINTEND
+
+public:
+    // destructor thunk
+    // NOLINTBEGIN
+#if defined(LL_PLAT_A)
+    MCNAPI void $destructor();
+#endif
     // NOLINTEND
 
 public:

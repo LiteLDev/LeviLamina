@@ -19,15 +19,11 @@ class TemplateStructurePiece : public ::StructurePiece {
 public:
     // member variables
     // NOLINTBEGIN
-    ::ll::TypedStorage<8, 8, ::LegacyStructureTemplate*>  mTemplate;
-    ::ll::TypedStorage<8, 192, ::LegacyStructureSettings> mSettings;
-    ::ll::TypedStorage<4, 12, ::BlockPos>                 mTemplatePosition;
-    ::ll::TypedStorage<1, 1, bool>                        mPostProcessed;
+    ::LegacyStructureTemplate* mTemplate;
+    ::LegacyStructureSettings  mSettings;
+    ::BlockPos                 mTemplatePosition;
+    bool                       mPostProcessed;
     // NOLINTEND
-
-public:
-    // prevent constructor by default
-    TemplateStructurePiece();
 
 public:
     // virtual functions
@@ -44,37 +40,50 @@ public:
         ::BoundingBox const& chunkBB
     ) = 0;
 
-    virtual ~TemplateStructurePiece() /*override*/;
+    virtual ~TemplateStructurePiece() /*override*/ = default;
     // NOLINTEND
 
 public:
     // member functions
     // NOLINTBEGIN
-    MCAPI explicit TemplateStructurePiece(int depth);
+    LL_PLATVAL_CA(MCAPI, MCNAPI) explicit TemplateStructurePiece(int depth);
 
-    MCAPI void _setBoundingBoxFromTemplate();
+    LL_PLATVAL_CA(MCAPI, MCNAPI) void _setBoundingBoxFromTemplate();
+
+#if defined(LL_PLAT_A)
+    MCNAPI void _setup(
+        ::LegacyStructureTemplate&       structTemplate,
+        ::LegacyStructureSettings const& settings,
+        ::BlockPos const&                templatePosition
+    );
+#endif
+    // NOLINTEND
+
+public:
+    // prevent constructor by default
+    // NOLINTBEGIN
+    TemplateStructurePiece();
     // NOLINTEND
 
 public:
     // constructor thunks
     // NOLINTBEGIN
-    MCAPI void* $ctor(int depth);
+    LL_PLATVAL_CA(MCAPI, MCNAPI) void* $constructor(int depth);
     // NOLINTEND
 
 public:
     // destructor thunk
     // NOLINTBEGIN
-    MCAPI void $dtor();
+    LL_PLATVAL_CA(MCAPI, MCNAPI) void $destructor();
     // NOLINTEND
 
 public:
     // virtual function thunks
     // NOLINTBEGIN
-    MCAPI bool $postProcess(::BlockSource& region, ::Random& random, ::BoundingBox const& chunkBB);
+    LL_PLATVAL_CA(MCAPI, MCNAPI)
+    bool $postProcess(::BlockSource& region, ::Random& random, ::BoundingBox const& chunkBB);
 
-    MCAPI void $moveBoundingBox(int dx, int dy, int dz);
-
-
+    LL_PLATVAL_CA(MCAPI, MCNAPI) void $moveBoundingBox(int dx, int dy, int dz);
     // NOLINTEND
 
 public:

@@ -8,6 +8,7 @@ class HashedString;
 // clang-format on
 
 namespace ArmadilloState {
+
 // static variables
 // NOLINTBEGIN
 MCNAPI ::HashedString const& ROLLED_UP();

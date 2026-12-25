@@ -8,9 +8,21 @@ class ReceiveClientMessageResult {
 public:
     // member variables
     // NOLINTBEGIN
-    ::ll::TypedStorage<8, 32, ::std::string> mMessage;
-    ::ll::TypedStorage<8, 32, ::std::string> mFrom;
-    ::ll::TypedStorage<8, 32, ::std::string> mId;
+    ::std::string mMessage;
+    ::std::string mFrom;
+    ::std::string mId;
+    // NOLINTEND
+
+public:
+    // member functions
+    // NOLINTBEGIN
+    MCNAPI ~ReceiveClientMessageResult();
+    // NOLINTEND
+
+public:
+    // destructor thunk
+    // NOLINTBEGIN
+    MCNAPI void $destructor();
     // NOLINTEND
 };
 

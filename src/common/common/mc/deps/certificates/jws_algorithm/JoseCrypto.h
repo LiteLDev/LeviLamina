@@ -8,17 +8,20 @@ struct JoseCrypto {
 public:
     // member variables
     // NOLINTBEGIN
-    ::ll::UntypedStorage<4, 4>  mUnke6f431;
-    ::ll::UntypedStorage<8, 16> mUnk8cf8a3;
-    ::ll::UntypedStorage<4, 4>  mUnk3817dd;
-    ::ll::UntypedStorage<4, 4>  mUnk260980;
+    ::ll::UntypedStorage<4, 4>  mUnk5e5b70;
+    ::ll::UntypedStorage<8, 16> mUnk162b8c;
+    ::ll::UntypedStorage<4, 4>  mUnkb60acf;
+    ::ll::UntypedStorage<4, 4>  mUnk800586;
     // NOLINTEND
 
 public:
     // prevent constructor by default
+    // NOLINTBEGIN
+#if !defined(LL_PLAT_A)
     JoseCrypto& operator=(JoseCrypto const&);
-    JoseCrypto(JoseCrypto const&);
     JoseCrypto();
+#endif
+    // NOLINTEND
 };
 
 } // namespace JwsAlgorithm

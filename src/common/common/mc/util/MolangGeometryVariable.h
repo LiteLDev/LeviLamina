@@ -5,4 +5,20 @@
 // auto generated inclusion list
 #include "mc/util/MolangHashStringVariable.h"
 
-struct MolangGeometryVariable : public ::MolangHashStringVariable<::MolangGeometryVariable> {};
+struct MolangGeometryVariable : public ::MolangHashStringVariable<::MolangGeometryVariable> {
+public:
+    // member functions
+    // NOLINTBEGIN
+#if defined(LL_PLAT_A)
+    MCNAPI MolangGeometryVariable();
+#endif
+    // NOLINTEND
+
+public:
+    // constructor thunks
+    // NOLINTBEGIN
+#if defined(LL_PLAT_A)
+    MCNAPI void* $constructor();
+#endif
+    // NOLINTEND
+};

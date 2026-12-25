@@ -18,21 +18,37 @@ struct ScriptStructurePlaceOptions {
 public:
     // member variables
     // NOLINTBEGIN
-    ::ll::TypedStorage<1, 2, ::std::optional<::Mirror>>        mMirror;
-    ::ll::TypedStorage<1, 2, ::std::optional<::Rotation>>      mRotation;
-    ::ll::TypedStorage<1, 2, ::std::optional<bool>>            mIncludeEntities;
-    ::ll::TypedStorage<1, 2, ::std::optional<bool>>            mIncludeBlocks;
-    ::ll::TypedStorage<1, 2, ::std::optional<bool>>            mWaterlogged;
-    ::ll::TypedStorage<4, 8, ::std::optional<float>>           mIntegrity;
-    ::ll::TypedStorage<8, 40, ::std::optional<::std::string>>  mIntegritySeed;
-    ::ll::TypedStorage<1, 2, ::std::optional<::AnimationMode>> mAnimationMode;
-    ::ll::TypedStorage<4, 8, ::std::optional<float>>           mAnimationSeconds;
+    ::std::optional<::Mirror>        mMirror;
+    ::std::optional<::Rotation>      mRotation;
+    ::std::optional<bool>            mIncludeEntities;
+    ::std::optional<bool>            mIncludeBlocks;
+    ::std::optional<bool>            mWaterlogged;
+    ::std::optional<float>           mIntegrity;
+    ::std::optional<::std::string>   mIntegritySeed;
+    ::std::optional<::AnimationMode> mAnimationMode;
+    ::std::optional<float>           mAnimationSeconds;
+    // NOLINTEND
+
+public:
+    // member functions
+    // NOLINTBEGIN
+#if !defined(LL_PLAT_A)
+    MCNAPI ~ScriptStructurePlaceOptions();
+#endif
     // NOLINTEND
 
 public:
     // static functions
     // NOLINTBEGIN
     MCNAPI static ::Scripting::InterfaceBinding bind();
+    // NOLINTEND
+
+public:
+    // destructor thunk
+    // NOLINTBEGIN
+#if !defined(LL_PLAT_A)
+    MCNAPI void $destructor();
+#endif
     // NOLINTEND
 };
 

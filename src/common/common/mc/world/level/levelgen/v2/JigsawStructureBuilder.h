@@ -24,26 +24,22 @@ class JigsawStructureBuilder : public ::br::worldgen::StructureBuilder<::br::wor
 public:
     // member variables
     // NOLINTBEGIN
-    ::ll::TypedStorage<1, 1, schar>                                                 mMaxDepth;
-    ::ll::TypedStorage<4, 8, ::br::worldgen::MaxDistanceFromCenter>                 mMaxDistanceFromCenter;
-    ::ll::TypedStorage<4, 8, ::br::worldgen::DimensionPadding>                      mDimensionPadding;
-    ::ll::TypedStorage<8, 32, ::std::string>                                        mStart;
-    ::ll::TypedStorage<8, 32, ::std::string>                                        mStartJigsawName;
-    ::ll::TypedStorage<8, 56, ::br::worldgen::StructureHeightProvider>              mStartHeight;
-    ::ll::TypedStorage<1, 1, ::br::worldgen::HeightmapProjection::Type>             mProjectStartToHeightmap;
-    ::ll::TypedStorage<8, 24, ::std::vector<::std::shared_ptr<::PoolAliasBinding>>> mPoolAliases;
-    ::ll::TypedStorage<1, 1, ::br::worldgen::JigsawExpansion>                       mExpansion;
-    ::ll::TypedStorage<1, 1, ::br::worldgen::LiquidSettings>                        mLiquidSettings;
+    schar                                                mMaxDepth;
+    ::br::worldgen::MaxDistanceFromCenter                mMaxDistanceFromCenter;
+    ::br::worldgen::DimensionPadding                     mDimensionPadding;
+    ::std::string                                        mStart;
+    ::std::string                                        mStartJigsawName;
+    ::br::worldgen::StructureHeightProvider              mStartHeight;
+    ::br::worldgen::HeightmapProjection::Type            mProjectStartToHeightmap;
+    ::std::vector<::std::shared_ptr<::PoolAliasBinding>> mPoolAliases;
+    ::br::worldgen::JigsawExpansion                      mExpansion;
+    ::br::worldgen::LiquidSettings                       mLiquidSettings;
     // NOLINTEND
-
-public:
-    // prevent constructor by default
-    JigsawStructureBuilder();
 
 public:
     // virtual functions
     // NOLINTBEGIN
-    virtual ~JigsawStructureBuilder() /*override*/;
+    virtual ~JigsawStructureBuilder() /*override*/ = default;
     // NOLINTEND
 
 public:
@@ -51,27 +47,49 @@ public:
     // NOLINTBEGIN
     MCNAPI JigsawStructureBuilder(::std::string_view key, ::HashedString type);
 
-    MCAPI ::br::worldgen::JigsawStructure build();
+    LL_PLATVAL_CA(MCAPI, MCNAPI)::br::worldgen::JigsawStructure build();
 
-    MCAPI ::br::worldgen::JigsawStructureBuilder& startPool(::std::string_view key);
+#if defined(LL_PLAT_A)
+    MCNAPI ::br::worldgen::JigsawStructureBuilder& dimensionPadding(uint amount);
+
+    MCNAPI ::br::worldgen::JigsawStructureBuilder& liquidSettings(::br::worldgen::LiquidSettings mode);
+
+    MCNAPI ::br::worldgen::JigsawStructureBuilder& maxDepth(schar depth);
+
+    MCNAPI ::br::worldgen::JigsawStructureBuilder& maxDistanceFromCenter(int horizontal, int vertical);
+
+    MCNAPI ::br::worldgen::JigsawStructureBuilder&
+    poolAliases(::std::vector<::std::shared_ptr<::PoolAliasBinding>>&& aliases);
+
+    MCNAPI ::br::worldgen::JigsawStructureBuilder& startHeight(::br::worldgen::StructureHeightProvider&& provider);
+#endif
+
+    LL_PLATVAL_CA(MCAPI, MCNAPI)::br::worldgen::JigsawStructureBuilder& startPool(::std::string_view key);
+    // NOLINTEND
+
+public:
+    // prevent constructor by default
+    // NOLINTBEGIN
+    JigsawStructureBuilder();
     // NOLINTEND
 
 public:
     // static functions
     // NOLINTBEGIN
-    MCAPI static ::br::worldgen::JigsawStructureBuilder create(::std::string_view key, ::HashedString type);
+    LL_PLATVAL_CA(MCAPI, MCNAPI)
+    static ::br::worldgen::JigsawStructureBuilder create(::std::string_view key, ::HashedString type);
     // NOLINTEND
 
 public:
     // constructor thunks
     // NOLINTBEGIN
-    MCNAPI void* $ctor(::std::string_view key, ::HashedString type);
+    MCNAPI void* $constructor(::std::string_view key, ::HashedString type);
     // NOLINTEND
 
 public:
     // destructor thunk
     // NOLINTBEGIN
-    MCNAPI void $dtor();
+    MCNAPI void $destructor();
     // NOLINTEND
 
 public:

@@ -23,7 +23,7 @@ class PrecompiledCommandOrigin : public ::CommandOrigin {
 public:
     // virtual functions
     // NOLINTBEGIN
-    virtual ~PrecompiledCommandOrigin() /*override*/ = default;
+    virtual ~PrecompiledCommandOrigin() /*override*/;
 
     virtual ::std::string const& getRequestId() const /*override*/;
 
@@ -64,6 +64,12 @@ public:
     virtual ::CompoundTag serialize() const /*override*/;
 
     virtual bool isValid() const /*override*/;
+    // NOLINTEND
+
+public:
+    // special member functions without symbols
+    // NOLINTBEGIN
+    PrecompiledCommandOrigin() = default;
     // NOLINTEND
 
 public:
@@ -108,8 +114,6 @@ public:
     MCNAPI ::CompoundTag $serialize() const;
 
     MCNAPI bool $isValid() const;
-
-
     // NOLINTEND
 
 public:

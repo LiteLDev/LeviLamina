@@ -18,15 +18,33 @@ class ScriptScoreboardIdentity {
 public:
     // member variables
     // NOLINTBEGIN
-    ::ll::TypedStorage<8, 16, ::Scripting::WeakLifetimeScope> mScope;
-    ::ll::TypedStorage<8, 80, ::IdentityDefinition>           mIdentity;
-    ::ll::TypedStorage<8, 8, ::gsl::not_null<::Level const*>> mLevel;
+    ::Scripting::WeakLifetimeScope  mScope;
+    ::IdentityDefinition            mIdentity;
+    ::gsl::not_null<::Level const*> mLevel;
     // NOLINTEND
 
 public:
     // member functions
     // NOLINTBEGIN
+#if !defined(LL_PLAT_A)
     MCNAPI ::std::string getName() const;
+#endif
+
+#if defined(LL_PLAT_A)
+    MCNAPI bool isValid() const;
+#endif
+    // NOLINTEND
+
+public:
+    // special member functions without symbols
+    // NOLINTBEGIN
+    ScriptScoreboardIdentity(::IdentityDefinition const&, ::Level const&, ::Scripting::WeakLifetimeScope const&);
+    // NOLINTEND
+
+public:
+    // prevent constructor by default
+    // NOLINTBEGIN
+    ScriptScoreboardIdentity();
     // NOLINTEND
 
 public:

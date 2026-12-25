@@ -12,6 +12,9 @@ namespace Scripting { class IPayload; }
 namespace Scripting { class IRuntime; }
 namespace Scripting { class LifetimeRegistry; }
 namespace Scripting { class ResultAny; }
+#if defined(LL_PLAT_A)
+namespace Scripting { class WeakLifetimeScope; }
+#endif
 // clang-format on
 
 namespace Scripting {
@@ -20,26 +23,92 @@ class ScriptContext {
 public:
     // member variables
     // NOLINTBEGIN
-    ::ll::TypedStorage<8, 16, ::std::shared_ptr<::Scripting::IRuntime>>        mRuntime;
-    ::ll::TypedStorage<1, 1, ::Scripting::ContextId>                           mContextId;
-    ::ll::TypedStorage<8, 8, ::std::unique_ptr<::Scripting::LifetimeRegistry>> mRegistry;
+    ::std::shared_ptr<::Scripting::IRuntime>         mRuntime;
+    ::Scripting::ContextId                           mContextId;
+    ::std::unique_ptr<::Scripting::LifetimeRegistry> mRegistry;
     // NOLINTEND
-
-public:
-    // prevent constructor by default
-    ScriptContext& operator=(ScriptContext const&);
-    ScriptContext(ScriptContext const&);
-    ScriptContext();
 
 public:
     // member functions
     // NOLINTBEGIN
+#if defined(LL_PLAT_A)
+    MCNAPI ScriptContext();
+
+    MCNAPI ScriptContext(::Scripting::ScriptContext&& rhs);
+
+    MCNAPI ScriptContext(
+        ::std::shared_ptr<::Scripting::IRuntime>         runtime,
+        ::Scripting::ContextId                           contextId,
+        ::std::unique_ptr<::Scripting::LifetimeRegistry> registry
+    );
+
+    MCNAPI ~ScriptContext();
+#endif
+
     MCNAPI void _destroy();
+
+#if defined(LL_PLAT_A)
+    MCNAPI ::Scripting::ContextId getContextId() const;
+
+    MCNAPI ::Scripting::LifetimeRegistry* getLifetimeRegistry() const;
+
+    MCNAPI ::Scripting::IRuntime* getRuntime();
+
+    MCNAPI ::Scripting::WeakLifetimeScope getWeakLifetimeScope() const;
+#endif
 
     MCNAPI ::Scripting::ScriptContext& operator=(::Scripting::ScriptContext&& rhs);
 
     MCNAPI ::Scripting::ResultAny
     run(::Scripting::IPayload& payload, ::std::optional<::Scripting::Privilege> privilege);
+    // NOLINTEND
+
+public:
+    // special member functions without symbols
+    // NOLINTBEGIN
+#if !defined(LL_PLAT_A)
+    ScriptContext() = default;
+#endif
+
+    ScriptContext(::Scripting::ScriptContext const&) = default;
+
+#if !defined(LL_PLAT_A)
+    ScriptContext(::Scripting::ScriptContext&& rhs) = default;
+
+    ScriptContext(
+        ::std::shared_ptr<::Scripting::IRuntime>         runtime,
+        ::Scripting::ContextId                           contextId,
+        ::std::unique_ptr<::Scripting::LifetimeRegistry> registry
+    );
+
+    ~ScriptContext() = default;
+#endif
+
+    ::Scripting::ScriptContext& operator=(::Scripting::ScriptContext const&) = default;
+    // NOLINTEND
+
+public:
+    // constructor thunks
+    // NOLINTBEGIN
+#if defined(LL_PLAT_A)
+    MCNAPI void* $constructor();
+
+    MCNAPI void* $constructor(::Scripting::ScriptContext&& rhs);
+
+    MCNAPI void* $constructor(
+        ::std::shared_ptr<::Scripting::IRuntime>         runtime,
+        ::Scripting::ContextId                           contextId,
+        ::std::unique_ptr<::Scripting::LifetimeRegistry> registry
+    );
+#endif
+    // NOLINTEND
+
+public:
+    // destructor thunk
+    // NOLINTBEGIN
+#if defined(LL_PLAT_A)
+    MCNAPI void $destructor();
+#endif
     // NOLINTEND
 };
 

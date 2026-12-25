@@ -2,10 +2,18 @@
 
 #include "mc/_HeaderOutputPredefine.h"
 
-class TextEditFocusedListener {
+class TextEditFocusedListener : public ::ll::IndirectReturn<TextEditFocusedListener> {
 public:
     // member variables
     // NOLINTBEGIN
-    ::ll::TypedStorage<1, 1, bool> mHasAlwaysListeningTextEditControl;
+    bool mHasAlwaysListeningTextEditControl;
+    // NOLINTEND
+
+public:
+    // special member functions without symbols
+    // NOLINTBEGIN
+    TextEditFocusedListener() = default;
+
+    ~TextEditFocusedListener() = default;
     // NOLINTEND
 };

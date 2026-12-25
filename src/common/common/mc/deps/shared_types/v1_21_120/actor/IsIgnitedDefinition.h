@@ -8,13 +8,15 @@
 namespace SharedTypes::v1_21_120 {
 
 struct IsIgnitedDefinition
-: public ::SharedTypes::ActorFlagDefinition<::SharedTypes::v1_21_120::IsIgnitedDefinition, 10> {
+: public ::SharedTypes::ActorFlagDefinition<::SharedTypes::v1_21_120::IsIgnitedDefinition, (::ActorFlags)10> {
 public:
     // static variables
     // NOLINTBEGIN
-    MCNAPI static ::std::string_view const& NAME();
+#if !defined(LL_PLAT_A)
+    MCAPI static ::std::string_view const& NAME();
 
     MCNAPI static ::std::string_view const& TITLE();
+#endif
     // NOLINTEND
 };
 

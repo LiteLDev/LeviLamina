@@ -19,28 +19,22 @@ class AggregationEventListener : public ::Social::Events::IEventListener {
 public:
     // member variables
     // NOLINTBEGIN
-    ::ll::UntypedStorage<4, 4>   mUnk5906f0;
-    ::ll::UntypedStorage<8, 8>   mUnk6d36a6;
-    ::ll::UntypedStorage<1, 1>   mUnka30829;
-    ::ll::UntypedStorage<8, 32>  mUnk11517d;
-    ::ll::UntypedStorage<8, 80>  mUnkdf1da4;
-    ::ll::UntypedStorage<8, 296> mUnk7e3094;
-    ::ll::UntypedStorage<8, 80>  mUnk3f5a25;
-    ::ll::UntypedStorage<8, 64>  mUnk73b293;
-    ::ll::UntypedStorage<8, 64>  mUnke6df3f;
-    ::ll::UntypedStorage<8, 64>  mUnk99b689;
-    ::ll::UntypedStorage<1, 1>   mUnk76b524;
-    ::ll::UntypedStorage<4, 4>   mUnkd93415;
-    ::ll::UntypedStorage<4, 4>   mUnk2079a4;
-    ::ll::UntypedStorage<4, 4>   mUnk5e5b2e;
-    ::ll::UntypedStorage<4, 4>   mUnkdb1c91;
+    ::ll::UntypedStorage<4, 4>                                       mUnkee1e64;
+    ::ll::UntypedStorage<8, 8>                                       mUnkc1ebbc;
+    ::ll::UntypedStorage<1, 1>                                       mUnka30829;
+    ::ll::UntypedStorage<8, LL_PLATVAL_CA(32, 24)>                   mUnk7f1a91;
+    ::ll::UntypedStorage<LL_PLATVAL_CA(8, 4), LL_PLATVAL_CA(80, 40)> mUnka5b169;
+    ::ll::UntypedStorage<8, LL_PLATVAL_CA(296, 304)>                 mUnk51f00f;
+    ::ll::UntypedStorage<LL_PLATVAL_CA(8, 4), LL_PLATVAL_CA(80, 40)> mUnkc175dc;
+    ::ll::UntypedStorage<8, LL_PLATVAL_CA(64, 40)>                   mUnkb67e5a;
+    ::ll::UntypedStorage<8, LL_PLATVAL_CA(64, 40)>                   mUnkc15cd0;
+    ::ll::UntypedStorage<8, LL_PLATVAL_CA(64, 40)>                   mUnkc32580;
+    ::ll::UntypedStorage<1, 1>                                       mUnk2c2208;
+    ::ll::UntypedStorage<4, 4>                                       mUnk168548;
+    ::ll::UntypedStorage<4, 4>                                       mUnke148b0;
+    ::ll::UntypedStorage<4, 4>                                       mUnka9af65;
+    ::ll::UntypedStorage<4, 4>                                       mUnk735630;
     // NOLINTEND
-
-public:
-    // prevent constructor by default
-    AggregationEventListener& operator=(AggregationEventListener const&);
-    AggregationEventListener(AggregationEventListener const&);
-    AggregationEventListener();
 
 public:
     // virtual functions
@@ -72,7 +66,7 @@ public:
     // NOLINTBEGIN
     MCNAPI explicit AggregationEventListener(::Core::Path const& logFileName);
 
-#ifdef LL_PLAT_C
+#if !defined(LL_PLAT_S)
     MCNAPI AggregationEventListener(
         uint                regBatchSize,
         uint                regSendInterval,
@@ -81,29 +75,61 @@ public:
     );
 #endif
 
+#if !defined(LL_PLAT_A)
     MCNAPI void _recordAggregatedEvent(
         ::Social::Events::Event const&                                              event,
         ::std::unordered_map<::std::string, ::std::deque<::Social::Events::Event>>& eventQueue
     );
+#endif
 
     MCNAPI void _sendNextEvent(::std::unordered_map<::std::string, ::std::deque<::Social::Events::Event>>& queueToSend);
     // NOLINTEND
 
 public:
+    // special member functions without symbols
+    // NOLINTBEGIN
+#if !defined(LL_PLAT_A)
+    AggregationEventListener() = default;
+#endif
+
+#if defined(LL_PLAT_A)
+    AggregationEventListener();
+#endif
+
+#if defined(LL_PLAT_S)
+    AggregationEventListener(
+        uint                regBatchSize,
+        uint                regSendInterval,
+        uint                throttledSendInterval,
+        ::Core::Path const& logFileName
+    );
+#endif
+
+    AggregationEventListener(uint, uint, uint, ::std::string const&);
+    // NOLINTEND
+
+public:
+    // prevent constructor by default
+    // NOLINTBEGIN
+    AggregationEventListener& operator=(AggregationEventListener const&);
+    AggregationEventListener(AggregationEventListener const&);
+    // NOLINTEND
+
+public:
     // constructor thunks
     // NOLINTBEGIN
-    MCNAPI void* $ctor(::Core::Path const& logFileName);
+    MCNAPI void* $constructor(::Core::Path const& logFileName);
 
-#ifdef LL_PLAT_C
+#if !defined(LL_PLAT_S)
     MCNAPI void*
-    $ctor(uint regBatchSize, uint regSendInterval, uint throttledSendInterval, ::Core::Path const& logFileName);
+    $constructor(uint regBatchSize, uint regSendInterval, uint throttledSendInterval, ::Core::Path const& logFileName);
 #endif
     // NOLINTEND
 
 public:
     // destructor thunk
     // NOLINTBEGIN
-    MCNAPI void $dtor();
+    MCNAPI void $destructor();
     // NOLINTEND
 
 public:
@@ -121,8 +147,14 @@ public:
     MCNAPI bool $_checkAgainstEventAllowlist(::Social::Events::Event const& event) const;
 
     MCNAPI bool $_isListenerReadyForEvents() const;
+    // NOLINTEND
 
-
+public:
+    // vftables
+    // NOLINTBEGIN
+#if defined(LL_PLAT_A)
+    MCNAPI static void** $vftable();
+#endif
     // NOLINTEND
 };
 

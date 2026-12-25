@@ -7,9 +7,6 @@
 #include "mc/deps/shared_types/v1_21_20/filter_groups/FilterGroupData.h"
 #include "mc/deps/shared_types/v1_21_20/structure/ConstantHeight.h"
 #include "mc/deps/shared_types/v1_21_20/structure/DimensionPaddingRange.h"
-#include "mc/deps/shared_types/v1_21_20/structure/Direct.h"
-#include "mc/deps/shared_types/v1_21_20/structure/Random.h"
-#include "mc/deps/shared_types/v1_21_20/structure/RandomGroup.h"
 #include "mc/deps/shared_types/v1_21_20/structure/UniformHeight.h"
 #include "mc/deps/shared_types/v1_21_20/structure/definition/Description.h"
 #include "mc/deps/shared_types/v1_21_20/structure/definition/GenerationStep.h"
@@ -21,6 +18,9 @@
 // auto generated forward declare list
 // clang-format off
 class SemVersionConstant;
+namespace SharedTypes::v1_21_20::PoolAliases { struct Direct; }
+namespace SharedTypes::v1_21_20::PoolAliases { struct Random; }
+namespace SharedTypes::v1_21_20::PoolAliases { struct RandomGroup; }
 namespace cereal { struct ReflectionCtx; }
 // clang-format on
 
@@ -30,54 +30,40 @@ struct Contents {
 public:
     // member variables
     // NOLINTBEGIN
-    ::ll::TypedStorage<8, 32, ::SharedTypes::v1_21_20::JigsawStructureDefinition::Description>      mDescription;
-    ::ll::TypedStorage<8, 32, ::std::string>                                                        mStartJigsawName;
-    ::ll::TypedStorage<8, 32, ::std::string>                                                        mOnPlaced;
-    ::ll::TypedStorage<8, 232, ::SharedTypes::v1_21_20::FilterGroupData>                            mBiomeFilters;
-    ::ll::TypedStorage<1, 1, ::SharedTypes::v1_21_20::JigsawStructureDefinition::GenerationStep>    mStep;
-    ::ll::TypedStorage<1, 1, ::SharedTypes::v1_21_20::JigsawStructureDefinition::TerrainAdaptation> mTerrainAdaptation;
-    ::ll::TypedStorage<8, 32, ::SharedTypes::Reference<15>>                                         mStartPool;
-    ::ll::TypedStorage<1, 1, uchar>                                                                 mMaxDepth;
-    ::ll::TypedStorage<
-        2,
-        10,
-        ::std::variant<::SharedTypes::v1_21_20::UniformHeight, ::SharedTypes::v1_21_20::ConstantHeight>>
-        mStartHeight;
-    ::ll::TypedStorage<1, 1, ::SharedTypes::v1_21_20::JigsawStructureDefinition::HeightmapProjection>
-        mHeightmapProjection;
-    ::ll::TypedStorage<4, 16, ::std::optional<::std::variant<uint, ::SharedTypes::v1_21_20::DimensionPaddingRange>>>
-        mDimensionPadding;
-    ::ll::TypedStorage<4, 8, ::SharedTypes::v1_21_20::JigsawStructureDefinition::MaxDistanceFromCenter>
-        mMaxDistanceFromCenter;
-    ::ll::TypedStorage<
-        8,
-        24,
-        ::std::vector<::std::variant<
-            ::SharedTypes::v1_21_20::PoolAliases::Direct,
-            ::SharedTypes::v1_21_20::PoolAliases::Random,
-            ::SharedTypes::v1_21_20::PoolAliases::RandomGroup>>>
-                                                                                                 mPoolAliases;
-    ::ll::TypedStorage<1, 1, ::SharedTypes::v1_21_20::JigsawStructureDefinition::LiquidSettings> mLiquidSettings;
+    ::SharedTypes::v1_21_20::JigsawStructureDefinition::Description                                 mDescription;
+    ::std::string                                                                                   mStartJigsawName;
+    ::std::string                                                                                   mOnPlaced;
+    ::SharedTypes::v1_21_20::FilterGroupData                                                        mBiomeFilters;
+    ::SharedTypes::v1_21_20::JigsawStructureDefinition::GenerationStep                              mStep;
+    ::SharedTypes::v1_21_20::JigsawStructureDefinition::TerrainAdaptation                           mTerrainAdaptation;
+    ::SharedTypes::Reference<(::SharedTypes::AssetType)15>                                          mStartPool;
+    uchar                                                                                           mMaxDepth;
+    ::std::variant<::SharedTypes::v1_21_20::UniformHeight, ::SharedTypes::v1_21_20::ConstantHeight> mStartHeight;
+    ::SharedTypes::v1_21_20::JigsawStructureDefinition::HeightmapProjection               mHeightmapProjection;
+    ::std::optional<::std::variant<uint, ::SharedTypes::v1_21_20::DimensionPaddingRange>> mDimensionPadding;
+    ::SharedTypes::v1_21_20::JigsawStructureDefinition::MaxDistanceFromCenter             mMaxDistanceFromCenter;
+    ::std::vector<::std::variant<
+        ::SharedTypes::v1_21_20::PoolAliases::Direct,
+        ::SharedTypes::v1_21_20::PoolAliases::Random,
+        ::SharedTypes::v1_21_20::PoolAliases::RandomGroup>>
+                                                                       mPoolAliases;
+    ::SharedTypes::v1_21_20::JigsawStructureDefinition::LiquidSettings mLiquidSettings;
     // NOLINTEND
-
-public:
-    // prevent constructor by default
-    Contents();
 
 public:
     // member functions
     // NOLINTBEGIN
-    MCNAPI Contents(::SharedTypes::v1_21_20::JigsawStructureDefinition::Contents&&);
-
     MCNAPI Contents(::SharedTypes::v1_21_20::JigsawStructureDefinition::Contents const&);
 
-    MCNAPI ::SharedTypes::v1_21_20::JigsawStructureDefinition::Contents&
-    operator=(::SharedTypes::v1_21_20::JigsawStructureDefinition::Contents&&);
+    MCNAPI Contents(::SharedTypes::v1_21_20::JigsawStructureDefinition::Contents&&);
+
+    MCNAPI ~Contents();
 
     MCNAPI ::SharedTypes::v1_21_20::JigsawStructureDefinition::Contents&
     operator=(::SharedTypes::v1_21_20::JigsawStructureDefinition::Contents const&);
 
-    MCNAPI ~Contents();
+    MCNAPI ::SharedTypes::v1_21_20::JigsawStructureDefinition::Contents&
+    operator=(::SharedTypes::v1_21_20::JigsawStructureDefinition::Contents&&);
     // NOLINTEND
 
 public:
@@ -95,15 +81,15 @@ public:
 public:
     // constructor thunks
     // NOLINTBEGIN
-    MCNAPI void* $ctor(::SharedTypes::v1_21_20::JigsawStructureDefinition::Contents&&);
+    MCNAPI void* $constructor(::SharedTypes::v1_21_20::JigsawStructureDefinition::Contents const&);
 
-    MCNAPI void* $ctor(::SharedTypes::v1_21_20::JigsawStructureDefinition::Contents const&);
+    MCNAPI void* $constructor(::SharedTypes::v1_21_20::JigsawStructureDefinition::Contents&&);
     // NOLINTEND
 
 public:
     // destructor thunk
     // NOLINTBEGIN
-    MCNAPI void $dtor();
+    MCNAPI void $destructor();
     // NOLINTEND
 };
 

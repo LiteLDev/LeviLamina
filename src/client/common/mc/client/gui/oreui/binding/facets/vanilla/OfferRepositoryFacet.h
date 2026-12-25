@@ -4,6 +4,8 @@
 
 // auto generated inclusion list
 #include "mc/client/gui/oreui/binding/FacetBase_DEPRECATED.h"
+#include "mc/client/gui/oreui/interface/IFacet.h"
+#include "mc/deps/core/utility/EnableNonOwnerReferences.h"
 #include "mc/deps/core/utility/NonOwnerPointer.h"
 #include "mc/deps/core/utility/pub_sub/Subscription.h"
 
@@ -19,33 +21,31 @@ class OfferRepositoryFacet : public ::OreUI::FacetBase_DEPRECATED<::OreUI::Offer
 public:
     // member variables
     // NOLINTBEGIN
-    ::ll::TypedStorage<8, 24, ::Bedrock::NotNullNonOwnerPtr<::IOfferRepository>> mOfferRepository;
-    ::ll::TypedStorage<8, 16, ::std::shared_ptr<::ISubscriptionStateManager>>    mSubscriptionStateManager;
-    ::ll::TypedStorage<1, 1, bool>                                               mIsCommerceV2Enabled;
-    ::ll::TypedStorage<1, 1, bool>                             mIsFinishedQueryingProductsAndPurchases;
-    ::ll::TypedStorage<1, 1, bool>                             mIsRealmsTrialOfferAvailable;
-    ::ll::TypedStorage<1, 1, bool>                             mIsCoreOfferAvailable;
-    ::ll::TypedStorage<1, 1, bool>                             mIsPlusOfferAvailable;
-    ::ll::TypedStorage<8, 32, ::std::string>                   mCoreTerms;
-    ::ll::TypedStorage<8, 32, ::std::string>                   mCoreTermsExtra;
-    ::ll::TypedStorage<8, 32, ::std::string>                   mPlusTerms;
-    ::ll::TypedStorage<8, 32, ::std::string>                   mPlusTermsExtra;
-    ::ll::TypedStorage<8, 32, ::std::string>                   mCoreSubscriptionPrice;
-    ::ll::TypedStorage<8, 32, ::std::string>                   mPlusSubscriptionPrice;
-    ::ll::TypedStorage<8, 32, ::std::string>                   mStoreId;
-    ::ll::TypedStorage<1, 1, bool>                             mIsDirty;
-    ::ll::TypedStorage<8, 16, ::Bedrock::PubSub::Subscription> mOfferRepositoryEventSubscription;
-    ::ll::TypedStorage<8, 16, ::Bedrock::PubSub::Subscription> mSubscriptionDataChangedSubscription;
+    ::Bedrock::NotNullNonOwnerPtr<::IOfferRepository> mOfferRepository;
+    ::std::shared_ptr<::ISubscriptionStateManager>    mSubscriptionStateManager;
+    bool                                              mIsCommerceV2Enabled;
+    bool                                              mIsFinishedQueryingProductsAndPurchases;
+    bool                                              mIsRealmsTrialOfferAvailable;
+    bool                                              mIsCoreOfferAvailable;
+    bool                                              mIsPlusOfferAvailable;
+    ::std::string                                     mCoreTerms;
+    ::std::string                                     mCoreTermsExtra;
+    ::std::string                                     mPlusTerms;
+    ::std::string                                     mPlusTermsExtra;
+    ::std::string                                     mCoreSubscriptionPrice;
+    ::std::string                                     mPlusSubscriptionPrice;
+    ::std::string                                     mStoreId;
+    bool                                              mIsDirty;
+    ::Bedrock::PubSub::Subscription                   mOfferRepositoryEventSubscription;
+    ::Bedrock::PubSub::Subscription                   mSubscriptionDataChangedSubscription;
     // NOLINTEND
-
-public:
-    // prevent constructor by default
-    OfferRepositoryFacet();
 
 public:
     // virtual functions
     // NOLINTBEGIN
     virtual bool update() /*override*/;
+
+    virtual ~OfferRepositoryFacet() /*override*/ = default;
     // NOLINTEND
 
 public:
@@ -83,15 +83,21 @@ public:
     // NOLINTEND
 
 public:
+    // prevent constructor by default
+    // NOLINTBEGIN
+    OfferRepositoryFacet();
+    // NOLINTEND
+
+public:
     // static variables
     // NOLINTBEGIN
-    MCNAPI static ::std::add_lvalue_reference_t<char const[]> NAME();
+    MCNAPI static ::std::add_lvalue_reference_t<char const[24]> NAME();
     // NOLINTEND
 
 public:
     // constructor thunks
     // NOLINTBEGIN
-    MCNAPI void* $ctor(
+    MCNAPI void* $constructor(
         ::Bedrock::NotNullNonOwnerPtr<::IOfferRepository> offerRepository,
         ::std::shared_ptr<::ISubscriptionStateManager>    subscriptionStateManager,
         bool                                              isCommerceV2Enabled
@@ -99,9 +105,25 @@ public:
     // NOLINTEND
 
 public:
+    // destructor thunk
+    // NOLINTBEGIN
+#if defined(LL_PLAT_A)
+    MCNAPI void $destructor();
+#endif
+    // NOLINTEND
+
+public:
     // virtual function thunks
     // NOLINTBEGIN
     MCNAPI bool $update();
+    // NOLINTEND
+
+public:
+    // vftables
+    // NOLINTBEGIN
+#if defined(LL_PLAT_A)
+    MCNAPI static void** $vftable();
+#endif
     // NOLINTEND
 };
 

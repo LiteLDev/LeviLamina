@@ -15,23 +15,37 @@ public:
     // clang-format on
 
     // ButtonRepeater inner types define
+#if defined(LL_PLAT_C)
+    using ButtonToTimeTrackerMap = ::std::unordered_map<uint, ::ButtonRepeater::ButtonTimeTracker>;
+#endif
+
     struct ButtonTimeTracker {
     public:
         // member variables
         // NOLINTBEGIN
-        ::ll::TypedStorage<8, 80, ::BasicTimer> mRepeatTimer;
-        ::ll::TypedStorage<1, 1, ::ButtonState> mCurrentState;
-        ::ll::TypedStorage<4, 56, ::InputEvent> mEventToSend;
+        ::BasicTimer  mRepeatTimer;
+        ::ButtonState mCurrentState;
+        ::InputEvent  mEventToSend;
         // NOLINTEND
     };
-
-    using ButtonToTimeTrackerMap = ::std::unordered_map<uint, ::ButtonRepeater::ButtonTimeTracker>;
 
 public:
     // member variables
     // NOLINTBEGIN
-    ::ll::
-        TypedStorage<8, 64, ::std::unordered_map<int, ::std::unordered_map<uint, ::ButtonRepeater::ButtonTimeTracker>>>
-            mPerIdTrackerData;
+    ::std::unordered_map<int, ::std::unordered_map<uint, ::ButtonRepeater::ButtonTimeTracker>> mPerIdTrackerData;
+    // NOLINTEND
+
+public:
+    // member functions
+    // NOLINTBEGIN
+#if defined(LL_PLAT_A)
+    MCNAPI void clearControllerButtonStates(int controllerId);
+#endif
+    // NOLINTEND
+
+public:
+    // special member functions without symbols
+    // NOLINTBEGIN
+    ButtonRepeater() = default;
     // NOLINTEND
 };

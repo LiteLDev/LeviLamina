@@ -10,7 +10,7 @@ enum class ResourceFileType : uint {
     Audio              = 2,
     TextureSet         = 3,
     TextureSetOrImage  = 4,
-    Count              = 5,
+    COUNT              = 5,
 };
 
 }

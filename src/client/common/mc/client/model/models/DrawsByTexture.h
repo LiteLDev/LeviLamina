@@ -12,8 +12,24 @@ class DrawsByTexture {
 public:
     // member variables
     // NOLINTBEGIN
-    ::ll::TypedStorage<8, 8, ::mce::ClientTexture const*>      mTexture;
-    ::ll::TypedStorage<8, 24, ::std::vector<::MeshRenderData>> mMeshes;
-    ::ll::TypedStorage<8, 24, ::std::vector<::DrawsByTexture>> mDrawsByTexture;
+    ::mce::ClientTexture const*     mTexture;
+    ::std::vector<::MeshRenderData> mMeshes;
+    ::std::vector<::DrawsByTexture> mDrawsByTexture;
+    // NOLINTEND
+
+public:
+    // member functions
+    // NOLINTBEGIN
+#if defined(LL_PLAT_A)
+    MCNAPI ~DrawsByTexture();
+#endif
+    // NOLINTEND
+
+public:
+    // destructor thunk
+    // NOLINTBEGIN
+#if defined(LL_PLAT_A)
+    MCNAPI void $destructor();
+#endif
     // NOLINTEND
 };

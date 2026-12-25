@@ -7,7 +7,7 @@ namespace cohtml {
 struct TouchEventData {
 public:
     // TouchEventData inner types define
-    enum class EventType : int {
+    enum class EventType : LL_PLATVAL_SC(uint, int){
         TouchMove = 0,
         TouchDown = 1,
         TouchUp   = 2,
@@ -16,18 +16,26 @@ public:
 public:
     // member variables
     // NOLINTBEGIN
-    ::ll::UntypedStorage<4, 4> mUnk2c2108;
-    ::ll::UntypedStorage<4, 4> mUnk8967ed;
-    ::ll::UntypedStorage<4, 4> mUnk1d254f;
-    ::ll::UntypedStorage<4, 4> mUnkee1a09;
-    ::ll::UntypedStorage<1, 7> mUnk478d1b;
+    ::ll::UntypedStorage<4, 4> mUnk4f9a0d;
+    ::ll::UntypedStorage<4, 4> mUnk32518d;
+    ::ll::UntypedStorage<4, 4> mUnk57a1fd;
+    ::ll::UntypedStorage<4, 4> mUnke64998;
+    ::ll::UntypedStorage<1, 7> mUnka67c86;
+    // NOLINTEND
+
+public:
+    // special member functions without symbols
+    // NOLINTBEGIN
+    TouchEventData() = default;
     // NOLINTEND
 
 public:
     // prevent constructor by default
+    // NOLINTBEGIN
+#if defined(LL_PLAT_C)
     TouchEventData& operator=(TouchEventData const&);
-    TouchEventData(TouchEventData const&);
-    TouchEventData();
+#endif
+    // NOLINTEND
 };
 
 } // namespace cohtml

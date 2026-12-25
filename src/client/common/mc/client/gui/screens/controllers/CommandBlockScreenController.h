@@ -28,29 +28,25 @@ public:
 public:
     // member variables
     // NOLINTBEGIN
-    ::ll::TypedStorage<8, 8, ::std::unique_ptr<::MinecartCommandBlockManager>> mCBManager;
-    ::ll::TypedStorage<8, 104, ::IntellisenseHandler>                          mIntellisense;
-    ::ll::TypedStorage<1, 1, bool>                                             mOutputWasTracked;
-    ::ll::TypedStorage<1, 1, bool>                                             mBlockTypeDropDownActive;
-    ::ll::TypedStorage<1, 1, bool>                                             mConditionDropDownActive;
-    ::ll::TypedStorage<1, 1, bool>                                             mRedstoneDropDownActive;
-    ::ll::TypedStorage<1, 1, bool>                                             mIsInputMaximized;
-    ::ll::TypedStorage<1, 1, bool>                                             mModified;
-    ::ll::TypedStorage<1, 1, bool>                                             mUpdateIntellisense;
-    ::ll::TypedStorage<1, 1, bool>                                             mTextBoxEditing;
-    ::ll::TypedStorage<1, 1, bool>                                             mCommandTextBoxSelected;
-    ::ll::TypedStorage<1, 1, bool>                                             mShouldUseFilteredMessage;
-    ::ll::TypedStorage<8, 16, ::Bedrock::PubSub::Subscription>                 mProfanityToggleSubscription;
+    ::std::unique_ptr<::MinecartCommandBlockManager> mCBManager;
+    ::IntellisenseHandler                            mIntellisense;
+    bool                                             mOutputWasTracked;
+    bool                                             mBlockTypeDropDownActive;
+    bool                                             mConditionDropDownActive;
+    bool                                             mRedstoneDropDownActive;
+    bool                                             mIsInputMaximized;
+    bool                                             mModified;
+    bool                                             mUpdateIntellisense;
+    bool                                             mTextBoxEditing;
+    bool                                             mCommandTextBoxSelected;
+    bool                                             mShouldUseFilteredMessage;
+    ::Bedrock::PubSub::Subscription                  mProfanityToggleSubscription;
     // NOLINTEND
-
-public:
-    // prevent constructor by default
-    CommandBlockScreenController();
 
 public:
     // virtual functions
     // NOLINTBEGIN
-    virtual ~CommandBlockScreenController() /*override*/ = default;
+    virtual ~CommandBlockScreenController() /*override*/;
 
     virtual void onOpen() /*override*/;
 
@@ -60,23 +56,59 @@ public:
 public:
     // member functions
     // NOLINTBEGIN
+#if defined(LL_PLAT_C)
     MCNAPI CommandBlockScreenController(
         ::std::shared_ptr<::ClientInstanceScreenModel> model,
         ::Player&                                      player,
         ::BlockPos const&                              pos,
         ::ActorUniqueID                                uniqueId
     );
+#endif
+
+#if defined(LL_PLAT_A)
+    MCNAPI CommandBlockScreenController(
+        ::std::shared_ptr<::ClientInstanceScreenModel> model,
+        ::Player&                                      player,
+        ::BlockPos const&                              pos,
+        ::ActorUniqueID const                          uniqueId
+    );
+#endif
+    // NOLINTEND
+
+public:
+    // prevent constructor by default
+    // NOLINTBEGIN
+    CommandBlockScreenController();
     // NOLINTEND
 
 public:
     // constructor thunks
     // NOLINTBEGIN
-    MCNAPI void* $ctor(
+#if defined(LL_PLAT_C)
+    MCNAPI void* $constructor(
         ::std::shared_ptr<::ClientInstanceScreenModel> model,
         ::Player&                                      player,
         ::BlockPos const&                              pos,
         ::ActorUniqueID                                uniqueId
     );
+#endif
+
+#if defined(LL_PLAT_A)
+    MCNAPI void* $constructor(
+        ::std::shared_ptr<::ClientInstanceScreenModel> model,
+        ::Player&                                      player,
+        ::BlockPos const&                              pos,
+        ::ActorUniqueID const                          uniqueId
+    );
+#endif
+    // NOLINTEND
+
+public:
+    // destructor thunk
+    // NOLINTBEGIN
+#if defined(LL_PLAT_A)
+    MCNAPI void $destructor();
+#endif
     // NOLINTEND
 
 public:
@@ -85,5 +117,15 @@ public:
     MCNAPI void $onOpen();
 
     MCNAPI ::ui::DirtyFlag $tick();
+    // NOLINTEND
+
+public:
+    // vftables
+    // NOLINTBEGIN
+#if defined(LL_PLAT_A)
+    MCNAPI static void** $vftable();
+
+    MCNAPI static void** $vftableForEnableNonOwnerReferences();
+#endif
     // NOLINTEND
 };

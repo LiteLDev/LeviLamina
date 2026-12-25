@@ -4,11 +4,11 @@
 
 // auto generated inclusion list
 #include "mc/entity/definitions/ColorDefinition.h"
-#include "mc/util/json_util/JsonSchemaObjectNode.h"
 
 // auto generated forward declare list
 // clang-format off
 namespace JsonUtil { class EmptyClass; }
+namespace JsonUtil { template <typename T0, typename T1> class JsonSchemaObjectNode; }
 // clang-format on
 
 struct Color2Definition : public ::ColorDefinition {

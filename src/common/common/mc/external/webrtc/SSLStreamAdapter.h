@@ -3,9 +3,9 @@
 #include "mc/_HeaderOutputPredefine.h"
 
 // auto generated inclusion list
-#include "mc/external/absl/AnyInvocable.h"
-#include "mc/external/webrtc/ArrayView.h"
-#include "mc/external/webrtc/BufferT.h"
+#if defined(LL_PLAT_A)
+#include "mc/external/webrtc/KeyType.h"
+#endif
 #include "mc/external/webrtc/SSLHandshakeError.h"
 #include "mc/external/webrtc/SSLMode.h"
 #include "mc/external/webrtc/SSLPeerCertificateDigestError.h"
@@ -15,9 +15,12 @@
 
 // auto generated forward declare list
 // clang-format off
+namespace absl { template <typename T0> class AnyInvocable; }
 namespace webrtc { class FieldTrialsView; }
 namespace webrtc { class SSLCertChain; }
 namespace webrtc { class SSLIdentity; }
+namespace webrtc { template <typename T0, ::std::ptrdiff_t T1> class ArrayView; }
+namespace webrtc { template <typename T0, bool T1> class BufferT; }
 // clang-format on
 
 namespace webrtc {
@@ -30,34 +33,28 @@ public:
     // NOLINTEND
 
 public:
-    // prevent constructor by default
-    SSLStreamAdapter& operator=(SSLStreamAdapter const&);
-    SSLStreamAdapter(SSLStreamAdapter const&);
-    SSLStreamAdapter();
-
-public:
     // virtual functions
     // NOLINTBEGIN
     virtual ~SSLStreamAdapter() /*override*/;
 
-    virtual void SetIdentity(::std::unique_ptr<::webrtc::SSLIdentity> identity) = 0;
+    virtual void SetIdentity(::std::unique_ptr<::webrtc::SSLIdentity>) = 0;
 
     virtual ::webrtc::SSLIdentity* GetIdentityForTesting() const = 0;
 
-    virtual void SetServerRole(::webrtc::SSLRole role) = 0;
+    virtual void SetServerRole(::webrtc::SSLRole) = 0;
 
-    virtual void SetMode(::webrtc::SSLMode mode) = 0;
+    virtual void SetMode(::webrtc::SSLMode) = 0;
 
-    virtual void SetMaxProtocolVersion(::webrtc::SSLProtocolVersion version) = 0;
+    virtual void SetMaxProtocolVersion(::webrtc::SSLProtocolVersion) = 0;
 
-    virtual void SetInitialRetransmissionTimeout(int timeout_ms) = 0;
+    virtual void SetInitialRetransmissionTimeout(int) = 0;
 
-    virtual void SetMTU(int mtu) = 0;
+    virtual void SetMTU(int) = 0;
 
     virtual int StartSSL() = 0;
 
     virtual ::webrtc::SSLPeerCertificateDigestError
-    SetPeerCertificateDigest(::std::string_view digest_alg, ::webrtc::ArrayView<uchar const> digest_val) = 0;
+        SetPeerCertificateDigest(::std::string_view, ::webrtc::ArrayView<uchar const>) = 0;
 
     virtual bool SetPeerCertificateDigest(
         ::std::string_view                       digest_alg,
@@ -68,29 +65,48 @@ public:
 
     virtual ::std::unique_ptr<::webrtc::SSLCertChain> GetPeerSSLCertChain() const = 0;
 
-    virtual bool GetSslCipherSuite(int* cipher_suite) const = 0;
+    virtual bool GetSslCipherSuite(int*) const = 0;
 
     virtual ::std::optional<::std::string_view> GetTlsCipherSuiteName() const = 0;
 
     virtual ::webrtc::SSLProtocolVersion GetSslVersion() const = 0;
 
-    virtual bool GetSslVersionBytes(int* version) const = 0;
+    virtual bool GetSslVersionBytes(int*) const = 0;
 
-    virtual bool ExportSrtpKeyingMaterial(::webrtc::BufferT<uchar, 1>& keying_material) = 0;
+    virtual bool ExportSrtpKeyingMaterial(::webrtc::BufferT<uchar, 1>&) = 0;
 
     virtual ushort GetPeerSignatureAlgorithm() const = 0;
 
-    virtual bool SetDtlsSrtpCryptoSuites(::std::vector<int> const& ciphers) = 0;
+    virtual bool SetDtlsSrtpCryptoSuites(::std::vector<int> const&) = 0;
 
-    virtual bool GetDtlsSrtpCryptoSuite(int* crypto_suite) const = 0;
+    virtual bool GetDtlsSrtpCryptoSuite(int*) const = 0;
 
     virtual bool IsTlsConnected() = 0;
 
     virtual int GetRetransmissionCount() const = 0;
 
-    virtual bool SetSslGroupIds(::std::vector<ushort> const& groups) = 0;
+    virtual bool SetSslGroupIds(::std::vector<ushort> const&) = 0;
 
     virtual ushort GetSslGroupId() const = 0;
+    // NOLINTEND
+
+public:
+    // special member functions without symbols
+    // NOLINTBEGIN
+#if !defined(LL_PLAT_A)
+    SSLStreamAdapter() = default;
+#endif
+
+#if defined(LL_PLAT_A)
+    SSLStreamAdapter();
+#endif
+    // NOLINTEND
+
+public:
+    // prevent constructor by default
+    // NOLINTBEGIN
+    SSLStreamAdapter& operator=(SSLStreamAdapter const&);
+    SSLStreamAdapter(SSLStreamAdapter const&);
     // NOLINTEND
 
 public:
@@ -102,14 +118,34 @@ public:
         ::webrtc::FieldTrialsView const*                        field_trials
     );
 
+#if defined(LL_PLAT_A)
+    MCNAPI static void EnableTimeCallbackForTesting();
+#endif
+
     MCNAPI static ::std::vector<ushort>
     GetDefaultEphemeralKeyExchangeCipherGroups(::webrtc::FieldTrialsView const* field_trials);
+
+#if defined(LL_PLAT_A)
+    MCNAPI static ::std::optional<::std::string> GetEphemeralKeyExchangeCipherGroupName(ushort group_id);
+
+    MCNAPI static ::webrtc::SSLProtocolVersion GetMaxSupportedDTLSProtocolVersion();
+
+    MCNAPI static ::std::set<ushort> GetSupportedEphemeralKeyExchangeCipherGroups();
+
+    MCNAPI static bool IsAcceptableCipher(::std::string_view cipher, ::webrtc::KeyType key_type);
+
+    MCNAPI static bool IsAcceptableCipher(int cipher, ::webrtc::KeyType key_type);
+
+    MCNAPI static bool IsBoringSsl();
+#endif
     // NOLINTEND
 
 public:
     // destructor thunk
     // NOLINTBEGIN
-    MCNAPI void $dtor();
+#if !defined(LL_PLAT_A)
+    MCNAPI void $destructor();
+#endif
     // NOLINTEND
 
 public:
@@ -121,8 +157,14 @@ public:
         uint64                                   digest_len,
         ::webrtc::SSLPeerCertificateDigestError* error
     );
+    // NOLINTEND
 
-
+public:
+    // vftables
+    // NOLINTBEGIN
+#if defined(LL_PLAT_A)
+    MCNAPI static void** $vftable();
+#endif
     // NOLINTEND
 };
 

@@ -6,20 +6,34 @@ struct PlayerMeCommandEvent {
 public:
     // member variables
     // NOLINTBEGIN
-    ::ll::TypedStorage<8, 32, ::std::string>                  mSender;
-    ::ll::TypedStorage<8, 32, ::std::string>                  mMessage;
-    ::ll::TypedStorage<8, 40, ::std::optional<::std::string>> mFilteredMessage;
+    ::std::string                  mSender;
+    ::std::string                  mMessage;
+    ::std::optional<::std::string> mFilteredMessage;
     // NOLINTEND
 
 public:
     // member functions
     // NOLINTBEGIN
-    MCAPI ~PlayerMeCommandEvent();
+    MCNAPI PlayerMeCommandEvent(::PlayerMeCommandEvent const&);
+
+    LL_PLATVAL_CA(MCAPI, MCNAPI) ~PlayerMeCommandEvent();
+    // NOLINTEND
+
+public:
+    // prevent constructor by default
+    // NOLINTBEGIN
+    PlayerMeCommandEvent& operator=(PlayerMeCommandEvent const&);
+    // NOLINTEND
+
+public:
+    // constructor thunks
+    // NOLINTBEGIN
+    MCNAPI void* $constructor(::PlayerMeCommandEvent const&);
     // NOLINTEND
 
 public:
     // destructor thunk
     // NOLINTBEGIN
-    MCFOLD void $dtor();
+    LL_PLATVAL_CA(MCFOLD, MCNAPI) void $destructor();
     // NOLINTEND
 };

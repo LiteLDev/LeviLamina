@@ -11,6 +11,9 @@
 class HashedString;
 class MinEngineVersion;
 class RenderControllerInfo;
+#if defined(LL_PLAT_A)
+class RenderControllerPtr;
+#endif
 class ResourceLoadManager;
 class ResourcePackManager;
 // clang-format on
@@ -19,27 +22,26 @@ class RenderControllerGroup : public ::Bedrock::EnableNonOwnerReferences {
 public:
     // member variables
     // NOLINTBEGIN
-    ::ll::UntypedStorage<8, 8>  mUnkb8423f;
-    ::ll::UntypedStorage<8, 64> mUnkfbd6c7;
-    ::ll::UntypedStorage<8, 80> mUnk4cb30e;
-    ::ll::UntypedStorage<8, 24> mUnk5d2735;
+    ::ll::UntypedStorage<8, 8>                                       mUnkb8423f;
+    ::ll::UntypedStorage<8, LL_PLATVAL_SC(40, 64)>                   mUnk431bf9;
+    ::ll::UntypedStorage<LL_PLATVAL_SC(4, 8), LL_PLATVAL_SC(40, 80)> mUnk733d61;
+    ::ll::UntypedStorage<8, 24>                                      mUnk5d7874;
     // NOLINTEND
-
-public:
-    // prevent constructor by default
-    RenderControllerGroup& operator=(RenderControllerGroup const&);
-    RenderControllerGroup(RenderControllerGroup const&);
 
 public:
     // virtual functions
     // NOLINTBEGIN
-    virtual ~RenderControllerGroup() /*override*/ = default;
+    virtual ~RenderControllerGroup() /*override*/;
     // NOLINTEND
 
 public:
     // member functions
     // NOLINTBEGIN
     MCNAPI RenderControllerGroup();
+
+#if defined(LL_PLAT_A)
+    MCNAPI ::RenderControllerPtr getRenderController(::HashedString const& name);
+#endif
 
     MCNAPI ::std::shared_ptr<::RenderControllerInfo> getRenderControllerInfo(::HashedString const& name);
 
@@ -56,9 +58,24 @@ public:
     // NOLINTEND
 
 public:
+    // prevent constructor by default
+    // NOLINTBEGIN
+    RenderControllerGroup& operator=(RenderControllerGroup const&);
+    RenderControllerGroup(RenderControllerGroup const&);
+    // NOLINTEND
+
+public:
     // constructor thunks
     // NOLINTBEGIN
-    MCNAPI void* $ctor();
+    MCNAPI void* $constructor();
+    // NOLINTEND
+
+public:
+    // destructor thunk
+    // NOLINTBEGIN
+#if defined(LL_PLAT_A)
+    MCNAPI void $destructor();
+#endif
     // NOLINTEND
 
 public:

@@ -8,6 +8,7 @@ class EntitySystems;
 // clang-format on
 
 namespace UpdateOnewayCollisionsSystem {
+
 // functions
 // NOLINTBEGIN
 MCNAPI void registerSystems(::EntitySystems& systemRegistry);

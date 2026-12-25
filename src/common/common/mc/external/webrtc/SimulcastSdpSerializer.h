@@ -2,14 +2,12 @@
 
 #include "mc/_HeaderOutputPredefine.h"
 
-// auto generated inclusion list
-#include "mc/external/webrtc/RTCErrorOr.h"
-
 // auto generated forward declare list
 // clang-format off
 namespace webrtc { class MediaContentDescription; }
 namespace webrtc { class SimulcastDescription; }
 namespace webrtc { struct RidDescription; }
+namespace webrtc { template <typename T0> class RTCErrorOr; }
 // clang-format on
 
 namespace webrtc {

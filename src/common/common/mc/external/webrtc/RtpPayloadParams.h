@@ -14,7 +14,9 @@ namespace webrtc { struct CodecSpecificInfoH264; }
 namespace webrtc { struct CodecSpecificInfoVP8; }
 namespace webrtc { struct CodecSpecificInfoVP9; }
 namespace webrtc { struct FrameDependencyStructure; }
-namespace webrtc { struct RTPVideoHeader; }
+#if defined(LL_PLAT_A)
+namespace webrtc { struct GenericFrameInfo; }
+#endif
 namespace webrtc { struct RtpPayloadState; }
 // clang-format on
 
@@ -24,27 +26,33 @@ class RtpPayloadParams {
 public:
     // member variables
     // NOLINTBEGIN
-    ::ll::UntypedStorage<8, 232> mUnkc44b72;
-    ::ll::UntypedStorage<8, 72>  mUnkffe723;
-    ::ll::UntypedStorage<8, 512> mUnk47cd44;
-    ::ll::UntypedStorage<8, 24>  mUnk24f211;
-    ::ll::UntypedStorage<8, 64>  mUnkfd2f60;
-    ::ll::UntypedStorage<8, 24>  mUnk74e0be;
-    ::ll::UntypedStorage<1, 2>   mUnkb8925e;
-    ::ll::UntypedStorage<4, 4>   mUnkc57cec;
-    ::ll::UntypedStorage<8, 24>  mUnkf69696;
+    ::ll::UntypedStorage<8, 232> mUnk1ab08d;
+    ::ll::UntypedStorage<8, 72>  mUnk6fbead;
+    ::ll::UntypedStorage<8, 512> mUnk9ec5ec;
+    ::ll::UntypedStorage<8, 24>  mUnk3082fa;
+    ::ll::UntypedStorage<8, 64>  mUnk1f5372;
+    ::ll::UntypedStorage<8, 24>  mUnk625f66;
+    ::ll::UntypedStorage<1, 2>   mUnkec2e59;
+    ::ll::UntypedStorage<4, 4>   mUnkb84051;
+    ::ll::UntypedStorage<8, 24>  mUnk1ae867;
     ::ll::UntypedStorage<1, 1>   mUnk94f364;
     ::ll::UntypedStorage<1, 1>   mUnk442466;
     // NOLINTEND
 
 public:
-    // prevent constructor by default
-    RtpPayloadParams& operator=(RtpPayloadParams const&);
-    RtpPayloadParams();
-
-public:
     // member functions
     // NOLINTBEGIN
+    MCNAPI RtpPayloadParams(::webrtc::RtpPayloadParams const& other);
+
+    MCNAPI RtpPayloadParams(uint ssrc, ::webrtc::RtpPayloadState const* state, ::webrtc::FieldTrialsView const& trials);
+
+    MCNAPI ~RtpPayloadParams();
+
+#if defined(LL_PLAT_A)
+    MCNAPI ::webrtc::RTPVideoHeader::GenericDescriptorInfo
+    GenericDescriptorFromFrameInfo(::webrtc::GenericFrameInfo const& frame_info, int64 frame_id);
+#endif
+
     MCNAPI ::std::optional<::webrtc::FrameDependencyStructure>
     GenericStructure(::webrtc::CodecSpecificInfo const* codec_specific_info);
 
@@ -62,10 +70,6 @@ public:
         bool                                   is_keyframe,
         ::webrtc::RTPVideoHeader*              rtp_video_header
     );
-
-    MCNAPI RtpPayloadParams(::webrtc::RtpPayloadParams const&);
-
-    MCNAPI RtpPayloadParams(uint ssrc, ::webrtc::RtpPayloadState const* state, ::webrtc::FieldTrialsView const& trials);
 
     MCNAPI void SetCodecSpecific(::webrtc::RTPVideoHeader* rtp_video_header, bool first_frame_in_picture);
 
@@ -107,22 +111,28 @@ public:
     MCNAPI uint ssrc() const;
 
     MCNAPI ::webrtc::RtpPayloadState state() const;
+    // NOLINTEND
 
-    MCNAPI ~RtpPayloadParams();
+public:
+    // prevent constructor by default
+    // NOLINTBEGIN
+    RtpPayloadParams& operator=(RtpPayloadParams const&);
+    RtpPayloadParams();
     // NOLINTEND
 
 public:
     // constructor thunks
     // NOLINTBEGIN
-    MCNAPI void* $ctor(::webrtc::RtpPayloadParams const&);
+    MCNAPI void* $constructor(::webrtc::RtpPayloadParams const& other);
 
-    MCNAPI void* $ctor(uint ssrc, ::webrtc::RtpPayloadState const* state, ::webrtc::FieldTrialsView const& trials);
+    MCNAPI void*
+    $constructor(uint ssrc, ::webrtc::RtpPayloadState const* state, ::webrtc::FieldTrialsView const& trials);
     // NOLINTEND
 
 public:
     // destructor thunk
     // NOLINTBEGIN
-    MCNAPI void $dtor();
+    MCNAPI void $destructor();
     // NOLINTEND
 };
 

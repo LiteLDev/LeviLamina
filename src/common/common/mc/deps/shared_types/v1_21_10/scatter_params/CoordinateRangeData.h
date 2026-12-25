@@ -17,17 +17,12 @@ struct CoordinateRangeData {
 public:
     // member variables
     // NOLINTBEGIN
-    ::ll::TypedStorage<4, 4, ::SharedTypes::v1_21_10::RandomDistributionType>         mDistribution;
-    ::ll::TypedStorage<8, 56, ::std::optional<::SharedTypes::Legacy::ExpressionNode>> mMinOrSingleValue;
-    ::ll::TypedStorage<4, 8, ::std::optional<int>>                                    mStepSize;
-    ::ll::TypedStorage<4, 8, ::std::optional<int>>                                    mGridOffset;
-    ::ll::TypedStorage<8, 96, ::std::array<::SharedTypes::Legacy::ExpressionNode, 2>> mExtent;
+    ::SharedTypes::v1_21_10::RandomDistributionType        mDistribution;
+    ::std::optional<::SharedTypes::Legacy::ExpressionNode> mMinOrSingleValue;
+    ::std::optional<int>                                   mStepSize;
+    ::std::optional<int>                                   mGridOffset;
+    ::std::array<::SharedTypes::Legacy::ExpressionNode, 2> mExtent;
     // NOLINTEND
-
-public:
-    // prevent constructor by default
-    CoordinateRangeData& operator=(CoordinateRangeData const&);
-    CoordinateRangeData();
 
 public:
     // member functions
@@ -35,6 +30,16 @@ public:
     MCNAPI CoordinateRangeData(::SharedTypes::v1_21_10::CoordinateRangeData const&);
 
     MCNAPI ~CoordinateRangeData();
+
+#if defined(LL_PLAT_A)
+    MCNAPI ::SharedTypes::v1_21_10::CoordinateRangeData& operator=(::SharedTypes::v1_21_10::CoordinateRangeData&&);
+#endif
+    // NOLINTEND
+
+public:
+    // prevent constructor by default
+    // NOLINTBEGIN
+    CoordinateRangeData& operator=(CoordinateRangeData const&);
     // NOLINTEND
 
 public:
@@ -46,13 +51,13 @@ public:
 public:
     // constructor thunks
     // NOLINTBEGIN
-    MCNAPI void* $ctor(::SharedTypes::v1_21_10::CoordinateRangeData const&);
+    MCNAPI void* $constructor(::SharedTypes::v1_21_10::CoordinateRangeData const&);
     // NOLINTEND
 
 public:
     // destructor thunk
     // NOLINTBEGIN
-    MCNAPI void $dtor();
+    MCNAPI void $destructor();
     // NOLINTEND
 };
 

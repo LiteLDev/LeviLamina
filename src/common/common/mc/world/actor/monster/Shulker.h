@@ -17,16 +17,15 @@ class CompoundTag;
 class DataLoadHelper;
 class EntityContext;
 class SynchedActorDataWriter;
+#if defined(LL_PLAT_A)
+class Vec3;
+#endif
 struct ActorDefinitionIdentifier;
 struct HurtParameters;
 struct VariantParameterList;
 // clang-format on
 
 class Shulker : public ::Mob {
-public:
-    // prevent constructor by default
-    Shulker();
-
 public:
     // virtual functions
     // NOLINTBEGIN
@@ -52,6 +51,8 @@ public:
 
     virtual ::ActorHurtResult
     _hurt(::ActorDamageSource const& source, float damage, ::HurtParameters const& hurtParameters) /*override*/;
+
+    virtual ~Shulker() /*override*/ = default;
     // NOLINTEND
 
 public:
@@ -81,18 +82,28 @@ public:
     // NOLINTEND
 
 public:
+    // prevent constructor by default
+    // NOLINTBEGIN
+    Shulker();
+    // NOLINTEND
+
+public:
     // static functions
     // NOLINTBEGIN
     MCNAPI static void
     postSetPosSetShulkerAttachPosAndPeekAmount(::SynchedActorDataWriter data, ::BlockPos const& newAttachPos);
 
     MCNAPI static void setShulkerAttachPos(::SynchedActorDataWriter data, ::BlockPos const& pos);
+
+#if defined(LL_PLAT_A)
+    MCNAPI static void syncAttachPosFromWorldPosition(::SynchedActorDataWriter data, ::Vec3 const& worldPosition);
+#endif
     // NOLINTEND
 
 public:
     // constructor thunks
     // NOLINTBEGIN
-    MCNAPI void* $ctor(
+    MCNAPI void* $constructor(
         ::ActorDefinitionGroup*            definitions,
         ::ActorDefinitionIdentifier const& definitionName,
         ::EntityContext&                   entityContext
@@ -110,7 +121,7 @@ public:
 
     MCNAPI bool $isInvulnerableTo(::ActorDamageSource const& source) const;
 
-    MCNAPI bool $checkSpawnRules(bool);
+    LL_PLATVAL_CA(MCAPI, MCNAPI) bool $checkSpawnRules(bool);
 
     MCNAPI int $getArmorValue() const;
 
@@ -124,7 +135,13 @@ public:
 
     MCNAPI ::ActorHurtResult
     $_hurt(::ActorDamageSource const& source, float damage, ::HurtParameters const& hurtParameters);
+    // NOLINTEND
 
-
+public:
+    // vftables
+    // NOLINTBEGIN
+#if defined(LL_PLAT_A)
+    MCNAPI static void** $vftable();
+#endif
     // NOLINTEND
 };

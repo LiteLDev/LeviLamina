@@ -9,14 +9,20 @@
 // auto generated forward declare list
 // clang-format off
 class Block;
+#if !defined(LL_PLAT_S)
 class BlockPos;
+#endif
 class IBlockSource;
+#if !defined(LL_PLAT_S)
 class LevelChunk;
+#endif
 class Pos;
 struct Brightness;
 struct SubChunk;
 struct SubChunkLightIndex;
+#if !defined(LL_PLAT_S)
 struct SubChunkLightUpdate;
+#endif
 struct SubtractiveLightInfo;
 // clang-format on
 
@@ -38,26 +44,22 @@ public:
 public:
     // member variables
     // NOLINTBEGIN
-    ::ll::TypedStorage<1, 1, bool>                                         mNeedToResetToDoBits;
-    ::ll::TypedStorage<8, 24576, ::std::bitset<196608>>                    mToDo;
-    ::ll::TypedStorage<1, 4096, ::std::array<uchar, 4096>>                 mOldAbsorption;
-    ::ll::TypedStorage<8, 768, ::std::vector<::SubChunkLightIndex>[2][16]> mAdditiveBlocksToProcess;
-    ::ll::TypedStorage<8, 384, ::std::vector<::SubChunkLightIndex>[16]>    mEdgeBlocksToProcess;
-    ::ll::TypedStorage<8, 384, ::std::vector<::SubChunkLightIndex>[16]>    mBlocksToProcess;
-    ::ll::TypedStorage<8, 24, ::std::vector<::SubChunkLightIndex>>         mAbsorptionBlocksToProcess;
-    ::ll::TypedStorage<8, 48, ::std::vector<::SubtractiveLightInfo>[2]>    mSubtractiveBlocks;
-    ::ll::TypedStorage<8, 384, ::SubChunk* [3][4][4]>                      mSubChunkPtrArray;
-    ::ll::TypedStorage<1, 48, bool[3][4][4]>                               mSubChunkTouched;
-    ::ll::TypedStorage<8, 8, ::ChunkPos>                                   mCenterChunkPos;
-    ::ll::TypedStorage<8, 8, uint64>                                       mCenterSubChunkIndex;
-    ::ll::TypedStorage<1, 1, bool>                                         mOriginalLighting;
-    ::ll::TypedStorage<4, 4, ::SubChunkRelighter::AbsorptionBehavior>      mAbsorptionBehavior;
-    ::ll::TypedStorage<1, 1, ::SubChunkBrightnessStorage::LightPair>       mDefaultLightPair;
+    bool                                    mNeedToResetToDoBits;
+    ::std::bitset<196608>                   mToDo;
+    ::std::array<uchar, 4096>               mOldAbsorption;
+    ::std::vector<::SubChunkLightIndex>     mAdditiveBlocksToProcess[2][16];
+    ::std::vector<::SubChunkLightIndex>     mEdgeBlocksToProcess[16];
+    ::std::vector<::SubChunkLightIndex>     mBlocksToProcess[16];
+    ::std::vector<::SubChunkLightIndex>     mAbsorptionBlocksToProcess;
+    ::std::vector<::SubtractiveLightInfo>   mSubtractiveBlocks[2];
+    ::SubChunk*                             mSubChunkPtrArray[3][4][4];
+    bool                                    mSubChunkTouched[3][4][4];
+    ::ChunkPos                              mCenterChunkPos;
+    uint64                                  mCenterSubChunkIndex;
+    bool                                    mOriginalLighting;
+    ::SubChunkRelighter::AbsorptionBehavior mAbsorptionBehavior;
+    ::SubChunkBrightnessStorage::LightPair  mDefaultLightPair;
     // NOLINTEND
-
-public:
-    // prevent constructor by default
-    SubChunkRelighter();
 
 public:
     // member functions
@@ -71,13 +73,33 @@ public:
         bool                                    useFullyDarkSubchunk
     );
 
+    MCNAPI ~SubChunkRelighter();
+
     MCNAPI void _checkEdgeForSubtractiveBlockLightProcessing(::SubChunkLightIndex const& coordIndex);
 
     MCNAPI void _checkEdgeForSubtractiveSkyLightProcessing(::SubChunkLightIndex const& coordIndex);
 
-    MCNAPI ::SubChunk* _dirtySubChunk(::SubChunkLightIndex const coordIndex, uint& subChunkIndex);
+#if !defined(LL_PLAT_A)
+    MCNAPI ::SubChunk* _dirtySubChunk(::SubChunkLightIndex coordIndex, uint& subChunkIndex);
+#endif
+
+#if defined(LL_PLAT_A)
+    MCNAPI ::SubChunk*
+    _getBlock(::SubChunkLightIndex const coordIndex, ::Block const*& block, ::Block const*& extraBlock) const;
+
+    MCNAPI ::SubChunk* _getBlock(
+        ::SubChunkLightIndex const coordIndex,
+        ::Block const*&            block,
+        ::Block const*&            extraBlock,
+        uint&                      subChunkIndex
+    ) const;
+#endif
 
     MCNAPI void _propagateBlockLight();
+
+#if defined(LL_PLAT_A)
+    MCNAPI void _propagateBlockLight(::SubChunkLightIndex coordIndex, uchar brightness);
+#endif
 
     MCNAPI void _propagateSkyLight();
 
@@ -85,6 +107,7 @@ public:
 
     MCNAPI void _propagateSubtractiveSkyLight();
 
+#if !defined(LL_PLAT_A)
     MCNAPI void _setLightHelper(
         ::SubChunkLightIndex coordIndex,
         ::Brightness         oldBrightness,
@@ -94,11 +117,25 @@ public:
         uint                 lightType,
         uint                 subChunkIndex
     );
+#endif
+
+#if defined(LL_PLAT_A)
+    MCNAPI void _setLightHelper(
+        ::SubChunkLightIndex const coordIndex,
+        ::Brightness const         oldBrightness,
+        ::Brightness const         newBrightness,
+        ::Brightness const         oldAbsorption,
+        ::Brightness const         newAbsorption,
+        uint                       lightType,
+        uint                       subChunkIndex
+    );
+#endif
 
     MCNAPI void _setPropagatedBlockLightValue(::SubChunkLightIndex coordIndex, uchar brightness);
 
     MCNAPI void _setPropagatedSkyLightValue(::SubChunkLightIndex coordIndex, uchar brightness);
 
+#if !defined(LL_PLAT_A)
     MCNAPI void _setSkyLight(
         ::SubChunkLightIndex coordIndex,
         ::Brightness         oldBrightness,
@@ -106,8 +143,23 @@ public:
         ::Brightness         oldAbsorption,
         ::Brightness         newAbsorption
     );
+#endif
+
+#if defined(LL_PLAT_A)
+    MCNAPI void _setSkyLight(
+        ::SubChunkLightIndex const coordIndex,
+        ::Brightness const         oldBrightness,
+        ::Brightness const         newBrightness,
+        ::Brightness const         oldAbsorption,
+        ::Brightness const         newAbsorption
+    );
+#endif
 
     MCNAPI void getBlock(::Pos const& pos, ::Block const*& block, ::Block const*& extraBlock);
+
+#if defined(LL_PLAT_A)
+    MCNAPI ::Pos getCentralSubchunkOrigin();
+#endif
 
     MCNAPI ::SubChunkBrightnessStorage::LightPair getLightPair(::Pos const& coord) const;
 
@@ -116,7 +168,7 @@ public:
         ::SubChunkBrightnessStorage::LightPair const& defaultLightPairIfPlaceholderSubChunk
     ) const;
 
-#ifdef LL_PLAT_C
+#if !defined(LL_PLAT_S)
     MCNAPI void relightSubChunk(
         ::LevelChunk const&                         levelChunk,
         ::std::vector<::SubChunkLightUpdate> const& alteredBlockList,
@@ -124,7 +176,31 @@ public:
     );
 #endif
 
-    MCNAPI ~SubChunkRelighter();
+#if defined(LL_PLAT_A)
+    MCNAPI void setBlockLight(
+        ::Pos const&       pos,
+        ::Brightness const oldBrightness,
+        ::Brightness const newBrightness,
+        ::Brightness const oldAbsorption,
+        ::Brightness const newAbsorption
+    );
+
+    MCNAPI void setSkyLight(
+        ::Pos const&       pos,
+        ::Brightness const oldBrightness,
+        ::Brightness const newBrightness,
+        ::Brightness const oldAbsorption,
+        ::Brightness const newAbsorption
+    );
+
+    MCNAPI void update();
+#endif
+    // NOLINTEND
+
+public:
+    // prevent constructor by default
+    // NOLINTBEGIN
+    SubChunkRelighter();
     // NOLINTEND
 
 public:
@@ -132,7 +208,7 @@ public:
     // NOLINTBEGIN
     MCNAPI static void initializeStatics();
 
-#ifdef LL_PLAT_S
+#if !defined(LL_PLAT_C)
     MCNAPI static void shutdownStatics();
 #endif
     // NOLINTEND
@@ -152,7 +228,7 @@ public:
 public:
     // constructor thunks
     // NOLINTBEGIN
-    MCNAPI void* $ctor(
+    MCNAPI void* $constructor(
         ::IBlockSource&                         source,
         uint64                                  centerSubChunkIndex,
         ::ChunkPos const&                       centerChunkPos,
@@ -165,6 +241,6 @@ public:
 public:
     // destructor thunk
     // NOLINTBEGIN
-    MCNAPI void $dtor();
+    MCNAPI void $destructor();
     // NOLINTEND
 };

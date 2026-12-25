@@ -5,5 +5,5 @@
 enum class NewLogType : int {
     Acacia  = 0,
     DarkOak = 1,
-    Count   = 2,
+    _count  = 2,
 };

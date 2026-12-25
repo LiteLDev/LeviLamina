@@ -10,7 +10,31 @@ struct NamedMolangScript {
 public:
     // member variables
     // NOLINTBEGIN
-    ::ll::TypedStorage<8, 48, ::HashedString>   mName;
-    ::ll::TypedStorage<8, 16, ::ExpressionNode> mScript;
+    ::HashedString   mName;
+    ::ExpressionNode mScript;
+    // NOLINTEND
+
+public:
+    // member functions
+    // NOLINTBEGIN
+    MCNAPI ~NamedMolangScript();
+    // NOLINTEND
+
+public:
+    // special member functions without symbols
+    // NOLINTBEGIN
+    NamedMolangScript(::HashedString const&, ::ExpressionNode const&);
+    // NOLINTEND
+
+public:
+    // prevent constructor by default
+    // NOLINTBEGIN
+    NamedMolangScript();
+    // NOLINTEND
+
+public:
+    // destructor thunk
+    // NOLINTBEGIN
+    MCNAPI void $destructor();
     // NOLINTEND
 };

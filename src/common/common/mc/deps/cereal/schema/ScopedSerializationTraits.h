@@ -16,8 +16,54 @@ class ScopedSerializationTraits {
 public:
     // member variables
     // NOLINTBEGIN
-    ::ll::TypedStorage<8, 8, ::cereal::SerializationTraitsSupport*> mOwner;
-    ::ll::TypedStorage<1, 1, ::cereal::SerializationTraits>         mTraits;
+    ::cereal::SerializationTraitsSupport* mOwner;
+    ::cereal::SerializationTraits         mTraits;
+    // NOLINTEND
+
+public:
+    // member functions
+    // NOLINTBEGIN
+#if defined(LL_PLAT_A)
+    MCNAPI ScopedSerializationTraits(::cereal::SerializationTraitsSupport& owner, ::cereal::SerializationTraits traits);
+
+    MCNAPI ~ScopedSerializationTraits();
+#endif
+    // NOLINTEND
+
+public:
+    // special member functions without symbols
+    // NOLINTBEGIN
+    ScopedSerializationTraits(::cereal::ScopedSerializationTraits const&) = default;
+
+#if !defined(LL_PLAT_A)
+    ScopedSerializationTraits(::cereal::SerializationTraitsSupport& owner, ::cereal::SerializationTraits traits);
+
+    ~ScopedSerializationTraits() = default;
+#endif
+
+    ::cereal::ScopedSerializationTraits& operator=(::cereal::ScopedSerializationTraits const&) = default;
+    // NOLINTEND
+
+public:
+    // prevent constructor by default
+    // NOLINTBEGIN
+    ScopedSerializationTraits();
+    // NOLINTEND
+
+public:
+    // constructor thunks
+    // NOLINTBEGIN
+#if defined(LL_PLAT_A)
+    MCNAPI void* $constructor(::cereal::SerializationTraitsSupport& owner, ::cereal::SerializationTraits traits);
+#endif
+    // NOLINTEND
+
+public:
+    // destructor thunk
+    // NOLINTBEGIN
+#if defined(LL_PLAT_A)
+    MCNAPI void $destructor();
+#endif
     // NOLINTEND
 };
 

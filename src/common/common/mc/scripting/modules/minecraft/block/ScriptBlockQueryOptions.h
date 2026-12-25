@@ -17,9 +17,9 @@ struct ScriptBlockQueryOptions : public ::ScriptModuleMinecraft::ScriptBlockFilt
 public:
     // member variables
     // NOLINTBEGIN
-    ::ll::TypedStorage<4, 8, ::std::optional<uint>>    mClosest;
-    ::ll::TypedStorage<4, 8, ::std::optional<uint>>    mFarthest;
-    ::ll::TypedStorage<4, 16, ::std::optional<::Vec3>> mLocation;
+    ::std::optional<uint>   mClosest;
+    ::std::optional<uint>   mFarthest;
+    ::std::optional<::Vec3> mLocation;
     // NOLINTEND
 
 public:

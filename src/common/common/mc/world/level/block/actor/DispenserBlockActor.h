@@ -17,6 +17,9 @@ class CompoundTag;
 class Container;
 class DataLoadHelper;
 class ILevel;
+#if defined(LL_PLAT_A)
+class Random;
+#endif
 class SaveContext;
 // clang-format on
 
@@ -24,12 +27,8 @@ class DispenserBlockActor : public ::RandomizableBlockActorContainer {
 public:
     // member variables
     // NOLINTBEGIN
-    ::ll::TypedStorage<8, 1368, ::ItemStack[9]> mItems;
+    ::ItemStack mItems[9];
     // NOLINTEND
-
-public:
-    // prevent constructor by default
-    DispenserBlockActor();
 
 public:
     // virtual functions
@@ -69,62 +68,74 @@ public:
     virtual ::std::unique_ptr<::BlockActorDataPacket> _getUpdatePacket(::BlockSource& region) /*override*/;
 
     virtual void _onUpdatePacket(::CompoundTag const& data, ::BlockSource& region) /*override*/;
+
+    virtual ~DispenserBlockActor() /*override*/ = default;
     // NOLINTEND
 
 public:
     // member functions
     // NOLINTBEGIN
-    MCAPI explicit DispenserBlockActor(::BlockPos pos);
+    LL_PLATVAL_CA(MCAPI, MCNAPI) explicit DispenserBlockActor(::BlockPos pos);
 
     MCNAPI DispenserBlockActor(::BlockPos pos, ::BlockActorType type);
+
+#if defined(LL_PLAT_A)
+    MCNAPI int getRandomSlot(::Random& random);
+#endif
+    // NOLINTEND
+
+public:
+    // prevent constructor by default
+    // NOLINTBEGIN
+    DispenserBlockActor();
     // NOLINTEND
 
 public:
     // constructor thunks
     // NOLINTBEGIN
-    MCAPI void* $ctor(::BlockPos pos);
+    LL_PLATVAL_CA(MCAPI, MCNAPI) void* $constructor(::BlockPos pos);
 
-    MCNAPI void* $ctor(::BlockPos pos, ::BlockActorType type);
+    MCNAPI void* $constructor(::BlockPos pos, ::BlockActorType type);
     // NOLINTEND
 
 public:
     // destructor thunk
     // NOLINTBEGIN
-#ifdef LL_PLAT_S
-    MCNAPI void $dtor();
-#endif
+    MCNAPI void $destructor();
     // NOLINTEND
 
 public:
     // virtual function thunks
     // NOLINTBEGIN
-    MCAPI bool $isTypeOrDerived(::BlockActorType type) const;
+    LL_PLATVAL_CA(MCAPI, MCNAPI) bool $isTypeOrDerived(::BlockActorType type) const;
 
-    MCFOLD int $getContainerSize() const;
+    LL_PLATVAL_CA(MCFOLD, MCNAPI) int $getContainerSize() const;
 
-    MCFOLD ::Container* $getContainer();
+    LL_PLATVAL_CA(MCFOLD, MCNAPI)::Container* $getContainer();
 
-    MCFOLD ::Container const* $getContainer() const;
+    LL_PLATVAL_CA(MCFOLD, MCNAPI)::Container const* $getContainer() const;
 
-    MCAPI ::ItemStack const& $getItem(int slot) const;
+    LL_PLATVAL_CA(MCAPI, MCNAPI)::ItemStack const& $getItem(int slot) const;
 
-    MCAPI void $setItem(int slot, ::ItemStack const& item);
+    LL_PLATVAL_CA(MCAPI, MCNAPI) void $setItem(int slot, ::ItemStack const& item);
 
     MCNAPI int $getMaxStackSize() const;
 
     MCNAPI ::std::string $getName() const;
 
-    MCAPI void $startOpen(::Actor& actor);
+    LL_PLATVAL_CA(MCAPI, MCNAPI) void $startOpen(::Actor& actor);
 
-    MCFOLD void $stopOpen(::Actor& actor);
+    LL_PLATVAL_CA(MCFOLD, MCNAPI) void $stopOpen(::Actor& actor);
 
-    MCAPI void $load(::ILevel& level, ::CompoundTag const& base, ::DataLoadHelper& dataLoadHelper);
+    LL_PLATVAL_CA(MCAPI, MCNAPI)
+    void $load(::ILevel& level, ::CompoundTag const& base, ::DataLoadHelper& dataLoadHelper);
 
-    MCAPI bool $save(::CompoundTag& tag, ::SaveContext const& saveContext) const;
+    LL_PLATVAL_CA(MCAPI, MCNAPI) bool $save(::CompoundTag& tag, ::SaveContext const& saveContext) const;
 
-    MCFOLD void $onMove();
+    LL_PLATVAL_CA(MCFOLD, MCNAPI) void $onMove();
 
-    MCAPI void $serverInitItemStackIds(
+    LL_PLATVAL_CA(MCAPI, MCNAPI)
+    void $serverInitItemStackIds(
         int                                            containerSlot,
         int                                            count,
         ::std::function<void(int, ::ItemStack const&)> onNetIdChanged
@@ -132,12 +143,46 @@ public:
 
     MCNAPI ::std::unique_ptr<::BlockActorDataPacket> $_getUpdatePacket(::BlockSource& region);
 
-#ifdef LL_PLAT_S
-    MCFOLD void $_onUpdatePacket(::CompoundTag const& data, ::BlockSource& region);
-#else // LL_PLAT_C
-    MCNAPI void $_onUpdatePacket(::CompoundTag const& data, ::BlockSource& region);
+    LL_PLATVAL_CA(MCFOLD, MCNAPI) void $_onUpdatePacket(::CompoundTag const& data, ::BlockSource& region);
+    // NOLINTEND
+
+public:
+    // vftables
+    // NOLINTBEGIN
+#if !defined(LL_PLAT_C)
+    MCNAPI static void** $vftable();
 #endif
 
+#if defined(LL_PLAT_S)
+    MCNAPI static void** $vftableForBlockActor();
+#endif
 
+#if !defined(LL_PLAT_C)
+    MCNAPI static void** $vftableForIVanillaMainBlockActorComponent();
+
+    MCNAPI static void** $vftableForIVanillaRenderBlockActorComponent();
+
+    MCNAPI static void** $vftableForIVanillaTickBlockActorComponent();
+#endif
+
+#if defined(LL_PLAT_A)
+    MCNAPI static void** $vftableForContainer();
+#endif
     // NOLINTEND
 };
+
+// virtual function this bases
+// NOLINTBEGIN
+// clang-format off
+#if !defined(LL_PLAT_A)
+LL_VIRTUAL_THIS_BASE(::DispenserBlockActor, $getContainerSize, int() const, ::Container);
+LL_VIRTUAL_THIS_BASE(::DispenserBlockActor, $getContainer, ::Container*(), ::IVanillaMainBlockActorComponent);
+LL_VIRTUAL_THIS_BASE(::DispenserBlockActor, $getContainer, ::Container const*() const, ::IVanillaMainBlockActorComponent);
+LL_VIRTUAL_THIS_BASE(::DispenserBlockActor, $getItem, ::ItemStack const&(int) const, ::Container);
+LL_VIRTUAL_THIS_BASE(::DispenserBlockActor, $setItem, void(int, ::ItemStack const&), ::Container);
+LL_VIRTUAL_THIS_BASE(::DispenserBlockActor, $startOpen, void(::Actor&), ::Container);
+LL_VIRTUAL_THIS_BASE(::DispenserBlockActor, $stopOpen, void(::Actor&), ::Container);
+LL_VIRTUAL_THIS_BASE(::DispenserBlockActor, $serverInitItemStackIds, void(int, int, ::std::function<void(int, ::ItemStack const&)>), ::Container);
+#endif
+// clang-format on
+// NOLINTEND

@@ -8,14 +8,10 @@ class AllowListQRCode {
 public:
     // member variables
     // NOLINTBEGIN
-    ::ll::TypedStorage<8, 32, ::std::string> mID;
-    ::ll::TypedStorage<8, 32, ::std::string> mURL;
-    ::ll::TypedStorage<8, 32, ::std::string> mTarget;
+    ::std::string mID;
+    ::std::string mURL;
+    ::std::string mTarget;
     // NOLINTEND
-
-public:
-    // prevent constructor by default
-    AllowListQRCode();
 
 public:
     // member functions
@@ -23,18 +19,28 @@ public:
     MCNAPI AllowListQRCode(::std::string id, ::std::string target);
 
     MCNAPI ~AllowListQRCode();
+
+#if defined(LL_PLAT_A)
+    MCNAPI ::std::string const& url() const;
+#endif
+    // NOLINTEND
+
+public:
+    // special member functions without symbols
+    // NOLINTBEGIN
+    AllowListQRCode() = default;
     // NOLINTEND
 
 public:
     // constructor thunks
     // NOLINTBEGIN
-    MCNAPI void* $ctor(::std::string id, ::std::string target);
+    MCNAPI void* $constructor(::std::string id, ::std::string target);
     // NOLINTEND
 
 public:
     // destructor thunk
     // NOLINTBEGIN
-    MCNAPI void $dtor();
+    MCNAPI void $destructor();
     // NOLINTEND
 };
 

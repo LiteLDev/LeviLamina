@@ -8,28 +8,29 @@ class RtcpNackStats {
 public:
     // member variables
     // NOLINTBEGIN
-    ::ll::UntypedStorage<2, 2> mUnkff6d70;
-    ::ll::UntypedStorage<4, 4> mUnkf93abf;
-    ::ll::UntypedStorage<4, 4> mUnk9b715e;
+    ::ll::UntypedStorage<2, 2> mUnkaad941;
+    ::ll::UntypedStorage<4, 4> mUnk3fc1a3;
+    ::ll::UntypedStorage<4, 4> mUnkb2f57d;
     // NOLINTEND
-
-public:
-    // prevent constructor by default
-    RtcpNackStats& operator=(RtcpNackStats const&);
-    RtcpNackStats(RtcpNackStats const&);
 
 public:
     // member functions
     // NOLINTBEGIN
-    MCNAPI void ReportRequest(ushort sequence_number);
-
     MCNAPI RtcpNackStats();
+
+    MCNAPI void ReportRequest(ushort sequence_number);
+    // NOLINTEND
+
+public:
+    // prevent constructor by default
+    // NOLINTBEGIN
+    RtcpNackStats& operator=(RtcpNackStats const&);
     // NOLINTEND
 
 public:
     // constructor thunks
     // NOLINTBEGIN
-    MCNAPI void* $ctor();
+    MCNAPI void* $constructor();
     // NOLINTEND
 };
 

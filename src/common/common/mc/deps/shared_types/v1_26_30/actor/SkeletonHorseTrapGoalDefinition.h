@@ -16,8 +16,8 @@ struct SkeletonHorseTrapGoalDefinition : public ::SharedTypes::BaseGoalDefinitio
 public:
     // member variables
     // NOLINTBEGIN
-    ::ll::TypedStorage<4, 4, float> mDuration;
-    ::ll::TypedStorage<4, 4, float> mTriggerDistance;
+    float mDuration;
+    float mTriggerDistance;
     // NOLINTEND
 
 public:
@@ -29,7 +29,9 @@ public:
 public:
     // static variables
     // NOLINTBEGIN
-    MCNAPI static ::std::string_view const& NAME();
+#if !defined(LL_PLAT_A)
+    MCAPI static ::std::string_view const& NAME();
+#endif
     // NOLINTEND
 };
 

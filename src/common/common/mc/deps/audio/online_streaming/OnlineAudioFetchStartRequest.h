@@ -14,9 +14,12 @@ public:
 
 public:
     // prevent constructor by default
+    // NOLINTBEGIN
+#if !defined(LL_PLAT_A)
     OnlineAudioFetchStartRequest& operator=(OnlineAudioFetchStartRequest const&);
-    OnlineAudioFetchStartRequest(OnlineAudioFetchStartRequest const&);
     OnlineAudioFetchStartRequest();
+#endif
+    // NOLINTEND
 };
 
 } // namespace Audio

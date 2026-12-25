@@ -8,9 +8,10 @@ class HashedString;
 // clang-format on
 
 namespace BedrockBlockNames {
+
 // static variables
 // NOLINTBEGIN
-MCAPI ::HashedString const& Air();
+LL_PLATVAL_CA(MCAPI, MCNAPI)::HashedString const& Air();
 
 MCNAPI ::HashedString const& ClientRequestPlaceholderBlock();
 

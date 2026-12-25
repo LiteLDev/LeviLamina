@@ -23,53 +23,40 @@ class RealmsSavesCommandGroup : public ::OreUI::CommandGroupBase<::OreUI::Realms
 public:
     // member variables
     // NOLINTBEGIN
-    ::ll::TypedStorage<8, 24, ::Bedrock::NotNullNonOwnerPtr<::Realms::RealmsSavesManager>>     mRealmsSavesManager;
-    ::ll::TypedStorage<8, 24, ::Bedrock::NotNullNonOwnerPtr<::Realms::RealmsBackupDownloader>> mBackupDownloader;
-    ::ll::TypedStorage<8, 336, ::TaskGroup>                                                    mTaskGroup;
-    ::ll::TypedStorage<8, 168, ::OreUI::Detail::CallableImpl<void, int64, int>>                mFetchBackupList;
-    ::ll::TypedStorage<8, 168, ::OreUI::Detail::CallableImpl<void, int64, int>>                mFetchActiveWorldSize;
-    ::ll::TypedStorage<
-        8,
-        168,
-        ::OreUI::Detail::CallableImpl<void, int64, int, ::std::string, ::std::vector<::std::string>>>
-        mSaveBackup;
-    ::ll::TypedStorage<
-        8,
-        168,
-        ::OreUI::Detail::CallableImpl<void, int64, int, ::std::string, ::std::string, ::std::vector<::std::string>>>
-                                                                                               mSaveAutoBackup;
-    ::ll::TypedStorage<8, 168, ::OreUI::Detail::CallableImpl<void, int64, int, ::std::string>> mRestoreBackup;
-    ::ll::TypedStorage<8, 168, ::OreUI::Detail::CallableImpl<void, int64, int, ::std::string>> mDeleteBackup;
-    ::ll::TypedStorage<8, 168, ::OreUI::Detail::CallableImpl<void, int64, int, ::std::string, ::std::string>>
-        mRenameBackup;
-    ::ll::TypedStorage<
-        8,
-        168,
-        ::OreUI::Detail::CallableImpl<void, int64, int, ::std::string, ::std::string, ::std::string>>
-                                                                    mDownloadBackup;
-    ::ll::TypedStorage<8, 168, ::OreUI::Detail::CallableImpl<void>> mCancelBackupDownload;
-    ::ll::TypedStorage<
-        8,
-        168,
-        ::OreUI::Detail::CallableImpl<void, int64, int, ::std::string, ::std::string, ::std::string, ::std::string>>
-                                                                    mDownload;
-    ::ll::TypedStorage<8, 168, ::OreUI::Detail::CallableImpl<void>> mResetDownload;
+    ::Bedrock::NotNullNonOwnerPtr<::Realms::RealmsSavesManager>                                  mRealmsSavesManager;
+    ::Bedrock::NotNullNonOwnerPtr<::Realms::RealmsBackupDownloader>                              mBackupDownloader;
+    ::TaskGroup                                                                                  mTaskGroup;
+    ::OreUI::Detail::CallableImpl<void, int64, int>                                              mFetchBackupList;
+    ::OreUI::Detail::CallableImpl<void, int64, int>                                              mFetchActiveWorldSize;
+    ::OreUI::Detail::CallableImpl<void, int64, int, ::std::string, ::std::vector<::std::string>> mSaveBackup;
+    ::OreUI::Detail::CallableImpl<void, int64, int, ::std::string, ::std::string, ::std::vector<::std::string>>
+                                                                                                 mSaveAutoBackup;
+    ::OreUI::Detail::CallableImpl<void, int64, int, ::std::string>                               mRestoreBackup;
+    ::OreUI::Detail::CallableImpl<void, int64, int, ::std::string>                               mDeleteBackup;
+    ::OreUI::Detail::CallableImpl<void, int64, int, ::std::string, ::std::string>                mRenameBackup;
+    ::OreUI::Detail::CallableImpl<void, int64, int, ::std::string, ::std::string, ::std::string> mDownloadBackup;
+    ::OreUI::Detail::CallableImpl<void>                                                          mCancelBackupDownload;
+    ::OreUI::Detail::CallableImpl<void, int64, int, ::std::string, ::std::string, ::std::string, ::std::string>
+                                        mDownload;
+    ::OreUI::Detail::CallableImpl<void> mResetDownload;
     // NOLINTEND
-
-public:
-    // prevent constructor by default
-    RealmsSavesCommandGroup();
 
 public:
     // virtual functions
     // NOLINTBEGIN
-    virtual ~RealmsSavesCommandGroup() /*override*/ = default;
+    virtual ~RealmsSavesCommandGroup() /*override*/;
     // NOLINTEND
 
 public:
     // member functions
     // NOLINTBEGIN
     MCNAPI explicit RealmsSavesCommandGroup(::OreUI::GameDependencies const& game);
+    // NOLINTEND
+
+public:
+    // prevent constructor by default
+    // NOLINTBEGIN
+    RealmsSavesCommandGroup();
     // NOLINTEND
 
 public:
@@ -84,13 +71,29 @@ public:
 public:
     // static variables
     // NOLINTBEGIN
-    MCNAPI static ::std::add_lvalue_reference_t<char const[]> NAME();
+    MCNAPI static ::std::add_lvalue_reference_t<char const[31]> NAME();
     // NOLINTEND
 
 public:
     // constructor thunks
     // NOLINTBEGIN
-    MCNAPI void* $ctor(::OreUI::GameDependencies const& game);
+    MCNAPI void* $constructor(::OreUI::GameDependencies const& game);
+    // NOLINTEND
+
+public:
+    // destructor thunk
+    // NOLINTBEGIN
+#if defined(LL_PLAT_A)
+    MCNAPI void $destructor();
+#endif
+    // NOLINTEND
+
+public:
+    // vftables
+    // NOLINTBEGIN
+#if defined(LL_PLAT_A)
+    MCNAPI static void** $vftable();
+#endif
     // NOLINTEND
 };
 

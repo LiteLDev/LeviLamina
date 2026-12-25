@@ -14,8 +14,20 @@ struct ChestBlockTryPairEvent {
 public:
     // member variables
     // NOLINTBEGIN
-    ::ll::TypedStorage<8, 16, ::std::shared_ptr<::BlockSourceHandle> const> mBlockSourceHandle;
-    ::ll::TypedStorage<4, 12, ::Vec3 const>                                 mBlockPos;
-    ::ll::TypedStorage<4, 12, ::Vec3 const>                                 mOtherBlockPos;
+    ::std::shared_ptr<::BlockSourceHandle> const mBlockSourceHandle;
+    ::Vec3 const                                 mBlockPos;
+    ::Vec3 const                                 mOtherBlockPos;
+    // NOLINTEND
+
+public:
+    // member functions
+    // NOLINTBEGIN
+    MCNAPI ~ChestBlockTryPairEvent();
+    // NOLINTEND
+
+public:
+    // destructor thunk
+    // NOLINTBEGIN
+    MCNAPI void $destructor();
     // NOLINTEND
 };

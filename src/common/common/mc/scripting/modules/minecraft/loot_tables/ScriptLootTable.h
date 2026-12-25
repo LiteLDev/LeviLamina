@@ -3,7 +3,6 @@
 #include "mc/_HeaderOutputPredefine.h"
 
 // auto generated inclusion list
-#include "mc/deps/script_core/lifetime_registry/scripting/StrongTypedObjectHandle.h"
 #include "mc/deps/script_core/lifetime_registry/scripting/WeakLifetimeScope.h"
 
 // auto generated forward declare list
@@ -11,6 +10,7 @@
 class LootTable;
 namespace ScriptModuleMinecraft { class ScriptLootPool; }
 namespace Scripting { struct ClassBinding; }
+namespace Scripting { template <typename T0> class StrongTypedObjectHandle; }
 // clang-format on
 
 namespace ScriptModuleMinecraft {
@@ -19,20 +19,24 @@ class ScriptLootTable {
 public:
     // member variables
     // NOLINTBEGIN
-    ::ll::TypedStorage<8, 16, ::Scripting::WeakLifetimeScope> mScope;
-    ::ll::TypedStorage<8, 8, ::LootTable const&>              mLootTable;
-    ::ll::TypedStorage<
-        8,
-        32,
-        ::std::optional<::std::vector<::Scripting::StrongTypedObjectHandle<::ScriptModuleMinecraft::ScriptLootPool>>>>
+    ::Scripting::WeakLifetimeScope mScope;
+    ::LootTable const&             mLootTable;
+    ::std::optional<::std::vector<::Scripting::StrongTypedObjectHandle<::ScriptModuleMinecraft::ScriptLootPool>>>
         mPools;
     // NOLINTEND
 
 public:
+    // special member functions without symbols
+    // NOLINTBEGIN
+    ScriptLootTable(::Scripting::WeakLifetimeScope const&, ::LootTable const&);
+    // NOLINTEND
+
+public:
     // prevent constructor by default
+    // NOLINTBEGIN
     ScriptLootTable& operator=(ScriptLootTable const&);
-    ScriptLootTable(ScriptLootTable const&);
     ScriptLootTable();
+    // NOLINTEND
 
 public:
     // static functions

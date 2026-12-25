@@ -16,22 +16,19 @@ class ScriptBiomeFilter {
 public:
     // member variables
     // NOLINTBEGIN
-    ::ll::TypedStorage<8, 24, ::std::vector<::std::string>>   mIncludeBiomes;
-    ::ll::TypedStorage<8, 24, ::std::vector<::std::string>>   mExcludeBiomes;
-    ::ll::TypedStorage<8, 24, ::std::vector<::std::string>>   mIncludeTags;
-    ::ll::TypedStorage<8, 24, ::std::vector<::std::string>>   mExcludeTags;
-    ::ll::TypedStorage<8, 16, ::Scripting::WeakLifetimeScope> mScope;
+    ::std::vector<::std::string>   mIncludeBiomes;
+    ::std::vector<::std::string>   mExcludeBiomes;
+    ::std::vector<::std::string>   mIncludeTags;
+    ::std::vector<::std::string>   mExcludeTags;
+    ::Scripting::WeakLifetimeScope mScope;
     // NOLINTEND
-
-public:
-    // prevent constructor by default
-    ScriptBiomeFilter& operator=(ScriptBiomeFilter const&);
-    ScriptBiomeFilter();
 
 public:
     // member functions
     // NOLINTBEGIN
     MCNAPI ScriptBiomeFilter(::ScriptModuleMinecraft::ScriptBiomeFilter const&);
+
+    MCNAPI ~ScriptBiomeFilter();
 
     MCNAPI ::std::optional<::std::vector<::std::string>> getExcludeBiomes() const;
 
@@ -41,8 +38,9 @@ public:
 
     MCNAPI ::std::optional<::std::vector<::std::string>> getIncludeTags() const;
 
-    MCNAPI void
-    setBiomes(::std::vector<::std::string>& biomeContainer, ::std::optional<::std::vector<::std::string>> biomes);
+#if defined(LL_PLAT_A)
+    MCNAPI bool isEmpty() const;
+#endif
 
     MCNAPI void setExcludeBiomes(::std::optional<::std::vector<::std::string>> biomes);
 
@@ -52,19 +50,49 @@ public:
 
     MCNAPI void setIncludeTags(::std::optional<::std::vector<::std::string>> tags);
 
-    MCNAPI void setTags(::std::vector<::std::string>& tagContainer, ::std::optional<::std::vector<::std::string>> tags);
+#if defined(LL_PLAT_A)
+    MCNAPI ::ScriptModuleMinecraft::ScriptBiomeFilter& operator=(::ScriptModuleMinecraft::ScriptBiomeFilter&&);
+#endif
+    // NOLINTEND
+
+public:
+    // special member functions without symbols
+    // NOLINTBEGIN
+    ScriptBiomeFilter() = default;
+
+    explicit ScriptBiomeFilter(::Scripting::WeakLifetimeScope);
+    // NOLINTEND
+
+public:
+    // prevent constructor by default
+    // NOLINTBEGIN
+    ScriptBiomeFilter& operator=(ScriptBiomeFilter const&);
     // NOLINTEND
 
 public:
     // static functions
     // NOLINTBEGIN
     MCNAPI static ::Scripting::InterfaceBinding bind();
+
+#if !defined(LL_PLAT_A)
+    MCNAPI static void
+    setBiomes(::std::vector<::std::string>& biomeContainer, ::std::optional<::std::vector<::std::string>> biomes);
+
+    MCNAPI static void
+    setTags(::std::vector<::std::string>& tagContainer, ::std::optional<::std::vector<::std::string>> tags);
+#endif
     // NOLINTEND
 
 public:
     // constructor thunks
     // NOLINTBEGIN
-    MCNAPI void* $ctor(::ScriptModuleMinecraft::ScriptBiomeFilter const&);
+    MCNAPI void* $constructor(::ScriptModuleMinecraft::ScriptBiomeFilter const&);
+    // NOLINTEND
+
+public:
+    // destructor thunk
+    // NOLINTBEGIN
+    MCNAPI void $destructor();
     // NOLINTEND
 };
 

@@ -3,7 +3,10 @@
 #include "mc/_HeaderOutputPredefine.h"
 
 // auto generated inclusion list
+#include "mc/legacy/ActorUniqueID.h"
+#include "mc/world/actor/Mob.h"
 #include "mc/world/actor/monster/HumanoidMonster.h"
+#include "mc/world/actor/monster/Monster.h"
 #include "mc/world/item/HandSlot.h"
 
 // auto generated forward declare list
@@ -18,15 +21,13 @@ struct ActorDefinitionIdentifier;
 
 class Piglin : public ::HumanoidMonster {
 public:
-    // prevent constructor by default
-    Piglin();
-
-public:
     // virtual functions
     // NOLINTBEGIN
     virtual ::Interaction getInteraction(::Player& player, ::Vec3 const& location, ::HandSlot handSlot) /*override*/;
 
     virtual bool isDarkEnoughToSpawn() const /*override*/;
+
+    virtual ~Piglin() /*override*/ = default;
     // NOLINTEND
 
 public:
@@ -40,9 +41,15 @@ public:
     // NOLINTEND
 
 public:
+    // prevent constructor by default
+    // NOLINTBEGIN
+    Piglin();
+    // NOLINTEND
+
+public:
     // constructor thunks
     // NOLINTBEGIN
-    MCNAPI void* $ctor(
+    MCNAPI void* $constructor(
         ::ActorDefinitionGroup*            definitions,
         ::ActorDefinitionIdentifier const& definitionName,
         ::EntityContext&                   entityContext
@@ -55,7 +62,13 @@ public:
     MCNAPI ::Interaction $getInteraction(::Player& player, ::Vec3 const& location, ::HandSlot handSlot);
 
     MCNAPI bool $isDarkEnoughToSpawn() const;
+    // NOLINTEND
 
-
+public:
+    // vftables
+    // NOLINTBEGIN
+#if defined(LL_PLAT_A)
+    MCNAPI static void** $vftable();
+#endif
     // NOLINTEND
 };

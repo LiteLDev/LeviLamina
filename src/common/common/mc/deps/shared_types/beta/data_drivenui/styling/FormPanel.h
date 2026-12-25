@@ -14,24 +14,21 @@ struct FormPanel {
 public:
     // member variables
     // NOLINTBEGIN
-    ::ll::TypedStorage<
-        4,
-        24,
-        ::std::optional<::std::variant<
-            ::SharedTypes::Beta::DataDrivenUI::Styling::BoxSize2D,
-            ::SharedTypes::Beta::DataDrivenUI::Styling::BoxSize4D>>>
-                                                                                 mPadding;
-    ::ll::TypedStorage<8, 40, ::std::optional<::SharedTypes::FileReference<21>>> mImage;
-    ::ll::TypedStorage<4, 8, ::std::optional<::SharedTypes::Beta::DataDrivenUI::Styling::BorderImageRepeatType>>
-        mImageRepeatTopBottom;
-    ::ll::TypedStorage<4, 8, ::std::optional<::SharedTypes::Beta::DataDrivenUI::Styling::BorderImageRepeatType>>
-        mImageRepeatRightLeft;
+    ::std::optional<::std::variant<
+        ::SharedTypes::Beta::DataDrivenUI::Styling::BoxSize2D,
+        ::SharedTypes::Beta::DataDrivenUI::Styling::BoxSize4D>>
+                                                                                       mPadding;
+    ::std::optional<::SharedTypes::FileReference<(::SharedTypes::AssetType)21>>        mImage;
+    ::std::optional<::SharedTypes::Beta::DataDrivenUI::Styling::BorderImageRepeatType> mImageRepeatTopBottom;
+    ::std::optional<::SharedTypes::Beta::DataDrivenUI::Styling::BorderImageRepeatType> mImageRepeatRightLeft;
     // NOLINTEND
 
 public:
     // static variables
     // NOLINTBEGIN
-    MCNAPI static ::std::string_view const& NAME();
+#if !defined(LL_PLAT_A)
+    MCAPI static ::std::string_view const& NAME();
+#endif
     // NOLINTEND
 };
 

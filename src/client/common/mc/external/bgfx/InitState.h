@@ -4,6 +4,12 @@
 
 namespace bgfx {
 
-enum class InitState : int {};
+enum class InitState : int {
+    Begin    = 0,
+    Pending  = 1,
+    Finalize = 2,
+    End      = 3,
+    Failed   = 4,
+};
 
 }

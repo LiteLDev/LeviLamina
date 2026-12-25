@@ -17,15 +17,9 @@ class RamGoalItemDropperImpl : public ::RamAttackGoalUtils::RamGoalItemDropperIn
 public:
     // member variables
     // NOLINTBEGIN
-    ::ll::TypedStorage<8, 8, ::Mob&> mMob;
-    ::ll::TypedStorage<1, 1, bool>   mShouldTryToDropHorn;
+    ::Mob& mMob;
+    bool   mShouldTryToDropHorn;
     // NOLINTEND
-
-public:
-    // prevent constructor by default
-    RamGoalItemDropperImpl& operator=(RamGoalItemDropperImpl const&);
-    RamGoalItemDropperImpl(RamGoalItemDropperImpl const&);
-    RamGoalItemDropperImpl();
 
 public:
     // virtual functions
@@ -35,6 +29,22 @@ public:
     virtual void checkForHornDropOnCollision(::Vec3 collisionPos) /*override*/;
 
     virtual void dontDropHorn() /*override*/;
+
+    virtual ~RamGoalItemDropperImpl() /*override*/ = default;
+    // NOLINTEND
+
+public:
+    // special member functions without symbols
+    // NOLINTBEGIN
+    explicit RamGoalItemDropperImpl(::Mob&);
+    // NOLINTEND
+
+public:
+    // prevent constructor by default
+    // NOLINTBEGIN
+    RamGoalItemDropperImpl& operator=(RamGoalItemDropperImpl const&);
+    RamGoalItemDropperImpl();
+    RamGoalItemDropperImpl(RamGoalItemDropperImpl const&);
     // NOLINTEND
 
 public:
@@ -45,8 +55,14 @@ public:
     MCNAPI void $checkForHornDropOnCollision(::Vec3 collisionPos);
 
     MCNAPI void $dontDropHorn();
+    // NOLINTEND
 
-
+public:
+    // vftables
+    // NOLINTBEGIN
+#if defined(LL_PLAT_A)
+    MCNAPI static void** $vftable();
+#endif
     // NOLINTEND
 };
 

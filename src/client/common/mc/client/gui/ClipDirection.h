@@ -4,7 +4,7 @@
 
 namespace ui {
 
-enum class ClipDirection : schar {
+enum class ClipDirection : char {
     None   = 0,
     Left   = 1,
     Right  = 2,

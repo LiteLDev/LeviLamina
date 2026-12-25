@@ -16,19 +16,53 @@ class ScriptInvalidFormError : public ::Scripting::BaseError {
 public:
     // member variables
     // NOLINTBEGIN
-    ::ll::UntypedStorage<8, 32> mUnk24f8b7;
+    ::ll::UntypedStorage<8, LL_PLATVAL_CA(32, 24)> mUnka0e0f1;
+    // NOLINTEND
+
+public:
+    // member functions
+    // NOLINTBEGIN
+#if defined(LL_PLAT_A)
+    MCNAPI explicit ScriptInvalidFormError(::std::string formId);
+#endif
+
+    MCNAPI ~ScriptInvalidFormError();
+    // NOLINTEND
+
+public:
+    // special member functions without symbols
+    // NOLINTBEGIN
+#if !defined(LL_PLAT_A)
+    explicit ScriptInvalidFormError(::std::string formId);
+#endif
     // NOLINTEND
 
 public:
     // prevent constructor by default
+    // NOLINTBEGIN
     ScriptInvalidFormError& operator=(ScriptInvalidFormError const&);
-    ScriptInvalidFormError(ScriptInvalidFormError const&);
     ScriptInvalidFormError();
+    ScriptInvalidFormError(ScriptInvalidFormError const&);
+    // NOLINTEND
 
 public:
     // static functions
     // NOLINTBEGIN
     MCNAPI static ::Scripting::ErrorBinding bind();
+    // NOLINTEND
+
+public:
+    // constructor thunks
+    // NOLINTBEGIN
+#if defined(LL_PLAT_A)
+    MCNAPI void* $constructor(::std::string formId);
+#endif
+    // NOLINTEND
+
+public:
+    // destructor thunk
+    // NOLINTBEGIN
+    MCNAPI void $destructor();
     // NOLINTEND
 };
 

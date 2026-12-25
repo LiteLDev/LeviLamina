@@ -7,22 +7,20 @@
 
 // auto generated forward declare list
 // clang-format off
+#if !defined(LL_PLAT_A)
 struct CrashDumpFormatEntryImpl;
+#endif
 // clang-format on
 
 struct CrashDumpEventData {
 public:
     // member variables
     // NOLINTBEGIN
-    ::ll::TypedStorage<2, 2, ::CrashDumpLogStringID> mTag0;
-    ::ll::TypedStorage<2, 2, ::CrashDumpLogStringID> mTag1;
-    ::ll::TypedStorage<4, 4, int>                    mEventThreadId;
-    ::ll::TypedStorage<4, 4, uint>                   mTimeStamp;
+    ::CrashDumpLogStringID mTag0;
+    ::CrashDumpLogStringID mTag1;
+    int                    mEventThreadId;
+    uint                   mTimeStamp;
     // NOLINTEND
-
-public:
-    // prevent constructor by default
-    CrashDumpEventData();
 
 public:
     // member functions
@@ -31,14 +29,22 @@ public:
     // NOLINTEND
 
 public:
+    // special member functions without symbols
+    // NOLINTBEGIN
+    CrashDumpEventData() = default;
+    // NOLINTEND
+
+public:
     // static variables
     // NOLINTBEGIN
+#if !defined(LL_PLAT_A)
     MCNAPI static ::std::add_lvalue_reference_t<::CrashDumpFormatEntryImpl const[4]> kFormat();
+#endif
     // NOLINTEND
 
 public:
     // constructor thunks
     // NOLINTBEGIN
-    MCNAPI void* $ctor(::CrashDumpLogStringID tag0, ::CrashDumpLogStringID tag1);
+    MCNAPI void* $constructor(::CrashDumpLogStringID tag0, ::CrashDumpLogStringID tag1);
     // NOLINTEND
 };

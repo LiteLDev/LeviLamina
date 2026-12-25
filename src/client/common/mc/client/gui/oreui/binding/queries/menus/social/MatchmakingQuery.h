@@ -20,21 +20,19 @@ class MatchmakingQuery : public ::OreUI::QueryBase<::OreUI::MatchmakingQuery> {
 public:
     // member variables
     // NOLINTBEGIN
-    ::ll::TypedStorage<8, 176, ::OreUI::Property<bool, bool>>                         mIsQueued;
-    ::ll::TypedStorage<8, 200, ::OreUI::Property<::std::string, ::std::string>>       mQueueTitle;
-    ::ll::TypedStorage<8, 176, ::OreUI::Property<int, int>>                           mElapsedSeconds;
-    ::ll::TypedStorage<8, 24, ::Bedrock::NotNullNonOwnerPtr<::MatchmakingQueueState>> mMatchmakingQueueState;
-    ::ll::TypedStorage<8, 16, ::Bedrock::PubSub::Subscription> mMatchmakingQueueStateChangedSubscription;
+    ::OreUI::Property<bool, bool>                          mIsQueued;
+    ::OreUI::Property<::std::string, ::std::string>        mQueueTitle;
+    ::OreUI::Property<int, int>                            mElapsedSeconds;
+    ::Bedrock::NotNullNonOwnerPtr<::MatchmakingQueueState> mMatchmakingQueueState;
+    ::Bedrock::PubSub::Subscription                        mMatchmakingQueueStateChangedSubscription;
     // NOLINTEND
-
-public:
-    // prevent constructor by default
-    MatchmakingQuery();
 
 public:
     // virtual functions
     // NOLINTBEGIN
-    virtual void update(double) /*override*/;
+    virtual void update(double time) /*override*/;
+
+    virtual ~MatchmakingQuery() /*override*/ = default;
     // NOLINTEND
 
 public:
@@ -46,15 +44,39 @@ public:
     // NOLINTEND
 
 public:
+    // prevent constructor by default
+    // NOLINTBEGIN
+    MatchmakingQuery();
+    // NOLINTEND
+
+public:
     // constructor thunks
     // NOLINTBEGIN
-    MCNAPI void* $ctor(::OreUI::GameDependencies const& game);
+    MCNAPI void* $constructor(::OreUI::GameDependencies const& game);
+    // NOLINTEND
+
+public:
+    // destructor thunk
+    // NOLINTBEGIN
+#if defined(LL_PLAT_A)
+    MCNAPI void $destructor();
+#endif
     // NOLINTEND
 
 public:
     // virtual function thunks
     // NOLINTBEGIN
-    MCNAPI void $update(double);
+    MCNAPI void $update(double time);
+    // NOLINTEND
+
+public:
+    // vftables
+    // NOLINTBEGIN
+#if defined(LL_PLAT_A)
+    MCNAPI static void** $vftable();
+
+    MCNAPI static void** $vftableForPropertyObject();
+#endif
     // NOLINTEND
 };
 

@@ -11,6 +11,7 @@ struct BlockActorRenderData;
 // clang-format on
 
 namespace ActorRendererUtils {
+
 // functions
 // NOLINTBEGIN
 MCNAPI void renderRotatingActor(

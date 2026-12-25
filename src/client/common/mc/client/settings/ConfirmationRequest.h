@@ -8,30 +8,40 @@ struct ConfirmationRequest {
 public:
     // member variables
     // NOLINTBEGIN
-    ::ll::TypedStorage<8, 32, ::std::string> mTitle;
-    ::ll::TypedStorage<8, 32, ::std::string> mDescription;
-    ::ll::TypedStorage<8, 32, ::std::string> mAcceptLabel;
-    ::ll::TypedStorage<8, 32, ::std::string> mCancelLabel;
+    ::std::string mTitle;
+    ::std::string mDescription;
+    ::std::string mAcceptLabel;
+    ::std::string mCancelLabel;
     // NOLINTEND
-
-public:
-    // prevent constructor by default
-    ConfirmationRequest& operator=(ConfirmationRequest const&);
-    ConfirmationRequest(ConfirmationRequest const&);
-    ConfirmationRequest();
 
 public:
     // member functions
     // NOLINTBEGIN
-    MCNAPI ::Settings::ConfirmationRequest& operator=(::Settings::ConfirmationRequest&&);
+    MCNAPI ConfirmationRequest(::Settings::ConfirmationRequest const&);
 
     MCNAPI ~ConfirmationRequest();
+
+#if defined(LL_PLAT_C)
+    MCNAPI ::Settings::ConfirmationRequest& operator=(::Settings::ConfirmationRequest&&);
+#endif
+    // NOLINTEND
+
+public:
+    // prevent constructor by default
+    // NOLINTBEGIN
+    ConfirmationRequest& operator=(ConfirmationRequest const&);
+    // NOLINTEND
+
+public:
+    // constructor thunks
+    // NOLINTBEGIN
+    MCNAPI void* $constructor(::Settings::ConfirmationRequest const&);
     // NOLINTEND
 
 public:
     // destructor thunk
     // NOLINTBEGIN
-    MCNAPI void $dtor();
+    MCNAPI void $destructor();
     // NOLINTEND
 };
 

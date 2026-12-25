@@ -11,7 +11,7 @@ struct QuadVertexBrightnessUvs {
 public:
     // member variables
     // NOLINTBEGIN
-    ::ll::TypedStorage<4, 32, ::std::array<::Vec2, 4>> mUvs;
+    ::std::array<::Vec2, 4> mUvs;
     // NOLINTEND
 };
 

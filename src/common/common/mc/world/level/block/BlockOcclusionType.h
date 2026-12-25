@@ -7,7 +7,7 @@ enum class BlockOcclusionType : int {
     HalfSlab      = 1,
     Leaf          = 2,
     Connects2D    = 3,
-    IsLiquid      = 4,
+    isLiquid      = 4,
     Portal        = 5,
     Ice           = 6,
     Cactus        = 7,

@@ -18,14 +18,18 @@ struct OwnedWorldTemplateDataBindings {
 public:
     // member variables
     // NOLINTBEGIN
-    ::ll::TypedStorage<8, 200, ::World::OwnedWorldTemplateData> mOwnedWorldTemplateData;
-    ::ll::TypedStorage<8, 96, ::OreUI::AllowListPath>           mThumbnailPath;
+    ::World::OwnedWorldTemplateData mOwnedWorldTemplateData;
+    ::OreUI::AllowListPath          mThumbnailPath;
     // NOLINTEND
 
 public:
     // member functions
     // NOLINTBEGIN
     MCNAPI bool canBeRated();
+
+#if defined(LL_PLAT_A)
+    MCNAPI ~OwnedWorldTemplateDataBindings();
+#endif
     // NOLINTEND
 
 public:
@@ -35,6 +39,14 @@ public:
         ::World::OwnedWorldTemplateData const&                     ownedWorldTemplateData,
         ::Bedrock::NotNullNonOwnerPtr<::OreUI::IResourceAllowList> resourceAllowList
     );
+    // NOLINTEND
+
+public:
+    // destructor thunk
+    // NOLINTBEGIN
+#if defined(LL_PLAT_A)
+    MCNAPI void $destructor();
+#endif
     // NOLINTEND
 };
 

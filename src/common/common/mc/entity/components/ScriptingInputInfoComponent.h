@@ -11,10 +11,10 @@ struct ScriptingInputInfoComponent {
 public:
     // member variables
     // NOLINTBEGIN
-    ::ll::TypedStorage<1, 1, bool>                        mIsHotbarOnlyTouch;
-    ::ll::TypedStorage<4, 4, ::InputMode>                 mInputMode;
-    ::ll::TypedStorage<4, 4, ::ScriptingInputButtonState> mSneakState;
-    ::ll::TypedStorage<4, 4, ::ScriptingInputButtonState> mJumpState;
-    ::ll::TypedStorage<4, 8, ::Vec2>                      mMove;
+    bool                        mIsHotbarOnlyTouch;
+    ::InputMode                 mInputMode;
+    ::ScriptingInputButtonState mSneakState;
+    ::ScriptingInputButtonState mJumpState;
+    ::Vec2                      mMove;
     // NOLINTEND
 };

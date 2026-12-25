@@ -10,7 +10,9 @@
 // clang-format off
 class Actor;
 class ActorFetcher;
+#if !defined(LL_PLAT_S)
 class RenderParams;
+#endif
 struct ActorDefinitionIdentifier;
 // clang-format on
 
@@ -18,39 +20,91 @@ class ActorSoundIdentifier {
 public:
     // member variables
     // NOLINTBEGIN
-    ::ll::TypedStorage<8, 8, ::ActorDefinitionIdentifier const&>                mIdentifier;
-    ::ll::TypedStorage<8, 24, ::Bedrock::NonOwnerPointer<::ActorFetcher const>> mActorFetcher;
-    ::ll::TypedStorage<8, 8, ::ActorUniqueID>                                   mActorId;
-    ::ll::TypedStorage<1, 1, bool>                                              mIsBaby;
+    ::ActorDefinitionIdentifier const&               mIdentifier;
+    ::Bedrock::NonOwnerPointer<::ActorFetcher const> mActorFetcher;
+    ::ActorUniqueID                                  mActorId;
+    bool                                             mIsBaby;
     // NOLINTEND
-
-public:
-    // prevent constructor by default
-    ActorSoundIdentifier& operator=(ActorSoundIdentifier const&);
-    ActorSoundIdentifier(ActorSoundIdentifier const&);
-    ActorSoundIdentifier();
 
 public:
     // member functions
     // NOLINTBEGIN
-    MCAPI explicit ActorSoundIdentifier(::Actor const& actor);
-
-#ifdef LL_PLAT_C
-    MCNAPI ::std::optional<::RenderParams> tryCreateRenderParamsForVariants() const;
+#if defined(LL_PLAT_A)
+    MCNAPI ActorSoundIdentifier();
 #endif
 
-    MCAPI ~ActorSoundIdentifier();
+    LL_PLATVAL_CA(MCAPI, MCNAPI) explicit ActorSoundIdentifier(::Actor const& actor);
+
+#if defined(LL_PLAT_A)
+    MCNAPI ActorSoundIdentifier(
+        ::Bedrock::NotNullNonOwnerPtr<::ActorFetcher const> actorFetcher,
+        ::ActorDefinitionIdentifier const&                  identifier,
+        ::ActorUniqueID                                     actorid,
+        bool                                                isBaby
+    );
+#endif
+
+    LL_PLATVAL_CA(MCAPI, MCNAPI) ~ActorSoundIdentifier();
+
+#if defined(LL_PLAT_A)
+    MCNAPI ::ActorUniqueID getActorId() const;
+
+    MCNAPI ::ActorDefinitionIdentifier const& getIdentifier() const;
+
+    MCNAPI bool isBaby() const;
+
+    MCNAPI bool isValid() const;
+#endif
+
+#if !defined(LL_PLAT_S)
+    MCNAPI ::std::optional<::RenderParams> tryCreateRenderParamsForVariants() const;
+#endif
+    // NOLINTEND
+
+public:
+    // special member functions without symbols
+    // NOLINTBEGIN
+#if !defined(LL_PLAT_A)
+    ActorSoundIdentifier() = default;
+
+    ActorSoundIdentifier(
+        ::Bedrock::NotNullNonOwnerPtr<::ActorFetcher const> actorFetcher,
+        ::ActorDefinitionIdentifier const&                  identifier,
+        ::ActorUniqueID                                     actorid,
+        bool                                                isBaby
+    );
+#endif
+    // NOLINTEND
+
+public:
+    // prevent constructor by default
+    // NOLINTBEGIN
+    ActorSoundIdentifier& operator=(ActorSoundIdentifier const&);
+    ActorSoundIdentifier(ActorSoundIdentifier const&);
     // NOLINTEND
 
 public:
     // constructor thunks
     // NOLINTBEGIN
-    MCAPI void* $ctor(::Actor const& actor);
+#if defined(LL_PLAT_A)
+    MCNAPI void* $constructor();
+#endif
+
+    LL_PLATVAL_CA(MCAPI, MCNAPI) void* $constructor(::Actor const& actor);
+
+#if defined(LL_PLAT_A)
+    MCNAPI void* $constructor(
+        ::Bedrock::NotNullNonOwnerPtr<::ActorFetcher const> actorFetcher,
+        ::ActorDefinitionIdentifier const&                  identifier,
+        ::ActorUniqueID                                     actorid,
+        bool                                                isBaby
+    );
+#endif
     // NOLINTEND
 
 public:
     // destructor thunk
     // NOLINTBEGIN
-    MCFOLD void $dtor();
+    LL_PLATVAL_CA(MCFOLD, MCNAPI) void $destructor();
     // NOLINTEND
 };

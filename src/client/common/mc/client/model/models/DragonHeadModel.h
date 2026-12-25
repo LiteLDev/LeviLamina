@@ -17,22 +17,18 @@ class DragonHeadModel : public ::Model {
 public:
     // member variables
     // NOLINTBEGIN
-    ::ll::TypedStorage<4, 4, float>               mAnimationPos;
-    ::ll::TypedStorage<8, 16, ::mce::MaterialPtr> mDefaultMaterial;
-    ::ll::TypedStorage<8, 16, ::mce::MaterialPtr> mGlintMaterial;
-    ::ll::TypedStorage<8, 576, ::ModelPart>       mHead;
-    ::ll::TypedStorage<8, 576, ::ModelPart>       mJaw;
-    ::ll::TypedStorage<8, 576, ::ModelPart>       mSnout;
+    float              mAnimationPos;
+    ::mce::MaterialPtr mDefaultMaterial;
+    ::mce::MaterialPtr mGlintMaterial;
+    ::ModelPart        mHead;
+    ::ModelPart        mJaw;
+    ::ModelPart        mSnout;
     // NOLINTEND
-
-public:
-    // prevent constructor by default
-    DragonHeadModel();
 
 public:
     // virtual functions
     // NOLINTBEGIN
-    virtual ~DragonHeadModel() /*override*/ = default;
+    virtual ~DragonHeadModel() /*override*/;
 
     virtual void render(::ScreenContext& screenContext) /*override*/;
 
@@ -42,13 +38,41 @@ public:
 public:
     // member functions
     // NOLINTBEGIN
+#if defined(LL_PLAT_C)
     MCNAPI explicit DragonHeadModel(::GeometryPtr source);
+#endif
+
+#if defined(LL_PLAT_A)
+    MCNAPI explicit DragonHeadModel(::GeometryPtr const source);
+
+    MCNAPI ::ModelPart const& getHeadModel() const;
+#endif
+    // NOLINTEND
+
+public:
+    // prevent constructor by default
+    // NOLINTBEGIN
+    DragonHeadModel();
     // NOLINTEND
 
 public:
     // constructor thunks
     // NOLINTBEGIN
-    MCNAPI void* $ctor(::GeometryPtr source);
+#if defined(LL_PLAT_C)
+    MCNAPI void* $constructor(::GeometryPtr source);
+#endif
+
+#if defined(LL_PLAT_A)
+    MCNAPI void* $constructor(::GeometryPtr const source);
+#endif
+    // NOLINTEND
+
+public:
+    // destructor thunk
+    // NOLINTBEGIN
+#if defined(LL_PLAT_A)
+    MCNAPI void $destructor();
+#endif
     // NOLINTEND
 
 public:
@@ -57,5 +81,13 @@ public:
     MCNAPI void $render(::ScreenContext& screenContext);
 
     MCNAPI void $render(::ScreenContext& screenContext, float scale);
+    // NOLINTEND
+
+public:
+    // vftables
+    // NOLINTBEGIN
+#if defined(LL_PLAT_A)
+    MCNAPI static void** $vftable();
+#endif
     // NOLINTEND
 };

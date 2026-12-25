@@ -4,7 +4,6 @@
 
 // auto generated inclusion list
 #include "mc/deps/core/utility/EnableNonOwnerReferences.h"
-#include "mc/platform/Result.h"
 #include "mc/world/inventory/network/ItemStackRequestAction.h"
 
 // auto generated forward declare list
@@ -14,6 +13,7 @@ class BlockPalette;
 class ItemInstance;
 class NetworkItemInstanceDescriptor;
 class ReadOnlyBinaryStream;
+namespace Bedrock { template <typename T0, typename T1> class Result; }
 // clang-format on
 
 class ItemStackRequestActionCraftResults_DEPRECATEDASKTYLAING : public ::ItemStackRequestAction,
@@ -21,14 +21,10 @@ class ItemStackRequestActionCraftResults_DEPRECATEDASKTYLAING : public ::ItemSta
 public:
     // member variables
     // NOLINTBEGIN
-    ::ll::TypedStorage<1, 1, uchar>                                           mNumCrafts;
-    ::ll::TypedStorage<8, 24, ::std::vector<::NetworkItemInstanceDescriptor>> mCraftResults;
-    ::ll::TypedStorage<8, 24, ::std::vector<::ItemInstance>>                  mLoadedCraftResults;
+    uchar                                          mNumCrafts;
+    ::std::vector<::NetworkItemInstanceDescriptor> mCraftResults;
+    ::std::vector<::ItemInstance>                  mLoadedCraftResults;
     // NOLINTEND
-
-public:
-    // prevent constructor by default
-    ItemStackRequestActionCraftResults_DEPRECATEDASKTYLAING();
 
 public:
     // virtual functions
@@ -38,14 +34,22 @@ public:
     virtual void _write(::BinaryStream& stream) const /*override*/;
 
     virtual ::Bedrock::Result<void> _read(::ReadOnlyBinaryStream& stream) /*override*/;
+
+    virtual ~ItemStackRequestActionCraftResults_DEPRECATEDASKTYLAING() /*override*/ = default;
     // NOLINTEND
 
 public:
     // member functions
     // NOLINTBEGIN
-#ifdef LL_PLAT_C
+#if defined(LL_PLAT_C)
     MCNAPI explicit ItemStackRequestActionCraftResults_DEPRECATEDASKTYLAING(::ItemInstance craftResult);
+#endif
 
+#if defined(LL_PLAT_A)
+    MCNAPI explicit ItemStackRequestActionCraftResults_DEPRECATEDASKTYLAING(::ItemInstance const craftResult);
+#endif
+
+#if !defined(LL_PLAT_S)
     MCNAPI ItemStackRequestActionCraftResults_DEPRECATEDASKTYLAING(
         ::std::vector<::ItemInstance> const& craftResults,
         uchar                                numCrafts
@@ -57,21 +61,56 @@ public:
         uchar                                          numCrafts
     );
 
-#ifdef LL_PLAT_C
+#if !defined(LL_PLAT_S)
     MCNAPI void _updateCraftResults(::std::vector<::ItemInstance> const& craftResults);
+#endif
+
+#if defined(LL_PLAT_A)
+    MCNAPI ::std::vector<::NetworkItemInstanceDescriptor> const& getCraftResultDescriptors() const;
+
+    MCNAPI uchar getNumCrafts() const;
+#endif
+    // NOLINTEND
+
+public:
+    // special member functions without symbols
+    // NOLINTBEGIN
+    ItemStackRequestActionCraftResults_DEPRECATEDASKTYLAING() = default;
+
+#if defined(LL_PLAT_S)
+    explicit ItemStackRequestActionCraftResults_DEPRECATEDASKTYLAING(::ItemInstance craftResult);
+
+    ItemStackRequestActionCraftResults_DEPRECATEDASKTYLAING(
+        ::std::vector<::ItemInstance> const& craftResults,
+        uchar                                numCrafts
+    );
 #endif
     // NOLINTEND
 
 public:
     // constructor thunks
     // NOLINTBEGIN
-#ifdef LL_PLAT_C
-    MCNAPI void* $ctor(::ItemInstance craftResult);
-
-    MCNAPI void* $ctor(::std::vector<::ItemInstance> const& craftResults, uchar numCrafts);
+#if defined(LL_PLAT_C)
+    MCNAPI void* $constructor(::ItemInstance craftResult);
 #endif
 
-    MCNAPI void* $ctor(::std::vector<::NetworkItemInstanceDescriptor> craftResults, uchar numCrafts);
+#if defined(LL_PLAT_A)
+    MCNAPI void* $constructor(::ItemInstance const craftResult);
+#endif
+
+#if !defined(LL_PLAT_S)
+    MCNAPI void* $constructor(::std::vector<::ItemInstance> const& craftResults, uchar numCrafts);
+#endif
+
+    MCNAPI void* $constructor(::std::vector<::NetworkItemInstanceDescriptor> craftResults, uchar numCrafts);
+    // NOLINTEND
+
+public:
+    // destructor thunk
+    // NOLINTBEGIN
+#if defined(LL_PLAT_A)
+    MCNAPI void $destructor();
+#endif
     // NOLINTEND
 
 public:
@@ -82,8 +121,6 @@ public:
     MCNAPI void $_write(::BinaryStream& stream) const;
 
     MCNAPI ::Bedrock::Result<void> $_read(::ReadOnlyBinaryStream& stream);
-
-
     // NOLINTEND
 
 public:
@@ -91,6 +128,12 @@ public:
     // NOLINTBEGIN
     MCNAPI static void** $vftableForEnableNonOwnerReferences();
 
+#if !defined(LL_PLAT_A)
     MCNAPI static void** $vftableForItemStackRequestAction();
+#endif
+
+#if defined(LL_PLAT_A)
+    MCNAPI static void** $vftable();
+#endif
     // NOLINTEND
 };

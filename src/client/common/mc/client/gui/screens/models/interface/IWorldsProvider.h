@@ -20,7 +20,13 @@ public:
 
     virtual int getWorldCount(::WorldType worldType, ::NetworkWorldType networkType) const = 0;
 
+#if defined(LL_PLAT_C)
+    virtual ::LocalWorldInfo const* getLocalWorldAtIndex(int index) const = 0;
+#endif
+
+#if defined(LL_PLAT_A)
     virtual ::LocalWorldInfo const* getLocalWorldAtIndex(int const index) const = 0;
+#endif
 
     virtual ::LocalWorldInfo const* getLocalWorldById(::std::string const& id) const = 0;
 

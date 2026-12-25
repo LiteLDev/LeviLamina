@@ -4,10 +4,10 @@
 
 namespace webrtc {
 
-enum class IceGatheringState : int {
-    KIceGatheringNew       = 0,
-    KIceGatheringGathering = 1,
-    KIceGatheringComplete  = 2,
+enum class IceGatheringState : LL_PLATVAL_CA(int, uint){
+    kIceGatheringNew       = 0,
+    kIceGatheringGathering = 1,
+    kIceGatheringComplete  = 2,
 };
 
 }

@@ -2,24 +2,23 @@
 
 #include "mc/_HeaderOutputPredefine.h"
 
+// auto generated forward declare list
+// clang-format off
+namespace Scripting { struct ModuleDescriptor; }
+// clang-format on
+
 namespace Scripting {
 
 struct VersionConflict {
 public:
     // member variables
     // NOLINTBEGIN
-    ::ll::UntypedStorage<8, 96> mUnk4bdd5f;
-    ::ll::UntypedStorage<8, 24> mUnkc3d2c6;
-    ::ll::UntypedStorage<8, 24> mUnkb85a90;
-    ::ll::UntypedStorage<8, 96> mUnkaf947b;
-    ::ll::UntypedStorage<8, 96> mUnk8c70b9;
+    ::ll::UntypedStorage<8, LL_PLATVAL_CA(96, 80)> mUnk53da82;
+    ::ll::UntypedStorage<8, 24>                    mUnkfefece;
+    ::ll::UntypedStorage<8, 24>                    mUnk154db5;
+    ::ll::UntypedStorage<8, LL_PLATVAL_CA(96, 80)> mUnk413909;
+    ::ll::UntypedStorage<8, LL_PLATVAL_CA(96, 80)> mUnke268e2;
     // NOLINTEND
-
-public:
-    // prevent constructor by default
-    VersionConflict& operator=(VersionConflict const&);
-    VersionConflict(VersionConflict const&);
-    VersionConflict();
 
 public:
     // member functions
@@ -28,9 +27,29 @@ public:
     // NOLINTEND
 
 public:
+    // special member functions without symbols
+    // NOLINTBEGIN
+    VersionConflict(
+        ::Scripting::ModuleDescriptor const&,
+        ::std::vector<::Scripting::ModuleDescriptor>&,
+        ::std::vector<::Scripting::ModuleDescriptor>&,
+        ::Scripting::ModuleDescriptor const&,
+        ::Scripting::ModuleDescriptor const&
+    );
+    // NOLINTEND
+
+public:
+    // prevent constructor by default
+    // NOLINTBEGIN
+    VersionConflict& operator=(VersionConflict const&);
+    VersionConflict();
+    VersionConflict(VersionConflict const&);
+    // NOLINTEND
+
+public:
     // destructor thunk
     // NOLINTBEGIN
-    MCNAPI void $dtor();
+    MCNAPI void $destructor();
     // NOLINTEND
 };
 

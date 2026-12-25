@@ -2,24 +2,29 @@
 
 #include "mc/_HeaderOutputPredefine.h"
 
-// auto generated inclusion list
-#include "mc/deps/ecs/Optional.h"
-
 // auto generated forward declare list
 // clang-format off
 class ActorOwnerComponent;
+#if defined(LL_PLAT_A)
+class MoveActorAbsoluteData;
+#endif
 class PredictedMovementComponent;
+namespace PredictedMovementSystem { struct SystemUniforms; }
 struct ActorHeadRotationComponent;
 struct ActorRotationComponent;
 struct MobFlagComponent;
 struct MovementInterpolatorComponent;
 struct OnGroundFlagComponent;
 struct StateVectorComponent;
+#if defined(LL_PLAT_A)
+struct TickingSystemWithInfo;
+#endif
 struct VehicleInputIntentComponent;
-namespace PredictedMovementSystem { struct SystemUniforms; }
+template <typename T0> class Optional;
 // clang-format on
 
 namespace PredictedMovementSystem {
+
 // functions
 // NOLINTBEGIN
 MCNAPI void _tickPredictedMovement(
@@ -35,8 +40,18 @@ MCNAPI void _tickPredictedMovement(
     ::PredictedMovementSystem::SystemUniforms const& uniforms
 );
 
-#ifdef LL_PLAT_C
+#if !defined(LL_PLAT_S)
 MCNAPI void _updateRuntimeData(::PredictedMovementComponent& component);
+#endif
+
+#if defined(LL_PLAT_A)
+MCNAPI void addPredictionMoveData(
+    ::MoveActorAbsoluteData const&                 packet,
+    ::PredictedMovementComponent&                  component,
+    ::std::chrono::steady_clock::time_point const& receiveTimepoint
+);
+
+MCNAPI ::TickingSystemWithInfo createSystem();
 #endif
 // NOLINTEND
 

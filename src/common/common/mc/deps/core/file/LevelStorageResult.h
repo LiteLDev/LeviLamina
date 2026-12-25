@@ -8,26 +8,34 @@ struct LevelStorageResult {
 public:
     // member variables
     // NOLINTBEGIN
-    ::ll::UntypedStorage<4, 4>  mUnk70f08c;
-    ::ll::UntypedStorage<8, 32> mUnkaa5b88;
+    ::ll::UntypedStorage<4, 4>                     mUnk327ade;
+    ::ll::UntypedStorage<8, LL_PLATVAL_CA(32, 24)> mUnkbd28b3;
     // NOLINTEND
-
-public:
-    // prevent constructor by default
-    LevelStorageResult& operator=(LevelStorageResult const&);
-    LevelStorageResult(LevelStorageResult const&);
-    LevelStorageResult();
 
 public:
     // member functions
     // NOLINTBEGIN
+#if !defined(LL_PLAT_A)
     MCNAPI ~LevelStorageResult();
+#endif
+    // NOLINTEND
+
+public:
+    // prevent constructor by default
+    // NOLINTBEGIN
+#if !defined(LL_PLAT_A)
+    LevelStorageResult& operator=(LevelStorageResult const&);
+    LevelStorageResult();
+    LevelStorageResult(LevelStorageResult const&);
+#endif
     // NOLINTEND
 
 public:
     // destructor thunk
     // NOLINTBEGIN
-    MCNAPI void $dtor();
+#if !defined(LL_PLAT_A)
+    MCNAPI void $destructor();
+#endif
     // NOLINTEND
 };
 

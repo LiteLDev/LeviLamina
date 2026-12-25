@@ -16,25 +16,41 @@ struct CreativeContentPacketPayload {
 public:
     // member variables
     // NOLINTBEGIN
-    ::ll::TypedStorage<8, 24, ::std::vector<::CreativeGroupInfoPayload>> mGroups;
-    ::ll::TypedStorage<8, 24, ::std::vector<::CreativeItemEntryPayload>> mEntries;
+    ::std::vector<::CreativeGroupInfoPayload> mGroups;
+    ::std::vector<::CreativeItemEntryPayload> mEntries;
     // NOLINTEND
-
-public:
-    // prevent constructor by default
-    CreativeContentPacketPayload();
 
 public:
     // member functions
     // NOLINTBEGIN
-    MCAPI explicit CreativeContentPacketPayload(
+    LL_PLATVAL_CA(MCAPI, MCNAPI)
+    explicit CreativeContentPacketPayload(
         ::Bedrock::NonOwnerPointer<::CreativeItemRegistry const> creativeItemRegistryForWrite
     );
+
+#if defined(LL_PLAT_A)
+    MCNAPI ~CreativeContentPacketPayload();
+#endif
+    // NOLINTEND
+
+public:
+    // special member functions without symbols
+    // NOLINTBEGIN
+    CreativeContentPacketPayload() = default;
     // NOLINTEND
 
 public:
     // constructor thunks
     // NOLINTBEGIN
-    MCAPI void* $ctor(::Bedrock::NonOwnerPointer<::CreativeItemRegistry const> creativeItemRegistryForWrite);
+    LL_PLATVAL_CA(MCAPI, MCNAPI)
+    void* $constructor(::Bedrock::NonOwnerPointer<::CreativeItemRegistry const> creativeItemRegistryForWrite);
+    // NOLINTEND
+
+public:
+    // destructor thunk
+    // NOLINTBEGIN
+#if defined(LL_PLAT_A)
+    MCNAPI void $destructor();
+#endif
     // NOLINTEND
 };

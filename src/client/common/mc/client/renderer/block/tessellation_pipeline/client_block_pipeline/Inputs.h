@@ -8,7 +8,7 @@ class Inputs {
 public:
     // member variables
     // NOLINTBEGIN
-    ::ll::TypedStorage<8, 24, ::std::vector<::std::any>> mInputs;
+    ::std::vector<::std::any> mInputs;
     // NOLINTEND
 
 public:
@@ -20,7 +20,7 @@ public:
 public:
     // destructor thunk
     // NOLINTBEGIN
-    MCNAPI void $dtor();
+    MCNAPI void $destructor();
     // NOLINTEND
 };
 

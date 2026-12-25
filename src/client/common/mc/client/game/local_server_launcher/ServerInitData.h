@@ -13,12 +13,24 @@ struct ServerInitData {
 public:
     // member variables
     // NOLINTBEGIN
-    ::ll::TypedStorage<8, 24, ::ContentIdentity> mPremiumTemplateContentIdentity;
-    ::ll::TypedStorage<8, 1344, ::LevelSettings> mSettings;
-    ::ll::TypedStorage<4, 4, ::StartIntent>      mStartIntent;
-    ::ll::TypedStorage<8, 32, ::std::string>     mLevelId;
-    ::ll::TypedStorage<8, 32, ::std::string>     mLevelName;
-    ::ll::TypedStorage<8, 32, ::std::string>     mErrorMessage;
+    ::ContentIdentity mPremiumTemplateContentIdentity;
+    ::LevelSettings   mSettings;
+    ::StartIntent     mStartIntent;
+    ::std::string     mLevelId;
+    ::std::string     mLevelName;
+    ::std::string     mErrorMessage;
+    // NOLINTEND
+
+public:
+    // member functions
+    // NOLINTBEGIN
+    MCNAPI ~ServerInitData();
+    // NOLINTEND
+
+public:
+    // destructor thunk
+    // NOLINTBEGIN
+    MCNAPI void $destructor();
     // NOLINTEND
 };
 

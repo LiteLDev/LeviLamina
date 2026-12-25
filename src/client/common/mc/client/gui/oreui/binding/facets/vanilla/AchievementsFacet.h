@@ -25,44 +25,35 @@ class AchievementsFacet : public ::OreUI::FacetBase_DEPRECATED<::OreUI::Achievem
 public:
     // AchievementsFacet inner types define
     enum class AchievementFacetStatus : uchar {
-        Loading = 0,
-        Loaded  = 1,
+        LOADING = 0,
+        LOADED  = 1,
     };
 
 public:
     // member variables
     // NOLINTBEGIN
-    ::ll::TypedStorage<8, 64, ::std::function<::std::shared_ptr<::Social::User>()>>       mUserProvider;
-    ::ll::TypedStorage<8, 8, ::gsl::not_null<::Option*>>                                  mManualTrackingOption;
-    ::ll::TypedStorage<8, 24, ::Bedrock::NotNullNonOwnerPtr<::OreUI::IResourceAllowList>> mResourceAllowList;
-    ::ll::TypedStorage<1, 1, ::OreUI::AchievementsFacet::AchievementFacetStatus>          mStatus;
-    ::ll::TypedStorage<8, 40, ::OreUI::FacetPlayerAchievementData>                        mFacetPlayerAchievementData;
-    ::ll::TypedStorage<
-        8,
-        48,
-        ::brstd::flat_map<
-            ::std::string,
-            ::ManualAchievementTracking::TrackedSetting,
-            ::std::less<::std::string>,
-            ::std::vector<::std::string>,
-            ::std::vector<::ManualAchievementTracking::TrackedSetting>>>
-                                                                            mTrackedSettings;
-    ::ll::TypedStorage<1, 1, bool>                                          mNeedToUpdateAchievementData;
-    ::ll::TypedStorage<8, 16, ::Bedrock::PubSub::Subscription>              mTrackingOptionSubscription;
-    ::ll::TypedStorage<4, 4, int>                                           mAchievementUpdateListenerToken;
-    ::ll::TypedStorage<8, 8, ::persona::AchievementOfferCollectionManager&> mAchievementOfferCollectionManager;
+    ::std::function<::std::shared_ptr<::Social::User>()>       mUserProvider;
+    ::gsl::not_null<::Option*>                                 mManualTrackingOption;
+    ::Bedrock::NotNullNonOwnerPtr<::OreUI::IResourceAllowList> mResourceAllowList;
+    ::OreUI::AchievementsFacet::AchievementFacetStatus         mStatus;
+    ::OreUI::FacetPlayerAchievementData                        mFacetPlayerAchievementData;
+    ::brstd::flat_map<
+        ::std::string,
+        ::ManualAchievementTracking::TrackedSetting,
+        ::std::less<::std::string>,
+        ::std::vector<::std::string>,
+        ::std::vector<::ManualAchievementTracking::TrackedSetting>>
+                                                  mTrackedSettings;
+    bool                                          mNeedToUpdateAchievementData;
+    ::Bedrock::PubSub::Subscription               mTrackingOptionSubscription;
+    int                                           mAchievementUpdateListenerToken;
+    ::persona::AchievementOfferCollectionManager& mAchievementOfferCollectionManager;
     // NOLINTEND
-
-public:
-    // prevent constructor by default
-    AchievementsFacet& operator=(AchievementsFacet const&);
-    AchievementsFacet(AchievementsFacet const&);
-    AchievementsFacet();
 
 public:
     // virtual functions
     // NOLINTBEGIN
-    virtual ~AchievementsFacet() /*override*/ = default;
+    virtual ~AchievementsFacet() /*override*/;
 
     virtual bool update() /*override*/;
     // NOLINTEND
@@ -87,15 +78,23 @@ public:
     // NOLINTEND
 
 public:
+    // prevent constructor by default
+    // NOLINTBEGIN
+    AchievementsFacet& operator=(AchievementsFacet const&);
+    AchievementsFacet();
+    AchievementsFacet(AchievementsFacet const&);
+    // NOLINTEND
+
+public:
     // static variables
     // NOLINTBEGIN
-    MCNAPI static ::std::add_lvalue_reference_t<char const[]> NAME();
+    MCNAPI static ::std::add_lvalue_reference_t<char const[21]> NAME();
     // NOLINTEND
 
 public:
     // constructor thunks
     // NOLINTBEGIN
-    MCNAPI void* $ctor(
+    MCNAPI void* $constructor(
         ::std::function<::std::shared_ptr<::Social::User>()>              userProvider,
         ::persona::AchievementOfferCollectionManager&                     achievementOfferCollectionManager,
         ::gsl::not_null<::Option*>                                        manualTrackingOption,
@@ -104,9 +103,25 @@ public:
     // NOLINTEND
 
 public:
+    // destructor thunk
+    // NOLINTBEGIN
+#if defined(LL_PLAT_A)
+    MCNAPI void $destructor();
+#endif
+    // NOLINTEND
+
+public:
     // virtual function thunks
     // NOLINTBEGIN
     MCNAPI bool $update();
+    // NOLINTEND
+
+public:
+    // vftables
+    // NOLINTBEGIN
+#if defined(LL_PLAT_A)
+    MCNAPI static void** $vftable();
+#endif
     // NOLINTEND
 };
 

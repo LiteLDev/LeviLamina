@@ -11,41 +11,71 @@ struct PackIdVersion {
 public:
     // member variables
     // NOLINTBEGIN
-    ::ll::TypedStorage<8, 16, ::mce::UUID>  mId;
-    ::ll::TypedStorage<8, 24, ::SemVersion> mVersion;
-    ::ll::TypedStorage<1, 1, ::PackType>    mPackType;
+    ::mce::UUID  mId;
+    ::SemVersion mVersion;
+    ::PackType   mPackType;
     // NOLINTEND
 
-#ifdef LL_PLAT_S
-public:
-    // prevent constructor by default
-    PackIdVersion();
-
-#else // LL_PLAT_C
-public:
-    // prevent constructor by default
-    PackIdVersion& operator=(PackIdVersion const&);
-    PackIdVersion();
-
-#endif
 public:
     // member functions
     // NOLINTBEGIN
-#ifdef LL_PLAT_C
-    MCAPI PackIdVersion(::PackIdVersion const&);
+#if defined(LL_PLAT_A)
+    MCNAPI PackIdVersion();
 #endif
 
-    MCAPI PackIdVersion(::mce::UUID const& id, ::SemVersion const& version, ::PackType packType);
+    LL_PLATVAL_CA(MCAPI, MCNAPI) PackIdVersion(::mce::UUID const& id, ::SemVersion const& version, ::PackType packType);
 
-    MCAPI ::std::string asString() const;
+#if defined(LL_PLAT_A)
+    MCNAPI PackIdVersion(::std::string const& id, ::std::string const& version, ::PackType packType);
+#endif
 
-    MCAPI bool operator==(::PackIdVersion const& rhs) const;
+#if !defined(LL_PLAT_S)
+    LL_PLATVAL_CA(MCAPI, MCNAPI) PackIdVersion(::PackIdVersion const&);
+#endif
+
+    LL_PLATVAL_CA(MCAPI, MCNAPI)::std::string asString() const;
+
+#if defined(LL_PLAT_A)
+    MCNAPI bool operator!=(::PackIdVersion const& rhs) const;
+
+    MCNAPI bool operator<(::PackIdVersion const& rhs) const;
+#endif
+
+    LL_PLATVAL_CA(MCFOLD, MCNAPI) bool operator==(::PackIdVersion const& rhs) const;
+
+#if defined(LL_PLAT_A)
+    MCNAPI bool operator>(::PackIdVersion const& rhs) const;
+
+    MCNAPI bool satisfies(::PackIdVersion const& rhs) const;
+
+    MCNAPI ~PackIdVersion();
+#endif
+    // NOLINTEND
+
+public:
+    // special member functions without symbols
+    // NOLINTBEGIN
+#if !defined(LL_PLAT_A)
+    PackIdVersion() = default;
+
+    PackIdVersion(::std::string const& id, ::std::string const& version, ::PackType packType);
+#endif
+
+#if defined(LL_PLAT_S)
+    PackIdVersion(::PackIdVersion const&) = default;
+#endif
+
+    PackIdVersion(::PackIdVersion&&) = default;
+
+    ::PackIdVersion& operator=(::PackIdVersion const&) = default;
+
+    ::PackIdVersion& operator=(::PackIdVersion&&) = default;
     // NOLINTEND
 
 public:
     // static functions
     // NOLINTBEGIN
-    MCAPI static ::PackIdVersion fromString(::std::string const& inputStr);
+    LL_PLATVAL_CA(MCAPI, MCNAPI) static ::PackIdVersion fromString(::std::string const& inputStr);
     // NOLINTEND
 
 public:
@@ -57,11 +87,28 @@ public:
 public:
     // constructor thunks
     // NOLINTBEGIN
-#ifdef LL_PLAT_C
-    MCAPI void* $ctor(::PackIdVersion const&);
+#if defined(LL_PLAT_A)
+    MCNAPI void* $constructor();
 #endif
 
-    MCAPI void* $ctor(::mce::UUID const& id, ::SemVersion const& version, ::PackType packType);
+    LL_PLATVAL_CA(MCAPI, MCNAPI)
+    void* $constructor(::mce::UUID const& id, ::SemVersion const& version, ::PackType packType);
+
+#if defined(LL_PLAT_A)
+    MCNAPI void* $constructor(::std::string const& id, ::std::string const& version, ::PackType packType);
+#endif
+
+#if !defined(LL_PLAT_S)
+    LL_PLATVAL_CA(MCAPI, MCNAPI) void* $constructor(::PackIdVersion const&);
+#endif
+    // NOLINTEND
+
+public:
+    // destructor thunk
+    // NOLINTBEGIN
+#if defined(LL_PLAT_A)
+    MCNAPI void $destructor();
+#endif
     // NOLINTEND
 };
 

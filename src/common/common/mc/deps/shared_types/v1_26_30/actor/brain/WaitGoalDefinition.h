@@ -17,18 +17,26 @@ struct WaitGoalDefinition : public ::SharedTypes::v1_26_10::Brain::BaseGenericGo
 public:
     // member variables
     // NOLINTBEGIN
-    ::ll::TypedStorage<8, 24, ::std::vector<::SharedTypes::v1_21_120::ActorDefinitionTrigger>> mOnCompleteTriggers;
+    ::std::vector<::SharedTypes::v1_21_120::ActorDefinitionTrigger> mOnCompleteTriggers;
     // NOLINTEND
-
-public:
-    // prevent constructor by default
-    WaitGoalDefinition& operator=(WaitGoalDefinition const&);
-    WaitGoalDefinition();
 
 public:
     // member functions
     // NOLINTBEGIN
     MCNAPI WaitGoalDefinition(::SharedTypes::v1_26_30::Brain::MemoryGoals::WaitGoalDefinition const&);
+
+#if defined(LL_PLAT_A)
+    MCNAPI WaitGoalDefinition(::SharedTypes::v1_26_30::Brain::MemoryGoals::WaitGoalDefinition&&);
+
+    MCNAPI ::SharedTypes::v1_26_30::Brain::MemoryGoals::WaitGoalDefinition&
+    operator=(::SharedTypes::v1_26_30::Brain::MemoryGoals::WaitGoalDefinition&&);
+#endif
+    // NOLINTEND
+
+public:
+    // prevent constructor by default
+    // NOLINTBEGIN
+    WaitGoalDefinition& operator=(WaitGoalDefinition const&);
     // NOLINTEND
 
 public:
@@ -40,13 +48,19 @@ public:
 public:
     // static variables
     // NOLINTBEGIN
-    MCNAPI static ::std::string_view const& NAME();
+#if !defined(LL_PLAT_A)
+    MCAPI static ::std::string_view const& NAME();
+#endif
     // NOLINTEND
 
 public:
     // constructor thunks
     // NOLINTBEGIN
-    MCNAPI void* $ctor(::SharedTypes::v1_26_30::Brain::MemoryGoals::WaitGoalDefinition const&);
+    MCNAPI void* $constructor(::SharedTypes::v1_26_30::Brain::MemoryGoals::WaitGoalDefinition const&);
+
+#if defined(LL_PLAT_A)
+    MCNAPI void* $constructor(::SharedTypes::v1_26_30::Brain::MemoryGoals::WaitGoalDefinition&&);
+#endif
     // NOLINTEND
 };
 

@@ -16,59 +16,50 @@ public:
     public:
         // member variables
         // NOLINTBEGIN
-        ::ll::UntypedStorage<4, 4> mUnkcdbf3f;
-        ::ll::UntypedStorage<4, 4> mUnk6edeb3;
+        ::ll::UntypedStorage<4, 4> mUnk5782d9;
+        ::ll::UntypedStorage<4, 4> mUnkc7396c;
         // NOLINTEND
-
-    public:
-        // prevent constructor by default
-        FloodingThresholds& operator=(FloodingThresholds const&);
-        FloodingThresholds(FloodingThresholds const&);
-        FloodingThresholds();
     };
 
 public:
     // member variables
     // NOLINTBEGIN
-    ::ll::UntypedStorage<4, 8>  mUnkca2fbe;
-    ::ll::UntypedStorage<4, 8>  mUnkf9977a;
-    ::ll::UntypedStorage<4, 4>  mUnk3d5624;
-    ::ll::UntypedStorage<4, 4>  mUnk7b6c8c;
-    ::ll::UntypedStorage<1, 1>  mUnk4d356a;
-    ::ll::UntypedStorage<1, 1>  mUnkc7694c;
-    ::ll::UntypedStorage<1, 1>  mUnkd827fc;
-    ::ll::UntypedStorage<8, 32> mUnkea80d7;
-    ::ll::UntypedStorage<8, 32> mUnkb7ca54;
+    ::ll::UntypedStorage<4, 8>                     mUnkec8768;
+    ::ll::UntypedStorage<4, 8>                     mUnk1a5fef;
+    ::ll::UntypedStorage<4, 4>                     mUnkdb6963;
+    ::ll::UntypedStorage<4, 4>                     mUnk11167c;
+    ::ll::UntypedStorage<1, 1>                     mUnk4d356a;
+    ::ll::UntypedStorage<1, 1>                     mUnkc7694c;
+    ::ll::UntypedStorage<1, 1>                     mUnkd827fc;
+    ::ll::UntypedStorage<8, LL_PLATVAL_CA(32, 24)> mUnkdf969d;
+    ::ll::UntypedStorage<8, LL_PLATVAL_CA(32, 24)> mUnk545380;
     // NOLINTEND
 
-#ifdef LL_PLAT_S
-public:
-    // prevent constructor by default
-    SafetyServiceTextFilteringConfig& operator=(SafetyServiceTextFilteringConfig const&);
-    SafetyServiceTextFilteringConfig();
-
-#else // LL_PLAT_C
-public:
-    // prevent constructor by default
-    SafetyServiceTextFilteringConfig& operator=(SafetyServiceTextFilteringConfig const&);
-    SafetyServiceTextFilteringConfig(SafetyServiceTextFilteringConfig const&);
-    SafetyServiceTextFilteringConfig();
-
-#endif
 public:
     // member functions
     // NOLINTBEGIN
-#ifdef LL_PLAT_S
+#if defined(LL_PLAT_S)
     MCNAPI SafetyServiceTextFilteringConfig(::Safety::SafetyServiceTextFilteringConfig const&);
+
+    MCNAPI ~SafetyServiceTextFilteringConfig();
 
     MCNAPI ::Safety::SafetyServiceTextFilteringConfig& operator=(::Safety::SafetyServiceTextFilteringConfig&&);
 #endif
     // NOLINTEND
 
 public:
+    // prevent constructor by default
+    // NOLINTBEGIN
+#if !defined(LL_PLAT_A)
+    SafetyServiceTextFilteringConfig& operator=(SafetyServiceTextFilteringConfig const&);
+    SafetyServiceTextFilteringConfig();
+#endif
+    // NOLINTEND
+
+public:
     // static functions
     // NOLINTBEGIN
-#ifdef LL_PLAT_S
+#if defined(LL_PLAT_S)
     MCNAPI static ::Safety::SafetyServiceTextFilteringConfig
     deprecated_createConfigFromJson(::std::string const& configJson);
 #endif
@@ -77,8 +68,16 @@ public:
 public:
     // constructor thunks
     // NOLINTBEGIN
-#ifdef LL_PLAT_S
-    MCNAPI void* $ctor(::Safety::SafetyServiceTextFilteringConfig const&);
+#if defined(LL_PLAT_S)
+    MCNAPI void* $constructor(::Safety::SafetyServiceTextFilteringConfig const&);
+#endif
+    // NOLINTEND
+
+public:
+    // destructor thunk
+    // NOLINTBEGIN
+#if defined(LL_PLAT_S)
+    MCNAPI void $destructor();
 #endif
     // NOLINTEND
 };

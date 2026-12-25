@@ -2,7 +2,7 @@
 
 #include "mc/_HeaderOutputPredefine.h"
 
-enum class DlcProgressState : int {
+enum class DlcProgressState : LL_PLATVAL_SC(uint, int){
     FirstTick   = 0,
     PreDownload = 1,
     Downloading = 2,

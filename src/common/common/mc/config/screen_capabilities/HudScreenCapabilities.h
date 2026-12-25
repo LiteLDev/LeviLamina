@@ -13,15 +13,17 @@ public:
     // NOLINTEND
 
 public:
-    // prevent constructor by default
-    HudScreenCapabilities& operator=(HudScreenCapabilities const&);
-    HudScreenCapabilities(HudScreenCapabilities const&);
-    HudScreenCapabilities();
-
-public:
     // virtual functions
     // NOLINTBEGIN
-    virtual ~HudScreenCapabilities() /*override*/ = default;
+    virtual ~HudScreenCapabilities() /*override*/;
+    // NOLINTEND
+
+public:
+    // prevent constructor by default
+    // NOLINTBEGIN
+    HudScreenCapabilities& operator=(HudScreenCapabilities const&);
+    HudScreenCapabilities();
+    HudScreenCapabilities(HudScreenCapabilities const&);
     // NOLINTEND
 
 public:

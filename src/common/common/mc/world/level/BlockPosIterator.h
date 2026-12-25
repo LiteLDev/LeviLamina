@@ -18,21 +18,55 @@ public:
     public:
         // member variables
         // NOLINTBEGIN
-        ::ll::TypedStorage<4, 12, ::BlockPos> mOrigin;
-        ::ll::TypedStorage<4, 12, ::BlockPos> mReach;
-        ::ll::TypedStorage<4, 4, int>         mMaxDepth;
-        ::ll::TypedStorage<4, 12, ::BlockPos> mCurrentPos;
-        ::ll::TypedStorage<4, 4, int>         mCurrentDepth;
-        ::ll::TypedStorage<4, 4, int>         mMaxX;
-        ::ll::TypedStorage<4, 4, int>         mMaxY;
-        ::ll::TypedStorage<1, 1, bool>        mZMirror;
-        ::ll::TypedStorage<1, 1, bool>        mDone;
+        ::BlockPos mOrigin;
+        ::BlockPos mReach;
+        int        mMaxDepth;
+        ::BlockPos mCurrentPos;
+        int        mCurrentDepth;
+        int        mMaxX;
+        int        mMaxY;
+        bool       mZMirror;
+        bool       mDone;
         // NOLINTEND
 
     public:
         // member functions
         // NOLINTBEGIN
+#if defined(LL_PLAT_A)
+        MCNAPI FromCenter(::BlockPos const& pos, ::BlockPos const& reach);
+
+        MCNAPI ::BlockPosIterator::FromCenter begin() const;
+
+        MCNAPI ::BlockPosIterator::FromCenter end() const;
+
+        MCNAPI bool operator!=(::BlockPosIterator::FromCenter const& other) const;
+
+        MCNAPI ::BlockPos const& operator*();
+#endif
+
         MCNAPI ::BlockPosIterator::FromCenter& operator++();
+        // NOLINTEND
+
+    public:
+        // special member functions without symbols
+        // NOLINTBEGIN
+#if !defined(LL_PLAT_A)
+        FromCenter(::BlockPos const& pos, ::BlockPos const& reach);
+#endif
+        // NOLINTEND
+
+    public:
+        // prevent constructor by default
+        // NOLINTBEGIN
+        FromCenter();
+        // NOLINTEND
+
+    public:
+        // constructor thunks
+        // NOLINTBEGIN
+#if defined(LL_PLAT_A)
+        MCNAPI void* $constructor(::BlockPos const& pos, ::BlockPos const& reach);
+#endif
         // NOLINTEND
     };
 
@@ -40,22 +74,96 @@ public:
     public:
         // member variables
         // NOLINTBEGIN
-        ::ll::TypedStorage<4, 56, ::BlockPosIterator::FromCenter> mFromCenter;
+        ::BlockPosIterator::FromCenter mFromCenter;
         // NOLINTEND
 
     public:
         // member functions
         // NOLINTBEGIN
+#if defined(LL_PLAT_A)
+        MCNAPI ManhattanDistance(::BlockPos const& pos, int distance);
+
+        MCNAPI ::BlockPosIterator::ManhattanDistance begin() const;
+
+        MCNAPI ::BlockPosIterator::ManhattanDistance end() const;
+
+        MCNAPI bool operator!=(::BlockPosIterator::ManhattanDistance const& other) const;
+
+        MCNAPI ::BlockPos const& operator*();
+#endif
+
         MCNAPI ::BlockPosIterator::ManhattanDistance& operator++();
+        // NOLINTEND
+
+    public:
+        // special member functions without symbols
+        // NOLINTBEGIN
+#if !defined(LL_PLAT_A)
+        ManhattanDistance(::BlockPos const& pos, int distance);
+#endif
+        // NOLINTEND
+
+    public:
+        // prevent constructor by default
+        // NOLINTBEGIN
+        ManhattanDistance();
+        // NOLINTEND
+
+    public:
+        // constructor thunks
+        // NOLINTBEGIN
+#if defined(LL_PLAT_A)
+        MCNAPI void* $constructor(::BlockPos const& pos, int distance);
+#endif
         // NOLINTEND
     };
 
 public:
     // member variables
     // NOLINTBEGIN
-    ::ll::TypedStorage<4, 12, ::BlockPos const> mMinCorner;
-    ::ll::TypedStorage<4, 12, ::BlockPos const> mMaxCorner;
-    ::ll::TypedStorage<4, 12, ::BlockPos>       mCurrentPos;
-    ::ll::TypedStorage<1, 1, bool>              mDone;
+    ::BlockPos const mMinCorner;
+    ::BlockPos const mMaxCorner;
+    ::BlockPos       mCurrentPos;
+    bool             mDone;
+    // NOLINTEND
+
+public:
+    // member functions
+    // NOLINTBEGIN
+#if defined(LL_PLAT_A)
+    MCNAPI BlockPosIterator(::BlockPos const& a, ::BlockPos const& b);
+
+    MCNAPI ::BlockPosIterator begin() const;
+
+    MCNAPI ::BlockPosIterator end() const;
+
+    MCNAPI bool operator!=(::BlockPosIterator const& other) const;
+
+    MCNAPI ::BlockPos const& operator*();
+
+    MCNAPI ::BlockPosIterator& operator++();
+#endif
+    // NOLINTEND
+
+public:
+    // special member functions without symbols
+    // NOLINTBEGIN
+#if !defined(LL_PLAT_A)
+    BlockPosIterator(::BlockPos const& a, ::BlockPos const& b);
+#endif
+    // NOLINTEND
+
+public:
+    // prevent constructor by default
+    // NOLINTBEGIN
+    BlockPosIterator();
+    // NOLINTEND
+
+public:
+    // constructor thunks
+    // NOLINTBEGIN
+#if defined(LL_PLAT_A)
+    MCNAPI void* $constructor(::BlockPos const& a, ::BlockPos const& b);
+#endif
     // NOLINTEND
 };

@@ -9,6 +9,6 @@ struct PreviousBreathTickComponent {
 public:
     // member variables
     // NOLINTBEGIN
-    ::ll::TypedStorage<8, 8, ::Tick> mLastBreathTick;
+    ::Tick mLastBreathTick;
     // NOLINTEND
 };

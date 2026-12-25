@@ -6,11 +6,39 @@ class PieceWeight {
 public:
     // member variables
     // NOLINTBEGIN
-    ::ll::TypedStorage<8, 32, ::std::string> pieceClass;
-    ::ll::TypedStorage<4, 4, int>            weight;
-    ::ll::TypedStorage<4, 4, int>            placeCount;
-    ::ll::TypedStorage<4, 4, int>            maxPlaceCount;
-    ::ll::TypedStorage<4, 4, int>            minDepth;
-    ::ll::TypedStorage<1, 1, bool>           allowInRow;
+    ::std::string pieceClass;
+    int           weight;
+    int           placeCount;
+    int           maxPlaceCount;
+    int           minDepth;
+    bool          allowInRow;
+    // NOLINTEND
+
+public:
+    // member functions
+    // NOLINTBEGIN
+#if !defined(LL_PLAT_A)
+    MCNAPI ~PieceWeight();
+#endif
+    // NOLINTEND
+
+public:
+    // special member functions without symbols
+    // NOLINTBEGIN
+    PieceWeight(::std::string const&, int, int, int, bool);
+    // NOLINTEND
+
+public:
+    // prevent constructor by default
+    // NOLINTBEGIN
+    PieceWeight();
+    // NOLINTEND
+
+public:
+    // destructor thunk
+    // NOLINTBEGIN
+#if !defined(LL_PLAT_A)
+    MCNAPI void $destructor();
+#endif
     // NOLINTEND
 };

@@ -14,13 +14,15 @@ namespace ScriptModuleMinecraft {
 
 struct ScriptRawMessageError : public ::Scripting::BaseError {
 public:
-    // prevent constructor by default
-    ScriptRawMessageError();
-
-public:
     // member functions
     // NOLINTBEGIN
     MCNAPI explicit ScriptRawMessageError(::std::string const& message);
+    // NOLINTEND
+
+public:
+    // prevent constructor by default
+    // NOLINTBEGIN
+    ScriptRawMessageError();
     // NOLINTEND
 
 public:
@@ -32,7 +34,7 @@ public:
 public:
     // constructor thunks
     // NOLINTBEGIN
-    MCNAPI void* $ctor(::std::string const& message);
+    MCNAPI void* $constructor(::std::string const& message);
     // NOLINTEND
 };
 

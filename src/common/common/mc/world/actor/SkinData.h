@@ -12,29 +12,49 @@ struct SkinData {
 public:
     // member variables
     // NOLINTBEGIN
-    ::ll::TypedStorage<4, 8, ::std::optional<int>> mVariant;
-    ::ll::TypedStorage<4, 8, ::std::optional<int>> mMarkVariant;
+    ::std::optional<int> mVariant;
+    ::std::optional<int> mMarkVariant;
     // NOLINTEND
-
-public:
-    // prevent constructor by default
-    SkinData();
 
 public:
     // member functions
     // NOLINTBEGIN
+#if defined(LL_PLAT_A)
+    MCNAPI explicit SkinData(::Actor const& actor);
+#endif
+
     MCNAPI explicit SkinData(::Json::Value const& skinDataJson);
 
     MCNAPI void applyToActor(::Actor& actor) const;
 
-#ifdef LL_PLAT_C
+#if !defined(LL_PLAT_S)
     MCNAPI ::Json::Value serialize() const;
 #endif
+
+#if defined(LL_PLAT_A)
+    MCNAPI bool softMatch(::SkinData const& skinRef, bool& perfectMatch) const;
+#endif
+    // NOLINTEND
+
+public:
+    // special member functions without symbols
+    // NOLINTBEGIN
+    SkinData() = default;
+
+#if !defined(LL_PLAT_A)
+    explicit SkinData(::Actor const& actor);
+#endif
+
+    SkinData(int, int);
     // NOLINTEND
 
 public:
     // constructor thunks
     // NOLINTBEGIN
-    MCNAPI void* $ctor(::Json::Value const& skinDataJson);
+#if defined(LL_PLAT_A)
+    MCNAPI void* $constructor(::Actor const& actor);
+#endif
+
+    MCNAPI void* $constructor(::Json::Value const& skinDataJson);
     // NOLINTEND
 };

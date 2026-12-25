@@ -17,14 +17,31 @@ class ScriptRandomChanceWithLootingCondition : public ::ScriptModuleMinecraft::S
 public:
     // member variables
     // NOLINTBEGIN
-    ::ll::TypedStorage<8, 8, ::LootItemRandomChanceWithLootingCondition const&> mCondition;
+    ::LootItemRandomChanceWithLootingCondition const& mCondition;
+    // NOLINTEND
+
+public:
+    // member functions
+    // NOLINTBEGIN
+#if defined(LL_PLAT_A)
+    MCNAPI float getChance() const;
+
+    MCNAPI float getLootingMultiplier() const;
+#endif
+    // NOLINTEND
+
+public:
+    // special member functions without symbols
+    // NOLINTBEGIN
+    explicit ScriptRandomChanceWithLootingCondition(::LootItemRandomChanceWithLootingCondition&);
     // NOLINTEND
 
 public:
     // prevent constructor by default
+    // NOLINTBEGIN
     ScriptRandomChanceWithLootingCondition& operator=(ScriptRandomChanceWithLootingCondition const&);
-    ScriptRandomChanceWithLootingCondition(ScriptRandomChanceWithLootingCondition const&);
     ScriptRandomChanceWithLootingCondition();
+    // NOLINTEND
 
 public:
     // static functions

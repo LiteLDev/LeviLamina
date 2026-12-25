@@ -17,9 +17,10 @@ namespace ui { class ScreenTechStackSelector; }
 // clang-format on
 
 namespace SceneStackNavigation {
+
 // functions
 // NOLINTBEGIN
-MCAPI void openPauseMenu(::IMinecraftGame& minecraftGame);
+LL_PLATVAL_SC(MCNAPI, MCAPI) void openPauseMenu(::IMinecraftGame& minecraftGame);
 
 MCNAPI void toMainMenu(::IMinecraftGame& minecraftGame, ::ui::StackOperation stackOperation);
 

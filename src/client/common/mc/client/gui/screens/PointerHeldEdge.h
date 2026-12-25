@@ -18,9 +18,20 @@ public:
 public:
     // member variables
     // NOLINTBEGIN
-    ::ll::TypedStorage<8, 64, ::std::function<bool(::PointerHeldScreenEventData const&, ::std::string const&, int)>>
-                                       mRequirement;
-    ::ll::TypedStorage<4, 4, ::NodeId> mTargetNode;
-    ::ll::TypedStorage<4, 4, int>      mPriority;
+    ::std::function<bool(::PointerHeldScreenEventData const&, ::std::string const&, int)> mRequirement;
+    ::NodeId                                                                              mTargetNode;
+    int                                                                                   mPriority;
+    // NOLINTEND
+
+public:
+    // special member functions without symbols
+    // NOLINTBEGIN
+    PointerHeldEdge() = default;
+
+    PointerHeldEdge(
+        ::NodeId,
+        ::std::function<bool(::PointerHeldScreenEventData const&, ::std::string const&, int)>,
+        int
+    );
     // NOLINTEND
 };

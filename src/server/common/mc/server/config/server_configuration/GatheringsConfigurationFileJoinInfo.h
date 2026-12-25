@@ -8,21 +8,15 @@ struct GatheringsConfigurationFileJoinInfo {
 public:
     // member variables
     // NOLINTBEGIN
-    ::ll::UntypedStorage<8, 16> mUnk733799;
-    ::ll::UntypedStorage<8, 32> mUnk770d95;
-    ::ll::UntypedStorage<8, 16> mUnke82ee6;
-    ::ll::UntypedStorage<8, 32> mUnk7b15a2;
-    ::ll::UntypedStorage<8, 32> mUnkf6474e;
-    ::ll::UntypedStorage<8, 16> mUnk4cfdae;
-    ::ll::UntypedStorage<8, 32> mUnk1bf893;
-    ::ll::UntypedStorage<8, 32> mUnk7cb57d;
+    ::ll::UntypedStorage<8, 16> mUnkbfdd28;
+    ::ll::UntypedStorage<8, 32> mUnk490742;
+    ::ll::UntypedStorage<8, 16> mUnk5b2e9a;
+    ::ll::UntypedStorage<8, 32> mUnk872190;
+    ::ll::UntypedStorage<8, 32> mUnk96b076;
+    ::ll::UntypedStorage<8, 16> mUnkd1c93c;
+    ::ll::UntypedStorage<8, 32> mUnkc37ea5;
+    ::ll::UntypedStorage<8, 32> mUnkdb6ffe;
     // NOLINTEND
-
-public:
-    // prevent constructor by default
-    GatheringsConfigurationFileJoinInfo& operator=(GatheringsConfigurationFileJoinInfo const&);
-    GatheringsConfigurationFileJoinInfo(GatheringsConfigurationFileJoinInfo const&);
-    GatheringsConfigurationFileJoinInfo();
 
 public:
     // member functions
@@ -31,9 +25,17 @@ public:
     // NOLINTEND
 
 public:
+    // prevent constructor by default
+    // NOLINTBEGIN
+    GatheringsConfigurationFileJoinInfo& operator=(GatheringsConfigurationFileJoinInfo const&);
+    GatheringsConfigurationFileJoinInfo();
+    GatheringsConfigurationFileJoinInfo(GatheringsConfigurationFileJoinInfo const&);
+    // NOLINTEND
+
+public:
     // destructor thunk
     // NOLINTBEGIN
-    MCNAPI void $dtor();
+    MCNAPI void $destructor();
     // NOLINTEND
 };
 

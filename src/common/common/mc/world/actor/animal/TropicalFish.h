@@ -4,6 +4,7 @@
 
 // auto generated inclusion list
 #include "mc/world/actor/ActorInitializationMethod.h"
+#include "mc/world/actor/Mob.h"
 #include "mc/world/actor/animal/WaterAnimal.h"
 
 // auto generated forward declare list
@@ -17,10 +18,6 @@ struct VariantParameterList;
 
 class TropicalFish : public ::WaterAnimal {
 public:
-    // prevent constructor by default
-    TropicalFish();
-
-public:
     // virtual functions
     // NOLINTBEGIN
     virtual bool startRiding(::Actor& vehicle, bool forceRiding) /*override*/;
@@ -31,6 +28,8 @@ public:
     initializeComponents(::ActorInitializationMethod method, ::VariantParameterList const& params) /*override*/;
 
     virtual void onSynchedDataUpdate(int dataId) /*override*/;
+
+    virtual ~TropicalFish() /*override*/ = default;
     // NOLINTEND
 
 public:
@@ -44,9 +43,15 @@ public:
     // NOLINTEND
 
 public:
+    // prevent constructor by default
+    // NOLINTBEGIN
+    TropicalFish();
+    // NOLINTEND
+
+public:
     // constructor thunks
     // NOLINTBEGIN
-    MCNAPI void* $ctor(
+    MCNAPI void* $constructor(
         ::ActorDefinitionGroup*            definitions,
         ::ActorDefinitionIdentifier const& definitionName,
         ::EntityContext&                   entityContext
@@ -63,8 +68,6 @@ public:
     MCNAPI void $initializeComponents(::ActorInitializationMethod method, ::VariantParameterList const& params);
 
     MCNAPI void $onSynchedDataUpdate(int dataId);
-
-
     // NOLINTEND
 
 public:

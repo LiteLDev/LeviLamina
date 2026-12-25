@@ -20,14 +20,8 @@ class SendInvitesScreen : public ::OreUI::IEntryPoint {
 public:
     // member variables
     // NOLINTBEGIN
-    ::ll::TypedStorage<8, 8, ::ui::ScreenTechStackSelector const&> mScreenTechStackSelector;
+    ::ui::ScreenTechStackSelector const& mScreenTechStackSelector;
     // NOLINTEND
-
-public:
-    // prevent constructor by default
-    SendInvitesScreen& operator=(SendInvitesScreen const&);
-    SendInvitesScreen(SendInvitesScreen const&);
-    SendInvitesScreen();
 
 public:
     // virtual functions
@@ -39,14 +33,52 @@ public:
     ) const /*override*/;
 
     virtual bool shouldAddToConfiguration() const /*override*/;
+
+    virtual ~SendInvitesScreen() /*override*/ = default;
+    // NOLINTEND
+
+public:
+    // member functions
+    // NOLINTBEGIN
+#if defined(LL_PLAT_A)
+    MCNAPI explicit SendInvitesScreen(::ui::ScreenTechStackSelector const& screenTechStackSelector);
+#endif
+    // NOLINTEND
+
+public:
+    // special member functions without symbols
+    // NOLINTBEGIN
+#if defined(LL_PLAT_C)
+    explicit SendInvitesScreen(::ui::ScreenTechStackSelector const& screenTechStackSelector);
+#endif
+    // NOLINTEND
+
+public:
+    // prevent constructor by default
+    // NOLINTBEGIN
+    SendInvitesScreen& operator=(SendInvitesScreen const&);
+    SendInvitesScreen();
+    SendInvitesScreen(SendInvitesScreen const&);
     // NOLINTEND
 
 public:
     // static variables
     // NOLINTBEGIN
+#if defined(LL_PLAT_A)
+    MCNAPI static ::std::add_lvalue_reference_t<char const[14]> BASE_ID();
+#endif
+
     MCNAPI static ::std::add_lvalue_reference_t<char const[22]> LEGACY_ROUTE();
 
-    MCNAPI static ::std::add_lvalue_reference_t<char const[]> ROUTE();
+    MCNAPI static ::std::add_lvalue_reference_t<char const[14]> ROUTE();
+    // NOLINTEND
+
+public:
+    // constructor thunks
+    // NOLINTBEGIN
+#if defined(LL_PLAT_A)
+    MCNAPI void* $constructor(::ui::ScreenTechStackSelector const& screenTechStackSelector);
+#endif
     // NOLINTEND
 
 public:

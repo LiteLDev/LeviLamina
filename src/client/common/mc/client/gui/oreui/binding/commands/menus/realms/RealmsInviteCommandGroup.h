@@ -18,13 +18,15 @@ class RealmsInviteCommandGroup : public ::OreUI::CommandGroupBase<::OreUI::Realm
 public:
     // member variables
     // NOLINTBEGIN
-    ::ll::TypedStorage<8, 16, ::std::shared_ptr<::Realms::RealmsPlayerList>>                      mPlayerListManager;
-    ::ll::TypedStorage<8, 168, ::OreUI::Detail::CallableImpl<void, ::std::vector<::std::string>>> mFetchInvitedPlayers;
+    ::std::shared_ptr<::Realms::RealmsPlayerList>                     mPlayerListManager;
+    ::OreUI::Detail::CallableImpl<void, ::std::vector<::std::string>> mFetchInvitedPlayers;
     // NOLINTEND
 
 public:
-    // prevent constructor by default
-    RealmsInviteCommandGroup();
+    // virtual functions
+    // NOLINTBEGIN
+    virtual ~RealmsInviteCommandGroup() /*override*/ = default;
+    // NOLINTEND
 
 public:
     // member functions
@@ -33,15 +35,37 @@ public:
     // NOLINTEND
 
 public:
+    // prevent constructor by default
+    // NOLINTBEGIN
+    RealmsInviteCommandGroup();
+    // NOLINTEND
+
+public:
     // static variables
     // NOLINTBEGIN
-    MCNAPI static ::std::add_lvalue_reference_t<char const[]> NAME();
+    MCNAPI static ::std::add_lvalue_reference_t<char const[32]> NAME();
     // NOLINTEND
 
 public:
     // constructor thunks
     // NOLINTBEGIN
-    MCNAPI void* $ctor(::OreUI::GameDependencies const& game);
+    MCNAPI void* $constructor(::OreUI::GameDependencies const& game);
+    // NOLINTEND
+
+public:
+    // destructor thunk
+    // NOLINTBEGIN
+#if defined(LL_PLAT_A)
+    MCNAPI void $destructor();
+#endif
+    // NOLINTEND
+
+public:
+    // vftables
+    // NOLINTBEGIN
+#if defined(LL_PLAT_A)
+    MCNAPI static void** $vftable();
+#endif
     // NOLINTEND
 };
 

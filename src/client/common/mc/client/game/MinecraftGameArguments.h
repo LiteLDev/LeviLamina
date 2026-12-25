@@ -12,30 +12,74 @@ class AppPlatform;
 class IMinecraftEventing;
 class IReconnectController;
 class ServicesManager;
-struct GameReconnector;
 namespace Memory { class MemoryPageInfoSampler; }
 namespace Social { class MultiplayerServiceManager; }
 namespace Social { class UserManager; }
 namespace World { class WorldSystem; }
 namespace World { struct WorldSystemModuleGameDependencies; }
+struct GameReconnector;
 // clang-format on
 
 struct MinecraftGameArguments {
 public:
+    // MinecraftGameArguments inner types define
+    using CreateMemoryPageInfoSampler =
+        ::brstd::move_only_function<::std::unique_ptr<::Memory::MemoryPageInfoSampler>()>;
+
+    using CreateReconnectController =
+        ::brstd::move_only_function<::std::shared_ptr<::IReconnectController>(::GameReconnector&&)>;
+
+    using CreateUserManager = ::gsl::not_null<::std::function<::std::unique_ptr<::Social::UserManager>(
+        ::Bedrock::NotNullNonOwnerPtr<::AppPlatform>,
+        ::std::function<::Bedrock::NonOwnerPointer<::Social::MultiplayerServiceManager>()>,
+        ::std::function<::Bedrock::NonOwnerPointer<::ServicesManager>()>
+    )>>;
+
+#if defined(LL_PLAT_C)
+    using CreateWorldSystem = ::brstd::move_only_function<
+        ::std::unique_ptr<::World::WorldSystem>(::World::WorldSystemModuleGameDependencies&&) const>;
+#endif
+#if defined(LL_PLAT_A)
+    using CreateWorldSystem = ::brstd::move_only_function<
+        ::std::unique_ptr<::World::WorldSystem>(::World::WorldSystemModuleGameDependencies&&) const>;
+#endif
+
+#if defined(LL_PLAT_C)
+    using EventSender = ::brstd::move_only_function<void(::IMinecraftEventing&) const>;
+#endif
+#if defined(LL_PLAT_A)
+    using EventSender = ::brstd::move_only_function<void(::IMinecraftEventing&) const>;
+#endif
+
+public:
     // member variables
     // NOLINTBEGIN
-    ::ll::UntypedStorage<8, 24> mUnk9fb877;
-    ::ll::UntypedStorage<8, 8>  mUnkbedbcc;
-    ::ll::UntypedStorage<8, 64> mUnk970eb0;
-    ::ll::UntypedStorage<8, 64> mUnk93dce2;
-    ::ll::UntypedStorage<8, 64> mUnk569bc7;
-    ::ll::UntypedStorage<8, 64> mUnke11c65;
-    ::ll::UntypedStorage<8, 64> mUnkd0996a;
+    ::ll::UntypedStorage<8, 24>                                       mUnk7e4614;
+    ::ll::UntypedStorage<8, 8>                                        mUnkc0e635;
+    ::ll::UntypedStorage<LL_PLATVAL_SC(16, 8), 64>                    LL_PLATVAL_SC(mUnk2a730a, mUnk591285);
+    ::ll::UntypedStorage<LL_PLATVAL_SC(16, 8), 64>                    LL_PLATVAL_SC(mUnkdc74c8, mUnk3b1ac8);
+    ::ll::UntypedStorage<LL_PLATVAL_SC(16, 8), 64>                    mUnkd1ec8b;
+    ::ll::UntypedStorage<LL_PLATVAL_SC(16, 8), 64>                    mUnk1fdcf5;
+    ::ll::UntypedStorage<LL_PLATVAL_SC(16, 8), LL_PLATVAL_SC(48, 64)> mUnk14ffeb;
+    // NOLINTEND
+
+public:
+    // member functions
+    // NOLINTBEGIN
+    MCNAPI ~MinecraftGameArguments();
     // NOLINTEND
 
 public:
     // prevent constructor by default
+    // NOLINTBEGIN
     MinecraftGameArguments& operator=(MinecraftGameArguments const&);
-    MinecraftGameArguments(MinecraftGameArguments const&);
     MinecraftGameArguments();
+    MinecraftGameArguments(MinecraftGameArguments const&);
+    // NOLINTEND
+
+public:
+    // destructor thunk
+    // NOLINTBEGIN
+    MCNAPI void $destructor();
+    // NOLINTEND
 };

@@ -3,7 +3,7 @@
 #include "mc/_HeaderOutputPredefine.h"
 
 enum class FileReadResult : int {
-    Success          = 0,
-    FailedToOpenFile = 1,
-    Malformed        = 2,
+    SUCCESS             = 0,
+    FAILED_TO_OPEN_FILE = 1,
+    MALFORMED           = 2,
 };

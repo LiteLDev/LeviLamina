@@ -11,7 +11,6 @@
 // clang-format off
 class DensityAllocator;
 class DensityCalculators;
-class DensityVolume;
 // clang-format on
 
 class LinearUpscaleDensityCalculator : public ::IDensityCalculator {
@@ -27,9 +26,9 @@ public:
     public:
         // member variables
         // NOLINTBEGIN
-        ::ll::TypedStorage<4, 4, int>    mPos;
-        ::ll::TypedStorage<4, 4, int>    mStep;
-        ::ll::TypedStorage<2, 2, ushort> mCount;
+        int    mPos;
+        int    mStep;
+        ushort mCount;
         // NOLINTEND
     };
 
@@ -37,17 +36,17 @@ public:
     public:
         // member variables
         // NOLINTBEGIN
-        ::ll::TypedStorage<4, 12, ::Pos const>                      mMin;
-        ::ll::TypedStorage<4, 12, ::Pos const>                      mStep;
-        ::ll::TypedStorage<2, 6, ::DensityVolume::Dimensions const> mDimensions;
+        ::Pos const                       mMin;
+        ::Pos const                       mStep;
+        ::DensityVolume::Dimensions const mDimensions;
         // NOLINTEND
     };
 
 public:
     // member variables
     // NOLINTBEGIN
-    ::ll::TypedStorage<2, 2, ushort>                      mInput;
-    ::ll::TypedStorage<2, 6, ::DensityVolume::Dimensions> mSampleResolution;
+    ushort                      mInput;
+    ::DensityVolume::Dimensions mSampleResolution;
     // NOLINTEND
 
 public:
@@ -56,5 +55,17 @@ public:
     virtual ~LinearUpscaleDensityCalculator() /*override*/ = default;
 
     virtual void fill(::DensityVolume&, ::DensityAllocator&, ::DensityCalculators const&) const /*override*/;
+    // NOLINTEND
+
+public:
+    // special member functions without symbols
+    // NOLINTBEGIN
+    LinearUpscaleDensityCalculator(ushort, ::DensityVolume::Dimensions);
+    // NOLINTEND
+
+public:
+    // prevent constructor by default
+    // NOLINTBEGIN
+    LinearUpscaleDensityCalculator();
     // NOLINTEND
 };

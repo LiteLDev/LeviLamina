@@ -28,17 +28,13 @@ class Messenger : public ::CodeBuilder::IMessenger {
 public:
     // member variables
     // NOLINTBEGIN
-    ::ll::TypedStorage<8, 24, ::Bedrock::NonOwnerPointer<::CodeBuilder::IClient>> mCodeBuilderClient;
+    ::Bedrock::NonOwnerPointer<::CodeBuilder::IClient> mCodeBuilderClient;
     // NOLINTEND
-
-public:
-    // prevent constructor by default
-    Messenger();
 
 public:
     // virtual functions
     // NOLINTBEGIN
-    virtual ~Messenger() /*override*/ = default;
+    virtual ~Messenger() /*override*/;
 
     virtual void
     onAgentAction(::AgentActionType actionType, ::std::string const& requestId, ::Json::Value const& result) const
@@ -60,7 +56,13 @@ public:
 
     virtual void codeBuilderRuntimeAction(::std::string const& action) const /*override*/;
 
+#if !defined(LL_PLAT_A)
+    virtual void codeBuilderScoreChanged(::std::string const& objective, int score) const /*override*/;
+#endif
+
+#if defined(LL_PLAT_A)
     virtual void codeBuilderScoreChanged(::std::string const& objective, int const score) const /*override*/;
+#endif
 
     virtual void chunkChanged(::LevelChunk& chunk) const /*override*/;
 
@@ -156,7 +158,13 @@ public:
         int             newBiome
     ) const /*override*/;
 
+#if !defined(LL_PLAT_A)
+    virtual void targetBlockHit(::Player const* player, int redstoneLevel) const /*override*/;
+#endif
+
+#if defined(LL_PLAT_A)
     virtual void targetBlockHit(::Player const* player, int const redstoneLevel) const /*override*/;
+#endif
 
     virtual void tradeCompleted(
         ::Player const*         player,
@@ -171,13 +179,39 @@ public:
 public:
     // member functions
     // NOLINTBEGIN
+#if !defined(LL_PLAT_A)
     MCNAPI explicit Messenger(::Bedrock::NonOwnerPointer<::CodeBuilder::IClient> codeBuilderClient);
+#endif
+    // NOLINTEND
+
+public:
+    // special member functions without symbols
+    // NOLINTBEGIN
+#if defined(LL_PLAT_A)
+    explicit Messenger(::Bedrock::NonOwnerPointer<::CodeBuilder::IClient> codeBuilderClient);
+#endif
+    // NOLINTEND
+
+public:
+    // prevent constructor by default
+    // NOLINTBEGIN
+    Messenger();
     // NOLINTEND
 
 public:
     // constructor thunks
     // NOLINTBEGIN
-    MCNAPI void* $ctor(::Bedrock::NonOwnerPointer<::CodeBuilder::IClient> codeBuilderClient);
+#if !defined(LL_PLAT_A)
+    MCNAPI void* $constructor(::Bedrock::NonOwnerPointer<::CodeBuilder::IClient> codeBuilderClient);
+#endif
+    // NOLINTEND
+
+public:
+    // destructor thunk
+    // NOLINTBEGIN
+#if defined(LL_PLAT_A)
+    MCNAPI void $destructor();
+#endif
     // NOLINTEND
 
 public:
@@ -199,7 +233,13 @@ public:
 
     MCNAPI void $codeBuilderRuntimeAction(::std::string const& action) const;
 
+#if !defined(LL_PLAT_A)
+    MCNAPI void $codeBuilderScoreChanged(::std::string const& objective, int score) const;
+#endif
+
+#if defined(LL_PLAT_A)
     MCNAPI void $codeBuilderScoreChanged(::std::string const& objective, int const score) const;
+#endif
 
     MCNAPI void $chunkChanged(::LevelChunk& chunk) const;
 
@@ -290,7 +330,13 @@ public:
         int             newBiome
     ) const;
 
+#if !defined(LL_PLAT_A)
+    MCNAPI void $targetBlockHit(::Player const* player, int redstoneLevel) const;
+#endif
+
+#if defined(LL_PLAT_A)
     MCNAPI void $targetBlockHit(::Player const* player, int const redstoneLevel) const;
+#endif
 
     MCNAPI void $tradeCompleted(
         ::Player const*         player,
@@ -300,8 +346,16 @@ public:
         ::ItemInstance const&   tradedFor,
         int                     traderEmeraldCount
     ) const;
+    // NOLINTEND
 
+public:
+    // vftables
+    // NOLINTBEGIN
+#if defined(LL_PLAT_A)
+    MCNAPI static void** $vftable();
 
+    MCNAPI static void** $vftableForCommandOutputObserver();
+#endif
     // NOLINTEND
 };
 

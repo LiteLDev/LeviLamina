@@ -16,24 +16,45 @@ struct PackCollection {
 public:
     // member variables
     // NOLINTBEGIN
-    ::ll::TypedStorage<8, 8, ::ContentType>                        mContentType;
-    ::ll::TypedStorage<8, 24, ::std::vector<::World::PackDetails>> mActive;
-    ::ll::TypedStorage<8, 24, ::std::vector<::World::PackDetails>> mGlobal;
-    ::ll::TypedStorage<8, 24, ::std::vector<::World::PackDetails>> mAvailable;
-    ::ll::TypedStorage<8, 24, ::std::vector<::World::PackDetails>> mRealms;
-    ::ll::TypedStorage<8, 24, ::std::vector<::World::PackDetails>> mUnowned;
+    ::ContentType                       mContentType;
+    ::std::vector<::World::PackDetails> mActive;
+    ::std::vector<::World::PackDetails> mGlobal;
+    ::std::vector<::World::PackDetails> mAvailable;
+    ::std::vector<::World::PackDetails> mRealms;
+    ::std::vector<::World::PackDetails> mUnowned;
     // NOLINTEND
 
 public:
     // member functions
     // NOLINTBEGIN
     MCNAPI ~PackCollection();
+
+    MCNAPI ::World::PackCollection& operator=(::World::PackCollection&&);
+
+#if defined(LL_PLAT_A)
+    MCNAPI ::World::PackCollection& operator=(::World::PackCollection const&);
+#endif
+    // NOLINTEND
+
+public:
+    // prevent constructor by default
+    // NOLINTBEGIN
+#if defined(LL_PLAT_C)
+    PackCollection& operator=(PackCollection const&);
+    PackCollection();
+    PackCollection(PackCollection const&);
+#endif
+
+#if defined(LL_PLAT_A)
+    PackCollection();
+    PackCollection(PackCollection const&);
+#endif
     // NOLINTEND
 
 public:
     // destructor thunk
     // NOLINTBEGIN
-    MCNAPI void $dtor();
+    MCNAPI void $destructor();
     // NOLINTEND
 };
 

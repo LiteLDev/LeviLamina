@@ -5,7 +5,9 @@
 // auto generated inclusion list
 #include "mc/world/level/block/ActorBlockBase.h"
 #include "mc/world/level/block/BlockType.h"
+#include "mc/world/level/block/CopperBehavior.h"
 #include "mc/world/level/block/CopperBlock.h"
+#include "mc/world/level/block/CopperType.h"
 
 // auto generated forward declare list
 // clang-format off
@@ -14,16 +16,12 @@ class BlockActor;
 class BlockPos;
 class BlockSource;
 class ItemInstance;
-struct CopperBlockSet;
 namespace BlockEvents { class ActorInternalEvent; }
 namespace BlockEvents { class BlockPlayerInteractEvent; }
+struct CopperBlockSet;
 // clang-format on
 
 class CopperGolemStatueBlock : public ::CopperBlock<::ActorBlock> {
-public:
-    // prevent constructor by default
-    CopperGolemStatueBlock();
-
 public:
     // virtual functions
     // NOLINTBEGIN
@@ -35,6 +33,8 @@ public:
 
     virtual int getComparatorSignal(::BlockSource& region, ::BlockPos const& pos, ::Block const& block, uchar dir) const
         /*override*/;
+
+    virtual ~CopperGolemStatueBlock() /*override*/ = default;
     // NOLINTEND
 
 public:
@@ -48,9 +48,15 @@ public:
     // NOLINTEND
 
 public:
+    // prevent constructor by default
+    // NOLINTBEGIN
+    CopperGolemStatueBlock();
+    // NOLINTEND
+
+public:
     // static variables
     // NOLINTBEGIN
-#ifdef LL_PLAT_C
+#if !defined(LL_PLAT_S)
     MCNAPI static ::std::array<::std::string_view, 4> const& POSES();
 #endif
     // NOLINTEND
@@ -58,7 +64,7 @@ public:
 public:
     // constructor thunks
     // NOLINTBEGIN
-    MCNAPI void* $ctor(::std::string const& nameId, int id, ::CopperBlockSet const& copperSet);
+    MCNAPI void* $constructor(::std::string const& nameId, int id, ::CopperBlockSet const& copperSet);
     // NOLINTEND
 
 public:
@@ -72,8 +78,6 @@ public:
 
     MCNAPI int
     $getComparatorSignal(::BlockSource& region, ::BlockPos const& pos, ::Block const& block, uchar dir) const;
-
-
     // NOLINTEND
 
 public:

@@ -26,18 +26,12 @@ class EventCoordinatorManager {
 public:
     // member variables
     // NOLINTBEGIN
-    ::ll::TypedStorage<8, 16, ::gsl::not_null<::Bedrock::UniqueOwnerPointer<::ActorEventCoordinator>>>
-        mActorEventCoordinator;
-    ::ll::TypedStorage<8, 16, ::gsl::not_null<::Bedrock::UniqueOwnerPointer<::BlockEventCoordinator>>>
-        mBlockEventCoordinator;
-    ::ll::TypedStorage<8, 16, ::gsl::not_null<::Bedrock::UniqueOwnerPointer<::ItemEventCoordinator>>>
-        mItemEventCoordinator;
-    ::ll::TypedStorage<8, 16, ::gsl::not_null<::Bedrock::UniqueOwnerPointer<::NpcEventCoordinator>>>
-        mNpcEventCoordinator;
-    ::ll::TypedStorage<8, 16, ::gsl::not_null<::Bedrock::UniqueOwnerPointer<::ScriptingEventCoordinator>>>
-        mScriptingEventCoordinator;
-    ::ll::TypedStorage<8, 16, ::gsl::not_null<::Bedrock::UniqueOwnerPointer<::ScriptDeferredEventCoordinator>>>
-        mScriptDeferredEventCoordinator;
+    ::gsl::not_null<::Bedrock::UniqueOwnerPointer<::ActorEventCoordinator>>          mActorEventCoordinator;
+    ::gsl::not_null<::Bedrock::UniqueOwnerPointer<::BlockEventCoordinator>>          mBlockEventCoordinator;
+    ::gsl::not_null<::Bedrock::UniqueOwnerPointer<::ItemEventCoordinator>>           mItemEventCoordinator;
+    ::gsl::not_null<::Bedrock::UniqueOwnerPointer<::NpcEventCoordinator>>            mNpcEventCoordinator;
+    ::gsl::not_null<::Bedrock::UniqueOwnerPointer<::ScriptingEventCoordinator>>      mScriptingEventCoordinator;
+    ::gsl::not_null<::Bedrock::UniqueOwnerPointer<::ScriptDeferredEventCoordinator>> mScriptDeferredEventCoordinator;
     // NOLINTEND
 
 public:
@@ -62,12 +56,26 @@ public:
     // member functions
     // NOLINTBEGIN
     MCNAPI EventCoordinatorManager();
+
+#if defined(LL_PLAT_A)
+    MCNAPI ::Bedrock::NotNullNonOwnerPtr<::ActorEventCoordinator> getActorEventCoordinator();
+
+    MCNAPI ::Bedrock::NotNullNonOwnerPtr<::BlockEventCoordinator> getBlockEventCoordinator();
+
+    MCNAPI ::Bedrock::NotNullNonOwnerPtr<::ItemEventCoordinator> getItemEventCoordinator();
+
+    MCNAPI ::Bedrock::NotNullNonOwnerPtr<::NpcEventCoordinator> getNpcEventCoordinator();
+
+    MCNAPI ::Bedrock::NotNullNonOwnerPtr<::ScriptDeferredEventCoordinator> getScriptDeferredEventCoordinator();
+
+    MCNAPI ::Bedrock::NotNullNonOwnerPtr<::ScriptingEventCoordinator> getScriptingEventCoordinator();
+#endif
     // NOLINTEND
 
 public:
     // static functions
     // NOLINTBEGIN
-#ifdef LL_PLAT_S
+#if !defined(LL_PLAT_C)
     MCNAPI static ::Bedrock::UniqueOwnerPointer<::EventCoordinatorManager>
     createEventCoordinatorManager(bool isClientSide);
 #endif
@@ -76,13 +84,13 @@ public:
 public:
     // constructor thunks
     // NOLINTBEGIN
-    MCNAPI void* $ctor();
+    MCNAPI void* $constructor();
     // NOLINTEND
 
 public:
     // destructor thunk
     // NOLINTBEGIN
-    MCNAPI void $dtor();
+    MCNAPI void $destructor();
     // NOLINTEND
 
 public:
@@ -97,8 +105,6 @@ public:
     MCNAPI ::Bedrock::NonOwnerPointer<::ServerLevelEventCoordinator> $getServerLevelEventCoordinator();
 
     MCNAPI ::Bedrock::NonOwnerPointer<::ServerNetworkEventCoordinator> $getServerNetworkEventCoordinator();
-
-
     // NOLINTEND
 
 public:

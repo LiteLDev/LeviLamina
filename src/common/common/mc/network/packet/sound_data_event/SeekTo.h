@@ -8,7 +8,7 @@ struct SeekTo {
 public:
     // member variables
     // NOLINTBEGIN
-    ::ll::TypedStorage<4, 4, float> mSeconds;
+    float mSeconds;
     // NOLINTEND
 };
 

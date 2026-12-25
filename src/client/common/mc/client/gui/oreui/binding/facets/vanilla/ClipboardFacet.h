@@ -4,12 +4,14 @@
 
 // auto generated inclusion list
 #include "mc/client/gui/oreui/binding/FacetBase_DEPRECATED.h"
-#include "mc/client/util/ClipboardProxy.h"
+#include "mc/client/gui/oreui/interface/IFacet.h"
+#include "mc/deps/core/utility/EnableNonOwnerReferences.h"
 
 // auto generated forward declare list
 // clang-format off
 namespace ApplicationSignal { class ClipboardCopy; }
 namespace ApplicationSignal { class ClipboardPasteRequest; }
+template <typename T0, typename T1> class ClipboardProxy;
 // clang-format on
 
 namespace OreUI {
@@ -18,38 +20,67 @@ class ClipboardFacet : public ::OreUI::FacetBase_DEPRECATED<::OreUI::ClipboardFa
 public:
     // member variables
     // NOLINTBEGIN
-    ::ll::TypedStorage<
-        8,
-        8,
-        ::ClipboardProxy<::ApplicationSignal::ClipboardCopy, ::ApplicationSignal::ClipboardPasteRequest>&>
-                                   mClipboardManager;
-    ::ll::TypedStorage<1, 1, bool> mIsDirty;
+    ::ClipboardProxy<::ApplicationSignal::ClipboardCopy, ::ApplicationSignal::ClipboardPasteRequest>& mClipboardManager;
+    bool                                                                                              mIsDirty;
     // NOLINTEND
-
-public:
-    // prevent constructor by default
-    ClipboardFacet& operator=(ClipboardFacet const&);
-    ClipboardFacet(ClipboardFacet const&);
-    ClipboardFacet();
 
 public:
     // virtual functions
     // NOLINTBEGIN
     virtual bool update() /*override*/;
+
+    virtual ~ClipboardFacet() /*override*/ = default;
     // NOLINTEND
 
 public:
     // member functions
     // NOLINTBEGIN
+#if defined(LL_PLAT_A)
+    MCNAPI explicit ClipboardFacet(
+        ::ClipboardProxy<::ApplicationSignal::ClipboardCopy, ::ApplicationSignal::ClipboardPasteRequest>&
+            clipboardManager
+    );
+#endif
+
     MCNAPI void copyToClipboard(::std::string const& text);
 
     MCNAPI bool isClipboardCopySupported();
     // NOLINTEND
 
 public:
+    // special member functions without symbols
+    // NOLINTBEGIN
+#if defined(LL_PLAT_C)
+    explicit ClipboardFacet(
+        ::ClipboardProxy<::ApplicationSignal::ClipboardCopy, ::ApplicationSignal::ClipboardPasteRequest>&
+            clipboardManager
+    );
+#endif
+    // NOLINTEND
+
+public:
+    // prevent constructor by default
+    // NOLINTBEGIN
+    ClipboardFacet& operator=(ClipboardFacet const&);
+    ClipboardFacet();
+    ClipboardFacet(ClipboardFacet const&);
+    // NOLINTEND
+
+public:
     // static variables
     // NOLINTBEGIN
-    MCNAPI static ::std::add_lvalue_reference_t<char const[]> NAME();
+    MCNAPI static ::std::add_lvalue_reference_t<char const[18]> NAME();
+    // NOLINTEND
+
+public:
+    // constructor thunks
+    // NOLINTBEGIN
+#if defined(LL_PLAT_A)
+    MCNAPI void* $constructor(
+        ::ClipboardProxy<::ApplicationSignal::ClipboardCopy, ::ApplicationSignal::ClipboardPasteRequest>&
+            clipboardManager
+    );
+#endif
     // NOLINTEND
 
 public:

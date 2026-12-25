@@ -9,13 +9,14 @@ struct ReplayStateConfig;
 // clang-format on
 
 namespace ReplayStatePolicy {
+
 // functions
 // NOLINTBEGIN
-#ifdef LL_PLAT_C
+MCNAPI ::std::unique_ptr<::IReplayStatePolicy> createServerContext(::ReplayStateConfig const& config);
+
+#if !defined(LL_PLAT_S)
 MCNAPI ::std::unique_ptr<::IReplayStatePolicy> createClientContext(::ReplayStateConfig const& config);
 #endif
-
-MCNAPI ::std::unique_ptr<::IReplayStatePolicy> createServerContext(::ReplayStateConfig const& config);
 // NOLINTEND
 
 } // namespace ReplayStatePolicy

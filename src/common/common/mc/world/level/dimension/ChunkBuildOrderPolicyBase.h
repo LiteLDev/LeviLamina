@@ -34,4 +34,10 @@ public:
 
     virtual void updateInfluences() = 0;
     // NOLINTEND
+
+public:
+    // special member functions without symbols
+    // NOLINTBEGIN
+    ChunkBuildOrderPolicyBase() = default;
+    // NOLINTEND
 };

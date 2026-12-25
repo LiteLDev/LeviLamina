@@ -4,19 +4,26 @@
 
 // auto generated forward declare list
 // clang-format off
-struct BlockComponentGroupDescription;
-struct BlockGeometryDescription;
-struct BlockMaterialInstancesDescription;
+#if !defined(LL_PLAT_A)
 namespace SharedTypes::v1_26_20::BlockDefinition { struct GeometryComponent; }
+#endif
 namespace SharedTypes::v1_26_20::BlockDefinition { struct MaterialInstancesComponent; }
 namespace SharedTypes::v1_26_60::BlockDefinition { struct BlockComponents; }
+struct BlockComponentGroupDescription;
+#if !defined(LL_PLAT_A)
+struct BlockGeometryDescription;
+#endif
+struct BlockMaterialInstancesDescription;
 // clang-format on
 
 namespace BlockDefinitionDocumentTransformerUtils {
+
 // functions
 // NOLINTBEGIN
+#if !defined(LL_PLAT_A)
 MCNAPI ::BlockGeometryDescription
 internalTransformGeometry(::SharedTypes::v1_26_20::BlockDefinition::GeometryComponent const& geometry);
+#endif
 
 MCNAPI ::BlockMaterialInstancesDescription internalTransformMaterialInstances(
     ::SharedTypes::v1_26_20::BlockDefinition::MaterialInstancesComponent const& materialInstancesComponent
@@ -281,6 +288,17 @@ MCNAPI void transformVibrationProperties(
     ::SharedTypes::v1_26_60::BlockDefinition::BlockComponents const& blockComponents,
     ::BlockComponentGroupDescription&                                blockComponentGroupDescription
 );
+// NOLINTEND
+
+// static variables
+// NOLINTBEGIN
+#if !defined(LL_PLAT_A)
+MCNAPI ::std::unordered_map<
+    ::std::string_view,
+    ::std::function<
+        void(::SharedTypes::v1_26_60::BlockDefinition::BlockComponents const&, ::BlockComponentGroupDescription&)>>&
+transformers();
+#endif
 // NOLINTEND
 
 } // namespace BlockDefinitionDocumentTransformerUtils

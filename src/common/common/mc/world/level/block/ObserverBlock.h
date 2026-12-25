@@ -22,7 +22,7 @@ class ObserverBlock : public ::BlockType {
 public:
     // virtual functions
     // NOLINTBEGIN
-    virtual ~ObserverBlock() /*override*/ = default;
+    virtual ~ObserverBlock() /*override*/;
 
     virtual int getVariant(::Block const& block) const /*override*/;
 
@@ -58,16 +58,50 @@ public:
 public:
     // member functions
     // NOLINTBEGIN
+#if defined(LL_PLAT_A)
+    MCNAPI ObserverBlock(::std::string const& nameId, int id);
+#endif
+
     MCNAPI void _installCircuit(::BlockSource& region, ::BlockPos const& pos, bool calledFromLoad, bool turnOn) const;
 
     MCNAPI void _onStateChange(::BlockEvents::BlockStateChangeEvent const& eventData) const;
 
-    MCAPI void
-    _updateState(::BlockSource& region, ::BlockPos const& pos, ::PulseCapacitor& component, bool turnOn) const;
+    LL_PLATVAL_CA(MCAPI, MCNAPI)
+    void _updateState(::BlockSource& region, ::BlockPos const& pos, ::PulseCapacitor& component, bool turnOn) const;
 
     MCNAPI void onPlace(::BlockEvents::BlockPlaceEvent& eventData) const;
 
     MCNAPI void tick(::BlockEvents::BlockQueuedTickEvent& eventData) const;
+    // NOLINTEND
+
+public:
+    // special member functions without symbols
+    // NOLINTBEGIN
+#if !defined(LL_PLAT_A)
+    ObserverBlock(::std::string const& nameId, int id);
+#endif
+    // NOLINTEND
+
+public:
+    // prevent constructor by default
+    // NOLINTBEGIN
+    ObserverBlock();
+    // NOLINTEND
+
+public:
+    // constructor thunks
+    // NOLINTBEGIN
+#if defined(LL_PLAT_A)
+    MCNAPI void* $constructor(::std::string const& nameId, int id);
+#endif
+    // NOLINTEND
+
+public:
+    // destructor thunk
+    // NOLINTBEGIN
+#if defined(LL_PLAT_A)
+    MCNAPI void $destructor();
+#endif
     // NOLINTEND
 
 public:
@@ -99,8 +133,6 @@ public:
     MCNAPI uchar $getMappedFace(uchar face, ::Block const& block) const;
 
     MCNAPI ::Flip $getFaceFlip(uchar face, ::Block const& block) const;
-
-
     // NOLINTEND
 
 public:

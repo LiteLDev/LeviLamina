@@ -5,11 +5,11 @@
 // auto generated inclusion list
 #include "mc/client/gui/oreui/binding/QueryBase.h"
 #include "mc/client/gui/oreui/binding/properties/PropertyVector.h"
+#include "mc/client/gui/oreui/binding/queries/menus/settings/SettingsGroupId.h"
 
 // auto generated forward declare list
 // clang-format off
 namespace OreUI { class ClientDependencies; }
-namespace OreUI { class SettingsGroupId; }
 namespace Settings { class IRegistry; }
 // clang-format on
 
@@ -19,14 +19,15 @@ class SettingsQuery : public ::OreUI::QueryBase<::OreUI::SettingsQuery> {
 public:
     // member variables
     // NOLINTBEGIN
-    ::ll::TypedStorage<8, 120, ::OreUI::PropertyVector<::OreUI::SettingsGroupId, ::OreUI::SettingsGroupId>>
-                                                                        mSettingsGroups;
-    ::ll::TypedStorage<8, 16, ::std::shared_ptr<::Settings::IRegistry>> mSettingsRegistry;
+    ::OreUI::PropertyVector<::OreUI::SettingsGroupId, ::OreUI::SettingsGroupId> mSettingsGroups;
+    ::std::shared_ptr<::Settings::IRegistry>                                    mSettingsRegistry;
     // NOLINTEND
 
 public:
-    // prevent constructor by default
-    SettingsQuery();
+    // virtual functions
+    // NOLINTBEGIN
+    virtual ~SettingsQuery() /*override*/ = default;
+    // NOLINTEND
 
 public:
     // member functions
@@ -35,9 +36,33 @@ public:
     // NOLINTEND
 
 public:
+    // prevent constructor by default
+    // NOLINTBEGIN
+    SettingsQuery();
+    // NOLINTEND
+
+public:
     // constructor thunks
     // NOLINTBEGIN
-    MCNAPI void* $ctor(::OreUI::ClientDependencies const& client);
+    MCNAPI void* $constructor(::OreUI::ClientDependencies const& client);
+    // NOLINTEND
+
+public:
+    // destructor thunk
+    // NOLINTBEGIN
+#if defined(LL_PLAT_A)
+    MCNAPI void $destructor();
+#endif
+    // NOLINTEND
+
+public:
+    // vftables
+    // NOLINTBEGIN
+#if defined(LL_PLAT_A)
+    MCNAPI static void** $vftable();
+
+    MCNAPI static void** $vftableForPropertyObject();
+#endif
     // NOLINTEND
 };
 

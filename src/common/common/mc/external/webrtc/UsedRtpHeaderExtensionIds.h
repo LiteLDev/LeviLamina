@@ -16,22 +16,16 @@ class UsedRtpHeaderExtensionIds : public ::webrtc::UsedIds<::webrtc::RtpExtensio
 public:
     // UsedRtpHeaderExtensionIds inner types define
     enum class IdDomain : int {
-        KOneByteOnly    = 0,
-        KTwoByteAllowed = 1,
+        kOneByteOnly    = 0,
+        kTwoByteAllowed = 1,
     };
 
 public:
     // member variables
     // NOLINTBEGIN
-    ::ll::UntypedStorage<4, 4> mUnk27fd4e;
-    ::ll::UntypedStorage<4, 4> mUnk926246;
+    ::ll::UntypedStorage<4, 4> mUnkaf3b4e;
+    ::ll::UntypedStorage<4, 4> mUnkd6df7d;
     // NOLINTEND
-
-public:
-    // prevent constructor by default
-    UsedRtpHeaderExtensionIds& operator=(UsedRtpHeaderExtensionIds const&);
-    UsedRtpHeaderExtensionIds(UsedRtpHeaderExtensionIds const&);
-    UsedRtpHeaderExtensionIds();
 
 public:
     // virtual functions
@@ -42,17 +36,31 @@ public:
     // NOLINTEND
 
 public:
+    // special member functions without symbols
+    // NOLINTBEGIN
+    explicit UsedRtpHeaderExtensionIds(::webrtc::UsedRtpHeaderExtensionIds::IdDomain);
+    // NOLINTEND
+
+public:
+    // prevent constructor by default
+    // NOLINTBEGIN
+    UsedRtpHeaderExtensionIds& operator=(UsedRtpHeaderExtensionIds const&);
+    UsedRtpHeaderExtensionIds();
+    UsedRtpHeaderExtensionIds(UsedRtpHeaderExtensionIds const&);
+    // NOLINTEND
+
+public:
     // destructor thunk
     // NOLINTBEGIN
-    MCNAPI void $dtor();
+#if !defined(LL_PLAT_A)
+    MCNAPI void $destructor();
+#endif
     // NOLINTEND
 
 public:
     // virtual function thunks
     // NOLINTBEGIN
     MCNAPI int $FindUnusedId();
-
-
     // NOLINTEND
 
 public:

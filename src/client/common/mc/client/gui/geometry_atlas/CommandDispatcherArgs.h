@@ -20,22 +20,21 @@ public:
     // clang-format on
 
     // CommandDispatcherArgs inner types define
+    using DispatchFunctionPointer = ::std::weak_ptr<::GeometryAtlas::CommandDispatcherArgs::DispatchFunctions>;
+
     struct DispatchFunctions {
     public:
         // member variables
         // NOLINTBEGIN
-        ::ll::TypedStorage<8, 64, ::brstd::move_only_function<void(::GeometryAtlas::RenderableUpdateCommand&&)>>
-            mDispatch;
+        ::brstd::move_only_function<void(::GeometryAtlas::RenderableUpdateCommand&&)> mDispatch;
         // NOLINTEND
     };
-
-    using DispatchFunctionPointer = ::std::weak_ptr<::GeometryAtlas::CommandDispatcherArgs::DispatchFunctions>;
 
 public:
     // member variables
     // NOLINTBEGIN
-    ::ll::TypedStorage<4, 4, uint>                                                                        mId;
-    ::ll::TypedStorage<8, 16, ::std::weak_ptr<::GeometryAtlas::CommandDispatcherArgs::DispatchFunctions>> mDispatcher;
+    uint                                                                       mId;
+    ::std::weak_ptr<::GeometryAtlas::CommandDispatcherArgs::DispatchFunctions> mDispatcher;
     // NOLINTEND
 };
 

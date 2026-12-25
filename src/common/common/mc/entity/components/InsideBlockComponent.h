@@ -14,7 +14,7 @@ struct InsideBlockComponent {
 public:
     // member variables
     // NOLINTBEGIN
-    ::ll::TypedStorage<8, 8, ::Block const*> mInsideBlock;
-    ::ll::TypedStorage<4, 12, ::BlockPos>    mInsideBlockPos;
+    ::Block const* mInsideBlock;
+    ::BlockPos     mInsideBlockPos;
     // NOLINTEND
 };

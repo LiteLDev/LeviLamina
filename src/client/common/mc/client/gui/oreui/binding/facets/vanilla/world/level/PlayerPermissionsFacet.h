@@ -3,8 +3,6 @@
 #include "mc/_HeaderOutputPredefine.h"
 
 // auto generated inclusion list
-#include "mc/client/commands/PlayerPermissionsCommandsUtils.h"
-#include "mc/client/commands/PlayerPermissionsLevelListener.h"
 #include "mc/client/gui/oreui/binding/FacetBase_DEPRECATED.h"
 #include "mc/client/gui/oreui/binding/facets/vanilla/world/level/PlayerPermissionsActionState.h"
 #include "mc/client/gui/oreui/binding/facets/vanilla/world/level/PlayerPermissionsError.h"
@@ -21,9 +19,9 @@ class MinecraftCommands;
 class PacketSender;
 class PlayerPermissionsManager;
 class PlayerPermissionsSynchroniser;
-struct LocalPlayerChangedConnector;
 namespace OreUI { struct PlayerAbilityBindings; }
 namespace World { class WorldPlayerListTracker; }
+struct LocalPlayerChangedConnector;
 // clang-format on
 
 namespace OreUI {
@@ -32,45 +30,40 @@ class PlayerPermissionsFacet : public ::OreUI::FacetBase_DEPRECATED<::OreUI::Pla
 public:
     // member variables
     // NOLINTBEGIN
-    ::ll::TypedStorage<8, 16, ::Bedrock::PubSub::Subscription>   mLocalPlayerSubscription;
-    ::ll::TypedStorage<8, 16, ::Bedrock::PubSub::Subscription>   mPlayerPermissionsChangedSubscription;
-    ::ll::TypedStorage<8, 16, ::Bedrock::PubSub::Subscription>   mPlayerListChangedSubscription;
-    ::ll::TypedStorage<8, 64, ::std::function<::LocalPlayer*()>> mGetCurrentLocalPlayer;
-    ::ll::TypedStorage<8, 64, ::std::function<bool()>>           mIsInGame;
-    ::ll::TypedStorage<8, 64, ::std::function<bool()>>           mIsPrimaryClient;
-    ::ll::TypedStorage<8, 64, ::std::function<bool()>>           mIsHostingLocalDedicatedServer;
-    ::ll::TypedStorage<8, 24, ::Bedrock::NonOwnerPointer<::PlayerPermissionsManager>> mPlayerPermissionsManager;
-    ::ll::TypedStorage<8, 24, ::Bedrock::NonOwnerPointer<::PlayerPermissionsSynchroniser>>
-                                                                             mPlayerPermissionsSynchroniser;
-    ::ll::TypedStorage<8, 80, ::PlayerPermissionsCommandsUtils>              mCommandsUtils;
-    ::ll::TypedStorage<1, 1, bool>                                           mPlayerIdInvalidFlag;
-    ::ll::TypedStorage<1, 1, bool>                                           mPlayerPermissionsMissingFlag;
-    ::ll::TypedStorage<1, 1, bool>                                           mSelectedPlayerLeftFlag;
-    ::ll::TypedStorage<1, 1, bool>                                           mSelectedPlayerPermissionsChangedFlag;
-    ::ll::TypedStorage<1, 1, bool>                                           mOperatorCommandsRevokedFlag;
-    ::ll::TypedStorage<1, 1, ::OreUI::PlayerPermissionsActionState>          mKickCommandState;
-    ::ll::TypedStorage<8, 8, ::ActorUniqueID>                                mCurrentPlayerID;
-    ::ll::TypedStorage<1, 2, ::std::optional<::PlayerPermissionLevel>>       mCurrentPlayerPermissionLevel;
-    ::ll::TypedStorage<8, 24, ::std::vector<::OreUI::PlayerAbilityBindings>> mPlayerPermissionList;
-    ::ll::TypedStorage<1, 1, bool>                                           mCanEditPermissions;
-    ::ll::TypedStorage<1, 1, bool>                                           mCanKickPlayer;
-    ::ll::TypedStorage<1, 1, bool>                                           mLocalPlayerLoaded;
-    ::ll::TypedStorage<1, 1, bool>                                           mPermissionsChanged;
-    ::ll::TypedStorage<1, 1, bool>                                           mStatesChanged;
-    ::ll::TypedStorage<1, 1, bool>                                           mErrorFlagsChanged;
-    ::ll::TypedStorage<1, 1, bool>                                           mAreCheatsEnabled;
-    ::ll::TypedStorage<1, 1, bool>                                           mIsWorldTemplateOptionsLocked;
-    ::ll::TypedStorage<8, 136, ::PlayerPermissionsLevelListener>             mLevelListener;
+    ::Bedrock::PubSub::Subscription                                     mLocalPlayerSubscription;
+    ::Bedrock::PubSub::Subscription                                     mPlayerPermissionsChangedSubscription;
+    ::Bedrock::PubSub::Subscription                                     mPlayerListChangedSubscription;
+    ::std::function<::LocalPlayer*()>                                   mGetCurrentLocalPlayer;
+    ::std::function<bool()>                                             mIsInGame;
+    ::std::function<bool()>                                             mIsPrimaryClient;
+    ::std::function<bool()>                                             mIsHostingLocalDedicatedServer;
+    ::Bedrock::NonOwnerPointer<::PlayerPermissionsManager>              mPlayerPermissionsManager;
+    ::Bedrock::NonOwnerPointer<::PlayerPermissionsSynchroniser>         mPlayerPermissionsSynchroniser;
+    ::ll::UntypedStorage<LL_PLATVAL_SC(16, 8), LL_PLATVAL_SC(64, 80)>   mCommandsUtils;
+    bool                                                                mPlayerIdInvalidFlag;
+    bool                                                                mPlayerPermissionsMissingFlag;
+    bool                                                                mSelectedPlayerLeftFlag;
+    bool                                                                mSelectedPlayerPermissionsChangedFlag;
+    bool                                                                mOperatorCommandsRevokedFlag;
+    ::OreUI::PlayerPermissionsActionState                               mKickCommandState;
+    ::ActorUniqueID                                                     mCurrentPlayerID;
+    ::std::optional<::PlayerPermissionLevel>                            mCurrentPlayerPermissionLevel;
+    ::std::vector<::OreUI::PlayerAbilityBindings>                       mPlayerPermissionList;
+    bool                                                                mCanEditPermissions;
+    bool                                                                mCanKickPlayer;
+    bool                                                                mLocalPlayerLoaded;
+    bool                                                                mPermissionsChanged;
+    bool                                                                mStatesChanged;
+    bool                                                                mErrorFlagsChanged;
+    bool                                                                mAreCheatsEnabled;
+    bool                                                                mIsWorldTemplateOptionsLocked;
+    ::ll::UntypedStorage<LL_PLATVAL_SC(16, 8), LL_PLATVAL_SC(112, 136)> mLevelListener;
     // NOLINTEND
-
-public:
-    // prevent constructor by default
-    PlayerPermissionsFacet();
 
 public:
     // virtual functions
     // NOLINTBEGIN
-    virtual ~PlayerPermissionsFacet() /*override*/ = default;
+    virtual ~PlayerPermissionsFacet() /*override*/;
 
     virtual bool update() /*override*/;
     // NOLINTEND
@@ -137,15 +130,21 @@ public:
     // NOLINTEND
 
 public:
+    // prevent constructor by default
+    // NOLINTBEGIN
+    PlayerPermissionsFacet();
+    // NOLINTEND
+
+public:
     // static variables
     // NOLINTBEGIN
-    MCNAPI static ::std::add_lvalue_reference_t<char const[]> NAME();
+    MCNAPI static ::std::add_lvalue_reference_t<char const[26]> NAME();
     // NOLINTEND
 
 public:
     // constructor thunks
     // NOLINTBEGIN
-    MCNAPI void* $ctor(
+    MCNAPI void* $constructor(
         ::MinecraftCommands&                 commands,
         ::PacketSender&                      packetSender,
         ::LocalPlayerChangedConnector const& localPlayerChangedConnector,
@@ -158,9 +157,25 @@ public:
     // NOLINTEND
 
 public:
+    // destructor thunk
+    // NOLINTBEGIN
+#if defined(LL_PLAT_A)
+    MCNAPI void $destructor();
+#endif
+    // NOLINTEND
+
+public:
     // virtual function thunks
     // NOLINTBEGIN
     MCNAPI bool $update();
+    // NOLINTEND
+
+public:
+    // vftables
+    // NOLINTBEGIN
+#if defined(LL_PLAT_A)
+    MCNAPI static void** $vftable();
+#endif
     // NOLINTEND
 };
 

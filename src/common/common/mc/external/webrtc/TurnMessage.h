@@ -22,7 +22,9 @@ public:
 public:
     // destructor thunk
     // NOLINTBEGIN
-    MCNAPI void $dtor();
+#if !defined(LL_PLAT_A)
+    MCNAPI void $destructor();
+#endif
     // NOLINTEND
 
 public:
@@ -31,8 +33,6 @@ public:
     MCNAPI ::webrtc::StunAttributeValueType $GetAttributeValueType(int type) const;
 
     MCNAPI ::webrtc::StunMessage* $CreateNew() const;
-
-
     // NOLINTEND
 
 public:

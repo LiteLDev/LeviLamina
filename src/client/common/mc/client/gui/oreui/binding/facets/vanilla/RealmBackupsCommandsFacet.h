@@ -16,17 +16,13 @@ class RealmBackupsCommandsFacet : public ::OreUI::FacetBase_DEPRECATED<::OreUI::
 public:
     // member variables
     // NOLINTBEGIN
-    ::ll::TypedStorage<8, 16, ::std::shared_ptr<::Realms::RealmsBackups>> mRealmsBackups;
+    ::std::shared_ptr<::Realms::RealmsBackups> mRealmsBackups;
     // NOLINTEND
-
-public:
-    // prevent constructor by default
-    RealmBackupsCommandsFacet();
 
 public:
     // virtual functions
     // NOLINTBEGIN
-    virtual ~RealmBackupsCommandsFacet() /*override*/ = default;
+    virtual ~RealmBackupsCommandsFacet() /*override*/;
 
     virtual bool update() /*override*/;
     // NOLINTEND
@@ -46,15 +42,29 @@ public:
     // NOLINTEND
 
 public:
+    // prevent constructor by default
+    // NOLINTBEGIN
+    RealmBackupsCommandsFacet();
+    // NOLINTEND
+
+public:
     // static variables
     // NOLINTBEGIN
-    MCNAPI static ::std::add_lvalue_reference_t<char const[]> NAME();
+    MCNAPI static ::std::add_lvalue_reference_t<char const[29]> NAME();
     // NOLINTEND
 
 public:
     // constructor thunks
     // NOLINTBEGIN
-    MCNAPI void* $ctor(::std::shared_ptr<::Realms::RealmsBackups> realmsBackups);
+    MCNAPI void* $constructor(::std::shared_ptr<::Realms::RealmsBackups> realmsBackups);
+    // NOLINTEND
+
+public:
+    // destructor thunk
+    // NOLINTBEGIN
+#if defined(LL_PLAT_A)
+    MCNAPI void $destructor();
+#endif
     // NOLINTEND
 
 public:

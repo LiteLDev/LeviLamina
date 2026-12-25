@@ -7,15 +7,32 @@
 #include "mc/world/level/storage/GameRule.h"
 #include "mc/world/level/storage/GameRules.h"
 
+// auto generated forward declare list
+// clang-format off
+struct LevelGameRuleChangeEvent;
+// clang-format on
+
 namespace ScriptModuleMinecraft {
 
 struct ScriptGameRuleChangeAfterEventIntermediateData {
 public:
     // member variables
     // NOLINTBEGIN
-    ::ll::TypedStorage<4, 4, ::GameRules::GameRulesIndex>                          mRule;
-    ::ll::TypedStorage<1, 1, ::GameRule::Type>                                     mType;
-    ::ll::TypedStorage<4, 8, ::std::variant<::cereal::NullType, bool, int, float>> mValue;
+    ::GameRules::GameRulesIndex                          mRule;
+    ::GameRule::Type                                     mType;
+    ::std::variant<::cereal::NullType, bool, int, float> mValue;
+    // NOLINTEND
+
+public:
+    // special member functions without symbols
+    // NOLINTBEGIN
+    explicit ScriptGameRuleChangeAfterEventIntermediateData(::LevelGameRuleChangeEvent const&);
+    // NOLINTEND
+
+public:
+    // prevent constructor by default
+    // NOLINTBEGIN
+    ScriptGameRuleChangeAfterEventIntermediateData();
     // NOLINTEND
 };
 

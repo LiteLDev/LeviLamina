@@ -10,34 +10,29 @@
 // auto generated forward declare list
 // clang-format off
 class Mob;
+struct GoalId;
 // clang-format on
 
 class CircleAroundAnchorGoal : public ::BaseGoal {
 public:
     // member variables
     // NOLINTBEGIN
-    ::ll::TypedStorage<8, 8, ::Mob&>                    mMob;
-    ::ll::TypedStorage<4, 4, float>                     mRadiusModifier;
-    ::ll::TypedStorage<4, 4, float>                     mRadiusChangeChance;
-    ::ll::TypedStorage<4, 4, float>                     mHeightChangeChance;
-    ::ll::TypedStorage<4, 4, float>                     mGoalRadiusSquared;
-    ::ll::TypedStorage<4, 4, float>                     mSpeedModifier;
-    ::ll::TypedStorage<4, 4, float>                     mAngleModifier;
-    ::ll::TypedStorage<4, 8, ::SharedTypes::FloatRange> mRadiusRange;
-    ::ll::TypedStorage<4, 8, ::SharedTypes::FloatRange> mHeightOffsetRange;
-    ::ll::TypedStorage<4, 8, ::SharedTypes::FloatRange> mAboveTargetRange;
-    ::ll::TypedStorage<4, 4, float>                     mClockwise;
-    ::ll::TypedStorage<4, 4, float>                     mCurrentAngle;
-    ::ll::TypedStorage<4, 4, float>                     mCurrentHeight;
-    ::ll::TypedStorage<4, 4, float>                     mCurrentRadius;
-    ::ll::TypedStorage<4, 12, ::Vec3>                   mAnchorPoint;
+    ::Mob&                    mMob;
+    float                     mRadiusModifier;
+    float                     mRadiusChangeChance;
+    float                     mHeightChangeChance;
+    float                     mGoalRadiusSquared;
+    float                     mSpeedModifier;
+    float                     mAngleModifier;
+    ::SharedTypes::FloatRange mRadiusRange;
+    ::SharedTypes::FloatRange mHeightOffsetRange;
+    ::SharedTypes::FloatRange mAboveTargetRange;
+    float                     mClockwise;
+    float                     mCurrentAngle;
+    float                     mCurrentHeight;
+    float                     mCurrentRadius;
+    ::Vec3                    mAnchorPoint;
     // NOLINTEND
-
-public:
-    // prevent constructor by default
-    CircleAroundAnchorGoal& operator=(CircleAroundAnchorGoal const&);
-    CircleAroundAnchorGoal(CircleAroundAnchorGoal const&);
-    CircleAroundAnchorGoal();
 
 public:
     // virtual functions
@@ -51,14 +46,46 @@ public:
     virtual void tick() /*override*/;
 
     virtual void appendDebugInfo(::std::string& str) const /*override*/;
+
+    virtual ~CircleAroundAnchorGoal() /*override*/ = default;
     // NOLINTEND
 
 public:
     // member functions
     // NOLINTBEGIN
+#if defined(LL_PLAT_A)
+    MCNAPI CircleAroundAnchorGoal(::Mob& mob, ::std::string name, ::GoalId const& goalId);
+#endif
+
     MCNAPI void _selectNext();
 
     MCNAPI void _setAnchorAboveTarget();
+    // NOLINTEND
+
+public:
+    // special member functions without symbols
+    // NOLINTBEGIN
+    explicit CircleAroundAnchorGoal(::Mob&);
+
+#if !defined(LL_PLAT_A)
+    CircleAroundAnchorGoal(::Mob& mob, ::std::string name, ::GoalId const& goalId);
+#endif
+    // NOLINTEND
+
+public:
+    // prevent constructor by default
+    // NOLINTBEGIN
+    CircleAroundAnchorGoal& operator=(CircleAroundAnchorGoal const&);
+    CircleAroundAnchorGoal();
+    CircleAroundAnchorGoal(CircleAroundAnchorGoal const&);
+    // NOLINTEND
+
+public:
+    // constructor thunks
+    // NOLINTBEGIN
+#if defined(LL_PLAT_A)
+    MCNAPI void* $constructor(::Mob& mob, ::std::string name, ::GoalId const& goalId);
+#endif
     // NOLINTEND
 
 public:
@@ -73,8 +100,6 @@ public:
     MCNAPI void $tick();
 
     MCNAPI void $appendDebugInfo(::std::string& str) const;
-
-
     // NOLINTEND
 
 public:

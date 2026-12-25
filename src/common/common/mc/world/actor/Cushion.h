@@ -20,10 +20,6 @@ struct HurtParameters;
 
 class Cushion : public ::Actor {
 public:
-    // prevent constructor by default
-    Cushion();
-
-public:
     // virtual functions
     // NOLINTBEGIN
     virtual float getInterpolatedBodyYaw(float) const /*override*/;
@@ -33,6 +29,8 @@ public:
     virtual float getShadowRadius() const /*override*/;
 
     virtual ::ActorHurtResult _hurt(::ActorDamageSource const& source, float, ::HurtParameters const&) /*override*/;
+
+    virtual ~Cushion() /*override*/ = default;
     // NOLINTEND
 
 public:
@@ -52,6 +50,12 @@ public:
     // NOLINTEND
 
 public:
+    // prevent constructor by default
+    // NOLINTBEGIN
+    Cushion();
+    // NOLINTEND
+
+public:
     // static functions
     // NOLINTBEGIN
     MCNAPI static ::HashedString getVariantItemName(int color);
@@ -60,7 +64,7 @@ public:
 public:
     // constructor thunks
     // NOLINTBEGIN
-    MCNAPI void* $ctor(
+    MCNAPI void* $constructor(
         ::ActorDefinitionGroup*            definitions,
         ::ActorDefinitionIdentifier const& definitionName,
         ::EntityContext&                   entityContext
@@ -77,8 +81,6 @@ public:
     MCNAPI float $getShadowRadius() const;
 
     MCNAPI ::ActorHurtResult $_hurt(::ActorDamageSource const& source, float, ::HurtParameters const&);
-
-
     // NOLINTEND
 
 public:

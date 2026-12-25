@@ -10,8 +10,16 @@ class VolumeBoundsComponent {
 public:
     // member variables
     // NOLINTBEGIN
-    ::ll::TypedStorage<4, 12, ::BlockPos>     mMin;
-    ::ll::TypedStorage<4, 12, ::BlockPos>     mMax;
-    ::ll::TypedStorage<4, 4, ::DimensionType> mDimension;
+    ::BlockPos      mMin;
+    ::BlockPos      mMax;
+    ::DimensionType mDimension;
+    // NOLINTEND
+
+public:
+    // special member functions without symbols
+    // NOLINTBEGIN
+    VolumeBoundsComponent() = default;
+
+    VolumeBoundsComponent(::BlockPos const&, ::BlockPos const&, ::DimensionType);
     // NOLINTEND
 };

@@ -12,28 +12,37 @@ struct ActorDefinitionModifier {
 public:
     // member variables
     // NOLINTBEGIN
-    ::ll::TypedStorage<8, 24, ::std::vector<::std::string>>               mAddGroups;
-    ::ll::TypedStorage<8, 24, ::std::vector<::std::string>>               mRemoveGroups;
-    ::ll::TypedStorage<8, 24, ::std::vector<::ActorDefinitionTrigger>>    mTriggers;
-    ::ll::TypedStorage<8, 24, ::std::vector<::ActorEventResponse const*>> mResponses;
+    ::std::vector<::std::string>               mAddGroups;
+    ::std::vector<::std::string>               mRemoveGroups;
+    ::std::vector<::ActorDefinitionTrigger>    mTriggers;
+    ::std::vector<::ActorEventResponse const*> mResponses;
     // NOLINTEND
-
-public:
-    // prevent constructor by default
-    ActorDefinitionModifier& operator=(ActorDefinitionModifier const&);
-    ActorDefinitionModifier();
 
 public:
     // member functions
     // NOLINTBEGIN
     MCNAPI ActorDefinitionModifier(::ActorDefinitionModifier const&);
 
+    MCNAPI ~ActorDefinitionModifier();
+
     MCNAPI ::ActorDefinitionModifier& operator=(::ActorDefinitionModifier&&);
+    // NOLINTEND
+
+public:
+    // prevent constructor by default
+    // NOLINTBEGIN
+    ActorDefinitionModifier& operator=(ActorDefinitionModifier const&);
     // NOLINTEND
 
 public:
     // constructor thunks
     // NOLINTBEGIN
-    MCNAPI void* $ctor(::ActorDefinitionModifier const&);
+    MCNAPI void* $constructor(::ActorDefinitionModifier const&);
+    // NOLINTEND
+
+public:
+    // destructor thunk
+    // NOLINTBEGIN
+    MCNAPI void $destructor();
     // NOLINTEND
 };

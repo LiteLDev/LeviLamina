@@ -3,12 +3,15 @@
 #include "mc/_HeaderOutputPredefine.h"
 
 // auto generated inclusion list
-#include "mc/platform/Result.h"
 #include "mc/util/BytesDataInput.h"
+#if !defined(LL_PLAT_A)
+#include "mc/util/IDataInput.h"
+#endif
 
 // auto generated forward declare list
 // clang-format off
 class ReadOnlyBinaryStream;
+namespace Bedrock { template <typename T0, typename T1> class Result; }
 // clang-format on
 
 class VarIntDataInput : public ::BytesDataInput {
@@ -19,12 +22,6 @@ public:
     // NOLINTEND
 
     VarIntDataInput(ReadOnlyBinaryStream& bs) : mStream(bs) {}
-
-public:
-    // prevent constructor by default
-    VarIntDataInput& operator=(VarIntDataInput const&);
-    VarIntDataInput(VarIntDataInput const&);
-    VarIntDataInput();
 
 public:
     // virtual functions
@@ -48,36 +45,64 @@ public:
     virtual ::Bedrock::Result<void> readBytesResult(void* data, uint64 bytes) /*override*/;
 
     virtual uint64 numBytesLeft() const /*override*/;
+
+    virtual ~VarIntDataInput() /*override*/ = default;
+    // NOLINTEND
+
+public:
+    // member functions
+    // NOLINTBEGIN
+#if defined(LL_PLAT_A)
+    MCNAPI explicit VarIntDataInput(::ReadOnlyBinaryStream& stream);
+#endif
+    // NOLINTEND
+
+public:
+    // special member functions without symbols
+    // NOLINTBEGIN
+#if !defined(LL_PLAT_A)
+    explicit VarIntDataInput(::ReadOnlyBinaryStream& stream);
+#endif
+    // NOLINTEND
+
+public:
+    // prevent constructor by default
+    // NOLINTBEGIN
+    VarIntDataInput& operator=(VarIntDataInput const&);
+    VarIntDataInput();
+    VarIntDataInput(VarIntDataInput const&);
+    // NOLINTEND
+
+public:
+    // constructor thunks
+    // NOLINTBEGIN
+#if defined(LL_PLAT_A)
+    MCNAPI void* $constructor(::ReadOnlyBinaryStream& stream);
+#endif
     // NOLINTEND
 
 public:
     // virtual function thunks
     // NOLINTBEGIN
-    MCFOLD ::Bedrock::Result<::std::string> $readStringResult();
+    LL_PLATVAL_CA(MCFOLD, MCNAPI)::Bedrock::Result<::std::string> $readStringResult();
 
-    MCFOLD ::Bedrock::Result<::std::string> $readLongStringResult();
+    LL_PLATVAL_CA(MCFOLD, MCNAPI)::Bedrock::Result<::std::string> $readLongStringResult();
 
-    MCAPI ::Bedrock::Result<float> $readFloatResult();
+    LL_PLATVAL_CA(MCAPI, MCNAPI)::Bedrock::Result<float> $readFloatResult();
 
-    MCAPI ::Bedrock::Result<double> $readDoubleResult();
+    LL_PLATVAL_CA(MCAPI, MCNAPI)::Bedrock::Result<double> $readDoubleResult();
 
-    MCAPI ::Bedrock::Result<uchar> $readByteResult();
+    LL_PLATVAL_CA(MCAPI, MCNAPI)::Bedrock::Result<uchar> $readByteResult();
 
-    MCAPI ::Bedrock::Result<short> $readShortResult();
+    LL_PLATVAL_CA(MCAPI, MCNAPI)::Bedrock::Result<short> $readShortResult();
 
-    MCAPI ::Bedrock::Result<int> $readIntResult();
+    LL_PLATVAL_CA(MCAPI, MCNAPI)::Bedrock::Result<int> $readIntResult();
 
-    MCAPI ::Bedrock::Result<int64> $readLongLongResult();
+    LL_PLATVAL_CA(MCAPI, MCNAPI)::Bedrock::Result<int64> $readLongLongResult();
 
-#ifdef LL_PLAT_S
-    MCFOLD ::Bedrock::Result<void> $readBytesResult(void* data, uint64 bytes);
-#else // LL_PLAT_C
-    MCAPI ::Bedrock::Result<void> $readBytesResult(void* data, uint64 bytes);
-#endif
+    LL_PLATVAL_CA(MCFOLD, MCNAPI)::Bedrock::Result<void> $readBytesResult(void* data, uint64 bytes);
 
-    MCAPI uint64 $numBytesLeft() const;
-
-
+    LL_PLATVAL_CA(MCAPI, MCNAPI) uint64 $numBytesLeft() const;
     // NOLINTEND
 
 public:

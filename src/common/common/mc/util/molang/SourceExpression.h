@@ -11,30 +11,20 @@
 // clang-format off
 class HashedString;
 class RenderParams;
-struct MolangScriptArg;
 namespace Json { class Value; }
 namespace Molang::details { class ExpressionNode; }
 namespace Molang::details { class SourceTree; }
+struct MolangScriptArg;
 // clang-format on
 
 namespace Molang::details {
 
 class SourceExpression : public ::Molang::details::IComplexExpression {
 public:
-// member variables
-// NOLINTBEGIN
-#ifdef LL_PLAT_S
-    ::ll::UntypedStorage<8, 144> mUnk33d9ea;
-#else // LL_PLAT_C
-    ::ll::UntypedStorage<8, 152> mUnk33d9ea;
-#endif
+    // member variables
+    // NOLINTBEGIN
+    ::ll::UntypedStorage<8, LL_PLATVAL_SC(144, 152)> mUnkb00c6a;
     // NOLINTEND
-
-public:
-    // prevent constructor by default
-    SourceExpression& operator=(SourceExpression const&);
-    SourceExpression(SourceExpression const&);
-    SourceExpression();
 
 public:
     // virtual functions
@@ -70,6 +60,8 @@ public:
     virtual ::std::optional<::MolangScriptArg> getValueIfConstant() const /*override*/;
 
     virtual ::Molang::details::SourceTree* getSource() /*override*/;
+
+    virtual ~SourceExpression() /*override*/ = default;
     // NOLINTEND
 
 public:
@@ -79,9 +71,31 @@ public:
     // NOLINTEND
 
 public:
+    // special member functions without symbols
+    // NOLINTBEGIN
+    explicit SourceExpression(::Molang::details::SourceTree);
+    // NOLINTEND
+
+public:
+    // prevent constructor by default
+    // NOLINTBEGIN
+    SourceExpression& operator=(SourceExpression const&);
+    SourceExpression();
+    SourceExpression(SourceExpression const&);
+    // NOLINTEND
+
+public:
     // constructor thunks
     // NOLINTBEGIN
-    MCNAPI void* $ctor(::MolangScriptArg value, ::ExpressionOp op);
+    MCNAPI void* $constructor(::MolangScriptArg value, ::ExpressionOp op);
+    // NOLINTEND
+
+public:
+    // destructor thunk
+    // NOLINTBEGIN
+#if defined(LL_PLAT_A)
+    MCNAPI void $destructor();
+#endif
     // NOLINTEND
 
 public:
@@ -117,8 +131,6 @@ public:
     MCNAPI ::std::optional<::MolangScriptArg> $getValueIfConstant() const;
 
     MCNAPI ::Molang::details::SourceTree* $getSource();
-
-
     // NOLINTEND
 
 public:

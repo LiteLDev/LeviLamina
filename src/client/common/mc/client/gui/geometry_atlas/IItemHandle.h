@@ -25,9 +25,17 @@ public:
 
     virtual ::PropertyBag const& getBag() const = 0;
 
+#if defined(LL_PLAT_C)
     virtual void visitItem(
         ::brstd::function_ref<void(::InventoryItemRenderer&) const, void(::InventoryItemRenderer&)> visitor
     ) const = 0;
+#endif
+
+#if defined(LL_PLAT_A)
+    virtual void visitItem(
+        ::brstd::function_ref<void(::InventoryItemRenderer&) const, void(::InventoryItemRenderer&)>
+    ) const = 0;
+#endif
     // NOLINTEND
 };
 

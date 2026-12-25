@@ -19,18 +19,18 @@ class RoofedTreeCanopy : public ::ITreeCanopy {
 public:
     // member variables
     // NOLINTBEGIN
-    ::ll::TypedStorage<4, 4, int>                 mHeight;
-    ::ll::TypedStorage<4, 4, int>                 mCoreWidth;
-    ::ll::TypedStorage<1, 1, bool>                mUseParsedCoreWidth;
-    ::ll::TypedStorage<4, 4, int>                 mOuterRadius;
-    ::ll::TypedStorage<4, 4, int>                 mInnerRadius;
-    ::ll::TypedStorage<8, 176, ::BlockDescriptor> mLeavesBlockDescriptor;
+    int               mHeight;
+    int               mCoreWidth;
+    bool              mUseParsedCoreWidth;
+    int               mOuterRadius;
+    int               mInnerRadius;
+    ::BlockDescriptor mLeavesBlockDescriptor;
     // NOLINTEND
 
 public:
     // virtual functions
     // NOLINTBEGIN
-    virtual ~RoofedTreeCanopy() /*override*/ = default;
+    virtual ~RoofedTreeCanopy() /*override*/;
 
     virtual ::std::optional<::BlockPos> placeCanopy(
         ::IBlockWorldGenAPI&             target,
@@ -42,6 +42,14 @@ public:
         int,
         ::std::vector<::ITreeCanopy::AttachmentInfo> const&
     ) const /*override*/;
+    // NOLINTEND
+
+public:
+    // destructor thunk
+    // NOLINTBEGIN
+#if defined(LL_PLAT_A)
+    MCNAPI void $destructor();
+#endif
     // NOLINTEND
 
 public:
@@ -57,7 +65,13 @@ public:
         int,
         ::std::vector<::ITreeCanopy::AttachmentInfo> const&
     ) const;
+    // NOLINTEND
 
-
+public:
+    // vftables
+    // NOLINTBEGIN
+#if defined(LL_PLAT_A)
+    MCNAPI static void** $vftable();
+#endif
     // NOLINTEND
 };

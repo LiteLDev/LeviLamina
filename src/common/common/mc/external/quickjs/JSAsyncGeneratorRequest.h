@@ -6,16 +6,19 @@ struct JSAsyncGeneratorRequest {
 public:
     // member variables
     // NOLINTBEGIN
-    ::ll::UntypedStorage<8, 16> mUnk4e15d1;
-    ::ll::UntypedStorage<4, 4>  mUnk2e3791;
-    ::ll::UntypedStorage<8, 16> mUnk75a4b9;
-    ::ll::UntypedStorage<8, 16> mUnk8ca76a;
-    ::ll::UntypedStorage<8, 32> mUnkf6f592;
+    ::ll::UntypedStorage<8, 16> mUnk3d9556;
+    ::ll::UntypedStorage<4, 4>  mUnk595517;
+    ::ll::UntypedStorage<8, 16> mUnkbcfc82;
+    ::ll::UntypedStorage<8, 16> mUnk6942df;
+    ::ll::UntypedStorage<8, 32> mUnk1bd0b0;
     // NOLINTEND
 
 public:
     // prevent constructor by default
+    // NOLINTBEGIN
+#if !defined(LL_PLAT_A)
     JSAsyncGeneratorRequest& operator=(JSAsyncGeneratorRequest const&);
-    JSAsyncGeneratorRequest(JSAsyncGeneratorRequest const&);
     JSAsyncGeneratorRequest();
+#endif
+    // NOLINTEND
 };

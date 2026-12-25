@@ -11,9 +11,9 @@ struct MemoryRef {
 public:
     // member variables
     // NOLINTBEGIN
-    ::ll::TypedStorage<8, 16, ::bgfx::Memory>        mem;
-    ::ll::TypedStorage<8, 8, void (*)(void*, void*)> releaseFn;
-    ::ll::TypedStorage<8, 8, void*>                  userData;
+    ::bgfx::Memory mem;
+    void (*releaseFn)(void*, void*);
+    void* userData;
     // NOLINTEND
 };
 

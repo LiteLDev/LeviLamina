@@ -13,20 +13,22 @@ public:
     // clang-format on
 
     // DensitySpline inner types define
+#if !defined(LL_PLAT_A)
+    using ControlPointPair = ::std::pair<float, ::DensitySpline::SplineControlPoint>;
+#endif
+
     struct SplineControlPoint {
     public:
         // member variables
         // NOLINTBEGIN
-        ::ll::TypedStorage<8, 24, ::std::variant<float, ::DensityFunctionPtr>> mValue;
-        ::ll::TypedStorage<4, 4, float>                                        mDerivative;
+        ::std::variant<float, ::DensityFunctionPtr> mValue;
+        float                                       mDerivative;
         // NOLINTEND
     };
-
-    using ControlPointPair = ::std::pair<float, ::DensitySpline::SplineControlPoint>;
 
 public:
     // member variables
     // NOLINTBEGIN
-    ::ll::TypedStorage<8, 24, ::std::vector<::std::pair<float, ::DensitySpline::SplineControlPoint>>> mControlPoints;
+    ::std::vector<::std::pair<float, ::DensitySpline::SplineControlPoint>> mControlPoints;
     // NOLINTEND
 };

@@ -27,61 +27,84 @@ public:
     // clang-format on
 
     // FacetRegistryFactory inner types define
+    using FacetConstructor = ::std::function<::std::unique_ptr<::OreUI::IFacet>(::OreUI::FacetRegistryLocation)>;
+
     struct FacetData {
     public:
         // member variables
         // NOLINTBEGIN
-        ::ll::TypedStorage<8, 32, ::std::string const>             mName;
-        ::ll::TypedStorage<4, 4, ::OreUI::FacetAvailability const> mAvailability;
-        ::ll::TypedStorage<
-            8,
-            64,
-            ::std::function<::std::unique_ptr<::OreUI::IFacet>(::OreUI::FacetRegistryLocation)> const>
-            mConstructor;
+        ::std::string const                                                                       mName;
+        ::OreUI::FacetAvailability const                                                          mAvailability;
+        ::std::function<::std::unique_ptr<::OreUI::IFacet>(::OreUI::FacetRegistryLocation)> const mConstructor;
         // NOLINTEND
-
-    public:
-        // prevent constructor by default
-        FacetData();
 
     public:
         // member functions
         // NOLINTBEGIN
+#if defined(LL_PLAT_C)
         MCNAPI FacetData(
             char const*                                                                         name,
             ::OreUI::FacetAvailability                                                          availability,
             ::std::function<::std::unique_ptr<::OreUI::IFacet>(::OreUI::FacetRegistryLocation)> constructor
         );
+
+        MCNAPI FacetData(::OreUI::FacetRegistryFactory::FacetData const&);
+
+        MCNAPI FacetData(::OreUI::FacetRegistryFactory::FacetData&&);
+#endif
+        // NOLINTEND
+
+    public:
+        // special member functions without symbols
+        // NOLINTBEGIN
+#if defined(LL_PLAT_A)
+        FacetData(
+            char const*                                                                         name,
+            ::OreUI::FacetAvailability                                                          availability,
+            ::std::function<::std::unique_ptr<::OreUI::IFacet>(::OreUI::FacetRegistryLocation)> constructor
+        );
+#endif
+        // NOLINTEND
+
+    public:
+        // prevent constructor by default
+        // NOLINTBEGIN
+#if defined(LL_PLAT_C)
+        FacetData& operator=(FacetData const&);
+        FacetData();
+#endif
+
+#if defined(LL_PLAT_A)
+        FacetData();
+#endif
         // NOLINTEND
 
     public:
         // constructor thunks
         // NOLINTBEGIN
-        MCNAPI void* $ctor(
+#if defined(LL_PLAT_C)
+        MCNAPI void* $constructor(
             char const*                                                                         name,
             ::OreUI::FacetAvailability                                                          availability,
             ::std::function<::std::unique_ptr<::OreUI::IFacet>(::OreUI::FacetRegistryLocation)> constructor
         );
+
+        MCNAPI void* $constructor(::OreUI::FacetRegistryFactory::FacetData const&);
+
+        MCNAPI void* $constructor(::OreUI::FacetRegistryFactory::FacetData&&);
+#endif
         // NOLINTEND
     };
-
-    using FacetConstructor = ::std::function<::std::unique_ptr<::OreUI::IFacet>(::OreUI::FacetRegistryLocation)>;
 
 public:
     // member variables
     // NOLINTBEGIN
-    ::ll::TypedStorage<8, 24, ::std::vector<::OreUI::FacetRegistryFactory::FacetData>> mFacets;
-    ::ll::TypedStorage<8, 24, ::Bedrock::NotNullNonOwnerPtr<::IClientInstance>>        mClientInstance;
-    ::ll::TypedStorage<8, 8, ::IMinecraftGame&>                                        mMinecraft;
-    ::ll::TypedStorage<8, 24, ::Bedrock::NonOwnerPointer<::IAppPlatform>>              mAppPlatform;
-    ::ll::TypedStorage<8, 160, ::OreUI::ScreenModelProvider>                           mScreenModelProvider;
+    ::std::vector<::OreUI::FacetRegistryFactory::FacetData> mFacets;
+    ::Bedrock::NotNullNonOwnerPtr<::IClientInstance>        mClientInstance;
+    ::IMinecraftGame&                                       mMinecraft;
+    ::Bedrock::NonOwnerPointer<::IAppPlatform>              mAppPlatform;
+    ::OreUI::ScreenModelProvider                            mScreenModelProvider;
     // NOLINTEND
-
-public:
-    // prevent constructor by default
-    FacetRegistryFactory& operator=(FacetRegistryFactory const&);
-    FacetRegistryFactory(FacetRegistryFactory const&);
-    FacetRegistryFactory();
 
 public:
     // member functions
@@ -92,17 +115,27 @@ public:
         ::OreUI::ScreenModelProvider::FactoryFunctions          screenModelFactoryFunctions
     );
 
+    MCNAPI ~FacetRegistryFactory();
+
     MCNAPI void _registerVanillaFacets();
 
-    MCAPI ::std::unique_ptr<::OreUI::IFacetRegistry> createFacetRegistry(::OreUI::FacetRegistryLocation location);
+    LL_PLATVAL_SC(MCNAPI, MCAPI)::std::unique_ptr<::OreUI::IFacetRegistry> createFacetRegistry(
+        ::OreUI::FacetRegistryLocation location
+    );
+    // NOLINTEND
 
-    MCNAPI ~FacetRegistryFactory();
+public:
+    // prevent constructor by default
+    // NOLINTBEGIN
+    FacetRegistryFactory& operator=(FacetRegistryFactory const&);
+    FacetRegistryFactory();
+    FacetRegistryFactory(FacetRegistryFactory const&);
     // NOLINTEND
 
 public:
     // constructor thunks
     // NOLINTBEGIN
-    MCNAPI void* $ctor(
+    MCNAPI void* $constructor(
         ::Bedrock::NotNullNonOwnerPtr<::IClientInstance> const& clientInstance,
         ::Bedrock::NonOwnerPointer<::IAppPlatform> const&       appPlatform,
         ::OreUI::ScreenModelProvider::FactoryFunctions          screenModelFactoryFunctions
@@ -112,7 +145,7 @@ public:
 public:
     // destructor thunk
     // NOLINTBEGIN
-    MCNAPI void $dtor();
+    MCNAPI void $destructor();
     // NOLINTEND
 };
 

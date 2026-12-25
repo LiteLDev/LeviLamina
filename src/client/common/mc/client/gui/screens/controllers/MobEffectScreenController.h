@@ -16,19 +16,15 @@ class MobEffectScreenController : public ::ClientInstanceScreenController {
 public:
     // member variables
     // NOLINTBEGIN
-    ::ll::TypedStorage<4, 4, int>                             mRenderableEffectsCount;
-    ::ll::TypedStorage<8, 24, ::std::vector<::MobEffectPane>> mCurrentEffects;
-    ::ll::TypedStorage<1, 1, bool>                            mUpdateBindsNextFrame;
+    int                            mRenderableEffectsCount;
+    ::std::vector<::MobEffectPane> mCurrentEffects;
+    bool                           mUpdateBindsNextFrame;
     // NOLINTEND
-
-public:
-    // prevent constructor by default
-    MobEffectScreenController();
 
 public:
     // virtual functions
     // NOLINTBEGIN
-    virtual ~MobEffectScreenController() /*override*/ = default;
+    virtual ~MobEffectScreenController() /*override*/;
 
     virtual ::ui::DirtyFlag tick() /*override*/;
     // NOLINTEND
@@ -42,9 +38,23 @@ public:
     // NOLINTEND
 
 public:
+    // prevent constructor by default
+    // NOLINTBEGIN
+    MobEffectScreenController();
+    // NOLINTEND
+
+public:
     // constructor thunks
     // NOLINTBEGIN
-    MCNAPI void* $ctor(::std::shared_ptr<::ClientInstanceScreenModel> model);
+    MCNAPI void* $constructor(::std::shared_ptr<::ClientInstanceScreenModel> model);
+    // NOLINTEND
+
+public:
+    // destructor thunk
+    // NOLINTBEGIN
+#if defined(LL_PLAT_A)
+    MCNAPI void $destructor();
+#endif
     // NOLINTEND
 
 public:
@@ -56,8 +66,14 @@ public:
 public:
     // vftables
     // NOLINTBEGIN
-    MCNAPI static void** $vftableForScreenController();
-
     MCNAPI static void** $vftableForEnableNonOwnerReferences();
+
+#if defined(LL_PLAT_C)
+    MCNAPI static void** $vftableForScreenController();
+#endif
+
+#if defined(LL_PLAT_A)
+    MCNAPI static void** $vftable();
+#endif
     // NOLINTEND
 };

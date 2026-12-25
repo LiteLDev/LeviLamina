@@ -12,7 +12,6 @@ struct ContentManagerProxyCallbacks {
 public:
     // member variables
     // NOLINTBEGIN
-    ::ll::TypedStorage<8, 64, ::std::function<::std::shared_ptr<::ContentItem>(::PackManifest&)>>
-        mGetContentItemByManifest;
+    ::std::function<::std::shared_ptr<::ContentItem>(::PackManifest&)> mGetContentItemByManifest;
     // NOLINTEND
 };

@@ -9,6 +9,7 @@ namespace SharedTypes::Legacy { struct ExpressionNode; }
 // clang-format on
 
 namespace ExpressionNodeSerializer {
+
 // functions
 // NOLINTBEGIN
 MCNAPI void fromSharedTypes(::ExpressionNode& instance, ::SharedTypes::Legacy::ExpressionNode const& expr);

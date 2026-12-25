@@ -18,15 +18,15 @@ class ClientUpdatesCommandGroup : public ::OreUI::CommandGroupBase<::OreUI::Clie
 public:
     // member variables
     // NOLINTBEGIN
-    ::ll::TypedStorage<8, 8, ::AppPlatform&>                        mAppPlatform;
-    ::ll::TypedStorage<8, 168, ::OreUI::Detail::CallableImpl<void>> mLaunchStoreForClientUpdates;
+    ::AppPlatform&                      mAppPlatform;
+    ::OreUI::Detail::CallableImpl<void> mLaunchStoreForClientUpdates;
     // NOLINTEND
 
 public:
-    // prevent constructor by default
-    ClientUpdatesCommandGroup& operator=(ClientUpdatesCommandGroup const&);
-    ClientUpdatesCommandGroup(ClientUpdatesCommandGroup const&);
-    ClientUpdatesCommandGroup();
+    // virtual functions
+    // NOLINTBEGIN
+    virtual ~ClientUpdatesCommandGroup() /*override*/ = default;
+    // NOLINTEND
 
 public:
     // member functions
@@ -35,9 +35,33 @@ public:
     // NOLINTEND
 
 public:
+    // prevent constructor by default
+    // NOLINTBEGIN
+    ClientUpdatesCommandGroup& operator=(ClientUpdatesCommandGroup const&);
+    ClientUpdatesCommandGroup();
+    ClientUpdatesCommandGroup(ClientUpdatesCommandGroup const&);
+    // NOLINTEND
+
+public:
     // constructor thunks
     // NOLINTBEGIN
-    MCNAPI void* $ctor(::OreUI::GameDependencies const& game);
+    MCNAPI void* $constructor(::OreUI::GameDependencies const& game);
+    // NOLINTEND
+
+public:
+    // destructor thunk
+    // NOLINTBEGIN
+#if defined(LL_PLAT_A)
+    MCNAPI void $destructor();
+#endif
+    // NOLINTEND
+
+public:
+    // vftables
+    // NOLINTBEGIN
+#if defined(LL_PLAT_A)
+    MCNAPI static void** $vftable();
+#endif
     // NOLINTEND
 };
 

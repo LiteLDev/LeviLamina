@@ -8,7 +8,7 @@ class SpecialCameraModeComponent {
 public:
     // member variables
     // NOLINTBEGIN
-    ::ll::TypedStorage<1, 1, bool> mTripodCameraModeEnabled;
+    bool mTripodCameraModeEnabled;
     // NOLINTEND
 };
 

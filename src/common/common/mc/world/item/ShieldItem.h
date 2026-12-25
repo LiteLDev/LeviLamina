@@ -50,6 +50,17 @@ public:
 
     virtual void hurtActor(::ItemStack& item, ::Actor& actor, ::Mob& attacker) const /*override*/;
 
+#if !defined(LL_PLAT_A)
+    virtual ::InHandUpdateType getInHandUpdateType(
+        ::Player const&    player,
+        ::ItemStack const& oldItem,
+        ::ItemStack const& newItem,
+        bool,
+        bool slotChanged
+    ) const /*override*/;
+#endif
+
+#if defined(LL_PLAT_A)
     virtual ::InHandUpdateType getInHandUpdateType(
         ::Player const&    player,
         ::ItemStack const& oldItem,
@@ -57,6 +68,7 @@ public:
         bool const,
         bool const slotChanged
     ) const /*override*/;
+#endif
 
     virtual ::ItemStack& use(::ItemStack& item, ::Player& player, ::HandSlot handSlot) const /*override*/;
 
@@ -75,26 +87,57 @@ public:
 
     virtual ::std::string buildDescriptionId(::ItemDescriptor const&, ::CompoundTag const* userData) const /*override*/;
 
+#if !defined(LL_PLAT_A)
+    virtual void appendFormattedHovertext(
+        ::ItemStackBase const&               stack,
+        ::Level&                             level,
+        ::Bedrock::Safety::RedactableString& hovertext,
+        bool                                 showCategory
+    ) const /*override*/;
+#endif
+
+#if defined(LL_PLAT_A)
     virtual void appendFormattedHovertext(
         ::ItemStackBase const&               stack,
         ::Level&                             level,
         ::Bedrock::Safety::RedactableString& hovertext,
         bool const                           showCategory
-    ) const /*override*/;
+    ) const;
+#endif
+
+    virtual ~ShieldItem() /*override*/ = default;
     // NOLINTEND
 
 public:
     // member functions
     // NOLINTBEGIN
+#if defined(LL_PLAT_A)
+    MCNAPI ShieldItem(::std::string const& name, int id);
+#endif
+
     MCNAPI void playBlockSound(::Player* player) const;
 
     MCNAPI void playBreakSound(::Player* player) const;
     // NOLINTEND
 
 public:
+    // special member functions without symbols
+    // NOLINTBEGIN
+#if !defined(LL_PLAT_A)
+    ShieldItem(::std::string const& name, int id);
+#endif
+    // NOLINTEND
+
+public:
+    // prevent constructor by default
+    // NOLINTBEGIN
+    ShieldItem();
+    // NOLINTEND
+
+public:
     // static functions
     // NOLINTBEGIN
-#ifdef LL_PLAT_C
+#if !defined(LL_PLAT_S)
     MCNAPI static int getBaseColor(::CompoundTag const* data);
 #endif
     // NOLINTEND
@@ -102,7 +145,17 @@ public:
 public:
     // static variables
     // NOLINTBEGIN
+#if !defined(LL_PLAT_A)
     MCNAPI static ::std::string const& TIMESTAMP_TAG();
+#endif
+    // NOLINTEND
+
+public:
+    // constructor thunks
+    // NOLINTBEGIN
+#if defined(LL_PLAT_A)
+    MCNAPI void* $constructor(::std::string const& name, int id);
+#endif
     // NOLINTEND
 
 public:
@@ -112,7 +165,8 @@ public:
 
     MCNAPI int $getEnchantSlot() const;
 
-    MCAPI bool $isValidRepairItem(
+    LL_PLATVAL_CA(MCAPI, MCNAPI)
+    bool $isValidRepairItem(
         ::ItemStackBase const&   source,
         ::ItemStackBase const&   repairItem,
         ::BaseGameVersion const& baseGameVersion
@@ -124,6 +178,17 @@ public:
 
     MCNAPI void $hurtActor(::ItemStack& item, ::Actor& actor, ::Mob& attacker) const;
 
+#if !defined(LL_PLAT_A)
+    MCNAPI ::InHandUpdateType $getInHandUpdateType(
+        ::Player const&    player,
+        ::ItemStack const& oldItem,
+        ::ItemStack const& newItem,
+        bool,
+        bool slotChanged
+    ) const;
+#endif
+
+#if defined(LL_PLAT_A)
     MCNAPI ::InHandUpdateType $getInHandUpdateType(
         ::Player const&    player,
         ::ItemStack const& oldItem,
@@ -131,6 +196,7 @@ public:
         bool const,
         bool const slotChanged
     ) const;
+#endif
 
     MCNAPI ::ItemStack& $use(::ItemStack& item, ::Player& player, ::HandSlot handSlot) const;
 
@@ -141,20 +207,29 @@ public:
 
     MCNAPI void $writeUserData(::ItemStackBase const& stack, ::IDataOutput& output) const;
 
-    MCAPI ::HashedString const& $getCooldownCategory() const;
+    LL_PLATVAL_CA(MCAPI, MCNAPI)::HashedString const& $getCooldownCategory() const;
 
     MCNAPI int $getCooldownDuration() const;
 
     MCNAPI ::std::string $buildDescriptionId(::ItemDescriptor const&, ::CompoundTag const* userData) const;
 
+#if !defined(LL_PLAT_A)
     MCAPI void $appendFormattedHovertext(
+        ::ItemStackBase const&               stack,
+        ::Level&                             level,
+        ::Bedrock::Safety::RedactableString& hovertext,
+        bool                                 showCategory
+    ) const;
+#endif
+
+#if defined(LL_PLAT_A)
+    MCNAPI void $appendFormattedHovertext(
         ::ItemStackBase const&               stack,
         ::Level&                             level,
         ::Bedrock::Safety::RedactableString& hovertext,
         bool const                           showCategory
     ) const;
-
-
+#endif
     // NOLINTEND
 
 public:

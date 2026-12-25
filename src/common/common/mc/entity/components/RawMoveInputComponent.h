@@ -10,7 +10,7 @@ struct RawMoveInputComponent {
 public:
     // member variables
     // NOLINTBEGIN
-    ::ll::TypedStorage<4, 16, ::MoveInputState> mRawInput;
-    ::ll::TypedStorage<4, 8, ::Vec2>            mRawMove;
+    ::MoveInputState mRawInput;
+    ::Vec2           mRawMove;
     // NOLINTEND
 };

@@ -19,15 +19,9 @@ class StringPayload : public ::Scripting::IPayload {
 public:
     // member variables
     // NOLINTBEGIN
-    ::ll::UntypedStorage<8, 32> mUnkb38c70;
-    ::ll::UntypedStorage<8, 32> mUnk6d1f1e;
+    ::ll::UntypedStorage<8, LL_PLATVAL_CA(32, 24)> mUnka89d33;
+    ::ll::UntypedStorage<8, LL_PLATVAL_CA(32, 24)> mUnkbd2df2;
     // NOLINTEND
-
-public:
-    // prevent constructor by default
-    StringPayload& operator=(StringPayload const&);
-    StringPayload(StringPayload const&);
-    StringPayload();
 
 public:
     // virtual functions
@@ -48,15 +42,23 @@ public:
     // NOLINTEND
 
 public:
+    // prevent constructor by default
+    // NOLINTBEGIN
+    StringPayload& operator=(StringPayload const&);
+    StringPayload();
+    StringPayload(StringPayload const&);
+    // NOLINTEND
+
+public:
     // constructor thunks
     // NOLINTBEGIN
-    MCNAPI void* $ctor(::std::string scriptName, ::std::string scriptData);
+    MCNAPI void* $constructor(::std::string scriptName, ::std::string scriptData);
     // NOLINTEND
 
 public:
     // destructor thunk
     // NOLINTBEGIN
-    MCNAPI void $dtor();
+    MCNAPI void $destructor();
     // NOLINTEND
 
 public:
@@ -67,8 +69,6 @@ public:
         ::Scripting::StringBasedRuntime&        runtime,
         ::std::optional<::Scripting::Privilege> privilege
     );
-
-
     // NOLINTEND
 
 public:

@@ -25,33 +25,64 @@ public:
 public:
     // member variables
     // NOLINTBEGIN
-    ::ll::TypedStorage<8, 24, ::std::vector<::std::unique_ptr<::SpawnGroupData>>>     mSpawnGroupRegistry;
-    ::ll::TypedStorage<8, 64, ::std::unordered_map<::std::string, ::SpawnGroupData*>> mSpawnGroupLookupMap;
-    ::ll::TypedStorage<8, 8, ::IMinecraftEventing&>                                   mEventing;
+    ::std::vector<::std::unique_ptr<::SpawnGroupData>>     mSpawnGroupRegistry;
+    ::std::unordered_map<::std::string, ::SpawnGroupData*> mSpawnGroupLookupMap;
+    ::IMinecraftEventing&                                  mEventing;
     // NOLINTEND
-
-public:
-    // prevent constructor by default
-    SpawnGroupRegistry& operator=(SpawnGroupRegistry const&);
-    SpawnGroupRegistry(SpawnGroupRegistry const&);
-    SpawnGroupRegistry();
 
 public:
     // virtual functions
     // NOLINTBEGIN
-    virtual ~SpawnGroupRegistry() = default;
+    virtual ~SpawnGroupRegistry();
     // NOLINTEND
 
 public:
     // member functions
     // NOLINTBEGIN
-    MCNAPI void _getResources(
+#if defined(LL_PLAT_A)
+    MCNAPI SpawnGroupRegistry(::ResourcePackManager& resourcePackManager, ::IMinecraftEventing& eventing);
+#endif
+
+    LL_PLATVAL_CA(MCAPI, MCNAPI)
+    void _getResources(
         ::ResourcePackManager& resourcePackManager,
         ::std::function<void(::std::string const&, int, ::BiomeFilterGroup&, ::MobSpawnRules&, ::SemVersion const&)>
             callback
     );
 
-    MCNAPI ::SpawnGroupData const* getSpawnGroup(::std::string const& identifier) const;
+    LL_PLATVAL_CA(MCAPI, MCNAPI)::SpawnGroupData const* getSpawnGroup(::std::string const& identifier) const;
+    // NOLINTEND
+
+public:
+    // special member functions without symbols
+    // NOLINTBEGIN
+#if !defined(LL_PLAT_A)
+    SpawnGroupRegistry(::ResourcePackManager& resourcePackManager, ::IMinecraftEventing& eventing);
+#endif
+    // NOLINTEND
+
+public:
+    // prevent constructor by default
+    // NOLINTBEGIN
+    SpawnGroupRegistry& operator=(SpawnGroupRegistry const&);
+    SpawnGroupRegistry();
+    SpawnGroupRegistry(SpawnGroupRegistry const&);
+    // NOLINTEND
+
+public:
+    // constructor thunks
+    // NOLINTBEGIN
+#if defined(LL_PLAT_A)
+    MCNAPI void* $constructor(::ResourcePackManager& resourcePackManager, ::IMinecraftEventing& eventing);
+#endif
+    // NOLINTEND
+
+public:
+    // destructor thunk
+    // NOLINTBEGIN
+#if defined(LL_PLAT_A)
+    MCNAPI void $destructor();
+#endif
     // NOLINTEND
 
 public:

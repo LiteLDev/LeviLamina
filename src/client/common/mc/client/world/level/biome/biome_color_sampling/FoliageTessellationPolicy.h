@@ -22,8 +22,8 @@ class FoliageTessellationPolicy : public ::BiomeColorSampling::TessellationPolic
 public:
     // member variables
     // NOLINTBEGIN
-    ::ll::TypedStorage<1, 1, ::TintMethod>                                                mTintMethod;
-    ::ll::TypedStorage<8, 8, ::gsl::not_null<int (*)(::Biome const&, ::BlockPos const&)>> mSampler;
+    ::TintMethod                                                mTintMethod;
+    ::gsl::not_null<int (*)(::Biome const&, ::BlockPos const&)> mSampler;
     // NOLINTEND
 
 public:
@@ -36,6 +36,20 @@ public:
         ::BiomeTintCache const* biomeTintCache) const /*override*/;
 
     virtual ::mce::Color get(::Block const&) const /*override*/;
+
+    virtual ~FoliageTessellationPolicy() /*override*/ = default;
+    // NOLINTEND
+
+public:
+    // special member functions without symbols
+    // NOLINTBEGIN
+    explicit FoliageTessellationPolicy(::TintMethod);
+    // NOLINTEND
+
+public:
+    // prevent constructor by default
+    // NOLINTBEGIN
+    FoliageTessellationPolicy();
     // NOLINTEND
 
 public:
@@ -49,6 +63,14 @@ public:
     ) const;
 
     MCNAPI ::mce::Color $get(::Block const&) const;
+    // NOLINTEND
+
+public:
+    // vftables
+    // NOLINTBEGIN
+#if defined(LL_PLAT_A)
+    MCNAPI static void** $vftable();
+#endif
     // NOLINTEND
 };
 

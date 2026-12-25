@@ -13,8 +13,24 @@ struct ColumnBiomes {
 public:
     // member variables
     // NOLINTBEGIN
-    ::ll::TypedStorage<8, 24, ::std::vector<::BiomeIdType>> mBiomes;
-    ::ll::TypedStorage<1, 1, bool>                          mEnumerated;
+    ::std::vector<::BiomeIdType> mBiomes;
+    bool                         mEnumerated;
+    // NOLINTEND
+
+public:
+    // member functions
+    // NOLINTBEGIN
+#if !defined(LL_PLAT_A)
+    MCNAPI ~ColumnBiomes();
+#endif
+    // NOLINTEND
+
+public:
+    // destructor thunk
+    // NOLINTBEGIN
+#if !defined(LL_PLAT_A)
+    MCNAPI void $destructor();
+#endif
     // NOLINTEND
 };
 

@@ -11,7 +11,6 @@
 #include "mc/client/gui/screens/ScreenEvent.h"
 #include "mc/client/gui/screens/TextEditFocusedListener.h"
 #include "mc/deps/core/utility/NonOwnerPointer.h"
-#include "mc/deps/core/utility/pub_sub/Publisher.h"
 #include "mc/deps/core/utility/pub_sub/Subscription.h"
 #include "mc/deps/input/InputMode.h"
 #include "mc/deps/input/enums/ButtonState.h"
@@ -21,6 +20,9 @@
 // auto generated forward declare list
 // clang-format off
 class DataBindingComponent;
+#if defined(LL_PLAT_A)
+class FocusComponent;
+#endif
 class FocusManager;
 class ITTSEventManager;
 class InputComponent;
@@ -41,6 +43,7 @@ class UIMeasureStrategy;
 class UIPropertyBag;
 class UIRenderContext;
 class VisualTree;
+namespace Bedrock::PubSub { template <typename T0, typename T1, auto T2> class Publisher; }
 namespace Bedrock::PubSub::ThreadModel { struct MultiThreaded; }
 // clang-format on
 
@@ -58,6 +61,12 @@ public:
         PostLayout      = 1,
     };
 
+#if defined(LL_PLAT_C)
+    using clock_type = ::std::chrono::steady_clock;
+#endif
+
+    using duration_sec = ::std::chrono::duration<float, ::std::ratio<1, 1>>;
+
     struct DelayedCommand {
     public:
         // DelayedCommand inner types define
@@ -66,8 +75,8 @@ public:
     public:
         // member variables
         // NOLINTBEGIN
-        ::ll::TypedStorage<8, 64, ::std::function<::std::pair<::ui::DirtyFlag, bool>()>> mAction;
-        ::ll::TypedStorage<4, 4, ::ScreenView::DelayedCommandLocation>                   location;
+        ::std::function<::std::pair<::ui::DirtyFlag, bool>()> mAction;
+        ::ScreenView::DelayedCommandLocation                  location;
         // NOLINTEND
     };
 
@@ -75,127 +84,115 @@ public:
     public:
         // member variables
         // NOLINTBEGIN
-        ::ll::TypedStorage<4, 4, int>         mTouchId;
-        ::ll::TypedStorage<4, 8, ::glm::vec2> mPreviousPosition;
-        ::ll::TypedStorage<4, 8, ::glm::vec2> mCurrentPosition;
+        int         mTouchId;
+        ::glm::vec2 mPreviousPosition;
+        ::glm::vec2 mCurrentPosition;
         // NOLINTEND
     };
-
-    using clock_type = ::std::chrono::steady_clock;
-
-    using duration_sec = ::std::chrono::duration<float, ::std::ratio<1, 1>>;
 
 public:
     // member variables
     // NOLINTBEGIN
-    ::ll::TypedStorage<8, 8, ::std::chrono::steady_clock::time_point>        mLastTime;
-    ::ll::TypedStorage<4, 4, float>                                          mTickTime;
-    ::ll::TypedStorage<8, 8, double>                                         mLastRawJoystickEventTime;
-    ::ll::TypedStorage<4, 8, ::glm::vec2>                                    mSize;
-    ::ll::TypedStorage<4, 4, int>                                            mMenuUpButtonId;
-    ::ll::TypedStorage<4, 4, int>                                            mMenuDownButtonId;
-    ::ll::TypedStorage<4, 4, int>                                            mMenuLeftButtonId;
-    ::ll::TypedStorage<4, 4, int>                                            mMenuRightButtonId;
-    ::ll::TypedStorage<4, 4, int>                                            mMenuTabLeftButtonId;
-    ::ll::TypedStorage<4, 4, int>                                            mMenuTabRightButtonId;
-    ::ll::TypedStorage<4, 8, ::std::array<uint, 2>>                          mPointerButtonIds;
-    ::ll::TypedStorage<8, 16, ::std::shared_ptr<::ScreenController>>         mController;
-    ::ll::TypedStorage<8, 8, ::std::unique_ptr<::VisualTree>>                mVisualTree;
-    ::ll::TypedStorage<8, 24, ::std::vector<::std::shared_ptr<::UIControl>>> mAlwaysBindControls;
-    ::ll::TypedStorage<8, 24, ::std::vector<::std::shared_ptr<::UIControl>>> mInputControls;
-    ::ll::TypedStorage<8, 24, ::std::vector<::std::shared_ptr<::UIControl>>> mScrollViewControls;
-    ::ll::TypedStorage<8, 24, ::std::vector<::std::shared_ptr<::UIControl>>> mOutOfModalScopeScrollViewControls;
-    ::ll::TypedStorage<8, 24, ::std::vector<::std::shared_ptr<::UIControl>>> mAnimationControls;
-    ::ll::TypedStorage<8, 24, ::std::vector<::std::shared_ptr<::UIControl>>> mFactoryControls;
-    ::ll::TypedStorage<8, 24, ::std::vector<::std::shared_ptr<::UIControl>>> mTextEditBoxControls;
-    ::ll::TypedStorage<8, 24, ::std::vector<::std::shared_ptr<::UIControl>>> mAlwaysListeningInputControls;
-    ::ll::TypedStorage<8, 24, ::std::vector<::std::shared_ptr<::UIControl>>> mRenderableControls;
-    ::ll::TypedStorage<8, 24, ::std::vector<::std::shared_ptr<::UIControl>>> mFlyingItemRendererControls;
-    ::ll::TypedStorage<8, 24, ::std::vector<::std::shared_ptr<::UIControl>>> mSliderControls;
-    ::ll::TypedStorage<8, 24, ::std::vector<::std::shared_ptr<::UIControl>>> mCustomRendererControls;
-    ::ll::TypedStorage<8, 24, ::std::vector<::std::shared_ptr<::UIControl>>> mCustomFrameUpdateControls;
-    ::ll::TypedStorage<
-        8,
-        16,
-        ::std::map<::std::vector<::std::shared_ptr<::UIControl>>*, ::std::vector<::std::shared_ptr<::UIControl>>>>
-                                                                         mControlsToRemove;
-    ::ll::TypedStorage<8, 8, ::std::unique_ptr<::ScreenRenderBatch>>     mRootRenderBatch;
-    ::ll::TypedStorage<8, 8, ::std::unique_ptr<::UIAnimationController>> mAnimationController;
-    ::ll::TypedStorage<8, 64, ::std::unordered_map<uint, ::std::vector<::std::weak_ptr<::UIControl>>>>
-                                                                                        mReservedButtonUpEvents;
-    ::ll::TypedStorage<8, 16, ::std::weak_ptr<::UIControl>>                             mSelectedControl;
-    ::ll::TypedStorage<4, 4, ::InputMode>                                               mInputMode;
-    ::ll::TypedStorage<8, 8, ::std::unique_ptr<::LayoutManager>>                        mLayoutManager;
-    ::ll::TypedStorage<8, 8, ::std::unique_ptr<::FocusManager>>                         mFocusManager;
-    ::ll::TypedStorage<8, 16, ::std::weak_ptr<::ITTSEventManager>>                      mTTSEventManager;
-    ::ll::TypedStorage<1, 1, bool>                                                      mTextToSpeechEnabled;
-    ::ll::TypedStorage<8, 32, ::std::string>                                            mTTSSectionHeader;
-    ::ll::TypedStorage<4, 4, float>                                                     mCurrentSliderValue;
-    ::ll::TypedStorage<1, 1, bool>                                                      mIsGUIScaleSlider;
-    ::ll::TypedStorage<8, 64, ::std::unordered_map<int, ::ui::CardinalDirection>>       mControllerStickDirections;
-    ::ll::TypedStorage<4, 4, int>                                                       mControllerLastMoved;
-    ::ll::TypedStorage<4, 4, int>                                                       mCursorTick;
-    ::ll::TypedStorage<4, 4, float const>                                               mControllerXThreshold;
-    ::ll::TypedStorage<4, 4, float const>                                               mControllerYThreshold;
-    ::ll::TypedStorage<4, 72, ::glm::vec2[9]>                                           mControllerStickValues;
-    ::ll::TypedStorage<4, 8, ::GamepadCursorData>                                       mGamepadCursorData;
-    ::ll::TypedStorage<4, 8, ::glm::vec2>                                               mGamepadCursorPosition;
-    ::ll::TypedStorage<1, 1, bool>                                                      mHasSetInitialPosition;
-    ::ll::TypedStorage<1, 1, bool>                                                      mGamepadCursorFocusModeEnabled;
-    ::ll::TypedStorage<1, 1, bool>                                                      mGamepadCursorMagnetEnabled;
-    ::ll::TypedStorage<8, 16, ::std::weak_ptr<::UIControl>>                             mGamepadMagnetControl;
-    ::ll::TypedStorage<4, 4, float>                                                     mGamepadMoveTime;
-    ::ll::TypedStorage<4, 8, ::glm::vec2>                                               mGamepadTrackedDirection;
-    ::ll::TypedStorage<1, 1, bool>                                                      mGamepadHasTapped;
-    ::ll::TypedStorage<4, 20, ::ScreenView::TouchPadData>                               mTouchPadData;
-    ::ll::TypedStorage<4, 8, ::glm::vec2>                                               mPointerLocationPrevious;
-    ::ll::TypedStorage<8, 8, ::std::chrono::steady_clock::time_point>                   mLastPointInTime;
-    ::ll::TypedStorage<8, 8, ::std::chrono::steady_clock::time_point>                   mCurrentTime;
-    ::ll::TypedStorage<8, 8, ::std::chrono::nanoseconds>                                mTimeAccumulator;
-    ::ll::TypedStorage<8, 16, ::std::optional<::std::chrono::steady_clock::time_point>> mScreenEntranceTime;
-    ::ll::TypedStorage<8, 16, ::std::optional<::std::chrono::nanoseconds>>              mTimeToFirstRender;
-    ::ll::TypedStorage<4, 4, ::std::chrono::duration<float, ::std::ratio<1, 1>> const>  mFixedAnimationUpdateRate;
-    ::ll::TypedStorage<4, 4, float>                                                     mKeyboardHeight;
-    ::ll::TypedStorage<1, 1, bool>                                                      mShouldShowKeyboard;
-    ::ll::TypedStorage<1, 1, bool>                                                      mInitKeyboard;
-    ::ll::TypedStorage<4, 4, float>                                                     mCurrentObfuscateTime;
-    ::ll::TypedStorage<8, 8, ::KeyboardManager&>                                        mKeyboardManager;
-    ::ll::TypedStorage<8, 24, ::std::vector<::RectangleArea>>                           mInputAreas;
-    ::ll::TypedStorage<8, 8, ::UIMeasureStrategy&>                                      mMeasureStrategy;
-    ::ll::TypedStorage<1, 1, bool>                                                      mCanMoveFocus;
-    ::ll::TypedStorage<1, 1, ::FocusImpact>                                             mNextFocusAction;
-    ::ll::TypedStorage<8, 16, ::std::shared_ptr<::UIControlFactory>>                    mControlFactory;
-    ::ll::TypedStorage<8, 40, ::std::queue<::ScreenEvent, ::std::deque<::ScreenEvent>>> mAnimationEvents;
-    ::ll::TypedStorage<8, 40, ::std::queue<::ScreenEvent, ::std::deque<::ScreenEvent>>> mCustomRendererEvents;
-    ::ll::TypedStorage<4, 8, ::glm::vec2>                                               mStartLocation;
-    ::ll::TypedStorage<4, 4, float>                                                     mTimeUntilNextPointerHeldEvent;
-    ::ll::TypedStorage<4, 4, float>                                        mDelayBetweenEachPointerHeldEvent;
-    ::ll::TypedStorage<1, 1, bool>                                         mShouldSendPointerHeldEvents;
-    ::ll::TypedStorage<8, 24, ::std::vector<::ScreenView::DelayedCommand>> mDelayedCommands;
-    ::ll::TypedStorage<8, 8, ::std::unique_ptr<::ScreenViewProxy>>         mProxy;
-    ::ll::TypedStorage<8, 40, ::std::queue<::std::string, ::std::deque<::std::string>>> mQueuedTextChange;
-    ::ll::TypedStorage<1, 1, bool>                                                      mIsExiting;
-    ::ll::TypedStorage<1, 1, bool>                                                      mIsEntering;
-    ::ll::TypedStorage<1, 1, bool>                                                      mIsInitialized;
-    ::ll::TypedStorage<1, 1, bool>                                                      mHasFocus;
-    ::ll::TypedStorage<1, 1, bool>                                                      mHasHadFocus;
-    ::ll::TypedStorage<1, 1, bool>                                                      mIsTerminating;
-    ::ll::TypedStorage<1, 1, bool>                                                      mDirectionalButtonWasPressed;
-    ::ll::TypedStorage<1, 1, bool>                                                      mDelayedFocusRefresh;
-    ::ll::TypedStorage<1, 1, ::TextEditFocusedListener>                                 mTextEditFocusedListener;
-    ::ll::TypedStorage<8, 24, ::Bedrock::NonOwnerPointer<::ScreenLoadTimeTracker>>      mScreenLoadTimeTracker;
-    ::ll::TypedStorage<8, 16, ::Bedrock::PubSub::Subscription>                          mFocusChangeSub;
+    ::std::chrono::steady_clock::time_point       mLastTime;
+    float                                         mTickTime;
+    double                                        mLastRawJoystickEventTime;
+    ::glm::vec2                                   mSize;
+    int                                           mMenuUpButtonId;
+    int                                           mMenuDownButtonId;
+    int                                           mMenuLeftButtonId;
+    int                                           mMenuRightButtonId;
+    int                                           mMenuTabLeftButtonId;
+    int                                           mMenuTabRightButtonId;
+    ::std::array<uint, 2>                         mPointerButtonIds;
+    ::std::shared_ptr<::ScreenController>         mController;
+    ::std::unique_ptr<::VisualTree>               mVisualTree;
+    ::std::vector<::std::shared_ptr<::UIControl>> mAlwaysBindControls;
+    ::std::vector<::std::shared_ptr<::UIControl>> mInputControls;
+    ::std::vector<::std::shared_ptr<::UIControl>> mScrollViewControls;
+    ::std::vector<::std::shared_ptr<::UIControl>> mOutOfModalScopeScrollViewControls;
+    ::std::vector<::std::shared_ptr<::UIControl>> mAnimationControls;
+    ::std::vector<::std::shared_ptr<::UIControl>> mFactoryControls;
+    ::std::vector<::std::shared_ptr<::UIControl>> mTextEditBoxControls;
+    ::std::vector<::std::shared_ptr<::UIControl>> mAlwaysListeningInputControls;
+    ::std::vector<::std::shared_ptr<::UIControl>> mRenderableControls;
+    ::std::vector<::std::shared_ptr<::UIControl>> mFlyingItemRendererControls;
+    ::std::vector<::std::shared_ptr<::UIControl>> mSliderControls;
+    ::std::vector<::std::shared_ptr<::UIControl>> mCustomRendererControls;
+    ::std::vector<::std::shared_ptr<::UIControl>> mCustomFrameUpdateControls;
+    ::std::map<::std::vector<::std::shared_ptr<::UIControl>>*, ::std::vector<::std::shared_ptr<::UIControl>>>
+                                                                            mControlsToRemove;
+    ::std::unique_ptr<::ScreenRenderBatch>                                  mRootRenderBatch;
+    ::std::unique_ptr<::UIAnimationController>                              mAnimationController;
+    ::std::unordered_map<uint, ::std::vector<::std::weak_ptr<::UIControl>>> mReservedButtonUpEvents;
+    ::std::weak_ptr<::UIControl>                                            mSelectedControl;
+    ::InputMode                                                             mInputMode;
+    ::std::unique_ptr<::LayoutManager>                                      mLayoutManager;
+    ::std::unique_ptr<::FocusManager>                                       mFocusManager;
+    ::std::weak_ptr<::ITTSEventManager>                                     mTTSEventManager;
+    bool                                                                    mTextToSpeechEnabled;
+    ::std::string                                                           mTTSSectionHeader;
+    float                                                                   mCurrentSliderValue;
+    bool                                                                    mIsGUIScaleSlider;
+    ::std::unordered_map<int, ::ui::CardinalDirection>                      mControllerStickDirections;
+    int                                                                     mControllerLastMoved;
+    int                                                                     mCursorTick;
+    float const                                                             mControllerXThreshold;
+    float const                                                             mControllerYThreshold;
+    ::glm::vec2                                                             mControllerStickValues[9];
+    ::GamepadCursorData                                                     mGamepadCursorData;
+    ::glm::vec2                                                             mGamepadCursorPosition;
+    bool                                                                    mHasSetInitialPosition;
+    bool                                                                    mGamepadCursorFocusModeEnabled;
+    bool                                                                    mGamepadCursorMagnetEnabled;
+    ::std::weak_ptr<::UIControl>                                            mGamepadMagnetControl;
+    float                                                                   mGamepadMoveTime;
+    ::glm::vec2                                                             mGamepadTrackedDirection;
+    bool                                                                    mGamepadHasTapped;
+    ::ScreenView::TouchPadData                                              mTouchPadData;
+    ::glm::vec2                                                             mPointerLocationPrevious;
+    ::std::chrono::steady_clock::time_point                                 mLastPointInTime;
+    ::std::chrono::steady_clock::time_point                                 mCurrentTime;
+    ::std::chrono::nanoseconds                                              mTimeAccumulator;
+    ::std::optional<::std::chrono::steady_clock::time_point>                mScreenEntranceTime;
+    ::std::optional<::std::chrono::nanoseconds>                             mTimeToFirstRender;
+    ::std::chrono::duration<float, ::std::ratio<1, 1>> const                mFixedAnimationUpdateRate;
+    float                                                                   mKeyboardHeight;
+    bool                                                                    mShouldShowKeyboard;
+    bool                                                                    mInitKeyboard;
+    float                                                                   mCurrentObfuscateTime;
+    ::KeyboardManager&                                                      mKeyboardManager;
+    ::std::vector<::RectangleArea>                                          mInputAreas;
+    ::UIMeasureStrategy&                                                    mMeasureStrategy;
+    bool                                                                    mCanMoveFocus;
+    ::FocusImpact                                                           mNextFocusAction;
+    ::std::shared_ptr<::UIControlFactory>                                   mControlFactory;
+    ::std::queue<::ScreenEvent, ::std::deque<::ScreenEvent>>                mAnimationEvents;
+    ::std::queue<::ScreenEvent, ::std::deque<::ScreenEvent>>                mCustomRendererEvents;
+    ::glm::vec2                                                             mStartLocation;
+    float                                                                   mTimeUntilNextPointerHeldEvent;
+    float                                                                   mDelayBetweenEachPointerHeldEvent;
+    bool                                                                    mShouldSendPointerHeldEvents;
+    ::std::vector<::ScreenView::DelayedCommand>                             mDelayedCommands;
+    ::std::unique_ptr<::ScreenViewProxy>                                    mProxy;
+    ::std::queue<::std::string, ::std::deque<::std::string>>                mQueuedTextChange;
+    bool                                                                    mIsExiting;
+    bool                                                                    mIsEntering;
+    bool                                                                    mIsInitialized;
+    bool                                                                    mHasFocus;
+    bool                                                                    mHasHadFocus;
+    bool                                                                    mIsTerminating;
+    bool                                                                    mDirectionalButtonWasPressed;
+    bool                                                                    mDelayedFocusRefresh;
+    ::TextEditFocusedListener                                               mTextEditFocusedListener;
+    ::Bedrock::NonOwnerPointer<::ScreenLoadTimeTracker>                     mScreenLoadTimeTracker;
+    ::Bedrock::PubSub::Subscription                                         mFocusChangeSub;
     // NOLINTEND
-
-public:
-    // prevent constructor by default
-    ScreenView& operator=(ScreenView const&);
-    ScreenView(ScreenView const&);
-    ScreenView();
 
 public:
     // member functions
     // NOLINTBEGIN
+    LL_PLATVAL_SC(MCNAPI, MCAPI) ~ScreenView();
+
     MCNAPI void _adjustScrollToControl(::UIControl& control);
 
     MCNAPI void
@@ -205,8 +202,15 @@ public:
 
     MCNAPI void _bindData(bool doAllBinds);
 
+#if defined(LL_PLAT_C)
+    MCNAPI void
+    _changeInputControlCollection(::UIControl& control, ::ControlCollectionChange change, bool isRemoveCallback);
+#endif
+
+#if defined(LL_PLAT_A)
     MCNAPI void
     _changeInputControlCollection(::UIControl& control, ::ControlCollectionChange change, bool const isRemoveCallback);
+#endif
 
     MCNAPI void _debugRenderControl(::UIRenderContext& context, ::UIControl const& control) const;
 
@@ -220,7 +224,8 @@ public:
 
     MCNAPI void _executeDelayedCommands(::ScreenView::DelayedCommandLocation location);
 
-    MCAPI void _fireSelectedStateChangeEvent(::TextEditComponent const& textEditComponent, bool state);
+    LL_PLATVAL_SC(MCNAPI, MCAPI)
+    void _fireSelectedStateChangeEvent(::TextEditComponent const& textEditComponent, bool state);
 
     MCNAPI void _fireTextChangedEvent(
         bool                  finished,
@@ -243,7 +248,8 @@ public:
 
     MCNAPI void _handleDirtyVisualTree(bool overrideFocusControl, bool doAllBinds);
 
-    MCAPI void _handlePointerLocation(
+    LL_PLATVAL_SC(MCNAPI, MCAPI)
+    void _handlePointerLocation(
         ::glm::vec2 const& position,
         ::FocusImpact      focusImpact,
         bool               forceHandleWhenMotionless,
@@ -251,6 +257,12 @@ public:
     );
 
     MCNAPI void _handleStickScrolling(::DirectionId directionId);
+
+#if defined(LL_PLAT_A)
+    MCNAPI bool _isFocusEnabled(::std::shared_ptr<::UIControl> const& control) const;
+
+    MCNAPI bool _isFocusable(::FocusComponent const& focus) const;
+#endif
 
     MCNAPI void _processControllerDirection(::DirectionId directionId);
 
@@ -268,19 +280,37 @@ public:
 
     MCNAPI void _resetFocusedControl();
 
+#if defined(LL_PLAT_C)
+    MCNAPI void
+    _resetInputControl(::UIControl& control, ::InputComponent* const inputComponent, bool handleModalChange);
+#endif
+
+#if defined(LL_PLAT_A)
     MCNAPI void
     _resetInputControl(::UIControl& control, ::InputComponent* const inputComponent, bool const handleModalChange);
+#endif
 
     MCNAPI void _scrollToGridItem(::UIControl* gridControl, int itemIndex, int numItems);
 
     MCNAPI void _selectControl(::UIControl& control, bool isHandlingTextChar);
 
+#if defined(LL_PLAT_C)
+    MCNAPI void _selectNextFocusObject(
+        ::ui::CardinalDirection direction,
+        bool                    overrideOrigin,
+        ::glm::vec2             overridePos,
+        bool                    isRightStickScrolling
+    );
+#endif
+
+#if defined(LL_PLAT_A)
     MCNAPI void _selectNextFocusObject(
         ::ui::CardinalDirection direction,
         bool                    overrideOrigin,
         ::glm::vec2 const       overridePos,
         bool                    isRightStickScrolling
     );
+#endif
 
     MCNAPI void _sendScrollEvent(::UIControl& parent, float delta) const;
 
@@ -291,6 +321,10 @@ public:
     MCNAPI void _switchTabToTargetIndex(::std::vector<::std::shared_ptr<::UIControl>>& tabControls, int targetIndex);
 
     MCNAPI bool _updateControlCollections(bool overrideFocusControl);
+
+#if defined(LL_PLAT_A)
+    MCNAPI void _updateFocusActivationState();
+#endif
 
     MCNAPI void
     _updateFocusControl(bool forceUpdate, bool forceFocusToAdjust, bool isRightStickScrolling, bool isHandlingTextChar);
@@ -303,22 +337,50 @@ public:
 
     MCNAPI ::std::string getRoute() const;
 
-    MCAPI ::std::string getScreenName() const;
+    LL_PLATVAL_SC(MCNAPI, MCAPI)::std::string getScreenName() const;
 
-    MCAPI void handleButtonEvent(uint buttonId, ::ButtonState buttonState, ::FocusImpact focusImpact);
+    LL_PLATVAL_SC(MCNAPI, MCAPI)
+    void handleButtonEvent(uint buttonId, ::ButtonState buttonState, ::FocusImpact focusImpact);
 
     MCNAPI bool
     handlePointerLocation(::glm::vec2 const& position, bool forceMotionlessPointer, ::FocusImpact focusImpact);
 
     MCNAPI bool isGamepadDeflectionModeEnabled() const;
 
-    MCAPI void render(::UIRenderContext& uiRenderContext);
+    LL_PLATVAL_SC(MCNAPI, MCAPI) void render(::UIRenderContext& uiRenderContext);
 
     MCNAPI void resize();
 
+#if defined(LL_PLAT_C)
     MCNAPI void setInitialized();
+#endif
 
-    MCAPI ~ScreenView();
+#if defined(LL_PLAT_A)
+    MCNAPI bool _isFocusMagnetEnabled(::std::shared_ptr<::UIControl> const& control) const;
+#endif
+    // NOLINTEND
+
+public:
+    // special member functions without symbols
+    // NOLINTBEGIN
+    ScreenView(
+        ::KeyboardManager&,
+        ::std::shared_ptr<::ScreenController>,
+        ::std::unique_ptr<::VisualTree>,
+        ::std::shared_ptr<::UIControlFactory>,
+        ::UIMeasureStrategy&,
+        ::std::unique_ptr<::LayoutManager>,
+        ::GamepadCursorData,
+        ::std::weak_ptr<::ITTSEventManager>
+    );
+    // NOLINTEND
+
+public:
+    // prevent constructor by default
+    // NOLINTBEGIN
+    ScreenView& operator=(ScreenView const&);
+    ScreenView();
+    ScreenView(ScreenView const&);
     // NOLINTEND
 
 public:
@@ -329,9 +391,23 @@ public:
         ::std::weak_ptr<::UIControl> const& stateControl
     );
 
+#if defined(LL_PLAT_C)
     MCNAPI static bool _isFocusMagnetEnabled(::std::shared_ptr<::UIControl> const& control);
+#endif
 
     MCNAPI static bool _shouldBindChildren(bool doAllBinds, ::UIControl& control, ::DataBindingComponent& dataBinding);
+
+#if defined(LL_PLAT_A)
+    MCNAPI static bool isDebugRendering();
+
+    MCNAPI static bool isDebuggingFocus();
+
+    MCNAPI static void setDebugFocus(bool debugFocus);
+
+    MCNAPI static void setDebugRendering(bool isDebugRendering);
+
+    MCNAPI static ::Bedrock::PubSub::Subscription subscribeForDebugChanges(::std::function<void()> callback);
+#endif
     // NOLINTEND
 
 public:
@@ -348,6 +424,6 @@ public:
 public:
     // destructor thunk
     // NOLINTBEGIN
-    MCAPI void $dtor();
+    LL_PLATVAL_SC(MCNAPI, MCAPI) void $destructor();
     // NOLINTEND
 };

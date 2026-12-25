@@ -3,18 +3,42 @@
 #include "mc/_HeaderOutputPredefine.h"
 
 // auto generated inclusion list
-#include "mc/util/BidirectionalUnorderedMap.h"
+#if defined(LL_PLAT_S)
+#include "mc/world/Container.h"
+#include "mc/world/ContainerContentChangeListener.h"
+#include "mc/world/containers/ContainerEnumName.h"
+#include "mc/world/inventory/network/IPlayerContainerSetter.h"
+#include "mc/world/inventory/network/ISparseContainerSetListener.h"
+#include "mc/world/inventory/network/ItemStackNetIdVariant.h"
+#endif
 #include "mc/world/inventory/network/SparseContainer.h"
+#if defined(LL_PLAT_S)
 #include "mc/world/inventory/network/TypedClientNetId.h"
 #include "mc/world/inventory/network/TypedServerNetId.h"
+#endif
+#include "mc/world/inventory/simulation/SparseContainerBackingSetType.h"
+#if defined(LL_PLAT_S)
+#include "mc/world/item/ItemStack.h"
+#include "mc/world/item/ItemStackBase.h"
+#endif
 
 // auto generated forward declare list
 // clang-format off
+#if !defined(LL_PLAT_S)
+class Container;
+class IPlayerContainerSetter;
+class ISparseContainerSetListener;
 class ItemStack;
 class Player;
-struct ItemStackNetIdTag;
-struct ItemStackRequestIdTag;
 namespace Bedrock::Safety { class RedactableString; }
+#endif
+struct ItemStackNetIdTag;
+#if !defined(LL_PLAT_S)
+struct ItemStackRequestIdTag;
+template <typename T0, typename T1, T1 T2> class TypedClientNetId;
+template <typename T0, typename T1, T1 T2> class TypedServerNetId;
+#endif
+template <typename T0, typename T1> class BidirectionalUnorderedMap;
 // clang-format on
 
 class SparseContainerClient : public ::SparseContainer {
@@ -29,15 +53,31 @@ public:
 public:
     // virtual functions
     // NOLINTBEGIN
+#if defined(LL_PLAT_S)
     virtual ~SparseContainerClient() /*override*/ = default;
+#endif
+
+#if !defined(LL_PLAT_S)
+    virtual ~SparseContainerClient() /*override*/;
+#endif
     // NOLINTEND
 
 public:
     // member functions
     // NOLINTBEGIN
+#if defined(LL_PLAT_A)
+    MCNAPI SparseContainerClient(
+        ::Container&                                     backingContainer,
+        ::SparseContainerBackingSetType                  backingSetType,
+        bool                                             isItemStackNetManagerEnabled,
+        ::std::unique_ptr<::ISparseContainerSetListener> netManagerSetter,
+        ::std::unique_ptr<::IPlayerContainerSetter>      playerSetter
+    );
+#endif
+
     MCNAPI void _networkUpdateItem(int slot, ::ItemStack const& newItem);
 
-#ifdef LL_PLAT_C
+#if !defined(LL_PLAT_S)
     MCNAPI void _pushHistoricPredictionItem(
         int                                        slot,
         int                                        amount,
@@ -66,9 +106,29 @@ public:
     // NOLINTEND
 
 public:
+    // special member functions without symbols
+    // NOLINTBEGIN
+#if !defined(LL_PLAT_A)
+    SparseContainerClient(
+        ::Container&                                     backingContainer,
+        ::SparseContainerBackingSetType                  backingSetType,
+        bool                                             isItemStackNetManagerEnabled,
+        ::std::unique_ptr<::ISparseContainerSetListener> netManagerSetter,
+        ::std::unique_ptr<::IPlayerContainerSetter>      playerSetter
+    );
+#endif
+    // NOLINTEND
+
+public:
+    // prevent constructor by default
+    // NOLINTBEGIN
+    SparseContainerClient();
+    // NOLINTEND
+
+public:
     // static functions
     // NOLINTBEGIN
-#ifdef LL_PLAT_C
+#if !defined(LL_PLAT_S)
     MCNAPI static ::std::string const
     getPushSlotPredictionResultName(::SparseContainerClient::PushSlotPredictionResult result);
 #endif
@@ -82,10 +142,32 @@ public:
     // NOLINTEND
 
 public:
+    // constructor thunks
+    // NOLINTBEGIN
+#if defined(LL_PLAT_A)
+    MCNAPI void* $constructor(
+        ::Container&                                     backingContainer,
+        ::SparseContainerBackingSetType                  backingSetType,
+        bool                                             isItemStackNetManagerEnabled,
+        ::std::unique_ptr<::ISparseContainerSetListener> netManagerSetter,
+        ::std::unique_ptr<::IPlayerContainerSetter>      playerSetter
+    );
+#endif
+    // NOLINTEND
+
+public:
     // vftables
     // NOLINTBEGIN
-    MCNAPI static void** $vftableForContainerContentChangeListener();
-
+#if defined(LL_PLAT_C)
     MCNAPI static void** $vftableForContainer();
+#endif
+
+#if !defined(LL_PLAT_S)
+    MCNAPI static void** $vftableForContainerContentChangeListener();
+#endif
+
+#if defined(LL_PLAT_A)
+    MCNAPI static void** $vftable();
+#endif
     // NOLINTEND
 };

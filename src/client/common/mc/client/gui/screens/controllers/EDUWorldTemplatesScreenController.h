@@ -19,22 +19,18 @@ class EduWorldTemplatesScreenController : public ::MainMenuScreenController {
 public:
     // member variables
     // NOLINTBEGIN
-    ::ll::TypedStorage<8, 16, ::std::shared_ptr<::PlayScreenModel>>   mPlayScreenModel;
-    ::ll::TypedStorage<8, 16, ::std::shared_ptr<::LibraryCollection>> mLibraryCollection;
-    ::ll::TypedStorage<1, 1, bool>                                    mScreenNeedsRefresh;
-    ::ll::TypedStorage<8, 32, ::std::string>                          mSearchString;
-    ::ll::TypedStorage<8, 24, ::std::vector<uint64>>                  mMatchedTemplates;
-    ::ll::TypedStorage<8, 8, uint64>                                  mLocalTemplateCount;
+    ::std::shared_ptr<::PlayScreenModel>   mPlayScreenModel;
+    ::std::shared_ptr<::LibraryCollection> mLibraryCollection;
+    bool                                   mScreenNeedsRefresh;
+    ::std::string                          mSearchString;
+    ::std::vector<uint64>                  mMatchedTemplates;
+    uint64                                 mLocalTemplateCount;
     // NOLINTEND
-
-public:
-    // prevent constructor by default
-    EduWorldTemplatesScreenController();
 
 public:
     // virtual functions
     // NOLINTBEGIN
-    virtual ~EduWorldTemplatesScreenController() /*override*/ = default;
+    virtual ~EduWorldTemplatesScreenController() /*override*/;
 
     virtual void onOpen() /*override*/;
 
@@ -48,23 +44,53 @@ public:
 
     MCNAPI void _createOrDeleteTemplate(::UIPropertyBag& bag, ::EduScreenHelpers::InstanceType instanceType);
 
+#if defined(LL_PLAT_A)
+    MCNAPI void _registerBindings();
+
+    MCNAPI void _registerEventHandlers();
+
+    MCNAPI void _registerNestedControls();
+
+    MCNAPI void _registerSubcontrollers();
+#endif
+
     MCNAPI void _useTemplate(
         ::PackManifest const&            manifest,
         ::EduScreenHelpers::InstanceType type,
         ::std::string_view               templateName
     );
+
+#if defined(LL_PLAT_A)
+    MCNAPI uint64 _getTileIndex(::UIPropertyBag& bag) const;
+#endif
+    // NOLINTEND
+
+public:
+    // prevent constructor by default
+    // NOLINTBEGIN
+    EduWorldTemplatesScreenController();
     // NOLINTEND
 
 public:
     // static functions
     // NOLINTBEGIN
+#if defined(LL_PLAT_C)
     MCNAPI static uint64 _getTileIndex(::UIPropertyBag& bag);
+#endif
     // NOLINTEND
 
 public:
     // constructor thunks
     // NOLINTBEGIN
-    MCNAPI void* $ctor(::std::shared_ptr<::PlayScreenModel> model);
+    MCNAPI void* $constructor(::std::shared_ptr<::PlayScreenModel> model);
+    // NOLINTEND
+
+public:
+    // destructor thunk
+    // NOLINTBEGIN
+#if defined(LL_PLAT_A)
+    MCNAPI void $destructor();
+#endif
     // NOLINTEND
 
 public:
@@ -73,5 +99,15 @@ public:
     MCNAPI void $onOpen();
 
     MCNAPI ::ui::DirtyFlag $tick();
+    // NOLINTEND
+
+public:
+    // vftables
+    // NOLINTBEGIN
+#if defined(LL_PLAT_A)
+    MCNAPI static void** $vftable();
+
+    MCNAPI static void** $vftableForEnableNonOwnerReferences();
+#endif
     // NOLINTEND
 };

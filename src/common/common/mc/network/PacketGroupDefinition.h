@@ -31,20 +31,17 @@ public:
         public:
             // member variables
             // NOLINTBEGIN
-            ::ll::TypedStorage<8, 24, ::std::vector<::MinecraftPacketIds>>       packetIds;
-            ::ll::TypedStorage<8, 8, ::std::unique_ptr<::IPacketLimitAlgorithm>> algorithm;
+            ::std::vector<::MinecraftPacketIds>        packetIds;
+            ::std::unique_ptr<::IPacketLimitAlgorithm> algorithm;
             // NOLINTEND
         };
 
     public:
         // member variables
         // NOLINTBEGIN
-        ::ll::TypedStorage<
-            8,
-            64,
-            ::std::unordered_map<::MinecraftPacketIds, ::std::vector<::std::unique_ptr<::IPacketLimitAlgorithm>>>>
-                                                                             mBasicPacketGroups;
-        ::ll::TypedStorage<8, 8, ::std::unique_ptr<::IPacketLimitAlgorithm>> mDefaultAlgorithm;
+        ::std::unordered_map<::MinecraftPacketIds, ::std::vector<::std::unique_ptr<::IPacketLimitAlgorithm>>>
+                                                   mBasicPacketGroups;
+        ::std::unique_ptr<::IPacketLimitAlgorithm> mDefaultAlgorithm;
         // NOLINTEND
 
     public:
@@ -56,18 +53,56 @@ public:
     public:
         // member functions
         // NOLINTBEGIN
+        MCNAPI ~PacketGroupBuilder();
+
         MCNAPI void addPacketAlgorithm(
             ::std::vector<::MinecraftPacketIds> const& packetIds,
             ::std::unique_ptr<::IPacketLimitAlgorithm> algorithm
         );
+
+#if defined(LL_PLAT_A)
+        MCNAPI void
+        addPacketAlgorithm(::MinecraftPacketIds packetId, ::std::unique_ptr<::IPacketLimitAlgorithm> algorithm);
+
+        MCNAPI ::std::unique_ptr<::PacketGroupDefinition> createGroupDefinition() const;
+
+        MCNAPI void setDefaultAlgorithm(::std::unique_ptr<::IPacketLimitAlgorithm> algorithm);
+#endif
+        // NOLINTEND
+
+    public:
+        // special member functions without symbols
+        // NOLINTBEGIN
+        PacketGroupBuilder() = default;
+
+        explicit PacketGroupBuilder(
+            ::std::initializer_list<::PacketGroupDefinition::PacketGroupBuilder::AlgorithmEntry>&&
+        );
+        // NOLINTEND
+
+    public:
+        // destructor thunk
+        // NOLINTBEGIN
+        MCNAPI void $destructor();
         // NOLINTEND
     };
 
 public:
     // member variables
     // NOLINTBEGIN
-    ::ll::TypedStorage<8, 64, ::std::unordered_map<::MinecraftPacketIds, ::std::unique_ptr<::IPacketLimitAlgorithm>>>
-                                                                         mPacketGroups;
-    ::ll::TypedStorage<8, 8, ::std::unique_ptr<::IPacketLimitAlgorithm>> mDefaultAlgorithm;
+    ::std::unordered_map<::MinecraftPacketIds, ::std::unique_ptr<::IPacketLimitAlgorithm>> mPacketGroups;
+    ::std::unique_ptr<::IPacketLimitAlgorithm>                                             mDefaultAlgorithm;
+    // NOLINTEND
+
+public:
+    // member functions
+    // NOLINTBEGIN
+    MCNAPI ~PacketGroupDefinition();
+    // NOLINTEND
+
+public:
+    // destructor thunk
+    // NOLINTBEGIN
+    MCNAPI void $destructor();
     // NOLINTEND
 };

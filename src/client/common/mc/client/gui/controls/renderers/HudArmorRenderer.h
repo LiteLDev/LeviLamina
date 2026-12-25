@@ -21,30 +21,30 @@ class HudArmorRenderer : public ::MinecraftUICustomRenderer {
 public:
     // HudArmorRenderer inner types define
     enum class ArmorType : int {
-        Full  = 0,
-        Half  = 1,
-        Empty = 2,
-        Count = 3,
+        FULL  = 0,
+        HALF  = 1,
+        EMPTY = 2,
+        COUNT = 3,
     };
 
 public:
     // member variables
     // NOLINTBEGIN
-    ::ll::TypedStorage<1, 1, bool>                                mHasLoadedTextures;
-    ::ll::TypedStorage<8, 8, uint64>                              mNumFullIcons;
-    ::ll::TypedStorage<8, 8, uint64>                              mNumHalfIcons;
-    ::ll::TypedStorage<8, 8, uint64>                              mNumEmptyIcons;
-    ::ll::TypedStorage<4, 4, float>                               mArmorHeightOffset;
-    ::ll::TypedStorage<8, 96, ::std::array<::mce::TexturePtr, 3>> mArmorTextures;
-    ::ll::TypedStorage<8, 1824, ::std::array<::mce::Mesh, 3>>     mArmorMeshes;
-    ::ll::TypedStorage<4, 120, ::std::array<::glm::vec3, 10>>     mIconPosition;
-    ::ll::TypedStorage<4, 16, ::RectangleArea>                    mRenderAABB;
+    bool                               mHasLoadedTextures;
+    uint64                             mNumFullIcons;
+    uint64                             mNumHalfIcons;
+    uint64                             mNumEmptyIcons;
+    float                              mArmorHeightOffset;
+    ::std::array<::mce::TexturePtr, 3> mArmorTextures;
+    ::std::array<::mce::Mesh, 3>       mArmorMeshes;
+    ::std::array<::glm::vec3, 10>      mIconPosition;
+    ::RectangleArea                    mRenderAABB;
     // NOLINTEND
 
 public:
     // virtual functions
     // NOLINTBEGIN
-    virtual ~HudArmorRenderer() /*override*/ = default;
+    virtual ~HudArmorRenderer() /*override*/;
 
     virtual ::std::shared_ptr<::UICustomRenderer> clone() const /*override*/;
 
@@ -63,7 +63,15 @@ public:
 public:
     // constructor thunks
     // NOLINTBEGIN
-    MCNAPI void* $ctor();
+    MCNAPI void* $constructor();
+    // NOLINTEND
+
+public:
+    // destructor thunk
+    // NOLINTBEGIN
+#if defined(LL_PLAT_A)
+    MCNAPI void $destructor();
+#endif
     // NOLINTEND
 
 public:
@@ -71,8 +79,17 @@ public:
     // NOLINTBEGIN
     MCNAPI ::std::shared_ptr<::UICustomRenderer> $clone() const;
 
-    MCAPI void $render(::MinecraftUIRenderContext& renderContext, ::IClientInstance&, ::UIControl& owner, int);
+    LL_PLATVAL_SC(MCNAPI, MCAPI)
+    void $render(::MinecraftUIRenderContext& renderContext, ::IClientInstance&, ::UIControl& owner, int);
 
     MCNAPI bool $update(::IClientInstance& client, ::UIControl& owner, ::UIScene const& scene);
+    // NOLINTEND
+
+public:
+    // vftables
+    // NOLINTBEGIN
+#if defined(LL_PLAT_A)
+    MCNAPI static void** $vftable();
+#endif
     // NOLINTEND
 };

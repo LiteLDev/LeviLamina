@@ -11,8 +11,20 @@ struct BlockChange {
 public:
     // member variables
     // NOLINTBEGIN
-    ::ll::TypedStorage<4, 4, int>            mUpdateFlags;
-    ::ll::TypedStorage<8, 8, ::Block const*> mOldBlock;
-    ::ll::TypedStorage<8, 8, ::Block const*> mNewBlock;
+    int            mUpdateFlags;
+    ::Block const* mOldBlock;
+    ::Block const* mNewBlock;
+    // NOLINTEND
+
+public:
+    // special member functions without symbols
+    // NOLINTBEGIN
+    BlockChange(int, ::Block const&, ::Block const&);
+    // NOLINTEND
+
+public:
+    // prevent constructor by default
+    // NOLINTBEGIN
+    BlockChange();
     // NOLINTEND
 };

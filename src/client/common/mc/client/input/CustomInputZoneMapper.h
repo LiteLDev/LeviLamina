@@ -25,11 +25,11 @@ public:
 public:
     // member variables
     // NOLINTBEGIN
-    ::ll::TypedStorage<8, 8, ::std::unique_ptr<::TouchControlSet>>  mTouchControlSet;
-    ::ll::TypedStorage<4, 4, int>                                   mYAxisInversionFactor;
-    ::ll::TypedStorage<8, 24, ::std::vector<::std::pair<int, int>>> mTouchIdsWithFlags;
-    ::ll::TypedStorage<4, 4, int>                                   mPrimaryGameControllerId;
-    ::ll::TypedStorage<4, 4, ::InputMode>                           mLastInputMode;
+    ::std::unique_ptr<::TouchControlSet> mTouchControlSet;
+    int                                  mYAxisInversionFactor;
+    ::std::vector<::std::pair<int, int>> mTouchIdsWithFlags;
+    int                                  mPrimaryGameControllerId;
+    ::InputMode                          mLastInputMode;
     // NOLINTEND
 
 public:
@@ -63,19 +63,31 @@ public:
 public:
     // member functions
     // NOLINTBEGIN
+#if defined(LL_PLAT_C)
     MCNAPI CustomInputZoneMapper();
+#endif
+    // NOLINTEND
+
+public:
+    // special member functions without symbols
+    // NOLINTBEGIN
+#if defined(LL_PLAT_A)
+    CustomInputZoneMapper() = default;
+#endif
     // NOLINTEND
 
 public:
     // constructor thunks
     // NOLINTBEGIN
-    MCNAPI void* $ctor();
+#if defined(LL_PLAT_C)
+    MCNAPI void* $constructor();
+#endif
     // NOLINTEND
 
 public:
     // destructor thunk
     // NOLINTBEGIN
-    MCNAPI void $dtor();
+    MCNAPI void $destructor();
     // NOLINTEND
 
 public:

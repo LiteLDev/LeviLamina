@@ -14,8 +14,16 @@ struct WorldGenContext {
 public:
     // member variables
     // NOLINTBEGIN
-    ::ll::TypedStorage<8, 8, ::Aquifer*>                                                     mAquifer;
-    ::ll::TypedStorage<8, 64, ::std::function<void(::BlockPos const&, ::Block const&, int)>> mTickUpdateFn;
-    ::ll::TypedStorage<8, 8, ::IPreliminarySurfaceProvider const*> mPreliminarySurfaceProvider;
+    ::Aquifer*                                                    mAquifer;
+    ::std::function<void(::BlockPos const&, ::Block const&, int)> mTickUpdateFn;
+    ::IPreliminarySurfaceProvider const*                          mPreliminarySurfaceProvider;
+    // NOLINTEND
+
+public:
+    // special member functions without symbols
+    // NOLINTBEGIN
+    WorldGenContext() = default;
+
+    WorldGenContext(::Aquifer*, ::std::function<void(::BlockPos const&, ::Block const&, int)> const&);
     // NOLINTEND
 };

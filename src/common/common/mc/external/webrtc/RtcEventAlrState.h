@@ -15,12 +15,6 @@ public:
     // NOLINTEND
 
 public:
-    // prevent constructor by default
-    RtcEventAlrState& operator=(RtcEventAlrState const&);
-    RtcEventAlrState(RtcEventAlrState const&);
-    RtcEventAlrState();
-
-public:
     // virtual functions
     // NOLINTBEGIN
     virtual ~RtcEventAlrState() /*override*/;
@@ -34,18 +28,35 @@ public:
     // member functions
     // NOLINTBEGIN
     MCNAPI explicit RtcEventAlrState(bool in_alr);
+
+#if defined(LL_PLAT_A)
+    MCNAPI ::std::unique_ptr<::webrtc::RtcEventAlrState> Copy() const;
+#endif
+    // NOLINTEND
+
+public:
+    // special member functions without symbols
+    // NOLINTBEGIN
+    RtcEventAlrState(::webrtc::RtcEventAlrState const&) = default;
+    // NOLINTEND
+
+public:
+    // prevent constructor by default
+    // NOLINTBEGIN
+    RtcEventAlrState& operator=(RtcEventAlrState const&);
+    RtcEventAlrState();
     // NOLINTEND
 
 public:
     // constructor thunks
     // NOLINTBEGIN
-    MCNAPI void* $ctor(bool in_alr);
+    MCNAPI void* $constructor(bool in_alr);
     // NOLINTEND
 
 public:
     // destructor thunk
     // NOLINTBEGIN
-    MCNAPI void $dtor();
+    MCNAPI void $destructor();
     // NOLINTEND
 
 public:
@@ -54,8 +65,6 @@ public:
     MCNAPI ::webrtc::RtcEvent::Type $GetType() const;
 
     MCNAPI bool $IsConfigEvent() const;
-
-
     // NOLINTEND
 
 public:

@@ -3,7 +3,6 @@
 #include "mc/_HeaderOutputPredefine.h"
 
 // auto generated inclusion list
-#include "mc/external/render_dragon/atlas/AtlasTileHandle.h"
 #include "mc/external/render_dragon/rendering/TextureCubeFace.h"
 
 // auto generated forward declare list
@@ -25,27 +24,39 @@ public:
     public:
         // member variables
         // NOLINTBEGIN
-        ::ll::TypedStorage<8, 32, ::dragon::atlas::AtlasTileHandle> mActiveTileHandle;
-        ::ll::TypedStorage<2, 2, ushort>                            mActiveDimension;
-        ::ll::TypedStorage<8, 32, ::dragon::atlas::AtlasTileHandle> mPendingTileHandle;
-        ::ll::TypedStorage<2, 2, ushort>                            mPendingDimension;
-        ::ll::TypedStorage<8, 8, uint64>                            mLastGrownMs;
-        ::ll::TypedStorage<8, 8, uint64>                            mLastShrinkMs;
-        ::ll::TypedStorage<8, 8, uint64>                            mLastInvalidateMs;
-        ::ll::TypedStorage<8, 8, uint64>                            mLastBudgetSkipMs;
-        ::ll::TypedStorage<8, 8, uint64>                            mFailureCount;
+        ::ll::UntypedStorage<8, 32> mActiveTileHandle;
+        ushort                      mActiveDimension;
+        ::ll::UntypedStorage<8, 32> mPendingTileHandle;
+        ushort                      mPendingDimension;
+        uint64                      mLastGrownMs;
+        uint64                      mLastShrinkMs;
+        uint64                      mLastInvalidateMs;
+        uint64                      mLastBudgetSkipMs;
+        uint64                      mFailureCount;
         // NOLINTEND
     };
 
 public:
     // member variables
     // NOLINTBEGIN
-    ::ll::TypedStorage<4, 12, ::glm::vec3>                                                         mLightWorldPosition;
-    ::ll::TypedStorage<1, 1, uchar>                                                                mVanillaBrightness;
-    ::ll::TypedStorage<8, 720, ::std::array<::PointLighting::PointLightShadowProbe::FaceState, 6>> mFaceStates;
-    ::ll::TypedStorage<8, 8, uint64>                                                               mLastAccessedMs;
-    ::ll::TypedStorage<1, 1, bool>                                                                 mIsVisibleThisFrame;
-    ::ll::TypedStorage<1, 1, bool>                                                                 mIsFreshProbe;
+    ::glm::vec3                                                        mLightWorldPosition;
+    uchar                                                              mVanillaBrightness;
+    ::std::array<::PointLighting::PointLightShadowProbe::FaceState, 6> mFaceStates;
+    uint64                                                             mLastAccessedMs;
+    bool                                                               mIsVisibleThisFrame;
+    bool                                                               mIsFreshProbe;
+    // NOLINTEND
+
+public:
+    // special member functions without symbols
+    // NOLINTBEGIN
+    PointLightShadowProbe(::glm::vec3 const&, uchar);
+    // NOLINTEND
+
+public:
+    // prevent constructor by default
+    // NOLINTBEGIN
+    PointLightShadowProbe();
     // NOLINTEND
 
 public:

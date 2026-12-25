@@ -14,21 +14,29 @@ class BodyControl : public ::Control {
 public:
     // member variables
     // NOLINTBEGIN
-    ::ll::TypedStorage<4, 4, int>   mStillTicks;
-    ::ll::TypedStorage<4, 4, float> mLastYHeadRot;
+    int   mStillTicks;
+    float mLastYHeadRot;
     // NOLINTEND
 
 public:
     // virtual functions
     // NOLINTBEGIN
     virtual void clientTick(::Mob& mob);
+
+    virtual ~BodyControl() /*override*/ = default;
     // NOLINTEND
 
 public:
     // virtual function thunks
     // NOLINTBEGIN
     MCNAPI void $clientTick(::Mob& mob);
+    // NOLINTEND
 
-
+public:
+    // vftables
+    // NOLINTBEGIN
+#if defined(LL_PLAT_A)
+    MCNAPI static void** $vftable();
+#endif
     // NOLINTEND
 };

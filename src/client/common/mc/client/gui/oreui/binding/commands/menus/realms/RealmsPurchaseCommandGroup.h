@@ -18,30 +18,19 @@ class RealmsPurchaseCommandGroup : public ::OreUI::CommandGroupBase<::OreUI::Rea
 public:
     // member variables
     // NOLINTBEGIN
-    ::ll::TypedStorage<8, 16, ::std::weak_ptr<::Realms::RealmsPurchase>> mRealmsPurchase;
-    ::ll::TypedStorage<
-        8,
-        168,
-        ::OreUI::Detail::
-            CallableImpl<void, ::std::string, ::std::string, ::std::string, int64, ::std::string, int, bool>>
+    ::std::weak_ptr<::Realms::RealmsPurchase> mRealmsPurchase;
+    ::OreUI::Detail::CallableImpl<void, ::std::string, ::std::string, ::std::string, int64, ::std::string, int, bool>
         mPurchase;
-    ::ll::TypedStorage<
-        8,
-        168,
-        ::OreUI::Detail::CallableImpl<void, ::std::string, ::std::string, ::std::string, int64, ::std::string, int>>
-        mPrepareAppStoreForPurchases;
-    ::ll::TypedStorage<8, 168, ::OreUI::Detail::CallableImpl<void, int, ::std::string, int64>> mReconcile;
-    ::ll::TypedStorage<8, 168, ::OreUI::Detail::CallableImpl<void>>                            mReset;
+    ::OreUI::Detail::CallableImpl<void, ::std::string, ::std::string, ::std::string, int64, ::std::string, int>
+                                                                   mPrepareAppStoreForPurchases;
+    ::OreUI::Detail::CallableImpl<void, int, ::std::string, int64> mReconcile;
+    ::OreUI::Detail::CallableImpl<void>                            mReset;
     // NOLINTEND
-
-public:
-    // prevent constructor by default
-    RealmsPurchaseCommandGroup();
 
 public:
     // virtual functions
     // NOLINTBEGIN
-    virtual ~RealmsPurchaseCommandGroup() /*override*/ = default;
+    virtual ~RealmsPurchaseCommandGroup() /*override*/;
     // NOLINTEND
 
 public:
@@ -51,15 +40,37 @@ public:
     // NOLINTEND
 
 public:
+    // prevent constructor by default
+    // NOLINTBEGIN
+    RealmsPurchaseCommandGroup();
+    // NOLINTEND
+
+public:
     // static variables
     // NOLINTBEGIN
-    MCNAPI static ::std::add_lvalue_reference_t<char const[]> NAME();
+    MCNAPI static ::std::add_lvalue_reference_t<char const[39]> NAME();
     // NOLINTEND
 
 public:
     // constructor thunks
     // NOLINTBEGIN
-    MCNAPI void* $ctor(::OreUI::GameDependencies const& game);
+    MCNAPI void* $constructor(::OreUI::GameDependencies const& game);
+    // NOLINTEND
+
+public:
+    // destructor thunk
+    // NOLINTBEGIN
+#if defined(LL_PLAT_A)
+    MCNAPI void $destructor();
+#endif
+    // NOLINTEND
+
+public:
+    // vftables
+    // NOLINTBEGIN
+#if defined(LL_PLAT_A)
+    MCNAPI static void** $vftable();
+#endif
     // NOLINTEND
 };
 

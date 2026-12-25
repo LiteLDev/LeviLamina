@@ -18,15 +18,11 @@ class TridentModel : public ::Model {
 public:
     // member variables
     // NOLINTBEGIN
-    ::ll::TypedStorage<8, 16, ::mce::MaterialPtr> mGlintMaterial;
-    ::ll::TypedStorage<8, 16, ::mce::MaterialPtr> mDefaultMaterial;
-    ::ll::TypedStorage<8, 576, ::ModelPart>       mPole;
-    ::ll::TypedStorage<8, 576, ::ModelPart>       mRDent;
+    ::mce::MaterialPtr mGlintMaterial;
+    ::mce::MaterialPtr mDefaultMaterial;
+    ::ModelPart        mPole;
+    ::ModelPart        mRDent;
     // NOLINTEND
-
-public:
-    // prevent constructor by default
-    TridentModel();
 
 public:
     // virtual functions
@@ -41,18 +37,50 @@ public:
         float            xRot,
         float            scale
     ) /*override*/;
+
+    virtual ~TridentModel() /*override*/ = default;
     // NOLINTEND
 
 public:
     // member functions
     // NOLINTBEGIN
+#if defined(LL_PLAT_C)
     MCNAPI explicit TridentModel(::GeometryPtr source);
+#endif
+
+#if defined(LL_PLAT_A)
+    MCNAPI explicit TridentModel(::GeometryPtr const source);
+
+    MCNAPI void setDefaultMaterial();
+
+    MCNAPI void setGlintMaterial();
+#endif
+    // NOLINTEND
+
+public:
+    // prevent constructor by default
+    // NOLINTBEGIN
+    TridentModel();
     // NOLINTEND
 
 public:
     // constructor thunks
     // NOLINTBEGIN
-    MCNAPI void* $ctor(::GeometryPtr source);
+#if defined(LL_PLAT_C)
+    MCNAPI void* $constructor(::GeometryPtr source);
+#endif
+
+#if defined(LL_PLAT_A)
+    MCNAPI void* $constructor(::GeometryPtr const source);
+#endif
+    // NOLINTEND
+
+public:
+    // destructor thunk
+    // NOLINTBEGIN
+#if defined(LL_PLAT_A)
+    MCNAPI void $destructor();
+#endif
     // NOLINTEND
 
 public:

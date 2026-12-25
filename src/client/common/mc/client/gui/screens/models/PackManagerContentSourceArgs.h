@@ -20,18 +20,32 @@ struct PackManagerContentSourceArgs {
 public:
     // member variables
     // NOLINTBEGIN
-    ::ll::TypedStorage<8, 8, ::ContentType>                                               mType;
-    ::ll::TypedStorage<8, 8, ::ContentFlags>                                              mFlags;
-    ::ll::TypedStorage<8, 24, ::std::vector<::PackManagerContentSourceData>>              mData;
-    ::ll::TypedStorage<8, 8, ::std::unique_ptr<::IPackManagerContentQueries>>             mQueries;
-    ::ll::TypedStorage<8, 8, ::IPackManifestFactory&>                                     mManifestFactory;
-    ::ll::TypedStorage<8, 8, ::PackSettingsFactory&>                                      mSettingsFactory;
-    ::ll::TypedStorage<8, 24, ::Bedrock::NotNullNonOwnerPtr<::IContentKeyProvider const>> mKeyProvider;
+    ::ContentType                                              mType;
+    ::ContentFlags                                             mFlags;
+    ::std::vector<::PackManagerContentSourceData>              mData;
+    ::std::unique_ptr<::IPackManagerContentQueries>            mQueries;
+    ::IPackManifestFactory&                                    mManifestFactory;
+    ::PackSettingsFactory&                                     mSettingsFactory;
+    ::Bedrock::NotNullNonOwnerPtr<::IContentKeyProvider const> mKeyProvider;
+    // NOLINTEND
+
+public:
+    // member functions
+    // NOLINTBEGIN
+    MCNAPI ~PackManagerContentSourceArgs();
     // NOLINTEND
 
 public:
     // prevent constructor by default
+    // NOLINTBEGIN
     PackManagerContentSourceArgs& operator=(PackManagerContentSourceArgs const&);
-    PackManagerContentSourceArgs(PackManagerContentSourceArgs const&);
     PackManagerContentSourceArgs();
+    PackManagerContentSourceArgs(PackManagerContentSourceArgs const&);
+    // NOLINTEND
+
+public:
+    // destructor thunk
+    // NOLINTBEGIN
+    MCNAPI void $destructor();
+    // NOLINTEND
 };

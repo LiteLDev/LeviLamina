@@ -16,7 +16,7 @@ class DtmfSenderInterface : public ::webrtc::RefCountInterface {
 public:
     // virtual functions
     // NOLINTBEGIN
-    virtual void RegisterObserver(::webrtc::DtmfSenderObserverInterface* observer) = 0;
+    virtual void RegisterObserver(::webrtc::DtmfSenderObserverInterface*) = 0;
 
     virtual void UnregisterObserver() = 0;
 
@@ -24,7 +24,7 @@ public:
 
     virtual bool InsertDtmf(::std::string const& tones, int duration, int inter_tone_gap);
 
-    virtual bool InsertDtmf(::std::string const& tones, int duration, int inter_tone_gap, int comma_delay);
+    virtual bool InsertDtmf(::std::string const&, int, int, int);
 
     virtual ::std::string tones() const = 0;
 
@@ -34,21 +34,27 @@ public:
 
     virtual int comma_delay() const;
 
+#if !defined(LL_PLAT_A)
     virtual ~DtmfSenderInterface() /*override*/;
+#endif
+
+#if defined(LL_PLAT_A)
+    virtual ~DtmfSenderInterface() /*override*/ = default;
+#endif
     // NOLINTEND
 
 public:
     // destructor thunk
     // NOLINTBEGIN
-    MCNAPI void $dtor();
+#if !defined(LL_PLAT_A)
+    MCNAPI void $destructor();
+#endif
     // NOLINTEND
 
 public:
     // virtual function thunks
     // NOLINTBEGIN
     MCNAPI bool $InsertDtmf(::std::string const& tones, int duration, int inter_tone_gap);
-
-
     // NOLINTEND
 };
 

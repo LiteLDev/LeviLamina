@@ -14,19 +14,25 @@
 
 // auto generated forward declare list
 // clang-format off
+#if !defined(LL_PLAT_S)
 class BlockPos;
+#endif
 class ContainerModel;
 class DynamicContainerTracker;
+#if !defined(LL_PLAT_S)
 class HashedString;
+#endif
 class IContainerRegistryAccess;
 class ItemStack;
 class Player;
-struct ActorUniqueID;
-struct FullContainerName;
-struct PlayerContainerRefresher;
 namespace Bedrock::PubSub { class Subscription; }
 namespace Bedrock::PubSub::ThreadModel { struct MultiThreaded; }
 namespace Bedrock::PubSub::ThreadModel { struct SingleThreaded; }
+#if !defined(LL_PLAT_S)
+struct ActorUniqueID;
+#endif
+struct FullContainerName;
+struct PlayerContainerRefresher;
 // clang-format on
 
 class ContainerManagerModel : public ::IContainerManager {
@@ -38,37 +44,24 @@ public:
 public:
     // member variables
     // NOLINTBEGIN
-    ::ll::TypedStorage<8, 8, ::gsl::not_null<::std::unique_ptr<::PlayerContainerRefresher>>> mContainerRefresher;
-    ::ll::TypedStorage<8, 16, ::gsl::not_null<::std::shared_ptr<::DynamicContainerTracker>>> mDynamicContainerTracker;
-    ::ll::TypedStorage<8, 16, ::WeakRef<::IContainerRegistryAccess>>                         mRegistryAccess;
-    ::ll::TypedStorage<8, 8, ::Player&>                                                      mPlayer;
-    ::ll::TypedStorage<8, 24, ::std::vector<::ItemStack>>                                    mLastSlots;
-    ::ll::TypedStorage<1, 1, ::ContainerID>                                                  mContainerId;
-    ::ll::TypedStorage<1, 1, ::SharedTypes::Legacy::ContainerType>                           mContainerType;
-    ::ll::TypedStorage<
-        8,
-        8,
-        ::std::unique_ptr<::Bedrock::PubSub::Publisher<
-            void(::SharedTypes::Legacy::ContainerType),
-            ::Bedrock::PubSub::ThreadModel::SingleThreaded,
-            0>>>
+    ::gsl::not_null<::std::unique_ptr<::PlayerContainerRefresher>> mContainerRefresher;
+    ::gsl::not_null<::std::shared_ptr<::DynamicContainerTracker>>  mDynamicContainerTracker;
+    ::WeakRef<::IContainerRegistryAccess>                          mRegistryAccess;
+    ::Player&                                                      mPlayer;
+    ::std::vector<::ItemStack>                                     mLastSlots;
+    ::ContainerID                                                  mContainerId;
+    ::SharedTypes::Legacy::ContainerType                           mContainerType;
+    ::std::unique_ptr<
+        ::Bedrock::PubSub::
+            Publisher<void(::SharedTypes::Legacy::ContainerType), ::Bedrock::PubSub::ThreadModel::SingleThreaded, 0>>
         mContainerTypeSubscribers;
-    ::ll::TypedStorage<
-        8,
-        64,
-        ::std::unordered_map<::ContainerManagerController const*, ::std::function<void(::ContainerManagerModel&)>>>
-                                                        mInformControllerOfDestructionCallbacks;
-    ::ll::TypedStorage<8, 40, ::ContainerScreenContext> mScreenContext;
-    ::ll::TypedStorage<8, 64, ::std::unordered_map<::std::string, ::std::shared_ptr<::ContainerModel>>> mContainers;
-    ::ll::TypedStorage<8, 128, ::Bedrock::PubSub::Publisher<void(), ::Bedrock::PubSub::ThreadModel::MultiThreaded, 0>>
+    ::std::unordered_map<::ContainerManagerController const*, ::std::function<void(::ContainerManagerModel&)>>
+                                                                             mInformControllerOfDestructionCallbacks;
+    ::ContainerScreenContext                                                 mScreenContext;
+    ::std::unordered_map<::std::string, ::std::shared_ptr<::ContainerModel>> mContainers;
+    ::Bedrock::PubSub::Publisher<void(), ::Bedrock::PubSub::ThreadModel::MultiThreaded, 0>
         mOnDynamicContainerChangePublisher;
     // NOLINTEND
-
-public:
-    // prevent constructor by default
-    ContainerManagerModel& operator=(ContainerManagerModel const&);
-    ContainerManagerModel(ContainerManagerModel const&);
-    ContainerManagerModel();
 
 public:
     // virtual functions
@@ -120,79 +113,134 @@ public:
 public:
     // member functions
     // NOLINTBEGIN
-    MCAPI ContainerManagerModel(::ContainerID containerId, ::Player& player);
+    LL_PLATVAL_CA(MCAPI, MCNAPI) ContainerManagerModel(::ContainerID containerId, ::Player& player);
 
-    MCNAPI void _addContainer(::std::shared_ptr<::ContainerModel> containerModel);
+    LL_PLATVAL_CA(MCAPI, MCNAPI) void _addContainer(::std::shared_ptr<::ContainerModel> containerModel);
 
-    MCAPI ::std::shared_ptr<::ContainerModel> _getContainer(::ContainerEnumName collectionEnumName) const;
+#if defined(LL_PLAT_A)
+    MCNAPI ::ContainerScreenContext _containerScreenContext(::BlockPos const& blockPos);
+
+    MCNAPI ::ContainerScreenContext _containerScreenContext(::ActorUniqueID const actorId);
+#endif
+
+    LL_PLATVAL_CA(MCAPI, MCNAPI)::std::shared_ptr<::ContainerModel> _getContainer(
+        ::ContainerEnumName collectionEnumName
+    ) const;
+
+#if defined(LL_PLAT_A)
+    MCNAPI bool _isPlayerInRangeOfPosition(::BlockPos const& blockPos, float pickRange) const;
+#endif
 
     MCNAPI void addDynamicContainer(::std::shared_ptr<::ContainerModel> model);
 
-#ifdef LL_PLAT_C
+#if !defined(LL_PLAT_S)
     MCNAPI ::std::string getBlockDisplayName(::BlockPos const& blockPos) const;
 
     MCNAPI ::HashedString getBlockLocName(::BlockPos const& blockPos) const;
+#endif
 
+#if defined(LL_PLAT_A)
+    MCNAPI ::std::unordered_map<::std::string, ::std::shared_ptr<::ContainerModel>>& getContainers();
+#endif
+
+#if !defined(LL_PLAT_S)
     MCNAPI ::HashedString getEntityLocName(::ActorUniqueID const& actorUniqueID) const;
 
     MCNAPI ::std::string getEntityName(::ActorUniqueID const& actorUniqueID) const;
 #endif
 
-    MCAPI void postInit();
+#if defined(LL_PLAT_A)
+    MCNAPI ::Player& getPlayer() const;
+
+    MCNAPI int getPlayerLevels() const;
+
+    MCNAPI ::ContainerScreenContext const& getScreenContext() const;
+
+    MCNAPI void grantExperience(int amount);
+#endif
+
+    LL_PLATVAL_CA(MCAPI, MCNAPI) void postInit();
+    // NOLINTEND
+
+public:
+    // prevent constructor by default
+    // NOLINTBEGIN
+    ContainerManagerModel& operator=(ContainerManagerModel const&);
+    ContainerManagerModel();
+    ContainerManagerModel(ContainerManagerModel const&);
+    // NOLINTEND
+
+public:
+    // static functions
+    // NOLINTBEGIN
+#if defined(LL_PLAT_A)
+    MCNAPI static void _appendCopies(::std::vector<::ItemStack>& out, ::std::vector<::ItemStack> const& items);
+#endif
     // NOLINTEND
 
 public:
     // constructor thunks
     // NOLINTBEGIN
-    MCAPI void* $ctor(::ContainerID containerId, ::Player& player);
+    LL_PLATVAL_CA(MCAPI, MCNAPI) void* $constructor(::ContainerID containerId, ::Player& player);
     // NOLINTEND
 
 public:
     // destructor thunk
     // NOLINTBEGIN
-    MCAPI void $dtor();
+    LL_PLATVAL_CA(MCAPI, MCNAPI) void $destructor();
     // NOLINTEND
 
 public:
     // virtual function thunks
     // NOLINTBEGIN
-    MCFOLD bool $tick();
+    LL_PLATVAL_CA(MCFOLD, MCNAPI) bool $tick();
 
-    MCFOLD ::ContainerID $getContainerId() const;
+    LL_PLATVAL_CA(MCFOLD, MCNAPI)::ContainerID $getContainerId() const;
 
-    MCAPI void $setContainerId(::ContainerID id);
+    LL_PLATVAL_CA(MCAPI, MCNAPI) void $setContainerId(::ContainerID id);
 
-    MCFOLD ::SharedTypes::Legacy::ContainerType $getContainerType() const;
+    LL_PLATVAL_CA(MCFOLD, MCNAPI)::SharedTypes::Legacy::ContainerType $getContainerType() const;
 
-    MCAPI void $setContainerType(::SharedTypes::Legacy::ContainerType type);
+    LL_PLATVAL_CA(MCAPI, MCNAPI) void $setContainerType(::SharedTypes::Legacy::ContainerType type);
 
-    MCAPI ::Bedrock::PubSub::Subscription
-    $registerContainerTypeListener(::std::function<void(::SharedTypes::Legacy::ContainerType)> callback) const;
+    LL_PLATVAL_CA(MCAPI, MCNAPI)::Bedrock::PubSub::Subscription $registerContainerTypeListener(
+        ::std::function<void(::SharedTypes::Legacy::ContainerType)> callback
+    ) const;
 
-    MCAPI void $debitPlayerLevels(int levels);
+    LL_PLATVAL_CA(MCAPI, MCNAPI) void $debitPlayerLevels(int levels);
 
-    MCAPI bool $isCreativeMode() const;
+    LL_PLATVAL_CA(MCAPI, MCNAPI) bool $isCreativeMode() const;
 
-    MCAPI bool $isClientSide() const;
+    LL_PLATVAL_CA(MCAPI, MCNAPI) bool $isClientSide() const;
 
-    MCAPI bool $isServerAuthoritative() const;
+    LL_PLATVAL_CA(MCAPI, MCNAPI) bool $isServerAuthoritative() const;
 
-    MCAPI bool $isValid(float pickRange);
+    LL_PLATVAL_CA(MCAPI, MCNAPI) bool $isValid(float pickRange);
 
-    MCAPI void $serverInitItemStackIds();
+    LL_PLATVAL_CA(MCAPI, MCNAPI) void $serverInitItemStackIds();
 
-    MCAPI void $setFullContainerSlot(int slot, ::FullContainerName const& name, ::ItemStack const& item, bool);
+    LL_PLATVAL_CA(MCAPI, MCNAPI)
+    void $setFullContainerSlot(int slot, ::FullContainerName const& name, ::ItemStack const& item, bool);
 
-    MCAPI ::ItemStack const& $getFullContainerSlot(int slot, ::FullContainerName const& name) const;
+    LL_PLATVAL_CA(MCAPI, MCNAPI)::ItemStack const& $getFullContainerSlot(
+        int                        slot,
+        ::FullContainerName const& name
+    ) const;
 
-    MCAPI void $broadcastChanges();
+    LL_PLATVAL_CA(MCAPI, MCNAPI) void $broadcastChanges();
 
-    MCNAPI void $_onDynamicContainerContentsChanged();
+    LL_PLATVAL_CA(MCFOLD, MCNAPI) void $_onDynamicContainerContentsChanged();
 
-    MCNAPI void $setSelectedRecipeIndex(int recipeIndex, bool fromNetwork);
+    LL_PLATVAL_CA(MCFOLD, MCNAPI) void $setSelectedRecipeIndex(int recipeIndex, bool fromNetwork);
 
-    MCNAPI ::std::optional<int> $getSelectedRecipeIndex() const;
+    LL_PLATVAL_CA(MCFOLD, MCNAPI)::std::optional<int> $getSelectedRecipeIndex() const;
+    // NOLINTEND
 
-
+public:
+    // vftables
+    // NOLINTBEGIN
+#if defined(LL_PLAT_A)
+    MCNAPI static void** $vftable();
+#endif
     // NOLINTEND
 };

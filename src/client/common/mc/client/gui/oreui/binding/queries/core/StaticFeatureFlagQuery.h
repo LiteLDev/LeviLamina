@@ -18,13 +18,15 @@ class StaticFeatureFlagQuery : public ::OreUI::QueryBase<::OreUI::StaticFeatureF
 public:
     // member variables
     // NOLINTBEGIN
-    ::ll::TypedStorage<8, 176, ::OreUI::Property<bool, bool>> mEnabled;
-    ::ll::TypedStorage<8, 24, ::std::vector<::std::string>>   mFlags;
+    ::OreUI::Property<bool, bool> mEnabled;
+    ::std::vector<::std::string>  mFlags;
     // NOLINTEND
 
 public:
-    // prevent constructor by default
-    StaticFeatureFlagQuery();
+    // virtual functions
+    // NOLINTBEGIN
+    virtual ~StaticFeatureFlagQuery() /*override*/ = default;
+    // NOLINTEND
 
 public:
     // member functions
@@ -37,10 +39,37 @@ public:
     // NOLINTEND
 
 public:
+    // prevent constructor by default
+    // NOLINTBEGIN
+    StaticFeatureFlagQuery();
+    // NOLINTEND
+
+public:
     // constructor thunks
     // NOLINTBEGIN
-    MCNAPI void*
-    $ctor(::OreUI::ClientDependencies const& client, ::OreUI::GameDependencies const& game, ::std::string const& flag);
+    MCNAPI void* $constructor(
+        ::OreUI::ClientDependencies const& client,
+        ::OreUI::GameDependencies const&   game,
+        ::std::string const&               flag
+    );
+    // NOLINTEND
+
+public:
+    // destructor thunk
+    // NOLINTBEGIN
+#if defined(LL_PLAT_A)
+    MCNAPI void $destructor();
+#endif
+    // NOLINTEND
+
+public:
+    // vftables
+    // NOLINTBEGIN
+#if defined(LL_PLAT_A)
+    MCNAPI static void** $vftable();
+
+    MCNAPI static void** $vftableForPropertyObject();
+#endif
     // NOLINTEND
 };
 

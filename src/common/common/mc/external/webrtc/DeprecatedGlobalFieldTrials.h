@@ -4,6 +4,10 @@
 
 // auto generated inclusion list
 #include "mc/external/webrtc/FieldTrialsRegistry.h"
+#if !defined(LL_PLAT_A)
+#include "mc/external/webrtc/FieldTrialsView.h"
+#include "mc/external/webrtc/flat_tree.h"
+#endif
 
 namespace webrtc {
 
@@ -20,8 +24,6 @@ public:
     // virtual function thunks
     // NOLINTBEGIN
     MCNAPI ::std::string $GetValue(::std::string_view key) const;
-
-
     // NOLINTEND
 
 public:

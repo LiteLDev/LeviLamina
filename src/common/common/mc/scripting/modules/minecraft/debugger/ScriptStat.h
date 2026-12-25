@@ -13,14 +13,40 @@ class ScriptStat {
 public:
     // member variables
     // NOLINTBEGIN
-    ::ll::TypedStorage<8, 32, ::std::string>                                                         mName;
-    ::ll::TypedStorage<8, 32, ::std::optional<::std::vector<::std::variant<double, ::std::string>>>> mValues;
+    ::std::string                                                         mName;
+    ::std::optional<::std::vector<::std::variant<double, ::std::string>>> mValues;
+    // NOLINTEND
+
+public:
+    // member functions
+    // NOLINTBEGIN
+#if !defined(LL_PLAT_A)
+    MCNAPI ScriptStat(::ScriptModuleDebugUtilities::ScriptStat const&);
+
+    MCNAPI ::ScriptModuleDebugUtilities::ScriptStat& operator=(::ScriptModuleDebugUtilities::ScriptStat&&);
+#endif
+    // NOLINTEND
+
+public:
+    // prevent constructor by default
+    // NOLINTBEGIN
+#if !defined(LL_PLAT_A)
+    ScriptStat& operator=(ScriptStat const&);
+#endif
     // NOLINTEND
 
 public:
     // static functions
     // NOLINTBEGIN
     MCNAPI static ::Scripting::InterfaceBinding bind();
+    // NOLINTEND
+
+public:
+    // constructor thunks
+    // NOLINTBEGIN
+#if !defined(LL_PLAT_A)
+    MCNAPI void* $constructor(::ScriptModuleDebugUtilities::ScriptStat const&);
+#endif
     // NOLINTEND
 };
 

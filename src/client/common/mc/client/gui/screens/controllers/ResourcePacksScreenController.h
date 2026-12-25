@@ -40,61 +40,57 @@ public:
 
     using ConstContentItemPtr = ::std::shared_ptr<::ContentItem const>;
 
+#if defined(LL_PLAT_C)
+    using ConstPackContentItemPtr = ::std::shared_ptr<::PackContentItem const>;
+#endif
+
     using ContentItemPtr = ::std::shared_ptr<::ContentItem>;
 
     using PackContentItemPtr = ::std::shared_ptr<::PackContentItem>;
 
-    using ConstPackContentItemPtr = ::std::shared_ptr<::PackContentItem const>;
-
 public:
     // member variables
     // NOLINTBEGIN
-    ::ll::TypedStorage<8, 8, ::IContentManager&>                      mContentManager;
-    ::ll::TypedStorage<8, 16, ::Bedrock::PubSub::Subscription>        mContentReloadSubscription;
-    ::ll::TypedStorage<8, 8, ::ContentView*>                          mSelectedContentView;
-    ::ll::TypedStorage<8, 8, ::ContentView*>                          mAvailableContentView;
-    ::ll::TypedStorage<8, 8, ::ContentView*>                          mRealmsContentView;
-    ::ll::TypedStorage<8, 8, ::ContentView*>                          mInvalidContentView;
-    ::ll::TypedStorage<8, 8, ::ContentView*>                          mUnownedContentView;
-    ::ll::TypedStorage<1, 1, ::PackScope>                             mScope;
-    ::ll::TypedStorage<8, 8, uint64>                                  mSelectedId;
-    ::ll::TypedStorage<8, 16, ::std::shared_ptr<bool>>                mExistanceTracker;
-    ::ll::TypedStorage<8, 8, ::ResourcePacksScreenController*>        mOtherPacksTabController;
-    ::ll::TypedStorage<8, 8, ::ContentType>                           mContentType;
-    ::ll::TypedStorage<4, 4, uint>                                    mIconIndex;
-    ::ll::TypedStorage<1, 1, bool>                                    mChooseFromActive;
-    ::ll::TypedStorage<8, 24, ::InvalidPacksFilterGroup>              mInvalidPacksFilter;
-    ::ll::TypedStorage<8, 24, ::std::vector<::ResourceLocation>>      mInvalidPacks;
-    ::ll::TypedStorage<8, 8, ::std::unique_ptr<::DlcUIWrapper>>       mDlcUIWrapper;
-    ::ll::TypedStorage<8, 8, ::MultiplayerLockState&>                 mMultiplayerState;
-    ::ll::TypedStorage<8, 8, ::std::chrono::seconds const>            mTwoSecondInterval;
-    ::ll::TypedStorage<8, 8, ::std::chrono::steady_clock::time_point> mLastIconCycle;
-    ::ll::TypedStorage<1, 1, bool>                                    mSelectedContentUpdated;
-    ::ll::TypedStorage<1, 1, bool>                                    mRepopulateReports;
-    ::ll::TypedStorage<1, 1, bool>                                    mRepopulatingReports;
-    ::ll::TypedStorage<1, 1, bool>                                    mSelectedExpanded;
-    ::ll::TypedStorage<1, 1, bool>                                    mAvailableExpanded;
-    ::ll::TypedStorage<1, 1, bool>                                    mRealmsExpanded;
-    ::ll::TypedStorage<1, 1, bool>                                    mUnownedExpanded;
-    ::ll::TypedStorage<1, 1, bool>                                    mDoNotShowAddonWarning;
-    ::ll::TypedStorage<1, 1, bool>                                    mGetInitialSelectedPacks;
-    ::ll::TypedStorage<8, 24, ::std::vector<::PackIdVersion>>         mInitialSelectedPacks;
-    ::ll::TypedStorage<8, 32, ::std::string>                          mInitialPackId;
-    ::ll::TypedStorage<8, 64, ::std::function<void()>>                mCopyWorldCallback;
-    ::ll::TypedStorage<8, 64, ::std::function<bool()>>                mIsWorldTemplateOptionLockedCallback;
-    ::ll::TypedStorage<8, 8, ::std::unique_ptr<::DlcChecker>>         mDlcChecker;
+    ::IContentManager&                      mContentManager;
+    ::Bedrock::PubSub::Subscription         mContentReloadSubscription;
+    ::ContentView*                          mSelectedContentView;
+    ::ContentView*                          mAvailableContentView;
+    ::ContentView*                          mRealmsContentView;
+    ::ContentView*                          mInvalidContentView;
+    ::ContentView*                          mUnownedContentView;
+    ::PackScope                             mScope;
+    uint64                                  mSelectedId;
+    ::std::shared_ptr<bool>                 mExistanceTracker;
+    ::ResourcePacksScreenController*        mOtherPacksTabController;
+    ::ContentType                           mContentType;
+    uint                                    mIconIndex;
+    bool                                    mChooseFromActive;
+    ::InvalidPacksFilterGroup               mInvalidPacksFilter;
+    ::std::vector<::ResourceLocation>       mInvalidPacks;
+    ::std::unique_ptr<::DlcUIWrapper>       mDlcUIWrapper;
+    ::MultiplayerLockState&                 mMultiplayerState;
+    ::std::chrono::seconds const            mTwoSecondInterval;
+    ::std::chrono::steady_clock::time_point mLastIconCycle;
+    bool                                    mSelectedContentUpdated;
+    bool                                    mRepopulateReports;
+    bool                                    mRepopulatingReports;
+    bool                                    mSelectedExpanded;
+    bool                                    mAvailableExpanded;
+    bool                                    mRealmsExpanded;
+    bool                                    mUnownedExpanded;
+    bool                                    mDoNotShowAddonWarning;
+    bool                                    mGetInitialSelectedPacks;
+    ::std::vector<::PackIdVersion>          mInitialSelectedPacks;
+    ::std::string                           mInitialPackId;
+    ::std::function<void()>                 mCopyWorldCallback;
+    ::std::function<bool()>                 mIsWorldTemplateOptionLockedCallback;
+    ::std::unique_ptr<::DlcChecker>         mDlcChecker;
     // NOLINTEND
-
-public:
-    // prevent constructor by default
-    ResourcePacksScreenController& operator=(ResourcePacksScreenController const&);
-    ResourcePacksScreenController(ResourcePacksScreenController const&);
-    ResourcePacksScreenController();
 
 public:
     // virtual functions
     // NOLINTBEGIN
-    virtual ~ResourcePacksScreenController() /*override*/ = default;
+    virtual ~ResourcePacksScreenController() /*override*/;
 
     virtual ::ui::DirtyFlag tick() /*override*/;
 
@@ -104,6 +100,7 @@ public:
 public:
     // member functions
     // NOLINTBEGIN
+#if defined(LL_PLAT_C)
     MCNAPI ResourcePacksScreenController(
         ::std::shared_ptr<::MainMenuScreenModel> model,
         ::IContentManager&                       contentManager,
@@ -117,6 +114,23 @@ public:
         ::std::function<void()>                  copyWorld,
         ::std::string                            initialPackId
     );
+#endif
+
+#if defined(LL_PLAT_A)
+    MCNAPI ResourcePacksScreenController(
+        ::std::shared_ptr<::MainMenuScreenModel> model,
+        ::IContentManager&                       contentManager,
+        ::ContentType                            type,
+        ::InvalidPacksFilterGroup                invalidFilter,
+        ::PackScope                              scope,
+        ::MultiplayerLockState&                  multiplayerState,
+        ::IContentManagerContext&                contentManagerContext,
+        ::ResourcePacksScreenController*         otherPacksTabController,
+        ::std::function<bool()>                  templateOptionLockGetter,
+        ::std::function<void()>                  copyWorld,
+        ::std::string const                      initialPackId
+    );
+#endif
 
     MCNAPI void _confirmationRestrictedPacksOnWorldDialog(
         ::PackContentItem&                               packItem,
@@ -169,19 +183,40 @@ public:
         bool                                        forceMove
     );
 
+#if defined(LL_PLAT_C)
+    MCNAPI void activatePack(::std::string packId);
+#endif
+
+#if defined(LL_PLAT_A)
     MCNAPI void activatePack(::std::string const packId);
+
+    MCNAPI void setOtherPacksTabController(::ResourcePacksScreenController* otherPacksTab);
+
+    MCNAPI bool _hasRestrictedContent(::ContentView& view) const;
+#endif
+    // NOLINTEND
+
+public:
+    // prevent constructor by default
+    // NOLINTBEGIN
+    ResourcePacksScreenController& operator=(ResourcePacksScreenController const&);
+    ResourcePacksScreenController();
+    ResourcePacksScreenController(ResourcePacksScreenController const&);
     // NOLINTEND
 
 public:
     // static functions
     // NOLINTBEGIN
+#if defined(LL_PLAT_C)
     MCNAPI static bool _hasRestrictedContent(::ContentView& view);
+#endif
     // NOLINTEND
 
 public:
     // constructor thunks
     // NOLINTBEGIN
-    MCNAPI void* $ctor(
+#if defined(LL_PLAT_C)
+    MCNAPI void* $constructor(
         ::std::shared_ptr<::MainMenuScreenModel> model,
         ::IContentManager&                       contentManager,
         ::ContentType                            type,
@@ -194,6 +229,31 @@ public:
         ::std::function<void()>                  copyWorld,
         ::std::string                            initialPackId
     );
+#endif
+
+#if defined(LL_PLAT_A)
+    MCNAPI void* $constructor(
+        ::std::shared_ptr<::MainMenuScreenModel> model,
+        ::IContentManager&                       contentManager,
+        ::ContentType                            type,
+        ::InvalidPacksFilterGroup                invalidFilter,
+        ::PackScope                              scope,
+        ::MultiplayerLockState&                  multiplayerState,
+        ::IContentManagerContext&                contentManagerContext,
+        ::ResourcePacksScreenController*         otherPacksTabController,
+        ::std::function<bool()>                  templateOptionLockGetter,
+        ::std::function<void()>                  copyWorld,
+        ::std::string const                      initialPackId
+    );
+#endif
+    // NOLINTEND
+
+public:
+    // destructor thunk
+    // NOLINTBEGIN
+#if defined(LL_PLAT_A)
+    MCNAPI void $destructor();
+#endif
     // NOLINTEND
 
 public:
@@ -202,5 +262,15 @@ public:
     MCNAPI ::ui::DirtyFlag $tick();
 
     MCNAPI ::ui::DirtyFlag $handleGameEventNotification(::ui::GameEventNotification notification);
+    // NOLINTEND
+
+public:
+    // vftables
+    // NOLINTBEGIN
+#if defined(LL_PLAT_A)
+    MCNAPI static void** $vftable();
+
+    MCNAPI static void** $vftableForEnableNonOwnerReferences();
+#endif
     // NOLINTEND
 };

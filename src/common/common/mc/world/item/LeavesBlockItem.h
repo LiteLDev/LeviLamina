@@ -4,6 +4,7 @@
 
 // auto generated inclusion list
 #include "mc/world/item/BlockItem.h"
+#include "mc/world/item/Item.h"
 
 // auto generated forward declare list
 // clang-format off
@@ -18,7 +19,7 @@ class LeavesBlockItem : public ::BlockItem {
 public:
     // member variables
     // NOLINTBEGIN
-    ::ll::TypedStorage<8, 8, ::Block const*> m_parentBlock;
+    ::Block const* m_parentBlock;
     // NOLINTEND
 
 public:
@@ -32,6 +33,20 @@ public:
     virtual void fixupCommon(::ItemStackBase& stack) const /*override*/;
 
     virtual void fixupCommon(::ItemStackBase& stack, ::ILevel& level) const /*override*/;
+
+    virtual ~LeavesBlockItem() /*override*/ = default;
+    // NOLINTEND
+
+public:
+    // special member functions without symbols
+    // NOLINTBEGIN
+    LeavesBlockItem(::std::string const&, int, ::Block const*);
+    // NOLINTEND
+
+public:
+    // prevent constructor by default
+    // NOLINTBEGIN
+    LeavesBlockItem();
     // NOLINTEND
 
 public:
@@ -45,7 +60,13 @@ public:
     MCNAPI void $fixupCommon(::ItemStackBase& stack) const;
 
     MCNAPI void $fixupCommon(::ItemStackBase& stack, ::ILevel& level) const;
+    // NOLINTEND
 
-
+public:
+    // vftables
+    // NOLINTBEGIN
+#if defined(LL_PLAT_A)
+    MCNAPI static void** $vftable();
+#endif
     // NOLINTEND
 };

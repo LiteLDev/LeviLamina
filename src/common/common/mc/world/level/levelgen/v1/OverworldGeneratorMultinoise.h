@@ -3,8 +3,6 @@
 #include "mc/_HeaderOutputPredefine.h"
 
 // auto generated inclusion list
-#include "mc/util/MultidimensionalArray.h"
-#include "mc/world/level/DividedPos2d.h"
 #include "mc/world/level/levelgen/synth/AquiferNoises.h"
 #include "mc/world/level/levelgen/synth/CavifierNoises.h"
 #include "mc/world/level/levelgen/synth/LegacyBlendedNoise.h"
@@ -42,7 +40,9 @@ class OreVeinifier;
 class Random;
 class SurfaceLevelCache;
 class XoroshiroPositionalRandomFactory;
+namespace Util { template <typename T0, uint64 T1, uint64 T2, uint64 T3> class MultidimensionalArray; }
 struct TerrainInfo;
+template <uint T0> class DividedPos2d;
 // clang-format on
 
 class OverworldGeneratorMultinoise : public ::OverworldGenerator {
@@ -58,8 +58,8 @@ public:
     public:
         // member variables
         // NOLINTBEGIN
-        ::ll::TypedStorage<8, 8, ::Block const*> block;
-        ::ll::TypedStorage<1, 1, bool const>     shouldTickUpdate;
+        ::Block const* block;
+        bool const     shouldTickUpdate;
         // NOLINTEND
     };
 
@@ -67,44 +67,52 @@ public:
     public:
         // member variables
         // NOLINTBEGIN
-        ::ll::TypedStorage<8, 120, ::LegacyBlendedNoise const>     mTerrainNoise;
-        ::ll::TypedStorage<8, 896, ::CavifierNoises const>         mCavifierNoises;
-        ::ll::TypedStorage<8, 248, ::AquiferNoises const>          mAquiferNoises;
-        ::ll::TypedStorage<8, 224, ::NoodleCavifierNoises const>   mNoodleCavifierNoises;
-        ::ll::TypedStorage<8, 248, ::OreVeinifierNoises const>     mOreVeinifierNoises;
-        ::ll::TypedStorage<8, 40, ::PerlinSimplexNoise const>      mBlendNoise;
-        ::ll::TypedStorage<8, 40, ::PerlinSimplexNoise const>      mSurfaceNoise;
-        ::ll::TypedStorage<8, 904, ::OverworldNoises3d const>      mCommonNoise;
-        ::ll::TypedStorage<8, 32, ::DepthBasedBlockSupplier const> mDeepslateSupplier;
+        ::LegacyBlendedNoise const      mTerrainNoise;
+        ::CavifierNoises const          mCavifierNoises;
+        ::AquiferNoises const           mAquiferNoises;
+        ::NoodleCavifierNoises const    mNoodleCavifierNoises;
+        ::OreVeinifierNoises const      mOreVeinifierNoises;
+        ::PerlinSimplexNoise const      mBlendNoise;
+        ::PerlinSimplexNoise const      mSurfaceNoise;
+        ::OverworldNoises3d const       mCommonNoise;
+        ::DepthBasedBlockSupplier const mDeepslateSupplier;
+        // NOLINTEND
+
+    public:
+        // member functions
+        // NOLINTBEGIN
+        MCNAPI ~Noises();
         // NOLINTEND
 
     public:
         // static functions
         // NOLINTBEGIN
-        MCAPI static ::OverworldGeneratorMultinoise::Noises
-        make(::XoroshiroPositionalRandomFactory const& randomFactory);
+        LL_PLATVAL_CA(MCAPI, MCNAPI)
+        static ::OverworldGeneratorMultinoise::Noises make(::XoroshiroPositionalRandomFactory const& randomFactory);
+        // NOLINTEND
+
+    public:
+        // destructor thunk
+        // NOLINTBEGIN
+        MCNAPI void $destructor();
         // NOLINTEND
     };
 
 public:
     // member variables
     // NOLINTBEGIN
-    ::ll::TypedStorage<8, 2760, ::std::optional<::OverworldGeneratorMultinoise::Noises>> mNoises;
-    ::ll::TypedStorage<8, 8, ::std::unique_ptr<::BiomeSource>>                           mBiomeSource;
-    ::ll::TypedStorage<8, 8, ::std::unique_ptr<::Cavifier>>                              mCavifier;
-    ::ll::TypedStorage<8, 8, ::std::unique_ptr<::PerlinSimplexNoise>>                    mMaterialAdjNoise;
-    ::ll::TypedStorage<8, 8, ::std::unique_ptr<::ChunkBlender>>                          mFixedChunkBlender;
-    ::ll::TypedStorage<8, 8, ::std::unique_ptr<::ChunkBlenderFactory>>                   mChunkBlenderFactory;
+    ::std::optional<::OverworldGeneratorMultinoise::Noises> mNoises;
+    ::std::unique_ptr<::BiomeSource>                        mBiomeSource;
+    ::std::unique_ptr<::Cavifier>                           mCavifier;
+    ::std::unique_ptr<::PerlinSimplexNoise>                 mMaterialAdjNoise;
+    ::std::unique_ptr<::ChunkBlender>                       mFixedChunkBlender;
+    ::std::unique_ptr<::ChunkBlenderFactory>                mChunkBlenderFactory;
     // NOLINTEND
-
-public:
-    // prevent constructor by default
-    OverworldGeneratorMultinoise();
 
 public:
     // virtual functions
     // NOLINTBEGIN
-    virtual ~OverworldGeneratorMultinoise() /*override*/ = default;
+    virtual ~OverworldGeneratorMultinoise() /*override*/;
 
     virtual ::BiomeSource const& getBiomeSource() const /*override*/;
 
@@ -158,9 +166,9 @@ public:
 public:
     // member functions
     // NOLINTBEGIN
-    MCAPI OverworldGeneratorMultinoise(::Dimension& dimension, ::LevelSeed64 seed, ::Biome const* biomeOverride);
+    LL_PLATVAL_CA(MCAPI, MCNAPI) OverworldGeneratorMultinoise(::Dimension& dimension, ::LevelSeed64 seed, ::Biome const* biomeOverride);
 
-    MCAPI ::Util::MultidimensionalArray<float, 5, 5, 41> _generateDensityCellsForChunk(
+    LL_PLATVAL_CA(MCAPI, MCNAPI)::Util::MultidimensionalArray<float, 5, 5, 41> _generateDensityCellsForChunk(
         ::ChunkPos const&             chunkPos,
         ::ChunkLocalNoiseCache const& chunkLocalNoiseCache,
         ::NoodleCavifier*             noodleCavifier,
@@ -169,23 +177,32 @@ public:
     // NOLINTEND
 
 public:
+    // prevent constructor by default
+    // NOLINTBEGIN
+    OverworldGeneratorMultinoise();
+    // NOLINTEND
+
+public:
     // static functions
     // NOLINTBEGIN
-    MCAPI static ::TerrainInfo _attenuateOffsetAndFactor(
+    LL_PLATVAL_CA(MCAPI, MCNAPI)
+    static ::TerrainInfo _attenuateOffsetAndFactor(
         ::DividedPos2d<4>      worldQuartPos,
         ::TerrainInfo          defaultTerrainInfo,
         ::ChunkBlender const*  testFixedChunkBlender,
         ::ChunkBlenderFactory& chunkBlenderFactory
     );
 
-    MCAPI static ::ChunkLocalNoiseCache createNoiseCache(
+    LL_PLATVAL_CA(MCAPI, MCNAPI)
+    static ::ChunkLocalNoiseCache createNoiseCache(
         ::ChunkPos                 chunkPos,
         ::OverworldNoises3d const& overworldNoises3d,
         ::ChunkBlender const*      testFixedChunkBlender,
         ::ChunkBlenderFactory&     chunkBlenderFactory
     );
 
-    MCAPI static ::std::unique_ptr<::BiomeSource> makeBiomeSource(
+    LL_PLATVAL_CA(MCAPI, MCNAPI)
+    static ::std::unique_ptr<::BiomeSource> makeBiomeSource(
         ::XoroshiroPositionalRandomFactory const& random,
         ::BiomeRegistry const&                    biomeRegistry,
         ::Biome const*                            overrideBiome,
@@ -200,7 +217,16 @@ public:
 public:
     // constructor thunks
     // NOLINTBEGIN
-    MCAPI void* $ctor(::Dimension& dimension, ::LevelSeed64 seed, ::Biome const* biomeOverride);
+    LL_PLATVAL_CA(MCAPI, MCNAPI)
+    void* $constructor(::Dimension& dimension, ::LevelSeed64 seed, ::Biome const* biomeOverride);
+    // NOLINTEND
+
+public:
+    // destructor thunk
+    // NOLINTBEGIN
+#if defined(LL_PLAT_A)
+    MCNAPI void $destructor();
+#endif
     // NOLINTEND
 
 public:
@@ -210,27 +236,31 @@ public:
 
     MCNAPI ::BlockPos $findSpawnPosition() const;
 
-    MCAPI ::std::optional<short> $getPreliminarySurfaceLevel(::DividedPos2d<4> worldQuartPos) const;
+    LL_PLATVAL_CA(MCAPI, MCNAPI)::std::optional<short> $getPreliminarySurfaceLevel(
+        ::DividedPos2d<4> worldQuartPos
+    ) const;
 
     MCNAPI int $getLevelGenHeight() const;
 
-    MCAPI ::Util::MultidimensionalArray<float, 5, 5, 41>
-    $generateDensityCellsForChunk(::ChunkPos const& chunkPos) const;
+    LL_PLATVAL_CA(MCAPI, MCNAPI)::Util::MultidimensionalArray<float, 5, 5, 41> $generateDensityCellsForChunk(
+        ::ChunkPos const& chunkPos
+    ) const;
 
     MCNAPI void $propagateCombinedChunkSource(::ChunkSource* chunkSource);
 
     MCNAPI bool $chunkPosNeedsBlending(::ChunkPos const& cp);
 
-    MCAPI ::ChunkLocalNoiseCache $createNoiseCache(::ChunkPos chunkPos) const;
+    LL_PLATVAL_CA(MCAPI, MCNAPI)::ChunkLocalNoiseCache $createNoiseCache(::ChunkPos chunkPos) const;
 
     MCNAPI ::PerlinSimplexNoise const& $getSurfaceNoise();
 
     MCNAPI ::std::unique_ptr<::PerlinSimplexNoise> const& $getMaterialAdjNoise() const;
 
-    MCAPI void
-    $decorateWorldGenPostProcess(::Biome const&, ::LevelChunk& lc, ::BlockSource& source, ::Random& random) const;
+    LL_PLATVAL_CA(MCAPI, MCNAPI)
+    void $decorateWorldGenPostProcess(::Biome const&, ::LevelChunk& lc, ::BlockSource& source, ::Random& random) const;
 
-    MCAPI void $_prepareHeights(
+    LL_PLATVAL_CA(MCAPI, MCNAPI)
+    void $_prepareHeights(
         ::BlockVolume&                                                  box,
         ::ChunkPos const&                                               chunkPos,
         ::ChunkLocalNoiseCache const&                                   chunkLocalNoiseCache,
@@ -251,7 +281,24 @@ public:
     MCNAPI ::std::optional<::XoroshiroPositionalRandomFactory> $getXoroshiroPositionalRandomFactory() const;
 
     MCNAPI void $_clearBlendingCache();
+    // NOLINTEND
 
+public:
+    // vftables
+    // NOLINTBEGIN
+#if defined(LL_PLAT_A)
+    MCNAPI static void** $vftable();
 
+    MCNAPI static void** $vftableForIPreliminarySurfaceProvider();
+#endif
     // NOLINTEND
 };
+
+// virtual function this bases
+// NOLINTBEGIN
+// clang-format off
+#if !defined(LL_PLAT_A)
+LL_VIRTUAL_THIS_BASE(::OverworldGeneratorMultinoise, $getPreliminarySurfaceLevel, ::std::optional<short>(::DividedPos2d<4>) const, ::IPreliminarySurfaceProvider);
+#endif
+// clang-format on
+// NOLINTEND

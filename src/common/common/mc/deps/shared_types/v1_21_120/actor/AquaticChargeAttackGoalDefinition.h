@@ -12,18 +12,20 @@ struct AquaticChargeAttackGoalDefinition : public ::SharedTypes::BaseGoalDefinit
 public:
     // member variables
     // NOLINTBEGIN
-    ::ll::TypedStorage<4, 4, float>                     mMaxChargeDistance;
-    ::ll::TypedStorage<4, 4, float>                     mChargeSpeedMultiplier;
-    ::ll::TypedStorage<4, 4, float>                     mAttackReach;
-    ::ll::TypedStorage<4, 4, float>                     mKnockbackForce;
-    ::ll::TypedStorage<4, 4, float>                     mChargeOvershootDistance;
-    ::ll::TypedStorage<4, 8, ::SharedTypes::FloatRange> mChargeCooldownTime;
+    float                     mMaxChargeDistance;
+    float                     mChargeSpeedMultiplier;
+    float                     mAttackReach;
+    float                     mKnockbackForce;
+    float                     mChargeOvershootDistance;
+    ::SharedTypes::FloatRange mChargeCooldownTime;
     // NOLINTEND
 
 public:
     // static variables
     // NOLINTBEGIN
-    MCNAPI static ::std::string_view const& NAME();
+#if !defined(LL_PLAT_A)
+    MCAPI static ::std::string_view const& NAME();
+#endif
     // NOLINTEND
 };
 

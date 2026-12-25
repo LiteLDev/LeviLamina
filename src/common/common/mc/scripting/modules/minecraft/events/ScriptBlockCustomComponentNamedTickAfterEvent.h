@@ -8,7 +8,13 @@
 
 // auto generated forward declare list
 // clang-format off
+#if defined(LL_PLAT_A)
+namespace ScriptModuleMinecraft { class ScriptBlockCustomComponentInterface; }
+#endif
 namespace ScriptModuleMinecraft { struct ScriptBlockCustomComponentNamedTickIntermediateStorage; }
+#if defined(LL_PLAT_A)
+namespace ScriptModuleMinecraft { template <typename T0, typename T1> class ScriptCustomComponentToExecute; }
+#endif
 namespace Scripting { class WeakLifetimeScope; }
 namespace Scripting { struct ClassBinding; }
 // clang-format on
@@ -24,14 +30,9 @@ public:
 public:
     // member variables
     // NOLINTBEGIN
-    ::ll::TypedStorage<8, 32, ::std::string> mNamespace;
-    ::ll::TypedStorage<8, 32, ::std::string> mEventName;
+    ::std::string mNamespace;
+    ::std::string mEventName;
     // NOLINTEND
-
-public:
-    // prevent constructor by default
-    ScriptBlockCustomComponentNamedTickAfterEvent& operator=(ScriptBlockCustomComponentNamedTickAfterEvent const&);
-    ScriptBlockCustomComponentNamedTickAfterEvent();
 
 public:
     // member functions
@@ -45,33 +46,63 @@ public:
         ::Scripting::WeakLifetimeScope const&                                                  scope
     );
 
+#if !defined(LL_PLAT_A)
+    MCNAPI ~ScriptBlockCustomComponentNamedTickAfterEvent();
+
     MCNAPI ::ScriptModuleMinecraft::ScriptBlockCustomComponentNamedTickAfterEvent&
     operator=(::ScriptModuleMinecraft::ScriptBlockCustomComponentNamedTickAfterEvent&&);
+#endif
 
-    MCNAPI ~ScriptBlockCustomComponentNamedTickAfterEvent();
+#if defined(LL_PLAT_A)
+    MCNAPI ScriptBlockCustomComponentNamedTickAfterEvent(
+        ::ScriptModuleMinecraft::ScriptBlockCustomComponentNamedTickAfterEvent&&
+    );
+#endif
+    // NOLINTEND
+
+public:
+    // prevent constructor by default
+    // NOLINTBEGIN
+    ScriptBlockCustomComponentNamedTickAfterEvent& operator=(ScriptBlockCustomComponentNamedTickAfterEvent const&);
+    ScriptBlockCustomComponentNamedTickAfterEvent();
     // NOLINTEND
 
 public:
     // static functions
     // NOLINTBEGIN
     MCNAPI static ::Scripting::ClassBinding bind();
+
+#if defined(LL_PLAT_A)
+    MCNAPI static ::std::vector<::ScriptModuleMinecraft::ScriptCustomComponentToExecute<
+        ::ScriptModuleMinecraft::ScriptBlockCustomComponentInterface const&,
+        void>>
+    tryGetComponentsToExecute(
+        ::ScriptModuleMinecraft::ScriptBlockCustomComponentNamedTickIntermediateStorage const& eventData
+    );
+#endif
     // NOLINTEND
 
 public:
     // constructor thunks
     // NOLINTBEGIN
-    MCNAPI void* $ctor(::ScriptModuleMinecraft::ScriptBlockCustomComponentNamedTickAfterEvent const&);
+    MCNAPI void* $constructor(::ScriptModuleMinecraft::ScriptBlockCustomComponentNamedTickAfterEvent const&);
 
-    MCNAPI void* $ctor(
+    MCNAPI void* $constructor(
         ::ScriptModuleMinecraft::ScriptBlockCustomComponentNamedTickIntermediateStorage const& eventData,
         ::Scripting::WeakLifetimeScope const&                                                  scope
     );
+
+#if defined(LL_PLAT_A)
+    MCNAPI void* $constructor(::ScriptModuleMinecraft::ScriptBlockCustomComponentNamedTickAfterEvent&&);
+#endif
     // NOLINTEND
 
 public:
     // destructor thunk
     // NOLINTBEGIN
-    MCNAPI void $dtor();
+#if !defined(LL_PLAT_A)
+    MCNAPI void $destructor();
+#endif
     // NOLINTEND
 };
 

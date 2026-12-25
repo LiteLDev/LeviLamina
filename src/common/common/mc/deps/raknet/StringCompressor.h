@@ -2,12 +2,6 @@
 
 #include "mc/_HeaderOutputPredefine.h"
 
-// auto generated forward declare list
-// clang-format off
-namespace DataStructures { class Map; }
-namespace RakNet { class HuffmanEncodingTree; }
-// clang-format on
-
 namespace RakNet {
 
 class StringCompressor {
@@ -24,8 +18,18 @@ public:
     // NOLINTEND
 
 public:
+    // special member functions without symbols
+    // NOLINTBEGIN
+    ~StringCompressor() = default;
+    // NOLINTEND
+
+public:
     // static functions
     // NOLINTBEGIN
+#if defined(LL_PLAT_A)
+    MCNAPI static void AddReference();
+#endif
+
     MCNAPI static void RemoveReference();
     // NOLINTEND
 
@@ -40,7 +44,7 @@ public:
 public:
     // constructor thunks
     // NOLINTBEGIN
-    MCNAPI void* $ctor();
+    MCNAPI void* $constructor();
     // NOLINTEND
 };
 

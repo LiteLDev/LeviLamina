@@ -14,9 +14,25 @@ struct SystemTiming {
 public:
     // member variables
     // NOLINTBEGIN
-    ::ll::TypedStorage<8, 32, ::std::string>                        mSystemName;
-    ::ll::TypedStorage<8, 8, uint64>                                mEntityCount;
-    ::ll::TypedStorage<8, 8, ::std::chrono::nanoseconds>            mTime;
-    ::ll::TypedStorage<2, 2, ::Bedrock::typeid_t<::SystemCategory>> mCategory;
+    ::std::string                         mSystemName;
+    uint64                                mEntityCount;
+    ::std::chrono::nanoseconds            mTime;
+    ::Bedrock::typeid_t<::SystemCategory> mCategory;
+    // NOLINTEND
+
+public:
+    // member functions
+    // NOLINTBEGIN
+#if !defined(LL_PLAT_A)
+    MCNAPI ~SystemTiming();
+#endif
+    // NOLINTEND
+
+public:
+    // destructor thunk
+    // NOLINTBEGIN
+#if !defined(LL_PLAT_A)
+    MCNAPI void $destructor();
+#endif
     // NOLINTEND
 };

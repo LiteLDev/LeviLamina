@@ -4,6 +4,7 @@
 
 // auto generated inclusion list
 #include "mc/client/settings/IBooleanDataProvider.h"
+#include "mc/client/settings/IDataProvider.h"
 
 // auto generated forward declare list
 // clang-format off
@@ -16,14 +17,8 @@ class MultiplayerGameDataProvider : public ::Settings::IBooleanDataProvider {
 public:
     // member variables
     // NOLINTBEGIN
-    ::ll::TypedStorage<8, 8, ::Settings::RegistryBuilder::IBuilderContext&> mContext;
+    ::Settings::RegistryBuilder::IBuilderContext& mContext;
     // NOLINTEND
-
-public:
-    // prevent constructor by default
-    MultiplayerGameDataProvider& operator=(MultiplayerGameDataProvider const&);
-    MultiplayerGameDataProvider(MultiplayerGameDataProvider const&);
-    MultiplayerGameDataProvider();
 
 public:
     // virtual functions
@@ -33,6 +28,40 @@ public:
     virtual void setValue(bool) /*override*/;
 
     virtual bool canModify() const /*override*/;
+
+    virtual ~MultiplayerGameDataProvider() /*override*/ = default;
+    // NOLINTEND
+
+public:
+    // member functions
+    // NOLINTBEGIN
+#if defined(LL_PLAT_A)
+    MCNAPI explicit MultiplayerGameDataProvider(::Settings::RegistryBuilder::IBuilderContext& context);
+#endif
+    // NOLINTEND
+
+public:
+    // special member functions without symbols
+    // NOLINTBEGIN
+#if defined(LL_PLAT_C)
+    explicit MultiplayerGameDataProvider(::Settings::RegistryBuilder::IBuilderContext& context);
+#endif
+    // NOLINTEND
+
+public:
+    // prevent constructor by default
+    // NOLINTBEGIN
+    MultiplayerGameDataProvider& operator=(MultiplayerGameDataProvider const&);
+    MultiplayerGameDataProvider();
+    MultiplayerGameDataProvider(MultiplayerGameDataProvider const&);
+    // NOLINTEND
+
+public:
+    // constructor thunks
+    // NOLINTBEGIN
+#if defined(LL_PLAT_A)
+    MCNAPI void* $constructor(::Settings::RegistryBuilder::IBuilderContext& context);
+#endif
     // NOLINTEND
 
 public:

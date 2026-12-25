@@ -10,17 +10,13 @@ class EnchantingScreenControllerProxy : public ::ScreenControllerProxy {
 public:
     // member variables
     // NOLINTBEGIN
-    ::ll::TypedStorage<8, 128, ::EnchantingScreenControllerProxyCallbacks const> mCallbacks;
+    ::EnchantingScreenControllerProxyCallbacks const mCallbacks;
     // NOLINTEND
-
-public:
-    // prevent constructor by default
-    EnchantingScreenControllerProxy();
 
 public:
     // virtual functions
     // NOLINTBEGIN
-    virtual ~EnchantingScreenControllerProxy() /*override*/ = default;
+    virtual ~EnchantingScreenControllerProxy() /*override*/;
     // NOLINTEND
 
 public:
@@ -30,9 +26,23 @@ public:
     // NOLINTEND
 
 public:
+    // prevent constructor by default
+    // NOLINTBEGIN
+    EnchantingScreenControllerProxy();
+    // NOLINTEND
+
+public:
     // constructor thunks
     // NOLINTBEGIN
-    MCNAPI void* $ctor(::EnchantingScreenControllerProxyCallbacks& callbacks);
+    MCNAPI void* $constructor(::EnchantingScreenControllerProxyCallbacks& callbacks);
+    // NOLINTEND
+
+public:
+    // destructor thunk
+    // NOLINTBEGIN
+#if defined(LL_PLAT_A)
+    MCNAPI void $destructor();
+#endif
     // NOLINTEND
 
 public:

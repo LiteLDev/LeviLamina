@@ -14,9 +14,21 @@ struct ActorHurtEvent {
 public:
     // member variables
     // NOLINTBEGIN
-    ::ll::TypedStorage<8, 24, ::WeakEntityRef>                        mEntity;
-    ::ll::TypedStorage<8, 16, ::std::shared_ptr<::ActorDamageSource>> mSource;
-    ::ll::TypedStorage<4, 4, float>                                   mDamage;
-    ::ll::TypedStorage<4, 4, int>                                     mAbsorbedDamage;
+    ::WeakEntityRef                        mEntity;
+    ::std::shared_ptr<::ActorDamageSource> mSource;
+    float                                  mDamage;
+    int                                    mAbsorbedDamage;
+    // NOLINTEND
+
+public:
+    // member functions
+    // NOLINTBEGIN
+    MCNAPI ~ActorHurtEvent();
+    // NOLINTEND
+
+public:
+    // destructor thunk
+    // NOLINTBEGIN
+    MCNAPI void $destructor();
     // NOLINTEND
 };

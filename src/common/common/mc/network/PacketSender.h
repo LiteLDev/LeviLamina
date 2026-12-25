@@ -18,7 +18,7 @@ class PacketSender : public ::Bedrock::EnableNonOwnerReferences {
 public:
     // member variables
     // NOLINTBEGIN
-    ::ll::TypedStorage<1, 1, ::SubClientId> mSubId;
+    ::SubClientId mSubId;
     // NOLINTEND
 
 public:
@@ -46,5 +46,17 @@ public:
     sendBroadcast(::NetworkIdentifier const& exceptId, ::SubClientId exceptSubid, ::Packet const& packet) = 0;
 
     virtual void flush(::NetworkIdentifier const& id, ::std::function<void()>&& callback) = 0;
+    // NOLINTEND
+
+public:
+    // special member functions without symbols
+    // NOLINTBEGIN
+    explicit PacketSender(::SubClientId);
+    // NOLINTEND
+
+public:
+    // prevent constructor by default
+    // NOLINTBEGIN
+    PacketSender();
     // NOLINTEND
 };

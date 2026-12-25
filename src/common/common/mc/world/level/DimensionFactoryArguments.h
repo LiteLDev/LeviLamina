@@ -5,12 +5,12 @@
 // auto generated inclusion list
 #include "mc/deps/game_refs/OwnerPtr.h"
 #include "mc/platform/brstd/move_only_function.h"
-#include "mc/util/OwnerPtrFactory.h"
 
 // auto generated forward declare list
 // clang-format off
 class Dimension;
 struct DerivedDimensionArguments;
+template <typename T0, typename T1> class OwnerPtrFactory;
 // clang-format on
 
 struct DimensionFactoryArguments {
@@ -25,46 +25,52 @@ public:
     public:
         // member variables
         // NOLINTBEGIN
-        ::ll::UntypedStorage<8, 24> mUnk63480c;
-        ::ll::UntypedStorage<8, 24> mUnk1722af;
-        ::ll::UntypedStorage<8, 8>  mUnke4956f;
-        ::ll::UntypedStorage<8, 64> mUnkdf6784;
+        ::ll::UntypedStorage<8, 24>                    mUnk6ef6ab;
+        ::ll::UntypedStorage<8, 24>                    mUnk6e7884;
+        ::ll::UntypedStorage<8, 8>                     mUnkb15ea5;
+        ::ll::UntypedStorage<LL_PLATVAL_CA(8, 16), 64> LL_PLATVAL_CA(mUnk96cd72, mUnkdb22e6);
         // NOLINTEND
-
-    public:
-        // prevent constructor by default
-        Dependencies& operator=(Dependencies const&);
-        Dependencies(Dependencies const&);
-        Dependencies();
 
     public:
         // member functions
         // NOLINTBEGIN
-#ifdef LL_PLAT_C
         MCNAPI ~Dependencies();
-#endif
+        // NOLINTEND
+
+    public:
+        // prevent constructor by default
+        // NOLINTBEGIN
+        Dependencies& operator=(Dependencies const&);
+        Dependencies();
+        Dependencies(Dependencies const&);
         // NOLINTEND
 
     public:
         // destructor thunk
         // NOLINTBEGIN
-#ifdef LL_PLAT_C
-        MCNAPI void $dtor();
-#endif
+        MCNAPI void $destructor();
         // NOLINTEND
     };
 
 public:
     // member variables
     // NOLINTBEGIN
-    ::ll::TypedStorage<
-        8,
-        64,
-        ::brstd::move_only_function<::OwnerPtr<
-            ::Dimension>(::OwnerPtrFactory<::Dimension, ::DerivedDimensionArguments&&> const&, ::std::string const&)
-                                        const>>
-                                                                                     mCreate;
-    ::ll::TypedStorage<8, 64, ::brstd::move_only_function<void(::Dimension&) const>> mInit;
+#if !defined(LL_PLAT_A)
+    ::brstd::move_only_function<::OwnerPtr<
+        ::Dimension>(::OwnerPtrFactory<::Dimension, ::DerivedDimensionArguments&&> const&, ::std::string const&) const>
+        mCreate;
+#endif
+#if defined(LL_PLAT_A)
+    ::brstd::move_only_function<::OwnerPtr<
+        ::Dimension>(::OwnerPtrFactory<::Dimension, ::DerivedDimensionArguments&&> const&, ::std::string const&) const>
+        mCreate;
+#endif
+#if !defined(LL_PLAT_A)
+    ::brstd::move_only_function<void(::Dimension&) const> mInit;
+#endif
+#if defined(LL_PLAT_A)
+    ::brstd::move_only_function<void(::Dimension&) const> mInit;
+#endif
     // NOLINTEND
 
 public:

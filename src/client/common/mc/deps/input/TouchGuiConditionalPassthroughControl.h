@@ -9,6 +9,7 @@
 // auto generated forward declare list
 // clang-format off
 class InputEventQueue;
+class RectangleArea;
 class TouchPointResults;
 // clang-format on
 
@@ -16,24 +17,55 @@ class TouchGuiConditionalPassthroughControl : public ::TouchControl {
 public:
     // member variables
     // NOLINTBEGIN
-    ::ll::TypedStorage<4, 4, uint const>               mButtonId;
-    ::ll::TypedStorage<1, 1, ::ButtonState>            mButtonState;
-    ::ll::TypedStorage<8, 64, ::std::function<bool()>> mCondition;
-    ::ll::TypedStorage<1, 1, bool>                     mConsumeInput;
+    uint const              mButtonId;
+    ::ButtonState           mButtonState;
+    ::std::function<bool()> mCondition;
+    bool                    mConsumeInput;
     // NOLINTEND
 
 public:
     // virtual functions
     // NOLINTBEGIN
-    virtual ~TouchGuiConditionalPassthroughControl() /*override*/ = default;
+    virtual ~TouchGuiConditionalPassthroughControl() /*override*/;
 
     virtual void
     tick(::InputEventQueue& eventQueue, ::TouchPointResults& touchPointResults, int yAxisInversionFactor) /*override*/;
     // NOLINTEND
 
 public:
+    // special member functions without symbols
+    // NOLINTBEGIN
+    TouchGuiConditionalPassthroughControl(::std::function<::RectangleArea()>, uint, ::std::function<bool()>, bool);
+
+    ::TouchGuiConditionalPassthroughControl& operator=(::TouchGuiConditionalPassthroughControl const&) = default;
+    // NOLINTEND
+
+public:
+    // prevent constructor by default
+    // NOLINTBEGIN
+    TouchGuiConditionalPassthroughControl();
+    TouchGuiConditionalPassthroughControl(TouchGuiConditionalPassthroughControl const&);
+    // NOLINTEND
+
+public:
+    // destructor thunk
+    // NOLINTBEGIN
+#if defined(LL_PLAT_A)
+    MCNAPI void $destructor();
+#endif
+    // NOLINTEND
+
+public:
     // virtual function thunks
     // NOLINTBEGIN
     MCNAPI void $tick(::InputEventQueue& eventQueue, ::TouchPointResults& touchPointResults, int yAxisInversionFactor);
+    // NOLINTEND
+
+public:
+    // vftables
+    // NOLINTBEGIN
+#if defined(LL_PLAT_A)
+    MCNAPI static void** $vftable();
+#endif
     // NOLINTEND
 };

@@ -12,9 +12,21 @@ struct DynamicTrackedContainer {
 public:
     // member variables
     // NOLINTBEGIN
-    ::ll::TypedStorage<8, 16, ::std::shared_ptr<::StorageItemContainerModel>> mModel;
-    ::ll::TypedStorage<8, 16, ::std::shared_ptr<::LockingFillingContainer>>   mBackingContainer;
-    ::ll::TypedStorage<1, 1, bool>                                            mExpired;
-    ::ll::TypedStorage<1, 1, bool>                                            mIsValid;
+    ::std::shared_ptr<::StorageItemContainerModel> mModel;
+    ::std::shared_ptr<::LockingFillingContainer>   mBackingContainer;
+    bool                                           mExpired;
+    bool                                           mIsValid;
+    // NOLINTEND
+
+public:
+    // member functions
+    // NOLINTBEGIN
+    MCNAPI ~DynamicTrackedContainer();
+    // NOLINTEND
+
+public:
+    // destructor thunk
+    // NOLINTBEGIN
+    MCNAPI void $destructor();
     // NOLINTEND
 };

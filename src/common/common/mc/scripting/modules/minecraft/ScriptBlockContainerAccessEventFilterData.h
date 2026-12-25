@@ -16,8 +16,20 @@ struct ScriptBlockContainerAccessEventFilterData {
 public:
     // member variables
     // NOLINTBEGIN
-    ::ll::TypedStorage<8, 8, ::Block const*>                                              mBlock;
-    ::ll::TypedStorage<8, 104, ::std::optional<::ScriptModuleMinecraft::ScriptActorData>> mAccessSourceActorData;
+    ::Block const*                                            mBlock;
+    ::std::optional<::ScriptModuleMinecraft::ScriptActorData> mAccessSourceActorData;
+    // NOLINTEND
+
+public:
+    // member functions
+    // NOLINTBEGIN
+    MCNAPI ~ScriptBlockContainerAccessEventFilterData();
+    // NOLINTEND
+
+public:
+    // destructor thunk
+    // NOLINTBEGIN
+    MCNAPI void $destructor();
     // NOLINTEND
 };
 

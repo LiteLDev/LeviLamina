@@ -9,6 +9,6 @@ class EntitiesExitedVolumeComponent {
 public:
     // member variables
     // NOLINTBEGIN
-    ::ll::TypedStorage<8, 64, ::EntitySet> mEntities;
+    ::EntitySet mEntities;
     // NOLINTEND
 };

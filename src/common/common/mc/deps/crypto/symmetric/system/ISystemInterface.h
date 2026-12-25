@@ -12,17 +12,9 @@ public:
 
     virtual void init(::std::string const& key, ::std::string const& IV) = 0;
 
-#ifdef LL_PLAT_S
     virtual void encrypt(::std::string const& plaintext, ::std::string& output) = 0;
-#else // LL_PLAT_C
-    virtual void encrypt(::std::string const& plaintext, ::std::string& out) = 0;
-#endif
 
-#ifdef LL_PLAT_S
     virtual void decrypt(::std::string const& ciphertext, ::std::string& output) = 0;
-#else // LL_PLAT_C
-    virtual void decrypt(::std::string const& ciphertext, ::std::string& out) = 0;
-#endif
 
     virtual uint64 getKeySize() const = 0;
 
@@ -30,11 +22,23 @@ public:
 
     virtual uint64 getEncryptionBufferSize(uint64 inputSize) const = 0;
 
+#if !defined(LL_PLAT_A)
     virtual bool encryptToBuffer(::gsl::span<char const> input, ::gsl::span<char> output, uint64& bytesWritten) = 0;
+#endif
+
+#if defined(LL_PLAT_A)
+    virtual bool encryptToBuffer(::gsl::span<char const>, ::gsl::span<char>, uint64&) = 0;
+#endif
 
     virtual uint64 getDecryptionBufferSize(uint64 inputSize) const = 0;
 
+#if !defined(LL_PLAT_A)
     virtual bool decryptToBuffer(::gsl::span<char const> input, ::gsl::span<char> output, uint64& bytesWritten) = 0;
+#endif
+
+#if defined(LL_PLAT_A)
+    virtual bool decryptToBuffer(::gsl::span<char const>, ::gsl::span<char>, uint64&) = 0;
+#endif
     // NOLINTEND
 };
 

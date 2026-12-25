@@ -9,61 +9,91 @@
 
 // auto generated forward declare list
 // clang-format off
+#if defined(LL_PLAT_A)
+class CerealSchemaUpgradeSet;
+#endif
 class ExpressionNode;
 class HashedString;
 class ItemStack;
 class ItemStackBase;
 class SemVersion;
-struct RepairItemEntry;
-struct RepairItemResult;
 namespace SharedTypes::v1_20_50 { struct RepairableItemComponent; }
 namespace cereal { struct ReflectionCtx; }
+struct RepairItemEntry;
+struct RepairItemResult;
 // clang-format on
 
 class RepairableItemComponent : public ::NetworkedItemComponent<::RepairableItemComponent> {
 public:
     // member variables
     // NOLINTBEGIN
-    ::ll::TypedStorage<8, 24, ::std::vector<::RepairItemEntry>> mRepairItems;
+    ::std::vector<::RepairItemEntry> mRepairItems;
     // NOLINTEND
 
 public:
-    // prevent constructor by default
-    RepairableItemComponent();
+    // virtual functions
+    // NOLINTBEGIN
+    virtual ~RepairableItemComponent() /*override*/ = default;
+    // NOLINTEND
 
 public:
     // member functions
     // NOLINTBEGIN
     MCNAPI explicit RepairableItemComponent(::SharedTypes::v1_20_50::RepairableItemComponent component);
 
+    MCNAPI ::RepairItemResult
+    handleItemRepair(::ItemStack& inputItem, ::ItemStack& materialItem, bool allowBidirectionalRepair) const;
+
+    MCNAPI bool isValidRepairItem(::ItemStackBase const& repairItem) const;
+
+#if defined(LL_PLAT_A)
     MCNAPI int _repairItem(
         ::ItemStackBase& materialItem,
         ::ItemStackBase& resultItem,
         ::ExpressionNode repairAmountExpression
     ) const;
+#endif
+    // NOLINTEND
 
-    MCNAPI ::RepairItemResult
-    handleItemRepair(::ItemStack& inputItem, ::ItemStack& materialItem, bool allowBidirectionalRepair) const;
-
-    MCNAPI bool isValidRepairItem(::ItemStackBase const& repairItem) const;
+public:
+    // special member functions without symbols
+    // NOLINTBEGIN
+    RepairableItemComponent() = default;
     // NOLINTEND
 
 public:
     // static functions
     // NOLINTBEGIN
+#if !defined(LL_PLAT_A)
+    MCNAPI static int
+    _repairItem(::ItemStackBase& materialItem, ::ItemStackBase& resultItem, ::ExpressionNode repairAmountExpression);
+#endif
+
     MCNAPI static void bindType(
         ::cereal::ReflectionCtx&               ctx,
         ::std::vector<::AllExperiments> const& requiredToggles,
         ::std::optional<::SemVersion>          releasedMinFormatVersion
     );
 
-    MCAPI static ::HashedString const& getIdentifier();
+    LL_PLATVAL_CA(MCAPI, MCNAPI) static ::HashedString const& getIdentifier();
+
+#if defined(LL_PLAT_A)
+    MCNAPI static void registerVersionUpgrades(::CerealSchemaUpgradeSet& schemaUpgrades);
+#endif
     // NOLINTEND
 
 public:
     // constructor thunks
     // NOLINTBEGIN
-    MCNAPI void* $ctor(::SharedTypes::v1_20_50::RepairableItemComponent component);
+    MCNAPI void* $constructor(::SharedTypes::v1_20_50::RepairableItemComponent component);
+    // NOLINTEND
+
+public:
+    // destructor thunk
+    // NOLINTBEGIN
+#if defined(LL_PLAT_A)
+    MCNAPI void $destructor();
+#endif
     // NOLINTEND
 
 public:

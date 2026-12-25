@@ -11,32 +11,35 @@ struct DisconnectPacketPayload {
 public:
     // member variables
     // NOLINTBEGIN
-    ::ll::TypedStorage<4, 4, ::Connection::DisconnectFailReason>                              mReason;
-    ::ll::TypedStorage<8, 72, ::std::variant<::DisconnectPacketMessages, ::cereal::NullType>> mMessages;
+    ::Connection::DisconnectFailReason                             mReason;
+    ::std::variant<::DisconnectPacketMessages, ::cereal::NullType> mMessages;
     // NOLINTEND
-
-public:
-    // prevent constructor by default
-    DisconnectPacketPayload();
 
 public:
     // member functions
     // NOLINTBEGIN
-    MCAPI DisconnectPacketPayload(
-        ::Connection::DisconnectFailReason reason,
-        ::std::optional<::std::string>     message,
-        ::std::optional<::std::string>     filteredMessage
-    );
+    LL_PLATVAL_SC(MCNAPI, MCAPI) DisconnectPacketPayload(::Connection::DisconnectFailReason reason, ::std::optional<::std::string> message, ::std::optional<::std::string> filteredMessage);
 
-#ifdef LL_PLAT_C
+#if !defined(LL_PLAT_S)
     MCNAPI ::std::string getMessageForDisplay(bool profanityFilterEnabled) const;
 #endif
+
+#if defined(LL_PLAT_A)
+    MCNAPI bool shouldSkipMessages() const;
+#endif
+    // NOLINTEND
+
+public:
+    // special member functions without symbols
+    // NOLINTBEGIN
+    DisconnectPacketPayload() = default;
     // NOLINTEND
 
 public:
     // constructor thunks
     // NOLINTBEGIN
-    MCAPI void* $ctor(
+    LL_PLATVAL_SC(MCNAPI, MCAPI)
+    void* $constructor(
         ::Connection::DisconnectFailReason reason,
         ::std::optional<::std::string>     message,
         ::std::optional<::std::string>     filteredMessage

@@ -36,34 +36,36 @@ public:
 public:
     // member variables
     // NOLINTBEGIN
-    ::ll::TypedStorage<8, 24, ::std::vector<::SharedTypes::Legacy::BlockDescriptor>> mSourceContainerTypes;
-    ::ll::TypedStorage<8, 24, ::std::vector<::SharedTypes::Legacy::BlockDescriptor>> mDestinationContainerTypes;
-    ::ll::TypedStorage<4, 4, uint>                                                   mMaxStackSize;
-    ::ll::TypedStorage<4, 4, float>                                                  mInteractionTime;
-    ::ll::TypedStorage<1, 1, bool>                                                   mAllowSimultaneousInteraction;
-    ::ll::TypedStorage<4, 4, ::SharedTypes::v1_21_100::TransportItemsGoalDefinition::SearchStrategy> mSearchStrategy;
-    ::ll::TypedStorage<4, 8, ::Vec2>                                                                 mSearchDistance;
-    ::ll::TypedStorage<4, 4, uint> mMaxVisitedContainers;
-    ::ll::TypedStorage<4, 4, uint> mInitialCooldown;
-    ::ll::TypedStorage<4, 4, uint> mIdleCooldown;
-    ::ll::TypedStorage<4, 4, ::SharedTypes::v1_21_100::TransportItemsGoalDefinition::PlaceStrategy> mPlaceStrategy;
-    ::ll::TypedStorage<8, 24, ::std::vector<::SharedTypes::Legacy::ItemDescriptor>>                 mAllowedItems;
-    ::ll::TypedStorage<8, 24, ::std::vector<::SharedTypes::Legacy::ItemDescriptor>>                 mDisallowedItems;
+    ::std::vector<::SharedTypes::Legacy::BlockDescriptor>                  mSourceContainerTypes;
+    ::std::vector<::SharedTypes::Legacy::BlockDescriptor>                  mDestinationContainerTypes;
+    uint                                                                   mMaxStackSize;
+    float                                                                  mInteractionTime;
+    bool                                                                   mAllowSimultaneousInteraction;
+    ::SharedTypes::v1_21_100::TransportItemsGoalDefinition::SearchStrategy mSearchStrategy;
+    ::Vec2                                                                 mSearchDistance;
+    uint                                                                   mMaxVisitedContainers;
+    uint                                                                   mInitialCooldown;
+    uint                                                                   mIdleCooldown;
+    ::SharedTypes::v1_21_100::TransportItemsGoalDefinition::PlaceStrategy  mPlaceStrategy;
+    ::std::vector<::SharedTypes::Legacy::ItemDescriptor>                   mAllowedItems;
+    ::std::vector<::SharedTypes::Legacy::ItemDescriptor>                   mDisallowedItems;
     // NOLINTEND
-
-public:
-    // prevent constructor by default
-    TransportItemsGoalDefinition& operator=(TransportItemsGoalDefinition const&);
-    TransportItemsGoalDefinition(TransportItemsGoalDefinition const&);
-    TransportItemsGoalDefinition();
 
 public:
     // member functions
     // NOLINTBEGIN
+    MCNAPI ~TransportItemsGoalDefinition();
+
     MCNAPI ::SharedTypes::v1_21_100::TransportItemsGoalDefinition&
     operator=(::SharedTypes::v1_21_100::TransportItemsGoalDefinition&&);
+    // NOLINTEND
 
-    MCNAPI ~TransportItemsGoalDefinition();
+public:
+    // prevent constructor by default
+    // NOLINTBEGIN
+    TransportItemsGoalDefinition& operator=(TransportItemsGoalDefinition const&);
+    TransportItemsGoalDefinition();
+    TransportItemsGoalDefinition(TransportItemsGoalDefinition const&);
     // NOLINTEND
 
 public:
@@ -75,13 +77,15 @@ public:
 public:
     // static variables
     // NOLINTBEGIN
-    MCNAPI static ::std::string_view const& NAME();
+#if !defined(LL_PLAT_A)
+    MCAPI static ::std::string_view const& NAME();
+#endif
     // NOLINTEND
 
 public:
     // destructor thunk
     // NOLINTBEGIN
-    MCNAPI void $dtor();
+    MCNAPI void $destructor();
     // NOLINTEND
 };
 

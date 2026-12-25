@@ -17,22 +17,42 @@ struct BlockPermutation {
 public:
     // member variables
     // NOLINTBEGIN
-    ::ll::TypedStorage<8, 48, ::SharedTypes::Legacy::ExpressionNode>                     mCondition;
-    ::ll::TypedStorage<8, 48, ::SharedTypes::v1_26_20::BlockDefinition::BlockComponents> mComponents;
-    ::ll::TypedStorage<8, 24, ::std::vector<::std::string>>                              mOrderedV1CustomComponents;
+    ::SharedTypes::Legacy::ExpressionNode                     mCondition;
+    ::SharedTypes::v1_26_20::BlockDefinition::BlockComponents mComponents;
+    ::std::vector<::std::string>                              mOrderedV1CustomComponents;
     // NOLINTEND
-
-public:
-    // prevent constructor by default
-    BlockPermutation& operator=(BlockPermutation const&);
-    BlockPermutation();
 
 public:
     // member functions
     // NOLINTBEGIN
+#if !defined(LL_PLAT_A)
     MCNAPI BlockPermutation(::SharedTypes::v1_26_20::BlockDefinition::BlockPermutation const&);
+#endif
 
     MCNAPI ~BlockPermutation();
+
+#if defined(LL_PLAT_A)
+    MCNAPI bool operator==(::SharedTypes::v1_26_20::BlockDefinition::BlockPermutation const&) const;
+
+    MCNAPI ::SharedTypes::v1_26_20::BlockDefinition::BlockPermutation&
+    operator=(::SharedTypes::v1_26_20::BlockDefinition::BlockPermutation const&);
+
+    MCNAPI ::SharedTypes::v1_26_20::BlockDefinition::BlockPermutation&
+    operator=(::SharedTypes::v1_26_20::BlockDefinition::BlockPermutation&&);
+#endif
+    // NOLINTEND
+
+public:
+    // prevent constructor by default
+    // NOLINTBEGIN
+#if !defined(LL_PLAT_A)
+    BlockPermutation& operator=(BlockPermutation const&);
+#endif
+
+#if defined(LL_PLAT_A)
+    BlockPermutation();
+    BlockPermutation(BlockPermutation const&);
+#endif
     // NOLINTEND
 
 public:
@@ -44,13 +64,15 @@ public:
 public:
     // constructor thunks
     // NOLINTBEGIN
-    MCNAPI void* $ctor(::SharedTypes::v1_26_20::BlockDefinition::BlockPermutation const&);
+#if !defined(LL_PLAT_A)
+    MCNAPI void* $constructor(::SharedTypes::v1_26_20::BlockDefinition::BlockPermutation const&);
+#endif
     // NOLINTEND
 
 public:
     // destructor thunk
     // NOLINTBEGIN
-    MCNAPI void $dtor();
+    MCNAPI void $destructor();
     // NOLINTEND
 };
 

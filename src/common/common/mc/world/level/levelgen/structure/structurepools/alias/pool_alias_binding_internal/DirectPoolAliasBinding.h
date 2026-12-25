@@ -16,8 +16,8 @@ class DirectPoolAliasBinding : public ::PoolAliasBinding {
 public:
     // member variables
     // NOLINTBEGIN
-    ::ll::TypedStorage<8, 32, ::std::string> mId;
-    ::ll::TypedStorage<8, 32, ::std::string> mTarget;
+    ::std::string mId;
+    ::std::string mTarget;
     // NOLINTEND
 
 public:
@@ -28,6 +28,28 @@ public:
 
     virtual void forAllTargets(::std::function<void(::std::string const&, ::std::string const&)> const& fn) const
         /*override*/;
+
+    virtual ~DirectPoolAliasBinding() /*override*/ = default;
+    // NOLINTEND
+
+public:
+    // special member functions without symbols
+    // NOLINTBEGIN
+    DirectPoolAliasBinding(::std::string&&, ::std::string&&);
+    // NOLINTEND
+
+public:
+    // prevent constructor by default
+    // NOLINTBEGIN
+    DirectPoolAliasBinding();
+    // NOLINTEND
+
+public:
+    // destructor thunk
+    // NOLINTBEGIN
+#if defined(LL_PLAT_A)
+    MCNAPI void $destructor();
+#endif
     // NOLINTEND
 
 public:
@@ -36,8 +58,6 @@ public:
     MCNAPI void $appendResolvedAliases(::IRandom&, ::PoolAliasBinding::PoolAliasLookup& inOutResolvedAliases) const;
 
     MCNAPI void $forAllTargets(::std::function<void(::std::string const&, ::std::string const&)> const& fn) const;
-
-
     // NOLINTEND
 
 public:

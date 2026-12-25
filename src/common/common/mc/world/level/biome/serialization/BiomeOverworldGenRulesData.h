@@ -4,6 +4,11 @@
 
 // auto generated forward declare list
 // clang-format off
+#if defined(LL_PLAT_A)
+class BinaryStream;
+class ReadOnlyBinaryStream;
+namespace Bedrock { template <typename T0, typename T1> class Result; }
+#endif
 struct BiomeConditionalTransformationData;
 struct BiomeWeightedData;
 struct BiomeWeightedTemperatureData;
@@ -13,34 +18,56 @@ struct BiomeOverworldGenRulesData {
 public:
     // member variables
     // NOLINTBEGIN
-    ::ll::TypedStorage<8, 24, ::std::vector<::BiomeWeightedData>>                  mHillsTransformations;
-    ::ll::TypedStorage<8, 24, ::std::vector<::BiomeWeightedData>>                  mMutateTransformations;
-    ::ll::TypedStorage<8, 24, ::std::vector<::BiomeWeightedData>>                  mRiverTransformations;
-    ::ll::TypedStorage<8, 24, ::std::vector<::BiomeWeightedData>>                  mShoreTransformations;
-    ::ll::TypedStorage<8, 24, ::std::vector<::BiomeConditionalTransformationData>> mPreHillsEdge;
-    ::ll::TypedStorage<8, 24, ::std::vector<::BiomeConditionalTransformationData>> mPostShoreEdge;
-    ::ll::TypedStorage<8, 24, ::std::vector<::BiomeWeightedTemperatureData>>       mClimate;
+    ::std::vector<::BiomeWeightedData>                  mHillsTransformations;
+    ::std::vector<::BiomeWeightedData>                  mMutateTransformations;
+    ::std::vector<::BiomeWeightedData>                  mRiverTransformations;
+    ::std::vector<::BiomeWeightedData>                  mShoreTransformations;
+    ::std::vector<::BiomeConditionalTransformationData> mPreHillsEdge;
+    ::std::vector<::BiomeConditionalTransformationData> mPostShoreEdge;
+    ::std::vector<::BiomeWeightedTemperatureData>       mClimate;
     // NOLINTEND
-
-public:
-    // prevent constructor by default
-    BiomeOverworldGenRulesData& operator=(BiomeOverworldGenRulesData const&);
-    BiomeOverworldGenRulesData(BiomeOverworldGenRulesData const&);
-    BiomeOverworldGenRulesData();
 
 public:
     // member functions
     // NOLINTBEGIN
+    MCNAPI BiomeOverworldGenRulesData(::BiomeOverworldGenRulesData const&);
+
+    MCNAPI ~BiomeOverworldGenRulesData();
+
+    MCNAPI ::BiomeOverworldGenRulesData& operator=(::BiomeOverworldGenRulesData const&);
+
     MCNAPI ::BiomeOverworldGenRulesData& operator=(::BiomeOverworldGenRulesData&&);
 
     MCNAPI bool operator==(::BiomeOverworldGenRulesData const& other) const;
 
-    MCNAPI ~BiomeOverworldGenRulesData();
+#if defined(LL_PLAT_A)
+    MCNAPI void write(::BinaryStream& stream) const;
+#endif
+    // NOLINTEND
+
+public:
+    // special member functions without symbols
+    // NOLINTBEGIN
+    BiomeOverworldGenRulesData() = default;
+    // NOLINTEND
+
+public:
+    // static functions
+    // NOLINTBEGIN
+#if defined(LL_PLAT_A)
+    MCNAPI static ::Bedrock::Result<::BiomeOverworldGenRulesData> read(::ReadOnlyBinaryStream& stream);
+#endif
+    // NOLINTEND
+
+public:
+    // constructor thunks
+    // NOLINTBEGIN
+    MCNAPI void* $constructor(::BiomeOverworldGenRulesData const&);
     // NOLINTEND
 
 public:
     // destructor thunk
     // NOLINTBEGIN
-    MCNAPI void $dtor();
+    MCNAPI void $destructor();
     // NOLINTEND
 };

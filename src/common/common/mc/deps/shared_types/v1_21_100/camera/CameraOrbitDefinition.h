@@ -8,22 +8,38 @@ struct CameraOrbitDefinition {
 public:
     // member variables
     // NOLINTBEGIN
-    ::ll::TypedStorage<4, 4, float> mAzimuthSmoothingStiffness;
-    ::ll::TypedStorage<4, 4, float> mPolarAngleSmoothingStiffness;
-    ::ll::TypedStorage<4, 4, float> mDistanceSmoothingStiffness;
-    ::ll::TypedStorage<4, 4, float> mPolarAngleMin;
-    ::ll::TypedStorage<4, 4, float> mPolarAngleMax;
-    ::ll::TypedStorage<4, 4, float> mYawAngleMin;
-    ::ll::TypedStorage<4, 4, float> mYawAngleMax;
-    ::ll::TypedStorage<4, 4, float> mRadius;
-    ::ll::TypedStorage<1, 1, bool>  mInvertXInput;
-    ::ll::TypedStorage<1, 1, bool>  mInvertYInput;
+    float mAzimuthSmoothingStiffness;
+    float mPolarAngleSmoothingStiffness;
+    float mDistanceSmoothingStiffness;
+    float mPolarAngleMin;
+    float mPolarAngleMax;
+    float mYawAngleMin;
+    float mYawAngleMax;
+    float mRadius;
+    bool  mInvertXInput;
+    bool  mInvertYInput;
+    // NOLINTEND
+
+public:
+    // member functions
+    // NOLINTBEGIN
+#if defined(LL_PLAT_A)
+    MCNAPI float _getPolarMaxInBind() const;
+
+    MCNAPI float _getPolarMinInBind() const;
+
+    MCNAPI float _getYawMaxInBind() const;
+
+    MCNAPI float _getYawMinInBind() const;
+#endif
     // NOLINTEND
 
 public:
     // static variables
     // NOLINTBEGIN
-    MCNAPI static ::std::string_view const& NAME();
+#if !defined(LL_PLAT_A)
+    MCAPI static ::std::string_view const& NAME();
+#endif
     // NOLINTEND
 };
 

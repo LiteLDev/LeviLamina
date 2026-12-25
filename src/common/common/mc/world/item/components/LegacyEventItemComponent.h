@@ -9,28 +9,29 @@
 // clang-format off
 class ComponentItem;
 class DefinitionEvent;
+#if defined(LL_PLAT_A)
+class HashedString;
+#endif
 class ILegacyItemTriggerHandler;
-struct LegacyEventItemComponentData;
 namespace Bedrock::PubSub { class Subscription; }
+struct LegacyEventItemComponentData;
 // clang-format on
 
 class LegacyEventItemComponent : public ::ItemComponent {
 public:
     // member variables
     // NOLINTBEGIN
-    ::ll::TypedStorage<8, 24, ::std::vector<::Bedrock::PubSub::Subscription>>         mTriggerSubscriptions;
-    ::ll::TypedStorage<8, 64, ::std::unordered_map<::std::string, ::DefinitionEvent>> mEventHandlers;
-    ::ll::TypedStorage<8, 8, ::ILegacyItemTriggerHandler*>                            mTriggerHandler;
+    ::std::vector<::Bedrock::PubSub::Subscription>         mTriggerSubscriptions;
+    ::std::unordered_map<::std::string, ::DefinitionEvent> mEventHandlers;
+    ::ILegacyItemTriggerHandler*                           mTriggerHandler;
     // NOLINTEND
-
-public:
-    // prevent constructor by default
-    LegacyEventItemComponent();
 
 public:
     // virtual functions
     // NOLINTBEGIN
     virtual void _initializeComponent(::ComponentItem& owner) /*override*/;
+
+    virtual ~LegacyEventItemComponent() /*override*/ = default;
     // NOLINTEND
 
 public:
@@ -40,17 +41,37 @@ public:
     // NOLINTEND
 
 public:
+    // prevent constructor by default
+    // NOLINTBEGIN
+    LegacyEventItemComponent();
+    // NOLINTEND
+
+public:
+    // static functions
+    // NOLINTBEGIN
+#if defined(LL_PLAT_A)
+    MCNAPI static ::HashedString const& getIdentifier();
+#endif
+    // NOLINTEND
+
+public:
     // constructor thunks
     // NOLINTBEGIN
-    MCNAPI void* $ctor(::LegacyEventItemComponentData&& componentData);
+    MCNAPI void* $constructor(::LegacyEventItemComponentData&& componentData);
+    // NOLINTEND
+
+public:
+    // destructor thunk
+    // NOLINTBEGIN
+#if defined(LL_PLAT_A)
+    MCNAPI void $destructor();
+#endif
     // NOLINTEND
 
 public:
     // virtual function thunks
     // NOLINTBEGIN
     MCNAPI void $_initializeComponent(::ComponentItem& owner);
-
-
     // NOLINTEND
 
 public:

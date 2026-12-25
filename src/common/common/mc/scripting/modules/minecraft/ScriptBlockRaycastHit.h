@@ -22,15 +22,11 @@ class ScriptBlockRaycastHit {
 public:
     // member variables
     // NOLINTBEGIN
-    ::ll::TypedStorage<8, 32, ::Scripting::StrongTypedObjectHandle<::ScriptModuleMinecraft::ScriptBlock>> mBlock;
-    ::ll::TypedStorage<4, 4, ::ScriptModuleMinecraft::ScriptFacing>                                       mFace;
-    ::ll::TypedStorage<4, 12, ::Vec3> mFaceLocationAbsolute;
-    ::ll::TypedStorage<4, 12, ::Vec3> mFaceLocationRelative;
+    ::Scripting::StrongTypedObjectHandle<::ScriptModuleMinecraft::ScriptBlock> mBlock;
+    ::ScriptModuleMinecraft::ScriptFacing                                      mFace;
+    ::Vec3                                                                     mFaceLocationAbsolute;
+    ::Vec3                                                                     mFaceLocationRelative;
     // NOLINTEND
-
-public:
-    // prevent constructor by default
-    ScriptBlockRaycastHit();
 
 public:
     // member functions
@@ -45,6 +41,12 @@ public:
     // NOLINTEND
 
 public:
+    // special member functions without symbols
+    // NOLINTBEGIN
+    ScriptBlockRaycastHit() = default;
+    // NOLINTEND
+
+public:
     // static functions
     // NOLINTBEGIN
     MCNAPI static ::Scripting::InterfaceBinding bind();
@@ -53,7 +55,7 @@ public:
 public:
     // constructor thunks
     // NOLINTBEGIN
-    MCNAPI void* $ctor(
+    MCNAPI void* $constructor(
         ::BlockSource&                        source,
         ::BlockPos const&                     pos,
         uchar                                 face,

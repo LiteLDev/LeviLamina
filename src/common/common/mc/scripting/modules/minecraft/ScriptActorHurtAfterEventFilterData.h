@@ -13,15 +13,30 @@ struct ScriptActorHurtAfterEventFilterData {
 public:
     // member variables
     // NOLINTBEGIN
-    ::ll::TypedStorage<8, 56, ::ScriptModuleMinecraft::EventFilters::ScriptActorEventFilterData> mActorFilterData;
-    ::ll::TypedStorage<8, 96, ::ScriptModuleMinecraft::ScriptActorData>                          mActorData;
-    ::ll::TypedStorage<4, 4, ::SharedTypes::Legacy::ActorDamageCause>                            mDamageCause;
+    ::ScriptModuleMinecraft::EventFilters::ScriptActorEventFilterData mActorFilterData;
+    ::ScriptModuleMinecraft::ScriptActorData                          mActorData;
+    ::SharedTypes::Legacy::ActorDamageCause                           mDamageCause;
     // NOLINTEND
 
 public:
     // member functions
     // NOLINTBEGIN
     MCNAPI ~ScriptActorHurtAfterEventFilterData();
+    // NOLINTEND
+
+public:
+    // special member functions without symbols
+    // NOLINTBEGIN
+    ScriptActorHurtAfterEventFilterData(
+        ::ScriptModuleMinecraft::ScriptActorData const&,
+        ::SharedTypes::Legacy::ActorDamageCause
+    );
+    // NOLINTEND
+
+public:
+    // prevent constructor by default
+    // NOLINTBEGIN
+    ScriptActorHurtAfterEventFilterData();
     // NOLINTEND
 
 public:
@@ -36,7 +51,7 @@ public:
 public:
     // destructor thunk
     // NOLINTBEGIN
-    MCNAPI void $dtor();
+    MCNAPI void $destructor();
     // NOLINTEND
 };
 

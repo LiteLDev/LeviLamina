@@ -8,6 +8,7 @@ struct TickingSystemWithInfo;
 // clang-format on
 
 namespace MobMovementSpeed {
+
 // functions
 // NOLINTBEGIN
 MCNAPI void forSystems(::std::function<void(::TickingSystemWithInfo&&)> const& func);

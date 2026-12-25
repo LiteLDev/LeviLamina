@@ -10,70 +10,163 @@
 
 #include "ll/api/base/Macro.h"
 
+// The target: LL_PLAT_S (Windows server), LL_PLAT_C (Windows client) or
+// LL_PLAT_A (Android client). The build defines one; Android is recognised
+// on its own.
+#if !defined(LL_PLAT_S) && !defined(LL_PLAT_C) && !defined(LL_PLAT_A) && defined(__ANDROID__)
+#define LL_PLAT_A
+#endif
+#if defined(LL_PLAT_S) + defined(LL_PLAT_C) + defined(LL_PLAT_A) != 1
+#error "define exactly one of LL_PLAT_S, LL_PLAT_C and LL_PLAT_A"
+#endif
+
+// A value that differs on one platform, chosen in place:
+// LL_PLATVAL_CA(c, a) is a on Android and c elsewhere,
+// LL_PLATVAL_SC(s, c) is c on the Windows client and s elsewhere,
+// LL_PLATVAL_AS(a, s) is s on the server and a elsewhere.
+#if defined(LL_PLAT_S)
+#define LL_PLATVAL_CA(c, a) c
+#define LL_PLATVAL_SC(s, c) s
+#define LL_PLATVAL_AS(a, s) s
+#elif defined(LL_PLAT_C)
+#define LL_PLATVAL_CA(c, a) c
+#define LL_PLATVAL_SC(s, c) c
+#define LL_PLATVAL_AS(a, s) a
+#else
+#define LL_PLATVAL_CA(c, a) a
+#define LL_PLATVAL_SC(s, c) s
+#define LL_PLATVAL_AS(a, s) a
+#endif
+
+#ifdef _WIN32
 #define MCAPI  LL_SHARED_IMPORT
+#else
+#define MCAPI  __attribute__((visibility("default")))
+#endif
 #define MCTAPI template<> MCAPI
 #define MCFOLD MCAPI /*Identical COMDAT Folding*/
 #define MCNAPI [[deprecated("This API is not available. Open an issue if you need it. "\
                             "https://github.com/LiteLDev/mcapi-requests/issues/new")]] MCAPI
 
-#include <algorithm>          // STL general algorithms
-#include <array>              // STL array container
-#include <bitset>             // STL bitset container
-#include <cctype>             // Character handling functions
-#include <cerrno>             // C Error codes
-#include <chrono>             // C++11 Time library
-#include <clocale>            // C localization library
-#include <cmath>              // Common mathematics functions
-#include <complex>            // Complex number type
-#include <condition_variable> // condition variable
-#include <cstddef>            // Standard size and pointer difference types
-#include <cstdio>             // C Standard Input/Output library
-#include <cstdlib>            // C Standard General Utilities Library
-#include <cstring>            // C string handling
-#include <ctime>              // C Time library
-#include <cwchar>             // Wide character type
-#include <cwctype>            // Wide character classification
-#include <deque>              // STL double ended queue container
-#include <exception>          // Exception handling classes
-#include <filesystem>         // STL file system
-#include <forward_list>       // STL forward list container
-#include <fstream>            // File stream classes
-#include <functional>         // STL Function objects
-#include <iomanip>            // Input/Output manipulators
-#include <ios>                // Base input/output stream classes
-#include <iosfwd>             // Input/Output forward declarations
-#include <iostream>           // Standard Input/Output stream objects
-#include <istream>            // Basic input stream classes
-#include <limits>             // Numeric limits
-#include <list>               // STL linear list container
-#include <map>                // STL map container
-#include <memory>             // STL unique_ptr, shared_ptr, weak_ptr
-#include <mutex>              // STL mutual exclusion primitives
-#include <numbers>            // numbers standard header
-#include <optional>           // STL optional type
-#include <ostream>            // Basic output stream classes
-#include <queue>              // STL queue and priority_queue container
-#include <random>             // C++11 Random numbers
-#include <set>                // STL set and multiset container
-#include <shared_mutex>       // STL shared mutual exclusion primitives
-#include <sstream>            // String stream classes
-#include <stack>              // STL stack container
-#include <stdexcept>          // Standard exception objects
-#include <streambuf>          // Stream buffer classes
-#include <string>             // String class
-#include <string_view>        // STL string_view type
-#include <unordered_map>      // STL unordered map container
-#include <unordered_set>      // STL unordered set container
-#include <utility>            // STL utility components
-#include <variant>            // STL variant type
-#include <vector>             // STL dynamic array container
-#include <future>             // STL future
+#ifndef LL_CC_V
+#if defined(_WIN32) && (defined(_MSC_VER) || defined(__clang__))
+#define LL_CC_V __vectorcall
+#else
+#define LL_CC_V
+#endif
+#endif
+
+#ifndef LL_CC_S
+#if defined(_MSC_VER) && (defined(_M_IX86) || defined(__i386__))
+#define LL_CC_S __stdcall
+#else
+#define LL_CC_S
+#endif
+#endif
+
+#ifndef LL_CC_F
+#if defined(_MSC_VER) && (defined(_M_IX86) || defined(__i386__))
+#define LL_CC_F __fastcall
+#else
+#define LL_CC_F
+#endif
+#endif
+
+#ifndef LL_CC_R
+#if defined(__clang__)
+#define LL_CC_R __regcall
+#else
+#define LL_CC_R
+#endif
+#endif
+
+namespace ll {
+class type_id_ref;
+}
+
+// cgltf exposes pointers to this internal tokenizer type.
+struct jsmntok_t;
+
+namespace Bedrock {
+template <typename Category, typename Type>
+::ll::type_id_ref typeid_storage_impl();
+}
+
+#ifndef LL_NO_UNIQUE_ADDRESS
+#ifdef _MSC_VER
+#define LL_NO_UNIQUE_ADDRESS [[msvc::no_unique_address]]
+#else
+#define LL_NO_UNIQUE_ADDRESS [[no_unique_address]]
+#endif
+#endif
+
+#include <algorithm>     // STL general algorithms
+#include <array>         // STL array container
+#include <bitset>        // STL bitset container
+#include <cctype>        // Character handling functions
+#include <cerrno>        // C Error codes
+#include <chrono>        // C++11 Time library
+#include <clocale>       // C localization library
+#include <cmath>         // Common mathematics functions
+#include <complex>       // Complex number type
+#include <condition_variable> // Condition variables
+#include <coroutine>     // Coroutine support
+#include <cstddef>       // Standard size and pointer difference types
+#include <cstdio>        // C Standard Input/Output library
+#include <cstdlib>       // C Standard General Utilities Library
+#include <cstring>       // C string handling
+#include <ctime>         // C Time library
+#include <cwchar>        // Wide character type
+#include <cwctype>       // Wide character classification
+#include <deque>         // STL double ended queue container
+#include <exception>     // Exception handling classes
+#include <filesystem>     // STL file system
+#include <forward_list>  // STL forward list container
+#include <fstream>       // File stream classes
+#include <functional>    // STL Function objects
+#include <iomanip>       // Input/Output manipulators
+#include <ios>           // Base input/output stream classes
+#include <iosfwd>        // Input/Output forward declarations
+#include <iostream>      // Standard Input/Output stream objects
+#include <istream>       // Basic input stream classes
+#include <limits>        // Numeric limits
+#include <list>          // STL linear list container
+#include <map>           // STL map container
+#include <memory>        // STL unique_ptr, shared_ptr, weak_ptr
+#include <mutex>         // STL mutual exclusion primitives
+#include <numbers>       // numbers standard header
+#include <optional>      // STL optional type
+#include <ostream>       // Basic output stream classes
+#include <queue>         // STL queue and priority_queue container
+#include <random>        // C++11 Random numbers
+#include <set>           // STL set and multiset container
+#include <shared_mutex>  // STL shared mutual exclusion primitives
+#include <source_location> // STL source_location
+#include <sstream>       // String stream classes
+#include <stack>         // STL stack container
+#include <stdexcept>     // Standard exception objects
+#include <streambuf>     // Stream buffer classes
+#include <string>        // String class
+#include <string_view>   // STL string_view type
+#include <unordered_map> // STL unordered map container
+#include <unordered_set> // STL unordered set container
+#include <utility>       // STL utility components
+#include <variant>       // STL variant type
+#include <vector>        // STL dynamic array container
+#include <future>        // STL future
 #include <regex>         // Regular expression library
 #include <any>           // STL any type
 
 // STL expected for C++23
 #if LL_HAS_CXX23
 #include <expected>
+#endif
+
+// Android system headers declaring the runtime typedefs (runtime_typedefs in config.toml)
+#if defined(LL_PLAT_A)
+#include <jni.h>
+#include <pthread.h>
+#include <sched.h>
 #endif
 
 #include "entt/entt.hpp" // Entity Component System Library
@@ -148,7 +241,9 @@ struct _TP_WAIT;
 struct _TP_WORK;
 struct _TP_TIMER;
 typedef long HRESULT;
+#ifdef _WIN32 // Unscoped enums declared without their underlying type: MSVC only.
 enum _WINHTTP_WEB_SOCKET_BUFFER_TYPE;
+#endif
 struct in6_addr;
 struct in_addr;
 struct sockaddr;
@@ -178,15 +273,8 @@ namespace ll {
     class type_id_ref;
 }
 
-// cgltf exposes pointers to this internal tokenizer type.
-struct jsmntok_t;
-
-namespace Bedrock {
-    template <typename Category, typename Type>
-    ::ll::type_id_ref typeid_storage_impl();
-}
-
 // DirectX definitions
+#ifdef _WIN32 // Unscoped enums declared without their underlying type: MSVC only.
 typedef enum D3D_FEATURE_LEVEL;
 typedef enum DXGI_SWAP_EFFECT;
 typedef enum DXGI_FORMAT;
@@ -195,6 +283,7 @@ typedef enum D3D_SHADER_MODEL;
 typedef enum D3D_DRIVER_TYPE;
 typedef enum D3D12_RESOURCE_STATES;
 typedef enum D3D12_RESOURCE_FLAGS;
+#endif
 struct IDXGISwapChain3;
 struct ID3D11Texture2D;
 struct ID3D11Device;
@@ -229,8 +318,10 @@ struct D3D12_FEATURE_DATA_D3D12_OPTIONS {};
 #endif
 
 // Nvidia SDK definitions
+#ifdef _WIN32 // Unscoped enums declared without their underlying type: MSVC only.
 typedef enum NVSDK_NGX_Logging_Level;
 typedef enum NVSDK_NGX_Feature;
+#endif
 
 // OpenSSL definitions
 struct ssl_ctx_st;
@@ -241,13 +332,10 @@ struct x509_st;
 struct evp_md_st;
 struct ssl_session_st;
 
-namespace CompoundTagUpdaterAnon {
-struct SingleUpdate;
-struct UpdateGroup;
-} 
-
-namespace AgentCommands {
-enum class SubCommand : int;
+// abseil definitions
+namespace absl::hash_internal {
+template <typename T>
+struct Hash;
 }
 
 // Ungenerated cereal definitions
@@ -267,7 +355,7 @@ struct cerealizer {
 #endif
 
 namespace GameInput::v2 {
-    class IGameInput;
+    struct IGameInput;
 }
 namespace Bedrock {
     template<typename T>
@@ -318,6 +406,7 @@ namespace DirectX {
 #include "mc/deps/core/utility/optional_ref.h" // replace optional<reference_wrapper<>>
 #include "mc/platform/brstd/function_ref.h"    // function reference
 #include "mc/math/vector/Vecs.h"               // for vector types
+
 
 struct RecipeNetIdTag;
 struct CreativeItemNetIdTag;
@@ -419,6 +508,8 @@ public:
 };
 }
 
+// brstd::function_ref is defined at the end, as LeviLamina's predefine does.
+
 namespace rtc {
 template<class T, ::std::ptrdiff_t N = -4711>
 class ArrayView;
@@ -442,5 +533,19 @@ namespace leveldb {
 class Compressor;
 class DecompressAllocator;
 }
+
+namespace ll {
+
+// The base of a record the binary returns through a hidden pointer on
+// MSVC, for a private field the header makes public: without bases, a
+// struct of up to 8 bytes would be returned in a register.
+template <class T>
+struct IndirectReturn {};
+
+// The storage of a base no header can name, told apart from another of
+// the same shape by its position among the bases.
+template <size_t Align, size_t Size, size_t Index>
+struct UntypedBase : UntypedStorage<Align, Size> {};
+} // namespace ll
 
 // clang-format on

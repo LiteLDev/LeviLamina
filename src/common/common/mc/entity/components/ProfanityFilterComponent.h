@@ -6,7 +6,7 @@ struct ProfanityFilterComponent {
 public:
     // member variables
     // NOLINTBEGIN
-    ::ll::TypedStorage<1, 1, bool> mIsRemoteProfanityFilterEnabled;
-    ::ll::TypedStorage<1, 1, bool> mIsLocalProfanityFilterEnabled;
+    bool mIsRemoteProfanityFilterEnabled;
+    bool mIsLocalProfanityFilterEnabled;
     // NOLINTEND
 };
