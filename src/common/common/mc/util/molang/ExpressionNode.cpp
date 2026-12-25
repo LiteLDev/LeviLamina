@@ -47,7 +47,8 @@ ExpressionNode::queryFunctionAccessorFromString(
         bool experimentsEnabled = true;
 
         if (!queryFunction.mExperiments.empty()) {
-            auto experiments = (Experiments*)"`anonymous namespace'::ExpressionNodeAnon::mExperiments"_sym.resolve();
+            auto experiments =
+                (Experiments*)"?mExperiments@ExpressionNodeAnon@$anon_db63642b@@3VExperimentStorage@@A"_sym.resolve();
 
             for (auto const experiment : queryFunction.mExperiments) {
                 if (!experiments->isExperimentEnabled(static_cast<AllExperiments>(experiment))) {

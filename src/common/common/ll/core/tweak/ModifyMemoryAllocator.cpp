@@ -104,7 +104,8 @@ auto replaceMemoryAllocator = []() -> bool {
 #endif
 
     *reinterpret_cast<std::atomic<Bedrock::Memory::IMemoryAllocator*>*>(
-        "Memory::`anonymous namespace'::MemoryTrackerAnon::memoryAllocator"_sym.resolve()
+        "?memoryAllocator@MemoryTrackerAnon@$anon_657a49df@Memory@@3U?$atomic@PEAVIMemoryAllocator@Memory@Bedrock@@@std@@A"_sym
+            .resolve()
     ) = &ll::memory::getDefaultAllocator();
     return true;
 }();
