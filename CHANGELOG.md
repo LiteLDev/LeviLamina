@@ -14,8 +14,12 @@ and this project adheres to [Semantic Versioning](https://semver.org/spec/v2.0.0
 ### Changed
 
 - On Windows, instance hooks on functions recorded with `LL_VIRTUAL_THIS_BASE` receive `this` as the whole object, and `origin` passes the base pointer back; `thisFor<T>()` is unaffected, but hooks that offset `this` by hand must stop doing so
-
 - Declared the client game `github.com/LiteLDev/minecraft` 1.26.60 as a dependency of the client build in `lip.toml`
+- **Redesigned** the Minecraft headers
+
+### Fixed
+
+- Fixed several headers related issues
 
 ## [26.60.14] - 2026-12-07
 

@@ -7,10 +7,13 @@
 
 
 IBackgroundTaskOwner* TaskGroup::getCurrentTaskGroup() {
-    auto& task = BackgroundTaskBase::gCurrentTask();
-    // a task is orphaned when it belongs to the internal task group instead of a real TaskGroup.
-    if (!task || task->isOrphaned()) {
-        return nullptr;
-    }
-    return task->mGroup;
+    // auto& task = BackgroundTaskBase::gCurrentTask();
+    // // a task is orphaned when it belongs to the internal task group instead of a real TaskGroup.
+    // if (!task || task->isOrphaned()) {
+    //     return nullptr;
+    // }
+    // return task->mGroup;
+
+    // TODO: recover this function after fix the issue of new header
+    return nullptr;
 }

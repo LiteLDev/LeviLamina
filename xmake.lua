@@ -63,16 +63,12 @@ end
 
 if is_server then
     if is_windows then
-        add_requires("bedrockdata v26.60.6-server.21")
+        add_requires("bedrockdata v26.60.6-server.22")
     end
 else
     if is_windows then
-        add_requires("bedrockdata v26.60.5-client.22")
+        add_requires("bedrockdata v26.60.5-client.23")
     end
-end
-
-if is_server and is_plat("android") then
-    error("Android platform has no server")
 end
 
 option("levimc_repo")
