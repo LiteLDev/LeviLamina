@@ -25,7 +25,10 @@ public:
     // NOLINTEND
 
 public:
-    ModalFormRequestPacket(uint formId, std::string const& formJSON) : PayloadPacket(formId, formJSON) {}
+    ModalFormRequestPacket(uint formId, std::string const& formJSON) {
+        mPayload.mFormId   = formId;
+        mPayload.mFormJSON = formJSON;
+    }
 
 public:
     // virtual functions

@@ -18,7 +18,7 @@ public:
     // member functions
     // NOLINTBEGIN
 #if !defined(LL_PLAT_A)
-    MCNAPI ~MolangActorIdArrayPtr();
+    ~MolangActorIdArrayPtr() = default;
 #endif
     // NOLINTEND
 
@@ -31,7 +31,7 @@ public:
 public:
     // prevent constructor by default
     // NOLINTBEGIN
-    MolangActorIdArrayPtr();
+    MolangActorIdArrayPtr() = default;
     // NOLINTEND
 
 public:

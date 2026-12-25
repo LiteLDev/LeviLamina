@@ -182,7 +182,7 @@ Expected<> detail::ScreenSessionImpl::setClientWritable(BindingSlot& binding, bo
 
     auto current = sync.getPath(binding.property->datastore, binding.property->property, binding.path);
     if (!current) {
-        return makeI18nStringError<"DDUI data path error: {0}">(*current.error().message);
+        return makeI18nStringError<"DDUI data path error: {0}">(current.error().message);
     }
     auto value = detail::readBindingValue(binding.type(), current.value().get());
     if (!value) {

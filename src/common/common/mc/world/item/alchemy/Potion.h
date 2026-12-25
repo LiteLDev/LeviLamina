@@ -151,11 +151,8 @@ public:
     );
 
     LL_PLATVAL_CA(MCAPI, MCNAPI)
-    static ::std::string effectDurationToString(
-        ::PotionType               potionType,
-        float                      timeMod,
-        ::MobEffectInstance const& effect
-    );
+    static ::std::string
+    effectDurationToString(::PotionType potionType, float timeMod, ::MobEffectInstance const& effect);
 
     MCNAPI static ::std::string effectPotencyToString(::MobEffectInstance const& effect);
 

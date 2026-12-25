@@ -327,10 +327,8 @@ public:
     // static variables
     // NOLINTBEGIN
     LL_PLATVAL_CA(MCAPI, MCNAPI)
-    static ::std::function<::MolangScriptArg const&(
-        ::RenderParams&,
-        ::std::vector<::ExpressionNode> const&
-    )>& _defaultUnknownQueryFunction();
+    static ::std::function<::MolangScriptArg const&(::RenderParams&, ::std::vector<::ExpressionNode> const&)>&
+    _defaultUnknownQueryFunction();
 
     MCNAPI static ::std::function<::mce::Color(::Block const&, ::BlockSource&, ::BlockPos const&)>&
     mGetParticleTintFunc();

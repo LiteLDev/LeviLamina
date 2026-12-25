@@ -6,10 +6,13 @@
 
 #include "mc/deps/nbt/CompoundTag.h"
 #include "mc/scripting/event_handlers/ScriptBlockGameplayHandler.h"
+#include "mc/world/events/BlockTryPlaceByPlayerEvent.h"
 #include "mc/world/gamemode/GameMode.h"
 #include "mc/world/gamemode/InteractionResult.h"
 #include "mc/world/level/BlockSource.h"
 
+
+#include "mc/gameplayhandlers/GameplayHandlerResult.h"
 
 namespace ll::event::inline player {
 void PlayerPlaceBlockEvent::serialize(CompoundTag& nbt) const {
@@ -80,7 +83,7 @@ LL_TYPE_INSTANCE_HOOK(
     GameplayHandlerResult<::CoordinatorResult>,
     BlockTryPlaceByPlayerEvent const& eventData
 ) {
-    auto actor = eventData.mPlayer->tryUnwrap();
+    auto actor = eventData.mPlayer.tryUnwrap();
     if (!actor) {
         return origin(eventData);
     }

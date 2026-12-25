@@ -22,7 +22,7 @@ public:
     // member functions
     // NOLINTBEGIN
 #if !defined(LL_PLAT_A)
-    MCNAPI ~UpdateAbilitiesPacketPayload();
+    ~UpdateAbilitiesPacketPayload() = default;
 #endif
     // NOLINTEND
 

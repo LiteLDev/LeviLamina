@@ -8,10 +8,10 @@
 
 namespace Bedrock::PubSub::Detail {
 
-template <typename Signature, ReturnPolicyType PolicyType>
+template <typename Signature, auto PolicyType>
 class SubscriptionBody;
 
-template <typename Return, typename... Xs, ReturnPolicyType PolicyType>
+template <typename Return, typename... Xs, auto PolicyType>
 class SubscriptionBody<Return(Xs...), PolicyType> : public SubscriptionBodyBase {
 public:
     using ReturnPolicy = ReturnPolicy<Return, PolicyType>;

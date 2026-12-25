@@ -52,8 +52,6 @@ public:
     // member functions
     // NOLINTBEGIN
     MCNAPI SkyRenderObject(::SkyRenderObject&&);
-
-    MCNAPI ~SkyRenderObject();
     // NOLINTEND
 
 public:

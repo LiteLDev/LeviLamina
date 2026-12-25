@@ -266,9 +266,8 @@ public:
     void setPersonaPieces(::std::vector<::SerializedPersonaPieceHandle> const& personaPieces);
 
     LL_PLATVAL_CA(MCAPI, MCNAPI)
-    void setPieceTintColors(
-        ::std::unordered_map<::SharedTypes::persona::PieceType, ::TintMapColor> const& pieceTintColors
-    );
+    void
+    setPieceTintColors(::std::unordered_map<::SharedTypes::persona::PieceType, ::TintMapColor> const& pieceTintColors);
 
     LL_PLATVAL_CA(MCAPI, MCNAPI) void setProfileHash(::std::string const& profileHash);
 

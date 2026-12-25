@@ -46,7 +46,7 @@ public:
 public:
     // prevent constructor by default
     // NOLINTBEGIN
-    ActorHurtResult();
+    ActorHurtResult() = default;
     // NOLINTEND
 
 public:
@@ -62,5 +62,5 @@ public:
     // NOLINTEND
 
     // TODO: check
-    operator bool() const { return mDamageAmount->value_or(0.0f) > 0; }
+    operator bool() const { return mDamageAmount.value_or(0.0f) > 0; }
 };

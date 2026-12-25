@@ -184,11 +184,8 @@ public:
     static bool executeEvent(::Actor& entity, ::std::string const& name, ::VariantParameterList const& list);
 
     LL_PLATVAL_CA(MCAPI, MCNAPI)
-    static bool executeTrigger(
-        ::Actor&                        entity,
-        ::ActorDefinitionTrigger const& trigger,
-        ::VariantParameterList const&   list
-    );
+    static bool
+    executeTrigger(::Actor& entity, ::ActorDefinitionTrigger const& trigger, ::VariantParameterList const& list);
 
 #if defined(LL_PLAT_C)
     MCNAPI static bool executeUpgrade(::Actor& entity, ::std::string const& name, ::VariantParameterList const& list);

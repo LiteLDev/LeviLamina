@@ -53,7 +53,7 @@ void BindingSlot::resetLastGood() { lastGood = makeDefaultBindingValue(type()); 
 namespace ll::ui {
 
 static Unexpected pathError(Bedrock::DDUI::PathUtility::PathQueryError const& error) {
-    return makeI18nStringError<"DDUI data path error: {0}">(*error.message);
+    return makeI18nStringError<"DDUI data path error: {0}">(error.message);
 }
 
 Expected<detail::BindingSlot*>

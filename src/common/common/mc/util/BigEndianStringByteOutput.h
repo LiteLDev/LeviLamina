@@ -28,18 +28,6 @@ public:
     // NOLINTEND
 
 public:
-    // special member functions without symbols
-    // NOLINTBEGIN
-    explicit BigEndianStringByteOutput(::std::string&);
-    // NOLINTEND
-
-public:
-    // prevent constructor by default
-    // NOLINTBEGIN
-    BigEndianStringByteOutput();
-    // NOLINTEND
-
-public:
     // virtual function thunks
     // NOLINTBEGIN
     LL_PLATVAL_CA(MCAPI, MCNAPI) void $writeFloat(float v);

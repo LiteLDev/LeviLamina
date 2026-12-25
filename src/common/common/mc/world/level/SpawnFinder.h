@@ -13,9 +13,7 @@ public:
     // static functions
     // NOLINTBEGIN
     LL_PLATVAL_CA(MCAPI, MCNAPI)
-    static ::std::optional<::BlockPos> findStandupPosition(
-        ::BlockPos const&    requestedPosition,
-        ::BlockSource const& region
-    );
+    static ::std::optional<::BlockPos>
+    findStandupPosition(::BlockPos const& requestedPosition, ::BlockSource const& region);
     // NOLINTEND
 };

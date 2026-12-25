@@ -48,8 +48,6 @@ public:
     // member functions
     // NOLINTBEGIN
 #if defined(LL_PLAT_A)
-    MCNAPI NetworkIdentifier();
-
     MCNAPI explicit NetworkIdentifier(::NetherNet::NetworkID const& nethernetId);
 
     MCNAPI explicit NetworkIdentifier(::RakNet::RakNetGUID const& guid);
@@ -87,8 +85,6 @@ public:
 
 #if defined(LL_PLAT_A)
     MCNAPI bool operator!=(::NetworkIdentifier const& other) const;
-
-    MCNAPI bool operator==(::NetworkIdentifier const& other) const;
 #endif
 
     LL_PLATVAL_CA(MCAPI, MCNAPI)::std::string toString() const;
@@ -97,10 +93,6 @@ public:
 public:
     // special member functions without symbols
     // NOLINTBEGIN
-#if !defined(LL_PLAT_A)
-    NetworkIdentifier() = default;
-#endif
-
     NetworkIdentifier(::std::string const&, ushort);
 
 #if !defined(LL_PLAT_A)

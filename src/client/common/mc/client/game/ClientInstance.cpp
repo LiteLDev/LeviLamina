@@ -5,14 +5,14 @@
 #include "mc/world/phys/HitResult.h"
 
 bool ClientInstance::tickDestroyBlock(::ClientInstance::ClientDestroyBlockState& destroyBlockState, bool advanceTime) {
-    auto* player = destroyBlockState.mUnkff7778.as<Player*>();
+    auto* player = destroyBlockState.mUnkdc8c50.as<Player*>();
     if (!player) {
         return false;
     }
 
-    auto& onFailedCallback    = destroyBlockState.mUnk4fd828.as<std::function<void()>>();
-    auto& onResetCallback     = destroyBlockState.mUnk738e7f.as<std::function<void()>>();
-    auto& onDestroyedCallback = destroyBlockState.mUnk525e8f.as<std::function<void()>>();
+    auto& onFailedCallback    = destroyBlockState.mUnk7d2f37.as<std::function<void()>>();
+    auto& onResetCallback     = destroyBlockState.mUnkd201d7.as<std::function<void()>>();
+    auto& onDestroyedCallback = destroyBlockState.mUnk177791.as<std::function<void()>>();
 
     bool isDestroyingBlock = player->mDestroyingBlock;
     bool isDestroying      = destroyBlockState.mUnkb9c8a1.as<bool>();
@@ -30,8 +30,8 @@ bool ClientInstance::tickDestroyBlock(::ClientInstance::ClientDestroyBlockState&
     }
 
     if (isDestroyingBlock) {
-        auto const* hitResult = destroyBlockState.mUnk4fdef3.as<HitResult const*>();
-        if (!hitResult || hitResult->mType != HitResultType::Tile || hitResult->mIsHitLiquid
+        auto const* hitResult = destroyBlockState.mUnk97f4b0.as<HitResult const*>();
+        if (!hitResult || hitResult->mType != HitResultType::TILE || hitResult->mIsHitLiquid
             || player->getItemUseDuration() > 0) {
             if (onResetCallback) {
                 onResetCallback();
@@ -40,7 +40,7 @@ bool ClientInstance::tickDestroyBlock(::ClientInstance::ClientDestroyBlockState&
             return true;
         }
 
-        auto* gameMode = destroyBlockState.mUnk241918.as<GameMode*>();
+        auto* gameMode = destroyBlockState.mUnk6515e4.as<GameMode*>();
         if (!gameMode) {
             return true;
         }

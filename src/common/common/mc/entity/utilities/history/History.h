@@ -17,7 +17,7 @@ class UpdateAttributesPacket;
 #if !defined(LL_PLAT_S)
 class Vec3;
 #endif
-namespace Bedrock { template <typename T0, T0 T1> class EnumSet; }
+namespace Bedrock { template <typename T0, auto T1> class EnumSet; }
 namespace History { struct EntityWithCache; }
 #if !defined(LL_PLAT_S)
 struct IMovementCorrection;

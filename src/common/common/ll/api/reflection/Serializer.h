@@ -47,7 +47,7 @@ inline Expected<> member(T&& t, J& j, F const& keyFormatter) noexcept
 
 template <auto MemberPtr, class T, class J, IsKeyFormatter F>
 inline Expected<> member(T& t, J&& j, F const& keyFormatter) noexcept
-    requires(!std::is_lvalue_reference_v<J &&> || std::is_const_v<std::remove_reference_t<J>>);
+    requires(!std::is_lvalue_reference_v<J&&> || std::is_const_v<std::remove_reference_t<J>>);
 
 template <auto MemberPtr, class T, class J, IsKeyFormatter F>
 inline Expected<> member(T& t, J const& j, F const& keyFormatter) noexcept;

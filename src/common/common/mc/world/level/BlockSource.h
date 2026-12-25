@@ -527,11 +527,8 @@ public:
 #endif
 
     LL_PLATVAL_CA(MCAPI, MCNAPI)
-    void fetchBlockEntities(
-        ::AABB const&                 bb,
-        ::std::vector<::BlockActor*>& blockEntityList,
-        bool                          withPreservedEntities
-    );
+    void
+    fetchBlockEntities(::AABB const& bb, ::std::vector<::BlockActor*>& blockEntityList, bool withPreservedEntities);
 
     LL_PLATVAL_CA(MCAPI, MCNAPI)::std::vector<::BlockActor*> fetchBlockEntities(
         ::BlockActorType blockActorTypeId,
@@ -818,11 +815,8 @@ public:
     LL_PLATVAL_CA(MCAPI, MCNAPI) void updateNeighborsAt(::BlockPos const& pos, ::NeighborChangeHistory const& history);
 
     LL_PLATVAL_CA(MCAPI, MCNAPI)
-    void updateNeighborsAtExceptFromFacing(
-        ::BlockPos const&              pos,
-        int                            skipFacing,
-        ::NeighborChangeHistory const& history
-    );
+    void
+    updateNeighborsAtExceptFromFacing(::BlockPos const& pos, int skipFacing, ::NeighborChangeHistory const& history);
 
 #if defined(LL_PLAT_A)
     MCNAPI void _fetchEntityHelper(

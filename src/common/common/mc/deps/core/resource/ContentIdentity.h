@@ -14,7 +14,7 @@ public:
     // NOLINTEND
 
 public:
-    bool operator==(ContentIdentity const& rhs) const { return *mUUID == *rhs.mUUID; }
+    bool operator==(ContentIdentity const& rhs) const { return mUUID == rhs.mUUID; }
 
 public:
     // member functions
@@ -96,6 +96,6 @@ public:
 namespace std {
 template <>
 struct hash<::ContentIdentity> {
-    size_t operator()(::ContentIdentity const& id) const noexcept { return hash<::mce::UUID>{}(id.mUUID.get()); }
+    size_t operator()(::ContentIdentity const& id) const noexcept { return hash<::mce::UUID>{}(id.mUUID); }
 };
 } // namespace std

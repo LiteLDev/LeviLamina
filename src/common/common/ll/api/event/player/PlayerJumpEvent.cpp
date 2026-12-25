@@ -3,6 +3,7 @@
 #include "ll/api/memory/Hook.h"
 #include "ll/api/service/Bedrock.h"
 
+#include "mc/deps/core/container/EnumSet.h"
 #include "mc/deps/nbt/CompoundTag.h"
 #include "mc/network/ServerNetworkHandler.h"
 #include "mc/network/packet/PlayerAuthInputPacket.h"
@@ -33,9 +34,12 @@ LL_TYPE_INSTANCE_HOOK(
     origin(source, packet);
     auto handle = thisFor<NetEventCallback>();
     if (auto player = handle->_getServerPlayer(source, packet.mSenderSubId);
-        player && packet.mInputData->contains(PlayerAuthInputPacket::InputData::Jumping) && player->isOnGround()
-        && *packet.mPos - player->getPosition() > 0.0f) {
-        auto event = PlayerJumpEvent(*player, player->getPosition(), *packet.mPos);
+        player
+        && packet.mPayload.mInputData.as<::PlayerAuthInputPacketPayload::InputDataSet>().contains(
+            ::PlayerAuthInputPacketPayload::InputData::Jumping
+        )
+        && player->isOnGround() && packet.mPayload.mPos - player->getPosition() > 0.0f) {
+        auto event = PlayerJumpEvent(*player, player->getPosition(), packet.mPayload.mPos);
         EventBus::getInstance().publish(event);
         if (event.isCancelled()) {
             player->teleport(player->getPosition(), player->getDimensionId());

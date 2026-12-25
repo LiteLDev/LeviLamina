@@ -30,7 +30,7 @@ public:
 #if !defined(LL_PLAT_A)
     PlayerScoreboardId() = default;
 
-    explicit PlayerScoreboardId(int64 actorUniqueId);
+    explicit PlayerScoreboardId(int64 actorUniqueId) : mActorUniqueId(actorUniqueId) {}
 #endif
     // NOLINTEND
 

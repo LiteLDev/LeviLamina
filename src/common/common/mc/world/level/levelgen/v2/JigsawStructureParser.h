@@ -48,10 +48,12 @@ public:
     );
 
     LL_PLATVAL_CA(MCAPI, MCNAPI)
-    static ::std::
-        unordered_map<::std::string, ::std::vector<::gsl::not_null<::std::shared_ptr<::br::worldgen::StructureProcessor const>>>> prepareProcessorsData(
-            ::std::vector<::SharedTypes::v1_21_20::JigsawStructureProcessorList::Contents> const& documents
-        );
+    static ::std::unordered_map<
+        ::std::string,
+        ::std::vector<::gsl::not_null<::std::shared_ptr<::br::worldgen::StructureProcessor const>>>>
+    prepareProcessorsData(
+        ::std::vector<::SharedTypes::v1_21_20::JigsawStructureProcessorList::Contents> const& documents
+    );
 
     LL_PLATVAL_CA(MCAPI, MCNAPI)
     static ::std::vector<::StructureTemplatePool> prepareTemplatePoolsData(

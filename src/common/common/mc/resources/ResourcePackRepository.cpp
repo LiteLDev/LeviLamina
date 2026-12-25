@@ -10,7 +10,7 @@ void ResourcePackRepository::addCustomResourcePackPath(std::filesystem::path con
 
     auto& DirectoryPackSource = getPackSourceFactory().createDirectoryPackSource(path, type, PackOrigin::Dev, false);
 
-    mSources->mPackSource->mPackSources->push_back(&DirectoryPackSource);
+    mSources->mPackSource->mPackSources.push_back(&DirectoryPackSource);
 
     refreshPacks();
 }

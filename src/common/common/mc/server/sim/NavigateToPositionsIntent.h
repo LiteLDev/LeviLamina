@@ -24,7 +24,7 @@ public:
     // member functions
     // NOLINTBEGIN
 #if !defined(LL_PLAT_A)
-    MCNAPI ~NavigateToPositionsIntent();
+    ~NavigateToPositionsIntent() = default;
 
     MCNAPI void finalize(::SimulatedPlayer& player);
 #endif

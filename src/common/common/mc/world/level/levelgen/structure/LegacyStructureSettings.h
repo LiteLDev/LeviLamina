@@ -139,12 +139,8 @@ public:
 #endif
 
     LL_PLATVAL_CA(MCAPI, MCNAPI)
-    void* $constructor(
-        ::Mirror             mirror,
-        ::Rotation           rotation,
-        ::Block const*       ignoreBlock,
-        ::BoundingBox const& boundingBox
-    );
+    void*
+    $constructor(::Mirror mirror, ::Rotation rotation, ::Block const* ignoreBlock, ::BoundingBox const& boundingBox);
 
 #if defined(LL_PLAT_A)
     MCNAPI void* $constructor(::LegacyStructureSettings const&);

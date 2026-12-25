@@ -37,11 +37,11 @@ public:
     ActorUniqueID() = default;
 
 #if !defined(LL_PLAT_A)
-    explicit ActorUniqueID(int64);
+    explicit ActorUniqueID(int64 value) : rawID(value) {}
 #endif
 
 #if defined(LL_PLAT_A)
-    explicit ActorUniqueID(int64 const);
+    explicit ActorUniqueID(int64 const value) : rawID(value) {}
 #endif
     // NOLINTEND
 

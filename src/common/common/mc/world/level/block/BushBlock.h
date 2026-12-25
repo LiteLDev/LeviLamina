@@ -35,22 +35,6 @@ public:
     // NOLINTEND
 
 public:
-    // member functions
-    // NOLINTBEGIN
-#if defined(LL_PLAT_A)
-    MCNAPI BushBlock(::std::string const& nameId, int id);
-#endif
-    // NOLINTEND
-
-public:
-    // special member functions without symbols
-    // NOLINTBEGIN
-#if !defined(LL_PLAT_A)
-    BushBlock(::std::string const& nameId, int id);
-#endif
-    // NOLINTEND
-
-public:
     // prevent constructor by default
     // NOLINTBEGIN
     BushBlock();

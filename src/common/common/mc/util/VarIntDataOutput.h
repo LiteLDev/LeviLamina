@@ -47,22 +47,6 @@ public:
     // NOLINTEND
 
 public:
-    // member functions
-    // NOLINTBEGIN
-#if defined(LL_PLAT_A)
-    MCNAPI explicit VarIntDataOutput(::BinaryStream& stream);
-#endif
-    // NOLINTEND
-
-public:
-    // special member functions without symbols
-    // NOLINTBEGIN
-#if !defined(LL_PLAT_A)
-    explicit VarIntDataOutput(::BinaryStream& stream);
-#endif
-    // NOLINTEND
-
-public:
     // prevent constructor by default
     // NOLINTBEGIN
     VarIntDataOutput& operator=(VarIntDataOutput const&);

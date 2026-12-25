@@ -35,15 +35,15 @@ meetsKineticCondition(KineticEffectConditions const& cond, float speed, float re
 }
 
 static bool willDealKineticDamage(Actor& source, Actor& target, DealKineticDamageComponent const& component) {
-    if (component.mTicks < component.mSettings->mDelay) return false;
+    if (component.mTicks < component.mSettings.mDelay) return false;
 
-    if (auto it = component.mHitEntities->find(target.getOrCreateUniqueID());
-        it != component.mHitEntities->end() && component.mTicks - (*it).second < 11) {
+    if (auto it = component.mHitEntities.find(target.getOrCreateUniqueID());
+        it != component.mHitEntities.end() && component.mTicks - (*it).second < 11) {
         return false;
     }
 
     // clang-format off
-    auto& settings = *component.mSettings;
+    auto const& settings = component.mSettings;
     auto  meets    = [
         &,
         speed         = source.getPosDeltaPerSecLength(),

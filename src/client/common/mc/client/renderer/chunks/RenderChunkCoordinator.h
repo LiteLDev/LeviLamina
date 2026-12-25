@@ -112,13 +112,8 @@ public:
     LL_PLATVAL_SC(MCNAPI, MCAPI) void _setAllDirty(bool immediate, bool changesVisibility);
 
     LL_PLATVAL_SC(MCNAPI, MCAPI)
-    void _setDirty(
-        ::BlockPos const& min,
-        ::BlockPos const& max,
-        bool              immediate,
-        bool              changesVisibility,
-        bool              canInterlock
-    );
+    void
+    _setDirty(::BlockPos const& min, ::BlockPos const& max, bool immediate, bool changesVisibility, bool canInterlock);
 
 #if defined(LL_PLAT_A)
     MCNAPI void addLevelRendererCameraListener(::LevelRendererCamera* levelRendererCamera);

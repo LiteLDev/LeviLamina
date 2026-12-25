@@ -46,7 +46,7 @@ LL_TYPE_INSTANCE_HOOK(
     DisconnectionScreenParams const& params
 ) {
     if (suppressGenericDisconnectScreen) {
-        auto reason = params.mUnk9b233b.as<Connection::DisconnectFailReason>();
+        auto reason = params.disconnectFailReason;
         if (reason == Connection::DisconnectFailReason::Disconnected) {
             return;
         }

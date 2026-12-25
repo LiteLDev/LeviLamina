@@ -4,8 +4,11 @@
 
 #include "mc/deps/nbt/CompoundTag.h"
 #include "mc/scripting/event_handlers/ScriptBlockGameplayHandler.h"
+#include "mc/world/events/BlockTryDestroyByPlayerEvent.h"
 #include "mc/world/level/block/Block.h"
 
+
+#include "mc/gameplayhandlers/GameplayHandlerResult.h"
 
 namespace ll::event::inline player {
 
@@ -24,7 +27,7 @@ LL_TYPE_INSTANCE_HOOK(
     GameplayHandlerResult<::CoordinatorResult>,
     BlockTryDestroyByPlayerEvent& eventData
 ) {
-    auto actor = eventData.mPlayer->tryUnwrap();
+    auto actor = eventData.mPlayer.tryUnwrap();
     if (!actor) {
         return origin(eventData);
     }

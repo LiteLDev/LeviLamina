@@ -162,9 +162,8 @@ public:
     registeredCerealComponents(::cereal::ReflectionCtx const& ctx);
 
     LL_PLATVAL_CA(MCAPI, MCNAPI)
-    static ::std::unordered_map<
-        ::std::string,
-        ::BlockComponentFactory::ComponentMetadata>& setupContextInstanceIfRequired(::cereal::ReflectionCtx& ctx);
+    static ::std::unordered_map<::std::string, ::BlockComponentFactory::ComponentMetadata>&
+    setupContextInstanceIfRequired(::cereal::ReflectionCtx& ctx);
     // NOLINTEND
 
 public:

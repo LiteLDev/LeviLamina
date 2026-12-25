@@ -9,6 +9,7 @@
 #include "mc/client/network/SubChunkPacketHandler.h"
 #include "mc/client/network/blob_cache/client_blob_cache/Cache.h"
 #include "mc/client/player/LocalPlayer.h"
+#include "mc/deps/core/math/TupleHash.h"
 #include "mc/deps/core/threading/BackgroundTask.h"
 #include "mc/deps/core/threading/MPMCQueue.h"
 #include "mc/deps/core/threading/TaskGroup.h"
@@ -50,14 +51,20 @@ void ClientNetworkHandler::onChunkHandleCompleted(
 ) {
     ChunkKey key{&dimension, chunkPos};
 
-    auto it = mPendingChunks->find(key);
-    if (it != mPendingChunks->end() && --it->second == 0) {
-        mPendingChunks->erase(it);
+    auto it = mPendingChunks.find(key);
+    if (it != mPendingChunks.end() && --it->second == 0) {
+        mPendingChunks.erase(it);
 
         ChunkCallbackKey callbackKey{source, &dimension, chunkPos};
 
-        auto cbIt = mConnectionPausedCallbacks->find(callbackKey);
-        if (cbIt != mConnectionPausedCallbacks->end()) {
+        using CallbackMap = ::std::unordered_map<
+            ChunkCallbackKey,
+            ::std::function<void(::BlockSource&)>,
+            ::mce::Math::TupleHash,
+            ::std::equal_to<ChunkCallbackKey>>;
+        auto& callbacks = mConnectionPausedCallbacks.as<CallbackMap>();
+        auto  cbIt      = callbacks.find(callbackKey);
+        if (cbIt != callbacks.end()) {
             if (auto* player = mClient.getLocalPlayer()) {
                 auto& blockSource = player->getDimensionBlockSource();
                 if (blockSource.getDimension().getDimensionId() == dimension.getDimensionId()) {
@@ -67,7 +74,7 @@ void ClientNetworkHandler::onChunkHandleCompleted(
                 }
             }
 
-            mConnectionPausedCallbacks->erase(cbIt);
+            callbacks.erase(cbIt);
 
             if (auto* connection = mNetwork.getConnectionFromId(source)) {
                 connection->setChannelPaused(0, false);
@@ -85,12 +92,12 @@ void ClientNetworkHandler::_ensureVoxelShapeRegistryExists(::Experiments const& 
     }
 }
 
-void ClientNetworkHandler::_respondBlobCacheStatusForSubChunk(::SubChunkPacket::SubChunkPacketData const& data) {
+void ClientNetworkHandler::_respondBlobCacheStatusForSubChunk(::SubChunkPacketPayload::SubChunkPacketData const& data) {
     // The blob is only worth reporting once there is a level to feed it to; without one nothing will
     // ever consume the cache entry, so it counts as a miss straight away.
-    if (mLevel->get() == nullptr) {
+    if (mLevel.get() == nullptr) {
         if (mCacheMisses) {
-            mCacheMisses->enqueue(data.mBlobId->value());
+            mCacheMisses->enqueue(data.mBlobId.value());
         }
         return;
     }
@@ -107,15 +114,15 @@ void ClientNetworkHandler::_respondBlobCacheStatusForSubChunk(::SubChunkPacket::
             startInfo,
             ::Bedrock::Threading::Async<void>{},
             mIOTaskGroup->_workerPoolIsAsync(),
-            [blobId = data.mBlobId->value(), cache = mBlobCache, misses = mCacheMisses, hits = mCacheHits]()
+            [blobId = data.mBlobId.value(), cache = mBlobCache, misses = mCacheMisses, hits = mCacheHits]()
                 -> ::TaskResult {
                 if (cache != nullptr && cache->doesBlobExist(blobId)) {
                     hits->enqueue(blobId);
                     if (auto client = ll::service::getClientInstance()) {
                         if (auto tracking = static_cast<MinecraftGame&>(client->getMinecraftGame())
-                                                .mUnke45c86.as<std::unique_ptr<SubChunkRequestTrackingData>>()
+                                                .mUnka3e8a7.as<std::unique_ptr<SubChunkRequestTrackingData>>()
                                                 .get()) {
-                            ++*tracking->mClientSubChunksReusedFromCache;
+                            ++tracking->mClientSubChunksReusedFromCache;
                         }
                     }
                 } else {
@@ -128,13 +135,13 @@ void ClientNetworkHandler::_respondBlobCacheStatusForSubChunk(::SubChunkPacket::
 }
 
 void ClientNetworkHandler::_handleSubChunkData(
-    ::NetworkIdentifier const&                  source,
-    ::SubChunkPacket const&                     packet,
-    ::SubChunkPacket::SubChunkPacketData const& data,
-    ::LocalPlayer const*                        player,
-    bool                                        processResponse
+    ::NetworkIdentifier const&                         source,
+    ::SubChunkPacket const&                            packet,
+    ::SubChunkPacketPayload::SubChunkPacketData const& data,
+    ::LocalPlayer const*                               player,
+    bool                                               processResponse
 ) {
-    if (data.mBlobId->has_value()) {
+    if (data.mBlobId.has_value()) {
         _respondBlobCacheStatusForSubChunk(data);
     }
 
@@ -146,9 +153,9 @@ void ClientNetworkHandler::_handleSubChunkData(
     // The game reaches this with a single paddd over the three components.
     auto const&   offset = data.mSubChunkPosOffset;
     ::SubChunkPos subChunkPos{
-        packet.mCenterPos->x + offset->mX,
-        packet.mCenterPos->y + offset->mY,
-        packet.mCenterPos->z + offset->mZ,
+        packet.mPayload.mCenterPos.x + offset.mX,
+        packet.mPayload.mCenterPos.y + offset.mY,
+        packet.mPayload.mCenterPos.z + offset.mZ,
     };
 
     using RequestResult = ::SubChunkPacketPayload::SubChunkRequestResult;
@@ -167,9 +174,9 @@ void ClientNetworkHandler::_handleSubChunkData(
         // Not in memory yet: count it so the request manager can retry this subchunk later.
         if (auto client = ll::service::getClientInstance()) {
             if (auto tracking = static_cast<MinecraftGame&>(client->getMinecraftGame())
-                                    .mUnke45c86.as<std::unique_ptr<SubChunkRequestTrackingData>>()
+                                    .mUnka3e8a7.as<std::unique_ptr<SubChunkRequestTrackingData>>()
                                     .get()) {
-                ++*tracking->mClientSubChunksNotProcessed;
+                ++tracking->mClientSubChunksNotProcessed;
             }
         }
         return;
@@ -177,7 +184,7 @@ void ClientNetworkHandler::_handleSubChunkData(
 
     {
         // The state transition is all the lock guards; the handler is built after it is released.
-        std::lock_guard lock(subChunk->mWriteLock.get());
+        std::lock_guard lock(subChunk->mWriteLock);
         if (subChunk->mSubChunkState != ::SubChunk::SubChunkState::NeedsRequest) {
             return;
         }
@@ -185,18 +192,18 @@ void ClientNetworkHandler::_handleSubChunkData(
     }
 
     std::shared_ptr<::ClientBlobCache::Cache> cache;
-    if (packet.mCacheEnabled) {
+    if (packet.mPayload.mCacheEnabled) {
         cache = mBlobCache;
     }
 
     auto handler = std::make_shared<::SubChunkPacketHandler>(
         data,
         std::move(cache),
-        packet.mDimensionType,
-        packet.mCenterPos.get()
+        packet.mPayload.mDimensionType,
+        packet.mPayload.mCenterPos
     );
 
-    if (auto* level = mLevel->get()) {
+    if (auto* level = mLevel.get()) {
         if (auto* clientLevel = level->asClientLevel()) {
             clientLevel->addSubChunkPacketHandler(std::move(handler));
         }

@@ -370,14 +370,8 @@ public:
     MCNAPI void shoot(::Actor& owner, ::Actor& shooter);
 
     LL_PLATVAL_CA(MCAPI, MCNAPI)
-    void shoot(
-        ::Actor&      owner,
-        ::Vec3 const& dir,
-        float         pow,
-        float         uncertainty,
-        ::Vec3 const& baseSpeed,
-        ::Actor*      target
-    );
+    void
+    shoot(::Actor& owner, ::Vec3 const& dir, float pow, float uncertainty, ::Vec3 const& baseSpeed, ::Actor* target);
 
     MCNAPI void tryApplyOffset(::Actor& owner, ::Actor* sender) const;
 

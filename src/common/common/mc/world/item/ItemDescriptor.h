@@ -153,7 +153,7 @@ public:
 public:
     // virtual functions
     // NOLINTBEGIN
-    virtual ~ItemDescriptor();
+    virtual ~ItemDescriptor() = default;
 
     virtual void serialize(::Json::Value& val) const;
 
@@ -276,7 +276,6 @@ public:
 #if !defined(LL_PLAT_A)
     explicit ItemDescriptor(::SharedTypes::Legacy::ItemDescriptor const& desc);
 
-    void operator=(::ItemDescriptor&& rhs);
 #endif
     // NOLINTEND
 

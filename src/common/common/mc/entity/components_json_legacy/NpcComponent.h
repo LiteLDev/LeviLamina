@@ -200,12 +200,8 @@ public:
     MCNAPI static void _defineEntityDataString(::Actor& owner, ::ActorDataIDs id);
 
     LL_PLATVAL_CA(MCAPI, MCNAPI)
-    static void executeCommandAction(
-        ::Actor&             owner,
-        ::Player&            sourcePlayer,
-        int                  actionIndex,
-        ::std::string const& sceneName
-    );
+    static void
+    executeCommandAction(::Actor& owner, ::Player& sourcePlayer, int actionIndex, ::std::string const& sceneName);
     // NOLINTEND
 
 public:

@@ -38,7 +38,7 @@ template <>
     auto const& bed = archetypeData.getComponent<FlowerBedArchetype>("flower_bed_block");
 
     // With no explicit height, a bed with stems is 3 tall and one without is 1.
-    int visualHeight = bed.mVisualHeight.get().value_or(2 * static_cast<int>(bed.mHasStems) + 1);
+    int visualHeight = bed.mVisualHeight.value_or(2 * static_cast<int>(bed.mHasStems) + 1);
 
     auto& block = ::BlockTypeRegistry::get().registerBlock<::FlowerBedBlock, int&, bool const&, int>(
         ::HashedString{blockName},

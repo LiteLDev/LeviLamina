@@ -55,4 +55,7 @@ public:
     // NOLINTEND
 };
 
+#else
+class SpinLock {};
+
 #endif

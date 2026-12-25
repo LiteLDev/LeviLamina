@@ -130,7 +130,8 @@ public:
         ::OreUI::Detail::QueryRegistry&,
         ::OreUI::Detail::BindingRegistryFactory&,
         ::OreUI::FocusShortcutRegistry&
-    )>>& _queryStorage();
+    )>>&
+    _queryStorage();
 
 #if defined(LL_PLAT_A)
     MCNAPI static bool _registerCommand(

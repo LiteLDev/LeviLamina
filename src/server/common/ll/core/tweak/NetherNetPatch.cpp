@@ -39,7 +39,7 @@ LL_TYPE_INSTANCE_HOOK(
         onComplete
 ) {
     auto& cfg = const_cast<webrtc::PeerConnectionInterface::RTCConfiguration&>(config);
-    cfg.servers->append_range(StunServers);
+    cfg.servers.append_range(StunServers);
     origin(config, offer, std::move(onComplete));
 }
 

@@ -96,11 +96,8 @@ public:
     );
 
     LL_PLATVAL_CA(MCAPI, MCNAPI)
-    static ::ItemStack const& initFireworksRocketItem(
-        ::ItemStack&                      item,
-        ::std::vector<::ItemStack> const& charges,
-        int                               sulphurCount
-    );
+    static ::ItemStack const&
+    initFireworksRocketItem(::ItemStack& item, ::std::vector<::ItemStack> const& charges, int sulphurCount);
     // NOLINTEND
 
 public:

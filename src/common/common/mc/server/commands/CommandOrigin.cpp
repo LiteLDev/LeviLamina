@@ -7,5 +7,5 @@ std::string CommandOrigin::getLocaleCode() const {
     if (auto* player = static_cast<Player*>(getEntity()); player && player->getEntityTypeId() == ActorType::Player) {
         return player->getLocaleCode();
     }
-    return getI18n().getCurrentLanguage()->mCode.get();
+    return getI18n().getCurrentLanguage()->mCode;
 }

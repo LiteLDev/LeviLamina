@@ -851,10 +851,8 @@ public:
 #endif
 
     LL_PLATVAL_CA(MCAPI, MCNAPI)
-    void engineCancelResponseHelper(
-        ::NetworkIdentifier const&                source,
-        ::ResourcePackClientResponsePacket const& packet
-    );
+    void
+    engineCancelResponseHelper(::NetworkIdentifier const& source, ::ResourcePackClientResponsePacket const& packet);
 
     LL_PLATVAL_CA(MCAPI, MCNAPI)
     void engineDownloadingFinishedResponseHelper(

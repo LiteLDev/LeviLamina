@@ -149,13 +149,8 @@ public:
     );
 
     LL_PLATVAL_CA(MCAPI, MCNAPI)
-    static int addItems(
-        ::ItemStack const& item,
-        int                amount,
-        ::BlockSource&     region,
-        ::Block const&     block,
-        ::BlockPos const&  pos
-    );
+    static int
+    addItems(::ItemStack const& item, int amount, ::BlockSource& region, ::Block const& block, ::BlockPos const& pos);
 
     MCNAPI static void empty(::BlockSource& region, ::Block const& composter, ::BlockPos const& pos);
 

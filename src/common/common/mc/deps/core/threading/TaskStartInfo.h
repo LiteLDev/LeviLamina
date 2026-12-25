@@ -34,7 +34,7 @@ public:
 public:
     // prevent constructor by default
     // NOLINTBEGIN
-    TaskStartInfo();
+    TaskStartInfo() = default;
     // NOLINTEND
 
 public:

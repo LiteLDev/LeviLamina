@@ -47,14 +47,8 @@ public:
     getPos(::Mob& mob, int xzDist, int yDist, int tries, ::SolidityCheckType blockTest);
 
     LL_PLATVAL_CA(MCAPI, MCNAPI)
-    static ::std::optional<::Vec3> getPosAvoid(
-        ::Mob&              mob,
-        int                 xzDist,
-        int                 yDist,
-        ::Vec3 const&       avoidPos,
-        ::SolidityCheckType blockTest,
-        int                 tries
-    );
+    static ::std::optional<::Vec3>
+    getPosAvoid(::Mob& mob, int xzDist, int yDist, ::Vec3 const& avoidPos, ::SolidityCheckType blockTest, int tries);
 
     MCNAPI static ::std::optional<::Vec3> getPosInDirection(
         ::Mob&              mob,

@@ -79,7 +79,7 @@ void NetherNetInfo::addSession(NetherNet::NetworkID const& id, std::string_view 
 
 void NetherNetInfo::addAddress(webrtc::Candidate const& candidate, std::pair<std::string, ushort> const& address) {
     std::lock_guard const lock(impl->mutex);
-    auto const            it = impl->byUfrag.find(*candidate.username_);
+    auto const            it = impl->byUfrag.find(candidate.username_);
     if (it == impl->byUfrag.end()) {
         return;
     }

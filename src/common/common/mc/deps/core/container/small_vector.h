@@ -7,7 +7,7 @@
 
 namespace Bedrock {
 
-template <typename T0, int T1>
+template <typename T0, uint T1>
 class small_vector : public ::ll::data::SmallVector<T0, T1> {
     using Base = ::ll::data::SmallVector<T0, T1>;
 

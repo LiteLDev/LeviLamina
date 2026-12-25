@@ -5,5 +5,5 @@
 #include "mc/client/network/SubChunkPacketHandler.h"
 
 void ClientLevel::addSubChunkPacketHandler(::std::shared_ptr<::SubChunkPacketHandler> handler) {
-    mSubChunkManager->mSubChunkInsertManager->addSubChunkInsertTask(::std::move(handler));
+    mSubChunkManager->mSubChunkInsertManager.addSubChunkInsertTask(::std::move(handler));
 }

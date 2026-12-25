@@ -88,9 +88,8 @@ public:
     // static functions
     // NOLINTBEGIN
     LL_PLATVAL_SC(MCNAPI, MCAPI)
-    static ::SharedTypes::v1_20_80::ParticleEffectData upgrade(
-        ::ParticleSystem::ParticleEffectData_Legacy&& legacyData
-    );
+    static ::SharedTypes::v1_20_80::ParticleEffectData
+    upgrade(::ParticleSystem::ParticleEffectData_Legacy&& legacyData);
     // NOLINTEND
 
 public:

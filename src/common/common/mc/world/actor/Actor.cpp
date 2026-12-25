@@ -57,7 +57,7 @@ optional_ref<Actor> Actor::clone(Vec3 const& pos, std::optional<DimensionType> d
     if (dimId) {
         dim = const_cast<Actor*>(this)->mLevel->getOrCreateDimension(*dimId).lock();
     } else {
-        dim = mDimension->lock();
+        dim = mDimension.lock();
     }
     if (!dim) {
         return nullptr;
@@ -72,7 +72,7 @@ optional_ref<Actor> Actor::clone(Vec3 const& pos, std::optional<DimensionType> d
     return dim->getBlockSourceFromMainChunkSource().spawnActor(nbt);
 }
 
-std::string const& Actor::getTypeName() const { return getActorIdentifier().mCanonicalName->getString(); }
+std::string const& Actor::getTypeName() const { return getActorIdentifier().mCanonicalName.getString(); }
 
 class Vec3 Actor::getFeetPos() const {
     return CommandSelectorBase::getFeetPos(static_cast<int>(CurrentCmdVersion::Latest), *this);
@@ -102,7 +102,7 @@ void Actor::setOnFire(int time, bool hasEffect) {
 void Actor::stopFire() {
     if (!isClientSide()) {
         getEntityContext().removeComponent<OnFireComponent>();
-        SynchedActorDataAccess::setActorFlag(getEntityContext(), ActorFlags::Onfire, false);
+        SynchedActorDataAccess::setActorFlag(getEntityContext(), ActorFlags::ONFIRE, false);
     }
 }
 
@@ -115,7 +115,7 @@ Vec3 Actor::getVelocity() const {
     if (!actor) actor = this;
     return actor->getEntityContext()
         .tryGetComponent<PostTickPositionDeltaComponent>()
-        .transform([](auto& comp) { return *comp.mValue; })
+        .transform([](auto& comp) { return comp.mValue; })
         .value_or(actor->getPosDelta());
 }
 
@@ -163,7 +163,7 @@ class HitResult Actor::traceRay(
             origin,
             origin + rayDir * tMax
         );
-        if (actorHit.mType == HitResultType::Entity) {
+        if (actorHit.mType == HitResultType::ENTITY) {
             result = actorHit;
         }
     }
@@ -171,7 +171,7 @@ class HitResult Actor::traceRay(
 }
 
 void Actor::teleport(class Vec3 const& pos, DimensionType dimId, class Vec2 const& rotation) {
-    Vec2 relativeRotation = rotation - mBuiltInComponents->mActorRotationComponent->mRot;
+    Vec2 relativeRotation = rotation - mBuiltInComponents.mActorRotationComponent->mRot;
     TeleportCommand::applyTarget(
         *this,
         TeleportCommand::computeTarget(
@@ -223,14 +223,14 @@ Actor* Actor::tryGetFromEntity(::EntityContext& entity, bool includeRemoved) {
 
 ::DimensionType Actor::getDimensionId() const { return getDimension().getDimensionId(); }
 
-bool Actor::isPlayer() const { return mEntityContext->hasComponent<PlayerComponent>(); }
+bool Actor::isPlayer() const { return mEntityContext.hasComponent<PlayerComponent>(); }
 
 bool Actor::isTouchingDamageBlock() const {
-    AABB const& aabb = mBuiltInComponents->mAABBShapeComponent->mAABB;
-    if (!mDimension->lock()) {
+    AABB const& aabb = mBuiltInComponents.mAABBShapeComponent->mAABB;
+    if (!mDimension.lock()) {
         return false;
     }
-    auto&       blockSource = mDimension->lock()->getBlockSourceFromMainChunkSource();
+    auto&       blockSource = mDimension.lock()->getBlockSourceFromMainChunkSource();
     float const minY        = aabb.min.y - 0.2f;
     BlockPos    minPos(Vec3(aabb.min.x - 1.0f, minY - 1.0f, aabb.min.z - 1.0f));
     BlockPos    maxPos(Vec3(aabb.max.x + 1.0f, minY + 1.0f, aabb.max.z + 1.0f));
@@ -266,7 +266,7 @@ int Actor::getHealth() const { return ActorAttribute::getHealth(getEntityContext
 
 int Actor::getMaxHealth() const { return ActorAttribute::getMaxHealth(getEntityContext()); }
 
-bool Actor::isInWorld() const { return mAdded && mDimension->lock() && !mRemoved; }
+bool Actor::isInWorld() const { return mAdded && mDimension.lock() && !mRemoved; }
 
 ItemStack const& Actor::getArmor(::SharedTypes::Legacy::ArmorSlot slot) const {
     return ActorEquipment::getArmorContainer(getEntityContext()).getItem(static_cast<int>(slot));

@@ -1,7 +1,11 @@
 #pragma once
 
 #include "mc/_HeaderOutputPredefine.h"
+#include "mc/deps/core/utility/pub_sub/Publisher.h"
 #include "mc/scripting/data_sync/DDUI.h"
+#include "mc/scripting/data_sync/DataStoreChange.h"
+#include "mc/scripting/data_sync/DataStoreRemoval.h"
+#include "mc/scripting/data_sync/DataStoreUpdate.h"
 
 // auto generated forward declare list
 // clang-format off
@@ -54,7 +58,7 @@ public:
 
 public:
     [[nodiscard]] cereal::DynamicValue const* get(std::string const& datastoreName, std::string const& property) const {
-        return getNestedMapValueConst(mDataStores.get(), datastoreName, property);
+        return getNestedMapValueConst(mDataStores, datastoreName, property);
     }
 
 public:

@@ -133,7 +133,7 @@ optional_ref<NetworkSystem> getNetworkSystem(bool isClientSide) {
         }
     } else {
         if (auto mc = getMinecraft(isClientSide)) {
-            if (auto res = std::get_if<std::reference_wrapper<ServerNetworkSystem>>(&mc->mNetwork.get()); res) {
+            if (auto res = std::get_if<std::reference_wrapper<ServerNetworkSystem>>(&mc->mNetwork); res) {
                 return res->get();
             }
         }

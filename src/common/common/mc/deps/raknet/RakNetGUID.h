@@ -23,8 +23,6 @@ public:
     // member functions
     // NOLINTBEGIN
 #if defined(LL_PLAT_A)
-    MCNAPI RakNetGUID();
-
     MCNAPI bool FromString(char const* source);
 #endif
 
@@ -42,10 +40,6 @@ public:
 public:
     // special member functions without symbols
     // NOLINTBEGIN
-#if !defined(LL_PLAT_A)
-    RakNetGUID() = default;
-#endif
-
     explicit RakNetGUID(uint64);
 
     ::RakNet::RakNetGUID& operator=(::RakNet::RakNetGUID const&) = default;

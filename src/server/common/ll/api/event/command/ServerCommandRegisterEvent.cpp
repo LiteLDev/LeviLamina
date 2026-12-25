@@ -15,8 +15,6 @@ LL_TYPE_STATIC_HOOK(
     void,
     ::Bedrock::NotNullNonOwnerPtr<::Minecraft> const&       minecraft,
     ::IMinecraftApp&                                        app,
-    ::Level&                                                level,
-    ::LevelStorage&                                         levelStorage,
     ::DedicatedServer&                                      dedicatedServer,
     ::AllowListFile&                                        allowListFile,
     ::EditorAllowList&                                      editorAllowList,
@@ -26,8 +24,6 @@ LL_TYPE_STATIC_HOOK(
     origin(
         minecraft,
         app,
-        level,
-        levelStorage,
         dedicatedServer,
         allowListFile,
         editorAllowList,

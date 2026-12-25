@@ -13,7 +13,7 @@
 class LootTableContext;
 class Random;
 #if defined(LL_PLAT_A)
-namespace Bedrock { template <typename T0, typename T1, T0 T2> class DenseEnumMap; }
+namespace Bedrock { template <typename T0, typename T1, std::size_t T2> requires std::is_enum_v<T0> class DenseEnumMap; }
 #endif
 namespace Json { class Value; }
 // clang-format on
@@ -39,9 +39,7 @@ public:
     // member functions
     // NOLINTBEGIN
 #if defined(LL_PLAT_A)
-    MCNAPI ::Bedrock::
-        DenseEnumMap<::SharedTypes::Legacy::Difficulty, float, (::SharedTypes::Legacy::Difficulty)4> const&
-        getChances() const;
+    MCNAPI ::Bedrock::DenseEnumMap<::SharedTypes::Legacy::Difficulty, float, 4> const& getChances() const;
 #endif
     // NOLINTEND
 

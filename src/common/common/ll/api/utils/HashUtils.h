@@ -78,6 +78,9 @@ public:
     }
     return rval;
 }
+
+template <class T>
+concept HashedId = requires { sizeof(T); } && std::is_base_of_v<HashedIdBase, T>;
 } // namespace ll::inline utils::hash_utils
 
 namespace ll::inline literals::inline hash_literals {
@@ -86,7 +89,7 @@ namespace ll::inline literals::inline hash_literals {
 
 namespace std {
 template <class T>
-    requires(std::is_base_of_v<ll::hash_utils::HashedIdBase, T>)
+    requires ll::hash_utils::HashedId<T>
 struct hash<T> {
     size_t operator()(T const& id) const noexcept { return id.hash; }
 };

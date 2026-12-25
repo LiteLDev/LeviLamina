@@ -6,8 +6,8 @@
 namespace ll {
 data::Version getGameVersion() {
     static auto ver = [] {
-        auto info = *Common::_buildStringConstants().mBuildInfo;
-        auto v    = data::Version{info.mGameVersion};
+        auto const& info = Common::_buildStringConstants().mBuildInfo;
+        auto        v    = data::Version{info.mGameVersion};
         if (!info.mCommitId.empty()) {
             v.build = info.mCommitId.substr(0, std::min(info.mCommitId.size(), (size_t)7));
         }

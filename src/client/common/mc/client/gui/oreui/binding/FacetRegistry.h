@@ -168,10 +168,8 @@ public:
     // virtual function thunks
     // NOLINTBEGIN
     LL_PLATVAL_SC(MCNAPI, MCAPI)
-    void $registerFacet(
-        ::std::string const&                                         name,
-        ::std::function<::std::unique_ptr<::OreUI::IFacet>()> const& constructor
-    );
+    void
+    $registerFacet(::std::string const& name, ::std::function<::std::unique_ptr<::OreUI::IFacet>()> const& constructor);
 
     LL_PLATVAL_SC(MCNAPI, MCAPI)::std::optional<::OreUI::IFacetRegistry::Error> $activateFacet(
         ::OreUI::FacetBinder&                                                                   binder,

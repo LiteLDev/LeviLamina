@@ -1,11 +1,10 @@
 #pragma once
 
 #include "mc/_HeaderOutputPredefine.h"
+#include "mc/util/MolangScriptArg.h"
 
 // auto generated inclusion list
 #include "mc/deps/core/string/HashedString.h"
-
-struct MolangScriptArg;
 
 struct MolangMemberVariable {
 public:

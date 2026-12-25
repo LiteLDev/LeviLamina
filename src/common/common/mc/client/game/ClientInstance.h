@@ -285,9 +285,11 @@ public:
 #endif
 
 public:
+#if !defined(LL_PLAT_S)
     LLAPI static bool tickDestroyBlock(::ClientInstance::ClientDestroyBlockState& destroyBlockState, bool advanceTime);
 
-    IMinecraftGame& getMinecraftGame() { return *mUnke2a76f.as<IMinecraftGame*>(); }
+    IMinecraftGame& getMinecraftGame() { return *mUnk9d7419.as<IMinecraftGame*>(); }
+#endif
 
 public:
     // member variables

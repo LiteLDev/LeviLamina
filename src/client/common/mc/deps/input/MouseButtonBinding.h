@@ -13,12 +13,12 @@ public:
 public:
     // special member functions without symbols
     // NOLINTBEGIN
-    MouseButtonBinding(::std::string const&, int);
+    MouseButtonBinding(::std::string const& buttonName, int buttonNum) : buttonName(buttonName), buttonNum(buttonNum) {}
     // NOLINTEND
 
 public:
     // prevent constructor by default
     // NOLINTBEGIN
-    MouseButtonBinding();
+    MouseButtonBinding() = default;
     // NOLINTEND
 };

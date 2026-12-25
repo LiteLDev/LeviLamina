@@ -6,8 +6,8 @@
 void GuiData::setHudVisibilityState(::std::vector<::HudElement> const& elements, ::HudVisibility visibility) {
     for (auto element : elements) {
         auto idx = static_cast<size_t>(element);
-        if (idx < mHudVisibilityState->size()) {
-            (*mHudVisibilityState)[idx] = visibility;
+        if (idx < mHudVisibilityState.size()) {
+            mHudVisibilityState[idx] = visibility;
         }
     }
 
@@ -16,8 +16,8 @@ void GuiData::setHudVisibilityState(::std::vector<::HudElement> const& elements,
 
 bool GuiData::isHudElementVisible(::HudElement element) const {
     auto idx = static_cast<size_t>(element);
-    if (idx < mHudVisibilityState->size()) {
-        return (*mHudVisibilityState)[idx] != ::HudVisibility::Hide;
+    if (idx < mHudVisibilityState.size()) {
+        return mHudVisibilityState[idx] != ::HudVisibility::Hide;
     }
 
     return false;

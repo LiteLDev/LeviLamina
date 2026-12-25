@@ -29,10 +29,10 @@ public:
 public:
     [[nodiscard]] std::unordered_map<::ContentIdentity, ::std::string> collectKeys() const {
         std::unordered_map<::ContentIdentity, ::std::string> result;
-        for (auto const& info : *mResourcePacks) {
+        for (auto const& info : mResourcePacks) {
             // Packs with no content key are not addressable, so they are left out.
-            if (!info.mContentKey->empty()) {
-                result.emplace(info.mContentIdentity.get(), info.mContentKey.get());
+            if (!info.mContentKey.empty()) {
+                result.emplace(info.mContentIdentity, info.mContentKey);
             }
         }
         return result;

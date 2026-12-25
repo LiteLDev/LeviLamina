@@ -9,10 +9,10 @@ std::string const& CommandBlockName::getBlockName() const {
 std::string CommandBlockName::getDescriptionId() const {
     auto        nameInfo = BlockType::extractBlockNameInfo(getBlockName());
     std::string sourceName;
-    if (nameInfo.mNamespaceName.get() == "minecraft") {
-        sourceName = nameInfo.mRawName->mStr;
+    if (nameInfo.mNamespaceName == "minecraft") {
+        sourceName = nameInfo.mRawName.mStr;
     } else {
-        sourceName = nameInfo.mFullName->mStr;
+        sourceName = nameInfo.mFullName.mStr;
     }
 
     return Block::BLOCK_DESCRIPTION_PREFIX() + sourceName;

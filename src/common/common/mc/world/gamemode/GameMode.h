@@ -32,7 +32,7 @@ struct IGameModeTimer;
 
 class GameMode {
 public:
-    [[nodiscard]] ::BlockPos const& getDestroyBlockPos() const { return mDestroyBlockPos.get(); }
+    [[nodiscard]] ::BlockPos const& getDestroyBlockPos() const { return mDestroyBlockPos; }
     [[nodiscard]] ::FacingID        getDestroyBlockFace() const { return static_cast<::FacingID>(mDestroyBlockFace); }
 
 public:

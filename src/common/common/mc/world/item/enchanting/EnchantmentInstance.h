@@ -39,7 +39,7 @@ public:
 #if !defined(LL_PLAT_A)
     EnchantmentInstance() = default;
 
-    EnchantmentInstance(::Enchant::Type enchantType, int level);
+    EnchantmentInstance(::Enchant::Type enchantType, int level) : mEnchantType(enchantType), mLevel(level) {}
 #endif
     // NOLINTEND
 

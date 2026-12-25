@@ -25,6 +25,7 @@ public:
     // NOLINTBEGIN
     UpdateAdventureSettingsPacketPayload() = default;
 
-    explicit UpdateAdventureSettingsPacketPayload(::AdventureSettings const&);
+    explicit UpdateAdventureSettingsPacketPayload(::AdventureSettings const& adventureSettings)
+    : mAdventureSettings(adventureSettings) {}
     // NOLINTEND
 };

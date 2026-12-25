@@ -802,12 +802,8 @@ public:
     tessellateHopperInWorld(::Tessellator& tessellator, ::Block const& block, ::BlockPos const& pos, bool render);
 
     LL_PLATVAL_SC(MCNAPI, MCAPI)
-    bool tessellateInWorld(
-        ::Tessellator&    tessellator,
-        ::Block const&    block,
-        ::BlockPos const& pos,
-        bool              useCalcWithCache
-    );
+    bool
+    tessellateInWorld(::Tessellator& tessellator, ::Block const& block, ::BlockPos const& pos, bool useCalcWithCache);
 
 #if defined(LL_PLAT_A)
     MCNAPI void tessellateInWorld(

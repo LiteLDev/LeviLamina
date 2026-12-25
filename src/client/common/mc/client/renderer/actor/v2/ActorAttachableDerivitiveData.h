@@ -8,7 +8,7 @@
 // auto generated forward declare list
 // clang-format off
 class ItemStack;
-namespace Bedrock { template <typename T0, T0 T1> class EnumSet; }
+namespace Bedrock { template <typename T0, auto T1> class EnumSet; }
 // clang-format on
 
 struct ActorAttachableDerivitiveData {

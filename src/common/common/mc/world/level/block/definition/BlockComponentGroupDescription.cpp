@@ -2,7 +2,7 @@
 #include "mc/world/level/block/components/BlockComponentDescription.h"
 
 BlockComponentDescription* BlockComponentGroupDescription::getComponentDescription(::std::string const& name) const {
-    for (auto const& description : mDescriptions.get()) {
+    for (auto const& description : mDescriptions) {
         if (description->getName() == name) {
             return description.get();
         }

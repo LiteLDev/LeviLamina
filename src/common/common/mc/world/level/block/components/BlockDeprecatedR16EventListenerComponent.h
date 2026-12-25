@@ -41,7 +41,8 @@ public:
 #if !defined(LL_PLAT_A)
     explicit BlockDeprecatedR16EventListenerComponent(
         ::std::unordered_map<::std::string, ::DefinitionEvent> const& eventHandlers
-    );
+    )
+    : mEventHandlers(eventHandlers) {}
 #endif
     // NOLINTEND
 

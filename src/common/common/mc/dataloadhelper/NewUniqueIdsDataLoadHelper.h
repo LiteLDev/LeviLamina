@@ -67,7 +67,7 @@ public:
 
     virtual ::DataLoadHelperType getType() const /*override*/;
 
-    virtual ~NewUniqueIdsDataLoadHelper() /*override*/ = default;
+    virtual ~NewUniqueIdsDataLoadHelper() /*override*/;
     // NOLINTEND
 
 public:
@@ -89,7 +89,7 @@ public:
 public:
     // prevent constructor by default
     // NOLINTBEGIN
-    NewUniqueIdsDataLoadHelper();
+    NewUniqueIdsDataLoadHelper() = default;
     // NOLINTEND
 
 public:

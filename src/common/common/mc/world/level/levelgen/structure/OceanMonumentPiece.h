@@ -52,13 +52,8 @@ public:
 #endif
 
     LL_PLATVAL_CA(MCAPI, MCNAPI)
-    void generateDefaultFloor(
-        ::BlockSource&       region,
-        ::BoundingBox const& chunkBB,
-        int                  xOff,
-        int                  zOff,
-        bool                 downOpening
-    );
+    void
+    generateDefaultFloor(::BlockSource& region, ::BoundingBox const& chunkBB, int xOff, int zOff, bool downOpening);
 
 #if !defined(LL_PLAT_A)
     MCAPI void spawnElder(::BlockSource& region, int x, int z);

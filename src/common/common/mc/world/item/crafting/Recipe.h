@@ -274,11 +274,8 @@ public:
     LL_PLATVAL_CA(MCFOLD, MCNAPI) bool $hasDataDrivenResult() const;
 
     LL_PLATVAL_CA(MCAPI, MCNAPI)
-    bool $itemValidForRecipe(
-        ::ItemDescriptor const& recipeItem,
-        ::ItemStack const&      item,
-        ::CraftingContext const*
-    ) const;
+    bool
+    $itemValidForRecipe(::ItemDescriptor const& recipeItem, ::ItemStack const& item, ::CraftingContext const*) const;
 
     LL_PLATVAL_CA(MCAPI, MCNAPI) bool $itemsMatch(::ItemDescriptor const& lhs, ::ItemDescriptor const& rhs) const;
 

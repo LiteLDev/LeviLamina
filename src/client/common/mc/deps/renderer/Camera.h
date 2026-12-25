@@ -28,7 +28,7 @@ public:
     // NOLINTEND
 
 public:
-    glm::mat4x4 getProjectionMatrix() const { return *projectionMatrixStack->top()._m; }
+    glm::mat4x4 getProjectionMatrix() const { return projectionMatrixStack.top()._m; }
 
 public:
     // member functions

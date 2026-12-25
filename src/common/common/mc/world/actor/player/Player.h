@@ -1255,7 +1255,6 @@ public:
     MCNAPI bool getUsedPotion();
 
 
-
 #endif
 
 #if !defined(LL_PLAT_S)
@@ -1514,12 +1513,8 @@ public:
     MCNAPI void startItemCooldown(::Item const& item, bool updateClient);
 
     LL_PLATVAL_CA(MCAPI, MCNAPI)
-    void startItemUseOn(
-        uchar              face,
-        ::BlockPos const&  blockPos,
-        ::BlockPos const&  buildBlockPos,
-        ::ItemStack const& item
-    );
+    void
+    startItemUseOn(uchar face, ::BlockPos const& blockPos, ::BlockPos const& buildBlockPos, ::ItemStack const& item);
 
     LL_PLATVAL_CA(MCAPI, MCNAPI) void startUsingItem(::ItemStack const& instance, int duration, ::HandSlot handSlot);
 

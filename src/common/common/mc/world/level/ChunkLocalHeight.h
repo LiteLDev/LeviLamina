@@ -14,6 +14,6 @@ public:
     // NOLINTBEGIN
     ChunkLocalHeight() = default;
 
-    explicit ChunkLocalHeight(short);
+    explicit constexpr ChunkLocalHeight(short val) : mVal(val) {}
     // NOLINTEND
 };

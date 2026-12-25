@@ -234,11 +234,8 @@ public:
     );
 
     LL_PLATVAL_SC(MCNAPI, MCAPI)
-    void loadPolyMesh(
-        ::Vec3 const&                   newPivot,
-        ::Vec3 const&                   bindPoseRotation,
-        ::Geometry::NodePolyMesh const& sourceMesh
-    );
+    void
+    loadPolyMesh(::Vec3 const& newPivot, ::Vec3 const& bindPoseRotation, ::Geometry::NodePolyMesh const& sourceMesh);
 
 #if defined(LL_PLAT_A)
     MCNAPI void loadPos(::Vec3 const& newPivot, ::ModelPart* parentPart, bool pivotSubtractsParentPivot);

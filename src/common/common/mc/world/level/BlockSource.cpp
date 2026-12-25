@@ -32,7 +32,7 @@ BlockSource::getEntities(AABB const& range, float extendDistance, ActorType acto
             if (chunk == nullptr) {
                 continue;
             }
-            for (auto& weakEntityRef : chunk->mEntities.get()) {
+            for (auto& weakEntityRef : chunk->mEntities) {
                 auto actor = weakEntityRef.tryUnwrap();
                 if (actor && (actorType == ActorType::TypeMask || actor->getEntityTypeId() == actorType != ignoreType)
                     && range.intersects(actor->getAABB())) {

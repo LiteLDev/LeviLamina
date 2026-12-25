@@ -27,7 +27,7 @@ public:
 public:
     template <typename... Args>
     DisconnectPacket(Args&&... args)
-    : PayloadPacket(std::forward<Args>(args)...),
+    : mPayload(std::forward<Args>(args)...),
       mSerializationMode(SerializationMode::CerealOnly) {}
 
 public:

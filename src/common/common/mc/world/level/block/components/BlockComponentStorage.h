@@ -1,6 +1,7 @@
 #pragma once
 
 #include "mc/_HeaderOutputPredefine.h"
+#include "mc/deps/core/utility/typeid_t.h"
 
 // auto generated inclusion list
 #include "mc/platform/brstd/flat_map.h"
@@ -110,7 +111,7 @@ public:
     [[nodiscard]] bool hasComponent() const {
         // The game also reads mAllowModifyingComponents at the top of this function and discards
         // the result; that read has no observable effect, so it is omitted here.
-        auto const& components = mComponents.get();
+        auto const& components = mComponents;
         return components.find(::Bedrock::type_id<void, T>()) != components.end();
     }
 
@@ -137,10 +138,10 @@ public:
         auto* instance  = new ComponentInstance<TComponent>(::std::forward<Args>(args)...);
         auto* component = &instance->mValue;
 
-        auto const& keys = mComponents->keys();
+        auto const& keys = mComponents.keys();
         auto const  at =
             ::std::lower_bound(keys.cbegin(), keys.cend(), typeId, ::std::less<::Bedrock::typeid_t<void>>{});
-        mComponents->emplace_hint(at, typeId, ::std::unique_ptr<ComponentBase>{instance});
+        mComponents.emplace_hint(at, typeId, ::std::unique_ptr<ComponentBase>{instance});
 
         // The game locks the event subscriber here and drops the result; refcounting it is all its
         // inlined body does.

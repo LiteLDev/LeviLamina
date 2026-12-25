@@ -50,7 +50,7 @@ public:
 public:
     // virtual functions
     // NOLINTBEGIN
-    virtual ~BlockComponentDescription();
+    virtual ~BlockComponentDescription() = default;
 
     virtual ::std::string const& getName() const;
 

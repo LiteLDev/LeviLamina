@@ -50,10 +50,6 @@ public:
     // NOLINTBEGIN
 #if defined(LL_PLAT_A)
     MCNAPI explicit ReadOnlyBinaryStream(::std::string&& buffer);
-
-    MCNAPI ReadOnlyBinaryStream(::std::string_view buffer, bool copyBuffer);
-
-    MCNAPI ::Bedrock::Result<void> ensureReadCompleted() const;
 #endif
 
     MCAPI ::Bedrock::Result<bool> getBool();
@@ -110,8 +106,6 @@ public:
 
 #if !defined(LL_PLAT_A)
     explicit ReadOnlyBinaryStream(::std::string&& buffer);
-
-    ReadOnlyBinaryStream(::std::string_view buffer, bool copyBuffer);
 #endif
 
     ::ReadOnlyBinaryStream& operator=(::ReadOnlyBinaryStream const&) = default;

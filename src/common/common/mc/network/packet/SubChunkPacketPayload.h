@@ -84,35 +84,33 @@ public:
 
     public:
         SubChunkPacketData(SubChunkPosOffset const& pos, SubChunkRequestResult requestResult) {
-            mSubChunkPosOffset                   = pos;
-            mResult                              = requestResult;
-            mSerializedSubChunk                  = {};
-            mHeightMapData->mHeightMapType       = HeightMapDataType::NoData;
-            mHeightMapData->mRenderHeightMapType = HeightMapDataType::NoData;
-            mBlobId                              = 0;
+            mSubChunkPosOffset                  = pos;
+            mResult                             = requestResult;
+            mSerializedSubChunk                 = {};
+            mHeightMapData.mHeightMapType       = HeightMapDataType::NoData;
+            mHeightMapData.mRenderHeightMapType = HeightMapDataType::NoData;
+            mBlobId                             = 0;
         }
 
         SubChunkPacketData& operator=(SubChunkPacketData const& rhs) {
-            mSubChunkPosOffset                   = rhs.mSubChunkPosOffset;
-            mSerializedSubChunk                  = rhs.mSerializedSubChunk;
-            mResult                              = rhs.mResult;
-            mHeightMapData->mHeightMapType       = rhs.mHeightMapData->mHeightMapType;
-            mHeightMapData->mRenderHeightMapType = rhs.mHeightMapData->mRenderHeightMapType;
-            mBlobId                              = rhs.mBlobId;
+            mSubChunkPosOffset                  = rhs.mSubChunkPosOffset;
+            mSerializedSubChunk                 = rhs.mSerializedSubChunk;
+            mResult                             = rhs.mResult;
+            mHeightMapData.mHeightMapType       = rhs.mHeightMapData.mHeightMapType;
+            mHeightMapData.mRenderHeightMapType = rhs.mHeightMapData.mRenderHeightMapType;
+            mBlobId                             = rhs.mBlobId;
             return *this;
         }
 
         SubChunkPacketData() {
-            mSubChunkPosOffset = {
-                0,
-                0,
-                0,
-            };
-            mResult                              = SubChunkRequestResult::Undefined;
-            mSerializedSubChunk                  = {};
-            mHeightMapData->mHeightMapType       = HeightMapDataType::NoData;
-            mHeightMapData->mRenderHeightMapType = HeightMapDataType::NoData;
-            mBlobId                              = 0;
+            mSubChunkPosOffset.mX               = 0;
+            mSubChunkPosOffset.mY               = 0;
+            mSubChunkPosOffset.mZ               = 0;
+            mResult                             = SubChunkRequestResult::Undefined;
+            mSerializedSubChunk                 = {};
+            mHeightMapData.mHeightMapType       = HeightMapDataType::NoData;
+            mHeightMapData.mRenderHeightMapType = HeightMapDataType::NoData;
+            mBlobId                             = 0;
         }
 
     public:
@@ -128,23 +126,7 @@ public:
     public:
         // special member functions without symbols
         // NOLINTBEGIN
-        SubChunkPacketData() = default;
-
         explicit SubChunkPacketData(::SubChunkPacketPayload::SubChunkPosOffset const&);
-
-#if !defined(LL_PLAT_A)
-        SubChunkPacketData(
-            ::SubChunkPacketPayload::SubChunkPosOffset const&,
-            ::SubChunkPacketPayload::SubChunkRequestResult
-        );
-#endif
-
-#if defined(LL_PLAT_A)
-        SubChunkPacketData(
-            ::SubChunkPacketPayload::SubChunkPosOffset const&,
-            ::SubChunkPacketPayload::SubChunkRequestResult const
-        );
-#endif
         // NOLINTEND
 
     public:

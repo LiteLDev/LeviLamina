@@ -20,33 +20,33 @@
 
 
 void BlockDefinitionGroup::initBlockTypeFromDefinition(::BlockType& blockType, ::BlockDefinition const& definition) {
-    for (auto const& description : definition.mBaseComponents->mDescriptions.get()) {
+    for (auto const& description : definition.mBaseComponents.mDescriptions) {
         if (description) {
-            description->initializeComponent(*blockType.mComponents);
+            description->initializeComponent(blockType.mComponents);
         }
     }
 
     // The R16 listener is only installed when the storage still accepts new components.
-    if (!definition.mEventHandlers->empty() && blockType.mComponents->mAllowModifyingComponents) {
-        blockType.mComponents->_addStatefulComponent<::BlockDeprecatedR16EventListenerComponent>(
+    if (!definition.mEventHandlers.empty() && blockType.mComponents.mAllowModifyingComponents) {
+        blockType.mComponents._addStatefulComponent<::BlockDeprecatedR16EventListenerComponent>(
             ::Bedrock::type_id<void, ::BlockDeprecatedR16EventListenerComponent>(),
-            definition.mEventHandlers.get()
+            definition.mEventHandlers
         );
     }
 
-    for (auto const& tag : definition.mBaseComponents->mTags.get()) {
+    for (auto const& tag : definition.mBaseComponents.mTags) {
         blockType.addTag(tag);
     }
 
     // The custom components object sits right after its ComponentBase header.
     auto* componentBase =
-        blockType.mComponents->_findComponentBase(::Bedrock::type_id<void, ::BlockCustomComponentsComponent>());
+        blockType.mComponents._findComponentBase(::Bedrock::type_id<void, ::BlockCustomComponentsComponent>());
     auto* customComponents =
         componentBase ? reinterpret_cast<::BlockCustomComponentsComponent*>(&componentBase[1]) : nullptr;
 
-    bool const hasOnPlayerPlacing = blockType.mComponents->hasComponent<::OnPlayerPlacingTrigger>();
+    bool const hasOnPlayerPlacing = blockType.mComponents.hasComponent<::OnPlayerPlacingTrigger>();
 
-    if (blockType.mComponents->hasComponent<::OnInteractTrigger>()) {
+    if (blockType.mComponents.hasComponent<::OnInteractTrigger>()) {
         blockType.setClientPredictionOverride(::BlockClientPredictionOverrides::BlockPlayerInteract, true);
         if (hasOnPlayerPlacing || (customComponents && customComponents->mHasPlayerPlacingEvent)) {
             blockType.setClientPredictionOverride(::BlockClientPredictionOverrides::BlockPlayerPlacing, true);
@@ -69,17 +69,17 @@ void BlockDefinitionGroup::initBlockTypeFromDefinition(::BlockType& blockType, :
 
 BlockType* BlockDefinitionGroup::registerDataDrivenBlock(::BlockDescription const& desc) {
     ::BlockType* blockType = ::BlockArchetypeDispatcher::tryRegisterBlock(
-        *desc.mVanillaBlockData->mBlockArchetype,
+        desc.mVanillaBlockData.mBlockArchetype,
         desc.mIdentifier,
-        desc.mVanillaBlockData->mBlockID,
-        ::Material::getMaterial(desc.mVanillaBlockData->mMaterial)
+        desc.mVanillaBlockData.mBlockID,
+        ::Material::getMaterial(desc.mVanillaBlockData.mMaterial)
     );
     if (blockType == nullptr) {
         // No archetype claimed it, so fall back to registering a plain block.
         blockType = &::BlockTypeRegistry::get().registerBlock<::BlockType, int const&, ::Material const&>(
             ::HashedString{desc.mIdentifier},
-            desc.mVanillaBlockData->mBlockID,
-            ::Material::getMaterial(desc.mVanillaBlockData->mMaterial)
+            desc.mVanillaBlockData.mBlockID,
+            ::Material::getMaterial(desc.mVanillaBlockData.mMaterial)
         );
     }
 
@@ -90,7 +90,7 @@ BlockType* BlockDefinitionGroup::registerDataDrivenBlock(::BlockDescription cons
 }
 
 void BlockDefinitionGroup::initializeBlocks(::Level& level) {
-    for (auto const& entry : *mBlockDefinitions) {
+    for (auto const& entry : mBlockDefinitions) {
         if (auto const& definition = entry.second) {
             initializeBlockFromDefinition(*definition, level);
         }

@@ -191,9 +191,9 @@ LL_TYPE_INSTANCE_HOOK(
         auto& modalPacket = (ModalFormResponsePacket&)*packet;
         if (ll::form::handler::handleFormPacket(
                 *player,
-                modalPacket.mFormId,
-                modalPacket.mJSONResponse,
-                modalPacket.mFormCancelReason
+                modalPacket.mPayload.mFormId,
+                modalPacket.mPayload.mJSONResponse,
+                modalPacket.mPayload.mFormCancelReason
             )) {
             return;
         }

@@ -136,23 +136,23 @@ LL_AUTO_TYPE_INSTANCE_HOOK(
         PackOrigin::User,
         false
     );
-    mPackSource->mPackSources->push_back(&resourcePackSourceMain);
+    mPackSource->mPackSources.push_back(&resourcePackSourceMain);
     auto& behaviorPackSourceMain = packSourceFactory.createDirectoryPackSource(
         ll::getSelfModIns()->getBehaviorDir(),
         PackType::Behavior,
         PackOrigin::User,
         false
     );
-    mPackSource->mPackSources->push_back(&behaviorPackSourceMain);
+    mPackSource->mPackSources.push_back(&behaviorPackSourceMain);
     for (auto& mod : ll::mod::ModManagerRegistry::getInstance().mods()) {
         auto& resourcePackSource =
             packSourceFactory
                 .createDirectoryPackSource(mod.getResourceDir(), PackType::Resources, PackOrigin::User, false);
-        mPackSource->mPackSources->push_back(&resourcePackSource);
+        mPackSource->mPackSources.push_back(&resourcePackSource);
         auto& behaviorPackSource =
             packSourceFactory
                 .createDirectoryPackSource(mod.getBehaviorDir(), PackType::Behavior, PackOrigin::User, false);
-        mPackSource->mPackSources->push_back(&behaviorPackSource);
+        mPackSource->mPackSources.push_back(&behaviorPackSource);
     }
 }
 
@@ -172,7 +172,7 @@ LL_AUTO_TYPE_INSTANCE_HOOK(
 ) {
     repo->forEachPack([&](::ResourcePack const& pack) {
         if (pack.mImpl->mPack->mManifest->mPackType == PackType::Resources) {
-            auto packPath = pack.mImpl->mPack->mManifest->mLocation->mPath->value;
+            auto packPath = pack.mImpl->mPack->mManifest->mLocation.mPath.value;
             if (packPath.find(pl::pl_mods_path) != std::string::npos) {
                 auto& identity = pack.mImpl->mPack->mManifest->mIdentity;
                 auto  newPack  = repo->getResourcePackForPackId(identity);
@@ -203,7 +203,7 @@ LL_AUTO_TYPE_INSTANCE_HOOK(
 ) {
     repo->forEachPack([&](::ResourcePack const& pack) {
         if (pack.mImpl->mPack->mManifest->mPackType == PackType::Behavior) {
-            auto packPath = pack.mImpl->mPack->mManifest->mLocation->mPath->value;
+            auto packPath = pack.mImpl->mPack->mManifest->mLocation.mPath.value;
             if (packPath.find(pl::pl_mods_path) != std::string::npos) {
                 auto& identity = pack.mImpl->mPack->mManifest->mIdentity;
                 auto  newPack  = repo->getResourcePackForPackId(identity);

@@ -152,12 +152,8 @@ public:
     ) const;
 
     LL_PLATVAL_CA(MCAPI, MCNAPI)
-    bool $hasTag(
-        ::BlockSource&       region,
-        ::BlockPos const&    pos,
-        ::Block const&       block,
-        ::std::string const& tagName
-    ) const;
+    bool
+    $hasTag(::BlockSource& region, ::BlockPos const& pos, ::Block const& block, ::std::string const& tagName) const;
 
     LL_PLATVAL_CA(MCAPI, MCNAPI)::ItemInstance const $getBaseSeed() const;
 

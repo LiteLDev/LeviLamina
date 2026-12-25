@@ -25,8 +25,10 @@ public:
     // NOLINTEND
 public:
     ServerSettingsResponsePacket(uint formId, ::std::string const& formJSON)
-    : PayloadPacket(formId, formJSON),
-      mSerializationMode(SerializationMode::SideBySideLogOnMismatch) {}
+    : mSerializationMode(SerializationMode::SideBySide_LogOnMismatch) {
+        mPayload.mFormId   = formId;
+        mPayload.mFormJSON = formJSON;
+    }
 
 public:
     // virtual functions

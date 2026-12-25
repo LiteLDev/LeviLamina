@@ -296,11 +296,8 @@ public:
 #endif
 
     LL_PLATVAL_CA(MCAPI, MCNAPI)
-    void registerAlias(
-        ::HashedString const&    alias,
-        ::HashedString const&    name,
-        ::BaseGameVersion const& fromVersion
-    ) const;
+    void
+    registerAlias(::HashedString const& alias, ::HashedString const& name, ::BaseGameVersion const& fromVersion) const;
 
     MCNAPI ::WeakPtr<::Item>
     registerComplexAlias(::HashedString const& alias, ::ItemRegistryComplexAlias const& complexAlias) const;

@@ -27,7 +27,7 @@ public:
 public:
     // member functions
     // NOLINTBEGIN
-    MCNAPI ~LookAtIntent();
+    ~LookAtIntent() = default;
     // NOLINTEND
 
 public:

@@ -13,12 +13,12 @@ Keymapping::Keymapping(std::string const& action, std::vector<int> const& defaul
   mIsSharedKey(sharedKey) {}
 
 bool Keymapping::isAssigned() const {
-    auto& keys = *mKeys;
+    auto const& keys = mKeys;
     return !keys.empty() && keys[0] != 0;
 }
 
 bool Keymapping::isAltKey() const {
-    auto& keys = *mKeys;
+    auto const& keys = mKeys;
 
     if (keys.empty() || keys[0] == 0) {
         return false;

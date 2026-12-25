@@ -43,7 +43,7 @@ public:
 public:
     // virtual functions
     // NOLINTBEGIN
-    virtual ~CommandOrigin();
+    virtual ~CommandOrigin() = default;
 
     virtual ::std::string const& getRequestId() const = 0;
 
@@ -117,10 +117,6 @@ public:
 public:
     // member functions
     // NOLINTBEGIN
-#if defined(LL_PLAT_A)
-    MCNAPI CommandOrigin();
-#endif
-
     MCNAPI ::std::unique_ptr<::CommandArea>
     getAreaAt(::BlockPos const& min, ::BlockPos const& max, int commandVersion, bool allowUnloadedChunks) const;
 
@@ -141,14 +137,6 @@ public:
 
 #if !defined(LL_PLAT_S)
     MCNAPI bool isTeacher() const;
-#endif
-    // NOLINTEND
-
-public:
-    // special member functions without symbols
-    // NOLINTBEGIN
-#if !defined(LL_PLAT_A)
-    CommandOrigin() = default;
 #endif
     // NOLINTEND
 

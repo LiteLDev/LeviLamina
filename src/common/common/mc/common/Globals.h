@@ -1646,7 +1646,7 @@ MCNAPI HRESULT XTaskQueueSuspendTermination(::XTaskQueueObject* queue);
 
 #if !defined(LL_PLAT_A)
 MCNAPI
-    HRESULT XTaskQueueTerminate(::XTaskQueueObject* queue, bool wait, void* callbackContext, void (*callback)(void*));
+HRESULT XTaskQueueTerminate(::XTaskQueueObject* queue, bool wait, void* callbackContext, void (*callback)(void*));
 #endif
 
 #if defined(LL_PLAT_S)

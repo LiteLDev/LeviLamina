@@ -56,7 +56,7 @@ bool SimulatedPlayer::simulateDestroyBlock(BlockPos const& pos, ScriptModuleMine
 
         BlockType const& block = getDimensionBlockSource().getBlock(pos).getBlockType();
 
-        if (block.mayPick() && mItemInUse->mItem->isNull()) {
+        if (block.mayPick() && mItemInUse.mItem.isNull()) {
             mDestroyingBlockPos  = pos;
             mDestroyingBlockFace = (uchar)face;
             return true;
@@ -69,7 +69,7 @@ bool SimulatedPlayer::simulateDestroyLookAt(float handLength) {
 
     auto hitResult = traceRay(handLength, false);
 
-    if (hitResult.mType != HitResultType::Tile) {
+    if (hitResult.mType != HitResultType::TILE) {
         return false;
     }
     return simulateDestroyBlock(hitResult.mBlock, (ScriptModuleMinecraft::ScriptFacing)hitResult.mFacing);
@@ -92,9 +92,9 @@ void SimulatedPlayer::simulateStopMoving() {
                 }
             }
         },
-        *mSimulatedMovement->mType
+        mSimulatedMovement->mType
     );
-    mSimulatedMovement->mType->emplace<sim::VoidMoveIntent>();
+    mSimulatedMovement->mType.emplace<sim::VoidMoveIntent>();
 }
 bool SimulatedPlayer::simulateAttack(Actor* target) {
     if (!target || !isAlive()) {
@@ -112,10 +112,10 @@ void SimulatedPlayer::simulateStartBuildInSlot(int slot) {
     mBuildIntention = sim::startBuild(*this, getDimensionBlockSource(), slot);
 }
 void SimulatedPlayer::simulateStopBuild() {
-    if (!std::holds_alternative<sim::VoidBuildIntent>(*mBuildIntention->mType)) {
+    if (!std::holds_alternative<sim::VoidBuildIntent>(mBuildIntention->mType)) {
         mGameMode->stopBuildBlock();
     }
-    mBuildIntention->mType->emplace<sim::VoidBuildIntent>();
+    mBuildIntention->mType.emplace<sim::VoidBuildIntent>();
 }
 void SimulatedPlayer::simulateStopUsingItem() {
     if (isAlive()) {
@@ -167,7 +167,7 @@ bool SimulatedPlayer::simulateRespawn() {
     if (isAlive()) {
         return false;
     }
-    mRespawnPositionCandidate = Vec3{0.5f, 1.62001f, 0.5f} + *mPlayerRespawnPoint->mPlayerPosition;
+    mRespawnPositionCandidate = Vec3{0.5f, 1.62001f, 0.5f} + mPlayerRespawnPoint.mPlayerPosition;
     mRespawnReady             = 1;
     mRespawningFromTheEnd     = 0;
     respawn();
@@ -179,17 +179,17 @@ void SimulatedPlayer::simulateStopFlying() { getAbilities().setAbility(Abilities
 void SimulatedPlayer::simulateWorldMove(::Vec3 const& worldDirection, float) {
     simulateStopMoving();
     auto dir = worldDirection.normalize();
-    mSimulatedMovement->mType->emplace<sim::MoveInDirectionIntent>(::glm::vec3{dir.x, dir.y, dir.z}, true);
+    mSimulatedMovement->mType.emplace<sim::MoveInDirectionIntent>(::glm::vec3{dir.x, dir.y, dir.z}, true);
 }
 void SimulatedPlayer::simulateLocalMove(::Vec3 const& localDirection, float) {
     simulateStopMoving();
     auto dir = localDirection.normalize();
-    mSimulatedMovement->mType->emplace<sim::MoveInDirectionIntent>(::glm::vec3{dir.x, dir.y, dir.z}, false);
+    mSimulatedMovement->mType.emplace<sim::MoveInDirectionIntent>(::glm::vec3{dir.x, dir.y, dir.z}, false);
 }
 void SimulatedPlayer::simulateMoveToLocation(::Vec3 const& position, float speed, bool faceTarget) {
     simulateStopMoving();
     mSimulatedMovement->mType
-        ->emplace<sim::MoveToPositionIntent>(::glm::vec3{position.x, position.y, position.z}, faceTarget, speed);
+        .emplace<sim::MoveToPositionIntent>(::glm::vec3{position.x, position.y, position.z}, faceTarget, speed);
 }
 
 SimulatedPlayer* SimulatedPlayer::tryGetFromEntity(::EntityContext& entity, bool includeRemoved) {

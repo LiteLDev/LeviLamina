@@ -12,12 +12,12 @@ FoliageBlock::FoliageBlock(::std::string const& nameId, int id)
     // The original constructor also calls
     // `BlockType::_subscribeForEvent<BlockEvents::BlockQueuedTickEvent, FoliageBlock>(&FoliageBlock::tick, false)`,
     // whose event plumbing (`BlockEventManager::_getOrAddExecutor` and the publisher subscribe path) is not restored.
-    mVisualShape        = ::AABB(::Vec3(0.15f, 0.0f, 0.15f), ::Vec3(0.7f, 0.6f, 0.7f));
-    mLightBlock->mValue = 0;
-    mSolid              = false;
-    mPushesOutItems     = false;
-    mIsOpaqueFullBlock  = false;
-    mRenderLayer        = ::BlockRenderLayer::RenderlayerAlphatestSingleSide;
-    mProperties         = ::BlockProperty::None;
-    mTranslucency       = 1.0f;
+    mVisualShape       = ::AABB(::Vec3(0.15f, 0.0f, 0.15f), ::Vec3(0.7f, 0.6f, 0.7f));
+    mLightBlock.mValue = 0;
+    mSolid             = false;
+    mPushesOutItems    = false;
+    mIsOpaqueFullBlock = false;
+    mRenderLayer       = ::BlockRenderLayer::RENDERLAYER_ALPHATEST_SINGLE_SIDE;
+    mProperties        = ::BlockProperty::None;
+    mTranslucency      = 1.0f;
 }

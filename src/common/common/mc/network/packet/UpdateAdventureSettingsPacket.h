@@ -26,8 +26,8 @@ public:
 
 public:
     [[nodiscard]] explicit UpdateAdventureSettingsPacket(AdventureSettings const& settings)
-    : PayloadPacket(settings),
-      mSerializationMode(SerializationMode::SideBySideLogOnMismatch) {}
+    : mPayload(settings),
+      mSerializationMode(SerializationMode::SideBySide_LogOnMismatch) {}
 
 public:
     // virtual functions

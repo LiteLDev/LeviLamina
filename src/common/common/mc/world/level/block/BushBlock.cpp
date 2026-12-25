@@ -6,5 +6,5 @@
 
 BushBlock::BushBlock(::std::string const& nameId, int id) : FoliageBlock(nameId, id) {
     mVisualShape = ::AABB(::Vec3(0.0f, 0.0f, 0.0f), ::Vec3(1.0f, 0.8f, 1.0f));
-    mRenderLayer = ::BlockRenderLayer::RenderlayerAlphatestSingleSide;
+    mRenderLayer = ::BlockRenderLayer::RENDERLAYER_ALPHATEST_SINGLE_SIDE;
 }

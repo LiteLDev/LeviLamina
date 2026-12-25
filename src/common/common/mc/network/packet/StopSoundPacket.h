@@ -27,15 +27,18 @@ public:
 public:
     StopSoundPacket& operator=(StopSoundPacket const& rhs) {
         if (this != &rhs) {
-            PayloadPacket::operator=(rhs);
+            mPayload           = rhs.mPayload;
             mSerializationMode = rhs.mSerializationMode;
         }
         return *this;
     }
-    StopSoundPacket(StopSoundPacket const& rhs) : PayloadPacket(rhs) { mSerializationMode = rhs.mSerializationMode; }
+    StopSoundPacket(StopSoundPacket const& rhs) : mPayload(rhs.mPayload), mSerializationMode(rhs.mSerializationMode) {}
     StopSoundPacket(std::string const& name, bool stopAll = false, bool stopMusicLegacy = false)
-    : PayloadPacket(name, stopAll, stopMusicLegacy),
-      mSerializationMode(SerializationMode::SideBySideLogOnMismatch) {}
+    : mSerializationMode(SerializationMode::SideBySide_LogOnMismatch) {
+        mPayload.mName            = name;
+        mPayload.mStopAll         = stopAll;
+        mPayload.mStopMusicLegacy = stopMusicLegacy;
+    }
 
 public:
     // virtual functions

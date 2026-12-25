@@ -60,19 +60,7 @@ public:
 public:
     // member functions
     // NOLINTBEGIN
-#if defined(LL_PLAT_A)
-    MCNAPI PumpkinBlock(::std::string const& nameId, int id, bool lit, bool carved);
-#endif
-
     LL_PLATVAL_CA(MCAPI, MCNAPI) void onPlace(::BlockEvents::BlockPlaceEvent& eventData) const;
-    // NOLINTEND
-
-public:
-    // special member functions without symbols
-    // NOLINTBEGIN
-#if !defined(LL_PLAT_A)
-    PumpkinBlock(::std::string const& nameId, int id, bool lit, bool carved);
-#endif
     // NOLINTEND
 
 public:

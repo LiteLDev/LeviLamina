@@ -406,11 +406,8 @@ public:
     MCNAPI void registerPauseManagerCallback(::Bedrock::PubSub::Connector<void(bool)>& connector);
 
     LL_PLATVAL_SC(MCNAPI, MCAPI)
-    void renderFirstPerson(
-        ::BaseActorRenderContext& renderContext,
-        ::Matrix const&           prevProj,
-        ::ItemContextFlags        itemFlags
-    );
+    void
+    renderFirstPerson(::BaseActorRenderContext& renderContext, ::Matrix const& prevProj, ::ItemContextFlags itemFlags);
 
     LL_PLATVAL_SC(MCNAPI, MCAPI)
     void renderItem(

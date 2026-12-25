@@ -28,7 +28,7 @@ public:
 public:
     template <typename... Args>
     AddPlayerPacket(Args&&... args)
-    : PayloadPacket(std::forward<Args>(args)...),
+    : mPayload(std::forward<Args>(args)...),
       mSerializationMode(SerializationMode::CerealOnly) {}
 
 public:

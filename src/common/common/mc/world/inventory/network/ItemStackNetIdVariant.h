@@ -32,8 +32,6 @@ public:
     // member functions
     // NOLINTBEGIN
 #if defined(LL_PLAT_A)
-    MCNAPI ItemStackNetIdVariant();
-
     MCNAPI ItemStackNetIdVariant(::ItemStackNetIdVariant const&);
 
     MCNAPI ItemStackNetIdVariant(::ItemStackNetIdVariant&&);
@@ -79,10 +77,6 @@ public:
 public:
     // special member functions without symbols
     // NOLINTBEGIN
-#if !defined(LL_PLAT_A)
-    ItemStackNetIdVariant() = default;
-#endif
-
     explicit ItemStackNetIdVariant(::ItemStackLegacyRequestId const&);
 
     explicit ItemStackNetIdVariant(::ItemStackRequestId const&);

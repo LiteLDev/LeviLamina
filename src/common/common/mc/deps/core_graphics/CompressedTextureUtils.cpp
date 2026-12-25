@@ -11,89 +11,89 @@ size_t getCompressedImageSize(mce::TextureFormat format, uint32 width, uint32 he
 
     CompressionScheme scheme;
     switch (format) {
-    case TextureFormat::Astc4x4:
-        scheme = CompressionScheme::Astc4x4;
+    case TextureFormat::ASTC_4x4:
+        scheme = CompressionScheme::ASTC_4x4;
         break;
-    case TextureFormat::Astc5x4:
-        scheme = CompressionScheme::Astc5x4;
+    case TextureFormat::ASTC_5x4:
+        scheme = CompressionScheme::ASTC_5x4;
         break;
-    case TextureFormat::Astc5x5:
-        scheme = CompressionScheme::Astc5x5;
+    case TextureFormat::ASTC_5x5:
+        scheme = CompressionScheme::ASTC_5x5;
         break;
-    case TextureFormat::Astc6x5:
-        scheme = CompressionScheme::Astc6x5;
+    case TextureFormat::ASTC_6x5:
+        scheme = CompressionScheme::ASTC_6x5;
         break;
-    case TextureFormat::Astc6x6:
-        scheme = CompressionScheme::Astc6x6;
+    case TextureFormat::ASTC_6x6:
+        scheme = CompressionScheme::ASTC_6x6;
         break;
-    case TextureFormat::Astc8x5:
-        scheme = CompressionScheme::Astc8x5;
+    case TextureFormat::ASTC_8x5:
+        scheme = CompressionScheme::ASTC_8x5;
         break;
-    case TextureFormat::Astc8x6:
-        scheme = CompressionScheme::Astc8x6;
+    case TextureFormat::ASTC_8x6:
+        scheme = CompressionScheme::ASTC_8x6;
         break;
-    case TextureFormat::Astc8x8:
-        scheme = CompressionScheme::Astc8x8;
+    case TextureFormat::ASTC_8x8:
+        scheme = CompressionScheme::ASTC_8x8;
         break;
-    case TextureFormat::Astc10x5:
-        scheme = CompressionScheme::Astc10x5;
+    case TextureFormat::ASTC_10x5:
+        scheme = CompressionScheme::ASTC_10x5;
         break;
-    case TextureFormat::Astc10x6:
-        scheme = CompressionScheme::Astc10x6;
+    case TextureFormat::ASTC_10x6:
+        scheme = CompressionScheme::ASTC_10x6;
         break;
-    case TextureFormat::Astc10x8:
-        scheme = CompressionScheme::Astc10x8;
+    case TextureFormat::ASTC_10x8:
+        scheme = CompressionScheme::ASTC_10x8;
         break;
-    case TextureFormat::Astc10x10:
-        scheme = CompressionScheme::Astc10x10;
+    case TextureFormat::ASTC_10x10:
+        scheme = CompressionScheme::ASTC_10x10;
         break;
-    case TextureFormat::Astc12x10:
-        scheme = CompressionScheme::Astc12x10;
+    case TextureFormat::ASTC_12x10:
+        scheme = CompressionScheme::ASTC_12x10;
         break;
-    case TextureFormat::Astc12x12:
-        scheme = CompressionScheme::Astc12x12;
+    case TextureFormat::ASTC_12x12:
+        scheme = CompressionScheme::ASTC_12x12;
         break;
-    case TextureFormat::Astc4x4Srgb:
-        scheme = CompressionScheme::Astc4x4Srgb;
+    case TextureFormat::ASTC_4x4_SRGB:
+        scheme = CompressionScheme::ASTC_4x4_SRGB;
         break;
-    case TextureFormat::Astc5x4Srgb:
-        scheme = CompressionScheme::Astc5x4Srgb;
+    case TextureFormat::ASTC_5x4_SRGB:
+        scheme = CompressionScheme::ASTC_5x4_SRGB;
         break;
-    case TextureFormat::Astc5x5Srgb:
-        scheme = CompressionScheme::Astc5x5Srgb;
+    case TextureFormat::ASTC_5x5_SRGB:
+        scheme = CompressionScheme::ASTC_5x5_SRGB;
         break;
-    case TextureFormat::Astc6x5Srgb:
-        scheme = CompressionScheme::Astc6x5Srgb;
+    case TextureFormat::ASTC_6x5_SRGB:
+        scheme = CompressionScheme::ASTC_6x5_SRGB;
         break;
-    case TextureFormat::Astc6x6Srgb:
-        scheme = CompressionScheme::Astc6x6Srgb;
+    case TextureFormat::ASTC_6x6_SRGB:
+        scheme = CompressionScheme::ASTC_6x6_SRGB;
         break;
-    case TextureFormat::Astc8x5Srgb:
-        scheme = CompressionScheme::Astc8x5Srgb;
+    case TextureFormat::ASTC_8x5_SRGB:
+        scheme = CompressionScheme::ASTC_8x5_SRGB;
         break;
-    case TextureFormat::Astc8x6Srgb:
-        scheme = CompressionScheme::Astc8x6Srgb;
+    case TextureFormat::ASTC_8x6_SRGB:
+        scheme = CompressionScheme::ASTC_8x6_SRGB;
         break;
-    case TextureFormat::Astc8x8Srgb:
-        scheme = CompressionScheme::Astc8x8Srgb;
+    case TextureFormat::ASTC_8x8_SRGB:
+        scheme = CompressionScheme::ASTC_8x8_SRGB;
         break;
-    case TextureFormat::Astc10x5Srgb:
-        scheme = CompressionScheme::Astc10x5Srgb;
+    case TextureFormat::ASTC_10x5_SRGB:
+        scheme = CompressionScheme::ASTC_10x5_SRGB;
         break;
-    case TextureFormat::Astc10x6Srgb:
-        scheme = CompressionScheme::Astc10x6Srgb;
+    case TextureFormat::ASTC_10x6_SRGB:
+        scheme = CompressionScheme::ASTC_10x6_SRGB;
         break;
-    case TextureFormat::Astc10x8Srgb:
-        scheme = CompressionScheme::Astc10x8Srgb;
+    case TextureFormat::ASTC_10x8_SRGB:
+        scheme = CompressionScheme::ASTC_10x8_SRGB;
         break;
-    case TextureFormat::Astc10x10Srgb:
-        scheme = CompressionScheme::Astc10x10Srgb;
+    case TextureFormat::ASTC_10x10_SRGB:
+        scheme = CompressionScheme::ASTC_10x10_SRGB;
         break;
-    case TextureFormat::Astc12x10Srgb:
-        scheme = CompressionScheme::Astc12x10Srgb;
+    case TextureFormat::ASTC_12x10_SRGB:
+        scheme = CompressionScheme::ASTC_12x10_SRGB;
         break;
-    case TextureFormat::Astc12x12Srgb:
-        scheme = CompressionScheme::Astc12x12Srgb;
+    case TextureFormat::ASTC_12x12_SRGB:
+        scheme = CompressionScheme::ASTC_12x12_SRGB;
         break;
     default:
         return 0;

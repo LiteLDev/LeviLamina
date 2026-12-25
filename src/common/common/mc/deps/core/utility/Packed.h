@@ -41,8 +41,7 @@ public:
 public:
     // prevent constructor by default
     // NOLINTBEGIN
-    Packed& operator=(Packed const&);
-    Packed();
+    Packed() = default;
     // NOLINTEND
 };
 

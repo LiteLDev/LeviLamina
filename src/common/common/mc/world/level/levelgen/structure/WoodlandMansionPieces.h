@@ -286,10 +286,8 @@ public:
         // member functions
         // NOLINTBEGIN
         LL_PLATVAL_CA(MCAPI, MCNAPI)
-        void _identifyRooms(
-            ::WoodlandMansionPieces::SimpleGrid& fromGrid,
-            ::WoodlandMansionPieces::SimpleGrid& roomGrid
-        );
+        void
+        _identifyRooms(::WoodlandMansionPieces::SimpleGrid& fromGrid, ::WoodlandMansionPieces::SimpleGrid& roomGrid);
 
         LL_PLATVAL_CA(MCAPI, MCNAPI)
         void _recursiveCorridor(::WoodlandMansionPieces::SimpleGrid& grid, int x, int y, uchar heading, int depth);

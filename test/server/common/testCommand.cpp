@@ -277,8 +277,8 @@ TEST(TestCommand, HelpSyntaxDescribesSubcommandParameter) {
     ASSERT_TRUE(syntax.isValid);
 
     std::string allSyntax;
-    for (auto const& overload : syntax.possibilities.get()) {
-        allSyntax.append(overload.text.get());
+    for (auto const& overload : syntax.possibilities) {
+        allSyntax.append(overload.text);
         allSyntax.push_back('\n');
     }
 

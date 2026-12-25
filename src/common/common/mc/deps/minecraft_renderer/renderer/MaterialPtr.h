@@ -55,7 +55,7 @@ public:
 #endif
 
 #if !defined(LL_PLAT_S)
-    MCNAPI ::mce::MaterialPtr& operator=(::mce::MaterialPtr const&);
+    ::mce::MaterialPtr& operator=(::mce::MaterialPtr const&) = default;
 #endif
     // NOLINTEND
 

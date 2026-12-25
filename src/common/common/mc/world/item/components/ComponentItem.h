@@ -643,20 +643,12 @@ public:
     LL_PLATVAL_CA(MCAPI, MCNAPI)::std::vector<::std::string> $validateFromNetwork(::CompoundTag const& tag);
 
     LL_PLATVAL_CA(MCFOLD, MCNAPI)
-    bool $_checkUseOnPermissions(
-        ::Actor&          entity,
-        ::ItemStackBase&  item,
-        uchar const&      face,
-        ::BlockPos const& pos
-    ) const;
+    bool
+    $_checkUseOnPermissions(::Actor& entity, ::ItemStackBase& item, uchar const& face, ::BlockPos const& pos) const;
 
     LL_PLATVAL_CA(MCAPI, MCNAPI)
-    bool $_calculatePlacePos(
-        ::ItemStackBase const& instance,
-        ::Actor const&         entity,
-        uchar&                 face,
-        ::BlockPos&            pos
-    ) const;
+    bool
+    $_calculatePlacePos(::ItemStackBase const& instance, ::Actor const& entity, uchar& face, ::BlockPos& pos) const;
 
     LL_PLATVAL_CA(MCAPI, MCNAPI) bool $_shouldAutoCalculatePlacePos() const;
 

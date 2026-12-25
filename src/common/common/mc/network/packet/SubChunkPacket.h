@@ -25,9 +25,7 @@ public:
     // NOLINTEND
 
 public:
-    SubChunkPacket()
-    : ::ll::PayloadPacket<::SubChunkPacketPayload>(),
-      mSerializationMode(SerializationMode::CerealOnly) {}
+    SubChunkPacket() : mSerializationMode(SerializationMode::CerealOnly) {}
 
 public:
     // virtual functions
@@ -80,8 +78,6 @@ public:
     // member functions
     // NOLINTBEGIN
 #if defined(LL_PLAT_A)
-    MCNAPI SubChunkPacket();
-
     MCNAPI explicit SubChunkPacket(::SubChunkPacketPayload payload);
 #endif
     // NOLINTEND
@@ -90,8 +86,6 @@ public:
     // special member functions without symbols
     // NOLINTBEGIN
 #if !defined(LL_PLAT_A)
-    SubChunkPacket() = default;
-
     explicit SubChunkPacket(::SubChunkPacketPayload payload);
 #endif
     // NOLINTEND

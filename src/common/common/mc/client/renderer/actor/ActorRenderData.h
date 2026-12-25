@@ -161,11 +161,8 @@ public:
 
 #if !defined(LL_PLAT_S)
     LL_PLATVAL_CA(MCAPI, MCNAPI)
-    static ::std::optional<::std::pair<float, float>> getDamageOrGlidingXYRotation(
-        ::Mob const& mob,
-        float        actorFrameAlpha,
-        bool         isFirstPersonPlayer
-    );
+    static ::std::optional<::std::pair<float, float>>
+    getDamageOrGlidingXYRotation(::Mob const& mob, float actorFrameAlpha, bool isFirstPersonPlayer);
 #endif
 
 #if defined(LL_PLAT_A)

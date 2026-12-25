@@ -24,7 +24,7 @@ public:
 #if !defined(LL_PLAT_S)
     MCNAPI MolangDataDrivenGeometry(::std::shared_ptr<::DataDrivenGeometry> geometry, ::HashedString const& name);
 
-    MCNAPI ~MolangDataDrivenGeometry();
+    ~MolangDataDrivenGeometry() = default;
 #endif
     // NOLINTEND
 

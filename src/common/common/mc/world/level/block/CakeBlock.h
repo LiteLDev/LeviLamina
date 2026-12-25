@@ -77,12 +77,8 @@ public:
     // static functions
     // NOLINTBEGIN
     LL_PLATVAL_CA(MCAPI, MCNAPI)
-    static void removeCakeSlice(
-        ::Player&         player,
-        ::BlockSource&    region,
-        ::BlockPos const& pos,
-        ::Block const*    cakeBlock
-    );
+    static void
+    removeCakeSlice(::Player& player, ::BlockSource& region, ::BlockPos const& pos, ::Block const* cakeBlock);
     // NOLINTEND
 
 public:

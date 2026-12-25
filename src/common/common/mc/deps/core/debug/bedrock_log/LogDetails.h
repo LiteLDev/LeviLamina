@@ -63,14 +63,8 @@ public:
     );
 
     LL_PLATVAL_CA(MCAPI, MCNAPI)
-    void _log(
-        ::LogAreaID   _area,
-        uint          _priority,
-        char const*   _function,
-        int           line,
-        int           _messageId,
-        ::std::string message
-    );
+    void
+    _log(::LogAreaID _area, uint _priority, char const* _function, int line, int _messageId, ::std::string message);
 
     MCNAPI void _logToFile(::std::string const& debugEvent);
 

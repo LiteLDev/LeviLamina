@@ -41,28 +41,6 @@ public:
     // NOLINTEND
 
 public:
-    // member functions
-    // NOLINTBEGIN
-#if defined(LL_PLAT_A)
-    MCNAPI explicit BlockEventBase(::BlockPos const pos);
-#endif
-    // NOLINTEND
-
-public:
-    // special member functions without symbols
-    // NOLINTBEGIN
-#if !defined(LL_PLAT_A)
-    explicit BlockEventBase(::BlockPos pos);
-#endif
-    // NOLINTEND
-
-public:
-    // prevent constructor by default
-    // NOLINTBEGIN
-    BlockEventBase();
-    // NOLINTEND
-
-public:
     // constructor thunks
     // NOLINTBEGIN
 #if defined(LL_PLAT_A)

@@ -1,6 +1,7 @@
 #pragma once
 
 #include "mc/_HeaderOutputPredefine.h"
+#include "mc/server/commands/CommandSelector.h"
 
 // auto generated inclusion list
 #include "mc/server/commands/CommandMessageParams.h"
@@ -92,7 +93,7 @@ public:
 public:
     // prevent constructor by default
     // NOLINTBEGIN
-    CommandMessage();
+    CommandMessage() : mData(), mParameters() {}
     // NOLINTEND
 
 public:

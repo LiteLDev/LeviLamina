@@ -18,7 +18,7 @@ class Actor;
 class HitResult {
 public:
     [[nodiscard]] constexpr explicit operator bool() const {
-        return mType == HitResultType::Tile || mType == HitResultType::Entity;
+        return mType == HitResultType::TILE || mType == HitResultType::ENTITY;
     }
 
     HitResult& operator=(HitResult const&) = default;
@@ -34,7 +34,7 @@ public:
     )
     : mStartPos(startPos),
       mRayDir(rayDir),
-      mType(HitResultType::Entity),
+      mType(HitResultType::ENTITY),
       mFacing(0),
       mPos(pos),
       mEntity(entity.getEntityContext().getWeakRef()),

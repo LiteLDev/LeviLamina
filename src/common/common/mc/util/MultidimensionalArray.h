@@ -4,14 +4,10 @@
 
 namespace Util {
 
-template <typename T, size_t... Ns>
-class MultidimensionalArray : public std::array<T, [] {
-    size_t v = 1;
-    ((v *= Ns), ...);
-    return v;
-}()> {
+template <typename T, uint64 N1, uint64 N2, uint64 N3>
+class MultidimensionalArray : public std::array<T, N1 * N2 * N3> {
 public:
-    consteval size_t dim() const { return sizeof...(Ns); }
+    consteval size_t dim() const { return 3; }
 };
 
 } // namespace Util

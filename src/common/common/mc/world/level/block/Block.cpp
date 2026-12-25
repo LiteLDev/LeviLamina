@@ -81,7 +81,7 @@ optional_ref<Block const> Block::tryGetFromRegistry(class CompoundTag const& nbt
     return BlockSerializationUtils::tryGetBlockFromNBT(nbt, nullptr).second;
 }
 
-bool Block::isAir() const { return getBlockType().mNameInfo->mFullName->mStrHash == BedrockBlockNames::Air().mStrHash; }
+bool Block::isAir() const { return getBlockType().mNameInfo.mFullName.mStrHash == BedrockBlockNames::Air().mStrHash; }
 
 BlockOcclusionType Block::_getBlockOcclusionType() const {
     if (hasProperty(BlockProperty::HalfSlab)) {
@@ -94,19 +94,19 @@ BlockOcclusionType Block::_getBlockOcclusionType() const {
         return BlockOcclusionType::Connects2D;
     }
     auto const& material = mBlockType->mMaterial;
-    if (material->mLiquid) {
-        return BlockOcclusionType::IsLiquid;
+    if (material.mLiquid) {
+        return BlockOcclusionType::isLiquid;
     }
     if (hasProperty(BlockProperty::Portal)) {
         return BlockOcclusionType::Portal;
     }
-    if (material->mType == ::SharedTypes::v1_26_20::MaterialType::Ice) {
+    if (material.mType == ::SharedTypes::v1_26_20::MaterialType::Ice) {
         return BlockOcclusionType::Ice;
     }
-    if (material->mType == ::SharedTypes::v1_26_20::MaterialType::Cactus) {
+    if (material.mType == ::SharedTypes::v1_26_20::MaterialType::Cactus) {
         return BlockOcclusionType::Cactus;
     }
-    return mBlockType->mNameInfo->mFullName->mStrHash == ::VanillaBlockTypeIds::SculkShrieker().mStrHash
+    return mBlockType->mNameInfo.mFullName.mStrHash == ::VanillaBlockTypeIds::SculkShrieker().mStrHash
              ? BlockOcclusionType::SculkShrieker
              : BlockOcclusionType::Default;
 }

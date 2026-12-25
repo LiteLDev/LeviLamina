@@ -1,10 +1,11 @@
 #pragma once
 
 #include "mc/_HeaderOutputPredefine.h"
+#include "mc/deps/shared_types/util/AssetType.h"
 
 namespace SharedTypes {
 
-template <int type> // SharedTypes::AssetType
+template <AssetType type>
 struct Identifier {
     std::string mValue;
 

@@ -114,22 +114,6 @@ public:
     // NOLINTEND
 
 public:
-    // member functions
-    // NOLINTBEGIN
-#if defined(LL_PLAT_A)
-    MCNAPI Tag();
-#endif
-    // NOLINTEND
-
-public:
-    // special member functions without symbols
-    // NOLINTBEGIN
-#if !defined(LL_PLAT_A)
-    Tag() = default;
-#endif
-    // NOLINTEND
-
-public:
     // static functions
     // NOLINTBEGIN
 #if defined(LL_PLAT_A)

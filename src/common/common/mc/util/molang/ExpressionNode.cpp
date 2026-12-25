@@ -9,13 +9,13 @@
 using namespace ll::memory_literals;
 
 MolangScriptArg const& ExpressionNode::evalGeneric(RenderParams& renderParams) const {
-    if (auto const& impl = std::get<0>(*mImpl)) return impl->evalGeneric(renderParams);
+    if (auto const& impl = std::get<0>(mImpl)) return impl->evalGeneric(renderParams);
 
-    if (mImpl->index() == 1) {
+    if (mImpl.index() == 1) {
         // MolangScriptArg::_setPOD
-        renderParams.mScratchValue->mType            = MolangScriptArgType::Unset;
-        renderParams.mScratchValue->mPOD.mHashType64 = 0;
-        renderParams.mScratchValue->mPOD.mFloat      = std::get<1>(*mImpl);
+        renderParams.mScratchValue.mType            = MolangScriptArgType::Unset;
+        renderParams.mScratchValue.mPOD.mHashType64 = 0;
+        renderParams.mScratchValue.mPOD.mFloat      = std::get<1>(mImpl);
 
         return renderParams.mScratchValue;
     }
@@ -46,10 +46,10 @@ ExpressionNode::queryFunctionAccessorFromString(
 
         bool experimentsEnabled = true;
 
-        if (!queryFunction.mExperiments->empty()) {
+        if (!queryFunction.mExperiments.empty()) {
             auto experiments = (Experiments*)"`anonymous namespace'::ExpressionNodeAnon::mExperiments"_sym.resolve();
 
-            for (auto const experiment : queryFunction.mExperiments.get()) {
+            for (auto const experiment : queryFunction.mExperiments) {
                 if (!experiments->isExperimentEnabled(static_cast<AllExperiments>(experiment))) {
                     experimentsEnabled = false;
                     break;
@@ -63,7 +63,7 @@ ExpressionNode::queryFunctionAccessorFromString(
 
         functionReturnType = queryFunction.mFunctionReturnType;
 
-        return &queryFunction.mAccessor.get();
+        return &queryFunction.mAccessor;
     }
 
     if (missingIsOkay_returnNullIfSo) {

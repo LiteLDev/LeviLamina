@@ -9,7 +9,7 @@
 // auto generated forward declare list
 // clang-format off
 class BlockPos;
-namespace Bedrock { template <typename T0, typename T1, T0 T2> class DenseEnumMap; }
+namespace Bedrock { template <typename T0, typename T1, std::size_t T2> requires std::is_enum_v<T0> class DenseEnumMap; }
 // clang-format on
 
 class SingleBlockFeature : public ::IFeature {
@@ -38,10 +38,8 @@ public:
         _Count   = 9,
     };
 
-    using PlacementConditions = ::Bedrock::DenseEnumMap<
-        ::SingleBlockFeature::CheckDirection,
-        ::std::vector<::BlockDescriptor>,
-        (::SingleBlockFeature::CheckDirection)9>;
+    using PlacementConditions =
+        ::Bedrock::DenseEnumMap<::SingleBlockFeature::CheckDirection, ::std::vector<::BlockDescriptor>, 9>;
 
     struct WeightedBlockDescriptor {
     public:

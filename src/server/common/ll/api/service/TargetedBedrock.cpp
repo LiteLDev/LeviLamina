@@ -142,7 +142,13 @@ LL_TYPE_INSTANCE_HOOK(LevelDestructor, HookPriority::High, Level, &Level::$destr
 // RakNet::RakPeer
 static std::atomic<RakNet::RakPeer*> rakPeer;
 
-LL_TYPE_INSTANCE_HOOK(RakNetRakPeerConstructor, HookPriority::High, RakNet::RakPeer, &RakNet::RakPeer::$constructor, void*) {
+LL_TYPE_INSTANCE_HOOK(
+    RakNetRakPeerConstructor,
+    HookPriority::High,
+    RakNet::RakPeer,
+    &RakNet::RakPeer::$constructor,
+    void*
+) {
     auto res = origin();
     rakPeer  = this;
     unhook();
@@ -159,7 +165,7 @@ LL_TYPE_INSTANCE_HOOK(
     ::PacketPriority disconnectionNotificationPriority
 ) {
     if ((void*)this == (void*)getRakPeer() && !blockDuration && !orderingChannel
-        && disconnectionNotificationPriority == PacketPriority::LowPriority) {
+        && disconnectionNotificationPriority == PacketPriority::LOW_PRIORITY) {
         rakPeer = nullptr;
     }
     origin(blockDuration, orderingChannel, disconnectionNotificationPriority);
@@ -224,7 +230,13 @@ LL_TYPE_INSTANCE_HOOK(
     commandRegistry = this;
     return res;
 }
-LL_TYPE_INSTANCE_HOOK(CommandRegistryDestructor, HookPriority::High, CommandRegistry, &CommandRegistry::$destructor, void) {
+LL_TYPE_INSTANCE_HOOK(
+    CommandRegistryDestructor,
+    HookPriority::High,
+    CommandRegistry,
+    &CommandRegistry::$destructor,
+    void
+) {
     commandRegistry = nullptr;
     origin();
 }

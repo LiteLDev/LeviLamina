@@ -48,21 +48,9 @@ public:
     // NOLINTEND
 
 public:
-    // member functions
-    // NOLINTBEGIN
-#if defined(LL_PLAT_A)
-    MCNAPI explicit BlockDestructibleByMiningDescription(float destroyTime);
-#endif
-    // NOLINTEND
-
-public:
     // special member functions without symbols
     // NOLINTBEGIN
     BlockDestructibleByMiningDescription() = default;
-
-#if !defined(LL_PLAT_A)
-    explicit BlockDestructibleByMiningDescription(float destroyTime);
-#endif
     // NOLINTEND
 
 public:

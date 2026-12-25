@@ -18,7 +18,7 @@ LL_TYPE_INSTANCE_HOOK(
     PlayerActionPacket const& packet
 ) {
     auto handle = thisFor<NetEventCallback>();
-    switch (packet.mAction) {
+    switch (packet.mPayload.mAction) {
     case PlayerActionType::StartSprinting:
         if (auto player = handle->_getServerPlayer(id, packet.mSenderSubId); player) {
             EventBus::getInstance().publish(PlayerSprintingEvent(*player));

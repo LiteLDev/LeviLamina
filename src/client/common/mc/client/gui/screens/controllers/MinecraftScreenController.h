@@ -210,10 +210,8 @@ public:
     MCNAPI void _closeModalDialog();
 
     LL_PLATVAL_SC(MCNAPI, MCAPI)
-    void _displayCustomModalPopup(
-        ::ModalScreenData const&                     modalData,
-        ::std::function<void(::ModalScreenButtonId)> callback
-    );
+    void
+    _displayCustomModalPopup(::ModalScreenData const& modalData, ::std::function<void(::ModalScreenButtonId)> callback);
 
     MCNAPI void _displayJsonDefinedControlPopup(
         ::UIPropertyBag const& popupBag,

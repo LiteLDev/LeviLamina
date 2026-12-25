@@ -46,12 +46,8 @@
         }                                                                                                              \
     } while (false)
 
-AnimatedImageData::AnimatedImageData()                                                                     = default;
-SerializedPersonaPieceHandle::SerializedPersonaPieceHandle()                                               = default;
 SemVersion::SemVersion()                                                                                   = default;
-Bedrock::StaticOptimizedString::StaticOptimizedString()                                                    = default;
 SerializedPersonaPieceHandle& SerializedPersonaPieceHandle::operator=(SerializedPersonaPieceHandle const&) = default;
-MinEngineVersion::MinEngineVersion()                                                                       = default;
 
 namespace {
 
@@ -1454,27 +1450,26 @@ TEST(ReflectionTest, SerializedSkinImplSpecializationSupportsTypedStorageFields)
     value.mCapeId              = std::string{"cape-id"};
 
     uint8 skinBytes[]{1, 2, 3, 4};
-    value.mSkinImage->setImageDescription(1, 1, mce::ImageFormat::RGBA8Unorm, mce::ImageUsage::SRGB);
-    value.mSkinImage->mImageBytes = mce::Blob{skinBytes, std::size(skinBytes)};
-    value.mCapeImage->setImageDescription(2, 1, mce::ImageFormat::RG8Unorm, mce::ImageUsage::Data);
-    value.mSkinAnimatedImages->emplace_back(
+    value.mSkinImage.setImageDescription(1, 1, mce::ImageFormat::RGBA8Unorm, mce::ImageUsage::sRGB);
+    value.mSkinImage.mImageBytes = mce::Blob{skinBytes, std::size(skinBytes)};
+    value.mCapeImage.setImageDescription(2, 1, mce::ImageFormat::RG8Unorm, mce::ImageUsage::Data);
+    value.mSkinAnimatedImages.emplace_back(
         persona::AnimatedTextureType::Face,
         persona::AnimationExpression::Blinking,
-        static_cast<mce::Image const&>(value.mSkinImage.get()),
+        static_cast<mce::Image const&>(value.mSkinImage),
         2.0f
     );
 
-    value.mGeometryData.get()["format_version"] = "1.12.0";
-    value.mGeometryData.get()["geometry"]       = Json::Value{Json::ValueType::ArrayValue};
-    value.mGeometryData.get()["geometry"].append(Json::Value{"player"});
-    value.mGeometryDataMutable.get()["mutable"] = true;
-    value.mGeometryDataMinEngineVersion         = MinEngineVersion::fromString("1.20.0-beta+build.1");
+    value.mGeometryData["format_version"] = "1.12.0";
+    value.mGeometryData["geometry"]       = Json::Value{Json::ValueType::ArrayValue};
+    value.mGeometryData["geometry"].append(Json::Value{"player"});
+    value.mGeometryDataMutable["mutable"] = true;
+    value.mGeometryDataMinEngineVersion   = MinEngineVersion::fromString("1.20.0-beta+build.1");
 
     auto const packId = mce::UUID::fromString("01234567-89ab-cdef-0123-456789abcdef");
-    value.mPersonaPieces
-        ->emplace_back("hair-piece", SharedTypes::persona::PieceType::Hair, packId, false, "product-id");
+    value.mPersonaPieces.emplace_back("hair-piece", SharedTypes::persona::PieceType::Hair, packId, false, "product-id");
     value.mArmSizeType = SharedTypes::persona::ArmSizeType::Wide;
-    value.mPieceTintColors->emplace(SharedTypes::persona::PieceType::Hair, TintMapColor{});
+    value.mPieceTintColors.emplace(SharedTypes::persona::PieceType::Hair, TintMapColor{});
     value.mSkinColor                  = mce::Color{0.1, 0.2, 0.3, 0.4};
     value.mIsTrustedSkin              = TrustedSkinFlag::True;
     value.mIsPremium                  = true;
@@ -1539,28 +1534,28 @@ TEST(ReflectionTest, SerializedSkinImplSpecializationSupportsTypedStorageFields)
     SerializedSkinImpl parsed;
     auto               result = ll::reflection::deserialize(parsed, *json, camelToSnakeWithoutM);
     ASSERT_TRUE(result.has_value()) << result.error().message();
-    EXPECT_EQ(parsed.mId.get(), "skin-id");
-    EXPECT_EQ(parsed.mFullId.get(), "full-id");
-    EXPECT_EQ(parsed.mResourcePatch.get(), "resource-patch");
-    EXPECT_EQ(parsed.mDefaultGeometryName.get(), "geometry.default");
-    EXPECT_EQ(parsed.mAnimationData.get(), "animation-data");
-    EXPECT_EQ(parsed.mCapeId.get(), "cape-id");
-    EXPECT_EQ(parsed.mSkinImage->mWidth, 1);
-    EXPECT_EQ(parsed.mSkinImage->mHeight, 1);
-    EXPECT_EQ(parsed.mSkinImage->mImageBytes.size(), 4);
-    ASSERT_EQ(parsed.mSkinAnimatedImages->size(), 1);
-    EXPECT_EQ(parsed.mSkinAnimatedImages->at(0).mType, persona::AnimatedTextureType::Face);
-    EXPECT_FLOAT_EQ(parsed.mSkinAnimatedImages->at(0).mFrames, 2.0f);
-    EXPECT_EQ(parsed.mGeometryData.get()["format_version"].asString({}), "1.12.0");
-    EXPECT_TRUE(parsed.mGeometryDataMutable.get()["mutable"].asBool(false));
-    EXPECT_EQ(parsed.mGeometryDataMinEngineVersion->mSemVersion->mMajor, 1);
-    EXPECT_EQ(parsed.mGeometryDataMinEngineVersion->mSemVersion->mMinor, 20);
-    ASSERT_EQ(parsed.mPersonaPieces->size(), 1);
-    EXPECT_EQ(parsed.mPersonaPieces->at(0).mPieceId.get(), "hair-piece");
-    EXPECT_EQ(parsed.mPersonaPieces->at(0).mPackId.get(), packId);
+    EXPECT_EQ(parsed.mId, "skin-id");
+    EXPECT_EQ(parsed.mFullId, "full-id");
+    EXPECT_EQ(parsed.mResourcePatch, "resource-patch");
+    EXPECT_EQ(parsed.mDefaultGeometryName, "geometry.default");
+    EXPECT_EQ(parsed.mAnimationData, "animation-data");
+    EXPECT_EQ(parsed.mCapeId, "cape-id");
+    EXPECT_EQ(parsed.mSkinImage.mWidth, 1);
+    EXPECT_EQ(parsed.mSkinImage.mHeight, 1);
+    EXPECT_EQ(parsed.mSkinImage.mImageBytes.size(), 4);
+    ASSERT_EQ(parsed.mSkinAnimatedImages.size(), 1);
+    EXPECT_EQ(parsed.mSkinAnimatedImages.at(0).mType, persona::AnimatedTextureType::Face);
+    EXPECT_FLOAT_EQ(parsed.mSkinAnimatedImages.at(0).mFrames, 2.0f);
+    EXPECT_EQ(parsed.mGeometryData["format_version"].asString({}), "1.12.0");
+    EXPECT_TRUE(parsed.mGeometryDataMutable["mutable"].asBool(false));
+    EXPECT_EQ(parsed.mGeometryDataMinEngineVersion.mSemVersion.mMajor, 1);
+    EXPECT_EQ(parsed.mGeometryDataMinEngineVersion.mSemVersion.mMinor, 20);
+    ASSERT_EQ(parsed.mPersonaPieces.size(), 1);
+    EXPECT_EQ(parsed.mPersonaPieces.at(0).mPieceId, "hair-piece");
+    EXPECT_EQ(parsed.mPersonaPieces.at(0).mPackId, packId);
     EXPECT_EQ(parsed.mArmSizeType, SharedTypes::persona::ArmSizeType::Wide);
-    EXPECT_TRUE(parsed.mPieceTintColors->contains(SharedTypes::persona::PieceType::Hair));
-    EXPECT_FLOAT_EQ(parsed.mSkinColor->r, 0.1f);
+    EXPECT_TRUE(parsed.mPieceTintColors.contains(SharedTypes::persona::PieceType::Hair));
+    EXPECT_FLOAT_EQ(parsed.mSkinColor.r, 0.1f);
     EXPECT_EQ(parsed.mIsTrustedSkin, TrustedSkinFlag::True);
     EXPECT_TRUE(parsed.mIsPremium);
     EXPECT_TRUE(parsed.mIsPersona);

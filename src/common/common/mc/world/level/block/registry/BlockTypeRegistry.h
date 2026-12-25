@@ -2,8 +2,8 @@
 
 #include "ll/api/utils/StringUtils.h"
 #include "mc/_HeaderOutputPredefine.h"
-#include "mc/world/level/block/BlockType.h"
 #include "mc/deps/core/utility/Owner.h"
+#include "mc/world/level/block/BlockType.h"
 
 // auto generated inclusion list
 #include "mc/deps/core/sem_ver/SemVersion.h"
@@ -283,7 +283,10 @@ public:
     MCNAPI ::HashedString const* getComplexAliasPreSplitBlockName(::HashedString const& postSplitName) const;
 #endif
 
-    LL_PLATVAL_CA(MCAPI, MCNAPI)::Block const& getDefaultBlockState(::HashedString const& name, bool logNotFound = false) const;
+    LL_PLATVAL_CA(MCAPI, MCNAPI)::Block const& getDefaultBlockState(
+        ::HashedString const& name,
+        bool                  logNotFound = false
+    ) const;
 
 #if defined(LL_PLAT_A)
     MCNAPI ::BlockTypeRegistry::DirectAccessBlocks const& getDirectAccessBlocks() const;

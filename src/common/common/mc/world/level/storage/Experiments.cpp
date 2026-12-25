@@ -13,5 +13,5 @@ bool Experiments::isExperimentEnabled(AllExperiments experiment) const {
     auto const index = exp_mapping[experiment];
     if (index == -1) return false;
     if (index == -2) return true;
-    return mExperimentData.get()[index];
+    return mExperimentData[index];
 }

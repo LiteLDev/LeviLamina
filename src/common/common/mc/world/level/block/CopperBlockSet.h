@@ -8,7 +8,7 @@
 // auto generated forward declare list
 // clang-format off
 class HashedString;
-namespace Bedrock { template <typename T0, typename T1, T0 T2> class DenseEnumMap; }
+namespace Bedrock { template <typename T0, typename T1, std::size_t T2> requires std::is_enum_v<T0> class DenseEnumMap; }
 // clang-format on
 
 struct CopperBlockSet {
@@ -19,7 +19,7 @@ public:
     // clang-format on
 
     // CopperBlockSet inner types define
-    using CopperTypeBlocks = ::Bedrock::DenseEnumMap<::CopperType, ::CopperBlockSet::HashedStringRef, (::CopperType)4>;
+    using CopperTypeBlocks = ::Bedrock::DenseEnumMap<::CopperType, ::CopperBlockSet::HashedStringRef, 4>;
 
     class HashedStringRef : public ::ll::IndirectReturn<HashedStringRef> {
     public:

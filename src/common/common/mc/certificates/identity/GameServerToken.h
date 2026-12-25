@@ -81,11 +81,8 @@ public:
     );
 
     LL_PLATVAL_CA(MCAPI, MCNAPI)
-    static ::GameServerTokenValidationResult _validateSelfSigned(
-        ::WebToken const& token,
-        int64             currentTime,
-        bool              checkExpiration
-    );
+    static ::GameServerTokenValidationResult
+    _validateSelfSigned(::WebToken const& token, int64 currentTime, bool checkExpiration);
 
 #if defined(LL_PLAT_A)
     MCNAPI static ::GameServerToken create(::RawGameServerToken const& rawToken);

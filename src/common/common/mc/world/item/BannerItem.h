@@ -94,10 +94,8 @@ public:
     // static functions
     // NOLINTBEGIN
     LL_PLATVAL_CA(MCAPI, MCNAPI)
-    static ::std::
-        vector<::std::pair<::gsl::not_null<::BannerPattern const*>, ::ItemColor>> getPatternAndColorPairsFromItemStack(
-            ::ItemStackBase const& item
-        );
+    static ::std::vector<::std::pair<::gsl::not_null<::BannerPattern const*>, ::ItemColor>>
+    getPatternAndColorPairsFromItemStack(::ItemStackBase const& item);
     // NOLINTEND
 
 public:

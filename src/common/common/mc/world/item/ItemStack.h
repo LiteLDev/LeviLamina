@@ -220,11 +220,8 @@ public:
     // NOLINTBEGIN
 #if !defined(LL_PLAT_S)
     LL_PLATVAL_CA(MCAPI, MCNAPI)
-    static ::ItemStack fromDescriptor(
-        ::NetworkItemStackDescriptor const& descriptor,
-        ::BlockPalette&                     blockPalette,
-        bool                                isClientSide
-    );
+    static ::ItemStack
+    fromDescriptor(::NetworkItemStackDescriptor const& descriptor, ::BlockPalette& blockPalette, bool isClientSide);
 #endif
 
     LL_PLATVAL_CA(MCAPI, MCNAPI) static ::ItemStack fromTag(::CompoundTag const& tag);

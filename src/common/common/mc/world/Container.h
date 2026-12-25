@@ -2,9 +2,9 @@
 
 #include "mc/_HeaderOutputPredefine.h"
 #include "mc/safety/RedactableString.h"
+#include "mc/util/BidirectionalUnorderedMap.h"
 #include "mc/world/ContainerIterator.h"
 #include "mc/world/ContainerOwner.h"
-#include "mc/util/BidirectionalUnorderedMap.h"
 
 // auto generated inclusion list
 #include "mc/deps/core/utility/pub_sub/Publisher.h"

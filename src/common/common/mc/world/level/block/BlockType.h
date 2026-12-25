@@ -94,11 +94,11 @@ public:
     template <typename T>
         requires(std::is_integral_v<T> || std::is_enum_v<T>)
     std::optional<T> getState(uint64 id, ushort data) const {
-        auto it = mStates->find(id);
+        auto it = mStates.find(id);
 
-        if (it == mStates->end()) {
-            for (auto const& collection : *mAlteredStateCollections) {
-                if (collection && collection->mBlockState->get().mID == id) {
+        if (it == mStates.end()) {
+            for (auto const& collection : mAlteredStateCollections) {
+                if (collection && collection->mBlockState.get().mID == id) {
                     auto result = collection->getState(*this, data);
                     if (result) {
                         return std::optional<T>{static_cast<T>(*result)};
@@ -120,24 +120,24 @@ public:
     template <typename T>
         requires(std::is_integral_v<T> || std::is_enum_v<T>)
     optional_ref<Block const> trySetState(uint64 id, T val, ushort data) {
-        auto it = mStates->find(id);
+        auto it = mStates.find(id);
 
-        if (it != mStates->end()) {
+        if (it != mStates.end()) {
             auto& stateInstance = it->second;
 
             if (static_cast<uchar>(val) < stateInstance.mVariationCount) {
                 ushort maskedData = (data & ~stateInstance.mMask)
                                   | (static_cast<ushort>(val) << (stateInstance.mEndBit - stateInstance.mNumBits + 1));
 
-                if (maskedData < mBlockPermutations->size()) {
-                    return *mBlockPermutations->at(maskedData);
+                if (maskedData < mBlockPermutations.size()) {
+                    return *mBlockPermutations.at(maskedData);
                 }
                 return nullptr;
             }
         }
 
-        for (auto& collection : *mAlteredStateCollections) {
-            if (collection && collection->mBlockState->get().mID == id) {
+        for (auto& collection : mAlteredStateCollections) {
+            if (collection && collection->mBlockState.get().mID == id) {
                 auto result = collection->setState(*this, data, val);
                 if (result) {
                     return result;
@@ -158,13 +158,13 @@ public:
 
     /// @brief Initializes `blockComponentDescription` against this block's component storage.
     ::BlockType& addComponent(::BlockComponentDescription const& blockComponentDescription) {
-        blockComponentDescription.initializeComponentFromCode(*mComponents);
+        blockComponentDescription.initializeComponentFromCode(mComponents);
         return *this;
     }
 
     /// @brief Visits every permutation of this block, stopping as soon as `callback` returns false.
     void forEachBlockPermutation(::brstd::function_ref<bool(::Block const&)> callback) const {
-        for (auto const& permutation : mBlockPermutations.get()) {
+        for (auto const& permutation : mBlockPermutations) {
             if (permutation && !callback(*permutation)) {
                 break;
             }
@@ -174,8 +174,8 @@ public:
     /// @brief Sets or clears one bit of the client prediction override set.
     ///        Ignored unless the component storage currently allows modification.
     void setClientPredictionOverride(::BlockClientPredictionOverrides type, bool value) {
-        if (mComponents->mAllowModifyingComponents) {
-            mClientPredictionOverrides.get().mContainer.set(static_cast<size_t>(type), value);
+        if (mComponents.mAllowModifyingComponents) {
+            mClientPredictionOverrides.mContainer.set(static_cast<size_t>(type), value);
         }
     }
 
@@ -1247,12 +1247,8 @@ public:
 #endif
 
     LL_PLATVAL_CA(MCAPI, MCNAPI)
-    static ::ItemActor* popResource(
-        ::BlockSource&     region,
-        ::BlockPos const&  pos,
-        ::ItemStack const& item,
-        ::Actor const*     actorContext
-    );
+    static ::ItemActor*
+    popResource(::BlockSource& region, ::BlockPos const& pos, ::ItemStack const& item, ::Actor const* actorContext);
     // NOLINTEND
 
 public:
@@ -1348,12 +1344,8 @@ public:
     LL_PLATVAL_CA(MCAPI, MCNAPI)::AABB const& $getUIShape(::Block const& block, ::AABB& bufferAABB) const;
 
     LL_PLATVAL_CA(MCAPI, MCNAPI)
-    bool $getLiquidClipVolume(
-        ::Block const&    block,
-        ::BlockSource&    region,
-        ::BlockPos const& pos,
-        ::AABB&           includeBox
-    ) const;
+    bool
+    $getLiquidClipVolume(::Block const& block, ::BlockSource& region, ::BlockPos const& pos, ::AABB& includeBox) const;
 
     LL_PLATVAL_CA(MCAPI, MCNAPI)
     bool $isObstructingChests(::BlockSource& region, ::BlockPos const& pos, ::Block const& thisBlock) const;
@@ -1433,12 +1425,8 @@ public:
     bool $shouldConnectToRedstone(::BlockSource& region, ::BlockPos const& pos, ::Direction::Type direction) const;
 
     LL_PLATVAL_CA(MCFOLD, MCNAPI)
-    void $handlePrecipitation(
-        ::BlockSource&    region,
-        ::BlockPos const& pos,
-        float             downfallAmount,
-        float             temperature
-    ) const;
+    void
+    $handlePrecipitation(::BlockSource& region, ::BlockPos const& pos, float downfallAmount, float temperature) const;
 
     LL_PLATVAL_CA(MCAPI, MCNAPI) bool $canBeUsedInCommands(::BaseGameVersion const& baseGameVersion) const;
 

@@ -1,6 +1,7 @@
 #pragma once
 
 #include "mc/_HeaderOutputPredefine.h"
+#include "mc/platform/Result.h"
 
 // auto generated inclusion list
 #include "mc/util/BytesDataInput.h"
@@ -47,22 +48,6 @@ public:
     virtual uint64 numBytesLeft() const /*override*/;
 
     virtual ~VarIntDataInput() /*override*/ = default;
-    // NOLINTEND
-
-public:
-    // member functions
-    // NOLINTBEGIN
-#if defined(LL_PLAT_A)
-    MCNAPI explicit VarIntDataInput(::ReadOnlyBinaryStream& stream);
-#endif
-    // NOLINTEND
-
-public:
-    // special member functions without symbols
-    // NOLINTBEGIN
-#if !defined(LL_PLAT_A)
-    explicit VarIntDataInput(::ReadOnlyBinaryStream& stream);
-#endif
     // NOLINTEND
 
 public:

@@ -97,11 +97,8 @@ public:
     // static functions
     // NOLINTBEGIN
     LL_PLATVAL_CA(MCAPI, MCNAPI)
-    static bool isExposedTo(
-        ::IBlockWorldGenAPI const& target,
-        ::BlockPos const&          candidatePos,
-        ::BlockDescriptor const&   exposedTo
-    );
+    static bool
+    isExposedTo(::IBlockWorldGenAPI const& target, ::BlockPos const& candidatePos, ::BlockDescriptor const& exposedTo);
     // NOLINTEND
 
 public:

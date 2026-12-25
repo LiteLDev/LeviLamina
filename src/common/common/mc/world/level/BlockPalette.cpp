@@ -3,7 +3,7 @@
 #include "mc/world/level/block/registry/BlockTypeRegistry.h"
 
 void BlockPalette::initFromBlockDefinitions() {
-    for (auto& [name, blockType] : *BlockTypeRegistry::get().mBlockLookupMap) {
+    for (auto& [name, blockType] : BlockTypeRegistry::get().mBlockLookupMap) {
         blockType->forEachBlockPermutation([this](::Block const& block) {
             appendBlock(block);
             return true;

@@ -121,11 +121,8 @@ public:
     MCNAPI void $onRemoved(::BlockSource& region);
 
     LL_PLATVAL_CA(MCAPI, MCNAPI)
-    void $handleGameEvent(
-        ::GameEvent const&        gameEvent,
-        ::GameEventContext const& gameEventContext,
-        ::BlockSource&            region
-    );
+    void
+    $handleGameEvent(::GameEvent const& gameEvent, ::GameEventContext const& gameEventContext, ::BlockSource& region);
 
     MCNAPI ::GameEvents::PositionSource const& $getPositionSource() const;
 

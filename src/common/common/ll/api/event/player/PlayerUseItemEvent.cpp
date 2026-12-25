@@ -25,7 +25,7 @@ LL_TYPE_INSTANCE_HOOK(
     ItemStack&     item,
     HandSlot const handSlot
 ) {
-    auto ev = PlayerUseItemEvent(mUnk18866d.as<Player&>(), item);
+    auto ev = PlayerUseItemEvent(mUnkd0194a.as<Player&>(), item);
     EventBus::getInstance().publish(ev);
     if (ev.isCancelled()) {
         return false;

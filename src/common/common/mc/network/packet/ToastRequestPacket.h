@@ -28,11 +28,11 @@ public:
 
 public:
 #if !defined(LL_PLAT_A)
-    ToastRequestPacket() : mSerializationMode(SerializationMode::SideBySideLogOnMismatch) {}
+    ToastRequestPacket() : mSerializationMode(SerializationMode::SideBySide_LogOnMismatch) {}
 #endif
     ToastRequestPacket(std::string const& title, std::string const& content)
     : mPayload{title, content},
-      mSerializationMode(SerializationMode::SideBySideLogOnMismatch) {}
+      mSerializationMode(SerializationMode::SideBySide_LogOnMismatch) {}
 
 public:
     // virtual functions

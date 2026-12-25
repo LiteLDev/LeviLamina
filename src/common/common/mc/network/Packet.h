@@ -33,7 +33,7 @@ struct NetworkIdentifierWithSubId;
 class Packet {
 public:
     [[nodiscard]] constexpr explicit Packet(
-        PacketPriority           priority    = PacketPriority::MediumPriority,
+        PacketPriority           priority    = PacketPriority::MEDIUM_PRIORITY,
         NetworkPeer::Reliability reliability = NetworkPeer::Reliability::ReliableOrdered,
         SubClientId              clientSubId = SubClientId::PrimaryClient,
         bool                     compress    = true
@@ -106,7 +106,7 @@ public:
 public:
     // virtual functions
     // NOLINTBEGIN
-    virtual ~Packet();
+    virtual ~Packet() = default;
 
     virtual ::MinecraftPacketIds getId() const = 0;
 
@@ -159,14 +159,6 @@ public:
 public:
     // special member functions without symbols
     // NOLINTBEGIN
-#if !defined(LL_PLAT_A)
-    Packet() = default;
-#endif
-
-#if defined(LL_PLAT_A)
-    Packet();
-#endif
-
     explicit Packet(::Compressibility);
     // NOLINTEND
 

@@ -26,7 +26,7 @@ public:
 
 public:
     TransferPacket(std::string const& dest, ushort port, bool reloadWorld = false)
-    : mSerializationMode(SerializationMode::SideBySideLogOnMismatch) {
+    : mSerializationMode(SerializationMode::SideBySide_LogOnMismatch) {
         mPayload.mDestination     = dest;
         mPayload.mDestinationPort = port;
         mPayload.mReloadWorld     = reloadWorld;

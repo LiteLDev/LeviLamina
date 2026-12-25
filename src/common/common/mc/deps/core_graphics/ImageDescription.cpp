@@ -8,7 +8,7 @@ namespace cg {
 ImageDescription::ImageDescription()
 : mWidth(0),
   mHeight(0),
-  mTextureFormat(mce::TextureFormat::UnknownTextureFormat),
+  mTextureFormat(mce::TextureFormat::UNKNOWN_TEXTURE_FORMAT),
   mColorSpace(ColorSpace::Unknown),
   mImageType(ImageType::Texture2D),
   mArraySizeOrDepth(1) {}
@@ -38,7 +38,7 @@ ImageDescription::ImageDescription(mce::Image const& image) {
 }
 
 void ImageDescription::setArraySize(uint32 size) {
-    if (mImageType != ImageType::Texture3D && mImageType != ImageType::CubemapDeprecated) {
+    if (mImageType != ImageType::Texture3D && mImageType != ImageType::Cubemap_Deprecated) {
         mArraySizeOrDepth = size;
     } else {
         assert(false && "Cannot set array size for cubemap or 3D textures");
@@ -55,45 +55,45 @@ uint32 ImageDescription::getStrideFromFormat(mce::TextureFormat textureFormat) {
     using TF = mce::TextureFormat;
 
     switch (textureFormat) {
-    case TF::R32g32b32a32Float:
+    case TF::R32G32B32A32_FLOAT:
         return 16;
 
-    case TF::R16g16b16a16Float:
-    case TF::R16g16b16a16Unorm:
-    case TF::R32g32Float:
+    case TF::R16G16B16A16_FLOAT:
+    case TF::R16G16B16A16_UNORM:
+    case TF::R32G32_FLOAT:
         return 8;
 
-    case TF::R10g10b10a2Unorm:
-    case TF::R11g11b10Float:
-    case TF::R8g8b8a8Unorm:
-    case TF::R8g8b8a8UnormSrgb:
-    case TF::R16g16Float:
-    case TF::R16g16Unorm:
-    case TF::R16g16Uint:
-    case TF::R16g16Snorm:
-    case TF::D32Float:
-    case TF::R32Float:
-    case TF::R32Uint:
-    case TF::R24g8Typeless:
-    case TF::D24UnormS8Uint:
-    case TF::R24UnormX8Typeless:
-    case TF::Bc3Unorm:
-    case TF::B8g8r8a8Unorm:
-    case TF::B8g8r8a8UnormSrgb:
-    case TF::Bc7Unorm:
+    case TF::R10G10B10A2_UNORM:
+    case TF::R11G11B10_FLOAT:
+    case TF::R8G8B8A8_UNORM:
+    case TF::R8G8B8A8_UNORM_SRGB:
+    case TF::R16G16_FLOAT:
+    case TF::R16G16_UNORM:
+    case TF::R16G16_UINT:
+    case TF::R16G16_SNORM:
+    case TF::D32_FLOAT:
+    case TF::R32_FLOAT:
+    case TF::R32_UINT:
+    case TF::R24G8_TYPELESS:
+    case TF::D24_UNORM_S8_UINT:
+    case TF::R24_UNORM_X8_TYPELESS:
+    case TF::BC3_UNORM:
+    case TF::B8G8R8A8_UNORM:
+    case TF::B8G8R8A8_UNORM_SRGB:
+    case TF::BC7_UNORM:
         return 4;
 
-    case TF::R8g8Unorm:
-    case TF::R8g8Snorm:
-    case TF::R16Float:
+    case TF::R8G8_UNORM:
+    case TF::R8G8_SNORM:
+    case TF::R16_FLOAT:
         return 2;
 
-    case TF::R8Unorm:
-    case TF::R8Uint:
-    case TF::A8Unorm:
+    case TF::R8_UNORM:
+    case TF::R8_UINT:
+    case TF::A8_UNORM:
         return 1;
 
-    case TF::R8g8b8Unorm:
+    case TF::R8G8B8_UNORM:
         return 3;
 
     default:
@@ -126,7 +126,7 @@ uint32 ImageDescription::getArraySize() const {
     if (mImageType == ImageType::Texture3D) {
         assert(false && "Array for 3D texture is not supported!");
     }
-    return (mImageType == ImageType::CubemapDeprecated) ? 6 : mArraySizeOrDepth;
+    return (mImageType == ImageType::Cubemap_Deprecated) ? 6 : mArraySizeOrDepth;
 }
 
 bool ImageDescription::operator!=(ImageDescription const& rhs) const {

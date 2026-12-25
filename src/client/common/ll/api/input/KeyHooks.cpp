@@ -52,7 +52,7 @@ LL_TYPE_INSTANCE_HOOK(
     IOptionRegistry& options
 ) {
     origin(options);
-    for (auto& mapping : *mActiveInputMappings) {
+    for (auto& mapping : mActiveInputMappings) {
         ll::input::KeyRegistry::getInstance().registerKeyboardInputs(
             *this,
             mapping.first,

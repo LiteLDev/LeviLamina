@@ -114,7 +114,7 @@ Expected<std::unique_ptr<::Command>> CommandRegistrar::compileCommand(
             return forwardError(error);
         }
     }
-    auto& compiledCommandMap = *commands.mCompiledCommandMap;
+    auto& compiledCommandMap = commands.mCompiledCommandMap;
     auto  compiledIt         = compiledCommandMap.find(hashedCommand);
     if (compiledIt == compiledCommandMap.end()) {
         return makeI18nStringError<"compiled command was not stored in mCompiledCommandMap">();

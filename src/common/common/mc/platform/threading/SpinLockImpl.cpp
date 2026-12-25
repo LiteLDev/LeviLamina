@@ -6,7 +6,7 @@
 void SpinLockImpl::lock() {
     uint64 const threadId = std::hash<std::thread::id>{}(std::this_thread::get_id());
     uint64       expected = mNoThreadId;
-    if (mOwnerThread->compare_exchange_strong(expected, threadId)) {
+    if (mOwnerThread.compare_exchange_strong(expected, threadId)) {
         mOwnerRefCount = 1;
         return;
     }
@@ -19,7 +19,7 @@ void SpinLockImpl::lock() {
             std::this_thread::yield();
         }
         expected = mNoThreadId;
-        if (mOwnerThread->compare_exchange_strong(expected, threadId)) {
+        if (mOwnerThread.compare_exchange_strong(expected, threadId)) {
             mOwnerRefCount = 1;
             return;
         }

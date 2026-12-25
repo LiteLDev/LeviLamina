@@ -45,7 +45,7 @@ optional_ref<ConnectionRequest const> Player::getConnectionRequest() const {
     if (!handler) {
         return std::nullopt;
     }
-    auto& clients = *handler->mClients;
+    auto& clients = handler->mClients;
     auto  pos     = clients.find(getNetworkIdentifier());
     if (pos != clients.end()) {
         return pos->second->mPrimaryRequest.get();
@@ -65,8 +65,8 @@ std::string Player::getIPAndPort() const { return getNetworkIdentifier().getIPAn
 
 std::string Player::getLocaleCode() const {
     return getConnectionRequest().and_then([](auto& request) {
-        if (request.mRawToken->has_value()) {
-            return std::as_const(request.mRawToken.get()->mDataInfo)["LanguageCode"].asString({});
+        if (request.mRawToken.has_value()) {
+            return std::as_const(request.mRawToken->mDataInfo)["LanguageCode"].asString({});
         }
         return std::string();
     });
@@ -79,7 +79,7 @@ std::optional<NetworkPeer::NetworkStatus> Player::getNetworkStatus() const {
 }
 
 std::string Player::getRealName() const {
-    return isSimulated() ? *mName : *getUserEntityIdentifier().mTrustedPlayerInfo->XboxLiveName;
+    return isSimulated() ? mName : getUserEntityIdentifier().mTrustedPlayerInfo.XboxLiveName;
 }
 
 void Player::disconnect(std::string_view reason) const {
@@ -99,7 +99,7 @@ void Player::sendMessage(std::string_view msg) const { TextPacket::createRawMess
 
 LLAPI void Player::setAbility(::AbilitiesIndex index, bool value) {
     auto& abilities = getAbilities();
-    auto  flying    = abilities.getAbility(AbilitiesIndex::Flying).mValue->mBoolVal;
+    auto  flying    = abilities.getAbility(AbilitiesIndex::Flying).mValue.mBoolVal;
     if (index == AbilitiesIndex::Flying && value && isOnGround()) {
         abilities.setAbility(AbilitiesIndex::MayFly, value);
     }
@@ -107,21 +107,21 @@ LLAPI void Player::setAbility(::AbilitiesIndex index, bool value) {
         abilities.setAbility(AbilitiesIndex::Flying, false);
     }
     abilities.setAbility(index, value);
-    auto mayfly = abilities.getAbility(AbilitiesIndex::MayFly).mValue->mBoolVal;
-    auto noclip = abilities.getAbility(AbilitiesIndex::NoClip).mValue->mBoolVal;
-    SynchedActorDataAccess::setActorFlag(getEntityContext(), ActorFlags::Canfly, mayfly || noclip);
+    auto mayfly = abilities.getAbility(AbilitiesIndex::MayFly).mValue.mBoolVal;
+    auto noclip = abilities.getAbility(AbilitiesIndex::NoClip).mValue.mBoolVal;
+    SynchedActorDataAccess::setActorFlag(getEntityContext(), ActorFlags::CANFLY, mayfly || noclip);
     if (index == AbilitiesIndex::NoClip) {
         abilities.setAbility(AbilitiesIndex::Flying, value);
     }
-    flying = abilities.getAbility(AbilitiesIndex::Flying).mValue->mBoolVal;
-    abilities.getAbility(AbilitiesLayer::Base, AbilitiesIndex::Flying).mValue->mBoolVal = flying;
+    flying = abilities.getAbility(AbilitiesIndex::Flying).mValue.mBoolVal;
+    abilities.getAbility(AbilitiesLayer::Base, AbilitiesIndex::Flying).mValue.mBoolVal = flying;
     UpdateAbilitiesPacket{getOrCreateUniqueID(), abilities}.sendTo(*this);
     abilities.setAbility(AbilitiesIndex::Flying, flying);
     UpdateAdventureSettingsPacket{getLevel().getAdventureSettings()}.sendTo(*this);
 }
 
 bool Player::isOperator() const {
-    return getAbilities().mPermissions->mCommandPermissions >= CommandPermissionLevel::GameDirectors;
+    return getAbilities().mPermissions.mCommandPermissions >= CommandPermissionLevel::GameDirectors;
 }
 
 bool Player::addAndRefresh(class ItemStack& item) {
@@ -144,14 +144,14 @@ Player* Player::tryGetFromEntity(EntityContext& entity, bool includeRemoved) {
 }
 
 ItemStack const& Player::getSelectedItem() const {
-    if (mInventory->mSelectedContainerId != ContainerID::Inventory) {
+    if (mInventory->mSelectedContainerId != ContainerID::CONTAINER_ID_INVENTORY) {
         return ItemStack::EMPTY_ITEM();
     }
     return mInventory->mInventory->getItem(getSelectedItemSlot());
 }
 
 void Player::setSelectedItem(::ItemStack const& item) const {
-    if (mInventory->mSelectedContainerId == ContainerID::Inventory) {
+    if (mInventory->mSelectedContainerId == ContainerID::CONTAINER_ID_INVENTORY) {
         mInventory->mInventory->setItem(getSelectedItemSlot(), item);
     }
 }
@@ -215,7 +215,7 @@ int Player::getXpEarnedAtCurrentLevel() {
 bool Player::setXpEarnedAtCurrentLevel(int xp) {
     if (auto component = getEntityContext().tryGetComponent<AttributesComponent>()) {
         int prevLevelReq = getPreviousLevelRequirement();
-        return component->mAttributes->setCurrentValue(
+        return component->mAttributes.setCurrentValue(
             Player::EXPERIENCE(),
             static_cast<float>(xp) / static_cast<float>(prevLevelReq)
         );

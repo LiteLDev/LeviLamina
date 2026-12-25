@@ -32,8 +32,6 @@ public:
 public:
     // special member functions without symbols
     // NOLINTBEGIN
-    MolangVariable(::MolangVariable const&) = default;
-
     MolangVariable(::MolangVariable&&) = default;
 
     ::MolangVariable& operator=(::MolangVariable const&) = default;
@@ -60,11 +58,8 @@ public:
     // static functions
     // NOLINTBEGIN
     LL_PLATVAL_CA(MCAPI, MCNAPI)
-    static ::MolangVariableIndex _findOrAddVariableIndex(
-        uint64      nameHash,
-        char const* name,
-        bool        allowSpecialCharacters
-    );
+    static ::MolangVariableIndex
+    _findOrAddVariableIndex(uint64 nameHash, char const* name, bool allowSpecialCharacters);
 
     MCNAPI static void _resetToLowWaterMark();
 

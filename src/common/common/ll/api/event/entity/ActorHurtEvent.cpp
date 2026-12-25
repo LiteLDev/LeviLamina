@@ -7,6 +7,8 @@
 #include "mc/scripting/event_handlers/ScriptActorGameplayHandler.h"
 #include "mc/world/events/ActorBeforeHurtEvent.h"
 
+#include "mc/gameplayhandlers/GameplayHandlerResult.h"
+
 namespace ll::event::inline entity {
 
 void ActorHurtEvent::serialize(CompoundTag& nbt) const {

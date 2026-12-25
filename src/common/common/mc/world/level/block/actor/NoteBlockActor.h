@@ -74,10 +74,8 @@ public:
     // static functions
     // NOLINTBEGIN
     LL_PLATVAL_CA(MCAPI, MCNAPI)
-    static ::std::optional<::SharedTypes::v1_26_20::NoteBlockInstrument> getInstrument(
-        ::BlockSource&    region,
-        ::BlockPos const& pos
-    );
+    static ::std::optional<::SharedTypes::v1_26_20::NoteBlockInstrument>
+    getInstrument(::BlockSource& region, ::BlockPos const& pos);
     // NOLINTEND
 
 public:

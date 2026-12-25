@@ -10,7 +10,7 @@ bool BaseAttributeMap::setCurrentValue(Attribute const& attribute, float value) 
 #ifdef LL_PLAT_C
     auto ptr = getMutableInstance(attribute).mPtr;
 #else
-    auto ptr = getMutableInstanceWithContext(attribute).mInstance->mPtr;
+    auto ptr = getMutableInstanceWithContext(attribute).mInstance.mPtr;
 #endif
     if (ptr) {
         ptr->mCurrentValue = value;
@@ -24,7 +24,7 @@ bool BaseAttributeMap::setMaxValue(Attribute const& attribute, float value) {
 #ifdef LL_PLAT_C
     auto ptr = getMutableInstance(attribute).mPtr;
 #else
-    auto ptr = getMutableInstanceWithContext(attribute).mInstance->mPtr;
+    auto ptr = getMutableInstanceWithContext(attribute).mInstance.mPtr;
 #endif
     if (ptr) {
         ptr->mCurrentMaxValue = value;
@@ -41,7 +41,7 @@ bool BaseAttributeMap::setDefaultValue(Attribute const& attribute, float value) 
 #ifdef LL_PLAT_C
     auto ptr = getMutableInstance(attribute).mPtr;
 #else
-    auto ptr = getMutableInstanceWithContext(attribute).mInstance->mPtr;
+    auto ptr = getMutableInstanceWithContext(attribute).mInstance.mPtr;
 #endif
     if (ptr) {
         float& defaultValue = ptr->mDefaultValue;

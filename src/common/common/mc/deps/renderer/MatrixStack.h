@@ -93,9 +93,9 @@ public:
 public:
     Matrix& getTop() {
         _isDirty = true;
-        return stack->back();
+        return stack.back();
     }
-    Matrix const& top() const { return stack->back(); }
+    Matrix const& top() const { return stack.back(); }
 #endif
 
 public:

@@ -290,11 +290,8 @@ public:
     // NOLINTBEGIN
 #if !defined(LL_PLAT_S)
     LL_PLATVAL_CA(MCAPI, MCNAPI)
-    void* $constructor(
-        ::ScreenContext&   screenContext,
-        ::IClientInstance& clientInstance,
-        ::IMinecraftGame&  minecraftGame
-    );
+    void*
+    $constructor(::ScreenContext& screenContext, ::IClientInstance& clientInstance, ::IMinecraftGame& minecraftGame);
 #endif
     // NOLINTEND
 

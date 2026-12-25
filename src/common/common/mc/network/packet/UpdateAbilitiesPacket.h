@@ -27,7 +27,7 @@ public:
 
 public:
     UpdateAbilitiesPacket(ActorUniqueID targetPlayer, LayeredAbilities const& layeredAbilities)
-    : mSerializationMode(SerializationMode::SideBySideLogOnMismatch) {
+    : mSerializationMode(SerializationMode::SideBySide_LogOnMismatch) {
         mPayload.mData = SerializedAbilitiesData(targetPlayer, layeredAbilities);
     }
 

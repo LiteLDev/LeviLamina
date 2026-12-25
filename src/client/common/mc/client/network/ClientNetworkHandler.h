@@ -209,13 +209,13 @@ public:
 
     LLAPI void _ensureVoxelShapeRegistryExists(::Experiments const& experiments);
 
-    LLAPI void _respondBlobCacheStatusForSubChunk(::SubChunkPacket::SubChunkPacketData const& subChunkData);
+    LLAPI void _respondBlobCacheStatusForSubChunk(::SubChunkPacketPayload::SubChunkPacketData const& subChunkData);
 
     LLAPI void _handleSubChunkData(
-        ::NetworkIdentifier const&                  packet,
-        ::SubChunkPacket const&                     subChunkData,
-        ::SubChunkPacket::SubChunkPacketData const& localPlayer,
-        ::LocalPlayer const*                        levelAndPlayerExists,
+        ::NetworkIdentifier const&                         packet,
+        ::SubChunkPacket const&                            subChunkData,
+        ::SubChunkPacketPayload::SubChunkPacketData const& localPlayer,
+        ::LocalPlayer const*                               levelAndPlayerExists,
         bool
     );
 

@@ -17,12 +17,15 @@ public:
 public:
     // special member functions without symbols
     // NOLINTBEGIN
-    KeyboardKeyBinding(::std::string_view, int, ::FocusImpact);
+    KeyboardKeyBinding(::std::string_view buttonName, int keyNum, ::FocusImpact focusImpact)
+    : buttonName(buttonName),
+      keyNum(keyNum),
+      focusImpact(focusImpact) {}
     // NOLINTEND
 
 public:
     // prevent constructor by default
     // NOLINTBEGIN
-    KeyboardKeyBinding();
+    KeyboardKeyBinding() = default;
     // NOLINTEND
 };

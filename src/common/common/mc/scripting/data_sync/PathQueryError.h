@@ -15,11 +15,6 @@ public:
 public:
     // member functions
     // NOLINTBEGIN
-#if !defined(LL_PLAT_A)
-    MCNAPI PathQueryError(::Bedrock::DDUI::PathUtility::PathQueryError const&);
-
-    MCNAPI ~PathQueryError();
-#endif
     // NOLINTEND
 
 public:

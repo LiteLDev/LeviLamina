@@ -995,12 +995,8 @@ public:
     );
 
     LL_PLATVAL_CA(MCAPI, MCNAPI)
-    static ::std::unique_ptr<::LevelChunk> createNewNoCustomDeleter(
-        ::Dimension&       dimension,
-        ::ChunkPos         cp,
-        bool               readOnly,
-        ::SubChunkInitMode initBlocks
-    );
+    static ::std::unique_ptr<::LevelChunk>
+    createNewNoCustomDeleter(::Dimension& dimension, ::ChunkPos cp, bool readOnly, ::SubChunkInitMode initBlocks);
 
 #if defined(LL_PLAT_A)
     MCNAPI static ::std::tuple<::std::array<::ChunkLocalHeight, 256>, ::std::array<::BiomeIdType, 256>>

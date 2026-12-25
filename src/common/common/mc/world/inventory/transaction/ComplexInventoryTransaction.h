@@ -69,10 +69,8 @@ public:
 #endif
 
     LL_PLATVAL_CA(MCAPI, MCNAPI)
-    static ::std::unique_ptr<::ComplexInventoryTransaction> fromType(
-        ::ComplexInventoryTransaction::Type type,
-        ::InventoryTransaction const&       transaction
-    );
+    static ::std::unique_ptr<::ComplexInventoryTransaction>
+    fromType(::ComplexInventoryTransaction::Type type, ::InventoryTransaction const& transaction);
 
     MCNAPI static ::std::string const getTransactionTypeName(::ComplexInventoryTransaction::Type type);
     // NOLINTEND

@@ -467,9 +467,8 @@ public:
     LL_PLATVAL_SC(MCNAPI, MCFOLD) void $sendScreenEvent(::std::string const&, ::std::string const&);
 
     LL_PLATVAL_SC(MCNAPI, MCFOLD)
-    void $setScreenState(
-        ::std::vector<::std::pair<::std::string_view, ::std::string_view>> const& routeQueryParameters
-    );
+    void
+    $setScreenState(::std::vector<::std::pair<::std::string_view, ::std::string_view>> const& routeQueryParameters);
 
     LL_PLATVAL_SC(
         MCNAPI,

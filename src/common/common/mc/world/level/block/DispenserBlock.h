@@ -114,13 +114,8 @@ public:
 #endif
 
     LL_PLATVAL_CA(MCAPI, MCNAPI)
-    static void ejectItem(
-        ::BlockSource&     region,
-        ::Vec3 const&      pos,
-        uchar              face,
-        ::ItemStack const& item,
-        int                countLimit
-    );
+    static void
+    ejectItem(::BlockSource& region, ::Vec3 const& pos, uchar face, ::ItemStack const& item, int countLimit);
 
 #if !defined(LL_PLAT_A)
     MCNAPI static ::Vec3 getDispensePosition(::BlockSource& region, ::Vec3 const& pos);

@@ -259,11 +259,8 @@ public:
     );
 
     LL_PLATVAL_SC(MCNAPI, MCAPI)
-    static ::TextureUVCoordinateSet getTextureUVCoordinateSet(
-        ::std::string const& name,
-        int                  blockVariant,
-        int                  textureVariant
-    );
+    static ::TextureUVCoordinateSet
+    getTextureUVCoordinateSet(::std::string const& name, int blockVariant, int textureVariant);
 
 #if defined(LL_PLAT_A)
     MCNAPI static bool hasOldTessellationFallback(::Block const& block);

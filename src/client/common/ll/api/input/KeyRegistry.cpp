@@ -183,12 +183,12 @@ void KeyRegistry::registerKeyboardInputs(
         std::string keyName    = "key." + name;
         auto        keyMapping = inputs.mKeyboardRemappingLayout.lock()->getKeymappingByAction(keyName);
 
-        for (int key : *keyMapping.mKeys) {
+        for (int key : keyMapping.mKeys) {
             if (!keyMapping.isAssigned()) continue;
             if (keyMapping.isAltKey()) {
-                mouseMapping.buttonBindings->emplace_back(buttonName, key);
+                mouseMapping.buttonBindings.emplace_back(buttonName, key);
             } else {
-                keyboardMapping.keyBindings->emplace_back(buttonName, key, focusImpact);
+                keyboardMapping.keyBindings.emplace_back(buttonName, key, focusImpact);
             }
         }
     }

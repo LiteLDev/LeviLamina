@@ -12,16 +12,16 @@
 namespace ll::network {
 
 std::pair<std::string, ushort> CandidateToAddress(webrtc::Candidate const& candidate) {
-    auto& socketAddress                = candidate.address_.get();
+    auto& socketAddress                = candidate.address_;
     char  buffer[INET6_ADDRSTRLEN + 1] = {};
-    switch (socketAddress.ip_->family_) { // family_
+    switch (socketAddress.ip_.family_) { // family_
     case AF_INET:
-        if (!inet_ntop(AF_INET, &socketAddress.ip_->u_.mUnk9f400a.as<in_addr>(), buffer, sizeof(buffer))) {
+        if (!inet_ntop(AF_INET, &socketAddress.ip_.u_.mUnkba7420.as<in_addr>(), buffer, sizeof(buffer))) {
             return {};
         }
         break;
     case AF_INET6:
-        if (!inet_ntop(AF_INET6, &socketAddress.ip_->u_.mUnkeb8c53.as<in6_addr>(), buffer, sizeof(buffer))) {
+        if (!inet_ntop(AF_INET6, &socketAddress.ip_.u_.mUnk6e95c6.as<in6_addr>(), buffer, sizeof(buffer))) {
             return {};
         }
         break;

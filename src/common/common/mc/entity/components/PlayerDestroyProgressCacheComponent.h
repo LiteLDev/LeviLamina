@@ -49,8 +49,8 @@ public:
 
 public:
     void reset() {
-        mCurrentToolIsOptimalToolForMining->reset();
-        mCurrentToolBlockDestroySpeed->reset();
+        mCurrentToolIsOptimalToolForMining.reset();
+        mCurrentToolBlockDestroySpeed.reset();
         mLastBlockBeingDestroyed = 0xFFFFFFFF;
         mLastItemUsedToDestroy   = ItemDescriptor();
     }

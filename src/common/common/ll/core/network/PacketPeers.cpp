@@ -84,17 +84,17 @@ public:
 };
 
 static bool isLoggingIn(ServerNetworkHandler& handler, NetworkIdentifier const& client) {
-    auto& clients = *handler.mClients;
+    auto& clients = handler.mClients;
     auto  it      = clients.find(client);
     return it != clients.end() && it->second
         && it->second->mLoginState == ServerNetworkHandler::Client::LoginState::AwaitingPlayerSpawn;
 }
 
 static std::string localeCodeOf(ConnectionRequest const& request) {
-    if (!request.mRawToken->has_value()) {
+    if (!request.mRawToken.has_value()) {
         return {};
     }
-    return request.mRawToken.get()->mDataInfo["LanguageCode"].asString({});
+    return request.mRawToken->mDataInfo["LanguageCode"].asString({});
 }
 
 LL_TYPE_INSTANCE_HOOK(

@@ -28,9 +28,10 @@ public:
     // NOLINTEND
 
 public:
-    BlockRandomTickEvent(BlockPos const pos, BlockSource& region, Random& random) : mRegion(region), mRandom(random) {
-        mPos = pos;
-    }
+    BlockRandomTickEvent(BlockPos const pos, BlockSource& region, Random& random)
+    : BlockEventBase(pos),
+      mRegion(region),
+      mRandom(random) {}
 
 public:
     // virtual functions

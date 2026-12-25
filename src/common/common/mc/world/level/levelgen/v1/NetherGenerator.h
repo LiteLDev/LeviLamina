@@ -159,12 +159,8 @@ public:
     ) const;
 
     LL_PLATVAL_CA(MCFOLD, MCNAPI)
-    void $decorateWorldGenPostProcess(
-        ::Biome const& biome,
-        ::LevelChunk&  lc,
-        ::BlockSource& source,
-        ::Random&      random
-    ) const;
+    void
+    $decorateWorldGenPostProcess(::Biome const& biome, ::LevelChunk& lc, ::BlockSource& source, ::Random& random) const;
     // NOLINTEND
 
 public:

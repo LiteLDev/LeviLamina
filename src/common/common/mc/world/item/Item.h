@@ -740,12 +740,8 @@ public:
     LL_PLATVAL_CA(MCFOLD, MCNAPI) bool $isMusicDisk() const;
 
     LL_PLATVAL_CA(MCFOLD, MCNAPI)
-    void $executeEvent(
-        ::ItemStackBase&     item,
-        ::std::string const& name,
-        ::HandSlot           handSlot,
-        ::RenderParams&      params
-    ) const;
+    void
+    $executeEvent(::ItemStackBase& item, ::std::string const& name, ::HandSlot handSlot, ::RenderParams& params) const;
 
     LL_PLATVAL_CA(MCFOLD, MCNAPI) bool $isComponentBased() const;
 
@@ -1058,20 +1054,12 @@ public:
     LL_PLATVAL_CA(MCAPI, MCNAPI)::std::string $_getHoverTextDescription() const;
 
     LL_PLATVAL_CA(MCFOLD, MCNAPI)
-    bool $_checkUseOnPermissions(
-        ::Actor&          entity,
-        ::ItemStackBase&  item,
-        uchar const&      face,
-        ::BlockPos const& pos
-    ) const;
+    bool
+    $_checkUseOnPermissions(::Actor& entity, ::ItemStackBase& item, uchar const& face, ::BlockPos const& pos) const;
 
     LL_PLATVAL_CA(MCFOLD, MCNAPI)
-    bool $_calculatePlacePos(
-        ::ItemStackBase const& instance,
-        ::Actor const&         entity,
-        uchar&                 face,
-        ::BlockPos&            pos
-    ) const;
+    bool
+    $_calculatePlacePos(::ItemStackBase const& instance, ::Actor const& entity, uchar& face, ::BlockPos& pos) const;
 
     LL_PLATVAL_CA(MCFOLD, MCNAPI) bool $_shouldAutoCalculatePlacePos() const;
 

@@ -120,7 +120,7 @@ public:
 
     [[nodiscard]] std::string const& getTypeName() const { return getBlockType().getTypeName(); }
 
-    [[nodiscard]] unsigned short getBlockItemId() const { return getBlockType().mID->mValue; }
+    [[nodiscard]] unsigned short getBlockItemId() const { return getBlockType().mID.mValue; }
 
     [[nodiscard]] ushort getData() const { return mData; }
 
@@ -153,9 +153,9 @@ public:
 
     /// Refreshes the data cached on this block state from its components and block type.
     void cacheComponentData() {
-        mCachedComponentData->mEmissiveBrightness->mValue = mBlockType->getEmissiveBrightness(*this).mValue;
-        mCachedComponentData->mIsSolid                    = _isSolid();
-        mCachedComponentData->mOcclusionType              = _getBlockOcclusionType();
+        mCachedComponentData.mEmissiveBrightness.mValue = mBlockType->getEmissiveBrightness(*this).mValue;
+        mCachedComponentData.mIsSolid                   = _isSolid();
+        mCachedComponentData.mOcclusionType             = _getBlockOcclusionType();
     }
 
     /// The block type properties and material are inspected in order of decreasing priority.
@@ -771,13 +771,8 @@ public:
 #endif
 
     LL_PLATVAL_CA(MCAPI, MCNAPI)
-    bool use(
-        ::Player&               player,
-        ::BlockPos const&       pos,
-        uchar                   face,
-        ::HandSlot              handSlot,
-        ::std::optional<::Vec3> hit
-    ) const;
+    bool
+    use(::Player& player, ::BlockPos const& pos, uchar face, ::HandSlot handSlot, ::std::optional<::Vec3> hit) const;
 
 #if defined(LL_PLAT_A)
     MCNAPI void visitClientData(::brstd::function_ref<void(::ClientBlockData const&)> visitor) const;

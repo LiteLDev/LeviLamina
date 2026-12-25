@@ -53,7 +53,7 @@ public:
     public:
         // member functions
         // NOLINTBEGIN
-        MCNAPI ~PacketGroupBuilder();
+        ~PacketGroupBuilder() = default;
 
         MCNAPI void addPacketAlgorithm(
             ::std::vector<::MinecraftPacketIds> const& packetIds,
@@ -97,7 +97,7 @@ public:
 public:
     // member functions
     // NOLINTBEGIN
-    MCNAPI ~PacketGroupDefinition();
+    ~PacketGroupDefinition() = default;
     // NOLINTEND
 
 public:

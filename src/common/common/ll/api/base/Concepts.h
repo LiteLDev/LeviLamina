@@ -71,7 +71,7 @@ concept IsDispatcher = requires(T t) {
 struct LL_EBO VectorBaseTag {};
 
 template <typename T>
-concept IsVectorBase = std::is_base_of_v<VectorBaseTag, T>;
+concept IsVectorBase = requires { sizeof(T); } && std::is_base_of_v<VectorBaseTag, T>;
 
 template <class T, template <class...> class Z>
 concept Specializes = traits::is_specialization_of_v<T, Z>;

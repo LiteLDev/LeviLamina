@@ -67,13 +67,8 @@ public:
     // NOLINTBEGIN
 #if !defined(LL_PLAT_C)
     LL_PLATVAL_CA(MCAPI, MCNAPI)
-    static bool _tryMoveInItemsAndDepleteStack(
-        ::Container& container,
-        ::ItemStack& item,
-        int          stackSizeLimit,
-        int          slot,
-        int          face
-    );
+    static bool
+    _tryMoveInItemsAndDepleteStack(::Container& container, ::ItemStack& item, int stackSizeLimit, int slot, int face);
 #endif
 
     LL_PLATVAL_CA(MCAPI, MCNAPI) static ::Container* getContainerAt(::BlockSource& region, ::Vec3 const& pos);

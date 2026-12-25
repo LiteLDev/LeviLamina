@@ -28,7 +28,7 @@ public:
 public:
     // member functions
     // NOLINTBEGIN
-    MCNAPI ~StringConstants();
+    ~StringConstants() = default;
     // NOLINTEND
 
 public:

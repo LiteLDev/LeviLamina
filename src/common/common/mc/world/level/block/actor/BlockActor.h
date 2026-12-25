@@ -52,7 +52,7 @@ public:
 
     LLNDAPI static std::shared_ptr<BlockActor> create(class CompoundTag const& nbt, class BlockPos const& pos);
 
-    [[nodiscard]] BlockPos const& getPosition() const { return mPosition.get(); }
+    [[nodiscard]] BlockPos const& getPosition() const { return mPosition; }
 
     [[nodiscard]] BlockActorType getType() const { return mType; }
 

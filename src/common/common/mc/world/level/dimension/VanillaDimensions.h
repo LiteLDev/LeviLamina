@@ -1,6 +1,8 @@
 #pragma once
 
 #include "mc/_HeaderOutputPredefine.h"
+#include "mc/platform/Result.h"
+#include "mc/util/BidirectionalUnorderedMap.h"
 
 // auto generated forward declare list
 // clang-format off

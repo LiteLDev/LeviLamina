@@ -47,16 +47,12 @@ public:
         ::MolangOffsetPlaceholder,
         ::MolangResourceOffset>;
 
-    MolangScriptArg(MolangLoopBreak loopBreak) : mType(MolangScriptArgType::MolangLoopBreak), mPOD(loopBreak) {}
-    MolangScriptArg(MolangLoopContinue loopContinue)
-    : mType(MolangScriptArgType::MolangLoopContinue),
-      mPOD(loopContinue) {}
-    MolangScriptArg(Actor const& actor) : mType(MolangScriptArgType::MolangActorPtr), mPOD(std::addressof(actor)) {}
-    MolangScriptArg(ActorUniqueID actorId) : mType(MolangScriptArgType::MolangActorIdPtr), mPOD(actorId) {}
-    MolangScriptArg(ItemStackBase const& item)
-    : mType(MolangScriptArgType::MolangItemStackBasePtr),
-      mPOD(std::addressof(item)) {}
-    MolangScriptArg(float val) : mType(MolangScriptArgType::Float), mPOD(val) {}
+    LLAPI MolangScriptArg(MolangLoopBreak loopBreak);
+    LLAPI MolangScriptArg(MolangLoopContinue loopContinue);
+    LLAPI MolangScriptArg(Actor const& actor);
+    LLAPI MolangScriptArg(ActorUniqueID actorId);
+    LLAPI MolangScriptArg(ItemStackBase const& item);
+    LLAPI MolangScriptArg(float val);
 
     template <ll::concepts::IsInTypes<MolangScriptArgData> T>
     MolangScriptArg(T const& val) : mType(MolangScriptArgType::Variant),
@@ -72,19 +68,7 @@ public:
 
 public:
     // prevent constructor by default
-    MolangScriptArg& operator=(MolangScriptArg const& other) {
-        if (this != &other) {
-            mType = other.mType;
-            if (other.mType != MolangScriptArgType::Unset) {
-                if (other.mType != MolangScriptArgType::Variant) {
-                    mPOD = other.mPOD;
-                } else {
-                    mData = other.mData;
-                }
-            }
-        }
-        return *this;
-    }
+    LLAPI MolangScriptArg& operator=(MolangScriptArg const& other);
     MolangScriptArg() = default;
 
 public:
@@ -121,3 +105,5 @@ public:
     MCAPI void* $constructor(::MolangScriptArg const& other);
     // NOLINTEND
 };
+
+#include "mc/util/MolangMemberVariable.h"

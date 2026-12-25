@@ -116,7 +116,7 @@ namespace std {
 template <>
 struct hash<::PackIdVersion> {
     size_t operator()(::PackIdVersion const& packIdVersion) const {
-        return std::hash<std::string>()(packIdVersion.mId->asString() + packIdVersion.mVersion->asString());
+        return std::hash<std::string>()(packIdVersion.mId.asString() + packIdVersion.mVersion.asString());
     }
 };
 } // namespace std

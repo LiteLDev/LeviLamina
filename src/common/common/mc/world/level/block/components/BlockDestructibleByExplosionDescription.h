@@ -36,21 +36,9 @@ public:
     // NOLINTEND
 
 public:
-    // member functions
-    // NOLINTBEGIN
-#if defined(LL_PLAT_A)
-    MCNAPI explicit BlockDestructibleByExplosionDescription(float explosionResistance);
-#endif
-    // NOLINTEND
-
-public:
     // special member functions without symbols
     // NOLINTBEGIN
     BlockDestructibleByExplosionDescription() = default;
-
-#if !defined(LL_PLAT_A)
-    explicit BlockDestructibleByExplosionDescription(float explosionResistance);
-#endif
     // NOLINTEND
 
 public:

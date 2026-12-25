@@ -78,8 +78,6 @@ public:
     // member functions
     // NOLINTBEGIN
 #if defined(LL_PLAT_A)
-    MCAPI ClientboundDataDrivenUICloseScreenPacket();
-
     MCNAPI explicit ClientboundDataDrivenUICloseScreenPacket(::ClientboundDataDrivenUICloseScreenPacketPayload payload);
 #endif
     // NOLINTEND
@@ -88,8 +86,6 @@ public:
     // special member functions without symbols
     // NOLINTBEGIN
 #if !defined(LL_PLAT_A)
-    ClientboundDataDrivenUICloseScreenPacket() = default;
-
     explicit ClientboundDataDrivenUICloseScreenPacket(::ClientboundDataDrivenUICloseScreenPacketPayload payload);
 #endif
     // NOLINTEND

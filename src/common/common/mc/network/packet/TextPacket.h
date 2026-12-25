@@ -28,11 +28,11 @@ public:
     TextPacket(TextPacket const&) = default;
 
     [[nodiscard]] inline static TextPacket createRawMessage(std::string_view msg) {
-        auto        res = TextPacket{};
-        MessageOnly message;
+        auto                             res = TextPacket{};
+        ::TextPacketPayload::MessageOnly message;
         message.mType = TextPacketType::Raw;
-        message.mMessage->assign(msg);
-        res.mBody = message;
+        message.mMessage.assign(msg);
+        res.mPayload.mBody = message;
         return res;
     }
 

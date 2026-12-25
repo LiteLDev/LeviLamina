@@ -415,11 +415,11 @@ struct ItemStackNetIdTag;
 struct ItemStackRequestIdTag;
 struct ItemStackLegacyRequestIdTag;
 
-template <typename T0, typename T1 = uint, int T2 = 0>
+template <typename T0, typename T1 = uint, T1 T2 = 0>
 class TypedClientNetId;
-template <typename T0, typename T1 = uint, int T2 = 0>
+template <typename T0, typename T1 = uint, T1 T2 = 0>
 class TypedServerNetId;
-template <typename T0, typename T1 = uint, int T2 = 0>
+template <typename T0, typename T1 = uint, T1 T2 = 0>
 class TypedRuntimeId;
 
 using RecipeNetId              = TypedServerNetId<RecipeNetIdTag>;

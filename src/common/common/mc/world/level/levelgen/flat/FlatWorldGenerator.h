@@ -154,13 +154,8 @@ public:
     LL_PLATVAL_CA(MCAPI, MCNAPI)::WorldGenerator::BlockVolumeDimensions $getBlockVolumeDimensions() const;
 
     LL_PLATVAL_CA(MCFOLD, MCNAPI)
-    void $decorateWorldGenLoadChunk(
-        ::Biome const&,
-        ::LevelChunk&,
-        ::BlockVolumeTarget&,
-        ::Random&,
-        ::ChunkPos const&
-    ) const;
+    void
+    $decorateWorldGenLoadChunk(::Biome const&, ::LevelChunk&, ::BlockVolumeTarget&, ::Random&, ::ChunkPos const&) const;
 
     LL_PLATVAL_CA(MCFOLD, MCNAPI)
     void $decorateWorldGenPostProcess(::Biome const&, ::LevelChunk&, ::BlockSource&, ::Random&) const;

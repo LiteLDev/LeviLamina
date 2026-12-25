@@ -103,14 +103,14 @@ std::string completionText(ui::MessageBox::Result const& result) {
 
 DataStoreSnapshot snapshot(Bedrock::DDUI::DataStoreSyncServer const& sync) {
     DataStoreSnapshot result;
-    for (auto const& [_, properties] : *sync.mDataStores) {
+    for (auto const& [_, properties] : sync.mDataStores) {
         for (auto const& [__, value] : properties) {
             if (!value.isNull()) {
                 ++result.activeProperties;
             }
         }
     }
-    for (auto const& [_, paths] : *sync.mUpdateableFromClient) {
+    for (auto const& [_, paths] : sync.mUpdateableFromClient) {
         result.writablePathEntries += paths.size();
     }
     return result;
@@ -118,8 +118,8 @@ DataStoreSnapshot snapshot(Bedrock::DDUI::DataStoreSyncServer const& sync) {
 
 std::set<std::string> customFormProperties(Bedrock::DDUI::DataStoreSyncServer const& sync) {
     std::set<std::string> result;
-    auto const            datastore = sync.mDataStores->find("minecraft");
-    if (datastore == sync.mDataStores->end()) {
+    auto const            datastore = sync.mDataStores.find("minecraft");
+    if (datastore == sync.mDataStores.end()) {
         return result;
     }
     for (auto const& [name, value] : datastore->second) {
@@ -141,8 +141,8 @@ std::optional<std::string> findNewProperty(std::set<std::string> const& before, 
 
 std::optional<unsigned int>
 propertyVersion(Bedrock::DDUI::DataStoreSyncServer const& sync, std::string const& property) {
-    auto const datastore = sync.mPropertyUpdateCount->find("minecraft");
-    if (datastore == sync.mPropertyUpdateCount->end()) {
+    auto const datastore = sync.mPropertyUpdateCount.find("minecraft");
+    if (datastore == sync.mPropertyUpdateCount.end()) {
         return std::nullopt;
     }
     auto const item = datastore->second.find(property);
@@ -151,8 +151,8 @@ propertyVersion(Bedrock::DDUI::DataStoreSyncServer const& sync, std::string cons
 
 std::optional<unsigned int>
 pathVersion(Bedrock::DDUI::DataStoreSyncServer const& sync, std::string const& property, std::string const& path) {
-    auto const datastore = sync.mPathUpdateCount->find("minecraft");
-    if (datastore == sync.mPathUpdateCount->end()) {
+    auto const datastore = sync.mPathUpdateCount.find("minecraft");
+    if (datastore == sync.mPathUpdateCount.end()) {
         return std::nullopt;
     }
     auto const item = datastore->second.find(property);
@@ -165,10 +165,10 @@ pathVersion(Bedrock::DDUI::DataStoreSyncServer const& sync, std::string const& p
 
 std::optional<Bedrock::DDUI::DataStoreUpdate>
 latestOutgoingUpdate(Bedrock::DDUI::DataStoreSyncServer const& sync, std::string_view property, std::string_view path) {
-    for (auto iterator = sync.mOutgoingChanges->rbegin(); iterator != sync.mOutgoingChanges->rend(); ++iterator) {
+    for (auto iterator = sync.mOutgoingChanges.rbegin(); iterator != sync.mOutgoingChanges.rend(); ++iterator) {
         auto const* update = std::get_if<Bedrock::DDUI::DataStoreUpdate>(&*iterator);
-        if (update != nullptr && *update->mDataStoreName == "minecraft" && *update->mProperty == property
-            && *update->mPath == path) {
+        if (update != nullptr && update->mDataStoreName == "minecraft" && update->mProperty == property
+            && update->mPath == path) {
             return *update;
         }
     }
@@ -182,8 +182,8 @@ bool prepareClientUpdate(
     CommandOutput&                            output,
     std::string_view                          operation
 ) {
-    auto const currentPropertyVersion = propertyVersion(sync, *update.mProperty);
-    auto const currentPathVersion     = pathVersion(sync, *update.mProperty, *update.mPath).value_or(0);
+    auto const currentPropertyVersion = propertyVersion(sync, update.mProperty);
+    auto const currentPathVersion     = pathVersion(sync, update.mProperty, update.mPath).value_or(0);
     if (!currentPropertyVersion || currentPathVersion == std::numeric_limits<unsigned int>::max()) {
         output.error("{} failed: native DataStore versions are unavailable", operation);
         return false;

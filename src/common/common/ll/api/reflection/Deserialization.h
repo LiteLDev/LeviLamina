@@ -994,7 +994,12 @@ inline Expected<std::remove_cvref_t<T>> deserialize_impl(J&& j, F const& keyForm
             return makeDeserEnumValueError(s);
         }
     } else if (j.is_number()) {
-        return static_cast<enum_type>(static_cast<std::underlying_type_t<enum_type>>(j));
+        using underlying_type = std::underlying_type_t<enum_type>;
+        if constexpr (std::is_signed_v<underlying_type>) {
+            return static_cast<enum_type>(static_cast<underlying_type>(j.template get<std::int64_t>()));
+        } else {
+            return static_cast<enum_type>(static_cast<underlying_type>(j.template get<std::uint64_t>()));
+        }
     } else {
         return makeDeserEnumTypeError();
     }

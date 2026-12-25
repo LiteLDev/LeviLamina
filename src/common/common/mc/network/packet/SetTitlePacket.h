@@ -27,8 +27,8 @@ public:
 public:
     template <typename... Args>
     SetTitlePacket(Args&&... args)
-    : PayloadPacket(std::forward<Args>(args)...),
-      mSerializationMode(SerializationMode::SideBySideLogOnMismatch) {}
+    : mPayload(std::forward<Args>(args)...),
+      mSerializationMode(SerializationMode::SideBySide_LogOnMismatch) {}
 
 public:
     // virtual functions

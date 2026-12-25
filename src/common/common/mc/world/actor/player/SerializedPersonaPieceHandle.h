@@ -26,7 +26,7 @@ public:
 
     LL_PLATVAL_CA(MCAPI, MCNAPI) SerializedPersonaPieceHandle(::std::string const& pieceId, ::SharedTypes::persona::PieceType pieceType, ::mce::UUID packId, bool isDefaultPiece, ::std::string const& productId);
 
-    MCNAPI ~SerializedPersonaPieceHandle();
+    ~SerializedPersonaPieceHandle() = default;
 
 #if !defined(LL_PLAT_A)
     MCNAPI ::SerializedPersonaPieceHandle& operator=(::SerializedPersonaPieceHandle&&);

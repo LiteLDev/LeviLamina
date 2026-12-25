@@ -40,10 +40,10 @@ public:
     // member functions
     // NOLINTBEGIN
 #if !defined(LL_PLAT_A)
-    MCNAPI BlockStateCommandParam(::BlockStateCommandParam const&);
+    BlockStateCommandParam(::BlockStateCommandParam const&) = default;
 #endif
 
-    LL_PLATVAL_CA(MCNAPI, MCAPI) ~BlockStateCommandParam();
+    ~BlockStateCommandParam() = default;
 
     MCNAPI bool _createCompoundTag(::CompoundTag& tag, ::CommandOutput& output) const;
 
