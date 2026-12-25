@@ -784,7 +784,7 @@ public:
     [[nodiscard]] uint _getNameId(::std::string const& name) const {
         uint hash = 0x811C9DC5u;
         for (char const c : name) {
-            hash = (hash ^ c) * 0x01000193u;
+            hash = (hash ^ static_cast<uchar>(c)) * 0x01000193u;
         }
         return hash;
     }

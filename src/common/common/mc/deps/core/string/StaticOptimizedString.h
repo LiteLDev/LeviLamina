@@ -18,8 +18,17 @@ public:
 public:
     // member variables
     // NOLINTBEGIN
-    ::Bedrock::PackedPointer::Packed<char const, 1, 0> mData;
+    uint64 mData{};
     // NOLINTEND
+
+public:
+    LLNDAPI char const* get() const;
+
+    LLNDAPI uint64 length() const;
+
+    LLNDAPI std::string_view view() const;
+
+    LLNDAPI operator std::string_view() const;
 
 public:
     // member functions

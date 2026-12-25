@@ -16,4 +16,10 @@ public:
     // NOLINTEND
 };
 
+LLNDAPI bool operator<(OverrideState const& lhs, OverrideState const& rhs) noexcept;
+
+LLNDAPI bool operator<(OverrideState const& lhs, uint rhs) noexcept;
+
+LLNDAPI bool operator<(uint lhs, OverrideState const& rhs) noexcept;
+
 } // namespace cereal::internal
