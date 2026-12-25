@@ -222,7 +222,7 @@ LL_AUTO_TYPE_INSTANCE_HOOK(
 LL_AUTO_STATIC_HOOK(
     LeviLaminaMainHook,
     HookPriority::High,
-    "WinMain"_sym,
+    "wWinMain"_sym,
     int,
     HINSTANCE instance,
     HINSTANCE previousInstance,
