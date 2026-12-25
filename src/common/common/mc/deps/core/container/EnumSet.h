@@ -5,7 +5,7 @@
 
 namespace Bedrock {
 
-template <typename TEnum, auto SizeEnum>
+template <typename TEnum, TEnum SizeEnum>
 class EnumSet {
 public:
     using size_type                    = size_t;

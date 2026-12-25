@@ -9,7 +9,7 @@
 // auto generated forward declare list
 // clang-format off
 class Matrix;
-namespace Bedrock { template <typename T0, typename T1, std::size_t T2> requires std::is_enum_v<T0> class DenseEnumMap; }
+namespace Bedrock { template <typename T0, typename T1, T0 T2> requires std::is_enum_v<T0> class DenseEnumMap; }
 namespace Json { class Value; }
 // clang-format on
 
@@ -41,7 +41,7 @@ MCNAPI ::Matrix _constructFixSpaceTransform(::ItemTransformType const& type);
 
 // static variables
 // NOLINTBEGIN
-MCNAPI ::Bedrock::DenseEnumMap<::ItemTransformType, ::std::string_view, 10> const& mTypeNames();
+MCNAPI ::Bedrock::DenseEnumMap<::ItemTransformType, ::std::string_view, (::ItemTransformType)10> const& mTypeNames();
 // NOLINTEND
 
 } // namespace ClientBlockPipeline::ItemTransforms

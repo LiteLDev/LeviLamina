@@ -32,33 +32,35 @@ public:
         RENDERING = 2,
     };
 
-    using FaceShapeHandles = ::Bedrock::DenseEnumMap<::SharedTypes::Facing, ::VoxelShapes::RegistryHandle, 6>;
+    using FaceShapeHandles =
+        ::Bedrock::DenseEnumMap<::SharedTypes::Facing, ::VoxelShapes::RegistryHandle, (::SharedTypes::Facing)6>;
 
 public:
     // member variables
     // NOLINTBEGIN
-    ::BlockTransformationComponent const*                                            mBlockTransformationComponent;
-    ::BlockCollisionBoxComponent const*                                              mBlockCollisionBoxComponent;
-    ::BlockSelectionBoxComponent const*                                              mBlockSelectionBoxComponent;
-    ::BlockRedstoneComponent const*                                                  mBlockRedstoneComponent;
-    ::BlockGeometryComponent const*                                                  mBlockGeometryComponent;
-    bool                                                                             mIsFullBlock;
-    bool                                                                             mUseNewTessellation;
-    bool                                                                             mNeedsLegacyTopRotation;
-    bool                                                                             mIsOpaqueFullBlock;
-    ::Brightness                                                                     mLightEmission;
-    ::Brightness                                                                     mLight;
-    ::SharedTypes::v1_26_20::LavaFlammable                                           mLavaFlammable;
-    ::FlameOdds                                                                      mFlameOdds;
-    ::BurnOdds                                                                       mBurnOdds;
-    float                                                                            mExplosionResistance;
-    float                                                                            mFriction;
-    float                                                                            mDestroySpeed;
-    ::SharedTypes::v1_26_0::DetectionRule                                            mWaterDetectionRule;
-    ::VoxelShapes::RegistryHandle                                                    mOcclusionShapeHandle;
-    ::Bedrock::DenseEnumMap<::SharedTypes::Facing, ::VoxelShapes::RegistryHandle, 6> mOcclusionShapeHandlesByFace;
-    ::BlockComponentDirectData::LayerBitMask                                         mFinalized;
-    ::BlockDestructibleByMiningComponent const*                                      mDestructibleByMiningComponent;
+    ::BlockTransformationComponent const*  mBlockTransformationComponent;
+    ::BlockCollisionBoxComponent const*    mBlockCollisionBoxComponent;
+    ::BlockSelectionBoxComponent const*    mBlockSelectionBoxComponent;
+    ::BlockRedstoneComponent const*        mBlockRedstoneComponent;
+    ::BlockGeometryComponent const*        mBlockGeometryComponent;
+    bool                                   mIsFullBlock;
+    bool                                   mUseNewTessellation;
+    bool                                   mNeedsLegacyTopRotation;
+    bool                                   mIsOpaqueFullBlock;
+    ::Brightness                           mLightEmission;
+    ::Brightness                           mLight;
+    ::SharedTypes::v1_26_20::LavaFlammable mLavaFlammable;
+    ::FlameOdds                            mFlameOdds;
+    ::BurnOdds                             mBurnOdds;
+    float                                  mExplosionResistance;
+    float                                  mFriction;
+    float                                  mDestroySpeed;
+    ::SharedTypes::v1_26_0::DetectionRule  mWaterDetectionRule;
+    ::VoxelShapes::RegistryHandle          mOcclusionShapeHandle;
+    ::Bedrock::DenseEnumMap<::SharedTypes::Facing, ::VoxelShapes::RegistryHandle, (::SharedTypes::Facing)6>
+                                                mOcclusionShapeHandlesByFace;
+    ::BlockComponentDirectData::LayerBitMask    mFinalized;
+    ::BlockDestructibleByMiningComponent const* mDestructibleByMiningComponent;
     // NOLINTEND
 
 public:

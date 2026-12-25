@@ -43,7 +43,7 @@ public:
 
     using MapTypeId = ::std::unordered_map<::BlockActorType, ::std::string>;
 
-    using Properties = Bedrock::EnumSet<::BlockActor::Property, 5>;
+    using Properties = Bedrock::EnumSet<::BlockActor::Property, ::BlockActor::Property::Count>;
 
 public:
     LLAPI void refresh(optional_ref<class BlockSource> blockSource = std::nullopt);

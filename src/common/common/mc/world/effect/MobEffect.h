@@ -23,7 +23,7 @@ class Experiments;
 class InstantaneousAttributeBuff;
 #endif
 class TemporalAttributeBuff;
-namespace Bedrock { template <typename T0, typename T1, std::size_t T2> requires std::is_enum_v<T0> class DenseEnumMap; }
+namespace Bedrock { template <typename T0, typename T1, T0 T2> requires std::is_enum_v<T0> class DenseEnumMap; }
 struct EffectDuration;
 // clang-format on
 
@@ -220,7 +220,7 @@ public:
     MCNAPI static ::mce::Color const& DEFAULT_COLOR();
 
     LL_PLATVAL_CA(MCAPI, MCNAPI)
-    static ::Bedrock::DenseEnumMap<::MobEffectIds, ::std::unique_ptr<::MobEffect>, 39>& mMobEffects();
+    static ::Bedrock::DenseEnumMap<::MobEffectIds, ::std::unique_ptr<::MobEffect>, (::MobEffectIds)39>& mMobEffects();
     // NOLINTEND
 
 public:

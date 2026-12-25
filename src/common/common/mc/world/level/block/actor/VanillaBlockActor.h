@@ -24,7 +24,7 @@ class ILevel;
 class LevelChunk;
 class SaveContext;
 class Vec3;
-namespace Bedrock { template <typename T0, auto T1> class EnumSet; }
+namespace Bedrock { template <typename T0, T0 T1> class EnumSet; }
 // clang-format on
 
 class VanillaBlockActor : public ::BlockActor,

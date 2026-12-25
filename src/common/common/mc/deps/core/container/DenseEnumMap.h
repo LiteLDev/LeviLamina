@@ -4,7 +4,7 @@
 
 namespace Bedrock {
 
-template <typename Key, typename Value, std::size_t Size>
+template <typename Key, typename Value, Key Size>
     requires std::is_enum_v<Key>
 class DenseEnumMap {
 public:
@@ -16,13 +16,13 @@ public:
     using const_reference        = Value const&;
     using pointer                = Value*;
     using const_pointer          = Value const*;
-    using iterator               = typename std::array<Value, Size>::iterator;
-    using const_iterator         = typename std::array<Value, Size>::const_iterator;
-    using reverse_iterator       = typename std::array<Value, Size>::reverse_iterator;
-    using const_reverse_iterator = typename std::array<Value, Size>::const_reverse_iterator;
+    using iterator               = typename std::array<Value, static_cast<size_type>(Size)>::iterator;
+    using const_iterator         = typename std::array<Value, static_cast<size_type>(Size)>::const_iterator;
+    using reverse_iterator       = typename std::array<Value, static_cast<size_type>(Size)>::reverse_iterator;
+    using const_reverse_iterator = typename std::array<Value, static_cast<size_type>(Size)>::const_reverse_iterator;
 
 private:
-    std::array<Value, Size> mContainer{};
+    std::array<Value, static_cast<size_type>(Size)> mContainer{};
 
 public:
     constexpr DenseEnumMap() = default;

@@ -30,7 +30,7 @@ class ResourceLoadManager;
 class ResourcePackManager;
 class Tessellator;
 class Vec3;
-namespace Bedrock { template <typename T0, typename T1, std::size_t T2> requires std::is_enum_v<T0> class DenseEnumMap; }
+namespace Bedrock { template <typename T0, typename T1, T0 T2> requires std::is_enum_v<T0> class DenseEnumMap; }
 namespace dragon { struct RenderMetadata; }
 namespace mce { class MaterialPtr; }
 namespace mce { class TextureGroup; }
@@ -41,7 +41,8 @@ struct NameTagRenderObject;
 class BlockActorRenderDispatcher {
 public:
     // BlockActorRenderDispatcher inner types define
-    using RendererMap = ::Bedrock::DenseEnumMap<::BlockActorRendererId, ::std::unique_ptr<::BlockActorRenderer>, 28>;
+    using RendererMap = ::Bedrock::
+        DenseEnumMap<::BlockActorRendererId, ::std::unique_ptr<::BlockActorRenderer>, (::BlockActorRendererId)28>;
 
 public:
     // member variables

@@ -13,7 +13,7 @@ class BlockType;
 class CompoundTag;
 class IConstBlockSource;
 class NeighborBlockDirections;
-namespace Bedrock { template <typename T0, auto T1> class EnumSet; }
+namespace Bedrock { template <typename T0, T0 T1> class EnumSet; }
 #if defined(LL_PLAT_A)
 namespace BlockTrait { class IConnectionUpdateCallback; }
 #endif

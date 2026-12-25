@@ -7,7 +7,7 @@
 using namespace ll::memory_literals;
 
 bool Experiments::isExperimentEnabled(AllExperiments experiment) const {
-    auto& exp_mapping = *reinterpret_cast<Bedrock::DenseEnumMap<AllExperiments, int, 22>*>(
+    auto& exp_mapping = *reinterpret_cast<Bedrock::DenseEnumMap<AllExperiments, int, AllExperiments::Count>*>(
         "`anonymous namespace'::ExperimentsAnon::EXPERIMENT_MAPPING"_sym.resolve()
     );
     auto const index = exp_mapping[experiment];
