@@ -34,7 +34,7 @@ jobs:
           - false
         exclude:
           - plat: android
-            target_type: server
+            # target_type: server
     runs-on: windows-latest
     steps:
       - uses: actions/checkout@v7
@@ -93,7 +93,7 @@ jobs:
           - false
         exclude:
           - plat: android
-            target_type: server
+            # target_type: server
     runs-on: windows-latest
     steps:
       - uses: actions/checkout@v7

@@ -83,7 +83,7 @@ jobs:
           - release
         exclude:
           - plat: android
-            target_type: server
+            # target_type: server
     runs-on: windows-latest
     steps:
       - uses: actions/checkout@v7
@@ -148,7 +148,7 @@ jobs:
           - release
         exclude:
           - plat: android
-            target_type: server
+            # target_type: server
     runs-on: windows-latest
     steps:
       - uses: actions/checkout@v7
@@ -195,6 +195,9 @@ jobs:
                   cp CHANGELOG.md COPYING COPYING.LESSER README.md "$dir/"
                   (cd "$dir" && zip -r "$GITHUB_WORKSPACE/dist/levilamina-$TAG-$target_type-$mode-$plat-x64.zip" *)
                 else
+                  # Disable Android build temporarily
+                  continue
+                  
                   if [[ "$target_type" == "server" ]]; then
                     continue
                   fi
