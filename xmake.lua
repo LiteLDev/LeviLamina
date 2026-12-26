@@ -132,7 +132,9 @@ target("LeviLamina")
         add_headerfiles(root .. "/(ll/api/**.h)", root .. "/(mc/**.h)")
         add_includedirs(root)
     end
-    add_files("src/common/common/**.rc")
+    if is_windows then
+        add_files("src/common/windows/**.rc")
+    end
     set_configdir("$(builddir)/config")
     set_configvar("LL_WORKSPACE_FOLDER", "$(projectdir)")
     add_configfiles("src/common/common/(ll/core/Version.h.in)")
@@ -256,16 +258,6 @@ target("LeviLamina")
     if is_mode("debug") then
         add_defines("LL_DEBUG")
     end
-
-    if not is_windows then
-        remove_files("./**/*_win.*")
-        remove_files("./**/*_windows.*")
-        remove_files("./**/win/**.*")
-        remove_headerfiles("./**/win/**.*")
-    end
-    remove_files("./**/*_linux.*")
-    remove_files("./**/linux/**.*")
-    remove_headerfiles("./**/linux/**.*")
 
     on_config(function (target)
         -- vs_runtime can not be set to MDd or MTd.
