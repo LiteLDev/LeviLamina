@@ -68,7 +68,9 @@ public:
 
     LLAPI static ::Mob* tryGetFromEntity(::EntityContext& entity, bool includeRemoved);
 
+#ifndef LL_PLAT_A
     LLNDAPI ItemStack const& getItemSlot(::SharedTypes::Legacy::EquipmentSlot slot) const;
+#endif
 
 public:
     // member variables

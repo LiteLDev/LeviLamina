@@ -91,6 +91,7 @@ public:
         bool        ignoreType     = false
     ) const;
 
+#ifndef LL_PLAT_A
     LLNDAPI optional_ref<Container> tryGetContainer(BlockPos const& pos);
 
     LLAPI optional_ref<Actor> spawnActor(CompoundTag const&);
@@ -104,6 +105,7 @@ public:
         int               priorityOffset = 0,
         bool              skipOverrides  = false
     );
+#endif
 
 public:
     // member variables

@@ -202,11 +202,13 @@ public:
     bool                                                                               mRunChunkGenWatchDog;
     // NOLINTEND
 
+#ifndef LL_PLAT_A
 public:
     [[nodiscard]] ushort getHeightInSubchunks() const {
         // e.g. overworld: (320 - -64) / 16 == 24
         return static_cast<ushort>((mHeightRange.mMax - mHeightRange.mMin) / 16);
     }
+#endif
 
 public:
     // virtual functions

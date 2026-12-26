@@ -45,6 +45,7 @@ public:
 
     using Properties = Bedrock::EnumSet<::BlockActor::Property, ::BlockActor::Property::Count>;
 
+#ifndef LL_PLAT_A
 public:
     LLAPI void refresh(optional_ref<class BlockSource> blockSource = std::nullopt);
 
@@ -55,6 +56,7 @@ public:
     [[nodiscard]] BlockPos const& getPosition() const { return mPosition; }
 
     [[nodiscard]] BlockActorType getType() const { return mType; }
+#endif
 
 public:
     // member variables

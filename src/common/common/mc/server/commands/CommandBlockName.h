@@ -16,9 +16,11 @@ public:
     uint64 mBlockNameHash;
     // NOLINTEND
 
+#ifndef LL_PLAT_A
 public:
     LLNDAPI std::string const& getBlockName() const;
     LLNDAPI std::string getDescriptionId() const;
+#endif
 
 public:
     // member functions

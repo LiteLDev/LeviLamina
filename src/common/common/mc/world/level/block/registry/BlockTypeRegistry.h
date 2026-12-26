@@ -184,7 +184,9 @@ public:
     // NOLINTEND
 
 public:
+#ifndef LL_PLAT_A
     [[nodiscard]] static ::BlockTypeRegistry& get() { return mBlockTypeRegistry().mValue; }
+#endif
 
     /// @brief Constructs a new block of type `TBlockType` and registers it under `blockName`.
     template <class TBlockType, class... Args>
@@ -206,6 +208,7 @@ public:
         return *block;
     }
 
+#ifndef LL_PLAT_A
     ::Block const* lookupByName(
         ::HashedString const&                                                  name,
         ::std::vector<::BlockTypeRegistry::BlockComplexAliasBlockState> const& states,
@@ -225,6 +228,7 @@ public:
     }
 
     LLAPI void finalizeBlockComponentStorage();
+#endif
 
 public:
     // member functions

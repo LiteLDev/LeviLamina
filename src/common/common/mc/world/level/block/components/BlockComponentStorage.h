@@ -115,6 +115,7 @@ public:
         return components.find(::Bedrock::type_id<void, T>()) != components.end();
     }
 
+#ifndef LL_PLAT_A
     /// The payload sits immediately after ComponentBase's vtable pointer.
     template <class T>
     [[nodiscard]] T* _findComponentTyped() const {
@@ -151,6 +152,7 @@ public:
     }
 
     inline void allowComponentReplacement() { mAllowComponentReplacement = true; }
+#endif
 
 public:
     // destructor thunk

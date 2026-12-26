@@ -43,6 +43,7 @@ BlockSource::getEntities(AABB const& range, float extendDistance, ActorType acto
     return entities;
 }
 
+#if !defined(LL_PLAT_A)
 optional_ref<Container> BlockSource::tryGetContainer(class BlockPos const& pos) {
     return DropperBlockActor::getContainerAt(*this, pos.center());
 }
@@ -104,3 +105,4 @@ void BlockSource::addToTickingQueue(
         chunk->getTickQueue().add(*this, pos, block, tickDelay, priorityOffset);
     }
 }
+#endif

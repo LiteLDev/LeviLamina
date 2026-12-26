@@ -44,6 +44,7 @@ public:
     ~InventorySource() = default;
     // NOLINTEND
 
+#if !defined(LL_PLAT_A)
 public:
     bool operator==(InventorySource const& other) const {
         if (this->mType != other.mType) {
@@ -57,6 +58,7 @@ public:
         }
         return this->mContainerId == other.mContainerId;
     }
+#endif
 };
 
 namespace std {

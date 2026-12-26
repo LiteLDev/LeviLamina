@@ -12,11 +12,13 @@ namespace VoxelShapes { class VoxelShapeRegistry; }
 
 class BlockTypeComponentStorageFinalizer {
 public:
+#if !defined(LL_PLAT_A)
     void finalizeComponentData(BlockType& blockType) {
         _finalizeCollisionBoxComponent(blockType);
         _finalizeSelectionBoxComponent(blockType);
         _finalizeRedstoneProducerComponent(blockType);
     }
+#endif
 
     // member functions
     // NOLINTBEGIN

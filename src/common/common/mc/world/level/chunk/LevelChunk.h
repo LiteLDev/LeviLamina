@@ -107,6 +107,7 @@ template <typename T0> class buffer_span;
 // clang-format on
 
 class LevelChunk {
+#ifndef LL_PLAT_A
 public:
     [[nodiscard]] ::BlockTickingQueue const& getTickQueue() const { return *mTickQueue; }
 
@@ -122,6 +123,7 @@ public:
     LLAPI void serializeBiomes(::IDataOutput& stream) const;
 
     LLAPI void deserializeBorderBlocks(::IDataInput& stream);
+#endif
 
 public:
     // LevelChunk inner types declare

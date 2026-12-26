@@ -13,8 +13,10 @@ class CompoundTag;
 // clang-format on
 
 class Experiments : public ::ExperimentStorage {
+#ifndef LL_PLAT_A
 public:
     LLNDAPI bool isExperimentEnabled(AllExperiments experiment) const;
+#endif
 
 public:
     // member functions

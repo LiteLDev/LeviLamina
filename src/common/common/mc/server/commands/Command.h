@@ -28,7 +28,9 @@ public:
     ::CommandFlag            mFlags;
     // NOLINTEND
 
+#ifndef LL_PLAT_A
     LLNDAPI std::string getCommandName() const;
+#endif
 
 public:
     // virtual functions

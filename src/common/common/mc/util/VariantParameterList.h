@@ -41,8 +41,10 @@ public:
 #endif
     // NOLINTEND
 
+#ifndef LL_PLAT_A
 public:
     operator VariantParameterListConst() const {
         return VariantParameterListConst{mSelf, mOther, mPlayer, mTarget, mParent, mBaby, mBlock, mDamager, mHolder};
     }
+#endif
 };

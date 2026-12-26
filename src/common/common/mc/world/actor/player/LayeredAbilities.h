@@ -22,12 +22,14 @@ class CompoundTag;
 // clang-format on
 
 class LayeredAbilities {
+#ifndef LL_PLAT_A
 public:
     LLNDAPI Ability& getAbility(::AbilitiesIndex val);
     LLNDAPI Ability& getAbility(::AbilitiesLayer layer, ::AbilitiesIndex val);
     LLAPI bool       setAbility(::AbilitiesIndex val, float value);
     LLAPI bool       setAbility(::AbilitiesIndex val, bool value);
     // LLAPI void       setPlayerPermissions(::PlayerPermissionLevel permissions);
+#endif
 
 public:
     // member variables
