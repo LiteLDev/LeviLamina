@@ -32,9 +32,10 @@ public:
     public:
         // member functions
         // NOLINTBEGIN
-        MCNAPI ~ComponentInfo();
+        LL_PLATVAL_CA(MCAPI, MCNAPI) ~ComponentInfo();
 
-        MCNAPI ::InternalComponentRegistry::ComponentInfo& operator=(::InternalComponentRegistry::ComponentInfo&&);
+        LL_PLATVAL_CA(MCAPI, MCNAPI)::InternalComponentRegistry::ComponentInfo&
+        operator=(::InternalComponentRegistry::ComponentInfo&&);
         // NOLINTEND
 
     public:
@@ -48,7 +49,7 @@ public:
     public:
         // destructor thunk
         // NOLINTBEGIN
-        MCNAPI void $destructor();
+        LL_PLATVAL_CA(LL_PLATVAL_SC(MCAPI, MCFOLD), MCNAPI) void $destructor();
         // NOLINTEND
     };
 

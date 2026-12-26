@@ -51,14 +51,14 @@ public:
 
     // DcSctpSocket inner types define
     enum class State : int {
-        kClosed           = 0,
-        kCookieWait       = 1,
-        kCookieEchoed     = 2,
-        kEstablished      = 3,
-        kShutdownPending  = 4,
-        kShutdownSent     = 5,
-        kShutdownReceived = 6,
-        kShutdownAckSent  = 7,
+        KClosed           = 0,
+        KCookieWait       = 1,
+        KCookieEchoed     = 2,
+        KEstablished      = 3,
+        KShutdownPending  = 4,
+        KShutdownSent     = 5,
+        KShutdownReceived = 6,
+        KShutdownAckSent  = 7,
     };
 
     struct ConnectParameters {

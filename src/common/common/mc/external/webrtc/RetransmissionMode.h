@@ -5,11 +5,11 @@
 namespace webrtc {
 
 enum class RetransmissionMode : uchar {
-    kRetransmitOff                       = 0,
-    kRetransmitBaseLayer                 = 2,
-    kRetransmitHigherLayers              = 4,
-    kRetransmitAllLayers                 = 6,
-    kConditionallyRetransmitHigherLayers = 8,
+    KRetransmitOff                       = 0,
+    KRetransmitBaseLayer                 = 2,
+    KRetransmitHigherLayers              = 4,
+    KRetransmitAllLayers                 = 6,
+    KConditionallyRetransmitHigherLayers = 8,
 };
 
 }

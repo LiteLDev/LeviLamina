@@ -21,12 +21,12 @@ class FireworkChargeItem : public ::Item {
 public:
     // FireworkChargeItem inner types define
     enum class Shape : LL_PLATVAL_CA(int, uint){
-        SHAPE_NONE         = 0,
-        SHAPE_LARGE_BALL   = 1,
-        SHAPE_STAR         = 2,
-        SHAPE_HEAD_CREEPER = 3,
-        SHAPE_BURST        = 4,
-        SHAPE_COUNT        = 5,
+        None        = 0,
+        LargeBall   = 1,
+        Star        = 2,
+        HeadCreeper = 3,
+        Burst       = 4,
+        Count       = 5,
     };
 
 public:

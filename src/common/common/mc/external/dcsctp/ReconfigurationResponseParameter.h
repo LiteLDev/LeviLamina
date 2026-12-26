@@ -22,13 +22,13 @@ class ReconfigurationResponseParameter : public ::dcsctp::Parameter,
 public:
     // ReconfigurationResponseParameter inner types define
     enum class Result : int {
-        kSuccessNothingToDo            = 0,
-        kSuccessPerformed              = 1,
-        kDenied                        = 2,
-        kErrorWrongSSN                 = 3,
-        kErrorRequestAlreadyInProgress = 4,
-        kErrorBadSequenceNumber        = 5,
-        kInProgress                    = 6,
+        KSuccessNothingToDo            = 0,
+        KSuccessPerformed              = 1,
+        KDenied                        = 2,
+        KErrorWrongSSN                 = 3,
+        KErrorRequestAlreadyInProgress = 4,
+        KErrorBadSequenceNumber        = 5,
+        KInProgress                    = 6,
     };
 
 public:

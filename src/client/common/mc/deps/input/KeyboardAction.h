@@ -4,6 +4,13 @@
 
 class KeyboardAction {
 public:
+    // KeyboardAction inner types define
+    enum : LL_PLATVAL_SC(uint, int){
+        Keyup   = 0,
+        Keydown = 1,
+    };
+
+public:
     // member variables
     // NOLINTBEGIN
     int   state;

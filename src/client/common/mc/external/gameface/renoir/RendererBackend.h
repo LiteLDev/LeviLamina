@@ -40,9 +40,9 @@ public:
 
     // RendererBackend inner types define
     enum class GPUPerfTimingResult : LL_PLATVAL_SC(uint, int){
-        GPTR_Ok         = 0,
-        GPTR_Incomplete = 1,
-        GPTR_Failed     = 2,
+        Ok         = 0,
+        Incomplete = 1,
+        Failed     = 2,
     };
 
     struct BackendCommandsBuffer {

@@ -28,9 +28,9 @@ public:
     public:
         // State inner types define
         enum class Status : int {
-            kActive   = 0,
-            kFinished = 1,
-            kDead     = 2,
+            KActive   = 0,
+            KFinished = 1,
+            KDead     = 2,
         };
 
     public:

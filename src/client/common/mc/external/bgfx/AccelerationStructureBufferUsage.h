@@ -8,8 +8,8 @@ struct AccelerationStructureBufferUsage {
 public:
     // AccelerationStructureBufferUsage inner types define
     enum class Enum : uchar {
-        STATIC  = 0,
-        DYNAMIC = 1,
+        Static  = 0,
+        Dynamic = 1,
     };
 };
 

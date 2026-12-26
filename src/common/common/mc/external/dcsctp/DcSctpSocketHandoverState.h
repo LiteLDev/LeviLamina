@@ -18,8 +18,8 @@ public:
 
     // DcSctpSocketHandoverState inner types define
     enum class SocketState : int {
-        kClosed    = 0,
-        kConnected = 1,
+        KClosed    = 0,
+        KConnected = 1,
     };
 
     struct Capabilities {

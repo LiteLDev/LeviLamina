@@ -9,5 +9,5 @@ enum class DoublePlantType : int {
     Fern      = 3,
     Rose      = 4,
     Paeonia   = 5,
-    _count    = 6,
+    Count     = 6,
 };

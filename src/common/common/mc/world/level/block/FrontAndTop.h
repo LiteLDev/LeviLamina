@@ -15,5 +15,5 @@ enum class FrontAndTop : uchar {
     EastUp    = 9,
     NorthUp   = 10,
     SouthUp   = 11,
-    _count    = 12,
+    Count     = 12,
 };

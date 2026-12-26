@@ -42,5 +42,5 @@ enum class MobEffectIds : uint {
     RaidOmen            = 36,
     BreathOfTheNautilus = 37,
     Freezing            = 38,
-    _count              = 39,
+    Count               = 39,
 };

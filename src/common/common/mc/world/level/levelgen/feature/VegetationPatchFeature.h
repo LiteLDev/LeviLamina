@@ -18,8 +18,8 @@ class VegetationPatchFeature : public ::IFeature {
 public:
     // VegetationPatchFeature inner types define
     enum class Surface : int {
-        CEILING = 0,
-        FLOOR   = 1,
+        Ceiling = 0,
+        Floor   = 1,
     };
 
 public:

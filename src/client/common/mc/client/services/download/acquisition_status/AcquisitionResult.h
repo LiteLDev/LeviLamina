@@ -13,7 +13,7 @@ enum class AcquisitionResult : int {
     ImportStarted    = 5,
     ImportComplete   = 6,
     ImportFailed     = 7,
-    COUNT            = 8,
+    Count            = 8,
 };
 
 }

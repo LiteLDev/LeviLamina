@@ -6,8 +6,8 @@ class VisibilityExtimator {
 public:
     // VisibilityExtimator inner types define
     enum class BlockState : char {
-        TS_EMPTY        = 0,
-        TS_OPAQUE       = 1,
-        TS_EMPTY_MARKED = 2,
+        Empty       = 0,
+        Opaque      = 1,
+        EmptyMarked = 2,
     };
 };

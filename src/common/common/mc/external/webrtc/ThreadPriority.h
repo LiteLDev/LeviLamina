@@ -5,10 +5,10 @@
 namespace webrtc {
 
 enum class ThreadPriority : int {
-    kLow      = 1,
-    kNormal   = 2,
-    kHigh     = 3,
-    kRealtime = 4,
+    KLow      = 1,
+    KNormal   = 2,
+    KHigh     = 3,
+    KRealtime = 4,
 };
 
 }

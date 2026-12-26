@@ -43,12 +43,12 @@ public:
     public:
         // SceneStackEvent inner types define
         enum class EventType : int {
-            Push              = 0,
-            Pop               = 1,
-            Pop_Range_Of_Type = 2,
-            Flush             = 3,
-            Reload            = 4,
-            RouteAction       = 5,
+            Push           = 0,
+            Pop            = 1,
+            PopRangeOfType = 2,
+            Flush          = 3,
+            Reload         = 4,
+            RouteAction    = 5,
         };
 
     public:

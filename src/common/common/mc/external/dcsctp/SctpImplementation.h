@@ -5,10 +5,10 @@
 namespace dcsctp {
 
 enum class SctpImplementation : int {
-    kUnknown = 0,
-    kDcsctp  = 1,
-    kUsrSctp = 2,
-    kOther   = 3,
+    KUnknown = 0,
+    KDcsctp  = 1,
+    KUsrSctp = 2,
+    KOther   = 3,
 };
 
 }

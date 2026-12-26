@@ -27,40 +27,40 @@ public:
 
     // NetEq inner types define
     enum class Mode : int {
-        kNormal                    = 0,
-        kExpand                    = 1,
-        kMerge                     = 2,
-        kAccelerateSuccess         = 3,
-        kAccelerateLowEnergy       = 4,
-        kAccelerateFail            = 5,
-        kPreemptiveExpandSuccess   = 6,
-        kPreemptiveExpandLowEnergy = 7,
-        kPreemptiveExpandFail      = 8,
-        kRfc3389Cng                = 9,
-        kCodecInternalCng          = 10,
-        kCodecPlc                  = 11,
-        kDtmf                      = 12,
-        kError                     = 13,
-        kUndefined                 = 14,
+        KNormal                    = 0,
+        KExpand                    = 1,
+        KMerge                     = 2,
+        KAccelerateSuccess         = 3,
+        KAccelerateLowEnergy       = 4,
+        KAccelerateFail            = 5,
+        KPreemptiveExpandSuccess   = 6,
+        KPreemptiveExpandLowEnergy = 7,
+        KPreemptiveExpandFail      = 8,
+        KRfc3389Cng                = 9,
+        KCodecInternalCng          = 10,
+        KCodecPlc                  = 11,
+        KDtmf                      = 12,
+        KError                     = 13,
+        KUndefined                 = 14,
     };
 
     enum class Operation : int {
-        kNormal             = 0,
-        kMerge              = 1,
-        kExpand             = 2,
-        kAccelerate         = 3,
-        kFastAccelerate     = 4,
-        kPreemptiveExpand   = 5,
-        kRfc3389Cng         = 6,
-        kRfc3389CngNoPacket = 7,
-        kCodecInternalCng   = 8,
-        kDtmf               = 9,
-        kUndefined          = 10,
+        KNormal             = 0,
+        KMerge              = 1,
+        KExpand             = 2,
+        KAccelerate         = 3,
+        KFastAccelerate     = 4,
+        KPreemptiveExpand   = 5,
+        KRfc3389Cng         = 6,
+        KRfc3389CngNoPacket = 7,
+        KCodecInternalCng   = 8,
+        KDtmf               = 9,
+        KUndefined          = 10,
     };
 
     enum class ReturnCodes : int {
-        kOK   = 0,
-        kFail = -1,
+        KOK   = 0,
+        KFail = -1,
     };
 
     struct Config {

@@ -5,8 +5,8 @@
 namespace webrtc {
 
 enum class ResourceUsageState : int {
-    kOveruse  = 0,
-    kUnderuse = 1,
+    KOveruse  = 0,
+    KUnderuse = 1,
 };
 
 }

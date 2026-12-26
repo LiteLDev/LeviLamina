@@ -5,7 +5,7 @@
 namespace Core::ZipUtils {
 
 enum class UnzipResult : int {
-    OK                  = 0,
+    Ok                  = 0,
     UnzipError          = 1,
     ParamError          = 2,
     BadZipFile          = 3,

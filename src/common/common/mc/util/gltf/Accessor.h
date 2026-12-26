@@ -8,13 +8,13 @@ struct Accessor {
 public:
     // Accessor inner types define
     enum class Type : int {
-        SCALAR = 0,
-        VEC2   = 1,
-        VEC3   = 2,
-        VEC4   = 3,
-        MAT2   = 4,
-        MAT3   = 5,
-        MAT4   = 6,
+        Scalar = 0,
+        Vec2   = 1,
+        Vec3   = 2,
+        Vec4   = 3,
+        Mat2   = 4,
+        Mat3   = 5,
+        Mat4   = 6,
     };
 
 public:

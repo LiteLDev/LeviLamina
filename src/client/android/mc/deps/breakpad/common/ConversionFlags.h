@@ -3,6 +3,6 @@
 #include "mc/_HeaderOutputPredefine.h"
 
 enum class ConversionFlags : uint {
-    strictConversion  = 0,
-    lenientConversion = 1,
+    StrictConversion  = 0,
+    LenientConversion = 1,
 };

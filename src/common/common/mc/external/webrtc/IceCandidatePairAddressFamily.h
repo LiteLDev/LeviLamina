@@ -5,10 +5,10 @@
 namespace webrtc {
 
 enum class IceCandidatePairAddressFamily : int {
-    kUnknown   = 0,
-    kIpv4      = 1,
-    kIpv6      = 2,
-    kNumValues = 3,
+    KUnknown   = 0,
+    KIpv4      = 1,
+    KIpv6      = 2,
+    KNumValues = 3,
 };
 
 }

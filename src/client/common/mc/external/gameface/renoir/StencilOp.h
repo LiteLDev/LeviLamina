@@ -5,14 +5,14 @@
 namespace renoir {
 
 enum class StencilOp : LL_PLATVAL_SC(uint, int){
-    STEO_Keep          = 0,
-    STEO_Zero          = 1,
-    STEO_Replace       = 2,
-    STEO_Invert        = 3,
-    STEO_Increment     = 4,
-    STEO_Decrement     = 5,
-    STEO_IncrementWrap = 6,
-    STEO_DecrementWrap = 7,
+    Keep          = 0,
+    Zero          = 1,
+    Replace       = 2,
+    Invert        = 3,
+    Increment     = 4,
+    Decrement     = 5,
+    IncrementWrap = 6,
+    DecrementWrap = 7,
 };
 
 }

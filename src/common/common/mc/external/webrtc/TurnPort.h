@@ -43,11 +43,11 @@ public:
 
     // TurnPort inner types define
     enum class PortState : LL_PLATVAL_CA(int, uint){
-        STATE_CONNECTING   = 0,
-        STATE_CONNECTED    = 1,
-        STATE_READY        = 2,
-        STATE_RECEIVEONLY  = 3,
-        STATE_DISCONNECTED = 4,
+        Connecting   = 0,
+        Connected    = 1,
+        Ready        = 2,
+        Receiveonly  = 3,
+        Disconnected = 4,
     };
 
     using AttemptedServerSet = ::std::set<::webrtc::SocketAddress>;

@@ -27,7 +27,7 @@ enum class DynamicTexture : uchar {
     LoadingScreenFont            = 19,
     Invalid                      = 20,
     JpegCommentWriter            = 21,
-    _count                       = 22,
+    Count                        = 22,
 };
 
 }

@@ -71,9 +71,9 @@ public:
     public:
         // StreamStats inner types define
         enum class StreamType : int {
-            kMedia   = 0,
-            kRtx     = 1,
-            kFlexfec = 2,
+            KMedia   = 0,
+            KRtx     = 1,
+            KFlexfec = 2,
         };
 
     public:

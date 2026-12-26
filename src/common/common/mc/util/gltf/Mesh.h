@@ -16,13 +16,13 @@ public:
     public:
         // Primitive inner types define
         enum class Mode : int {
-            POINT          = 0,
-            LINES          = 1,
-            LINE_LOOP      = 2,
-            LINE_STRIP     = 3,
-            TRIANGLES      = 4,
-            TRIANGLE_STRIP = 5,
-            TRIANGLE_FAN   = 6,
+            Point         = 0,
+            Lines         = 1,
+            LineLoop      = 2,
+            LineStrip     = 3,
+            Triangles     = 4,
+            TriangleStrip = 5,
+            TriangleFan   = 6,
         };
 
     public:

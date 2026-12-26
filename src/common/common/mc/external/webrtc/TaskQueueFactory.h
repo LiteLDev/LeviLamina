@@ -14,9 +14,9 @@ class TaskQueueFactory {
 public:
     // TaskQueueFactory inner types define
     enum class Priority : int {
-        NORMAL = 0,
-        HIGH   = 1,
-        LOW    = 2,
+        Normal = 0,
+        High   = 1,
+        Low    = 2,
     };
 
 public:

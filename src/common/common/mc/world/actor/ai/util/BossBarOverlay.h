@@ -3,9 +3,9 @@
 #include "mc/_HeaderOutputPredefine.h"
 
 enum class BossBarOverlay : uchar {
-    PROGRESS   = 0,
-    NOTCHED_6  = 1,
-    NOTCHED_10 = 2,
-    NOTCHED_12 = 3,
-    NOTCHED_20 = 4,
+    Progress  = 0,
+    Notched6  = 1,
+    Notched10 = 2,
+    Notched12 = 3,
+    Notched20 = 4,
 };

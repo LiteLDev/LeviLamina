@@ -16,13 +16,13 @@ class NautilusArmorItem : public ::Item {
 public:
     // NautilusArmorItem inner types define
     enum class Tier : int {
-        NONE      = 0,
-        COPPER    = 1,
-        IRON      = 2,
-        GOLD      = 3,
-        DIAMOND   = 4,
-        NETHERITE = 5,
-        COUNT     = 6,
+        None      = 0,
+        Copper    = 1,
+        Iron      = 2,
+        Gold      = 3,
+        Diamond   = 4,
+        Netherite = 5,
+        Count     = 6,
     };
 
 public:

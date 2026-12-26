@@ -3,15 +3,15 @@
 #include "mc/_HeaderOutputPredefine.h"
 
 enum class GameCommonInsetsType : uchar {
-    GAMECOMMON_INSETS_TYPE_CAPTION_BAR               = 0,
-    GAMECOMMON_INSETS_TYPE_DISPLAY_CUTOUT            = 1,
-    GAMECOMMON_INSETS_TYPE_IME                       = 2,
-    GAMECOMMON_INSETS_TYPE_MANDATORY_SYSTEM_GESTURES = 3,
-    GAMECOMMON_INSETS_TYPE_NAVIGATION_BARS           = 4,
-    GAMECOMMON_INSETS_TYPE_STATUS_BARS               = 5,
-    GAMECOMMON_INSETS_TYPE_SYSTEM_BARS               = 6,
-    GAMECOMMON_INSETS_TYPE_SYSTEM_GESTURES           = 7,
-    GAMECOMMON_INSETS_TYPE_TAPABLE_ELEMENT           = 8,
-    GAMECOMMON_INSETS_TYPE_WATERFALL                 = 9,
-    GAMECOMMON_INSETS_TYPE_COUNT                     = 10,
+    CaptionBar              = 0,
+    DisplayCutout           = 1,
+    Ime                     = 2,
+    MandatorySystemGestures = 3,
+    NavigationBars          = 4,
+    StatusBars              = 5,
+    SystemBars              = 6,
+    SystemGestures          = 7,
+    TapableElement          = 8,
+    Waterfall               = 9,
+    Count                   = 10,
 };

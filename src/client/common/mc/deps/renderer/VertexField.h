@@ -9,9 +9,9 @@ enum class VertexField : ushort {
     Color                 = 1,
     Normal                = 2,
     Tangent               = 3,
-    UV0                   = 4,
-    UV1                   = 5,
-    UV2                   = 6,
+    Uv0                   = 4,
+    Uv1                   = 5,
+    Uv2                   = 6,
     PBRTextureIdx         = 7,
     BoneId0               = 8,
     PreviousPosition      = 9,
@@ -20,7 +20,7 @@ enum class VertexField : ushort {
     HummingbirdAdditional = 12,
     Mers                  = 13,
     GeoType               = 14,
-    _count                = 15,
+    Count                 = 15,
     InvalidField          = 65535,
 };
 

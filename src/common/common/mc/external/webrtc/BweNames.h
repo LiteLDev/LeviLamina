@@ -5,11 +5,11 @@
 namespace webrtc {
 
 enum class BweNames : LL_PLATVAL_CA(int, uint){
-    kReceiverNoExtension     = 0,
-    kReceiverTOffset         = 1,
-    kReceiverAbsSendTime     = 2,
-    kSendSideTransportSeqNum = 3,
-    kBweNamesMax             = 4,
+    KReceiverNoExtension     = 0,
+    KReceiverTOffset         = 1,
+    KReceiverAbsSendTime     = 2,
+    KSendSideTransportSeqNum = 3,
+    KBweNamesMax             = 4,
 };
 
 }

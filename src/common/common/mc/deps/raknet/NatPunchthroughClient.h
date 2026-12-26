@@ -66,14 +66,14 @@ public:
     public:
         // SendPing inner types define
         enum class TestMode : LL_PLATVAL_CA(int, uint){
-            TESTING_INTERNAL_IPS                                      = 0,
-            WAITING_FOR_INTERNAL_IPS_RESPONSE                         = 1,
-            TESTING_EXTERNAL_IPS_FACILITATOR_PORT_TO_FACILITATOR_PORT = 2,
-            TESTING_EXTERNAL_IPS_1024_TO_FACILITATOR_PORT             = 3,
-            TESTING_EXTERNAL_IPS_FACILITATOR_PORT_TO_1024             = 4,
-            TESTING_EXTERNAL_IPS_1024_TO_1024                         = 5,
-            WAITING_AFTER_ALL_ATTEMPTS                                = 6,
-            PUNCHING_FIXED_PORT                                       = 7,
+            TestingInternalIps                                 = 0,
+            WaitingForInternalIpsResponse                      = 1,
+            TestingExternalIpsFacilitatorPortToFacilitatorPort = 2,
+            TestingExternalIps1024ToFacilitatorPort            = 3,
+            TestingExternalIpsFacilitatorPortTo1024            = 4,
+            TestingExternalIps1024To1024                       = 5,
+            WaitingAfterAllAttempts                            = 6,
+            PunchingFixedPort                                  = 7,
         };
 
     public:

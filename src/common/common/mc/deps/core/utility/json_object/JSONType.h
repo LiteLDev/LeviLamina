@@ -5,12 +5,12 @@
 namespace Bedrock::JSONObject {
 
 enum class JSONType : int {
-    NULL_TYPE = 0,
-    BOOLEAN   = 1,
-    NUMBER    = 2,
-    STRING    = 3,
-    ARRAY     = 4,
-    OBJECT    = 5,
+    NullType = 0,
+    Boolean  = 1,
+    Number   = 2,
+    String   = 3,
+    Array    = 4,
+    Object   = 5,
 };
 
 }

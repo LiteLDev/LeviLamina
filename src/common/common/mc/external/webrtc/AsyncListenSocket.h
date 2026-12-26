@@ -17,8 +17,8 @@ class AsyncListenSocket : public ::sigslot::has_slots<::sigslot::single_threaded
 public:
     // AsyncListenSocket inner types define
     enum class State : int {
-        kClosed = 0,
-        kBound  = 1,
+        KClosed = 0,
+        KBound  = 1,
     };
 
 public:

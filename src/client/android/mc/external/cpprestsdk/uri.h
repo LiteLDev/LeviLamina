@@ -16,12 +16,12 @@ public:
     public:
         // components inner types define
         enum class component : uint {
-            user_info = 0,
-            host      = 1,
-            path      = 2,
-            query     = 3,
-            fragment  = 4,
-            full_uri  = 5,
+            UserInfo = 0,
+            Host     = 1,
+            Path     = 2,
+            Query    = 3,
+            Fragment = 4,
+            FullUri  = 5,
         };
     };
 };

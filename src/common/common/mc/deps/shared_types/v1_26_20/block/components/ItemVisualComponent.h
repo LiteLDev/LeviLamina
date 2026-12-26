@@ -24,7 +24,7 @@ public:
 public:
     // member functions
     // NOLINTBEGIN
-    MCNAPI ~ItemVisualComponent();
+    LL_PLATVAL_CA(MCAPI, MCNAPI) ~ItemVisualComponent();
 
 #if !defined(LL_PLAT_A)
     MCFOLD bool operator==(::SharedTypes::v1_26_20::BlockDefinition::ItemVisualComponent const&) const;
@@ -76,7 +76,7 @@ public:
 public:
     // destructor thunk
     // NOLINTBEGIN
-    MCNAPI void $destructor();
+    LL_PLATVAL_CA(MCFOLD, MCNAPI) void $destructor();
     // NOLINTEND
 };
 

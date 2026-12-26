@@ -8,8 +8,8 @@ struct DeferredShadingParameters {
 public:
     // DeferredShadingParameters inner types define
     enum class DirectionalShadowsMode : int {
-        OFF      = 0,
-        CASCADED = 1,
+        Off      = 0,
+        Cascaded = 1,
     };
 };
 

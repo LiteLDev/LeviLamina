@@ -5,7 +5,7 @@
 enum class BlockSlot : int {
     None      = -1,
     Container = 0,
-    _count    = 1,
+    Count     = 1,
 };
 #if !defined(LL_PLAT_A)
 

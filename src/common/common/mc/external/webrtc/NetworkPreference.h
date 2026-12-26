@@ -5,8 +5,8 @@
 namespace webrtc {
 
 enum class NetworkPreference : int {
-    NEUTRAL       = 0,
-    NOT_PREFERRED = -1,
+    Neutral      = 0,
+    NotPreferred = -1,
 };
 
 }

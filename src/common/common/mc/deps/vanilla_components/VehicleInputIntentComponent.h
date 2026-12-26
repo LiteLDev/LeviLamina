@@ -15,7 +15,7 @@ public:
         MoveAndRotation                     = 0,
         MoveAndRotationFreeCameraControlled = 1,
         VerticalMovementAction              = 2,
-        _Count                              = 3,
+        Count                               = 3,
     };
 
     using DoControllersBitset = ::brstd::bitset<3, uchar>;

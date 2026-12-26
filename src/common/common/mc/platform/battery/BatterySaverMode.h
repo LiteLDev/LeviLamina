@@ -6,5 +6,5 @@ enum class BatterySaverMode : int {
     Unknown = 0,
     Off     = 1,
     On      = 2,
-    _count  = 3,
+    Count   = 3,
 };

@@ -5,8 +5,8 @@
 namespace QRCodeUtil {
 
 enum class ImageFormat : int {
-    PNG  = 0,
-    JPEG = 1,
+    Png  = 0,
+    Jpeg = 1,
 };
 
 }

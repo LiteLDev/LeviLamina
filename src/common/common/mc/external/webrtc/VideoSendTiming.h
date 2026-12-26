@@ -13,10 +13,10 @@ struct VideoSendTiming {
 public:
     // VideoSendTiming inner types define
     enum class TimingFrameFlags : uchar {
-        kNotTriggered     = 0,
-        kTriggeredByTimer = 1,
-        kTriggeredBySize  = 2,
-        kInvalid          = 255,
+        KNotTriggered     = 0,
+        KTriggeredByTimer = 1,
+        KTriggeredBySize  = 2,
+        KInvalid          = 255,
     };
 
 public:

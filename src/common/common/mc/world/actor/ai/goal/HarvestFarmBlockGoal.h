@@ -20,9 +20,9 @@ class HarvestFarmBlockGoal : public ::BaseMoveToBlockGoal {
 public:
     // HarvestFarmBlockGoal inner types define
     enum class Task : int {
-        NONE = -1,
-        REAP = 0,
-        SOW  = 1,
+        None = -1,
+        Reap = 0,
+        Sow  = 1,
     };
 
 public:

@@ -24,22 +24,22 @@ public:
     // AudioDeviceModule inner types define
 #if !defined(LL_PLAT_A)
     enum class AudioLayer : int {
-        kPlatformDefaultAudio                   = 0,
-        kWindowsCoreAudio                       = 1,
-        kWindowsCoreAudio2                      = 2,
-        kLinuxAlsaAudio                         = 3,
-        kLinuxPulseAudio                        = 4,
-        kAndroidJavaAudio                       = 5,
-        kAndroidOpenSLESAudio                   = 6,
-        kAndroidJavaInputAndOpenSLESOutputAudio = 7,
-        kAndroidAAudioAudio                     = 8,
-        kAndroidJavaInputAndAAudioOutputAudio   = 9,
-        kDummyAudio                             = 10,
+        KPlatformDefaultAudio                   = 0,
+        KWindowsCoreAudio                       = 1,
+        KWindowsCoreAudio2                      = 2,
+        KLinuxAlsaAudio                         = 3,
+        KLinuxPulseAudio                        = 4,
+        KAndroidJavaAudio                       = 5,
+        KAndroidOpenSLESAudio                   = 6,
+        KAndroidJavaInputAndOpenSLESOutputAudio = 7,
+        KAndroidAAudioAudio                     = 8,
+        KAndroidJavaInputAndAAudioOutputAudio   = 9,
+        KDummyAudio                             = 10,
     };
 
     enum class WindowsDeviceType : int {
-        kDefaultCommunicationDevice = -1,
-        kDefaultDevice              = -2,
+        KDefaultCommunicationDevice = -1,
+        KDefaultDevice              = -2,
     };
 #endif
 

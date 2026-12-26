@@ -17,8 +17,8 @@ class MinecraftWorkerPool {
 public:
     // MinecraftWorkerPool inner types define
     enum class UseAsyncOrDiskPoolForLoading : int {
-        USE_ASYNC = 0,
-        USE_DISK  = 1,
+        Async = 0,
+        Disk  = 1,
     };
 
 public:

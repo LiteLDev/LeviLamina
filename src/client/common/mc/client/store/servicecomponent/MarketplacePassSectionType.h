@@ -3,8 +3,8 @@
 #include "mc/_HeaderOutputPredefine.h"
 
 enum class MarketplacePassSectionType : int {
-    NOT_SPECIFIED = 0,
-    ICONS         = 1,
-    PACKS         = 2,
-    TEXT          = 3,
+    NotSpecified = 0,
+    Icons        = 1,
+    Packs        = 2,
+    Text         = 3,
 };

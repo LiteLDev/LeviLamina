@@ -5,9 +5,9 @@
 namespace pplx {
 
 enum class task_group_status : uint {
-    not_complete = 0,
-    completed    = 1,
-    canceled     = 2,
+    NotComplete = 0,
+    Completed   = 1,
+    Canceled    = 2,
 };
 
 }

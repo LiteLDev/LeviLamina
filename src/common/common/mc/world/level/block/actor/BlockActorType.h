@@ -63,5 +63,5 @@ enum class BlockActorType : uchar {
     CopperGolemStatue     = 60,
     PotentSulfurBlock     = 61,
     DataDriven            = 62,
-    _count                = 63,
+    Count                 = 63,
 };

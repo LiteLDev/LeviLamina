@@ -5,8 +5,8 @@
 namespace webrtc {
 
 enum class Base64DecodeOptions : uchar {
-    kStrict    = 0,
-    kForgiving = 1,
+    KStrict    = 0,
+    KForgiving = 1,
 };
 
 }

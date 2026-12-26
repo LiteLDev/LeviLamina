@@ -8,7 +8,7 @@ struct DLSSOptions {
 public:
     // DLSSOptions inner types define
     enum class Mode : int {
-        DLSS     = 0,
+        Dlss     = 0,
         Fallback = 1,
         Off      = 2,
         Count    = 3,

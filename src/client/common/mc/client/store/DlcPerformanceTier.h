@@ -11,6 +11,6 @@ enum class DlcPerformanceTier : int {
     High      = 5,
     SuperHigh = 6,
     TopTier   = 6,
-    COUNT     = 7,
-    _Unknown  = 8,
+    Count     = 7,
+    Unknown   = 8,
 };

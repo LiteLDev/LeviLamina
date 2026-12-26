@@ -21,10 +21,10 @@ public:
     public:
         // AsyncModelMaterial inner types define
         enum class ShaderType : uchar {
-            TERRAIN = 0,
-            ENTITY  = 1,
-            TEXT    = 2,
-            NONE    = 3,
+            Terrain = 0,
+            Entity  = 1,
+            Text    = 2,
+            None    = 3,
         };
     };
 

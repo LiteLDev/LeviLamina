@@ -9,7 +9,7 @@ enum class Tonemapper : int {
     ReinhardLuma      = 1,
     ReinhardLuminance = 2,
     Hable             = 3,
-    ACES              = 4,
+    Aces              = 4,
     Generic           = 5,
 };
 

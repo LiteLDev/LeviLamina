@@ -17,16 +17,16 @@ public:
 
     // ClientCompassService inner types define
     enum class CompassImages : int {
-        Body       = 0,
-        E          = 1,
-        N          = 2,
-        S          = 3,
-        W          = 4,
-        IX         = 5,
-        Z          = 6,
-        IZ         = 7,
-        X          = 8,
-        MAX_IMAGES = 9,
+        Body      = 0,
+        E         = 1,
+        N         = 2,
+        S         = 3,
+        W         = 4,
+        Ix        = 5,
+        Z         = 6,
+        Iz        = 7,
+        X         = 8,
+        MaxImages = 9,
     };
 
     struct ImageInfo {};

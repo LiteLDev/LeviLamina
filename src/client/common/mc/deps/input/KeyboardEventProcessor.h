@@ -8,9 +8,9 @@ class KeyboardEventProcessor {
 public:
     // KeyboardEventProcessor inner types define
     enum class InputOrigin : int {
-        UNKNOWN  = 0,
-        HARDWARE = 1,
-        VIRTUAL  = 2,
+        Unknown  = 0,
+        Hardware = 1,
+        Virtual  = 2,
     };
 
 public:

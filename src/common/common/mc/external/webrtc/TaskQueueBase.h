@@ -22,8 +22,8 @@ public:
 
     // TaskQueueBase inner types define
     enum class DelayPrecision : int {
-        kLow  = 0,
-        kHigh = 1,
+        KLow  = 0,
+        KHigh = 1,
     };
 
     class CurrentTaskQueueSetter : public ::ll::IndirectReturn<CurrentTaskQueueSetter> {

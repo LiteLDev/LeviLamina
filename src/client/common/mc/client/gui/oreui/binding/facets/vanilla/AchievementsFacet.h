@@ -25,8 +25,8 @@ class AchievementsFacet : public ::OreUI::FacetBase_DEPRECATED<::OreUI::Achievem
 public:
     // AchievementsFacet inner types define
     enum class AchievementFacetStatus : uchar {
-        LOADING = 0,
-        LOADED  = 1,
+        Loading = 0,
+        Loaded  = 1,
     };
 
 public:

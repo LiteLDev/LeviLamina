@@ -29,15 +29,15 @@ class VideoFrameBuffer : public ::webrtc::RefCountInterface {
 public:
     // VideoFrameBuffer inner types define
     enum class Type : int {
-        kNative = 0,
-        kI420   = 1,
-        kI420A  = 2,
-        kI422   = 3,
-        kI444   = 4,
-        kI010   = 5,
-        kI210   = 6,
-        kI410   = 7,
-        kNV12   = 8,
+        KNative = 0,
+        KI420   = 1,
+        KI420A  = 2,
+        KI422   = 3,
+        KI444   = 4,
+        KI010   = 5,
+        KI210   = 6,
+        KI410   = 7,
+        KNV12   = 8,
     };
 
 public:

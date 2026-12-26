@@ -8,22 +8,22 @@ struct Texture {
 public:
     // Texture inner types define
     enum class Format : int {
-        ALPHA           = 6406,
-        RGB             = 6407,
-        RGBA            = 6408,
-        LUMINANCE       = 6409,
-        LUMINANCE_ALPHA = 6410,
+        Alpha          = 6406,
+        Rgb            = 6407,
+        Rgba           = 6408,
+        Luminance      = 6409,
+        LuminanceAlpha = 6410,
     };
 
     enum class Target : int {
-        TEXTURE_2D = 3553,
+        Texture2d = 3553,
     };
 
     enum class Type : int {
-        UNSIGNED_BYTE          = 5121,
-        UNSIGNED_SHORT_5_6_5   = 33635,
-        UNSIGNED_SHORT_4_4_4_4 = 32819,
-        UNSIGNED_SHORT_5_5_5_1 = 32820,
+        Byte         = 5121,
+        Short5_6_5   = 33635,
+        Short4_4_4_4 = 32819,
+        Short5_5_5_1 = 32820,
     };
 
 public:

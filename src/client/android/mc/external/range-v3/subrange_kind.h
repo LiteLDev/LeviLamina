@@ -5,8 +5,8 @@
 namespace ranges {
 
 enum class subrange_kind : bool {
-    unsized = 0,
-    sized   = 1,
+    Unsized = 0,
+    Sized   = 1,
 };
 
 }

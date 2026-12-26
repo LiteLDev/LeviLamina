@@ -5,10 +5,10 @@
 namespace webrtc {
 
 enum class Priority : int {
-    kVeryLow = 0,
-    kLow     = 1,
-    kMedium  = 2,
-    kHigh    = 3,
+    KVeryLow = 0,
+    KLow     = 1,
+    KMedium  = 2,
+    KHigh    = 3,
 };
 
 }

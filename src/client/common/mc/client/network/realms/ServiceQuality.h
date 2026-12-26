@@ -5,11 +5,11 @@
 namespace Realms {
 
 enum class ServiceQuality : int {
-    PING_HIGH  = 1,
-    PING_MED   = 2,
-    PING_LOW   = 3,
-    PING_WORST = 4,
-    PING_NONE  = 5,
+    High  = 1,
+    Med   = 2,
+    Low   = 3,
+    Worst = 4,
+    None  = 5,
 };
 
 }

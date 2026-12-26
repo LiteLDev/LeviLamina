@@ -5,9 +5,9 @@
 namespace webrtc {
 
 enum class FecMechanism : int {
-    RED            = 0,
-    RED_AND_ULPFEC = 1,
-    FLEXFEC        = 2,
+    Red          = 0,
+    RedAndUlpfec = 1,
+    Flexfec      = 2,
 };
 
 }

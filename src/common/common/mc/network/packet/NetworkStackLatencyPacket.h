@@ -16,14 +16,7 @@ namespace Bedrock { template <typename T0, typename T1> class Result; }
 namespace cereal { struct ReflectionCtx; }
 // clang-format on
 
-class NetworkStackLatencyPacket : public ::Packet {
-public:
-    // member variables
-    // NOLINTBEGIN
-    ::NetworkStackLatencyPacketPayload mPayload;
-    ::SerializationMode                mSerializationMode;
-    // NOLINTEND
-
+class NetworkStackLatencyPacket : public ::ll::PayloadPacket<::NetworkStackLatencyPacketPayload> {
 public:
     template <typename... Args>
     NetworkStackLatencyPacket(Args&&... args)

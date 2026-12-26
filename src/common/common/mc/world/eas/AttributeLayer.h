@@ -22,7 +22,7 @@ public:
         UpdateLayerSettings = 1,
         UpdateAttribute     = 2,
         RemoveAttribute     = 3,
-        COUNT               = 4,
+        Count               = 4,
     };
 
 public:

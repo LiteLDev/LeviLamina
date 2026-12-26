@@ -5,7 +5,7 @@
 namespace PositionTrackingDB {
 
 enum class ResultCode : schar {
-    OK            = 0,
+    Ok            = 0,
     NotFound      = 1,
     UpdatePending = 2,
     Error         = 3,

@@ -19,16 +19,16 @@ struct Codec {
 public:
     // Codec inner types define
     enum class ResiliencyType : int {
-        kNone    = 0,
-        kRed     = 1,
-        kUlpfec  = 2,
-        kFlexfec = 3,
-        kRtx     = 4,
+        KNone    = 0,
+        KRed     = 1,
+        KUlpfec  = 2,
+        KFlexfec = 3,
+        KRtx     = 4,
     };
 
     enum class Type : int {
-        kAudio = 0,
-        kVideo = 1,
+        KAudio = 0,
+        KVideo = 1,
     };
 
 public:

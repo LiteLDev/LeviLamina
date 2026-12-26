@@ -8,12 +8,12 @@ class INIProperty {
 public:
     // INIProperty inner types define
     enum class PropertyType : int {
-        UNKNOWN = 0,
-        INT     = 1,
-        FLOAT   = 2,
-        BOOL    = 3,
-        STRING  = 4,
-        INVALID = 5,
+        Unknown = 0,
+        Int     = 1,
+        Float   = 2,
+        Bool    = 3,
+        String  = 4,
+        Invalid = 5,
     };
 
 public:

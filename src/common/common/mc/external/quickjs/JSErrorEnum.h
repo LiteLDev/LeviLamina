@@ -3,13 +3,13 @@
 #include "mc/_HeaderOutputPredefine.h"
 
 enum class JSErrorEnum : LL_PLATVAL_CA(int, uint){
-    JS_EVAL_ERROR         = 0,
-    JS_RANGE_ERROR        = 1,
-    JS_REFERENCE_ERROR    = 2,
-    JS_SYNTAX_ERROR       = 3,
-    JS_TYPE_ERROR         = 4,
-    JS_URI_ERROR          = 5,
-    JS_INTERNAL_ERROR     = 6,
-    JS_AGGREGATE_ERROR    = 7,
-    JS_NATIVE_ERROR_COUNT = 8,
+    EvalError        = 0,
+    RangeError       = 1,
+    ReferenceError   = 2,
+    SyntaxError      = 3,
+    TypeError        = 4,
+    UriError         = 5,
+    InternalError    = 6,
+    AggregateError   = 7,
+    NativeErrorCount = 8,
 };

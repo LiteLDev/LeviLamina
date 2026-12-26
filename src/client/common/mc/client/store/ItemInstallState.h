@@ -6,5 +6,5 @@ enum class ItemInstallState : int {
     NotInstalled    = 0,
     Installed       = 1,
     UpdateAvailable = 2,
-    _Unknown        = 3,
+    Unknown         = 3,
 };

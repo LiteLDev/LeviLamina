@@ -6,7 +6,7 @@ namespace dragon::materials {
 
 enum class TextureBindType : uchar {
     Sampler = 0,
-    UAV     = 1,
+    Uav     = 1,
 };
 
 }

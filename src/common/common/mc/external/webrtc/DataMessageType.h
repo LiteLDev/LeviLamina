@@ -5,9 +5,9 @@
 namespace webrtc {
 
 enum class DataMessageType : int {
-    kText    = 0,
-    kBinary  = 1,
-    kControl = 2,
+    KText    = 0,
+    KBinary  = 1,
+    KControl = 2,
 };
 
 }

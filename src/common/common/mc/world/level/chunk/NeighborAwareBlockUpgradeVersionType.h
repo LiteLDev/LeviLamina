@@ -10,6 +10,6 @@ enum class NeighborAwareBlockUpgradeVersionType : int {
     ThinFenceAndTripWireBlock = 4,
     RedstoneWireBlock         = 5,
     ChorusPlantAndFireBlock   = 6,
-    _Count                    = 7,
+    Count                     = 7,
     Latest                    = 6,
 };

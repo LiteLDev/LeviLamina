@@ -34,7 +34,7 @@ public:
         Countdown   = 11,
         WorldPos    = 12,
         Vec3        = 13,
-        _count      = 14,
+        Count       = 14,
     };
 
     struct Names {

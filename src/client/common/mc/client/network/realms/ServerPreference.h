@@ -5,9 +5,9 @@
 namespace Realms {
 
 enum class ServerPreference : int {
-    AUTOMATIC_FIRST_JOIN = 0,
-    AUTOMATIC_OWNER      = 1,
-    MANUAL               = 2,
+    AutomaticFirstJoin = 0,
+    AutomaticOwner     = 1,
+    Manual             = 2,
 };
 
 }

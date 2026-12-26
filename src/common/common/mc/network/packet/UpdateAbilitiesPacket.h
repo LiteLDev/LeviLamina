@@ -17,14 +17,7 @@ namespace Bedrock { template <typename T0, typename T1> class Result; }
 namespace cereal { struct ReflectionCtx; }
 // clang-format on
 
-class UpdateAbilitiesPacket : public ::Packet {
-public:
-    // member variables
-    // NOLINTBEGIN
-    ::UpdateAbilitiesPacketPayload mPayload;
-    ::SerializationMode            mSerializationMode;
-    // NOLINTEND
-
+class UpdateAbilitiesPacket : public ::ll::PayloadPacket<::UpdateAbilitiesPacketPayload> {
 public:
     UpdateAbilitiesPacket(ActorUniqueID targetPlayer, LayeredAbilities const& layeredAbilities)
     : mSerializationMode(SerializationMode::SideBySide_LogOnMismatch) {

@@ -5,5 +5,5 @@
 enum class HandSlot : uchar {
     Mainhand = 0,
     Offhand  = 1,
-    _count   = 2,
+    Count    = 2,
 };

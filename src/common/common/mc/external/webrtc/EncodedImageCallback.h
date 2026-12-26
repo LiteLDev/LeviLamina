@@ -19,16 +19,16 @@ public:
 
     // EncodedImageCallback inner types define
     enum class DropReason : uchar {
-        kDroppedByMediaOptimizations = 0,
-        kDroppedByEncoder            = 1,
+        KDroppedByMediaOptimizations = 0,
+        KDroppedByEncoder            = 1,
     };
 
     struct Result {
     public:
         // Result inner types define
         enum class Error : LL_PLATVAL_CA(int, uint){
-            OK                = 0,
-            ERROR_SEND_FAILED = 1,
+            Ok              = 0,
+            ErrorSendFailed = 1,
         };
 
     public:

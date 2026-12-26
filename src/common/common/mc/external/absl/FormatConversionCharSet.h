@@ -5,12 +5,12 @@
 namespace absl {
 
 enum class FormatConversionCharSet : uint64 {
-    c         = 1ull << 1,
-    s         = 1ull << 2,
-    d         = 1ull << 3,
-    i         = 1ull << 4,
-    o         = 1ull << 5,
-    u         = 1ull << 6,
+    C         = 1ull << 1,
+    S         = 1ull << 2,
+    D         = 1ull << 3,
+    I         = 1ull << 4,
+    O         = 1ull << 5,
+    U         = 1ull << 6,
     x         = 1ull << 7,
     X         = 1ull << 8,
     f         = 1ull << 9,
@@ -21,15 +21,15 @@ enum class FormatConversionCharSet : uint64 {
     G         = 1ull << 14,
     a         = 1ull << 15,
     A         = 1ull << 16,
-    n         = 1ull << 17,
-    p         = 1ull << 18,
-    v         = 1ull << 19,
-    kStar     = 1ull << 0,
-    kIntegral = d | i | o | u | x | X,
-    kFloating = f | F | e | E | g | G | a | A,
-    kNumeric  = d | i | o | u | x | X | f | F | e | E | g | G | a | A,
-    kString   = 1ull << 2,
-    kPointer  = 1ull << 18,
+    N         = 1ull << 17,
+    P         = 1ull << 18,
+    V         = 1ull << 19,
+    KStar     = 1ull << 0,
+    KIntegral = D | I | O | U | x | X,
+    KFloating = f | F | e | E | g | G | a | A,
+    KNumeric  = D | I | O | U | x | X | f | F | e | E | g | G | a | A,
+    KString   = 1ull << 2,
+    KPointer  = 1ull << 18,
 };
 
 }

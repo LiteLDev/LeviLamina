@@ -12,7 +12,7 @@ enum class SerializationTraits : uchar {
     NoSizeCompression      = 1 << 3,
     SkipAlsoReadAs         = 1 << 4,
     AllowUnknownEnumValues = 1 << 5,
-    _entt_enum_as_bitmask  = 255,
+    EnttEnumAsBitmask      = 255,
 };
 
 }

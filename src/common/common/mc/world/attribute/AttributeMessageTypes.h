@@ -5,8 +5,8 @@
 namespace AttributeMessageTypes {
 
 enum : LL_PLATVAL_CA(int, uint){
-    EXHAUSTION = 0,
-    COUNT      = 1,
+    Exhaustion = 0,
+    Count      = 1,
 };
 
 }

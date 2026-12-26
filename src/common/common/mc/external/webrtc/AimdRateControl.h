@@ -18,9 +18,9 @@ class AimdRateControl {
 public:
     // AimdRateControl inner types define
     enum class RateControlState : int {
-        kRcHold     = 0,
-        kRcIncrease = 1,
-        kRcDecrease = 2,
+        KRcHold     = 0,
+        KRcIncrease = 1,
+        KRcDecrease = 2,
     };
 
 public:

@@ -4,7 +4,7 @@
 
 enum class TabbedUpsellScreenDefaultTab : int {
     Minecraft    = 0,
-    XBL          = 1,
+    Xbl          = 1,
     Achievements = 2,
     Multiplayer  = 3,
     Server       = 4,

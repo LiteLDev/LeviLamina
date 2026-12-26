@@ -5,7 +5,7 @@
 namespace Editor::Namespaces {
 
 enum class NameValidationResult : int {
-    OK               = 0,
+    Ok               = 0,
     MissingNamespace = 1,
     MissingName      = 2,
     InvalidNamespace = 3,

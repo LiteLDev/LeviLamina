@@ -5,10 +5,10 @@
 namespace Json {
 
 enum class CommentPlacement : LL_PLATVAL_CA(int, uint){
-    commentBefore            = 0,
-    commentAfterOnSameLine   = 1,
-    commentAfter             = 2,
-    numberOfCommentPlacement = 3,
+    CommentBefore            = 0,
+    CommentAfterOnSameLine   = 1,
+    CommentAfter             = 2,
+    NumberOfCommentPlacement = 3,
 };
 
 }

@@ -17,11 +17,11 @@ class PacketSocketFactory {
 public:
     // PacketSocketFactory inner types define
     enum class Options : LL_PLATVAL_CA(int, uint){
-        OPT_STUN         = LL_PLATVAL_CA(1, 1u) << 2,
-        OPT_TLS          = LL_PLATVAL_CA(1, 1u) << 1,
-        OPT_TLS_FAKE     = LL_PLATVAL_CA(1, 1u) << 0,
-        OPT_TLS_INSECURE = LL_PLATVAL_CA(1, 1u) << 3,
-        OPT_SSLTCP       = LL_PLATVAL_CA(1, 1u) << 0,
+        Stun        = LL_PLATVAL_CA(1, 1u) << 2,
+        Tls         = LL_PLATVAL_CA(1, 1u) << 1,
+        TlsFake     = LL_PLATVAL_CA(1, 1u) << 0,
+        TlsInsecure = LL_PLATVAL_CA(1, 1u) << 3,
+        Ssltcp      = LL_PLATVAL_CA(1, 1u) << 0,
     };
 
 public:

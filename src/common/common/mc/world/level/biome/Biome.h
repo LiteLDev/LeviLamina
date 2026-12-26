@@ -30,10 +30,10 @@ class Biome {
 public:
     // Biome inner types define
     enum class BiomeTempCategory : int {
-        OCEAN  = 0,
-        COLD   = 1,
-        MEDIUM = 2,
-        WARM   = 3,
+        Ocean  = 0,
+        Cold   = 1,
+        Medium = 2,
+        Warm   = 3,
     };
 
 public:

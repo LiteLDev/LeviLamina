@@ -8,7 +8,7 @@ enum class OptionalField : uchar {
     TextureShift = 0,
     Pbr          = 1,
     GeoType      = 2,
-    _count       = 3,
+    Count        = 3,
 };
 
 }

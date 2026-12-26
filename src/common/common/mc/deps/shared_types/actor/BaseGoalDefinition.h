@@ -13,11 +13,11 @@ struct BaseGoalDefinition {
 public:
     // BaseGoalDefinition inner types define
     enum class Flag : int {
-        none                  = 0,
-        move                  = 1,
-        look                  = 2,
-        jump                  = 4,
-        _entt_enum_as_bitmask = 5,
+        None              = 0,
+        Move              = 1,
+        Look              = 2,
+        Jump              = 4,
+        EnttEnumAsBitmask = 5,
     };
 
 public:

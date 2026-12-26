@@ -5,7 +5,7 @@
 namespace GameEventConfig {
 
 enum class GameEventType : int {
-    _Invalid                    = 0,
+    Invalid                     = 0,
     BlockActivate               = 1,
     BlockAttach                 = 2,
     BlockChange                 = 3,
@@ -71,7 +71,7 @@ enum class GameEventType : int {
     Swim                        = 63,
     Teleport                    = 64,
     Unequip                     = 65,
-    _Count                      = 66,
+    Count                       = 66,
 };
 
 }

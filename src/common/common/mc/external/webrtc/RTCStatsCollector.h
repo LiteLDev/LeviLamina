@@ -109,9 +109,9 @@ public:
     public:
         // RequestInfo inner types define
         enum class FilterMode : int {
-            kAll              = 0,
-            kSenderSelector   = 1,
-            kReceiverSelector = 2,
+            KAll              = 0,
+            KSenderSelector   = 1,
+            KReceiverSelector = 2,
         };
 
     public:

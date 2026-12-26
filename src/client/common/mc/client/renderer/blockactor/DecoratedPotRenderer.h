@@ -31,7 +31,7 @@ public:
     // DecoratedPotRenderer inner types define
     enum class ModelMaterial : int {
         InWorld = 0,
-        GUI     = 1,
+        Gui     = 1,
     };
 
 public:

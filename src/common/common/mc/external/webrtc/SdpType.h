@@ -5,10 +5,10 @@
 namespace webrtc {
 
 enum class SdpType : int {
-    kOffer    = 0,
-    kPrAnswer = 1,
-    kAnswer   = 2,
-    kRollback = 3,
+    KOffer    = 0,
+    KPrAnswer = 1,
+    KAnswer   = 2,
+    KRollback = 3,
 };
 
 }

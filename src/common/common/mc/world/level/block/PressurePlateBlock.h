@@ -18,9 +18,9 @@ class PressurePlateBlock : public ::BasePressurePlateBlock {
 public:
     // PressurePlateBlock inner types define
     enum class Sensitivity : int {
-        EVERYTHING = 0,
-        MOBS       = 1,
-        PLAYERS    = 2,
+        Everything = 0,
+        Mobs       = 1,
+        Players    = 2,
     };
 
 public:

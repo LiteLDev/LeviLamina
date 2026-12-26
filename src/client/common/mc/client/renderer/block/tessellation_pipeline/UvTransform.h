@@ -12,10 +12,10 @@ class UvTransform {
 public:
     // UvTransform inner types define
     enum class BoxType : uchar {
-        CUSTOM_BOX_WITH_LEGACY_TOP_ROTATION = 0,
-        CUSTOM_BOX_NO_LEGACY_TOP_ROTATION   = 1,
-        MINECRAFT_FULL_BLOCK_V1             = 2,
-        MINECRAFT_FULL_BLOCK                = 3,
+        CustomBoxWithLegacyTopRotation = 0,
+        CustomBoxNoLegacyTopRotation   = 1,
+        MinecraftFullBlockV1           = 2,
+        MinecraftFullBlock             = 3,
     };
 
 public:

@@ -16,7 +16,7 @@ enum class RenderState : ushort {
     InvertCulling         = 1 << 7,
     EnableStencilTest     = 1 << 8,
     EnableAlphaToCoverage = 1 << 9,
-    _count                = DisableDepthTest | EnableAlphaToCoverage,
+    Count                 = DisableDepthTest | EnableAlphaToCoverage,
 };
 
 }

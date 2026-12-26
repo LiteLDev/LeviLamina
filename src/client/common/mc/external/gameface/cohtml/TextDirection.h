@@ -5,8 +5,8 @@
 namespace cohtml::i18n {
 
 enum class TextDirection : int {
-    LTR     = 0,
-    RTL     = 1,
+    Ltr     = 0,
+    Rtl     = 1,
     Mixed   = 2,
     Neutral = 3,
 };

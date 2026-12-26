@@ -18,9 +18,9 @@ class ReceivedIpPacket {
 public:
     // ReceivedIpPacket inner types define
     enum class DecryptionInfo : LL_PLATVAL_CA(int, uint){
-        kNotDecrypted  = 0,
-        kDtlsDecrypted = 1,
-        kSrtpEncrypted = 2,
+        KNotDecrypted  = 0,
+        KDtlsDecrypted = 1,
+        KSrtpEncrypted = 2,
     };
 
 public:

@@ -35,8 +35,8 @@ MCNAPI ::SwappyThreadFunctions const*& s_ext_thread_manager();
 namespace swappy {
 
 enum : uint {
-    ANATIVEWINDOW_FRAME_RATE_COMPATIBILITY_DEFAULT      = 0,
-    ANATIVEWINDOW_FRAME_RATE_COMPATIBILITY_FIXED_SOURCE = 1,
+    Default     = 0,
+    FixedSource = 1,
 };
 
 }

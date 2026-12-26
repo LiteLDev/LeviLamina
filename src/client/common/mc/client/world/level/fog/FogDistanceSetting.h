@@ -9,8 +9,8 @@ struct FogDistanceSetting {
 public:
     // FogDistanceSetting inner types define
     enum class DistanceType : int {
-        FIXED  = 0,
-        RENDER = 1,
+        Fixed  = 0,
+        Render = 1,
     };
 
 public:

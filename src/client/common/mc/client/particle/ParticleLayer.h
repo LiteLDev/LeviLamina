@@ -7,5 +7,5 @@ enum class ParticleLayer : int {
     AlphaTested = 1,
     Blend       = 2,
     Invisible   = 3,
-    _count      = 4,
+    Count       = 4,
 };

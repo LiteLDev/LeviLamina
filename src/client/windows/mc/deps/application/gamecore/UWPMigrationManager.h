@@ -29,10 +29,10 @@ public:
     };
 
     enum class Status : int {
-        NONE           = 0,
-        SUCCESS        = 1,
-        MIGRATIONERROR = 2,
-        CRITICALERROR  = 3,
+        None           = 0,
+        Success        = 1,
+        Migrationerror = 2,
+        Criticalerror  = 3,
     };
 
     struct MoveOperation {

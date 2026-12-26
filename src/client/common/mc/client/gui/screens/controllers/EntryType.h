@@ -9,5 +9,5 @@ enum class EntryType : int {
     PlatformOnline  = 3,
     LinkedOffline   = 4,
     LinkedOnline    = 5,
-    COUNT           = 6,
+    Count           = 6,
 };

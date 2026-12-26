@@ -5,10 +5,10 @@
 namespace webrtc {
 
 enum class IceRegatheringReason : int {
-    NETWORK_CHANGE     = 0,
-    NETWORK_FAILURE    = 1,
-    OCCASIONAL_REFRESH = 2,
-    MAX_VALUE          = 3,
+    NetworkChange     = 0,
+    NetworkFailure    = 1,
+    OccasionalRefresh = 2,
+    MaxValue          = 3,
 };
 
 }

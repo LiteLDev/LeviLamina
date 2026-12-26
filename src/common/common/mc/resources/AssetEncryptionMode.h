@@ -3,6 +3,6 @@
 #include "mc/_HeaderOutputPredefine.h"
 
 enum class AssetEncryptionMode : uchar {
-    CFB = 0,
-    CTR = 1,
+    Cfb = 0,
+    Ctr = 1,
 };

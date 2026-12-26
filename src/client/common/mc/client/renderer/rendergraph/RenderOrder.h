@@ -25,9 +25,9 @@ public:
 
         // PassRegistry inner types define
         enum class FrameBufferRequirement : int {
-            UNSPECIFIED = 0,
-            FORBIDDEN   = 1,
-            REQUIRED    = 2,
+            Unspecified = 0,
+            Forbidden   = 1,
+            Required    = 2,
         };
 
         struct FrameBufferTextureBinding {};

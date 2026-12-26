@@ -5,7 +5,7 @@
 namespace Editor {
 
 enum class StructureSource : int {
-    BP            = 0,
+    Bp            = 0,
     EditorProject = 1,
     File          = 2,
     Level         = 3,

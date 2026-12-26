@@ -7,7 +7,7 @@ namespace IPJSC {
 enum class Inputs : uchar {
     None = 0,
     Port = 1,
-    ID   = 2,
+    Id   = 2,
 };
 
 }

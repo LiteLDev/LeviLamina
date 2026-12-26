@@ -19,30 +19,30 @@ public:
 
     // Socket inner types define
     enum class ConnState : LL_PLATVAL_CA(int, uint){
-        CS_CLOSED     = 0,
-        CS_CONNECTING = 1,
-        CS_CONNECTED  = 2,
+        Closed     = 0,
+        Connecting = 1,
+        Connected  = 2,
     };
 
     enum class Option : LL_PLATVAL_CA(int, uint){
-        OPT_DONTFRAGMENT         = 0,
-        OPT_RCVBUF               = 1,
-        OPT_SNDBUF               = 2,
-        OPT_NODELAY              = 3,
-        OPT_IPV6_V6ONLY          = 4,
-        OPT_DSCP                 = 5,
-        OPT_RTP_SENDTIME_EXTN_ID = 6,
-        OPT_SEND_ECN             = 7,
-        OPT_RECV_ECN             = 8,
-        OPT_KEEPALIVE            = 9,
-        OPT_TCP_KEEPCNT          = 10,
-        OPT_TCP_KEEPIDLE         = 11,
-        OPT_TCP_KEEPINTVL        = 12,
-        OPT_TCP_USER_TIMEOUT     = 13,
-        OPT_BROADCAST            = 14,
-        OPT_IPV6_JOIN_GROUP      = 15,
-        OPT_IPV6_MULTICAST_LOOP  = 16,
-        OPT_IPV6_MULTICAST_IF    = 17,
+        Dontfragment      = 0,
+        Rcvbuf            = 1,
+        Sndbuf            = 2,
+        Nodelay           = 3,
+        Ipv6V6only        = 4,
+        Dscp              = 5,
+        RtpSendtimeExtnId = 6,
+        SendEcn           = 7,
+        RecvEcn           = 8,
+        Keepalive         = 9,
+        TcpKeepcnt        = 10,
+        TcpKeepidle       = 11,
+        TcpKeepintvl      = 12,
+        TcpUserTimeout    = 13,
+        Broadcast         = 14,
+        Ipv6JoinGroup     = 15,
+        Ipv6MulticastLoop = 16,
+        Ipv6MulticastIf   = 17,
     };
 
     struct ReceiveBuffer {

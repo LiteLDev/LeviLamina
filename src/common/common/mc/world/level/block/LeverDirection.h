@@ -11,5 +11,5 @@ enum class LeverDirection : int {
     UpNorthSouth   = 5,
     UpEastWest     = 6,
     DownNorthSouth = 7,
-    _count         = 8,
+    Count          = 8,
 };

@@ -16,7 +16,7 @@ public:
     enum class TextureId : int {
         None   = 0,
         Frozen = 1,
-        _count = 2,
+        Count  = 2,
     };
 
 public:

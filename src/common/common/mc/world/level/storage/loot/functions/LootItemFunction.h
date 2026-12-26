@@ -55,7 +55,7 @@ public:
         SetArmorTrim             = 24,
         SetPotion                = 25,
         CarryOverBlockEntityData = 26,
-        _count                   = 27,
+        Count                    = 27,
     };
 
     struct ApplyArguments {

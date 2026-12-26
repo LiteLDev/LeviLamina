@@ -17,11 +17,11 @@ class DtlsStunPiggybackController {
 public:
     // DtlsStunPiggybackController inner types define
     enum class State : int {
-        TENTATIVE = 0,
-        CONFIRMED = 1,
-        PENDING   = 2,
-        COMPLETE  = 3,
-        OFF       = 4,
+        Tentative = 0,
+        Confirmed = 1,
+        Pending   = 2,
+        Complete  = 3,
+        Off       = 4,
     };
 
 public:

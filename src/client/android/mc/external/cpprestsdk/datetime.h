@@ -8,8 +8,8 @@ class datetime {
 public:
     // datetime inner types define
     enum class date_format : uint {
-        RFC_1123 = 0,
-        ISO_8601 = 1,
+        Rfc1123 = 0,
+        Iso8601 = 1,
     };
 };
 

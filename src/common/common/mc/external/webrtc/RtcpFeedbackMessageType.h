@@ -5,9 +5,9 @@
 namespace webrtc {
 
 enum class RtcpFeedbackMessageType : int {
-    GENERIC_NACK = 0,
-    PLI          = 1,
-    FIR          = 2,
+    GenericNack = 0,
+    Pli         = 1,
+    Fir         = 2,
 };
 
 }

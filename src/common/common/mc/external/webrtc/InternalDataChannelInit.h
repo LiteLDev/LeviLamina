@@ -11,9 +11,9 @@ struct InternalDataChannelInit : public ::webrtc::DataChannelInit {
 public:
     // InternalDataChannelInit inner types define
     enum class OpenHandshakeRole : LL_PLATVAL_CA(int, uint){
-        kOpener = 0,
-        kAcker  = 1,
-        kNone   = 2,
+        KOpener = 0,
+        KAcker  = 1,
+        KNone   = 2,
     };
 
 public:

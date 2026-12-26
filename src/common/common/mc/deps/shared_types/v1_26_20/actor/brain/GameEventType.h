@@ -8,7 +8,7 @@ enum class GameEventType : uchar {
     All        = 0,
     GoatHorn   = 1,
     Instrument = 2,
-    _count     = 3,
+    Count      = 3,
 };
 
 }

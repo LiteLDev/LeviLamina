@@ -19,8 +19,8 @@ struct StructurePlaceSettings {
 public:
     // StructurePlaceSettings inner types define
     enum class RetainLiquid : LL_PLATVAL_CA(int, uint){
-        REMOVE = 0,
-        RETAIN = 1,
+        Remove = 0,
+        Retain = 1,
     };
 
 public:

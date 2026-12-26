@@ -12,8 +12,8 @@ class MediaStreamTrackInterface : public ::webrtc::RefCountInterface, public ::w
 public:
     // MediaStreamTrackInterface inner types define
     enum class TrackState : LL_PLATVAL_CA(int, uint){
-        kLive  = 0,
-        kEnded = 1,
+        KLive  = 0,
+        KEnded = 1,
     };
 
 public:

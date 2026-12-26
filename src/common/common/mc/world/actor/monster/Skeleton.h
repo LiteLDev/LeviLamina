@@ -24,11 +24,11 @@ class Skeleton : public ::HumanoidMonster {
 public:
     // Skeleton inner types define
     enum class SkeletonType : LL_PLATVAL_CA(int, uint){
-        DEFAULT = 0,
-        WITHER  = 1,
-        STRAY   = 2,
-        BOGGED  = 3,
-        PARCHED = 4,
+        Default = 0,
+        Wither  = 1,
+        Stray   = 2,
+        Bogged  = 3,
+        Parched = 4,
     };
 
 public:

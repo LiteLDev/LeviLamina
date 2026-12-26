@@ -5,9 +5,9 @@
 namespace webrtc {
 
 enum class InterLayerPredMode : int {
-    kOff      = 0,
-    kOn       = 1,
-    kOnKeyPic = 2,
+    KOff      = 0,
+    KOn       = 1,
+    KOnKeyPic = 2,
 };
 
 }

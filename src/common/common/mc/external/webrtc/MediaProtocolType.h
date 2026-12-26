@@ -5,9 +5,9 @@
 namespace webrtc {
 
 enum class MediaProtocolType : int {
-    kRtp   = 0,
-    kSctp  = 1,
-    kOther = 2,
+    KRtp   = 0,
+    KSctp  = 1,
+    KOther = 2,
 };
 
 }

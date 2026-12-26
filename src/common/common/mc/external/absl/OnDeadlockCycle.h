@@ -5,9 +5,9 @@
 namespace absl {
 
 enum class OnDeadlockCycle : int {
-    kIgnore = 0,
-    kReport = 1,
-    kAbort  = 2,
+    KIgnore = 0,
+    KReport = 1,
+    KAbort  = 2,
 };
 
 }

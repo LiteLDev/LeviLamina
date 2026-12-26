@@ -37,10 +37,10 @@ public:
     public:
         // PortData inner types define
         enum class State : LL_PLATVAL_CA(int, uint){
-            STATE_INPROGRESS = 0,
-            STATE_COMPLETE   = 1,
-            STATE_ERROR      = 2,
-            STATE_PRUNED     = 3,
+            Inprogress = 0,
+            Complete   = 1,
+            Error      = 2,
+            Pruned     = 3,
         };
 
     public:

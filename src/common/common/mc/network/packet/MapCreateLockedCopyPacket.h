@@ -16,14 +16,7 @@ namespace Bedrock { template <typename T0, typename T1> class Result; }
 namespace cereal { struct ReflectionCtx; }
 // clang-format on
 
-class MapCreateLockedCopyPacket : public ::Packet {
-public:
-    // member variables
-    // NOLINTBEGIN
-    ::MapCreateLockedCopyPacketPayload mPayload;
-    ::SerializationMode                mSerializationMode;
-    // NOLINTEND
-
+class MapCreateLockedCopyPacket : public ::ll::PayloadPacket<::MapCreateLockedCopyPacketPayload> {
 public:
     // virtual functions
     // NOLINTBEGIN

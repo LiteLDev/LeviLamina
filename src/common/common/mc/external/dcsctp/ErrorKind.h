@@ -5,15 +5,15 @@
 namespace dcsctp {
 
 enum class ErrorKind : int {
-    kNoError              = 0,
-    kTooManyRetries       = 1,
-    kNotConnected         = 2,
-    kParseFailed          = 3,
-    kWrongSequence        = 4,
-    kPeerReported         = 5,
-    kProtocolViolation    = 6,
-    kResourceExhaustion   = 7,
-    kUnsupportedOperation = 8,
+    KNoError              = 0,
+    KTooManyRetries       = 1,
+    KNotConnected         = 2,
+    KParseFailed          = 3,
+    KWrongSequence        = 4,
+    KPeerReported         = 5,
+    KProtocolViolation    = 6,
+    KResourceExhaustion   = 7,
+    KUnsupportedOperation = 8,
 };
 
 }

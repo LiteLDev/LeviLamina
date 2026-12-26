@@ -17,7 +17,7 @@ enum class InputSemantic : uchar {
     FrontFacing  = 9,
     VertexId     = 10,
     InstanceId   = 11,
-    COUNT        = 12,
+    Count        = 12,
 };
 
 }

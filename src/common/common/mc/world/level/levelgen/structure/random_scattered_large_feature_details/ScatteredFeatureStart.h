@@ -17,10 +17,10 @@ class ScatteredFeatureStart : public ::StructureStart {
 public:
     // ScatteredFeatureStart inner types define
     enum class Type : LL_PLATVAL_CA(int, uint){
-        JUNGLE_PYRAMID = 0,
-        SWAMPLAND_HUT  = 1,
-        DESERT_PYRAMID = 2,
-        IGLOO          = 3,
+        JunglePyramid = 0,
+        SwamplandHut  = 1,
+        DesertPyramid = 2,
+        Igloo         = 3,
     };
 
 public:

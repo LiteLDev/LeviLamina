@@ -16,11 +16,11 @@ public:
     enum class Type : int {
         Xbox    = 0,
         Switch  = 1,
-        PS4     = 2,
+        Ps4     = 2,
         WiiU    = 3,
         Mock    = 4,
         Unknown = 5,
-        PS5     = 6,
+        Ps5     = 6,
     };
 };
 

@@ -3,6 +3,6 @@
 #include "mc/_HeaderOutputPredefine.h"
 
 enum class BrotliRunningUncompressedState : int {
-    BROTLI_STATE_UNCOMPRESSED_NONE  = 0,
-    BROTLI_STATE_UNCOMPRESSED_WRITE = 1,
+    None  = 0,
+    Write = 1,
 };

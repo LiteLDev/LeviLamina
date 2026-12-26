@@ -18,6 +18,12 @@ public:
     // clang-format on
 
     // UntypedFunction inner types define
+#if !defined(LL_PLAT_A)
+    enum : uint64 {
+        KInlineStorageSize = 32,
+    };
+#endif
+
     struct FunctionPointerUntypedFunctionArgs {
     public:
         // member variables

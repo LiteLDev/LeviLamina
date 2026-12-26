@@ -5,12 +5,12 @@
 namespace webrtc {
 
 enum class IPAddressType : int {
-    kUnknown  = 0,
-    kAny      = 1,
-    kLoopback = 2,
-    kPrivate  = 3,
-    kPublic   = 4,
-    kMaxValue = 4,
+    KUnknown  = 0,
+    KAny      = 1,
+    KLoopback = 2,
+    KPrivate  = 3,
+    KPublic   = 4,
+    KMaxValue = 4,
 };
 
 }

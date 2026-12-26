@@ -5,12 +5,12 @@
 namespace webrtc {
 
 enum class H264Profile : int {
-    kProfileConstrainedBaseline = 0,
-    kProfileBaseline            = 1,
-    kProfileMain                = 2,
-    kProfileConstrainedHigh     = 3,
-    kProfileHigh                = 4,
-    kProfilePredictiveHigh444   = 5,
+    KProfileConstrainedBaseline = 0,
+    KProfileBaseline            = 1,
+    KProfileMain                = 2,
+    KProfileConstrainedHigh     = 3,
+    KProfileHigh                = 4,
+    KProfilePredictiveHigh444   = 5,
 };
 
 }

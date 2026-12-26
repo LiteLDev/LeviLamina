@@ -35,7 +35,7 @@ public:
         GenTimeSavedByCacheSize20000 = 7,
         GenTimeSavedByCacheSize50000 = 8,
         GenTimeSavedByCacheSizeINF   = 9,
-        _Count                       = 10,
+        Count                        = 10,
     };
 
     class TaskInfo : public ::ll::IndirectReturn<TaskInfo> {

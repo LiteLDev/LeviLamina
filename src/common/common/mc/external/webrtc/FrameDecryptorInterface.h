@@ -29,10 +29,10 @@ public:
     // FrameDecryptorInterface inner types define
 #if !defined(LL_PLAT_A)
     enum class Status : int {
-        kOk              = 0,
-        kRecoverable     = 1,
-        kFailedToDecrypt = 2,
-        kUnknown         = 3,
+        KOk              = 0,
+        KRecoverable     = 1,
+        KFailedToDecrypt = 2,
+        KUnknown         = 3,
     };
 
     struct Result {

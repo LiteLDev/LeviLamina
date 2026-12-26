@@ -8,9 +8,9 @@ class PathArgument {
 public:
     // PathArgument inner types define
     enum class Kind : LL_PLATVAL_CA(int, uint){
-        kindNone  = 0,
-        kindIndex = 1,
-        kindKey   = 2,
+        KindNone  = 0,
+        KindIndex = 1,
+        KindKey   = 2,
     };
 
 public:

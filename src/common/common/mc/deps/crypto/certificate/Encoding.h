@@ -5,9 +5,9 @@
 namespace Crypto::Certificate {
 
 enum class Encoding : int {
-    PEM = 0,
-    DER = 1,
-    PFX = 2,
+    Pem = 0,
+    Der = 1,
+    Pfx = 2,
 };
 
 }

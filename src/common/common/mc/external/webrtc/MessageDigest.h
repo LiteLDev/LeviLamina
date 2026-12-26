@@ -6,6 +6,12 @@ namespace webrtc {
 
 class MessageDigest {
 public:
+    // MessageDigest inner types define
+    enum : LL_PLATVAL_CA(int, uint){
+        KMaxSize = 64,
+    };
+
+public:
     // virtual functions
     // NOLINTBEGIN
 #if !defined(LL_PLAT_A)

@@ -16,14 +16,7 @@ namespace Bedrock { template <typename T0, typename T1> class Result; }
 namespace cereal { struct ReflectionCtx; }
 // clang-format on
 
-class TransferPacket : public ::Packet {
-public:
-    // member variables
-    // NOLINTBEGIN
-    ::TransferPacketPayload mPayload;
-    ::SerializationMode     mSerializationMode;
-    // NOLINTEND
-
+class TransferPacket : public ::ll::PayloadPacket<::TransferPacketPayload> {
 public:
     TransferPacket(std::string const& dest, ushort port, bool reloadWorld = false)
     : mSerializationMode(SerializationMode::SideBySide_LogOnMismatch) {

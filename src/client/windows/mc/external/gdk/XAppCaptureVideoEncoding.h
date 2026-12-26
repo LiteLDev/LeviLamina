@@ -4,5 +4,5 @@
 
 enum class XAppCaptureVideoEncoding : uchar {
     H264 = 0,
-    HEVC = 1,
+    Hevc = 1,
 };

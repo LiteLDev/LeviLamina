@@ -23,13 +23,13 @@ public:
     enum class IPVersion : int {
         IPv4  = 0,
         IPv6  = 1,
-        COUNT = 2,
+        Count = 2,
     };
 
     enum class PeerPurpose : int {
-        Gameplay      = 0,
-        LAN_Discovery = 1,
-        Count         = 2,
+        Gameplay     = 0,
+        LanDiscovery = 1,
+        Count        = 2,
     };
 
     class IPSupportInterface {

@@ -3,9 +3,9 @@
 #include "mc/_HeaderOutputPredefine.h"
 
 enum class MovementEffectType : int {
-    INVALID       = -1,
-    GLIDE_BOOST   = 0,
-    DOLPHIN_BOOST = 1,
-    GEYSER_BOOST  = 2,
-    COUNT         = 3,
+    Invalid      = -1,
+    GlideBoost   = 0,
+    DolphinBoost = 1,
+    GeyserBoost  = 2,
+    Count        = 3,
 };

@@ -5,5 +5,5 @@
 enum class ScreenSetupStrategyId : int {
     DefaultUIScreen  = 0,
     DefaultLevelDraw = 1,
-    HUD              = 2,
+    Hud              = 2,
 };

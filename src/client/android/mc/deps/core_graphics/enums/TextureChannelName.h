@@ -13,7 +13,7 @@ enum class TextureChannelName : int {
     Emissive  = 1,
     Roughness = 2,
     Normal    = 0,
-    INVALID   = 255,
+    Invalid   = 255,
 };
 
 }

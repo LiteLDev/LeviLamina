@@ -6,16 +6,16 @@ struct SkinAdjustments {
 public:
     // SkinAdjustments inner types define
     enum class AnimBits : int {
-        Anim_ArmsDown         = 0,
-        Anim_ArmsOutFront     = 1,
-        Anim_NoLegAnim        = 2,
-        Anim_SingleLegs       = 3,
-        Anim_SingleArms       = 4,
-        Anim_StatueOfLiberty  = 5,
-        Anim_DontRenderArmour = 6,
-        Anim_NoBobbing        = 7,
-        Anim_UpsideDown       = 8,
-        Anim_InvertedCrouch   = 9,
+        ArmsDown         = 0,
+        ArmsOutFront     = 1,
+        NoLegAnim        = 2,
+        SingleLegs       = 3,
+        SingleArms       = 4,
+        StatueOfLiberty  = 5,
+        DontRenderArmour = 6,
+        NoBobbing        = 7,
+        UpsideDown       = 8,
+        InvertedCrouch   = 9,
     };
 
 public:

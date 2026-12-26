@@ -4,7 +4,7 @@
 
 enum class ImportContextType : int {
     Default              = 0,
-    DLC                  = 1,
+    Dlc                  = 1,
     InstructionalContent = 2,
     Template             = 3,
     Treatment            = 4,

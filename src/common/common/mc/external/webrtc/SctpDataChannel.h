@@ -35,11 +35,11 @@ public:
 
     // SctpDataChannel inner types define
     enum class HandshakeState : LL_PLATVAL_CA(int, uint){
-        kHandshakeInit           = 0,
-        kHandshakeShouldSendOpen = 1,
-        kHandshakeShouldSendAck  = 2,
-        kHandshakeWaitingForAck  = 3,
-        kHandshakeReady          = 4,
+        KHandshakeInit           = 0,
+        KHandshakeShouldSendOpen = 1,
+        KHandshakeShouldSendAck  = 2,
+        KHandshakeWaitingForAck  = 3,
+        KHandshakeReady          = 4,
     };
 
     class ObserverAdapter : public ::webrtc::DataChannelObserver {

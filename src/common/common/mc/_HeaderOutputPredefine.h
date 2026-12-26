@@ -529,6 +529,9 @@ namespace asio::ssl {
 class verify_context;
 }
 
+class Packet;
+enum class SerializationMode : int;
+
 namespace leveldb {
 class Compressor;
 class DecompressAllocator;

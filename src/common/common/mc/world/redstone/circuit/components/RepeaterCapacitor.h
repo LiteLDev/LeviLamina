@@ -19,10 +19,10 @@ class RepeaterCapacitor : public ::SidePoweredComponent {
 public:
     // RepeaterCapacitor inner types define
     enum class States : int {
-        OFF        = 0,
-        ON         = 1,
-        OFF_LOCKED = 2,
-        ON_LOCKED  = 3,
+        Off       = 0,
+        On        = 1,
+        OffLocked = 2,
+        OnLocked  = 3,
     };
 
 public:

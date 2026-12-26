@@ -8,5 +8,5 @@ enum class StoneBrickType : int {
     Cracked  = 2,
     Chiseled = 3,
     Smooth   = 4,
-    _count   = 5,
+    Count    = 5,
 };

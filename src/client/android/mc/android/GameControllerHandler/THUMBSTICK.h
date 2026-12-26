@@ -5,8 +5,8 @@
 namespace ANDROIDGC::GAMEPAD::THUMBSTICK {
 
 enum : uint {
-    LEFT  = 0,
-    RIGHT = 1,
+    Left  = 0,
+    Right = 1,
 };
 
 }

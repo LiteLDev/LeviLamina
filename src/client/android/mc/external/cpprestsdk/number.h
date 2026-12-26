@@ -8,9 +8,9 @@ class number {
 public:
     // number inner types define
     enum class type : uint {
-        signed_type   = 0,
-        unsigned_type = 1,
-        double_type   = 2,
+        SignedType   = 0,
+        UnsignedType = 1,
+        DoubleType   = 2,
     };
 };
 

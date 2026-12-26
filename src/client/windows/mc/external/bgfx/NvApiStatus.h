@@ -5,8 +5,8 @@
 namespace bgfx {
 
 enum class NvApiStatus : int {
-    NVAPI_OK    = 0,
-    NVAPI_ERROR = -1,
+    Ok    = 0,
+    Error = -1,
 };
 
 }

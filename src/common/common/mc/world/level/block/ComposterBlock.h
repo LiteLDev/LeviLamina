@@ -34,10 +34,10 @@ class ComposterBlock : public ::BlockType {
 public:
     // ComposterBlock inner types define
     enum class FillLevel : int {
-        Min    = 0,
-        Max    = 7,
-        Ready  = 8,
-        _count = 9,
+        Min   = 0,
+        Max   = 7,
+        Ready = 8,
+        Count = 9,
     };
 
 public:

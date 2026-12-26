@@ -5,11 +5,11 @@
 namespace webrtc {
 
 enum class VpnPreference : int {
-    kDefault     = 0,
-    kOnlyUseVpn  = 1,
-    kNeverUseVpn = 2,
-    kPreferVpn   = 3,
-    kAvoidVpn    = 4,
+    KDefault     = 0,
+    KOnlyUseVpn  = 1,
+    KNeverUseVpn = 2,
+    KPreferVpn   = 3,
+    KAvoidVpn    = 4,
 };
 
 }

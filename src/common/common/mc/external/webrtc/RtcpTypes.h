@@ -5,13 +5,13 @@
 namespace webrtc {
 
 enum class RtcpTypes : LL_PLATVAL_CA(int, uint){
-    kRtcpTypeSR    = 200,
-    kRtcpTypeRR    = 201,
-    kRtcpTypeSDES  = 202,
-    kRtcpTypeBye   = 203,
-    kRtcpTypeApp   = 204,
-    kRtcpTypeRTPFB = 205,
-    kRtcpTypePSFB  = 206,
+    KRtcpTypeSR    = 200,
+    KRtcpTypeRR    = 201,
+    KRtcpTypeSDES  = 202,
+    KRtcpTypeBye   = 203,
+    KRtcpTypeApp   = 204,
+    KRtcpTypeRTPFB = 205,
+    KRtcpTypePSFB  = 206,
 };
 
 }

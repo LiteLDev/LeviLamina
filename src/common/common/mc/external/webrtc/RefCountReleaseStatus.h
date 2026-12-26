@@ -5,8 +5,8 @@
 namespace webrtc {
 
 enum class RefCountReleaseStatus : int {
-    kDroppedLastRef    = 0,
-    kOtherRefsRemained = 1,
+    KDroppedLastRef    = 0,
+    KOtherRefsRemained = 1,
 };
 
 }

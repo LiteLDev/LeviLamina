@@ -5,8 +5,8 @@
 namespace webrtc {
 
 enum class DtlsTransportTlsRole : int {
-    kServer = 0,
-    kClient = 1,
+    KServer = 0,
+    KClient = 1,
 };
 
 }

@@ -21,7 +21,7 @@ public:
         UnknownIdentifier       = 1,
         SideLengthExceeded      = 2,
         IdentifierAlreadyExists = 3,
-        _Invalid                = 4,
+        Invalid                 = 4,
     };
 
 public:

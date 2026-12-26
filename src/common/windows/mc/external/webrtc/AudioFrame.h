@@ -10,19 +10,24 @@ namespace webrtc {
 class AudioFrame {
 public:
     // AudioFrame inner types define
+    enum : uint64 {
+        KMaxDataSizeSamples = 7680,
+        KMaxDataSizeBytes   = 15360,
+    };
+
     enum class SpeechType : int {
-        kNormalSpeech = 0,
-        kPLC          = 1,
-        kCNG          = 2,
-        kPLCCNG       = 3,
-        kCodecPLC     = 5,
-        kUndefined    = 4,
+        KNormalSpeech = 0,
+        KPLC          = 1,
+        KCNG          = 2,
+        KPLCCNG       = 3,
+        KCodecPLC     = 5,
+        KUndefined    = 4,
     };
 
     enum class VADActivity : int {
-        kVadActive  = 0,
-        kVadPassive = 1,
-        kVadUnknown = 2,
+        KVadActive  = 0,
+        KVadPassive = 1,
+        KVadUnknown = 2,
     };
 
 public:

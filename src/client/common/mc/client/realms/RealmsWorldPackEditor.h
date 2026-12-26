@@ -19,10 +19,10 @@ public:
 
     // RealmsWorldPackEditor inner types define
     enum class ProcessState : int {
-        IDLE    = 0,
-        PENDING = 1,
-        FAILURE = 2,
-        SUCCESS = 3,
+        Idle    = 0,
+        Pending = 1,
+        Failure = 2,
+        Success = 3,
     };
 
     struct FetchStatus {};
