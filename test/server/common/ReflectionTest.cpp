@@ -483,24 +483,6 @@ struct OnlyDeserialize : T {
 
 using ReadOnlyFlatSection = OnlyDeserialize<FlatSection>;
 
-// TypedStorage 是 ABI 包装，所以由使用者显式开启透明反射。
-template <size_t Align, size_t Size, typename T>
-struct ll::reflection::Serializer<ll::TypedStorageImpl<Align, Size, T>> {
-    using storage_type = ll::TypedStorageImpl<Align, Size, T>;
-
-    template <typename J, typename F>
-    static ll::Expected<J> serialize(storage_type const& value, F const& keyFormatter) {
-        return ll::reflection::serialize<J>(value.get(), keyFormatter);
-    }
-
-    template <typename J, typename F>
-    static ll::Expected<storage_type> deserialize(J&& j, F const& keyFormatter) {
-        auto value = ll::reflection::deserialize_to<T>(std::forward<J>(j), keyFormatter);
-        if (!value) return ll::forwardError(value.error());
-        return storage_type{std::move(*value)};
-    }
-};
-
 template <>
 struct ll::reflection::Serializer<CompoundTagVariant> {
     template <typename J, typename F>
@@ -1440,7 +1422,7 @@ TEST(ReflectionTest, DurationSpecializationSerializesTheUnderlyingCount) {
     EXPECT_EQ(parsed->count(), 1250);
 }
 
-TEST(ReflectionTest, SerializedSkinImplSpecializationSupportsTypedStorageFields) {
+TEST(ReflectionTest, SerializedSkinImplSpecializationSerializesNativeFields) {
     SerializedSkinImpl value;
     value.mId                  = std::string{"skin-id"};
     value.mFullId              = std::string{"full-id"};

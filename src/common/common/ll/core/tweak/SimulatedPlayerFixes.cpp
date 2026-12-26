@@ -34,7 +34,7 @@ using GameTestSimulatedPlayerSpawnResult = std::variant<gametest::GameTestError,
 static thread_local bool isSpawningGameTestSimulatedPlayer = false;
 
 static bool shouldUsePlayerChunkLoading(SimulatedPlayer const& player) {
-    return !isSpawningGameTestSimulatedPlayer && !*player.mGameTestHelper;
+    return !isSpawningGameTestSimulatedPlayer && !player.mGameTestHelper;
 }
 
 static void configureSimulatedPlayerChunkRadius(SimulatedPlayer& player) {

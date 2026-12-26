@@ -54,9 +54,9 @@ public:
     public:
         // member variables
         // NOLINTBEGIN
-        ::ll::TypedStorage<1, 1, bool> mCompareAux;
-        ::ll::TypedStorage<1, 1, bool> mCompareRelevantUserData;
-        ::ll::TypedStorage<1, 1, bool> mCompareDamage;
+        bool mCompareAux;
+        bool mCompareRelevantUserData;
+        bool mCompareDamage;
         // NOLINTEND
     };
 

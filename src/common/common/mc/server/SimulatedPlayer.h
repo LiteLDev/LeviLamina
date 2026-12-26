@@ -95,17 +95,17 @@ public:
 public:
     // member variables
     // NOLINTBEGIN
-    ::ll::TypedStorage<8, 48, ::sim::MovementIntent>                                      mSimulatedMovement;
-    ::ll::TypedStorage<1, 2, ::sim::BuildIntent>                                          mBuildIntention;
-    ::ll::TypedStorage<8, 40, ::sim::LookAtIntent>                                        mLookAtIntent;
-    ::ll::TypedStorage<4, 16, ::std::optional<::BlockPos>>                                mDestroyingBlockPos;
-    ::ll::TypedStorage<1, 2, ::std::optional<uchar>>                                      mDestroyingBlockFace;
-    ::ll::TypedStorage<8, 24, ::Bedrock::NonOwnerPointer<::gametest::BaseGameTestHelper>> mGameTestHelper;
-    ::ll::TypedStorage<8, 16, ::std::optional<uint64>>                                    mInputCooldownTick;
-    ::ll::TypedStorage<8, 64, ::PlayerMovementSettings>                                   mMovementSettings;
-    ::ll::TypedStorage<4, 4, float>                                                       mBaseInputSpeed;
-    ::ll::TypedStorage<8, 32, ::std::string>                                              mXuid;
-    ::ll::TypedStorage<8, 40, ::PlayerSuspendLevelStorageSaveToken const> mPlayerSuspendLevelStorageSaveToken;
+    ::sim::MovementIntent                                      mSimulatedMovement;
+    ::sim::BuildIntent                                         mBuildIntention;
+    ::sim::LookAtIntent                                        mLookAtIntent;
+    ::std::optional<::BlockPos>                                mDestroyingBlockPos;
+    ::std::optional<uchar>                                     mDestroyingBlockFace;
+    ::Bedrock::NonOwnerPointer<::gametest::BaseGameTestHelper> mGameTestHelper;
+    ::std::optional<uint64>                                    mInputCooldownTick;
+    ::PlayerMovementSettings                                   mMovementSettings;
+    float                                                      mBaseInputSpeed;
+    ::std::string                                              mXuid;
+    ::PlayerSuspendLevelStorageSaveToken const                 mPlayerSuspendLevelStorageSaveToken;
     // NOLINTEND
 
 public:
