@@ -38,12 +38,12 @@ class function_base_impl {
                                         || sizeof(Fn) > embedded_target_available_size<Fn>
                                         || !std::is_nothrow_move_constructible_v<Fn>;
 
-    class storage {
+    class alignas(max_align_t) storage {
     public:
         vtable const* vfptr;
 
     private:
-        union alignas(max_align_t) {
+        union {
             void* heap_target;
             char  embedded_target[embedded_target_size];
         };
@@ -51,7 +51,7 @@ class function_base_impl {
     public:
         template <class Fn>
         [[nodiscard]] void* embedded_target_ptr() noexcept {
-            return &embedded_target + embedded_target_offset<Fn>;
+            return embedded_target + embedded_target_offset<Fn>;
         }
 
         template <class Fn>

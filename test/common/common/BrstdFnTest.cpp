@@ -1,5 +1,7 @@
 #include "gtest/gtest.h"
 
+#include <cstddef>
+#include <cstdint>
 #include <string>
 #include <vector>
 
@@ -82,4 +84,35 @@ TEST(BrstdFnTest, BrstdMoveOnlyFunctionSupportsResetAndRebind) {
     EXPECT_EQ(recordedString, "hmmmmm");
     EXPECT_EQ(recordedInt, 17);
     EXPECT_EQ(recordedValues, (std::vector<float>{0.7f, 0.7f, 0.7f}));
+}
+
+TEST(BrstdFnTest, CopiesAndMovesAlignedCallable) {
+    struct alignas(16) Callable {
+        int value;
+
+        Callable const* operator()() const { return this; }
+    };
+
+    auto check = [](auto& fn) {
+        auto const* target  = fn();
+        auto const  address = reinterpret_cast<std::uintptr_t>(target);
+        ASSERT_EQ(address % alignof(Callable), 0u);
+        if constexpr (alignof(Callable) <= alignof(std::max_align_t)) {
+            auto const offset = address - reinterpret_cast<std::uintptr_t>(&fn);
+            ASSERT_LE(offset, sizeof(fn) - sizeof(Callable));
+        }
+        EXPECT_EQ(target->value, 42);
+    };
+
+    brstd::copyable_function<Callable const*()> original{Callable{42}};
+    auto                                        copy  = original;
+    auto                                        moved = std::move(copy);
+    check(original);
+    check(moved);
+    EXPECT_FALSE(copy);
+
+    brstd::move_only_function<Callable const*()> unique{Callable{42}};
+    auto                                         transferred = std::move(unique);
+    check(transferred);
+    EXPECT_FALSE(unique);
 }
