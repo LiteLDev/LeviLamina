@@ -20,6 +20,9 @@ jobs:
     strategy:
       fail-fast: false
       matrix:
+        plat:
+          - windows
+          - android
         target_type:
           - server
           - client
@@ -29,6 +32,9 @@ jobs:
         tests:
           - true
           - false
+        exclude:
+          - plat: android
+            target_type: server
     runs-on: windows-latest
     steps:
       - uses: actions/checkout@v7
@@ -56,14 +62,14 @@ jobs:
           xmake repo -u
 
       - run: |
-          xmake f -a x64 -m ${{ matrix.mode }} -p windows -v -y --target_type=${{ matrix.target_type }} --tests=${{ matrix.tests }}
+          xmake f -a ${{ matrix.plat == 'android' && 'arm64-v8a' || 'x64' }} -m ${{ matrix.mode }} -p ${{ matrix.plat }} -v -y --target_type=${{ matrix.target_type }} --tests=${{ matrix.tests }}
 
       - run: |
           xmake -v -y
 
       - uses: actions/upload-artifact@v7
         with:
-          name: levilamina-${{ github.sha }}-${{ matrix.target_type }}-${{ matrix.mode }}${{ matrix.tests == true && '-tests' || '' }}-windows-x64
+          name: levilamina-${{ github.sha }}-${{ matrix.target_type }}-${{ matrix.mode }}${{ matrix.tests == true && '-tests' || '' }}-${{ matrix.plat }}-${{ matrix.plat == 'android' && 'arm64-v8a' || 'x64' }}
           path: |
             bin/
 
@@ -73,6 +79,9 @@ jobs:
     strategy:
       fail-fast: false
       matrix:
+        plat:
+          - windows
+          - android
         target_type:
           - server
           - client
@@ -82,6 +91,9 @@ jobs:
         tests:
           - true
           - false
+        exclude:
+          - plat: android
+            target_type: server
     runs-on: windows-latest
     steps:
       - uses: actions/checkout@v7
@@ -94,7 +106,7 @@ jobs:
 
       - uses: actions/download-artifact@v8
         with:
-          name: levilamina-${{ github.sha }}-${{ matrix.target_type }}-${{ matrix.mode }}${{ matrix.tests == true && '-tests' || '' }}-windows-x64
+          name: levilamina-${{ github.sha }}-${{ matrix.target_type }}-${{ matrix.mode }}${{ matrix.tests == true && '-tests' || '' }}-${{ matrix.plat }}-${{ matrix.plat == 'android' && 'arm64-v8a' || 'x64' }}
           path: artifact
 
       - run: |

@@ -72,12 +72,18 @@ jobs:
     strategy:
       fail-fast: false
       matrix:
+        plat:
+          - windows
+          - android
         target_type:
           - server
           - client
         mode:
           - debug
           - release
+        exclude:
+          - plat: android
+            target_type: server
     runs-on: windows-latest
     steps:
       - uses: actions/checkout@v7
@@ -115,14 +121,14 @@ jobs:
           xmake repo -u
 
       - run: |
-          xmake f -a x64 -m ${{ matrix.mode }} -p windows -v -y --target_type=${{ matrix.target_type }} --publish=y
+          xmake f -a ${{ matrix.plat == 'android' && 'arm64-v8a' || 'x64' }} -m ${{ matrix.mode }} -p -p ${{ matrix.plat }} -v -y --target_type=${{ matrix.target_type }} --publish=y
 
       - run: |
           xmake -v -y
 
       - uses: actions/upload-artifact@v7
         with:
-          name: levilamina-${{ github.sha }}-${{ matrix.target_type }}-${{ matrix.mode }}-windows-x64
+          name: levilamina-${{ github.sha }}-${{ matrix.target_type }}-${{ matrix.mode }}-${{ matrix.plat }}-${{ matrix.plat == 'android' && 'arm64-v8a' || 'x64' }}
           path: |
             bin/
 
@@ -131,12 +137,18 @@ jobs:
     strategy:
       fail-fast: false
       matrix:
+        plat:
+          - windows
+          - android
         target_type:
           - server
           - client
         mode:
           - debug
           - release
+        exclude:
+          - plat: android
+            target_type: server
     runs-on: windows-latest
     steps:
       - uses: actions/checkout@v7
@@ -149,7 +161,7 @@ jobs:
 
       - uses: actions/download-artifact@v8
         with:
-          name: levilamina-${{ github.sha }}-${{ matrix.target_type }}-${{ matrix.mode }}-windows-x64
+          name: levilamina-${{ github.sha }}-${{ matrix.target_type }}-${{ matrix.mode }}-${{ matrix.plat }}-${{ matrix.plat == 'android' && 'arm64-v8a' || 'x64' }}
           path: artifact
 
       - run: |
@@ -177,9 +189,20 @@ jobs:
           mkdir dist
           for target_type in server client; do
             for mode in debug release; do
-              dir="artifacts/levilamina-$GITHUB_SHA-$target_type-$mode-windows-x64"
-              cp CHANGELOG.md COPYING COPYING.LESSER README.md "$dir/"
-              (cd "$dir" && zip -r "$GITHUB_WORKSPACE/dist/levilamina-$TAG-$target_type-$mode-windows-x64.zip" *)
+              for plat in windows android; do
+                if [[ "$plat" == "windows" ]]; then
+                  dir="artifacts/levilamina-$GITHUB_SHA-$target_type-$mode-$plat-x64"
+                  cp CHANGELOG.md COPYING COPYING.LESSER README.md "$dir/"
+                  (cd "$dir" && zip -r "$GITHUB_WORKSPACE/dist/levilamina-$TAG-$target_type-$mode-$plat-x64.zip" *)
+                else
+                  if [[ "$target_type" == "server" ]]; then
+                    continue
+                  fi
+                  dir="artifacts/levilamina-$GITHUB_SHA-$target_type-$mode-$plat-arm64-v8a"
+                  cp CHANGELOG.md COPYING COPYING.LESSER README.md "$dir/"
+                  (cd "$dir" && zip -r "$GITHUB_WORKSPACE/dist/levilamina-$TAG-$target_type-$mode-$plat-arm64-v8a.zip" *)
+                fi
+              done
             done
           done
           ls -l dist
