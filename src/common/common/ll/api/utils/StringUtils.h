@@ -222,7 +222,16 @@ LLNDAPI std::string
 
 LLNDAPI Expected<bool> svtobool(std::string_view);
 
+#ifdef LL_PLAT_A
+template <std::floating_point T>
+LLNDAPI Expected<T>
+        svtonum(std::string_view str, size_t* idx = nullptr, std::chars_format format = std::chars_format::general);
+#endif
+
 template <class T, class... Args>
+#ifdef LL_PLAT_A
+    requires(!std::floating_point<T>)
+#endif
 [[nodiscard]] LL_CONSTEXPR23 Expected<T> svtonum(std::string_view str, size_t* idx = nullptr, Args&&... args) {
     T          result;
     auto const ans = ::std::from_chars(&*str.begin(), &*str.end(), result, std::forward<Args>(args)...);
