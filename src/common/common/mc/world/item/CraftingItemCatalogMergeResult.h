@@ -59,9 +59,9 @@ public:
         // prevent constructor by default
         // NOLINTBEGIN
 #if !defined(LL_PLAT_A)
-        Group& operator=(Group const&);
-        Group();
-        Group(Group const&);
+        Group& operator=(Group const&) = default;
+        Group()                        = default;
+        Group(Group const&)            = default;
 #endif
         // NOLINTEND
 

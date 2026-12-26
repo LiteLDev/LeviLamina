@@ -28,13 +28,13 @@ public:
     // NOLINTBEGIN
     LevelSeed64() = default;
 
-    explicit LevelSeed64(int);
+    explicit LevelSeed64(int val) { mValue = val; }
 
-    explicit LevelSeed64(int64);
+    explicit LevelSeed64(int64 val) { mValue = val; }
 
-    explicit LevelSeed64(uint);
+    explicit LevelSeed64(uint val) { mValue = val; }
 
-    explicit LevelSeed64(uint64);
+    explicit LevelSeed64(uint64 val) { mValue = val; }
     // NOLINTEND
 
 public:

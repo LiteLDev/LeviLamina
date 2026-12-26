@@ -11,16 +11,4 @@ public:
     float         repeatInterval;
     bool          exclusive;
     // NOLINTEND
-
-public:
-    // special member functions without symbols
-    // NOLINTBEGIN
-    GameControllerButtonBinding(::std::string const&, int, bool, float);
-    // NOLINTEND
-
-public:
-    // prevent constructor by default
-    // NOLINTBEGIN
-    GameControllerButtonBinding();
-    // NOLINTEND
 };

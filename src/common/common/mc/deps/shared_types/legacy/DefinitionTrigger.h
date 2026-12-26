@@ -40,7 +40,7 @@ public:
     // prevent constructor by default
     // NOLINTBEGIN
 #if !defined(LL_PLAT_A)
-    DefinitionTrigger& operator=(DefinitionTrigger const&);
+    DefinitionTrigger& operator=(DefinitionTrigger const&) = default;
 #endif
     // NOLINTEND
 

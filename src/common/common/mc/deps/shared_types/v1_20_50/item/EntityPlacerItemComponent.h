@@ -44,13 +44,13 @@ public:
     // prevent constructor by default
     // NOLINTBEGIN
 #if !defined(LL_PLAT_A)
-    EntityPlacerItemComponent& operator=(EntityPlacerItemComponent const&);
+    EntityPlacerItemComponent& operator=(EntityPlacerItemComponent const&) = default;
 #endif
 
 #if defined(LL_PLAT_A)
-    EntityPlacerItemComponent& operator=(EntityPlacerItemComponent const&);
-    EntityPlacerItemComponent();
-    EntityPlacerItemComponent(EntityPlacerItemComponent const&);
+    EntityPlacerItemComponent& operator=(EntityPlacerItemComponent const&) = default;
+    EntityPlacerItemComponent()                                            = default;
+    EntityPlacerItemComponent(EntityPlacerItemComponent const&)            = default;
 #endif
     // NOLINTEND
 

@@ -41,9 +41,9 @@ public:
     public:
         // prevent constructor by default
         // NOLINTBEGIN
-        ComponentInfo& operator=(ComponentInfo const&);
-        ComponentInfo();
-        ComponentInfo(ComponentInfo const&);
+        ComponentInfo& operator=(ComponentInfo const&) = default;
+        ComponentInfo()                                = default;
+        ComponentInfo(ComponentInfo const&)            = default;
         // NOLINTEND
 
     public:

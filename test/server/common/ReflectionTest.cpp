@@ -45,10 +45,6 @@
             return ll::forwardError(_ll_reflection_test_result.error());                                               \
         }                                                                                                              \
     } while (false)
-
-SemVersion::SemVersion()                                                                                   = default;
-SerializedPersonaPieceHandle& SerializedPersonaPieceHandle::operator=(SerializedPersonaPieceHandle const&) = default;
-
 namespace {
 
 std::string uppercaseAsciiKey(std::string_view key) {

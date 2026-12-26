@@ -49,7 +49,7 @@ public:
     // prevent constructor by default
     // NOLINTBEGIN
 #if !defined(LL_PLAT_A)
-    PlanterItemComponent& operator=(PlanterItemComponent const&);
+    PlanterItemComponent& operator=(PlanterItemComponent const&) = default;
 #endif
     // NOLINTEND
 

@@ -28,7 +28,7 @@ public:
     // prevent constructor by default
     // NOLINTBEGIN
 #if defined(LL_PLAT_C)
-    ChordButtonMapping& operator=(ChordButtonMapping const&);
+    ChordButtonMapping& operator=(ChordButtonMapping const&) = default;
 #endif
     // NOLINTEND
 

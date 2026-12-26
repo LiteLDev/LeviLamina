@@ -57,7 +57,7 @@ public:
     // prevent constructor by default
     // NOLINTBEGIN
 #if !defined(LL_PLAT_A)
-    SemVersion();
+    SemVersion() = default;
 #endif
 
 #if defined(LL_PLAT_A)

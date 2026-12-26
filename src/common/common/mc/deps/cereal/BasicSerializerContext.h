@@ -176,7 +176,7 @@ public:
 public:
     // prevent constructor by default
     // NOLINTBEGIN
-    BasicSerializerContext();
+    BasicSerializerContext() = default;
     // NOLINTEND
 
 public:

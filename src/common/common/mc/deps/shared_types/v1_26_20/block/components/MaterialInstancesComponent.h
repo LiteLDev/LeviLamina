@@ -122,8 +122,8 @@ public:
     // prevent constructor by default
     // NOLINTBEGIN
 #if !defined(LL_PLAT_A)
-    MaterialInstancesComponent();
-    MaterialInstancesComponent(MaterialInstancesComponent const&);
+    MaterialInstancesComponent()                                  = default;
+    MaterialInstancesComponent(MaterialInstancesComponent const&) = default;
 #endif
     // NOLINTEND
 

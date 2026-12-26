@@ -97,7 +97,7 @@ public:
 public:
     // prevent constructor by default
     // NOLINTBEGIN
-    SerializerContext();
+    SerializerContext() = default;
     // NOLINTEND
 };
 

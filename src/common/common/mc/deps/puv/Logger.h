@@ -237,7 +237,7 @@ public:
 public:
     // prevent constructor by default
     // NOLINTBEGIN
-    Logger();
+    Logger() = default;
     // NOLINTEND
 
 public:
