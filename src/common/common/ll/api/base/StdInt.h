@@ -13,12 +13,12 @@ using schar = signed char;
 
 using ldouble = long double;
 
-using int64 = long long;
+using int64 = std::int64_t;
 using int32 = int;
 using int16 = short;
 using int8  = char;
 
-using uint64 = unsigned long long;
+using uint64 = std::uint64_t;
 using uint32 = unsigned int;
 using uint16 = unsigned short;
 using uint8  = unsigned char;
