@@ -77,7 +77,7 @@ LL_TYPE_INSTANCE_HOOK(
 ) {
     auto& offered = offeredPacks();
     offered.clear();
-    for (auto const& pack : packet.mPayload.mResourcePacks) {
+    for (auto const& pack : packet.mResourcePacks) {
         offered.push_back(pack.mPackIdVersion.mId.asString());
     }
     origin(source, packet);
@@ -237,7 +237,7 @@ static void checkServerOnlyCategoryOnClient(Checks& checks, ::Level const& level
                              ? std::optional{groups[listing->mGroupIndex].mCategory}
                              : std::nullopt;
     checks.expect(
-        category && *category >= ::SharedTypes::CreativeItemCategory::NUM_CATEGORIES
+        category && *category >= ::SharedTypes::CreativeItemCategory::NumCategories
             && dust->mCreativeCategory == *category && creative->mCreativeGroupCategories.contains(*category),
         "server-only mod: a client gets the mod's creative category from the server and lists the server item in it"
     );

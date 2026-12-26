@@ -24,7 +24,7 @@ public:
     // NOLINTBEGIN
     ::Bedrock::EnumSet<
         ::SharedTypes::v1_26_20::BlockDefinition::PlacementDirection::EnabledState,
-        ::SharedTypes::v1_26_20::BlockDefinition::PlacementDirection::EnabledState::_Count>
+        ::SharedTypes::v1_26_20::BlockDefinition::PlacementDirection::EnabledState::Count>
                                                           mEnabledStates{};
     ::std::optional<float>                                mYRotationOffset;
     ::std::vector<::SharedTypes::Legacy::BlockDescriptor> mBlocksToCornerWith;

@@ -113,22 +113,22 @@ struct KeyCombo {
 [[nodiscard]] constexpr int mouseButton(int button) noexcept { return button - detail::MouseButtonOffset; }
 
 enum class GamepadButton : int {
-    A            = static_cast<int>(::ButtonIndiciesEnum::FACEBUTTONDOWN),
-    B            = static_cast<int>(::ButtonIndiciesEnum::FACEBUTTONRIGHT),
-    X            = static_cast<int>(::ButtonIndiciesEnum::FACEBUTTONLEFT),
-    Y            = static_cast<int>(::ButtonIndiciesEnum::FACEBUTTONUP),
-    DpadUp       = static_cast<int>(::ButtonIndiciesEnum::DPADUP),
-    DpadDown     = static_cast<int>(::ButtonIndiciesEnum::DPADDOWN),
-    DpadLeft     = static_cast<int>(::ButtonIndiciesEnum::DPADLEFT),
-    DpadRight    = static_cast<int>(::ButtonIndiciesEnum::DPADDRIGHT),
-    LeftStick    = static_cast<int>(::ButtonIndiciesEnum::LS),
-    RightStick   = static_cast<int>(::ButtonIndiciesEnum::RS),
-    LeftBumper   = static_cast<int>(::ButtonIndiciesEnum::LB),
-    RightBumper  = static_cast<int>(::ButtonIndiciesEnum::RB),
-    Select       = static_cast<int>(::ButtonIndiciesEnum::SELECT),
-    Start        = static_cast<int>(::ButtonIndiciesEnum::START),
-    LeftTrigger  = static_cast<int>(::TriggerIndiciesEnum::LT) - detail::TriggerOffset,
-    RightTrigger = static_cast<int>(::TriggerIndiciesEnum::RT) - detail::TriggerOffset,
+    A            = static_cast<int>(::ButtonIndiciesEnum::Facebuttondown),
+    B            = static_cast<int>(::ButtonIndiciesEnum::Facebuttonright),
+    X            = static_cast<int>(::ButtonIndiciesEnum::Facebuttonleft),
+    Y            = static_cast<int>(::ButtonIndiciesEnum::Facebuttonup),
+    DpadUp       = static_cast<int>(::ButtonIndiciesEnum::Dpadup),
+    DpadDown     = static_cast<int>(::ButtonIndiciesEnum::Dpaddown),
+    DpadLeft     = static_cast<int>(::ButtonIndiciesEnum::Dpadleft),
+    DpadRight    = static_cast<int>(::ButtonIndiciesEnum::Dpaddright),
+    LeftStick    = static_cast<int>(::ButtonIndiciesEnum::Ls),
+    RightStick   = static_cast<int>(::ButtonIndiciesEnum::Rs),
+    LeftBumper   = static_cast<int>(::ButtonIndiciesEnum::Lb),
+    RightBumper  = static_cast<int>(::ButtonIndiciesEnum::Rb),
+    Select       = static_cast<int>(::ButtonIndiciesEnum::Select),
+    Start        = static_cast<int>(::ButtonIndiciesEnum::Start),
+    LeftTrigger  = static_cast<int>(::TriggerIndiciesEnum::Lt) - detail::TriggerOffset,
+    RightTrigger = static_cast<int>(::TriggerIndiciesEnum::Rt) - detail::TriggerOffset,
 };
 
 namespace trigger {

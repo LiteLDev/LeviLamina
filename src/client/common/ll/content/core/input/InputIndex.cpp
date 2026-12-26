@@ -84,7 +84,7 @@ std::optional<std::size_t> InputIndex::contextIndex(Holder<client::InputContext>
 }
 
 static bool isGameAction(std::string_view action) {
-    std::span const actions{::Remapping::ActionList(), static_cast<std::size_t>(::Remapping::ActionEnum::COUNT)};
+    std::span const actions{::Remapping::ActionList(), static_cast<std::size_t>(::Remapping::ActionEnum::Count)};
     return std::ranges::any_of(actions, [&](::Remapping::Action const& each) { return each.mActionName == action; });
 }
 

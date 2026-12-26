@@ -56,7 +56,7 @@ static constexpr auto CustomGetterId  = ::entt::hashed_string::value("custom_get
 static constexpr auto CustomSettersId = ::entt::hashed_string::value("custom_setters");
 
 static constexpr auto ErrorCodes = static_cast<::cereal::ResultCode>(static_cast<std::uint16_t>(
-    ~(std::to_underlying(::cereal::ResultCode::info) | std::to_underlying(::cereal::ResultCode::warning))
+    ~(std::to_underlying(::cereal::ResultCode::Info) | std::to_underlying(::cereal::ResultCode::Warning))
 ));
 
 template <class Flags>
@@ -65,7 +65,7 @@ template <class Flags>
 }
 
 [[nodiscard]] static bool isPublic(::cereal::ContextArea areas) noexcept {
-    return has(areas, ::cereal::ContextArea::PUBLIC);
+    return has(areas, ::cereal::ContextArea::Public);
 }
 
 template <template <class...> class Template>
@@ -104,7 +104,7 @@ template <template <class...> class Template>
 
 [[nodiscard]] static ::cereal::Constraint const* defaultSetterConstraint(::entt::meta_type const& type) {
     for (auto setter = type.func(CustomSettersId, false); setter; setter = setter.next()) {
-        if (has(setter.traits<MemberTraits>(), MemberTraits::isDefaultSetter)) {
+        if (has(setter.traits<MemberTraits>(), MemberTraits::IsDefaultSetter)) {
             SetterDescriptor const* descriptor = setter.custom();
             return descriptor != nullptr ? descriptor->mConstraint.get() : nullptr;
         }
@@ -297,7 +297,7 @@ private:
     void
     composite(::entt::meta_any const& value, ::entt::meta_type const& type, ::cereal::Constraint const* constraint) {
         auto const failed = mFailures.size();
-        if (has(type.traits<TypeTraits>(), TypeTraits::derivesFromComponentStorage)) {
+        if (has(type.traits<TypeTraits>(), TypeTraits::DerivesFromComponentStorage)) {
             if (!components(value, type, constraint)) {
                 return;
             }
@@ -322,7 +322,7 @@ private:
     }
 
     void members(::entt::meta_any const& value, ::entt::meta_type const& type) {
-        auto const       skipsDefaults = has(type.traits<TypeTraits>(), TypeTraits::hasDefaultMembers);
+        auto const       skipsDefaults = has(type.traits<TypeTraits>(), TypeTraits::HasDefaultMembers);
         ::entt::meta_any defaults;
         forEachMember(type, [&](::entt::meta_data const& data) {
             MemberDescriptor const* descriptor = data.custom();
@@ -331,13 +331,13 @@ private:
                 return;
             }
             auto const traits = data.traits<MemberTraits>();
-            if (has(traits, MemberTraits::isConstSelector)) {
+            if (has(traits, MemberTraits::IsConstSelector)) {
                 return;
             }
             auto const member = data.get(value, ::entt::forward_as_meta(value.context(), std::as_const(mContext)));
             Step const step{mPath, descriptor->mName};
             if (!isGiven(member, data, traits, skipsDefaults, type, defaults)) {
-                if (has(traits, MemberTraits::isRequired)) {
+                if (has(traits, MemberTraits::IsRequired)) {
                     fail("{0}: missing, but required"_tr(path()));
                 }
                 return;
@@ -361,7 +361,7 @@ private:
             isSpecializationOf<std::optional>(memberType) || memberType.is_pointer_like()) {
             return static_cast<bool>(*member);
         }
-        if (!skipsDefaults || !has(traits, MemberTraits::hasDefaultValue)) {
+        if (!skipsDefaults || !has(traits, MemberTraits::HasDefaultValue)) {
             return true;
         }
         if (!defaults) {

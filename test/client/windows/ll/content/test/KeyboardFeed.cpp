@@ -16,7 +16,7 @@ void feedKey(int key, bool down) {
     }
     auto& keyboard = *static_cast<::AppPlatform_GameCore&>(*platform).mPlatformGameCore->mHIDController;
     if (down) {
-        keyboard.onKeyDown(key, ::Bedrock::Input::KeyboardEventProcessor::InputOrigin::VIRTUAL);
+        keyboard.onKeyDown(key, ::Bedrock::Input::KeyboardEventProcessor::InputOrigin::Virtual);
     } else {
         keyboard.onKeyUp(key);
     }

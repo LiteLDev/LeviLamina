@@ -21,9 +21,9 @@ public:
     // NOLINTBEGIN
     ::Bedrock::EnumSet<
         ::SharedTypes::v1_26_20::BlockDefinition::MultiBlock::EnabledState,
-        ::SharedTypes::v1_26_20::BlockDefinition::MultiBlock::EnabledState::_Count>
+        ::SharedTypes::v1_26_20::BlockDefinition::MultiBlock::EnabledState::Count>
                           mEnabledStates{};
-    ::SharedTypes::Facing mDirection{::SharedTypes::Facing::UP};
+    ::SharedTypes::Facing mDirection{::SharedTypes::Facing::Up};
     uchar                 mPartCount{2u};
     // NOLINTEND
 

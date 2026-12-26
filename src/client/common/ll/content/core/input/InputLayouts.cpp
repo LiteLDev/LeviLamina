@@ -250,8 +250,8 @@ static void checkInputCodes(::IOptionRegistry& options) {
             );
         }
     };
-    check(::TriggerIndiciesEnum::LT, client::GamepadButton::LeftTrigger, "LeftTrigger");
-    check(::TriggerIndiciesEnum::RT, client::GamepadButton::RightTrigger, "RightTrigger");
+    check(::TriggerIndiciesEnum::Lt, client::GamepadButton::LeftTrigger, "LeftTrigger");
+    check(::TriggerIndiciesEnum::Rt, client::GamepadButton::RightTrigger, "RightTrigger");
 }
 
 enum class KeysFrom : std::uint8_t {

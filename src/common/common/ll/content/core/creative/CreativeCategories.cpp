@@ -71,7 +71,7 @@ static_assert([] {
     return true;
 }());
 
-static constexpr GameCategoryValue FirstModValue = std::to_underlying(GameCategory::NUM_CATEGORIES);
+static constexpr GameCategoryValue FirstModValue = std::to_underlying(GameCategory::NumCategories);
 
 static constexpr GameCategoryValue LastModValue = std::numeric_limits<GameCategoryValue>::max();
 

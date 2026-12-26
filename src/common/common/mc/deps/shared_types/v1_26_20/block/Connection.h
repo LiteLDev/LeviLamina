@@ -19,7 +19,7 @@ public:
     // NOLINTBEGIN
     ::Bedrock::EnumSet<
         ::SharedTypes::v1_26_20::BlockDefinition::Connection::EnabledState,
-        ::SharedTypes::v1_26_20::BlockDefinition::Connection::EnabledState::_Count>
+        ::SharedTypes::v1_26_20::BlockDefinition::Connection::EnabledState::Count>
         mEnabledStates{};
     // NOLINTEND
 

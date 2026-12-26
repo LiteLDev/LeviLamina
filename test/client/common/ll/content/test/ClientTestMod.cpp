@@ -359,7 +359,7 @@ LL_TYPE_INSTANCE_HOOK(
 ) {
     using Game = ::SharedTypes::CreativeItemCategory;
     std::vector<std::string> commandOnlyNames;
-    for (auto const& group : packet.mPayload.mGroups) {
+    for (auto const& group : packet.mGroups) {
         auto const category = group.mCreativeItemCategory;
         if (category < Game::Construction || category > Game::ItemCommandOnly) {
             creativeWire.onlyWireCategories = false;
@@ -392,7 +392,7 @@ static void checkReceivedCategories(Checks& checks, ::ClientInstance& client, ::
     auto const  extras    = toEngineCategory(level, test.extras);
     auto const  treasures = toEngineCategory(level, test.treasures);
     checks.expect(
-        extras && treasures && *extras >= Game::NUM_CATEGORIES && *extras < *treasures,
+        extras && treasures && *extras >= Game::NumCategories && *extras < *treasures,
         "creative: a client gets the server's mod categories with their game values, in their order"
     );
     if (auto const server = service::getLevel()) {
@@ -1238,8 +1238,8 @@ private:
             if (!packet) {
                 return;
             }
-            packet->mPayload.mPacketType = ::UnlockedRecipesPacketPayload::PacketType::InitiallyUnlockedRecipes;
-            packet->mPayload.mUnlockedRecipes.emplace_back(RubyRecipe);
+            packet->mPacketType = ::UnlockedRecipesPacketPayload::PacketType::InitiallyUnlockedRecipes;
+            packet->mUnlockedRecipes.emplace_back(RubyRecipe);
             server->forEachPlayer([&](::Player& player) {
                 player.sendNetworkPacket(*packet);
                 return true;

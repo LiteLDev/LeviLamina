@@ -717,8 +717,8 @@ static void checkKeyCodes(Checks& checks, ::ClientInstance& client) {
         return gamepad._rawKeyToKey(static_cast<int>(index), ::RawInputType::GamepadTrigger);
     };
     checks.expect(
-        trigger(::TriggerIndiciesEnum::LT) == static_cast<int>(GamepadButton::LeftTrigger)
-            && trigger(::TriggerIndiciesEnum::RT) == static_cast<int>(GamepadButton::RightTrigger),
+        trigger(::TriggerIndiciesEnum::Lt) == static_cast<int>(GamepadButton::LeftTrigger)
+            && trigger(::TriggerIndiciesEnum::Rt) == static_cast<int>(GamepadButton::RightTrigger),
         "input: GamepadButton gives the keys the game keeps for the triggers"
     );
 }

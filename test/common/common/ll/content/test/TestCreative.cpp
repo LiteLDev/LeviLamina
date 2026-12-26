@@ -1182,7 +1182,7 @@ void checkCreativeCategories(Checks& checks, ::Level const& level) {
     auto const  extras    = toEngineCategory(level, test.extras);
     auto const  treasures = toEngineCategory(level, test.treasures);
     checks.expect(
-        cycleOne == Game::NUM_CATEGORIES && curios && extras && treasures && *curios < *extras
+        cycleOne == Game::NumCategories && curios && extras && treasures && *curios < *extras
             && std::to_underlying(*extras) + 1 == std::to_underlying(*treasures),
         "creative: mod categories take the values after the game's own categories in their order, and a category "
         "placed before another comes right before it"

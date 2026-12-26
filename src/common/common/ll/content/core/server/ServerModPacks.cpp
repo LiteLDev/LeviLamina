@@ -82,7 +82,7 @@ static void keepResourcePacks(
     auto resources = std::make_unique<::ResourcePackStack>(std::vector<::PackInstanceId>{}, packs, false);
     auto behaviors = std::make_unique<::ResourcePackStack>(std::vector<::PackInstanceId>{}, packs, false);
     manager.mLevelStack->getSplitStacks(*resources, *behaviors);
-    manager.setStack(std::move(resources), ::ResourcePackStackType::LEVEL);
+    manager.setStack(std::move(resources), ::ResourcePackStackType::Level);
 }
 
 void addServerModPacks(::ServerInstance& instance) {

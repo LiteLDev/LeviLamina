@@ -123,7 +123,7 @@ static std::vector<std::string> checkDocument(
         log
     );
     for (auto const& entry : log.mValidationLog) {
-        if (entry.mResultCode == ::Puv::Logger::ValidationResultCode::error) {
+        if (entry.mResultCode == ::Puv::Logger::ValidationResultCode::Error) {
             failures.push_back(entry.mMessage);
         }
     }
