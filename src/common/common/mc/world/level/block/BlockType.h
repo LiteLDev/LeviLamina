@@ -153,6 +153,7 @@ public:
         return trySetState(stateType.mID, val, data);
     }
 
+#ifndef LL_PLAT_A
     /// @brief Sets whether this block counts as a base game (vanilla) block.
     void setIsVanillaBlock(bool isVanilla) { mIsVanilla = isVanilla; }
 
@@ -178,6 +179,7 @@ public:
             mClientPredictionOverrides.mContainer.set(static_cast<size_t>(type), value);
         }
     }
+#endif
 
 public:
     // BlockType inner types declare

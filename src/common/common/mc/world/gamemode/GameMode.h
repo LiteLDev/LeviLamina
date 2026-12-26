@@ -31,9 +31,11 @@ struct IGameModeTimer;
 // clang-format on
 
 class GameMode {
+#ifndef LL_PLAT_A
 public:
     [[nodiscard]] ::BlockPos const& getDestroyBlockPos() const { return mDestroyBlockPos; }
     [[nodiscard]] ::FacingID        getDestroyBlockFace() const { return static_cast<::FacingID>(mDestroyBlockFace); }
+#endif
 
 public:
     // GameMode inner types declare

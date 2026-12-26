@@ -19,6 +19,7 @@ Mob* Mob::tryGetFromEntity(::EntityContext& entity, bool includeRemoved) {
     return nullptr;
 }
 
+#if !defined(LL_PLAT_A)
 ItemStack const& Mob::getItemSlot(::SharedTypes::Legacy::EquipmentSlot slot) const {
     using SharedTypes::Legacy::ArmorSlot;
     using SharedTypes::Legacy::EquipmentSlot;
@@ -34,3 +35,4 @@ ItemStack const& Mob::getItemSlot(::SharedTypes::Legacy::EquipmentSlot slot) con
         return ActorEquipment::getHandContainer(getEntityContext()).getItem(static_cast<int>(slot));
     }
 }
+#endif

@@ -83,5 +83,5 @@ public:
     // NOLINTEND
 };
 namespace ll::inline literals::inline nbt_literals {
-[[nodiscard]] inline ByteTag operator""_b(uint64 num) { return ByteTag{(schar)num}; }
+[[nodiscard]] inline ByteTag operator""_b(ullong num) { return ByteTag{(schar)num}; }
 } // namespace ll::inline literals::inline nbt_literals

@@ -110,8 +110,10 @@ template <typename T0, typename T1, T1 T2> class TypedClientNetId;
 // clang-format on
 
 class LocalPlayer : public ::Player {
+#ifndef LL_PLAT_A
 public:
     LLAPI void closeContainerScreen(::SharedTypes::Legacy::ContainerType containerType);
+#endif
 
 public:
     // LocalPlayer inner types declare

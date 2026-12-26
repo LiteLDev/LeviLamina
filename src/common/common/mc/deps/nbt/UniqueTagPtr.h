@@ -1,11 +1,13 @@
 #pragma once
 
+#include "mc/_HeaderOutputPredefine.h"
 #include "mc/deps/nbt/Tag.h"
 
 #include "ll/api/Expected.h"
 #include "ll/api/base/Concepts.h"
 #include "ll/api/base/Meta.h"
 
+class EndTag;
 class ByteTag;
 class ShortTag;
 class IntTag;

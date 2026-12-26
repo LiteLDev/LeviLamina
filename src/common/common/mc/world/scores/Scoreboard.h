@@ -52,6 +52,7 @@ public:
     // NOLINTEND
 
 public:
+#ifndef LL_PLAT_A
 public:
     LLAPI int modifyPlayerScore(
         ScoreboardOperationResult& result,
@@ -72,6 +73,7 @@ public:
     }
 
     LLAPI bool resetPlayerScore(::ScoreboardId const& id, ::Objective& objective);
+#endif
 
 public:
     // virtual functions

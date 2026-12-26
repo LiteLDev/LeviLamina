@@ -54,8 +54,10 @@ public:
 #endif
     // NOLINTEND
 
+#ifndef LL_PLAT_A
 public:
     bool operator==(ScoreboardId const& other) const { return mRawID == other.mRawID; }
+#endif
 
 public:
     // static variables

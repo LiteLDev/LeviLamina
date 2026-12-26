@@ -3,8 +3,10 @@
 #include "mc/_HeaderOutputPredefine.h"
 
 class SpinLockImpl {
+#ifndef LL_PLAT_A
 public:
     LLAPI void lock();
+#endif
 
 public:
     // member variables

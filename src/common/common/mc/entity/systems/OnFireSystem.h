@@ -15,6 +15,10 @@ class Actor;
 #endif
 // clang-format on
 
+#ifdef LL_PLAT_A
+class Actor;
+#endif
+
 class OnFireSystem : public ::ITickingSystem {
 public:
     LLAPI static void setOnFireNoEffects(Actor& actor, int seconds);

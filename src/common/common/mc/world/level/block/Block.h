@@ -103,6 +103,7 @@ public:
     using BlockStateValueType = std::variant<int, float, bool, std::string>;
     using BlockStatesType     = std::vector<std::pair<std::string, BlockStateValueType>>;
 
+#ifndef LL_PLAT_A
     LLNDAPI static optional_ref<Block const> tryGetFromRegistry(uint runtimeID);
     LLNDAPI static optional_ref<Block const> tryGetFromRegistry(uint legacyBlockID, ushort legacyData);
     LLNDAPI static optional_ref<Block const> tryGetFromRegistry(HashedString const& name);
@@ -115,6 +116,7 @@ public:
     [[nodiscard]] inline bool hasProperty(BlockProperty type) const {
         return static_cast<uint64>(type) & static_cast<uint64>(mBlockType->mProperties);
     }
+#endif
 
     [[nodiscard]] BlockType const& getBlockType() const { return *mBlockType; }
 
@@ -124,7 +126,9 @@ public:
 
     [[nodiscard]] ushort getData() const { return mData; }
 
+#ifndef LL_PLAT_A
     [[nodiscard]] Material const& getMaterial() const { return getBlockType().mMaterial; }
+#endif
 
     template <typename T>
     std::optional<T> getState(uint64 id) const {
@@ -151,6 +155,7 @@ public:
     template <typename T>
     MCAPI T const* tryGetComponent() const;
 
+#ifndef LL_PLAT_A
     /// Refreshes the data cached on this block state from its components and block type.
     void cacheComponentData() {
         mCachedComponentData.mEmissiveBrightness.mValue = mBlockType->getEmissiveBrightness(*this).mValue;
@@ -160,6 +165,7 @@ public:
 
     /// The block type properties and material are inspected in order of decreasing priority.
     LLNDAPI BlockOcclusionType _getBlockOcclusionType() const;
+#endif
 
 public:
     // member variables

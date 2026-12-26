@@ -99,8 +99,10 @@ struct ScreenshotOptions;
 // clang-format on
 
 class LevelRenderer : public ::LevelListener, public ::AppPlatformListener {
+#ifndef LL_PLAT_A
 public:
     LLAPI void rebuildAllRenderChunkGeometry();
+#endif
 
 public:
     // member variables

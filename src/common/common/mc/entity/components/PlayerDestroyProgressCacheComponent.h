@@ -47,6 +47,7 @@ public:
 #endif
     // NOLINTEND
 
+#ifndef LL_PLAT_A
 public:
     void reset() {
         mCurrentToolIsOptimalToolForMining.reset();
@@ -54,4 +55,5 @@ public:
         mLastBlockBeingDestroyed = 0xFFFFFFFF;
         mLastItemUsedToDestroy   = ItemDescriptor();
     }
+#endif
 };

@@ -81,6 +81,7 @@ public:
     bool                                           mIsInitialized;
     // NOLINTEND
 
+#ifndef LL_PLAT_A
 public:
     [[nodiscard]] bool isUniform(::Block const& block) const {
         if (!mBlocksReadPtr[0]->isUniform(block)) {
@@ -92,6 +93,7 @@ public:
         }
         return true;
     }
+#endif
 
 public:
     // member functions

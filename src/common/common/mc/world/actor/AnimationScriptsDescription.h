@@ -1,6 +1,7 @@
 #pragma once
 
 #include "mc/_HeaderOutputPredefine.h"
+#include "mc/util/NamedMolangScript.h"
 
 // auto generated inclusion list
 #if !defined(LL_PLAT_A)

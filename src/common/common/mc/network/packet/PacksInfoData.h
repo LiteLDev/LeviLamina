@@ -26,6 +26,7 @@ public:
     ::std::vector<::PackInfoData> mResourcePacks;
     // NOLINTEND
 
+#if !defined(LL_PLAT_A)
 public:
     [[nodiscard]] std::unordered_map<::ContentIdentity, ::std::string> collectKeys() const {
         std::unordered_map<::ContentIdentity, ::std::string> result;
@@ -37,6 +38,7 @@ public:
         }
         return result;
     }
+#endif
 
 public:
     // member functions

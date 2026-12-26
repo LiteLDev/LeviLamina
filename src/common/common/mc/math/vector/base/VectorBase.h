@@ -48,7 +48,10 @@ template <size_t N>
 class boolN;
 
 template <typename T, typename... Components>
-struct LL_EBO VectorBase : concepts::VectorBaseTag {
+struct LL_EBO VectorBase : std::conditional_t<
+                               (concepts::IsVectorBase<Components> || ...),
+                               concepts::NestedVectorBaseTag,
+                               concepts::VectorBaseTag> {
 
     static_assert((std::is_trivially_copyable_v<Components> && ...));
 

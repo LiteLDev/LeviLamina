@@ -9,12 +9,16 @@
 
 namespace ll::math {
 struct CommutativeGroupTag {};
+struct NestedCommutativeGroupTag {};
 
 template <typename T>
-concept IsCommutativeGroup = std::is_base_of_v<CommutativeGroupTag, T>;
+concept IsCommutativeGroup =
+    std::is_base_of_v<CommutativeGroupTag, T> || std::is_base_of_v<NestedCommutativeGroupTag, T>;
 
 template <typename T, typename... Components>
-struct LL_EBO CommutativeGroup : VectorBase<T, Components...>, CommutativeGroupTag {
+struct LL_EBO CommutativeGroup
+: VectorBase<T, Components...>,
+  std::conditional_t<(IsCommutativeGroup<Components> || ...), NestedCommutativeGroupTag, CommutativeGroupTag> {
 public:
     using first_type = typename VectorBase<T, Components...>::first_type;
 
@@ -119,7 +123,7 @@ template <IsCommutativeGroup T>
 [[nodiscard]] constexpr T min(T const& a, T const& b) noexcept {
     T tmp;
     T::forEachComponent([&]<typename axis_type, size_t iter> {
-        if constexpr (std::is_base_of_v<CommutativeGroupTag, axis_type>) {
+        if constexpr (IsCommutativeGroup<axis_type>) {
             tmp.template get<axis_type, iter>() =
                 min<axis_type>(a.template get<axis_type, iter>(), b.template get<axis_type, iter>());
         } else {
@@ -134,7 +138,7 @@ template <IsCommutativeGroup T>
 [[nodiscard]] constexpr T max(T const& a, T const& b) noexcept {
     T tmp;
     T::forEachComponent([&]<typename axis_type, size_t iter> {
-        if constexpr (std::is_base_of_v<CommutativeGroupTag, axis_type>) {
+        if constexpr (IsCommutativeGroup<axis_type>) {
             tmp.template get<axis_type, iter>() =
                 max<axis_type>(a.template get<axis_type, iter>(), b.template get<axis_type, iter>());
         } else {

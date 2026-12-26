@@ -270,7 +270,6 @@ namespace ll {
     struct TypedStorageType<A, S, ::std::unique_ptr<::evp_md_ctx_st>> {
         using Type = UntypedStorage<A, S>;
     };
-    class type_id_ref;
 }
 
 // DirectX definitions
@@ -306,16 +305,6 @@ struct ID3D12Device;
 struct ID3D12Device5;
 struct ID3D12CommandSignature;
 struct D3D12_CPU_DESCRIPTOR_HANDLE;
-// Because these are used in TypedStorage, we need to define them here to avoid compilation errors.
-#ifndef D3D12_RAYTRACING_GEOMETRY_DESC
-struct D3D12_RAYTRACING_GEOMETRY_DESC {};
-#endif
-#ifndef D3D12_FEATURE_DATA_ARCHITECTURE
-struct D3D12_FEATURE_DATA_ARCHITECTURE {};
-#endif
-#ifndef D3D12_FEATURE_DATA_D3D12_OPTIONS
-struct D3D12_FEATURE_DATA_D3D12_OPTIONS {};
-#endif
 
 // Nvidia SDK definitions
 #ifdef _WIN32 // Unscoped enums declared without their underlying type: MSVC only.

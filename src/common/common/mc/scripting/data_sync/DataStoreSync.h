@@ -56,10 +56,12 @@ public:
         mOutgoingChanges;
     // NOLINTEND
 
+#ifndef LL_PLAT_A
 public:
     [[nodiscard]] cereal::DynamicValue const* get(std::string const& datastoreName, std::string const& property) const {
         return getNestedMapValueConst(mDataStores, datastoreName, property);
     }
+#endif
 
 public:
     // virtual functions

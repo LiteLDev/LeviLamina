@@ -9,16 +9,21 @@ and this project adheres to [Semantic Versioning](https://semver.org/spec/v2.0.0
 
 ### Added
 
+- Added an experimental Android ARM64 client target @Lovelylavender4 @OEOTYAN @ShrBox @futrime @RimuruChan @dreamguxiang @KawaiiNahida @Dofes
 - Added `LL_VIRTUAL_THIS_BASE`, which records that a virtual function overridden from a secondary base is called with `this` pointing at that base
 
 ### Changed
 
+- Minecraft fields now use their native types. Remove wrapper-specific `.get()` calls when accessing them. `ll::TypedStorage` remains available to mods @Lovelylavender4
 - On Windows, instance hooks on functions recorded with `LL_VIRTUAL_THIS_BASE` receive `this` as the whole object, and `origin` passes the base pointer back; `thisFor<T>()` is unaffected, but hooks that offset `this` by hand must stop doing so
 - Declared the client game `github.com/LiteLDev/minecraft` 1.26.60 as a dependency of the client build in `lip.toml`
 - **Redesigned** the Minecraft headers
 
 ### Fixed
 
+- Restored `CommandRegistry::loadRemoteCommands` on Android and corrected command parser, bounding box and simulated player layouts @Lovelylavender4
+- Fixed conflicting Android declarations and missing dependencies in the merged Minecraft headers @Lovelylavender4
+- Fixed storage offsets for aligned callables in `brstd` function wrappers @Lovelylavender4
 - Fixed several headers related issues
 
 ## [26.60.14] - 2026-12-07

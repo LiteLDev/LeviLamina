@@ -29,9 +29,11 @@ public:
     // NOLINTEND
 
 public:
+#ifndef LL_PLAT_A
     void error(std::string_view msgId, std::vector<::CommandOutputParameter> const& params = {}) {
         addMessage(msgId, params, CommandOutputMessageType::Error);
     }
+#endif
 
     template <class First, class... Args>
         requires(!std::is_same_v<std::remove_cvref_t<First>, std::vector<class CommandOutputParameter>>)
@@ -73,7 +75,7 @@ public:
 #if defined(LL_PLAT_A)
     MCNAPI bool empty() const;
 
-    MCAPI void error(::std::string_view msgId, ::std::vector<::CommandOutputParameter> const& params);
+    MCAPI void error(::std::string_view msgId, ::std::vector<::CommandOutputParameter> const& params = {});
 
     MCNAPI void forceOutput(::std::string_view msgId, ::std::vector<::CommandOutputParameter> const& params);
 

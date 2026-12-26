@@ -768,6 +768,7 @@ public:
     // NOLINTEND
 
 public:
+#if !defined(LL_PLAT_A)
     void registerButtonPressedHandler(
         uint                                                                   buttonId,
         ::brstd::move_only_function<::ui::ViewRequest(::UIPropertyBag*) const> callback
@@ -780,6 +781,7 @@ public:
             std::move(callback)
         );
     }
+#endif
 
     [[nodiscard]] uint _getNameId(::std::string const& name) const {
         uint hash = 0x811C9DC5u;

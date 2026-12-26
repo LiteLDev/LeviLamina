@@ -1,6 +1,7 @@
 #pragma once
 
 #include "mc/_HeaderOutputPredefine.h"
+#include "mc/deps/core/math/Vec3.h"
 #include "mc/world/events/IRealmEventLogger.h"
 #include "mc/world/level/storage/RealmsStoriesData.h"
 

@@ -73,5 +73,5 @@ public:
     // NOLINTEND
 };
 namespace ll::inline literals::inline nbt_literals {
-[[nodiscard]] inline Int64Tag operator""_l(uint64 num) noexcept { return Int64Tag{(int64)num}; }
+[[nodiscard]] inline Int64Tag operator""_l(ullong num) noexcept { return Int64Tag{(int64)num}; }
 } // namespace ll::inline literals::inline nbt_literals

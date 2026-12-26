@@ -26,10 +26,12 @@ public:
     bool   mLocal;
     // NOLINTEND
 
+#ifndef LL_PLAT_A
 public:
     BlockPos getBlockPos(int version, CommandOrigin const& origin, Vec3 const& offset) const {
         return getPosition(version, origin, offset) + 0.001f;
     }
+#endif
 
 public:
     // member functions

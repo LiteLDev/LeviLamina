@@ -47,8 +47,8 @@ SimulatedPlayer::create(std::string const& name, Vec3 const& pos, DimensionType 
 
 bool SimulatedPlayer::simulateDestroyBlock(BlockPos const& pos, ScriptModuleMinecraft::ScriptFacing face) {
     if (isAlive()) {
-        if (*mDestroyingBlockPos && *mDestroyingBlockFace) {
-            if (pos == **mDestroyingBlockPos && (uchar)face == **mDestroyingBlockFace) {
+        if (mDestroyingBlockPos && mDestroyingBlockFace) {
+            if (pos == *mDestroyingBlockPos && (uchar)face == *mDestroyingBlockFace) {
                 return true;
             }
             simulateStopDestroyingBlock();
@@ -83,25 +83,24 @@ void SimulatedPlayer::simulateStopMoving() {
             if constexpr (!std::is_same_v<T, sim::VoidMoveIntent>) {
                 MobMovement::setLocalMoveVelocity(mEntityContext, 0.0f, 0.0f, 0.0f);
             }
-            if constexpr (
-                std::is_same_v<T, sim::NavigateToEntityIntent> || std::is_same_v<T, sim::NavigateToPositionsIntent>
-            ) {
+            if constexpr (std::is_same_v<T, sim::NavigateToEntityIntent>
+                          || std::is_same_v<T, sim::NavigateToPositionsIntent>) {
                 auto navComponent = getEntityContext().tryGetComponent<NavigationComponent>();
                 if (navComponent && navComponent->mNavigation) {
                     navComponent->mNavigation->stop(navComponent, *this);
                 }
             }
         },
-        mSimulatedMovement->mType
+        mSimulatedMovement.mType
     );
-    mSimulatedMovement->mType.emplace<sim::VoidMoveIntent>();
+    mSimulatedMovement.mType.emplace<sim::VoidMoveIntent>();
 }
 bool SimulatedPlayer::simulateAttack(Actor* target) {
     if (!target || !isAlive()) {
         return false;
     }
     auto currentTick = getLevel().getCurrentServerTick().tickID;
-    if (*mInputCooldownTick && (currentTick - **mInputCooldownTick < 10)) {
+    if (mInputCooldownTick && (currentTick - *mInputCooldownTick < 10)) {
         return false;
     }
     swing(ActorSwingSource::Attack, HandSlot::Mainhand);
@@ -112,10 +111,10 @@ void SimulatedPlayer::simulateStartBuildInSlot(int slot) {
     mBuildIntention = sim::startBuild(*this, getDimensionBlockSource(), slot);
 }
 void SimulatedPlayer::simulateStopBuild() {
-    if (!std::holds_alternative<sim::VoidBuildIntent>(mBuildIntention->mType)) {
+    if (!std::holds_alternative<sim::VoidBuildIntent>(mBuildIntention.mType)) {
         mGameMode->stopBuildBlock();
     }
-    mBuildIntention->mType.emplace<sim::VoidBuildIntent>();
+    mBuildIntention.mType.emplace<sim::VoidBuildIntent>();
 }
 void SimulatedPlayer::simulateStopUsingItem() {
     if (isAlive()) {
@@ -148,7 +147,7 @@ bool SimulatedPlayer::simulateInteract(Actor& actor) {
     return isAlive() && interact(actor, 0, HandSlot::Mainhand).mSuccess;
 }
 void SimulatedPlayer::simulateStopInteracting() { deleteContainerManager(); }
-bool SimulatedPlayer::isSimulatingDestroyingBlock() { return *mDestroyingBlockPos && *mDestroyingBlockFace; }
+bool SimulatedPlayer::isSimulatingDestroyingBlock() { return mDestroyingBlockPos && mDestroyingBlockFace; }
 // void SimulatedPlayer::simulateLookAt(Vec3 const& pos, sim::LookDuration lookType) {
 //     mLookAtIntent = sim::lookAt(*this, {pos.x, pos.y, pos.z}, lookType);
 // }
@@ -179,16 +178,16 @@ void SimulatedPlayer::simulateStopFlying() { getAbilities().setAbility(Abilities
 void SimulatedPlayer::simulateWorldMove(::Vec3 const& worldDirection, float) {
     simulateStopMoving();
     auto dir = worldDirection.normalize();
-    mSimulatedMovement->mType.emplace<sim::MoveInDirectionIntent>(::glm::vec3{dir.x, dir.y, dir.z}, true);
+    mSimulatedMovement.mType.emplace<sim::MoveInDirectionIntent>(::glm::vec3{dir.x, dir.y, dir.z}, true);
 }
 void SimulatedPlayer::simulateLocalMove(::Vec3 const& localDirection, float) {
     simulateStopMoving();
     auto dir = localDirection.normalize();
-    mSimulatedMovement->mType.emplace<sim::MoveInDirectionIntent>(::glm::vec3{dir.x, dir.y, dir.z}, false);
+    mSimulatedMovement.mType.emplace<sim::MoveInDirectionIntent>(::glm::vec3{dir.x, dir.y, dir.z}, false);
 }
 void SimulatedPlayer::simulateMoveToLocation(::Vec3 const& position, float speed, bool faceTarget) {
     simulateStopMoving();
-    mSimulatedMovement->mType
+    mSimulatedMovement.mType
         .emplace<sim::MoveToPositionIntent>(::glm::vec3{position.x, position.y, position.z}, faceTarget, speed);
 }
 
@@ -203,13 +202,11 @@ SimulatedPlayer* SimulatedPlayer::tryGetFromEntity(::EntityContext& entity, bool
 void SimulatedPlayer::simulateStopDestroyingBlock() {
     mDestroyProgressCache.reset();
     mDestroyingBlock = false;
-    if (*mDestroyingBlockPos) {
-        if (isAlive()) {
-            mGameMode->stopDestroyBlock(mDestroyingBlockPos->value());
-        }
-        mDestroyingBlockPos->reset();
+    if (mDestroyingBlockPos && isAlive()) {
+        mGameMode->stopDestroyBlock(*mDestroyingBlockPos);
     }
-    mDestroyingBlockPos->reset();
+    mDestroyingBlockPos.reset();
+    mDestroyingBlockFace.reset();
 }
 
 bool SimulatedPlayer::simulateInteract(::BlockPos const& pos, ::ScriptModuleMinecraft::ScriptFacing face) {
@@ -226,7 +223,7 @@ bool SimulatedPlayer::simulateUseItem(ItemStack& item) {
         return false;
     }
     auto currentTick = getLevel().getCurrentServerTick().tickID;
-    if (*mInputCooldownTick && (currentTick - **mInputCooldownTick < 10)) {
+    if (mInputCooldownTick && (currentTick - *mInputCooldownTick < 10)) {
         return false;
     }
     mGameMode->useItem(item, HandSlot::Mainhand);

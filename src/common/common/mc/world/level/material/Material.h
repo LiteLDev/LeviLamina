@@ -76,9 +76,11 @@ public:
 public:
     bool operator==(Material const& rhs) const { return mType == rhs.mType; }
 
+#ifndef LL_PLAT_A
 public:
     // Falls back to index 1 when `type` is out of range rather than reading past the end of the material table.
     LLNDAPI static ::Material const& getMaterial(::SharedTypes::v1_26_20::MaterialType type);
+#endif
 };
 
 #if !defined(LL_PLAT_A)
