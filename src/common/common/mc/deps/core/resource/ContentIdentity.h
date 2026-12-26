@@ -13,8 +13,10 @@ public:
     bool        mValid;
     // NOLINTEND
 
+#ifndef LL_PLAT_A
 public:
     bool operator==(ContentIdentity const& rhs) const { return mUUID == rhs.mUUID; }
+#endif
 
 public:
     // member functions

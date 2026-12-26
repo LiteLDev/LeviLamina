@@ -27,8 +27,10 @@ public:
     ::Frustum     mFrustum;
     // NOLINTEND
 
+#if !defined(LL_PLAT_A)
 public:
     glm::mat4x4 getProjectionMatrix() const { return projectionMatrixStack.top()._m; }
+#endif
 
 public:
     // member functions

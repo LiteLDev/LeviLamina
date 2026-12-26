@@ -1,6 +1,7 @@
 #pragma once
 
 #include "mc/_HeaderOutputPredefine.h"
+#include "mc/client/gui/ContentLogMessage.h"
 #include "mc/util/HudElement.h"
 
 // auto generated inclusion list
@@ -47,10 +48,12 @@ struct ContentLogMessage;
 // clang-format on
 
 class GuiData : public ::IConfigListener, public ::AppPlatformListener, public ::Bedrock::EnableNonOwnerReferences {
+#ifndef LL_PLAT_A
 public:
     LLAPI void setHudVisibilityState(::std::vector<::HudElement> const& elements, ::HudVisibility visibility);
 
     LLNDAPI bool isHudElementVisible(::HudElement element) const;
+#endif
 
 public:
     // GuiData inner types declare
