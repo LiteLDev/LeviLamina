@@ -34,7 +34,7 @@ Generated regions are fenced and belong to the tool:
 - `// auto generated inclusion list` and `// auto generated forward declare list`
 - anything between `// NOLINTBEGIN` and `// NOLINTEND`
 - declarations marked `MCAPI`, `MCFOLD`, `MCTAPI`, `MCNAPI`
-- `::ll::TypedStorage<...>` member layouts
+- member layouts in `// member variables` blocks, including `::ll::UntypedStorage<...>` placeholders
 
 The `// prevent constructor by default` block is merged too: turning its declarations into
 `= default` or `= delete` survives regeneration.
