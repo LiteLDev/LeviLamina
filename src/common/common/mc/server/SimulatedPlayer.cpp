@@ -69,7 +69,7 @@ bool SimulatedPlayer::simulateDestroyLookAt(float handLength) {
 
     auto hitResult = traceRay(handLength, false);
 
-    if (hitResult.mType != HitResultType::TILE) {
+    if (hitResult.mType != HitResultType::Tile) {
         return false;
     }
     return simulateDestroyBlock(hitResult.mBlock, (ScriptModuleMinecraft::ScriptFacing)hitResult.mFacing);

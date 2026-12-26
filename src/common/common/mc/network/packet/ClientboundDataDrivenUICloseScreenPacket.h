@@ -19,7 +19,7 @@ namespace cereal { struct ReflectionCtx; }
 class ClientboundDataDrivenUICloseScreenPacket
 : public ::ll::PayloadPacket<::ClientboundDataDrivenUICloseScreenPacketPayload> {
 public:
-    ClientboundDataDrivenUICloseScreenPacket() : mSerializationMode(::SerializationMode::CerealOnly) {}
+    ClientboundDataDrivenUICloseScreenPacket() { mSerializationMode = SerializationMode::CerealOnly; }
 
 public:
     // virtual functions

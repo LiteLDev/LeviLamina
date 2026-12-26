@@ -153,9 +153,9 @@ void ClientNetworkHandler::_handleSubChunkData(
     // The game reaches this with a single paddd over the three components.
     auto const&   offset = data.mSubChunkPosOffset;
     ::SubChunkPos subChunkPos{
-        packet.mPayload.mCenterPos.x + offset.mX,
-        packet.mPayload.mCenterPos.y + offset.mY,
-        packet.mPayload.mCenterPos.z + offset.mZ,
+        packet.mCenterPos.x + offset.mX,
+        packet.mCenterPos.y + offset.mY,
+        packet.mCenterPos.z + offset.mZ,
     };
 
     using RequestResult = ::SubChunkPacketPayload::SubChunkRequestResult;
@@ -192,16 +192,12 @@ void ClientNetworkHandler::_handleSubChunkData(
     }
 
     std::shared_ptr<::ClientBlobCache::Cache> cache;
-    if (packet.mPayload.mCacheEnabled) {
+    if (packet.mCacheEnabled) {
         cache = mBlobCache;
     }
 
-    auto handler = std::make_shared<::SubChunkPacketHandler>(
-        data,
-        std::move(cache),
-        packet.mPayload.mDimensionType,
-        packet.mPayload.mCenterPos
-    );
+    auto handler =
+        std::make_shared<::SubChunkPacketHandler>(data, std::move(cache), packet.mDimensionType, packet.mCenterPos);
 
     if (auto* level = mLevel.get()) {
         if (auto* clientLevel = level->asClientLevel()) {

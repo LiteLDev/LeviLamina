@@ -19,9 +19,9 @@ namespace cereal { struct ReflectionCtx; }
 class MobEquipmentPacket : public ::ll::PayloadPacket<::MobEquipmentPacketPayload> {
 public:
     template <typename... Args>
-    MobEquipmentPacket(Args&&... args)
-    : mPayload(std::forward<Args>(args)...),
-      mSerializationMode(SerializationMode::CerealOnly) {}
+    MobEquipmentPacket(Args&&... args) : ll::PayloadPacket<MobEquipmentPacketPayload>(std::forward<Args>(args)...) {
+        mSerializationMode = SerializationMode::CerealOnly;
+    }
 
 public:
     // virtual functions

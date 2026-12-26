@@ -19,8 +19,9 @@ namespace cereal { struct ReflectionCtx; }
 class UpdateAdventureSettingsPacket : public ::ll::PayloadPacket<::UpdateAdventureSettingsPacketPayload> {
 public:
     [[nodiscard]] explicit UpdateAdventureSettingsPacket(AdventureSettings const& settings)
-    : mPayload(settings),
-      mSerializationMode(SerializationMode::SideBySide_LogOnMismatch) {}
+    : ll::PayloadPacket<UpdateAdventureSettingsPacketPayload>(settings) {
+        mSerializationMode = SerializationMode::SideBySideLogOnMismatch;
+    }
 
 public:
     // virtual functions

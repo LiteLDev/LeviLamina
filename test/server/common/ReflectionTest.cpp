@@ -1450,7 +1450,7 @@ TEST(ReflectionTest, SerializedSkinImplSpecializationSupportsTypedStorageFields)
     value.mCapeId              = std::string{"cape-id"};
 
     uint8 skinBytes[]{1, 2, 3, 4};
-    value.mSkinImage.setImageDescription(1, 1, mce::ImageFormat::RGBA8Unorm, mce::ImageUsage::sRGB);
+    value.mSkinImage.setImageDescription(1, 1, mce::ImageFormat::RGBA8Unorm, mce::ImageUsage::SRGB);
     value.mSkinImage.mImageBytes = mce::Blob{skinBytes, std::size(skinBytes)};
     value.mCapeImage.setImageDescription(2, 1, mce::ImageFormat::RG8Unorm, mce::ImageUsage::Data);
     value.mSkinAnimatedImages.emplace_back(

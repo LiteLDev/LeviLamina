@@ -31,7 +31,7 @@ LL_TYPE_INSTANCE_HOOK(
     TextPacket const&        packet
 ) {
     if (auto player = _getServerPlayer(identifier, packet.mSenderSubId); player) {
-        auto msg   = std::visit([](auto&& arg) { return arg.mMessage; }, packet.mPayload.mBody);
+        auto msg   = std::visit([](auto&& arg) { return arg.mMessage; }, packet.mBody);
         auto event = PlayerChatEvent{*player, msg};
         EventBus::getInstance().publish(event);
         if (event.isCancelled()) {

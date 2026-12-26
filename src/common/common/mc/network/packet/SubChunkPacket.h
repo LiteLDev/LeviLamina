@@ -18,7 +18,7 @@ namespace cereal { struct ReflectionCtx; }
 
 class SubChunkPacket : public ::ll::PayloadPacket<::SubChunkPacketPayload> {
 public:
-    SubChunkPacket() : mSerializationMode(SerializationMode::CerealOnly) {}
+    SubChunkPacket() { mSerializationMode = SerializationMode::CerealOnly; }
 
 public:
     // virtual functions

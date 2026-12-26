@@ -55,11 +55,11 @@ public:
 
     bool simulateSneaking() {
         setSneaking(true);
-        return SynchedActorDataAccess::getActorFlag(mEntityContext, ActorFlags::SNEAKING);
+        return SynchedActorDataAccess::getActorFlag(mEntityContext, ActorFlags::Sneaking);
     }
     bool simulateStopSneaking() {
         setSneaking(false);
-        return !SynchedActorDataAccess::getActorFlag(mEntityContext, ActorFlags::SNEAKING);
+        return !SynchedActorDataAccess::getActorFlag(mEntityContext, ActorFlags::Sneaking);
     }
     bool       simulateUseItem() { return simulateUseItemInSlot(mInventory->mSelected); }
     LLAPI bool simulateUseItem(ItemStack& item);

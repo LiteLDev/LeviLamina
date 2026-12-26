@@ -23,9 +23,9 @@ namespace cereal { struct ReflectionCtx; }
 class SetActorDataPacket : public ::ll::PayloadPacket<::SetActorDataPacketPayload> {
 public:
     template <typename... Args>
-    SetActorDataPacket(Args&&... args)
-    : mPayload(std::forward<Args>(args)...),
-      mSerializationMode(SerializationMode::CerealOnly) {}
+    SetActorDataPacket(Args&&... args) : ll::PayloadPacket<::SetActorDataPacketPayload>(std::forward<Args>(args)...) {
+        mSerializationMode = SerializationMode::CerealOnly;
+    }
 
 public:
     // virtual functions

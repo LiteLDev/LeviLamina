@@ -165,7 +165,7 @@ LL_TYPE_INSTANCE_HOOK(
     ::PacketPriority disconnectionNotificationPriority
 ) {
     if ((void*)this == (void*)getRakPeer() && !blockDuration && !orderingChannel
-        && disconnectionNotificationPriority == PacketPriority::LOW_PRIORITY) {
+        && disconnectionNotificationPriority == PacketPriority::LowPriority) {
         rakPeer = nullptr;
     }
     origin(blockDuration, orderingChannel, disconnectionNotificationPriority);

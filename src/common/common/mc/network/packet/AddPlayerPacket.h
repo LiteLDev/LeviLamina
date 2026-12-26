@@ -20,9 +20,9 @@ namespace cereal { struct ReflectionCtx; }
 class AddPlayerPacket : public ::ll::PayloadPacket<::AddPlayerPacketPayload> {
 public:
     template <typename... Args>
-    AddPlayerPacket(Args&&... args)
-    : mPayload(std::forward<Args>(args)...),
-      mSerializationMode(SerializationMode::CerealOnly) {}
+    AddPlayerPacket(Args&&... args) : ll::PayloadPacket<AddPlayerPacketPayload>(std::forward<Args>(args)...) {
+        mSerializationMode = SerializationMode::CerealOnly;
+    }
 
 public:
     // virtual functions

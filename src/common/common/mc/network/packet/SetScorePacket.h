@@ -19,9 +19,9 @@ namespace cereal { struct ReflectionCtx; }
 class SetScorePacket : public ::ll::PayloadPacket<::SetScorePacketPayload> {
 public:
     template <typename... Args>
-    SetScorePacket(Args&&... args)
-    : mPayload(std::forward<Args>(args)...),
-      mSerializationMode(SerializationMode::CerealOnly) {}
+    SetScorePacket(Args&&... args) : ll::PayloadPacket<SetScorePacketPayload>(std::forward<Args>(args)...) {
+        mSerializationMode = SerializationMode::CerealOnly;
+    }
 
 public:
     // virtual functions

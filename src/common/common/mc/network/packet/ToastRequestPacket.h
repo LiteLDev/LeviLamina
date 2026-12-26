@@ -21,11 +21,12 @@ namespace cereal { struct ReflectionCtx; }
 class ToastRequestPacket : public ::ll::PayloadPacket<::ToastRequestPacketPayload> {
 public:
 #if !defined(LL_PLAT_A)
-    ToastRequestPacket() : mSerializationMode(SerializationMode::SideBySide_LogOnMismatch) {}
+    ToastRequestPacket() { mSerializationMode = SerializationMode::SideBySideLogOnMismatch; }
 #endif
     ToastRequestPacket(std::string const& title, std::string const& content)
-    : mPayload{title, content},
-      mSerializationMode(SerializationMode::SideBySide_LogOnMismatch) {}
+    : ll::PayloadPacket<ToastRequestPacketPayload>{title, content} {
+        mSerializationMode = SerializationMode::SideBySideLogOnMismatch;
+    }
 
 public:
     // virtual functions

@@ -18,19 +18,11 @@ namespace cereal { struct ReflectionCtx; }
 
 class StopSoundPacket : public ::ll::PayloadPacket<::StopSoundPacketPayload> {
 public:
-    StopSoundPacket& operator=(StopSoundPacket const& rhs) {
-        if (this != &rhs) {
-            mPayload           = rhs.mPayload;
-            mSerializationMode = rhs.mSerializationMode;
-        }
-        return *this;
-    }
-    StopSoundPacket(StopSoundPacket const& rhs) : mPayload(rhs.mPayload), mSerializationMode(rhs.mSerializationMode) {}
+    StopSoundPacket& operator=(StopSoundPacket const& rhs) = default;
+    StopSoundPacket(StopSoundPacket const& rhs)            = default;
     StopSoundPacket(std::string const& name, bool stopAll = false, bool stopMusicLegacy = false)
-    : mSerializationMode(SerializationMode::SideBySide_LogOnMismatch) {
-        mPayload.mName            = name;
-        mPayload.mStopAll         = stopAll;
-        mPayload.mStopMusicLegacy = stopMusicLegacy;
+    : ll::PayloadPacket<StopSoundPacketPayload>(name, stopAll, stopMusicLegacy) {
+        mSerializationMode = SerializationMode::SideBySideLogOnMismatch;
     }
 
 public:

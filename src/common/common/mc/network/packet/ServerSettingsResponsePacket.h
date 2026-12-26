@@ -18,6 +18,10 @@ namespace cereal { struct ReflectionCtx; }
 
 class ServerSettingsResponsePacket : public ::ll::PayloadPacket<::ServerSettingsResponsePacketPayload> {
 public:
+    ServerSettingsResponsePacket(uint formId, std::string const& formJson)
+    : ll::PayloadPacket<ServerSettingsResponsePacketPayload>(formId, formJson) {}
+
+public:
     // virtual functions
     // NOLINTBEGIN
     virtual ::MinecraftPacketIds getId() const /*override*/;

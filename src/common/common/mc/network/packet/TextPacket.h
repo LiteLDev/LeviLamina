@@ -25,7 +25,7 @@ public:
         ::TextPacketPayload::MessageOnly message;
         message.mType = TextPacketType::Raw;
         message.mMessage.assign(msg);
-        res.mPayload.mBody = message;
+        res.mBody = message;
         return res;
     }
 

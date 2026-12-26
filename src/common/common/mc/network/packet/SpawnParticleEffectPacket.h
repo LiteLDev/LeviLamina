@@ -20,8 +20,9 @@ class SpawnParticleEffectPacket : public ::ll::PayloadPacket<::SpawnParticleEffe
 public:
     template <typename... Args>
     SpawnParticleEffectPacket(Args&&... args)
-    : mPayload(std::forward<Args>(args)...),
-      mSerializationMode(SerializationMode::SideBySide_LogOnMismatch) {}
+    : ll::PayloadPacket<SpawnParticleEffectPacketPayload>(std::forward<Args>(args)...) {
+        mSerializationMode = SerializationMode::SideBySideLogOnMismatch;
+    }
 
 public:
     // virtual functions

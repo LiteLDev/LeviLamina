@@ -19,8 +19,8 @@ namespace cereal { struct ReflectionCtx; }
 class ModalFormRequestPacket : public ::ll::PayloadPacket<::ModalFormRequestPacketPayload> {
 public:
     ModalFormRequestPacket(uint formId, std::string const& formJSON) {
-        mPayload.mFormId   = formId;
-        mPayload.mFormJSON = formJSON;
+        mFormId   = formId;
+        mFormJSON = formJSON;
     }
 
 public:

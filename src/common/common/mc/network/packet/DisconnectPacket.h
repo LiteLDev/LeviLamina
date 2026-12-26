@@ -19,9 +19,9 @@ namespace cereal { struct ReflectionCtx; }
 class DisconnectPacket : public ::ll::PayloadPacket<::DisconnectPacketPayload> {
 public:
     template <typename... Args>
-    DisconnectPacket(Args&&... args)
-    : mPayload(std::forward<Args>(args)...),
-      mSerializationMode(SerializationMode::CerealOnly) {}
+    DisconnectPacket(Args&&... args) : ll::PayloadPacket<DisconnectPacketPayload>(std::forward<Args>(args)...) {
+        mSerializationMode = SerializationMode::CerealOnly;
+    }
 
 public:
     // virtual functions

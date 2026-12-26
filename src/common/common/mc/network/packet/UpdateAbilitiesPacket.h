@@ -19,9 +19,9 @@ namespace cereal { struct ReflectionCtx; }
 
 class UpdateAbilitiesPacket : public ::ll::PayloadPacket<::UpdateAbilitiesPacketPayload> {
 public:
-    UpdateAbilitiesPacket(ActorUniqueID targetPlayer, LayeredAbilities const& layeredAbilities)
-    : mSerializationMode(SerializationMode::SideBySide_LogOnMismatch) {
-        mPayload.mData = SerializedAbilitiesData(targetPlayer, layeredAbilities);
+    UpdateAbilitiesPacket(ActorUniqueID targetPlayer, LayeredAbilities const& layeredAbilities) {
+        mSerializationMode = SerializationMode::SideBySideLogOnMismatch;
+        mData              = SerializedAbilitiesData(targetPlayer, layeredAbilities);
     }
 
 public:

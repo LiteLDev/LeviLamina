@@ -18,11 +18,11 @@ namespace cereal { struct ReflectionCtx; }
 
 class TransferPacket : public ::ll::PayloadPacket<::TransferPacketPayload> {
 public:
-    TransferPacket(std::string const& dest, ushort port, bool reloadWorld = false)
-    : mSerializationMode(SerializationMode::SideBySide_LogOnMismatch) {
-        mPayload.mDestination     = dest;
-        mPayload.mDestinationPort = port;
-        mPayload.mReloadWorld     = reloadWorld;
+    TransferPacket(std::string const& dest, ushort port, bool reloadWorld = false) {
+        mSerializationMode = SerializationMode::SideBySideLogOnMismatch;
+        mDestination       = dest;
+        mDestinationPort   = port;
+        mReloadWorld       = reloadWorld;
     }
 
 public:

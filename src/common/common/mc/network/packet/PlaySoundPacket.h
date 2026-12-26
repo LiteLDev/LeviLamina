@@ -19,7 +19,7 @@ namespace cereal { struct ReflectionCtx; }
 class PlaySoundPacket : public ::ll::PayloadPacket<::PlaySoundPacketPayload> {
 public:
     template <typename... Args>
-    PlaySoundPacket(Args&&... args) : mPayload(std::forward<Args>(args)...) {}
+    PlaySoundPacket(Args&&... args) : ll::PayloadPacket<PlaySoundPacketPayload>(std::forward<Args>(args)...) {}
 
 public:
     // virtual functions

@@ -37,7 +37,7 @@ bool isValidHitDefault(Actor& actor, Actor* /*source*/, Actor* owner) {
     //     return false;
     // }
     if (owner)
-        if (!SynchedActorDataAccess::getActorFlag(actor.getEntityContext(), ActorFlags::PASSENGER_CAN_PICK)) {
+        if (!SynchedActorDataAccess::getActorFlag(actor.getEntityContext(), ActorFlags::PassengerCanPick)) {
             if (VehicleUtils::isPassengerOfActor(*owner, actor.getOrCreateUniqueID())) {
                 return false;
             }
@@ -90,7 +90,7 @@ static HitResult getHitboxComponentHitResult(
     }
     for (auto const& hitbox : hitboxComponent.mHitboxes) {
         auto hitResult = getAABBHitResult(from, to, direction, margin, actor, hitbox.mAabb);
-        if (hitResult.mType != HitResultType::NO_HIT && hitResult.mType != HitResultType::ENTITY_OUT_OF_RANGE) {
+        if (hitResult.mType != HitResultType::NoHit && hitResult.mType != HitResultType::EntityOutOfRange) {
             return hitResult;
         }
     }
@@ -179,7 +179,7 @@ std::vector<HitResult> getHitResults(
         if (auto subBBsComp = actor->getEntityContext().tryGetComponent<SubBBsComponent>()) {
             if (!subBBsComp->mSubBBs.empty()) {
                 auto hitResult = getSubAABBHitResult(from, to, direction, margin, *actor, subBBsComp->mSubBBs);
-                if (hitResult.mType != HitResultType::NO_HIT && hitResult.mType != HitResultType::ENTITY_OUT_OF_RANGE) {
+                if (hitResult.mType != HitResultType::NoHit && hitResult.mType != HitResultType::EntityOutOfRange) {
                     results.push_back(std::move(hitResult));
                 }
                 continue;
@@ -188,7 +188,7 @@ std::vector<HitResult> getHitResults(
         if (auto hitboxComp = actor->getEntityContext().tryGetComponent<HitboxComponent>()) {
             if (!hitboxComp->mHitboxes.empty()) {
                 auto hitResult = getHitboxComponentHitResult(from, to, direction, margin, *actor, *hitboxComp);
-                if (hitResult.mType != HitResultType::NO_HIT && hitResult.mType != HitResultType::ENTITY_OUT_OF_RANGE) {
+                if (hitResult.mType != HitResultType::NoHit && hitResult.mType != HitResultType::EntityOutOfRange) {
                     results.push_back(std::move(hitResult));
                 }
                 continue;
@@ -196,7 +196,7 @@ std::vector<HitResult> getHitResults(
         }
         auto& aabb      = actor->getAABB();
         auto  hitResult = getAABBHitResult(from, to, direction, margin, *actor, aabb);
-        if (hitResult.mType != HitResultType::NO_HIT && hitResult.mType != HitResultType::ENTITY_OUT_OF_RANGE) {
+        if (hitResult.mType != HitResultType::NoHit && hitResult.mType != HitResultType::EntityOutOfRange) {
             results.push_back(std::move(hitResult));
         }
     }

@@ -20,8 +20,9 @@ class NetworkStackLatencyPacket : public ::ll::PayloadPacket<::NetworkStackLaten
 public:
     template <typename... Args>
     NetworkStackLatencyPacket(Args&&... args)
-    : mPayload(std::forward<Args>(args)...),
-      mSerializationMode(SerializationMode::SideBySide_LogOnMismatch) {}
+    : ll::PayloadPacket<NetworkStackLatencyPacketPayload>(std::forward<Args>(args)...) {
+        mSerializationMode = SerializationMode::SideBySideLogOnMismatch;
+    }
 
 public:
     // virtual functions
