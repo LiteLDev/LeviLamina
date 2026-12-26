@@ -109,7 +109,7 @@ LLAPI void Player::setAbility(::AbilitiesIndex index, bool value) {
     abilities.setAbility(index, value);
     auto mayfly = abilities.getAbility(AbilitiesIndex::MayFly).mValue.mBoolVal;
     auto noclip = abilities.getAbility(AbilitiesIndex::NoClip).mValue.mBoolVal;
-    SynchedActorDataAccess::setActorFlag(getEntityContext(), ActorFlags::CANFLY, mayfly || noclip);
+    SynchedActorDataAccess::setActorFlag(getEntityContext(), ActorFlags::Canfly, mayfly || noclip);
     if (index == AbilitiesIndex::NoClip) {
         abilities.setAbility(AbilitiesIndex::Flying, value);
     }
@@ -144,14 +144,14 @@ Player* Player::tryGetFromEntity(EntityContext& entity, bool includeRemoved) {
 }
 
 ItemStack const& Player::getSelectedItem() const {
-    if (mInventory->mSelectedContainerId != ContainerID::CONTAINER_ID_INVENTORY) {
+    if (mInventory->mSelectedContainerId != ContainerID::Inventory) {
         return ItemStack::EMPTY_ITEM();
     }
     return mInventory->mInventory->getItem(getSelectedItemSlot());
 }
 
 void Player::setSelectedItem(::ItemStack const& item) const {
-    if (mInventory->mSelectedContainerId == ContainerID::CONTAINER_ID_INVENTORY) {
+    if (mInventory->mSelectedContainerId == ContainerID::Inventory) {
         mInventory->mInventory->setItem(getSelectedItemSlot(), item);
     }
 }

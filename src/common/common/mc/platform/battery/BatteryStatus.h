@@ -7,5 +7,5 @@ enum class BatteryStatus : int {
     Discharging = 1,
     Charging    = 2,
     Full        = 3,
-    _count      = 4,
+    Count       = 4,
 };

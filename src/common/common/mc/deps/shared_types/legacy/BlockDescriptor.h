@@ -21,9 +21,9 @@ public:
     public:
         // Compound inner types define
         enum class Type : int {
-            none    = 0,
-            string  = 1,
-            integer = 2,
+            None    = 0,
+            String  = 1,
+            Integer = 2,
         };
 
     public:

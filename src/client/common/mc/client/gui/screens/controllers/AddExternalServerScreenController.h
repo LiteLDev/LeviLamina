@@ -15,8 +15,8 @@ class AddExternalServerScreenController : public ::MainMenuScreenController {
 public:
     // AddExternalServerScreenController inner types define
     enum class Mode : int {
-        add  = 0,
-        edit = 1,
+        Add  = 0,
+        Edit = 1,
     };
 
 public:

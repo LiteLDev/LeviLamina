@@ -34,10 +34,10 @@ public:
 
     // FogManager inner types define
     enum class LayerType : LL_PLATVAL_SC(uint, int){
-        DATA_DEFAULT    = 0,
-        BIOME           = 1,
-        VOLUME          = 2,
-        SERVER_DIRECTED = 3,
+        DataDefault    = 0,
+        Biome          = 1,
+        Volume         = 2,
+        ServerDirected = 3,
     };
 
     struct Layer {

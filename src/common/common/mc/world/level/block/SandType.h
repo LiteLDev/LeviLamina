@@ -5,5 +5,5 @@
 enum class SandType : int {
     Normal = 0,
     Red    = 1,
-    _count = 2,
+    Count  = 2,
 };

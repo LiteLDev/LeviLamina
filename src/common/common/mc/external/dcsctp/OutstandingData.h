@@ -34,11 +34,11 @@ public:
 
     // OutstandingData inner types define
     enum class State : int {
-        kInFlight          = 0,
-        kNacked            = 1,
-        kToBeRetransmitted = 2,
-        kAcked             = 3,
-        kAbandoned         = 4,
+        KInFlight          = 0,
+        KNacked            = 1,
+        KToBeRetransmitted = 2,
+        KAcked             = 3,
+        KAbandoned         = 4,
     };
 
     struct AckInfo {
@@ -83,21 +83,21 @@ public:
     public:
         // Item inner types define
         enum class AckState : uchar {
-            kUnacked = 0,
-            kAcked   = 1,
-            kNacked  = 2,
+            KUnacked = 0,
+            KAcked   = 1,
+            KNacked  = 2,
         };
 
         enum class Lifecycle : uchar {
-            kActive            = 0,
-            kToBeRetransmitted = 1,
-            kAbandoned         = 2,
+            KActive            = 0,
+            KToBeRetransmitted = 1,
+            KAbandoned         = 2,
         };
 
         enum class NackAction : int {
-            kNothing    = 0,
-            kRetransmit = 1,
-            kAbandon    = 2,
+            KNothing    = 0,
+            KRetransmit = 1,
+            KAbandon    = 2,
         };
 
     public:

@@ -26,9 +26,9 @@ public:
 
     // BasicSerializerContext inner types define
     enum class ContextType : LL_PLATVAL_CA(int, uint){
-        array_elem = 0,
-        member     = 1,
-        root       = 2,
+        ArrayElem = 0,
+        Member    = 1,
+        Root      = 2,
     };
 
     struct TokenHolder {

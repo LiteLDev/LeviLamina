@@ -3,6 +3,6 @@
 #include "mc/_HeaderOutputPredefine.h"
 
 enum class MERSTextureMode : uchar {
-    MER  = 0,
-    MERS = 1,
+    Mer  = 0,
+    Mers = 1,
 };

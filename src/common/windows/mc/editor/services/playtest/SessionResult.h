@@ -5,7 +5,7 @@
 namespace Editor::Playtest {
 
 enum class SessionResult : int {
-    OK                   = 0,
+    Ok                   = 0,
     InvalidSessionHandle = 1,
     SessionInfoNotFound  = 2,
     TooManyPlayers       = 3,

@@ -5,11 +5,11 @@
 namespace webrtc {
 
 enum class MediaType : int {
-    AUDIO       = 0,
-    VIDEO       = 1,
-    DATA        = 2,
-    UNSUPPORTED = 3,
-    ANY         = 4,
+    Audio       = 0,
+    Video       = 1,
+    Data        = 2,
+    Unsupported = 3,
+    Any         = 4,
 };
 
 }

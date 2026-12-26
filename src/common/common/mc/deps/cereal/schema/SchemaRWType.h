@@ -5,11 +5,11 @@
 namespace cereal {
 
 enum class SchemaRWType : uchar {
-    INVALID               = 0,
-    OBJECT                = 1,
-    ARRAY                 = 2,
-    OTHER                 = 4,
-    _entt_enum_as_bitmask = 5,
+    Invalid           = 0,
+    Object            = 1,
+    Array             = 2,
+    Other             = 4,
+    EnttEnumAsBitmask = 5,
 };
 
 }

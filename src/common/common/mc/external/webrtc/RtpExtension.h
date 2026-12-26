@@ -8,9 +8,9 @@ struct RtpExtension {
 public:
     // RtpExtension inner types define
     enum class Filter : LL_PLATVAL_CA(int, uint){
-        kDiscardEncryptedExtension = 0,
-        kPreferEncryptedExtension  = 1,
-        kRequireEncryptedExtension = 2,
+        KDiscardEncryptedExtension = 0,
+        KPreferEncryptedExtension  = 1,
+        KRequireEncryptedExtension = 2,
     };
 
 public:

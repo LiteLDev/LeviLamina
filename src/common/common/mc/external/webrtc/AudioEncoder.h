@@ -24,18 +24,18 @@ public:
 
     // AudioEncoder inner types define
     enum class Application : int {
-        kSpeech = 0,
-        kAudio  = 1,
+        KSpeech = 0,
+        KAudio  = 1,
     };
 
     enum class CodecType : int {
-        kOther                    = 0,
-        kOpus                     = 1,
-        kIsac                     = 2,
-        kPcmA                     = 3,
-        kPcmU                     = 4,
-        kG722                     = 5,
-        kMaxLoggedAudioCodecTypes = 6,
+        KOther                    = 0,
+        KOpus                     = 1,
+        KIsac                     = 2,
+        KPcmA                     = 3,
+        KPcmU                     = 4,
+        KG722                     = 5,
+        KMaxLoggedAudioCodecTypes = 6,
     };
 
     struct EncodedInfoLeaf {

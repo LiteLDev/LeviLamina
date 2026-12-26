@@ -5,11 +5,11 @@
 namespace webrtc {
 
 enum class VideoCodecComplexity : int {
-    kComplexityLow    = -1,
-    kComplexityNormal = 0,
-    kComplexityHigh   = 1,
-    kComplexityHigher = 2,
-    kComplexityMax    = 3,
+    KComplexityLow    = -1,
+    KComplexityNormal = 0,
+    KComplexityHigh   = 1,
+    KComplexityHigher = 2,
+    KComplexityMax    = 3,
 };
 
 }

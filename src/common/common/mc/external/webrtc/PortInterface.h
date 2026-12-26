@@ -30,9 +30,9 @@ class PortInterface {
 public:
     // PortInterface inner types define
     enum class CandidateOrigin : LL_PLATVAL_CA(int, uint){
-        ORIGIN_THIS_PORT  = 0,
-        ORIGIN_OTHER_PORT = 1,
-        ORIGIN_MESSAGE    = 2,
+        ThisPort  = 0,
+        OtherPort = 1,
+        Message   = 2,
     };
 
 public:

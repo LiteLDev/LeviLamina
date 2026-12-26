@@ -31,5 +31,5 @@ enum class BlockActorRendererId : uchar {
     Vault             = 25,
     Shelf             = 26,
     CopperGolemStatue = 27,
-    _count            = 28,
+    Count             = 28,
 };

@@ -23,13 +23,13 @@ public:
 
     // RtpPacketHistory inner types define
     enum class PaddingMode : int {
-        kDefault           = 0,
-        kRecentLargePacket = 1,
+        KDefault           = 0,
+        KRecentLargePacket = 1,
     };
 
     enum class StorageMode : int {
-        kDisabled     = 0,
-        kStoreAndCull = 1,
+        KDisabled     = 0,
+        KStoreAndCull = 1,
     };
 
     class StoredPacket {

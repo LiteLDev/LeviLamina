@@ -6,5 +6,5 @@ enum class CauldronLiquidType : int {
     Water      = 0,
     Lava       = 1,
     PowderSnow = 2,
-    _count     = 3,
+    Count      = 3,
 };

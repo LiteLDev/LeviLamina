@@ -19,7 +19,7 @@ public:
     // DeferredSubscriptionHub inner types define
     enum class HubType : int {
         Priority      = 0,
-        FIFO          = 1,
+        Fifo          = 1,
         RecursiveFIFO = 2,
     };
 

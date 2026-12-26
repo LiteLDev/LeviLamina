@@ -5,22 +5,22 @@
 namespace Safety {
 
 enum class ReportReason : int {
-    NONE                               = 0,
-    CHEATING                           = 1,
-    NAME_OR_GAMERTAG                   = 2,
-    UNSPORTING_BEHAVIOR                = 4,
-    CHILD_SEXUAL_EXPLOITATION_OR_ABUSE = 6,
-    TERRORISM_OR_VIOLENT_EXTREMISM     = 7,
-    HATE_SPEECH                        = 8,
-    IMMINENT_HARM                      = 9,
-    NON_CONSENSUAL_INTIMATE_IMAGERY    = 10,
-    I_WANT_TO_REPORT_THEM              = 11,
-    HARASSMENT_OR_BULLYING             = 12,
-    SELF_HARM_OR_SUICIDE               = 13,
-    SEXUALLY_INAPPROPRIATE             = 14,
-    IMPERSONATION                      = 15,
-    DRUGS_OR_ALCOHOL                   = 16,
-    GALLERY_SCREENSHOT                 = 17,
+    None                           = 0,
+    Cheating                       = 1,
+    NameOrGamertag                 = 2,
+    UnsportingBehavior             = 4,
+    ChildSexualExploitationOrAbuse = 6,
+    TerrorismOrViolentExtremism    = 7,
+    HateSpeech                     = 8,
+    ImminentHarm                   = 9,
+    NonConsensualIntimateImagery   = 10,
+    IWantToReportThem              = 11,
+    HarassmentOrBullying           = 12,
+    SelfHarmOrSuicide              = 13,
+    SexuallyInappropriate          = 14,
+    Impersonation                  = 15,
+    DrugsOrAlcohol                 = 16,
+    GalleryScreenshot              = 17,
 };
 
 }

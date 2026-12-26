@@ -3,6 +3,6 @@
 #include "mc/_HeaderOutputPredefine.h"
 
 enum class OceanTempCategory : int {
-    COLD = 0,
-    WARM = 1,
+    Cold = 0,
+    Warm = 1,
 };

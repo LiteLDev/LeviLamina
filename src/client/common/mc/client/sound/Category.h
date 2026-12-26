@@ -3,11 +3,11 @@
 #include "mc/_HeaderOutputPredefine.h"
 
 enum class Category : int {
-    MENU      = 0,
-    OVERWORLD = 1,
-    NETHER    = 2,
-    END       = 3,
-    ENDBOSS   = 4,
-    CREDITS   = 5,
-    CUSTOM    = 6,
+    Menu      = 0,
+    Overworld = 1,
+    Nether    = 2,
+    End       = 3,
+    Endboss   = 4,
+    Credits   = 5,
+    Custom    = 6,
 };

@@ -12,12 +12,12 @@ class Direction {
 public:
     // Direction inner types define
     enum class Type : uchar {
-        SOUTH     = 0,
-        WEST      = 1,
-        NORTH     = 2,
-        EAST      = 3,
-        _Count    = 4,
-        UNDEFINED = 255,
+        South     = 0,
+        West      = 1,
+        North     = 2,
+        East      = 3,
+        Count     = 4,
+        Undefined = 255,
     };
 
 public:

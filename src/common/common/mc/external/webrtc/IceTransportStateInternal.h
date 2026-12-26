@@ -5,10 +5,10 @@
 namespace webrtc {
 
 enum class IceTransportStateInternal : int {
-    STATE_INIT       = 0,
-    STATE_CONNECTING = 1,
-    STATE_COMPLETED  = 2,
-    STATE_FAILED     = 3,
+    Init       = 0,
+    Connecting = 1,
+    Completed  = 2,
+    Failed     = 3,
 };
 
 }

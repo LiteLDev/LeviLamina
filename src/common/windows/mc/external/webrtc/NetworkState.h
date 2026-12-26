@@ -5,8 +5,8 @@
 namespace webrtc {
 
 enum class NetworkState : int {
-    kNetworkUp   = 0,
-    kNetworkDown = 1,
+    KNetworkUp   = 0,
+    KNetworkDown = 1,
 };
 
 }

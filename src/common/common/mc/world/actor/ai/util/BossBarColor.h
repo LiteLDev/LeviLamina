@@ -3,12 +3,12 @@
 #include "mc/_HeaderOutputPredefine.h"
 
 enum class BossBarColor : uchar {
-    PINK           = 0,
-    BLUE           = 1,
-    RED            = 2,
-    GREEN          = 3,
-    YELLOW         = 4,
-    PURPLE         = 5,
-    REBECCA_PURPLE = 6,
-    WHITE          = 7,
+    Pink          = 0,
+    Blue          = 1,
+    Red           = 2,
+    Green         = 3,
+    Yellow        = 4,
+    Purple        = 5,
+    RebeccaPurple = 6,
+    White         = 7,
 };

@@ -5,11 +5,11 @@
 namespace webrtc {
 
 enum class SctpTransportState : int {
-    kNew        = 0,
-    kConnecting = 1,
-    kConnected  = 2,
-    kClosed     = 3,
-    kNumValues  = 4,
+    KNew        = 0,
+    KConnecting = 1,
+    KConnected  = 2,
+    KClosed     = 3,
+    KNumValues  = 4,
 };
 
 }

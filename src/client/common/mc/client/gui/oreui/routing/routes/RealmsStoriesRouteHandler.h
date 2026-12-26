@@ -14,10 +14,10 @@ class RealmsStoriesRouteHandler {
 public:
     // RealmsStoriesRouteHandler inner types define
     enum class Tab : uint64 {
-        STORY_FEED = 0,
-        MEMBERS    = 1,
-        TIMELINE   = 2,
-        COUNT      = 3,
+        StoryFeed = 0,
+        Members   = 1,
+        Timeline  = 2,
+        Count     = 3,
     };
 
 public:

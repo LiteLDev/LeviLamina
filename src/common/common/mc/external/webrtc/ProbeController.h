@@ -22,9 +22,9 @@ class ProbeController {
 public:
     // ProbeController inner types define
     enum class State : int {
-        kInit                    = 0,
-        kWaitingForProbingResult = 1,
-        kProbingComplete         = 2,
+        KInit                    = 0,
+        KWaitingForProbingResult = 1,
+        KProbingComplete         = 2,
     };
 
 public:

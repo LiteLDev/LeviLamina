@@ -5,10 +5,10 @@
 namespace absl {
 
 enum class LogSeverity : int {
-    kInfo    = 0,
-    kWarning = 1,
-    kError   = 2,
-    kFatal   = 3,
+    KInfo    = 0,
+    KWarning = 1,
+    KError   = 2,
+    KFatal   = 3,
 };
 
 }

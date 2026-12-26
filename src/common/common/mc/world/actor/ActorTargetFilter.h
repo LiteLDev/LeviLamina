@@ -12,10 +12,10 @@ struct ActorTargetFilter {
 public:
     // ActorTargetFilter inner types define
     enum class ConditionType : LL_PLATVAL_CA(int, uint){
-        LEAF    = 0,
-        AND     = 1,
-        OR      = 2,
-        INVALID = 3,
+        Leaf    = 0,
+        And     = 1,
+        Or      = 2,
+        Invalid = 3,
     };
 
 public:

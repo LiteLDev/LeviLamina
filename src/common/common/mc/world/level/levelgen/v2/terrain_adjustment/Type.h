@@ -5,11 +5,11 @@
 namespace br::worldgen::TerrainAdjustment {
 
 enum class Type : uchar {
-    NONE        = 0,
-    BURY        = 1,
-    BEARD_THIN  = 2,
-    BEARD_BOX   = 3,
-    ENCAPSULATE = 4,
+    None        = 0,
+    Bury        = 1,
+    BeardThin   = 2,
+    BeardBox    = 3,
+    Encapsulate = 4,
 };
 
 }

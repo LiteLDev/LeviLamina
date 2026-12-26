@@ -71,17 +71,17 @@ public:
     };
 
     enum class PromptType : int {
-        NoInternet                              = 0,
-        NoInternet_MissingOwnedWorldTemplateDlc = 1,
-        RequiredDependency                      = 2,
-        MissingDependency                       = 3,
-        NoStore                                 = 4,
-        PerformanceIssues                       = 5,
-        ContentTierIncompatible                 = 6,
-        UnspecifiedError                        = 7,
-        DownloadConfirmation                    = 8,
-        DataWarning                             = 9,
-        ActivationFailure                       = 10,
+        NoInternet                             = 0,
+        NoInternetMissingOwnedWorldTemplateDlc = 1,
+        RequiredDependency                     = 2,
+        MissingDependency                      = 3,
+        NoStore                                = 4,
+        PerformanceIssues                      = 5,
+        ContentTierIncompatible                = 6,
+        UnspecifiedError                       = 7,
+        DownloadConfirmation                   = 8,
+        DataWarning                            = 9,
+        ActivationFailure                      = 10,
     };
 
     enum class ResourcePacksFacetStatus : uchar {

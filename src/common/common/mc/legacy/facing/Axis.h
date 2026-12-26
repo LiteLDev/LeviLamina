@@ -5,10 +5,10 @@
 namespace Facing {
 
 enum class Axis : int {
-    X      = 0,
-    Y      = 1,
-    Z      = 2,
-    _count = 3,
+    X     = 0,
+    Y     = 1,
+    Z     = 2,
+    Count = 3,
 };
 
 }

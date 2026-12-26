@@ -5,9 +5,9 @@
 namespace webrtc {
 
 enum class AV1Profile : int {
-    kProfile0 = 0,
-    kProfile1 = 1,
-    kProfile2 = 2,
+    KProfile0 = 0,
+    KProfile1 = 1,
+    KProfile2 = 2,
 };
 
 }

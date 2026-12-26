@@ -65,36 +65,36 @@ public:
         // ExecuteChainedSubcommand inner types define
         enum class ConditionSubcommand : int {
             None   = 0,
-            block  = 1,
-            blocks = 2,
-            entity = 3,
-            score  = 4,
+            Block  = 1,
+            Blocks = 2,
+            Entity = 3,
+            Score  = 4,
         };
 
         enum class ScanMode : int {
-            all    = 0,
-            masked = 1,
+            All    = 0,
+            Masked = 1,
         };
 
         enum class ScoreRangeMode : int {
-            off = 0,
-            on  = 1,
+            Off = 0,
+            On  = 1,
         };
 
         enum class Subcommand : int {
             None       = 0,
-            as         = 1,
-            at         = 2,
-            in         = 3,
-            positioned = 4,
-            rotated    = 5,
-            facing     = 6,
-            entity     = 7,
-            align      = 8,
-            anchored   = 9,
-            _if        = 10,
-            unless     = 11,
-            run        = 12,
+            As         = 1,
+            At         = 2,
+            In         = 3,
+            Positioned = 4,
+            Rotated    = 5,
+            Facing     = 6,
+            Entity     = 7,
+            Align      = 8,
+            Anchored   = 9,
+            If         = 10,
+            Unless     = 11,
+            Run        = 12,
         };
 
     public:

@@ -82,8 +82,8 @@ class ServerScriptManager : public ::EventListenerDispatcher<::ServerInstanceEve
 public:
     // ServerScriptManager inner types define
     enum class RuntimeVersion : int {
-        v1 = 1,
-        v2 = 2,
+        V1 = 1,
+        V2 = 2,
     };
 
 public:

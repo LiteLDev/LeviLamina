@@ -6,7 +6,7 @@ namespace mce {
 
 enum class MSAASupport : uint {
     NonMSAA = 1,
-    MSAA    = 2,
+    Msaa    = 2,
     Both    = 3,
 };
 

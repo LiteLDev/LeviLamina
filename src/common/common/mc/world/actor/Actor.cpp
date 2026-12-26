@@ -102,7 +102,7 @@ void Actor::setOnFire(int time, bool hasEffect) {
 void Actor::stopFire() {
     if (!isClientSide()) {
         getEntityContext().removeComponent<OnFireComponent>();
-        SynchedActorDataAccess::setActorFlag(getEntityContext(), ActorFlags::ONFIRE, false);
+        SynchedActorDataAccess::setActorFlag(getEntityContext(), ActorFlags::Onfire, false);
     }
 }
 
@@ -163,7 +163,7 @@ class HitResult Actor::traceRay(
             origin,
             origin + rayDir * tMax
         );
-        if (actorHit.mType == HitResultType::ENTITY) {
+        if (actorHit.mType == HitResultType::Entity) {
             result = actorHit;
         }
     }

@@ -4,5 +4,5 @@
 
 enum class BlockVoxelShapeType : uchar {
     OcclusionShape = 0,
-    _Count         = 1,
+    Count          = 1,
 };

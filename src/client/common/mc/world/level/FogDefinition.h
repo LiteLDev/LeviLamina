@@ -21,31 +21,31 @@ struct FogDefinition {
 public:
     // FogDefinition inner types define
     enum class CoefficientSettingType : int {
-        AIR   = 0,
-        WATER = 1,
-        CLOUD = 2,
+        Air   = 0,
+        Water = 1,
+        Cloud = 2,
     };
 
     enum class DensitySettingType : int {
-        AIR         = 0,
-        WEATHER     = 1,
-        WATER       = 2,
-        LAVA        = 3,
-        LAVA_RESIST = 4,
+        Air        = 0,
+        Weather    = 1,
+        Water      = 2,
+        Lava       = 3,
+        LavaResist = 4,
     };
 
     enum class DistanceSettingType : int {
-        AIR         = 0,
-        WEATHER     = 1,
-        WATER       = 2,
-        LAVA        = 3,
-        LAVA_RESIST = 4,
-        POWDER_SNOW = 5,
+        Air        = 0,
+        Weather    = 1,
+        Water      = 2,
+        Lava       = 3,
+        LavaResist = 4,
+        PowderSnow = 5,
     };
 
     enum class HenyeyGreensteinGSettingType : int {
-        AIR   = 0,
-        WATER = 1,
+        Air   = 0,
+        Water = 1,
     };
 
 public:

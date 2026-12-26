@@ -16,7 +16,7 @@ public:
     enum class RequestType : int {
         CurrentUser = 0,
         PlayfabId   = 1,
-        XUID        = 2,
+        Xuid        = 2,
     };
 };
 

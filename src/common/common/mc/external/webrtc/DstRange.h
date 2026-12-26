@@ -5,8 +5,8 @@
 namespace webrtc::internal {
 
 enum class DstRange : LL_PLATVAL_CA(int, uint){
-    OVERLAPS_RANGE = 0,
-    CONTAINS_RANGE = 1,
+    OverlapsRange = 0,
+    ContainsRange = 1,
 };
 
 }

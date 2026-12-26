@@ -18,8 +18,8 @@ class SwimWithEntityGoal : public ::BaseGoal {
 public:
     // SwimWithEntityGoal inner types define
     enum class EntityGoals : LL_PLATVAL_CA(int, uint){
-        CATCH_UP_TO_ENTITY     = 0,
-        MATCH_ENTITY_DIRECTION = 1,
+        CatchUpToEntity      = 0,
+        MatchEntityDirection = 1,
     };
 
 public:

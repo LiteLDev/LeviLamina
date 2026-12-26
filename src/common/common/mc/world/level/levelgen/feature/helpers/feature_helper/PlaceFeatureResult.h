@@ -5,9 +5,9 @@
 namespace FeatureHelper {
 
 enum class PlaceFeatureResult : int {
-    Success                 = 0,
-    Failure_InvalidPosition = 1,
-    Failure_ChunkNotLoaded  = 2,
+    Success                = 0,
+    FailureInvalidPosition = 1,
+    FailureChunkNotLoaded  = 2,
 };
 
 }

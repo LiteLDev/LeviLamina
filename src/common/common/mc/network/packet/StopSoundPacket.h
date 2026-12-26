@@ -16,28 +16,13 @@ namespace Bedrock { template <typename T0, typename T1> class Result; }
 namespace cereal { struct ReflectionCtx; }
 // clang-format on
 
-class StopSoundPacket : public ::Packet {
+class StopSoundPacket : public ::ll::PayloadPacket<::StopSoundPacketPayload> {
 public:
-    // member variables
-    // NOLINTBEGIN
-    ::StopSoundPacketPayload mPayload;
-    ::SerializationMode      mSerializationMode;
-    // NOLINTEND
-
-public:
-    StopSoundPacket& operator=(StopSoundPacket const& rhs) {
-        if (this != &rhs) {
-            mPayload           = rhs.mPayload;
-            mSerializationMode = rhs.mSerializationMode;
-        }
-        return *this;
-    }
-    StopSoundPacket(StopSoundPacket const& rhs) : mPayload(rhs.mPayload), mSerializationMode(rhs.mSerializationMode) {}
+    StopSoundPacket& operator=(StopSoundPacket const& rhs) = default;
+    StopSoundPacket(StopSoundPacket const& rhs)            = default;
     StopSoundPacket(std::string const& name, bool stopAll = false, bool stopMusicLegacy = false)
-    : mSerializationMode(SerializationMode::SideBySide_LogOnMismatch) {
-        mPayload.mName            = name;
-        mPayload.mStopAll         = stopAll;
-        mPayload.mStopMusicLegacy = stopMusicLegacy;
+    : ll::PayloadPacket<StopSoundPacketPayload>(name, stopAll, stopMusicLegacy) {
+        mSerializationMode = SerializationMode::SideBySideLogOnMismatch;
     }
 
 public:

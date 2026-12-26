@@ -4,7 +4,7 @@
 
 namespace Json {
 
-enum class ValueType : schar {
+enum class ValueType : char {
     NullValue    = 0,
     IntValue     = 1,
     UintValue    = 2,

@@ -5,10 +5,10 @@
 namespace bgfx::d3d12rtx {
 
 enum class RTDispatchSize : int {
-    D_1D_DEFAULT = 0,
-    D_2D_DEFAULT = 1,
-    D_3D_DEFAULT = 2,
-    Count        = 3,
+    D1dDefault = 0,
+    D2dDefault = 1,
+    D3dDefault = 2,
+    Count      = 3,
 };
 
 }

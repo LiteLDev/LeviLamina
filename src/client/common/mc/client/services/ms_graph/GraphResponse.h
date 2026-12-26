@@ -7,7 +7,7 @@ namespace MSGraph {
 enum class GraphResponse : LL_PLATVAL_SC(uint, int){
     UnexpectedResponse  = 0,
     Continue            = 100,
-    OK                  = 200,
+    Ok                  = 200,
     Created             = 201,
     Accepted            = 202,
     NoContent           = 204,

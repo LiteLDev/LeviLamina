@@ -10,15 +10,15 @@ class CommandRationalRange {
 public:
     // CommandRationalRange inner types define
     enum class BoundType : uchar {
-        UNDEFINED = 0,
-        MIN       = 1,
-        MAX       = 2,
+        Undefined = 0,
+        Min       = 1,
+        Max       = 2,
     };
 
     enum class ValueType : int {
-        UNDEFINED = 0,
-        INT       = 1,
-        FLOAT     = 2,
+        Undefined = 0,
+        Int       = 1,
+        Float     = 2,
     };
 
 public:

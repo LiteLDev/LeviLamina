@@ -5,8 +5,8 @@
 namespace webrtc {
 
 enum class SSLMode : LL_PLATVAL_CA(int, uint){
-    SSL_MODE_TLS  = 0,
-    SSL_MODE_DTLS = 1,
+    Tls  = 0,
+    Dtls = 1,
 };
 
 }

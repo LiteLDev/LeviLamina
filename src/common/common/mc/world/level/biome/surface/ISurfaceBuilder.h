@@ -30,8 +30,8 @@ public:
 
     // ISurfaceBuilder inner types define
     enum class WaterLevelStrategy : int {
-        LOCAL  = 0,
-        GLOBAL = 1,
+        Local  = 0,
+        Global = 1,
     };
 
     struct GlobalParameters {

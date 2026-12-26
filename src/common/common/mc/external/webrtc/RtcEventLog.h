@@ -13,7 +13,15 @@ namespace webrtc {
 class RtcEventLog {
 public:
     // RtcEventLog inner types define
+    enum : int64 {
+        KImmediateOutput = 0,
+    };
+
 #if !defined(LL_PLAT_A)
+    enum : uint64 {
+        KUnlimitedOutput = 0,
+    };
+
     enum class EncodingType : int {
         Legacy    = 0,
         NewFormat = 1,

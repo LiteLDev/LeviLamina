@@ -5,8 +5,8 @@
 namespace librarySearch {
 
 enum class CharEncoding : uchar {
-    ASCII = 1,
-    UTF8  = 2,
+    Ascii = 1,
+    Utf8  = 2,
 };
 
 }

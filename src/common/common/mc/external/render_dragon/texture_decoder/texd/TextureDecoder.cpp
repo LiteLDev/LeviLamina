@@ -6,73 +6,73 @@ CompressedBlockInfo getCompressedBlockSize(CompressionScheme scheme) {
     CompressedBlockInfo info{};
 
     switch (scheme) {
-    case CompressionScheme::ASTC_4x4:
-    case CompressionScheme::ASTC_4x4_SRGB:
+    case CompressionScheme::Astc4x4:
+    case CompressionScheme::Astc4x4Srgb:
         info = {4, 4, 16};
         break;
 
-    case CompressionScheme::ASTC_5x4:
-    case CompressionScheme::ASTC_5x4_SRGB:
+    case CompressionScheme::Astc5x4:
+    case CompressionScheme::Astc5x4Srgb:
         info = {5, 4, 16};
         break;
 
-    case CompressionScheme::ASTC_5x5:
-    case CompressionScheme::ASTC_5x5_SRGB:
+    case CompressionScheme::Astc5x5:
+    case CompressionScheme::Astc5x5Srgb:
         info = {5, 5, 16};
         break;
 
-    case CompressionScheme::ASTC_6x5:
-    case CompressionScheme::ASTC_6x5_SRGB:
+    case CompressionScheme::Astc6x5:
+    case CompressionScheme::Astc6x5Srgb:
         info = {6, 5, 16};
         break;
 
-    case CompressionScheme::ASTC_6x6:
-    case CompressionScheme::ASTC_6x6_SRGB:
+    case CompressionScheme::Astc6x6:
+    case CompressionScheme::Astc6x6Srgb:
         info = {6, 6, 16};
         break;
 
-    case CompressionScheme::ASTC_8x5:
-    case CompressionScheme::ASTC_8x5_SRGB:
+    case CompressionScheme::Astc8x5:
+    case CompressionScheme::Astc8x5Srgb:
         info = {8, 5, 16};
         break;
 
-    case CompressionScheme::ASTC_8x6:
-    case CompressionScheme::ASTC_8x6_SRGB:
+    case CompressionScheme::Astc8x6:
+    case CompressionScheme::Astc8x6Srgb:
         info = {8, 6, 16};
         break;
 
-    case CompressionScheme::ASTC_8x8:
-    case CompressionScheme::ASTC_8x8_SRGB:
+    case CompressionScheme::Astc8x8:
+    case CompressionScheme::Astc8x8Srgb:
         info = {8, 8, 16};
         break;
 
-    case CompressionScheme::ASTC_10x5:
-    case CompressionScheme::ASTC_10x5_SRGB:
+    case CompressionScheme::Astc10x5:
+    case CompressionScheme::Astc10x5Srgb:
         info = {10, 5, 16};
         break;
 
-    case CompressionScheme::ASTC_10x6:
-    case CompressionScheme::ASTC_10x6_SRGB:
+    case CompressionScheme::Astc10x6:
+    case CompressionScheme::Astc10x6Srgb:
         info = {10, 6, 16};
         break;
 
-    case CompressionScheme::ASTC_10x8:
-    case CompressionScheme::ASTC_10x8_SRGB:
+    case CompressionScheme::Astc10x8:
+    case CompressionScheme::Astc10x8Srgb:
         info = {10, 8, 16};
         break;
 
-    case CompressionScheme::ASTC_10x10:
-    case CompressionScheme::ASTC_10x10_SRGB:
+    case CompressionScheme::Astc10x10:
+    case CompressionScheme::Astc10x10Srgb:
         info = {10, 10, 16};
         break;
 
-    case CompressionScheme::ASTC_12x10:
-    case CompressionScheme::ASTC_12x10_SRGB:
+    case CompressionScheme::Astc12x10:
+    case CompressionScheme::Astc12x10Srgb:
         info = {12, 10, 16};
         break;
 
-    case CompressionScheme::ASTC_12x12:
-    case CompressionScheme::ASTC_12x12_SRGB:
+    case CompressionScheme::Astc12x12:
+    case CompressionScheme::Astc12x12Srgb:
         info = {12, 12, 16};
         break;
 

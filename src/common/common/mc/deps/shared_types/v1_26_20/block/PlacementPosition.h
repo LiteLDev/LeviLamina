@@ -11,7 +11,7 @@ public:
     enum class EnabledState : uchar {
         BlockFace    = 0,
         VerticalHalf = 1,
-        _Count       = 2,
+        Count        = 2,
     };
 
 public:

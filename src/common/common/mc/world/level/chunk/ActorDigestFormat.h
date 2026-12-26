@@ -3,5 +3,5 @@
 #include "mc/_HeaderOutputPredefine.h"
 
 enum class ActorDigestFormat : char {
-    v1_18_30 = 0,
+    V1_18_30 = 0,
 };

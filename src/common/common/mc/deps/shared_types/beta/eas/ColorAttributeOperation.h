@@ -5,11 +5,11 @@
 namespace SharedTypes::Beta {
 
 enum class ColorAttributeOperation : int {
-    OVERRIDE    = 0,
-    ALPHA_BLEND = 1,
-    ADD         = 2,
-    SUBTRACT    = 3,
-    MULTIPLY    = 4,
+    Override   = 0,
+    AlphaBlend = 1,
+    Add        = 2,
+    Subtract   = 3,
+    Multiply   = 4,
 };
 
 }

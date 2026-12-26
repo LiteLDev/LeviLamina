@@ -43,7 +43,7 @@ public:
         Right       = 1,
         Center      = 2,
         Left        = 3,
-        _count      = 4,
+        Count       = 4,
     };
 
     enum class SlotState : uchar {

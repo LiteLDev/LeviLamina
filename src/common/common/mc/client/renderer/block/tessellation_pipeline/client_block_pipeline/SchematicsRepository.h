@@ -33,9 +33,9 @@ public:
     // SchematicsRepository inner types define
 #if !defined(LL_PLAT_S)
     enum class Validation : LL_PLATVAL_SC(uint, int){
-        SILENT    = 0,
-        WARNING   = 1,
-        ERROR_OUT = 2,
+        Silent   = 0,
+        Warning  = 1,
+        ErrorOut = 2,
     };
 #endif
 

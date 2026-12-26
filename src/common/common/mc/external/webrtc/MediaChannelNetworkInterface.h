@@ -17,8 +17,8 @@ class MediaChannelNetworkInterface {
 public:
     // MediaChannelNetworkInterface inner types define
     enum class SocketType : LL_PLATVAL_CA(int, uint){
-        ST_RTP  = 0,
-        ST_RTCP = 1,
+        Rtp  = 0,
+        Rtcp = 1,
     };
 
 public:

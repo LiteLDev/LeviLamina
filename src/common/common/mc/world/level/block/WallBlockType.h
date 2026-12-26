@@ -17,5 +17,5 @@ enum class WallBlockType : int {
     Prismarine       = 11,
     RedSandstone     = 12,
     RedNetherBrick   = 13,
-    _count           = 14,
+    Count            = 14,
 };

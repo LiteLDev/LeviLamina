@@ -8,7 +8,7 @@ enum class ChestObstructionRule : uchar {
     AlwaysObstruct = 0,
     NeverObstruct  = 1,
     ShapeObstruct  = 2,
-    _Size          = 3,
+    Size           = 3,
 };
 
 }

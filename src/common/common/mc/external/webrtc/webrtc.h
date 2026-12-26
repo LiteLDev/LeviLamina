@@ -2263,11 +2263,11 @@ MCNAPI uint64 const& kYearInSeconds();
 namespace webrtc {
 
 enum : uint {
-    CF_NONE      = 0,
-    CF_HOST      = 1,
-    CF_REFLEXIVE = 2,
-    CF_RELAY     = 4,
-    CF_ALL       = 7,
+    None      = 0,
+    Host      = 1,
+    Reflexive = 2,
+    Relay     = 4,
+    All       = 7,
 };
 
 }
@@ -2275,21 +2275,21 @@ enum : uint {
 namespace webrtc {
 
 enum : LL_PLATVAL_CA(int, uint){
-    PORTALLOCATOR_DISABLE_UDP                      = LL_PLATVAL_CA(1, 1u) << 0,
-    PORTALLOCATOR_DISABLE_STUN                     = LL_PLATVAL_CA(1, 1u) << 1,
-    PORTALLOCATOR_DISABLE_RELAY                    = LL_PLATVAL_CA(1, 1u) << 2,
-    PORTALLOCATOR_DISABLE_TCP                      = LL_PLATVAL_CA(1, 1u) << 3,
-    PORTALLOCATOR_ENABLE_IPV6                      = LL_PLATVAL_CA(1, 1u) << 6,
-    PORTALLOCATOR_ENABLE_SHARED_SOCKET             = LL_PLATVAL_CA(1, 1u) << 8,
-    PORTALLOCATOR_ENABLE_STUN_RETRANSMIT_ATTRIBUTE = LL_PLATVAL_CA(1, 1u) << 9,
-    PORTALLOCATOR_DISABLE_ADAPTER_ENUMERATION      = LL_PLATVAL_CA(1, 1u) << 10,
-    PORTALLOCATOR_DISABLE_DEFAULT_LOCAL_CANDIDATE  = LL_PLATVAL_CA(1, 1u) << 11,
-    PORTALLOCATOR_DISABLE_UDP_RELAY                = LL_PLATVAL_CA(1, 1u) << 12,
-    PORTALLOCATOR_DISABLE_COSTLY_NETWORKS          = LL_PLATVAL_CA(1, 1u) << 13,
-    PORTALLOCATOR_ENABLE_IPV6_ON_WIFI              = LL_PLATVAL_CA(1, 1u) << 14,
-    PORTALLOCATOR_ENABLE_ANY_ADDRESS_PORTS         = LL_PLATVAL_CA(1, 1u) << 15,
-    PORTALLOCATOR_DISABLE_LINK_LOCAL_NETWORKS      = LL_PLATVAL_CA(1, 1u) << 16,
-    PORTALLOCATOR_ENABLE_GLOBAL_SHARED_SOCKET      = LL_PLATVAL_CA(1, 1u) << 17,
+    DisableUdp                    = LL_PLATVAL_CA(1, 1u) << 0,
+    DisableStun                   = LL_PLATVAL_CA(1, 1u) << 1,
+    DisableRelay                  = LL_PLATVAL_CA(1, 1u) << 2,
+    DisableTcp                    = LL_PLATVAL_CA(1, 1u) << 3,
+    EnableIpv6                    = LL_PLATVAL_CA(1, 1u) << 6,
+    EnableSharedSocket            = LL_PLATVAL_CA(1, 1u) << 8,
+    EnableStunRetransmitAttribute = LL_PLATVAL_CA(1, 1u) << 9,
+    DisableAdapterEnumeration     = LL_PLATVAL_CA(1, 1u) << 10,
+    DisableDefaultLocalCandidate  = LL_PLATVAL_CA(1, 1u) << 11,
+    DisableUdpRelay               = LL_PLATVAL_CA(1, 1u) << 12,
+    DisableCostlyNetworks         = LL_PLATVAL_CA(1, 1u) << 13,
+    EnableIpv6OnWifi              = LL_PLATVAL_CA(1, 1u) << 14,
+    EnableAnyAddressPorts         = LL_PLATVAL_CA(1, 1u) << 15,
+    DisableLinkLocalNetworks      = LL_PLATVAL_CA(1, 1u) << 16,
+    EnableGlobalSharedSocket      = LL_PLATVAL_CA(1, 1u) << 17,
 };
 
 }
@@ -2297,7 +2297,7 @@ enum : LL_PLATVAL_CA(int, uint){
 namespace webrtc {
 
 enum : LL_PLATVAL_CA(int, uint){
-    SSE_MSG_TRUNC = 16711681,
+    Trunc = 16711681,
 };
 
 }
@@ -2307,7 +2307,7 @@ enum : LL_PLATVAL_CA(int, uint){
 namespace webrtc {
 
 enum : int {
-    kMaxEncoderBuffers = 8,
+    KMaxEncoderBuffers = 8,
 };
 
 }
@@ -2319,7 +2319,7 @@ enum : int {
 namespace webrtc {
 
 enum : int {
-    kMaxPreferredPixelFormats = 5,
+    KMaxPreferredPixelFormats = 5,
 };
 
 }
@@ -2329,7 +2329,7 @@ enum : int {
 namespace webrtc {
 
 enum : int {
-    kMaxSimulcastStreams = 3,
+    KMaxSimulcastStreams = 3,
 };
 
 }
@@ -2337,7 +2337,7 @@ enum : int {
 namespace webrtc {
 
 enum : int {
-    kMaxSpatialLayers = 5,
+    KMaxSpatialLayers = 5,
 };
 
 }
@@ -2345,7 +2345,7 @@ enum : int {
 namespace webrtc {
 
 enum : int {
-    kMaxTemporalStreams = 4,
+    KMaxTemporalStreams = 4,
 };
 
 }
@@ -2353,7 +2353,7 @@ enum : int {
 namespace webrtc {
 
 enum : LL_PLATVAL_CA(int, uint){
-    kRtpCsrcSize = 15,
+    KRtpCsrcSize = 15,
 };
 
 }

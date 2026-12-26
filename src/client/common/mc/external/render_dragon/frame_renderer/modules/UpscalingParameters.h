@@ -11,10 +11,10 @@ struct UpscalingParameters {
 public:
     // UpscalingParameters inner types define
     enum class Mode : LL_PLATVAL_SC(uint, int){
-        TAAU                = 0,
-        Bilinear            = 1,
-        FSR1                = 2,
-        FSR1_Debug_Bilinear = 3,
+        Taau              = 0,
+        Bilinear          = 1,
+        Fsr1              = 2,
+        Fsr1DebugBilinear = 3,
     };
 
 public:

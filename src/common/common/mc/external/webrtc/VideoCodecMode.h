@@ -5,8 +5,8 @@
 namespace webrtc {
 
 enum class VideoCodecMode : int {
-    kRealtimeVideo = 0,
-    kScreensharing = 1,
+    KRealtimeVideo = 0,
+    KScreensharing = 1,
 };
 
 }

@@ -5,5 +5,5 @@
 enum class ClientCameraAimAssistPacketAction : uchar {
     SetFromCameraPreset = 0,
     Clear               = 1,
-    _count              = 2,
+    Count               = 2,
 };

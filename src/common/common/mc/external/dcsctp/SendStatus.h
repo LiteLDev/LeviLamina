@@ -5,11 +5,11 @@
 namespace dcsctp {
 
 enum class SendStatus : int {
-    kSuccess                 = 0,
-    kErrorMessageEmpty       = 1,
-    kErrorMessageTooLarge    = 2,
-    kErrorResourceExhaustion = 3,
-    kErrorShuttingDown       = 4,
+    KSuccess                 = 0,
+    KErrorMessageEmpty       = 1,
+    KErrorMessageTooLarge    = 2,
+    KErrorResourceExhaustion = 3,
+    KErrorShuttingDown       = 4,
 };
 
 }

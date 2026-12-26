@@ -5,9 +5,9 @@
 namespace webrtc {
 
 enum class TemporalStructureMode : LL_PLATVAL_CA(int, uint){
-    kTemporalStructureMode1 = 0,
-    kTemporalStructureMode2 = 1,
-    kTemporalStructureMode3 = 2,
+    KTemporalStructureMode1 = 0,
+    KTemporalStructureMode2 = 1,
+    KTemporalStructureMode3 = 2,
 };
 
 }

@@ -5,11 +5,11 @@
 namespace webrtc {
 
 enum class PeerConnectionAddressFamilyCounter : LL_PLATVAL_CA(int, uint){
-    kPeerConnection_IPv4                    = 0,
-    kPeerConnection_IPv6                    = 1,
-    kBestConnections_IPv4                   = 2,
-    kBestConnections_IPv6                   = 3,
-    kPeerConnectionAddressFamilyCounter_Max = 4,
+    KPeerConnectionIPv4                    = 0,
+    KPeerConnectionIPv6                    = 1,
+    KBestConnectionsIPv4                   = 2,
+    KBestConnectionsIPv6                   = 3,
+    KPeerConnectionAddressFamilyCounterMax = 4,
 };
 
 }

@@ -17,8 +17,8 @@ class RtpPacketToSend : public ::webrtc::RtpPacket {
 public:
     // RtpPacketToSend inner types define
     enum class OriginalType : int {
-        kAudio = 0,
-        kVideo = 1,
+        KAudio = 0,
+        KVideo = 1,
     };
 
 #if !defined(LL_PLAT_A)

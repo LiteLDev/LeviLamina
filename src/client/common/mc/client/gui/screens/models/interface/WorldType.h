@@ -12,5 +12,5 @@ enum class WorldType : int {
     ThirdParty       = 6,
     BetaRetailLocal  = 7,
     BetaRetailLegacy = 8,
-    _count           = 9,
+    Count            = 9,
 };

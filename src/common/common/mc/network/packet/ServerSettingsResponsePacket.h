@@ -16,19 +16,10 @@ namespace Bedrock { template <typename T0, typename T1> class Result; }
 namespace cereal { struct ReflectionCtx; }
 // clang-format on
 
-class ServerSettingsResponsePacket : public ::Packet {
+class ServerSettingsResponsePacket : public ::ll::PayloadPacket<::ServerSettingsResponsePacketPayload> {
 public:
-    // member variables
-    // NOLINTBEGIN
-    ::ServerSettingsResponsePacketPayload mPayload;
-    ::SerializationMode                   mSerializationMode;
-    // NOLINTEND
-public:
-    ServerSettingsResponsePacket(uint formId, ::std::string const& formJSON)
-    : mSerializationMode(SerializationMode::SideBySide_LogOnMismatch) {
-        mPayload.mFormId   = formId;
-        mPayload.mFormJSON = formJSON;
-    }
+    ServerSettingsResponsePacket(uint formId, std::string const& formJson)
+    : ll::PayloadPacket<ServerSettingsResponsePacketPayload>(formId, formJson) {}
 
 public:
     // virtual functions

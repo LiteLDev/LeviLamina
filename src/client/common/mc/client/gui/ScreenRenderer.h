@@ -24,14 +24,14 @@ public:
 
     // ScreenRenderer inner types define
     enum class ScreenMaterial : LL_PLATVAL_SC(uint, int){
-        BLIT                      = 0,
-        FILL                      = 1,
-        FILL_GRADIENT             = 2,
-        COLOR_BLIT                = 3,
-        COLOR_BLIT_BLUR           = 4,
-        BLIT_CURRENT_SHADER_COLOR = 5,
-        STENCIL_FILL              = 6,
-        SCREEN_MAT_COUNT          = 7,
+        Blit                   = 0,
+        Fill                   = 1,
+        FillGradient           = 2,
+        ColorBlit              = 3,
+        ColorBlitBlur          = 4,
+        BlitCurrentShaderColor = 5,
+        StencilFill            = 6,
+        ScreenMatCount         = 7,
     };
 
     class QuadBuffer : public ::std::vector<::Vec2> {

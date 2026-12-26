@@ -5,14 +5,14 @@
 namespace ngx {
 
 enum class KnownWindowsBuildNumbers : int {
-    eWindowsVistaBuild             = 6000,
-    eWindows7Build                 = 7600,
-    eWindows8Build                 = 9200,
-    eWindows8Point1Build           = 9600,
-    eWindows10TH1Build             = 10240,
-    eWindows10TH2Build             = 10586,
-    eWindows10RS1DriverStoreSwitch = 14308,
-    eWindows10RS4Build             = 17130,
+    EWindowsVistaBuild             = 6000,
+    EWindows7Build                 = 7600,
+    EWindows8Build                 = 9200,
+    EWindows8Point1Build           = 9600,
+    EWindows10TH1Build             = 10240,
+    EWindows10TH2Build             = 10586,
+    EWindows10RS1DriverStoreSwitch = 14308,
+    EWindows10RS4Build             = 17130,
 };
 
 }

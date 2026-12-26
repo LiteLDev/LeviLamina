@@ -16,19 +16,12 @@ namespace Bedrock { template <typename T0, typename T1> class Result; }
 namespace cereal { struct ReflectionCtx; }
 // clang-format on
 
-class MobEquipmentPacket : public ::Packet {
-public:
-    // member variables
-    // NOLINTBEGIN
-    ::MobEquipmentPacketPayload mPayload;
-    ::SerializationMode         mSerializationMode;
-    // NOLINTEND
-
+class MobEquipmentPacket : public ::ll::PayloadPacket<::MobEquipmentPacketPayload> {
 public:
     template <typename... Args>
-    MobEquipmentPacket(Args&&... args)
-    : mPayload(std::forward<Args>(args)...),
-      mSerializationMode(SerializationMode::CerealOnly) {}
+    MobEquipmentPacket(Args&&... args) : ll::PayloadPacket<MobEquipmentPacketPayload>(std::forward<Args>(args)...) {
+        mSerializationMode = SerializationMode::CerealOnly;
+    }
 
 public:
     // virtual functions

@@ -5,11 +5,11 @@
 namespace webrtc {
 
 enum class IceCandidatePairEventType : int {
-    kCheckSent             = 0,
-    kCheckReceived         = 1,
-    kCheckResponseSent     = 2,
-    kCheckResponseReceived = 3,
-    kNumValues             = 4,
+    KCheckSent             = 0,
+    KCheckReceived         = 1,
+    KCheckResponseSent     = 2,
+    KCheckResponseReceived = 3,
+    KNumValues             = 4,
 };
 
 }

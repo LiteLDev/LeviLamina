@@ -27,9 +27,9 @@ public:
     };
 
     enum class RaidStatus : int {
-        ONGOING = 0,
-        VICTORY = 1,
-        DEFEAT  = 2,
+        Ongoing = 0,
+        Victory = 1,
+        Defeat  = 2,
     };
 
     using ActorIDCollection = ::std::unordered_set<::ActorUniqueID>;

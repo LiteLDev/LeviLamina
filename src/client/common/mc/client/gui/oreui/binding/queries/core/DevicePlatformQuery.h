@@ -23,17 +23,17 @@ class DevicePlatformQuery : public ::OreUI::QueryBase<::OreUI::DevicePlatformQue
 public:
     // DevicePlatformQuery inner types define
     enum class PlatformType : uchar {
-        iOS             = 0,
+        IOS             = 0,
         Google          = 1,
         AmazonHandheld  = 2,
-        UWP_GDK_PC      = 3,
+        UwpGdkPc        = 3,
         Xbox            = 4,
         NxHandheld      = 5,
-        PS4             = 6,
+        Ps4             = 6,
         Win32           = 7,
-        macOS           = 8,
+        MacOS           = 8,
         NxConsole       = 9,
-        PS5             = 10,
+        Ps5             = 10,
         Switch2Handheld = 11,
         Switch2Console  = 12,
         Unknown         = 13,

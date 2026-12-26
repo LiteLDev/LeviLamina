@@ -26,8 +26,8 @@ public:
 
     // RemoteAudioSource inner types define
     enum class OnAudioChannelGoneAction : int {
-        kSurvive = 0,
-        kEnd     = 1,
+        KSurvive = 0,
+        KEnd     = 1,
     };
 
     class AudioDataProxy : public ::webrtc::AudioSinkInterface {

@@ -6,12 +6,12 @@ namespace Social {
 
 enum class ClientReportingEvent : int {
 #if !defined(LL_PLAT_S)
-    None                             = 0,
-    Client_JoinedLobby               = 6,
-    Client_ConnectingToHost          = 9,
-    Client_InGame                    = 10,
-    Client_WaitingForServerSignaling = 13,
-    Client_WaitingForServerNonce     = 15,
+    None                            = 0,
+    ClientJoinedLobby               = 6,
+    ClientConnectingToHost          = 9,
+    ClientInGame                    = 10,
+    ClientWaitingForServerSignaling = 13,
+    ClientWaitingForServerNonce     = 15,
 #endif
 };
 

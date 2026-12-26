@@ -29,9 +29,9 @@ public:
     public:
         // FluidSample inner types define
         enum class FluidType : schar {
-            WATER = 0,
-            LAVA  = 1,
-            NONE  = 2,
+            Water = 0,
+            Lava  = 1,
+            None  = 2,
         };
 
     public:

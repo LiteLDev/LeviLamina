@@ -5,9 +5,9 @@
 namespace splitscreen {
 
 enum class UserType : LL_PLATVAL_SC(uint, int){
-    XUID          = 0,
-    SPLITSCREENID = 1,
-    INVALID       = 2,
+    Xuid          = 0,
+    Splitscreenid = 1,
+    Invalid       = 2,
 };
 
 }

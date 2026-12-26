@@ -5,11 +5,11 @@
 namespace Achievements {
 
 enum class Froglight : int {
-    UNKNOWN     = -1,
-    OCHRE       = 0,
-    PEARLESCENT = 1,
-    VERDANT     = 2,
-    COUNT       = 3,
+    Unknown     = -1,
+    Ochre       = 0,
+    Pearlescent = 1,
+    Verdant     = 2,
+    Count       = 3,
 };
 
 }

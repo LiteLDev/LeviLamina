@@ -22,7 +22,7 @@ namespace ll::ui::detail {
 
 void ScreenSessionImpl::closeScreen(Player& player, std::optional<unsigned int> formId) {
     ClientboundDataDrivenUICloseScreenPacket packet;
-    packet.mPayload.mFormId = formId;
+    packet.mFormId = formId;
     packet.sendTo(player);
 }
 

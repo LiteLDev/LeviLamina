@@ -16,8 +16,8 @@ public:
 
     // PlayerLocationPacketPayload inner types define
     enum class Type : int {
-        PLAYER_LOCATION_COORDINATES = 0,
-        PLAYER_LOCATION_HIDE        = 1,
+        Coordinates = 0,
+        Hide        = 1,
     };
 
     struct CoordinatesLocation {

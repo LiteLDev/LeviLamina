@@ -16,9 +16,9 @@ class TransformableAudioFrameInterface : public ::webrtc::TransformableFrameInte
 public:
     // TransformableAudioFrameInterface inner types define
     enum class FrameType : int {
-        kEmptyFrame       = 0,
-        kAudioFrameSpeech = 1,
-        kAudioFrameCN     = 2,
+        KEmptyFrame       = 0,
+        KAudioFrameSpeech = 1,
+        KAudioFrameCN     = 2,
     };
 
 public:

@@ -17,7 +17,7 @@ LL_TYPE_INSTANCE_HOOK(
     NetworkIdentifier const&  id,
     PlayerActionPacket const& packet
 ) {
-    switch (packet.mPayload.mAction) {
+    switch (packet.mAction) {
     case PlayerActionType::StartSprinting:
         if (auto player = _getServerPlayer(id, packet.mSenderSubId); player) {
             EventBus::getInstance().publish(PlayerSprintingEvent(*player));

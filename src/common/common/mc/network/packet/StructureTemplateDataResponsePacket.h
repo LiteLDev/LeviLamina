@@ -16,14 +16,7 @@ namespace Bedrock { template <typename T0, typename T1> class Result; }
 namespace cereal { struct ReflectionCtx; }
 // clang-format on
 
-class StructureTemplateDataResponsePacket : public ::Packet {
-public:
-    // member variables
-    // NOLINTBEGIN
-    ::StructureTemplateDataResponsePacketPayload mPayload;
-    ::SerializationMode                          mSerializationMode;
-    // NOLINTEND
-
+class StructureTemplateDataResponsePacket : public ::ll::PayloadPacket<::StructureTemplateDataResponsePacketPayload> {
 public:
     // virtual functions
     // NOLINTBEGIN

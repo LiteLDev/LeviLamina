@@ -38,10 +38,10 @@ class EnchantingContainerManagerController : public ::ContainerManagerController
 public:
     // EnchantingContainerManagerController inner types define
     enum class OptionStatus : LL_PLATVAL_CA(int, uint){
-        selectable              = 0,
-        invalidMaterial         = 1,
-        insufficientPlayerLevel = 2,
-        absent                  = 3,
+        Selectable              = 0,
+        InvalidMaterial         = 1,
+        InsufficientPlayerLevel = 2,
+        Absent                  = 3,
     };
 
 public:

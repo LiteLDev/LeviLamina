@@ -26,9 +26,9 @@ public:
 
     // JumpAroundTargetGoal inner types define
     enum class State : int {
-        PREPARE_JUMP = 0,
-        JUMPING      = 1,
-        DONE         = 2,
+        PrepareJump = 0,
+        Jumping     = 1,
+        Done        = 2,
     };
 
     struct Jump {

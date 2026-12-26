@@ -18,19 +18,19 @@ class RakWebSocket {
 public:
     // RakWebSocket inner types define
     enum class ConnectionState : int {
-        CS_NONE                 = 0,
-        CS_CLOSE_HANDSHAKE      = 1,
-        CS_STARTING             = 2,
-        CS_CONNECTING           = 3,
-        CS_OPEN_HANDSHAKE_INIT  = 4,
-        CS_OPEN_HANDSHAKE_AWAIT = 5,
-        CS_OPEN_AND_PROCESSING  = 6,
+        None               = 0,
+        CloseHandshake     = 1,
+        Starting           = 2,
+        Connecting         = 3,
+        OpenHandshakeInit  = 4,
+        OpenHandshakeAwait = 5,
+        OpenAndProcessing  = 6,
     };
 
     enum class PacketDirection : LL_PLATVAL_CA(int, uint){
-        INWARD   = 1,
-        OUTWARD  = 2,
-        BOTHWAYS = 3,
+        Inward   = 1,
+        Outward  = 2,
+        Bothways = 3,
     };
 
 public:

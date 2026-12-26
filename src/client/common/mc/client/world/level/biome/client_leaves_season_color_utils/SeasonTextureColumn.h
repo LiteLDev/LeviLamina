@@ -11,7 +11,7 @@ enum class SeasonTextureColumn : uchar {
     EvergreenSnowy = 3,
     BirchSnowy     = 4,
     DefaultSnowy   = 5,
-    COUNT          = 6,
+    Count          = 6,
 };
 
 }

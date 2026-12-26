@@ -5,11 +5,11 @@
 namespace webrtc {
 
 enum class LogErrorContext : LL_PLATVAL_CA(int, uint){
-    ERRCTX_NONE    = 0,
-    ERRCTX_ERRNO   = 1,
-    ERRCTX_HRESULT = 2,
-    ERRCTX_EN      = 1,
-    ERRCTX_HR      = 2,
+    None    = 0,
+    Errno   = 1,
+    Hresult = 2,
+    En      = 1,
+    Hr      = 2,
 };
 
 }

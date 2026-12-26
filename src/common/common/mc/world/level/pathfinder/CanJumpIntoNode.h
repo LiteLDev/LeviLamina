@@ -3,6 +3,6 @@
 #include "mc/_HeaderOutputPredefine.h"
 
 enum class CanJumpIntoNode : bool {
-    JUMPABLE    = 1,
-    NONJUMPABLE = 0,
+    Jumpable    = 1,
+    Nonjumpable = 0,
 };

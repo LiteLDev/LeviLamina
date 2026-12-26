@@ -17,6 +17,6 @@ enum class StoreCatalogCategory : int {
     CoinBundle       = 11,
     Addon            = 12,
     Audio            = 13,
-    _Count           = 14,
-    _Unknown         = 15,
+    Count            = 14,
+    Unknown          = 15,
 };

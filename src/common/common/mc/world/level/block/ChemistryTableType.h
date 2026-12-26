@@ -7,5 +7,5 @@ enum class ChemistryTableType : int {
     MaterialReducer    = 1,
     ElementConstructor = 2,
     LabTable           = 3,
-    _count             = 4,
+    Count              = 4,
 };

@@ -35,7 +35,7 @@ add_requires("leveldb 1.23")
 add_requires("magic_enum v0.9.7")
 add_requires("nlohmann_json v3.12.0")
 add_requires("rapidjson 2025.02.05")
-add_requires("type_safe v0.2.4")
+add_requires("type_safe v0.2.3")
 add_requires("mimalloc v3.5.3")
 add_requires("cpr[ssl=y] 1.11.1")
 add_requires("parallel-hashmap v2.0.0")
@@ -47,7 +47,7 @@ add_requires("zlib v1.3.2")
 add_requires("pcg_cpp v1.0.0")
 add_requires("pfr 2.1.1")
 add_requires("demangler v17.0.7")
-add_requires("levibuildscript 0.6.1")
+add_requires("levibuildscript 0.6.3")
 add_requires("preloader v1.16.2")
 add_requires("symbolprovider v1.3.0")
 add_requires("trampoline 2024.11.7")
@@ -63,11 +63,11 @@ end
 
 if is_server then
     if is_windows then
-        add_requires("bedrockdata v26.60.6-server.22")
+        add_requires("bedrockdata v26.60.6-server.23")
     end
 else
     if is_windows then
-        add_requires("bedrockdata v26.60.5-client.23")
+        add_requires("bedrockdata v26.60.5-client.24")
     end
 end
 

@@ -3,6 +3,6 @@
 #include "mc/_HeaderOutputPredefine.h"
 
 enum class XAppCaptureScreenshotFormatFlag : ushort {
-    SDR = 1,
-    HDR = 2,
+    Sdr = 1,
+    Hdr = 2,
 };

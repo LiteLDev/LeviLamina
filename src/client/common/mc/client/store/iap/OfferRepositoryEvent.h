@@ -3,8 +3,8 @@
 #include "mc/_HeaderOutputPredefine.h"
 
 enum class OfferRepositoryEvent : int {
-    PRODUCT_QUERY_SUCCESSFUL  = 0,
-    PURCHASE_QUERY_SUCCESSFUL = 1,
-    PURCHASE_QUERY_REENABLED  = 2,
-    PURCHASE_ADDED            = 3,
+    ProductQuerySuccessful  = 0,
+    PurchaseQuerySuccessful = 1,
+    PurchaseQueryReenabled  = 2,
+    PurchaseAdded           = 3,
 };

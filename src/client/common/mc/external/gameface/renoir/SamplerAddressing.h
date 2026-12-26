@@ -5,9 +5,9 @@
 namespace renoir {
 
 enum class SamplerAddressing : LL_PLATVAL_SC(uint, int){
-    SAMA_Wrap   = 0,
-    SAMA_Mirror = 1,
-    SAMA_Clamp  = 2,
+    Wrap   = 0,
+    Mirror = 1,
+    Clamp  = 2,
 };
 
 }

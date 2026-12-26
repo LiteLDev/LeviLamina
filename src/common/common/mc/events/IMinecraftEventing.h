@@ -158,17 +158,17 @@ public:
 
     // IMinecraftEventing inner types define
     enum class AddedFriendLocation : int {
-        AddFriends_RecommendedFriends = 0,
-        AddFriends_RecentlyPlayedWith = 1,
-        AddFriends_Followers          = 2,
-        AddFriends_Search             = 3,
-        Profile_Main                  = 4,
-        JsonUI                        = 5,
-        Profile_FriendsList           = 6,
-        Profile_FollowersList         = 7,
-        SocialDrawer_OpenParty        = 8,
-        SocialDrawer_FriendRequests   = 9,
-        Realm_Invite                  = 10,
+        AddFriendsRecommendedFriends = 0,
+        AddFriendsRecentlyPlayedWith = 1,
+        AddFriendsFollowers          = 2,
+        AddFriendsSearch             = 3,
+        ProfileMain                  = 4,
+        JsonUI                       = 5,
+        ProfileFriendsList           = 6,
+        ProfileFollowersList         = 7,
+        SocialDrawerOpenParty        = 8,
+        SocialDrawerFriendRequests   = 9,
+        RealmInvite                  = 10,
     };
 
 #if !defined(LL_PLAT_A)
@@ -234,13 +234,13 @@ public:
     };
 
     enum class DeviceAccountFailurePhase : int {
-        Unknown                  = 0,
-        SignIn                   = 1,
-        LoadCredentials          = 2,
-        TitleKey                 = 3,
-        StoreVerify              = 4,
-        PlayFabCreate_Configured = 5,
-        PlayFabCreate            = 6,
+        Unknown                 = 0,
+        SignIn                  = 1,
+        LoadCredentials         = 2,
+        TitleKey                = 3,
+        StoreVerify             = 4,
+        PlayFabCreateConfigured = 5,
+        PlayFabCreate           = 6,
     };
 
     enum class EducationLessonAction : int {
@@ -288,11 +288,11 @@ public:
     };
 
     enum class FileTransmissionType : int {
-        Realm_file         = 1,
-        Dlc                = 2,
-        Remix3D_DEPRECATED = 3,
-        DlcUpdate_Auto     = 4,
-        DlcUpdate_User     = 5,
+        RealmFile         = 1,
+        Dlc               = 2,
+        Remix3DDeprecated = 3,
+        DlcUpdateAuto     = 4,
+        DlcUpdateUser     = 5,
     };
 #endif
 
@@ -403,24 +403,24 @@ public:
     };
 
     enum class SignInAccountType : int {
-        Unknown          = 0,
-        PlayFab_Device   = 1,
-        XboxLive         = 2,
-        PSN              = 3,
-        PlayFab_XboxLive = 4,
-        PlayFab_PSN      = 5,
-        PlayFab_NSA      = 6,
-        GooglePlayGames  = 7,
+        Unknown         = 0,
+        PlayFabDevice   = 1,
+        XboxLive        = 2,
+        Psn             = 3,
+        PlayFabXboxLive = 4,
+        PlayFabPsn      = 5,
+        PlayFabNsa      = 6,
+        GooglePlayGames = 7,
     };
 
     enum class SignInStage : int {
-        Unknown               = 0,
-        Starting              = 1,
-        Failed                = 2,
-        Canceled              = 3,
-        Succeeded             = 4,
-        Succeeded_New_Account = 5,
-        Failed_Create         = 6,
+        Unknown             = 0,
+        Starting            = 1,
+        Failed              = 2,
+        Canceled            = 3,
+        Succeeded           = 4,
+        SucceededNewAccount = 5,
+        FailedCreate        = 6,
     };
 
     enum class StructureBlockActionType : int {

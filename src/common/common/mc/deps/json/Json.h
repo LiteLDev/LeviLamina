@@ -41,7 +41,7 @@ MCNAPI ::std::string const& CP125_BOM();
 namespace Json {
 
 enum : int {
-    uintToStringBufferSize = 25,
+    UintToStringBufferSize = 25,
 };
 
 }

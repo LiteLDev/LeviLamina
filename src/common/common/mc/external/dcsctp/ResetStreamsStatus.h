@@ -5,9 +5,9 @@
 namespace dcsctp {
 
 enum class ResetStreamsStatus : int {
-    kNotConnected = 0,
-    kPerformed    = 1,
-    kNotSupported = 2,
+    KNotConnected = 0,
+    KPerformed    = 1,
+    KNotSupported = 2,
 };
 
 }

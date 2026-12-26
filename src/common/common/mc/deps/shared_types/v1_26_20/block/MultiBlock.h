@@ -13,7 +13,7 @@ public:
     // MultiBlock inner types define
     enum class EnabledState : uchar {
         MultiBlockParts = 0,
-        _Count          = 1,
+        Count           = 1,
     };
 
 public:

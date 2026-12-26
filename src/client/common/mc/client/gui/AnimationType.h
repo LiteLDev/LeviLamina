@@ -12,7 +12,7 @@ enum class AnimationType : char {
     AsepriteFlipBook = 4,
     Offset           = 5,
     Size             = 6,
-    UV               = 7,
+    Uv               = 7,
     Wait             = 8,
     Unknown          = 9,
 };

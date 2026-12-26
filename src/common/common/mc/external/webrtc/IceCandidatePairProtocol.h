@@ -5,12 +5,12 @@
 namespace webrtc {
 
 enum class IceCandidatePairProtocol : int {
-    kUnknown   = 0,
-    kUdp       = 1,
-    kTcp       = 2,
-    kSsltcp    = 3,
-    kTls       = 4,
-    kNumValues = 5,
+    KUnknown   = 0,
+    KUdp       = 1,
+    KTcp       = 2,
+    KSsltcp    = 3,
+    KTls       = 4,
+    KNumValues = 5,
 };
 
 }

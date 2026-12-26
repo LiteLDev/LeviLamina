@@ -20,10 +20,10 @@ class HudBubblesRenderer : public ::MinecraftUICustomRenderer {
 public:
     // HudBubblesRenderer inner types define
     enum class BubbleType : int {
-        FULL  = 0,
-        POP   = 1,
-        EMPTY = 2,
-        COUNT = 3,
+        Full  = 0,
+        Pop   = 1,
+        Empty = 2,
+        Count = 3,
     };
 
 public:

@@ -16,8 +16,8 @@ class SequenceChecker : public ::webrtc::webrtc_sequence_checker_internal::Seque
 public:
     // SequenceChecker inner types define
     enum class InitialState : bool {
-        kDetached = 0,
-        kAttached = 1,
+        KDetached = 0,
+        KAttached = 1,
     };
 
 #if !defined(LL_PLAT_A)

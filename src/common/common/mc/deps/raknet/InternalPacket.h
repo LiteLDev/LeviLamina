@@ -11,9 +11,9 @@ struct InternalPacket : public ::RakNet::InternalPacketFixedSizeTransmissionHead
 public:
     // InternalPacket inner types define
     enum class AllocationScheme : LL_PLATVAL_CA(int, uint){
-        NORMAL      = 0,
-        REF_COUNTED = 1,
-        STACK       = 2,
+        Normal     = 0,
+        RefCounted = 1,
+        Stack      = 2,
     };
 
 public:

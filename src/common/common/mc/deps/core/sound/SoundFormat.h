@@ -3,11 +3,11 @@
 #include "mc/_HeaderOutputPredefine.h"
 
 enum class SoundFormat : int {
-    SOUND_FORMAT_NONE      = 0,
-    SOUND_FORMAT_PCM8      = 1,
-    SOUND_FORMAT_PCM16     = 2,
-    SOUND_FORMAT_PCM24     = 3,
-    SOUND_FORMAT_PCM32     = 4,
-    SOUND_FORMAT_PCMFLOAT  = 5,
-    SOUND_FORMAT_BITSTREAM = 6,
+    None      = 0,
+    Pcm8      = 1,
+    Pcm16     = 2,
+    Pcm24     = 3,
+    Pcm32     = 4,
+    Pcmfloat  = 5,
+    Bitstream = 6,
 };

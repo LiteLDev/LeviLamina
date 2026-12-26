@@ -7,5 +7,5 @@ enum class AttachmentType : int {
     Hanging  = 1,
     Side     = 2,
     Multiple = 3,
-    _count   = 4,
+    Count    = 4,
 };

@@ -5,8 +5,8 @@
 namespace Bedrock::Threading {
 
 enum class AssignedThreadDefaultId : int {
-    EMPTY_THREAD_ID   = 0,
-    CURRENT_THREAD_ID = 1,
+    EmptyThreadId   = 0,
+    CurrentThreadId = 1,
 };
 
 }

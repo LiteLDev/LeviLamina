@@ -91,8 +91,8 @@ public:
 
         // OffsetForLowAspectRatio inner types define
         enum class Direction : uchar {
-            LEFT  = 0,
-            RIGHT = 1,
+            Left  = 0,
+            Right = 1,
         };
 
         struct Scoped {

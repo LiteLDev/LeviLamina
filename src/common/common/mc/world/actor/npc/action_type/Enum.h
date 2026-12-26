@@ -5,9 +5,9 @@
 namespace npc::_ActionType {
 
 enum class Enum : uchar {
-    URL     = 0,
-    COMMAND = 1,
-    INVALID = 2,
+    Url     = 0,
+    Command = 1,
+    Invalid = 2,
 };
 
 }

@@ -11,12 +11,12 @@ class RtcpMuxFilter : public ::ll::IndirectReturn<RtcpMuxFilter> {
 public:
     // RtcpMuxFilter inner types define
     enum class State : LL_PLATVAL_CA(int, uint){
-        ST_INIT             = 0,
-        ST_RECEIVEDOFFER    = 1,
-        ST_SENTOFFER        = 2,
-        ST_SENTPRANSWER     = 3,
-        ST_RECEIVEDPRANSWER = 4,
-        ST_ACTIVE           = 5,
+        Init             = 0,
+        Receivedoffer    = 1,
+        Sentoffer        = 2,
+        Sentpranswer     = 3,
+        Receivedpranswer = 4,
+        Active           = 5,
     };
 
 public:

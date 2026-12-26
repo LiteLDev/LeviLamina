@@ -24,15 +24,15 @@ class SkullBlock : public ::ActorBlock {
 public:
     // SkullBlock inner types define
     enum class SkullType : int {
-        UNSET    = -1,
-        SKELETON = 0,
-        WITHER   = 1,
-        ZOMBIE   = 2,
-        CHAR     = 3,
-        CREEPER  = 4,
-        DRAGON   = 5,
-        PIGLIN   = 6,
-        COUNT    = 7,
+        Unset    = -1,
+        Skeleton = 0,
+        Wither   = 1,
+        Zombie   = 2,
+        Char     = 3,
+        Creeper  = 4,
+        Dragon   = 5,
+        Piglin   = 6,
+        Count    = 7,
     };
 
 public:

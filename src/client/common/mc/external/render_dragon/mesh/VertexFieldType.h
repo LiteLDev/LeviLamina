@@ -14,7 +14,7 @@ enum class VertexFieldType : uchar {
     UInt32  = 6,
     Half    = 7,
     Float   = 8,
-    _count  = 9,
+    Count   = 9,
 };
 
 }

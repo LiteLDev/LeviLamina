@@ -10,5 +10,5 @@ enum class StoneType : int {
     DioriteSmooth  = 4,
     Andesite       = 5,
     AndesiteSmooth = 6,
-    _count         = 7,
+    Count          = 7,
 };

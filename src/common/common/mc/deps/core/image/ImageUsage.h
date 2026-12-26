@@ -6,7 +6,7 @@ namespace mce {
 
 enum class ImageUsage : uchar {
     Unknown = 0,
-    sRGB    = 1,
+    SRGB    = 1,
     Data    = 2,
 };
 

@@ -95,7 +95,7 @@ BlockOcclusionType Block::_getBlockOcclusionType() const {
     }
     auto const& material = mBlockType->mMaterial;
     if (material.mLiquid) {
-        return BlockOcclusionType::isLiquid;
+        return BlockOcclusionType::IsLiquid;
     }
     if (hasProperty(BlockProperty::Portal)) {
         return BlockOcclusionType::Portal;

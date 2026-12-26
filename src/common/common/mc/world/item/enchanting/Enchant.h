@@ -20,21 +20,21 @@ class Enchant {
 public:
     // Enchant inner types define
     enum class Activation : LL_PLATVAL_CA(int, uint){
-        EQUIPPED         = 0,
-        HELD             = 1,
-        SELF             = 2,
-        _num_activations = 3,
-        _invalid         = 4,
+        Equipped       = 0,
+        Held           = 1,
+        Self           = 2,
+        NumActivations = 3,
+        Invalid        = 4,
     };
 
     enum class CompatibilityID : LL_PLATVAL_CA(int, uint){
-        NON_CONFLICT     = 0,
-        DAMAGE           = 1,
-        GATHERING        = 2,
-        PROTECTION       = 3,
-        FROST_STRIDER    = 4,
-        MENDING_INFINITY = 5,
-        LOYALTY_RIPTIDE  = 6,
+        NonConflict     = 0,
+        Damage          = 1,
+        Gathering       = 2,
+        Protection      = 3,
+        FrostStrider    = 4,
+        MendingInfinity = 5,
+        LoyaltyRiptide  = 6,
     };
 
     enum class Frequency : int {

@@ -5,9 +5,9 @@
 namespace Core::Profile {
 
 enum class FileExtension : uchar {
-    HTML = 0,
-    CSV  = 1,
-    BOTH = 2,
+    Html = 0,
+    Csv  = 1,
+    Both = 2,
 };
 
 }

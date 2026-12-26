@@ -8,5 +8,5 @@ enum class ConnectionID : int {
     Wall             = 2,
     ThinFence        = 3,
     TripWire         = 4,
-    _Count           = 5,
+    Count            = 5,
 };

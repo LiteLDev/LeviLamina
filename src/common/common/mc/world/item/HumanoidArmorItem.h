@@ -40,15 +40,15 @@ public:
 
     // HumanoidArmorItem inner types define
     enum class Tier : LL_PLATVAL_CA(int, uint){
-        TIER_LEATHER   = 0,
-        TIER_CHAIN     = 1,
-        TIER_IRON      = 2,
-        TIER_DIAMOND   = 3,
-        TIER_GOLD      = 4,
-        TIER_ELYTRA    = 5,
-        TIER_TURTLE    = 6,
-        TIER_NETHERITE = 7,
-        TIER_COPPER    = 8,
+        Leather   = 0,
+        Chain     = 1,
+        Iron      = 2,
+        Diamond   = 3,
+        Gold      = 4,
+        Elytra    = 5,
+        Turtle    = 6,
+        Netherite = 7,
+        Copper    = 8,
     };
 
     class ArmorMaterial {

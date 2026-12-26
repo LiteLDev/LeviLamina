@@ -16,19 +16,13 @@ namespace Bedrock { template <typename T0, typename T1> class Result; }
 namespace cereal { struct ReflectionCtx; }
 // clang-format on
 
-class SpawnParticleEffectPacket : public ::Packet {
-public:
-    // member variables
-    // NOLINTBEGIN
-    ::SpawnParticleEffectPacketPayload mPayload;
-    ::SerializationMode                mSerializationMode;
-    // NOLINTEND
-
+class SpawnParticleEffectPacket : public ::ll::PayloadPacket<::SpawnParticleEffectPacketPayload> {
 public:
     template <typename... Args>
     SpawnParticleEffectPacket(Args&&... args)
-    : mPayload(std::forward<Args>(args)...),
-      mSerializationMode(SerializationMode::SideBySide_LogOnMismatch) {}
+    : ll::PayloadPacket<SpawnParticleEffectPacketPayload>(std::forward<Args>(args)...) {
+        mSerializationMode = SerializationMode::SideBySideLogOnMismatch;
+    }
 
 public:
     // virtual functions

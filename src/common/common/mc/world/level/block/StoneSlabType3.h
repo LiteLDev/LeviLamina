@@ -11,5 +11,5 @@ enum class StoneSlabType3 : int {
     PolishedDiorite    = 5,
     Granite            = 6,
     PolishedGranite    = 7,
-    _count             = 8,
+    Count              = 8,
 };

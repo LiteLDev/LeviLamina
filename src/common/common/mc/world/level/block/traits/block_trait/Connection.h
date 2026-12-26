@@ -33,7 +33,7 @@ public:
     enum class EnabledConnectionStates : int {
         Cardinal = 0,
         Vertical = 1,
-        _Count   = 2,
+        Count    = 2,
     };
 
     enum class Type : int {

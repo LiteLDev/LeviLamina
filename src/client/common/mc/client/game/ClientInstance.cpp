@@ -31,7 +31,7 @@ bool ClientInstance::tickDestroyBlock(::ClientInstance::ClientDestroyBlockState&
 
     if (isDestroyingBlock) {
         auto const* hitResult = destroyBlockState.mUnk97f4b0.as<HitResult const*>();
-        if (!hitResult || hitResult->mType != HitResultType::TILE || hitResult->mIsHitLiquid
+        if (!hitResult || hitResult->mType != HitResultType::Tile || hitResult->mIsHitLiquid
             || player->getItemUseDuration() > 0) {
             if (onResetCallback) {
                 onResetCallback();

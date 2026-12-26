@@ -22,7 +22,7 @@ public:
         BannedItem        = 2,
         NestedStorageItem = 3,
         ZeroWeightItem    = 4,
-        _Invalid          = 5,
+        Invalid           = 5,
     };
 
 public:

@@ -5,10 +5,10 @@
 namespace webrtc {
 
 enum class SSLPeerCertificateDigestError : int {
-    NONE                = 0,
-    UNKNOWN_ALGORITHM   = 1,
-    INVALID_LENGTH      = 2,
-    VERIFICATION_FAILED = 3,
+    None               = 0,
+    UnknownAlgorithm   = 1,
+    InvalidLength      = 2,
+    VerificationFailed = 3,
 };
 
 }

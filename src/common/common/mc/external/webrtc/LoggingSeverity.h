@@ -5,11 +5,11 @@
 namespace webrtc {
 
 enum class LoggingSeverity : LL_PLATVAL_CA(int, uint){
-    LS_VERBOSE = 0,
-    LS_INFO    = 1,
-    LS_WARNING = 2,
-    LS_ERROR   = 3,
-    LS_NONE    = 4,
+    Verbose = 0,
+    Info    = 1,
+    Warning = 2,
+    Error   = 3,
+    None    = 4,
 };
 
 }

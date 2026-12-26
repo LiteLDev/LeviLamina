@@ -19,7 +19,7 @@ public:
         Globe           = 7,
         Flow            = 8,
         Guster          = 9,
-        _count          = 10,
+        Count           = 10,
     };
 
 public:

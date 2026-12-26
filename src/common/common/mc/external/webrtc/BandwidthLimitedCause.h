@@ -5,11 +5,11 @@
 namespace webrtc {
 
 enum class BandwidthLimitedCause : int {
-    kLossLimitedBweIncreasing        = 0,
-    kLossLimitedBwe                  = 1,
-    kDelayBasedLimited               = 2,
-    kDelayBasedLimitedDelayIncreased = 3,
-    kRttBasedBackOffHighRtt          = 4,
+    KLossLimitedBweIncreasing        = 0,
+    KLossLimitedBwe                  = 1,
+    KDelayBasedLimited               = 2,
+    KDelayBasedLimitedDelayIncreased = 3,
+    KRttBasedBackOffHighRtt          = 4,
 };
 
 }

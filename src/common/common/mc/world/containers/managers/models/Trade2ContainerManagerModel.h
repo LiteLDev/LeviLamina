@@ -19,10 +19,10 @@ public:
     // Trade2ContainerManagerModel inner types define
 #if !defined(LL_PLAT_A)
     enum class Slot : int {
-        ITEM_1 = 0,
-        ITEM_2 = 1,
-        SELL   = 2,
-        _count = 3,
+        Item1 = 0,
+        Item2 = 1,
+        Sell  = 2,
+        Count = 3,
     };
 #endif
 

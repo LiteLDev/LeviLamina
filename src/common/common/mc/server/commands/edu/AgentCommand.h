@@ -62,7 +62,7 @@ public:
         Place          = 13,
         SetItem        = 14,
         Till           = 15,
-        TP             = 16,
+        Tp             = 16,
         Transfer       = 17,
         Turn           = 18,
     };

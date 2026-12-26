@@ -19,7 +19,7 @@ public:
     enum class MushroomVariant : int {
         Brown         = 0,
         Red           = 1,
-        COUNT         = 2,
+        Count         = 2,
         RandomVariant = 3,
     };
 

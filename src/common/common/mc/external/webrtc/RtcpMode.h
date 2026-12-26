@@ -5,9 +5,9 @@
 namespace webrtc {
 
 enum class RtcpMode : int {
-    kOff         = 0,
-    kCompound    = 1,
-    kReducedSize = 2,
+    KOff         = 0,
+    KCompound    = 1,
+    KReducedSize = 2,
 };
 
 }

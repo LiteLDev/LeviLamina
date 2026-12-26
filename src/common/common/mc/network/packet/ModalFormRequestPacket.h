@@ -16,18 +16,11 @@ namespace Bedrock { template <typename T0, typename T1> class Result; }
 namespace cereal { struct ReflectionCtx; }
 // clang-format on
 
-class ModalFormRequestPacket : public ::Packet {
-public:
-    // member variables
-    // NOLINTBEGIN
-    ::ModalFormRequestPacketPayload mPayload;
-    ::SerializationMode             mSerializationMode;
-    // NOLINTEND
-
+class ModalFormRequestPacket : public ::ll::PayloadPacket<::ModalFormRequestPacketPayload> {
 public:
     ModalFormRequestPacket(uint formId, std::string const& formJSON) {
-        mPayload.mFormId   = formId;
-        mPayload.mFormJSON = formJSON;
+        mFormId   = formId;
+        mFormJSON = formJSON;
     }
 
 public:

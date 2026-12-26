@@ -3,7 +3,7 @@
 #include "mc/_HeaderOutputPredefine.h"
 
 enum class InHandUpdateType : schar {
-    NONE   = 0,
-    UPDATE = 1,
-    SWAP   = 2,
+    None   = 0,
+    Update = 1,
+    Swap   = 2,
 };

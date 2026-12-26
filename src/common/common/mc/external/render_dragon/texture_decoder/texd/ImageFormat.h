@@ -6,9 +6,9 @@ namespace texd {
 
 enum class ImageFormat : int {
     Unknown = 0,
-    DDS     = 1,
-    KTX1    = 2,
-    KTX2    = 3,
+    Dds     = 1,
+    Ktx1    = 2,
+    Ktx2    = 3,
 };
 
 }

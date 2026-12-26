@@ -34,11 +34,11 @@ LL_TYPE_INSTANCE_HOOK(
     origin(source, packet);
     if (auto player = _getServerPlayer(source, packet.mSenderSubId);
         player
-        && packet.mPayload.mInputData.as<::PlayerAuthInputPacketPayload::InputDataSet>().contains(
+        && packet.mInputData.as<::PlayerAuthInputPacketPayload::InputDataSet>().contains(
             ::PlayerAuthInputPacketPayload::InputData::Jumping
         )
-        && player->isOnGround() && packet.mPayload.mPos - player->getPosition() > 0.0f) {
-        auto event = PlayerJumpEvent(*player, player->getPosition(), packet.mPayload.mPos);
+        && player->isOnGround() && packet.mPos - player->getPosition() > 0.0f) {
+        auto event = PlayerJumpEvent(*player, player->getPosition(), packet.mPos);
         EventBus::getInstance().publish(event);
         if (event.isCancelled()) {
             player->teleport(player->getPosition(), player->getDimensionId());

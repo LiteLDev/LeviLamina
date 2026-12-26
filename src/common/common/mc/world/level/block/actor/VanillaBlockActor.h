@@ -39,7 +39,7 @@ public:
         ClientSideOnly      = 2,
         SaveCustomName      = 3,
         CanRenderCustomName = 4,
-        _count              = 5,
+        Count               = 5,
     };
 
     using Properties = ::Bedrock::EnumSet<::VanillaBlockActor::Property, (::VanillaBlockActor::Property)5>;

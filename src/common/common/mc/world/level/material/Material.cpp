@@ -8,7 +8,7 @@ using namespace ll::memory_literals;
 ::Material const& Material::getMaterial(::SharedTypes::v1_26_20::MaterialType type) {
     auto materials = reinterpret_cast<
         Bedrock::
-            DenseEnumMap<SharedTypes::v1_26_20::MaterialType, Material, SharedTypes::v1_26_20::MaterialType::_Size>*>(
+            DenseEnumMap<SharedTypes::v1_26_20::MaterialType, Material, SharedTypes::v1_26_20::MaterialType::Size>*>(
         "?MATERIALS@$local_getMaterial_517f8a02@@3V?$DenseEnumMap@W4MaterialType@v1_26_20@SharedTypes@@VMaterial@@$0BJ@@Bedrock@@B"_sym
             .resolve()
     );

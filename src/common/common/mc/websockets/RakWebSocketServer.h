@@ -22,8 +22,8 @@ public:
     public:
         // WebsocketServerMetaDataPayload inner types define
         enum class MetaDataPayloadType : int {
-            Unknown   = -1,
-            Text_Html = 0,
+            Unknown  = -1,
+            TextHtml = 0,
         };
 
     public:

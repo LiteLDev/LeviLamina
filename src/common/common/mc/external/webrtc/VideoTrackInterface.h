@@ -21,10 +21,10 @@ class VideoTrackInterface : public ::webrtc::MediaStreamTrackInterface,
 public:
     // VideoTrackInterface inner types define
     enum class ContentHint : int {
-        kNone     = 0,
-        kFluid    = 1,
-        kDetailed = 2,
-        kText     = 3,
+        KNone     = 0,
+        KFluid    = 1,
+        KDetailed = 2,
+        KText     = 3,
     };
 
 public:

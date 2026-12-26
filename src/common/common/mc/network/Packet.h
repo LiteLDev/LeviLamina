@@ -33,7 +33,7 @@ struct NetworkIdentifierWithSubId;
 class Packet {
 public:
     [[nodiscard]] constexpr explicit Packet(
-        PacketPriority           priority    = PacketPriority::MEDIUM_PRIORITY,
+        PacketPriority           priority    = PacketPriority::MediumPriority,
         NetworkPeer::Reliability reliability = NetworkPeer::Reliability::ReliableOrdered,
         SubClientId              clientSubId = SubClientId::PrimaryClient,
         bool                     compress    = true
@@ -220,6 +220,25 @@ template <class PacketPayloadT>
 class PayloadPacket : public ::Packet, public PacketPayloadT {
 public:
     using PayloadType = PacketPayloadT;
+
+    // Do not delete “alignas”; otherwise, the layout will be misaligned on Android.
+    alignas(PacketPayloadT) alignas(::SerializationMode)::SerializationMode mSerializationMode{};
+
+    template <typename... Args>
+    PayloadPacket(Args&&... args) : Packet(),
+                                    PacketPayloadT(std::forward<Args>(args)...) {}
+};
+
+// An empty payload takes up 1 byte when used as a field, but takes up no space when used as a base class; I'm adding
+// this here.
+template <class PacketPayloadT>
+    requires(std::is_empty_v<PacketPayloadT>)
+class PayloadPacket<PacketPayloadT> : public ::Packet, public PacketPayloadT {
+public:
+    using PayloadType = PacketPayloadT;
+
+    std::byte           mEmptyPayload{};
+    ::SerializationMode mSerializationMode{};
 
     template <typename... Args>
     PayloadPacket(Args&&... args) : Packet(),

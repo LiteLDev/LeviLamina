@@ -22,10 +22,10 @@ class AllocationSequence {
 public:
     // AllocationSequence inner types define
     enum class State : LL_PLATVAL_CA(int, uint){
-        kInit      = 0,
-        kRunning   = 1,
-        kStopped   = 2,
-        kCompleted = 3,
+        KInit      = 0,
+        KRunning   = 1,
+        KStopped   = 2,
+        KCompleted = 3,
     };
 
     using ProtocolList = ::std::vector<::webrtc::ProtocolType>;

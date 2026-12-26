@@ -17,7 +17,7 @@ LL_TYPE_INSTANCE_HOOK(
     NetworkIdentifier const& id,
     AnimatePacket const&     packet
 ) {
-    if (packet.mPayload.mAction == AnimatePacketPayload::Action::Swing) {
+    if (packet.mAction == AnimatePacketPayload::Action::Swing) {
         if (auto player = _getServerPlayer(id, packet.mSenderSubId); player) {
             EventBus::getInstance().publish(PlayerSwingEvent(*player));
         }

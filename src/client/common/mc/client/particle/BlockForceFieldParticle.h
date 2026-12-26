@@ -9,8 +9,8 @@ class BlockForceFieldParticle : public ::Particle {
 public:
     // BlockForceFieldParticle inner types define
     enum class ParticleDataMask : int {
-        ALPHA_MASK    = 255,
-        FADEOUT_MASK  = 256,
-        LIFETIME_MASK = 130560,
+        AlphaMask    = 255,
+        FadeoutMask  = 256,
+        LifetimeMask = 130560,
     };
 };

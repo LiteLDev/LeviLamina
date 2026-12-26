@@ -47,7 +47,7 @@ public:
     static constexpr bool Optional{false};
 
     [[nodiscard]] constexpr explicit Packet(
-        PacketPriority           priority    = PacketPriority::MEDIUM_PRIORITY,
+        PacketPriority           priority    = PacketPriority::MediumPriority,
         NetworkPeer::Reliability reliability = NetworkPeer::Reliability::ReliableOrdered,
         SubClientId              clientSubId = SubClientId::PrimaryClient,
         bool                     compress    = true

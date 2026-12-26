@@ -15,5 +15,5 @@ enum class DlcCheckResult : int {
     WifiRequiredYetNotAccessible                    = 9,
     MissingRequiredWorldTemplateRequestUserApproval = 10,
     DlcMissingContentKey                            = 11,
-    OK                                              = 12,
+    Ok                                              = 12,
 };

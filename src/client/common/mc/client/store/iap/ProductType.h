@@ -9,5 +9,5 @@ enum class ProductType : int {
     Consumable          = 3,
     UnmanagedConsumable = 4,
     Subscription        = 5,
-    _Unknown            = 6,
+    Unknown             = 6,
 };

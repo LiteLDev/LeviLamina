@@ -30,11 +30,11 @@ class LevelStorage {
 public:
     // LevelStorage inner types define
     enum class StatsType : uint {
-        LEVEL0  = 0,
-        LEVEL1  = 1,
-        LEVEL2  = 2,
-        MEMORY  = 3,
-        DEFAULT = 0,
+        Level0  = 0,
+        Level1  = 1,
+        Level2  = 2,
+        Memory  = 3,
+        Default = 0,
     };
 
 public:

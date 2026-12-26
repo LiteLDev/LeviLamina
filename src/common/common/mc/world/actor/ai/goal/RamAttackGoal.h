@@ -33,10 +33,10 @@ public:
 
     // RamAttackGoal inner types define
     enum class Direction : LL_PLATVAL_CA(int, uint){
-        NORTH = 0,
-        SOUTH = 1,
-        WEST  = 2,
-        EAST  = 3,
+        North = 0,
+        South = 1,
+        West  = 2,
+        East  = 3,
     };
 
     enum class State : LL_PLATVAL_CA(int, uint){

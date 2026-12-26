@@ -37,11 +37,11 @@ public:
     // TextureSetDefinitionLoader inner types define
     enum class ColorPipeline : int {
         Classic = 0,
-        PBR     = 1,
+        Pbr     = 1,
     };
 
     enum class LoadImageLayerResult : int {
-        OK           = 0,
+        Ok           = 0,
         NoFile       = 1,
         NoLayer      = 2,
         ErrorLoading = 3,

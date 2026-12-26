@@ -6,5 +6,5 @@ enum class SeagrassType : int {
     Default   = 0,
     DoubleTop = 1,
     DoubleBot = 2,
-    _count    = 3,
+    Count     = 3,
 };

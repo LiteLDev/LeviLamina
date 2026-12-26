@@ -9,9 +9,9 @@ struct ActorBlockSyncMessage {
 public:
     // ActorBlockSyncMessage inner types define
     enum class MessageId : uint {
-        NONE    = 0,
-        CREATE  = 1,
-        DESTROY = 2,
+        None    = 0,
+        Create  = 1,
+        Destroy = 2,
     };
 
 public:

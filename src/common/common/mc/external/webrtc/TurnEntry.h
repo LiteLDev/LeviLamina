@@ -26,9 +26,9 @@ class TurnEntry : public ::sigslot::has_slots<::sigslot::single_threaded> {
 public:
     // TurnEntry inner types define
     enum class BindState : LL_PLATVAL_CA(int, uint){
-        STATE_UNBOUND = 0,
-        STATE_BINDING = 1,
-        STATE_BOUND   = 2,
+        Unbound = 0,
+        Binding = 1,
+        Bound   = 2,
     };
 
 public:

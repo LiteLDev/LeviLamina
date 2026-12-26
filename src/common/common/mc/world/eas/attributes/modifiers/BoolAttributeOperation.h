@@ -5,14 +5,14 @@
 namespace EAS {
 
 enum class BoolAttributeOperation : int {
-    OVERRIDE    = 0,
-    ALPHA_BLEND = 1,
-    AND         = 2,
-    NAND        = 3,
-    OR          = 4,
-    NOR         = 5,
-    XOR         = 6,
-    XNOR        = 7,
+    Override   = 0,
+    AlphaBlend = 1,
+    And        = 2,
+    Nand       = 3,
+    Or         = 4,
+    Nor        = 5,
+    Xor        = 6,
+    Xnor       = 7,
 };
 
 }

@@ -3,12 +3,12 @@
 #include "mc/_HeaderOutputPredefine.h"
 
 enum class BrotliRunningMetablockHeaderState : int {
-    BROTLI_STATE_METABLOCK_HEADER_NONE         = 0,
-    BROTLI_STATE_METABLOCK_HEADER_EMPTY        = 1,
-    BROTLI_STATE_METABLOCK_HEADER_NIBBLES      = 2,
-    BROTLI_STATE_METABLOCK_HEADER_SIZE         = 3,
-    BROTLI_STATE_METABLOCK_HEADER_UNCOMPRESSED = 4,
-    BROTLI_STATE_METABLOCK_HEADER_RESERVED     = 5,
-    BROTLI_STATE_METABLOCK_HEADER_BYTES        = 6,
-    BROTLI_STATE_METABLOCK_HEADER_METADATA     = 7,
+    None         = 0,
+    Empty        = 1,
+    Nibbles      = 2,
+    Size         = 3,
+    Uncompressed = 4,
+    Reserved     = 5,
+    Bytes        = 6,
+    Metadata     = 7,
 };

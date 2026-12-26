@@ -21,7 +21,7 @@ public:
     MCAPI ChordButtonMapping(::ChordButtonMapping const&);
 #endif
 
-    MCNAPI ~ChordButtonMapping();
+    LL_PLATVAL_SC(MCNAPI, MCAPI) ~ChordButtonMapping();
     // NOLINTEND
 
 public:
@@ -43,6 +43,6 @@ public:
 public:
     // destructor thunk
     // NOLINTBEGIN
-    MCNAPI void $destructor();
+    LL_PLATVAL_SC(MCNAPI, MCFOLD) void $destructor();
     // NOLINTEND
 };

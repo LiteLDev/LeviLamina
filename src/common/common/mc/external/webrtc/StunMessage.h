@@ -25,11 +25,11 @@ class StunMessage {
 public:
     // StunMessage inner types define
     enum class IntegrityStatus : int {
-        kNotSet       = 0,
-        kNoIntegrity  = 1,
-        kIntegrityOk  = 2,
-        kIntegrityBad = 3,
-        kMaxValue     = 3,
+        KNotSet       = 0,
+        KNoIntegrity  = 1,
+        KIntegrityOk  = 2,
+        KIntegrityBad = 3,
+        KMaxValue     = 3,
     };
 
 public:

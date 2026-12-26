@@ -16,18 +16,12 @@ namespace Bedrock { template <typename T0, typename T1> class Result; }
 namespace cereal { struct ReflectionCtx; }
 // clang-format on
 
-class UpdateAdventureSettingsPacket : public ::Packet {
-public:
-    // member variables
-    // NOLINTBEGIN
-    ::UpdateAdventureSettingsPacketPayload mPayload;
-    ::SerializationMode                    mSerializationMode;
-    // NOLINTEND
-
+class UpdateAdventureSettingsPacket : public ::ll::PayloadPacket<::UpdateAdventureSettingsPacketPayload> {
 public:
     [[nodiscard]] explicit UpdateAdventureSettingsPacket(AdventureSettings const& settings)
-    : mPayload(settings),
-      mSerializationMode(SerializationMode::SideBySide_LogOnMismatch) {}
+    : ll::PayloadPacket<UpdateAdventureSettingsPacketPayload>(settings) {
+        mSerializationMode = SerializationMode::SideBySideLogOnMismatch;
+    }
 
 public:
     // virtual functions

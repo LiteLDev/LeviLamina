@@ -8,9 +8,9 @@ class IntegerSequenceCodec : public ::ll::IndirectReturn<IntegerSequenceCodec> {
 public:
     // IntegerSequenceCodec inner types define
     enum class EncodingMode : LL_PLATVAL_CA(int, uint){
-        kTritEncoding  = 0,
-        kQuintEncoding = 1,
-        kBitEncoding   = 2,
+        KTritEncoding  = 0,
+        KQuintEncoding = 1,
+        KBitEncoding   = 2,
     };
 
 public:

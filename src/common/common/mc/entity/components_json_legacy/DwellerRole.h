@@ -7,5 +7,5 @@ enum class DwellerRole : int {
     DwellingDefender   = 1,
     DwellingHostile    = 2,
     DwellingPassive    = 3,
-    COUNT              = 4,
+    Count              = 4,
 };

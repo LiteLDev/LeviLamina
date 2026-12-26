@@ -16,16 +16,10 @@ namespace Bedrock { template <typename T0, typename T1> class Result; }
 namespace cereal { struct ReflectionCtx; }
 // clang-format on
 
-class ClientboundDataDrivenUICloseScreenPacket : public ::Packet {
+class ClientboundDataDrivenUICloseScreenPacket
+: public ::ll::PayloadPacket<::ClientboundDataDrivenUICloseScreenPacketPayload> {
 public:
-    // member variables
-    // NOLINTBEGIN
-    ::ClientboundDataDrivenUICloseScreenPacketPayload mPayload;
-    ::SerializationMode                               mSerializationMode;
-    // NOLINTEND
-
-public:
-    ClientboundDataDrivenUICloseScreenPacket() : mSerializationMode(::SerializationMode::CerealOnly) {}
+    ClientboundDataDrivenUICloseScreenPacket() { mSerializationMode = SerializationMode::CerealOnly; }
 
 public:
     // virtual functions

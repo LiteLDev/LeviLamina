@@ -5,10 +5,10 @@
 namespace webrtc {
 
 enum class IceCandidateType : int {
-    kHost  = 0,
-    kSrflx = 1,
-    kPrflx = 2,
-    kRelay = 3,
+    KHost  = 0,
+    KSrflx = 1,
+    KPrflx = 2,
+    KRelay = 3,
 };
 
 }

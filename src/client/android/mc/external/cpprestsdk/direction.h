@@ -5,8 +5,8 @@
 namespace web::http::message_direction {
 
 enum class direction : uint {
-    upload   = 0,
-    download = 1,
+    Upload   = 0,
+    Download = 1,
 };
 
 }

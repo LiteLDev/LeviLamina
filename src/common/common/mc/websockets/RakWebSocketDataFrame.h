@@ -17,13 +17,13 @@ class RakWebSocketDataFrame {
 public:
     // RakWebSocketDataFrame inner types define
     enum class ParseState : int {
-        PS_AWAITING_HEADER     = 0,
-        PS_PAYLOAD_LENGTH_EX   = 1,
-        PS_PAYLOAD_MASKING_KEY = 2,
-        PS_PAYLOAD_CLOSING     = 3,
-        PS_PAYLOAD             = 4,
-        PS_DONE                = 5,
-        PS_ABORT               = 6,
+        AwaitingHeader    = 0,
+        PayloadLengthEx   = 1,
+        PayloadMaskingKey = 2,
+        PayloadClosing    = 3,
+        Payload           = 4,
+        Done              = 5,
+        Abort             = 6,
     };
 
 public:

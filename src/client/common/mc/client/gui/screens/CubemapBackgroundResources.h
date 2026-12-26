@@ -24,8 +24,8 @@ class CubemapBackgroundResources : public ::Bedrock::EnableNonOwnerReferences, p
 public:
     // CubemapBackgroundResources inner types define
     enum class CubemapType : int {
-        SDR = 0,
-        HDR = 1,
+        Sdr = 0,
+        Hdr = 1,
     };
 
 public:

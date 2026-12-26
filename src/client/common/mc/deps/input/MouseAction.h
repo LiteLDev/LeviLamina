@@ -5,7 +5,7 @@
 class MouseAction {
 public:
     // MouseAction inner types define
-    enum : schar {
+    enum : char {
         ActionMove         = 0,
         ActionLeft         = 1,
         ActionRight        = 2,

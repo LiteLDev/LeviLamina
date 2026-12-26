@@ -30,9 +30,9 @@ public:
     // TransportFeedbackAdapter inner types define
 #if !defined(LL_PLAT_A)
     enum class SendTimeHistoryStatus : int {
-        kNotAdded  = 0,
-        kOk        = 1,
-        kDuplicate = 2,
+        KNotAdded  = 0,
+        KOk        = 1,
+        KDuplicate = 2,
     };
 #endif
 

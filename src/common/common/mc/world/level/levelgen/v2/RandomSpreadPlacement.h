@@ -15,8 +15,8 @@ struct RandomSpreadPlacement {
 public:
     // RandomSpreadPlacement inner types define
     enum class Type : uchar {
-        LINEAR     = 0,
-        TRIANGULAR = 1,
+        Linear     = 0,
+        Triangular = 1,
     };
 
 public:

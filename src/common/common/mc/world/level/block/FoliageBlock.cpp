@@ -17,7 +17,7 @@ FoliageBlock::FoliageBlock(::std::string const& nameId, int id)
     mSolid             = false;
     mPushesOutItems    = false;
     mIsOpaqueFullBlock = false;
-    mRenderLayer       = ::BlockRenderLayer::RENDERLAYER_ALPHATEST_SINGLE_SIDE;
+    mRenderLayer       = ::BlockRenderLayer::RenderlayerAlphatestSingleSide;
     mProperties        = ::BlockProperty::None;
     mTranslucency      = 1.0f;
 }

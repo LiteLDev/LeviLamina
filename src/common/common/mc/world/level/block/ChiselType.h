@@ -7,5 +7,5 @@ enum class ChiselType : int {
     Chiseled = 1,
     Lines    = 2,
     Smooth   = 3,
-    _count   = 4,
+    Count    = 4,
 };

@@ -5,10 +5,10 @@
 namespace webrtc {
 
 enum class MsidSignaling : LL_PLATVAL_CA(int, uint){
-    kMsidSignalingNotUsed       = 0,
-    kMsidSignalingMediaSection  = 1,
-    kMsidSignalingSsrcAttribute = 2,
-    kMsidSignalingSemantic      = 4,
+    KMsidSignalingNotUsed       = 0,
+    KMsidSignalingMediaSection  = 1,
+    KMsidSignalingSsrcAttribute = 2,
+    KMsidSignalingSemantic      = 4,
 };
 
 }

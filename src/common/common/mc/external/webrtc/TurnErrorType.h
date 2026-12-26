@@ -5,10 +5,10 @@
 namespace webrtc {
 
 enum class TurnErrorType : LL_PLATVAL_CA(int, uint){
-    STUN_ERROR_FORBIDDEN            = 403,
-    STUN_ERROR_ALLOCATION_MISMATCH  = 437,
-    STUN_ERROR_WRONG_CREDENTIALS    = 441,
-    STUN_ERROR_UNSUPPORTED_PROTOCOL = 442,
+    Forbidden           = 403,
+    AllocationMismatch  = 437,
+    WrongCredentials    = 441,
+    UnsupportedProtocol = 442,
 };
 
 }

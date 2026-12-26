@@ -35,7 +35,7 @@ enum class RTComputeShader : int {
     LightsVisualization                = 27,
     ToneMappingHistogram               = 28,
     ToneCurve                          = 29,
-    TAA                                = 30,
+    Taa                                = 30,
     CopyToFinal                        = 31,
     CheckerboardInterleave             = 32,
     BlurGradients                      = 33,

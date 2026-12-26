@@ -5,22 +5,22 @@
 namespace LegacyOptionsConverter {
 
 enum class LegacyButtonIndiciesEnum : schar {
-    UNASSIGNED    = 0,
-    BUTTON_A      = 1,
-    BUTTON_B      = 2,
-    BUTTON_X      = 3,
-    BUTTON_Y      = 4,
-    DPAD_LEFT     = 5,
-    DPAD_RIGHT    = 6,
-    DPAD_UP       = 7,
-    DPAD_DOWN     = 8,
-    BUTTON_RB     = 9,
-    BUTTON_LB     = 10,
-    BUTTON_RT     = 11,
-    BUTTON_LT     = 12,
-    BUTTON_RTHUMB = 13,
-    BUTTON_LTHUMB = 14,
-    COUNT         = 15,
+    Unassigned   = 0,
+    ButtonA      = 1,
+    ButtonB      = 2,
+    ButtonX      = 3,
+    ButtonY      = 4,
+    DpadLeft     = 5,
+    DpadRight    = 6,
+    DpadUp       = 7,
+    DpadDown     = 8,
+    ButtonRb     = 9,
+    ButtonLb     = 10,
+    ButtonRt     = 11,
+    ButtonLt     = 12,
+    ButtonRthumb = 13,
+    ButtonLthumb = 14,
+    Count        = 15,
 };
 
 }

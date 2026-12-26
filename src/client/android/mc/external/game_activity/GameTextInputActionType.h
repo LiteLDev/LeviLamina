@@ -3,13 +3,13 @@
 #include "mc/_HeaderOutputPredefine.h"
 
 enum class GameTextInputActionType : uint {
-    IME_MASK_ACTION        = 255,
-    IME_ACTION_UNSPECIFIED = 0,
-    IME_ACTION_NONE        = 1,
-    IME_ACTION_GO          = 2,
-    IME_ACTION_SEARCH      = 3,
-    IME_ACTION_SEND        = 4,
-    IME_ACTION_NEXT        = 5,
-    IME_ACTION_DONE        = 6,
-    IME_ACTION_PREVIOUS    = 7,
+    MaskAction        = 255,
+    ActionUnspecified = 0,
+    ActionNone        = 1,
+    ActionGo          = 2,
+    ActionSearch      = 3,
+    ActionSend        = 4,
+    ActionNext        = 5,
+    ActionDone        = 6,
+    ActionPrevious    = 7,
 };

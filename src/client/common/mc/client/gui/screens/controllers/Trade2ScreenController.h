@@ -31,7 +31,7 @@ public:
     enum class LeftTabIndex : int {
         Inventory = 0,
         Trade     = 1,
-        _count    = 2,
+        Count     = 2,
     };
 
     class TradeItemCollections {

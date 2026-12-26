@@ -13,14 +13,14 @@ struct NeighborChangeComponent {
 public:
     // NeighborChangeComponent inner types define
     enum class Direction : uchar {
-        Down   = 0,
-        Up     = 1,
-        North  = 2,
-        South  = 3,
-        West   = 4,
-        East   = 5,
-        All    = 6,
-        _Count = 7,
+        Down  = 0,
+        Up    = 1,
+        North = 2,
+        South = 3,
+        West  = 4,
+        East  = 5,
+        All   = 6,
+        Count = 7,
     };
 
 public:

@@ -8,29 +8,29 @@ struct Sampler {
 public:
     // Sampler inner types define
     enum class MagFilter : int {
-        NEAREST = 9728,
-        LINEAR  = 9729,
+        Nearest = 9728,
+        Linear  = 9729,
     };
 
     enum class MinFilter : int {
-        NEAREST                = 9728,
-        LINEAR                 = 9729,
-        NEAREST_MIPMAP_NEAREST = 9984,
-        LINEAR_MIPMAP_NEAREST  = 9985,
-        NEAREST_MIPMAP_LINEAR  = 9986,
-        LINEAR_MIPMAP_LINEAR   = 9987,
+        Nearest              = 9728,
+        Linear               = 9729,
+        NearestMipmapNearest = 9984,
+        LinearMipmapNearest  = 9985,
+        NearestMipmapLinear  = 9986,
+        LinearMipmapLinear   = 9987,
     };
 
     enum class WrapS : int {
-        CLAMP_TO_EDGE   = 33071,
-        MIRRORED_REPEAT = 33648,
-        REPEAT          = 10497,
+        ClampToEdge    = 33071,
+        MirroredRepeat = 33648,
+        Repeat         = 10497,
     };
 
     enum class WrapT : int {
-        CLAMP_TO_EDGE   = 33071,
-        MIRRORED_REPEAT = 33648,
-        REPEAT          = 10497,
+        ClampToEdge    = 33071,
+        MirroredRepeat = 33648,
+        Repeat         = 10497,
     };
 
 public:

@@ -18,21 +18,15 @@ namespace Bedrock { template <typename T0, typename T1> class Result; }
 namespace cereal { struct ReflectionCtx; }
 // clang-format on
 
-class ToastRequestPacket : public ::Packet {
-public:
-    // member variables
-    // NOLINTBEGIN
-    ::ToastRequestPacketPayload mPayload;
-    ::SerializationMode         mSerializationMode;
-    // NOLINTEND
-
+class ToastRequestPacket : public ::ll::PayloadPacket<::ToastRequestPacketPayload> {
 public:
 #if !defined(LL_PLAT_A)
-    ToastRequestPacket() : mSerializationMode(SerializationMode::SideBySide_LogOnMismatch) {}
+    ToastRequestPacket() { mSerializationMode = SerializationMode::SideBySideLogOnMismatch; }
 #endif
     ToastRequestPacket(std::string const& title, std::string const& content)
-    : mPayload{title, content},
-      mSerializationMode(SerializationMode::SideBySide_LogOnMismatch) {}
+    : ll::PayloadPacket<ToastRequestPacketPayload>{title, content} {
+        mSerializationMode = SerializationMode::SideBySideLogOnMismatch;
+    }
 
 public:
     // virtual functions

@@ -252,14 +252,14 @@ public:
 
     LLNDAPI bool isOnHotBlock() const;
 
-    [[nodiscard]] bool isSwimming() const { return getStatusFlag(::ActorFlags::SWIMMING); }
-    [[nodiscard]] bool isMoving() const { return getStatusFlag(::ActorFlags::MOVING); }
-    [[nodiscard]] bool isSprinting() const { return getStatusFlag(::ActorFlags::SPRINTING); }
-    [[nodiscard]] bool isSneaking() const { return getStatusFlag(::ActorFlags::SNEAKING); }
-    [[nodiscard]] bool isCrawling() const { return getStatusFlag(::ActorFlags::CRAWLING); }
-    [[nodiscard]] bool isGliding() const { return getStatusFlag(::ActorFlags::GLIDING); }
-    [[nodiscard]] bool isDancing() const { return getStatusFlag(::ActorFlags::DANCING); }
-    [[nodiscard]] bool canFly() const { return getStatusFlag(::ActorFlags::CANFLY); }
+    [[nodiscard]] bool isSwimming() const { return getStatusFlag(::ActorFlags::Swimming); }
+    [[nodiscard]] bool isMoving() const { return getStatusFlag(::ActorFlags::Moving); }
+    [[nodiscard]] bool isSprinting() const { return getStatusFlag(::ActorFlags::Sprinting); }
+    [[nodiscard]] bool isSneaking() const { return getStatusFlag(::ActorFlags::Sneaking); }
+    [[nodiscard]] bool isCrawling() const { return getStatusFlag(::ActorFlags::Crawling); }
+    [[nodiscard]] bool isGliding() const { return getStatusFlag(::ActorFlags::Gliding); }
+    [[nodiscard]] bool isDancing() const { return getStatusFlag(::ActorFlags::Dancing); }
+    [[nodiscard]] bool canFly() const { return getStatusFlag(::ActorFlags::Canfly); }
     [[nodiscard]] bool isHurt() const {
         if (auto health = getHealth(); health > 0 && health < getMaxHealth()) {
             return true;

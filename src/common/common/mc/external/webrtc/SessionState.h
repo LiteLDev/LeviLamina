@@ -5,9 +5,9 @@
 namespace webrtc {
 
 enum class SessionState : int {
-    GATHERING = 0,
-    CLEARED   = 1,
-    STOPPED   = 2,
+    Gathering = 0,
+    Cleared   = 1,
+    Stopped   = 2,
 };
 
 }

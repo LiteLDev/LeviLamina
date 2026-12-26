@@ -8,7 +8,7 @@ struct Image {
 public:
     // Image inner types define
     enum class ImageMimeType : int {
-        PNG = 0,
+        Png = 0,
     };
 
 public:

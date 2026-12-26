@@ -5,9 +5,9 @@
 namespace ANDROIDGC::GAMEPAD::TRIGGER {
 
 enum : uint {
-    LEFT  = 0,
-    RIGHT = 1,
-    COUNT = 2,
+    Left  = 0,
+    Right = 1,
+    Count = 2,
 };
 
 }

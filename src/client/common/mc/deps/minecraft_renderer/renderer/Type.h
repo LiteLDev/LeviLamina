@@ -8,7 +8,7 @@ enum class Type : int {
     Bitmap       = 0,
     BitmapSmooth = 1,
     TrueType     = 2,
-    MSDF         = 3,
+    Msdf         = 3,
 };
 
 }
