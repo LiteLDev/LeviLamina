@@ -22,11 +22,11 @@
 #include "ll/api/memory/Hook.h"
 #include "ll/api/reflection/ReflectionError.h"
 
-#include "ll/content/core/ContentMod.h"
 #include "ll/content/core/Immortal.h"
 #include "ll/content/core/data/DataDocument.h"
 #include "ll/content/core/registry/RegistryFreeze.h"
 #include "ll/content/registry/Registry.h"
+#include "ll/core/LeviLamina.h"
 
 #include "mc/common/SubClientId.h"
 #include "mc/deps/core/debug/log/ContentLog.h"

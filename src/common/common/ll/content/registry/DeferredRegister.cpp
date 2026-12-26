@@ -1,8 +1,7 @@
 #include "ll/content/registry/DeferredRegister.h"
+#include "ll/core/LeviLamina.h"
 
 #include "ll/api/i18n/I18n.h"
-
-#include "ll/content/core/ContentMod.h"
 
 namespace ll::content::detail {
 
@@ -16,7 +15,7 @@ void reportRejected(
     auto const mod = owner.lock();
     makeI18nStringError<"{0}:{1} is not registered in {2}: {3}">(nameSpace, path, registry, error.message())
         .error()
-        .log(mod ? mod->getLogger() : core::getLogger());
+        .log(mod ? mod->getLogger() : ll::getLogger());
 }
 
 } // namespace ll::content::detail

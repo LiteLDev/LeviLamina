@@ -15,7 +15,6 @@
 #include "ll/api/i18n/I18n.h"
 #include "ll/api/memory/Hook.h"
 
-#include "ll/content/core/ContentMod.h"
 #include "ll/content/core/DocumentChecks.h"
 #include "ll/content/core/EngineComponents.h"
 #include "ll/content/core/creative/CreativeCatalog.h"
@@ -25,6 +24,7 @@
 #include "ll/content/item/Item.h"
 #include "ll/content/registry/Registry.h"
 #include "ll/content/server/ServerItem.h"
+#include "ll/core/LeviLamina.h"
 
 #include "mc/deps/cereal/ReflectionCtx.h"
 #include "mc/deps/core/sem_ver/SemVersion.h"

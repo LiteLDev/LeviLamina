@@ -17,7 +17,6 @@
 #include "ll/api/i18n/I18n.h"
 #include "ll/api/memory/Hook.h"
 
-#include "ll/content/core/ContentMod.h"
 #include "ll/content/core/DocumentChecks.h"
 #include "ll/content/core/EngineComponents.h"
 #include "ll/content/core/block/BlockBinding.h"
@@ -27,6 +26,7 @@
 #include "ll/content/core/registry/RegistryFreeze.h"
 #include "ll/content/registry/Registry.h"
 #include "ll/content/server/ServerBlock.h"
+#include "ll/core/LeviLamina.h"
 
 #include "mc/deps/cereal/ReflectionCtx.h"
 #include "mc/deps/core/sem_ver/SemVersion.h"
@@ -158,7 +158,7 @@ static bool defineBlock(
     blocks::BlockDefinitionDocument document;
     writeDocument(document, entry, properties, meta);
     if (auto const failures = checkDocument(document, meta, version, experiments); !failures.empty()) {
-        core::getLogger(entry).error(
+        ll::getLogger(entry).error(
             "Block {0} isn't defined, as the game's checks of block documents reject it: {1}"_tr(
                 id.str(),
                 fmt::join(failures, "; ")
@@ -176,7 +176,7 @@ static bool defineBlock(
     definition.mMinEngineVersion                       = ::MinEngineVersion{version};
     definition.mDescription.mVanillaBlockData.mBlockID = group.mLastBlockId++;
     if (group.mBlockDefinitions.contains(id.str())) {
-        core::getLogger(entry).warn(
+        ll::getLogger(entry).warn(
             "Block {0} replaces a block of the same name that a behavior pack defines"_tr(id.str())
         );
     }
@@ -190,7 +190,7 @@ static bool defineBlock(
 static void leaveOutPackBlock(::BlockDefinitionGroup& group, RegistryEntry const& entry) {
     auto const& id = entry.getId().str();
     if (group.mBlockDefinitions.erase(id) != 0) {
-        core::getLogger(entry).warn(
+        ll::getLogger(entry).warn(
             "Block {0} isn't defined, so neither is the block of the same name that a behavior pack defines, as the identifier is the mod's on both sides"_tr(
                 id
             )
@@ -251,9 +251,9 @@ static void bindBlocks(bool isClientSide, std::span<RegistryEntry* const> define
         return;
     }
     if (isClientSide) {
-        core::getLogger().info("Registered {0} blocks on the client"_tr(bound));
+        ll::getLogger().info("Registered {0} blocks on the client"_tr(bound));
     } else {
-        core::getLogger().info("Registered {0} blocks on the server"_tr(bound));
+        ll::getLogger().info("Registered {0} blocks on the server"_tr(bound));
     }
 }
 

@@ -11,11 +11,11 @@
 #include "ll/api/i18n/I18n.h"
 #include "ll/api/input/KeyRegistry.h"
 
-#include "ll/content/core/ContentMod.h"
 #include "ll/content/core/registry/References.h"
 #include "ll/content/core/registry/RegistryFreeze.h"
 #include "ll/content/registry/DeferredRegister.h"
 #include "ll/content/registry/Registry.h"
+#include "ll/core/LeviLamina.h"
 
 #include "mc/client/input/vanilla/remapping/Action.h"
 #include "mc/client/input/vanilla/remapping/ActionEnum.h"

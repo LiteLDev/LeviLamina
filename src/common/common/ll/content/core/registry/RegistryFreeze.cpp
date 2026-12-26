@@ -12,11 +12,11 @@
 #include "ll/api/mod/Mod.h"
 #include "ll/api/mod/ModManagerRegistry.h"
 
-#include "ll/content/core/ContentMod.h"
 #include "ll/content/core/creative/CreativeCategories.h"
 #include "ll/content/core/registry/ContentRegistries.h"
 #include "ll/content/core/registry/RequiredMods.h"
 #include "ll/content/registry/Registry.h"
+#include "ll/core/LeviLamina.h"
 
 namespace ll::content::core {
 

@@ -14,10 +14,10 @@
 #include "ll/api/service/Bedrock.h"
 #include "ll/api/utils/StringUtils.h"
 
-#include "ll/content/core/ContentMod.h"
 #include "ll/content/core/registry/RegistryFreeze.h"
 #include "ll/content/core/registry/RequiredMods.h"
 #include "ll/content/registry/Registry.h"
+#include "ll/core/LeviLamina.h"
 
 #include "mc/deps/core/resource/PackType.h"
 #include "mc/deps/core/resource/ResourceLocation.h"
@@ -45,7 +45,7 @@ using ServerOnlyMods = SmallDenseMap<std::string, std::shared_ptr<mod::Mod>>;
 
 static ServerOnlyMods serverOnlyMods() {
     freezeRegistries();
-    auto const&    self = ContentMod::getInstance().getSelf();
+    auto const&    self = ll::getSelfModIns();
     ServerOnlyMods mods;
     for (auto* registry : Registries::getAll()) {
         if (registry->getSide() != RegistrySide::Server) {
@@ -53,7 +53,7 @@ static ServerOnlyMods serverOnlyMods() {
         }
         for (auto* entry : registry->getEntries()) {
             auto const owner = entry->getOwner();
-            if (owner && owner.get() != &self && !mods.contains(owner->getName())
+            if (owner && owner.get() != self.get() && !mods.contains(owner->getName())
                 && !requiredModToken(owner->getName())) {
                 mods.emplace(owner->getName(), owner);
             }

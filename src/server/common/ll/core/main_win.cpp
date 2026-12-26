@@ -33,6 +33,12 @@
 #include "ll/core/tweak/NetherNetPatch.h"
 #include "ll/core/tweak/VulnerabilityFixes.h"
 
+#include "ll/content/core/SideSubsystems.h"
+#include "ll/content/core/creative/CreativeCategories.h"
+#include "ll/content/core/data/DataCollections.h"
+#include "ll/content/core/entity/InternalComponents.h"
+#include "ll/content/core/registry/RegistryFreeze.h"
+
 #include "mc/deps/core/file/Path.h"
 #include "mc/deps/core/resource/PackOrigin.h"
 #include "mc/deps/core/resource/PackType.h"
@@ -241,6 +247,12 @@ void leviLaminaMain() {
 
     command::registerCommands();
 
+    content::core::installRegistries();
+    content::core::installCreativeCategories();
+    content::core::installDataCollections();
+    content::core::installInternalComponents();
+    content::core::installSideSubsystems();
+
     mod::ModRegistrar::getInstance().loadAllMods();
 
     if (config.targeted.vulnerabilityFixes.enable) {
@@ -304,6 +316,7 @@ LL_AUTO_TYPE_INSTANCE_HOOK(
     setGamingStatus(GamingStatus::Stopping);
 
     mod::ModRegistrar::getInstance().disableAllMods();
+    content::core::freezeRegistries();
 
     origin();
 }

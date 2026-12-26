@@ -14,10 +14,10 @@
 #include "ll/api/i18n/I18n.h"
 #include "ll/api/memory/Hook.h"
 
-#include "ll/content/core/ContentMod.h"
 #include "ll/content/core/input/InputIndex.h"
 #include "ll/content/core/input/InputLayouts.h"
 #include "ll/content/core/input/InputProfile.h"
+#include "ll/core/LeviLamina.h"
 
 #include "mc/client/game/IClientInstance.h"
 #include "mc/client/gui/TextToIconMapper.h"

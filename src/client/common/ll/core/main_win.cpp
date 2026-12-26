@@ -18,6 +18,12 @@
 #include "ll/core/tweak/ScreenCloseOnHurtFix.h"
 #include "ll/core/tweak/VulnerabilityFixes.h"
 
+#include "ll/content/core/SideSubsystems.h"
+#include "ll/content/core/creative/CreativeCategories.h"
+#include "ll/content/core/data/DataCollections.h"
+#include "ll/content/core/entity/InternalComponents.h"
+#include "ll/content/core/registry/RegistryFreeze.h"
+
 #include "mc/client/game/ClientInstance.h"
 #include "mc/client/game/MinecraftGame.h"
 #include "mc/client/gui/screens/ScreenController.h"
@@ -40,7 +46,6 @@
 #include "mc/scripting/ServerScriptManager.h"
 #include "mc/scripting/modules/PackManifest.h"
 #include "mc/server/module/VanillaGameModuleServer.h"
-
 
 #include "pl/Config.h"
 
@@ -93,6 +98,12 @@ void leviLaminaMain() {
     CrashLogger::init();
 
     command::registerCommands();
+
+    content::core::installRegistries();
+    content::core::installCreativeCategories();
+    content::core::installDataCollections();
+    content::core::installInternalComponents();
+    content::core::installSideSubsystems();
 
     mod::ModRegistrar::getInstance().loadAllMods();
 
@@ -258,6 +269,7 @@ LL_AUTO_TYPE_INSTANCE_HOOK(
 ) {
     setGamingStatus(GamingStatus::Stopping);
     mod::ModRegistrar::getInstance().disableAllMods();
+    content::core::freezeRegistries();
     setGamingStatus(GamingStatus::Default);
     return origin(params);
 }

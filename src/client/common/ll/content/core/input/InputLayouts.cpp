@@ -17,7 +17,7 @@
 #include "ll/api/i18n/I18n.h"
 #include "ll/api/memory/Hook.h"
 
-#include "ll/content/core/ContentMod.h"
+#include "ll/core/LeviLamina.h"
 
 #include "mc/client/input/DuplicateKey.h"
 #include "mc/client/input/GamePadRemappingLayout.h"

@@ -21,7 +21,6 @@
 #include "ll/api/memory/Hook.h"
 
 #include "ll/content/block/Block.h"
-#include "ll/content/core/ContentMod.h"
 #include "ll/content/core/creative/CatalogLayout.h"
 #include "ll/content/core/creative/CreativeCategories.h"
 #include "ll/content/core/registry/GameNames.h"
@@ -34,6 +33,7 @@
 #include "ll/content/registry/Registry.h"
 #include "ll/content/server/ServerBlock.h"
 #include "ll/content/server/ServerItem.h"
+#include "ll/core/LeviLamina.h"
 
 #include "mc/deps/core/string/HashedString.h"
 #include "mc/deps/nbt/CompoundTag.h"

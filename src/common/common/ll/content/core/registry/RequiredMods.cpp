@@ -15,8 +15,8 @@
 #include "ll/api/network/packet/Packet.h"
 #include "ll/api/network/packet/PacketRegistrar.h"
 
-#include "ll/content/core/ContentMod.h"
 #include "ll/content/registry/Registry.h"
+#include "ll/core/LeviLamina.h"
 
 #include "mc/platform/Result.h"
 

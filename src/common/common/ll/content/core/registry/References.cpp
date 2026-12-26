@@ -2,7 +2,7 @@
 
 #include "ll/api/i18n/I18n.h"
 
-#include "ll/content/core/ContentMod.h"
+#include "ll/core/LeviLamina.h"
 
 namespace ll::content::core {
 

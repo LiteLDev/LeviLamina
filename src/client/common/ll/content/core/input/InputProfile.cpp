@@ -16,13 +16,13 @@
 #include "ll/api/reflection/Serializer.h"
 #include "ll/api/utils/StringUtils.h"
 
-#include "ll/content/core/ContentMod.h"
+#include "ll/core/LeviLamina.h"
 
 namespace ll::content::core::input {
 
 using namespace i18n_literals;
 
-static std::filesystem::path profilePath() { return ContentMod::getInstance().getSelf().getConfigDir() / "input.json"; }
+static std::filesystem::path profilePath() { return ll::getSelfModIns()->getConfigDir() / "input.json"; }
 
 template <class Bindings>
 static auto layoutOf(Bindings& bindings, LayoutKind kind) noexcept -> decltype(&bindings.standard) {

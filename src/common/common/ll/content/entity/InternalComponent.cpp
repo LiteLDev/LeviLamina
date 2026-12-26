@@ -17,12 +17,12 @@
 #include "ll/api/memory/Hook.h"
 #include "ll/api/utils/StringUtils.h"
 
-#include "ll/content/core/ContentMod.h"
 #include "ll/content/core/entity/InternalComponents.h"
 #include "ll/content/core/registry/GameNames.h"
 #include "ll/content/core/registry/RegistryFreeze.h"
 #include "ll/content/registry/Registry.h"
 #include "ll/content/registry/RegistryEntry.h"
+#include "ll/core/LeviLamina.h"
 
 #include "mc/dataloadhelper/DataLoadHelperType.h"
 #include "mc/dataloadhelper/DefaultDataLoadHelper.h"
@@ -131,7 +131,7 @@ static void reportUnsaved(RegisteredComponent const& component, Error const& err
     if (reported.insert(&component).second) {
         makeI18nStringError<"{0} of an entity can't be saved: {1}">(component.name, error.message())
             .error()
-            .log(core::getLogger(*component.entry));
+            .log(ll::getLogger(*component.entry));
     }
 }
 
@@ -143,7 +143,7 @@ static void reportUnread(RegisteredComponent const& component, Error const& erro
             error.message()
         )
             .error()
-            .log(core::getLogger(*component.entry));
+            .log(ll::getLogger(*component.entry));
     }
 }
 
@@ -199,7 +199,7 @@ static void replaceKept(::EntityContext& entity, std::string_view name, std::vec
 
 static ::DataLoadHelper& loadHelperMissing(RegisteredComponent const& component) {
     [[maybe_unused]] static bool const reported = [&] {
-        core::getLogger().error(
+        ll::getLogger().error(
             "Internal components load without the game's load helper, starting with {0}: loads with a new id keep the "
             "ids and positions they saved and the components registered with Copies::Drop"_tr(component.name)
         );

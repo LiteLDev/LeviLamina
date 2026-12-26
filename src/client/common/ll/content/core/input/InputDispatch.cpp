@@ -15,8 +15,6 @@
 #include "ll/api/event/client/ClientUpdateEvent.h"
 #include "ll/api/memory/Hook.h"
 #include "ll/api/mod/ModManagerRegistry.h"
-
-#include "ll/content/core/ContentMod.h"
 #include "ll/content/core/input/InputIndex.h"
 #include "ll/content/core/input/InputLayouts.h"
 #include "ll/content/core/input/InputProfile.h"

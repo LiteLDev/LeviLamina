@@ -22,12 +22,12 @@
 
 #include "ll/content/Identifier.h"
 #include "ll/content/block/Block.h"
-#include "ll/content/core/ContentMod.h"
 #include "ll/content/core/creative/CategoryOrder.h"
 #include "ll/content/core/registry/References.h"
 #include "ll/content/item/Item.h"
 #include "ll/content/registry/Registry.h"
 #include "ll/content/server/ServerBlock.h"
+#include "ll/core/LeviLamina.h"
 
 #include "mc/common/SubClientId.h"
 #include "mc/deps/core/string/HashedString.h"

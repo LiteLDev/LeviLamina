@@ -4,7 +4,7 @@
 #include "ll/api/io/FileUtils.h"
 #include "ll/api/reflection/Deserialization.h"
 #include "ll/api/utils/StringUtils.h"
-#include "ll/core/Version.h"
+#include "ll/content/registry/RegistryEntry.h"
 
 #include "mc/platform/UUID.h"
 
@@ -28,6 +28,11 @@ std::shared_ptr<mod::NativeMod> const& getSelfModIns() {
     return llSelf;
 }
 io::Logger& getLogger() { return getSelfModIns()->getLogger(); }
+
+io::Logger& getLogger(content::RegistryEntry const& entry) {
+    auto const owner = entry.getOwner();
+    return owner ? owner->getLogger() : getLogger();
+}
 
 std::string_view getServiceUuid() {
     static std::string serverUuid = [] {

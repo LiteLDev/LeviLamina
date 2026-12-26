@@ -20,9 +20,9 @@
 #include "ll/api/io/Logger.h"
 #include "ll/api/mod/NativeMod.h"
 
-#include "ll/content/core/ContentMod.h"
 #include "ll/content/core/Immortal.h"
 #include "ll/content/registry/Ref.h"
+#include "ll/core/LeviLamina.h"
 
 namespace ll::content {
 
@@ -125,7 +125,7 @@ static std::string nameOf(std::shared_ptr<mod::Mod> const& mod, sys_utils::Handl
     return mod ? mod->getName() : sys_utils::getModuleFileName(module);
 }
 
-static io::Logger& loggerOf(std::shared_ptr<mod::Mod> const& mod) { return mod ? mod->getLogger() : core::getLogger(); }
+static io::Logger& loggerOf(std::shared_ptr<mod::Mod> const& mod) { return mod ? mod->getLogger() : ll::getLogger(); }
 
 Registry::Registry(std::string_view name, RegistrySide side) : mImpl(std::make_unique<Impl>(std::string{name}, side)) {}
 
@@ -168,7 +168,7 @@ Expected<> Registry::add(std::unique_ptr<RegistryEntry>& entry) {
         return makeI18nStringError<"no mod owns it">();
     }
     if (auto const nameSpace = id.getNamespace();
-        Identifier::isReservedNamespace(nameSpace) && owner.get() != &core::ContentMod::getInstance().getSelf()) {
+        Identifier::isReservedNamespace(nameSpace) && owner.get() != ll::getSelfModIns().get()) {
         return makeI18nStringError<"the {0} namespace belongs to the game and LeviLamina Content">(nameSpace);
     }
     if (!impl.gameRegistry.empty() && !detail::isGameNamePath(id.getPath())) {
@@ -331,7 +331,7 @@ void Registries::closeRegistration() {
         registries.closed = true;
     }
     for (auto const& [registry, id] : released) {
-        core::getLogger().warn(
+        ll::getLogger().warn(
             "{0} leaves the registry {1}, as the mod that owns it or whose code added it is gone"_tr(id, registry)
         );
     }
@@ -422,10 +422,10 @@ void Registries::removeEntriesOf(std::string_view mod) {
 }
 
 std::vector<std::shared_ptr<mod::Mod>> Registries::modsWithContent() {
-    auto const&                            self = core::ContentMod::getInstance().getSelf();
+    auto const&                            self = ll::getSelfModIns();
     std::vector<std::shared_ptr<mod::Mod>> mods;
     auto const                             keep = [&](std::shared_ptr<mod::Mod> mod) {
-        if (mod != nullptr && mod.get() != &self && std::ranges::find(mods, mod) == mods.end()) {
+        if (mod != nullptr && mod.get() != self.get() && std::ranges::find(mods, mod) == mods.end()) {
             mods.push_back(std::move(mod));
         }
     };
