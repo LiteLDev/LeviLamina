@@ -11,15 +11,15 @@ jobs:
     strategy:
       fail-fast: false
       matrix:
+        plat:
+          - windows
+          - android
         target_type:
           - server
           - client
         mode:
           - debug
           - release
-        plat:
-          - windows
-          - android
         exclude:
           - plat: android
             target_type: server
@@ -45,7 +45,7 @@ jobs:
           xmake repo -u
 
       - run: |
-          xmake f -a x64 -m ${{ matrix.mode }} -p ${{ matrix.plat }}${{ matrix.plat == 'android' && ' -a arm64-v8a' || '' }} -v -y --target_type=${{ matrix.target_type }}
+          xmake f -a ${{ matrix.plat == 'android' && 'arm64-v8a' || 'x64' }} -m ${{ matrix.mode }} -p ${{ matrix.plat }} -v -y --target_type=${{ matrix.target_type }}
 
       - run: |
           xmake -v -y
