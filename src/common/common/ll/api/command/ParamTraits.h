@@ -49,12 +49,10 @@ struct ParamTraitsBase {
     static constexpr std::string_view             subChain() { return {}; }
     static CommandRegistry::ParamParseRule const* parseRule() {
         if constexpr (requires { ParamTraits<T>::parseRuleValue(); }) {
-            static CommandRegistry::ParamParseRule rule = [] {
-                CommandRegistry::ParamParseRule result{};
-                result.parse.get()  = ParamTraits<T>::parseFn();
-                result.symbol.get() = CommandRegistry::Symbol{ParamTraits<T>::parseRuleValue()};
-                return result;
-            }();
+            static CommandRegistry::ParamParseRule const rule{
+                .parse  = ParamTraits<T>::parseFn(),
+                .symbol = CommandRegistry::Symbol{ParamTraits<T>::parseRuleValue()},
+            };
             return &rule;
         } else {
             return nullptr;

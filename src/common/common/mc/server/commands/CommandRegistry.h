@@ -187,22 +187,22 @@ public:
     public:
         // member variables
         // NOLINTBEGIN
-        ::ll::TypedStorage<4, 4, uint>                 signatureCount;
-        ::ll::TypedStorage<4, 4, uint>                 enumValueCount;
-        ::ll::TypedStorage<4, 4, uint>                 postfixCount;
-        ::ll::TypedStorage<4, 4, uint>                 enumCount;
-        ::ll::TypedStorage<4, 4, uint>                 enumLookupCount;
-        ::ll::TypedStorage<4, 4, uint>                 typeLookupCount;
-        ::ll::TypedStorage<4, 4, uint>                 factorizationCount;
-        ::ll::TypedStorage<4, 4, uint>                 optionalCount;
-        ::ll::TypedStorage<4, 4, uint>                 ruleCount;
-        ::ll::TypedStorage<4, 4, uint>                 softEnumCount;
-        ::ll::TypedStorage<4, 4, uint>                 constraintCount;
-        ::ll::TypedStorage<4, 4, uint>                 chainedSubcommandCount;
-        ::ll::TypedStorage<4, 4, uint>                 chainedSubcommandValueCount;
-        ::ll::TypedStorage<8, 24, ::std::vector<uint>> enumValuesCount;
-        ::ll::TypedStorage<8, 24, ::std::vector<uint>> constrainedValueCount;
-        ::ll::TypedStorage<8, 24, ::std::vector<uint>> softEnumValuesCount;
+        uint                signatureCount;
+        uint                enumValueCount;
+        uint                postfixCount;
+        uint                enumCount;
+        uint                enumLookupCount;
+        uint                typeLookupCount;
+        uint                factorizationCount;
+        uint                optionalCount;
+        uint                ruleCount;
+        uint                softEnumCount;
+        uint                constraintCount;
+        uint                chainedSubcommandCount;
+        uint                chainedSubcommandValueCount;
+        ::std::vector<uint> enumValuesCount;
+        ::std::vector<uint> constrainedValueCount;
+        ::std::vector<uint> softEnumValuesCount;
         // NOLINTEND
 
     public:
@@ -280,9 +280,9 @@ public:
     public:
         // member variables
         // NOLINTBEGIN
-        ::ll::TypedStorage<4, 4, ::CommandRegistry::Symbol> mValue;
-        ::ll::TypedStorage<4, 4, ::CommandRegistry::Symbol> mEnum;
-        ::ll::TypedStorage<8, 24, ::std::vector<uchar>>     mConstraints;
+        ::CommandRegistry::Symbol mValue;
+        ::CommandRegistry::Symbol mEnum;
+        ::std::vector<uchar>      mConstraints;
         // NOLINTEND
     };
 
@@ -290,7 +290,7 @@ public:
     public:
         // member variables
         // NOLINTBEGIN
-        ::ll::TypedStorage<4, 4, ::CommandRegistry::Symbol> commandSymbol;
+        ::CommandRegistry::Symbol commandSymbol;
         // NOLINTEND
     };
 
@@ -322,9 +322,9 @@ public:
     public:
         // member variables
         // NOLINTBEGIN
-        ::ll::TypedStorage<4, 4, int>                       parameterCount;
-        ::ll::TypedStorage<4, 4, int>                       followingRuleIndex;
-        ::ll::TypedStorage<4, 4, ::CommandRegistry::Symbol> paramSymbol;
+        int                       parameterCount;
+        int                       followingRuleIndex;
+        ::CommandRegistry::Symbol paramSymbol;
         // NOLINTEND
     };
 
@@ -349,31 +349,31 @@ public:
     public:
         // member variables
         // NOLINTBEGIN
-        ::ll::TypedStorage<4, 4, ::CommandRegistry::Symbol> x;
-        ::ll::TypedStorage<4, 4, ::CommandRegistry::Symbol> y;
-        ::ll::TypedStorage<4, 4, ::CommandRegistry::Symbol> z;
-        ::ll::TypedStorage<4, 4, ::CommandRegistry::Symbol> dx;
-        ::ll::TypedStorage<4, 4, ::CommandRegistry::Symbol> dy;
-        ::ll::TypedStorage<4, 4, ::CommandRegistry::Symbol> dz;
-        ::ll::TypedStorage<4, 4, ::CommandRegistry::Symbol> r;
-        ::ll::TypedStorage<4, 4, ::CommandRegistry::Symbol> rm;
-        ::ll::TypedStorage<4, 4, ::CommandRegistry::Symbol> rx;
-        ::ll::TypedStorage<4, 4, ::CommandRegistry::Symbol> rxm;
-        ::ll::TypedStorage<4, 4, ::CommandRegistry::Symbol> ry;
-        ::ll::TypedStorage<4, 4, ::CommandRegistry::Symbol> rym;
-        ::ll::TypedStorage<4, 4, ::CommandRegistry::Symbol> l;
-        ::ll::TypedStorage<4, 4, ::CommandRegistry::Symbol> lm;
-        ::ll::TypedStorage<4, 4, ::CommandRegistry::Symbol> c;
-        ::ll::TypedStorage<4, 4, ::CommandRegistry::Symbol> m;
-        ::ll::TypedStorage<4, 4, ::CommandRegistry::Symbol> name;
-        ::ll::TypedStorage<4, 4, ::CommandRegistry::Symbol> type;
-        ::ll::TypedStorage<4, 4, ::CommandRegistry::Symbol> family;
-        ::ll::TypedStorage<4, 4, ::CommandRegistry::Symbol> score;
-        ::ll::TypedStorage<4, 4, ::CommandRegistry::Symbol> tag;
-        ::ll::TypedStorage<4, 4, ::CommandRegistry::Symbol> hasitem;
-        ::ll::TypedStorage<4, 4, ::CommandRegistry::Symbol> haspermission;
-        ::ll::TypedStorage<4, 4, ::CommandRegistry::Symbol> hasproperty;
-        ::ll::TypedStorage<4, 4, ::CommandRegistry::Symbol> codebuilder;
+        ::CommandRegistry::Symbol x;
+        ::CommandRegistry::Symbol y;
+        ::CommandRegistry::Symbol z;
+        ::CommandRegistry::Symbol dx;
+        ::CommandRegistry::Symbol dy;
+        ::CommandRegistry::Symbol dz;
+        ::CommandRegistry::Symbol r;
+        ::CommandRegistry::Symbol rm;
+        ::CommandRegistry::Symbol rx;
+        ::CommandRegistry::Symbol rxm;
+        ::CommandRegistry::Symbol ry;
+        ::CommandRegistry::Symbol rym;
+        ::CommandRegistry::Symbol l;
+        ::CommandRegistry::Symbol lm;
+        ::CommandRegistry::Symbol c;
+        ::CommandRegistry::Symbol m;
+        ::CommandRegistry::Symbol name;
+        ::CommandRegistry::Symbol type;
+        ::CommandRegistry::Symbol family;
+        ::CommandRegistry::Symbol score;
+        ::CommandRegistry::Symbol tag;
+        ::CommandRegistry::Symbol hasitem;
+        ::CommandRegistry::Symbol haspermission;
+        ::CommandRegistry::Symbol hasproperty;
+        ::CommandRegistry::Symbol codebuilder;
         // NOLINTEND
     };
 
@@ -430,19 +430,8 @@ public:
     public:
         // member variables
         // NOLINTBEGIN
-        ::ll::TypedStorage<
-            8,
-            8,
-            bool (CommandRegistry::*)(
-                void*,
-                ::CommandRegistry::ParseToken const&,
-                ::CommandOrigin const&,
-                int,
-                ::std::string&,
-                ::std::vector<::std::string>&
-            ) const>
-                                                            parse;
-        ::ll::TypedStorage<4, 4, ::CommandRegistry::Symbol> symbol;
+        ParseFunction             parse;
+        ::CommandRegistry::Symbol symbol;
         // NOLINTEND
     };
 
@@ -450,14 +439,11 @@ public:
     public:
         // member variables
         // NOLINTBEGIN
-        ::ll::TypedStorage<4, 4, ::CommandRegistry::Symbol> nonTerminal;
-        ::ll::TypedStorage<
-            8,
-            64,
-            ::std::function<::CommandRegistry::ParseToken*(::CommandRegistry::ParseToken&, ::CommandRegistry::Symbol)>>
-                                                                            process;
-        ::ll::TypedStorage<8, 24, ::std::vector<::CommandRegistry::Symbol>> derivation;
-        ::ll::TypedStorage<4, 8, ::CommandVersion>                          versions;
+        ::CommandRegistry::Symbol nonTerminal;
+        ::std::function<::CommandRegistry::ParseToken*(::CommandRegistry::ParseToken&, ::CommandRegistry::Symbol)>
+                                                 process;
+        ::std::vector<::CommandRegistry::Symbol> derivation;
+        ::CommandVersion                         versions;
         // NOLINTEND
 
     public:
@@ -477,11 +463,11 @@ public:
     public:
         // member variables
         // NOLINTBEGIN
-        ::ll::TypedStorage<1, 1, bool>                                      mIsValid;
-        ::ll::TypedStorage<8, 24, ::std::vector<::CommandRegistry::Symbol>> mConstrainedParams;
-        ::ll::TypedStorage<8, 32, ::std::string>                            mSoftEnumText;
-        ::ll::TypedStorage<8, 32, ::std::string>                            mSoftEnumEscapeCharExceptions;
-        ::ll::TypedStorage<8, 16, ::std::set<::CommandRegistry::Symbol>>    mAlreadyCompletedSymbols;
+        bool                                     mIsValid;
+        ::std::vector<::CommandRegistry::Symbol> mConstrainedParams;
+        ::std::string                            mSoftEnumText;
+        ::std::string                            mSoftEnumEscapeCharExceptions;
+        ::std::set<::CommandRegistry::Symbol>    mAlreadyCompletedSymbols;
         // NOLINTEND
     };
 
@@ -550,18 +536,17 @@ public:
     public:
         // member variables
         // NOLINTBEGIN
-        ::ll::TypedStorage<8, 8, ::CommandRegistry const&>             mRegistry;
-        ::ll::TypedStorage<8, 8, ::CommandRegistry::ParseTable const*> mParseTable;
-        ::ll::TypedStorage<8, 40, ::std::deque<::std::pair<::CommandRegistry::Symbol, ::CommandRegistry::ParseToken*>>>
-                                                                                   mStack;
-        ::ll::TypedStorage<8, 32, ::CommandRegistry::LexicalToken>                 mNext;
-        ::ll::TypedStorage<8, 32, ::std::string>                                   mInput;
-        ::ll::TypedStorage<8, 8, ::std::unique_ptr<::CommandRegistry::ParseToken>> mRoot;
-        ::ll::TypedStorage<8, 32, ::std::string>                                   mError;
-        ::ll::TypedStorage<8, 24, ::std::vector<::std::string>>                    mErrorParams;
-        ::ll::TypedStorage<4, 4, int>                                              mVersion;
-        ::ll::TypedStorage<1, 1, bool>                                             mGenerateParams;
-        ::ll::TypedStorage<1, 1, bool>                                             mBreakAtEnd;
+        ::CommandRegistry const&                                                             mRegistry;
+        ::CommandRegistry::ParseTable const*                                                 mParseTable;
+        ::std::deque<::std::pair<::CommandRegistry::Symbol, ::CommandRegistry::ParseToken*>> mStack;
+        ::CommandRegistry::LexicalToken                                                      mNext;
+        ::std::string                                                                        mInput;
+        ::std::unique_ptr<::CommandRegistry::ParseToken>                                     mRoot;
+        ::std::string                                                                        mError;
+        ::std::vector<::std::string>                                                         mErrorParams;
+        int                                                                                  mVersion;
+        bool                                                                                 mGenerateParams;
+        bool                                                                                 mBreakAtEnd;
         // NOLINTEND
 
     public:
@@ -702,15 +687,11 @@ public:
     ::std::unordered_set<int>                                mAllowEmptySymbols;
     CommandOverrideFunctor                                   mCommandOverrideFunctor;
     ::std::unique_ptr<::CommandRunStats>                     mCommandRunStats;
-    ::ll::TypedStorage<
-        8,
-        8,
-        ::std::string (*)(
-            ::std::string const&,
-            ::std::unordered_map<::mce::UUID, ::PlayerListEntry> const&,
-            ::AutoCompleteInformation&
-        )>
-        mAutoCompletePlayerMention;
+    ::std::string (*mAutoCompletePlayerMention)(
+        ::std::string const&,
+        ::std::unordered_map<::mce::UUID, ::PlayerListEntry> const&,
+        ::AutoCompleteInformation&
+    );
     // NOLINTEND
 
     template <class T>
@@ -985,7 +966,7 @@ public:
 
     MCNAPI bool isValid(::CommandRegistry::Symbol symbol) const;
 
-#ifdef LL_PLAT_C
+#if !defined(LL_PLAT_S)
     MCAPI void loadRemoteCommands(::AvailableCommandsPacket const& packet);
 #endif
 
