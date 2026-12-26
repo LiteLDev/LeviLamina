@@ -2,6 +2,8 @@
 
 #include "mc/_HeaderOutputPredefine.h"
 #include "mc/scripting/modules/minecraft/Listener.h"
+#include "mc/scripting/modules/minecraft/events/ScriptActorContainerAccessAfterEventIntermediateData.h"
+#include "mc/scripting/modules/minecraft/events/ScriptBlockContainerAccessAfterEventIntermediateData.h"
 
 // auto generated inclusion list
 #if !defined(LL_PLAT_A)

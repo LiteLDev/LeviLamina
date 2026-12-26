@@ -1,6 +1,7 @@
 #pragma once
 
 #include "mc/_HeaderOutputPredefine.h"
+#include "mc/world/level/block/BlockType.h"
 
 // auto generated inclusion list
 #include "mc/world/level/block/ActorBlockBase.h"
