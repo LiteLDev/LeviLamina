@@ -5,9 +5,9 @@
 namespace Editor::CompassUI {
 
 enum class CompassVisualization : int {
-    XZ   = 0,
-    NSEW = 1,
-    _MAX = 2,
+    Xz   = 0,
+    Nsew = 1,
+    Max  = 2,
 };
 
 }

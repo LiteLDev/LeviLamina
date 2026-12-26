@@ -40,8 +40,8 @@ public:
 
     // RakNetServerLocator inner types define
     enum class protocolVersion : int {
-        ipv4 = 4,
-        ipv6 = 6,
+        Ipv4 = 4,
+        Ipv6 = 6,
     };
 
     using ScopeLock = ::Bedrock::Threading::LockGuard<::std::recursive_mutex>;

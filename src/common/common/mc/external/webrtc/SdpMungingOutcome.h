@@ -5,9 +5,9 @@
 namespace webrtc {
 
 enum class SdpMungingOutcome : int {
-    kAccepted = 0,
-    kRejected = 1,
-    kMaxValue = 1,
+    KAccepted = 0,
+    KRejected = 1,
+    KMaxValue = 1,
 };
 
 }

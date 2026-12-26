@@ -36,7 +36,7 @@ public:
         Torchflower      = 10,
         OpenEyeblossom   = 11,
         ClosedEyeblossom = 12,
-        COUNT            = 13,
+        Count            = 13,
     };
 
     using StewEffects = ::std::array<::MobEffectInstance, 13>;

@@ -28,10 +28,10 @@ public:
     // RealmsCreateScreenController inner types define
 #if defined(LL_PLAT_C)
     enum class State : int {
-        INITIAL    = 0,
-        PROCESSING = 1,
-        FAIL       = 2,
-        SUCCESS    = 3,
+        Initial    = 0,
+        Processing = 1,
+        Fail       = 2,
+        Success    = 3,
     };
 #endif
 

@@ -20,10 +20,10 @@ class DataChannelInterface : public ::webrtc::RefCountInterface {
 public:
     // DataChannelInterface inner types define
     enum class DataState : LL_PLATVAL_CA(int, uint){
-        kConnecting = 0,
-        kOpen       = 1,
-        kClosing    = 2,
-        kClosed     = 3,
+        KConnecting = 0,
+        KOpen       = 1,
+        KClosing    = 2,
+        KClosed     = 3,
     };
 
 public:

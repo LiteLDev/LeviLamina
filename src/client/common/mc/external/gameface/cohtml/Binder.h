@@ -8,11 +8,11 @@ class Binder {
 public:
     // Binder inner types define
     enum class BindingMode : LL_PLATVAL_SC(uint, int){
-        BM_Value              = 0,
-        BM_Scoped             = 1,
-        BM_ScopedSafe         = 2,
-        BM_ScopedSafeKeyValue = 3,
-        BM_GetTypeInfo        = 4,
+        Value              = 0,
+        Scoped             = 1,
+        ScopedSafe         = 2,
+        ScopedSafeKeyValue = 3,
+        GetTypeInfo        = 4,
     };
 };
 

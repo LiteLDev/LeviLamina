@@ -9,5 +9,5 @@ enum class WoodType : uchar {
     Jungle  = 3,
     Acacia  = 4,
     DarkOak = 5,
-    _count  = 6,
+    Count   = 6,
 };

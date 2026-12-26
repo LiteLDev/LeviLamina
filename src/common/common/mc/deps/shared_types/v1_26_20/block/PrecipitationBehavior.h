@@ -9,7 +9,7 @@ enum class PrecipitationBehavior : uchar {
     ObstructRain               = 1,
     ObstructRainAccumulateSnow = 2,
     Snowlogging                = 3,
-    _Size                      = 4,
+    Size                       = 4,
 };
 
 }

@@ -19,20 +19,20 @@ public:
 
     // Logger inner types define
     enum class UpgradeResultCode : uchar {
-        unsupported_version   = 1 << 0,
-        src_error             = 1 << 1,
-        dst_error             = 1 << 2,
-        internal_error        = 1 << 3,
-        copy_error            = 1 << 4,
-        all                   = 255,
-        _entt_enum_as_bitmask = 255,
+        UnsupportedVersion = 1 << 0,
+        SrcError           = 1 << 1,
+        DstError           = 1 << 2,
+        InternalError      = 1 << 3,
+        CopyError          = 1 << 4,
+        All                = 255,
+        EnttEnumAsBitmask  = 255,
     };
 
     enum class ValidationResultCode : uchar {
-        warning               = 1,
-        error                 = 2,
-        all                   = 255,
-        _entt_enum_as_bitmask = 255,
+        Warning           = 1,
+        Error             = 2,
+        All               = 255,
+        EnttEnumAsBitmask = 255,
     };
 
     using Context = ::std::pair<::cereal::BasicSerializerContext::ContextType, ::std::string>;

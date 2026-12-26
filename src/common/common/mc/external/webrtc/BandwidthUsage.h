@@ -5,10 +5,10 @@
 namespace webrtc {
 
 enum class BandwidthUsage : int {
-    kBwNormal     = 0,
-    kBwUnderusing = 1,
-    kBwOverusing  = 2,
-    kLast         = 3,
+    KBwNormal     = 0,
+    KBwUnderusing = 1,
+    KBwOverusing  = 2,
+    KLast         = 3,
 };
 
 }

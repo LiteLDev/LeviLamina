@@ -22,10 +22,10 @@ class IronGolem : public ::Mob {
 public:
     // IronGolem inner types define
     enum class CrackedAmount : uint {
-        HIGH = 0,
-        MED  = 1,
-        LOW  = 2,
-        NONE = 3,
+        High = 0,
+        Med  = 1,
+        Low  = 2,
+        None = 3,
     };
 
 public:

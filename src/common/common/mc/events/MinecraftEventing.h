@@ -388,12 +388,12 @@ public:
 #endif
 
     enum class TeleportationCause : int {
-        Unknown                  = 0,
-        Projectile               = 1,
-        ChorusFruit              = 2,
-        Command                  = 3,
-        Behavior                 = 4,
-        TeleportationCause_Count = 5,
+        Unknown                 = 0,
+        Projectile              = 1,
+        ChorusFruit             = 2,
+        Command                 = 3,
+        Behavior                = 4,
+        TeleportationCauseCount = 5,
     };
 
     struct RealmsTelemetryBox {

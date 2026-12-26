@@ -22,8 +22,8 @@ public:
 
     // DocumentUpgrader inner types define
     enum class UpgradeType : int {
-        resourceCopied   = 0,
-        resourceUpgraded = 1,
+        ResourceCopied   = 0,
+        ResourceUpgraded = 1,
     };
 
     struct Config {};

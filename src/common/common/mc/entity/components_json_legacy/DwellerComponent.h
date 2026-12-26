@@ -23,7 +23,7 @@ public:
     // DwellerComponent inner types define
     enum class DwellingType : int {
         VillageDwelling = 0,
-        COUNT           = 1,
+        Count           = 1,
     };
 
 public:

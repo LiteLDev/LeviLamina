@@ -17,8 +17,8 @@ public:
 
     // LightingGroup inner types define
     enum class ColorKeyFrameType : uchar {
-        RGBA = 0,
-        RGB  = 1,
+        Rgba = 0,
+        Rgb  = 1,
     };
 
     struct Emissive {};

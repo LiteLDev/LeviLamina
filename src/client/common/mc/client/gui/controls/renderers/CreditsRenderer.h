@@ -35,8 +35,8 @@ public:
     public:
         // CreditsContent inner types define
         enum class Type : LL_PLATVAL_SC(uint, int){
-            TEXT  = 0,
-            IMAGE = 1,
+            Text  = 0,
+            Image = 1,
         };
 
     public:

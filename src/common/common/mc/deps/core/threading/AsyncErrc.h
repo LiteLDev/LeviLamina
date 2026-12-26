@@ -5,12 +5,12 @@
 namespace Bedrock::Threading {
 
 enum class AsyncErrc : int {
-    operation_in_progress     = 1,
-    operation_canceled        = 2,
-    operation_threw_exception = 3,
-    unable_to_execute         = 4,
-    unexpected_error          = 5,
-    invalid_state             = 6,
+    OperationInProgress     = 1,
+    OperationCanceled       = 2,
+    OperationThrewException = 3,
+    UnableToExecute         = 4,
+    UnexpectedError         = 5,
+    InvalidState            = 6,
 };
 
 }

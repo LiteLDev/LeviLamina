@@ -14,7 +14,7 @@ enum class TintMethod : uchar {
     Water            = 6,
     Stem             = 7,
     RedStoneWire     = 8,
-    _Size            = 9,
+    Size             = 9,
 };
 
 }

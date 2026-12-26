@@ -22,12 +22,12 @@ class PersonaAppearance {
 public:
     // PersonaAppearance inner types define
     enum class EmoteWheelIndicie : int {
-        TOP     = 0,
-        LEFT    = 1,
-        BOTTOM  = 2,
-        RIGHT   = 3,
-        SIZE    = 4,
-        UNKNOWN = 4,
+        Top     = 0,
+        Left    = 1,
+        Bottom  = 2,
+        Right   = 3,
+        Size    = 4,
+        Unknown = 4,
     };
 
     using ArmSizeType = ::SharedTypes::persona::ArmSizeType;

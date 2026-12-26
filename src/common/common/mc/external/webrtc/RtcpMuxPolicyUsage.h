@@ -5,9 +5,9 @@
 namespace webrtc {
 
 enum class RtcpMuxPolicyUsage : LL_PLATVAL_CA(int, uint){
-    kRtcpMuxPolicyUsageRequire   = 0,
-    kRtcpMuxPolicyUsageNegotiate = 1,
-    kRtcpMuxPolicyUsageMax       = 2,
+    KRtcpMuxPolicyUsageRequire   = 0,
+    KRtcpMuxPolicyUsageNegotiate = 1,
+    KRtcpMuxPolicyUsageMax       = 2,
 };
 
 }

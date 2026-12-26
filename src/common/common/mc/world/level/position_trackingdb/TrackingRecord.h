@@ -26,7 +26,7 @@ class TrackingRecord {
 public:
     // TrackingRecord inner types define
     enum class RecordStatus : uchar {
-        OK            = 0,
+        Ok            = 0,
         PendingUpdate = 1,
         Deleted       = 2,
     };

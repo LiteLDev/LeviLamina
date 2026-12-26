@@ -3,6 +3,6 @@
 #include "mc/_HeaderOutputPredefine.h"
 
 enum class ScreenshotColorSpace : int {
-    SDR = 0,
-    HDR = 1,
+    Sdr = 0,
+    Hdr = 1,
 };

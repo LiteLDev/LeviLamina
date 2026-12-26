@@ -5,9 +5,9 @@
 namespace IntellisenseUtils {
 
 enum class MatcherOptions : uchar {
-    NONE           = 0,
-    HIGHLIGHT      = 1,
-    CASE_SENSITIVE = 2,
+    None          = 0,
+    Highlight     = 1,
+    CaseSensitive = 2,
 };
 
 }

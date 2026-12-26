@@ -3,9 +3,9 @@
 #include "mc/_HeaderOutputPredefine.h"
 
 enum class QuadUVRotation : uchar {
-    ZERO       = 0,
-    CW_90_DEG  = 1,
-    CW_180_DEG = 2,
-    CW_270_DEG = 3,
-    _COUNT     = 4,
+    Zero     = 0,
+    Cw90Deg  = 1,
+    Cw180Deg = 2,
+    Cw270Deg = 3,
+    Count    = 4,
 };

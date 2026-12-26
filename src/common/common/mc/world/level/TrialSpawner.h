@@ -43,7 +43,7 @@ public:
         WaitingForRewardEjection = 3,
         EjectingRewards          = 4,
         Cooldown                 = 5,
-        _Count                   = 6,
+        Count                    = 6,
     };
 
     struct PlayerScanResult {

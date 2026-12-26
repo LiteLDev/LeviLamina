@@ -5,10 +5,10 @@
 namespace webrtc {
 
 enum class QualityLimitationReason : int {
-    kNone      = 0,
-    kCpu       = 1,
-    kBandwidth = 2,
-    kOther     = 3,
+    KNone      = 0,
+    KCpu       = 1,
+    KBandwidth = 2,
+    KOther     = 3,
 };
 
 }

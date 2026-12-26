@@ -15,7 +15,7 @@ public:
         CornerAndCardinal  = 1,
         Facing             = 2,
         SixteenWayRotation = 3,
-        _Count             = 4,
+        Count              = 4,
     };
 
 public:

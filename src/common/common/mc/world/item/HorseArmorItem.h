@@ -22,14 +22,14 @@ class HorseArmorItem : public ::Item {
 public:
     // HorseArmorItem inner types define
     enum class Tier : int {
-        NONE      = 0,
-        LEATHER   = 1,
-        IRON      = 2,
-        GOLD      = 3,
-        DIAMOND   = 4,
-        COPPER    = 5,
-        NETHERITE = 6,
-        COUNT     = 7,
+        None      = 0,
+        Leather   = 1,
+        Iron      = 2,
+        Gold      = 3,
+        Diamond   = 4,
+        Copper    = 5,
+        Netherite = 6,
+        Count     = 7,
     };
 
 public:

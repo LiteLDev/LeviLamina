@@ -16,13 +16,13 @@ public:
     public:
         // Message inner types define
         enum class DataType : int {
-            kString = 0,
-            kBinary = 1,
+            KString = 0,
+            KBinary = 1,
         };
 
         enum class Direction : int {
-            kSend    = 0,
-            kReceive = 1,
+            KSend    = 0,
+            KReceive = 1,
         };
 
     public:

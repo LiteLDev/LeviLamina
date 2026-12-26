@@ -31,9 +31,9 @@ public:
 
     // RTPSenderVideo inner types define
     enum class SendVideoLayersAllocation : int {
-        kSendWithResolution    = 0,
-        kSendWithoutResolution = 1,
-        kDontSend              = 2,
+        KSendWithResolution    = 0,
+        KSendWithoutResolution = 1,
+        KDontSend              = 2,
     };
 
     struct Config {

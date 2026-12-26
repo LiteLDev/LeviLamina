@@ -5,8 +5,8 @@
 namespace webrtc {
 
 enum class ContentSource : LL_PLATVAL_CA(int, uint){
-    CS_LOCAL  = 0,
-    CS_REMOTE = 1,
+    Local  = 0,
+    Remote = 1,
 };
 
 }

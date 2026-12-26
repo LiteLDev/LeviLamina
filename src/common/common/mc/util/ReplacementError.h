@@ -10,7 +10,7 @@ enum class ReplacementError : int {
     CountExceeded          = 2,
     KeepFailed             = 3,
     Unknown                = 4,
-    NONE                   = 5,
+    None                   = 5,
 };
 
 }

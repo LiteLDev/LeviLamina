@@ -5,8 +5,8 @@
 namespace webrtc {
 
 enum class RidDirection : int {
-    kSend    = 0,
-    kReceive = 1,
+    KSend    = 0,
+    KReceive = 1,
 };
 
 }

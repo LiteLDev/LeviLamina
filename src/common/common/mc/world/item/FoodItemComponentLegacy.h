@@ -38,9 +38,9 @@ public:
 
     // FoodItemComponentLegacy inner types define
     enum class OnUseAction : int {
-        NONE                   = -1,
-        CHORUS_TELEPORT        = 0,
-        SUSPICIOUS_STEW_EFFECT = 1,
+        None                 = -1,
+        ChorusTeleport       = 0,
+        SuspiciousStewEffect = 1,
     };
 
     struct Effect {

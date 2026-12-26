@@ -9,8 +9,8 @@ struct EmotePacketPayload {
 public:
     // EmotePacketPayload inner types define
     enum class Flags : uchar {
-        SERVER_SIDE     = 1,
-        MUTE_EMOTE_CHAT = 2,
+        ServerSide    = 1,
+        MuteEmoteChat = 2,
     };
 
 public:

@@ -32,18 +32,18 @@ public:
 
     // WebRtcSessionDescriptionFactory inner types define
     enum class CertificateRequestState : LL_PLATVAL_CA(int, uint){
-        CERTIFICATE_NOT_NEEDED = 0,
-        CERTIFICATE_WAITING    = 1,
-        CERTIFICATE_SUCCEEDED  = 2,
-        CERTIFICATE_FAILED     = 3,
+        NotNeeded = 0,
+        Waiting   = 1,
+        Succeeded = 2,
+        Failed    = 3,
     };
 
     struct CreateSessionDescriptionRequest {
     public:
         // CreateSessionDescriptionRequest inner types define
         enum class Type : LL_PLATVAL_CA(int, uint){
-            kOffer  = 0,
-            kAnswer = 1,
+            KOffer  = 0,
+            KAnswer = 1,
         };
 
     public:

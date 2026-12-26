@@ -8,5 +8,5 @@ enum class CornerShape : uchar {
     InnerRight = 2,
     OuterLeft  = 3,
     OuterRight = 4,
-    _Count     = 5,
+    Count      = 5,
 };

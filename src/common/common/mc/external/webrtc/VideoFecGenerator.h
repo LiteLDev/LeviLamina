@@ -16,8 +16,8 @@ class VideoFecGenerator {
 public:
     // VideoFecGenerator inner types define
     enum class FecType : int {
-        kFlexFec = 0,
-        kUlpFec  = 1,
+        KFlexFec = 0,
+        KUlpFec  = 1,
     };
 
 public:

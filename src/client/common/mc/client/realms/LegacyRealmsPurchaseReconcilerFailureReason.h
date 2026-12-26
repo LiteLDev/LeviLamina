@@ -5,10 +5,10 @@
 namespace Realms {
 
 enum class LegacyRealmsPurchaseReconcilerFailureReason : int {
-    NOT_SPECIFIED       = 0,
-    APP_STORE_NOT_READY = 1,
-    PURCHASE_FAILED     = 2,
-    FULFILLMENT_FAILED  = 3,
+    NotSpecified      = 0,
+    AppStoreNotReady  = 1,
+    PurchaseFailed    = 2,
+    FulfillmentFailed = 3,
 };
 
 }

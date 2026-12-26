@@ -9,15 +9,15 @@ struct CameraAimAssistPacketPayload {
 public:
     // CameraAimAssistPacketPayload inner types define
     enum class Action : uchar {
-        Set    = 0,
-        Clear  = 1,
-        _count = 2,
+        Set   = 0,
+        Clear = 1,
+        Count = 2,
     };
 
     enum class TargetMode : uchar {
         Angle    = 0,
         Distance = 1,
-        _count   = 2,
+        Count    = 2,
     };
 
 public:

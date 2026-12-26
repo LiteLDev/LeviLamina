@@ -21,20 +21,20 @@ public:
 
     // Reader inner types define
     enum class TokenType : LL_PLATVAL_CA(int, uint){
-        tokenEndOfStream     = 0,
-        tokenObjectBegin     = 1,
-        tokenObjectEnd       = 2,
-        tokenArrayBegin      = 3,
-        tokenArrayEnd        = 4,
-        tokenString          = 5,
-        tokenNumber          = 6,
-        tokenTrue            = 7,
-        tokenFalse           = 8,
-        tokenNull            = 9,
-        tokenArraySeparator  = 10,
-        tokenMemberSeparator = 11,
-        tokenComment         = 12,
-        tokenError           = 13,
+        TokenEndOfStream     = 0,
+        TokenObjectBegin     = 1,
+        TokenObjectEnd       = 2,
+        TokenArrayBegin      = 3,
+        TokenArrayEnd        = 4,
+        TokenString          = 5,
+        TokenNumber          = 6,
+        TokenTrue            = 7,
+        TokenFalse           = 8,
+        TokenNull            = 9,
+        TokenArraySeparator  = 10,
+        TokenMemberSeparator = 11,
+        TokenComment         = 12,
+        TokenError           = 13,
     };
 
     using Char = char;

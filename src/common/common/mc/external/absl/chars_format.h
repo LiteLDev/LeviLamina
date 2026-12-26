@@ -5,10 +5,10 @@
 namespace absl {
 
 enum class chars_format : int {
-    scientific = 1,
-    fixed      = 2,
-    hex        = 4,
-    general    = 3,
+    Scientific = 1,
+    Fixed      = 2,
+    Hex        = 4,
+    General    = 3,
 };
 
 }

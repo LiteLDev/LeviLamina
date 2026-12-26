@@ -3,8 +3,8 @@
 #include "mc/_HeaderOutputPredefine.h"
 
 enum class NavButtonLinksTo : int {
-    NOT_SPECIFIED  = 0,
-    DURABLE        = 1,
-    QUERY_MANIFEST = 2,
-    SEARCH         = 3,
+    NotSpecified  = 0,
+    Durable       = 1,
+    QueryManifest = 2,
+    Search        = 3,
 };

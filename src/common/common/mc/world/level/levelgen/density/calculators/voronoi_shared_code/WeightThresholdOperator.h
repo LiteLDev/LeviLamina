@@ -5,9 +5,9 @@
 namespace VoronoiSharedCode {
 
 enum class WeightThresholdOperator : ushort {
-    GREATER_THAN = 0,
-    LESS_THAN    = 1,
-    _count       = 2,
+    GreaterThan = 0,
+    LessThan    = 1,
+    Count       = 2,
 };
 
 }

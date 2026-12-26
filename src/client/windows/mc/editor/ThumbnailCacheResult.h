@@ -9,7 +9,7 @@ enum class ThumbnailCacheResult : int {
     MissingOnClient     = 1,
     MissingOnServer     = 2,
     ThumbnailCacheError = 3,
-    _count              = 4,
+    Count               = 4,
 };
 
 }

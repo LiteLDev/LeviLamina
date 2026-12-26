@@ -24,7 +24,7 @@ public:
         FlipPage1  = 4,
         FlipPage2  = 5,
         Seam       = 6,
-        _NUM_PARTS = 7,
+        NumParts   = 7,
     };
 
 public:

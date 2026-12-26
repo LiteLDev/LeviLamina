@@ -5,5 +5,5 @@
 enum class Fulfillment : int {
     Unfulfilled = 0,
     Fulfilled   = 1,
-    _Unknown    = 2,
+    Unknown     = 2,
 };

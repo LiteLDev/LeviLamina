@@ -5,8 +5,8 @@
 namespace CodeBuilder {
 
 enum class EncryptionCipherMode : uchar {
-    CFB8   = 0,
-    CFB128 = 1,
+    Cfb8   = 0,
+    Cfb128 = 1,
 };
 
 }

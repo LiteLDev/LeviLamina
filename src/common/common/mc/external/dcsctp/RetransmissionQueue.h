@@ -33,8 +33,8 @@ class RetransmissionQueue {
 public:
     // RetransmissionQueue inner types define
     enum class CongestionAlgorithmPhase : int {
-        kSlowStart           = 0,
-        kCongestionAvoidance = 1,
+        KSlowStart           = 0,
+        KCongestionAvoidance = 1,
     };
 
 #if !defined(LL_PLAT_A)

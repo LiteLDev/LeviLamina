@@ -9,5 +9,5 @@ enum class BiomeSourceType : int {
     NodeGraphBiomeSource       = 3,
     ReplacememtBiomeSource     = 4,
     DensityFunctionBiomeSource = 5,
-    _count                     = 6,
+    Count                      = 6,
 };

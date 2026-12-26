@@ -11,13 +11,13 @@ class DynamicValue {
 public:
     // DynamicValue inner types define
     enum class Type : int {
-        null    = 0,
-        boolean = 1,
-        integer = 2,
-        number  = 3,
-        string  = 4,
-        array   = 5,
-        object  = 6,
+        Null    = 0,
+        Boolean = 1,
+        Integer = 2,
+        Number  = 3,
+        String  = 4,
+        Array   = 5,
+        Object  = 6,
     };
 
     using Array = ::std::vector<::cereal::DynamicValue>;

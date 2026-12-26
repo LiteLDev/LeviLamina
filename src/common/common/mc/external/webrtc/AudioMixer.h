@@ -29,9 +29,9 @@ public:
     public:
         // Source inner types define
         enum class AudioFrameInfo : int {
-            kNormal = 0,
-            kMuted  = 1,
-            kError  = 2,
+            KNormal = 0,
+            KMuted  = 1,
+            KError  = 2,
         };
 
     public:

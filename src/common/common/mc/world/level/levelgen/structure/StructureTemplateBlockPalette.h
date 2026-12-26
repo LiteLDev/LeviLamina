@@ -23,9 +23,9 @@ struct StructureTemplateBlockPalette {
 public:
     // StructureTemplateBlockPalette inner types define
     enum class Type : LL_PLATVAL_CA(int, uint){
-        UNSET        = 0,
-        MC_STRUCTURE = 1,
-        NBT          = 2,
+        Unset       = 0,
+        McStructure = 1,
+        Nbt         = 2,
     };
 
 public:

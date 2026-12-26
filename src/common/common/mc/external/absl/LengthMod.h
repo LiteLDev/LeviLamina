@@ -5,16 +5,16 @@
 namespace absl {
 
 enum class LengthMod : uchar {
-    h    = 0,
-    hh   = 1,
+    H    = 0,
+    Hh   = 1,
     l    = 2,
-    ll   = 3,
+    Ll   = 3,
     L    = 4,
-    j    = 5,
-    z    = 6,
-    t    = 7,
-    q    = 8,
-    none = 9,
+    J    = 5,
+    Z    = 6,
+    T    = 7,
+    Q    = 8,
+    None = 9,
 };
 
 }

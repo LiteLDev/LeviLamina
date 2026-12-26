@@ -46,6 +46,15 @@ struct ItemStackNetIdTag;
 
 class FurnaceBlockActor : public ::VanillaBlockActor, public ::Container {
 public:
+    // FurnaceBlockActor inner types define
+    enum : LL_PLATVAL_CA(int, uint){
+        SlotIngredient = 0,
+        SlotFuel       = 1,
+        SlotResult     = 2,
+        NumItems       = 3,
+    };
+
+public:
     // member variables
     // NOLINTBEGIN
     int                                    mLitTime;

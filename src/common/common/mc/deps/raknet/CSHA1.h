@@ -6,9 +6,9 @@ class CSHA1 {
 public:
     // CSHA1 inner types define
     enum class REPORT_TYPE : LL_PLATVAL_CA(int, uint){
-        REPORT_HEX       = 0,
-        REPORT_DIGIT     = 1,
-        REPORT_HEX_SHORT = 2,
+        Hex      = 0,
+        Digit    = 1,
+        HexShort = 2,
     };
 
 public:

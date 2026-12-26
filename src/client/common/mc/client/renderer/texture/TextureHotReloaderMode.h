@@ -3,6 +3,6 @@
 #include "mc/_HeaderOutputPredefine.h"
 
 enum class TextureHotReloaderMode : int {
-    RELOAD_NONE = 0,
-    RELOAD_ALL  = 1,
+    None = 0,
+    All  = 1,
 };

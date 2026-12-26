@@ -5,10 +5,10 @@
 namespace bgfx {
 
 enum class InitResult : int {
-    Successful           = 0,
-    Partial_SyncOptional = 1,
-    Partial_SyncRequired = 2,
-    Failed               = 3,
+    Successful          = 0,
+    PartialSyncOptional = 1,
+    PartialSyncRequired = 2,
+    Failed              = 3,
 };
 
 }

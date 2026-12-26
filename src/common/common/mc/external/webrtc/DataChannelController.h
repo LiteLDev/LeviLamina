@@ -46,9 +46,9 @@ class DataChannelController : public ::ll::UntypedStorage<8, 8>
 public:
     // DataChannelController inner types define
     enum class DataChannelUsage : uchar {
-        kNeverUsed    = 0,
-        kHaveBeenUsed = 1,
-        kInUse        = 2,
+        KNeverUsed    = 0,
+        KHaveBeenUsed = 1,
+        KInUse        = 2,
     };
 
 public:

@@ -88,9 +88,9 @@ public:
 
     // SdpOfferAnswerHandler inner types define
     enum class SessionError : int {
-        kNone      = 0,
-        kContent   = 1,
-        kTransport = 2,
+        KNone      = 0,
+        KContent   = 1,
+        KTransport = 2,
     };
 
     class ImplicitCreateSessionDescriptionObserver : public ::webrtc::CreateSessionDescriptionObserver {

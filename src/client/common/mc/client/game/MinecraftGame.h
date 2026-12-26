@@ -247,7 +247,7 @@ public:
         AppInitialize = 0,
         AppResume     = 1,
         AppDeviceLost = 2,
-        COUNT         = 3,
+        Count         = 3,
     };
 
     class ClientInterface {

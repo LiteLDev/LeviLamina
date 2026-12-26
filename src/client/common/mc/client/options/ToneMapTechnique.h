@@ -9,8 +9,8 @@ enum class ToneMapTechnique : int {
     DragoLogarithmic = 3,
     Reinhard         = 4,
     ReinhardModified = 5,
-    ACES             = 6,
+    Aces             = 6,
     HableFilmic      = 7,
     Hable            = 8,
-    NUM_TECHNIQUES   = 9,
+    NumTechniques    = 9,
 };

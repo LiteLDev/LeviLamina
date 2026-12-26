@@ -52,6 +52,12 @@ public:
     // clang-format on
 
     // RakPeer inner types define
+    enum : LL_PLATVAL_CA(int, uint){
+        RequestedConnectionListMutex = 0,
+        OfflinePingResponseMutex     = 1,
+        NumberOfRakpeerMutexes       = 2,
+    };
+
     struct BanStruct {
     public:
         // member variables
@@ -74,14 +80,14 @@ public:
     public:
         // RemoteSystemStruct inner types define
         enum class ConnectMode : LL_PLATVAL_CA(int, uint){
-            NO_ACTION                   = 0,
-            DISCONNECT_ASAP             = 1,
-            DISCONNECT_ASAP_SILENTLY    = 2,
-            DISCONNECT_ON_NO_ACK        = 3,
-            REQUESTED_CONNECTION        = 4,
-            HANDLING_CONNECTION_REQUEST = 5,
-            UNVERIFIED_SENDER           = 6,
-            CONNECTED                   = 7,
+            NoAction                  = 0,
+            DisconnectAsap            = 1,
+            DisconnectAsapSilently    = 2,
+            DisconnectOnNoAck         = 3,
+            RequestedConnection       = 4,
+            HandlingConnectionRequest = 5,
+            UnverifiedSender          = 6,
+            Connected                 = 7,
         };
 
     public:
@@ -131,11 +137,11 @@ public:
         ushort                                             port;
         uint                                               receipt;
         enum : LL_PLATVAL_CA(int, uint){
-            BCS_SEND                  = 0,
-            BCS_CLOSE_CONNECTION      = 1,
-            BCS_GET_SOCKET            = 2,
-            BCS_CHANGE_SYSTEM_ADDRESS = 3,
-            BCS_DO_NOTHING            = 4,
+            Send                = 0,
+            CloseConnection     = 1,
+            GetSocket           = 2,
+            ChangeSystemAddress = 3,
+            DoNothing           = 4,
         } command;
         // NOLINTEND
     };
@@ -159,7 +165,7 @@ public:
         ::RakNet::PublicKeyMode  publicKeyMode;
         ::RakNet::RakNetSocket2* socket;
         enum : LL_PLATVAL_CA(int, uint){
-            CONNECT = 1,
+            Connect = 1,
         } actionToTake;
         // NOLINTEND
     };

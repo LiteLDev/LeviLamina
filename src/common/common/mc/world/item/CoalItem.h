@@ -19,8 +19,8 @@ class CoalItem : public ::ComponentItem {
 public:
     // CoalItem inner types define
     enum class Type : int {
-        STONE_COAL = 0,
-        CHAR_COAL  = 1,
+        StoneCoal = 0,
+        CharCoal  = 1,
     };
 
 public:

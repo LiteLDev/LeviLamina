@@ -5,9 +5,9 @@
 namespace ranges::detail {
 
 enum class box_compress : int {
-    none     = 0,
-    ebo      = 1,
-    coalesce = 2,
+    None     = 0,
+    Ebo      = 1,
+    Coalesce = 2,
 };
 
 }

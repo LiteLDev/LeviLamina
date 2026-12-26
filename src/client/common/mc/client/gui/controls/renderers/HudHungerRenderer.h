@@ -20,13 +20,13 @@ class HudHungerRenderer : public ::MinecraftUICustomRenderer {
 public:
     // HudHungerRenderer inner types define
     enum class HungerType : int {
-        BACKGROUND        = 0,
-        BACKGROUND_EFFECT = 1,
-        FULL              = 2,
-        FULL_EFFECT       = 3,
-        HALF              = 4,
-        HALF_EFFECT       = 5,
-        COUNT             = 6,
+        Background       = 0,
+        BackgroundEffect = 1,
+        Full             = 2,
+        FullEffect       = 3,
+        Half             = 4,
+        HalfEffect       = 5,
+        Count            = 6,
     };
 
 public:

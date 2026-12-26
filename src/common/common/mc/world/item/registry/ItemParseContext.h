@@ -15,8 +15,8 @@ struct ItemParseContext {
 public:
     // ItemParseContext inner types define
     enum class LoadMode : int {
-        client = 0,
-        server = 1,
+        Client = 0,
+        Server = 1,
     };
 
 public:

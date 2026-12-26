@@ -5,8 +5,8 @@
 namespace Xal::Auth {
 
 enum class PointOfPresenceMode : int {
-    SPOP = 0,
-    MPOP = 1,
+    Spop = 0,
+    Mpop = 1,
 };
 
 }

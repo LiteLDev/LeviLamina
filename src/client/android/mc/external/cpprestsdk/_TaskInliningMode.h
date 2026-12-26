@@ -5,9 +5,9 @@
 namespace pplx::details {
 
 enum class _TaskInliningMode : int {
-    _NoInline          = 0,
-    _DefaultAutoInline = 16,
-    _ForceInline       = -1,
+    NoInline          = 0,
+    DefaultAutoInline = 16,
+    ForceInline       = -1,
 };
 
 }

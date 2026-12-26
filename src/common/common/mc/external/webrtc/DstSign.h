@@ -5,8 +5,8 @@
 namespace webrtc::internal {
 
 enum class DstSign : LL_PLATVAL_CA(int, uint){
-    DST_UNSIGNED = 0,
-    DST_SIGNED   = 1,
+    Unsigned = 0,
+    Signed   = 1,
 };
 
 }

@@ -8,9 +8,9 @@ struct TimeConversion {
 public:
     // TimeConversion inner types define
     enum class Kind : LL_PLATVAL_CA(int, uint){
-        UNIQUE   = 0,
-        SKIPPED  = 1,
-        REPEATED = 2,
+        Unique   = 0,
+        Skipped  = 1,
+        Repeated = 2,
     };
 
 public:

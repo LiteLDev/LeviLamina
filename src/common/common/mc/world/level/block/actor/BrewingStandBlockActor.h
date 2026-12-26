@@ -24,6 +24,16 @@ class SaveContext;
 
 class BrewingStandBlockActor : public ::VanillaBlockActor, public ::Container {
 public:
+    // BrewingStandBlockActor inner types define
+    enum : LL_PLATVAL_CA(int, uint){
+        Ingredient = 0,
+        Potion1    = 1,
+        Potion2    = 2,
+        Potion3    = 3,
+        Fuel       = 4,
+    };
+
+public:
     // member variables
     // NOLINTBEGIN
     int           mBrewTime;

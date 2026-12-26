@@ -490,6 +490,9 @@ namespace asio::ssl {
 class verify_context;
 }
 
+class Packet;
+enum class SerializationMode : int;
+
 namespace leveldb {
 class Compressor;
 class DecompressAllocator;
@@ -583,9 +586,35 @@ struct TypedStorageImpl<Align, Size, R (C::*)(Args...) const> {
 template <size_t Align, size_t Size, class T>
 using TypedStorage = typename TypedStorageImpl<Align, Size, T>::type;
 
-template <class T>
-class PayloadPacket {
+// As LeviLamina's Packet.h defines it. `Packet` is a dependent base, complete
+// only where a packet's header includes it.
+//
+// The binary holds the payload as a field; as a base it is laid out alike:
+// the mode is aligned as the payload, so that Itanium does not place it in
+// the payload's tail padding.
+template <class T, class Base = ::Packet>
+class PayloadPacket : public Base, public T {
 public:
+    using PayloadType = T;
+
+    alignas(T) alignas(::SerializationMode) ::SerializationMode mSerializationMode;
+
+    template <class... Args>
+    PayloadPacket(Args&&... args) : Base(), T(::std::forward<Args>(args)...) {}
+};
+
+// An empty payload takes a byte as a field, and none as a base.
+template <class T, class Base>
+    requires(::std::is_empty_v<T>)
+class PayloadPacket<T, Base> : public Base, public T {
+public:
+    using PayloadType = T;
+
+    ::std::byte         mEmptyPayload;
+    ::SerializationMode mSerializationMode;
+
+    template <class... Args>
+    PayloadPacket(Args&&... args) : Base(), T(::std::forward<Args>(args)...) {}
 };
 
 template <auto Fn>

@@ -11,22 +11,22 @@ public:
 
     // PlatformConfigurationLoader inner types define
     enum class PlatformConfigStringsEnum : int {
-        android         = 0,
-        nintendoSwitch  = 1,
-        nintendoSwitch2 = 2,
-        xboxOneS        = 3,
-        xboxOneX        = 4,
-        xboxOne         = 5,
-        ps4             = 6,
-        ps4Pro          = 7,
-        ps5emu          = 8,
-        ps5             = 9,
-        ps5Pro          = 10,
-        ios             = 11,
-        xboxSeriesS     = 12,
-        xboxSeriesX     = 13,
-        pc              = 14,
-        count           = 15,
+        Android         = 0,
+        NintendoSwitch  = 1,
+        NintendoSwitch2 = 2,
+        XboxOneS        = 3,
+        XboxOneX        = 4,
+        XboxOne         = 5,
+        Ps4             = 6,
+        Ps4Pro          = 7,
+        Ps5emu          = 8,
+        Ps5             = 9,
+        Ps5Pro          = 10,
+        Ios             = 11,
+        XboxSeriesS     = 12,
+        XboxSeriesX     = 13,
+        Pc              = 14,
+        Count           = 15,
     };
 
     struct PlatformConfigurationContainer {};

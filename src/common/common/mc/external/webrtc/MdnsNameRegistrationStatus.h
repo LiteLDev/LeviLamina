@@ -5,9 +5,9 @@
 namespace webrtc {
 
 enum class MdnsNameRegistrationStatus : int {
-    kNotStarted = 0,
-    kInProgress = 1,
-    kCompleted  = 2,
+    KNotStarted = 0,
+    KInProgress = 1,
+    KCompleted  = 2,
 };
 
 }

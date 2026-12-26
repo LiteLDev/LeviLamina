@@ -18,7 +18,7 @@ class DateManager : public ::Bedrock::EnableNonOwnerReferences {
 public:
     // DateManager inner types define
     enum class TimeZoneType : int {
-        UTC   = 0,
+        Utc   = 0,
         Local = 1,
     };
 

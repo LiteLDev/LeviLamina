@@ -22,7 +22,7 @@ public:
         Dye    = 1,
         Disc   = 2,
         Result = 3,
-        _count = 4,
+        Count  = 4,
     };
 
 public:

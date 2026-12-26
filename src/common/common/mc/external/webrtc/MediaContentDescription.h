@@ -21,9 +21,9 @@ class MediaContentDescription {
 public:
     // MediaContentDescription inner types define
     enum class ExtmapAllowMixed : LL_PLATVAL_CA(int, uint){
-        kNo      = 0,
-        kSession = 1,
-        kMedia   = 2,
+        KNo      = 0,
+        KSession = 1,
+        KMedia   = 2,
     };
 
 public:

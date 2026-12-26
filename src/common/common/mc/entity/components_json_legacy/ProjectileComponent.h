@@ -34,7 +34,7 @@ class ProjectileComponent {
 public:
     // ProjectileComponent inner types define
     enum class EAxis : int {
-        NONE = -1,
+        None = -1,
         X    = 0,
         Y    = 1,
         Z    = 2,

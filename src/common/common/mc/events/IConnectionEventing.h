@@ -29,11 +29,11 @@ public:
     };
 
     enum class ServerConnectionOutcome : int {
-        Success              = 0,
-        Failed               = 1,
-        Failed_UserOffline   = 2,
-        Failed_ServerFull    = 3,
-        Failed_ServerOffline = 4,
+        Success             = 0,
+        Failed              = 1,
+        FailedUserOffline   = 2,
+        FailedServerFull    = 3,
+        FailedServerOffline = 4,
     };
 
 public:

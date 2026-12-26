@@ -114,10 +114,10 @@ public:
 
         // OutgoingStream inner types define
         enum class PauseState : int {
-            kNotPaused = 0,
-            kPending   = 1,
-            kPaused    = 2,
-            kResetting = 3,
+            KNotPaused = 0,
+            KPending   = 1,
+            KPaused    = 2,
+            KResetting = 3,
         };
 
         struct Item {

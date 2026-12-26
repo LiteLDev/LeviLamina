@@ -18,7 +18,7 @@ public:
     // NOLINTBEGIN
     MCNAPI ServerBlockProperty(::ServerBlockProperty const& other);
 
-    MCNAPI ~ServerBlockProperty();
+    LL_PLATVAL_CA(MCAPI, MCNAPI) ~ServerBlockProperty();
 
 #if !defined(LL_PLAT_A)
     MCNAPI ::ServerBlockProperty& operator=(::ServerBlockProperty const& other);
@@ -50,6 +50,6 @@ public:
 public:
     // destructor thunk
     // NOLINTBEGIN
-    MCNAPI void $destructor();
+    LL_PLATVAL_CA(MCFOLD, MCNAPI) void $destructor();
     // NOLINTEND
 };

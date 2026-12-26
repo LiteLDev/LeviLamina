@@ -20,9 +20,9 @@ class FilterGroup {
 public:
     // FilterGroup inner types define
     enum class CollectionType : uchar {
-        AND = 0,
-        OR  = 1,
-        NOT = 2,
+        And = 0,
+        Or  = 1,
+        Not = 2,
     };
 
     using Ptr = ::std::shared_ptr<::FilterGroup>;

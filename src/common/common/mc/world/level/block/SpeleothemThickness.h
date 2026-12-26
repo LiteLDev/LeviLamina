@@ -8,5 +8,5 @@ enum class SpeleothemThickness : int {
     Middle  = 2,
     Base    = 3,
     Merge   = 4,
-    _count  = 5,
+    Count   = 5,
 };

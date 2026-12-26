@@ -6,7 +6,7 @@ namespace Xal::Auth {
 
 enum class UcsPlatform : int {
     Unknown = 0,
-    PC      = 1,
+    Pc      = 1,
     Mobile  = 2,
 };
 

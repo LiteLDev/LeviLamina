@@ -3,6 +3,6 @@
 #include "mc/_HeaderOutputPredefine.h"
 
 enum class CanClimbIntoNode : bool {
-    CLIMBABLE    = 1,
-    NONCLIMBABLE = 0,
+    Climbable    = 1,
+    Nonclimbable = 0,
 };

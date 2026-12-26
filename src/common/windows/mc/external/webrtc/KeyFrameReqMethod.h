@@ -5,9 +5,9 @@
 namespace webrtc {
 
 enum class KeyFrameReqMethod : uchar {
-    kNone    = 0,
-    kPliRtcp = 1,
-    kFirRtcp = 2,
+    KNone    = 0,
+    KPliRtcp = 1,
+    KFirRtcp = 2,
 };
 
 }

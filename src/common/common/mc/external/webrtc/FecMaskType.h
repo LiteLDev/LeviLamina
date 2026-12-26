@@ -5,8 +5,8 @@
 namespace webrtc {
 
 enum class FecMaskType : LL_PLATVAL_CA(int, uint){
-    kFecMaskRandom = 0,
-    kFecMaskBursty = 1,
+    KFecMaskRandom = 0,
+    KFecMaskBursty = 1,
 };
 
 }

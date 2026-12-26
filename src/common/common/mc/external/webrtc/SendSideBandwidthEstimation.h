@@ -23,9 +23,9 @@ class SendSideBandwidthEstimation {
 public:
     // SendSideBandwidthEstimation inner types define
     enum class UmaState : LL_PLATVAL_CA(int, uint){
-        kNoUpdate  = 0,
-        kFirstDone = 1,
-        kDone      = 2,
+        KNoUpdate  = 0,
+        KFirstDone = 1,
+        KDone      = 2,
     };
 
 public:

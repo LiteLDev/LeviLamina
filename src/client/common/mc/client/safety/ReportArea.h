@@ -5,13 +5,13 @@
 namespace Safety {
 
 enum class ReportArea : int {
-    CHAT               = 0,
-    SKIN               = 1,
-    GAMEPLAY           = 2,
-    IN_GAME_CREATIONS  = 3,
-    NAME_OR_GAMERTAG   = 4,
-    GALLERY_SCREENSHOT = 6,
-    COUNT              = 7,
+    Chat              = 0,
+    Skin              = 1,
+    Gameplay          = 2,
+    InGameCreations   = 3,
+    NameOrGamertag    = 4,
+    GalleryScreenshot = 6,
+    Count             = 7,
 };
 
 }

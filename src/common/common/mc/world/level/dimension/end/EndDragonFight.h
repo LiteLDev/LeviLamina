@@ -31,9 +31,9 @@ public:
 
     // EndDragonFight inner types define
     enum class GatewayTask : uchar {
-        GENERATE_PAIR = 0,
-        VERIFY_PAIR   = 1,
-        NO_TASK       = 2,
+        GeneratePair = 0,
+        VerifyPair   = 1,
+        NoTask       = 2,
     };
 
     struct GateWayGenerator {

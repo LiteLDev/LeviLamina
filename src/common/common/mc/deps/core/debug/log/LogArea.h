@@ -5,7 +5,7 @@
 enum class LogArea : uint {
     Actor               = 0,
     Addon               = 1,
-    AI                  = 2,
+    Ai                  = 2,
     Animation           = 3,
     AutomatedTests      = 4,
     BiomeRegistry       = 5,
@@ -36,12 +36,12 @@ enum class LogArea : uint {
     Store               = 30,
     Structure           = 31,
     Texture             = 32,
-    UI                  = 33,
+    Ui                  = 33,
     Volumes             = 34,
     LootTable           = 35,
     Packs               = 36,
     DisconnectionScreen = 37,
     VoxelShape          = 38,
     Dimensions          = 39,
-    COUNT               = 40,
+    Count               = 40,
 };

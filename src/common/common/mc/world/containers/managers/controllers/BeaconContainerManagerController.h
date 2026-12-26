@@ -38,29 +38,29 @@ class BeaconContainerManagerController : public ::ContainerManagerController {
 public:
     // BeaconContainerManagerController inner types define
     enum class ButtonId : int {
-        ID_INVALID    = -1,
-        ID_CONFIRM    = 0,
-        ID_CANCEL     = 1,
-        ID_SPEED      = 2,
-        ID_HASTE      = 3,
-        ID_RESIST     = 4,
-        ID_JUMP       = 5,
-        ID_STRENGTH   = 6,
-        ID_REGEN      = 7,
-        ID_EXTRA      = 8,
-        NUM_BUTTON_ID = 9,
+        IdInvalid   = -1,
+        IdConfirm   = 0,
+        IdCancel    = 1,
+        IdSpeed     = 2,
+        IdHaste     = 3,
+        IdResist    = 4,
+        IdJump      = 5,
+        IdStrength  = 6,
+        IdRegen     = 7,
+        IdExtra     = 8,
+        NumButtonId = 9,
     };
 
     enum class ButtonStatus : LL_PLATVAL_CA(int, uint){
-        STATUS_ACTIVE   = 0,
-        STATUS_INACTIVE = 1,
-        STATUS_HIDDEN   = 2,
-        STATUS_SELECTED = 3,
+        Active   = 0,
+        Inactive = 1,
+        Hidden   = 2,
+        Selected = 3,
     };
 
     enum class ClickStatus : LL_PLATVAL_CA(int, uint){
-        STATUS_OK   = 0,
-        STATUS_EXIT = 1,
+        Ok   = 0,
+        Exit = 1,
     };
 
 public:

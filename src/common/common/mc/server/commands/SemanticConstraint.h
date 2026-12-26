@@ -8,5 +8,5 @@ enum class SemanticConstraint : uchar {
     RequiresElevatedPermissions = 1 << 1,
     RequiresHostPermissions     = 1 << 2,
     RequiresAllowAliases        = 1 << 3,
-    VALUE_MASK = RequiresCheatsEnabled | RequiresElevatedPermissions | RequiresHostPermissions | RequiresAllowAliases,
+    ValueMask = RequiresCheatsEnabled | RequiresElevatedPermissions | RequiresHostPermissions | RequiresAllowAliases,
 };

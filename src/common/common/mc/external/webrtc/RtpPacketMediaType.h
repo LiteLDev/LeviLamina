@@ -5,11 +5,11 @@
 namespace webrtc {
 
 enum class RtpPacketMediaType : uint64 {
-    kAudio                  = 0,
-    kVideo                  = 1,
-    kRetransmission         = 2,
-    kForwardErrorCorrection = 3,
-    kPadding                = 4,
+    KAudio                  = 0,
+    KVideo                  = 1,
+    KRetransmission         = 2,
+    KForwardErrorCorrection = 3,
+    KPadding                = 4,
 };
 
 }

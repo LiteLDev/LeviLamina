@@ -5,10 +5,10 @@
 namespace webrtc {
 
 enum class DecodeTargetIndication : int {
-    kNotPresent  = 0,
-    kDiscardable = 1,
-    kSwitch      = 2,
-    kRequired    = 3,
+    KNotPresent  = 0,
+    KDiscardable = 1,
+    KSwitch      = 2,
+    KRequired    = 3,
 };
 
 }

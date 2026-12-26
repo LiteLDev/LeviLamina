@@ -13,10 +13,10 @@ public:
 
     // RealmsWorldPackContext inner types define
     enum class RealmsWorldPackContextState : int {
-        IDLE            = 0,
-        FETCHING_PACKS  = 1,
-        FAILED          = 2,
-        PACKS_AVAILABLE = 3,
+        Idle           = 0,
+        FetchingPacks  = 1,
+        Failed         = 2,
+        PacksAvailable = 3,
     };
 
     class RealmsWorldPackContextImpl

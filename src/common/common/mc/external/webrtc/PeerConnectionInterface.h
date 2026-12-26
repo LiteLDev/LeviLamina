@@ -66,86 +66,86 @@ public:
 
     // PeerConnectionInterface inner types define
     enum class BundlePolicy : LL_PLATVAL_CA(int, uint){
-        kBundlePolicyBalanced  = 0,
-        kBundlePolicyMaxBundle = 1,
-        kBundlePolicyMaxCompat = 2,
+        KBundlePolicyBalanced  = 0,
+        KBundlePolicyMaxBundle = 1,
+        KBundlePolicyMaxCompat = 2,
     };
 
     enum class CandidateNetworkPolicy : LL_PLATVAL_CA(int, uint){
-        kCandidateNetworkPolicyAll     = 0,
-        kCandidateNetworkPolicyLowCost = 1,
+        KCandidateNetworkPolicyAll     = 0,
+        KCandidateNetworkPolicyLowCost = 1,
     };
 
     enum class ContinualGatheringPolicy : LL_PLATVAL_CA(int, uint){
-        GATHER_ONCE        = 0,
-        GATHER_CONTINUALLY = 1,
+        Once        = 0,
+        Continually = 1,
     };
 
     enum class IceConnectionState : LL_PLATVAL_CA(int, uint){
-        kIceConnectionNew          = 0,
-        kIceConnectionChecking     = 1,
-        kIceConnectionConnected    = 2,
-        kIceConnectionCompleted    = 3,
-        kIceConnectionFailed       = 4,
-        kIceConnectionDisconnected = 5,
-        kIceConnectionClosed       = 6,
-        kIceConnectionMax          = 7,
+        KIceConnectionNew          = 0,
+        KIceConnectionChecking     = 1,
+        KIceConnectionConnected    = 2,
+        KIceConnectionCompleted    = 3,
+        KIceConnectionFailed       = 4,
+        KIceConnectionDisconnected = 5,
+        KIceConnectionClosed       = 6,
+        KIceConnectionMax          = 7,
     };
 
     enum class IceGatheringState : LL_PLATVAL_CA(int, uint){
-        kIceGatheringNew       = 0,
-        kIceGatheringGathering = 1,
-        kIceGatheringComplete  = 2,
+        KIceGatheringNew       = 0,
+        KIceGatheringGathering = 1,
+        KIceGatheringComplete  = 2,
     };
 
     enum class IceTransportsType : LL_PLATVAL_CA(int, uint){
-        kNone   = 0,
-        kRelay  = 1,
-        kNoHost = 2,
-        kAll    = 3,
+        KNone   = 0,
+        KRelay  = 1,
+        KNoHost = 2,
+        KAll    = 3,
     };
 
     enum class PeerConnectionState : int {
-        kNew          = 0,
-        kConnecting   = 1,
-        kConnected    = 2,
-        kDisconnected = 3,
-        kFailed       = 4,
-        kClosed       = 5,
+        KNew          = 0,
+        KConnecting   = 1,
+        KConnected    = 2,
+        KDisconnected = 3,
+        KFailed       = 4,
+        KClosed       = 5,
     };
 
     enum class RTCConfigurationType : int {
-        kSafe       = 0,
-        kAggressive = 1,
+        KSafe       = 0,
+        KAggressive = 1,
     };
 
     enum class RtcpMuxPolicy : LL_PLATVAL_CA(int, uint){
-        kRtcpMuxPolicyNegotiate = 0,
-        kRtcpMuxPolicyRequire   = 1,
+        KRtcpMuxPolicyNegotiate = 0,
+        KRtcpMuxPolicyRequire   = 1,
     };
 
     enum class SignalingState : LL_PLATVAL_CA(int, uint){
-        kStable             = 0,
-        kHaveLocalOffer     = 1,
-        kHaveLocalPrAnswer  = 2,
-        kHaveRemoteOffer    = 3,
-        kHaveRemotePrAnswer = 4,
-        kClosed             = 5,
+        KStable             = 0,
+        KHaveLocalOffer     = 1,
+        KHaveLocalPrAnswer  = 2,
+        KHaveRemoteOffer    = 3,
+        KHaveRemotePrAnswer = 4,
+        KClosed             = 5,
     };
 
     enum class StatsOutputLevel : LL_PLATVAL_CA(int, uint){
-        kStatsOutputLevelStandard = 0,
-        kStatsOutputLevelDebug    = 1,
+        KStatsOutputLevelStandard = 0,
+        KStatsOutputLevelDebug    = 1,
     };
 
     enum class TcpCandidatePolicy : LL_PLATVAL_CA(int, uint){
-        kTcpCandidatePolicyEnabled  = 0,
-        kTcpCandidatePolicyDisabled = 1,
+        KTcpCandidatePolicyEnabled  = 0,
+        KTcpCandidatePolicyDisabled = 1,
     };
 
     enum class TlsCertPolicy : LL_PLATVAL_CA(int, uint){
-        kTlsCertPolicySecure          = 0,
-        kTlsCertPolicyInsecureNoCheck = 1,
+        KTlsCertPolicySecure          = 0,
+        KTlsCertPolicyInsecureNoCheck = 1,
     };
 
     using IceServers = ::std::vector<::webrtc::PeerConnectionInterface::IceServer>;

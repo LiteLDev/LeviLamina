@@ -20,7 +20,7 @@ class VanillaXboxLiveAchievementsEventListener : public ::EventListenerDispatche
 public:
     // VanillaXboxLiveAchievementsEventListener inner types define
     enum class MovementAxis : int {
-        UNDEFINED = -1,
+        Undefined = -1,
         X         = 0,
         Y         = 1,
         Z         = 2,

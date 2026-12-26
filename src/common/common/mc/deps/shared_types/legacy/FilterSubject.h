@@ -15,7 +15,7 @@ enum class FilterSubject : short {
     Damager = 7,
     Holder  = 8,
     Item    = 9,
-    COUNT   = 10,
+    Count   = 10,
 };
 
 }

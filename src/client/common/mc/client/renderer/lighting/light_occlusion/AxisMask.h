@@ -5,9 +5,9 @@
 namespace LightOcclusion::Octant {
 
 enum class AxisMask : uint {
-    Z_AXIS_MASK = 1,
-    Y_AXIS_MASK = 2,
-    X_AXIS_MASK = 4,
+    ZAxisMask = 1,
+    YAxisMask = 2,
+    XAxisMask = 4,
 };
 
 }

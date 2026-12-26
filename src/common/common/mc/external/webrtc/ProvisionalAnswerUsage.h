@@ -5,10 +5,10 @@
 namespace webrtc {
 
 enum class ProvisionalAnswerUsage : LL_PLATVAL_CA(int, uint){
-    kProvisionalAnswerNotUsed = 0,
-    kProvisionalAnswerLocal   = 1,
-    kProvisionalAnswerRemote  = 2,
-    kProvisionalAnswerMax     = 3,
+    KProvisionalAnswerNotUsed = 0,
+    KProvisionalAnswerLocal   = 1,
+    KProvisionalAnswerRemote  = 2,
+    KProvisionalAnswerMax     = 3,
 };
 
 }

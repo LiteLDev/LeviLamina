@@ -5,8 +5,8 @@
 namespace webrtc {
 
 enum class RtpSourceType : int {
-    SSRC = 0,
-    CSRC = 1,
+    Ssrc = 0,
+    Csrc = 1,
 };
 
 }

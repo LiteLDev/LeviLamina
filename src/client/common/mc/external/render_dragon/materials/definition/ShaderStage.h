@@ -9,7 +9,7 @@ enum class ShaderStage : uchar {
     Fragment    = 1,
     Compute     = 2,
     Passthrough = 3,
-    COUNT       = 4,
+    Count       = 4,
 };
 
 }

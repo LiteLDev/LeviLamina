@@ -21,11 +21,11 @@ class AsyncPacketSocket : public ::sigslot::has_slots<::sigslot::single_threaded
 public:
     // AsyncPacketSocket inner types define
     enum class State : LL_PLATVAL_CA(int, uint){
-        STATE_CLOSED     = 0,
-        STATE_BINDING    = 1,
-        STATE_BOUND      = 2,
-        STATE_CONNECTING = 3,
-        STATE_CONNECTED  = 4,
+        Closed     = 0,
+        Binding    = 1,
+        Bound      = 2,
+        Connecting = 3,
+        Connected  = 4,
     };
 
 public:

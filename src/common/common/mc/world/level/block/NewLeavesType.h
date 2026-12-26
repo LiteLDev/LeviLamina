@@ -5,5 +5,5 @@
 enum class NewLeavesType : int {
     Acacia  = 0,
     DarkOak = 1,
-    _count  = 2,
+    Count   = 2,
 };

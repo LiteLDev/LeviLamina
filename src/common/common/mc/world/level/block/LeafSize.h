@@ -6,5 +6,5 @@ enum class LeafSize : int {
     NoLeaves    = 0,
     SmallLeaves = 1,
     LargeLeaves = 2,
-    _count      = 3,
+    Count       = 3,
 };

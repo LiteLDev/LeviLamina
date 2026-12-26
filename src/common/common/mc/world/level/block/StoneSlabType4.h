@@ -8,5 +8,5 @@ enum class StoneSlabType4 : int {
     Stone           = 2,
     CutSandstone    = 3,
     CutRedSandstone = 4,
-    _count          = 5,
+    Count           = 5,
 };

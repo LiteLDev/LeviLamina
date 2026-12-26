@@ -29,8 +29,8 @@ public:
 
     // VideoEncoderConfig inner types define
     enum class ContentType : int {
-        kRealtimeVideo = 0,
-        kScreen        = 1,
+        KRealtimeVideo = 0,
+        KScreen        = 1,
     };
 
     class EncoderSpecificSettings : public ::webrtc::RefCountInterface {

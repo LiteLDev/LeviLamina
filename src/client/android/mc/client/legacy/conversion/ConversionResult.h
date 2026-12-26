@@ -3,8 +3,8 @@
 #include "mc/_HeaderOutputPredefine.h"
 
 enum class ConversionResult : uint {
-    conversionOK    = 0,
-    sourceExhausted = 1,
-    targetExhausted = 2,
-    sourceIllegal   = 3,
+    ConversionOK    = 0,
+    SourceExhausted = 1,
+    TargetExhausted = 2,
+    SourceIllegal   = 3,
 };

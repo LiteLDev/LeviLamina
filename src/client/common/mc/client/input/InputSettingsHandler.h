@@ -27,7 +27,7 @@ public:
         // member functions
         // NOLINTBEGIN
 #if defined(LL_PLAT_C)
-        MCNAPI ~KeymappingInfo();
+        MCAPI ~KeymappingInfo();
 #endif
         // NOLINTEND
 
@@ -35,7 +35,7 @@ public:
         // destructor thunk
         // NOLINTBEGIN
 #if defined(LL_PLAT_C)
-        MCNAPI void $destructor();
+        MCFOLD void $destructor();
 #endif
         // NOLINTEND
     };

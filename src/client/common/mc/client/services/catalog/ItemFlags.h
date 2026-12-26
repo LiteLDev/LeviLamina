@@ -8,9 +8,9 @@ enum class ItemFlags : uint {
     InsufficientMemory = 1u << 1,
     New                = 1u << 2,
     Owned              = 1u << 3,
-    RTX                = 1u << 4,
+    Rtx                = 1u << 4,
     Sale               = 1u << 5,
     Trending           = 1u << 6,
     Editorial          = 1u << 7,
-    MAX                = 1u << 8,
+    Max                = 1u << 8,
 };

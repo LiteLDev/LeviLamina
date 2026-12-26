@@ -8,20 +8,20 @@ struct Member {
 public:
     // Member inner types define
     enum class Type : uchar {
-        boolean            = 0,
-        number             = 1,
-        string             = 2,
-        object             = 3,
-        array              = 4,
-        vec3               = 5,
-        expression_node    = 6,
-        int_range          = 7,
-        item_descriptor    = 8,
-        definition_trigger = 9,
-        identifier_string  = 10,
-        color255rgb        = 11,
-        crafting_tags      = 12,
-        brightness         = 13,
+        Boolean           = 0,
+        Number            = 1,
+        String            = 2,
+        Object            = 3,
+        Array             = 4,
+        Vec3              = 5,
+        ExpressionNode    = 6,
+        IntRange          = 7,
+        ItemDescriptor    = 8,
+        DefinitionTrigger = 9,
+        IdentifierString  = 10,
+        Color255rgb       = 11,
+        CraftingTags      = 12,
+        Brightness        = 13,
     };
 
 public:

@@ -5,11 +5,11 @@
 namespace ngx {
 
 enum class _NV_D3DDDI_QUERYREGISTRY_TYPE : int {
-    NV_D3DDDI_QUERYREGISTRY_SERVICEKEY      = 0,
-    NV_D3DDDI_QUERYREGISTRY_ADAPTERKEY      = 1,
-    NV_D3DDDI_QUERYREGISTRY_DRIVERSTOREPATH = 2,
-    NV_D3DDDI_QUERYREGISTRY_DRIVERIMAGEPATH = 3,
-    NV_D3DDDI_QUERYREGISTRY_MAX             = 4,
+    Servicekey      = 0,
+    Adapterkey      = 1,
+    Driverstorepath = 2,
+    Driverimagepath = 3,
+    Max             = 4,
 };
 
 }

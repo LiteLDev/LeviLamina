@@ -19,8 +19,8 @@ class ComparatorCapacitor : public ::SidePoweredComponent {
 public:
     // ComparatorCapacitor inner types define
     enum class Mode : int {
-        COMPARE_MODE  = 0,
-        SUBTRACT_MODE = 1,
+        CompareMode  = 0,
+        SubtractMode = 1,
     };
 
 public:

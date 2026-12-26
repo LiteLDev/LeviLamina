@@ -5,8 +5,8 @@
 namespace absl::internal_any_invocable {
 
 enum class StorageProperty : uint64 {
-    kAlignment   = 8,
-    kStorageSize = 16,
+    KAlignment   = 8,
+    KStorageSize = 16,
 };
 
 }

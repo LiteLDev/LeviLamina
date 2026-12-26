@@ -9,7 +9,7 @@ enum class MovementType : uchar {
     Push      = 1,
     Popped    = 2,
     Immovable = 3,
-    _Size     = 4,
+    Size      = 4,
 };
 
 }

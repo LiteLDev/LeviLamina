@@ -5,11 +5,11 @@
 namespace webrtc {
 
 enum class NetworkBindingResult : int {
-    SUCCESS           = 0,
-    FAILURE           = -1,
-    NOT_IMPLEMENTED   = -2,
-    ADDRESS_NOT_FOUND = -3,
-    NETWORK_CHANGED   = -4,
+    Success         = 0,
+    Failure         = -1,
+    NotImplemented  = -2,
+    AddressNotFound = -3,
+    NetworkChanged  = -4,
 };
 
 }

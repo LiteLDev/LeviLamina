@@ -7,8 +7,8 @@ namespace cg {
 enum class TextureSetLayerType : uchar {
     Color      = 0,
     ColorUnlit = 1,
-    MER        = 2,
-    MERS       = 3,
+    Mer        = 2,
+    Mers       = 3,
     Metalness  = 4,
     Emissive   = 5,
     Roughness  = 6,

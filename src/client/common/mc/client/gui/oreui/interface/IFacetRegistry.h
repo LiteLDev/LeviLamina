@@ -17,11 +17,11 @@ class IFacetRegistry : public ::OreUI::Debug::IFacetProvider {
 public:
     // IFacetRegistry inner types define
     enum class Error : int {
-        ALREADY_ACTIVE       = 0,
-        ALREADY_INACTIVE     = 1,
-        ACTIVATE_NOT_FOUND   = 2,
-        DEACTIVATE_NOT_FOUND = 3,
-        INIT_FAILED          = 4,
+        AlreadyActive      = 0,
+        AlreadyInactive    = 1,
+        ActivateNotFound   = 2,
+        DeactivateNotFound = 3,
+        InitFailed         = 4,
     };
 
     using Payload = ::std::unordered_map<::std::string, ::std::variant<double, bool, ::std::string>>;

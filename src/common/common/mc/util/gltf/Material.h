@@ -8,9 +8,9 @@ struct Material {
 public:
     // Material inner types define
     enum class AlphaMode : int {
-        OPAQUE_MODE = 0,
-        MASK        = 1,
-        BLEND       = 2,
+        OpaqueMode = 0,
+        Mask       = 1,
+        Blend      = 2,
     };
 
 public:

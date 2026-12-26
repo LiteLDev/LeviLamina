@@ -16,14 +16,7 @@ namespace Bedrock { template <typename T0, typename T1> class Result; }
 namespace cereal { struct ReflectionCtx; }
 // clang-format on
 
-class SetLocalPlayerAsInitializedPacket : public ::Packet {
-public:
-    // member variables
-    // NOLINTBEGIN
-    ::SetLocalPlayerAsInitializedPacketPayload mPayload;
-    ::SerializationMode                        mSerializationMode;
-    // NOLINTEND
-
+class SetLocalPlayerAsInitializedPacket : public ::ll::PayloadPacket<::SetLocalPlayerAsInitializedPacketPayload> {
 public:
     // virtual functions
     // NOLINTBEGIN

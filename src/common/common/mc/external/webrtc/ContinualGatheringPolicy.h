@@ -5,8 +5,8 @@
 namespace webrtc {
 
 enum class ContinualGatheringPolicy : LL_PLATVAL_CA(int, uint){
-    GATHER_ONCE        = 0,
-    GATHER_CONTINUALLY = 1,
+    Once        = 0,
+    Continually = 1,
 };
 
 }

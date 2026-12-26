@@ -7,9 +7,9 @@ namespace Social {
 enum class JoinGameStatus : int {
     MultiplayerNotEnabled           = 0,
     Succeeded                       = 1,
-    Succeeded_Realm                 = 2,
-    Succeeded_ThirdPartyServer      = 3,
-    Succeeded_Experience            = 4,
+    SucceededRealm                  = 2,
+    SucceededThirdPartyServer       = 3,
+    SucceededExperience             = 4,
     NotSignedIntoMultiplayerService = 5,
     BlockedByXBLPermissions         = 6,
     BlockedByPlatformPermissions    = 7,

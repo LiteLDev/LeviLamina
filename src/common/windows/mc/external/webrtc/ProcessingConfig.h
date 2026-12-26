@@ -8,11 +8,11 @@ class ProcessingConfig {
 public:
     // ProcessingConfig inner types define
     enum class StreamName : int {
-        kInputStream         = 0,
-        kOutputStream        = 1,
-        kReverseInputStream  = 2,
-        kReverseOutputStream = 3,
-        kNumStreamNames      = 4,
+        KInputStream         = 0,
+        KOutputStream        = 1,
+        KReverseInputStream  = 2,
+        KReverseOutputStream = 3,
+        KNumStreamNames      = 4,
     };
 
 public:

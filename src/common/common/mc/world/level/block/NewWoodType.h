@@ -8,5 +8,5 @@ enum class NewWoodType : uchar {
     Cherry   = 8,
     PaleOak  = 9,
     Poplar   = 10,
-    _count   = 11,
+    Count    = 11,
 };

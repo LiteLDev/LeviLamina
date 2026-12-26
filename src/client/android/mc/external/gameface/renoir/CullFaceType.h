@@ -5,9 +5,9 @@
 namespace renoir {
 
 enum class CullFaceType : uint {
-    CF_Back         = 0,
-    CF_Front        = 1,
-    CF_FrontAndBack = 2,
+    Back         = 0,
+    Front        = 1,
+    FrontAndBack = 2,
 };
 
 }

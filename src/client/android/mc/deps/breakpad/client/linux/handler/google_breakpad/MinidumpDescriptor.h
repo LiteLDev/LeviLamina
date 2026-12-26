@@ -13,10 +13,10 @@ public:
 
     // MinidumpDescriptor inner types define
     enum class DumpMode : uint {
-        kUninitialized           = 0,
-        kWriteMinidumpToFile     = 1,
-        kWriteMinidumpToFd       = 2,
-        kWriteMicrodumpToConsole = 3,
+        KUninitialized           = 0,
+        KWriteMinidumpToFile     = 1,
+        KWriteMinidumpToFd       = 2,
+        KWriteMicrodumpToConsole = 3,
     };
 
     struct MicrodumpOnConsole {};

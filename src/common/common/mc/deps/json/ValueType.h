@@ -5,14 +5,14 @@
 namespace Json {
 
 enum class ValueType : char {
-    nullValue    = 0,
-    intValue     = 1,
-    uintValue    = 2,
-    realValue    = 3,
-    stringValue  = 4,
-    booleanValue = 5,
-    arrayValue   = 6,
-    objectValue  = 7,
+    NullValue    = 0,
+    IntValue     = 1,
+    UintValue    = 2,
+    RealValue    = 3,
+    StringValue  = 4,
+    BooleanValue = 5,
+    ArrayValue   = 6,
+    ObjectValue  = 7,
 };
 
 }

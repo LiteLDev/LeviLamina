@@ -5,11 +5,11 @@
 namespace cereal::internal {
 
 enum class VariantPriorityLevel : uchar {
-    UNKNOWN = 0,
-    OTHER   = 1,
-    INTEGER = 2,
-    FLOAT   = 3,
-    DOUBLE  = 4,
+    Unknown = 0,
+    Other   = 1,
+    Integer = 2,
+    Float   = 3,
+    Double  = 4,
 };
 
 }

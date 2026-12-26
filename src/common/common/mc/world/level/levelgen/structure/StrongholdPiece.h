@@ -17,10 +17,10 @@ class StrongholdPiece : public ::StructurePiece {
 public:
     // StrongholdPiece inner types define
     enum class SmallDoorType : LL_PLATVAL_CA(int, uint){
-        OPENING   = 0,
-        WOOD_DOOR = 1,
-        GRATES    = 2,
-        IRON_DOOR = 3,
+        Opening  = 0,
+        WoodDoor = 1,
+        Grates   = 2,
+        IronDoor = 3,
     };
 
 public:

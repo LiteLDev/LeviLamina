@@ -53,7 +53,7 @@ enum class RTGlobalDescriptorTable : uint {
     OutputPreviousMedium                   = 47,
     FirstOutputTexture                     = 2,
     FinalOutputTexture                     = 47,
-    TLAS                                   = 48,
+    Tlas                                   = 48,
     ObjectInstances                        = 49,
     VertexIrradianceCacheUpdateChunks      = 50,
     FaceIrradianceCacheUpdateChunks        = 51,

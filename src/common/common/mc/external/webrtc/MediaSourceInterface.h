@@ -12,10 +12,10 @@ class MediaSourceInterface : public ::webrtc::RefCountInterface, public ::webrtc
 public:
     // MediaSourceInterface inner types define
     enum class SourceState : LL_PLATVAL_CA(int, uint){
-        kInitializing = 0,
-        kLive         = 1,
-        kEnded        = 2,
-        kMuted        = 3,
+        KInitializing = 0,
+        KLive         = 1,
+        KEnded        = 2,
+        KMuted        = 3,
     };
 
 public:

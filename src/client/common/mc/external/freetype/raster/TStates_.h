@@ -3,8 +3,8 @@
 #include "mc/_HeaderOutputPredefine.h"
 
 enum class TStates_ : LL_PLATVAL_SC(uint, int){
-    Unknown_State    = 0,
-    Ascending_State  = 1,
-    Descending_State = 2,
-    Flat_State       = 3,
+    UnknownState    = 0,
+    AscendingState  = 1,
+    DescendingState = 2,
+    FlatState       = 3,
 };

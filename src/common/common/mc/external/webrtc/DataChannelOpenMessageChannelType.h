@@ -5,12 +5,12 @@
 namespace webrtc {
 
 enum class DataChannelOpenMessageChannelType : LL_PLATVAL_CA(int, uint){
-    DCOMCT_ORDERED_RELIABLE       = 0,
-    DCOMCT_ORDERED_PARTIAL_RTXS   = 1,
-    DCOMCT_ORDERED_PARTIAL_TIME   = 2,
-    DCOMCT_UNORDERED_RELIABLE     = 128,
-    DCOMCT_UNORDERED_PARTIAL_RTXS = 129,
-    DCOMCT_UNORDERED_PARTIAL_TIME = 130,
+    OrderedReliable      = 0,
+    OrderedPartialRtxs   = 1,
+    OrderedPartialTime   = 2,
+    UnorderedReliable    = 128,
+    UnorderedPartialRtxs = 129,
+    UnorderedPartialTime = 130,
 };
 
 }

@@ -10,6 +10,6 @@ enum class OfferCategory : int {
     CoinBundle       = 4,
     PlaystationToken = 5,
     MarketplacePass  = 6,
-    _Count           = 7,
-    _Unknown         = 8,
+    Count            = 7,
+    Unknown          = 8,
 };

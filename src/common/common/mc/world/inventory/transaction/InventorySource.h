@@ -10,8 +10,8 @@ class InventorySource {
 public:
     // InventorySource inner types define
     enum class InventorySourceFlags : uint {
-        NoFlag                  = 0,
-        WorldInteraction_Random = 1,
+        NoFlag                 = 0,
+        WorldInteractionRandom = 1,
     };
 
 public:

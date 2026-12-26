@@ -5,7 +5,7 @@
 namespace absl {
 
 enum class ConstInitType : LL_PLATVAL_CA(int, uint){
-    kConstInit = 0,
+    KConstInit = 0,
 };
 
 }

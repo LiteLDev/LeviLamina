@@ -25,7 +25,7 @@ public:
     enum class LeftTabIndex : int {
         Inventory = 0,
         Patterns  = 1,
-        _count    = 2,
+        Count     = 2,
     };
 
 public:

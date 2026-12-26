@@ -20,9 +20,9 @@ public:
 
     // TransformableFrameInterface inner types define
     enum class Direction : int {
-        kUnknown  = 0,
-        kReceiver = 1,
-        kSender   = 2,
+        KUnknown  = 0,
+        KReceiver = 1,
+        KSender   = 2,
     };
 
     class Passkey {

@@ -11,13 +11,13 @@ class GameVersion {
 public:
     // GameVersion inner types define
     enum class Octet : uint {
-        MAJOR      = 0,
-        MINOR      = 1,
-        PATCH      = 2,
-        REVISION   = 3,
-        BETA       = 4,
-        NUM_OCTETS = 5,
-        INVALID    = 5,
+        Major     = 0,
+        Minor     = 1,
+        Patch     = 2,
+        Revision  = 3,
+        Beta      = 4,
+        NumOctets = 5,
+        Invalid   = 5,
     };
 
 public:

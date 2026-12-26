@@ -9,7 +9,7 @@ enum class ConnectionID : uchar {
     NetherBrickFence = 1,
     Wall             = 2,
     ThinFence        = 3,
-    _count           = 4,
+    Count            = 4,
 };
 
 }

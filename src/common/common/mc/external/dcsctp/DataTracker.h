@@ -27,10 +27,10 @@ public:
 
     // DataTracker inner types define
     enum class AckState : int {
-        kIdle            = 0,
-        kBecomingDelayed = 1,
-        kDelayed         = 2,
-        kImmediate       = 3,
+        KIdle            = 0,
+        KBecomingDelayed = 1,
+        KDelayed         = 2,
+        KImmediate       = 3,
     };
 
     class AdditionalTsnBlocks {

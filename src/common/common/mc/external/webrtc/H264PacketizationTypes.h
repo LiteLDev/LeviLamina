@@ -5,9 +5,9 @@
 namespace webrtc {
 
 enum class H264PacketizationTypes : LL_PLATVAL_CA(int, uint){
-    kH264SingleNalu = 0,
-    kH264StapA      = 1,
-    kH264FuA        = 2,
+    KH264SingleNalu = 0,
+    KH264StapA      = 1,
+    KH264FuA        = 2,
 };
 
 }

@@ -5,18 +5,18 @@
 namespace Realms {
 
 enum class LegacyRealmsPurchaseReconcilerState : int {
-    IDLE                                    = 0,
-    PREPARING_APP_STORE                     = 1,
-    APP_STORE_READY                         = 2,
-    BLOCKED_BY_PRIOR_PURCHASE_RENEW         = 3,
-    BLOCKED_BY_PRIOR_PURCHASE_CREATE        = 4,
-    BLOCKED_BY_PRIOR_PURCHASE_MISMATCH_ID   = 5,
-    BLOCKED_BY_PRIOR_PURCHASE_MISMATCH_XUID = 6,
-    BLOCKED_BY_PRIOR_PURCHASE_INFORMATIVE   = 7,
-    BLOCKED_BY_PRIOR_PURCHASE_NO_PAYLOAD    = 8,
-    RECONCILIATION_STARTED                  = 9,
-    COMPLETED                               = 10,
-    FAILED                                  = 11,
+    Idle                               = 0,
+    PreparingAppStore                  = 1,
+    AppStoreReady                      = 2,
+    BlockedByPriorPurchaseRenew        = 3,
+    BlockedByPriorPurchaseCreate       = 4,
+    BlockedByPriorPurchaseMismatchId   = 5,
+    BlockedByPriorPurchaseMismatchXuid = 6,
+    BlockedByPriorPurchaseInformative  = 7,
+    BlockedByPriorPurchaseNoPayload    = 8,
+    ReconciliationStarted              = 9,
+    Completed                          = 10,
+    Failed                             = 11,
 };
 
 }

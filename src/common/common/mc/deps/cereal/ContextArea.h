@@ -5,11 +5,11 @@
 namespace cereal {
 
 enum class ContextArea : uchar {
-    PUBLIC                = 1,
-    VANILLA               = 2,
-    INTERNAL              = 4,
-    ALL                   = 255,
-    _entt_enum_as_bitmask = 255,
+    Public            = 1,
+    Vanilla           = 2,
+    Internal          = 4,
+    All               = 255,
+    EnttEnumAsBitmask = 255,
 };
 
 }

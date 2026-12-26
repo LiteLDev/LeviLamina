@@ -5,12 +5,12 @@
 namespace absl {
 
 enum class FormatConversionChar : uchar {
-    c = 0,
-    s = 1,
-    d = 2,
-    i = 3,
-    o = 4,
-    u = 5,
+    C = 0,
+    S = 1,
+    D = 2,
+    I = 3,
+    O = 4,
+    U = 5,
     x = 6,
     X = 7,
     f = 8,
@@ -21,9 +21,9 @@ enum class FormatConversionChar : uchar {
     G = 13,
     a = 14,
     A = 15,
-    n = 16,
-    p = 17,
-    v = 18,
+    N = 16,
+    P = 17,
+    V = 18,
 };
 
 }

@@ -23,8 +23,8 @@ class OpenSSLInterface : public ::Crypto::Asymmetric::ISystemInterface {
 public:
     // OpenSSLInterface inner types define
     enum class SystemType : int {
-        RSA  = 0,
-        ECC  = 1,
+        Rsa  = 0,
+        Ecc  = 1,
         None = 2,
     };
 

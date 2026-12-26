@@ -9,5 +9,5 @@ enum class StructureBlockType : int {
     Corner  = 3,
     Invalid = 4,
     Export  = 5,
-    _count  = 6,
+    Count   = 6,
 };

@@ -189,13 +189,13 @@ public:
     public:
         // member functions
         // NOLINTBEGIN
-        MCNAPI ~ParsedName();
+        LL_PLATVAL_CA(MCAPI, MCNAPI) ~ParsedName();
         // NOLINTEND
 
     public:
         // destructor thunk
         // NOLINTBEGIN
-        MCNAPI void $destructor();
+        LL_PLATVAL_CA(MCFOLD, MCNAPI) void $destructor();
         // NOLINTEND
     };
 

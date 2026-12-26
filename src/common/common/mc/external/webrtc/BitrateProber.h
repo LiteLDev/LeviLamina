@@ -22,9 +22,9 @@ public:
 
     // BitrateProber inner types define
     enum class ProbingState : int {
-        kDisabled = 0,
-        kInactive = 1,
-        kActive   = 2,
+        KDisabled = 0,
+        KInactive = 1,
+        KActive   = 2,
     };
 
     struct ProbeCluster {

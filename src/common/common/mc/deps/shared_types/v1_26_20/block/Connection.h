@@ -10,7 +10,7 @@ public:
     enum class EnabledState : uchar {
         CardinalConnections = 0,
         VerticalConnections = 1,
-        _Count              = 2,
+        Count               = 2,
     };
 
 public:

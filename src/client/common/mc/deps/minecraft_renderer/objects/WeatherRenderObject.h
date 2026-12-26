@@ -23,15 +23,19 @@ public:
     // clang-format on
 
     // WeatherRenderObject inner types define
+    enum : LL_PLATVAL_SC(uint, int){
+        Count = 10,
+    };
+
     enum class PrecipitationType : LL_PLATVAL_SC(uint, int){
-        PRECIPITATION_RAIN        = 0,
-        PRECIPITATION_SNOW        = 1,
-        PRECIPITATION_PLANKTON    = 2,
-        PRECIPITATION_RED_SPORES  = 3,
-        PRECIPITATION_BLUE_SPORES = 4,
-        PRECIPITATION_ASH         = 5,
-        PRECIPITATION_WHITE_ASH   = 6,
-        PRECIPITATION_COUNT       = 7,
+        Rain       = 0,
+        Snow       = 1,
+        Plankton   = 2,
+        RedSpores  = 3,
+        BlueSpores = 4,
+        Ash        = 5,
+        WhiteAsh   = 6,
+        Count      = 7,
     };
 
     struct PreviousPosition {

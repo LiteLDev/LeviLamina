@@ -20,7 +20,7 @@ public:
         Items           = 4,
         ItemCommandOnly = 5,
         Undefined       = 6,
-        _Count          = 7,
+        Count           = 7,
     };
 
     enum class CreativeItemCategoryStringError : uchar {

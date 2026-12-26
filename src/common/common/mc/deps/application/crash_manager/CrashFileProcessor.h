@@ -22,8 +22,8 @@ public:
 
     // CrashFileProcessor inner types define
     enum class ProcessMode : int {
-        SYNCHRONOUS  = 0,
-        ASYNCHRONOUS = 1,
+        Synchronous  = 0,
+        Asynchronous = 1,
     };
 
     using NotNullCrashHandlerPtr = ::gsl::not_null<::std::shared_ptr<::Bedrock::CrashFileProcessor::CrashHandler>>;

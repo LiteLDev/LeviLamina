@@ -14,5 +14,5 @@ enum class FlowerType : int {
     Oxeye           = 8,
     Cornflower      = 9,
     LilyOfTheValley = 10,
-    _count          = 11,
+    Count           = 11,
 };

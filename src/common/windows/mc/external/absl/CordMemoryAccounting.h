@@ -5,9 +5,9 @@
 namespace absl {
 
 enum class CordMemoryAccounting : int {
-    kTotal            = 0,
-    kTotalMorePrecise = 1,
-    kFairShare        = 2,
+    KTotal            = 0,
+    KTotalMorePrecise = 1,
+    KFairShare        = 2,
 };
 
 }

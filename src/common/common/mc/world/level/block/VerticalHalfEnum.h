@@ -3,7 +3,7 @@
 #include "mc/_HeaderOutputPredefine.h"
 
 enum class VerticalHalfEnum : uchar {
-    BOTTOM = 0,
-    TOP    = 1,
-    _count = 2,
+    Bottom = 0,
+    Top    = 1,
+    Count  = 2,
 };

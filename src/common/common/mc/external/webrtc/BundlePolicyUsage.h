@@ -5,10 +5,10 @@
 namespace webrtc {
 
 enum class BundlePolicyUsage : LL_PLATVAL_CA(int, uint){
-    kBundlePolicyUsageBalanced  = 0,
-    kBundlePolicyUsageMaxBundle = 1,
-    kBundlePolicyUsageMaxCompat = 2,
-    kBundlePolicyUsageMax       = 3,
+    KBundlePolicyUsageBalanced  = 0,
+    KBundlePolicyUsageMaxBundle = 1,
+    KBundlePolicyUsageMaxCompat = 2,
+    KBundlePolicyUsageMax       = 3,
 };
 
 }

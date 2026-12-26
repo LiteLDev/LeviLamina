@@ -194,9 +194,9 @@ public:
     public:
         // AttackParameters inner types define
         enum class Sound : int {
-            NONE           = 0,
-            PREDICTIVE     = 1,
-            NON_PREDICTIVE = 2,
+            None          = 0,
+            Predictive    = 1,
+            NonPredictive = 2,
         };
 
     public:

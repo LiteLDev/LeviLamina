@@ -7,5 +7,5 @@ enum class AnvilDamage : int {
     SlightlyDamaged = 1,
     VeryDamaged     = 2,
     Broken          = 3,
-    _count          = 4,
+    Count           = 4,
 };

@@ -5,13 +5,13 @@
 namespace VanillaWaypointManagerConstants {
 
 enum class ImageType : uint {
-    ARROWUP      = 0,
-    ARROWDOWN    = 1,
-    PLAYER_DOT_0 = 2,
-    PLAYER_DOT_1 = 3,
-    PLAYER_DOT_2 = 4,
-    PLAYER_DOT_3 = 5,
-    COUNT        = 6,
+    Arrowup    = 0,
+    Arrowdown  = 1,
+    PlayerDot0 = 2,
+    PlayerDot1 = 3,
+    PlayerDot2 = 4,
+    PlayerDot3 = 5,
+    Count      = 6,
 };
 
 }

@@ -31,11 +31,11 @@ public:
 
     // OpenSSLAdapter inner types define
     enum class SSLState : LL_PLATVAL_CA(int, uint){
-        SSL_NONE       = 0,
-        SSL_WAIT       = 1,
-        SSL_CONNECTING = 2,
-        SSL_CONNECTED  = 3,
-        SSL_ERROR      = 4,
+        None       = 0,
+        Wait       = 1,
+        Connecting = 2,
+        Connected  = 3,
+        Error      = 4,
     };
 
     class EarlyExitCatcher {

@@ -16,8 +16,8 @@ class UsedRtpHeaderExtensionIds : public ::webrtc::UsedIds<::webrtc::RtpExtensio
 public:
     // UsedRtpHeaderExtensionIds inner types define
     enum class IdDomain : int {
-        kOneByteOnly    = 0,
-        kTwoByteAllowed = 1,
+        KOneByteOnly    = 0,
+        KTwoByteAllowed = 1,
     };
 
 public:

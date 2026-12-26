@@ -33,7 +33,7 @@ public:
     LL_PLATVAL_CA(MCAPI, MCNAPI) explicit SemVersion(::SemVersionConstant const& other);
 
 #if !defined(LL_PLAT_S)
-    MCNAPI ::SemVersion& operator=(::SemVersion const&);
+    LL_PLATVAL_CA(MCAPI, MCNAPI)::SemVersion& operator=(::SemVersion const&);
 #endif
 
 #if defined(LL_PLAT_A)

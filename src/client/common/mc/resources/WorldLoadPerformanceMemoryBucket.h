@@ -10,7 +10,7 @@ enum class WorldLoadPerformanceMemoryBucket : uchar {
     Audio    = 2,
     Json     = 3,
     Resource = 4,
-    _Count   = 5,
+    Count    = 5,
 };
 
 }

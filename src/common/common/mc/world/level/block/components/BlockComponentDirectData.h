@@ -27,9 +27,9 @@ struct BlockComponentDirectData {
 public:
     // BlockComponentDirectData inner types define
     enum class LayerBitMask : LL_PLATVAL_CA(int, uint){
-        NONE      = 0,
-        INIT      = 1,
-        RENDERING = 2,
+        None      = 0,
+        Init      = 1,
+        Rendering = 2,
     };
 
     using FaceShapeHandles =

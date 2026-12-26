@@ -9,8 +9,8 @@ enum class DeletionStatus : int {
     DeleteComment = 1,
     DeletePost    = 2,
     Dismiss       = 3,
-    isDeleting    = 4,
-    isDismissing  = 5,
+    IsDeleting    = 4,
+    IsDismissing  = 5,
 };
 
 }

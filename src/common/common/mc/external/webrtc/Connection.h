@@ -47,10 +47,10 @@ public:
 
     // Connection inner types define
     enum class WriteState : LL_PLATVAL_CA(int, uint){
-        STATE_WRITABLE         = 0,
-        STATE_WRITE_UNRELIABLE = 1,
-        STATE_WRITE_INIT       = 2,
-        STATE_WRITE_TIMEOUT    = 3,
+        Writable        = 0,
+        WriteUnreliable = 1,
+        WriteInit       = 2,
+        WriteTimeout    = 3,
     };
 
     class ConnectionRequest : public ::webrtc::StunRequest {

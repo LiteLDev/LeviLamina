@@ -7,5 +7,5 @@ enum class OldLeavesType : int {
     Spruce = 1,
     Birch  = 2,
     Jungle = 3,
-    _count = 4,
+    Count  = 4,
 };

@@ -18,7 +18,7 @@ public:
     enum class StartUsing : uchar {
         IfFirst = 0,
         Always  = 1,
-        _SIZE   = 2,
+        Size    = 2,
     };
 
 public:

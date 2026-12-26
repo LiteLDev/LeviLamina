@@ -10,7 +10,7 @@ enum class TextureFiltering : uchar {
     TrilinearFiltering      = 2,
     MipMapBilinearFiltering = 3,
     TexelAA                 = 4,
-    PCF                     = 5,
+    Pcf                     = 5,
 };
 
 }

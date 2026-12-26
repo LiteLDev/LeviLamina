@@ -26,8 +26,8 @@ class StructureEditorScreenController : public ::BlockScreenController {
 public:
     // StructureEditorScreenController inner types define
     enum class FilePickerType : uchar {
-        EXPORT = 0,
-        IMPORT = 1,
+        Export = 0,
+        Import = 1,
     };
 
 public:

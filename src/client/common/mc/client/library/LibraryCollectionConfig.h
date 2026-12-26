@@ -14,8 +14,8 @@ public:
     };
 
     enum class ExcludedDisplayCategory : uint {
-        None                     = 1,
-        ImportedTemplates        = 2,
-        TutorialItems_Deprecated = 4,
+        None                    = 1,
+        ImportedTemplates       = 2,
+        TutorialItemsDeprecated = 4,
     };
 };

@@ -5,9 +5,9 @@
 namespace ranges {
 
 enum class cardinality : int64 {
-    infinite = -3,
-    unknown  = -2,
-    finite   = -1,
+    Infinite = -3,
+    Unknown  = -2,
+    Finite   = -1,
 };
 
 }

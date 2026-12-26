@@ -33,27 +33,27 @@ public:
     // AudioProcessing inner types define
 #if !defined(LL_PLAT_A)
     enum class Error : int {
-        kNoError                    = 0,
-        kUnspecifiedError           = -1,
-        kCreationFailedError        = -2,
-        kUnsupportedComponentError  = -3,
-        kUnsupportedFunctionError   = -4,
-        kNullPointerError           = -5,
-        kBadParameterError          = -6,
-        kBadSampleRateError         = -7,
-        kBadDataLengthError         = -8,
-        kBadNumberChannelsError     = -9,
-        kFileError                  = -10,
-        kStreamParameterNotSetError = -11,
-        kNotEnabledError            = -12,
-        kBadStreamParameterWarning  = -13,
+        KNoError                    = 0,
+        KUnspecifiedError           = -1,
+        KCreationFailedError        = -2,
+        KUnsupportedComponentError  = -3,
+        KUnsupportedFunctionError   = -4,
+        KNullPointerError           = -5,
+        KBadParameterError          = -6,
+        KBadSampleRateError         = -7,
+        KBadDataLengthError         = -8,
+        KBadNumberChannelsError     = -9,
+        KFileError                  = -10,
+        KStreamParameterNotSetError = -11,
+        KNotEnabledError            = -12,
+        KBadStreamParameterWarning  = -13,
     };
 
     enum class NativeRate : int {
-        kSampleRate8kHz  = 8000,
-        kSampleRate16kHz = 16000,
-        kSampleRate32kHz = 32000,
-        kSampleRate48kHz = 48000,
+        KSampleRate8kHz  = 8000,
+        KSampleRate16kHz = 16000,
+        KSampleRate32kHz = 32000,
+        KSampleRate48kHz = 48000,
     };
 
     struct Config {
@@ -126,9 +126,9 @@ public:
 
             // GainController1 inner types define
             enum class Mode : int {
-                kAdaptiveAnalog  = 0,
-                kAdaptiveDigital = 1,
-                kFixedDigital    = 2,
+                KAdaptiveAnalog  = 0,
+                KAdaptiveDigital = 1,
+                KFixedDigital    = 2,
             };
 
             struct AnalogGainController {
@@ -143,9 +143,9 @@ public:
                 public:
                     // ClippingPredictor inner types define
                     enum class Mode : int {
-                        kClippingEventPrediction            = 0,
-                        kAdaptiveStepClippingPeakPrediction = 1,
-                        kFixedStepClippingPeakPrediction    = 2,
+                        KClippingEventPrediction            = 0,
+                        KAdaptiveStepClippingPeakPrediction = 1,
+                        KFixedStepClippingPeakPrediction    = 2,
                     };
 
                 public:
@@ -285,10 +285,10 @@ public:
         public:
             // NoiseSuppression inner types define
             enum class Level : int {
-                kLow      = 0,
-                kModerate = 1,
-                kHigh     = 2,
-                kVeryHigh = 3,
+                KLow      = 0,
+                KModerate = 1,
+                KHigh     = 2,
+                KVeryHigh = 3,
             };
 
         public:
@@ -311,8 +311,8 @@ public:
         public:
             // Pipeline inner types define
             enum class DownmixMethod : int {
-                kAverageChannels = 0,
-                kUseFirstChannel = 1,
+                KAverageChannels = 0,
+                KUseFirstChannel = 1,
             };
 
         public:
@@ -381,15 +381,15 @@ public:
 
         // RuntimeSetting inner types define
         enum class Type : int {
-            kNotSpecified                         = 0,
-            kCapturePreGain                       = 1,
-            kCaptureCompressionGain               = 2,
-            kCaptureFixedPostGain                 = 3,
-            kPlayoutVolumeChange                  = 4,
-            kCustomRenderProcessingRuntimeSetting = 5,
-            kPlayoutAudioDeviceChange             = 6,
-            kCapturePostGain                      = 7,
-            kCaptureOutputUsed                    = 8,
+            KNotSpecified                         = 0,
+            KCapturePreGain                       = 1,
+            KCaptureCompressionGain               = 2,
+            KCaptureFixedPostGain                 = 3,
+            KPlayoutVolumeChange                  = 4,
+            KCustomRenderProcessingRuntimeSetting = 5,
+            KPlayoutAudioDeviceChange             = 6,
+            KCapturePostGain                      = 7,
+            KCaptureOutputUsed                    = 8,
         };
 
         struct PlayoutAudioDeviceInfo {

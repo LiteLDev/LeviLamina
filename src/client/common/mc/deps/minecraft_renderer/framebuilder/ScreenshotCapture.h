@@ -8,8 +8,8 @@ struct ScreenshotCapture {
 public:
     // ScreenshotCapture inner types define
     enum class ScreenshotColorSpace : int {
-        SDR = 0,
-        HDR = 1,
+        Sdr = 0,
+        Hdr = 1,
     };
 };
 

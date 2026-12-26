@@ -46,9 +46,9 @@ public:
 
     // Port inner types define
     enum class State : int {
-        INIT                    = 0,
-        KEEP_ALIVE_UNTIL_PRUNED = 1,
-        PRUNED                  = 2,
+        Init                 = 0,
+        KeepAliveUntilPruned = 1,
+        Pruned               = 2,
     };
 
     using AddressMap = ::std::map<::webrtc::SocketAddress, ::webrtc::Connection*>;

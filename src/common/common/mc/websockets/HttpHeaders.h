@@ -11,15 +11,15 @@ class HttpHeaders {
 public:
     // HttpHeaders inner types define
     enum class ParseState : int {
-        PS_PROCESS_STATUS_LINE = 0,
-        PS_STATUS_LINE_DONE    = 1,
-        PS_NEW_FIELD           = 2,
-        PS_NAME                = 3,
-        PS_VALUE               = 4,
-        PS_ADD_FIELD           = 5,
-        PS_PROCESS_FIELDS      = 6,
-        PS_DONE                = 7,
-        PS_ABORT               = 8,
+        ProcessStatusLine = 0,
+        StatusLineDone    = 1,
+        NewField          = 2,
+        Name              = 3,
+        Value             = 4,
+        AddField          = 5,
+        ProcessFields     = 6,
+        Done              = 7,
+        Abort             = 8,
     };
 
 public:

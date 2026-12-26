@@ -6,5 +6,5 @@ enum class BoneTransformType : int {
     Position = 0,
     Rotation = 1,
     Scale    = 2,
-    _Count   = 3,
+    Count    = 3,
 };

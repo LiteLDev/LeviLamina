@@ -21,10 +21,10 @@ class HudArmorRenderer : public ::MinecraftUICustomRenderer {
 public:
     // HudArmorRenderer inner types define
     enum class ArmorType : int {
-        FULL  = 0,
-        HALF  = 1,
-        EMPTY = 2,
-        COUNT = 3,
+        Full  = 0,
+        Half  = 1,
+        Empty = 2,
+        Count = 3,
     };
 
 public:

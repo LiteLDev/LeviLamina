@@ -35,7 +35,7 @@ public:
         All      = 6,
         Sides    = 7,
         Diagonal = 8,
-        _Count   = 9,
+        Count    = 9,
     };
 
     using PlacementConditions = ::Bedrock::DenseEnumMap<

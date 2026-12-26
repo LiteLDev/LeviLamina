@@ -25,8 +25,8 @@ public:
 
     // NetworkManager inner types define
     enum class EnumerationPermission : LL_PLATVAL_CA(int, uint){
-        ENUMERATION_ALLOWED = 0,
-        ENUMERATION_BLOCKED = 1,
+        Allowed = 0,
+        Blocked = 1,
     };
 
     struct Stats {
