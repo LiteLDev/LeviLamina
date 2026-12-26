@@ -49,6 +49,9 @@ public:
     // NOLINTEND
 
 public:
+    ComponentItemData() = default;
+
+public:
     // member functions
     // NOLINTBEGIN
     MCNAPI ComponentItemData(::SharedTypes::Legacy::ComponentItemData const&);

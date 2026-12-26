@@ -28,6 +28,10 @@ public:
     };
 
 public:
+    SemVersion(uint16 major, uint16 minor, uint16 patch)
+    : SemVersionBase(major, minor, patch, ::Bedrock::StaticOptimizedString{}, ::Bedrock::StaticOptimizedString{}) {}
+
+public:
     // member functions
     // NOLINTBEGIN
     LL_PLATVAL_CA(MCAPI, MCNAPI) explicit SemVersion(::SemVersionConstant const& other);

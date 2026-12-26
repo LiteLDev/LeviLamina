@@ -1,6 +1,7 @@
 #pragma once
 
 #include "mc/_HeaderOutputPredefine.h"
+#include "mc/deps/core/container/EnumSet.h"
 
 namespace SharedTypes::v1_26_20::BlockDefinition {
 
@@ -16,7 +17,10 @@ public:
 public:
     // member variables
     // NOLINTBEGIN
-    ::ll::UntypedStorage<1, 1> mEnabledStates;
+    ::Bedrock::EnumSet<
+        ::SharedTypes::v1_26_20::BlockDefinition::PlacementPosition::EnabledState,
+        ::SharedTypes::v1_26_20::BlockDefinition::PlacementPosition::EnabledState::_Count>
+        mEnabledStates{};
     // NOLINTEND
 
 public:

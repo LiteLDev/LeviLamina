@@ -27,6 +27,9 @@ public:
     // NOLINTEND
 
 public:
+    ItemDocument() = default;
+
+public:
     // member functions
     // NOLINTBEGIN
     MCNAPI ItemDocument(::SharedTypes::v1_26_50::ItemDocument const&);

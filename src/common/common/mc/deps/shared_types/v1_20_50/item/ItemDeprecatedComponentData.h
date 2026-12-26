@@ -21,6 +21,9 @@ public:
     // NOLINTEND
 
 public:
+    ItemDeprecatedComponentData() = default;
+
+public:
     // member functions
     // NOLINTBEGIN
     LL_PLATVAL_CA(MCAPI, MCNAPI) ~ItemDeprecatedComponentData();

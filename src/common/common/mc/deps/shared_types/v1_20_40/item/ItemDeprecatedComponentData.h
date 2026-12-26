@@ -31,6 +31,9 @@ public:
     // NOLINTEND
 
 public:
+    ItemDeprecatedComponentData() = default;
+
+public:
     // member functions
     // NOLINTBEGIN
     MCNAPI ItemDeprecatedComponentData(::SharedTypes::v1_20_40::ItemDeprecatedComponentData const&);

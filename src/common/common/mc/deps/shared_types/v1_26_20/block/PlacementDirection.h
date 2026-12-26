@@ -1,6 +1,7 @@
 #pragma once
 
 #include "mc/_HeaderOutputPredefine.h"
+#include "mc/deps/core/container/EnumSet.h"
 
 // auto generated inclusion list
 #include "mc/deps/shared_types/legacy/BlockDescriptor.h"
@@ -21,7 +22,10 @@ public:
 public:
     // member variables
     // NOLINTBEGIN
-    ::ll::UntypedStorage<1, 1>                            mEnabledStates;
+    ::Bedrock::EnumSet<
+        ::SharedTypes::v1_26_20::BlockDefinition::PlacementDirection::EnabledState,
+        ::SharedTypes::v1_26_20::BlockDefinition::PlacementDirection::EnabledState::_Count>
+                                                          mEnabledStates{};
     ::std::optional<float>                                mYRotationOffset;
     ::std::vector<::SharedTypes::Legacy::BlockDescriptor> mBlocksToCornerWith;
     // NOLINTEND

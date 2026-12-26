@@ -1,6 +1,7 @@
 #pragma once
 
 #include "mc/_HeaderOutputPredefine.h"
+#include "mc/deps/core/container/EnumSet.h"
 
 // auto generated inclusion list
 #include "mc/deps/shared_types/legacy/Facing.h"
@@ -18,9 +19,12 @@ public:
 public:
     // member variables
     // NOLINTBEGIN
-    ::ll::UntypedStorage<1, 1> mEnabledStates;
-    ::SharedTypes::Facing      mDirection;
-    uchar                      mPartCount;
+    ::Bedrock::EnumSet<
+        ::SharedTypes::v1_26_20::BlockDefinition::MultiBlock::EnabledState,
+        ::SharedTypes::v1_26_20::BlockDefinition::MultiBlock::EnabledState::_Count>
+                          mEnabledStates{};
+    ::SharedTypes::Facing mDirection{::SharedTypes::Facing::UP};
+    uchar                 mPartCount{2u};
     // NOLINTEND
 
 public:

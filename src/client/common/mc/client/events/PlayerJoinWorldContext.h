@@ -19,6 +19,13 @@ public:
     // NOLINTEND
 
 public:
+    PlayerJoinWorldContext()
+    : isPartyLeader(false),
+      isPartyDestination(false),
+      isServerTransfer(false),
+      reconnectionType(Connection::ReconnectionType::None) {}
+
+public:
     // member functions
     // NOLINTBEGIN
 #if defined(LL_PLAT_C)

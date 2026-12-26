@@ -29,6 +29,9 @@ public:
     // NOLINTEND
 
 public:
+    BlockDefinitionDocument() = default;
+
+public:
     // member functions
     // NOLINTBEGIN
     MCNAPI BlockDefinitionDocument(::SharedTypes::v1_26_60::BlockDefinition::BlockDefinitionDocument const&);

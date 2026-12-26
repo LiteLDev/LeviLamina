@@ -19,6 +19,20 @@ public:
     // NOLINTEND
 
 public:
+    using StringSource = ::std::variant<::std::string, ::std::function<::std::string()>, ::Settings::LocStringData>;
+
+    OptionData(
+        int                           value,
+        StringSource                  label,
+        ::std::optional<StringSource> description = ::std::nullopt,
+        bool                          disabled    = false
+    )
+    : value(value),
+      label(::std::move(label)),
+      description(::std::move(description)),
+      disabled(disabled) {}
+
+public:
     // member functions
     // NOLINTBEGIN
 #if defined(LL_PLAT_C)

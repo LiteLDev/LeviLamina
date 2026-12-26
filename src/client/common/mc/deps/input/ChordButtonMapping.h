@@ -12,6 +12,9 @@ public:
     // NOLINTEND
 
 public:
+    ChordButtonMapping() : minHoldTime(0.0f) {}
+
+public:
     // member functions
     // NOLINTBEGIN
 #if defined(LL_PLAT_C)
