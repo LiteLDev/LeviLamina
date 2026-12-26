@@ -1,0 +1,29 @@
+{
+    "format_version": 2,
+    "header": {
+        "name": "LeviLamina Content Server Test Data",
+        "description": "Behavior pack the resource pack of the server-only LeviLamina Content test mod depends on",
+        "uuid": "ea11feb4-ca2c-48d3-ad12-49710cd8a359",
+        "version": [
+            0,
+            1,
+            0
+        ],
+        "min_engine_version": [
+            1,
+            26,
+            0
+        ]
+    },
+    "modules": [
+        {
+            "type": "data",
+            "uuid": "8a978182-89c8-4e6e-ab5d-bca192aecee7",
+            "version": [
+                0,
+                1,
+                0
+            ]
+        }
+    ]
+}

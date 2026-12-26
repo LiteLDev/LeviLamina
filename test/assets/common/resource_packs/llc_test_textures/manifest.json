@@ -1,0 +1,29 @@
+{
+    "format_version": 2,
+    "header": {
+        "name": "LeviLamina Content Test Textures",
+        "description": "Icons of the items the LeviLamina Content test mod shows in its creative categories and groups",
+        "uuid": "3e537609-257f-442b-9e24-e909123fdefc",
+        "version": [
+            0,
+            1,
+            0
+        ],
+        "min_engine_version": [
+            1,
+            26,
+            0
+        ]
+    },
+    "modules": [
+        {
+            "type": "resources",
+            "uuid": "6d5e4f3c-39f3-4817-8d32-79370ddda48c",
+            "version": [
+                0,
+                1,
+                0
+            ]
+        }
+    ]
+}

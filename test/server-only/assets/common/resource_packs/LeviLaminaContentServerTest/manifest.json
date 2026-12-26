@@ -1,0 +1,39 @@
+{
+    "format_version": 2,
+    "header": {
+        "name": "LeviLamina Content Server Test",
+        "description": "Textures and names of the server-only LeviLamina Content test mod",
+        "uuid": "5d6a2b1e-7c39-4f0b-9a4e-0c6f8f2d1b37",
+        "version": [
+            0,
+            1,
+            0
+        ],
+        "min_engine_version": [
+            1,
+            26,
+            0
+        ]
+    },
+    "modules": [
+        {
+            "type": "resources",
+            "uuid": "8f3c4e21-6a5d-4b7e-b2c9-1d0e7f6a3c58",
+            "version": [
+                0,
+                1,
+                0
+            ]
+        }
+    ],
+    "dependencies": [
+        {
+            "uuid": "ea11feb4-ca2c-48d3-ad12-49710cd8a359",
+            "version": [
+                0,
+                1,
+                0
+            ]
+        }
+    ]
+}

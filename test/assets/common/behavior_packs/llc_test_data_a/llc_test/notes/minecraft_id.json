@@ -1,0 +1,9 @@
+{
+    "format_version": "1.26.60",
+    "llc_test:note": {
+        "description": {
+            "identifier": "minecraft:borrowed"
+        },
+        "text": "an identifier in the game's namespace"
+    }
+}

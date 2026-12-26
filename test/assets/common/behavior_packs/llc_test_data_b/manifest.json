@@ -1,0 +1,29 @@
+{
+    "format_version": 2,
+    "header": {
+        "name": "LLC test data B",
+        "description": "Data collection documents of the LeviLamina Content tests",
+        "uuid": "8b42756e-4bac-428e-a58a-72cffd2e2b54",
+        "version": [
+            1,
+            0,
+            0
+        ],
+        "min_engine_version": [
+            1,
+            26,
+            0
+        ]
+    },
+    "modules": [
+        {
+            "type": "data",
+            "uuid": "15c1f203-0d4c-42fc-a720-60da61d24db0",
+            "version": [
+                1,
+                0,
+                0
+            ]
+        }
+    ]
+}

@@ -1,0 +1,25 @@
+{
+    "format_version": "1.26.60",
+    "minecraft:block": {
+        "description": {
+            "identifier": "llc_test:pack_color_twin",
+            "menu_category": {
+                "category": "none"
+            },
+            "states": {
+                "llc_test:color": [
+                    "red",
+                    "blue"
+                ]
+            }
+        },
+        "permutations": [
+            {
+                "condition": "q.block_state('llc_test:color') == 'blue'",
+                "components": {
+                    "minecraft:light_emission": 6
+                }
+            }
+        ]
+    }
+}

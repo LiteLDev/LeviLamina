@@ -1,0 +1,9 @@
+{
+    "format_version": "1.26.60",
+    "llc_test:sticky_note": {
+        "description": {
+            "identifier": "llc_test:sticky"
+        },
+        "text": "a"
+    }
+}

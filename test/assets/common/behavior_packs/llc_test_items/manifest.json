@@ -1,0 +1,29 @@
+{
+    "format_version": 2,
+    "header": {
+        "name": "LLC test items",
+        "description": "Behavior pack items and blocks that share an identifier with or name the content of the LeviLamina Content tests",
+        "uuid": "0cf1f6a3-225f-41b9-9eb4-d6e52d3f72a9",
+        "version": [
+            1,
+            0,
+            0
+        ],
+        "min_engine_version": [
+            1,
+            26,
+            0
+        ]
+    },
+    "modules": [
+        {
+            "type": "data",
+            "uuid": "45eb6359-f7c6-4e73-ba77-485407d8a30c",
+            "version": [
+                1,
+                0,
+                0
+            ]
+        }
+    ]
+}

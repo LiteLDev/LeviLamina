@@ -1,0 +1,4 @@
+item.ll_content_server_test:ruby_shard.name=Ruby Shard
+ll_content_server_test:itemGroup.name.shards=Shards
+item.ll_content_server_test:rune_dust.name=Rune Dust
+craftingScreen.tab.ll_content_server_test.runes=Runes

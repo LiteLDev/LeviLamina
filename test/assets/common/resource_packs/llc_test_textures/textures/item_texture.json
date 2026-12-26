@@ -1,0 +1,18 @@
+{
+    "resource_pack_name": "llc_test_textures",
+    "texture_name": "atlas.items",
+    "texture_data": {
+        "llc_test:ruby": {
+            "textures": "textures/items/ruby"
+        },
+        "llc_test:topaz": {
+            "textures": "textures/items/topaz"
+        },
+        "llc_test:sapphire": {
+            "textures": "textures/items/sapphire"
+        },
+        "llc_test:relic": {
+            "textures": "textures/items/relic"
+        }
+    }
+}

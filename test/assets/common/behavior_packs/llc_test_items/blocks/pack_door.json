@@ -1,0 +1,31 @@
+{
+    "format_version": "1.26.60",
+    "minecraft:block": {
+        "description": {
+            "identifier": "llc_test:pack_door",
+            "menu_category": {
+                "category": "none"
+            },
+            "traits": {
+                "minecraft:multi_block": {
+                    "enabled_states": [
+                        "minecraft:multi_block_part"
+                    ],
+                    "direction": "up",
+                    "parts": 2
+                },
+                "minecraft:placement_direction": {
+                    "enabled_states": [
+                        "minecraft:cardinal_direction"
+                    ]
+                }
+            }
+        },
+        "components": {
+            "minecraft:light_emission": 5,
+            "minecraft:movable": {
+                "movement_type": "popped"
+            }
+        }
+    }
+}

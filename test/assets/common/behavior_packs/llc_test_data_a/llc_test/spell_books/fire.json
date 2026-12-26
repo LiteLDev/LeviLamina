@@ -1,0 +1,12 @@
+{
+    "format_version": "1.26.60",
+    "llc_test:spell_book": {
+        "description": {
+            "identifier": "llc_test:fire"
+        },
+        "title": "Fire",
+        "spells": [
+            "llc_test:fireball"
+        ]
+    }
+}

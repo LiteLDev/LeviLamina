@@ -1,0 +1,15 @@
+{
+    "format_version": "1.26.60",
+    "llc_test:note": {
+        "description": {
+            "identifier": "llc_test:two_roots"
+        },
+        "text": "a"
+    },
+    "llc_test:sticky_note": {
+        "description": {
+            "identifier": "llc_test:two_roots"
+        },
+        "text": "a"
+    }
+}

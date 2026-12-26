@@ -1,0 +1,9 @@
+{
+    "format_version": "1.26.60",
+    "llc_test:dormant_note": {
+        "description": {
+            "identifier": "llc_test:dormant"
+        },
+        "text": "a document of a mod that isn't enabled"
+    }
+}

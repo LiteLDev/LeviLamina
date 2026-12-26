@@ -1,0 +1,30 @@
+{
+    "format_version": "1.21.60",
+    "minecraft:crafting_items_catalog": {
+        "categories": [
+            {
+                "category_name": "items",
+                "groups": [
+                    {
+                        "group_identifier": {
+                            "icon": "minecraft:paper",
+                            "name": "llc_test:itemGroup.name.cataloged"
+                        },
+                        "items": [
+                            "llc_test:cataloged_gem"
+                        ]
+                    },
+                    {
+                        "group_identifier": {
+                            "icon": "minecraft:clay_ball",
+                            "name": "llc_test:itemGroup.name.adopted"
+                        },
+                        "items": [
+                            "llc_test:adopted_gem"
+                        ]
+                    }
+                ]
+            }
+        ]
+    }
+}

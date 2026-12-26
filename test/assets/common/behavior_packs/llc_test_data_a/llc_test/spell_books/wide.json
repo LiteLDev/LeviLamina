@@ -1,0 +1,14 @@
+{
+    "format_version": [
+        1,
+        20,
+        65536
+    ],
+    "llc_test:spell_book": {
+        "description": {
+            "identifier": "llc_test:wide"
+        },
+        "title": "Wide",
+        "pages": 7
+    }
+}

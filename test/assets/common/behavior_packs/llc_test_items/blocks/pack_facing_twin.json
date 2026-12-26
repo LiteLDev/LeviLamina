@@ -1,0 +1,22 @@
+{
+    "format_version": "1.26.60",
+    "minecraft:block": {
+        "description": {
+            "identifier": "llc_test:pack_facing_twin",
+            "menu_category": {
+                "category": "none"
+            },
+            "traits": {
+                "minecraft:placement_direction": {
+                    "enabled_states": [
+                        "minecraft:facing_direction"
+                    ],
+                    "y_rotation_offset": 90.0
+                }
+            }
+        },
+        "components": {
+            "minecraft:light_emission": 2
+        }
+    }
+}

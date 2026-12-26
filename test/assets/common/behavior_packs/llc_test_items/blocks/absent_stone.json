@@ -1,0 +1,11 @@
+{
+    "format_version": "1.26.60",
+    "minecraft:block": {
+        "description": {
+            "identifier": "llc_test_absent:stone",
+            "menu_category": {
+                "category": "none"
+            }
+        }
+    }
+}

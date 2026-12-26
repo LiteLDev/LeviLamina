@@ -1,0 +1,10 @@
+{
+    "format_version": 1.12,
+    "llc_test:spell_book": {
+        "description": {
+            "identifier": "llc_test:numeric"
+        },
+        "title": "Numeric",
+        "page_count": 6
+    }
+}

@@ -240,7 +240,7 @@ target("LeviLamina")
     end
 
     if has_config("tests") then
-        add_defines("LL_DEBUG")
+        add_defines("LL_DEBUG", "LL_TESTS")
         add_packages("gtest")
         add_rules("include_all")
         for _, root in ipairs(source_roots("test")) do

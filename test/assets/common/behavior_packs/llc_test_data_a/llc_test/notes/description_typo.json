@@ -1,0 +1,10 @@
+{
+    "format_version": "1.26.60",
+    "llc_test:note": {
+        "description": {
+            "identifier": "llc_test:description_typo",
+            "idenitfier": "llc_test:description_typo"
+        },
+        "text": "a misspelled member of the description"
+    }
+}

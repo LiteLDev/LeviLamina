@@ -1,0 +1,14 @@
+{
+    "format_version": "1.21.40",
+    "minecraft:item": {
+        "description": {
+            "identifier": "llc_test:refused_twin",
+            "menu_category": {
+                "category": "nature"
+            }
+        },
+        "components": {
+            "minecraft:max_stack_size": 64
+        }
+    }
+}

@@ -1,0 +1,9 @@
+{
+    "format_version": "0.9.0",
+    "llc_test:spell_book": {
+        "description": {
+            "identifier": "llc_test:ancient"
+        },
+        "title": "Ancient"
+    }
+}

@@ -1,0 +1,9 @@
+{
+    "format_version": "1.26.60",
+    "LLC_Test:Note": {
+        "description": {
+            "identifier": "LLC_Test:Mixed_Case"
+        },
+        "text": "an identifier with capital letters"
+    }
+}

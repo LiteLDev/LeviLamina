@@ -1,0 +1,12 @@
+{
+    "resource_pack_name": "LeviLaminaContentServerTest",
+    "texture_name": "atlas.items",
+    "texture_data": {
+        "ll_content_server_test:ruby_shard": {
+            "textures": "textures/items/ruby_shard"
+        },
+        "ll_content_server_test:rune_dust": {
+            "textures": "textures/items/ruby_shard"
+        }
+    }
+}

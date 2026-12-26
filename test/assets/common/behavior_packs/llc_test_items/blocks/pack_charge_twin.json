@@ -1,0 +1,27 @@
+{
+    "format_version": "1.26.60",
+    "minecraft:block": {
+        "description": {
+            "identifier": "llc_test:pack_charge_twin",
+            "menu_category": {
+                "category": "none"
+            },
+            "states": {
+                "llc_test:charge": {
+                    "values": {
+                        "min": 0,
+                        "max": 3
+                    }
+                }
+            }
+        },
+        "permutations": [
+            {
+                "condition": "q.block_state('llc_test:charge') >= 2",
+                "components": {
+                    "minecraft:light_emission": 8
+                }
+            }
+        ]
+    }
+}

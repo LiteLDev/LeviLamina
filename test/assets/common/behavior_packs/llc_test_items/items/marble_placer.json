@@ -1,0 +1,16 @@
+{
+    "format_version": "1.21.40",
+    "minecraft:item": {
+        "description": {
+            "identifier": "llc_test:marble_placer",
+            "menu_category": {
+                "category": "none"
+            }
+        },
+        "components": {
+            "minecraft:block_placer": {
+                "block": "llc_test:marble"
+            }
+        }
+    }
+}

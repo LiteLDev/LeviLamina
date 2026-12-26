@@ -1,0 +1,10 @@
+{
+    "format_version": "1.12",
+    "llc_test:spell_book": {
+        "description": {
+            "identifier": "llc_test:water"
+        },
+        "title": "Water",
+        "page_count": 4
+    }
+}

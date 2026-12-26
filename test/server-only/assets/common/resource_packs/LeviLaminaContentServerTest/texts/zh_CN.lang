@@ -1,0 +1,4 @@
+item.ll_content_server_test:ruby_shard.name=红宝石碎片
+ll_content_server_test:itemGroup.name.shards=碎片
+item.ll_content_server_test:rune_dust.name=符文粉
+craftingScreen.tab.ll_content_server_test.runes=符文

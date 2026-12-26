@@ -1,0 +1,29 @@
+{
+    "format_version": 2,
+    "header": {
+        "name": "LLC test data resources",
+        "description": "Resource pack a data pack of the LeviLamina Content tests depends on, with a document data collections leave out",
+        "uuid": "46382e10-3f4c-4876-aac5-296100e381dd",
+        "version": [
+            1,
+            0,
+            0
+        ],
+        "min_engine_version": [
+            1,
+            26,
+            0
+        ]
+    },
+    "modules": [
+        {
+            "type": "resources",
+            "uuid": "b76f4dc0-ff1f-4c56-9775-9567cf32b86f",
+            "version": [
+                1,
+                0,
+                0
+            ]
+        }
+    ]
+}

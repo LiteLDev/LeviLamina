@@ -1,0 +1,16 @@
+{
+    "format_version": "1.21.40",
+    "minecraft:item": {
+        "description": {
+            "identifier": "llc_test:ruby",
+            "menu_category": {
+                "category": "nature"
+            }
+        },
+        "components": {
+            "minecraft:durability": {
+                "max_durability": 33
+            }
+        }
+    }
+}

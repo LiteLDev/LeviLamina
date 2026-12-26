@@ -1,0 +1,9 @@
+{
+    "format_version": "1.26.60",
+    "wrong key:note": {
+        "description": {
+            "identifier": "expansion:shared"
+        },
+        "text": "invalid root"
+    }
+}
