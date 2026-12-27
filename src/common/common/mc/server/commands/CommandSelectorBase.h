@@ -77,7 +77,7 @@ public:
 public:
     // member functions
     // NOLINTBEGIN
-    LL_PLATVAL_CA(MCAPI, MCNAPI) ~CommandSelectorBase();
+    MCAPI ~CommandSelectorBase();
 
 #if defined(LL_PLAT_A)
     MCNAPI void addFamilyFilter(::InvertableFilter<::std::string> const& filter);
@@ -205,6 +205,6 @@ public:
 public:
     // destructor thunk
     // NOLINTBEGIN
-    LL_PLATVAL_CA(MCAPI, MCNAPI) void $destructor();
+    MCAPI void $destructor();
     // NOLINTEND
 };
