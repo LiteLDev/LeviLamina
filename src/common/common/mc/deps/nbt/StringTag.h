@@ -40,7 +40,13 @@ public:
 
     virtual uint64 hash() const /*override*/;
 
+#if !defined(LL_PLAT_A)
     virtual ~StringTag() /*override*/;
+#endif
+
+#if defined(LL_PLAT_A)
+    virtual ~StringTag() /*override*/ = default;
+#endif
     // NOLINTEND
 
 public:

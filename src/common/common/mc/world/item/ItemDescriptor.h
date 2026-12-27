@@ -153,7 +153,13 @@ public:
 public:
     // virtual functions
     // NOLINTBEGIN
+#if !defined(LL_PLAT_A)
     virtual ~ItemDescriptor() = default;
+#endif
+
+#if defined(LL_PLAT_A)
+    virtual ~ItemDescriptor();
+#endif
 
     virtual void serialize(::Json::Value& val) const;
 

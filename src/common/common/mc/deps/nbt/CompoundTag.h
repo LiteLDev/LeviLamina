@@ -26,7 +26,9 @@ public:
     using reverse_iterator       = TagMap::reverse_iterator;
     using const_reverse_iterator = TagMap::const_reverse_iterator;
 
+#if !defined(LL_PLAT_A)
     CompoundTag() = default;
+#endif
 
     CompoundTag(TagMap tags) : mTags(std::move(tags)) {}
 
@@ -79,7 +81,13 @@ public:
 public:
     // virtual functions
     // NOLINTBEGIN
+#if !defined(LL_PLAT_A)
     virtual ~CompoundTag() /*override*/ = default;
+#endif
+
+#if defined(LL_PLAT_A)
+    virtual ~CompoundTag() /*override*/;
+#endif
 
     virtual void write(::IDataOutput& dos) const /*override*/;
 
@@ -101,6 +109,10 @@ public:
 public:
     // member functions
     // NOLINTBEGIN
+#if defined(LL_PLAT_A)
+    MCAPI CompoundTag();
+#endif
+
     LL_PLATVAL_CA(MCAPI, MCNAPI) void append(::CompoundTag const& tag);
 
     LL_PLATVAL_CA(MCAPI, MCNAPI)::std::unique_ptr<::CompoundTag> clone() const;

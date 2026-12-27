@@ -60,7 +60,13 @@ public:
 public:
     // virtual functions
     // NOLINTBEGIN
+#if !defined(LL_PLAT_A)
     virtual ~BinaryStream() /*override*/ = default;
+#endif
+
+#if defined(LL_PLAT_A)
+    virtual ~BinaryStream() /*override*/;
+#endif
 
     virtual void writeBool(bool value, char const* docFieldName, char const*);
 

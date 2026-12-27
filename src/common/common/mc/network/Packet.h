@@ -106,7 +106,13 @@ public:
 public:
     // virtual functions
     // NOLINTBEGIN
+#if !defined(LL_PLAT_A)
     virtual ~Packet() = default;
+#endif
+
+#if defined(LL_PLAT_A)
+    virtual ~Packet();
+#endif
 
     virtual ::MinecraftPacketIds getId() const = 0;
 

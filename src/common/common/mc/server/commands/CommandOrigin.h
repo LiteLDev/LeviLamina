@@ -43,7 +43,13 @@ public:
 public:
     // virtual functions
     // NOLINTBEGIN
+#if !defined(LL_PLAT_A)
     virtual ~CommandOrigin() = default;
+#endif
+
+#if defined(LL_PLAT_A)
+    virtual ~CommandOrigin();
+#endif
 
     virtual ::std::string const& getRequestId() const = 0;
 

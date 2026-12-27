@@ -50,7 +50,13 @@ public:
 public:
     // virtual functions
     // NOLINTBEGIN
+#if !defined(LL_PLAT_A)
     virtual ~BlockComponentDescription() = default;
+#endif
+
+#if defined(LL_PLAT_A)
+    virtual ~BlockComponentDescription();
+#endif
 
     virtual ::std::string const& getName() const;
 
