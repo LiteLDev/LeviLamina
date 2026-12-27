@@ -299,7 +299,7 @@ public:
     MCNAPI static void initializeMolang(::ExpressionQueries&& queries);
 #endif
 
-    MCAPI static ::MolangQueryFunction& registerQueryFunction(
+    LL_PLATVAL_CA(MCAPI, MCNAPI) static ::MolangQueryFunction& registerQueryFunction(
         ::std::string_view queryFunctionName,
         ::std::function<::MolangScriptArg const&(::RenderParams&, ::std::vector<::ExpressionNode> const&)> accessor,
         ::std::string_view                  documentation,

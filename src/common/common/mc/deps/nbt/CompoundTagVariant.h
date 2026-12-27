@@ -141,6 +141,22 @@ public:
     // member variables
     Variant mTagStorage;
 
+#if defined(LL_PLAT_A)
+public:
+    // member functions
+    // NOLINTBEGIN
+    MCAPI ::Tag& emplace(::Tag&& tag);
+
+    MCAPI ~CompoundTagVariant();
+    // NOLINTEND
+
+public:
+    // destructor thunk
+    // NOLINTBEGIN
+    MCAPI void $destructor();
+    // NOLINTEND
+#endif
+
 public:
     LLNDAPI static ll::Expected<CompoundTagVariant>
     parse(std::string_view snbt, optional_ref<size_t> parsedLength = std::nullopt) noexcept;

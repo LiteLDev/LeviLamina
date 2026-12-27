@@ -20,7 +20,7 @@ public:
 public:
     // static functions
     // NOLINTBEGIN
-    MCAPI static ::Vec3 directionFromRotation(::Vec2 const& rot);
+    LL_PLATVAL_CA(MCAPI, MCNAPI) static ::Vec3 directionFromRotation(::Vec2 const& rot);
 
     MCNAPI static ::Vec3 directionFromRotation(float rotX, float rotY);
 
@@ -64,6 +64,6 @@ public:
 
     MCNAPI static ::Vec3 const& UNIT_Z();
 
-    MCAPI static ::Vec3 const& ZERO();
+    LL_PLATVAL_CA(MCAPI, MCNAPI) static ::Vec3 const& ZERO();
     // NOLINTEND
 };

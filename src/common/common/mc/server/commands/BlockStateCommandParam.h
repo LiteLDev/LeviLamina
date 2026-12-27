@@ -43,7 +43,11 @@ public:
     BlockStateCommandParam(::BlockStateCommandParam const&) = default;
 #endif
 
+#if defined(LL_PLAT_A)
+    MCAPI ~BlockStateCommandParam();
+#else
     ~BlockStateCommandParam() = default;
+#endif
 
     MCNAPI bool _createCompoundTag(::CompoundTag& tag, ::CommandOutput& output) const;
 

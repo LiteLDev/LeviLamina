@@ -38,7 +38,7 @@ public:
       mPreRelease(preRelease),
       mBuildMeta(buildMeta) {}
 
-    MCAPI std::string asString() const;
+    LL_PLATVAL_CA(MCAPI, MCNAPI)::std::string asString() const;
 };
 
 template <typename StringTypeLhs, typename StringTypeRhs>

@@ -39,19 +39,19 @@ public:
 public:
     // virtual function thunks
     // NOLINTBEGIN
-    MCFOLD ::Tag::Type $getId() const;
+    LL_PLATVAL_CA(MCFOLD, MCNAPI)::Tag::Type $getId() const;
 
-    MCAPI ::std::string $toString() const;
+    LL_PLATVAL_CA(MCAPI, MCNAPI)::std::string $toString() const;
 
-    MCFOLD bool $equals(::Tag const& rhs) const;
+    LL_PLATVAL_CA(MCFOLD, MCNAPI) bool $equals(::Tag const& rhs) const;
 
-    MCAPI ::std::unique_ptr<::Tag> $copy() const;
+    LL_PLATVAL_CA(MCAPI, MCNAPI)::std::unique_ptr<::Tag> $copy() const;
 
-    MCAPI void $write(::IDataOutput& dos) const;
+    LL_PLATVAL_CA(MCAPI, MCNAPI) void $write(::IDataOutput& dos) const;
 
-    MCAPI ::Bedrock::Result<void> $load(::IDataInput& dis);
+    LL_PLATVAL_CA(MCAPI, MCNAPI)::Bedrock::Result<void> $load(::IDataInput& dis);
 
-    MCAPI uint64 $hash() const;
+    LL_PLATVAL_CA(MCAPI, MCNAPI) uint64 $hash() const;
 
 
     // NOLINTEND

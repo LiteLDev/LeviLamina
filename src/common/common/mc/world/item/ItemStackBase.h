@@ -145,7 +145,7 @@ public:
 
     MCNAPI bool _isInstance(::std::string_view itemName) const;
 
-    MCAPI void _loadItem(::CompoundTag const& compoundTag);
+    LL_PLATVAL_CA(MCAPI, MCNAPI) void _loadItem(::CompoundTag const& compoundTag);
 
     MCNAPI void _setChargedItem(::ItemInstance const& item);
 
@@ -159,39 +159,39 @@ public:
 
     MCAPI void _updateCompareHashes();
 
-    MCAPI bool addComponents(::Json::Value const& root, ::std::string& errorMsg);
+    LL_PLATVAL_CA(MCAPI, MCNAPI) bool addComponents(::Json::Value const& root, ::std::string& errorMsg);
 
-    MCAPI void addCustomUserData(::ContainerComponent const& containerComponent);
+    LL_PLATVAL_CA(MCAPI, MCNAPI) void addCustomUserData(::ContainerComponent const& containerComponent);
 
-    MCAPI void addCustomUserData(::BlockActor& blockEntity, ::BlockSource& region);
+    LL_PLATVAL_CA(MCAPI, MCNAPI) void addCustomUserData(::BlockActor& blockEntity, ::BlockSource& region);
 
-    MCAPI void clearCustomLore();
+    LL_PLATVAL_CA(MCAPI, MCNAPI) void clearCustomLore();
 
-    MCAPI ::ItemEnchants constructItemEnchantsFromUserData() const;
+    LL_PLATVAL_CA(MCAPI, MCNAPI)::ItemEnchants constructItemEnchantsFromUserData() const;
 
-    MCAPI ::SharedTypes::Legacy::ArmorSlot getArmorSlot() const;
+    LL_PLATVAL_CA(MCAPI, MCNAPI)::SharedTypes::Legacy::ArmorSlot getArmorSlot() const;
 
-    MCAPI int getBaseRepairCost() const;
+    LL_PLATVAL_CA(MCAPI, MCNAPI) int getBaseRepairCost() const;
 
 #ifdef LL_PLAT_C
     MCAPI ::Block const* getBlockForRendering() const;
 #endif
 
-    MCAPI ::mce::Color getColor() const;
+    LL_PLATVAL_CA(MCAPI, MCNAPI)::mce::Color getColor() const;
 
-    MCAPI ::std::vector<::std::string> getCustomLore() const;
+    LL_PLATVAL_CA(MCAPI, MCNAPI)::std::vector<::std::string> getCustomLore() const;
 
-    MCAPI ::std::string getCustomName() const;
+    LL_PLATVAL_CA(MCAPI, MCNAPI)::std::string getCustomName() const;
 
-    MCAPI short getDamageValue() const;
+    LL_PLATVAL_CA(MCAPI, MCNAPI) short getDamageValue() const;
 
-    MCAPI ::std::string getDescriptionId() const;
+    LL_PLATVAL_CA(MCAPI, MCNAPI)::std::string getDescriptionId() const;
 
-    MCAPI ::ItemDescriptor getDescriptor() const;
+    LL_PLATVAL_CA(MCAPI, MCNAPI)::ItemDescriptor getDescriptor() const;
 
-    MCAPI ::std::unique_ptr<::DynamicProperties> getDynamicProperties() const;
+    LL_PLATVAL_CA(MCAPI, MCNAPI)::std::unique_ptr<::DynamicProperties> getDynamicProperties() const;
 
-    MCAPI ::std::optional<::std::variant<double, float, bool, ::std::string, ::Vec3>>
+    LL_PLATVAL_CA(MCAPI, MCNAPI)::std::optional<::std::variant<double, float, bool, ::std::string, ::Vec3>>
     getDynamicProperty(::std::string const& key, ::std::string const& collectionName) const;
 
 #ifdef LL_PLAT_C
@@ -200,11 +200,11 @@ public:
     MCAPI ::std::string getHoverName() const;
 #endif
 
-    MCAPI int getIdAux() const;
+    LL_PLATVAL_CA(MCAPI, MCNAPI) int getIdAux() const;
 
-    MCAPI uchar getMaxStackSize() const;
+    LL_PLATVAL_CA(MCAPI, MCNAPI) uchar getMaxStackSize() const;
 
-    MCAPI ::std::string getName() const;
+    LL_PLATVAL_CA(MCAPI, MCNAPI)::std::string getName() const;
 
 #ifdef LL_PLAT_C
     MCNAPI ::std::unique_ptr<::CompoundTag> getNetworkUserData() const;
@@ -212,13 +212,13 @@ public:
 
     MCNAPI float getPickupPopPercentage() const;
 
-    MCAPI ::std::string getRawNameId() const;
+    LL_PLATVAL_CA(MCAPI, MCNAPI)::std::string getRawNameId() const;
 
     MCNAPI ::Bedrock::Safety::RedactableString getRedactedCustomName() const;
 
-    MCAPI ::Bedrock::Safety::RedactableString getRedactedHoverName() const;
+    LL_PLATVAL_CA(MCAPI, MCNAPI)::Bedrock::Safety::RedactableString getRedactedHoverName() const;
 
-    MCAPI ::Bedrock::Safety::RedactableString getRedactedName() const;
+    LL_PLATVAL_CA(MCAPI, MCNAPI)::Bedrock::Safety::RedactableString getRedactedName() const;
 
     MCNAPI bool hasChargedItem() const;
 
@@ -226,15 +226,15 @@ public:
     MCNAPI bool hasComponent(::std::string const& name) const;
 #endif
 
-    MCAPI bool hasSameAuxValue(::ItemStackBase const& other) const;
+    LL_PLATVAL_CA(MCAPI, MCNAPI) bool hasSameAuxValue(::ItemStackBase const& other) const;
 
-    MCAPI bool hasSameUserData(::ItemStackBase const& other) const;
+    LL_PLATVAL_CA(MCAPI, MCNAPI) bool hasSameUserData(::ItemStackBase const& other) const;
 
 #ifdef LL_PLAT_C
     MCAPI bool hasTag(::ItemTag const& string) const;
 #endif
 
-    MCAPI bool hurtAndBreak(int deltaDamage, ::Actor* owner);
+    LL_PLATVAL_CA(MCAPI, MCNAPI) bool hurtAndBreak(int deltaDamage, ::Actor* owner);
 
     MCNAPI void init(::BlockType const& block, int count);
 
@@ -244,27 +244,27 @@ public:
 
     MCNAPI void init(::Item const& item, int count, int auxValue, ::CompoundTag const* userData, bool doRemap);
 
-    MCAPI bool isArmorItem() const;
+    LL_PLATVAL_CA(MCAPI, MCNAPI) bool isArmorItem() const;
 
 #ifdef LL_PLAT_C
     MCAPI bool isAttachableEquipment() const;
 #endif
 
-    MCAPI bool isDamageableItem() const;
+    LL_PLATVAL_CA(MCAPI, MCNAPI) bool isDamageableItem() const;
 
-    MCAPI bool isDamaged() const;
+    LL_PLATVAL_CA(MCAPI, MCNAPI) bool isDamaged() const;
 
-    MCAPI bool isEnchantingBook() const;
+    LL_PLATVAL_CA(MCAPI, MCNAPI) bool isEnchantingBook() const;
 
-    MCAPI bool isFullStack() const;
+    LL_PLATVAL_CA(MCAPI, MCNAPI) bool isFullStack() const;
 
-    MCAPI bool isHorseArmorItem() const;
+    LL_PLATVAL_CA(MCAPI, MCNAPI) bool isHorseArmorItem() const;
 
-    MCAPI bool isHumanoidWearableItem() const;
+    LL_PLATVAL_CA(MCAPI, MCNAPI) bool isHumanoidWearableItem() const;
 
-    MCAPI bool isInstance(::HashedString const& itemName, bool useItemLookup) const;
+    LL_PLATVAL_CA(MCAPI, MCNAPI) bool isInstance(::HashedString const& itemName, bool useItemLookup) const;
 
-    MCAPI bool isNull() const;
+    LL_PLATVAL_CA(MCAPI, MCNAPI) bool isNull() const;
 
     MCNAPI bool
     isOneOfBlockInstances(::std::vector<::std::reference_wrapper<::HashedString const>> const& blockTypeIds) const;
@@ -279,29 +279,30 @@ public:
         bool                                                                    useItemLookup
     ) const;
 
-    MCAPI bool isPotionItem() const;
+    LL_PLATVAL_CA(MCAPI, MCNAPI) bool isPotionItem() const;
 
-    MCAPI bool isStackable() const;
+    LL_PLATVAL_CA(MCAPI, MCNAPI) bool isStackable() const;
 
-    MCAPI bool isStackable(::ItemStackBase const& other) const;
+    LL_PLATVAL_CA(MCAPI, MCNAPI) bool isStackable(::ItemStackBase const& other) const;
 
 #ifdef LL_PLAT_C
     MCNAPI bool isTransparentAttachable() const;
 #endif
 
-    MCAPI bool matchesEitherWearableCase(::CompoundTag const* userData) const;
+    LL_PLATVAL_CA(MCAPI, MCNAPI) bool matchesEitherWearableCase(::CompoundTag const* userData) const;
 
     MCAPI bool matchesItem(::ItemStackBase const& other) const;
 
-    MCAPI ::ItemStackBase& operator=(::ItemStackBase const& rhs);
+    LL_PLATVAL_CA(MCAPI, MCNAPI)::ItemStackBase& operator=(::ItemStackBase const& rhs);
 
-    MCAPI void resetHoverName();
+    LL_PLATVAL_CA(MCAPI, MCNAPI) void resetHoverName();
 
-    MCAPI bool sameItem(::ItemStackBase const& other, ::ItemStackBase::ComparisonOptions const& options) const;
+    LL_PLATVAL_CA(MCAPI, MCNAPI)
+    bool sameItem(::ItemStackBase const& other, ::ItemStackBase::ComparisonOptions const& options) const;
 
-    MCAPI ::std::unique_ptr<::CompoundTag> save(::SaveContext const& saveContext) const;
+    LL_PLATVAL_CA(MCAPI, MCNAPI)::std::unique_ptr<::CompoundTag> save(::SaveContext const& saveContext) const;
 
-    MCAPI void saveEnchantsToUserData(::ItemEnchants const& enchant);
+    LL_PLATVAL_CA(MCAPI, MCNAPI) void saveEnchantsToUserData(::ItemEnchants const& enchant);
 
 #ifdef LL_PLAT_S
     MCNAPI bool sendEventTriggered(::std::string const& event, ::RenderParams const& params);
@@ -313,11 +314,11 @@ public:
 
     MCNAPI void setChargedItem(::ItemInstance const& instance, bool isSwapping);
 
-    MCAPI void setCustomLore(::std::vector<::std::string> const& lore);
+    LL_PLATVAL_CA(MCAPI, MCNAPI) void setCustomLore(::std::vector<::std::string> const& lore);
 
-    MCAPI void setCustomName(::Bedrock::Safety::RedactableString const& name);
+    LL_PLATVAL_CA(MCAPI, MCNAPI) void setCustomName(::Bedrock::Safety::RedactableString const& name);
 
-    MCAPI void setDynamicProperty(
+    LL_PLATVAL_CA(MCAPI, MCNAPI) void setDynamicProperty(
         ::std::string const&                                              key,
         ::std::variant<double, float, bool, ::std::string, ::Vec3> const& value,
         ::std::string const&                                              collectionName
@@ -325,15 +326,15 @@ public:
 
     MCNAPI void setJustBrewed(bool justBrewed);
 
-    MCAPI void setRepairCost(int cost);
+    LL_PLATVAL_CA(MCAPI, MCNAPI) void setRepairCost(int cost);
 
-    MCAPI void setUnbreakable(bool isUnbreakable);
+    LL_PLATVAL_CA(MCAPI, MCNAPI) void setUnbreakable(bool isUnbreakable);
 
-    MCAPI void setUserData(::std::unique_ptr<::CompoundTag> tag);
+    LL_PLATVAL_CA(MCAPI, MCNAPI) void setUserData(::std::unique_ptr<::CompoundTag> tag);
 
     MCNAPI bool shouldVanish() const;
 
-    MCAPI void startCooldown(::Player& player, ::SharedTypes::ItemCooldownType type) const;
+    LL_PLATVAL_CA(MCAPI, MCNAPI) void startCooldown(::Player& player, ::SharedTypes::ItemCooldownType type) const;
     // NOLINTEND
 
 public:
@@ -371,7 +372,7 @@ public:
 
     MCNAPI static ::std::string const& TAG_DISPLAY_NAME();
 
-    MCAPI static ::std::string const& TAG_ENCHANTS();
+    LL_PLATVAL_CA(MCAPI, MCNAPI) static ::std::string const& TAG_ENCHANTS();
 
     MCNAPI static ::std::string const& TAG_LORE();
 
@@ -395,27 +396,28 @@ public:
 
     MCNAPI void* $constructor(::ItemStackBase const& rhs);
 
-    MCAPI void* $constructor(::Block const& block, int count, ::CompoundTag const* _userData);
+    LL_PLATVAL_CA(MCAPI, MCNAPI) void* $constructor(::Block const& block, int count, ::CompoundTag const* _userData);
 
     MCNAPI void* $constructor(::Item const& item, int count, int auxValue, ::CompoundTag const* _userData);
 
-    MCAPI void* $constructor(::std::string_view name, int count, int auxValue, ::CompoundTag const* _userData);
+    LL_PLATVAL_CA(MCAPI, MCNAPI)
+    void* $constructor(::std::string_view name, int count, int auxValue, ::CompoundTag const* _userData);
     // NOLINTEND
 
 public:
     // destructor thunk
     // NOLINTBEGIN
-    MCAPI void $destructor();
+    LL_PLATVAL_CA(MCAPI, MCNAPI) void $destructor();
     // NOLINTEND
 
 public:
     // virtual function thunks
     // NOLINTBEGIN
-    MCAPI void $setNull(::std::optional<::std::string> reason);
+    LL_PLATVAL_CA(MCAPI, MCNAPI) void $setNull(::std::optional<::std::string> reason);
 
-    MCAPI ::std::string $toString() const;
+    LL_PLATVAL_CA(MCAPI, MCNAPI)::std::string $toString() const;
 
-    MCAPI ::std::string $toDebugString() const;
+    LL_PLATVAL_CA(MCAPI, MCNAPI)::std::string $toDebugString() const;
 
 
     // NOLINTEND

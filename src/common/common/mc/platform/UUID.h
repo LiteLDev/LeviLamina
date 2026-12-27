@@ -41,7 +41,7 @@ public:
 public:
     // member functions
     // NOLINTBEGIN
-    MCFOLD ::std::string asString() const;
+    LL_PLATVAL_CA(MCFOLD, MCAPI)::std::string asString() const;
     // NOLINTEND
 
 public:
@@ -53,7 +53,7 @@ public:
 public:
     // static variables
     // NOLINTBEGIN
-    MCAPI static ::mce::UUID& EMPTY();
+    LL_PLATVAL_CA(MCAPI, MCNAPI) static ::mce::UUID& EMPTY();
 
     MCNAPI static uint64& STRING_LENGTH();
     // NOLINTEND

@@ -279,7 +279,7 @@ public:
         }
     }
 
-    MCAPI uint64 hash() const;
+    LL_PLATVAL_CA(MCAPI, MCNAPI) uint64 hash() const;
     // NOLINTEND
 };
 

@@ -289,9 +289,11 @@ public:
         return defaultValue;
     }
 
+#if !defined(LL_PLAT_A)
     Value&       operator[](char const* key) { return operator[](std::string{key}); }
     Value&       operator[](int key) { return operator[](uint(key)); }
     Value const& operator[](uint key) const { return operator[](int(key)); }
+#endif
 
     Value(Int value) : Value(IntValue) { value_.int_ = value; }
     Value(UInt value) : Value(UintValue) { value_.uint_ = value; }
@@ -313,9 +315,9 @@ public:
 
     MCAPI Value(::Json::ValueType type = NullValue);
 
-    MCAPI Value(char const* value);
+    LL_PLATVAL_CA(MCAPI, MCNAPI) Value(char const* value);
 
-    MCAPI Value(::std::string const& value);
+    LL_PLATVAL_CA(MCAPI, MCNAPI) Value(::std::string const& value);
 
     MCNAPI ::std::vector<::Json::Value*>* _copyArray(::std::vector<::Json::Value*> const& values);
 
@@ -323,9 +325,9 @@ public:
 
     MCNAPI ::Json::Value& _resolveReference(char const* key);
 
-    MCAPI ::Json::Value& append(::Json::Value&& value);
+    LL_PLATVAL_CA(MCAPI, MCNAPI)::Json::Value& append(::Json::Value&& value);
 
-    MCAPI ::Json::Value& append(::Json::Value const& value);
+    LL_PLATVAL_CA(MCAPI, MCNAPI)::Json::Value& append(::Json::Value const& value);
 
     MCAPI bool asBool(bool defaultValue) const;
 
@@ -345,7 +347,7 @@ public:
 
     MCNAPI uint asUInt(uint defaultValue) const;
 
-    MCFOLD ::Json::ValueConstIterator begin() const;
+    LL_PLATVAL_CA(MCFOLD, MCNAPI)::Json::ValueConstIterator begin() const;
 
     MCNAPI ::Json::ValueIterator begin();
 
@@ -353,9 +355,9 @@ public:
 
     MCNAPI int compare(::Json::Value const& other) const;
 
-    MCAPI bool empty() const;
+    LL_PLATVAL_CA(MCAPI, MCNAPI) bool empty() const;
 
-    MCFOLD ::Json::ValueConstIterator end() const;
+    LL_PLATVAL_CA(MCFOLD, MCNAPI)::Json::ValueConstIterator end() const;
 
     MCNAPI ::Json::ValueIterator end();
 
@@ -363,15 +365,15 @@ public:
 
     MCNAPI ::Json::Value get(::std::string const& key, ::Json::Value const& defaultValue) const;
 
-    MCAPI ::Json::Value get(char const* key, ::Json::Value const& defaultValue) const;
+    LL_PLATVAL_CA(MCAPI, MCNAPI)::Json::Value get(char const* key, ::Json::Value const& defaultValue) const;
 
     MCAPI ::std::vector<::std::string> getMemberNames() const;
 
     MCNAPI bool isConvertibleTo(::Json::ValueType other) const;
 
-    MCAPI bool isMember(::std::string const& key) const;
+    LL_PLATVAL_CA(MCAPI, MCNAPI) bool isMember(::std::string const& key) const;
 
-    MCAPI bool isMember(char const* key) const;
+    LL_PLATVAL_CA(MCAPI, MCNAPI) bool isMember(char const* key) const;
 
 #ifdef LL_PLAT_C
     MCNAPI bool isValidIndex(uint index) const;
@@ -383,27 +385,31 @@ public:
 
     MCNAPI bool operator<(::Json::Value const& other) const;
 
-    MCAPI ::Json::Value& operator=(::Json::Value&& other);
+    LL_PLATVAL_CA(MCAPI, MCNAPI)::Json::Value& operator=(::Json::Value&& other);
 
-    MCAPI ::Json::Value& operator=(::Json::Value const& other);
+    LL_PLATVAL_CA(MCAPI, MCNAPI)::Json::Value& operator=(::Json::Value const& other);
 
     MCNAPI bool operator==(::Json::Value const& other) const;
 
     MCNAPI bool operator>(::Json::Value const& other) const;
 
-    MCAPI ::Json::Value const& operator[](int index) const;
+    LL_PLATVAL_CA(MCAPI, MCNAPI)::Json::Value const& operator[](int index) const;
 
     MCAPI ::Json::Value const& operator[](::std::string const& key) const;
 
-    MCAPI ::Json::Value const& operator[](char const* key) const;
+    LL_PLATVAL_CA(MCAPI, MCNAPI)::Json::Value const& operator[](char const* key) const;
 
-    MCAPI ::Json::Value& operator[](uint index);
+    LL_PLATVAL_CA(MCAPI, MCNAPI)::Json::Value& operator[](uint index);
 
-    MCAPI ::Json::Value& operator[](::std::string const& key);
+#if defined(LL_PLAT_A)
+    MCAPI ::Json::Value const& operator[](uint index) const;
+#endif
+
+    LL_PLATVAL_CA(MCAPI, MCNAPI)::Json::Value& operator[](::std::string const& key);
 
     MCNAPI ::Json::Value removeMember(::std::string const& key);
 
-    MCAPI ::Json::Value removeMember(char const* key);
+    LL_PLATVAL_CA(MCAPI, MCNAPI)::Json::Value removeMember(char const* key);
 
     MCNAPI void resize(uint newSize);
 
@@ -435,7 +441,7 @@ public:
 
     MCAPI void* $constructor(::Json::ValueType type);
 
-    MCAPI void* $constructor(::std::string const& value);
+    LL_PLATVAL_CA(MCAPI, MCNAPI) void* $constructor(::std::string const& value);
 
     MCNAPI void* $constructor(int value);
 
@@ -443,7 +449,7 @@ public:
 
     MCNAPI void* $constructor(double value);
 
-    MCAPI void* $constructor(char const* value);
+    LL_PLATVAL_CA(MCAPI, MCNAPI) void* $constructor(char const* value);
 
     MCNAPI void* $constructor(int64 value);
 

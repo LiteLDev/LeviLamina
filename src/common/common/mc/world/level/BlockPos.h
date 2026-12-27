@@ -30,7 +30,7 @@ public:
 
     MCNAPI ::BlockPos south() const;
 
-    MCAPI ::std::string toString() const;
+    LL_PLATVAL_CA(MCAPI, MCNAPI)::std::string toString() const;
 
     MCNAPI ::BlockPos west() const;
     // NOLINTEND
@@ -46,8 +46,8 @@ public:
     // NOLINTBEGIN
     MCNAPI static ::BlockPos const& MAX();
 
-    MCAPI static ::BlockPos const& MIN();
+    LL_PLATVAL_CA(MCAPI, MCNAPI) static ::BlockPos const& MIN();
 
-    MCAPI static ::BlockPos const& ZERO();
+    LL_PLATVAL_CA(MCAPI, MCNAPI) static ::BlockPos const& ZERO();
     // NOLINTEND
 };

@@ -77,7 +77,7 @@ public:
     MCNAPI HitResult(::Vec3 const& startPos, ::Vec3 const& rayDir, ::Actor& entity, ::Vec3 const& pos);
 #endif
 
-    MCAPI ::Actor* getEntity() const;
+    LL_PLATVAL_CA(MCAPI, MCNAPI)::Actor* getEntity() const;
 
 #ifdef LL_PLAT_C
     MCAPI ::HitResult& operator=(::HitResult&&);

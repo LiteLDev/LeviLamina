@@ -177,39 +177,43 @@ public:
 
     MCNAPI void preAiStep();
 
-    MCAPI void setGameTestHelper(::Bedrock::NonOwnerPointer<::gametest::BaseGameTestHelper> gameTestHelper);
+    LL_PLATVAL_CA(MCAPI, MCNAPI)
+    void setGameTestHelper(::Bedrock::NonOwnerPointer<::gametest::BaseGameTestHelper> gameTestHelper);
 
-    MCAPI bool simulateAttack();
+    LL_PLATVAL_CA(MCAPI, MCNAPI) bool simulateAttack();
 
-    MCAPI void simulateChat(::std::string const& message);
+    LL_PLATVAL_CA(MCAPI, MCNAPI) void simulateChat(::std::string const& message);
 
-    MCAPI bool simulateInteract();
+    LL_PLATVAL_CA(MCAPI, MCNAPI) bool simulateInteract();
 
-    MCAPI bool simulateJump();
+    LL_PLATVAL_CA(MCAPI, MCNAPI) bool simulateJump();
 
-    MCAPI void simulateLookAt(::BlockPos const& blockPos, ::sim::LookDuration lookType);
+    LL_PLATVAL_CA(MCAPI, MCNAPI) void simulateLookAt(::BlockPos const& blockPos, ::sim::LookDuration lookType);
 
     MCAPI void simulateLookAt(::Vec3 const& pos, ::sim::LookDuration lookType = sim::LookDuration::Instant);
 
-    MCAPI ::ScriptModuleGameTest::ScriptNavigationResult simulateNavigateToEntity(::Actor& actor, float speed);
+    LL_PLATVAL_CA(MCAPI, MCNAPI)::ScriptModuleGameTest::ScriptNavigationResult simulateNavigateToEntity(
+        ::Actor& actor,
+        float    speed
+    );
 
-    MCAPI ::ScriptModuleGameTest::ScriptNavigationResult
+    LL_PLATVAL_CA(MCAPI, MCNAPI)::ScriptModuleGameTest::ScriptNavigationResult
     simulateNavigateToLocation(::Vec3 const& position, float speed);
 
-    MCAPI void simulateNavigateToLocations(::std::vector<::Vec3>&& positions, float speed);
+    LL_PLATVAL_CA(MCAPI, MCNAPI) void simulateNavigateToLocations(::std::vector<::Vec3>&& positions, float speed);
 
-    MCAPI void simulateSetBodyRotation(float degY);
+    LL_PLATVAL_CA(MCAPI, MCNAPI) void simulateSetBodyRotation(float degY);
 
-    MCAPI bool simulateUseItemInSlot(int slot);
+    LL_PLATVAL_CA(MCAPI, MCNAPI) bool simulateUseItemInSlot(int slot);
 
-    MCAPI bool simulateUseItemInSlotOnBlock(
+    LL_PLATVAL_CA(MCAPI, MCNAPI) bool simulateUseItemInSlotOnBlock(
         int                                   slot,
         ::BlockPos const&                     pos,
         ::ScriptModuleMinecraft::ScriptFacing face,
         ::Vec3 const&                         facePos
     );
 
-    MCAPI bool simulateUseItemOnBlock(
+    LL_PLATVAL_CA(MCAPI, MCNAPI) bool simulateUseItemOnBlock(
         ::ItemStack&                          item,
         ::BlockPos const&                     pos,
         ::ScriptModuleMinecraft::ScriptFacing face,
@@ -277,12 +281,14 @@ public:
 
     MCNAPI ::PlayerMovementSettings const& $getMovementSettings() const;
 
-    MCAPI void
+    LL_PLATVAL_CA(MCAPI, MCNAPI) void
     $teleportTo(::Vec3 const& pos, bool shouldStopRiding, int cause, int sourceEntityType, bool keepVelocity);
 
     MCNAPI int $_getSpawnChunkLimit() const;
 
-    MCAPI ::std::shared_ptr<::ChunkViewSource> $_createChunkSource(::ChunkSource& mainChunkSource);
+    LL_PLATVAL_CA(MCAPI, MCNAPI)::std::shared_ptr<::ChunkViewSource> $_createChunkSource(
+        ::ChunkSource& mainChunkSource
+    );
 
     MCNAPI void $_updateChunkPublisherView(::Vec3 const& position, float minDistance);
 

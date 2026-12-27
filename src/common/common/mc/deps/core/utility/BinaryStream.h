@@ -155,56 +155,57 @@ public:
     // NOLINTBEGIN
     MCAPI void $writeBool(bool value, char const* docFieldName, char const*);
 
-    MCFOLD void $writeByte(uchar value, char const*, char const*);
+    LL_PLATVAL_CA(MCFOLD, MCNAPI) void $writeByte(uchar value, char const*, char const*);
 
-    MCFOLD void $writeSignedByte(schar value, char const*, char const*);
+    LL_PLATVAL_CA(MCFOLD, MCNAPI) void $writeSignedByte(schar value, char const*, char const*);
 
-    MCFOLD void $writeUnsignedShort(ushort value, char const*, char const*);
+    LL_PLATVAL_CA(MCFOLD, MCNAPI) void $writeUnsignedShort(ushort value, char const*, char const*);
 
-    MCFOLD void $writeSignedShort(short value, char const*, char const*);
+    LL_PLATVAL_CA(MCFOLD, MCNAPI) void $writeSignedShort(short value, char const*, char const*);
 
-    MCFOLD void $writeUnsignedInt(uint value, char const*, char const*);
+    LL_PLATVAL_CA(MCFOLD, MCNAPI) void $writeUnsignedInt(uint value, char const*, char const*);
 
-    MCAPI void $writeSignedBigEndianInt(int value, char const*, char const*);
+    LL_PLATVAL_CA(MCAPI, MCNAPI) void $writeSignedBigEndianInt(int value, char const*, char const*);
 
-    MCFOLD void $writeSignedInt(int value, char const*, char const*);
+    LL_PLATVAL_CA(MCFOLD, MCNAPI) void $writeSignedInt(int value, char const*, char const*);
 
-    MCFOLD void $writeUnsignedInt64(uint64 value, char const*, char const*);
+    LL_PLATVAL_CA(MCFOLD, MCAPI) void $writeUnsignedInt64(uint64 value, char const*, char const*);
 
-    MCFOLD void $writeSignedInt64(int64 value, char const*, char const*);
+    LL_PLATVAL_CA(MCFOLD, MCNAPI) void $writeSignedInt64(int64 value, char const*, char const*);
 
-    MCAPI void $writeUnsignedVarInt(uint uvalue, char const* docFieldName, char const*);
+    LL_PLATVAL_CA(MCAPI, MCNAPI) void $writeUnsignedVarInt(uint uvalue, char const* docFieldName, char const*);
 
     MCAPI void $writeUnsignedVarInt64(uint64 uvalue, char const* docFieldName, char const* docFieldNotes);
 
-    MCAPI void $writeVarInt(int value, char const* docFieldName, char const*);
+    LL_PLATVAL_CA(MCAPI, MCNAPI) void $writeVarInt(int value, char const* docFieldName, char const*);
 
-    MCAPI void $writeVarInt64(int64 value, char const* docFieldName, char const* docFieldNotes);
+    LL_PLATVAL_CA(MCAPI, MCNAPI) void $writeVarInt64(int64 value, char const* docFieldName, char const* docFieldNotes);
 
-    MCAPI void $writeDouble(double value, char const*, char const*);
+    LL_PLATVAL_CA(MCAPI, MCNAPI) void $writeDouble(double value, char const*, char const*);
 
-    MCAPI void $writeFloat(float value, char const*, char const*);
+    LL_PLATVAL_CA(MCAPI, MCNAPI) void $writeFloat(float value, char const*, char const*);
 
-    MCAPI void $writeFixedFloat(float value, char const* docFieldName, char const* docFieldNotes, double size);
+    LL_PLATVAL_CA(MCAPI, MCNAPI)
+    void $writeFixedFloat(float value, char const* docFieldName, char const* docFieldNotes, double size);
 
-    MCAPI void $writeNormalizedFloat(float value, char const* docFieldName, char const*);
+    LL_PLATVAL_CA(MCAPI, MCNAPI) void $writeNormalizedFloat(float value, char const* docFieldName, char const*);
 
-    MCAPI void $writeString(::std::string_view value, char const*, char const*);
+    LL_PLATVAL_CA(MCAPI, MCNAPI) void $writeString(::std::string_view value, char const*, char const*);
 
-    MCAPI void $writeIf(
+    LL_PLATVAL_CA(MCAPI, MCNAPI) void $writeIf(
         bool controlValue,
         char const*,
         ::brstd::function_ref<void(::BinaryStream&)> const&                  writeIfTrue,
         ::std::optional<::brstd::function_ref<void(::BinaryStream&)>> const& writeIfFalse
     );
 
-    MCAPI void $writeConditional(
+    LL_PLATVAL_CA(MCAPI, MCNAPI) void $writeConditional(
         char const*                                                          docFieldName,
         ::std::initializer_list<::BinaryStream::ConditionBlock>&&            conditions,
         ::std::optional<::brstd::function_ref<void(::BinaryStream&)>> const& writeDefault
     );
 
-    MCFOLD void $branchingWrite_DEPRECATED(
+    LL_PLATVAL_CA(MCFOLD, MCNAPI) void $branchingWrite_DEPRECATED(
         ::std::function<void(::BinaryStream&, int)>&& branchWriter,
         int                                           controlValue,
         int,
@@ -212,20 +213,20 @@ public:
         char const*
     );
 
-    MCFOLD void $branchingWrite_DEPRECATED(
+    LL_PLATVAL_CA(MCFOLD, MCNAPI) void $branchingWrite_DEPRECATED(
         ::std::function<void(::BinaryStream&, int)>&& branchWriter,
         int                                           controlValue,
         ::std::vector<int> const&,
         char const*
     );
 
-    MCFOLD bool $writeTypeBegin_DocHelper(char const*, char const*, char const*);
+    LL_PLATVAL_CA(MCFOLD, MCNAPI) bool $writeTypeBegin_DocHelper(char const*, char const*, char const*);
 
-    MCFOLD void $writeTypeEnd_DocHelper();
+    LL_PLATVAL_CA(MCFOLD, MCNAPI) void $writeTypeEnd_DocHelper();
 
-    MCFOLD void $writeEnum_DocHelper(char const*, char const*);
+    LL_PLATVAL_CA(MCFOLD, MCNAPI) void $writeEnum_DocHelper(char const*, char const*);
 
-    MCAPI void $_writeArray(
+    LL_PLATVAL_CA(MCAPI, MCNAPI) void $_writeArray(
         ::std::function<void(::BinaryStream&)>&& sizeWriter,
         ::std::function<void(::BinaryStream&)>&& writer,
         char const*,

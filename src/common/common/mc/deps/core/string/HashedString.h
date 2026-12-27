@@ -152,7 +152,7 @@ public:
 
     MCNAPI void* $constructor(char const* str);
 
-    MCNAPI void* $constructor(::std::string_view str);
+    LL_PLATVAL_CA(MCNAPI, MCAPI) void* $constructor(::std::string_view str);
 
     MCNAPI void* $constructor(uint64 hash, char const* str);
     // NOLINTEND
@@ -160,7 +160,7 @@ public:
 public:
     // destructor thunk
     // NOLINTBEGIN
-    MCNAPI void $destructor();
+    LL_PLATVAL_CA(MCNAPI, MCAPI) void $destructor();
     // NOLINTEND
 };
 

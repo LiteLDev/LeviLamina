@@ -558,7 +558,7 @@ public:
     public:
         // member functions
         // NOLINTBEGIN
-        MCAPI Parser(::CommandRegistry const& registry, int version);
+        LL_PLATVAL_CA(MCAPI, MCNAPI) Parser(::CommandRegistry const& registry, int version);
 
         MCNAPI bool _parse(::std::string const& in);
 
@@ -567,23 +567,23 @@ public:
 
         MCNAPI ::std::vector<::std::string> getErrorParams() const;
 
-        MCAPI bool parseCommand(::std::string const& in);
+        LL_PLATVAL_CA(MCAPI, MCNAPI) bool parseCommand(::std::string const& in);
 
         MCNAPI bool parseSelector(::std::string const& in);
 
-        MCAPI ~Parser();
+        LL_PLATVAL_CA(MCAPI, MCNAPI) ~Parser();
         // NOLINTEND
 
     public:
         // constructor thunks
         // NOLINTBEGIN
-        MCAPI void* $constructor(::CommandRegistry const& registry, int version);
+        LL_PLATVAL_CA(MCAPI, MCNAPI) void* $constructor(::CommandRegistry const& registry, int version);
         // NOLINTEND
 
     public:
         // destructor thunk
         // NOLINTBEGIN
-        MCAPI void $destructor();
+        LL_PLATVAL_CA(MCAPI, MCNAPI) void $destructor();
         // NOLINTEND
     };
 
@@ -714,6 +714,7 @@ public:
         std::vector<std::string>&          errorParams
     ) const;
 
+#if !defined(LL_PLAT_A)
     uint64 getEnumData(ParseToken const& token) const {
         auto& values = mEnums[token.type.toIndex()].values;
         return std::lower_bound(
@@ -723,6 +724,7 @@ public:
                    [](auto& pair, auto& child) { return pair.first < child; }
         )->second;
     }
+#endif
 
     template <class T>
     struct ParseRuleFor {
@@ -736,7 +738,7 @@ public:
 public:
     // member functions
     // NOLINTBEGIN
-    MCAPI explicit CommandRegistry(::CommandRegistryArguments args);
+    LL_PLATVAL_CA(MCAPI, MCNAPI) explicit CommandRegistry(::CommandRegistryArguments args);
 
     MCNAPI ::CommandRegistry::Symbol _addChainedSubcommandValuesInternal(
         ::std::string const&                                   name,
@@ -828,7 +830,8 @@ public:
         ::SemanticConstraint                constraints
     );
 
-    MCAPI int addEnumValues(::std::string const& name, ::std::vector<::std::string> const& values);
+    LL_PLATVAL_CA(MCAPI, MCNAPI)
+    int addEnumValues(::std::string const& name, ::std::vector<::std::string> const& values);
 
     MCNAPI void addEnumValuesToExisting(uint index, ::std::vector<::std::pair<uint64, uint64>> const& values);
 
@@ -906,7 +909,7 @@ public:
         ::std::vector<::std::string>&        errorParams
     ) const;
 
-    MCAPI ::std::string describe(::CommandRegistry::Symbol symbol) const;
+    LL_PLATVAL_CA(MCAPI, MCNAPI)::std::string describe(::CommandRegistry::Symbol symbol) const;
 
 #ifdef LL_PLAT_C
     MCNAPI ::std::string describe(
@@ -923,7 +926,7 @@ public:
 
     MCNAPI ::CommandRegistry::Signature const* findCommand(::std::string const& name) const;
 
-    MCFOLD ::CommandRegistry::Signature* findCommand(::std::string const& name);
+    LL_PLATVAL_CA(MCFOLD, MCAPI)::CommandRegistry::Signature* findCommand(::std::string const& name);
 
     MCNAPI void fireCommandParseTableTelemetry(::IMinecraftEventing const& eventing, bool isServer) const;
 
@@ -947,10 +950,14 @@ public:
 
     MCNAPI ::std::string getCommandName(::std::string const& commandLine) const;
 
-    MCAPI ::CommandSyntaxInformation
+    LL_PLATVAL_CA(MCAPI, MCNAPI)::CommandSyntaxInformation
     getCommandOverloadSyntaxInformation(::CommandOrigin const& origin, ::std::string const& commandName) const;
 
     MCNAPI ::CommandStatus getCommandStatus(::std::string const& nameIn) const;
+
+#if defined(LL_PLAT_A)
+    MCAPI uint64 getEnumData(::CommandRegistry::ParseToken const& token) const;
+#endif
 
     MCNAPI ::InvertableFilter<::std::string> getInvertableFilter(::CommandRegistry::ParseToken const& token) const;
 
@@ -1025,7 +1032,7 @@ public:
     );
 #endif
 
-    MCAPI void registerOverload(
+    LL_PLATVAL_CA(MCAPI, MCNAPI) void registerOverload(
         char const*                                     command,
         ::CommandVersion                                version,
         ::std::function<::std::unique_ptr<::Command>()> allocFn,
@@ -1036,7 +1043,7 @@ public:
 
     MCAPI void removeSoftEnumValues(::std::string const& enumName, ::std::vector<::std::string> values);
 
-    MCAPI ::AvailableCommandsPacket serializeAvailableCommands() const;
+    LL_PLATVAL_CA(MCAPI, MCNAPI)::AvailableCommandsPacket serializeAvailableCommands() const;
 
     MCNAPI void setNetworkUpdateCallback(::std::function<void(::Packet const&)> callback);
 
@@ -1052,7 +1059,7 @@ public:
 
     MCAPI ::std::string symbolToString(::CommandRegistry::Symbol symbol) const;
 
-    MCAPI ~CommandRegistry();
+    LL_PLATVAL_CA(MCAPI, MCNAPI) ~CommandRegistry();
     // NOLINTEND
 
 public:
@@ -1062,7 +1069,7 @@ public:
     MCNAPI static ::BlockType const* _getBlockFromCmdParameters(::std::string const& parameters);
 #endif
 
-    MCAPI static ::std::string _removeStringQuotes(::std::string const& str);
+    LL_PLATVAL_CA(MCAPI, MCNAPI) static ::std::string _removeStringQuotes(::std::string const& str);
 
     MCNAPI static ::CommandRegistry::ParseToken*
     collapse(::CommandRegistry::ParseToken& parent, ::CommandRegistry::Symbol symbol);
@@ -1143,13 +1150,13 @@ public:
 public:
     // constructor thunks
     // NOLINTBEGIN
-    MCAPI void* $constructor(::CommandRegistryArguments args);
+    LL_PLATVAL_CA(MCAPI, MCNAPI) void* $constructor(::CommandRegistryArguments args);
     // NOLINTEND
 
 public:
     // destructor thunk
     // NOLINTBEGIN
-    MCAPI void $destructor();
+    LL_PLATVAL_CA(MCAPI, MCNAPI) void $destructor();
     // NOLINTEND
 };
 

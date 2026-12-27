@@ -63,9 +63,9 @@ public:
 public:
     // virtual function thunks
     // NOLINTBEGIN
-    MCAPI void $resolve(::DataDrivenScreenClosedReason resolution);
+    LL_PLATVAL_CA(MCAPI, MCNAPI) void $resolve(::DataDrivenScreenClosedReason resolution);
 
-    MCAPI void $reject(::DataDrivenScreenRejectReason rejection);
+    LL_PLATVAL_CA(MCAPI, MCNAPI) void $reject(::DataDrivenScreenRejectReason rejection);
     // NOLINTEND
 
 public:

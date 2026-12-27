@@ -15,7 +15,9 @@ template <typename T0, typename T1> class BidirectionalUnorderedMap;
 
 class VanillaDimensions {
 public:
+#if !defined(LL_PLAT_A)
     LLNDAPI static std::string toString(DimensionType const& dimension);
+#endif
 
 public:
     // static functions
@@ -35,6 +37,8 @@ public:
 
 #if defined(LL_PLAT_A)
     MCNAPI static int toSerializedInt(::DimensionType const& type);
+
+    MCAPI static ::std::string const toString(::DimensionType const& type);
 #endif
     // NOLINTEND
 

@@ -101,47 +101,47 @@ public:
 public:
     // member functions
     // NOLINTBEGIN
-    MCAPI void append(::CompoundTag const& tag);
+    LL_PLATVAL_CA(MCAPI, MCNAPI) void append(::CompoundTag const& tag);
 
-    MCAPI ::std::unique_ptr<::CompoundTag> clone() const;
+    LL_PLATVAL_CA(MCAPI, MCNAPI)::std::unique_ptr<::CompoundTag> clone() const;
 
-    MCAPI void deepCopy(::CompoundTag const& other);
+    LL_PLATVAL_CA(MCAPI, MCNAPI) void deepCopy(::CompoundTag const& other);
 
-    MCFOLD ::Tag const* get(::std::string_view name) const;
+    LL_PLATVAL_CA(MCFOLD, MCNAPI)::Tag const* get(::std::string_view name) const;
 
-    MCFOLD ::Tag* get(::std::string_view name);
+    LL_PLATVAL_CA(MCFOLD, MCNAPI)::Tag* get(::std::string_view name);
 
-    MCAPI ::std::vector<uchar> const& getByteArray(::std::string_view name) const;
+    LL_PLATVAL_CA(MCAPI, MCNAPI)::std::vector<uchar> const& getByteArray(::std::string_view name) const;
 
     MCNAPI ::Bedrock::Result<void> load(::IDataInput& dis, int depth);
 
-    MCAPI ::Tag& put(::std::string name, ::Tag&& tag);
+    LL_PLATVAL_CA(MCAPI, MCNAPI)::Tag& put(::std::string name, ::Tag&& tag);
 
-    MCAPI ::Tag* put(::std::string name, ::std::unique_ptr<::Tag> tag);
+    LL_PLATVAL_CA(MCAPI, MCNAPI)::Tag* put(::std::string name, ::std::unique_ptr<::Tag> tag);
 
-    MCAPI void putBoolean(::std::string name, bool val);
+    LL_PLATVAL_CA(MCAPI, MCNAPI) void putBoolean(::std::string name, bool val);
 
-    MCAPI uchar& putByte(::std::string name, uchar value);
+    LL_PLATVAL_CA(MCAPI, MCNAPI) uchar& putByte(::std::string name, uchar value);
 
-    MCAPI ::std::vector<uchar>& putByteArray(::std::string name, ::std::vector<uchar> mem);
+    LL_PLATVAL_CA(MCAPI, MCNAPI)::std::vector<uchar>& putByteArray(::std::string name, ::std::vector<uchar> mem);
 
-    MCAPI ::CompoundTag& putCompound(::std::string name, ::CompoundTag value);
+    LL_PLATVAL_CA(MCAPI, MCNAPI)::CompoundTag& putCompound(::std::string name, ::CompoundTag value);
 
-    MCAPI ::CompoundTag* putCompound(::std::string name, ::std::unique_ptr<::CompoundTag> value);
+    LL_PLATVAL_CA(MCAPI, MCNAPI)::CompoundTag* putCompound(::std::string name, ::std::unique_ptr<::CompoundTag> value);
 
-    MCAPI float& putFloat(::std::string name, float value);
+    LL_PLATVAL_CA(MCAPI, MCNAPI) float& putFloat(::std::string name, float value);
 
-    MCAPI int& putInt(::std::string name, int value);
+    LL_PLATVAL_CA(MCAPI, MCNAPI) int& putInt(::std::string name, int value);
 
-    MCAPI int64& putInt64(::std::string name, int64 value);
+    LL_PLATVAL_CA(MCAPI, MCNAPI) int64& putInt64(::std::string name, int64 value);
 
-    MCAPI short& putShort(::std::string name, short value);
+    LL_PLATVAL_CA(MCAPI, MCNAPI) short& putShort(::std::string name, short value);
 
-    MCAPI ::std::string& putString(::std::string name, ::std::string value);
+    LL_PLATVAL_CA(MCAPI, MCNAPI)::std::string& putString(::std::string name, ::std::string value);
 
-    MCAPI bool remove(::std::string_view name);
+    LL_PLATVAL_CA(MCAPI, MCNAPI) bool remove(::std::string_view name);
 
-    MCAPI void rename(::std::string_view name, ::std::string newName);
+    LL_PLATVAL_CA(MCAPI, MCNAPI) void rename(::std::string_view name, ::std::string newName);
 
     MCNAPI void write(::IDataOutput& dos, int depth) const;
     // NOLINTEND
@@ -149,7 +149,7 @@ public:
 public:
     // constructor thunks
     // NOLINTBEGIN
-    MCNAPI void* $constructor();
+    LL_PLATVAL_CA(MCNAPI, MCAPI) void* $constructor();
 
     MCNAPI void* $constructor(::CompoundTag&& rhs);
     // NOLINTEND
@@ -157,7 +157,7 @@ public:
 public:
     // destructor thunk
     // NOLINTBEGIN
-    MCNAPI void $destructor();
+    LL_PLATVAL_CA(MCNAPI, MCAPI) void $destructor();
     // NOLINTEND
 
 public:
@@ -167,7 +167,7 @@ public:
 
     MCAPI ::Bedrock::Result<void> $load(::IDataInput& dis);
 
-    MCFOLD ::Tag::Type $getId() const;
+    LL_PLATVAL_CA(MCFOLD, MCAPI)::Tag::Type $getId() const;
 
     MCAPI ::std::string $toString() const;
 

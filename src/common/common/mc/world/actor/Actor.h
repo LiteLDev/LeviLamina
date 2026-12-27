@@ -218,7 +218,9 @@ public:
 
     LLNDAPI AABB const& getAABB() const { return mBuiltInComponents.mAABBShapeComponent->mAABB; }
 
+#if !defined(LL_PLAT_A)
     LLAPI static ::Actor* tryGetFromEntity(::EntityContext& entity, bool includeRemoved);
+#endif
 
     [[nodiscard]] Level& getLevel() const { return *reinterpret_cast<Level*>(mLevel); }
 
@@ -230,17 +232,23 @@ public:
 
     [[nodiscard]] bool hasCategory(ActorCategory category) const { return (mCategories & category) == category; }
 
+#if !defined(LL_PLAT_A)
     LLNDAPI ::DimensionType getDimensionId() const;
+#endif
 
     [[nodiscard]] inline bool isType(::ActorType type) const { return getEntityTypeId() == type; }
 
+#if !defined(LL_PLAT_A)
     LLNDAPI bool isPlayer() const;
+#endif
 
     [[nodiscard]] inline bool isClientSide() const { return !mLevel; }
 
     LLNDAPI bool isTouchingDamageBlock() const;
 
+#if !defined(LL_PLAT_A)
     LLNDAPI int getHealth() const;
+#endif
 
     LLNDAPI int getMaxHealth() const;
 
@@ -944,6 +952,10 @@ public:
 
     MCAPI ::Dimension& getDimension() const;
 
+#if defined(LL_PLAT_A)
+    MCAPI ::DimensionType getDimensionId() const;
+#endif
+
     LL_PLATVAL_CA(MCFOLD, MCNAPI)::BlockSource& getDimensionBlockSource() const;
 
     LL_PLATVAL_CA(MCFOLD, MCNAPI)::BlockSource const& getDimensionBlockSourceConst() const;
@@ -952,7 +964,7 @@ public:
     MCNAPI ::Dimension const& getDimensionConst() const;
 #endif
 
-    MCAPI ::MobEffectInstance const* getEffect(::MobEffect const& effect) const;
+    LL_PLATVAL_CA(MCAPI, MCNAPI)::MobEffectInstance const* getEffect(::MobEffect const& effect) const;
 
 #if defined(LL_PLAT_A)
     MCNAPI ::MobEffectInstance const* getEffect(::MobEffectIds effectId) const;
@@ -996,6 +1008,7 @@ public:
     LL_PLATVAL_CA(MCAPI, MCNAPI)::Actor* getFirstPassenger() const;
 
 #if defined(LL_PLAT_A)
+    MCAPI int getHealth() const;
 
     MCNAPI ::mce::Color const& getHurtColor() const;
 
@@ -1436,6 +1449,8 @@ public:
 #endif
 
 #if defined(LL_PLAT_A)
+    MCAPI bool isPlayer() const;
+
     MCNAPI bool isPlayingDead() const;
 
     MCNAPI bool isPowered() const;
@@ -1473,13 +1488,13 @@ public:
     MCNAPI bool isSwimmer() const;
 #endif
 
-    MCAPI bool isTame() const;
+    LL_PLATVAL_CA(MCAPI, MCNAPI) bool isTame() const;
 
 #if defined(LL_PLAT_A)
     MCNAPI bool isTickingEntity() const;
 #endif
 
-    MCAPI bool isUnderLiquid(::SharedTypes::v1_26_20::MaterialType type) const;
+    LL_PLATVAL_CA(MCAPI, MCNAPI) bool isUnderLiquid(::SharedTypes::v1_26_20::MaterialType type) const;
 
     LL_PLATVAL_CA(MCAPI, MCNAPI) bool isTrading() const;
 
@@ -2051,6 +2066,10 @@ public:
     MCNAPI static ::Actor const* tryGetFromComponent(::ActorOwnerComponent const& component, bool includeRemoved);
 
     MCNAPI static ::Actor* tryGetFromComponent(::ActorOwnerComponent& component, bool includeRemoved);
+
+#if defined(LL_PLAT_A)
+    MCAPI static ::Actor* tryGetFromEntity(::EntityContext& entity, bool const includeRemoved);
+#endif
 
     MCNAPI static ::Actor const* tryGetFromEntity(::EntityContext const& entity, bool const includeRemoved);
 #endif

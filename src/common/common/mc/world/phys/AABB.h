@@ -104,7 +104,7 @@ public:
 
     MCNAPI ::AABB cloneAndFloor(float offsetMin, float offsetMax) const;
 
-    MCAPI ::AABB cloneAndGrow(::Vec3 const& distance) const;
+    LL_PLATVAL_CA(MCAPI, MCNAPI)::AABB cloneAndGrow(::Vec3 const& distance) const;
 
     MCAPI ::AABB cloneAndGrow(float radius) const;
 
@@ -114,7 +114,7 @@ public:
 
     MCNAPI ::AABB cloneAndTranslate(::Vec3 const& offset) const;
 
-    MCAPI float distanceTo(::AABB const& aabb) const;
+    LL_PLATVAL_CA(MCAPI, MCNAPI) float distanceTo(::AABB const& aabb) const;
 
     MCNAPI bool intersectSegment(
         ::Vec3 const& segmentBegin,
@@ -144,7 +144,7 @@ public:
     // NOLINTBEGIN
     MCNAPI static ::AABB const& BLOCK_SHAPE();
 
-    MCAPI static ::AABB const& BOX_AT_ORIGIN_WITH_NO_VOLUME();
+    LL_PLATVAL_CA(MCAPI, MCNAPI) static ::AABB const& BOX_AT_ORIGIN_WITH_NO_VOLUME();
     // NOLINTEND
 
 public:

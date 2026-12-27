@@ -54,11 +54,11 @@ public:
     // NOLINTBEGIN
     MCNAPI ValueIteratorBase(::Json::ValueIteratorBase const& other);
 
-    MCAPI ::Json::Value& deref() const;
+    LL_PLATVAL_CA(MCAPI, MCNAPI)::Json::Value& deref() const;
 
-    MCAPI void increment();
+    LL_PLATVAL_CA(MCAPI, MCNAPI) void increment();
 
-    MCAPI bool isEqual(::Json::ValueIteratorBase const& other) const;
+    LL_PLATVAL_CA(MCAPI, MCNAPI) bool isEqual(::Json::ValueIteratorBase const& other) const;
 
     MCNAPI char const* memberName() const;
     // NOLINTEND

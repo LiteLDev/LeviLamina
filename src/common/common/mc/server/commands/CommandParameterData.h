@@ -52,10 +52,12 @@ public:
     // NOLINTEND
 
 public:
+#if !defined(LL_PLAT_A)
     void addOptions(::CommandParameterOption option) {
         using T  = std::underlying_type_t<::CommandParameterOption>;
         mOptions = static_cast<::CommandParameterOption>((T)option | (T)mOptions);
     }
+#endif
 
     CommandParameterData() = default;
 
@@ -77,6 +79,14 @@ public:
 
     CommandParameterData(CommandParameterData const&)            = default;
     CommandParameterData& operator=(CommandParameterData const&) = default;
+
+public:
+    // member functions
+    // NOLINTBEGIN
+#if defined(LL_PLAT_A)
+    MCAPI ::CommandParameterData& addOptions(::CommandParameterOption options);
+#endif
+    // NOLINTEND
 
 public:
     // destructor thunk

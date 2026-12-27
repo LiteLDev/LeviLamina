@@ -46,25 +46,25 @@ public:
 public:
     // destructor thunk
     // NOLINTBEGIN
-    MCAPI void $destructor();
+    LL_PLATVAL_CA(MCAPI, MCNAPI) void $destructor();
     // NOLINTEND
 
 public:
     // virtual function thunks
     // NOLINTBEGIN
-    MCAPI void $write(::IDataOutput& dos) const;
+    LL_PLATVAL_CA(MCAPI, MCNAPI) void $write(::IDataOutput& dos) const;
 
-    MCAPI ::Bedrock::Result<void> $load(::IDataInput& dis);
+    LL_PLATVAL_CA(MCAPI, MCNAPI)::Bedrock::Result<void> $load(::IDataInput& dis);
 
-    MCFOLD ::Tag::Type $getId() const;
+    LL_PLATVAL_CA(MCFOLD, MCNAPI)::Tag::Type $getId() const;
 
-    MCAPI ::std::string $toString() const;
+    LL_PLATVAL_CA(MCAPI, MCNAPI)::std::string $toString() const;
 
-    MCAPI ::std::unique_ptr<::Tag> $copy() const;
+    LL_PLATVAL_CA(MCAPI, MCNAPI)::std::unique_ptr<::Tag> $copy() const;
 
-    MCAPI bool $equals(::Tag const& rhs) const;
+    LL_PLATVAL_CA(MCAPI, MCNAPI) bool $equals(::Tag const& rhs) const;
 
-    MCFOLD uint64 $hash() const;
+    LL_PLATVAL_CA(MCFOLD, MCNAPI) uint64 $hash() const;
 
 
     // NOLINTEND

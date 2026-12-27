@@ -74,9 +74,9 @@ public:
 public:
     // member functions
     // NOLINTBEGIN
-    MCAPI MolangScriptArg(::MolangScriptArg const& other);
+    LL_PLATVAL_CA(MCAPI, MCNAPI) MolangScriptArg(::MolangScriptArg const& other);
 
-    MCAPI ::MolangScriptArg& operator=(::MolangScriptArg&& other);
+    LL_PLATVAL_CA(MCAPI, MCNAPI)::MolangScriptArg& operator=(::MolangScriptArg&& other);
 
     MCNAPI void reportGetFailure() const;
     // NOLINTEND
@@ -88,7 +88,7 @@ public:
 
     MCNAPI static ::MolangScriptArg const& mDefaultReturnValue_emptyStringHash();
 
-    MCAPI static ::MolangScriptArg const& mDefaultReturnValue_float0();
+    LL_PLATVAL_CA(MCAPI, MCNAPI) static ::MolangScriptArg const& mDefaultReturnValue_float0();
 
     MCNAPI static ::MolangScriptArg const& mDefaultReturnValue_float1();
 
@@ -102,7 +102,7 @@ public:
 public:
     // constructor thunks
     // NOLINTBEGIN
-    MCAPI void* $constructor(::MolangScriptArg const& other);
+    LL_PLATVAL_CA(MCAPI, MCNAPI) void* $constructor(::MolangScriptArg const& other);
     // NOLINTEND
 };
 
