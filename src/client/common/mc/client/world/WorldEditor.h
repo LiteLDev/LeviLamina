@@ -98,7 +98,11 @@ public:
 
     virtual void onLevelUpdated(::std::string const& levelId) /*override*/;
 
+#if defined(LL_PLAT_A)
+    virtual ~WorldEditor() /*override*/;
+#else
     virtual ~WorldEditor() /*override*/ = default;
+#endif
     // NOLINTEND
 
 public:

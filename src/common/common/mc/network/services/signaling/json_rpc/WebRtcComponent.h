@@ -36,7 +36,11 @@ public:
     // NOLINTBEGIN
     virtual void initialize(::std::shared_ptr<::JsonRpc::JsonRpcProvider> provider) /*override*/;
 
+#if defined(LL_PLAT_A)
+    virtual ~WebRtcComponent() /*override*/;
+#else
     virtual ~WebRtcComponent() /*override*/ = default;
+#endif
     // NOLINTEND
 
 public:

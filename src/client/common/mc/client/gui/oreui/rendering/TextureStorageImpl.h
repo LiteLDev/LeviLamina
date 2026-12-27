@@ -250,7 +250,11 @@ public:
     ) /*override*/;
 #endif
 
+#if defined(LL_PLAT_A)
+    virtual ~TextureStorageImpl() /*override*/;
+#else
     virtual ~TextureStorageImpl() /*override*/ = default;
+#endif
     // NOLINTEND
 
 public:

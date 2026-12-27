@@ -56,7 +56,11 @@ public:
 
     virtual ::OreUI::ProfileImageState getProfileImageState(::Social::ProfileImageOptions const& options) /*override*/;
 
+#if defined(LL_PLAT_A)
+    virtual ~ResourceAllowList() /*override*/;
+#else
     virtual ~ResourceAllowList() /*override*/ = default;
+#endif
     // NOLINTEND
 
 public:

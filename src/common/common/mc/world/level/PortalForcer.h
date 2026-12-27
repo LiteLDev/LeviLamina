@@ -55,7 +55,11 @@ public:
 
     virtual void serialize(::CompoundTag& tag) const /*override*/;
 
+#if defined(LL_PLAT_A)
+    virtual ~PortalForcer() /*override*/;
+#else
     virtual ~PortalForcer() /*override*/ = default;
+#endif
     // NOLINTEND
 
 public:
