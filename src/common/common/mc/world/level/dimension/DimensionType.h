@@ -31,10 +31,8 @@ struct std::hash<DimensionType> {
         return std::hash<int>()(dimensionType.mValue);
     }
 };
-#if !defined(LL_PLAT_A)
 
 // clang-format off
 template <>
 MCAPI ::ll::type_id_ref Bedrock::typeid_storage_impl<class CommandRegistry, ::DimensionType>();
 // clang-format on
-#endif
