@@ -1,6 +1,8 @@
 #pragma once
 
 #include "mc/_HeaderOutputPredefine.h"
+#include "mc/deps/input/FloatControlOption.h"
+#include "mc/deps/input/PointControlOption.h"
 
 // auto generated forward declare list
 // clang-format off

@@ -1,6 +1,7 @@
 #pragma once
 
 #include "mc/_HeaderOutputPredefine.h"
+#include "mc/client/network/realms/Content.h"
 
 // auto generated inclusion list
 #include "mc/client/gui/screens/models/PackManagerContentSourceImpl.h"

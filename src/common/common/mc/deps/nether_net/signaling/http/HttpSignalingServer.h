@@ -1,6 +1,7 @@
 #pragma once
 
 #include "mc/_HeaderOutputPredefine.h"
+#include "mc/deps/nether_net/signaling/MessageReceived.h"
 
 // auto generated inclusion list
 #include "mc/deps/core/utility/pub_sub/Publisher.h"

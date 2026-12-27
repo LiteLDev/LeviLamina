@@ -1,6 +1,7 @@
 #pragma once
 
 #include "mc/_HeaderOutputPredefine.h"
+#include "mc/client/renderer/actor/DataDrivenRenderer_tempComponent.h"
 
 // auto generated inclusion list
 #include "mc/client/renderer/actor/ActorRenderer.h"

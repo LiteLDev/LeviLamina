@@ -1,6 +1,7 @@
 #pragma once
 
 #include "mc/_HeaderOutputPredefine.h"
+#include "mc/world/level/storage/loot/LootPool.h"
 
 // auto generated forward declare list
 // clang-format off

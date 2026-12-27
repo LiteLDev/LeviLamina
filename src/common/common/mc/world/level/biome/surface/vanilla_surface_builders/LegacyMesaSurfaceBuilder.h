@@ -1,6 +1,9 @@
 #pragma once
 
 #include "mc/_HeaderOutputPredefine.h"
+#if defined(LL_PLAT_A)
+#include "mc/world/level/levelgen/synth/PerlinSimplexNoise.h"
+#endif
 
 // auto generated inclusion list
 #include "mc/world/level/biome/surface/ISurfaceBuilder.h"

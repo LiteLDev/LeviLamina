@@ -1,6 +1,9 @@
 #pragma once
 
 #include "mc/_HeaderOutputPredefine.h"
+#include "mc/scripting/data_sync/DataStoreChange.h"
+#include "mc/scripting/data_sync/DataStoreRemoval.h"
+#include "mc/scripting/data_sync/DataStoreUpdate.h"
 
 // auto generated forward declare list
 // clang-format off

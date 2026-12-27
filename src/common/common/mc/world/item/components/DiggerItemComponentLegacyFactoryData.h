@@ -1,6 +1,9 @@
 #pragma once
 
 #include "mc/_HeaderOutputPredefine.h"
+#if defined(LL_PLAT_A)
+#include "mc/world/item/components/DiggerBlockTypeInfo.h"
+#endif
 
 // auto generated inclusion list
 #if !defined(LL_PLAT_A)

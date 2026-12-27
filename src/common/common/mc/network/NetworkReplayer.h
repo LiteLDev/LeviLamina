@@ -1,6 +1,8 @@
 #pragma once
 
 #include "mc/_HeaderOutputPredefine.h"
+#include "mc/network/NetworkSessionOwner.h"
+#include "mc/network/PacketReplayNetworkHandler.h"
 
 // auto generated inclusion list
 #include "mc/deps/application/AppPlatformListener.h"

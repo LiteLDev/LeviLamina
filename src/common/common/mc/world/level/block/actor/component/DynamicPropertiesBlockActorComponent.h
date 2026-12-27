@@ -1,6 +1,9 @@
 #pragma once
 
 #include "mc/_HeaderOutputPredefine.h"
+#if defined(LL_PLAT_A)
+#include "mc/world/persistence/lean_dynamic_property/String.h"
+#endif
 
 // auto generated inclusion list
 #if !defined(LL_PLAT_A)

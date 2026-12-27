@@ -1,6 +1,7 @@
 #pragma once
 
 #include "mc/_HeaderOutputPredefine.h"
+#include "mc/client/gui/oreui/binding/queries/menus/layout/LinksToObject.h"
 
 // auto generated inclusion list
 #include "mc/client/gui/oreui/binding/properties/Property.h"
