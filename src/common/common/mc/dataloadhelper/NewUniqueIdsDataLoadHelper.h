@@ -74,7 +74,7 @@ public:
     // member functions
     // NOLINTBEGIN
 #if defined(LL_PLAT_A)
-    MCNAPI explicit NewUniqueIdsDataLoadHelper(::ILevel& level);
+    MCAPI explicit NewUniqueIdsDataLoadHelper(::ILevel& level);
 #endif
     // NOLINTEND
 
@@ -96,14 +96,14 @@ public:
     // constructor thunks
     // NOLINTBEGIN
 #if defined(LL_PLAT_A)
-    MCNAPI void* $constructor(::ILevel& level);
+    MCAPI void* $constructor(::ILevel& level);
 #endif
     // NOLINTEND
 
 public:
     // destructor thunk
     // NOLINTBEGIN
-    LL_PLATVAL_CA(MCAPI, MCNAPI) void $destructor();
+    MCAPI void $destructor();
     // NOLINTEND
 
 public:
@@ -111,7 +111,7 @@ public:
     // NOLINTBEGIN
     LL_PLATVAL_CA(MCFOLD, MCNAPI)::Vec3 $loadPosition(::Vec3 const& position);
 
-    LL_PLATVAL_CA(MCFOLD, MCNAPI)::BlockPos $loadBlockPosition(::BlockPos const& blockPos);
+    LL_PLATVAL_CA(MCFOLD, MCAPI)::BlockPos $loadBlockPosition(::BlockPos const& blockPos);
 
     LL_PLATVAL_CA(MCFOLD, MCNAPI)::BlockPos $loadBlockPositionOffset(::BlockPos const& blockPosOffset);
 

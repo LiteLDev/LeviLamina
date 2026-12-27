@@ -7,12 +7,12 @@
 #include "mc/legacy/ActorUniqueID.h"
 #include "mc/world/actor/ActorCategory.h"
 #include "mc/world/actor/ActorDamageByActorSource.h"
-#include "mc/world/actor/ActorDamageSource.h"
 #include "mc/world/actor/ActorType.h"
 
 // auto generated forward declare list
 // clang-format off
 class Actor;
+class ActorDamageSource;
 class BlockSource;
 // clang-format on
 

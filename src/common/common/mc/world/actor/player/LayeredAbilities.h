@@ -69,10 +69,10 @@ public:
     MCNAPI void forEachLayer(::std::function<void(::AbilitiesLayer, ::Abilities&)> const& callback);
 #endif
 
-    MCNAPI ::Ability const& getAbility(::AbilitiesIndex val) const;
+    LL_PLATVAL_CA(MCNAPI, MCAPI)::Ability const& getAbility(::AbilitiesIndex val) const;
 
 #if defined(LL_PLAT_A)
-    MCNAPI ::Ability& getAbility(::AbilitiesLayer layer, ::AbilitiesIndex val);
+    MCAPI ::Ability& getAbility(::AbilitiesLayer layer, ::AbilitiesIndex val);
 #endif
 
     LL_PLATVAL_CA(MCAPI, MCNAPI) bool getBool(::AbilitiesIndex val) const;
@@ -108,7 +108,7 @@ public:
     LL_PLATVAL_CA(MCAPI, MCNAPI)::LayeredAbilities& operator=(::LayeredAbilities const& rhs);
 
 #if defined(LL_PLAT_A)
-    MCNAPI void setAbility(::AbilitiesIndex val, bool value);
+    MCAPI void setAbility(::AbilitiesIndex val, bool value);
 
     MCNAPI void setAbility(::AbilitiesIndex val, float value);
 

@@ -275,7 +275,7 @@ public:
     MCNAPI ::std::weak_ptr<::EncryptedNetworkPeer> getEncryptedPeerForUser(::NetworkIdentifier const& id);
 #endif
 
-    LL_PLATVAL_CA(MCAPI, MCNAPI)::NetworkPeer* getPeerForUser(::NetworkIdentifier const& id);
+    MCAPI ::NetworkPeer* getPeerForUser(::NetworkIdentifier const& id);
 
 #if defined(LL_PLAT_A)
     MCNAPI ::std::optional<::WebKey> getPeerPublicKey(::NetworkIdentifier const& id) const;

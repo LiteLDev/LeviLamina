@@ -18,7 +18,7 @@ LLNDAPI ::BlockType const* getBlockTypeFromLegacyId(uint id);
 MCNAPI int getBlockTypeLegacyIdFromName(::std::string const& rawName);
 
 #if defined(LL_PLAT_A)
-MCNAPI ::BlockType const* getBlockTypeFromLegacyId(uint id);
+MCAPI ::BlockType const* getBlockTypeFromLegacyId(uint id);
 
 MCNAPI ::Block const* tryGetLegacyState(uint id, uint data);
 #endif

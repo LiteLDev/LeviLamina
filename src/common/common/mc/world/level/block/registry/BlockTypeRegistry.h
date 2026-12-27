@@ -278,7 +278,7 @@ public:
     MCNAPI void forEachBlockType(::brstd::function_ref<bool(::BlockType const&)> callback) const;
 #endif
 
-    LL_PLATVAL_CA(MCAPI, MCNAPI)::HashedString const& getBlockNameFromNameHash(uint64 hash) const;
+    MCAPI ::HashedString const& getBlockNameFromNameHash(uint64 hash) const;
 
     MCNAPI ::std::vector<::std::reference_wrapper<::HashedString const>> const&
     getComplexAliasPostSplitBlockNames(::HashedString const& oldName) const;
@@ -316,7 +316,7 @@ public:
 #if defined(LL_PLAT_A)
     MCNAPI ::BlockType* lookupByName(::HashedString const& name, bool logNotFound);
 
-    MCNAPI ::BlockType const* lookupByName(::HashedString const& name, bool logNotFound) const;
+    MCAPI ::BlockType const* lookupByName(::HashedString const& name, bool logNotFound) const;
 
     MCNAPI ::Block const* lookupByName(
         ::HashedString const&                                                  name,
@@ -366,7 +366,7 @@ public:
     // static functions
     // NOLINTBEGIN
 #if defined(LL_PLAT_A)
-    MCNAPI static ::BlockTypeRegistry const& get();
+    MCAPI static ::BlockTypeRegistry const& get();
 
     MCNAPI static ::BlockTypeRegistry& getMutable();
 

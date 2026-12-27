@@ -26,8 +26,8 @@ public:
 public:
     // member functions
     // NOLINTBEGIN
-    LL_PLATVAL_SC(MCNAPI, MCAPI)
-    void feed(char actionButtonId, schar buttonData, short x, short y, short dx, short dy, bool forceMotionlessPointer);
+    MCAPI void
+    feed(char actionButtonId, schar buttonData, short x, short y, short dx, short dy, bool forceMotionlessPointer);
 
 #if defined(LL_PLAT_A)
     MCNAPI short getX();

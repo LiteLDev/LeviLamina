@@ -44,7 +44,7 @@ public:
     // member functions
     // NOLINTBEGIN
 #if defined(LL_PLAT_A)
-    MCNAPI StructureSettings();
+    MCAPI StructureSettings();
 #endif
 
 #if !defined(LL_PLAT_A)
@@ -164,7 +164,7 @@ public:
     // constructor thunks
     // NOLINTBEGIN
 #if defined(LL_PLAT_A)
-    MCNAPI void* $constructor();
+    MCAPI void* $constructor();
 #endif
     // NOLINTEND
 

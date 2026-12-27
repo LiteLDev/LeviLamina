@@ -737,7 +737,7 @@ public:
 
     LL_PLATVAL_CA(MCAPI, MCNAPI) void _refreshAABB();
 
-    LL_PLATVAL_CA(MCAPI, MCNAPI) void _sendDirtyActorData();
+    MCAPI void _sendDirtyActorData();
 
     MCNAPI void _setActorTypeId(::ActorType type);
 
@@ -898,7 +898,7 @@ public:
     MCNAPI int getActiveEffectCount() const;
 #endif
 
-    LL_PLATVAL_CA(MCAPI, MCNAPI)::ActorDefinitionIdentifier const& getActorIdentifier() const;
+    MCAPI ::ActorDefinitionIdentifier const& getActorIdentifier() const;
 
 #if !defined(LL_PLAT_S)
     MCNAPI ::Matrix getActorToWorldTransform(float frameAlpha, bool useActorRotation, ::Vec3 const& offset) const;
@@ -908,7 +908,7 @@ public:
 
     MCAPI ::Vec3 getAttachPos(::SharedTypes::Legacy::ActorLocation location, float alpha = 0.0f) const;
 
-    LL_PLATVAL_CA(MCAPI, MCNAPI)::AttributeInstanceConstRef getAttribute(::Attribute const& attribute) const;
+    MCAPI ::AttributeInstanceConstRef getAttribute(::Attribute const& attribute) const;
 
 #if !defined(LL_PLAT_S)
     LL_PLATVAL_CA(MCAPI, MCNAPI)::gsl::not_null<::BaseAttributeMap*> getAttributes();
@@ -956,7 +956,7 @@ public:
     MCAPI ::DimensionType getDimensionId() const;
 #endif
 
-    LL_PLATVAL_CA(MCFOLD, MCNAPI)::BlockSource& getDimensionBlockSource() const;
+    LL_PLATVAL_CA(MCFOLD, MCAPI)::BlockSource& getDimensionBlockSource() const;
 
     LL_PLATVAL_CA(MCFOLD, MCNAPI)::BlockSource const& getDimensionBlockSourceConst() const;
 
@@ -1213,7 +1213,7 @@ public:
 
     LL_PLATVAL_CA(MCAPI, MCNAPI) int getVariant() const;
 
-    LL_PLATVAL_CA(MCAPI, MCNAPI)::Actor* getVehicle() const;
+    MCAPI ::Actor* getVehicle() const;
 
 #if defined(LL_PLAT_A)
     MCNAPI ::VehicleUtils::VehicleRootInfo getVehicleRoot() const;
@@ -1644,7 +1644,7 @@ public:
 
     LL_PLATVAL_CA(MCAPI, MCNAPI) bool removeTag(::std::string const& tag);
 
-    LL_PLATVAL_CA(MCAPI, MCNAPI) bool save(::CompoundTag& entityTag) const;
+    MCAPI bool save(::CompoundTag& entityTag) const;
 
 #if defined(LL_PLAT_A)
     MCNAPI void savePersistingTrade(::std::unique_ptr<::CompoundTag> offersTag, int riches);
@@ -1684,7 +1684,7 @@ public:
 
     MCNAPI void setDead(bool isDead);
 
-    LL_PLATVAL_CA(MCAPI, MCNAPI) void setDimension(::WeakRef<::Dimension> weakDimension);
+    MCAPI void setDimension(::WeakRef<::Dimension> weakDimension);
 
 #if defined(LL_PLAT_A)
     MCNAPI void setDoorBreaker(bool breaker);
@@ -1754,7 +1754,7 @@ public:
     MCNAPI void setMoving(bool value);
 #endif
 
-    LL_PLATVAL_CA(MCAPI, MCNAPI) void setNameTag(::std::string const& name);
+    MCAPI void setNameTag(::std::string const& name);
 
 #if defined(LL_PLAT_A)
     MCNAPI void setNameTagVisible(bool visible);

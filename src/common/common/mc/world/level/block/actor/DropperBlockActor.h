@@ -71,7 +71,7 @@ public:
     _tryMoveInItemsAndDepleteStack(::Container& container, ::ItemStack& item, int stackSizeLimit, int slot, int face);
 #endif
 
-    LL_PLATVAL_CA(MCAPI, MCNAPI) static ::Container* getContainerAt(::BlockSource& region, ::Vec3 const& pos);
+    MCAPI static ::Container* getContainerAt(::BlockSource& region, ::Vec3 const& pos);
 
 #if defined(LL_PLAT_C)
     MCAPI static bool _tryMoveInItemsAndDepleteStack(::Container& container, ::ItemStack& item, int slot, int face);

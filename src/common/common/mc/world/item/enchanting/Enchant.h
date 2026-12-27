@@ -269,7 +269,7 @@ public:
 
     MCNAPI static ::std::unordered_map<::std::string, ::SharedTypes::EnchantSlot>& mEnchantSlotTypeNameToEnumMap();
 
-    LL_PLATVAL_CA(MCAPI, MCNAPI) static ::std::vector<::std::unique_ptr<::Enchant>>& mEnchants();
+    MCAPI static ::std::vector<::std::unique_ptr<::Enchant>>& mEnchants();
     // NOLINTEND
 
 public:

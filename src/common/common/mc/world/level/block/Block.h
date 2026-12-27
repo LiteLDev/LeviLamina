@@ -518,7 +518,7 @@ public:
 
     MCNAPI bool hasComparatorSignal() const;
 
-    MCNAPI bool hasProperty(::BlockProperty type) const;
+    MCAPI bool hasProperty(::BlockProperty type) const;
 
     MCNAPI bool const hasRuntimeId() const;
 #endif
@@ -532,7 +532,7 @@ public:
 
     MCNAPI bool ignoreEntitiesOnPistonMove() const;
 
-    MCNAPI bool isAir() const;
+    MCAPI bool isAir() const;
 
     MCNAPI bool isAttachedTo(::BlockSource& region, ::BlockPos const& pos, ::BlockPos& outAttachedTo) const;
 

@@ -78,7 +78,7 @@ public:
 public:
     // member functions
     // NOLINTBEGIN
-    LL_PLATVAL_CA(MCAPI, MCNAPI) ActorDamageSource(::SharedTypes::Legacy::ActorDamageCause cause, ::std::string deathMessageOverride);
+    MCAPI ActorDamageSource(::SharedTypes::Legacy::ActorDamageCause cause, ::std::string deathMessageOverride);
 
 #if defined(LL_PLAT_A)
     MCNAPI ::SharedTypes::Legacy::ActorDamageCause getCause() const;
@@ -136,14 +136,13 @@ public:
 public:
     // constructor thunks
     // NOLINTBEGIN
-    LL_PLATVAL_CA(MCAPI, MCNAPI)
-    void* $constructor(::SharedTypes::Legacy::ActorDamageCause cause, ::std::string deathMessageOverride);
+    MCAPI void* $constructor(::SharedTypes::Legacy::ActorDamageCause cause, ::std::string deathMessageOverride);
     // NOLINTEND
 
 public:
     // destructor thunk
     // NOLINTBEGIN
-    LL_PLATVAL_CA(MCAPI, MCNAPI) void $destructor();
+    MCAPI void $destructor();
     // NOLINTEND
 
 public:

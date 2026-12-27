@@ -113,7 +113,10 @@ public:
     MCNAPI StructureTemplate(::StructureTemplate&& other);
 #endif
 
-    LL_PLATVAL_CA(MCAPI, MCNAPI) StructureTemplate(::std::string_view name, ::Bedrock::NonOwnerPointer<::IUnknownBlockTypeRegistry> unknownBlockRegistry);
+    MCAPI StructureTemplate(
+        ::std::string_view                                      name,
+        ::Bedrock::NonOwnerPointer<::IUnknownBlockTypeRegistry> unknownBlockRegistry
+    );
 
     LL_PLATVAL_CA(MCAPI, MCNAPI)
     void _fillBlockInfo(
@@ -161,8 +164,7 @@ public:
         bool ignoreJigsawBlocks
     ) const;
 
-    LL_PLATVAL_CA(MCAPI, MCNAPI)
-    void fillFromWorld(
+    MCAPI void fillFromWorld(
         ::BlockSource&             region,
         ::BlockPos const&          capturePosition,
         ::StructureSettings const& structureSettings
@@ -198,8 +200,7 @@ public:
         ::BoundingBox              overlapBB
     ) const;
 
-    LL_PLATVAL_CA(MCAPI, MCNAPI)
-    void placeInWorld(
+    MCAPI void placeInWorld(
         ::BlockSource&                  region,
         ::BlockPalette const&           globalBlockPalette,
         ::BlockPos const&               position,
@@ -288,8 +289,7 @@ public:
     MCNAPI void* $constructor(::StructureTemplate&& other);
 #endif
 
-    LL_PLATVAL_CA(MCAPI, MCNAPI)
-    void*
+    MCAPI void*
     $constructor(::std::string_view name, ::Bedrock::NonOwnerPointer<::IUnknownBlockTypeRegistry> unknownBlockRegistry);
     // NOLINTEND
 

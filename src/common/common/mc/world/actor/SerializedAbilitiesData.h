@@ -63,7 +63,7 @@ public:
 #endif
 
 #if defined(LL_PLAT_A)
-    MCNAPI SerializedAbilitiesData(::ActorUniqueID const targetPlayer, ::LayeredAbilities const& layeredAbilities);
+    MCAPI SerializedAbilitiesData(::ActorUniqueID const targetPlayer, ::LayeredAbilities const& layeredAbilities);
 #endif
 
 #if !defined(LL_PLAT_A)
@@ -105,7 +105,7 @@ public:
 #endif
 
 #if defined(LL_PLAT_A)
-    MCNAPI void* $constructor(::ActorUniqueID const targetPlayer, ::LayeredAbilities const& layeredAbilities);
+    MCAPI void* $constructor(::ActorUniqueID const targetPlayer, ::LayeredAbilities const& layeredAbilities);
 #endif
     // NOLINTEND
 

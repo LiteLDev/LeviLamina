@@ -469,7 +469,7 @@ public:
     );
 
 #if defined(LL_PLAT_A)
-    MCNAPI void addToTickingQueue(
+    MCAPI void addToTickingQueue(
         ::BlockPos const& pos,
         ::Block const&    block,
         int               tickDelay,
@@ -602,7 +602,7 @@ public:
 #endif
 
 #if defined(LL_PLAT_A)
-    MCNAPI bool findNextTopSolidBlockAbove(::BlockPos& pos);
+    MCAPI bool findNextTopSolidBlockAbove(::BlockPos& pos);
 #endif
 
     LL_PLATVAL_CA(MCAPI, MCNAPI) bool findNextTopSolidBlockUnder(::BlockPos& pos);
@@ -629,7 +629,7 @@ public:
     MCNAPI ::BiomeIdLatticeBatch getBiomeIdsInBatch(::BlockPos const& centerPos, int areaOffset, int gridOffset) const;
 #endif
 
-    LL_PLATVAL_CA(MCFOLD, MCNAPI)::BlockActor* getBlockEntity(::BlockPos const& pos);
+    LL_PLATVAL_CA(MCFOLD, MCAPI)::BlockActor* getBlockEntity(::BlockPos const& pos);
 
     LL_PLATVAL_CA(MCAPI, MCNAPI)::BrightnessPair getBrightnessPair(::BlockPos const& pos) const;
 

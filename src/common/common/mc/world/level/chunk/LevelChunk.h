@@ -511,7 +511,7 @@ public:
     MCNAPI ::std::unique_ptr<::Bedrock::Threading::SharedLock<::std::shared_timed_mutex> const> getBiomesReadLock();
 #endif
 
-    LL_PLATVAL_CA(MCAPI, MCNAPI)::Block const& getBlock(::ChunkBlockPos const& pos) const;
+    MCAPI ::Block const& getBlock(::ChunkBlockPos const& pos) const;
 
 #if defined(LL_PLAT_A)
     MCNAPI ::LevelChunkBlockActorStorage const& getBlockEntities() const;

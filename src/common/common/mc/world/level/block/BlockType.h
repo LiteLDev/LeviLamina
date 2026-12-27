@@ -942,7 +942,7 @@ public:
 #if defined(LL_PLAT_A)
     MCNAPI void forEachAlteredBlockState(::brstd::function_ref<bool(::BlockState const&)> callback) const;
 
-    MCNAPI void forEachBlockPermutation(::brstd::function_ref<bool(::Block const&)> callback) const;
+    MCAPI void forEachBlockPermutation(::brstd::function_ref<bool(::Block const&)> callback) const;
 
     MCNAPI bool forEachBlockPermutationMutable(::brstd::function_ref<bool(::Block&)> callback);
 #endif
@@ -1182,7 +1182,7 @@ public:
         ::Actor const*                actorContext
     ) const;
 
-    LL_PLATVAL_CA(MCAPI, MCNAPI)::Block const* tryGetStateFromLegacyData(ushort data) const;
+    MCAPI ::Block const* tryGetStateFromLegacyData(ushort data) const;
 
     MCNAPI bool updateTallestCollisionShape(
         ::Block const&                                     block,

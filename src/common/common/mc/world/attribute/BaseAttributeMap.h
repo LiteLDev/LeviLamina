@@ -56,7 +56,7 @@ public:
     MCNAPI ::AttributeInstanceRef UnsafePromoteRawRefToAccessRef(::AttributeInstance& rawRef) const;
 #endif
 
-    LL_PLATVAL_CA(MCAPI, MCNAPI) void _onAttributeModified(::AttributeInstance const& attributeInstance);
+    MCAPI void _onAttributeModified(::AttributeInstance const& attributeInstance);
 
 #if !defined(LL_PLAT_S)
     MCNAPI void _onAttributeModifiedDisabled(::AttributeInstance const&);
@@ -80,7 +80,7 @@ public:
 
     LL_PLATVAL_CA(MCAPI, MCNAPI)::AttributeInstanceRef getMutableInstance(::HashedString const& name);
 
-    LL_PLATVAL_AS(MCNAPI, MCAPI)::MutableAttributeWithContext getMutableInstanceWithContext(
+    LL_PLATVAL_SC(MCAPI, MCNAPI)::MutableAttributeWithContext getMutableInstanceWithContext(
         ::Attribute const& attribute
     );
 

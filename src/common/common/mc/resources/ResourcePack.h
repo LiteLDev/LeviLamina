@@ -194,8 +194,7 @@ public:
     MCNAPI ::Core::PathBuffer<::std::string> const& getRelativePathWithinZip() const;
 #endif
 
-    LL_PLATVAL_CA(MCAPI, MCNAPI)
-    bool getResource(::Core::PathView const& resourceName, ::std::string& resourceStream, int subpackIndex) const;
+    MCAPI bool getResource(::Core::PathView const& resourceName, ::std::string& resourceStream, int subpackIndex) const;
 
 #if defined(LL_PLAT_A)
     MCNAPI ::ResourceLocation const& getResourceLocation() const;

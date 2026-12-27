@@ -137,7 +137,7 @@ public:
     MCNAPI bool hasName() const;
 #endif
 
-    LL_PLATVAL_CA(MCAPI, MCNAPI) bool isExpansionAllowed(::CommandOrigin const& origin) const;
+    MCAPI bool isExpansionAllowed(::CommandOrigin const& origin) const;
 
 #if defined(LL_PLAT_A)
     MCNAPI bool isExplicitIdSelector() const;
@@ -193,13 +193,7 @@ public:
 public:
     // static functions
     // NOLINTBEGIN
-#if !defined(LL_PLAT_A)
-    MCAPI static ::Vec3 const getFeetPos(int version, ::Actor const& entity);
-#endif
-
-#if defined(LL_PLAT_A)
-    MCNAPI static ::Vec3 const getFeetPos(int const version, ::Actor const& entity);
-#endif
+    MCAPI static ::Vec3 const getFeetPos(int const version, ::Actor const& entity);
     // NOLINTEND
 
 public:

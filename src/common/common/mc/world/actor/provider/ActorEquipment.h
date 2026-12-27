@@ -14,11 +14,11 @@ namespace ActorEquipment {
 
 // functions
 // NOLINTBEGIN
-LL_PLATVAL_CA(MCFOLD, MCNAPI)::SimpleContainer const& getArmorContainer(::EntityContext const& provider);
+LL_PLATVAL_CA(MCFOLD, MCAPI)::SimpleContainer const& getArmorContainer(::EntityContext const& provider);
 
 LL_PLATVAL_CA(MCFOLD, MCNAPI)::SimpleContainer& getArmorContainer(::EntityContext& provider);
 
-LL_PLATVAL_CA(MCFOLD, MCNAPI)::SimpleContainer const& getHandContainer(::EntityContext const& provider);
+LL_PLATVAL_CA(MCFOLD, MCAPI)::SimpleContainer const& getHandContainer(::EntityContext const& provider);
 
 LL_PLATVAL_CA(MCFOLD, MCNAPI)::SimpleContainer& getHandContainer(::EntityContext& provider);
 

@@ -28,7 +28,7 @@ public:
 #if defined(LL_PLAT_A)
     MCNAPI explicit CommandBlockName(uint64 blockNameHash);
 
-    MCNAPI ::std::string getDescriptionId() const;
+    MCAPI ::std::string getDescriptionId() const;
 
     MCNAPI operator uint64() const;
 #endif

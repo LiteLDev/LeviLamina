@@ -1056,7 +1056,7 @@ public:
     MCNAPI bool forceAllowEating() const;
 #endif
 
-    LL_PLATVAL_CA(MCFOLD, MCNAPI)::LayeredAbilities& getAbilities();
+    LL_PLATVAL_CA(MCFOLD, MCAPI)::LayeredAbilities& getAbilities();
 
     LL_PLATVAL_CA(MCFOLD, MCNAPI)::LayeredAbilities const& getAbilities() const;
 
@@ -1435,7 +1435,7 @@ public:
 
     LL_PLATVAL_CA(MCAPI, MCNAPI) void setChunkRadius(uint chunkRadius);
 
-    LL_PLATVAL_CA(MCAPI, MCNAPI) void setCommandPermissions(::CommandPermissionLevel permissions);
+    MCAPI void setCommandPermissions(::CommandPermissionLevel permissions);
 
     LL_PLATVAL_CA(MCAPI, MCNAPI) void setContainerManagerModel(::std::shared_ptr<::ContainerManagerModel> manager);
 
@@ -1611,11 +1611,11 @@ public:
     // NOLINTBEGIN
     LL_PLATVAL_CA(MCAPI, MCNAPI) static ::Attribute const& EXHAUSTION();
 
-    LL_PLATVAL_CA(MCAPI, MCNAPI) static ::Attribute const& EXPERIENCE();
+    MCAPI static ::Attribute const& EXPERIENCE();
 
-    LL_PLATVAL_CA(MCAPI, MCNAPI) static ::Attribute const& HUNGER();
+    MCAPI static ::Attribute const& HUNGER();
 
-    LL_PLATVAL_CA(MCAPI, MCNAPI) static ::Attribute const& LEVEL();
+    MCAPI static ::Attribute const& LEVEL();
 
     LL_PLATVAL_CA(MCAPI, MCNAPI) static ::Attribute const& SATURATION();
     // NOLINTEND

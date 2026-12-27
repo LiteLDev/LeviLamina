@@ -347,7 +347,7 @@ public:
 
     MCNAPI bool isGamepadDeflectionModeEnabled() const;
 
-    LL_PLATVAL_SC(MCNAPI, MCAPI) void render(::UIRenderContext& uiRenderContext);
+    MCAPI void render(::UIRenderContext& uiRenderContext);
 
     MCNAPI void resize();
 

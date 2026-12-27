@@ -558,7 +558,7 @@ public:
     MCNAPI ::BaseGameVersion const& getRequiredBaseGameVersion() const;
 #endif
 
-    LL_PLATVAL_CA(MCAPI, MCNAPI)::std::string getSerializedName() const;
+    MCAPI ::std::string getSerializedName() const;
 
 #if defined(LL_PLAT_A)
     MCNAPI ::SharedTypes::Legacy::UseAnimation getUseAnimation() const;
@@ -608,7 +608,7 @@ public:
     MCNAPI ::Item& setCreativeGroup(::std::string const& group);
 #endif
 
-    LL_PLATVAL_CA(MCAPI, MCNAPI) void setDamageValue(::ItemStackBase& stack, short newDamage) const;
+    MCAPI void setDamageValue(::ItemStackBase& stack, short newDamage) const;
 
 #if defined(LL_PLAT_A)
     MCNAPI ::Item& setExplodable(bool boom);

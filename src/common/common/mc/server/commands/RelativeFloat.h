@@ -16,7 +16,7 @@ public:
 #if defined(LL_PLAT_A)
     MCAPI RelativeFloat();
 
-    MCNAPI RelativeFloat(float offset, bool relative);
+    MCAPI RelativeFloat(float offset, bool relative);
 
     MCNAPI float getValue(float base) const;
 
@@ -40,7 +40,7 @@ public:
 #if defined(LL_PLAT_A)
     MCAPI void* $constructor();
 
-    MCNAPI void* $constructor(float offset, bool relative);
+    MCAPI void* $constructor(float offset, bool relative);
 #endif
     // NOLINTEND
 };

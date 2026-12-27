@@ -20179,7 +20179,7 @@ MCNAPI ::MCRESULT const& MCRESULT_CommandRequestInitiated();
 
 MCNAPI ::MCRESULT const& MCRESULT_CommandStepFail();
 
-LL_PLATVAL_CA(MCAPI, MCNAPI)::MCRESULT const& MCRESULT_CommandsDisabled();
+MCAPI ::MCRESULT const& MCRESULT_CommandsDisabled();
 
 MCNAPI ::MCRESULT const& MCRESULT_EncryptionRequired();
 

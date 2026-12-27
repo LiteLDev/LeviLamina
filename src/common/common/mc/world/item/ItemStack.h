@@ -232,7 +232,7 @@ public:
 public:
     // static variables
     // NOLINTBEGIN
-    LL_PLATVAL_CA(MCAPI, MCNAPI) static ::ItemStack const& EMPTY_ITEM();
+    MCAPI static ::ItemStack const& EMPTY_ITEM();
     // NOLINTEND
 
 public:

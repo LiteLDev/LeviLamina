@@ -19,7 +19,7 @@ public:
 #if defined(LL_PLAT_A)
     MCNAPI EnchantmentInstance();
 
-    MCNAPI EnchantmentInstance(::Enchant::Type enchantType, int level);
+    MCAPI EnchantmentInstance(::Enchant::Type enchantType, int level);
 
     MCNAPI int getEnchantLevel() const;
 
@@ -49,7 +49,7 @@ public:
 #if defined(LL_PLAT_A)
     MCNAPI void* $constructor();
 
-    MCNAPI void* $constructor(::Enchant::Type enchantType, int level);
+    MCAPI void* $constructor(::Enchant::Type enchantType, int level);
 #endif
     // NOLINTEND
 };
