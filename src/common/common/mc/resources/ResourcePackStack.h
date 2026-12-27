@@ -45,11 +45,13 @@ public:
     ::std::unique_ptr<::PackSourceReport> mPackSourceReport;
     // NOLINTEND
 
+#if !defined(LL_PLAT_A)
 public:
     LLAPI void
     add(PackInstance                                                        packInstance,
         Bedrock::NotNullNonOwnerPtr<::IResourcePackRepository const> const& repo,
         bool                                                                isDependent);
+#endif
 
 public:
     // virtual functions
@@ -78,6 +80,11 @@ public:
 #endif
 
 #if defined(LL_PLAT_A)
+    MCAPI void
+    add(::PackInstance                                                        packInstance,
+        ::Bedrock::NotNullNonOwnerPtr<::IResourcePackRepository const> const& repo,
+        bool                                                                  isDependent);
+
     MCNAPI ::ContentTierIncompatibleReason canSupportPacks(::ContentTierInfo const& contentInfoTier) const;
 
     MCNAPI void clearPackReports();
