@@ -23,13 +23,7 @@ public:
 public:
     // special member functions without symbols
     // NOLINTBEGIN
-#if !defined(LL_PLAT_A)
     ScriptWorldClockTimeMarkerAfterEventIntermediateData(::gsl::not_null<::WorldClock*>, ::HashedString const&);
-#endif
-
-#if defined(LL_PLAT_A)
-    ScriptWorldClockTimeMarkerAfterEventIntermediateData(::gsl::not_null<::WorldClock*> const, ::HashedString const&);
-#endif
     // NOLINTEND
 
 public:

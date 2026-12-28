@@ -244,7 +244,7 @@ public:
     initializeWithLevelStorageManagerConnector(::ILevelStorageManagerConnector& levelStorageManagerConnector);
 
 #if defined(LL_PLAT_A)
-    MCNAPI void setShuttingDown(bool const value);
+    MCNAPI void setShuttingDown(bool value);
 
     MCNAPI ::GridArea<::std::shared_ptr<::LevelChunk>, ::Bedrock::Threading::SharedLockbox> createEmptyView(
         ::ChunkSource::LoadMode                                             lm,
@@ -287,9 +287,7 @@ public:
 public:
     // static variables
     // NOLINTBEGIN
-#if !defined(LL_PLAT_A)
     MCNAPI static bool& gPerfIsClientSide();
-#endif
     // NOLINTEND
 
 public:

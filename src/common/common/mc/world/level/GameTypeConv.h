@@ -18,7 +18,7 @@ MCNAPI ::std::string gameTypeToNonLocString(::GameType type);
 
 MCNAPI ::GameType intToGameType(int id);
 
-MCNAPI ::GameType intToGameTypeForCommands(int const id);
+MCNAPI ::GameType intToGameTypeForCommands(int id);
 #endif
 // NOLINTEND
 

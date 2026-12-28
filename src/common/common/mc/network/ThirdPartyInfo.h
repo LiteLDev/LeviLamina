@@ -27,22 +27,12 @@ public:
 
     MCNAPI ThirdPartyInfo(::ThirdPartyInfo const&);
 
-#if defined(LL_PLAT_C)
+#if !defined(LL_PLAT_S)
     MCNAPI ThirdPartyInfo(
         ::std::unordered_set<::std::string> const& allowListUrls,
         ::std::string                              creatorId,
         ::std::string                              creatorName,
         bool                                       requireXBL,
-        ::std::string const&                       experienceId
-    );
-#endif
-
-#if defined(LL_PLAT_A)
-    MCNAPI ThirdPartyInfo(
-        ::std::unordered_set<::std::string> const& allowListUrls,
-        ::std::string                              creatorId,
-        ::std::string                              creatorName,
-        bool const                                 requireXBL,
         ::std::string const&                       experienceId
     );
 #endif
@@ -109,22 +99,12 @@ public:
 
     MCNAPI void* $constructor(::ThirdPartyInfo const&);
 
-#if defined(LL_PLAT_C)
+#if !defined(LL_PLAT_S)
     MCNAPI void* $constructor(
         ::std::unordered_set<::std::string> const& allowListUrls,
         ::std::string                              creatorId,
         ::std::string                              creatorName,
         bool                                       requireXBL,
-        ::std::string const&                       experienceId
-    );
-#endif
-
-#if defined(LL_PLAT_A)
-    MCNAPI void* $constructor(
-        ::std::unordered_set<::std::string> const& allowListUrls,
-        ::std::string                              creatorId,
-        ::std::string                              creatorName,
-        bool const                                 requireXBL,
         ::std::string const&                       experienceId
     );
 #endif

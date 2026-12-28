@@ -63,7 +63,6 @@ MCNAPI void buildBlurPyramid(
     float threshold
 );
 
-#if defined(LL_PLAT_C)
 MCNAPI void DebugBlit(
     ::dragon::framegraph::Declarator<::dragon::framerenderer::RenderContext>& decl,
     ::dragon::frameobject::IntraFrameAllocatorContainer&                      allocator,
@@ -78,26 +77,7 @@ MCNAPI void DebugBlit(
     ::glm::vec2                                                                                     clipPlanes,
     uchar                                                                                           mipLevel
 );
-#endif
 
-#if defined(LL_PLAT_A)
-MCNAPI void DebugBlit(
-    ::dragon::framegraph::Declarator<::dragon::framerenderer::RenderContext>& decl,
-    ::dragon::frameobject::IntraFrameAllocatorContainer&                      allocator,
-    ::dragon::frameobject::components::MeshFilter const&                      screenQuadFilter,
-    ::dragon::materials::MaterialResourceManager&                             materialResourceManager,
-    ::mce::CheckedResourceService<::dragon::ResolvedMaterialResource>&        materialResourceService,
-    ::dragon::framerenderer::modules::postfx::BufferDebugBlitMode const       debugBlitMode,
-    ::cg::math::Rect<ushort> const&                                           viewport,
-    ::std::string const&                                                      phaseName,
-    ::dragon::framegraph::dependency::BindFramebufferColor<::dragon::framerenderer::RenderContext>& outColor,
-    ::dragon::framegraph::dependency::BindMaterialTexture<::dragon::framerenderer::RenderContext>&  inColor,
-    ::glm::vec2                                                                                     clipPlanes,
-    uchar                                                                                           mipLevel
-);
-#endif
-
-#if defined(LL_PLAT_C)
 MCNAPI void DebugBlitUint(
     ::dragon::framegraph::Declarator<::dragon::framerenderer::RenderContext>& decl,
     ::dragon::frameobject::IntraFrameAllocatorContainer&                      allocator,
@@ -111,25 +91,7 @@ MCNAPI void DebugBlitUint(
     ::dragon::framegraph::dependency::BindMaterialTexture<::dragon::framerenderer::RenderContext>&  inColor,
     ::glm::vec2                                                                                     clipPlanes
 );
-#endif
 
-#if defined(LL_PLAT_A)
-MCNAPI void DebugBlitUint(
-    ::dragon::framegraph::Declarator<::dragon::framerenderer::RenderContext>& decl,
-    ::dragon::frameobject::IntraFrameAllocatorContainer&                      allocator,
-    ::dragon::frameobject::components::MeshFilter const&                      screenQuadFilter,
-    ::dragon::materials::MaterialResourceManager&                             materialResourceManager,
-    ::mce::CheckedResourceService<::dragon::ResolvedMaterialResource>&        materialResourceService,
-    ::dragon::framerenderer::modules::postfx::BufferDebugBlitMode const       debugBlitMode,
-    ::cg::math::Rect<ushort> const&                                           viewport,
-    ::std::string const&                                                      phaseName,
-    ::dragon::framegraph::dependency::BindFramebufferColor<::dragon::framerenderer::RenderContext>& outColor,
-    ::dragon::framegraph::dependency::BindMaterialTexture<::dragon::framerenderer::RenderContext>&  inColor,
-    ::glm::vec2                                                                                     clipPlanes
-);
-#endif
-
-#if defined(LL_PLAT_C)
 MCNAPI void DebugBlitVoxelBuffer(
     ::dragon::framegraph::Declarator<::dragon::framerenderer::RenderContext>& decl,
     ::dragon::frameobject::IntraFrameAllocatorContainer&                      allocator,
@@ -148,30 +110,7 @@ MCNAPI void DebugBlitVoxelBuffer(
     ::dragon::rendering::Camera const& sceneCamera,
     ::dragon::framegraph::detail::AbstractResource<::dragon::framerenderer::RenderContext> const* inNormals
 );
-#endif
 
-#if defined(LL_PLAT_A)
-MCNAPI void DebugBlitVoxelBuffer(
-    ::dragon::framegraph::Declarator<::dragon::framerenderer::RenderContext>& decl,
-    ::dragon::frameobject::IntraFrameAllocatorContainer&                      allocator,
-    ::dragon::frameobject::components::MeshFilter const&                      screenQuadFilter,
-    ::dragon::materials::MaterialResourceManager&                             materialResourceManager,
-    ::mce::CheckedResourceService<::dragon::ResolvedMaterialResource>&        materialResourceService,
-    ::cg::math::Rect<ushort> const&                                           viewport,
-    ::std::string const&                                                      phaseName,
-    ::dragon::framegraph::dependency::BindFramebufferColor<::dragon::framerenderer::RenderContext>& outColor,
-    ::dragon::framegraph::dependency::BindMaterialTexture<::dragon::framerenderer::RenderContext>&  inDepth,
-    ::mce::ClientResourcePointer<::dragon::ResolvedShaderBufferResource> const&                     voxelBuffer,
-    ::mce::ClientResourcePointer<::dragon::ResolvedShaderBufferResource> const&                     volumeOffsetMap,
-    float                              volumeOffsetMapCapacity,
-    uchar const                        volumeLayer,
-    ::glm::vec4                        worldOrigin,
-    ::dragon::rendering::Camera const& sceneCamera,
-    ::dragon::framegraph::detail::AbstractResource<::dragon::framerenderer::RenderContext> const* inNormals
-);
-#endif
-
-#if defined(LL_PLAT_C)
 MCNAPI void DebugTextureArrayBlit(
     ::dragon::framegraph::Declarator<::dragon::framerenderer::RenderContext>& decl,
     ::dragon::frameobject::IntraFrameAllocatorContainer&                      allocator,
@@ -186,26 +125,7 @@ MCNAPI void DebugTextureArrayBlit(
     ::glm::vec2                                                                                     clipPlanes,
     uchar                                                                                           textureArrayIndex
 );
-#endif
 
-#if defined(LL_PLAT_A)
-MCNAPI void DebugTextureArrayBlit(
-    ::dragon::framegraph::Declarator<::dragon::framerenderer::RenderContext>& decl,
-    ::dragon::frameobject::IntraFrameAllocatorContainer&                      allocator,
-    ::dragon::frameobject::components::MeshFilter const&                      screenQuadFilter,
-    ::dragon::materials::MaterialResourceManager&                             materialResourceManager,
-    ::mce::CheckedResourceService<::dragon::ResolvedMaterialResource>&        materialResourceService,
-    ::dragon::framerenderer::modules::postfx::BufferDebugBlitMode const       debugBlitMode,
-    ::cg::math::Rect<ushort> const&                                           viewport,
-    ::std::string const&                                                      phaseName,
-    ::dragon::framegraph::dependency::BindFramebufferColor<::dragon::framerenderer::RenderContext>& outColor,
-    ::dragon::framegraph::dependency::BindMaterialTexture<::dragon::framerenderer::RenderContext>&  inColor,
-    ::glm::vec2                                                                                     clipPlanes,
-    uchar                                                                                           textureArrayIndex
-);
-#endif
-
-#if defined(LL_PLAT_C)
 MCNAPI ::dragon::framerenderer::modules::postfx::HiZBuffer buildHiZChain(
     ::dragon::framegraph::Declarator<::dragon::framerenderer::RenderContext>& decl,
     ::dragon::frameobject::IntraFrameAllocatorContainer&                      allocator,
@@ -218,22 +138,6 @@ MCNAPI ::dragon::framerenderer::modules::postfx::HiZBuffer buildHiZChain(
     ushort                                                                                                mips,
     float                                                                                                 thickness
 );
-#endif
-
-#if defined(LL_PLAT_A)
-MCNAPI ::dragon::framerenderer::modules::postfx::HiZBuffer buildHiZChain(
-    ::dragon::framegraph::Declarator<::dragon::framerenderer::RenderContext>& decl,
-    ::dragon::frameobject::IntraFrameAllocatorContainer&                      allocator,
-    ::dragon::rendering::Camera const&                                        passCamera,
-    ::cg::math::Rect<ushort> const&                                           viewport,
-    ::dragon::frameobject::components::MeshFilter const&                      screenQuadFilter,
-    ::dragon::materials::MaterialResourceManager&                             materialResourceManager,
-    ::mce::CheckedResourceService<::dragon::ResolvedMaterialResource>&        materialResourceService,
-    ::dragon::framegraph::dependency::BindFramebufferColor<::dragon::framerenderer::RenderContext> const& inColor,
-    ushort const                                                                                          mips,
-    float const                                                                                           thickness
-);
-#endif
 // NOLINTEND
 
 // static variables

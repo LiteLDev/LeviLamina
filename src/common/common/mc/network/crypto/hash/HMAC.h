@@ -33,7 +33,7 @@ public:
 #if defined(LL_PLAT_A)
     MCNAPI uint64 resultSize() const;
 
-    MCNAPI void signAndAppend(::std::string const& data, ::std::string& out, uint64 const counter);
+    MCNAPI void signAndAppend(::std::string const& data, ::std::string& out, uint64 counter);
 #endif
     // NOLINTEND
 

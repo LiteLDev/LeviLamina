@@ -29,46 +29,17 @@ public:
 public:
     // virtual functions
     // NOLINTBEGIN
-#if defined(LL_PLAT_C)
     virtual ::std::optional<::Vec3> tryGetActorRelativeLocation(
         ::WeakRef<::EntityContext>           actorRef,
         ::SharedTypes::Legacy::ActorLocation actorLoc
     ) const /*override*/;
-#endif
 
-#if defined(LL_PLAT_A)
-    virtual ::std::optional<::Vec3> tryGetActorRelativeLocation(
-        ::WeakRef<::EntityContext> const     actorRef,
-        ::SharedTypes::Legacy::ActorLocation actorLoc
-    ) const /*override*/;
-#endif
-
-#if defined(LL_PLAT_C)
     virtual ::std::optional<::Vec3>
     tryGetActorInterpolatedPosition(::WeakRef<::EntityContext> actorRef, float interpolationFactor) const /*override*/;
-#endif
 
-#if defined(LL_PLAT_A)
-    virtual ::std::optional<::Vec3>
-    tryGetActorInterpolatedPosition(::WeakRef<::EntityContext> const actorRef, float interpolationFactor) const;
-#endif
-
-#if defined(LL_PLAT_C)
     virtual ::std::optional<::Vec2> tryGetActorRotation(::WeakRef<::EntityContext const> actorRef) const /*override*/;
-#endif
 
-#if defined(LL_PLAT_A)
-    virtual ::std::optional<::Vec2> tryGetActorRotation(::WeakRef<::EntityContext const> const actorRef) const
-        /*override*/;
-#endif
-
-#if defined(LL_PLAT_C)
     virtual ::std::optional<::Vec3> tryGetActorPositionDelta(::WeakRef<::EntityContext> actorRef) const /*override*/;
-#endif
-
-#if defined(LL_PLAT_A)
-    virtual ::std::optional<::Vec3> tryGetActorPositionDelta(::WeakRef<::EntityContext> const actorRef) const;
-#endif
 
     virtual ::std::vector<::ICameraAPI::ShakeParameters> tryGetShakeParameters(
         ::WeakRef<::EntityContext> actorRef,
@@ -97,13 +68,7 @@ public:
 
     virtual bool isInWall(::Vec3 const& pos) const /*override*/;
 
-#if defined(LL_PLAT_C)
     virtual bool isAlive(::WeakRef<::EntityContext> actorRef) const /*override*/;
-#endif
-
-#if defined(LL_PLAT_A)
-    virtual bool isAlive(::WeakRef<::EntityContext> const actorRef) const /*override*/;
-#endif
 
     virtual ~CameraAPI() /*override*/ = default;
     // NOLINTEND
@@ -147,45 +112,19 @@ public:
 public:
     // virtual function thunks
     // NOLINTBEGIN
-#if defined(LL_PLAT_C)
     MCNAPI ::std::optional<::Vec3> $tryGetActorRelativeLocation(
         ::WeakRef<::EntityContext>           actorRef,
         ::SharedTypes::Legacy::ActorLocation actorLoc
     ) const;
-#endif
 
-#if defined(LL_PLAT_A)
-    MCNAPI ::std::optional<::Vec3> $tryGetActorRelativeLocation(
-        ::WeakRef<::EntityContext> const     actorRef,
-        ::SharedTypes::Legacy::ActorLocation actorLoc
+    LL_PLATVAL_SC(MCNAPI, MCAPI)::std::optional<::Vec3> $tryGetActorInterpolatedPosition(
+        ::WeakRef<::EntityContext> actorRef,
+        float                      interpolationFactor
     ) const;
-#endif
 
-#if defined(LL_PLAT_C)
-    MCAPI ::std::optional<::Vec3>
-    $tryGetActorInterpolatedPosition(::WeakRef<::EntityContext> actorRef, float interpolationFactor) const;
-#endif
-
-#if defined(LL_PLAT_A)
-    MCNAPI ::std::optional<::Vec3>
-    $tryGetActorInterpolatedPosition(::WeakRef<::EntityContext> const actorRef, float interpolationFactor) const;
-#endif
-
-#if defined(LL_PLAT_C)
     MCNAPI ::std::optional<::Vec2> $tryGetActorRotation(::WeakRef<::EntityContext const> actorRef) const;
-#endif
 
-#if defined(LL_PLAT_A)
-    MCNAPI ::std::optional<::Vec2> $tryGetActorRotation(::WeakRef<::EntityContext const> const actorRef) const;
-#endif
-
-#if defined(LL_PLAT_C)
     MCNAPI ::std::optional<::Vec3> $tryGetActorPositionDelta(::WeakRef<::EntityContext> actorRef) const;
-#endif
-
-#if defined(LL_PLAT_A)
-    MCNAPI ::std::optional<::Vec3> $tryGetActorPositionDelta(::WeakRef<::EntityContext> const actorRef) const;
-#endif
 
     MCNAPI ::std::vector<::ICameraAPI::ShakeParameters> $tryGetShakeParameters(
         ::WeakRef<::EntityContext> actorRef,
@@ -214,13 +153,7 @@ public:
 
     MCNAPI bool $isInWall(::Vec3 const& pos) const;
 
-#if defined(LL_PLAT_C)
     MCNAPI bool $isAlive(::WeakRef<::EntityContext> actorRef) const;
-#endif
-
-#if defined(LL_PLAT_A)
-    MCNAPI bool $isAlive(::WeakRef<::EntityContext> const actorRef) const;
-#endif
     // NOLINTEND
 
 public:

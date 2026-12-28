@@ -79,13 +79,7 @@ public:
 
     virtual bool isPreservingMediumWhenPlaced(::BlockType const* medium) const /*override*/;
 
-#if !defined(LL_PLAT_A)
     virtual bool breaksFallingBlocks(::Block const& block, ::BaseGameVersion version) const /*override*/;
-#endif
-
-#if defined(LL_PLAT_A)
-    virtual bool breaksFallingBlocks(::Block const& block, ::BaseGameVersion const version) const /*override*/;
-#endif
 
     virtual void neighborChanged(::BlockSource& region, ::BlockPos const& pos, ::BlockPos const& neighborPos) const
         /*override*/;
@@ -223,13 +217,7 @@ public:
 
     MCNAPI bool $isPreservingMediumWhenPlaced(::BlockType const* medium) const;
 
-#if !defined(LL_PLAT_A)
     MCNAPI bool $breaksFallingBlocks(::Block const& block, ::BaseGameVersion version) const;
-#endif
-
-#if defined(LL_PLAT_A)
-    MCNAPI bool $breaksFallingBlocks(::Block const& block, ::BaseGameVersion const version) const;
-#endif
 
     MCNAPI void $neighborChanged(::BlockSource& region, ::BlockPos const& pos, ::BlockPos const& neighborPos) const;
 

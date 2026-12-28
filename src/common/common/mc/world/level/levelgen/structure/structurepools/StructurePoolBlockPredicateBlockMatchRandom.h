@@ -63,7 +63,7 @@ public:
     // constructor thunks
     // NOLINTBEGIN
 #if defined(LL_PLAT_A)
-    MCNAPI void* $constructor(::Block const& block, float const probability);
+    MCNAPI void* $constructor(::Block const& block, float probability);
 #endif
     // NOLINTEND
 

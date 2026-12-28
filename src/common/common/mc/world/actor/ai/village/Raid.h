@@ -113,13 +113,7 @@ public:
     MCNAPI uint64 getRemainingRaiders() const;
 #endif
 
-#if !defined(LL_PLAT_A)
-    MCAPI bool isRaider(::ActorUniqueID actor) const;
-#endif
-
-#if defined(LL_PLAT_A)
-    MCNAPI bool isRaider(::ActorUniqueID const actor) const;
-#endif
+    LL_PLATVAL_CA(MCAPI, MCNAPI) bool isRaider(::ActorUniqueID actor) const;
     // NOLINTEND
 
 public:

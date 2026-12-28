@@ -36,21 +36,9 @@ public:
 public:
     // static functions
     // NOLINTBEGIN
-#if !defined(LL_PLAT_A)
     MCNAPI static ::ContainerCategory _getContainerCategory(::ContainerEnumName containerName);
-#endif
 
-#if defined(LL_PLAT_A)
-    MCNAPI static ::ContainerCategory _getContainerCategory(::ContainerEnumName const containerName);
-#endif
-
-#if !defined(LL_PLAT_A)
     MCNAPI static int _getContainerSize(::ContainerEnumName containerName);
-#endif
-
-#if defined(LL_PLAT_A)
-    MCNAPI static int _getContainerSize(::ContainerEnumName const containerName);
-#endif
     // NOLINTEND
 
 public:

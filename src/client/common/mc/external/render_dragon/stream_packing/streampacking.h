@@ -21,8 +21,7 @@ MCNAPI ::dragon::mesh::VertexField
 vertexFieldFromSemanticDescription(::dragon::materials::definition::SemanticDescription const& desc);
 
 #if defined(LL_PLAT_A)
-MCNAPI uint
-getElementCountFromGranularity(uint const vertexCount, ::dragon::streampacking::FieldGranularity const granularity);
+MCNAPI uint getElementCountFromGranularity(uint vertexCount, ::dragon::streampacking::FieldGranularity granularity);
 #endif
 // NOLINTEND
 

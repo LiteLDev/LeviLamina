@@ -30,18 +30,13 @@ public:
 public:
     // member functions
     // NOLINTBEGIN
-#if !defined(LL_PLAT_A)
     MCNAPI ::VoxelShapes::RegistryHandle _insertOrFindDuplicate(::VoxelShapes::VoxelShape&& shape, bool isVanillaShape);
-#endif
 
 #if defined(LL_PLAT_A)
-    MCNAPI ::VoxelShapes::RegistryHandle
-    _insertOrFindDuplicate(::VoxelShapes::VoxelShape&& shape, bool const isVanillaShape);
-
-    MCNAPI ::VoxelShapes::RegistryHandle addShape(::VoxelShapes::VoxelShape&& shape, bool const isVanillaShape);
+    MCNAPI ::VoxelShapes::RegistryHandle addShape(::VoxelShapes::VoxelShape&& shape, bool isVanillaShape);
 
     MCNAPI ::VoxelShapes::RegistryHandle
-    addShapeForIdentifier(::HashedString const& name, ::VoxelShapes::VoxelShape&& shape, bool const isVanillaShape);
+    addShapeForIdentifier(::HashedString const& name, ::VoxelShapes::VoxelShape&& shape, bool isVanillaShape);
 
     MCNAPI uint64 getCustomShapeCount() const;
 
@@ -65,19 +60,11 @@ public:
 
     LL_PLATVAL_CA(MCAPI, MCNAPI) void initialize();
 
-#if defined(LL_PLAT_C)
+#if !defined(LL_PLAT_S)
     MCNAPI void initializeFromNetwork(
         ::std::vector<::VoxelShapes::VoxelShape> const&                            shapes,
         ::std::unordered_map<::HashedString, ::VoxelShapes::RegistryHandle> const& nameMap,
         ushort                                                                     customShapeCount
-    );
-#endif
-
-#if defined(LL_PLAT_A)
-    MCNAPI void initializeFromNetwork(
-        ::std::vector<::VoxelShapes::VoxelShape> const&                            shapes,
-        ::std::unordered_map<::HashedString, ::VoxelShapes::RegistryHandle> const& nameMap,
-        ushort const                                                               customShapeCount
     );
 #endif
     // NOLINTEND

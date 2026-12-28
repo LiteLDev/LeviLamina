@@ -64,11 +64,11 @@ public:
     MCNAPI void sendLocalPlayerRespawn(::IClientInstance& client, ::LocalPlayer& player);
 
     MCNAPI void sendPlayerCreated(
-        ::LocalPlayer&               player,
-        ::persona::ProfileType const personaSlot,
-        ::std::string const&         classicSkinId,
-        bool                         usingClassicSkin,
-        ::NetworkType                networkType
+        ::LocalPlayer&         player,
+        ::persona::ProfileType personaSlot,
+        ::std::string const&   classicSkinId,
+        bool                   usingClassicSkin,
+        ::NetworkType          networkType
     );
 
     MCNAPI void sendPlayerDestroyedBlock(::Player& player, ::Block const& block);

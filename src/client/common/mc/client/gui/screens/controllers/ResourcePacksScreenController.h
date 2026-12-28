@@ -100,7 +100,6 @@ public:
 public:
     // member functions
     // NOLINTBEGIN
-#if defined(LL_PLAT_C)
     MCNAPI ResourcePacksScreenController(
         ::std::shared_ptr<::MainMenuScreenModel> model,
         ::IContentManager&                       contentManager,
@@ -114,23 +113,6 @@ public:
         ::std::function<void()>                  copyWorld,
         ::std::string                            initialPackId
     );
-#endif
-
-#if defined(LL_PLAT_A)
-    MCNAPI ResourcePacksScreenController(
-        ::std::shared_ptr<::MainMenuScreenModel> model,
-        ::IContentManager&                       contentManager,
-        ::ContentType                            type,
-        ::InvalidPacksFilterGroup                invalidFilter,
-        ::PackScope                              scope,
-        ::MultiplayerLockState&                  multiplayerState,
-        ::IContentManagerContext&                contentManagerContext,
-        ::ResourcePacksScreenController*         otherPacksTabController,
-        ::std::function<bool()>                  templateOptionLockGetter,
-        ::std::function<void()>                  copyWorld,
-        ::std::string const                      initialPackId
-    );
-#endif
 
     MCNAPI void _confirmationRestrictedPacksOnWorldDialog(
         ::PackContentItem&                               packItem,
@@ -183,13 +165,9 @@ public:
         bool                                        forceMove
     );
 
-#if defined(LL_PLAT_C)
     MCNAPI void activatePack(::std::string packId);
-#endif
 
 #if defined(LL_PLAT_A)
-    MCNAPI void activatePack(::std::string const packId);
-
     MCNAPI void setOtherPacksTabController(::ResourcePacksScreenController* otherPacksTab);
 
     MCNAPI bool _hasRestrictedContent(::ContentView& view) const;
@@ -215,7 +193,6 @@ public:
 public:
     // constructor thunks
     // NOLINTBEGIN
-#if defined(LL_PLAT_C)
     MCNAPI void* $constructor(
         ::std::shared_ptr<::MainMenuScreenModel> model,
         ::IContentManager&                       contentManager,
@@ -229,23 +206,6 @@ public:
         ::std::function<void()>                  copyWorld,
         ::std::string                            initialPackId
     );
-#endif
-
-#if defined(LL_PLAT_A)
-    MCNAPI void* $constructor(
-        ::std::shared_ptr<::MainMenuScreenModel> model,
-        ::IContentManager&                       contentManager,
-        ::ContentType                            type,
-        ::InvalidPacksFilterGroup                invalidFilter,
-        ::PackScope                              scope,
-        ::MultiplayerLockState&                  multiplayerState,
-        ::IContentManagerContext&                contentManagerContext,
-        ::ResourcePacksScreenController*         otherPacksTabController,
-        ::std::function<bool()>                  templateOptionLockGetter,
-        ::std::function<void()>                  copyWorld,
-        ::std::string const                      initialPackId
-    );
-#endif
     // NOLINTEND
 
 public:

@@ -18,23 +18,12 @@ namespace CraftingItemCatalogPackStackLoadUtils {
 
 // functions
 // NOLINTBEGIN
-#if !defined(LL_PLAT_A)
 MCNAPI ::std::vector<::CraftingItemCatalogPackStackLoadUtils::LoadResult> load(
     ::ResourcePackStack const&                         packStack,
     ::cereal::ReflectionCtx const&                     ctx,
     ::Bedrock::NonOwnerPointer<::LinkedAssetValidator> validator,
     ::IMinecraftEventing&                              eventing
 );
-#endif
-
-#if defined(LL_PLAT_A)
-MCNAPI ::std::vector<::CraftingItemCatalogPackStackLoadUtils::LoadResult> load(
-    ::ResourcePackStack const&                               packStack,
-    ::cereal::ReflectionCtx const&                           ctx,
-    ::Bedrock::NonOwnerPointer<::LinkedAssetValidator> const validator,
-    ::IMinecraftEventing&                                    eventing
-);
-#endif
 // NOLINTEND
 
 } // namespace CraftingItemCatalogPackStackLoadUtils

@@ -44,11 +44,11 @@ public:
     // NOLINTBEGIN
 #if defined(LL_PLAT_A)
     MCNAPI StructurePoolBlockPredicateAxisAlignedPosition(
-        float const minChance,
-        float const maxChance,
-        int const   mMinDistance,
-        int const   mMaxDistance,
-        uchar const axis
+        float minChance,
+        float maxChance,
+        int   mMinDistance,
+        int   mMaxDistance,
+        uchar axis
     );
 #endif
     // NOLINTEND
@@ -77,13 +77,7 @@ public:
     // constructor thunks
     // NOLINTBEGIN
 #if defined(LL_PLAT_A)
-    MCNAPI void* $constructor(
-        float const minChance,
-        float const maxChance,
-        int const   mMinDistance,
-        int const   mMaxDistance,
-        uchar const axis
-    );
+    MCNAPI void* $constructor(float minChance, float maxChance, int mMinDistance, int mMaxDistance, uchar axis);
 #endif
     // NOLINTEND
 

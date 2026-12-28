@@ -126,21 +126,13 @@ public:
 public:
     // static functions
     // NOLINTBEGIN
-#if !defined(LL_PLAT_A)
     MCNAPI static float calculateContribution(
         ::FeatureTerrainAdjustments::Descriptions const& descriptions,
         ::BlockPos const&                                currentPos,
         float                                            noiseValue
     );
-#endif
 
 #if defined(LL_PLAT_A)
-    MCNAPI static float calculateContribution(
-        ::FeatureTerrainAdjustments::Descriptions const& descriptions,
-        ::BlockPos const&                                currentPos,
-        float const                                      noiseValue
-    );
-
     MCNAPI static ::BeardKernel& getBeardKernel();
 
     MCNAPI static int maxAffectedY(::FeatureTerrainAdjustments::Descriptions const& descriptions);

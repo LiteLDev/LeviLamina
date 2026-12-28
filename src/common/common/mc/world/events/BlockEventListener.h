@@ -42,19 +42,11 @@ public:
 
     virtual ::EventResult onBlockInPosWillBeDestroyedByPlayer(::Player& player, ::BlockPos const& pos);
 
-#if !defined(LL_PLAT_A)
     virtual ::EventResult
     onBlockMovedByPiston(::BlockPos const& pistonPos, ::BlockPos const& blockPos, ::PistonState action);
-#endif
-
-#if defined(LL_PLAT_A)
-    virtual ::EventResult
-    onBlockMovedByPiston(::BlockPos const& pistonPos, ::BlockPos const& blockPos, ::PistonState const action);
-#endif
 
     virtual ::EventResult onBlockDestructionStopped(::Player& player, ::BlockPos const& blockPos, int progress);
 
-#if !defined(LL_PLAT_A)
     virtual ::EventResult onBlockDestructionStarted(
         ::Player&         player,
         ::BlockPos const& pos,
@@ -62,19 +54,7 @@ public:
         uchar             face,
         int               previousProgress
     );
-#endif
 
-#if defined(LL_PLAT_A)
-    virtual ::EventResult onBlockDestructionStarted(
-        ::Player&         player,
-        ::BlockPos const& pos,
-        ::Block const&    hitBlock,
-        uchar const       face,
-        int const         previousProgress
-    );
-#endif
-
-#if !defined(LL_PLAT_A)
     virtual ::EventResult onBlockDestructionContinued(
         ::Player&         player,
         ::BlockPos const& pos,
@@ -82,17 +62,6 @@ public:
         uchar             face,
         int               previousProgress
     );
-#endif
-
-#if defined(LL_PLAT_A)
-    virtual ::EventResult onBlockDestructionContinued(
-        ::Player&         player,
-        ::BlockPos const& pos,
-        ::Block const&    block,
-        uchar const       face,
-        int const         previousProgress
-    );
-#endif
 
     virtual ::EventResult onBlockInteractedWith(::Player& player, ::BlockPos const& blockPos);
 
@@ -127,60 +96,31 @@ public:
         ::BlockPos const& pos
     );
 
-#if !defined(LL_PLAT_A)
-    MCFOLD ::EventResult
-    $onBlockMovedByPiston(::BlockPos const& pistonPos, ::BlockPos const& blockPos, ::PistonState action);
-#endif
-
-#if defined(LL_PLAT_A)
-    MCNAPI ::EventResult
-    $onBlockMovedByPiston(::BlockPos const& pistonPos, ::BlockPos const& blockPos, ::PistonState const action);
-#endif
+    LL_PLATVAL_CA(
+        MCFOLD,
+        MCNAPI
+    )::EventResult $onBlockMovedByPiston(::BlockPos const& pistonPos, ::BlockPos const& blockPos, ::PistonState action);
 
     LL_PLATVAL_CA(
         MCFOLD,
         MCNAPI
     )::EventResult $onBlockDestructionStopped(::Player& player, ::BlockPos const& blockPos, int progress);
 
-#if !defined(LL_PLAT_A)
-    MCFOLD ::EventResult $onBlockDestructionStarted(
+    LL_PLATVAL_CA(MCFOLD, MCNAPI)::EventResult $onBlockDestructionStarted(
         ::Player&         player,
         ::BlockPos const& pos,
         ::Block const&    hitBlock,
         uchar             face,
         int               previousProgress
     );
-#endif
 
-#if defined(LL_PLAT_A)
-    MCNAPI ::EventResult $onBlockDestructionStarted(
-        ::Player&         player,
-        ::BlockPos const& pos,
-        ::Block const&    hitBlock,
-        uchar const       face,
-        int const         previousProgress
-    );
-#endif
-
-#if !defined(LL_PLAT_A)
-    MCFOLD ::EventResult $onBlockDestructionContinued(
+    LL_PLATVAL_CA(MCFOLD, MCNAPI)::EventResult $onBlockDestructionContinued(
         ::Player&         player,
         ::BlockPos const& pos,
         ::Block const&    block,
         uchar             face,
         int               previousProgress
     );
-#endif
-
-#if defined(LL_PLAT_A)
-    MCNAPI ::EventResult $onBlockDestructionContinued(
-        ::Player&         player,
-        ::BlockPos const& pos,
-        ::Block const&    block,
-        uchar const       face,
-        int const         previousProgress
-    );
-#endif
 
     LL_PLATVAL_CA(MCFOLD, MCNAPI)::EventResult $onBlockInteractedWith(::Player& player, ::BlockPos const& blockPos);
 

@@ -331,7 +331,6 @@ public:
 
     MCNAPI void registerAlias(::HashedString const& alias, ::HashedString const& name);
 
-#if !defined(LL_PLAT_A)
     MCNAPI void registerComplexAlias(
         ::HashedString const&                                                alias,
         ::std::function<::Block const*(int)>                                 callback,
@@ -341,19 +340,8 @@ public:
         ::HashedString                                                       defaultNewBlockName,
         int                                                                  startVariant
     );
-#endif
 
 #if defined(LL_PLAT_A)
-    MCNAPI void registerComplexAlias(
-        ::HashedString const&                                                alias,
-        ::std::function<::Block const*(int)>                                 callback,
-        ::std::vector<::std::reference_wrapper<::HashedString const>> const& postSplitBlockNames,
-        ::BaseGameVersion const&                                             minRequiredVersion,
-        ::SemVersion const&                                                  blocksJsonFormatVersion,
-        ::HashedString const                                                 defaultNewBlockName,
-        int                                                                  startVariant
-    );
-
     MCNAPI void setShapeRegistry(::std::shared_ptr<::VoxelShapes::VoxelShapeRegistry> shapeRegistry);
 
     MCNAPI void setupDirectAccessBlocks();

@@ -45,13 +45,7 @@ public:
     virtual bool canBeFertilized(::BlockSource& region, ::BlockPos const& pos, ::Block const& aboveBlock) const
         /*override*/;
 
-#if !defined(LL_PLAT_A)
     virtual bool breaksFallingBlocks(::Block const& block, ::BaseGameVersion version) const /*override*/;
-#endif
-
-#if defined(LL_PLAT_A)
-    virtual bool breaksFallingBlocks(::Block const& block, ::BaseGameVersion const version) const /*override*/;
-#endif
 
     virtual ~CocoaBlock() /*override*/ = default;
     // NOLINTEND
@@ -122,13 +116,7 @@ public:
 
     MCNAPI bool $canBeFertilized(::BlockSource& region, ::BlockPos const& pos, ::Block const& aboveBlock) const;
 
-#if !defined(LL_PLAT_A)
     MCNAPI bool $breaksFallingBlocks(::Block const& block, ::BaseGameVersion version) const;
-#endif
-
-#if defined(LL_PLAT_A)
-    MCNAPI bool $breaksFallingBlocks(::Block const& block, ::BaseGameVersion const version) const;
-#endif
     // NOLINTEND
 
 public:

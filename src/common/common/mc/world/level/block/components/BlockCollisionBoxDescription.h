@@ -47,13 +47,7 @@ public:
     MCNAPI explicit BlockCollisionBoxDescription(bool enabled);
 #endif
 
-#if !defined(LL_PLAT_A)
     MCNAPI BlockCollisionBoxDescription(::Vec3 const& min, ::Vec3 const& max, bool hasLegacyCoordinates);
-#endif
-
-#if defined(LL_PLAT_A)
-    MCNAPI BlockCollisionBoxDescription(::Vec3 const& min, ::Vec3 const& max, bool const hasLegacyCoordinates);
-#endif
     // NOLINTEND
 
 public:
@@ -83,13 +77,7 @@ public:
     MCNAPI void* $constructor(bool enabled);
 #endif
 
-#if !defined(LL_PLAT_A)
     MCNAPI void* $constructor(::Vec3 const& min, ::Vec3 const& max, bool hasLegacyCoordinates);
-#endif
-
-#if defined(LL_PLAT_A)
-    MCNAPI void* $constructor(::Vec3 const& min, ::Vec3 const& max, bool const hasLegacyCoordinates);
-#endif
     // NOLINTEND
 
 public:

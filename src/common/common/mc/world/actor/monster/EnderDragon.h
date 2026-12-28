@@ -168,7 +168,7 @@ public:
     MCNAPI void _knockBack(::gsl::span<::gsl::not_null<::Actor*>> actors) const;
 
     MCNAPI ::std::unique_ptr<::Path>
-    _reconstructPath(::PathfinderNode& from, ::PathfinderNode& to, ::PathCompletionType const completionType);
+    _reconstructPath(::PathfinderNode& from, ::PathfinderNode& to, ::PathCompletionType completionType);
 #endif
     // NOLINTEND
 

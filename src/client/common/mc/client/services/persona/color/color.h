@@ -15,23 +15,10 @@ namespace persona::color {
 
 // functions
 // NOLINTBEGIN
-#if defined(LL_PLAT_C)
 MCNAPI uint64
 getSwatchIndexByColorOptionAndColor(::persona::PersonaColorOption colorOption, ::mce::Color const& colorToFind);
-#endif
 
-#if defined(LL_PLAT_A)
-MCNAPI uint64
-getSwatchIndexByColorOptionAndColor(::persona::PersonaColorOption const colorOption, ::mce::Color const& colorToFind);
-#endif
-
-#if defined(LL_PLAT_C)
 MCNAPI ::persona::color::SwatchListInfo getSwatchListInfoByColorOption(::persona::PersonaColorOption colorOption);
-#endif
-
-#if defined(LL_PLAT_A)
-MCNAPI ::persona::color::SwatchListInfo getSwatchListInfoByColorOption(::persona::PersonaColorOption const colorOption);
-#endif
 // NOLINTEND
 
 } // namespace persona::color

@@ -52,7 +52,6 @@ MCNAPI void closeAndResetAllLogs();
 
 MCNAPI void closeAndResetLog(::BedrockLog::LogCategory category);
 
-#if !defined(LL_PLAT_A)
 MCNAPI void createLog(
     ::Core::Path const&       _path,
     ::std::string const&      _labelDescription,
@@ -63,20 +62,6 @@ MCNAPI void createLog(
     ::LogSettingsUpdater*     _settings,
     double                    _logCycleInS
 );
-#endif
-
-#if defined(LL_PLAT_A)
-MCNAPI void createLog(
-    ::Core::Path const&       _path,
-    ::std::string const&      _labelDescription,
-    ::std::string const&      _debugLogTimestamp,
-    ::BedrockLog::LogCategory _category,
-    ::std::bitset<3>          _channels,
-    bool                      _createLogFile,
-    ::LogSettingsUpdater*     _settings,
-    double const              _logCycleInS
-);
-#endif
 
 LL_PLATVAL_CA(MCAPI, MCNAPI)
 void log_fmt(
@@ -121,7 +106,7 @@ MCNAPI void log_va(
     ::LogAreaID               _area,
     uint                      _priority,
     char const*               _function,
-    int const                 _line,
+    int                       _line,
     char const*               _pszFormat,
     __builtin_va_list         argptr
 );

@@ -22,9 +22,9 @@ public:
 
     MCNAPI bool canRender() const;
 
-    MCNAPI void setFocus(bool const currentlyResumed);
+    MCNAPI void setFocus(bool currentlyResumed);
 
-    MCNAPI void setHasGraphicsContext(bool const hasGraphicsContext);
+    MCNAPI void setHasGraphicsContext(bool hasGraphicsContext);
 #endif
     // NOLINTEND
 

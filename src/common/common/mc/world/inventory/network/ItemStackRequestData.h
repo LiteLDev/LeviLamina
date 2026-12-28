@@ -50,7 +50,7 @@ public:
 
     MCNAPI void addDeserializedAction(::std::unique_ptr<::ItemStackRequestAction> requestAction);
 
-    MCNAPI int addStringToFilter(::std::string const& stringToFilter, ::TextProcessingEventOrigin const origin);
+    MCNAPI int addStringToFilter(::std::string const& stringToFilter, ::TextProcessingEventOrigin origin);
 
     MCNAPI ::std::vector<::std::unique_ptr<::ItemStackRequestAction>> const& getActions() const;
 

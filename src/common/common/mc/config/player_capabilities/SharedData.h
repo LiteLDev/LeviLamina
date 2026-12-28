@@ -24,13 +24,7 @@ public:
 public:
     // virtual functions
     // NOLINTBEGIN
-#if !defined(LL_PLAT_A)
     virtual ::std::optional<bool> isGameRuleEnabled(::GameRuleId rule) const /*override*/;
-#endif
-
-#if defined(LL_PLAT_A)
-    virtual ::std::optional<bool> isGameRuleEnabled(::GameRuleId const rule) const;
-#endif
 
     virtual ::ChatRestrictionLevel getChatRestrictionLevel() const /*override*/;
 
@@ -54,13 +48,7 @@ public:
 public:
     // virtual function thunks
     // NOLINTBEGIN
-#if !defined(LL_PLAT_A)
     MCNAPI ::std::optional<bool> $isGameRuleEnabled(::GameRuleId rule) const;
-#endif
-
-#if defined(LL_PLAT_A)
-    MCNAPI ::std::optional<bool> $isGameRuleEnabled(::GameRuleId const rule) const;
-#endif
 
     MCNAPI ::ChatRestrictionLevel $getChatRestrictionLevel() const;
     // NOLINTEND

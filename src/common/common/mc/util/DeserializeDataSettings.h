@@ -20,21 +20,11 @@ public:
 public:
     // member functions
     // NOLINTBEGIN
-#if !defined(LL_PLAT_A)
     MCNAPI DeserializeDataSettings(
         ::SemVersion const&       formatVersion,
         ::MinEngineVersion const& minEngineVersion,
         bool                      isBaseGamePack
     );
-#endif
-
-#if defined(LL_PLAT_A)
-    MCNAPI DeserializeDataSettings(
-        ::SemVersion const&       formatVersion,
-        ::MinEngineVersion const& minEngineVersion,
-        bool const                isBaseGamePack
-    );
-#endif
 
 #if !defined(LL_PLAT_A)
     MCNAPI DeserializeDataSettings(::DeserializeDataSettings const&);
@@ -61,18 +51,8 @@ public:
 public:
     // constructor thunks
     // NOLINTBEGIN
-#if !defined(LL_PLAT_A)
     MCNAPI void*
     $constructor(::SemVersion const& formatVersion, ::MinEngineVersion const& minEngineVersion, bool isBaseGamePack);
-#endif
-
-#if defined(LL_PLAT_A)
-    MCNAPI void* $constructor(
-        ::SemVersion const&       formatVersion,
-        ::MinEngineVersion const& minEngineVersion,
-        bool const                isBaseGamePack
-    );
-#endif
 
 #if !defined(LL_PLAT_A)
     MCNAPI void* $constructor(::DeserializeDataSettings const&);

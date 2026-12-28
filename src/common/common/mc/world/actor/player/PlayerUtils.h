@@ -40,7 +40,7 @@ MCNAPI bool canAttackActor(::Player const& player, ::Actor const& actor);
 
 MCNAPI ::mce::Color getPlayerColor(::Player const& player);
 
-MCNAPI void onAttackAwardAchievements(::Player& player, float const damage);
+MCNAPI void onAttackAwardAchievements(::Player& player, float damage);
 
 MCNAPI bool willPlayerPushLoadingScreenForDimensionTransfer(::Player const& player);
 #endif

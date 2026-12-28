@@ -100,7 +100,7 @@ public:
     LL_PLATVAL_CA(MCAPI, MCNAPI) ~RenderParams();
 
 #if defined(LL_PLAT_A)
-    MCNAPI ::Actor* getActorTarget(::SharedTypes::Legacy::FilterSubject const subject) const;
+    MCNAPI ::Actor* getActorTarget(::SharedTypes::Legacy::FilterSubject subject) const;
 #endif
 
     LL_PLATVAL_CA(MCAPI, MCNAPI)::RenderParams& init(

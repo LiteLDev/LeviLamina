@@ -31,13 +31,9 @@ MCNAPI void _liquidBlockFetch(
     ::IConstBlockSource const&                 region
 );
 
-#if !defined(LL_PLAT_A)
 MCNAPI ::TickingSystemWithInfo createFilterSystem(bool isClientSide);
-#endif
 
 #if defined(LL_PLAT_A)
-MCNAPI ::TickingSystemWithInfo createFilterSystem(bool const isClientSide);
-
 MCNAPI ::TickingSystemWithInfo createLiquidFetchingSystem();
 #endif
 // NOLINTEND

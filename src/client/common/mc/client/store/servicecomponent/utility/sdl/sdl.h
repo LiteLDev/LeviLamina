@@ -12,7 +12,7 @@ namespace sdl {
 // functions
 // NOLINTBEGIN
 #if defined(LL_PLAT_A)
-MCNAPI ::std::string const& getUIOfferControlId(::sdl::UIOfferControlId const controlId);
+MCNAPI ::std::string const& getUIOfferControlId(::sdl::UIOfferControlId controlId);
 #endif
 // NOLINTEND
 

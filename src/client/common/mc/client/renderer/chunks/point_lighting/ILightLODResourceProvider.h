@@ -21,13 +21,7 @@ public:
 
     virtual bool canReserve(::BlockPos const&) const = 0;
 
-#if defined(LL_PLAT_C)
     virtual void beginTransition(::BlockPos const&, ::mce::PointLightParameters const&, float, T0&) = 0;
-#endif
-
-#if defined(LL_PLAT_A)
-    virtual void beginTransition(::BlockPos const&, ::mce::PointLightParameters const&, float const, T0&) = 0;
-#endif
 
     virtual bool acquired(::BlockPos const&, ::mce::PointLightParameters const&, T0&) const = 0;
 

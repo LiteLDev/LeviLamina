@@ -20,7 +20,6 @@ getLinkExpiryStateString(int64 linkExpiry, ::RealmsInviteLinkSettingsScreenContr
 
 MCNAPI ::std::string getLinkIdNarration(::std::string const& linkId);
 
-#if defined(LL_PLAT_C)
 MCNAPI bool handleUpdateLinkResponse(
     ::nonstd::expected<::Realms::InviteLink, ::Realms::Service::GenericRealmsError> result,
     ::Realms::InviteLink&                                                           link,
@@ -28,17 +27,8 @@ MCNAPI bool handleUpdateLinkResponse(
     ::RealmsInviteLinkSettingsScreenController::ExpirationDuration&                 pendingExpirationDuration,
     ::std::function<void()>                                                         errorModalCallback
 );
-#endif
 
 #if defined(LL_PLAT_A)
-MCNAPI bool handleUpdateLinkResponse(
-    ::nonstd::expected<::Realms::InviteLink, ::Realms::Service::GenericRealmsError> result,
-    ::Realms::InviteLink&                                                           link,
-    ::RealmsInviteLinkSettingsScreenController::ExpirationDuration&                 expirationDuration,
-    ::RealmsInviteLinkSettingsScreenController::ExpirationDuration&                 pendingExpirationDuration,
-    ::std::function<void()> const                                                   errorModalCallback
-);
-
 MCNAPI void changeLinkExpiry(
     ::Realms::InviteLink&                                           link,
     ::RealmsInviteLinkSettingsScreenController::ExpirationDuration  expiry,

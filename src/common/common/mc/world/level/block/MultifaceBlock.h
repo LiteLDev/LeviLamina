@@ -96,21 +96,9 @@ public:
         ::std::unique_ptr<::MultifaceSpreader const> spreader
     );
 
-#if !defined(LL_PLAT_A)
     MCNAPI bool
     _canSpread(::IBlockWorldGenAPI& target, ::Block const& block, ::BlockPos const& pos, uchar startingFace) const;
-#endif
 
-#if defined(LL_PLAT_A)
-    MCNAPI bool _canSpread(
-        ::IBlockWorldGenAPI& target,
-        ::Block const&       block,
-        ::BlockPos const&    pos,
-        uchar const          startingFace
-    ) const;
-#endif
-
-#if !defined(LL_PLAT_A)
     MCNAPI void removeFace(
         ::IBlockWorldGenAPI& target,
         ::BlockSource*       region,
@@ -119,18 +107,6 @@ public:
         uchar                faceDirection,
         bool                 canSpawnParticles
     ) const;
-#endif
-
-#if defined(LL_PLAT_A)
-    MCNAPI void removeFace(
-        ::IBlockWorldGenAPI& target,
-        ::BlockSource*       region,
-        ::Block const&       block,
-        ::BlockPos const&    pos,
-        uchar                faceDirection,
-        bool const           canSpawnParticles
-    ) const;
-#endif
 
     MCNAPI void tick(::BlockEvents::BlockQueuedTickEvent& eventData) const;
     // NOLINTEND
@@ -178,12 +154,8 @@ public:
         uchar                placementDirection
     );
 
-#if defined(LL_PLAT_C)
+#if !defined(LL_PLAT_S)
     MCNAPI static ::std::vector<uchar> getFacingListFromMask(uchar faceDirectionBits);
-#endif
-
-#if defined(LL_PLAT_A)
-    MCNAPI static ::std::vector<uchar> getFacingListFromMask(uchar const faceDirectionBits);
 #endif
 
     MCNAPI static bool hasFace(::Block const& block, uchar faceDirection);

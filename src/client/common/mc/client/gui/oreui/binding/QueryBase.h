@@ -171,13 +171,11 @@ template <typename T0>
 class QueryBase : public ::OreUI::Detail::IQuery, public ::OreUI::PropertyObject<::OreUI::QueryBase<T0>> {
 public:
     // QueryBase inner types define
-#if defined(LL_PLAT_C)
     using BaseObject = ::OreUI::PropertyObject<::OreUI::QueryBase<T0>>;
 
     using BaseQuery = ::OreUI::Detail::IQuery;
 
     using Derived = T0;
-#endif
 
 public:
     // member variables
@@ -193,13 +191,7 @@ public:
 
     virtual bool isValid() const /*override*/;
 
-#if defined(LL_PLAT_C)
     virtual void update(double time) /*override*/;
-#endif
-
-#if defined(LL_PLAT_A)
-    virtual void update(double const time);
-#endif
 
     virtual char const* name() const /*override*/;
 
@@ -217,12 +209,6 @@ public:
     // NOLINTEND
 
 public:
-    // member functions
-    // NOLINTBEGIN
-    MCNAPI explicit QueryBase(::OreUI::EQueryState const state);
-    // NOLINTEND
-
-public:
     // special member functions without symbols
     // NOLINTBEGIN
     QueryBase() = default;
@@ -230,14 +216,6 @@ public:
     QueryBase(::OreUI::QueryBase<T0> const&);
 
     QueryBase(::OreUI::QueryBase<T0>&&);
-    // NOLINTEND
-
-public:
-    // constructor thunks
-    // NOLINTBEGIN
-#if defined(LL_PLAT_A)
-    MCNAPI void* $constructor(::OreUI::EQueryState const state);
-#endif
     // NOLINTEND
 
 public:
@@ -251,7 +229,7 @@ public:
     // NOLINTBEGIN
     MCNAPI bool $isValid() const;
 
-    MCNAPI void $update(double const time);
+    MCNAPI void $update(double time);
 
     MCNAPI char const* $name() const;
 
@@ -264,6 +242,20 @@ public:
     MCNAPI ::Bedrock::PubSub::Subscription $setObserver(::std::function<void()> const& observer);
 
     MCNAPI void $onChange();
+    // NOLINTEND
+
+public:
+    // member functions
+    // NOLINTBEGIN
+    MCNAPI explicit QueryBase(::OreUI::EQueryState state);
+    // NOLINTEND
+
+public:
+    // constructor thunks
+    // NOLINTBEGIN
+#if defined(LL_PLAT_A)
+    MCNAPI void* $constructor(::OreUI::EQueryState state);
+#endif
     // NOLINTEND
 
 public:
@@ -280,588 +272,6 @@ public:
 #endif
     // NOLINTEND
 };
-
-#if defined(LL_PLAT_C)
-template <>
-class QueryBase<::Editor::UI::ContentBadgeSettingsQuery>
-: public ::OreUI::Detail::IQuery,
-  public ::OreUI::PropertyObject<::OreUI::QueryBase<::Editor::UI::ContentBadgeSettingsQuery>> {
-public:
-    // QueryBase<Editor::UI::ContentBadgeSettingsQuery> inner types define
-    using BaseObject = ::OreUI::PropertyObject<::OreUI::QueryBase<::Editor::UI::ContentBadgeSettingsQuery>>;
-
-    using BaseQuery = ::OreUI::Detail::IQuery;
-
-    using Derived = ::Editor::UI::ContentBadgeSettingsQuery;
-
-public:
-    // member variables
-    // NOLINTBEGIN
-    ::OreUI::EQueryState                                                                    mState;
-    ::Bedrock::PubSub::Publisher<void(), ::Bedrock::PubSub::ThreadModel::SingleThreaded, 0> mOnChangePublisher;
-    // NOLINTEND
-
-public:
-    // virtual functions
-    // NOLINTBEGIN
-    virtual ~QueryBase() /*override*/;
-
-    virtual bool isValid() const /*override*/;
-
-    virtual void update(double time) /*override*/;
-
-    virtual char const* name() const /*override*/;
-
-    virtual void triggerUpdated(::OreUI::Detail::IdType const& id, ::OreUI::Detail::Binder const& binder) const
-        /*override*/;
-
-    virtual void triggerCreated(::OreUI::Detail::IdType const& id, ::OreUI::Detail::Binder const& binder) const
-        /*override*/;
-
-    virtual void destroy(::OreUI::Detail::Binder const& binder) /*override*/;
-
-    virtual ::Bedrock::PubSub::Subscription setObserver(::std::function<void()> const& observer) /*override*/;
-
-    virtual void onChange() /*override*/;
-    // NOLINTEND
-
-public:
-    // special member functions without symbols
-    // NOLINTBEGIN
-    QueryBase() = default;
-
-    QueryBase(::OreUI::QueryBase<::Editor::UI::ContentBadgeSettingsQuery> const&);
-
-    QueryBase(::OreUI::QueryBase<::Editor::UI::ContentBadgeSettingsQuery>&&);
-
-    explicit QueryBase(::OreUI::EQueryState);
-    // NOLINTEND
-
-public:
-    // destructor thunk
-    // NOLINTBEGIN
-    MCNAPI void $destructor();
-    // NOLINTEND
-
-public:
-    // virtual function thunks
-    // NOLINTBEGIN
-    MCNAPI bool $isValid() const;
-
-    MCNAPI void $update(double time);
-
-    MCNAPI char const* $name() const;
-
-    MCNAPI void $triggerUpdated(::OreUI::Detail::IdType const& id, ::OreUI::Detail::Binder const& binder) const;
-
-    MCNAPI void $triggerCreated(::OreUI::Detail::IdType const& id, ::OreUI::Detail::Binder const& binder) const;
-
-    MCNAPI void $destroy(::OreUI::Detail::Binder const& binder);
-
-    MCNAPI ::Bedrock::PubSub::Subscription $setObserver(::std::function<void()> const& observer);
-
-    MCNAPI void $onChange();
-    // NOLINTEND
-};
-#endif
-
-#if defined(LL_PLAT_C)
-template <>
-class QueryBase<::Editor::UI::ContentBadgeVisibleBadgesQuery>
-: public ::OreUI::Detail::IQuery,
-  public ::OreUI::PropertyObject<::OreUI::QueryBase<::Editor::UI::ContentBadgeVisibleBadgesQuery>> {
-public:
-    // QueryBase<Editor::UI::ContentBadgeVisibleBadgesQuery> inner types define
-    using BaseObject = ::OreUI::PropertyObject<::OreUI::QueryBase<::Editor::UI::ContentBadgeVisibleBadgesQuery>>;
-
-    using BaseQuery = ::OreUI::Detail::IQuery;
-
-    using Derived = ::Editor::UI::ContentBadgeVisibleBadgesQuery;
-
-public:
-    // member variables
-    // NOLINTBEGIN
-    ::OreUI::EQueryState                                                                    mState;
-    ::Bedrock::PubSub::Publisher<void(), ::Bedrock::PubSub::ThreadModel::SingleThreaded, 0> mOnChangePublisher;
-    // NOLINTEND
-
-public:
-    // virtual functions
-    // NOLINTBEGIN
-    virtual ~QueryBase() /*override*/;
-
-    virtual bool isValid() const /*override*/;
-
-    virtual void update(double time) /*override*/;
-
-    virtual char const* name() const /*override*/;
-
-    virtual void triggerUpdated(::OreUI::Detail::IdType const& id, ::OreUI::Detail::Binder const& binder) const
-        /*override*/;
-
-    virtual void triggerCreated(::OreUI::Detail::IdType const& id, ::OreUI::Detail::Binder const& binder) const
-        /*override*/;
-
-    virtual void destroy(::OreUI::Detail::Binder const& binder) /*override*/;
-
-    virtual ::Bedrock::PubSub::Subscription setObserver(::std::function<void()> const& observer) /*override*/;
-
-    virtual void onChange() /*override*/;
-    // NOLINTEND
-
-public:
-    // special member functions without symbols
-    // NOLINTBEGIN
-    QueryBase() = default;
-
-    QueryBase(::OreUI::QueryBase<::Editor::UI::ContentBadgeVisibleBadgesQuery> const&);
-
-    QueryBase(::OreUI::QueryBase<::Editor::UI::ContentBadgeVisibleBadgesQuery>&&);
-
-    explicit QueryBase(::OreUI::EQueryState);
-    // NOLINTEND
-
-public:
-    // destructor thunk
-    // NOLINTBEGIN
-    MCNAPI void $destructor();
-    // NOLINTEND
-
-public:
-    // virtual function thunks
-    // NOLINTBEGIN
-    MCNAPI bool $isValid() const;
-
-    MCNAPI void $update(double time);
-
-    MCNAPI char const* $name() const;
-
-    MCNAPI void $triggerUpdated(::OreUI::Detail::IdType const& id, ::OreUI::Detail::Binder const& binder) const;
-
-    MCNAPI void $triggerCreated(::OreUI::Detail::IdType const& id, ::OreUI::Detail::Binder const& binder) const;
-
-    MCNAPI void $destroy(::OreUI::Detail::Binder const& binder);
-
-    MCNAPI ::Bedrock::PubSub::Subscription $setObserver(::std::function<void()> const& observer);
-
-    MCNAPI void $onChange();
-    // NOLINTEND
-};
-#endif
-
-#if defined(LL_PLAT_C)
-template <>
-class QueryBase<::Editor::UI::EditorFeatureFlagQuery>
-: public ::OreUI::Detail::IQuery,
-  public ::OreUI::PropertyObject<::OreUI::QueryBase<::Editor::UI::EditorFeatureFlagQuery>> {
-public:
-    // QueryBase<Editor::UI::EditorFeatureFlagQuery> inner types define
-    using BaseObject = ::OreUI::PropertyObject<::OreUI::QueryBase<::Editor::UI::EditorFeatureFlagQuery>>;
-
-    using BaseQuery = ::OreUI::Detail::IQuery;
-
-    using Derived = ::Editor::UI::EditorFeatureFlagQuery;
-
-public:
-    // member variables
-    // NOLINTBEGIN
-    ::OreUI::EQueryState                                                                    mState;
-    ::Bedrock::PubSub::Publisher<void(), ::Bedrock::PubSub::ThreadModel::SingleThreaded, 0> mOnChangePublisher;
-    // NOLINTEND
-
-public:
-    // virtual functions
-    // NOLINTBEGIN
-    virtual ~QueryBase() /*override*/;
-
-    virtual bool isValid() const /*override*/;
-
-    virtual void update(double time) /*override*/;
-
-    virtual char const* name() const /*override*/;
-
-    virtual void triggerUpdated(::OreUI::Detail::IdType const& id, ::OreUI::Detail::Binder const& binder) const
-        /*override*/;
-
-    virtual void triggerCreated(::OreUI::Detail::IdType const& id, ::OreUI::Detail::Binder const& binder) const
-        /*override*/;
-
-    virtual void destroy(::OreUI::Detail::Binder const& binder) /*override*/;
-
-    virtual ::Bedrock::PubSub::Subscription setObserver(::std::function<void()> const& observer) /*override*/;
-
-    virtual void onChange() /*override*/;
-    // NOLINTEND
-
-public:
-    // special member functions without symbols
-    // NOLINTBEGIN
-    QueryBase() = default;
-
-    QueryBase(::OreUI::QueryBase<::Editor::UI::EditorFeatureFlagQuery> const&);
-
-    QueryBase(::OreUI::QueryBase<::Editor::UI::EditorFeatureFlagQuery>&&);
-
-    explicit QueryBase(::OreUI::EQueryState);
-    // NOLINTEND
-
-public:
-    // destructor thunk
-    // NOLINTBEGIN
-    MCNAPI void $destructor();
-    // NOLINTEND
-
-public:
-    // virtual function thunks
-    // NOLINTBEGIN
-    MCNAPI bool $isValid() const;
-
-    MCNAPI void $update(double time);
-
-    MCNAPI char const* $name() const;
-
-    MCNAPI void $triggerUpdated(::OreUI::Detail::IdType const& id, ::OreUI::Detail::Binder const& binder) const;
-
-    MCNAPI void $triggerCreated(::OreUI::Detail::IdType const& id, ::OreUI::Detail::Binder const& binder) const;
-
-    MCNAPI void $destroy(::OreUI::Detail::Binder const& binder);
-
-    MCNAPI ::Bedrock::PubSub::Subscription $setObserver(::std::function<void()> const& observer);
-
-    MCNAPI void $onChange();
-    // NOLINTEND
-};
-#endif
-
-#if defined(LL_PLAT_C)
-template <>
-class QueryBase<::Editor::UI::MinimapMarkersQuery>
-: public ::OreUI::Detail::IQuery,
-  public ::OreUI::PropertyObject<::OreUI::QueryBase<::Editor::UI::MinimapMarkersQuery>> {
-public:
-    // QueryBase<Editor::UI::MinimapMarkersQuery> inner types define
-    using BaseObject = ::OreUI::PropertyObject<::OreUI::QueryBase<::Editor::UI::MinimapMarkersQuery>>;
-
-    using BaseQuery = ::OreUI::Detail::IQuery;
-
-    using Derived = ::Editor::UI::MinimapMarkersQuery;
-
-public:
-    // member variables
-    // NOLINTBEGIN
-    ::OreUI::EQueryState                                                                    mState;
-    ::Bedrock::PubSub::Publisher<void(), ::Bedrock::PubSub::ThreadModel::SingleThreaded, 0> mOnChangePublisher;
-    // NOLINTEND
-
-public:
-    // virtual functions
-    // NOLINTBEGIN
-    virtual ~QueryBase() /*override*/;
-
-    virtual bool isValid() const /*override*/;
-
-    virtual void update(double time) /*override*/;
-
-    virtual char const* name() const /*override*/;
-
-    virtual void triggerUpdated(::OreUI::Detail::IdType const& id, ::OreUI::Detail::Binder const& binder) const
-        /*override*/;
-
-    virtual void triggerCreated(::OreUI::Detail::IdType const& id, ::OreUI::Detail::Binder const& binder) const
-        /*override*/;
-
-    virtual void destroy(::OreUI::Detail::Binder const& binder) /*override*/;
-
-    virtual ::Bedrock::PubSub::Subscription setObserver(::std::function<void()> const& observer) /*override*/;
-
-    virtual void onChange() /*override*/;
-    // NOLINTEND
-
-public:
-    // special member functions without symbols
-    // NOLINTBEGIN
-    QueryBase() = default;
-
-    QueryBase(::OreUI::QueryBase<::Editor::UI::MinimapMarkersQuery> const&);
-
-    QueryBase(::OreUI::QueryBase<::Editor::UI::MinimapMarkersQuery>&&);
-
-    explicit QueryBase(::OreUI::EQueryState);
-    // NOLINTEND
-
-public:
-    // destructor thunk
-    // NOLINTBEGIN
-    MCNAPI void $destructor();
-    // NOLINTEND
-
-public:
-    // virtual function thunks
-    // NOLINTBEGIN
-    MCNAPI bool $isValid() const;
-
-    MCNAPI void $update(double time);
-
-    MCNAPI char const* $name() const;
-
-    MCNAPI void $triggerUpdated(::OreUI::Detail::IdType const& id, ::OreUI::Detail::Binder const& binder) const;
-
-    MCNAPI void $triggerCreated(::OreUI::Detail::IdType const& id, ::OreUI::Detail::Binder const& binder) const;
-
-    MCNAPI void $destroy(::OreUI::Detail::Binder const& binder);
-
-    MCNAPI ::Bedrock::PubSub::Subscription $setObserver(::std::function<void()> const& observer);
-
-    MCNAPI void $onChange();
-    // NOLINTEND
-};
-#endif
-
-#if defined(LL_PLAT_C)
-template <>
-class QueryBase<::Editor::UI::ProjectInfoPlayerQuery>
-: public ::OreUI::Detail::IQuery,
-  public ::OreUI::PropertyObject<::OreUI::QueryBase<::Editor::UI::ProjectInfoPlayerQuery>> {
-public:
-    // QueryBase<Editor::UI::ProjectInfoPlayerQuery> inner types define
-    using BaseObject = ::OreUI::PropertyObject<::OreUI::QueryBase<::Editor::UI::ProjectInfoPlayerQuery>>;
-
-    using BaseQuery = ::OreUI::Detail::IQuery;
-
-    using Derived = ::Editor::UI::ProjectInfoPlayerQuery;
-
-public:
-    // member variables
-    // NOLINTBEGIN
-    ::OreUI::EQueryState                                                                    mState;
-    ::Bedrock::PubSub::Publisher<void(), ::Bedrock::PubSub::ThreadModel::SingleThreaded, 0> mOnChangePublisher;
-    // NOLINTEND
-
-public:
-    // virtual functions
-    // NOLINTBEGIN
-    virtual ~QueryBase() /*override*/;
-
-    virtual bool isValid() const /*override*/;
-
-    virtual void update(double time) /*override*/;
-
-    virtual char const* name() const /*override*/;
-
-    virtual void triggerUpdated(::OreUI::Detail::IdType const& id, ::OreUI::Detail::Binder const& binder) const
-        /*override*/;
-
-    virtual void triggerCreated(::OreUI::Detail::IdType const& id, ::OreUI::Detail::Binder const& binder) const
-        /*override*/;
-
-    virtual void destroy(::OreUI::Detail::Binder const& binder) /*override*/;
-
-    virtual ::Bedrock::PubSub::Subscription setObserver(::std::function<void()> const& observer) /*override*/;
-
-    virtual void onChange() /*override*/;
-    // NOLINTEND
-
-public:
-    // special member functions without symbols
-    // NOLINTBEGIN
-    QueryBase() = default;
-
-    QueryBase(::OreUI::QueryBase<::Editor::UI::ProjectInfoPlayerQuery> const&);
-
-    QueryBase(::OreUI::QueryBase<::Editor::UI::ProjectInfoPlayerQuery>&&);
-
-    explicit QueryBase(::OreUI::EQueryState);
-    // NOLINTEND
-
-public:
-    // destructor thunk
-    // NOLINTBEGIN
-    MCNAPI void $destructor();
-    // NOLINTEND
-
-public:
-    // virtual function thunks
-    // NOLINTBEGIN
-    MCNAPI bool $isValid() const;
-
-    MCNAPI void $update(double time);
-
-    MCNAPI char const* $name() const;
-
-    MCNAPI void $triggerUpdated(::OreUI::Detail::IdType const& id, ::OreUI::Detail::Binder const& binder) const;
-
-    MCNAPI void $triggerCreated(::OreUI::Detail::IdType const& id, ::OreUI::Detail::Binder const& binder) const;
-
-    MCNAPI void $destroy(::OreUI::Detail::Binder const& binder);
-
-    MCNAPI ::Bedrock::PubSub::Subscription $setObserver(::std::function<void()> const& observer);
-
-    MCNAPI void $onChange();
-    // NOLINTEND
-};
-#endif
-
-#if defined(LL_PLAT_C)
-template <>
-class QueryBase<::Editor::UI::ProjectInfoSystemQuery>
-: public ::OreUI::Detail::IQuery,
-  public ::OreUI::PropertyObject<::OreUI::QueryBase<::Editor::UI::ProjectInfoSystemQuery>> {
-public:
-    // QueryBase<Editor::UI::ProjectInfoSystemQuery> inner types define
-    using BaseObject = ::OreUI::PropertyObject<::OreUI::QueryBase<::Editor::UI::ProjectInfoSystemQuery>>;
-
-    using BaseQuery = ::OreUI::Detail::IQuery;
-
-    using Derived = ::Editor::UI::ProjectInfoSystemQuery;
-
-public:
-    // member variables
-    // NOLINTBEGIN
-    ::OreUI::EQueryState                                                                    mState;
-    ::Bedrock::PubSub::Publisher<void(), ::Bedrock::PubSub::ThreadModel::SingleThreaded, 0> mOnChangePublisher;
-    // NOLINTEND
-
-public:
-    // virtual functions
-    // NOLINTBEGIN
-    virtual ~QueryBase() /*override*/;
-
-    virtual bool isValid() const /*override*/;
-
-    virtual void update(double time) /*override*/;
-
-    virtual char const* name() const /*override*/;
-
-    virtual void triggerUpdated(::OreUI::Detail::IdType const& id, ::OreUI::Detail::Binder const& binder) const
-        /*override*/;
-
-    virtual void triggerCreated(::OreUI::Detail::IdType const& id, ::OreUI::Detail::Binder const& binder) const
-        /*override*/;
-
-    virtual void destroy(::OreUI::Detail::Binder const& binder) /*override*/;
-
-    virtual ::Bedrock::PubSub::Subscription setObserver(::std::function<void()> const& observer) /*override*/;
-
-    virtual void onChange() /*override*/;
-    // NOLINTEND
-
-public:
-    // special member functions without symbols
-    // NOLINTBEGIN
-    QueryBase() = default;
-
-    QueryBase(::OreUI::QueryBase<::Editor::UI::ProjectInfoSystemQuery> const&);
-
-    QueryBase(::OreUI::QueryBase<::Editor::UI::ProjectInfoSystemQuery>&&);
-
-    explicit QueryBase(::OreUI::EQueryState);
-    // NOLINTEND
-
-public:
-    // virtual function thunks
-    // NOLINTBEGIN
-    MCNAPI bool $isValid() const;
-
-    MCNAPI void $update(double time);
-
-    MCNAPI char const* $name() const;
-
-    MCNAPI void $triggerUpdated(::OreUI::Detail::IdType const& id, ::OreUI::Detail::Binder const& binder) const;
-
-    MCNAPI void $triggerCreated(::OreUI::Detail::IdType const& id, ::OreUI::Detail::Binder const& binder) const;
-
-    MCNAPI void $destroy(::OreUI::Detail::Binder const& binder);
-
-    MCNAPI ::Bedrock::PubSub::Subscription $setObserver(::std::function<void()> const& observer);
-
-    MCNAPI void $onChange();
-    // NOLINTEND
-};
-#endif
-
-#if defined(LL_PLAT_C)
-template <>
-class QueryBase<::Editor::UI::ProjectSessionStateQuery>
-: public ::OreUI::Detail::IQuery,
-  public ::OreUI::PropertyObject<::OreUI::QueryBase<::Editor::UI::ProjectSessionStateQuery>> {
-public:
-    // QueryBase<Editor::UI::ProjectSessionStateQuery> inner types define
-    using BaseObject = ::OreUI::PropertyObject<::OreUI::QueryBase<::Editor::UI::ProjectSessionStateQuery>>;
-
-    using BaseQuery = ::OreUI::Detail::IQuery;
-
-    using Derived = ::Editor::UI::ProjectSessionStateQuery;
-
-public:
-    // member variables
-    // NOLINTBEGIN
-    ::OreUI::EQueryState                                                                    mState;
-    ::Bedrock::PubSub::Publisher<void(), ::Bedrock::PubSub::ThreadModel::SingleThreaded, 0> mOnChangePublisher;
-    // NOLINTEND
-
-public:
-    // virtual functions
-    // NOLINTBEGIN
-    virtual ~QueryBase() /*override*/;
-
-    virtual bool isValid() const /*override*/;
-
-    virtual void update(double time) /*override*/;
-
-    virtual char const* name() const /*override*/;
-
-    virtual void triggerUpdated(::OreUI::Detail::IdType const& id, ::OreUI::Detail::Binder const& binder) const
-        /*override*/;
-
-    virtual void triggerCreated(::OreUI::Detail::IdType const& id, ::OreUI::Detail::Binder const& binder) const
-        /*override*/;
-
-    virtual void destroy(::OreUI::Detail::Binder const& binder) /*override*/;
-
-    virtual ::Bedrock::PubSub::Subscription setObserver(::std::function<void()> const& observer) /*override*/;
-
-    virtual void onChange() /*override*/;
-    // NOLINTEND
-
-public:
-    // special member functions without symbols
-    // NOLINTBEGIN
-    QueryBase() = default;
-
-    QueryBase(::OreUI::QueryBase<::Editor::UI::ProjectSessionStateQuery> const&);
-
-    QueryBase(::OreUI::QueryBase<::Editor::UI::ProjectSessionStateQuery>&&);
-
-    explicit QueryBase(::OreUI::EQueryState);
-    // NOLINTEND
-
-public:
-    // destructor thunk
-    // NOLINTBEGIN
-    MCNAPI void $destructor();
-    // NOLINTEND
-
-public:
-    // virtual function thunks
-    // NOLINTBEGIN
-    MCNAPI bool $isValid() const;
-
-    MCNAPI void $update(double time);
-
-    MCNAPI char const* $name() const;
-
-    MCNAPI void $triggerUpdated(::OreUI::Detail::IdType const& id, ::OreUI::Detail::Binder const& binder) const;
-
-    MCNAPI void $triggerCreated(::OreUI::Detail::IdType const& id, ::OreUI::Detail::Binder const& binder) const;
-
-    MCNAPI void $destroy(::OreUI::Detail::Binder const& binder);
-
-    MCNAPI ::Bedrock::PubSub::Subscription $setObserver(::std::function<void()> const& observer);
-
-    MCNAPI void $onChange();
-    // NOLINTEND
-};
-#endif
 
 template <>
 class QueryBase<::OreUI::Debug::EchoQuery>
@@ -890,13 +300,7 @@ public:
 
     virtual bool isValid() const /*override*/;
 
-#if defined(LL_PLAT_C)
     virtual void update(double) /*override*/;
-#endif
-
-#if defined(LL_PLAT_A)
-    virtual void update(double const);
-#endif
 
     virtual char const* name() const /*override*/;
 
@@ -920,13 +324,7 @@ public:
 
     QueryBase(::OreUI::QueryBase<::OreUI::Debug::EchoQuery>&&);
 
-#if defined(LL_PLAT_C)
     explicit QueryBase(::OreUI::EQueryState);
-#endif
-
-#if defined(LL_PLAT_A)
-    explicit QueryBase(::OreUI::EQueryState const);
-#endif
     // NOLINTEND
 };
 

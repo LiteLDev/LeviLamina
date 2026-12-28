@@ -77,13 +77,7 @@ public:
 public:
     // member functions
     // NOLINTBEGIN
-#if !defined(LL_PLAT_A)
     MCNAPI CaveVinesBlock(::std::string const& nameId, int id, ::CaveVinesVariant variant);
-#endif
-
-#if defined(LL_PLAT_A)
-    MCNAPI CaveVinesBlock(::std::string const& nameId, int id, ::CaveVinesVariant const variant);
-#endif
 
     MCNAPI void onEvent(::BlockEvents::ActorInternalEvent& event) const;
 
@@ -117,13 +111,7 @@ public:
 public:
     // constructor thunks
     // NOLINTBEGIN
-#if !defined(LL_PLAT_A)
     MCNAPI void* $constructor(::std::string const& nameId, int id, ::CaveVinesVariant variant);
-#endif
-
-#if defined(LL_PLAT_A)
-    MCNAPI void* $constructor(::std::string const& nameId, int id, ::CaveVinesVariant const variant);
-#endif
     // NOLINTEND
 
 public:

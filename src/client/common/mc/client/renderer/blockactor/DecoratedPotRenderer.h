@@ -61,8 +61,8 @@ public:
     // NOLINTBEGIN
 #if defined(LL_PLAT_A)
     MCNAPI DecoratedPotRenderer(
-        ::std::shared_ptr<::mce::TextureGroup> const       textureGroup,
-        ::std::shared_ptr<::ActorResourceDefinition> const definition
+        ::std::shared_ptr<::mce::TextureGroup>       textureGroup,
+        ::std::shared_ptr<::ActorResourceDefinition> definition
     );
 #endif
 
@@ -76,7 +76,6 @@ public:
 
     MCNAPI void _setModelMaterial(::DecoratedPotRenderer::ModelMaterial const& modelMaterial);
 
-#if defined(LL_PLAT_C)
     MCNAPI void renderInGui(
         ::BaseActorRenderContext&       renderContext,
         ::dragon::RenderMetadata const& renderMetadata,
@@ -86,37 +85,13 @@ public:
         float                           scale,
         float                           lightMultiplier
     );
-#endif
 
-#if defined(LL_PLAT_A)
-    MCNAPI void renderInGui(
-        ::BaseActorRenderContext&       renderContext,
-        ::dragon::RenderMetadata const& renderMetadata,
-        ::ItemStack const&              decoratedPotItem,
-        float const                     x,
-        float const                     y,
-        float const                     scale,
-        float const                     lightMultiplier
-    );
-#endif
-
-#if defined(LL_PLAT_C)
     MCNAPI void renderInHand(
         ::BaseActorRenderContext&     renderContext,
         ::BlockActorRenderData const& blockEntityRenderData,
         bool                          isFirstPerson
     );
-#endif
 
-#if defined(LL_PLAT_A)
-    MCNAPI void renderInHand(
-        ::BaseActorRenderContext&     renderContext,
-        ::BlockActorRenderData const& blockEntityRenderData,
-        bool const                    isFirstPerson
-    );
-#endif
-
-#if defined(LL_PLAT_C)
     MCNAPI void renderInItemFrame(
         ::BaseActorRenderContext&       renderContext,
         ::dragon::RenderMetadata const& renderMetadata,
@@ -128,21 +103,6 @@ public:
         bool                            ignoreLighting,
         ::Brightness                    lightEmission
     );
-#endif
-
-#if defined(LL_PLAT_A)
-    MCNAPI void renderInItemFrame(
-        ::BaseActorRenderContext&       renderContext,
-        ::dragon::RenderMetadata const& renderMetadata,
-        ::ItemStack const&              decoratedPotItem,
-        ::BlockSource&                  region,
-        ::BlockPos const&               pos,
-        ::Vec3 const&                   translation,
-        float                           scale,
-        bool                            ignoreLighting,
-        ::Brightness const              lightEmission
-    );
-#endif
     // NOLINTEND
 
 public:
@@ -173,8 +133,8 @@ public:
     // NOLINTBEGIN
 #if defined(LL_PLAT_A)
     MCNAPI void* $constructor(
-        ::std::shared_ptr<::mce::TextureGroup> const       textureGroup,
-        ::std::shared_ptr<::ActorResourceDefinition> const definition
+        ::std::shared_ptr<::mce::TextureGroup>       textureGroup,
+        ::std::shared_ptr<::ActorResourceDefinition> definition
     );
 #endif
     // NOLINTEND

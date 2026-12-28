@@ -73,29 +73,15 @@ public:
 
     MCNAPI static bool _canFillCauldron(::Block const& block);
 
-#if !defined(LL_PLAT_A)
     MCNAPI static ::std::optional<::BlockPos> _findFillableCauldronBelowStalactiteTip(
         ::BlockSource&                        region,
         ::BlockPos const&                     stalactiteTipPos,
         ::SharedTypes::v1_26_20::MaterialType liquidType
     );
-#endif
 
-#if defined(LL_PLAT_A)
-    MCNAPI static ::std::optional<::BlockPos> _findFillableCauldronBelowStalactiteTip(
-        ::BlockSource&                              region,
-        ::BlockPos const&                           stalactiteTipPos,
-        ::SharedTypes::v1_26_20::MaterialType const liquidType
-    );
-#endif
-
-#if !defined(LL_PLAT_A)
     MCNAPI static void addDripParticle(::BlockSource& region, ::BlockPos const& pos, ::ParticleType particleType);
-#endif
 
 #if defined(LL_PLAT_A)
-    MCNAPI static void addDripParticle(::BlockSource& region, ::BlockPos const& pos, ::ParticleType const particleType);
-
     MCNAPI static ::std::optional<::BlockPos>
     findStalactiteTipAboveCauldron(::BlockSource& region, ::BlockPos const& cauldronPos);
 #endif

@@ -36,7 +36,6 @@ public:
     // NOLINTBEGIN
     virtual ~IPersonaCharacterEditor() = default;
 
-#if defined(LL_PLAT_C)
     virtual void changePiece(
         ::persona::PersonaCharacterHandle const& currentCharacter,
         ::SharedTypes::persona::PieceType        pieceType,
@@ -46,19 +45,6 @@ public:
         ::SharedTypes::persona::PieceSide        side,
         ::std::function<void(bool)>              callback
     ) = 0;
-#endif
-
-#if defined(LL_PLAT_A)
-    virtual void changePiece(
-        ::persona::PersonaCharacterHandle const& currentCharacter,
-        ::SharedTypes::persona::PieceType const  pieceType,
-        ::mce::UUID const&                       pieceId,
-        ::std::string const&                     productId,
-        ::persona::FreeItemState const&          freeItemState,
-        ::SharedTypes::persona::PieceSide        side,
-        ::std::function<void(bool)>              callback
-    ) = 0;
-#endif
 
     virtual void changePieces(
         ::persona::PersonaCharacterHandle const&       currentCharacter,
@@ -66,23 +52,12 @@ public:
         ::std::function<void(bool)>                    callback
     ) = 0;
 
-#if defined(LL_PLAT_C)
     virtual void removePieceByType(
         ::persona::PersonaCharacterHandle const& currentCharacter,
         ::SharedTypes::persona::PieceType        pieceTypeToRemove,
         ::SharedTypes::persona::PieceSide        side,
         ::std::function<void(bool)>              callback
     ) = 0;
-#endif
-
-#if defined(LL_PLAT_A)
-    virtual void removePieceByType(
-        ::persona::PersonaCharacterHandle const& currentCharacter,
-        ::SharedTypes::persona::PieceType const  pieceTypeToRemove,
-        ::SharedTypes::persona::PieceSide const  side,
-        ::std::function<void(bool)>              callback
-    ) = 0;
-#endif
 
     virtual void changeEmote(
         ::persona::PersonaCharacterHandle const& currentCharacter,
@@ -114,7 +89,6 @@ public:
         ::std::function<void(bool)>                 callback
     ) = 0;
 
-#if defined(LL_PLAT_C)
     virtual void changePersonaTintColor(
         ::persona::PersonaCharacterHandle const& currentCharacter,
         ::SharedTypes::persona::PieceType        pieceType,
@@ -122,35 +96,13 @@ public:
         ushort                                   channel,
         ::std::function<void(bool)>              callback
     ) = 0;
-#endif
 
-#if defined(LL_PLAT_A)
-    virtual void changePersonaTintColor(
-        ::persona::PersonaCharacterHandle const& currentCharacter,
-        ::SharedTypes::persona::PieceType const  pieceType,
-        ::mce::Color const&                      color,
-        ushort                                   channel,
-        ::std::function<void(bool)>              callback
-    ) = 0;
-#endif
-
-#if defined(LL_PLAT_C)
     virtual void changePersonaTintColors(
         ::persona::PersonaCharacterHandle const&          currentCharacter,
         ::SharedTypes::persona::PieceType                 pieceType,
         ::std::vector<::persona::color::ColorInfo> const& tintColors,
         ::std::function<void(bool)>                       callback
     ) = 0;
-#endif
-
-#if defined(LL_PLAT_A)
-    virtual void changePersonaTintColors(
-        ::persona::PersonaCharacterHandle const&          currentCharacter,
-        ::SharedTypes::persona::PieceType const           pieceType,
-        ::std::vector<::persona::color::ColorInfo> const& tintColors,
-        ::std::function<void(bool)>                       callback
-    ) = 0;
-#endif
 
     virtual void savePersonaItems(::persona::PersonaCharacterHandle const& characterHandle) = 0;
 

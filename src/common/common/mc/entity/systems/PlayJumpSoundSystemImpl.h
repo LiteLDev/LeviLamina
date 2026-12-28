@@ -188,7 +188,6 @@ public:
 public:
     // static functions
     // NOLINTBEGIN
-#if !defined(LL_PLAT_A)
     MCNAPI static void doPlayJumpSoundSystem(
         ::StrictEntityContext const&                                             entity,
         ::ActorDataFlagComponent const&                                          actorFlags,
@@ -202,23 +201,6 @@ public:
         ::PlayJumpSoundSystem::SoundType                                         jumpType,
         ::IConstBlockSource const&                                               region
     );
-#endif
-
-#if defined(LL_PLAT_A)
-    MCNAPI static void doPlayJumpSoundSystem(
-        ::StrictEntityContext const&                                             entity,
-        ::ActorDataFlagComponent const&                                          actorFlags,
-        ::ActorDefinitionIdentifierComponent const&                              actorIdentifier,
-        ::ActorUniqueIDComponent const&                                          actorUniqueID,
-        ::DimensionTypeComponent const&                                          dimensionType,
-        ::SoundEventPlayerComponent const&                                       soundEventPlayerComponent,
-        ::StateVectorComponent const&                                            stateVectorComponent,
-        ::AABBShapeComponent const&                                              aabbShapeComponent,
-        ::ViewT<::StrictEntityContext, ::SoundEventRequestQueueComponent> const& requestQueueView,
-        ::PlayJumpSoundSystem::SoundType const                                   jumpType,
-        ::IConstBlockSource const&                                               region
-    );
-#endif
     // NOLINTEND
 
 public:

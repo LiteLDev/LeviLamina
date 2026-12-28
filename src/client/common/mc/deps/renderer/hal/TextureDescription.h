@@ -37,9 +37,9 @@ public:
         ::mce::SampleDescription const& sampleDesc
     );
 
-    MCNAPI uint getMipHeight(uint const mipLevel) const;
+    MCNAPI uint getMipHeight(uint mipLevel) const;
 
-    MCNAPI uint getMipWidth(uint const mipLevel) const;
+    MCNAPI uint getMipWidth(uint mipLevel) const;
 #endif
     // NOLINTEND
 
@@ -65,7 +65,7 @@ public:
     // static functions
     // NOLINTBEGIN
 #if defined(LL_PLAT_A)
-    MCNAPI static ::mce::TextureDescription getDefaultTextureDescription(int const w, int const h);
+    MCNAPI static ::mce::TextureDescription getDefaultTextureDescription(int w, int h);
 #endif
     // NOLINTEND
 

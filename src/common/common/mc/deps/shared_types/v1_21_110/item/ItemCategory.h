@@ -33,19 +33,10 @@ public:
     // NOLINTBEGIN
     MCNAPI static void bindCreativeItemCategoryType(::cereal::ReflectionCtx& ctx);
 
-#if !defined(LL_PLAT_A)
     MCNAPI static ::nonstd::expected<
         ::SharedTypes::v1_21_110::ItemCategory::CreativeItemCategory,
         ::SharedTypes::v1_21_110::ItemCategory::CreativeItemCategoryStringError>
     creativeItemCategoryFromString(::std::string_view str);
-#endif
-
-#if defined(LL_PLAT_A)
-    MCNAPI static ::nonstd::expected<
-        ::SharedTypes::v1_21_110::ItemCategory::CreativeItemCategory,
-        ::SharedTypes::v1_21_110::ItemCategory::CreativeItemCategoryStringError>
-    creativeItemCategoryFromString(::std::string_view const str);
-#endif
 
     MCNAPI static ::std::string
     stringFromCreativeItemCategory(::SharedTypes::v1_21_110::ItemCategory::CreativeItemCategory category);

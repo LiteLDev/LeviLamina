@@ -82,14 +82,7 @@ public:
 
     virtual void onLeaveWorld() /*override*/;
 
-#if defined(LL_PLAT_C)
     virtual void configureDocumentation(::GameModuleDocumentation&, ::ItemRegistryRef docItemRegistry) /*override*/;
-#endif
-
-#if defined(LL_PLAT_A)
-    virtual void
-    configureDocumentation(::GameModuleDocumentation&, ::ItemRegistryRef const docItemRegistry) /*override*/;
-#endif
 
     virtual void tick(::IClientInstance const& client) /*override*/;
 
@@ -108,23 +101,12 @@ public:
     virtual ::std::unique_ptr<::ClientInputMappingFactory>
     createInputMappingFactory(::IClientInstance& client) /*override*/;
 
-#if defined(LL_PLAT_C)
     virtual ::std::shared_ptr<void> registerVanillaGoalsForUpgrader(
         ::Experiments const&              experiments,
         ::BaseGameVersion const&          baseGameVersion,
         ::ItemRegistryRef                 itemRegistryRef,
         ::ActorMigratedDefinitionFactory& migratedFactory
     ) const /*override*/;
-#endif
-
-#if defined(LL_PLAT_A)
-    virtual ::std::shared_ptr<void> registerVanillaGoalsForUpgrader(
-        ::Experiments const&              experiments,
-        ::BaseGameVersion const&          baseGameVersion,
-        ::ItemRegistryRef const           itemRegistryRef,
-        ::ActorMigratedDefinitionFactory& migratedFactory
-    ) const /*override*/;
-#endif
 
     virtual ::ServerboundDiagnosticsPacket createServerboundDiagnosticsPacket() /*override*/;
 
@@ -189,13 +171,7 @@ public:
 
     MCNAPI void $onLeaveWorld();
 
-#if defined(LL_PLAT_C)
     MCNAPI void $configureDocumentation(::GameModuleDocumentation&, ::ItemRegistryRef docItemRegistry);
-#endif
-
-#if defined(LL_PLAT_A)
-    MCNAPI void $configureDocumentation(::GameModuleDocumentation&, ::ItemRegistryRef const docItemRegistry);
-#endif
 
     MCNAPI void $tick(::IClientInstance const& client);
 
@@ -213,23 +189,12 @@ public:
 
     MCNAPI ::std::unique_ptr<::ClientInputMappingFactory> $createInputMappingFactory(::IClientInstance& client);
 
-#if defined(LL_PLAT_C)
     MCNAPI ::std::shared_ptr<void> $registerVanillaGoalsForUpgrader(
         ::Experiments const&              experiments,
         ::BaseGameVersion const&          baseGameVersion,
         ::ItemRegistryRef                 itemRegistryRef,
         ::ActorMigratedDefinitionFactory& migratedFactory
     ) const;
-#endif
-
-#if defined(LL_PLAT_A)
-    MCNAPI ::std::shared_ptr<void> $registerVanillaGoalsForUpgrader(
-        ::Experiments const&              experiments,
-        ::BaseGameVersion const&          baseGameVersion,
-        ::ItemRegistryRef const           itemRegistryRef,
-        ::ActorMigratedDefinitionFactory& migratedFactory
-    ) const;
-#endif
 
     MCNAPI ::ServerboundDiagnosticsPacket $createServerboundDiagnosticsPacket();
 

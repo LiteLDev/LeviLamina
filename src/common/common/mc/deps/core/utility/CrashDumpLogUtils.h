@@ -13,7 +13,7 @@ public:
     // NOLINTBEGIN
 #if defined(LL_PLAT_A)
     MCNAPI static ::CrashDumpLogStringID
-    getTagFromOptions(uint64 choice, ::gsl::span<::CrashDumpLogStringID const> const options);
+    getTagFromOptions(uint64 choice, ::gsl::span<::CrashDumpLogStringID const> options);
 #endif
     // NOLINTEND
 };

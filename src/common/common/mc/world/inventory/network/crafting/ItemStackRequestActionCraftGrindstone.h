@@ -42,13 +42,9 @@ public:
     // member functions
     // NOLINTBEGIN
 #if defined(LL_PLAT_A)
-    MCNAPI ItemStackRequestActionCraftGrindstone(::ItemStackNetIdVariant const& netId, int const repairCost);
+    MCNAPI ItemStackRequestActionCraftGrindstone(::ItemStackNetIdVariant const& netId, int repairCost);
 
-    MCNAPI ItemStackRequestActionCraftGrindstone(
-        ::ItemStackNetIdVariant const& netId,
-        uchar const                    numCrafts,
-        int const                      repairCost
-    );
+    MCNAPI ItemStackRequestActionCraftGrindstone(::ItemStackNetIdVariant const& netId, uchar numCrafts, int repairCost);
 
     MCNAPI int getRepairCost() const;
 #endif
@@ -70,9 +66,9 @@ public:
     // constructor thunks
     // NOLINTBEGIN
 #if defined(LL_PLAT_A)
-    MCNAPI void* $constructor(::ItemStackNetIdVariant const& netId, int const repairCost);
+    MCNAPI void* $constructor(::ItemStackNetIdVariant const& netId, int repairCost);
 
-    MCNAPI void* $constructor(::ItemStackNetIdVariant const& netId, uchar const numCrafts, int const repairCost);
+    MCNAPI void* $constructor(::ItemStackNetIdVariant const& netId, uchar numCrafts, int repairCost);
 #endif
     // NOLINTEND
 

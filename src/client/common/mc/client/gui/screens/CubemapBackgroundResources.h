@@ -72,13 +72,9 @@ public:
     MCNAPI void _updateIsVanillaCubemap();
 #endif
 
-#if defined(LL_PLAT_C)
     MCNAPI bool arePanoramaTexturesLoadedInGroup(::std::shared_ptr<::mce::TextureGroup> textures) const;
-#endif
 
 #if defined(LL_PLAT_A)
-    MCNAPI bool arePanoramaTexturesLoadedInGroup(::std::shared_ptr<::mce::TextureGroup> const textures) const;
-
     MCNAPI void ensurePanoramaTexturesLoadedInGroup(::std::shared_ptr<::mce::TextureGroup> textures) const;
 #endif
 

@@ -62,7 +62,7 @@ public:
     LL_PLATVAL_CA(MCAPI, MCNAPI) void use(::BlockEvents::BlockPlayerInteractEvent& eventData) const;
 
 #if defined(LL_PLAT_A)
-    MCNAPI bool _retrieveBook(::Player& player, ::ChiseledBookshelfBlockActor& bookshelfActor, int const hitSlot) const;
+    MCNAPI bool _retrieveBook(::Player& player, ::ChiseledBookshelfBlockActor& bookshelfActor, int hitSlot) const;
 
     MCNAPI void _setBook(
         ::Player&                      player,
@@ -103,18 +103,9 @@ public:
     );
 #endif
 
-#if defined(LL_PLAT_C)
+#if !defined(LL_PLAT_S)
     MCNAPI static ::ChiseledBookshelfBlock::SlotState
     getBlockSlotState(::BlockPos const& blockPos, ::Vec3 const& blockHit, uchar faceHit, ::BlockSource const& region);
-#endif
-
-#if defined(LL_PLAT_A)
-    MCNAPI static ::ChiseledBookshelfBlock::SlotState getBlockSlotState(
-        ::BlockPos const&    blockPos,
-        ::Vec3 const&        blockHit,
-        uchar const          faceHit,
-        ::BlockSource const& region
-    );
 #endif
     // NOLINTEND
 

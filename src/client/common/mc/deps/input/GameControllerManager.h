@@ -46,13 +46,7 @@ public:
 
     virtual bool hasAdequateConnectedGameController() const /*override*/;
 
-#if defined(LL_PLAT_C)
     virtual bool hasAdequateConnectedGameControllers(uint64 playerCount) const /*override*/;
-#endif
-
-#if defined(LL_PLAT_A)
-    virtual bool hasAdequateConnectedGameControllers(uint64 const playerCount) const /*override*/;
-#endif
 
     virtual uint64 getMaxGameControllerButtons() const /*override*/;
 
@@ -71,14 +65,7 @@ public:
 
     virtual void resetClientControllerCount() /*override*/;
 
-#if defined(LL_PLAT_C)
     virtual void addClientHasAdequateConnectedController(int id, bool isAdequate, ::SubClientId clientId) /*override*/;
-#endif
-
-#if defined(LL_PLAT_A)
-    virtual void
-    addClientHasAdequateConnectedController(int id, bool const isAdequate, ::SubClientId clientId) /*override*/;
-#endif
     // NOLINTEND
 
 public:
@@ -145,13 +132,7 @@ public:
 
     MCNAPI bool $hasAdequateConnectedGameController() const;
 
-#if defined(LL_PLAT_C)
     MCNAPI bool $hasAdequateConnectedGameControllers(uint64 playerCount) const;
-#endif
-
-#if defined(LL_PLAT_A)
-    MCNAPI bool $hasAdequateConnectedGameControllers(uint64 const playerCount) const;
-#endif
 
     MCNAPI uint64 $getMaxGameControllerButtons() const;
 
@@ -169,13 +150,7 @@ public:
 
     MCNAPI void $resetClientControllerCount();
 
-#if defined(LL_PLAT_C)
     MCNAPI void $addClientHasAdequateConnectedController(int id, bool isAdequate, ::SubClientId clientId);
-#endif
-
-#if defined(LL_PLAT_A)
-    MCNAPI void $addClientHasAdequateConnectedController(int id, bool const isAdequate, ::SubClientId clientId);
-#endif
     // NOLINTEND
 
 public:

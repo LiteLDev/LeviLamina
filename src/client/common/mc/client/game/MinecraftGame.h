@@ -1068,13 +1068,7 @@ public:
 
     virtual uchar getSplitScreenCount() const /*override*/;
 
-#if defined(LL_PLAT_C)
     virtual float calculateScreenSizeToResolutionScalar(int width, int height) const /*override*/;
-#endif
-
-#if defined(LL_PLAT_A)
-    virtual float calculateScreenSizeToResolutionScalar(int const width, int const height) const /*override*/;
-#endif
 
     virtual ::Bedrock::NotNullNonOwnerPtr<::GlobalResourcesCrashRecovery const> GetGlobalResourcesCrashRecovery() const
         /*override*/;
@@ -1463,23 +1457,12 @@ public:
     MCNAPI ::Core::PathBuffer<::std::string> _getSwitchableMaterialList() const;
 #endif
 
-#if defined(LL_PLAT_C)
     MCNAPI ::Bedrock::Threading::Async<void> _handleMultiplayerServiceJoinResult(
         ::Social::MultiplayerServiceIdentifier gameServiceProvider,
         ::Social::JoinGameStatus               succeeded,
         ::Social::MultiplayerGameInfo const&   newGame,
         bool                                   isLan
     );
-#endif
-
-#if defined(LL_PLAT_A)
-    MCNAPI ::Bedrock::Threading::Async<void> _handleMultiplayerServiceJoinResult(
-        ::Social::MultiplayerServiceIdentifier const gameServiceProvider,
-        ::Social::JoinGameStatus                     succeeded,
-        ::Social::MultiplayerGameInfo const&         newGame,
-        bool                                         isLan
-    );
-#endif
 
     MCNAPI ::SerialWorkList::WorkResult _initLogging();
 
@@ -1600,21 +1583,11 @@ public:
 
     MCNAPI void _recomputeResolution();
 
-#if defined(LL_PLAT_C)
     MCNAPI void _registerClientOptionObserver(
         ::SubClientId                          clientId,
         ::Option*                              option,
         ::std::function<void(::Option const&)> onValueChangeCallback
     );
-#endif
-
-#if defined(LL_PLAT_A)
-    MCNAPI void _registerClientOptionObserver(
-        ::SubClientId const                    clientId,
-        ::Option*                              option,
-        ::std::function<void(::Option const&)> onValueChangeCallback
-    );
-#endif
 
     MCNAPI void _registerPrimaryUserOptionLock(::Option* option, ::std::function<void(bool&)> isModifiableCondition);
 
@@ -1686,14 +1659,7 @@ public:
 
     MCNAPI void tickInput();
 
-#if defined(LL_PLAT_C)
     MCNAPI bool tryGetIdForNewSubClient(int controllerId, ::SubClientId& outNewClientId, bool isInitialCheck) const;
-#endif
-
-#if defined(LL_PLAT_A)
-    MCNAPI bool
-    tryGetIdForNewSubClient(int controllerId, ::SubClientId& outNewClientId, bool const isInitialCheck) const;
-#endif
 
     MCNAPI void updateAudio(::Bedrock::NotNullNonOwnerPtr<::IClientInstance> const& client, ::Timer const& timer);
 
@@ -2127,13 +2093,7 @@ public:
 
     LL_PLATVAL_SC(MCNAPI, MCAPI) uchar $getSplitScreenCount() const;
 
-#if defined(LL_PLAT_C)
     MCNAPI float $calculateScreenSizeToResolutionScalar(int width, int height) const;
-#endif
-
-#if defined(LL_PLAT_A)
-    MCNAPI float $calculateScreenSizeToResolutionScalar(int const width, int const height) const;
-#endif
 
     MCNAPI ::Bedrock::NotNullNonOwnerPtr<::GlobalResourcesCrashRecovery const> $GetGlobalResourcesCrashRecovery() const;
 

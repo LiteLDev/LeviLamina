@@ -87,7 +87,7 @@ public:
     // member functions
     // NOLINTBEGIN
 #if defined(LL_PLAT_A)
-    MCNAPI uint64 _getDemotionCount(int const tier) const;
+    MCNAPI uint64 _getDemotionCount(int tier) const;
 #endif
 
     MCNAPI void erase(::BlockPos const& blockPos);

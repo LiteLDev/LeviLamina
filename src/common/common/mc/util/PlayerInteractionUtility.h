@@ -16,23 +16,12 @@ namespace PlayerInteractionUtility {
 
 // functions
 // NOLINTBEGIN
-#if !defined(LL_PLAT_A)
 MCNAPI void feedActorWithItem(
     ::Player&                                player,
     ::Actor&                                 actorToFeed,
     ::HandSlot                               handSlot,
     ::std::optional<::ItemDescriptor> const& resultItem
 );
-#endif
-
-#if defined(LL_PLAT_A)
-MCNAPI void feedActorWithItem(
-    ::Player&                                player,
-    ::Actor&                                 actorToFeed,
-    ::HandSlot const                         handSlot,
-    ::std::optional<::ItemDescriptor> const& resultItem
-);
-#endif
 // NOLINTEND
 
 } // namespace PlayerInteractionUtility

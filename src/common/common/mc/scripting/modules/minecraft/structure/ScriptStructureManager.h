@@ -58,7 +58,7 @@ public:
 #if defined(LL_PLAT_A)
     MCNAPI ~ScriptStructureManager();
 
-    MCNAPI ::std::string_view _getPlaceErrorMessage(::std::string_view const key) const;
+    MCNAPI ::std::string_view _getPlaceErrorMessage(::std::string_view key) const;
 #endif
     // NOLINTEND
 

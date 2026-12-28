@@ -47,23 +47,12 @@ public:
 
     Pass(::dragon::materials::Pass&&) = default;
 
-#if defined(LL_PLAT_C)
     Pass(
         uint,
         ::dragon::materials::ShaderCodePlatform,
         ::std::string const&,
         ::dragon::materials::CompiledMaterialDefinition::VariantSet const&
     );
-#endif
-
-#if defined(LL_PLAT_A)
-    Pass(
-        uint const,
-        ::dragon::materials::ShaderCodePlatform const,
-        ::std::string const&,
-        ::dragon::materials::CompiledMaterialDefinition::VariantSet const&
-    );
-#endif
     // NOLINTEND
 
 public:

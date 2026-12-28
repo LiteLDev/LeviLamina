@@ -197,13 +197,7 @@ public:
 public:
     // member functions
     // NOLINTBEGIN
-#if !defined(LL_PLAT_A)
     MCNAPI LevelData(bool isEduMode, ::LevelDataType levelDataType);
-#endif
-
-#if defined(LL_PLAT_A)
-    MCNAPI LevelData(bool const isEduMode, ::LevelDataType levelDataType);
-#endif
 
     MCNAPI explicit LevelData(::CompoundTag const& tag);
 
@@ -557,13 +551,13 @@ public:
 
     MCNAPI void setCustomSkinsDisabled(bool val);
 
-    MCNAPI void setDataDrivenGenerator(::GeneratorType const type);
+    MCNAPI void setDataDrivenGenerator(::GeneratorType type);
 #endif
 
     LL_PLATVAL_CA(MCAPI, MCNAPI) void setDaylightCycle(::DaylightCycle daylightCycle);
 
 #if defined(LL_PLAT_A)
-    MCNAPI void setEditorWorldType(::Editor::WorldType const t);
+    MCNAPI void setEditorWorldType(::Editor::WorldType t);
 #endif
 
     MCNAPI void setEduSharedUriResource(::EduSharedUriResource const& eduSharedUriResource);
@@ -609,7 +603,7 @@ public:
 #if defined(LL_PLAT_A)
     MCNAPI void setIsRandomSeedAllowed(bool allowed);
 
-    MCNAPI void setIsSingleUseWorld(bool const isSingleUseWorld);
+    MCNAPI void setIsSingleUseWorld(bool isSingleUseWorld);
 
     MCNAPI void setLANBroadcast(bool broadcast);
 
@@ -678,13 +672,9 @@ public:
     MCNAPI void setUseMsaGamertagsOnly(bool useMsaGamertagsOnly);
 #endif
 
-#if !defined(LL_PLAT_A)
     MCNAPI void setWorldClockRegistry(::Bedrock::NonOwnerPointer<::WorldClockRegistry const> registry);
-#endif
 
 #if defined(LL_PLAT_A)
-    MCNAPI void setWorldClockRegistry(::Bedrock::NonOwnerPointer<::WorldClockRegistry const> const registry);
-
     MCNAPI void setWorldTemplateIdentity(::PackIdVersion const& packIdVersion);
 #endif
 
@@ -726,13 +716,7 @@ public:
 public:
     // constructor thunks
     // NOLINTBEGIN
-#if !defined(LL_PLAT_A)
     MCNAPI void* $constructor(bool isEduMode, ::LevelDataType levelDataType);
-#endif
-
-#if defined(LL_PLAT_A)
-    MCNAPI void* $constructor(bool const isEduMode, ::LevelDataType levelDataType);
-#endif
 
     MCNAPI void* $constructor(::CompoundTag const& tag);
 

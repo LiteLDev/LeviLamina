@@ -31,13 +31,7 @@ public:
 
     explicit AttributeModificationContext(::BaseAttributeMap*);
 
-#if !defined(LL_PLAT_A)
     explicit AttributeModificationContext(::MutableAttributeWithContext);
-#endif
-
-#if defined(LL_PLAT_A)
-    explicit AttributeModificationContext(::MutableAttributeWithContext const);
-#endif
 
 #if !defined(LL_PLAT_A)
     explicit AttributeModificationContext(::ValidMutableAttributeWithContext context);

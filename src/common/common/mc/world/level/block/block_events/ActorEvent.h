@@ -55,7 +55,7 @@ public:
     // special member functions without symbols
     // NOLINTBEGIN
 #if defined(LL_PLAT_A)
-    ActorEvent(::BlockPos const pos, ::Actor& entity, ::std::string const& name);
+    ActorEvent(::BlockPos pos, ::Actor& entity, ::std::string const& name);
 #endif
     // NOLINTEND
 

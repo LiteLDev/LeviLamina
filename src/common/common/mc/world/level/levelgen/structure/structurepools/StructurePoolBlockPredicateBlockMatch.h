@@ -47,7 +47,7 @@ public:
     MCNAPI explicit StructurePoolBlockPredicateBlockMatch(::Block const& block);
 
 #if defined(LL_PLAT_A)
-    MCNAPI explicit StructurePoolBlockPredicateBlockMatch(::std::vector<::HashedString> const blockMatchings);
+    MCNAPI explicit StructurePoolBlockPredicateBlockMatch(::std::vector<::HashedString> blockMatchings);
 #endif
     // NOLINTEND
 
@@ -71,7 +71,7 @@ public:
     MCNAPI void* $constructor(::Block const& block);
 
 #if defined(LL_PLAT_A)
-    MCNAPI void* $constructor(::std::vector<::HashedString> const blockMatchings);
+    MCNAPI void* $constructor(::std::vector<::HashedString> blockMatchings);
 #endif
     // NOLINTEND
 

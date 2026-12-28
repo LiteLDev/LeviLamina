@@ -96,12 +96,8 @@ public:
     MCNAPI void initializeFlighting(::flighting::IFlightReader const& flightReader);
 #endif
 
-#if defined(LL_PLAT_C)
+#if !defined(LL_PLAT_S)
     MCNAPI void update(::std::chrono::nanoseconds frameDelta);
-#endif
-
-#if defined(LL_PLAT_A)
-    MCNAPI void update(::std::chrono::nanoseconds const frameDelta);
 #endif
     // NOLINTEND
 

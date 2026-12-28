@@ -9,9 +9,7 @@
 // clang-format off
 class BlockPos;
 class IRandom;
-#if !defined(LL_PLAT_A)
 namespace Crypto::Hash { class md5; }
-#endif
 // clang-format on
 
 class XoroshiroPositionalRandomFactory : public ::IPositionalRandomFactory {
@@ -47,9 +45,7 @@ public:
 public:
     // static variables
     // NOLINTBEGIN
-#if !defined(LL_PLAT_A)
     MCNAPI static ::Crypto::Hash::md5& mThreadLocalDigest();
-#endif
     // NOLINTEND
 
 public:

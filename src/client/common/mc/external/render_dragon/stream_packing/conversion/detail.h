@@ -16,13 +16,13 @@ namespace dragon::streampacking::conversion::detail {
 // NOLINTBEGIN
 #if defined(LL_PLAT_A)
 MCNAPI void genericCopyAndConvert(
-    uchar*                                     destination,
-    uint64 const                               destinationStride,
-    ::dragon::streampacking::StreamField const destinationField,
-    uchar const*                               source,
-    uint64 const                               sourceStride,
-    ::dragon::streampacking::StreamField const sourceField,
-    uint64 const                               elements
+    uchar*                               destination,
+    uint64                               destinationStride,
+    ::dragon::streampacking::StreamField destinationField,
+    uchar const*                         source,
+    uint64                               sourceStride,
+    ::dragon::streampacking::StreamField sourceField,
+    uint64                               elements
 );
 #endif
 // NOLINTEND

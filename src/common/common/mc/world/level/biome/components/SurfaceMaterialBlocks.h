@@ -23,7 +23,6 @@ public:
 public:
     // special member functions without symbols
     // NOLINTBEGIN
-#if !defined(LL_PLAT_A)
     SurfaceMaterialBlocks(
         ::Block const* const,
         ::Block const* const,
@@ -32,18 +31,6 @@ public:
         ::Block const* const,
         int
     );
-#endif
-
-#if defined(LL_PLAT_A)
-    SurfaceMaterialBlocks(
-        ::Block const* const,
-        ::Block const* const,
-        ::Block const* const,
-        ::Block const* const,
-        ::Block const* const,
-        int const
-    );
-#endif
 
     explicit SurfaceMaterialBlocks(::SurfaceMaterialAttributes const&);
     // NOLINTEND

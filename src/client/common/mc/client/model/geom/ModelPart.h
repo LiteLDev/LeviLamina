@@ -200,31 +200,14 @@ public:
 
     MCNAPI bool isVisible(::RenderParams& renderParams, ::RenderController const* renderControllerId) const;
 
-#if defined(LL_PLAT_C)
-    MCAPI bool load(::GeometryPtr source, ::std::string_view nodeName, ::ModelPart* parentPart);
-#endif
+    LL_PLATVAL_SC(MCNAPI, MCAPI) bool load(::GeometryPtr source, ::std::string_view nodeName, ::ModelPart* parentPart);
 
-#if defined(LL_PLAT_A)
-    MCNAPI bool load(::GeometryPtr const source, ::std::string_view nodeName, ::ModelPart* parentPart);
-#endif
-
-#if defined(LL_PLAT_C)
     MCNAPI bool load(
         ::std::shared_ptr<::ActorResourceDefinition> resourceDefinition,
         ::GeometryPtr                                source,
         ::std::string_view                           nodeName,
         ::ModelPart*                                 parentPart
     );
-#endif
-
-#if defined(LL_PLAT_A)
-    MCNAPI bool load(
-        ::std::shared_ptr<::ActorResourceDefinition> const resourceDefinition,
-        ::GeometryPtr const                                source,
-        ::std::string_view                                 nodeName,
-        ::ModelPart*                                       parentPart
-    );
-#endif
 
     MCNAPI void loadBoxes(
         ::Vec3 const&                         newPivot,
@@ -241,7 +224,6 @@ public:
     MCNAPI void loadPos(::Vec3 const& newPivot, ::ModelPart* parentPart, bool pivotSubtractsParentPivot);
 #endif
 
-#if defined(LL_PLAT_C)
     MCNAPI bool loadWithOrientation(
         ::std::shared_ptr<::ActorResourceDefinition> resourceDefinition,
         ::GeometryPtr                                source,
@@ -250,20 +232,7 @@ public:
         ::Vec3 const&                                pivot,
         ::ModelPart*                                 parentPart
     );
-#endif
 
-#if defined(LL_PLAT_A)
-    MCNAPI bool loadWithOrientation(
-        ::std::shared_ptr<::ActorResourceDefinition> const resourceDefinition,
-        ::GeometryPtr const                                source,
-        ::std::string_view                                 nodeName,
-        ::Vec3 const&                                      basePos,
-        ::Vec3 const&                                      pivot,
-        ::ModelPart*                                       parentPart
-    );
-#endif
-
-#if defined(LL_PLAT_C)
     MCNAPI bool loadWithOrientation_(
         ::GeometryPtr      source,
         ::std::string_view nodeName,
@@ -271,17 +240,8 @@ public:
         ::Vec3 const&      pivot,
         ::ModelPart*       parentPart
     );
-#endif
 
 #if defined(LL_PLAT_A)
-    MCNAPI bool loadWithOrientation_(
-        ::GeometryPtr const source,
-        ::std::string_view  nodeName,
-        ::Vec3 const&       basePos,
-        ::Vec3 const&       pivot,
-        ::ModelPart*        parentPart
-    );
-
     MCNAPI bool needsColourVertexFormatField(::MaterialVariants const& defaultMaterialVariants) const;
 #endif
 

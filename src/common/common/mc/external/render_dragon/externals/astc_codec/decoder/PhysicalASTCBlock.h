@@ -27,13 +27,11 @@ public:
 public:
     // member functions
     // NOLINTBEGIN
-#if defined(LL_PLAT_C)
+#if !defined(LL_PLAT_S)
     MCNAPI explicit PhysicalASTCBlock(::astc_codec::base::UInt128 astc_block);
 #endif
 
 #if defined(LL_PLAT_A)
-    MCNAPI explicit PhysicalASTCBlock(::astc_codec::base::UInt128 const astc_block);
-
     MCNAPI explicit PhysicalASTCBlock(::std::string const& encoded_block);
 #endif
 
@@ -98,13 +96,11 @@ public:
 public:
     // constructor thunks
     // NOLINTBEGIN
-#if defined(LL_PLAT_C)
+#if !defined(LL_PLAT_S)
     MCNAPI void* $constructor(::astc_codec::base::UInt128 astc_block);
 #endif
 
 #if defined(LL_PLAT_A)
-    MCNAPI void* $constructor(::astc_codec::base::UInt128 const astc_block);
-
     MCNAPI void* $constructor(::std::string const& encoded_block);
 #endif
     // NOLINTEND

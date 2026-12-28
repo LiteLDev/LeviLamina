@@ -32,13 +32,7 @@ public:
     MCNAPI ::JsonUtil::SchemaConverterCollection&
     operator()(::std::string const& filterString, bool forceCaseInsensitive);
 
-#if !defined(LL_PLAT_A)
     MCNAPI ::JsonUtil::SchemaConverterCollection& operator()(uint64 minIndex, uint64 maxIndex, bool);
-#endif
-
-#if defined(LL_PLAT_A)
-    MCNAPI ::JsonUtil::SchemaConverterCollection& operator()(uint64 const minIndex, uint64 const maxIndex, bool);
-#endif
     // NOLINTEND
 
 public:

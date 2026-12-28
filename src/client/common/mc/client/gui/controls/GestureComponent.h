@@ -46,7 +46,7 @@ public:
 #if defined(LL_PLAT_A)
     MCNAPI explicit GestureComponent(::UIControl& owner);
 
-    MCNAPI void setTrackpadButtonId(uint const buttonId);
+    MCNAPI void setTrackpadButtonId(uint buttonId);
 #endif
     // NOLINTEND
 

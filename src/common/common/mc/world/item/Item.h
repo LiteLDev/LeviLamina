@@ -376,7 +376,6 @@ public:
 
     virtual void fixupCommon(::ItemStackBase& stack, ::ILevel& level) const;
 
-#if !defined(LL_PLAT_A)
     virtual ::InHandUpdateType getInHandUpdateType(
         ::Player const&,
         ::ItemStack const& oldItem,
@@ -384,17 +383,6 @@ public:
         bool,
         bool slotChanged
     ) const;
-#endif
-
-#if defined(LL_PLAT_A)
-    virtual ::InHandUpdateType getInHandUpdateType(
-        ::Player const&,
-        ::ItemStack const& oldItem,
-        ::ItemStack const& newItem,
-        bool const,
-        bool const slotChanged
-    ) const;
-#endif
 
     virtual bool validFishInteraction(int) const;
 
@@ -982,25 +970,13 @@ public:
 
     LL_PLATVAL_CA(MCFOLD, MCNAPI) void $fixupCommon(::ItemStackBase& stack, ::ILevel& level) const;
 
-#if !defined(LL_PLAT_A)
-    MCAPI ::InHandUpdateType $getInHandUpdateType(
+    LL_PLATVAL_CA(MCAPI, MCNAPI)::InHandUpdateType $getInHandUpdateType(
         ::Player const&,
         ::ItemStack const& oldItem,
         ::ItemStack const& newItem,
         bool,
         bool slotChanged
     ) const;
-#endif
-
-#if defined(LL_PLAT_A)
-    MCNAPI ::InHandUpdateType $getInHandUpdateType(
-        ::Player const&,
-        ::ItemStack const& oldItem,
-        ::ItemStack const& newItem,
-        bool const,
-        bool const slotChanged
-    ) const;
-#endif
 
     LL_PLATVAL_CA(MCFOLD, MCNAPI) bool $validFishInteraction(int) const;
 

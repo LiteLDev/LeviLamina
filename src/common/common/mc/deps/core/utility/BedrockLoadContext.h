@@ -29,10 +29,8 @@ public:
 #if defined(LL_PLAT_A)
     MCNAPI explicit BedrockLoadContext(::MolangVersion molangVersion);
 
-    MCNAPI BedrockLoadContext(
-        ::MolangVersion                                          molangVersion,
-        ::Bedrock::NonOwnerPointer<::LinkedAssetValidator> const validator
-    );
+    MCNAPI
+    BedrockLoadContext(::MolangVersion molangVersion, ::Bedrock::NonOwnerPointer<::LinkedAssetValidator> validator);
 #endif
 
     MCNAPI ~BedrockLoadContext();
@@ -61,21 +59,13 @@ public:
     explicit BedrockLoadContext(::MolangVersion molangVersion);
 
     BedrockLoadContext(::MolangVersion molangVersion, ::Bedrock::NonOwnerPointer<::LinkedAssetValidator> validator);
+#endif
 
     BedrockLoadContext(
         ::MolangVersion,
         ::Bedrock::NonOwnerPointer<::LinkedAssetValidator>,
         ::std::unordered_map<::HashedString, uchar>*
     );
-#endif
-
-#if defined(LL_PLAT_A)
-    BedrockLoadContext(
-        ::MolangVersion,
-        ::Bedrock::NonOwnerPointer<::LinkedAssetValidator> const,
-        ::std::unordered_map<::HashedString, uchar>*
-    );
-#endif
 
     BedrockLoadContext(::MolangVersion, ::std::unordered_map<::HashedString, uchar>*);
     // NOLINTEND
@@ -93,7 +83,7 @@ public:
     MCNAPI void* $constructor(::MolangVersion molangVersion);
 
     MCNAPI void*
-    $constructor(::MolangVersion molangVersion, ::Bedrock::NonOwnerPointer<::LinkedAssetValidator> const validator);
+    $constructor(::MolangVersion molangVersion, ::Bedrock::NonOwnerPointer<::LinkedAssetValidator> validator);
 #endif
     // NOLINTEND
 

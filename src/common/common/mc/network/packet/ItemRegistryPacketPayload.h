@@ -18,13 +18,9 @@ public:
 public:
     // member functions
     // NOLINTBEGIN
-#if !defined(LL_PLAT_A)
     MCNAPI explicit ItemRegistryPacketPayload(::ItemRegistryRef itemRegistry);
-#endif
 
 #if defined(LL_PLAT_A)
-    MCNAPI explicit ItemRegistryPacketPayload(::ItemRegistryRef const itemRegistry);
-
     MCNAPI ~ItemRegistryPacketPayload();
 #endif
     // NOLINTEND
@@ -38,13 +34,7 @@ public:
 public:
     // constructor thunks
     // NOLINTBEGIN
-#if !defined(LL_PLAT_A)
     MCNAPI void* $constructor(::ItemRegistryRef itemRegistry);
-#endif
-
-#if defined(LL_PLAT_A)
-    MCNAPI void* $constructor(::ItemRegistryRef const itemRegistry);
-#endif
     // NOLINTEND
 
 public:

@@ -41,21 +41,11 @@ public:
 public:
     // member functions
     // NOLINTBEGIN
-#if defined(LL_PLAT_C)
     MCNAPI TradeScreenController(
         ::std::shared_ptr<::ClientInstanceScreenModel> pModel,
         ::ActorUniqueID                                uniqueID,
         ::InteractionModel                             interactionModel
     );
-#endif
-
-#if defined(LL_PLAT_A)
-    MCNAPI TradeScreenController(
-        ::std::shared_ptr<::ClientInstanceScreenModel> pModel,
-        ::ActorUniqueID const                          uniqueID,
-        ::InteractionModel                             interactionModel
-    );
-#endif
     // NOLINTEND
 
 public:
@@ -67,21 +57,11 @@ public:
 public:
     // constructor thunks
     // NOLINTBEGIN
-#if defined(LL_PLAT_C)
     MCNAPI void* $constructor(
         ::std::shared_ptr<::ClientInstanceScreenModel> pModel,
         ::ActorUniqueID                                uniqueID,
         ::InteractionModel                             interactionModel
     );
-#endif
-
-#if defined(LL_PLAT_A)
-    MCNAPI void* $constructor(
-        ::std::shared_ptr<::ClientInstanceScreenModel> pModel,
-        ::ActorUniqueID const                          uniqueID,
-        ::InteractionModel                             interactionModel
-    );
-#endif
     // NOLINTEND
 
 public:

@@ -85,13 +85,13 @@ public:
 
 #if defined(LL_PLAT_A)
     MCNAPI ::SubChunk*
-    _getBlock(::SubChunkLightIndex const coordIndex, ::Block const*& block, ::Block const*& extraBlock) const;
+    _getBlock(::SubChunkLightIndex coordIndex, ::Block const*& block, ::Block const*& extraBlock) const;
 
     MCNAPI ::SubChunk* _getBlock(
-        ::SubChunkLightIndex const coordIndex,
-        ::Block const*&            block,
-        ::Block const*&            extraBlock,
-        uint&                      subChunkIndex
+        ::SubChunkLightIndex coordIndex,
+        ::Block const*&      block,
+        ::Block const*&      extraBlock,
+        uint&                subChunkIndex
     ) const;
 #endif
 
@@ -107,7 +107,6 @@ public:
 
     MCNAPI void _propagateSubtractiveSkyLight();
 
-#if !defined(LL_PLAT_A)
     MCNAPI void _setLightHelper(
         ::SubChunkLightIndex coordIndex,
         ::Brightness         oldBrightness,
@@ -117,25 +116,11 @@ public:
         uint                 lightType,
         uint                 subChunkIndex
     );
-#endif
-
-#if defined(LL_PLAT_A)
-    MCNAPI void _setLightHelper(
-        ::SubChunkLightIndex const coordIndex,
-        ::Brightness const         oldBrightness,
-        ::Brightness const         newBrightness,
-        ::Brightness const         oldAbsorption,
-        ::Brightness const         newAbsorption,
-        uint                       lightType,
-        uint                       subChunkIndex
-    );
-#endif
 
     MCNAPI void _setPropagatedBlockLightValue(::SubChunkLightIndex coordIndex, uchar brightness);
 
     MCNAPI void _setPropagatedSkyLightValue(::SubChunkLightIndex coordIndex, uchar brightness);
 
-#if !defined(LL_PLAT_A)
     MCNAPI void _setSkyLight(
         ::SubChunkLightIndex coordIndex,
         ::Brightness         oldBrightness,
@@ -143,17 +128,6 @@ public:
         ::Brightness         oldAbsorption,
         ::Brightness         newAbsorption
     );
-#endif
-
-#if defined(LL_PLAT_A)
-    MCNAPI void _setSkyLight(
-        ::SubChunkLightIndex const coordIndex,
-        ::Brightness const         oldBrightness,
-        ::Brightness const         newBrightness,
-        ::Brightness const         oldAbsorption,
-        ::Brightness const         newAbsorption
-    );
-#endif
 
     MCNAPI void getBlock(::Pos const& pos, ::Block const*& block, ::Block const*& extraBlock);
 
@@ -178,19 +152,19 @@ public:
 
 #if defined(LL_PLAT_A)
     MCNAPI void setBlockLight(
-        ::Pos const&       pos,
-        ::Brightness const oldBrightness,
-        ::Brightness const newBrightness,
-        ::Brightness const oldAbsorption,
-        ::Brightness const newAbsorption
+        ::Pos const& pos,
+        ::Brightness oldBrightness,
+        ::Brightness newBrightness,
+        ::Brightness oldAbsorption,
+        ::Brightness newAbsorption
     );
 
     MCNAPI void setSkyLight(
-        ::Pos const&       pos,
-        ::Brightness const oldBrightness,
-        ::Brightness const newBrightness,
-        ::Brightness const oldAbsorption,
-        ::Brightness const newAbsorption
+        ::Pos const& pos,
+        ::Brightness oldBrightness,
+        ::Brightness newBrightness,
+        ::Brightness oldAbsorption,
+        ::Brightness newAbsorption
     );
 
     MCNAPI void update();

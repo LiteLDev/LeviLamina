@@ -62,7 +62,7 @@ public:
         ::BlockActorType  blockEntityType
     );
 
-    MCNAPI LevelContainerManagerModel(::ContainerID containerId, ::Player& player, ::ActorUniqueID const uniqueID);
+    MCNAPI LevelContainerManagerModel(::ContainerID containerId, ::Player& player, ::ActorUniqueID uniqueID);
 #endif
 
     MCNAPI ::BlockActor* _getBlockEntity();
@@ -104,7 +104,7 @@ public:
     MCNAPI void*
     $constructor(::ContainerID containerId, ::Player& player, ::BlockPos const& pos, ::BlockActorType blockEntityType);
 
-    MCNAPI void* $constructor(::ContainerID containerId, ::Player& player, ::ActorUniqueID const uniqueID);
+    MCNAPI void* $constructor(::ContainerID containerId, ::Player& player, ::ActorUniqueID uniqueID);
 #endif
     // NOLINTEND
 

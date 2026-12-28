@@ -161,9 +161,7 @@ public:
 public:
     // virtual function thunks
     // NOLINTBEGIN
-#if !defined(LL_PLAT_A)
     MCNAPI int $RecvFrom(void* pv, uint64 cb, ::webrtc::SocketAddress* paddr, int64* timestamp);
-#endif
 
     MCNAPI int $RecvFrom(::webrtc::Socket::ReceiveBuffer& buffer);
     // NOLINTEND

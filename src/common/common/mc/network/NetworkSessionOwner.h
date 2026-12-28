@@ -26,13 +26,9 @@ public:
     MCNAPI NetworkSessionOwner();
 #endif
 
-#if !defined(LL_PLAT_A)
-    MCAPI void createNetworkSession(::TransportLayer transportLayer);
-#endif
+    LL_PLATVAL_CA(MCAPI, MCNAPI) void createNetworkSession(::TransportLayer transportLayer);
 
 #if defined(LL_PLAT_A)
-    MCNAPI void createNetworkSession(::TransportLayer const transportLayer);
-
     MCNAPI void destroyNetworkSession();
 
     MCNAPI ::TransportLayer getTransportLayer() const;

@@ -60,51 +60,7 @@ public:
 
     LL_PLATVAL_CA(MCAPI, MCNAPI) explicit SerializedSkinRef(::SubClientConnectionRequest const& request);
 
-#if !defined(LL_PLAT_A)
-    MCAPI SerializedSkinRef(
-        ::std::string const&      name,
-        ::std::string const&      resourcePatch,
-        ::mce::Image const&       skinImage,
-        ushort const&             skinImageWidth,
-        ushort const&             skinImageHeight,
-        ::mce::Image const&       capeImage,
-        ushort const&             capeImageWidth,
-        ushort const&             capeImageHeight,
-        ::Json::Value&&           geometryData,
-        ::MinEngineVersion const& geometryDataMinEngineVersion,
-        ::std::string const&      animationData,
-        ::std::string const&      capeId,
-        bool                      isTrustedSkin,
-        bool                      isPremium,
-        bool                      isPersona,
-        bool                      isPersonaCapeOnClassicSkin,
-        bool const                isPrimaryUser,
-        bool                      overridesPlayerAppearance
-    );
-#endif
-
-#if defined(LL_PLAT_A)
-    MCNAPI SerializedSkinRef(
-        ::std::string const&      name,
-        ::std::string const&      resourcePatch,
-        ::mce::Image const&       skinImage,
-        ushort const&             skinImageWidth,
-        ushort const&             skinImageHeight,
-        ::mce::Image const&       capeImage,
-        ushort const&             capeImageWidth,
-        ushort const&             capeImageHeight,
-        ::Json::Value&&           geometryData,
-        ::MinEngineVersion const& geometryDataMinEngineVersion,
-        ::std::string const&      animationData,
-        ::std::string const&      capeId,
-        bool                      isTrustedSkin,
-        bool                      isPremium,
-        bool                      isPersona,
-        bool                      isPersonaCapeOnClassicSkin,
-        bool const                isPrimaryUser,
-        bool                      overridesPlayerAppearance
-    );
-#endif
+    LL_PLATVAL_CA(MCAPI, MCNAPI) SerializedSkinRef(::std::string const& name, ::std::string const& resourcePatch, ::mce::Image const& skinImage, ushort const& skinImageWidth, ushort const& skinImageHeight, ::mce::Image const& capeImage, ushort const& capeImageWidth, ushort const& capeImageHeight, ::Json::Value&& geometryData, ::MinEngineVersion const& geometryDataMinEngineVersion, ::std::string const& animationData, ::std::string const& capeId, bool isTrustedSkin, bool isPremium, bool isPersona, bool isPersonaCapeOnClassicSkin, bool isPrimaryUser, bool overridesPlayerAppearance);
 
     LL_PLATVAL_CA(MCAPI, MCNAPI) ~SerializedSkinRef();
 
@@ -233,7 +189,7 @@ public:
 
     MCNAPI void setIsPremium(bool isPremium);
 
-    MCNAPI void setIsPrimaryUser(bool const isPrimaryUser);
+    MCNAPI void setIsPrimaryUser(bool isPrimaryUser);
 
     MCNAPI void setIsTrustedSkin(bool isTrustedSkin);
 #endif
@@ -244,23 +200,13 @@ public:
     MCNAPI void setOverridesPlayerAppearance(bool overridesPlayerAppearance);
 #endif
 
-#if !defined(LL_PLAT_A)
-    MCAPI void setPersonaAppearanceData(
+    LL_PLATVAL_CA(MCAPI, MCNAPI)
+    void setPersonaAppearanceData(
         ::SharedTypes::persona::ArmSizeType const&                                     armSizeType,
         ::mce::Color const&                                                            skinColor,
         ::std::vector<::SerializedPersonaPieceHandle>                                  personaPieces,
         ::std::unordered_map<::SharedTypes::persona::PieceType, ::TintMapColor> const& pieceTintColors
     );
-#endif
-
-#if defined(LL_PLAT_A)
-    MCNAPI void setPersonaAppearanceData(
-        ::SharedTypes::persona::ArmSizeType const&                                     armSizeType,
-        ::mce::Color const&                                                            skinColor,
-        ::std::vector<::SerializedPersonaPieceHandle> const                            personaPieces,
-        ::std::unordered_map<::SharedTypes::persona::PieceType, ::TintMapColor> const& pieceTintColors
-    );
-#endif
 
     LL_PLATVAL_CA(MCAPI, MCNAPI)
     void setPersonaPieces(::std::vector<::SerializedPersonaPieceHandle> const& personaPieces);
@@ -319,8 +265,8 @@ public:
 
     LL_PLATVAL_CA(MCAPI, MCNAPI) void* $constructor(::SubClientConnectionRequest const& request);
 
-#if !defined(LL_PLAT_A)
-    MCAPI void* $constructor(
+    LL_PLATVAL_CA(MCAPI, MCNAPI)
+    void* $constructor(
         ::std::string const&      name,
         ::std::string const&      resourcePatch,
         ::mce::Image const&       skinImage,
@@ -340,30 +286,6 @@ public:
         bool                      isPrimaryUser,
         bool                      overridesPlayerAppearance
     );
-#endif
-
-#if defined(LL_PLAT_A)
-    MCNAPI void* $constructor(
-        ::std::string const&      name,
-        ::std::string const&      resourcePatch,
-        ::mce::Image const&       skinImage,
-        ushort const&             skinImageWidth,
-        ushort const&             skinImageHeight,
-        ::mce::Image const&       capeImage,
-        ushort const&             capeImageWidth,
-        ushort const&             capeImageHeight,
-        ::Json::Value&&           geometryData,
-        ::MinEngineVersion const& geometryDataMinEngineVersion,
-        ::std::string const&      animationData,
-        ::std::string const&      capeId,
-        bool                      isTrustedSkin,
-        bool                      isPremium,
-        bool                      isPersona,
-        bool                      isPersonaCapeOnClassicSkin,
-        bool const                isPrimaryUser,
-        bool                      overridesPlayerAppearance
-    );
-#endif
     // NOLINTEND
 
 public:

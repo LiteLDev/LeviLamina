@@ -151,7 +151,6 @@ public:
     // NOLINTBEGIN
     MCNAPI CaveFeature();
 
-#if !defined(LL_PLAT_A)
     MCNAPI bool carveEllipsoid(
         ::IBlockWorldGenAPI&                           target,
         ::CaveFeatureUtils::CarverConfiguration const& configuration,
@@ -162,20 +161,8 @@ public:
         float                                          verticalRadius,
         ::CaveFeatureUtils::CarvingParameters const&   carvingParameters
     ) const;
-#endif
 
 #if defined(LL_PLAT_A)
-    MCNAPI bool carveEllipsoid(
-        ::IBlockWorldGenAPI&                           target,
-        ::CaveFeatureUtils::CarverConfiguration const& configuration,
-        ::Random&                                      random,
-        ::ChunkPos const&                              chunkPos,
-        ::Vec3 const&                                  startPos,
-        float                                          horizontalRadius,
-        float const                                    verticalRadius,
-        ::CaveFeatureUtils::CarvingParameters const&   carvingParameters
-    ) const;
-
     MCNAPI float getWidthModifier(::RenderParams& renderParams) const;
 #endif
     // NOLINTEND
@@ -184,8 +171,7 @@ public:
     // static functions
     // NOLINTBEGIN
 #if defined(LL_PLAT_A)
-    MCNAPI static bool
-    shouldSkipCarving(float const yd, float const xd_sq, float const yd_sq, float const zd_sq, float const floorLevel);
+    MCNAPI static bool shouldSkipCarving(float yd, float xd_sq, float yd_sq, float zd_sq, float floorLevel);
 #endif
     // NOLINTEND
 

@@ -41,7 +41,7 @@ public:
     // member functions
     // NOLINTBEGIN
 #if defined(LL_PLAT_A)
-    MCNAPI BlockStepOnEvent(::BlockPos const pos, ::Actor& entity);
+    MCNAPI BlockStepOnEvent(::BlockPos pos, ::Actor& entity);
 
     MCNAPI void configureRenderParamsForTrigger(::RenderParams& params) const;
 
@@ -71,7 +71,7 @@ public:
     // constructor thunks
     // NOLINTBEGIN
 #if defined(LL_PLAT_A)
-    MCNAPI void* $constructor(::BlockPos const pos, ::Actor& entity);
+    MCNAPI void* $constructor(::BlockPos pos, ::Actor& entity);
 #endif
     // NOLINTEND
 

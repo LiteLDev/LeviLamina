@@ -28,13 +28,7 @@ public:
 public:
     // special member functions without symbols
     // NOLINTBEGIN
-#if !defined(LL_PLAT_A)
     explicit VolumeDefinitionGroup(::Bedrock::NotNullNonOwnerPtr<::VolumeComponentFactory const>);
-#endif
-
-#if defined(LL_PLAT_A)
-    explicit VolumeDefinitionGroup(::Bedrock::NotNullNonOwnerPtr<::VolumeComponentFactory const> const);
-#endif
     // NOLINTEND
 
 public:

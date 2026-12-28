@@ -75,7 +75,6 @@ public:
         ::LevelChunkMetaData&                             metaData
     );
 
-#if !defined(LL_PLAT_A)
     MCNAPI static ::std::shared_ptr<::LevelChunkMetaData> initializeLevelChunkMetaData(
         ::DimensionType                                   dimensionId,
         ::std::string const&                              dimensionName,
@@ -85,19 +84,6 @@ public:
         ::GeneratorType                                   generatorType,
         ::LevelChunkMetaDataBaseGameVersionWrapper const& levelChunkMetaDataBaseGameVersionWrapper
     );
-#endif
-
-#if defined(LL_PLAT_A)
-    MCNAPI static ::std::shared_ptr<::LevelChunkMetaData> initializeLevelChunkMetaData(
-        ::DimensionType                                   dimensionId,
-        ::std::string const&                              dimensionName,
-        ::DimensionHeightRange const&                     dimensionHeightRange,
-        bool const                                        use3DBiomeMaps,
-        ::LevelSeed64 const                               levelSeed,
-        ::GeneratorType const                             generatorType,
-        ::LevelChunkMetaDataBaseGameVersionWrapper const& levelChunkMetaDataBaseGameVersionWrapper
-    );
-#endif
     // NOLINTEND
 
 public:

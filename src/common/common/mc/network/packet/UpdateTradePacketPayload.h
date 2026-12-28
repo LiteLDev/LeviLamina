@@ -37,7 +37,6 @@ public:
     // NOLINTBEGIN
     UpdateTradePacketPayload() = default;
 
-#if !defined(LL_PLAT_A)
     UpdateTradePacketPayload(
         ::ContainerID,
         ::SharedTypes::Legacy::ContainerType,
@@ -50,22 +49,6 @@ public:
         bool,
         bool
     );
-#endif
-
-#if defined(LL_PLAT_A)
-    UpdateTradePacketPayload(
-        ::ContainerID,
-        ::SharedTypes::Legacy::ContainerType,
-        int const,
-        ::std::string const&,
-        ::CompoundTag&&,
-        ::ActorUniqueID const&,
-        ::ActorUniqueID const&,
-        int,
-        bool,
-        bool
-    );
-#endif
 
     UpdateTradePacketPayload(::UpdateTradePacketPayload&&) = default;
 

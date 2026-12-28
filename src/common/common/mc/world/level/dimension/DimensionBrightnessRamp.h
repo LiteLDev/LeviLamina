@@ -23,7 +23,7 @@ public:
     // member functions
     // NOLINTBEGIN
 #if defined(LL_PLAT_A)
-    MCNAPI float getBrightnessRampValue(int const index) const;
+    MCNAPI float getBrightnessRampValue(int index) const;
 #endif
     // NOLINTEND
 

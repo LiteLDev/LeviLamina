@@ -15,7 +15,6 @@ namespace VoronoiZoom {
 
 // functions
 // NOLINTBEGIN
-#if !defined(LL_PLAT_A)
 MCNAPI uint getZoomedVoronoiCellIndex(
     ::BlockPos                   inPos,
     ::std::vector<::Vec3> const& voronoiCellOffsets,
@@ -23,17 +22,8 @@ MCNAPI uint getZoomedVoronoiCellIndex(
     uint                         bufferXZSize,
     uint                         bufferYSize
 );
-#endif
 
 #if defined(LL_PLAT_A)
-MCNAPI uint getZoomedVoronoiCellIndex(
-    ::BlockPos const             inPos,
-    ::std::vector<::Vec3> const& voronoiCellOffsets,
-    uint const                   minCellIndex,
-    uint const                   bufferXZSize,
-    uint const                   bufferYSize
-);
-
 MCNAPI ::Vec3 getGridOffset(::SimplePositionalRandomFactory const& positionalRandom, ::BlockPos worldPos);
 #endif
 // NOLINTEND

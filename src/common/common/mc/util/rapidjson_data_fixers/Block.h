@@ -51,7 +51,6 @@ MCNAPI void legacyRemoveComponentIfMissingField(
     ::std::string const&            fieldName
 );
 
-#if !defined(LL_PLAT_A)
 MCNAPI void removeComponent(
     ::rapidjson::GenericDocument<
         ::rapidjson::UTF8<char>,
@@ -61,19 +60,6 @@ MCNAPI void removeComponent(
     bool                            contentErrorOnRemoval,
     ::std::string const&            errorMessage
 );
-#endif
-
-#if defined(LL_PLAT_A)
-MCNAPI void removeComponent(
-    ::rapidjson::GenericDocument<
-        ::rapidjson::UTF8<char>,
-        ::rapidjson::MemoryPoolAllocator<::rapidjson::CrtAllocator>,
-        ::rapidjson::CrtAllocator>& document,
-    ::std::string const&            componentName,
-    bool const                      contentErrorOnRemoval,
-    ::std::string const&            errorMessage
-);
-#endif
 
 MCNAPI void removeComponentField(
     ::rapidjson::GenericDocument<

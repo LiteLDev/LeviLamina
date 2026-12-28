@@ -129,14 +129,11 @@ public:
     MCNAPI int getTime() const;
 #endif
 
-#if defined(LL_PLAT_C)
+#if !defined(LL_PLAT_S)
     MCNAPI void initializeLevelEventCoordinator(::Bedrock::NonOwnerPointer<::LevelEventCoordinator> eventCoordinator);
 #endif
 
 #if defined(LL_PLAT_A)
-    MCNAPI void
-    initializeLevelEventCoordinator(::Bedrock::NonOwnerPointer<::LevelEventCoordinator> const eventCoordinator);
-
     MCNAPI void loadState(int time, bool isPaused);
 #endif
 

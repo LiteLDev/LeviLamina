@@ -96,13 +96,9 @@ public:
 
     MCNAPI void _removeDisplayEntity(::BlockSource& region);
 
-#if !defined(LL_PLAT_A)
     MCNAPI ::BrushableBlockActor::BrushingState brush(::BlockSource& region, ::BlockPos const& pos, uchar face);
-#endif
 
 #if defined(LL_PLAT_A)
-    MCNAPI ::BrushableBlockActor::BrushingState brush(::BlockSource& region, ::BlockPos const& pos, uchar const face);
-
     MCNAPI int getBrushCount() const;
 
     MCNAPI uchar getBrushDirection() const;
@@ -124,13 +120,9 @@ public:
 public:
     // static functions
     // NOLINTBEGIN
-#if !defined(LL_PLAT_A)
     MCNAPI static ::std::string getLootTableFromVariant(::BrushableBlockActor::Placement state);
-#endif
 
 #if defined(LL_PLAT_A)
-    MCNAPI static ::std::string getLootTableFromVariant(::BrushableBlockActor::Placement const state);
-
     MCNAPI static ::BrushableBlockActor* tryGet(::BlockSource& region, ::BlockPos const& pos);
 #endif
     // NOLINTEND

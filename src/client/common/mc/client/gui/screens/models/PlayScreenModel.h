@@ -227,13 +227,7 @@ public:
 
     virtual int getWorldCount(::WorldType worldType, ::NetworkWorldType networkType) const /*override*/;
 
-#if defined(LL_PLAT_C)
     virtual ::LocalWorldInfo const* getLocalWorldAtIndex(int index) const /*override*/;
-#endif
-
-#if defined(LL_PLAT_A)
-    virtual ::LocalWorldInfo const* getLocalWorldAtIndex(int const index) const /*override*/;
-#endif
 
     virtual ::LocalWorldInfo const* getLocalWorldById(::std::string const& id) const /*override*/;
 
@@ -279,13 +273,7 @@ public:
     MCNAPI void _sortLocalWorlds(::std::vector<::LocalWorldInfo>& worldList);
 #endif
 
-#if defined(LL_PLAT_C)
     MCNAPI void _sortRealmsWorlds(::std::string currentUserXUID, ::std::vector<::Realms::World>& worlds);
-#endif
-
-#if defined(LL_PLAT_A)
-    MCNAPI void _sortRealmsWorlds(::std::string const currentUserXUID, ::std::vector<::Realms::World>& worlds);
-#endif
 
     MCNAPI void _start3PNetworkWorld(::NetworkWorldInfo& world);
 
@@ -307,13 +295,7 @@ public:
 
     MCNAPI ::Core::PathBuffer<::std::string> const createUniquePathForWorld() const;
 
-#if defined(LL_PLAT_C)
     MCNAPI void deleteLegacyWorld(uint legacyWorldIndex);
-#endif
-
-#if defined(LL_PLAT_A)
-    MCNAPI void deleteLegacyWorld(uint const legacyWorldIndex);
-#endif
 
     MCNAPI void fetchEduCloudWorlds();
 
@@ -330,8 +312,7 @@ public:
 #if defined(LL_PLAT_A)
     MCNAPI ::WorldTemplateInfo const* findWorldTemplateAtIndex(int index);
 
-    MCNAPI void
-    fireClubsOpenFeedScreenEvent(::Realms::RealmId const realmId, ::std::string const& clubId, int unreadPosts);
+    MCNAPI void fireClubsOpenFeedScreenEvent(::Realms::RealmId realmId, ::std::string const& clubId, int unreadPosts);
 #endif
 
     MCNAPI void fireIgnoredNotificationsEvent(
@@ -347,9 +328,9 @@ public:
     MCNAPI ::std::shared_ptr<::FilePickerSettings> generateFilePickerSettingsForImport();
 
 #if defined(LL_PLAT_A)
-    MCNAPI ::LegacyWorldInfo* getBetaRetailLegacyWorldAtIndex(int const index);
+    MCNAPI ::LegacyWorldInfo* getBetaRetailLegacyWorldAtIndex(int index);
 
-    MCNAPI ::LocalWorldInfo* getBetaRetailLocalWorldAtIndex(int const index);
+    MCNAPI ::LocalWorldInfo* getBetaRetailLocalWorldAtIndex(int index);
 
     MCNAPI bool getEduCloudFetchFailed() const;
 
@@ -367,7 +348,7 @@ public:
 
     MCNAPI ::std::chrono::steady_clock::time_point& getLastPlayerCountUpdate();
 
-    MCNAPI ::LegacyWorldInfo* getLegacyWorldAtIndex(int const index);
+    MCNAPI ::LegacyWorldInfo* getLegacyWorldAtIndex(int index);
 
     MCNAPI float getLegacyWorldConversionProgress() const;
 
@@ -379,7 +360,7 @@ public:
     MCNAPI ::std::vector<::ResourceLocation> getLoadingPacks(::PackType type) const;
 
 #if defined(LL_PLAT_A)
-    MCNAPI ::LocalWorldInfo* getLocalWorldAtIndex(int const index);
+    MCNAPI ::LocalWorldInfo* getLocalWorldAtIndex(int index);
 
     MCNAPI ::LocalWorldInfo* getLocalWorldById(::std::string const& id);
 
@@ -483,36 +464,21 @@ public:
 
     MCNAPI bool supportsEduCloudWorlds() const;
 
-#if defined(LL_PLAT_C)
-    MCAPI void triggerMultiplayerGameRefresh(bool tryToReconnect);
-#endif
+    LL_PLATVAL_SC(MCNAPI, MCAPI) void triggerMultiplayerGameRefresh(bool tryToReconnect);
 
 #if defined(LL_PLAT_A)
-    MCNAPI void triggerMultiplayerGameRefresh(bool const tryToReconnect);
-
     MCNAPI void
     tryAcquireMissingDlc(::std::string const& levelId, ::std::function<void(bool)> downloadCompleteCallback);
 #endif
 
     MCNAPI void updateWorldTimestamp(::NetworkWorldInfo const& worldInfo);
 
-#if defined(LL_PLAT_C)
     MCNAPI void uploadLocalWorldFileAtIndex(
         ::std::string const&                                  realmID,
         int                                                   slotIndex,
         int                                                   index,
         ::std::function<void(::UploadState, ::Realms::World)> callbackAfterUpload
     );
-#endif
-
-#if defined(LL_PLAT_A)
-    MCNAPI void uploadLocalWorldFileAtIndex(
-        ::std::string const&                                  realmID,
-        int const                                             slotIndex,
-        int                                                   index,
-        ::std::function<void(::UploadState, ::Realms::World)> callbackAfterUpload
-    );
-#endif
     // NOLINTEND
 
 public:
@@ -547,13 +513,7 @@ public:
     // NOLINTBEGIN
     MCNAPI int $getWorldCount(::WorldType worldType, ::NetworkWorldType networkType) const;
 
-#if defined(LL_PLAT_C)
     MCNAPI ::LocalWorldInfo const* $getLocalWorldAtIndex(int index) const;
-#endif
-
-#if defined(LL_PLAT_A)
-    MCNAPI ::LocalWorldInfo const* $getLocalWorldAtIndex(int const index) const;
-#endif
 
     MCNAPI ::LocalWorldInfo const* $getLocalWorldById(::std::string const& id) const;
 

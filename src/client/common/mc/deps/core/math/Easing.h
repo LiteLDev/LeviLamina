@@ -12,7 +12,7 @@ namespace Easing {
 MCNAPI ::EasingType getEasingTypeFromString(::std::string const& easingName);
 
 #if defined(LL_PLAT_A)
-MCNAPI auto getEasingFunction(::EasingType const easingType) -> float (*)(float, float, float);
+MCNAPI auto getEasingFunction(::EasingType easingType) -> float (*)(float, float, float);
 
 MCNAPI ::std::string_view getStringFromEasingType(::EasingType easingType);
 #endif

@@ -52,8 +52,7 @@ public:
         ::mce::Texture&                                texture
     );
 
-#if defined(LL_PLAT_C)
-    MCAPI ::mce::FrameBufferAttachment& createFrameBufferAttachmentWithTexture(
+    LL_PLATVAL_SC(MCNAPI, MCAPI)::mce::FrameBufferAttachment& createFrameBufferAttachmentWithTexture(
         ::mce::RenderContext&                          renderContext,
         ::mce::FrameBufferAttachmentDescription const& frameBufferAttachmentDescription,
         ::mce::Texture const&                          texture,
@@ -61,18 +60,6 @@ public:
         ushort                                         textureLayer,
         uint                                           textureArraySize
     );
-#endif
-
-#if defined(LL_PLAT_A)
-    MCNAPI ::mce::FrameBufferAttachment& createFrameBufferAttachmentWithTexture(
-        ::mce::RenderContext&                          renderContext,
-        ::mce::FrameBufferAttachmentDescription const& frameBufferAttachmentDescription,
-        ::mce::Texture const&                          texture,
-        uchar const                                    textureLevel,
-        ushort const                                   textureLayer,
-        uint const                                     textureArraySize
-    );
-#endif
 
     LL_PLATVAL_SC(MCNAPI, MCAPI) void destroyFrameBuffer();
 

@@ -35,21 +35,11 @@ namespace EnchantUtils {
 LLNDAPI ::std::vector<::std::pair<::EnchantmentInstance, int>>
 getAvailableEnchantmentResults(::Item const* item, int value, bool treasure);
 
-#if !defined(LL_PLAT_A)
 MCNAPI void appendEnchantToFormattedText(
     ::Enchant::Type                      type,
     ::std::string_view                   enchantName,
     ::Bedrock::Safety::RedactableString& formattedEnchantmentText
 );
-#endif
-
-#if defined(LL_PLAT_A)
-MCNAPI void appendEnchantToFormattedText(
-    ::Enchant::Type                      type,
-    ::std::string_view const             enchantName,
-    ::Bedrock::Safety::RedactableString& formattedEnchantmentText
-);
-#endif
 
 LL_PLATVAL_CA(MCAPI, MCNAPI)
 bool applyEnchant(::ItemStackBase& out, ::EnchantmentInstance const& enchant, bool allowNonVanilla);
@@ -138,7 +128,7 @@ MCNAPI ::ItemInstance generateEnchantedBook(::EnchantmentInstance const& enchant
 
 MCNAPI bool hasCurse(::ItemStackBase const& item);
 
-MCNAPI bool isCurse(::Enchant::Type const enchantType);
+MCNAPI bool isCurse(::Enchant::Type enchantType);
 #endif
 // NOLINTEND
 

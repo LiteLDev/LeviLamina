@@ -15,7 +15,7 @@ namespace InteractionZoneUtils {
 // functions
 // NOLINTBEGIN
 MCNAPI ::std::optional<int>
-calculateHitSlot(::Vec3 const& blockHit, uchar const hitFace, ::InteractionZoneUtils::HitZoneType hitZoneType);
+calculateHitSlot(::Vec3 const& blockHit, uchar hitFace, ::InteractionZoneUtils::HitZoneType hitZoneType);
 // NOLINTEND
 
 } // namespace InteractionZoneUtils

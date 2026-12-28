@@ -64,10 +64,12 @@ public:
 public:
     // virtual functions
     // NOLINTBEGIN
+#if defined(LL_PLAT_C)
+    virtual ~TextureHotReloader() /*override*/ = default;
+#endif
+
 #if defined(LL_PLAT_A)
     virtual ~TextureHotReloader() /*override*/;
-#else
-    virtual ~TextureHotReloader() /*override*/ = default;
 #endif
     // NOLINTEND
 

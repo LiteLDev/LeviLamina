@@ -32,7 +32,6 @@ public:
     MCNAPI uint getIndexCount() const;
 #endif
 
-#if defined(LL_PLAT_C)
     MCNAPI void loadIndexBuffer(
         ::mce::BufferResourceService& bufferResourceService,
         uint                          stride,
@@ -40,18 +39,9 @@ public:
         uint                          count,
         ::std::string_view            debugName
     );
-#endif
 
 #if defined(LL_PLAT_A)
-    MCNAPI void loadIndexBuffer(
-        ::mce::BufferResourceService& bufferResourceService,
-        uint const                    stride,
-        uchar const* const            data,
-        uint const                    count,
-        ::std::string_view const      debugName
-    );
-
-    MCNAPI void setIteration(int const iteration);
+    MCNAPI void setIteration(int iteration);
 #endif
     // NOLINTEND
 
@@ -60,13 +50,9 @@ public:
     // NOLINTBEGIN
 #if defined(LL_PLAT_C)
     IndexBufferContainer() = default;
+#endif
 
     IndexBufferContainer(uint, uchar);
-#endif
-
-#if defined(LL_PLAT_A)
-    IndexBufferContainer(uint const, uchar const);
-#endif
 
     ::mce::IndexBufferContainer& operator=(::mce::IndexBufferContainer&&) = default;
     // NOLINTEND

@@ -250,7 +250,7 @@ public:
     LL_PLATVAL_CA(MCAPI, MCNAPI) int getItemCount(::ItemDescriptor const& descriptor) const;
 
 #if defined(LL_PLAT_A)
-    MCNAPI int getItemCount(::std::function<bool(::ItemStack const&)> const comparator) const;
+    MCNAPI int getItemCount(::std::function<bool(::ItemStack const&)> comparator) const;
 
     MCNAPI ::Bedrock::Safety::RedactableString const& getName() const;
 #endif

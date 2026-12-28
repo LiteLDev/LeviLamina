@@ -22,15 +22,8 @@ MCNAPI void createTickingTextures(
     ::std::shared_ptr<::mce::TextureGroup>             textureGroup
 );
 
-#if defined(LL_PLAT_C)
 MCNAPI ::std::vector<::FlipbookTextureDescription>
 parseDynamicTextures(::ResourcePackManager& loader, bool animationDisabled);
-#endif
-
-#if defined(LL_PLAT_A)
-MCNAPI ::std::vector<::FlipbookTextureDescription>
-parseDynamicTextures(::ResourcePackManager& loader, bool const animationDisabled);
-#endif
 // NOLINTEND
 
 } // namespace TickingTextureFactory

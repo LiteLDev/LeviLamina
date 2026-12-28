@@ -40,7 +40,6 @@ public:
 public:
     // member functions
     // NOLINTBEGIN
-#if defined(LL_PLAT_C)
     MCNAPI ThirdPartyWorldList(
         ::Bedrock::NotNullNonOwnerPtr<::IOfferRepository>            offerRepository,
         ::Bedrock::NotNullNonOwnerPtr<::IThirdPartyServerRepository> thirdPartyServerRepository,
@@ -49,18 +48,6 @@ public:
         ::Bedrock::NotNullNonOwnerPtr<::ProfanityContext>            profanityContext,
         ::ServicesManager&                                           servicesManager
     );
-#endif
-
-#if defined(LL_PLAT_A)
-    MCNAPI ThirdPartyWorldList(
-        ::Bedrock::NotNullNonOwnerPtr<::IOfferRepository>            offerRepository,
-        ::Bedrock::NotNullNonOwnerPtr<::IThirdPartyServerRepository> thirdPartyServerRepository,
-        ::ServerLocator&                                             serverLocator,
-        bool const                                                   isEditorMode,
-        ::Bedrock::NotNullNonOwnerPtr<::ProfanityContext>            profanityContext,
-        ::ServicesManager&                                           servicesManager
-    );
-#endif
 
     MCNAPI ~ThirdPartyWorldList();
 
@@ -106,7 +93,6 @@ public:
 public:
     // constructor thunks
     // NOLINTBEGIN
-#if defined(LL_PLAT_C)
     MCNAPI void* $constructor(
         ::Bedrock::NotNullNonOwnerPtr<::IOfferRepository>            offerRepository,
         ::Bedrock::NotNullNonOwnerPtr<::IThirdPartyServerRepository> thirdPartyServerRepository,
@@ -115,18 +101,6 @@ public:
         ::Bedrock::NotNullNonOwnerPtr<::ProfanityContext>            profanityContext,
         ::ServicesManager&                                           servicesManager
     );
-#endif
-
-#if defined(LL_PLAT_A)
-    MCNAPI void* $constructor(
-        ::Bedrock::NotNullNonOwnerPtr<::IOfferRepository>            offerRepository,
-        ::Bedrock::NotNullNonOwnerPtr<::IThirdPartyServerRepository> thirdPartyServerRepository,
-        ::ServerLocator&                                             serverLocator,
-        bool const                                                   isEditorMode,
-        ::Bedrock::NotNullNonOwnerPtr<::ProfanityContext>            profanityContext,
-        ::ServicesManager&                                           servicesManager
-    );
-#endif
     // NOLINTEND
 
 public:

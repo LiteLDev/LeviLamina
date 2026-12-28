@@ -206,13 +206,11 @@ public:
         ::std::vector<::ResourceLoadType>                     dependencies
     );
 
-#if defined(LL_PLAT_C)
+#if !defined(LL_PLAT_S)
     MCNAPI void setAppSuspended(bool suspended);
 #endif
 
 #if defined(LL_PLAT_A)
-    MCNAPI void setAppSuspended(bool const suspended);
-
     MCNAPI void setCannotBeCanceled();
 
     MCNAPI bool softCancel();

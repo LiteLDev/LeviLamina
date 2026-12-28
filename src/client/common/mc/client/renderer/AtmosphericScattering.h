@@ -375,19 +375,10 @@ public:
     // NOLINTBEGIN
     MCNAPI explicit AtmosphericScattering(::IMinecraftEventing& eventing);
 
-#if defined(LL_PLAT_C)
     MCNAPI ::dragon::framerenderer::modules::AtmosphericScatteringParameters calculateAtmosphericScatteringParameters(
         ::AtmosphericScattering::AtmosphericScatteringConfigSettingsV1 const& atmosphereSettings,
         float                                                                 timeOfDay
     ) const;
-#endif
-
-#if defined(LL_PLAT_A)
-    MCNAPI ::dragon::framerenderer::modules::AtmosphericScatteringParameters calculateAtmosphericScatteringParameters(
-        ::AtmosphericScattering::AtmosphericScatteringConfigSettingsV1 const& atmosphereSettings,
-        float const                                                           timeOfDay
-    ) const;
-#endif
 
     MCNAPI bool containsAtmosphereSettings(::HashedString const& identifier) const;
 

@@ -115,7 +115,6 @@ public:
 public:
     // member functions
     // NOLINTBEGIN
-#if defined(LL_PLAT_C)
     MCNAPI ProgressScreenController(
         ::std::shared_ptr<::MinecraftScreenModel>               model,
         ::std::string const&                                    calledFrom,
@@ -131,27 +130,7 @@ public:
         ::GameType                                              gameType,
         bool                                                    isCancellable
     );
-#endif
 
-#if defined(LL_PLAT_A)
-    MCNAPI ProgressScreenController(
-        ::std::shared_ptr<::MinecraftScreenModel>               model,
-        ::std::string const&                                    calledFrom,
-        ::std::deque<::std::unique_ptr<::ProgressHandler>>      progressInterfaces,
-        ::Bedrock::NotNullNonOwnerPtr<::Progress::ProgressTips> progressTips,
-        bool const                                              sendsProgressTelemetry,
-        bool const                                              loadAssets,
-        bool                                                    useLoadingTipMessage,
-        bool                                                    realmsPlusExpired,
-        bool                                                    allowSmallDownloads,
-        bool                                                    realmsProgressScreen,
-        ::ProgressContentType                                   contentType,
-        ::GameType                                              gameType,
-        bool                                                    isCancellable
-    );
-#endif
-
-#if defined(LL_PLAT_C)
     MCNAPI ProgressScreenController(
         ::std::shared_ptr<::MinecraftScreenModel>               model,
         ::std::string const&                                    calledFrom,
@@ -163,21 +142,6 @@ public:
         bool                                                    isCancellable,
         float                                                   backgroundFillAlpha
     );
-#endif
-
-#if defined(LL_PLAT_A)
-    MCNAPI ProgressScreenController(
-        ::std::shared_ptr<::MinecraftScreenModel>               model,
-        ::std::string const&                                    calledFrom,
-        ::std::unique_ptr<::ProgressHandler>                    progressInterface,
-        ::Bedrock::NotNullNonOwnerPtr<::Progress::ProgressTips> progressTips,
-        bool const                                              sendsProgressTelemetry,
-        bool const                                              loadAssets,
-        bool                                                    forceRenderBelow,
-        bool                                                    isCancellable,
-        float                                                   backgroundFillAlpha
-    );
-#endif
 
     MCNAPI bool _isInCancellableState() const;
 
@@ -205,7 +169,6 @@ public:
 public:
     // constructor thunks
     // NOLINTBEGIN
-#if defined(LL_PLAT_C)
     MCNAPI void* $constructor(
         ::std::shared_ptr<::MinecraftScreenModel>               model,
         ::std::string const&                                    calledFrom,
@@ -221,27 +184,7 @@ public:
         ::GameType                                              gameType,
         bool                                                    isCancellable
     );
-#endif
 
-#if defined(LL_PLAT_A)
-    MCNAPI void* $constructor(
-        ::std::shared_ptr<::MinecraftScreenModel>               model,
-        ::std::string const&                                    calledFrom,
-        ::std::deque<::std::unique_ptr<::ProgressHandler>>      progressInterfaces,
-        ::Bedrock::NotNullNonOwnerPtr<::Progress::ProgressTips> progressTips,
-        bool const                                              sendsProgressTelemetry,
-        bool const                                              loadAssets,
-        bool                                                    useLoadingTipMessage,
-        bool                                                    realmsPlusExpired,
-        bool                                                    allowSmallDownloads,
-        bool                                                    realmsProgressScreen,
-        ::ProgressContentType                                   contentType,
-        ::GameType                                              gameType,
-        bool                                                    isCancellable
-    );
-#endif
-
-#if defined(LL_PLAT_C)
     MCNAPI void* $constructor(
         ::std::shared_ptr<::MinecraftScreenModel>               model,
         ::std::string const&                                    calledFrom,
@@ -253,21 +196,6 @@ public:
         bool                                                    isCancellable,
         float                                                   backgroundFillAlpha
     );
-#endif
-
-#if defined(LL_PLAT_A)
-    MCNAPI void* $constructor(
-        ::std::shared_ptr<::MinecraftScreenModel>               model,
-        ::std::string const&                                    calledFrom,
-        ::std::unique_ptr<::ProgressHandler>                    progressInterface,
-        ::Bedrock::NotNullNonOwnerPtr<::Progress::ProgressTips> progressTips,
-        bool const                                              sendsProgressTelemetry,
-        bool const                                              loadAssets,
-        bool                                                    forceRenderBelow,
-        bool                                                    isCancellable,
-        float                                                   backgroundFillAlpha
-    );
-#endif
     // NOLINTEND
 
 public:

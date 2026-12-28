@@ -40,7 +40,7 @@ public:
     MCNAPI SkinHandle(::mce::UUID const& packId, int skinIndex, ::std::string const& skinName);
 
 #if defined(LL_PLAT_A)
-    MCNAPI SkinHandle(::std::string const& serializedSkinName, bool const reportFailure);
+    MCNAPI SkinHandle(::std::string const& serializedSkinName, bool reportFailure);
 #endif
 
     MCNAPI ~SkinHandle();
@@ -57,13 +57,9 @@ public:
     MCNAPI void initialize(::Skin const* skin);
 #endif
 
-#if defined(LL_PLAT_C)
     MCNAPI void initializeFromSerializedSkinName(::std::string const& serializedSkinName, bool reportFailure);
-#endif
 
 #if defined(LL_PLAT_A)
-    MCNAPI void initializeFromSerializedSkinName(::std::string const& serializedSkinName, bool const reportFailure);
-
     MCNAPI void invalidate();
 
     MCNAPI bool isClassicPersonaSkin() const;
@@ -130,7 +126,7 @@ public:
     MCNAPI void* $constructor(::mce::UUID const& packId, int skinIndex, ::std::string const& skinName);
 
 #if defined(LL_PLAT_A)
-    MCNAPI void* $constructor(::std::string const& serializedSkinName, bool const reportFailure);
+    MCNAPI void* $constructor(::std::string const& serializedSkinName, bool reportFailure);
 #endif
     // NOLINTEND
 

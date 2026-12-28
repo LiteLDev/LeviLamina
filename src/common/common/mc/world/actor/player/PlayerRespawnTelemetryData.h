@@ -29,17 +29,17 @@ public:
     MCNAPI void WriteEventData(::Social::Events::Event& event) const;
 
 #if defined(LL_PLAT_A)
-    MCNAPI void setChangedDimension(bool const changed);
+    MCNAPI void setChangedDimension(bool changed);
 
-    MCNAPI void setJumpDistance(double const blockDistance);
+    MCNAPI void setJumpDistance(double blockDistance);
 
-    MCNAPI void setLongJumpCount(uint const jumps);
+    MCNAPI void setLongJumpCount(uint jumps);
 
-    MCNAPI void setPositionSourceType(uint const spawnPositionSource);
+    MCNAPI void setPositionSourceType(uint spawnPositionSource);
 
-    MCNAPI void setSearchTime(double const seconds);
+    MCNAPI void setSearchTime(double seconds);
 
-    MCNAPI void setShortJumpCount(uint const jumps);
+    MCNAPI void setShortJumpCount(uint jumps);
 #endif
     // NOLINTEND
 

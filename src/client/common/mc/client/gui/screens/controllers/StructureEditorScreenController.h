@@ -81,23 +81,12 @@ public:
 public:
     // member functions
     // NOLINTBEGIN
-#if defined(LL_PLAT_C)
     MCNAPI StructureEditorScreenController(
         ::std::shared_ptr<::ClientInstanceScreenModel> model,
         ::Player&                                      player,
         ::BlockPos const&                              pos,
         ::ActorUniqueID                                uniqueId
     );
-#endif
-
-#if defined(LL_PLAT_A)
-    MCNAPI StructureEditorScreenController(
-        ::std::shared_ptr<::ClientInstanceScreenModel> model,
-        ::Player&                                      player,
-        ::BlockPos const&                              pos,
-        ::ActorUniqueID const                          uniqueId
-    );
-#endif
 
     MCNAPI void _filePicker(::StructureEditorScreenController::FilePickerType op);
 
@@ -135,23 +124,12 @@ public:
 public:
     // constructor thunks
     // NOLINTBEGIN
-#if defined(LL_PLAT_C)
     MCNAPI void* $constructor(
         ::std::shared_ptr<::ClientInstanceScreenModel> model,
         ::Player&                                      player,
         ::BlockPos const&                              pos,
         ::ActorUniqueID                                uniqueId
     );
-#endif
-
-#if defined(LL_PLAT_A)
-    MCNAPI void* $constructor(
-        ::std::shared_ptr<::ClientInstanceScreenModel> model,
-        ::Player&                                      player,
-        ::BlockPos const&                              pos,
-        ::ActorUniqueID const                          uniqueId
-    );
-#endif
     // NOLINTEND
 
 public:

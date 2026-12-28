@@ -55,26 +55,17 @@ public:
 public:
     // member functions
     // NOLINTBEGIN
-#if !defined(LL_PLAT_A)
     MCNAPI StructureAnimationAction(
         ::StructureSettings const& structureSettings,
         ::DimensionType            dimensionType,
         ::BlockPos const&          loadPosition,
         ::std::string const&       fullName
     );
-#endif
 
 #if defined(LL_PLAT_A)
     MCNAPI StructureAnimationAction(
-        ::StructureSettings const& structureSettings,
-        ::DimensionType const      dimensionType,
-        ::BlockPos const&          loadPosition,
-        ::std::string const&       fullName
-    );
-
-    MCNAPI StructureAnimationAction(
         ::std::unique_ptr<::StructureAnimationData> structureAnimationData,
-        ::DimensionType const                       dimensionType
+        ::DimensionType                             dimensionType
     );
 #endif
     // NOLINTEND
@@ -108,27 +99,16 @@ public:
 public:
     // constructor thunks
     // NOLINTBEGIN
-#if !defined(LL_PLAT_A)
     MCNAPI void* $constructor(
         ::StructureSettings const& structureSettings,
         ::DimensionType            dimensionType,
         ::BlockPos const&          loadPosition,
         ::std::string const&       fullName
     );
-#endif
 
 #if defined(LL_PLAT_A)
-    MCNAPI void* $constructor(
-        ::StructureSettings const& structureSettings,
-        ::DimensionType const      dimensionType,
-        ::BlockPos const&          loadPosition,
-        ::std::string const&       fullName
-    );
-
-    MCNAPI void* $constructor(
-        ::std::unique_ptr<::StructureAnimationData> structureAnimationData,
-        ::DimensionType const                       dimensionType
-    );
+    MCNAPI void*
+    $constructor(::std::unique_ptr<::StructureAnimationData> structureAnimationData, ::DimensionType dimensionType);
 #endif
     // NOLINTEND
 

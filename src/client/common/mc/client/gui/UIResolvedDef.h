@@ -69,92 +69,45 @@ public:
 
     MCNAPI void foreachMemberNames(::std::function<void(::std::string_view)> predicate) const;
 
-#if defined(LL_PLAT_C)
     MCNAPI ::ui::AnchorPoint getAsAnchorPoint(::std::string_view key, ::ui::AnchorPoint defaultValue) const;
-#endif
 
-#if defined(LL_PLAT_A)
-    MCNAPI ::ui::AnchorPoint getAsAnchorPoint(::std::string_view key, ::ui::AnchorPoint const defaultValue) const;
-#endif
-
-#if defined(LL_PLAT_C)
     MCNAPI ::ui::AnimationType getAsAnimationType(::std::string_view key, ::ui::AnimationType defaultValue) const;
-#endif
-
-#if defined(LL_PLAT_A)
-    MCNAPI ::ui::AnimationType getAsAnimationType(::std::string_view key, ::ui::AnimationType const defaultValue) const;
-#endif
 
     MCNAPI ::BindingCondition getAsBindingCondition(::std::string_view key) const;
 
     MCNAPI ::BindingType getAsBindingType(::std::string_view key) const;
 
 #if defined(LL_PLAT_A)
-    MCNAPI bool getAsBool(::std::string_view key, bool const defaultValue) const;
+    MCNAPI bool getAsBool(::std::string_view key, bool defaultValue) const;
 #endif
 
-#if defined(LL_PLAT_C)
     MCNAPI uint getAsButtonId(::std::string_view key, uint defaultValue) const;
-#endif
 
-#if defined(LL_PLAT_A)
-    MCNAPI uint getAsButtonId(::std::string_view key, uint const defaultValue) const;
-#endif
-
-#if defined(LL_PLAT_C)
     MCNAPI ::ui::ClipDirection getAsClipDirection(::std::string_view key, ::ui::ClipDirection defaultValue) const;
-#endif
-
-#if defined(LL_PLAT_A)
-    MCNAPI ::ui::ClipDirection getAsClipDirection(::std::string_view key, ::ui::ClipDirection const defaultValue) const;
-#endif
 
     MCNAPI ::Vec2 getAsClipOffset(::std::string_view key) const;
 
     MCNAPI ::mce::Color getAsColor(::std::string_view key, ::mce::Color const& defaultValue) const;
 
-#if defined(LL_PLAT_C)
     MCNAPI ::ui::Draggable getAsDraggable(::std::string_view key, ::ui::Draggable defaultValue) const;
-#endif
 
 #if defined(LL_PLAT_A)
-    MCNAPI ::ui::Draggable getAsDraggable(::std::string_view key, ::ui::Draggable const defaultValue) const;
-
-    MCNAPI float getAsFloat(::std::string_view key, float const defaultValue) const;
+    MCNAPI float getAsFloat(::std::string_view key, float defaultValue) const;
 #endif
 
-#if defined(LL_PLAT_C)
     MCNAPI ::ui::FontSize getAsFontSize(::std::string_view key, ::ui::FontSize defaultValue) const;
-#endif
-
-#if defined(LL_PLAT_A)
-    MCNAPI ::ui::FontSize getAsFontSize(::std::string_view key, ::ui::FontSize const defaultValue) const;
-#endif
 
     MCNAPI ::glm::ivec2 getAsGridSize(::std::string_view key, ::glm::ivec2 const& defaultValue) const;
 
 #if defined(LL_PLAT_A)
-    MCNAPI int getAsInt(::std::string_view key, int const defaultValue) const;
+    MCNAPI int getAsInt(::std::string_view key, int defaultValue) const;
 
     MCNAPI ::ui::LayoutOffset getAsLayoutSize(::std::string_view key, ::ui::LayoutOffset const& defaultValue) const;
 #endif
 
-#if defined(LL_PLAT_C)
     MCNAPI ::ui::OrientationType getAsOrientation(::std::string_view key, ::ui::OrientationType defaultValue) const;
-#endif
 
-#if defined(LL_PLAT_A)
-    MCNAPI ::ui::OrientationType
-    getAsOrientation(::std::string_view key, ::ui::OrientationType const defaultValue) const;
-#endif
-
-#if defined(LL_PLAT_C)
     MCNAPI ::ui::PriorityRule getAsPriorityRule(::std::string_view key, ::ui::PriorityRule defaultValue) const;
-#endif
-
-#if defined(LL_PLAT_A)
-    MCNAPI ::ui::PriorityRule getAsPriorityRule(::std::string_view key, ::ui::PriorityRule const defaultValue) const;
-#endif
 
     MCNAPI ::std::unique_ptr<::UIPropertyBag>
     getAsPropertyBag(::std::string_view key, ::std::unique_ptr<::UIPropertyBag> defaultValue) const;
@@ -165,45 +118,25 @@ public:
 
     MCNAPI ::ui::SliceSize getAsSliceSize(::std::string_view key, ::ui::SliceSize const& defaultValue) const;
 
-#if defined(LL_PLAT_C)
     MCNAPI ::SliderManagerBehavior getAsSliderManagerBehavior(::std::string_view key, ::SliderManagerBehavior) const;
-#endif
-
-#if defined(LL_PLAT_A)
-    MCNAPI ::SliderManagerBehavior
-    getAsSliderManagerBehavior(::std::string_view key, ::SliderManagerBehavior const) const;
-#endif
 
     MCNAPI ::std::string getAsString(::std::string_view key, ::std::string_view defaultValue) const;
 
     MCNAPI ::std::vector<::std::string>
     getAsStringVector(::std::string_view key, ::std::vector<::std::string> const& defaultValue) const;
 
-#if defined(LL_PLAT_C)
     MCNAPI ::ui::TextAlignment getAsTextAlignment(::std::string_view key, ::ui::TextAlignment defaultValue) const;
-#endif
-
-#if defined(LL_PLAT_A)
-    MCNAPI ::ui::TextAlignment getAsTextAlignment(::std::string_view key, ::ui::TextAlignment const defaultValue) const;
-#endif
 
     MCNAPI ::std::string getAsTextureString() const;
 
-#if defined(LL_PLAT_C)
     MCNAPI ::ToggleManagerBehavior getAsToggleManagerBehavior(::std::string_view key, ::ToggleManagerBehavior) const;
-#endif
-
-#if defined(LL_PLAT_A)
-    MCNAPI ::ToggleManagerBehavior
-    getAsToggleManagerBehavior(::std::string_view key, ::ToggleManagerBehavior const) const;
-#endif
 
     MCNAPI ::glm::vec2 getAsUV(::std::string_view key, ::glm::vec2 const& defaultValue) const;
 
     MCNAPI ::glm::vec2 getAsUVSize(::std::string_view key, ::glm::vec2 const& defaultValue) const;
 
 #if defined(LL_PLAT_A)
-    MCNAPI uint getAsUnsignedInt(::std::string_view key, uint const defaultValue) const;
+    MCNAPI uint getAsUnsignedInt(::std::string_view key, uint defaultValue) const;
 #endif
 
     MCNAPI ::UIDefType getDefType() const;

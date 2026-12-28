@@ -72,12 +72,8 @@ public:
     );
 #endif
 
-#if defined(LL_PLAT_C)
+#if !defined(LL_PLAT_S)
     MCNAPI void pruneSubChunkChanges(::DimensionType playerDimension);
-#endif
-
-#if defined(LL_PLAT_A)
-    MCNAPI void pruneSubChunkChanges(::DimensionType const playerDimension);
 #endif
     // NOLINTEND
 

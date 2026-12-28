@@ -24,13 +24,7 @@ public:
     // NOLINTBEGIN
     virtual void appendDebugInfo(::std::string& str) const /*override*/;
 
-#if !defined(LL_PLAT_A)
     virtual void setInterval(int interval) /*override*/;
-#endif
-
-#if defined(LL_PLAT_A)
-    virtual void setInterval(int const interval) /*override*/;
-#endif
 
     virtual void _createBreakProgressParticles(::Level& level, ::BlockSource& region, ::BlockPos pos) /*override*/;
 
@@ -72,13 +66,7 @@ public:
     // NOLINTBEGIN
     MCNAPI void $appendDebugInfo(::std::string& str) const;
 
-#if !defined(LL_PLAT_A)
     MCNAPI void $setInterval(int interval);
-#endif
-
-#if defined(LL_PLAT_A)
-    MCNAPI void $setInterval(int const interval);
-#endif
 
     MCNAPI void $_createBreakProgressParticles(::Level& level, ::BlockSource& region, ::BlockPos pos);
 

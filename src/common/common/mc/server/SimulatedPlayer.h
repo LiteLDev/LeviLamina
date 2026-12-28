@@ -233,7 +233,8 @@ public:
         ::std::optional<::ActorUniqueID>                      idOverride
     );
 
-    MCAPI static ::SimulatedPlayer* create(
+    LL_PLATVAL_CA(MCAPI, MCNAPI)
+    static ::SimulatedPlayer* create(
         ::std::string const&                                  name,
         ::Vec3 const&                                         spawnPos,
         ::Vec3 const&                                         spawnPosDelta,

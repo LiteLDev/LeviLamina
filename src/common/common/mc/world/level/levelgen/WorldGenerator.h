@@ -154,14 +154,8 @@ public:
     MCNAPI ::StructureFeatureRegistry& getStructureFeatureRegistry() const;
 #endif
 
-#if !defined(LL_PLAT_A)
-    MCAPI void postProcessStructureFeatures(::BlockSource& region, ::Random& random, uint seed, int chunkX, int chunkZ);
-#endif
-
-#if defined(LL_PLAT_A)
-    MCNAPI void
-    postProcessStructureFeatures(::BlockSource& region, ::Random& random, uint const seed, int chunkX, int chunkZ);
-#endif
+    LL_PLATVAL_CA(MCAPI, MCNAPI)
+    void postProcessStructureFeatures(::BlockSource& region, ::Random& random, uint seed, int chunkX, int chunkZ);
 
     LL_PLATVAL_CA(MCAPI, MCNAPI) void postProcessStructures(::BlockSource& region, ::Random&, int chunkX, int chunkZ);
 

@@ -134,29 +134,13 @@ public:
 
     virtual void chooseLanguage(::std::string const& code) /*override*/;
 
-#if !defined(LL_PLAT_A)
     virtual ::std::string
     get(::std::string const&                    id,
         ::std::vector<::std::string> const&     params,
         ::std::shared_ptr<::Localization const> locale) /*override*/;
-#endif
 
-#if defined(LL_PLAT_A)
-    virtual ::std::string
-    get(::std::string const&                          id,
-        ::std::vector<::std::string> const&           params,
-        ::std::shared_ptr<::Localization const> const locale) /*override*/;
-#endif
-
-#if !defined(LL_PLAT_A)
     virtual ::std::string
     get(::std::string const& langString, ::std::shared_ptr<::Localization const> locale) /*override*/;
-#endif
-
-#if defined(LL_PLAT_A)
-    virtual ::std::string
-    get(::std::string const& langString, ::std::shared_ptr<::Localization const> const locale) /*override*/;
-#endif
 
     virtual ::std::string getPackKeywordValue(::PackManifest const& manifest, ::std::string const& key) /*override*/;
 
@@ -279,29 +263,16 @@ public:
 
     LL_PLATVAL_CA(MCAPI, MCNAPI) void $chooseLanguage(::std::string const& code);
 
-#if !defined(LL_PLAT_A)
-    MCAPI ::std::string $get(
+    LL_PLATVAL_CA(MCAPI, MCNAPI)::std::string $get(
         ::std::string const&                    id,
         ::std::vector<::std::string> const&     params,
         ::std::shared_ptr<::Localization const> locale
     );
-#endif
 
-#if defined(LL_PLAT_A)
-    MCNAPI ::std::string $get(
-        ::std::string const&                          id,
-        ::std::vector<::std::string> const&           params,
-        ::std::shared_ptr<::Localization const> const locale
+    LL_PLATVAL_CA(MCAPI, MCNAPI)::std::string $get(
+        ::std::string const&                    langString,
+        ::std::shared_ptr<::Localization const> locale
     );
-#endif
-
-#if !defined(LL_PLAT_A)
-    MCAPI ::std::string $get(::std::string const& langString, ::std::shared_ptr<::Localization const> locale);
-#endif
-
-#if defined(LL_PLAT_A)
-    MCNAPI ::std::string $get(::std::string const& langString, ::std::shared_ptr<::Localization const> const locale);
-#endif
 
     MCNAPI ::std::string $getPackKeywordValue(::PackManifest const& manifest, ::std::string const& key);
 

@@ -45,7 +45,7 @@ public:
 #if defined(LL_PLAT_A)
     MCNAPI ::ActorUniqueID getTargetOther() const;
 
-    MCNAPI void setTargetOther(::ActorUniqueID const targetOther);
+    MCNAPI void setTargetOther(::ActorUniqueID targetOther);
 #endif
     // NOLINTEND
 

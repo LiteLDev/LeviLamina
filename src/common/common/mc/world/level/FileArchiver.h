@@ -436,7 +436,6 @@ public:
     MCNAPI void
     _copyPackToTemp(::PackInstance const& packInstance, ::Core::Path const& tempPath, ::FileArchiver::Result& result);
 
-#if !defined(LL_PLAT_A)
     MCNAPI ::Bedrock::Threading::Async<::FileArchiver::Result> _enqueueExportWorldTasks(
         ::Core::Path const&                                                        outputFilePath,
         ::std::string const&                                                       worldId,
@@ -449,22 +448,6 @@ public:
         ::std::optional<::FileArchiver::WorldConverterExportSettings>              exportSetting,
         ::Core::Path const&                                                        targetFolder
     );
-#endif
-
-#if defined(LL_PLAT_A)
-    MCNAPI ::Bedrock::Threading::Async<::FileArchiver::Result> _enqueueExportWorldTasks(
-        ::Core::Path const&                                                        outputFilePath,
-        ::std::string const&                                                       worldId,
-        bool                                                                       isBundle,
-        ::FileArchiver::ExportType                                                 exportType,
-        ::FileArchiver::ShowToast const                                            showToast,
-        ::Bedrock::Threading::Async<void>                                          preTaskHandle,
-        ::gsl::not_null<::std::shared_ptr<::FileArchiver::InterventionPublishers>> interventionPublishers,
-        ::std::function<void(::FileArchiver::Result&)>                             cleanupTask,
-        ::std::optional<::FileArchiver::WorldConverterExportSettings> const        exportSetting,
-        ::Core::Path const&                                                        targetFolder
-    );
-#endif
 
 #if !defined(LL_PLAT_S)
     MCNAPI bool _importWorld(
@@ -482,21 +465,11 @@ public:
 
     MCNAPI void _printMessage(::std::string const& message);
 
-#if !defined(LL_PLAT_A)
     MCNAPI ::FileArchiver::Result _tryBeginExportLevel(
         ::std::string const&      levelId,
         ::Core::Path const&       exportFilePath,
         ::FileArchiver::ShowToast showToast
     );
-#endif
-
-#if defined(LL_PLAT_A)
-    MCNAPI ::FileArchiver::Result _tryBeginExportLevel(
-        ::std::string const&            levelId,
-        ::Core::Path const&             exportFilePath,
-        ::FileArchiver::ShowToast const showToast
-    );
-#endif
 
     MCNAPI bool _validatePremiumUpgradePacks(::Core::Path const& filePath);
 
@@ -530,7 +503,7 @@ public:
         ::gsl::not_null<::std::shared_ptr<::FileArchiver::InterventionPublishers>> interventionPublishers
     );
 
-#if defined(LL_PLAT_C)
+#if !defined(LL_PLAT_S)
     MCNAPI void exportLevel(
         ::std::string const&                                                       worldId,
         bool                                                                       isBundle,
@@ -538,18 +511,6 @@ public:
         ::Core::Path const&                                                        exportFilePath,
         ::std::function<void(::FileArchiver::Result&)>                             exportCallback,
         ::FileArchiver::ShowToast                                                  showToast,
-        ::gsl::not_null<::std::shared_ptr<::FileArchiver::InterventionPublishers>> interventionPublishers
-    );
-#endif
-
-#if defined(LL_PLAT_A)
-    MCNAPI void exportLevel(
-        ::std::string const&                                                       worldId,
-        bool                                                                       isBundle,
-        ::FileArchiver::ExportType                                                 exportType,
-        ::Core::Path const&                                                        exportFilePath,
-        ::std::function<void(::FileArchiver::Result&)>                             exportCallback,
-        ::FileArchiver::ShowToast const                                            showToast,
         ::gsl::not_null<::std::shared_ptr<::FileArchiver::InterventionPublishers>> interventionPublishers
     );
 #endif

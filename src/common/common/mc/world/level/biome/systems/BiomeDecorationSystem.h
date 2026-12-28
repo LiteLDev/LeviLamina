@@ -91,13 +91,13 @@ MCNAPI bool decorate(
 );
 
 MCNAPI bool decorateBiome(
-    ::LevelChunk&                                     lc,
-    ::BlockSource&                                    source,
-    ::Random&                                         random,
-    ::gsl::span<::BiomeDecorationFeature const> const featureList,
-    ::std::string const&                              pass,
-    ::Biome const*                                    biome,
-    ::IPreliminarySurfaceProvider const&              preliminarySurfaceProvider
+    ::LevelChunk&                               lc,
+    ::BlockSource&                              source,
+    ::Random&                                   random,
+    ::gsl::span<::BiomeDecorationFeature const> featureList,
+    ::std::string const&                        pass,
+    ::Biome const*                              biome,
+    ::IPreliminarySurfaceProvider const&        preliminarySurfaceProvider
 );
 
 MCNAPI bool decorateLargeFeature(

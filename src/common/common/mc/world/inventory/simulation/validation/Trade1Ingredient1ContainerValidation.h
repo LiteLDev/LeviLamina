@@ -21,7 +21,6 @@ public:
 public:
     // virtual functions
     // NOLINTBEGIN
-#if !defined(LL_PLAT_A)
     virtual bool isItemAllowedInSlot(
         ::ContainerScreenContext const& screenContext,
         int,
@@ -29,17 +28,6 @@ public:
         int,
         bool
     ) const /*override*/;
-#endif
-
-#if defined(LL_PLAT_A)
-    virtual bool isItemAllowedInSlot(
-        ::ContainerScreenContext const& screenContext,
-        int const,
-        ::ItemStackBase const& item,
-        int const,
-        bool
-    ) const /*override*/;
-#endif
 
     virtual int getContainerOffset(::ContainerScreenContext const& screenContext) const /*override*/;
 
@@ -50,7 +38,7 @@ public:
     // member functions
     // NOLINTBEGIN
 #if defined(LL_PLAT_A)
-    MCNAPI explicit Trade1Ingredient1ContainerValidation(bool const isServerSide);
+    MCNAPI explicit Trade1Ingredient1ContainerValidation(bool isServerSide);
 #endif
     // NOLINTEND
 
@@ -72,14 +60,13 @@ public:
     // constructor thunks
     // NOLINTBEGIN
 #if defined(LL_PLAT_A)
-    MCNAPI void* $constructor(bool const isServerSide);
+    MCNAPI void* $constructor(bool isServerSide);
 #endif
     // NOLINTEND
 
 public:
     // virtual function thunks
     // NOLINTBEGIN
-#if !defined(LL_PLAT_A)
     MCNAPI bool $isItemAllowedInSlot(
         ::ContainerScreenContext const& screenContext,
         int,
@@ -87,17 +74,6 @@ public:
         int,
         bool
     ) const;
-#endif
-
-#if defined(LL_PLAT_A)
-    MCNAPI bool $isItemAllowedInSlot(
-        ::ContainerScreenContext const& screenContext,
-        int const,
-        ::ItemStackBase const& item,
-        int const,
-        bool
-    ) const;
-#endif
 
     MCNAPI int $getContainerOffset(::ContainerScreenContext const& screenContext) const;
     // NOLINTEND

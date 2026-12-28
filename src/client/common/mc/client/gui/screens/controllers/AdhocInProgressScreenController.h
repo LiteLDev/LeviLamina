@@ -29,13 +29,7 @@ public:
 public:
     // member functions
     // NOLINTBEGIN
-#if defined(LL_PLAT_C)
     MCNAPI AdhocInProgressScreenController(::std::shared_ptr<::MinecraftScreenModel> model, bool enableAdhoc);
-#endif
-
-#if defined(LL_PLAT_A)
-    MCNAPI AdhocInProgressScreenController(::std::shared_ptr<::MinecraftScreenModel> model, bool const enableAdhoc);
-#endif
     // NOLINTEND
 
 public:
@@ -47,13 +41,7 @@ public:
 public:
     // constructor thunks
     // NOLINTBEGIN
-#if defined(LL_PLAT_C)
     MCNAPI void* $constructor(::std::shared_ptr<::MinecraftScreenModel> model, bool enableAdhoc);
-#endif
-
-#if defined(LL_PLAT_A)
-    MCNAPI void* $constructor(::std::shared_ptr<::MinecraftScreenModel> model, bool const enableAdhoc);
-#endif
     // NOLINTEND
 
 public:

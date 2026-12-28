@@ -66,8 +66,7 @@ MCNAPI auto getActivatorRailExitPatternStrategy(::BaseGameVersion const& version
     ::std::function<bool(::Vec3 const&, ::Vec3 const&)>
 );
 
-MCNAPI ::Vec3
-getCollisionHorizontalEscapeVector(float const colliderWidth, float const collidingWidth, float const directionDegrees);
+MCNAPI ::Vec3 getCollisionHorizontalEscapeVector(float colliderWidth, float collidingWidth, float directionDegrees);
 
 MCNAPI ::Actor& getVehicleRootOrSelf(::Actor& actor);
 

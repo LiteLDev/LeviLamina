@@ -31,7 +31,6 @@ MCNAPI void drawItem(
     bool                                                 mapAsItem
 );
 
-#if defined(LL_PLAT_C)
 MCNAPI void renderBannerItem(
     ::BaseActorRenderContext& renderContext,
     ::dragon::RenderMetadata  renderMetadata,
@@ -44,24 +43,7 @@ MCNAPI void renderBannerItem(
     ::Brightness              lightEmission,
     float                     frameAlpha
 );
-#endif
 
-#if defined(LL_PLAT_A)
-MCNAPI void renderBannerItem(
-    ::BaseActorRenderContext&      renderContext,
-    ::dragon::RenderMetadata const renderMetadata,
-    ::ItemStack const&             itemInstance,
-    ::BlockPos const&              position,
-    ::Vec3 const&                  translation,
-    float                          scale,
-    ::BlockSource&                 region,
-    bool const                     itemIgnoreLighting,
-    ::Brightness const             lightEmission,
-    float const                    frameAlpha
-);
-#endif
-
-#if defined(LL_PLAT_C)
 MCNAPI void renderCopperGolemStatueItem(
     ::BaseActorRenderContext& renderContext,
     ::dragon::RenderMetadata  renderMetadata,
@@ -73,23 +55,7 @@ MCNAPI void renderCopperGolemStatueItem(
     bool                      ignoreLighting,
     ::Brightness              lightEmission
 );
-#endif
 
-#if defined(LL_PLAT_A)
-MCNAPI void renderCopperGolemStatueItem(
-    ::BaseActorRenderContext&      renderContext,
-    ::dragon::RenderMetadata const renderMetadata,
-    ::ItemStack const&             item,
-    ::BlockPos const&              position,
-    ::Vec3 const&                  translation,
-    float const                    scale,
-    ::BlockSource&                 region,
-    bool const                     ignoreLighting,
-    ::Brightness const             lightEmission
-);
-#endif
-
-#if defined(LL_PLAT_C)
 MCNAPI void renderDecoratedPotItem(
     ::BaseActorRenderContext& renderContext,
     ::dragon::RenderMetadata  renderMetadata,
@@ -101,23 +67,7 @@ MCNAPI void renderDecoratedPotItem(
     bool                      ignoreLighting,
     ::Brightness              lightEmission
 );
-#endif
 
-#if defined(LL_PLAT_A)
-MCNAPI void renderDecoratedPotItem(
-    ::BaseActorRenderContext&      renderContext,
-    ::dragon::RenderMetadata const renderMetadata,
-    ::ItemStack const&             itemInstance,
-    ::BlockPos const&              position,
-    ::Vec3 const&                  translation,
-    float                          scale,
-    ::BlockSource&                 region,
-    bool const                     ignoreLighting,
-    ::Brightness const             lightEmission
-);
-#endif
-
-#if defined(LL_PLAT_C)
 MCNAPI void renderGenericItem(
     ::BaseActorRenderContext&                            renderContext,
     ::dragon::RenderMetadata                             renderMetadata,
@@ -133,27 +83,7 @@ MCNAPI void renderGenericItem(
     ::Brightness                                         lightEmission,
     float                                                frameAlpha
 );
-#endif
 
-#if defined(LL_PLAT_A)
-MCNAPI void renderGenericItem(
-    ::BaseActorRenderContext&                            renderContext,
-    ::dragon::RenderMetadata const                       renderMetadata,
-    ::ItemStack const&                                   itemInstance,
-    ::Item const*                                        item,
-    ::ItemBlockActorHelpers::SpriteCalculatorRefs const& spriteCalculators,
-    ::BlockSource&                                       region,
-    ::BlockPos const&                                    pos,
-    uchar                                                facing,
-    ::Vec3 const&                                        translation,
-    float                                                scale,
-    bool const                                           itemIgnoreLighting,
-    ::Brightness const                                   lightEmission,
-    float const                                          frameAlpha
-);
-#endif
-
-#if defined(LL_PLAT_C)
 MCNAPI void renderMapItem(
     ::BaseActorRenderContext&                  renderContext,
     ::std::shared_ptr<::ActorRenderDispatcher> actorRenderDispatcher,
@@ -165,23 +95,7 @@ MCNAPI void renderMapItem(
     bool                                       ignoreLighting,
     ::Brightness                               lightEmission
 );
-#endif
 
-#if defined(LL_PLAT_A)
-MCNAPI void renderMapItem(
-    ::BaseActorRenderContext&                  renderContext,
-    ::std::shared_ptr<::ActorRenderDispatcher> actorRenderDispatcher,
-    ::ItemStack const&                         itemInstance,
-    ::BlockPos const&                          position,
-    ::Vec3 const&                              translation,
-    float                                      scale,
-    ::BlockSource&                             region,
-    bool const                                 ignoreLighting,
-    ::Brightness const                         lightEmission
-);
-#endif
-
-#if defined(LL_PLAT_C)
 MCNAPI void renderPhotoItem(
     ::BaseActorRenderContext&                  renderContext,
     ::std::shared_ptr<::ActorRenderDispatcher> actorRenderDispatcher,
@@ -190,20 +104,7 @@ MCNAPI void renderPhotoItem(
     ::BlockSource&                             region,
     bool                                       ignoreLighting
 );
-#endif
 
-#if defined(LL_PLAT_A)
-MCNAPI void renderPhotoItem(
-    ::BaseActorRenderContext&                  renderContext,
-    ::std::shared_ptr<::ActorRenderDispatcher> actorRenderDispatcher,
-    ::ItemStack const&                         itemInstance,
-    ::BlockPos const&                          position,
-    ::BlockSource&                             region,
-    bool const                                 ignoreLighting
-);
-#endif
-
-#if defined(LL_PLAT_C)
 MCNAPI void renderShieldItem(
     ::BaseActorRenderContext&                  renderContext,
     ::dragon::RenderMetadata                   renderMetadata,
@@ -217,25 +118,7 @@ MCNAPI void renderShieldItem(
     ::Brightness                               lightEmission,
     float                                      frameAlpha
 );
-#endif
 
-#if defined(LL_PLAT_A)
-MCNAPI void renderShieldItem(
-    ::BaseActorRenderContext&                  renderContext,
-    ::dragon::RenderMetadata const             renderMetadata,
-    ::std::shared_ptr<::ActorRenderDispatcher> actorRenderDispatcher,
-    ::ItemStack const&                         itemInstance,
-    ::BlockPos const&                          position,
-    ::Vec3 const&                              translation,
-    float                                      scale,
-    ::BlockSource&                             region,
-    bool const                                 itemIgnoreLighting,
-    ::Brightness const                         lightEmission,
-    float const                                frameAlpha
-);
-#endif
-
-#if defined(LL_PLAT_C)
 MCNAPI void renderSkullItem(
     ::BaseActorRenderContext& renderContext,
     ::dragon::RenderMetadata  renderMetadata,
@@ -248,22 +131,6 @@ MCNAPI void renderSkullItem(
     ::Brightness              lightEmission,
     float                     frameAlpha
 );
-#endif
-
-#if defined(LL_PLAT_A)
-MCNAPI void renderSkullItem(
-    ::BaseActorRenderContext&      renderContext,
-    ::dragon::RenderMetadata const renderMetadata,
-    ::ItemStack const&             itemInstance,
-    ::BlockPos const&              position,
-    ::Vec3 const&                  translation,
-    float                          scale,
-    ::BlockSource&                 region,
-    bool const                     itemIgnoreLighting,
-    ::Brightness const             lightEmission,
-    float const                    frameAlpha
-);
-#endif
 // NOLINTEND
 
 } // namespace ItemBlockRenderHelpers

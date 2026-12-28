@@ -136,9 +136,7 @@ public:
 
     MCNAPI ::std::optional<::webrtc::Timestamp> $GetCaptureTimeIdentifier() const;
 
-#if !defined(LL_PLAT_A)
     MCNAPI ::std::optional<::webrtc::Timestamp> $GetPresentationTimestamp() const;
-#endif
 
     MCNAPI ::webrtc::TransformableFrameInterface::Direction $GetDirection() const;
 

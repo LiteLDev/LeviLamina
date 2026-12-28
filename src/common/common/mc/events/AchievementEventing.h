@@ -148,16 +148,14 @@ public:
 #endif
 
 #if defined(LL_PLAT_A)
-    MCNAPI void RaidUpdated(::Player const& player, int const currentwave, int const totalWaves, bool const success);
+    MCNAPI void RaidUpdated(::Player const& player, int currentwave, int totalWaves, bool success);
 #endif
 
-#if defined(LL_PLAT_C)
+#if !defined(LL_PLAT_S)
     MCNAPI void TargetBlockHit(::Player& player, int redstoneLevel);
 #endif
 
 #if defined(LL_PLAT_A)
-    MCNAPI void TargetBlockHit(::Player& player, int const redstoneLevel);
-
     MCNAPI void TradeCompleted(
         ::Player const&         player,
         ::Actor*                trader,
@@ -168,12 +166,8 @@ public:
     );
 #endif
 
-#if defined(LL_PLAT_C)
+#if !defined(LL_PLAT_S)
     MCNAPI void waxedOrWaxedOf(::Player& player, int blockID);
-#endif
-
-#if defined(LL_PLAT_A)
-    MCNAPI void waxedOrWaxedOf(::Player& player, int const blockID);
 #endif
     // NOLINTEND
 

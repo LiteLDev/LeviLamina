@@ -28,7 +28,7 @@ public:
 #if defined(LL_PLAT_A)
     MCNAPI void clearFromHere(::cereal::ResultCode filter);
 
-    MCNAPI void clearFromHereAndUntil(::cereal::LogCheckpoint const to, ::cereal::ResultCode filter);
+    MCNAPI void clearFromHereAndUntil(::cereal::LogCheckpoint to, ::cereal::ResultCode filter);
 
     MCNAPI bool hasErrorsAfterThis(::cereal::ResultCode filter) const;
 #endif

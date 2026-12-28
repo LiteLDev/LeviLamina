@@ -80,7 +80,6 @@ MCNAPI ::std::vector<::gsl::not_null<::std::shared_ptr<::PackContentItem const>>
     ::ContentType                                            packType
 );
 
-#if defined(LL_PLAT_C)
 MCNAPI ::MoveResourcePackResult moveResource(
     ::std::string const&                                     packIdVersion,
     ::std::shared_ptr<::MutableContentItemCollection> const& contentCollection,
@@ -91,20 +90,8 @@ MCNAPI ::MoveResourcePackResult moveResource(
     bool                                                     isEditorModeEnabled,
     bool                                                     forceMove
 );
-#endif
 
 #if defined(LL_PLAT_A)
-MCNAPI ::MoveResourcePackResult moveResource(
-    ::std::string const&                                       packIdVersion,
-    ::std::shared_ptr<::MutableContentItemCollection> const&   contentCollection,
-    ::PackListType const                                       targetPackListType,
-    ::ContentTierInfo const                                    contentTierInfo,
-    ::Bedrock::NotNullNonOwnerPtr<::IEntitlementManager> const entitlementManager,
-    ::std::vector<::PackIdVersion> const&                      initialSelectedPacks,
-    bool const                                                 isEditorModeEnabled,
-    bool const                                                 forceMove
-);
-
 MCNAPI ::std::shared_ptr<::ContentItemCollection> _getContentView(
     ::std::shared_ptr<::IVersionedContentItemCollection const> const& viewSource,
     ::brstd::move_only_function<bool(::ContentItem const&)>           filter,

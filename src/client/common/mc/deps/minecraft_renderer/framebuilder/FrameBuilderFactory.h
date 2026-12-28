@@ -19,9 +19,9 @@ public:
     // NOLINTBEGIN
 #if defined(LL_PLAT_A)
     MCNAPI static ::std::unique_ptr<::mce::framebuilder::FrameBuilder> createFrameBuilder(
-        ::WorkerPool*                                             rendererWorkerPool,
-        ::gsl::span<::std::reference_wrapper<::WorkerPool>> const helperPools,
-        ::Scheduler&                                              scheduler
+        ::WorkerPool*                                       rendererWorkerPool,
+        ::gsl::span<::std::reference_wrapper<::WorkerPool>> helperPools,
+        ::Scheduler&                                        scheduler
     );
 #endif
     // NOLINTEND

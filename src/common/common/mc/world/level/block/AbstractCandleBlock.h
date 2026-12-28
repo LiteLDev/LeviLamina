@@ -90,7 +90,7 @@ public:
     MCNAPI static bool _isLit(::Block const& block);
 
 #if defined(LL_PLAT_A)
-    MCNAPI static void _setLit(::Block const& block, ::BlockSource& region, ::BlockPos const& pos, bool const litFlag);
+    MCNAPI static void _setLit(::Block const& block, ::BlockSource& region, ::BlockPos const& pos, bool litFlag);
 #endif
     // NOLINTEND
 

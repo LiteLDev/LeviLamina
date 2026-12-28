@@ -66,13 +66,9 @@ public:
 public:
     // member functions
     // NOLINTBEGIN
-#if !defined(LL_PLAT_A)
     MCNAPI void clearGenerations(uint from, uint to, ::cereal::ResultCode filter);
-#endif
 
 #if defined(LL_PLAT_A)
-    MCNAPI void clearGenerations(uint const from, uint const to, ::cereal::ResultCode filter);
-
     MCNAPI ::cereal::LogCheckpoint getLogCheckpoint();
 
     MCNAPI bool hasErrors() const;

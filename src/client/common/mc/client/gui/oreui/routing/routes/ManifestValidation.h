@@ -60,7 +60,6 @@ public:
     );
 #endif
 
-#if defined(LL_PLAT_C)
     MCNAPI void _navigateToManifestValidationScreen(
         ::SceneFactory&                                      sceneFactory,
         ::Bedrock::NotNullNonOwnerPtr<::ISceneStack> const&  sceneStack,
@@ -68,17 +67,6 @@ public:
         ::OreUI::RouteHistoryAction                          action,
         ::OreUI::EntryPoints::ManifestValidation::ScreenType type
     ) const;
-#endif
-
-#if defined(LL_PLAT_A)
-    MCNAPI void _navigateToManifestValidationScreen(
-        ::SceneFactory&                                      sceneFactory,
-        ::Bedrock::NotNullNonOwnerPtr<::ISceneStack> const&  sceneStack,
-        ::std::string const&                                 path,
-        ::OreUI::RouteHistoryAction const                    action,
-        ::OreUI::EntryPoints::ManifestValidation::ScreenType type
-    ) const;
-#endif
     // NOLINTEND
 
 public:

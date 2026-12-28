@@ -32,21 +32,9 @@ public:
     public:
         // special member functions without symbols
         // NOLINTBEGIN
-#if !defined(LL_PLAT_A)
         ChunkReadyForProcessingElement(::std::pair<::ChunkPos, ::ChunkState> const&, int);
-#endif
 
-#if defined(LL_PLAT_A)
-        ChunkReadyForProcessingElement(::std::pair<::ChunkPos, ::ChunkState> const&, int const);
-#endif
-
-#if !defined(LL_PLAT_A)
         ChunkReadyForProcessingElement(::std::pair<::ChunkPos, ::ChunkState>&, int);
-#endif
-
-#if defined(LL_PLAT_A)
-        ChunkReadyForProcessingElement(::std::pair<::ChunkPos, ::ChunkState>&, int const);
-#endif
         // NOLINTEND
 
     public:

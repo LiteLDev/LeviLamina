@@ -192,25 +192,11 @@ public:
     static bool exportStructure(::StructureTemplate const& structureTemplate, ::Core::Path const& filePath);
 #endif
 
-#if !defined(LL_PLAT_A)
     MCNAPI static ::Core::PathBuffer<::Core::BasicStackString<char, 1024>>
     getStructurePath(::std::string_view structureFullName);
-#endif
 
-#if defined(LL_PLAT_A)
-    MCNAPI static ::Core::PathBuffer<::Core::BasicStackString<char, 1024>>
-    getStructurePath(::std::string_view const structureFullName);
-#endif
-
-#if !defined(LL_PLAT_A)
     MCNAPI static ::Core::PathBuffer<::Core::BasicStackString<char, 1024>>
     getStructurePath(::std::string_view structureNamespace, ::std::string_view structureName);
-#endif
-
-#if defined(LL_PLAT_A)
-    MCNAPI static ::Core::PathBuffer<::Core::BasicStackString<char, 1024>>
-    getStructurePath(::std::string_view const structureNamespace, ::std::string_view const structureName);
-#endif
 
 #if defined(LL_PLAT_S)
     MCNAPI static bool loadLegacy(::LegacyStructureTemplate& structure, ::std::string& data);

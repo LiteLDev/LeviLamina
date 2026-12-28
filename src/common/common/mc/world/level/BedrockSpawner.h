@@ -80,18 +80,8 @@ public:
 
     virtual void postProcessSpawnMobs(::BlockSource& region, int xo, int zo, ::Random& random) /*override*/;
 
-#if !defined(LL_PLAT_A)
     virtual void
     tick(::BlockSource& region, ::LevelChunkVolumeData const& levelChunkVolumeData, ::ChunkPos chunkPos) /*override*/;
-#endif
-
-#if defined(LL_PLAT_A)
-    virtual void tick(
-        ::BlockSource&                region,
-        ::LevelChunkVolumeData const& levelChunkVolumeData,
-        ::ChunkPos const              chunkPos
-    ) /*override*/;
-#endif
 
     virtual void tickMobCount() /*override*/;
 
@@ -203,14 +193,8 @@ public:
 
     LL_PLATVAL_CA(MCAPI, MCNAPI) void $postProcessSpawnMobs(::BlockSource& region, int xo, int zo, ::Random& random);
 
-#if !defined(LL_PLAT_A)
-    MCAPI void $tick(::BlockSource& region, ::LevelChunkVolumeData const& levelChunkVolumeData, ::ChunkPos chunkPos);
-#endif
-
-#if defined(LL_PLAT_A)
-    MCNAPI void
-    $tick(::BlockSource& region, ::LevelChunkVolumeData const& levelChunkVolumeData, ::ChunkPos const chunkPos);
-#endif
+    LL_PLATVAL_CA(MCAPI, MCNAPI)
+    void $tick(::BlockSource& region, ::LevelChunkVolumeData const& levelChunkVolumeData, ::ChunkPos chunkPos);
 
     LL_PLATVAL_CA(MCAPI, MCNAPI) void $tickMobCount();
 

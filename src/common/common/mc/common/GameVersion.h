@@ -45,7 +45,7 @@ public:
 #if defined(LL_PLAT_A)
     MCNAPI ::std::string const& asString() const;
 
-    MCNAPI uint octet(::GameVersion::Octet const octet) const;
+    MCNAPI uint octet(::GameVersion::Octet octet) const;
 #endif
 
 #if !defined(LL_PLAT_S)

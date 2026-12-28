@@ -38,7 +38,6 @@ public:
     MCNAPI void loadAllStreams(::mce::MeshData& outputMesh, ::std::vector<::TessellatorQuadInfo>& outputFaceInfo) const;
 #endif
 
-#if defined(LL_PLAT_C)
     MCNAPI void mergeStreams(
         ::mce::MeshData&                            outputMesh,
         ::std::vector<::TessellatorQuadInfo>&       outputFaceInfo,
@@ -46,17 +45,8 @@ public:
         ::std::vector<::TessellatorQuadInfo> const& inputFaceInfo,
         bool                                        textureShiftsEnabled
     ) const;
-#endif
 
 #if defined(LL_PLAT_A)
-    MCNAPI void mergeStreams(
-        ::mce::MeshData&                            outputMesh,
-        ::std::vector<::TessellatorQuadInfo>&       outputFaceInfo,
-        ::mce::MeshData const&                      inputMesh,
-        ::std::vector<::TessellatorQuadInfo> const& inputFaceInfo,
-        bool const                                  textureShiftsEnabled
-    ) const;
-
     MCNAPI void run(::ClientBlockPipeline::Description const& description, ::ClientBlockPipeline::Inputs&& inputs);
 #endif
     // NOLINTEND
@@ -78,23 +68,12 @@ public:
         ::ChunkViewSource&                  source
     );
 
-#if defined(LL_PLAT_C)
     MCNAPI static ::ClientBlockPipeline::Inputs setupSingleBlockInputs(
         ::Block const&                         block,
         ::ClientBlockPipeline::Transforms&&    transforms,
         bool                                   shouldCheckIgnoreBlockTransforms,
         ::ClientBlockPipeline::VisualReference visualReference
     );
-#endif
-
-#if defined(LL_PLAT_A)
-    MCNAPI static ::ClientBlockPipeline::Inputs setupSingleBlockInputs(
-        ::Block const&                               block,
-        ::ClientBlockPipeline::Transforms&&          transforms,
-        bool const                                   shouldCheckIgnoreBlockTransforms,
-        ::ClientBlockPipeline::VisualReference const visualReference
-    );
-#endif
 
     MCNAPI static ::ClientBlockPipeline::Inputs
     setupStandardInputs(::AABB&& aabb, ::ClientBlockPipeline::Transforms&& transforms, ::ChunkViewSource& source);

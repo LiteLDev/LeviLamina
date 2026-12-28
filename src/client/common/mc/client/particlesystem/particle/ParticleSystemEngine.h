@@ -113,23 +113,15 @@ public:
             ::MolangVariableMap                            molangVariableMap
         );
 
-#if defined(LL_PLAT_C)
-    MCAPI void emitParticleManually(
+    LL_PLATVAL_SC(MCNAPI, MCAPI)
+    void emitParticleManually(
         ::Bedrock::slot_map_handle<::std::unique_ptr<::ParticleSystem::ParticleEmitter>, 64, 32> emitterHandle,
         ::Vec3 const&                                                                            particlePosition,
         ::Vec3 const&                                                                            velocityAdd,
         float                                                                                    scaleMult
     );
-#endif
 
 #if defined(LL_PLAT_A)
-    MCNAPI void emitParticleManually(
-        ::Bedrock::slot_map_handle<::std::unique_ptr<::ParticleSystem::ParticleEmitter>, 64, 32> emitterHandle,
-        ::Vec3 const&                                                                            particlePosition,
-        ::Vec3 const&                                                                            velocityAdd,
-        float const                                                                              scaleMult
-    );
-
     MCNAPI void extractForRendering(::ParticleRenderData& particleRenderData, float a);
 
     MCNAPI void frameUpdate(::ClientFrameUpdateContext& clientFrameUpdateContext);
@@ -179,13 +171,7 @@ public:
         ::Bedrock::slot_map_handle<::std::unique_ptr<::ParticleSystem::ParticleEmitter>, 64, 32> emitterHandle
     );
 
-#if defined(LL_PLAT_C)
-    MCAPI void tick(float a, bool paused);
-#endif
-
-#if defined(LL_PLAT_A)
-    MCNAPI void tick(float const a, bool const paused);
-#endif
+    LL_PLATVAL_SC(MCNAPI, MCAPI) void tick(float a, bool paused);
     // NOLINTEND
 
 public:

@@ -307,13 +307,9 @@ public:
 
 #if !defined(LL_PLAT_A)
     MCFOLD ::WeakPtr<::Item> getItem(::HashedString const& id);
-
-    MCAPI ::WeakPtr<::Item> getItem(short id);
 #endif
 
-#if defined(LL_PLAT_A)
-    MCNAPI ::WeakPtr<::Item> getItem(short const id);
-#endif
+    LL_PLATVAL_CA(MCAPI, MCNAPI)::WeakPtr<::Item> getItem(short id);
 
     MCNAPI ::std::pair<::HashedString, int> getNameFromAlias(::HashedString const& name, int aux) const;
 

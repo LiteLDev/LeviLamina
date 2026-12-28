@@ -42,21 +42,9 @@ public:
 
     virtual ::MapItemSavedData& createMapSavedData(::ActorUniqueID const& uuid) /*override*/;
 
-#if !defined(LL_PLAT_A)
     virtual void requestMapInfo(::ActorUniqueID uuid, bool forceUpdate) /*override*/;
-#endif
 
-#if defined(LL_PLAT_A)
-    virtual void requestMapInfo(::ActorUniqueID const uuid, bool forceUpdate) /*override*/;
-#endif
-
-#if !defined(LL_PLAT_A)
     virtual void _copyAndLockMap(::ActorUniqueID originalMapUuid, ::ActorUniqueID newMapUuid) /*override*/;
-#endif
-
-#if defined(LL_PLAT_A)
-    virtual void _copyAndLockMap(::ActorUniqueID const originalMapUuid, ::ActorUniqueID const newMapUuid) /*override*/;
-#endif
     // NOLINTEND
 
 public:
@@ -99,21 +87,9 @@ public:
 
     MCNAPI ::MapItemSavedData& $createMapSavedData(::ActorUniqueID const& uuid);
 
-#if !defined(LL_PLAT_A)
     MCNAPI void $requestMapInfo(::ActorUniqueID uuid, bool forceUpdate);
-#endif
 
-#if defined(LL_PLAT_A)
-    MCNAPI void $requestMapInfo(::ActorUniqueID const uuid, bool forceUpdate);
-#endif
-
-#if !defined(LL_PLAT_A)
     MCNAPI void $_copyAndLockMap(::ActorUniqueID originalMapUuid, ::ActorUniqueID newMapUuid);
-#endif
-
-#if defined(LL_PLAT_A)
-    MCNAPI void $_copyAndLockMap(::ActorUniqueID const originalMapUuid, ::ActorUniqueID const newMapUuid);
-#endif
     // NOLINTEND
 
 public:

@@ -93,15 +93,10 @@ public:
 public:
     // member functions
     // NOLINTBEGIN
-#if !defined(LL_PLAT_A)
     MCNAPI void
     _outputError(::CommandOutput& output, ::Util::ReplacementResults errorDetails, ::Actor const* entity) const;
-#endif
 
 #if defined(LL_PLAT_A)
-    MCNAPI void
-    _outputError(::CommandOutput& output, ::Util::ReplacementResults const errorDetails, ::Actor const* entity) const;
-
     MCNAPI void _outputSuccess(::CommandOutput& output, int numItemsDropped) const;
 #endif
     // NOLINTEND
@@ -117,13 +112,9 @@ public:
     // NOLINTBEGIN
 #if !defined(LL_PLAT_A)
     MCNAPI static void _outputSuccess(::CommandOutput& output, int numItemsDropped);
-
-    MCAPI static void setup(::CommandRegistry& registry, ::ItemRegistryRef itemRegistry);
 #endif
 
-#if defined(LL_PLAT_A)
-    MCNAPI static void setup(::CommandRegistry& registry, ::ItemRegistryRef const itemRegistry);
-#endif
+    LL_PLATVAL_CA(MCAPI, MCNAPI) static void setup(::CommandRegistry& registry, ::ItemRegistryRef itemRegistry);
     // NOLINTEND
 
 public:

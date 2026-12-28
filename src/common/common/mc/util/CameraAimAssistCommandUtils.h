@@ -18,7 +18,6 @@ namespace CameraAimAssistCommandUtils {
 
 // functions
 // NOLINTBEGIN
-#if !defined(LL_PLAT_A)
 MCNAPI void setAimAssistForPlayerTargets(
     ::std::string const&               presetId,
     ::CameraAimAssist::TargetMode      targetMode,
@@ -29,20 +28,8 @@ MCNAPI void setAimAssistForPlayerTargets(
     ::CommandOutput&                   output,
     bool                               showDebugRender
 );
-#endif
 
 #if defined(LL_PLAT_A)
-MCNAPI void setAimAssistForPlayerTargets(
-    ::std::string const&                presetId,
-    ::CameraAimAssist::TargetMode const targetMode,
-    ::Vec2 const&                       viewAngle,
-    float const                         distance,
-    ::CommandSelector<::Player> const&  playerTargets,
-    ::CommandOrigin const&              origin,
-    ::CommandOutput&                    output,
-    bool                                showDebugRender
-);
-
 MCNAPI void clearAimAssistForPlayerTargets(
     ::CommandSelector<::Player> const& playerTargets,
     ::CommandOrigin const&             origin,

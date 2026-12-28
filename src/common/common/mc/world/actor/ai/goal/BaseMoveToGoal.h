@@ -63,13 +63,7 @@ public:
 
     virtual uint64 _getRepathTime() const;
 
-#if !defined(LL_PLAT_A)
     virtual void setInterval(int interval);
-#endif
-
-#if defined(LL_PLAT_A)
-    virtual void setInterval(int const interval);
-#endif
 
     virtual ~BaseMoveToGoal() /*override*/ = default;
     // NOLINTEND
@@ -147,13 +141,7 @@ public:
 
     MCNAPI uint64 $_getRepathTime() const;
 
-#if !defined(LL_PLAT_A)
     MCNAPI void $setInterval(int interval);
-#endif
-
-#if defined(LL_PLAT_A)
-    MCNAPI void $setInterval(int const interval);
-#endif
     // NOLINTEND
 
 public:

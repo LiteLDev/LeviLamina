@@ -80,17 +80,14 @@ public:
     MCNAPI ~BlockComponentStorage();
 
 #if defined(LL_PLAT_A)
-    MCNAPI void _addStatelessComponent(::Bedrock::typeid_t<void> const typeId);
+    MCNAPI void _addStatelessComponent(::Bedrock::typeid_t<void> typeId);
 #endif
 
-#if !defined(LL_PLAT_A)
-    MCAPI ::BlockComponentStorage::ComponentBase* _findComponentBase(::Bedrock::typeid_t<void> componentIdToFind) const;
-#endif
+    LL_PLATVAL_CA(MCAPI, MCNAPI)::BlockComponentStorage::ComponentBase* _findComponentBase(
+        ::Bedrock::typeid_t<void> componentIdToFind
+    ) const;
 
 #if defined(LL_PLAT_A)
-    MCNAPI ::BlockComponentStorage::ComponentBase*
-    _findComponentBase(::Bedrock::typeid_t<void> const componentIdToFind) const;
-
     MCNAPI void allowComponentReplacement();
 
     MCNAPI void allowTryGetComponentBeforeFinalization();

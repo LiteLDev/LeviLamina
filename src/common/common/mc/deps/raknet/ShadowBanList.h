@@ -68,16 +68,12 @@ public:
     MCNAPI ~ShadowBanList();
 #endif
 
-#if !defined(LL_PLAT_A)
     MCNAPI ushort addBan(::RakNet::SystemAddress const& addr, ::std::chrono::seconds time);
-#endif
 
 #if defined(LL_PLAT_A)
-    MCNAPI ushort addBan(::RakNet::SystemAddress const& addr, ::std::chrono::seconds const time);
-
     MCNAPI bool tryUnban(::RakNet::SystemAddress const& addr);
 
-    MCNAPI uint64 updateBans(::std::chrono::seconds const now);
+    MCNAPI uint64 updateBans(::std::chrono::seconds now);
 #endif
     // NOLINTEND
 

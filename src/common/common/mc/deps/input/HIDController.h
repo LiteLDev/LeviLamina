@@ -149,30 +149,13 @@ public:
     virtual void imeConfirmComposition(::std::string const& utf8Text);
 
     virtual void imeEndComposition();
-#endif
 
-#if defined(LL_PLAT_C)
     virtual void onTextEditComponentGainedFocus(::std::string_view currentText, int maxLength);
-#endif
 
-#if defined(LL_PLAT_A)
-    virtual void onTextEditComponentGainedFocus(::std::string_view const currentText, int maxLength);
-#endif
-
-#if !defined(LL_PLAT_S)
     virtual void onTextEditComponentLostFocus();
-#endif
 
-#if defined(LL_PLAT_C)
     virtual void onShowKeyboard(::std::string_view currentText, int maxLength, bool isMultiline, ::InputMode inputMode);
-#endif
 
-#if defined(LL_PLAT_A)
-    virtual void
-    onShowKeyboard(::std::string_view const currentText, int maxLength, bool isMultiline, ::InputMode inputMode);
-#endif
-
-#if !defined(LL_PLAT_S)
     virtual void onHideKeyboard();
 
     virtual void onAppFocusLost();

@@ -871,7 +871,6 @@ setupCascadedShadowMaps(
         depthMaps
 );
 
-#if defined(LL_PLAT_C)
 MCNAPI ::dragon::framegraph::dependency::BindShaderBuffer<::dragon::framerenderer::RenderContext>
 uploadBiomeBlendingBuffer(
     ::dragon::framegraph::Declarator<::dragon::framerenderer::RenderContext>&     decl,
@@ -882,20 +881,6 @@ uploadBiomeBlendingBuffer(
     ::optional_ref<::mce::framebuilder::gamecomponents::VolumetricFog const>      volumetricFogComponentView,
     ::optional_ref<::mce::framebuilder::gamecomponents::ServerGraphicsOverrideParameters const> serverOverrideParameters
 );
-#endif
-
-#if defined(LL_PLAT_A)
-MCNAPI ::dragon::framegraph::dependency::BindShaderBuffer<::dragon::framerenderer::RenderContext>
-uploadBiomeBlendingBuffer(
-    ::dragon::framegraph::Declarator<::dragon::framerenderer::RenderContext>&     decl,
-    ::Core::CpuRingBufferAllocator<uchar, 2, 0, ::Core::CheckedRingBuffer<2, 0>>& allocator,
-    bool const                                                                    blendingEnabled,
-    ::mce::framebuilder::BiomeBlendingParameters const&                           biomeBlendingParameters,
-    bool const                                                                    enablePSYForExtinction,
-    ::optional_ref<::mce::framebuilder::gamecomponents::VolumetricFog const>      volumetricFogComponentView,
-    ::optional_ref<::mce::framebuilder::gamecomponents::ServerGraphicsOverrideParameters const> serverOverrideParameters
-);
-#endif
 
 #if defined(LL_PLAT_C)
 MCNAPI ::mce::framebuilder::bgfxbridge::DrawContext createDrawContext(
@@ -2287,21 +2272,11 @@ MCNAPI ::mce::framebuilder::bgfxbridge::MaterialFilterEnsuredResourceContainer e
     ::mce::CheckedResourceService<::dragon::ResolvedMaterialResource>& materialResourceService
 );
 
-#if defined(LL_PLAT_C)
-MCAPI ::std::optional<::dragon::frameobject::components::MaterialFilter> makeMaterialFilter(
+LL_PLATVAL_SC(MCNAPI, MCAPI)::std::optional<::dragon::frameobject::components::MaterialFilter> makeMaterialFilter(
     ::mce::framebuilder::bgfxbridge::EntityCreationContext const& entityContext,
     ::mce::framebuilder::RenderMeshFallbackDescription const&     description,
     ::mce::MaterialRenderType                                     type
 );
-#endif
-
-#if defined(LL_PLAT_A)
-MCNAPI ::std::optional<::dragon::frameobject::components::MaterialFilter> makeMaterialFilter(
-    ::mce::framebuilder::bgfxbridge::EntityCreationContext const& entityContext,
-    ::mce::framebuilder::RenderMeshFallbackDescription const&     description,
-    ::mce::MaterialRenderType const                               type
-);
-#endif
 
 MCNAPI ::std::optional<::dragon::frameobject::components::MeshFilter> makeMeshFilter(
     ::mce::framebuilder::bgfxbridge::EntityCreationContext const& entityContext,
@@ -2845,7 +2820,7 @@ MCNAPI void drawFirstPersonPlayerShadow(
     ::dragon::framerenderer::SceneLightingInformation const&                                        sceneLightInfo,
     ::dragon::framegraph::dependency::BindFramebufferDepth<::dragon::framerenderer::RenderContext>& frameOutputDepth,
     float                                                                                           shadowCutoff,
-    ::mce::framebuilder::bgfxbridge::PassCamera const                                               camera,
+    ::mce::framebuilder::bgfxbridge::PassCamera                                                     camera,
     ::mce::framebuilder::ShadowCasterType                                                           actorShadowsType,
     ushort shadowTextureResolution
 );
@@ -3056,8 +3031,8 @@ MCNAPI ::mce::framebuilder::bgfxbridge::DrawContext createDrawContext(
         ::mce::framebuilder::bgfxbridge::RTXMinecraftFrameRendererResources,
         ::mce::framebuilder::bgfxbridge::VibrantVisualsFrameRendererResources,
         ::mce::framebuilder::bgfxbridge::FancyFrameRendererResources> const&        frame,
-    ::gsl::span<::mce::framebuilder::bgfxbridge::PassCamera const> const            cameras,
-    ::std::optional<::dragon::framerenderer::PassStateOverride> const               passStateOverride,
+    ::gsl::span<::mce::framebuilder::bgfxbridge::PassCamera const>                  cameras,
+    ::std::optional<::dragon::framerenderer::PassStateOverride>                     passStateOverride,
     ::std::optional<::gsl::span<::mce::framebuilder::bgfxbridge::PassCamera const>> previousCameras,
     ::glm::vec3                                                                     previousWorldOffset
 );
@@ -3123,7 +3098,7 @@ MCNAPI void drawDeferredLightingPrepass(
         ::mce::framebuilder::bgfxbridge::FancyFrameRendererResources> const&                        frame,
     ::dragon::framegraph::dependency::BindFramebufferDepth<::dragon::framerenderer::RenderContext>& gameDepth,
     ::dragon::framegraph::dependency::BindFramebufferColor<::dragon::framerenderer::RenderContext>& gameDepthCopy,
-    bool const                                                                     gpuBlockLightingEnabled,
+    bool                                                                           gpuBlockLightingEnabled,
     ::dragon::materials::MaterialUniformOverrides const&                           pbrUniformOverrides,
     ::dragon::framerenderer::ViewDescription                                       viewDesc,
     ::cg::Resolution<ushort, (::cg::viewport::details::CoordinateContext)1> const& surfaceResolution,
@@ -3214,7 +3189,7 @@ MCNAPI void drawDeferredShadingPass(
     ::dragon::framegraph::dependency::BindFramebufferColor<::dragon::framerenderer::RenderContext>& gameColor,
     ::dragon::framegraph::dependency::BindFramebufferDepth<::dragon::framerenderer::RenderContext>& gameDepth,
     ::dragon::framegraph::dependency::BindFramebufferColor<::dragon::framerenderer::RenderContext>& gameDepthCopy,
-    bool const                                                                     gpuBlockLightingEnabled,
+    bool                                                                           gpuBlockLightingEnabled,
     ::dragon::materials::MaterialUniformOverrides const&                           pbrUniformOverrides,
     ::dragon::framerenderer::ViewDescription                                       viewDesc,
     ::cg::Resolution<ushort, (::cg::viewport::details::CoordinateContext)1> const& surfaceResolution,
@@ -3379,8 +3354,8 @@ MCNAPI void drawWaterBackfaceDepth(
     ::gsl::span<::mce::framebuilder::bgfxbridge::PassCamera const>                                  cameras,
     ::gsl::span<::mce::framebuilder::bgfxbridge::PassCamera const>                                  previousCameras,
     ::dragon::framegraph::dependency::BindFramebufferDepth<::dragon::framerenderer::RenderContext>& gameDepthWithWater,
-    ::glm::vec3 const                                                                               worldOrigin,
-    ::glm::vec3 const                                                                               previousWorldOrigin
+    ::glm::vec3                                                                                     worldOrigin,
+    ::glm::vec3                                                                                     previousWorldOrigin
 );
 
 MCNAPI void drawWaterExtinction(
@@ -3454,8 +3429,8 @@ MCNAPI void drawWaterExtinction(
         biomeInfoBufferRef,
     ::std::optional<
         ::dragon::framegraph::dependency::BindMaterialTexture<::dragon::framerenderer::RenderContext>> const&
-                biomeBlendingTexture,
-    uchar const stencilRef
+          biomeBlendingTexture,
+    uchar stencilRef
 );
 
 MCNAPI void drawWaterSurface(
@@ -3523,10 +3498,10 @@ MCNAPI void drawWaterSurface(
     ::dragon::framegraph::dependency::BindFramebufferColor<::dragon::framerenderer::RenderContext> const& gameColor,
     ::dragon::framegraph::dependency::BindFramebufferDepth<::dragon::framerenderer::RenderContext> const& gameDepth,
     ::dragon::framegraph::dependency::BindFramebufferDepth<::dragon::framerenderer::RenderContext> const&
-                gameDepthWithWater,
-    uchar const stencilRef,
-    bool const  isCameraUnderWater,
-    bool const  gpuBlockLightingEnabled,
+          gameDepthWithWater,
+    uchar stencilRef,
+    bool  isCameraUnderWater,
+    bool  gpuBlockLightingEnabled,
     ::dragon::framegraph::dependency::BindFramebufferColor<::dragon::framerenderer::RenderContext> const& albedoRaster,
     ::dragon::framegraph::dependency::BindFramebufferColor<::dragon::framerenderer::RenderContext> const&
         normalsVelocityRaster,
@@ -3614,8 +3589,8 @@ MCNAPI void drawWaterSurfaceStencil(
     ::gsl::span<::mce::framebuilder::bgfxbridge::PassCamera const>                                  cameras,
     ::gsl::span<::mce::framebuilder::bgfxbridge::PassCamera const>                                  previousCameras,
     ::dragon::framegraph::dependency::BindFramebufferDepth<::dragon::framerenderer::RenderContext>& gameDepth,
-    ::glm::vec3 const                                                                               worldOrigin,
-    ::glm::vec3 const                                                                               previousWorldOrigin,
+    ::glm::vec3                                                                                     worldOrigin,
+    ::glm::vec3                                                                                     previousWorldOrigin,
     bool                                                                                            isCameraUnderWater
 );
 
@@ -3693,9 +3668,9 @@ MCNAPI void drawWaterSurfaceToGBuffers(
         biomeInfoBufferRef,
     ::std::optional<
         ::dragon::framegraph::dependency::BindMaterialTexture<::dragon::framerenderer::RenderContext>> const&
-                      biomeBlendingTexture,
-    ::glm::vec3 const worldOrigin,
-    ::glm::vec3 const previousWorldOrigin
+                biomeBlendingTexture,
+    ::glm::vec3 worldOrigin,
+    ::glm::vec3 previousWorldOrigin
 );
 
 MCNAPI void _doIndirectSpecular(
@@ -3997,7 +3972,7 @@ MCNAPI void drawScene(
         ::mce::framebuilder::bgfxbridge::RTXMinecraftFrameRendererResources,
         ::mce::framebuilder::bgfxbridge::VibrantVisualsFrameRendererResources,
         ::mce::framebuilder::bgfxbridge::FancyFrameRendererResources> const&                        frame,
-    ::gsl::span<::mce::framebuilder::bgfxbridge::PassCamera const> const                            cameras,
+    ::gsl::span<::mce::framebuilder::bgfxbridge::PassCamera const>                                  cameras,
     ::dragon::framegraph::dependency::BindFramebufferColor<::dragon::framerenderer::RenderContext>& frameOutputColor,
     ::dragon::framegraph::dependency::BindFramebufferDepth<::dragon::framerenderer::RenderContext>& frameOutputDepth,
     ::dragon::framegraph::dependency::BindMaterialTexture<::dragon::framerenderer::RenderContext>*  chunkTex,
@@ -4065,7 +4040,7 @@ MCNAPI void drawColorCorrectedUI(
         ::mce::framebuilder::bgfxbridge::RTXMinecraftFrameRendererResources,
         ::mce::framebuilder::bgfxbridge::VibrantVisualsFrameRendererResources,
         ::mce::framebuilder::bgfxbridge::FancyFrameRendererResources> const& frame,
-    ::gsl::span<::mce::framebuilder::bgfxbridge::PassCamera const> const     cameras,
+    ::gsl::span<::mce::framebuilder::bgfxbridge::PassCamera const>           cameras,
     ::dragon::framegraph::dependency::BindFramebufferColor<::dragon::framerenderer::RenderContext> const&
         frameOutputColor,
     ::dragon::framegraph::dependency::BindFramebufferDepth<::dragon::framerenderer::RenderContext> const&
@@ -4134,7 +4109,7 @@ MCNAPI void drawPersistentUI(
         ::mce::framebuilder::bgfxbridge::RTXMinecraftFrameRendererResources,
         ::mce::framebuilder::bgfxbridge::VibrantVisualsFrameRendererResources,
         ::mce::framebuilder::bgfxbridge::FancyFrameRendererResources> const& frame,
-    ::gsl::span<::mce::framebuilder::bgfxbridge::PassCamera const> const     cameras,
+    ::gsl::span<::mce::framebuilder::bgfxbridge::PassCamera const>           cameras,
     ::mce::framebuilder::bgfxbridge::PassCamera const&                       overlayCamera,
     ::std::optional<::dragon::framegraph::dependency::BindMaterialTexture<::dragon::framerenderer::RenderContext>>&
         gamefaceOutput,
@@ -4204,12 +4179,12 @@ MCNAPI void drawPlayerHUD(
         ::mce::framebuilder::bgfxbridge::RTXMinecraftFrameRendererResources,
         ::mce::framebuilder::bgfxbridge::VibrantVisualsFrameRendererResources,
         ::mce::framebuilder::bgfxbridge::FancyFrameRendererResources> const& frame,
-    ::gsl::span<::mce::framebuilder::bgfxbridge::PassCamera const> const     cameras,
+    ::gsl::span<::mce::framebuilder::bgfxbridge::PassCamera const>           cameras,
     ::dragon::framegraph::dependency::BindFramebufferColor<::dragon::framerenderer::RenderContext> const&
         frameOutputColor,
     ::dragon::framegraph::dependency::BindFramebufferDepth<::dragon::framerenderer::RenderContext> const&
                                                       frameOutputDepth,
-    bool const                                        isCapturingScreenshot,
+    bool                                              isCapturingScreenshot,
     ::std::optional<::dragon::rendering::BufferClear> clear
 );
 
@@ -4274,7 +4249,7 @@ MCNAPI void drawUI(
         ::mce::framebuilder::bgfxbridge::RTXMinecraftFrameRendererResources,
         ::mce::framebuilder::bgfxbridge::VibrantVisualsFrameRendererResources,
         ::mce::framebuilder::bgfxbridge::FancyFrameRendererResources> const& frame,
-    ::gsl::span<::mce::framebuilder::bgfxbridge::PassCamera const> const     cameras,
+    ::gsl::span<::mce::framebuilder::bgfxbridge::PassCamera const>           cameras,
     ::mce::framebuilder::bgfxbridge::PassCamera const&                       overlayCamera,
     ::std::optional<::dragon::framegraph::dependency::BindMaterialTexture<::dragon::framerenderer::RenderContext>>&
         gamefaceOutput,

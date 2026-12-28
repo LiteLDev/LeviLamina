@@ -31,16 +31,14 @@ public:
 
     MCNAPI ::std::string const& getName() const;
 
-    MCNAPI bool isValidIndex(uint64 const index) const;
+    MCNAPI bool isValidIndex(uint64 index) const;
 #endif
 
-#if defined(LL_PLAT_C)
+#if !defined(LL_PLAT_S)
     MCNAPI ::persona::color::Swatch const& operator[](uint64 index) const;
 #endif
 
 #if defined(LL_PLAT_A)
-    MCNAPI ::persona::color::Swatch const& operator[](uint64 const index) const;
-
     MCNAPI uint64 size() const;
 #endif
 

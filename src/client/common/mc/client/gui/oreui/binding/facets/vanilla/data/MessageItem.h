@@ -30,23 +30,12 @@ public:
 public:
     // member functions
     // NOLINTBEGIN
-#if defined(LL_PLAT_C)
     MCNAPI MessageItem(
         ::MessageItemData const&                                   item,
         ::std::function<::ImageData(::std::string)>                imageLookup,
         ::Bedrock::NotNullNonOwnerPtr<::OreUI::IResourceAllowList> resourceAllowList,
         ::Bedrock::NotNullNonOwnerPtr<::IClientInstance>           client
     );
-#endif
-
-#if defined(LL_PLAT_A)
-    MCNAPI MessageItem(
-        ::MessageItemData const&                                   item,
-        ::std::function<::ImageData(::std::string)>                imageLookup,
-        ::Bedrock::NotNullNonOwnerPtr<::OreUI::IResourceAllowList> resourceAllowList,
-        ::Bedrock::NotNullNonOwnerPtr<::IClientInstance> const     client
-    );
-#endif
 
     MCNAPI MessageItem(::OreUI::MessageItem const&);
 
@@ -67,23 +56,12 @@ public:
 public:
     // constructor thunks
     // NOLINTBEGIN
-#if defined(LL_PLAT_C)
     MCNAPI void* $constructor(
         ::MessageItemData const&                                   item,
         ::std::function<::ImageData(::std::string)>                imageLookup,
         ::Bedrock::NotNullNonOwnerPtr<::OreUI::IResourceAllowList> resourceAllowList,
         ::Bedrock::NotNullNonOwnerPtr<::IClientInstance>           client
     );
-#endif
-
-#if defined(LL_PLAT_A)
-    MCNAPI void* $constructor(
-        ::MessageItemData const&                                   item,
-        ::std::function<::ImageData(::std::string)>                imageLookup,
-        ::Bedrock::NotNullNonOwnerPtr<::OreUI::IResourceAllowList> resourceAllowList,
-        ::Bedrock::NotNullNonOwnerPtr<::IClientInstance> const     client
-    );
-#endif
 
     MCNAPI void* $constructor(::OreUI::MessageItem const&);
 

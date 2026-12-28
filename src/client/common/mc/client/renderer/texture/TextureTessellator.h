@@ -48,7 +48,6 @@ public:
     );
 #endif
 
-#if defined(LL_PLAT_C)
     MCNAPI void tessellate(
         ::Tessellator&                                      tessellator,
         uchar const* const                                  colorData,
@@ -58,19 +57,6 @@ public:
         ushort                                              height,
         ::TextureTessellator::TessellationParameters const& parameters
     );
-#endif
-
-#if defined(LL_PLAT_A)
-    MCNAPI void tessellate(
-        ::Tessellator&                                      tessellator,
-        uchar const* const                                  colorData,
-        uchar const* const                                  mersData,
-        uchar const* const                                  normalsData,
-        ushort const                                        width,
-        ushort const                                        height,
-        ::TextureTessellator::TessellationParameters const& parameters
-    );
-#endif
     // NOLINTEND
 
 public:
@@ -101,18 +87,8 @@ public:
         bool               cloudLighting
     );
 
-#if defined(LL_PLAT_C)
     MCNAPI static void
     validateImageTesselationForCreatorFeedback(ushort width, ushort height, ::std::string const& objectName);
-#endif
-
-#if defined(LL_PLAT_A)
-    MCNAPI static void validateImageTesselationForCreatorFeedback(
-        ushort const         width,
-        ushort const         height,
-        ::std::string const& objectName
-    );
-#endif
     // NOLINTEND
 
 public:

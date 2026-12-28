@@ -31,25 +31,7 @@ public:
 public:
     // member functions
     // NOLINTBEGIN
-#if defined(LL_PLAT_C)
-    MCAPI ChestScreenController(
-        ::std::shared_ptr<::ClientInstanceScreenModel> model,
-        ::Player&                                      player,
-        ::BlockPos const&                              pos,
-        ::ActorUniqueID                                uniqueId,
-        ::BlockActorType                               blockEntityType
-    );
-#endif
-
-#if defined(LL_PLAT_A)
-    MCNAPI ChestScreenController(
-        ::std::shared_ptr<::ClientInstanceScreenModel> model,
-        ::Player&                                      player,
-        ::BlockPos const&                              pos,
-        ::ActorUniqueID const                          uniqueId,
-        ::BlockActorType                               blockEntityType
-    );
-#endif
+    LL_PLATVAL_SC(MCNAPI, MCAPI) ChestScreenController(::std::shared_ptr<::ClientInstanceScreenModel> model, ::Player& player, ::BlockPos const& pos, ::ActorUniqueID uniqueId, ::BlockActorType blockEntityType);
     // NOLINTEND
 
 public:
@@ -61,25 +43,14 @@ public:
 public:
     // constructor thunks
     // NOLINTBEGIN
-#if defined(LL_PLAT_C)
-    MCAPI void* $constructor(
+    LL_PLATVAL_SC(MCNAPI, MCAPI)
+    void* $constructor(
         ::std::shared_ptr<::ClientInstanceScreenModel> model,
         ::Player&                                      player,
         ::BlockPos const&                              pos,
         ::ActorUniqueID                                uniqueId,
         ::BlockActorType                               blockEntityType
     );
-#endif
-
-#if defined(LL_PLAT_A)
-    MCNAPI void* $constructor(
-        ::std::shared_ptr<::ClientInstanceScreenModel> model,
-        ::Player&                                      player,
-        ::BlockPos const&                              pos,
-        ::ActorUniqueID const                          uniqueId,
-        ::BlockActorType                               blockEntityType
-    );
-#endif
     // NOLINTEND
 
 public:

@@ -41,17 +41,9 @@ public:
     virtual bool requiresPBRResources() const = 0;
 
     virtual ::dragon::rendering::LightingModels getLightingModel() const = 0;
-#endif
 
-#if defined(LL_PLAT_C)
     virtual void setLightingModel(::dragon::rendering::LightingModels model) = 0;
-#endif
 
-#if defined(LL_PLAT_A)
-    virtual void setLightingModel(::dragon::rendering::LightingModels const model) = 0;
-#endif
-
-#if !defined(LL_PLAT_S)
     virtual void setCanSwitchGraphicsModeInGame(bool canRuntimeSwitch) = 0;
 
     virtual ::GraphicsMode getDefaultGraphicsMode() const = 0;
@@ -59,17 +51,9 @@ public:
     virtual ::dragon::rendering::LightingModels toggleLightingModel() = 0;
 
     virtual ::GraphicsMode getPrevVanillaGraphicsMode() const = 0;
-#endif
 
-#if defined(LL_PLAT_C)
     virtual void setGraphicsMode(::GraphicsMode graphicsMode) = 0;
-#endif
 
-#if defined(LL_PLAT_A)
-    virtual void setGraphicsMode(::GraphicsMode const graphicsMode) = 0;
-#endif
-
-#if !defined(LL_PLAT_S)
     virtual bool isPrevAdvancedGraphicsMode() const = 0;
 #endif
     // NOLINTEND

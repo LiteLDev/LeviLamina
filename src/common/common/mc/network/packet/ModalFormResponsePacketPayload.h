@@ -20,20 +20,8 @@ public:
     // NOLINTBEGIN
     ModalFormResponsePacketPayload() = default;
 
-#if !defined(LL_PLAT_A)
     ModalFormResponsePacketPayload(uint, ::Json::Value);
-#endif
 
-#if defined(LL_PLAT_A)
-    ModalFormResponsePacketPayload(uint const, ::Json::Value);
-#endif
-
-#if !defined(LL_PLAT_A)
     ModalFormResponsePacketPayload(uint, ::ModalFormCancelReason);
-#endif
-
-#if defined(LL_PLAT_A)
-    ModalFormResponsePacketPayload(uint const, ::ModalFormCancelReason const);
-#endif
     // NOLINTEND
 };

@@ -60,15 +60,8 @@ public:
             ::std::string> const& enchantmentTypeOrId
     );
 
-#if !defined(LL_PLAT_A)
     MCNAPI static ::Scripting::StrongTypedObjectHandle<::ScriptModuleMinecraft::ScriptItemEnchantmentType>
     getOrCreateHandle(::Scripting::WeakLifetimeScope const& scope, ::Enchant::Type enchantmentType);
-#endif
-
-#if defined(LL_PLAT_A)
-    MCNAPI static ::Scripting::StrongTypedObjectHandle<::ScriptModuleMinecraft::ScriptItemEnchantmentType>
-    getOrCreateHandle(::Scripting::WeakLifetimeScope const& scope, ::Enchant::Type const enchantmentType);
-#endif
     // NOLINTEND
 };
 

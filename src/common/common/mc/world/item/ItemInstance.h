@@ -20,13 +20,7 @@ public:
 
     virtual void reinit(::Item const& item, int count, int auxValue) /*override*/;
 
-#if !defined(LL_PLAT_A)
     virtual void reinit(::std::string_view name, int count, int auxValue) /*override*/;
-#endif
-
-#if defined(LL_PLAT_A)
-    virtual void reinit(::std::string_view const name, int count, int auxValue) /*override*/;
-#endif
 
     virtual ~ItemInstance() /*override*/ = default;
     // NOLINTEND
@@ -116,13 +110,7 @@ public:
 
     LL_PLATVAL_CA(MCAPI, MCNAPI) void $reinit(::Item const& item, int count, int auxValue);
 
-#if !defined(LL_PLAT_A)
-    MCAPI void $reinit(::std::string_view name, int count, int auxValue);
-#endif
-
-#if defined(LL_PLAT_A)
-    MCNAPI void $reinit(::std::string_view const name, int count, int auxValue);
-#endif
+    LL_PLATVAL_CA(MCAPI, MCNAPI) void $reinit(::std::string_view name, int count, int auxValue);
     // NOLINTEND
 
 public:

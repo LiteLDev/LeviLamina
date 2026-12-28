@@ -9,11 +9,8 @@ namespace MobMovementUtility {
 
 // functions
 // NOLINTBEGIN
-MCNAPI float getModifiedPosDeltaMultiplier(
-    float const                                  value,
-    float const                                  modifier,
-    ::MobMovementUtility::ModificationType const modificationType
-);
+MCNAPI float
+getModifiedPosDeltaMultiplier(float value, float modifier, ::MobMovementUtility::ModificationType modificationType);
 // NOLINTEND
 
 } // namespace MobMovementUtility

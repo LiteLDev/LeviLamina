@@ -36,7 +36,7 @@ LL_PLATVAL_CA(MCAPI, MCNAPI) bool isLiquidSource(::Block const& block);
 #if defined(LL_PLAT_A)
 MCNAPI bool allowsNetherVegetation(::BlockType const& block);
 
-MCNAPI float getParticleCountFromIntensity(float const intensity);
+MCNAPI float getParticleCountFromIntensity(float intensity);
 
 MCNAPI ::BlockPos getRandomPos(::IRandom& random, ::BlockPos pos, ::IntRange const& xzRange, ::IntRange const& yRange);
 

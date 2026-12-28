@@ -45,21 +45,11 @@ public:
 public:
     // member functions
     // NOLINTBEGIN
-#if defined(LL_PLAT_C)
     MCNAPI PlayerAchievementsFacet(
         ::Bedrock::NotNullNonOwnerPtr<::OreUI::IResourceAllowList> resourceAllowList,
         ::Bedrock::NotNullNonOwnerPtr<::Social::IUserManager>      userManager,
         ::persona::AchievementOfferCollectionManager&              achievementOfferCollectionManager
     );
-#endif
-
-#if defined(LL_PLAT_A)
-    MCNAPI PlayerAchievementsFacet(
-        ::Bedrock::NotNullNonOwnerPtr<::OreUI::IResourceAllowList>  resourceAllowList,
-        ::Bedrock::NotNullNonOwnerPtr<::Social::IUserManager> const userManager,
-        ::persona::AchievementOfferCollectionManager&               achievementOfferCollectionManager
-    );
-#endif
 
     MCNAPI ::OreUI::FacetPlayerAchievementData const& getData();
 
@@ -85,21 +75,11 @@ public:
 public:
     // constructor thunks
     // NOLINTBEGIN
-#if defined(LL_PLAT_C)
     MCNAPI void* $constructor(
         ::Bedrock::NotNullNonOwnerPtr<::OreUI::IResourceAllowList> resourceAllowList,
         ::Bedrock::NotNullNonOwnerPtr<::Social::IUserManager>      userManager,
         ::persona::AchievementOfferCollectionManager&              achievementOfferCollectionManager
     );
-#endif
-
-#if defined(LL_PLAT_A)
-    MCNAPI void* $constructor(
-        ::Bedrock::NotNullNonOwnerPtr<::OreUI::IResourceAllowList>  resourceAllowList,
-        ::Bedrock::NotNullNonOwnerPtr<::Social::IUserManager> const userManager,
-        ::persona::AchievementOfferCollectionManager&               achievementOfferCollectionManager
-    );
-#endif
     // NOLINTEND
 
 public:

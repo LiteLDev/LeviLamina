@@ -73,7 +73,7 @@ public:
 #if defined(LL_PLAT_A)
     MCNAPI static bool _mSuccessfulGetter(::CommandOutputMessage const& payload);
 
-    MCNAPI static void _mSuccessfulSetter(::CommandOutputMessage& payload, bool const success);
+    MCNAPI static void _mSuccessfulSetter(::CommandOutputMessage& payload, bool success);
 #endif
     // NOLINTEND
 

@@ -47,13 +47,7 @@ public:
 
     virtual bool isCreated() const /*override*/;
 
-#if defined(LL_PLAT_C)
     virtual void update(double time) /*override*/;
-#endif
-
-#if defined(LL_PLAT_A)
-    virtual void update(double const time);
-#endif
 
     virtual void create(::OreUI::Experimental::Detail::GameplayModelBinder const& binder) /*override*/;
 
@@ -75,7 +69,7 @@ public:
 
     GameplayModelBase(::OreUI::Experimental::GameplayModelBase<T0>&&);
 
-    explicit GameplayModelBase(::std::string_view const);
+    explicit GameplayModelBase(::std::string_view);
     // NOLINTEND
 
 public:
@@ -97,7 +91,7 @@ public:
 
     MCNAPI bool $isCreated() const;
 
-    MCNAPI void $update(double const time);
+    MCNAPI void $update(double time);
 
     MCNAPI void $create(::OreUI::Experimental::Detail::GameplayModelBinder const& binder);
 
@@ -162,13 +156,7 @@ public:
 
     virtual bool isCreated() const /*override*/;
 
-#if defined(LL_PLAT_C)
     virtual void update(double time) /*override*/;
-#endif
-
-#if defined(LL_PLAT_A)
-    virtual void update(double const time);
-#endif
 
     virtual void create(::OreUI::Experimental::Detail::GameplayModelBinder const& binder) /*override*/;
 
@@ -190,13 +178,7 @@ public:
 
     GameplayModelBase(::OreUI::Experimental::GameplayModelBase<::OreUI::ContainerItemsGameplayModel>&&);
 
-#if defined(LL_PLAT_C)
     explicit GameplayModelBase(::std::string_view);
-#endif
-
-#if defined(LL_PLAT_A)
-    explicit GameplayModelBase(::std::string_view const);
-#endif
     // NOLINTEND
 
 public:
@@ -218,13 +200,7 @@ public:
 
     MCNAPI bool $isCreated() const;
 
-#if defined(LL_PLAT_C)
     MCNAPI void $update(double time);
-#endif
-
-#if defined(LL_PLAT_A)
-    MCNAPI void $update(double const time);
-#endif
 
     MCNAPI void $create(::OreUI::Experimental::Detail::GameplayModelBinder const& binder);
 
@@ -270,13 +246,7 @@ public:
 
     virtual bool isCreated() const /*override*/;
 
-#if defined(LL_PLAT_C)
     virtual void update(double) /*override*/;
-#endif
-
-#if defined(LL_PLAT_A)
-    virtual void update(double const);
-#endif
 
     virtual void create(::OreUI::Experimental::Detail::GameplayModelBinder const&) /*override*/;
 
@@ -290,13 +260,7 @@ public:
 
     GameplayModelBase(::OreUI::Experimental::GameplayModelBase<::OreUI::InputGameplayModel>&&);
 
-#if defined(LL_PLAT_C)
     explicit GameplayModelBase(::std::string_view);
-#endif
-
-#if defined(LL_PLAT_A)
-    explicit GameplayModelBase(::std::string_view const);
-#endif
     // NOLINTEND
 
 public:
@@ -336,13 +300,7 @@ public:
 
     virtual bool isCreated() const /*override*/;
 
-#if defined(LL_PLAT_C)
     virtual void update(double) /*override*/;
-#endif
-
-#if defined(LL_PLAT_A)
-    virtual void update(double const);
-#endif
 
     virtual void create(::OreUI::Experimental::Detail::GameplayModelBinder const&) /*override*/;
 
@@ -356,13 +314,7 @@ public:
 
     GameplayModelBase(::OreUI::Experimental::GameplayModelBase<::OreUI::InputLegendGameplayModel>&&);
 
-#if defined(LL_PLAT_C)
     explicit GameplayModelBase(::std::string_view);
-#endif
-
-#if defined(LL_PLAT_A)
-    explicit GameplayModelBase(::std::string_view const);
-#endif
     // NOLINTEND
 
 public:
@@ -421,13 +373,7 @@ public:
 
     virtual bool isCreated() const /*override*/;
 
-#if defined(LL_PLAT_C)
     virtual void update(double time) /*override*/;
-#endif
-
-#if defined(LL_PLAT_A)
-    virtual void update(double const time);
-#endif
 
     virtual void create(::OreUI::Experimental::Detail::GameplayModelBinder const& binder) /*override*/;
 
@@ -449,13 +395,7 @@ public:
 
     GameplayModelBase(::OreUI::Experimental::GameplayModelBase<::OreUI::RecipeBookItemsGameplayModel>&&);
 
-#if defined(LL_PLAT_C)
     explicit GameplayModelBase(::std::string_view);
-#endif
-
-#if defined(LL_PLAT_A)
-    explicit GameplayModelBase(::std::string_view const);
-#endif
     // NOLINTEND
 
 public:
@@ -477,13 +417,7 @@ public:
 
     MCNAPI bool $isCreated() const;
 
-#if defined(LL_PLAT_C)
     MCNAPI void $update(double time);
-#endif
-
-#if defined(LL_PLAT_A)
-    MCNAPI void $update(double const time);
-#endif
 
     MCNAPI void $create(::OreUI::Experimental::Detail::GameplayModelBinder const& binder);
 

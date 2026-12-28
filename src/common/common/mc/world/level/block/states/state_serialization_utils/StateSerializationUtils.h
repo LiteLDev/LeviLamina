@@ -64,13 +64,7 @@ namespace StateSerializationUtils {
 
 // functions
 // NOLINTBEGIN
-#if !defined(LL_PLAT_A)
 MCNAPI ::WallConnectionType fromJavaNbtString(::std::string_view tag);
-#endif
-
-#if defined(LL_PLAT_A)
-MCNAPI ::WallConnectionType fromJavaNbtString(::std::string_view const tag);
-#endif
 // NOLINTEND
 
 // static variables

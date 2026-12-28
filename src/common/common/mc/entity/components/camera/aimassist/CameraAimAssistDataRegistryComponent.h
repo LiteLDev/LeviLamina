@@ -58,23 +58,12 @@ public:
     getPresets() const;
 #endif
 
-#if !defined(LL_PLAT_A)
     MCNAPI void loadJsonFilesForServer(
         ::EntityContext&                                   levelEntity,
         ::cereal::ReflectionCtx const&                     ctx,
         ::ResourcePackManager const&                       resourcePackManager,
         ::Bedrock::NonOwnerPointer<::LinkedAssetValidator> validator
     );
-#endif
-
-#if defined(LL_PLAT_A)
-    MCNAPI void loadJsonFilesForServer(
-        ::EntityContext&                                         levelEntity,
-        ::cereal::ReflectionCtx const&                           ctx,
-        ::ResourcePackManager const&                             resourcePackManager,
-        ::Bedrock::NonOwnerPointer<::LinkedAssetValidator> const validator
-    );
-#endif
 
     MCNAPI ::CameraAimAssistPresetsPacket makePresetsPacketFromFullRegistry() const;
 

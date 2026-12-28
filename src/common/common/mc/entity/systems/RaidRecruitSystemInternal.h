@@ -32,7 +32,7 @@ MCNAPI void _doRaidRecruitSystem(
 
 #if defined(LL_PLAT_A)
 MCNAPI void _doRaidRecruitSystem(
-    ::ActorUniqueIDComponent const                         actorUniqueIDComponent,
+    ::ActorUniqueIDComponent                               actorUniqueIDComponent,
     ::DimensionTypeComponent const&                        dimensionTypeComponent,
     ::StateVectorComponent const&                          stateVectorComponent,
     ::ActorOwnerComponent&                                 actorOwnerComponent,

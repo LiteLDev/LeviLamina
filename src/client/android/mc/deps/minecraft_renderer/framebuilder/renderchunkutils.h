@@ -15,12 +15,12 @@ namespace mce::framebuilder::bgfxbridge::renderchunkutils {
 
 // functions
 // NOLINTBEGIN
-MCNAPI bool isAlphaTest(::TerrainLayer const& terrainLayer, ::TerrainLayerLOD const terrainLayerLOD);
+MCNAPI bool isAlphaTest(::TerrainLayer const& terrainLayer, ::TerrainLayerLOD terrainLayerLOD);
 
 MCNAPI bool isHighLOD(
-    ::TerrainLayer const&                     terrainLayer,
-    ::TerrainLayerLOD const                   terrainLayerLOD,
-    ::dragon::rendering::LightingModels const lightingModel
+    ::TerrainLayer const&               terrainLayer,
+    ::TerrainLayerLOD                   terrainLayerLOD,
+    ::dragon::rendering::LightingModels lightingModel
 );
 
 MCNAPI bool isSeasons(::TerrainLayer const& terrainLayer);
@@ -29,7 +29,7 @@ MCNAPI bool isShift(::TerrainLayer const& terrainLayer);
 
 MCNAPI bool isTransparent(::TerrainLayer const& terrainLayer);
 
-MCNAPI bool shouldDisableCulling(::TerrainLayer const& terrainLayer, ::TerrainLayerLOD const terrainLayerLOD);
+MCNAPI bool shouldDisableCulling(::TerrainLayer const& terrainLayer, ::TerrainLayerLOD terrainLayerLOD);
 // NOLINTEND
 
 } // namespace mce::framebuilder::bgfxbridge::renderchunkutils

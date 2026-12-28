@@ -128,7 +128,6 @@ public:
 public:
     // static functions
     // NOLINTBEGIN
-#if defined(LL_PLAT_C)
     MCNAPI static ::std::optional<::ClientBlockPipeline::PipelineError> extractCustomBlock(
         ::Block const&                                                       block,
         ::ClientBlockPipeline::WorldExtractorStep::BlockIterationData const& iterData,
@@ -141,22 +140,6 @@ public:
         ::BlockPos const&                                                    chunkMinPos,
         bool                                                                 checkIgnoreBlockTransforms
     );
-#endif
-
-#if defined(LL_PLAT_A)
-    MCNAPI static ::std::optional<::ClientBlockPipeline::PipelineError> extractCustomBlock(
-        ::Block const&                                                       block,
-        ::ClientBlockPipeline::WorldExtractorStep::BlockIterationData const& iterData,
-        ::ClientBlockPipeline::WorldExtractorStep::ExtractionData&           extraction,
-        ::ClientBlockPipeline::WorldView::Interface*                         worldView,
-        bool                                                                 shouldGenerateFaceCulling,
-        ::ClientBlockPipeline::VisualReference const                         visualReference,
-        ::ClientBlockPipeline::ITintResolver&                                tintResolver,
-        ::BiomeTintCache*                                                    biomeTintCache,
-        ::BlockPos const&                                                    chunkMinPos,
-        bool                                                                 checkIgnoreBlockTransforms
-    );
-#endif
     // NOLINTEND
 
 public:

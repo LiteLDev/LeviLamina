@@ -26,13 +26,7 @@ public:
 public:
     // member functions
     // NOLINTBEGIN
-#if !defined(LL_PLAT_A)
     MCNAPI explicit DBStoragePerformanceTelemetry(::Bedrock::NonOwnerPointer<::LevelStorageEventing> eventing);
-#endif
-
-#if defined(LL_PLAT_A)
-    MCNAPI explicit DBStoragePerformanceTelemetry(::Bedrock::NonOwnerPointer<::LevelStorageEventing> const eventing);
-#endif
 
     MCNAPI ~DBStoragePerformanceTelemetry();
 
@@ -62,13 +56,7 @@ public:
 public:
     // constructor thunks
     // NOLINTBEGIN
-#if !defined(LL_PLAT_A)
     MCNAPI void* $constructor(::Bedrock::NonOwnerPointer<::LevelStorageEventing> eventing);
-#endif
-
-#if defined(LL_PLAT_A)
-    MCNAPI void* $constructor(::Bedrock::NonOwnerPointer<::LevelStorageEventing> const eventing);
-#endif
     // NOLINTEND
 
 public:

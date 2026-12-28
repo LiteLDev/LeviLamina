@@ -71,23 +71,12 @@ public:
         ::std::vector<::std::string> errorPath
     );
 
-#if !defined(LL_PLAT_A)
     MCNAPI static void processCapability(
         ::PackManifest&                 manifest,
         ::PackReport&                   report,
         ::std::string                   capability,
         ::PackCapabilityRegistry const& packCapabilityRegistry
     );
-#endif
-
-#if defined(LL_PLAT_A)
-    MCNAPI static void processCapability(
-        ::PackManifest&                 manifest,
-        ::PackReport&                   report,
-        ::std::string const             capability,
-        ::PackCapabilityRegistry const& packCapabilityRegistry
-    );
-#endif
 
     MCNAPI static ::mce::UUID readUUIDAndReport(
         ::Json::Value const&          parent,

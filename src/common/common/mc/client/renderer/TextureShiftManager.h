@@ -44,15 +44,11 @@ public:
     MCNAPI bool processShiftBufferUpdates();
 
     MCNAPI void reset();
-#endif
 
-#if defined(LL_PLAT_C)
     MCNAPI void tickUpdate(float currentTime, uint64 ticksPassed);
 #endif
 
 #if defined(LL_PLAT_A)
-    MCNAPI void tickUpdate(float const currentTime, uint64 const ticksPassed);
-
     MCNAPI ::std::optional<uint64> tryGetBufferIndex(::std::string const& textureName) const;
 #endif
     // NOLINTEND

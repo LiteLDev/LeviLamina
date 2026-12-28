@@ -42,23 +42,7 @@ public:
 public:
     // member functions
     // NOLINTBEGIN
-#if defined(LL_PLAT_C)
-    MCAPI SubChunkPacketHandler(
-        ::SubChunkPacketPayload::SubChunkPacketData const& packetData,
-        ::std::shared_ptr<::ClientBlobCache::Cache>        cache,
-        ::DimensionType                                    dimension,
-        ::SubChunkPos const&                               packetCenter
-    );
-#endif
-
-#if defined(LL_PLAT_A)
-    MCNAPI SubChunkPacketHandler(
-        ::SubChunkPacketPayload::SubChunkPacketData const& packetData,
-        ::std::shared_ptr<::ClientBlobCache::Cache>        cache,
-        ::DimensionType const                              dimension,
-        ::SubChunkPos const&                               packetCenter
-    );
-#endif
+    LL_PLATVAL_SC(MCNAPI, MCAPI) SubChunkPacketHandler(::SubChunkPacketPayload::SubChunkPacketData const& packetData, ::std::shared_ptr<::ClientBlobCache::Cache> cache, ::DimensionType dimension, ::SubChunkPos const& packetCenter);
 
     LL_PLATVAL_SC(MCNAPI, MCAPI) ~SubChunkPacketHandler();
 
@@ -77,23 +61,13 @@ public:
 public:
     // constructor thunks
     // NOLINTBEGIN
-#if defined(LL_PLAT_C)
-    MCAPI void* $constructor(
+    LL_PLATVAL_SC(MCNAPI, MCAPI)
+    void* $constructor(
         ::SubChunkPacketPayload::SubChunkPacketData const& packetData,
         ::std::shared_ptr<::ClientBlobCache::Cache>        cache,
         ::DimensionType                                    dimension,
         ::SubChunkPos const&                               packetCenter
     );
-#endif
-
-#if defined(LL_PLAT_A)
-    MCNAPI void* $constructor(
-        ::SubChunkPacketPayload::SubChunkPacketData const& packetData,
-        ::std::shared_ptr<::ClientBlobCache::Cache>        cache,
-        ::DimensionType const                              dimension,
-        ::SubChunkPos const&                               packetCenter
-    );
-#endif
     // NOLINTEND
 
 public:

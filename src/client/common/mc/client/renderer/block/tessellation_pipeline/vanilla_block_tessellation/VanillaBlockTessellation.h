@@ -40,7 +40,6 @@ _createSingleBlockPipelineDescription(::VanillaBlockTessellation::Config const& 
 MCNAPI ::std::unique_ptr<::ClientBlockPipeline::Description>
 _createWorldPipelineDescription(::VanillaBlockTessellation::Config const& config);
 
-#if defined(LL_PLAT_C)
 MCNAPI void _tessellateBlockWithPipeline(
     ::Tessellator&                         tessellator,
     ::Block const&                         block,
@@ -50,19 +49,6 @@ MCNAPI void _tessellateBlockWithPipeline(
     ::BlockSource*                         region,
     ::BlockPos const&                      blockPos
 );
-#endif
-
-#if defined(LL_PLAT_A)
-MCNAPI void _tessellateBlockWithPipeline(
-    ::Tessellator&                               tessellator,
-    ::Block const&                               block,
-    ::VanillaBlockTessellation::Config&&         config,
-    ::ClientBlockPipeline::VisualReference const visualReference,
-    ::Vec3 const                                 postTransformOffset,
-    ::BlockSource*                               region,
-    ::BlockPos const&                            blockPos
-);
-#endif
 
 MCNAPI ::VanillaBlockTessellation::Config createCrackPipelineConfig(
     ::std::shared_ptr<::ClientBlockPipeline::MaterialRepository>      materialRepository,

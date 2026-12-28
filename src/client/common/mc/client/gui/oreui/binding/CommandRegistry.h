@@ -49,19 +49,10 @@ public:
 
         LiveCommands(::OreUI::Detail::CommandRegistry::LiveCommands&&) = default;
 
-#if defined(LL_PLAT_C)
         LiveCommands(
             ::std::unique_ptr<::OreUI::Detail::ICommandGroup>,
             ::std::reference_wrapper<::OreUI::Detail::IInvocationStateTracker>
         );
-#endif
-
-#if defined(LL_PLAT_A)
-        LiveCommands(
-            ::std::unique_ptr<::OreUI::Detail::ICommandGroup>,
-            ::std::reference_wrapper<::OreUI::Detail::IInvocationStateTracker> const
-        );
-#endif
 
 #if defined(LL_PLAT_C)
         ~LiveCommands() = default;
@@ -108,13 +99,7 @@ public:
 
     virtual void onBindingsReleased() /*override*/;
 
-#if defined(LL_PLAT_C)
     virtual void update(double time) /*override*/;
-#endif
-
-#if defined(LL_PLAT_A)
-    virtual void update(double const time) /*override*/;
-#endif
 
     virtual ~CommandRegistry() /*override*/ = default;
     // NOLINTEND
@@ -137,13 +122,7 @@ public:
 public:
     // special member functions without symbols
     // NOLINTBEGIN
-#if defined(LL_PLAT_C)
     CommandRegistry(::OreUI::Detail::Binder&, ::std::reference_wrapper<::OreUI::Detail::IInvocationStateTracker>);
-#endif
-
-#if defined(LL_PLAT_A)
-    CommandRegistry(::OreUI::Detail::Binder&, ::std::reference_wrapper<::OreUI::Detail::IInvocationStateTracker> const);
-#endif
     // NOLINTEND
 
 public:
@@ -167,13 +146,7 @@ public:
 
     MCNAPI void $onBindingsReleased();
 
-#if defined(LL_PLAT_C)
     MCNAPI void $update(double time);
-#endif
-
-#if defined(LL_PLAT_A)
-    MCNAPI void $update(double const time);
-#endif
     // NOLINTEND
 
 public:

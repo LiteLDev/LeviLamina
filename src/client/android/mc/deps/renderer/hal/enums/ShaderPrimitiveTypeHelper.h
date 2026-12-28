@@ -9,7 +9,7 @@ namespace mce::ShaderPrimitiveTypeHelper {
 
 // functions
 // NOLINTBEGIN
-MCNAPI uint sizeInBytesFromShaderPrimitiveType(::mce::ShaderPrimitiveTypes const shaderPrimitiveType);
+MCNAPI uint sizeInBytesFromShaderPrimitiveType(::mce::ShaderPrimitiveTypes shaderPrimitiveType);
 // NOLINTEND
 
 } // namespace mce::ShaderPrimitiveTypeHelper

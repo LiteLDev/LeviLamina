@@ -159,7 +159,6 @@ public:
     public:
         // member functions
         // NOLINTBEGIN
-#if defined(LL_PLAT_C)
         MCNAPI RouteEntry(
             ::std::string const&                                                     baseScreenId,
             ::std::string const&                                                     pattern,
@@ -169,19 +168,6 @@ public:
             ::std::function<bool()>                                                  isActiveCallback,
             ::std::function<void(::std::string const&, ::OreUI::RouteHistoryAction)> matchCallback
         );
-#endif
-
-#if defined(LL_PLAT_A)
-        MCNAPI RouteEntry(
-            ::std::string const&                                                     baseScreenId,
-            ::std::string const&                                                     pattern,
-            ::OreUI::RouteType const                                                 type,
-            ::OreUI::RouteMode const                                                 mode,
-            ::OreUI::RoutePrerequisite const                                         prerequisite,
-            ::std::function<bool()>                                                  isActiveCallback,
-            ::std::function<void(::std::string const&, ::OreUI::RouteHistoryAction)> matchCallback
-        );
-#endif
 
         MCNAPI RouteEntry(::OreUI::RouteMatcher::RouteEntry const&);
 
@@ -202,7 +188,6 @@ public:
     public:
         // constructor thunks
         // NOLINTBEGIN
-#if defined(LL_PLAT_C)
         MCNAPI void* $constructor(
             ::std::string const&                                                     baseScreenId,
             ::std::string const&                                                     pattern,
@@ -212,19 +197,6 @@ public:
             ::std::function<bool()>                                                  isActiveCallback,
             ::std::function<void(::std::string const&, ::OreUI::RouteHistoryAction)> matchCallback
         );
-#endif
-
-#if defined(LL_PLAT_A)
-        MCNAPI void* $constructor(
-            ::std::string const&                                                     baseScreenId,
-            ::std::string const&                                                     pattern,
-            ::OreUI::RouteType const                                                 type,
-            ::OreUI::RouteMode const                                                 mode,
-            ::OreUI::RoutePrerequisite const                                         prerequisite,
-            ::std::function<bool()>                                                  isActiveCallback,
-            ::std::function<void(::std::string const&, ::OreUI::RouteHistoryAction)> matchCallback
-        );
-#endif
 
         MCNAPI void* $constructor(::OreUI::RouteMatcher::RouteEntry const&);
 

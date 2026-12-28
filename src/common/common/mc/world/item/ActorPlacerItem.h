@@ -99,15 +99,8 @@ public:
 public:
     // static functions
     // NOLINTBEGIN
-#if !defined(LL_PLAT_A)
     MCNAPI static void
     forEachCustomEgg(::ItemRegistryRef itemRegistry, ::brstd::function_ref<void(::Item const&)> callback);
-#endif
-
-#if defined(LL_PLAT_A)
-    MCNAPI static void
-    forEachCustomEgg(::ItemRegistryRef const itemRegistry, ::brstd::function_ref<void(::Item const&)> const callback);
-#endif
 
     MCNAPI static ::std::string getCustomSpawnEggName(int runtimeId);
 

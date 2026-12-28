@@ -28,13 +28,7 @@ public:
 public:
     // member functions
     // NOLINTBEGIN
-#if defined(LL_PLAT_C)
     MCNAPI BannerModel(uint textureWidth, uint textureHeight);
-#endif
-
-#if defined(LL_PLAT_A)
-    MCNAPI BannerModel(uint const textureWidth, uint const textureHeight);
-#endif
     // NOLINTEND
 
 public:
@@ -46,13 +40,7 @@ public:
 public:
     // constructor thunks
     // NOLINTBEGIN
-#if defined(LL_PLAT_C)
     MCNAPI void* $constructor(uint textureWidth, uint textureHeight);
-#endif
-
-#if defined(LL_PLAT_A)
-    MCNAPI void* $constructor(uint const textureWidth, uint const textureHeight);
-#endif
     // NOLINTEND
 
 public:

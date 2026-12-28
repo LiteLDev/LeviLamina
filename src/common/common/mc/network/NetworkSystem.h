@@ -181,7 +181,6 @@ public:
     virtual bool
     onNewOutgoingConnection(::NetworkIdentifier const& id, ::std::shared_ptr<::NetworkPeer>&& peer) /*override*/;
 
-#if !defined(LL_PLAT_A)
     virtual void onConnectionClosed(
         ::NetworkIdentifier const&         id,
         ::Connection::DisconnectFailReason discoReason,
@@ -190,18 +189,6 @@ public:
         bool                               skipDisconnectMessage,
         ::Json::Value const&               sessionSummary
     ) /*override*/;
-#endif
-
-#if defined(LL_PLAT_A)
-    virtual void onConnectionClosed(
-        ::NetworkIdentifier const&               id,
-        ::Connection::DisconnectFailReason const discoReason,
-        ::std::string const&                     messageFromServer,
-        ::std::string const&                     messageBodyOverride,
-        bool                                     skipDisconnectMessage,
-        ::Json::Value const&                     sessionSummary
-    ) /*override*/;
-#endif
 
     virtual void
     onAllConnectionsClosed(::Connection::DisconnectFailReason discoReason, bool skipDisconnectMessage) /*override*/;
@@ -245,19 +232,12 @@ public:
     MCNAPI void _setDisableLanSignaling(bool disableLanSignaling);
 #endif
 
-#if defined(LL_PLAT_C)
-    MCAPI void closeConnection(
+#if !defined(LL_PLAT_S)
+    LL_PLATVAL_CA(MCAPI, MCNAPI)
+    void closeConnection(
         ::NetworkIdentifier const&         id,
         ::Connection::DisconnectFailReason discoReason,
         ::std::string const&               messageFromServer
-    );
-#endif
-
-#if defined(LL_PLAT_A)
-    MCNAPI void closeConnection(
-        ::NetworkIdentifier const&               id,
-        ::Connection::DisconnectFailReason const discoReason,
-        ::std::string const&                     messageFromServer
     );
 #endif
 
@@ -303,13 +283,10 @@ public:
 
     LL_PLATVAL_CA(MCAPI, MCNAPI) void runEvents(bool networkIsCritical);
 
-#if !defined(LL_PLAT_A)
-    MCAPI void send(::NetworkIdentifier const& id, ::Packet const& packet, ::SubClientId recipientSubId);
-#endif
+    LL_PLATVAL_CA(MCAPI, MCNAPI)
+    void send(::NetworkIdentifier const& id, ::Packet const& packet, ::SubClientId recipientSubId);
 
 #if defined(LL_PLAT_A)
-    MCNAPI void send(::NetworkIdentifier const& id, ::Packet const& packet, ::SubClientId const recipientSubId);
-
     MCNAPI void sendToMultiple(::std::vector<::NetworkIdentifierWithSubId> const& ids, ::Packet const& packet);
 #endif
 
@@ -377,8 +354,8 @@ public:
 
     MCNAPI bool $onNewOutgoingConnection(::NetworkIdentifier const& id, ::std::shared_ptr<::NetworkPeer>&& peer);
 
-#if !defined(LL_PLAT_A)
-    MCAPI void $onConnectionClosed(
+    LL_PLATVAL_CA(MCAPI, MCNAPI)
+    void $onConnectionClosed(
         ::NetworkIdentifier const&         id,
         ::Connection::DisconnectFailReason discoReason,
         ::std::string const&               messageFromServer,
@@ -386,18 +363,6 @@ public:
         bool                               skipDisconnectMessage,
         ::Json::Value const&               sessionSummary
     );
-#endif
-
-#if defined(LL_PLAT_A)
-    MCNAPI void $onConnectionClosed(
-        ::NetworkIdentifier const&               id,
-        ::Connection::DisconnectFailReason const discoReason,
-        ::std::string const&                     messageFromServer,
-        ::std::string const&                     messageBodyOverride,
-        bool                                     skipDisconnectMessage,
-        ::Json::Value const&                     sessionSummary
-    );
-#endif
 
     MCNAPI void $onAllConnectionsClosed(::Connection::DisconnectFailReason discoReason, bool skipDisconnectMessage);
 

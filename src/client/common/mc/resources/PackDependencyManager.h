@@ -29,8 +29,8 @@ MCNAPI bool isNativeModule(::mce::UUID const& uuid);
 
 #if defined(LL_PLAT_A)
 MCNAPI ::std::vector<::PackIdVersion> getMissingDependencyIdentities(
-    ::brstd::function_ref<bool(::PackIdVersion const&) const, bool(::PackIdVersion const&)> const hasPack,
-    ::std::vector<::PackIdVersion> const&                                                         dependencyIdentities
+    ::brstd::function_ref<bool(::PackIdVersion const&) const, bool(::PackIdVersion const&)> hasPack,
+    ::std::vector<::PackIdVersion> const&                                                   dependencyIdentities
 );
 
 MCNAPI bool packIsDependedUpon(::PackManifest const& depended, ::PackManifest const& depender);

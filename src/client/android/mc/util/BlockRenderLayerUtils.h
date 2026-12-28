@@ -9,15 +9,15 @@ namespace BlockRenderLayerUtils {
 
 // functions
 // NOLINTBEGIN
-MCNAPI bool isAlphaTest(::BlockRenderLayer const layer, bool const isSimpleGraphicsMode);
+MCNAPI bool isAlphaTest(::BlockRenderLayer layer, bool isSimpleGraphicsMode);
 
-MCNAPI bool isBlend(::BlockRenderLayer const layer);
+MCNAPI bool isBlend(::BlockRenderLayer layer);
 
-MCNAPI bool isOpaque(::BlockRenderLayer const layer);
+MCNAPI bool isOpaque(::BlockRenderLayer layer);
 
-MCNAPI bool isShift(::BlockRenderLayer const layer);
+MCNAPI bool isShift(::BlockRenderLayer layer);
 
-MCNAPI bool isSingleSide(::BlockRenderLayer const layer);
+MCNAPI bool isSingleSide(::BlockRenderLayer layer);
 // NOLINTEND
 
 } // namespace BlockRenderLayerUtils

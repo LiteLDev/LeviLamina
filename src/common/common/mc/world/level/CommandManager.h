@@ -67,10 +67,10 @@ public:
 
 #if defined(LL_PLAT_A)
     MCNAPI void runCommand(
-        ::HashedString const&     commandStr,
-        ::CommandOrigin&          origin,
-        ::CommandOriginSystem     originSystem,
-        ::CurrentCmdVersion const commandVersion
+        ::HashedString const& commandStr,
+        ::CommandOrigin&      origin,
+        ::CommandOriginSystem originSystem,
+        ::CurrentCmdVersion   commandVersion
     );
 
     MCNAPI void tick();

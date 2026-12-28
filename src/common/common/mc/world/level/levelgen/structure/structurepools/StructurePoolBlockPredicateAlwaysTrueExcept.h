@@ -40,10 +40,8 @@ public:
     // member functions
     // NOLINTBEGIN
 #if defined(LL_PLAT_A)
-    MCNAPI StructurePoolBlockPredicateAlwaysTrueExcept(
-        ::std::set<::Block const*> const& cannotReplace,
-        float const                       probability
-    );
+    MCNAPI
+    StructurePoolBlockPredicateAlwaysTrueExcept(::std::set<::Block const*> const& cannotReplace, float probability);
 #endif
     // NOLINTEND
 
@@ -65,7 +63,7 @@ public:
     // constructor thunks
     // NOLINTBEGIN
 #if defined(LL_PLAT_A)
-    MCNAPI void* $constructor(::std::set<::Block const*> const& cannotReplace, float const probability);
+    MCNAPI void* $constructor(::std::set<::Block const*> const& cannotReplace, float probability);
 #endif
     // NOLINTEND
 

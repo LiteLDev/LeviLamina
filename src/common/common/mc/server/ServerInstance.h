@@ -326,29 +326,11 @@ public:
 
     virtual void onRequestResourceReload() /*override*/;
 
-#if !defined(LL_PLAT_A)
     virtual void onLowDiskSpace(bool bSet, uint64) /*override*/;
-#endif
 
-#if defined(LL_PLAT_A)
-    virtual void onLowDiskSpace(bool const bSet, uint64) /*override*/;
-#endif
-
-#if !defined(LL_PLAT_A)
     virtual void onOutOfDiskSpace(bool bSet, uint64) /*override*/;
-#endif
 
-#if defined(LL_PLAT_A)
-    virtual void onOutOfDiskSpace(bool const bSet, uint64) /*override*/;
-#endif
-
-#if !defined(LL_PLAT_A)
     virtual void onCriticalDiskError(bool bSet, ::Core::LevelStorageState const& errorCode) /*override*/;
-#endif
-
-#if defined(LL_PLAT_A)
-    virtual void onCriticalDiskError(bool const bSet, ::Core::LevelStorageState const& errorCode) /*override*/;
-#endif
 
     virtual void onAppSuspended() /*override*/;
 
@@ -550,29 +532,11 @@ public:
 
     MCNAPI void $onRequestResourceReload();
 
-#if !defined(LL_PLAT_A)
     MCNAPI void $onLowDiskSpace(bool bSet, uint64);
-#endif
 
-#if defined(LL_PLAT_A)
-    MCNAPI void $onLowDiskSpace(bool const bSet, uint64);
-#endif
-
-#if !defined(LL_PLAT_A)
     MCNAPI void $onOutOfDiskSpace(bool bSet, uint64);
-#endif
 
-#if defined(LL_PLAT_A)
-    MCNAPI void $onOutOfDiskSpace(bool const bSet, uint64);
-#endif
-
-#if !defined(LL_PLAT_A)
     MCNAPI void $onCriticalDiskError(bool bSet, ::Core::LevelStorageState const& errorCode);
-#endif
-
-#if defined(LL_PLAT_A)
-    MCNAPI void $onCriticalDiskError(bool const bSet, ::Core::LevelStorageState const& errorCode);
-#endif
 
     MCNAPI void $onAppSuspended();
 

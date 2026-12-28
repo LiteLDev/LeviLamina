@@ -9,7 +9,7 @@ namespace PillarAxisUtils {
 
 // functions
 // NOLINTBEGIN
-MCNAPI uchar mapFaceToAxisDirection(uchar const absoluteFace, ::PillarAxis const axis);
+MCNAPI uchar mapFaceToAxisDirection(uchar absoluteFace, ::PillarAxis axis);
 // NOLINTEND
 
 } // namespace PillarAxisUtils

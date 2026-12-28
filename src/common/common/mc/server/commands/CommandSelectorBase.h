@@ -89,18 +89,18 @@ public:
     MCNAPI void addGameModeFilter(::InvertableFilter<::GameType> const& filter);
 
     MCNAPI void addHasItemFilter(
-        ::std::string const&                       itemName,
-        ::std::optional<int> const                 auxValue,
-        ::CommandIntegerRange const&               quantity,
-        ::SharedTypes::Legacy::EquipmentSlot const equipmentSlot,
-        ::CommandIntegerRange const&               slot
+        ::std::string const&                 itemName,
+        ::std::optional<int>                 auxValue,
+        ::CommandIntegerRange const&         quantity,
+        ::SharedTypes::Legacy::EquipmentSlot equipmentSlot,
+        ::CommandIntegerRange const&         slot
     );
 
     MCNAPI void addHasPermissionFilters(::std::vector<::HasPermissionFilter> const& filters);
 
     MCNAPI void addHasPropertyFilter(
         ::HashedString const&                                                               propertyName,
-        bool const                                                                          inverted,
+        bool                                                                                inverted,
         ::std::optional<::std::variant<::CommandRationalRange, bool, ::std::string>> const& optionalValue
     );
 
@@ -193,7 +193,7 @@ public:
 public:
     // static functions
     // NOLINTBEGIN
-    MCAPI static ::Vec3 const getFeetPos(int const version, ::Actor const& entity);
+    MCAPI static ::Vec3 const getFeetPos(int version, ::Actor const& entity);
     // NOLINTEND
 
 public:

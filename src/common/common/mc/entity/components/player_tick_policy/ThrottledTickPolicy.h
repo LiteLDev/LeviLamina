@@ -20,23 +20,10 @@ public:
 public:
     // virtual functions
     // NOLINTBEGIN
-#if !defined(LL_PLAT_A)
     virtual uint64 getMaxTickCount(uint64 creditTicks, bool hasQueuedInput) const /*override*/;
-#endif
 
-#if defined(LL_PLAT_A)
-    virtual uint64 getMaxTickCount(uint64 const creditTicks, bool hasQueuedInput) const;
-#endif
-
-#if !defined(LL_PLAT_A)
     virtual ::IPlayerTickPolicy::TickAction shouldTickPlayer(uint64 creditTicks, uint64 unprocessedTicksSize) const
         /*override*/;
-#endif
-
-#if defined(LL_PLAT_A)
-    virtual ::IPlayerTickPolicy::TickAction
-    shouldTickPlayer(uint64 const creditTicks, uint64 unprocessedTicksSize) const;
-#endif
 
     virtual bool isStrictMovement() const /*override*/;
 
@@ -63,22 +50,12 @@ public:
 public:
     // virtual function thunks
     // NOLINTBEGIN
-#if !defined(LL_PLAT_A)
     MCNAPI uint64 $getMaxTickCount(uint64 creditTicks, bool hasQueuedInput) const;
-#endif
 
-#if defined(LL_PLAT_A)
-    MCNAPI uint64 $getMaxTickCount(uint64 const creditTicks, bool hasQueuedInput) const;
-#endif
-
-#if !defined(LL_PLAT_A)
-    MCAPI ::IPlayerTickPolicy::TickAction $shouldTickPlayer(uint64 creditTicks, uint64 unprocessedTicksSize) const;
-#endif
-
-#if defined(LL_PLAT_A)
-    MCNAPI ::IPlayerTickPolicy::TickAction
-    $shouldTickPlayer(uint64 const creditTicks, uint64 unprocessedTicksSize) const;
-#endif
+    LL_PLATVAL_CA(MCAPI, MCNAPI)::IPlayerTickPolicy::TickAction $shouldTickPlayer(
+        uint64 creditTicks,
+        uint64 unprocessedTicksSize
+    ) const;
 
     MCNAPI bool $isStrictMovement() const;
 

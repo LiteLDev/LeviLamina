@@ -34,7 +34,7 @@ public:
         ::Player&         player,
         ::BlockPos const& pos,
         ::Block const&    hitBlock,
-        uchar const       face
+        uchar             face
     );
 #endif
     // NOLINTEND
@@ -63,7 +63,7 @@ public:
     // constructor thunks
     // NOLINTBEGIN
 #if defined(LL_PLAT_A)
-    MCNAPI void* $constructor(::Player& player, ::BlockPos const& pos, ::Block const& hitBlock, uchar const face);
+    MCNAPI void* $constructor(::Player& player, ::BlockPos const& pos, ::Block const& hitBlock, uchar face);
 #endif
     // NOLINTEND
 };

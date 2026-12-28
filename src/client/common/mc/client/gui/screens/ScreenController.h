@@ -851,13 +851,7 @@ public:
 
     virtual void setAssociatedBlockPos(::BlockPos const& pos);
 
-#if defined(LL_PLAT_C)
     virtual void setAssociatedEntityUniqueID(::ActorUniqueID unqiueID);
-#endif
-
-#if defined(LL_PLAT_A)
-    virtual void setAssociatedEntityUniqueID(::ActorUniqueID const unqiueID);
-#endif
 
     virtual void setSuspendInput(bool suspendInput);
 
@@ -1280,39 +1274,39 @@ public:
     );
 
     MCNAPI void
-    registerAnimationEventHandler(uint const eventId, ::brstd::move_only_function<::ui::ViewRequest() const> callback);
+    registerAnimationEventHandler(uint eventId, ::brstd::move_only_function<::ui::ViewRequest() const> callback);
 
     MCNAPI void registerButtonEventHandler(
-        uint const                                                             buttonId,
+        uint                                                                   buttonId,
         ::ButtonState                                                          currentState,
         ::ButtonState                                                          previousState,
         ::brstd::move_only_function<::ui::ViewRequest(::UIPropertyBag*) const> callback
     );
 
     MCNAPI void registerButtonEventHandler(
-        uint const                                                             buttonId,
+        uint                                                                   buttonId,
         ::ButtonState                                                          currentState,
         ::ScreenController::PreviousButtonStateRequirement                     previousStateRequirement,
         ::brstd::move_only_function<::ui::ViewRequest(::UIPropertyBag*) const> callback
     );
 
     MCNAPI void registerButtonInteractedHandler(
-        uint const                                                             buttonId,
+        uint                                                                   buttonId,
         ::brstd::move_only_function<::ui::ViewRequest(::UIPropertyBag*) const> callback
     );
 
     MCNAPI void registerButtonPressedHandler(
-        uint const                                                             buttonId,
+        uint                                                                   buttonId,
         ::brstd::move_only_function<::ui::ViewRequest(::UIPropertyBag*) const> callback
     );
 
     MCNAPI void registerButtonReleasedHandler(
-        uint const                                                             buttonId,
+        uint                                                                   buttonId,
         ::brstd::move_only_function<::ui::ViewRequest(::UIPropertyBag*) const> callback
     );
 
     MCNAPI void registerClipStateChangeEventHandler(
-        uint const                                                                   eventId,
+        uint                                                                         eventId,
         ::brstd::move_only_function<::ui::ViewRequest(bool, ::UIPropertyBag&) const> callback
     );
 
@@ -1321,10 +1315,8 @@ public:
         ::brstd::move_only_function<::ui::ViewRequest(int, int, ::UIPropertyBag&) const> callback
     );
 
-    MCNAPI void registerCustomRendererEventHandler(
-        uint const                                             eventId,
-        ::brstd::move_only_function<::ui::ViewRequest() const> callback
-    );
+    MCNAPI void
+    registerCustomRendererEventHandler(uint eventId, ::brstd::move_only_function<::ui::ViewRequest() const> callback);
 
     MCNAPI void registerFocusMovedEventHandler(
         ::brstd::move_only_function<::ui::ViewRequest(::FocusMoveScreenEventData&) const> callback
@@ -1343,32 +1335,32 @@ public:
     );
 
     MCNAPI void registerSliderChangedEventHandler(
-        uint const                                                       buttonId,
+        uint                                                             buttonId,
         ::brstd::move_only_function<::ui::ViewRequest(int, float) const> callback
     );
 
     MCNAPI void registerSliderFinishedEventHandler(
-        uint const                                                       buttonId,
+        uint                                                             buttonId,
         ::brstd::move_only_function<::ui::ViewRequest(int, float) const> callback
     );
 
     MCNAPI void registerSliderNotFinishedEventHandler(
-        uint const                                                       buttonId,
+        uint                                                             buttonId,
         ::brstd::move_only_function<::ui::ViewRequest(int, float) const> callback
     );
 
     MCNAPI void registerTextEditChangedEventHandler(
-        uint const                                                                            buttonId,
+        uint                                                                                  buttonId,
         ::brstd::move_only_function<::ui::ViewRequest(::TextEditScreenEventData&, int) const> callback
     );
 
     MCNAPI void registerTextEditFinishedEventHandler(
-        uint const                                                                            buttonId,
+        uint                                                                                  buttonId,
         ::brstd::move_only_function<::ui::ViewRequest(::TextEditScreenEventData&, int) const> callback
     );
 
     MCNAPI void registerTextEditSelectedStateChangeEventHandler(
-        uint const                                                                                    buttonId,
+        uint                                                                                          buttonId,
         ::brstd::move_only_function<::ui::ViewRequest(::TextEditSelectedStateChangeEventData&) const> callback
     );
 
@@ -1377,7 +1369,7 @@ public:
     );
 
     MCNAPI void registerToggleChangeEventHandler(
-        uint const                                                                     buttonId,
+        uint                                                                           buttonId,
         ::brstd::move_only_function<::ui::ViewRequest(::ToggleChangeEventData&) const> callback
     );
 #endif
@@ -1462,13 +1454,7 @@ public:
 
     LL_PLATVAL_SC(MCNAPI, MCFOLD) void $setAssociatedBlockPos(::BlockPos const& pos);
 
-#if defined(LL_PLAT_C)
-    MCFOLD void $setAssociatedEntityUniqueID(::ActorUniqueID unqiueID);
-#endif
-
-#if defined(LL_PLAT_A)
-    MCNAPI void $setAssociatedEntityUniqueID(::ActorUniqueID const unqiueID);
-#endif
+    LL_PLATVAL_SC(MCNAPI, MCFOLD) void $setAssociatedEntityUniqueID(::ActorUniqueID unqiueID);
 
     LL_PLATVAL_SC(MCNAPI, MCFOLD) void $setSuspendInput(bool suspendInput);
 

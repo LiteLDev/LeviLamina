@@ -95,8 +95,7 @@ public:
         bool                                   isAdditive
     );
 
-#if defined(LL_PLAT_C)
-    MCAPI ::TextureAtlasResourceCallbacks _createAtlas(
+    LL_PLATVAL_SC(MCNAPI, MCAPI)::TextureAtlasResourceCallbacks _createAtlas(
         ::Json::Value const&                               root,
         ::std::function<void(::TextureAtlasStatus const&)> statusCallback,
         ::std::function<void()>                            imageAtlasFinishedCallback,
@@ -107,25 +106,11 @@ public:
         ::std::shared_ptr<::std::unordered_map<::ResourceLocation, ::cg::TextureSetImageContainer>>
             outCopyOfSourceImages
     );
-#endif
 
 #if defined(LL_PLAT_A)
-    MCNAPI ::TextureAtlasResourceCallbacks _createAtlas(
-        ::Json::Value const&                               root,
-        ::std::function<void(::TextureAtlasStatus const&)> statusCallback,
-        ::std::function<void()> const                      imageAtlasFinishedCallback,
-        ::std::shared_ptr<::mce::TextureGroup>             textureGroup,
-        ::cg::MipMapSupport const                          mipMapSupport,
-        ::ResourcePackManager&                             resourcePackManager,
-        ::std::shared_ptr<::cg::ImageBuffer>               outCopyOfFinalImage,
-        ::std::shared_ptr<::std::unordered_map<::ResourceLocation, ::cg::TextureSetImageContainer>>
-            outCopyOfSourceImages
-    );
-
-    MCNAPI void addRuntimeImageGenerator(::std::weak_ptr<::RuntimeImageGeneratorInfo> const info);
+    MCNAPI void addRuntimeImageGenerator(::std::weak_ptr<::RuntimeImageGeneratorInfo> info);
 #endif
 
-#if defined(LL_PLAT_C)
     MCNAPI ::TextureAtlasResourceCallbacks createAtlasFromJson(
         ::Json::Value const&                               json,
         ::ResourcePackManager&                             resourcePackManager,
@@ -137,23 +122,7 @@ public:
         ::std::shared_ptr<::std::unordered_map<::ResourceLocation, ::cg::TextureSetImageContainer>>
             outCopyOfSourceImages
     );
-#endif
 
-#if defined(LL_PLAT_A)
-    MCNAPI ::TextureAtlasResourceCallbacks createAtlasFromJson(
-        ::Json::Value const&                               json,
-        ::ResourcePackManager&                             resourcePackManager,
-        ::std::function<void(::TextureAtlasStatus const&)> statusCallback,
-        ::std::function<void()> const                      imageAtlasFinishedCallback,
-        ::std::shared_ptr<::mce::TextureGroup>             textureGroup,
-        ::cg::MipMapSupport const                          mipMapSupport,
-        ::std::shared_ptr<::cg::ImageBuffer>               outCopyOfFinalImage,
-        ::std::shared_ptr<::std::unordered_map<::ResourceLocation, ::cg::TextureSetImageContainer>>
-            outCopyOfSourceImages
-    );
-#endif
-
-#if defined(LL_PLAT_C)
     MCNAPI ::TextureAtlasResourceCallbacks createAtlasFromList(
         ::std::string const&                               atlasName,
         ::std::vector<::std::string> const&                textures,
@@ -166,22 +135,8 @@ public:
         ::std::shared_ptr<::std::unordered_map<::ResourceLocation, ::cg::TextureSetImageContainer>>
             outCopyOfSourceImages
     );
-#endif
 
 #if defined(LL_PLAT_A)
-    MCNAPI ::TextureAtlasResourceCallbacks createAtlasFromList(
-        ::std::string const&                               atlasName,
-        ::std::vector<::std::string> const&                textures,
-        ::ResourcePackManager&                             resourcePackManager,
-        ::std::function<void(::TextureAtlasStatus const&)> statusCallback,
-        ::std::function<void()> const                      imageAtlasFinishedCallback,
-        ::std::shared_ptr<::mce::TextureGroup>             textureGroup,
-        ::cg::MipMapSupport const                          mipMapSupport,
-        ::std::shared_ptr<::cg::ImageBuffer>               outCopyOfFinalImage,
-        ::std::shared_ptr<::std::unordered_map<::ResourceLocation, ::cg::TextureSetImageContainer>>
-            outCopyOfSourceImages
-    );
-
     MCNAPI uint getColorMipCount() const;
 
     MCNAPI uint getPadSize() const;
@@ -197,7 +152,6 @@ public:
     MCNAPI uint64 getUsedMemory() const;
 #endif
 
-#if defined(LL_PLAT_C)
     MCNAPI ::TextureAtlasResourceCallbacks loadMetaFile(
         ::ResourcePackManager&                             resourcePackManager,
         ::std::function<void(::TextureAtlasStatus const&)> statusCallback,
@@ -208,22 +162,7 @@ public:
         ::std::shared_ptr<::std::unordered_map<::ResourceLocation, ::cg::TextureSetImageContainer>>
             outCopyOfSourceImages
     );
-#endif
 
-#if defined(LL_PLAT_A)
-    MCNAPI ::TextureAtlasResourceCallbacks loadMetaFile(
-        ::ResourcePackManager&                             resourcePackManager,
-        ::std::function<void(::TextureAtlasStatus const&)> statusCallback,
-        ::std::function<void()> const                      imageAtlasFinishedCallback,
-        ::std::shared_ptr<::mce::TextureGroup>             textureGroup,
-        ::cg::MipMapSupport const                          mipMapSupport,
-        ::std::shared_ptr<::cg::ImageBuffer>               outCopyOfFinalImage,
-        ::std::shared_ptr<::std::unordered_map<::ResourceLocation, ::cg::TextureSetImageContainer>>
-            outCopyOfSourceImages
-    );
-#endif
-
-#if defined(LL_PLAT_C)
     MCNAPI ::TextureAtlasResourceCallbacks recreateAtlas(
         ::std::shared_ptr<::mce::TextureGroup>             textureGroup,
         ::std::function<void(::TextureAtlasStatus const&)> statusCallback,
@@ -233,19 +172,6 @@ public:
         ::std::shared_ptr<::std::unordered_map<::ResourceLocation, ::cg::TextureSetImageContainer>>
             outCopyOfSourceImages
     );
-#endif
-
-#if defined(LL_PLAT_A)
-    MCNAPI ::TextureAtlasResourceCallbacks recreateAtlas(
-        ::std::shared_ptr<::mce::TextureGroup>             textureGroup,
-        ::std::function<void(::TextureAtlasStatus const&)> statusCallback,
-        ::std::function<void()> const                      imageAtlasFinishedCallback,
-        ::cg::MipMapSupport const                          mipMapSupport,
-        ::std::shared_ptr<::cg::ImageBuffer>               outCopyOfFinalImage,
-        ::std::shared_ptr<::std::unordered_map<::ResourceLocation, ::cg::TextureSetImageContainer>>
-            outCopyOfSourceImages
-    );
-#endif
     // NOLINTEND
 
 public:

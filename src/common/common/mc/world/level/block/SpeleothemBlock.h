@@ -121,15 +121,8 @@ public:
 
     MCNAPI void _createMergedTips(::BlockSource& region, ::Block const& tipBlock, ::BlockPos const& tipPos) const;
 
-#if !defined(LL_PLAT_A)
     MCNAPI ::std::optional<::BlockPos>
     _findRootBlock(::BlockSource& region, ::BlockPos const& pos, int maxSearchLength) const;
-#endif
-
-#if defined(LL_PLAT_A)
-    MCNAPI ::std::optional<::BlockPos>
-    _findRootBlock(::BlockSource& region, ::BlockPos const& pos, int const maxSearchLength) const;
-#endif
 
     MCNAPI ::std::optional<::BlockPos>
     _findTip(::BlockSource& region, ::BlockPos const& pos, uchar searchDirection, int maxSearchLength, bool) const;

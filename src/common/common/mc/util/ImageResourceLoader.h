@@ -45,9 +45,7 @@ public:
         bool                      tryStreamed,
         ::mce::AlphaUsage         alphaUsage
     );
-#endif
 
-#if defined(LL_PLAT_C)
     MCNAPI ::nonstd::expected<::std::shared_ptr<::cg::ImageResource>, ::std::error_condition> loadImageWithoutExtension(
         ::ResourceLocation const&           resourceLocation,
         bool                                tryStreamed,
@@ -55,19 +53,7 @@ public:
         ::std::optional<::mce::ImageFormat> desiredImageFormat,
         bool                                splitAsArray
     );
-#endif
 
-#if defined(LL_PLAT_A)
-    MCNAPI ::nonstd::expected<::std::shared_ptr<::cg::ImageResource>, ::std::error_condition> loadImageWithoutExtension(
-        ::ResourceLocation const&                 resourceLocation,
-        bool                                      tryStreamed,
-        ::mce::AlphaUsage                         alphaUsage,
-        ::std::optional<::mce::ImageFormat> const desiredImageFormat,
-        bool                                      splitAsArray
-    );
-#endif
-
-#if !defined(LL_PLAT_S)
     MCNAPI void setTextureCache(
         ::std::shared_ptr<
             ::dragon::texturestreaming::TextureCache<::dragon::texturestreaming::DragonTextureCacheContext>>

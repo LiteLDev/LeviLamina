@@ -27,21 +27,12 @@ public:
     createContainerScreenValidator(::ContainerScreenContext const& screenContext);
 #endif
 
-#if !defined(LL_PLAT_A)
-    MCAPI static ::std::shared_ptr<::ContainerValidationBase const> createContainerValidator(
+    LL_PLATVAL_CA(MCAPI, MCNAPI)
+    static ::std::shared_ptr<::ContainerValidationBase const> createContainerValidator(
         ::FullContainerName const&      containerId,
         ::ContainerScreenContext const& screenContext,
         ::ContainerValidationCaller     caller
     );
-#endif
-
-#if defined(LL_PLAT_A)
-    MCNAPI static ::std::shared_ptr<::ContainerValidationBase const> createContainerValidator(
-        ::FullContainerName const&        containerId,
-        ::ContainerScreenContext const&   screenContext,
-        ::ContainerValidationCaller const caller
-    );
-#endif
 
 #if defined(LL_PLAT_S)
     MCNAPI static ::Container*

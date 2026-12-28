@@ -63,10 +63,10 @@ public:
 
 #if defined(LL_PLAT_A)
     MCNAPI ::std::optional<::BlockPos> _placeBlockIfPossible(
-        ::BlockSource&                 region,
-        ::BlockPos const&              pos,
-        ::Random&                      random,
-        ::gsl::span<uchar const> const placementDirections
+        ::BlockSource&           region,
+        ::BlockPos const&        pos,
+        ::Random&                random,
+        ::gsl::span<uchar const> placementDirections
     ) const;
 #endif
     // NOLINTEND

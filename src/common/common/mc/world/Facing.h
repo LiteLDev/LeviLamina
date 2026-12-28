@@ -44,15 +44,15 @@ MCNAPI ::std::array<uchar, 6> getShuffledDirections(::Random& random);
 MCNAPI uchar rotateFaceAroundGivenFace(uchar faceToRotate, uchar faceToRotateAround, ::Facing::Rotation rotation);
 
 #if defined(LL_PLAT_A)
-MCNAPI ::Facing::Name from2DDataValue(int const data);
+MCNAPI ::Facing::Name from2DDataValue(int data);
 
-MCNAPI uchar fromSharedTypesFacing(::SharedTypes::Facing const facing);
+MCNAPI uchar fromSharedTypesFacing(::SharedTypes::Facing facing);
 
 MCNAPI ::Facing::Axis getAxis(uchar face);
 
 MCNAPI ::std::optional<::Facing::Axis> getAxisFromStandingRotation(int standingRotation);
 
-MCNAPI uchar getClockWise(uchar const face);
+MCNAPI uchar getClockWise(uchar face);
 
 MCNAPI uchar getCounterClockWise(uchar face);
 
@@ -60,21 +60,21 @@ MCNAPI uchar getFacingDirection(::Vec3 const& currentPos, ::Vec3 const& TargetPo
 
 MCNAPI uchar getOpposite(uchar face);
 
-MCNAPI int getStepX(uchar const facing);
+MCNAPI int getStepX(uchar facing);
 
-MCNAPI int getStepY(uchar const facing);
+MCNAPI int getStepY(uchar facing);
 
-MCNAPI int getStepZ(uchar const facing);
+MCNAPI int getStepZ(uchar facing);
 
-MCNAPI bool isHorizontal(uchar const facing);
+MCNAPI bool isHorizontal(uchar facing);
 
 MCNAPI bool isValidDirection(int face);
 
-MCNAPI bool isVertical(uchar const facing);
+MCNAPI bool isVertical(uchar facing);
 
 MCNAPI uchar rotateFace(uchar face, ::Facing::Rotation rot);
 
-MCNAPI ::SharedTypes::Facing toSharedTypesFacing(uchar const facing);
+MCNAPI ::SharedTypes::Facing toSharedTypesFacing(uchar facing);
 
 MCNAPI ::std::string_view toString(uchar face);
 

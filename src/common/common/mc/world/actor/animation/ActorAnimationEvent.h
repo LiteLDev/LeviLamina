@@ -28,23 +28,12 @@ public:
 public:
     // member functions
     // NOLINTBEGIN
-#if !defined(LL_PLAT_A)
     MCNAPI ActorAnimationEvent(
         float                time,
         ::std::string const& event,
         ::CurrentCmdVersion  commandVersion,
         ::MolangVersion      molangVersion
     );
-#endif
-
-#if defined(LL_PLAT_A)
-    MCNAPI ActorAnimationEvent(
-        float                     time,
-        ::std::string const&      event,
-        ::CurrentCmdVersion const commandVersion,
-        ::MolangVersion const     molangVersion
-    );
-#endif
 
 #if !defined(LL_PLAT_A)
     MCNAPI ~ActorAnimationEvent();
@@ -75,23 +64,12 @@ public:
 public:
     // constructor thunks
     // NOLINTBEGIN
-#if !defined(LL_PLAT_A)
     MCNAPI void* $constructor(
         float                time,
         ::std::string const& event,
         ::CurrentCmdVersion  commandVersion,
         ::MolangVersion      molangVersion
     );
-#endif
-
-#if defined(LL_PLAT_A)
-    MCNAPI void* $constructor(
-        float                     time,
-        ::std::string const&      event,
-        ::CurrentCmdVersion const commandVersion,
-        ::MolangVersion const     molangVersion
-    );
-#endif
     // NOLINTEND
 
 public:

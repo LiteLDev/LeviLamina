@@ -61,18 +61,14 @@ public:
 
     MCNAPI void destroyAll();
 
-#if defined(LL_PLAT_C)
     MCNAPI void destroyAllStartingAtIndex(uint index);
-#endif
 
 #if defined(LL_PLAT_A)
-    MCNAPI void destroyAllStartingAtIndex(uint const index);
-
     MCNAPI ::std::shared_ptr<::UIControl> getControlTemplate() const;
 
     MCNAPI ::std::string const& getFactoryName() const;
 
-    MCNAPI void setControlTemplate(::std::shared_ptr<::UIControl> const controlTemplate);
+    MCNAPI void setControlTemplate(::std::shared_ptr<::UIControl> controlTemplate);
 
     MCNAPI void setFactoryIsChild(bool isChild);
 

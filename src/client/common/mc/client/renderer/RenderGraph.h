@@ -37,7 +37,7 @@ public:
 
 #if defined(LL_PLAT_A)
     MCNAPI void
-    addRenderStage(::EyeRenderingModeBit const eyeRenderingModeBits, ::std::unique_ptr<::mce::RenderStage> renderStage);
+    addRenderStage(::EyeRenderingModeBit eyeRenderingModeBits, ::std::unique_ptr<::mce::RenderStage> renderStage);
 
     MCNAPI void addScreenToRenderGraph(::AbstractScene& abstractScreen, ::SubClientId const& subClientId);
 

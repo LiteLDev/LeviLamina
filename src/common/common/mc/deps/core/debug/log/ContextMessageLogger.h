@@ -42,7 +42,7 @@ public:
 #endif
 
 #if defined(LL_PLAT_A)
-    MCNAPI void log(::LogArea const area, ::LogLevel const level, char const* message);
+    MCNAPI void log(::LogArea area, ::LogLevel level, char const* message);
 
     MCNAPI bool shouldMessagePostToParentMessageLoggers();
 #endif

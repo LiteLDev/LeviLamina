@@ -38,13 +38,7 @@ public:
 
     MCNAPI void saveRealmWorld(::std::string const& realmId);
 
-#if defined(LL_PLAT_C)
     MCNAPI void setUseRealmWorldBackend(bool shouldUseRealmWorldBackend);
-#endif
-
-#if defined(LL_PLAT_A)
-    MCNAPI void setUseRealmWorldBackend(bool const shouldUseRealmWorldBackend);
-#endif
     // NOLINTEND
 
 public:

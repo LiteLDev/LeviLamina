@@ -72,6 +72,7 @@ public:
 
 #if !defined(LL_PLAT_A)
     MCNAPI void closeLog();
+#endif
 
     MCNAPI void createLog(
         ::Core::Path const&   _logFilePath,
@@ -81,18 +82,8 @@ public:
         ::LogSettingsUpdater* _settings,
         double                _logCycleInS
     );
-#endif
 
 #if defined(LL_PLAT_A)
-    MCNAPI void createLog(
-        ::Core::Path const&   _logFilePath,
-        ::std::string const&  _logFileName,
-        ::std::string const&  _debugLogTimestamp,
-        bool                  createLogFile,
-        ::LogSettingsUpdater* _settings,
-        double const          _logCycleInS
-    );
-
     MCNAPI void log_fmt(
         ::LogAreaID                                        area,
         uint                                               priority,

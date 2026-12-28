@@ -90,8 +90,8 @@ getWorldSyncState(::World::IWorldCloudSyncer const& cloudSyncer, ::std::string_v
 
 #if defined(LL_PLAT_A)
 MCNAPI ::std::shared_ptr<::World::WorldActivitySessionTracker> createWorldActivitySessionTracker(
-    bool const                               isEduMode,
-    ::BuildPlatform const                    buildPlatform,
+    bool                                     isEduMode,
+    ::BuildPlatform                          buildPlatform,
     ::Core::PathBuffer<::std::string> const& tempDirectory
 );
 #endif

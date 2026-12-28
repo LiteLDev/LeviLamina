@@ -26,7 +26,6 @@ public:
 public:
     // member functions
     // NOLINTBEGIN
-#if !defined(LL_PLAT_A)
     MCNAPI AnimateEntityPacketPayload(
         ::std::vector<::ActorRuntimeID> const& runtimeIds,
         ::std::string const&                   animation,
@@ -36,19 +35,6 @@ public:
         ::MolangVersion                        stopExpressionVersion,
         ::std::string const&                   controller
     );
-#endif
-
-#if defined(LL_PLAT_A)
-    MCNAPI AnimateEntityPacketPayload(
-        ::std::vector<::ActorRuntimeID> const& runtimeIds,
-        ::std::string const&                   animation,
-        ::std::string const&                   nextState,
-        float                                  blendOutTime,
-        ::std::string const&                   stopExpression,
-        ::MolangVersion const                  stopExpressionVersion,
-        ::std::string const&                   controller
-    );
-#endif
 
     MCNAPI AnimateEntityPacketPayload(::AnimateEntityPacketPayload const&);
 
@@ -78,7 +64,6 @@ public:
 public:
     // constructor thunks
     // NOLINTBEGIN
-#if !defined(LL_PLAT_A)
     MCNAPI void* $constructor(
         ::std::vector<::ActorRuntimeID> const& runtimeIds,
         ::std::string const&                   animation,
@@ -88,19 +73,6 @@ public:
         ::MolangVersion                        stopExpressionVersion,
         ::std::string const&                   controller
     );
-#endif
-
-#if defined(LL_PLAT_A)
-    MCNAPI void* $constructor(
-        ::std::vector<::ActorRuntimeID> const& runtimeIds,
-        ::std::string const&                   animation,
-        ::std::string const&                   nextState,
-        float                                  blendOutTime,
-        ::std::string const&                   stopExpression,
-        ::MolangVersion const                  stopExpressionVersion,
-        ::std::string const&                   controller
-    );
-#endif
 
     MCNAPI void* $constructor(::AnimateEntityPacketPayload const&);
     // NOLINTEND

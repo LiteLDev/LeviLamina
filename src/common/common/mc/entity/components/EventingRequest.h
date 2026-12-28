@@ -138,7 +138,7 @@ public:
     addPlayerBounced(::ActorUniqueID const& playerID, ::Block const& block, int bounceHeight);
 
     MCNAPI static ::EventingRequest
-    addPlayerUnexpectedFallDamage(float const fallDistance, bool isVehicle, float const divergenceAmount);
+    addPlayerUnexpectedFallDamage(float fallDistance, bool isVehicle, float divergenceAmount);
 #endif
     // NOLINTEND
 

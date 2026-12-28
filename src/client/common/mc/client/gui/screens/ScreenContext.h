@@ -53,39 +53,7 @@ public:
     // NOLINTBEGIN
     MCNAPI ScreenContext(::ScreenContext&&);
 
-#if defined(LL_PLAT_C)
-    MCAPI ScreenContext(
-        ::mce::ViewportInfo const&                                _vpInfo,
-        ::Bedrock::NotNullNonOwnerPtr<::GuiData>                  _guiData,
-        ::mce::Clock const&                                       _clock,
-        ::Tessellator&                                            _tessellator,
-        ::Bedrock::NotNullNonOwnerPtr<::MinecraftGraphics> const& _minecraftGraphics,
-        ::Bedrock::NotNullNonOwnerPtr<::ProfanityContext> const&  _profanityContext,
-        ::CommandListQueue&                                       _commandListQueue,
-        ::LinearAllocator<::FrameRenderObject>&                   _frameAllocator,
-        ::mce::MeshContext&                                       meshContext,
-        int                                                       xm,
-        int                                                       ym,
-        float                                                     a
-    );
-#endif
-
-#if defined(LL_PLAT_A)
-    MCNAPI ScreenContext(
-        ::mce::ViewportInfo const&                                _vpInfo,
-        ::Bedrock::NotNullNonOwnerPtr<::GuiData>                  _guiData,
-        ::mce::Clock const&                                       _clock,
-        ::Tessellator&                                            _tessellator,
-        ::Bedrock::NotNullNonOwnerPtr<::MinecraftGraphics> const& _minecraftGraphics,
-        ::Bedrock::NotNullNonOwnerPtr<::ProfanityContext> const&  _profanityContext,
-        ::CommandListQueue&                                       _commandListQueue,
-        ::LinearAllocator<::FrameRenderObject>&                   _frameAllocator,
-        ::mce::MeshContext&                                       meshContext,
-        int const                                                 xm,
-        int const                                                 ym,
-        float const                                               a
-    );
-#endif
+    LL_PLATVAL_SC(MCNAPI, MCAPI) ScreenContext(::mce::ViewportInfo const& _vpInfo, ::Bedrock::NotNullNonOwnerPtr<::GuiData> _guiData, ::mce::Clock const& _clock, ::Tessellator& _tessellator, ::Bedrock::NotNullNonOwnerPtr<::MinecraftGraphics> const& _minecraftGraphics, ::Bedrock::NotNullNonOwnerPtr<::ProfanityContext> const& _profanityContext, ::CommandListQueue& _commandListQueue, ::LinearAllocator<::FrameRenderObject>& _frameAllocator, ::mce::MeshContext& meshContext, int xm, int ym, float a);
 
     LL_PLATVAL_SC(MCNAPI, MCAPI) ~ScreenContext();
 
@@ -121,8 +89,8 @@ public:
     // NOLINTBEGIN
     MCNAPI void* $constructor(::ScreenContext&&);
 
-#if defined(LL_PLAT_C)
-    MCAPI void* $constructor(
+    LL_PLATVAL_SC(MCNAPI, MCAPI)
+    void* $constructor(
         ::mce::ViewportInfo const&                                _vpInfo,
         ::Bedrock::NotNullNonOwnerPtr<::GuiData>                  _guiData,
         ::mce::Clock const&                                       _clock,
@@ -136,24 +104,6 @@ public:
         int                                                       ym,
         float                                                     a
     );
-#endif
-
-#if defined(LL_PLAT_A)
-    MCNAPI void* $constructor(
-        ::mce::ViewportInfo const&                                _vpInfo,
-        ::Bedrock::NotNullNonOwnerPtr<::GuiData>                  _guiData,
-        ::mce::Clock const&                                       _clock,
-        ::Tessellator&                                            _tessellator,
-        ::Bedrock::NotNullNonOwnerPtr<::MinecraftGraphics> const& _minecraftGraphics,
-        ::Bedrock::NotNullNonOwnerPtr<::ProfanityContext> const&  _profanityContext,
-        ::CommandListQueue&                                       _commandListQueue,
-        ::LinearAllocator<::FrameRenderObject>&                   _frameAllocator,
-        ::mce::MeshContext&                                       meshContext,
-        int const                                                 xm,
-        int const                                                 ym,
-        float const                                               a
-    );
-#endif
     // NOLINTEND
 
 public:

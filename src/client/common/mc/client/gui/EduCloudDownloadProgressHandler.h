@@ -77,7 +77,6 @@ public:
 public:
     // member functions
     // NOLINTBEGIN
-#if defined(LL_PLAT_C)
     MCNAPI EduCloudDownloadProgressHandler(
         ::std::shared_ptr<::WorldFileDownloadManager>                   downloadManager,
         ::std::shared_ptr<::ImportState>                                importState,
@@ -87,22 +86,11 @@ public:
         ::std::function<void(::SetDownloadProgressHandlerError)> const& setDownloadErrorsStatusCallbacks,
         ::std::function<void(bool)> const&                              setReadyToLaunch
     );
-#endif
 
 #if defined(LL_PLAT_A)
-    MCNAPI EduCloudDownloadProgressHandler(
-        ::std::shared_ptr<::WorldFileDownloadManager>                   downloadManager,
-        ::std::shared_ptr<::ImportState>                                importState,
-        ::std::string const&                                            id,
-        ::EduCloud::LaunchOptions const                                 launchOption,
-        bool const                                                      canLaunchLocalWorld,
-        ::std::function<void(::SetDownloadProgressHandlerError)> const& setDownloadErrorsStatusCallbacks,
-        ::std::function<void(bool)> const&                              setReadyToLaunch
-    );
-
     MCNAPI bool canLaunchLocalWorld() const;
 
-    MCNAPI void exitErrorPopup(::MinecraftScreenModel& minecraftScreenModel, bool const launch);
+    MCNAPI void exitErrorPopup(::MinecraftScreenModel& minecraftScreenModel, bool launch);
 
     MCNAPI ::EduCloudUtils::Operation getCurrentOperation() const;
 
@@ -131,7 +119,6 @@ public:
 public:
     // constructor thunks
     // NOLINTBEGIN
-#if defined(LL_PLAT_C)
     MCNAPI void* $constructor(
         ::std::shared_ptr<::WorldFileDownloadManager>                   downloadManager,
         ::std::shared_ptr<::ImportState>                                importState,
@@ -141,19 +128,6 @@ public:
         ::std::function<void(::SetDownloadProgressHandlerError)> const& setDownloadErrorsStatusCallbacks,
         ::std::function<void(bool)> const&                              setReadyToLaunch
     );
-#endif
-
-#if defined(LL_PLAT_A)
-    MCNAPI void* $constructor(
-        ::std::shared_ptr<::WorldFileDownloadManager>                   downloadManager,
-        ::std::shared_ptr<::ImportState>                                importState,
-        ::std::string const&                                            id,
-        ::EduCloud::LaunchOptions const                                 launchOption,
-        bool const                                                      canLaunchLocalWorld,
-        ::std::function<void(::SetDownloadProgressHandlerError)> const& setDownloadErrorsStatusCallbacks,
-        ::std::function<void(bool)> const&                              setReadyToLaunch
-    );
-#endif
     // NOLINTEND
 
 public:

@@ -28,7 +28,6 @@ public:
 public:
     // member functions
     // NOLINTBEGIN
-#if defined(LL_PLAT_C)
     MCNAPI ItemListInfo(
         ::std::string const&                             title,
         ::std::function<bool(::StoreCatalogItem const&)> filterFunction,
@@ -39,20 +38,6 @@ public:
         bool                                             showSalesCollection,
         bool                                             hideNonSaleList
     );
-#endif
-
-#if defined(LL_PLAT_A)
-    MCNAPI ItemListInfo(
-        ::std::string const&                             title,
-        ::std::function<bool(::StoreCatalogItem const&)> filterFunction,
-        bool                                             allowSeeMoreBy,
-        int                                              maxOffersVisible,
-        bool                                             isClientSideInventorySearchEnabled,
-        ::StoreCatalogCategory                           catelogCategory,
-        bool const                                       showSalesCollection,
-        bool                                             hideNonSaleList
-    );
-#endif
 
     MCNAPI ~ItemListInfo();
     // NOLINTEND
@@ -66,7 +51,6 @@ public:
 public:
     // constructor thunks
     // NOLINTBEGIN
-#if defined(LL_PLAT_C)
     MCNAPI void* $constructor(
         ::std::string const&                             title,
         ::std::function<bool(::StoreCatalogItem const&)> filterFunction,
@@ -77,20 +61,6 @@ public:
         bool                                             showSalesCollection,
         bool                                             hideNonSaleList
     );
-#endif
-
-#if defined(LL_PLAT_A)
-    MCNAPI void* $constructor(
-        ::std::string const&                             title,
-        ::std::function<bool(::StoreCatalogItem const&)> filterFunction,
-        bool                                             allowSeeMoreBy,
-        int                                              maxOffersVisible,
-        bool                                             isClientSideInventorySearchEnabled,
-        ::StoreCatalogCategory                           catelogCategory,
-        bool const                                       showSalesCollection,
-        bool                                             hideNonSaleList
-    );
-#endif
     // NOLINTEND
 
 public:

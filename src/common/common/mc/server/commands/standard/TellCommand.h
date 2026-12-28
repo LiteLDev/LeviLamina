@@ -68,7 +68,6 @@ public:
         ::std::optional<::std::string> const& filteredMessage
     );
 
-#if !defined(LL_PLAT_A)
     MCNAPI static void _sendMessageToPlayer(
         ::Player&                      player,
         ::std::string const&           message,
@@ -77,18 +76,6 @@ public:
         ::CommandOriginIdentity const& identity,
         ::Level&                       level
     );
-#endif
-
-#if defined(LL_PLAT_A)
-    MCNAPI static void _sendMessageToPlayer(
-        ::Player&                            player,
-        ::std::string const&                 message,
-        ::std::optional<::std::string> const filteredMessage,
-        ::std::string const&                 sender,
-        ::CommandOriginIdentity const&       identity,
-        ::Level&                             level
-    );
-#endif
 
     LL_PLATVAL_CA(MCAPI, MCNAPI) static void setup(::CommandRegistry& registry);
     // NOLINTEND

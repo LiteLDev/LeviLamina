@@ -46,7 +46,6 @@ namespace dragon::framerenderer::drawcommands {
 
 // functions
 // NOLINTBEGIN
-#if defined(LL_PLAT_C)
 MCNAPI bool _submitInstanced(
     ::dragon::framerenderer::drawcommands::DrawCommandContext& commands,
     bool                                                       preserveState,
@@ -55,18 +54,6 @@ MCNAPI bool _submitInstanced(
     ::dragon::materials::PassProgramHandle const&              program,
     int                                                        depth
 );
-#endif
-
-#if defined(LL_PLAT_A)
-MCNAPI bool _submitInstanced(
-    ::dragon::framerenderer::drawcommands::DrawCommandContext& commands,
-    bool                                                       preserveState,
-    ushort const                                               id,
-    uint64 const                                               instanceCount,
-    ::dragon::materials::PassProgramHandle const&              program,
-    int const                                                  depth
-);
-#endif
 
 MCNAPI void applyState(
     ::dragon::framerenderer::drawcommands::DrawCommandContext& commands,
@@ -86,23 +73,12 @@ MCNAPI bool bindMeshVertexBuffer(
 
 MCNAPI void bindUniforms(::dragon::framerenderer::drawcommands::GraphicsCommandContext& commands);
 
-#if defined(LL_PLAT_C)
 MCNAPI bool dispatch(
     ::dragon::framerenderer::drawcommands::ComputeCommandContext& commands,
     ushort                                                        id,
     ::dragon::materials::Pass const&                              pass,
     ::glm::vec<3, uint> const&                                    threads
 );
-#endif
-
-#if defined(LL_PLAT_A)
-MCNAPI bool dispatch(
-    ::dragon::framerenderer::drawcommands::ComputeCommandContext& commands,
-    ushort const                                                  id,
-    ::dragon::materials::Pass const&                              pass,
-    ::glm::vec<3, uint> const&                                    threads
-);
-#endif
 
 #if defined(LL_PLAT_C)
 MCNAPI bool doAllRayTracing(
@@ -126,7 +102,6 @@ MCNAPI bool schedulePreBlasSkinning(
     ::std::string const&                                                  debugName
 );
 
-#if defined(LL_PLAT_C)
 MCNAPI bool submit(
     ::dragon::framerenderer::drawcommands::DrawCommandContext& commands,
     bool                                                       preserveState,
@@ -136,21 +111,7 @@ MCNAPI bool submit(
     ::std::unordered_map<::std::string, ::std::string> const&  flags,
     int                                                        depth
 );
-#endif
 
-#if defined(LL_PLAT_A)
-MCNAPI bool submit(
-    ::dragon::framerenderer::drawcommands::DrawCommandContext& commands,
-    bool                                                       preserveState,
-    ushort const                                               id,
-    ::dragon::frameobject::components::Transform const&        transform,
-    ::dragon::materials::Pass const&                           pass,
-    ::std::unordered_map<::std::string, ::std::string> const&  flags,
-    int const                                                  depth
-);
-#endif
-
-#if defined(LL_PLAT_C)
 MCNAPI bool submit(
     ::dragon::framerenderer::drawcommands::DrawCommandContext& commands,
     bool                                                       preserveState,
@@ -159,20 +120,7 @@ MCNAPI bool submit(
     ::dragon::materials::Pass const&                           pass,
     int                                                        depth
 );
-#endif
 
-#if defined(LL_PLAT_A)
-MCNAPI bool submit(
-    ::dragon::framerenderer::drawcommands::DrawCommandContext& commands,
-    bool                                                       preserveState,
-    ushort const                                               id,
-    ::dragon::frameobject::components::Transform const&        transform,
-    ::dragon::materials::Pass const&                           pass,
-    int const                                                  depth
-);
-#endif
-
-#if defined(LL_PLAT_C)
 MCNAPI bool submit(
     ::dragon::framerenderer::drawcommands::DrawCommandContext& commands,
     bool                                                       preserveState,
@@ -182,19 +130,6 @@ MCNAPI bool submit(
     ::std::unordered_map<::std::string, ::std::string> const&  flags,
     int                                                        depth
 );
-#endif
-
-#if defined(LL_PLAT_A)
-MCNAPI bool submit(
-    ::dragon::framerenderer::drawcommands::DrawCommandContext& commands,
-    bool                                                       preserveState,
-    ushort const                                               id,
-    ::glm::mat4x4 const&                                       transform,
-    ::dragon::materials::Pass const&                           pass,
-    ::std::unordered_map<::std::string, ::std::string> const&  flags,
-    int const                                                  depth
-);
-#endif
 
 #if defined(LL_PLAT_C)
 MCNAPI bool submit(
@@ -267,7 +202,7 @@ MCNAPI void discardState(::dragon::framerenderer::drawcommands::GraphicsCommandC
 
 MCNAPI bool dispatch(
     ::dragon::framerenderer::drawcommands::ComputeCommandContext& commands,
-    ushort const                                                  id,
+    ushort                                                        id,
     ::dragon::materials::Pass const&                              pass,
     ::std::unordered_map<::std::string, ::std::string> const&     flags,
     ::glm::vec<3, uint> const&                                    threads
@@ -287,7 +222,7 @@ MCNAPI bool doAllRayTracing(
 
 MCNAPI bool extractUniforms(
     ::dragon::framerenderer::drawcommands::GraphicsCommandContext& commands,
-    ::dragon::materials::definition::ShaderPipeline const          pipeline,
+    ::dragon::materials::definition::ShaderPipeline                pipeline,
     ::dragon::frameobject::components::MaterialFilter const&       materialFilter,
     ::dragon::materials::MaterialUniformOverrides const*           uniformOverrides
 );
@@ -295,10 +230,10 @@ MCNAPI bool extractUniforms(
 MCNAPI bool submitInstanced(
     ::dragon::framerenderer::drawcommands::DrawCommandContext& commands,
     bool                                                       preserveState,
-    ushort const                                               id,
-    ::gsl::span<::glm::mat4x4 const> const                     transforms,
+    ushort                                                     id,
+    ::gsl::span<::glm::mat4x4 const>                           transforms,
     ::dragon::materials::Pass const&                           pass,
-    int const                                                  depth
+    int                                                        depth
 );
 
 MCNAPI bool update(

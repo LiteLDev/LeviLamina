@@ -40,7 +40,7 @@ public:
     // member functions
     // NOLINTBEGIN
 #if defined(LL_PLAT_A)
-    MCNAPI explicit PacketViolationHandler(::NetworkIdentifier const netId);
+    MCNAPI explicit PacketViolationHandler(::NetworkIdentifier netId);
 #endif
     // NOLINTEND
 
@@ -64,7 +64,7 @@ public:
     // constructor thunks
     // NOLINTBEGIN
 #if defined(LL_PLAT_A)
-    MCNAPI void* $constructor(::NetworkIdentifier const netId);
+    MCNAPI void* $constructor(::NetworkIdentifier netId);
 #endif
     // NOLINTEND
 

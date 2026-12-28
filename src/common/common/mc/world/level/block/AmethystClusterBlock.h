@@ -28,7 +28,7 @@ public:
     // member functions
     // NOLINTBEGIN
 #if defined(LL_PLAT_A)
-    MCNAPI AmethystClusterBlock(::std::string const& nameId, int id, int const height, int const aabbOffset);
+    MCNAPI AmethystClusterBlock(::std::string const& nameId, int id, int height, int aabbOffset);
 #endif
     // NOLINTEND
 
@@ -50,7 +50,7 @@ public:
     // constructor thunks
     // NOLINTBEGIN
 #if defined(LL_PLAT_A)
-    MCNAPI void* $constructor(::std::string const& nameId, int id, int const height, int const aabbOffset);
+    MCNAPI void* $constructor(::std::string const& nameId, int id, int height, int aabbOffset);
 #endif
     // NOLINTEND
 

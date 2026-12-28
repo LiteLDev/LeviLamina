@@ -16,7 +16,6 @@ MCNAPI void applyLambdaToComponentInComponentsSection(
                          ::rapidjson::MemoryPoolAllocator<::rapidjson::CrtAllocator>>)> const& callback
 );
 
-#if !defined(LL_PLAT_A)
 MCNAPI void removeComponentInComponentsSection(
     ::rapidjson::GenericValue<::rapidjson::UTF8<char>, ::rapidjson::MemoryPoolAllocator<::rapidjson::CrtAllocator>>&
                          parent,
@@ -24,17 +23,6 @@ MCNAPI void removeComponentInComponentsSection(
     bool                 contentErrorOnRemoval,
     ::std::string const& errorMessage
 );
-#endif
-
-#if defined(LL_PLAT_A)
-MCNAPI void removeComponentInComponentsSection(
-    ::rapidjson::GenericValue<::rapidjson::UTF8<char>, ::rapidjson::MemoryPoolAllocator<::rapidjson::CrtAllocator>>&
-                         parent,
-    ::std::string const& componentName,
-    bool const           contentErrorOnRemoval,
-    ::std::string const& errorMessage
-);
-#endif
 // NOLINTEND
 
 } // namespace RapidJsonDataFixers::Component

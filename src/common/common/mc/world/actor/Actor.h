@@ -427,13 +427,7 @@ public:
 
     virtual float getYawSpeedInDegreesPerSecond() const;
 
-#if !defined(LL_PLAT_A)
     virtual ::Vec3 getInterpolatedRidingOffset(float, int) const;
-#endif
-
-#if defined(LL_PLAT_A)
-    virtual ::Vec3 getInterpolatedRidingOffset(float, int const) const;
-#endif
 
     virtual bool isFireImmune() const;
 
@@ -508,13 +502,7 @@ public:
 
     virtual void performRangedAttack(::Actor& target, float);
 
-#if !defined(LL_PLAT_A)
     virtual void setOwner(::ActorUniqueID ownerId);
-#endif
-
-#if defined(LL_PLAT_A)
-    virtual void setOwner(::ActorUniqueID const ownerId);
-#endif
 
     virtual void setSitting(bool value);
 
@@ -574,13 +562,7 @@ public:
 
     virtual ::ActorUniqueID getSourceUniqueID() const;
 
-#if !defined(LL_PLAT_A)
     virtual ::AABB getLiquidAABB(::SharedTypes::v1_26_20::MaterialType liquidType) const;
-#endif
-
-#if defined(LL_PLAT_A)
-    virtual ::AABB getLiquidAABB(::SharedTypes::v1_26_20::MaterialType const liquidType) const;
-#endif
 
     virtual void handleInsidePortal(::BlockPos const& portalPos);
 
@@ -642,13 +624,7 @@ public:
 
     virtual bool add(::ItemStack& item);
 
-#if !defined(LL_PLAT_A)
     virtual bool drop(::ItemStack const& item, bool randomly);
-#endif
-
-#if defined(LL_PLAT_A)
-    virtual bool drop(::ItemStack const& item, bool const randomly);
-#endif
 
     virtual ::Interaction getInteraction(::Player& player, ::Vec3 const& location, ::HandSlot handSlot);
 
@@ -712,13 +688,7 @@ public:
 
     MCNAPI bool _applyPendingPropertyChanges();
 
-#if !defined(LL_PLAT_A)
     MCNAPI ::ItemActor const* _drop(::ItemStack const& item, bool randomly);
-#endif
-
-#if defined(LL_PLAT_A)
-    MCNAPI ::ItemActor const* _drop(::ItemStack const& item, bool const randomly);
-#endif
 
     LL_PLATVAL_CA(MCFOLD, MCNAPI)::std::vector<::MobEffectInstance>& _getAllEffectsNonConst();
 
@@ -748,7 +718,7 @@ public:
     LL_PLATVAL_CA(MCAPI, MCNAPI) void _setHandContainerItem(::ItemStack const& item, ::HandSlot handSlot);
 
 #if defined(LL_PLAT_A)
-    MCNAPI void _setHeightOffset(float const heightOffset);
+    MCNAPI void _setHeightOffset(float heightOffset);
 
     MCNAPI void _setLevelPtr(::ILevel* level);
 #endif
@@ -826,21 +796,9 @@ public:
     MCNAPI void clearFishingHookID();
 #endif
 
-#if !defined(LL_PLAT_A)
-    MCAPI bool closerThan(::Actor const& e, float distance) const;
-#endif
+    LL_PLATVAL_CA(MCAPI, MCNAPI) bool closerThan(::Actor const& e, float distance) const;
 
-#if defined(LL_PLAT_A)
-    MCNAPI bool closerThan(::Actor const& e, float const distance) const;
-#endif
-
-#if !defined(LL_PLAT_A)
-    MCAPI bool closerThan(::Actor const& e, float distanceXZ, float distanceY) const;
-#endif
-
-#if defined(LL_PLAT_A)
-    MCNAPI bool closerThan(::Actor const& e, float const distanceXZ, float const distanceY) const;
-#endif
+    LL_PLATVAL_CA(MCAPI, MCNAPI) bool closerThan(::Actor const& e, float distanceXZ, float distanceY) const;
 
     LL_PLATVAL_CA(MCAPI, MCNAPI) void consumeItem(::ItemActor& itemActor, int count);
 
@@ -1320,19 +1278,10 @@ public:
     MCNAPI bool intersects(::Vec3 const& pos1, ::Vec3 const& pos2) const;
 #endif
 
-#if !defined(LL_PLAT_A)
     MCNAPI bool isActorLocationInMaterial(
         ::SharedTypes::Legacy::ActorLocation  actorLocation,
         ::SharedTypes::v1_26_20::MaterialType type
     ) const;
-#endif
-
-#if defined(LL_PLAT_A)
-    MCNAPI bool isActorLocationInMaterial(
-        ::SharedTypes::Legacy::ActorLocation const  actorLocation,
-        ::SharedTypes::v1_26_20::MaterialType const type
-    ) const;
-#endif
 
     LL_PLATVAL_CA(MCAPI, MCNAPI) bool isAdventure() const;
 
@@ -1725,7 +1674,7 @@ public:
     LL_PLATVAL_CA(MCAPI, MCNAPI) void setInvisible(bool value);
 
 #if defined(LL_PLAT_A)
-    MCNAPI void setIsExperienceDropEnabled(bool const isExperienceDropEnabled);
+    MCNAPI void setIsExperienceDropEnabled(bool isExperienceDropEnabled);
 
     MCNAPI void setItemInHandSlot(::HandSlot slot, ::ItemStack const& item);
 
@@ -1992,28 +1941,19 @@ public:
         ::Vec3 const&                                      pos,
         ::AABB const&                                      aabb,
         ::IConstBlockSource const&                         region,
-        float const                                        ignoreGapBelow,
+        float                                              ignoreGapBelow,
         ::optional_ref<::GetCollisionShapeInterface const> other
     );
 #endif
 
-#if !defined(LL_PLAT_A)
     MCNAPI static ::std::vector<::BlockPos> getBlocksCurrentlyStandingOn(
         ::AABB const&                                      aabb,
         ::IConstBlockSource const&                         region,
         float                                              ignoreGapBelow,
         ::optional_ref<::GetCollisionShapeInterface const> other
     );
-#endif
 
 #if defined(LL_PLAT_A)
-    MCNAPI static ::std::vector<::BlockPos> getBlocksCurrentlyStandingOn(
-        ::AABB const&                                      aabb,
-        ::IConstBlockSource const&                         region,
-        float const                                        ignoreGapBelow,
-        ::optional_ref<::GetCollisionShapeInterface const> other
-    );
-
     MCNAPI static ::Vec3 getCenter(
         float                         a,
         ::AABBShapeComponent const&   aabbShapeComponent,
@@ -2039,9 +1979,9 @@ public:
 #endif
 
 #if defined(LL_PLAT_A)
-    MCNAPI static ::AABB getLiquidAABB(::AABB const& aabb, ::SharedTypes::v1_26_20::MaterialType const liquidType);
+    MCNAPI static ::AABB getLiquidAABB(::AABB const& aabb, ::SharedTypes::v1_26_20::MaterialType liquidType);
 
-    MCNAPI static float getLiquidFlowStrength(::SharedTypes::v1_26_20::MaterialType const liquidType);
+    MCNAPI static float getLiquidFlowStrength(::SharedTypes::v1_26_20::MaterialType liquidType);
 
     MCNAPI static ::Vec3 getViewVector(::Vec2 const& prevRot, ::Vec2 const& rot, float a);
 
@@ -2050,39 +1990,26 @@ public:
     MCNAPI static bool isImmobile(::EntityContext const& entity);
 #endif
 
-#if !defined(LL_PLAT_A)
-    MCAPI static bool isInLiquid(
+    LL_PLATVAL_CA(MCAPI, MCNAPI)
+    static bool isInLiquid(
         ::SharedTypes::v1_26_20::MaterialType liquidType,
         ::IConstBlockSource const&            region,
         ::AABB const&                         mainAABB,
         ::std::vector<::AABB> const&          subAABBs
     );
-#endif
 
 #if defined(LL_PLAT_A)
-    MCNAPI static bool isInLiquid(
-        ::SharedTypes::v1_26_20::MaterialType const liquidType,
-        ::IConstBlockSource const&                  region,
-        ::AABB const&                               mainAABB,
-        ::std::vector<::AABB> const&                subAABBs
-    );
-
     MCNAPI static ::Actor const* tryGetFromComponent(::ActorOwnerComponent const& component, bool includeRemoved);
 
     MCNAPI static ::Actor* tryGetFromComponent(::ActorOwnerComponent& component, bool includeRemoved);
 
-    MCAPI static ::Actor* tryGetFromEntity(::EntityContext& entity, bool const includeRemoved);
+    MCAPI static ::Actor* tryGetFromEntity(::EntityContext& entity, bool includeRemoved);
 
-    MCNAPI static ::Actor const* tryGetFromEntity(::EntityContext const& entity, bool const includeRemoved);
+    MCNAPI static ::Actor const* tryGetFromEntity(::EntityContext const& entity, bool includeRemoved);
 #endif
 
-#if !defined(LL_PLAT_A)
-    MCAPI static ::Actor* tryGetFromEntity(::StackRefResult<::EntityContext> entity, bool includeRemoved);
-#endif
-
-#if defined(LL_PLAT_A)
-    MCNAPI static ::Actor* tryGetFromEntity(::StackRefResult<::EntityContext> entity, bool const includeRemoved);
-#endif
+    LL_PLATVAL_CA(MCAPI, MCNAPI)
+    static ::Actor* tryGetFromEntity(::StackRefResult<::EntityContext> entity, bool includeRemoved);
 
     MCNAPI static ::Actor*
     tryGetFromEntity(::StrictEntityContext const& entity, ::EntityRegistry& registry, bool includeRemoved);
@@ -2142,13 +2069,7 @@ public:
 
     MCNAPI float $getYawSpeedInDegreesPerSecond() const;
 
-#if !defined(LL_PLAT_A)
     MCNAPI ::Vec3 $getInterpolatedRidingOffset(float, int) const;
-#endif
-
-#if defined(LL_PLAT_A)
-    MCNAPI ::Vec3 $getInterpolatedRidingOffset(float, int const) const;
-#endif
 
     MCNAPI bool $isFireImmune() const;
 
@@ -2226,13 +2147,7 @@ public:
 
     MCNAPI void $performRangedAttack(::Actor& target, float);
 
-#if !defined(LL_PLAT_A)
     MCNAPI void $setOwner(::ActorUniqueID ownerId);
-#endif
-
-#if defined(LL_PLAT_A)
-    MCNAPI void $setOwner(::ActorUniqueID const ownerId);
-#endif
 
     MCNAPI void $setSitting(bool value);
 
@@ -2292,13 +2207,7 @@ public:
 
     MCNAPI ::ActorUniqueID $getSourceUniqueID() const;
 
-#if !defined(LL_PLAT_A)
     MCNAPI ::AABB $getLiquidAABB(::SharedTypes::v1_26_20::MaterialType liquidType) const;
-#endif
-
-#if defined(LL_PLAT_A)
-    MCNAPI ::AABB $getLiquidAABB(::SharedTypes::v1_26_20::MaterialType const liquidType) const;
-#endif
 
     MCNAPI void $handleInsidePortal(::BlockPos const& portalPos);
 
@@ -2361,13 +2270,7 @@ public:
 
     MCNAPI bool $add(::ItemStack& item);
 
-#if !defined(LL_PLAT_A)
-    MCAPI bool $drop(::ItemStack const& item, bool randomly);
-#endif
-
-#if defined(LL_PLAT_A)
-    MCNAPI bool $drop(::ItemStack const& item, bool const randomly);
-#endif
+    LL_PLATVAL_CA(MCAPI, MCNAPI) bool $drop(::ItemStack const& item, bool randomly);
 
     LL_PLATVAL_CA(
         MCAPI,

@@ -45,7 +45,6 @@ public:
     // NOLINTBEGIN
     ClientboundTextureShiftPacketPayload() = default;
 
-#if !defined(LL_PLAT_A)
     ClientboundTextureShiftPacketPayload(
         ::ClientboundTextureShiftPacketPayload::Action,
         ::std::string,
@@ -56,20 +55,6 @@ public:
         uint64,
         bool
     );
-#endif
-
-#if defined(LL_PLAT_A)
-    ClientboundTextureShiftPacketPayload(
-        ::ClientboundTextureShiftPacketPayload::Action const,
-        ::std::string,
-        ::std::string,
-        ::std::string,
-        ::std::vector<::std::string>,
-        uint64,
-        uint64,
-        bool
-    );
-#endif
     // NOLINTEND
 
 public:

@@ -75,7 +75,6 @@ public:
 
     virtual void Send(char const* data, uint length, ::RakNet::SystemAddress const& systemAddress, bool broadcast);
 
-#if !defined(LL_PLAT_A)
     virtual bool SendList(
         char const**                   data,
         uint const*                    lengths,
@@ -83,17 +82,6 @@ public:
         ::RakNet::SystemAddress const& systemAddress,
         bool                           broadcast
     );
-#endif
-
-#if defined(LL_PLAT_A)
-    virtual bool SendList(
-        char const**                   data,
-        uint const*                    lengths,
-        int const                      numParameters,
-        ::RakNet::SystemAddress const& systemAddress,
-        bool                           broadcast
-    );
-#endif
 
     virtual bool ReceiveHasPackets();
 
@@ -180,7 +168,6 @@ public:
     // NOLINTBEGIN
     MCNAPI void $Send(char const* data, uint length, ::RakNet::SystemAddress const& systemAddress, bool broadcast);
 
-#if !defined(LL_PLAT_A)
     MCNAPI bool $SendList(
         char const**                   data,
         uint const*                    lengths,
@@ -188,17 +175,6 @@ public:
         ::RakNet::SystemAddress const& systemAddress,
         bool                           broadcast
     );
-#endif
-
-#if defined(LL_PLAT_A)
-    MCNAPI bool $SendList(
-        char const**                   data,
-        uint const*                    lengths,
-        int const                      numParameters,
-        ::RakNet::SystemAddress const& systemAddress,
-        bool                           broadcast
-    );
-#endif
 
     MCNAPI bool $ReceiveHasPackets();
 

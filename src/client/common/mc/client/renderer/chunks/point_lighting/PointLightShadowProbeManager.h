@@ -108,23 +108,12 @@ public:
     acquired(::BlockPos const&, ::mce::PointLightParameters const&, ::PointLighting::AnalyticLightResources&) const
         /*override*/;
 
-#if defined(LL_PLAT_C)
     virtual void beginTransition(
         ::BlockPos const&,
         ::mce::PointLightParameters const&,
         float,
         ::PointLighting::AnalyticLightResources&
     ) /*override*/;
-#endif
-
-#if defined(LL_PLAT_A)
-    virtual void beginTransition(
-        ::BlockPos const&,
-        ::mce::PointLightParameters const&,
-        float const,
-        ::PointLighting::AnalyticLightResources&
-    ) /*override*/;
-#endif
 
     virtual void release(::BlockPos const&, ::PointLighting::AnalyticLightResources&) /*override*/;
 
@@ -188,9 +177,9 @@ public:
 
 #if defined(LL_PLAT_A)
     MCNAPI void update(
-        bool const                                             pointLightsEnabled,
+        bool                                                   pointLightsEnabled,
         ::mce::framebuilder::PointLightShadowParameters const& pointLightParameters,
-        int const                                              maxPointLights,
+        int                                                    maxPointLights,
         ::glm::vec3 const&                                     worldOrigin,
         ::FrustumCuller const&                                 frustumCuller,
         ::glm::vec3 const&                                     cameraForward

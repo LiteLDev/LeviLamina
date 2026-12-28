@@ -21,23 +21,12 @@ public:
     virtual ~ContainerValidationBase();
 #endif
 
-#if !defined(LL_PLAT_A)
     virtual bool isValidSlotForContainer(
         ::ContainerScreenContext const& screenContext,
         ::Container const&              container,
         int                             slot
     ) const;
-#endif
 
-#if defined(LL_PLAT_A)
-    virtual bool isValidSlotForContainer(
-        ::ContainerScreenContext const& screenContext,
-        ::Container const&              container,
-        int const                       slot
-    ) const;
-#endif
-
-#if !defined(LL_PLAT_A)
     virtual bool isItemAllowedInSlot(
         ::ContainerScreenContext const& screenContext,
         int                             slot,
@@ -45,25 +34,8 @@ public:
         int                             amount,
         bool
     ) const;
-#endif
 
-#if defined(LL_PLAT_A)
-    virtual bool isItemAllowedInSlot(
-        ::ContainerScreenContext const& screenContext,
-        int const                       slot,
-        ::ItemStackBase const&          item,
-        int const                       amount,
-        bool
-    ) const;
-#endif
-
-#if !defined(LL_PLAT_A)
     virtual int getAvailableSetCount(int slot, ::ItemStackBase const& item) const;
-#endif
-
-#if defined(LL_PLAT_A)
-    virtual int getAvailableSetCount(int const slot, ::ItemStackBase const& item) const;
-#endif
 
     virtual int
     getAllowedAddCount(::ContainerScreenContext const& screenContext, ::ItemStackBase const& itemInSlot) const;
@@ -97,23 +69,12 @@ public:
 public:
     // virtual function thunks
     // NOLINTBEGIN
-#if !defined(LL_PLAT_A)
     MCNAPI bool $isValidSlotForContainer(
         ::ContainerScreenContext const& screenContext,
         ::Container const&              container,
         int                             slot
     ) const;
-#endif
 
-#if defined(LL_PLAT_A)
-    MCNAPI bool $isValidSlotForContainer(
-        ::ContainerScreenContext const& screenContext,
-        ::Container const&              container,
-        int const                       slot
-    ) const;
-#endif
-
-#if !defined(LL_PLAT_A)
     MCNAPI bool $isItemAllowedInSlot(
         ::ContainerScreenContext const& screenContext,
         int                             slot,
@@ -121,25 +82,8 @@ public:
         int                             amount,
         bool
     ) const;
-#endif
 
-#if defined(LL_PLAT_A)
-    MCNAPI bool $isItemAllowedInSlot(
-        ::ContainerScreenContext const& screenContext,
-        int const                       slot,
-        ::ItemStackBase const&          item,
-        int const                       amount,
-        bool
-    ) const;
-#endif
-
-#if !defined(LL_PLAT_A)
-    MCAPI int $getAvailableSetCount(int slot, ::ItemStackBase const& item) const;
-#endif
-
-#if defined(LL_PLAT_A)
-    MCNAPI int $getAvailableSetCount(int const slot, ::ItemStackBase const& item) const;
-#endif
+    LL_PLATVAL_CA(MCAPI, MCNAPI) int $getAvailableSetCount(int slot, ::ItemStackBase const& item) const;
 
     LL_PLATVAL_CA(MCAPI, MCNAPI)
     int $getAllowedAddCount(::ContainerScreenContext const& screenContext, ::ItemStackBase const& itemInSlot) const;

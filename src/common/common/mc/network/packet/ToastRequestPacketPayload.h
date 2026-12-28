@@ -14,7 +14,7 @@ public:
     // member functions
     // NOLINTBEGIN
 #if !defined(LL_PLAT_A)
-    MCNAPI ToastRequestPacketPayload(::ToastRequestPacketPayload const&);
+    MCAPI ToastRequestPacketPayload(::ToastRequestPacketPayload const&);
 #endif
 
     MCNAPI ~ToastRequestPacketPayload();
@@ -44,7 +44,7 @@ public:
     // constructor thunks
     // NOLINTBEGIN
 #if !defined(LL_PLAT_A)
-    MCNAPI void* $constructor(::ToastRequestPacketPayload const&);
+    MCFOLD void* $constructor(::ToastRequestPacketPayload const&);
 #endif
     // NOLINTEND
 

@@ -18,12 +18,6 @@ public:
     // NOLINTBEGIN
     ArmorSlotAndDamagePair() = default;
 
-#if !defined(LL_PLAT_A)
     ArmorSlotAndDamagePair(::SharedTypes::Legacy::ArmorSlot, short);
-#endif
-
-#if defined(LL_PLAT_A)
-    ArmorSlotAndDamagePair(::SharedTypes::Legacy::ArmorSlot const, short const);
-#endif
     // NOLINTEND
 };

@@ -19,7 +19,6 @@ namespace BlendingDataFactoryUtil {
 // NOLINTBEGIN
 MCNAPI void calculateSurfaceDensity(::BlendingData& blendingData, uint64 index);
 
-#if !defined(LL_PLAT_A)
 MCNAPI void iterateDownCellColumnUntil(
     ::ChunkLocalHeight                                         startingHeight,
     ::std::vector<::BlendingDataFactoryUtil::BorderCellEntry>& entries,
@@ -28,18 +27,6 @@ MCNAPI void iterateDownCellColumnUntil(
     ::std::function<
         bool(::SubChunk const&, ::BlendingDataFactoryUtil::BorderCellEntry&, ::ChunkLocalHeight, ushort, int)> callback
 );
-#endif
-
-#if defined(LL_PLAT_A)
-MCNAPI void iterateDownCellColumnUntil(
-    ::ChunkLocalHeight                                         startingHeight,
-    ::std::vector<::BlendingDataFactoryUtil::BorderCellEntry>& entries,
-    int const                                                  minHeight,
-    ::std::function<::SubChunk&(int)>                          tryLoadSubchunk,
-    ::std::function<
-        bool(::SubChunk const&, ::BlendingDataFactoryUtil::BorderCellEntry&, ::ChunkLocalHeight, ushort, int)> callback
-);
-#endif
 
 MCNAPI void processBorderCells(
     ::LevelChunk::Neighbors                         neighbors,

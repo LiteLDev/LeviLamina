@@ -32,13 +32,9 @@ public:
 public:
     // member functions
     // NOLINTBEGIN
-#if !defined(LL_PLAT_A)
     MCNAPI ItemStackRequestActionCraftLoom(::std::string const& patternNameId, uchar numCrafts);
-#endif
 
 #if defined(LL_PLAT_A)
-    MCNAPI ItemStackRequestActionCraftLoom(::std::string const& patternNameId, uchar const numCrafts);
-
     MCNAPI ::std::string const& getPatternNameId() const;
 #endif
     // NOLINTEND
@@ -52,13 +48,7 @@ public:
 public:
     // constructor thunks
     // NOLINTBEGIN
-#if !defined(LL_PLAT_A)
     MCNAPI void* $constructor(::std::string const& patternNameId, uchar numCrafts);
-#endif
-
-#if defined(LL_PLAT_A)
-    MCNAPI void* $constructor(::std::string const& patternNameId, uchar const numCrafts);
-#endif
     // NOLINTEND
 
 public:

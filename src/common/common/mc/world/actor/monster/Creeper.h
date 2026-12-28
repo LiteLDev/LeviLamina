@@ -46,7 +46,7 @@ public:
     // static functions
     // NOLINTBEGIN
 #if defined(LL_PLAT_A)
-    MCNAPI static ::Creeper* tryGetFromEntity(::EntityContext& entity, bool const includeRemoved);
+    MCNAPI static ::Creeper* tryGetFromEntity(::EntityContext& entity, bool includeRemoved);
 #endif
     // NOLINTEND
 

@@ -29,18 +29,8 @@ public:
     MCNAPI void setPacketSender(::PacketSender& packetSender);
 #endif
 
-#if !defined(LL_PLAT_A)
     MCNAPI void
     spawnParticleEffect(::std::string const& effectName, ::Vec3 const& spawnLocation, ::DimensionType dimensionType);
-#endif
-
-#if defined(LL_PLAT_A)
-    MCNAPI void spawnParticleEffect(
-        ::std::string const&  effectName,
-        ::Vec3 const&         spawnLocation,
-        ::DimensionType const dimensionType
-    );
-#endif
     // NOLINTEND
 
 public:

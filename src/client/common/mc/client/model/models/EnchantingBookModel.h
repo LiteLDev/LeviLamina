@@ -61,13 +61,7 @@ public:
     MCNAPI EnchantingBookModel();
 #endif
 
-#if defined(LL_PLAT_C)
     MCNAPI explicit EnchantingBookModel(bool isOnLectern);
-#endif
-
-#if defined(LL_PLAT_A)
-    MCNAPI explicit EnchantingBookModel(bool const isOnLectern);
-#endif
 
     MCNAPI void
     render(::ScreenContext& screenContext, float time, float r, float bob, float yRot, float xRot, float scale);
@@ -88,13 +82,7 @@ public:
     MCNAPI void* $constructor();
 #endif
 
-#if defined(LL_PLAT_C)
     MCNAPI void* $constructor(bool isOnLectern);
-#endif
-
-#if defined(LL_PLAT_A)
-    MCNAPI void* $constructor(bool const isOnLectern);
-#endif
     // NOLINTEND
 
 public:

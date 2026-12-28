@@ -217,25 +217,7 @@ public:
 public:
     // member functions
     // NOLINTBEGIN
-#if defined(LL_PLAT_C)
-    MCAPI CraftingScreenController(
-        ::std::shared_ptr<::ClientInstanceScreenModel> model,
-        ::Player&                                      player,
-        ::BlockPos const&                              pos,
-        ::ActorUniqueID                                uniqueId,
-        ::CraftingType                                 craftingType
-    );
-#endif
-
-#if defined(LL_PLAT_A)
-    MCNAPI CraftingScreenController(
-        ::std::shared_ptr<::ClientInstanceScreenModel> model,
-        ::Player&                                      player,
-        ::BlockPos const&                              pos,
-        ::ActorUniqueID const                          uniqueId,
-        ::CraftingType                                 craftingType
-    );
-#endif
+    LL_PLATVAL_SC(MCNAPI, MCAPI) CraftingScreenController(::std::shared_ptr<::ClientInstanceScreenModel> model, ::Player& player, ::BlockPos const& pos, ::ActorUniqueID uniqueId, ::CraftingType craftingType);
 
     MCNAPI bool _currentItemIsSelected(::std::string const& collectionName, int collectionIndex) const;
 
@@ -323,25 +305,14 @@ public:
 public:
     // constructor thunks
     // NOLINTBEGIN
-#if defined(LL_PLAT_C)
-    MCAPI void* $constructor(
+    LL_PLATVAL_SC(MCNAPI, MCAPI)
+    void* $constructor(
         ::std::shared_ptr<::ClientInstanceScreenModel> model,
         ::Player&                                      player,
         ::BlockPos const&                              pos,
         ::ActorUniqueID                                uniqueId,
         ::CraftingType                                 craftingType
     );
-#endif
-
-#if defined(LL_PLAT_A)
-    MCNAPI void* $constructor(
-        ::std::shared_ptr<::ClientInstanceScreenModel> model,
-        ::Player&                                      player,
-        ::BlockPos const&                              pos,
-        ::ActorUniqueID const                          uniqueId,
-        ::CraftingType                                 craftingType
-    );
-#endif
     // NOLINTEND
 
 public:

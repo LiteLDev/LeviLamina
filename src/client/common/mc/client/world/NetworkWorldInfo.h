@@ -90,14 +90,10 @@ public:
 
     MCNAPI ::std::string getUpdatedHeader() const;
 
-#if defined(LL_PLAT_C)
     MCNAPI ::std::string const getWorldName(bool versionRequired) const;
-#endif
 
 #if defined(LL_PLAT_A)
-    MCNAPI ::std::string const getWorldName(bool const versionRequired) const;
-
-    MCNAPI bool hasRoomForPlayers(::NetworkWorldType const worldType) const;
+    MCNAPI bool hasRoomForPlayers(::NetworkWorldType worldType) const;
 #endif
 
     MCNAPI ::NetworkWorldInfo& operator=(::NetworkWorldInfo const& rhs);

@@ -40,17 +40,10 @@ public:
 #if defined(LL_PLAT_A)
     MCNAPI explicit PageIndicatorGridComponent(::UIControl& owner);
 
-    MCNAPI void _adjustVisibilityOfCurrentPage(bool const isSelected);
+    MCNAPI void _adjustVisibilityOfCurrentPage(bool isSelected);
 #endif
 
-#if defined(LL_PLAT_C)
     MCNAPI void _findCorrespondingDescendant(::std::shared_ptr<::UIControl> child, bool isSelected, uint64& countFound);
-#endif
-
-#if defined(LL_PLAT_A)
-    MCNAPI void
-    _findCorrespondingDescendant(::std::shared_ptr<::UIControl> child, bool const isSelected, uint64& countFound);
-#endif
 
     MCNAPI void _registerWithManager();
 

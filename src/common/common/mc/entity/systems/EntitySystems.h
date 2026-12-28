@@ -122,13 +122,7 @@ public:
     ) /*override*/;
 #endif
 
-#if !defined(LL_PLAT_A)
     virtual bool _hasSingleTickCategory(::Bedrock::typeid_t<::SystemCategory> category) const /*override*/;
-#endif
-
-#if defined(LL_PLAT_A)
-    virtual bool _hasSingleTickCategory(::Bedrock::typeid_t<::SystemCategory> const category) const /*override*/;
-#endif
     // NOLINTEND
 
 public:
@@ -145,12 +139,12 @@ public:
     );
 
 #if defined(LL_PLAT_A)
-    MCNAPI void _singleTickCategory(::Bedrock::typeid_t<::SystemCategory> const category, ::EntityContext& context);
+    MCNAPI void _singleTickCategory(::Bedrock::typeid_t<::SystemCategory> category, ::EntityContext& context);
 
     MCNAPI void _singleTickCategory(
-        ::Bedrock::typeid_t<::SystemCategory> const category,
-        ::StrictEntityContext&                      entity,
-        ::EntityRegistry&                           registry
+        ::Bedrock::typeid_t<::SystemCategory> category,
+        ::StrictEntityContext&                entity,
+        ::EntityRegistry&                     registry
     );
 
     MCNAPI ::StackRefResult<::EcsEventDispatcher> getDispatcher();
@@ -275,13 +269,7 @@ public:
     );
 #endif
 
-#if !defined(LL_PLAT_A)
     MCNAPI bool $_hasSingleTickCategory(::Bedrock::typeid_t<::SystemCategory> category) const;
-#endif
-
-#if defined(LL_PLAT_A)
-    MCNAPI bool $_hasSingleTickCategory(::Bedrock::typeid_t<::SystemCategory> const category) const;
-#endif
     // NOLINTEND
 
 public:

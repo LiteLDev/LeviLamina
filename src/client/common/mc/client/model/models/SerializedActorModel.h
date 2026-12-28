@@ -44,7 +44,7 @@ public:
 
     MCNAPI void setInWorldMaterial();
 
-    MCNAPI void load(::GeometryPtr const geo, ::gsl::span<::std::string_view const> modelNodeOrder);
+    MCNAPI void load(::GeometryPtr geo, ::gsl::span<::std::string_view const> modelNodeOrder);
 #endif
     // NOLINTEND
 

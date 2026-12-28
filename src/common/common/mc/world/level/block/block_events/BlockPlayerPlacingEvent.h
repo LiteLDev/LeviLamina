@@ -52,9 +52,9 @@ public:
 #if defined(LL_PLAT_A)
     MCNAPI BlockPlayerPlacingEvent(
         ::BlockSource&                  region,
-        ::BlockPos const                pos,
+        ::BlockPos                      pos,
         ::Actor&                        actor,
-        uchar const                     face,
+        uchar                           face,
         ::gsl::not_null<::Block const*> permutationToPlace,
         ::Item const&                   item
     );
@@ -102,9 +102,9 @@ public:
 #if defined(LL_PLAT_A)
     MCNAPI void* $constructor(
         ::BlockSource&                  region,
-        ::BlockPos const                pos,
+        ::BlockPos                      pos,
         ::Actor&                        actor,
-        uchar const                     face,
+        uchar                           face,
         ::gsl::not_null<::Block const*> permutationToPlace,
         ::Item const&                   item
     );

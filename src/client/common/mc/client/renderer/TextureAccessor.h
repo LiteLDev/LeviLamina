@@ -29,15 +29,8 @@ public:
     virtual ::cg::ImageBuffer*
     insertImageIntoCache(::ResourceLocation const& resourceLocation, ::cg::ImageBuffer&& imageBuffer) /*override*/;
 
-#if defined(LL_PLAT_C)
     virtual ::cg::ImageBuffer*
     getCachedImageOrLoadSync(::ResourceLocation const& resourceLocation, bool forceReload) /*override*/;
-#endif
-
-#if defined(LL_PLAT_A)
-    virtual ::cg::ImageBuffer*
-    getCachedImageOrLoadSync(::ResourceLocation const& resourceLocation, bool const forceReload) /*override*/;
-#endif
 
     virtual ::cg::ImageBuffer* getCachedImage(::ResourceLocation const& resourceLocation) const /*override*/;
 
@@ -49,21 +42,11 @@ public:
     virtual ::BedrockTextureData const* getBedrockTextureData(::ResourceLocation const& resourceLocation) const
         /*override*/;
 
-#if defined(LL_PLAT_C)
     virtual bool isLoaded(
         ::ResourceLocation const& resourceLocation,
         bool                      ignoreCreation,
         ::cg::TextureSetLayerType textureType
     ) const /*override*/;
-#endif
-
-#if defined(LL_PLAT_A)
-    virtual bool isLoaded(
-        ::ResourceLocation const&       resourceLocation,
-        bool                            ignoreCreation,
-        ::cg::TextureSetLayerType const textureType
-    ) const /*override*/;
-#endif
 
     virtual ::cg::ImageBuffer const& getMissingImageBuffer() const /*override*/;
 
@@ -117,14 +100,7 @@ public:
     MCNAPI ::cg::ImageBuffer*
     $insertImageIntoCache(::ResourceLocation const& resourceLocation, ::cg::ImageBuffer&& imageBuffer);
 
-#if defined(LL_PLAT_C)
     MCNAPI ::cg::ImageBuffer* $getCachedImageOrLoadSync(::ResourceLocation const& resourceLocation, bool forceReload);
-#endif
-
-#if defined(LL_PLAT_A)
-    MCNAPI ::cg::ImageBuffer*
-    $getCachedImageOrLoadSync(::ResourceLocation const& resourceLocation, bool const forceReload);
-#endif
 
     MCNAPI ::cg::ImageBuffer* $getCachedImage(::ResourceLocation const& resourceLocation) const;
 
@@ -135,21 +111,11 @@ public:
 
     MCNAPI ::BedrockTextureData const* $getBedrockTextureData(::ResourceLocation const& resourceLocation) const;
 
-#if defined(LL_PLAT_C)
     MCNAPI bool $isLoaded(
         ::ResourceLocation const& resourceLocation,
         bool                      ignoreCreation,
         ::cg::TextureSetLayerType textureType
     ) const;
-#endif
-
-#if defined(LL_PLAT_A)
-    MCNAPI bool $isLoaded(
-        ::ResourceLocation const&       resourceLocation,
-        bool                            ignoreCreation,
-        ::cg::TextureSetLayerType const textureType
-    ) const;
-#endif
 
     MCNAPI ::cg::ImageBuffer const& $getMissingImageBuffer() const;
     // NOLINTEND

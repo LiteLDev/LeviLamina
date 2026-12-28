@@ -394,13 +394,7 @@ public:
 
     virtual bool leaveScreen(::std::string expectedScreenName, bool onlyThis) /*override*/;
 
-#if defined(LL_PLAT_C)
     virtual void popScreensBackTo(::ui::SceneType sceneType) /*override*/;
-#endif
-
-#if defined(LL_PLAT_A)
-    virtual void popScreensBackTo(::ui::SceneType const sceneType) /*override*/;
-#endif
 
     virtual bool isLeaveGameDone() const /*override*/;
 
@@ -677,33 +671,19 @@ public:
     MCNAPI ::Core::PathBuffer<::std::string> fetchScreenshotsPath();
 #endif
 
-#if defined(LL_PLAT_C)
     MCNAPI ::std::string filterProfanityFromString(
         ::ProfanityFilterContext stringContext,
         ::std::string const&     str,
         bool                     allowFilterOverride
     ) const;
-#endif
 
-#if defined(LL_PLAT_A)
-    MCNAPI ::std::string filterProfanityFromString(
-        ::ProfanityFilterContext const stringContext,
-        ::std::string const&           str,
-        bool const                     allowFilterOverride
-    ) const;
-#endif
-
-#if defined(LL_PLAT_C)
     MCNAPI bool findProfanityInString(::ProfanityFilterContext stringContext, ::std::string const& str) const;
-#endif
 
 #if defined(LL_PLAT_A)
-    MCNAPI bool findProfanityInString(::ProfanityFilterContext const stringContext, ::std::string const& str) const;
-
     MCNAPI void fireBannedSkinVerification(
         ::std::string const& skinData,
         bool                 wasApproved,
-        int const            eventCode,
+        int                  eventCode,
         ::std::string const& message
     ) const;
 #endif
@@ -750,7 +730,7 @@ public:
 
     MCNAPI void fireEventHowToPlayTopicChanged(::std::string const& topicName, ::InputMode inputMode);
 
-    MCNAPI void fireEventImmersiveReaderStatus(::Bedrock::Http::Status const status) const;
+    MCNAPI void fireEventImmersiveReaderStatus(::Bedrock::Http::Status status) const;
 
     MCNAPI void fireEventInventoryClosed();
 #endif
@@ -773,10 +753,10 @@ public:
     MCNAPI void fireEventPopupClosed(::std::string const& popupName) const;
 
     MCNAPI void fireEventPopupFiredEdu(
-        ::std::string const&          dialogType,
-        ::std::string const&          experienceId,
-        ::std::string const&          title,
-        ::ActiveDirectoryAction const postAction
+        ::std::string const&    dialogType,
+        ::std::string const&    experienceId,
+        ::std::string const&    title,
+        ::ActiveDirectoryAction postAction
     );
 
     MCNAPI void fireEventProfileButtonPressed(::std::string const& entryPoint) const;
@@ -815,8 +795,8 @@ public:
     fireEventWorldGenerated(::std::string const& levelId, ::LevelSettings const& levelSettings, bool fromTemplate);
 
     MCNAPI void fireEventWorldLoadTimes(
-        ::std::string const&                                   calledFromScreen,
-        ::std::vector<::std::pair<::std::string, float>> const progressHandlerLoadTimes
+        ::std::string const&                             calledFromScreen,
+        ::std::vector<::std::pair<::std::string, float>> progressHandlerLoadTimes
     );
 
     MCNAPI void fireInAppCodeBuilderActivatedEvent(
@@ -1320,7 +1300,7 @@ public:
 
     MCNAPI ::Bedrock::NotNullNonOwnerPtr<::ISceneStack> getSceneStack() const;
 
-    MCNAPI ::ScreenContext getScreenContext_DEPRECATED_DO_NOT_USE(float const a);
+    MCNAPI ::ScreenContext getScreenContext_DEPRECATED_DO_NOT_USE(float a);
 #endif
 
     MCNAPI ::std::string getScreenName() const;
@@ -1503,14 +1483,9 @@ public:
         ::std::function<void(::Realms::GenericStatus, ::Realms::FailureReason)> callback
     );
 
-#if defined(LL_PLAT_C)
     MCNAPI void invitePlayers(::std::vector<::std::string> const& uids, ::Social::MultiplayerServiceIdentifier service);
-#endif
 
 #if defined(LL_PLAT_A)
-    MCNAPI void
-    invitePlayers(::std::vector<::std::string> const& uids, ::Social::MultiplayerServiceIdentifier const service);
-
     MCNAPI ::Social::PermissionCheckResult isAddFriendAllowed() const;
 
     MCNAPI bool isAnyDlcDownloadingOrImportingExceptSkinPacks(::std::vector<::std::string> const& productIds) const;
@@ -1596,13 +1571,9 @@ public:
 
     MCNAPI bool isInternetAvailable() const;
 
-#if defined(LL_PLAT_C)
     MCNAPI bool isInviteEnabled(::Social::MultiplayerServiceIdentifier serviceIdentifier) const;
-#endif
 
 #if defined(LL_PLAT_A)
-    MCNAPI bool isInviteEnabled(::Social::MultiplayerServiceIdentifier const serviceIdentifier) const;
-
     MCNAPI bool isKeyboardActive() const;
 #endif
 
@@ -1637,7 +1608,7 @@ public:
 #if defined(LL_PLAT_A)
     MCNAPI bool isOperator() const;
 
-    MCNAPI bool isPersonaAppearanceLoading(int const slot) const;
+    MCNAPI bool isPersonaAppearanceLoading(int slot) const;
 
     MCNAPI bool isPersonaInitialized() const;
 #endif
@@ -1700,21 +1671,11 @@ public:
 
     MCNAPI bool isRiding() const;
 
-#if defined(LL_PLAT_C)
     MCNAPI bool isServiceMultiplayerEnabled(::Social::MultiplayerServiceIdentifier serviceID) const;
-#endif
 
-#if defined(LL_PLAT_A)
-    MCNAPI bool isServiceMultiplayerEnabled(::Social::MultiplayerServiceIdentifier const serviceID) const;
-#endif
-
-#if defined(LL_PLAT_C)
     MCNAPI bool isServiceMultiplayerSupported(::Social::MultiplayerServiceIdentifier serviceID);
-#endif
 
 #if defined(LL_PLAT_A)
-    MCNAPI bool isServiceMultiplayerSupported(::Social::MultiplayerServiceIdentifier const serviceID);
-
     MCNAPI bool isServicesManagerReady() const;
 
     MCNAPI bool isSessionConfigInProgress() const;
@@ -1724,13 +1685,7 @@ public:
     MCNAPI bool isSessionConfigRetrievalDelayed() const;
 #endif
 
-#if defined(LL_PLAT_C)
     MCNAPI bool isSessionInfoValid(::Social::MultiplayerServiceIdentifier serviceID) const;
-#endif
-
-#if defined(LL_PLAT_A)
-    MCNAPI bool isSessionInfoValid(::Social::MultiplayerServiceIdentifier const serviceID) const;
-#endif
 
     MCNAPI bool isSignInInProgress() const;
 
@@ -1853,7 +1808,7 @@ public:
 
     MCNAPI void navigateToAddEditExternalServerScreen(int id);
 
-    MCNAPI void navigateToAdhocInProgressScreen(bool const enableAdhoc);
+    MCNAPI void navigateToAdhocInProgressScreen(bool enableAdhoc);
 #endif
 
     MCNAPI void navigateToControlCustomizationScreen();
@@ -1901,7 +1856,7 @@ public:
     MCNAPI void navigateToInviteScreen();
 
 #if defined(LL_PLAT_A)
-    MCNAPI void navigateToLessonCompleteScreen(::IMinecraftEventing::LessonCompleteDialogEntryPoint const entryPoint);
+    MCNAPI void navigateToLessonCompleteScreen(::IMinecraftEventing::LessonCompleteDialogEntryPoint entryPoint);
 #endif
 
     MCNAPI void navigateToModalProgressScreen(
@@ -1916,23 +1871,14 @@ public:
     MCNAPI void navigateToOnlineSafetyDialogScreen(::OnlineSafetyProgressHandler& handler);
 #endif
 
-#if defined(LL_PLAT_C)
     MCNAPI void navigateToOptionsScreen(
         ::SettingsTabIndex   startingTabIndex,
         bool                 navToMenuOnExit,
         bool                 maintainOldFocus,
         ::std::string const& initialPackId
     );
-#endif
 
 #if defined(LL_PLAT_A)
-    MCNAPI void navigateToOptionsScreen(
-        ::SettingsTabIndex   startingTabIndex,
-        bool                 navToMenuOnExit,
-        bool const           maintainOldFocus,
-        ::std::string const& initialPackId
-    );
-
     MCNAPI void navigateToPermissionsScreen(::ActorUniqueID defaultPlayerId);
 #endif
 
@@ -2048,7 +1994,7 @@ public:
 
 #if defined(LL_PLAT_A)
     MCNAPI void
-    purchaseGame(::std::function<void()> trialUpgradeErrorCallback, ::TrialUpgradePurchaseTier const purchaseTier);
+    purchaseGame(::std::function<void()> trialUpgradeErrorCallback, ::TrialUpgradePurchaseTier purchaseTier);
 #endif
 
     MCNAPI void purchasePreview(::StorePreviewVersion previewVersion) const;
@@ -2171,7 +2117,7 @@ public:
 
 #if defined(LL_PLAT_A)
     MCNAPI void
-    sendPlayerSkin(::persona::ProfileType const personaProfile, ::std::string const& oldSkinName, bool isClassicSkin);
+    sendPlayerSkin(::persona::ProfileType personaProfile, ::std::string const& oldSkinName, bool isClassicSkin);
 #endif
 
     MCNAPI void sendPurchaseReceiptsToServer();
@@ -2256,23 +2202,14 @@ public:
     MCNAPI void setRealmsShowFriendInvitesOnly(bool option);
 #endif
 
-#if defined(LL_PLAT_C)
     MCNAPI void setRealmsWorldInfo(
         ::Realms::World                                                         world,
         int                                                                     difficulty,
         bool                                                                    allowCheats,
         ::std::function<void(::Realms::GenericStatus, ::Realms::FailureReason)> callback
     );
-#endif
 
 #if defined(LL_PLAT_A)
-    MCNAPI void setRealmsWorldInfo(
-        ::Realms::World                                                         world,
-        int const                                                               difficulty,
-        bool const                                                              allowCheats,
-        ::std::function<void(::Realms::GenericStatus, ::Realms::FailureReason)> callback
-    );
-
     MCNAPI void setRefreshPendingInvites(bool flag);
 #endif
 
@@ -2425,7 +2362,7 @@ public:
 #if defined(LL_PLAT_A)
     MCNAPI void triggerPortfolioExportedTelemetry(int photoCount, int captionCount);
 
-    MCNAPI void triggerRealmMemberlistCleared(::Realms::RealmId const& worldId, int const numberOfUsersRemoved);
+    MCNAPI void triggerRealmMemberlistCleared(::Realms::RealmId const& worldId, int numberOfUsersRemoved);
 
     MCNAPI void triggerRealmShared(
         ::std::string const&                   url,
@@ -2476,13 +2413,7 @@ public:
     MCNAPI void waitingResourcePackConfimation();
 #endif
 
-#if defined(LL_PLAT_C)
     MCNAPI bool wasSessionCreated(::Social::MultiplayerServiceIdentifier serviceID) const;
-#endif
-
-#if defined(LL_PLAT_A)
-    MCNAPI bool wasSessionCreated(::Social::MultiplayerServiceIdentifier const serviceID) const;
-#endif
     // NOLINTEND
 
 public:
@@ -2527,13 +2458,7 @@ public:
 
     MCNAPI bool $leaveScreen(::std::string expectedScreenName, bool onlyThis);
 
-#if defined(LL_PLAT_C)
     MCNAPI void $popScreensBackTo(::ui::SceneType sceneType);
-#endif
-
-#if defined(LL_PLAT_A)
-    MCNAPI void $popScreensBackTo(::ui::SceneType const sceneType);
-#endif
 
     MCNAPI bool $isLeaveGameDone() const;
 

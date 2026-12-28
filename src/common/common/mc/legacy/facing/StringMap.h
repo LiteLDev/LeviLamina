@@ -14,13 +14,7 @@ public:
 public:
     // member functions
     // NOLINTBEGIN
-#if !defined(LL_PLAT_A)
     MCNAPI ::std::optional<uchar> find(::std::string_view str) const;
-#endif
-
-#if defined(LL_PLAT_A)
-    MCNAPI ::std::optional<uchar> find(::std::string_view const str) const;
-#endif
     // NOLINTEND
 };
 

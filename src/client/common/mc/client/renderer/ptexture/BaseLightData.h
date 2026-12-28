@@ -56,7 +56,7 @@ public:
     MCNAPI BaseLightData();
 
     MCNAPI ::BaseLightData::DarknessLevels
-    calculateDarknessLevels(::Tick const& currentTick, float const strength, float const a) const;
+    calculateDarknessLevels(::Tick const& currentTick, float strength, float a) const;
 #endif
 
 #if defined(LL_PLAT_C)

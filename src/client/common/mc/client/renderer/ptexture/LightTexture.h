@@ -42,17 +42,8 @@ public:
 public:
     // member functions
     // NOLINTBEGIN
-#if defined(LL_PLAT_C)
     MCNAPI
     LightTexture(::MinecraftGameplayGraphicsResources& minecraftGameplayGraphicsResources, ::SubClientId subClientId);
-#endif
-
-#if defined(LL_PLAT_A)
-    MCNAPI LightTexture(
-        ::MinecraftGameplayGraphicsResources& minecraftGameplayGraphicsResources,
-        ::SubClientId const                   subClientId
-    );
-#endif
 
     MCNAPI void frameUpdate(::FrameUpdateContext& frameUpdateContext);
 
@@ -96,16 +87,7 @@ public:
 public:
     // constructor thunks
     // NOLINTBEGIN
-#if defined(LL_PLAT_C)
     MCNAPI void*
     $constructor(::MinecraftGameplayGraphicsResources& minecraftGameplayGraphicsResources, ::SubClientId subClientId);
-#endif
-
-#if defined(LL_PLAT_A)
-    MCNAPI void* $constructor(
-        ::MinecraftGameplayGraphicsResources& minecraftGameplayGraphicsResources,
-        ::SubClientId const                   subClientId
-    );
-#endif
     // NOLINTEND
 };

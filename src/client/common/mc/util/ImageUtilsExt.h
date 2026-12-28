@@ -35,7 +35,7 @@ MCNAPI bool saveMetadataJPEG(::std::string const& inDesc, ::Core::Path const& fi
 
 MCNAPI bool savePNG(::cg::ImageBuffer const& image, ::Core::Path const& filename);
 
-MCNAPI void setPixel(::mce::Image& image, uint const x, uint const y, ::mce::Color const color, bool setAlpha);
+MCNAPI void setPixel(::mce::Image& image, uint x, uint y, ::mce::Color color, bool setAlpha);
 #endif
 // NOLINTEND
 

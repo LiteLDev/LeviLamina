@@ -43,7 +43,7 @@ public:
     // member functions
     // NOLINTBEGIN
 #if defined(LL_PLAT_A)
-    MCNAPI BlockQueuedTickEvent(::BlockSource& region, ::BlockPos const pos, ::Random& random, bool isInstaticking);
+    MCNAPI BlockQueuedTickEvent(::BlockSource& region, ::BlockPos pos, ::Random& random, bool isInstaticking);
 
     MCNAPI void configureRenderParamsForTrigger(::RenderParams& params) const;
 
@@ -54,13 +54,7 @@ public:
 public:
     // special member functions without symbols
     // NOLINTBEGIN
-#if !defined(LL_PLAT_A)
     BlockQueuedTickEvent(::BlockSource&, ::BlockPos, ::Random&);
-#endif
-
-#if defined(LL_PLAT_A)
-    BlockQueuedTickEvent(::BlockSource&, ::BlockPos const, ::Random&);
-#endif
 
 #if !defined(LL_PLAT_A)
     BlockQueuedTickEvent(::BlockSource& region, ::BlockPos pos, ::Random& random, bool isInstaticking);
@@ -79,7 +73,7 @@ public:
     // constructor thunks
     // NOLINTBEGIN
 #if defined(LL_PLAT_A)
-    MCNAPI void* $constructor(::BlockSource& region, ::BlockPos const pos, ::Random& random, bool isInstaticking);
+    MCNAPI void* $constructor(::BlockSource& region, ::BlockPos pos, ::Random& random, bool isInstaticking);
 #endif
     // NOLINTEND
 

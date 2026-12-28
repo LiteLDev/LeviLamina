@@ -26,23 +26,17 @@ namespace LocateCommandUtil {
 // NOLINTBEGIN
 #if !defined(LL_PLAT_A)
 MCNAPI ::std::string getBiomeName(::BiomeRegistry const& biomeRegistry, ::LocateCommandUtil::Biomes biomeId);
+#endif
 
 MCNAPI ::std::optional<::BlockPos> locateNearbyBiomeByPredicate(
     ::BlockPos                                   position,
     ::Dimension*                                 dimension,
     ::std::function<bool(::Biome const&)> const& predicate
 );
-#endif
 
 #if defined(LL_PLAT_A)
-MCNAPI ::std::optional<::BlockPos> locateNearbyBiomeByPredicate(
-    ::BlockPos const                             position,
-    ::Dimension*                                 dimension,
-    ::std::function<bool(::Biome const&)> const& predicate
-);
-
 MCNAPI ::std::optional<::BlockPos>
-locateNearbyBiomeInSet(::BlockPos const position, ::Dimension* dimension, ::std::set<::BiomeIdType> const& biomes);
+locateNearbyBiomeInSet(::BlockPos position, ::Dimension* dimension, ::std::set<::BiomeIdType> const& biomes);
 #endif
 // NOLINTEND
 

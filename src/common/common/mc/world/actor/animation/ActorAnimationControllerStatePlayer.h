@@ -88,10 +88,10 @@ public:
     );
 
     MCNAPI void addTransition(
-        ::std::string const&  stateName,
-        ::std::string const&  expression,
-        ::MolangVersion const molangVersion,
-        bool                  createEvenIfAlreadyExists
+        ::std::string const& stateName,
+        ::std::string const& expression,
+        ::MolangVersion      molangVersion,
+        bool                 createEvenIfAlreadyExists
     );
 
     MCNAPI bool allAnimationsFinished() const;

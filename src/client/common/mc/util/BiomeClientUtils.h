@@ -44,12 +44,11 @@ MCNAPI ::mce::Color getBiomeRenderWaterColor(::Biome const& biome);
 
 MCNAPI float getMusicVolumeMultiplier(::Biome const& biome);
 
-MCNAPI ::std::pair<::HashedString const*, float>
-tryGetAmbientAdditionSound(::Biome const& biome, bool const isUnderwater);
+MCNAPI ::std::pair<::HashedString const*, float> tryGetAmbientAdditionSound(::Biome const& biome, bool isUnderwater);
 
-MCNAPI ::HashedString const* tryGetAmbientLoopSound(::Biome const& biome, bool const isUnderwater);
+MCNAPI ::HashedString const* tryGetAmbientLoopSound(::Biome const& biome, bool isUnderwater);
 
-MCNAPI ::HashedString const* tryGetAmbientMoodSound(::Biome const& biome, bool const isUnderwater);
+MCNAPI ::HashedString const* tryGetAmbientMoodSound(::Biome const& biome, bool isUnderwater);
 
 MCNAPI ::WeakRef<::FogDefinition const> tryGetFogDefinition(::Biome const& biome);
 #endif

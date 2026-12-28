@@ -48,13 +48,7 @@ public:
 public:
     // static functions
     // NOLINTBEGIN
-#if !defined(LL_PLAT_A)
-    MCAPI static ::std::vector<::ItemData> fromItemRegistry(::ItemRegistryRef itemRegistry);
-#endif
-
-#if defined(LL_PLAT_A)
-    MCNAPI static ::std::vector<::ItemData> fromItemRegistry(::ItemRegistryRef const itemRegistry);
-#endif
+    LL_PLATVAL_CA(MCAPI, MCNAPI) static ::std::vector<::ItemData> fromItemRegistry(::ItemRegistryRef itemRegistry);
     // NOLINTEND
 
 public:

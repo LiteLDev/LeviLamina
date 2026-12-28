@@ -62,13 +62,7 @@ public:
 
     virtual bool isWallBlock() const /*override*/;
 
-#if !defined(LL_PLAT_A)
     virtual bool breaksFallingBlocks(::Block const& block, ::BaseGameVersion version) const /*override*/;
-#endif
-
-#if defined(LL_PLAT_A)
-    virtual bool breaksFallingBlocks(::Block const& block, ::BaseGameVersion const version) const /*override*/;
-#endif
 
     virtual ::HitResult clip(
         ::Block const&                                     block,
@@ -95,15 +89,10 @@ public:
     MCNAPI WallBlock(::std::string const& nameId, int id, ::Material const& material);
 #endif
 
-#if !defined(LL_PLAT_A)
-    MCAPI ::WallConnectionType
-    _desiredConnectionState(::BlockSource& region, ::BlockPos const& pos, uchar neighbor) const;
-#endif
-
-#if defined(LL_PLAT_A)
-    MCNAPI ::WallConnectionType
-    _desiredConnectionState(::BlockSource& region, ::BlockPos const& pos, uchar const neighbor) const;
-#endif
+    LL_PLATVAL_CA(
+        MCAPI,
+        MCNAPI
+    )::WallConnectionType _desiredConnectionState(::BlockSource& region, ::BlockPos const& pos, uchar neighbor) const;
 
     MCNAPI bool _tryAddToTickingQueue(::BlockSource& region, ::BlockPos const& pos) const;
 
@@ -111,13 +100,10 @@ public:
 
     MCNAPI void tick(::BlockEvents::BlockQueuedTickEvent& eventData) const;
 
-#if !defined(LL_PLAT_A)
-    MCAPI void tryFixWallStates(::BlockSource& region, ::BlockPos const& pos, int updateFlags) const;
-#endif
+    LL_PLATVAL_CA(MCAPI, MCNAPI)
+    void tryFixWallStates(::BlockSource& region, ::BlockPos const& pos, int updateFlags) const;
 
 #if defined(LL_PLAT_A)
-    MCNAPI void tryFixWallStates(::BlockSource& region, ::BlockPos const& pos, int const updateFlags) const;
-
     MCNAPI bool _shouldBePost(::BlockSource& region, ::BlockPos const& pos, ::Block const& block) const;
 #endif
     // NOLINTEND
@@ -202,13 +188,7 @@ public:
 
     MCNAPI bool $isWallBlock() const;
 
-#if !defined(LL_PLAT_A)
     MCNAPI bool $breaksFallingBlocks(::Block const& block, ::BaseGameVersion version) const;
-#endif
-
-#if defined(LL_PLAT_A)
-    MCNAPI bool $breaksFallingBlocks(::Block const& block, ::BaseGameVersion const version) const;
-#endif
 
     MCNAPI ::HitResult $clip(
         ::Block const&                                     block,

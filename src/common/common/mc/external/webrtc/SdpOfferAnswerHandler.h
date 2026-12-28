@@ -621,21 +621,11 @@ public:
 
     MCNAPI void PrepareForShutdown();
 
-#if !defined(LL_PLAT_A)
     MCNAPI void ProcessRemovalOfRemoteTrack(
         ::webrtc::scoped_refptr<::webrtc::RtpTransceiverProxyWithInternal<::webrtc::RtpTransceiver>> transceiver,
         ::std::vector<::webrtc::scoped_refptr<::webrtc::RtpTransceiverInterface>>*                   remove_list,
         ::std::vector<::webrtc::scoped_refptr<::webrtc::MediaStreamInterface>>*                      removed_streams
     );
-#endif
-
-#if defined(LL_PLAT_A)
-    MCNAPI void ProcessRemovalOfRemoteTrack(
-        ::webrtc::scoped_refptr<::webrtc::RtpTransceiverProxyWithInternal<::webrtc::RtpTransceiver>> const transceiver,
-        ::std::vector<::webrtc::scoped_refptr<::webrtc::RtpTransceiverInterface>>*                         remove_list,
-        ::std::vector<::webrtc::scoped_refptr<::webrtc::MediaStreamInterface>>* removed_streams
-    );
-#endif
 
     MCNAPI ::webrtc::RTCError PushdownMediaDescription(
         ::webrtc::SdpType                                               type,

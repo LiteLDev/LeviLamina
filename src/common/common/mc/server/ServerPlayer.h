@@ -180,30 +180,11 @@ public:
 
     virtual bool swing(::ActorSwingSource swingSource, ::HandSlot handSlot) /*override*/;
 
-#if !defined(LL_PLAT_A)
     virtual void hurtArmorSlots(::ActorDamageSource const& source, int dmg, ::std::bitset<5> hurtSlots) /*override*/;
-#endif
 
-#if defined(LL_PLAT_A)
-    virtual void
-    hurtArmorSlots(::ActorDamageSource const& source, int dmg, ::std::bitset<5> const hurtSlots) /*override*/;
-#endif
-
-#if !defined(LL_PLAT_A)
     virtual void sendArmorDamage(::std::bitset<5> damagedSlots) /*override*/;
-#endif
 
-#if defined(LL_PLAT_A)
-    virtual void sendArmorDamage(::std::bitset<5> const damagedSlots) /*override*/;
-#endif
-
-#if !defined(LL_PLAT_A)
     virtual void sendArmor(::std::bitset<5> armorSlots) /*override*/;
-#endif
-
-#if defined(LL_PLAT_A)
-    virtual void sendArmor(::std::bitset<5> const armorSlots) /*override*/;
-#endif
 
     virtual void setDamagedArmor(::SharedTypes::Legacy::ArmorSlot slot, ::ItemStack const& item) /*override*/;
 
@@ -234,7 +215,6 @@ public:
         ::std::string const& platformId
     ) /*override*/;
 
-#if !defined(LL_PLAT_A)
     virtual void displayWhisperMessage(
         ::std::string const&           author,
         ::std::string const&           message,
@@ -242,17 +222,6 @@ public:
         ::std::string const&           xuid,
         ::std::string const&           platformId
     ) /*override*/;
-#endif
-
-#if defined(LL_PLAT_A)
-    virtual void displayWhisperMessage(
-        ::std::string const&                 author,
-        ::std::string const&                 message,
-        ::std::optional<::std::string> const filteredMessage,
-        ::std::string const&                 xuid,
-        ::std::string const&                 platformId
-    ) /*override*/;
-#endif
 
     virtual void openTrading(::ActorUniqueID const& uniqueID, bool useNewScreen) /*override*/;
 
@@ -287,13 +256,7 @@ public:
 
     virtual void stopSleepInBed(bool forcefulWakeUp, bool updateLevelList) /*override*/;
 
-#if !defined(LL_PLAT_A)
     virtual void setArmor(::SharedTypes::Legacy::ArmorSlot armorSlot, ::ItemStack const& item) /*override*/;
-#endif
-
-#if defined(LL_PLAT_A)
-    virtual void setArmor(::SharedTypes::Legacy::ArmorSlot const armorSlot, ::ItemStack const& item);
-#endif
 
     virtual void setOffhandSlot(::ItemStack const& item) /*override*/;
 
@@ -353,7 +316,6 @@ public:
 public:
     // member functions
     // NOLINTBEGIN
-#if !defined(LL_PLAT_A)
     MCNAPI ServerPlayer(
         ::Level&                                           level,
         ::PacketSender&                                    packetSender,
@@ -375,31 +337,6 @@ public:
         ::InputMode                                        inputMode,
         ::SyncedClientOptionsComponent                     clientOptions
     );
-#endif
-
-#if defined(LL_PLAT_A)
-    MCNAPI ServerPlayer(
-        ::Level&                                           level,
-        ::PacketSender&                                    packetSender,
-        ::ServerNetworkSystem&                             network,
-        ::ClientBlobCache::Server::ActiveTransfersManager& clientCacheMirror,
-        ::GameType                                         playerGameType,
-        bool                                               isHostingPlayer,
-        ::NetworkIdentifier const&                         owner,
-        ::SubClientId const                                subid,
-        ::std::function<void(::ServerPlayer&)>             onPlayerLoadedCallback,
-        ::mce::UUID                                        uuid,
-        ::std::string const&                               deviceId,
-        ::PlayerAuthenticationType                         authType,
-        ::PlayerAuthenticationInfo const&                  authInfo,
-        int                                                maxChunkRadius,
-        bool                                               enableItemStackNetManager,
-        ::EntityContext&                                   entityContext,
-        ::PlatformType                                     platformType,
-        ::InputMode                                        inputMode,
-        ::SyncedClientOptionsComponent                     clientOptions
-    );
-#endif
 
     MCNAPI void _logCDEvent(
         ::CrashDumpLogStringID option1,
@@ -456,13 +393,7 @@ public:
     MCNAPI ::std::optional<int> getTextFilteringDebugTimeoutMilliSeconds() const;
 #endif
 
-#if !defined(LL_PLAT_A)
     MCNAPI void handleActorPickRequestOnServer(::Actor& target, bool withData, bool isActorAgentAndEduMode);
-#endif
-
-#if defined(LL_PLAT_A)
-    MCNAPI void handleActorPickRequestOnServer(::Actor& target, bool const withData, bool const isActorAgentAndEduMode);
-#endif
 
     LL_PLATVAL_CA(MCAPI, MCNAPI) void handleBlockPickRequestOnServer(::BlockPos const& position, bool withData);
 
@@ -541,7 +472,6 @@ public:
 public:
     // constructor thunks
     // NOLINTBEGIN
-#if !defined(LL_PLAT_A)
     MCNAPI void* $constructor(
         ::Level&                                           level,
         ::PacketSender&                                    packetSender,
@@ -563,31 +493,6 @@ public:
         ::InputMode                                        inputMode,
         ::SyncedClientOptionsComponent                     clientOptions
     );
-#endif
-
-#if defined(LL_PLAT_A)
-    MCNAPI void* $constructor(
-        ::Level&                                           level,
-        ::PacketSender&                                    packetSender,
-        ::ServerNetworkSystem&                             network,
-        ::ClientBlobCache::Server::ActiveTransfersManager& clientCacheMirror,
-        ::GameType                                         playerGameType,
-        bool                                               isHostingPlayer,
-        ::NetworkIdentifier const&                         owner,
-        ::SubClientId const                                subid,
-        ::std::function<void(::ServerPlayer&)>             onPlayerLoadedCallback,
-        ::mce::UUID                                        uuid,
-        ::std::string const&                               deviceId,
-        ::PlayerAuthenticationType                         authType,
-        ::PlayerAuthenticationInfo const&                  authInfo,
-        int                                                maxChunkRadius,
-        bool                                               enableItemStackNetManager,
-        ::EntityContext&                                   entityContext,
-        ::PlatformType                                     platformType,
-        ::InputMode                                        inputMode,
-        ::SyncedClientOptionsComponent                     clientOptions
-    );
-#endif
     // NOLINTEND
 
 public:
@@ -620,29 +525,11 @@ public:
 
     LL_PLATVAL_CA(MCAPI, MCNAPI) bool $swing(::ActorSwingSource swingSource, ::HandSlot handSlot);
 
-#if !defined(LL_PLAT_A)
     MCNAPI void $hurtArmorSlots(::ActorDamageSource const& source, int dmg, ::std::bitset<5> hurtSlots);
-#endif
 
-#if defined(LL_PLAT_A)
-    MCNAPI void $hurtArmorSlots(::ActorDamageSource const& source, int dmg, ::std::bitset<5> const hurtSlots);
-#endif
-
-#if !defined(LL_PLAT_A)
     MCNAPI void $sendArmorDamage(::std::bitset<5> damagedSlots);
-#endif
 
-#if defined(LL_PLAT_A)
-    MCNAPI void $sendArmorDamage(::std::bitset<5> const damagedSlots);
-#endif
-
-#if !defined(LL_PLAT_A)
     MCNAPI void $sendArmor(::std::bitset<5> armorSlots);
-#endif
-
-#if defined(LL_PLAT_A)
-    MCNAPI void $sendArmor(::std::bitset<5> const armorSlots);
-#endif
 
     MCNAPI void $setDamagedArmor(::SharedTypes::Legacy::ArmorSlot slot, ::ItemStack const& item);
 
@@ -672,7 +559,6 @@ public:
         ::std::string const& platformId
     );
 
-#if !defined(LL_PLAT_A)
     MCNAPI void $displayWhisperMessage(
         ::std::string const&           author,
         ::std::string const&           message,
@@ -680,17 +566,6 @@ public:
         ::std::string const&           xuid,
         ::std::string const&           platformId
     );
-#endif
-
-#if defined(LL_PLAT_A)
-    MCNAPI void $displayWhisperMessage(
-        ::std::string const&                 author,
-        ::std::string const&                 message,
-        ::std::optional<::std::string> const filteredMessage,
-        ::std::string const&                 xuid,
-        ::std::string const&                 platformId
-    );
-#endif
 
     LL_PLATVAL_CA(MCAPI, MCNAPI) void $openTrading(::ActorUniqueID const& uniqueID, bool useNewScreen);
 
@@ -726,13 +601,7 @@ public:
 
     MCNAPI void $stopSleepInBed(bool forcefulWakeUp, bool updateLevelList);
 
-#if !defined(LL_PLAT_A)
     MCNAPI void $setArmor(::SharedTypes::Legacy::ArmorSlot armorSlot, ::ItemStack const& item);
-#endif
-
-#if defined(LL_PLAT_A)
-    MCNAPI void $setArmor(::SharedTypes::Legacy::ArmorSlot const armorSlot, ::ItemStack const& item);
-#endif
 
     LL_PLATVAL_CA(MCAPI, MCNAPI) void $setOffhandSlot(::ItemStack const& item);
 

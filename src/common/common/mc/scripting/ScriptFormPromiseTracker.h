@@ -146,13 +146,7 @@ public:
     MCNAPI static ::NetworkIdentifier _getPlayerNetworkId(::Player const& player);
 #endif
 
-#if !defined(LL_PLAT_A)
     MCNAPI static void _sendToClient(::Player const& player, ::Json::Value formJson, uint formId);
-#endif
-
-#if defined(LL_PLAT_A)
-    MCNAPI static void _sendToClient(::Player const& player, ::Json::Value formJson, uint const formId);
-#endif
     // NOLINTEND
 
 public:

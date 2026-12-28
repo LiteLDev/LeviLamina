@@ -88,21 +88,11 @@ public:
         ::Scripting::WeakLifetimeScope const&           scope
     );
 
-#if !defined(LL_PLAT_A)
     MCNAPI ::Scripting::Result_deprecated<void> _playSoundInternal(
         ::std::string                                                      soundID,
         ::std::optional<::ScriptModuleMinecraft::ScriptPlayerSoundOptions> soundOptions,
         ::ServerSoundInstance const*                                       serverSoundInstance
     );
-#endif
-
-#if defined(LL_PLAT_A)
-    MCNAPI ::Scripting::Result_deprecated<void> _playSoundInternal(
-        ::std::string const                                                soundID,
-        ::std::optional<::ScriptModuleMinecraft::ScriptPlayerSoundOptions> soundOptions,
-        ::ServerSoundInstance const*                                       serverSoundInstance
-    );
-#endif
 
     MCNAPI ::Scripting::Result<::std::optional<::std::string>, ::ScriptModuleMinecraft::ScriptInvalidActorError>
     getChatMessagePrefix() const;

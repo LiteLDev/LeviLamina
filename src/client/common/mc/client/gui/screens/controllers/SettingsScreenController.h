@@ -122,25 +122,13 @@ public:
 public:
     // member functions
     // NOLINTBEGIN
-#if defined(LL_PLAT_C)
     MCNAPI SettingsScreenController(
         ::std::shared_ptr<::MainMenuScreenModel> model,
         bool                                     createWorld,
         ::SettingsTabIndex                       tabIndex,
         bool                                     maintainOldFocus
     );
-#endif
 
-#if defined(LL_PLAT_A)
-    MCNAPI SettingsScreenController(
-        ::std::shared_ptr<::MainMenuScreenModel> model,
-        bool                                     createWorld,
-        ::SettingsTabIndex                       tabIndex,
-        bool const                               maintainOldFocus
-    );
-#endif
-
-#if defined(LL_PLAT_C)
     MCNAPI SettingsScreenController(
         ::std::shared_ptr<::MainMenuScreenModel> model,
         ::LevelSummary const&                    levelSummary,
@@ -150,21 +138,7 @@ public:
         ::SettingsTabIndex                       tabIndex,
         bool                                     maintainOldFocus
     );
-#endif
 
-#if defined(LL_PLAT_A)
-    MCNAPI SettingsScreenController(
-        ::std::shared_ptr<::MainMenuScreenModel> model,
-        ::LevelSummary const&                    levelSummary,
-        bool                                     createFromTemplate,
-        ::std::string const                      packId,
-        ::std::function<void()>                  onOpenCallback,
-        ::SettingsTabIndex                       tabIndex,
-        bool const                               maintainOldFocus
-    );
-#endif
-
-#if defined(LL_PLAT_C)
     MCNAPI SettingsScreenController(
         ::std::shared_ptr<::MainMenuScreenModel> model,
         ::LevelSummary const&                    levelSummary,
@@ -175,22 +149,7 @@ public:
         bool                                     fullscreen,
         bool                                     legacySyncOnly
     );
-#endif
 
-#if defined(LL_PLAT_A)
-    MCNAPI SettingsScreenController(
-        ::std::shared_ptr<::MainMenuScreenModel> model,
-        ::LevelSummary const&                    levelSummary,
-        ::SettingsTabIndex                       tabIndex,
-        bool                                     navToMenuOnExit,
-        bool const                               maintainOldFocus,
-        ::std::string const&                     initialPackId,
-        bool                                     fullscreen,
-        bool                                     legacySyncOnly
-    );
-#endif
-
-#if defined(LL_PLAT_C)
     MCNAPI SettingsScreenController(
         ::std::shared_ptr<::MainMenuScreenModel> model,
         ::Realms::World const&                   world,
@@ -198,17 +157,6 @@ public:
         bool                                     maintainOldFocus,
         ::std::string                            packId
     );
-#endif
-
-#if defined(LL_PLAT_A)
-    MCNAPI SettingsScreenController(
-        ::std::shared_ptr<::MainMenuScreenModel> model,
-        ::Realms::World const&                   world,
-        ::SettingsTabIndex                       tabIndex,
-        bool const                               maintainOldFocus,
-        ::std::string const                      packId
-    );
-#endif
 
     MCNAPI SettingsScreenController(
         ::std::shared_ptr<::MainMenuScreenModel> model,
@@ -265,25 +213,13 @@ public:
 public:
     // constructor thunks
     // NOLINTBEGIN
-#if defined(LL_PLAT_C)
     MCNAPI void* $constructor(
         ::std::shared_ptr<::MainMenuScreenModel> model,
         bool                                     createWorld,
         ::SettingsTabIndex                       tabIndex,
         bool                                     maintainOldFocus
     );
-#endif
 
-#if defined(LL_PLAT_A)
-    MCNAPI void* $constructor(
-        ::std::shared_ptr<::MainMenuScreenModel> model,
-        bool                                     createWorld,
-        ::SettingsTabIndex                       tabIndex,
-        bool const                               maintainOldFocus
-    );
-#endif
-
-#if defined(LL_PLAT_C)
     MCNAPI void* $constructor(
         ::std::shared_ptr<::MainMenuScreenModel> model,
         ::LevelSummary const&                    levelSummary,
@@ -293,21 +229,7 @@ public:
         ::SettingsTabIndex                       tabIndex,
         bool                                     maintainOldFocus
     );
-#endif
 
-#if defined(LL_PLAT_A)
-    MCNAPI void* $constructor(
-        ::std::shared_ptr<::MainMenuScreenModel> model,
-        ::LevelSummary const&                    levelSummary,
-        bool                                     createFromTemplate,
-        ::std::string const                      packId,
-        ::std::function<void()>                  onOpenCallback,
-        ::SettingsTabIndex                       tabIndex,
-        bool const                               maintainOldFocus
-    );
-#endif
-
-#if defined(LL_PLAT_C)
     MCNAPI void* $constructor(
         ::std::shared_ptr<::MainMenuScreenModel> model,
         ::LevelSummary const&                    levelSummary,
@@ -318,22 +240,7 @@ public:
         bool                                     fullscreen,
         bool                                     legacySyncOnly
     );
-#endif
 
-#if defined(LL_PLAT_A)
-    MCNAPI void* $constructor(
-        ::std::shared_ptr<::MainMenuScreenModel> model,
-        ::LevelSummary const&                    levelSummary,
-        ::SettingsTabIndex                       tabIndex,
-        bool                                     navToMenuOnExit,
-        bool const                               maintainOldFocus,
-        ::std::string const&                     initialPackId,
-        bool                                     fullscreen,
-        bool                                     legacySyncOnly
-    );
-#endif
-
-#if defined(LL_PLAT_C)
     MCNAPI void* $constructor(
         ::std::shared_ptr<::MainMenuScreenModel> model,
         ::Realms::World const&                   world,
@@ -341,17 +248,6 @@ public:
         bool                                     maintainOldFocus,
         ::std::string                            packId
     );
-#endif
-
-#if defined(LL_PLAT_A)
-    MCNAPI void* $constructor(
-        ::std::shared_ptr<::MainMenuScreenModel> model,
-        ::Realms::World const&                   world,
-        ::SettingsTabIndex                       tabIndex,
-        bool const                               maintainOldFocus,
-        ::std::string const                      packId
-    );
-#endif
 
     MCNAPI void* $constructor(
         ::std::shared_ptr<::MainMenuScreenModel> model,

@@ -64,13 +64,7 @@ public:
 public:
     // special member functions without symbols
     // NOLINTBEGIN
-#if !defined(LL_PLAT_A)
     explicit ScriptItems(::ItemRegistryRef);
-#endif
-
-#if defined(LL_PLAT_A)
-    explicit ScriptItems(::ItemRegistryRef const);
-#endif
     // NOLINTEND
 
 public:
@@ -85,23 +79,10 @@ public:
     MCNAPI static ::std::optional<::Scripting::StrongTypedObjectHandle<::ScriptModuleMinecraft::ScriptItemType>>
     _getOrCreateItemTypeHandle(::Scripting::WeakLifetimeScope scope, ::std::string const& lookupName);
 
-#if !defined(LL_PLAT_A)
     MCNAPI static void bind(::Scripting::ModuleBindingBuilder& moduleBuilder, ::ItemRegistryRef itemRegistry);
-#endif
 
-#if defined(LL_PLAT_A)
-    MCNAPI static void bind(::Scripting::ModuleBindingBuilder& moduleBuilder, ::ItemRegistryRef const itemRegistry);
-#endif
-
-#if !defined(LL_PLAT_A)
     MCNAPI static ::std::unordered_map<::std::string, ::std::string>
     generateItemPropertyNameToRawNameMap(::ItemRegistryRef itemRegistry, bool allowAirBlockItem);
-#endif
-
-#if defined(LL_PLAT_A)
-    MCNAPI static ::std::unordered_map<::std::string, ::std::string>
-    generateItemPropertyNameToRawNameMap(::ItemRegistryRef const itemRegistry, bool allowAirBlockItem);
-#endif
 
 #if defined(LL_PLAT_S)
     MCNAPI static ::std::vector<::std::string> generatetItemCooldownCategories(::ItemRegistryRef itemRegistry);

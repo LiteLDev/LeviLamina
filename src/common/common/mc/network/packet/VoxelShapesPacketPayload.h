@@ -23,21 +23,11 @@ public:
 public:
     // member functions
     // NOLINTBEGIN
-#if !defined(LL_PLAT_A)
     MCNAPI VoxelShapesPacketPayload(
         ::std::vector<::VoxelShapes::VoxelShape> const&                            shapes,
         ::std::unordered_map<::HashedString, ::VoxelShapes::RegistryHandle> const& nameMap,
         ushort                                                                     customShapeCount
     );
-#endif
-
-#if defined(LL_PLAT_A)
-    MCNAPI VoxelShapesPacketPayload(
-        ::std::vector<::VoxelShapes::VoxelShape> const&                            shapes,
-        ::std::unordered_map<::HashedString, ::VoxelShapes::RegistryHandle> const& nameMap,
-        ushort const                                                               customShapeCount
-    );
-#endif
 
     MCNAPI ~VoxelShapesPacketPayload();
     // NOLINTEND
@@ -51,21 +41,11 @@ public:
 public:
     // constructor thunks
     // NOLINTBEGIN
-#if !defined(LL_PLAT_A)
     MCNAPI void* $constructor(
         ::std::vector<::VoxelShapes::VoxelShape> const&                            shapes,
         ::std::unordered_map<::HashedString, ::VoxelShapes::RegistryHandle> const& nameMap,
         ushort                                                                     customShapeCount
     );
-#endif
-
-#if defined(LL_PLAT_A)
-    MCNAPI void* $constructor(
-        ::std::vector<::VoxelShapes::VoxelShape> const&                            shapes,
-        ::std::unordered_map<::HashedString, ::VoxelShapes::RegistryHandle> const& nameMap,
-        ushort const                                                               customShapeCount
-    );
-#endif
     // NOLINTEND
 
 public:

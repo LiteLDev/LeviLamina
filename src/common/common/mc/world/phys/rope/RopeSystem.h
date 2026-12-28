@@ -43,7 +43,7 @@ public:
 #if defined(LL_PLAT_A)
     MCNAPI RopeSystem();
 
-    MCNAPI void addWave(uint64 const index, ::RopeWave&& wave);
+    MCNAPI void addWave(uint64 index, ::RopeWave&& wave);
 
     MCNAPI void cutAtPercent(float percent);
 
@@ -51,9 +51,9 @@ public:
 
     MCNAPI ::ActorUniqueID const& getEndPinEntity() const;
 
-    MCNAPI ::RopePointsRef getPoints(uint64 const index);
+    MCNAPI ::RopePointsRef getPoints(uint64 index);
 
-    MCNAPI void initialize(::RopeParams const& params, uint64 const initialRopeCount);
+    MCNAPI void initialize(::RopeParams const& params, uint64 initialRopeCount);
 
     MCNAPI void initializePins(::Vec3 const& startPin, ::Vec3 const& endPin);
 
@@ -67,11 +67,11 @@ public:
 #endif
 
 #if defined(LL_PLAT_A)
-    MCNAPI void setRopeCount(uint64 const ropeCount);
+    MCNAPI void setRopeCount(uint64 ropeCount);
 
     MCNAPI void storeEndPinEntity(::ActorUniqueID const& end);
 
-    MCNAPI void updatePins(uint64 const ropeIndex, ::Vec3 const& startPin, ::Vec3 const& endPin);
+    MCNAPI void updatePins(uint64 ropeIndex, ::Vec3 const& startPin, ::Vec3 const& endPin);
 #endif
     // NOLINTEND
 

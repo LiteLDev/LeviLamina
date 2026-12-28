@@ -27,21 +27,11 @@ MCNAPI ::ScriptModuleMinecraft::ScriptBiomeFilterUtils::BiomeFilterInclusion fil
         biomeInclusionCache
 );
 
-#if !defined(LL_PLAT_A)
 MCNAPI ::std::optional<::Scripting::InvalidArgumentError> populateBiomes(
     ::BiomeRegistry const&                registry,
     ::std::vector<::std::string>          inBiomeNames,
     ::std::unordered_set<::Biome const*>& outBiomes
 );
-#endif
-
-#if defined(LL_PLAT_A)
-MCNAPI ::std::optional<::Scripting::InvalidArgumentError> populateBiomes(
-    ::BiomeRegistry const&                registry,
-    ::std::vector<::std::string> const    inBiomeNames,
-    ::std::unordered_set<::Biome const*>& outBiomes
-);
-#endif
 // NOLINTEND
 
 } // namespace ScriptModuleMinecraft::ScriptBiomeFilterUtils

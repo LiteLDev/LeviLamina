@@ -41,8 +41,8 @@ public:
     MCNAPI bool
     _trySwapGamepadButtonInPlace(::std::string& button, int gamepadButton1, int gamepadButton2, bool isGameTip) const;
 
-#if defined(LL_PLAT_C)
-    MCAPI void preprocessText(
+    LL_PLATVAL_SC(MCNAPI, MCAPI)
+    void preprocessText(
         ::std::string&        text,
         ::RemappingLayout*    layout,
         ::InputMode           mode,
@@ -51,19 +51,6 @@ public:
         ::NewInteractionModel interactionModel,
         bool                  isGameTip
     );
-#endif
-
-#if defined(LL_PLAT_A)
-    MCNAPI void preprocessText(
-        ::std::string&              text,
-        ::RemappingLayout*          layout,
-        ::InputMode                 mode,
-        bool const                  swapGamepadButtonsAB,
-        bool const                  swapGamepadButtonsXY,
-        ::NewInteractionModel const interactionModel,
-        bool                        isGameTip
-    );
-#endif
 
     MCNAPI ::std::string remapGamepadIcon(int key, bool isGameTip) const;
     // NOLINTEND

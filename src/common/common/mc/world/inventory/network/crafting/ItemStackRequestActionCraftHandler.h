@@ -61,23 +61,15 @@ public:
 
     MCNAPI ::ItemInstance* _initSingleCraftResult(::ItemInstance const& itemInstance);
 
-#if !defined(LL_PLAT_A)
     MCNAPI ::ItemStackNetResult _setCreatedItemOutputSlot(uchar resultsIndex);
-#endif
 
 #if defined(LL_PLAT_A)
-    MCNAPI ::ItemStackNetResult _setCreatedItemOutputSlot(uchar const resultsIndex);
-
     MCNAPI ::ItemStackRequestHandlerSlotInfo _validateRequestSlot(::ItemStackRequestSlotInfo const& requestSlotInfo);
 #endif
 
-#if !defined(LL_PLAT_A)
     MCNAPI ::ItemStackNetResult endRequest(::ItemStackNetResult currentResult);
-#endif
 
 #if defined(LL_PLAT_A)
-    MCNAPI ::ItemStackNetResult endRequest(::ItemStackNetResult const currentResult);
-
     MCNAPI void endRequestBatch();
 #endif
 
@@ -99,7 +91,7 @@ public:
     MCNAPI void onContainerScreenOpen(::ContainerScreenContext const& screenContext);
 
 #if defined(LL_PLAT_A)
-    MCNAPI void postRequest(bool const wasSuccess);
+    MCNAPI void postRequest(bool wasSuccess);
 #endif
 
     MCNAPI ::ItemStackNetResult preHandleAction(::ItemStackRequestActionType requestActionType);

@@ -40,7 +40,7 @@ public:
     // member functions
     // NOLINTBEGIN
 #if defined(LL_PLAT_A)
-    MCNAPI explicit BlockCancellableEventBase(::BlockPos const pos);
+    MCNAPI explicit BlockCancellableEventBase(::BlockPos pos);
 
     MCNAPI void cancelEvent();
 
@@ -66,7 +66,7 @@ public:
     // constructor thunks
     // NOLINTBEGIN
 #if defined(LL_PLAT_A)
-    MCNAPI void* $constructor(::BlockPos const pos);
+    MCNAPI void* $constructor(::BlockPos pos);
 #endif
     // NOLINTEND
 

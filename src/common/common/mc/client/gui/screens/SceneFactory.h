@@ -175,25 +175,13 @@ public:
 
     virtual ::std::shared_ptr<::AbstractScene>
     createTabbedUpsellScreen(::TabbedUpsellScreenDefaultTab tab) /*override*/;
-#endif
 
-#if defined(LL_PLAT_C)
     virtual ::std::shared_ptr<::AbstractScene> createStoreDataDrivenScreen(
         ::StoreDataDrivenScreenParams const& params,
         bool                                 forceDisableProgressScreen,
         ::std::function<void()>              initializedCallback
     ) /*override*/;
-#endif
 
-#if defined(LL_PLAT_A)
-    virtual ::std::shared_ptr<::AbstractScene> createStoreDataDrivenScreen(
-        ::StoreDataDrivenScreenParams const& params,
-        bool const                           forceDisableProgressScreen,
-        ::std::function<void()>              initializedCallback
-    ) /*override*/;
-#endif
-
-#if !defined(LL_PLAT_S)
     virtual ::std::shared_ptr<::AbstractScene> createStartMenuScreen(bool shouldSendEvent) /*override*/;
 
     virtual ::Json::Value
@@ -212,53 +200,27 @@ public:
         ::Bedrock::NotNullNonOwnerPtr<::IClientInstance> const& client,
         ::OreUI::SceneProvider&                                 sceneProvider
     );
-#endif
 
-#if defined(LL_PLAT_C)
     MCNAPI ::Json::Value _calculateSafeZoneSize(
         float safeZoneScaleFactor,
         float screenPositionOffset,
         bool  horizontal,
         bool  isToporLeft
     ) const;
-#endif
 
-#if defined(LL_PLAT_A)
-    MCNAPI ::Json::Value _calculateSafeZoneSize(
-        float const safeZoneScaleFactor,
-        float       screenPositionOffset,
-        bool        horizontal,
-        bool        isToporLeft
-    ) const;
-#endif
-
-#if !defined(LL_PLAT_S)
     MCNAPI ::std::shared_ptr<::AbstractScene> _createPlayScreenImpl(
         ::PlayScreenDefaultTab  tab,
         ::std::string const&    dirtyLevelId,
         ::std::function<void()> initializedCallback
     );
-#endif
 
-#if defined(LL_PLAT_C)
     MCNAPI ::Json::Value _createSafeZoneSizeVar(
         float safeZoneScaleFactor,
         float screenPositionOffset,
         bool  horizontal,
         bool  isToporLeft
     ) const;
-#endif
 
-#if defined(LL_PLAT_A)
-    MCNAPI ::Json::Value _createSafeZoneSizeVar(
-        float const safeZoneScaleFactor,
-        float       screenPositionOffset,
-        bool        horizontal,
-        bool        isToporLeft
-    ) const;
-#endif
-
-#if !defined(LL_PLAT_S)
     LL_PLATVAL_CA(MCAPI, MCNAPI)::std::shared_ptr<::AbstractScene> _createScreen(
         ::std::shared_ptr<::BaseScreen> newScreen
     );
@@ -283,17 +245,9 @@ public:
     MCNAPI ::std::shared_ptr<::AbstractScene> createActiveDirectoryModal(::ActiveDirectoryModalArgs const& args);
 
     MCNAPI ::std::shared_ptr<::AbstractScene> createAddEditExternalServerScreen(int id);
-#endif
 
-#if defined(LL_PLAT_C)
     MCNAPI ::std::shared_ptr<::AbstractScene> createAdhocInProgressScreen(bool enableAdhoc);
-#endif
 
-#if defined(LL_PLAT_A)
-    MCNAPI ::std::shared_ptr<::AbstractScene> createAdhocInProgressScreen(bool const enableAdhoc);
-#endif
-
-#if !defined(LL_PLAT_S)
     MCNAPI ::std::shared_ptr<::AbstractScene> createAdhocScreen();
 
     MCNAPI ::std::shared_ptr<::AbstractScene>
@@ -332,21 +286,10 @@ public:
         ::std::string const& dialogTitle,
         ::std::string const& dialogBody
     );
-#endif
 
-#if defined(LL_PLAT_C)
     MCNAPI ::std::shared_ptr<::AbstractScene>
     createConnectGamepadScreen(::GameControllerErrorType controllerError, ::std::function<void()> onCompleteCallback);
-#endif
 
-#if defined(LL_PLAT_A)
-    MCNAPI ::std::shared_ptr<::AbstractScene> createConnectGamepadScreen(
-        ::GameControllerErrorType const controllerError,
-        ::std::function<void()>         onCompleteCallback
-    );
-#endif
-
-#if !defined(LL_PLAT_S)
     MCNAPI ::std::shared_ptr<::AbstractScene> createConsoleScreen();
 
     MCNAPI ::std::shared_ptr<::AbstractScene> createContentLogHistoryScreen();
@@ -439,9 +382,7 @@ public:
 
     MCNAPI ::std::shared_ptr<::AbstractScene>
     createFeedbackPromptPopup(::std::string const& title, ::std::string const& image, ::std::string const& buttonName);
-#endif
 
-#if defined(LL_PLAT_C)
     MCNAPI ::std::shared_ptr<::AbstractScene> createFileDownloadProgressScreen(
         ::std::string const&        realmID,
         int                         slotIndex,
@@ -450,35 +391,11 @@ public:
         ::std::string const&        realmVersionName,
         ::std::function<void(bool)> callback
     );
-#endif
 
-#if defined(LL_PLAT_A)
-    MCNAPI ::std::shared_ptr<::AbstractScene> createFileDownloadProgressScreen(
-        ::std::string const&        realmID,
-        int const                   slotIndex,
-        ::std::string const&        realmName,
-        ::std::string const&        realmVersion,
-        ::std::string const&        realmVersionName,
-        ::std::function<void(bool)> callback
-    );
-#endif
-
-#if defined(LL_PLAT_C)
     MCNAPI ::std::shared_ptr<::AbstractScene> createFileUploadProgressScreen(
         ::std::string const&                                  realmID,
         ::std::string const&                                  fileID,
         int                                                   slotIndex,
-        bool                                                  needArchiving,
-        ::Core::FileUploadType                                fileUploadType,
-        ::std::function<void(::UploadState, ::Realms::World)> callback
-    );
-#endif
-
-#if defined(LL_PLAT_A)
-    MCNAPI ::std::shared_ptr<::AbstractScene> createFileUploadProgressScreen(
-        ::std::string const&                                  realmID,
-        ::std::string const&                                  fileID,
-        int const                                             slotIndex,
         bool                                                  needArchiving,
         ::Core::FileUploadType                                fileUploadType,
         ::std::function<void(::UploadState, ::Realms::World)> callback
@@ -518,23 +435,14 @@ public:
 
     MCNAPI ::std::shared_ptr<::AbstractScene>
     createInGameSceneFromUrl(::std::string const& url, ::OreUI::RouteMode mode);
-#endif
 
-#if defined(LL_PLAT_C)
-    MCAPI ::std::shared_ptr<::AbstractScene>
-    createInGameScreen(::std::string const& name, ::Player& player, ::BlockPos const& pos, ::ActorUniqueID uniqueId);
-#endif
-
-#if defined(LL_PLAT_A)
-    MCNAPI ::std::shared_ptr<::AbstractScene> createInGameScreen(
-        ::std::string const&  name,
-        ::Player&             player,
-        ::BlockPos const&     pos,
-        ::ActorUniqueID const uniqueId
+    LL_PLATVAL_CA(MCAPI, MCNAPI)::std::shared_ptr<::AbstractScene> createInGameScreen(
+        ::std::string const& name,
+        ::Player&            player,
+        ::BlockPos const&    pos,
+        ::ActorUniqueID      uniqueId
     );
-#endif
 
-#if !defined(LL_PLAT_S)
     MCNAPI ::std::shared_ptr<::AbstractScene> createInventoryScreen(::CraftingType craftingType);
 
     MCNAPI ::std::shared_ptr<::AbstractScene> createInviteScreen();
@@ -590,32 +498,18 @@ public:
         ::std::string                          libraryPageDescription,
         ::std::string const&                   categoryTitle
     );
-#endif
 
-#if defined(LL_PLAT_C)
     MCNAPI ::std::shared_ptr<::AbstractScene> createLocalWorldPickerScreen(
         ::std::string const&                                  realmID,
         int                                                   slotIndex,
         ::std::function<void(::UploadState, ::Realms::World)> callbackAfterUpload
     );
-#endif
 
-#if defined(LL_PLAT_A)
-    MCNAPI ::std::shared_ptr<::AbstractScene> createLocalWorldPickerScreen(
-        ::std::string const&                                  realmID,
-        int const                                             slotIndex,
-        ::std::function<void(::UploadState, ::Realms::World)> callbackAfterUpload
-    );
-#endif
-
-#if !defined(LL_PLAT_S)
     MCNAPI ::std::shared_ptr<::MainMenuScreenModel> createMainMenuScreenModel();
 
     MCNAPI ::std::shared_ptr<::AbstractScene>
     createMakeInfiniteScreen(::LevelSummary const& editedLevel, ::StorageVersion storageVersion);
-#endif
 
-#if defined(LL_PLAT_C)
     MCNAPI ::std::shared_ptr<::AbstractScene> createManifestValidationScreen(
         ::PackManifestFactory&                                            manifestFactory,
         ::Bedrock::NotNullNonOwnerPtr<::IContentKeyProvider const> const& keyProvider,
@@ -624,20 +518,7 @@ public:
         bool                                                              packInUserDataPath,
         ::std::shared_ptr<::PackContentItem const>                        item
     );
-#endif
 
-#if defined(LL_PLAT_A)
-    MCNAPI ::std::shared_ptr<::AbstractScene> createManifestValidationScreen(
-        ::PackManifestFactory&                                            manifestFactory,
-        ::Bedrock::NotNullNonOwnerPtr<::IContentKeyProvider const> const& keyProvider,
-        ::ResourceLocation const&                                         resourceLocation,
-        ::Core::Path const&                                               originalFilePath,
-        bool                                                              packInUserDataPath,
-        ::std::shared_ptr<::PackContentItem const> const                  item
-    );
-#endif
-
-#if !defined(LL_PLAT_S)
     MCNAPI ::std::shared_ptr<::AbstractScene> createMarketplacePassPDPScreen(
         ::MarketplacePassTabIndex         tabIndex,
         ::sidebar::navigationLayout::Type sidebarLayoutType
@@ -710,14 +591,14 @@ public:
     MCNAPI ::std::shared_ptr<::AbstractScene> createOptionsScreen(
         ::SettingsTabIndex   startingTabIndex,
         bool                 navToMenuOnExit,
-        bool const           maintainOldFocus,
+        bool                 maintainOldFocus,
         ::std::string const& initialPackId,
         bool                 fullscreen,
         bool                 legacySyncOnly
     );
 #endif
 
-#if defined(LL_PLAT_C)
+#if !defined(LL_PLAT_S)
     MCNAPI ::std::shared_ptr<::AbstractScene> createOptionsScreen(
         ::LevelSummary const& levelSummary,
         ::SettingsTabIndex    startingTabIndex,
@@ -727,21 +608,7 @@ public:
         bool                  fullscreen,
         bool                  legacySyncOnly
     );
-#endif
 
-#if defined(LL_PLAT_A)
-    MCNAPI ::std::shared_ptr<::AbstractScene> createOptionsScreen(
-        ::LevelSummary const& levelSummary,
-        ::SettingsTabIndex    startingTabIndex,
-        bool                  navToMenuOnExit,
-        bool const            maintainOldFocus,
-        ::std::string const&  initialPackId,
-        bool                  fullscreen,
-        bool                  legacySyncOnly
-    );
-#endif
-
-#if !defined(LL_PLAT_S)
     MCNAPI ::std::shared_ptr<::AbstractScene> createPackSettingsScreen(::PackSettingsInfo packSettingsInfo);
 
     MCNAPI ::std::shared_ptr<::AbstractScene> createPauseScreen(bool overlaySocialDrawerOnce);
@@ -946,25 +813,13 @@ public:
 
 #if !defined(LL_PLAT_S)
     MCNAPI ::std::shared_ptr<::AbstractScene> createXblConsoleSignInScreen(::std::string const& code);
-#endif
 
-#if defined(LL_PLAT_C)
     MCNAPI ::std::shared_ptr<::AbstractScene> createXblImmediateSignInScreen(
         ::std::string const& signInSource,
         ::std::string const& redirectToRoute,
         bool                 replacePreviousRouteAfterSignIn
     );
-#endif
 
-#if defined(LL_PLAT_A)
-    MCNAPI ::std::shared_ptr<::AbstractScene> createXblImmediateSignInScreen(
-        ::std::string const& signInSource,
-        ::std::string const& redirectToRoute,
-        bool const           replacePreviousRouteAfterSignIn
-    );
-#endif
-
-#if !defined(LL_PLAT_S)
     MCNAPI ::std::shared_ptr<::AbstractScene> createXblImmediateSignInScreen(
         ::std::string const&    signInSource,
         ::std::function<void()> callBackAfterSignIn,
@@ -1020,13 +875,11 @@ public:
     MCNAPI void setIsEditorModeEnabled(bool isEditorModeEnabled);
 #endif
 
-#if defined(LL_PLAT_C)
+#if !defined(LL_PLAT_S)
     MCNAPI void setUseClientInstanceStack(bool useClientInstanceStack);
 #endif
 
 #if defined(LL_PLAT_A)
-    MCNAPI void setUseClientInstanceStack(bool const useClientInstanceStack);
-
     MCNAPI void terminateAsyncUILoading();
 #endif
 
@@ -1078,25 +931,13 @@ public:
     MCNAPI ::std::shared_ptr<::AbstractScene> $createDevConsole();
 
     MCNAPI ::std::shared_ptr<::AbstractScene> $createTabbedUpsellScreen(::TabbedUpsellScreenDefaultTab tab);
-#endif
 
-#if defined(LL_PLAT_C)
     MCNAPI ::std::shared_ptr<::AbstractScene> $createStoreDataDrivenScreen(
         ::StoreDataDrivenScreenParams const& params,
         bool                                 forceDisableProgressScreen,
         ::std::function<void()>              initializedCallback
     );
-#endif
 
-#if defined(LL_PLAT_A)
-    MCNAPI ::std::shared_ptr<::AbstractScene> $createStoreDataDrivenScreen(
-        ::StoreDataDrivenScreenParams const& params,
-        bool const                           forceDisableProgressScreen,
-        ::std::function<void()>              initializedCallback
-    );
-#endif
-
-#if !defined(LL_PLAT_S)
     MCNAPI ::std::shared_ptr<::AbstractScene> $createStartMenuScreen(bool shouldSendEvent);
 #endif
     // NOLINTEND

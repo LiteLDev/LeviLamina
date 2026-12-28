@@ -89,7 +89,6 @@ public:
         bool                          isInHandItem
     );
 
-#if defined(LL_PLAT_C)
     MCNAPI void renderInItemFrame(
         ::BaseActorRenderContext&       renderContext,
         ::dragon::RenderMetadata const& renderMetadata,
@@ -99,19 +98,6 @@ public:
         bool                            ignoreLighting,
         ::Brightness                    lightEmission
     );
-#endif
-
-#if defined(LL_PLAT_A)
-    MCNAPI void renderInItemFrame(
-        ::BaseActorRenderContext&       renderContext,
-        ::dragon::RenderMetadata const& renderMetadata,
-        ::ItemStack const&              item,
-        ::BlockSource&                  region,
-        ::BlockPos const&               pos,
-        bool                            ignoreLighting,
-        ::Brightness const              lightEmission
-    );
-#endif
     // NOLINTEND
 
 public:

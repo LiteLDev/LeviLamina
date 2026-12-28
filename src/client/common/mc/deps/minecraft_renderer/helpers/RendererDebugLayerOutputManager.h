@@ -66,13 +66,7 @@ public:
     // NOLINTBEGIN
     RendererDebugLayerOutputManager() = default;
 
-#if defined(LL_PLAT_C)
     explicit RendererDebugLayerOutputManager(ushort);
-#endif
-
-#if defined(LL_PLAT_A)
-    explicit RendererDebugLayerOutputManager(ushort const);
-#endif
     // NOLINTEND
 
 public:

@@ -40,10 +40,10 @@ public:
     // NOLINTBEGIN
 #if defined(LL_PLAT_A)
     MCNAPI void addTransition(
-        ::std::string const&  stateName,
-        ::std::string const&  expression,
-        ::MolangVersion const molangVersion,
-        bool                  createEvenIfAlreadyExists
+        ::std::string const& stateName,
+        ::std::string const& expression,
+        ::MolangVersion      molangVersion,
+        bool                 createEvenIfAlreadyExists
     );
 
     MCNAPI void setBlendTransitionTime(float time);

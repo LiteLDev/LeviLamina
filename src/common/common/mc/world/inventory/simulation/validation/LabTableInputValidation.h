@@ -16,7 +16,6 @@ class LabTableInputValidation : public ::ContainerValidationBase {
 public:
     // virtual functions
     // NOLINTBEGIN
-#if !defined(LL_PLAT_A)
     virtual bool isItemAllowedInSlot(
         ::ContainerScreenContext const& screenContext,
         int                             slot,
@@ -24,17 +23,6 @@ public:
         int                             amount,
         bool
     ) const /*override*/;
-#endif
-
-#if defined(LL_PLAT_A)
-    virtual bool isItemAllowedInSlot(
-        ::ContainerScreenContext const& screenContext,
-        int const                       slot,
-        ::ItemStackBase const&          item,
-        int const                       amount,
-        bool
-    ) const /*override*/;
-#endif
 
     virtual int getContainerSize(::ContainerScreenContext const& screenContext, ::Container const& container) const
         /*override*/;
@@ -47,7 +35,6 @@ public:
 public:
     // virtual function thunks
     // NOLINTBEGIN
-#if !defined(LL_PLAT_A)
     MCNAPI bool $isItemAllowedInSlot(
         ::ContainerScreenContext const& screenContext,
         int                             slot,
@@ -55,17 +42,6 @@ public:
         int                             amount,
         bool
     ) const;
-#endif
-
-#if defined(LL_PLAT_A)
-    MCNAPI bool $isItemAllowedInSlot(
-        ::ContainerScreenContext const& screenContext,
-        int const                       slot,
-        ::ItemStackBase const&          item,
-        int const                       amount,
-        bool
-    ) const;
-#endif
 
     MCNAPI int $getContainerSize(::ContainerScreenContext const& screenContext, ::Container const& container) const;
 

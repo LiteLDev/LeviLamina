@@ -16,7 +16,7 @@ public:
     // member functions
     // NOLINTBEGIN
 #if defined(LL_PLAT_A)
-    MCNAPI void foreachScreen(::std::function<bool(::ItemStackNetManagerScreen&)> const callback);
+    MCNAPI void foreachScreen(::std::function<bool(::ItemStackNetManagerScreen&)> callback);
 #endif
     // NOLINTEND
 

@@ -47,13 +47,7 @@ public:
 
     explicit dynamic_bitset(::Bedrock::small_vector<uchar, 48>&&);
 
-#if !defined(LL_PLAT_A)
     explicit dynamic_bitset(uint);
-#endif
-
-#if defined(LL_PLAT_A)
-    explicit dynamic_bitset(uint const);
-#endif
     // NOLINTEND
 
 public:

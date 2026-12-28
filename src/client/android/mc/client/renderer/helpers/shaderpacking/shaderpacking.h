@@ -18,13 +18,10 @@ MCNAPI ::glm::vec<4, uchar> encodeRGBM8(::glm::vec3 col);
 
 MCNAPI float packBlockLightingFlags(::shaderpacking::BlockLightingFlags flags);
 
-MCNAPI uchar packBlockSkyBrightness(uchar const block, uchar const sky);
+MCNAPI uchar packBlockSkyBrightness(uchar block, uchar sky);
 
-MCNAPI ::glm::vec2 packBrightnessPairAndMetadataToUV(
-    ::BrightnessPair const& brightnessPair,
-    bool const              ditherEnabled,
-    bool const              maskTinting
-);
+MCNAPI ::glm::vec2
+packBrightnessPairAndMetadataToUV(::BrightnessPair const& brightnessPair, bool ditherEnabled, bool maskTinting);
 
 MCNAPI ::BrightnessPair unpackBrightnessPairFromBrightnessPairAndMetadataUV(::glm::vec2 const& uv);
 // NOLINTEND

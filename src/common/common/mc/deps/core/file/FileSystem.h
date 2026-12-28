@@ -258,7 +258,6 @@ public:
         ::Core::FileSystemImpl*                                 transaction
     ) = 0;
 
-#if !defined(LL_PLAT_A)
     virtual ::Core::Result _copyFilesWithLimit(
         ::Core::PathView                                  from,
         ::Core::PathView                                  to,
@@ -269,20 +268,6 @@ public:
             ::Core::Result(::Core::PathView, ::Core::PathView, ::Core::FileSystem::FileTransferProgress&)> const&
             fileTransferFunction
     ) = 0;
-#endif
-
-#if defined(LL_PLAT_A)
-    virtual ::Core::Result _copyFilesWithLimit(
-        ::Core::PathView                                  from,
-        ::Core::PathView                                  to,
-        ::std::vector<::Core::FileSystem::BasicFileData>& files,
-        uint64&                                           currentFileBytesWritten,
-        uint64 const                                      transactionLimit,
-        ::std::function<
-            ::Core::Result(::Core::PathView, ::Core::PathView, ::Core::FileSystem::FileTransferProgress&)> const&
-            fileTransferFunction
-    ) = 0;
-#endif
 
     virtual ::Core::Result _copyFlatFile(
         ::Core::PathView                           flatFileParentDirectory,

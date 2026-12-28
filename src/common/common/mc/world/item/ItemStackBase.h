@@ -70,8 +70,10 @@ public:
     LLNDAPI short       getId() const;
     LLNDAPI short       getAuxValue() const;
     LLAPI void          setDamageValue(short newDamage);
-    inline void         add(int count) { set(mCount + count); }
-    inline void         remove(int count) { set(mCount - count); }
+#if !defined(LL_PLAT_A)
+    inline void add(int count) { set(mCount + count); }
+    inline void remove(int count) { set(mCount - count); }
+#endif
 
 
 public:
@@ -108,7 +110,7 @@ public:
 
     virtual void reinit(::Block const& block, int count) = 0;
 
-    virtual void reinit(::std::string_view const name, int count, int auxValue) = 0;
+    virtual void reinit(::std::string_view name, int count, int auxValue) = 0;
 
     virtual void setNull(::std::optional<::std::string> reason);
 
@@ -165,6 +167,10 @@ public:
 
     MCAPI void _updateCompareHashes();
 
+#if defined(LL_PLAT_A)
+    MCNAPI void add(int inCount);
+#endif
+
     LL_PLATVAL_CA(MCAPI, MCNAPI) bool addComponents(::Json::Value const& root, ::std::string& errorMsg);
 
     LL_PLATVAL_CA(MCAPI, MCNAPI) void addCustomUserData(::ContainerComponent const& containerComponent);
@@ -200,9 +206,14 @@ public:
     LL_PLATVAL_CA(MCAPI, MCNAPI)::std::optional<::std::variant<double, float, bool, ::std::string, ::Vec3>>
     getDynamicProperty(::std::string const& key, ::std::string const& collectionName) const;
 
-#ifdef LL_PLAT_C
-    MCAPI ::Bedrock::Safety::RedactableString getFormattedHovertext(::Level& level, bool showCategory) const;
+#if !defined(LL_PLAT_S)
+    LL_PLATVAL_CA(MCAPI, MCNAPI)::Bedrock::Safety::RedactableString getFormattedHovertext(
+        ::Level& level,
+        bool     showCategory
+    ) const;
+#endif
 
+#ifdef LL_PLAT_C
     MCAPI ::std::string getHoverName() const;
 #endif
 
@@ -301,6 +312,10 @@ public:
 
     LL_PLATVAL_CA(MCAPI, MCNAPI)::ItemStackBase& operator=(::ItemStackBase const& rhs);
 
+#if defined(LL_PLAT_A)
+    MCNAPI void remove(int inCount);
+#endif
+
     LL_PLATVAL_CA(MCAPI, MCNAPI) void resetHoverName();
 
     LL_PLATVAL_CA(MCAPI, MCNAPI)
@@ -316,7 +331,7 @@ public:
 
     MCNAPI void serializeComponents(::IDataOutput& output) const;
 
-    MCAPI void set(int inCount);
+    LL_PLATVAL_CA(MCAPI, MCNAPI) void set(int inCount);
 
     MCNAPI void setChargedItem(::ItemInstance const& instance, bool isSwapping);
 

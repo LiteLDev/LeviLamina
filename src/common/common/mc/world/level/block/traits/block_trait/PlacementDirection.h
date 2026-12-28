@@ -250,21 +250,9 @@ public:
 public:
     // special member functions without symbols
     // NOLINTBEGIN
-#if !defined(LL_PLAT_A)
     PlacementDirection(bool, bool, bool, bool, float);
-#endif
 
-#if defined(LL_PLAT_A)
-    PlacementDirection(bool, bool, bool, bool, float const);
-#endif
-
-#if !defined(LL_PLAT_A)
     PlacementDirection(::BlockTrait::PlacementDirection::EnabledStates const&, float);
-#endif
-
-#if defined(LL_PLAT_A)
-    PlacementDirection(::BlockTrait::PlacementDirection::EnabledStates const&, float const);
-#endif
     // NOLINTEND
 
 public:

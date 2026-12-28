@@ -245,13 +245,7 @@ public:
 
     virtual void onDimensionChanged(::Player& player) /*override*/;
 
-#if defined(LL_PLAT_C)
     virtual void recalculateRenderDistance(float renderDistanceScalar) /*override*/;
-#endif
-
-#if defined(LL_PLAT_A)
-    virtual void recalculateRenderDistance(float const renderDistanceScalar) /*override*/;
-#endif
 
     virtual void preRenderUpdate(
         ::ScreenContext&                        screenContext,
@@ -275,13 +269,7 @@ public:
 
     virtual bool getForceFog(::Actor const& cameraActor) const /*override*/;
 
-#if defined(LL_PLAT_C)
     virtual void setupFog(::ScreenContext& screenContext, float skyIntensityOverride) /*override*/;
-#endif
-
-#if defined(LL_PLAT_A)
-    virtual void setupFog(::ScreenContext& screenContext, float const skyIntensityOverride) /*override*/;
-#endif
 
     virtual void levelEvent(::SharedTypes::Legacy::LevelEvent type, ::Vec3 const& pos, int data) /*override*/;
 
@@ -366,7 +354,6 @@ public:
 
     MCNAPI void _crack(::BlockSource& region, ::Block const& block, ::BlockPos const& inPos, uchar face);
 
-#if defined(LL_PLAT_C)
     MCNAPI void _renderHighlightSelection(
         ::BaseActorRenderContext& renderContext,
         ::BlockSource&            region,
@@ -375,18 +362,6 @@ public:
         bool                      renderSecondPart,
         bool                      fancyGraphics
     ) const;
-#endif
-
-#if defined(LL_PLAT_A)
-    MCNAPI void _renderHighlightSelection(
-        ::BaseActorRenderContext& renderContext,
-        ::BlockSource&            region,
-        ::Block const&            block,
-        ::BlockPos const&         pos,
-        bool                      renderSecondPart,
-        bool const                fancyGraphics
-    ) const;
-#endif
 
     LL_PLATVAL_SC(MCNAPI, MCAPI)
     void _renderOutlineSelection(
@@ -483,33 +458,19 @@ public:
     MCNAPI void removeDestroyBlock(::BlockPos const& tp);
 #endif
 
-#if defined(LL_PLAT_C)
-    MCAPI void renderHitSelect(
+    LL_PLATVAL_SC(MCNAPI, MCAPI)
+    void renderHitSelect(
         ::BaseActorRenderContext& renderContext,
         ::BlockSource&            region,
         ::BlockPos const&         pos,
         bool                      fancyGraphics
     ) const;
-#endif
 
 #if defined(LL_PLAT_A)
-    MCNAPI void renderHitSelect(
-        ::BaseActorRenderContext& renderContext,
-        ::BlockSource&            region,
-        ::BlockPos const&         pos,
-        bool const                fancyGraphics
-    ) const;
-
     MCNAPI void setItemInHandRenderingParameters(::mce::Camera& camera);
 #endif
 
-#if defined(LL_PLAT_C)
-    MCAPI void setupCamera(::mce::Camera& camera, float);
-#endif
-
-#if defined(LL_PLAT_A)
-    MCNAPI void setupCamera(::mce::Camera& camera, float const);
-#endif
+    LL_PLATVAL_SC(MCNAPI, MCAPI) void setupCamera(::mce::Camera& camera, float);
 
     MCNAPI void stopMusic();
 
@@ -612,13 +573,7 @@ public:
 
     MCNAPI void $onDimensionChanged(::Player& player);
 
-#if defined(LL_PLAT_C)
     MCNAPI void $recalculateRenderDistance(float renderDistanceScalar);
-#endif
-
-#if defined(LL_PLAT_A)
-    MCNAPI void $recalculateRenderDistance(float const renderDistanceScalar);
-#endif
 
     LL_PLATVAL_SC(MCNAPI, MCAPI)
     void $preRenderUpdate(
@@ -641,13 +596,7 @@ public:
 
     MCNAPI bool $getForceFog(::Actor const& cameraActor) const;
 
-#if defined(LL_PLAT_C)
-    MCAPI void $setupFog(::ScreenContext& screenContext, float skyIntensityOverride);
-#endif
-
-#if defined(LL_PLAT_A)
-    MCNAPI void $setupFog(::ScreenContext& screenContext, float const skyIntensityOverride);
-#endif
+    LL_PLATVAL_SC(MCNAPI, MCAPI) void $setupFog(::ScreenContext& screenContext, float skyIntensityOverride);
 
     MCNAPI void $levelEvent(::SharedTypes::Legacy::LevelEvent type, ::Vec3 const& pos, int data);
 

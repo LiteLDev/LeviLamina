@@ -96,15 +96,8 @@ public:
 
     MCNAPI ~ServerWorldJoiner();
 
-#if defined(LL_PLAT_C)
     MCNAPI ::Social::GameConnectionInfo
     _getGameConnectionInfo(::NetworkWorldInfo& world, ::World::ServerWorldJoiner::ServerType serverType);
-#endif
-
-#if defined(LL_PLAT_A)
-    MCNAPI ::Social::GameConnectionInfo
-    _getGameConnectionInfo(::NetworkWorldInfo& world, ::World::ServerWorldJoiner::ServerType const serverType);
-#endif
 
     MCNAPI ::Bedrock::Threading::Async<::World::JoinServerWorldResult> _joinExperienceWorld(
         ::ExperienceJoinRequestInfo const& connectionData,
@@ -116,7 +109,6 @@ public:
         ::std::function<void(::World::JoinServerWorldResult)> onCompleteCallback
     );
 
-#if defined(LL_PLAT_C)
     MCNAPI void _joinNetworkWorld(
         ::NetworkWorldInfo&                                                             world,
         ::World::ServerWorldJoiner::ServerType                                          serverType,
@@ -125,18 +117,6 @@ public:
         ::std::function<void()>                                                         onJoinServerCancelled,
         ::std::function<void(::World::JoinServerWorldResult)>                           onErrorCallback
     );
-#endif
-
-#if defined(LL_PLAT_A)
-    MCNAPI void _joinNetworkWorld(
-        ::NetworkWorldInfo&                                                             world,
-        ::World::ServerWorldJoiner::ServerType const                                    serverType,
-        ::std::optional<::World::RecentlyPlayedPendingTargetData>                       recentlyPlayedTarget,
-        ::std::function<void(::std::deque<::std::unique_ptr<::ProgressHandler>>, bool)> onJoinServerCompleted,
-        ::std::function<void()>                                                         onJoinServerCancelled,
-        ::std::function<void(::World::JoinServerWorldResult)>                           onErrorCallback
-    );
-#endif
 
 #if defined(LL_PLAT_C)
     MCNAPI void joinExternalNetworkWorld(
@@ -144,23 +124,15 @@ public:
         ::std::function<void(::std::deque<::std::unique_ptr<::ProgressHandler>>, bool)> onJoinServerCompleted,
         ::std::function<void(::World::JoinServerWorldResult)>                           onErrorCallback
     );
+#endif
 
-    MCAPI void joinExternalServer(
+    LL_PLATVAL_SC(MCNAPI, MCAPI)
+    void joinExternalServer(
         ::std::string const&                                  server,
         ushort                                                port,
         ::std::string const&                                  externalServerName,
         ::std::function<void(::World::JoinServerWorldResult)> onErrorCallback
     );
-#endif
-
-#if defined(LL_PLAT_A)
-    MCNAPI void joinExternalServer(
-        ::std::string const&                                  server,
-        ushort const                                          port,
-        ::std::string const&                                  externalServerName,
-        ::std::function<void(::World::JoinServerWorldResult)> onErrorCallback
-    );
-#endif
 
     MCNAPI void joinFriendServerWorld(
         ::Network::ServerID const&                            serverId,
@@ -200,7 +172,7 @@ public:
         ::World::FriendServerWorldList&                                          friendServerWorldList,
         ::World::LanServerWorldList&                                             lanServerWorldList,
         ::World::ThirdPartyWorldList&                                            thirdPartyWorldList,
-        bool const                                                               isEduMode,
+        bool                                                                     isEduMode,
         ::Bedrock::NotNullNonOwnerPtr<::ExperienceSystemsManager> const&         experienceSystemsManager,
         ::std::function<::Bedrock::NonOwnerPointer<::Parties::IPartyProvider>()> getPartyProvider,
         ::OreUI::Router&                                                         router,

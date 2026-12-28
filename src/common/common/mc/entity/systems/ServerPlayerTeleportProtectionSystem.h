@@ -21,7 +21,6 @@ namespace ServerPlayerTeleportProtectionSystem {
 
 // functions
 // NOLINTBEGIN
-#if !defined(LL_PLAT_A)
 MCNAPI void tickTeleportProtection(
     ::StrictEntityContext const&                                 context,
     ::StateVectorComponent const&                                stateVector,
@@ -32,20 +31,8 @@ MCNAPI void tickTeleportProtection(
                                modifier,
     ::IConstBlockSource const& region
 );
-#endif
 
 #if defined(LL_PLAT_A)
-MCNAPI void tickTeleportProtection(
-    ::StrictEntityContext const&                                       context,
-    ::StateVectorComponent const&                                      stateVector,
-    ::ServerPlayerMovementComponent&                                   serverPlayerMovement,
-    ::ServerPlayerTeleportingFlagComponent&                            serverPlayerTeleporting,
-    ::Optional<::InvalidChunkFoundWhileTeleportingFlagComponent> const hadInvalidChunkFound,
-    ::EntityModifier<::InvalidChunkFoundWhileTeleportingFlagComponent, ::ServerPlayerTeleportingFlagComponent> const&
-                               modifier,
-    ::IConstBlockSource const& region
-);
-
 MCNAPI ::TickingSystemWithInfo createSystem();
 #endif
 // NOLINTEND

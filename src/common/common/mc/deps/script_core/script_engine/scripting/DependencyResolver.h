@@ -41,7 +41,7 @@ public:
 #if defined(LL_PLAT_A)
     MCNAPI ::std::vector<::Scripting::ModuleDescriptor> _getDependencyChain(
         ::Scripting::ModuleDescriptor const& firstRequest,
-        ::mce::UUID const                    originalRequestorUUID,
+        ::mce::UUID                          originalRequestorUUID,
         ::std::unordered_map<::Scripting::VersionRequestKey, ::std::vector<::Scripting::VersionRequestedBy>> const&
             versionRequestTable
     ) const;

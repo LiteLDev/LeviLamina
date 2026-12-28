@@ -221,25 +221,11 @@ public:
 
     MCNAPI void clearScreenshotsCache();
 
-#if defined(LL_PLAT_C)
     MCNAPI ::std::shared_ptr<::CatalogCollection>
     createCatalogCollection(::StoreSearchQuery const& query, int maxVisibleOffers);
-#endif
 
-#if defined(LL_PLAT_A)
-    MCNAPI ::std::shared_ptr<::CatalogCollection>
-    createCatalogCollection(::StoreSearchQuery const& query, int const maxVisibleOffers);
-#endif
-
-#if defined(LL_PLAT_C)
     MCNAPI ::std::shared_ptr<::CatalogCollection>
     createCatalogCollection(::std::vector<::std::shared_ptr<::SearchQuery>> const& queries, int maxVisibleOffers);
-#endif
-
-#if defined(LL_PLAT_A)
-    MCNAPI ::std::shared_ptr<::CatalogCollection>
-    createCatalogCollection(::std::vector<::std::shared_ptr<::SearchQuery>> const& queries, int const maxVisibleOffers);
-#endif
 
     MCNAPI ::std::vector<::EduLibraryCategory> createLibraryCategoryPage(::std::vector<::std::string> const& pages);
 
@@ -274,18 +260,18 @@ public:
     MCNAPI void fireEventRealmDownload(
         ::std::string const& correlationId,
         ::std::string const& downloadStage,
-        int const            errorCode,
-        int const            realmId,
-        int const            fileSizeKB
+        int                  errorCode,
+        int                  realmId,
+        int                  fileSizeKB
     );
 
     MCNAPI void fireEventRealmUpload(
         ::std::string const& correlationId,
         ::std::string const& uploadStage,
-        int const            errorCode,
-        int const            realmId,
-        int const            fileSizeKB,
-        bool const           isPack
+        int                  errorCode,
+        int                  realmId,
+        int                  fileSizeKB,
+        bool                 isPack
     );
 
     MCNAPI void fireEventUnfulfilledPurchaseFound(::PlatformOfferPurchaseDetails& unfulfilledPurchase);
@@ -398,13 +384,7 @@ public:
         ::std::function<void(::LevelSummary*, ::InstantiationResult)> callback
     );
 
-#if defined(LL_PLAT_C)
     MCNAPI bool isAbleToFetch(bool signInFailed) const;
-#endif
-
-#if defined(LL_PLAT_A)
-    MCNAPI bool isAbleToFetch(bool const signInFailed) const;
-#endif
 
     MCNAPI bool isAppStoreReady() const;
 
@@ -529,7 +509,6 @@ public:
 
     MCNAPI void navigateToFeaturedWorld();
 
-#if defined(LL_PLAT_C)
     MCNAPI void navigateToFileDownloadScreenAsync(
         uint64                      estimatedDiskWriteSize,
         ::std::string const&        realmID,
@@ -539,19 +518,8 @@ public:
         ::std::string const&        realmVersionName,
         ::std::function<void(bool)> callback
     );
-#endif
 
 #if defined(LL_PLAT_A)
-    MCNAPI void navigateToFileDownloadScreenAsync(
-        uint64                      estimatedDiskWriteSize,
-        ::std::string const&        realmID,
-        int const                   slotIndex,
-        ::std::string const&        realmName,
-        ::std::string const&        realmVersion,
-        ::std::string const&        realmVersionName,
-        ::std::function<void(bool)> callback
-    );
-
     MCNAPI void navigateToGammaCalibrationScreen();
 #endif
 
@@ -580,21 +548,13 @@ public:
         ::std::string const&                   categoryTitle
     );
 
-#if defined(LL_PLAT_C)
     MCNAPI void navigateToLocalWorldPickerScreen(
         ::std::string const&                                  realmID,
         int                                                   slotIndex,
         ::std::function<void(::UploadState, ::Realms::World)> callback
     );
-#endif
 
 #if defined(LL_PLAT_A)
-    MCNAPI void navigateToLocalWorldPickerScreen(
-        ::std::string const&                                  realmID,
-        int const                                             slotIndex,
-        ::std::function<void(::UploadState, ::Realms::World)> callback
-    );
-
     MCNAPI void navigateToMakeInfiniteScreen(::LevelSummary const& editedLevel, ::StorageVersion storageVersion);
 #endif
 

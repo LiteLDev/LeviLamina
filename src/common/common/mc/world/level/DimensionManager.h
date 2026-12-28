@@ -75,18 +75,13 @@ public:
 #if defined(LL_PLAT_A)
     MCNAPI bool _registerCustomDimensionWithAll(
         ::std::string_view                                     name,
-        ::DimensionType const                                  type,
+        ::DimensionType                                        type,
         ::DimensionDefinitionGroup::DimensionDefinition const& jsonDef
     );
 #endif
 
-#if !defined(LL_PLAT_A)
-    MCAPI void _registerCustomDimensionWithFactory(::std::string_view name, ::DimensionType type);
-#endif
-
-#if defined(LL_PLAT_A)
-    MCNAPI void _registerCustomDimensionWithFactory(::std::string_view name, ::DimensionType const type);
-#endif
+    LL_PLATVAL_CA(MCAPI, MCNAPI)
+    void _registerCustomDimensionWithFactory(::std::string_view name, ::DimensionType type);
 
 #if !defined(LL_PLAT_A)
     MCAPI bool _registerDimensionWithDimensionDefinitionGroup(
@@ -100,7 +95,7 @@ public:
 #endif
 
 #if defined(LL_PLAT_A)
-    MCNAPI void clientRegisterCustomDimension(::std::string_view name, ::DimensionType const type);
+    MCNAPI void clientRegisterCustomDimension(::std::string_view name, ::DimensionType type);
 #endif
 
     MCNAPI void forEachDimension(::std::function<bool(::Dimension const&)> callback) const;
@@ -120,26 +115,19 @@ public:
     getDimensionDefinition(::std::string const& dimensionName) const;
 #endif
 
-#if defined(LL_PLAT_C)
+#if !defined(LL_PLAT_S)
     MCNAPI ::std::optional<::DimensionDefinitionGroup::DimensionDefinition>
     getDimensionDefinition(::DimensionType dimensionType) const;
 #endif
 
 #if defined(LL_PLAT_A)
-    MCNAPI ::std::optional<::DimensionDefinitionGroup::DimensionDefinition>
-    getDimensionDefinition(::DimensionType const dimensionType) const;
-
     MCNAPI ::DimensionDefinitionGroup& getDimensionDefinitionGroup();
 #endif
 
-#if !defined(LL_PLAT_A)
-    MCAPI ::std::string getDimensionIdentifier(::DimensionType type) const;
-#endif
+    LL_PLATVAL_CA(MCAPI, MCNAPI)::std::string getDimensionIdentifier(::DimensionType type) const;
 
 #if defined(LL_PLAT_A)
-    MCNAPI ::std::string getDimensionIdentifier(::DimensionType const type) const;
-
-    MCNAPI ::std::string getDimensionName(::DimensionType const type) const;
+    MCNAPI ::std::string getDimensionName(::DimensionType type) const;
 #endif
 
     LL_PLATVAL_CA(MCAPI, MCNAPI)::WeakRef<::Dimension> getOrCreateDimension(::std::string_view dimensionName);
@@ -151,7 +139,7 @@ public:
 
     MCNAPI bool hasDimensions() const;
 
-    MCNAPI bool isDimensionTypeActive(::DimensionType const type) const;
+    MCNAPI bool isDimensionTypeActive(::DimensionType type) const;
 
     MCNAPI void registerCommandAutofill(::std::vector<::std::pair<::std::string, ::DimensionType>>& list) const;
 #endif

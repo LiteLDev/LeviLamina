@@ -76,23 +76,12 @@ public:
     MCNAPI void
     _addPropertyMetadata(::std::string const& name, bool clientSync, ::PropertyMetadata::ContainedType propertyType);
 
-#if !defined(LL_PLAT_A)
     MCNAPI bool _loadPropertyFromJson(
         ::std::string const& name,
         ::Json::Value const& propertyNode,
         ::MolangVersion      molangVersion,
         bool                 clientSync
     );
-#endif
-
-#if defined(LL_PLAT_A)
-    MCNAPI bool _loadPropertyFromJson(
-        ::std::string const&  name,
-        ::Json::Value const&  propertyNode,
-        ::MolangVersion const molangVersion,
-        bool                  clientSync
-    );
-#endif
 
 #if !defined(LL_PLAT_S)
     MCNAPI void _reserveSpaceForTypes(::std::vector<uint64> const& typeCounts);
@@ -110,13 +99,7 @@ public:
 
     MCNAPI int getDefaultIntValue(uint64 intArrayIndex, ::RenderParams& renderParams) const;
 
-#if !defined(LL_PLAT_A)
     MCNAPI ::PropertyMetadata const* getPropertyMetadata(uint64 propertyNameHash) const;
-#endif
-
-#if defined(LL_PLAT_A)
-    MCNAPI ::PropertyMetadata const* getPropertyMetadata(uint64 const propertyNameHash) const;
-#endif
 
 #if !defined(LL_PLAT_A)
     MCNAPI ::PropertyMetadata const* getPropertyMetadataByString(::std::string const& propertyName) const;

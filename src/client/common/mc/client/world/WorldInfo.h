@@ -31,9 +31,9 @@ public:
 
     MCNAPI bool isValid() const;
 
-    MCNAPI void setStatus(::WorldInfo::Status const status);
+    MCNAPI void setStatus(::WorldInfo::Status status);
 
-    MCNAPI void setWorldType(::WorldInfoType const worldInfoType);
+    MCNAPI void setWorldType(::WorldInfoType worldInfoType);
 #endif
     // NOLINTEND
 

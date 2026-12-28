@@ -31,12 +31,6 @@ public:
     // NOLINTBEGIN
     GainedRaidOmenAtPositionComponent() = default;
 
-#if !defined(LL_PLAT_A)
     explicit GainedRaidOmenAtPositionComponent(::BlockPos);
-#endif
-
-#if defined(LL_PLAT_A)
-    explicit GainedRaidOmenAtPositionComponent(::BlockPos const);
-#endif
     // NOLINTEND
 };

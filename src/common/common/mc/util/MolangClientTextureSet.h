@@ -103,49 +103,22 @@ public:
     MCNAPI MolangClientTextureSet();
 #endif
 
-#if defined(LL_PLAT_C)
+#if !defined(LL_PLAT_S)
     MCNAPI MolangClientTextureSet(::HashedString const& name, ::mce::TexturePtr colorTexturePtr);
-#endif
 
-#if defined(LL_PLAT_A)
-    MCNAPI MolangClientTextureSet(::HashedString const& name, ::mce::TexturePtr const colorTexturePtr);
-#endif
-
-#if defined(LL_PLAT_C)
     MCNAPI MolangClientTextureSet(
         ::HashedString const& name,
         ::mce::TexturePtr     colorTexturePtr,
         ::mce::TexturePtr     mersTexturePtr
     );
-#endif
 
-#if defined(LL_PLAT_A)
-    MCNAPI MolangClientTextureSet(
-        ::HashedString const&   name,
-        ::mce::TexturePtr const colorTexturePtr,
-        ::mce::TexturePtr const mersTexturePtr
-    );
-#endif
-
-#if defined(LL_PLAT_C)
     MCNAPI MolangClientTextureSet(
         ::HashedString const& name,
         ::mce::TexturePtr     colorTexturePtr,
         ::mce::TexturePtr     mersTexturePtr,
         ::mce::TexturePtr     normalTexturePtr
     );
-#endif
 
-#if defined(LL_PLAT_A)
-    MCNAPI MolangClientTextureSet(
-        ::HashedString const&   name,
-        ::mce::TexturePtr const colorTexturePtr,
-        ::mce::TexturePtr const mersTexturePtr,
-        ::mce::TexturePtr const normalTexturePtr
-    );
-#endif
-
-#if defined(LL_PLAT_C)
     MCNAPI MolangClientTextureSet(
         ::HashedString const& name,
         ::mce::TexturePtr     colorTexturePtr,
@@ -154,20 +127,7 @@ public:
         ::mce::TexturePtr     normalTexturePtr,
         ::NormalTextureMode   normalTextureMode
     );
-#endif
 
-#if defined(LL_PLAT_A)
-    MCNAPI MolangClientTextureSet(
-        ::HashedString const&     name,
-        ::mce::TexturePtr const   colorTexturePtr,
-        ::mce::TexturePtr const   mersTexturePtr,
-        ::MERSTextureMode const   mersTextureMode,
-        ::mce::TexturePtr const   normalTexturePtr,
-        ::NormalTextureMode const normalTextureMode
-    );
-#endif
-
-#if defined(LL_PLAT_C)
     MCNAPI MolangClientTextureSet(
         ::HashedString const&                     name,
         ::mce::TexturePtr                         colorTexturePtr,
@@ -177,21 +137,7 @@ public:
         ::NormalTextureMode                       normalTextureMode,
         ::std::optional<::MERSUniformData> const& uniformData
     );
-#endif
 
-#if defined(LL_PLAT_A)
-    MCNAPI MolangClientTextureSet(
-        ::HashedString const&                     name,
-        ::mce::TexturePtr const                   colorTexturePtr,
-        ::mce::TexturePtr const                   mersTexturePtr,
-        ::MERSTextureMode const                   mersTextureMode,
-        ::mce::TexturePtr const                   normalTexturePtr,
-        ::NormalTextureMode const                 normalTextureMode,
-        ::std::optional<::MERSUniformData> const& uniformData
-    );
-#endif
-
-#if !defined(LL_PLAT_S)
     LL_PLATVAL_CA(MCAPI, MCNAPI) MolangClientTextureSet(::MolangClientTextureSet const& rhs);
 
     LL_PLATVAL_CA(MCAPI, MCNAPI) ~MolangClientTextureSet();
@@ -249,46 +195,19 @@ public:
     MCNAPI void* $constructor();
 #endif
 
-#if defined(LL_PLAT_C)
+#if !defined(LL_PLAT_S)
     MCNAPI void* $constructor(::HashedString const& name, ::mce::TexturePtr colorTexturePtr);
-#endif
 
-#if defined(LL_PLAT_A)
-    MCNAPI void* $constructor(::HashedString const& name, ::mce::TexturePtr const colorTexturePtr);
-#endif
-
-#if defined(LL_PLAT_C)
     MCNAPI void*
     $constructor(::HashedString const& name, ::mce::TexturePtr colorTexturePtr, ::mce::TexturePtr mersTexturePtr);
-#endif
 
-#if defined(LL_PLAT_A)
-    MCNAPI void* $constructor(
-        ::HashedString const&   name,
-        ::mce::TexturePtr const colorTexturePtr,
-        ::mce::TexturePtr const mersTexturePtr
-    );
-#endif
-
-#if defined(LL_PLAT_C)
     MCNAPI void* $constructor(
         ::HashedString const& name,
         ::mce::TexturePtr     colorTexturePtr,
         ::mce::TexturePtr     mersTexturePtr,
         ::mce::TexturePtr     normalTexturePtr
     );
-#endif
 
-#if defined(LL_PLAT_A)
-    MCNAPI void* $constructor(
-        ::HashedString const&   name,
-        ::mce::TexturePtr const colorTexturePtr,
-        ::mce::TexturePtr const mersTexturePtr,
-        ::mce::TexturePtr const normalTexturePtr
-    );
-#endif
-
-#if defined(LL_PLAT_C)
     MCNAPI void* $constructor(
         ::HashedString const& name,
         ::mce::TexturePtr     colorTexturePtr,
@@ -297,20 +216,7 @@ public:
         ::mce::TexturePtr     normalTexturePtr,
         ::NormalTextureMode   normalTextureMode
     );
-#endif
 
-#if defined(LL_PLAT_A)
-    MCNAPI void* $constructor(
-        ::HashedString const&     name,
-        ::mce::TexturePtr const   colorTexturePtr,
-        ::mce::TexturePtr const   mersTexturePtr,
-        ::MERSTextureMode const   mersTextureMode,
-        ::mce::TexturePtr const   normalTexturePtr,
-        ::NormalTextureMode const normalTextureMode
-    );
-#endif
-
-#if defined(LL_PLAT_C)
     MCNAPI void* $constructor(
         ::HashedString const&                     name,
         ::mce::TexturePtr                         colorTexturePtr,
@@ -320,21 +226,7 @@ public:
         ::NormalTextureMode                       normalTextureMode,
         ::std::optional<::MERSUniformData> const& uniformData
     );
-#endif
 
-#if defined(LL_PLAT_A)
-    MCNAPI void* $constructor(
-        ::HashedString const&                     name,
-        ::mce::TexturePtr const                   colorTexturePtr,
-        ::mce::TexturePtr const                   mersTexturePtr,
-        ::MERSTextureMode const                   mersTextureMode,
-        ::mce::TexturePtr const                   normalTexturePtr,
-        ::NormalTextureMode const                 normalTextureMode,
-        ::std::optional<::MERSUniformData> const& uniformData
-    );
-#endif
-
-#if !defined(LL_PLAT_S)
     LL_PLATVAL_CA(MCAPI, MCNAPI) void* $constructor(::MolangClientTextureSet const& rhs);
 #endif
     // NOLINTEND

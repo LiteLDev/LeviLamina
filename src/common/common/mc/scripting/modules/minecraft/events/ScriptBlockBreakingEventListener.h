@@ -56,15 +56,8 @@ public:
 
     MCNAPI ~ScriptBlockBreakingEventListener();
 
-#if !defined(LL_PLAT_A)
     MCNAPI void _flushPlayerBreaking(::Player& player, int previousProgress);
-#endif
 
-#if defined(LL_PLAT_A)
-    MCNAPI void _flushPlayerBreaking(::Player& player, int const previousProgress);
-#endif
-
-#if !defined(LL_PLAT_A)
     MCNAPI void _startBreakingBlock(
         ::Player&         player,
         ::BlockPos const& blockPos,
@@ -72,34 +65,25 @@ public:
         uchar             face,
         int               previousProgress
     );
-#endif
 
 #if defined(LL_PLAT_A)
-    MCNAPI void _startBreakingBlock(
-        ::Player&         player,
-        ::BlockPos const& blockPos,
-        ::Block const&    hitBlock,
-        uchar const       face,
-        int const         previousProgress
-    );
-
     MCNAPI void onBlockBreakingContinued(
         ::Player&         player,
         ::BlockPos const& blockPos,
         ::Block const&    hitBlock,
-        uchar const       face,
-        int const         previousProgress
+        uchar             face,
+        int               previousProgress
     );
 
     MCNAPI void onBlockBreakingStarted(
         ::Player&         player,
         ::BlockPos const& blockPos,
         ::Block const&    hitBlock,
-        uchar const       face,
-        int const         previousProgress
+        uchar             face,
+        int               previousProgress
     );
 
-    MCNAPI void onBlockBreakingStopped(::Player& player, int const progress);
+    MCNAPI void onBlockBreakingStopped(::Player& player, int progress);
 #endif
 
     MCNAPI void onBreakBlock(::Player& player);

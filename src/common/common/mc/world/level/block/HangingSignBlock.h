@@ -56,7 +56,7 @@ public:
 #if defined(LL_PLAT_A)
     MCNAPI HangingSignBlock(::std::string const& nameId, int id, bool onGround, ::SignBlock::SignType signType);
 
-    MCNAPI bool _canAttachTo(::BlockSource& region, ::BlockPos const attachPos, uchar attachFace, uchar ourFace) const;
+    MCNAPI bool _canAttachTo(::BlockSource& region, ::BlockPos attachPos, uchar attachFace, uchar ourFace) const;
 #endif
     // NOLINTEND
 

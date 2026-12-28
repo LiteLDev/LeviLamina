@@ -31,13 +31,7 @@ public:
 public:
     // member functions
     // NOLINTBEGIN
-#if defined(LL_PLAT_C)
     MCNAPI explicit ProfanityFilterFacet(::Bedrock::NotNullNonOwnerPtr<::ProfanityContext> profanityContext);
-#endif
-
-#if defined(LL_PLAT_A)
-    MCNAPI explicit ProfanityFilterFacet(::Bedrock::NotNullNonOwnerPtr<::ProfanityContext> const profanityContext);
-#endif
 
     MCNAPI bool isProfanityInString(::std::string const& stringToCheck) const;
     // NOLINTEND
@@ -57,13 +51,7 @@ public:
 public:
     // constructor thunks
     // NOLINTBEGIN
-#if defined(LL_PLAT_C)
     MCNAPI void* $constructor(::Bedrock::NotNullNonOwnerPtr<::ProfanityContext> profanityContext);
-#endif
-
-#if defined(LL_PLAT_A)
-    MCNAPI void* $constructor(::Bedrock::NotNullNonOwnerPtr<::ProfanityContext> const profanityContext);
-#endif
     // NOLINTEND
 
 public:

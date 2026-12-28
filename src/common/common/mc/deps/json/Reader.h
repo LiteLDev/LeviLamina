@@ -155,13 +155,7 @@ public:
 
     MCNAPI bool parse(char const* beginDoc, char const* endDoc, ::Json::Value& root, bool);
 
-#if !defined(LL_PLAT_A)
     MCNAPI bool parse(char const* originalBegin, uint64 length, ::Json::Value& root, bool collectComments);
-#endif
-
-#if defined(LL_PLAT_A)
-    MCNAPI bool parse(char const* originalBegin, uint64 const length, ::Json::Value& root, bool collectComments);
-#endif
 
     MCNAPI bool parse(::std::istream& sin, ::Json::Value& root, bool collectComments);
 

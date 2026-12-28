@@ -83,7 +83,6 @@ public:
 
     MCNAPI void clearMeshData();
 
-#if defined(LL_PLAT_C)
     MCNAPI ::ChunkLayerRenderObject createLayerRenderObject(
         ::TerrainLayer const&     layer,
         ::TerrainLayerLOD         layerLOD,
@@ -92,18 +91,8 @@ public:
         uint                      visibleCameraMask,
         ::RangeIndices            indices
     ) const;
-#endif
 
 #if defined(LL_PLAT_A)
-    MCNAPI ::ChunkLayerRenderObject createLayerRenderObject(
-        ::TerrainLayer const&     layer,
-        ::TerrainLayerLOD const   layerLOD,
-        ::mce::MaterialPtr const& material,
-        uint64                    chunkIndex,
-        uint                      visibleCameraMask,
-        ::RangeIndices            indices
-    ) const;
-
     MCNAPI bool currentGeometryHasSortedLayers() const;
 
     MCNAPI bool doesCurrentRenderChunkGeometryExist() const;
@@ -123,7 +112,7 @@ public:
 
     MCNAPI ::RenderChunkGeometry* getNextRenderChunkGeometry() const;
 
-    MCNAPI ::RangeIndices getRangeIndices(::TerrainLayer const& layer, ::TerrainLayerLOD const layerLOD) const;
+    MCNAPI ::RangeIndices getRangeIndices(::TerrainLayer const& layer, ::TerrainLayerLOD layerLOD) const;
 
     MCNAPI ::RenderChunkGeometry* getRenderChunkGeometry() const;
 

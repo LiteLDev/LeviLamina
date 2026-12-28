@@ -36,10 +36,10 @@ public:
     // NOLINTBEGIN
 #if defined(LL_PLAT_A)
     Route(
-        ::std::string const&             fileName,
-        ::std::string const&             route,
-        ::OreUI::RouteMode const         mode,
-        ::OreUI::RoutePrerequisite const prerequisite
+        ::std::string const&       fileName,
+        ::std::string const&       route,
+        ::OreUI::RouteMode         mode,
+        ::OreUI::RoutePrerequisite prerequisite
     );
 #endif
     // NOLINTEND

@@ -1,7 +1,7 @@
 #pragma once
 
 #include "mc/_HeaderOutputPredefine.h"
-#include "mc/client/gui/screens/models/EDULibraryCategory.h"
+#include "mc/client/gui/screens/models/EduLibraryCategory.h"
 
 // auto generated inclusion list
 #include "mc/client/gui/screens/controllers/MainMenuScreenController.h"

@@ -23,12 +23,8 @@ public:
 public:
     // member functions
     // NOLINTBEGIN
-#if defined(LL_PLAT_C)
+#if !defined(LL_PLAT_S)
     MCNAPI explicit WorkTarget(uint64 secondaryWorkersCount);
-#endif
-
-#if defined(LL_PLAT_A)
-    MCNAPI explicit WorkTarget(uint64 const secondaryWorkersCount);
 #endif
 
 #if defined(LL_PLAT_C)
@@ -62,12 +58,8 @@ public:
 public:
     // constructor thunks
     // NOLINTBEGIN
-#if defined(LL_PLAT_C)
+#if !defined(LL_PLAT_S)
     MCNAPI void* $constructor(uint64 secondaryWorkersCount);
-#endif
-
-#if defined(LL_PLAT_A)
-    MCNAPI void* $constructor(uint64 const secondaryWorkersCount);
 #endif
     // NOLINTEND
 

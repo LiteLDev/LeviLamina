@@ -74,7 +74,7 @@ public:
     MCNAPI ::std::vector<::std::shared_ptr<::br::worldgen::StructureInstance const>> getOverlappingStructures() const;
 
 #if defined(LL_PLAT_A)
-    MCNAPI ::std::vector<::std::string> getStructuresAt(::Vec3 const position) const;
+    MCNAPI ::std::vector<::std::string> getStructuresAt(::Vec3 position) const;
 
     MCNAPI ::std::optional<::WeightedRandomList<::br::worldgen::SpawnerData>>
     mobsAt(::BlockPos pos, ::SpawnCategory::Type category) const;

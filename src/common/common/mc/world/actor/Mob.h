@@ -192,31 +192,13 @@ public:
 
     virtual int getArmorValue() const;
 
-#if !defined(LL_PLAT_A)
     virtual void hurtArmorSlots(::ActorDamageSource const& source, int damage, ::std::bitset<5> hurtSlots);
-#endif
-
-#if defined(LL_PLAT_A)
-    virtual void hurtArmorSlots(::ActorDamageSource const& source, int damage, ::std::bitset<5> const hurtSlots);
-#endif
 
     virtual void setDamagedArmor(::SharedTypes::Legacy::ArmorSlot slot, ::ItemStack const& item);
 
-#if !defined(LL_PLAT_A)
     virtual void sendArmorDamage(::std::bitset<5> damagedSlots);
-#endif
 
-#if defined(LL_PLAT_A)
-    virtual void sendArmorDamage(::std::bitset<5> const damagedSlots);
-#endif
-
-#if !defined(LL_PLAT_A)
     virtual void sendArmor(::std::bitset<5> armorSlots);
-#endif
-
-#if defined(LL_PLAT_A)
-    virtual void sendArmor(::std::bitset<5> const armorSlots);
-#endif
 
     virtual ::ArmorMaterialType getArmorMaterialTypeInSlot(::SharedTypes::Legacy::ArmorSlot slot) const /*override*/;
 
@@ -516,7 +498,7 @@ public:
 
     MCNAPI void setNaturallySpawned(bool naturallySpawned);
 
-    MCNAPI void setSpawnMethod(::MobSpawnMethod const method);
+    MCNAPI void setSpawnMethod(::MobSpawnMethod method);
 #endif
 
     LL_PLATVAL_CA(MCAPI, MCNAPI) void setSpeedModifier(float speed);
@@ -691,31 +673,14 @@ public:
 
     MCNAPI int $getArmorValue() const;
 
-#if !defined(LL_PLAT_A)
-    MCAPI void $hurtArmorSlots(::ActorDamageSource const& source, int damage, ::std::bitset<5> hurtSlots);
-#endif
-
-#if defined(LL_PLAT_A)
-    MCNAPI void $hurtArmorSlots(::ActorDamageSource const& source, int damage, ::std::bitset<5> const hurtSlots);
-#endif
+    LL_PLATVAL_CA(MCAPI, MCNAPI)
+    void $hurtArmorSlots(::ActorDamageSource const& source, int damage, ::std::bitset<5> hurtSlots);
 
     MCNAPI void $setDamagedArmor(::SharedTypes::Legacy::ArmorSlot slot, ::ItemStack const& item);
 
-#if !defined(LL_PLAT_A)
     MCNAPI void $sendArmorDamage(::std::bitset<5> damagedSlots);
-#endif
 
-#if defined(LL_PLAT_A)
-    MCNAPI void $sendArmorDamage(::std::bitset<5> const damagedSlots);
-#endif
-
-#if !defined(LL_PLAT_A)
     MCNAPI void $sendArmor(::std::bitset<5> armorSlots);
-#endif
-
-#if defined(LL_PLAT_A)
-    MCNAPI void $sendArmor(::std::bitset<5> const armorSlots);
-#endif
 
     MCNAPI ::ArmorMaterialType $getArmorMaterialTypeInSlot(::SharedTypes::Legacy::ArmorSlot slot) const;
 

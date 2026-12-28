@@ -43,13 +43,13 @@ MCNAPI bool extinguishFire(
 #endif
 
 #if defined(LL_PLAT_A)
-MCNAPI int getDay(int const time);
+MCNAPI int getDay(int time);
 
 MCNAPI ::MoonPhases getMoonPhase(::ILevel const& level);
 
-MCNAPI int getTimeOfDay(int const time);
+MCNAPI int getTimeOfDay(int time);
 
-MCNAPI int projectToTimeOfDay(int const currentTime, int const targetTime);
+MCNAPI int projectToTimeOfDay(int currentTime, int targetTime);
 #endif
 // NOLINTEND
 

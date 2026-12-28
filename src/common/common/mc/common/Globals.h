@@ -169,9 +169,7 @@
 #include "mc/platform/brstd/move_only_function.h"
 #include "mc/platform/diagnostics/bedrock_log/LogCategory.h"
 #include "mc/platform/diagnostics/bedrock_log/LogRule.h"
-#if !defined(LL_PLAT_A)
 #include "mc/resources/ResourceLoadManager.h"
-#endif
 #include "mc/util/HudElement.h"
 #if defined(LL_PLAT_A)
 #include "mc/util/gif/GifRecordType.h"
@@ -512,7 +510,7 @@ struct BSDF_Worker_;
 struct BakedRenderControllerResults;
 #endif
 struct BlockLayer;
-#if defined(LL_PLAT_C)
+#if !defined(LL_PLAT_S)
 struct BlockQueueEntry;
 #endif
 struct BossComponent;
@@ -1396,6 +1394,647 @@ MCNAPI ::AssertDialogResponse modalErrorMessageNone(::std::string const& title, 
 
 MCNAPI void JS_FreeValue(::JSContext* ctx, ::JSValue v);
 #endif
+
+MCNAPI uint SuperFastHashIncremental(char const* data, uint64 len, uint lastHash);
+
+#if defined(LL_PLAT_S)
+MCNAPI ::std::optional<::LogLevel> LogLevelFromString(::std::string const& str);
+
+MCNAPI ::std::shared_ptr<::Bedrock::Services::IDiscoveryService> makeServerDiscoveryService(
+    ::Bedrock::Services::DiscoveryConfig const&             discoveryConfig,
+    ::std::shared_ptr<::Bedrock::Http::DispatcherInterface> dispatcher,
+    ::Bedrock::NotNullNonOwnerPtr<::IMinecraftEventing>     eventing
+);
+
+MCAPI int main(int argc, char** argv);
+#endif
+
+#if !defined(LL_PLAT_A)
+MCNAPI void _tickAbilitiesComponent(
+    ::ActorOwnerComponent& actorOwnerComponent,
+    ::PlayerComponent&     playerComponent,
+    ::AgentCapabilities&   capabilities
+);
+
+MCNAPI void _tickBalloonComponent(::ActorOwnerComponent& actorOwnerComponent, ::BalloonComponent& balloonComponent);
+
+MCNAPI void _tickBossComponent(
+    ::ActorOwnerComponent&               actorOwnerComponent,
+    ::BossComponent&                     bossComponent,
+    ::Optional<::MobFlagComponent const> mobFlagComponent
+);
+
+MCNAPI void
+_tickBreedableComponent(::ActorOwnerComponent& actorOwnerComponent, ::BreedableComponent& breedableComponent);
+
+MCNAPI void _tickBurnsInDaylightComponent(
+    ::ActorOwnerComponent&            actorOwnerComponent,
+    ::BurnsInDaylightComponent const& burnsInDaylightComponent
+);
+
+MCNAPI void _tickDanceComponent(
+    ::ActorOwnerComponent&        actorOwnerComponent,
+    ::DanceComponent&             danceComponent,
+    ::StateVectorComponent const& stateVectorComponent
+);
+
+MCAPI void _tickExplodeComponent(::ActorOwnerComponent& actorOwnerComponent, ::ExplodeComponent& explodeComponent);
+
+MCNAPI void _tickTimerComponent(
+    ::ActorOwnerComponent&        actorOwnerComponent,
+    ::HopperComponent&            hopperComponent,
+    ::StateVectorComponent const& stateVectorComponent
+);
+
+MCNAPI void _tickInsomniaComponent(::ActorOwnerComponent& actorOwnerComponent, ::InsomniaComponent& insomniaComponent);
+
+MCNAPI void _tickTransformationComponent(
+    ::ActorOwnerComponent&     actorOwnerComponent,
+    ::TransformationComponent& transformationComponent
+);
+
+MCNAPI void initBuildingBlocks();
+
+MCNAPI ::std::map<::std::string, ::std::string> GetMobProperties(::Actor const* mob);
+
+MCNAPI void _fillCommonScriptPluginProperties(
+    ::Social::Events::Event&    event,
+    ::ScriptPluginResult const& pluginResult,
+    bool                        isClient
+);
+
+MCNAPI void _runActorLegacyTick(
+    ::EntityContext&            entity,
+    ::ActorOwnerComponent&      actorOwnerComponent,
+    ::ActorTickNeededComponent& actorTickNeededComponent
+);
+
+MCNAPI void _runActorLimitedLifetimeTick(::ActorOwnerComponent& actorOwnerComponent);
+
+MCNAPI void _tickBodyControlComponent(
+    ::ActorOwnerComponent&        actorOwnerComponent,
+    ::BodyControlComponent&       bodyControlComponent,
+    ::ActorRotationComponent&     actorRotationComponent,
+    ::MobBodyRotationComponent&   mobBodyRotationComponent,
+    ::ActorHeadRotationComponent& actorHeadRotationComponent
+);
+
+MCNAPI void
+_tickBoostableComponent(::ActorOwnerComponent& actorOwnerComponent, ::BoostableComponent& boostableComponent);
+
+MCNAPI void _tickComponent(::ActorOwnerComponent& actorOwnerComponent, ::CommandBlockComponent& commandBlockComponent);
+
+MCNAPI void _tickDamageOverTimeComponent(
+    ::ActorOwnerComponent&     actorOwnerComponent,
+    ::DamageOverTimeComponent& damageOverTimeComponent
+);
+
+MCNAPI void _tickEnvironmentSensorComponent(::ActorOwnerComponent& actorOwnerComponent);
+
+MCNAPI void _runGlobalActorLegacyTick(::ActorOwnerComponent& actorOwnerComponent);
+
+MCNAPI void doHorsePreTravelSystem(
+    ::StrictEntityContext&                                               context,
+    ::Optional<::VehicleComponent>                                       vehicleComponent,
+    ::ActorDataFlagComponent const&                                      synchedActorDataComponent,
+    ::AirSpeedComponent&                                                 airSpeed,
+    ::ViewT<::StrictEntityContext, ::MobFlagComponent const> const&      mobCheck,
+    ::ViewT<::StrictEntityContext, ::OnGroundFlagComponent const> const& onGroundCheck,
+    ::EntityModifier<::HorseWasOnGroundPreTravelComponent> const&        mod
+);
+
+MCNAPI void _tickHurtOnConditionComponent(::ActorOwnerComponent& actorOwnerComponent);
+
+MCNAPI void doLavaMoveSystem(
+    ::StrictEntityContext const&,
+    ::Optional<::NavigationComponent const>                        navigationComponent,
+    ::AABBShapeComponent const&                                    aabbShapeComponent,
+    ::ActorRotationComponent const&                                actorRotationComponent,
+    ::ActorDataFlagComponent const&                                synchedActorDataComponent,
+    ::FallDistanceComponent&                                       fallDistanceComponent,
+    ::MobTravelComponent&                                          mobTravelComponent,
+    ::StateVectorComponent&                                        stateVectorComponent,
+    ::Optional<::CanStandOnPowderSnowComponent const>              canStandOnPowderSnowComponent,
+    ::Optional<::CanStandOnPowderSnowFromEquipmentComponent const> canStandOnPowderSnowFromEquipmentComponent,
+    ::IConstBlockSource const&                                     region
+);
+
+MCNAPI void doTickNavigationTravelSystem(
+    ::StrictEntityContext&                        context,
+    ::ActorOwnerComponent&                        actorOwnerComponent,
+    ::MobTravelComponent&                         mobTravelComponent,
+    ::NavigationComponent&                        navigationComponent,
+    ::EntityModifier<::MobTravelComponent> const& mod
+);
+
+MCNAPI void _checkTickedActorsForOutOfWorld(::ActorOwnerComponent& actorOwnerComponent);
+
+MCNAPI void doPlayerMovementStatsEventSystem(
+    ::StrictEntityContext&,
+    ::ActorOwnerComponent&               actorOwnerComponent,
+    ::PlayerPreMobTravelComponent const& playerPreMobTravelComponent,
+    ::StateVectorComponent const&        stateVectorComponent
+);
+
+MCNAPI void doResetMoveDirectionJumpPendingSystem(
+    ::StrictEntityContext&,
+    ::JumpPendingScaleComponent const&              jumpPendingScaleComponent,
+    ::ActorDataFlagComponent const&                 actorDataFlagComponent,
+    ::ActorDataControllingSeatIndexComponent const& controllingSeatIndexComponent,
+    ::VehicleComponent const&                       vehicleComponent,
+    ::MobTravelComponent&                           mobTravelComponent
+);
+
+MCNAPI void
+doResetPositionModeSystem(::StrictEntityContext&, ::PlayerPositionModeComponent& playerPositionModeComponent);
+
+MCNAPI void doTeleportInterpolatorResetSystem(
+    ::StrictEntityContext&,
+    ::Optional<::MovementInterpolatorComponent> movementInterpolatorComponent,
+    ::PlayerPositionModeComponent const&        playerPositionModeComponent,
+    ::FallDistanceComponent&                    fallDistanceComponent,
+    ::StateVectorComponent&                     stateVectorComponent
+);
+
+MCNAPI void doTeleportPositionModeEventSystem(
+    ::StrictEntityContext&,
+    ::ActorOwnerComponent&               actorOwnerComponent,
+    ::PlayerPositionModeComponent const& playerPositionModeComponent
+);
+
+MCNAPI void _tickTeleportComponent(::ActorOwnerComponent& actorOwnerComponent, ::TeleportComponent& teleportComponent);
+
+MCNAPI void _tickTimerComponent(::ActorOwnerComponent& actorOwnerComponent, ::TimerComponent& timerComponent);
+
+MCNAPI void doTravelTypeSensingSystem(
+    ::StrictEntityContext const&                   context,
+    ::Optional<::MovementAbilitiesComponent const> abilitiesComponent,
+    ::Optional<::WasInWaterFlagComponent const>    wasInWaterFlagComponent,
+    ::Optional<::OnGroundFlagComponent const>      onGroundFlagComponent,
+    ::Optional<::ImmuneToLavaDragComponent const>  immuneToLavaDragComponent,
+    ::AABBShapeComponent const&                    aabbShapeComponent,
+    ::SubBBsComponent const&                       subBBsComponent,
+    ::ActorDataFlagComponent const&                synchedActorDataComponent,
+    ::EntityModifier<
+        ::AirTravelFlagComponent,
+        ::GlidingTravelFlagComponent,
+        ::GroundTravelFlagComponent,
+        ::LavaTravelFlagComponent,
+        ::WaterTravelFlagComponent,
+        ::PlayerFlyingTravelComponent,
+        ::LiquidTravelFlagComponent> const& mod,
+    ::IConstBlockSource const&              region
+);
+
+MCNAPI void doTickTriggerJumpSystem(
+    ::StrictEntityContext const&                    context,
+    ::ActorDataFlagComponent const&                 actorDataFlagComponent,
+    ::ActorDataControllingSeatIndexComponent const& controllingSeatIndexComponent,
+    ::VehicleComponent const&                       vehicleComponent,
+    ::AABBShapeComponent const&                     aabbShapeComponent,
+    ::StateVectorComponent const&                   stateVectorComponent,
+    ::JumpPendingScaleComponent const&              jumpPendingScaleComponent,
+    ::MovementAttributesComponent const&            attributesComponent,
+    ::Optional<::OnGroundFlagComponent const>       onGroundFlagComponent,
+    ::Optional<::DashActionComponent const>         dashActionComponent,
+    ::Optional<::MobIsJumpingFlagComponent const>   mobIsJumping,
+    ::Optional<::WasInLavaFlagComponent const>      wasInLava,
+    ::Optional<::WasInWaterFlagComponent const>     wasInWater,
+    ::EntityModifier<::TriggerJumpRequestComponent, ::PowerJumpFlagComponent, ::DashJumpFlagComponent> const& mod,
+    ::IConstBlockSource const&                                                                                region
+);
+#endif
+
+LL_PLATVAL_CA(MCFOLD, MCNAPI)::I18n& getI18n();
+
+LL_PLATVAL_CA(MCAPI, MCNAPI)::std::string makeGuestDisplayName(::std::string hostName, ::SubClientId subclientId);
+
+MCNAPI ::mce::UUID makeGuestUUID(::mce::UUID const& hostUuid, ::SubClientId subclientId);
+
+MCNAPI ::std::unique_ptr<::RakNet::RakPeerInterface, void (*)(::RakNet::RakPeerInterface*)>
+createUniqueRakPeer(::RakNet::RakPeerConfiguration const& config);
+
+MCNAPI ::std::string toString(::AgentActionType type);
+
+#if !defined(LL_PLAT_A)
+MCNAPI ::ShapedRecipePayload toShapedPayload(::ShapedRecipe const& recipe, bool includeUnlocking);
+
+MCNAPI ::ShapelessRecipePayload toShapelessPayload(::ShapelessRecipe const& recipe, bool includeUnlocking);
+#endif
+
+MCNAPI ::InventoryContentPacket InventoryContentPacketFromPlayerInventoryId(::ContainerID id, ::Player& player);
+
+#if !defined(LL_PLAT_A)
+MCNAPI ::TextPacket makeAuthorMessage(
+    ::TextPacketType               t,
+    ::std::string                  author,
+    ::std::string                  message,
+    bool                           localize,
+    ::std::optional<::std::string> filtered,
+    ::std::string                  xuid,
+    ::std::string                  platformId
+);
+
+MCNAPI ::TextPacket makeMessageOnly(
+    ::TextPacketType               t,
+    ::std::string                  message,
+    bool                           localize,
+    ::std::optional<::std::string> filtered,
+    ::std::string                  xuid,
+    ::std::string                  platformId
+);
+
+MCNAPI ::TextPacket makeMessageParams(
+    ::TextPacketType             t,
+    ::std::string                message,
+    ::std::vector<::std::string> params,
+    bool                         localize,
+    ::std::string                xuid,
+    ::std::string                platformId
+);
+#endif
+
+MCNAPI ::TrimDataPacket
+prepareFromRegistries(::TrimPatternRegistry const& patternRegistry, ::TrimMaterialRegistry const& materialRegistry);
+
+#if defined(LL_PLAT_S)
+MCNAPI ::DiscoveryEnvironment stringToDiscoveryEnvironment(::std::string const& str);
+#endif
+
+MCNAPI void bindModuleToDDUI(::Scripting::ModuleBindingBuilder& moduleBuilder);
+
+#if !defined(LL_PLAT_A)
+MCNAPI bool _extractConstructionData(
+    ::CompoundTag const&          tag,
+    ::ActorDefinitionIdentifier&  outDefinition,
+    ::Vec3&                       outPosition,
+    ::Vec2&                       outRotation,
+    ::DataLoadHelper&             dataLoadHelper,
+    ::DimensionHeightRange const& heightRange
+);
+
+MCNAPI void _addEnvironmentSubfilter(
+    ::std::string const&           legacyPredicate,
+    ::std::string const&           filterName,
+    ::FilterOperator               op,
+    ::ActorFilterGroup::Processing process
+);
+
+MCNAPI void _addLegacyFilterDefinition(
+    ::std::string const&                 legacyPredicate,
+    ::FilterGroup::CollectionType        type,
+    ::std::string const&                 filterName,
+    ::SharedTypes::Legacy::FilterSubject subject,
+    ::FilterOperator                     op,
+    ::ActorFilterGroup::Processing       process
+);
+#endif
+
+LL_PLATVAL_CA(MCAPI, MCNAPI)::HashedString const& EntityCanonicalName(::ActorType entityType);
+
+LL_PLATVAL_CA(MCAPI, MCNAPI)::ActorType EntityTypeFromString(::std::string const& str);
+
+MCNAPI ::std::string EntityTypeIdWithoutCategories(::ActorType entityType, ::ActorTypeNamespaceRules namespaceRule);
+
+MCNAPI ::std::string EntityTypeToFormattedLocString(::ActorType entityType, ::ActorTypeNamespaceRules namespaceRule);
+
+LL_PLATVAL_CA(MCAPI, MCNAPI)::std::string EntityTypeToLocString(
+    ::ActorType               entityType,
+    ::ActorTypeNamespaceRules namespaceRule
+);
+
+MCNAPI ::std::string EntityTypeToString(::ActorType entityType, ::ActorTypeNamespaceRules namespaceRule);
+
+MCNAPI void EntityTypeToStringAndNamespace(::ActorType entityType, ::std::string& nameOut, ::std::string& namespaceOut);
+
+MCNAPI ::KeyOrNameResult
+buildActorDisplayName(::ActorType actorType, ::std::string const& nameTag, ::Actor const* actor);
+
+MCNAPI ::std::string getInvalidRespawnBlockMessage(::DimensionType const& dimension);
+
+MCNAPI ::SharedTypes::CreativeItemCategory CreativeItemCategoryFromString(::std::string const& str);
+
+MCNAPI void bindCreativeItemCategoryType(::cereal::ReflectionCtx& ctx);
+
+MCNAPI ::std::unique_ptr<::ListTag> _saveBlockList(::std::vector<::BlockType const*> const& blockList);
+
+#if !defined(LL_PLAT_A)
+MCNAPI int& getSampleCount(
+    ::std::vector<::std::pair<::MapSample, int>>& samples,
+    ::mce::Color const&                           sampledColor,
+    ::Block const&                                sampledBlock
+);
+
+MCNAPI bool _spawnMinecart(
+    ::MinecartType     type,
+    ::Actor*           spawningActor,
+    ::BlockSource&     region,
+    ::Vec3 const&      pos,
+    ::ItemStack const& item
+);
+#endif
+
+MCNAPI ::SharedTypes::Legacy::UseAnimation UseAnimationFromString(::std::string const& str);
+
+#if !defined(LL_PLAT_A)
+MCNAPI void buildItemsSchema(
+    ::std::shared_ptr<
+        ::JsonUtil::JsonSchemaObjectNode<::JsonUtil::EmptyClass, ::SharedTypes::Legacy::ComponentItemData>>& root,
+    ::SemVersion const&                                                                                      version
+);
+#endif
+
+MCNAPI ::ItemInstance toItemInstance(::RecipeIngredient const& ingredient);
+
+#if !defined(LL_PLAT_A)
+MCNAPI ::std::string _resultItemName(::Recipe const& recipe);
+
+MCNAPI void checkAndAddConvertedVariantFilter(
+    ::Json::Value&       anyOfFilter,
+    ::std::string        biomeName,
+    ::std::string const& targetBiome,
+    int                  targetVariant
+);
+
+MCNAPI void convertBiomesFilterToGenericFilter(::Json::Value& tradeItem);
+
+MCNAPI ::std::optional<::TradeItem> fromSharedTypes(
+    ::SharedTypes::v1_21_30::TradeItem trade,
+    ::ItemRegistryRef                  itemRegistry,
+    int                                defaultAux,
+    bool                               usingUpcomingCreatorFeaturesExperiment
+);
+
+MCNAPI ::Json::Value
+getBiomeFilteredChoice(int auxValue, ::std::vector<::std::string> const& biomes, ::Json::Value const& originalItem);
+
+MCNAPI bool parseSingleTradeJson(::SharedTypes::v1_21_30::TradeItem& inoutTrade, ::Json::Value const& inputData);
+
+MCNAPI bool parseTradeChoicesJson(
+    ::SharedTypes::v1_21_30::TradeItemList& inoutTrade,
+    ::Json::Value&                          inputData,
+    ::SemVersion const&                     format
+);
+
+MCNAPI bool parseTradeGroupJson(
+    ::Puv::Logger&                       logger,
+    ::SharedTypes::v1_21_30::TradeGroup& inoutTradeGroup,
+    ::Json::Value const&                 inputRootData,
+    ::SemVersion const&                  format
+);
+
+MCNAPI ::Json::Value upgradeTraderMaterialFunction(::Json::Value& tradeItem);
+
+MCNAPI ::SharedTypes::v1_21_90::CameraPresetFile parseLegacy(
+    ::Puv::Input const&                                input,
+    ::Puv::Logger&                                     logger,
+    ::MolangVersion                                    molangVersion,
+    ::gsl::not_null<::cereal::ReflectionCtx const*>    ctx,
+    ::Bedrock::NonOwnerPointer<::LinkedAssetValidator> validator
+);
+
+MCNAPI bool isChunkAtStage(::std::weak_ptr<::LevelChunk> lcwp, ::ChunkState stateToCheck);
+#endif
+
+MCNAPI ::Block const* _loadLayerBlock(::Json::Value const& layer);
+
+MCNAPI ::std::optional<::std::vector<::BlockLayer>>
+_parseLayersV3(::Json::Value const& root, ::LevelData const& levelData);
+
+MCNAPI ::std::optional<::FlatWorldPresetID> flatWorldPresetIDFromString(::std::string const& str);
+
+MCNAPI ::std::unordered_map<::FlatWorldPresetID, ::FlatWorldPreset> const& getFlatWorldPresets();
+
+#if !defined(LL_PLAT_A)
+MCNAPI ::std::shared_ptr<::PoolAliasBinding> toPoolAlias(::SharedTypes::v1_21_20::PoolAliases::Direct const& direct);
+
+MCNAPI ::std::shared_ptr<::PoolAliasBinding> toPoolAlias(::SharedTypes::v1_21_20::PoolAliases::Random const& random);
+
+MCNAPI ::std::unordered_set<::Block const*> const getNetherBlendBlocks();
+
+MCNAPI ::std::unordered_set<::BlockType const*> const getOverworldBlendBlocks();
+
+MCNAPI ::std::string join(::std::string prefix, ::std::string_view chunkKey);
+
+MCNAPI ::std::string join(::std::string_view prefix, ::LevelChunkTag tag);
+
+MCNAPI bool _parseEnchantInfo(::Json::Value& enchants, ::SpecificEnchantFunction::EnchantInfo& info);
+
+MCNAPI void addToFillQueue(
+    ::CircuitSceneGraph&                                                      graph,
+    ::CircuitComponentList&                                                   powerAssociationMap,
+    ::BaseCircuitComponent*                                                   newComponent,
+    ::CircuitTrackingInfo&                                                    info,
+    ::BlockPos const&                                                         newPos,
+    uchar                                                                     face,
+    ::std::queue<::CircuitTrackingInfo, ::std::deque<::CircuitTrackingInfo>>& positions
+);
+
+MCNAPI void checkComponent(
+    ::CircuitSceneGraph&                                                      graph,
+    ::CircuitComponentList&                                                   powerAssociationMap,
+    uchar                                                                     id,
+    ::BlockPos const&                                                         otherPos,
+    ::CircuitTrackingInfo&                                                    info,
+    ::std::queue<::CircuitTrackingInfo, ::std::deque<::CircuitTrackingInfo>>& positions,
+    bool                                                                      goingDown
+);
+
+MCNAPI void PushCircularReference(
+    ::std::unordered_map<::BlockPos, ::RedstoneTorchCapacitor*>&                      relatedTorches,
+    ::BlockPos const&                                                                 pos,
+    ::std::queue<::RedstoneTorchCapacitor*, ::std::deque<::RedstoneTorchCapacitor*>>& list
+);
+#endif
+
+MCNAPI int fseek(::Core::File& file, int64 offset, int origin);
+
+MCNAPI int64 ftell(::Core::File& file);
+
+MCNAPI void initMallocRedirect(
+    void (*enableForCurrentThread)(),
+    void (*disableForCurrentThread)(),
+    ::Bedrock::MallocRedirect::InitParams* initParams
+);
+
+MCNAPI ::Bedrock::NonOwnerPointer<::WorkerPool> createWorkerPool(
+    ::std::string_view                                       name,
+    ::Core::Profile::ThreadFrameType                         frameType,
+    ::WorkerConfiguration const&                             config,
+    ::std::shared_ptr<::Bedrock::WorkerPoolHandleInterface>& destHandle
+);
+
+#if !defined(LL_PLAT_A)
+MCNAPI void Bedrock_Diagnostics_log(
+    ::BedrockLog::LogCategory category,
+    ::std::bitset<3>          channelMask,
+    ::BedrockLog::LogRule     rule,
+    ::LogAreaID               area,
+    uint                      priority,
+    char const*               function,
+    int                       line,
+    char const*               pszFormat,
+    char*                     args
+);
+#endif
+
+MCNAPI void Bedrock_Diagnostics_logFmt(
+    ::BedrockLog::LogCategory                          category,
+    ::std::bitset<3>                                   channelMask,
+    ::BedrockLog::LogRule                              rule,
+    ::LogAreaID                                        area,
+    uint                                               priority,
+    char const*                                        function,
+    int                                                line,
+    ::fmt::v11::basic_string_view<char>                format,
+    ::fmt::v11::basic_format_args<::fmt::v11::context> args
+);
+
+LL_PLATVAL_CA(MCAPI, MCNAPI) void BedrockLogOut(uint _priority, char const* pszFormat, ...);
+
+#if defined(LL_PLAT_S)
+MCNAPI void PlatformBedrockLogOut(uint _priority, char const* buf, uint64 nullTerminatorPos);
+#endif
+
+MCNAPI bool Bedrock_Diagnostics_shouldDebugBreak();
+
+MCNAPI ::Bedrock::FileType getFileType(::Core::PathView filePath, ::IFileAccess& fileAccess);
+
+MCNAPI ::PackType PackTypeFromString(::std::string const& value);
+
+MCNAPI ::std::string const& StringFromPackType(::PackType value);
+
+#if !defined(LL_PLAT_A)
+MCNAPI ::std::unordered_map<::PackType, ::std::string> createPackTypeToStringMap();
+
+MCNAPI ::std::unordered_map<::std::string, ::PackType> createStringToPackTypeMap();
+#endif
+
+MCNAPI ::PackMaps const& getPackMaps();
+
+MCNAPI double GetEngagementMetricsTimeSinceAppStart_DEPRECATED();
+
+MCNAPI int64 utf8proc_decompose(uchar const* str, int64 strlen, int* buffer, int64 bufsize, int options);
+
+MCNAPI int64 utf8proc_decompose_char(int uc, int* dst, int64 bufsize, int options, int* last_boundclass);
+
+MCNAPI int64 utf8proc_iterate(uchar const* str, int64 strlen, int* dst);
+
+MCNAPI int64 utf8proc_map(uchar const* str, int64 strlen, uchar** dstptr, int options);
+
+MCNAPI int64 utf8proc_reencode(int* buffer, int64 length, int options);
+
+MCNAPI ::std::string gatherTypeStrings(::std::vector<::Json::ValueType> const& types);
+
+#if !defined(LL_PLAT_A)
+MCNAPI ::std::string keyLookup(
+    ::std::unordered_map<::std::string, ::std::vector<char> const> const& keyMap,
+    ::std::string const&                                                  packIdentity
+);
+#endif
+
+MCNAPI ::AssetWorkItemFactory<
+    ::IteratePackResult,
+    ::brstd::move_only_function<::AnyWorkItem(::brstd::copyable_function<::AnyWorkItem(::IteratePackResult&&)>)>>
+createIteratePackWorkItem(
+    ::PackInstance const& pack,
+    uint                  packIndex,
+    ::Core::Path          path,
+    ::Core::Path          extension,
+    ::std::vector<uint>   advancePackLayers,
+    uint                  batchSize
+);
+
+MCNAPI ::AssetWorkItemFactory<
+    ::ParseJsonResult,
+    ::brstd::move_only_function<::AnyWorkItem(::brstd::copyable_function<::AnyWorkItem(::ParseJsonResult&&)>)>>
+createParseJsonFileWorkItem(::IteratePackResult packFile);
+
+#if !defined(LL_PLAT_A)
+MCNAPI ::std::unordered_map<int, ::std::string> createPackParseErrorTypeEventMap();
+
+MCNAPI ::std::unordered_map<int, ::std::string> createPackParseErrorTypeLOCMap();
+#endif
+
+#if defined(LL_PLAT_A)
+MCNAPI int fclose_file_func(void* opaque, void* stream);
+
+MCNAPI int ferror_file_func(void* opaque, void* stream);
+
+MCNAPI void* fopen64_file_func(void* opaque, void const* filename, int mode);
+
+MCNAPI int64 fseek64_file_func(void* opaque, void* stream, uint64 offset, int origin);
+
+MCNAPI uint64 ftell64_file_func(void* opaque, void* stream);
+#endif
+
+#if !defined(LL_PLAT_A)
+MCNAPI ::_iobuf* mcpeOpenFile(char const* filename, char const* mode);
+
+MCNAPI int unz64local_GetCurrentFileInfoInternal(
+    void*                         file,
+    ::unz_file_info64_s*          pfile_info,
+    ::unz_file_info64_internal_s* pfile_info_internal,
+    char*                         szFileName,
+    uint                          fileNameBufferSize,
+    void*                         extraField,
+    uint                          extraFieldBufferSize,
+    char*                         szComment,
+    uint                          commentBufferSize
+);
+#endif
+
+MCNAPI int unzClose(void* file);
+
+MCNAPI int unzCloseCurrentFile(void* file);
+
+MCNAPI int unzLocateFile(void* file, char const* szFileName, int iCaseSensitivity);
+
+MCNAPI int unzOpenCurrentFile3(void* file, int* method, int* level, int raw, char const* password);
+
+MCNAPI void*
+unzOpenInternal(void const* path, ::zlib_filefunc64_32_def_s* pzlib_filefunc64_32_def, int is64bitOpenFunction);
+
+MCNAPI int unzReadCurrentFile(void* file, void* buf, uint len);
+
+MCNAPI int zipClose(void* file, char const* global_comment);
+
+#if !defined(LL_PLAT_A)
+MCNAPI int zipCloseFileInZipRaw64(void* file, uint64 uncompressed_size, uint crc32);
+#endif
+
+MCNAPI void* zipOpen3(
+    void const*                 pathname,
+    int                         append,
+    char const**                globalcomment,
+    ::zlib_filefunc64_32_def_s* pzlib_filefunc64_32_def
+);
+
+#if !defined(LL_PLAT_A)
+MCNAPI int zipOpenNewFileInZip4_64(
+    void*                 file,
+    char const*           filename,
+    ::zip_fileinfo const* zipfi,
+    void const*           extrafield_local,
+    uint                  size_extrafield_local,
+    void const*           extrafield_global,
+    uint                  size_extrafield_global,
+    char const*           comment,
+    int                   method,
+    int                   level,
+    int                   raw,
+    int                   windowBits,
+    int                   memLevel,
+    int                   strategy,
+    char const*           password,
+    uint                  crcForCrypting,
+    uint                  versionMadeBy,
+    uint                  flagBase,
+    int                   zip64
+);
+#endif
+
+MCNAPI int zipWriteInFileInZip(void* file, void const* buf, uint len);
 
 #if defined(LL_PLAT_S)
 MCNAPI ::http_wstring utf16_from_utf8(char const* utf8);
@@ -4633,13 +5272,7 @@ MCNAPI ::srtp_err_status_t srtp_install_err_report_handler(void (*func)(::srtp_e
 
 MCNAPI ::srtp_err_status_t srtp_key_limit_clone(::srtp_key_limit_ctx_t* original, ::srtp_key_limit_ctx_t** new_key);
 
-#if !defined(LL_PLAT_A)
 MCNAPI ::srtp_err_status_t srtp_key_limit_set(::srtp_key_limit_ctx_t* key, uint64 s);
-#endif
-
-#if defined(LL_PLAT_A)
-MCNAPI ::srtp_err_status_t srtp_key_limit_set(::srtp_key_limit_ctx_t* key, uint64 const s);
-#endif
 
 MCNAPI ::srtp_key_event_t srtp_key_limit_update(::srtp_key_limit_ctx_t* key);
 
@@ -4774,15 +5407,8 @@ srtp_stream_dealloc(::srtp_stream_ctx_t_* stream, ::srtp_stream_ctx_t_ const* st
 
 MCNAPI ::srtp_err_status_t srtp_stream_init(::srtp_stream_ctx_t_* srtp, ::srtp_policy_t const* p);
 
-#if !defined(LL_PLAT_A)
 MCNAPI ::srtp_err_status_t
 srtp_stream_init_keys(::srtp_stream_ctx_t_* srtp, ::srtp_master_key_t* master_key, uint current_mki_index);
-#endif
-
-#if defined(LL_PLAT_A)
-MCNAPI ::srtp_err_status_t
-srtp_stream_init_keys(::srtp_stream_ctx_t_* srtp, ::srtp_master_key_t* master_key, uint const current_mki_index);
-#endif
 
 MCNAPI ::srtp_err_status_t srtp_unprotect(::srtp_ctx_t_* ctx, void* srtp_hdr, int* pkt_octet_len);
 
@@ -4994,655 +5620,872 @@ MCNAPI void* zcalloc(void* opaque, uint items, uint size);
 
 MCNAPI void zcfree(void* opaque, void* ptr);
 
-MCNAPI uint SuperFastHashIncremental(char const* data, uint64 len, uint lastHash);
-
-#if defined(LL_PLAT_S)
-MCNAPI ::std::optional<::LogLevel> LogLevelFromString(::std::string const& str);
-
-MCNAPI ::std::shared_ptr<::Bedrock::Services::IDiscoveryService> makeServerDiscoveryService(
-    ::Bedrock::Services::DiscoveryConfig const&             discoveryConfig,
-    ::std::shared_ptr<::Bedrock::Http::DispatcherInterface> dispatcher,
-    ::Bedrock::NotNullNonOwnerPtr<::IMinecraftEventing>     eventing
-);
-
-MCAPI int main(int argc, char** argv);
-#endif
-
-#if !defined(LL_PLAT_A)
-MCNAPI void _tickAbilitiesComponent(
-    ::ActorOwnerComponent& actorOwnerComponent,
-    ::PlayerComponent&     playerComponent,
-    ::AgentCapabilities&   capabilities
-);
-
-MCNAPI void _tickBalloonComponent(::ActorOwnerComponent& actorOwnerComponent, ::BalloonComponent& balloonComponent);
-
-MCNAPI void _tickBossComponent(
-    ::ActorOwnerComponent&               actorOwnerComponent,
-    ::BossComponent&                     bossComponent,
-    ::Optional<::MobFlagComponent const> mobFlagComponent
-);
-
-MCNAPI void
-_tickBreedableComponent(::ActorOwnerComponent& actorOwnerComponent, ::BreedableComponent& breedableComponent);
-
-MCNAPI void _tickBurnsInDaylightComponent(
-    ::ActorOwnerComponent&            actorOwnerComponent,
-    ::BurnsInDaylightComponent const& burnsInDaylightComponent
-);
-
-MCNAPI void _tickDanceComponent(
-    ::ActorOwnerComponent&        actorOwnerComponent,
-    ::DanceComponent&             danceComponent,
-    ::StateVectorComponent const& stateVectorComponent
-);
-
-MCAPI void _tickExplodeComponent(::ActorOwnerComponent& actorOwnerComponent, ::ExplodeComponent& explodeComponent);
-
-MCNAPI void _tickTimerComponent(
-    ::ActorOwnerComponent&        actorOwnerComponent,
-    ::HopperComponent&            hopperComponent,
-    ::StateVectorComponent const& stateVectorComponent
-);
-
-MCNAPI void _tickInsomniaComponent(::ActorOwnerComponent& actorOwnerComponent, ::InsomniaComponent& insomniaComponent);
-
-MCNAPI void _tickTransformationComponent(
-    ::ActorOwnerComponent&     actorOwnerComponent,
-    ::TransformationComponent& transformationComponent
-);
-
-MCNAPI void initBuildingBlocks();
-
-MCNAPI ::std::map<::std::string, ::std::string> GetMobProperties(::Actor const* mob);
-
-MCNAPI void _fillCommonScriptPluginProperties(
-    ::Social::Events::Event&    event,
-    ::ScriptPluginResult const& pluginResult,
-    bool                        isClient
-);
-
-MCNAPI void _runActorLegacyTick(
-    ::EntityContext&            entity,
-    ::ActorOwnerComponent&      actorOwnerComponent,
-    ::ActorTickNeededComponent& actorTickNeededComponent
-);
-
-MCNAPI void _runActorLimitedLifetimeTick(::ActorOwnerComponent& actorOwnerComponent);
-
-MCNAPI void _tickBodyControlComponent(
-    ::ActorOwnerComponent&        actorOwnerComponent,
-    ::BodyControlComponent&       bodyControlComponent,
-    ::ActorRotationComponent&     actorRotationComponent,
-    ::MobBodyRotationComponent&   mobBodyRotationComponent,
-    ::ActorHeadRotationComponent& actorHeadRotationComponent
-);
-
-MCNAPI void
-_tickBoostableComponent(::ActorOwnerComponent& actorOwnerComponent, ::BoostableComponent& boostableComponent);
-
-MCNAPI void _tickComponent(::ActorOwnerComponent& actorOwnerComponent, ::CommandBlockComponent& commandBlockComponent);
-
-MCNAPI void _tickDamageOverTimeComponent(
-    ::ActorOwnerComponent&     actorOwnerComponent,
-    ::DamageOverTimeComponent& damageOverTimeComponent
-);
-
-MCNAPI void _tickEnvironmentSensorComponent(::ActorOwnerComponent& actorOwnerComponent);
-
-MCNAPI void _runGlobalActorLegacyTick(::ActorOwnerComponent& actorOwnerComponent);
-
-MCNAPI void doHorsePreTravelSystem(
-    ::StrictEntityContext&                                               context,
-    ::Optional<::VehicleComponent>                                       vehicleComponent,
-    ::ActorDataFlagComponent const&                                      synchedActorDataComponent,
-    ::AirSpeedComponent&                                                 airSpeed,
-    ::ViewT<::StrictEntityContext, ::MobFlagComponent const> const&      mobCheck,
-    ::ViewT<::StrictEntityContext, ::OnGroundFlagComponent const> const& onGroundCheck,
-    ::EntityModifier<::HorseWasOnGroundPreTravelComponent> const&        mod
-);
-
-MCNAPI void _tickHurtOnConditionComponent(::ActorOwnerComponent& actorOwnerComponent);
-
-MCNAPI void doLavaMoveSystem(
-    ::StrictEntityContext const&,
-    ::Optional<::NavigationComponent const>                        navigationComponent,
-    ::AABBShapeComponent const&                                    aabbShapeComponent,
-    ::ActorRotationComponent const&                                actorRotationComponent,
-    ::ActorDataFlagComponent const&                                synchedActorDataComponent,
-    ::FallDistanceComponent&                                       fallDistanceComponent,
-    ::MobTravelComponent&                                          mobTravelComponent,
-    ::StateVectorComponent&                                        stateVectorComponent,
-    ::Optional<::CanStandOnPowderSnowComponent const>              canStandOnPowderSnowComponent,
-    ::Optional<::CanStandOnPowderSnowFromEquipmentComponent const> canStandOnPowderSnowFromEquipmentComponent,
-    ::IConstBlockSource const&                                     region
-);
-
-MCNAPI void doTickNavigationTravelSystem(
-    ::StrictEntityContext&                        context,
-    ::ActorOwnerComponent&                        actorOwnerComponent,
-    ::MobTravelComponent&                         mobTravelComponent,
-    ::NavigationComponent&                        navigationComponent,
-    ::EntityModifier<::MobTravelComponent> const& mod
-);
-
-MCNAPI void _checkTickedActorsForOutOfWorld(::ActorOwnerComponent& actorOwnerComponent);
-
-MCNAPI void doPlayerMovementStatsEventSystem(
-    ::StrictEntityContext&,
-    ::ActorOwnerComponent&               actorOwnerComponent,
-    ::PlayerPreMobTravelComponent const& playerPreMobTravelComponent,
-    ::StateVectorComponent const&        stateVectorComponent
-);
-
-MCNAPI void doResetMoveDirectionJumpPendingSystem(
-    ::StrictEntityContext&,
-    ::JumpPendingScaleComponent const&              jumpPendingScaleComponent,
-    ::ActorDataFlagComponent const&                 actorDataFlagComponent,
-    ::ActorDataControllingSeatIndexComponent const& controllingSeatIndexComponent,
-    ::VehicleComponent const&                       vehicleComponent,
-    ::MobTravelComponent&                           mobTravelComponent
-);
-
-MCNAPI void
-doResetPositionModeSystem(::StrictEntityContext&, ::PlayerPositionModeComponent& playerPositionModeComponent);
-
-MCNAPI void doTeleportInterpolatorResetSystem(
-    ::StrictEntityContext&,
-    ::Optional<::MovementInterpolatorComponent> movementInterpolatorComponent,
-    ::PlayerPositionModeComponent const&        playerPositionModeComponent,
-    ::FallDistanceComponent&                    fallDistanceComponent,
-    ::StateVectorComponent&                     stateVectorComponent
-);
-
-MCNAPI void doTeleportPositionModeEventSystem(
-    ::StrictEntityContext&,
-    ::ActorOwnerComponent&               actorOwnerComponent,
-    ::PlayerPositionModeComponent const& playerPositionModeComponent
-);
-
-MCNAPI void _tickTeleportComponent(::ActorOwnerComponent& actorOwnerComponent, ::TeleportComponent& teleportComponent);
-
-MCNAPI void _tickTimerComponent(::ActorOwnerComponent& actorOwnerComponent, ::TimerComponent& timerComponent);
-
-MCNAPI void doTravelTypeSensingSystem(
-    ::StrictEntityContext const&                   context,
-    ::Optional<::MovementAbilitiesComponent const> abilitiesComponent,
-    ::Optional<::WasInWaterFlagComponent const>    wasInWaterFlagComponent,
-    ::Optional<::OnGroundFlagComponent const>      onGroundFlagComponent,
-    ::Optional<::ImmuneToLavaDragComponent const>  immuneToLavaDragComponent,
-    ::AABBShapeComponent const&                    aabbShapeComponent,
-    ::SubBBsComponent const&                       subBBsComponent,
-    ::ActorDataFlagComponent const&                synchedActorDataComponent,
-    ::EntityModifier<
-        ::AirTravelFlagComponent,
-        ::GlidingTravelFlagComponent,
-        ::GroundTravelFlagComponent,
-        ::LavaTravelFlagComponent,
-        ::WaterTravelFlagComponent,
-        ::PlayerFlyingTravelComponent,
-        ::LiquidTravelFlagComponent> const& mod,
-    ::IConstBlockSource const&              region
-);
-
-MCNAPI void doTickTriggerJumpSystem(
-    ::StrictEntityContext const&                    context,
-    ::ActorDataFlagComponent const&                 actorDataFlagComponent,
-    ::ActorDataControllingSeatIndexComponent const& controllingSeatIndexComponent,
-    ::VehicleComponent const&                       vehicleComponent,
-    ::AABBShapeComponent const&                     aabbShapeComponent,
-    ::StateVectorComponent const&                   stateVectorComponent,
-    ::JumpPendingScaleComponent const&              jumpPendingScaleComponent,
-    ::MovementAttributesComponent const&            attributesComponent,
-    ::Optional<::OnGroundFlagComponent const>       onGroundFlagComponent,
-    ::Optional<::DashActionComponent const>         dashActionComponent,
-    ::Optional<::MobIsJumpingFlagComponent const>   mobIsJumping,
-    ::Optional<::WasInLavaFlagComponent const>      wasInLava,
-    ::Optional<::WasInWaterFlagComponent const>     wasInWater,
-    ::EntityModifier<::TriggerJumpRequestComponent, ::PowerJumpFlagComponent, ::DashJumpFlagComponent> const& mod,
-    ::IConstBlockSource const&                                                                                region
-);
-#endif
-
-LL_PLATVAL_CA(MCFOLD, MCNAPI)::I18n& getI18n();
-
-LL_PLATVAL_CA(MCAPI, MCNAPI)::std::string makeGuestDisplayName(::std::string hostName, ::SubClientId subclientId);
-
-MCNAPI ::mce::UUID makeGuestUUID(::mce::UUID const& hostUuid, ::SubClientId subclientId);
-
-MCNAPI ::std::unique_ptr<::RakNet::RakPeerInterface, void (*)(::RakNet::RakPeerInterface*)>
-createUniqueRakPeer(::RakNet::RakPeerConfiguration const& config);
-
-MCNAPI ::std::string toString(::AgentActionType type);
-
-#if !defined(LL_PLAT_A)
-MCNAPI ::ShapedRecipePayload toShapedPayload(::ShapedRecipe const& recipe, bool includeUnlocking);
-
-MCNAPI ::ShapelessRecipePayload toShapelessPayload(::ShapelessRecipe const& recipe, bool includeUnlocking);
-#endif
-
-MCNAPI ::InventoryContentPacket InventoryContentPacketFromPlayerInventoryId(::ContainerID id, ::Player& player);
-
-#if !defined(LL_PLAT_A)
-MCNAPI ::TextPacket makeAuthorMessage(
-    ::TextPacketType               t,
-    ::std::string                  author,
-    ::std::string                  message,
-    bool                           localize,
-    ::std::optional<::std::string> filtered,
-    ::std::string                  xuid,
-    ::std::string                  platformId
-);
-
-MCNAPI ::TextPacket makeMessageOnly(
-    ::TextPacketType               t,
-    ::std::string                  message,
-    bool                           localize,
-    ::std::optional<::std::string> filtered,
-    ::std::string                  xuid,
-    ::std::string                  platformId
-);
-
-MCNAPI ::TextPacket makeMessageParams(
-    ::TextPacketType             t,
-    ::std::string                message,
-    ::std::vector<::std::string> params,
-    bool                         localize,
-    ::std::string                xuid,
-    ::std::string                platformId
-);
-#endif
-
-MCNAPI ::TrimDataPacket
-prepareFromRegistries(::TrimPatternRegistry const& patternRegistry, ::TrimMaterialRegistry const& materialRegistry);
-
-#if defined(LL_PLAT_S)
-MCNAPI ::DiscoveryEnvironment stringToDiscoveryEnvironment(::std::string const& str);
-#endif
-
-MCNAPI void bindModuleToDDUI(::Scripting::ModuleBindingBuilder& moduleBuilder);
-
-#if !defined(LL_PLAT_A)
-MCNAPI bool _extractConstructionData(
-    ::CompoundTag const&          tag,
-    ::ActorDefinitionIdentifier&  outDefinition,
-    ::Vec3&                       outPosition,
-    ::Vec2&                       outRotation,
-    ::DataLoadHelper&             dataLoadHelper,
-    ::DimensionHeightRange const& heightRange
-);
-
-MCNAPI void _addEnvironmentSubfilter(
-    ::std::string const&           legacyPredicate,
-    ::std::string const&           filterName,
-    ::FilterOperator               op,
-    ::ActorFilterGroup::Processing process
-);
-
-MCNAPI void _addLegacyFilterDefinition(
-    ::std::string const&                 legacyPredicate,
-    ::FilterGroup::CollectionType        type,
-    ::std::string const&                 filterName,
-    ::SharedTypes::Legacy::FilterSubject subject,
-    ::FilterOperator                     op,
-    ::ActorFilterGroup::Processing       process
-);
-#endif
-
-LL_PLATVAL_CA(MCAPI, MCNAPI)::HashedString const& EntityCanonicalName(::ActorType entityType);
-
-LL_PLATVAL_CA(MCAPI, MCNAPI)::ActorType EntityTypeFromString(::std::string const& str);
-
-MCNAPI ::std::string EntityTypeIdWithoutCategories(::ActorType entityType, ::ActorTypeNamespaceRules namespaceRule);
-
-MCNAPI ::std::string EntityTypeToFormattedLocString(::ActorType entityType, ::ActorTypeNamespaceRules namespaceRule);
-
-LL_PLATVAL_CA(MCAPI, MCNAPI)::std::string EntityTypeToLocString(
-    ::ActorType               entityType,
-    ::ActorTypeNamespaceRules namespaceRule
-);
-
-MCNAPI ::std::string EntityTypeToString(::ActorType entityType, ::ActorTypeNamespaceRules namespaceRule);
-
-MCNAPI void EntityTypeToStringAndNamespace(::ActorType entityType, ::std::string& nameOut, ::std::string& namespaceOut);
-
-MCNAPI ::KeyOrNameResult
-buildActorDisplayName(::ActorType actorType, ::std::string const& nameTag, ::Actor const* actor);
-
-MCNAPI ::std::string getInvalidRespawnBlockMessage(::DimensionType const& dimension);
-
-MCNAPI ::SharedTypes::CreativeItemCategory CreativeItemCategoryFromString(::std::string const& str);
-
-MCNAPI void bindCreativeItemCategoryType(::cereal::ReflectionCtx& ctx);
-
-MCNAPI ::std::unique_ptr<::ListTag> _saveBlockList(::std::vector<::BlockType const*> const& blockList);
-
-#if !defined(LL_PLAT_A)
-MCNAPI int& getSampleCount(
-    ::std::vector<::std::pair<::MapSample, int>>& samples,
-    ::mce::Color const&                           sampledColor,
-    ::Block const&                                sampledBlock
-);
-
-MCNAPI bool _spawnMinecart(
-    ::MinecartType     type,
-    ::Actor*           spawningActor,
-    ::BlockSource&     region,
-    ::Vec3 const&      pos,
-    ::ItemStack const& item
-);
-#endif
-
-MCNAPI ::SharedTypes::Legacy::UseAnimation UseAnimationFromString(::std::string const& str);
-
-#if !defined(LL_PLAT_A)
-MCNAPI void buildItemsSchema(
-    ::std::shared_ptr<
-        ::JsonUtil::JsonSchemaObjectNode<::JsonUtil::EmptyClass, ::SharedTypes::Legacy::ComponentItemData>>& root,
-    ::SemVersion const&                                                                                      version
-);
-#endif
-
-MCNAPI ::ItemInstance toItemInstance(::RecipeIngredient const& ingredient);
-
-#if !defined(LL_PLAT_A)
-MCNAPI ::std::string _resultItemName(::Recipe const& recipe);
-
-MCNAPI void checkAndAddConvertedVariantFilter(
-    ::Json::Value&       anyOfFilter,
-    ::std::string        biomeName,
-    ::std::string const& targetBiome,
-    int                  targetVariant
-);
-
-MCNAPI void convertBiomesFilterToGenericFilter(::Json::Value& tradeItem);
-
-MCNAPI ::std::optional<::TradeItem> fromSharedTypes(
-    ::SharedTypes::v1_21_30::TradeItem trade,
-    ::ItemRegistryRef                  itemRegistry,
-    int                                defaultAux,
-    bool                               usingUpcomingCreatorFeaturesExperiment
-);
-
-MCNAPI ::Json::Value
-getBiomeFilteredChoice(int auxValue, ::std::vector<::std::string> const& biomes, ::Json::Value const& originalItem);
-
-MCNAPI bool parseSingleTradeJson(::SharedTypes::v1_21_30::TradeItem& inoutTrade, ::Json::Value const& inputData);
-
-MCNAPI bool parseTradeChoicesJson(
-    ::SharedTypes::v1_21_30::TradeItemList& inoutTrade,
-    ::Json::Value&                          inputData,
-    ::SemVersion const&                     format
-);
-
-MCNAPI bool parseTradeGroupJson(
-    ::Puv::Logger&                       logger,
-    ::SharedTypes::v1_21_30::TradeGroup& inoutTradeGroup,
-    ::Json::Value const&                 inputRootData,
-    ::SemVersion const&                  format
-);
-
-MCNAPI ::Json::Value upgradeTraderMaterialFunction(::Json::Value& tradeItem);
-
-MCNAPI ::SharedTypes::v1_21_90::CameraPresetFile parseLegacy(
-    ::Puv::Input const&                                input,
-    ::Puv::Logger&                                     logger,
-    ::MolangVersion                                    molangVersion,
-    ::gsl::not_null<::cereal::ReflectionCtx const*>    ctx,
-    ::Bedrock::NonOwnerPointer<::LinkedAssetValidator> validator
-);
-
-MCNAPI bool isChunkAtStage(::std::weak_ptr<::LevelChunk> lcwp, ::ChunkState stateToCheck);
-#endif
-
-MCNAPI ::Block const* _loadLayerBlock(::Json::Value const& layer);
-
-MCNAPI ::std::optional<::std::vector<::BlockLayer>>
-_parseLayersV3(::Json::Value const& root, ::LevelData const& levelData);
-
-MCNAPI ::std::optional<::FlatWorldPresetID> flatWorldPresetIDFromString(::std::string const& str);
-
-MCNAPI ::std::unordered_map<::FlatWorldPresetID, ::FlatWorldPreset> const& getFlatWorldPresets();
-
-#if !defined(LL_PLAT_A)
-MCNAPI ::std::shared_ptr<::PoolAliasBinding> toPoolAlias(::SharedTypes::v1_21_20::PoolAliases::Direct const& direct);
-
-MCNAPI ::std::shared_ptr<::PoolAliasBinding> toPoolAlias(::SharedTypes::v1_21_20::PoolAliases::Random const& random);
-
-MCNAPI ::std::unordered_set<::Block const*> const getNetherBlendBlocks();
-
-MCNAPI ::std::unordered_set<::BlockType const*> const getOverworldBlendBlocks();
-
-MCNAPI ::std::string join(::std::string prefix, ::std::string_view chunkKey);
-
-MCNAPI ::std::string join(::std::string_view prefix, ::LevelChunkTag tag);
-
-MCNAPI bool _parseEnchantInfo(::Json::Value& enchants, ::SpecificEnchantFunction::EnchantInfo& info);
-
-MCNAPI void addToFillQueue(
-    ::CircuitSceneGraph&                                                      graph,
-    ::CircuitComponentList&                                                   powerAssociationMap,
-    ::BaseCircuitComponent*                                                   newComponent,
-    ::CircuitTrackingInfo&                                                    info,
-    ::BlockPos const&                                                         newPos,
-    uchar                                                                     face,
-    ::std::queue<::CircuitTrackingInfo, ::std::deque<::CircuitTrackingInfo>>& positions
-);
-
-MCNAPI void checkComponent(
-    ::CircuitSceneGraph&                                                      graph,
-    ::CircuitComponentList&                                                   powerAssociationMap,
-    uchar                                                                     id,
-    ::BlockPos const&                                                         otherPos,
-    ::CircuitTrackingInfo&                                                    info,
-    ::std::queue<::CircuitTrackingInfo, ::std::deque<::CircuitTrackingInfo>>& positions,
-    bool                                                                      goingDown
-);
-
-MCNAPI void PushCircularReference(
-    ::std::unordered_map<::BlockPos, ::RedstoneTorchCapacitor*>&                      relatedTorches,
-    ::BlockPos const&                                                                 pos,
-    ::std::queue<::RedstoneTorchCapacitor*, ::std::deque<::RedstoneTorchCapacitor*>>& list
-);
-#endif
-
-MCNAPI int fseek(::Core::File& file, int64 offset, int origin);
-
-MCNAPI int64 ftell(::Core::File& file);
-
-MCNAPI void initMallocRedirect(
-    void (*enableForCurrentThread)(),
-    void (*disableForCurrentThread)(),
-    ::Bedrock::MallocRedirect::InitParams* initParams
-);
-
-MCNAPI ::Bedrock::NonOwnerPointer<::WorkerPool> createWorkerPool(
-    ::std::string_view                                       name,
-    ::Core::Profile::ThreadFrameType                         frameType,
-    ::WorkerConfiguration const&                             config,
-    ::std::shared_ptr<::Bedrock::WorkerPoolHandleInterface>& destHandle
-);
-
-#if !defined(LL_PLAT_A)
-MCNAPI void Bedrock_Diagnostics_log(
-    ::BedrockLog::LogCategory category,
-    ::std::bitset<3>          channelMask,
-    ::BedrockLog::LogRule     rule,
-    ::LogAreaID               area,
-    uint                      priority,
-    char const*               function,
-    int                       line,
-    char const*               pszFormat,
-    char*                     args
-);
-#endif
-
-MCNAPI void Bedrock_Diagnostics_logFmt(
-    ::BedrockLog::LogCategory                          category,
-    ::std::bitset<3>                                   channelMask,
-    ::BedrockLog::LogRule                              rule,
-    ::LogAreaID                                        area,
-    uint                                               priority,
-    char const*                                        function,
-    int                                                line,
-    ::fmt::v11::basic_string_view<char>                format,
-    ::fmt::v11::basic_format_args<::fmt::v11::context> args
-);
-
-#if !defined(LL_PLAT_A)
-MCAPI void BedrockLogOut(uint _priority, char const* pszFormat, ...);
-#endif
-
-#if defined(LL_PLAT_A)
-MCNAPI void BedrockLogOut(uint const _priority, char const* pszFormat, ...);
-#endif
-
-#if defined(LL_PLAT_S)
-MCNAPI void PlatformBedrockLogOut(uint _priority, char const* buf, uint64 nullTerminatorPos);
-#endif
-
-MCNAPI bool Bedrock_Diagnostics_shouldDebugBreak();
-
-MCNAPI ::Bedrock::FileType getFileType(::Core::PathView filePath, ::IFileAccess& fileAccess);
-
-MCNAPI ::PackType PackTypeFromString(::std::string const& value);
-
-MCNAPI ::std::string const& StringFromPackType(::PackType value);
-
-#if !defined(LL_PLAT_A)
-MCNAPI ::std::unordered_map<::PackType, ::std::string> createPackTypeToStringMap();
-
-MCNAPI ::std::unordered_map<::std::string, ::PackType> createStringToPackTypeMap();
-#endif
-
-MCNAPI ::PackMaps const& getPackMaps();
-
-MCNAPI double GetEngagementMetricsTimeSinceAppStart_DEPRECATED();
-
-MCNAPI int64 utf8proc_decompose(uchar const* str, int64 strlen, int* buffer, int64 bufsize, int options);
-
-MCNAPI int64 utf8proc_decompose_char(int uc, int* dst, int64 bufsize, int options, int* last_boundclass);
-
-MCNAPI int64 utf8proc_iterate(uchar const* str, int64 strlen, int* dst);
-
-MCNAPI int64 utf8proc_map(uchar const* str, int64 strlen, uchar** dstptr, int options);
-
-MCNAPI int64 utf8proc_reencode(int* buffer, int64 length, int options);
-
-MCNAPI ::std::string gatherTypeStrings(::std::vector<::Json::ValueType> const& types);
-
-#if !defined(LL_PLAT_A)
-MCNAPI ::std::string keyLookup(
-    ::std::unordered_map<::std::string, ::std::vector<char> const> const& keyMap,
-    ::std::string const&                                                  packIdentity
-);
-#endif
-
-MCNAPI ::AssetWorkItemFactory<
-    ::IteratePackResult,
-    ::brstd::move_only_function<::AnyWorkItem(::brstd::copyable_function<::AnyWorkItem(::IteratePackResult&&)>)>>
-createIteratePackWorkItem(
-    ::PackInstance const& pack,
-    uint                  packIndex,
-    ::Core::Path          path,
-    ::Core::Path          extension,
-    ::std::vector<uint>   advancePackLayers,
-    uint                  batchSize
-);
-
-MCNAPI ::AssetWorkItemFactory<
-    ::ParseJsonResult,
-    ::brstd::move_only_function<::AnyWorkItem(::brstd::copyable_function<::AnyWorkItem(::ParseJsonResult&&)>)>>
-createParseJsonFileWorkItem(::IteratePackResult packFile);
-
-#if !defined(LL_PLAT_A)
-MCNAPI ::std::unordered_map<int, ::std::string> createPackParseErrorTypeEventMap();
-
-MCNAPI ::std::unordered_map<int, ::std::string> createPackParseErrorTypeLOCMap();
-#endif
-
-#if defined(LL_PLAT_A)
-MCNAPI int fclose_file_func(void* opaque, void* stream);
-
-MCNAPI int ferror_file_func(void* opaque, void* stream);
-
-MCNAPI void* fopen64_file_func(void* opaque, void const* filename, int mode);
-
-MCNAPI int64 fseek64_file_func(void* opaque, void* stream, uint64 offset, int origin);
-
-MCNAPI uint64 ftell64_file_func(void* opaque, void* stream);
-#endif
-
-#if !defined(LL_PLAT_A)
-MCNAPI ::_iobuf* mcpeOpenFile(char const* filename, char const* mode);
-
-MCNAPI int unz64local_GetCurrentFileInfoInternal(
-    void*                         file,
-    ::unz_file_info64_s*          pfile_info,
-    ::unz_file_info64_internal_s* pfile_info_internal,
-    char*                         szFileName,
-    uint                          fileNameBufferSize,
-    void*                         extraField,
-    uint                          extraFieldBufferSize,
-    char*                         szComment,
-    uint                          commentBufferSize
-);
-#endif
-
-MCNAPI int unzClose(void* file);
-
-MCNAPI int unzCloseCurrentFile(void* file);
-
-MCNAPI int unzLocateFile(void* file, char const* szFileName, int iCaseSensitivity);
-
-MCNAPI int unzOpenCurrentFile3(void* file, int* method, int* level, int raw, char const* password);
-
-MCNAPI void*
-unzOpenInternal(void const* path, ::zlib_filefunc64_32_def_s* pzlib_filefunc64_32_def, int is64bitOpenFunction);
-
-MCNAPI int unzReadCurrentFile(void* file, void* buf, uint len);
-
-MCNAPI int zipClose(void* file, char const* global_comment);
-
-#if !defined(LL_PLAT_A)
-MCNAPI int zipCloseFileInZipRaw64(void* file, uint64 uncompressed_size, uint crc32);
-#endif
-
-MCNAPI void* zipOpen3(
-    void const*                 pathname,
-    int                         append,
-    char const**                globalcomment,
-    ::zlib_filefunc64_32_def_s* pzlib_filefunc64_32_def
-);
-
-#if !defined(LL_PLAT_A)
-MCNAPI int zipOpenNewFileInZip4_64(
-    void*                 file,
-    char const*           filename,
-    ::zip_fileinfo const* zipfi,
-    void const*           extrafield_local,
-    uint                  size_extrafield_local,
-    void const*           extrafield_global,
-    uint                  size_extrafield_global,
-    char const*           comment,
-    int                   method,
-    int                   level,
-    int                   raw,
-    int                   windowBits,
-    int                   memLevel,
-    int                   strategy,
-    char const*           password,
-    uint                  crcForCrypting,
-    uint                  versionMadeBy,
-    uint                  flagBase,
-    int                   zip64
-);
-#endif
-
-MCNAPI int zipWriteInFileInZip(void* file, void const* buf, uint len);
-
 #if defined(LL_PLAT_C)
 MCNAPI ::AssertDialogResponse modalErrorMessageGdk(::std::string const& title, ::std::string const& message);
+#endif
+
+#if !defined(LL_PLAT_S)
+MCNAPI LL_PLATVAL_CA(HRESULT, int) XalCleanupAsync(::XAsyncBlock* async);
+#endif
+
+#if defined(LL_PLAT_C)
+MCNAPI HRESULT GameInputCreate(::IUnknown** unknown);
+
+MCNAPI HRESULT DoesLocalGameRuntimeDllExist(bool& exists);
+
+MCNAPI HRESULT InitializeGameRuntimeDll(uint64 flags, ::_INITIALIZE_OPTIONS* const options);
+
+MCNAPI HRESULT IsPackageFamilyNameInstalled(wchar_t const* familyName, bool& isInstalled);
+
+MCNAPI bool IsUseLocalServicesRegistryOverrideSet();
+
+MCNAPI HRESULT LoadGameRuntimeDll();
+
+MCNAPI auto LoadGetPackagesByPackageFamilyFn() -> int64 (*)();
+
+MCNAPI auto LoadRegGetValueWFn() -> int64 (*)();
+
+MCNAPI HRESULT QueryApiImpl(::_GUID const& guidService, ::_GUID const& riid, void** ppvObject);
+
+MCNAPI bool ShouldUseDllLocalServices();
+
+MCNAPI void XErrorSetCallback(bool (*p1)(HRESULT, char const*, void*), void* p2);
+
+MCNAPI HRESULT XGameActivationRegisterForEvent(
+    ::XTaskQueueObject* p1,
+    void*               p2,
+    void (*p3)(void*, ::XGameActivationInfo const*),
+    ::XTaskQueueRegistrationToken* p4
+);
+
+MCNAPI bool XGameActivationUnregisterForEvent(::XTaskQueueRegistrationToken p1, bool p2);
+
+MCNAPI HRESULT XGameRuntimeInitialize();
+
+MCNAPI bool XGameRuntimeIsFeatureAvailable(::XGameRuntimeFeature p1);
+
+MCNAPI HRESULT XLaunchUri(::XUser* p1, char const* p2);
+
+MCNAPI HRESULT XNetworkingGetConnectivityHint(::XNetworkingConnectivityHint* p1);
+
+MCNAPI HRESULT XNetworkingRegisterConnectivityHintChanged(
+    ::XTaskQueueObject* p1,
+    void*               p2,
+    void (*p3)(void*, ::XNetworkingConnectivityHint const*),
+    ::XTaskQueueRegistrationToken* p4
+);
+
+MCNAPI bool XNetworkingUnregisterConnectivityHintChanged(::XTaskQueueRegistrationToken p1, bool p2);
+
+MCNAPI HRESULT XPackageGetUserLocale(uint64 p1, char* p2);
+
+MCNAPI HRESULT XSpeechSynthesizerCloseHandle(::XSpeechSynthesizer* p1);
+
+MCNAPI HRESULT XSpeechSynthesizerCloseStreamHandle(::XSpeechSynthesizerStream* p1);
+
+MCNAPI HRESULT XSpeechSynthesizerCreate(::XSpeechSynthesizer** p1);
+
+MCNAPI HRESULT
+XSpeechSynthesizerCreateStreamFromText(::XSpeechSynthesizer* p1, char const* p2, ::XSpeechSynthesizerStream** p3);
+
+MCNAPI HRESULT
+XSpeechSynthesizerEnumerateInstalledVoices(void* p1, bool (*p2)(::XSpeechSynthesizerVoiceInformation const*, void*));
+
+MCNAPI HRESULT XSpeechSynthesizerGetStreamData(::XSpeechSynthesizerStream* p1, uint64 p2, void* p3, uint64* p4);
+
+MCNAPI HRESULT XSpeechSynthesizerGetStreamDataSize(::XSpeechSynthesizerStream* p1, uint64* p2);
+
+MCNAPI HRESULT XSpeechSynthesizerSetCustomVoice(::XSpeechSynthesizer* p1, char const* p2);
+
+MCNAPI HRESULT XSpeechSynthesizerSetDefaultVoice(::XSpeechSynthesizer* p1);
+
+MCNAPI void XStoreCloseContextHandle(::XStoreContext* p1);
+
+MCNAPI void XStoreCloseProductsQueryHandle(::XStoreProductQuery* p1);
+
+MCNAPI HRESULT XStoreCreateContext(::XUser* const p1, ::XStoreContext** p2);
+
+MCNAPI HRESULT
+XStoreEnumerateProductsQuery(::XStoreProductQuery* const p1, void* p2, bool (*p3)(::XStoreProduct const*, void*));
+
+MCNAPI HRESULT
+XStoreGetUserCollectionsIdAsync(::XStoreContext* const p1, char const* p2, char const* p3, ::XAsyncBlock* p4);
+
+MCNAPI HRESULT XStoreGetUserCollectionsIdResult(::XAsyncBlock* p1, uint64 p2, char* p3);
+
+MCNAPI HRESULT XStoreGetUserCollectionsIdResultSize(::XAsyncBlock* p1, uint64* p2);
+
+MCNAPI HRESULT
+XStoreGetUserPurchaseIdAsync(::XStoreContext* const p1, char const* p2, char const* p3, ::XAsyncBlock* p4);
+
+MCNAPI HRESULT XStoreGetUserPurchaseIdResult(::XAsyncBlock* p1, uint64 p2, char* p3);
+
+MCNAPI HRESULT XStoreGetUserPurchaseIdResultSize(::XAsyncBlock* p1, uint64* p2);
+
+MCNAPI bool XStoreProductsQueryHasMorePages(::XStoreProductQuery* const p1);
+
+MCNAPI HRESULT XStoreProductsQueryNextPageAsync(::XStoreProductQuery* const p1, ::XAsyncBlock* p2);
+
+MCNAPI HRESULT XStoreProductsQueryNextPageResult(::XAsyncBlock* p1, ::XStoreProductQuery** p2);
+
+MCNAPI HRESULT
+XStoreQueryAssociatedProductsAsync(::XStoreContext* const p1, ::XStoreProductKind p2, uint p3, ::XAsyncBlock* p4);
+
+MCNAPI HRESULT XStoreQueryAssociatedProductsResult(::XAsyncBlock* p1, ::XStoreProductQuery** p2);
+
+MCNAPI HRESULT
+XStoreQueryEntitledProductsAsync(::XStoreContext* const p1, ::XStoreProductKind p2, uint p3, ::XAsyncBlock* p4);
+
+MCNAPI HRESULT XStoreQueryGameLicenseAsync(::XStoreContext* const p1, ::XAsyncBlock* p2);
+
+MCNAPI HRESULT XStoreQueryGameLicenseResult(::XAsyncBlock* p1, ::XStoreGameLicense* p2);
+
+MCNAPI HRESULT
+XStoreQueryLicenseTokenAsync(::XStoreContext* const p1, char const** p2, uint64 p3, char const* p4, ::XAsyncBlock* p5);
+
+MCNAPI HRESULT XStoreQueryLicenseTokenResult(::XAsyncBlock* p1, uint64 p2, char* p3);
+
+MCNAPI HRESULT XStoreQueryLicenseTokenResultSize(::XAsyncBlock* p1, uint64* p2);
+
+MCNAPI HRESULT XStoreQueryProductsResult(::XAsyncBlock* p1, ::XStoreProductQuery** p2);
+
+MCNAPI HRESULT XStoreRegisterGameLicenseChanged(
+    ::XStoreContext*    p1,
+    ::XTaskQueueObject* p2,
+    void*               p3,
+    void (*p4)(void*),
+    ::XTaskQueueRegistrationToken* p5
+);
+
+MCNAPI HRESULT
+XStoreShowPurchaseUIAsync(::XStoreContext* const p1, char const* p2, char const* p3, char const* p4, ::XAsyncBlock* p5);
+
+MCNAPI HRESULT XStoreShowPurchaseUIResult(::XAsyncBlock* p1);
+
+MCNAPI HRESULT XStoreShowRateAndReviewUIAsync(::XStoreContext* const p1, ::XAsyncBlock* p2);
+
+MCNAPI HRESULT XStoreShowRateAndReviewUIResult(::XAsyncBlock* p1, ::XStoreRateAndReviewResult* p2);
+
+MCNAPI bool XStoreUnregisterGameLicenseChanged(::XStoreContext* p1, ::XTaskQueueRegistrationToken p2, bool p3);
+
+MCNAPI ::XSystemAnalyticsInfo XSystemGetAnalyticsInfo();
+
+MCNAPI HRESULT XSystemGetAppSpecificDeviceId(uint64 p1, char* p2, uint64* p3);
+
+MCNAPI ::XSystemDeviceType XSystemGetDeviceType();
+
+MCNAPI HRESULT XSystemGetXboxLiveSandboxId(uint64 p1, char* p2, uint64* p3);
+
+MCNAPI bool XTaskQueueDispatch(::XTaskQueueObject* p1, ::XTaskQueuePort p2, uint p3);
+
+MCNAPI HRESULT XTaskQueueDuplicateHandle(::XTaskQueueObject* p1, ::XTaskQueueObject** p2);
+
+MCNAPI HRESULT XTaskQueueRegisterMonitor(
+    ::XTaskQueueObject* p1,
+    void*               p2,
+    void (*p3)(void*, ::XTaskQueueObject*, ::XTaskQueuePort),
+    ::XTaskQueueRegistrationToken* p4
+);
+
+MCNAPI void XTaskQueueSetCurrentProcessTaskQueue(::XTaskQueueObject* p1);
+
+MCNAPI void XTaskQueueUnregisterMonitor(::XTaskQueueObject* p1, ::XTaskQueueRegistrationToken p2);
+
+MCNAPI void XThreadAssertNotTimeSensitive();
+
+MCNAPI HRESULT XUserAddAsync(::XUserAddOptions p1, ::XAsyncBlock* p2);
+
+MCNAPI HRESULT XUserAddResult(::XAsyncBlock* p1, ::XUser** p2);
+
+MCNAPI HRESULT XUserCheckPrivilege(
+    ::XUser*                    p1,
+    ::XUserPrivilegeOptions     p2,
+    ::XUserPrivilege            p3,
+    bool*                       p4,
+    ::XUserPrivilegeDenyReason* p5
+);
+
+MCNAPI void XUserCloseHandle(::XUser* p1);
+
+MCNAPI int XUserCompare(::XUser* p1, ::XUser* p2);
+
+MCNAPI HRESULT XUserDuplicateHandle(::XUser* p1, ::XUser** p2);
+
+MCNAPI HRESULT XUserFindForDevice(::APP_LOCAL_DEVICE_ID const* p1, ::XUser** p2);
+
+MCNAPI HRESULT XUserFindUserById(uint64 p1, ::XUser** p2);
+
+MCNAPI HRESULT XUserGetAgeGroup(::XUser* p1, ::XUserAgeGroup* p2);
+
+MCNAPI HRESULT XUserGetGamertag(::XUser* p1, ::XUserGamertagComponent p2, uint64 p3, char* p4, uint64* p5);
+
+MCNAPI HRESULT XUserGetId(::XUser* p1, uint64* p2);
+
+MCNAPI HRESULT XUserGetIsGuest(::XUser* p1, bool* p2);
+
+MCNAPI HRESULT XUserGetLocalId(::XUser* p1, ::XUserLocalId* p2);
+
+MCNAPI HRESULT XUserGetTokenAndSignatureAsync(
+    ::XUser*                                     p1,
+    ::XUserGetTokenAndSignatureOptions           p2,
+    char const*                                  p3,
+    char const*                                  p4,
+    uint64                                       p5,
+    ::XUserGetTokenAndSignatureHttpHeader const* p6,
+    uint64                                       p7,
+    void const*                                  p8,
+    ::XAsyncBlock*                               p9
+);
+
+MCNAPI HRESULT XUserGetTokenAndSignatureResult(
+    ::XAsyncBlock*                    p1,
+    uint64                            p2,
+    void*                             p3,
+    ::XUserGetTokenAndSignatureData** p4,
+    uint64*                           p5
+);
+
+MCNAPI HRESULT XUserGetTokenAndSignatureResultSize(::XAsyncBlock* p1, uint64* p2);
+
+MCNAPI HRESULT XUserRegisterForChangeEvent(
+    ::XTaskQueueObject* p1,
+    void*               p2,
+    void (*p3)(void*, ::XUserLocalId, ::XUserChangeEvent),
+    ::XTaskQueueRegistrationToken* p4
+);
+
+MCNAPI bool XUserUnregisterForChangeEvent(::XTaskQueueRegistrationToken p1, bool p2);
+
+MCNAPI void _guard_dispatch_icall();
+
+MCNAPI void _guard_dispatch_icall_nop();
+
+MCNAPI void _guard_xfg_dispatch_icall_nop();
+
+MCNAPI void _guard_check_icall_nop(uint64 Target);
+
+MCNAPI void* cgltf_default_alloc(void* user, uint64 size);
+
+MCNAPI ::cgltf_result cgltf_default_file_read(
+    ::cgltf_memory_options const* memory_options,
+    ::cgltf_file_options const*   file_options,
+    char const*                   path,
+    uint64*                       size,
+    void**                        data
+);
+
+MCNAPI void cgltf_default_file_release(
+    ::cgltf_memory_options const* memory_options,
+    ::cgltf_file_options const*   file_options,
+    void*                         data
+);
+
+MCNAPI void cgltf_default_free(void* user, void* ptr);
+
+MCNAPI int cgltf_element_read_float(
+    uchar const*           element,
+    ::cgltf_type           type,
+    ::cgltf_component_type component_type,
+    int                    normalized,
+    float*                 out,
+    uint64                 element_size
+);
+
+MCNAPI void cgltf_free(::cgltf_data* data);
+
+MCNAPI int cgltf_json_strcmp(::jsmntok_t const* tok, uchar const* json_chunk, char const* str);
+
+MCNAPI ::cgltf_result
+cgltf_parse_json(::cgltf_options* options, uchar const* json_chunk, uint64 size, ::cgltf_data** out_data);
+
+MCNAPI int cgltf_parse_json_anisotropy(
+    ::jsmntok_t const*  tokens,
+    int                 i,
+    uchar const*        json_chunk,
+    ::cgltf_anisotropy* out_anisotropy
+);
+
+MCNAPI int cgltf_parse_json_attribute_list(
+    ::cgltf_options*    options,
+    ::jsmntok_t const*  tokens,
+    int                 i,
+    uchar const*        json_chunk,
+    ::cgltf_attribute** out_attributes,
+    uint64*             out_attributes_count
+);
+
+MCNAPI int cgltf_parse_json_cameras(
+    ::cgltf_options*   options,
+    ::jsmntok_t const* tokens,
+    int                i,
+    uchar const*       json_chunk,
+    ::cgltf_data*      out_data
+);
+
+MCNAPI int cgltf_parse_json_diffuse_transmission(
+    ::jsmntok_t const*            tokens,
+    int                           i,
+    uchar const*                  json_chunk,
+    ::cgltf_diffuse_transmission* out_diff_transmission
+);
+
+MCNAPI int cgltf_parse_json_dispersion(
+    ::jsmntok_t const*  tokens,
+    int                 i,
+    uchar const*        json_chunk,
+    ::cgltf_dispersion* out_dispersion
+);
+
+MCNAPI int cgltf_parse_json_iridescence(
+    ::jsmntok_t const*   tokens,
+    int                  i,
+    uchar const*         json_chunk,
+    ::cgltf_iridescence* out_iridescence
+);
+
+MCNAPI int cgltf_parse_json_lights(
+    ::cgltf_options*   options,
+    ::jsmntok_t const* tokens,
+    int                i,
+    uchar const*       json_chunk,
+    ::cgltf_data*      out_data
+);
+
+MCNAPI int cgltf_parse_json_material_mapping_data(
+    ::cgltf_options*          options,
+    ::jsmntok_t const*        tokens,
+    int                       i,
+    uchar const*              json_chunk,
+    ::cgltf_material_mapping* out_mappings,
+    uint64*                   offset
+);
+
+MCNAPI int cgltf_parse_json_root(
+    ::cgltf_options*   options,
+    ::jsmntok_t const* tokens,
+    int                i,
+    uchar const*       json_chunk,
+    ::cgltf_data*      out_data
+);
+
+MCNAPI int cgltf_parse_json_string_array(
+    ::cgltf_options*   options,
+    ::jsmntok_t const* tokens,
+    int                i,
+    uchar const*       json_chunk,
+    char***            out_array,
+    uint64*            out_size
+);
+
+MCNAPI int cgltf_parse_json_texture_view(
+    ::jsmntok_t const*    tokens,
+    int                   i,
+    uchar const*          json_chunk,
+    ::cgltf_texture_view* out_texture_view
+);
+
+MCNAPI int cgltf_parse_json_unprocessed_extension(
+    ::cgltf_options*   options,
+    ::jsmntok_t const* tokens,
+    int                i,
+    uchar const*       json_chunk,
+    ::cgltf_extension* out_extension
+);
+
+MCNAPI int cgltf_parse_json_variants(
+    ::cgltf_options*   options,
+    ::jsmntok_t const* tokens,
+    int                i,
+    uchar const*       json_chunk,
+    ::cgltf_data*      out_data
+);
+
+MCNAPI int cgltf_skip_json(::jsmntok_t const* tokens, int i);
+
+MCNAPI int jsmn_parse(::jsmn_parser* parser, char const* js, uint64 len, ::jsmntok_t* tokens, uint64 num_tokens);
+
+MCNAPI uchar* resample_row_1(uchar* out, uchar* in_near, uchar* in_far, int w, int hs);
+
+MCNAPI int codebook_decode_deinterleave_repeat(
+    ::stb_vorbis* f,
+    ::Codebook*   c,
+    float**       outputs,
+    int           ch,
+    int*          c_inter_p,
+    int*          p_inter_p,
+    int           len,
+    int           total_decode
+);
+
+MCNAPI int codebook_decode_scalar_raw(::stb_vorbis* f, ::Codebook* c);
+
+MCNAPI void compute_accelerated_huffman(::Codebook* c);
+
+MCNAPI int compute_codewords(::Codebook* c, uchar* len, int n, uint* values);
+
+MCNAPI void compute_sorted_huffman(::Codebook* c, uchar* lengths, uint* values);
+
+MCNAPI void crc32_init();
+
+MCNAPI void decode_residue(::stb_vorbis* f, float** residue_buffers, int ch, int n, int rn, uchar* do_not_decode);
+
+MCNAPI float float32_unpack(uint x);
+
+MCNAPI void flush_packet(::stb_vorbis* f);
+
+MCNAPI uint get32(::stb_vorbis* f);
+
+MCNAPI int get32_packet(::stb_vorbis* f);
+
+MCNAPI int get8_packet(::stb_vorbis* f);
+
+MCNAPI uint get_bits(::stb_vorbis* f, int n);
+
+MCNAPI int ilog(int n);
+
+MCNAPI void imdct_step3_inner_r_loop(int lim, float* e, int d0, int k_off, float* A, int k1);
+
+MCNAPI void imdct_step3_iter0_loop(int n, float* e, int i_off, int k_off, float* A);
+
+MCNAPI int init_blocksize(::stb_vorbis* f, int b, int n);
+
+MCNAPI void inverse_mdct(float* buffer, int n, ::stb_vorbis* f, int blocktype);
+
+MCNAPI int is_whole_packet_present(::stb_vorbis* f);
+
+MCNAPI int lookup1_values(int entries, int dim);
+
+MCNAPI int next_segment(::stb_vorbis* f);
+
+MCNAPI int point_compare(void const* p, void const* q);
+
+MCNAPI void* setup_malloc(::stb_vorbis* f, int sz);
+
+MCNAPI int start_packet(::stb_vorbis* f);
+
+MCNAPI int start_page(::stb_vorbis* f);
+
+MCNAPI int start_page_no_capturepattern(::stb_vorbis* f);
+
+MCNAPI int uint32_compare(void const* p, void const* q);
+
+MCNAPI void vorbis_deinit(::stb_vorbis* p);
+#endif
+
+#if !defined(LL_PLAT_S)
+MCNAPI ::std::vector<::BlockPos> _generateChunkStartPositions(::AABB const& area);
+#endif
+
+#if defined(LL_PLAT_C)
+MCNAPI ::std::string getPersonaFullDetailCondition();
+#endif
+
+#if !defined(LL_PLAT_S)
+MCNAPI bool _clientHasMenuUI(::IClientInstance const* client);
+#endif
+
+#if defined(LL_PLAT_C)
+MCNAPI ::cg::MipMapSupport _globalMipMapSupport();
+
+MCNAPI void _updateFramePacing(::std::shared_ptr<::OptionRegistry> const& Options);
+#endif
+
+#if !defined(LL_PLAT_S)
+MCNAPI void updateLevelSettingsConsideringPlayerIntents(
+    ::Bedrock::NotNullNonOwnerPtr<::ILevel>       level,
+    ::Bedrock::NotNullNonOwnerPtr<::IAppPlatform> appPlatform,
+    ::Bedrock::NotNullNonOwnerPtr<::Social::MultiplayerServiceManager> const&,
+    bool                                                  isNxAdhocMultiplayer,
+    ::Bedrock::NotNullNonOwnerPtr<::Social::IUserManager> userManager,
+    ::Bedrock::NotNullNonOwnerPtr<::TrialManager>         trialManager,
+    bool                                                  hasAllValidCrossPlatformSkin
+);
+
+MCNAPI void _forEachObject(
+    ::Json::Value&                                                                  value,
+    ::brstd::function_ref<void(::Json::Value&, ::std::string_view, ::Json::Value&)> callback
+);
+
+MCNAPI ::ExprToken createTokenFromUIDefVal(::Json::Value const& resVal);
+
+MCNAPI void getPropertyValue(::std::string_view value, ::ExprToken& tok, ::UIPropertyBag* bag);
+
+MCNAPI ::UIDefType defTypeFromString(::std::string const& str);
+#endif
+
+#if defined(LL_PLAT_C)
+MCNAPI void _validateControlNamesRecursive(
+    ::Json::Value const&          control,
+    ::std::string const&          namePath,
+    ::std::vector<::std::string>& invalidControlNames
+);
+
+MCNAPI ::std::string const& getOperationString(::UIOperation operation);
+
+MCNAPI void recursiveMerge(
+    ::Json::Value&                                                                  defRoot,
+    ::Json::Value const&                                                            currDefRoot,
+    ::std::string const&                                                            pathName,
+    int                                                                             treeLevel,
+    ::std::multiset<::ModificationOperation, ::std::less<::ModificationOperation>>* modifications,
+    int                                                                             packIndex
+);
+
+MCNAPI ::std::vector<::std::string> validateControlNames(::Json::Value const& root);
+#endif
+
+#if !defined(LL_PLAT_S)
+MCNAPI ::std::shared_ptr<::UIControl> getControlBreadthFirst(::UIControl* scope, ::std::string name);
+
+MCNAPI void getControlsInternal(
+    ::std::vector<::std::shared_ptr<::UIControl>>& result,
+    ::std::function<bool(::UIControl const&)>      predicate,
+    ::UIControl&                                   control
+);
+
+MCNAPI void getFirstControlInternal(
+    ::std::shared_ptr<::UIControl>&                  result,
+    ::std::function<bool(::UIControl const&)> const& predicate,
+    ::UIControl&                                     control
+);
+
+MCNAPI void getFirstVisibleControlInternal(
+    ::std::shared_ptr<::UIControl>&                  result,
+    ::std::function<bool(::UIControl const&)> const& predicate,
+    ::UIControl&                                     control
+);
+
+MCNAPI void getVisibleControlsInternal(::std::function<void(::UIControl&)> const& action, ::UIControl& control);
+
+MCNAPI void visitTreeInternal(
+    ::UIControl&                                   control,
+    ::std::function<bool(::UIControl&, int, bool)> visitor,
+    int                                            parentZOrder,
+    bool                                           ancestorVisible
+);
+#endif
+
+#if defined(LL_PLAT_C)
+MCNAPI void CoherentBind(::cohtml::Binder* binder, ::Vec3* data);
+#endif
+
+#if !defined(LL_PLAT_S)
+MCNAPI void CoherentBind(::cohtml::Binder* binder, ::FlatWorldLayer* layer);
+
+MCNAPI void CoherentBind(::cohtml::Binder* binder, ::FlatWorldPreset* options);
+
+MCNAPI void CoherentBind(::cohtml::Binder* binder, ::WorldTemplateInfo* worldTemplateInfo);
+
+MCNAPI void CoherentBind(
+    ::cohtml::Binder*                                            binder,
+    ::IMarketplacePackDownloader::MarketplacePackDownloadStatus* marketplacePackDownloadStatus
+);
+
+MCNAPI void CoherentBind(::cohtml::Binder* binder, ::RealmsWorldInfo* realmsWorldInfo);
+
+MCNAPI bool _haveSameScrollSection(::std::weak_ptr<::UIControl> const& a, ::std::weak_ptr<::UIControl> const& b);
+
+MCNAPI float getControlVariableValue(::UIControl& control, ::LayoutVariableType type);
+
+MCNAPI ::ui::DirtyFlag setControlVariableValue(
+    ::UIControl&         control,
+    ::LayoutVariableType type,
+    float                inValue,
+    float                inMinValue,
+    float                inMaxValue
+);
+#endif
+
+#if defined(LL_PLAT_C)
+MCNAPI void addToCollection(
+    ::std::vector<::std::shared_ptr<::UIControl>>& controls,
+    ::UIControl&                                   control,
+    ::ControlCollectionFlag                        flag
+);
+
+MCNAPI void addToCollectionSortedByZOrder(
+    ::std::vector<::std::shared_ptr<::UIControl>>& controls,
+    ::UIControl&                                   control,
+    ::ControlCollectionFlag                        flag
+);
+
+MCNAPI void removeFromCollection(
+    ::std::vector<::std::shared_ptr<::UIControl>>& controls,
+    ::std::map<::std::vector<::std::shared_ptr<::UIControl>>*, ::std::vector<::std::shared_ptr<::UIControl>>>&
+                            controlsToRemove,
+    ::UIControl&            control,
+    ::ControlCollectionFlag flag
+);
+
+MCNAPI ::std::string getStringOrParsedTextObject(
+    ::Json::Value const&                                 value,
+    ::std::function<::std::string(::std::string const&)> emoticonifyTextCallback
+);
+
+MCNAPI void setProgressPercent(
+    float                        progressPercent,
+    ::std::function<void(float)> setValue,
+    ::std::function<float()>     getMin,
+    ::std::function<float()>     getMax
+);
+#endif
+
+#if !defined(LL_PLAT_S)
+MCNAPI bool _stringLessThan(::std::string const& str1, ::std::string const& str2);
+#endif
+
+#if defined(LL_PLAT_C)
+MCNAPI ::std::string parseRawText(::Json::Value const& value);
+
+MCNAPI void _addToMessageHistory(::std::deque<::std::string>& messages, ::std::string const& message);
+
+MCNAPI void _saveToOptions(::std::deque<::std::string>& messages, ::IOptionRegistry& options, ::OptionID optionId);
+#endif
+
+#if !defined(LL_PLAT_S)
+MCNAPI bool isSkinPackExpiredRealms(::SkinPackMeta const& meta);
+
+MCNAPI void CoherentBind(::cohtml::Binder* binder, ::WorldSeedModel* seedTemplate);
+
+MCNAPI ::SubChunk::SubChunkState getSubChunkState(::LevelChunk& levelChunk, short absoluteIndex);
+#endif
+
+#if defined(LL_PLAT_C)
+MCNAPI void _computeLookAtXYZMat(::Matrix& rotationMatrix, ::Vec3 const& lookAtDelta);
+#endif
+
+#if !defined(LL_PLAT_S)
+LL_PLATVAL_CA(MCAPI, MCNAPI)
+void registerBedrockEffectComponents(::ParticleSystem::ParticleEffectComponentRegistry& particleComponentRegistry);
+
+MCNAPI ::DataDrivenRendererPool makeSeededFallbackPool(::std::weak_ptr<::mce::BufferResourceService> bufferService);
+
+MCNAPI ::Destination addExpressionOrConstantResources(
+    ::std::vector<float>&            constantBuffer,
+    ::std::vector<::ExpressionNode>& expressionBuffer,
+    ::ExpressionNode const&          expr,
+    char const*                      defaultExpression,
+    float                            defaultValue
+);
+#endif
+
+#if defined(LL_PLAT_C)
+MCNAPI ushort bakeGeneratedDraws(
+    ::ExtractedDataDataDrivenModel const&     extractedData,
+    uint                                      geoIdx,
+    ::std::vector<::std::string> const&       materialRegex,
+    ::std::vector<::std::string> const&       partVisibilityRegex,
+    ::DataDrivenRendererPreprocessingContext& ctx
+);
+#endif
+
+#if !defined(LL_PLAT_S)
+MCNAPI ::BakedRenderControllerResults bakeRenderController(
+    ::ExtractedDataDataDrivenModel const&     extractedData,
+    ::ExtractedRenderController const&        renderController,
+    ::DataDrivenRendererPreprocessingContext& ctx
+);
+#endif
+
+#if defined(LL_PLAT_C)
+MCNAPI ::std::optional<::ExtractedDataDataDrivenModel>
+extractModelData(::std::shared_ptr<::DataDrivenRenderer> rendererPtr);
+#endif
+
+#if !defined(LL_PLAT_S)
+MCNAPI ::ResourceOffset generateExpressionOffset(
+    ::ExpressionNode&&               expression,
+    ::ExpressionOp                   expectedOperator,
+    ::std::vector<::ExpressionNode>& outputExpressionList
+);
+
+MCNAPI bool shouldRenderAnyAttachables(
+    bool     modelAttachablesAreEnabled,
+    ::Actor& actor,
+    bool     lessThanOrEqualToVersion_1_16_210,
+    bool     hideArmor
+);
+
+MCNAPI ::std::optional<uint> tryCreateDataDrivenV2Resource(
+    ::HashedString const&                          name,
+    ::std::shared_ptr<::DataDrivenRenderer> const& render,
+    ::DataDrivenRendererPreprocessingContext&      bakeCtx
+);
+#endif
+
+#if defined(LL_PLAT_C)
+MCNAPI bool _chunkSeesSkyDirectly(::BlockPos const& worldMin, ::BlockSource& region);
+#endif
+
+#if !defined(LL_PLAT_S)
+MCNAPI ::ShadowRenderingParameters::ShadowMap _calculateCascade(
+    float                                                     fov,
+    float                                                     aspectRatio,
+    float                                                     resolution,
+    ::mce::framebuilder::ShadowRange const&                   range,
+    ::glm::mat4x4 const&                                      playerView,
+    ::glm::vec3 const&                                        viewPos,
+    ::glm::vec3 const&                                        up,
+    ::glm::mat4x4 const&                                      worldToLight,
+    ::glm::mat4x4 const&                                      lightToWorld,
+    ::glm::vec3 const&                                        playerPosition,
+    float                                                     maxWorldTexelSnappingPosition,
+    float                                                     zNear,
+    float                                                     maxShadowFrustumRadius,
+    ::mce::framebuilder::PerCascadeRenderingParameters const& renderingParameters
+);
+
+MCNAPI ::glm::vec3 _clampShadowAngle(::glm::vec3 const& lightDir, ::glm::vec3 const& up, float shadowClampAngle);
+
+MCNAPI ::glm::vec3 _quantizeLightDirection(float angle, float perpendicularAngle, int step);
+
+MCNAPI ::TerrainVariation terrainVariationFromString(::std::string_view terrainVariation);
+
+MCNAPI ::Bedrock::Threading::Async<::ContentCatalogQueryData::Done> _addCatalogItemsFromSearch(
+    ::SearchQuery const&                         query,
+    ::DurableSearchResults const&                response,
+    ::std::shared_ptr<::ContentCatalogQueryData> request
+);
+#endif
+
+#if defined(LL_PLAT_C)
+MCNAPI ::std::string _appendToLocTable(
+    ::std::unordered_map<::std::string, ::std::string> const& dictionary,
+    ::std::string const&                                      keyPrefix,
+    ::std::string const&                                      keySuffix
+);
+#endif
+
+#if !defined(LL_PLAT_S)
+MCNAPI bool checkMinMaxClientVer(::Json::Value const& documentObject, bool pascalCase);
+
+MCNAPI bool checkMinMaxClientVer(::std::string const& minClientVersion, ::std::string const& maxClientVersion);
+
+MCNAPI void fillLangValue(
+    ::std::string const&                                jsonFieldStr,
+    ::std::string const&                                langCode,
+    ::std::string const&                                modifiedCode,
+    ::Json::Value const&                                documentObject,
+    bool                                                pascalCase,
+    ::CommonLocTextPair&                                locTextPairToFill,
+    ::std::unordered_map<::std::string, ::std::string>& locDictionary
+);
+
+MCNAPI void fillPackIdentityListFromJson(
+    ::std::vector<::PackIdVersion>& packIdentityListToFill,
+    ::Json::Value const&            packIdentitiesJsonArray
+);
+
+MCNAPI ::Json::Value const& getDisplayProperties(::Json::Value const& resultObject, bool pascalCase);
+
+MCNAPI ::std::string pascalCaseConverter(::std::string const& inString, bool pascalCase);
+
+MCNAPI ::std::vector<::PackIdVersion> getJsonPackIdVersion(::Json::Value const& objectArray);
+#endif
+
+#if defined(LL_PLAT_C)
+MCNAPI ::std::string getJsonString(::std::string const& key, ::Json::Value const& object);
+
+MCNAPI ::InitiatorCategory stringToInitiatorCategory(::std::string const& initiatorCategoryString);
+
+MCNAPI ::ProcessState stringToProcessState(::std::string const& processStateString);
+#endif
+
+#if !defined(LL_PLAT_S)
+MCNAPI ::std::string dlcCheckerResultToString(::DlcCheckResult result);
+#endif
+
+#if defined(LL_PLAT_C)
+MCNAPI ::std::vector<::std::string> _getPlatfromLegacyTranserPackIdList();
+
+MCNAPI bool _isCoinBundleSku(::ProductSku const& sku);
+
+MCNAPI bool _isLegacyDurableSku(::ProductSku const& sku);
+
+MCNAPI ::OfferCategory _tryDetermineOfferCategory(::ProductSku const& sku);
+
+MCNAPI ::ProductType _tryDetermineProductType(::ProductSku const& sku);
+
+MCNAPI void receiptPrinter_Amazon(
+    ::std::vector<::std::weak_ptr<::Purchase>> const& purchases,
+    ::ReceiptFulfillment::ReceiptData const&          receiptData
+);
+#endif
+
+#if !defined(LL_PLAT_S)
+MCNAPI void executeOnNearestStorageAreaForPath(
+    ::Core::PathView                                                        path,
+    ::brstd::function_ref<void(::std::shared_ptr<::Core::FileStorageArea>)> onSuccess,
+    ::std::function<void()>                                                 onFailure
+);
+
+MCNAPI void executeOnPrimaryUserStorageArea(
+    ::std::function<void(::std::shared_ptr<::Core::FileStorageArea>)> onSuccess,
+    ::std::function<void()>                                           onFailure
+);
+#endif
+
+#if defined(LL_PLAT_C)
+MCNAPI ::glm::vec3 makeAchromatopsiaXLinked(::glm::vec3 fragment);
+
+MCNAPI ::glm::vec3 makeCool(::glm::vec3 fragment);
+
+MCNAPI ::glm::vec3 makeDeuteranopia(::glm::vec3 fragment);
+
+MCNAPI ::glm::vec3 makeGrayscale(::glm::vec3 fragment);
+
+MCNAPI ::glm::vec3 makeInverted(::glm::vec3 fragment);
+
+MCNAPI ::glm::vec3 makeProtanopia(::glm::vec3 fragment);
+
+MCNAPI ::glm::vec3 makeSepia(::glm::vec3 fragment);
+
+MCNAPI ::glm::vec3 makeTritanopia(::glm::vec3 fragment);
+
+MCNAPI ::glm::vec3 makeWarm(::glm::vec3 fragment);
+#endif
+
+#if !defined(LL_PLAT_S)
+MCNAPI ::std::ostream& operator<<(::std::ostream& os, ::cg::TextureSetLayerType const& type);
+#endif
+
+#if defined(LL_PLAT_C)
+MCNAPI ::Bedrock::Result<::XUser*> XUserGetDefaultHandle_Blocking();
+
+MCNAPI int64 WndProc(::HWND__* hwnd, uint uMsg, uint64 wParam, int64 lParam);
+#endif
+
+#if !defined(LL_PLAT_S)
+LL_PLATVAL_CA(MCAPI, MCNAPI)::mce::framebuilder::FrameBuilder* renderDragonFrameBuilder();
+
+MCNAPI ::std::string const getEdition();
+#endif
+
+#if defined(LL_PLAT_C)
+MCNAPI ::edu::Role StringToADRole(::std::string const& str);
+
+MCNAPI void doTrackTickingActors(
+    ::StrictEntityContext&,
+    ::LevelTickTrackingComponent& levelTickTrackingComponent,
+    ::CurrentTickComponent const& currentTick
+);
+
+MCNAPI void _tickBubbleColumnState(::EntityContext& entity, ::ActorOwnerComponent& actorOwnerComponent);
+#endif
+
+#if !defined(LL_PLAT_S)
+MCNAPI ::std::unique_ptr<::RakNet::RakPeerInterface, void (*)(::RakNet::RakPeerInterface*)>
+createDefaultUniqueRakPeer();
+
+MCNAPI ::std::string discoveryEnvironmentToString(::DiscoveryEnvironment const& environment);
+
+MCNAPI bool ReadJpegFile(::Core::Path const& fileName, int readMode);
+#endif
+
+#if defined(LL_PLAT_C)
+MCNAPI void PlatformBedrockLogOut(char const* buf, uint64 nullTerminatorPos);
+
+MCNAPI void readUV(::glm::vec2& uv, ::Json::Value const& value);
 
 MCNAPI ::BrotliDictionary const* BrotliGetDictionary();
 
@@ -7497,17 +8340,9 @@ MCNAPI int DGifDecompressLine(::GifFileType* GifFile, uchar* Line, int LineLen);
 
 #if !defined(LL_PLAT_S)
 MCNAPI void DGifDecreaseImageCounter(::GifFileType* GifFile);
-#endif
 
-#if defined(LL_PLAT_C)
 MCNAPI int DGifExtensionToGCB(uint64 GifExtensionLength, uchar const* GifExtension, ::GraphicsControlBlock* GCB);
-#endif
 
-#if defined(LL_PLAT_A)
-MCNAPI int DGifExtensionToGCB(uint64 const GifExtensionLength, uchar const* GifExtension, ::GraphicsControlBlock* GCB);
-#endif
-
-#if !defined(LL_PLAT_S)
 MCNAPI int DGifGetCodeNext(::GifFileType* GifFile, uchar** CodeBlock);
 
 MCNAPI int DGifGetExtensionNext(::GifFileType* GifFile, uchar** Extension);
@@ -7539,218 +8374,7 @@ MCNAPI void GifFreeSavedImages(::GifFileType* GifFile);
 MCNAPI ::ColorMapObject* GifMakeMapObject(int ColorCount, ::GifColorType const* ColorMap);
 
 MCNAPI void* openbsd_reallocarray(void* optr, uint64 nmemb, uint64 size);
-#endif
 
-#if defined(LL_PLAT_C)
-MCNAPI void* cgltf_default_alloc(void* user, uint64 size);
-
-MCNAPI ::cgltf_result cgltf_default_file_read(
-    ::cgltf_memory_options const* memory_options,
-    ::cgltf_file_options const*   file_options,
-    char const*                   path,
-    uint64*                       size,
-    void**                        data
-);
-
-MCNAPI void cgltf_default_file_release(
-    ::cgltf_memory_options const* memory_options,
-    ::cgltf_file_options const*   file_options,
-    void*                         data
-);
-
-MCNAPI void cgltf_default_free(void* user, void* ptr);
-
-MCNAPI int cgltf_element_read_float(
-    uchar const*           element,
-    ::cgltf_type           type,
-    ::cgltf_component_type component_type,
-    int                    normalized,
-    float*                 out,
-    uint64                 element_size
-);
-
-MCNAPI void cgltf_free(::cgltf_data* data);
-
-MCNAPI int cgltf_json_strcmp(::jsmntok_t const* tok, uchar const* json_chunk, char const* str);
-
-MCNAPI ::cgltf_result
-cgltf_parse_json(::cgltf_options* options, uchar const* json_chunk, uint64 size, ::cgltf_data** out_data);
-
-MCNAPI int cgltf_parse_json_anisotropy(
-    ::jsmntok_t const*  tokens,
-    int                 i,
-    uchar const*        json_chunk,
-    ::cgltf_anisotropy* out_anisotropy
-);
-
-MCNAPI int cgltf_parse_json_attribute_list(
-    ::cgltf_options*    options,
-    ::jsmntok_t const*  tokens,
-    int                 i,
-    uchar const*        json_chunk,
-    ::cgltf_attribute** out_attributes,
-    uint64*             out_attributes_count
-);
-
-MCNAPI int cgltf_parse_json_cameras(
-    ::cgltf_options*   options,
-    ::jsmntok_t const* tokens,
-    int                i,
-    uchar const*       json_chunk,
-    ::cgltf_data*      out_data
-);
-
-MCNAPI int cgltf_parse_json_diffuse_transmission(
-    ::jsmntok_t const*            tokens,
-    int                           i,
-    uchar const*                  json_chunk,
-    ::cgltf_diffuse_transmission* out_diff_transmission
-);
-
-MCNAPI int cgltf_parse_json_dispersion(
-    ::jsmntok_t const*  tokens,
-    int                 i,
-    uchar const*        json_chunk,
-    ::cgltf_dispersion* out_dispersion
-);
-
-MCNAPI int cgltf_parse_json_iridescence(
-    ::jsmntok_t const*   tokens,
-    int                  i,
-    uchar const*         json_chunk,
-    ::cgltf_iridescence* out_iridescence
-);
-
-MCNAPI int cgltf_parse_json_lights(
-    ::cgltf_options*   options,
-    ::jsmntok_t const* tokens,
-    int                i,
-    uchar const*       json_chunk,
-    ::cgltf_data*      out_data
-);
-
-MCNAPI int cgltf_parse_json_material_mapping_data(
-    ::cgltf_options*          options,
-    ::jsmntok_t const*        tokens,
-    int                       i,
-    uchar const*              json_chunk,
-    ::cgltf_material_mapping* out_mappings,
-    uint64*                   offset
-);
-
-MCNAPI int cgltf_parse_json_root(
-    ::cgltf_options*   options,
-    ::jsmntok_t const* tokens,
-    int                i,
-    uchar const*       json_chunk,
-    ::cgltf_data*      out_data
-);
-
-MCNAPI int cgltf_parse_json_string_array(
-    ::cgltf_options*   options,
-    ::jsmntok_t const* tokens,
-    int                i,
-    uchar const*       json_chunk,
-    char***            out_array,
-    uint64*            out_size
-);
-
-MCNAPI int cgltf_parse_json_texture_view(
-    ::jsmntok_t const*    tokens,
-    int                   i,
-    uchar const*          json_chunk,
-    ::cgltf_texture_view* out_texture_view
-);
-
-MCNAPI int cgltf_parse_json_unprocessed_extension(
-    ::cgltf_options*   options,
-    ::jsmntok_t const* tokens,
-    int                i,
-    uchar const*       json_chunk,
-    ::cgltf_extension* out_extension
-);
-
-MCNAPI int cgltf_parse_json_variants(
-    ::cgltf_options*   options,
-    ::jsmntok_t const* tokens,
-    int                i,
-    uchar const*       json_chunk,
-    ::cgltf_data*      out_data
-);
-
-MCNAPI int cgltf_skip_json(::jsmntok_t const* tokens, int i);
-
-MCNAPI int jsmn_parse(::jsmn_parser* parser, char const* js, uint64 len, ::jsmntok_t* tokens, uint64 num_tokens);
-
-MCNAPI uchar* resample_row_1(uchar* out, uchar* in_near, uchar* in_far, int w, int hs);
-
-MCNAPI int codebook_decode_deinterleave_repeat(
-    ::stb_vorbis* f,
-    ::Codebook*   c,
-    float**       outputs,
-    int           ch,
-    int*          c_inter_p,
-    int*          p_inter_p,
-    int           len,
-    int           total_decode
-);
-
-MCNAPI int codebook_decode_scalar_raw(::stb_vorbis* f, ::Codebook* c);
-
-MCNAPI void compute_accelerated_huffman(::Codebook* c);
-
-MCNAPI int compute_codewords(::Codebook* c, uchar* len, int n, uint* values);
-
-MCNAPI void compute_sorted_huffman(::Codebook* c, uchar* lengths, uint* values);
-
-MCNAPI void crc32_init();
-
-MCNAPI void decode_residue(::stb_vorbis* f, float** residue_buffers, int ch, int n, int rn, uchar* do_not_decode);
-
-MCNAPI float float32_unpack(uint x);
-
-MCNAPI void flush_packet(::stb_vorbis* f);
-
-MCNAPI uint get32(::stb_vorbis* f);
-
-MCNAPI int get32_packet(::stb_vorbis* f);
-
-MCNAPI int get8_packet(::stb_vorbis* f);
-
-MCNAPI uint get_bits(::stb_vorbis* f, int n);
-
-MCNAPI int ilog(int n);
-
-MCNAPI void imdct_step3_inner_r_loop(int lim, float* e, int d0, int k_off, float* A, int k1);
-
-MCNAPI void imdct_step3_iter0_loop(int n, float* e, int i_off, int k_off, float* A);
-
-MCNAPI int init_blocksize(::stb_vorbis* f, int b, int n);
-
-MCNAPI void inverse_mdct(float* buffer, int n, ::stb_vorbis* f, int blocktype);
-
-MCNAPI int is_whole_packet_present(::stb_vorbis* f);
-
-MCNAPI int lookup1_values(int entries, int dim);
-
-MCNAPI int next_segment(::stb_vorbis* f);
-
-MCNAPI int point_compare(void const* p, void const* q);
-
-MCNAPI void* setup_malloc(::stb_vorbis* f, int sz);
-
-MCNAPI int start_packet(::stb_vorbis* f);
-
-MCNAPI int start_page(::stb_vorbis* f);
-
-MCNAPI int start_page_no_capturepattern(::stb_vorbis* f);
-
-MCNAPI int uint32_compare(void const* p, void const* q);
-
-MCNAPI void vorbis_deinit(::stb_vorbis* p);
-#endif
-
-#if !defined(LL_PLAT_S)
 MCNAPI void jpeg_CreateCompress(::jpeg_compress_struct* cinfo, int version, uint64 structsize);
 
 MCNAPI void jpeg_destroy_compress(::jpeg_compress_struct* cinfo);
@@ -9078,6 +9702,10 @@ MCNAPI void png_write_tRNS(
 );
 
 MCNAPI void png_write_zTXt(::png_struct_def* __restrict png_ptr, char const* key, char const* text, int compression);
+
+MCNAPI int inflateReset(::z_stream_s* strm);
+
+MCNAPI int inflateReset2(::z_stream_s* strm, int windowBits);
 #endif
 
 #if defined(LL_PLAT_C)
@@ -9116,299 +9744,580 @@ MCNAPI void NVSDK_NGX_Parameter_SetF(::NVSDK_NGX_Parameter* InParameter, char co
 MCNAPI void NVSDK_NGX_Parameter_SetI(::NVSDK_NGX_Parameter* InParameter, char const* InName, int InValue);
 
 MCNAPI void NVSDK_NGX_Parameter_SetUI(::NVSDK_NGX_Parameter* InParameter, char const* InName, uint InValue);
+
+MCNAPI HRESULT StringCchCatW(wchar_t* pszDest, uint64 cchDest, wchar_t const* pszSrc);
+
+MCNAPI HRESULT StringCchCopyW(wchar_t* pszDest, uint64 cchDest, wchar_t const* pszSrc);
 #endif
 
-#if !defined(LL_PLAT_S)
-MCNAPI int inflateReset(::z_stream_s* strm);
+#if defined(LL_PLAT_A)
+MCNAPI bool CacheAchievementsClientClass(::_JNIEnv* env, ::_jobject* client_instance);
 
-MCNAPI int inflateReset2(::z_stream_s* strm, int windowBits);
-#endif
+MCNAPI bool CacheIncrementAchievementsMethodIds(::_JNIEnv* env, ::_jobject* client_instance);
 
-#if defined(LL_PLAT_C)
-MCNAPI HRESULT GameInputCreate(::IUnknown** unknown);
+MCNAPI bool CacheIncrementImmediateMethodIds(::_JNIEnv* env, ::_jobject* client_instance);
 
-MCNAPI HRESULT DoesLocalGameRuntimeDllExist(bool& exists);
+MCNAPI bool CacheLoadMethodIds(::_JNIEnv* env, ::_jobject* client_instance);
 
-MCNAPI HRESULT InitializeGameRuntimeDll(uint64 flags, ::_INITIALIZE_OPTIONS* const options);
+MCNAPI bool CacheRevealImmediateMethodIds(::_JNIEnv* env, ::_jobject* client_instance);
 
-MCNAPI HRESULT IsPackageFamilyNameInstalled(wchar_t const* familyName, bool& isInstalled);
+MCNAPI bool CacheRevealMethodIds(::_JNIEnv* env, ::_jobject* client_instance);
 
-MCNAPI bool IsUseLocalServicesRegistryOverrideSet();
+MCNAPI bool CacheSetStepsAchievementsMethodIds(::_JNIEnv* env, ::_jobject* client_instance);
 
-MCNAPI HRESULT LoadGameRuntimeDll();
+MCNAPI bool CacheSetStepsImmediateMethodIds(::_JNIEnv* env, ::_jobject* client_instance);
 
-MCNAPI auto LoadGetPackagesByPackageFamilyFn() -> int64 (*)();
+MCNAPI bool CacheShowAchievementsUIMethodIds(::_JNIEnv* env, ::_jobject* client_instance);
 
-MCNAPI auto LoadRegGetValueWFn() -> int64 (*)();
+MCNAPI bool CacheUnlockAchievementsMethodIds(::_JNIEnv* env, ::_jobject* client_instance);
 
-MCNAPI HRESULT QueryApiImpl(::_GUID const& guidService, ::_GUID const& riid, void** ppvObject);
+MCNAPI bool CacheUnlockImmediateMethodIds(::_JNIEnv* env, ::_jobject* client_instance);
 
-MCNAPI bool ShouldUseDllLocalServices();
+MCNAPI void PgsAchievementsClient_clearCache();
 
-MCNAPI void XErrorSetCallback(bool (*p1)(HRESULT, char const*, void*), void* p2);
-
-MCNAPI HRESULT XGameActivationRegisterForEvent(
-    ::XTaskQueueObject* p1,
-    void*               p2,
-    void (*p3)(void*, ::XGameActivationInfo const*),
-    ::XTaskQueueRegistrationToken* p4
+MCNAPI void PgsAchievementsClient_increment(
+    ::PgsAchievementsClient* achievements_client,
+    char const*              achievement_id,
+    int                      num_steps
 );
 
-MCNAPI bool XGameActivationUnregisterForEvent(::XTaskQueueRegistrationToken p1, bool p2);
-
-MCNAPI HRESULT XGameRuntimeInitialize();
-
-MCNAPI bool XGameRuntimeIsFeatureAvailable(::XGameRuntimeFeature p1);
-
-MCNAPI HRESULT XLaunchUri(::XUser* p1, char const* p2);
-
-MCNAPI HRESULT XNetworkingGetConnectivityHint(::XNetworkingConnectivityHint* p1);
-
-MCNAPI HRESULT XNetworkingRegisterConnectivityHintChanged(
-    ::XTaskQueueObject* p1,
-    void*               p2,
-    void (*p3)(void*, ::XNetworkingConnectivityHint const*),
-    ::XTaskQueueRegistrationToken* p4
+MCNAPI void PgsAchievementsClient_incrementImmediate(
+    ::PgsAchievementsClient* achievements_client,
+    char const*              achievement_id,
+    int                      num_steps,
+    void (*callback)(::PgsStatusCode, bool, void*),
+    void* user_data
 );
 
-MCNAPI bool XNetworkingUnregisterConnectivityHintChanged(::XTaskQueueRegistrationToken p1, bool p2);
-
-MCNAPI HRESULT XPackageGetUserLocale(uint64 p1, char* p2);
-
-MCNAPI HRESULT XSpeechSynthesizerCloseHandle(::XSpeechSynthesizer* p1);
-
-MCNAPI HRESULT XSpeechSynthesizerCloseStreamHandle(::XSpeechSynthesizerStream* p1);
-
-MCNAPI HRESULT XSpeechSynthesizerCreate(::XSpeechSynthesizer** p1);
-
-MCNAPI HRESULT
-XSpeechSynthesizerCreateStreamFromText(::XSpeechSynthesizer* p1, char const* p2, ::XSpeechSynthesizerStream** p3);
-
-MCNAPI HRESULT
-XSpeechSynthesizerEnumerateInstalledVoices(void* p1, bool (*p2)(::XSpeechSynthesizerVoiceInformation const*, void*));
-
-MCNAPI HRESULT XSpeechSynthesizerGetStreamData(::XSpeechSynthesizerStream* p1, uint64 p2, void* p3, uint64* p4);
-
-MCNAPI HRESULT XSpeechSynthesizerGetStreamDataSize(::XSpeechSynthesizerStream* p1, uint64* p2);
-
-MCNAPI HRESULT XSpeechSynthesizerSetCustomVoice(::XSpeechSynthesizer* p1, char const* p2);
-
-MCNAPI HRESULT XSpeechSynthesizerSetDefaultVoice(::XSpeechSynthesizer* p1);
-
-MCNAPI void XStoreCloseContextHandle(::XStoreContext* p1);
-
-MCNAPI void XStoreCloseProductsQueryHandle(::XStoreProductQuery* p1);
-
-MCNAPI HRESULT XStoreCreateContext(::XUser* const p1, ::XStoreContext** p2);
-
-MCNAPI HRESULT
-XStoreEnumerateProductsQuery(::XStoreProductQuery* const p1, void* p2, bool (*p3)(::XStoreProduct const*, void*));
-
-MCNAPI HRESULT
-XStoreGetUserCollectionsIdAsync(::XStoreContext* const p1, char const* p2, char const* p3, ::XAsyncBlock* p4);
-
-MCNAPI HRESULT XStoreGetUserCollectionsIdResult(::XAsyncBlock* p1, uint64 p2, char* p3);
-
-MCNAPI HRESULT XStoreGetUserCollectionsIdResultSize(::XAsyncBlock* p1, uint64* p2);
-
-MCNAPI HRESULT
-XStoreGetUserPurchaseIdAsync(::XStoreContext* const p1, char const* p2, char const* p3, ::XAsyncBlock* p4);
-
-MCNAPI HRESULT XStoreGetUserPurchaseIdResult(::XAsyncBlock* p1, uint64 p2, char* p3);
-
-MCNAPI HRESULT XStoreGetUserPurchaseIdResultSize(::XAsyncBlock* p1, uint64* p2);
-
-MCNAPI bool XStoreProductsQueryHasMorePages(::XStoreProductQuery* const p1);
-
-MCNAPI HRESULT XStoreProductsQueryNextPageAsync(::XStoreProductQuery* const p1, ::XAsyncBlock* p2);
-
-MCNAPI HRESULT XStoreProductsQueryNextPageResult(::XAsyncBlock* p1, ::XStoreProductQuery** p2);
-
-MCNAPI HRESULT
-XStoreQueryAssociatedProductsAsync(::XStoreContext* const p1, ::XStoreProductKind p2, uint p3, ::XAsyncBlock* p4);
-
-MCNAPI HRESULT XStoreQueryAssociatedProductsResult(::XAsyncBlock* p1, ::XStoreProductQuery** p2);
-
-MCNAPI HRESULT
-XStoreQueryEntitledProductsAsync(::XStoreContext* const p1, ::XStoreProductKind p2, uint p3, ::XAsyncBlock* p4);
-
-MCNAPI HRESULT XStoreQueryGameLicenseAsync(::XStoreContext* const p1, ::XAsyncBlock* p2);
-
-MCNAPI HRESULT XStoreQueryGameLicenseResult(::XAsyncBlock* p1, ::XStoreGameLicense* p2);
-
-MCNAPI HRESULT
-XStoreQueryLicenseTokenAsync(::XStoreContext* const p1, char const** p2, uint64 p3, char const* p4, ::XAsyncBlock* p5);
-
-MCNAPI HRESULT XStoreQueryLicenseTokenResult(::XAsyncBlock* p1, uint64 p2, char* p3);
-
-MCNAPI HRESULT XStoreQueryLicenseTokenResultSize(::XAsyncBlock* p1, uint64* p2);
-
-MCNAPI HRESULT XStoreQueryProductsResult(::XAsyncBlock* p1, ::XStoreProductQuery** p2);
-
-MCNAPI HRESULT XStoreRegisterGameLicenseChanged(
-    ::XStoreContext*    p1,
-    ::XTaskQueueObject* p2,
-    void*               p3,
-    void (*p4)(void*),
-    ::XTaskQueueRegistrationToken* p5
+MCNAPI void PgsAchievementsClient_load(
+    ::PgsAchievementsClient* achievements_client,
+    bool                     force_reload,
+    void (*callback)(::PgsStatusCode, ::PgsAchievement*, uint64, void*),
+    void* user_data
 );
 
-MCNAPI HRESULT
-XStoreShowPurchaseUIAsync(::XStoreContext* const p1, char const* p2, char const* p3, char const* p4, ::XAsyncBlock* p5);
+MCNAPI void PgsAchievementsClient_reveal(::PgsAchievementsClient* achievements_client, char const* achievement_id);
 
-MCNAPI HRESULT XStoreShowPurchaseUIResult(::XAsyncBlock* p1);
-
-MCNAPI HRESULT XStoreShowRateAndReviewUIAsync(::XStoreContext* const p1, ::XAsyncBlock* p2);
-
-MCNAPI HRESULT XStoreShowRateAndReviewUIResult(::XAsyncBlock* p1, ::XStoreRateAndReviewResult* p2);
-
-MCNAPI bool XStoreUnregisterGameLicenseChanged(::XStoreContext* p1, ::XTaskQueueRegistrationToken p2, bool p3);
-
-MCNAPI ::XSystemAnalyticsInfo XSystemGetAnalyticsInfo();
-
-MCNAPI HRESULT XSystemGetAppSpecificDeviceId(uint64 p1, char* p2, uint64* p3);
-
-MCNAPI ::XSystemDeviceType XSystemGetDeviceType();
-
-MCNAPI HRESULT XSystemGetXboxLiveSandboxId(uint64 p1, char* p2, uint64* p3);
-
-MCNAPI bool XTaskQueueDispatch(::XTaskQueueObject* p1, ::XTaskQueuePort p2, uint p3);
-
-MCNAPI HRESULT XTaskQueueDuplicateHandle(::XTaskQueueObject* p1, ::XTaskQueueObject** p2);
-
-MCNAPI HRESULT XTaskQueueRegisterMonitor(
-    ::XTaskQueueObject* p1,
-    void*               p2,
-    void (*p3)(void*, ::XTaskQueueObject*, ::XTaskQueuePort),
-    ::XTaskQueueRegistrationToken* p4
+MCNAPI void PgsAchievementsClient_revealImmediate(
+    ::PgsAchievementsClient* achievements_client,
+    char const*              achievement_id,
+    void (*callback)(::PgsStatusCode, void*),
+    void* user_data
 );
 
-MCNAPI void XTaskQueueSetCurrentProcessTaskQueue(::XTaskQueueObject* p1);
+MCNAPI void
+PgsAchievementsClient_setSteps(::PgsAchievementsClient* achievements_client, char const* achievement_id, int num_steps);
 
-MCNAPI void XTaskQueueUnregisterMonitor(::XTaskQueueObject* p1, ::XTaskQueueRegistrationToken p2);
-
-MCNAPI void XThreadAssertNotTimeSensitive();
-
-MCNAPI HRESULT XUserAddAsync(::XUserAddOptions p1, ::XAsyncBlock* p2);
-
-MCNAPI HRESULT XUserAddResult(::XAsyncBlock* p1, ::XUser** p2);
-
-MCNAPI HRESULT XUserCheckPrivilege(
-    ::XUser*                    p1,
-    ::XUserPrivilegeOptions     p2,
-    ::XUserPrivilege            p3,
-    bool*                       p4,
-    ::XUserPrivilegeDenyReason* p5
+MCNAPI void PgsAchievementsClient_setStepsImmediate(
+    ::PgsAchievementsClient* achievements_client,
+    char const*              achievement_id,
+    int                      num_steps,
+    void (*callback)(::PgsStatusCode, bool, void*),
+    void* user_data
 );
 
-MCNAPI void XUserCloseHandle(::XUser* p1);
-
-MCNAPI int XUserCompare(::XUser* p1, ::XUser* p2);
-
-MCNAPI HRESULT XUserDuplicateHandle(::XUser* p1, ::XUser** p2);
-
-MCNAPI HRESULT XUserFindForDevice(::APP_LOCAL_DEVICE_ID const* p1, ::XUser** p2);
-
-MCNAPI HRESULT XUserFindUserById(uint64 p1, ::XUser** p2);
-
-MCNAPI HRESULT XUserGetAgeGroup(::XUser* p1, ::XUserAgeGroup* p2);
-
-MCNAPI HRESULT XUserGetGamertag(::XUser* p1, ::XUserGamertagComponent p2, uint64 p3, char* p4, uint64* p5);
-
-MCNAPI HRESULT XUserGetId(::XUser* p1, uint64* p2);
-
-MCNAPI HRESULT XUserGetIsGuest(::XUser* p1, bool* p2);
-
-MCNAPI HRESULT XUserGetLocalId(::XUser* p1, ::XUserLocalId* p2);
-
-MCNAPI HRESULT XUserGetTokenAndSignatureAsync(
-    ::XUser*                                     p1,
-    ::XUserGetTokenAndSignatureOptions           p2,
-    char const*                                  p3,
-    char const*                                  p4,
-    uint64                                       p5,
-    ::XUserGetTokenAndSignatureHttpHeader const* p6,
-    uint64                                       p7,
-    void const*                                  p8,
-    ::XAsyncBlock*                               p9
+MCNAPI void PgsAchievementsClient_showAchievementsUI(
+    ::PgsAchievementsClient* achievements_client,
+    ::_jobject*              activity,
+    void (*callback)(::PgsStatusCode, bool, void*),
+    void* user_data
 );
 
-MCNAPI HRESULT XUserGetTokenAndSignatureResult(
-    ::XAsyncBlock*                    p1,
-    uint64                            p2,
-    void*                             p3,
-    ::XUserGetTokenAndSignatureData** p4,
-    uint64*                           p5
+MCNAPI void PgsAchievementsClient_unlock(::PgsAchievementsClient* achievements_client, char const* achievement_id);
+
+MCNAPI void PgsAchievementsClient_unlockImmediate(
+    ::PgsAchievementsClient* achievements_client,
+    char const*              achievement_id,
+    void (*callback)(::PgsStatusCode, void*),
+    void* user_data
 );
 
-MCNAPI HRESULT XUserGetTokenAndSignatureResultSize(::XAsyncBlock* p1, uint64* p2);
+MCNAPI void PgsGamesSignInClient_clearCache();
 
-MCNAPI HRESULT XUserRegisterForChangeEvent(
-    ::XTaskQueueObject* p1,
-    void*               p2,
-    void (*p3)(void*, ::XUserLocalId, ::XUserChangeEvent),
-    ::XTaskQueueRegistrationToken* p4
+MCNAPI void PgsGamesSignInClient_isAuthenticated(
+    ::PgsGamesSignInClient* sign_in_client,
+    void (*callback)(::PgsStatusCode, bool, void*),
+    void* user_data
 );
 
-MCNAPI bool XUserUnregisterForChangeEvent(::XTaskQueueRegistrationToken p1, bool p2);
-#endif
+MCNAPI void PgsGamesSignInClient_requestServerSideAccess(
+    ::PgsGamesSignInClient* client,
+    char const*             server_client_id,
+    bool                    force_refresh_token,
+    void (*callback)(::PgsStatusCode, char const*, void*),
+    void* user_data
+);
 
-#if !defined(LL_PLAT_S)
-MCNAPI LL_PLATVAL_CA(HRESULT, int) XalCleanupAsync(::XAsyncBlock* async);
+MCNAPI void PgsGamesSignInClient_requestServerSideAccessWithScopes(
+    ::PgsGamesSignInClient* sign_in_client,
+    char const*             server_client_id,
+    bool                    force_refresh_token,
+    ::PgsAuthScope const*   scopes,
+    int                     scopes_count,
+    void (*callback)(::PgsStatusCode, char const*, ::PgsAuthScope*, int, void*),
+    void* user_data
+);
 
-MCNAPI ::std::vector<::BlockPos> _generateChunkStartPositions(::AABB const& area);
-#endif
+MCNAPI void PgsGamesSignInClient_signIn(
+    ::PgsGamesSignInClient* sign_in_client,
+    void (*callback)(::PgsStatusCode, bool, void*),
+    void* user_data
+);
 
-#if defined(LL_PLAT_C)
-MCNAPI ::std::string getPersonaFullDetailCondition();
-#endif
+MCNAPI ::PgsAchievementsClient* PgsAchievementsClient_create(::_jobject* activity);
 
-#if !defined(LL_PLAT_S)
-MCNAPI bool _clientHasMenuUI(::IClientInstance const* client);
-#endif
+MCNAPI void PgsAchievementsClient_destroy(::PgsAchievementsClient* achievements_client);
 
-#if defined(LL_PLAT_C)
+MCNAPI ::PgsGamesSignInClient* PgsGamesSignInClient_create(::_jobject* activity);
+
+MCNAPI void PgsGamesSignInClient_destroy(::PgsGamesSignInClient* games_sign_in_client);
+
+MCNAPI ::PgsRecallClient* PgsRecallClient_create(::_jobject* activity);
+
+MCNAPI void PgsRecallClient_destroy(::PgsRecallClient* recall_client);
+
+MCNAPI void Pgs_destroy();
+
+MCNAPI int Pgs_initialize(::_JavaVM* jvm, ::_jobject* context);
+
+MCNAPI void PgsRecallClient_clearCache();
+
+MCNAPI void PgsRecallClient_requestRecallAccess(
+    ::PgsRecallClient* recall_client,
+    void (*callback)(::PgsStatusCode, char const*, void*),
+    void* user_data
+);
+
+MCNAPI void
+Java_com_google_androidgamesdk_ChoreographerCallback_nOnChoreographer(::_JNIEnv*, ::_jobject*, int64 cookie, int64);
+
+MCNAPI void Java_com_google_androidgamesdk_SwappyDisplayManager_nOnRefreshPeriodChanged(
+    ::_JNIEnv* env,
+    ::_jobject*,
+    int64 cookie,
+    int64 refreshPeriod,
+    int64 appOffset,
+    int64 sfOffset
+);
+
+MCNAPI void Java_com_google_androidgamesdk_SwappyDisplayManager_nSetSupportedRefreshPeriods(
+    ::_JNIEnv* env,
+    ::_jobject*,
+    int64          cookie,
+    ::_jlongArray* refreshPeriods,
+    ::_jintArray*  modeIds
+);
+
+MCNAPI void Swappy_setThreadFunctions(::SwappyThreadFunctions const* mgr);
+
+MCNAPI uint Swappy_version();
+
+MCNAPI char const* Swappy_versionString();
+
+MCNAPI void Swappy_version_2_1_2_AGDK_GIT_COMMIT();
+
+MCNAPI void SwappyGL_clearStats();
+
+MCNAPI void SwappyGL_destroy();
+
+MCNAPI void SwappyGL_enableBlockingWait(bool enable);
+
+MCNAPI void SwappyGL_enableFramePacing(bool enable);
+
+MCNAPI void SwappyGL_enableStats(bool enabled);
+
+MCNAPI uint64 SwappyGL_getFenceTimeoutNS();
+
+MCNAPI uint64 SwappyGL_getRefreshPeriodNanos();
+
+MCNAPI void SwappyGL_getStats(::SwappyStats* stats);
+
+MCNAPI int SwappyGL_getSupportedRefreshPeriodsNS(uint64* out_refreshrates, int allocated_entries);
+
+MCNAPI uint64 SwappyGL_getSwapIntervalNS();
+
+MCNAPI bool SwappyGL_getUseAffinity();
+
+MCNAPI bool SwappyGL_init(::_JNIEnv* env, ::_jobject* jactivity);
+
+MCNAPI void SwappyGL_injectTracer(::SwappyTracer const* t);
+
+MCNAPI bool SwappyGL_isEnabled();
+
+MCNAPI void SwappyGL_onChoreographer(int64 frameTimeNanos);
+
+MCNAPI void SwappyGL_recordFrameStart(void* display, void* surface);
+
+MCNAPI void SwappyGL_resetFramePacing();
+
+MCNAPI void SwappyGL_setAutoPipelineMode(bool enabled);
+
+MCNAPI void SwappyGL_setAutoSwapInterval(bool enabled);
+
+MCNAPI void SwappyGL_setBufferStuffingFixWait(int n_frames);
+
+MCNAPI void SwappyGL_setFenceTimeoutNS(uint64 t);
+
+MCNAPI void SwappyGL_setMaxAutoSwapIntervalNS(uint64 max_swap_ns);
+
+MCNAPI void SwappyGL_setSwapIntervalNS(uint64 swap_ns);
+
+MCNAPI void SwappyGL_setUseAffinity(bool tf);
+
+MCNAPI bool SwappyGL_setWindow(::ANativeWindow* window);
+
+MCNAPI bool SwappyGL_swap(void* display, void* surface);
+
+MCNAPI void SwappyGL_uninjectTracer(::SwappyTracer const* t);
+
+MCNAPI int JNI_OnLoad(::_JavaVM* vm, void*);
+
+MCNAPI void JNI_OnUnload(::_JavaVM*, void*);
+
+MCNAPI bool Java_com_mojang_minecraftpe_MainActivity_isAndroidAmazon(::_JNIEnv*, ::_jobject*);
+
+MCNAPI bool Java_com_mojang_minecraftpe_MainActivity_isAndroidChromebook(::_JNIEnv*, ::_jobject*);
+
+MCNAPI bool Java_com_mojang_minecraftpe_MainActivity_isAndroidTrial(::_JNIEnv*, ::_jobject*);
+
+MCNAPI bool Java_com_mojang_minecraftpe_MainActivity_isBrazeEnabled(::_JNIEnv*, ::_jobject*);
+
+MCNAPI bool Java_com_mojang_minecraftpe_MainActivity_isEduMode(::_JNIEnv*, ::_jobject*);
+
+MCNAPI bool Java_com_mojang_minecraftpe_MainActivity_isPreview(::_JNIEnv*, ::_jobject*);
+
+MCNAPI bool Java_com_mojang_minecraftpe_MainActivity_isPublishBuild(::_JNIEnv*, ::_jobject*);
+
+MCNAPI bool Java_com_mojang_minecraftpe_MainActivity_isTestInfrastructureDisabled(::_JNIEnv*, ::_jobject*);
+
+MCNAPI void Java_com_mojang_minecraftpe_MainActivity_nativeBackPressed(::_JNIEnv*, ::_jobject*);
+
+MCNAPI void Java_com_mojang_minecraftpe_MainActivity_nativeBackSpacePressed(::_JNIEnv*, ::_jobject*);
+
+MCNAPI void Java_com_mojang_minecraftpe_MainActivity_nativeClearAButtonState(::_JNIEnv*, ::_jobject*);
+
+MCNAPI void Java_com_mojang_minecraftpe_MainActivity_nativeDeviceCorrelation(
+    ::_JNIEnv* env,
+    ::_jobject*,
+    int64       myTime,
+    ::_jstring* theirDeviceId,
+    int64       theirTime,
+    ::_jstring* theirLastSessionId
+);
+
+MCNAPI ::_jstring* Java_com_mojang_minecraftpe_MainActivity_nativeGetDeviceId(::_JNIEnv* env, ::_jobject*);
+
+MCNAPI bool
+Java_com_mojang_minecraftpe_MainActivity_nativeKeyHandler(::_JNIEnv*, ::_jobject*, int keycode, int action, int source);
+
+MCNAPI void Java_com_mojang_minecraftpe_MainActivity_nativeLoginData(
+    ::_JNIEnv*,
+    ::_jobject*,
+    ::_jstring*,
+    ::_jstring*,
+    ::_jstring*,
+    ::_jstring*
+);
+
+MCNAPI void Java_com_mojang_minecraftpe_MainActivity_nativeOnDestroy(::_JNIEnv*, ::_jobject*);
+
+MCNAPI void Java_com_mojang_minecraftpe_MainActivity_nativeOnPickFileCanceled(::_JNIEnv*, ::_jobject*);
+
+MCNAPI void
+Java_com_mojang_minecraftpe_MainActivity_nativeOnPickFileSuccess(::_JNIEnv* env, ::_jobject*, ::_jstring* tempFilePath);
+
+MCNAPI void Java_com_mojang_minecraftpe_MainActivity_nativeOnPickImageCanceled(::_JNIEnv*, ::_jobject*, int64 callback);
+
+MCNAPI void Java_com_mojang_minecraftpe_MainActivity_nativeOnPickImageSuccess(
+    ::_JNIEnv* env,
+    ::_jobject*,
+    int64       callback,
+    ::_jstring* picturePath
+);
+
+MCNAPI void Java_com_mojang_minecraftpe_MainActivity_nativeProcessIntentUriQuery(
+    ::_JNIEnv* env,
+    ::_jobject*,
+    ::_jstring* host,
+    ::_jstring* query
+);
+
+MCNAPI void Java_com_mojang_minecraftpe_MainActivity_nativeResize(::_JNIEnv*, ::_jobject*, int width, int height);
+
+MCNAPI void Java_com_mojang_minecraftpe_MainActivity_nativeReturnKeyPressed(::_JNIEnv*, ::_jobject*);
+
+MCNAPI void
+Java_com_mojang_minecraftpe_MainActivity_nativeSetIntegrityToken(::_JNIEnv* env, ::_jobject*, ::_jstring* token);
+
+MCNAPI void Java_com_mojang_minecraftpe_MainActivity_nativeSetIntegrityTokenErrorMessage(
+    ::_JNIEnv* env,
+    ::_jobject*,
+    ::_jstring* error
+);
+
+MCNAPI void Java_com_mojang_minecraftpe_MainActivity_nativeSetTextboxText(
+    ::_JNIEnv* env,
+    ::_jobject*,
+    ::_jstring* text,
+    int         caretPositionStart,
+    int         caretPositionEnd
+);
+
+MCNAPI void Java_com_mojang_minecraftpe_MainActivity_nativeShiftKeyPressed(::_JNIEnv*, ::_jobject*, int isDown);
+
+MCNAPI void Java_com_mojang_minecraftpe_MainActivity_nativeShutdown(::_JNIEnv*, ::_jobject*);
+
+MCNAPI void Java_com_mojang_minecraftpe_MainActivity_nativeStopThis(::_JNIEnv*, ::_jobject*);
+
+MCNAPI void Java_com_mojang_minecraftpe_MainActivity_nativeStoragePermissionRequestResult(
+    ::_JNIEnv*,
+    ::_jobject*,
+    uchar hasPermission,
+    int   reason
+);
+
+MCNAPI void Java_com_mojang_minecraftpe_MainActivity_nativeSuspend(::_JNIEnv*, ::_jobject*);
+
+MCNAPI void
+Java_com_mojang_minecraftpe_MainActivity_nativeSuspendGameplayUpdates(::_JNIEnv*, ::_jobject*, uchar suspend);
+
+MCNAPI void Java_com_mojang_minecraftpe_MainActivity_nativeWaitCrashManagementSetupComplete(::_JNIEnv*, ::_jclass*);
+
+MCNAPI void Java_com_mojang_minecraftpe_MainActivity_onSoftKeyboardClosed(::_JNIEnv*, ::_jobject*);
+
+MCNAPI void Java_com_mojang_minecraftpe_NotificationListenerService_nativePushNotificationReceived(
+    ::_JNIEnv* env,
+    ::_jobject*,
+    int         type,
+    ::_jstring* title,
+    ::_jstring* description,
+    ::_jstring* data
+);
+
+MCNAPI void Java_com_mojang_minecraftpe_input_JellyBeanDeviceManager_onInputDeviceAddedNative(
+    ::_JNIEnv*,
+    ::_jobject*,
+    int deviceId
+);
+
+MCNAPI void Java_com_mojang_minecraftpe_input_JellyBeanDeviceManager_onInputDeviceChangedNative(
+    ::_JNIEnv*,
+    ::_jobject*,
+    int deviceId
+);
+
+MCNAPI void Java_com_mojang_minecraftpe_input_JellyBeanDeviceManager_onInputDeviceRemovedNative(
+    ::_JNIEnv*,
+    ::_jobject*,
+    int deviceId
+);
+
+MCNAPI void Java_com_mojang_minecraftpe_input_JellyBeanDeviceManager_setControllerDetailsNative(
+    ::_JNIEnv*,
+    ::_jobject*,
+    int   deviceId,
+    uchar isCreteController,
+    uchar supportsAnalogTriggers
+);
+
+MCNAPI void Java_com_mojang_minecraftpe_input_JellyBeanDeviceManager_setDoubleTriggersSupportedNative(
+    ::_JNIEnv*,
+    ::_jobject*,
+    uchar doubleTriggersSupported
+);
+
+MCNAPI void Java_com_mojang_minecraftpe_input_JellyBeanDeviceManager_setFoundDualsenseControllerNative(
+    ::_JNIEnv*,
+    ::_jobject*,
+    uchar isDualsenseControllerFound
+);
+
+MCNAPI void Java_com_mojang_minecraftpe_input_JellyBeanDeviceManager_setFoundPlaystationControllerNative(
+    ::_JNIEnv*,
+    ::_jobject*,
+    uchar isPlaystationControllerFound
+);
+
+MCNAPI void Java_com_mojang_minecraftpe_input_JellyBeanDeviceManager_setFoundXboxControllerNative(
+    ::_JNIEnv*,
+    ::_jobject*,
+    uchar isXboxControllerFound
+);
+
+MCNAPI void android_main(::android_app* state);
+
+MCNAPI void engine_handle_cmd(::android_app* app, int cmd);
+
+MCNAPI void hdl(int, ::siginfo* siginfo, void*);
+
+MCNAPI uchar* resample_row_1(uchar* out, uchar* in_near, uchar* in_far, int w, int hs);
+
+MCNAPI char const* stbi_failure_reason();
+
+MCNAPI void stbi_image_free(void* retval_from_stbi_load);
+
+MCNAPI int stbi_info_from_memory(uchar const* buffer, int len, int* x, int* y, int* comp);
+
+MCNAPI int stbi_is_hdr_from_callbacks(::stbi_io_callbacks const* clbk, void* user);
+
+MCNAPI int stbi_is_hdr_from_memory(uchar const* buffer, int len);
+
+MCNAPI uchar*
+stbi_load_from_callbacks(::stbi_io_callbacks const* clbk, void* user, int* x, int* y, int* comp, int req_comp);
+
+MCNAPI uchar* stbi_load_from_memory(uchar const* buffer, int len, int* x, int* y, int* comp, int req_comp);
+
+MCNAPI float*
+stbi_loadf_from_callbacks(::stbi_io_callbacks const* clbk, void* user, int* x, int* y, int* comp, int req_comp);
+
+MCNAPI float* stbi_loadf_from_memory(uchar const* buffer, int len, int* x, int* y, int* comp, int req_comp);
+
+MCNAPI int codebook_decode_deinterleave_repeat(
+    ::stb_vorbis* f,
+    ::Codebook*   c,
+    float**       outputs,
+    int           ch,
+    int*          c_inter_p,
+    int*          p_inter_p,
+    int           len,
+    int           total_decode
+);
+
+MCNAPI int codebook_decode_scalar_raw(::stb_vorbis* f, ::Codebook* c);
+
+MCNAPI void compute_accelerated_huffman(::Codebook* c);
+
+MCNAPI int compute_codewords(::Codebook* c, uchar* len, int n, uint* values);
+
+MCNAPI void compute_sorted_huffman(::Codebook* c, uchar* lengths, uint* values);
+
+MCNAPI void crc32_init();
+
+MCNAPI void decode_residue(::stb_vorbis* f, float** residue_buffers, int ch, int n, int rn, uchar* do_not_decode);
+
+MCNAPI void flush_packet(::stb_vorbis* f);
+
+MCNAPI uint get32(::stb_vorbis* f);
+
+MCNAPI int get32_packet(::stb_vorbis* f);
+
+MCNAPI int get8_packet(::stb_vorbis* f);
+
+MCNAPI uint get_bits(::stb_vorbis* f, int n);
+
+MCNAPI int ilog(int n);
+
+MCNAPI void imdct_step3_iter0_loop(int n, float* e, int i_off, int k_off, float* A);
+
+MCNAPI int init_blocksize(::stb_vorbis* f, int b, int n);
+
+MCNAPI void inverse_mdct(float* buffer, int n, ::stb_vorbis* f, int blocktype);
+
+MCNAPI int is_whole_packet_present(::stb_vorbis* f);
+
+MCNAPI int lookup1_values(int entries, int dim);
+
+MCNAPI int next_segment(::stb_vorbis* f);
+
+MCNAPI int point_compare(void const* p, void const* q);
+
+MCNAPI void* setup_malloc(::stb_vorbis* f, int sz);
+
+MCNAPI int start_packet(::stb_vorbis* f);
+
+MCNAPI int start_page(::stb_vorbis* f);
+
+MCNAPI int start_page_no_capturepattern(::stb_vorbis* f);
+
+MCNAPI int uint32_compare(void const* p, void const* q);
+
+MCNAPI void vorbis_deinit(::stb_vorbis* p);
+
+MCNAPI void initAndroidTTSClientNativeMethods();
+
+MCNAPI void setAndroidTTSClientMainActivityInstance(::_jobject* mainActivityInstance);
+
+MCNAPI void initAndroidStore();
+
+MCNAPI void Java_com_mojang_minecraftpe_store_NativeStoreListener_onPurchaseCanceled(
+    ::_JNIEnv*  env,
+    ::_jobject* instance,
+    int64       storeListener,
+    ::_jstring* productId
+);
+
+MCNAPI void Java_com_mojang_minecraftpe_store_NativeStoreListener_onPurchaseFailed(
+    ::_JNIEnv*  env,
+    ::_jobject* instance,
+    int64       storeListener,
+    ::_jstring* productId
+);
+
+MCNAPI void Java_com_mojang_minecraftpe_store_NativeStoreListener_onPurchasePending(
+    ::_JNIEnv*  env,
+    ::_jobject* instance,
+    int64       storeListener,
+    ::_jstring* productId
+);
+
+MCNAPI void Java_com_mojang_minecraftpe_store_NativeStoreListener_onPurchasePlatformStoreFailed(
+    ::_JNIEnv*  env,
+    ::_jobject* instance,
+    int64       storeListener,
+    ::_jstring* productId,
+    ::_jstring* errorMessage
+);
+
+MCNAPI void Java_com_mojang_minecraftpe_store_NativeStoreListener_onPurchaseSuccessful(
+    ::_JNIEnv*  env,
+    ::_jobject* instance,
+    int64       storeListener,
+    ::_jstring* productId,
+    ::_jstring* platformPurchaseId,
+    ::_jstring* receipt
+);
+
+MCNAPI void Java_com_mojang_minecraftpe_store_NativeStoreListener_onQueryProductsFail(
+    ::_JNIEnv*  env,
+    ::_jobject* instance,
+    int64       storeListener
+);
+
+MCNAPI void Java_com_mojang_minecraftpe_store_NativeStoreListener_onQueryProductsSuccess(
+    ::_JNIEnv*  env,
+    ::_jobject* instance,
+    int64       storeListener,
+    ::_jobject* listProducts
+);
+
+MCNAPI void Java_com_mojang_minecraftpe_store_NativeStoreListener_onQueryPurchasesFail(
+    ::_JNIEnv*  env,
+    ::_jobject* instance,
+    int64       storeListener
+);
+
+MCNAPI void Java_com_mojang_minecraftpe_store_NativeStoreListener_onQueryPurchasesSuccess(
+    ::_JNIEnv*  env,
+    ::_jobject* instance,
+    int64       storeListener,
+    ::_jobject* listPurchases
+);
+
+MCNAPI void Java_com_mojang_minecraftpe_store_NativeStoreListener_onStoreInitialized(
+    ::_JNIEnv*  env,
+    ::_jobject* instance,
+    int64       storeListener,
+    uchar       available
+);
+
+MCNAPI void initNativeStoreListener();
+
+MCNAPI ::std::unique_ptr<::IWorldTransferHandler> createWorldTransferHandler();
+
 MCNAPI ::cg::MipMapSupport _globalMipMapSupport();
 
 MCNAPI void _updateFramePacing(::std::shared_ptr<::OptionRegistry> const& Options);
 
-MCNAPI void updateLevelSettingsConsideringPlayerIntents(
-    ::Bedrock::NotNullNonOwnerPtr<::ILevel>       level,
-    ::Bedrock::NotNullNonOwnerPtr<::IAppPlatform> appPlatform,
-    ::Bedrock::NotNullNonOwnerPtr<::Social::MultiplayerServiceManager> const&,
-    bool                                                  isNxAdhocMultiplayer,
-    ::Bedrock::NotNullNonOwnerPtr<::Social::IUserManager> userManager,
-    ::Bedrock::NotNullNonOwnerPtr<::TrialManager>         trialManager,
-    bool                                                  hasAllValidCrossPlatformSkin
-);
-#endif
-
-#if defined(LL_PLAT_A)
-MCNAPI void updateLevelSettingsConsideringPlayerIntents(
-    ::Bedrock::NotNullNonOwnerPtr<::ILevel>             level,
-    ::Bedrock::NotNullNonOwnerPtr<::IAppPlatform> const appPlatform,
-    ::Bedrock::NotNullNonOwnerPtr<::Social::MultiplayerServiceManager> const&,
-    bool const                                                  isNxAdhocMultiplayer,
-    ::Bedrock::NotNullNonOwnerPtr<::Social::IUserManager> const userManager,
-    ::Bedrock::NotNullNonOwnerPtr<::TrialManager> const         trialManager,
-    bool const                                                  hasAllValidCrossPlatformSkin
-);
-#endif
-
-#if !defined(LL_PLAT_S)
-MCNAPI void _forEachObject(
-    ::Json::Value&                                                                  value,
-    ::brstd::function_ref<void(::Json::Value&, ::std::string_view, ::Json::Value&)> callback
-);
-
-MCNAPI ::ExprToken createTokenFromUIDefVal(::Json::Value const& resVal);
-
-MCNAPI void getPropertyValue(::std::string_view value, ::ExprToken& tok, ::UIPropertyBag* bag);
-
-MCNAPI ::UIDefType defTypeFromString(::std::string const& str);
-#endif
-
-#if defined(LL_PLAT_C)
 MCNAPI void _validateControlNamesRecursive(
     ::Json::Value const&          control,
     ::std::string const&          namePath,
@@ -9427,100 +10336,7 @@ MCNAPI void recursiveMerge(
 );
 
 MCNAPI ::std::vector<::std::string> validateControlNames(::Json::Value const& root);
-#endif
 
-#if !defined(LL_PLAT_S)
-MCNAPI ::std::shared_ptr<::UIControl> getControlBreadthFirst(::UIControl* scope, ::std::string name);
-
-MCNAPI void getControlsInternal(
-    ::std::vector<::std::shared_ptr<::UIControl>>& result,
-    ::std::function<bool(::UIControl const&)>      predicate,
-    ::UIControl&                                   control
-);
-
-MCNAPI void getFirstControlInternal(
-    ::std::shared_ptr<::UIControl>&                  result,
-    ::std::function<bool(::UIControl const&)> const& predicate,
-    ::UIControl&                                     control
-);
-
-MCNAPI void getFirstVisibleControlInternal(
-    ::std::shared_ptr<::UIControl>&                  result,
-    ::std::function<bool(::UIControl const&)> const& predicate,
-    ::UIControl&                                     control
-);
-
-MCNAPI void getVisibleControlsInternal(::std::function<void(::UIControl&)> const& action, ::UIControl& control);
-#endif
-
-#if defined(LL_PLAT_C)
-MCNAPI void visitTreeInternal(
-    ::UIControl&                                   control,
-    ::std::function<bool(::UIControl&, int, bool)> visitor,
-    int                                            parentZOrder,
-    bool                                           ancestorVisible
-);
-#endif
-
-#if defined(LL_PLAT_A)
-MCNAPI void visitTreeInternal(
-    ::UIControl&                                         control,
-    ::std::function<bool(::UIControl&, int, bool)> const visitor,
-    int                                                  parentZOrder,
-    bool                                                 ancestorVisible
-);
-#endif
-
-#if defined(LL_PLAT_C)
-MCNAPI void CoherentBind(::cohtml::Binder* binder, ::Vec3* data);
-#endif
-
-#if !defined(LL_PLAT_S)
-MCNAPI void CoherentBind(::cohtml::Binder* binder, ::FlatWorldLayer* layer);
-
-MCNAPI void CoherentBind(::cohtml::Binder* binder, ::FlatWorldPreset* options);
-
-MCNAPI void CoherentBind(::cohtml::Binder* binder, ::WorldTemplateInfo* worldTemplateInfo);
-
-MCNAPI void CoherentBind(
-    ::cohtml::Binder*                                            binder,
-    ::IMarketplacePackDownloader::MarketplacePackDownloadStatus* marketplacePackDownloadStatus
-);
-
-MCNAPI void CoherentBind(::cohtml::Binder* binder, ::RealmsWorldInfo* realmsWorldInfo);
-
-MCNAPI bool _haveSameScrollSection(::std::weak_ptr<::UIControl> const& a, ::std::weak_ptr<::UIControl> const& b);
-#endif
-
-#if defined(LL_PLAT_C)
-MCNAPI float getControlVariableValue(::UIControl& control, ::LayoutVariableType type);
-#endif
-
-#if defined(LL_PLAT_A)
-MCNAPI float getControlVariableValue(::UIControl& control, ::LayoutVariableType const type);
-#endif
-
-#if defined(LL_PLAT_C)
-MCNAPI ::ui::DirtyFlag setControlVariableValue(
-    ::UIControl&         control,
-    ::LayoutVariableType type,
-    float                inValue,
-    float                inMinValue,
-    float                inMaxValue
-);
-#endif
-
-#if defined(LL_PLAT_A)
-MCNAPI ::ui::DirtyFlag setControlVariableValue(
-    ::UIControl&               control,
-    ::LayoutVariableType const type,
-    float const                inValue,
-    float const                inMinValue,
-    float const                inMaxValue
-);
-#endif
-
-#if defined(LL_PLAT_C)
 MCNAPI void addToCollection(
     ::std::vector<::std::shared_ptr<::UIControl>>& controls,
     ::UIControl&                                   control,
@@ -9541,229 +10357,60 @@ MCNAPI void removeFromCollection(
     ::ControlCollectionFlag flag
 );
 
+MCNAPI char const* stringizeLayoutVariableType(::LayoutVariableType type);
+
 MCNAPI ::std::string getStringOrParsedTextObject(
     ::Json::Value const&                                 value,
     ::std::function<::std::string(::std::string const&)> emoticonifyTextCallback
 );
 
-MCNAPI void setProgressPercent(
-    float                        progressPercent,
-    ::std::function<void(float)> setValue,
-    ::std::function<float()>     getMin,
-    ::std::function<float()>     getMax
-);
-#endif
-
-#if !defined(LL_PLAT_S)
-MCNAPI bool _stringLessThan(::std::string const& str1, ::std::string const& str2);
-#endif
-
-#if defined(LL_PLAT_C)
 MCNAPI ::std::string parseRawText(::Json::Value const& value);
 
 MCNAPI void _addToMessageHistory(::std::deque<::std::string>& messages, ::std::string const& message);
 
 MCNAPI void _saveToOptions(::std::deque<::std::string>& messages, ::IOptionRegistry& options, ::OptionID optionId);
-#endif
 
-#if !defined(LL_PLAT_S)
-MCNAPI bool isSkinPackExpiredRealms(::SkinPackMeta const& meta);
+MCNAPI ::HCTraceImplArea* getTraceAreaXAL();
 
-MCNAPI void CoherentBind(::cohtml::Binder* binder, ::WorldSeedModel* seedTemplate);
+MCNAPI ::HCTraceImplArea* getTraceAreaXAL_TELEMETRY();
 
-MCNAPI ::SubChunk::SubChunkState getSubChunkState(::LevelChunk& levelChunk, short absoluteIndex);
-#endif
+MCNAPI ::NetworkFilter getNetworkFilterFromOptions(::IOptionRegistry const& options);
 
-#if defined(LL_PLAT_C)
 MCNAPI void _computeLookAtXYZMat(::Matrix& rotationMatrix, ::Vec3 const& lookAtDelta);
-#endif
 
-#if !defined(LL_PLAT_S)
-LL_PLATVAL_CA(MCAPI, MCNAPI)
-void registerBedrockEffectComponents(::ParticleSystem::ParticleEffectComponentRegistry& particleComponentRegistry);
-
-MCNAPI ::DataDrivenRendererPool makeSeededFallbackPool(::std::weak_ptr<::mce::BufferResourceService> bufferService);
-
-MCNAPI ::Destination addExpressionOrConstantResources(
-    ::std::vector<float>&            constantBuffer,
-    ::std::vector<::ExpressionNode>& expressionBuffer,
-    ::ExpressionNode const&          expr,
-    char const*                      defaultExpression,
-    float                            defaultValue
+MCNAPI void emplaceMatchedBoneIndex(
+    ::std::string const&                  boneName,
+    uint64                                boneIdx,
+    ::std::vector<::std::string> const&   regexArray,
+    ::std::vector<::std::vector<uint64>>& indices
 );
-#endif
 
-#if defined(LL_PLAT_C)
-MCNAPI ushort bakeGeneratedDraws(
-    ::ExtractedDataDataDrivenModel const&     extractedData,
-    uint                                      geoIdx,
-    ::std::vector<::std::string> const&       materialRegex,
-    ::std::vector<::std::string> const&       partVisibilityRegex,
-    ::DataDrivenRendererPreprocessingContext& ctx
-);
-#endif
-
-#if !defined(LL_PLAT_S)
-MCNAPI ::BakedRenderControllerResults bakeRenderController(
-    ::ExtractedDataDataDrivenModel const&     extractedData,
-    ::ExtractedRenderController const&        renderController,
-    ::DataDrivenRendererPreprocessingContext& ctx
-);
-#endif
-
-#if defined(LL_PLAT_C)
 MCNAPI ::std::optional<::ExtractedDataDataDrivenModel>
-extractModelData(::std::shared_ptr<::DataDrivenRenderer> rendererPtr);
-#endif
+extractModelData(::HashedString const& name, ::std::shared_ptr<::DataDrivenRenderer> rendererPtr);
 
-#if !defined(LL_PLAT_S)
-MCNAPI ::ResourceOffset generateExpressionOffset(
-    ::ExpressionNode&&               expression,
-    ::ExpressionOp                   expectedOperator,
-    ::std::vector<::ExpressionNode>& outputExpressionList
-);
+MCNAPI void fillDynamicValues(::ExpressionNode const* expression, ::StreamValuesConfig const& config, uint* output);
 
-MCNAPI bool shouldRenderAnyAttachables(
-    bool     modelAttachablesAreEnabled,
-    ::Actor& actor,
-    bool     lessThanOrEqualToVersion_1_16_210,
-    bool     hideArmor
-);
-
-MCNAPI ::std::optional<uint> tryCreateDataDrivenV2Resource(
-    ::HashedString const&                          name,
-    ::std::shared_ptr<::DataDrivenRenderer> const& render,
-    ::DataDrivenRendererPreprocessingContext&      bakeCtx
-);
-#endif
-
-#if defined(LL_PLAT_C)
 MCNAPI bool _chunkSeesSkyDirectly(::BlockPos const& worldMin, ::BlockSource& region);
 
-MCNAPI ::ShadowRenderingParameters::ShadowMap _calculateCascade(
-    float                                                     fov,
-    float                                                     aspectRatio,
-    float                                                     resolution,
-    ::mce::framebuilder::ShadowRange const&                   range,
-    ::glm::mat4x4 const&                                      playerView,
-    ::glm::vec3 const&                                        viewPos,
-    ::glm::vec3 const&                                        up,
-    ::glm::mat4x4 const&                                      worldToLight,
-    ::glm::mat4x4 const&                                      lightToWorld,
-    ::glm::vec3 const&                                        playerPosition,
-    float                                                     maxWorldTexelSnappingPosition,
-    float                                                     zNear,
-    float                                                     maxShadowFrustumRadius,
-    ::mce::framebuilder::PerCascadeRenderingParameters const& renderingParameters
-);
-#endif
+MCNAPI ::glm::vec3
+_snapToTexel(::glm::vec3 const& position, ::glm::mat4x4 const& matrixW2L, ::glm::mat4x4 const& matrixL2W);
 
-#if defined(LL_PLAT_A)
-MCNAPI ::ShadowRenderingParameters::ShadowMap _calculateCascade(
-    float                                                     fov,
-    float                                                     aspectRatio,
-    float                                                     resolution,
-    ::mce::framebuilder::ShadowRange const&                   range,
-    ::glm::mat4x4 const&                                      playerView,
-    ::glm::vec3 const&                                        viewPos,
-    ::glm::vec3 const&                                        up,
-    ::glm::mat4x4 const&                                      worldToLight,
-    ::glm::mat4x4 const&                                      lightToWorld,
-    ::glm::vec3 const&                                        playerPosition,
-    float                                                     maxWorldTexelSnappingPosition,
-    float const                                               zNear,
-    float const                                               maxShadowFrustumRadius,
-    ::mce::framebuilder::PerCascadeRenderingParameters const& renderingParameters
-);
-#endif
-
-#if !defined(LL_PLAT_S)
-MCNAPI ::glm::vec3 _clampShadowAngle(::glm::vec3 const& lightDir, ::glm::vec3 const& up, float shadowClampAngle);
-
-MCNAPI ::glm::vec3 _quantizeLightDirection(float angle, float perpendicularAngle, int step);
-#endif
-
-#if defined(LL_PLAT_C)
-MCNAPI ::TerrainVariation terrainVariationFromString(::std::string_view terrainVariation);
-#endif
-
-#if defined(LL_PLAT_A)
-MCNAPI ::TerrainVariation terrainVariationFromString(::std::string_view const terrainVariation);
-#endif
-
-#if !defined(LL_PLAT_S)
-MCNAPI ::Bedrock::Threading::Async<::ContentCatalogQueryData::Done> _addCatalogItemsFromSearch(
-    ::SearchQuery const&                         query,
-    ::DurableSearchResults const&                response,
-    ::std::shared_ptr<::ContentCatalogQueryData> request
-);
-#endif
-
-#if defined(LL_PLAT_C)
 MCNAPI ::std::string _appendToLocTable(
     ::std::unordered_map<::std::string, ::std::string> const& dictionary,
     ::std::string const&                                      keyPrefix,
     ::std::string const&                                      keySuffix
 );
-#endif
 
-#if !defined(LL_PLAT_S)
-MCNAPI bool checkMinMaxClientVer(::Json::Value const& documentObject, bool pascalCase);
+MCNAPI bool verifyValidResultObject(::Json::Value const& documentObject, bool pascalCase);
 
-MCNAPI bool checkMinMaxClientVer(::std::string const& minClientVersion, ::std::string const& maxClientVersion);
-#endif
-
-#if defined(LL_PLAT_C)
-MCNAPI void fillLangValue(
-    ::std::string const&                                jsonFieldStr,
-    ::std::string const&                                langCode,
-    ::std::string const&                                modifiedCode,
-    ::Json::Value const&                                documentObject,
-    bool                                                pascalCase,
-    ::CommonLocTextPair&                                locTextPairToFill,
-    ::std::unordered_map<::std::string, ::std::string>& locDictionary
-);
-#endif
-
-#if defined(LL_PLAT_A)
-MCNAPI void fillLangValue(
-    ::std::string const&                                jsonFieldStr,
-    ::std::string const&                                langCode,
-    ::std::string const&                                modifiedCode,
-    ::Json::Value const&                                documentObject,
-    bool const                                          pascalCase,
-    ::CommonLocTextPair&                                locTextPairToFill,
-    ::std::unordered_map<::std::string, ::std::string>& locDictionary
-);
-#endif
-
-#if !defined(LL_PLAT_S)
-MCNAPI void fillPackIdentityListFromJson(
-    ::std::vector<::PackIdVersion>& packIdentityListToFill,
-    ::Json::Value const&            packIdentitiesJsonArray
-);
-
-MCNAPI ::Json::Value const& getDisplayProperties(::Json::Value const& resultObject, bool pascalCase);
-
-MCNAPI ::std::string pascalCaseConverter(::std::string const& inString, bool pascalCase);
-
-MCNAPI ::std::vector<::PackIdVersion> getJsonPackIdVersion(::Json::Value const& objectArray);
-#endif
-
-#if defined(LL_PLAT_C)
 MCNAPI ::std::string getJsonString(::std::string const& key, ::Json::Value const& object);
 
 MCNAPI ::InitiatorCategory stringToInitiatorCategory(::std::string const& initiatorCategoryString);
 
 MCNAPI ::ProcessState stringToProcessState(::std::string const& processStateString);
-#endif
 
-#if !defined(LL_PLAT_S)
-MCNAPI ::std::string dlcCheckerResultToString(::DlcCheckResult result);
-#endif
-
-#if defined(LL_PLAT_C)
-MCNAPI ::std::vector<::std::string> _getPlatfromLegacyTranserPackIdList();
+MCNAPI bool
+isExpectedContentType(::std::string const& contentType, ::std::vector<::std::string> const& expectedContentTypes);
 
 MCNAPI bool _isCoinBundleSku(::ProductSku const& sku);
 
@@ -9777,22 +10424,12 @@ MCNAPI void receiptPrinter_Amazon(
     ::std::vector<::std::weak_ptr<::Purchase>> const& purchases,
     ::ReceiptFulfillment::ReceiptData const&          receiptData
 );
-#endif
 
-#if !defined(LL_PLAT_S)
-MCNAPI void executeOnNearestStorageAreaForPath(
-    ::Core::PathView                                                        path,
-    ::brstd::function_ref<void(::std::shared_ptr<::Core::FileStorageArea>)> onSuccess,
-    ::std::function<void()>                                                 onFailure
-);
+MCNAPI ::std::string
+getScreenshotTextureFromBag(int index, ::UIPropertyBag& bag, int offset, ::StoreDataDrivenScreenController& controller);
 
-MCNAPI void executeOnPrimaryUserStorageArea(
-    ::std::function<void(::std::shared_ptr<::Core::FileStorageArea>)> onSuccess,
-    ::std::function<void()>                                           onFailure
-);
-#endif
+MCNAPI ::Core::Result getPrimaryUserStorageArea(::std::shared_ptr<::Core::FileStorageArea>& sptStorageArea);
 
-#if defined(LL_PLAT_C)
 MCNAPI ::glm::vec3 makeAchromatopsiaXLinked(::glm::vec3 fragment);
 
 MCNAPI ::glm::vec3 makeCool(::glm::vec3 fragment);
@@ -9810,52 +10447,1245 @@ MCNAPI ::glm::vec3 makeSepia(::glm::vec3 fragment);
 MCNAPI ::glm::vec3 makeTritanopia(::glm::vec3 fragment);
 
 MCNAPI ::glm::vec3 makeWarm(::glm::vec3 fragment);
-#endif
 
-#if !defined(LL_PLAT_S)
-MCNAPI ::std::ostream& operator<<(::std::ostream& os, ::cg::TextureSetLayerType const& type);
-#endif
+MCNAPI ::AssertDialogResponse modalErrorMessageNone(::std::string const& title, ::std::string const& message);
 
-#if defined(LL_PLAT_C)
-MCNAPI ::Bedrock::Result<::XUser*> XUserGetDefaultHandle_Blocking();
+MCNAPI ::_jstring*
+Java_com_mojang_minecraftpe_CrashManager_nativeNotifyUncaughtException(::_JNIEnv* env, ::_jobject* clazz);
 
-MCNAPI int64 WndProc(::HWND__* hwnd, uint uMsg, uint64 wParam, int64 lParam);
-#endif
+MCNAPI void Java_com_mojang_minecraftpe_WorldRecovery_nativeComplete(::_JNIEnv* env, ::_jobject* clazz);
 
-#if !defined(LL_PLAT_S)
-LL_PLATVAL_CA(MCAPI, MCNAPI)::mce::framebuilder::FrameBuilder* renderDragonFrameBuilder();
+MCNAPI void Java_com_mojang_minecraftpe_WorldRecovery_nativeError(
+    ::_JNIEnv*  env,
+    ::_jobject* clazz,
+    ::_jstring* error,
+    int64       bytesRequired,
+    int64       bytesAvailable
+);
 
-MCNAPI ::std::string const getEdition();
-#endif
+MCNAPI void Java_com_mojang_minecraftpe_WorldRecovery_nativeUpdate(
+    ::_JNIEnv*  env,
+    ::_jobject* clazz,
+    ::_jstring* status,
+    int         filesTotal,
+    int         filesCompleted,
+    int64       bytesTotal,
+    int64       bytesCompleted
+);
 
-#if defined(LL_PLAT_C)
-MCNAPI ::edu::Role StringToADRole(::std::string const& str);
+MCNAPI void Java_com_mojang_minecraftpe_MainActivity_nativeSetHeadphonesConnected(
+    ::_JNIEnv*  env,
+    ::_jobject* clazz,
+    uchar       connected
+);
 
-MCNAPI void doTrackTickingActors(
-    ::StrictEntityContext&,
-    ::LevelTickTrackingComponent& levelTickTrackingComponent,
-    ::CurrentTickComponent const& currentTick
+MCNAPI void ProcessNewText(void* context, ::GameTextInputState const* gameTextInputState);
+
+MCNAPI void setCaretPositionCallback(void* context, ::GameTextInputState const* gameTextInputState);
+
+MCNAPI void setTextBoxSelectionCallback(void* context, ::GameTextInputState const* gameTextInputState);
+
+MCNAPI void Java_com_mojang_minecraftpe_NetworkMonitor_nativeUpdateNetworkStatus(
+    ::_JNIEnv*,
+    ::_jclass*,
+    bool isEthernetConnected,
+    bool isWifiConnected,
+    bool isOtherConnected
+);
+
+MCNAPI uint StringToNameId(::std::string const& name);
+
+MCNAPI void Java_com_mojang_minecraftpe_FilePickerManager_nativeDirectoryPickResult(
+    ::_JNIEnv* env,
+    ::_jobject*,
+    ::_jstring* resultURI,
+    ::_jstring* error
+);
+
+MCNAPI char* Itoa(int value, char* result, int base);
+
+MCNAPI void RakSleep(uint ms);
+
+MCNAPI bool
+_shouldRenderBeacons(::IVanillaRenderBlockActorComponent& renderComponent, ::mce::Color& tint, float& beaconScale);
+
+MCNAPI void _tickAbilitiesComponent(
+    ::ActorOwnerComponent& actorOwnerComponent,
+    ::PlayerComponent&     playerComponent,
+    ::AgentCapabilities&   capabilities
+);
+
+MCNAPI void _tickBalloonComponent(::ActorOwnerComponent& actorOwnerComponent, ::BalloonComponent& balloonComponent);
+
+MCNAPI void _tickBossComponent(
+    ::ActorOwnerComponent&               actorOwnerComponent,
+    ::BossComponent&                     bossComponent,
+    ::Optional<::MobFlagComponent const> mobFlagComponent
+);
+
+MCNAPI void
+_tickBreedableComponent(::ActorOwnerComponent& actorOwnerComponent, ::BreedableComponent& breedableComponent);
+
+MCNAPI void _tickBurnsInDaylightComponent(
+    ::ActorOwnerComponent&            actorOwnerComponent,
+    ::BurnsInDaylightComponent const& burnsInDaylightComponent
+);
+
+MCNAPI void _tickDanceComponent(
+    ::ActorOwnerComponent&        actorOwnerComponent,
+    ::DanceComponent&             danceComponent,
+    ::StateVectorComponent const& stateVectorComponent
+);
+
+MCNAPI void _tickExplodeComponent(::ActorOwnerComponent& actorOwnerComponent, ::ExplodeComponent& explodeComponent);
+
+MCNAPI void _tickTimerComponent(
+    ::ActorOwnerComponent&        actorOwnerComponent,
+    ::HopperComponent&            hopperComponent,
+    ::StateVectorComponent const& stateVectorComponent
+);
+
+MCNAPI void _tickInsomniaComponent(::ActorOwnerComponent& actorOwnerComponent, ::InsomniaComponent& insomniaComponent);
+
+MCNAPI void _tickTransformationComponent(
+    ::ActorOwnerComponent&     actorOwnerComponent,
+    ::TransformationComponent& transformationComponent
+);
+
+MCNAPI void Java_com_mojang_minecraftpe_Webview_MinecraftWebview_nativeOnWebError(
+    ::_JNIEnv* env,
+    ::_jobject*,
+    int         id,
+    int         code,
+    ::_jstring* message
+);
+
+MCNAPI void Java_com_mojang_minecraftpe_Webview_MinecraftWebview_nativeSendToHost(
+    ::_JNIEnv* env,
+    ::_jobject*,
+    int         id,
+    ::_jstring* type,
+    ::_jstring* func,
+    ::_jstring* data
+);
+
+MCNAPI void Java_com_mojang_minecraftpe_BatteryMonitor_nativeUpdateBatteryStatus(
+    ::_JNIEnv*  env,
+    ::_jobject* clazz,
+    int         batteryLevel,
+    int         batteryScale,
+    int         batteryStatus
+);
+
+MCNAPI void Java_com_mojang_minecraftpe_BatteryMonitor_nativeUpdateBatteryThermalStatus(
+    ::_JNIEnv*  env,
+    ::_jobject* clazz,
+    int         batteryTemperature
+);
+
+MCNAPI void Java_com_mojang_minecraftpe_ThermalMonitor_nativeUpdateLowPowerModeStatus(
+    ::_JNIEnv*  env,
+    ::_jobject* clazz,
+    uchar       isLowBatteryModeEnabled
+);
+
+MCNAPI void Java_com_mojang_minecraftpe_AppExitInfoHelper_nativeSendApplicationExitInfo(
+    ::_JNIEnv*  env,
+    ::_jobject* clazz,
+    ::_jstring* description,
+    int         reasonCode,
+    int         exitCode,
+    int         importanceCode,
+    int64       residentSetSize,
+    int64       proportionalSetSize,
+    ::_jstring* sessionId,
+    uchar       deviceUsesReasonLowMem
+);
+
+MCNAPI void initDateTimeHelper();
+
+MCNAPI ::std::map<::std::string, ::std::string> GetMobProperties(::Actor const* mob);
+
+MCNAPI void _fillCommonScriptPluginProperties(
+    ::Social::Events::Event&    event,
+    ::ScriptPluginResult const& pluginResult,
+    bool                        isClient
 );
 
 MCNAPI void _tickBubbleColumnState(::EntityContext& entity, ::ActorOwnerComponent& actorOwnerComponent);
-#endif
 
-#if !defined(LL_PLAT_S)
-MCNAPI ::std::unique_ptr<::RakNet::RakPeerInterface, void (*)(::RakNet::RakPeerInterface*)>
-createDefaultUniqueRakPeer();
+MCNAPI void _runActorLegacyTick(
+    ::EntityContext&            entity,
+    ::ActorOwnerComponent&      actorOwnerComponent,
+    ::ActorTickNeededComponent& actorTickNeededComponent
+);
 
-MCNAPI ::std::string discoveryEnvironmentToString(::DiscoveryEnvironment const& environment);
+MCNAPI void _runActorLimitedLifetimeTick(::ActorOwnerComponent& actorOwnerComponent);
 
-MCNAPI bool ReadJpegFile(::Core::Path const& fileName, int readMode);
-#endif
+MCNAPI void _tickBodyControlComponent(
+    ::ActorOwnerComponent&        actorOwnerComponent,
+    ::BodyControlComponent&       bodyControlComponent,
+    ::ActorRotationComponent&     actorRotationComponent,
+    ::MobBodyRotationComponent&   mobBodyRotationComponent,
+    ::ActorHeadRotationComponent& actorHeadRotationComponent
+);
 
-#if defined(LL_PLAT_C)
-MCNAPI void PlatformBedrockLogOut(char const* buf, uint64 nullTerminatorPos);
+MCNAPI void
+_tickBoostableComponent(::ActorOwnerComponent& actorOwnerComponent, ::BoostableComponent& boostableComponent);
+
+MCNAPI void _tickComponent(::ActorOwnerComponent& actorOwnerComponent, ::CommandBlockComponent& commandBlockComponent);
+
+MCNAPI void _tickDamageOverTimeComponent(
+    ::ActorOwnerComponent&     actorOwnerComponent,
+    ::DamageOverTimeComponent& damageOverTimeComponent
+);
+
+MCNAPI void _tickEnvironmentSensorComponent(::ActorOwnerComponent& actorOwnerComponent);
+
+MCNAPI void _runGlobalActorLegacyTick(::ActorOwnerComponent& actorOwnerComponent);
+
+MCNAPI void doHorsePreTravelSystem(
+    ::StrictEntityContext&                                               context,
+    ::Optional<::VehicleComponent>                                       vehicleComponent,
+    ::ActorDataFlagComponent const&                                      synchedActorDataComponent,
+    ::AirSpeedComponent&                                                 airSpeed,
+    ::ViewT<::StrictEntityContext, ::MobFlagComponent const> const&      mobCheck,
+    ::ViewT<::StrictEntityContext, ::OnGroundFlagComponent const> const& onGroundCheck,
+    ::EntityModifier<::HorseWasOnGroundPreTravelComponent> const&        mod
+);
+
+MCNAPI void _tickHurtOnConditionComponent(::ActorOwnerComponent& actorOwnerComponent);
+
+MCNAPI void doLavaMoveSystem(
+    ::StrictEntityContext const&,
+    ::Optional<::NavigationComponent const>                        navigationComponent,
+    ::AABBShapeComponent const&                                    aabbShapeComponent,
+    ::ActorRotationComponent const&                                actorRotationComponent,
+    ::ActorDataFlagComponent const&                                synchedActorDataComponent,
+    ::FallDistanceComponent&                                       fallDistanceComponent,
+    ::MobTravelComponent&                                          mobTravelComponent,
+    ::StateVectorComponent&                                        stateVectorComponent,
+    ::Optional<::CanStandOnPowderSnowComponent const>              canStandOnPowderSnowComponent,
+    ::Optional<::CanStandOnPowderSnowFromEquipmentComponent const> canStandOnPowderSnowFromEquipmentComponent,
+    ::IConstBlockSource const&                                     region
+);
+
+MCNAPI void doResetMoveDirectionJumpPendingSystem(
+    ::StrictEntityContext&,
+    ::JumpPendingScaleComponent const&              jumpPendingScaleComponent,
+    ::ActorDataFlagComponent const&                 actorDataFlagComponent,
+    ::ActorDataControllingSeatIndexComponent const& controllingSeatIndexComponent,
+    ::VehicleComponent const&                       vehicleComponent,
+    ::MobTravelComponent&                           mobTravelComponent
+);
+
+MCNAPI void doTeleportInterpolatorResetSystem(
+    ::StrictEntityContext&,
+    ::Optional<::MovementInterpolatorComponent> movementInterpolatorComponent,
+    ::PlayerPositionModeComponent const&        playerPositionModeComponent,
+    ::FallDistanceComponent&                    fallDistanceComponent,
+    ::StateVectorComponent&                     stateVectorComponent
+);
+
+MCNAPI void _tickTeleportComponent(::ActorOwnerComponent& actorOwnerComponent, ::TeleportComponent& teleportComponent);
+
+MCNAPI void _tickTimerComponent(::ActorOwnerComponent& actorOwnerComponent, ::TimerComponent& timerComponent);
+
+MCNAPI void doTravelTypeSensingSystem(
+    ::StrictEntityContext const&                   context,
+    ::Optional<::MovementAbilitiesComponent const> abilitiesComponent,
+    ::Optional<::WasInWaterFlagComponent const>    wasInWaterFlagComponent,
+    ::Optional<::OnGroundFlagComponent const>      onGroundFlagComponent,
+    ::Optional<::ImmuneToLavaDragComponent const>  immuneToLavaDragComponent,
+    ::AABBShapeComponent const&                    aabbShapeComponent,
+    ::SubBBsComponent const&                       subBBsComponent,
+    ::ActorDataFlagComponent const&                synchedActorDataComponent,
+    ::EntityModifier<
+        ::AirTravelFlagComponent,
+        ::GlidingTravelFlagComponent,
+        ::GroundTravelFlagComponent,
+        ::LavaTravelFlagComponent,
+        ::WaterTravelFlagComponent,
+        ::PlayerFlyingTravelComponent,
+        ::LiquidTravelFlagComponent> const& mod,
+    ::IConstBlockSource const&              region
+);
+
+MCNAPI void doTickTriggerJumpSystem(
+    ::StrictEntityContext const&                    context,
+    ::ActorDataFlagComponent const&                 actorDataFlagComponent,
+    ::ActorDataControllingSeatIndexComponent const& controllingSeatIndexComponent,
+    ::VehicleComponent const&                       vehicleComponent,
+    ::AABBShapeComponent const&                     aabbShapeComponent,
+    ::StateVectorComponent const&                   stateVectorComponent,
+    ::JumpPendingScaleComponent const&              jumpPendingScaleComponent,
+    ::MovementAttributesComponent const&            attributesComponent,
+    ::Optional<::OnGroundFlagComponent const>       onGroundFlagComponent,
+    ::Optional<::DashActionComponent const>         dashActionComponent,
+    ::Optional<::MobIsJumpingFlagComponent const>   mobIsJumping,
+    ::Optional<::WasInLavaFlagComponent const>      wasInLava,
+    ::Optional<::WasInWaterFlagComponent const>     wasInWater,
+    ::EntityModifier<::TriggerJumpRequestComponent, ::PowerJumpFlagComponent, ::DashJumpFlagComponent> const& mod,
+    ::IConstBlockSource const&                                                                                region
+);
+
+MCNAPI ::std::string getDiscoveryServiceBaseURL(::DiscoveryEnvironment environment);
+
+MCNAPI ::std::string getDiscoveryServiceClientType();
+
+MCNAPI ::ShapedRecipePayload toShapedPayload(::ShapedRecipe const& recipe, bool includeUnlocking);
+
+MCNAPI ::ShapelessRecipePayload toShapelessPayload(::ShapelessRecipe const& recipe, bool includeUnlocking);
+
+MCNAPI ::TextPacket makeAuthorMessage(
+    ::TextPacketType               t,
+    ::std::string                  author,
+    ::std::string                  message,
+    bool                           localize,
+    ::std::optional<::std::string> filtered,
+    ::std::string                  xuid,
+    ::std::string                  platformId
+);
+
+MCNAPI ::TextPacket makeMessageOnly(
+    ::TextPacketType               t,
+    ::std::string                  message,
+    bool                           localize,
+    ::std::optional<::std::string> filtered,
+    ::std::string                  xuid,
+    ::std::string                  platformId
+);
+
+MCNAPI bool isValidItemStackNetResult(::ItemStackNetResult result);
+
+MCNAPI ::std::string feedbackTypeToString(::FeedbackType const& type);
+
+MCNAPI bool _extractConstructionData(
+    ::CompoundTag const&          tag,
+    ::ActorDefinitionIdentifier&  outDefinition,
+    ::Vec3&                       outPosition,
+    ::Vec2&                       outRotation,
+    ::DataLoadHelper&             dataLoadHelper,
+    ::DimensionHeightRange const& heightRange
+);
+
+MCNAPI ::brstd::bitset<131, uint64> const& getMovementActorFlagsBitset();
+
+MCNAPI ::ActorHealCause getActorHealCause(::AttributeBuffType buffType);
+
+MCNAPI ::std::string EntityTypeResolveAlias(::std::string const& fromString, ::ActorTypeNamespaceRules namespaceRule);
+
+MCNAPI void forEachEntityType(
+    ::brstd::function_ref<bool(::ActorType, ::std::string const&)> callback,
+    ::ActorTypeNamespaceRules                                      namespaceRule
+);
+
+MCNAPI ::ActorType lookupActualEntityType(::ActorType entityType);
+
+MCNAPI void initializeBase(::BaseGoal& goal, ::SharedTypes::BaseGoalDefinition const& data);
+
+MCNAPI ::SharedTypes::v1_26_40::SummonActorGoalDefinition::SummonShape spellShapeFromString(::std::string const& str);
+
+MCNAPI ::SharedTypes::v1_26_40::SummonActorGoalDefinition::SummonTarget spellTargetFromString(::std::string const& str);
+
+MCNAPI ::SharedTypes::CreativeItemCategory
+CreativeItemCategoryComprehensiveToRuntime(::SharedTypes::v1_21_110::ItemCategory::CreativeItemCategory category);
+
+MCNAPI ::SharedTypes::v1_21_110::ItemCategory::CreativeItemCategory
+CreativeItemCategoryRuntimeToComprehensive(::SharedTypes::CreativeItemCategory category);
+
+MCNAPI int& getSampleCount(
+    ::std::vector<::std::pair<::MapSample, int>>& samples,
+    ::mce::Color const&                           sampledColor,
+    ::Block const&                                sampledBlock
+);
+
+MCNAPI bool _spawnMinecart(
+    ::MinecartType     type,
+    ::Actor*           spawningActor,
+    ::BlockSource&     region,
+    ::Vec3 const&      pos,
+    ::ItemStack const& item
+);
+
+MCNAPI void buildItemsSchema(
+    ::std::shared_ptr<
+        ::JsonUtil::JsonSchemaObjectNode<::JsonUtil::EmptyClass, ::SharedTypes::Legacy::ComponentItemData>>& root,
+    ::SemVersion const&                                                                                      version
+);
+
+MCNAPI ::std::string _resultItemName(::Recipe const& recipe);
+
+MCNAPI void checkAndAddConvertedVariantFilter(
+    ::Json::Value&       anyOfFilter,
+    ::std::string        biomeName,
+    ::std::string const& targetBiome,
+    int                  targetVariant
+);
+
+MCNAPI void convertBiomesFilterToGenericFilter(::Json::Value& tradeItem);
+
+MCNAPI ::std::optional<::TradeItem> fromSharedTypes(
+    ::SharedTypes::v1_21_30::TradeItem trade,
+    ::ItemRegistryRef                  itemRegistry,
+    int                                defaultAux,
+    bool                               usingUpcomingCreatorFeaturesExperiment
+);
+
+MCNAPI ::Json::Value
+getBiomeFilteredChoice(int auxValue, ::std::vector<::std::string> const& biomes, ::Json::Value const& originalItem);
+
+MCNAPI bool parseTradeChoicesJson(
+    ::SharedTypes::v1_21_30::TradeItemList& inoutTrade,
+    ::Json::Value&                          inputData,
+    ::SemVersion const&                     format
+);
+
+MCNAPI bool parseTradeGroupJson(
+    ::Puv::Logger&                       logger,
+    ::SharedTypes::v1_21_30::TradeGroup& inoutTradeGroup,
+    ::Json::Value const&                 inputRootData,
+    ::SemVersion const&                  format
+);
+
+MCNAPI ::Json::Value upgradeTraderMaterialFunction(::Json::Value& tradeItem);
+
+MCNAPI ::SpawnConditions
+_getInitialSpawnConditions(::BlockSource const& region, ::BlockPos const& pos, bool isOnSurface);
+
+MCNAPI char const* blockSlotToString(::BlockSlot slot);
+
+MCNAPI ::SharedTypes::v1_21_90::CameraPresetFile parseLegacy(
+    ::Puv::Input const&                                input,
+    ::Puv::Logger&                                     logger,
+    ::MolangVersion                                    molangVersion,
+    ::gsl::not_null<::cereal::ReflectionCtx const*>    ctx,
+    ::Bedrock::NonOwnerPointer<::LinkedAssetValidator> validator
+);
+
+MCNAPI ::std::string_view flatWorldPresetIDToString(::FlatWorldPresetID id);
+
+MCNAPI ::FlatWorldPreset const& getFlatWorldPresetWithID(::FlatWorldPresetID id);
+
+MCNAPI ::std::shared_ptr<::PoolAliasBinding> toPoolAlias(::SharedTypes::v1_21_20::PoolAliases::Direct const& direct);
+
+MCNAPI ::std::shared_ptr<::PoolAliasBinding> toPoolAlias(::SharedTypes::v1_21_20::PoolAliases::Random const& random);
+
+MCNAPI ::std::unordered_set<::Block const*> const getNetherBlendBlocks();
+
+MCNAPI ::std::unordered_set<::BlockType const*> const getOverworldBlendBlocks();
+
+MCNAPI ::Enchant::Type _getEnchantByName(::std::string const& name);
+
+MCNAPI bool _parseEnchantInfo(::Json::Value& enchants, ::SpecificEnchantFunction::EnchantInfo& info);
+
+MCNAPI void addToFillQueue(
+    ::CircuitSceneGraph&                                                      graph,
+    ::CircuitComponentList&                                                   powerAssociationMap,
+    ::BaseCircuitComponent*                                                   newComponent,
+    ::CircuitTrackingInfo&                                                    info,
+    ::BlockPos const&                                                         newPos,
+    uchar                                                                     face,
+    ::std::queue<::CircuitTrackingInfo, ::std::deque<::CircuitTrackingInfo>>& positions
+);
+
+MCNAPI int XalAddUserWithUiAsync(uint userIdentifier, ::XAsyncBlock* async);
+
+MCNAPI int XalAddUserWithUiResult(::XAsyncBlock* async, ::XalUser** newUser);
+
+MCNAPI int XalAddUserWithUrlAsync(uint userIdentifier, char const* url, ::XAsyncBlock* async);
+
+MCNAPI int XalAddUserWithUrlResult(::XAsyncBlock* async, ::XalUser** newUser);
+
+MCNAPI int XalCheckUcsConsentForAllUsers(char const* consentModelName, bool* canOptIn);
+
+MCNAPI int XalCleanupResult(::XAsyncBlock* async);
+
+MCNAPI int XalFindUserByLocalId(::XalUserLocalId localId, ::XalUser** user);
+
+MCNAPI int XalGetDeviceUser(::XalUser** deviceUser);
+
+MCNAPI bool XalGetDeviceUserIsPresent();
+
+MCNAPI int XalGetMaxUsers(uint* maxUsers);
+
+MCNAPI int XalGetSandbox(uint64 sandboxSize, char* sandbox, uint64* sandboxUsed);
+
+MCNAPI uint64 XalGetSandboxSize();
+
+MCNAPI int XalGetTitleId(uint* titleId);
+
+MCNAPI int XalInitialize(::XalAndroidArgs const* args, ::XTaskQueueObject* internalWorkQueue);
+
+MCNAPI int XalSignOutUserAsync(::XalUser* user, ::XAsyncBlock* async);
+
+MCNAPI bool XalSignOutUserAsyncIsPresent();
+
+MCNAPI int XalSignOutUserResult(::XAsyncBlock* async);
+
+MCNAPI int XalTryAddDefaultUserSilentlyAsync(uint userIdentifier, ::XAsyncBlock* async);
+
+MCNAPI int XalTryAddDefaultUserSilentlyResult(::XAsyncBlock* async, ::XalUser** newUser);
+
+MCNAPI int XalTryAddUserByIdAsync(uint userIdentifier, uint64 xboxUserId, ::XAsyncBlock* async);
+
+MCNAPI int XalTryAddUserByIdResult(::XAsyncBlock* async, ::XalUser** newUser);
+
+MCNAPI int XalPlatformCryptoSetCallbacks(::XalPlatformCryptoCallbacks* callbacks);
+
+MCNAPI int XalPlatformDateTimeSetCallbacks(::XalPlatformDateTimeCallbacks* callbacks);
+
+MCNAPI int XalPlatformRemoteConnectCancelPrompt(::XalPlatformOperationToken* operation);
+
+MCNAPI int XalPlatformRemoteConnectClearEventHandlers();
+
+MCNAPI int
+XalPlatformRemoteConnectSetEventHandlers(::XTaskQueueObject* queue, ::XalPlatformRemoteConnectEventHandlers3* handlers);
+
+MCNAPI int XalPlatformSpopPromptClearEventHandler();
+
+MCNAPI int XalPlatformSpopPromptSetEventHandlers(
+    ::XTaskQueueObject* queue,
+    void (*handler)(void*, uint, ::XalPlatformOperationToken*, char const*, char const*),
+    void* context
+);
+
+MCNAPI int XalPlatformStorageClearEventHandlers();
+
+MCNAPI int XalPlatformStorageSetEventHandlers(::XTaskQueueObject* queue, ::XalPlatformStorageEventHandlers2* handlers);
+
+MCNAPI int XalPlatformWebClearEventHandler();
+
+MCNAPI int XalCompareUsers(::XalUser* user1, ::XalUser* user2);
+
+MCNAPI void XalUserCloseHandle(::XalUser* user);
+
+MCNAPI void XalUserCloseSignoutDeferral(::XalSignoutDeferral* deferral);
+
+MCNAPI int XalUserDuplicateHandle(::XalUser* user, ::XalUser** duplicatedUser);
+
+MCNAPI int XalUserGetAccentColor(::XalUser*, uint*);
+
+MCNAPI int XalUserGetGamerPictureResult(::XAsyncBlock* async, uint64 bufferSize, void* result);
+
+MCNAPI int XalUserGetGamerPictureResultSize(::XAsyncBlock* async, uint64* bufferSize);
+
+MCNAPI int XalUserGetId(::XalUser* user, uint64* id);
+
+MCNAPI int XalUserGetLocalId(::XalUser* user, ::XalUserLocalId* localId);
+
+MCNAPI int XalUserGetSignoutDeferral(::XalSignoutDeferral** deferral);
+
+MCNAPI int XalUserGetTokenAndSignatureSilentlyAsync(
+    ::XalUser*                               user,
+    ::XalUserGetTokenAndSignatureArgs const* args,
+    ::XAsyncBlock*                           async
+);
+
+MCNAPI int XalUserGetTokenAndSignatureSilentlyResult(
+    ::XAsyncBlock*                      async,
+    uint64                              bufferSize,
+    void*                               buffer,
+    ::XalUserGetTokenAndSignatureData** result,
+    uint64*                             bufferUsed
+);
+
+MCNAPI int XalUserGetTokenAndSignatureSilentlyResultSize(::XAsyncBlock* async, uint64* bufferSize);
+
+MCNAPI int
+XalUserGetWebAccountId(::XalUser* user, uint64 webAccountIdSize, char* webAccountId, uint64* webAccountIdUsed);
+
+MCNAPI uint64 XalUserGetWebAccountIdSize(::XalUser* user);
+
+MCNAPI int XalUserGetWebAccountTokenSilentlyAsync(
+    ::XalUser*                             user,
+    ::XalUserGetWebAccountTokenArgs const* args,
+    ::XAsyncBlock*                         async
+);
+
+MCNAPI int XalUserGetWebAccountTokenSilentlyResult(::XAsyncBlock* async, uint64 bufferSize, char* result);
+
+MCNAPI int XalUserGetWebAccountTokenSilentlyResultSize(::XAsyncBlock* async, uint64* bufferSize);
+
+MCNAPI int XalUserGetWebAccountTokenWithUiAsync(
+    ::XalUser*                             user,
+    ::XalUserGetWebAccountTokenArgs const* args,
+    ::XAsyncBlock*                         async
+);
+
+MCNAPI int XalUserGetWebAccountTokenWithUiResult(::XAsyncBlock* async, uint64 bufferSize, char* result);
+
+MCNAPI int XalUserGetWebAccountTokenWithUiResultSize(::XAsyncBlock* async, uint64* bufferSize);
+
+MCNAPI bool XalUserIsDevice(::XalUser* user);
+
+MCNAPI bool XalUserIsGuest(::XalUser* user);
+
+MCNAPI int XalUserManageUcsConsentWithUiAsync(::XalUser* user, char const* consentModelName, ::XAsyncBlock* async);
+
+MCNAPI int XalUserResolveIssueWithUiAsync(::XalUser* user, char const* url, ::XAsyncBlock* async);
+
+MCNAPI int XalUserResolveIssueWithUiResult(::XAsyncBlock* async);
+
+MCNAPI bool XalUserResolvePrivilegeWithUiIsPresent();
+
+MCNAPI int XalUserResolveUserPrivilegeWithUiResult(::XAsyncBlock* async);
+
+MCNAPI void XalUserUnregisterChangeEventHandler(::XalRegistrationToken token);
+
+MCNAPI void Java_com_microsoft_xal_logging_XalLogger_nativeLogBatch(
+    ::_JNIEnv* env,
+    ::_jclass*,
+    int              leastVerboseLevel,
+    ::_jobjectArray* jniLogArray
+);
+
+MCNAPI void Java_com_microsoft_xal_browser_BrowserLaunchActivity_checkIsLoaded(::_JNIEnv* env, ::_jclass* cls);
+
+MCNAPI void Java_com_microsoft_xal_browser_BrowserLaunchActivity_urlOperationCanceled(
+    ::_JNIEnv*  env,
+    ::_jclass*  cls,
+    int64       operationId,
+    uchar       sharedBrowserUsed,
+    ::_jstring* browserInfo
+);
+
+MCNAPI void Java_com_microsoft_xal_browser_BrowserLaunchActivity_urlOperationFailed(
+    ::_JNIEnv*  env,
+    ::_jclass*  cls,
+    int64       operationId,
+    uchar       sharedBrowserUsed,
+    ::_jstring* browserInfo
+);
+
+MCNAPI void Java_com_microsoft_xal_browser_BrowserLaunchActivity_urlOperationSucceeded(
+    ::_JNIEnv*  env,
+    ::_jclass*  cls,
+    int64       operationId,
+    ::_jstring* finalUrl,
+    uchar       sharedBrowserUsed,
+    ::_jstring* browserInfo
+);
+
+MCNAPI void Java_com_microsoft_xal_androidjava_PresenceManager_pausePresence(::_JNIEnv* env, ::_jclass*);
+
+MCNAPI void Java_com_microsoft_xal_androidjava_PresenceManager_resumePresence(::_JNIEnv* env, ::_jclass*);
+
+MCNAPI bool operator<(::XalRegistrationToken const& l, ::XalRegistrationToken const& r);
+
+MCNAPI ::std::vector<uchar> _from_base64(::std::string const& input);
+
+MCNAPI ::std::string _to_base64(uchar const* ptr, uint64 size);
+
+MCNAPI void cpprest_init(::_JavaVM* vm);
+
+MCNAPI int XblCleanupAsync(::XAsyncBlock* async);
+
+MCNAPI ::XTaskQueueObject* XblGetAsyncQueue();
+
+MCNAPI int XblGetScid(char const** scid);
+
+MCNAPI int XblMemGetFunctions(void* (**memAllocFunc)(uint64, uint), void (**memFreeFunc)(void*, uint));
+
+MCNAPI int XblMemSetFunctions(void* (*memAllocFunc)(uint64, uint), void (*memFreeFunc)(void*, uint));
+
+MCNAPI void XblRemoveServiceCallRoutedHandler(int token);
+
+MCNAPI int XblSetOverrideConfiguration(char const* overrideScid, uint overrideTitleId);
+
+MCNAPI int XblSetOverrideLocale(char const* overrideLocale);
+
+MCNAPI int XblEventsSetMaxFileSize(uint64 maxFileSizeInByes);
+
+MCNAPI int XblEventsSetStorageAllotment(uint64 storageAllotmentInBytes);
+
+MCNAPI int XblLeaderboardGetLeaderboardResultSize(::XAsyncBlock* async, uint64* resultSizeInBytes);
+
+MCNAPI int XblLeaderboardResultGetNextResultSize(::XAsyncBlock* async, uint64* resultSizeInBytes);
+
+MCNAPI int XblMatchmakingGetHopperStatisticsResultSize(::XAsyncBlock* asyncBlock, uint64* resultSizeInBytes);
+
+MCNAPI int XblMatchmakingGetMatchTicketDetailsResultSize(::XAsyncBlock* asyncBlock, uint64* resultSizeInBytes);
+
+MCNAPI bool XblMultiplayerManagerAutoFillMembersDuringMatchmaking();
+
+MCNAPI void XblMultiplayerManagerCancelMatch();
+
+MCNAPI uint XblMultiplayerManagerEstimatedMatchWaitTime();
+
+MCNAPI int XblMultiplayerManagerFindMatch(char const* hopperName, char const* attributesJson, uint timeoutInSeconds);
+
+MCNAPI bool XblMultiplayerManagerGameSessionActive();
+
+MCNAPI char const* XblMultiplayerManagerGameSessionCorrelationId();
+
+MCNAPI bool XblMultiplayerManagerGameSessionIsHost(uint64 xuid);
+
+MCNAPI uint64 XblMultiplayerManagerGameSessionMembersCount();
+
+MCNAPI char const* XblMultiplayerManagerGameSessionPropertiesJson();
+
+MCNAPI int XblMultiplayerManagerGameSessionSetProperties(char const* name, char const* valueJson, void* context);
+
+MCNAPI int XblMultiplayerManagerGameSessionSetSynchronizedHost(char const* deviceToken, void* context);
+
+MCNAPI int
+XblMultiplayerManagerGameSessionSetSynchronizedProperties(char const* name, char const* valueJson, void* context);
+
+MCNAPI int XblMultiplayerManagerInitialize(char const* lobbySessionTemplateName, ::XTaskQueueObject* asyncQueue);
+
+MCNAPI int XblMultiplayerManagerJoinGame(
+    char const*   sessionName,
+    char const*   sessionTemplateName,
+    uint64 const* xuids,
+    uint64        xuidsCount
+);
+
+MCNAPI int XblMultiplayerManagerJoinGameFromLobby(char const* sessionTemplateName);
+
+MCNAPI int XblMultiplayerManagerJoinLobby(char const* handleId, ::XalUser* user);
+
+MCNAPI int XblMultiplayerManagerLeaveGame();
+
+MCNAPI int XblMultiplayerManagerLobbySessionAddLocalUser(::XalUser* user);
+
+MCNAPI int
+XblMultiplayerManagerLobbySessionDeleteLocalMemberProperties(::XalUser* user, char const* name, void* context);
+
+MCNAPI int XblMultiplayerManagerLobbySessionInviteUsers(
+    ::XalUser*    user,
+    uint64 const* xuids,
+    uint64        xuidsCount,
+    char const*   contextStringId,
+    char const*   customActivationContext
+);
+
+MCNAPI bool XblMultiplayerManagerLobbySessionIsHost(uint64 xuid);
+
+MCNAPI uint64 XblMultiplayerManagerLobbySessionLocalMembersCount();
+
+MCNAPI uint64 XblMultiplayerManagerLobbySessionMembersCount();
+
+MCNAPI char const* XblMultiplayerManagerLobbySessionPropertiesJson();
+
+MCNAPI int XblMultiplayerManagerLobbySessionRemoveLocalUser(::XalUser* user);
+
+MCNAPI int XblMultiplayerManagerLobbySessionSetLocalMemberConnectionAddress(
+    ::XalUser*  user,
+    char const* connectionAddress,
+    void*       context
+);
+
+MCNAPI int XblMultiplayerManagerLobbySessionSetLocalMemberProperties(
+    ::XalUser*  user,
+    char const* name,
+    char const* valueJson,
+    void*       context
+);
+
+MCNAPI int XblMultiplayerManagerLobbySessionSetProperties(char const* name, char const* valueJson, void* context);
+
+MCNAPI int XblMultiplayerManagerLobbySessionSetSynchronizedHost(char const* deviceToken, void* context);
+
+MCNAPI int
+XblMultiplayerManagerLobbySessionSetSynchronizedProperties(char const* name, char const* valueJson, void* context);
+
+MCNAPI void XblMultiplayerManagerSetAutoFillMembersDuringMatchmaking(bool autoFillMembers);
+
+MCNAPI int XblMultiplayerManagerSetQosMeasurements(char const* measurementsJson);
+
+MCNAPI int XblMultiplayerGetActivitiesForSocialGroupResultCount(::XAsyncBlock* async, uint64* activityCount);
+
+MCNAPI int XblMultiplayerGetActivitiesForUsersResultCount(::XAsyncBlock* async, uint64* activityCount);
+
+MCNAPI int
+XblMultiplayerGetActivitiesWithPropertiesForSocialGroupResultSize(::XAsyncBlock* async, uint64* resultSizeInBytes);
+
+MCNAPI int XblMultiplayerGetActivitiesWithPropertiesForUsersResultSize(::XAsyncBlock* async, uint64* resultSizeInBytes);
+
+MCNAPI int XblMultiplayerQuerySessionsResultCount(::XAsyncBlock* async, uint64* sessionCount);
+
+MCNAPI int XblPresenceGetPresenceForMultipleUsersResultCount(::XAsyncBlock* async, uint64* resultCount);
+
+MCNAPI int XblPresenceGetPresenceForSocialGroupResultCount(::XAsyncBlock* async, uint64* resultCount);
+
+MCNAPI int XblPrivacyBatchCheckPermissionResultSize(::XAsyncBlock* async, uint64* resultSizeInBytes);
+
+MCNAPI int XblPrivacyCheckPermissionForAnonymousUserResultSize(::XAsyncBlock* async, uint64* resultSizeInBytes);
+
+MCNAPI int XblPrivacyCheckPermissionResultSize(::XAsyncBlock* async, uint64* resultSizeInBytes);
+
+MCNAPI int XblPrivacyGetAvoidListResult(::XAsyncBlock* async, uint64 xuidCount, uint64* xuids);
+
+MCNAPI int XblPrivacyGetAvoidListResultCount(::XAsyncBlock* async, uint64* xuidCount);
+
+MCNAPI int XblPrivacyGetMuteListResult(::XAsyncBlock* async, uint64 xuidCount, uint64* xuids);
+
+MCNAPI int XblPrivacyGetMuteListResultCount(::XAsyncBlock* async, uint64* xuidCount);
+
+MCNAPI int XblTestHooksTriggerRTAResync();
+
+MCNAPI uint64 XblSocialManagerGetLocalUserCount();
+
+MCNAPI int XblSocialManagerGetLocalUsers(uint64 usersCount, ::XalUser** users);
+
+MCNAPI int XblSocialManagerRemoveLocalUser(::XalUser* user);
+
+MCNAPI int XblSocialManagerSetRichPresencePollingStatus(::XalUser* user, bool shouldEnablePolling);
+
+MCNAPI int XblProfileGetUserProfilesForSocialGroupResultCount(::XAsyncBlock* async, uint64* profileCount);
+
+MCNAPI int XblProfileGetUserProfilesResultCount(::XAsyncBlock* async, uint64* profileCount);
+
+MCNAPI int XblUserStatisticsGetMultipleUserStatisticsForMultipleServiceConfigurationsResultSize(
+    ::XAsyncBlock* async,
+    uint64*        resultSizeInBytes
+);
+
+MCNAPI int XblUserStatisticsGetMultipleUserStatisticsResultSize(::XAsyncBlock* async, uint64* resultSizeInBytes);
+
+MCNAPI int XblUserStatisticsGetSingleUserStatisticResultSize(::XAsyncBlock* async, uint64* resultSizeInBytes);
+
+MCNAPI int XblUserStatisticsGetSingleUserStatisticsResultSize(::XAsyncBlock* async, uint64* resultSizeInBytes);
+
+MCNAPI int XblStringVerifyStringResultSize(::XAsyncBlock* asyncBlock, uint64* resultSizeInBytes);
+
+MCNAPI int XblStringVerifyStringsResultSize(::XAsyncBlock* asyncBlock, uint64* resultSizeInBytes);
+
+MCNAPI bool title_callable_ui_register_natives(::_JNIEnv* env, ::_jobject* clsLoader, ::_jmethodID* loadClass);
+
+MCNAPI int64 Java_com_microsoft_xbox_idp_util_HttpCall_create(
+    ::_JNIEnv*  env,
+    ::_jclass*  cls,
+    ::_jstring* method,
+    ::_jstring* endpoint,
+    ::_jstring* pathAndQuery,
+    uchar       addDefaultHeaders
+);
+
+MCNAPI void Java_com_microsoft_xbox_idp_util_HttpCall_delete(::_JNIEnv* env, ::_jclass* cls, int64 id);
+
+MCNAPI void
+Java_com_microsoft_xbox_idp_util_HttpCall_getResponseAsync__Lcom_microsoft_xbox_idp_util_HttpCall_Callback_2(
+    ::_JNIEnv*  env,
+    ::_jobject* httpCall,
+    ::_jobject* callback
+);
+
+MCNAPI void Java_com_microsoft_xbox_idp_util_HttpCall_setContentTypeHeaderValue(
+    ::_JNIEnv*  env,
+    ::_jobject* httpCall,
+    ::_jstring* value
+);
+
+MCNAPI void Java_com_microsoft_xbox_idp_util_HttpCall_setCustomHeader(
+    ::_JNIEnv*  env,
+    ::_jobject* httpCall,
+    ::_jstring* name,
+    ::_jstring* value
+);
+
+MCNAPI void
+Java_com_microsoft_xbox_idp_util_HttpCall_setLongHttpCall(::_JNIEnv* env, ::_jobject* httpCall, uchar value);
+
+MCNAPI void Java_com_microsoft_xbox_idp_util_HttpCall_setRequestBody__Ljava_lang_String_2(
+    ::_JNIEnv*  env,
+    ::_jobject* httpCall,
+    ::_jstring* value
+);
+
+MCNAPI void Java_com_microsoft_xbox_idp_util_HttpCall_setRequestBody___3B(
+    ::_JNIEnv*     env,
+    ::_jobject*    httpCall,
+    ::_jbyteArray* value
+);
+
+MCNAPI void
+Java_com_microsoft_xbox_idp_util_HttpCall_setRetryAllowed(::_JNIEnv* env, ::_jobject* httpCall, uchar value);
+
+MCNAPI void Java_com_microsoft_xbox_idp_util_HttpCall_setXboxContractVersionHeaderValue(
+    ::_JNIEnv*  env,
+    ::_jobject* httpCall,
+    ::_jstring* value
+);
+
+MCNAPI bool clear_and_log_exception(::_JNIEnv* env);
+
+MCNAPI bool http_call_register_natives(::_JNIEnv* env, ::_jobject* clsLoader, ::_jmethodID* loadClass);
+
+MCNAPI int64 Java_com_microsoft_xbox_idp_interop_XboxLiveAppConfig_create(::_JNIEnv* env, ::_jclass* cls);
+
+MCNAPI void Java_com_microsoft_xbox_idp_interop_XboxLiveAppConfig_delete(::_JNIEnv* env, ::_jclass* cls, int64 id);
+
+MCNAPI ::_jstring*
+Java_com_microsoft_xbox_idp_interop_XboxLiveAppConfig_getEnvironment(::_JNIEnv* env, ::_jclass* cls, int64 id);
+
+MCNAPI int
+Java_com_microsoft_xbox_idp_interop_XboxLiveAppConfig_getOverrideTitleId(::_JNIEnv* env, ::_jclass* cls, int64 id);
+
+MCNAPI ::_jstring*
+Java_com_microsoft_xbox_idp_interop_XboxLiveAppConfig_getSandbox(::_JNIEnv* env, ::_jclass* cls, int64 id);
+
+MCNAPI ::_jstring*
+Java_com_microsoft_xbox_idp_interop_XboxLiveAppConfig_getScid(::_JNIEnv* env, ::_jclass* cls, int64 id);
+
+MCNAPI int Java_com_microsoft_xbox_idp_interop_XboxLiveAppConfig_getTitleId(::_JNIEnv* env, ::_jclass* cls, int64 id);
+
+MCNAPI bool xbox_live_app_config_register_natives(::_JNIEnv* env, ::_jobject* clsLoader, ::_jmethodID* loadClass);
+
+MCNAPI void XblEnableFaultInjection(uint64 featureId);
+
+MCNAPI uint64 XblGetFaultCounter();
+
+MCNAPI void XblSetFaultInjectOptions(int64 failFreq, uint64 freqChangeSpeed, int64 freqChangeAmount);
+
+MCNAPI bool XblShouldFaultInject(uint64 featureId);
+
+MCNAPI ::mce::UUID makePlayerUUIDForNsaId(::std::string const& nsaId);
+
+MCNAPI ::mce::UUID makePlayerUUIDForPsnId(::std::string const& psnId);
+
+MCNAPI ::mce::UUID makePlayerUUIDForXUID(::std::string const& xuid);
+
+MCNAPI void
+Java_com_mojang_minecraftpe_MainActivity_nativeRunNativeCallbackOnUiThread(::_JNIEnv*, ::_jobject*, int64 fn);
+
+MCNAPI void Bedrock_Diagnostics_log(
+    ::BedrockLog::LogCategory category,
+    ::std::bitset<3>          channelMask,
+    ::BedrockLog::LogRule     rule,
+    ::LogAreaID               area,
+    uint                      priority,
+    char const*               function,
+    int                       line,
+    char const*               pszFormat,
+    __builtin_va_list         args
+);
 
 MCNAPI void readUV(::glm::vec2& uv, ::Json::Value const& value);
-#endif
 
-#if defined(LL_PLAT_A)
+MCNAPI ::std::unordered_map<::PackType, ::std::string> createPackTypeToStringMap();
+
+MCNAPI ::std::unordered_map<::std::string, ::PackType> createStringToPackTypeMap();
+
+MCNAPI int64 getUnixTime();
+
+MCNAPI void sleepMs(int ms);
+
+MCNAPI int64 utf8proc_encode_char(int uc, uchar* dst);
+
+MCNAPI ::utf8proc_property_struct const* utf8proc_get_property(int uc);
+
+MCNAPI ::std::string keyLookup(
+    ::std::unordered_map<::std::string, ::std::vector<char> const> const& keyMap,
+    ::std::string const&                                                  packIdentity
+);
+
+MCNAPI ::std::unordered_map<int, ::std::string> createPackParseErrorTypeEventMap();
+
+MCNAPI ::std::unordered_map<int, ::std::string> createPackParseErrorTypeLOCMap();
+
+MCNAPI ::std::unordered_map<int, ::std::string> const& getPackParseErrorTypeEventMapAccess();
+
+MCNAPI ::std::unordered_map<int, ::std::string> const& getPackParseErrorTypeLOCMapAccess();
+
+MCNAPI void* call_zopen64(::zlib_filefunc64_32_def_s const* pfilefunc, void const* filename, int mode);
+
+MCNAPI int64 call_zseek64(::zlib_filefunc64_32_def_s const* pfilefunc, void* filestream, uint64 offset, int origin);
+
+MCNAPI uint64 call_ztell64(::zlib_filefunc64_32_def_s const* pfilefunc, void* filestream);
+
+MCNAPI void fill_fopen64_filefunc(::zlib_filefunc64_def_s* pzlib_filefunc_def);
+
+MCNAPI void fill_fopen_filefunc(::zlib_filefunc_def_s* pzlib_filefunc_def);
+
+MCNAPI void fill_zlib_filefunc64_32_def_from_filefunc32(
+    ::zlib_filefunc64_32_def_s*  p_filefunc64_32,
+    ::zlib_filefunc_def_s const* p_filefunc32
+);
+
+MCNAPI void* fopen_file_func(void* opaque, char const* filename, int mode);
+
+MCNAPI uint64 fread_file_func(void* opaque, void* stream, void* buf, uint64 size);
+
+MCNAPI int64 fseek_file_func(void* opaque, void* stream, uint64 offset, int origin);
+
+MCNAPI int64 ftell_file_func(void* opaque, void* stream);
+
+MCNAPI uint64 fwrite_file_func(void* opaque, void* stream, void const* buf, uint64 size);
+
+MCNAPI int unz64local_GetCurrentFileInfoInternal(
+    void*                         file,
+    ::unz_file_info64_s*          pfile_info,
+    ::unz_file_info64_internal_s* pfile_info_internal,
+    char*                         szFileName,
+    uint64                        fileNameBufferSize,
+    void*                         extraField,
+    uint64                        extraFieldBufferSize,
+    char*                         szComment,
+    uint64                        commentBufferSize
+);
+
+MCNAPI int unz64local_getLong(::zlib_filefunc64_32_def_s const* pzlib_filefunc_def, void* filestream, uint64* pX);
+
+MCNAPI int unz64local_getLong64(::zlib_filefunc64_32_def_s const* pzlib_filefunc_def, void* filestream, uint64* pX);
+
+MCNAPI int unzGetCurrentFileInfo(
+    void*              file,
+    ::unz_file_info_s* pfile_info,
+    char*              szFileName,
+    uint64             fileNameBufferSize,
+    void*              extraField,
+    uint64             extraFieldBufferSize,
+    char*              szComment,
+    uint64             commentBufferSize
+);
+
+MCNAPI int unzGetCurrentFileInfo64(
+    void*                file,
+    ::unz_file_info64_s* pfile_info,
+    char*                szFileName,
+    uint64               fileNameBufferSize,
+    void*                extraField,
+    uint64               extraFieldBufferSize,
+    char*                szComment,
+    uint64               commentBufferSize
+);
+
+MCNAPI uint64 unzGetCurrentFileZStreamPos64(void* file);
+
+MCNAPI int unzGetFilePos(void* file, ::unz_file_pos_s* file_pos);
+
+MCNAPI int unzGetFilePos64(void* file, ::unz64_file_pos_s* file_pos);
+
+MCNAPI int unzGetGlobalComment(void* file, char* szComment, uint64 uSizeBuf);
+
+MCNAPI int unzGetGlobalInfo(void* file, ::unz_global_info_s* pglobal_info32);
+
+MCNAPI int unzGetGlobalInfo64(void* file, ::unz_global_info64_s* pglobal_info);
+
+MCNAPI int unzGetLocalExtrafield(void* file, void* buf, uint len);
+
+MCNAPI uint64 unzGetOffset(void* file);
+
+MCNAPI uint64 unzGetOffset64(void* file);
+
+MCNAPI int unzGoToFilePos(void* file, ::unz_file_pos_s* file_pos);
+
+MCNAPI int unzGoToFilePos64(void* file, ::unz64_file_pos_s const* file_pos);
+
+MCNAPI int unzGoToFirstFile(void* file);
+
+MCNAPI int unzGoToFirstFileInternal(void* file, char* szFileName, uint64 fileNameBufferSize);
+
+MCNAPI int unzGoToNextFile(void* file);
+
+MCNAPI int unzGoToNextFileInternal(void* file, char* szFileName, uint64 fileNameBufferSize);
+
+MCNAPI void* unzOpen(char const* path, ::zlib_filefunc64_32_def_s* functionDefs);
+
+MCNAPI void* unzOpen2(char const* path, ::zlib_filefunc_def_s* pzlib_filefunc32_def);
+
+MCNAPI void* unzOpen2_64(void const* path, ::zlib_filefunc64_def_s* pzlib_filefunc_def);
+
+MCNAPI void* unzOpen64(void const* path, ::zlib_filefunc64_32_def_s* functionDefs);
+
+MCNAPI int unzOpenCurrentFile(void* file);
+
+MCNAPI int unzOpenCurrentFile2(void* file, int* method, int* level, int raw);
+
+MCNAPI int unzOpenCurrentFilePassword(void* file, char const* password);
+
+MCNAPI int unzSetOffset(void* file, uint64 pos);
+
+MCNAPI int unzSetOffset64(void* file, uint64 pos);
+
+MCNAPI int unzStringFileNameCompare(char const* fileName1, char const* fileName2, int iCaseSensitivity);
+
+MCNAPI int unzeof(void* file);
+
+MCNAPI int64 unztell(void* file);
+
+MCNAPI uint64 unztell64(void* file);
+
+MCNAPI int LoadCentralDirectoryRecord(::zip64_internal* pziinit);
+
+MCNAPI int Write_EndOfCentralDirectoryRecord(::zip64_internal* zi, uint64 size_centraldir, uint64 centraldir_pos_inzip);
+
+MCNAPI int Write_GlobalComment(::zip64_internal* zi, char const* global_comment);
+
+MCNAPI int Write_LocalFileHeader(
+    ::zip64_internal* zi,
+    char const*       filename,
+    uint              size_extrafield_local,
+    void const*       extrafield_local
+);
+
+MCNAPI int Write_Zip64EndOfCentralDirectoryLocator(::zip64_internal* zi, uint64 zip64eocd_pos_inzip);
+
+MCNAPI int
+Write_Zip64EndOfCentralDirectoryRecord(::zip64_internal* zi, uint64 size_centraldir, uint64 centraldir_pos_inzip);
+
+MCNAPI int zip64local_getLong(::zlib_filefunc64_32_def_s const* pzlib_filefunc_def, void* filestream, uint64* pX);
+
+MCNAPI int zip64local_getLong64(::zlib_filefunc64_32_def_s const* pzlib_filefunc_def, void* filestream, uint64* pX);
+
+MCNAPI int zipCloseFileInZip(void* file);
+
+MCNAPI int zipCloseFileInZipRaw(void* file, uint64 uncompressed_size, uint64 crc32);
+
+MCNAPI int zipCloseFileInZipRaw64(void* file, uint64 uncompressed_size, uint64 crc32);
+
+MCNAPI void* zipOpen(char const* pathname, int append);
+
+MCNAPI void*
+zipOpen2(char const* pathname, int append, char const** globalcomment, ::zlib_filefunc_def_s* pzlib_filefunc32_def);
+
+MCNAPI void*
+zipOpen2_64(void const* pathname, int append, char const** globalcomment, ::zlib_filefunc64_def_s* pzlib_filefunc_def);
+
+MCNAPI void* zipOpen64(void const* pathname, int append);
+
+MCNAPI int zipOpenNewFileInZip(
+    void*                 file,
+    char const*           filename,
+    ::zip_fileinfo const* zipfi,
+    void const*           extrafield_local,
+    uint                  size_extrafield_local,
+    void const*           extrafield_global,
+    uint                  size_extrafield_global,
+    char const*           comment,
+    int                   method,
+    int                   level
+);
+
+MCNAPI int zipOpenNewFileInZip2(
+    void*                 file,
+    char const*           filename,
+    ::zip_fileinfo const* zipfi,
+    void const*           extrafield_local,
+    uint                  size_extrafield_local,
+    void const*           extrafield_global,
+    uint                  size_extrafield_global,
+    char const*           comment,
+    int                   method,
+    int                   level,
+    int                   raw
+);
+
+MCNAPI int zipOpenNewFileInZip2_64(
+    void*                 file,
+    char const*           filename,
+    ::zip_fileinfo const* zipfi,
+    void const*           extrafield_local,
+    uint                  size_extrafield_local,
+    void const*           extrafield_global,
+    uint                  size_extrafield_global,
+    char const*           comment,
+    int                   method,
+    int                   level,
+    int                   raw,
+    int                   zip64
+);
+
+MCNAPI int zipOpenNewFileInZip3(
+    void*                 file,
+    char const*           filename,
+    ::zip_fileinfo const* zipfi,
+    void const*           extrafield_local,
+    uint                  size_extrafield_local,
+    void const*           extrafield_global,
+    uint                  size_extrafield_global,
+    char const*           comment,
+    int                   method,
+    int                   level,
+    int                   raw,
+    int                   windowBits,
+    int                   memLevel,
+    int                   strategy,
+    char const*           password,
+    uint64                crcForCrypting
+);
+
+MCNAPI int zipOpenNewFileInZip3_64(
+    void*                 file,
+    char const*           filename,
+    ::zip_fileinfo const* zipfi,
+    void const*           extrafield_local,
+    uint                  size_extrafield_local,
+    void const*           extrafield_global,
+    uint                  size_extrafield_global,
+    char const*           comment,
+    int                   method,
+    int                   level,
+    int                   raw,
+    int                   windowBits,
+    int                   memLevel,
+    int                   strategy,
+    char const*           password,
+    uint64                crcForCrypting,
+    int                   zip64
+);
+
+MCNAPI int zipOpenNewFileInZip4(
+    void*                 file,
+    char const*           filename,
+    ::zip_fileinfo const* zipfi,
+    void const*           extrafield_local,
+    uint                  size_extrafield_local,
+    void const*           extrafield_global,
+    uint                  size_extrafield_global,
+    char const*           comment,
+    int                   method,
+    int                   level,
+    int                   raw,
+    int                   windowBits,
+    int                   memLevel,
+    int                   strategy,
+    char const*           password,
+    uint64                crcForCrypting,
+    uint64                versionMadeBy,
+    uint64                flagBase
+);
+
+MCNAPI int zipOpenNewFileInZip4_64(
+    void*                 file,
+    char const*           filename,
+    ::zip_fileinfo const* zipfi,
+    void const*           extrafield_local,
+    uint                  size_extrafield_local,
+    void const*           extrafield_global,
+    uint                  size_extrafield_global,
+    char const*           comment,
+    int                   method,
+    int                   level,
+    int                   raw,
+    int                   windowBits,
+    int                   memLevel,
+    int                   strategy,
+    char const*           password,
+    uint64                crcForCrypting,
+    uint64                versionMadeBy,
+    uint64                flagBase,
+    int                   zip64
+);
+
+MCNAPI int zipOpenNewFileInZip64(
+    void*                 file,
+    char const*           filename,
+    ::zip_fileinfo const* zipfi,
+    void const*           extrafield_local,
+    uint                  size_extrafield_local,
+    void const*           extrafield_global,
+    uint                  size_extrafield_global,
+    char const*           comment,
+    int                   method,
+    int                   level,
+    int                   zip64
+);
+
+MCNAPI int zipRemoveExtraInfoBlock(char* pData, int* dataLen, short sHeader);
+
 MCNAPI ::ConversionResult ConvertUTF16toUTF32(
     ushort const**    sourceStart,
     ushort const*     sourceEnd,
@@ -10301,7 +12131,7 @@ MCNAPI int _ft_face_scale_advances(::FT_FaceRec_* face, int64* advances, uint co
 MCNAPI int FT_Bitmap_Blend(
     ::FT_LibraryRec_*   library,
     ::FT_Bitmap_ const* source_,
-    ::FT_Vector_ const  source_offset_,
+    ::FT_Vector_        source_offset_,
     ::FT_Bitmap_*       target,
     ::FT_Vector_*       atarget_offset,
     ::FT_Color_         color
@@ -11001,12 +12831,8 @@ MCNAPI int bsdf_raster_set_mode(::FT_RasterRec_* raster, uint64 mode, void* args
 
 MCNAPI int edt8(::BSDF_Worker_* worker);
 
-MCNAPI int sdf_generate_subdivision(
-    ::SDF_Params_ const internal_params,
-    ::SDF_Shape_*       shape,
-    uint                spread,
-    ::FT_Bitmap_ const* bitmap
-);
+MCNAPI int
+sdf_generate_subdivision(::SDF_Params_ internal_params, ::SDF_Shape_* shape, uint spread, ::FT_Bitmap_ const* bitmap);
 
 MCNAPI int
 sdf_generate_with_overlaps(::SDF_Params_ internal_params, ::SDF_Shape_* shape, uint spread, ::FT_Bitmap_ const* bitmap);
@@ -11232,412 +13058,6 @@ MCNAPI int T42_Size_Select(::FT_SizeRec_* t42size, uint64 strike_index);
 
 MCNAPI int FNT_Size_Select(::FT_SizeRec_* size, uint64 strike_index);
 
-MCNAPI void GameActivity_finish(::GameActivity* activity);
-
-MCNAPI int GameActivity_getColorMode(::GameActivity*);
-
-MCNAPI int GameActivity_getDensityDpi(::GameActivity*);
-
-MCNAPI float GameActivity_getFontScale(::GameActivity*);
-
-MCNAPI int GameActivity_getFontWeightAdjustment(::GameActivity*);
-
-MCNAPI int GameActivity_getHardKeyboardHidden(::GameActivity*);
-
-MCNAPI int GameActivity_getKeyboard(::GameActivity*);
-
-MCNAPI int GameActivity_getKeyboardHidden(::GameActivity*);
-
-MCNAPI int GameActivity_getLocaleCountry(char* dst, uint64 dst_size, ::GameActivity* activity, uint64 localeIdx);
-
-MCNAPI int GameActivity_getLocaleLanguage(char* dst, uint64 dst_size, ::GameActivity* activity, uint64 localeIdx);
-
-MCNAPI int GameActivity_getLocaleScript(char* dst, uint64 dst_size, ::GameActivity* activity, uint64 localeIdx);
-
-MCNAPI int GameActivity_getLocaleVariant(char* dst, uint64 dst_size, ::GameActivity* activity, uint64 localeIdx);
-
-MCNAPI int GameActivity_getLocalesCount(::GameActivity* activity);
-
-MCNAPI int GameActivity_getMcc(::GameActivity*);
-
-MCNAPI int GameActivity_getMnc(::GameActivity*);
-
-MCNAPI int GameActivity_getNavigation(::GameActivity*);
-
-MCNAPI int GameActivity_getNavigationHidden(::GameActivity*);
-
-MCNAPI int GameActivity_getOrientation(::GameActivity*);
-
-MCNAPI int GameActivity_getScreenHeightDp(::GameActivity*);
-
-MCNAPI int GameActivity_getScreenLayout(::GameActivity*);
-
-MCNAPI int GameActivity_getScreenWidthDp(::GameActivity*);
-
-MCNAPI int GameActivity_getSmallestScreenWidthDp(::GameActivity*);
-
-MCNAPI ::GameTextInput* GameActivity_getTextInput(::GameActivity const* activity);
-
-MCNAPI void GameActivity_getTextInputState(
-    ::GameActivity* activity,
-    void (*callback)(void*, ::GameTextInputState const*),
-    void* context
-);
-
-MCNAPI int GameActivity_getTouchscreen(::GameActivity*);
-
-MCNAPI int GameActivity_getUIMode(::GameActivity*);
-
-MCNAPI void GameActivity_getWindowInsets(::GameActivity* activity, ::GameCommonInsetsType type, ::ARect* insets);
-
-MCNAPI void GameActivity_hideSoftInput(::GameActivity* activity, uint flags);
-
-MCNAPI bool GameActivity_isSoftwareKeyboardVisible(::GameActivity* activity);
-
-MCNAPI int GameActivity_register(::_JNIEnv* env);
-
-MCNAPI void GameActivity_restartInput(::GameActivity* activity);
-
-MCNAPI void GameActivity_setImeEditorInfo(
-    ::GameActivity*           activity,
-    ::GameTextInputType       inputType,
-    ::GameTextInputActionType actionId,
-    ::GameTextInputImeOptions imeOptions
-);
-
-MCNAPI void GameActivity_setTextInputState(::GameActivity* activity, ::GameTextInputState const* state);
-
-MCNAPI void GameActivity_setWindowFlags(::GameActivity* activity, uint values, uint mask);
-
-MCNAPI void GameActivity_showSoftInput(::GameActivity* activity, uint flags);
-
-MCNAPI int64 Java_com_google_androidgamesdk_GameActivity_initializeNativeCode(
-    ::_JNIEnv*     env,
-    ::_jobject*    javaGameActivity,
-    ::_jstring*    internalDataDir,
-    ::_jstring*    obbDir,
-    ::_jstring*    externalDataDir,
-    ::_jobject*    jAssetMgr,
-    ::_jbyteArray* savedState,
-    ::_jobject*    javaConfig
-);
-
-MCNAPI ::_jstring* getDlError_native(::_JNIEnv* env, ::_jobject* javaGameActivity);
-
-MCNAPI int64 initializeNativeCode_native(
-    ::_JNIEnv*     env,
-    ::_jobject*    javaGameActivity,
-    ::_jstring*    internalDataDir,
-    ::_jstring*    obbDir,
-    ::_jstring*    externalDataDir,
-    ::_jobject*    jAssetMgr,
-    ::_jbyteArray* savedState,
-    ::_jobject*    javaConfig
-);
-
-MCNAPI int mainWorkCallback(int fd, int events, void* data);
-
-MCNAPI void
-onConfigurationChanged_native(::_JNIEnv* env, ::_jobject* javaGameActivity, int64 handle, ::_jobject* javaNewConfig);
-
-MCNAPI void
-onContentRectChangedNative_native(::_JNIEnv* env, ::_jobject* activity, int64 handle, int x, int y, int w, int h);
-
-MCNAPI void onEditorActionNative_native(::_JNIEnv* env, ::_jobject* activity, int64 handle, int action);
-
-MCNAPI bool onKeyDown_native(::_JNIEnv* env, ::_jobject* javaGameActivity, int64 handle, ::_jobject* keyEvent);
-
-MCNAPI bool onKeyUp_native(::_JNIEnv* env, ::_jobject* javaGameActivity, int64 handle, ::_jobject* keyEvent);
-
-MCNAPI void onPause_native(::_JNIEnv* env, ::_jobject* javaGameActivity, int64 handle);
-
-MCNAPI void onResume_native(::_JNIEnv* env, ::_jobject* javaGameActivity, int64 handle);
-
-MCNAPI ::_jbyteArray* onSaveInstanceState_native(::_JNIEnv* env, ::_jobject* javaGameActivity, int64 handle);
-
-MCNAPI void
-onSoftwareKeyboardVisibilityChangedNative_native(::_JNIEnv* env, ::_jobject* activity, int64 handle, bool visible);
-
-MCNAPI void onStart_native(::_JNIEnv* env, ::_jobject* javaGameActivity, int64 handle);
-
-MCNAPI void onStop_native(::_JNIEnv* env, ::_jobject* javaGameActivity, int64 handle);
-
-MCNAPI void onSurfaceChanged_native(
-    ::_JNIEnv*  env,
-    ::_jobject* javaGameActivity,
-    int64       handle,
-    ::_jobject* surface,
-    int         format,
-    int         width,
-    int         height
-);
-
-MCNAPI void onSurfaceCreated_native(::_JNIEnv* env, ::_jobject* javaGameActivity, int64 handle, ::_jobject* surface);
-
-MCNAPI void onSurfaceDestroyed_native(::_JNIEnv* env, ::_jobject* javaGameActivity, int64 handle);
-
-MCNAPI void onSurfaceRedrawNeeded_native(::_JNIEnv* env, ::_jobject* javaGameActivity, int64 handle);
-
-MCNAPI void onTextInput_native(::_JNIEnv* env, ::_jobject* activity, int64 handle, ::_jobject* textInputEvent);
-
-MCNAPI bool onTouchEvent_native(
-    ::_JNIEnv*  env,
-    ::_jobject* javaGameActivity,
-    int64       handle,
-    ::_jobject* motionEvent,
-    int         pointerCount,
-    int         historySize,
-    int         deviceId,
-    int         source,
-    int         action,
-    int64       eventTime,
-    int64       downTime,
-    int         flags,
-    int         metaState,
-    int         actionButton,
-    int         buttonState,
-    int         classification,
-    int         edgeFlags,
-    float       precisionX,
-    float       precisionY
-);
-
-MCNAPI void onTrimMemory_native(::_JNIEnv* env, ::_jobject* javaGameActivity, int64 handle, int level);
-
-MCNAPI void onWindowFocusChanged_native(::_JNIEnv* env, ::_jobject* javaGameActivity, int64 handle, uchar focused);
-
-MCNAPI void onWindowInsetsChanged_native(::_JNIEnv* env, ::_jobject* activity, int64 handle);
-
-MCNAPI void readConfigurationValues(::NativeCode* code, ::_jobject* javaConfig);
-
-MCNAPI void setInputConnection_native(::_JNIEnv* env, ::_jobject* activity, int64 handle, ::_jobject* inputConnection);
-
-MCNAPI void terminateNativeCode_native(::_JNIEnv* env, ::_jobject* javaGameActivity, int64 handle);
-
-MCNAPI void write_work(int fd, int cmd, int64 arg1, int64 arg2, int64 arg3);
-
-MCNAPI void GameActivityEventsInit(::_JNIEnv* env);
-
-MCNAPI void GameActivityKeyEvent_fromJava(::_JNIEnv* env, ::_jobject* keyEvent, ::GameActivityKeyEvent* out_event);
-
-MCNAPI void GameActivityMotionEvent_destroy(::GameActivityMotionEvent* c_event);
-
-MCNAPI void GameActivityMotionEvent_fromJava(
-    ::_JNIEnv*                 env,
-    ::_jobject*                motionEvent,
-    ::GameActivityMotionEvent* out_event,
-    int                        pointerCount,
-    int                        historySize
-);
-
-MCNAPI float GameActivityMotionEvent_getHistoricalAxisValue(
-    ::GameActivityMotionEvent const* event,
-    int                              axis,
-    int                              pointerIndex,
-    int                              historyPos
-);
-
-MCNAPI void GameActivityPointerAxes_disableAxis(int axis);
-
-MCNAPI void GameActivityPointerAxes_enableAxis(int axis);
-
-MCNAPI float GameActivityPointerAxes_getAxisValue(::GameActivityPointerAxes const* pointerInfo, int axis);
-
-MCNAPI void GameActivity_onCreate(::GameActivity* activity, void* savedState, uint64 savedStateSize);
-
-MCNAPI void android_app_clear_key_events(::android_input_buffer* inputBuffer);
-
-MCNAPI void android_app_clear_motion_events(::android_input_buffer* inputBuffer);
-
-MCNAPI void* android_app_entry(void* param);
-
-MCNAPI void android_app_post_exec_cmd(::android_app* android_app, schar cmd);
-
-MCNAPI void android_app_pre_exec_cmd(::android_app* android_app, schar cmd);
-
-MCNAPI schar android_app_read_cmd(::android_app* android_app);
-
-MCNAPI void android_app_set_activity_state(::android_app* android_app, schar cmd);
-
-MCNAPI void android_app_set_key_event_filter(::android_app* app, bool (*filter)(::GameActivityKeyEvent const*));
-
-MCNAPI void android_app_set_motion_event_filter(::android_app* app, bool (*filter)(::GameActivityMotionEvent const*));
-
-MCNAPI ::android_input_buffer* android_app_swap_input_buffers(::android_app* android_app);
-
-MCNAPI bool android_app_write_cmd(::android_app* android_app, schar cmd);
-
-MCNAPI void app_dummy();
-
-MCNAPI bool default_key_filter(::GameActivityKeyEvent const* event);
-
-MCNAPI bool default_motion_filter(::GameActivityMotionEvent const* event);
-
-MCNAPI void onConfigurationChanged(::GameActivity* activity);
-
-MCNAPI void onContentRectChanged(::GameActivity* activity, ::ARect const* rect);
-
-MCNAPI void onDestroy(::GameActivity* activity);
-
-MCNAPI bool onEditorAction(::GameActivity* activity, int action);
-
-MCNAPI bool onKey(::GameActivity* activity, ::GameActivityKeyEvent const* event);
-
-MCNAPI void onNativeWindowCreated(::GameActivity* activity, ::ANativeWindow* window);
-
-MCNAPI void onNativeWindowDestroyed(::GameActivity* activity, ::ANativeWindow* window);
-
-MCNAPI void onNativeWindowRedrawNeeded(::GameActivity* activity, ::ANativeWindow* window);
-
-MCNAPI void onNativeWindowResized(::GameActivity* activity, ::ANativeWindow* window, int width, int height);
-
-MCNAPI void onPause(::GameActivity* activity);
-
-MCNAPI void onResume(::GameActivity* activity);
-
-MCNAPI void onSaveInstanceState(::GameActivity* activity, void (*recallback)(char const*, int, void*), void* context);
-
-MCNAPI void onSoftwareKeyboardVisibilityChanged(::GameActivity* activity, bool visible);
-
-MCNAPI void onStart(::GameActivity* activity);
-
-MCNAPI void onStop(::GameActivity* activity);
-
-MCNAPI void onTextInputEvent(::GameActivity* activity, ::GameTextInputState const* state);
-
-MCNAPI bool onTouchEvent(::GameActivity* activity, ::GameActivityMotionEvent const* event);
-
-MCNAPI void onTrimMemory(::GameActivity* activity, int level);
-
-MCNAPI void onWindowFocusChanged(::GameActivity* activity, bool focused);
-
-MCNAPI void onWindowInsetsChanged(::GameActivity* activity);
-
-MCNAPI void process_cmd(::android_app* app, ::android_poll_source* source);
-
-MCNAPI void GameTextInput_destroy(::GameTextInput* input);
-
-MCNAPI void GameTextInput_getImeInsets(::GameTextInput const* input, ::ARect* insets);
-
-MCNAPI void
-GameTextInput_getState(::GameTextInput* input, void (*callback)(void*, ::GameTextInputState const*), void* context);
-
-MCNAPI void GameTextInput_hideIme(::GameTextInput* input, uint flags);
-
-MCNAPI ::GameTextInput* GameTextInput_init(::_JNIEnv* env, uint max_string_size);
-
-MCNAPI void GameTextInput_processEvent(::GameTextInput* input, ::_jobject* textInputEvent);
-
-MCNAPI void GameTextInput_processImeInsets(::GameTextInput* input, ::ARect const* insets);
-
-MCNAPI void GameTextInput_restartInput(::GameTextInput* input);
-
-MCNAPI void GameTextInput_setEventCallback(
-    ::GameTextInput* input,
-    void (*callback)(void*, ::GameTextInputState const*),
-    void* context
-);
-
-MCNAPI void
-GameTextInput_setImeInsetsCallback(::GameTextInput* input, void (*callback)(void*, ::ARect const*), void* context);
-
-MCNAPI void GameTextInput_setInputConnection(::GameTextInput* input, ::_jobject* inputConnection);
-
-MCNAPI void GameTextInput_setState(::GameTextInput* input, ::GameTextInputState const* state);
-
-MCNAPI void GameTextInput_showIme(::GameTextInput* input, uint flags);
-
-MCNAPI void currentState_fromJava(
-    ::GameTextInput const* gameTextInput,
-    ::_jobject*            textInputEvent,
-    void (*callback)(void*, ::GameTextInputState const*),
-    void* context
-);
-
-MCNAPI ::_jobject* currentState_toJava(::GameTextInput const* gameTextInput, ::GameTextInputState const* state);
-
-MCNAPI void
-Java_com_google_androidgamesdk_ChoreographerCallback_nOnChoreographer(::_JNIEnv*, ::_jobject*, int64 cookie, int64);
-
-MCNAPI void Java_com_google_androidgamesdk_SwappyDisplayManager_nOnRefreshPeriodChanged(
-    ::_JNIEnv* env,
-    ::_jobject*,
-    int64 cookie,
-    int64 refreshPeriod,
-    int64 appOffset,
-    int64 sfOffset
-);
-
-MCNAPI void Java_com_google_androidgamesdk_SwappyDisplayManager_nSetSupportedRefreshPeriods(
-    ::_JNIEnv* env,
-    ::_jobject*,
-    int64          cookie,
-    ::_jlongArray* refreshPeriods,
-    ::_jintArray*  modeIds
-);
-
-MCNAPI void Swappy_setThreadFunctions(::SwappyThreadFunctions const* mgr);
-
-MCNAPI uint Swappy_version();
-
-MCNAPI char const* Swappy_versionString();
-
-MCNAPI void Swappy_version_2_1_2_AGDK_GIT_COMMIT();
-
-MCNAPI void SwappyGL_clearStats();
-
-MCNAPI void SwappyGL_destroy();
-
-MCNAPI void SwappyGL_enableBlockingWait(bool enable);
-
-MCNAPI void SwappyGL_enableFramePacing(bool enable);
-
-MCNAPI void SwappyGL_enableStats(bool enabled);
-
-MCNAPI uint64 SwappyGL_getFenceTimeoutNS();
-
-MCNAPI uint64 SwappyGL_getRefreshPeriodNanos();
-
-MCNAPI void SwappyGL_getStats(::SwappyStats* stats);
-
-MCNAPI int SwappyGL_getSupportedRefreshPeriodsNS(uint64* out_refreshrates, int allocated_entries);
-
-MCNAPI uint64 SwappyGL_getSwapIntervalNS();
-
-MCNAPI bool SwappyGL_getUseAffinity();
-
-MCNAPI bool SwappyGL_init(::_JNIEnv* env, ::_jobject* jactivity);
-
-MCNAPI void SwappyGL_injectTracer(::SwappyTracer const* t);
-
-MCNAPI bool SwappyGL_isEnabled();
-
-MCNAPI void SwappyGL_onChoreographer(int64 frameTimeNanos);
-
-MCNAPI void SwappyGL_recordFrameStart(void* display, void* surface);
-
-MCNAPI void SwappyGL_resetFramePacing();
-
-MCNAPI void SwappyGL_setAutoPipelineMode(bool enabled);
-
-MCNAPI void SwappyGL_setAutoSwapInterval(bool enabled);
-
-MCNAPI void SwappyGL_setBufferStuffingFixWait(int n_frames);
-
-MCNAPI void SwappyGL_setFenceTimeoutNS(uint64 t);
-
-MCNAPI void SwappyGL_setMaxAutoSwapIntervalNS(uint64 max_swap_ns);
-
-MCNAPI void SwappyGL_setSwapIntervalNS(uint64 swap_ns);
-
-MCNAPI void SwappyGL_setUseAffinity(bool tf);
-
-MCNAPI bool SwappyGL_setWindow(::ANativeWindow* window);
-
-MCNAPI bool SwappyGL_swap(void* display, void* surface);
-
-MCNAPI void SwappyGL_uninjectTracer(::SwappyTracer const* t);
-
 MCNAPI int DGifGetCode(::GifFileType* GifFile, int* CodeSize, uchar** CodeBlock);
 
 MCNAPI int DGifGetExtension(::GifFileType* GifFile, int* ExtCode, uchar** Extension);
@@ -11668,89 +13088,6 @@ MCNAPI ::SavedImage* GifMakeSavedImage(::GifFileType* GifFile, ::SavedImage cons
 
 MCNAPI ::ColorMapObject*
 GifUnionColorMap(::ColorMapObject const* ColorIn1, ::ColorMapObject const* ColorIn2, uchar* ColorTransIn2);
-
-MCNAPI uchar* resample_row_1(uchar* out, uchar* in_near, uchar* in_far, int w, int hs);
-
-MCNAPI char const* stbi_failure_reason();
-
-MCNAPI void stbi_image_free(void* retval_from_stbi_load);
-
-MCNAPI int stbi_info_from_memory(uchar const* buffer, int len, int* x, int* y, int* comp);
-
-MCNAPI int stbi_is_hdr_from_callbacks(::stbi_io_callbacks const* clbk, void* user);
-
-MCNAPI int stbi_is_hdr_from_memory(uchar const* buffer, int len);
-
-MCNAPI uchar*
-stbi_load_from_callbacks(::stbi_io_callbacks const* clbk, void* user, int* x, int* y, int* comp, int req_comp);
-
-MCNAPI uchar* stbi_load_from_memory(uchar const* buffer, int len, int* x, int* y, int* comp, int req_comp);
-
-MCNAPI float*
-stbi_loadf_from_callbacks(::stbi_io_callbacks const* clbk, void* user, int* x, int* y, int* comp, int req_comp);
-
-MCNAPI float* stbi_loadf_from_memory(uchar const* buffer, int len, int* x, int* y, int* comp, int req_comp);
-
-MCNAPI int codebook_decode_deinterleave_repeat(
-    ::stb_vorbis* f,
-    ::Codebook*   c,
-    float**       outputs,
-    int           ch,
-    int*          c_inter_p,
-    int*          p_inter_p,
-    int           len,
-    int           total_decode
-);
-
-MCNAPI int codebook_decode_scalar_raw(::stb_vorbis* f, ::Codebook* c);
-
-MCNAPI void compute_accelerated_huffman(::Codebook* c);
-
-MCNAPI int compute_codewords(::Codebook* c, uchar* len, int n, uint* values);
-
-MCNAPI void compute_sorted_huffman(::Codebook* c, uchar* lengths, uint* values);
-
-MCNAPI void crc32_init();
-
-MCNAPI void decode_residue(::stb_vorbis* f, float** residue_buffers, int ch, int n, int rn, uchar* do_not_decode);
-
-MCNAPI void flush_packet(::stb_vorbis* f);
-
-MCNAPI uint get32(::stb_vorbis* f);
-
-MCNAPI int get32_packet(::stb_vorbis* f);
-
-MCNAPI int get8_packet(::stb_vorbis* f);
-
-MCNAPI uint get_bits(::stb_vorbis* f, int n);
-
-MCNAPI int ilog(int n);
-
-MCNAPI void imdct_step3_iter0_loop(int n, float* e, int i_off, int k_off, float* A);
-
-MCNAPI int init_blocksize(::stb_vorbis* f, int b, int n);
-
-MCNAPI void inverse_mdct(float* buffer, int n, ::stb_vorbis* f, int blocktype);
-
-MCNAPI int is_whole_packet_present(::stb_vorbis* f);
-
-MCNAPI int lookup1_values(int entries, int dim);
-
-MCNAPI int next_segment(::stb_vorbis* f);
-
-MCNAPI int point_compare(void const* p, void const* q);
-
-MCNAPI void* setup_malloc(::stb_vorbis* f, int sz);
-
-MCNAPI int start_packet(::stb_vorbis* f);
-
-MCNAPI int start_page(::stb_vorbis* f);
-
-MCNAPI int start_page_no_capturepattern(::stb_vorbis* f);
-
-MCNAPI int uint32_compare(void const* p, void const* q);
-
-MCNAPI void vorbis_deinit(::stb_vorbis* p);
 
 MCNAPI void jpeg_abort_compress(::jpeg_compress_struct* cinfo);
 
@@ -12772,143 +14109,6 @@ MCNAPI void trad_pkware_free(::trad_pkware* ctx);
 
 MCNAPI void _zip_file_attributes_from_dirent(::zip_file_attributes* attributes, ::zip_dirent* de);
 
-MCNAPI bool CacheAchievementsClientClass(::_JNIEnv* env, ::_jobject* client_instance);
-
-MCNAPI bool CacheIncrementAchievementsMethodIds(::_JNIEnv* env, ::_jobject* client_instance);
-
-MCNAPI bool CacheIncrementImmediateMethodIds(::_JNIEnv* env, ::_jobject* client_instance);
-
-MCNAPI bool CacheLoadMethodIds(::_JNIEnv* env, ::_jobject* client_instance);
-
-MCNAPI bool CacheRevealImmediateMethodIds(::_JNIEnv* env, ::_jobject* client_instance);
-
-MCNAPI bool CacheRevealMethodIds(::_JNIEnv* env, ::_jobject* client_instance);
-
-MCNAPI bool CacheSetStepsAchievementsMethodIds(::_JNIEnv* env, ::_jobject* client_instance);
-
-MCNAPI bool CacheSetStepsImmediateMethodIds(::_JNIEnv* env, ::_jobject* client_instance);
-
-MCNAPI bool CacheShowAchievementsUIMethodIds(::_JNIEnv* env, ::_jobject* client_instance);
-
-MCNAPI bool CacheUnlockAchievementsMethodIds(::_JNIEnv* env, ::_jobject* client_instance);
-
-MCNAPI bool CacheUnlockImmediateMethodIds(::_JNIEnv* env, ::_jobject* client_instance);
-
-MCNAPI void PgsAchievementsClient_clearCache();
-
-MCNAPI void PgsAchievementsClient_increment(
-    ::PgsAchievementsClient* achievements_client,
-    char const*              achievement_id,
-    int                      num_steps
-);
-
-MCNAPI void PgsAchievementsClient_incrementImmediate(
-    ::PgsAchievementsClient* achievements_client,
-    char const*              achievement_id,
-    int                      num_steps,
-    void (*callback)(::PgsStatusCode, bool, void*),
-    void* user_data
-);
-
-MCNAPI void PgsAchievementsClient_load(
-    ::PgsAchievementsClient* achievements_client,
-    bool                     force_reload,
-    void (*callback)(::PgsStatusCode, ::PgsAchievement*, uint64, void*),
-    void* user_data
-);
-
-MCNAPI void PgsAchievementsClient_reveal(::PgsAchievementsClient* achievements_client, char const* achievement_id);
-
-MCNAPI void PgsAchievementsClient_revealImmediate(
-    ::PgsAchievementsClient* achievements_client,
-    char const*              achievement_id,
-    void (*callback)(::PgsStatusCode, void*),
-    void* user_data
-);
-
-MCNAPI void
-PgsAchievementsClient_setSteps(::PgsAchievementsClient* achievements_client, char const* achievement_id, int num_steps);
-
-MCNAPI void PgsAchievementsClient_setStepsImmediate(
-    ::PgsAchievementsClient* achievements_client,
-    char const*              achievement_id,
-    int                      num_steps,
-    void (*callback)(::PgsStatusCode, bool, void*),
-    void* user_data
-);
-
-MCNAPI void PgsAchievementsClient_showAchievementsUI(
-    ::PgsAchievementsClient* achievements_client,
-    ::_jobject*              activity,
-    void (*callback)(::PgsStatusCode, bool, void*),
-    void* user_data
-);
-
-MCNAPI void PgsAchievementsClient_unlock(::PgsAchievementsClient* achievements_client, char const* achievement_id);
-
-MCNAPI void PgsAchievementsClient_unlockImmediate(
-    ::PgsAchievementsClient* achievements_client,
-    char const*              achievement_id,
-    void (*callback)(::PgsStatusCode, void*),
-    void* user_data
-);
-
-MCNAPI void PgsGamesSignInClient_clearCache();
-
-MCNAPI void PgsGamesSignInClient_isAuthenticated(
-    ::PgsGamesSignInClient* sign_in_client,
-    void (*callback)(::PgsStatusCode, bool, void*),
-    void* user_data
-);
-
-MCNAPI void PgsGamesSignInClient_requestServerSideAccess(
-    ::PgsGamesSignInClient* client,
-    char const*             server_client_id,
-    bool                    force_refresh_token,
-    void (*callback)(::PgsStatusCode, char const*, void*),
-    void* user_data
-);
-
-MCNAPI void PgsGamesSignInClient_requestServerSideAccessWithScopes(
-    ::PgsGamesSignInClient* sign_in_client,
-    char const*             server_client_id,
-    bool                    force_refresh_token,
-    ::PgsAuthScope const*   scopes,
-    int                     scopes_count,
-    void (*callback)(::PgsStatusCode, char const*, ::PgsAuthScope*, int, void*),
-    void* user_data
-);
-
-MCNAPI void PgsGamesSignInClient_signIn(
-    ::PgsGamesSignInClient* sign_in_client,
-    void (*callback)(::PgsStatusCode, bool, void*),
-    void* user_data
-);
-
-MCNAPI ::PgsAchievementsClient* PgsAchievementsClient_create(::_jobject* activity);
-
-MCNAPI void PgsAchievementsClient_destroy(::PgsAchievementsClient* achievements_client);
-
-MCNAPI ::PgsGamesSignInClient* PgsGamesSignInClient_create(::_jobject* activity);
-
-MCNAPI void PgsGamesSignInClient_destroy(::PgsGamesSignInClient* games_sign_in_client);
-
-MCNAPI ::PgsRecallClient* PgsRecallClient_create(::_jobject* activity);
-
-MCNAPI void PgsRecallClient_destroy(::PgsRecallClient* recall_client);
-
-MCNAPI void Pgs_destroy();
-
-MCNAPI int Pgs_initialize(::_JavaVM* jvm, ::_jobject* context);
-
-MCNAPI void PgsRecallClient_clearCache();
-
-MCNAPI void PgsRecallClient_requestRecallAccess(
-    ::PgsRecallClient* recall_client,
-    void (*callback)(::PgsStatusCode, char const*, void*),
-    void* user_data
-);
-
 MCNAPI void freeifaddrs(::ifaddrs* addresses);
 
 MCNAPI int getifaddrs(::ifaddrs** result);
@@ -13442,7 +14642,7 @@ MCNAPI ::srtp_err_status_t srtp_stream_init_all_master_keys(
     ::srtp_stream_ctx_t_* srtp,
     uchar*                key,
     ::srtp_master_key_t** keys,
-    uint const            max_master_keys
+    uint                  max_master_keys
 );
 
 MCNAPI ::srtp_err_status_t srtp_update_stream(::srtp_ctx_t_* session, ::srtp_policy_t const* policy);
@@ -18175,458 +19375,6 @@ MCNAPI int socket_write(::bio_st* b, char const* in, int inl);
 
 MCNAPI int64 GetSocketRecvTimestamp(int socket);
 
-MCNAPI int XalAddUserWithUiAsync(uint userIdentifier, ::XAsyncBlock* async);
-
-MCNAPI int XalAddUserWithUiResult(::XAsyncBlock* async, ::XalUser** newUser);
-
-MCNAPI int XalAddUserWithUrlAsync(uint userIdentifier, char const* url, ::XAsyncBlock* async);
-
-MCNAPI int XalAddUserWithUrlResult(::XAsyncBlock* async, ::XalUser** newUser);
-
-MCNAPI int XalCheckUcsConsentForAllUsers(char const* consentModelName, bool* canOptIn);
-
-MCNAPI int XalCleanupResult(::XAsyncBlock* async);
-
-MCNAPI int XalFindUserByLocalId(::XalUserLocalId localId, ::XalUser** user);
-
-MCNAPI int XalGetDeviceUser(::XalUser** deviceUser);
-
-MCNAPI bool XalGetDeviceUserIsPresent();
-
-MCNAPI int XalGetMaxUsers(uint* maxUsers);
-
-MCNAPI int XalGetSandbox(uint64 sandboxSize, char* sandbox, uint64* sandboxUsed);
-
-MCNAPI uint64 XalGetSandboxSize();
-
-MCNAPI int XalGetTitleId(uint* titleId);
-
-MCNAPI int XalInitialize(::XalAndroidArgs const* args, ::XTaskQueueObject* internalWorkQueue);
-
-MCNAPI int XalSignOutUserAsync(::XalUser* user, ::XAsyncBlock* async);
-
-MCNAPI bool XalSignOutUserAsyncIsPresent();
-
-MCNAPI int XalSignOutUserResult(::XAsyncBlock* async);
-
-MCNAPI int XalTryAddDefaultUserSilentlyAsync(uint userIdentifier, ::XAsyncBlock* async);
-
-MCNAPI int XalTryAddDefaultUserSilentlyResult(::XAsyncBlock* async, ::XalUser** newUser);
-
-MCNAPI int XalTryAddUserByIdAsync(uint userIdentifier, uint64 xboxUserId, ::XAsyncBlock* async);
-
-MCNAPI int XalTryAddUserByIdResult(::XAsyncBlock* async, ::XalUser** newUser);
-
-MCNAPI int XalPlatformCryptoSetCallbacks(::XalPlatformCryptoCallbacks* callbacks);
-
-MCNAPI int XalPlatformDateTimeSetCallbacks(::XalPlatformDateTimeCallbacks* callbacks);
-
-MCNAPI int XalPlatformRemoteConnectCancelPrompt(::XalPlatformOperationToken* operation);
-
-MCNAPI int XalPlatformRemoteConnectClearEventHandlers();
-
-MCNAPI int
-XalPlatformRemoteConnectSetEventHandlers(::XTaskQueueObject* queue, ::XalPlatformRemoteConnectEventHandlers3* handlers);
-
-MCNAPI int XalPlatformSpopPromptClearEventHandler();
-
-MCNAPI int XalPlatformSpopPromptSetEventHandlers(
-    ::XTaskQueueObject* queue,
-    void (*handler)(void*, uint, ::XalPlatformOperationToken*, char const*, char const*),
-    void* context
-);
-
-MCNAPI int XalPlatformStorageClearEventHandlers();
-
-MCNAPI int XalPlatformStorageSetEventHandlers(::XTaskQueueObject* queue, ::XalPlatformStorageEventHandlers2* handlers);
-
-MCNAPI int XalPlatformWebClearEventHandler();
-
-MCNAPI int XalCompareUsers(::XalUser* user1, ::XalUser* user2);
-
-MCNAPI void XalUserCloseHandle(::XalUser* user);
-
-MCNAPI void XalUserCloseSignoutDeferral(::XalSignoutDeferral* deferral);
-
-MCNAPI int XalUserDuplicateHandle(::XalUser* user, ::XalUser** duplicatedUser);
-
-MCNAPI int XalUserGetAccentColor(::XalUser*, uint*);
-
-MCNAPI int XalUserGetGamerPictureResult(::XAsyncBlock* async, uint64 bufferSize, void* result);
-
-MCNAPI int XalUserGetGamerPictureResultSize(::XAsyncBlock* async, uint64* bufferSize);
-
-MCNAPI int XalUserGetId(::XalUser* user, uint64* id);
-
-MCNAPI int XalUserGetLocalId(::XalUser* user, ::XalUserLocalId* localId);
-
-MCNAPI int XalUserGetSignoutDeferral(::XalSignoutDeferral** deferral);
-
-MCNAPI int XalUserGetTokenAndSignatureSilentlyAsync(
-    ::XalUser*                               user,
-    ::XalUserGetTokenAndSignatureArgs const* args,
-    ::XAsyncBlock*                           async
-);
-
-MCNAPI int XalUserGetTokenAndSignatureSilentlyResult(
-    ::XAsyncBlock*                      async,
-    uint64                              bufferSize,
-    void*                               buffer,
-    ::XalUserGetTokenAndSignatureData** result,
-    uint64*                             bufferUsed
-);
-
-MCNAPI int XalUserGetTokenAndSignatureSilentlyResultSize(::XAsyncBlock* async, uint64* bufferSize);
-
-MCNAPI int
-XalUserGetWebAccountId(::XalUser* user, uint64 webAccountIdSize, char* webAccountId, uint64* webAccountIdUsed);
-
-MCNAPI uint64 XalUserGetWebAccountIdSize(::XalUser* user);
-
-MCNAPI int XalUserGetWebAccountTokenSilentlyAsync(
-    ::XalUser*                             user,
-    ::XalUserGetWebAccountTokenArgs const* args,
-    ::XAsyncBlock*                         async
-);
-
-MCNAPI int XalUserGetWebAccountTokenSilentlyResult(::XAsyncBlock* async, uint64 bufferSize, char* result);
-
-MCNAPI int XalUserGetWebAccountTokenSilentlyResultSize(::XAsyncBlock* async, uint64* bufferSize);
-
-MCNAPI int XalUserGetWebAccountTokenWithUiAsync(
-    ::XalUser*                             user,
-    ::XalUserGetWebAccountTokenArgs const* args,
-    ::XAsyncBlock*                         async
-);
-
-MCNAPI int XalUserGetWebAccountTokenWithUiResult(::XAsyncBlock* async, uint64 bufferSize, char* result);
-
-MCNAPI int XalUserGetWebAccountTokenWithUiResultSize(::XAsyncBlock* async, uint64* bufferSize);
-
-MCNAPI bool XalUserIsDevice(::XalUser* user);
-
-MCNAPI bool XalUserIsGuest(::XalUser* user);
-
-MCNAPI int XalUserManageUcsConsentWithUiAsync(::XalUser* user, char const* consentModelName, ::XAsyncBlock* async);
-
-MCNAPI int XalUserResolveIssueWithUiAsync(::XalUser* user, char const* url, ::XAsyncBlock* async);
-
-MCNAPI int XalUserResolveIssueWithUiResult(::XAsyncBlock* async);
-
-MCNAPI bool XalUserResolvePrivilegeWithUiIsPresent();
-
-MCNAPI int XalUserResolveUserPrivilegeWithUiResult(::XAsyncBlock* async);
-
-MCNAPI void XalUserUnregisterChangeEventHandler(::XalRegistrationToken token);
-
-MCNAPI void Java_com_microsoft_xal_logging_XalLogger_nativeLogBatch(
-    ::_JNIEnv* env,
-    ::_jclass*,
-    int              leastVerboseLevel,
-    ::_jobjectArray* jniLogArray
-);
-
-MCNAPI void Java_com_microsoft_xal_browser_BrowserLaunchActivity_checkIsLoaded(::_JNIEnv* env, ::_jclass* cls);
-
-MCNAPI void Java_com_microsoft_xal_browser_BrowserLaunchActivity_urlOperationCanceled(
-    ::_JNIEnv*  env,
-    ::_jclass*  cls,
-    int64       operationId,
-    uchar       sharedBrowserUsed,
-    ::_jstring* browserInfo
-);
-
-MCNAPI void Java_com_microsoft_xal_browser_BrowserLaunchActivity_urlOperationFailed(
-    ::_JNIEnv*  env,
-    ::_jclass*  cls,
-    int64       operationId,
-    uchar       sharedBrowserUsed,
-    ::_jstring* browserInfo
-);
-
-MCNAPI void Java_com_microsoft_xal_browser_BrowserLaunchActivity_urlOperationSucceeded(
-    ::_JNIEnv*  env,
-    ::_jclass*  cls,
-    int64       operationId,
-    ::_jstring* finalUrl,
-    uchar       sharedBrowserUsed,
-    ::_jstring* browserInfo
-);
-
-MCNAPI void Java_com_microsoft_xal_androidjava_PresenceManager_pausePresence(::_JNIEnv* env, ::_jclass*);
-
-MCNAPI void Java_com_microsoft_xal_androidjava_PresenceManager_resumePresence(::_JNIEnv* env, ::_jclass*);
-
-MCNAPI bool operator<(::XalRegistrationToken const& l, ::XalRegistrationToken const& r);
-
-MCNAPI ::std::vector<uchar> _from_base64(::std::string const& input);
-
-MCNAPI ::std::string _to_base64(uchar const* ptr, uint64 size);
-
-MCNAPI void cpprest_init(::_JavaVM* vm);
-
-MCNAPI int XblCleanupAsync(::XAsyncBlock* async);
-
-MCNAPI ::XTaskQueueObject* XblGetAsyncQueue();
-
-MCNAPI int XblGetScid(char const** scid);
-
-MCNAPI int XblMemGetFunctions(void* (**memAllocFunc)(uint64, uint), void (**memFreeFunc)(void*, uint));
-
-MCNAPI int XblMemSetFunctions(void* (*memAllocFunc)(uint64, uint), void (*memFreeFunc)(void*, uint));
-
-MCNAPI void XblRemoveServiceCallRoutedHandler(int token);
-
-MCNAPI int XblSetOverrideConfiguration(char const* overrideScid, uint overrideTitleId);
-
-MCNAPI int XblSetOverrideLocale(char const* overrideLocale);
-
-MCNAPI int XblEventsSetMaxFileSize(uint64 maxFileSizeInByes);
-
-MCNAPI int XblEventsSetStorageAllotment(uint64 storageAllotmentInBytes);
-
-MCNAPI int XblLeaderboardGetLeaderboardResultSize(::XAsyncBlock* async, uint64* resultSizeInBytes);
-
-MCNAPI int XblLeaderboardResultGetNextResultSize(::XAsyncBlock* async, uint64* resultSizeInBytes);
-
-MCNAPI int XblMatchmakingGetHopperStatisticsResultSize(::XAsyncBlock* asyncBlock, uint64* resultSizeInBytes);
-
-MCNAPI int XblMatchmakingGetMatchTicketDetailsResultSize(::XAsyncBlock* asyncBlock, uint64* resultSizeInBytes);
-
-MCNAPI bool XblMultiplayerManagerAutoFillMembersDuringMatchmaking();
-
-MCNAPI void XblMultiplayerManagerCancelMatch();
-
-MCNAPI uint XblMultiplayerManagerEstimatedMatchWaitTime();
-
-MCNAPI int XblMultiplayerManagerFindMatch(char const* hopperName, char const* attributesJson, uint timeoutInSeconds);
-
-MCNAPI bool XblMultiplayerManagerGameSessionActive();
-
-MCNAPI char const* XblMultiplayerManagerGameSessionCorrelationId();
-
-MCNAPI bool XblMultiplayerManagerGameSessionIsHost(uint64 xuid);
-
-MCNAPI uint64 XblMultiplayerManagerGameSessionMembersCount();
-
-MCNAPI char const* XblMultiplayerManagerGameSessionPropertiesJson();
-
-MCNAPI int XblMultiplayerManagerGameSessionSetProperties(char const* name, char const* valueJson, void* context);
-
-MCNAPI int XblMultiplayerManagerGameSessionSetSynchronizedHost(char const* deviceToken, void* context);
-
-MCNAPI int
-XblMultiplayerManagerGameSessionSetSynchronizedProperties(char const* name, char const* valueJson, void* context);
-
-MCNAPI int XblMultiplayerManagerInitialize(char const* lobbySessionTemplateName, ::XTaskQueueObject* asyncQueue);
-
-MCNAPI int XblMultiplayerManagerJoinGame(
-    char const*   sessionName,
-    char const*   sessionTemplateName,
-    uint64 const* xuids,
-    uint64        xuidsCount
-);
-
-MCNAPI int XblMultiplayerManagerJoinGameFromLobby(char const* sessionTemplateName);
-
-MCNAPI int XblMultiplayerManagerJoinLobby(char const* handleId, ::XalUser* user);
-
-MCNAPI int XblMultiplayerManagerLeaveGame();
-
-MCNAPI int XblMultiplayerManagerLobbySessionAddLocalUser(::XalUser* user);
-
-MCNAPI int
-XblMultiplayerManagerLobbySessionDeleteLocalMemberProperties(::XalUser* user, char const* name, void* context);
-
-MCNAPI int XblMultiplayerManagerLobbySessionInviteUsers(
-    ::XalUser*    user,
-    uint64 const* xuids,
-    uint64        xuidsCount,
-    char const*   contextStringId,
-    char const*   customActivationContext
-);
-
-MCNAPI bool XblMultiplayerManagerLobbySessionIsHost(uint64 xuid);
-
-MCNAPI uint64 XblMultiplayerManagerLobbySessionLocalMembersCount();
-
-MCNAPI uint64 XblMultiplayerManagerLobbySessionMembersCount();
-
-MCNAPI char const* XblMultiplayerManagerLobbySessionPropertiesJson();
-
-MCNAPI int XblMultiplayerManagerLobbySessionRemoveLocalUser(::XalUser* user);
-
-MCNAPI int XblMultiplayerManagerLobbySessionSetLocalMemberConnectionAddress(
-    ::XalUser*  user,
-    char const* connectionAddress,
-    void*       context
-);
-
-MCNAPI int XblMultiplayerManagerLobbySessionSetLocalMemberProperties(
-    ::XalUser*  user,
-    char const* name,
-    char const* valueJson,
-    void*       context
-);
-
-MCNAPI int XblMultiplayerManagerLobbySessionSetProperties(char const* name, char const* valueJson, void* context);
-
-MCNAPI int XblMultiplayerManagerLobbySessionSetSynchronizedHost(char const* deviceToken, void* context);
-
-MCNAPI int
-XblMultiplayerManagerLobbySessionSetSynchronizedProperties(char const* name, char const* valueJson, void* context);
-
-MCNAPI void XblMultiplayerManagerSetAutoFillMembersDuringMatchmaking(bool autoFillMembers);
-
-MCNAPI int XblMultiplayerManagerSetQosMeasurements(char const* measurementsJson);
-
-MCNAPI int XblMultiplayerGetActivitiesForSocialGroupResultCount(::XAsyncBlock* async, uint64* activityCount);
-
-MCNAPI int XblMultiplayerGetActivitiesForUsersResultCount(::XAsyncBlock* async, uint64* activityCount);
-
-MCNAPI int
-XblMultiplayerGetActivitiesWithPropertiesForSocialGroupResultSize(::XAsyncBlock* async, uint64* resultSizeInBytes);
-
-MCNAPI int XblMultiplayerGetActivitiesWithPropertiesForUsersResultSize(::XAsyncBlock* async, uint64* resultSizeInBytes);
-
-MCNAPI int XblMultiplayerQuerySessionsResultCount(::XAsyncBlock* async, uint64* sessionCount);
-
-MCNAPI int XblPresenceGetPresenceForMultipleUsersResultCount(::XAsyncBlock* async, uint64* resultCount);
-
-MCNAPI int XblPresenceGetPresenceForSocialGroupResultCount(::XAsyncBlock* async, uint64* resultCount);
-
-MCNAPI int XblPrivacyBatchCheckPermissionResultSize(::XAsyncBlock* async, uint64* resultSizeInBytes);
-
-MCNAPI int XblPrivacyCheckPermissionForAnonymousUserResultSize(::XAsyncBlock* async, uint64* resultSizeInBytes);
-
-MCNAPI int XblPrivacyCheckPermissionResultSize(::XAsyncBlock* async, uint64* resultSizeInBytes);
-
-MCNAPI int XblPrivacyGetAvoidListResult(::XAsyncBlock* async, uint64 xuidCount, uint64* xuids);
-
-MCNAPI int XblPrivacyGetAvoidListResultCount(::XAsyncBlock* async, uint64* xuidCount);
-
-MCNAPI int XblPrivacyGetMuteListResult(::XAsyncBlock* async, uint64 xuidCount, uint64* xuids);
-
-MCNAPI int XblPrivacyGetMuteListResultCount(::XAsyncBlock* async, uint64* xuidCount);
-
-MCNAPI int XblTestHooksTriggerRTAResync();
-
-MCNAPI uint64 XblSocialManagerGetLocalUserCount();
-
-MCNAPI int XblSocialManagerGetLocalUsers(uint64 usersCount, ::XalUser** users);
-
-MCNAPI int XblSocialManagerRemoveLocalUser(::XalUser* user);
-
-MCNAPI int XblSocialManagerSetRichPresencePollingStatus(::XalUser* user, bool shouldEnablePolling);
-
-MCNAPI int XblProfileGetUserProfilesForSocialGroupResultCount(::XAsyncBlock* async, uint64* profileCount);
-
-MCNAPI int XblProfileGetUserProfilesResultCount(::XAsyncBlock* async, uint64* profileCount);
-
-MCNAPI int XblUserStatisticsGetMultipleUserStatisticsForMultipleServiceConfigurationsResultSize(
-    ::XAsyncBlock* async,
-    uint64*        resultSizeInBytes
-);
-
-MCNAPI int XblUserStatisticsGetMultipleUserStatisticsResultSize(::XAsyncBlock* async, uint64* resultSizeInBytes);
-
-MCNAPI int XblUserStatisticsGetSingleUserStatisticResultSize(::XAsyncBlock* async, uint64* resultSizeInBytes);
-
-MCNAPI int XblUserStatisticsGetSingleUserStatisticsResultSize(::XAsyncBlock* async, uint64* resultSizeInBytes);
-
-MCNAPI int XblStringVerifyStringResultSize(::XAsyncBlock* asyncBlock, uint64* resultSizeInBytes);
-
-MCNAPI int XblStringVerifyStringsResultSize(::XAsyncBlock* asyncBlock, uint64* resultSizeInBytes);
-
-MCNAPI bool title_callable_ui_register_natives(::_JNIEnv* env, ::_jobject* clsLoader, ::_jmethodID* loadClass);
-
-MCNAPI int64 Java_com_microsoft_xbox_idp_util_HttpCall_create(
-    ::_JNIEnv*  env,
-    ::_jclass*  cls,
-    ::_jstring* method,
-    ::_jstring* endpoint,
-    ::_jstring* pathAndQuery,
-    uchar       addDefaultHeaders
-);
-
-MCNAPI void Java_com_microsoft_xbox_idp_util_HttpCall_delete(::_JNIEnv* env, ::_jclass* cls, int64 id);
-
-MCNAPI void
-Java_com_microsoft_xbox_idp_util_HttpCall_getResponseAsync__Lcom_microsoft_xbox_idp_util_HttpCall_Callback_2(
-    ::_JNIEnv*  env,
-    ::_jobject* httpCall,
-    ::_jobject* callback
-);
-
-MCNAPI void Java_com_microsoft_xbox_idp_util_HttpCall_setContentTypeHeaderValue(
-    ::_JNIEnv*  env,
-    ::_jobject* httpCall,
-    ::_jstring* value
-);
-
-MCNAPI void Java_com_microsoft_xbox_idp_util_HttpCall_setCustomHeader(
-    ::_JNIEnv*  env,
-    ::_jobject* httpCall,
-    ::_jstring* name,
-    ::_jstring* value
-);
-
-MCNAPI void
-Java_com_microsoft_xbox_idp_util_HttpCall_setLongHttpCall(::_JNIEnv* env, ::_jobject* httpCall, uchar value);
-
-MCNAPI void Java_com_microsoft_xbox_idp_util_HttpCall_setRequestBody__Ljava_lang_String_2(
-    ::_JNIEnv*  env,
-    ::_jobject* httpCall,
-    ::_jstring* value
-);
-
-MCNAPI void Java_com_microsoft_xbox_idp_util_HttpCall_setRequestBody___3B(
-    ::_JNIEnv*     env,
-    ::_jobject*    httpCall,
-    ::_jbyteArray* value
-);
-
-MCNAPI void
-Java_com_microsoft_xbox_idp_util_HttpCall_setRetryAllowed(::_JNIEnv* env, ::_jobject* httpCall, uchar value);
-
-MCNAPI void Java_com_microsoft_xbox_idp_util_HttpCall_setXboxContractVersionHeaderValue(
-    ::_JNIEnv*  env,
-    ::_jobject* httpCall,
-    ::_jstring* value
-);
-
-MCNAPI bool clear_and_log_exception(::_JNIEnv* env);
-
-MCNAPI bool http_call_register_natives(::_JNIEnv* env, ::_jobject* clsLoader, ::_jmethodID* loadClass);
-
-MCNAPI int64 Java_com_microsoft_xbox_idp_interop_XboxLiveAppConfig_create(::_JNIEnv* env, ::_jclass* cls);
-
-MCNAPI void Java_com_microsoft_xbox_idp_interop_XboxLiveAppConfig_delete(::_JNIEnv* env, ::_jclass* cls, int64 id);
-
-MCNAPI ::_jstring*
-Java_com_microsoft_xbox_idp_interop_XboxLiveAppConfig_getEnvironment(::_JNIEnv* env, ::_jclass* cls, int64 id);
-
-MCNAPI int
-Java_com_microsoft_xbox_idp_interop_XboxLiveAppConfig_getOverrideTitleId(::_JNIEnv* env, ::_jclass* cls, int64 id);
-
-MCNAPI ::_jstring*
-Java_com_microsoft_xbox_idp_interop_XboxLiveAppConfig_getSandbox(::_JNIEnv* env, ::_jclass* cls, int64 id);
-
-MCNAPI ::_jstring*
-Java_com_microsoft_xbox_idp_interop_XboxLiveAppConfig_getScid(::_JNIEnv* env, ::_jclass* cls, int64 id);
-
-MCNAPI int Java_com_microsoft_xbox_idp_interop_XboxLiveAppConfig_getTitleId(::_JNIEnv* env, ::_jclass* cls, int64 id);
-
-MCNAPI bool xbox_live_app_config_register_natives(::_JNIEnv* env, ::_jobject* clsLoader, ::_jmethodID* loadClass);
-
-MCNAPI void XblEnableFaultInjection(uint64 featureId);
-
-MCNAPI uint64 XblGetFaultCounter();
-
-MCNAPI void XblSetFaultInjectOptions(int64 failFreq, uint64 freqChangeSpeed, int64 freqChangeAmount);
-
-MCNAPI bool XblShouldFaultInject(uint64 featureId);
-
 MCNAPI uint64 adler32(uint64 adler, uchar const* buf, uint len);
 
 MCNAPI uint64 adler32_combine(uint64 adler1, uint64 adler2, int64 len2);
@@ -18807,1198 +19555,329 @@ MCNAPI uint64 zlibCompileFlags();
 
 MCNAPI char const* zlibVersion();
 
-MCNAPI int JNI_OnLoad(::_JavaVM* vm, void*);
+MCNAPI void GameActivity_finish(::GameActivity* activity);
 
-MCNAPI void JNI_OnUnload(::_JavaVM*, void*);
+MCNAPI int GameActivity_getColorMode(::GameActivity*);
 
-MCNAPI bool Java_com_mojang_minecraftpe_MainActivity_isAndroidAmazon(::_JNIEnv*, ::_jobject*);
+MCNAPI int GameActivity_getDensityDpi(::GameActivity*);
 
-MCNAPI bool Java_com_mojang_minecraftpe_MainActivity_isAndroidChromebook(::_JNIEnv*, ::_jobject*);
+MCNAPI float GameActivity_getFontScale(::GameActivity*);
 
-MCNAPI bool Java_com_mojang_minecraftpe_MainActivity_isAndroidTrial(::_JNIEnv*, ::_jobject*);
+MCNAPI int GameActivity_getFontWeightAdjustment(::GameActivity*);
 
-MCNAPI bool Java_com_mojang_minecraftpe_MainActivity_isBrazeEnabled(::_JNIEnv*, ::_jobject*);
+MCNAPI int GameActivity_getHardKeyboardHidden(::GameActivity*);
 
-MCNAPI bool Java_com_mojang_minecraftpe_MainActivity_isEduMode(::_JNIEnv*, ::_jobject*);
+MCNAPI int GameActivity_getKeyboard(::GameActivity*);
 
-MCNAPI bool Java_com_mojang_minecraftpe_MainActivity_isPreview(::_JNIEnv*, ::_jobject*);
+MCNAPI int GameActivity_getKeyboardHidden(::GameActivity*);
 
-MCNAPI bool Java_com_mojang_minecraftpe_MainActivity_isPublishBuild(::_JNIEnv*, ::_jobject*);
+MCNAPI int GameActivity_getLocaleCountry(char* dst, uint64 dst_size, ::GameActivity* activity, uint64 localeIdx);
 
-MCNAPI bool Java_com_mojang_minecraftpe_MainActivity_isTestInfrastructureDisabled(::_JNIEnv*, ::_jobject*);
+MCNAPI int GameActivity_getLocaleLanguage(char* dst, uint64 dst_size, ::GameActivity* activity, uint64 localeIdx);
 
-MCNAPI void Java_com_mojang_minecraftpe_MainActivity_nativeBackPressed(::_JNIEnv*, ::_jobject*);
+MCNAPI int GameActivity_getLocaleScript(char* dst, uint64 dst_size, ::GameActivity* activity, uint64 localeIdx);
 
-MCNAPI void Java_com_mojang_minecraftpe_MainActivity_nativeBackSpacePressed(::_JNIEnv*, ::_jobject*);
+MCNAPI int GameActivity_getLocaleVariant(char* dst, uint64 dst_size, ::GameActivity* activity, uint64 localeIdx);
 
-MCNAPI void Java_com_mojang_minecraftpe_MainActivity_nativeClearAButtonState(::_JNIEnv*, ::_jobject*);
+MCNAPI int GameActivity_getLocalesCount(::GameActivity* activity);
 
-MCNAPI void Java_com_mojang_minecraftpe_MainActivity_nativeDeviceCorrelation(
-    ::_JNIEnv* env,
-    ::_jobject*,
-    int64       myTime,
-    ::_jstring* theirDeviceId,
-    int64       theirTime,
-    ::_jstring* theirLastSessionId
+MCNAPI int GameActivity_getMcc(::GameActivity*);
+
+MCNAPI int GameActivity_getMnc(::GameActivity*);
+
+MCNAPI int GameActivity_getNavigation(::GameActivity*);
+
+MCNAPI int GameActivity_getNavigationHidden(::GameActivity*);
+
+MCNAPI int GameActivity_getOrientation(::GameActivity*);
+
+MCNAPI int GameActivity_getScreenHeightDp(::GameActivity*);
+
+MCNAPI int GameActivity_getScreenLayout(::GameActivity*);
+
+MCNAPI int GameActivity_getScreenWidthDp(::GameActivity*);
+
+MCNAPI int GameActivity_getSmallestScreenWidthDp(::GameActivity*);
+
+MCNAPI ::GameTextInput* GameActivity_getTextInput(::GameActivity const* activity);
+
+MCNAPI void GameActivity_getTextInputState(
+    ::GameActivity* activity,
+    void (*callback)(void*, ::GameTextInputState const*),
+    void* context
 );
 
-MCNAPI ::_jstring* Java_com_mojang_minecraftpe_MainActivity_nativeGetDeviceId(::_JNIEnv* env, ::_jobject*);
+MCNAPI int GameActivity_getTouchscreen(::GameActivity*);
 
-MCNAPI bool Java_com_mojang_minecraftpe_MainActivity_nativeKeyHandler(
-    ::_JNIEnv*,
-    ::_jobject*,
-    int const keycode,
-    int const action,
-    int const source
+MCNAPI int GameActivity_getUIMode(::GameActivity*);
+
+MCNAPI void GameActivity_getWindowInsets(::GameActivity* activity, ::GameCommonInsetsType type, ::ARect* insets);
+
+MCNAPI void GameActivity_hideSoftInput(::GameActivity* activity, uint flags);
+
+MCNAPI bool GameActivity_isSoftwareKeyboardVisible(::GameActivity* activity);
+
+MCNAPI int GameActivity_register(::_JNIEnv* env);
+
+MCNAPI void GameActivity_restartInput(::GameActivity* activity);
+
+MCNAPI void GameActivity_setImeEditorInfo(
+    ::GameActivity*           activity,
+    ::GameTextInputType       inputType,
+    ::GameTextInputActionType actionId,
+    ::GameTextInputImeOptions imeOptions
 );
 
-MCNAPI void Java_com_mojang_minecraftpe_MainActivity_nativeLoginData(
-    ::_JNIEnv*,
-    ::_jobject*,
-    ::_jstring*,
-    ::_jstring*,
-    ::_jstring*,
-    ::_jstring*
+MCNAPI void GameActivity_setTextInputState(::GameActivity* activity, ::GameTextInputState const* state);
+
+MCNAPI void GameActivity_setWindowFlags(::GameActivity* activity, uint values, uint mask);
+
+MCNAPI void GameActivity_showSoftInput(::GameActivity* activity, uint flags);
+
+MCNAPI int64 Java_com_google_androidgamesdk_GameActivity_initializeNativeCode(
+    ::_JNIEnv*     env,
+    ::_jobject*    javaGameActivity,
+    ::_jstring*    internalDataDir,
+    ::_jstring*    obbDir,
+    ::_jstring*    externalDataDir,
+    ::_jobject*    jAssetMgr,
+    ::_jbyteArray* savedState,
+    ::_jobject*    javaConfig
 );
 
-MCNAPI void Java_com_mojang_minecraftpe_MainActivity_nativeOnDestroy(::_JNIEnv*, ::_jobject*);
+MCNAPI ::_jstring* getDlError_native(::_JNIEnv* env, ::_jobject* javaGameActivity);
 
-MCNAPI void Java_com_mojang_minecraftpe_MainActivity_nativeOnPickFileCanceled(::_JNIEnv*, ::_jobject*);
+MCNAPI int64 initializeNativeCode_native(
+    ::_JNIEnv*     env,
+    ::_jobject*    javaGameActivity,
+    ::_jstring*    internalDataDir,
+    ::_jstring*    obbDir,
+    ::_jstring*    externalDataDir,
+    ::_jobject*    jAssetMgr,
+    ::_jbyteArray* savedState,
+    ::_jobject*    javaConfig
+);
+
+MCNAPI int mainWorkCallback(int fd, int events, void* data);
 
 MCNAPI void
-Java_com_mojang_minecraftpe_MainActivity_nativeOnPickFileSuccess(::_JNIEnv* env, ::_jobject*, ::_jstring* tempFilePath);
-
-MCNAPI void Java_com_mojang_minecraftpe_MainActivity_nativeOnPickImageCanceled(::_JNIEnv*, ::_jobject*, int64 callback);
-
-MCNAPI void Java_com_mojang_minecraftpe_MainActivity_nativeOnPickImageSuccess(
-    ::_JNIEnv* env,
-    ::_jobject*,
-    int64       callback,
-    ::_jstring* picturePath
-);
-
-MCNAPI void Java_com_mojang_minecraftpe_MainActivity_nativeProcessIntentUriQuery(
-    ::_JNIEnv* env,
-    ::_jobject*,
-    ::_jstring* host,
-    ::_jstring* query
-);
-
-MCNAPI void Java_com_mojang_minecraftpe_MainActivity_nativeResize(::_JNIEnv*, ::_jobject*, int width, int height);
-
-MCNAPI void Java_com_mojang_minecraftpe_MainActivity_nativeReturnKeyPressed(::_JNIEnv*, ::_jobject*);
+onConfigurationChanged_native(::_JNIEnv* env, ::_jobject* javaGameActivity, int64 handle, ::_jobject* javaNewConfig);
 
 MCNAPI void
-Java_com_mojang_minecraftpe_MainActivity_nativeSetIntegrityToken(::_JNIEnv* env, ::_jobject*, ::_jstring* token);
+onContentRectChangedNative_native(::_JNIEnv* env, ::_jobject* activity, int64 handle, int x, int y, int w, int h);
 
-MCNAPI void Java_com_mojang_minecraftpe_MainActivity_nativeSetIntegrityTokenErrorMessage(
-    ::_JNIEnv* env,
-    ::_jobject*,
-    ::_jstring* error
-);
+MCNAPI void onEditorActionNative_native(::_JNIEnv* env, ::_jobject* activity, int64 handle, int action);
 
-MCNAPI void Java_com_mojang_minecraftpe_MainActivity_nativeSetTextboxText(
-    ::_JNIEnv* env,
-    ::_jobject*,
-    ::_jstring* text,
-    int         caretPositionStart,
-    int         caretPositionEnd
-);
+MCNAPI bool onKeyDown_native(::_JNIEnv* env, ::_jobject* javaGameActivity, int64 handle, ::_jobject* keyEvent);
 
-MCNAPI void Java_com_mojang_minecraftpe_MainActivity_nativeShiftKeyPressed(::_JNIEnv*, ::_jobject*, int isDown);
+MCNAPI bool onKeyUp_native(::_JNIEnv* env, ::_jobject* javaGameActivity, int64 handle, ::_jobject* keyEvent);
 
-MCNAPI void Java_com_mojang_minecraftpe_MainActivity_nativeShutdown(::_JNIEnv*, ::_jobject*);
+MCNAPI void onPause_native(::_JNIEnv* env, ::_jobject* javaGameActivity, int64 handle);
 
-MCNAPI void Java_com_mojang_minecraftpe_MainActivity_nativeStopThis(::_JNIEnv*, ::_jobject*);
+MCNAPI void onResume_native(::_JNIEnv* env, ::_jobject* javaGameActivity, int64 handle);
 
-MCNAPI void Java_com_mojang_minecraftpe_MainActivity_nativeStoragePermissionRequestResult(
-    ::_JNIEnv*,
-    ::_jobject*,
-    uchar hasPermission,
-    int   reason
-);
-
-MCNAPI void Java_com_mojang_minecraftpe_MainActivity_nativeSuspend(::_JNIEnv*, ::_jobject*);
+MCNAPI ::_jbyteArray* onSaveInstanceState_native(::_JNIEnv* env, ::_jobject* javaGameActivity, int64 handle);
 
 MCNAPI void
-Java_com_mojang_minecraftpe_MainActivity_nativeSuspendGameplayUpdates(::_JNIEnv*, ::_jobject*, uchar suspend);
+onSoftwareKeyboardVisibilityChangedNative_native(::_JNIEnv* env, ::_jobject* activity, int64 handle, bool visible);
 
-MCNAPI void Java_com_mojang_minecraftpe_MainActivity_nativeWaitCrashManagementSetupComplete(::_JNIEnv*, ::_jclass*);
+MCNAPI void onStart_native(::_JNIEnv* env, ::_jobject* javaGameActivity, int64 handle);
 
-MCNAPI void Java_com_mojang_minecraftpe_MainActivity_onSoftKeyboardClosed(::_JNIEnv*, ::_jobject*);
+MCNAPI void onStop_native(::_JNIEnv* env, ::_jobject* javaGameActivity, int64 handle);
 
-MCNAPI void Java_com_mojang_minecraftpe_NotificationListenerService_nativePushNotificationReceived(
-    ::_JNIEnv* env,
-    ::_jobject*,
-    int         type,
-    ::_jstring* title,
-    ::_jstring* description,
-    ::_jstring* data
-);
-
-MCNAPI void Java_com_mojang_minecraftpe_input_JellyBeanDeviceManager_onInputDeviceAddedNative(
-    ::_JNIEnv*,
-    ::_jobject*,
-    int deviceId
-);
-
-MCNAPI void Java_com_mojang_minecraftpe_input_JellyBeanDeviceManager_onInputDeviceChangedNative(
-    ::_JNIEnv*,
-    ::_jobject*,
-    int deviceId
-);
-
-MCNAPI void Java_com_mojang_minecraftpe_input_JellyBeanDeviceManager_onInputDeviceRemovedNative(
-    ::_JNIEnv*,
-    ::_jobject*,
-    int deviceId
-);
-
-MCNAPI void Java_com_mojang_minecraftpe_input_JellyBeanDeviceManager_setControllerDetailsNative(
-    ::_JNIEnv*,
-    ::_jobject*,
-    int   deviceId,
-    uchar isCreteController,
-    uchar supportsAnalogTriggers
-);
-
-MCNAPI void Java_com_mojang_minecraftpe_input_JellyBeanDeviceManager_setDoubleTriggersSupportedNative(
-    ::_JNIEnv*,
-    ::_jobject*,
-    uchar doubleTriggersSupported
-);
-
-MCNAPI void Java_com_mojang_minecraftpe_input_JellyBeanDeviceManager_setFoundDualsenseControllerNative(
-    ::_JNIEnv*,
-    ::_jobject*,
-    uchar isDualsenseControllerFound
-);
-
-MCNAPI void Java_com_mojang_minecraftpe_input_JellyBeanDeviceManager_setFoundPlaystationControllerNative(
-    ::_JNIEnv*,
-    ::_jobject*,
-    uchar isPlaystationControllerFound
-);
-
-MCNAPI void Java_com_mojang_minecraftpe_input_JellyBeanDeviceManager_setFoundXboxControllerNative(
-    ::_JNIEnv*,
-    ::_jobject*,
-    uchar isXboxControllerFound
-);
-
-MCNAPI void android_main(::android_app* state);
-
-MCNAPI void engine_handle_cmd(::android_app* app, int cmd);
-
-MCNAPI void hdl(int, ::siginfo* siginfo, void*);
-
-MCNAPI void initAndroidTTSClientNativeMethods();
-
-MCNAPI void setAndroidTTSClientMainActivityInstance(::_jobject* mainActivityInstance);
-
-MCNAPI void initAndroidStore();
-
-MCNAPI void Java_com_mojang_minecraftpe_store_NativeStoreListener_onPurchaseCanceled(
+MCNAPI void onSurfaceChanged_native(
     ::_JNIEnv*  env,
-    ::_jobject* instance,
-    int64       storeListener,
-    ::_jstring* productId
+    ::_jobject* javaGameActivity,
+    int64       handle,
+    ::_jobject* surface,
+    int         format,
+    int         width,
+    int         height
 );
 
-MCNAPI void Java_com_mojang_minecraftpe_store_NativeStoreListener_onPurchaseFailed(
+MCNAPI void onSurfaceCreated_native(::_JNIEnv* env, ::_jobject* javaGameActivity, int64 handle, ::_jobject* surface);
+
+MCNAPI void onSurfaceDestroyed_native(::_JNIEnv* env, ::_jobject* javaGameActivity, int64 handle);
+
+MCNAPI void onSurfaceRedrawNeeded_native(::_JNIEnv* env, ::_jobject* javaGameActivity, int64 handle);
+
+MCNAPI void onTextInput_native(::_JNIEnv* env, ::_jobject* activity, int64 handle, ::_jobject* textInputEvent);
+
+MCNAPI bool onTouchEvent_native(
     ::_JNIEnv*  env,
-    ::_jobject* instance,
-    int64       storeListener,
-    ::_jstring* productId
+    ::_jobject* javaGameActivity,
+    int64       handle,
+    ::_jobject* motionEvent,
+    int         pointerCount,
+    int         historySize,
+    int         deviceId,
+    int         source,
+    int         action,
+    int64       eventTime,
+    int64       downTime,
+    int         flags,
+    int         metaState,
+    int         actionButton,
+    int         buttonState,
+    int         classification,
+    int         edgeFlags,
+    float       precisionX,
+    float       precisionY
 );
 
-MCNAPI void Java_com_mojang_minecraftpe_store_NativeStoreListener_onPurchasePending(
-    ::_JNIEnv*  env,
-    ::_jobject* instance,
-    int64       storeListener,
-    ::_jstring* productId
+MCNAPI void onTrimMemory_native(::_JNIEnv* env, ::_jobject* javaGameActivity, int64 handle, int level);
+
+MCNAPI void onWindowFocusChanged_native(::_JNIEnv* env, ::_jobject* javaGameActivity, int64 handle, uchar focused);
+
+MCNAPI void onWindowInsetsChanged_native(::_JNIEnv* env, ::_jobject* activity, int64 handle);
+
+MCNAPI void readConfigurationValues(::NativeCode* code, ::_jobject* javaConfig);
+
+MCNAPI void setInputConnection_native(::_JNIEnv* env, ::_jobject* activity, int64 handle, ::_jobject* inputConnection);
+
+MCNAPI void terminateNativeCode_native(::_JNIEnv* env, ::_jobject* javaGameActivity, int64 handle);
+
+MCNAPI void write_work(int fd, int cmd, int64 arg1, int64 arg2, int64 arg3);
+
+MCNAPI void GameActivityEventsInit(::_JNIEnv* env);
+
+MCNAPI void GameActivityKeyEvent_fromJava(::_JNIEnv* env, ::_jobject* keyEvent, ::GameActivityKeyEvent* out_event);
+
+MCNAPI void GameActivityMotionEvent_destroy(::GameActivityMotionEvent* c_event);
+
+MCNAPI void GameActivityMotionEvent_fromJava(
+    ::_JNIEnv*                 env,
+    ::_jobject*                motionEvent,
+    ::GameActivityMotionEvent* out_event,
+    int                        pointerCount,
+    int                        historySize
 );
 
-MCNAPI void Java_com_mojang_minecraftpe_store_NativeStoreListener_onPurchasePlatformStoreFailed(
-    ::_JNIEnv*  env,
-    ::_jobject* instance,
-    int64       storeListener,
-    ::_jstring* productId,
-    ::_jstring* errorMessage
+MCNAPI float GameActivityMotionEvent_getHistoricalAxisValue(
+    ::GameActivityMotionEvent const* event,
+    int                              axis,
+    int                              pointerIndex,
+    int                              historyPos
 );
 
-MCNAPI void Java_com_mojang_minecraftpe_store_NativeStoreListener_onPurchaseSuccessful(
-    ::_JNIEnv*  env,
-    ::_jobject* instance,
-    int64       storeListener,
-    ::_jstring* productId,
-    ::_jstring* platformPurchaseId,
-    ::_jstring* receipt
-);
-
-MCNAPI void Java_com_mojang_minecraftpe_store_NativeStoreListener_onQueryProductsFail(
-    ::_JNIEnv*  env,
-    ::_jobject* instance,
-    int64       storeListener
-);
-
-MCNAPI void Java_com_mojang_minecraftpe_store_NativeStoreListener_onQueryProductsSuccess(
-    ::_JNIEnv*  env,
-    ::_jobject* instance,
-    int64       storeListener,
-    ::_jobject* listProducts
-);
-
-MCNAPI void Java_com_mojang_minecraftpe_store_NativeStoreListener_onQueryPurchasesFail(
-    ::_JNIEnv*  env,
-    ::_jobject* instance,
-    int64       storeListener
-);
-
-MCNAPI void Java_com_mojang_minecraftpe_store_NativeStoreListener_onQueryPurchasesSuccess(
-    ::_JNIEnv*  env,
-    ::_jobject* instance,
-    int64       storeListener,
-    ::_jobject* listPurchases
-);
-
-MCNAPI void Java_com_mojang_minecraftpe_store_NativeStoreListener_onStoreInitialized(
-    ::_JNIEnv*  env,
-    ::_jobject* instance,
-    int64       storeListener,
-    uchar       available
-);
+MCNAPI void GameActivityPointerAxes_disableAxis(int axis);
 
-MCNAPI void initNativeStoreListener();
+MCNAPI void GameActivityPointerAxes_enableAxis(int axis);
 
-MCNAPI ::std::unique_ptr<::IWorldTransferHandler> createWorldTransferHandler();
+MCNAPI float GameActivityPointerAxes_getAxisValue(::GameActivityPointerAxes const* pointerInfo, int axis);
 
-MCNAPI ::cg::MipMapSupport _globalMipMapSupport();
+MCNAPI void GameActivity_onCreate(::GameActivity* activity, void* savedState, uint64 savedStateSize);
 
-MCNAPI void _updateFramePacing(::std::shared_ptr<::OptionRegistry> const& Options);
+MCNAPI void android_app_clear_key_events(::android_input_buffer* inputBuffer);
 
-MCNAPI void _validateControlNamesRecursive(
-    ::Json::Value const&          control,
-    ::std::string const&          namePath,
-    ::std::vector<::std::string>& invalidControlNames
-);
+MCNAPI void android_app_clear_motion_events(::android_input_buffer* inputBuffer);
 
-MCNAPI ::std::string const& getOperationString(::UIOperation operation);
+MCNAPI void* android_app_entry(void* param);
 
-MCNAPI void recursiveMerge(
-    ::Json::Value&                                                                  defRoot,
-    ::Json::Value const&                                                            currDefRoot,
-    ::std::string const&                                                            pathName,
-    int                                                                             treeLevel,
-    ::std::multiset<::ModificationOperation, ::std::less<::ModificationOperation>>* modifications,
-    int                                                                             packIndex
-);
+MCNAPI void android_app_post_exec_cmd(::android_app* android_app, schar cmd);
 
-MCNAPI ::std::vector<::std::string> validateControlNames(::Json::Value const& root);
+MCNAPI void android_app_pre_exec_cmd(::android_app* android_app, schar cmd);
 
-MCNAPI void addToCollection(
-    ::std::vector<::std::shared_ptr<::UIControl>>& controls,
-    ::UIControl&                                   control,
-    ::ControlCollectionFlag                        flag
-);
+MCNAPI schar android_app_read_cmd(::android_app* android_app);
 
-MCNAPI void addToCollectionSortedByZOrder(
-    ::std::vector<::std::shared_ptr<::UIControl>>& controls,
-    ::UIControl&                                   control,
-    ::ControlCollectionFlag                        flag
-);
+MCNAPI void android_app_set_activity_state(::android_app* android_app, schar cmd);
 
-MCNAPI void removeFromCollection(
-    ::std::vector<::std::shared_ptr<::UIControl>>& controls,
-    ::std::map<::std::vector<::std::shared_ptr<::UIControl>>*, ::std::vector<::std::shared_ptr<::UIControl>>>&
-                            controlsToRemove,
-    ::UIControl&            control,
-    ::ControlCollectionFlag flag
-);
+MCNAPI void android_app_set_key_event_filter(::android_app* app, bool (*filter)(::GameActivityKeyEvent const*));
 
-MCNAPI char const* stringizeLayoutVariableType(::LayoutVariableType type);
+MCNAPI void android_app_set_motion_event_filter(::android_app* app, bool (*filter)(::GameActivityMotionEvent const*));
 
-MCNAPI ::std::string getStringOrParsedTextObject(
-    ::Json::Value const&                                 value,
-    ::std::function<::std::string(::std::string const&)> emoticonifyTextCallback
-);
+MCNAPI ::android_input_buffer* android_app_swap_input_buffers(::android_app* android_app);
 
-MCNAPI ::std::string parseRawText(::Json::Value const& value);
+MCNAPI bool android_app_write_cmd(::android_app* android_app, schar cmd);
 
-MCNAPI void _addToMessageHistory(::std::deque<::std::string>& messages, ::std::string const& message);
+MCNAPI void app_dummy();
 
-MCNAPI void _saveToOptions(::std::deque<::std::string>& messages, ::IOptionRegistry& options, ::OptionID optionId);
+MCNAPI bool default_key_filter(::GameActivityKeyEvent const* event);
 
-MCNAPI ::HCTraceImplArea* getTraceAreaXAL();
+MCNAPI bool default_motion_filter(::GameActivityMotionEvent const* event);
 
-MCNAPI ::HCTraceImplArea* getTraceAreaXAL_TELEMETRY();
+MCNAPI void onConfigurationChanged(::GameActivity* activity);
 
-MCNAPI ::NetworkFilter getNetworkFilterFromOptions(::IOptionRegistry const& options);
+MCNAPI void onContentRectChanged(::GameActivity* activity, ::ARect const* rect);
 
-MCNAPI void _computeLookAtXYZMat(::Matrix& rotationMatrix, ::Vec3 const& lookAtDelta);
+MCNAPI void onDestroy(::GameActivity* activity);
 
-MCNAPI void emplaceMatchedBoneIndex(
-    ::std::string const&                  boneName,
-    uint64                                boneIdx,
-    ::std::vector<::std::string> const&   regexArray,
-    ::std::vector<::std::vector<uint64>>& indices
-);
+MCNAPI bool onEditorAction(::GameActivity* activity, int action);
 
-MCNAPI ::std::optional<::ExtractedDataDataDrivenModel>
-extractModelData(::HashedString const& name, ::std::shared_ptr<::DataDrivenRenderer> const rendererPtr);
+MCNAPI bool onKey(::GameActivity* activity, ::GameActivityKeyEvent const* event);
 
-MCNAPI void fillDynamicValues(::ExpressionNode const* expression, ::StreamValuesConfig const& config, uint* output);
+MCNAPI void onNativeWindowCreated(::GameActivity* activity, ::ANativeWindow* window);
 
-MCNAPI bool _chunkSeesSkyDirectly(::BlockPos const& worldMin, ::BlockSource& region);
+MCNAPI void onNativeWindowDestroyed(::GameActivity* activity, ::ANativeWindow* window);
 
-MCNAPI ::glm::vec3
-_snapToTexel(::glm::vec3 const& position, ::glm::mat4x4 const& matrixW2L, ::glm::mat4x4 const& matrixL2W);
+MCNAPI void onNativeWindowRedrawNeeded(::GameActivity* activity, ::ANativeWindow* window);
 
-MCNAPI ::std::string _appendToLocTable(
-    ::std::unordered_map<::std::string, ::std::string> const& dictionary,
-    ::std::string const&                                      keyPrefix,
-    ::std::string const&                                      keySuffix
-);
+MCNAPI void onNativeWindowResized(::GameActivity* activity, ::ANativeWindow* window, int width, int height);
 
-MCNAPI bool verifyValidResultObject(::Json::Value const& documentObject, bool pascalCase);
+MCNAPI void onPause(::GameActivity* activity);
 
-MCNAPI ::std::string getJsonString(::std::string const& key, ::Json::Value const& object);
+MCNAPI void onResume(::GameActivity* activity);
 
-MCNAPI ::InitiatorCategory stringToInitiatorCategory(::std::string const& initiatorCategoryString);
+MCNAPI void onSaveInstanceState(::GameActivity* activity, void (*recallback)(char const*, int, void*), void* context);
 
-MCNAPI ::ProcessState stringToProcessState(::std::string const& processStateString);
+MCNAPI void onSoftwareKeyboardVisibilityChanged(::GameActivity* activity, bool visible);
 
-MCNAPI bool
-isExpectedContentType(::std::string const& contentType, ::std::vector<::std::string> const& expectedContentTypes);
+MCNAPI void onStart(::GameActivity* activity);
 
-MCNAPI bool _isCoinBundleSku(::ProductSku const& sku);
+MCNAPI void onStop(::GameActivity* activity);
 
-MCNAPI bool _isLegacyDurableSku(::ProductSku const& sku);
+MCNAPI void onTextInputEvent(::GameActivity* activity, ::GameTextInputState const* state);
 
-MCNAPI ::OfferCategory _tryDetermineOfferCategory(::ProductSku const& sku);
+MCNAPI bool onTouchEvent(::GameActivity* activity, ::GameActivityMotionEvent const* event);
 
-MCNAPI ::ProductType _tryDetermineProductType(::ProductSku const& sku);
+MCNAPI void onTrimMemory(::GameActivity* activity, int level);
 
-MCNAPI void receiptPrinter_Amazon(
-    ::std::vector<::std::weak_ptr<::Purchase>> const& purchases,
-    ::ReceiptFulfillment::ReceiptData const&          receiptData
-);
+MCNAPI void onWindowFocusChanged(::GameActivity* activity, bool focused);
 
-MCNAPI ::std::string getScreenshotTextureFromBag(
-    int const                          index,
-    ::UIPropertyBag&                   bag,
-    int const                          offset,
-    ::StoreDataDrivenScreenController& controller
-);
+MCNAPI void onWindowInsetsChanged(::GameActivity* activity);
 
-MCNAPI ::Core::Result getPrimaryUserStorageArea(::std::shared_ptr<::Core::FileStorageArea>& sptStorageArea);
+MCNAPI void process_cmd(::android_app* app, ::android_poll_source* source);
 
-MCNAPI ::glm::vec3 makeAchromatopsiaXLinked(::glm::vec3 fragment);
+MCNAPI void GameTextInput_destroy(::GameTextInput* input);
 
-MCNAPI ::glm::vec3 makeCool(::glm::vec3 fragment);
+MCNAPI void GameTextInput_getImeInsets(::GameTextInput const* input, ::ARect* insets);
 
-MCNAPI ::glm::vec3 makeDeuteranopia(::glm::vec3 fragment);
+MCNAPI void
+GameTextInput_getState(::GameTextInput* input, void (*callback)(void*, ::GameTextInputState const*), void* context);
 
-MCNAPI ::glm::vec3 makeGrayscale(::glm::vec3 fragment);
+MCNAPI void GameTextInput_hideIme(::GameTextInput* input, uint flags);
 
-MCNAPI ::glm::vec3 makeInverted(::glm::vec3 fragment);
+MCNAPI ::GameTextInput* GameTextInput_init(::_JNIEnv* env, uint max_string_size);
 
-MCNAPI ::glm::vec3 makeProtanopia(::glm::vec3 fragment);
+MCNAPI void GameTextInput_processEvent(::GameTextInput* input, ::_jobject* textInputEvent);
 
-MCNAPI ::glm::vec3 makeSepia(::glm::vec3 fragment);
+MCNAPI void GameTextInput_processImeInsets(::GameTextInput* input, ::ARect const* insets);
 
-MCNAPI ::glm::vec3 makeTritanopia(::glm::vec3 fragment);
+MCNAPI void GameTextInput_restartInput(::GameTextInput* input);
 
-MCNAPI ::glm::vec3 makeWarm(::glm::vec3 fragment);
-
-MCNAPI ::AssertDialogResponse modalErrorMessageNone(::std::string const& title, ::std::string const& message);
-
-MCNAPI ::_jstring*
-Java_com_mojang_minecraftpe_CrashManager_nativeNotifyUncaughtException(::_JNIEnv* env, ::_jobject* clazz);
-
-MCNAPI void Java_com_mojang_minecraftpe_WorldRecovery_nativeComplete(::_JNIEnv* env, ::_jobject* clazz);
-
-MCNAPI void Java_com_mojang_minecraftpe_WorldRecovery_nativeError(
-    ::_JNIEnv*  env,
-    ::_jobject* clazz,
-    ::_jstring* error,
-    int64       bytesRequired,
-    int64       bytesAvailable
-);
-
-MCNAPI void Java_com_mojang_minecraftpe_WorldRecovery_nativeUpdate(
-    ::_JNIEnv*  env,
-    ::_jobject* clazz,
-    ::_jstring* status,
-    int         filesTotal,
-    int         filesCompleted,
-    int64       bytesTotal,
-    int64       bytesCompleted
-);
-
-MCNAPI void Java_com_mojang_minecraftpe_MainActivity_nativeSetHeadphonesConnected(
-    ::_JNIEnv*  env,
-    ::_jobject* clazz,
-    uchar       connected
-);
-
-MCNAPI void ProcessNewText(void* context, ::GameTextInputState const* gameTextInputState);
-
-MCNAPI void setCaretPositionCallback(void* context, ::GameTextInputState const* gameTextInputState);
-
-MCNAPI void setTextBoxSelectionCallback(void* context, ::GameTextInputState const* gameTextInputState);
-
-MCNAPI void Java_com_mojang_minecraftpe_NetworkMonitor_nativeUpdateNetworkStatus(
-    ::_JNIEnv*,
-    ::_jclass*,
-    bool isEthernetConnected,
-    bool isWifiConnected,
-    bool isOtherConnected
-);
-
-MCNAPI uint StringToNameId(::std::string const& name);
-
-MCNAPI void Java_com_mojang_minecraftpe_FilePickerManager_nativeDirectoryPickResult(
-    ::_JNIEnv* env,
-    ::_jobject*,
-    ::_jstring* resultURI,
-    ::_jstring* error
-);
-
-MCNAPI char* Itoa(int value, char* result, int base);
-
-MCNAPI void RakSleep(uint ms);
-
-MCNAPI bool
-_shouldRenderBeacons(::IVanillaRenderBlockActorComponent& renderComponent, ::mce::Color& tint, float& beaconScale);
-
-MCNAPI void _tickAbilitiesComponent(
-    ::ActorOwnerComponent& actorOwnerComponent,
-    ::PlayerComponent&     playerComponent,
-    ::AgentCapabilities&   capabilities
-);
-
-MCNAPI void _tickBalloonComponent(::ActorOwnerComponent& actorOwnerComponent, ::BalloonComponent& balloonComponent);
-
-MCNAPI void _tickBossComponent(
-    ::ActorOwnerComponent&               actorOwnerComponent,
-    ::BossComponent&                     bossComponent,
-    ::Optional<::MobFlagComponent const> mobFlagComponent
+MCNAPI void GameTextInput_setEventCallback(
+    ::GameTextInput* input,
+    void (*callback)(void*, ::GameTextInputState const*),
+    void* context
 );
 
 MCNAPI void
-_tickBreedableComponent(::ActorOwnerComponent& actorOwnerComponent, ::BreedableComponent& breedableComponent);
+GameTextInput_setImeInsetsCallback(::GameTextInput* input, void (*callback)(void*, ::ARect const*), void* context);
 
-MCNAPI void _tickBurnsInDaylightComponent(
-    ::ActorOwnerComponent&            actorOwnerComponent,
-    ::BurnsInDaylightComponent const& burnsInDaylightComponent
+MCNAPI void GameTextInput_setInputConnection(::GameTextInput* input, ::_jobject* inputConnection);
+
+MCNAPI void GameTextInput_setState(::GameTextInput* input, ::GameTextInputState const* state);
+
+MCNAPI void GameTextInput_showIme(::GameTextInput* input, uint flags);
+
+MCNAPI void currentState_fromJava(
+    ::GameTextInput const* gameTextInput,
+    ::_jobject*            textInputEvent,
+    void (*callback)(void*, ::GameTextInputState const*),
+    void* context
 );
 
-MCNAPI void _tickDanceComponent(
-    ::ActorOwnerComponent&        actorOwnerComponent,
-    ::DanceComponent&             danceComponent,
-    ::StateVectorComponent const& stateVectorComponent
-);
-
-MCNAPI void _tickExplodeComponent(::ActorOwnerComponent& actorOwnerComponent, ::ExplodeComponent& explodeComponent);
-
-MCNAPI void _tickTimerComponent(
-    ::ActorOwnerComponent&        actorOwnerComponent,
-    ::HopperComponent&            hopperComponent,
-    ::StateVectorComponent const& stateVectorComponent
-);
-
-MCNAPI void _tickInsomniaComponent(::ActorOwnerComponent& actorOwnerComponent, ::InsomniaComponent& insomniaComponent);
-
-MCNAPI void _tickTransformationComponent(
-    ::ActorOwnerComponent&     actorOwnerComponent,
-    ::TransformationComponent& transformationComponent
-);
-
-MCNAPI void Java_com_mojang_minecraftpe_Webview_MinecraftWebview_nativeOnWebError(
-    ::_JNIEnv* env,
-    ::_jobject*,
-    int         id,
-    int         code,
-    ::_jstring* message
-);
-
-MCNAPI void Java_com_mojang_minecraftpe_Webview_MinecraftWebview_nativeSendToHost(
-    ::_JNIEnv* env,
-    ::_jobject*,
-    int         id,
-    ::_jstring* type,
-    ::_jstring* func,
-    ::_jstring* data
-);
-
-MCNAPI void Java_com_mojang_minecraftpe_BatteryMonitor_nativeUpdateBatteryStatus(
-    ::_JNIEnv*  env,
-    ::_jobject* clazz,
-    int         batteryLevel,
-    int         batteryScale,
-    int         batteryStatus
-);
-
-MCNAPI void Java_com_mojang_minecraftpe_BatteryMonitor_nativeUpdateBatteryThermalStatus(
-    ::_JNIEnv*  env,
-    ::_jobject* clazz,
-    int         batteryTemperature
-);
-
-MCNAPI void Java_com_mojang_minecraftpe_ThermalMonitor_nativeUpdateLowPowerModeStatus(
-    ::_JNIEnv*  env,
-    ::_jobject* clazz,
-    uchar       isLowBatteryModeEnabled
-);
-
-MCNAPI void Java_com_mojang_minecraftpe_AppExitInfoHelper_nativeSendApplicationExitInfo(
-    ::_JNIEnv*  env,
-    ::_jobject* clazz,
-    ::_jstring* description,
-    int         reasonCode,
-    int         exitCode,
-    int         importanceCode,
-    int64       residentSetSize,
-    int64       proportionalSetSize,
-    ::_jstring* sessionId,
-    uchar       deviceUsesReasonLowMem
-);
-
-MCNAPI void initDateTimeHelper();
-
-MCNAPI ::std::map<::std::string, ::std::string> GetMobProperties(::Actor const* mob);
-
-MCNAPI void _fillCommonScriptPluginProperties(
-    ::Social::Events::Event&    event,
-    ::ScriptPluginResult const& pluginResult,
-    bool                        isClient
-);
-
-MCNAPI void _tickBubbleColumnState(::EntityContext& entity, ::ActorOwnerComponent& actorOwnerComponent);
-
-MCNAPI void _runActorLegacyTick(
-    ::EntityContext&            entity,
-    ::ActorOwnerComponent&      actorOwnerComponent,
-    ::ActorTickNeededComponent& actorTickNeededComponent
-);
-
-MCNAPI void _runActorLimitedLifetimeTick(::ActorOwnerComponent& actorOwnerComponent);
-
-MCNAPI void _tickBodyControlComponent(
-    ::ActorOwnerComponent&        actorOwnerComponent,
-    ::BodyControlComponent&       bodyControlComponent,
-    ::ActorRotationComponent&     actorRotationComponent,
-    ::MobBodyRotationComponent&   mobBodyRotationComponent,
-    ::ActorHeadRotationComponent& actorHeadRotationComponent
-);
-
-MCNAPI void
-_tickBoostableComponent(::ActorOwnerComponent& actorOwnerComponent, ::BoostableComponent& boostableComponent);
-
-MCNAPI void _tickComponent(::ActorOwnerComponent& actorOwnerComponent, ::CommandBlockComponent& commandBlockComponent);
-
-MCNAPI void _tickDamageOverTimeComponent(
-    ::ActorOwnerComponent&     actorOwnerComponent,
-    ::DamageOverTimeComponent& damageOverTimeComponent
-);
-
-MCNAPI void _tickEnvironmentSensorComponent(::ActorOwnerComponent& actorOwnerComponent);
-
-MCNAPI void _runGlobalActorLegacyTick(::ActorOwnerComponent& actorOwnerComponent);
-
-MCNAPI void doHorsePreTravelSystem(
-    ::StrictEntityContext&                                               context,
-    ::Optional<::VehicleComponent>                                       vehicleComponent,
-    ::ActorDataFlagComponent const&                                      synchedActorDataComponent,
-    ::AirSpeedComponent&                                                 airSpeed,
-    ::ViewT<::StrictEntityContext, ::MobFlagComponent const> const&      mobCheck,
-    ::ViewT<::StrictEntityContext, ::OnGroundFlagComponent const> const& onGroundCheck,
-    ::EntityModifier<::HorseWasOnGroundPreTravelComponent> const&        mod
-);
-
-MCNAPI void _tickHurtOnConditionComponent(::ActorOwnerComponent& actorOwnerComponent);
-
-MCNAPI void doLavaMoveSystem(
-    ::StrictEntityContext const&,
-    ::Optional<::NavigationComponent const>                        navigationComponent,
-    ::AABBShapeComponent const&                                    aabbShapeComponent,
-    ::ActorRotationComponent const&                                actorRotationComponent,
-    ::ActorDataFlagComponent const&                                synchedActorDataComponent,
-    ::FallDistanceComponent&                                       fallDistanceComponent,
-    ::MobTravelComponent&                                          mobTravelComponent,
-    ::StateVectorComponent&                                        stateVectorComponent,
-    ::Optional<::CanStandOnPowderSnowComponent const>              canStandOnPowderSnowComponent,
-    ::Optional<::CanStandOnPowderSnowFromEquipmentComponent const> canStandOnPowderSnowFromEquipmentComponent,
-    ::IConstBlockSource const&                                     region
-);
-
-MCNAPI void doResetMoveDirectionJumpPendingSystem(
-    ::StrictEntityContext&,
-    ::JumpPendingScaleComponent const&              jumpPendingScaleComponent,
-    ::ActorDataFlagComponent const&                 actorDataFlagComponent,
-    ::ActorDataControllingSeatIndexComponent const& controllingSeatIndexComponent,
-    ::VehicleComponent const&                       vehicleComponent,
-    ::MobTravelComponent&                           mobTravelComponent
-);
-
-MCNAPI void doTeleportInterpolatorResetSystem(
-    ::StrictEntityContext&,
-    ::Optional<::MovementInterpolatorComponent> movementInterpolatorComponent,
-    ::PlayerPositionModeComponent const&        playerPositionModeComponent,
-    ::FallDistanceComponent&                    fallDistanceComponent,
-    ::StateVectorComponent&                     stateVectorComponent
-);
-
-MCNAPI void _tickTeleportComponent(::ActorOwnerComponent& actorOwnerComponent, ::TeleportComponent& teleportComponent);
-
-MCNAPI void _tickTimerComponent(::ActorOwnerComponent& actorOwnerComponent, ::TimerComponent& timerComponent);
-
-MCNAPI void doTravelTypeSensingSystem(
-    ::StrictEntityContext const&                   context,
-    ::Optional<::MovementAbilitiesComponent const> abilitiesComponent,
-    ::Optional<::WasInWaterFlagComponent const>    wasInWaterFlagComponent,
-    ::Optional<::OnGroundFlagComponent const>      onGroundFlagComponent,
-    ::Optional<::ImmuneToLavaDragComponent const>  immuneToLavaDragComponent,
-    ::AABBShapeComponent const&                    aabbShapeComponent,
-    ::SubBBsComponent const&                       subBBsComponent,
-    ::ActorDataFlagComponent const&                synchedActorDataComponent,
-    ::EntityModifier<
-        ::AirTravelFlagComponent,
-        ::GlidingTravelFlagComponent,
-        ::GroundTravelFlagComponent,
-        ::LavaTravelFlagComponent,
-        ::WaterTravelFlagComponent,
-        ::PlayerFlyingTravelComponent,
-        ::LiquidTravelFlagComponent> const& mod,
-    ::IConstBlockSource const&              region
-);
-
-MCNAPI void doTickTriggerJumpSystem(
-    ::StrictEntityContext const&                    context,
-    ::ActorDataFlagComponent const&                 actorDataFlagComponent,
-    ::ActorDataControllingSeatIndexComponent const& controllingSeatIndexComponent,
-    ::VehicleComponent const&                       vehicleComponent,
-    ::AABBShapeComponent const&                     aabbShapeComponent,
-    ::StateVectorComponent const&                   stateVectorComponent,
-    ::JumpPendingScaleComponent const&              jumpPendingScaleComponent,
-    ::MovementAttributesComponent const&            attributesComponent,
-    ::Optional<::OnGroundFlagComponent const>       onGroundFlagComponent,
-    ::Optional<::DashActionComponent const>         dashActionComponent,
-    ::Optional<::MobIsJumpingFlagComponent const>   mobIsJumping,
-    ::Optional<::WasInLavaFlagComponent const>      wasInLava,
-    ::Optional<::WasInWaterFlagComponent const>     wasInWater,
-    ::EntityModifier<::TriggerJumpRequestComponent, ::PowerJumpFlagComponent, ::DashJumpFlagComponent> const& mod,
-    ::IConstBlockSource const&                                                                                region
-);
-
-MCNAPI ::std::string getDiscoveryServiceBaseURL(::DiscoveryEnvironment environment);
-
-MCNAPI ::std::string getDiscoveryServiceClientType();
-
-MCNAPI ::ShapedRecipePayload toShapedPayload(::ShapedRecipe const& recipe, bool includeUnlocking);
-
-MCNAPI ::ShapelessRecipePayload toShapelessPayload(::ShapelessRecipe const& recipe, bool includeUnlocking);
-
-MCNAPI ::TextPacket makeAuthorMessage(
-    ::TextPacketType               t,
-    ::std::string                  author,
-    ::std::string                  message,
-    bool                           localize,
-    ::std::optional<::std::string> filtered,
-    ::std::string                  xuid,
-    ::std::string                  platformId
-);
-
-MCNAPI ::TextPacket makeMessageOnly(
-    ::TextPacketType               t,
-    ::std::string                  message,
-    bool                           localize,
-    ::std::optional<::std::string> filtered,
-    ::std::string                  xuid,
-    ::std::string                  platformId
-);
-
-MCNAPI bool isValidItemStackNetResult(::ItemStackNetResult result);
-
-MCNAPI ::std::string feedbackTypeToString(::FeedbackType const& type);
-
-MCNAPI bool _extractConstructionData(
-    ::CompoundTag const&          tag,
-    ::ActorDefinitionIdentifier&  outDefinition,
-    ::Vec3&                       outPosition,
-    ::Vec2&                       outRotation,
-    ::DataLoadHelper&             dataLoadHelper,
-    ::DimensionHeightRange const& heightRange
-);
-
-MCNAPI ::brstd::bitset<131, uint64> const& getMovementActorFlagsBitset();
-
-MCNAPI ::ActorHealCause getActorHealCause(::AttributeBuffType buffType);
-
-MCNAPI ::std::string EntityTypeResolveAlias(::std::string const& fromString, ::ActorTypeNamespaceRules namespaceRule);
-
-MCNAPI void forEachEntityType(
-    ::brstd::function_ref<bool(::ActorType, ::std::string const&)> callback,
-    ::ActorTypeNamespaceRules                                      namespaceRule
-);
-
-MCNAPI ::ActorType lookupActualEntityType(::ActorType entityType);
-
-MCNAPI void initializeBase(::BaseGoal& goal, ::SharedTypes::BaseGoalDefinition const& data);
-
-MCNAPI ::SharedTypes::v1_26_40::SummonActorGoalDefinition::SummonShape spellShapeFromString(::std::string const& str);
-
-MCNAPI ::SharedTypes::v1_26_40::SummonActorGoalDefinition::SummonTarget spellTargetFromString(::std::string const& str);
-
-MCNAPI ::SharedTypes::CreativeItemCategory
-CreativeItemCategoryComprehensiveToRuntime(::SharedTypes::v1_21_110::ItemCategory::CreativeItemCategory category);
-
-MCNAPI ::SharedTypes::v1_21_110::ItemCategory::CreativeItemCategory
-CreativeItemCategoryRuntimeToComprehensive(::SharedTypes::CreativeItemCategory category);
-
-MCNAPI int& getSampleCount(
-    ::std::vector<::std::pair<::MapSample, int>>& samples,
-    ::mce::Color const&                           sampledColor,
-    ::Block const&                                sampledBlock
-);
-
-MCNAPI bool _spawnMinecart(
-    ::MinecartType     type,
-    ::Actor*           spawningActor,
-    ::BlockSource&     region,
-    ::Vec3 const&      pos,
-    ::ItemStack const& item
-);
-
-MCNAPI void buildItemsSchema(
-    ::std::shared_ptr<
-        ::JsonUtil::JsonSchemaObjectNode<::JsonUtil::EmptyClass, ::SharedTypes::Legacy::ComponentItemData>>& root,
-    ::SemVersion const&                                                                                      version
-);
-
-MCNAPI ::std::string _resultItemName(::Recipe const& recipe);
-
-MCNAPI void checkAndAddConvertedVariantFilter(
-    ::Json::Value&       anyOfFilter,
-    ::std::string const  biomeName,
-    ::std::string const& targetBiome,
-    int                  targetVariant
-);
-
-MCNAPI void convertBiomesFilterToGenericFilter(::Json::Value& tradeItem);
-
-MCNAPI ::std::optional<::TradeItem> fromSharedTypes(
-    ::SharedTypes::v1_21_30::TradeItem trade,
-    ::ItemRegistryRef const            itemRegistry,
-    int                                defaultAux,
-    bool                               usingUpcomingCreatorFeaturesExperiment
-);
-
-MCNAPI ::Json::Value getBiomeFilteredChoice(
-    int const                           auxValue,
-    ::std::vector<::std::string> const& biomes,
-    ::Json::Value const&                originalItem
-);
-
-MCNAPI bool parseTradeChoicesJson(
-    ::SharedTypes::v1_21_30::TradeItemList& inoutTrade,
-    ::Json::Value&                          inputData,
-    ::SemVersion const&                     format
-);
-
-MCNAPI bool parseTradeGroupJson(
-    ::Puv::Logger&                       logger,
-    ::SharedTypes::v1_21_30::TradeGroup& inoutTradeGroup,
-    ::Json::Value const&                 inputRootData,
-    ::SemVersion const&                  format
-);
-
-MCNAPI ::Json::Value upgradeTraderMaterialFunction(::Json::Value& tradeItem);
-
-MCNAPI ::SpawnConditions
-_getInitialSpawnConditions(::BlockSource const& region, ::BlockPos const& pos, bool isOnSurface);
-
-MCNAPI char const* blockSlotToString(::BlockSlot slot);
-
-MCNAPI ::SharedTypes::v1_21_90::CameraPresetFile parseLegacy(
-    ::Puv::Input const&                                      input,
-    ::Puv::Logger&                                           logger,
-    ::MolangVersion                                          molangVersion,
-    ::gsl::not_null<::cereal::ReflectionCtx const*>          ctx,
-    ::Bedrock::NonOwnerPointer<::LinkedAssetValidator> const validator
-);
-
-MCNAPI ::std::string_view flatWorldPresetIDToString(::FlatWorldPresetID id);
-
-MCNAPI ::FlatWorldPreset const& getFlatWorldPresetWithID(::FlatWorldPresetID id);
-
-MCNAPI ::std::shared_ptr<::PoolAliasBinding> toPoolAlias(::SharedTypes::v1_21_20::PoolAliases::Direct const& direct);
-
-MCNAPI ::std::shared_ptr<::PoolAliasBinding> toPoolAlias(::SharedTypes::v1_21_20::PoolAliases::Random const& random);
-
-MCNAPI ::std::unordered_set<::Block const*> const getNetherBlendBlocks();
-
-MCNAPI ::std::unordered_set<::BlockType const*> const getOverworldBlendBlocks();
-
-MCNAPI ::Enchant::Type _getEnchantByName(::std::string const& name);
-
-MCNAPI bool _parseEnchantInfo(::Json::Value& enchants, ::SpecificEnchantFunction::EnchantInfo& info);
-
-MCNAPI void addToFillQueue(
-    ::CircuitSceneGraph&                                                      graph,
-    ::CircuitComponentList&                                                   powerAssociationMap,
-    ::BaseCircuitComponent*                                                   newComponent,
-    ::CircuitTrackingInfo&                                                    info,
-    ::BlockPos const&                                                         newPos,
-    uchar                                                                     face,
-    ::std::queue<::CircuitTrackingInfo, ::std::deque<::CircuitTrackingInfo>>& positions
-);
-
-MCNAPI ::mce::UUID makePlayerUUIDForNsaId(::std::string const& nsaId);
-
-MCNAPI ::mce::UUID makePlayerUUIDForPsnId(::std::string const& psnId);
-
-MCNAPI ::mce::UUID makePlayerUUIDForXUID(::std::string const& xuid);
-
-MCNAPI void
-Java_com_mojang_minecraftpe_MainActivity_nativeRunNativeCallbackOnUiThread(::_JNIEnv*, ::_jobject*, int64 fn);
-
-MCNAPI void Bedrock_Diagnostics_log(
-    ::BedrockLog::LogCategory category,
-    ::std::bitset<3>          channelMask,
-    ::BedrockLog::LogRule     rule,
-    ::LogAreaID               area,
-    uint                      priority,
-    char const*               function,
-    int                       line,
-    char const*               pszFormat,
-    __builtin_va_list         args
-);
-
-MCNAPI void readUV(::glm::vec2& uv, ::Json::Value const& value);
-
-MCNAPI ::std::unordered_map<::PackType, ::std::string> createPackTypeToStringMap();
-
-MCNAPI ::std::unordered_map<::std::string, ::PackType> createStringToPackTypeMap();
-
-MCNAPI int64 getUnixTime();
-
-MCNAPI void sleepMs(int ms);
-
-MCNAPI int64 utf8proc_encode_char(int uc, uchar* dst);
-
-MCNAPI ::utf8proc_property_struct const* utf8proc_get_property(int uc);
-
-MCNAPI ::std::string keyLookup(
-    ::std::unordered_map<::std::string, ::std::vector<char> const> const& keyMap,
-    ::std::string const&                                                  packIdentity
-);
-
-MCNAPI ::std::unordered_map<int, ::std::string> createPackParseErrorTypeEventMap();
-
-MCNAPI ::std::unordered_map<int, ::std::string> createPackParseErrorTypeLOCMap();
-
-MCNAPI ::std::unordered_map<int, ::std::string> const& getPackParseErrorTypeEventMapAccess();
-
-MCNAPI ::std::unordered_map<int, ::std::string> const& getPackParseErrorTypeLOCMapAccess();
-
-MCNAPI void* call_zopen64(::zlib_filefunc64_32_def_s const* pfilefunc, void const* filename, int mode);
-
-MCNAPI int64 call_zseek64(::zlib_filefunc64_32_def_s const* pfilefunc, void* filestream, uint64 offset, int origin);
-
-MCNAPI uint64 call_ztell64(::zlib_filefunc64_32_def_s const* pfilefunc, void* filestream);
-
-MCNAPI void fill_fopen64_filefunc(::zlib_filefunc64_def_s* pzlib_filefunc_def);
-
-MCNAPI void fill_fopen_filefunc(::zlib_filefunc_def_s* pzlib_filefunc_def);
-
-MCNAPI void fill_zlib_filefunc64_32_def_from_filefunc32(
-    ::zlib_filefunc64_32_def_s*  p_filefunc64_32,
-    ::zlib_filefunc_def_s const* p_filefunc32
-);
-
-MCNAPI void* fopen_file_func(void* opaque, char const* filename, int mode);
-
-MCNAPI uint64 fread_file_func(void* opaque, void* stream, void* buf, uint64 size);
-
-MCNAPI int64 fseek_file_func(void* opaque, void* stream, uint64 offset, int origin);
-
-MCNAPI int64 ftell_file_func(void* opaque, void* stream);
-
-MCNAPI uint64 fwrite_file_func(void* opaque, void* stream, void const* buf, uint64 size);
-
-MCNAPI int unz64local_GetCurrentFileInfoInternal(
-    void*                         file,
-    ::unz_file_info64_s*          pfile_info,
-    ::unz_file_info64_internal_s* pfile_info_internal,
-    char*                         szFileName,
-    uint64                        fileNameBufferSize,
-    void*                         extraField,
-    uint64                        extraFieldBufferSize,
-    char*                         szComment,
-    uint64                        commentBufferSize
-);
-
-MCNAPI int unz64local_getLong(::zlib_filefunc64_32_def_s const* pzlib_filefunc_def, void* filestream, uint64* pX);
-
-MCNAPI int unz64local_getLong64(::zlib_filefunc64_32_def_s const* pzlib_filefunc_def, void* filestream, uint64* pX);
-
-MCNAPI int unzGetCurrentFileInfo(
-    void*              file,
-    ::unz_file_info_s* pfile_info,
-    char*              szFileName,
-    uint64             fileNameBufferSize,
-    void*              extraField,
-    uint64             extraFieldBufferSize,
-    char*              szComment,
-    uint64             commentBufferSize
-);
-
-MCNAPI int unzGetCurrentFileInfo64(
-    void*                file,
-    ::unz_file_info64_s* pfile_info,
-    char*                szFileName,
-    uint64               fileNameBufferSize,
-    void*                extraField,
-    uint64               extraFieldBufferSize,
-    char*                szComment,
-    uint64               commentBufferSize
-);
-
-MCNAPI uint64 unzGetCurrentFileZStreamPos64(void* file);
-
-MCNAPI int unzGetFilePos(void* file, ::unz_file_pos_s* file_pos);
-
-MCNAPI int unzGetFilePos64(void* file, ::unz64_file_pos_s* file_pos);
-
-MCNAPI int unzGetGlobalComment(void* file, char* szComment, uint64 uSizeBuf);
-
-MCNAPI int unzGetGlobalInfo(void* file, ::unz_global_info_s* pglobal_info32);
-
-MCNAPI int unzGetGlobalInfo64(void* file, ::unz_global_info64_s* pglobal_info);
-
-MCNAPI int unzGetLocalExtrafield(void* file, void* buf, uint len);
-
-MCNAPI uint64 unzGetOffset(void* file);
-
-MCNAPI uint64 unzGetOffset64(void* file);
-
-MCNAPI int unzGoToFilePos(void* file, ::unz_file_pos_s* file_pos);
-
-MCNAPI int unzGoToFilePos64(void* file, ::unz64_file_pos_s const* file_pos);
-
-MCNAPI int unzGoToFirstFile(void* file);
-
-MCNAPI int unzGoToFirstFileInternal(void* file, char* szFileName, uint64 fileNameBufferSize);
-
-MCNAPI int unzGoToNextFile(void* file);
-
-MCNAPI int unzGoToNextFileInternal(void* file, char* szFileName, uint64 fileNameBufferSize);
-
-MCNAPI void* unzOpen(char const* path, ::zlib_filefunc64_32_def_s* functionDefs);
-
-MCNAPI void* unzOpen2(char const* path, ::zlib_filefunc_def_s* pzlib_filefunc32_def);
-
-MCNAPI void* unzOpen2_64(void const* path, ::zlib_filefunc64_def_s* pzlib_filefunc_def);
-
-MCNAPI void* unzOpen64(void const* path, ::zlib_filefunc64_32_def_s* functionDefs);
-
-MCNAPI int unzOpenCurrentFile(void* file);
-
-MCNAPI int unzOpenCurrentFile2(void* file, int* method, int* level, int raw);
-
-MCNAPI int unzOpenCurrentFilePassword(void* file, char const* password);
-
-MCNAPI int unzSetOffset(void* file, uint64 pos);
-
-MCNAPI int unzSetOffset64(void* file, uint64 pos);
-
-MCNAPI int unzStringFileNameCompare(char const* fileName1, char const* fileName2, int iCaseSensitivity);
-
-MCNAPI int unzeof(void* file);
-
-MCNAPI int64 unztell(void* file);
-
-MCNAPI uint64 unztell64(void* file);
-
-MCNAPI int LoadCentralDirectoryRecord(::zip64_internal* pziinit);
-
-MCNAPI int Write_EndOfCentralDirectoryRecord(::zip64_internal* zi, uint64 size_centraldir, uint64 centraldir_pos_inzip);
-
-MCNAPI int Write_GlobalComment(::zip64_internal* zi, char const* global_comment);
-
-MCNAPI int Write_LocalFileHeader(
-    ::zip64_internal* zi,
-    char const*       filename,
-    uint              size_extrafield_local,
-    void const*       extrafield_local
-);
-
-MCNAPI int Write_Zip64EndOfCentralDirectoryLocator(::zip64_internal* zi, uint64 zip64eocd_pos_inzip);
-
-MCNAPI int
-Write_Zip64EndOfCentralDirectoryRecord(::zip64_internal* zi, uint64 size_centraldir, uint64 centraldir_pos_inzip);
-
-MCNAPI int zip64local_getLong(::zlib_filefunc64_32_def_s const* pzlib_filefunc_def, void* filestream, uint64* pX);
-
-MCNAPI int zip64local_getLong64(::zlib_filefunc64_32_def_s const* pzlib_filefunc_def, void* filestream, uint64* pX);
-
-MCNAPI int zipCloseFileInZip(void* file);
-
-MCNAPI int zipCloseFileInZipRaw(void* file, uint64 uncompressed_size, uint64 crc32);
-
-MCNAPI int zipCloseFileInZipRaw64(void* file, uint64 uncompressed_size, uint64 crc32);
-
-MCNAPI void* zipOpen(char const* pathname, int append);
-
-MCNAPI void*
-zipOpen2(char const* pathname, int append, char const** globalcomment, ::zlib_filefunc_def_s* pzlib_filefunc32_def);
-
-MCNAPI void*
-zipOpen2_64(void const* pathname, int append, char const** globalcomment, ::zlib_filefunc64_def_s* pzlib_filefunc_def);
-
-MCNAPI void* zipOpen64(void const* pathname, int append);
-
-MCNAPI int zipOpenNewFileInZip(
-    void*                 file,
-    char const*           filename,
-    ::zip_fileinfo const* zipfi,
-    void const*           extrafield_local,
-    uint                  size_extrafield_local,
-    void const*           extrafield_global,
-    uint                  size_extrafield_global,
-    char const*           comment,
-    int                   method,
-    int                   level
-);
-
-MCNAPI int zipOpenNewFileInZip2(
-    void*                 file,
-    char const*           filename,
-    ::zip_fileinfo const* zipfi,
-    void const*           extrafield_local,
-    uint                  size_extrafield_local,
-    void const*           extrafield_global,
-    uint                  size_extrafield_global,
-    char const*           comment,
-    int                   method,
-    int                   level,
-    int                   raw
-);
-
-MCNAPI int zipOpenNewFileInZip2_64(
-    void*                 file,
-    char const*           filename,
-    ::zip_fileinfo const* zipfi,
-    void const*           extrafield_local,
-    uint                  size_extrafield_local,
-    void const*           extrafield_global,
-    uint                  size_extrafield_global,
-    char const*           comment,
-    int                   method,
-    int                   level,
-    int                   raw,
-    int                   zip64
-);
-
-MCNAPI int zipOpenNewFileInZip3(
-    void*                 file,
-    char const*           filename,
-    ::zip_fileinfo const* zipfi,
-    void const*           extrafield_local,
-    uint                  size_extrafield_local,
-    void const*           extrafield_global,
-    uint                  size_extrafield_global,
-    char const*           comment,
-    int                   method,
-    int                   level,
-    int                   raw,
-    int                   windowBits,
-    int                   memLevel,
-    int                   strategy,
-    char const*           password,
-    uint64                crcForCrypting
-);
-
-MCNAPI int zipOpenNewFileInZip3_64(
-    void*                 file,
-    char const*           filename,
-    ::zip_fileinfo const* zipfi,
-    void const*           extrafield_local,
-    uint                  size_extrafield_local,
-    void const*           extrafield_global,
-    uint                  size_extrafield_global,
-    char const*           comment,
-    int                   method,
-    int                   level,
-    int                   raw,
-    int                   windowBits,
-    int                   memLevel,
-    int                   strategy,
-    char const*           password,
-    uint64                crcForCrypting,
-    int                   zip64
-);
-
-MCNAPI int zipOpenNewFileInZip4(
-    void*                 file,
-    char const*           filename,
-    ::zip_fileinfo const* zipfi,
-    void const*           extrafield_local,
-    uint                  size_extrafield_local,
-    void const*           extrafield_global,
-    uint                  size_extrafield_global,
-    char const*           comment,
-    int                   method,
-    int                   level,
-    int                   raw,
-    int                   windowBits,
-    int                   memLevel,
-    int                   strategy,
-    char const*           password,
-    uint64                crcForCrypting,
-    uint64                versionMadeBy,
-    uint64                flagBase
-);
-
-MCNAPI int zipOpenNewFileInZip4_64(
-    void*                 file,
-    char const*           filename,
-    ::zip_fileinfo const* zipfi,
-    void const*           extrafield_local,
-    uint                  size_extrafield_local,
-    void const*           extrafield_global,
-    uint                  size_extrafield_global,
-    char const*           comment,
-    int                   method,
-    int                   level,
-    int                   raw,
-    int                   windowBits,
-    int                   memLevel,
-    int                   strategy,
-    char const*           password,
-    uint64                crcForCrypting,
-    uint64                versionMadeBy,
-    uint64                flagBase,
-    int                   zip64
-);
-
-MCNAPI int zipOpenNewFileInZip64(
-    void*                 file,
-    char const*           filename,
-    ::zip_fileinfo const* zipfi,
-    void const*           extrafield_local,
-    uint                  size_extrafield_local,
-    void const*           extrafield_global,
-    uint                  size_extrafield_global,
-    char const*           comment,
-    int                   method,
-    int                   level,
-    int                   zip64
-);
-
-MCNAPI int zipRemoveExtraInfoBlock(char* pData, int* dataLen, short sHeader);
+MCNAPI ::_jobject* currentState_toJava(::GameTextInput const* gameTextInput, ::GameTextInputState const* state);
 #endif
 // NOLINTEND
 
@@ -20077,9 +19956,9 @@ MCNAPI ::std::string const& CHUNK_LOADED_REQUEST_PREFIX();
 #if !defined(LL_PLAT_A)
 MCNAPI ::std::map<::HashedString, ::std::function<bool(::ItemStackBase&, ::Json::Value const&)>> const&
 COMPONENT_PARSING_MAP();
+#endif
 
 MCNAPI ::ResourceLoadManager::ResourceLoadTaskGroup*& CURRENT_RUNNING_GROUP();
-#endif
 
 LL_PLATVAL_CA(MCAPI, MCNAPI)::std::unordered_map<::ContainerEnumName, ::std::string>& ContainerCollectionNameMap();
 
@@ -20561,16 +20440,14 @@ MCNAPI ::std::add_lvalue_reference_t<void* (*)(void*, uint64, char const*, uint)
 
 #if !defined(LL_PLAT_A)
 MCNAPI ::std::string const& sExpectedAudience();
+#endif
 
 MCNAPI bool& sIsInRecursiveCall();
-#endif
 
 MCNAPI ::std::atomic<double>& sMainThreadTaskTimeMs();
 
-#if !defined(LL_PLAT_A)
 MCNAPI ::std::queue<::std::pair<::BlockPos, ::BlockPos>, ::std::deque<::std::pair<::BlockPos, ::BlockPos>>>&
 sSolidifyQueue();
-#endif
 
 MCNAPI ::std::atomic<double>& sWorkerTaskTimeMs();
 
@@ -21160,13 +21037,9 @@ pfnSetupDiGetDeviceRegistryPropertyW();
 MCNAPI ::std::unordered_map<int, ::std::string> const& playerWaypointsLabels();
 
 MCNAPI ::std::add_lvalue_reference_t<::ContainerPopulationData const[5]> populationData();
-#endif
 
-#if defined(LL_PLAT_C)
 MCNAPI ::std::array<::std::vector<::BlockQueueEntry>, 22>& queuePool();
-#endif
 
-#if !defined(LL_PLAT_S)
 MCNAPI ::std::unordered_map<int, ::std::string> const& realmsGameModeLabels();
 #endif
 
@@ -21200,13 +21073,9 @@ MCNAPI ::std::array<::std::string, 52> const& screenAllowList();
 MCNAPI ::std::unordered_map<int, ::std::string> const& scriptDebuggerAttachModeLabels();
 
 MCNAPI ::std::unordered_map<int, ::std::string> const& shadowQualityLabels();
-#endif
 
-#if defined(LL_PLAT_C)
 MCNAPI ::std::vector<::BlockQueueEntry>& simpleOpaqueBlockQueue();
-#endif
 
-#if !defined(LL_PLAT_S)
 MCNAPI ::std::unordered_map<int, ::std::string> const& sneakOptionLabels();
 
 MCNAPI ::std::unordered_map<int, ::std::string> const& splitScreenLabels();
@@ -21214,13 +21083,9 @@ MCNAPI ::std::unordered_map<int, ::std::string> const& splitScreenLabels();
 MCNAPI ::std::add_lvalue_reference_t<uint const[17]> stbi__bmask();
 
 MCNAPI ::std::add_lvalue_reference_t<uchar const[9]> stbi__depth_scale_table();
-#endif
 
-#if defined(LL_PLAT_C)
 MCNAPI char const*& stbi__g_failure_reason();
-#endif
 
-#if !defined(LL_PLAT_S)
 MCNAPI ::std::add_lvalue_reference_t<int const[16]> stbi__jbias();
 
 MCNAPI ::std::add_lvalue_reference_t<uchar const[79]> stbi__jpeg_dezigzag();
@@ -21363,6 +21228,106 @@ MCNAPI ::std::add_lvalue_reference_t<int (*)(void*)> winrt_to_hresult_handler();
 #endif
 
 #if defined(LL_PLAT_A)
+MCNAPI ::AndroidApplicationInitHandler& applicationInitHandler();
+
+MCNAPI bool& gGameplayUpdatesSuspended();
+
+MCNAPI ::MouseHandlerAndroid& mouseHandler();
+
+MCNAPI int& stbi__de_iphone_flag_global();
+
+MCNAPI int& stbi__de_iphone_flag_local();
+
+MCNAPI int& stbi__de_iphone_flag_set();
+
+MCNAPI int& stbi__unpremultiply_on_load_global();
+
+MCNAPI int& stbi__unpremultiply_on_load_local();
+
+MCNAPI int& stbi__unpremultiply_on_load_set();
+
+MCNAPI int& stbi__vertically_flip_on_load_global();
+
+MCNAPI int& stbi__vertically_flip_on_load_local();
+
+MCNAPI int& stbi__vertically_flip_on_load_set();
+
+MCNAPI ::_jobject*& mBrazeManagerObject();
+
+MCNAPI ::_jmethodID*& mMethodDisableBrazeSdk();
+
+MCNAPI ::_jmethodID*& mMethodEnableBrazeSdk();
+
+MCNAPI ::_jmethodID*& mMethodIsBrazeDisabled();
+
+MCNAPI ::_jmethodID*& mMethodSetBrazeID();
+
+MCNAPI ::std::add_lvalue_reference_t<uchar[86796]> gMinecraftLogoImage();
+
+MCNAPI ::std::add_lvalue_reference_t<char const[13]> CONTENT_AREA_PANEL();
+
+MCNAPI ::std::string const& SCREENSHOTS_TYPE();
+
+MCNAPI ::std::add_lvalue_reference_t<char const[11]> MINECOIN_EMOTICON();
+
+MCNAPI ::_jclass*& _classWindow();
+
+MCNAPI ::_jmethodID*& mMethodCopyToPickedFile();
+
+MCNAPI ::_jmethodID*& mMethodTick();
+
+MCNAPI uint64& initialTime();
+
+MCNAPI ::pthread_cond_t& fakeCond();
+
+MCNAPI ::pthread_mutex_t& fakeMutex();
+
+MCNAPI ::RakStringCleanup& cleanup();
+
+MCNAPI ::DataStructures::List<::_findinfo_t*>& fileInfo();
+
+MCNAPI ::std::string const& ENUM_TYPE();
+
+MCNAPI ::std::string const& ACTOR_LEVELDB_KEY_PREFIX();
+
+MCNAPI ::std::add_lvalue_reference_t<int (*)(::evt_context_t*)> evt_api_call();
+
+MCNAPI uint const& XAL_NO_USER_IDENTIFIER();
+
+MCNAPI ::HCTraceImplArea& g_traceXALJAVA();
+
+MCNAPI ::HCTraceImplArea& g_traceXAL_TELEMETRY();
+
+MCNAPI ::HCTraceImplArea& g_traceXAL();
+
+MCNAPI ::std::array<uchar, 128> const& _base64_dectbl();
+
+MCNAPI ::std::array<schar, 128>& _hexval();
+
+MCNAPI ::std::add_lvalue_reference_t<::JNINativeMethod[1]> tcuiMethods();
+
+MCNAPI ::std::add_lvalue_reference_t<char const[1]> defaultCategory();
+
+MCNAPI ::HCTraceImplArea& g_traceXSAPI();
+
+MCNAPI ::std::add_lvalue_reference_t<char const[16]> ACCEPT_LANGUAGE_HEADER();
+
+MCNAPI ::std::add_lvalue_reference_t<char const[13]> CONTENT_TYPE_HEADER();
+
+MCNAPI ::std::add_lvalue_reference_t<char const[23]> CONTRACT_VERSION_HEADER();
+
+MCNAPI ::std::add_lvalue_reference_t<char const[11]> USER_AGENT_HEADER();
+
+MCNAPI ::MCRESULT const& MCRESULT_NotEnoughPermissions();
+
+MCNAPI ::std::add_lvalue_reference_t<schar const[256]> utf8proc_utf8class();
+
+MCNAPI ::SemVersionConstant const& MIN_ENGINE_VERSION_MINIMUM_V2();
+
+MCNAPI ::std::add_lvalue_reference_t<char const[81]> unz_copyright();
+
+MCNAPI ::std::add_lvalue_reference_t<char const[79]> zip_copyright();
+
 MCNAPI ::std::add_lvalue_reference_t<char const[11]> kDeletedSuffix();
 
 MCNAPI ::std::add_lvalue_reference_t<char const[6]> kMappedFileUnsafePrefix();
@@ -22329,22 +22294,6 @@ MCNAPI ::std::add_lvalue_reference_t<::FT_Frame_Field_ const[4]> winpe_rsrc_dir_
 
 MCNAPI ::std::add_lvalue_reference_t<::FT_Frame_Field_ const[8]> winpe_rsrc_dir_fields();
 
-MCNAPI ::std::mutex& gConfigMutex();
-
-MCNAPI ::Configuration& gConfiguration();
-
-MCNAPI ::std::add_lvalue_reference_t<::JNINativeMethod const[24]> g_methods();
-
-MCNAPI ::std::add_lvalue_reference_t<bool[48]> enabledAxes();
-
-MCNAPI ::std::unique_ptr<::GameTextInput>& s_gameTextInput();
-
-MCNAPI int& stbi__de_iphone_flag_global();
-
-MCNAPI int& stbi__unpremultiply_on_load_global();
-
-MCNAPI int& stbi__vertically_flip_on_load_global();
-
 MCNAPI ::std::add_lvalue_reference_t<int64 const[114]> jpeg_aritab();
 
 MCNAPI ::std::add_lvalue_reference_t<char const* const[131]> jpeg_std_message_table();
@@ -22889,34 +22838,6 @@ MCNAPI ::YuvConstants const& kYvuJPEGConstants();
 
 MCNAPI ::YuvConstants const& kYvuV2020Constants();
 
-MCNAPI ::std::add_lvalue_reference_t<int (*)(::evt_context_t*)> evt_api_call();
-
-MCNAPI uint const& XAL_NO_USER_IDENTIFIER();
-
-MCNAPI ::HCTraceImplArea& g_traceXALJAVA();
-
-MCNAPI ::HCTraceImplArea& g_traceXAL_TELEMETRY();
-
-MCNAPI ::HCTraceImplArea& g_traceXAL();
-
-MCNAPI ::std::array<uchar, 128> const& _base64_dectbl();
-
-MCNAPI ::std::array<schar, 128>& _hexval();
-
-MCNAPI ::std::add_lvalue_reference_t<::JNINativeMethod[1]> tcuiMethods();
-
-MCNAPI ::std::add_lvalue_reference_t<char const[1]> defaultCategory();
-
-MCNAPI ::HCTraceImplArea& g_traceXSAPI();
-
-MCNAPI ::std::add_lvalue_reference_t<char const[16]> ACCEPT_LANGUAGE_HEADER();
-
-MCNAPI ::std::add_lvalue_reference_t<char const[13]> CONTENT_TYPE_HEADER();
-
-MCNAPI ::std::add_lvalue_reference_t<char const[23]> CONTRACT_VERSION_HEADER();
-
-MCNAPI ::std::add_lvalue_reference_t<char const[11]> USER_AGENT_HEADER();
-
 MCNAPI ::std::add_lvalue_reference_t<uint const[8][256]> crc_braid_table();
 
 MCNAPI ::std::add_lvalue_reference_t<uint const[32]> x2n_table();
@@ -22955,58 +22876,16 @@ MCNAPI ::std::add_lvalue_reference_t<::ct_data_s const[288]> static_ltree();
 
 MCNAPI ::std::add_lvalue_reference_t<char* const[10]> z_errmsg();
 
-MCNAPI ::AndroidApplicationInitHandler& applicationInitHandler();
+MCNAPI ::std::mutex& gConfigMutex();
 
-MCNAPI bool& gGameplayUpdatesSuspended();
+MCNAPI ::Configuration& gConfiguration();
 
-MCNAPI ::MouseHandlerAndroid& mouseHandler();
+MCNAPI ::std::string& g_error_msg();
 
-MCNAPI ::_jobject*& mBrazeManagerObject();
+MCNAPI ::std::add_lvalue_reference_t<::JNINativeMethod const[24]> g_methods();
 
-MCNAPI ::_jmethodID*& mMethodDisableBrazeSdk();
+MCNAPI ::std::add_lvalue_reference_t<bool[48]> enabledAxes();
 
-MCNAPI ::_jmethodID*& mMethodEnableBrazeSdk();
-
-MCNAPI ::_jmethodID*& mMethodIsBrazeDisabled();
-
-MCNAPI ::_jmethodID*& mMethodSetBrazeID();
-
-MCNAPI ::std::add_lvalue_reference_t<uchar[86796]> gMinecraftLogoImage();
-
-MCNAPI ::std::add_lvalue_reference_t<char const[13]> CONTENT_AREA_PANEL();
-
-MCNAPI ::std::string const& SCREENSHOTS_TYPE();
-
-MCNAPI ::std::add_lvalue_reference_t<char const[11]> MINECOIN_EMOTICON();
-
-MCNAPI ::_jclass*& _classWindow();
-
-MCNAPI ::_jmethodID*& mMethodCopyToPickedFile();
-
-MCNAPI ::_jmethodID*& mMethodTick();
-
-MCNAPI uint64& initialTime();
-
-MCNAPI ::pthread_cond_t& fakeCond();
-
-MCNAPI ::pthread_mutex_t& fakeMutex();
-
-MCNAPI ::RakStringCleanup& cleanup();
-
-MCNAPI ::DataStructures::List<::_findinfo_t*>& fileInfo();
-
-MCNAPI ::std::string const& ENUM_TYPE();
-
-MCNAPI ::std::string const& ACTOR_LEVELDB_KEY_PREFIX();
-
-MCNAPI ::MCRESULT const& MCRESULT_NotEnoughPermissions();
-
-MCNAPI ::std::add_lvalue_reference_t<schar const[256]> utf8proc_utf8class();
-
-MCNAPI ::SemVersionConstant const& MIN_ENGINE_VERSION_MINIMUM_V2();
-
-MCNAPI ::std::add_lvalue_reference_t<char const[81]> unz_copyright();
-
-MCNAPI ::std::add_lvalue_reference_t<char const[79]> zip_copyright();
+MCNAPI ::std::unique_ptr<::GameTextInput>& s_gameTextInput();
 #endif
 // NOLINTEND

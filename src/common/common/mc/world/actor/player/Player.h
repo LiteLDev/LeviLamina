@@ -251,13 +251,7 @@ public:
     public:
         // special member functions without symbols
         // NOLINTBEGIN
-#if !defined(LL_PLAT_A)
         FixedSpawnPositionData(::Vec3 const&, ::PlayerSpawnFallbackType);
-#endif
-
-#if defined(LL_PLAT_A)
-        FixedSpawnPositionData(::Vec3 const&, ::PlayerSpawnFallbackType const);
-#endif
         // NOLINTEND
 
     public:
@@ -562,13 +556,7 @@ public:
 
     virtual bool isAutoJumpEnabled() const;
 
-#if !defined(LL_PLAT_A)
     virtual ::Vec3 getInterpolatedRidingOffset(float, int) const /*override*/;
-#endif
-
-#if defined(LL_PLAT_A)
-    virtual ::Vec3 getInterpolatedRidingOffset(float, int const) const /*override*/;
-#endif
 
     virtual void passengerTick() /*override*/;
 
@@ -586,13 +574,7 @@ public:
 
     virtual void clearVanishEnchantedItemsOnDeath() /*override*/;
 
-#if !defined(LL_PLAT_A)
     virtual bool drop(::ItemStack const& item, bool randomly) /*override*/;
-#endif
-
-#if defined(LL_PLAT_A)
-    virtual bool drop(::ItemStack const& item, bool const randomly) /*override*/;
-#endif
 
     virtual void resetRot();
 
@@ -642,30 +624,13 @@ public:
 
     virtual void openInventory();
 
-#if !defined(LL_PLAT_A)
     virtual void displayChatMessage(
         ::std::string const&           author,
         ::std::string const&           message,
         ::std::optional<::std::string> filteredMessage
     );
-#endif
 
-#if defined(LL_PLAT_A)
-    virtual void displayChatMessage(
-        ::std::string const&                 author,
-        ::std::string const&                 message,
-        ::std::optional<::std::string> const filteredMessage
-    );
-#endif
-
-#if !defined(LL_PLAT_A)
     virtual void displayClientMessage(::std::string const& message, ::std::optional<::std::string> filteredMessage);
-#endif
-
-#if defined(LL_PLAT_A)
-    virtual void
-    displayClientMessage(::std::string const& message, ::std::optional<::std::string> const filteredMessage);
-#endif
 
     virtual void displayTextObjectMessage(
         ::TextObjectRoot const& textObject,
@@ -685,7 +650,6 @@ public:
         ::std::string const& platformId
     );
 
-#if !defined(LL_PLAT_A)
     virtual void displayWhisperMessage(
         ::std::string const&           author,
         ::std::string const&           message,
@@ -693,17 +657,6 @@ public:
         ::std::string const&           xuid,
         ::std::string const&           platformId
     );
-#endif
-
-#if defined(LL_PLAT_A)
-    virtual void displayWhisperMessage(
-        ::std::string const&                 author,
-        ::std::string const&                 message,
-        ::std::optional<::std::string> const filteredMessage,
-        ::std::string const&                 xuid,
-        ::std::string const&                 platformId
-    );
-#endif
 
     virtual float getShadowRadius() const /*override*/;
 
@@ -721,13 +674,7 @@ public:
 
     virtual void openSign(::BlockPos const& position, bool isFrontSide);
 
-#if !defined(LL_PLAT_A)
     virtual void playEmote(::std::string const& pieceId, bool playChatMessage);
-#endif
-
-#if defined(LL_PLAT_A)
-    virtual void playEmote(::std::string const& pieceId, bool const playChatMessage);
-#endif
 
     virtual bool isSilentObserver() const /*override*/;
 
@@ -940,9 +887,7 @@ public:
 
 #if !defined(LL_PLAT_S)
     MCNAPI void _enterBedSleepState(::BlockPos const& bedBlockPos, float sleepOffset);
-#endif
 
-#if defined(LL_PLAT_C)
     MCNAPI bool _findFallbackSpawnPosition(
         ::Vec3&                                        spawnPosition,
         ::std::vector<::gsl::not_null<::BlockSource*>> regions,
@@ -952,13 +897,6 @@ public:
 #endif
 
 #if defined(LL_PLAT_A)
-    MCNAPI bool _findFallbackSpawnPosition(
-        ::Vec3&                                        spawnPosition,
-        ::std::vector<::gsl::not_null<::BlockSource*>> regions,
-        uint const                                     maxDistance,
-        bool const                                     checkStoredFallback
-    );
-
     MCNAPI void _fireWillChangeDimension();
 
     MCNAPI void _handleHandSlotItemInteractText();
@@ -971,7 +909,7 @@ public:
     MCNAPI void _setPlayerGameType(::GameType gameType);
 
 #if defined(LL_PLAT_A)
-    MCNAPI void _setPreDimensionTransferSpawnPosition(::Vec3 const pos);
+    MCNAPI void _setPreDimensionTransferSpawnPosition(::Vec3 pos);
 
     MCNAPI void _setStartedBlockingTimeStamp(int64 timeStamp);
 #endif
@@ -1159,13 +1097,7 @@ public:
 
     LL_PLATVAL_CA(MCAPI, MCNAPI) int getItemCooldownLeft(::HashedString const& category) const;
 
-#if !defined(LL_PLAT_A)
     MCNAPI int getItemCooldownLeft(uint64 categoryHash) const;
-#endif
-
-#if defined(LL_PLAT_A)
-    MCNAPI int getItemCooldownLeft(uint64 const categoryHash) const;
-#endif
 
 #if !defined(LL_PLAT_S)
     MCNAPI float getItemCooldownProgress(::HashedString const& category) const;
@@ -1383,7 +1315,7 @@ public:
     );
 
 #if defined(LL_PLAT_A)
-    MCNAPI void queueOnScreenTextureAnimation(uint const effectID);
+    MCNAPI void queueOnScreenTextureAnimation(uint effectID);
 #endif
 
 #if !defined(LL_PLAT_S)
@@ -1427,7 +1359,7 @@ public:
 #if defined(LL_PLAT_A)
     MCNAPI void setBlastFurnaceOptions(::FurnaceOptions const& options);
 
-    MCNAPI void setBlockRespawnUntilClientMessage(bool const val);
+    MCNAPI void setBlockRespawnUntilClientMessage(bool val);
 
     MCNAPI void setChatMessagePrefix(::std::optional<::std::string> prefix);
 
@@ -1469,7 +1401,7 @@ public:
     LL_PLATVAL_CA(MCAPI, MCNAPI) void setName(::std::string const& newName);
 
 #if defined(LL_PLAT_A)
-    MCNAPI void setPlatform(::BuildPlatform const platform);
+    MCNAPI void setPlatform(::BuildPlatform platform);
 
     MCNAPI void setPlatformOnlineId(::std::string const& platformOnlineId);
 
@@ -1690,13 +1622,7 @@ public:
 
     MCNAPI bool $isAutoJumpEnabled() const;
 
-#if !defined(LL_PLAT_A)
     MCNAPI ::Vec3 $getInterpolatedRidingOffset(float, int) const;
-#endif
-
-#if defined(LL_PLAT_A)
-    MCNAPI ::Vec3 $getInterpolatedRidingOffset(float, int const) const;
-#endif
 
     MCNAPI void $passengerTick();
 
@@ -1714,13 +1640,7 @@ public:
 
     MCNAPI void $clearVanishEnchantedItemsOnDeath();
 
-#if !defined(LL_PLAT_A)
-    MCAPI bool $drop(::ItemStack const& item, bool randomly);
-#endif
-
-#if defined(LL_PLAT_A)
-    MCNAPI bool $drop(::ItemStack const& item, bool const randomly);
-#endif
+    LL_PLATVAL_CA(MCAPI, MCNAPI) bool $drop(::ItemStack const& item, bool randomly);
 
     MCNAPI void $resetRot();
 
@@ -1773,30 +1693,13 @@ public:
 
     MCNAPI void $openInventory();
 
-#if !defined(LL_PLAT_A)
     MCNAPI void $displayChatMessage(
         ::std::string const&           author,
         ::std::string const&           message,
         ::std::optional<::std::string> filteredMessage
     );
-#endif
 
-#if defined(LL_PLAT_A)
-    MCNAPI void $displayChatMessage(
-        ::std::string const&                 author,
-        ::std::string const&                 message,
-        ::std::optional<::std::string> const filteredMessage
-    );
-#endif
-
-#if !defined(LL_PLAT_A)
     MCNAPI void $displayClientMessage(::std::string const& message, ::std::optional<::std::string> filteredMessage);
-#endif
-
-#if defined(LL_PLAT_A)
-    MCNAPI void
-    $displayClientMessage(::std::string const& message, ::std::optional<::std::string> const filteredMessage);
-#endif
 
     MCNAPI void $displayTextObjectMessage(
         ::TextObjectRoot const& textObject,
@@ -1816,7 +1719,6 @@ public:
         ::std::string const& platformId
     );
 
-#if !defined(LL_PLAT_A)
     MCNAPI void $displayWhisperMessage(
         ::std::string const&           author,
         ::std::string const&           message,
@@ -1824,17 +1726,6 @@ public:
         ::std::string const&           xuid,
         ::std::string const&           platformId
     );
-#endif
-
-#if defined(LL_PLAT_A)
-    MCNAPI void $displayWhisperMessage(
-        ::std::string const&                 author,
-        ::std::string const&                 message,
-        ::std::optional<::std::string> const filteredMessage,
-        ::std::string const&                 xuid,
-        ::std::string const&                 platformId
-    );
-#endif
 
     MCNAPI float $getShadowRadius() const;
 
@@ -1855,13 +1746,7 @@ public:
 
     MCNAPI void $openSign(::BlockPos const& position, bool isFrontSide);
 
-#if !defined(LL_PLAT_A)
     MCNAPI void $playEmote(::std::string const& pieceId, bool playChatMessage);
-#endif
-
-#if defined(LL_PLAT_A)
-    MCNAPI void $playEmote(::std::string const& pieceId, bool const playChatMessage);
-#endif
 
     MCNAPI bool $isSilentObserver() const;
 

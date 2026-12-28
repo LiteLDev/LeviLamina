@@ -55,7 +55,7 @@ public:
     // member functions
     // NOLINTBEGIN
 #if defined(LL_PLAT_A)
-    MCNAPI CrystalClusterBlock(::std::string const& nameId, int const id, int const height, int const aabbOffset);
+    MCNAPI CrystalClusterBlock(::std::string const& nameId, int id, int height, int aabbOffset);
 #endif
 
     MCNAPI void tick(::BlockEvents::BlockQueuedTickEvent& eventData) const;
@@ -79,7 +79,7 @@ public:
     // constructor thunks
     // NOLINTBEGIN
 #if defined(LL_PLAT_A)
-    MCNAPI void* $constructor(::std::string const& nameId, int const id, int const height, int const aabbOffset);
+    MCNAPI void* $constructor(::std::string const& nameId, int id, int height, int aabbOffset);
 #endif
     // NOLINTEND
 

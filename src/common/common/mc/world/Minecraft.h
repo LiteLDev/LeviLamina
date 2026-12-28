@@ -174,14 +174,9 @@ public:
 
     MCNAPI void configureGameTest(::Level& level, ::Experiments const& experiments);
 
-#if !defined(LL_PLAT_A)
     MCNAPI void disconnectClient(::NetworkIdentifier const& id, ::Connection::DisconnectFailReason disconnectReason);
-#endif
 
 #if defined(LL_PLAT_A)
-    MCNAPI void
-    disconnectClient(::NetworkIdentifier const& id, ::Connection::DisconnectFailReason const disconnectReason);
-
     MCNAPI void earlyShutdownMainThread(::Level* level);
 
     MCNAPI ::Bedrock::NonOwnerPointer<::NetEventCallback> getClientNetworkHandler();

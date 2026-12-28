@@ -36,7 +36,7 @@ public:
 
     MCNAPI explicit RecipeIngredient(::ReadOnlyBinaryStream& stream);
 
-    MCNAPI RecipeIngredient(::std::string_view const item, int auxValue, ushort stackSize);
+    MCNAPI RecipeIngredient(::std::string_view item, int auxValue, ushort stackSize);
 
     MCNAPI bool isEmpty() const;
 #endif
@@ -86,7 +86,7 @@ public:
 
     MCNAPI void* $constructor(::ReadOnlyBinaryStream& stream);
 
-    MCNAPI void* $constructor(::std::string_view const item, int auxValue, ushort stackSize);
+    MCNAPI void* $constructor(::std::string_view item, int auxValue, ushort stackSize);
 #endif
     // NOLINTEND
 

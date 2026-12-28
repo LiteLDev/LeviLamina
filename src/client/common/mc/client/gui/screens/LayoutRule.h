@@ -26,7 +26,6 @@ public:
 public:
     // member functions
     // NOLINTBEGIN
-#if defined(LL_PLAT_C)
     MCNAPI void addAnchorTerm(
         ::UIControl&         relativeTo,
         ::LayoutVariableType type,
@@ -34,17 +33,6 @@ public:
         float                signFactor,
         ::LayoutRuleTermType termType
     );
-#endif
-
-#if defined(LL_PLAT_A)
-    MCNAPI void addAnchorTerm(
-        ::UIControl&               relativeTo,
-        ::LayoutVariableType const type,
-        ::ui::AnchorPoint const    anchorPoint,
-        float const                signFactor,
-        ::LayoutRuleTermType       termType
-    );
-#endif
 
     MCNAPI void
     addAxisOffsetTerms(::UIControl& relativeTo, ::UIControl& control, ::std::vector<::ui::AxisOffset> const& offsets);

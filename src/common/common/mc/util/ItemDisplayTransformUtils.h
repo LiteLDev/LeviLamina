@@ -27,7 +27,7 @@ MCNAPI ::Matrix constructFlatItemTransform(
 );
 #endif
 
-#if defined(LL_PLAT_C)
+#if !defined(LL_PLAT_S)
 MCNAPI ::Matrix constructTransform(
     ::ItemTransformType type,
     ::Vec3              translation,
@@ -35,17 +35,6 @@ MCNAPI ::Matrix constructTransform(
     ::Vec3 const&       scale,
     ::Vec3              rotationPivot,
     ::Vec3              scalePivot
-);
-#endif
-
-#if defined(LL_PLAT_A)
-MCNAPI ::Matrix constructTransform(
-    ::ItemTransformType const type,
-    ::Vec3                    translation,
-    ::Vec3                    rotation,
-    ::Vec3 const&             scale,
-    ::Vec3                    rotationPivot,
-    ::Vec3                    scalePivot
 );
 #endif
 // NOLINTEND

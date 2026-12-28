@@ -115,22 +115,15 @@ public:
     // NOLINTBEGIN
     MCNAPI CustomCommandRegistry(::ServerScriptManagerEvents& events, ::CommandRegistry& commandRegistry);
 
-#if !defined(LL_PLAT_A)
     MCNAPI ::ScriptModuleMinecraft::CustomCommandRegistry::PendingRegistrations&
     _getOrCreatePendingRegistrationsForPack(::std::string const& packUUID, ::std::string_view newNamespace);
-#endif
-
-#if defined(LL_PLAT_A)
-    MCNAPI ::ScriptModuleMinecraft::CustomCommandRegistry::PendingRegistrations&
-    _getOrCreatePendingRegistrationsForPack(::std::string const& packUUID, ::std::string_view const newNamespace);
-#endif
 
     MCNAPI ::std::optional<::std::string> _tryClaimAlias(::std::string const& commandName);
 
 #if defined(LL_PLAT_A)
     MCNAPI ::std::optional<::ScriptModuleMinecraft::ScriptCustomCommandError> _checkNamespaceConsistency(
         ::ScriptModuleMinecraft::CustomCommandRegistry::PendingRegistrations const& registrations,
-        ::std::string_view const                                                    newNamespace
+        ::std::string_view                                                          newNamespace
     ) const;
 #endif
     // NOLINTEND

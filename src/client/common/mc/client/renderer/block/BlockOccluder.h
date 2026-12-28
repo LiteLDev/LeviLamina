@@ -49,7 +49,7 @@ public:
         ::Block const&,
         ::BlockPos const&,
         ::AABB const&,
-        ::gsl::span<uchar const> const,
+        ::gsl::span<uchar const>,
         bool,
         ::AirAndSimpleBlockBits const*
     );

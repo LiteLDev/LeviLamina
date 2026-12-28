@@ -29,7 +29,7 @@ public:
     // special member functions without symbols
     // NOLINTBEGIN
 #if defined(LL_PLAT_A)
-    RouteAction(::std::string const& route, ::OreUI::RouteHistoryAction const action);
+    RouteAction(::std::string const& route, ::OreUI::RouteHistoryAction action);
 #endif
     // NOLINTEND
 

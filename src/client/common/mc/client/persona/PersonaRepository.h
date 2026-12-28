@@ -209,23 +209,12 @@ public:
         ::std::function<void(::std::string const&)> callback
     ) /*override*/;
 
-#if defined(LL_PLAT_C)
     virtual ::SkinHandle createAStartingPersona(
         ::persona::ProfileType                      profileType,
         ::std::string const&                        playFabId,
         uint                                        defaultAppearanceIndex,
         ::std::function<void(::std::string const&)> callback
     ) /*override*/;
-#endif
-
-#if defined(LL_PLAT_A)
-    virtual ::SkinHandle createAStartingPersona(
-        ::persona::ProfileType                      profileType,
-        ::std::string const&                        playFabId,
-        uint const                                  defaultAppearanceIndex,
-        ::std::function<void(::std::string const&)> callback
-    ) /*override*/;
-#endif
 
     virtual ::SkinHandle createAStartingPersona(
         ::persona::ProfileType                      profileType,
@@ -255,15 +244,8 @@ public:
     virtual void
     createSplitscreenUser(::std::string xuid, int splitscreenID, ::Json::Value&& appearanceData) /*override*/;
 
-#if defined(LL_PLAT_C)
     virtual ::PersonaAppearance const
     getSplitscreenAppearance(::std::string const& xuid, int controllerID) /*override*/;
-#endif
-
-#if defined(LL_PLAT_A)
-    virtual ::PersonaAppearance const
-    getSplitscreenAppearance(::std::string const& xuid, int const controllerID) /*override*/;
-#endif
 
     virtual void saveSplitscreenAppearanceData(
         ::std::string const& xuid,
@@ -273,19 +255,10 @@ public:
 
     virtual void loadDefaultCharactersIfNeeded() /*override*/;
 
-#if defined(LL_PLAT_C)
     virtual void addToOfflinePersonaCatalogMap(
         ::persona::PieceOfferWrapper const& personaOffer,
         ::std::string                       playfabId
     ) /*override*/;
-#endif
-
-#if defined(LL_PLAT_A)
-    virtual void addToOfflinePersonaCatalogMap(
-        ::persona::PieceOfferWrapper const& personaOffer,
-        ::std::string const                 playfabId
-    ) /*override*/;
-#endif
 
     virtual ::std::vector<::std::string> const
     getAllPiecesFromOfflineMapForPlayfabId(::std::string const& playfabId) const /*override*/;
@@ -312,7 +285,6 @@ public:
 
     virtual void removeCharacter(::persona::PersonaCharacterHandle const& handle) /*override*/;
 
-#if defined(LL_PLAT_C)
     virtual void changePiece(
         ::persona::PersonaCharacterHandle const& currentCharacter,
         ::SharedTypes::persona::PieceType        pieceType,
@@ -322,19 +294,6 @@ public:
         ::SharedTypes::persona::PieceSide        side,
         ::std::function<void(bool)>              callback
     ) /*override*/;
-#endif
-
-#if defined(LL_PLAT_A)
-    virtual void changePiece(
-        ::persona::PersonaCharacterHandle const& currentCharacter,
-        ::SharedTypes::persona::PieceType const  pieceType,
-        ::mce::UUID const&                       pieceId,
-        ::std::string const&                     productId,
-        ::persona::FreeItemState const&          freeItemState,
-        ::SharedTypes::persona::PieceSide        side,
-        ::std::function<void(bool)>              callback
-    ) /*override*/;
-#endif
 
     virtual void changePieces(
         ::persona::PersonaCharacterHandle const&       currentCharacter,
@@ -342,23 +301,12 @@ public:
         ::std::function<void(bool)>                    callback
     ) /*override*/;
 
-#if defined(LL_PLAT_C)
     virtual void removePieceByType(
         ::persona::PersonaCharacterHandle const& currentCharacter,
         ::SharedTypes::persona::PieceType        pieceTypeToRemove,
         ::SharedTypes::persona::PieceSide        side,
         ::std::function<void(bool)>              callback
     ) /*override*/;
-#endif
-
-#if defined(LL_PLAT_A)
-    virtual void removePieceByType(
-        ::persona::PersonaCharacterHandle const& currentCharacter,
-        ::SharedTypes::persona::PieceType const  pieceTypeToRemove,
-        ::SharedTypes::persona::PieceSide const  side,
-        ::std::function<void(bool)>              callback
-    ) /*override*/;
-#endif
 
     virtual void changeEmote(
         ::persona::PersonaCharacterHandle const& currentCharacter,
@@ -395,7 +343,6 @@ public:
         ::std::function<void(bool)>                 callback
     ) /*override*/;
 
-#if defined(LL_PLAT_C)
     virtual void changePersonaTintColor(
         ::persona::PersonaCharacterHandle const& currentCharacter,
         ::SharedTypes::persona::PieceType        pieceType,
@@ -403,35 +350,13 @@ public:
         ushort                                   channel,
         ::std::function<void(bool)>              callback
     ) /*override*/;
-#endif
 
-#if defined(LL_PLAT_A)
-    virtual void changePersonaTintColor(
-        ::persona::PersonaCharacterHandle const& currentCharacter,
-        ::SharedTypes::persona::PieceType const  pieceType,
-        ::mce::Color const&                      color,
-        ushort                                   channel,
-        ::std::function<void(bool)>              callback
-    ) /*override*/;
-#endif
-
-#if defined(LL_PLAT_C)
     virtual void changePersonaTintColors(
         ::persona::PersonaCharacterHandle const&          currentCharacter,
         ::SharedTypes::persona::PieceType                 pieceType,
         ::std::vector<::persona::color::ColorInfo> const& tintColors,
         ::std::function<void(bool)>                       callback
     ) /*override*/;
-#endif
-
-#if defined(LL_PLAT_A)
-    virtual void changePersonaTintColors(
-        ::persona::PersonaCharacterHandle const&          currentCharacter,
-        ::SharedTypes::persona::PieceType const           pieceType,
-        ::std::vector<::persona::color::ColorInfo> const& tintColors,
-        ::std::function<void(bool)>                       callback
-    ) /*override*/;
-#endif
 
     virtual void savePersonaItems(::persona::PersonaCharacterHandle const& characterHandle) /*override*/;
 
@@ -458,15 +383,8 @@ public:
         ::std::function<void(bool)> callback
     ) /*override*/;
 
-#if defined(LL_PLAT_C)
     virtual ::PersonaPiece const&
     getPieceFromClassicSkin(::std::string const& skinSerializedName, bool reportFailure) const /*override*/;
-#endif
-
-#if defined(LL_PLAT_A)
-    virtual ::PersonaPiece const&
-    getPieceFromClassicSkin(::std::string const& skinSerializedName, bool const reportFailure) const /*override*/;
-#endif
 
     virtual ::persona::PieceHandle getPieceHandle(::std::string const& pieceId) const /*override*/;
 
@@ -655,23 +573,12 @@ public:
         ::std::function<void(::std::string const&)> callback
     );
 
-#if defined(LL_PLAT_C)
     MCNAPI ::SkinHandle $createAStartingPersona(
         ::persona::ProfileType                      profileType,
         ::std::string const&                        playFabId,
         uint                                        defaultAppearanceIndex,
         ::std::function<void(::std::string const&)> callback
     );
-#endif
-
-#if defined(LL_PLAT_A)
-    MCNAPI ::SkinHandle $createAStartingPersona(
-        ::persona::ProfileType                      profileType,
-        ::std::string const&                        playFabId,
-        uint const                                  defaultAppearanceIndex,
-        ::std::function<void(::std::string const&)> callback
-    );
-#endif
 
     MCNAPI ::SkinHandle $createAStartingPersona(
         ::persona::ProfileType                      profileType,
@@ -701,28 +608,18 @@ public:
     LL_PLATVAL_SC(MCNAPI, MCAPI)
     void $createSplitscreenUser(::std::string xuid, int splitscreenID, ::Json::Value&& appearanceData);
 
-#if defined(LL_PLAT_C)
-    MCAPI ::PersonaAppearance const $getSplitscreenAppearance(::std::string const& xuid, int controllerID);
-#endif
-
-#if defined(LL_PLAT_A)
-    MCNAPI ::PersonaAppearance const $getSplitscreenAppearance(::std::string const& xuid, int const controllerID);
-#endif
+    LL_PLATVAL_SC(MCNAPI, MCAPI)::PersonaAppearance const $getSplitscreenAppearance(
+        ::std::string const& xuid,
+        int                  controllerID
+    );
 
     MCNAPI void
     $saveSplitscreenAppearanceData(::std::string const& xuid, int splitscreenID, ::Json::Value&& appearanceData);
 
     MCNAPI void $loadDefaultCharactersIfNeeded();
 
-#if defined(LL_PLAT_C)
     MCNAPI void
     $addToOfflinePersonaCatalogMap(::persona::PieceOfferWrapper const& personaOffer, ::std::string playfabId);
-#endif
-
-#if defined(LL_PLAT_A)
-    MCNAPI void
-    $addToOfflinePersonaCatalogMap(::persona::PieceOfferWrapper const& personaOffer, ::std::string const playfabId);
-#endif
 
     MCNAPI ::std::vector<::std::string> const
     $getAllPiecesFromOfflineMapForPlayfabId(::std::string const& playfabId) const;
@@ -748,7 +645,6 @@ public:
 
     MCNAPI void $removeCharacter(::persona::PersonaCharacterHandle const& handle);
 
-#if defined(LL_PLAT_C)
     MCNAPI void $changePiece(
         ::persona::PersonaCharacterHandle const& currentCharacter,
         ::SharedTypes::persona::PieceType        pieceType,
@@ -758,19 +654,6 @@ public:
         ::SharedTypes::persona::PieceSide        side,
         ::std::function<void(bool)>              callback
     );
-#endif
-
-#if defined(LL_PLAT_A)
-    MCNAPI void $changePiece(
-        ::persona::PersonaCharacterHandle const& currentCharacter,
-        ::SharedTypes::persona::PieceType const  pieceType,
-        ::mce::UUID const&                       pieceId,
-        ::std::string const&                     productId,
-        ::persona::FreeItemState const&          freeItemState,
-        ::SharedTypes::persona::PieceSide        side,
-        ::std::function<void(bool)>              callback
-    );
-#endif
 
     MCNAPI void $changePieces(
         ::persona::PersonaCharacterHandle const&       currentCharacter,
@@ -778,23 +661,12 @@ public:
         ::std::function<void(bool)>                    callback
     );
 
-#if defined(LL_PLAT_C)
     MCNAPI void $removePieceByType(
         ::persona::PersonaCharacterHandle const& currentCharacter,
         ::SharedTypes::persona::PieceType        pieceTypeToRemove,
         ::SharedTypes::persona::PieceSide        side,
         ::std::function<void(bool)>              callback
     );
-#endif
-
-#if defined(LL_PLAT_A)
-    MCNAPI void $removePieceByType(
-        ::persona::PersonaCharacterHandle const& currentCharacter,
-        ::SharedTypes::persona::PieceType const  pieceTypeToRemove,
-        ::SharedTypes::persona::PieceSide const  side,
-        ::std::function<void(bool)>              callback
-    );
-#endif
 
     MCNAPI void $changeEmote(
         ::persona::PersonaCharacterHandle const& currentCharacter,
@@ -826,7 +698,6 @@ public:
         ::std::function<void(bool)>                 callback
     );
 
-#if defined(LL_PLAT_C)
     MCNAPI void $changePersonaTintColor(
         ::persona::PersonaCharacterHandle const& currentCharacter,
         ::SharedTypes::persona::PieceType        pieceType,
@@ -834,35 +705,13 @@ public:
         ushort                                   channel,
         ::std::function<void(bool)>              callback
     );
-#endif
 
-#if defined(LL_PLAT_A)
-    MCNAPI void $changePersonaTintColor(
-        ::persona::PersonaCharacterHandle const& currentCharacter,
-        ::SharedTypes::persona::PieceType const  pieceType,
-        ::mce::Color const&                      color,
-        ushort                                   channel,
-        ::std::function<void(bool)>              callback
-    );
-#endif
-
-#if defined(LL_PLAT_C)
     MCNAPI void $changePersonaTintColors(
         ::persona::PersonaCharacterHandle const&          currentCharacter,
         ::SharedTypes::persona::PieceType                 pieceType,
         ::std::vector<::persona::color::ColorInfo> const& tintColors,
         ::std::function<void(bool)>                       callback
     );
-#endif
-
-#if defined(LL_PLAT_A)
-    MCNAPI void $changePersonaTintColors(
-        ::persona::PersonaCharacterHandle const&          currentCharacter,
-        ::SharedTypes::persona::PieceType const           pieceType,
-        ::std::vector<::persona::color::ColorInfo> const& tintColors,
-        ::std::function<void(bool)>                       callback
-    );
-#endif
 
     MCNAPI void $savePersonaItems(::persona::PersonaCharacterHandle const& characterHandle);
 
@@ -887,15 +736,8 @@ public:
         ::std::function<void(bool)> callback
     );
 
-#if defined(LL_PLAT_C)
     MCNAPI ::PersonaPiece const&
     $getPieceFromClassicSkin(::std::string const& skinSerializedName, bool reportFailure) const;
-#endif
-
-#if defined(LL_PLAT_A)
-    MCNAPI ::PersonaPiece const&
-    $getPieceFromClassicSkin(::std::string const& skinSerializedName, bool const reportFailure) const;
-#endif
 
     MCNAPI ::persona::PieceHandle $getPieceHandle(::std::string const& pieceId) const;
 

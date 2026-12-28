@@ -35,6 +35,7 @@ MCNAPI void ProcessNetworkPacket(
     uint64                   timeRead,
     ::RakNet::BitStream&     updateBitStream
 );
+#endif
 
 MCNAPI bool ProcessOfflineNetworkPacket(
     ::RakNet::SystemAddress  systemAddress,
@@ -45,19 +46,6 @@ MCNAPI bool ProcessOfflineNetworkPacket(
     bool*                    isOfflineMessage,
     uint64                   timeRead
 );
-#endif
-
-#if defined(LL_PLAT_A)
-MCNAPI bool ProcessOfflineNetworkPacket(
-    ::RakNet::SystemAddress  systemAddress,
-    char const*              data,
-    int const                length,
-    ::RakNet::RakPeer*       rakPeer,
-    ::RakNet::RakNetSocket2* rakNetSocket,
-    bool*                    isOfflineMessage,
-    uint64                   timeRead
-);
-#endif
 
 #if !defined(LL_PLAT_A)
 MCNAPI uint UpdateNetworkLoop(void* arguments);

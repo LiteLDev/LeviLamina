@@ -52,7 +52,7 @@ public:
 
     MCNAPI void frameUpdate(::FrameUpdateContext& frameUpdateContext);
 
-    MCNAPI ::FlipbookTexture const* getTickingTexture(uint64 const index) const;
+    MCNAPI ::FlipbookTexture const* getTickingTexture(uint64 index) const;
 
     MCNAPI uint64 getTickingTextureCount() const;
 

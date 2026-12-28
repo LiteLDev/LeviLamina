@@ -95,7 +95,7 @@ public:
 
     MCNAPI float getFriction() const;
 
-    MCNAPI ::VoxelShapes::RegistryHandle getOcclusionFaceShapeHandle(uchar const face) const;
+    MCNAPI ::VoxelShapes::RegistryHandle getOcclusionFaceShapeHandle(uchar face) const;
 
     MCNAPI ::VoxelShapes::RegistryHandle getOcclusionShapeHandle() const;
 

@@ -27,7 +27,7 @@ MCNAPI bool isUsingEnvironmentalTextMaterial(
 );
 
 MCNAPI bool isUsingNametagMaterial(
-    uint64 const                                                 materialNameHash,
+    uint64                                                       materialNameHash,
     ::ServiceReference<::mce::framebuilder::FrameBuilder> const& frameBuilder
 );
 
@@ -42,7 +42,7 @@ MCNAPI ::std::optional<::mce::Font::RenderingParameters> tryGetRenderingParamete
     ::Font const&          font,
     ::ScreenContext const& screenContext,
     int                    glyphSheet,
-    float const            guiScale,
+    float                  guiScale,
     ::mce::Color const&    textColor,
     bool                   hasShadow,
     uint                   textureWidth,

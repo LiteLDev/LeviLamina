@@ -23,7 +23,7 @@ public:
 
     MCNAPI BufferSpan(::cg::BufferDescription const& bufferDescription, ::std::optional<uchar const*> data);
 
-    MCNAPI BufferSpan(uint const stride, uint const count, ::std::optional<uchar const*> data);
+    MCNAPI BufferSpan(uint stride, uint count, ::std::optional<uchar const*> data);
 
     MCNAPI ::gsl::span<uchar const> getSpan() const;
 #endif
@@ -49,7 +49,7 @@ public:
 
     MCNAPI void* $constructor(::cg::BufferDescription const& bufferDescription, ::std::optional<uchar const*> data);
 
-    MCNAPI void* $constructor(uint const stride, uint const count, ::std::optional<uchar const*> data);
+    MCNAPI void* $constructor(uint stride, uint count, ::std::optional<uchar const*> data);
 #endif
     // NOLINTEND
 };

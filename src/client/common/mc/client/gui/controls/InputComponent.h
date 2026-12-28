@@ -95,23 +95,11 @@ public:
     MCNAPI explicit InputComponent(::UIControl& owner);
 #endif
 
-#if defined(LL_PLAT_C)
     MCNAPI ::InputComponent::PressType
     _detectDoubleClick(uint buttonId, ::ButtonState state, ::glm::vec2 const& pointerPosition, bool isTTSTouchEnabled);
-#endif
-
-#if defined(LL_PLAT_A)
-    MCNAPI ::InputComponent::PressType _detectDoubleClick(
-        uint               buttonId,
-        ::ButtonState      state,
-        ::glm::vec2 const& pointerPosition,
-        bool const         isTTSTouchEnabled
-    );
-#endif
 
     MCNAPI bool _getContentPanelHover(::glm::vec2 const& pointerPosition);
 
-#if defined(LL_PLAT_C)
     MCNAPI bool _sendButtonScreenEvent(
         ::ScreenInputContext&        context,
         ::ScreenButtonMapping const& buttonMapping,
@@ -121,19 +109,6 @@ public:
         ::UIAnimationController&     animationController,
         ::InputMode                  inputMode
     );
-#endif
-
-#if defined(LL_PLAT_A)
-    MCNAPI bool _sendButtonScreenEvent(
-        ::ScreenInputContext&        context,
-        ::ScreenButtonMapping const& buttonMapping,
-        ::ButtonState const          state,
-        ::glm::vec2 const&           pointerPosition,
-        ::VisualTree&                visualTree,
-        ::UIAnimationController&     animationController,
-        ::InputMode const            inputMode
-    );
-#endif
 
     MCNAPI bool _sendHoverScreenEvent(
         ::ScreenInputContext&    context,
@@ -166,17 +141,17 @@ public:
 
 #if defined(LL_PLAT_A)
     MCNAPI void addButtonMapping(
-        uint const                              fromButtonId,
-        uint const                              toButtonId,
-        ::ButtonMappingType const               mappingType,
-        ::ScreenEventScope const                scope,
-        bool const                              buttonUpRightOfFirstRefusal,
-        bool const                              handleSelect,
-        bool const                              handleDeselect,
-        bool const                              alternateInputScope,
-        bool const                              consumeEvent,
-        ::ButtonMappingInputModeCondition const inputModeCondition,
-        bool const                              ignoreInputScope
+        uint                              fromButtonId,
+        uint                              toButtonId,
+        ::ButtonMappingType               mappingType,
+        ::ScreenEventScope                scope,
+        bool                              buttonUpRightOfFirstRefusal,
+        bool                              handleSelect,
+        bool                              handleDeselect,
+        bool                              alternateInputScope,
+        bool                              consumeEvent,
+        ::ButtonMappingInputModeCondition inputModeCondition,
+        bool                              ignoreInputScope
     );
 
     MCNAPI void addHoverButtonMapping(uint toButtonId, ::ScreenEventScope scope);
@@ -192,7 +167,7 @@ public:
         ::ButtonState      state,
         ::glm::vec2 const& pointerPosition,
         ::InputMode,
-        bool const isTTSTouchEnabled
+        bool isTTSTouchEnabled
     );
 
     MCNAPI bool getAlwaysListensToInput() const;
@@ -206,8 +181,7 @@ public:
     MCNAPI bool getPreventsTouchControls() const;
 #endif
 
-#if defined(LL_PLAT_C)
-    MCAPI ::ButtonHandleResult handleButtonEvent(
+    LL_PLATVAL_SC(MCNAPI, MCAPI)::ButtonHandleResult handleButtonEvent(
         ::VisualTree&            visualTree,
         ::UIAnimationController& animationController,
         ::ScreenInputContext&    context,
@@ -217,20 +191,6 @@ public:
         ::InputMode              inputMode,
         bool                     isTTSTouchEnabled
     );
-#endif
-
-#if defined(LL_PLAT_A)
-    MCNAPI ::ButtonHandleResult handleButtonEvent(
-        ::VisualTree&            visualTree,
-        ::UIAnimationController& animationController,
-        ::ScreenInputContext&    context,
-        uint                     buttonId,
-        ::ButtonState            state,
-        ::glm::vec2 const&       pointerPosition,
-        ::InputMode              inputMode,
-        bool const               isTTSTouchEnabled
-    );
-#endif
 
     MCNAPI bool handleControllerDirection(
         ::VisualTree&            visualTree,
@@ -274,7 +234,7 @@ public:
 
     MCNAPI void setAlwaysHandlePointer(bool enabled);
 
-    MCNAPI void setAlwaysListensToInput(bool const enabled);
+    MCNAPI void setAlwaysListensToInput(bool enabled);
 
     MCNAPI void setConsumeHoverEvents(bool consumeHoverEvents);
 

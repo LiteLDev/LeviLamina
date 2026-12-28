@@ -134,7 +134,6 @@ public:
 public:
     // member functions
     // NOLINTBEGIN
-#if !defined(LL_PLAT_A)
     MCNAPI ScriptItemCustomComponentRegistry(
         ::ServerScriptManagerEvents&      events,
         ::ScriptDeferredEventCoordinator& deferredEventCoordinator,
@@ -142,17 +141,6 @@ public:
         ::std::unique_ptr<::ScriptModuleMinecraft::IScriptItemCustomComponentSignalCollection>&& signals,
         ::ScriptModuleMinecraft::ScriptCustomComponentParameterCache&                            parameterCache
     );
-#endif
-
-#if defined(LL_PLAT_A)
-    MCNAPI ScriptItemCustomComponentRegistry(
-        ::ServerScriptManagerEvents&      events,
-        ::ScriptDeferredEventCoordinator& deferredEventCoordinator,
-        ::ItemRegistryRef const           itemRegistry,
-        ::std::unique_ptr<::ScriptModuleMinecraft::IScriptItemCustomComponentSignalCollection>&& signals,
-        ::ScriptModuleMinecraft::ScriptCustomComponentParameterCache&                            parameterCache
-    );
-#endif
 
     MCNAPI void _subscribeItemsToComponents();
 
@@ -187,7 +175,6 @@ public:
 public:
     // constructor thunks
     // NOLINTBEGIN
-#if !defined(LL_PLAT_A)
     MCNAPI void* $constructor(
         ::ServerScriptManagerEvents&      events,
         ::ScriptDeferredEventCoordinator& deferredEventCoordinator,
@@ -195,17 +182,6 @@ public:
         ::std::unique_ptr<::ScriptModuleMinecraft::IScriptItemCustomComponentSignalCollection>&& signals,
         ::ScriptModuleMinecraft::ScriptCustomComponentParameterCache&                            parameterCache
     );
-#endif
-
-#if defined(LL_PLAT_A)
-    MCNAPI void* $constructor(
-        ::ServerScriptManagerEvents&      events,
-        ::ScriptDeferredEventCoordinator& deferredEventCoordinator,
-        ::ItemRegistryRef const           itemRegistry,
-        ::std::unique_ptr<::ScriptModuleMinecraft::IScriptItemCustomComponentSignalCollection>&& signals,
-        ::ScriptModuleMinecraft::ScriptCustomComponentParameterCache&                            parameterCache
-    );
-#endif
     // NOLINTEND
 
 public:

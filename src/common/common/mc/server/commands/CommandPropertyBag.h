@@ -28,13 +28,7 @@ public:
     MCNAPI void set(::std::string const& key, ::Json::Value const& val);
 #endif
 
-#if !defined(LL_PLAT_A)
     MCNAPI void set(::std::string const& key, ::Vec3 size);
-#endif
-
-#if defined(LL_PLAT_A)
-    MCNAPI void set(::std::string const& key, ::Vec3 const size);
-#endif
     // NOLINTEND
 
 public:

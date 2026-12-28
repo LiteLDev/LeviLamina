@@ -409,7 +409,7 @@ public:
 #endif
 
 #if defined(LL_PLAT_A)
-    MCNAPI int addRequestToFilterString(::std::string const& stringToFilter, ::TextProcessingEventOrigin const origin);
+    MCNAPI int addRequestToFilterString(::std::string const& stringToFilter, ::TextProcessingEventOrigin origin);
 #endif
 
 #if !defined(LL_PLAT_S)

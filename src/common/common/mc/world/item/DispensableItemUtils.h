@@ -29,8 +29,8 @@ MCNAPI bool canDispenseToNonPlayerHumanoids(::Mob const& mob);
 
 LL_PLATVAL_CA(MCAPI, MCNAPI) void spawnLoot(::Level& level, ::Actor& actor, ::std::string const& lootTable);
 
-#if !defined(LL_PLAT_A)
-MCAPI bool tryDispenseEquipment(
+LL_PLATVAL_CA(MCAPI, MCNAPI)
+bool tryDispenseEquipment(
     ::BlockSource&                            region,
     ::Container&                              container,
     int                                       slot,
@@ -39,25 +39,14 @@ MCAPI bool tryDispenseEquipment(
     ::brstd::function_ref<bool(::Mob const&)> canDispenseTo,
     bool                                      canReplaceEquipment
 );
-#endif
 
 #if defined(LL_PLAT_A)
-MCNAPI bool tryDispenseEquipment(
-    ::BlockSource&                                  region,
-    ::Container&                                    container,
-    int const                                       slot,
-    ::BlockPos const                                pos,
-    ::SharedTypes::Legacy::EquipmentSlot const      equipmentSlot,
-    ::brstd::function_ref<bool(::Mob const&)> const canDispenseTo,
-    bool                                            canReplaceEquipment
-);
-
 MCNAPI bool tryDispenseArmor(
-    ::BlockSource&                         region,
-    ::Container&                           container,
-    int const                              slot,
-    ::BlockPos const                       pos,
-    ::SharedTypes::Legacy::ArmorSlot const armorSlot
+    ::BlockSource&                   region,
+    ::Container&                     container,
+    int                              slot,
+    ::BlockPos                       pos,
+    ::SharedTypes::Legacy::ArmorSlot armorSlot
 );
 #endif
 // NOLINTEND

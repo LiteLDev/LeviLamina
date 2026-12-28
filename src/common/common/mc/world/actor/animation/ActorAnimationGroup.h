@@ -54,7 +54,7 @@ public:
     MCNAPI ::std::unordered_map<::HashedString, ::std::shared_ptr<::ActorAnimationInfo>> const& getAnimations() const;
 #endif
 
-#if defined(LL_PLAT_C)
+#if !defined(LL_PLAT_S)
     MCNAPI void loadActorAnimation(
         ::std::string const&      fileData,
         ::Core::Path const&       filenameWithExtension,
@@ -64,21 +64,7 @@ public:
         bool                      isPersonaPack,
         ::std::string const&      personaPieceId
     );
-#endif
 
-#if defined(LL_PLAT_A)
-    MCNAPI void loadActorAnimation(
-        ::std::string const&      fileData,
-        ::Core::Path const&       filenameWithExtension,
-        ::PackStats&              stats,
-        ::MinEngineVersion const& minEngineVersion,
-        ::CurrentCmdVersion const packCommandVersion,
-        bool                      isPersonaPack,
-        ::std::string const&      personaPieceId
-    );
-#endif
-
-#if !defined(LL_PLAT_S)
     MCNAPI void loadActorAnimationsAsync(
         ::ResourcePackManager&                               resourcePackManager,
         ::Bedrock::NotNullNonOwnerPtr<::ResourceLoadManager> resourceLoadManager

@@ -15,12 +15,6 @@ public:
     // NOLINTBEGIN
     CompletedUsingItemPacketPayload() = default;
 
-#if !defined(LL_PLAT_A)
     CompletedUsingItemPacketPayload(short, int);
-#endif
-
-#if defined(LL_PLAT_A)
-    CompletedUsingItemPacketPayload(short const, int const);
-#endif
     // NOLINTEND
 };

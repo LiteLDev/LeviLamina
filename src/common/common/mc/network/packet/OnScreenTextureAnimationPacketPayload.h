@@ -14,12 +14,6 @@ public:
     // NOLINTBEGIN
     OnScreenTextureAnimationPacketPayload() = default;
 
-#if !defined(LL_PLAT_A)
     explicit OnScreenTextureAnimationPacketPayload(uint);
-#endif
-
-#if defined(LL_PLAT_A)
-    explicit OnScreenTextureAnimationPacketPayload(uint const);
-#endif
     // NOLINTEND
 };

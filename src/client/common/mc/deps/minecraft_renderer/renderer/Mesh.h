@@ -67,47 +67,16 @@ public:
 
     LL_PLATVAL_SC(MCNAPI, MCAPI) Mesh(::mce::Mesh&& c);
 
-#if defined(LL_PLAT_C)
-    MCAPI Mesh(
-        ::std::shared_ptr<::mce::BufferResourceService>& bufferResourceService,
-        ::mce::MeshData&&                                data,
-        bool                                             temporary,
-        ::std::string_view                               debugName
-    );
-#endif
-
-#if defined(LL_PLAT_A)
-    MCNAPI Mesh(
-        ::std::shared_ptr<::mce::BufferResourceService>& bufferResourceService,
-        ::mce::MeshData&&                                data,
-        bool const                                       temporary,
-        ::std::string_view const                         debugName
-    );
-#endif
+    LL_PLATVAL_SC(MCNAPI, MCAPI) Mesh(::std::shared_ptr<::mce::BufferResourceService>& bufferResourceService, ::mce::MeshData&& data, bool temporary, ::std::string_view debugName);
 
     LL_PLATVAL_SC(MCNAPI, MCAPI) ~Mesh();
 
-#if defined(LL_PLAT_C)
     MCNAPI bool _loadBlankData(::mce::BufferResourceService& bufferResourceService, ::std::string_view debugName) const;
-#endif
 
-#if defined(LL_PLAT_A)
-    MCNAPI bool
-    _loadBlankData(::mce::BufferResourceService& bufferResourceService, ::std::string_view const debugName) const;
-#endif
-
-#if defined(LL_PLAT_C)
     MCNAPI bool _loadRawData(::mce::BufferResourceService& bufferResourceService, ::std::string_view debugName) const;
-#endif
-
-#if defined(LL_PLAT_A)
-    MCNAPI bool
-    _loadRawData(::mce::BufferResourceService& bufferResourceService, ::std::string_view const debugName) const;
-#endif
 
     MCNAPI void _move(::mce::Mesh& rhs);
 
-#if defined(LL_PLAT_C)
     MCNAPI void _renderMesh(
         ::mce::MeshContext&       meshContext,
         ::mce::MaterialPtr const& materialPtr,
@@ -120,22 +89,6 @@ public:
         ::mce::IndexBufferContainer const*        overrideIndexBuffer,
         ::std::optional<::dragon::RenderMetadata> renderMetadata
     ) const;
-#endif
-
-#if defined(LL_PLAT_A)
-    MCNAPI void _renderMesh(
-        ::mce::MeshContext&       meshContext,
-        ::mce::MaterialPtr const& materialPtr,
-        ::brstd::static_vector<
-            ::std::variant<::std::monostate, ::mce::TexturePtr, ::mce::ClientTexture, ::mce::ServerTexture>,
-            8> const                              textures,
-        uint                                      startOffset,
-        uint                                      count,
-        ::OffscreenCaptureDescription const&      offscreenCaptureDescription,
-        ::mce::IndexBufferContainer const*        overrideIndexBuffer,
-        ::std::optional<::dragon::RenderMetadata> renderMetadata
-    ) const;
-#endif
 
     MCNAPI bool areBuffersValid() const;
 
@@ -152,7 +105,7 @@ public:
 
     MCNAPI ::mce::VertexLayout const& getVertexLayout() const;
 
-    MCNAPI bool hasField(::mce::VertexField const type) const;
+    MCNAPI bool hasField(::mce::VertexField type) const;
 
     MCNAPI bool isTemporary() const;
 #endif
@@ -189,13 +142,13 @@ public:
 
 #if defined(LL_PLAT_A)
     MCNAPI void renderMesh(
-        ::mce::MeshContext&                                                              meshContext,
-        ::mce::MaterialPtr const&                                                        materialPtr,
-        ::std::initializer_list<::std::reference_wrapper<::mce::TexturePtr const>> const textures,
-        uint                                                                             startOffset,
-        uint                                                                             count,
-        ::OffscreenCaptureDescription const&                                             offscreenCaptureDescription,
-        ::mce::IndexBufferContainer const*                                               overrideIndexBuffer
+        ::mce::MeshContext&                                                        meshContext,
+        ::mce::MaterialPtr const&                                                  materialPtr,
+        ::std::initializer_list<::std::reference_wrapper<::mce::TexturePtr const>> textures,
+        uint                                                                       startOffset,
+        uint                                                                       count,
+        ::OffscreenCaptureDescription const&                                       offscreenCaptureDescription,
+        ::mce::IndexBufferContainer const*                                         overrideIndexBuffer
     ) const;
 #endif
 
@@ -236,33 +189,33 @@ public:
 
 #if defined(LL_PLAT_A)
     MCNAPI void renderMesh(
-        ::mce::MeshContext&                        meshContext,
-        ::mce::MaterialPtr const&                  materialPtr,
-        ::gsl::span<::mce::TexturePtr const> const textures,
-        uint                                       startOffset,
-        uint                                       count,
-        ::OffscreenCaptureDescription const&       offscreenCaptureDescription,
-        ::mce::IndexBufferContainer const*         overrideIndexBuffer
+        ::mce::MeshContext&                  meshContext,
+        ::mce::MaterialPtr const&            materialPtr,
+        ::gsl::span<::mce::TexturePtr const> textures,
+        uint                                 startOffset,
+        uint                                 count,
+        ::OffscreenCaptureDescription const& offscreenCaptureDescription,
+        ::mce::IndexBufferContainer const*   overrideIndexBuffer
     ) const;
 
     MCNAPI void renderMesh(
-        ::mce::MeshContext&                            meshContext,
-        ::mce::MaterialPtr const&                      materialPtr,
-        ::gsl::span<::mce::ClientTexture const*> const textures,
-        uint                                           startOffset,
-        uint                                           count,
-        ::OffscreenCaptureDescription const&           offscreenCaptureDescription,
-        ::mce::IndexBufferContainer const*             overrideIndexBuffer
+        ::mce::MeshContext&                      meshContext,
+        ::mce::MaterialPtr const&                materialPtr,
+        ::gsl::span<::mce::ClientTexture const*> textures,
+        uint                                     startOffset,
+        uint                                     count,
+        ::OffscreenCaptureDescription const&     offscreenCaptureDescription,
+        ::mce::IndexBufferContainer const*       overrideIndexBuffer
     ) const;
 
     MCNAPI void renderMesh(
-        ::mce::MeshContext&                            meshContext,
-        ::mce::MaterialPtr const&                      materialPtr,
-        ::gsl::span<::mce::ServerTexture const*> const textures,
-        uint                                           startOffset,
-        uint                                           count,
-        ::OffscreenCaptureDescription const&           offscreenCaptureDescription,
-        ::mce::IndexBufferContainer const*             overrideIndexBuffer
+        ::mce::MeshContext&                      meshContext,
+        ::mce::MaterialPtr const&                materialPtr,
+        ::gsl::span<::mce::ServerTexture const*> textures,
+        uint                                     startOffset,
+        uint                                     count,
+        ::OffscreenCaptureDescription const&     offscreenCaptureDescription,
+        ::mce::IndexBufferContainer const*       overrideIndexBuffer
     ) const;
 #endif
     // NOLINTEND
@@ -298,23 +251,13 @@ public:
 
     LL_PLATVAL_SC(MCNAPI, MCAPI) void* $constructor(::mce::Mesh&& c);
 
-#if defined(LL_PLAT_C)
-    MCAPI void* $constructor(
+    LL_PLATVAL_SC(MCNAPI, MCAPI)
+    void* $constructor(
         ::std::shared_ptr<::mce::BufferResourceService>& bufferResourceService,
         ::mce::MeshData&&                                data,
         bool                                             temporary,
         ::std::string_view                               debugName
     );
-#endif
-
-#if defined(LL_PLAT_A)
-    MCNAPI void* $constructor(
-        ::std::shared_ptr<::mce::BufferResourceService>& bufferResourceService,
-        ::mce::MeshData&&                                data,
-        bool const                                       temporary,
-        ::std::string_view const                         debugName
-    );
-#endif
     // NOLINTEND
 
 public:

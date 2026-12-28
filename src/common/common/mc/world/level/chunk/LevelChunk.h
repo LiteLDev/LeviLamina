@@ -815,7 +815,6 @@ public:
 
     LL_PLATVAL_CA(MCAPI, MCNAPI) bool serializeBorderBlocks(::IDataOutput& stream) const;
 
-#if !defined(LL_PLAT_A)
     MCNAPI void serializeEntities(
         ::std::string&                              buffer,
         bool                                        markProcessedOnChunkDisard,
@@ -823,17 +822,6 @@ public:
         ::std::function<void(::std::string const&)> addActorKeyCallback,
         ::std::function<void(::std::string const&)> addSerializedActor
     ) const;
-#endif
-
-#if defined(LL_PLAT_A)
-    MCNAPI void serializeEntities(
-        ::std::string&                              buffer,
-        bool const                                  markProcessedOnChunkDisard,
-        ::std::function<void(::std::string const&)> addLiveActorCallback,
-        ::std::function<void(::std::string const&)> addActorKeyCallback,
-        ::std::function<void(::std::string const&)> addSerializedActor
-    ) const;
-#endif
 
     MCNAPI void serializeEntityRemovals(::std::function<void(::std::string const&)> callback);
 

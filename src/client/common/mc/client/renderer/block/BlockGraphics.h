@@ -249,7 +249,7 @@ public:
 #if defined(LL_PLAT_A)
     MCNAPI static ::BlockGraphics const* getForBlock(::BlockType const& block);
 
-    MCNAPI static ::BlockGraphics const* getForBlock(uint const blockID);
+    MCNAPI static ::BlockGraphics const* getForBlock(uint blockID);
 #endif
 
     MCNAPI static ::TextureAtlasItem const& getTextureItem(

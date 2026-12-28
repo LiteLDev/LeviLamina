@@ -122,27 +122,27 @@ public:
 
     MCNAPI void setJumpToBottomOnUpdate(bool jumpToBottomOnUpdate);
 
-    MCNAPI void setScrollBarBottomEventId(uint const eventId);
+    MCNAPI void setScrollBarBottomEventId(uint eventId);
 
     MCNAPI void setScrollBox(::std::weak_ptr<::UIControl> control);
 
     MCNAPI void setScrollContent(::std::weak_ptr<::UIControl> control);
 
-    MCNAPI void setScrollSpeed(float const speed);
+    MCNAPI void setScrollSpeed(float speed);
 
     MCNAPI void setScrollTrack(::std::weak_ptr<::UIControl> control);
 
     MCNAPI void setScrollViewPort(::std::weak_ptr<::UIControl> control);
 
-    MCNAPI void setScrollbarActiveEventId(uint const eventId);
+    MCNAPI void setScrollbarActiveEventId(uint eventId);
 
     MCNAPI void setScrollbarAlwaysVisible(bool scrollbarAlwaysVisible);
 
-    MCNAPI void setScrollbarBoxTrackButton(uint const buttonId);
+    MCNAPI void setScrollbarBoxTrackButton(uint buttonId);
 
-    MCNAPI void setScrollbarReleasedEventId(uint const eventId);
+    MCNAPI void setScrollbarReleasedEventId(uint eventId);
 
-    MCNAPI void setScrollbarTouchButton(uint const buttonId);
+    MCNAPI void setScrollbarTouchButton(uint buttonId);
 
     MCNAPI void setTouchMode(bool touchMode);
 #endif

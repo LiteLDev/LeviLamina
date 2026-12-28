@@ -63,13 +63,7 @@ public:
 
     MCNAPI bool hasLoadedDetails() const;
 
-#if defined(LL_PLAT_C)
     MCNAPI void loadNetworkWorldDetails(::std::string const& id, ::OreUI::NetworkWorldType worldType);
-#endif
-
-#if defined(LL_PLAT_A)
-    MCNAPI void loadNetworkWorldDetails(::std::string const& id, ::OreUI::NetworkWorldType const worldType);
-#endif
     // NOLINTEND
 
 public:

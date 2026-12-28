@@ -89,7 +89,6 @@ public:
         ::ItemStackBase const& itemBeforeBlockBreak
     ) /*override*/;
 
-#if !defined(LL_PLAT_A)
     virtual ::EventResult onBlockDestructionStarted(
         ::Player&         player,
         ::BlockPos const& pos,
@@ -97,22 +96,10 @@ public:
         uchar             face,
         int               previousProgress
     ) /*override*/;
-#endif
-
-#if defined(LL_PLAT_A)
-    virtual ::EventResult onBlockDestructionStarted(
-        ::Player&         player,
-        ::BlockPos const& pos,
-        ::Block const&    hitBlock,
-        uchar const       face,
-        int const         previousProgress
-    ) /*override*/;
-#endif
 
     virtual ::EventResult
     onBlockDestructionStopped(::Player& player, ::BlockPos const& blockPos, int progress) /*override*/;
 
-#if !defined(LL_PLAT_A)
     virtual ::EventResult onBlockDestructionContinued(
         ::Player&         player,
         ::BlockPos const& pos,
@@ -120,17 +107,6 @@ public:
         uchar             face,
         int               previousProgress
     ) /*override*/;
-#endif
-
-#if defined(LL_PLAT_A)
-    virtual ::EventResult onBlockDestructionContinued(
-        ::Player&         player,
-        ::BlockPos const& pos,
-        ::Block const&    block,
-        uchar const       face,
-        int const         previousProgress
-    ) /*override*/;
-#endif
     // NOLINTEND
 
 public:
@@ -202,29 +178,16 @@ public:
         ::ItemStackBase const& itemBeforeBlockBreak
     );
 
-#if !defined(LL_PLAT_A)
-    MCAPI ::EventResult $onBlockDestructionStarted(
+    LL_PLATVAL_CA(MCAPI, MCNAPI)::EventResult $onBlockDestructionStarted(
         ::Player&         player,
         ::BlockPos const& pos,
         ::Block const&    hitBlock,
         uchar             face,
         int               previousProgress
     );
-#endif
-
-#if defined(LL_PLAT_A)
-    MCNAPI ::EventResult $onBlockDestructionStarted(
-        ::Player&         player,
-        ::BlockPos const& pos,
-        ::Block const&    hitBlock,
-        uchar const       face,
-        int const         previousProgress
-    );
-#endif
 
     MCNAPI ::EventResult $onBlockDestructionStopped(::Player& player, ::BlockPos const& blockPos, int progress);
 
-#if !defined(LL_PLAT_A)
     MCNAPI ::EventResult $onBlockDestructionContinued(
         ::Player&         player,
         ::BlockPos const& pos,
@@ -232,17 +195,6 @@ public:
         uchar             face,
         int               previousProgress
     );
-#endif
-
-#if defined(LL_PLAT_A)
-    MCNAPI ::EventResult $onBlockDestructionContinued(
-        ::Player&         player,
-        ::BlockPos const& pos,
-        ::Block const&    block,
-        uchar const       face,
-        int const         previousProgress
-    );
-#endif
     // NOLINTEND
 
 public:

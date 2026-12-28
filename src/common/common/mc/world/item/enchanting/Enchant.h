@@ -156,7 +156,6 @@ public:
 public:
     // member functions
     // NOLINTBEGIN
-#if !defined(LL_PLAT_A)
     MCNAPI Enchant(
         ::Enchant::Type            type,
         ::Enchant::Frequency       frequency,
@@ -167,20 +166,6 @@ public:
         int                        primarySlots,
         int                        secondarySlots
     );
-#endif
-
-#if defined(LL_PLAT_A)
-    MCNAPI Enchant(
-        ::Enchant::Type            type,
-        ::Enchant::Frequency       frequency,
-        ::std::string_view const   stringId,
-        ::std::string_view const   scriptStringId,
-        ::std::string_view const   description,
-        ::Enchant::VillagerTrading isAvailableForVillagerTraining,
-        int                        primarySlots,
-        int                        secondarySlots
-    );
-#endif
 
     MCNAPI ::std::string getDescriptionId() const;
 
@@ -198,7 +183,6 @@ public:
 public:
     // special member functions without symbols
     // NOLINTBEGIN
-#if !defined(LL_PLAT_A)
     Enchant(
         ::Enchant::Type,
         ::Enchant::Frequency,
@@ -208,19 +192,6 @@ public:
         int,
         int
     );
-#endif
-
-#if defined(LL_PLAT_A)
-    Enchant(
-        ::Enchant::Type,
-        ::Enchant::Frequency,
-        ::std::string_view const,
-        ::std::string_view const,
-        ::Enchant::VillagerTrading,
-        int,
-        int
-    );
-#endif
     // NOLINTEND
 
 public:
@@ -232,13 +203,9 @@ public:
 public:
     // static functions
     // NOLINTBEGIN
-#if !defined(LL_PLAT_A)
     MCNAPI static ::SharedTypes::EnchantSlot enchantSlotFromString(::std::string_view str);
-#endif
 
 #if defined(LL_PLAT_A)
-    MCNAPI static ::SharedTypes::EnchantSlot enchantSlotFromString(::std::string_view const str);
-
     MCNAPI static ::Enchant const* getEnchant(::Enchant::Type const& type);
 #endif
 
@@ -275,7 +242,6 @@ public:
 public:
     // constructor thunks
     // NOLINTBEGIN
-#if !defined(LL_PLAT_A)
     MCNAPI void* $constructor(
         ::Enchant::Type            type,
         ::Enchant::Frequency       frequency,
@@ -286,20 +252,6 @@ public:
         int                        primarySlots,
         int                        secondarySlots
     );
-#endif
-
-#if defined(LL_PLAT_A)
-    MCNAPI void* $constructor(
-        ::Enchant::Type            type,
-        ::Enchant::Frequency       frequency,
-        ::std::string_view const   stringId,
-        ::std::string_view const   scriptStringId,
-        ::std::string_view const   description,
-        ::Enchant::VillagerTrading isAvailableForVillagerTraining,
-        int                        primarySlots,
-        int                        secondarySlots
-    );
-#endif
     // NOLINTEND
 
 public:

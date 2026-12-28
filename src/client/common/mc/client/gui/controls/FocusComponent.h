@@ -63,13 +63,9 @@ public:
     MCNAPI void _resetDirectionalOverrides();
 #endif
 
-#if defined(LL_PLAT_C)
     MCNAPI bool checkFocusChangeOverride(::ui::CardinalDirection dir, ::std::string const& checkName) const;
-#endif
 
 #if defined(LL_PLAT_A)
-    MCNAPI bool checkFocusChangeOverride(::ui::CardinalDirection const dir, ::std::string const& checkName) const;
-
     MCNAPI int getDefaultFocusPrecedence() const;
 
     MCNAPI bool getFocusEnabled() const;
@@ -82,7 +78,7 @@ public:
 
     MCNAPI bool getResetOnFocusLost() const;
 
-    MCNAPI bool hasFocusChangeOverride(::ui::CardinalDirection const dir) const;
+    MCNAPI bool hasFocusChangeOverride(::ui::CardinalDirection dir) const;
 
     MCNAPI void initialize(::FocusManager& manager);
 #endif
@@ -96,13 +92,9 @@ public:
     MCNAPI void setDefaultFocusPrecedence(int precedence);
 #endif
 
-#if defined(LL_PLAT_C)
     MCNAPI void setFocusChangeOverride(::ui::CardinalDirection dir, ::std::string const& str);
-#endif
 
 #if defined(LL_PLAT_A)
-    MCNAPI void setFocusChangeOverride(::ui::CardinalDirection const dir, ::std::string const& str);
-
     MCNAPI void setFocusEnabled(bool focusEnabled);
 #endif
 

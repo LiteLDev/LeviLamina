@@ -61,23 +61,13 @@ MCNAPI ::persona::Rarity pieceRarityFromString(::std::string const& rarityTypeSt
 MCNAPI ::std::string stringFromPieceRarity(::persona::Rarity const& rarity);
 
 MCNAPI ::std::string stringFromPieceRarityNotLocalized(::persona::Rarity const& rarity);
-#endif
 
-#if defined(LL_PLAT_C)
 MCNAPI ::std::string const& stringFromPieceType(::SharedTypes::persona::PieceType assetType, bool isDefaultItem);
-#endif
 
-#if defined(LL_PLAT_A)
-MCNAPI ::std::string const& stringFromPieceType(::SharedTypes::persona::PieceType const assetType, bool isDefaultItem);
-#endif
-
-#if defined(LL_PLAT_C)
 MCNAPI ::std::string ttsStringFromPieceType(::SharedTypes::persona::PieceType assetType, bool isDefaultItem);
 #endif
 
 #if defined(LL_PLAT_A)
-MCNAPI ::std::string ttsStringFromPieceType(::SharedTypes::persona::PieceType const assetType, bool isDefaultItem);
-
 MCNAPI void
 fireEvictionTelemetry(::IMinecraftEventing& eventing, ::persona::PackEvictionTelemetrySnapshot const& snapshot);
 
@@ -85,20 +75,20 @@ MCNAPI ::mce::Color colorFromPieceRarity(::persona::Rarity const& rarity);
 
 MCNAPI bool isValidProfileType(::persona::ProfileType const& typeToCheck);
 
-MCNAPI ::std::string_view legacystringViewFromProfileType(::persona::ProfileType const profileType);
+MCNAPI ::std::string_view legacystringViewFromProfileType(::persona::ProfileType profileType);
 
 MCNAPI ::persona::ProfileType profileTypeFromString(::std::string const& profileTypeStr);
 
-MCNAPI ::std::string_view stringViewFromProfileType(::persona::ProfileType const profileType);
+MCNAPI ::std::string_view stringViewFromProfileType(::persona::ProfileType profileType);
 
 MCNAPI ::SharedTypes::persona::PieceType
-getBothSidedPieceTypeFromSidePieceType(::SharedTypes::persona::PieceType const pieceType);
+getBothSidedPieceTypeFromSidePieceType(::SharedTypes::persona::PieceType pieceType);
 
-MCNAPI ::SharedTypes::persona::PieceType getOppositeSidePieceType(::SharedTypes::persona::PieceType const pieceType);
+MCNAPI ::SharedTypes::persona::PieceType getOppositeSidePieceType(::SharedTypes::persona::PieceType pieceType);
 
 MCNAPI ::std::string getPieceRarityBarTexture(::persona::Rarity pieceRarity);
 
-MCNAPI ::SharedTypes::persona::PieceSide getPieceSideFromPieceType(::SharedTypes::persona::PieceType const type);
+MCNAPI ::SharedTypes::persona::PieceSide getPieceSideFromPieceType(::SharedTypes::persona::PieceType type);
 
 MCNAPI ::SharedTypes::persona::PieceType
 getPieceTypeFromPieceSide(::SharedTypes::persona::PieceSide pieceSide, ::SharedTypes::persona::PieceType pieceType);
@@ -107,17 +97,17 @@ MCNAPI bool hasPersonaGeometryData(::SharedTypes::persona::PieceType type);
 
 MCNAPI bool hasPersonaTextureData(::SharedTypes::persona::PieceType type);
 
-MCNAPI bool isBothSidedPieceType(::SharedTypes::persona::PieceType const type);
+MCNAPI bool isBothSidedPieceType(::SharedTypes::persona::PieceType type);
 
 MCNAPI bool isPieceTypeEquipableWithClassicSkin(::SharedTypes::persona::PieceType const& typeToCheck);
 
-MCNAPI bool isSidePieceType(::SharedTypes::persona::PieceType const type);
+MCNAPI bool isSidePieceType(::SharedTypes::persona::PieceType type);
 
 MCNAPI bool isValidPieceType(::SharedTypes::persona::PieceType const& typeToCheck);
 
 MCNAPI ::std::string const& stringFromPersonaError(::persona::PersonaError const& error);
 
-MCNAPI ::std::string const& stringFromPieceSide(::SharedTypes::persona::PieceSide const pieceSide);
+MCNAPI ::std::string const& stringFromPieceSide(::SharedTypes::persona::PieceSide pieceSide);
 #endif
 // NOLINTEND
 

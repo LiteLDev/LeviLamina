@@ -68,7 +68,7 @@ public:
     MCNAPI explicit PageIndicatorManagerComponent(::UIControl& owner);
 
     MCNAPI ::Bedrock::PubSub::Subscription
-    registerListenerWithExpectedPageCount(uint64 const expectedPageCount, ::std::function<void(uint64)> callback);
+    registerListenerWithExpectedPageCount(uint64 expectedPageCount, ::std::function<void(uint64)> callback);
 
     MCNAPI void setNextSubPageBinding(uint binding);
 

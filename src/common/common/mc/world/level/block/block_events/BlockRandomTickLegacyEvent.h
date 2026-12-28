@@ -42,7 +42,7 @@ public:
     // member functions
     // NOLINTBEGIN
 #if defined(LL_PLAT_A)
-    MCNAPI BlockRandomTickLegacyEvent(::BlockSource& region, ::BlockPos const pos, ::Random& random);
+    MCNAPI BlockRandomTickLegacyEvent(::BlockSource& region, ::BlockPos pos, ::Random& random);
 
     MCNAPI void configureRenderParamsForTrigger(::RenderParams& params) const;
 
@@ -70,7 +70,7 @@ public:
     // constructor thunks
     // NOLINTBEGIN
 #if defined(LL_PLAT_A)
-    MCNAPI void* $constructor(::BlockSource& region, ::BlockPos const pos, ::Random& random);
+    MCNAPI void* $constructor(::BlockSource& region, ::BlockPos pos, ::Random& random);
 #endif
     // NOLINTEND
 

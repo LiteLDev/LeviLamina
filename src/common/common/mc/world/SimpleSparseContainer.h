@@ -59,23 +59,9 @@ public:
 public:
     // member functions
     // NOLINTBEGIN
-#if !defined(LL_PLAT_A)
-    MCAPI SimpleSparseContainer(
-        ::Container&                                     backingContainer,
-        ::SparseContainerBackingSetType                  backingSetType,
-        ::std::unique_ptr<::ISparseContainerSetListener> sparseContainerSetListener,
-        ::std::unique_ptr<::IPlayerContainerSetter>      playerSetter
-    );
-#endif
+    LL_PLATVAL_CA(MCAPI, MCNAPI) SimpleSparseContainer(::Container& backingContainer, ::SparseContainerBackingSetType backingSetType, ::std::unique_ptr<::ISparseContainerSetListener> sparseContainerSetListener, ::std::unique_ptr<::IPlayerContainerSetter> playerSetter);
 
 #if defined(LL_PLAT_A)
-    MCNAPI SimpleSparseContainer(
-        ::Container&                                     backingContainer,
-        ::SparseContainerBackingSetType const            backingSetType,
-        ::std::unique_ptr<::ISparseContainerSetListener> sparseContainerSetListener,
-        ::std::unique_ptr<::IPlayerContainerSetter>      playerSetter
-    );
-
     MCNAPI void clearItem(int slot);
 #endif
 
@@ -97,23 +83,13 @@ public:
 public:
     // constructor thunks
     // NOLINTBEGIN
-#if !defined(LL_PLAT_A)
-    MCAPI void* $constructor(
+    LL_PLATVAL_CA(MCAPI, MCNAPI)
+    void* $constructor(
         ::Container&                                     backingContainer,
         ::SparseContainerBackingSetType                  backingSetType,
         ::std::unique_ptr<::ISparseContainerSetListener> sparseContainerSetListener,
         ::std::unique_ptr<::IPlayerContainerSetter>      playerSetter
     );
-#endif
-
-#if defined(LL_PLAT_A)
-    MCNAPI void* $constructor(
-        ::Container&                                     backingContainer,
-        ::SparseContainerBackingSetType const            backingSetType,
-        ::std::unique_ptr<::ISparseContainerSetListener> sparseContainerSetListener,
-        ::std::unique_ptr<::IPlayerContainerSetter>      playerSetter
-    );
-#endif
     // NOLINTEND
 
 public:

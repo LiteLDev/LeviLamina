@@ -140,23 +140,12 @@ public:
         bool                               isPresent
     ) /*override*/;
 
-#if !defined(LL_PLAT_A)
     virtual ::std::optional<::gametest::GameTestError> assertEntityPresent(
         ::ActorDefinitionIdentifier const& actorIdentifier,
         ::BlockPos const&                  pos,
         float                              distance,
         bool                               isPresent
     ) /*override*/;
-#endif
-
-#if defined(LL_PLAT_A)
-    virtual ::std::optional<::gametest::GameTestError> assertEntityPresent(
-        ::ActorDefinitionIdentifier const& actorIdentifier,
-        ::BlockPos const&                  pos,
-        float const                        distance,
-        bool                               isPresent
-    ) /*override*/;
-#endif
 
     virtual ::std::optional<::gametest::GameTestError>
     assertEntityInstancePresent(::Actor const* actor, ::BlockPos const& pos, bool expectedPresent) /*override*/;
@@ -400,23 +389,12 @@ public:
     MCNAPI ::std::optional<::gametest::GameTestError>
     $assertEntityPresent(::ActorDefinitionIdentifier const& actorIdentifier, ::BlockPos const& pos, bool isPresent);
 
-#if !defined(LL_PLAT_A)
     MCNAPI ::std::optional<::gametest::GameTestError> $assertEntityPresent(
         ::ActorDefinitionIdentifier const& actorIdentifier,
         ::BlockPos const&                  pos,
         float                              distance,
         bool                               isPresent
     );
-#endif
-
-#if defined(LL_PLAT_A)
-    MCNAPI ::std::optional<::gametest::GameTestError> $assertEntityPresent(
-        ::ActorDefinitionIdentifier const& actorIdentifier,
-        ::BlockPos const&                  pos,
-        float const                        distance,
-        bool                               isPresent
-    );
-#endif
 
     MCNAPI ::std::optional<::gametest::GameTestError>
     $assertEntityInstancePresent(::Actor const* actor, ::BlockPos const& pos, bool expectedPresent);

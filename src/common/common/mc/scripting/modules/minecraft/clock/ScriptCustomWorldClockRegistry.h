@@ -39,19 +39,10 @@ public:
 public:
     // member functions
     // NOLINTBEGIN
-#if !defined(LL_PLAT_A)
     MCNAPI ScriptCustomWorldClockRegistry(
         ::ServerScriptManagerEvents&                              events,
         ::Bedrock::NotNullNonOwnerPtr<::WorldClockRegistryServer> worldClockRegistry
     );
-#endif
-
-#if defined(LL_PLAT_A)
-    MCNAPI ScriptCustomWorldClockRegistry(
-        ::ServerScriptManagerEvents&                                    events,
-        ::Bedrock::NotNullNonOwnerPtr<::WorldClockRegistryServer> const worldClockRegistry
-    );
-#endif
 
 #if !defined(LL_PLAT_A)
     MCNAPI ::Scripting::Result<
@@ -77,19 +68,10 @@ public:
 public:
     // constructor thunks
     // NOLINTBEGIN
-#if !defined(LL_PLAT_A)
     MCNAPI void* $constructor(
         ::ServerScriptManagerEvents&                              events,
         ::Bedrock::NotNullNonOwnerPtr<::WorldClockRegistryServer> worldClockRegistry
     );
-#endif
-
-#if defined(LL_PLAT_A)
-    MCNAPI void* $constructor(
-        ::ServerScriptManagerEvents&                                    events,
-        ::Bedrock::NotNullNonOwnerPtr<::WorldClockRegistryServer> const worldClockRegistry
-    );
-#endif
     // NOLINTEND
 
 public:

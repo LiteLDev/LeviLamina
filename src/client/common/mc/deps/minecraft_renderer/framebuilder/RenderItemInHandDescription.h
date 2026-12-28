@@ -52,7 +52,6 @@ public:
 public:
     // member functions
     // NOLINTBEGIN
-#if defined(LL_PLAT_C)
     MCNAPI RenderItemInHandDescription(
         ::ItemRenderCall const&             renderObject,
         ::ItemContextFlags const&           itemFlags,
@@ -65,22 +64,6 @@ public:
         ::dragon::RenderMetadata const&     renderMetadata,
         bool                                isDitheringEnabled
     );
-#endif
-
-#if defined(LL_PLAT_A)
-    MCNAPI RenderItemInHandDescription(
-        ::ItemRenderCall const&             renderObject,
-        ::ItemContextFlags const&           itemFlags,
-        ::mce::MaterialPtr const&           material,
-        ::mce::ServerTexture const&         glintTexture,
-        ::glm::mat4x4 const&                worldMatrix,
-        bool const                          isDrawingUI,
-        ::mce::GlobalConstantBuffers const& globalConstantBuffers,
-        ushort const                        viewId,
-        ::dragon::RenderMetadata const&     renderMetadata,
-        bool const                          isDitheringEnabled
-    );
-#endif
 
     MCNAPI ~RenderItemInHandDescription();
     // NOLINTEND
@@ -96,7 +79,6 @@ public:
 public:
     // constructor thunks
     // NOLINTBEGIN
-#if defined(LL_PLAT_C)
     MCNAPI void* $constructor(
         ::ItemRenderCall const&             renderObject,
         ::ItemContextFlags const&           itemFlags,
@@ -109,22 +91,6 @@ public:
         ::dragon::RenderMetadata const&     renderMetadata,
         bool                                isDitheringEnabled
     );
-#endif
-
-#if defined(LL_PLAT_A)
-    MCNAPI void* $constructor(
-        ::ItemRenderCall const&             renderObject,
-        ::ItemContextFlags const&           itemFlags,
-        ::mce::MaterialPtr const&           material,
-        ::mce::ServerTexture const&         glintTexture,
-        ::glm::mat4x4 const&                worldMatrix,
-        bool const                          isDrawingUI,
-        ::mce::GlobalConstantBuffers const& globalConstantBuffers,
-        ushort const                        viewId,
-        ::dragon::RenderMetadata const&     renderMetadata,
-        bool const                          isDitheringEnabled
-    );
-#endif
     // NOLINTEND
 
 public:

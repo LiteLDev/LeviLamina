@@ -234,15 +234,8 @@ public:
 
     MCNAPI static ::BlockDescriptor fromCompoundTag(::CompoundTag const& tag);
 
-#if !defined(LL_PLAT_A)
     MCNAPI static ::BlockDescriptor
     fromTagExpression(::std::string const& tagExpression, ::MolangVersion molangVersion);
-#endif
-
-#if defined(LL_PLAT_A)
-    MCNAPI static ::BlockDescriptor
-    fromTagExpression(::std::string const& tagExpression, ::MolangVersion const molangVersion);
-#endif
 
     MCNAPI static ::SharedTypes::Legacy::BlockDescriptor toSharedTypes(::BlockDescriptor const& instance);
     // NOLINTEND

@@ -52,13 +52,7 @@ public:
     virtual ::EventResult
     onPlayerPortalUsed(::Player& player, ::DimensionType fromDimension, ::DimensionType toDimension);
 
-#if !defined(LL_PLAT_A)
     virtual ::EventResult onPlayerPoweredBeacon(::Player const& player, int level);
-#endif
-
-#if defined(LL_PLAT_A)
-    virtual ::EventResult onPlayerPoweredBeacon(::Player const& player, int const level);
-#endif
 
     virtual ::EventResult onPlayerCaravanChanged(::Actor const& mob, int caravanCount);
 
@@ -90,13 +84,7 @@ public:
 
     virtual ::EventResult onPlayerSlide(::Player& player);
 
-#if !defined(LL_PLAT_A)
     virtual ::EventResult onPlayerTargetBlockHit(::Player& player, int signalStrength);
-#endif
-
-#if defined(LL_PLAT_A)
-    virtual ::EventResult onPlayerTargetBlockHit(::Player& player, int const signalStrength);
-#endif
 
     virtual ::EventResult onPlayerTick(::Player& player);
 
@@ -105,7 +93,6 @@ public:
     virtual ::EventResult
     onPlayerStopRiding(::Player& player, bool exitFromPassenger, bool entityIsBeingDestroyed, bool switchingVehicles);
 
-#if !defined(LL_PLAT_A)
     virtual ::EventResult onPlayerCreated(
         ::LocalPlayer&         player,
         ::persona::ProfileType personaSlot,
@@ -113,17 +100,6 @@ public:
         bool                   usingClassicSkin,
         ::NetworkType          networkType
     );
-#endif
-
-#if defined(LL_PLAT_A)
-    virtual ::EventResult onPlayerCreated(
-        ::LocalPlayer&               player,
-        ::persona::ProfileType const personaSlot,
-        ::std::string const&         classicSkinId,
-        bool                         usingClassicSkin,
-        ::NetworkType                networkType
-    );
-#endif
 
     virtual ::EventResult onPlayerTeleported(::Player& player);
 
@@ -168,13 +144,7 @@ public:
     virtual ::EventResult
     onPlayerPiglinBarter(::Player& player, ::std::string const& item, bool wasTargetingBarteringPlayer);
 
-#if !defined(LL_PLAT_A)
     virtual ::EventResult onPlayerWaxOnWaxOff(::Player& player, int blockID);
-#endif
-
-#if defined(LL_PLAT_A)
-    virtual ::EventResult onPlayerWaxOnWaxOff(::Player& player, int const blockID);
-#endif
 
     virtual ::EventResult onPlayerKineticDamageDealt(
         ::Player&                           player,
@@ -214,13 +184,7 @@ public:
         MCNAPI
     )::EventResult $onPlayerPortalUsed(::Player& player, ::DimensionType fromDimension, ::DimensionType toDimension);
 
-#if !defined(LL_PLAT_A)
-    MCFOLD ::EventResult $onPlayerPoweredBeacon(::Player const& player, int level);
-#endif
-
-#if defined(LL_PLAT_A)
-    MCNAPI ::EventResult $onPlayerPoweredBeacon(::Player const& player, int const level);
-#endif
+    LL_PLATVAL_CA(MCFOLD, MCNAPI)::EventResult $onPlayerPoweredBeacon(::Player const& player, int level);
 
     LL_PLATVAL_CA(MCFOLD, MCNAPI)::EventResult $onPlayerCaravanChanged(::Actor const& mob, int caravanCount);
 
@@ -261,13 +225,7 @@ public:
 
     LL_PLATVAL_CA(MCFOLD, MCNAPI)::EventResult $onPlayerSlide(::Player& player);
 
-#if !defined(LL_PLAT_A)
-    MCFOLD ::EventResult $onPlayerTargetBlockHit(::Player& player, int signalStrength);
-#endif
-
-#if defined(LL_PLAT_A)
-    MCNAPI ::EventResult $onPlayerTargetBlockHit(::Player& player, int const signalStrength);
-#endif
+    LL_PLATVAL_CA(MCFOLD, MCNAPI)::EventResult $onPlayerTargetBlockHit(::Player& player, int signalStrength);
 
     LL_PLATVAL_CA(MCFOLD, MCNAPI)::EventResult $onPlayerTick(::Player& player);
 
@@ -280,25 +238,13 @@ public:
         bool      switchingVehicles
     );
 
-#if !defined(LL_PLAT_A)
-    MCFOLD ::EventResult $onPlayerCreated(
+    LL_PLATVAL_CA(MCFOLD, MCNAPI)::EventResult $onPlayerCreated(
         ::LocalPlayer&         player,
         ::persona::ProfileType personaSlot,
         ::std::string const&   classicSkinId,
         bool                   usingClassicSkin,
         ::NetworkType          networkType
     );
-#endif
-
-#if defined(LL_PLAT_A)
-    MCNAPI ::EventResult $onPlayerCreated(
-        ::LocalPlayer&               player,
-        ::persona::ProfileType const personaSlot,
-        ::std::string const&         classicSkinId,
-        bool                         usingClassicSkin,
-        ::NetworkType                networkType
-    );
-#endif
 
     LL_PLATVAL_CA(MCFOLD, MCNAPI)::EventResult $onPlayerTeleported(::Player& player);
 
@@ -353,13 +299,7 @@ public:
         MCNAPI
     )::EventResult $onPlayerPiglinBarter(::Player& player, ::std::string const& item, bool wasTargetingBarteringPlayer);
 
-#if !defined(LL_PLAT_A)
-    MCFOLD ::EventResult $onPlayerWaxOnWaxOff(::Player& player, int blockID);
-#endif
-
-#if defined(LL_PLAT_A)
-    MCNAPI ::EventResult $onPlayerWaxOnWaxOff(::Player& player, int const blockID);
-#endif
+    LL_PLATVAL_CA(MCFOLD, MCNAPI)::EventResult $onPlayerWaxOnWaxOff(::Player& player, int blockID);
 
     LL_PLATVAL_CA(MCFOLD, MCNAPI)::EventResult $onPlayerKineticDamageDealt(
         ::Player&                           player,

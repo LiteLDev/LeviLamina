@@ -41,7 +41,7 @@ public:
         // member functions
         // NOLINTBEGIN
 #if defined(LL_PLAT_A)
-        MCNAPI CollisionHelper(float const alpha, uchar const hitAxis, ::AABB const& hitShape);
+        MCNAPI CollisionHelper(float alpha, uchar hitAxis, ::AABB const& hitShape);
 #endif
         // NOLINTEND
 
@@ -63,7 +63,7 @@ public:
         // constructor thunks
         // NOLINTBEGIN
 #if defined(LL_PLAT_A)
-        MCNAPI void* $constructor(float const alpha, uchar const hitAxis, ::AABB const& hitShape);
+        MCNAPI void* $constructor(float alpha, uchar hitAxis, ::AABB const& hitShape);
 #endif
         // NOLINTEND
     };

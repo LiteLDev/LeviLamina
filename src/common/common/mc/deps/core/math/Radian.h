@@ -19,7 +19,7 @@ public:
     // member functions
     // NOLINTBEGIN
 #if defined(LL_PLAT_A)
-    MCNAPI explicit Radian(::mce::Degree const deg);
+    MCNAPI explicit Radian(::mce::Degree deg);
 #endif
     // NOLINTEND
 
@@ -41,7 +41,7 @@ public:
     // constructor thunks
     // NOLINTBEGIN
 #if defined(LL_PLAT_A)
-    MCNAPI void* $constructor(::mce::Degree const deg);
+    MCNAPI void* $constructor(::mce::Degree deg);
 #endif
     // NOLINTEND
 };
@@ -53,9 +53,9 @@ namespace mce {
 // free functions
 // NOLINTBEGIN
 #if defined(LL_PLAT_A)
-MCNAPI ::mce::Radian operator*(float lhs, ::mce::Radian const rhs);
+MCNAPI ::mce::Radian operator*(float lhs, ::mce::Radian rhs);
 
-MCNAPI ::mce::Radian operator*(::mce::Radian const lhs, float rhs);
+MCNAPI ::mce::Radian operator*(::mce::Radian lhs, float rhs);
 #endif
 // NOLINTEND
 

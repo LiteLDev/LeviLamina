@@ -50,23 +50,12 @@ public:
 public:
     // member functions
     // NOLINTBEGIN
-#if defined(LL_PLAT_C)
     MCNAPI GrindstoneScreenController(
         ::std::shared_ptr<::ClientInstanceScreenModel> model,
         ::Player&,
         ::BlockPos const& pos,
         ::ActorUniqueID
     );
-#endif
-
-#if defined(LL_PLAT_A)
-    MCNAPI GrindstoneScreenController(
-        ::std::shared_ptr<::ClientInstanceScreenModel> model,
-        ::Player&,
-        ::BlockPos const& pos,
-        ::ActorUniqueID const
-    );
-#endif
     // NOLINTEND
 
 public:
@@ -78,23 +67,12 @@ public:
 public:
     // constructor thunks
     // NOLINTBEGIN
-#if defined(LL_PLAT_C)
     MCNAPI void* $constructor(
         ::std::shared_ptr<::ClientInstanceScreenModel> model,
         ::Player&,
         ::BlockPos const& pos,
         ::ActorUniqueID
     );
-#endif
-
-#if defined(LL_PLAT_A)
-    MCNAPI void* $constructor(
-        ::std::shared_ptr<::ClientInstanceScreenModel> model,
-        ::Player&,
-        ::BlockPos const& pos,
-        ::ActorUniqueID const
-    );
-#endif
     // NOLINTEND
 
 public:

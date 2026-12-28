@@ -37,9 +37,9 @@ public:
     // member functions
     // NOLINTBEGIN
 #if defined(LL_PLAT_A)
-    MCNAPI explicit BlockMovableDescription(::MovementType const movableType);
+    MCNAPI explicit BlockMovableDescription(::MovementType movableType);
 
-    MCNAPI BlockMovableDescription(::MovementType const movableType, ::StickyType const stickyType);
+    MCNAPI BlockMovableDescription(::MovementType movableType, ::StickyType stickyType);
 #endif
     // NOLINTEND
 
@@ -71,9 +71,9 @@ public:
     // constructor thunks
     // NOLINTBEGIN
 #if defined(LL_PLAT_A)
-    MCNAPI void* $constructor(::MovementType const movableType);
+    MCNAPI void* $constructor(::MovementType movableType);
 
-    MCNAPI void* $constructor(::MovementType const movableType, ::StickyType const stickyType);
+    MCNAPI void* $constructor(::MovementType movableType, ::StickyType stickyType);
 #endif
     // NOLINTEND
 

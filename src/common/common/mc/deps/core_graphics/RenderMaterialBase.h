@@ -92,7 +92,7 @@ public:
 
     MCNAPI bool hasDefine(::std::string const& define) const;
 
-    MCNAPI bool hasState(::mce::RenderState const state) const;
+    MCNAPI bool hasState(::mce::RenderState state) const;
 #endif
 
 #if !defined(LL_PLAT_S)
@@ -103,25 +103,13 @@ public:
     MCNAPI void parseMaterial(::Json::Value const& root);
 
     MCNAPI void parseStates(::Json::Value const& root);
-#endif
 
-#if defined(LL_PLAT_C)
     MCNAPI bool parseVariantWithInheritance(
         ::Json::Value const&   root,
         ::std::string_view     key,
         ::mce::InheritanceType inheritanceType
     );
-#endif
 
-#if defined(LL_PLAT_A)
-    MCNAPI bool parseVariantWithInheritance(
-        ::Json::Value const&         root,
-        ::std::string_view           key,
-        ::mce::InheritanceType const inheritanceType
-    );
-#endif
-
-#if !defined(LL_PLAT_S)
     MCNAPI void parseVersion(::Json::Value const& root);
 #endif
 

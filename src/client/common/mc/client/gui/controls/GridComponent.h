@@ -91,7 +91,7 @@ public:
 
     MCNAPI void setGridFillDirection(::ui::OrientationType const& val);
 
-    MCNAPI void setGridItemTemplate(::std::shared_ptr<::UIControl> const gridItemTemplate);
+    MCNAPI void setGridItemTemplate(::std::shared_ptr<::UIControl> gridItemTemplate);
 
     MCNAPI void setGridRescalingType(::ui::OrientationType const& val);
 

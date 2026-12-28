@@ -14,14 +14,10 @@ namespace ScreenContextHelper {
 
 // functions
 // NOLINTBEGIN
-#if defined(LL_PLAT_C)
 MCNAPI ::ScreenContext makeScreenContextAlphaOverride(::ScreenContext& screenContext, float a);
-#endif
 
 #if defined(LL_PLAT_A)
-MCNAPI ::ScreenContext makeScreenContextAlphaOverride(::ScreenContext& screenContext, float const a);
-
-MCNAPI ::ScreenContext makeScreenContext(::IClientInstance& client, float const a);
+MCNAPI ::ScreenContext makeScreenContext(::IClientInstance& client, float a);
 #endif
 // NOLINTEND
 

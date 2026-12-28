@@ -122,23 +122,13 @@ public:
 
     MCNAPI static void removeLastPattern(::ItemStack& instance);
 
-#if defined(LL_PLAT_C)
+#if !defined(LL_PLAT_S)
     MCNAPI static void setBannerDetails(
         ::ItemStack&         instance,
         int                  customColor,
         ::std::string const& patterns,
         ::std::string const& colors,
         ::BannerBlockType    bannerType
-    );
-#endif
-
-#if defined(LL_PLAT_A)
-    MCNAPI static void setBannerDetails(
-        ::ItemStack&            instance,
-        int                     customColor,
-        ::std::string const&    patterns,
-        ::std::string const&    colors,
-        ::BannerBlockType const bannerType
     );
 #endif
     // NOLINTEND

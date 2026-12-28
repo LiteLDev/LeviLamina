@@ -31,7 +31,6 @@ public:
 public:
     // member functions
     // NOLINTBEGIN
-#if defined(LL_PLAT_C)
     MCNAPI ExperimentalFeatureToggle(
         ::LevelDataWrapper&  levelData,
         ::std::string const& fourCc,
@@ -40,18 +39,6 @@ public:
         ::std::string const& description,
         ::ExperimentCategory category
     );
-#endif
-
-#if defined(LL_PLAT_A)
-    MCNAPI ExperimentalFeatureToggle(
-        ::LevelDataWrapper&        levelData,
-        ::std::string const&       fourCc,
-        ::AllExperiments const     experiment,
-        ::std::string const&       title,
-        ::std::string const&       description,
-        ::ExperimentCategory const category
-    );
-#endif
 
     MCNAPI ExperimentalFeatureToggle(::OreUI::ExperimentalFeatureToggle const&);
 
@@ -65,13 +52,7 @@ public:
 
     MCNAPI bool getIsTogglePermanentlyDisabled();
 
-#if defined(LL_PLAT_C)
     MCNAPI void setIsEnabled(bool newValue);
-#endif
-
-#if defined(LL_PLAT_A)
-    MCNAPI void setIsEnabled(bool const newValue);
-#endif
     // NOLINTEND
 
 public:
@@ -89,7 +70,6 @@ public:
 public:
     // constructor thunks
     // NOLINTBEGIN
-#if defined(LL_PLAT_C)
     MCNAPI void* $constructor(
         ::LevelDataWrapper&  levelData,
         ::std::string const& fourCc,
@@ -98,18 +78,6 @@ public:
         ::std::string const& description,
         ::ExperimentCategory category
     );
-#endif
-
-#if defined(LL_PLAT_A)
-    MCNAPI void* $constructor(
-        ::LevelDataWrapper&        levelData,
-        ::std::string const&       fourCc,
-        ::AllExperiments const     experiment,
-        ::std::string const&       title,
-        ::std::string const&       description,
-        ::ExperimentCategory const category
-    );
-#endif
 
     MCNAPI void* $constructor(::OreUI::ExperimentalFeatureToggle const&);
 

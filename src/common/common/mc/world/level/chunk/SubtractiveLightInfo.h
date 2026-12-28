@@ -24,13 +24,7 @@ public:
     // NOLINTBEGIN
     SubtractiveLightInfo() = default;
 
-#if !defined(LL_PLAT_A)
     SubtractiveLightInfo(::SubChunkLightIndex, ::Brightness);
-#endif
-
-#if defined(LL_PLAT_A)
-    SubtractiveLightInfo(::SubChunkLightIndex, ::Brightness const);
-#endif
 
     SubtractiveLightInfo(::SubtractiveLightInfo const&) = default;
 

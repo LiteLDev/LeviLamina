@@ -22,7 +22,6 @@ MCNAPI ::mce::Color getCloudColor(
     bool                                             vibrantEnabled
 );
 
-#if defined(LL_PLAT_C)
 MCNAPI ::mce::Color getInterpolatedSkyColor(
     ::Dimension const&                               dimension,
     float                                            a,
@@ -32,19 +31,6 @@ MCNAPI ::mce::Color getInterpolatedSkyColor(
     bool                                             vibrantEnabled,
     bool                                             hideSkyFlash
 );
-#endif
-
-#if defined(LL_PLAT_A)
-MCNAPI ::mce::Color getInterpolatedSkyColor(
-    ::Dimension const&                               dimension,
-    float                                            a,
-    ::mce::Color const&                              biomeSkyColor,
-    float const                                      brightness,
-    ::mce::framebuilder::SkyWeatherParameters const& skyWeatherParams,
-    bool                                             vibrantEnabled,
-    bool                                             hideSkyFlash
-);
-#endif
 
 MCNAPI float getStarBrightness(::Dimension const& dimension, float a);
 
@@ -58,13 +44,9 @@ MCNAPI float getSunIntensity(
 
 MCNAPI ::mce::Color getSunriseColor(::Dimension const& dimension, float a);
 
-#if defined(LL_PLAT_C)
 MCNAPI ::mce::Color getTargetSkyColor(::LocalPlayer const& player, float brightness);
-#endif
 
 #if defined(LL_PLAT_A)
-MCNAPI ::mce::Color getTargetSkyColor(::LocalPlayer const& player, float const brightness);
-
 MCNAPI ::Vec3 getSunlightDirection(::Dimension const& dimension, float a);
 
 MCNAPI bool hasUpsideDownLight(::Dimension const& dimension);

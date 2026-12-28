@@ -47,21 +47,9 @@ public:
     SetTitlePacketPayload(::SetTitlePacketPayload::TitleType type, ::ResolvedTextObject const& resolvedTextObject);
 #endif
 
-#if !defined(LL_PLAT_A)
-    MCAPI SetTitlePacketPayload(
-        ::SetTitlePacketPayload::TitleType type,
-        ::std::string const&               titleText,
-        ::std::optional<::std::string>     filteredTitleText
-    );
-#endif
+    LL_PLATVAL_CA(MCAPI, MCNAPI) SetTitlePacketPayload(::SetTitlePacketPayload::TitleType type, ::std::string const& titleText, ::std::optional<::std::string> filteredTitleText);
 
 #if defined(LL_PLAT_A)
-    MCNAPI SetTitlePacketPayload(
-        ::SetTitlePacketPayload::TitleType   type,
-        ::std::string const&                 titleText,
-        ::std::optional<::std::string> const filteredTitleText
-    );
-
     MCNAPI SetTitlePacketPayload(int fadeInTime, int stayTime, int fadeOutTime);
 #endif
 
@@ -109,21 +97,14 @@ public:
     MCNAPI void* $constructor(::SetTitlePacketPayload::TitleType type, ::ResolvedTextObject const& resolvedTextObject);
 #endif
 
-#if !defined(LL_PLAT_A)
-    MCAPI void* $constructor(
+    LL_PLATVAL_CA(MCAPI, MCNAPI)
+    void* $constructor(
         ::SetTitlePacketPayload::TitleType type,
         ::std::string const&               titleText,
         ::std::optional<::std::string>     filteredTitleText
     );
-#endif
 
 #if defined(LL_PLAT_A)
-    MCNAPI void* $constructor(
-        ::SetTitlePacketPayload::TitleType   type,
-        ::std::string const&                 titleText,
-        ::std::optional<::std::string> const filteredTitleText
-    );
-
     MCNAPI void* $constructor(int fadeInTime, int stayTime, int fadeOutTime);
 #endif
 

@@ -27,7 +27,6 @@ namespace MeshHelpers {
 
 // functions
 // NOLINTBEGIN
-#if defined(LL_PLAT_C)
 MCNAPI void renderMeshImmediately(
     ::ScreenContext&                                                           screenContext,
     ::Tessellator&                                                             tessellator,
@@ -35,17 +34,6 @@ MCNAPI void renderMeshImmediately(
     ::std::initializer_list<::std::reference_wrapper<::mce::TexturePtr const>> textures,
     ::OffscreenCaptureDescription const&                                       offscreenCaptureDescription
 );
-#endif
-
-#if defined(LL_PLAT_A)
-MCNAPI void renderMeshImmediately(
-    ::ScreenContext&                                                                 screenContext,
-    ::Tessellator&                                                                   tessellator,
-    ::mce::MaterialPtr const&                                                        material,
-    ::std::initializer_list<::std::reference_wrapper<::mce::TexturePtr const>> const textures,
-    ::OffscreenCaptureDescription const&                                             offscreenCaptureDescription
-);
-#endif
 
 LL_PLATVAL_SC(MCNAPI, MCAPI)
 void renderMeshImmediately(
@@ -101,10 +89,10 @@ MCNAPI ::SupplementaryFieldAutoGenerationMode
 getFieldAutoGenerationMode(::mce::framebuilder::FrameBuilder const& frameBuilder);
 
 MCNAPI void renderMeshImmediately(
-    ::ScreenContext&                                                              screenContext,
-    ::Tessellator&                                                                tessellator,
-    ::mce::MaterialPtr const&                                                     material,
-    ::std::initializer_list<::std::reference_wrapper<::mce::Texture const>> const textures
+    ::ScreenContext&                                                        screenContext,
+    ::Tessellator&                                                          tessellator,
+    ::mce::MaterialPtr const&                                               material,
+    ::std::initializer_list<::std::reference_wrapper<::mce::Texture const>> textures
 );
 #endif
 // NOLINTEND

@@ -78,14 +78,8 @@ public:
 
 #if !defined(LL_PLAT_S)
     LL_PLATVAL_CA(MCAPI, MCNAPI) void set(int value, bool saveOptionChange);
-#endif
 
-#if defined(LL_PLAT_C)
     MCNAPI void setValues(::std::vector<int> values);
-#endif
-
-#if defined(LL_PLAT_A)
-    MCNAPI void setValues(::std::vector<int> const values);
 #endif
     // NOLINTEND
 

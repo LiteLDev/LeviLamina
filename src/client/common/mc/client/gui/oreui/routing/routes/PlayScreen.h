@@ -66,15 +66,10 @@ public:
 public:
     // static functions
     // NOLINTBEGIN
-#if defined(LL_PLAT_C)
     MCNAPI static ::std::string
     composeRoute(::PlayScreenDefaultTab tab, bool isEditorMode, ::std::string const& dirtyLevelId);
-#endif
 
 #if defined(LL_PLAT_A)
-    MCNAPI static ::std::string
-    composeRoute(::PlayScreenDefaultTab tab, bool const isEditorMode, ::std::string const& dirtyLevelId);
-
     MCNAPI static ::std::optional<::std::string>
     getEditorPlayScreenRouteIfEnabled(bool isEditorMode, ::PlayScreenDefaultTab tab);
 #endif

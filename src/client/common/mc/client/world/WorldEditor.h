@@ -4,8 +4,10 @@
 
 // auto generated inclusion list
 #include "mc/client/gui/screens/models/ContentType.h"
+#if defined(LL_PLAT_C)
 #include "mc/client/network/realms/RealmId.h"
 #include "mc/client/network/realms/World.h"
+#endif
 #include "mc/client/world/AddWorldFromTemplateError.h"
 #include "mc/client/world/ClearPlayerDataType.h"
 #if defined(LL_PLAT_A)
@@ -14,12 +16,17 @@
 #include "mc/client/world/DeleteWorldError.h"
 #include "mc/client/world/ExportWorldFlags.h"
 #include "mc/client/world/IWorldStorageHandler.h"
+#if defined(LL_PLAT_C)
 #include "mc/client/world/IWorldTemplateHandler.h"
+#endif
 #include "mc/client/world/PackActionError.h"
 #include "mc/client/world/PackDownloadError.h"
 #include "mc/client/world/SaveWorldError.h"
+#if defined(LL_PLAT_C)
 #include "mc/client/world/WorldData.h"
+#endif
 #include "mc/client/world/WorldID.h"
+#if defined(LL_PLAT_C)
 #include "mc/common/GameVersion.h"
 #include "mc/common/editor/WorldType.h"
 #include "mc/deps/core/file/PathBuffer.h"
@@ -28,7 +35,9 @@
 #include "mc/deps/core/sem_ver/SemVersionBase.h"
 #include "mc/deps/core/string/StaticOptimizedString.h"
 #include "mc/deps/core/utility/Observer.h"
+#endif
 #include "mc/deps/core/utility/pub_sub/Publisher.h"
+#if defined(LL_PLAT_C)
 #include "mc/deps/shared_types/legacy/Difficulty.h"
 #include "mc/network/GamePublishSetting.h"
 #include "mc/options/EduSharedUriResource.h"
@@ -38,7 +47,9 @@
 #include "mc/util/BaseGameVersion.h"
 #include "mc/util/NewType.h"
 #include "mc/world/level/GameType.h"
+#endif
 #include "mc/world/level/LevelListCacheObserver.h"
+#if defined(LL_PLAT_C)
 #include "mc/world/level/LevelSeed64.h"
 #include "mc/world/level/storage/CloudSaveLevelInfo.h"
 #include "mc/world/level/storage/ExperimentStorage.h"
@@ -48,21 +59,33 @@
 #include "mc/world/level/storage/StorageVersion.h"
 #include "mc/world/level/storage/WorldIconType.h"
 #include "mc/world/level/storage/edu_cloud/WorldSyncState.h"
+#endif
 
 // auto generated forward declare list
 // clang-format off
 class ILevelListCache;
 #if defined(LL_PLAT_A)
+class LevelData;
 namespace Bedrock::PubSub { class Subscription; }
 #endif
 namespace Bedrock::PubSub::ThreadModel { struct MultiThreaded; }
 namespace Bedrock::PubSub::ThreadModel { struct SingleThreaded; }
 namespace Bedrock::Threading { template <typename T0> class Async; }
+#if defined(LL_PLAT_A)
+namespace Core { template <typename T0> class PathBuffer; }
+namespace Realms { struct RealmId; }
+namespace Realms { struct World; }
+#endif
 namespace World { class IWorldResourcePackHandler; }
 #if defined(LL_PLAT_A)
+namespace World { class IWorldTemplateHandler; }
 namespace World { struct PackDownloadProgressInfo; }
+namespace World { struct WorldData; }
 #endif
 namespace World { struct WorldPacksData; }
+#if defined(LL_PLAT_A)
+struct LevelSummary;
+#endif
 // clang-format on
 
 namespace World {
@@ -98,10 +121,12 @@ public:
 
     virtual void onLevelUpdated(::std::string const& levelId) /*override*/;
 
+#if defined(LL_PLAT_C)
+    virtual ~WorldEditor() /*override*/ = default;
+#endif
+
 #if defined(LL_PLAT_A)
     virtual ~WorldEditor() /*override*/;
-#else
-    virtual ~WorldEditor() /*override*/ = default;
 #endif
     // NOLINTEND
 
@@ -111,7 +136,7 @@ public:
 #if defined(LL_PLAT_A)
     MCNAPI WorldEditor(
         ::ILevelListCache&                                levelListCache,
-        bool const                                        isEduMode,
+        bool                                              isEduMode,
         ::World::IWorldResourcePackHandler&               worldResourcePackHandler,
         ::World::IWorldStorageHandler&                    worldStorageHandler,
         ::std::unique_ptr<::World::IWorldTemplateHandler> worldTemplateHandler
@@ -133,19 +158,10 @@ public:
 
 #if defined(LL_PLAT_C)
     MCNAPI bool _refreshWorldData(::World::WorldID const& worldID);
+#endif
 
     MCNAPI ::std::optional<::World::PackActionError>
     activatePack(::World::WorldID const& worldID, ::ContentType contentType, ::std::string const& packId, bool force);
-#endif
-
-#if defined(LL_PLAT_A)
-    MCNAPI ::std::optional<::World::PackActionError> activatePack(
-        ::World::WorldID const& worldID,
-        ::ContentType const     contentType,
-        ::std::string const&    packId,
-        bool const              force
-    );
-#endif
 
     MCNAPI ::World::WorldID addWorld();
 
@@ -158,7 +174,6 @@ public:
     MCNAPI void cancelDownloadPack();
 #endif
 
-#if defined(LL_PLAT_C)
     MCNAPI ::std::optional<::World::PackActionError> changePackPriority(
         ::World::WorldID const& worldID,
         ::ContentType           contentType,
@@ -166,17 +181,6 @@ public:
         int                     fromIndex,
         int                     toIndex
     );
-#endif
-
-#if defined(LL_PLAT_A)
-    MCNAPI ::std::optional<::World::PackActionError> changePackPriority(
-        ::World::WorldID const& worldID,
-        ::ContentType const     contentType,
-        ::std::string const&    packId,
-        int const               fromIndex,
-        int const               toIndex
-    );
-#endif
 
     MCNAPI ::Bedrock::Threading::Async<void> clearPlayerData(
         ::World::WorldID const&                                                    worldID,
@@ -192,19 +196,8 @@ public:
 
     MCNAPI ::std::optional<::World::PackActionError> continuePackDeactivation(::World::WorldID const& worldID);
 
-#if defined(LL_PLAT_C)
     MCNAPI ::std::optional<::World::PackActionError>
     deactivatePack(::World::WorldID const& worldID, ::ContentType contentType, ::std::string const& packId, bool force);
-#endif
-
-#if defined(LL_PLAT_A)
-    MCNAPI ::std::optional<::World::PackActionError> deactivatePack(
-        ::World::WorldID const& worldID,
-        ::ContentType const     contentType,
-        ::std::string const&    packId,
-        bool const              force
-    );
-#endif
 
     MCNAPI ::std::optional<::World::DeleteWorldError> deleteWorld(::World::WorldID const& worldID);
 
@@ -313,7 +306,7 @@ public:
 #if defined(LL_PLAT_A)
     MCNAPI void* $constructor(
         ::ILevelListCache&                                levelListCache,
-        bool const                                        isEduMode,
+        bool                                              isEduMode,
         ::World::IWorldResourcePackHandler&               worldResourcePackHandler,
         ::World::IWorldStorageHandler&                    worldStorageHandler,
         ::std::unique_ptr<::World::IWorldTemplateHandler> worldTemplateHandler

@@ -57,21 +57,11 @@ public:
 public:
     // member functions
     // NOLINTBEGIN
-#if defined(LL_PLAT_C)
     MCNAPI BiomeBlendingMapRenderer(
         ::SubClientId          subClientId,
         ::IClientInstance&     clientInstance,
         ::LevelRendererCamera& levelRendererCamera
     );
-#endif
-
-#if defined(LL_PLAT_A)
-    MCNAPI BiomeBlendingMapRenderer(
-        ::SubClientId const    subClientId,
-        ::IClientInstance&     clientInstance,
-        ::LevelRendererCamera& levelRendererCamera
-    );
-#endif
 
     MCNAPI void frameUpdate(::FrameUpdateContext& frameUpdateContext);
 
@@ -92,21 +82,11 @@ public:
 public:
     // constructor thunks
     // NOLINTBEGIN
-#if defined(LL_PLAT_C)
     MCNAPI void* $constructor(
         ::SubClientId          subClientId,
         ::IClientInstance&     clientInstance,
         ::LevelRendererCamera& levelRendererCamera
     );
-#endif
-
-#if defined(LL_PLAT_A)
-    MCNAPI void* $constructor(
-        ::SubClientId const    subClientId,
-        ::IClientInstance&     clientInstance,
-        ::LevelRendererCamera& levelRendererCamera
-    );
-#endif
     // NOLINTEND
 
 public:

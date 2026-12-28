@@ -124,7 +124,7 @@ public:
     MCNAPI ::Bedrock::PubSub::Subscription
     listenToFocusChange(::std::function<void(::std::weak_ptr<::UIControl>, ::std::weak_ptr<::UIControl>)> func);
 
-    MCNAPI void moveFocus(::ui::CardinalDirection direction, bool overrideOrigin, ::glm::vec2 const overridePos);
+    MCNAPI void moveFocus(::ui::CardinalDirection direction, bool overrideOrigin, ::glm::vec2 overridePos);
 
     MCNAPI void onFocusContainerLostFocus();
 #endif

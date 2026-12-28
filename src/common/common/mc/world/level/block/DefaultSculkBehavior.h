@@ -16,21 +16,9 @@ class DefaultSculkBehavior {
 public:
     // virtual functions
     // NOLINTBEGIN
-#if !defined(LL_PLAT_A)
     virtual int updateDecayDelay(int currentValue) const;
-#endif
 
-#if defined(LL_PLAT_A)
-    virtual int updateDecayDelay(int const currentValue) const;
-#endif
-
-#if !defined(LL_PLAT_A)
     virtual int updateFacingData(int currentValue, ::Block const&) const;
-#endif
-
-#if defined(LL_PLAT_A)
-    virtual int updateFacingData(int const currentValue, ::Block const&) const;
-#endif
 
     virtual bool canChangeBlockOnSpread() const;
 
@@ -42,7 +30,6 @@ public:
         ::SculkSpreader&
     ) const;
 
-#if !defined(LL_PLAT_A)
     virtual int attemptUseCharge(
         ::IBlockWorldGenAPI&,
         ::BlockSource*,
@@ -54,21 +41,6 @@ public:
         ::SculkSpreader&,
         bool
     ) const;
-#endif
-
-#if defined(LL_PLAT_A)
-    virtual int attemptUseCharge(
-        ::IBlockWorldGenAPI&,
-        ::BlockSource*,
-        ::BlockPos const&,
-        ::BlockPos const&,
-        int charge,
-        int decayDelay,
-        ::Random&,
-        ::SculkSpreader&,
-        bool const
-    ) const;
-#endif
 
     virtual void onDischarged(::IBlockWorldGenAPI&, ::BlockSource*, ::BlockPos const&) const;
     // NOLINTEND
@@ -76,21 +48,9 @@ public:
 public:
     // virtual function thunks
     // NOLINTBEGIN
-#if !defined(LL_PLAT_A)
     MCNAPI int $updateDecayDelay(int currentValue) const;
-#endif
 
-#if defined(LL_PLAT_A)
-    MCNAPI int $updateDecayDelay(int const currentValue) const;
-#endif
-
-#if !defined(LL_PLAT_A)
     MCNAPI int $updateFacingData(int currentValue, ::Block const&) const;
-#endif
-
-#if defined(LL_PLAT_A)
-    MCNAPI int $updateFacingData(int const currentValue, ::Block const&) const;
-#endif
 
     MCNAPI bool $canChangeBlockOnSpread() const;
 
@@ -102,7 +62,6 @@ public:
         ::SculkSpreader&
     ) const;
 
-#if !defined(LL_PLAT_A)
     MCNAPI int $attemptUseCharge(
         ::IBlockWorldGenAPI&,
         ::BlockSource*,
@@ -114,21 +73,6 @@ public:
         ::SculkSpreader&,
         bool
     ) const;
-#endif
-
-#if defined(LL_PLAT_A)
-    MCNAPI int $attemptUseCharge(
-        ::IBlockWorldGenAPI&,
-        ::BlockSource*,
-        ::BlockPos const&,
-        ::BlockPos const&,
-        int charge,
-        int decayDelay,
-        ::Random&,
-        ::SculkSpreader&,
-        bool const
-    ) const;
-#endif
 
     MCNAPI void $onDischarged(::IBlockWorldGenAPI&, ::BlockSource*, ::BlockPos const&) const;
     // NOLINTEND

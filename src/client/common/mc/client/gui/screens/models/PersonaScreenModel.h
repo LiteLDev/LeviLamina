@@ -133,15 +133,8 @@ public:
 
     MCNAPI bool isOfferAchievementUnlocked(::persona::PieceOfferWrapper const& offer) const;
 
-#if defined(LL_PLAT_C)
     MCNAPI bool
     isPersonaEquipButtonVisible(::persona::PieceOfferWrapper const& activeOffer, bool isCoinPurchasVisible) const;
-#endif
-
-#if defined(LL_PLAT_A)
-    MCNAPI bool
-    isPersonaEquipButtonVisible(::persona::PieceOfferWrapper const& activeOffer, bool const isCoinPurchasVisible) const;
-#endif
 
     MCNAPI bool isPieceEquipped(::std::string const& pieceId) const;
 
@@ -165,13 +158,7 @@ public:
     MCNAPI bool isSkinRestricted(::SkinPackModel const& skinPack) const;
 #endif
 
-#if defined(LL_PLAT_C)
     MCNAPI void newCharacter(::LinksToStyle const& linkTo, uint defaultAppearanceIndex);
-#endif
-
-#if defined(LL_PLAT_A)
-    MCNAPI void newCharacter(::LinksToStyle const& linkTo, uint const defaultAppearanceIndex);
-#endif
 
     MCNAPI void sendCurrentPersonaSkinIfNeeded(::PersonaAppearance const& initialAppearance, bool inGame);
 

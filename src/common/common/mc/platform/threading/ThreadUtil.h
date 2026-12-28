@@ -16,13 +16,13 @@ public:
     // static functions
     // NOLINTBEGIN
 #if defined(LL_PLAT_A)
-    MCNAPI static void setCoreAffinity(void const* nativeHandle, int const idealCore, uint64 const desiredCoreMask);
+    MCNAPI static void setCoreAffinity(void const* nativeHandle, int idealCore, uint64 desiredCoreMask);
 
-    MCNAPI static void setCurrentThreadCoreAffinity(int const idealCore, uint64 const desiredCoreMask);
+    MCNAPI static void setCurrentThreadCoreAffinity(int idealCore, uint64 desiredCoreMask);
 
     MCNAPI static void setCurrentThreadPriority(::Bedrock::Threading::OSThreadPriority const& pri);
 
-    MCNAPI static void setCoreAffinity(int64 const& nativeHandle, uint64 const desiredCoreMask);
+    MCNAPI static void setCoreAffinity(int64 const& nativeHandle, uint64 desiredCoreMask);
 
     MCNAPI static void setThreadPriority(int64 const& nativeHandle, ::Bedrock::Threading::OSThreadPriority const& pri);
 #endif

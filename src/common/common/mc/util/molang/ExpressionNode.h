@@ -149,13 +149,11 @@ public:
     MCNAPI ExpressionNode();
 #endif
 
-#if defined(LL_PLAT_C)
+#if !defined(LL_PLAT_S)
     MCNAPI ExpressionNode(char const* expression, ::MolangVersion molangVersion);
 #endif
 
 #if defined(LL_PLAT_A)
-    MCNAPI ExpressionNode(char const* expression, ::MolangVersion const molangVersion);
-
     MCNAPI ExpressionNode(::ExpressionNode const& rhs);
 
     MCNAPI ExpressionNode(::ExpressionNode&& rhs);
@@ -169,13 +167,9 @@ public:
 
     MCNAPI explicit ExpressionNode(::Molang::details::SourceTree root);
 
-#if !defined(LL_PLAT_A)
-    MCAPI ExpressionNode(::std::string const& expression, ::MolangVersion molangVersion);
-#endif
+    LL_PLATVAL_CA(MCAPI, MCNAPI) ExpressionNode(::std::string const& expression, ::MolangVersion molangVersion);
 
 #if defined(LL_PLAT_A)
-    MCNAPI ExpressionNode(::std::string const& expression, ::MolangVersion const molangVersion);
-
     MCNAPI ExpressionNode(::std::string_view expression, ::MolangParseConfig const& config);
 
     MCNAPI explicit ExpressionNode(float value);
@@ -241,8 +235,7 @@ public:
 
     MCNAPI void validateArrayVariables() const;
 
-    MCNAPI bool
-    parse(::std::string_view expression, ::MolangVersion const version, ::gsl::span<::HashedString const> idSet);
+    MCNAPI bool parse(::std::string_view expression, ::MolangVersion version, ::gsl::span<::HashedString const> idSet);
 #endif
     // NOLINTEND
 
@@ -348,13 +341,11 @@ public:
     MCNAPI void* $constructor();
 #endif
 
-#if defined(LL_PLAT_C)
+#if !defined(LL_PLAT_S)
     MCNAPI void* $constructor(char const* expression, ::MolangVersion molangVersion);
 #endif
 
 #if defined(LL_PLAT_A)
-    MCNAPI void* $constructor(char const* expression, ::MolangVersion const molangVersion);
-
     MCNAPI void* $constructor(::ExpressionNode const& rhs);
 
     MCNAPI void* $constructor(::ExpressionNode&& rhs);
@@ -368,13 +359,9 @@ public:
 
     MCNAPI void* $constructor(::Molang::details::SourceTree root);
 
-#if !defined(LL_PLAT_A)
-    MCAPI void* $constructor(::std::string const& expression, ::MolangVersion molangVersion);
-#endif
+    LL_PLATVAL_CA(MCAPI, MCNAPI) void* $constructor(::std::string const& expression, ::MolangVersion molangVersion);
 
 #if defined(LL_PLAT_A)
-    MCNAPI void* $constructor(::std::string const& expression, ::MolangVersion const molangVersion);
-
     MCNAPI void* $constructor(::std::string_view expression, ::MolangParseConfig const& config);
 
     MCNAPI void* $constructor(float value);

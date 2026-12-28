@@ -43,7 +43,7 @@ public:
     // member functions
     // NOLINTBEGIN
 #if defined(LL_PLAT_A)
-    MCNAPI BlockPlayerDestroyEvent(::Player& player, ::BlockPos const pos, ::Block const& destroyedBlock);
+    MCNAPI BlockPlayerDestroyEvent(::Player& player, ::BlockPos pos, ::Block const& destroyedBlock);
 
     MCNAPI void configureRenderParamsForTrigger(::RenderParams& params) const;
 
@@ -73,7 +73,7 @@ public:
     // constructor thunks
     // NOLINTBEGIN
 #if defined(LL_PLAT_A)
-    MCNAPI void* $constructor(::Player& player, ::BlockPos const pos, ::Block const& destroyedBlock);
+    MCNAPI void* $constructor(::Player& player, ::BlockPos pos, ::Block const& destroyedBlock);
 #endif
     // NOLINTEND
 

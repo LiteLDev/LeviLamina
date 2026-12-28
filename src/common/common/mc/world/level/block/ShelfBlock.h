@@ -203,18 +203,9 @@ public:
     MCNAPI static void _validatePoweredShelfCurrentStateFromNeighbors(::BlockSource& region, ::BlockPos const& pos);
 #endif
 
-#if defined(LL_PLAT_C)
+#if !defined(LL_PLAT_S)
     MCNAPI static ::ShelfBlock::SlotState
     getBlockSlotState(::BlockPos const& blockPos, ::Vec3 const& blockHit, uchar faceHit, ::BlockSource const& region);
-#endif
-
-#if defined(LL_PLAT_A)
-    MCNAPI static ::ShelfBlock::SlotState getBlockSlotState(
-        ::BlockPos const&    blockPos,
-        ::Vec3 const&        blockHit,
-        uchar const          faceHit,
-        ::BlockSource const& region
-    );
 #endif
     // NOLINTEND
 

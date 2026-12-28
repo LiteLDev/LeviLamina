@@ -180,22 +180,16 @@ public:
 #endif
 
 #if defined(LL_PLAT_A)
-    MCNAPI bool canConsume(::ContainerEnumName name, int const slot, int const amount) const;
+    MCNAPI bool canConsume(::ContainerEnumName name, int slot, int amount) const;
 
-    MCNAPI bool canDestroy(::ContainerEnumName name, int const slot, int const amount) const;
+    MCNAPI bool canDestroy(::ContainerEnumName name, int slot, int amount) const;
 
-    MCNAPI bool canDrop(::ContainerEnumName name, int const slot, int const amount) const;
-#endif
-
-#if defined(LL_PLAT_C)
-    MCAPI bool canRemove(::ContainerEnumName name, int slot, int amount) const;
-#endif
-
-#if defined(LL_PLAT_A)
-    MCNAPI bool canRemove(::ContainerEnumName name, int const slot, int amount) const;
+    MCNAPI bool canDrop(::ContainerEnumName name, int slot, int amount) const;
 #endif
 
 #if !defined(LL_PLAT_S)
+    LL_PLATVAL_CA(MCAPI, MCNAPI) bool canRemove(::ContainerEnumName name, int slot, int amount) const;
+
     LL_PLATVAL_CA(MCAPI, MCNAPI)::ItemSetType canSet(
         ::ContainerScreenContext const& context,
         ::FullContainerName const&      name,

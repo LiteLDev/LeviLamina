@@ -111,7 +111,7 @@ public:
     LL_PLATVAL_CA(MCAPI, MCNAPI) void setFallingBlock(::Block const& block, bool creative);
 
 #if defined(LL_PLAT_A)
-    MCNAPI bool _isBeingPushedUp(::Block const& pushingBlock, ::BlockSource& region, ::BlockPos const blockPos) const;
+    MCNAPI bool _isBeingPushedUp(::Block const& pushingBlock, ::BlockSource& region, ::BlockPos blockPos) const;
 #endif
     // NOLINTEND
 

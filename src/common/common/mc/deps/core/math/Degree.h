@@ -19,7 +19,7 @@ public:
     // member functions
     // NOLINTBEGIN
 #if defined(LL_PLAT_A)
-    MCNAPI explicit Degree(::mce::Radian const rad);
+    MCNAPI explicit Degree(::mce::Radian rad);
 #endif
     // NOLINTEND
 
@@ -41,7 +41,7 @@ public:
     // constructor thunks
     // NOLINTBEGIN
 #if defined(LL_PLAT_A)
-    MCNAPI void* $constructor(::mce::Radian const rad);
+    MCNAPI void* $constructor(::mce::Radian rad);
 #endif
     // NOLINTEND
 };
@@ -53,13 +53,13 @@ namespace mce {
 // free functions
 // NOLINTBEGIN
 #if defined(LL_PLAT_A)
-MCNAPI ::mce::Degree operator*(float lhs, ::mce::Degree const rhs);
+MCNAPI ::mce::Degree operator*(float lhs, ::mce::Degree rhs);
 
-MCNAPI ::mce::Degree operator+(::mce::Degree const lhs, float rhs);
+MCNAPI ::mce::Degree operator+(::mce::Degree lhs, float rhs);
 
-MCNAPI ::mce::Degree operator-(::mce::Degree const lhs, float rhs);
+MCNAPI ::mce::Degree operator-(::mce::Degree lhs, float rhs);
 
-MCNAPI bool operator<(::mce::Degree const lhs, float rhs);
+MCNAPI bool operator<(::mce::Degree lhs, float rhs);
 #endif
 // NOLINTEND
 

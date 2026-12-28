@@ -29,7 +29,6 @@ namespace Renderers {
 
 // functions
 // NOLINTBEGIN
-#if defined(LL_PLAT_C)
 MCNAPI void RenderChunkGeometry(
     ::mce::MeshContext&                       meshContext,
     ::mce::PerFrameConstants&                 perFrameConstants,
@@ -41,23 +40,7 @@ MCNAPI void RenderChunkGeometry(
     float                                     renderChunkFogAlpha,
     bool                                      renderWithMesh
 );
-#endif
 
-#if defined(LL_PLAT_A)
-MCNAPI void RenderChunkGeometry(
-    ::mce::MeshContext&                       meshContext,
-    ::mce::PerFrameConstants&                 perFrameConstants,
-    ::glm::vec4 const&                        transform,
-    ::mce::ShaderConstants&                   shaderConstants,
-    ::ChunkRenderData const&                  renderChunk,
-    ::ChunkLayerRenderObject const&           renderChunkLayer,
-    ::RenderChunkRenderQueueParameters const& layerParameters,
-    float const                               renderChunkFogAlpha,
-    bool                                      renderWithMesh
-);
-#endif
-
-#if defined(LL_PLAT_C)
 MCNAPI void InsertChunkLayer(
     ::Bedrock::NonOwnerPointer<::mce::framebuilder::FrameBuilder> const&               frameBuilder,
     ::std::vector<uchar, ::mce::AlignmentHelper::AlignmentAllocator<uchar, 16>> const& perFrameConstantsMemory,
@@ -69,23 +52,7 @@ MCNAPI void InsertChunkLayer(
     float                                                                              renderchunkFadeInTime,
     ::CloudRenderSideRelative                                                          cloudSide
 );
-#endif
 
-#if defined(LL_PLAT_A)
-MCNAPI void InsertChunkLayer(
-    ::Bedrock::NonOwnerPointer<::mce::framebuilder::FrameBuilder> const&               frameBuilder,
-    ::std::vector<uchar, ::mce::AlignmentHelper::AlignmentAllocator<uchar, 16>> const& perFrameConstantsMemory,
-    ::dragon::frameobject::components::ViewSetId const&                                viewId,
-    ::CommandListQueue&                                                                commandListQueue,
-    ::ViewRenderData const&                                                            viewData,
-    ::std::shared_ptr<::ChunkRenderObjectCollection const>                             chunkState,
-    ::TerrainLayer const&                                                              layer,
-    float const                                                                        renderchunkFadeInTime,
-    ::CloudRenderSideRelative                                                          cloudSide
-);
-#endif
-
-#if defined(LL_PLAT_C)
 MCNAPI void _insertChunkLayer(
     ::Bedrock::NonOwnerPointer<::mce::framebuilder::FrameBuilder> const&               frameBuilder,
     ::std::vector<uchar, ::mce::AlignmentHelper::AlignmentAllocator<uchar, 16>> const& perFrameConstantsMemory,
@@ -97,23 +64,7 @@ MCNAPI void _insertChunkLayer(
     float                                                                              renderchunkFadeInTime,
     ::CloudRenderSideRelative                                                          cloudSide
 );
-#endif
 
-#if defined(LL_PLAT_A)
-MCNAPI void _insertChunkLayer(
-    ::Bedrock::NonOwnerPointer<::mce::framebuilder::FrameBuilder> const&               frameBuilder,
-    ::std::vector<uchar, ::mce::AlignmentHelper::AlignmentAllocator<uchar, 16>> const& perFrameConstantsMemory,
-    ::dragon::frameobject::components::ViewSetId const&                                viewId,
-    ::CommandListQueue&                                                                commandListQueue,
-    ::ViewRenderData const&                                                            viewData,
-    ::std::shared_ptr<::ChunkRenderObjectCollection const>                             chunkState,
-    ::TerrainLayer const&                                                              layer,
-    float const                                                                        renderchunkFadeInTime,
-    ::CloudRenderSideRelative                                                          cloudSide
-);
-#endif
-
-#if defined(LL_PLAT_C)
 MCNAPI ::std::vector<::CommandListFuture> _renderChunkLayer(
     ::mce::MeshContext&       meshContext,
     ::CommandListQueue&       commandListQueue,
@@ -122,24 +73,14 @@ MCNAPI ::std::vector<::CommandListFuture> _renderChunkLayer(
     float                     renderchunkFadeInTime,
     ::CloudRenderSideRelative cloudSide
 );
-#endif
 
 #if defined(LL_PLAT_A)
-MCNAPI ::std::vector<::CommandListFuture> _renderChunkLayer(
-    ::mce::MeshContext&       meshContext,
-    ::CommandListQueue&       commandListQueue,
-    ::ViewRenderObject const& renderObj,
-    ::TerrainLayer const&     layer,
-    float const               renderchunkFadeInTime,
-    ::CloudRenderSideRelative cloudSide
-);
-
 MCNAPI ::std::vector<::CommandListFuture> RenderChunkLayer(
     ::mce::MeshContext&       meshContext,
     ::CommandListQueue&       commandListQueue,
     ::ViewRenderObject const& renderObj,
     ::TerrainLayer const&     layer,
-    float const               renderchunkFadeInTime,
+    float                     renderchunkFadeInTime,
     ::CloudRenderSideRelative cloudSide
 );
 #endif

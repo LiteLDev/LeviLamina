@@ -72,21 +72,11 @@ public:
 
     virtual void setPacketSender(::PacketSender* sender) /*override*/;
 
-#if !defined(LL_PLAT_A)
     virtual ::DisplayObjective const* setDisplayObjective(
         ::std::string const& displaySlotName,
         ::Objective const&   objective,
         ::ObjectiveSortOrder order
     ) /*override*/;
-#endif
-
-#if defined(LL_PLAT_A)
-    virtual ::DisplayObjective const* setDisplayObjective(
-        ::std::string const&       displaySlotName,
-        ::Objective const&         objective,
-        ::ObjectiveSortOrder const order
-    ) /*override*/;
-#endif
 
     virtual ::Objective* clearDisplayObjective(::std::string const& displaySlotName) /*override*/;
 
@@ -184,21 +174,11 @@ public:
 
     MCNAPI void $setPacketSender(::PacketSender* sender);
 
-#if !defined(LL_PLAT_A)
     MCNAPI ::DisplayObjective const* $setDisplayObjective(
         ::std::string const& displaySlotName,
         ::Objective const&   objective,
         ::ObjectiveSortOrder order
     );
-#endif
-
-#if defined(LL_PLAT_A)
-    MCNAPI ::DisplayObjective const* $setDisplayObjective(
-        ::std::string const&       displaySlotName,
-        ::Objective const&         objective,
-        ::ObjectiveSortOrder const order
-    );
-#endif
 
     MCNAPI ::Objective* $clearDisplayObjective(::std::string const& displaySlotName);
 

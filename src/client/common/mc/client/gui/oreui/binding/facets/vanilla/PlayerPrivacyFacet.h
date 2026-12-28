@@ -55,13 +55,7 @@ public:
 public:
     // member functions
     // NOLINTBEGIN
-#if defined(LL_PLAT_C)
     MCNAPI explicit PlayerPrivacyFacet(::Bedrock::NotNullNonOwnerPtr<::Social::IUserManager> userManager);
-#endif
-
-#if defined(LL_PLAT_A)
-    MCNAPI explicit PlayerPrivacyFacet(::Bedrock::NotNullNonOwnerPtr<::Social::IUserManager> const userManager);
-#endif
 
     MCNAPI ::OreUI::PlayerPrivacyFacet::PrivacyData const& getData();
 
@@ -85,13 +79,7 @@ public:
 public:
     // constructor thunks
     // NOLINTBEGIN
-#if defined(LL_PLAT_C)
     MCNAPI void* $constructor(::Bedrock::NotNullNonOwnerPtr<::Social::IUserManager> userManager);
-#endif
-
-#if defined(LL_PLAT_A)
-    MCNAPI void* $constructor(::Bedrock::NotNullNonOwnerPtr<::Social::IUserManager> const userManager);
-#endif
     // NOLINTEND
 
 public:

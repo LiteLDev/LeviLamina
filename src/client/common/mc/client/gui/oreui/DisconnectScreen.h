@@ -6,7 +6,6 @@ namespace OreUI::EntryPoints::DisconnectScreen {
 
 // functions
 // NOLINTBEGIN
-#if defined(LL_PLAT_C)
 MCNAPI ::std::string composeRoute(
     int                  reason,
     ::std::string const& titleMessage,
@@ -16,19 +15,8 @@ MCNAPI ::std::string composeRoute(
     ::std::string const& serverMessage,
     ::std::string const& serverName
 );
-#endif
 
 #if defined(LL_PLAT_A)
-MCNAPI ::std::string composeRoute(
-    int const            reason,
-    ::std::string const& titleMessage,
-    ::std::string const& errorMessage,
-    ::std::string const& codeword,
-    ::std::string const& errorDetails,
-    ::std::string const& serverMessage,
-    ::std::string const& serverName
-);
-
 MCNAPI ::std::string composeRouteNoParameters();
 #endif
 // NOLINTEND

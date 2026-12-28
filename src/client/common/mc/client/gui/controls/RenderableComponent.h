@@ -51,7 +51,7 @@ public:
 
     MCNAPI bool _hasDefaultHeightSizing() const;
 
-    MCNAPI bool _hasDefaultSizing(::LayoutVariableType const type) const;
+    MCNAPI bool _hasDefaultSizing(::LayoutVariableType type) const;
 
     MCNAPI bool _hasDefaultWidthSizing() const;
 
@@ -63,11 +63,11 @@ public:
     MCNAPI void _updateLayoutSize();
 
 #if defined(LL_PLAT_A)
-    MCNAPI float getLayoutAxisOffsetOverride(::LayoutVariableType const type) const;
+    MCNAPI float getLayoutAxisOffsetOverride(::LayoutVariableType type) const;
 
-    MCNAPI bool overridesLayoutAxisOffset(::LayoutVariableType const type) const;
+    MCNAPI bool overridesLayoutAxisOffset(::LayoutVariableType type) const;
 
-    MCNAPI void setPropagatedAlpha(float const alpha);
+    MCNAPI void setPropagatedAlpha(float alpha);
 #endif
     // NOLINTEND
 

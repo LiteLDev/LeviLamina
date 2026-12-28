@@ -402,7 +402,6 @@ public:
 
     virtual void onPlayerReady(::Player& player) /*override*/;
 
-#if !defined(LL_PLAT_A)
     virtual void handlePacketViolation(
         ::std::shared_ptr<::IPacketSecurityController> const& packetSecurityController,
         ::std::error_code const&                              errorCode,
@@ -414,21 +413,6 @@ public:
         ::SubClientId                                         senderSubId,
         uint                                                  packetSize
     ) /*override*/;
-#endif
-
-#if defined(LL_PLAT_A)
-    virtual void handlePacketViolation(
-        ::std::shared_ptr<::IPacketSecurityController> const& packetSecurityController,
-        ::std::error_code const&                              errorCode,
-        ::PacketViolationResponse const                       response,
-        ::MinecraftPacketIds const                            packetId,
-        ::std::string&&                                       context,
-        ::NetworkIdentifier const&                            netId,
-        ::SubClientId const                                   clientSubId,
-        ::SubClientId const                                   senderSubId,
-        uint const                                            packetSize
-    ) /*override*/;
-#endif
 
     virtual void sendPacketViolationWarningPacket(
         ::std::error_code const&   errorCode,
@@ -444,7 +428,6 @@ public:
     virtual void
     onTransferRequest(::NetworkIdentifier const& id, ::Social::GameConnectionInfo const& destination) /*override*/;
 
-#if !defined(LL_PLAT_A)
     virtual void onDisconnect(
         ::NetworkIdentifier const&         id,
         ::Connection::DisconnectFailReason discoReason,
@@ -454,19 +437,6 @@ public:
         bool                               skipMessage,
         ::std::string const&               telemetryOverride
     ) /*override*/;
-#endif
-
-#if defined(LL_PLAT_A)
-    virtual void onDisconnect(
-        ::NetworkIdentifier const&               id,
-        ::Connection::DisconnectFailReason const discoReason,
-        ::Connection::DisconnectionStage const   disconnectStage,
-        ::std::string const&                     messageFromServer,
-        ::std::string const&                     messageBodyOverride,
-        bool                                     skipMessage,
-        ::std::string const&                     telemetryOverride
-    ) /*override*/;
-#endif
 
     virtual ::IncomingPacketFilterResult allowIncomingPacketId(
         ::NetworkIdentifierWithSubId const& sender,
@@ -802,23 +772,13 @@ public:
     MCNAPI void disallowIncomingConnections();
 #endif
 
-#if !defined(LL_PLAT_A)
-    MCAPI void disconnectClient(
+    LL_PLATVAL_CA(MCAPI, MCNAPI)
+    void disconnectClient(
         ::NetworkIdentifier const&         id,
         ::SubClientId                      subId,
         ::Connection::DisconnectFailReason disconnectReason
     );
-#endif
 
-#if defined(LL_PLAT_A)
-    MCNAPI void disconnectClient(
-        ::NetworkIdentifier const&               id,
-        ::SubClientId const                      subId,
-        ::Connection::DisconnectFailReason const disconnectReason
-    );
-#endif
-
-#if !defined(LL_PLAT_A)
     MCAPI void disconnectClientWithMessage(
         ::NetworkIdentifier const&         id,
         ::SubClientId                      subId,
@@ -826,27 +786,11 @@ public:
         ::std::string const&               message,
         ::std::optional<::std::string>     filteredMessage
     );
-#endif
+
+    LL_PLATVAL_CA(MCAPI, MCNAPI)
+    void disconnectPrimaryClient(::NetworkIdentifier const& id, ::Connection::DisconnectFailReason disconnectReason);
 
 #if defined(LL_PLAT_A)
-    MCAPI void disconnectClientWithMessage(
-        ::NetworkIdentifier const&               id,
-        ::SubClientId const                      subId,
-        ::Connection::DisconnectFailReason const discoReason,
-        ::std::string const&                     message,
-        ::std::optional<::std::string>           filteredMessage
-    );
-#endif
-
-#if !defined(LL_PLAT_A)
-    MCAPI void
-    disconnectPrimaryClient(::NetworkIdentifier const& id, ::Connection::DisconnectFailReason disconnectReason);
-#endif
-
-#if defined(LL_PLAT_A)
-    MCNAPI void
-    disconnectPrimaryClient(::NetworkIdentifier const& id, ::Connection::DisconnectFailReason const disconnectReason);
-
     MCNAPI bool doesClientHaveSubClients(::NetworkIdentifier const& id) const;
 #endif
 
@@ -1066,8 +1010,8 @@ public:
 
     LL_PLATVAL_CA(MCFOLD, MCNAPI) void $onPlayerReady(::Player& player);
 
-#if !defined(LL_PLAT_A)
-    MCAPI void $handlePacketViolation(
+    LL_PLATVAL_CA(MCAPI, MCNAPI)
+    void $handlePacketViolation(
         ::std::shared_ptr<::IPacketSecurityController> const& packetSecurityController,
         ::std::error_code const&                              errorCode,
         ::PacketViolationResponse                             response,
@@ -1078,21 +1022,6 @@ public:
         ::SubClientId                                         senderSubId,
         uint                                                  packetSize
     );
-#endif
-
-#if defined(LL_PLAT_A)
-    MCNAPI void $handlePacketViolation(
-        ::std::shared_ptr<::IPacketSecurityController> const& packetSecurityController,
-        ::std::error_code const&                              errorCode,
-        ::PacketViolationResponse const                       response,
-        ::MinecraftPacketIds const                            packetId,
-        ::std::string&&                                       context,
-        ::NetworkIdentifier const&                            netId,
-        ::SubClientId const                                   clientSubId,
-        ::SubClientId const                                   senderSubId,
-        uint const                                            packetSize
-    );
-#endif
 
     LL_PLATVAL_CA(MCAPI, MCNAPI)
     void $sendPacketViolationWarningPacket(
@@ -1110,7 +1039,6 @@ public:
     LL_PLATVAL_CA(MCAPI, MCNAPI)
     void $onTransferRequest(::NetworkIdentifier const& id, ::Social::GameConnectionInfo const& destination);
 
-#if !defined(LL_PLAT_A)
     MCAPI void $onDisconnect(
         ::NetworkIdentifier const&         id,
         ::Connection::DisconnectFailReason discoReason,
@@ -1120,19 +1048,6 @@ public:
         bool                               skipMessage,
         ::std::string const&               telemetryOverride
     );
-#endif
-
-#if defined(LL_PLAT_A)
-    MCAPI void $onDisconnect(
-        ::NetworkIdentifier const&               id,
-        ::Connection::DisconnectFailReason const discoReason,
-        ::Connection::DisconnectionStage const   disconnectStage,
-        ::std::string const&                     messageFromServer,
-        ::std::string const&                     messageBodyOverride,
-        bool                                     skipMessage,
-        ::std::string const&                     telemetryOverride
-    );
-#endif
 
     MCAPI ::IncomingPacketFilterResult $allowIncomingPacketId(
         ::NetworkIdentifierWithSubId const& sender,

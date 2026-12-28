@@ -209,13 +209,9 @@ public:
     MCNAPI bool isEnabled() const;
 #endif
 
-#if !defined(LL_PLAT_A)
-    MCAPI void log(bool logOnlyOnce, ::LogLevel level, ::LogArea area, ...);
-#endif
+    LL_PLATVAL_CA(MCAPI, MCNAPI) void log(bool logOnlyOnce, ::LogLevel level, ::LogArea area, ...);
 
 #if defined(LL_PLAT_A)
-    MCNAPI void log(bool const logOnlyOnce, ::LogLevel const level, ::LogArea const area, ...);
-
     MCNAPI void popThreadSpecificMessageLogger();
 
     MCNAPI void pushThreadSpecificMessageLogger(::ContextMessageLogger* messageLogger);
@@ -223,17 +219,12 @@ public:
 
     MCNAPI void registerEndPoint(::Bedrock::typeid_t<::ContentLog> id, ::gsl::not_null<::ContentLogEndPoint*> endPoint);
 
-#if !defined(LL_PLAT_A)
     MCNAPI void unregisterEndPoint(::gsl::not_null<::ContentLogEndPoint*> endPoint);
-#endif
 
 #if defined(LL_PLAT_A)
-    MCNAPI void unregisterEndPoint(::gsl::not_null<::ContentLogEndPoint*> const endPoint);
-
     MCNAPI void updateEnabledStatus();
 
-    MCNAPI void
-    _writeToLog(bool const logOnlyOnce, ::LogArea const area, ::LogLevel const level, __builtin_va_list& args);
+    MCNAPI void _writeToLog(bool logOnlyOnce, ::LogArea area, ::LogLevel level, __builtin_va_list& args);
 #endif
     // NOLINTEND
 

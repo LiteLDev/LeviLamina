@@ -102,8 +102,7 @@ public:
 
     MCNAPI void sendPlayerNamedItem(::Player& player, ::ItemDescriptor const& item);
 
-    MCNAPI void
-    sendPlayerPiglinBarter(::Player& player, ::std::string const& item, bool const wasTargetingBarteringPlayer);
+    MCNAPI void sendPlayerPiglinBarter(::Player& player, ::std::string const& item, bool wasTargetingBarteringPlayer);
 
     MCNAPI void sendPlayerPortalBuilt(::Player& player, ::DimensionType dimensionBuiltIn);
 
@@ -117,7 +116,7 @@ public:
 
     MCNAPI void sendPlayerSmithiedItem(::Player& player, ::ItemDescriptor const& templateItem);
 
-    MCNAPI void sendPlayerTargetBlockHit(::Player& player, int const signalStrength);
+    MCNAPI void sendPlayerTargetBlockHit(::Player& player, int signalStrength);
 
     MCNAPI void sendPlayerTeleported(::Player& player);
 
@@ -125,7 +124,7 @@ public:
 
     MCNAPI void sendPlayerTick(::Player& player);
 
-    MCNAPI void sendPlayerWaxOnWaxOff(::Player& player, int const blockID);
+    MCNAPI void sendPlayerWaxOnWaxOff(::Player& player, int blockID);
 #endif
     // NOLINTEND
 

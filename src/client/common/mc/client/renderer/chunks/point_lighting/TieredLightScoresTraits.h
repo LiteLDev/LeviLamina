@@ -43,7 +43,7 @@ public:
         MCNAPI bool operator()(
             ::PointLighting::PointLightTieredScoresPolicies const& context,
             ::BlockPos const&                                      blockPos,
-            ::std::optional<::PointLighting::LightingTier> const   fromTier
+            ::std::optional<::PointLighting::LightingTier>         fromTier
         ) const;
 #endif
         // NOLINTEND

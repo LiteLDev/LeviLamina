@@ -30,9 +30,9 @@ public:
 #if defined(LL_PLAT_A)
     MCNAPI WindOffsetter();
 
-    MCNAPI WindOffsetter(int const originY, ::Random& random, ::ValueProviders::UniformFloat const& windSpeedRange);
+    MCNAPI WindOffsetter(int originY, ::Random& random, ::ValueProviders::UniformFloat const& windSpeedRange);
 
-    MCNAPI ::BlockPos offset(::BlockPos const pos) const;
+    MCNAPI ::BlockPos offset(::BlockPos pos) const;
 #endif
     // NOLINTEND
 
@@ -52,8 +52,7 @@ public:
 #if defined(LL_PLAT_A)
     MCNAPI void* $constructor();
 
-    MCNAPI void*
-    $constructor(int const originY, ::Random& random, ::ValueProviders::UniformFloat const& windSpeedRange);
+    MCNAPI void* $constructor(int originY, ::Random& random, ::ValueProviders::UniformFloat const& windSpeedRange);
 #endif
     // NOLINTEND
 };

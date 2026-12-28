@@ -23,7 +23,6 @@ namespace CameraTargetSystem {
 
 // functions
 // NOLINTBEGIN
-#if defined(LL_PLAT_C)
 MCNAPI void doDefaultTarget(
     ::StrictEntityContext const&                                            entity,
     ::MinecraftCamera::CameraComponent&                                     camComp,
@@ -37,23 +36,8 @@ MCNAPI void doDefaultTarget(
     ::ICameraAPI const&                                            cameraAPI,
     float                                                          frameInterpolation
 );
-#endif
 
 #if defined(LL_PLAT_A)
-MCNAPI void doDefaultTarget(
-    ::StrictEntityContext const&                                            entity,
-    ::MinecraftCamera::CameraComponent&                                     camComp,
-    ::MinecraftCamera::CameraTargetComponent&                               targetComp,
-    ::MinecraftCamera::CameraInstructionComponent&                          camInstructionComp,
-    ::MinecraftCamera::CameraTargetSettingsComponent&                       targetSettingsComp,
-    ::Optional<::MinecraftCamera::TargetCameraRotationLimitComponent const> rotLimitComp,
-    ::EntityModifier<
-        ::MinecraftCamera::CameraTargetComponent,
-        ::MinecraftCamera::TargetCameraOutOfRangeComponent> const& mod,
-    ::ICameraAPI const&                                            cameraAPI,
-    float const                                                    frameInterpolation
-);
-
 MCNAPI ::TickingSystemWithInfo createSystem();
 #endif
 // NOLINTEND

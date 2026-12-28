@@ -94,13 +94,7 @@ public:
 
     virtual void kill() /*override*/;
 
-#if !defined(LL_PLAT_A)
     virtual void setOwner(::ActorUniqueID id) /*override*/;
-#endif
-
-#if defined(LL_PLAT_A)
-    virtual void setOwner(::ActorUniqueID const id) /*override*/;
-#endif
 
     virtual ::ActorHurtResult
     _hurt(::ActorDamageSource const& source, float damage, ::HurtParameters const& hurtParameters) /*override*/;
@@ -187,13 +181,7 @@ public:
     MCNAPI static ::Vec3 roundTeleportPos(::Vec3 const& pos);
 #endif
 
-#if !defined(LL_PLAT_A)
     MCNAPI static ::Agent* tryGetFromEntity(::EntityContext& entity, bool includeRemoved);
-#endif
-
-#if defined(LL_PLAT_A)
-    MCNAPI static ::Agent* tryGetFromEntity(::EntityContext& entity, bool const includeRemoved);
-#endif
     // NOLINTEND
 
 public:
@@ -241,13 +229,7 @@ public:
 
     MCNAPI void $kill();
 
-#if !defined(LL_PLAT_A)
     MCNAPI void $setOwner(::ActorUniqueID id);
-#endif
-
-#if defined(LL_PLAT_A)
-    MCNAPI void $setOwner(::ActorUniqueID const id);
-#endif
 
     MCNAPI ::ActorHurtResult
     $_hurt(::ActorDamageSource const& source, float damage, ::HurtParameters const& hurtParameters);

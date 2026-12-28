@@ -299,7 +299,7 @@ public:
     MCNAPI static void moveHitboxTo(::Vec3 const& pos, ::std::vector<::Hitbox>& hitboxes);
 
 #if defined(LL_PLAT_A)
-    MCNAPI static ::AABB refreshAABB(float const heightOffset, ::Vec3 const& pos, ::Vec2 const& aabbDim);
+    MCNAPI static ::AABB refreshAABB(float heightOffset, ::Vec3 const& pos, ::Vec2 const& aabbDim);
 #endif
 
     MCNAPI static void setPosition(::EntityContext& entity, ::Vec3 const& position, bool isClientSide);

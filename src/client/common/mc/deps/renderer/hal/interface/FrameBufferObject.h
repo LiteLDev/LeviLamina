@@ -60,9 +60,9 @@ public:
         ::mce::RenderContext&                          renderContext,
         ::mce::FrameBufferAttachmentDescription const& frameBufferAttachmentDescription,
         ::mce::Texture const&                          texture,
-        uchar const                                    textureLevel,
-        ushort const                                   textureLayer,
-        uint const                                     textureArraySize
+        uchar                                          textureLevel,
+        ushort                                         textureLayer,
+        uint                                           textureArraySize
     );
 
     MCNAPI void destroyFrameBuffer();

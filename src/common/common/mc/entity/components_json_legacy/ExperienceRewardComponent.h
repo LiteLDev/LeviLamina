@@ -39,7 +39,7 @@ public:
     MCNAPI void readAdditionalSaveData(::Actor&, ::CompoundTag const& tag, ::DataLoadHelper&);
 
 #if defined(LL_PLAT_A)
-    MCNAPI void setIsExperienceDropEnabled(bool const isExperienceDropEnabled);
+    MCNAPI void setIsExperienceDropEnabled(bool isExperienceDropEnabled);
 
     MCNAPI ::ExperienceRewardComponent& operator=(::ExperienceRewardComponent&&);
 #endif

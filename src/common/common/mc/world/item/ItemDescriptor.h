@@ -190,16 +190,10 @@ public:
     MCNAPI explicit ItemDescriptor(::ReadOnlyBinaryStream& stream);
 
 #if defined(LL_PLAT_A)
-    MCNAPI ItemDescriptor(::std::string const& tagExpression, ::MolangVersion const molangVersion);
+    MCNAPI ItemDescriptor(::std::string const& tagExpression, ::MolangVersion molangVersion);
 #endif
 
-#if !defined(LL_PLAT_A)
-    MCAPI ItemDescriptor(::std::string_view fullName, int itemAux);
-#endif
-
-#if defined(LL_PLAT_A)
-    MCNAPI ItemDescriptor(::std::string_view const fullName, int itemAux);
-#endif
+    LL_PLATVAL_CA(MCAPI, MCNAPI) ItemDescriptor(::std::string_view fullName, int itemAux);
 
     LL_PLATVAL_CA(MCAPI, MCNAPI) explicit ItemDescriptor(::ItemTag const& itemTag);
 
@@ -323,16 +317,10 @@ public:
     MCNAPI void* $constructor(::ReadOnlyBinaryStream& stream);
 
 #if defined(LL_PLAT_A)
-    MCNAPI void* $constructor(::std::string const& tagExpression, ::MolangVersion const molangVersion);
+    MCNAPI void* $constructor(::std::string const& tagExpression, ::MolangVersion molangVersion);
 #endif
 
-#if !defined(LL_PLAT_A)
-    MCAPI void* $constructor(::std::string_view fullName, int itemAux);
-#endif
-
-#if defined(LL_PLAT_A)
-    MCNAPI void* $constructor(::std::string_view const fullName, int itemAux);
-#endif
+    LL_PLATVAL_CA(MCAPI, MCNAPI) void* $constructor(::std::string_view fullName, int itemAux);
 
     LL_PLATVAL_CA(MCAPI, MCNAPI) void* $constructor(::ItemTag const& itemTag);
 
