@@ -83,6 +83,6 @@ struct ll::reflection::Serializer<mce::UUID> {
     template <typename J>
     static ll::Expected<mce::UUID> deserialize(J const& j) {
         if (!j.is_string()) return makeDeserStringTypeError();
-        return from_string(std::string_view{j});
+        return from_string(j.template get_ref<typename J::string_t const&>());
     }
 };

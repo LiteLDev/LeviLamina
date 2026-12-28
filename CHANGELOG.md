@@ -21,7 +21,7 @@ and this project adheres to [Semantic Versioning](https://semver.org/spec/v2.0.0
 
 ### Fixed
 
-- Fixed a build error when deserializing `Version` and `VersionRequirement` from nlohmann/json on Android. Custom inputs now need a `string_t` type and a `get_ref<string_t const&>()` member @Lovelylavender4
+- Fixed a build error when deserializing `Version`, `VersionRequirement`, and `mce::UUID` from nlohmann/json on Android. Custom inputs now need a `string_t` type and a `get_ref<string_t const&>()` member @Lovelylavender4
 - Restored `CommandRegistry::loadRemoteCommands` on Android and corrected command parser, bounding box and simulated player layouts @Lovelylavender4
 - Fixed conflicting Android declarations and missing dependencies in the merged Minecraft headers @Lovelylavender4
 - Fixed storage offsets for aligned callables in `brstd` function wrappers @Lovelylavender4
