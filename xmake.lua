@@ -31,7 +31,7 @@ add_requires("expected-lite v0.8.0")
 add_requires("fmt 11.2.0")
 add_requires("gsl v4.2.0")
 add_requires("glm 1.0.1")
-add_requires("leveldb 1.23")
+add_requires("leveldb-mojang 25.5.6")
 add_requires("magic_enum v0.9.7")
 add_requires("nlohmann_json v3.12.0")
 add_requires("rapidjson 2025.02.05")
@@ -147,7 +147,7 @@ target("LeviLamina")
         "fmt",
         "gsl",
         "glm",
-        "leveldb",
+        "leveldb-mojang",
         "magic_enum",
         "nlohmann_json",
         "rapidjson",
